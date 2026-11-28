@@ -303,6 +303,7 @@ int func_00182B80(UnkObj182B80 *arg0)
 
 struct UnkScene1B9
 {
+    int Lookup0C(int);                             // 0x001B97C0
     int LookupArr0C(int idx, int a);               // 0x001B9748
     int LookupArr0CEx(int idx, int a, int b, int c); // 0x001B9780
 };
@@ -410,4 +411,28 @@ void func_001829B8(UnkObj1829B8 *arg0, void (*arg1)(void *, int), int arg2)
         MemFree1BD978(arg0);
     }
 }
+}
+
+struct UnkElem183BA0
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+};
+
+UnkElem183BA0 *func_001B0EF8(void *, u32); // 0x001B0EF8
+
+struct UnkObj183BA0
+{
+    char pad00[0x34];
+    u16 mCount34; // 0x34
+};
+
+int func_00183BA0(UnkObj183BA0 *arg0, int unused1, int unused2, UnkScene1B9 *arg3)
+{
+    for (u32 i = 0; i < arg0->mCount34; i++)
+    {
+        UnkElem183BA0 *elem = func_001B0EF8(arg0, i);
+        elem->mField04 = arg3->Lookup0C(elem->mField04);
+    }
+    return 1;
 }

@@ -49,7 +49,10 @@ void UnkObj186040::Method186040()
 // UnkObj187700 (0x00187700..0x00187768): no RTTI; its layout is the fields these methods use.
 struct UnkObj187700
 {
-    char field_0x0[0x34];
+    char field_0x0[0x28];
+    int mField28;                // 0x28
+    char field_0x2C[0x4];
+    int mField30;                // 0x30
     int mField34;                // 0x34
     f32 mField38;                // 0x38
     int mField3C;                // 0x3C
@@ -403,4 +406,37 @@ void func_00187A00(void *arg0, int arg1)
 {
     if (arg1 & 1)
         __builtin_delete(arg0);
+}
+
+int func_00125718(int, f32); // 0x00125718
+
+void func_00186430(UnkObj187700 *, f32); // 0x00186430
+
+struct UnkObj186178
+{
+    UnkObj187700 *mSub00; // 0x00
+    char pad04[0x290];
+    int mField294;        // 0x294
+    int mField298;        // 0x298
+    int mField29C;        // 0x29C
+    char pad2A0[0x04];
+    f32 mField2A4;        // 0x2A4
+    int mField2A8;        // 0x2A8
+    int mField2AC;        // 0x2AC
+    char pad2B0[0x08];
+    int mField2B8;        // 0x2B8
+};
+
+void func_00186178(UnkObj186178 *arg0, f32 dt)
+{
+    if (arg0->mField2AC > 0)
+    {
+        arg0->mField2A8 = func_00125718(arg0->mField2AC, arg0->mField2A4);
+        arg0->mField2A4 += dt;
+    }
+    arg0->mSub00->Method187700(arg0->mField298);
+    arg0->mSub00->mField28 = arg0->mField294;
+    arg0->mSub00->mField30 = arg0->mField29C + arg0->mField2A8;
+    arg0->mSub00->Method187728(arg0->mField2B8);
+    func_00186430(arg0->mSub00, dt);
 }

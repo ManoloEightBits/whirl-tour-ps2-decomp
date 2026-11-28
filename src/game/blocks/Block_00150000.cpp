@@ -326,11 +326,17 @@ void func_00151768()
 
 struct UnkObj151978
 {
-    int mFlags00;  // 0x00
-    u16 mField04;  // 0x04
-    u16 mCount06;  // 0x06
+    int mFlags00;   // 0x00
+    u16 mField04;   // 0x04
+    u16 mCount06;   // 0x06
     void *mField08; // 0x08
-    void *mArr0C;  // 0x0C
+    void *mArr0C;   // 0x0C
+    char pad10[0x0C];
+    int mField1C;   // 0x1C
+    int mField20;   // 0x20
+    int mField24;   // 0x24
+    int mField28;   // 0x28
+    int mField2C;   // 0x2C
 };
 
 extern "C" int func_00151578(const void *, const void *);
@@ -368,4 +374,57 @@ extern int data_0025E720;
 f32 func_00150AB8()
 {
     return data_00289810[data_0025E720].mField18;
+}
+
+void func_00150AE0(UnkObj151978 *); // 0x00150AE0
+
+struct UnkObj151290
+{
+    char pad00[0x94];
+    UnkObj151978 *mArr94[0xD]; // 0x94
+    int mFlagsC8;              // 0xC8
+    int mFieldCC;              // 0xCC
+    int mFieldD0;              // 0xD0
+    int mFieldD4;              // 0xD4
+    int mFieldD8;              // 0xD8
+    int mFieldDC;              // 0xDC
+};
+
+void func_00151290(UnkObj151290 *arg0)
+{
+{
+    for (u32 i = 0; i < 0xD; i++)
+    {
+        UnkObj151978 *cur = arg0->mArr94[i];
+        if (cur != 0 && (cur->mFlags00 & 1))
+        {
+            qsort(cur->mArr0C, cur->mCount06, 4, func_00151578);
+        }
+    }
+    arg0->mFieldCC = 0;
+    arg0->mFieldD0 = 0;
+    arg0->mFieldD4 = 0;
+    arg0->mFieldD8 = 0;
+    arg0->mFieldDC = 0;
+    for (u32 i = 0; i < 0xD; i++)
+    {
+        if (arg0->mArr94[i] != 0)
+        {
+            func_00150AE0(arg0->mArr94[i]);
+            arg0->mFieldCC += arg0->mArr94[i]->mField1C;
+            arg0->mFieldD0 += arg0->mArr94[i]->mField20;
+            arg0->mFieldD4 += arg0->mArr94[i]->mField28;
+            arg0->mFieldD8 += arg0->mArr94[i]->mField2C;
+            arg0->mFieldDC += arg0->mArr94[i]->mField24;
+        }
+    }
+    if (arg0->mFlagsC8 & 1)
+    {
+        for (u32 j = 0; j < 0xD; j++)
+        {
+            if (arg0->mArr94[j] != 0)
+                arg0->mArr94[j]->mCount06 = 0;
+        }
+    }
+}
 }

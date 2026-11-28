@@ -129,9 +129,11 @@ struct UnkObj146148
 {
     char pad00[0x94];
     void *mField94;     // 0x94
-    char pad98[0x20];
+    char pad98[0x4];
+    int mArr9C[7];      // 0x9C
     void *mArrB8[7];    // 0xB8
     void *mFieldD4;     // 0xD4
+    int mStateD8;       // 0xD8
 };
 
 void func_00146148(UnkObj146148 *arg0)
@@ -145,4 +147,59 @@ void func_00146148(UnkObj146148 *arg0)
     CleanupDialog1309E0(arg0->mFieldD4);
     MemFree1BD978(arg0);
     func_00126138(0);
+}
+
+void func_00125FA8(int, const char *, int, int); // 0x00125FA8
+int func_00126068();                            // 0x00126068
+int FindPickupDef(const char *);                // 0x00126518
+void *func_00119AF8(int);                       // 0x00119AF8
+int UpdateDialog130760(void *, struct FEPad *, int); // 0x00130760
+void func_001461C0();                           // 0x001461C0
+extern const char *data_0025E670[];
+
+void func_00145DC8(UnkObj146148 *arg0)
+{
+    int state = arg0->mStateD8;
+    switch (state)
+    {
+    case 0x100:
+        func_00125FA8(0x1388, "DATA:anim_mal", 0, 0);
+        func_00125FA8(0x1388, "DATA:skel_m", 0, 0);
+        func_00125FA8(0x1388, "DATA:char_0", 0, 0);
+        func_00125FA8(0x1388, "DATA:char_1", 0, 0);
+        func_00125FA8(0x1388, "DATA:char_2", 0, 0);
+        func_00125FA8(0x1388, "DATA:char_3", 0, 0);
+        func_00125FA8(0x1388, "DATA:char_4", 0, 0);
+        func_00125FA8(0x1388, "DATA:char_5", 0, 0);
+        func_00125FA8(0x1388, "DATA:char_6", 0, 0);
+        func_00125FA8(0x1388, "SCRIPTS:char_ply.ddf", 0, 0);
+        func_00125FA8(0x1388, "DATA:en_cop", 0, 0);
+        func_00125FA8(0x1388, "SCRIPTS:en_cop.ddf", 0, 0);
+        func_00125FA8(0x1388, "DATA:en_crazy", 0, 0);
+        func_00125FA8(0x1388, "SCRIPTS:en_crazy.ddf", 0, 0);
+        arg0->mStateD8 = 0x200;
+        return;
+    case 0x200:
+        if (func_00126068() == 0)
+            arg0->mStateD8 = 0x300;
+        break;
+    case 0x300:
+        for (u32 i = 0; i < 7; i++)
+        {
+            int def = FindPickupDef(data_0025E670[i]);
+            arg0->mArr9C[i] = def;
+            if (def != 0)
+                arg0->mArrB8[i] = func_00119AF8(def);
+        }
+        arg0->mStateD8 = 0x400;
+        break;
+    case 0x400:
+        arg0->mStateD8 = UpdateDialog130760(arg0->mFieldD4, (struct FEPad *)gFEPad2659B0, 0x80000);
+        if (arg0->mStateD8 == -1)
+            arg0->mStateD8 = state;
+        break;
+    case 0xF000:
+        ((void (*)(UnkObj146148 *))func_001461C0)(arg0);
+        break;
+    }
 }

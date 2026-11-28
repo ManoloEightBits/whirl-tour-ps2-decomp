@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/FEScreen.h"
 
 // Functions of 0x00164000..0x00167FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -130,6 +131,44 @@ struct UnkObj165D28
 void func_00165D28(UnkObj165D28 *arg0, int arg1)
 {
     __builtin_delete(arg0->mField18);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+void PhysicsRelease1F3A70(void *); // 0x001F3A70
+
+struct UnkObj164E68
+{
+    char pad00[0xC0];
+    FESub08 *mSubC0;   // 0xC0
+    char padC4[0x28];
+    void *mFieldEC;    // 0xEC
+    void *mFieldF0;    // 0xF0
+    void *mFieldF4;    // 0xF4
+    void *mFieldF8;    // 0xF8
+    char padFC[0x04];
+    void *mField100;   // 0x100
+    char pad104[0x04];
+    void *mField108;   // 0x108
+    char pad10C[0x04];
+    void *mField110;   // 0x110
+    void *mField114;   // 0x114
+    void *mField118;   // 0x118
+};
+
+void func_00164E68(UnkObj164E68 *arg0, int arg1)
+{
+    if (arg0->mSubC0 != 0)
+        delete arg0->mSubC0;
+    MemFree1BD978(arg0->mFieldEC);
+    MemFree1BD978(arg0->mFieldF0);
+    MemFree1BD978(arg0->mFieldF4);
+    MemFree1BD978(arg0->mFieldF8);
+    MemFree1BD978(arg0->mField108);
+    MemFree1BD978(arg0->mField110);
+    MemFree1BD978(arg0->mField114);
+    MemFree1BD978(arg0->mField118);
+    PhysicsRelease1F3A70(arg0->mField100);
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
