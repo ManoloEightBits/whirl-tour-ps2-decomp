@@ -532,3 +532,36 @@ void func_001873B8(UnkObj1873B8 *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+struct UnkObj185620
+{
+    char pad00[0x28];
+    int mCount28;  // 0x28
+    int mArr2C[1]; // 0x2C
+};
+
+void func_00185620(UnkObj185620 *arg0, const int *arg1, int arg2)
+{
+    arg0->mCount28 = arg2;
+    for (int i = 0; i < arg2; i++)
+        arg0->mArr2C[i] = arg1[i];
+}
+
+struct UnkObj1862A8
+{
+    f32 mField00; // 0x00
+    int mField04; // 0x04
+    int mField08; // 0x08
+};
+
+void func_001862A8(int unused, UnkObj1862A8 *arg1, const UnkObj1862A8 *arg2)
+{
+{
+    if (arg1->mField04 == -1 || (arg2->mField04 >= 0 && arg2->mField00 > arg1->mField00))
+    {
+        arg1->mField04 = arg2->mField04;
+        arg1->mField00 = arg2->mField00;
+        arg1->mField08 = arg2->mField08;
+    }
+}
+}

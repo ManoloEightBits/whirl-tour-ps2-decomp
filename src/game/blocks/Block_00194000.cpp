@@ -573,3 +573,31 @@ void func_00194D20(UnkObj194D20 *arg0)
     }
     arg0->mFieldC8 = 0;
 }
+
+struct UnkObj194F10
+{
+    char pad00[0x88];
+    int mCount88;   // 0x88
+    int mArr8C[1];  // 0x8C
+};
+
+void func_00194F10(UnkObj194F10 *arg0, int arg1, const int *arg2)
+{
+    arg0->mCount88 = arg1;
+    for (int i = 0; i < arg1; i++)
+        arg0->mArr8C[i] = arg2[i];
+}
+
+struct UnkObj1958D0
+{
+    char pad00[0x144];
+    int mCount144;  // 0x144
+    int mArr148[1]; // 0x148
+};
+
+void func_001958D0(UnkObj1958D0 *arg0, int arg1, const int *arg2)
+{
+    arg0->mCount144 = arg1;
+    for (int i = 0; i < arg1; i++)
+        arg0->mArr148[i] = arg2[i];
+}

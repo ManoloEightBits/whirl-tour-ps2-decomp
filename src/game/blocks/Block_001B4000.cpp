@@ -275,3 +275,9 @@ void func_001B60C8(UnkObj1B60C8 *arg0)
     strncpy(sub->mBuf08, arg0->mArr28[arg0->mIndex20], sub->mMaxLen00);
     sub->mLen04 = strlen(sub->mBuf08);
 }
+
+void func_001B64F8(UnkSub1B60C8 *arg0, const char *arg1)
+{
+    strncpy(arg0->mBuf08, arg1, arg0->mMaxLen00);
+    arg0->mLen04 = strlen(arg0->mBuf08);
+}

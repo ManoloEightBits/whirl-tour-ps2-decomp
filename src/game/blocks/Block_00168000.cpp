@@ -154,3 +154,26 @@ void func_00168CD8()
         *p = arr;
     }
 }
+
+struct UnkObj1683F8
+{
+    s8 mField00;  // 0x00
+    s8 mField01;  // 0x01
+    s8 mField02;  // 0x02
+    s8 mPad03;    // 0x03
+    f32 mField04; // 0x04
+    int mField08; // 0x08
+    int mField0C; // 0x0C
+};
+
+void func_001683F8(UnkObj1683F8 *arg0)
+{
+{
+    arg0->mField00 = 5;
+    arg0->mField01 = 4;
+    arg0->mField02 = 1;
+    arg0->mField04 = 10.0f;
+    arg0->mField08 = 0;
+    arg0->mField0C = 0;
+}
+}

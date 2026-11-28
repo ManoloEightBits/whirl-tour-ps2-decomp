@@ -602,3 +602,34 @@ void func_00141A50(UnkEffect1424 *arg0)
     }
 }
 
+int func_00126068();             // 0x00126068
+void func_001A8E18(int, int);    // 0x001A8E18
+extern "C" void func_001A7018(int); // 0x001A7018
+void func_001A7FB0();            // 0x001A7FB0
+void func_00142908(void *);      // 0x00142908
+extern int data_002791E4;
+extern int data_002791EC;
+
+struct UnkObj142B80
+{
+    char pad00[0x1C];
+    int mField1C; // 0x1C
+    int mField20; // 0x20
+};
+
+void func_00142B80(int unused, UnkObj142B80 *arg1)
+{
+    if (arg1->mField1C != data_002791EC)
+    {
+        if (func_00126068() == 0)
+            func_001A8E18(data_002791E4, 0);
+        else
+            func_001A8E18(-1, 0);
+        arg1->mField1C = data_002791EC;
+    }
+    func_001A7018(0);
+    arg1->mField20 = 0;
+    func_001A7FB0();
+    func_00142908(arg1);
+}
+

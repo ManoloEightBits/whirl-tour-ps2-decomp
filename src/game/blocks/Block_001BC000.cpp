@@ -853,3 +853,48 @@ void func_001BDE60(UnkObj1BDCF8 *arg0, f32 arg1)
         arg0->mField04 = arg1;
     }
 }
+
+struct UnkObj1BF628
+{
+    u32 mBase00; // 0x00
+    u32 mSize04; // 0x04
+    u32 mCur08;  // 0x08
+    u32 mLast0C; // 0x0C
+};
+
+UnkObj1BF628 *func_001BF628()
+{
+    UnkObj1BF628 *p = (UnkObj1BF628 *)MemAlloc1BD958(0x10);
+    if (p != 0)
+    {
+        p->mBase00 = 0x70000000;
+        p->mCur08 = 0x70000000;
+        p->mSize04 = 0x4000;
+        p->mLast0C = 0;
+    }
+    return p;
+}
+
+struct UnkObj1BEB60
+{
+    int mArr00[10]; // 0x00..0x24
+};
+
+UnkObj1BEB60 *func_001BEB60(int arg0)
+{
+    UnkObj1BEB60 *p = (UnkObj1BEB60 *)MemAlloc1BD958(0x28);
+    if (p != 0)
+    {
+        p->mArr00[6] = arg0;
+        p->mArr00[0] = 0;
+        p->mArr00[1] = 0;
+        p->mArr00[2] = 0;
+        p->mArr00[3] = 0;
+        p->mArr00[4] = 0;
+        p->mArr00[5] = 0;
+        p->mArr00[7] = 0;
+        p->mArr00[8] = 0;
+        p->mArr00[9] = 0;
+    }
+    return p;
+}

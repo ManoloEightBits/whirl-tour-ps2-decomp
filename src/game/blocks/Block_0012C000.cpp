@@ -447,3 +447,17 @@ void func_0012CB58(UnkObj12CAD0 *arg0)
     }
 }
 
+struct UnkObj12F2A8
+{
+    char pad00[0x98];
+    int mCount98;   // 0x98
+    int mArr9C[10]; // 0x9C
+    int mArrC4[10]; // 0xC4
+};
+
+void func_0012F2A8(UnkObj12F2A8 *arg0, int arg1, int arg2)
+{
+    arg0->mArrC4[arg0->mCount98] = arg2;
+    arg0->mArr9C[arg0->mCount98++] = arg1;
+}
+

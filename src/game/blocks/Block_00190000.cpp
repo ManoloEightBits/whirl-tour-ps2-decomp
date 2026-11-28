@@ -435,3 +435,25 @@ void func_00191410(UnkObj191350 *arg0, int arg1)
         arg0->mField30 = 0x11;
     }
 }
+
+void func_00190EE8(UnkObj191350 *arg0, int arg1)
+{
+    if (((UnkObj190D70 *)arg0)->GetField30() == 0)
+    {
+        arg0->mField48 = arg1;
+        arg0->mField30 = 1;
+        arg0->mField3C = 0;
+        arg0->mField34 = 0;
+    }
+}
+
+void func_00190F30(UnkObj191350 *arg0, int arg1)
+{
+    if (((UnkObj190D70 *)arg0)->GetField30() == 0)
+    {
+        arg0->mField48 = arg1;
+        arg0->mField30 = 2;
+        arg0->mField3C = 0;
+        arg0->mField34 = 0;
+    }
+}

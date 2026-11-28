@@ -436,3 +436,42 @@ int func_00183BA0(UnkObj183BA0 *arg0, int unused1, int unused2, UnkScene1B9 *arg
     }
     return 1;
 }
+
+void func_001BEFA0(void *, int, int); // 0x001BEFA0
+
+struct UnkSub182B40
+{
+    char pad00[0x0C];
+    void *mArr0C[1]; // 0x0C
+};
+
+void func_00182B40(UnkObj1829B8 *arg0, int arg1, int arg2, int arg3)
+{
+    if (arg0->mType10 == 0)
+    {
+        void *p = ((UnkSub182B40 *)arg0->mData94)->mArr0C[arg1];
+        if (p != 0)
+            func_001BEFA0(p, arg2, arg3);
+    }
+}
+
+void func_001BFB00(int); // 0x001BFB00
+
+struct UnkObj182BC8
+{
+    char pad00[0x08];
+    int mField08; // 0x08
+    char pad0C[0x0C];
+    int mField18; // 0x18
+    int mField1C; // 0x1C
+};
+
+void func_00182BC8(UnkObj182BC8 *arg0)
+{
+{
+    func_001BFB00(arg0->mField08);
+    arg0->mField18 = 0;
+    arg0->mField1C = 0;
+    arg0->mField08 = 0;
+}
+}

@@ -216,3 +216,42 @@ UnkObj130938 *CreateDialog130960(int arg0, int arg1, int arg2, void *arg3, int a
     }
     return obj;
 }
+
+struct UnkEntry130090
+{
+    int mField00;     // 0x00
+    int mField04;     // 0x04
+    int mField08;     // 0x08
+    int mCount0C;     // 0x0C
+    int mArr10[0x20]; // 0x10..0x8C
+    int mField90;     // 0x90
+    int mField94;     // 0x94
+};
+
+extern UnkEntry130090 data_002B11E8[];
+extern int data_0025E1A4;
+
+void func_00130090(int arg0, int arg1, int arg2, const int *arg3, int arg4, int arg5)
+{
+    UnkEntry130090 *e = &data_002B11E8[data_0025E1A4++];
+    e->mField00 = arg0;
+    e->mField04 = arg1;
+    e->mField08 = 0;
+    e->mCount0C = arg2;
+    for (int i = 0; i < arg2; i++)
+        e->mArr10[i] = arg3[i];
+    e->mField90 = arg4;
+    e->mField94 = arg5;
+}
+
+void func_00130050(UnkEntry130090 *arg0, int arg1, int arg2, int arg3, const int *arg4, int arg5, int arg6)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = 0;
+    arg0->mCount0C = arg3;
+    for (int i = 0; i < arg3; i++)
+        arg0->mArr10[i] = arg4[i];
+    arg0->mField90 = arg5;
+    arg0->mField94 = arg6;
+}

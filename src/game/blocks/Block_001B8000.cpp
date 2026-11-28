@@ -510,7 +510,6 @@ struct UnkObj1B8F40
 
 void func_001B8F40(UnkObj1B8F40 *arg0, int arg1, UnkObj1B6F00 *arg2, int arg3, int arg4, f32 arg5)
 {
-{
     struct Sub { UnkObj1B6F00 *s0; int s4; int s8; int sC; f32 s10; f32 s14; int s18; int s1C; f32 s20; int s24; };
     Sub *sub = (Sub *)&arg0->mSub0C;
     arg0->mSub0C = arg2;
@@ -534,5 +533,48 @@ void func_001B8F40(UnkObj1B8F40 *arg0, int arg1, UnkObj1B6F00 *arg2, int arg3, i
     sub->s1C = 0;
     sub->s24 = 0;
     arg0->mSub0C->Method1B6F00();
+}
+
+UnkArray1BB0D0 *ArrayCreate1BB0E0(int arg0)
+{
+    UnkArray1BB0D0 *arr = (UnkArray1BB0D0 *)MemAlloc1BD958(0x10);
+    if (arr != 0)
+    {
+        arr->mStride00 = arg0;
+        arr->mField4 = 0;
+        arr->mCount08 = 0;
+        arr->mData0C = 0;
+    }
+    return arr;
+}
+
+struct UnkObj1B8BF0
+{
+    UnkObj1B6F00 *mSub00; // 0x00
+    int mField04;         // 0x04
+    int mField08;         // 0x08
+    f32 mField0C;         // 0x0C
+    f32 mField10;         // 0x10
+    f32 mField14;         // 0x14
+    int mField18;         // 0x18
+    int mField1C;         // 0x1C
+    f32 mField20;         // 0x20
+    int mField24;         // 0x24
+};
+
+void func_001B8BF0(UnkObj1B8BF0 *arg0, UnkObj1B6F00 *arg1, int arg2, int arg3, int arg4, f32 arg5, f32 arg6, f32 arg7)
+{
+{
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+    arg0->mField0C = arg5;
+    arg0->mField10 = arg6;
+    arg0->mField14 = arg7;
+    arg0->mField18 = arg4;
+    arg0->mField20 = 0.00001f;
+    arg0->mSub00 = arg1;
+    arg0->mField1C = 0;
+    arg0->mField24 = 0;
+    arg1->Method1B6F00();
 }
 }
