@@ -3,8 +3,8 @@
 // Functions of 0x001A8000..0x001ABFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_001A6780(); // 0x001A6780
-void func_001AB8C8(); // 0x001AB8C8
+void func_001A6780();    // 0x001A6780
+void SOUND_Init_EE_DTS(); // 0x001AB8C8
 
 u32 func_001A9370(int arg0)
 {
@@ -13,7 +13,7 @@ u32 func_001A9370(int arg0)
 
 int func_001AB370()
 {
-    func_001AB8C8();
+    SOUND_Init_EE_DTS();
     return 0;
 }
 
@@ -43,28 +43,28 @@ int UnkObj1A9768::GetField8()
 
 extern "C" int printf(const char *, ...);
 
-void func_001AA4B0()
+void SOUND_SetDTSMode()
 {
     printf("ERROR: SOUND_SetDTSMode\n");
-    func_001AB8C8();
+    SOUND_Init_EE_DTS();
 }
 
-void func_001AB430()
+void SOUND_CreateDTS_RPCThread()
 {
     printf("ERROR: SOUND_CreateDTS_RPCThread\n");
-    func_001AB8C8();
+    SOUND_Init_EE_DTS();
 }
 
-void func_001ABE60()
+void SOUND_DTS_Thread()
 {
     printf("ERROR: SOUND_DTS_Thread\n");
-    func_001AB8C8();
+    SOUND_Init_EE_DTS();
 }
 
 extern int data_002795B0;
 extern int data_002795B4;
 
-void func_001AA1C0(s16 arg0)
+void SOUND_StartCommand(s16 arg0)
 {
     if (data_002795B4 != -1)
     {
@@ -77,14 +77,14 @@ void func_001AA1C0(s16 arg0)
     data_002795B0 = 0;
 }
 
-int func_001AA6C0()
+int SOUND_GetDTSStatus()
 {
     printf("ERROR: SOUND_GetDTSStatus\n");
-    func_001AB8C8();
+    SOUND_Init_EE_DTS();
     return 0;
 }
 
-void func_001AB8C8()
+void SOUND_Init_EE_DTS()
 {
     printf("ERROR: SOUND_Init_EE_DTS\n");
     printf("DTS not enabled. Set SOUND_DTS_ENABLE to 1 (in Sound.C)\n");
