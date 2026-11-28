@@ -132,3 +132,38 @@ void func_0018F960(UnkObj18F920 *arg0, const Vec3f *arg1)
     v->y = arg1->y;
     v->z = arg1->z;
 }
+
+void *MemAlloc1BD958(int); // 0x001BD958
+
+struct UnkObj18F9A0
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    f32 mField08; // 0x08
+    int mField0C; // 0x0C
+    int mField10; // 0x10
+    int mField14; // 0x14
+    int mField18; // 0x18
+    int mField1C; // 0x1C
+    int mField20; // 0x20
+    int mField24; // 0x24
+};
+
+UnkObj18F9A0 *func_0018F9A0(int arg0, int arg1, int arg2)
+{
+    UnkObj18F9A0 *p = (UnkObj18F9A0 *)MemAlloc1BD958(0x28);
+    if (p != 0)
+    {
+        p->mField14 = arg0;
+        p->mField08 = 0.016666668f;
+        p->mField18 = arg1;
+        p->mField20 = arg2;
+        p->mField00 = 0;
+        p->mField04 = 0;
+        p->mField0C = 0;
+        p->mField10 = 0;
+        p->mField1C = 0;
+        p->mField24 = 0;
+    }
+    return p;
+}

@@ -19,7 +19,9 @@ void func_00158F88()
 // UnkObj158860 (0x00158860..0x00158888): no RTTI; its layout is the fields these methods use.
 struct UnkObj158860
 {
-    char field_0x0[0x3C];
+    char field_0x0[0x2C];
+    int mField2C;                // 0x2C
+    char field_0x30[0xC];
     int mField3C;                // 0x3C
     int mField40;                // 0x40
     int mField44;                // 0x44
@@ -101,4 +103,15 @@ void func_00158678(void *arg0, int arg1)
     Release198F38(obj->mField00);
     if (arg1 & 1)
         __builtin_delete(obj);
+}
+
+int func_00158810(UnkObj158860 *arg0, int arg1)
+{
+    if (arg0->Method158860() != 0)
+    {
+        arg0->mField2C = arg1;
+        arg0->Method158870(5);
+        return 1;
+    }
+    return 0;
 }

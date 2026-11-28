@@ -456,3 +456,33 @@ void func_0014C940(void *arg0)
 {
     qsort((char *)arg0 + 0x14, 0xB, 0xC, (int (*)(const void *, const void *))func_0014C910);
 }
+
+struct UnkNode;
+void func_00194F90(UnkNode *); // 0x00194F90
+
+struct UnkSub14F730
+{
+    char pad00[0x4C];
+    f32 mField4C; // 0x4C
+};
+
+struct UnkObj14F730
+{
+    char pad00[0x10];
+    UnkSub14F730 *mSub10; // 0x10
+    char pad14[0x5C];
+    f32 mField70;          // 0x70
+};
+
+void func_0014F730(UnkObj14F730 *arg0, UnkNode *arg1, int arg2)
+{
+    switch (arg2)
+    {
+    case 4:
+        arg0->mField70 = arg0->mSub10->mField4C;
+        return;
+    case 5:
+        ((void (*)())func_00194F90)();
+        break;
+    }
+}

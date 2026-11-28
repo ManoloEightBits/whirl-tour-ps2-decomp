@@ -408,3 +408,42 @@ void func_0012EE48(Pickup *arg0)
     func_0012EEB8((int *)GetMgr12EB98(), (int)arg0);
 }
 
+void func_001AF3F8(u8 *, int, Vec4f *); // 0x001AF3F8
+void func_001AF480(u8 *, int, Vec4f *); // 0x001AF480
+void func_001AF508(u8 *, int, Vec4f *); // 0x001AF508
+void func_001B39A8(u8 *, Vec4f *, int); // 0x001B39A8
+
+void func_0012E2D8(UnkObj12E280 *arg0, int arg1, int arg2)
+{
+    Vec4f sp0;
+    func_001AF3F8(arg0->mFieldC0, arg1, &sp0);
+    func_001B39A8(arg0->mSub40, &sp0, arg2);
+}
+
+void func_0012E320(UnkObj12E280 *arg0, int arg1, int arg2)
+{
+    Vec4f sp0;
+    func_001AF480(arg0->mFieldC0, arg1, &sp0);
+    func_001B39A8(arg0->mSub40, &sp0, arg2);
+}
+
+void func_0012E368(UnkObj12E280 *arg0, int arg1, int arg2)
+{
+    Vec4f sp0;
+    func_001AF508(arg0->mFieldC0, arg1, &sp0);
+    func_001B39A8(arg0->mSub40, &sp0, arg2);
+}
+
+void func_001BD818(UnkObj1BD870 *); // 0x001BD818
+
+void func_0012CB58(UnkObj12CAD0 *arg0)
+{
+    func_001BD818(arg0->mField94);
+    arg0->mArr00[0] = 0;
+    arg0->mArr00[1] = 0;
+    for (int i = 0x22; i >= 0; i--)
+    {
+        arg0->mArr00[i + 2] = 0;
+    }
+}
+

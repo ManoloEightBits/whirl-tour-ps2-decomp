@@ -188,3 +188,52 @@ void func_001C59C0(f32 *out, const f32 *in)
     out[7] *= invDet;
     out[8] *= invDet;
 }
+
+int func_001C4610(UnkObj1C43F0 *arg0, UnkObj1C43F0 *arg1)
+{
+    int ret = 0;
+    Vec3f *p0 = (Vec3f *)&arg0->mA04;
+    Vec3f *p1 = (Vec3f *)&arg1->mA04;
+    if (fabsf(arg0->mA04 - arg1->mA04) < 0.0001f &&
+        fabsf(p0->y - p1->y) < 0.0001f &&
+        fabsf(p0->z - p1->z) < 0.0001f)
+    {
+        ret = 1;
+    }
+    return ret;
+}
+
+struct UnkObj1C42E8
+{
+    char pad00[0x28];
+    Vec3f mVec28; // 0x28
+};
+
+void func_001C42E8(UnkObj1C42E8 *arg0, u32 arg1, f32 x, f32 y, f32 z)
+{
+    switch (arg1)
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+        break;
+    case 9:
+    {
+        Vec3f *v = &arg0->mVec28;
+        arg0->mVec28.x = x;
+        v->y = y;
+        v->z = z;
+        break;
+    }
+    }
+}

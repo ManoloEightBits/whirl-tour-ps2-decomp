@@ -392,7 +392,6 @@ struct UnkObj151290
 
 void func_00151290(UnkObj151290 *arg0)
 {
-{
     for (u32 i = 0; i < 0xD; i++)
     {
         UnkObj151978 *cur = arg0->mArr94[i];
@@ -427,4 +426,19 @@ void func_00151290(UnkObj151290 *arg0)
         }
     }
 }
+
+void func_00151C30(UnkObj151290 *arg0)
+{
+    for (u32 i = 0; i < 0xD; i++)
+    {
+        UnkObj151978 *p = arg0->mArr94[i];
+        if (p != 0)
+        {
+            MemFree1BD978(p->mArr0C);
+            MemFree1BD978(p->mField08);
+            MemFree1BD978(p);
+        }
+    }
+    MemFree1BD978(arg0);
+    data_0025E73C = 0;
 }

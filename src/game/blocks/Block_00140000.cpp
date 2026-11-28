@@ -581,3 +581,24 @@ void func_00141310(int arg0)
     }
 }
 
+void MemFree1BD978(void *); // 0x001BD978
+
+void func_00141A50(UnkEffect1424 *arg0)
+{
+    if (arg0->mField24 != 0)
+    {
+        MemFree1BD978((void *)arg0->mField24);
+        arg0->mField24 = 0;
+        arg0->mField2C &= ~0x20;
+    }
+    if (arg0->mField2C & 4)
+    {
+        if (!(arg0->mField2C & 0x10) && arg0 != 0)
+        {
+            arg0->mField2C |= 0x10;
+            ((void (*)(void *))func_00142400)(arg0);
+            __builtin_delete(arg0);
+        }
+    }
+}
+

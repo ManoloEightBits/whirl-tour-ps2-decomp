@@ -836,3 +836,20 @@ int func_001BDA88(UnkObj1BDA88 *arg0, void *arg1)
     }
     return ret;
 }
+
+void func_001BDE60(UnkObj1BDCF8 *arg0, f32 arg1)
+{
+    arg0->mField00 = 0.0f;
+    arg0->mField04 = arg1;
+    f32 hi = arg0->mField00;
+    if (arg1 >= 1.0f)
+    {
+        do
+        {
+            arg1 -= 1.0f;
+            hi += 1.0f;
+        } while (arg1 >= 1.0f);
+        arg0->mField00 = hi;
+        arg0->mField04 = arg1;
+    }
+}

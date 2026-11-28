@@ -197,3 +197,22 @@ void func_00130B50(UnkObj130B50 *arg0, int arg1)
 {
     arg0->mArr10[arg1].mFlags00 &= ~2;
 }
+
+void *MemAlloc1BD958(int); // 0x001BD958
+
+UnkObj130938 *CreateDialog130960(int arg0, int arg1, int arg2, void *arg3, int arg4)
+{
+    UnkObj130938 *obj = (UnkObj130938 *)MemAlloc1BD958(0x20);
+    if (obj != 0)
+    {
+        obj->mField00 = arg0;
+        obj->mField04 = arg1;
+        obj->mField0C = arg2;
+        obj->mField10 = (int)arg3;
+        obj->mField14 = arg4;
+        obj->mField08 = 0;
+        obj->mField18 = 0;
+        obj->mField1C = 0;
+    }
+    return obj;
+}

@@ -381,3 +381,24 @@ void UnkObj1C0FF8::Method1C0FF8()
     this->mField00 = 0;
 }
 
+struct UnkObj1C3FF8
+{
+    f32 mField00;   // 0x00
+    int mField04;   // 0x04
+    int mField08;   // 0x08
+    int mField0C;   // 0x0C
+    f32 mField10;   // 0x10
+    int mArr14[3];  // 0x14..0x1C
+};
+
+void func_001C3FF8(UnkObj1C3FF8 *arg0, int arg1, f32 arg2)
+{
+    arg0->mField04 = arg1;
+    arg0->mField00 = arg2;
+    arg0->mField10 = 50.0f;
+    arg0->mField08 = 0;
+    arg0->mField0C = 0;
+    for (u32 i = 0; i < 3; i++)
+        arg0->mArr14[i] = 0;
+}
+

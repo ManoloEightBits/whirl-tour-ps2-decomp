@@ -308,3 +308,38 @@ void func_00135A70(UnkObj135A70 *arg0, int unused, int arg2)
     arg0->mArrE8[idx] = 1;
 }
 
+struct UnkObj1359D0
+{
+    char pad00[0xD0];
+    int mArrD0[5]; // 0xD0
+    int mFieldE4;  // 0xE4
+};
+
+void func_001359D0(UnkObj1359D0 *arg0, int unused, int arg2)
+{
+    int idx = 0;
+    switch (arg2)
+    {
+    case 14:
+        idx = 0;
+        break;
+    case 15:
+        idx = 1;
+        break;
+    case 16:
+        idx = 2;
+        break;
+    case 17:
+        idx = 3;
+        break;
+    case 18:
+        idx = 4;
+        break;
+    }
+    if (arg0->mArrD0[idx] == 0)
+    {
+        arg0->mArrD0[idx] = 1;
+        arg0->mFieldE4 = 1;
+    }
+}
+

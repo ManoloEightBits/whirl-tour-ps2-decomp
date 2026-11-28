@@ -123,3 +123,21 @@ void UnkObj1B0F60::Method1B0F60(int a)
     mField04 = 0;
     mField08 = a;
 }
+
+struct UnkObj1B2720
+{
+    Vec3f mMin00; // 0x00
+    Vec3f mMax0C; // 0x0C
+};
+
+void func_001B2720(UnkObj1B2720 *arg0, f32 r)
+{
+    f32 neg = -r;
+    arg0->mMin00.x += neg;
+    arg0->mMin00.y += neg;
+    arg0->mMin00.z += neg;
+    Vec3f *maxp = &arg0->mMax0C;
+    arg0->mMax0C.x += r;
+    maxp->y += r;
+    maxp->z += r;
+}

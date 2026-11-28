@@ -364,12 +364,21 @@ void func_00191510(int arg0, int arg1)
 
 struct UnkSub191350
 {
-    char pad00[0x4C];
+    int mField00;
+    char pad04[0x48];
 };
 
 struct UnkObj191350
 {
-    char pad00[0x3480];
+    char pad00[0x30];
+    int mField30;                // 0x30
+    int mField34;                // 0x34
+    char pad38[0x04];
+    int mField3C;                // 0x3C
+    int mField40;                // 0x40
+    int mField44;                // 0x44
+    int mField48;                // 0x48
+    char pad4C[0x3434];
     int mCount3480;              // 0x3480
     char pad3484[0x48];
     UnkSub191350 mItems34CC[1];  // 0x34CC (val at +0x4C -> +0x34CC)
@@ -391,4 +400,38 @@ int func_00191350(UnkObj191350 *arg0)
         } while (n != 0);
     }
     return sum;
+}
+
+void func_00191380(UnkObj191350 *arg0, int arg1)
+{
+    if (arg0->mCount3480 != 0 && ((UnkObj190D70 *)arg0)->GetField30() == 0)
+    {
+        arg0->mField48 = arg1;
+        arg0->mField44 = 0;
+        arg0->mField40 = 0;
+        for (int i = 0; i < arg0->mCount3480; i++)
+        {
+            arg0->mField40 += arg0->mItems34CC[i].mField00;
+        }
+        arg0->mField34 = 0;
+        arg0->mField3C = 0;
+        arg0->mField30 = 7;
+    }
+}
+
+void func_00191410(UnkObj191350 *arg0, int arg1)
+{
+    if (arg0->mCount3480 != 0 && ((UnkObj190D70 *)arg0)->GetField30() == 0)
+    {
+        arg0->mField48 = arg1;
+        arg0->mField44 = 0;
+        arg0->mField40 = 0;
+        for (int i = 0; i < arg0->mCount3480; i++)
+        {
+            arg0->mField40 += arg0->mItems34CC[i].mField00;
+        }
+        arg0->mField34 = 0;
+        arg0->mField3C = 0;
+        arg0->mField30 = 0x11;
+    }
 }
