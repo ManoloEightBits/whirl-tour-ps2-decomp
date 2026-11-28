@@ -124,3 +124,67 @@ void func_001C4C38(UnkObj1C4C38 *arg0, UnkObj1C4C38 *arg1, f32 *out, f32 t)
     f32 a = arg0->mField04;
     *out = a + t * (arg1->mField04 - a);
 }
+
+struct UnkObj1C43F0
+{
+    int mField00; // 0x00
+    f32 mA04;     // 0x04
+    f32 mA08;     // 0x08
+    f32 mA0C;     // 0x0C
+    f32 mA10;     // 0x10
+    Vec3f mPos14; // 0x14
+};
+
+int func_001C43F0(UnkObj1C43F0 *arg0, UnkObj1C43F0 *arg1)
+{
+    int ret = 0;
+    int posEq = 0;
+    Vec3f *p0 = &arg0->mPos14;
+    Vec3f *p1 = &arg1->mPos14;
+    if (fabsf(arg0->mPos14.x - arg1->mPos14.x) < 0.0001f &&
+        fabsf(p0->y - p1->y) < 0.0001f &&
+        fabsf(p0->z - p1->z) < 0.0001f)
+    {
+        posEq = 1;
+    }
+    if (posEq != 0 &&
+        fabsf(arg0->mA04 - arg1->mA04) < 0.0001f &&
+        fabsf(arg0->mA08 - arg1->mA08) < 0.0001f &&
+        fabsf(arg0->mA0C - arg1->mA0C) < 0.0001f &&
+        fabsf(arg0->mA10 - arg1->mA10) < 0.0001f)
+    {
+        ret = 1;
+    }
+    return ret;
+}
+
+void func_001C59C0(f32 *out, const f32 *in)
+{
+    f32 c00 = in[4] * in[8] - in[5] * in[7];
+    out[0] = c00;
+    out[3] = in[5] * in[6] - in[3] * in[8];
+    out[6] = in[3] * in[7] - in[4] * in[6];
+    f32 c01 = in[7] * in[2] - in[8] * in[1];
+    out[1] = c01;
+    out[4] = in[8] * in[0] - in[6] * in[2];
+    out[7] = in[6] * in[1] - in[7] * in[0];
+    f32 c02 = in[1] * in[5] - in[2] * in[4];
+    out[2] = c02;
+    out[5] = in[2] * in[3] - in[0] * in[5];
+    out[8] = in[0] * in[4] - in[1] * in[3];
+    f32 det = in[0] * c00 + in[3] * c01 + in[6] * c02;
+    f32 invDet;
+    if (det != 0.0f)
+        invDet = 1.0f / det;
+    else
+        invDet = 1e7f;
+    out[0] *= invDet;
+    out[1] *= invDet;
+    out[2] *= invDet;
+    out[3] *= invDet;
+    out[4] *= invDet;
+    out[5] *= invDet;
+    out[6] *= invDet;
+    out[7] *= invDet;
+    out[8] *= invDet;
+}

@@ -498,3 +498,78 @@ void func_00195AD0(UnkObj195AD0 *arg0)
         arg0->mPtr28 = p20 + arg0->mCount18 * 2;
     }
 }
+
+struct UnkElem194D20
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+    int mField10;
+};
+
+struct UnkObj194D20
+{
+    int mField00;     // 0x00
+    int mField04;     // 0x04
+    int mField08;     // 0x08
+    int mField0C;     // 0x0C
+    int mField10;     // 0x10
+    int mField14;     // 0x14
+    int mField18;     // 0x18
+    Vec3f mVec1C;     // 0x1C
+    Vec3f mVec28;     // 0x28
+    Vec3f mVec34;     // 0x34
+    int mField40;     // 0x40
+    f32 mField44;     // 0x44
+    int mField48;     // 0x48
+    f32 mField4C;     // 0x4C
+    int mField50;     // 0x50
+    UnkElem194D20 mArr54[5]; // 0x54..0xB7
+    f32 mFieldB8;     // 0xB8
+    f32 mFieldBC;     // 0xBC
+    int mFieldC0;     // 0xC0
+    int mFieldC4;     // 0xC4
+    int mFieldC8;     // 0xC8
+};
+
+void func_00194D20(UnkObj194D20 *arg0)
+{
+    arg0->mField00 = 0;
+    arg0->mField4C = 10.0f;
+    arg0->mField04 = 0;
+    arg0->mField08 = 0;
+    arg0->mField0C = 0;
+    arg0->mField10 = 0;
+    arg0->mField40 = 0;
+    arg0->mField44 = 1.0f;
+    arg0->mField48 = 0;
+    arg0->mField50 = 0;
+    arg0->mField14 = 0;
+    arg0->mField18 = 0;
+    arg0->mFieldB8 = 1.0f;
+    arg0->mFieldBC = 1.0f;
+    arg0->mFieldC0 = 0;
+    arg0->mFieldC4 = 0;
+    Vec3f *v1 = &arg0->mVec1C;
+    arg0->mVec1C.x = 0.0f;
+    v1->y = 0.0f;
+    v1->z = 0.0f;
+    Vec3f *v2 = &arg0->mVec28;
+    arg0->mVec28.x = 0.0f;
+    v2->y = 0.0f;
+    v2->z = 0.0f;
+    Vec3f *v3 = &arg0->mVec34;
+    arg0->mVec34.x = 1.0f;
+    v3->y = 1.0f;
+    v3->z = 0.0f;
+    for (u32 i = 0; i < 5; i++)
+    {
+        arg0->mArr54[i].mField10 = 0;
+        arg0->mArr54[i].mField00 = 0;
+        arg0->mArr54[i].mField04 = 0;
+        arg0->mArr54[i].mField08 = 0;
+        arg0->mArr54[i].mField0C = 0;
+    }
+    arg0->mFieldC8 = 0;
+}

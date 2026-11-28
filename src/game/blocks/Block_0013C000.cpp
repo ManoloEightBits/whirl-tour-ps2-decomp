@@ -85,3 +85,40 @@ void func_0013FA58(int arg0, int arg1)
     value = arg1;
     func_001BB250(data_0025E5C4, &value);
 }
+
+int func_00155508();         // 0x00155508
+void func_00119120(int);     // 0x00119120
+void func_00155558(int);     // 0x00155558
+
+struct UnkCtx13FDF0
+{
+    char pad00[0x364];
+    int mField364; // 0x364
+};
+
+struct UnkData13FDF0
+{
+    char pad00[0x20A];
+    s16 mField20A; // 0x20A
+};
+
+struct UnkObj13FDF0
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+};
+
+extern UnkCtx13FDF0 *gGameCtx262250;
+extern UnkData13FDF0 *data_0025E5DC;
+
+void func_0013FDF0(UnkObj13FDF0 *arg0, int arg1)
+{
+    if (gGameCtx262250->mField364 != 0 && func_00155508() != 0)
+    {
+        arg0->mField04 = arg1;
+        func_00119120(arg1);
+        func_00155558(1);
+        if (data_0025E5DC != 0)
+            data_0025E5DC->mField20A = 1;
+    }
+}

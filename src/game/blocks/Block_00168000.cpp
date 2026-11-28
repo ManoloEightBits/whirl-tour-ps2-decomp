@@ -141,3 +141,16 @@ void func_001689C0(UnkObj1689C0 *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+extern "C" void *__builtin_new(unsigned int);
+
+void func_00168CD8()
+{
+    if (data_002624B0 == 0)
+    {
+        int *p = (int *)__builtin_new(4);
+        int arr = ArrayCreate1BB0E0(4);
+        do { data_002624B0 = p; } while (0);
+        *p = arr;
+    }
+}

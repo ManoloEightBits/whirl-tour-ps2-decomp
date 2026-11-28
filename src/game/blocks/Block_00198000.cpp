@@ -800,3 +800,25 @@ void func_0019A6F0(void *arg0)
         }
     }
 }
+
+void func_00197D98();            // 0x00197D98
+void func_00197998(void *, f32); // 0x00197998
+extern f32 data_002659C8;
+extern f32 data_002659CC;
+
+struct UnkObj1980E8
+{
+    char pad00[0x0C];
+    u8 mSub0C[0x18]; // 0x0C
+    f32 mField24;    // 0x24
+};
+
+void func_001980E8(UnkObj1980E8 *arg0, f32 arg1)
+{
+    arg0->mField24 = arg1;
+    func_00197D98();
+    data_002659C8 = -1.0f;
+    data_002659CC = 1.0f;
+    func_00197998(arg0, arg1);
+    func_00197998(arg0->mSub0C, arg1);
+}

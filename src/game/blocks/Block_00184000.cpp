@@ -440,3 +440,95 @@ void func_00186178(UnkObj186178 *arg0, f32 dt)
     arg0->mSub00->Method187728(arg0->mField2B8);
     func_00186430(arg0->mSub00, dt);
 }
+
+extern "C" void *__builtin_new(unsigned int);
+extern "C" void *__builtin_vec_new(unsigned int);
+extern "C" void __builtin_vec_delete(void *);
+extern "C" void __builtin_delete(void *);
+UnkObj187700 *func_001862F8(void *); // 0x001862F8
+void Release198F38(void *);           // 0x00198F38
+
+struct UnkObj185828
+{
+    UnkObj187700 *mSub00; // 0x00
+    int mField04;         // 0x04
+    void *mField08;       // 0x08
+    int mArr0C[0x51];     // 0x0C..0x14C
+    int mArr150[0x51];    // 0x150..0x290
+    int mField294;        // 0x294
+    int mField298;        // 0x298
+    int mField29C;        // 0x29C
+    int mField2A0;        // 0x2A0
+    int mField2A4;        // 0x2A4
+    int mField2A8;        // 0x2A8
+    int mField2AC;        // 0x2AC
+    int mField2B0;        // 0x2B0
+    int mField2B4;        // 0x2B4
+    int mField2B8;        // 0x2B8
+    int mField2BC;        // 0x2BC
+    int mBuf2C0[1];       // 0x2C0
+    int mField2C4;        // 0x2C4
+    char pad2C8[0x04];
+    int mBuf2CC[1];       // 0x2CC
+    int mField2D0;        // 0x2D0
+    char pad2D4[0x04];
+    int mBuf2D8[1];       // 0x2D8
+    int mField2DC;        // 0x2DC
+    char pad2E0[0x04];
+    int mBuf2E4[1];       // 0x2E4
+    int mField2E8;        // 0x2E8
+};
+
+UnkObj185828 *func_00185828(UnkObj185828 *arg0)
+{
+{
+    void *buf = __builtin_vec_new(0x140);
+    arg0->mField04 = 0;
+    arg0->mField294 = 0;
+    arg0->mField298 = 0;
+    arg0->mField29C = 0;
+    arg0->mField2A4 = 0;
+    arg0->mField2A8 = 0;
+    arg0->mField2AC = 0;
+    arg0->mField2B0 = -1;
+    arg0->mField2A0 = 0;
+    arg0->mField2B4 = 0;
+    arg0->mField2B8 = 0;
+    arg0->mField2BC = 0;
+    arg0->mField08 = buf;
+    memset(arg0->mBuf2C0, 0, 0xC);
+    memset(arg0->mBuf2D8, 0, 0xC);
+    memset(arg0->mBuf2CC, 0, 0xC);
+    memset(arg0->mBuf2E4, 0, 0xC);
+    arg0->mField2C4 = -1;
+    arg0->mField2DC = -1;
+    arg0->mField2D0 = -1;
+    arg0->mField2E8 = -1;
+    for (int i = 0; i <= 0x50; i++)
+    {
+        arg0->mArr0C[i] = 0;
+        arg0->mArr150[i] = 0;
+    }
+    arg0->mSub00 = func_001862F8(__builtin_new(0x94));
+    return arg0;
+}
+}
+
+struct UnkObj1873B8
+{
+    void *mField00; // 0x00
+    void *mField04; // 0x04
+    char pad08[0x80];
+    void *mField88; // 0x88
+};
+
+void func_001873B8(UnkObj1873B8 *arg0, int arg1)
+{
+    if (arg0->mField00 != 0)
+        __builtin_vec_delete(arg0->mField00);
+    if (arg0->mField04 != 0)
+        __builtin_vec_delete(arg0->mField04);
+    Release198F38(arg0->mField88);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

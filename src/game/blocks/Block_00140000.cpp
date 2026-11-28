@@ -558,3 +558,26 @@ void func_001433C8(void *arg0)
     ((void (*)(int))func_001A6458)(func_00142E58(data_0025E5E0, arg0)->mField08);
 }
 
+void func_001430E0(void *);                    // 0x001430E0
+void func_001B9A98(int, int);                  // 0x001B9A98
+
+void func_00141220(int arg0)
+{
+    int *p = func_001B9978(data_0025E5E0[3], arg0);
+    if (p != 0)
+    {
+        ((UnkObj143538 *)p)->Method143538();
+        func_001B9A98(data_0025E5E0[3], arg0);
+    }
+}
+
+void func_00141310(int arg0)
+{
+    int *p = func_001B9978(data_0025E5E0[3], arg0);
+    if (p != 0)
+    {
+        func_001430E0(p);
+        func_001B9A98(data_0025E5E0[3], arg0);
+    }
+}
+

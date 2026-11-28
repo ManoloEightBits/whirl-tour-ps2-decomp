@@ -809,3 +809,30 @@ void func_001BF5D8(int arg0)
         data_0027B6D0->mField08 = tmp;
     }
 }
+
+struct UnkObj1BDA88
+{
+    int mField00; // 0x00
+    char pad04[0x04];
+    u32 mField08; // 0x08
+    int mField0C; // 0x0C
+    char pad10[0x04];
+    u32 mField14; // 0x14
+    u32 mField18; // 0x18
+};
+
+int func_001BDA88(UnkObj1BDA88 *arg0, void *arg1)
+{
+    int ret = 0;
+    if (arg0->mField00 != 0)
+    {
+        u32 p = arg0->mField08;
+        int sz = arg0->mField0C;
+        u32 src = p - sz;
+        if (src < arg0->mField14)
+            src = arg0->mField18 - sz;
+        memcpy(arg1, (void *)src, sz);
+        ret = 1;
+    }
+    return ret;
+}

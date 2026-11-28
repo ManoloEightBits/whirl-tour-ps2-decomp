@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "game/FEScreen.h"
+#include "game/GL.h"
 
 // Functions of 0x00164000..0x00167FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -52,7 +53,8 @@ struct UnkArg166368
 
 struct UnkSub166368
 {
-    char pad00[0x28];
+    unsigned int mTexId00; // 0x00
+    char pad04[0x24];
     f32 mField28; // 0x28
 };
 
@@ -65,7 +67,10 @@ struct UnkObj166368
     u8 mField08;        // 0x08
     char pad09[0x01];
     u8 mField0A;        // 0x0A
-    char pad0B[0x0D];
+    char pad0B[0x01];
+    const void *mVerts0C; // 0x0C
+    const void *mTex10;   // 0x10
+    const void *mColor14; // 0x14
     f32 mField18;       // 0x18
     int mField1C;       // 0x1C
     int mField20;       // 0x20
@@ -171,4 +176,44 @@ void func_00164E68(UnkObj164E68 *arg0, int arg1)
     PhysicsRelease1F3A70(arg0->mField100);
     if (arg1 & 1)
         __builtin_delete(arg0);
+}
+
+void func_00166418(UnkObj166368 *arg0)
+{
+    int sp0;
+    if (arg0->mFlags00 & 0x80)
+    {
+        glGetIntegerv(GL_FOG, &sp0);
+        if (sp0 != 0)
+            glDisable(GL_FOG);
+        glEnable(GL_BLEND);
+        glDepthMask(0);
+        glDisable(GL_CULL_FACE);
+        glEnable(GL_TEXTURE_2D);
+        glBindTexture(GL_TEXTURE_2D, arg0->mSub58->mTexId00);
+        glBlendFunc(1, 1);
+        glEnableClientState(GL_VERTEX_ARRAY);
+        glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+        glEnableClientState(GL_COLOR_ARRAY);
+        glVertexPointer(3, GL_FLOAT, 0, arg0->mVerts0C);
+        glTexCoordPointer(2, GL_FLOAT, 0, arg0->mTex10);
+        glColorPointer(4, GL_UNSIGNED_BYTE, 0, arg0->mColor14);
+        int start = arg0->mField04;
+        int total = arg0->mField08 * 2;
+        int n = total - start;
+        int rem = total - n;
+        glDrawArrays(GL_TRIANGLE_STRIP, start + 4, n);
+        if (rem > 0)
+            glDrawArrays(GL_TRIANGLE_STRIP, 0, rem + 4);
+        glDisableClientState(GL_VERTEX_ARRAY);
+        glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+        glDisableClientState(GL_COLOR_ARRAY);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glDisable(GL_TEXTURE_2D);
+        glEnable(GL_CULL_FACE);
+        glDepthMask(1);
+        glDisable(GL_BLEND);
+        if (sp0 != 0)
+            glEnable(GL_FOG);
+    }
 }

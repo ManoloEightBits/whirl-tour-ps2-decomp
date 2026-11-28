@@ -363,3 +363,48 @@ UnkObj12CAD0 *func_0012CAD0(int arg0)
     return obj;
 }
 
+extern "C" void *__builtin_new(unsigned int);
+void func_001B38D0(void *);     // 0x001B38D0
+void func_0012EBF8(void *);     // 0x0012EBF8
+void func_0012ED40(void *, f32); // 0x0012ED40
+void func_0012EEB8(int *, int); // 0x0012EEB8
+
+struct UnkMgr12EB98
+{
+    void *mArr00;   // 0x00
+    char pad04[0x0C];
+    u8 mSub10[0x40]; // 0x10
+    int mField50;   // 0x50
+    char pad54[0x0C];
+};
+
+static inline UnkMgr12EB98 *GetMgr12EB98()
+{
+    if (data_0025E19C == 0)
+    {
+        UnkMgr12EB98 *p = (UnkMgr12EB98 *)__builtin_new(0x60);
+        p->mArr00 = ArrayCreate1BB0E0(4);
+        func_001B38D0(p->mSub10);
+        p->mField50 = 0;
+        data_0025E19C = (int)p;
+    }
+    return (UnkMgr12EB98 *)data_0025E19C;
+}
+
+void func_0012EB98()
+{
+    func_0012EBF8(GetMgr12EB98());
+}
+
+void func_0012ECD0(f32 arg0)
+{
+    func_0012ED40(GetMgr12EB98(), arg0);
+}
+
+struct Pickup;
+
+void func_0012EE48(Pickup *arg0)
+{
+    func_0012EEB8((int *)GetMgr12EB98(), (int)arg0);
+}
+

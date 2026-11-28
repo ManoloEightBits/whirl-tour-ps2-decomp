@@ -278,3 +278,33 @@ void func_00134530(int unused, UnkObj134530 *arg1)
         func_00187A00(arg1->mField110, 3);
 }
 
+struct UnkObj135A70
+{
+    char pad00[0xE8];
+    int mArrE8[5]; // 0xE8
+};
+
+void func_00135A70(UnkObj135A70 *arg0, int unused, int arg2)
+{
+    int idx = 0;
+    switch (arg2)
+    {
+    case 14:
+        idx = 0;
+        break;
+    case 15:
+        idx = 1;
+        break;
+    case 16:
+        idx = 2;
+        break;
+    case 17:
+        idx = 3;
+        break;
+    case 18:
+        idx = 4;
+        break;
+    }
+    arg0->mArrE8[idx] = 1;
+}
+
