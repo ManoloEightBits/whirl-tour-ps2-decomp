@@ -255,3 +255,20 @@ void func_00167FB8(UnkParser *arg0, UnkObj1683F8 *arg1, char *arg2)
     if (func_001C3270__9UnkParserPCcPf(arg0, data_002A3DB8, &sp68) != 0)
         arg1->mRadius08 = sp68;
 }
+
+class AI_Vehicle
+{
+public:
+    void *func_0012CCB0(void *);
+};
+
+struct UnkObj1683C8
+{
+    char pad00[0x0C];
+    void *mField0C; // 0x0C
+};
+
+void func_001683C8(AI_Vehicle *arg0, UnkObj1683C8 *arg1)
+{
+    arg1->mField0C = arg0->func_0012CCB0(arg1->mField0C);
+}

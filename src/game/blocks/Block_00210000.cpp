@@ -99,7 +99,6 @@ u16 UnkObj211F48::GetField0() { return mField0; }
 s16 UnkObj211F48::GetFieldCb() { return mFieldC; }
 int UnkObj211F48::GetField4() { return mField4; }
 
-
 void func_00209FD8(int *); // 0x00209FD8
 
 void func_00212448(int *arg0)
@@ -131,3 +130,44 @@ void func_00211330(int arg0, int arg1)
 {
     func_0020DB00(arg0, arg1, func_002113D0());
 }
+
+void func_00211F60(int *arg0, int arg1)
+{
+    *arg0 = (*arg0 & 0x8000FFFF) | ((arg1 & 0x7FFF) << 0x10);
+}
+
+void func_00211F88(int *arg0, int arg1)
+{
+    *arg0 = (*arg0 & 0x7FFFFFFF) | (arg1 << 0x1F);
+}
+
+int func_00211FB0(int *arg0)
+{
+    return (int) (*arg0 * 2) >> 0x11;
+}
+
+u32 func_00211FC0(u32 *arg0)
+{
+    return (u32) *arg0 >> 0x1F;
+}
+
+void func_00211FD0(int *arg0, int arg1)
+{
+    *arg0 = (*arg0 & ~0xFFF) | (arg1 & 0xFFF);
+}
+
+void func_00211FF0(int *arg0, int arg1)
+{
+    *arg0 = (*arg0 & 0xFF000FFF) | ((arg1 & 0xFFF) << 0xC);
+}
+
+void func_00212018(int *arg0, int arg1)
+{
+    *arg0 = (*arg0 & 0x80FFFFFF) | ((arg1 & 0x7F) << 0x18);
+}
+
+void func_00212040(int *arg0, int arg1)
+{
+    *arg0 = (*arg0 & 0x7FFFFFFF) | (arg1 << 0x1F);
+}
+

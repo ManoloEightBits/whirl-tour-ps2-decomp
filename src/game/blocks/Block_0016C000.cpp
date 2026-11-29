@@ -24,3 +24,11 @@ void func_0016FCC8(void *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+extern "C" void func_0016F630__Fi(void *, int, int *);
+
+void func_0016F8D0(void *arg0)
+{
+    int sp0 = 0;
+    func_0016F630__Fi(arg0, 9, &sp0);
+}

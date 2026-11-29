@@ -11,7 +11,6 @@ void func_001E99B0()
 
 }
 
-
 int func_0020A060(int); // 0x0020A060
 
 struct UnkObj1E9E78
@@ -46,3 +45,4 @@ void func_001EB2F0(u8 *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+

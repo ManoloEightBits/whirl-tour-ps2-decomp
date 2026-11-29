@@ -22,7 +22,6 @@ f32 IVP_U_Float_Point::Length208178()
     return sqrtf(x * x + y * y + z * z);
 }
 
-
 extern "C" void __builtin_delete(void *);
 void func_0020A0E8(void *); // 0x0020A0E8
 void func_0020A450(void *); // 0x0020A450
@@ -105,4 +104,14 @@ void func_00208DB0(f32 *arg0, f32 arg1)
 void func_00208EE8(f32 *arg0, const f32 *arg1)
 {
     arg0[3] = -(arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2]);
+}
+
+void func_0020B0B0()
+{
+
+}
+
+void func_0020B0B8()
+{
+
 }

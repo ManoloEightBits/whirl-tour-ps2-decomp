@@ -1,5 +1,8 @@
 #include "common/types.h"
+#include "common/libc.h"
 #include "game/GL.h"
+#include "game/Parser.h"
+#include "game/UnkCommon.h"
 
 // Functions of 0x00180000..0x00183FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -468,10 +471,149 @@ struct UnkObj182BC8
 
 void func_00182BC8(UnkObj182BC8 *arg0)
 {
-{
     func_001BFB00(arg0->mField08);
     arg0->mField18 = 0;
     arg0->mField1C = 0;
     arg0->mField08 = 0;
 }
+
+int func_00181B18(const char *);   // 0x00181B18
+int func_0012E848(int);            // 0x0012E848
+extern UnkKeyword data_002635B0[]; // 0x002635B0
+
+struct ActionObjEntry
+{
+    u32 mNameCRC00; // 0x00
+    int mCmd04;     // 0x04
+    f32 mData08;    // 0x08
+    int mStage0C;   // 0x0C
+};
+
+struct ActionCallEntry
+{
+    u32 mNameCRC00; // 0x00
+    int mStage04;   // 0x04
+};
+
+struct ActionDesc
+{
+    char mName00[0x20];          // 0x00
+    s16 mType20;                 // 0x20
+    char pad22[0x02];
+    int mNumStages24;            // 0x24
+    u16 mNumObjs28;              // 0x28
+    u16 mNumCalls2A;             // 0x2A
+    ActionObjEntry mObjs2C[42];  // 0x2C (to 0x2CC)
+    char pad2CC[0x20];
+    ActionCallEntry mCalls2EC[1]; // 0x2EC
+};
+
+#ifdef NON_MATCHING
+// 0x00181D50: 2 of 219 words differ — daddu $a0, $v1, $zero vs andi $a0, $v1, 0xFFFF on u16++.
+int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
+{
+    char typeStr[0x100];
+    char objName[0x100];
+    char cmdStr[0x100];
+    char dataStr[0x100];
+    f32 dataVal;
+    int hasStages;
+
+    parser->func_001C2C78("name", (char *)name);
+    parser->func_001C2C78("type", typeStr);
+
+    s16 type;
+    if (strcmp(typeStr, "startup") == 0)
+        type = 1;
+    else if (strcmp(typeStr, "trigger") == 0)
+        type = 2;
+    else if (strcmp(typeStr, "once") == 0)
+        type = 3;
+    else
+        type = 0;
+
+    hasStages = 0;
+    strncpy(desc->mName00, name, 0x20);
+    int stage = 0;
+    desc->mType20 = type;
+    desc->mNumObjs28 = 0;
+    desc->mNumCalls2A = 0;
+    int done = 0;
+
+    while (!parser->mEof102C && !done)
+    {
+        parser->func_001C1D28(data_002635B0);
+        switch (parser->mToken14)
+        {
+        case 2:
+            hasStages = 1;
+            break;
+        case 6:
+            stage++;
+            break;
+        case 4:
+            parser->func_001C2C78("name", objName);
+            parser->func_001C2C78("cmd", cmdStr);
+            parser->func_001C3270("data", &dataVal);
+            if (strlen(objName) != 0 && strlen(cmdStr) != 0)
+            {
+                int cmd = func_00181B18(cmdStr);
+                if (cmd == 0x13)
+                {
+                    parser->func_001C2C78("data", dataStr);
+                    dataVal = (f32)func_0012E848(HashStringCRC32(dataStr));
+                }
+                u32 crc = HashStringCRC32(objName);
+                ActionObjEntry *e = &desc->mObjs2C[desc->mNumObjs28++ & 0xFFFF];
+                e->mNameCRC00 = crc;
+                e->mCmd04 = cmd;
+                e->mData08 = dataVal;
+                e->mStage0C = stage;
+            }
+            else
+            {
+                if (strlen(objName) == 0)
+                    printf("error : ActionDesc_ParseXML() : Action '%s', object has no name\n", name);
+                if (strlen(cmdStr) == 0)
+                    printf("error : ActionDesc_ParseXML() : Action '%s', object '%s', has no command\n", name, objName);
+            }
+            break;
+        case 5:
+            parser->func_001C2C78("name", objName);
+            if (strlen(objName) != 0)
+            {
+                desc->mCalls2EC[desc->mNumCalls2A].mStage04 = stage;
+                u32 crc = HashStringCRC32(objName);
+                desc->mCalls2EC[desc->mNumCalls2A++ & 0xFFFF].mNameCRC00 = crc;
+            }
+            else
+            {
+                printf("error : ActionDesc_ParseXML() : Action '%s', call has no name\n", name);
+            }
+            break;
+        case 7:
+            done = 1;
+            break;
+        default:
+            parser->func_001C2C10();
+            break;
+        }
+    }
+
+    int ok = 1;
+    if (hasStages != 0)
+    {
+        desc->mNumStages24 = stage;
+        if (stage == 0)
+        {
+            ok = 0;
+            printf("error : ActionDesc_ParseXML() : Action '%s' has stages messed up\n", name);
+        }
+    }
+    else
+    {
+        desc->mNumStages24 = 1;
+    }
+    return ok;
 }
+#endif

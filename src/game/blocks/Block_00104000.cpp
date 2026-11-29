@@ -95,3 +95,20 @@ void func_00106BB0(int unused, UnkObj106BB0 *arg1)
     func_001B49F8(&sp0, arg1->mField14C);
     func_001B42D8(node, &sp0, node);
 }
+
+struct UnkSub106E80
+{
+    char pad00[0x20];
+    int mFlags20; // 0x20
+};
+
+struct UnkObj106E80
+{
+    char pad00[0xA8];
+    UnkSub106E80 *mSubA8; // 0xA8
+};
+
+void func_00106E80(UnkObj106E80 *arg0)
+{
+    arg0->mSubA8->mFlags20 |= 0x100;
+}

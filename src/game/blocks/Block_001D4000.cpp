@@ -36,3 +36,21 @@ f32 UnkObj1D5238::GetField98() { return mField98; }
 int UnkObj1D5238::GetField4() { return mField4; }
 int UnkObj1D5238::func_001D5830() { return 1; }
 
+struct UnkObj1D64E0
+{
+    char field_0x0[0x10];
+    int mField10;             // 0x10
+    char field_0x14[0x14];
+    int mField28;             // 0x28
+    char field_0x2C[0x8];
+    int mField34;             // 0x34
+
+    int GetField28();         // 0x001D64E0
+    int GetField34();         // 0x001D64E8
+    int *GetPtr10();          // 0x001D64F0
+};
+
+int UnkObj1D64E0::GetField28() { return mField28; }
+int UnkObj1D64E0::GetField34() { return mField34; }
+int *UnkObj1D64E0::GetPtr10() { return &mField10; }
+

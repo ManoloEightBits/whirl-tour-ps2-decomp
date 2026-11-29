@@ -11,7 +11,6 @@ void func_001DC5F0()
 
 }
 
-
 #include "common/types.h"
 
 extern "C" void *__builtin_new(unsigned int);
@@ -123,3 +122,4 @@ void func_001DC688(UnkObj1DC688 *arg0)
     }
     arg0->mHead148 = 0;
 }
+

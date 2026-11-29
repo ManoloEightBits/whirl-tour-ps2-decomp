@@ -380,3 +380,24 @@ void func_00128F70(u8 *arg0, int arg1, f32 x, f32 y, f32 z)
 }
 #endif
 
+struct UnkVec128E58
+{
+    f32 x, y, z, w;
+};
+
+struct UnkObj128E58
+{
+    char pad00[0xD54];
+    UnkVec128E58 mArrD54[1]; // 0xD54
+};
+
+void func_00128E58(UnkObj128E58 *arg0, int arg1, f32 x, f32 y, f32 z, f32 w)
+{
+    u8 *base = (u8 *)(arg1 * 0x10 + (int)arg0);
+    *(f32 *)(base + 0xD54) = x;
+    UnkVec128E58 *v = (UnkVec128E58 *)(base + 0xD54);
+    v->y = y;
+    v->z = z;
+    v->w = w;
+}
+

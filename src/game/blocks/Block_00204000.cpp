@@ -16,7 +16,6 @@ f32 func_00206EE8(f32 fparg0)
     return fabsf(fparg0);
 }
 
-
 void func_00209FD8(int *); // 0x00209FD8
 
 void func_00207098(int *arg0)
@@ -90,3 +89,9 @@ f32 func_00207490(const f32 *arg0, const f32 *arg1)
 {
     return arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3];
 }
+
+int func_00206E58(int arg0)
+{
+    return arg0;
+}
+

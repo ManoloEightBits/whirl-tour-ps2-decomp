@@ -148,3 +148,22 @@ void func_0018BFA0(int arg0, int arg1, UnkObj18BFA0 *arg2)
     }
     func_001AFC18(arg0, mode, arg2->mField08);
 }
+
+struct UnkObj18B530
+{
+    char pad00[0x568];
+    int mField568; // 0x568
+    int mField56C; // 0x56C
+};
+
+int func_0018B530(UnkObj18B530 *arg0, int arg1)
+{
+    int v = arg0->mField56C;
+    if (v == 0x32)
+    {
+        arg0->mField56C = arg1;
+        arg0->mField568 = v;
+        return 1;
+    }
+    return 0;
+}

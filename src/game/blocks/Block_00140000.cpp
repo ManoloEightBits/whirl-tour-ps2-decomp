@@ -1,6 +1,7 @@
 #include "common/types.h"
 #include "common/libc.h"
 #include "game/UnkEffect.h"
+#include "game/Parser.h"
 
 // Functions of 0x00140000..0x00143FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -706,3 +707,15 @@ add_item:
     return ret;
 }
 #endif
+
+void func_00142400(UnkEffect1424 *arg0)
+{
+    func_00142428((UnkObj142428 *)data_0025E5DC, arg0);
+}
+
+void func_00143780(UnkParser *arg0, char *arg1, char *arg2)
+{
+    *arg1 = 0;
+    arg0->func_001C2C78("name", arg2);
+    arg0->func_001C2C78("file", arg1);
+}

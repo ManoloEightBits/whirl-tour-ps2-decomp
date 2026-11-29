@@ -31,7 +31,6 @@ int func_00219940(int *arg0)
     return *arg0;
 }
 
-
 void func_001FA0D0(int, void *); // 0x001FA0D0
 
 struct UnkSub218740_14
@@ -307,4 +306,9 @@ void func_0021B538(UnkObj21B538 *arg0, f32 arg1)
         arg0->mVal124 = arg1;
         func_001F48A0(arg0->mField18);
     }
+}
+
+void func_0021B2C8()
+{
+
 }

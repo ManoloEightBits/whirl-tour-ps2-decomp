@@ -257,6 +257,7 @@ nothing about its field. Names have to come from evidence, roughly in this order
 - IVP boundary `NON_MATCHING` (`Block_001F0000.cpp`, `Block_001F4000.cpp`): `func_001F1E40` (`0x001F1E40`,
   96/111), `PhysicsDestroy1F21A8` (`0x001F21A8`, 70/97, VU0 `lqc2`/`sqc2`), `func_001F45C0`
   (`0x001F45C0`, 70/75, VU0 `lqc2`/`sqc2` + spill), `func_001F48E0` (`0x001F48E0`, VU0 `vmulx`/`vadd`).
+- `ActionDesc_ParseXML` `0x00181D50`, 2/219 (`Block_00180000.cpp`): `daddu $a0, $v1, $zero` vs `andi $a0, $v1, 0xFFFF` on `u16++` array indexing.
 
 ## Unverified names
 

@@ -145,7 +145,6 @@ int UnkObj1DBC18::GetField20() { return mField20; }
 int UnkObj1DBC18::GetField24() { return mField24; }
 int UnkObj1DBC18::GetField30() { return mField30; }
 
-
 extern "C" void *__builtin_new(unsigned int);
 extern "C" void __builtin_delete(void *);
 void func_0020A0E8(void *);              // 0x0020A0E8
@@ -223,3 +222,26 @@ f32 func_001D95A8(UnkObj1D95A8 *arg0, const f32 *arg1)
     f32 *v = arg0->mVecA0;
     return v[0] * arg1[0] + v[1] * arg1[1] + v[2] * arg1[2];
 }
+
+void func_001DBE08(f32 *arg0)
+{
+    *arg0 = 0.3f;
+}
+
+struct UnkObj1D8278
+{
+    char field_0x0[0xC];
+    int mFieldC;              // 0xC
+    char field_0x10[0x1C];
+    f32 mField2C;             // 0x2C
+    char field_0x30[0x1C];
+    f32 mField4C;             // 0x4C
+
+    f32 GetField2C();         // 0x001D8278
+    f32 GetField4C();         // 0x001D8290
+    int GetFieldC();          // 0x001D8388
+};
+
+f32 UnkObj1D8278::GetField2C() { return mField2C; }
+f32 UnkObj1D8278::GetField4C() { return mField4C; }
+int UnkObj1D8278::GetFieldC() { return mFieldC; }

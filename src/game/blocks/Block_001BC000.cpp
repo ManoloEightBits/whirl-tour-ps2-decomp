@@ -976,3 +976,24 @@ int func_001BDB20(UnkObj1BDB20 *arg0, void *arg1)
     return ret;
 }
 }
+
+struct UnkNode1BD228
+{
+    UnkNode1BD228 *mNext00; // 0x00
+    UnkNode1BD228 *mPrev04; // 0x04
+};
+
+struct UnkList1BD228
+{
+    UnkNode1BD228 *mHead00;    // 0x00
+    UnkNode1BD228 *mTail04;    // 0x04
+    UnkNode1BD228 *mTailPtr08; // 0x08
+};
+
+void func_001BD228(void *arg0)
+{
+    UnkList1BD228 *list = (UnkList1BD228 *)arg0;
+    list->mHead00 = (UnkNode1BD228 *)&list->mTail04;
+    list->mTailPtr08 = (UnkNode1BD228 *)list;
+    list->mTail04 = 0;
+}

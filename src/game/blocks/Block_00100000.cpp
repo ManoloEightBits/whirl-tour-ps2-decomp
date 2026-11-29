@@ -153,3 +153,40 @@ UnkObj101A60 *func_00101A60(UnkObj101A60 *arg0)
     arg0->mField30 = 0;
     return arg0;
 }
+
+struct UnkSub101C60
+{
+    char pad00[0x18];
+    int mFlags18; // 0x18
+};
+
+struct UnkObj101C60
+{
+    char pad00[0x10];
+    f32 mField10;           // 0x10
+    char pad14[0x08];
+    int mField1C;           // 0x1C
+    char pad20[0x74];
+    int mField94;           // 0x94
+    char pad98[0x10];
+    UnkSub101C60 *mSubA8;   // 0xA8
+};
+
+void func_00102338(int, f32);   // 0x00102338
+void func_001BB250(int, int *); // 0x001BB250
+
+void func_00101C60(UnkObj101C60 *arg0)
+{
+    arg0->mSubA8->mFlags18 |= 0x1000;
+}
+
+void func_00103068(UnkObj101C60 *arg0, int arg1)
+{
+    int sp0 = arg1;
+    func_001BB250(arg0->mField1C, &sp0);
+}
+
+void func_001033A0(UnkObj101C60 *arg0)
+{
+    func_00102338(arg0->mField94, arg0->mField10);
+}

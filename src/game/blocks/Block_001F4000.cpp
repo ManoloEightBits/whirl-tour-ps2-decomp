@@ -182,7 +182,6 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
 }
 #endif
 
-
 extern "C" void __builtin_delete(void *);
 void func_0020A0E8(void *); // 0x0020A0E8
 
@@ -270,3 +269,4 @@ void func_001F4110(UnkObj1F4110 *arg0, UnkNode1F4110 *arg1)
     if (arg1->mNext04 != 0)
         arg1->mNext04->mPrev08 = arg1->mPrev08;
 }
+

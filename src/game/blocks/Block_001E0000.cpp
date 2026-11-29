@@ -58,7 +58,6 @@ f32 UnkObj1E1700::GetField54() { return mField54; }
 u16 UnkObj1E1700::GetField2() { return mField2; }
 u16 UnkObj1E1700::GetField2b() { return mField2; }
 
-
 struct UnkSub1E1950
 {
     char pad00[0x80];
@@ -108,3 +107,21 @@ void func_001E22C0(UnkObj1E22C0 *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+struct UnkObj1E17A0
+{
+    char pad00[0x38];
+    int mField38; // 0x38
+    int mField3C; // 0x3C
+    char pad40[0x08];
+    int mField48; // 0x48
+
+    int GetConst0();                    // 0x001E17A0
+    void ClearFields3C_38();            // 0x001E1900
+    void ClearField48();                // 0x001E1A80
+};
+
+int UnkObj1E17A0::GetConst0() { return 0; }
+void UnkObj1E17A0::ClearFields3C_38() { mField38 = 0; mField3C = 0; }
+void UnkObj1E17A0::ClearField48() { mField48 = 0; }
+

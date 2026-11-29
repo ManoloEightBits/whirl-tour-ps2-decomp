@@ -461,3 +461,19 @@ void func_0012F2A8(UnkObj12F2A8 *arg0, int arg1, int arg2)
     arg0->mArr9C[arg0->mCount98++] = arg1;
 }
 
+struct UnkObj12D0A0
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+};
+
+void func_0012D0A0(UnkObj12D0A0 *arg0, int a, int b, int c, int d)
+{
+    arg0->mField00 = a;
+    arg0->mField04 = b;
+    arg0->mField08 = c;
+    arg0->mField0C = d;
+}
+
