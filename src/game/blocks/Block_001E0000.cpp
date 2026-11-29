@@ -58,3 +58,53 @@ f32 UnkObj1E1700::GetField54() { return mField54; }
 u16 UnkObj1E1700::GetField2() { return mField2; }
 u16 UnkObj1E1700::GetField2b() { return mField2; }
 
+
+struct UnkSub1E1950
+{
+    char pad00[0x80];
+    f32 mRow80[3]; // 0x80
+    char pad8C[0x04];
+    f32 mRow90[3]; // 0x90
+};
+
+struct UnkObj1E1950
+{
+    char pad00[0x38];
+    f32 mField38;         // 0x38
+    f32 mField3C;         // 0x3C
+    UnkSub1E1950 *mSub40; // 0x40
+};
+
+void func_001E1950(UnkObj1E1950 *arg0, const f32 *arg1)
+{
+    UnkSub1E1950 *sub = arg0->mSub40;
+    f32 *r0 = sub->mRow80;
+    f32 *r1 = sub->mRow90;
+    arg0->mField38 += arg1[0] * r0[0] + arg1[1] * r0[1] + arg1[2] * r0[2];
+    arg0->mField3C += arg1[0] * r1[0] + arg1[1] * r1[1] + arg1[2] * r1[2];
+}
+
+extern "C" void __builtin_delete(void *);
+void func_0020A0E8(void *); // 0x0020A0E8
+
+struct UnkObj1E22C0
+{
+    s16 mField00;   // 0x00
+    s16 mField02;   // 0x02
+    void *mPtr04;   // 0x04
+    char mInline08; // 0x08
+};
+
+void func_001E22C0(UnkObj1E22C0 *arg0, int arg1)
+{
+    if (arg0->mPtr04 != &arg0->mInline08)
+    {
+        if (arg0->mPtr04 != 0)
+            func_0020A0E8(arg0->mPtr04);
+        arg0->mPtr04 = 0;
+        arg0->mField00 = 0;
+    }
+    arg0->mField02 = 0;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

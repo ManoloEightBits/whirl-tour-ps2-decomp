@@ -125,3 +125,72 @@ int func_001ABC10(UnkObj1ABC10 *arg0)
     return ret;
 }
 #endif
+
+extern int data_002795B0;
+extern int data_002795B4;
+extern const char data_002A7428[];
+extern const char data_002A7450[];
+extern const char data_002A7478[];
+void func_001A5998(); // 0x001A5998
+
+#ifdef NON_MATCHING
+// 0x001A8F00..0x001A9F38, 0x001ABAB0: -1 vs data_002795B4 register assignment.
+#define DEFINE_SOUND_CMD_0(name, cmd)     \
+    void name()                           \
+    {                                     \
+        if (data_002795B4 == -1)          \
+        {                                 \
+            data_002795B0 = 0;            \
+            data_002795B4 = (cmd);        \
+        }                                 \
+        else                              \
+        {                                 \
+            printf(data_002A7428);        \
+            printf(data_002A7450, data_002795B4); \
+            printf(data_002A7478);        \
+        }                                 \
+        func_001A5998();                  \
+    }
+
+DEFINE_SOUND_CMD_0(func_001A8F00, 0x0A)
+DEFINE_SOUND_CMD_0(func_001A8F78, 0x0B)
+DEFINE_SOUND_CMD_0(func_001A90D0, 0x07)
+DEFINE_SOUND_CMD_0(func_001A9220, 0x12)
+DEFINE_SOUND_CMD_0(func_001A9488, 0x21)
+DEFINE_SOUND_CMD_0(func_001A9930, 0x2D)
+DEFINE_SOUND_CMD_0(func_001A9EC0, 0x35)
+DEFINE_SOUND_CMD_0(func_001A9F38, 0x36)
+
+extern int data_00279214;
+extern s16 data_0027A240[];
+extern const char data_002A7D78[];
+extern const char data_002A7758[];
+extern const char data_002A75E0[];
+
+int func_001ABAB0(int arg0)
+{
+    if (arg0 >= data_00279214)
+    {
+        printf(data_002A7D78);
+        printf(data_002A7758, arg0);
+        printf(data_002A75E0);
+        return -1;
+    }
+    if (data_002795B4 != -1)
+    {
+        printf(data_002A7428);
+        printf(data_002A7450, data_002795B4);
+        printf(data_002A7478);
+    }
+    else
+    {
+        data_002795B4 = 0x4E;
+        data_002795B0 = 0;
+    }
+    int idx = data_002795B0;
+    data_0027A240[idx] = (s16)arg0;
+    data_002795B0 = idx + 1;
+    func_001A5998();
+    return 0;
+}
+#endif

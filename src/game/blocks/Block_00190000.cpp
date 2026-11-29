@@ -457,3 +457,42 @@ void func_00190F30(UnkObj191350 *arg0, int arg1)
         arg0->mField34 = 0;
     }
 }
+
+struct UnkEntry1922B8
+{
+    char pad00[0x38];
+    f32 mDur38; // 0x38
+};
+
+struct UnkObj1922B8
+{
+    int mField00;               // 0x00
+    f32 mSpeed04;               // 0x04
+    u32 mLimit08;               // 0x08
+    int mField0C;               // 0x0C
+    u32 mIndex10;               // 0x10
+    u32 mCount14;               // 0x14
+    UnkEntry1922B8 **mArr18;    // 0x18
+    f32 mTimer1C;               // 0x1C
+    int mDone20;                // 0x20
+};
+
+void func_001922B8(UnkObj1922B8 *arg0, f32 arg1)
+{
+{
+    arg0->mTimer1C += arg0->mSpeed04 * arg1;
+    if (arg0->mTimer1C >= 1100.0f)
+    {
+        u32 idx = arg0->mIndex10;
+        arg0->mTimer1C -= arg0->mArr18[idx % arg0->mCount14]->mDur38;
+        u32 next = idx + 1;
+        arg0->mIndex10 = next;
+        if (next >= arg0->mLimit08)
+        {
+            arg0->mDone20 = 1;
+            arg0->mTimer1C = -100.0f;
+            arg0->mIndex10 = 0;
+        }
+    }
+}
+}

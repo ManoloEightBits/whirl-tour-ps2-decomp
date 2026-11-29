@@ -145,3 +145,56 @@ int UnkObj1DBC18::GetField20() { return mField20; }
 int UnkObj1DBC18::GetField24() { return mField24; }
 int UnkObj1DBC18::GetField30() { return mField30; }
 
+
+extern "C" void *__builtin_new(unsigned int);
+extern "C" void __builtin_delete(void *);
+void func_0020A0E8(void *);              // 0x0020A0E8
+void func_002185C0(void *, int, void *); // 0x002185C0
+void func_0021ADE0(void *, int, void *); // 0x0021ADE0
+
+struct UnkSub1DBF20
+{
+    s16 mField00; // 0x00
+    s16 mField02; // 0x02
+    void *mPtr04; // 0x04
+};
+
+struct UnkObj1DBF20
+{
+    int mField00;        // 0x00
+    UnkSub1DBF20 mSub04; // 0x04
+    char mInline0C;      // 0x0C
+};
+
+void func_001DBF20(UnkObj1DBF20 *arg0, int arg1)
+{
+    UnkSub1DBF20 *sub = &arg0->mSub04;
+    if (sub->mPtr04 != &arg0->mInline0C)
+    {
+        if (sub->mPtr04 != 0)
+            func_0020A0E8(sub->mPtr04);
+        sub->mPtr04 = 0;
+        sub->mField00 = 0;
+    }
+    sub->mField02 = 0;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+struct UnkArg1DBF90
+{
+    char pad00[0x18];
+    int mField18; // 0x18
+    int mField1C; // 0x1C
+    int mField20; // 0x20
+};
+
+void func_001DBF90(int arg0, UnkArg1DBF90 *arg1)
+{
+    if (arg1->mField20 != 0 || arg1->mField18 != 0 || arg1->mField1C != 0)
+    {
+        func_002185C0(__builtin_new(0xF0), arg0, arg1);
+        return;
+    }
+    func_0021ADE0(__builtin_new(0xD0), arg0, arg1);
+}

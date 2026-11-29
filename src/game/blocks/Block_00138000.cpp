@@ -184,3 +184,26 @@ void func_00139858(UnkObj139858 *arg0)
             func_00118B50(p);
     }
 }
+
+struct AI_Vehicle
+{
+    void *func_0012CCB0(void *); // 0x0012CCB0
+};
+
+struct UnkObj13B400
+{
+    char pad00[0x3C];
+    u8 mCount3C;      // 0x3C
+    char pad3D[0x03];
+    void *mField40;   // 0x40
+    void *mArr44[1];  // 0x44
+};
+
+void func_0013B400(AI_Vehicle *arg0, UnkObj13B400 *arg1)
+{
+    for (int i = 0; i < arg1->mCount3C; i++)
+    {
+        arg1->mArr44[i] = arg0->func_0012CCB0(arg1->mArr44[i]);
+    }
+    arg1->mField40 = arg0->func_0012CCB0(arg1->mField40);
+}

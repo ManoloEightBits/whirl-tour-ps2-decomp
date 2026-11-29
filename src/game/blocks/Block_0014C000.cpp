@@ -487,3 +487,64 @@ void func_0014F730(UnkObj14F730 *arg0, UnkNode *arg1, int arg2)
         break;
     }
 }
+
+void PhysicsRelease1F3A70(void *); // 0x001F3A70
+
+struct UnkNode14EE98
+{
+    char pad00[0x04];
+    int mFlags04;         // 0x04
+    char pad08[0x4C];
+    f32 mField54;         // 0x54
+    char pad58[0x10];
+    void *mPhys68;        // 0x68
+    char pad6C[0x08];
+    UnkNode14EE98 *mNext74;// 0x74
+    char pad78[0x08];
+};
+
+struct UnkObj14EE98
+{
+    char pad00[0x94];
+    int mIdx94;             // 0x94
+    char pad98[0x04];
+    int mCount9C;           // 0x9C
+    UnkNode14EE98 *mArrA0;  // 0xA0
+};
+
+#ifdef NON_MATCHING
+// 0x0014EE98: 2 diffs — loop counter init (1 vs 0) and beqz offset on mPhys68.
+void func_0014EE98(UnkObj14EE98 *arg0)
+{
+    int count = 1;
+    int i = count - 1;
+    do
+    {
+        int idx = arg0->mIdx94;
+        if (idx < arg0->mCount9C)
+        {
+            UnkNode14EE98 *n = &arg0->mArrA0[idx];
+            if (n != 0)
+            {
+                do
+                {
+                    if (!(n->mFlags04 & 0x40) && n->mField54 < -100.0f)
+                    {
+                        if (n->mPhys68 != 0)
+                        {
+                            PhysicsRelease1F3A70(n->mPhys68);
+                            n->mPhys68 = 0;
+                        }
+                        n->mFlags04 |= 0x40;
+                    }
+                    n = n->mNext74;
+                } while (n != 0);
+            }
+        }
+        arg0->mIdx94++;
+        if (arg0->mIdx94 >= arg0->mCount9C)
+            arg0->mIdx94 = 0;
+        i--;
+    } while (i != -1);
+}
+#endif

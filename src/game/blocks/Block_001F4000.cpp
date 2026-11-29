@@ -182,3 +182,68 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
 }
 #endif
 
+
+extern "C" void __builtin_delete(void *);
+void func_0020A0E8(void *); // 0x0020A0E8
+
+struct UnkSub1F7540
+{
+    s16 mField00;   // 0x00 (0x04 in outer)
+    s16 mField02;   // 0x02 (0x06 in outer)
+    void *mPtr04;   // 0x04 (0x08 in outer)
+};
+
+struct UnkObj1F7540
+{
+    int mField00;       // 0x00
+    UnkSub1F7540 mSub04;// 0x04
+    char mInline0C;     // 0x0C
+};
+
+void func_001F7540(UnkObj1F7540 *arg0, int arg1)
+{
+    UnkSub1F7540 *sub = &arg0->mSub04;
+    if (sub->mPtr04 != &arg0->mInline0C)
+    {
+        if (sub->mPtr04 != 0)
+            func_0020A0E8(sub->mPtr04);
+        sub->mPtr04 = 0;
+        sub->mField00 = 0;
+    }
+    sub->mField02 = 0;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+void func_001F74D0(UnkObj1F7540 *arg0, int arg1)
+{
+    UnkSub1F7540 *sub = &arg0->mSub04;
+    if (sub->mPtr04 != &arg0->mInline0C)
+    {
+        if (sub->mPtr04 != 0)
+            func_0020A0E8(sub->mPtr04);
+        sub->mPtr04 = 0;
+        sub->mField00 = 0;
+    }
+    sub->mField02 = 0;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+extern "C" void *__builtin_new(unsigned int);
+void func_001D5878(int, int);             // 0x001D5878
+int func_001D6028(void *, void *, int);   // 0x001D6028
+
+struct UnkObj1F4560
+{
+    char pad00[0x1C];
+    int mField1C; // 0x1C
+};
+
+void func_001F4560(UnkObj1F4560 *arg0, int arg1)
+{
+    if (arg0->mField1C != 0)
+        func_001D5878(arg0->mField1C, 3);
+    arg0->mField1C = 0;
+    arg0->mField1C = func_001D6028(__builtin_new(0x40), arg0, arg1);
+}

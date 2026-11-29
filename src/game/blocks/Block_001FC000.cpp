@@ -55,3 +55,41 @@ void UnkObj1FE830::func_001FE978() {}
 void UnkObj1FE830::func_001FE980() {}
 int UnkObj1FE830::GetField4() { return mField4; }
 
+
+void func_0020B298(void *, int); // 0x0020B298
+
+struct UnkSubElem1FC588
+{
+    char pad00[0x0C];
+    int *mPtr0C; // 0x0C
+};
+
+struct UnkSub1FC588
+{
+    char pad00[0x04];
+    UnkSubElem1FC588 *mArr04; // 0x04
+    f32 mField08;             // 0x08
+    char pad0C[0x02];
+    u16 mIdx0E;               // 0x0E
+};
+
+struct UnkObj1FC588
+{
+    char pad00[0x08];
+    UnkSub1FC588 *mSub08; // 0x08
+    char pad0C[0x08];
+    f32 mField14;         // 0x14
+    f32 mField18;         // 0x18
+};
+
+int *func_001FC588(UnkObj1FC588 *arg0, const f32 *arg1)
+{
+    UnkSub1FC588 *sub = arg0->mSub08;
+    if (sub->mField08 < ((arg1[0] - arg0->mField14) + arg1[1]) - arg0->mField18)
+    {
+        int *ret = sub->mArr04[sub->mIdx0E].mPtr0C;
+        func_0020B298(sub, *ret);
+        return ret;
+    }
+    return 0;
+}

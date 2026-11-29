@@ -944,3 +944,35 @@ void func_001BCAC0(int arg0Int)
     MemFree1BD978(arg0);
 }
 #endif
+
+struct UnkObj1BDB20
+{
+    int mCount00;   // 0x00
+    u32 mReadPtr04; // 0x04
+    int mField08;   // 0x08
+    u32 mElemSize0C;// 0x0C
+    int mField10;   // 0x10
+    u32 mStart14;   // 0x14
+    u32 mEnd18;     // 0x18
+};
+
+int func_001BDB20(UnkObj1BDB20 *arg0, void *arg1)
+{
+{
+    int ret = 0;
+    if (arg0->mCount00 != 0)
+    {
+        memcpy(arg1, (void *)arg0->mReadPtr04, arg0->mElemSize0C);
+        ret = 1;
+    }
+    if (ret != 0)
+    {
+        arg0->mCount00--;
+        u32 next = arg0->mReadPtr04 + arg0->mElemSize0C;
+        arg0->mReadPtr04 = next;
+        if (next >= arg0->mEnd18)
+            arg0->mReadPtr04 = arg0->mStart14;
+    }
+    return ret;
+}
+}

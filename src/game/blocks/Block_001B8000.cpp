@@ -623,3 +623,39 @@ void func_001BAD18(UnkObj1BAB90 *arg0, int arg1, UnkOut1BAD18 *arg2)
     arg2->mField08 = func_001BAA98(tex, lo) * (f32)tex->GetField14();
     arg2->mField0C = tex->GetEntry24(lo);
 }
+
+int func_001BFEE0(int);             // 0x001BFEE0
+void func_001C00F8(int, void *, int);// 0x001C00F8
+void func_001BFFA0(int);            // 0x001BFFA0
+
+struct UnkObj1BB4A0
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    int mCount08; // 0x08
+    void *mData0C;// 0x0C
+};
+
+#ifdef NON_MATCHING
+// 0x001BB4A0: register/stack ordering on hdr/ver and mCount08*mField00.
+int func_001BB4A0(UnkObj1BB4A0 *arg0, int arg1)
+{
+    if (arg0->mCount08 != 0)
+    {
+        int fd = func_001BFEE0(arg1);
+        if (fd != 0)
+        {
+            int hdr = 0x64617073;
+            int ver = 0x10000;
+            func_001C00F8(fd, &hdr, 4);
+            func_001C00F8(fd, &ver, 4);
+            func_001C00F8(fd, &arg0->mCount08, 4);
+            func_001C00F8(fd, &arg0->mField00, 4);
+            func_001C00F8(fd, arg0->mCount08 > 0 ? arg0->mData0C : 0, arg0->mField00 * arg0->mCount08);
+            func_001BFFA0(fd);
+            return 0;
+        }
+    }
+    return 0;
+}
+#endif

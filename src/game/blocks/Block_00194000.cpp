@@ -883,3 +883,18 @@ UnkObj195AD0 *func_001962D8(int arg0, int arg1, u32 arg2, int arg3)
     }
     return obj;
 }
+
+int func_001BD558(int, int); // 0x001BD558
+void func_00194FA0(int, int, int, int, f32, f32, f32); // 0x00194FA0
+
+#ifdef NON_MATCHING
+// 0x00195758: 10 diffs — arg0/arg1 swapped in $s1/$s2.
+int func_00195758(int arg0, int arg1, f32 f0, f32 f1, f32 f2)
+{
+    int n = arg1;
+    int p = func_001BD558(n * 0x34 + 0x150, 4);
+    if (p != 0)
+        func_00194FA0(p, arg0, n, p + 0x150, f0, f1, f2);
+    return p;
+}
+#endif
