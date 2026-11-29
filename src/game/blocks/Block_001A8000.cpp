@@ -131,7 +131,7 @@ extern int data_002795B4;
 extern const char data_002A7428[];
 extern const char data_002A7450[];
 extern const char data_002A7478[];
-void func_001A5998(); // 0x001A5998
+void SOUND_EndCommand(); // 0x001A5998
 
 #ifdef NON_MATCHING
 // 0x001A8F00..0x001A9F38, 0x001ABAB0: -1 vs data_002795B4 register assignment.
@@ -149,7 +149,7 @@ void func_001A5998(); // 0x001A5998
             printf(data_002A7450, data_002795B4); \
             printf(data_002A7478);        \
         }                                 \
-        func_001A5998();                  \
+        SOUND_EndCommand();               \
     }
 
 DEFINE_SOUND_CMD_0(func_001A8F00, 0x0A)
@@ -167,7 +167,7 @@ extern const char data_002A7D78[];
 extern const char data_002A7758[];
 extern const char data_002A75E0[];
 
-int func_001ABAB0(int arg0)
+int SOUND_StreamIgnoreVAGPitch(int arg0)
 {
     if (arg0 >= data_00279214)
     {
@@ -190,7 +190,7 @@ int func_001ABAB0(int arg0)
     int idx = data_002795B0;
     data_0027A240[idx] = (s16)arg0;
     data_002795B0 = idx + 1;
-    func_001A5998();
+    SOUND_EndCommand();
     return 0;
 }
 #endif

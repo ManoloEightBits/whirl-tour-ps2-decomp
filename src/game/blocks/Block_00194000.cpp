@@ -195,9 +195,11 @@ struct UnkObj1974D8
 {
     void *mField00;           // 0x00
     void *mField04;           // 0x04
-    char field_0x8[0xC];
+    char field_0x8[0x8];
+    f32 mField10;             // 0x10
     u16 mField14;             // 0x14
-    char field_0x16[0x6];
+    char field_0x16[0x2];
+    void (*mCallback18)();    // 0x18
     void (*mFreeCb1C)(void *); // 0x1C
     char field_0x20[0x20];
     UnkObj1974D8 *mChildren40; // 0x40
@@ -665,25 +667,16 @@ UnkObj197038 *func_00197038(int arg0, int arg1, int arg2, f32 f0, f32 f1, f32 f2
 
 extern "C" int func_002320C8(const char *, const char *); // 0x002320C8
 
-struct UnkNode197710
+UnkObj1974D8 *func_00197710(UnkObj1974D8 *arg0, const char *arg1)
 {
-    UnkNode197710 *mNext00; // 0x00
-    char pad04[0x3C];
-    UnkNode197710 *mChild40; // 0x40
-    char pad44[0x4C];
-    const char *mName90; // 0x90
-};
-
-UnkNode197710 *func_00197710(UnkNode197710 *arg0, const char *arg1)
-{
-    UnkNode197710 *ret = 0;
+    UnkObj1974D8 *ret = 0;
     if (arg0->mName90 != 0 && strcmp(arg0->mName90, arg1) == 0)
         ret = arg0;
     else
     {
-        UnkNode197710 *c = arg0->mChild40;
-        UnkNode197710 *next;
-        while ((next = c->mNext00) != 0)
+        UnkObj1974D8 *c = arg0->mChildren40;
+        UnkObj1974D8 *next;
+        while ((next = (UnkObj1974D8 *)c->mField00) != 0)
         {
             ret = func_00197710(c, arg1);
             if (ret != 0)
@@ -694,7 +687,7 @@ UnkNode197710 *func_00197710(UnkNode197710 *arg0, const char *arg1)
     return ret;
 }
 
-int func_00197798(UnkNode197710 *arg0, const char *arg1, UnkNode197710 **arg2)
+int func_00197798(UnkObj1974D8 *arg0, const char *arg1, UnkObj1974D8 **arg2)
 {
     int count = 0;
     if (arg0->mName90 != 0 && func_002320C8(arg0->mName90, arg1) != 0)
@@ -702,9 +695,9 @@ int func_00197798(UnkNode197710 *arg0, const char *arg1, UnkNode197710 **arg2)
         *arg2++ = arg0;
         count = 1;
     }
-    UnkNode197710 *c = arg0->mChild40;
-    UnkNode197710 *next;
-    while ((next = c->mNext00) != 0)
+    UnkObj1974D8 *c = arg0->mChildren40;
+    UnkObj1974D8 *next;
+    while ((next = (UnkObj1974D8 *)c->mField00) != 0)
     {
         int n = func_00197798(c, arg1, arg2);
         c = next;
@@ -714,16 +707,16 @@ int func_00197798(UnkNode197710 *arg0, const char *arg1, UnkNode197710 **arg2)
     return count;
 }
 
-int func_00197840(UnkNode197710 *arg0, int arg1, int (*arg2)(UnkNode197710 *, int), int arg3)
+int func_00197840(UnkObj1974D8 *arg0, int arg1, int (*arg2)(UnkObj1974D8 *, int), int arg3)
 {
     int ret = 1;
     if (arg1 & 1)
         ret = arg2(arg0, arg3);
     if (ret != 0 && (arg1 & 2))
     {
-        UnkNode197710 *c = arg0->mChild40;
-        UnkNode197710 *next;
-        while ((next = c->mNext00) != 0)
+        UnkObj1974D8 *c = arg0->mChildren40;
+        UnkObj1974D8 *next;
+        while ((next = (UnkObj1974D8 *)c->mField00) != 0)
         {
             ret = func_00197840(c, arg1 | 1, arg2, arg3);
             if (ret == 0)
@@ -734,21 +727,21 @@ int func_00197840(UnkNode197710 *arg0, int arg1, int (*arg2)(UnkNode197710 *, in
     return ret;
 }
 
-UnkNode197710 *func_00197B18(UnkNode197710 **arg0, const char *arg1)
+UnkObj1974D8 *func_00197B18(UnkObj1974D8 **arg0, const char *arg1)
 {
-    UnkNode197710 *ret = 0;
-    UnkNode197710 *n = *arg0;
-    UnkNode197710 *next;
-    while ((next = n->mNext00) != 0)
+    UnkObj1974D8 *ret = 0;
+    UnkObj1974D8 *n = *arg0;
+    UnkObj1974D8 *next;
+    while ((next = (UnkObj1974D8 *)n->mField00) != 0)
     {
-        UnkNode197710 *res = 0;
+        UnkObj1974D8 *res = 0;
         if (n->mName90 != 0 && strcmp(n->mName90, arg1) == 0)
             res = n;
         else
         {
-            UnkNode197710 *c = n->mChild40;
-            UnkNode197710 *cnext;
-            while ((cnext = c->mNext00) != 0)
+            UnkObj1974D8 *c = n->mChildren40;
+            UnkObj1974D8 *cnext;
+            while ((cnext = (UnkObj1974D8 *)c->mField00) != 0)
             {
                 res = func_00197710(c, arg1);
                 if (res != 0)
@@ -786,19 +779,7 @@ void func_00197AB8(int arg0)
 
 void func_00197680(UnkObj1974D8 *); // 0x00197680
 
-struct UnkObj197510
-{
-    UnkObj197510 *mNext00;    // 0x00
-    char pad04[0x0C];
-    f32 mField10;             // 0x10
-    u16 mField14;             // 0x14
-    char pad16[0x02];
-    void (*mCallback18)();    // 0x18
-    char pad1C[0x24];
-    UnkObj197510 *mChildren40;// 0x40
-};
-
-void func_00197510(UnkObj197510 *arg0, f32 arg1)
+void func_00197510(UnkObj1974D8 *arg0, f32 arg1)
 {
     arg0->mField10 = arg1;
     if (arg0->mCallback18 != 0)
@@ -812,20 +793,20 @@ void func_00197510(UnkObj197510 *arg0, f32 arg1)
         if (arg0->mField14 & 0x10)
             arg0->mField14 |= 0x20;
         else
-            ((UnkObj1974D8 *)arg0)->Method1975D0();
+            arg0->Method1975D0();
     }
     else
     {
-        func_00197680((UnkObj1974D8 *)arg0);
-        UnkObj197510 *c = arg0->mChildren40;
-        UnkObj197510 *next = c->mNext00;
+        func_00197680(arg0);
+        UnkObj1974D8 *c = arg0->mChildren40;
+        UnkObj1974D8 *next = (UnkObj1974D8 *)c->mField00;
         if (next != 0)
         {
             do
             {
                 func_00197510(c, arg1);
                 c = next;
-                next = next->mNext00;
+                next = (UnkObj1974D8 *)next->mField00;
             } while (next != 0);
         }
     }
