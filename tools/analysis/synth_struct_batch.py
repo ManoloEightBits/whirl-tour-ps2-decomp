@@ -296,14 +296,13 @@ def emit_matches(args):
             print(f'MATCH 0x{addr:08X} ({sz} B) [{matches[-1][4]}] {sym}', flush=True)
     print(f'Tested {len(ok_cands)}: {len(matches)} matched ({sum(m[1] for m in matches)} B)')
     if args.apply and matches:
-        syms_text = SYMS.read_text().rstrip('\n') + '\n'
+        new_syms = {}
         by_block = {}
         for addr, sz, sym, code, kind in matches:
             blk = addr & ~0x3FFF
             by_block.setdefault(blk, []).append((addr, sym, code))
-            if f' {sym}\n' not in syms_text:
-                syms_text += f'0x{addr:08X} {sym}\n'
-        SYMS.write_text(syms_text)
+            new_syms[sym] = addr
+        verify.add_symbols(new_syms)
         for blk, items in sorted(by_block.items()):
             bp = BLOCKS / f'Block_{blk:08X}.cpp'
             if bp.exists():

@@ -1,72 +1,5 @@
 # PS2 address of each function by GCC 2.95 mangled name. Auto-seeded with RTTI __tf functions.
-
-# Runtime library (not decompiled yet)
-
-# type_info nodes (.sbss/.bss), one per RTTI class
-
-# other __tf functions (first copy of each name)
-
-# Tricks (src/game/Tricks.cpp)
-
-# AI_Boss (src/game/AI_Boss.cpp)
-
-# AI_Vehicle (src/game/AI_Vehicle.cpp)
-
-# AI_Race (src/game/AI_Race.cpp)
-
-# AI_Pedestrian (src/game/AI_Pedestrian.cpp)
-
-# Scooter (src/game/Scooter.cpp)
-
-# Player (src/game/Player.cpp)
-
-# Pickup and subclasses (src/game/KeyPickup.cpp)
-
-# FEScreen (src/game/FEScreen.cpp)
-
-# FEQuitScreen (src/game/FEQuitScreen.cpp)
-
-# FEStartScreen & FETrickScreen (src/game/FEStartTrickScreen.cpp)
-
-# Remaining 11 FE*Screen classes (src/game/FEScreens.cpp)
-
-# Collision & Event Listeners (src/game/DD_Event_Listener.cpp, IVP_Listener_Collision.cpp, MBCL.cpp, ScootCL.cpp)
-
-# MarActCL (src/game/MarActCL.cpp)
-
-# DD_Collision_Listener (src/game/DD_Event_Listener.cpp)
-
-# Global_Phantom_Listener (src/game/DD_Event_Listener.cpp)
-
-# LunActCL (src/game/LunActCL.cpp)
-
-# Pickup TU additions (src/game/KeyPickup.cpp)
-
-# AI_PedestrianCL (src/game/AI_PedestrianCL.cpp)
-
-# IVP controllers and the game controllers (src/game/IVP_Controller.cpp, Controllers.cpp, ScootCtrl.cpp)
-
-# AnimModel (src/game/AnimModel.cpp)
-
-# Tricks (src/game/Tricks.cpp)
-
-# Address blocks (src/game/blocks/Block_*.cpp): functions matched from m2c drafts, TU not known yet
-
-# Address blocks: UnkObj<addr> classes (layout = the fields their methods use) and their callees
-
-# GL-style render layer (src/game/GL.h): named, not decompiled yet
-
-# Next to known classes (AI_Race.h, AnimModel.cpp, Scooter.h, block files)
-
-# AI vtables (config/vtables.txt): slot functions not decompiled yet, and the small ones now matched
-
-# Block files, second m2c sweep: functions and callees, and the data they use
-
-# GameCtx (src/game/GameCtx.cpp)
-
-# UnkParser value parsers (src/game/blocks/Block_001C0000.cpp)
-
-
+# Sorted by address. Which file defines a symbol is not recorded here: tools/analysis/coverage.py reads it from the build objects.
 0x00100B20 func_00100B20__Fv
 0x00100B70 func_00100B70__Fv
 0x00100BE8 __builtin_new
@@ -85,8 +18,8 @@
 0x00102338 func_00102338__Fif
 0x00102EE8 func_00102EE8__FPvi
 0x00103040 func_00103040__Fi
-0x00103068 func_00103068__Fii
 0x00103068 func_00103068__FP12UnkObj101C60i
+0x00103068 func_00103068__Fii
 0x00103170 func_00103170__Fv
 0x00103198 func_00103198__Fi
 0x001033A0 func_001033A0__FP12UnkObj101C60
@@ -386,16 +319,16 @@
 0x00118388 __10IP_RotCtrlP10UnkCtrlObjf
 0x00118418 _$_10IP_RotCtrl
 0x00118B50 func_00118B50__Fi
-0x00119120 func_00119120__Fi
 0x00119120 func_00119120__FP12UnkObj119120
-0x00119140 func_00119140__FP13UnkObj1397E0B
+0x00119120 func_00119120__Fi
 0x00119140 func_00119140__FP12UnkObj119120
+0x00119140 func_00119140__FP13UnkObj1397E0B
 0x00119160 func_00119160__FP12UnkObj119120
 0x00119198 func_00119198__FP12UnkObj119120
 0x00119210 func_00119210__FPvf
 0x00119560 func_00119560__FPvii
-0x00119AF8 func_00119AF8__Fi
 0x00119AF8 func_00119AF8__FP10UnkDef11AB
+0x00119AF8 func_00119AF8__Fi
 0x0011A198 GetDefPair84__11UnkActor11Ai
 0x0011A1B0 SetFlag4C_1__11UnkActor11A
 0x0011A1C0 ClearFlag4C_1__11UnkActor11A
@@ -423,8 +356,8 @@
 0x0011A3C0 SetFields38_0_3C_1__11UnkActor11A
 0x0011A3D0 SetFields3C_0_38_1__11UnkActor11A
 0x0011A3E0 func_0011A3E0__FPvi
-0x0011A470 func_0011A470__FPv
 0x0011A470 Action1B8960__11UnkActor11A
+0x0011A470 func_0011A470__FPv
 0x0011A490 Action1B8970__11UnkActor11A
 0x0011A4B0 Action1B8980__11UnkActor11A
 0x0011A4D0 Action1B88F0__11UnkActor11A
@@ -432,10 +365,10 @@
 0x0011A510 Action1B8918__11UnkActor11A
 0x0011A530 Action1B89A0__11UnkActor11A
 0x0011A550 Action1B8820__11UnkActor11A
-0x0011A570 func_0011A570__FPv
 0x0011A570 Action1B8990__11UnkActor11A
-0x0011A590 func_0011A590__FPv
+0x0011A570 func_0011A570__FPv
 0x0011A590 Action1B88B0__11UnkActor11A
+0x0011A590 func_0011A590__FPv
 0x0011A5B0 Action1B89E0__11UnkActor11Ai
 0x0011A5D0 CopyFrom11A5D0__11UnkActor11AP11UnkActor11A
 0x0011A818 Method11A818__11UnkActor11A
@@ -547,10 +480,10 @@
 0x00122E48 GetScooterField70__6Player
 0x00122E68 GetScooterField6C__6Player
 0x00122E88 Action17F728__6Player
-0x00122EA8 func_00122EA8__FP6Player
 0x00122EA8 Action17E468__6Player
-0x00122EC8 func_00122EC8__FP6Player
+0x00122EA8 func_00122EA8__FP6Player
 0x00122EC8 Action17E450__6Player
+0x00122EC8 func_00122EC8__FP6Player
 0x00122EE8 Action17E478__6Player
 0x00122F08 IsScooterState4__6Player
 0x00122F30 Action17E4A0__6Player
@@ -800,10 +733,10 @@
 0x0012F1A0 Method12F1A0__12UnkObj12F188i
 0x0012F1E0 Method12F1E0__12UnkObj12F1E0i
 0x0012F248 Method12F248__12UnkObj12F248i
-0x0012F258 func_0012F258__FPvi
 0x0012F258 func_0012F258__FP12UnkObj12F248i
-0x0012F280 func_0012F280__FPvi
+0x0012F258 func_0012F258__FPvi
 0x0012F280 func_0012F280__FP12UnkObj12F248i
+0x0012F280 func_0012F280__FPvi
 0x0012F2A8 func_0012F2A8__FP12UnkObj12F2A8ii
 0x0012F470 func_0012F470__FPv
 0x0012FE80 func_0012FE80__FP12UnkObj12FE80i
@@ -914,8 +847,8 @@
 0x00142320 func_00142320__Fv
 0x00142368 func_00142368__Fv
 0x001423A0 func_001423A0__FPv
-0x00142400 func_00142400__Fv
 0x00142400 func_00142400__FP13UnkEffect1424
+0x00142400 func_00142400__Fv
 0x00142428 func_00142428__FP12UnkObj142428P13UnkEffect1424
 0x001424A0 func_001424A0__Fv
 0x001424C8 func_001424C8__Fi
@@ -1204,8 +1137,8 @@
 0x001586D0 func_001586D0__FPv
 0x00158790 func_00158790__FPviiii
 0x00158810 func_00158810__FP12UnkObj158860i
-0x00158860 func_00158860__FPv
 0x00158860 Method158860__12UnkObj158860
+0x00158860 func_00158860__FPv
 0x00158870 Method158870__12UnkObj158860i
 0x00158888 Method158888__12UnkObj158860
 0x00158898 func_00158898__FP12UnkObj1588D0
@@ -1288,8 +1221,8 @@
 0x0015EF08 Method15EF08__7AI_Boss
 0x0015EFB8 func_0015EFB8__7AI_Bossf
 0x0015EFF8 Callback15EFF8__Fi
-0x0015F200 func_0015F200__FPvi
 0x0015F200 func_0015F200__FP12UnkObj15F200
+0x0015F200 func_0015F200__FPvi
 0x0015F2F8 func_0015F2F8__Fv
 0x0015F318 func_0015F318__Fv
 0x0015F3A8 func_0015F3A8__FPv
@@ -1613,8 +1546,8 @@
 0x001831F8 func_001831F8__FiiiPCc
 0x001832A0 GetField444__12UnkObj1832A0
 0x001832A8 func_001832A8__Fii
-0x00183480 func_00183480
 0x00183480 Method183480__12UnkObj183480
+0x00183480 func_00183480
 0x001834A0 func_001834A0
 0x00183578 GetField8__12UnkObj183480
 0x00183580 func_00183580__Fi
@@ -1638,8 +1571,8 @@
 0x00185828 func_00185828__FP12UnkObj185828
 0x00185C78 func_00185C78__FP12UnkObj185C78T0
 0x00185E20 func_00185E20__Fii
-0x00185F50 func_00185F50__Fi
 0x00185F50 func_00185F50__FP12UnkObj185F50P12UnkSub185F50
+0x00185F50 func_00185F50__Fi
 0x00186040 Method186040__12UnkObj186040
 0x00186080 func_00186080__Fi
 0x001860F0 func_001860F0__Fi
@@ -1655,8 +1588,8 @@
 0x00187650 func_00187650__Fi
 0x00187700 Method187700__12UnkObj187700i
 0x00187728 Method187728__12UnkObj187700i
-0x00187750 func_00187750__Fi
 0x00187750 Method187750__12UnkObj187700
+0x00187750 func_00187750__Fi
 0x00187768 Method187768__12UnkObj187700i
 0x001879D0 Method1879D0__12UnkObj1879D0iffff
 0x00187A00 func_00187A00__FPvi
@@ -1686,8 +1619,8 @@
 0x0018BA98 func_0018BA98__FPv
 0x0018BF80 func_0018BF80__FPv
 0x0018BFA0 func_0018BFA0__FiiP12UnkObj18BFA0
-0x0018C018 func_0018C018__Fi
 0x0018C018 Method18C018__12UnkObj18C018
+0x0018C018 func_0018C018__Fi
 0x0018C970 func_0018C970__FPvii
 0x0018CC70 func_0018CC70__Fv
 0x0018CF28 __tf14AI_AttackQuake
@@ -1735,8 +1668,8 @@
 0x00190D70 GetField48__12UnkObj190D70
 0x00190D78 GetField44__12UnkObj190D70
 0x00190D80 GetField40__12UnkObj190D70
-0x00190D88 func_00190D88__Fv
 0x00190D88 GetField30__12UnkObj190D70
+0x00190D88 func_00190D88__Fv
 0x00190D90 func_00190D90__Fv
 0x00190DB0 GetField2C__12UnkObj190DB0
 0x00190DB8 func_00190DB8__Fi
@@ -1821,8 +1754,8 @@
 0x00197318 func_00197318__Fifff
 0x001973A0 func_001973A0__Fifff
 0x00197468 func_00197468__Fii
-0x001974D8 func_001974D8__Fv
 0x001974D8 Method1974D8__12UnkObj1974D8
+0x001974D8 func_001974D8__Fv
 0x00197510 func_00197510__Fv
 0x001975D0 Method1975D0__12UnkObj1974D8
 0x00197710 func_00197710__FP12UnkObj1974D8PCc
@@ -1839,8 +1772,8 @@
 0x001980E8 func_001980E8__FP12UnkObj1980E8f
 0x00198158 func_00198158__FP12UnkObj198158
 0x00198210 func_00198210__Fi
-0x001982D0 func_001982D0__Fii
 0x001982D0 Method1982D0__12UnkObj1982D0i
+0x001982D0 func_001982D0__Fii
 0x001982F0 func_001982F0__Fii
 0x00198310 func_00198310__Fii
 0x00198330 func_00198330__Fii
@@ -2061,8 +1994,8 @@
 0x001B0EF8 func_001B0EF8__FPvUi
 0x001B0F08 Method1B0F08__12UnkObj1B0F08
 0x001B0F18 func_001B0F18__Fi
-0x001B0F60 func_001B0F60__Fii
 0x001B0F60 Method1B0F60__12UnkObj1B0F60i
+0x001B0F60 func_001B0F60__Fii
 0x001B0F70 func_001B0F70__FPv
 0x001B0F90 func_001B0F90__FP12UnkObj1B0F90f
 0x001B1038 func_001B1038__Fi
@@ -2269,8 +2202,8 @@
 0x001BBE20 func_001BBE20__Fv
 0x001BC2B8 func_001BC2B8__Fii
 0x001BC318 func_001BC318__FPv
-0x001BC438 func_001BC438__FPvff
 0x001BC438 Method1BC438__12UnkObj1BC438ff
+0x001BC438 func_001BC438__FPvff
 0x001BC448 func_001BC448__Fv
 0x001BC490 func_001BC490__FPv
 0x001BC4B0 func_001BC4B0__FPUc
@@ -2327,8 +2260,8 @@
 0x001BDCE8 Method1BDCE8__12UnkObj1BDCE8
 0x001BDCF8 func_001BDCF8__FPvf
 0x001BDD78 func_001BDD78__Ff
-0x001BDE60 func_001BDE60__Fi
 0x001BDE60 func_001BDE60__FP12UnkObj1BDCF8f
+0x001BDE60 func_001BDE60__Fi
 0x001BDEA8 func_001BDEA8__Fv
 0x001BE268 func_001BE268__FiPi
 0x001BE460 func_001BE460__Fii
@@ -2670,8 +2603,8 @@
 0x001F3670 func_001F3670__FP12UnkObj1F3648i
 0x001F3698 func_001F3698__FP12UnkObj1F3648i
 0x001F36C0 func_001F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0
-0x001F36E0 func_001F36E0__FiPv
 0x001F36E0 func_001F36E0__FP12UnkObj1F3648P13UnkNode1F36E0
+0x001F36E0 func_001F36E0__FiPv
 0x001F37A0 func_001F37A0__FP12UnkObj1F37A0
 0x001F39D0 func_001F39D0__FPv
 0x001F3A70 PhysicsRelease1F3A70__FPv
@@ -3060,8 +2993,8 @@
 0x0023CE78 func_0023CE78__Fiii
 0x0023D320 func_0023D320__FiPvi
 0x0023F860 func_0023F860
-0x0023F9C8 func_0023F9C8__FPv
 0x0023F9C8 func_0023F9C8
+0x0023F9C8 func_0023F9C8__FPv
 0x00244948 func_00244948__Fv
 0x00246FA0 func_00246FA0__Fv
 0x00247170 func_00247170__Fv

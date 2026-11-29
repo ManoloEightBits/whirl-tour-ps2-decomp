@@ -112,16 +112,21 @@ KEYWORD = re.compile(r'[a-z][a-z0-9_]*(/[a-z0-9_]+)?$')
 
 
 def source_files():
-    """Map each name in config/symbols.txt to the file of its '# Section (src/...)' header."""
-    out, current = {}, None
-    for line in (verify.ROOT / 'config' / 'symbols.txt').read_text().splitlines():
-        m = re.match(r'#.*\((src/[^)]*?)\)', line)
-        if m:
-            current = [Path(f.strip()).name for f in m.group(1).split(',')][0]
-            continue
-        parts = line.split()
-        if current and len(parts) == 2 and parts[0].startswith('0x'):
-            out[parts[1]] = current
+    """Map each function name to the repository file that defines it, from the objects the build left.
+
+    build/game/Foo.o and build/rtti/Foo.o come from src/game/Foo.cpp and src/rtti/Foo.cpp, so the
+    defined function symbols of each object name its source. (config/symbols.txt used to carry
+    '# Section (src/...)' headers for this, but it is sorted by address and cannot group by file.)"""
+    out = {}
+    for obj in sorted((verify.BUILD / 'game').rglob('*.o')) + sorted((verify.BUILD / 'rtti').rglob('*.o')):
+        src = obj.relative_to(verify.BUILD).with_suffix('.cpp')
+        if not (verify.ROOT / 'src' / src).is_file():
+            src = src.with_suffix('.c')
+        for name, _, _, kind, shndx in verify.Elf32(obj).symbols():
+            if kind == verify.STT_FUNC and shndx != 0:
+                out.setdefault(name, src.name)
+    if not out:
+        raise SystemExit('coverage: no objects under build/game; run tools/verify.py or rebuild.py first')
     return out
 
 

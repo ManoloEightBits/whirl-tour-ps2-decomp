@@ -152,6 +152,11 @@ def load_symbols():
     """config/symbols.txt -> {mangled symbol: address}."""
     out = {}
     for n, line in enumerate(SYMBOLS.read_text().splitlines(), 1):
+        if n > 2 and line.lstrip().startswith('#'):
+            # Section headers like "# Foo (src/Foo.cpp)" went stale when the file was sorted by address
+            # and made coverage.py attribute every symbol to the wrong source file.
+            raise VerifyError('%s:%d: comments only belong in the first two lines; the file is sorted by '
+                              'address (tools/verify.py sorts it), so a section header would not stay above its symbols' % (SYMBOLS.name, n))
         parts = line.split('#')[0].split()
         if not parts:
             continue
@@ -162,6 +167,27 @@ def load_symbols():
             raise VerifyError('%s:%d: %s is listed twice' % (SYMBOLS.name, n, symbol))
         out[symbol] = address
     return out
+
+
+def sort_symbols(entries=None):
+    """Rewrite config/symbols.txt sorted by address (and by name inside one address), adding the optional
+    {symbol: address} entries that are not there yet. Pasted lines in any place, stray comments and blank
+    lines are normalised; duplicates are left for load_symbols() to report. Returns the lines added or moved."""
+    lines = SYMBOLS.read_text().splitlines()
+    head = [l for l in lines[:2] if l.startswith('#')]
+    rows = [(int(l.split()[0], 16), l.split()[1]) for l in lines if len(l.split('#')[0].split()) == 2]
+    have = {n for _, n in rows}
+    rows += [(a, n) for n, a in (entries or {}).items() if n not in have]
+    text = '\n'.join(head + ['0x%08X %s' % r for r in sorted(rows)]) + '\n'
+    changed = text != SYMBOLS.read_text()
+    if changed:
+        SYMBOLS.write_text(text)
+    return changed
+
+
+def add_symbols(entries):
+    """Insert {symbol: address} into config/symbols.txt, which stays sorted by address."""
+    return sort_symbols(entries)
 
 
 def load_probes():
@@ -363,6 +389,7 @@ def compare(obj_path, game, game_base, addresses, verbose, found=None):
 
 
 def main():
+    sort_symbols()
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--compilers', default=os.environ.get('WHIRL_COMPILERS'),
                     help='folder holding %s (or set WHIRL_COMPILERS)' % COMPILER)

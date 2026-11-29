@@ -70,8 +70,6 @@ SOUND_LIBRARY = (0x001A5998, 0x001AC000)
 SECTION = ('// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants\n'
            '// are literals, variables are data_<addr> in config/symbols.txt.\n')
 SECTION_MARKERS = ('// Converted from m2c sweep drafts', '// Matched from the second m2c sweep')
-SYMS_HEADER = '# Block files, m2c sweep drafts (draft_to_cpp.py): functions and callees, and the data they use'
-SYMS_MARKERS = (SYMS_HEADER, '# Block files, second m2c sweep')
 BASIC = {'v': 'void', 'i': 'int', 'Ui': 'u32', 's': 's16', 'Us': 'u16', 'c': 'char', 'Uc': 'u8',
          'Sc': 's8', 'f': 'f32', 'd': 'f64', 'l': 's64', 'Ul': 'u64', 'b': 'bool'}
 ELEMENT_SIZE = {'s8': 1, 'u8': 1, 'char': 1, 's16': 2, 'u16': 2, 's32': 4, 'u32': 4, 'int': 4, 'f32': 4,
@@ -572,12 +570,7 @@ def cmd_syms(args):
         for nm, ga in info['datasyms'].items():
             if nm not in n2a:
                 new[nm] = ga
-    text = SYMS.read_text().rstrip('\n')
-    if new:
-        if not any(m in text for m in SYMS_MARKERS):
-            text += '\n\n' + SYMS_HEADER
-        text += '\n' + ''.join('0x%08X %s\n' % (a, n) for n, a in sorted(new.items(), key=lambda x: (x[1], x[0])))
-    SYMS.write_text(text.rstrip('\n') + '\n')
+    verify.add_symbols(new)
     print('added %d symbols' % len(new))
     if args.drop_stale:
         used = object_symbols(verify.BUILD.rglob('*.o'))

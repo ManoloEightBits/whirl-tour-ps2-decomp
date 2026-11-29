@@ -26,6 +26,11 @@ def main():
     env.setdefault('WHIRL_SLUS', str(work / 'SLUS_204.89'))
     env.setdefault('WHIRL_SPLIT', str(work / 'split'))
 
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import verify
+    if verify.sort_symbols():
+        print('check_all: config/symbols.txt was not sorted by address; sorted it')
+
     steps = [
         [sys.executable, 'tools/verify.py', '-q'],
         [sys.executable, 'tools/verify_vtables.py', '-q'],
