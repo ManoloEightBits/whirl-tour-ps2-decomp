@@ -80,3 +80,8 @@ void *func_0020A080(int arg0, int arg1)
     memset(p, 0, size);
     return p;
 }
+
+void func_00208BC8(f32 *arg0, const f32 *arg1)
+{
+    arg0[3] = -(arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2]);
+}

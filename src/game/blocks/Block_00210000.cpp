@@ -111,3 +111,23 @@ void func_00212448(int *arg0)
     func_00209FD8(arg0 + 4);
     func_00209FD8(arg0 + 5);
 }
+
+int func_002113D0();                // 0x002113D0
+void func_0020D160(int, int, int);  // 0x0020D160
+void func_0020D328(int, int, int);  // 0x0020D328
+void func_0020DB00(int, int, int);  // 0x0020DB00
+
+void func_002112B0(int arg0, int arg1)
+{
+    func_0020D160(arg0, arg1, func_002113D0());
+}
+
+void func_002112F0(int arg0, int arg1)
+{
+    func_0020D328(arg0, arg1, func_002113D0());
+}
+
+void func_00211330(int arg0, int arg1)
+{
+    func_0020DB00(arg0, arg1, func_002113D0());
+}

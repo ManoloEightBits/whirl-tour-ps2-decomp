@@ -366,3 +366,23 @@ void func_001F30C0(u8 *arg0, int arg1)
     func_001EB2F0(arg0 + 0x44, 2);
     func_001F3E18(arg0, arg1);
 }
+
+int func_001F44F0();                // 0x001F44F0
+void func_0020D160(int, int, int);  // 0x0020D160
+void func_0020D328(int, int, int);  // 0x0020D328
+void func_0020DB00(int, int, int);  // 0x0020DB00
+
+void func_001F32C8(int arg0, int arg1)
+{
+    func_0020D160(arg0, arg1, func_001F44F0());
+}
+
+void func_001F3308(int arg0, int arg1)
+{
+    func_0020D328(arg0, arg1, func_001F44F0());
+}
+
+void func_001F3348(int arg0, int arg1)
+{
+    func_0020DB00(arg0, arg1, func_001F44F0());
+}

@@ -122,3 +122,111 @@ void func_0013FDF0(UnkObj13FDF0 *arg0, int arg1)
             data_0025E5DC->mField20A = 1;
     }
 }
+
+void func_00158678(void *, int);                 // 0x00158678
+extern "C" void _$_13FETrickSub164(int, int);     // 0x00188FC0
+struct UnkObj140FA8;
+void func_00140A40(void **, int);                 // 0x00140A40
+void func_00140FA8(UnkObj140FA8 *, int);          // 0x00140FA8
+void Release198F38(void *);                       // 0x00198F38
+void CleanupDialog1309E0(void *);                 // 0x001309E0
+struct UnkObj187E78;
+void func_00187EE8(UnkObj187E78 *, int);          // 0x00187EE8
+extern "C" void _$_8FESlider(int, int);           // 0x00187DD0
+void func_00141950(void *, int);                 // 0x00141950
+void func_0011A820(void *);                       // 0x0011A820
+void func_00191E40(void *);                       // 0x00191E40
+void func_00198210(int);                          // 0x00198210
+void MemFree1BD978(void *);                       // 0x001BD978
+
+struct UnkSub13C000
+{
+    void *mField00; // 0x00 (0xF0)
+    char pad04[0x1C];
+    void *mField20; // 0x20 (0x110)
+};
+
+struct UnkObj13C000
+{
+    char pad00[0x10];
+    void *mDialogs10[4];       // 0x10..0x1C
+    char pad20[0x20];
+    UnkObj187E78 *mField40;    // 0x40
+    UnkObj187E78 *mField44;    // 0x44
+    int mSlider48;             // 0x48
+    int mSlider4C;             // 0x4C
+    int mFlag50;               // 0x50
+    char pad54[0x20];
+    u32 mCount74;              // 0x74
+    char pad78[0x78];
+    void *mArrF0[8];           // 0xF0..0x10C
+    void *mArr110[4];          // 0x110..0x11C
+    int mField120;             // 0x120
+    void *mArr124[0x20];       // 0x124
+    int mTrickSub1A4;          // 0x1A4
+    void **mField1A8;          // 0x1A8
+    UnkObj140FA8 *mField1AC;   // 0x1AC
+    char pad1B0[0x18];
+    void *mField1C8;           // 0x1C8
+    int mTex1CC;               // 0x1CC
+    char pad1D0[0x04];
+    void *mField1D4;           // 0x1D4
+};
+
+#ifdef NON_MATCHING
+// 0x0013C000: $s1/$s2 register assignment on arg0 vs loop counter.
+void func_0013C000(void *arg0Void)
+{
+    UnkObj13C000 *arg0 = (UnkObj13C000 *)arg0Void;
+    if (arg0->mField1D4 != 0)
+        func_00158678(arg0->mField1D4, 3);
+    if (arg0->mTrickSub1A4 != 0)
+        _$_13FETrickSub164(arg0->mTrickSub1A4, 3);
+    if (arg0->mField1A8 != 0)
+        func_00140A40(arg0->mField1A8, 3);
+    if (arg0->mField1AC != 0)
+        func_00140FA8(arg0->mField1AC, 3);
+    Release198F38(arg0->mField1C8);
+    CleanupDialog1309E0(arg0->mDialogs10[0]);
+    CleanupDialog1309E0(arg0->mDialogs10[1]);
+    CleanupDialog1309E0(arg0->mDialogs10[2]);
+    CleanupDialog1309E0(arg0->mDialogs10[3]);
+    if (arg0->mField40 != 0)
+        func_00187EE8(arg0->mField40, 3);
+    if (arg0->mField44 != 0)
+        func_00187EE8(arg0->mField44, 3);
+    if (arg0->mSlider48 != 0)
+        _$_8FESlider(arg0->mSlider48, 3);
+    if (arg0->mSlider4C != 0)
+        _$_8FESlider(arg0->mSlider4C, 3);
+    if (arg0->mCount74 != 0)
+    {
+        u32 i = 0;
+        void **p = arg0->mArr124;
+        do
+        {
+            if (*p != 0)
+                func_00141950(*p, 3);
+            i++;
+            p++;
+        } while (i < arg0->mCount74);
+    }
+    if (arg0->mFlag50 != 0 && arg0->mCount74 != 0)
+    {
+        u32 i = 0;
+        UnkSub13C000 *p = (UnkSub13C000 *)arg0->mArrF0;
+        do
+        {
+            if (p->mField20 != 0)
+                func_0011A820(p->mField20);
+            if (p->mField00 != 0)
+                func_00191E40(p->mField00);
+            i++;
+            p = (UnkSub13C000 *)((u8 *)p + 4);
+        } while (i < arg0->mCount74);
+    }
+    glDeleteTextures(1, &arg0->mTex1CC);
+    func_00198210(arg0->mField120);
+    MemFree1BD978(arg0);
+}
+#endif

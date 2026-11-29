@@ -159,3 +159,19 @@ void func_001FEB50(void **arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+void func_00253CC0(u32, int, int); // 0x00253CC0
+
+struct UnkObj1FE830_2
+{
+    char pad00[0x0C];
+    int mField0C; // 0x0C
+    int mField10; // 0x10
+};
+
+void func_001FE830(UnkObj1FE830_2 *arg0)
+{
+    arg0->mField0C = 0;
+    arg0->mField10++;
+    func_00253CC0(0x8003783E, 0, 0);
+}

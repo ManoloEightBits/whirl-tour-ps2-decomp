@@ -548,3 +548,66 @@ void func_0014EE98(UnkObj14EE98 *arg0)
     } while (i != -1);
 }
 #endif
+
+struct UnkArray1BB0D0
+{
+    int GetCount(); // 0x001BB0D0
+};
+
+void func_00170508(void *, f32, f32, f32, f32);  // 0x00170508
+void func_001BB250(int, int *);                  // 0x001BB250
+int ArrayGetElement1BB098(void *, int);          // 0x001BB098
+void func_00126620(int, int, int, int);          // 0x00126620
+int func_001264F0(int);                          // 0x001264F0
+extern "C" void *__builtin_new(unsigned int);
+int func_00168170(void *, int);                  // 0x00168170
+void func_001B3BE8(void *, int, int);            // 0x001B3BE8
+void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *);// 0x001B3900
+extern int data_0014ED98;
+extern int data_0014F820;
+
+struct UnkArg14EDD8
+{
+    f32 mField00; // 0x00
+    f32 mField04; // 0x04
+    f32 mField08; // 0x08
+    char pad0C[0x04];
+    f32 mField10; // 0x10
+};
+
+struct UnkObj14EDD8
+{
+    char pad00[0xA4];
+    UnkArray1BB0D0 *mArrA4; // 0xA4
+    char padA8[0x0C];
+    UnkArray1BB0D0 *mArrB4; // 0xB4
+};
+
+void func_0014EDD8(UnkObj14EDD8 *arg0, int arg1, UnkArg14EDD8 *arg2, int arg3)
+{
+    u8 sp0[0xA0];
+    if (arg2 != 0)
+        func_00170508(sp0, arg2->mField10 * 0.1f, arg2->mField00, arg2->mField04, arg2->mField08);
+    else
+        func_00170508(sp0, 0.25f, 1.0f, 0.5019608f, 0.0f);
+    func_001BB250((int)arg0->mArrA4, (int *)sp0);
+    func_00126620(arg3, ArrayGetElement1BB098(arg0->mArrA4, arg0->mArrA4->GetCount() - 1), (int)&data_0014ED98, 0);
+}
+
+void func_0014F858(UnkObj14EDD8 *arg0, int arg1, int arg2, int arg3)
+{
+    Mat4x4f sp0;
+    int sp40;
+    int info = func_001264F0(arg3);
+    if (info != 0)
+    {
+        sp40 = func_00168170(__builtin_new(0x60), info);
+        if (sp40 != 0)
+        {
+            func_001B3BE8(&sp0, arg1, arg2);
+            Mat4x4Copy1B3900((Mat4x4f *)(sp40 + 0x10), &sp0);
+            func_001BB250((int)arg0->mArrB4, &sp40);
+            func_00126620(arg3, sp40, (int)&data_0014F820, 0);
+        }
+    }
+}

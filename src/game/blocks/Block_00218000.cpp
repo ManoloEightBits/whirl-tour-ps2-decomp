@@ -241,3 +241,70 @@ UnkObj21BF08 *func_0021BEC0(UnkObj21BF08 *arg0)
     arg0->mField24 = 1e20f;
     return arg0;
 }
+
+void func_0021A0B0();     // 0x0021A0B0
+void func_001F48A0(int);  // 0x001F48A0
+
+void *func_00219F40(void *arg0)
+{
+    func_0021A080();
+    memset(arg0, 0, 0x28);
+    return arg0;
+}
+
+void *func_00219F78(void *arg0)
+{
+    func_0021A080();
+    memset(arg0, 0, 0x20);
+    return arg0;
+}
+
+void *func_00219FB0(void *arg0)
+{
+    func_0021A0B0();
+    memset(arg0, 0, 0x1C);
+    return arg0;
+}
+
+struct UnkObj21ADA8
+{
+    char pad00[0xC0];
+    UnkArg218740 *mKeysC0[4]; // 0xC0..0xCC
+    char padD0[0x20];
+    u8 mEndF0;                // 0xF0
+};
+
+void *func_0021ADA8(UnkObj21ADA8 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4)
+{
+    *arg1 = arg0->mKeysC0[0]->mVal1C;
+    *arg2 = arg0->mKeysC0[1]->mVal1C;
+    *arg3 = arg0->mKeysC0[2]->mVal1C;
+    *arg4 = arg0->mKeysC0[3]->mVal1C;
+    return &arg0->mEndF0;
+}
+
+void func_0021AEC0(UnkObj218740 *arg0, f32 arg1)
+{
+    if (arg1 != arg0->mValA0[0])
+    {
+        arg0->mValA0[0] = arg1;
+        func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+    }
+}
+
+struct UnkObj21B538
+{
+    char pad00[0x18];
+    int mField18; // 0x18
+    char pad1C[0x108];
+    f32 mVal124;  // 0x124
+};
+
+void func_0021B538(UnkObj21B538 *arg0, f32 arg1)
+{
+    if (arg1 != arg0->mVal124)
+    {
+        arg0->mVal124 = arg1;
+        func_001F48A0(arg0->mField18);
+    }
+}

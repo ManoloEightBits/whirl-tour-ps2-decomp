@@ -510,7 +510,7 @@ void PlaySoundCRC141520(u32 crc)
     func_00141548(crc, vol, vol);
 }
 
-void func_00141028(u32, f32, f32); // 0x00141028
+int func_00141028(u32, f32, f32); // 0x00141028
 
 void func_001414F8(u32 crc)
 {
@@ -633,3 +633,76 @@ void func_00142B80(int unused, UnkObj142B80 *arg1)
     func_00142908(arg1);
 }
 
+
+int func_001425E8();                                                 // 0x001425E8
+int func_00141750(u32);                                              // 0x00141750
+void func_00141D38(void *, void *, int *, f32 *, f32 *, f32 *, f32 *); // 0x00141D38
+extern "C" void Method141A38__9UnkEffecti(UnkEffect *, int);         // 0x00141A38
+void func_001416B0();                                                // 0x001416B0
+void func_001416B8();                                                // 0x001416B8
+void func_001BB250(int, void *);                                     // 0x001BB250
+
+struct UnkObj1420E0
+{
+    char pad00[0x204];
+    int mField204; // 0x204
+    char pad208[0x04];
+    int mList20C;  // 0x20C
+};
+
+#ifdef NON_MATCHING
+// 0x001420E0: $s1/$s2 register assignment on ret vs hit and sp8/spC stack order.
+int func_001420E0(UnkObj1420E0 *arg0, UnkEffect *arg1)
+{
+    int sp0;
+    f32 sp4;
+    f32 spC;
+    f32 sp8;
+    f32 sp10;
+    UnkEffect *sp14 = arg1;
+    int ret = 0;
+
+    if (func_001425E8() < 0)
+    {
+        int hit = func_00141750(sp14->mField28);
+        if (hit != 0 && (sp14->mField2C & 4))
+            sp14->mField2C = (sp14->mField2C | 8) & ~4;
+
+        if (arg0->mField204 != 0)
+        {
+            sp10 = 1.0f;
+            sp8 = 1.0f;
+            spC = 1.0f;
+            sp4 = 0.0f;
+            func_00141D38(arg0, sp14, &sp0, &sp4, &sp8, &spC, &sp10);
+            if (sp4 > 0.0f)
+            {
+                int id = func_00141028(sp14->mField28, sp4 * sp8, sp4 * spC);
+                if (id != 0)
+                {
+                    Method141A38__9UnkEffecti(sp14, id);
+                    if (sp14->mField2C & 1)
+                        func_00141670((UnkObj141670 *)sp14->mField24);
+                    if (sp0 != 0)
+                        ((void (*)(int))func_001416B0)(sp14->mField24);
+                    else
+                        ((void (*)(int))func_001416B8)(sp14->mField24);
+                    goto add_item;
+                }
+            }
+            if (hit != 0)
+            {
+add_item:
+                func_001BB250(arg0->mList20C, &sp14);
+                ret = 1;
+            }
+        }
+        else
+        {
+            func_001BB250(arg0->mList20C, &sp14);
+            ret = 1;
+        }
+    }
+    return ret;
+}
+#endif

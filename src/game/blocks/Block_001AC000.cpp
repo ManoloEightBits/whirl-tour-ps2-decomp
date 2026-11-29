@@ -241,3 +241,41 @@ int func_001ACB58(UnkObj1ACB58 *arg0, int arg1, int arg2, int arg3, int arg4, vo
     func_001ACF28(arg0, 1, arg0->mField60);
     return 1;
 }
+
+int func_001AD070(int arg0, int arg1, int arg2, int arg3, u8 *arg4, int arg5, u8 *arg6, int arg7)
+{
+    int end = arg1 + arg3;
+    int len = arg5 + arg7;
+    if (end < len)
+    {
+        int over = len - end;
+        if (over >= arg7)
+        {
+            arg5 -= over - arg7;
+            arg7 = 0;
+        }
+        else
+        {
+            arg7 -= over;
+        }
+    }
+    int rem = arg1 - arg5;
+    if (arg5 >= arg1)
+    {
+        func_001AD1B8(arg0, arg4, arg1);
+        func_001AD1B8(arg2, arg4 + arg1, arg5 - arg1);
+        func_001AD1B8(arg2 + arg5 - arg1, arg6, arg7);
+    }
+    else if (arg7 >= rem)
+    {
+        func_001AD1B8(arg0, arg4, arg5);
+        func_001AD1B8(arg0 + arg5, arg6, rem);
+        func_001AD1B8(arg2, arg6 + arg1 - arg5, arg7 - rem);
+    }
+    else
+    {
+        func_001AD1B8(arg0, arg4, arg5);
+        func_001AD1B8(arg0 + arg5, arg6, arg7);
+    }
+    return arg5 + arg7;
+}

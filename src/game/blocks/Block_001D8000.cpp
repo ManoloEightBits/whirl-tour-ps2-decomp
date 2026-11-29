@@ -198,3 +198,16 @@ void func_001DBF90(int arg0, UnkArg1DBF90 *arg1)
     }
     func_0021ADE0(__builtin_new(0xD0), arg0, arg1);
 }
+
+struct IVP_U_Float_Point
+{
+    void Length208178(); // 0x00208178
+};
+
+void func_001DA080(u8 *arg0)
+{
+    ((IVP_U_Float_Point *)(arg0 + 0x80))->Length208178();
+    ((IVP_U_Float_Point *)(arg0 + 0x90))->Length208178();
+    ((IVP_U_Float_Point *)(arg0 + 0xA0))->Length208178();
+    ((IVP_U_Float_Point *)(arg0 + 0xB0))->Length208178();
+}

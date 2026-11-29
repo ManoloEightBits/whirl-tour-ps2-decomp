@@ -85,3 +85,24 @@ void func_0020DE10(UnkObj20DE10 *arg0)
         arg0->mEntries0C[i].mVal00 &= 0x7FFFFFFF;
     }
 }
+
+struct UnkElem20D9A0
+{
+    int mVal00; // 0x00
+    int mVal04; // 0x04
+};
+
+struct UnkObj20D9A0
+{
+    int mCount00;             // 0x00
+    int mField04;             // 0x04
+    UnkElem20D9A0 *mEntries08;// 0x08
+};
+
+void func_0020D9A0(UnkObj20D9A0 *arg0)
+{
+    for (int i = arg0->mCount00; i >= 0; i--)
+    {
+        arg0->mEntries08[i].mVal00 &= 0x7FFFFFFF;
+    }
+}

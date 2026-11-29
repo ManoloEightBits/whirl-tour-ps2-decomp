@@ -11,3 +11,11 @@ int func_00201C48(int *arg0)
     return *arg0;
 }
 
+
+int func_002020F8();               // 0x002020F8
+void func_0020DB00(int, int, int); // 0x0020DB00
+
+void func_00201FD8(int arg0, int arg1)
+{
+    func_0020DB00(arg0, arg1, func_002020F8());
+}
