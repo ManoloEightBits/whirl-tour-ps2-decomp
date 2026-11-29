@@ -65,3 +65,28 @@ f32 func_00207620(const f32 *arg0, const f32 *arg1)
 {
     return arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3] * arg1[3];
 }
+
+void func_002073C0(void *, void *); // 0x002073C0
+
+void func_00206E20(int *arg0)
+{
+    func_00209FD8(arg0);
+    func_00209FD8(arg0 + 1);
+    func_00209FD8(arg0 + 2);
+}
+
+void func_00207040(f32 *arg0, f32 *arg1)
+{
+    func_002073C0(arg0, arg1);
+    arg0[3] = arg1[3];
+}
+
+f32 func_00207458(const f32 *arg0, const f32 *arg1)
+{
+    return arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3];
+}
+
+f32 func_00207490(const f32 *arg0, const f32 *arg1)
+{
+    return arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3];
+}

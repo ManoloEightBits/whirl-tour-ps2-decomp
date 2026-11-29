@@ -386,3 +386,43 @@ void func_001F3348(int arg0, int arg1)
 {
     func_0020DB00(arg0, arg1, func_001F44F0());
 }
+
+void func_001FA430(int, int); // 0x001FA430
+
+struct UnkSub1F37A0
+{
+    char pad00[0x0C];
+    int mField0C;   // 0x0C
+    char pad10[0x15C];
+    int mField16C;  // 0x16C
+};
+
+struct UnkSub1F3570
+{
+    char pad00[0x70];
+    u8 mFlag70; // 0x70
+};
+
+struct UnkObj1F37A0
+{
+    char pad00[0x78];
+    u8 mFlag78;           // 0x78
+    char pad79[0x23];
+    UnkSub1F3570 *mSub9C; // 0x9C
+    UnkSub1F37A0 *mSubA0; // 0xA0
+};
+
+void func_001F37A0(UnkObj1F37A0 *arg0)
+{
+    if (arg0->mFlag78 == 8)
+    {
+        UnkSub1F37A0 *sub = arg0->mSubA0;
+        func_001FA430(sub->mField16C, sub->mField0C);
+    }
+}
+
+void func_001F3570(UnkObj1F37A0 *arg0)
+{
+    if (arg0->mSub9C->mFlag70 == 8)
+        func_001F37A0(arg0);
+}

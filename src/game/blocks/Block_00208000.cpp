@@ -85,3 +85,24 @@ void func_00208BC8(f32 *arg0, const f32 *arg1)
 {
     arg0[3] = -(arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2]);
 }
+
+void func_00208C00(f32 *arg0, f32 arg1)
+{
+    arg0[0] *= arg1;
+    arg0[1] *= arg1;
+    arg0[2] *= arg1;
+    arg0[3] *= arg1;
+}
+
+void func_00208DB0(f32 *arg0, f32 arg1)
+{
+    arg0[0] *= arg1;
+    arg0[1] *= arg1;
+    arg0[2] *= arg1;
+    arg0[3] *= arg1;
+}
+
+void func_00208EE8(f32 *arg0, const f32 *arg1)
+{
+    arg0[3] = -(arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2]);
+}

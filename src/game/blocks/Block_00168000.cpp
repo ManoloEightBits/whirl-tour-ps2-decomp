@@ -1,6 +1,7 @@
 #include "common/types.h"
 #include "common/libc.h"
 #include "game/GL.h"
+#include "game/Parser.h"
 
 // Functions of 0x00168000..0x0016BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -158,25 +159,23 @@ void func_00168CD8()
 
 struct UnkObj1683F8
 {
-    s8 mField00;  // 0x00
-    s8 mField01;  // 0x01
-    s8 mField02;  // 0x02
-    s8 mPad03;    // 0x03
-    f32 mField04; // 0x04
-    int mField08; // 0x08
-    int mField0C; // 0x0C
+    s8 mNumberOfLightnings00; // 0x00 ("numberoflightnings")
+    s8 mType01;               // 0x01 ("type": 1=point, 2=sphere, 3=cylinder, 4=disc)
+    s8 mAlignment02;          // 0x02 ("aligment": 1=radial, 2=tangential)
+    s8 mPad03;                // 0x03
+    f32 mFireRate04;          // 0x04 ("firerate")
+    f32 mRadius08;            // 0x08 ("radius")
+    int mLightningDesc0C;     // 0x0C ("lightningdesc")
 };
 
 void func_001683F8(UnkObj1683F8 *arg0)
 {
-{
-    arg0->mField00 = 5;
-    arg0->mField01 = 4;
-    arg0->mField02 = 1;
-    arg0->mField04 = 10.0f;
-    arg0->mField08 = 0;
-    arg0->mField0C = 0;
-}
+    arg0->mNumberOfLightnings00 = 5;
+    arg0->mType01 = 4;
+    arg0->mAlignment02 = 1;
+    arg0->mFireRate04 = 10.0f;
+    arg0->mRadius08 = 0.0f;
+    arg0->mLightningDesc0C = 0;
 }
 
 struct UnkObj166368;
@@ -199,4 +198,60 @@ void func_00168338(UnkObj168338 *arg0)
             func_00166418(arg0->mArr50[i]);
         }
     }
+}
+
+extern "C" int func_001C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
+extern "C" int func_001C3270__9UnkParserPCcPf(UnkParser *, const char *, f32 *); // 0x001C3270
+int HashStringCRC32(const char *); // 0x001B1CD0
+extern const char data_002A3D20[]; // "name"
+extern const char data_002A3D28[]; // "type"
+extern const char data_002A3D30[]; // "disc"
+extern const char data_002A3D38[]; // "point"
+extern const char data_002A3D40[]; // "sphere"
+extern const char data_002A3D50[]; // "cylinder"
+extern const char data_002A3D58[]; // "aligment"
+extern const char data_002A3D68[]; // "radial"
+extern const char data_002A3D70[]; // "tangential"
+extern const char data_002A3D80[]; // "lightningdesc"
+extern const char data_002A3D90[]; // "numberoflightnings"
+extern const char data_002A3DA8[]; // "firerate"
+extern const char data_002A3DB8[]; // "radius"
+
+void func_00167FB8(UnkParser *arg0, UnkObj1683F8 *arg1, char *arg2)
+{
+    char sp0[0x20];
+    char sp20[0x20];
+    char sp40[0x20];
+    u8 sp60;
+    f32 sp64;
+    f32 sp68;
+
+    arg0->func_001C2C78(data_002A3D20, arg2);
+    func_001683F8(arg1);
+    if (arg0->func_001C2C78(data_002A3D28, sp0) != 0)
+    {
+        if (strcmp(data_002A3D30, sp0) == 0)
+            arg1->mType01 = 4;
+        else if (strcmp(data_002A3D38, sp0) == 0)
+            arg1->mType01 = 1;
+        else if (strcmp(data_002A3D40, sp0) == 0)
+            arg1->mType01 = 2;
+        else if (strcmp(data_002A3D50, sp0) == 0)
+            arg1->mType01 = 3;
+    }
+    if (arg0->func_001C2C78(data_002A3D58, sp20) != 0)
+    {
+        if (strcmp(data_002A3D68, sp20) == 0)
+            arg1->mAlignment02 = 1;
+        else if (strcmp(data_002A3D70, sp20) == 0)
+            arg1->mAlignment02 = 2;
+    }
+    if (arg0->func_001C2C78(data_002A3D80, sp40) != 0)
+        arg1->mLightningDesc0C = HashStringCRC32(sp40);
+    if (func_001C2D90__9UnkParserPCcPUc(arg0, data_002A3D90, &sp60) != 0)
+        arg1->mNumberOfLightnings00 = sp60;
+    if (func_001C3270__9UnkParserPCcPf(arg0, data_002A3DA8, &sp64) != 0)
+        arg1->mFireRate04 = sp64;
+    if (func_001C3270__9UnkParserPCcPf(arg0, data_002A3DB8, &sp68) != 0)
+        arg1->mRadius08 = sp68;
 }

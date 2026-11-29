@@ -116,3 +116,40 @@ void func_00102EE8(void *arg0, int arg1)
         }
     }
 }
+
+extern int data_00281500;
+
+struct UnkObj101A60
+{
+    char pad00[0x18];
+    int mField18; // 0x18
+    int mField1C; // 0x1C
+    int mField20; // 0x20
+    int mField24; // 0x24
+    int mField28; // 0x28
+    int mField2C; // 0x2C
+    int mField30; // 0x30
+    int mField34; // 0x34
+    int mField38; // 0x38
+    int mField3C; // 0x3C
+    int mField40; // 0x40
+    char pad44[0x10];
+    void *mVt54;  // 0x54
+};
+
+UnkObj101A60 *func_00101A60(UnkObj101A60 *arg0)
+{
+    arg0->mField18 = 0;
+    arg0->mVt54 = &data_00281500;
+    arg0->mField24 = 0;
+    arg0->mField28 = 0;
+    arg0->mField34 = 0;
+    arg0->mField38 = 0;
+    arg0->mField3C = 0;
+    arg0->mField40 = 0;
+    arg0->mField1C = 0;
+    arg0->mField20 = 0;
+    arg0->mField2C = 0;
+    arg0->mField30 = 0;
+    return arg0;
+}

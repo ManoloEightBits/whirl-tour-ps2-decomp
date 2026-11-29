@@ -247,3 +247,26 @@ void func_001F4560(UnkObj1F4560 *arg0, int arg1)
     arg0->mField1C = 0;
     arg0->mField1C = func_001D6028(__builtin_new(0x40), arg0, arg1);
 }
+
+struct UnkNode1F4110
+{
+    char pad00[0x04];
+    UnkNode1F4110 *mNext04; // 0x04
+    UnkNode1F4110 *mPrev08; // 0x08
+};
+
+struct UnkObj1F4110
+{
+    char pad00[0x1C];
+    UnkNode1F4110 *mHead1C; // 0x1C
+};
+
+void func_001F4110(UnkObj1F4110 *arg0, UnkNode1F4110 *arg1)
+{
+    if (arg1->mPrev08 == 0)
+        arg0->mHead1C = arg1->mNext04;
+    else
+        arg1->mPrev08->mNext04 = arg1->mNext04;
+    if (arg1->mNext04 != 0)
+        arg1->mNext04->mPrev08 = arg1->mPrev08;
+}

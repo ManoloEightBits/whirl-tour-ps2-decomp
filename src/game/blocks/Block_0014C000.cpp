@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "game/GL.h"
+#include "game/UnkArray.h"
 
 // Functions of 0x0014C000..0x0014FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -282,7 +283,6 @@ struct UnkObj14EB68
 
 void *func_001BD558(int, int);                  // 0x001BD558
 void func_0014EBE0(UnkObj14EB68 *, int, void *); // 0x0014EBE0
-void *ArrayCreate1BB0E0(int);                   // 0x001BB0E0
 void func_001BB1B0(void *, int);                // 0x001BB1B0
 
 UnkObj14EB68 *func_0014EB68(int arg0)
@@ -548,11 +548,6 @@ void func_0014EE98(UnkObj14EE98 *arg0)
     } while (i != -1);
 }
 #endif
-
-struct UnkArray1BB0D0
-{
-    int GetCount(); // 0x001BB0D0
-};
 
 void func_00170508(void *, f32, f32, f32, f32);  // 0x00170508
 void func_001BB250(int, int *);                  // 0x001BB250

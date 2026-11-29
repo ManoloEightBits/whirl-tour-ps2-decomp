@@ -106,3 +106,12 @@ void func_0020D9A0(UnkObj20D9A0 *arg0)
         arg0->mEntries08[i].mVal00 &= 0x7FFFFFFF;
     }
 }
+
+extern "C" unsigned int strlen(const char *);
+
+int func_0020CF80(const char *arg0)
+{
+    if (arg0 == 0 || *arg0 == 0)
+        return 0;
+    return strlen(arg0);
+}

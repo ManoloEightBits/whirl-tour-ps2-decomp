@@ -211,3 +211,15 @@ void func_001DA080(u8 *arg0)
     ((IVP_U_Float_Point *)(arg0 + 0xA0))->Length208178();
     ((IVP_U_Float_Point *)(arg0 + 0xB0))->Length208178();
 }
+
+struct UnkObj1D95A8
+{
+    char pad00[0xA0];
+    f32 mVecA0[3]; // 0xA0
+};
+
+f32 func_001D95A8(UnkObj1D95A8 *arg0, const f32 *arg1)
+{
+    f32 *v = arg0->mVecA0;
+    return v[0] * arg1[0] + v[1] * arg1[1] + v[2] * arg1[2];
+}

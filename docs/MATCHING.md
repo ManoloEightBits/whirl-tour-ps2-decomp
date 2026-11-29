@@ -227,3 +227,26 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   `callee(0x1F)` for `callee(a0, 0x1F)`), so check which argument registers the game sets before the
   `jal`. Strings, buffers and allocations come out as `s32`; the callee's real types often show from the
   call site (`sscanf(mValue3030, "%f", x)`).
+- **Sentinel-terminated linked-list loop (`while ((next = cur->mNext) != 0)`).** In `UnkObj1974D8`
+  traversal helpers (`func_00197710`, `func_00197798`, `func_00197840`, `func_00197B18`), writing
+  `while ((next = cur->mNext) != 0) { ... cur = next; }` keeps `cur` in `$a0` and `next` in `$s0`,
+  emitting the exact `daddu $a0, $s0, $zero` in the branch delay slot. A plain `for` or separate load
+  inside the body changes the register assignment or adds a reload.
+- **Compound `*= / +=` reuse of one accumulator variable.** In `func_001962D8`, computing an allocation
+  size as `size *= arg1; size += arg3 * 0x14; size += arg2 * 2;` keeps `size` in `$s0` across a `switch`
+  and subsequent `if` call, whereas a single combined expression spills or chooses a different register.
+- **Stack local declaration order sets reverse stack offsets.** `ee-gcc 2.95.3` allocates stack locals
+  in reverse declaration order (`f32 sp4; f32 spC; f32 sp8;` places `sp8` at `sp+0x8` and `spC` at
+  `sp+0xC`). Reorder local declarations when only stack offsets (`sp+8` vs `sp+C`) differ.
+- **Bridging mismatched caller signatures via `extern "C" <mangled_name>`.** When an existing TU
+  declares a callee with a different signature or arity than another caller's register usage expects
+  (e.g. `Action1B6958__10UnkAnim1B8i` called with 0 args in `func_0015F200`, or `func_00141028__FUiff` /
+  `Method141A38__9UnkEffecti` in `Block_00140000.cpp`), declaring `extern "C" <mangled_name>(...)`
+  in the caller's TU lets that call site emit the exact argument registers without breaking the other TU.
+- **Unreproducible `nop` after a branch delay slot (`0018D600`, `0018CC70`, `00197AB8`, `00197510`, `001BCAC0`).**
+  Five `NON_MATCHING` functions match in every instruction except one extra `nop` at `4 mod 8` (`...4` or
+  `...C`) immediately after a branch + delay slot (`bnel`+`lw`, `b`+`sh`, `beqz`+`nop`) and right before
+  an 8-byte-aligned (`0 mod 8`) branch-target label (`lq $ra` in `0018D600`/`0018CC70`, `jal` in
+  `00197AB8`/`00197510`/`001BCAC0`). Neither `ee-gcc2.95.2-273a/ps2eeas.exe`, `ee-gcc2.95.3-114/ps2eeas.exe`,
+  nor `ee-gcc2.95.3-114/as.exe` emits this `nop` from `cc1plus` output. Leave these under `#ifdef NON_MATCHING`
+  rather than spending turns on C++ rewrites unless a retail assembler/linker flag explains it.
