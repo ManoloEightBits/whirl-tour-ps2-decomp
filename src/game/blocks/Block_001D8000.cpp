@@ -306,3 +306,8 @@ UnkVec1D8238 *func_001DBD68(UnkVec1D8238 *arg0)
     arg0->mLen = 0;
     return arg0;
 }
+
+void func_001D9EC0()
+{
+
+}

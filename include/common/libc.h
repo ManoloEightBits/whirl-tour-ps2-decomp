@@ -17,6 +17,7 @@ int strcmp(const char *a, const char *b);                 /* 0x002317B4: returns
 char *strcpy(char *dst, const char *src);                 /* 0x002318F8: 16 bytes at a time (EE MMI) */
 char *strncpy(char *dst, const char *src, unsigned int n); /* 0x00231F08 */
 int sscanf(const char *str, const char *format, ...);     /* 0x00231378 */
+char *strtok(char *s, const char *delim);                 /* 0x00233090: strtok_r(s, delim, &_impure_ptr->_strtok_last) */
 unsigned int strlen(const char *s);                       /* 0x00231A0C: 16 bytes at a time (EE MMI) */
 }
 

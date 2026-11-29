@@ -28,7 +28,7 @@ extern int data_0025DC00[];
 extern void *data_0025DC60;
 
 // 0x00123CD0
-void func_00123CD0(UnkParser *parser)
+void ParseTrickScores123CD0(UnkParser *parser)
 {
     f32 sp0;
     f32 sp4;
@@ -452,7 +452,7 @@ void func_00125D00(UnkObj125CD8 *obj);
 #ifdef NON_MATCHING
 // 14 of 47 instructions differ: scheduling of mField138..148 stores and loop address setup.
 // 0x00125C18
-UnkObj125CD8 *func_00125C18(UnkObj125CD8 *obj, const char *name)
+UnkObj125CD8 *InitTrickList125C18(UnkObj125CD8 *obj, const char *name)
 {
     if (name == 0)
         name = "tricklist_default";
@@ -654,7 +654,7 @@ void func_00125F70()
 #ifdef NON_MATCHING
 // Stack frame is 0x170 vs 0x160 because GCC CSEs ".ddf" and ".ps2" into $s registers.
 // 0x00125FA8
-void func_00125FA8(int arg0, const char *arg1, int arg2, int arg3)
+void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3)
 {
     if (data_0025DC60 == 0)
         return;
@@ -675,7 +675,7 @@ void func_00125FA8(int arg0, const char *arg1, int arg2, int arg3)
 // and the sequence buffer ($s4), but GCC ties the pointer to $s0 (idx * 4 dies there) instead of
 // $v0. A plain if/else gets the pointer into $v1 and swaps $s4/$s5 (39 differences); a ternary or
 // a value variable compiles to sltu without branches (94 instructions). Case 2 must come first.
-void func_001240F8(UnkParser *p, UnkTrickList *list, char *name)
+void ParseTrickList1240F8(UnkParser *p, UnkTrickList *list, char *name)
 {
     for (int i = 0; i < NUM_TRICKS; i++)
     {
@@ -723,7 +723,7 @@ void func_001240F8(UnkParser *p, UnkTrickList *list, char *name)
 #endif
 
 // 0x00125FA8
-void func_00125FA8(int arg0, const char *arg1, int arg2, int arg3)
+void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3)
 {
     char sp0[0x100];
     if (data_0025DC60 != 0)

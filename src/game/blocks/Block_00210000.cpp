@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/libc.h"
 
 // Functions of 0x00210000..0x00213FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -171,7 +172,6 @@ void func_00212040(int *arg0, int arg1)
     *arg0 = (*arg0 & 0x7FFFFFFF) | (arg1 << 0x1F);
 }
 
-
 struct UnkObj1F3BF8;
 void func_001C82E0(int, UnkObj1F3BF8 *); // 0x001C82E0
 
@@ -239,4 +239,32 @@ void *func_002121E0(UnkObj2121E0 *arg0)
     if (off != 0)
         return (char *)arg0 + off;
     return 0;
+}
+
+extern int data_0027C0D0;
+
+void func_00210858()
+{
+    int var_s0;
+
+    var_s0 = 0;
+    if (data_0027C0D0 > 0)
+    {
+        do
+        {
+            var_s0 += 1;
+            printf(" ");
+        } while (var_s0 < data_0027C0D0);
+    }
+}
+
+
+int func_00212310(int *p)
+{
+    return (int)p - ((*p & 0xFFF) * 0x10) - 0x10;
+}
+
+void Clear16Bytes212428(void *p)
+{
+    memset(p, 0, 0x10);
 }

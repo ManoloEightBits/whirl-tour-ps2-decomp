@@ -123,7 +123,6 @@ void func_001DC688(UnkObj1DC688 *arg0)
     arg0->mHead148 = 0;
 }
 
-
 void func_001F73F8(int *); // 0x001F73F8
 
 struct UnkObj1DC2B8
@@ -178,4 +177,28 @@ void func_001DDCA8()
 void func_001DDCC8()
 {
     func_001DBAE0(0, 0xFFFF);
+}
+
+
+// Equality tests (0x001DDA60..0x001DDA80): the method ignores `this`.
+struct UnkCmp1DDA60
+{
+    int Equals1DDA60(int a, int b); // 0x001DDA60
+    int Equals1DDA70(int a, int b); // 0x001DDA70
+    int Equals1DDA80(int a, int b); // 0x001DDA80
+};
+
+int UnkCmp1DDA60::Equals1DDA60(int a, int b)
+{
+    return a == b;
+}
+
+int UnkCmp1DDA60::Equals1DDA70(int a, int b)
+{
+    return a == b;
+}
+
+int UnkCmp1DDA60::Equals1DDA80(int a, int b)
+{
+    return a == b;
 }

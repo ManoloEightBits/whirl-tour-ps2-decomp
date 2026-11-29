@@ -166,7 +166,6 @@ void func_002077B8(IVP_U_Quat_2077B8 *dst, IVP_U_Quat_2077B8 *src)
     dst->w = src->w;
 }
 
-
 void func_00247170(); // 0x00247170
 
 void func_00206F00()
@@ -211,4 +210,24 @@ void func_00207810(UnkVec2077F0 *dst, const UnkVec2077F0 *src)
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;
+}
+
+int func_00207078(int arg0)
+{
+    return arg0;
+}
+
+int func_00207130(int arg0)
+{
+    return arg0 + 0x30;
+}
+
+int func_00207138(int arg0)
+{
+    return arg0 + 0x30;
+}
+
+int func_00207178(int arg0)
+{
+    return arg0;
 }

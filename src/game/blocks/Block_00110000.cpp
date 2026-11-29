@@ -150,7 +150,7 @@ void func_001431D8(void *);              // 0x001431D8
 void *func_00143100(const char *, int);  // 0x00143100
 void func_001432A0(void *, f32);         // 0x001432A0
 
-void func_00111ED8(UnkObj111ED8 *arg0, int arg1)
+void UpdateMenuMusic111ED8(UnkObj111ED8 *arg0, int arg1)
 {
     if (arg0->mField68 != 0)
     {

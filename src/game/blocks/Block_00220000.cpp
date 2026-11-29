@@ -89,7 +89,6 @@ UnkObj223198 *func_00223198(int arg0, f32 *arg1)
     return obj;
 }
 
-
 struct UnkObj2209E8
 {
     s32 mField00; // 0x00
@@ -107,4 +106,42 @@ UnkObj2209E8 *func_002209E8(UnkObj2209E8 *arg0)
     arg0->mField2C = 0;
     arg0->mField3C = 0;
     return arg0;
+}
+
+
+// Float array with a count at +0 and the elements from +0x10 (0x00223420..0x00223500).
+struct UnkFloatArray223420
+{
+    int mCount00;
+    int pad04[3];
+    f32 mData10[1];
+
+    void Sub223420(UnkFloatArray223420 *o); // 0x00223420
+    void Add223468(UnkFloatArray223420 *o); // 0x00223468
+    void AddScaled2234B0(UnkFloatArray223420 *o, f32 s); // 0x002234B0
+    void Scale223500(f32 s); // 0x00223500
+};
+
+void UnkFloatArray223420::Sub223420(UnkFloatArray223420 *o)
+{
+    for (int i = 0; i < mCount00; i++)
+        mData10[i] -= o->mData10[i];
+}
+
+void UnkFloatArray223420::Add223468(UnkFloatArray223420 *o)
+{
+    for (int i = 0; i < mCount00; i++)
+        mData10[i] += o->mData10[i];
+}
+
+void UnkFloatArray223420::AddScaled2234B0(UnkFloatArray223420 *o, f32 s)
+{
+    for (int i = 0; i < mCount00; i++)
+        mData10[i] += o->mData10[i] * s;
+}
+
+void UnkFloatArray223420::Scale223500(f32 s)
+{
+    for (int i = 0; i < mCount00; i++)
+        mData10[i] *= s;
 }

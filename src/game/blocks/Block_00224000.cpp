@@ -79,3 +79,11 @@ int func_00224D50(UnkObj224D50 *arg0, int arg1, int arg2, UnkObj1FDA70 *arg3)
 }
 #endif
 
+
+int func_00224B88(int, int); // 0x00224B88
+void func_0020D160(int, int, int); // 0x0020D160
+
+void func_002249C0(int a, int *b)
+{
+    func_0020D160(a, (int)b, func_00224B88(a, *b));
+}

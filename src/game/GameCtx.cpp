@@ -9,7 +9,7 @@
 // address names.
 
 void func_00125D00(UnkObj125CD8 *); // 0x00125D00
-void func_00125FA8(int, const char *, int, int); // 0x00125FA8
+void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
 void func_00126138(int);        // 0x00126138
 const char *func_00151D40(u16); // 0x00151D40
 void func_00153AD8();           // 0x00153AD8
@@ -767,40 +767,40 @@ int func_00155BB8()
 }
 }
 
-void func_00154A70(u32 arg0)
+void QueueScooterAssets154A70(u32 arg0)
 {
     int id = arg0 + 0x3E9;
     switch (arg0)
     {
     case 0:
-        func_00125FA8(id, "DATA:scoot_01", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:scoot_01", 0, 0);
         break;
     case 1:
-        func_00125FA8(id, "DATA:scoot_02", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:scoot_02", 0, 0);
         break;
     case 2:
-        func_00125FA8(id, "DATA:scoot_03", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:scoot_03", 0, 0);
         break;
     case 3:
-        func_00125FA8(id, "DATA:scoot_04", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:scoot_04", 0, 0);
         break;
     case 4:
-        func_00125FA8(id, "DATA:scoot_05", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:scoot_05", 0, 0);
         break;
     case 5:
-        func_00125FA8(id, "DATA:scoot_06", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:scoot_06", 0, 0);
         break;
     case 6:
-        func_00125FA8(id, "DATA:scoot_07", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:scoot_07", 0, 0);
         break;
     case 7:
-        func_00125FA8(id, "DATA:scoot_08", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:scoot_08", 0, 0);
         break;
     case 8:
-        func_00125FA8(id, "DATA:scoot_09", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:scoot_09", 0, 0);
         break;
     case 9:
-        func_00125FA8(id, "DATA:scoot_10", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:scoot_10", 0, 0);
         break;
     }
 }
@@ -996,31 +996,31 @@ void func_00156270()
         gGameCtx262250->mBGMTable384[i].mFlag04 = gGameCtx262250->mTracks54[i];
 }
 
-void func_001565F0(u32 arg0)
+void QueueCharacterAssets1565F0(u32 arg0)
 {
     int id = arg0 + 0x65;
     switch (arg0)
     {
     case 0:
-        func_00125FA8(id, "DATA:char_0", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:char_0", 0, 0);
         break;
     case 1:
-        func_00125FA8(id, "DATA:char_1", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:char_1", 0, 0);
         break;
     case 2:
-        func_00125FA8(id, "DATA:char_2", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:char_2", 0, 0);
         break;
     case 3:
-        func_00125FA8(id, "DATA:char_3", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:char_3", 0, 0);
         break;
     case 4:
-        func_00125FA8(id, "DATA:char_4", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:char_4", 0, 0);
         break;
     case 5:
-        func_00125FA8(id, "DATA:char_5", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:char_5", 0, 0);
         break;
     case 6:
-        func_00125FA8(id, "DATA:char_6", 0, 0);
+        QueueAssetLoad125FA8(id, "DATA:char_6", 0, 0);
         break;
     }
 }

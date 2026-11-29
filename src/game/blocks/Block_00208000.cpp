@@ -229,7 +229,6 @@ void func_00208E58(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, c
     out->d = -(nx * x1 + ny * y1 + nz * z1);
 }
 
-
 void func_0020A430(); // 0x0020A430
 
 int func_0020A408(int arg0)
@@ -266,4 +265,80 @@ void func_0020A0E8(void *p)
 void func_0020A160(void *p)
 {
     func_0022E908(*((void **)p - 1));
+}
+
+
+extern int gRandSeed27C0C0;
+
+void func_0020A620(int, int, f32); // 0x0020A620
+void func_0020AAE8();              // 0x0020AAE8
+
+// Component-wise minimum / maximum of two three-float vectors (walked from the last element).
+void Vec3Min208848(f32 *a, f32 *b)
+{
+    f32 *pb = b + 2;
+    f32 *pa = a + 2;
+    int i = 2;
+    do
+    {
+        f32 t = *pb;
+        i -= 1;
+        pb -= 1;
+        if (t < *pa)
+            *pa = t;
+        pa -= 1;
+    } while (i >= 0);
+}
+
+void Vec3Max208888(f32 *a, f32 *b)
+{
+    f32 *pb = b + 2;
+    f32 *pa = a + 2;
+    int i = 2;
+    do
+    {
+        f32 t = *pb;
+        i -= 1;
+        pb -= 1;
+        if (*pa < t)
+            *pa = t;
+        pa -= 1;
+    } while (i >= 0);
+}
+
+void func_00209FD0()
+{
+}
+
+void func_0020A760(int a, int b, f32 f)
+{
+    func_0020AAE8();
+    func_0020A620(a, b, f);
+}
+
+// Linear congruential generator in [0, 1): seed * 75, low 16 bits / 65536.
+f32 RandomFloat20B3D8()
+{
+    int t = gRandSeed27C0C0 * 0x4B;
+    gRandSeed27C0C0 = t;
+    return (f32)(t & 0xFFFF) * 0.000015258789f;
+}
+
+void SeedRandom20B410(int seed)
+{
+    gRandSeed27C0C0 = seed != 0 ? seed : 1;
+}
+
+// Transposes the 3x3 part of a matrix stored with a row stride of four floats.
+void Matrix3Transpose209A50(f32 *m)
+{
+    for (int i = 1; i < 3; i++)
+    {
+        for (int j = 0; j < i; j++)
+        {
+            f32 t = m[i * 4 + j];
+            m[i * 4 + j] = m[j * 4 + i];
+            m[j * 4 + i] = t;
+        }
+    }
 }

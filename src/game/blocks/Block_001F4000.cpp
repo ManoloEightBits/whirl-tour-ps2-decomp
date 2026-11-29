@@ -270,7 +270,6 @@ void func_001F4110(UnkObj1F4110 *arg0, UnkNode1F4110 *arg1)
         arg1->mNext04->mPrev08 = arg1->mPrev08;
 }
 
-
 struct IVP_U_Float_Point
 {
     f32 x, y, z;
@@ -321,4 +320,15 @@ void func_001F2610(); // 0x001F2610
 void func_001F7C90()
 {
     func_001F2610();
+}
+
+
+struct UnkDeref1F7368
+{
+    int Get1F7368(int *p); // 0x001F7368
+};
+
+int UnkDeref1F7368::Get1F7368(int *p)
+{
+    return *p;
 }

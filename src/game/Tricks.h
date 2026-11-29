@@ -9,14 +9,14 @@
 
 #define NUM_TRICKS 81 // the trick table at 0x0025ABC0 has 81 entries of 0x50 bytes
 
-// Filled by a "tricklist" block (func_001240F8).
+// Filled by a "tricklist" block (ParseTrickList1240F8).
 struct UnkTrickList
 {
     int mUnlocked000[NUM_TRICKS];  // 0x000: 0 when the entry has lock "yes", else 1
     int mSequence144[NUM_TRICKS];  // 0x144: func_00124280 of the "sequence" string, -1 if not listed
 };
 
-// Score settings table at 0x0025A398 (filled by func_00123CD0, keywords @0x0025A638).
+// Score settings table at 0x0025A398 (filled by ParseTrickScores123CD0, keywords @0x0025A638).
 struct UnkTrickScores
 {
     f32 mSickMax00;                  // 0x000: "sick_meter" -> "max"
@@ -86,7 +86,7 @@ struct UnkObj125F
     void Action196110();   // 0x00125F18
 };
 
-void func_001240F8(UnkParser *p, UnkTrickList *list, char *name); // 0x001240F8: a "tricklist" block
+void ParseTrickList1240F8(UnkParser *p, UnkTrickList *list, char *name); // 0x001240F8: a "tricklist" block
 
 f32 func_001255C8();                 // 0x001255C8: the adrenaline cap
 f32 func_001255D8();                 // 0x001255D8
@@ -127,6 +127,6 @@ void func_00125E00(u8 *arg0, int arg1, u32 arg2, int arg3); // 0x00125E00
 int func_00125E50(s8 *arg0, u32 arg1); // 0x00125E50
 void func_00125F38();                // 0x00125F38
 void func_00125F70();                // 0x00125F70
-void func_00125FA8(int arg0, const char *arg1, int arg2, int arg3); // 0x00125FA8
+void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3); // 0x00125FA8
 
 #endif

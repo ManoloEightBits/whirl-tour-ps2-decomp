@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/libc.h"
 
 // Functions of 0x0020C000..0x0020FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -192,3 +193,56 @@ void func_0020F308(UnkObj20F308 *arg0, int arg1)
         __builtin_delete(arg0);
 }
 #endif
+
+extern int data_0027C0C4;
+
+int func_0020CDD8()
+{
+    return data_0027C0C4;
+}
+
+
+char *func_0020A060(int); // 0x0020A060
+
+char *NextToken20CFF0(char *s, const char *delim); // 0x0020CFF0
+
+// strtok, then every carriage return of the token becomes a terminator (script files with CR LF).
+// NON_MATCHING 20/22: the game loads 0xD into $a1 before copying the token pointer into $v1; ours has
+// the two the other way round (hoisting the constant, a char temporary and ++p did not change it).
+#ifdef NON_MATCHING
+char *NextToken20CFF0(char *s, const char *delim)
+{
+    char *t = strtok(s, delim);
+    if (t == 0)
+        return 0;
+    if (*t != 0)
+    {
+        char *p = t;
+        do
+        {
+            if (*p == 0xD)
+                *p = 0;
+            p++;
+        } while (*p != 0);
+    }
+    return t;
+}
+#endif
+
+// Copies the next line of the text being tokenised into a new allocation.
+char *DupNextLine20CE68()
+{
+    char *t = NextToken20CFF0(0, "\n");
+    if (t == 0)
+        return 0;
+    int n = strlen(t) + 1;
+    char *copy = func_0020A060(n);
+    memcpy(copy, t, n);
+    return copy;
+}
+
+// Skips to the next token, separated by space, tab, comma, semicolon or newline.
+void SkipToken20CEE0()
+{
+    NextToken20CFF0(0, " \t,;\n");
+}

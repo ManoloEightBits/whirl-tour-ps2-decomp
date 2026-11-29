@@ -55,7 +55,6 @@ void func_001E9AE0(int arg0)
     func_001E4F98(arg0);
 }
 
-
 struct UnkObj1E9EF8
 {
     f32 mField00; // 0x00
@@ -75,3 +74,9 @@ UnkObj1E9EF8 *func_001E9EF8(UnkObj1E9EF8 *arg0)
     arg0->mField04 = 0;
     return arg0;
 }
+
+int func_001E9E70()
+{
+    return 0;
+}
+

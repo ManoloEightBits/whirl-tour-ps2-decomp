@@ -149,7 +149,7 @@ void func_00146148(UnkObj146148 *arg0)
     func_00126138(0);
 }
 
-void func_00125FA8(int, const char *, int, int); // 0x00125FA8
+void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
 int func_00126068();                            // 0x00126068
 int FindPickupDef(const char *);                // 0x00126518
 void *func_00119AF8(int);                       // 0x00119AF8
@@ -157,26 +157,26 @@ int UpdateDialog130760(void *, struct FEPad *, int); // 0x00130760
 void func_001461C0();                           // 0x001461C0
 extern const char *data_0025E670[];
 
-void func_00145DC8(UnkObj146148 *arg0)
+void QueueAssetsForState145DC8(UnkObj146148 *arg0)
 {
     int state = arg0->mStateD8;
     switch (state)
     {
     case 0x100:
-        func_00125FA8(0x1388, "DATA:anim_mal", 0, 0);
-        func_00125FA8(0x1388, "DATA:skel_m", 0, 0);
-        func_00125FA8(0x1388, "DATA:char_0", 0, 0);
-        func_00125FA8(0x1388, "DATA:char_1", 0, 0);
-        func_00125FA8(0x1388, "DATA:char_2", 0, 0);
-        func_00125FA8(0x1388, "DATA:char_3", 0, 0);
-        func_00125FA8(0x1388, "DATA:char_4", 0, 0);
-        func_00125FA8(0x1388, "DATA:char_5", 0, 0);
-        func_00125FA8(0x1388, "DATA:char_6", 0, 0);
-        func_00125FA8(0x1388, "SCRIPTS:char_ply.ddf", 0, 0);
-        func_00125FA8(0x1388, "DATA:en_cop", 0, 0);
-        func_00125FA8(0x1388, "SCRIPTS:en_cop.ddf", 0, 0);
-        func_00125FA8(0x1388, "DATA:en_crazy", 0, 0);
-        func_00125FA8(0x1388, "SCRIPTS:en_crazy.ddf", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "DATA:anim_mal", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "DATA:skel_m", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "DATA:char_0", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "DATA:char_1", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "DATA:char_2", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "DATA:char_3", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "DATA:char_4", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "DATA:char_5", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "DATA:char_6", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "SCRIPTS:char_ply.ddf", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "DATA:en_cop", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "SCRIPTS:en_cop.ddf", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "DATA:en_crazy", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "SCRIPTS:en_crazy.ddf", 0, 0);
         arg0->mStateD8 = 0x200;
         return;
     case 0x200:

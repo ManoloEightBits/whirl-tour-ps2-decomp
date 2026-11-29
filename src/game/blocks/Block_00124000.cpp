@@ -288,7 +288,7 @@ void func_001830A0(UnkObj182F88 *, int);             // 0x001830A0
 void func_001830F0(int, int, int);        // 0x001830F0
 void func_001831F8(int, int, int, const char *);   // 0x001831F8
 
-void func_00126470(int arg0, int arg1)
+void RequestFontSet126470(int arg0, int arg1)
 {
     if (data_0025DC60 != 0)
     {
