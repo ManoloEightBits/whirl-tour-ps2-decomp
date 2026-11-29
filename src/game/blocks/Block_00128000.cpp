@@ -355,3 +355,28 @@ void func_00128678(int unused, UnkObj128678 *arg1)
     func_001BBC50();
 }
 
+struct UnkElem128F70
+{
+    char pad00[0x58];
+};
+
+struct UnkObj128F70
+{
+    char pad00[0xDBC];
+    Vec3f mArrDBC[1]; // 0xDBC (stride 0x58)
+};
+
+#ifdef NON_MATCHING
+// 0x00128F70: 6 diffs — arg0/arg1 swapped in $s2/$s1 and 0xDBC folded into swc1 instead of addiu before lq $s2.
+void func_00128F70(u8 *arg0, int arg1, f32 x, f32 y, f32 z)
+{
+    f32 nx = x + (f32)((rand() % 101) - 50) * 0.004f;
+    f32 dz = (f32)((rand() % 101) - 50) * 0.004f;
+    u8 *p = arg0 + arg1 * 0x58;
+    Vec3f *v = (Vec3f *)(p + 0xDBC);
+    v->x = nx;
+    v->y = y;
+    v->z = z + dz;
+}
+#endif
+

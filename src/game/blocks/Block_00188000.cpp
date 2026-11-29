@@ -113,3 +113,38 @@ int FETrickSub164::GetStatus189090()
         return 1;
     return 0;
 }
+
+void func_001AFC18(int, int, f32); // 0x001AFC18
+
+struct UnkObj18BFA0
+{
+    char pad00[0x08];
+    f32 mField08; // 0x08
+};
+
+void func_0018BFA0(int arg0, int arg1, UnkObj18BFA0 *arg2)
+{
+    int mode;
+    switch (arg1)
+    {
+    default:
+        mode = 5;
+        break;
+    case 8:
+        mode = 0;
+        break;
+    case 11:
+        mode = 1;
+        break;
+    case 12:
+        mode = 2;
+        break;
+    case 13:
+        mode = 3;
+        break;
+    case 10:
+        mode = 4;
+        break;
+    }
+    func_001AFC18(arg0, mode, arg2->mField08);
+}

@@ -402,3 +402,43 @@ void func_001C3FF8(UnkObj1C3FF8 *arg0, int arg1, f32 arg2)
         arg0->mArr14[i] = 0;
 }
 
+static inline int Vec3NearEqual1C3C08(const Vec3f *a, const Vec3f *b)
+{
+    int eq = 0;
+    if (fabsf(a->x - b->x) < 0.0001f && fabsf(a->y - b->y) < 0.0001f && fabsf(a->z - b->z) < 0.0001f)
+        eq = 1;
+    return eq;
+}
+
+struct UnkObj1C3C08
+{
+    int mField00; // 0x00
+    Vec3f mV04;   // 0x04
+    Vec3f mV10;   // 0x10
+    Vec3f mV1C;   // 0x1C
+};
+
+int func_001C3C08(UnkObj1C3C08 *arg0, UnkObj1C3C08 *arg1)
+{
+    int ret = 0;
+    if (Vec3NearEqual1C3C08(&arg0->mV1C, &arg1->mV1C) &&
+        Vec3NearEqual1C3C08(&arg0->mV04, &arg1->mV04) &&
+        Vec3NearEqual1C3C08(&arg0->mV10, &arg1->mV10))
+    {
+        ret = 1;
+    }
+    return ret;
+}
+
+int func_001C3D80(UnkObj1C3C08 *arg0, UnkObj1C3C08 *arg1)
+{
+    int ret = 0;
+    if (Vec3NearEqual1C3C08(&arg0->mV04, &arg1->mV04) &&
+        Vec3NearEqual1C3C08(&arg0->mV10, &arg1->mV10) &&
+        Vec3NearEqual1C3C08(&arg0->mV1C, &arg1->mV1C))
+    {
+        ret = 1;
+    }
+    return ret;
+}
+

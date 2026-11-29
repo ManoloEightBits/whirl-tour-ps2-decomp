@@ -141,3 +141,39 @@ void func_001B2720(UnkObj1B2720 *arg0, f32 r)
     maxp->y += r;
     maxp->z += r;
 }
+
+struct UnkEntry1B0F90
+{
+    f32 mDur00; // 0x00
+    int mVal04; // 0x04
+};
+
+struct UnkSub1B0F90
+{
+    char pad00[0x08];
+    u32 mCount08;               // 0x08
+    int *mArr0C[10];            // 0x0C
+    u16 mCount34;               // 0x34
+    UnkEntry1B0F90 mEntries[1]; // 0x38
+};
+
+struct UnkObj1B0F90
+{
+    int mIndex00;          // 0x00
+    f32 mTimer04;          // 0x04
+    UnkSub1B0F90 *mSub08;  // 0x08
+};
+
+void func_001B0F90(UnkObj1B0F90 *arg0, f32 arg1)
+{
+    arg0->mTimer04 += arg1;
+    if (arg0->mTimer04 >= arg0->mSub08->mEntries[arg0->mIndex00].mDur00)
+    {
+        arg0->mTimer04 = 0.0f;
+        arg0->mIndex00 = (arg0->mIndex00 + 1) % arg0->mSub08->mCount34;
+        for (u32 i = 0; i < arg0->mSub08->mCount08; i++)
+        {
+            *arg0->mSub08->mArr0C[i] = arg0->mSub08->mEntries[arg0->mIndex00].mVal04;
+        }
+    }
+}

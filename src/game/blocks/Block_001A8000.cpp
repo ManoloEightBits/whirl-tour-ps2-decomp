@@ -93,3 +93,35 @@ void SOUND_Init_EE_DTS()
     printf("technology a licensing agreement is required.\n");
     printf("The DTS SDK can be obtained from DTS.\n");
 }
+
+void func_001A7DC0(); // 0x001A7DC0
+extern int data_002791E4;
+extern int data_002791F4;
+extern int data_0027B3C0;
+extern int data_0027B3C4;
+
+struct UnkObj1ABC10
+{
+    char pad00[0xA8];
+    int mFieldA8; // 0xA8
+    int mFieldAC; // 0xAC
+};
+
+#ifdef NON_MATCHING
+// 0x001ABC10: 6 diffs — register/bnel scheduling on data_002791E4/F4 vs data_0027B3C0/C4.
+int func_001ABC10(UnkObj1ABC10 *arg0)
+{
+    int ret;
+    func_001A7DC0();
+    ret = -1;
+    if (data_002791E4 == data_0027B3C0)
+    {
+        if (data_002791F4 != data_0027B3C4)
+            return -1;
+        arg0->mFieldAC = data_002791F4;
+        ret = 0;
+        arg0->mFieldA8 = data_002791E4;
+    }
+    return ret;
+}
+#endif

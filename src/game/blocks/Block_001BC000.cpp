@@ -898,3 +898,49 @@ UnkObj1BEB60 *func_001BEB60(int arg0)
     }
     return p;
 }
+
+extern int data_0027B6B8;
+void func_001BCF08(int *, int);   // 0x001BCF08
+void func_001BD360(void *);       // 0x001BD360
+void MemFree1BD978(void *);       // 0x001BD978
+
+struct UnkObj1BCAC0
+{
+    void *mField00;                    // 0x00
+    int mField04;                      // 0x04
+    int mField08;                      // 0x08
+    void (*mCallback0C)(void *, int);  // 0x0C
+    int mField10;                      // 0x10
+    int mField14;                      // 0x14
+    char pad18[0x14];
+    UnkObj1BCAC0 *mChildren2C;         // 0x2C
+};
+
+#ifdef NON_MATCHING
+// 0x001BCAC0: game has extra nops before lw/jal in child loop and MemFree.
+void func_001BCAC0(int arg0Int)
+{
+    UnkObj1BCAC0 *arg0 = (UnkObj1BCAC0 *)arg0Int;
+    if (arg0 == (UnkObj1BCAC0 *)func_001BCF00((int *)data_0027B6B8))
+        func_001BCF08((int *)data_0027B6B8, 0);
+    if (arg0->mField00 != 0 || arg0->mField04 != 0)
+    {
+        func_001BD360(arg0);
+        arg0->mField10 = 0;
+    }
+    if (arg0->mCallback0C != 0)
+        arg0->mCallback0C(arg0, arg0->mField14);
+    UnkObj1BCAC0 *c = arg0->mChildren2C;
+    UnkObj1BCAC0 *next = (UnkObj1BCAC0 *)c->mField00;
+    if (next != 0)
+    {
+        do
+        {
+            func_001BCAC0((int)c);
+            c = next;
+            next = (UnkObj1BCAC0 *)next->mField00;
+        } while (next != 0);
+    }
+    MemFree1BD978(arg0);
+}
+#endif

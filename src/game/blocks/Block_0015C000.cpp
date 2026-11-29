@@ -95,4 +95,49 @@ int func_0015F580(UnkObj15F580 *arg0, int unused1, int unused2, int arg3)
     return 1;
 }
 
+extern "C" int rand();
+struct UnkAnim1B8
+{
+    u8 *GetField44();   // 0x001B8778
+};
+extern "C" int Action1B6958__10UnkAnim1B8i(UnkAnim1B8 *); // 0x001B8748
+
+struct UnkActor11A
+{
+    UnkAnim1B8 *GetField50(); // 0x0011A270
+};
+
+void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *); // 0x001B3EC8
+void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *);                  // 0x001B3900
+
+struct UnkSub15F200
+{
+    char pad00[0x1FC];
+    u8 mCount1FC; // 0x1FC
+};
+
+struct UnkObj15F200
+{
+    char pad00[0xB0];
+    Mat4x4f mMatB0;        // 0xB0
+    char padF0[0x6C];
+    UnkActor11A *mActor15C; // 0x15C
+    char pad160[0x78];
+    UnkSub15F200 *mSub1D8; // 0x1D8
+    char pad1DC[0x2C];
+    u8 **mArr208;          // 0x208
+};
+
+void func_0015F200(UnkObj15F200 *arg0)
+{
+    Mat4x4f sp0;
+    int n = Action1B6958__10UnkAnim1B8i(arg0->mActor15C->GetField50());
+    u8 *mats = arg0->mActor15C->GetField50()->GetField44();
+    Mat4x4Mul1B3EC8(&sp0, (const Mat4x4f *)(mats + ((rand() % n) << 6)), &arg0->mMatB0);
+    for (u32 i = 0; i < arg0->mSub1D8->mCount1FC && arg0->mArr208[i] != 0; i = (i + 1) & 0xFF)
+    {
+        Mat4x4Copy1B3900((Mat4x4f *)(arg0->mArr208[i] + 0x30), &sp0);
+    }
+}
+
 

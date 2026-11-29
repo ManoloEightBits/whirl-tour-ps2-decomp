@@ -1,8 +1,10 @@
 #include "common/types.h"
+#include "game/GL.h"
 
 // Functions of 0x0018C000..0x0018FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
+struct UnkObj18CC70;
 void func_0018CC70();       // 0x0018CC70
 void func_0018D600();       // 0x0018D600
 void func_0018E678();       // 0x0018E678
@@ -167,3 +169,81 @@ UnkObj18F9A0 *func_0018F9A0(int arg0, int arg1, int arg2)
     }
     return p;
 }
+
+struct UnkNode;
+struct UnkObj125F
+{
+    void Action196110(f32); // 0x00125F18
+};
+void func_00193100(UnkNode *); // 0x00193100
+
+struct UnkSub18CC70
+{
+    char pad00[0x02];
+    u8 mCount02;       // 0x02
+    char pad03[0x0D];
+    f32 mField10;      // 0x10
+    char pad14[0x10];
+    f32 mField24;      // 0x24
+    char pad28[0x04];
+    UnkObj125F *mObj2C;// 0x2C
+};
+
+struct UnkObj18CC70
+{
+    char pad00[0x18];
+    int mFlags18;         // 0x18
+    char pad1C[0x08];
+    f32 mField24;         // 0x24
+    char pad28[0x04];
+    UnkSub18CC70 *mSub2C; // 0x2C
+    char pad30[0x28];
+    UnkNode **mNodes58;   // 0x58
+    char pad5C[0x04];
+    f32 mMat60[4];        // 0x60
+    Vec3f mAxis70;        // 0x70
+};
+
+#ifdef NON_MATCHING
+// 0x0018CC70: 7 diffs — body matches, game has an extra nop before epilogue lq $ra.
+void func_0018CC70(UnkObj18CC70 *arg0)
+{
+    UnkSub18CC70 *sub = arg0->mSub2C;
+    f32 t = (arg0->mField24 * sub->mField10) / sub->mField24;
+    if (!(arg0->mFlags18 & 0x400))
+    {
+        glPushMatrix();
+        glMultMatrixf(arg0->mMat60);
+        Vec3f *axis = &arg0->mAxis70;
+        glRotatef(t * 45.0f, arg0->mAxis70.x, axis->y, axis->z);
+        glScalef(t, t, t);
+        arg0->mSub2C->mObj2C->Action196110(1.0f - t);
+        glPopMatrix();
+    }
+    u32 i = 0;
+    if (arg0->mSub2C->mCount02 != 0)
+    {
+        do
+        {
+            func_00193100(arg0->mNodes58[i]);
+            i = (i + 1) & 0xFF;
+        } while (i < arg0->mSub2C->mCount02);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0018D600: 6 diffs — body matches, game has an extra nop before epilogue lq $ra.
+void func_0018D600(UnkObj18CC70 *arg0)
+{
+    u32 i = 0;
+    if (arg0->mSub2C->mCount02 != 0)
+    {
+        do
+        {
+            func_00193100(arg0->mNodes58[i]);
+            i = (i + 1) & 0xFF;
+        } while (i < arg0->mSub2C->mCount02);
+    }
+}
+#endif

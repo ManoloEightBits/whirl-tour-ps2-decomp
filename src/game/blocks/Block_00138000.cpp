@@ -153,3 +153,34 @@ void func_0013B270(void *arg0, int arg1)
     }
     obj->mField18 = obj->mField18 - 0.2f;
 }
+
+void func_00118B50(int); // 0x00118B50
+
+struct UnkElem139858
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+};
+
+struct UnkObj139858
+{
+    u8 mFlags00;             // 0x00
+    s8 mField01;             // 0x01
+    u8 mCount02;             // 0x02
+    u8 mField03;             // 0x03
+    char pad04[0x18];
+    UnkElem139858 *mArr1C;   // 0x1C
+};
+
+void func_00139858(UnkObj139858 *arg0)
+{
+    arg0->mField01 = -1;
+    arg0->mField03 = 0;
+    arg0->mFlags00 &= 0x7F;
+    for (int i = 0; i < arg0->mCount02; i++)
+    {
+        int p = arg0->mArr1C[i].mField04;
+        if (p != 0)
+            func_00118B50(p);
+    }
+}

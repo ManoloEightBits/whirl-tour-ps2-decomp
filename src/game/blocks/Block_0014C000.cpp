@@ -91,7 +91,8 @@ void func_0014EC80()
 
 void func_0014C2B8();    // 0x0014C2B8
 void func_0016F630(int); // 0x0016F630
-void func_0018BFA0(int); // 0x0018BFA0
+struct UnkObj18BFA0;
+void func_0018BFA0(int, int, UnkObj18BFA0 *); // 0x0018BFA0
 int func_0018C018(int);  // 0x0018C018
 void func_001F48A0(int); // 0x001F48A0
 
@@ -174,7 +175,7 @@ void UnkObj14F3A8::Method14F3A8()
     tmp = mField6C;
     if (tmp != 0)
     {
-        func_0018BFA0(tmp);
+        ((void (*)(int))func_0018BFA0)(tmp);
     }
 }
 

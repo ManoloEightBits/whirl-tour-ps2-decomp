@@ -6,7 +6,8 @@
 // Names are address based; move each function to its file once its TU is identified.
 
 void func_00164B40(); // 0x00164B40
-void func_00164CC8(); // 0x00164CC8
+struct UnkObj164CC8;
+void func_00164CC8(UnkObj164CC8 *); // 0x00164CC8
 void func_00165430(); // 0x00165430
 
 int func_00164F88(int arg0)
@@ -16,7 +17,7 @@ int func_00164F88(int arg0)
 
 void func_001650C0()
 {
-    func_00164CC8();
+    ((void (*)())func_00164CC8)();
 }
 
 void func_001650E0()
@@ -216,4 +217,67 @@ void func_00166418(UnkObj166368 *arg0)
         if (sp0 != 0)
             glEnable(GL_FOG);
     }
+}
+
+struct UnkObj164CC8
+{
+    char pad00[0x14];
+    int mField14;       // 0x14
+    char pad18[0x18];
+    int mTex30;         // 0x30
+    char pad34[0x4C];
+    f32 mMat80[16];     // 0x80
+    char padC0[0x04];
+    Vec3f mPosC4;       // 0xC4
+    f32 mSizeD0;        // 0xD0
+    f32 mSizeD4;        // 0xD4
+    f32 mSizeD8;        // 0xD8
+    int mCountDC;       // 0xDC
+    int mCountE0;       // 0xE0
+    char padE4[0x20];
+    int mStride104;     // 0x104
+    char pad108[0x14];
+    void *mVerts11C;    // 0x11C
+    char pad120[0x04];
+    void *mColors124;   // 0x124
+    void *mTexCoords128;// 0x128
+};
+
+void func_00164CC8(UnkObj164CC8 *arg0)
+{
+    int i = 0;
+    arg0->mField14 = 1;
+    glPushMatrix();
+    glMultMatrixf(arg0->mMat80);
+    Vec3f *pos = &arg0->mPosC4;
+    glTranslatef((-arg0->mSizeD0 * 0.5f) - arg0->mPosC4.x, -pos->y - arg0->mSizeD8, (-arg0->mSizeD4 * 0.5f) - pos->z);
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, arg0->mTex30);
+    glDepthMask(0);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glEnableClientState(GL_VERTEX_ARRAY);
+    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+    glEnableClientState(GL_COLOR_ARRAY);
+    glVertexPointer(3, GL_FLOAT, 0, arg0->mVerts11C);
+    glTexCoordPointer(2, GL_FLOAT, 0, arg0->mTexCoords128);
+    glColorPointer(4, GL_UNSIGNED_BYTE, 0, arg0->mColors124);
+    int step = arg0->mStride104 * 2;
+    if (arg0->mCountE0 - 1 > 0)
+    {
+        int first = 0;
+        do
+        {
+            i++;
+            glDrawArrays(GL_TRIANGLE_STRIP, first, arg0->mCountDC * 2);
+            first += step;
+        } while (i < arg0->mCountE0 - 1);
+    }
+    glDisableClientState(GL_VERTEX_ARRAY);
+    glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+    glDisableClientState(GL_COLOR_ARRAY);
+    glDisable(GL_BLEND);
+    glDepthMask(1);
+    glDisable(GL_TEXTURE_2D);
+    glPopMatrix();
 }

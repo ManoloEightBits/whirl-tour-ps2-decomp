@@ -281,3 +281,50 @@ void func_001B64F8(UnkSub1B60C8 *arg0, const char *arg1)
     strncpy(arg0->mBuf08, arg1, arg0->mMaxLen00);
     arg0->mLen04 = strlen(arg0->mBuf08);
 }
+
+void func_001B81C8(int);  // 0x001B81C8
+void func_001B9160(int);  // 0x001B9160
+int func_001C13D0(int);   // 0x001C13D0
+u32 func_001C13A8(u32);   // 0x001C13A8
+
+struct UnkObj1B7058
+{
+    u16 mCount00;  // 0x00
+    u16 mCount02;  // 0x02
+    u8 mField04;   // 0x04
+    u8 mCount05;   // 0x05
+    u16 mField06;  // 0x06
+    u32 mField08;  // 0x08
+    u32 mField0C;  // 0x0C
+};
+
+#ifdef NON_MATCHING
+// 0x001B7058: strength reduction on second loop index and $s1/$s2 assignment.
+void func_001B7058(UnkObj1B7058 *arg0)
+{
+    if (arg0->mCount02 != 0)
+    {
+        int i = 0;
+        u8 *p = (u8 *)arg0 + 0x10;
+        do
+        {
+            i++;
+            func_001B81C8((int)p);
+            p += 0x20;
+        } while (i < (int)arg0->mCount02);
+    }
+    if (arg0->mCount05 != 0)
+    {
+        int i = 0;
+        do
+        {
+            func_001B9160((int)(((u8 *)arg0 + (arg0->mCount00 << 5) + 0x10) + (i << 5)));
+            i++;
+        } while (i < (int)arg0->mCount05);
+    }
+    arg0->mCount02 = func_001C13D0(arg0->mCount02);
+    arg0->mCount00 = func_001C13D0(arg0->mCount00);
+    arg0->mField0C = func_001C13A8(arg0->mField0C);
+    arg0->mField06 = func_001C13D0(arg0->mField06);
+}
+#endif

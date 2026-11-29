@@ -5,11 +5,12 @@
 // Functions of 0x00168000..0x0016BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_00168338(); // 0x00168338
+struct UnkObj168338;
+void func_00168338(UnkObj168338 *); // 0x00168338
 
 void func_00168318()
 {
-    func_00168338();
+    ((void (*)())func_00168338)();
 }
 
 void func_00168B38();                   // 0x00168B38
@@ -176,4 +177,26 @@ void func_001683F8(UnkObj1683F8 *arg0)
     arg0->mField08 = 0;
     arg0->mField0C = 0;
 }
+}
+
+struct UnkObj166368;
+void func_00166418(UnkObj166368 *); // 0x00166418
+
+struct UnkObj168338
+{
+    u8 mFlags00;              // 0x00
+    u8 mCount01;              // 0x01
+    char pad02[0x4E];
+    UnkObj166368 **mArr50;    // 0x50
+};
+
+void func_00168338(UnkObj168338 *arg0)
+{
+    if (arg0->mFlags00 & 2)
+    {
+        for (u8 i = 0; i < arg0->mCount01 && arg0->mArr50[i] != 0; i++)
+        {
+            func_00166418(arg0->mArr50[i]);
+        }
+    }
 }

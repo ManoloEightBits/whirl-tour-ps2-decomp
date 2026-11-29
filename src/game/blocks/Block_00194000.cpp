@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/GL.h"
 #include "common/libc.h"
 
 // Functions of 0x00194000..0x00197FFF whose class and translation unit are not known yet.
@@ -600,4 +601,285 @@ void func_001958D0(UnkObj1958D0 *arg0, int arg1, const int *arg2)
     arg0->mCount144 = arg1;
     for (int i = 0; i < arg1; i++)
         arg0->mArr148[i] = arg2[i];
+}
+
+void func_00197200(void *); // 0x00197200
+
+struct UnkSub197038
+{
+    char pad00[0x04];
+    int mCount04;  // 0x04
+    int mStride08; // 0x08
+    char pad0C[0x18];
+    u8 *mData24;   // 0x24
+};
+
+UnkSub197038 *func_001ABE90(int, int, int); // 0x001ABE90
+
+struct UnkObj197038
+{
+    int mField00;        // 0x00
+    int mField04;        // 0x04
+    UnkSub197038 *mSub08; // 0x08
+    f32 mFloats0C[8];    // 0x0C..0x28
+};
+
+UnkObj197038 *func_00197038(int arg0, int arg1, int arg2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7)
+{
+    UnkObj197038 *obj = (UnkObj197038 *)MemAlloc1BD958(0x2C);
+    if (obj != 0)
+    {
+        obj->mFloats0C[0] = f0;
+        obj->mFloats0C[1] = f1;
+        obj->mFloats0C[2] = f2;
+        obj->mFloats0C[3] = f3;
+        obj->mFloats0C[4] = f4;
+        obj->mFloats0C[5] = f5;
+        obj->mFloats0C[6] = f6;
+        obj->mFloats0C[7] = f7;
+        obj->mField00 = arg1;
+        obj->mField04 = arg2;
+        UnkSub197038 *sub = func_001ABE90(arg0, arg1, arg2);
+        obj->mSub08 = sub;
+        if (sub != 0)
+        {
+            for (int i = 0; i < obj->mSub08->mCount04; i++)
+            {
+                u8 *pixels = obj->mSub08->mData24 + ((i * obj->mSub08->mStride08) << 10);
+                glBindTexture(GL_TEXTURE_2D, (i << 8) | 0xFACC0000);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
+                glTexImage2D(GL_TEXTURE_2D, 0, 4, 0x10, 0x200, 0, 0x1908, GL_UNSIGNED_BYTE, pixels);
+            }
+        }
+        else
+        {
+            func_00197200(obj);
+            obj = 0;
+        }
+    }
+    return obj;
+}
+
+extern "C" int func_002320C8(const char *, const char *); // 0x002320C8
+
+struct UnkNode197710
+{
+    UnkNode197710 *mNext00; // 0x00
+    char pad04[0x3C];
+    UnkNode197710 *mChild40; // 0x40
+    char pad44[0x4C];
+    const char *mName90; // 0x90
+};
+
+UnkNode197710 *func_00197710(UnkNode197710 *arg0, const char *arg1)
+{
+    UnkNode197710 *ret = 0;
+    if (arg0->mName90 != 0 && strcmp(arg0->mName90, arg1) == 0)
+        ret = arg0;
+    else
+    {
+        UnkNode197710 *c = arg0->mChild40;
+        UnkNode197710 *next;
+        while ((next = c->mNext00) != 0)
+        {
+            ret = func_00197710(c, arg1);
+            if (ret != 0)
+                break;
+            c = next;
+        }
+    }
+    return ret;
+}
+
+int func_00197798(UnkNode197710 *arg0, const char *arg1, UnkNode197710 **arg2)
+{
+    int count = 0;
+    if (arg0->mName90 != 0 && func_002320C8(arg0->mName90, arg1) != 0)
+    {
+        *arg2++ = arg0;
+        count = 1;
+    }
+    UnkNode197710 *c = arg0->mChild40;
+    UnkNode197710 *next;
+    while ((next = c->mNext00) != 0)
+    {
+        int n = func_00197798(c, arg1, arg2);
+        c = next;
+        arg2 += n;
+        count += n;
+    }
+    return count;
+}
+
+int func_00197840(UnkNode197710 *arg0, int arg1, int (*arg2)(UnkNode197710 *, int), int arg3)
+{
+    int ret = 1;
+    if (arg1 & 1)
+        ret = arg2(arg0, arg3);
+    if (ret != 0 && (arg1 & 2))
+    {
+        UnkNode197710 *c = arg0->mChild40;
+        UnkNode197710 *next;
+        while ((next = c->mNext00) != 0)
+        {
+            ret = func_00197840(c, arg1 | 1, arg2, arg3);
+            if (ret == 0)
+                break;
+            c = next;
+        }
+    }
+    return ret;
+}
+
+UnkNode197710 *func_00197B18(UnkNode197710 **arg0, const char *arg1)
+{
+    UnkNode197710 *ret = 0;
+    UnkNode197710 *n = *arg0;
+    UnkNode197710 *next;
+    while ((next = n->mNext00) != 0)
+    {
+        UnkNode197710 *res = 0;
+        if (n->mName90 != 0 && strcmp(n->mName90, arg1) == 0)
+            res = n;
+        else
+        {
+            UnkNode197710 *c = n->mChild40;
+            UnkNode197710 *cnext;
+            while ((cnext = c->mNext00) != 0)
+            {
+                res = func_00197710(c, arg1);
+                if (res != 0)
+                    break;
+                c = cnext;
+            }
+        }
+        ret = res;
+        if (ret != 0)
+            break;
+        n = next;
+    }
+    return ret;
+}
+
+#ifdef NON_MATCHING
+// 0x00197AB8, 0x00197510: game has an extra nop before jal Method1975D0.
+void func_00197AB8(int arg0)
+{
+    UnkObj1974D8 *cur = *(UnkObj1974D8 **)arg0;
+    UnkObj1974D8 *next = *(UnkObj1974D8 **)cur;
+    if (next != 0)
+    {
+        do
+        {
+            if (cur->mField14 & 0x10)
+                cur->mField14 |= 0x20;
+            else
+                cur->Method1975D0();
+            cur = next;
+            next = *(UnkObj1974D8 **)next;
+        } while (next != 0);
+    }
+}
+
+void func_00197680(UnkObj1974D8 *); // 0x00197680
+
+struct UnkObj197510
+{
+    UnkObj197510 *mNext00;    // 0x00
+    char pad04[0x0C];
+    f32 mField10;             // 0x10
+    u16 mField14;             // 0x14
+    char pad16[0x02];
+    void (*mCallback18)();    // 0x18
+    char pad1C[0x24];
+    UnkObj197510 *mChildren40;// 0x40
+};
+
+void func_00197510(UnkObj197510 *arg0, f32 arg1)
+{
+    arg0->mField10 = arg1;
+    if (arg0->mCallback18 != 0)
+    {
+        arg0->mField14 |= 0x10;
+        arg0->mCallback18();
+        arg0->mField14 &= ~0x10;
+    }
+    if (arg0->mField14 & 0x20)
+    {
+        if (arg0->mField14 & 0x10)
+            arg0->mField14 |= 0x20;
+        else
+            ((UnkObj1974D8 *)arg0)->Method1975D0();
+    }
+    else
+    {
+        func_00197680((UnkObj1974D8 *)arg0);
+        UnkObj197510 *c = arg0->mChildren40;
+        UnkObj197510 *next = c->mNext00;
+        if (next != 0)
+        {
+            do
+            {
+                func_00197510(c, arg1);
+                c = next;
+                next = next->mNext00;
+            } while (next != 0);
+        }
+    }
+}
+#endif
+
+UnkObj195AD0 *func_001962D8(int arg0, int arg1, u32 arg2, int arg3)
+{
+    int size = 0;
+    switch (arg0 & 0xF)
+    {
+    case 1:
+        size = 0xC;
+        break;
+    case 5:
+        size = 0x10;
+        break;
+    case 7:
+        size = 0x1C;
+        break;
+    case 9:
+        size = 0x14;
+        break;
+    case 11:
+        size = 0x20;
+        break;
+    case 3:
+    case 13:
+        size = 0x18;
+        break;
+    case 15:
+        size = 0x24;
+        break;
+    }
+    size *= arg1;
+    size += arg3 * 0x14;
+    size += arg2 * 2;
+    if (arg0 & 0x200)
+        size += func_00196648(arg2 / 3U);
+    UnkObj195AD0 *obj = (UnkObj195AD0 *)MemAlloc1BD958(size + 0x2C);
+    if (obj != 0)
+    {
+        obj->mFlags00 = arg0;
+        obj->mCount04 = arg1;
+        obj->mCount18 = arg2;
+        obj->mCount1C = arg3;
+        obj->mPtr08 = 0;
+        obj->mPtr0C = 0;
+        obj->mPtr10 = 0;
+        obj->mPtr14 = 0;
+        obj->mPtr20 = 0;
+        obj->mPtr24 = 0;
+        obj->mPtr28 = 0;
+        func_00195AD0(obj);
+    }
+    return obj;
 }

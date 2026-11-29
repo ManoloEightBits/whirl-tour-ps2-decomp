@@ -565,3 +565,39 @@ void func_001862A8(int unused, UnkObj1862A8 *arg1, const UnkObj1862A8 *arg2)
     }
 }
 }
+
+void func_00187160(); // 0x00187160
+
+struct UnkEntry1875A0
+{
+    int mField00;     // 0x00
+    int mField04;     // 0x04
+    char pad08[0x18];
+    f32 mField20;     // 0x20
+    char pad24[0x04];
+};
+
+struct UnkObj1875A0
+{
+    UnkEntry1875A0 *mArr00; // 0x00
+    int mField04;           // 0x04
+    int mField08;           // 0x08
+    int mField0C;           // 0x0C
+    int mField10;           // 0x10
+};
+
+#ifdef NON_MATCHING
+// 0x001875A0: 2 diffs — prologue sq $s0 vs move $s1, $a0 order.
+void func_001875A0(UnkObj1875A0 *arg0, int arg1)
+{
+    func_00187160();
+    UnkEntry1875A0 *e = arg0->mArr00 + ((arg0->mField10 + arg0->mField08) % 20);
+    e->mField20 = 100.0f;
+    e->mField00 = arg1;
+    e->mField04 = 0;
+    if (arg0->mField08 < 20)
+        arg0->mField08++;
+    else
+        arg0->mField10 = (arg0->mField10 + 1) % 20;
+}
+#endif

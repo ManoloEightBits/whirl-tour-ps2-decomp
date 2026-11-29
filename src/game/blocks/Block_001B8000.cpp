@@ -427,7 +427,12 @@ f32 func_001B8CF0(UnkObj1B8CC0 *arg0)
 
 struct UnkTex1BA
 {
+    int mField00; // 0x00
+    int mField04; // 0x04
+
     void Destroy1BAA50(); // 0x001BAA50
+    int GetField14(); // 0x001BAA88
+    int GetEntry24(u8); // 0x001BAA70
 };
 
 struct UnkObj1BAB90
@@ -577,4 +582,44 @@ void func_001B8BF0(UnkObj1B8BF0 *arg0, UnkObj1B6F00 *arg1, int arg2, int arg3, i
     arg0->mField24 = 0;
     arg1->Method1B6F00();
 }
+}
+
+f32 func_001BAA98(UnkTex1BA *, int); // 0x001BAA98
+
+f32 func_001BACA8(UnkObj1BAB90 *arg0, int arg1)
+{
+    UnkTex1BA *tex = arg0->mField08;
+    int hi = (arg1 >> 8) & 0xFF;
+    if (hi != 0)
+    {
+        UnkTex1BA *alt = arg0->mArr0C[hi - 0x80];
+        if (alt != 0)
+            tex = alt;
+    }
+    return func_001BAA98(tex, arg1 & 0xFF) * (f32)tex->GetField14();
+}
+
+struct UnkOut1BAD18
+{
+    int mField00; // 0x00
+    f32 mField04; // 0x04
+    f32 mField08; // 0x08
+    int mField0C; // 0x0C
+};
+
+void func_001BAD18(UnkObj1BAB90 *arg0, int arg1, UnkOut1BAD18 *arg2)
+{
+    UnkTex1BA *tex = arg0->mField08;
+    int hi = (arg1 >> 8) & 0xFF;
+    if (hi != 0)
+    {
+        UnkTex1BA *alt = arg0->mArr0C[hi - 0x80];
+        if (alt != 0)
+            tex = alt;
+    }
+    int lo = arg1 & 0xFF;
+    arg2->mField00 = tex->mField04;
+    arg2->mField04 = (f32)tex->GetField14();
+    arg2->mField08 = func_001BAA98(tex, lo) * (f32)tex->GetField14();
+    arg2->mField0C = tex->GetEntry24(lo);
 }

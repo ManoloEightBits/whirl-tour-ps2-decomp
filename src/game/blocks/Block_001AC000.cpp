@@ -150,3 +150,94 @@ void func_001AF5B0(void *arg0)
     UnkObj1AF5B0 *obj = (UnkObj1AF5B0 *)arg0;
     qsort((char *)arg0 + 0x10, obj->mField0C, obj->mField01 * 4, (int (*)(const void *, const void *))func_001AF590);
 }
+
+extern "C" int func_0024B260(void *, void *, int); // 0x0024B260
+
+struct UnkObj1AC7F8
+{
+    char pad00[0x14];
+    int mField14;                              // 0x14
+    u8 *mBuf18;                                // 0x18
+    char pad1C[0xE0];
+    int *mCtxFC;                               // 0xFC
+    int (*mRead100)(int *, u8 *, int);         // 0x100
+    char pad104[0x14];
+    int mTotal118;                             // 0x118
+};
+
+int func_001AC7F8(UnkObj1AC7F8 *arg0, void *arg1, int arg2)
+{
+    u8 *src;
+    if (arg0->mField14 != 0)
+    {
+        src = arg0->mBuf18 + 0x4000 - arg0->mField14;
+    }
+    else
+    {
+        while (true)
+        {
+            int n = arg0->mRead100(arg0->mCtxFC, arg0->mBuf18, 0x4000);
+            arg0->mField14 = n;
+            arg0->mTotal118 += n;
+            if (n != 0)
+                break;
+            if (arg2 == 0)
+                return 0;
+            if (*arg0->mCtxFC != 0)
+                break;
+        }
+        src = arg0->mBuf18;
+    }
+    int copied = func_0024B260(arg1, src, arg0->mField14);
+    arg0->mField14 -= copied;
+    return copied;
+}
+
+extern "C" void *memset(void *, int, unsigned int);
+void func_001AD1B8(int, void *, int);          // 0x001AD1B8
+void func_001ACF28(void *, int, f32);          // 0x001ACF28
+
+struct UnkObj1ACB58
+{
+    int mField00;     // 0x00
+    char pad04[0x28];
+    int mField2C;     // 0x2C
+    int mField30;     // 0x30
+    int mField34;     // 0x34
+    int mField38;     // 0x38
+    int mField3C;     // 0x3C
+    int mField40;     // 0x40
+    int mField44;     // 0x44
+    int mField48;     // 0x48
+    int mField4C;     // 0x4C
+    int mField50;     // 0x50
+    int mField54;     // 0x54
+    int mField58;     // 0x58
+    int mField5C;     // 0x5C
+    f32 mField60;     // 0x60
+    int mField64;     // 0x64
+};
+
+int func_001ACB58(UnkObj1ACB58 *arg0, int arg1, int arg2, int arg3, int arg4, void *arg5, int arg6, int arg7)
+{
+    arg0->mField30 = arg1;
+    arg0->mField3C = arg2;
+    arg0->mField5C = arg7;
+    arg0->mField00 = 0;
+    arg0->mField2C = 0;
+    arg0->mField34 = 0;
+    arg0->mField38 = 0;
+    arg0->mField40 = 0;
+    arg0->mField54 = 0;
+    arg0->mField4C = 0;
+    arg0->mField50 = 0;
+    arg0->mField48 = arg4;
+    arg0->mField44 = arg3;
+    arg0->mField58 = arg6;
+    memset(arg5, 0, arg7);
+    func_001AD1B8(arg0->mField58, arg5, arg7);
+    arg0->mField60 = 0.0f;
+    arg0->mField64 = 0;
+    func_001ACF28(arg0, 1, arg0->mField60);
+    return 1;
+}
