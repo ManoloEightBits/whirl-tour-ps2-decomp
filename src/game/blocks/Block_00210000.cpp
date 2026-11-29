@@ -99,3 +99,15 @@ u16 UnkObj211F48::GetField0() { return mField0; }
 s16 UnkObj211F48::GetFieldCb() { return mFieldC; }
 int UnkObj211F48::GetField4() { return mField4; }
 
+
+void func_00209FD8(int *); // 0x00209FD8
+
+void func_00212448(int *arg0)
+{
+    func_00209FD8(arg0);
+    func_00209FD8(arg0 + 1);
+    func_00209FD8(arg0 + 2);
+    func_00209FD8(arg0 + 3);
+    func_00209FD8(arg0 + 4);
+    func_00209FD8(arg0 + 5);
+}

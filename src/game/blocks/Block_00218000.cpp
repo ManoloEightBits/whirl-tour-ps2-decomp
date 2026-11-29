@@ -133,3 +133,111 @@ UnkObj21BF08 *func_0021BF08(UnkObj21BF08 *arg0)
     arg0->mField24 = 1e9f;
     return arg0;
 }
+
+extern "C" void __builtin_delete(void *);
+void func_001F36E0(int, void *); // 0x001F36E0
+
+struct UnkObj21AC60
+{
+    char pad00[0x18];
+    UnkSub218740_18 *mSub18; // 0x18
+    char pad1C[0x84];
+    f32 mValA0;              // 0xA0
+    char padA4[0x1C];
+    UnkArg218740 *mKeyC0;    // 0xC0
+};
+
+void func_0021AC60(UnkObj21AC60 *arg0, UnkArg218740 *arg1)
+{
+    if (arg1 == arg0->mKeyC0)
+    {
+        f32 v = arg1->mVal1C;
+        if (v != arg0->mValA0)
+        {
+            arg0->mValA0 = v;
+            func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+        }
+    }
+}
+
+struct UnkObj21B248
+{
+    char pad00[0x08];
+    int mField08; // 0x08
+};
+
+void func_0021B248(UnkObj21B248 *arg0, int arg1)
+{
+    func_001F36E0(arg0->mField08, arg0);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+void func_0021AC20(UnkObj218740 *arg0, f32 arg1)
+{
+    if (arg1 != arg0->mValA0[0])
+    {
+        arg0->mValA0[0] = arg1;
+        func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+    }
+}
+
+void func_0021AF00(UnkObj218740 *arg0, f32 arg1)
+{
+    if (arg1 != arg0->mValA0[1])
+    {
+        arg0->mValA0[1] = arg1;
+        func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+    }
+}
+
+void func_0021AF40(UnkObj218740 *arg0, f32 arg1)
+{
+    if (arg1 != arg0->mValA0[2])
+    {
+        arg0->mValA0[2] = arg1;
+        func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+    }
+}
+
+void func_0021B0A8(UnkObj218740 *arg0, f32 arg1)
+{
+    if (arg1 != arg0->mValA0[0])
+    {
+        arg0->mValA0[0] = arg1;
+        func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+    }
+}
+
+void func_0021B0E8(UnkObj218740 *arg0, f32 arg1)
+{
+    if (arg1 != arg0->mValA0[1])
+    {
+        arg0->mValA0[1] = arg1;
+        func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+    }
+}
+
+struct UnkObj21A038
+{
+    char pad00[0x14];
+    int mField14; // 0x14
+    int mField18; // 0x18
+};
+
+UnkObj21A038 *func_0021A038(UnkObj21A038 *arg0)
+{
+    func_0021A080();
+    memset(arg0, 0, 0x1C);
+    arg0->mField14 = 1;
+    arg0->mField18 = 0;
+    return arg0;
+}
+
+UnkObj21BF08 *func_0021BEC0(UnkObj21BF08 *arg0)
+{
+    func_0021A080();
+    memset(arg0, 0, 0x38);
+    arg0->mField24 = 1e20f;
+    return arg0;
+}

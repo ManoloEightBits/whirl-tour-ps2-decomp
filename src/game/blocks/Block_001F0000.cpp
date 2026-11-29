@@ -341,3 +341,28 @@ int UnkObj1F31F0::GetFieldA4() { return mFieldA4; }
 u8 UnkObj1F31F0::GetField78() { return mField78; }
 int UnkObj1F31F0::GetField1C() { return mField1C; }
 
+
+extern "C" void __builtin_delete(void *);
+
+struct UnkObj1F0600
+{
+    char pad00[0x1C];
+    void *mPtr1C; // 0x1C
+};
+
+void func_001F0600(UnkObj1F0600 *arg0, int arg1)
+{
+    if (arg0->mPtr1C != arg0)
+        __builtin_delete(arg0->mPtr1C);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+void func_001EB2F0(u8 *, int); // 0x001EB2F0
+void func_001F3E18(u8 *, int); // 0x001F3E18
+
+void func_001F30C0(u8 *arg0, int arg1)
+{
+    func_001EB2F0(arg0 + 0x44, 2);
+    func_001F3E18(arg0, arg1);
+}

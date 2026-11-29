@@ -65,3 +65,61 @@ void func_001DC0D8(int arg0, UnkArg1DC018 *arg1)
     }
     func_0021AB38(__builtin_new(0xD0), arg0, arg1);
 }
+
+extern "C" void __builtin_delete(void *);
+void func_0020A0E8(void *); // 0x0020A0E8
+
+struct UnkObj1DC598
+{
+    char pad00[0x34];
+    void *mPtr34; // 0x34
+};
+
+void func_001DC598(UnkObj1DC598 *arg0, int arg1)
+{
+    if (arg0->mPtr34 != 0)
+    {
+        func_0020A0E8(arg0->mPtr34);
+        arg0->mPtr34 = 0;
+    }
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+struct UnkNode1DC688
+{
+    UnkNode1DC688 *mNext00; // 0x00
+    char pad04[0x30];
+    void *mPtr34;           // 0x34
+};
+
+struct UnkObj1DC688
+{
+    char pad00[0x148];
+    UnkNode1DC688 *mHead148; // 0x148
+};
+
+void func_001DC688(UnkObj1DC688 *arg0)
+{
+    UnkNode1DC688 *cur = arg0->mHead148;
+    while (cur != 0)
+    {
+        if (cur->mPtr34 != 0)
+        {
+            func_0020A0E8(cur->mPtr34);
+            cur->mPtr34 = 0;
+        }
+        UnkNode1DC688 *next = cur->mNext00;
+        if (cur != 0)
+        {
+            if (cur->mPtr34 != 0)
+            {
+                func_0020A0E8(cur->mPtr34);
+                cur->mPtr34 = 0;
+            }
+            __builtin_delete(cur);
+        }
+        cur = next;
+    }
+    arg0->mHead148 = 0;
+}

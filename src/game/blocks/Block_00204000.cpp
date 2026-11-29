@@ -16,3 +16,15 @@ f32 func_00206EE8(f32 fparg0)
     return fabsf(fparg0);
 }
 
+
+void func_00209FD8(int *); // 0x00209FD8
+
+void func_00207098(int *arg0)
+{
+    int *p = arg0 + 3;
+    func_00209FD8(p);
+    func_00209FD8(arg0);
+    func_00209FD8(arg0 + 1);
+    func_00209FD8(arg0 + 2);
+    func_00209FD8(p);
+}

@@ -35,3 +35,14 @@ UnkObj1E9E78 *func_001E9E78(UnkObj1E9E78 *arg0, int arg1)
     arg0->mData14 = func_0020A060(arg0->mStride08 * 4);
     return arg0;
 }
+
+extern "C" void __builtin_delete(void *);
+struct UnkObj20B240;
+void func_0020B240(UnkObj20B240 *, int); // 0x0020B240
+
+void func_001EB2F0(u8 *arg0, int arg1)
+{
+    func_0020B240((UnkObj20B240 *)(arg0 + 0x20), 2);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
