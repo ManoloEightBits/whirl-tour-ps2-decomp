@@ -425,57 +425,8 @@ f32 func_001B8CF0(UnkObj1B8CC0 *arg0)
     return arg0->mField24 + arg0->mClip04->GetField40();
 }
 
-struct UnkTex1BA
-{
-    int mField00; // 0x00
-    int mField04; // 0x04
-
-    void Destroy1BAA50(); // 0x001BAA50
-    int GetField14(); // 0x001BAA88
-    int GetEntry24(u8); // 0x001BAA70
-};
-
-struct UnkObj1BAB90
-{
-    int mCrc00;           // 0x00
-    f32 mField04;         // 0x04
-    UnkTex1BA *mField08;  // 0x08
-    UnkTex1BA *mArr0C[0x80]; // 0x0C
-};
-
 void MemFree1BD978(void *);         // 0x001BD978
 void *MemAlloc1BD958(int);          // 0x001BD958
-int HashStringCRC32(const char *);  // 0x001B1CD0
-UnkTex1BA *func_001BA7A8(int, int, int, int, int, int, int); // 0x001BA7A8
-
-void func_001BAB90(UnkObj1BAB90 *arg0)
-{
-    arg0->mField08->Destroy1BAA50();
-    UnkTex1BA **p = arg0->mArr0C;
-    int i = 0x7F;
-    do
-    {
-        i--;
-        if (*p != 0)
-            (*p)->Destroy1BAA50();
-        p++;
-    } while (i >= 0);
-    MemFree1BD978(arg0);
-}
-
-UnkObj1BAB90 *func_001BAAB0(const char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
-{
-    UnkObj1BAB90 *obj = (UnkObj1BAB90 *)MemAlloc1BD958(sizeof(UnkObj1BAB90));
-    if (obj != 0)
-    {
-        obj->mCrc00 = HashStringCRC32(arg0);
-        obj->mField04 = 1.05f;
-        obj->mField08 = func_001BA7A8(0, arg1, arg2, arg3, arg4, arg5, arg6);
-        for (int i = 0x7F; i >= 0; i--)
-            obj->mArr0C[i] = 0;
-    }
-    return obj;
-}
 
 struct UnkObj1B95D8
 {
@@ -582,46 +533,6 @@ void func_001B8BF0(UnkObj1B8BF0 *arg0, UnkObj1B6F00 *arg1, int arg2, int arg3, i
     arg0->mField24 = 0;
     arg1->Method1B6F00();
 }
-}
-
-f32 func_001BAA98(UnkTex1BA *, int); // 0x001BAA98
-
-f32 func_001BACA8(UnkObj1BAB90 *arg0, int arg1)
-{
-    UnkTex1BA *tex = arg0->mField08;
-    int hi = (arg1 >> 8) & 0xFF;
-    if (hi != 0)
-    {
-        UnkTex1BA *alt = arg0->mArr0C[hi - 0x80];
-        if (alt != 0)
-            tex = alt;
-    }
-    return func_001BAA98(tex, arg1 & 0xFF) * (f32)tex->GetField14();
-}
-
-struct UnkOut1BAD18
-{
-    int mField00; // 0x00
-    f32 mField04; // 0x04
-    f32 mField08; // 0x08
-    int mField0C; // 0x0C
-};
-
-void func_001BAD18(UnkObj1BAB90 *arg0, int arg1, UnkOut1BAD18 *arg2)
-{
-    UnkTex1BA *tex = arg0->mField08;
-    int hi = (arg1 >> 8) & 0xFF;
-    if (hi != 0)
-    {
-        UnkTex1BA *alt = arg0->mArr0C[hi - 0x80];
-        if (alt != 0)
-            tex = alt;
-    }
-    int lo = arg1 & 0xFF;
-    arg2->mField00 = tex->mField04;
-    arg2->mField04 = (f32)tex->GetField14();
-    arg2->mField08 = func_001BAA98(tex, lo) * (f32)tex->GetField14();
-    arg2->mField0C = tex->GetEntry24(lo);
 }
 
 int func_001BFEE0(int);             // 0x001BFEE0
