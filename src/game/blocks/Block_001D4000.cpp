@@ -54,3 +54,15 @@ int UnkObj1D64E0::GetField28() { return mField28; }
 int UnkObj1D64E0::GetField34() { return mField34; }
 int *UnkObj1D64E0::GetPtr10() { return &mField10; }
 
+
+void func_001D5480(int, int); // 0x001D5480
+
+void func_001D5838()
+{
+    func_001D5480(1, 0xFFFF);
+}
+
+void func_001D5858()
+{
+    func_001D5480(0, 0xFFFF);
+}

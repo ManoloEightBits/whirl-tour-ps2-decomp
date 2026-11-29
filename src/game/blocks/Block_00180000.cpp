@@ -617,3 +617,32 @@ int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
     return ok;
 }
 #endif
+
+struct UnkObj182F88
+{
+    char pad00[0x440];
+    int mField440; // 0x440
+    int mField444; // 0x444
+};
+
+extern "C" int func_0012CCB0__10AI_VehiclePv(int, int);        // 0x0012CCB0
+int func_0012CD20(int, const char *);                           // 0x0012CD20
+extern "C" int func_0012CE38__FP12UnkObj12CE38i(int, int);      // 0x0012CE38
+
+void func_00182F88(UnkObj182F88 *arg0, int arg1)
+{
+    if (func_0012CCB0__10AI_VehiclePv(arg0->mField440, arg1) == 0)
+        func_0012CCB0__10AI_VehiclePv(arg0->mField444, arg1);
+}
+
+void func_00182FD0(UnkObj182F88 *arg0, const char *arg1)
+{
+    if (func_0012CD20(arg0->mField440, arg1) == 0)
+        func_0012CD20(arg0->mField444, arg1);
+}
+
+int func_001830A0(UnkObj182F88 *arg0, int arg1)
+{
+    int a = func_0012CE38__FP12UnkObj12CE38i(arg0->mField440, arg1);
+    return a + func_0012CE38__FP12UnkObj12CE38i(arg0->mField444, arg1);
+}

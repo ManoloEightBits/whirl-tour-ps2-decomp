@@ -115,3 +115,80 @@ int func_0020CF80(const char *arg0)
         return 0;
     return strlen(arg0);
 }
+
+struct IVP_U_Quat_20C228
+{
+    f32 x, y, z, w;
+};
+
+void func_0020C228(IVP_U_Quat_20C228 *dst, IVP_U_Quat_20C228 *src)
+{
+    dst->x = -src->x;
+    dst->y = -src->y;
+    dst->z = -src->z;
+    dst->w = src->w;
+}
+
+struct IVP_U_Vector_Base_20F308
+{
+    u16 mMemsize; // 0x00
+    u16 mElems;   // 0x02
+    void **mVec;  // 0x04
+};
+
+struct UnkObj20F308
+{
+    char pad00[0x14];
+    UnkObj20F308 *mParent14;        // 0x14
+    IVP_U_Vector_Base_20F308 mVec18; // 0x18
+    IVP_U_Vector_Base_20F308 mVec20; // 0x20
+    char pad28[0x04];
+};
+
+#ifdef NON_MATCHING
+// 0x0020F308: 73 of 87 diffs — IVP_U_Vector destructor/remove_element inlining.
+void func_0020F308(UnkObj20F308 *arg0, int arg1)
+{
+    if (arg0->mParent14 != 0)
+    {
+        IVP_U_Vector_Base_20F308 *pv = &arg0->mParent14->mVec18;
+        int i = pv->mElems - 1;
+        while (i >= 0)
+        {
+            if (pv->mVec[i] == arg0)
+                break;
+            i--;
+        }
+        pv->mElems--;
+        while (i < pv->mElems)
+        {
+            pv->mVec[i] = pv->mVec[i + 1];
+            i++;
+        }
+    }
+    while (arg0->mVec18.mElems != 0)
+    {
+        UnkObj20F308 *child = (UnkObj20F308 *)arg0->mVec18.mVec[0];
+        if (child != 0)
+            func_0020F308(child, 3);
+    }
+    if (arg0->mVec20.mVec != (void **)&arg0->pad28[0])
+    {
+        if (arg0->mVec20.mVec != 0)
+            func_0020A0E8(arg0->mVec20.mVec);
+        arg0->mVec20.mVec = 0;
+        arg0->mVec20.mMemsize = 0;
+    }
+    arg0->mVec20.mElems = 0;
+    if (arg0->mVec18.mVec != (void **)&arg0->mVec20)
+    {
+        if (arg0->mVec18.mVec != 0)
+            func_0020A0E8(arg0->mVec18.mVec);
+        arg0->mVec18.mVec = 0;
+        arg0->mVec18.mMemsize = 0;
+    }
+    arg0->mVec18.mElems = 0;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+#endif

@@ -258,6 +258,9 @@ nothing about its field. Names have to come from evidence, roughly in this order
   96/111), `PhysicsDestroy1F21A8` (`0x001F21A8`, 70/97, VU0 `lqc2`/`sqc2`), `func_001F45C0`
   (`0x001F45C0`, 70/75, VU0 `lqc2`/`sqc2` + spill), `func_001F48E0` (`0x001F48E0`, VU0 `vmulx`/`vadd`).
 - `ActionDesc_ParseXML` `0x00181D50`, 2/219 (`Block_00180000.cpp`): `daddu $a0, $v1, $zero` vs `andi $a0, $v1, 0xFFFF` on `u16++` array indexing.
+- `FELevelScreen::VirtSlot2` `0x0016B8A8` (`FEScreens.cpp`): register/scheduling diffs in `NON_MATCHING`.
+- `func_00113338` `0x00113338`, 4/282 (`Block_00110000.cpp`), `func_00119AF8` `0x00119AF8` (`Block_00118000.cpp`), `func_0013AF38` `0x0013AF38` (`Block_00138000.cpp`): small register/scheduling diffs under `#ifdef NON_MATCHING`.
+- IVP `NON_MATCHING` (`Block_001D0000.cpp`, `Block_00204000.cpp`, `Block_0020C000.cpp`, `Block_00224000.cpp`): `func_001D2058` (`0x001D2058`), `func_002076D0` (`0x002076D0`, 2/57), `func_0020F308` (`0x0020F308`), `func_00224D50` (`0x00224D50`, 5/91).
 
 ## Unverified names
 

@@ -115,3 +115,68 @@ int func_00158810(UnkObj158860 *arg0, int arg1)
     }
     return 0;
 }
+
+extern int data_002A3098; // 0x002A3098
+
+struct UnkEntry158D88
+{
+    int mField00;  // 0x00
+    int mField04;  // 0x04
+    int mField08;  // 0x08
+    int mField0C;  // 0x0C
+    int mField10;  // 0x10
+    int mField14;  // 0x14
+    s8 mField18;   // 0x18
+    s8 mField19;   // 0x19
+    s8 mField1A;   // 0x1A
+    char pad1B;
+};
+
+struct UnkObj158D88
+{
+    char pad00[0x18];
+    s8 mField18;               // 0x18
+    s8 mField19;               // 0x19
+    s8 mField1A;               // 0x1A
+    s8 mField1B;               // 0x1B
+    char pad1C;
+    s8 mField1D;               // 0x1D
+    s8 mField1E;               // 0x1E
+    char pad1F;
+    int mField20;              // 0x20
+    int mField24;              // 0x24
+    UnkEntry158D88 mArr28[4];  // 0x28
+    int mField98;              // 0x98
+    void *mVtbl9C;             // 0x9C
+};
+
+UnkObj158D88 *func_00158D88(UnkObj158D88 *arg0, int arg1, s8 arg2)
+{
+    arg0->mField1E = arg2;
+    arg0->mField98 = arg1;
+    arg0->mVtbl9C = &data_002A3098;
+    arg0->mField18 = 0;
+    arg0->mField19 = 0;
+    arg0->mField1A = 0;
+    arg0->mField1B = 0;
+    int i = 3;
+    UnkEntry158D88 *e = arg0->mArr28;
+    do
+    {
+        e->mField0C = 0;
+        e->mField10 = 0;
+        e->mField14 = 0;
+        e->mField18 = 0;
+        e->mField19 = 0;
+        e->mField1A = 0;
+        e->mField00 = 0;
+        e->mField04 = 0;
+        e->mField08 = 0;
+        e++;
+        i--;
+    } while (i >= 0);
+    arg0->mField1D = -1;
+    arg0->mField24 = 0;
+    arg0->mField20 = 0;
+    return arg0;
+}

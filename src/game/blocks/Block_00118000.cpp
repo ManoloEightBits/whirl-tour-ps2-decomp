@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "common/libc.h"
+#include "game/UnkCommon.h"
 
 // Functions of 0x00118000..0x0011BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -58,3 +60,215 @@ void func_00119198(UnkObj119120 *arg0)
         dst->z = src->z;
     }
 }
+
+void func_001BA638(void *); // 0x001BA638
+struct UnkObj1B8B30
+{
+    void Destroy1B8B30(); // 0x001B8B30
+};
+
+struct UnkObj11A820
+{
+    char pad00[0x1C];
+    void *mArr1C[3];       // 0x1C
+    char pad28[0x1C];
+    void *mArr44[2];       // 0x44
+    char pad4C[0x04];
+    UnkObj1B8B30 *mObj50;  // 0x50
+    char pad54[0x08];
+    void *mPtr5C;          // 0x5C
+};
+
+void func_0011A820(void *arg0)
+{
+    UnkObj11A820 *obj = (UnkObj11A820 *)arg0;
+    for (u32 i = 0; i < 2; i++)
+    {
+        if (obj->mArr44[i] != 0)
+            MemFree1BD978(obj->mArr44[i]);
+    }
+    for (u32 i = 0; i < 3; i++)
+    {
+        if (obj->mArr1C[i] != 0)
+            func_001BA638(obj->mArr1C[i]);
+    }
+    obj->mObj50->Destroy1B8B30();
+    if (obj->mPtr5C != 0)
+        MemFree1BD978(obj->mPtr5C);
+    MemFree1BD978(obj);
+}
+
+struct UnkSub11AB_7C
+{
+    char pad00[0x08];
+    int mField08; // 0x08
+};
+
+struct UnkPair11AB
+{
+    int mField00; // 0x00
+    int *mPtr04;  // 0x04
+};
+
+struct UnkDef11AB
+{
+    char pad00[0x20];
+    int mArr20[3];           // 0x20
+    int mArr2C[3];           // 0x2C
+    int mArr38[3];           // 0x38
+    int mField44;            // 0x44
+    char pad48[0x30];
+    f32 mField78;            // 0x78
+    UnkSub11AB_7C *mSub7C;   // 0x7C
+    u32 mCount80;            // 0x80
+    char pad84[0x04];
+    UnkPair11AB mArr88[1];   // 0x88
+    int mField94;            // 0x94
+    char pad98[0x30];
+    int mFieldC8;            // 0xC8
+
+    void ResolveEntries11AC98(); // 0x0011AC98
+};
+
+struct UnkObj196000
+{
+    int mFlags00; // 0x00
+    int GetField4(); // 0x00196010
+};
+
+struct UnkAnim1B8
+{
+    void SetFlag00_20(); // 0x001B8A08
+};
+
+UnkObj196000 *func_001262E0(int); // 0x001262E0
+int func_00126310(int);            // 0x00126310
+int func_00126340(int);            // 0x00126340
+int func_001263A0(int);            // 0x001263A0
+UnkAnim1B8 *func_001B81F8(int, int, f32); // 0x001B81F8
+extern "C" int func_001BA658__Fi(int, UnkAnim1B8 *); // 0x001BA658
+void *func_001BD558(int, int);     // 0x001BD558
+
+struct UnkObj119AF8
+{
+    UnkDef11AB *mDef00;     // 0x00
+    UnkObj196000 *mArr04[3]; // 0x04
+    int mArr10[3];          // 0x10
+    int mArr1C[3];          // 0x1C
+    int mArr28[3];          // 0x28
+    int mField34;           // 0x34
+    int mField38;           // 0x38
+    int mField3C;           // 0x3C
+    int mField40;           // 0x40
+    void *mField44;         // 0x44
+    void *mField48;         // 0x48
+    int mField4C;           // 0x4C
+    UnkAnim1B8 *mAnim50;    // 0x50
+    f32 mField54;           // 0x54
+    int mField58;           // 0x58
+    int mField5C;           // 0x5C
+    int mField60;           // 0x60
+    f32 mField64;           // 0x64
+    int mField68;           // 0x68
+    f32 mField6C;           // 0x6C
+    f32 mField70;           // 0x70
+    f32 mField74;           // 0x74
+    f32 mField78;           // 0x78
+    int mField7C;           // 0x7C
+    int mField80;           // 0x80
+    int mField84;           // 0x84
+};
+
+#ifdef NON_MATCHING
+// 0x00119AF8: 153 of 216 diffs — register shift ($s4-$s7/$fp) and 5 insns in loops/tail.
+UnkObj119AF8 *func_00119AF8(UnkDef11AB *arg0)
+{
+    UnkObj119AF8 *obj = (UnkObj119AF8 *)MemAlloc1BD958(0x88);
+    if (obj != 0)
+    {
+        obj->mField3C = 0;
+        obj->mField38 = 1;
+        arg0->ResolveEntries11AC98();
+        obj->mDef00 = arg0;
+        int f34 = func_001263A0(arg0->mField44);
+        obj->mField34 = f34;
+        obj->mAnim50 = func_001B81F8(f34, obj->mDef00->mSub7C->mField08, arg0->mField78);
+
+        for (u32 i = 0; i < 3; i++)
+        {
+            obj->mArr04[i] = func_001262E0(arg0->mArr20[i]);
+            obj->mArr10[i] = func_00126310(arg0->mArr2C[i]);
+            obj->mArr28[i] = func_00126340(arg0->mArr38[i]);
+            if ((obj->mArr04[i] == 0 || obj->mArr10[i] == 0) && i != 0)
+            {
+                obj->mArr04[i] = obj->mArr04[i - 1];
+                obj->mArr10[i] = obj->mArr10[i - 1];
+            }
+            obj->mArr1C[i] = 0;
+            if (obj->mArr04[i] != 0)
+            {
+                if (obj->mArr10[i] != 0)
+                    obj->mArr1C[i] = func_001BA658__Fi(obj->mArr10[i], obj->mAnim50);
+                if (obj->mArr04[i] != 0)
+                    obj->mArr04[i]->mFlags00 |= 0x40;
+            }
+            if (obj->mArr28[i] == 0 && i != 0)
+                obj->mArr28[i] = obj->mArr28[i - 1];
+        }
+
+        if (arg0->mField94 != 0)
+        {
+            for (u32 i = 0; i < 3; i++)
+            {
+                if (obj->mArr04[i] != 0)
+                {
+                    obj->mArr04[i]->mFlags00 |= 0x40;
+                    obj->mArr04[i]->mFlags00 &= ~0x10;
+                }
+            }
+        }
+
+        if (arg0->mFieldC8 != 0)
+        {
+            for (u32 i = 0; i < arg0->mCount80; i++)
+            {
+                if (arg0->mArr88[i].mPtr04 != 0)
+                {
+                    *obj->mDef00->mArr88[i].mPtr04 |= 0x40;
+                    *obj->mDef00->mArr88[i].mPtr04 &= ~0x10;
+                }
+            }
+        }
+
+        obj->mField40 = 0;
+        obj->mField44 = 0;
+        obj->mField48 = 0;
+        if (obj->mArr04[0] != 0)
+        {
+            int sz = obj->mArr04[0]->GetField4() * 0x10;
+            obj->mField44 = func_001BD558(sz, 4);
+            obj->mField48 = func_001BD558(sz, 4);
+            memset(obj->mField44, 0, sz);
+            memset(obj->mField48, 0, sz);
+        }
+
+        obj->mField54 = 1.0f;
+        obj->mField78 = 0.6f;
+        obj->mField6C = 3.0f;
+        obj->mField80 = 0;
+        obj->mField84 = 0;
+        obj->mField70 = 0.6f;
+        obj->mField74 = 0.6f;
+        obj->mField7C = 0;
+        obj->mField58 = 0;
+        obj->mField5C = 0;
+        UnkObj119AF8 *sub60 = (UnkObj119AF8 *)((u8 *)obj + 0x60);
+        obj->mField60 = 0;
+        obj->mField4C = 1;
+        *(int *)((u8 *)sub60 + 8) = 0;
+        *(f32 *)((u8 *)sub60 + 4) = -1.0f;
+        obj->mAnim50->SetFlag00_20();
+    }
+    return obj;
+}
+#endif

@@ -26,7 +26,7 @@ struct UnkParser
     // 0x001C2C78: reads a string value. It returns something: with void, PickupDef::func_0011AD28
     // gets $v0 instead of $v1 for a value it loads right after the call.
     int func_001C2C78(const char *key, char *out);
-    void func_001C3270(const char *key, f32 *out);  // 0x001C3270: reads a float value
+    int func_001C3270(const char *key, f32 *out);   // 0x001C3270: reads a float value
 
     // Parse mValue3030 with sscanf ("%f %f %f" ... "%d") or as a boolean ("yes", "on", "true", "1").
     void ParseFloat3_1C37B0(f32 *x, f32 *y, f32 *z); // 0x001C37B0

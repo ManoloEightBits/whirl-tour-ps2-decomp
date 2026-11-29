@@ -50,3 +50,63 @@ int UnkObj1CA2F8::func_001CA560() { return 2; }
 int UnkObj1CA2F8::GetField8() { return mField8; }
 int UnkObj1CA2F8::GetFieldC() { return mFieldC; }
 
+
+struct UnkSub1CA900
+{
+    char pad00[0x20];
+    void *mPtr20; // 0x20
+    void *mPtr24; // 0x24
+};
+
+struct UnkObj1CA900
+{
+    char pad00[8];
+    UnkObj1CA900 *mNext; // 0x08
+    UnkObj1CA900 *mPrev; // 0x0C
+    UnkSub1CA900 *mParent; // 0x10
+};
+
+void func_001CA900(UnkObj1CA900 *arg0)
+{
+    UnkObj1CA900 *head = (UnkObj1CA900 *)arg0->mParent->mPtr20;
+    arg0->mNext = head;
+    if (head != 0)
+        head->mPrev = arg0;
+    arg0->mPrev = 0;
+    arg0->mParent->mPtr20 = arg0;
+}
+
+void func_001CA960(UnkObj1CA900 *arg0)
+{
+    UnkObj1CA900 *head = (UnkObj1CA900 *)arg0->mParent->mPtr24;
+    arg0->mNext = head;
+    if (head != 0)
+        head->mPrev = arg0;
+    arg0->mPrev = 0;
+    arg0->mParent->mPtr24 = arg0;
+}
+
+void func_001CB258(void *); // 0x001CB258
+void func_001C93E8(void *); // 0x001C93E8
+void func_001CA270(int, int); // 0x001CA270
+
+struct UnkObj1CB1D8
+{
+    char pad00[0x18];
+    s16 mOffset18; // 0x18
+};
+
+void func_001CB1D8(UnkObj1CB1D8 *arg0)
+{
+    func_001CB258((char *)arg0 + arg0->mOffset18);
+}
+
+void func_001CB1F8(UnkObj1CB1D8 *arg0)
+{
+    func_001C93E8((char *)arg0 + arg0->mOffset18);
+}
+
+void func_001CB6C0()
+{
+    func_001CA270(1, 0xFFFF);
+}

@@ -19,3 +19,30 @@ void func_00201FD8(int arg0, int arg1)
 {
     func_0020DB00(arg0, arg1, func_002020F8());
 }
+
+struct UnkVtblSlot201F60
+{
+    s16 mOffset00;
+    s16 pad02;
+    void (*mFn04)(void *, int);
+};
+
+struct UnkObj201F60
+{
+    char pad00[0x04];
+    int mRef04;                    // 0x04
+    UnkVtblSlot201F60 *mVtbl08;    // 0x08
+};
+
+int func_0020D328(int, int, int); // 0x0020D328
+
+UnkObj201F60 *func_00201F60(int arg0, int arg1)
+{
+    UnkObj201F60 *obj = (UnkObj201F60 *)func_0020D328(arg0, arg1, func_002020F8());
+    if (--obj->mRef04 == 0 && obj != 0)
+    {
+        UnkVtblSlot201F60 *vt = obj->mVtbl08;
+        vt[1].mFn04((u8 *)obj + vt[1].mOffset00, 3);
+    }
+    return obj;
+}

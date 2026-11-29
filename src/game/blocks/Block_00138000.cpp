@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/Parser.h"
+#include "game/UnkCommon.h"
 
 // Functions of 0x00138000..0x0013BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -207,3 +209,113 @@ void func_0013B400(AI_Vehicle *arg0, UnkObj13B400 *arg1)
     }
     arg1->mField40 = arg0->func_0012CCB0(arg1->mField40);
 }
+
+struct UnkObj13AF38
+{
+    u32 mAnimCameraCRC00;       // 0x00
+    u32 mStartCRC04;            // 0x04
+    u32 mEndCRC08;              // 0x08
+    f32 mShakeFactor0C;         // 0x0C
+    f32 mInvFadeToTime10;       // 0x10
+    f32 mInvFadeFromTime14;     // 0x14
+    Vec3f mFountainOffset18;    // 0x18
+    Vec3f mLightningOffset24;   // 0x24
+    Vec3f mFadeColor30;         // 0x30
+    s8 mCount3C;                // 0x3C
+    char pad3D[0x03];
+    u32 mLightningEmitterCRC40; // 0x40
+    u32 mArr44[1];              // 0x44
+};
+
+void func_0013B480(UnkObj13AF38 *); // 0x0013B480
+int func_001C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
+extern UnkKeyword data_0025E3B8[]; // 0x0025E3B8
+
+#ifdef NON_MATCHING
+// 0x0013AF38: 119 of 191 diffs — $s1/$s2 swap (parser vs arg1) and 3 insns.
+void func_0013AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
+{
+    char sp0[0x40];
+    char sp40[0x40];
+    char sp80[0x20];
+    char spA0[0x20];
+    f32 sp140;
+    f32 sp144;
+    f32 sp148;
+    f32 sp14C;
+    f32 sp150;
+    f32 sp154;
+    f32 sp158;
+    f32 sp15C;
+    f32 sp160;
+    f32 sp164;
+    f32 sp168;
+    f32 sp16C;
+
+    u8 count = 0;
+    int done = 0;
+    parser->func_001C2C78("name", arg2);
+    parser->func_001C2C78("animcamera", sp0);
+    parser->func_001C2C78("lightningemitter", sp40);
+    func_0013B480(arg1);
+    arg1->mAnimCameraCRC00 = HashStringCRC32(sp0);
+    arg1->mLightningEmitterCRC40 = HashStringCRC32(sp40);
+
+    while (!parser->mEof102C && !done)
+    {
+        parser->func_001C1D28(data_0025E3B8);
+        switch (parser->mToken14)
+        {
+        case 0:
+            if (parser->func_001C3270("shakefactor", &sp140))
+                arg1->mShakeFactor0C = sp140;
+            if (parser->func_001C3270("fadetotime", &sp144))
+                arg1->mInvFadeToTime10 = 1.0f / sp144;
+            if (parser->func_001C3270("fadefromtime", &sp148))
+                arg1->mInvFadeFromTime14 = 1.0f / sp148;
+            if (func_001C34C8(parser, "fadecolor", &sp14C, &sp150, &sp154))
+            {
+                arg1->mFadeColor30.x = sp14C;
+                arg1->mFadeColor30.y = sp150;
+                arg1->mFadeColor30.z = sp154;
+            }
+            if (func_001C34C8(parser, "fountainoffset", &sp158, &sp15C, &sp160))
+            {
+                arg1->mFountainOffset18.x = sp158;
+                arg1->mFountainOffset18.y = sp15C;
+                arg1->mFountainOffset18.z = sp160;
+            }
+            if (func_001C34C8(parser, "lightningoffset", &sp164, &sp168, &sp16C))
+            {
+                arg1->mLightningOffset24.x = sp164;
+                arg1->mLightningOffset24.y = sp168;
+                arg1->mLightningOffset24.z = sp16C;
+            }
+            break;
+        case 1:
+            if (parser->func_001C2C78("start", sp80))
+                arg1->mStartCRC04 = HashStringCRC32(sp80);
+            if (parser->func_001C2C78("end", spA0))
+                arg1->mEndCRC08 = HashStringCRC32(spA0);
+            break;
+        case 3:
+            {
+                char spC0_buf[0x80] = "";
+                parser->func_001C2C78("name", spC0_buf);
+                arg1->mArr44[count] = HashStringCRC32(spC0_buf);
+                count++;
+            }
+            break;
+        case 4:
+            arg1->mCount3C = count;
+            break;
+        case 5:
+            done = 1;
+            break;
+        default:
+            parser->func_001C2C10();
+            break;
+        }
+    }
+}
+#endif

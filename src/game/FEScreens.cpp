@@ -772,6 +772,83 @@ void FELoadStateScreen::VirtSlot4()
 // more unlock the next level (0x43, when any), the "Scooters" collectibles found there (0x44, of 20),
 // and the key (GetLevelKey155310) and race (mRaceOpen4D4, a checkered flag in the game) icons while
 // mArr174[1] / mArr174[2] are set; both are drawn with the glyph "\x80\x18" here.
+extern "C" int func_001552B0__Fv(int);
+int func_001552E0(int);
+extern FEOwnerRec data_00262608[];
+extern FEOwnerRec data_00262668[];
+extern FEOwnerRec data_002626C8[];
+extern FEOwnerRec data_002626F0[];
+extern FEOwnerRec data_00262718[];
+extern FEOwnerRec data_00262760[];
+
+#ifdef NON_MATCHING
+// 0x0016A450: 82 of 221 diffs — GetGameCtx() ordering and inner/outer if on mField10/mField14.
+void FELevelScreen::VirtSlot2(f32 dt)
+{
+    FEScreen::VirtSlot2(dt);
+    for (int i = 0; i <= GetGameCtx()->mMaxLevel39C; i++)
+        mMenu0C->EnableItem(i);
+    for (int i = GetGameCtx()->mMaxLevel39C + 1; i < 8; i++)
+        mMenu0C->DisableItem(i);
+    for (int i = 2; i >= 0; i--)
+        mArr174[i] = 1;
+    if (GetGameCtx()->mMaxLevel39C < mMenu0C->mSelected0C)
+        mArr174[0] = 0;
+    int sel = mMenu0C->mSelected0C;
+    if (GetGameCtx()->mArr4B4[sel] == 0 || func_001552B0__Fv(sel) == 0)
+        mArr174[2] = 0;
+    sel = mMenu0C->mSelected0C;
+    if (GetGameCtx()->mArr52C[sel] == 0 || func_001552E0(sel) == 0)
+        mArr174[1] = 0;
+    if (mField16C != mMenu0C->mSelected0C)
+    {
+        if (mArr174[mField168] == 0)
+            mField168 = 0;
+        if (mField16C >= 0)
+        {
+            AddItem48(&data_00262668[mField16C]);
+            for (int i = 0; i < 3; i++)
+                AddItem48(&data_002626F0[i]);
+        }
+        AddItem48(&data_00262608[mMenu0C->mSelected0C]);
+        for (int i = 0; i < 3; i++)
+        {
+            if (mArr174[i] != 0)
+                AddItem48(&data_002626C8[i]);
+        }
+        mField16C = mMenu0C->mSelected0C;
+    }
+    int f10 = mMenu0C->mField10;
+    if (f10 != 0 || mMenu0C->mField14 != 0)
+    {
+        if (f10 != 0)
+        {
+            PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+            do
+            {
+                mField168 = (mField168 + 2) % 3;
+            } while (mArr174[mField168] == 0);
+        }
+        else if (mMenu0C->mField14 != 0)
+        {
+            PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+            do
+            {
+                mField168 = (mField168 + 1) % 3;
+            } while (mArr174[mField168] == 0);
+        }
+    }
+    if (mField170 != mField168)
+    {
+        if (mField170 >= 0)
+            AddItem48(&data_00262760[mField170]);
+        AddItem48(&data_00262718[mField168]);
+        AddItem48(&data_00262718[mField168 + 3]);
+        mField170 = mField168;
+    }
+}
+#endif
+
 void FELevelScreen::VirtSlot3()
 {
     char line[0x40];

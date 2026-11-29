@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/IVP_Common.h"
 
 // Functions of 0x001FC000..0x001FFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -174,4 +175,152 @@ void func_001FE830(UnkObj1FE830_2 *arg0)
     arg0->mField0C = 0;
     arg0->mField10++;
     func_00253CC0(0x8003783E, 0, 0);
+}
+
+UnkCache1FDA70 *func_001FDA70(UnkObj1FDA70 *arg0)
+{
+    if (arg0->mCache40 == 0)
+        arg0->mCache40 = func_001FDD40(arg0->mSub14->mField94, arg0);
+    arg0->mCache40->mRef04++;
+    if (arg0->mFlags78 < 8)
+    {
+        int limit = arg0->mSub14->mField11C;
+        UnkCache1FDA70 *c = arg0->mCache40;
+        if (c->mField00 < limit)
+            func_001FD848(c, c);
+    }
+    return arg0->mCache40;
+}
+
+UnkCache1FDA70 *func_001FDAF8(UnkObj1FDA70 *arg0)
+{
+    if (arg0->mCache40 == 0)
+        arg0->mCache40 = func_001FDD40(arg0->mSub14->mField94, arg0);
+    if (arg0->mFlags78 < 8)
+    {
+        int limit = arg0->mSub14->mField11C;
+        UnkCache1FDA70 *c = arg0->mCache40;
+        if (c->mField00 < limit)
+            func_001FD848(c, c);
+    }
+    return arg0->mCache40;
+}
+
+void func_00253CC0(u32, int, int); // 0x00253CC0
+
+void func_001FE870()
+{
+    func_00253CC0(0x80200, 0, 0);
+}
+
+struct UnkVec1FF038
+{
+    f32 x, y, z;
+};
+
+struct UnkSub1FF038
+{
+    char pad00[0xC];
+    UnkVec1FF038 mVec; // 0x0C
+};
+
+struct UnkObj1FF038
+{
+    char pad00[4];
+    UnkSub1FF038 *mSub; // 0x04
+};
+
+void func_001FF038(UnkObj1FF038 *arg0, UnkVec1FF038 *out)
+{
+{
+    UnkVec1FF038 *v = &arg0->mSub->mVec;
+    out->x = v->x;
+    out->y = v->y;
+    out->z = v->z;
+}
+}
+
+void func_0020B298(void *, int); // 0x0020B298
+void func_00213F08(void *); // 0x00213F08
+
+struct UnkObj1FC4A0
+{
+    char pad00[8];
+    void *mPtr08; // 0x08
+};
+
+void func_001FC4A0(UnkObj1FC4A0 *arg0, int *arg1)
+{
+    func_0020B298(arg0->mPtr08, *arg1);
+}
+
+struct UnkSub1FDD20
+{
+    char pad00[8];
+    int mField08; // 0x08
+};
+
+struct UnkObj1FDD20_B
+{
+    char pad00[0x40];
+    UnkSub1FDD20 *mPtr40; // 0x40
+};
+
+void func_001FDD20(UnkObj1FDD20_B *arg0)
+{
+    UnkSub1FDD20 *sub = arg0->mPtr40;
+    if (sub != 0)
+    {
+        sub->mField08 = 0;
+        arg0->mPtr40 = 0;
+    }
+}
+
+struct UnkVec1FE8F8
+{
+    int mCap; // 0x00
+    int mLen; // 0x04
+    void **mPtr; // 0x08
+    void *mInline[1]; // 0x0C
+};
+
+UnkVec1FE8F8 *func_001FE8F8(UnkVec1FE8F8 *arg0)
+{
+    arg0->mCap = 0x10;
+    arg0->mPtr = arg0->mInline;
+    arg0->mLen = 0;
+    return arg0;
+}
+
+UnkVec1FE8F8 *func_001FE918(UnkVec1FE8F8 *arg0)
+{
+    arg0->mCap = 0x100;
+    arg0->mPtr = arg0->mInline;
+    arg0->mLen = 0;
+    return arg0;
+}
+
+struct UnkObj1FEFF8
+{
+    char pad00[4];
+    void *mPtr04; // 0x04
+};
+
+void func_001FEFF8(UnkObj1FEFF8 *arg0)
+{
+    func_00213F08(arg0->mPtr04);
+}
+
+struct UnkObj1FF018
+{
+    char pad00[4];
+    UnkVec1FF038 *mSub; // 0x04
+};
+
+void func_001FF018(UnkObj1FF018 *arg0, UnkVec1FF038 *out)
+{
+    UnkVec1FF038 *v = arg0->mSub;
+    out->x = v->x;
+    out->y = v->y;
+    out->z = v->z;
 }

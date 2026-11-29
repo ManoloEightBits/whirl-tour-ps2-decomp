@@ -11,3 +11,120 @@ void func_0021EF28()
 
 }
 
+void func_0021A910(); // 0x0021A910
+
+struct UnkObj21C0E8
+{
+    char pad00[0xA4];
+    f32 mFieldA4; // 0xA4
+    char padA8[0x10];
+    f32 mFieldB8; // 0xB8
+    char padBC[0x18];
+    f32 mFieldD4; // 0xD4
+};
+
+void func_0021C0E8(UnkObj21C0E8 *arg0, f32 val)
+{
+    if (arg0->mFieldA4 != val)
+    {
+        arg0->mFieldA4 = val;
+        func_0021A910();
+    }
+}
+
+void func_0021C118(UnkObj21C0E8 *arg0, f32 val)
+{
+    if (arg0->mFieldB8 != val)
+    {
+        arg0->mFieldB8 = val;
+        func_0021A910();
+    }
+}
+
+void func_0021C420(UnkObj21C0E8 *arg0, f32 val)
+{
+    if (arg0->mFieldD4 != val)
+    {
+        arg0->mFieldD4 = val;
+        func_0021A910();
+    }
+}
+
+extern "C" void *__builtin_new(u32);
+void func_001F48A0(int); // 0x001F48A0
+
+struct UnkSub21F260
+{
+    f32 mField00[3]; // 0x00
+    f32 mField0C[3]; // 0x0C
+    s32 mField18[3]; // 0x18
+    s32 mField24[3]; // 0x24
+};
+
+struct UnkObj21F260
+{
+    char pad00[0x70];
+    UnkSub21F260 *mPtr70; // 0x70
+    char pad74[0x4C];
+    s32 mFieldC0; // 0xC0
+    char padC4[0x4C];
+    s32 mField110; // 0x110
+};
+
+void func_0021F260(UnkObj21F260 *arg0, s32 arg1, f32 val)
+{
+{
+    if (arg0->mFieldC0 != 0)
+        func_001F48A0(arg0->mFieldC0);
+    else
+        func_001F48A0(arg0->mField110);
+
+    if (arg0->mPtr70 == 0)
+    {
+        UnkSub21F260 *sub = (UnkSub21F260 *)__builtin_new(0x30);
+        arg0->mPtr70 = sub;
+        sub->mField24[2] = 0;
+        sub->mField24[1] = 0;
+        sub->mField24[0] = 0;
+    }
+
+    UnkSub21F260 *a = arg0->mPtr70;
+    a->mField00[2] = val;
+    a->mField00[1] = val;
+    a->mField00[0] = val;
+
+    UnkSub21F260 *b = arg0->mPtr70;
+    b->mField18[2] = arg1;
+    b->mField18[1] = arg1;
+    b->mField18[0] = arg1;
+}
+}
+
+void func_0021F460(UnkObj21F260 *arg0, s32 arg1, f32 val)
+{
+    if (arg0->mFieldC0 != 0)
+        func_001F48A0(arg0->mFieldC0);
+    else
+        func_001F48A0(arg0->mField110);
+
+    if (arg0->mPtr70 == 0)
+    {
+        UnkSub21F260 *sub = (UnkSub21F260 *)__builtin_new(0x30);
+        arg0->mPtr70 = sub;
+        sub->mField18[2] = 0;
+        sub->mField18[1] = 0;
+        sub->mField18[0] = 0;
+    }
+
+    UnkSub21F260 *a = arg0->mPtr70;
+    a->mField0C[2] = val;
+    a->mField0C[1] = val;
+    a->mField0C[0] = val;
+
+    UnkSub21F260 *b = arg0->mPtr70;
+    b->mField24[2] = arg1;
+    b->mField24[1] = arg1;
+    b->mField24[0] = arg1;
+}
+
+

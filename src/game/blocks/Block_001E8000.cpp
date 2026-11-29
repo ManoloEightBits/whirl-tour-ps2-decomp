@@ -46,3 +46,32 @@ void func_001EB2F0(u8 *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
+void func_001E4D80();    // 0x001E4D80
+void func_001E4F98(int); // 0x001E4F98
+
+void func_001E9AE0(int arg0)
+{
+    func_001E4D80();
+    func_001E4F98(arg0);
+}
+
+
+struct UnkObj1E9EF8
+{
+    f32 mField00; // 0x00
+    s32 mField04; // 0x04
+    char pad08[4];
+    s32 mField0C; // 0x0C
+    s32 mField10; // 0x10
+    s32 mField14; // 0x14
+};
+
+UnkObj1E9EF8 *func_001E9EF8(UnkObj1E9EF8 *arg0)
+{
+    arg0->mField0C = 0;
+    arg0->mField00 = 1e-9f;
+    arg0->mField10 = 0;
+    arg0->mField14 = 0;
+    arg0->mField04 = 0;
+    return arg0;
+}

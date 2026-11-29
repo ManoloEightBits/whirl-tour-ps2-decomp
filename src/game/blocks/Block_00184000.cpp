@@ -601,3 +601,34 @@ void func_001875A0(UnkObj1875A0 *arg0, int arg1)
         arg0->mField10 = (arg0->mField10 + 1) % 20;
 }
 #endif
+
+struct UnkEntry185C78
+{
+    f32 mScore00; // 0x00
+    int mIndex04; // 0x04
+    int mField08; // 0x08
+
+    inline void Merge(const UnkEntry185C78 &b)
+    {
+        if (mIndex04 == -1 || (b.mIndex04 >= 0 && b.mScore00 > mScore00))
+        {
+            mIndex04 = b.mIndex04;
+            mScore00 = b.mScore00;
+            mField08 = b.mField08;
+        }
+    }
+};
+
+struct UnkObj185C78
+{
+    char pad00[0x2C0];
+    UnkEntry185C78 mEntries2C0[4]; // 0x2C0
+};
+
+void func_00185C78(UnkObj185C78 *arg0, UnkObj185C78 *arg1)
+{
+    arg0->mEntries2C0[0].Merge(arg1->mEntries2C0[0]);
+    arg0->mEntries2C0[1].Merge(arg1->mEntries2C0[1]);
+    arg0->mEntries2C0[2].Merge(arg1->mEntries2C0[2]);
+    arg0->mEntries2C0[3].Merge(arg1->mEntries2C0[3]);
+}

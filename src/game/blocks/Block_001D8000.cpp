@@ -245,3 +245,64 @@ struct UnkObj1D8278
 f32 UnkObj1D8278::GetField2C() { return mField2C; }
 f32 UnkObj1D8278::GetField4C() { return mField4C; }
 int UnkObj1D8278::GetFieldC() { return mFieldC; }
+
+extern "C" void func_00209B60(int, int, int); // 0x00209B60
+
+int func_001D9B80(int arg0, int arg1, int arg2)
+{
+    func_00209B60(arg1 + 0x100, arg2, arg0);
+    return arg0;
+}
+
+void func_001DBE08(f32 *); // 0x001DBE08
+
+f32 *func_001DBDE0(f32 *arg0)
+{
+    func_001DBE08(arg0);
+    return arg0;
+}
+
+extern "C" void func_001F7B18(int, void *); // 0x001F7B18
+
+struct UnkVec1D8238
+{
+    s16 mCap; // 0x00
+    s16 mLen; // 0x02
+    void **mPtr; // 0x04
+    void *mInline[1]; // 0x08
+};
+
+UnkVec1D8238 *func_001D8238(UnkVec1D8238 *arg0)
+{
+    arg0->mCap = 1;
+    arg0->mPtr = arg0->mInline;
+    arg0->mLen = 0;
+    return arg0;
+}
+
+struct UnkObj1D8368
+{
+    char pad00[0xC];
+    int mField0C; // 0x0C
+};
+
+void func_001D8368(UnkObj1D8368 *arg0)
+{
+    func_001F7B18(arg0->mField0C, arg0);
+}
+
+UnkVec1D8238 *func_001DBD48(UnkVec1D8238 *arg0)
+{
+    arg0->mCap = 0x80;
+    arg0->mPtr = arg0->mInline;
+    arg0->mLen = 0;
+    return arg0;
+}
+
+UnkVec1D8238 *func_001DBD68(UnkVec1D8238 *arg0)
+{
+    arg0->mCap = 0x80;
+    arg0->mPtr = arg0->mInline;
+    arg0->mLen = 0;
+    return arg0;
+}

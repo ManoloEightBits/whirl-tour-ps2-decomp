@@ -13,6 +13,7 @@ void func_001B92F8(char *dst, const char *a, const char *b, const char *c);
 extern "C" int func_002320C8(const char *, const char *);
 
 extern UnkTrickScores data_0025A398;
+extern UnkKeyword data_0025A638[];
 extern f32 data_0025A624; // "health_bonus"
 extern f32 data_0025A628; // "attack" -> "score"
 extern f32 data_0025A62C; // "attack" -> "kill"
@@ -25,6 +26,122 @@ extern int data_0025D9F0[];
 extern int data_0025DBD8[];
 extern int data_0025DC00[];
 extern void *data_0025DC60;
+
+// 0x00123CD0
+void func_00123CD0(UnkParser *parser)
+{
+    f32 sp0;
+    f32 sp4;
+    f32 sp8;
+    f32 spC;
+    f32 sp10;
+    f32 sp14;
+    f32 sp18;
+    f32 sp1C;
+    int done = 0;
+    int section = 0;
+
+    while (!parser->mEof102C && !done)
+    {
+        parser->func_001C1D28(data_0025A638);
+        switch (parser->mToken14)
+        {
+        case 14:
+            done = 1;
+            break;
+        case 0:
+            if (parser->func_001C3270("max", &sp0))
+                data_0025A398.mSickMax00 = sp0;
+            if (parser->func_001C3270("dec", &sp0))
+                data_0025A398.mSickDec04 = sp0;
+            break;
+        case 1:
+            if (parser->func_001C3270("max", &sp4))
+                data_0025A398.mAdrenalineMax08 = sp4;
+            if (parser->func_001C3270("dec", &sp4))
+                data_0025A398.mAdrenalineDec0C = sp4;
+            break;
+        case 3:
+            parser->func_001C3270("value", &sp8);
+            switch (section)
+            {
+            case 2:
+                data_0025A398.mSpinMultipliers14[data_0025A398.mSpinMultCount10++] = sp8;
+                break;
+            case 9:
+                data_0025A398.mTrickDegradMult204[data_0025A398.mTrickDegradCount200++] = sp8;
+                break;
+            }
+            break;
+        case 5:
+            parser->func_001C3270("value", &spC);
+            switch (section)
+            {
+            case 4:
+                data_0025A398.mSpinSwitchBonus90[data_0025A398.mSpinSwitchCount8C++] = spC;
+                break;
+            case 6:
+                data_0025A398.mTrickVarBonus10C[data_0025A398.mTrickVarCount108++] = spC;
+                break;
+            case 7:
+                data_0025A398.mSickVarBonus188[data_0025A398.mSickVarCount184++] = spC;
+                break;
+            }
+            break;
+        case 2:
+            section = 2;
+            data_0025A398.mSpinMultCount10 = 0;
+            break;
+        case 4:
+            section = 4;
+            data_0025A398.mSpinSwitchCount8C = 0;
+            break;
+        case 6:
+            section = 6;
+            data_0025A398.mTrickVarCount108 = 0;
+            break;
+        case 7:
+            section = 7;
+            data_0025A398.mSickVarCount184 = 0;
+            break;
+        case 9:
+            section = 9;
+            data_0025A398.mTrickDegradCount200 = 0;
+            break;
+        case 8:
+            if (parser->func_001C3270("interval", &sp10))
+                data_0025A398.mHoldInterval27C = sp10;
+            if (parser->func_001C3270("multiplier", &sp10))
+                data_0025A398.mHoldMultiplier280 = sp10;
+            if (parser->func_001C3270("increase_interval", &sp10))
+                data_0025A398.mHoldIncreaseInterval284 = sp10;
+            if (parser->func_001C3270("increase_multiplier", &sp10))
+                data_0025A398.mHoldIncreaseMultiplier288 = sp10;
+            break;
+        case 10:
+            if (parser->func_001C3270("value", &sp14))
+                data_0025A624 = sp14;
+            break;
+        case 11:
+            break;
+        case 12:
+            if (parser->func_001C3270("score", &sp18))
+                data_0025A628 = sp18;
+            if (parser->func_001C3270("kill", &sp18))
+                data_0025A62C = sp18;
+            break;
+        case 13:
+            if (parser->func_001C3270("score", &sp1C))
+                data_0025A630 = sp1C;
+            if (parser->func_001C3270("kill", &sp1C))
+                data_0025A634 = sp1C;
+            break;
+        default:
+            parser->func_001C2C10();
+            break;
+        }
+    }
+}
 
 // 0x001255C8
 f32 func_001255C8()
@@ -604,3 +721,17 @@ void func_001240F8(UnkParser *p, UnkTrickList *list, char *name)
     }
 }
 #endif
+
+// 0x00125FA8
+void func_00125FA8(int arg0, const char *arg1, int arg2, int arg3)
+{
+    char sp0[0x100];
+    if (data_0025DC60 != 0)
+    {
+        if (func_002320C8(arg1, ".ddf") != 0)
+            func_001B92F8(sp0, arg1, "", "");
+        else
+            func_001B92F8(sp0, arg1, "", ".ps2");
+        func_001834A0(data_0025DC60, arg0, sp0, arg2, arg3);
+    }
+}

@@ -123,3 +123,59 @@ void func_001DC688(UnkObj1DC688 *arg0)
     arg0->mHead148 = 0;
 }
 
+
+void func_001F73F8(int *); // 0x001F73F8
+
+struct UnkObj1DC2B8
+{
+    char pad00[0xC];
+    int *mPtr0C; // 0x0C
+};
+
+void func_001DC2B8(UnkObj1DC2B8 *arg0)
+{
+    func_001F73F8(arg0->mPtr0C);
+}
+
+struct UnkObj1F3648;
+void func_001F5FE0(int, UnkObj1F3648 *, int); // 0x001F5FE0
+extern "C" void func_001F6148(int, UnkObj1F3648 *, int); // 0x001F6148
+void func_001F62B0(int, UnkObj1F3648 *, int); // 0x001F62B0
+void func_001F6460(int, UnkObj1F3648 *, int); // 0x001F6460
+void func_001DBAE0(int, int); // 0x001DBAE0
+
+struct UnkObj1DC828
+{
+    char pad00[0xC];
+    int mField0C; // 0x0C
+};
+
+void func_001DC828(UnkObj1DC828 *arg0, UnkObj1F3648 *arg1, int arg2)
+{
+    func_001F5FE0(arg0->mField0C, arg1, arg2);
+}
+
+void func_001DC848(UnkObj1DC828 *arg0, UnkObj1F3648 *arg1, int arg2)
+{
+    func_001F62B0(arg0->mField0C, arg1, arg2);
+}
+
+void func_001DC868(UnkObj1DC828 *arg0, UnkObj1F3648 *arg1, int arg2)
+{
+    func_001F6148(arg0->mField0C, arg1, arg2);
+}
+
+void func_001DC888(UnkObj1DC828 *arg0, UnkObj1F3648 *arg1, int arg2)
+{
+    func_001F6460(arg0->mField0C, arg1, arg2);
+}
+
+void func_001DDCA8()
+{
+    func_001DBAE0(1, 0xFFFF);
+}
+
+void func_001DDCC8()
+{
+    func_001DBAE0(0, 0xFFFF);
+}

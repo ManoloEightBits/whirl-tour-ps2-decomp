@@ -115,3 +115,155 @@ void func_0020B0B8()
 {
 
 }
+
+void func_002056A8();    // 0x002056A8
+void func_00205728(int); // 0x00205728
+
+void func_00208B28(int arg0)
+{
+    func_002056A8();
+    func_00205728(arg0);
+}
+
+int func_0020A8E0(int *arg0, int *arg1)
+{
+    int v = *arg1;
+    return (((u32)(v * 0x65) >> 8) + v * 0x3E9) & (*arg0 - 1);
+}
+
+struct IVP_U_Float_Point_209D00
+{
+    f32 k[3];
+    f32 pad;
+
+    inline f32 quad_distance_to(const IVP_U_Float_Point_209D00 *p) const
+    {
+        f32 dx = k[0] - p->k[0];
+        f32 dy = k[1] - p->k[1];
+        f32 dz = k[2] - p->k[2];
+        return dx * dx + dy * dy + dz * dz;
+    }
+};
+
+struct IVP_U_Matrix_209D00
+{
+    IVP_U_Float_Point_209D00 rows[3];
+    IVP_U_Float_Point_209D00 vv;
+};
+
+f32 func_00209D00(const IVP_U_Matrix_209D00 *a, const IVP_U_Matrix_209D00 *b)
+{
+    return a->rows[0].quad_distance_to(&b->rows[0])
+         + a->rows[1].quad_distance_to(&b->rows[1])
+         + a->rows[2].quad_distance_to(&b->rows[2])
+         + a->vv.quad_distance_to(&b->vv);
+}
+
+struct IVP_U_Float_Hesse_208C38
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 d;
+};
+
+void func_00208C38(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, const IVP_U_Float_Point *p2, const IVP_U_Float_Point *p3)
+{
+{
+    f32 x1 = p1->x;
+    f32 y1 = p1->y;
+    f32 z1 = p1->z;
+    f32 dx2 = p2->x - x1;
+    f32 dy2 = p2->y - y1;
+    f32 dz2 = p2->z - z1;
+    f32 dx3 = p3->x - x1;
+    f32 dy3 = p3->y - y1;
+    f32 dz3 = p3->z - z1;
+    f32 nx = dy3 * dz2 - dy2 * dz3;
+    f32 ny = dz3 * dx2 - dz2 * dx3;
+    f32 nz = dx3 * dy2 - dx2 * dy3;
+    out->x = nx;
+    out->y = ny;
+    out->z = nz;
+    out->d = -(nx * x1 + ny * y1 + nz * z1);
+}
+}
+
+void func_00208CC8(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, const IVP_U_Float_Point *p2, const IVP_U_Float_Point *p3)
+{
+    f32 x1 = p1->x;
+    f32 y1 = p1->y;
+    f32 z1 = p1->z;
+    f32 dx2 = p2->x - x1;
+    f32 dy2 = p2->y - y1;
+    f32 dz2 = p2->z - z1;
+    f32 dx3 = p3->x - x1;
+    f32 dy3 = p3->y - y1;
+    f32 dz3 = p3->z - z1;
+    f32 nx = dy3 * dz2 - dy2 * dz3;
+    f32 ny = dz3 * dx2 - dz2 * dx3;
+    f32 nz = dx3 * dy2 - dx2 * dy3;
+    out->x = nx;
+    out->y = ny;
+    out->z = nz;
+    out->d = -(nx * x1 + ny * y1 + nz * z1);
+}
+
+void func_00208E58(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, const IVP_U_Float_Point *p2, const IVP_U_Float_Point *p3)
+{
+    f32 x1 = p1->x;
+    f32 y1 = p1->y;
+    f32 z1 = p1->z;
+    f32 dx2 = p2->x - x1;
+    f32 dy2 = p2->y - y1;
+    f32 dz2 = p2->z - z1;
+    f32 dx3 = p3->x - x1;
+    f32 dy3 = p3->y - y1;
+    f32 dz3 = p3->z - z1;
+    f32 nx = dy3 * dz2 - dy2 * dz3;
+    f32 ny = dz3 * dx2 - dz2 * dx3;
+    f32 nz = dx3 * dy2 - dx2 * dy3;
+    out->x = nx;
+    out->y = ny;
+    out->z = nz;
+    out->d = -(nx * x1 + ny * y1 + nz * z1);
+}
+
+
+void func_0020A430(); // 0x0020A430
+
+int func_0020A408(int arg0)
+{
+    func_0020A430();
+    return arg0;
+}
+
+extern "C" void *malloc(u32);
+extern "C" void *func_00230730(u32, u32); // 0x00230730
+extern "C" void func_0022E908(void *); // 0x0022E908
+
+void func_0020A040(u16 *arg0)
+{
+    u16 v = *arg0;
+    *arg0 = (v >> 8) | ((v & 0xFF) << 8);
+}
+
+void *func_0020A060(int size)
+{
+    return malloc(size);
+}
+
+void *func_0020A0C8(u32 count, u32 size)
+{
+    return func_00230730(count, size);
+}
+
+void func_0020A0E8(void *p)
+{
+    func_0022E908(p);
+}
+
+void func_0020A160(void *p)
+{
+    func_0022E908(*((void **)p - 1));
+}

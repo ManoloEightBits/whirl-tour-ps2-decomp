@@ -270,3 +270,55 @@ void func_001F4110(UnkObj1F4110 *arg0, UnkNode1F4110 *arg1)
         arg1->mNext04->mPrev08 = arg1->mPrev08;
 }
 
+
+struct IVP_U_Float_Point
+{
+    f32 x, y, z;
+    f32 Length208178(); // 0x00208178
+};
+
+struct UnkSub1F4490
+{
+    char pad00[0xB0];
+    IVP_U_Float_Point mVecB0; // 0xB0
+};
+
+struct UnkObj1F4490
+{
+    char pad00[0x9C];
+    UnkSub1F4490 *mSub9C; // 0x9C
+};
+
+f32 func_001F4490(UnkObj1F4490 *arg0)
+{
+    return arg0->mSub9C->mVecB0.Length208178();
+}
+
+struct UnkObj1F6FA8
+{
+    f32 mField00; // 0x00
+    f32 mField04; // 0x04
+    void *mPtr08; // 0x08
+};
+
+struct UnkArg1F6FA8
+{
+    char pad00[0xAC];
+    f32 mFieldAC; // 0xAC
+    f32 mFieldB0; // 0xB0
+};
+
+UnkObj1F6FA8 *func_001F6FA8(UnkObj1F6FA8 *arg0, UnkArg1F6FA8 *arg1)
+{
+    arg0->mPtr08 = arg1;
+    arg0->mField00 = arg1->mFieldAC;
+    arg0->mField04 = arg1->mFieldB0;
+    return arg0;
+}
+
+void func_001F2610(); // 0x001F2610
+
+void func_001F7C90()
+{
+    func_001F2610();
+}

@@ -51,4 +51,33 @@ struct UnkObj218740
     UnkArg218740 *mKeysE0[3];// 0xE0..0xE8
 };
 
+struct UnkCache1FDA70
+{
+    int mField00; // 0x00
+    int mRef04;   // 0x04
+};
+
+struct UnkSub1FDA70_14
+{
+    char pad00[0x94];
+    int mField94;  // 0x94
+    char pad98[0x84];
+    int mField11C; // 0x11C
+};
+
+struct UnkObj1FDA70
+{
+    int mType00;             // 0x00
+    char pad04[0x10];
+    UnkSub1FDA70_14 *mSub14; // 0x14
+    char pad18[0x28];
+    UnkCache1FDA70 *mCache40;// 0x40
+    char pad44[0x34];
+    u8 mFlags78;             // 0x78
+};
+
+UnkCache1FDA70 *func_001FDD40(int, UnkObj1FDA70 *);          // 0x001FDD40
+void func_001FD848(UnkCache1FDA70 *, UnkCache1FDA70 *);      // 0x001FD848
+void func_001FDF58(UnkCache1FDA70 *, int, void *);           // 0x001FDF58
+
 #endif

@@ -1,6 +1,8 @@
 #include "common/types.h"
 #include "common/libc.h"
 #include "game/GameCtx.h"
+#include "game/Parser.h"
+#include "game/UnkCommon.h"
 
 // Functions of 0x00110000..0x00113FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -179,3 +181,147 @@ void func_00111F60(UnkObj111ED8 *arg0)
         arg0->mField6C = 0;
     }
 }
+
+s16 func_00113238(const char *); // 0x00113238
+void func_001C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
+extern UnkKeyword data_00259E78[]; // 0x00259E78
+
+struct UnkMeshEntry113338
+{
+    u32 mMeshCRC00;       // 0x00
+    u32 mMeshSelectCRC04; // 0x04
+    u32 mMeshDisableCRC08;// 0x08
+    u32 mAnimCRC0C;       // 0x0C
+};
+
+struct UnkCmdEntry113338
+{
+    s16 mFlag00;   // 0x00 (0x118)
+    s16 mCmd02;    // 0x02 (0x11A)
+    u32 mNameCRC04;// 0x04 (0x11C)
+    f32 mData08;   // 0x08 (0x120)
+};
+
+struct UnkItem113338
+{
+    char mName00[0x20];               // 0x00
+    f32 mInTime20;                    // 0x20
+    f32 mOutTime24;                   // 0x24
+    f32 mScaleWidth28;                // 0x28
+    f32 mScaleHeight2C;               // 0x2C
+    f32 mColour30[3];                 // 0x30
+    u32 mMeshCRC3C;                   // 0x3C
+    u32 mAnimCRC40;                   // 0x40
+    int mNumMeshes44;                 // 0x44
+    UnkMeshEntry113338 mMeshes48[10]; // 0x48 (to 0xE8)
+    f32 mScaleWidthE8;                // 0xE8
+    f32 mScaleHeightEC;               // 0xEC
+    f32 mColourF0[3];                 // 0xF0
+    f32 mHilightFC[3];                // 0xFC
+    f32 mDisable108[3];               // 0x108
+    s16 mNumCmds114;                  // 0x114
+    char pad116[0x02];
+    UnkCmdEntry113338 mCmds118[70];   // 0x118 (to 0x460)
+};
+
+struct UnkObj113338
+{
+    char pad00[0x124];
+    int mCount124;             // 0x124
+    UnkItem113338 mItems128[1];// 0x128
+};
+
+#ifdef NON_MATCHING
+// 0x00113338: 4 of 282 words differ — $v0/$a0 register swap on mFlag00 = 1 in case 10.
+void func_00113338(UnkObj113338 *arg0, UnkParser *parser, const char *name)
+{
+    char sp0[0x80];
+    char sp80[0x80];
+    char sp100[0x80];
+    char sp180[0x80];
+
+    if (arg0->mCount124 < 0x12)
+    {
+        int done = 0;
+        UnkItem113338 *item = &arg0->mItems128[arg0->mCount124];
+        strcpy(item->mName00, name);
+        item->mNumMeshes44 = 0;
+        item->mNumCmds114 = 0;
+        parser->func_001C3270("intime", &item->mInTime20);
+        parser->func_001C3270("outtime", &item->mOutTime24);
+
+        while (!parser->mEof102C && !done)
+        {
+            parser->func_001C1D28(data_00259E78);
+            switch (parser->mToken14)
+            {
+            case 6:
+                parser->func_001C3270("scalewidth", &item->mScaleWidth28);
+                parser->func_001C3270("scaleheight", &item->mScaleHeight2C);
+                func_001C34C8(parser, "colour", &item->mColour30[0], &item->mColour30[1], &item->mColour30[2]);
+                break;
+            case 7:
+                parser->func_001C2C78("mesh", sp0);
+                parser->func_001C2C78("anim", sp80);
+                item->mMeshCRC3C = HashStringCRC32(sp0);
+                item->mAnimCRC40 = HashStringCRC32(sp80);
+                break;
+            case 8:
+                parser->func_001C3270("scalewidth", &item->mScaleWidthE8);
+                parser->func_001C3270("scaleheight", &item->mScaleHeightEC);
+                func_001C34C8(parser, "colour", &item->mColourF0[0], &item->mColourF0[1], &item->mColourF0[2]);
+                func_001C34C8(parser, "hilight", &item->mHilightFC[0], &item->mHilightFC[1], &item->mHilightFC[2]);
+                func_001C34C8(parser, "disable", &item->mDisable108[0], &item->mDisable108[1], &item->mDisable108[2]);
+                break;
+            case 9:
+                if (item->mNumMeshes44 < 10)
+                {
+                    parser->func_001C2C78("mesh", sp0);
+                    parser->func_001C2C78("meshselect", sp80);
+                    parser->func_001C2C78("meshdisable", sp100);
+                    parser->func_001C2C78("anim", sp180);
+                    item->mMeshes48[item->mNumMeshes44].mMeshCRC00 = HashStringCRC32(sp0);
+                    item->mMeshes48[item->mNumMeshes44].mMeshSelectCRC04 = HashStringCRC32(sp80);
+                    item->mMeshes48[item->mNumMeshes44].mMeshDisableCRC08 = HashStringCRC32(sp100);
+                    item->mMeshes48[item->mNumMeshes44].mAnimCRC0C = HashStringCRC32(sp180);
+                    item->mNumMeshes44++;
+                }
+                break;
+            case 10:
+                if (item->mNumCmds114 < 0x46)
+                {
+                    parser->func_001C2C78("name", sp0);
+                    parser->func_001C2C78("cmd", sp80);
+                    item->mCmds118[item->mNumCmds114].mNameCRC04 = HashStringCRC32(sp0);
+                    item->mCmds118[item->mNumCmds114].mCmd02 = func_00113238(sp80);
+                    parser->func_001C3270("data", &item->mCmds118[item->mNumCmds114].mData08);
+                    int flag = 1;
+                    item->mCmds118[item->mNumCmds114].mFlag00 = flag;
+                    goto inc_cmd;
+                }
+                break;
+            case 11:
+                if (item->mNumCmds114 < 0x46)
+                {
+                    parser->func_001C2C78("name", sp0);
+                    parser->func_001C2C78("cmd", sp80);
+                    item->mCmds118[item->mNumCmds114].mNameCRC04 = HashStringCRC32(sp0);
+                    item->mCmds118[item->mNumCmds114].mCmd02 = func_00113238(sp80);
+                    parser->func_001C3270("data", &item->mCmds118[item->mNumCmds114].mData08);
+                    item->mCmds118[item->mNumCmds114].mFlag00 = 0;
+inc_cmd:
+                    item->mNumCmds114++;
+                }
+                break;
+            case 12:
+                done = 1;
+                break;
+            default:
+                parser->func_001C2C10();
+                break;
+            }
+        }
+        arg0->mCount124++;
+    }
+}
+#endif

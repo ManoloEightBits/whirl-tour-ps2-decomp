@@ -63,3 +63,47 @@ void func_001E4AA0(UnkObj1E4AA0 *arg0, UnkNode1E4AA0 *arg1, UnkNode1E4AA0 *arg2)
     arg1->mPrev04 = arg2;
     arg2->mNext00 = arg1;
 }
+
+struct UnkObj1E5EE0;
+void func_001EA3E0(UnkObj1E5EE0 *, int, int); // 0x001EA3E0
+
+struct UnkObj1E5EE0
+{
+    char pad00[0x3C];
+    int mField3C; // 0x3C
+    char pad40[0x04];
+    int mField44; // 0x44
+    char pad48[0x04];
+    int mField4C; // 0x4C
+    char pad50[0x08];
+    int mField58; // 0x58
+    int mField5C; // 0x5C
+    int mField60; // 0x60
+    int mField64; // 0x64
+};
+
+void func_001E5EE0(UnkObj1E5EE0 *arg0)
+{
+    if (arg0->mField44 >= 2)
+    {
+        arg0->mField58++;
+        arg0->mField5C += 2;
+        while (arg0->mField58 >= arg0->mField44)
+            arg0->mField58 -= arg0->mField44;
+        while (arg0->mField5C >= arg0->mField44)
+            arg0->mField5C -= arg0->mField44;
+        func_001EA3E0(arg0, arg0->mField58, arg0->mField5C);
+        arg0->mField60++;
+        int n3 = (arg0->mField3C - arg0->mField4C) - 1;
+        arg0->mField64 += 2;
+        if (n3 >= 2)
+        {
+            while (arg0->mField60 >= n3)
+                arg0->mField60 -= n3;
+            while (arg0->mField64 >= n3)
+                arg0->mField64 -= n3;
+            int f4C = arg0->mField4C;
+            func_001EA3E0(arg0, arg0->mField60 + f4C + 1, arg0->mField64 + f4C + 1);
+        }
+    }
+}

@@ -15,3 +15,109 @@ int func_001D3AE0(int arg0)
 {
     return arg0 + 0x60;
 }
+
+struct UnkSub1D2058_4
+{
+    char pad00[0xAC];
+    f32 mFieldAC; // 0xAC
+};
+
+struct UnkObj1D2058
+{
+    char pad00[0x04];
+    UnkSub1D2058_4 *mSub04; // 0x04
+    f32 mField08;            // 0x08
+    f32 mField0C;            // 0x0C
+    f32 mField10;            // 0x10
+    f32 mField14;            // 0x14
+    f32 mField18;            // 0x18
+};
+
+struct UnkCore1D2058
+{
+    char pad00[0x04];
+    f32 mField04;  // 0x04
+    char pad08[0x148];
+    f32 mField150; // 0x150
+    char pad154[0x04];
+    f32 mField158; // 0x158
+};
+
+struct UnkObj1D2058_A
+{
+    char pad00[0x9C];
+    UnkCore1D2058 *mCore9C; // 0x9C
+};
+
+#ifdef NON_MATCHING
+// 0x001D2058: 62 of 67 diffs — float reg/scheduling in c1/c2 inline getters.
+void func_001D2058(UnkObj1D2058 *arg0, UnkObj1D2058_A *arg1, UnkObj1D2058_A *arg2, f32 *arg3, f32 *arg4)
+{
+    UnkCore1D2058 *c1 = arg1->mCore9C;
+    UnkCore1D2058 *c2 = arg2->mCore9C;
+    f32 a = c1->mField150 + c1->mField158 + 1e-10f;
+    f32 b = c2->mField150 + c2->mField158 + 1e-10f;
+    f32 sum = a + b;
+    f32 minF = (c1->mField04 < c2->mField04) ? c1->mField04 : c2->mField04;
+    f32 v = sum * arg0->mField08;
+    f32 lim = minF * arg0->mField0C;
+    if (lim < v)
+        v = lim;
+    if (v < arg0->mField10)
+        v = arg0->mField10;
+    if (arg0->mField14 < v)
+        v = arg0->mField14;
+    f32 lo = arg0->mField18 * sum;
+    f32 v2 = v - sum * arg0->mSub04->mFieldAC;
+    if (v2 < lo)
+        v2 = lo;
+    f32 a2 = a + b * 0.2f;
+    f32 b2 = b + a2 * 0.18f;
+    f32 inv = 1.0f / (a2 + b2);
+    *arg3 = v2 * a2 * inv;
+    *arg4 = v2 * b2 * inv;
+}
+#endif
+
+struct UnkObj1D3C48
+{
+    char pad00[0x60];
+    f32 mField60; // 0x60
+    char pad64[0x0C];
+    u8 mField70;  // 0x70
+};
+
+void *func_001D3C48(UnkObj1D3C48 *arg0)
+{
+    void *ret = 0;
+    if (arg0->mField60 != 1e20f)
+        ret = &arg0->mField70;
+    return ret;
+}
+
+extern "C" void __builtin_delete(void *);
+
+void func_001D2030(void **arg0)
+{
+    if (*arg0 != 0)
+        __builtin_delete(arg0);
+}
+
+void func_001D1858(int); // 0x001D1858
+void func_001D1E60(int); // 0x001D1E60
+
+struct UnkObj1D1D28
+{
+    char pad00[0xC];
+    int mField0C; // 0x0C
+};
+
+void func_001D1D28(UnkObj1D1D28 *arg0)
+{
+    func_001D1858(arg0->mField0C);
+}
+
+void func_001D1D48(UnkObj1D1D28 *arg0)
+{
+    func_001D1E60(arg0->mField0C);
+}

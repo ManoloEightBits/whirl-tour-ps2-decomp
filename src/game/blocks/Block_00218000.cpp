@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/IVP_Common.h"
 
 // Functions of 0x00218000..0x0021BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -30,36 +31,6 @@ int func_00219940(int *arg0)
 {
     return *arg0;
 }
-
-void func_001FA0D0(int, void *); // 0x001FA0D0
-
-struct UnkSub218740_14
-{
-    char pad00[0x90];
-    int mField90; // 0x90
-};
-
-struct UnkSub218740_18
-{
-    char pad00[0x14];
-    UnkSub218740_14 *mSub14; // 0x14
-};
-
-struct UnkArg218740
-{
-    char pad00[0x1C];
-    f32 mVal1C; // 0x1C
-};
-
-struct UnkObj218740
-{
-    char pad00[0x18];
-    UnkSub218740_18 *mSub18; // 0x18
-    char pad1C[0x84];
-    f32 mValA0[3];           // 0xA0..0xA8
-    char padAC[0x34];
-    UnkArg218740 *mKeysE0[3];// 0xE0..0xE8
-};
 
 void func_00218740(UnkObj218740 *arg0, UnkArg218740 *arg1)
 {
@@ -311,4 +282,66 @@ void func_0021B538(UnkObj21B538 *arg0, f32 arg1)
 void func_0021B2C8()
 {
 
+}
+
+struct UnkObj21A140
+{
+    UnkObj1FDA70 *mObj00; // 0x00
+    char pad04[0x0C];
+    int mField10;         // 0x10
+};
+
+void func_0021A140(UnkObj21A140 *arg0, UnkObj1FDA70 *arg1, int arg2)
+{
+    arg0->mObj00 = arg1;
+    if (arg1->mCache40 == 0)
+        arg1->mCache40 = func_001FDD40(arg1->mSub14->mField94, arg1);
+    if (arg1->mFlags78 < 8)
+    {
+        int limit = arg1->mSub14->mField11C;
+        UnkCache1FDA70 *c = arg1->mCache40;
+        if (c->mField00 < limit)
+            func_001FD848(c, c);
+    }
+    func_001FDF58(arg1->mCache40, arg2, &arg0->mField10);
+}
+
+extern "C" void func_0021A910__Fv(UnkObj218740 *arg0)
+{
+    func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+}
+
+struct UnkObj21AA68
+{
+    char pad00[0x0C];
+    int mField0C; // 0x0C
+};
+
+void func_00218048(int, int); // 0x00218048
+
+void func_0021AA68(UnkObj21AA68 *arg0)
+{
+    if (arg0->mField0C != 0)
+        func_00218048(arg0->mField0C, 3);
+}
+
+void func_00217D90(void *); // 0x00217D90
+
+struct UnkObj21A8D0
+{
+    char pad00[0xC];
+    void *mPtr0C; // 0x0C
+    char pad10[0x30];
+    f32 mField40; // 0x40
+};
+
+void func_0021A8D0(UnkObj21A8D0 *arg0)
+{
+    func_00217D90(arg0->mPtr0C);
+}
+
+void func_0021A8F0(UnkObj21A8D0 *arg0, f32 val)
+{
+    arg0->mField40 = val;
+    func_00217D90(arg0);
 }

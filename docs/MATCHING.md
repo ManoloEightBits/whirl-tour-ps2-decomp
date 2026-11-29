@@ -250,3 +250,10 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   `00197AB8`/`00197510`/`001BCAC0`). Neither `ee-gcc2.95.2-273a/ps2eeas.exe`, `ee-gcc2.95.3-114/ps2eeas.exe`,
   nor `ee-gcc2.95.3-114/as.exe` emits this `nop` from `cc1plus` output. Leave these under `#ifdef NON_MATCHING`
   rather than spending turns on C++ rewrites unless a retail assembler/linker flag explains it.
+- **Reverse-index assignment (`[2]`, `[1]`, `[0]`) for `0, 2, 1` store scheduling.** In IVP 3-float/3-int
+  setters (`func_0021F260`, `func_0021F460`), writing `arr[2] = v; arr[1] = v; arr[0] = v;` emits stores
+  in `0, 2, 1` offset order (`0x0, 0x8, 0x4`), whereas `0, 1, 2` or `0, 2, 1` in source schedules `1, 0, 2`.
+- **`IVP_*` cache-check helper pattern.** Loading `int limit = obj->mSub14->mField11C; UnkCache1FDA70 *c = obj->mCache40; if (c->mField00 < limit) func_001FD848(c, c);`
+  keeps `limit` and `c` in the exact registers expected by `IVP_*` cache-checkers (`func_001FDA70`,
+  `func_001FDAF8`, `func_00201F60`, `func_0021A140`, `func_00223198`).
+

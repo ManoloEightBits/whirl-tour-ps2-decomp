@@ -171,3 +171,72 @@ void func_00212040(int *arg0, int arg1)
     *arg0 = (*arg0 & 0x7FFFFFFF) | (arg1 << 0x1F);
 }
 
+
+struct UnkObj1F3BF8;
+void func_001C82E0(int, UnkObj1F3BF8 *); // 0x001C82E0
+
+struct UnkSub210B30_14
+{
+    char pad00[0x10];
+    int mField10; // 0x10
+};
+
+struct UnkSub210B30
+{
+    char pad00[0x14];
+    UnkSub210B30_14 *mPtr14; // 0x14
+};
+
+struct UnkObj210B30
+{
+    char pad00[0x24];
+    UnkSub210B30 *mPtr24; // 0x24
+};
+
+void func_00210B30(UnkObj210B30 *arg0)
+{
+    UnkSub210B30 *sub = arg0->mPtr24;
+    func_001C82E0(sub->mPtr14->mField10, (UnkObj1F3BF8 *)sub);
+}
+
+struct UnkObj211750
+{
+    char pad00[0xC];
+    s32 mField0C; // 0x0C
+    s32 mField10; // 0x10
+};
+
+void func_00211750(UnkObj211750 *arg0, s32 oldVal, s32 newVal)
+{
+    if (arg0->mField0C == oldVal)
+    {
+        arg0->mField0C = newVal;
+        return;
+    }
+    arg0->mField10 = newVal;
+}
+
+struct UnkObj2120F0
+{
+    char pad00[8];
+    s32 mFlags; // 0x08
+};
+
+void func_002120F0(UnkObj2120F0 *arg0, s32 val)
+{
+    arg0->mFlags = (arg0->mFlags & ~0xC) | ((val & 3) * 4);
+}
+
+struct UnkObj2121E0
+{
+    char pad00[4];
+    s32 mOffset; // 0x04
+};
+
+void *func_002121E0(UnkObj2121E0 *arg0)
+{
+    s32 off = arg0->mOffset;
+    if (off != 0)
+        return (char *)arg0 + off;
+    return 0;
+}

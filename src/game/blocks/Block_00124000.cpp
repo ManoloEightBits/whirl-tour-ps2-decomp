@@ -281,9 +281,10 @@ void func_001266A0(int arg0)
 void func_0012CEA8(int, void *, int);              // 0x0012CEA8
 void func_0012D2F0(int, u32, int, void *);         // 0x0012D2F0
 void func_0012D398(int);                  // 0x0012D398
-void func_00182F88(int, int);             // 0x00182F88
-PickupDef *func_00182FD0(int, const char *);       // 0x00182FD0
-void func_001830A0(int, int);             // 0x001830A0
+struct UnkObj182F88;
+void func_00182F88(UnkObj182F88 *, int);             // 0x00182F88
+PickupDef *func_00182FD0(UnkObj182F88 *, const char *); // 0x00182FD0
+void func_001830A0(UnkObj182F88 *, int);             // 0x001830A0
 void func_001830F0(int, int, int);        // 0x001830F0
 void func_001831F8(int, int, int, const char *);   // 0x001831F8
 
@@ -297,18 +298,18 @@ void func_00126470(int arg0, int arg1)
 
 void func_001264F0(int arg0)
 {
-    func_00182F88(data_0025DC60, arg0);
+    func_00182F88((UnkObj182F88 *)data_0025DC60, arg0);
 }
 
 // Looks a pickup type's definition up by name in the definition database (data_0025DC60).
 PickupDef *FindPickupDef(const char *name)
 {
-    return func_00182FD0(data_0025DC60, name);
+    return func_00182FD0((UnkObj182F88 *)data_0025DC60, name);
 }
 
 void func_00126578(int arg0)
 {
-    func_001830A0(data_0025DC60, arg0);
+    func_001830A0((UnkObj182F88 *)data_0025DC60, arg0);
 }
 
 void func_001265A0(int arg0, int arg1)

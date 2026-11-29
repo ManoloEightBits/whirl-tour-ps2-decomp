@@ -6,3 +6,76 @@
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.
 
+#include "common/types.h"
+#include "game/IVP_Common.h"
+
+struct UnkObj224D50
+{
+    f32 mField00;     // 0x00
+    char pad04[0x2C];
+    u8 mField30[0x10]; // 0x30
+    u8 mField40[0x1C]; // 0x40
+    int mField5C;      // 0x5C
+    f32 mVec60[3];     // 0x60
+    char pad6C[0x04];
+    int mVec70[3];     // 0x70
+    char pad7C[0x04];
+    int mVec80[3];     // 0x80
+    char pad8C[0x04];
+    f32 mField90;      // 0x90
+};
+
+void func_001FDFC8(UnkCache1FDA70 *, void *, void *);              // 0x001FDFC8
+void func_00226970(UnkObj224D50 *, UnkObj1FDA70 *, int, int);      // 0x00226970
+void func_00226E88(UnkObj224D50 *, UnkObj1FDA70 *, int);           // 0x00226E88
+
+#ifdef NON_MATCHING
+// 0x00224D50: 5 of 91 words differ — $v0/$v1 and return 1/0 branch at tail.
+int func_00224D50(UnkObj224D50 *arg0, int arg1, int arg2, UnkObj1FDA70 *arg3)
+{
+    int *p70 = arg0->mVec70;
+    int *p80 = arg0->mVec80;
+    f32 *p60 = arg0->mVec60;
+    arg0->mField5C = 0;
+    p70[0] = 0;
+    p70[1] = 0;
+    p70[2] = 0;
+    p80[0] = 0;
+    p80[1] = 0;
+    p80[2] = 0;
+    p60[0] = 0.0f;
+    p60[1] = 0.0f;
+    p60[2] = 0.0f;
+
+    if (arg3->mCache40 == 0)
+        arg3->mCache40 = func_001FDD40(arg3->mSub14->mField94, arg3);
+    if (arg3->mFlags78 < 8)
+    {
+        int limit = arg3->mSub14->mField11C;
+        UnkCache1FDA70 *c = arg3->mCache40;
+        if (c->mField00 < limit)
+            func_001FD848(c, c);
+    }
+    func_001FDFC8(arg3->mCache40, arg0->mField30, arg0->mField40);
+
+    if (arg3->mType00 != 2)
+    {
+        if (arg3->mType00 == 3)
+            func_00226970(arg0, arg3, arg2, arg1);
+    }
+    else
+    {
+        func_00226E88(arg0, arg3, arg2);
+    }
+
+    if (arg0->mField90 > arg0->mField00)
+        return 1;
+    f32 x = arg0->mVec60[0];
+    f32 y = arg0->mVec60[1];
+    f32 z = arg0->mVec60[2];
+    if (x * x + y * y + z * z > arg0->mField00)
+        return 1;
+    return 0;
+}
+#endif
+

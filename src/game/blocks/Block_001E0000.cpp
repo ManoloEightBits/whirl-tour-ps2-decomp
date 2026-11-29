@@ -125,3 +125,28 @@ int UnkObj1E17A0::GetConst0() { return 0; }
 void UnkObj1E17A0::ClearFields3C_38() { mField38 = 0; mField3C = 0; }
 void UnkObj1E17A0::ClearField48() { mField48 = 0; }
 
+struct UnkSub1E17E8
+{
+    inline UnkSub1E17E8()
+    {
+        for (int i = 2; i != -1; i--) {}
+    }
+};
+
+int func_001E17E8(int arg0)
+{
+    UnkSub1E17E8 a0, a1, a2, a3, a4;
+    return arg0;
+}
+
+
+struct UnkObj1E2808
+{
+    char pad00[0x10];
+    u32 mField10; // 0x10
+};
+
+int func_001E2808(UnkObj1E2808 *arg0)
+{
+    return *((u8 *)(arg0->mField10 & 0xFFFFFFF0) + 3) & 0x7F;
+}

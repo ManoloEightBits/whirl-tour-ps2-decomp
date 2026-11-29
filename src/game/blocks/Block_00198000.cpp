@@ -822,3 +822,25 @@ void func_001980E8(UnkObj1980E8 *arg0, f32 arg1)
     func_00197998(arg0, arg1);
     func_00197998(arg0->mSub0C, arg1);
 }
+
+struct UnkVec19A2E8
+{
+    f32 x, y, z;
+};
+
+#ifdef NON_MATCHING
+// 0x0019A2E8: 1 of 34 words differ (+0x040 bc1f +3 vs +4).
+void func_0019A2E8(int count, UnkVec19A2E8 *v, f32 *scale, f32 *out, f32 add)
+{
+    while (count-- != 0)
+    {
+        f32 val = *scale++ * ((v->x + add) * v->y + v->z);
+        if (val > 1.0f)
+            val = 1.0f;
+        if (val < 0.0f)
+            val = 0.0f;
+        *out++ = val;
+        v++;
+    }
+}
+#endif

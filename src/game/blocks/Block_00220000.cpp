@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/IVP_Common.h"
 
 // Functions of 0x00220000..0x00223FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -55,3 +56,55 @@ void UnkObj2221B8::SetField54(f32 v) { mField54 = v; }
 void UnkObj2221B8::SetField58(f32 v) { mField58 = v; }
 void UnkObj2221B8::SetField5C(f32 v) { mField5C = v; }
 
+extern "C" void func_001F45C0(int, void *, void *, int); // 0x001F45C0
+
+struct UnkObj2226B8
+{
+    char pad00[0x10];
+    char mField10[0x10]; // 0x10
+    char mField20[0x44]; // 0x20
+    int mField64;        // 0x64
+};
+
+void func_002226B8(UnkObj2226B8 *arg0)
+{
+    func_001F45C0(arg0->mField64, arg0->mField20, arg0->mField10, 1);
+}
+
+struct UnkObj223198
+{
+    int mCount00;   // 0x00
+    int mRef04;     // 0x04
+    char pad08[0x08];
+    f32 mArr10[1];  // 0x10
+};
+
+UnkObj223198 *func_00223198(int arg0, f32 *arg1)
+{
+    UnkObj223198 *obj = (UnkObj223198 *)func_0020A060(arg0 * 4 + 0x10);
+    obj->mCount00 = arg0;
+    for (int i = 0; i < arg0; i++)
+        obj->mArr10[i] = arg1[i];
+    obj->mRef04 = 0;
+    return obj;
+}
+
+
+struct UnkObj2209E8
+{
+    s32 mField00; // 0x00
+    s32 mField04; // 0x04
+    char pad08[0x24];
+    s32 mField2C; // 0x2C
+    char pad30[0xC];
+    s32 mField3C; // 0x3C
+};
+
+UnkObj2209E8 *func_002209E8(UnkObj2209E8 *arg0)
+{
+    arg0->mField04 = 0;
+    arg0->mField00 = 0xC;
+    arg0->mField2C = 0;
+    arg0->mField3C = 0;
+    return arg0;
+}

@@ -447,3 +447,131 @@ struct UnkObj1F2EF8
 int UnkObj1F2EF8::GetField10() { return mField10; }
 int UnkObj1F2EF8::GetField14() { return mField14; }
 int UnkObj1F2EF8::GetField1C() { return mField1C; }
+
+struct UnkSub1F3648_14
+{
+    char pad00[0x0C];
+    int mField0C; // 0x0C
+};
+
+struct UnkNode1F36E0
+{
+    UnkNode1F36E0 *mNext00;  // 0x00
+    UnkNode1F36E0 **mPrev04; // 0x04
+};
+
+struct UnkObj1F3648
+{
+    char pad00[0x14];
+    UnkSub1F3648_14 *mSub14; // 0x14
+    char pad18[0x68];
+    UnkNode1F36E0 *mHead80;  // 0x80
+    char pad84[0x10];
+    int mField94;            // 0x94
+    char pad98[0x04];
+    void *mObj9C;            // 0x9C
+};
+
+struct UnkSub1F3BF8_C
+{
+    char pad00[0x10];
+    int mField10; // 0x10
+};
+
+struct UnkSub1F3BF8_9C
+{
+    char pad00[0x0C];
+    UnkSub1F3BF8_C *mSub0C; // 0x0C
+};
+
+struct UnkObj1F3BF8
+{
+    char pad00[0x94];
+    int mField94;             // 0x94
+    char pad98[0x04];
+    UnkSub1F3BF8_9C *mSub9C;  // 0x9C
+};
+
+void func_001F6460(int, UnkObj1F3648 *, int); // 0x001F6460
+void func_001F5FE0(int, UnkObj1F3648 *, int); // 0x001F5FE0
+void func_001F62B0(int, UnkObj1F3648 *, int); // 0x001F62B0
+void func_001C82E0(int, UnkObj1F3BF8 *);      // 0x001C82E0
+
+void func_001F3648(UnkObj1F3648 *arg0, int arg1)
+{
+    func_001F6460(arg0->mSub14->mField0C, arg0, arg1);
+}
+
+void func_001F3670(UnkObj1F3648 *arg0, int arg1)
+{
+    func_001F5FE0(arg0->mSub14->mField0C, arg0, arg1);
+}
+
+void func_001F3698(UnkObj1F3648 *arg0, int arg1)
+{
+    func_001F62B0(arg0->mSub14->mField0C, arg0, arg1);
+}
+
+void func_001F36E0(UnkObj1F3648 *arg0, UnkNode1F36E0 *arg1)
+{
+    UnkNode1F36E0 **prev = arg1->mPrev04;
+    UnkNode1F36E0 *next = arg1->mNext00;
+    if (prev != 0)
+        *prev = next;
+    else
+        arg0->mHead80 = next;
+    if (next != 0)
+        next->mPrev04 = prev;
+}
+
+void func_001F3BF8(UnkObj1F3BF8 *arg0)
+{
+    if (arg0->mField94 != 0)
+        func_001C82E0(arg0->mSub9C->mSub0C->mField10, arg0);
+}
+
+void func_001F3E18(u8 *, int); // 0x001F3E18
+void func_001DA030(void *); // 0x001DA030
+
+void func_001F2FE8(u8 *arg0, int arg1)
+{
+    func_001F3E18(arg0, arg1);
+}
+
+struct UnkObj1F3450
+{
+    char pad00[0x9C];
+    void *mField9C; // 0x9C
+};
+
+void func_001F3450(UnkObj1F3450 *arg0)
+{
+    func_001DA030(arg0->mField9C);
+}
+
+void func_001F3490(UnkObj1F3450 *arg0)
+{
+    func_001D6C90(arg0->mField9C);
+}
+
+struct UnkNode1F36C0
+{
+    UnkNode1F36C0 *mNext; // 0x00
+    UnkNode1F36C0 *mPrev; // 0x04
+};
+
+struct UnkObj1F36C0
+{
+    char pad00[0x80];
+    UnkNode1F36C0 *mHead80; // 0x80
+};
+
+void func_001F36C0(UnkObj1F36C0 *arg0, UnkNode1F36C0 *node)
+{
+    node->mPrev = 0;
+    node->mNext = arg0->mHead80;
+    UnkNode1F36C0 *head = arg0->mHead80;
+    if (head != 0)
+        head->mPrev = node;
+    arg0->mHead80 = node;
+}

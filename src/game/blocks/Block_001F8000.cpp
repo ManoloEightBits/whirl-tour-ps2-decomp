@@ -48,3 +48,15 @@ void func_001FA170(IVP_Controller *controller, void *core)
     func_001FA198(core, controller);
 }
 
+
+void func_001F97E0(int, int); // 0x001F97E0
+
+void func_001FA918()
+{
+    func_001F97E0(1, 0xFFFF);
+}
+
+void func_001FA938()
+{
+    func_001F97E0(0, 0xFFFF);
+}

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/IVP_Common.h"
 
 // Functions of 0x00204000..0x00207FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -95,3 +96,119 @@ int func_00206E58(int arg0)
     return arg0;
 }
 
+f32 func_002073F0(IVP_U_Float_Point *a, IVP_U_Float_Point *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+struct IVP_U_Quat_2076D0
+{
+    f32 x, y, z, w;
+};
+
+#ifdef NON_MATCHING
+// 0x002076D0: 2 of 57 words differ (+0x03c add.s/mul.s reg order).
+void func_002076D0(IVP_U_Quat_2076D0 *q, int its)
+{
+    f32 x = q->x;
+    f32 y = q->y;
+    f32 z = q->z;
+    f32 w = q->w;
+    f32 h = (x * x + y * y + z * z + w * w) * 0.5f;
+    f32 r = 1.5f - h;
+    if (its >= 2)
+        r += 0.5f - r * r * h;
+    if (its >= 3)
+        r += 0.5f - r * r * h;
+    if (its >= 4)
+        r += 0.5f - r * r * h;
+    if (its >= 5)
+        r += 0.5f - r * r * h;
+    if (its >= 6)
+        r += 0.5f - r * r * h;
+    q->x = x * r;
+    q->y = y * r;
+    q->z = z * r;
+    q->w = w * r;
+}
+#endif
+
+void func_0020B4D0(); // 0x0020B4D0
+
+int func_002071B0(int arg0)
+{
+    func_0020B4D0();
+    return arg0;
+}
+
+void func_00207280(IVP_U_Float_Point *p, f32 s)
+{
+    p->x *= s;
+    p->y *= s;
+    p->z *= s;
+}
+
+f32 func_00207350(IVP_U_Float_Point *p)
+{
+    return p->x * p->x + p->y * p->y + p->z * p->z;
+}
+
+struct IVP_U_Quat_2077B8
+{
+    f32 x, y, z, w;
+};
+
+void func_002077B8(IVP_U_Quat_2077B8 *dst, IVP_U_Quat_2077B8 *src)
+{
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+    dst->w = src->w;
+}
+
+
+void func_00247170(); // 0x00247170
+
+void func_00206F00()
+{
+    func_00247170();
+}
+
+void func_00246FA0(); // 0x00246FA0
+void func_001B1850(); // 0x001B1850
+void func_001B18B8(); // 0x001B18B8
+void func_001B1750(); // 0x001B1750
+void func_00247430(); // 0x00247430
+f32 FastAtan2_1B1048(f32, f32); // 0x001B1048
+
+void func_00206F20() { func_00246FA0(); }
+void func_00206F40() { func_00247170(); }
+void func_00206F60() { func_00246FA0(); }
+void func_00206F80() { func_001B1850(); }
+void func_00206FA0() { func_001B18B8(); }
+void func_00206FC0() { func_001B1750(); }
+void func_00206FE0() { func_00247430(); }
+
+f32 func_00207000(f32 y, f32 x)
+{
+    return FastAtan2_1B1048(y, x);
+}
+
+struct UnkVec2077F0
+{
+    f32 x, y, z;
+};
+
+void func_002077F0(UnkVec2077F0 *dst, const UnkVec2077F0 *src)
+{
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
+void func_00207810(UnkVec2077F0 *dst, const UnkVec2077F0 *src)
+{
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
