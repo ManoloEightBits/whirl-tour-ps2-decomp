@@ -144,7 +144,7 @@ void ParseTrickScores123CD0(UnkParser *parser)
 }
 
 // 0x001255C8
-f32 func_001255C8()
+f32 GetSickMeterMax1255C8()
 {
     return data_0025A398.mSickMax00;
 }
@@ -180,7 +180,7 @@ f32 GetSpinMultiplier125608(u32 idx)
 // Return-value sign extension (dsll32; dsra32 after mfc1) is emitted in the game for these
 // float-to-int getters/loop, whereas int return omits it and s64 changes caller Scooter.cpp.
 // 0x00125630
-int func_00125630(int idx)
+int GetSpinSwitchBonus125630(int idx)
 {
     u32 maxIdx = data_0025A398.mSpinSwitchCount8C - 1;
     if ((u32)idx < maxIdx)
@@ -218,7 +218,7 @@ f32 GetTrickDegradationMultiplier1256F0(u32 idx)
 
 #ifdef NON_MATCHING
 // 0x00125718
-int func_00125718(int arg0, f32 arg1)
+int CalcHoldBonus125718(int arg0, f32 arg1)
 {
     f32 total = 0.0f;
     f32 mult = data_0025A398.mHoldMultiplier280;
@@ -247,13 +247,13 @@ int GetHealthBonus1257B8()
 }
 
 // 0x001257E0
-int func_001257E0()
+int GetAttackScore1257E0()
 {
     return (int)data_0025A628;
 }
 
 // 0x00125808
-int func_00125808()
+int GetAttackKill125808()
 {
     return (int)data_0025A62C;
 }
@@ -286,7 +286,7 @@ int FindTrickByName125880(const char *name)
 }
 
 // 0x001258F8
-UnkTrickSeq *func_001258F8(int idx)
+UnkTrickSeq *GetTrickSeq1258F8(int idx)
 {
     return &data_0025C510[idx];
 }

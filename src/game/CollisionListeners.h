@@ -25,7 +25,7 @@ struct DD_CollisionEntry
 // An effect spawned by func_00116B00 when the actor hits something hard enough (8 bytes).
 struct DD_HitEffect
 {
-    int mId00;    // 0x00: UnkEffect id
+    int mId00;    // 0x00: SoundEffect id
     u32 mMask04;  // 0x04: matched against the other object's mFlags88
 };
 
@@ -36,7 +36,7 @@ struct DD_ActorData
     char field_0x6E[0x1A];
     DD_CollisionEntry mEntries88[6];  // 0x88: mNumEntries6D entries (at most 6 fit before 0xE8)
     char field_0xE8[8];
-    f32 field_0xF0;                   // 0xF0: passed to the UnkEffect constructor
+    f32 field_0xF0;                   // 0xF0: passed to the SoundEffect constructor
     u8 mNumHitEffectsF4;              // 0xF4
     char field_0xF5[3];
     DD_HitEffect mHitEffectsF8[1];    // 0xF8: mNumHitEffectsF4 entries
@@ -283,13 +283,13 @@ public:
 };
 
 // Class of the getters at 0x0014CAE8..0x0014CB80; no RTTI, name unknown.
-struct UnkBody
+struct ActBody
 {
     void *GetPtr50();                      // 0x0014CB40
     void *GetPtr60();                      // 0x0014CB48
     f32 func_0014CB50();                   // 0x0014CB50
     void *GetPtr20();                      // 0x0014CB78
-    IVP_Real_Object_Stub *func_0014CB80(); // 0x0014CB80: returns field 0x70
+    IVP_Real_Object_Stub *GetPhysObj14CB80(); // 0x0014CB80: returns field 0x70
 
     char field_0x00[0x20];
     char mBlock20[0x30]; // 0x20
@@ -311,7 +311,7 @@ struct MarAct
 
     int field_0x00;
     u32 mFlags04;      // 0x04: MarActCL sets bit 0 or bit 1
-    UnkBody *mBody08;  // 0x08
+    ActBody *mBody08;  // 0x08
     int mField0C;
     int mField10;      // 0x10
     int mField14;
@@ -332,7 +332,7 @@ struct LunAct
 
     int field_0x00;
     u32 mFlags04;      // 0x04: LunActCL sets bit 0 or bit 1
-    UnkBody *mBody08;  // 0x08
+    ActBody *mBody08;  // 0x08
     char pad_0x0C[0x0C];
     int mField18;      // 0x18
     int mField1C;      // 0x1C

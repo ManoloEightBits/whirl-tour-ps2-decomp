@@ -22,7 +22,7 @@ void Nop112158()
 {
 }
 
-void func_0010F550(int); // 0x0010F550
+void SpawnGlassImpactSounds10F550(int); // 0x0010F550
 
 // UnkObj110020 (0x00110020): no RTTI; its layout is the fields these methods use.
 struct UnkObj110020
@@ -35,7 +35,7 @@ struct UnkObj110020
 
 void UnkObj110020::Method110020()
 {
-    func_0010F550(mFieldA8);
+    SpawnGlassImpactSounds10F550(mFieldA8);
 }
 
 // UnkObj111EB8 (0x00111EB8..0x00111ED0): no RTTI; its layout is the fields these methods use.
@@ -182,7 +182,7 @@ void func_00111F60(UnkObj111ED8 *arg0)
     }
 }
 
-s16 func_00113238(const char *); // 0x00113238
+s16 ParseScreenItemCommand113238(const char *); // 0x00113238
 void func_001C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
 extern UnkKeyword data_00259E78[]; // 0x00259E78
 
@@ -293,7 +293,7 @@ void ParseScreenItem113338(UnkObj113338 *arg0, UnkParser *parser, const char *na
                     parser->ReadString1C2C78("name", sp0);
                     parser->ReadString1C2C78("cmd", sp80);
                     item->mCmds118[item->mNumCmds114].mNameCRC04 = HashStringCRC32(sp0);
-                    item->mCmds118[item->mNumCmds114].mCmd02 = func_00113238(sp80);
+                    item->mCmds118[item->mNumCmds114].mCmd02 = ParseScreenItemCommand113238(sp80);
                     parser->ReadFloat1C3270("data", &item->mCmds118[item->mNumCmds114].mData08);
                     int flag = 1;
                     item->mCmds118[item->mNumCmds114].mFlag00 = flag;
@@ -306,7 +306,7 @@ void ParseScreenItem113338(UnkObj113338 *arg0, UnkParser *parser, const char *na
                     parser->ReadString1C2C78("name", sp0);
                     parser->ReadString1C2C78("cmd", sp80);
                     item->mCmds118[item->mNumCmds114].mNameCRC04 = HashStringCRC32(sp0);
-                    item->mCmds118[item->mNumCmds114].mCmd02 = func_00113238(sp80);
+                    item->mCmds118[item->mNumCmds114].mCmd02 = ParseScreenItemCommand113238(sp80);
                     parser->ReadFloat1C3270("data", &item->mCmds118[item->mNumCmds114].mData08);
                     item->mCmds118[item->mNumCmds114].mFlag00 = 0;
 inc_cmd:

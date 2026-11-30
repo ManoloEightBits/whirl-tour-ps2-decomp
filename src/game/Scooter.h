@@ -196,7 +196,7 @@ public:
     void *GetField1A0();                     // 0x0017EC70
     int IsGrounded();                        // 0x0017EC78
     int HasAdrenaline();                     // 0x0017ECA0
-    f32 AddAdrenaline(f32 amount);           // 0x0017ECC8: capped at func_001255C8(), returns the excess
+    f32 AddAdrenaline(f32 amount);           // 0x0017ECC8: capped at GetSickMeterMax1255C8(), returns the excess
     f32 ConsumeAdrenaline(f32 amount);       // 0x0017ED28
     void func_0017ED58(int arg);              // 0x0017ED58
     void func_0017ED78(const int *list);  // 0x0017ED78
@@ -260,7 +260,7 @@ public:
     char field_0x284[0xE4];
     void *mField368;           // 0x368
     int mField36C;             // 0x36C: set to 1 by TakeDamage
-    struct UnkEffect *mField370; // 0x370
+    struct SoundEffect *mField370; // 0x370
     char field_0x374[0x18C];
     int mField500;             // 0x500
     int mField504;             // 0x504

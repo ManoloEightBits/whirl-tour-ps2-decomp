@@ -1,10 +1,10 @@
 #include "game/AI_Boss.h"
 #include "game/ScriptParams.h"
-#include "game/UnkEffect.h"
+#include "game/SoundEffect.h"
 #include "game/Pickup.h"
 #include "common/libc.h"
 
-struct UnkActor11A
+struct AnimModel
 {
     int Action1B8980(); // 0x0011A4B0
 };
@@ -351,15 +351,15 @@ void AI_Boss::Method15EE30()
 {
     if (mSound1DC->mCount10 != 0 && data_00262338 == -1)
     {
-        if (mEffect1F0->mField2C & 0x20)
-            mEffect1F0->func_00141A18();
-        mEffect1F0->SetField28(mSound1DC->mArr74[rand() % mSound1DC->mCount10]);
-        UnkEffect *eff = mEffect1F0;
+        if (mEffect1F0->mFlags2C & 0x20)
+            mEffect1F0->Release141A18();
+        mEffect1F0->SetSoundId(mSound1DC->mArr74[rand() % mSound1DC->mCount10]);
+        SoundEffect *eff = mEffect1F0;
         Vec3f *pos = &mPosE0;
         eff->mPos00.x = pos->x;
         eff->mPos00.y = pos->y;
         eff->mPos00.z = pos->z;
-        mEffect1F0->func_001419A0(0);
+        mEffect1F0->Start1419A0(0);
         data_00262338 = mField1D;
     }
 }
@@ -373,15 +373,15 @@ void AI_Boss::Method15D2F0()
         mField13D = 8;
         if (mSound1DC->mCount10 != 0 && data_00262338 == -1)
         {
-            if (mEffect1F0->mField2C & 0x20)
-                mEffect1F0->func_00141A18();
-            mEffect1F0->SetField28(mSound1DC->mArr74[rand() % mSound1DC->mCount10]);
-            UnkEffect *eff = mEffect1F0;
+            if (mEffect1F0->mFlags2C & 0x20)
+                mEffect1F0->Release141A18();
+            mEffect1F0->SetSoundId(mSound1DC->mArr74[rand() % mSound1DC->mCount10]);
+            SoundEffect *eff = mEffect1F0;
             Vec3f *pos = &mPosE0;
             eff->mPos00.x = pos->x;
             eff->mPos00.y = pos->y;
             eff->mPos00.z = pos->z;
-            mEffect1F0->func_001419A0(0);
+            mEffect1F0->Start1419A0(0);
             data_00262338 = mField1D;
         }
         PhysicsDestroy1F21A8((void *)mField1E4);
@@ -398,7 +398,7 @@ void AI_Boss::Method15D2F0()
         }
     }
     func_0015F200(this, arg);
-    if (((UnkActor11A *)mField15C)->Action1B8980() != 0)
+    if (((AnimModel *)mField15C)->Action1B8980() != 0)
     {
         if (func_00155460() != 0)
         {
@@ -412,19 +412,19 @@ void AI_Boss::Method15D2F0()
 
 void AI_Boss::Method15C890(int a, int b)
 {
-    if (mSound1DC->mCount14 != 0 && data_00262338 == -1 && !(mEffect1F0->mField2C & 0x20))
+    if (mSound1DC->mCount14 != 0 && data_00262338 == -1 && !(mEffect1F0->mFlags2C & 0x20))
     {
-        mEffect1F0->SetField28(mSound1DC->mArr88[rand() % mSound1DC->mCount14]);
+        mEffect1F0->SetSoundId(mSound1DC->mArr88[rand() % mSound1DC->mCount14]);
         f32 pitch = (((rand() % 101) - 50) * 0.02f >= 0.0f) ? 1.25f : 0.75f;
         mEffect1F0->mField20 = pitch;
         f32 v = 1.0f - (rand() % 10001) * 0.000030000001f;
         mEffect1F0->field_0x1C = v;
-        UnkEffect *eff = mEffect1F0;
+        SoundEffect *eff = mEffect1F0;
         Vec3f *pos = &mPosE0;
         eff->mPos00.x = pos->x;
         eff->mPos00.y = pos->y;
         eff->mPos00.z = pos->z;
-        mEffect1F0->func_001419A0(0);
+        mEffect1F0->Start1419A0(0);
         data_00262338 = mField1D;
     }
     func_0018C970(mFieldA0, a, b);

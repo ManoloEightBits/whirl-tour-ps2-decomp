@@ -43,7 +43,7 @@ MarActCL::MarActCL(MarAct *owner) : IVP_Listener_Collision(1)
 void MarActCL::event_pre_collision(IVP_Event_Collision *ev)
 {
     IVP_Contact_Situation *c = ev->mContact08;
-    IVP_Real_Object_Stub *mine = mOwner08->mBody08->func_0014CB80();
+    IVP_Real_Object_Stub *mine = mOwner08->mBody08->GetPhysObj14CB80();
     IVP_Real_Object_Stub *objs[2];
     if (c->mObjects30[0] == mine)
     {
@@ -62,27 +62,27 @@ void MarActCL::event_pre_collision(IVP_Event_Collision *ev)
         mOwner08->mFlags04 |= 2;
 }
 
-void *UnkBody::GetPtr50()
+void *ActBody::GetPtr50()
 {
     return mBlock50;
 }
 
-void *UnkBody::GetPtr60()
+void *ActBody::GetPtr60()
 {
     return mBlock60;
 }
 
-f32 UnkBody::func_0014CB50()
+f32 ActBody::func_0014CB50()
 {
     return ((IVP_U_Float_Point *)((char *)mObj70->field_0x9C + 0xB0))->Length208178();
 }
 
-void *UnkBody::GetPtr20()
+void *ActBody::GetPtr20()
 {
     return mBlock20;
 }
 
-IVP_Real_Object_Stub *UnkBody::func_0014CB80()
+IVP_Real_Object_Stub *ActBody::GetPhysObj14CB80()
 {
     return mObj70;
 }

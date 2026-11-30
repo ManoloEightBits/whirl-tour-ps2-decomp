@@ -5,8 +5,8 @@
 // Functions of 0x0013C000..0x0013FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-// UnkObj13F690 (0x0013F690..0x0013F6D8): no RTTI; its layout is the fields these methods use.
-struct UnkObj13F690
+// FrameCapture (0x0013F690..0x0013F6D8): no RTTI; its layout is the fields these methods use.
+struct FrameCapture
 {
     int mField0;                 // 0x0
     int mField4;                 // 0x4
@@ -23,33 +23,33 @@ struct UnkObj13F690
     void CopyFrameToTexture13F6D8();         // 0x0013F6D8
 };
 
-void UnkObj13F690::SetField0ClearField4_13F690(int arg1)
+void FrameCapture::SetField0ClearField4_13F690(int arg1)
 {
     mField0 = arg1;
     mField4 = 0;
 }
 
-void UnkObj13F690::SetField4(int v)
+void FrameCapture::SetField4(int v)
 {
     mField4 = v;
 }
 
-void UnkObj13F690::ClearField4()
+void FrameCapture::ClearField4()
 {
     mField4 = 0;
 }
 
-void UnkObj13F690::IncField4()
+void FrameCapture::IncField4()
 {
     mField4 += 1;
 }
 
-int UnkObj13F690::GetField1B0()
+int FrameCapture::GetField1B0()
 {
     return mField1B0;
 }
 
-void UnkObj13F690::CopyFrameToTexture13F6D8()
+void FrameCapture::CopyFrameToTexture13F6D8()
 {
     glBindTexture(GL_TEXTURE_2D, mTexture1CC);
     glCopyTexImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, 0x100, 0x100);

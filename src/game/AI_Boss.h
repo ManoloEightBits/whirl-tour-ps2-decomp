@@ -4,7 +4,7 @@
 #include "common/types.h"
 #include "game/AI_Agent.h"
 
-class UnkEffect;
+class SoundEffect;
 
 struct UnkBossSound1DC
 {
@@ -211,7 +211,7 @@ public:
     UnkBossObj1E0 *mObj1E0;   // 0x1E0
     int mField1E4;            // 0x1E4
     char field_0x1E8[0x8];
-    UnkEffect *mEffect1F0;    // 0x1F0
+    SoundEffect *mEffect1F0;    // 0x1F0
     char field_0x1F4[0x14];
     UnkBossSub208 **mArr208;  // 0x208
 };

@@ -540,7 +540,7 @@ void func_0011CEB8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
 static inline void SpawnCollectEffect(Pickup *p)
 {
     if (p->mDef70->mSound9C != 0)
-        (new UnkEffect(p->mDef70->mSound9C, &p->mPos44, 0, 20.0f, 1.0f, 1.0f))->func_001419A0(1);
+        (new SoundEffect(p->mDef70->mSound9C, &p->mPos44, 0, 20.0f, 1.0f, 1.0f))->Start1419A0(1);
 }
 
 void Pickup::func_0011B7B8()

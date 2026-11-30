@@ -57,7 +57,7 @@ struct UnkTrickDef
     int mReverseBs4C;      // 0x4C: "reversebs"
 };
 
-// 0x40-byte entry in the table at 0x0025C510 (accessed by func_001258F8, GetTrickSequenceLastStep125910).
+// 0x40-byte entry in the table at 0x0025C510 (accessed by GetTrickSeq1258F8, GetTrickSequenceLastStep125910).
 struct UnkTrickSeq
 {
     int mSteps00[16];      // 0x00 (mSteps00[1] is the step count)
@@ -88,23 +88,23 @@ struct UnkObj125F
 
 void ParseTrickList1240F8(UnkParser *p, UnkTrickList *list, char *name); // 0x001240F8: a "tricklist" block
 
-f32 func_001255C8();                 // 0x001255C8: the adrenaline cap
+f32 GetSickMeterMax1255C8();                 // 0x001255C8: the adrenaline cap
 f32 GetSickMeterDec1255D8();                 // 0x001255D8
 f32 GetAdrenalineMeterMax1255E8();                 // 0x001255E8
 f32 GetAdrenalineMeterDec1255F8();                 // 0x001255F8
 f32 GetSpinMultiplier125608(u32 idx);          // 0x00125608
-int func_00125630(int idx);          // 0x00125630
+int GetSpinSwitchBonus125630(int idx);          // 0x00125630
 int GetTrickVariationBonus125670(int idx);          // 0x00125670
 int GetSickVariationBonus1256B0(int idx);          // 0x001256B0
 f32 GetTrickDegradationMultiplier1256F0(u32 idx);          // 0x001256F0
-int func_00125718(int arg0, f32 arg1); // 0x00125718
+int CalcHoldBonus125718(int arg0, f32 arg1); // 0x00125718
 int GetHealthBonus1257B8();                 // 0x001257B8
-int func_001257E0();                 // 0x001257E0
-int func_00125808();                 // 0x00125808
+int GetAttackScore1257E0();                 // 0x001257E0
+int GetAttackKill125808();                 // 0x00125808
 int GetComboScore125830();                 // 0x00125830
 int GetComboKill125858();                 // 0x00125858
 int FindTrickByName125880(const char *name); // 0x00125880: index of the trick with this name, or -1
-UnkTrickSeq *func_001258F8(int idx); // 0x001258F8
+UnkTrickSeq *GetTrickSeq1258F8(int idx); // 0x001258F8
 int GetTrickSequenceLastStep125910(int idx);          // 0x00125910
 const char *GetTrickName125940(int idx);  // 0x00125940
 int func_00125968(int idx);          // 0x00125968

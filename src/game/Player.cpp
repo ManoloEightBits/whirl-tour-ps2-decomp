@@ -9,7 +9,7 @@ void func_0017F328(Scooter *);            // 0x0017F328
 void func_0017F500(Scooter *);            // 0x0017F500
 void func_00174198(Scooter *, void *);    // 0x00174198
 void func_0011F8F8(void *obj, Vec3f *out);           // 0x0011F8F8
-int func_0011F650(void *obj);                        // 0x0011F650
+int SelectNode11F650(void *obj);                        // 0x0011F650
 int func_00175970(Scooter *s, int id, f32 value);    // 0x00175970
 void func_0011EE30(void *obj, void *p);              // 0x0011EE30
 void func_0017E2A0(Scooter *s, f32 val);             // 0x0017E2A0
@@ -18,7 +18,57 @@ void func_0017F288(Scooter *s, void *a, void *b);    // 0x0017F288
 f32 func_0017F728(Scooter *s);                       // 0x0017F728
 void Release198F38(void *);                          // 0x00198F38
 void func_00171DE0(Scooter *);                       // 0x00171DE0
-struct UnkObj11FA48 { void Destroy11FA48(); };
+struct UnkSub11F_08
+{
+    char field_0x00[0x3C];
+    f32 mField3C; // 0x3C
+};
+
+struct UnkSub11F_50
+{
+    char field_0x00[0x10];
+    Vec3f mVec10; // 0x10
+};
+
+struct UnkSub11F_6C
+{
+    char field_0x000[0x158];
+    f32 mField158; // 0x158
+};
+
+struct ObjCamera
+{
+    int mField00;
+    int mField04;
+    UnkSub11F_08 *mNode08; // 0x08
+    char field_0x0C[0x10];
+    int mSelectFlags1C;         // 0x1C
+    int mField20;
+    int mField24;
+    f32 mField28;         // 0x28
+    f32 mField2C;         // 0x2C
+    char field_0x30[0x20];
+    UnkSub11F_50 *mNode50; // 0x50
+    char field_0x54[0x18];
+    UnkSub11F_6C *mNode6C; // 0x6C
+    int mPhysics70;         // 0x70
+    int mField74;
+    int mField78;
+    int mField7C;         // 0x7C
+
+    void Destroy11FA48();               // 0x0011FA48
+    f32 GetSub08Field3C();              // 0x0011F8E8
+    void GetNode50Pos(Vec3f *out);     // 0x0011F978
+    void SetNode50Pos(const Vec3f *v); // 0x0011F9A0
+    f32 GetSub6CField158();             // 0x0011F9C8
+    int GetField7C();                   // 0x0011F9D8
+    int GetPhysics70();                   // 0x0011F9E0
+    int GetSelectFlags();                   // 0x0011F9E8
+    f32 GetField28();                   // 0x0011FA28
+    void SetField28(f32 v);             // 0x0011FA30
+    f32 GetField2C();                   // 0x0011FA38
+    void SetField2C(f32 v);             // 0x0011FA40
+};
 struct EnvObj;
 void EnvObjCleanup14FB70(EnvObj *);                  // 0x0014FB70
 void MemFree1BD978(void *);                          // 0x001BD978
@@ -256,7 +306,7 @@ int Player::GetField34()
 int Player::func_00123208()
 {
     if (mField28 != 0)
-        return func_0011F650(mField28);
+        return SelectNode11F650(mField28);
     return 0;
 }
 
@@ -276,7 +326,7 @@ void Player::Destroy123258()
         Release198F38(mFieldDC);
     func_00171DE0(mScooter);
     if (mField28 != 0)
-        ((UnkObj11FA48 *)mField28)->Destroy11FA48();
+        ((ObjCamera *)mField28)->Destroy11FA48();
     EnvObjCleanup14FB70((EnvObj *)this);
     MemFree1BD978(mFieldE0);
     MemFree1BD978(this);
@@ -666,125 +716,74 @@ void func_00123AE8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
 
 void Nop1416A0(void *); // 0x001416A0
 
-struct UnkSub11F_08
+f32 ObjCamera::GetSub08Field3C()
 {
-    char field_0x00[0x3C];
-    f32 mField3C; // 0x3C
-};
-
-struct UnkSub11F_50
-{
-    char field_0x00[0x10];
-    Vec3f mVec10; // 0x10
-};
-
-struct UnkSub11F_6C
-{
-    char field_0x000[0x158];
-    f32 mField158; // 0x158
-};
-
-struct UnkObj11F
-{
-    int mField00;
-    int mField04;
-    UnkSub11F_08 *mSub08; // 0x08
-    char field_0x0C[0x10];
-    int mField1C;         // 0x1C
-    int mField20;
-    int mField24;
-    f32 mField28;         // 0x28
-    f32 mField2C;         // 0x2C
-    char field_0x30[0x20];
-    UnkSub11F_50 *mSub50; // 0x50
-    char field_0x54[0x18];
-    UnkSub11F_6C *mSub6C; // 0x6C
-    int mField70;         // 0x70
-    int mField74;
-    int mField78;
-    int mField7C;         // 0x7C
-
-    f32 GetSub08Field3C();              // 0x0011F8E8
-    void GetSub50Vec10(Vec3f *out);     // 0x0011F978
-    void SetSub50Vec10(const Vec3f *v); // 0x0011F9A0
-    f32 GetSub6CField158();             // 0x0011F9C8
-    int GetField7C();                   // 0x0011F9D8
-    int GetField70();                   // 0x0011F9E0
-    int GetField1C();                   // 0x0011F9E8
-    f32 GetField28();                   // 0x0011FA28
-    void SetField28(f32 v);             // 0x0011FA30
-    f32 GetField2C();                   // 0x0011FA38
-    void SetField2C(f32 v);             // 0x0011FA40
-};
-
-f32 UnkObj11F::GetSub08Field3C()
-{
-    return mSub08->mField3C;
+    return mNode08->mField3C;
 }
 
-void UnkObj11F::GetSub50Vec10(Vec3f *out)
+void ObjCamera::GetNode50Pos(Vec3f *out)
 {
-    Vec3f *s = &mSub50->mVec10;
+    Vec3f *s = &mNode50->mVec10;
     out->x = s->x;
     out->y = s->y;
     out->z = s->z;
 }
 
-void UnkObj11F::SetSub50Vec10(const Vec3f *v)
+void ObjCamera::SetNode50Pos(const Vec3f *v)
 {
-    Vec3f *d = &mSub50->mVec10;
+    Vec3f *d = &mNode50->mVec10;
     d->x = v->x;
     d->y = v->y;
     d->z = v->z;
 }
 
-f32 UnkObj11F::GetSub6CField158()
+f32 ObjCamera::GetSub6CField158()
 {
-    return mSub6C->mField158;
+    return mNode6C->mField158;
 }
 
-int UnkObj11F::GetField7C()
+int ObjCamera::GetField7C()
 {
     return mField7C;
 }
 
-int UnkObj11F::GetField70()
+int ObjCamera::GetPhysics70()
 {
-    return mField70;
+    return mPhysics70;
 }
 
-int UnkObj11F::GetField1C()
+int ObjCamera::GetSelectFlags()
 {
-    return mField1C;
+    return mSelectFlags1C;
 }
 
 void func_0011F9F0(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
 {
-    ((UnkObj11F *)other->mActorA8)->mField7C = 1;
+    ((ObjCamera *)other->mActorA8)->mField7C = 1;
     Nop1416A0(self->mActorA8);
 }
 
 void func_0011FA18(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
 {
-    ((UnkObj11F *)other->mActorA8)->mField7C = 0;
+    ((ObjCamera *)other->mActorA8)->mField7C = 0;
 }
 
-f32 UnkObj11F::GetField28()
+f32 ObjCamera::GetField28()
 {
     return mField28;
 }
 
-void UnkObj11F::SetField28(f32 v)
+void ObjCamera::SetField28(f32 v)
 {
     mField28 = v;
 }
 
-f32 UnkObj11F::GetField2C()
+f32 ObjCamera::GetField2C()
 {
     return mField2C;
 }
 
-void UnkObj11F::SetField2C(f32 v)
+void ObjCamera::SetField2C(f32 v)
 {
     mField2C = v;
 }

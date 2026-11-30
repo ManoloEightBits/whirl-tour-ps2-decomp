@@ -1,6 +1,6 @@
 #include "common/types.h"
 #include "common/libc.h"
-#include "game/UnkEffect.h"
+#include "game/SoundEffect.h"
 #include "game/Parser.h"
 
 // Functions of 0x00140000..0x00143FFF whose class and translation unit are not known yet.
@@ -36,12 +36,12 @@ void Nop1416B8()
 {
 }
 
-void UnkEffect::func_00141A18()
+void SoundEffect::Release141A18()
 {
     Action142428();
 }
 
-void func_001425E0(int, f32)
+void SetFxVolume1425E0(int, f32)
 {
 }
 
@@ -124,15 +124,15 @@ int UnkObj141140::GetField8()
     return mField8;
 }
 
-void UnkEffect::SetOwnedBuffer141A38(int arg1)
+void SoundEffect::SetOwnedBuffer141A38(int arg1)
 {
-    mField24 = arg1;
-    mField2C |= 0x20;
+    mBuffer24 = arg1;
+    mFlags2C |= 0x20;
 }
 
-void UnkEffect::SetField28(int v)
+void SoundEffect::SetSoundId(int v)
 {
-    mField28 = v;
+    mSoundId28 = v;
 }
 
 // UnkObj143538 (0x00143538): no RTTI; its layout is the fields these methods use.
@@ -308,18 +308,18 @@ struct UnkObj142428
 
 int func_001425E8();                  // 0x001425E8
 void func_00141860(int);              // 0x00141860
-void func_00141A50(UnkEffect *);  // 0x00141A50
+void ReleaseBuffer141A50(SoundEffect *);  // 0x00141A50
 void func_001BB348(int, int);         // 0x001BB348
 
-int func_00142428(UnkObj142428 *arg0, UnkEffect *arg1)
+int UnregisterSoundEffect142428(UnkObj142428 *arg0, SoundEffect *arg1)
 {
     int idx = func_001425E8();
     if (idx >= 0)
     {
-        if (arg1->mField2C & 0x20)
+        if (arg1->mFlags2C & 0x20)
         {
-            func_00141860(arg1->mField24);
-            func_00141A50(arg1);
+            func_00141860(arg1->mBuffer24);
+            ReleaseBuffer141A50(arg1);
         }
         func_001BB348(arg0->mField20C, idx);
     }
@@ -425,7 +425,7 @@ void func_00140FA8(UnkObj140FA8 *arg0, int arg1)
 
 void func_00141950(void *arg0, int arg1)
 {
-    ((UnkEffect *)arg0)->mField2C |= 0x10;
+    ((SoundEffect *)arg0)->mFlags2C |= 0x10;
     Action142428();
     if (arg1 & 1)
         __builtin_delete(arg0);
@@ -442,13 +442,13 @@ struct UnkObj140028
 int func_001423A0(void *); // 0x001423A0
 extern "C" void __builtin_delete(void *);
 
-void UnkEffect::func_001419A0(int arg1)
+void SoundEffect::Start1419A0(int arg1)
 {
     if (arg1 != 0)
-        mField2C |= 4;
+        mFlags2C |= 4;
     if (func_001423A0(this) == 0 && arg1 != 0 && this != 0)
     {
-        mField2C |= 0x10;
+        mFlags2C |= 0x10;
         ((void (*)(void *))Action142428)(this);
         __builtin_delete(this);
     }
@@ -577,19 +577,19 @@ void func_00141310(int arg0)
 
 void MemFree1BD978(void *); // 0x001BD978
 
-void func_00141A50(UnkEffect *arg0)
+void ReleaseBuffer141A50(SoundEffect *arg0)
 {
-    if (arg0->mField24 != 0)
+    if (arg0->mBuffer24 != 0)
     {
-        MemFree1BD978((void *)arg0->mField24);
-        arg0->mField24 = 0;
-        arg0->mField2C &= ~0x20;
+        MemFree1BD978((void *)arg0->mBuffer24);
+        arg0->mBuffer24 = 0;
+        arg0->mFlags2C &= ~0x20;
     }
-    if (arg0->mField2C & 4)
+    if (arg0->mFlags2C & 4)
     {
-        if (!(arg0->mField2C & 0x10) && arg0 != 0)
+        if (!(arg0->mFlags2C & 0x10) && arg0 != 0)
         {
-            arg0->mField2C |= 0x10;
+            arg0->mFlags2C |= 0x10;
             ((void (*)(void *))Action142428)(arg0);
             __builtin_delete(arg0);
         }
@@ -631,7 +631,7 @@ void func_00142B80(int unused, UnkObj142B80 *arg1)
 int func_001425E8();                                                 // 0x001425E8
 int func_00141750(u32);                                              // 0x00141750
 void func_00141D38(void *, void *, int *, f32 *, f32 *, f32 *, f32 *); // 0x00141D38
-extern "C" void SetOwnedBuffer141A38__9UnkEffecti(UnkEffect *, int);         // 0x00141A38
+extern "C" void SetOwnedBuffer141A38__11SoundEffecti(SoundEffect *, int);         // 0x00141A38
 void Nop1416B0();                                                // 0x001416B0
 void Nop1416B8();                                                // 0x001416B8
 void func_001BB250(int, void *);                                     // 0x001BB250
@@ -646,21 +646,21 @@ struct UnkObj1420E0
 
 #ifdef NON_MATCHING
 // 0x001420E0: $s1/$s2 register assignment on ret vs hit and sp8/spC stack order.
-int func_001420E0(UnkObj1420E0 *arg0, UnkEffect *arg1)
+int func_001420E0(UnkObj1420E0 *arg0, SoundEffect *arg1)
 {
     int sp0;
     f32 sp4;
     f32 spC;
     f32 sp8;
     f32 sp10;
-    UnkEffect *sp14 = arg1;
+    SoundEffect *sp14 = arg1;
     int ret = 0;
 
     if (func_001425E8() < 0)
     {
-        int hit = func_00141750(sp14->mField28);
-        if (hit != 0 && (sp14->mField2C & 4))
-            sp14->mField2C = (sp14->mField2C | 8) & ~4;
+        int hit = func_00141750(sp14->mSoundId28);
+        if (hit != 0 && (sp14->mFlags2C & 4))
+            sp14->mFlags2C = (sp14->mFlags2C | 8) & ~4;
 
         if (arg0->mField204 != 0)
         {
@@ -671,16 +671,16 @@ int func_001420E0(UnkObj1420E0 *arg0, UnkEffect *arg1)
             func_00141D38(arg0, sp14, &sp0, &sp4, &sp8, &spC, &sp10);
             if (sp4 > 0.0f)
             {
-                int id = func_00141028(sp14->mField28, sp4 * sp8, sp4 * spC);
+                int id = func_00141028(sp14->mSoundId28, sp4 * sp8, sp4 * spC);
                 if (id != 0)
                 {
-                    SetOwnedBuffer141A38__9UnkEffecti(sp14, id);
-                    if (sp14->mField2C & 1)
-                        func_00141670((UnkObj141670 *)sp14->mField24);
+                    SetOwnedBuffer141A38__11SoundEffecti(sp14, id);
+                    if (sp14->mFlags2C & 1)
+                        func_00141670((UnkObj141670 *)sp14->mBuffer24);
                     if (sp0 != 0)
-                        ((void (*)(int))Nop1416B0)(sp14->mField24);
+                        ((void (*)(int))Nop1416B0)(sp14->mBuffer24);
                     else
-                        ((void (*)(int))Nop1416B8)(sp14->mField24);
+                        ((void (*)(int))Nop1416B8)(sp14->mBuffer24);
                     goto add_item;
                 }
             }
@@ -701,9 +701,9 @@ add_item:
 }
 #endif
 
-void Action142428(UnkEffect *arg0)
+void Action142428(SoundEffect *arg0)
 {
-    func_00142428((UnkObj142428 *)data_0025E5DC, arg0);
+    UnregisterSoundEffect142428((UnkObj142428 *)data_0025E5DC, arg0);
 }
 
 void ParseNameFile143780(UnkParser *arg0, char *arg1, char *arg2)
@@ -763,12 +763,12 @@ int func_00142DB0(UnkObj142DB0 *arg0)
 }
 #endif
 
-void *func_00142EB8(const char *, int, int, int, f32, f32); // 0x00142EB8
+void *LoadVagSound142EB8(const char *, int, int, int, f32, f32); // 0x00142EB8
 
 void *func_00143138(const char *arg0, int arg1, int arg2, int arg3)
 {
     f32 v = gGameCtx262250->mField37C * 0.5f;
-    return func_00142EB8(arg0, arg1, arg2, arg3, v, v);
+    return LoadVagSound142EB8(arg0, arg1, arg2, arg3, v, v);
 }
 
 extern "C" void func_001A6150(int, int, int); // 0x001A6150
@@ -871,7 +871,7 @@ struct UnkFn142C78
 };
 
 UnkFn142C78 *func_001BC9D0(void *, int);
-void func_00142720(void *, int, int, int);
+void InitSoundSystem142720(void *, int, int, int);
 
 struct UnkObj142C78
 {
@@ -887,7 +887,7 @@ UnkObj142C78 *func_00142C78(int arg0, int arg1, int arg2)
         p->mField0 = f;
         f->mField14 = p;
         do { p->mField0->mFieldC = (void *)func_00142C10; } while (0);
-        func_00142720(p, arg0, arg1, arg2);
+        InitSoundSystem142720(p, arg0, arg1, arg2);
         data_0025E5E0 = (int *)p;
     }
     return p;

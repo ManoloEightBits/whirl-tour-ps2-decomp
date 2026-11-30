@@ -4,7 +4,7 @@
 
 void LunActCL::event_pre_collision(IVP_Event_Collision *ev)
 {
-    IVP_Real_Object_Stub *mine = mOwner08->mBody08->func_0014CB80();
+    IVP_Real_Object_Stub *mine = mOwner08->mBody08->GetPhysObj14CB80();
     IVP_Contact_Situation *c = ev->mContact08;
     IVP_Real_Object_Stub *objs[2];
     if (c->mObjects30[0] == mine)

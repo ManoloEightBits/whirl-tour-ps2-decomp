@@ -10,17 +10,17 @@ void Nop1285A8()
 {
 }
 
-void StrCopy128CC0(char *arg0, const char *arg1)
+void SetDescription128CC0(char *arg0, const char *arg1)
 {
     strcpy(arg0 + 0x24, arg1);
 }
 
-void StrCopy128D38(char *arg0, const char *arg1)
+void SetLevelName128D38(char *arg0, const char *arg1)
 {
     strcpy(arg0 + 0xA4, arg1);
 }
 
-void func_00128ED8(char *arg0, int arg1, const char *arg2)
+void SetSpawnSettings128ED8(char *arg0, int arg1, const char *arg2)
 {
     if (strlen(arg2) != 0)
     {
@@ -39,96 +39,139 @@ void DestroyGameCtxWrap129CB8()
 
 void func_001BCAC0(int); // 0x001BCAC0
 
-// UnkObj128E48 (0x00128E08..0x00128E58): no RTTI; its layout is the fields these methods use.
-struct UnkObj128E48
+// One "world" of the world script (section "world": name, description, class, leveltype, bgcolor, ambient,
+// view_far, with the sections map, shadowmap, fog, level, objects, dataset, ddf, skybox, startpos and the
+// bosses). ParseWorld1279C0 fills a local buffer of this layout and AddWorld128700 stores it. The
+// address-named classes (UnkObj128E48, UnkObj129098, UnkObj128F38, UnkObj128DE8, UnkObj1290B8, UnkObj129108,
+// UnkObj128E58, UnkObj128CE0, UnkObj128D58, UnkObj128E78, UnkObj128DB0, UnkNamed128C80) were views of this
+// one object (every call takes the same local buffer) and are folded here.
+struct WorldSpawn
 {
-    char field_0x0[0xD50];
-    int mFieldD50;                 // 0xD50
-    char field_0xD54[0xB3C];
-    f32 mField1890;                // 0x1890
-    f32 mField1894;                // 0x1894
-    f32 mField1898;                // 0x1898
-    f32 mField189C;                // 0x189C
-    f32 mField18A0;                // 0x18A0
-    f32 mField18A4;                // 0x18A4
-    char field_0x18A8[0xC];
-    int mField18B4;                // 0x18B4
-    f32 mField18B8;                // 0x18B8
-    f32 mField18BC;                // 0x18BC
-    f32 mField18C0;                // 0x18C0
-    f32 mField18C4;                // 0x18C4
-    f32 mField18C8;                // 0x18C8
-    f32 mField18CC;                // 0x18CC
-
-    void SetFields1890(f32 fparg0, f32 fparg1, f32 fparg2); // 0x00128E08
-    void SetFields189C(f32 fparg0, f32 fparg1, f32 fparg2); // 0x00128E18
-    void SetFields18B4(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4); // 0x00128E28
-    void SetField18CC(f32 fparg0); // 0x00128E48
-    void SetFieldD50(int v);    // 0x00128E50
+    char mName00[0x20];     // 0x00: "name"
+    char mSettings20[0x20]; // 0x20: "settings"
+    u32 mPathCrc40;         // 0x40: CRC32 of "path"
+    u16 mFlags44;           // 0x44: entry type bits (boss 1, race 2, ped 3, car 0x84, zombie 5, 0x80)
+    u16 mKey46;             // 0x46: "key"
+    f32 mPos48[3];          // 0x48: "pos" (x and z get a random offset of +-0.2)
+    f32 mHeading54;         // 0x54: "ori" in radians
 };
 
-void UnkObj128E48::SetFields1890(f32 fparg0, f32 fparg1, f32 fparg2)
+struct WorldDef
 {
-    mField1890 = fparg0;
-    mField1894 = fparg1;
-    mField1898 = fparg2;
-}
+    u32 mNameCrc00;               // 0x00: CRC32 of mName04
+    char mName04[0x20];           // 0x04: "name"
+    char mDescription24[0x80];    // 0x24: "description"
+    char mLevelName0A4[0x20];     // 0xA4: section "level" -> "name"
+    int mObjectsCountC4;          // 0xC4
+    char mObjectsC8[4][0x20];     // 0xC8: section "objects" -> "name"
+    int mDatasetCount148;         // 0x148
+    char mDatasets14C[64][0x20];  // 0x14C: section "dataset" -> "name"
+    int mDdfCount94C;             // 0x94C
+    char mDdfs950[32][0x20];      // 0x950: section "ddf" -> "name"
+    int mLevelTypeD50;            // 0xD50: "leveltype": normal 0, race 1, bonus 2
+    f32 mStartPosD54[2][4];       // 0xD54: section "startpos": player1, player2 (x, y, z, heading in radians)
+    WorldSpawn mSpawnsD74[32];    // 0xD74: bosses, races, peds, cars, zombies
+    f32 mMapOffset1874[2];        // 0x1874: section "map" -> "offset"
+    f32 mMapRatio187C;            // 0x187C: "ratio"
+    u32 mMapNameCrc1880;          // 0x1880: CRC32 of "name"
+    f32 mShadowWidth1884;         // 0x1884: section "shadowmap" -> "width"
+    f32 mShadowHeight1888;        // 0x1888: second "width"
+    u32 mShadowTexCrc188C;        // 0x188C: CRC32 of "texture"
+    f32 mBgColor1890[3];          // 0x1890: "bgcolor" / 255
+    f32 mAmbient189C[3];          // 0x189C: "ambient" / 255
+    int mSkyboxCount18A8;         // 0x18A8
+    int mSkyboxCrcs18AC[2];       // 0x18AC: CRC32 of the "skybox" names
+    int mFogEnabled18B4;          // 0x18B4: set when a "fog" section is read
+    f32 mFogStart18B8;            // 0x18B8: "start"
+    f32 mFogEnd18BC;              // 0x18BC: "end"
+    f32 mFogColor18C0[3];         // 0x18C0: "color" / 255
+    f32 mViewFar18CC;             // 0x18CC: "view_far" (300 by default)
+    int mField18D0;               // 0x18D0
+    int mField18D4;               // 0x18D4
+    int mField18D8;               // 0x18D8
+    int mField18DC;               // 0x18DC
+    int mField18E0;               // 0x18E0
 
-void UnkObj128E48::SetFields189C(f32 fparg0, f32 fparg1, f32 fparg2)
-{
-    mField189C = fparg0;
-    mField18A0 = fparg1;
-    mField18A4 = fparg2;
-}
-
-void UnkObj128E48::SetFields18B4(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
-{
-    mField18B4 = 1;
-    mField18B8 = fparg0;
-    mField18BC = fparg1;
-    mField18C0 = fparg2;
-    mField18C4 = fparg3;
-    mField18C8 = fparg4;
-}
-
-void UnkObj128E48::SetField18CC(f32 fparg0)
-{
-    mField18CC = fparg0;
-}
-
-void UnkObj128E48::SetFieldD50(int v)
-{
-    mFieldD50 = v;
-}
-
-// UnkObj129098 (0x00129098..0x001290B0): no RTTI; its layout is the fields these methods use.
-struct UnkObj129098
-{
-    char field_0x0[0x1874];
-    f32 mField1874;                // 0x1874
-    f32 mField1878;                // 0x1878
-    f32 mField187C;                // 0x187C
-    int mField1880;                // 0x1880
-
-    void SetField1880(int v);   // 0x00129098
-    void SetFields1874(f32 fparg0, f32 fparg1); // 0x001290A0
-    void SetField187C(f32 fparg0); // 0x001290B0
+    void SetBgColor(f32 fparg0, f32 fparg1, f32 fparg2);                       // 0x00128E08
+    void SetAmbient(f32 fparg0, f32 fparg1, f32 fparg2);                       // 0x00128E18
+    void SetFog(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4);   // 0x00128E28
+    void SetViewFar(f32 fparg0);                                               // 0x00128E48
+    void SetLevelType(int v);                                                  // 0x00128E50
+    void SetMapNameCrc(int v);                                                 // 0x00129098
+    void SetMapOffset(f32 fparg0, f32 fparg1);                                 // 0x001290A0
+    void SetMapRatio(f32 fparg0);                                              // 0x001290B0
+    void SetSpawnPathCrc(int idx, int val);                                    // 0x00128F38
+    void SetSpawnKey(int idx, u16 val);                                        // 0x00129058
+    void AddSkybox128DE8(int arg1);                                            // 0x00128DE8
 };
 
-void UnkObj129098::SetField1880(int v)
+void WorldDef::SetBgColor(f32 fparg0, f32 fparg1, f32 fparg2)
 {
-    mField1880 = v;
+    mBgColor1890[0] = fparg0;
+    mBgColor1890[1] = fparg1;
+    mBgColor1890[2] = fparg2;
 }
 
-void UnkObj129098::SetFields1874(f32 fparg0, f32 fparg1)
+void WorldDef::SetAmbient(f32 fparg0, f32 fparg1, f32 fparg2)
 {
-    mField1874 = fparg0;
-    mField1878 = fparg1;
+    mAmbient189C[0] = fparg0;
+    mAmbient189C[1] = fparg1;
+    mAmbient189C[2] = fparg2;
 }
 
-void UnkObj129098::SetField187C(f32 fparg0)
+void WorldDef::SetFog(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
 {
-    mField187C = fparg0;
+    mFogEnabled18B4 = 1;
+    mFogStart18B8 = fparg0;
+    mFogEnd18BC = fparg1;
+    mFogColor18C0[0] = fparg2;
+    mFogColor18C0[1] = fparg3;
+    mFogColor18C0[2] = fparg4;
+}
+
+void WorldDef::SetViewFar(f32 fparg0)
+{
+    mViewFar18CC = fparg0;
+}
+
+void WorldDef::SetLevelType(int v)
+{
+    mLevelTypeD50 = v;
+}
+
+void WorldDef::SetMapNameCrc(int v)
+{
+    mMapNameCrc1880 = v;
+}
+
+void WorldDef::SetMapOffset(f32 fparg0, f32 fparg1)
+{
+    mMapOffset1874[0] = fparg0;
+    mMapOffset1874[1] = fparg1;
+}
+
+void WorldDef::SetMapRatio(f32 fparg0)
+{
+    mMapRatio187C = fparg0;
+}
+
+void WorldDef::SetSpawnPathCrc(int idx, int val)
+{
+    mSpawnsD74[idx].mPathCrc40 = val;
+}
+
+void WorldDef::SetSpawnKey(int idx, u16 val)
+{
+    mSpawnsD74[idx].mKey46 = val;
+}
+
+void WorldDef::AddSkybox128DE8(int arg1)
+{
+    int temp_v1;
+
+    temp_v1 = this->mSkyboxCount18A8;
+    this->mSkyboxCrcs18AC[temp_v1] = arg1;
+    this->mSkyboxCount18A8 = (int) (temp_v1 + 1);
 }
 
 // UnkObj129CD8 (0x00129CD8): no RTTI; its layout is the fields these methods use.
@@ -159,84 +202,33 @@ void func_00129D40()
 
 int func_00198090(int);                // 0x00198090
 void func_001983F0(int, void *, int);  // 0x001983F0
-extern "C" void func_00129658();       // 0x00129658
+extern "C" void DrawUniverseDebugMenu129658();       // 0x00129658
 
 void func_00129CF8(int arg0)
 {
     int p = func_00198090(0);
     data_0025DE20 = p;
-    func_001983F0(p, (void *)func_00129658, arg0);
+    func_001983F0(p, (void *)DrawUniverseDebugMenu129658, arg0);
 }
 
 int HashStringCRC32(const char *); // 0x001B1CD0
 
-struct UnkEntry128F38
-{
-    char field_0x0[0x50];
-    int mField50; // +0xDB4 from base 0xD64
-    u16 mField54;
-    u16 mField56; // +0xDBA from base 0xD64
-};
-
-struct UnkObj128F38
-{
-    char field_0x0[0xD64];
-    UnkEntry128F38 mEntries[1]; // 0xD64
-
-    void SetFieldDB4(int idx, int val); // 0x00128F38
-    void SetFieldDBA(int idx, u16 val); // 0x00129058
-};
-
-void UnkObj128F38::SetFieldDB4(int idx, int val)
-{
-    mEntries[idx].mField50 = val;
-}
-
-void UnkObj128F38::SetFieldDBA(int idx, u16 val)
-{
-    mEntries[idx].mField56 = val;
-}
-
-struct UnkNamed128C80
-{
-    u32 mCrc00;          // 0x00: CRC32 of mName04
-    char mName04[0x20];  // 0x04: length unknown
-};
-
 // Sets an object's name and its CRC32.
-void func_00128C80(UnkNamed128C80 *obj, const char *name)
+void SetName128C80(WorldDef *obj, const char *name)
 {
     strcpy(obj->mName04, name);
-    obj->mCrc00 = HashStringCRC32(name);
+    obj->mNameCrc00 = HashStringCRC32(name);
 }
 
-struct UnkObj1290B8
-{
-    char pad00[0x1884];
-    f32 mField1884; // 0x1884
-    f32 mField1888; // 0x1888
-    u32 mField188C; // 0x188C
-};
-
-void func_001290B8(UnkObj1290B8 *arg0, const char *arg1, f32 arg2, f32 arg3)
+void SetShadowMap1290B8(WorldDef *arg0, const char *arg1, f32 arg2, f32 arg3)
 {
     u32 crc = HashStringCRC32(arg1);
-    arg0->mField1888 = arg3;
-    arg0->mField1884 = arg2;
-    arg0->mField188C = crc;
+    arg0->mShadowHeight1888 = arg3;
+    arg0->mShadowWidth1884 = arg2;
+    arg0->mShadowTexCrc188C = crc;
 }
 
-struct UnkObj129108
-{
-    char pad00[0x18D0];
-    int mField18D0; // 0x18D0
-    int mField18D4; // 0x18D4
-    int mField18D8; // 0x18D8
-    int mField18DC; // 0x18DC
-    int mField18E0; // 0x18E0
-};
-
-void func_00129108(UnkObj129108 *arg0, int *arg1)
+void func_00129108(WorldDef *arg0, int *arg1)
 {
     arg0->mField18D0 = arg1[0];
     arg0->mField18E0 = arg1[1];
@@ -245,38 +237,20 @@ void func_00129108(UnkObj129108 *arg0, int *arg1)
     arg0->mField18D8 = arg1[4];
 }
 
-// Synthesized from m2c (0x00128DE8)
-struct UnkObj128DE8
-{
-    char pad00[0x18A8];
-    int mCount18A8; // 0x18A8
-    int mItems18AC[1]; // 0x18AC
-    void PushBack128DE8(int arg1);
-};
-
-void UnkObj128DE8::PushBack128DE8(int arg1)
-{
-    int temp_v1;
-
-    temp_v1 = this->mCount18A8;
-    this->mItems18AC[temp_v1] = arg1;
-    this->mCount18A8 = (int) (temp_v1 + 1);
-}
-
 int HashStringCRC32(const char *);        // 0x001B1CD0
 int *func_001BEE68(int, int, int);        // 0x001BEE68
 
-struct UnkGlobal128780
+struct WorldDb
 {
     char pad00[0x14];
     int mField14; // 0x14
 };
 
-extern UnkGlobal128780 *data_0025DD40;
+extern WorldDb *gWorldDb25DD40;
 
-int func_00128780(const char *arg0)
+int FindWorld128780(const char *arg0)
 {
-    UnkGlobal128780 *g = data_0025DD40;
+    WorldDb *g = gWorldDb25DD40;
     int ret = 0;
     if (g != 0)
     {
@@ -295,12 +269,12 @@ struct UnkGlobal1286C8
     int mField18; // 0x18
 };
 
-void func_001286C8()
+void DestroyWorldDb1286C8()
 {
-    if (data_0025DD40 != 0)
+    if (gWorldDb25DD40 != 0)
     {
-        func_001BCAC0(((UnkGlobal1286C8 *)data_0025DD40)->mField18);
-        data_0025DD40 = 0;
+        func_001BCAC0(((UnkGlobal1286C8 *)gWorldDb25DD40)->mField18);
+        gWorldDb25DD40 = 0;
     }
 }
 
@@ -312,20 +286,20 @@ struct UnkGlobal128700
     int mField10; // 0x10
 };
 
-void func_00128700(int *arg0)
+void AddWorld128700(int *arg0)
 {
-    if (data_0025DD40 != 0)
+    if (gWorldDb25DD40 != 0)
     {
-        func_001BB250(((UnkGlobal128700 *)data_0025DD40)->mField10, arg0);
+        func_001BB250(((UnkGlobal128700 *)gWorldDb25DD40)->mField10, arg0);
     }
 }
 
-void func_00129070(int arg0, int arg1, f32 deg)
+void SetSpawnHeading129070(int arg0, int arg1, f32 deg)
 {
     *(f32 *)((arg1 * 0x58) + arg0 + 0xDC8) = deg * 0.017453294f;
 }
 
-void func_00128F50(int arg0, int arg1, int arg2)
+void AddSpawnFlags128F50(int arg0, int arg1, int arg2)
 {
     u8 *p = (u8 *)((arg1 * 0x58) + arg0);
     *(u16 *)(p + 0xDB8) = *(u16 *)(p + 0xDB8) | (arg2 & 0xFF);
@@ -355,20 +329,9 @@ void func_00128678(int unused, UnkObj128678 *arg1)
     func_001BBC50();
 }
 
-struct UnkElem128F70
-{
-    char pad00[0x58];
-};
-
-struct UnkObj128F70
-{
-    char pad00[0xDBC];
-    Vec3f mArrDBC[1]; // 0xDBC (stride 0x58)
-};
-
 #ifdef NON_MATCHING
 // 0x00128F70: 6 diffs — arg0/arg1 swapped in $s2/$s1 and 0xDBC folded into swc1 instead of addiu before lq $s2.
-void func_00128F70(u8 *arg0, int arg1, f32 x, f32 y, f32 z)
+void SetSpawnPos128F70(u8 *arg0, int arg1, f32 x, f32 y, f32 z)
 {
     f32 nx = x + (f32)((rand() % 101) - 50) * 0.004f;
     f32 dz = (f32)((rand() % 101) - 50) * 0.004f;
@@ -380,37 +343,31 @@ void func_00128F70(u8 *arg0, int arg1, f32 x, f32 y, f32 z)
 }
 #endif
 
-struct UnkVec128E58
+struct StartPos128E58
 {
     f32 x, y, z, w;
 };
 
-struct UnkObj128E58
-{
-    char pad00[0xD54];
-    UnkVec128E58 mArrD54[1]; // 0xD54
-};
-
-void func_00128E58(UnkObj128E58 *arg0, int arg1, f32 x, f32 y, f32 z, f32 w)
+void SetStartPos128E58(WorldDef *arg0, int arg1, f32 x, f32 y, f32 z, f32 w)
 {
     u8 *base = (u8 *)(arg1 * 0x10 + (int)arg0);
     *(f32 *)(base + 0xD54) = x;
-    UnkVec128E58 *v = (UnkVec128E58 *)(base + 0xD54);
+    StartPos128E58 *v = (StartPos128E58 *)(base + 0xD54);
     v->y = y;
     v->z = z;
     v->w = w;
 }
 
-void func_0012BBB0(int, int, int); // 0x0012BBB0
+void LoadLevelData12BBB0(int, int, int); // 0x0012BBB0
 
 struct UnkObj1832A0
 {
     int GetField444(); // 0x001832A0
 };
 
-void func_00128AB8(UnkObj1832A0 *arg0, int arg1, int arg2)
+void Action12BBB0At128AB8(UnkObj1832A0 *arg0, int arg1, int arg2)
 {
-    func_0012BBB0(arg0->GetField444(), arg1, arg2);
+    LoadLevelData12BBB0(arg0->GetField444(), arg1, arg2);
 }
 
 int func_00129D70(int arg0, const void *arg1, int arg2)
@@ -419,69 +376,42 @@ int func_00129D70(int arg0, const void *arg1, int arg2)
     return arg0 + arg2;
 }
 
-struct UnkObj128CE0
-{
-    char field_0x0[0xC4];
-    int mCountC4;
-    char mNamesC8[1][0x20];
-};
-
-void func_00128CE0(UnkObj128CE0 *arg0, const char *arg1)
+void AddObjectsName128CE0(WorldDef *arg0, const char *arg1)
 {
     if (strlen(arg1) != 0)
     {
-        strcpy(arg0->mNamesC8[arg0->mCountC4++], arg1);
+        strcpy(arg0->mObjectsC8[arg0->mObjectsCountC4++], arg1);
     }
 }
 
-struct UnkObj128D58
-{
-    char field_0x0[0x148];
-    int mCount148;
-    char mNames14C[1][0x20];
-};
-
-void func_00128D58(UnkObj128D58 *arg0, const char *arg1)
+void AddDataset128D58(WorldDef *arg0, const char *arg1)
 {
     if (strlen(arg1) != 0)
     {
-        strcpy(arg0->mNames14C[arg0->mCount148++], arg1);
+        strcpy(arg0->mDatasets14C[arg0->mDatasetCount148++], arg1);
     }
 }
 
-struct UnkObj128E78
-{
-    char field_0x0[0xD74];
-    char mNamesD74[1][0x58];
-};
-
-void func_00128E78(UnkObj128E78 *arg0, int arg1, const char *arg2)
+void SetSpawnName128E78(WorldDef *arg0, int arg1, const char *arg2)
 {
     if (strlen(arg2) != 0)
-        strcpy(arg0->mNamesD74[arg1], arg2);
+        strcpy(arg0->mSpawnsD74[arg1].mName00, arg2);
 }
 
-void func_00127848(int, int, int);
-void func_001279C0(int, int, int);
+void QueueWorldObjects127848(int, int, int);
+void ParseWorld1279C0(int, int, int);
 
 void Action127848(int arg0, int arg1, int arg2, int arg3)
 {
-    func_00127848(arg1, arg2, arg3);
+    QueueWorldObjects127848(arg1, arg2, arg3);
 }
 
 void Action1279C0(int arg0, int arg1, int arg2, int arg3)
 {
-    func_001279C0(arg1, arg2, arg3);
+    ParseWorld1279C0(arg1, arg2, arg3);
 }
 
-struct UnkObj128DB0
+void AddDdf128DB0(WorldDef *arg0, const char *arg1)
 {
-    char pad00[0x94C];
-    int mField94C;
-    char mNames950[1][0x20];
-};
-
-void func_00128DB0(UnkObj128DB0 *arg0, const char *arg1)
-{
-    strcpy(arg0->mNames950[arg0->mField94C++], arg1);
+    strcpy(arg0->mDdfs950[arg0->mDdfCount94C++], arg1);
 }
