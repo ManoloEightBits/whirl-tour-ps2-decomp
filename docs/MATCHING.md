@@ -292,4 +292,9 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **`do { ... } while (0)` around a whole method body changes the order of the prologue saves.** Found with
   decomp-permuter on `UnkHolder1D9900::Push1D9900`: the game stores `$ra` before `$s0`, and ours stored `$s0`
   first until the body was wrapped. Try it when only the order of `sq` saves differs.
+- **How far `do { } while (0)` around the whole body goes.** `tools/analysis/try_wraps.py` tried it (and around
+  the first, last and all-but-last statement) on the 43 `NON_MATCHING` functions that have one function per
+  block: none became exact, `glRotatef` went from 57 to 9 differing words and `func_001BB4A0` from 22 to 14, and
+  the others did not change. It fixed `Push1D9900` only because the difference there was the order of the
+  prologue saves; try it first when that is what the diff shows, not as a general cure.
 

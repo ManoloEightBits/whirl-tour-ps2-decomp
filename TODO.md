@@ -260,7 +260,8 @@ nothing about its field. Names have to come from evidence, roughly in this order
   the inner loop's first load, and the second loop's divide by 20 laid out differently; a row pointer, a
   local context pointer and the count in a local did not help.
 - `glScissor` `0x001A3B18`, 2/17 (`Block_001A0000.cpp`): `mField11F84` gets `$t0` instead of `$v1`.
-- `glRotatef` `0x001A3858`, 57/59 (`Block_001A0000.cpp`): scheduling/register order of angle, x, y, z and quaternion stores.
+- `glRotatef` `0x001A3858`, 9 of 61 words differ (`Block_001A0000.cpp`; 57 before `try_wraps.py` put a `do { } while (0)` around the whole body): `$f21`/`$f22` hold `x` and `z` the other way round, and the quaternion stores sit in another order; the six orders of the three products did not help.
+- `func_001BB4A0` `0x001BB4A0`, 14 of the words differ (`Block_001B8000.cpp`; 22 before the same wrapper): register and stack ordering.
 - `glFrustum` `0x001A3CA0`, 52/64 (`Block_001A0000.cpp`): subexpression scheduling for invDz/invDx/invDy.
 - `glClear` `0x001A42F8`, 2/30 (`Block_001A4000.cpp`): `$v0` vs `$v1` for `mArr1038[idx]`.
 - `glAlphaFunc` `0x001A4950`, 7/65 (`Block_001A4000.cpp`): `cvt.w.s` + `mfc1` + `dsll32`/`dsra32` on `ref * 128.0f`.

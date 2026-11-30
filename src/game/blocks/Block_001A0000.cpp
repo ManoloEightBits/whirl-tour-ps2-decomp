@@ -392,25 +392,28 @@ void glDisable(unsigned int cap)
 // 57 of 59 instructions differ: scheduling/register order of angle, x, y, z and quaternion stores.
 void glRotatef(f32 angle, f32 x, f32 y, f32 z)
 {
-    f32 q[4];
-    Mat4x4f m;
-    f32 half = -angle * 0.008726647f;
-    f32 s = Sin1B1910(half);
-    q[0] = x * s;
-    q[1] = y * s;
-    q[2] = z * s;
-    q[3] = Cos1B19E8(half);
-    QuatToMat1B3B48(&m, q);
-    if (data_00267140.mField5C0 != GL_MODELVIEW)
+    do
     {
-        if (data_00267140.mField5C0 == GL_PROJECTION)
-            Mat4x4Mul1B3EC8(data_00267140.mField5C4, &m, data_00267140.mField5C4);
-    }
-    else
-    {
-        Mat4x4Mul1B3EC8(data_00267140.mField5C8, &m, data_00267140.mField5C8);
-    }
-    data_002B3608 = 1;
+        f32 q[4];
+        Mat4x4f m;
+        f32 half = -angle * 0.008726647f;
+        f32 s = Sin1B1910(half);
+        q[0] = x * s;
+        q[1] = y * s;
+        q[2] = z * s;
+        q[3] = Cos1B19E8(half);
+        QuatToMat1B3B48(&m, q);
+        if (data_00267140.mField5C0 != GL_MODELVIEW)
+        {
+            if (data_00267140.mField5C0 == GL_PROJECTION)
+                Mat4x4Mul1B3EC8(data_00267140.mField5C4, &m, data_00267140.mField5C4);
+        }
+        else
+        {
+            Mat4x4Mul1B3EC8(data_00267140.mField5C8, &m, data_00267140.mField5C8);
+        }
+        data_002B3608 = 1;
+    } while (0);
 }
 #endif
 

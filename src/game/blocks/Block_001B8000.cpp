@@ -551,23 +551,26 @@ struct UnkObj1BB4A0
 // 0x001BB4A0: register/stack ordering on hdr/ver and mCount08*mField00.
 int func_001BB4A0(UnkObj1BB4A0 *arg0, int arg1)
 {
-    if (arg0->mCount08 != 0)
+    do
     {
-        int fd = func_001BFEE0(arg1);
-        if (fd != 0)
+        if (arg0->mCount08 != 0)
         {
-            int hdr = 0x64617073;
-            int ver = 0x10000;
-            func_001C00F8(fd, &hdr, 4);
-            func_001C00F8(fd, &ver, 4);
-            func_001C00F8(fd, &arg0->mCount08, 4);
-            func_001C00F8(fd, &arg0->mField00, 4);
-            func_001C00F8(fd, arg0->mCount08 > 0 ? arg0->mData0C : 0, arg0->mField00 * arg0->mCount08);
-            func_001BFFA0(fd);
-            return 0;
+            int fd = func_001BFEE0(arg1);
+            if (fd != 0)
+            {
+                int hdr = 0x64617073;
+                int ver = 0x10000;
+                func_001C00F8(fd, &hdr, 4);
+                func_001C00F8(fd, &ver, 4);
+                func_001C00F8(fd, &arg0->mCount08, 4);
+                func_001C00F8(fd, &arg0->mField00, 4);
+                func_001C00F8(fd, arg0->mCount08 > 0 ? arg0->mData0C : 0, arg0->mField00 * arg0->mCount08);
+                func_001BFFA0(fd);
+                return 0;
+            }
         }
-    }
-    return 0;
+        return 0;
+    } while (0);
 }
 #endif
 
