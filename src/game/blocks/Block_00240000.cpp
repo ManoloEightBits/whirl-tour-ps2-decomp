@@ -136,3 +136,22 @@ void *func_00241160()
 {
     return data_002B8A98;
 }
+
+struct UnkObj2B8A98 { char pad00[0x0C]; int mField0C; int mField10; int mField14; int mField18; };
+int func_00241428(int a, int b) {
+UnkObj2B8A98 *o = (UnkObj2B8A98 *)data_002B8A98; int old = o->mField14; o->mField14 = a; o->mField18 = b; return old;
+}
+int func_00241440(int a, int b) {
+UnkObj2B8A98 *o = (UnkObj2B8A98 *)data_002B8A98; int old = o->mField0C; o->mField0C = a; o->mField10 = b; return old;
+}
+
+extern char data_002B8ED8[];
+extern char data_0027FE40[];
+void func_002413F0();
+extern int data_0027E248;
+void func_00244BF8(int, int, int, int, int);
+void func_00244918(int a) { func_00244BF8(a, 0, 0, 4, (int)data_002B8ED8); }
+void func_002448E8(int a) { func_00244BF8(a, 0, 0, 9, (int)data_002B8ED8); }
+void func_00240640(int a, int b) { func_00240518(a, (int)"all", b, 1); }
+char *func_00246A40() { return data_0027FE40; }
+void func_0023B4A0() { func_002413F0(); data_0027E248 = 0; }

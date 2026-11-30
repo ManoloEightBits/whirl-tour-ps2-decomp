@@ -166,3 +166,15 @@ block_6:
 #endif
 
 // touch
+
+struct UnkSub24C0F0 { char pad00[0x70]; int mField70; int pad74; s64 mField78; char pad80[0x70]; s64 mFieldF0; int mFieldF8; };
+struct UnkObj24C0F0 { char pad00[0x40]; UnkSub24C0F0 *mSub40; };
+void func_0024C0F0(UnkObj24C0F0 *a, s64 b) {
+UnkSub24C0F0 *s = a->mSub40; s->mFieldF0 = b; s->mFieldF8 = 1;
+}
+void func_0024C060(UnkObj24C0F0 *a, s64 b) {
+UnkSub24C0F0 *s = a->mSub40; s->mField70 = 1; s->mField78 = b;
+}
+void func_0024C078(UnkObj24C0F0 *a) {
+UnkSub24C0F0 *s = a->mSub40; s->mField70 = 0; s->mField78 = 0;
+}
