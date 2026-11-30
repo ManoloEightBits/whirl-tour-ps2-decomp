@@ -512,3 +512,50 @@ void func_001B7C68(Obj1B7C30 *arg0)
     ByteSwap3Words1C1450(arg0);
     arg0->mField10 = ByteSwapFloat1C13E8(arg0->mField10);
 }
+
+struct Obj1B61D8
+{
+    char pad00[0x14];
+    int mField14;
+};
+void func_001BB250(int, int *); // 0x001BB250
+void func_001B61D8(Obj1B61D8 *arg0, const char *arg1, int arg2, int arg3)
+{
+    struct { int v[2]; char name[0x78]; } s;
+    s.v[0] = arg2;
+    s.v[1] = arg3;
+    strncpy(s.name, arg1, 0x78);
+    func_001BB250(arg0->mField14, s.v);
+}
+
+struct Obj1B7820
+{
+    char pad00[0x40];
+    unsigned short mField40;
+    char pad42[6];
+    unsigned short mField48;
+    char pad4A[6];
+    unsigned short mField50;
+    char pad52[6];
+    unsigned short mField58;
+    char pad5A[8];
+    unsigned short mField62;
+};
+int func_001B7820(Obj1B7820 *arg0)
+{
+    int a = arg0->mField48 * 0x14 + 0x70;
+    return arg0->mField40 * 0x10 + a + arg0->mField50 * 4 + arg0->mField58 * 0x10 + (arg0->mField62 << 5);
+}
+
+int func_001B6480(UnkStr1B64D0 *arg0, char arg1)
+{
+    int n = arg0->mLen04;
+    if (n < arg0->mField00)
+    {
+        arg0->mBuf08[n] = arg1;
+        int m = n + 1;
+        arg0->mLen04 = m;
+        arg0->mBuf08[m] = 0;
+    }
+    return arg0->mLen04 >= arg0->mField00;
+}

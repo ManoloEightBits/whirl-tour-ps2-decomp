@@ -228,3 +228,39 @@ int func_001A9738(unsigned arg0)
     }
     return -2;
 }
+
+extern int data_002795B0;
+extern short data_0027A240[];
+void func_001AA158(unsigned int arg0)
+{
+    int i = data_002795B0;
+    data_0027A240[i++] = arg0 >> 16;
+    data_0027A240[i++] = arg0;
+    data_002795B0 = i;
+}
+extern int data_002795BC;
+extern int data_0027B440;
+int func_00239D00(int);
+int func_001AB928()
+{
+    if (data_002795BC != 0)
+    {
+        if (func_00239D00(data_0027B440) < 0)
+        {
+            data_002795BC = 0;
+            return 0;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+extern int data_0027B410;
+extern int data_0027AA40;
+void func_001ABD60(); // 0x001ABD60
+int func_0023BB40(void *, int, int, int, int, void *, int, void (*)(), int);
+int func_001A8798(int arg0, int arg1, int arg2)
+{
+    func_0023BB40(&data_0027B410, arg0, arg2, arg1, 0x800, &data_0027AA40, 0x800, func_001ABD60, 0);
+    return 0;
+}

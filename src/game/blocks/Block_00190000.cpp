@@ -628,3 +628,19 @@ void func_001917C8(Obj1917C8 *arg0, int arg1, float f0, float f1, float f2)
     ((Obj1917C8 *)p)->mField58 = f2;
 }
 #endif
+
+int func_001509C8();
+int func_001509F0();
+int sprintf(char *, const char *, ...);
+void func_00190E18(char *arg0, char *arg1)
+{
+    sprintf(arg1, "%s%05d%s", (char *)func_001509F0(), func_001509C8(), arg0 + 4);
+}
+int func_00190B08(int arg0, int *arg1)
+{
+    int sum = 0;
+    for (int i = 0; i < arg0; i++)
+        sum += (arg1[i] + 0x3FF) / 1024;
+    sum += (arg0 + 1) / 2;
+    return sum + 2;
+}

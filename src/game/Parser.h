@@ -29,6 +29,7 @@ struct UnkParser
     int ReadFloat1C3270(const char *key, f32 *out);   // 0x001C3270: reads a float value
 
     // Parse mValue3030 with sscanf ("%f %f %f" ... "%d") or as a boolean ("yes", "on", "true", "1").
+    void ParseFloat4_1C3770(f32 *x, f32 *y, f32 *z, f32 *w); // 0x001C3770
     void ParseFloat3_1C37B0(f32 *x, f32 *y, f32 *z); // 0x001C37B0
     void ParseFloat2_1C37E8(f32 *x, f32 *y);         // 0x001C37E8
     void ParseFloat1C3818(f32 *x);                   // 0x001C3818

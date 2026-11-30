@@ -502,3 +502,22 @@ void func_00151A88(char *arg0, short arg1, short arg2, float f)
     *(short *)(arg0 + 2) = arg2;
     *(float *)(arg0 + 4) = f;
 }
+
+class IP_AnimCtrl
+{
+public:
+    int TestFlag04_1();
+};
+struct Obj1524D8
+{
+    char pad00[4];
+    int mField04;
+    char pad08[0x64];
+    IP_AnimCtrl *mField6C;
+};
+int func_001524D8(Obj1524D8 *arg0)
+{
+    if (arg0->mField6C != 0)
+        return arg0->mField6C->TestFlag04_1() | (arg0->mField04 & 0x10);
+    return arg0->mField04 & 0x10;
+}

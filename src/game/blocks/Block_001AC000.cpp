@@ -333,3 +333,27 @@ void func_001AC8A8(Obj1AC8A8b *arg0, const char *arg1)
 {
     strcpy(arg0->mNames[arg0->mField120++], arg1);
 }
+
+struct Obj1AF5E0
+{
+    char pad00[1];
+    unsigned char mField01;
+    char pad02[0xA];
+    unsigned short mField0C;
+    unsigned short pad0E;
+    int mData10[1];
+};
+#ifdef NON_MATCHING
+// 0x001AF5E0: 0x001AF5E0: game keeps this in $a3 (copy at entry) and addresses the data through it; ours uses $v1; int/short temporaries, array member and byte offsets tried
+void func_001AF5E0(Obj1AF5E0 *arg0, int arg1)
+{
+    unsigned short n = arg0->mField0C - 1;
+    arg0->mField0C = n;
+    int rem = n - arg1;
+    if (rem != 0)
+    {
+        unsigned char s = arg0->mField01;
+        memcpy((char *)arg0 + arg1 * s * 4 + 0x10, (char *)arg0 + (arg1 * s + s) * 4 + 0x10, rem * 4 * s);
+    }
+}
+#endif

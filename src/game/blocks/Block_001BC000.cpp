@@ -1229,3 +1229,21 @@ void func_001BBDA0(char *arg0)
         arg0++;
     }
 }
+
+void func_001BD360(void *); // 0x001BD360
+void func_001BCFD0(int, void *);
+extern int data_0027B6B8;
+struct Obj1BCCA0
+{
+    char pad00[0x10];
+    int mField10;
+};
+void func_001BCCA0(Obj1BCCA0 *arg0)
+{
+    if (arg0->mField10 != 0)
+    {
+        func_001BD360(arg0);
+        arg0->mField10 = 0;
+    }
+    func_001BCFD0(data_0027B6B8, arg0);
+}

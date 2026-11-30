@@ -281,3 +281,39 @@ void AI_AttackThrow_Slot1_0018E4E0(Obj18E4E0 *arg0)
     arg0->mField54 = data_002A54A0;
     func_00101BE0(arg0);
 }
+
+extern "C" void func_00150FD0(int, void *, void *, void *); // 0x00150FD0
+int func_001B5A68(void *, void *);
+extern int data_00265880;
+void func_0018D1E8(); // 0x0018D1E8
+void func_0018D990(); // 0x0018D990
+struct Obj18D208
+{
+    char pad00[0x18];
+    unsigned int mField18;
+    char pad1C[0x28];
+    char mField44[0x4C];
+    char mField90[4];
+};
+void func_0018D208(Obj18D208 *arg0)
+{
+    if (arg0->mField18 & 0x20)
+    {
+        int r = func_001B5A68(&data_00265880, arg0->mField44);
+        if (r != 0)
+            if (r >= 0)
+                if (r < 3)
+                    func_00150FD0(1, (void *)func_0018D1E8, arg0, arg0->mField90);
+    }
+}
+void func_0018D9B0(Obj18D208 *arg0)
+{
+    if (arg0->mField18 & 0x20)
+    {
+        int r = func_001B5A68(&data_00265880, arg0->mField44);
+        if (r != 0)
+            if (r >= 0)
+                if (r < 3)
+                    func_00150FD0(1, (void *)func_0018D990, arg0, arg0->mField90);
+    }
+}

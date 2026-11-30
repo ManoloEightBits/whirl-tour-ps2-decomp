@@ -777,3 +777,42 @@ int func_00183C90()
     func_001AEC78(0.0f);
     return 1;
 }
+
+struct UnkActor11A
+{
+    void Action1B88F0(); // 0x0011A4D0
+    void Action1B8908(); // 0x0011A4F0
+};
+class UnkEffect
+{
+public:
+    void func_00141A18();
+};
+void func_0011A590(void *);
+void func_00185918(void *);
+struct Obj180130A
+{
+    char pad00[4];
+    unsigned int mField04;
+};
+struct Obj180130B
+{
+    char pad00[0x1A0];
+    UnkActor11A *mField1A0;
+    char pad1A4[0x7C];
+    int mField220;
+    char pad224[0x134];
+    UnkEffect *mField358;
+    char pad35C[0x1A4];
+    void *mField500;
+};
+void func_00180130(Obj180130A *arg0, Obj180130B *arg1)
+{
+    do { arg0->mField04 = arg0->mField04 & 0xFFFDFFFF; } while (0);
+    arg1->mField220 = -1;
+    arg1->mField1A0->Action1B88F0();
+    arg1->mField1A0->Action1B8908();
+    func_0011A590(arg1->mField1A0);
+    func_00185918(arg1->mField500);
+    arg1->mField358->func_00141A18();
+}

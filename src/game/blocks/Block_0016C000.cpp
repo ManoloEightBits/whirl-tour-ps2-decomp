@@ -63,3 +63,11 @@ UnkObj16FC78 *func_0016FC78(UnkObj16FC78 *arg0)
     return arg0;
 }
 #endif
+
+extern char *data_00262C38[];
+extern char data_00262838[][0x20];
+void func_0016EF60()
+{
+    for (int i = 0; i < 0x20; i++)
+        strcpy(data_00262838[i], data_00262C38[i]);
+}

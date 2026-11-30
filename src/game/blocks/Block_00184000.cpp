@@ -649,3 +649,20 @@ void func_00184640(Obj184640 *arg0)
     arg0->mField08 = 0;
     arg0->mField10 = 0;
 }
+
+void __builtin_delete(void *);
+struct Obj185DC0
+{
+    UnkObj1873B8 *mField00;
+    int pad04;
+    void *mField08;
+};
+void func_00185DC0(Obj185DC0 *arg0, int arg1)
+{
+    __builtin_delete(arg0->mField08);
+    UnkObj1873B8 *t = arg0->mField00;
+    if (t != 0)
+        func_001873B8(t, 3);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

@@ -83,7 +83,9 @@ struct GLVertex
 
 struct UnkGLVertBuf
 {
-    char field_0x0[0x8];
+    char field_0x0[0x4];
+    unsigned int mField04; // 0x04
+
     GLVertex *mPtr08; // 0x08
 };
 extern UnkGLVertBuf data_002670A0;
@@ -494,13 +496,132 @@ Obj1A08C0 *func_001A08C0(Obj1A08C0 *arg0, int arg1)
 struct Obj1A05C0
 {
     char pad00[8];
-    int mField08;
+    unsigned int mField08;
 };
-#ifdef NON_MATCHING
-// 0x001A05C0: game builds 0xFFFFFFFF with lui/ori and a longer branch (nop in beqz delay); int/unsigned field and nested if tried
-void func_001A05C0(Obj1A05C0 *arg0, int arg1)
+void func_001A05C0(Obj1A05C0 *arg0, unsigned int arg1)
 {
     if (arg0 != 0 && arg0->mField08 == arg1)
-        arg0->mField08 = -1;
+        arg0->mField08 = 0xFFFFFFFF;
+}
+
+struct Obj1A0898
+{
+    char pad00[8];
+    unsigned int mField08;
+};
+void func_001A0898(Obj1A0898 *arg0, unsigned int arg1)
+{
+    if (arg0 != 0 && arg0->mField08 == arg1)
+        arg0->mField08 = 0xFFFFFFFF;
+}
+
+void func_001A08E0(Obj1A0898 *arg0, unsigned int arg1)
+{
+    if (arg0 != 0 && arg0->mField08 == arg1)
+        arg0->mField08 = 0xFFFFFFFF;
+}
+
+struct Ent266090
+{
+    u64 mField00;
+    unsigned int mField08;
+    unsigned short mField0C;
+    unsigned short mField0E;
+};
+extern int data_00266080;
+extern int data_00266084;
+extern int data_00266088;
+extern Ent266090 data_00266090[];
+#ifdef NON_MATCHING
+// 0x001A0568: 0x001A0568: 12/22 differ, only registers (game: pointer in $a0, counter in $a1, lui of 0x266080 in $a1); loop forms, while/do, index vs pointer, hoisted pointer tried
+void func_001A0568()
+{
+    data_00266088 = 0x100;
+    data_00266080 = 0;
+    data_00266084 = 0;
+    Ent266090 *p = data_00266090;
+    for (unsigned int i = 0; i < 0x100; i++)
+    {
+        p->mField00 = 0;
+        p->mField08 = 0xFFFFFFFF;
+        p->mField0C = 0;
+        p->mField0E = 0;
+        p++;
+    }
+}
+#endif
+
+struct S1A05E8
+{
+    char pad00[8];
+    int mField08;
+};
+int func_001A05E8(S1A05E8 *a, int b, s64 *out)
+{
+    S1A05E8 *v = 0;
+    if (a != 0)
+        v = (((a->mField08 ^ b) == 0) ? a : 0);
+    if (v != 0)
+    {
+        *out = *(s64 *)v;
+        return 1;
+    }
+    return 0;
+}
+
+struct Unk2B2530Pool
+{
+    char pad0[0x10CC];
+    unsigned int mField10CC;
+    unsigned int mField10D0;
+};
+extern Unk2B2530Pool data_002B2530;
+#ifdef NON_MATCHING
+// 0x001A0520: 0x001A0520: game copies n to $a2 at entry (our n stays in $a0); int/unsigned n, locals, pointer to the pool, operand order tried
+void func_001A0520(int n)
+{
+    if (data_002B2530.mField10D0 + n >= 0x4000)
+        data_002B2530.mField10D0 = data_002B2530.mField10CC;
+    data_002B2530.mField10D0 = (data_002B2530.mField10D0 + n + 0x1F) & 0xFFFFFFE0;
+}
+#endif
+
+void FlushCache(int); // 0x00239BE0
+void func_001A0B18(unsigned int arg0)
+{
+    FlushCache(0);
+    *(volatile unsigned int *)0x1000A030 = arg0 & 0x0FFFFFFF;
+    *(volatile unsigned int *)0x1000A020 = 0;
+    *(volatile unsigned int *)0x1000A000 = 0x105;
+    asm("sync");
+}
+void func_001A0AA8(unsigned int arg0, int arg1)
+{
+    FlushCache(0);
+    *(volatile unsigned int *)0x1000A010 = arg0 & 0x0FFFFFFF;
+    *(volatile int *)0x1000A020 = arg1;
+    *(volatile unsigned int *)0x1000A000 = 0x101;
+    asm("sync");
+}
+
+int func_001A0BE8()
+{
+    return (unsigned int)(data_002670A0.mField04 - 0xA000) < (unsigned int)data_002670A0.mPtr08;
+}
+#ifdef NON_MATCHING
+// 0x001A04B8: 0x001A04B8: 11/26 differ; the game shares the multiply/shift tail between the fmt 1 and 2 cases (b back to 0x001A04E8) and computes w+0x7F before the compare; nested-if, switch, shared a*b tail and signed/unsigned forms tried
+unsigned int func_001A04B8(int w, int h, unsigned int fmt)
+{
+    if (fmt != 2)
+    {
+        if (fmt < 3)
+        {
+            if (fmt != 1)
+                return (((unsigned int)(h + 0xF) >> 4) * ((unsigned int)(w + 0x3F) >> 6)) << 5;
+            return (((unsigned int)(h + 0x1F) >> 5) * ((unsigned int)(w + 0x7F) >> 7)) << 5;
+        }
+        return (((unsigned int)(h + 0xF) >> 4) * ((unsigned int)(w + 0x3F) >> 6)) << 5;
+    }
+    return (((unsigned int)(h + 0x1F) >> 5) * ((unsigned int)(w + 0x3F) >> 6)) << 5;
 }
 #endif

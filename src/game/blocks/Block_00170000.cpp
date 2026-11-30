@@ -192,3 +192,43 @@ void func_00171390(int arg0, int arg1, int arg2, UnkObj18BFA0 *arg3)
 {
     func_0018BFA0(arg0, arg2, arg3);
 }
+
+void *__builtin_new(unsigned int);
+
+void func_00171128()
+{
+    void **g = &data_00262CB8;
+    UnkObj171050 *o = (UnkObj171050 *)__builtin_new(8);
+    o->mArray0 = ArrayCreate1BB0E0(0x1C);
+    UnkArray1BB0D0 *t = ArrayCreate1BB0E0(0x80);
+    o->mArray4 = t;
+    *g = o;
+}
+
+void func_0011A3E0(void *, int); // 0x0011A3E0
+void func_00185918(void *);
+struct Obj17FF40A
+{
+    char pad00[4];
+    unsigned int mField04;
+};
+struct Obj17FF40Sub
+{
+    char pad00[8];
+    int mField08;
+};
+struct Obj17FF40B
+{
+    char pad00[0x1A0];
+    void *mField1A0;
+    char pad1A4[0x35C];
+    void *mField500;
+    char pad504[0x4C];
+    Obj17FF40Sub *mField550;
+};
+void func_0017FF40(Obj17FF40A *arg0, Obj17FF40B *arg1)
+{
+    do { arg0->mField04 = arg0->mField04 & 0x7FFFFFFF; } while (0);
+    func_0011A3E0(arg1->mField1A0, arg1->mField550->mField08);
+    func_00185918(arg1->mField500);
+}

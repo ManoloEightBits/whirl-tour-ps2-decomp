@@ -885,3 +885,18 @@ int func_00196618(int arg0, int arg1)
     int a = arg1 * 0xC + 4;
     return arg0 + a;
 }
+
+struct Obj1965B8
+{
+    short mField00;
+    short mField02;
+};
+void func_001965B8(int arg0)
+{
+    Obj1965B8 *p = (Obj1965B8 *)MemAlloc1BD958((arg0 - 1) * 0xC + 0x10);
+    if (p != 0)
+    {
+        p->mField02 = arg0;
+        p->mField00 = 0;
+    }
+}

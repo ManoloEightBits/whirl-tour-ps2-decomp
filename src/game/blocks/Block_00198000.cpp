@@ -873,3 +873,19 @@ void DrawQuad19B0A8(int idx)
     glEnd();
 }
 #endif
+
+UnkObj1974D8 *func_00197710(UnkObj1974D8 *, const char *);
+UnkObj1974D8 *func_00198350(UnkObj198158 *arg0, const char *arg1)
+{
+    UnkObj1974D8 *r = 0;
+    UnkObj1974D8 *p = arg0->mHead00;
+    UnkObj1974D8 *next;
+    while ((next = p->mNext) != 0)
+    {
+        r = func_00197710(p, arg1);
+        if (r != 0)
+            break;
+        p = next;
+    }
+    return r;
+}

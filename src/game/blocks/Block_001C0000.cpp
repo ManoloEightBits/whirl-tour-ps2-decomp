@@ -520,3 +520,44 @@ void func_001C10A0(Obj1C10A0 *arg0, int arg1)
         a = b;
     arg0->mField08 = a;
 }
+
+void UnkParser::ParseFloat4_1C3770(f32 *x, f32 *y, f32 *z, f32 *w)
+{
+    sscanf(mValue3030, "%f %f %f %f", x, y, z, w);
+}
+
+void func_00253648(int, int, char *, int);
+struct Obj1C1CC0
+{
+    char pad00[0x110];
+    int mField110;
+    int mField114;
+    char pad118[0xC];
+    int mField124;
+    char pad128[0x20];
+    char mField148;
+    char mField149;
+};
+#ifdef NON_MATCHING
+// 0x001C1CC0: 0x001C1CC0: game passes arg2 in $a3 straight from $a2 and stores it in the jal delay slot; ours goes through $t0; char/int/unsigned char param and casts tried
+void func_001C1CC0(Obj1C1CC0 *arg0, int arg1, int arg2)
+{
+    if (arg0->mField124 >= 2)
+    {
+        arg0->mField148 = arg1 > 0;
+        arg0->mField149 = arg2;
+        func_00253648(arg0->mField110, arg0->mField114, &arg0->mField148, arg2);
+    }
+}
+#endif
+
+int func_0023D0B0(int, int, int);
+int func_001C0088(int arg0, int arg1, int arg2)
+{
+    if (arg2 == 0)
+        return 0;
+    FlushCache(0);
+    int r = func_0023D0B0(arg0 - 1, arg1, arg2);
+    FlushCache(0);
+    return r;
+}

@@ -240,3 +240,24 @@ int func_001B0448(int arg0)
 {
     return data_0027B448[arg0];
 }
+
+struct Obj1B0E58
+{
+    short mField00;
+    short mPad02;
+    int mField04;
+    int mField08;
+    char pad0C[0x28];
+    short mField34;
+};
+void func_001B0E58(int arg0)
+{
+    Obj1B0E58 *p = (Obj1B0E58 *)MemAlloc1BD958(arg0 * 8 + 0x38);
+    if (p != 0)
+    {
+        p->mField34 = arg0;
+        p->mField04 = 0;
+        p->mField08 = 0;
+        p->mField00 = 0;
+    }
+}

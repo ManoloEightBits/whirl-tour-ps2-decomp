@@ -651,3 +651,30 @@ void StrCopyN64_1B7D80(char *arg0, const char *arg1)
     strncpy(arg0, arg1, 0x40);
     arg0[0x3F] = 0;
 }
+
+void func_001BBDE0(char *arg0)
+{
+    while (*arg0 != 0)
+    {
+        if (*arg0 == '\\')
+            *arg0 = '/';
+        arg0++;
+    }
+}
+
+void func_001B3BE8(void *, int, int); // 0x001B3BE8
+struct Obj1B9190
+{
+    int mField00;
+    char pad04[0x3C];
+    int mField40;
+    short mField44;
+    short mField46;
+};
+void func_001B9190(Obj1B9190 *arg0, int arg1, int arg2, unsigned short arg3, int arg4)
+{
+    func_001B3BE8(arg0, arg1, arg2);
+    arg0->mField40 = arg4;
+    arg0->mField44 = arg3;
+    arg0->mField46 = 0;
+}
