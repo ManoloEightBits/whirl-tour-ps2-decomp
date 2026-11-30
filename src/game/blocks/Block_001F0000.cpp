@@ -657,3 +657,11 @@ void UnkObj1F3BA0::Run1F3BA0()
     func_001C82E0(mSub9C->mMid0C->mField10, (UnkObj1F3BF8 *)this);
     mSub9C->mMode70 = saved;
 }
+
+extern "C" void __builtin_delete(void *);
+
+void func_001F2FC0(void *self, int flags)
+{
+    if (flags & 1)
+        __builtin_delete(self);
+}

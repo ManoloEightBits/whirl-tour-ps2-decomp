@@ -164,3 +164,28 @@ void UnkObj21F108::Unmark21F170(int idx)
     mFlags24[idx] = 0;
     func_0021C640(this);
 }
+
+extern "C" void __builtin_delete(void *);
+
+void func_0021EE30(void *self, int flags)
+{
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+struct UnkObj21EE08
+{
+    char pad00[0x44];
+    int mField44;
+};
+
+UnkObj21EE08 *func_0021EE08(UnkObj21EE08 *self)
+{
+    int i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    self->mField44 = 0;
+    return self;
+}

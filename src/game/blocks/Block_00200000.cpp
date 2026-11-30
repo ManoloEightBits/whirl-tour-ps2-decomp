@@ -58,3 +58,15 @@ int IVP_U_Active_Terminal_Int_PrintTypeName_Slot2_00203648()
     printf("IntVal");
     return 0;
 }
+
+int func_0020CFB8(int, int); // 0x0020CFB8
+
+struct UnkCmp202170
+{
+    int Equal202170(int *a, int *b); // 0x00202170
+};
+
+int UnkCmp202170::Equal202170(int *a, int *b)
+{
+    return func_0020CFB8(*a, *b) == 0;
+}

@@ -282,3 +282,12 @@ int IVP_Collision_Delegator_Slot4_00211640()
 {
     return -1;
 }
+
+extern char data_002A98B0[];
+
+void **func_00211950(void **self)
+{
+    *self = data_002A98B0;
+    memset((char *)self + 4, 0, 0);
+    return self;
+}

@@ -366,3 +366,43 @@ int IVP_Universe_Manager_Slot4_001F7C88()
 {
     return 0;
 }
+
+struct UnkObj1F52D0
+{
+    char pad00[0x0C];
+    int mField0C;
+    int mField10;
+    int mField14;
+    int mField18;
+    int mField1C;
+    int mField20;
+    int mField24;
+    int mField28;
+    int mField2C;
+    int mField30;
+    char pad34[0x08];
+    int mField3C;
+    int mField40;
+    int mField44;
+    int mField48;
+    int mField4C;
+
+    void Clear1F52D0(); // 0x001F52D0
+};
+
+struct UnkObj1F74A8
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+};
+
+UnkObj1F74A8 *func_001F74A8(UnkObj1F74A8 *self)
+{
+    self->mField08 = 0xF4240;
+    self->mField00 = 1;
+    self->mField04 = 1;
+    self->mField0C = 0xA;
+    return self;
+}

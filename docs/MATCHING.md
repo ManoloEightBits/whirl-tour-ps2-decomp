@@ -289,4 +289,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   `IVP_Attacher_To_Cores<Z>` derives from `IVP_Listener_Set_Active<IVP_Core>` with `protected`. A template
   instance's `__tf` is `__tf` + the mangled `t<len><name>1Z<arg>` and is the same function as an ordinary
   class's: write a template in the stub and the compiler names it (`src/rtti/IVP_Attacher_To_Cores_Buoyancy.cpp`).
+- **`do { ... } while (0)` around a whole method body changes the order of the prologue saves.** Found with
+  decomp-permuter on `UnkHolder1D9900::Push1D9900`: the game stores `$ra` before `$s0`, and ours stored `$s0`
+  first until the body was wrapped. Try it when only the order of `sq` saves differs.
 

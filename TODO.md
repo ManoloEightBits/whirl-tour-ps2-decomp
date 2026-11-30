@@ -274,7 +274,6 @@ nothing about its field. Names have to come from evidence, roughly in this order
 - `NextToken20CFF0` `0x0020CFF0`, 20/22 (`Block_0020C000.cpp`): `strtok` plus CR removal; the game loads `0xD` into `$a1` before copying the token pointer into `$v1`, ours the other way round (constant hoisting, a `char` temporary and `++p` did not change it).
 - `UnkAlign1BF370::AlignPos1BF370` `0x001BF370`, 10/12 (`Block_001BC000.cpp`): the shift count lives in `$v0` in the game and in `$a2` in ours.
 - `func_00126540` `0x00126540`, 8/13 (`Block_00124000.cpp`): `func_00183018(data, a, b, c, a)`; the game copies `a` into `$t0` first.
-- `UnkHolder1D9900::Push1D9900` `0x001D9900`, 23/25 (`Block_001D8000.cpp`): prologue saves `$ra` before `$s0`; candidate for decomp-permuter.
 - `func_001D3AE8` `0x001D3AE8`, 18/21 (`Block_001D0000.cpp`): the vtable pointer gets `$v0` instead of `$v1`; candidate for decomp-permuter.
 - `func_0019B0A8` `0x0019B0A8`, 30/36 (`Block_00198000.cpp`) and `UnkObj191050::Begin191128` `0x00191128`, 24/34 (`Block_00190000.cpp`): register order only; candidates for decomp-permuter.
 - `ActionDesc_ParseXML` `0x00181D50`, 2/219 (`Block_00180000.cpp`): `daddu $a0, $v1, $zero` vs `andi $a0, $v1, 0xFFFF` on `u16++` array indexing.

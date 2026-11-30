@@ -328,20 +328,20 @@ struct UnkHolder1D9900
     UnkList1D9900 mList5C;
 
     void Push1D9900(int v); // 0x001D9900
+    UnkHolder1D9900 *Init1D8298(); // 0x001D8298
 };
 
-// NON_MATCHING 23/25: the game stores $ra before $s0 in the prologue (two words swapped); 7 forms of the body gave
-// the same two differences.
-#ifdef NON_MATCHING
 void UnkHolder1D9900::Push1D9900(int v)
 {
-    UnkList1D9900 *l = &mList5C;
-    if (l->mCount02 >= l->mCapacity00)
-        func_0020D0B0(l);
-    l->mData04[l->mCount02] = v;
-    l->mCount02 = l->mCount02 + 1;
+    do // found with decomp-permuter: the do-while(0) around the body saves $ra and $s0 in the game's order
+    {
+        UnkList1D9900 *l = &mList5C;
+        if (l->mCount02 >= l->mCapacity00)
+            func_0020D0B0(l);
+        l->mData04[l->mCount02] = v;
+        l->mCount02 = l->mCount02 + 1;
+    } while (0);
 }
-#endif
 
 void func_0020B8F0(int, void *, void *, f32); // 0x0020B8F0
 f32 func_001D8CA0(int, void *, void *); // 0x001D8CA0
@@ -364,4 +364,18 @@ struct UnkObj1D83A0
 void UnkObj1D83A0::Update1D83A0(f32 *v, int c)
 {
     func_0020B8F0(c, mV0E0, mV0F0, (((v[0] - mC74) + v[1]) - mD78) * mE7C);
+}
+
+UnkHolder1D9900 *UnkHolder1D9900::Init1D8298()
+{
+    UnkList1D9900 *l = &mList5C;
+    l->mData04 = (int *)((char *)this + 0x64);
+    l->mCapacity00 = 1;
+    l->mCount02 = 0;
+    int i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    return this;
 }

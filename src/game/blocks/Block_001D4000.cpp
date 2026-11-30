@@ -54,7 +54,6 @@ int UnkObj1D64E0::GetField28() { return mField28; }
 int UnkObj1D64E0::GetField34() { return mField34; }
 int *UnkObj1D64E0::GetPtr10() { return &mField10; }
 
-
 void func_001D5480(int, int); // 0x001D5480
 
 void func_001D5838()
@@ -66,3 +65,25 @@ void func_001D5858()
 {
     func_001D5480(0, 0xFFFF);
 }
+
+void func_001D3590(int, void *); // 0x001D3590
+void func_001D32C8(int, void *); // 0x001D32C8
+
+struct UnkTarget1D43B0
+{
+    char pad00[0x178];
+    int mField178;
+};
+
+struct UnkObj1D43B0
+{
+    char pad00[0x14];
+    UnkTarget1D43B0 *mTarget14;
+};
+
+struct UnkOwner1D4388
+{
+    void Run1D4388(UnkObj1D43B0 *o); // 0x001D4388
+    void Run1D43B0(UnkObj1D43B0 *o); // 0x001D43B0
+};
+

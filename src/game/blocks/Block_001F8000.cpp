@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/libc.h"
 
 // Functions of 0x001F8000..0x001FBFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -63,4 +64,13 @@ void func_001FA938()
 int func_001FBB68(int arg0)
 {
     return arg0;
+}
+
+extern char data_002ABFC8[];
+
+void **func_001FE7F0(void **self)
+{
+    *self = data_002ABFC8;
+    memset((char *)self + 4, 0, 0xA0);
+    return self;
 }

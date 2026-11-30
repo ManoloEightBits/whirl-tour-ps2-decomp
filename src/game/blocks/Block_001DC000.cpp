@@ -202,3 +202,12 @@ int UnkCmp1DDA60::Equals1DDA80(int a, int b)
 {
     return a == b;
 }
+
+extern "C" void __builtin_delete(void *);
+
+// Deletes `self` when bit 0 of the flags is set (the tail of a virtual destructor).
+void func_001DC5F8(void *self, int flags)
+{
+    if (flags & 1)
+        __builtin_delete(self);
+}

@@ -174,3 +174,29 @@ void IVP_Friction_Sys_Energy_Slot1_001E2800()
 {
 
 }
+
+struct UnkElem1E1910
+{
+    char pad00[0x38];
+    int mField38;
+    int mField3C;
+};
+
+struct UnkList1E1910
+{
+    char pad00[0x02];
+    u16 mCount02;
+    UnkElem1E1910 **mData04;
+
+    void ClearAll1E1910(); // 0x001E1910
+};
+
+void UnkList1E1910::ClearAll1E1910()
+{
+    for (int i = mCount02 - 1; i >= 0; i--)
+    {
+        UnkElem1E1910 *e = mData04[i];
+        e->mField38 = 0;
+        e->mField3C = 0;
+    }
+}
