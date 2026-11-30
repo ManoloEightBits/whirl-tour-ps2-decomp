@@ -287,7 +287,9 @@ int UnkObj12F248::Method12F248(int arg1)
 
 struct Player
 {
-    int GetScooterPtr84(); // 0x00122DA8
+    int GetScooterPtr84();  // 0x00122DA8
+    int Action17E478();     // 0x00122EE8
+    int IsScooterState4();  // 0x00122F08
 };
 
 void func_00122DC8(Player *); // 0x00122DC8
@@ -510,4 +512,178 @@ int *UnkTable12E600::Find12E600(int key)
         }
     }
     return 0;
+}
+
+struct UnkObj12E640
+{
+    char field_0x0[0x98];
+    int mCount98;
+    char (*mItems9C)[0xD0];
+};
+
+int *func_0012E640(UnkObj12E640 *arg0, int arg1)
+{
+    if (arg1 != 0)
+    {
+        int n = arg0->mCount98;
+        if (n > 0)
+        {
+            int *p = (int *) arg0->mItems9C;
+            int i = 0;
+            do
+            {
+                i++;
+                if (*p == arg1)
+                    return p;
+                p = (int *) ((char *) p + 0xD0);
+            } while (i < n);
+        }
+    }
+    return 0;
+}
+
+struct UnkRing130A00Entry
+{
+    u32 mFlags0;
+    char pad4[0xC];
+};
+
+struct UnkRing130A00
+{
+    char pad0[8];
+    int mIndex8;
+    int mCountC;
+    UnkRing130A00Entry *mEntries10;
+};
+
+void func_00130A00(UnkRing130A00 *arg0)
+{
+    int i = 0;
+    int n = arg0->mCountC;
+    do
+    {
+        arg0->mIndex8 = (arg0->mIndex8 + 1) % n;
+        i++;
+    } while ((arg0->mEntries10[arg0->mIndex8].mFlags0 & 6) && i < n);
+}
+
+void func_00130A60(UnkRing130A00 *arg0)
+{
+    int i = 0;
+    int n = arg0->mCountC;
+    do
+    {
+        arg0->mIndex8 = (arg0->mIndex8 + n - 1) % n;
+        i++;
+    } while ((arg0->mEntries10[arg0->mIndex8].mFlags0 & 6) && i < n);
+}
+
+int func_0012F1F0(UnkObj12F248 *arg0, int arg1)
+{
+    int r = 0;
+    if (((Player *) arg0->mArr9C[arg1])->Action17E478() == 0)
+        r = ((Player *) arg0->mArr9C[arg1])->IsScooterState4() == 0;
+    return r;
+}
+
+// NON_MATCHING 5/31: load order of the entries pointer and the divide-by-zero check register ($t1 copy of zero) differ; hoisted n, locals, if/else forms tried.
+#ifdef NON_MATCHING
+void func_00130AD0(UnkRing130A00 *arg0, int arg1)
+{
+    arg0->mEntries10[arg1].mFlags0 |= 2;
+    if (arg0->mIndex8 == arg1)
+    {
+        int i = 0;
+        int n = arg0->mCountC;
+        do
+        {
+            arg0->mIndex8 = (arg0->mIndex8 + 1) % n;
+            i++;
+        } while ((arg0->mEntries10[arg0->mIndex8].mFlags0 & 6) && i < n);
+    }
+}
+#endif
+
+struct UnkObj12F398
+{
+    char pad00[0x98];
+    int mCount98;
+    int mIds9C[10];
+    int mValsC4[10];
+};
+
+void func_0012F398(UnkObj12F398 *arg0, int arg1)
+{
+    int i;
+    for (i = 0; i < arg0->mCount98; i++)
+    {
+        int *p = &arg0->mIds9C[i];
+        if (arg1 == *p)
+        {
+            int n = arg0->mCount98 - 1;
+            arg0->mCount98 = n;
+            if (n != i)
+            {
+                *p = arg0->mIds9C[n];
+                p[10] = arg0->mValsC4[arg0->mCount98];
+            }
+        }
+    }
+}
+
+void func_001AFC18(int, int, f32); // 0x001AFC18
+
+struct UnkArg130638
+{
+    char pad00[8];
+    f32 mField8;
+};
+
+void func_00130638(int arg0, int arg1, UnkArg130638 *arg2)
+{
+    int v;
+    switch (arg1)
+    {
+    default:
+        v = 5;
+        break;
+    case 8:
+        v = 0;
+        break;
+    case 11:
+        v = 1;
+        break;
+    case 12:
+        v = 2;
+        break;
+    case 13:
+        v = 3;
+        break;
+    case 10:
+        v = 4;
+        break;
+    }
+    func_001AFC18(arg0 + 0x88, v, arg2->mField8);
+}
+
+struct UnkAvg12FEC8
+{
+    char pad00[0xA];
+    u8 mIndexA;
+    u8 mCountB;
+    char padC[0x1C];
+    f32 mAvg28;
+    f32 *mBuf2C;
+};
+
+void func_0012FEC8(UnkAvg12FEC8 *arg0, f32 fparg0)
+{
+    f32 sum = 0.0f;
+    u8 i;
+    for (i = 0; i < arg0->mCountB; i++)
+        sum += arg0->mBuf2C[i];
+    f32 avg = (sum + fparg0) / (f32) (arg0->mCountB + 1);
+    arg0->mAvg28 = avg;
+    arg0->mBuf2C[arg0->mIndexA] = avg;
+    arg0->mIndexA = (arg0->mIndexA + 1) % arg0->mCountB;
 }
