@@ -11,7 +11,7 @@ public:
     UnkEffect(int id, const Vec3f *pos, int, f32, f32, f32); // 0x001418E0
     void func_001419A0(int);                                 // 0x001419A0
     void func_00141A18();                                    // 0x00141A18
-    void Method141A38(int arg1);                             // 0x00141A38
+    void SetOwnedBuffer141A38(int arg1);                             // 0x00141A38
     void SetField28(int v);                                  // 0x00141AD0
 
     Vec3f mPos00;   // 0x00

@@ -10,25 +10,25 @@ struct PickupDef;
 struct UnkObj1272A0
 {
     char field_0x0[0x28];
-    int mField28;                  // 0x28
+    int mFlags28;                  // 0x28
     f32 mField2C;                  // 0x2C
     char field_0x30[0xC];
     f32 mField3C;                  // 0x3C
 
-    void Method1272A0(int arg1);   // 0x001272A0
-    void Method1272B0(int arg1);   // 0x001272B0
+    void AddFlags1272A0(int arg1);   // 0x001272A0
+    void RemoveFlags1272B0(int arg1);   // 0x001272B0
     void SetField2C(f32 fparg0);   // 0x00127320
-    void Method127328(f32 fparg0); // 0x00127328
+    void SetField3CMin005_127328(f32 fparg0); // 0x00127328
 };
 
-void UnkObj1272A0::Method1272A0(int arg1)
+void UnkObj1272A0::AddFlags1272A0(int arg1)
 {
-    mField28 |= arg1;
+    mFlags28 |= arg1;
 }
 
-void UnkObj1272A0::Method1272B0(int arg1)
+void UnkObj1272A0::RemoveFlags1272B0(int arg1)
 {
-    mField28 &= ~arg1;
+    mFlags28 &= ~arg1;
 }
 
 void UnkObj1272A0::SetField2C(f32 fparg0)
@@ -36,7 +36,7 @@ void UnkObj1272A0::SetField2C(f32 fparg0)
     mField2C = fparg0;
 }
 
-void UnkObj1272A0::Method127328(f32 fparg0)
+void UnkObj1272A0::SetField3CMin005_127328(f32 fparg0)
 {
     f32 tmp;
 
@@ -297,7 +297,7 @@ void RequestFontSet126470(int arg0, int arg1)
     }
 }
 
-void func_001264F0(int arg0)
+void Action182F88(int arg0)
 {
     func_00182F88((UnkObj182F88 *)data_0025DC60, arg0);
 }
@@ -308,7 +308,7 @@ PickupDef *FindPickupDef(const char *name)
     return func_00182FD0((UnkObj182F88 *)data_0025DC60, name);
 }
 
-void func_00126578(int arg0)
+void Action1830A0(int arg0)
 {
     func_001830A0((UnkObj182F88 *)data_0025DC60, arg0);
 }
@@ -334,7 +334,7 @@ void func_00126708(void *arg0, int arg1)
     }
 }
 
-void func_00126738()
+void Action12D398()
 {
     if (data_0025DC64 != 0)
     {
@@ -365,18 +365,18 @@ void UnkObj127048::SetFields4_0(int a, int b)
 
 struct UnkObj12D0F0
 {
-    void Method12D0F0(); // 0x0012D0F0
-    void Method12D178(); // 0x0012D178
+    void ClearArrays12D0F0(); // 0x0012D0F0
+    void Destroy12D178(); // 0x0012D178
 };
 
 void func_001265D0()
 {
     if (data_0025DC64 != 0)
     {
-        ((UnkObj12D0F0 *)data_0025DC64)->Method12D0F0();
+        ((UnkObj12D0F0 *)data_0025DC64)->ClearArrays12D0F0();
         if (data_0025DC64 != 0)
         {
-            ((UnkObj12D0F0 *)data_0025DC64)->Method12D178();
+            ((UnkObj12D0F0 *)data_0025DC64)->Destroy12D178();
             data_0025DC64 = 0;
         }
     }
@@ -413,10 +413,10 @@ struct UnkObj127310
     char pad00[0x30];
     f32 mField30; // 0x30
     f32 mField34; // 0x34
-    void Method127310(f32 fparg0, f32 fparg1);
+    void SetFields30And34_127310(f32 fparg0, f32 fparg1);
 };
 
-void UnkObj127310::Method127310(f32 fparg0, f32 fparg1)
+void UnkObj127310::SetFields30And34_127310(f32 fparg0, f32 fparg1)
 {
     this->mField30 = fparg0;
     this->mField34 = fparg1;

@@ -515,7 +515,7 @@ void func_00123920(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
 }
 
 // "player_hit_pickup" (the pickup side, "pickup_hit_player", does the work)
-void func_00123930(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
+void Nop123930(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
 {
 }
 
@@ -577,7 +577,7 @@ void func_00123980(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
 }
 
 // "player_hit_restart"
-void func_00123A40(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
+void Nop123A40(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
 {
 }
 
@@ -664,7 +664,7 @@ void func_00123AE8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
     }
 }
 
-void func_001416A0(void *); // 0x001416A0
+void Nop1416A0(void *); // 0x001416A0
 
 struct UnkSub11F_08
 {
@@ -761,7 +761,7 @@ int UnkObj11F::GetField1C()
 void func_0011F9F0(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
 {
     ((UnkObj11F *)other->mActorA8)->mField7C = 1;
-    func_001416A0(self->mActorA8);
+    Nop1416A0(self->mActorA8);
 }
 
 void func_0011FA18(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)

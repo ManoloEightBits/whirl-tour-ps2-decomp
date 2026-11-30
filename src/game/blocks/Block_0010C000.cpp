@@ -8,15 +8,15 @@ f32 func_0010E228()
     return 0.0f;
 }
 
-void func_0010E238()
+void Nop10E238()
 {
 }
 
-void func_0010E240()
+void Nop10E240()
 {
 }
 
-void func_0010E440()
+void Nop10E440()
 {
 }
 

@@ -6,7 +6,7 @@
 // Functions of 0x00140000..0x00143FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_00142400();         // 0x00142400
+void Action142428();         // 0x00142400
 void func_001A6368();         // 0x001A6368
 void func_001A6458();         // 0x001A6458
 int func_001A87E8();          // 0x001A87E8
@@ -16,80 +16,80 @@ void func_001A8C10(int, int); // 0x001A8C10
 void func_001A8D50();         // 0x001A8D50
 void MemFree1BD978(void *);   // 0x001BD978
 
-void func_00140A88()
+void Nop140A88()
 {
 }
 
-void func_001416A0(void *arg0)
+void Nop1416A0(void *arg0)
 {
 }
 
-void func_001416A8()
+void Nop1416A8()
 {
 }
 
-void func_001416B0()
+void Nop1416B0()
 {
 }
 
-void func_001416B8()
+void Nop1416B8()
 {
 }
 
 void UnkEffect::func_00141A18()
 {
-    func_00142400();
+    Action142428();
 }
 
 void func_001425E0(int, f32)
 {
 }
 
-void func_00142D70()
+void Action1A8C10At142D70()
 {
     func_001A8C10(1, 5);
 }
 
-void func_00142D90()
+void Action1A8C10At142D90()
 {
     func_001A8C10(0x18, 0x2F);
 }
 
-void func_001430E0(void *arg0)
+void FreeMem1430E0(void *arg0)
 {
     MemFree1BD978(arg0);
 }
 
-void func_001436B0()
+void Nop1436B0()
 {
 }
 
-void func_001436B8()
+void Action1A89F0()
 {
     func_001A89F0();
 }
 
-void func_001436D8()
+void Action1A8950()
 {
     func_001A8950();
 }
 
-int func_001436F8()
+int Action1A87E8()
 {
     return func_001A87E8() == 0;
 }
 
-void func_00143718()
+void Action1A6368()
 {
     func_001A6368();
 }
 
-void func_00143738()
+void Action1A6458()
 {
     func_001A6458();
 }
 
-void func_00143758()
+void Action1A8D50()
 {
     func_001A8D50();
 }
@@ -102,10 +102,10 @@ struct UnkObj140FF8
     char field_0x0[0x10];
     f32 mField10;                  // 0x10
 
-    void Method140FF8(f32 fparg0); // 0x00140FF8
+    void AddToField10_140FF8(f32 fparg0); // 0x00140FF8
 };
 
-void UnkObj140FF8::Method140FF8(f32 fparg0)
+void UnkObj140FF8::AddToField10_140FF8(f32 fparg0)
 {
     mField10 = (f32) (mField10 + fparg0);
 }
@@ -124,7 +124,7 @@ int UnkObj141140::GetField8()
     return mField8;
 }
 
-void UnkEffect::Method141A38(int arg1)
+void UnkEffect::SetOwnedBuffer141A38(int arg1)
 {
     mField24 = arg1;
     mField2C |= 0x20;
@@ -188,12 +188,12 @@ void func_00142368()
     }
 }
 
-void func_001424A0()
+void Action1424C8()
 {
     func_001424C8(data_0025E5DC);
 }
 
-void func_00142540()
+void Action142568()
 {
     func_00142568(data_0025E5DC);
 }
@@ -300,14 +300,6 @@ UnkRes143438 *func_00143438(UnkSrc143438 *arg0, int arg1, int arg2, int arg3)
     return res;
 }
 
-struct UnkEffect1424
-{
-    char pad00[0x24];
-    int mField24; // 0x24
-    char pad28[0x04];
-    int mField2C; // 0x2C
-};
-
 struct UnkObj142428
 {
     char pad00[0x20C];
@@ -316,10 +308,10 @@ struct UnkObj142428
 
 int func_001425E8();                  // 0x001425E8
 void func_00141860(int);              // 0x00141860
-void func_00141A50(UnkEffect1424 *);  // 0x00141A50
+void func_00141A50(UnkEffect *);  // 0x00141A50
 void func_001BB348(int, int);         // 0x001BB348
 
-int func_00142428(UnkObj142428 *arg0, UnkEffect1424 *arg1)
+int func_00142428(UnkObj142428 *arg0, UnkEffect *arg1)
 {
     int idx = func_001425E8();
     if (idx >= 0)
@@ -408,7 +400,7 @@ UnkEntry143078 *func_00143078(const char *arg0, int arg1, f32 arg2)
 void Release198F38(void *);     // 0x00198F38
 void func_00191E40(void *);    // 0x00191E40
 void __builtin_delete(void *); // 0x00100C08
-void func_00142400();          // 0x00142400
+void Action142428();          // 0x00142400
 
 void func_00140A40(void **arg0, int arg1)
 {
@@ -433,8 +425,8 @@ void func_00140FA8(UnkObj140FA8 *arg0, int arg1)
 
 void func_00141950(void *arg0, int arg1)
 {
-    ((UnkEffect1424 *)arg0)->mField2C |= 0x10;
-    func_00142400();
+    ((UnkEffect *)arg0)->mField2C |= 0x10;
+    Action142428();
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
@@ -457,7 +449,7 @@ void UnkEffect::func_001419A0(int arg1)
     if (func_001423A0(this) == 0 && arg1 != 0 && this != 0)
     {
         mField2C |= 0x10;
-        ((void (*)(void *))func_00142400)(this);
+        ((void (*)(void *))Action142428)(this);
         __builtin_delete(this);
     }
 }
@@ -514,13 +506,13 @@ void PlaySoundCRC141520(u32 crc)
 
 int func_00141028(u32, f32, f32); // 0x00141028
 
-void func_001414F8(u32 crc)
+void Action141028(u32 crc)
 {
     f32 vol = gGameCtx262250->mField378;
     func_00141028(crc, vol, vol);
 }
 
-void func_001436B0(); // 0x001436B0
+void Nop1436B0(); // 0x001436B0
 
 struct UnkObj141670
 {
@@ -533,7 +525,7 @@ void func_00141670(UnkObj141670 *arg0)
 {
     int *p = arg0->mPtr00;
     if (*p == 1)
-        ((void (*)(int, int *))func_001436B0)(arg0->mField08, p);
+        ((void (*)(int, int *))Nop1436B0)(arg0->mField08, p);
 }
 
 struct UnkTable1B9CA0;
@@ -545,7 +537,7 @@ struct UnkGlobal1418B8
     UnkTable1B9CA0 *mTable0C; // 0x0C
 };
 
-void func_001418B8(void (*cb)(int, int))
+void HashTableForEachGlobal1418B8(void (*cb)(int, int))
 {
     HashTableForEach1B9CA0(((UnkGlobal1418B8 *)data_0025E5E0)->mTable0C, cb);
 }
@@ -560,7 +552,7 @@ void func_001433C8(void *arg0)
     ((void (*)(int))func_001A6458)(func_00142E58(data_0025E5E0, arg0)->mField08);
 }
 
-void func_001430E0(void *);                    // 0x001430E0
+void FreeMem1430E0(void *);                    // 0x001430E0
 void func_001B9A98(int, int);                  // 0x001B9A98
 
 void func_00141220(int arg0)
@@ -578,14 +570,14 @@ void func_00141310(int arg0)
     int *p = func_001B9978(data_0025E5E0[3], arg0);
     if (p != 0)
     {
-        func_001430E0(p);
+        FreeMem1430E0(p);
         func_001B9A98(data_0025E5E0[3], arg0);
     }
 }
 
 void MemFree1BD978(void *); // 0x001BD978
 
-void func_00141A50(UnkEffect1424 *arg0)
+void func_00141A50(UnkEffect *arg0)
 {
     if (arg0->mField24 != 0)
     {
@@ -598,7 +590,7 @@ void func_00141A50(UnkEffect1424 *arg0)
         if (!(arg0->mField2C & 0x10) && arg0 != 0)
         {
             arg0->mField2C |= 0x10;
-            ((void (*)(void *))func_00142400)(arg0);
+            ((void (*)(void *))Action142428)(arg0);
             __builtin_delete(arg0);
         }
     }
@@ -639,9 +631,9 @@ void func_00142B80(int unused, UnkObj142B80 *arg1)
 int func_001425E8();                                                 // 0x001425E8
 int func_00141750(u32);                                              // 0x00141750
 void func_00141D38(void *, void *, int *, f32 *, f32 *, f32 *, f32 *); // 0x00141D38
-extern "C" void Method141A38__9UnkEffecti(UnkEffect *, int);         // 0x00141A38
-void func_001416B0();                                                // 0x001416B0
-void func_001416B8();                                                // 0x001416B8
+extern "C" void SetOwnedBuffer141A38__9UnkEffecti(UnkEffect *, int);         // 0x00141A38
+void Nop1416B0();                                                // 0x001416B0
+void Nop1416B8();                                                // 0x001416B8
 void func_001BB250(int, void *);                                     // 0x001BB250
 
 struct UnkObj1420E0
@@ -682,13 +674,13 @@ int func_001420E0(UnkObj1420E0 *arg0, UnkEffect *arg1)
                 int id = func_00141028(sp14->mField28, sp4 * sp8, sp4 * spC);
                 if (id != 0)
                 {
-                    Method141A38__9UnkEffecti(sp14, id);
+                    SetOwnedBuffer141A38__9UnkEffecti(sp14, id);
                     if (sp14->mField2C & 1)
                         func_00141670((UnkObj141670 *)sp14->mField24);
                     if (sp0 != 0)
-                        ((void (*)(int))func_001416B0)(sp14->mField24);
+                        ((void (*)(int))Nop1416B0)(sp14->mField24);
                     else
-                        ((void (*)(int))func_001416B8)(sp14->mField24);
+                        ((void (*)(int))Nop1416B8)(sp14->mField24);
                     goto add_item;
                 }
             }
@@ -709,7 +701,7 @@ add_item:
 }
 #endif
 
-void func_00142400(UnkEffect1424 *arg0)
+void Action142428(UnkEffect *arg0)
 {
     func_00142428((UnkObj142428 *)data_0025E5DC, arg0);
 }
@@ -839,7 +831,7 @@ void func_00141370(int arg0, int *arg1)
             int *p = func_001B9978(data_0025E5E0[3], arg0);
             if (p != 0)
             {
-                func_001430E0(p);
+                FreeMem1430E0(p);
                 func_001B9A98(data_0025E5E0[3], arg0);
             }
         }
@@ -864,7 +856,7 @@ void func_00141280(int arg0, const char *arg1, int arg2, f32 fparg0)
 void *FindFont1264A8(const char *); // 0x001264A8
 void *CreateTextObj198E48(void *, const char *, f32, f32, f32); // 0x00198E48
 
-int *func_001409F0(int *arg0)
+int *CreateBodyText1409F0(int *arg0)
 {
     *arg0 = (int)CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
     return arg0;

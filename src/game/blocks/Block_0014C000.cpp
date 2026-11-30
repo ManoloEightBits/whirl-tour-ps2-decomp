@@ -11,12 +11,12 @@ void func_001974D8();       // 0x001974D8
 int MemAlloc1BD958(int);     // 0x001BD958
 void MemFree1BD978(void *); // 0x001BD978
 
-void func_0014C198()
+void Action1974D8At14C198()
 {
     func_001974D8();
 }
 
-void func_0014C200()
+void Nop14C200()
 {
 }
 
@@ -26,20 +26,20 @@ void func_0014C208(void *arg0)
     func_00126138(0);
 }
 
-void func_0014C2B8()
+void Action1974D8At14C2B8()
 {
     func_001974D8();
 }
 
-void func_0014C3B8()
+void Nop14C3B8()
 {
 }
 
-void func_0014C4D8()
+void Nop14C4D8()
 {
 }
 
-void func_0014C4E0()
+void Nop14C4E0()
 {
 }
 
@@ -48,7 +48,7 @@ int func_0014C908(int arg0)
     return arg0 + 4;
 }
 
-int func_0014C920()
+int Return10_14C920()
 {
     return 0xA;
 }
@@ -65,7 +65,7 @@ int func_0014C9C0()
     return result;
 }
 
-void func_0014CAC8(void *arg0)
+void FreeMem14CAC8(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -75,22 +75,22 @@ int func_0014CAE8(int arg0)
     return arg0 + 0xC;
 }
 
-void func_0014E990(void *arg0)
+void FreeMem14E990(void *arg0)
 {
     MemFree1BD978(arg0);
 }
 
-void func_0014E9B0()
+void Action1974D8At14E9B0()
 {
     func_001974D8();
 }
 
-void func_0014EC80()
+void Action1974D8At14EC80()
 {
     func_001974D8();
 }
 
-void func_0014C2B8();    // 0x0014C2B8
+void Action1974D8At14C2B8();    // 0x0014C2B8
 void func_0016F630(int); // 0x0016F630
 struct UnkObj18BFA0;
 void func_0018BFA0(int, int, UnkObj18BFA0 *); // 0x0018BFA0
@@ -101,7 +101,7 @@ void func_001F48A0(int); // 0x001F48A0
 struct UnkObj14C1B8
 {
     char field_0x0[0x94];
-    int mField94;         // 0x94
+    int mState94;         // 0x94
 
     void Method14C1B8();  // 0x0014C1B8
 };
@@ -110,14 +110,14 @@ void UnkObj14C1B8::Method14C1B8()
 {
     int tmp;
 
-    tmp = mField94;
+    tmp = mState94;
     switch (tmp)                                /* irregular */
     {
     case 0x100:
-        mField94 = 0xF000;
+        mState94 = 0xF000;
         return;
     case 0xF000:
-        func_0014C2B8();
+        Action1974D8At14C2B8();
         break;
     }
 }
@@ -125,16 +125,16 @@ void UnkObj14C1B8::Method14C1B8()
 // UnkObj14E748 (0x0014E748): no RTTI; its layout is the fields these methods use.
 struct UnkObj14E748
 {
-    int mField0;                 // 0x0
+    int mMask0;                 // 0x0
     int mField4;                 // 0x4
 
-    void Method14E748(int arg1); // 0x0014E748
+    void SetSingleBit14E748(int arg1); // 0x0014E748
 };
 
-void UnkObj14E748::Method14E748(int arg1)
+void UnkObj14E748::SetSingleBit14E748(int arg1)
 {
     mField4 = 0;
-    mField0 = (int) (1 << arg1);
+    mMask0 = (int) (1 << arg1);
 }
 
 // UnkObj14EF90 (0x0014EF90): no RTTI; its layout is the fields these methods use.
@@ -218,12 +218,12 @@ int func_0014C910(int *arg0, int *arg1)
 void func_00126620(int, int, int, int); // 0x00126620
 void func_00197AB8(int);           // 0x00197AB8
 
-void func_0014C3C0(int arg0, int arg1)
+void Action197AB8At14C3C0(int arg0, int arg1)
 {
     func_00197AB8(arg1 + 4);
 }
 
-void func_0014F158(int arg0, int arg1, int arg2)
+void Action126620(int arg0, int arg1, int arg2)
 {
     func_00126620(arg1, arg0, arg2, 0);
 }
@@ -324,7 +324,7 @@ void Release198F38(void *);       // 0x00198F38
 void func_00191E40(void *);       // 0x00191E40
 void ArrayDestroy1BB168(int);     // 0x001BB168
 void CleanupDialog1309E0(void *); // 0x001309E0
-void func_0014CAC8(void *);       // 0x0014CAC8
+void FreeMem14CAC8(void *);       // 0x0014CAC8
 
 void func_0014C128(UnkObj14C128 *arg0)
 {
@@ -334,7 +334,7 @@ void func_0014C128(UnkObj14C128 *arg0)
     ArrayDestroy1BB168(arg0->mFieldC0);
     ArrayDestroy1BB168(arg0->mFieldBC);
     CleanupDialog1309E0(arg0->mFieldCC);
-    func_0014CAC8(arg0->mFieldD4);
+    FreeMem14CAC8(arg0->mFieldD4);
     MemFree1BD978(arg0);
     func_00126138(0);
 }
@@ -553,7 +553,7 @@ void func_00170508(void *, f32, f32, f32, f32);  // 0x00170508
 void func_001BB250(int, int *);                  // 0x001BB250
 int ArrayGetElement1BB098(void *, int);          // 0x001BB098
 void func_00126620(int, int, int, int);          // 0x00126620
-int func_001264F0(int);                          // 0x001264F0
+int Action182F88(int);                          // 0x001264F0
 extern "C" void *__builtin_new(unsigned int);
 int func_00168170(void *, int);                  // 0x00168170
 void func_001B3BE8(void *, int, int);            // 0x001B3BE8
@@ -593,7 +593,7 @@ void func_0014F858(UnkObj14EDD8 *arg0, int arg1, int arg2, int arg3)
 {
     Mat4x4f sp0;
     int sp40;
-    int info = func_001264F0(arg3);
+    int info = Action182F88(arg3);
     if (info != 0)
     {
         sp40 = func_00168170(__builtin_new(0x60), info);

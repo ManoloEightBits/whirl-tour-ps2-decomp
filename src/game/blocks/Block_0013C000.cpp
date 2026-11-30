@@ -13,17 +13,17 @@ struct UnkObj13F690
     char field_0x8[0x1A8];
     int mField1B0;               // 0x1B0
     char field_0x1B4[0x18];
-    int mField1CC;               // 0x1CC
+    int mTexture1CC;               // 0x1CC
 
-    void Method13F690(int arg1); // 0x0013F690
+    void SetField0ClearField4_13F690(int arg1); // 0x0013F690
     void SetField4(int v);    // 0x0013F6A0
-    void Method13F6A8();         // 0x0013F6A8
-    void Method13F6B0();         // 0x0013F6B0
+    void ClearField4();         // 0x0013F6A8
+    void IncField4();         // 0x0013F6B0
     int GetField1B0();           // 0x0013F6D0
-    void Method13F6D8();         // 0x0013F6D8
+    void CopyFrameToTexture13F6D8();         // 0x0013F6D8
 };
 
-void UnkObj13F690::Method13F690(int arg1)
+void UnkObj13F690::SetField0ClearField4_13F690(int arg1)
 {
     mField0 = arg1;
     mField4 = 0;
@@ -34,12 +34,12 @@ void UnkObj13F690::SetField4(int v)
     mField4 = v;
 }
 
-void UnkObj13F690::Method13F6A8()
+void UnkObj13F690::ClearField4()
 {
     mField4 = 0;
 }
 
-void UnkObj13F690::Method13F6B0()
+void UnkObj13F690::IncField4()
 {
     mField4 += 1;
 }
@@ -49,9 +49,9 @@ int UnkObj13F690::GetField1B0()
     return mField1B0;
 }
 
-void UnkObj13F690::Method13F6D8()
+void UnkObj13F690::CopyFrameToTexture13F6D8()
 {
-    glBindTexture(GL_TEXTURE_2D, mField1CC);
+    glBindTexture(GL_TEXTURE_2D, mTexture1CC);
     glCopyTexImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, 0x100, 0x100);
 }
 
@@ -78,7 +78,7 @@ int func_0013FA30(UnkNamed13FA30 **a, UnkNamed13FA30 **b)
     return strcmp((*a)->mName10, (*b)->mName10);
 }
 
-void func_0013FA58(int arg0, int arg1)
+void Action1BB250(int arg0, int arg1)
 {
     int value;
 

@@ -13,7 +13,7 @@
 struct UnkTrickList
 {
     int mUnlocked000[NUM_TRICKS];  // 0x000: 0 when the entry has lock "yes", else 1
-    int mSequence144[NUM_TRICKS];  // 0x144: func_00124280 of the "sequence" string, -1 if not listed
+    int mSequence144[NUM_TRICKS];  // 0x144: ParseTrickSequence124280 of the "sequence" string, -1 if not listed
 };
 
 // Score settings table at 0x0025A398 (filled by ParseTrickScores123CD0, keywords @0x0025A638).
@@ -57,7 +57,7 @@ struct UnkTrickDef
     int mReverseBs4C;      // 0x4C: "reversebs"
 };
 
-// 0x40-byte entry in the table at 0x0025C510 (accessed by func_001258F8, func_00125910).
+// 0x40-byte entry in the table at 0x0025C510 (accessed by func_001258F8, GetTrickSequenceLastStep125910).
 struct UnkTrickSeq
 {
     int mSteps00[16];      // 0x00 (mSteps00[1] is the step count)
@@ -81,44 +81,44 @@ struct UnkTrickState
 // Wrapper object at 0x00125F08..0x00125F18.
 struct UnkObj125F
 {
-    void Method125F08();   // 0x00125F08
-    void Method125F10();   // 0x00125F10
+    void Nop125F08();   // 0x00125F08
+    void Nop125F10();   // 0x00125F10
     void Action196110();   // 0x00125F18
 };
 
 void ParseTrickList1240F8(UnkParser *p, UnkTrickList *list, char *name); // 0x001240F8: a "tricklist" block
 
 f32 func_001255C8();                 // 0x001255C8: the adrenaline cap
-f32 func_001255D8();                 // 0x001255D8
-f32 func_001255E8();                 // 0x001255E8
-f32 func_001255F8();                 // 0x001255F8
-f32 func_00125608(u32 idx);          // 0x00125608
+f32 GetSickMeterDec1255D8();                 // 0x001255D8
+f32 GetAdrenalineMeterMax1255E8();                 // 0x001255E8
+f32 GetAdrenalineMeterDec1255F8();                 // 0x001255F8
+f32 GetSpinMultiplier125608(u32 idx);          // 0x00125608
 int func_00125630(int idx);          // 0x00125630
-int func_00125670(int idx);          // 0x00125670
-int func_001256B0(int idx);          // 0x001256B0
-f32 func_001256F0(u32 idx);          // 0x001256F0
+int GetTrickVariationBonus125670(int idx);          // 0x00125670
+int GetSickVariationBonus1256B0(int idx);          // 0x001256B0
+f32 GetTrickDegradationMultiplier1256F0(u32 idx);          // 0x001256F0
 int func_00125718(int arg0, f32 arg1); // 0x00125718
-int func_001257B8();                 // 0x001257B8
+int GetHealthBonus1257B8();                 // 0x001257B8
 int func_001257E0();                 // 0x001257E0
 int func_00125808();                 // 0x00125808
-int func_00125830();                 // 0x00125830
-int func_00125858();                 // 0x00125858
-int func_00125880(const char *name); // 0x00125880: index of the trick with this name, or -1
+int GetComboScore125830();                 // 0x00125830
+int GetComboKill125858();                 // 0x00125858
+int FindTrickByName125880(const char *name); // 0x00125880: index of the trick with this name, or -1
 UnkTrickSeq *func_001258F8(int idx); // 0x001258F8
-int func_00125910(int idx);          // 0x00125910
-const char *func_00125940(int idx);  // 0x00125940
+int GetTrickSequenceLastStep125910(int idx);          // 0x00125910
+const char *GetTrickName125940(int idx);  // 0x00125940
 int func_00125968(int idx);          // 0x00125968
 int func_00125998(int idx);          // 0x00125998
-int func_001259C8(int idx);          // 0x001259C8
-int func_001259F8(int idx);          // 0x001259F8
-f32 func_00125A28(int idx);          // 0x00125A28
-f32 func_00125A58(int idx);          // 0x00125A58
+int GetTrickScore1259C8(int idx);          // 0x001259C8
+int GetTrickPrev1259F8(int idx);          // 0x001259F8
+f32 GetTrickAngleFs125A28(int idx);          // 0x00125A28
+f32 GetTrickAngleBs125A58(int idx);          // 0x00125A58
 int func_00125A88(int idx);          // 0x00125A88
 int func_00125AB8(int idx);          // 0x00125AB8
-int func_00125AE8(int idx);          // 0x00125AE8
-int func_00125B18(int idx);          // 0x00125B18
+int GetTrickReverseFs125AE8(int idx);          // 0x00125AE8
+int GetTrickReverse125B18(int idx);          // 0x00125B18
 int func_00125B58(int idx);          // 0x00125B58
-int func_00125B88(int idx);          // 0x00125B88
+int GetTrickNext125B88(int idx);          // 0x00125B88
 int func_00125BB8(int idx);          // 0x00125BB8
 int func_00125BD0(int idx);          // 0x00125BD0
 int func_00125BE8(int idx);          // 0x00125BE8

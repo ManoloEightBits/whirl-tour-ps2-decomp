@@ -7,39 +7,39 @@ void func_001974D8(); // 0x001974D8
 void func_00197510(); // 0x00197510
 void func_0019A6F0(void *); // 0x0019A6F0
 
-void func_00144F18()
+void Nop144F18()
 {
 }
 
-void func_00145010()
+void Nop145010()
 {
 }
 
-void func_00145018()
+void Nop145018()
 {
 }
 
-void func_001456E8()
-{
-    func_001974D8();
-}
-
-void func_00145B20()
+void Action1974D8At1456E8()
 {
     func_001974D8();
 }
 
-void func_00145B40()
+void Action1974D8At145B20()
+{
+    func_001974D8();
+}
+
+void Action197510()
 {
     func_00197510();
 }
 
-void func_00145B60(void *arg0)
+void Action19A6F0(void *arg0)
 {
     func_0019A6F0(arg0);
 }
 
-void func_001461C0()
+void Action1974D8At1461C0()
 {
     func_001974D8();
 }
@@ -48,7 +48,7 @@ void func_001461C0()
 // literals, variables are data_<addr> in config/symbols.txt.
 
 void func_00197AB8(int); // 0x00197AB8
-void func_00145B20();    // 0x00145B20
+void Action1974D8At145B20();    // 0x00145B20
 
 struct UnkPad145930
 {
@@ -61,33 +61,33 @@ extern UnkPad145930 *gFEPad2659B0;
 struct UnkObj145930
 {
     char pad00[0x94];
-    int mField94; // 0x94
+    int mSelection94; // 0x94
     char pad98[0x10];
-    int mFieldA8; // 0xA8
+    int mStateA8; // 0xA8
 };
 
-void func_00144F20(int arg0, int arg1)
+void Action197AB8At144F20(int arg0, int arg1)
 {
     func_00197AB8(arg1 + 4);
 }
 
-void func_00145930(UnkObj145930 *arg0)
+void UpdateSelectionState145930(UnkObj145930 *arg0)
 {
-    switch (arg0->mFieldA8)
+    switch (arg0->mStateA8)
     {
     case 0x100:
-        arg0->mFieldA8 = 0x200;
+        arg0->mStateA8 = 0x200;
         return;
     case 0x200:
         if (gFEPad2659B0->mField20 & 0x10000000)
-            arg0->mField94++;
+            arg0->mSelection94++;
         if (gFEPad2659B0->mField20 & 0x40000000)
-            arg0->mField94--;
+            arg0->mSelection94--;
         if (gFEPad2659B0->mField1C & 0x80000)
-            arg0->mFieldA8 = 0xF000;
+            arg0->mStateA8 = 0xF000;
         break;
     case 0xF000:
-        ((void (*)(void *, void *))func_00145B20)(arg0, arg0);
+        ((void (*)(void *, void *))Action1974D8At145B20)(arg0, arg0);
         break;
     }
 }
@@ -101,7 +101,7 @@ struct UnkObj145618
 void CleanupDialog1309E0(void *); // 0x001309E0
 void MemFree1BD978(void *);       // 0x001BD978
 
-void func_00145618(UnkObj145618 *arg0)
+void DestroyWithDialog145618(UnkObj145618 *arg0)
 {
     CleanupDialog1309E0(arg0->mField9C);
     MemFree1BD978(arg0);
@@ -115,7 +115,7 @@ struct UnkObj145A00
     void *mFieldA4; // 0xA4
 };
 
-void func_00145A00(UnkObj145A00 *arg0)
+void DestroyWithRelease145A00(UnkObj145A00 *arg0)
 {
     Release198F38(arg0->mFieldA4);
     MemFree1BD978(arg0);
@@ -130,7 +130,7 @@ struct UnkObj146148
     char pad00[0x94];
     void *mField94;     // 0x94
     char pad98[0x4];
-    int mArr9C[7];      // 0x9C
+    int mPickupDefs9C[7];      // 0x9C
     void *mArrB8[7];    // 0xB8
     void *mFieldD4;     // 0xD4
     int mStateD8;       // 0xD8
@@ -154,7 +154,7 @@ int func_00126068();                            // 0x00126068
 int FindPickupDef(const char *);                // 0x00126518
 void *func_00119AF8(int);                       // 0x00119AF8
 int UpdateDialog130760(void *, struct FEPad *, int); // 0x00130760
-void func_001461C0();                           // 0x001461C0
+void Action1974D8At1461C0();                           // 0x001461C0
 extern const char *data_0025E670[];
 
 void QueueAssetsForState145DC8(UnkObj146148 *arg0)
@@ -187,7 +187,7 @@ void QueueAssetsForState145DC8(UnkObj146148 *arg0)
         for (u32 i = 0; i < 7; i++)
         {
             int def = FindPickupDef(data_0025E670[i]);
-            arg0->mArr9C[i] = def;
+            arg0->mPickupDefs9C[i] = def;
             if (def != 0)
                 arg0->mArrB8[i] = func_00119AF8(def);
         }
@@ -199,7 +199,7 @@ void QueueAssetsForState145DC8(UnkObj146148 *arg0)
             arg0->mStateD8 = state;
         break;
     case 0xF000:
-        ((void (*)(UnkObj146148 *))func_001461C0)(arg0);
+        ((void (*)(UnkObj146148 *))Action1974D8At1461C0)(arg0);
         break;
     }
 }

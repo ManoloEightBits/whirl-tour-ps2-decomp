@@ -454,7 +454,7 @@ struct UnkActor11A
     void Action1B88B0();                      // 0x0011A590
     void Action1B89E0(int enable);            // 0x0011A5B0
     void CopyFrom11A5D0(UnkActor11A *other);  // 0x0011A5D0
-    void Method11A818();                      // 0x0011A818
+    void Nop11A818();                      // 0x0011A818
 };
 
 UnkPair84 *UnkActor11A::GetDefPair84(int idx)
@@ -661,7 +661,7 @@ void UnkActor11A::CopyFrom11A5D0(UnkActor11A *other)
     func_001B8A38(mAnim50, other->mAnim50);
 }
 
-void UnkActor11A::Method11A818()
+void UnkActor11A::Nop11A818()
 {
 }
 

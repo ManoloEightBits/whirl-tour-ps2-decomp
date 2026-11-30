@@ -9,16 +9,16 @@
 
 void func_0010EF48(); // 0x0010EF48
 
-void func_00110000()
+void Action10EF48()
 {
     func_0010EF48();
 }
 
-void func_00112150()
+void Nop112150()
 {
 }
 
-void func_00112158()
+void Nop112158()
 {
 }
 
@@ -42,26 +42,26 @@ void UnkObj110020::Method110020()
 struct UnkObj111EB8
 {
     char field_0x0[0x68];
-    int mField68;         // 0x68
+    int mFlag68;         // 0x68
 
-    void Method111EB8();  // 0x00111EB8
-    void Method111EC8();  // 0x00111EC8
+    void SetFlag68();  // 0x00111EB8
+    void ClearFlag68();  // 0x00111EC8
     int GetField68();     // 0x00111ED0
 };
 
-void UnkObj111EB8::Method111EB8()
+void UnkObj111EB8::SetFlag68()
 {
-    mField68 = 1;
+    mFlag68 = 1;
 }
 
-void UnkObj111EB8::Method111EC8()
+void UnkObj111EB8::ClearFlag68()
 {
-    mField68 = 0;
+    mFlag68 = 0;
 }
 
 int UnkObj111EB8::GetField68()
 {
-    return mField68;
+    return mFlag68;
 }
 
 void func_00136C20(int, f32); // 0x00136C20
@@ -94,7 +94,7 @@ struct UnkObj1121A0
     int mField70; // 0x70
 };
 
-void func_001121A0(int, UnkObj1121A0 *arg1)
+void Action1BCAC0At1121A0(int, UnkObj1121A0 *arg1)
 {
     if (arg1->mField70 != 0)
         func_001BCAC0(arg1->mField70);

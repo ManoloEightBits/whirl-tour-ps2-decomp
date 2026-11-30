@@ -2,7 +2,7 @@
 #include "game/Tricks.h"
 
 extern UnkKeyword data_0025DC28[]; // "trickscores", "scoring", "trick", "/trickscores", "tricklist", "/tricklist"
-int func_00124280(const char *sequence);  // 0x00124280: parses a "sequence" string
+int ParseTrickSequence124280(const char *sequence);  // 0x00124280: parses a "sequence" string
 extern "C" void func_00124A28(void *, ...);
 void *FindPickupDef(const char *);
 void DrawModel196110(void *model); // 0x00196110
@@ -150,25 +150,25 @@ f32 func_001255C8()
 }
 
 // 0x001255D8
-f32 func_001255D8()
+f32 GetSickMeterDec1255D8()
 {
     return data_0025A398.mSickDec04;
 }
 
 // 0x001255E8
-f32 func_001255E8()
+f32 GetAdrenalineMeterMax1255E8()
 {
     return data_0025A398.mAdrenalineMax08;
 }
 
 // 0x001255F8
-f32 func_001255F8()
+f32 GetAdrenalineMeterDec1255F8()
 {
     return data_0025A398.mAdrenalineDec0C;
 }
 
 // 0x00125608
-f32 func_00125608(u32 idx)
+f32 GetSpinMultiplier125608(u32 idx)
 {
     u32 maxIdx = data_0025A398.mSpinMultCount10 - 1;
     if (idx < maxIdx)
@@ -189,7 +189,7 @@ int func_00125630(int idx)
 }
 
 // 0x00125670
-int func_00125670(int idx)
+int GetTrickVariationBonus125670(int idx)
 {
     u32 maxIdx = data_0025A398.mTrickVarCount108 - 1;
     if ((u32)idx < maxIdx)
@@ -198,7 +198,7 @@ int func_00125670(int idx)
 }
 
 // 0x001256B0
-int func_001256B0(int idx)
+int GetSickVariationBonus1256B0(int idx)
 {
     u32 maxIdx = data_0025A398.mSickVarCount184 - 1;
     if ((u32)idx < maxIdx)
@@ -208,7 +208,7 @@ int func_001256B0(int idx)
 #endif
 
 // 0x001256F0
-f32 func_001256F0(u32 idx)
+f32 GetTrickDegradationMultiplier1256F0(u32 idx)
 {
     u32 maxIdx = data_0025A398.mTrickDegradCount200 - 1;
     if (idx < maxIdx)
@@ -241,7 +241,7 @@ int func_00125718(int arg0, f32 arg1)
 }
 
 // 0x001257B8
-int func_001257B8()
+int GetHealthBonus1257B8()
 {
     return (int)data_0025A624;
 }
@@ -259,26 +259,26 @@ int func_00125808()
 }
 
 // 0x00125830
-int func_00125830()
+int GetComboScore125830()
 {
     return (int)data_0025A630;
 }
 
 // 0x00125858
-int func_00125858()
+int GetComboKill125858()
 {
     return (int)data_0025A634;
 }
 #endif
 
 // 0x00125880
-int func_00125880(const char *name)
+int FindTrickByName125880(const char *name)
 {
     int found = -1;
     int i = 0;
     do
     {
-        if (strcmp(func_00125940(i), name) == 0)
+        if (strcmp(GetTrickName125940(i), name) == 0)
             found = i;
         i++;
     } while (found == -1 && i < NUM_TRICKS);
@@ -292,13 +292,13 @@ UnkTrickSeq *func_001258F8(int idx)
 }
 
 // 0x00125910
-int func_00125910(int idx)
+int GetTrickSequenceLastStep125910(int idx)
 {
     return data_0025C510[idx].mSteps00[data_0025C510[idx].mSteps00[1] + 1];
 }
 
 // 0x00125940
-const char *func_00125940(int idx)
+const char *GetTrickName125940(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
         return data_0025ABC0[idx].mName00;
@@ -322,7 +322,7 @@ int func_00125998(int idx)
 }
 
 // 0x001259C8
-int func_001259C8(int idx)
+int GetTrickScore1259C8(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
         return data_0025ABC0[idx].mScore28;
@@ -330,7 +330,7 @@ int func_001259C8(int idx)
 }
 
 // 0x001259F8
-int func_001259F8(int idx)
+int GetTrickPrev1259F8(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
         return data_0025ABC0[idx].mPrev44;
@@ -338,7 +338,7 @@ int func_001259F8(int idx)
 }
 
 // 0x00125A28
-f32 func_00125A28(int idx)
+f32 GetTrickAngleFs125A28(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
         return data_0025ABC0[idx].mAngleFs2C;
@@ -346,7 +346,7 @@ f32 func_00125A28(int idx)
 }
 
 // 0x00125A58
-f32 func_00125A58(int idx)
+f32 GetTrickAngleBs125A58(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
         return data_0025ABC0[idx].mAngleBs30;
@@ -370,7 +370,7 @@ int func_00125AB8(int idx)
 }
 
 // 0x00125AE8
-int func_00125AE8(int idx)
+int GetTrickReverseFs125AE8(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
         return data_0025ABC0[idx].mReverseFs48;
@@ -386,7 +386,7 @@ int func_00125B58(int idx)
 }
 
 // 0x00125B88
-int func_00125B88(int idx)
+int GetTrickNext125B88(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
         return data_0025ABC0[idx].mNext40;
@@ -394,7 +394,7 @@ int func_00125B88(int idx)
 }
 
 // 0x00125B18
-int func_00125B18(int idx)
+int GetTrickReverse125B18(int idx)
 {
     if ((u32)idx < NUM_TRICKS)
     {
@@ -618,12 +618,12 @@ int func_00125E50(s8 *arg0, u32 arg1)
 }
 
 // 0x00125F08
-void UnkObj125F::Method125F08()
+void UnkObj125F::Nop125F08()
 {
 }
 
 // 0x00125F10
-void UnkObj125F::Method125F10()
+void UnkObj125F::Nop125F10()
 {
 }
 
@@ -697,8 +697,8 @@ void ParseTrickList1240F8(UnkParser *p, UnkTrickList *list, char *name)
             p->ReadString1C2C78("name", trick);
             p->ReadString1C2C78("sequence", sequence);
             p->ReadString1C2C78("lock", lock);
-            int seq = func_00124280(sequence);
-            int idx = func_00125880(trick);
+            int seq = ParseTrickSequence124280(sequence);
+            int idx = FindTrickByName125880(trick);
             if (idx >= 0)
             {
                 list->mSequence144[idx] = seq;

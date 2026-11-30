@@ -3,7 +3,7 @@
 // Functions of 0x0012C000..0x0012FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_0012E5F8()
+void Nop12E5F8()
 {
 }
 
@@ -20,25 +20,25 @@ void MemFree1BD978(void *); // 0x001BD978
 // UnkObj12D0F0 (0x0012D0F0..0x0012D178): no RTTI; its layout is the fields these methods use.
 struct UnkObj12D0F0
 {
-    int mField0;         // 0x0
-    int mField4;         // 0x4
+    int mArray0;         // 0x0
+    int mArray4;         // 0x4
 
-    void Method12D0F0(); // 0x0012D0F0
-    void Method12D178(); // 0x0012D178
+    void ClearArrays12D0F0(); // 0x0012D0F0
+    void Destroy12D178(); // 0x0012D178
 };
 
-void UnkObj12D0F0::Method12D0F0()
+void UnkObj12D0F0::ClearArrays12D0F0()
 {
-    func_001BB128(mField0);
-    func_001BB128(mField4);
+    func_001BB128(mArray0);
+    func_001BB128(mArray4);
 }
 
-void UnkObj12D0F0::Method12D178()
+void UnkObj12D0F0::Destroy12D178()
 {
-    func_001BB128(mField0);
-    func_001BB128(mField4);
-    ArrayDestroy1BB168(mField0);
-    ArrayDestroy1BB168(mField4);
+    func_001BB128(mArray0);
+    func_001BB128(mArray4);
+    ArrayDestroy1BB168(mArray0);
+    ArrayDestroy1BB168(mArray4);
     MemFree1BD978(this);
 }
 
@@ -46,27 +46,27 @@ void UnkObj12D0F0::Method12D178()
 struct UnkObj12E408
 {
     char field_0x0[0xD0];
-    int mFieldD0;         // 0xD0
+    int mFlagsD0;         // 0xD0
     char field_0xD4[0x4];
     int mFieldD8;         // 0xD8
     int mFieldDC;         // 0xDC
 
-    int Method12E408();   // 0x0012E408
-    int Method12E428();   // 0x0012E428
+    int GetFieldDCIfFlag2_12E408();   // 0x0012E408
+    int GetFieldD8IfFlag1_12E428();   // 0x0012E428
 };
 
-int UnkObj12E408::Method12E408()
+int UnkObj12E408::GetFieldDCIfFlag2_12E408()
 {
-    if (mFieldD0 & 2)
+    if (mFlagsD0 & 2)
     {
         return mFieldDC;
     }
     return 0;
 }
 
-int UnkObj12E408::Method12E428()
+int UnkObj12E408::GetFieldD8IfFlag1_12E428()
 {
-    if (mFieldD0 & 1)
+    if (mFlagsD0 & 1)
     {
         return mFieldD8;
     }
@@ -91,12 +91,12 @@ void UnkObj12E7D8::Method12E7D8()
 struct UnkObj12F188
 {
     char field_0x0[0x94];
-    int mField94;                // 0x94
+    int mFlags94;                // 0x94
     int mField98;                // 0x98
 
     int GetField98();            // 0x0012F188
-    void Method12F190(int arg1); // 0x0012F190
-    void Method12F1A0(int arg1); // 0x0012F1A0
+    void AddFlags12F190(int arg1); // 0x0012F190
+    void RemoveFlags12F1A0(int arg1); // 0x0012F1A0
 };
 
 int UnkObj12F188::GetField98()
@@ -104,14 +104,14 @@ int UnkObj12F188::GetField98()
     return mField98;
 }
 
-void UnkObj12F188::Method12F190(int arg1)
+void UnkObj12F188::AddFlags12F190(int arg1)
 {
-    mField94 |= arg1;
+    mFlags94 |= arg1;
 }
 
-void UnkObj12F188::Method12F1A0(int arg1)
+void UnkObj12F188::RemoveFlags12F1A0(int arg1)
 {
-    mField94 &= ~arg1;
+    mFlags94 &= ~arg1;
 }
 
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
@@ -142,8 +142,8 @@ UnkObj12D0F0 *func_0012D120()
     UnkObj12D0F0 *p = (UnkObj12D0F0 *)MemAlloc1BD958(8);
     if (p != 0)
     {
-        p->mField0 = (int)ArrayCreate1BB0E0(0x10);
-        p->mField4 = (int)ArrayCreate1BB0E0(0xC);
+        p->mArray0 = (int)ArrayCreate1BB0E0(0x10);
+        p->mArray4 = (int)ArrayCreate1BB0E0(0xC);
         func_0012D1C0(p);
     }
     return p;
@@ -335,7 +335,7 @@ void func_0012E7F8(int unused, UnkObj12E7F8 *arg1)
     arg1->mField00->Destroy();
     if (arg1->mField08 != 0)
         MemFree1BD978(arg1->mField08);
-    func_001984B8(arg1->mField18, (int)(void *)func_0012E5F8);
+    func_001984B8(arg1->mField18, (int)(void *)Nop12E5F8);
 }
 
 void *MemAlloc1BD958(int); // 0x001BD958

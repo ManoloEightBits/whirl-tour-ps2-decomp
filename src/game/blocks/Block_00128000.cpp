@@ -6,16 +6,16 @@
 
 void DestroyGameCtx154C58(); // 0x00154C58
 
-void func_001285A8()
+void Nop1285A8()
 {
 }
 
-void func_00128CC0(char *arg0, const char *arg1)
+void StrCopy128CC0(char *arg0, const char *arg1)
 {
     strcpy(arg0 + 0x24, arg1);
 }
 
-void func_00128D38(char *arg0, const char *arg1)
+void StrCopy128D38(char *arg0, const char *arg1)
 {
     strcpy(arg0 + 0xA4, arg1);
 }
@@ -28,11 +28,11 @@ void func_00128ED8(char *arg0, int arg1, const char *arg2)
     }
 }
 
-void func_00129138()
+void Nop129138()
 {
 }
 
-void func_00129CB8()
+void DestroyGameCtxWrap129CB8()
 {
     DestroyGameCtx154C58();
 }
@@ -249,18 +249,18 @@ void func_00129108(UnkObj129108 *arg0, int *arg1)
 struct UnkObj128DE8
 {
     char pad00[0x18A8];
-    int mField18A8; // 0x18A8
-    int mArr18AC[1]; // 0x18AC
-    void Method128DE8(int arg1);
+    int mCount18A8; // 0x18A8
+    int mItems18AC[1]; // 0x18AC
+    void PushBack128DE8(int arg1);
 };
 
-void UnkObj128DE8::Method128DE8(int arg1)
+void UnkObj128DE8::PushBack128DE8(int arg1)
 {
     int temp_v1;
 
-    temp_v1 = this->mField18A8;
-    this->mArr18AC[temp_v1] = arg1;
-    this->mField18A8 = (int) (temp_v1 + 1);
+    temp_v1 = this->mCount18A8;
+    this->mItems18AC[temp_v1] = arg1;
+    this->mCount18A8 = (int) (temp_v1 + 1);
 }
 
 int HashStringCRC32(const char *);        // 0x001B1CD0
@@ -464,12 +464,12 @@ void func_00128E78(UnkObj128E78 *arg0, int arg1, const char *arg2)
 void func_00127848(int, int, int);
 void func_001279C0(int, int, int);
 
-void func_00128928(int arg0, int arg1, int arg2, int arg3)
+void Action127848(int arg0, int arg1, int arg2, int arg3)
 {
     func_00127848(arg1, arg2, arg3);
 }
 
-void func_00128A90(int arg0, int arg1, int arg2, int arg3)
+void Action1279C0(int arg0, int arg1, int arg2, int arg3)
 {
     func_001279C0(arg1, arg2, arg3);
 }

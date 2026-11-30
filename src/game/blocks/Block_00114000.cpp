@@ -5,22 +5,22 @@
 
 void func_00115D70(int, int); // 0x00115D70
 
-int func_00115E38()
+int ReturnZero115E38()
 {
     return 0;
 }
 
-int func_00115E40()
+int ReturnZero115E40()
 {
     return 0;
 }
 
-void func_001161E0()
+void Action115D70At1161E0()
 {
     func_00115D70(1, 0xFFFF);
 }
 
-void func_00116200()
+void Action115D70At116200()
 {
     func_00115D70(0, 0xFFFF);
 }

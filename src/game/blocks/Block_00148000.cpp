@@ -5,7 +5,7 @@
 
 void func_001974D8(); // 0x001974D8
 
-void func_00149258()
+void Action1974D8At149258()
 {
     func_001974D8();
 }

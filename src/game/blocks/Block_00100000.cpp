@@ -8,26 +8,26 @@ void func_001017A8(void *); // 0x001017A8
 void func_001A4DA8();       // 0x001A4DA8
 void MemFree1BD978(void *); // 0x001BD978
 
-void func_00100B20()
+void Action1A4DA8()
 {
     func_001A4DA8();
 }
 
-void func_00100B70()
+void Nop100B70()
 {
 }
 
-void func_00101768()
+void Action101250()
 {
     func_00101250();
 }
 
-void func_00101788(void *arg0)
+void Action1017A8(void *arg0)
 {
     func_001017A8(arg0);
 }
 
-void func_001033C0(void *arg0)
+void FreeMem1033C0(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -39,12 +39,12 @@ void func_00103068(int, int); // 0x00103068
 void func_00103198(int);      // 0x00103198
 extern int data_00259540;
 
-void func_00103040(int arg0)
+void Action103068(int arg0)
 {
     func_00103068(data_00259540, arg0);
 }
 
-void func_00103170()
+void Action103198()
 {
     if (data_00259540 != 0)
     {
@@ -175,7 +175,7 @@ struct UnkObj101C60
 void func_00102338(int, f32);   // 0x00102338
 void func_001BB250(int, int *); // 0x001BB250
 
-void func_00101C60(UnkObj101C60 *arg0)
+void SetFlag1000_101C60(UnkObj101C60 *arg0)
 {
     arg0->mSubA8->mFlags18 |= 0x1000;
 }
@@ -248,7 +248,7 @@ void func_00102D68(UnkObj102D68 *arg0, UnkElem102D68 *arg1, int arg2)
     }
 }
 
-void func_00100B40(void (*fn)())
+void CallForever100B40(void (*fn)())
 {
     while (1)
     {
@@ -299,7 +299,7 @@ struct UnkObj10BFF8
     u8 mField13;
 };
 
-void func_0010BFF8(UnkObj10BFF8 *arg0)
+void ClearFields10BFF8(UnkObj10BFF8 *arg0)
 {
     arg0->mField0 = 0;
     arg0->mField4 = 0;

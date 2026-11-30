@@ -4,16 +4,16 @@
 // Names are address based; move each function to its file once its TU is identified.
 
 void func_001562E8();    // 0x001562E8
-void func_00136FB8();    // 0x00136FB8
+void Nop136FB8();    // 0x00136FB8
 void func_001BDCF8(void *, f32); // 0x001BDCF8
 void func_001BDE60(int); // 0x001BDE60
 
-void func_00135B58()
+void Action1562E8()
 {
     func_001562E8();
 }
 
-void func_00136C50(int arg0, f32 dt)
+void Action1BDCF8(int arg0, f32 dt)
 {
     func_001BDCF8((void *)(arg0 + 0xC), dt);
 }
@@ -26,23 +26,23 @@ struct UnkObj136FD8
 
 void func_001BCAC0(int); // 0x001BCAC0
 
-void func_00136FD8(int unused, UnkObj136FD8 *arg1)
+void Action1BCAC0At136FD8(int unused, UnkObj136FD8 *arg1)
 {
     int p = arg1->mField70;
     if (p != 0)
         func_001BCAC0(p);
 }
 
-void func_00136C70(int arg0)
+void Action1BDE60(int arg0)
 {
     func_001BDE60(arg0 + 0xC);
 }
 
-void func_00136FB8()
+void Nop136FB8()
 {
 }
 
-void func_00136FD0()
+void Nop136FD0()
 {
 }
 
@@ -52,65 +52,65 @@ void func_001BCAC0(int); // 0x001BCAC0
 struct UnkObj135A50
 {
     char field_0x0[0xC4];
-    int mFieldC4;          // 0xC4
-    int mFieldC8;          // 0xC8
-    int mFieldCC;          // 0xCC
+    int mFlagC4;          // 0xC4
+    int mFlagC8;          // 0xC8
+    int mFlagCC;          // 0xCC
     char field_0xD0[0x44];
-    int mField114;         // 0x114
+    int mFlag114;         // 0x114
 
-    void Method135A50();   // 0x00135A50
-    void Method135A60();   // 0x00135A60
-    void Method135AD8();   // 0x00135AD8
-    void Method135B48();   // 0x00135B48
+    void SetFlagC4();   // 0x00135A50
+    void SetFlagC8();   // 0x00135A60
+    void SetFlagCC();   // 0x00135AD8
+    void SetFlag114();   // 0x00135B48
 };
 
-void UnkObj135A50::Method135A50()
+void UnkObj135A50::SetFlagC4()
 {
-    mFieldC4 = 1;
+    mFlagC4 = 1;
 }
 
-void UnkObj135A50::Method135A60()
+void UnkObj135A50::SetFlagC8()
 {
-    mFieldC8 = 1;
+    mFlagC8 = 1;
 }
 
-void UnkObj135A50::Method135AD8()
+void UnkObj135A50::SetFlagCC()
 {
-    mFieldCC = 1;
+    mFlagCC = 1;
 }
 
-void UnkObj135A50::Method135B48()
+void UnkObj135A50::SetFlag114()
 {
-    mField114 = 1;
+    mFlag114 = 1;
 }
 
 // UnkObj136B90 (0x00136B90): no RTTI; its layout is the fields these methods use.
 struct UnkObj136B90
 {
-    f32 mField0;                                           // 0x0
-    f32 mField4;                                           // 0x4
-    f32 mField8;                                           // 0x8
-    f32 mFieldC;                                           // 0xC
-    f32 mField10;                                          // 0x10
-    f32 mField14;                                          // 0x14
+    f32 mFrom0;                                           // 0x0
+    f32 mTo4;                                           // 0x4
+    f32 mDuration8;                                           // 0x8
+    f32 mRateC;                                           // 0xC
+    f32 mElapsed10;                                          // 0x10
+    f32 mCurrent14;                                          // 0x14
 
-    void Method136B90(f32 fparg0, f32 fparg1, f32 fparg2); // 0x00136B90
+    void SetRamp136B90(f32 fparg0, f32 fparg1, f32 fparg2); // 0x00136B90
 };
 
-void UnkObj136B90::Method136B90(f32 fparg0, f32 fparg1, f32 fparg2)
+void UnkObj136B90::SetRamp136B90(f32 fparg0, f32 fparg1, f32 fparg2)
 {
-    mField10 = 0.0f;
-    mField0 = fparg0;
-    mField4 = fparg1;
-    mField8 = fparg2;
-    mField14 = fparg0;
-    if (fparg2 != mField10)
+    mElapsed10 = 0.0f;
+    mFrom0 = fparg0;
+    mTo4 = fparg1;
+    mDuration8 = fparg2;
+    mCurrent14 = fparg0;
+    if (fparg2 != mElapsed10)
     {
-        mFieldC = (f32) ((fparg1 - fparg0) / fparg2);
+        mRateC = (f32) ((fparg1 - fparg0) / fparg2);
         return;
     }
-    mField14 = fparg1;
-    mFieldC = (f32) (fparg1 - fparg0);
+    mCurrent14 = fparg1;
+    mRateC = (f32) (fparg1 - fparg0);
 }
 
 // UnkObj136D78 (0x00136D78): no RTTI; its layout is the fields these methods use.
@@ -135,7 +135,7 @@ struct UnkObj136FC0
 
 void func_00136FC0(UnkObj136FC0 *arg0)
 {
-    arg0->mField08 = (void *)func_00136FB8;
+    arg0->mField08 = (void *)Nop136FB8;
 }
 
 struct UnkSub137818
@@ -187,20 +187,20 @@ void func_00136E80(UnkObj136E80 *arg0)
 struct UnkObj136D98
 {
     char pad00[0x24];
-    u32 mField24; // 0x24
-    int mArr28[1]; // 0x28
-    void Method136D98(int arg1);
+    u32 mCount24; // 0x24
+    int mItems28[1]; // 0x28
+    void PushBack3_136D98(int arg1);
 };
 
-void UnkObj136D98::Method136D98(int arg1)
+void UnkObj136D98::PushBack3_136D98(int arg1)
 {
     u32 temp_v1;
 
-    temp_v1 = this->mField24;
+    temp_v1 = this->mCount24;
     if (temp_v1 < 3U)
     {
-        this->mArr28[temp_v1] = arg1;
-        this->mField24 = (u32) (temp_v1 + 1);
+        this->mItems28[temp_v1] = arg1;
+        this->mCount24 = (u32) (temp_v1 + 1);
     }
 }
 

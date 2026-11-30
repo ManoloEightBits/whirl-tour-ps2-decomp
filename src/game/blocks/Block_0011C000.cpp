@@ -9,10 +9,10 @@ struct UnkObj11F568
     char field_0x0[0x20];
     int mField20;                // 0x20
 
-    void Method11F568(int arg1); // 0x0011F568
+    void SetField20FromOneBased11F568(int arg1); // 0x0011F568
 };
 
-void UnkObj11F568::Method11F568(int arg1)
+void UnkObj11F568::SetField20FromOneBased11F568(int arg1)
 {
     mField20 = (int) (arg1 - 1);
 }

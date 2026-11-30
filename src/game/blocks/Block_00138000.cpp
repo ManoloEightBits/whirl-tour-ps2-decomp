@@ -7,19 +7,19 @@
 
 void func_0013B300(); // 0x0013B300
 
-void func_00138918()
+void Nop138918()
 {
 }
 
-void func_00138920()
+void Nop138920()
 {
 }
 
-void func_00138928()
+void Nop138928()
 {
 }
 
-void func_0013B2E0()
+void Action13B300()
 {
     func_0013B300();
 }
@@ -114,10 +114,10 @@ struct UnkObj139720
     int mField00; // 0x00
     int mField04; // 0x04
     int mField08; // 0x08
-    void Method139720();
+    void ClearFields0_4_8_139720();
 };
 
-void UnkObj139720::Method139720()
+void UnkObj139720::ClearFields0_4_8_139720()
 {
     mField00 = 0;
     mField04 = 0;
