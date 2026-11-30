@@ -167,3 +167,36 @@ void func_0024B260(int arg0, int arg1, int arg2)
     func_0024AF70(arg0, arg1, arg2, 0, -1);
 }
 
+
+union UnkFloatBits249330 { float f; unsigned u; };
+
+// |x| through the integer register, as the game does; plain unions and pointer casts add a register copy.
+float func_00249330(float x)
+{
+    unsigned u;
+    asm volatile("mfc1 %0,%1" : "=r"(u) : "f"(x));
+    u &= 0x7FFFFFFF;
+    float r;
+    asm("mtc1 %1,%0" : "=f"(r) : "r"(u));
+    return r;
+}
+
+#ifdef NON_MATCHING
+// 0x00249378: 7 of 9 words differ (game moves the bits mfc1 $v1 then daddu $v0; union, pointer cast and asm forms tried)
+unsigned func_00249378(float x)
+{
+    UnkFloatBits249330 a;
+    a.f = x;
+    return (0x7F800000 - (a.u & 0x7FFFFFFF)) >> 31;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00249350: same shape as 0x00249378
+unsigned func_00249350(float x)
+{
+    UnkFloatBits249330 a;
+    a.f = x;
+    return ((a.u & 0x7FFFFFFF) + 0x80800000) >> 31;
+}
+#endif

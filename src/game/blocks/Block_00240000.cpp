@@ -29,31 +29,20 @@ struct UnkEntry241458
 extern UnkEntry241458 *data_002B8AA4;
 extern UnkEntry241458 *data_002B8AAC;
 
-#ifdef NON_MATCHING
-// 0x00241458: 8 of 11 words differ
 void func_00241458(int arg0, int arg1, int arg2)
 {
-    UnkEntry241458 *base;
-    if (arg0 < 0)
-        base = data_002B8AA4;
-    else
-        base = data_002B8AAC;
-    UnkEntry241458 *e = &base[arg0];
-    e->mField04 = arg2;
-    e->mField00 = arg1;
+int off = arg0 * 8;
+if (arg0 < 0) arg0 = (int)data_002B8AA4; else arg0 = (int)data_002B8AAC;
+off += arg0;
+((UnkEntry241458 *)off)->mField00 = arg1;
+((UnkEntry241458 *)off)->mField04 = arg2;
 }
-#endif
 
 void func_002414B0(int, int, int, int, int, int, int);
-#ifdef NON_MATCHING
-// 0x002415E8: 3 of 15 words differ
 void func_002415E8(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
-{
-    func_002414B0(arg0, 0, arg1, arg2, arg3, arg4, arg5);
+func_002414B0(arg0, 0, arg1, arg2, arg3, arg4, arg5); asm("");
 }
-}
-#endif
 
 void func_00239D90(int, int *); // 0x00239D90
 void func_0023FCA0();           // 0x0023FCA0
@@ -116,18 +105,10 @@ void func_00240620(int arg0, int arg1, int arg2)
     func_00240518(arg0, arg1, arg2, 1);
 }
 
-#ifdef NON_MATCHING
-// 0x00240F88: 8 of 9 words differ
 void func_00240F88(int arg0, s8 arg1)
 {
-    int sp0;
-    int sp4;
-
-    sp0 = arg0;
-    sp4 = (int) arg1;
-    func_00239D90(3, &sp0);
+int sp[2]; sp[0] = arg0; sp[1] = (int)arg1; func_00239D90(3, sp);
 }
-#endif
 
 // touch
 
@@ -155,3 +136,14 @@ void func_002448E8(int a) { func_00244BF8(a, 0, 0, 9, (int)data_002B8ED8); }
 void func_00240640(int a, int b) { func_00240518(a, (int)"all", b, 1); }
 char *func_00246A40() { return data_0027FE40; }
 void func_0023B4A0() { func_002413F0(); data_0027E248 = 0; }
+
+void func_00241488(int arg0)
+{
+    int off = arg0 * 8;
+    if (arg0 < 0)
+        arg0 = (int)data_002B8AA4;
+    else
+        arg0 = (int)data_002B8AAC;
+    off += arg0;
+    ((UnkEntry241458 *)off)->mField00 = 0;
+}

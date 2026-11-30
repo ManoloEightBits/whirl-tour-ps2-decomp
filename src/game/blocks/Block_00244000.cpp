@@ -101,8 +101,7 @@ int func_002452A0()
 // 0x002456C8: 8 of 8 words differ
 void func_002456C8()
 {
-    *(int *)0x10003810 = 1;
-    *(int *)0x10003820 = 6;
+volatile int *a = (volatile int *)0x10003810; *a = 1; volatile int *b = (volatile int *)0x10003820; *b = 6;
 }
 #endif
 
@@ -133,21 +132,10 @@ block_7:
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x00245758: 17 of 17 words differ
 int func_00245758()
 {
-    int var_v0;
-
-    var_v0 = 0;
-    if (func_002457C8() == 1)
-    {
-        var_v0 = 1;
-        *(int *)0x10003810 = 8;
-    }
-    return var_v0;
+if (func_002457C8() == 1) { volatile int *p = (volatile int *)0x10003810; *p = 8; return 1; } return 0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00245798: 5 of 8 words differ
