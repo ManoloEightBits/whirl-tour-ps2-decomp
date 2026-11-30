@@ -460,3 +460,28 @@ void func_00128E78(UnkObj128E78 *arg0, int arg1, const char *arg2)
     if (strlen(arg2) != 0)
         strcpy(arg0->mNamesD74[arg1], arg2);
 }
+
+void func_00127848(int, int, int);
+void func_001279C0(int, int, int);
+
+void func_00128928(int arg0, int arg1, int arg2, int arg3)
+{
+    func_00127848(arg1, arg2, arg3);
+}
+
+void func_00128A90(int arg0, int arg1, int arg2, int arg3)
+{
+    func_001279C0(arg1, arg2, arg3);
+}
+
+struct UnkObj128DB0
+{
+    char pad00[0x94C];
+    int mField94C;
+    char mNames950[1][0x20];
+};
+
+void func_00128DB0(UnkObj128DB0 *arg0, const char *arg1)
+{
+    strcpy(arg0->mNames950[arg0->mField94C++], arg1);
+}

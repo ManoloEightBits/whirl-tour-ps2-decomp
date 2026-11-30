@@ -37,3 +37,32 @@ void func_00115F58()
     func_00115BB0();
     func_00115908(data_00259F40);
 }
+
+extern int data_00259F44;
+extern int data_00259F48[];
+extern int data_0025A158;
+extern int data_0025A160[];
+extern int data_00259FC8;
+extern int data_00259FD0[];
+extern int data_0025A050;
+extern int data_0025A058[];
+
+void func_00115E48(int arg0)
+{
+    data_00259F48[data_00259F44++] = arg0;
+}
+
+void func_00115E70(int arg0)
+{
+    data_0025A160[data_0025A158++] = arg0;
+}
+
+void func_00115E98(int arg0)
+{
+    data_00259FD0[data_00259FC8++] = arg0;
+}
+
+void func_00115EC0(int arg0)
+{
+    data_0025A058[data_0025A050++] = arg0;
+}

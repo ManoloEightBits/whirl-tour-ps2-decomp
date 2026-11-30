@@ -434,3 +434,26 @@ void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
         func_001432A0(snd, gGameCtx262250->mMusicVolume);
 }
 #endif
+
+struct UnkLink135FE8
+{
+    char pad00[0x14];
+    int *mField14;
+};
+
+struct UnkObj135FE8
+{
+    char pad00[0x70];
+    UnkLink135FE8 *mField70;
+};
+
+void func_00134678();
+UnkLink135FE8 *func_001BC6A8(void (*)(), int);
+
+void func_00135FE8(int arg0, UnkObj135FE8 *arg1)
+{
+    UnkLink135FE8 *p = func_001BC6A8(func_00134678, 0x824);
+    arg1->mField70 = p;
+    if (p != 0)
+        p->mField14[2] = (int)arg1;
+}

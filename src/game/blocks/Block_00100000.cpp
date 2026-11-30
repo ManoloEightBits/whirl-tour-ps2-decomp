@@ -247,3 +247,96 @@ void func_00102D68(UnkObj102D68 *arg0, UnkElem102D68 *arg1, int arg2)
         return;
     }
 }
+
+void func_00100B40(void (*fn)())
+{
+    while (1)
+    {
+        if (fn != 0)
+            fn();
+    }
+}
+
+struct EnvObj;
+int PhysicsDestroy1F21A8(void *);
+void PhysicsClear1F34B0(void *, int);
+void PhysicsRelease1F3A70(void *);
+void EnvObjCleanup14FB70(EnvObj *);
+void __builtin_delete(void *);
+
+struct UnkObj101BE0
+{
+    char pad00[0x30];
+    void *mField30;
+    char pad34[0x20];
+    int *mVtab54;
+};
+
+void func_00101BE0(UnkObj101BE0 *arg0, int arg1)
+{
+    arg0->mVtab54 = &data_00281500;
+    if (arg0->mField30 != 0)
+    {
+        PhysicsDestroy1F21A8(arg0->mField30);
+        PhysicsClear1F34B0(arg0->mField30, 0);
+        PhysicsRelease1F3A70(arg0->mField30);
+        arg0->mField30 = 0;
+    }
+    EnvObjCleanup14FB70((EnvObj *)arg0);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+struct UnkObj10BFF8
+{
+    int mField0;
+    int mField4;
+    int mField8;
+    int mFieldC;
+    u8 mField10;
+    u8 mField11;
+    u8 mField12;
+    u8 mField13;
+};
+
+void func_0010BFF8(UnkObj10BFF8 *arg0)
+{
+    arg0->mField0 = 0;
+    arg0->mField4 = 0;
+    arg0->mField8 = 0;
+    arg0->mFieldC = 0;
+    arg0->mField10 = 0;
+    arg0->mField11 = 0;
+    arg0->mField12 = 0;
+    arg0->mField13 = 0;
+}
+
+void func_00252E90(int, int);
+
+void func_00100AE0()
+{
+    int i = 0;
+    do
+    {
+        func_00252E90(i, 0);
+        i++;
+    } while (i < 4);
+}
+
+struct UnkVec102D18
+{
+    int mField0;
+    char pad04[0xC];
+    f32 mField10;
+};
+
+int func_00102D18(UnkVec102D18 *arg0, UnkVec102D18 *arg1)
+{
+    f32 a = arg1->mField10;
+    f32 b = arg0->mField10;
+    if (b == a)
+        return 0;
+    if (a < b || arg0->mField0 == -1)
+        return 1;
+    return -1;
+}

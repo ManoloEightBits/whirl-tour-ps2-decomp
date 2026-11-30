@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/libc.h"
 
 struct PickupDef;
 
@@ -464,5 +465,63 @@ void func_00183018(int, int, int, int, int); // 0x00183018
 void func_00126540(int a, int b, int c)
 {
     func_00183018(data_0025DC60, a, b, c, a);
+}
+#endif
+
+extern int data_0025DC60;
+int func_00182E98(int, int, int, int, int);
+int func_00126208(int a, int b, int c, int d)
+{
+    int r = 0;
+    if (data_0025DC60 != 0)
+        r = func_00182E98(data_0025DC60, a, b, c, d);
+    return r;
+}
+
+
+struct UnkObj127270
+{
+    char pad00[0xF4];
+    u8 mFieldF4;
+    char padF5[3];
+    char mBufF8[1];
+};
+
+
+#ifdef NON_MATCHING
+// 0x00127270: 5/12: the game keeps arg0 in $v0 and loads the count into $v1; ours uses $v1/$v2 (local copies, store order tried).
+void func_00127270(UnkObj127270 *arg0, UnkObj127270 *arg1)
+{
+    u8 n = arg1->mFieldF4;
+    arg0->mFieldF4 = n;
+    memcpy(arg0->mBufF8, arg1->mBufF8, n);
+}
+#endif
+
+struct UnkEntry1273D8
+{
+    int mField0;
+    int mField4;
+    int mField8;
+    int mFieldC;
+};
+
+struct UnkObj1273D8
+{
+    char pad00[0x6D];
+    u8 mField6D;
+    char pad6E[0x1A];
+    UnkEntry1273D8 mEntries88[1];
+};
+
+#ifdef NON_MATCHING
+// 0x001273D8: 5/12: the game masks the index with andi 0xFF after lbu and stores field C, 4, 8, 0 in that order; ours moves instead of andi and stores field 0 first (u8, int, & 0xFF forms tried).
+void func_001273D8(UnkObj1273D8 *arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    UnkEntry1273D8 *e = &arg0->mEntries88[arg0->mField6D++];
+    e->mFieldC = arg4;
+    e->mField4 = arg2;
+    e->mField8 = arg3;
+    e->mField0 = arg1;
 }
 #endif

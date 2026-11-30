@@ -272,3 +272,34 @@ UnkObj119AF8 *func_00119AF8(UnkDef11AB *arg0)
     return obj;
 }
 #endif
+
+void func_00191E40(void *);
+void __builtin_delete(void *);
+
+struct UnkDtor1190B8
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual ~UnkDtor1190B8();
+};
+
+struct UnkObj1190B8
+{
+    char pad00[0x18];
+    void *mField18;
+    char pad1C[0x40];
+    UnkDtor1190B8 *mField5C;
+};
+
+void func_001190B8(UnkObj1190B8 *arg0, int arg1)
+{
+    func_00191E40(arg0->mField18);
+    if (arg0->mField5C != 0)
+        delete arg0->mField5C;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
