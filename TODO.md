@@ -27,6 +27,20 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   the 33 + 7 easy ones with `draft_to_cpp.py` (14 convert as they are, 26 read struct fields), then the
   `diff` ones above 0.75, then the typed fixes for the pointer and `sp` errors in bulk; `malloc`
   (`0x0022E8E0`) is a one-call wrapper of `_impure_ptr` (declare the variable instead of `*(s32 *)`).
+  **Naming sweep (2026-11-30, three agents, no matched byte changed):** 171 renames in `0x100000..0x150000`
+  (113 functions, 29 methods, 28 fields, `UnkEffect1424` folded into `UnkEffect`, 34 empty functions
+  `Nop<addr>`), ~128 in `0x150000..0x1C62CF` (73 `GLState` fields, `UnkGLState1A0` and `UnkGLState` are one
+  `GLState`, `QuatSlerp1B4390`, `GsSetScissor1A4AF0`), 98 in the runtime (`abort`, `__errno`, `sbrk`, `raise_r`,
+  `atoi`, `free`, `expf`, `UnkReent` fields). Tools: `rename_syms.py`, `rename_spec.py`, `rename_funcs.py`,
+  `rename_fields.py`. Left: ~900 address-named wrappers and accessors, the six trick-score functions
+  (`0x001255C8`, `0x00125630`, `0x00125718`, `0x001257E0`, `0x00125808`, `0x001258F8`), `func_00141A18`,
+  `func_001425E0`, `func_001B92F8`, `func_00151D70`, `Method1BD8B8`, `func_001CA900`/`0x001CA960` (used from
+  files of other ranges, so they need a joint rename), three `GLState` fields (`mField5CC`, `mField5E0`,
+  `mField11FA4`), the CD/DECI2 wrappers and block `0x00244000` of the runtime.
+  **Runtime origin (from strings and call graph, boundaries approximate):** libgcc soft-float and C++
+  EH/RTTI `0x00228F30..0x0022E3A8`; libc core `0x0022E408..0x00238000`; libc remainder and syscall glue
+  `0x00238000..0x0023A500`; Sony SDK (TTY, DECI2, CD, threads) `0x0023A510..0x00244F30`; libm
+  `0x00244F30..0x0024B000`; libmpeg decoder `0x0024B000..0x00256267`.
   **Fan-out 2 (2026-11-30, four agents):** +31 (`0x100000..0x150000`, including `0x0014BBB0` and the five that were
   not tried), +40 (`0x150000..0x1C62CF`), +60 in the runtime (`0x0023BD30`, the `0x1000xxxx` accesses, libc
   wrappers) and ~120 field names from the keyword tables (`UnkScooterParams1C0` 66 fields, `ScriptParams.h`,
@@ -42,8 +56,8 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   ... listed by `grep -n NON_MATCHING src/game/blocks/Block_0022*.cpp ..._0025*.cpp`). Not tried: `0x00126208`,
   `0x00100B40`, `0x00101BE0`, `0x001190B8`, `0x00148ED0` and the rest of the 0.90-1.00 list; the naming sweep.
   **Done 2026-11-30 (before the fan-out):** the runtime drafts that match or differ in registers and read few fields: 39 of 40
-  (`_impure_ptr` and `data_0027FF54`/`FF80..FF9C` typed; byte ring buffer `func_0023A490`/`0023A4D0`; the
-  pointer-in-`0x40` object `UnkObj24BED8`); `func_0023BD30` is in `NON_MATCHING`. Game code: 9 more of
+  (`_impure_ptr` and `data_0027FF54`/`FF80..FF9C` typed; byte ring buffer `RingAdvanceTail23A490`/`RingAdvanceHead23A4D0`; the
+  pointer-in-`0x40` object `UnkObj24BED8`); `IsHandleValid23BD30` matched later (one `||` chain). Game code: 9 more of
   the 'regs' drafts (`0x001B02F8`, `0x001C0F40`, `0x001BDCC0`, `0x00121A88`...) with `store_perms.py`; left in
   `NON_MATCHING`: `0x001BEAB0`, `0x001BF688`, `0x00142DB0`, `0x00151940`. 82 'match'/'regs' drafts of the game
   still do not convert as they are (52 read struct fields, 9 call a C function).
@@ -295,7 +309,7 @@ nothing about its field. Names have to come from evidence, roughly in this order
 - `UnlockScooterGlobal` `0x00153C10`, 38/55 (`GameCtx.cpp`): a `nop` after the outer loop's `mult` and before
   the inner loop's first load, and the second loop's divide by 20 laid out differently; a row pointer, a
   local context pointer and the count in a local did not help.
-- `glScissor` `0x001A3B18`, 2/17 (`Block_001A0000.cpp`): `mField11F84` gets `$t0` instead of `$v1`.
+- `glScissor` `0x001A3B18`, 2/17 (`Block_001A0000.cpp`): `mScissorTestEnabled` gets `$t0` instead of `$v1`.
 - `glRotatef` `0x001A3858`, 9 of 61 words differ (`Block_001A0000.cpp`; 57 before `try_wraps.py` put a `do { } while (0)` around the whole body): `$f21`/`$f22` hold `x` and `z` the other way round, and the quaternion stores sit in another order; the six orders of the three products did not help.
 - `func_001BB4A0` `0x001BB4A0`, 14 of the words differ (`Block_001B8000.cpp`; 22 before the same wrapper): register and stack ordering.
 - `glFrustum` `0x001A3CA0`, 52/64 (`Block_001A0000.cpp`): subexpression scheduling for invDz/invDx/invDy.

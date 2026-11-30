@@ -431,7 +431,7 @@ void QuatFromAngleY1B49A0(Vec4f *arg0, f32 arg1)
     arg0->w = Cos1B19E8(half);
 }
 
-void func_001B49F8(Vec4f *arg0, f32 arg1)
+void RotateZ1B49F8(Vec4f *arg0, f32 arg1)
 {
     f32 half;
     half = arg1 * 0.5f;

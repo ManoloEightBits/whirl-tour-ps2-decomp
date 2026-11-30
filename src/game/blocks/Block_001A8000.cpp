@@ -6,7 +6,7 @@
 void func_001A6780();    // 0x001A6780
 void SOUND_Init_EE_DTS(); // 0x001AB8C8
 
-u32 func_001A9370(int arg0)
+u32 HzToPitch1A9370(int arg0)
 {
     return (u32) (arg0 << 0xC) / 48000U;
 }

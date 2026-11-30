@@ -74,7 +74,7 @@ f32 func_00106C68(UnkObj106C68 *arg0, f32 arg1)
 struct UnkActor11A { void *GetField50(); }; // 0x0011A270
 struct UnkAnim1B8  { void *GetField3C(); }; // 0x001B8768
 void *func_001B6960(void *, int);           // 0x001B6960
-void func_001B49F8(Vec4f *, f32);           // 0x001B49F8
+void RotateZ1B49F8(Vec4f *, f32);           // 0x001B49F8
 void func_001B42D8(void *, Vec4f *, void *); // 0x001B42D8
 
 struct UnkObj106BB0
@@ -92,7 +92,7 @@ void func_00106BB0(int unused, UnkObj106BB0 *arg1)
     Vec4f sp0;
     UnkAnim1B8 *anim = (UnkAnim1B8 *)arg1->mActor13C->GetField50();
     void *node = func_001B6960(anim->GetField3C(), arg1->mField144);
-    func_001B49F8(&sp0, arg1->mField14C);
+    RotateZ1B49F8(&sp0, arg1->mField14C);
     func_001B42D8(node, &sp0, node);
 }
 

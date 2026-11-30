@@ -252,7 +252,7 @@ struct UnkObj1C3BA8
 extern "C" void func_001A7018(int);                 // 0x001A7018
 extern "C" void func_001A7E88(int, int, int);       // 0x001A7E88
 extern "C" void func_001A9298(int, int);            // 0x001A9298
-s16 func_001A9370(int);                             // 0x001A9370
+s16 HzToPitch1A9370(int);                             // 0x001A9370
 extern "C" void func_001A9AD8(void *, int, int, int); // 0x001A9AD8
 extern "C" int func_0023F860(int);                  // 0x0023F860
 extern "C" void func_0023F9C8(int);                 // 0x0023F9C8
@@ -283,7 +283,7 @@ UnkRes143438 *func_00143438(UnkSrc143438 *arg0, int arg1, int arg2, int arg3)
     {
         res->mField04 = arg1;
         res->mField00 = 1;
-        res->mField0C = func_001A9370(((UnkObj1C3BA8 *)arg0)->Method1C3BC8());
+        res->mField0C = HzToPitch1A9370(((UnkObj1C3BA8 *)arg0)->Method1C3BC8());
         res->mField0E = ((UnkObj1C3BA8 *)arg0)->Method1C3BA8();
         res->mField08 = arg0->mField1E & 1;
         strncpy(res->mField10, arg0->mField20, 0x1F);
