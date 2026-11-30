@@ -130,3 +130,40 @@ void func_0024BEC0(UnkObj24BED8 *arg0, int arg1, int arg2, int arg3)
 {
     UnkObj24BED8Sub *sub = arg0->mSub40; sub->mField9C = arg3; do { sub->mField94 = arg1; sub->mField98 = arg2; } while (0);
 }
+
+extern int *data_002B8F28;
+extern int *data_002B8F2C;
+extern int *data_002B8F30;
+
+void func_0024A010(int arg0)
+{
+    int *p = (int *)(arg0 | 0x20000000);
+    if (data_002B8F28 != 0)
+        *data_002B8F28 = p[0];
+    if (data_002B8F2C != 0)
+        *data_002B8F2C = p[1];
+    if (data_002B8F30 != 0)
+        *data_002B8F30 = p[0x90 / 4];
+}
+
+int func_00249890(int, int, int, int);       // 0x00249890
+void func_0024AF70(int, int, int, int, int); // 0x0024AF70
+extern int data_0027FE80;
+
+int func_002499C8(int arg0, int arg1, int arg2)
+{
+    int temp_v0;
+
+    temp_v0 = func_00249890(arg0, arg1, arg2, 0x40);
+    if (temp_v0 == 0)
+    {
+        data_0027FE80 = 0xB;
+    }
+    return temp_v0;
+}
+
+void func_0024B260(int arg0, int arg1, int arg2)
+{
+    func_0024AF70(arg0, arg1, arg2, 0, -1);
+}
+

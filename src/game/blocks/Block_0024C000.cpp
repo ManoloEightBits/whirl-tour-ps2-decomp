@@ -86,3 +86,83 @@ int func_0024C9B0(UnkObj24C9B0 *arg0, int arg1, int arg2)
     arg0->mField04 = arg1; arg0->mField08 = arg2; arg0->mField0C = arg1 >> 4; arg0->mField10 = arg2 >> 4;
     return 1;
 }
+
+void func_002503C8(int); // 0x002503C8
+
+void func_0024F1F8()
+{
+    func_002503C8(3);
+}
+
+void func_0024BFE8(int, int *);         // 0x0024BFE8
+void func_0024C348();              // 0x0024C348
+void func_0024C4B0();              // 0x0024C4B0
+extern int data_0028012C;
+
+struct UnkArgs24C038
+{
+    int mField00;
+    int pad04[7];
+};
+
+void func_0024C038(int arg0)
+{
+    UnkArgs24C038 sp;
+    sp.mField00 = 1;
+    func_0024BFE8(arg0, (int *)&sp);
+}
+
+#ifdef NON_MATCHING
+// 0x0024C470: 2 of 15 words differ
+void func_0024C470()
+{
+    if (data_0028012C != 3)
+    {
+        func_0024C4B0();
+        return;
+    }
+    func_0024C348();
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0024FEF8: 32 of 33 words differ
+void func_0024FEF8(int *arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    int temp_a0;
+    int temp_a5;
+    int var_a0;
+    int var_v0;
+
+    temp_a0 = *arg0;
+    temp_a5 = 0x10 << arg1;
+    var_a0 = (arg4 != 0) ? (temp_a0 >> 1) : temp_a0;
+    if (arg2 > 0)
+    {
+        var_a0 = var_a0 + 1 + (((arg2 - 1) << arg1) + arg3);
+        var_v0 = var_a0 * 2;
+        if (var_a0 >= temp_a5)
+        {
+            var_a0 -= temp_a5 * 2;
+            goto block_6;
+        }
+    }
+    else
+    {
+        var_v0 = var_a0 * 2;
+        if (arg2 < 0)
+        {
+            var_a0 = (var_a0 - 1) - ((~arg2 << arg1) + arg3);
+            if (var_a0 < -temp_a5)
+            {
+                var_a0 += temp_a5 * 2;
+            }
+block_6:
+            var_v0 = var_a0 * 2;
+        }
+    }
+    *arg0 = (arg4 == 0) ? var_a0 : var_v0;
+}
+#endif
+
+// touch

@@ -38,6 +38,12 @@ COMPILER = 'ee-gcc2.95.3-114'
 TOOL_DIR = 'lib/gcc-lib/ee/2.95.3'
 # SN's early ps2eeas.exe (from ee-gcc2.95.2-273a) inserts the nop after mtc1 without
 # over-padding short loops, matching SLUS_204.89's retail assembler behaviour.
+# The runtime region (libc and support code, 0x00228F30..0x00256267) was built with a newer SN
+# compiler: it saves $ra with `sd` where -114 uses `sq`. Source files named Block_<16 KB block>.cpp
+# (the file name carries its first address; Block_00228F30.cpp holds the runtime part of the first block)
+# whose address lies in that region are compiled with it.
+RUNTIME_COMPILER = 'ee-gcc2.95.3-136'
+RUNTIME_RANGE = (0x00228F30, 0x00256268)
 ASSEMBLER_COMPILER = 'ee-gcc2.95.2-273a'
 ASSEMBLER_TOOL_DIR = 'lib/gcc-lib/ee/2.95.2'
 ASSEMBLER = 'ps2eeas.exe'
@@ -221,6 +227,19 @@ def run_tool(tool_dir, exe, args):
         print(p.stderr.strip())
 
 
+def compiler_for_addr(addr):
+    """Compiler directory for code at this address of the game."""
+    return RUNTIME_COMPILER if RUNTIME_RANGE[0] <= addr < RUNTIME_RANGE[1] else COMPILER
+
+
+def compiler_for(source):
+    """Name of the compiler directory that builds this source file."""
+    m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})', Path(source).stem)
+    if m and RUNTIME_RANGE[0] <= int(m.group(1), 16) < RUNTIME_RANGE[1]:
+        return RUNTIME_COMPILER
+    return COMPILER
+
+
 def source_key(source, flags):
     """Hash of everything that decides a source's object: itself, its headers and the flags."""
     seen, todo = {}, [source]
@@ -234,7 +253,7 @@ def source_key(source, flags):
                 candidate = (base / name).resolve()
                 if candidate.is_file():
                     todo.append(candidate)
-    digest = hashlib.sha1(repr((COMPILER, flags)).encode())
+    digest = hashlib.sha1(repr((compiler_for(source), flags)).encode())
     for path in sorted(seen):
         digest.update(path.as_posix().encode())
         digest.update(seen[path])
@@ -292,7 +311,7 @@ def assemble(compilers_dir, asm, obj):
 
 def build(compilers_dir, source, defines):
     """Preprocess, compile and assemble one source file. Returns the object path."""
-    tool_dir = Path(compilers_dir).resolve() / COMPILER / TOOL_DIR
+    tool_dir = Path(compilers_dir).resolve() / compiler_for(source) / TOOL_DIR
     rel = source.relative_to(ROOT)
     out = BUILD / rel.relative_to('src')
     out.parent.mkdir(parents=True, exist_ok=True)

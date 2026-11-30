@@ -218,7 +218,7 @@ class Sweep:
     def compile(self, addr, draft):
         """Returns (words, relocs {index: (kind, symbol)}, None, '') or (None, None, error, stderr)."""
         comp = Path(self.args.compilers).resolve()
-        tool_dir = comp / verify.COMPILER / verify.TOOL_DIR
+        tool_dir = comp / verify.compiler_for_addr(addr) / verify.TOOL_DIR
         stem = TMP / ('%08X' % addr)
         c, i, s, o = (stem.with_suffix(x) for x in ('.c', '.i', '.s', '.o'))
         files = [c, i, s, o, s.with_name(s.stem + '.as.s')]

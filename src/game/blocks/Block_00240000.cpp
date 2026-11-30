@@ -17,3 +17,122 @@ void func_00241118(UnkObj241118 *arg0, UnkDst241118 *arg1)
 {
     arg1->mField08 = arg0->mField10;
 }
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+struct UnkEntry241458
+{
+    int mField00;
+    int mField04;
+};
+extern UnkEntry241458 *data_002B8AA4;
+extern UnkEntry241458 *data_002B8AAC;
+
+#ifdef NON_MATCHING
+// 0x00241458: 8 of 11 words differ
+void func_00241458(int arg0, int arg1, int arg2)
+{
+    UnkEntry241458 *base;
+    if (arg0 < 0)
+        base = data_002B8AA4;
+    else
+        base = data_002B8AAC;
+    UnkEntry241458 *e = &base[arg0];
+    e->mField04 = arg2;
+    e->mField00 = arg1;
+}
+#endif
+
+void func_002414B0(int, int, int, int, int, int, int);
+#ifdef NON_MATCHING
+// 0x002415E8: 3 of 15 words differ
+void func_002415E8(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+{
+{
+    func_002414B0(arg0, 0, arg1, arg2, arg3, arg4, arg5);
+}
+}
+#endif
+
+void func_00239D90(int, int *); // 0x00239D90
+void func_0023FCA0();           // 0x0023FCA0
+
+void func_00240290()
+{
+    func_0023FCA0();
+}
+
+void func_00240F60(int arg0)
+{
+    int sp0;
+
+    sp0 = arg0;
+    func_00239D90(2, &sp0);
+}
+
+void func_00240FB8(int arg0)
+{
+    int sp0;
+
+    sp0 = arg0;
+    func_00239D90(4, &sp0);
+}
+
+void func_00241080(int arg0)
+{
+    int sp0;
+
+    sp0 = arg0;
+    func_00239D90(-8, &sp0);
+}
+
+void func_002410A8(int arg0)
+{
+    int sp0;
+
+    sp0 = arg0;
+    func_00239D90(-9, &sp0);
+}
+
+void func_002410D0(int arg0)
+{
+    int sp0;
+
+    sp0 = arg0;
+    func_00239D90(0x10, &sp0);
+}
+
+void func_002402B0(int, int, int, int, int);              // 0x002402B0
+void func_00240518(int, int, int, int);              // 0x00240518
+
+void func_002404F8(int arg0, int arg1, int arg2, int arg3)
+{
+    func_002402B0(arg0, arg1, arg2, arg3, 0);
+}
+
+void func_00240620(int arg0, int arg1, int arg2)
+{
+    func_00240518(arg0, arg1, arg2, 1);
+}
+
+#ifdef NON_MATCHING
+// 0x00240F88: 8 of 9 words differ
+void func_00240F88(int arg0, s8 arg1)
+{
+    int sp0;
+    int sp4;
+
+    sp0 = arg0;
+    sp4 = (int) arg1;
+    func_00239D90(3, &sp0);
+}
+#endif
+
+// touch
+
+extern char data_002B8A98[];
+void *func_00241160()
+{
+    return data_002B8A98;
+}

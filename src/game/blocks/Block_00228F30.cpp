@@ -1,0 +1,299 @@
+#include "common/types.h"
+#include "common/libc.h"
+
+// Runtime part of 0x00228000: from 0x00228F30 on (built with the runtime compiler, see verify.py).
+
+u8 *func_0022BF28(u8 *arg0, s32 *arg1)
+{
+    u8 b = *arg0;
+    s32 shift = 0;
+    u8 *p = arg0 + 1;
+    s32 val = b & 0x7F;
+    if (b & 0x80)
+    {
+        do
+        {
+            b = *p;
+            shift += 7;
+            p += 1;
+            val |= (b & 0x7F) << shift;
+        } while (b & 0x80);
+    }
+    *arg1 = val;
+    return p;
+}
+
+u8 *func_0022BF70(u8 *arg0, s32 *arg1)
+{
+    u8 *p = arg0;
+    u32 shift = 0;
+    s32 val = 0;
+    u8 b;
+    do
+    {
+        b = *p;
+        p += 1;
+        val |= (b & 0x7F) << shift;
+        shift += 7;
+    } while (b & 0x80);
+    if ((shift < 0x20U) && (b & 0x40))
+        val |= -1 << shift;
+    *arg1 = val;
+    return p;
+}
+
+void func_00228FB8()
+{
+
+}
+
+void func_002297C0()
+{
+
+}
+
+struct UnkObj2293F8
+{
+    char pad00[0x04];
+    short mField04; // 0x04
+    short mField06; // 0x06
+};
+
+short func_002293F8(UnkObj2293F8 *arg0)
+{
+    return arg0->mField06;
+}
+
+short func_00229400(UnkObj2293F8 *arg0)
+{
+    return arg0->mField04;
+}
+
+struct UnkFloatInfo22B458
+{
+    int mKind00;   // 0x00
+    u32 mSign04;   // 0x04
+    int mExp08;    // 0x08
+    int mMant0C;   // 0x0C
+};
+
+#ifdef NON_MATCHING
+// 0x0022B458: 5 of 36 words differ
+void func_0022B458(u32 *arg0, UnkFloatInfo22B458 *arg1)
+{
+{
+    do {
+    u32 v = *arg0; u32 mant = v & 0x7FFFFF; int exp = (v >> 23) & 0xFF; arg1->mSign04 = v >> 31;
+    if (exp == 0) { arg1->mKind00 = 2; return; }
+    if (exp == 0xFF)
+    {
+        if (mant == 0) { arg1->mKind00 = 4; return; }
+        if (mant & 0x100000) arg1->mKind00 = 1; else arg1->mKind00 = 0;
+        arg1->mMant0C = mant;
+        return;
+    }
+    arg1->mMant0C = (mant << 7) | 0x40000000;
+    arg1->mExp08 = exp - 0x7F;
+    arg1->mKind00 = 3;
+    } while (0);
+}
+}
+#endif
+
+extern int data_0027C700;
+int func_0022AC28(int arg0)
+{
+    int old = data_0027C700;
+    data_0027C700 = arg0;
+    return old;
+}
+
+extern char data_002AE678[];
+extern char data_002AE688[];
+extern char data_002AE658[];
+
+struct UnkObj22DB88
+{
+    int mField00;
+    char *mField04;
+    int mField08;
+    int mField0C;
+};
+
+void func_0022DB88(UnkObj22DB88 *arg0, int arg1, int arg2, int arg3)
+{
+    if (arg0 != 0)
+    {
+        arg0->mField0C = arg2;
+        arg0->mField00 = arg1;
+        arg0->mField08 = arg3;
+        arg0->mField04 = data_002AE678;
+    }
+}
+
+void func_0022DB68(UnkObj22DB88 *arg0, int arg1, int arg2)
+{
+    if (arg0 != 0)
+    {
+        arg0->mField08 = arg2;
+        arg0->mField00 = arg1;
+        arg0->mField04 = data_002AE688;
+    }
+}
+
+void func_0022DBB0(UnkObj22DB88 *arg0, int arg1)
+{
+    if (arg0 != 0)
+    {
+        arg0->mField00 = arg1;
+        arg0->mField04 = data_002AE658;
+    }
+}
+
+extern char data_002AE648[];
+extern char data_002AE638[];
+extern char data_002AE628[];
+
+void func_0022DBD0(UnkObj22DB88 *arg0, int arg1)
+{
+    if (arg0 != 0)
+    {
+        arg0->mField00 = arg1;
+        arg0->mField04 = data_002AE648;
+    }
+}
+
+void func_0022DBF0(UnkObj22DB88 *arg0, int arg1)
+{
+    if (arg0 != 0)
+    {
+        arg0->mField00 = arg1;
+        arg0->mField04 = data_002AE638;
+    }
+}
+
+void func_0022DC10(UnkObj22DB88 *arg0, int arg1)
+{
+    if (arg0 != 0)
+    {
+        arg0->mField00 = arg1;
+        arg0->mField04 = data_002AE628;
+    }
+}
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+int *func_00229040(); // 0x00229040
+void func_0022E908(); // 0x0022E908
+
+int func_0022AC78()
+{
+    return *func_00229040();
+}
+
+void func_0022ACF8()
+{
+    func_0022E908();
+}
+
+void func_00229EF8(int *);          // 0x00229EF8
+
+void func_0022AB68(int arg0, int arg1, int arg2, s64 arg3)
+{
+{
+    struct Pack { int a; int b; int c; int pad; s64 d; s64 e; } sp;
+    sp.a = arg0;
+    sp.b = arg1;
+    sp.c = arg2;
+    sp.d = arg3;
+    func_00229EF8((int *)&sp);
+}
+}
+
+void func_0022ABF0() __attribute__((noreturn));
+void *malloc(unsigned int);
+
+void func_0022ACD0(unsigned int arg0)
+{
+    if (malloc(arg0) == 0)
+        func_0022ABF0();
+}
+
+#ifdef NON_MATCHING
+// 0x0022BD58: 25 of 33 words differ
+int func_0022BD58(float arg0)
+{
+    UnkFloatInfo22B458 info;
+    float in = arg0;
+    func_0022B458((u32 *)&in, &info);
+    if (info.mKind00 <= 2)
+        return 0;
+    if (info.mKind00 != 4)
+    {
+        if (info.mExp08 >= 0)
+        {
+            if (info.mExp08 >= 0x1F)
+                return info.mSign04 != 0 ? 0x80000000 : 0x7FFFFFFF;
+            int t = info.mMant0C >> (0x1E - info.mExp08);
+            return info.mSign04 != 0 ? -t : t;
+        }
+        return 0;
+    }
+    return info.mSign04 != 0 ? 0x80000000 : 0x7FFFFFFF;
+}
+#endif
+
+// touch
+
+extern void (*data_0027C108)();
+extern char *(*data_0027C10C)();
+
+void func_00228F60()
+{
+    data_0027C108();
+}
+
+void func_00229018()
+{
+    data_0027C10C();
+}
+
+int *func_00229040()
+{
+    return (int *)(data_0027C10C() + 8);
+}
+
+char *func_002290F8()
+{
+    return data_0027C10C() + 4;
+}
+
+extern char data_002AE358[];
+extern char data_002AE370[];
+extern char data_002AE4D8[];
+extern char data_002AE4F0[];
+
+void **func_0022B258(void **arg0)
+{
+    *arg0 = data_002AE358;
+    return arg0;
+}
+
+void **func_0022B2F0(void **arg0)
+{
+    *arg0 = data_002AE370;
+    return arg0;
+}
+
+void **func_0022D4A8(void **arg0)
+{
+    *arg0 = data_002AE4D8;
+    return arg0;
+}
+
+void **func_0022D540(void **arg0)
+{
+    *arg0 = data_002AE4F0;
+    return arg0;
+}

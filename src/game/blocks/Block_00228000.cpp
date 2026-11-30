@@ -57,46 +57,6 @@ void func_002280D0(int arg0, int arg1, UnkObj2280D0 *arg2, int arg3, void *arg4)
         p += 0x10;
     }
 }
-
-u8 *func_0022BF28(u8 *arg0, s32 *arg1)
-{
-    u8 b = *arg0;
-    s32 shift = 0;
-    u8 *p = arg0 + 1;
-    s32 val = b & 0x7F;
-    if (b & 0x80)
-    {
-        do
-        {
-            b = *p;
-            shift += 7;
-            p += 1;
-            val |= (b & 0x7F) << shift;
-        } while (b & 0x80);
-    }
-    *arg1 = val;
-    return p;
-}
-
-u8 *func_0022BF70(u8 *arg0, s32 *arg1)
-{
-    u8 *p = arg0;
-    u32 shift = 0;
-    s32 val = 0;
-    u8 b;
-    do
-    {
-        b = *p;
-        p += 1;
-        val |= (b & 0x7F) << shift;
-        shift += 7;
-    } while (b & 0x80);
-    if ((shift < 0x20U) && (b & 0x40))
-        val |= -1 << shift;
-    *arg1 = val;
-    return p;
-}
-
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.
 
@@ -195,29 +155,3 @@ void IVP_Constraint_Reposition_Slot23_00228568()
     printf("You are repositioning a constraint which does not exist.\n");
 }
 
-void func_00228FB8()
-{
-
-}
-
-void func_002297C0()
-{
-
-}
-
-struct UnkObj2293F8
-{
-    char pad00[0x04];
-    short mField04; // 0x04
-    short mField06; // 0x06
-};
-
-short func_002293F8(UnkObj2293F8 *arg0)
-{
-    return arg0->mField06;
-}
-
-short func_00229400(UnkObj2293F8 *arg0)
-{
-    return arg0->mField04;
-}

@@ -214,7 +214,7 @@ def classify(obj, addresses):
 
 
 def compile_functions(compilers_dir, source, addresses, slus):
-    tool_dir = Path(compilers_dir).resolve() / verify.COMPILER / verify.TOOL_DIR
+    tool_dir = Path(compilers_dir).resolve() / verify.compiler_for(source) / verify.TOOL_DIR
     base = WORK / source.relative_to(verify.SRC)
     base.parent.mkdir(parents=True, exist_ok=True)
     ii, asm, raw, renamed, relinked, settled, obj, stamp = (
