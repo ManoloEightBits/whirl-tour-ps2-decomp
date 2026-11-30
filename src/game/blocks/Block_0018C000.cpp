@@ -268,3 +268,16 @@ void UnkObj18E628::Reset18E628()
         mFlags18 &= ~0x20;
     }
 }
+
+void func_00101BE0(void *);
+extern char data_002A54A0[];
+struct Obj18E4E0
+{
+    char pad00[0x54];
+    void *mField54;
+};
+void func_0018E4E0(Obj18E4E0 *arg0)
+{
+    arg0->mField54 = data_002A54A0;
+    func_00101BE0(arg0);
+}

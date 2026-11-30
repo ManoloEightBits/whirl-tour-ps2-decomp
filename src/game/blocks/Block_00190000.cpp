@@ -597,3 +597,34 @@ int UnkObj191050::Begin191128(int idx, const char *name)
     return ret;
 }
 #endif
+
+int func_00190BA8(int arg0, int arg1)
+{
+    int a = (arg1 << 6) + 0x40;
+    return arg0 + a;
+}
+
+int func_001910D0(int arg0, int arg1, int arg2)
+{
+    int a = arg1 * 0x1A00 + 0x80;
+    int b = arg0 + a;
+    return (arg2 << 6) + b + 0x60;
+}
+struct Obj1917C8
+{
+    char pad00[0x50];
+    float mField50;
+    float mField54;
+    float mField58;
+    float mField5C;
+};
+#ifdef NON_MATCHING
+// 0x001917C8: game copies the object pointer into several registers (daddu) between the stores; 4 variants (local pointers, asm barriers, do/while) did not reproduce it
+void func_001917C8(Obj1917C8 *arg0, int arg1, float f0, float f1, float f2)
+{
+    char *p = (char *)arg0 + (arg1 - 1) * 0x10;
+    ((Obj1917C8 *)p)->mField50 = f0;
+    ((Obj1917C8 *)p)->mField54 = f1;
+    ((Obj1917C8 *)p)->mField58 = f2;
+}
+#endif

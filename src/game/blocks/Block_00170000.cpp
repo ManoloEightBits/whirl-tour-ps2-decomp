@@ -185,3 +185,10 @@ void func_001709C0(UnkObj1709C0 *arg0)
     glDisableClientState(GL_TEXTURE_COORD_ARRAY);
     glDisableClientState(GL_COLOR_ARRAY);
 }
+
+struct UnkObj18BFA0;
+void func_0018BFA0(int arg0, int arg1, UnkObj18BFA0 *arg2);
+void func_00171390(int arg0, int arg1, int arg2, UnkObj18BFA0 *arg3)
+{
+    func_0018BFA0(arg0, arg2, arg3);
+}

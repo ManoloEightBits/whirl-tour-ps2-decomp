@@ -281,3 +281,15 @@ void func_00164CC8(UnkObj164CC8 *arg0)
     glDisable(GL_TEXTURE_2D);
     glPopMatrix();
 }
+
+struct UnkArg130638;
+void func_00130638(int arg0, int arg1, UnkArg130638 *arg2);
+struct Obj164F00
+{
+    char padC0[0xC0];
+    int mFieldC0;
+};
+void func_00164F00(Obj164F00 *arg0, int arg1, int arg2, UnkArg130638 *arg3)
+{
+    func_00130638(arg0->mFieldC0, arg2, arg3);
+}

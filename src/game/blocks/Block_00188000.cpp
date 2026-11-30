@@ -294,3 +294,21 @@ void func_0018B690(UnkObj18B648 *arg0, int arg1, int arg2, int arg3, int arg4, i
         arg0->mField558 = arg4;
     }
 }
+
+struct Obj18B968
+{
+    char pad00[0x18];
+    void *mField18;
+    char pad1C[0x54C];
+    int mField568;
+    int mField56C;
+};
+extern char data_0018AFF0[];
+void func_0018B968(Obj18B968 *arg0)
+{
+    int t = arg0->mField568;
+    arg0->mField568 = 0x32;
+    arg0->mField56C = t;
+    asm("");
+    arg0->mField18 = data_0018AFF0;
+}

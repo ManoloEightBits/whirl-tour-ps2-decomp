@@ -194,3 +194,37 @@ int SOUND_StreamIgnoreVAGPitch(int arg0)
     return 0;
 }
 #endif
+
+extern int data_002794E0[];
+void func_001AAC90(int arg0, int arg1)
+{
+    data_002794E0[arg0] = arg1;
+}
+
+extern int data_002791FC;
+extern int data_00279200;
+extern int data_00279204;
+extern int data_00279208;
+struct Obj1AA0A0
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+};
+void func_001AA0A0(Obj1AA0A0 *arg0)
+{
+    arg0->mField00 = data_002791FC;
+    arg0->mField04 = data_00279200;
+    arg0->mField08 = data_00279204;
+    arg0->mField0C = data_00279208;
+}
+extern unsigned char data_00279240[];
+int func_001A9738(unsigned arg0)
+{
+    if (arg0 < 0x30) {
+        unsigned t = data_00279240[arg0];
+        return (t ^ 0xFF) == 0 ? -1 : t;
+    }
+    return -2;
+}

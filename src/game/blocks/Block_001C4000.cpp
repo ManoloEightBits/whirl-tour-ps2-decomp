@@ -363,3 +363,37 @@ void func_001C4328(UnkObj1C4328 *arg0, unsigned arg1, f32 a, f32 b, f32 c, f32 d
         break;
     }
 }
+
+extern int data_0027B6F0[];
+int func_001C4040(int arg0)
+{
+    return data_0027B6F0[arg0];
+}
+
+struct Obj1C4508
+{
+    char pad00[4];
+    float mField04;
+};
+int func_001C4508(Obj1C4508 *arg0, Obj1C4508 *arg1)
+{
+    if (fabsf(arg0->mField04 - arg1->mField04) < 0.0001f)
+        return 1;
+    return 0;
+}
+void *MemAlloc1BD958(int);
+struct Obj1C4FE8
+{
+    int mField00;
+    int pad04;
+    int mField08;
+};
+#ifdef NON_MATCHING
+// 0x001C4FE8: game copies the allocation result to a second register before the stores; local pointer and do/while tried
+void func_001C4FE8(int arg0)
+{
+    Obj1C4FE8 *p = (Obj1C4FE8 *)MemAlloc1BD958(0x1C);
+    p->mField08 = arg0;
+    p->mField00 = 0;
+}
+#endif

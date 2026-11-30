@@ -879,3 +879,9 @@ int func_00195758(int arg0, int arg1, f32 f0, f32 f1, f32 f2)
     return p;
 }
 #endif
+
+int func_00196618(int arg0, int arg1)
+{
+    int a = arg1 * 0xC + 4;
+    return arg0 + a;
+}
