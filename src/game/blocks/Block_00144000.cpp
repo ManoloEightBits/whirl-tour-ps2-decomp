@@ -203,3 +203,45 @@ void QueueAssetsForState145DC8(UnkObj146148 *arg0)
         break;
     }
 }
+
+void func_001BCAC0(int); // 0x001BCAC0
+
+struct UnkObj144FC0
+{
+    char field_0x0[0x4];
+    int mField4;
+    char field_0x8[0x68];
+    int mField70;
+};
+
+void func_00144FC0(int, UnkObj144FC0 *arg1)
+{
+    if (arg1->mField70 != 0)
+    {
+        func_001BCAC0(arg1->mField70);
+        arg1->mField70 = 0;
+    }
+    do
+    {
+        arg1->mField4 |= 0x20000000;
+    } while (0);
+}
+
+void DrawBegin19A640();                  // 0x0019A640
+void DrawEnd19A6B0();                    // 0x0019A6B0
+void func_00144768(f32);                 // 0x00144768
+void func_001444C8(f32, f32, f32, f32);  // 0x001444C8
+extern f32 data_0025E618;
+extern f32 data_0025E61C;
+
+void func_00144E70(f32 fparg0)
+{
+    DrawBegin19A640();
+    data_0025E618 = data_0025E618 + fparg0;
+    func_00144768(data_0025E618);
+    data_0025E61C = data_0025E61C + fparg0 * 0.1f;
+    func_001444C8(800.0f, 800.0f, 100.0f, data_0025E61C);
+    if (data_0025E61C >= 1.0f)
+        data_0025E61C = 0.0f;
+    DrawEnd19A6B0();
+}

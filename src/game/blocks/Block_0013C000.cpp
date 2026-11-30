@@ -230,3 +230,20 @@ void func_0013C000(void *arg0Void)
     MemFree1BD978(arg0);
 }
 #endif
+
+struct UnkObj1397E0B;
+void func_00118B50(int);                 // 0x00118B50
+void func_00119140(UnkObj1397E0B *);     // 0x00119140
+
+void func_0013FE68(UnkObj13FDF0 *arg0)
+{
+    int h = arg0->mField04;
+    if (h != 0)
+    {
+        func_00118B50(h);
+        func_00119140((UnkObj1397E0B *) arg0->mField04);
+        arg0->mField04 = 0;
+        if (data_0025E5DC != 0)
+            data_0025E5DC->mField20A = 0;
+    }
+}

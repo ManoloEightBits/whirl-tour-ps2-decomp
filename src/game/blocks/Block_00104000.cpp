@@ -112,3 +112,80 @@ void func_00106E80(UnkObj106E80 *arg0)
 {
     arg0->mSubA8->mFlags20 |= 0x100;
 }
+
+struct UnkInt3106A20
+{
+    int m0;
+    int m4;
+    int m8;
+};
+
+struct UnkSub106A20
+{
+    int m0;
+    f32 m4;
+    int m8;
+};
+
+struct UnkObj106A20
+{
+    char pad00[0xA0];
+    UnkInt3106A20 mVecA0;
+    UnkInt3106A20 mVecAC;
+    UnkInt3106A20 mVecB8;
+    char padC4[4];
+    char padC8[0x48];
+    UnkSub106A20 mSub110;
+    char pad11C[0xC];
+    int mField128;
+    int mField12C;
+    char pad130[0x1C];
+    int mField14C;
+    char pad150[0x14];
+    int mField164;
+    u16 mField168;
+    char pad16A[2];
+    int mField16C;
+    int mField170;
+    int mField174;
+    u8 mBytes178[4];
+    int mField17C;
+    int mField180;
+};
+
+void func_00106A20(UnkObj106A20 *arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    UnkSub106A20 *s110 = &arg0->mSub110;
+    arg0->mField180 = arg2;
+    UnkInt3106A20 *vA0 = &arg0->mVecA0;
+    arg0->mField174 = arg3;
+    UnkInt3106A20 *vAC = &arg0->mVecAC;
+    arg0->mField14C = 0;
+    UnkInt3106A20 *vB8 = &arg0->mVecB8;
+    *(int *) ((char *) arg0 + 0xC4) = 0;
+    arg0->mField128 = 0;
+    u32 i = 0;
+    arg0->mField12C = 0;
+    s110->m0 = 0;
+    s110->m4 = 1.0f;
+    s110->m8 = 0;
+    arg0->mField17C = arg1;
+    arg0->mField164 = arg4;
+    arg0->mField168 = 0;
+    arg0->mField16C = 0;
+    arg0->mField170 = 0;
+    vA0->m0 = 0;
+    vA0->m4 = 0;
+    vA0->m8 = 0;
+    vAC->m0 = 0;
+    vAC->m4 = 0;
+    vAC->m8 = 0;
+    vB8->m0 = 0;
+    vB8->m4 = 0;
+    vB8->m8 = 0;
+    do
+    {
+        arg0->mBytes178[i] = 0;
+        i = (i + 1) & 0xFF;
+    } while (i < 4U);
+}

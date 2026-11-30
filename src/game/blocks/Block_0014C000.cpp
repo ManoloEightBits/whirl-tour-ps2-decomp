@@ -620,3 +620,111 @@ void UnkCallback14F128::CallIfSet14F128(int unused, int a, int b)
     if (mCallback14 != 0)
         mCallback14(this, a, b);
 }
+
+void func_001B0F60(int, int); // 0x001B0F60
+void func_001BB250(int, int *); // 0x001BB250
+
+struct UnkObj14E708
+{
+    char field_0x0[0xD4];
+    int mFieldD4;
+};
+
+int func_0014E708(int arg0, int, int, UnkObj14E708 *arg3)
+{
+    int buf[4];
+    func_001B0F60((int) buf, arg0);
+    func_001BB250(arg3->mFieldD4, buf);
+    return 1;
+}
+
+#include "game/UnkEffect.h"
+
+void func_0014F918(UnkEffect *arg0, int arg1, int arg2)
+{
+    switch (arg2)
+    {
+    case 4:
+        arg0->func_001419A0(0);
+        return;
+    case 5:
+        arg0->func_00141A18();
+        break;
+    }
+}
+
+void func_001BCAC0(int); // 0x001BCAC0
+
+struct UnkObj14C488
+{
+    char field_0x0[0x4];
+    int mField4;
+    char field_0x8[0x68];
+    int mField70;
+};
+
+void func_0014C488(int, UnkObj14C488 *arg1)
+{
+    if (arg1->mField70 != 0)
+    {
+        func_001BCAC0(arg1->mField70);
+        arg1->mField70 = 0;
+    }
+    do
+    {
+        arg1->mField4 |= 0x20000000;
+    } while (0);
+}
+
+struct UnkVtab14BBB0
+{
+    char pad00[0x28];
+    s16 mAdj28;
+    char pad2A[2];
+    void (*mFn2C)(void *, int, void *);
+};
+
+struct UnkDtor14BBB0
+{
+    char pad00[4];
+    UnkVtab14BBB0 *mVtab4;
+};
+
+struct UnkObj14BBB0
+{
+    char pad00[0xC];
+    void *mFieldC;
+    char pad10[0x10];
+    UnkDtor14BBB0 *mField20;
+};
+
+// NON_MATCHING 17/21: the game keeps the object in $a2 and passes it directly as the third argument; ours copies it from $a3 (locals, fn-pointer temporaries, asm barrier tried).
+#ifdef NON_MATCHING
+void func_0014BBB0(UnkObj14BBB0 *arg0)
+{
+    UnkDtor14BBB0 *o = arg0->mField20;
+    if (o != 0)
+        o->mVtab4->mFn2C((char *) o + o->mVtab4->mAdj28, 3, o);
+    Release198F38(arg0->mFieldC);
+    MemFree1BD978(arg0);
+}
+#endif
+
+struct UnkObjDef;
+extern "C" int func_001B08A0(void *);                                // 0x001B08A0
+void *func_00116560(UnkObjDef *, const Vec3f *, const Vec4f *, int); // 0x00116560
+
+struct UnkObj14EFB8
+{
+    char pad00[0x18];
+    Vec3f mField18;
+    Vec4f mField24;
+};
+
+// NON_MATCHING 4/21: prologue order differs (the game saves $s2 before computing arg0+0x18; locals for the two addresses, early call, wrapper tried).
+#ifdef NON_MATCHING
+void func_0014EFB8(UnkObj14EFB8 *arg0, UnkObjDef *arg1)
+{
+    func_00116560(arg1, &arg0->mField18, &arg0->mField24, func_001B08A0(arg0));
+}
+#endif

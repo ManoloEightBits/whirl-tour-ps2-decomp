@@ -343,3 +343,94 @@ void func_001359D0(UnkObj1359D0 *arg0, int unused, int arg2)
     }
 }
 
+struct UnkObj1BDCE8
+{
+    f32 Method1BDCE8(); // 0x001BDCE8
+};
+
+// NON_MATCHING 2/24: the zero for the compare is in $f12 in the game, $f1 here (temporary, swapped compare, wrapper tried).
+#ifdef NON_MATCHING
+void func_00135AE8(int arg0, int, int, f32 *arg3)
+{
+    UnkObj1BDCE8 *o = (UnkObj1BDCE8 *) (arg0 + 0x20);
+    if (o->Method1BDCE8() < 0.0f)
+        func_001BDE60((int) o);
+    func_001BDCF8(o, *arg3);
+}
+#endif
+
+#include "game/GameCtx.h"
+
+int func_001560C0();   // 0x001560C0
+int func_00156088();   // 0x00156088
+
+struct UnkObj135CE8
+{
+    char pad00[0xB8];
+    int mFieldB8;
+    int mFieldBC;
+};
+
+int func_00135CE8(UnkObj135CE8 *arg0)
+{
+    int r = 0;
+    if (gGameCtx262250->mField18 == 1)
+    {
+        if (arg0->mFieldB8 == 0)
+        {
+            if (func_001560C0() != 0)
+            {
+                if (arg0->mFieldBC != 0)
+                {
+                    int idx = func_00156088();
+                    GameCtx *g = gGameCtx262250;
+                    if (g->mArr510[idx] == 0 || (g->mLevel14 == 6 && g->mField54C == 0))
+                        r = 1;
+                }
+            }
+        }
+    }
+    return r;
+}
+
+#include "common/libc.h"
+
+void *func_00143138(const char *, int, int, int); // 0x00143138
+void func_001432A0(void *, f32);                  // 0x001432A0
+
+struct UnkName135D98
+{
+    char pad00[0x10];
+    char mName10[1];
+};
+
+struct UnkObj135D98
+{
+    char pad00[0x28];
+    UnkName135D98 *mField28;
+    void *mField2C;
+    char pad30[0xC];
+    char mBuf3C[1];
+};
+
+// NON_MATCHING 31/39: the game keeps arg0 in $s0 and the strcpy result in $s1 (shared with arg1), computes buf+0x3C once; ours swaps $s0/$s1 (hoisted buf, name locals, discarded return tried).
+#ifdef NON_MATCHING
+void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
+{
+    if (arg0->mField2C != 0)
+    {
+        func_00143170(arg0->mField2C, 4);
+        arg0->mField2C = 0;
+    }
+    char *buf = arg0->mBuf3C;
+    char *name;
+    if (arg1 != 0)
+        name = strcpy(buf, arg1);
+    else
+        name = strcpy(buf, arg0->mField28->mName10);
+    void *snd = func_00143138(name, 4, rand(), 1);
+    arg0->mField2C = snd;
+    if (snd != 0)
+        func_001432A0(snd, gGameCtx262250->mMusicVolume);
+}
+#endif

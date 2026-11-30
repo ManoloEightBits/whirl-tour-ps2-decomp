@@ -401,3 +401,62 @@ void func_00128E58(UnkObj128E58 *arg0, int arg1, f32 x, f32 y, f32 z, f32 w)
     v->w = w;
 }
 
+void func_0012BBB0(int, int, int); // 0x0012BBB0
+
+struct UnkObj1832A0
+{
+    int GetField444(); // 0x001832A0
+};
+
+void func_00128AB8(UnkObj1832A0 *arg0, int arg1, int arg2)
+{
+    func_0012BBB0(arg0->GetField444(), arg1, arg2);
+}
+
+int func_00129D70(int arg0, const void *arg1, int arg2)
+{
+    memcpy((void *) (arg0 + 0x11000000), arg1, arg2);
+    return arg0 + arg2;
+}
+
+struct UnkObj128CE0
+{
+    char field_0x0[0xC4];
+    int mCountC4;
+    char mNamesC8[1][0x20];
+};
+
+void func_00128CE0(UnkObj128CE0 *arg0, const char *arg1)
+{
+    if (strlen(arg1) != 0)
+    {
+        strcpy(arg0->mNamesC8[arg0->mCountC4++], arg1);
+    }
+}
+
+struct UnkObj128D58
+{
+    char field_0x0[0x148];
+    int mCount148;
+    char mNames14C[1][0x20];
+};
+
+void func_00128D58(UnkObj128D58 *arg0, const char *arg1)
+{
+    if (strlen(arg1) != 0)
+    {
+        strcpy(arg0->mNames14C[arg0->mCount148++], arg1);
+    }
+}
+
+struct UnkObj128E78
+{
+    char field_0x0[0xD74];
+    char mNamesD74[1][0x58];
+};
+
+void func_00128E78(UnkObj128E78 *arg0, int arg1, const char *arg2)
+{
+    if (strlen(arg2) != 0)
+        strcpy(arg0->mNamesD74[arg1], arg2);
+}

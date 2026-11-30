@@ -501,6 +501,7 @@ struct UnkGameCtx141520
 {
     char pad00[0x378];
     f32 mField378; // 0x378
+    f32 mField37C; // 0x37C
 };
 
 extern UnkGameCtx141520 *gGameCtx262250;
@@ -769,3 +770,95 @@ int func_00142DB0(UnkObj142DB0 *arg0)
     return var_a1;
 }
 #endif
+
+void *func_00142EB8(const char *, int, int, int, f32, f32); // 0x00142EB8
+
+void *func_00143138(const char *arg0, int arg1, int arg2, int arg3)
+{
+    f32 v = gGameCtx262250->mField37C * 0.5f;
+    return func_00142EB8(arg0, arg1, arg2, arg3, v, v);
+}
+
+extern "C" void func_001A6150(int, int, int); // 0x001A6150
+
+// NON_MATCHING 2/20: the loop test is in $v0, the game's in $v1 (do-while, for, ++i forms and int/u32 tried).
+#ifdef NON_MATCHING
+void func_00141420()
+{
+    int i = 0;
+    do
+    {
+        ((void (*)(int)) func_001A8D50)(i);
+        func_001A6150(i++, 0, 0);
+    } while ((u32) i < 0x30U);
+    func_001A7018(0);
+}
+#endif
+
+extern "C" void func_001ABCE8();     // 0x001ABCE8
+extern "C" void func_001ABC70();     // 0x001ABC70
+void func_001A9488();                // 0x001A9488
+extern "C" void func_001AB710();     // 0x001AB710
+extern "C" void func_001B9BC8(int);  // 0x001B9BC8
+
+struct UnkObj142C10
+{
+    char pad00[0xC];
+    int mFieldC;
+};
+
+void func_00142C10(int, UnkObj142C10 *arg1)
+{
+    func_001AA230(0);
+    func_001ABCE8();
+    func_001ABC70();
+    func_001A9488();
+    func_001AB710();
+    func_001A7018(0);
+    func_001B9BC8(arg1->mFieldC);
+    MemFree1BD978(arg1);
+    data_0025E5E0 = 0;
+}
+
+void func_00141370(int arg0, int *arg1)
+{
+    int s = *arg1;
+    if (s == 1)
+    {
+        int *p = func_001B9978(data_0025E5E0[3], arg0);
+        if (p != 0)
+        {
+            ((UnkObj143538 *) p)->Method143538();
+            func_001B9A98(data_0025E5E0[3], arg0);
+        }
+    }
+    else if (s > 0)
+    {
+        if (s < 5)
+        {
+            int *p = func_001B9978(data_0025E5E0[3], arg0);
+            if (p != 0)
+            {
+                func_001430E0(p);
+                func_001B9A98(data_0025E5E0[3], arg0);
+            }
+        }
+    }
+}
+
+void func_001B99C8(int, int, void *); // 0x001B99C8
+
+// NON_MATCHING 4/35: the game keeps the name in $s1 and the int in $s0, ours the other way round (locals, hoisted entry, early return, wrapper tried).
+#ifdef NON_MATCHING
+void func_00141280(int arg0, const char *arg1, int arg2, f32 fparg0)
+{
+    int *e = func_001B9978(data_0025E5E0[3], arg0);
+    if (e == 0)
+    {
+        UnkEntry143078 *n = func_00143078(arg1, arg2, fparg0);
+        func_001B99C8(data_0025E5E0[3], arg0, n);
+    }
+}
+#endif
+
+

@@ -190,3 +190,60 @@ void func_001033A0(UnkObj101C60 *arg0)
 {
     func_00102338(arg0->mField94, arg0->mField10);
 }
+
+struct UnkElem102E78
+{
+    char pad00[0x1E];
+    u8 mField1E; // 0x1E
+    char pad1F;
+    int mField20; // 0x20
+};
+
+int func_00102E78(UnkObj102EE8 *arg0, int arg1)
+{
+    int idx = (arg1 - 1) & 0xFF;
+    if (idx < arg0->mArr04->GetCount())
+    {
+        UnkElem102E78 *elem = *(UnkElem102E78 **) ArrayGetElement1BB098(arg0->mArr04, idx);
+        if (elem->mField1E != 1)
+            return 1;
+        return elem->mField20 & 0x200;
+    }
+    return 1;
+}
+
+void func_001BB250(int, int *); // 0x001BB250
+
+struct UnkObj102D68
+{
+    char pad00[0x4];
+    UnkArray1BB0D0 *mArr04; // 0x04
+    UnkArray1BB0D0 *mArr08; // 0x08
+};
+
+struct UnkElem102D68
+{
+    char pad00[0x1D];
+    u8 mField1D; // 0x1D
+};
+
+void func_00102D68(UnkObj102D68 *arg0, UnkElem102D68 *arg1, int arg2)
+{
+    UnkElem102D68 *e = arg1;
+    switch (arg2 & 0xF)
+    {
+    case 1:
+    case 2:
+    case 4:
+        e->mField1D = arg0->mArr04->GetCount();
+        func_001BB250((int) arg0->mArr04, (int *) &e);
+        return;
+    case 3:
+    case 5:
+        e->mField1D = arg0->mArr08->GetCount();
+        func_001BB250((int) arg0->mArr08, (int *) &e);
+        return;
+    default:
+        return;
+    }
+}
