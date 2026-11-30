@@ -238,8 +238,8 @@ int func_0020A408(int arg0)
 }
 
 extern "C" void *malloc(u32);
-extern "C" void *func_00230730(u32, u32); // 0x00230730
-extern "C" void func_0022E908(void *); // 0x0022E908
+extern "C" void *realloc(u32, u32); // 0x00230730
+extern "C" void free(void *); // 0x0022E908
 
 void func_0020A040(u16 *arg0)
 {
@@ -254,17 +254,17 @@ void *func_0020A060(int size)
 
 void *func_0020A0C8(u32 count, u32 size)
 {
-    return func_00230730(count, size);
+    return realloc(count, size);
 }
 
 void func_0020A0E8(void *p)
 {
-    func_0022E908(p);
+    free(p);
 }
 
 void func_0020A160(void *p)
 {
-    func_0022E908(*((void **)p - 1));
+    free(*((void **)p - 1));
 }
 
 

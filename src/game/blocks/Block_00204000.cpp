@@ -177,7 +177,7 @@ void func_00246FA0(); // 0x00246FA0
 void func_001B1850(); // 0x001B1850
 void func_001B18B8(); // 0x001B18B8
 void func_001B1750(); // 0x001B1750
-void func_00247430(); // 0x00247430
+void expf(); // 0x00247430
 f32 FastAtan2_1B1048(f32, f32); // 0x001B1048
 
 void func_00206F20() { func_00246FA0(); }
@@ -186,7 +186,7 @@ void func_00206F60() { func_00246FA0(); }
 void func_00206F80() { func_001B1850(); }
 void func_00206FA0() { func_001B18B8(); }
 void func_00206FC0() { func_001B1750(); }
-void func_00206FE0() { func_00247430(); }
+void func_00206FE0() { expf(); }
 
 f32 func_00207000(f32 y, f32 x)
 {

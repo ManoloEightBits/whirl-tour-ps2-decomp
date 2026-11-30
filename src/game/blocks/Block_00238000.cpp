@@ -26,7 +26,7 @@ int func_0023A068()
     return 1;
 }
 
-int func_0023A088()
+int getpid()
 {
     return 1;
 }
@@ -39,7 +39,7 @@ struct UnkObj23B570
     int mField18; // 0x18
 };
 
-void func_0023B570(UnkObj23B570 *arg0)
+void InvalidateHandle23B570(UnkObj23B570 *arg0)
 {
     arg0->mField18 = 0;
     arg0->mField10 = arg0->mField10 & 0xFFFFFFFE;
@@ -57,7 +57,7 @@ struct UnkPool237EF0
     UnkLink237EF0 **mHeads4C; // 0x4C
 };
 
-void func_00237EF0(UnkPool237EF0 *arg0, UnkLink237EF0 *arg1)
+void PushFreeBlock237EF0(UnkPool237EF0 *arg0, UnkLink237EF0 *arg1)
 {
     if (arg1 != 0)
     {
@@ -81,7 +81,7 @@ struct UnkObj23BD30
     int mField04;            // 0x04
 };
 
-int func_0023BD30(UnkObj23BD30 *arg0)
+int IsHandleValid23BD30(UnkObj23BD30 *arg0)
 {
 UnkObj23BD30Sub *sub = arg0->mSub00;
 if ((sub == 0) || (arg0->mField04 != sub->mField18) || ((sub->mField10 & 1) == 0))
@@ -99,7 +99,7 @@ struct UnkRing23A490
     char *mTail0C; // 0x0C
 };
 
-void func_0023A490(UnkRing23A490 *arg0)
+void RingAdvanceTail23A490(UnkRing23A490 *arg0)
 {
     arg0->mCount04 = arg0->mCount04 + 1;
     char *next = arg0->mTail0C + 1;
@@ -110,7 +110,7 @@ void func_0023A490(UnkRing23A490 *arg0)
     }
 }
 
-void func_0023A4D0(UnkRing23A490 *arg0)
+void RingAdvanceHead23A4D0(UnkRing23A490 *arg0)
 {
     arg0->mCount04 = arg0->mCount04 - 1;
     char *next = arg0->mHead08 + 1;
@@ -121,7 +121,7 @@ void func_0023A4D0(UnkRing23A490 *arg0)
     }
 }
 
-int func_00238180(unsigned int a)
+int __clzsi2(unsigned int a)
 {
 {
     int x = a, n = 0;
@@ -136,7 +136,7 @@ int func_00238180(unsigned int a)
 
 #ifdef NON_MATCHING
 // 0x0023A348: 5 of 13 words differ
-int func_0023A348(int *arg0, int *arg1, unsigned int arg2)
+int CopyWords23A348(int *arg0, int *arg1, unsigned int arg2)
 {
 {
     unsigned int n = arg2 >> 2;
@@ -157,8 +157,8 @@ int func_0023A348(int *arg0, int *arg1, unsigned int arg2)
 }
 #endif
 
-void func_00239580(int);  // 0x00239580
-int *func_00254C48();     // 0x00254C48
+void Exit(int);  // 0x00239580
+int *__errno();     // 0x00254C48
 extern int data_0027DA90;
 
 void func_00239DD0()
@@ -166,30 +166,30 @@ void func_00239DD0()
     data_0027DA90 = 0;
 }
 
-int func_00239F78()
+int StubFailEio239F78()
 {
-    *func_00254C48() = 5;
+    *__errno() = 5;
     return -1;
 }
 
-int func_0023A090(int arg0, int arg1)
+int kill_self(int arg0, int arg1)
 {
     if (arg0 == 1)
     {
-        func_00239580(arg1);
+        Exit(arg1);
     }
     return 0;
 }
 
-int func_0023A0B8()
+int StubFailEio23A0B8()
 {
-    *func_00254C48() = 5;
+    *__errno() = 5;
     return -1;
 }
 
-int func_0023A0E0()
+int StubFailEio23A0E0()
 {
-    *func_00254C48() = 5;
+    *__errno() = 5;
     return -1;
 }
 
@@ -201,7 +201,7 @@ extern int data_002B1018;
 
 #ifdef NON_MATCHING
 // 0x00238208: 17 of 48 words differ
-int func_00238208(u32 * arg0)
+int CountTrailingZeros238208(u32 * arg0)
 {
     int var_a1;
     int var_v0;
@@ -313,7 +313,7 @@ int func_002394D8(int *arg0, int arg1, int arg2)
 
 #ifdef NON_MATCHING
 // 0x00238F10: 13 of 14 words differ
-u32 func_00238F10(s64 arg0)
+u32 isnan(s64 arg0)
 {
 {
     int hi = arg0 >> 0x20;
@@ -325,7 +325,7 @@ u32 func_00238F10(s64 arg0)
 
 #ifdef NON_MATCHING
 // 0x00238EC8: 17 of 18 words differ
-int func_00238EC8(s64 arg0)
+int isinf(s64 arg0)
 {
 {
     int hi = arg0 >> 0x20;

@@ -14,8 +14,8 @@ void func_0023F9C8()
 }
 
 void func_00239880(int);  // 0x00239880
-void func_00239980(int);  // 0x00239980
-void func_002399A0(int);  // 0x002399A0
+void SignalSema(int);  // 0x00239980
+void WaitSema(int);  // 0x002399A0
 int func_0023C000(int);   // 0x0023C000
 void func_0023C058(int);  // 0x0023C058
 void func_0023C260();     // 0x0023C260
@@ -47,13 +47,13 @@ loop_3:
 int func_0023C348(u32 arg0)
 {
     func_0023C260();
-    func_002399A0(data_0027E2D8);
+    WaitSema(data_0027E2D8);
     if (arg0 >= 0x20U)
     {
-        func_00239980(data_0027E2D8);
+        SignalSema(data_0027E2D8);
         return 0;
     }
-    func_00239980(data_0027E2D8);
+    SignalSema(data_0027E2D8);
     return (arg0 * 0x10) + 0x2B7A80;
 }
 #endif
@@ -61,7 +61,7 @@ int func_0023C348(u32 arg0)
 int func_0023C7C8()
 {
     func_0023C778();
-    func_002399A0(data_0027E2D4);
+    WaitSema(data_0027E2D4);
     return 0;
 }
 

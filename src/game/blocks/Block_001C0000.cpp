@@ -6,7 +6,7 @@
 // Names are address based; move each function to its file once its TU is identified.
 
 void MemFree1BD978(void *);       // 0x001BD978
-void func_00239BE0(int);          // 0x00239BE0
+void FlushCache(int);          // 0x00239BE0
 int func_0023CE78(int, int, int); // 0x0023CE78
 int func_0023D320(int, void *, int); // 0x0023D320
 
@@ -14,9 +14,9 @@ int func_001C00F8(int arg0, void *arg1, int arg2)
 {
     int result;
 
-    func_00239BE0(0);
+    FlushCache(0);
     result = func_0023D320(arg0 - 1, arg1, arg2);
-    func_00239BE0(0);
+    FlushCache(0);
     return result;
 }
 
@@ -24,9 +24,9 @@ int func_001C02A0(int arg0, int arg1, int arg2)
 {
     int result;
 
-    func_00239BE0(0);
+    FlushCache(0);
     result = func_0023CE78(arg0 - 1, arg1, arg2);
-    func_00239BE0(0);
+    FlushCache(0);
     return result;
 }
 

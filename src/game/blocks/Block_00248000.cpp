@@ -183,7 +183,7 @@ float func_00249330(float x)
 
 #ifdef NON_MATCHING
 // 0x00249378: 7 of 9 words differ (game moves the bits mfc1 $v1 then daddu $v0; union, pointer cast and asm forms tried)
-unsigned func_00249378(float x)
+unsigned isnanf(float x)
 {
     UnkFloatBits249330 a;
     a.f = x;
@@ -193,7 +193,7 @@ unsigned func_00249378(float x)
 
 #ifdef NON_MATCHING
 // 0x00249350: same shape as 0x00249378
-unsigned func_00249350(float x)
+unsigned finitef(float x)
 {
     UnkFloatBits249330 a;
     a.f = x;
