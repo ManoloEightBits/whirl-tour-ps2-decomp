@@ -522,3 +522,29 @@ void func_001A02E8(int arg0, const f32 *arg1, int arg2)
     glMultMatrixf(arg1);
     func_0019CBC8(arg0, arg2);
 }
+
+struct Obj1A08C0
+{
+    char pad00[8];
+    int mField08;
+};
+Obj1A08C0 *func_001A08C0(Obj1A08C0 *arg0, int arg1)
+{
+    Obj1A08C0 *r = arg0;
+    if (r != 0 && r->mField08 == arg1)
+        return r;
+    return 0;
+}
+struct Obj1A05C0
+{
+    char pad00[8];
+    int mField08;
+};
+#ifdef NON_MATCHING
+// 0x001A05C0: game builds 0xFFFFFFFF with lui/ori and a longer branch (nop in beqz delay); int/unsigned field and nested if tried
+void func_001A05C0(Obj1A05C0 *arg0, int arg1)
+{
+    if (arg0 != 0 && arg0->mField08 == arg1)
+        arg0->mField08 = -1;
+}
+#endif

@@ -485,3 +485,30 @@ void func_001B9380()
         obj->mField50 = 0;
     }
 }
+
+struct Obj1B7C30
+{
+    char pad00[0xC];
+    unsigned short mField0C;
+    short pad0E;
+    float mField10;
+};
+int func_001C13D0(int);
+void func_001C1450(Obj1B7C30 *);
+extern "C" float func_001C13E8(float);
+void func_001B7C30(Obj1B7C30 *arg0)
+{
+    arg0->mField0C = func_001C13D0(arg0->mField0C);
+    func_001C1450(arg0);
+}
+void func_001B7CE0(Obj1B7C30 *arg0)
+{
+    arg0->mField0C = func_001C13D0(arg0->mField0C);
+    func_001C1450(arg0);
+}
+void func_001B7C68(Obj1B7C30 *arg0)
+{
+    arg0->mField0C = func_001C13D0(arg0->mField0C);
+    func_001C1450(arg0);
+    arg0->mField10 = func_001C13E8(arg0->mField10);
+}

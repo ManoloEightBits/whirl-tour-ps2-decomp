@@ -228,3 +228,15 @@ void func_001B0EB8(UnkObj1B0EB8 *arg0)
         } while (i < arg0->mField34);
     }
 }
+
+int func_001B29A0(int arg0, int arg1)
+{
+    int a = arg1 * 0x10 + 4;
+    return arg0 + a;
+}
+
+extern int data_0027B448[];
+int func_001B0448(int arg0)
+{
+    return data_0027B448[arg0];
+}

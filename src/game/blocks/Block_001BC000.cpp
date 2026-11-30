@@ -1162,3 +1162,70 @@ void *func_001BD7D8(void *arg0, int arg1)
     return obj;
 }
 #endif
+
+struct LNode1BD260
+{
+    LNode1BD260 *mNext;  // 0x00
+    LNode1BD260 **mPrev; // 0x04
+};
+
+void func_001BD260(LNode1BD260 **head, LNode1BD260 *n)
+{
+    do {
+    n->mNext = *head;
+    n->mPrev = head;
+    (*head)->mPrev = (LNode1BD260 **)n;
+    *head = n;
+    } while (0);
+}
+
+void func_001BD240(int arg0, LNode1BD260 *n)
+{
+    do {
+    n->mPrev = *(LNode1BD260 ***)(arg0 + 8);
+    n->mNext = (LNode1BD260 *)(arg0 + 4);
+    **(LNode1BD260 ***)(arg0 + 8) = n;
+    *(LNode1BD260 **)(arg0 + 8) = n;
+    } while (0);
+}
+
+int func_00183580(int *arg0)
+{
+    unsigned b = arg0[9];
+    unsigned a = arg0[3];
+    if (b >= a)
+        return 0;
+    return a - b;
+}
+
+struct Link1BCB80
+{
+    Link1BCB80 *mNext;
+    char pad04[0x20];
+    unsigned mField24;
+};
+struct Obj1BCB80
+{
+    char pad00[0x2C];
+    Link1BCB80 *mField2C;
+};
+void func_001BCB80(Obj1BCB80 *arg0, unsigned arg1)
+{
+    Link1BCB80 *p = arg0->mField2C;
+    Link1BCB80 *n = p->mNext;
+    if (n != 0) {
+        do {
+            p->mField24 = p->mField24 | arg1;
+            p = n;
+            n = n->mNext;
+        } while (n != 0);
+    }
+}
+void func_001BBDA0(char *arg0)
+{
+    while (*arg0 != 0) {
+        if (*arg0 == 0x2F)
+            *arg0 = 0x5C;
+        arg0++;
+    }
+}

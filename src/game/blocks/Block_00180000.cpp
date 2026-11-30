@@ -757,3 +757,23 @@ void func_00185FD8(UnkObj185FD8 *arg0, UnkObj185FD8Out *arg1)
     }
 }
 #endif
+
+void DeleteTexture19A618(int arg0);
+void func_00141220(int arg0);
+int func_00183C20(int arg0, int arg1)
+{
+    DeleteTexture19A618(arg1);
+    return 1;
+}
+int func_00183C68(int arg0, int arg1)
+{
+    func_00141220(arg1);
+    return 1;
+}
+
+void func_001AEC78(float);
+int func_00183C90()
+{
+    func_001AEC78(0.0f);
+    return 1;
+}

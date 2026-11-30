@@ -595,3 +595,59 @@ int UnkTable1BADD8::Lookup1BADD8(int key)
     }
     return r;
 }
+
+int func_001B9260(int arg0, int arg1)
+{
+    int a = arg1 * 0x50 + 0x10;
+    return arg0 + a;
+}
+
+struct Obj1B80E8
+{
+    unsigned char mField00;
+    char pad01[0x3F];
+    int mField40;
+    int mField44;
+    int mField48;
+    int mField4C;
+    int mField50;
+};
+void func_001B80E8(Obj1B80E8 *arg0, int arg1)
+{
+    arg0->mField4C = arg1;
+    arg0->mField00 = 0;
+    asm("");
+    arg0->mField40 = 0;
+    asm("");
+    arg0->mField44 = 0;
+    asm("");
+    arg0->mField50 = 0;
+    asm("");
+    arg0->mField48 = 0;
+}
+
+struct Obj1B9350
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C[16];
+    int mField4C;
+    int mField50;
+};
+void func_001B9350(Obj1B9350 *arg0)
+{
+    int i;
+    arg0->mField04 = 0;
+    arg0->mField00 = 0;
+    arg0->mField08 = 0;
+    asm("");
+    for (i = 0; i < 17; i++)
+        arg0->mField0C[i] = 0;
+    arg0->mField50 = 0;
+}
+void func_001B7D80(char *arg0, const char *arg1)
+{
+    strncpy(arg0, arg1, 0x40);
+    arg0[0x3F] = 0;
+}

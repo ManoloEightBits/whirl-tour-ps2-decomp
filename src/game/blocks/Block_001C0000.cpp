@@ -505,3 +505,18 @@ void func_001C3A00(UnkObj1C3A00 *arg0)
     arg0->mField2030 = 0;
 }
 #endif
+
+struct Obj1C10A0
+{
+    int pad00;
+    unsigned mField04;
+    unsigned mField08;
+};
+void func_001C10A0(Obj1C10A0 *arg0, int arg1)
+{
+    unsigned a = arg0->mField04;
+    unsigned b = arg0->mField08 + arg1;
+    if (b < a)
+        a = b;
+    arg0->mField08 = a;
+}

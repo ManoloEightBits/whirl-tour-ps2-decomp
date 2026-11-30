@@ -569,3 +569,13 @@ void func_001A4F60(int arg0, int arg1, int arg2, int arg3)
     data_00267140.mField5FC.i = arg2;
     data_00267140.mField600.i = arg3;
 }
+
+extern unsigned data_00265D30;
+void func_001A4DD8(int arg0)
+{
+    unsigned *p = &data_00265D30;
+    if (arg0 != 0x9001)
+        *p |= 1;
+    else
+        *p &= 0xFFFFFFFE;
+}

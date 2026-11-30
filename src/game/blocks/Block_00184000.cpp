@@ -632,3 +632,20 @@ void func_00185C78(UnkObj185C78 *arg0, UnkObj185C78 *arg1)
     arg0->mEntries2C0[2].Merge(arg1->mEntries2C0[2]);
     arg0->mEntries2C0[3].Merge(arg1->mEntries2C0[3]);
 }
+
+struct Obj184640
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    float mField0C;
+    unsigned char mField10;
+};
+void func_00184640(Obj184640 *arg0)
+{
+    arg0->mField00 = 0x186A0;
+    arg0->mField0C = 0.75f;
+    arg0->mField04 = 0;
+    arg0->mField08 = 0;
+    arg0->mField10 = 0;
+}

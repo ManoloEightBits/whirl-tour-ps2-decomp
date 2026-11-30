@@ -457,7 +457,7 @@ struct UnkObj151940
 };
 
 #ifdef NON_MATCHING
-// 9 of 13 instructions differ (m2c draft: regs only); the game indexes with a different register order.
+// 9 of 13 instructions differ (m2c draft: regs only); best variant (u16 local, product + base) leaves 5: the game adds base + product in the other operand order. 12 variants tried.
 void func_00151940(UnkObj151940 *arg0)
 {
     unsigned short temp_v1 = arg0->mField06;
@@ -494,4 +494,11 @@ int func_00150A68()
 int func_00150A90()
 {
     return data_00289810[data_0025E720].mField14;
+}
+
+void func_00151A88(char *arg0, short arg1, short arg2, float f)
+{
+    *(short *)(arg0 + 0) = arg1;
+    *(short *)(arg0 + 2) = arg2;
+    *(float *)(arg0 + 4) = f;
 }

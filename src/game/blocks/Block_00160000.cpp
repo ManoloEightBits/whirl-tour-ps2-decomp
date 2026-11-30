@@ -69,3 +69,15 @@ void UnkObj161708::Destroy161708()
     EnvObjCleanup14FB70((EnvObj *)this);
     MemFree1BD978(this);
 }
+
+struct UnkArg130638;
+void func_00130638(int arg0, int arg1, UnkArg130638 *arg2);
+struct Obj163A08
+{
+    char pad00[0x78];
+    int mField78;
+};
+void func_00163A08(Obj163A08 *arg0, int arg1, int arg2, UnkArg130638 *arg3)
+{
+    func_00130638(arg0->mField78, arg2, arg3);
+}

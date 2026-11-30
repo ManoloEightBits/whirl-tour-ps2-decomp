@@ -279,3 +279,57 @@ int func_001AD070(int arg0, int arg1, int arg2, int arg3, u8 *arg4, int arg5, u8
     }
     return arg5 + arg7;
 }
+
+struct Obj1AF350
+{
+    char pad00;
+    unsigned char mField01;
+    char pad02[0xA];
+    unsigned short mField0C;
+    unsigned short mField0E;
+};
+int func_001AF350(Obj1AF350 *arg0)
+{
+    int a = arg0->mField0E * 4;
+    return a * arg0->mField01 + 0x10;
+}
+unsigned short func_001AF578(Obj1AF350 *arg0)
+{
+    return arg0->mField0C++;
+}
+
+struct Obj1AC8A8
+{
+    char pad00[0x120];
+    int mField120;
+    char mNames[1][0x100];
+};
+struct StrHolder1AC7C0
+{
+    int pad;
+    char *mStr;
+};
+int func_001AC7C0(int arg0, StrHolder1AC7C0 *arg1, Obj1AC8A8 *arg2)
+{
+    char *s = arg1->mStr;
+    strcpy(arg2->mNames[arg2->mField120++], s);
+    return 1;
+}
+
+void func_001ACF28(void *, int, float);
+void func_001ACD58(int);
+void func_001ACEF0(int arg0)
+{
+    func_001ACF28((void *)arg0, 1, 1.0f);
+    func_001ACD58(arg0);
+}
+struct Obj1AC8A8b
+{
+    char pad00[0x120];
+    int mField120;
+    char mNames[1][0x100];
+};
+void func_001AC8A8(Obj1AC8A8b *arg0, const char *arg1)
+{
+    strcpy(arg0->mNames[arg0->mField120++], arg1);
+}
