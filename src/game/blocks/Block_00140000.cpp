@@ -861,4 +861,42 @@ void func_00141280(int arg0, const char *arg1, int arg2, f32 fparg0)
 }
 #endif
 
+void *FindFont1264A8(const char *); // 0x001264A8
+void *CreateTextObj198E48(void *, const char *, f32, f32, f32); // 0x00198E48
 
+int *func_001409F0(int *arg0)
+{
+    *arg0 = (int)CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
+    return arg0;
+}
+
+struct UnkFn142C78
+{
+    char pad00[0xC];
+    void *mFieldC;
+    char pad10[4];
+    void *mField14;
+};
+
+UnkFn142C78 *func_001BC9D0(void *, int);
+void func_00142720(void *, int, int, int);
+
+struct UnkObj142C78
+{
+    UnkFn142C78 *mField0;
+};
+
+UnkObj142C78 *func_00142C78(int arg0, int arg1, int arg2)
+{
+    UnkObj142C78 *p = (UnkObj142C78 *)MemAlloc1BD958(0xBC);
+    if (p != 0)
+    {
+        UnkFn142C78 *f = func_001BC9D0((void *)func_00142B80, 0);
+        p->mField0 = f;
+        f->mField14 = p;
+        do { p->mField0->mFieldC = (void *)func_00142C10; } while (0);
+        func_00142720(p, arg0, arg1, arg2);
+        data_0025E5E0 = (int *)p;
+    }
+    return p;
+}

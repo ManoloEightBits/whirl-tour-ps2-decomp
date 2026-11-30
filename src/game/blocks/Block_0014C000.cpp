@@ -676,18 +676,14 @@ void func_0014C488(int, UnkObj14C488 *arg1)
     } while (0);
 }
 
-struct UnkVtab14BBB0
-{
-    char pad00[0x28];
-    s16 mAdj28;
-    char pad2A[2];
-    void (*mFn2C)(void *, int, void *);
-};
-
 struct UnkDtor14BBB0
 {
-    char pad00[4];
-    UnkVtab14BBB0 *mVtab4;
+    int mField0;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual ~UnkDtor14BBB0();
 };
 
 struct UnkObj14BBB0
@@ -698,17 +694,13 @@ struct UnkObj14BBB0
     UnkDtor14BBB0 *mField20;
 };
 
-// NON_MATCHING 17/21: the game keeps the object in $a2 and passes it directly as the third argument; ours copies it from $a3 (locals, fn-pointer temporaries, asm barrier tried).
-#ifdef NON_MATCHING
 void func_0014BBB0(UnkObj14BBB0 *arg0)
 {
-    UnkDtor14BBB0 *o = arg0->mField20;
-    if (o != 0)
-        o->mVtab4->mFn2C((char *) o + o->mVtab4->mAdj28, 3, o);
+    if (arg0->mField20 != 0)
+        delete arg0->mField20;
     Release198F38(arg0->mFieldC);
     MemFree1BD978(arg0);
 }
-#endif
 
 struct UnkObjDef;
 extern "C" int func_001B08A0(void *);                                // 0x001B08A0
@@ -728,3 +720,14 @@ void func_0014EFB8(UnkObj14EFB8 *arg0, UnkObjDef *arg1)
     func_00116560(arg1, &arg0->mField18, &arg0->mField24, func_001B08A0(arg0));
 }
 #endif
+
+int func_001F4768(int, float *);
+
+void func_0014F180(int arg0)
+{
+    float v[3];
+    v[1] = 0;
+    v[0] = 10.0f;
+    v[2] = 0;
+    func_001F4768(arg0, v);
+}

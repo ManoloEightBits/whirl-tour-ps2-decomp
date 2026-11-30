@@ -90,3 +90,46 @@ void func_0014BCC0(UnkObj148F58 *arg0)
 {
     func_00150FD0(0x8000, (void *)func_00149478, arg0, arg0->mField08->GetPtr50());
 }
+
+struct UnkObj194EC0
+{
+    void Method194EC0(); // 0x00194EC0
+};
+
+struct UnkDtor148ED0
+{
+    int mField0;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual ~UnkDtor148ED0();
+};
+
+struct UnkObj148ED0
+{
+    char pad00[0xC];
+    void *mFieldC;
+    char pad10[0x18];
+    UnkObj194EC0 *mField28;
+    UnkObj194EC0 *mField2C;
+    UnkObj194EC0 *mField30;
+    UnkDtor148ED0 *mField34;
+};
+
+void func_00148ED0(UnkObj148ED0 *arg0)
+{
+    if (arg0->mField34 != 0)
+        delete arg0->mField34;
+    Release198F38(arg0->mFieldC);
+    arg0->mField28->Method194EC0();
+    arg0->mField2C->Method194EC0();
+    arg0->mField30->Method194EC0();
+    MemFree1BD978(arg0);
+}
+
+int func_0014C928(int a, int b)
+{
+    int c = b * 0xC + 0x14;
+    return a + c;
+}

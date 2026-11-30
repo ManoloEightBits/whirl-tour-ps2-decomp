@@ -290,6 +290,7 @@ struct Player
     int GetScooterPtr84();  // 0x00122DA8
     int Action17E478();     // 0x00122EE8
     int IsScooterState4();  // 0x00122F08
+    void Destroy123258();   // 0x00123258
 };
 
 void func_00122DC8(Player *); // 0x00122DC8
@@ -686,4 +687,103 @@ void func_0012FEC8(UnkAvg12FEC8 *arg0, f32 fparg0)
     arg0->mAvg28 = avg;
     arg0->mBuf2C[arg0->mIndexA] = avg;
     arg0->mIndexA = (arg0->mIndexA + 1) % arg0->mCountB;
+}
+
+int func_0012F1B8(void *arg0, int arg1)
+{
+    char *p = (char *)arg0 + arg1 * 4;
+    if (*(int *)(p + 0xC4) != 0)
+        return *(int *)((char *)arg0 + 0x94) & 2;
+    return *(int *)((char *)arg0 + 0x94) & 1;
+}
+
+struct UnkObj1BEAD8;
+int *func_001BEAD8(UnkObj1BEAD8 *, int, int *, int *);
+
+int func_0012CE68(int arg0, int arg1, int arg2)
+{
+    UnkObj1BEAD8 *p = *(UnkObj1BEAD8 **)(arg0 + (arg1 << 2) + 8);
+    if (p != 0)
+        return *func_001BEAD8(p, arg2, 0, 0);
+    return 0;
+}
+
+UnkMgr12EB98 *func_0012E9C0(UnkMgr12EB98 *arg0)
+{
+    arg0->mArr00 = ArrayCreate1BB0E0(4);
+    func_001B38D0(arg0->mSub10);
+    arg0->mField50 = 0;
+    return arg0;
+}
+
+void func_00123238(Player *); // 0x00123238
+
+struct UnkList12F120
+{
+    char pad00[0x98];
+    int mCount98;
+    Player *mArr9C[1];
+};
+
+void func_0012F120(UnkList12F120 *arg0)
+{
+    for (int i = 0; i < arg0->mCount98; i++)
+        func_00123238(arg0->mArr9C[i]);
+}
+
+void func_0012F408(UnkList12F120 *arg0)
+{
+    for (int i = 0; i < arg0->mCount98; i++)
+        arg0->mArr9C[i]->Destroy123258();
+    arg0->mCount98 = 0;
+}
+
+void func_0012F470(UnkList12F120 *arg0)
+{
+    for (int i = 0; i < arg0->mCount98; i++)
+        arg0->mArr9C[i]->Destroy123258();
+    arg0->mCount98 = 0;
+    MemFree1BD978(arg0);
+}
+
+struct UnkList12F2D8
+{
+    char pad00[0x98];
+    int mCount98;
+    Player *mArr9C[10];
+    int mArrC4[10];
+};
+
+#ifdef NON_MATCHING
+// 0x0012F2D8: 2/48: loop base and cursor swap registers (the game keeps arg0+0x9C in $s4 and copies it to $s0); base/cursor declaration order, s[n] forms tried.
+void func_0012F2D8(UnkList12F2D8 *arg0, Player *arg1)
+{
+    int i = 0;
+    if (arg0->mCount98 > 0)
+    {
+        Player **p = arg0->mArr9C;
+        do
+        {
+            if (arg1 == *p)
+            {
+                arg1->Destroy123258();
+                int n = arg0->mCount98 - 1;
+                arg0->mCount98 = n;
+                if (n != i)
+                {
+                    *p = arg0->mArr9C[n];
+                    *(int *)(p + 10) = arg0->mArrC4[arg0->mCount98];
+                }
+            }
+            i++;
+            p++;
+        } while (i < arg0->mCount98);
+    }
+}
+#endif
+
+extern int data_0025E168[];
+int func_0012E9A8(int i)
+{
+    return data_0025E168[i];
 }

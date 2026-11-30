@@ -189,3 +189,39 @@ void func_00106A20(UnkObj106A20 *arg0, int arg1, int arg2, int arg3, int arg4)
         i = (i + 1) & 0xFF;
     } while (i < 4U);
 }
+
+struct UnkObj106DF8
+{
+    int mField0;
+    f32 mField4;
+    f32 mField8;
+    f32 mFieldC;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+    f32 mField1C;
+    f32 mField20;
+    f32 mField24;
+    f32 mField28;
+    f32 mField2C;
+    f32 mField30;
+    int mField34;
+};
+
+void func_00106DF8(UnkObj106DF8 *arg0)
+{
+    arg0->mField0 = 0;
+    arg0->mField4 = 1.0f;
+    arg0->mField8 = 1.0f;
+    arg0->mFieldC = 5.0f;
+    arg0->mField10 = 0.5f;
+    arg0->mField14 = 0.5f;
+    arg0->mField18 = 1.0f;
+    arg0->mField1C = 2.0f;
+    arg0->mField20 = 1.0f;
+    arg0->mField24 = 9.0f;
+    arg0->mField28 = 1.0f;
+    arg0->mField2C = 5.0f;
+    arg0->mField30 = 100.0f;
+    arg0->mField34 = 0;
+}

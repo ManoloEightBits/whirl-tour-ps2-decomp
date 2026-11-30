@@ -325,3 +325,26 @@ inc_cmd:
     }
 }
 #endif
+
+struct UnkLink112160
+{
+    char pad00[0x14];
+    void **mField14;
+};
+
+struct UnkObj112160
+{
+    char pad00[0x70];
+    UnkLink112160 *mField70;
+};
+
+void func_00111C00();
+UnkLink112160 *func_001BC6A8(void (*)(), int);
+
+void func_00112160(int arg0, UnkObj112160 *arg1)
+{
+    UnkLink112160 *p = func_001BC6A8(func_00111C00, 0xB8);
+    arg1->mField70 = p;
+    if (p != 0)
+        *p->mField14 = arg1;
+}
