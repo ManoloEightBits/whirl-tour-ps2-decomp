@@ -155,7 +155,7 @@ void func_0020A910(void *, int); // 0x0020A910
 void func_001D3CF8(); // 0x001D3CF8
 
 // Destroys an object with an embedded sub-object at +0x60; bit 0 of the flags deletes it too.
-void func_001D3B40(void **self, int flags)
+void IVP_Ray_Solver_Min_Hash_Slot2_001D3B40(void **self, int flags)
 {
     *self = data_002A9E78;
     func_0020A9A0((char *)self + 0x60, 2);
@@ -179,3 +179,10 @@ void **func_001D3AE8(void **self)
     return self;
 }
 #endif
+
+void IVP_OO_Watcher_Slot3_001D1F50(void *self, int *o)
+{
+    o[0] = 0;
+    o[1] = 0;
+}
+

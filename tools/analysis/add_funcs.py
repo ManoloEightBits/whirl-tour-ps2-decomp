@@ -150,11 +150,17 @@ def main():
             src = path.read_text()
             for n in list(fails):
                 base = n.split('__')[0]
-                try:
-                    a, b = edit_funcs.find_func(src, base, path)
-                except SystemExit:
-                    continue
-                src = src[:a] + src[b:]
+                names = [base]
+                m = re.match(r'^(\w+?)__(\d+)(\w+)', n)  # a method: Name__<len><Class>...
+                if m and len(m.group(3)) >= int(m.group(2)):
+                    names.insert(0, '%s::%s' % (m.group(3)[:int(m.group(2))], m.group(1)))
+                for name in names:
+                    try:
+                        a, b = edit_funcs.find_func(src, name, path)
+                    except SystemExit:
+                        continue
+                    src = src[:a] + src[b:]
+                    break
             path.write_text(src)
         print('add_funcs: dropped %d failing definitions' % len(fails))
         out = run_verify(paths, ['-q'])

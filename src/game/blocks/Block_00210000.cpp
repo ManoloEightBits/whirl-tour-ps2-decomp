@@ -285,9 +285,32 @@ int IVP_Collision_Delegator_Slot4_00211640()
 
 extern char data_002A98B0[];
 
-void **func_00211950(void **self)
+void **InitZeroed211950(void **self)
 {
     *self = data_002A98B0;
     memset((char *)self + 4, 0, 0);
     return self;
+}
+
+void *func_002122E0(int *p)
+{
+    return (char *)p + (((*p * 2) >> 0x11) * 4);
+}
+
+void *func_002122F8(int *p)
+{
+    return (char *)p + (((*p * 2) >> 0x11) * 4);
+}
+
+struct UnkArr211740
+{
+    char pad00[0x0C];
+    int mData0C[1];
+
+    int Get211740(int idx); // 0x00211740
+};
+
+int UnkArr211740::Get211740(int idx)
+{
+    return mData0C[idx];
 }

@@ -68,9 +68,38 @@ int func_001FBB68(int arg0)
 
 extern char data_002ABFC8[];
 
-void **func_001FE7F0(void **self)
+void **InitZeroed1FE7F0(void **self)
 {
     *self = data_002ABFC8;
     memset((char *)self + 4, 0, 0xA0);
     return self;
+}
+
+struct UnkNode1FA370
+{
+    char pad00[0x04];
+    UnkNode1FA370 *mPrev04;
+    UnkNode1FA370 *mNext08;
+};
+
+void ListPushFront1FA370(void *self, UnkNode1FA370 *n, UnkNode1FA370 **head)
+{
+    UnkNode1FA370 *h = *head;
+    n->mNext08 = h;
+    if (h != 0)
+        h->mPrev04 = n;
+    n->mPrev04 = 0;
+    *head = n;
+}
+
+void ListUnlink1FA3C8(void *self, UnkNode1FA370 *n, UnkNode1FA370 **head)
+{
+    UnkNode1FA370 *prev = n->mPrev04;
+    UnkNode1FA370 *next = n->mNext08;
+    if (prev != 0)
+        prev->mNext08 = next;
+    else
+        *head = next;
+    if (next != 0)
+        next->mPrev04 = prev;
 }

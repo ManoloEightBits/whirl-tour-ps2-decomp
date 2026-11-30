@@ -333,3 +333,62 @@ void IVP_SurfaceManager_Polygon_Slot9_001FF168()
 {
 
 }
+
+struct UnkFC320
+{
+    char pad00[0x38];
+    int mField38;
+    int mField3C;
+
+    void Set1FD320(int a, int b); // 0x001FD320
+};
+
+void UnkFC320::Set1FD320(int a, int b)
+{
+    mField38 = a;
+    mField3C = b;
+}
+
+struct UnkCore1FD010
+{
+    char pad00[0xAC];
+    f32 mFieldAC;
+    char padB0[0x10];
+    IVP_U_Float_Point mVecC0;
+};
+
+struct UnkObj1FD010
+{
+    char pad00[0x14];
+    UnkCore1FD010 *mCore14;
+};
+
+struct UnkOwner1FD010
+{
+    f32 Value1FD010(UnkObj1FD010 *o); // 0x001FD010
+};
+
+f32 UnkOwner1FD010::Value1FD010(UnkObj1FD010 *o)
+{
+    UnkCore1FD010 *c = o->mCore14;
+    f32 t = c->mFieldAC;
+    return 2.0f * c->mVecC0.Length208178() * t;
+}
+
+void func_001D41A8(void *); // 0x001D41A8
+void func_001D4188(void *, char *); // 0x001D4188
+
+struct UnkObj1FEED0
+{
+    char pad00[0x04];
+    char *mField04;
+
+    void Run1FEED0(); // 0x001FEED0
+};
+
+void UnkObj1FEED0::Run1FEED0()
+{
+    char sp0[0x50];
+    func_001D41A8(sp0);
+    func_001D4188(sp0, mField04);
+}

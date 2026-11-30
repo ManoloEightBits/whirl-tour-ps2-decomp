@@ -70,3 +70,13 @@ int UnkCmp202170::Equal202170(int *a, int *b)
 {
     return func_0020CFB8(*a, *b) == 0;
 }
+
+int func_002020F8(); // 0x002020F8
+void func_0020D160(int, int, int); // 0x0020D160
+
+struct UnkCount201F10
+{
+    char pad00[0x04];
+    int mCount04;
+};
+

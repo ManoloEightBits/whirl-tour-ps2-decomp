@@ -24,6 +24,18 @@ from whirl_paths import REPO, SLUS
 import extract_rtti as e  # noqa: E402
 import gen_rtti_chains as chains  # noqa: E402
 
+def readable(cls):
+    """A template instance's mangled name (t9IVP_U_Set1Z8IVP_Core) as IVP_U_Set_IVP_Core."""
+    m = re.fullmatch(r't(\d+)(.*)', cls)
+    if m:
+        n = int(m.group(1))
+        rest = m.group(2)
+        arg = re.fullmatch(r'1Z(\d+)(.*)', rest[n:])
+        if arg and len(arg.group(2)) >= int(arg.group(1)):
+            return '%s_%s' % (rest[:n], arg.group(2)[:int(arg.group(1))])
+    return cls
+
+
 GENERIC = re.compile(r'^(func_[0-9A-F]{8}|Method[0-9A-F]{6,8})$')
 TEXT_FILES = ['src', 'include', 'docs', 'config', 'tools']
 TOP_FILES = ['README.md', 'TODO.md', 'AGENTS.md']
@@ -74,6 +86,7 @@ def main():
         base = symbol.split('__')[0]
         if addr in matched and addr in slots and GENERIC.match(base) and base not in renames:
             cls, slot = pick(slots[addr])
+            cls = readable(cls)
             if re.fullmatch(r'[A-Za-z]\w*', cls):
                 renames[base] = '%s_Slot%d_%08X' % (cls, slot, addr) if base.startswith('func_') \
                     else '%s_Slot%d_%X' % (cls, slot, addr)

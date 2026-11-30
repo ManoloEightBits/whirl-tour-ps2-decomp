@@ -87,3 +87,8 @@ void func_002249C0(int a, int *b)
 {
     func_0020D160(a, (int)b, func_00224B88(a, *b));
 }
+
+int IVP_Object_Callback_Table_Hash_Slot1_00224BE8(void *self, int *a, int *b)
+{
+    return *a == *b;
+}

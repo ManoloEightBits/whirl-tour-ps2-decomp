@@ -141,6 +141,7 @@ struct UnkObj21F108
 
     void Mark21F108(int idx); // 0x0021F108
     void Unmark21F170(int idx); // 0x0021F170
+    void Apply21F038(int arg); // 0x0021F038
 };
 
 void UnkObj21F108::Mark21F108(int idx)
@@ -167,7 +168,7 @@ void UnkObj21F108::Unmark21F170(int idx)
 
 extern "C" void __builtin_delete(void *);
 
-void func_0021EE30(void *self, int flags)
+void DeleteIfFlag21EE30(void *self, int flags)
 {
     if (flags & 1)
         __builtin_delete(self);
@@ -188,4 +189,38 @@ UnkObj21EE08 *func_0021EE08(UnkObj21EE08 *self)
     } while (i != -1);
     self->mField44 = 0;
     return self;
+}
+
+void func_001F3E90(int, void *); // 0x001F3E90
+void func_002090B0(void *); // 0x002090B0
+void func_00209800(void *, int, void *); // 0x00209800
+void Matrix3TransposeCopy206868(f32 *, f32 *); // 0x00206868
+
+
+void UnkObj21F108::Apply21F038(int arg)
+{
+    char sp0[0x40];
+    char sp40[0x30];
+    int a = mField0C0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    int b = mField0C0;
+    int i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    if (b != 0)
+        func_001F3E90(b, sp0);
+    else
+        func_002090B0(sp0);
+    i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    func_00209800(sp0, arg, sp40);
+    Matrix3TransposeCopy206868((f32 *)((char *)this + 0x80), (f32 *)sp40);
 }

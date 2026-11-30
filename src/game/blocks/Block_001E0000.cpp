@@ -200,3 +200,33 @@ void UnkList1E1910::ClearAll1E1910()
         e->mField3C = 0;
     }
 }
+
+struct UnkNode1E4A68
+{
+    UnkNode1E4A68 *mNext00;
+    char pad04[0x50];
+    int mField54;
+};
+
+struct UnkList1E4A68
+{
+    char pad00[0x20];
+    UnkNode1E4A68 *mHead20;
+    char pad24[0x1A];
+    s16 mCount3E;
+};
+
+void ClearListMarks1E4A68(void *self, UnkList1E4A68 *l)
+{
+    int i = 0;
+    UnkNode1E4A68 *p = l->mHead20;
+    if (l->mCount3E > 0)
+    {
+        do
+        {
+            p->mField54 = 0;
+            i++;
+            p = p->mNext00;
+        } while (i < l->mCount3E);
+    }
+}

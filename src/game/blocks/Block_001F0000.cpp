@@ -660,8 +660,33 @@ void UnkObj1F3BA0::Run1F3BA0()
 
 extern "C" void __builtin_delete(void *);
 
-void func_001F2FC0(void *self, int flags)
+void DeleteIfFlag1F2FC0(void *self, int flags)
 {
     if (flags & 1)
         __builtin_delete(self);
+}
+
+int func_001F2FA8(void *self, char *o)
+{
+    return *(int *)(o + 4);
+}
+
+struct UnkInit1F3DF8
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+    int mField10;
+    int mField14;
+};
+
+void func_001F3DF8(UnkInit1F3DF8 *self, int a)
+{
+    self->mField14 = a;
+    self->mField0C = 0;
+    self->mField08 = 0;
+    self->mField04 = 0;
+    self->mField10 = 0;
+    self->mField00 = 0;
 }

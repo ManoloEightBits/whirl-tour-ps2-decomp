@@ -379,3 +379,18 @@ UnkHolder1D9900 *UnkHolder1D9900::Init1D8298()
     } while (i != -1);
     return this;
 }
+
+struct UnkVec2_1D8D30
+{
+    char pad00[0x04];
+    f32 mX04;
+    f32 mY08;
+
+    void Set1D8D30(f32 x, f32 y); // 0x001D8D30
+};
+
+void UnkVec2_1D8D30::Set1D8D30(f32 x, f32 y)
+{
+    mX04 = x;
+    mY08 = y;
+}

@@ -276,7 +276,10 @@ nothing about its field. Names have to come from evidence, roughly in this order
 - `UnkAlign1BF370::AlignPos1BF370` `0x001BF370`, 10/12 (`Block_001BC000.cpp`): the shift count lives in `$v0` in the game and in `$a2` in ours.
 - `func_00126540` `0x00126540`, 8/13 (`Block_00124000.cpp`): `func_00183018(data, a, b, c, a)`; the game copies `a` into `$t0` first.
 - `func_001D3AE8` `0x001D3AE8`, 18/21 (`Block_001D0000.cpp`): the vtable pointer gets `$v0` instead of `$v1`; candidate for decomp-permuter.
-- `func_0019B0A8` `0x0019B0A8`, 30/36 (`Block_00198000.cpp`) and `UnkObj191050::Begin191128` `0x00191128`, 24/34 (`Block_00190000.cpp`): register order only; candidates for decomp-permuter.
+- `DrawQuad19B0A8` `0x0019B0A8`, 30/36 (`Block_00198000.cpp`) and `UnkObj191050::Begin191128` `0x00191128`, 24/34 (`Block_00190000.cpp`): register order only; candidates for decomp-permuter.
+- `Matrix3TransposeCopy206868` `0x00206868`, 6 of 32 words differ (`Block_00204000.cpp`): registers of the loaded values and the pointer walk; the index form is the closest.
+- `func_0021B008` `0x0021B008`, 2 of 40 words differ (`Block_00218000.cpp`): the two vtable pointers are in `$v0`/`$v1` the other way round.
+- Physics `regs` drafts still open (2026-11-30): `func_00201F10` `0x00201F10` (8 of 19: `$s0`/`$s1` hold the two parameters the other way round), `func_001EB958` `0x001EB958` (frame `0x40` against our `0x30`: an unseen 16-byte local) and `func_001D1FA0` `0x001D1FA0` (the order of 13 stores with float constants).
 - `ActionDesc_ParseXML` `0x00181D50`, 2/219 (`Block_00180000.cpp`): `daddu $a0, $v1, $zero` vs `andi $a0, $v1, 0xFFFF` on `u16++` array indexing.
 - `FELevelScreen::VirtSlot2` `0x0016B8A8` (`FEScreens.cpp`): register/scheduling diffs in `NON_MATCHING`.
 - `ParseScreenItem113338` `0x00113338`, 4/282 (`Block_00110000.cpp`), `func_00119AF8` `0x00119AF8` (`Block_00118000.cpp`), `ParseObjectDef13AF38` `0x0013AF38` (`Block_00138000.cpp`): small register/scheduling diffs under `#ifdef NON_MATCHING`.

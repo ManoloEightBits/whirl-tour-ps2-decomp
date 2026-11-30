@@ -406,3 +406,32 @@ UnkObj1F74A8 *func_001F74A8(UnkObj1F74A8 *self)
     self->mField0C = 0xA;
     return self;
 }
+
+int IVP_Controller_VHash_Slot1_001F4550(void *self, int a, int b)
+{
+    return a == b;
+}
+
+int func_001F7370(void *self, char *o)
+{
+    return *(int *)(o + 4);
+}
+
+void UnkObj1F52D0::Clear1F52D0()
+{
+    mField0C = 0;
+    mField10 = 0;
+    mField14 = 0;
+    mField18 = 0;
+    mField1C = 0;
+    mField20 = 0;
+    mField24 = 0;
+    mField28 = 0;
+    mField2C = 0;
+    mField40 = 0;
+    mField3C = 0;
+    mField4C = 0;
+    mField44 = 0;
+    mField48 = 0;
+    mField30 = 0;
+}

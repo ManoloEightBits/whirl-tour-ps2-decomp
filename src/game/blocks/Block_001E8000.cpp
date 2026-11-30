@@ -96,3 +96,7 @@ struct UnkObj1EB958
     f32 Sum1EB958(); // 0x001EB958
 };
 
+void Increment1EA3D0(void *self, int *p)
+{
+    *p += 1;
+}

@@ -14,3 +14,8 @@ void func_00214490(int a, int *b)
 {
     func_0020D160(a, (int)b, func_00214658(a, *b));
 }
+
+int IVP_Collision_Callback_Table_Hash_Slot1_002146B8(void *self, int *a, int *b)
+{
+    return *a == *b;
+}

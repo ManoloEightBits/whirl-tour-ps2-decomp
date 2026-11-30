@@ -371,7 +371,7 @@ struct UnkObj19AE48
     int mField6C; // 0x6C
 };
 
-void func_0019AE48(UnkObj19AE48 *arg0, int arg1, int arg2, int arg3, int arg4)
+void SetViewport19AE48(UnkObj19AE48 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
 {
     arg0->mField60 = arg1;
@@ -453,7 +453,7 @@ void func_001994D0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     data_002B2528 = (((temp_v0 >> 0x18) - 1) << 0x19) | (((((temp_v0 >> 0x10) - 1) * 2) & 0xFF) << 0x10) | ((((temp_v0 >> 8) - 1) << 9) & 0xFE00) | (((temp_v0 - 1) * 2) & 0xFF);
 }
 
-void func_0019A618(int arg0)
+void DeleteTexture19A618(int arg0)
 {
     int sp0;
 
@@ -854,7 +854,7 @@ void glBindTextureTarget(unsigned int target) __asm__("glBindTexture");
 // NON_MATCHING 30/36: the registers that walk the two vertex tables differ ($s1/$s2 swapped); the table order, the
 // pointer increments and a one-argument glBindTexture (an asm-label view of it, since the game leaves $a1 alone) are right.
 #ifdef NON_MATCHING
-void func_0019B0A8(int idx)
+void DrawQuad19B0A8(int idx)
 {
     int i = 3;
     glBindTextureTarget(0xDE1);

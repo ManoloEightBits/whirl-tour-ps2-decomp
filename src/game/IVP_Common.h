@@ -20,7 +20,7 @@ struct IVP_U_Float_Point
     f32 y;
     f32 z;
 
-    void Length208178(); // 0x00208178
+    f32 Length208178(); // 0x00208178: the Euclidean length
 };
 
 struct UnkSub218740_14

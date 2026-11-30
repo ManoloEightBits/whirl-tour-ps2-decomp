@@ -231,3 +231,41 @@ int func_00207178(int arg0)
 {
     return arg0;
 }
+
+struct UnkVec3_2077E0
+{
+    f32 mX00;
+    f32 mY04;
+    f32 mZ08;
+
+    void Set2077E0(f32 x, f32 y, f32 z); // 0x002077E0
+};
+
+void UnkVec3_2077E0::Set2077E0(f32 x, f32 y, f32 z)
+{
+    mX00 = x;
+    mY04 = y;
+    mZ08 = z;
+}
+
+// Copies the 3x3 part of a matrix with rows of four floats, transposing it.
+// NON_MATCHING 26/32: the game walks four pointers with a count-down inner loop and uses other registers for the
+// loaded values; the index form here and a pointer form (21 diffs) both differ.
+#ifdef NON_MATCHING
+void Matrix3TransposeCopy206868(f32 *d, f32 *s)
+{
+    d[0] = s[0];
+    d[5] = s[5];
+    d[10] = s[10];
+    for (int i = 1; i < 3; i++)
+    {
+        for (int j = 0; j < i; j++)
+        {
+            f32 a = s[i + 4 * j];
+            f32 b = s[i * 4 + j];
+            d[i * 4 + j] = a;
+            d[i + 4 * j] = b;
+        }
+    }
+}
+#endif

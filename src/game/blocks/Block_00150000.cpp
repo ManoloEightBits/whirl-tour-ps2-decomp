@@ -317,7 +317,7 @@ void func_00152420(UnkObj152420 *arg0)
 
 extern f32 data_002656F0[3][4];
 
-void func_00151768()
+void SetDiffuseLights151768()
 {
     glLightfv(0x4000, 0x1201, data_002656F0[0]);
     glLightfv(0x4001, 0x1201, data_002656F0[1]);
@@ -349,7 +349,7 @@ void func_00151978(UnkObj151978 *arg0)
 
 extern int data_002B24E8[];
 
-void func_00151A18()
+void SetViewport128x128_151A18()
 {
     glGetIntegerv(0xBA2, data_002B24E8);
     glViewport(0, 0, 0x80, 0x80);

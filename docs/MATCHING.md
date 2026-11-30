@@ -297,4 +297,15 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   block: none became exact, `glRotatef` went from 57 to 9 differing words and `func_001BB4A0` from 22 to 14, and
   the others did not change. It fixed `Push1D9900` only because the difference there was the order of the
   prologue saves; try it first when that is what the diff shows, not as a general cure.
+- **A run of independent stores comes out with the last one first.** Seen in a dozen small functions of the
+  physics blocks (`IVP_OO_Watcher_Slot3_001D1F50`, `Set1D8D30`, `func_001F3DF8`, `func_00220A08`, `Clear1F52D0`): a source
+  order X, Y, Z is emitted as Z, X, Y. So to get the game's order G = (g0, g1, ..., gn), write
+  (g1, ..., gn, g0): the game's first store goes to the end of the source. For two stores it is the swap
+  noted above. A store of a parameter (not a constant) keeps its place, and the rule applies to the group of
+  constant stores after it (`func_001F3DF8`).
+- **m2c drops a pass-through `this`.** When the game's call leaves `$a0` as it was, the draft shows the callee
+  with one argument fewer (`func_001D3590(t->mField178, t)` was `(this, t->mField178, t)`). The callee's mangled
+  symbol (`__FiPv` against `__FPviT0`) and an `lw $a1`/`$a2` in the diff, where we have `$a0`/`$a1`, give it
+  away. The same happens with a local buffer: the frame size in the prologue (`addiu $sp, $sp, -0x70`) minus the
+  saved registers is the buffer's size (`char sp0[0x50]`, `char sp40[0x30]`).
 

@@ -43,7 +43,7 @@ extern "C" void glPopMatrix();                // 0x001A3808
 extern "C" void glMultMatrixf(const f32 *);   // 0x001A3AB0
 f32 func_00151758(f32 *);                     // 0x00151758
 void func_00151760();                         // 0x00151760
-void func_00151768();                         // 0x00151768
+void SetDiffuseLights151768();                         // 0x00151768
 void func_001517C0(f32);                      // 0x001517C0
 void func_00119560(void *, int, int);        // 0x00119560
 
@@ -69,7 +69,7 @@ void func_0015F3C8(void *arg0)
     func_00151760();
     func_001517C0(func_00151758(obj->mPtr210));
     func_00119560(obj->mField15C, obj->mField18, 1);
-    func_00151768();
+    SetDiffuseLights151768();
     glPopMatrix();
 }
 

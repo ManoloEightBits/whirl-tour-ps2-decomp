@@ -206,8 +206,41 @@ int UnkCmp1DDA60::Equals1DDA80(int a, int b)
 extern "C" void __builtin_delete(void *);
 
 // Deletes `self` when bit 0 of the flags is set (the tail of a virtual destructor).
-void func_001DC5F8(void *self, int flags)
+void DeleteIfFlag1DC5F8(void *self, int flags)
 {
     if (flags & 1)
         __builtin_delete(self);
+}
+
+extern char data_002ABBD0[];
+extern "C" void *__builtin_new(unsigned int);
+
+struct UnkVal1DD870
+{
+    int mField00;
+    void *mVtbl04;
+};
+
+struct UnkMid1DD870
+{
+    char pad00[0x04];
+    UnkVal1DD870 *mVal04;
+};
+
+struct UnkOwner1DD870
+{
+    char pad00[0x04];
+    UnkMid1DD870 *mMid04;
+};
+
+void IVP_Time_Event_N_Slot1_001DD870(void *self, UnkOwner1DD870 *o)
+{
+    __builtin_delete(o->mMid04->mVal04);
+    o->mMid04->mVal04 = 0;
+    UnkMid1DD870 *t = o->mMid04;
+    UnkVal1DD870 *v = (UnkVal1DD870 *)__builtin_new(8);
+    v->mVtbl04 = data_002ABBD0;
+    t->mVal04 = v;
+    o->mMid04->mVal04->mField00 = 0;
+    __builtin_delete(self);
 }

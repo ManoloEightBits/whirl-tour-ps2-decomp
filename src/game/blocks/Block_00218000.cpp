@@ -360,3 +360,61 @@ int IVP_Anchor_Check_Dist_Slot1_00219DB0()
 {
     return 1;
 }
+
+extern char data_002AD2C8[];
+extern char data_002AD2E0[];
+void func_00218B58(void *, int, void *); // 0x00218B58
+void func_00203058(void *, int); // 0x00203058
+
+struct UnkRef21B008
+{
+    char pad00[0x1C];
+    f32 mField1C;
+};
+
+struct UnkSrc21B008
+{
+    char pad00[0x10];
+    UnkRef21B008 *mRef10;
+    char pad14[0x04];
+    UnkRef21B008 *mRef18;
+};
+
+struct UnkObj21B008
+{
+    void *mVtbl00;
+    char pad04[0xCC];
+    void *mVtblD0;
+    char padD4[0x0C];
+    UnkRef21B008 *mRefE0;
+    UnkRef21B008 *mRefE4;
+};
+
+
+// NON_MATCHING 38/40: the two vtable pointers get $v0 and $v1 the other way round (locals for them in either order did
+// not change it).
+#ifdef NON_MATCHING
+UnkObj21B008 *func_0021B008(UnkObj21B008 *self, int a, UnkSrc21B008 *src)
+{
+    int sub = (int)self + 0xD0;
+    func_00218B58(self, a, src);
+    void *v0 = data_002AD2E0;
+    self->mVtblD0 = data_002AD2C8;
+    self->mVtbl00 = v0;
+    UnkRef21B008 *r = src->mRef18;
+    self->mRefE0 = r;
+    if (r != 0)
+    {
+        func_00203058(r, sub);
+        func_0021B0A8((UnkObj218740 *)self, self->mRefE0->mField1C);
+    }
+    r = src->mRef10;
+    self->mRefE4 = r;
+    if (r != 0)
+    {
+        func_00203058(r, sub);
+        func_0021B0E8((UnkObj218740 *)self, self->mRefE4->mField1C);
+    }
+    return self;
+}
+#endif

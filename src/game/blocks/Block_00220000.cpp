@@ -119,6 +119,8 @@ struct UnkFloatArray223420
     void Add223468(UnkFloatArray223420 *o); // 0x00223468
     void AddScaled2234B0(UnkFloatArray223420 *o, f32 s); // 0x002234B0
     void Scale223500(f32 s); // 0x00223500
+    void Set2232A0(int idx, f32 v); // 0x002232A0
+    void Copy2233D8(UnkFloatArray223420 *o); // 0x002233D8
 };
 
 void UnkFloatArray223420::Sub223420(UnkFloatArray223420 *o)
@@ -191,4 +193,98 @@ void UnkCtrl222430::Destroy222658(int flags)
     mVtbl00 = data_002AB9D8;
     if (flags & 1)
         __builtin_delete(this);
+}
+
+int IVP_Attacher_To_Cores_Buoyancy_Slot6_00220CE0(void *self, char *o)
+{
+    return *(int *)(o + 0x84);
+}
+
+void UnkFloatArray223420::Set2232A0(int idx, f32 v)
+{
+    mData10[idx] = v;
+}
+
+int func_0020A060(int); // 0x0020A060
+
+struct UnkBlk220A08
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+};
+
+struct UnkObj220A08
+{
+    int mKind00;
+    int mField04;
+    char pad08[0x08];
+    UnkBlk220A08 mBlk10;
+    UnkBlk220A08 mBlk20;
+    UnkBlk220A08 mBlk30;
+    UnkBlk220A08 mBlk40;
+    int mField50;
+    int mField54;
+};
+
+UnkObj220A08 *func_00220A08(UnkObj220A08 *self)
+{
+    self->mField04 = 0;
+    self->mKind00 = 0x12;
+    UnkBlk220A08 *b1 = &self->mBlk10;
+    self->mField50 = 0;
+    UnkBlk220A08 *b2 = &self->mBlk20;
+    self->mField54 = 0;
+    UnkBlk220A08 *b3 = &self->mBlk30;
+    b1->mField00 = 0;
+    UnkBlk220A08 *b4 = &self->mBlk40;
+    b1->mField04 = 0;
+    b1->mField08 = 0;
+    b2->mField00 = 0;
+    b2->mField04 = 0;
+    b2->mField08 = 0;
+    b3->mField00 = 0;
+    b3->mField04 = 0;
+    b3->mField08 = 0;
+    b4->mField00 = 0;
+    b4->mField04 = 0;
+    b4->mField08 = 0;
+    return self;
+}
+
+// Allocates a float array of `n` entries (count at +0, data from +0x10) and clears it.
+UnkFloatArray223420 *CreateFloatArray223140(int n)
+{
+    UnkFloatArray223420 *p = (UnkFloatArray223420 *)func_0020A060(n * 4 + 0x10);
+    p->mCount00 = n;
+    if (n > 0)
+    {
+        int c = n;
+        int *q = (int *)p->mData10;
+        do
+        {
+            *q = 0;
+            c--;
+            q++;
+        } while (c != 0);
+    }
+    p->pad04[0] = 0;
+    return p;
+}
+
+void UnkFloatArray223420::Copy2233D8(UnkFloatArray223420 *o)
+{
+    int n = o->mCount00;
+    int i = 0;
+    mCount00 = n;
+    *(f32 *)&pad04[0] = *(f32 *)&o->pad04[0];
+    if (n > 0)
+    {
+        do
+        {
+            mData10[i] = o->mData10[i];
+            i++;
+        } while (i < mCount00);
+    }
 }

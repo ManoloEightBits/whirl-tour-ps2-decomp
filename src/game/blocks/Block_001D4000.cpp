@@ -66,8 +66,8 @@ void func_001D5858()
     func_001D5480(0, 0xFFFF);
 }
 
-void func_001D3590(int, void *); // 0x001D3590
-void func_001D32C8(int, void *); // 0x001D32C8
+void func_001D3590(void *, int, void *); // 0x001D3590
+void func_001D32C8(void *, int, void *); // 0x001D32C8
 
 struct UnkTarget1D43B0
 {
@@ -87,3 +87,57 @@ struct UnkOwner1D4388
     void Run1D43B0(UnkObj1D43B0 *o); // 0x001D43B0
 };
 
+void func_001D2DD8(void *, void *); // 0x001D2DD8
+
+void func_001D4188(void *self, char *o)
+{
+    func_001D2DD8(self, o + *(int *)(o + 0x20));
+}
+
+struct UnkFlags1D5298
+{
+    char pad00[0xF0];
+    int mFlagsF0[1];
+
+    void Set1D5298(int idx); // 0x001D5298
+    void Clear1D52B0(int idx); // 0x001D52B0
+};
+
+void UnkFlags1D5298::Set1D5298(int idx)
+{
+    mFlagsF0[idx] = 1;
+}
+
+void UnkFlags1D5298::Clear1D52B0(int idx)
+{
+    mFlagsF0[idx] = 0;
+}
+
+int IVP_U_Set_IVP_Core_Slot1_001D69A8(void *self, int a, int b)
+{
+    return a == b;
+}
+
+int IVP_U_Set_IVP_Real_Object_Slot1_001D69B8(void *self, int a, int b)
+{
+    return a == b;
+}
+
+int IVP_U_Set_IVP_Mindist_Base_Slot1_001D69C8(void *self, int a, int b)
+{
+    return a == b;
+}
+
+void UnkOwner1D4388::Run1D43B0(UnkObj1D43B0 *o)
+{
+    UnkTarget1D43B0 *t = o->mTarget14;
+    if (t != 0)
+        func_001D3590(this, t->mField178, t);
+}
+
+void UnkOwner1D4388::Run1D4388(UnkObj1D43B0 *o)
+{
+    UnkTarget1D43B0 *t = o->mTarget14;
+    if (t != 0)
+        func_001D32C8(this, t->mField178, t);
+}
