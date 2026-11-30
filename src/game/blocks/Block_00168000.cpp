@@ -75,7 +75,7 @@ int *func_00168BE0(int *arg0)
     return arg0;
 }
 
-void func_001BB250(int, int *); // 0x001BB250
+void ArrayPushBack1BB250(int, int *); // 0x001BB250
 extern int * data_002624B0;
 
 void func_00168DF0(int arg0)
@@ -83,10 +83,10 @@ void func_00168DF0(int arg0)
     int sp0;
 
     sp0 = arg0;
-    func_001BB250(*data_002624B0, &sp0);
+    ArrayPushBack1BB250(*data_002624B0, &sp0);
 }
 
-void *func_001BD558(int, int); // 0x001BD558
+void *MemAllocAligned1BD558(int, int); // 0x001BD558
 
 struct UnkObj168900
 {
@@ -113,10 +113,10 @@ UnkObj168900 *func_00168900(UnkObj168900 *arg0, int arg1, f32 fparg0)
     arg0->mField10 = 0;
     arg0->mField00 = fparg0;
     arg0->mField14 = 0.1f;
-    arg0->mField20 = func_001BD558(arg1 * 0x18, 4);
-    arg0->mField24 = func_001BD558(sz, 4);
-    arg0->mField28 = func_001BD558(arg1 * 0x10, 4);
-    arg0->mField1C = func_001BD558(sz, 4);
+    arg0->mField20 = MemAllocAligned1BD558(arg1 * 0x18, 4);
+    arg0->mField24 = MemAllocAligned1BD558(sz, 4);
+    arg0->mField28 = MemAllocAligned1BD558(arg1 * 0x10, 4);
+    arg0->mField1C = MemAllocAligned1BD558(sz, 4);
     memset(arg0->mField24, 0, sz);
     func_00168DF0((int)arg0);
     return arg0;

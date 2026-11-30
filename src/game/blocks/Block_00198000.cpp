@@ -8,11 +8,11 @@
 
 void func_00197BC8(int);                               // 0x00197BC8
 void func_001982D0(int, int);                          // 0x001982D0
-void func_00198628(int, int, int, int);                // 0x00198628
+void SceneEntryInit198628(int, int, int, int);                // 0x00198628
 void func_00198E08(int, int, int, int, int, int, int); // 0x00198E08
 void func_00199738();                                  // 0x00199738
-void func_001BD240(int);                               // 0x001BD240
-void func_001BD360(void *);                            // 0x001BD360
+void ListAddTail1BD240(int);                               // 0x001BD240
+void ListRemove1BD360(void *);                            // 0x001BD360
 int MemAlloc1BD958(int);                                // 0x001BD958
 void MemFree1BD978(void *);                            // 0x001BD978
 
@@ -35,7 +35,7 @@ void func_00198330(int arg0, int arg1)
 {
     if (arg1 != 0)
     {
-        func_001BD240(arg0 + 0xC);
+        ListAddTail1BD240(arg0 + 0xC);
     }
 }
 
@@ -51,7 +51,7 @@ int func_00198578(int arg0, int arg1, int arg2)
     result = MemAlloc1BD958(0x14);
     if (result != 0)
     {
-        func_00198628(result, arg0, arg1, arg2);
+        SceneEntryInit198628(result, arg0, arg1, arg2);
     }
     return result;
 }
@@ -507,14 +507,14 @@ void func_00199030()
     data_002659DC = 0;
 }
 
-void func_001BD260(int);     // 0x001BD260
+void ListAddHead1BD260(int);     // 0x001BD260
 extern f32 data_002659E8;
 
 void func_001982F0(int arg0, int enable)
 {
     if (enable != 0)
     {
-        func_001BD240(arg0);
+        ListAddTail1BD240(arg0);
     }
 }
 
@@ -522,7 +522,7 @@ void func_00198310(int arg0, int enable)
 {
     if (enable != 0)
     {
-        func_001BD260(arg0);
+        ListAddHead1BD260(arg0);
     }
 }
 
@@ -552,62 +552,78 @@ void func_00199470(f32 fparg0, f32 fparg1, f32 fparg2)
     data_002659E8 = fparg2;
 }
 
-struct UnkNode198538
+// The scene (draw and update) objects of 0x00197000..0x0019A700. UnkNode19A6F0, UnkNode198538 and
+// UnkObj198538 were this SceneNode, SceneEntry and SceneRoot seen from other functions: the node's
+// children list is at +0x40 and its matrix at +0x50 (SceneNodeDraw19A6F0), its name at +0x90
+// (SceneNodeSetName197468); a root has two node lists (+0x00, +0x0C) and one entry list (+0x18).
+struct SceneNode1974D8
 {
-    UnkNode198538 *mNext; // 0x00
+    SceneNode1974D8 *mNext00;       // 0x00
+    char pad04[0x10];
+    u16 mFlags14;                   // 0x14 (1 visible, 8 draw children, 0x40 no matrix)
+    char pad16[0xA];
+    void (*mDrawCb20)(void *);      // 0x20
+    char pad24[0x1C];
+    SceneNode1974D8 *mChildren40;   // 0x40
+    char pad44[0xC];
+    f32 mMatrix50[16];              // 0x50
+
+    void RequestDestroy1974D8(); // 0x001974D8
+};
+
+struct SceneEntry198628
+{
+    SceneEntry198628 *mNext00; // 0x00
+    int mPrev04;               // 0x04
+    int mField08;              // 0x08
+    int mOwner0C;              // 0x0C
+    int mField10;              // 0x10
+};
+
+struct SceneRoot198158
+{
+    SceneNode1974D8 *mNodes00;  // 0x00
     char pad04[0x08];
-    int mId;              // 0x0C
+    SceneNode1974D8 *mNodes0C;  // 0x0C
+    char pad10[0x08];
+    SceneEntry198628 *mEntries18;  // 0x18
 };
 
-struct UnkObj198538
-{
-    char pad00[0x18];
-    UnkNode198538 *mHead18; // 0x18
-};
-
-int func_00198538(void *arg0, int arg1)
+int SceneRootHasOwner198538(void *arg0, int arg1)
 {
 {
-    UnkNode198538 *node = ((UnkObj198538 *)arg0)->mHead18;
-    UnkNode198538 *next = node->mNext;
+    SceneEntry198628 *node = ((SceneRoot198158 *)arg0)->mEntries18;
+    SceneEntry198628 *next = node->mNext00;
     while (next != 0)
     {
-        if (arg1 == node->mId)
+        if (arg1 == node->mOwner0C)
             return 1;
         node = next;
-        next = next->mNext;
+        next = next->mNext00;
     }
     return 0;
 }
 }
 
-struct UnkObj198628
-{
-    int mField00; // 0x00
-    int mField04; // 0x04
-    int mField08; // 0x08
-    int mField0C; // 0x0C
-    int mField10; // 0x10
-};
 
-void func_001985E0(UnkObj198628 *arg0)
+void SceneEntryDestroy1985E0(SceneEntry198628 *arg0)
 {
-    if (arg0->mField00 != 0 || arg0->mField04 != 0)
-        func_001BD360(arg0);
+    if (arg0->mNext00 != 0 || arg0->mPrev04 != 0)
+        ListRemove1BD360(arg0);
     MemFree1BD978(arg0);
 }
 
-void func_00198628(int arg0, int arg1, int arg2, int arg3)
+void SceneEntryInit198628(int arg0, int arg1, int arg2, int arg3)
 {
 {
-    UnkObj198628 *obj = (UnkObj198628 *)arg0;
-    obj->mField04 = 0;
-    obj->mField00 = 0;
+    SceneEntry198628 *obj = (SceneEntry198628 *)arg0;
+    obj->mPrev04 = 0;
+    obj->mNext00 = 0;
     do {
         obj->mField08 = arg1;
         obj->mField10 = arg3;
     } while (0);
-    obj->mField0C = arg2;
+    obj->mOwner0C = arg2;
 }
 }
 
@@ -654,97 +670,82 @@ void func_00198E08(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, i
 }
 }
 
-struct UnkObj1974D8
+void SceneRootClear198158(SceneRoot198158 *arg0)
 {
-    UnkObj1974D8 *mNext; // 0x00
-    void Method1974D8(); // 0x001974D8
-};
-
-struct UnkObj198158
-{
-    UnkObj1974D8 *mHead00;  // 0x00
-    char pad04[0x08];
-    UnkObj1974D8 *mHead0C;  // 0x0C
-    char pad10[0x08];
-    UnkObj198628 *mHead18;  // 0x18
-};
-
-void func_00198158(UnkObj198158 *arg0)
-{
-    UnkObj1974D8 *a = arg0->mHead00;
-    UnkObj1974D8 *next = a->mNext;
+    SceneNode1974D8 *a = arg0->mNodes00;
+    SceneNode1974D8 *next = a->mNext00;
     while (next != 0)
     {
-        a->Method1974D8();
+        a->RequestDestroy1974D8();
         a = next;
-        next = next->mNext;
+        next = next->mNext00;
     }
-    UnkObj1974D8 *b = arg0->mHead0C;
-    next = b->mNext;
+    SceneNode1974D8 *b = arg0->mNodes0C;
+    next = b->mNext00;
     while (next != 0)
     {
-        b->Method1974D8();
+        b->RequestDestroy1974D8();
         b = next;
-        next = next->mNext;
+        next = next->mNext00;
     }
-    UnkObj198628 *c = arg0->mHead18;
-    UnkObj198628 *nextC = *(UnkObj198628 **)c;
+    SceneEntry198628 *c = arg0->mEntries18;
+    SceneEntry198628 *nextC = *(SceneEntry198628 **)c;
     while (nextC != 0)
     {
-        func_001BD360(c);
-        func_001985E0(c);
+        ListRemove1BD360(c);
+        SceneEntryDestroy1985E0(c);
         c = nextC;
-        nextC = *(UnkObj198628 **)nextC;
+        nextC = *(SceneEntry198628 **)nextC;
     }
     func_00197BC8((int)arg0);
 }
 
-void func_00198210(int arg0)
+void SceneRootDestroy198210(int arg0)
 {
-    UnkObj198158 *obj = (UnkObj198158 *)arg0;
-    UnkObj1974D8 *a = obj->mHead00;
-    UnkObj1974D8 *next = a->mNext;
+    SceneRoot198158 *obj = (SceneRoot198158 *)arg0;
+    SceneNode1974D8 *a = obj->mNodes00;
+    SceneNode1974D8 *next = a->mNext00;
     while (next != 0)
     {
-        a->Method1974D8();
+        a->RequestDestroy1974D8();
         a = next;
-        next = next->mNext;
+        next = next->mNext00;
     }
-    UnkObj1974D8 *b = obj->mHead0C;
-    next = b->mNext;
+    SceneNode1974D8 *b = obj->mNodes0C;
+    next = b->mNext00;
     while (next != 0)
     {
-        b->Method1974D8();
+        b->RequestDestroy1974D8();
         b = next;
-        next = next->mNext;
+        next = next->mNext00;
     }
-    UnkObj198628 *c = obj->mHead18;
-    UnkObj198628 *nextC = *(UnkObj198628 **)c;
+    SceneEntry198628 *c = obj->mEntries18;
+    SceneEntry198628 *nextC = *(SceneEntry198628 **)c;
     while (nextC != 0)
     {
-        func_001BD360(c);
-        func_001985E0(c);
+        ListRemove1BD360(c);
+        SceneEntryDestroy1985E0(c);
         c = nextC;
-        nextC = *(UnkObj198628 **)nextC;
+        nextC = *(SceneEntry198628 **)nextC;
     }
     func_00197BC8(arg0);
     MemFree1BD978(obj);
 }
 
-void func_001984B8(UnkObj198158 *arg0, int arg1)
+void SceneRootRemoveByOwner1984B8(SceneRoot198158 *arg0, int arg1)
 {
-    UnkObj198628 *cur = arg0->mHead18;
-    UnkObj198628 *next = *(UnkObj198628 **)cur;
+    SceneEntry198628 *cur = arg0->mEntries18;
+    SceneEntry198628 *next = *(SceneEntry198628 **)cur;
     while (next != 0)
     {
-        if (arg1 == cur->mField0C)
+        if (arg1 == cur->mOwner0C)
         {
-            if (cur->mField00 != 0 || cur->mField04 != 0)
-                func_001BD360(cur);
+            if (cur->mNext00 != 0 || cur->mPrev04 != 0)
+                ListRemove1BD360(cur);
             MemFree1BD978(cur);
         }
         cur = next;
-        next = *(UnkObj198628 **)next;
+        next = *(SceneEntry198628 **)next;
     }
 }
 
@@ -752,22 +753,9 @@ extern "C" void glPushMatrix();               // 0x001A3738
 extern "C" void glPopMatrix();                // 0x001A3808
 extern "C" void glMultMatrixf(const f32 *);   // 0x001A3AB0
 
-struct UnkNode19A6F0
+void SceneNodeDraw19A6F0(void *arg0)
 {
-    UnkNode19A6F0 *mNext00;         // 0x00
-    char pad04[0x10];
-    u16 mFlags14;                   // 0x14
-    char pad16[0xA];
-    void (*mDrawCb20)(void *);      // 0x20
-    char pad24[0x1C];
-    UnkNode19A6F0 *mChildren40;     // 0x40
-    char pad44[0xC];
-    f32 mMatrix50[16];              // 0x50
-};
-
-void func_0019A6F0(void *arg0)
-{
-    UnkNode19A6F0 *node = (UnkNode19A6F0 *)arg0;
+    SceneNode1974D8 *node = (SceneNode1974D8 *)arg0;
     u16 flags = node->mFlags14;
     if (flags & 1)
     {
@@ -782,13 +770,13 @@ void func_0019A6F0(void *arg0)
         }
         if (node->mFlags14 & 8)
         {
-            UnkNode19A6F0 *cur = node->mChildren40;
-            UnkNode19A6F0 *next = cur->mNext00;
+            SceneNode1974D8 *cur = node->mChildren40;
+            SceneNode1974D8 *next = cur->mNext00;
             if (next != 0)
             {
                 do
                 {
-                    func_0019A6F0(cur);
+                    SceneNodeDraw19A6F0(cur);
                     cur = next;
                     next = next->mNext00;
                 } while (next != 0);

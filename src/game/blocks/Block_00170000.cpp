@@ -73,8 +73,8 @@ void UnkObj170B00::Method170B00(f32 fparg0)
 // UnkObj171050 (0x00171050): no RTTI; its layout is the fields these methods use.
 struct UnkObj171050
 {
-    UnkArray1BB0D0 *mArray0; // 0x0: stride 0x1C
-    UnkArray1BB0D0 *mArray4; // 0x4: stride 0x80
+    DynArray1BB0D0 *mArray0; // 0x0: stride 0x1C
+    DynArray1BB0D0 *mArray4; // 0x4: stride 0x80
 
     void *Method171050(); // 0x00171050
 };
@@ -87,7 +87,7 @@ void *UnkObj171050::Method171050()
 }
 
 void *MemAlloc1BD958(int);     // 0x001BD958
-void *func_001BD558(int, int); // 0x001BD558
+void *MemAllocAligned1BD558(int, int); // 0x001BD558
 
 struct UnkObj170898
 {
@@ -105,9 +105,9 @@ UnkObj170898 *func_00170898(int arg0, int arg1, int arg2, int arg3)
     {
         obj->mField00 = arg0;
         obj->mField04 = arg1;
-        obj->mField08 = func_001BD558(arg1 * 0xC, 4);
-        obj->mField0C = (arg2 != 0) ? func_001BD558(arg1 * 8, 4) : 0;
-        obj->mField10 = (arg3 != 0) ? func_001BD558(arg1 * 4, 4) : 0;
+        obj->mField08 = MemAllocAligned1BD558(arg1 * 0xC, 4);
+        obj->mField0C = (arg2 != 0) ? MemAllocAligned1BD558(arg1 * 8, 4) : 0;
+        obj->mField10 = (arg3 != 0) ? MemAllocAligned1BD558(arg1 * 4, 4) : 0;
     }
     return obj;
 }

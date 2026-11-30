@@ -50,88 +50,88 @@ void func_001C38D0(char *arg0, char *arg1)
     strcpy(arg1, arg0 + 0x3030);
 }
 
-void func_001BB128(int);         // 0x001BB128
+void ArrayClear1BB128(int);         // 0x001BB128
 int func_001C0840(void *);       // 0x001C0840
 int ByteSwap32_1C13A8(unsigned int); // 0x001C13A8
 void ByteSwap16_1C13D0(int);         // 0x001C13D0
 
-// UnkObj1C0E80 (0x001C0E80..0x001C10D0): no RTTI; its layout is the fields these methods use.
-struct UnkObj1C0E80
+// ByteBuffer1C0E80 (0x001C0E80..0x001C10D0): no RTTI; its layout is the fields these methods use.
+struct ByteBuffer1C0E80
 {
     char field_0x0[0x4];
-    int mField4;           // 0x4
-    int mField8;           // 0x8
-    void *mFieldC;         // 0xC
+    int mCapacity04;           // 0x4
+    int mUsed08;           // 0x8
+    void *mData0C;         // 0xC
     char field_0x10[0x10];
     int mField20;          // 0x20
     char field_0x24[0x4C];
-    int mField70;          // 0x70
+    int mArray70;          // 0x70
 
-    int GetField4();       // 0x001C0E80
+    int GetCapacity04();       // 0x001C0E80
     void Method1C0F58();   // 0x001C0F58
-    void Method1C0FF0();   // 0x001C0FF0
-    void Method1C1070();   // 0x001C1070
-    int Method1C10C0();    // 0x001C10C0
-    int GetField8();       // 0x001C10D0
+    void ClearUsed1C0FF0();   // 0x001C0FF0
+    void Destroy1C1070();   // 0x001C1070
+    int GetRemaining1C10C0();    // 0x001C10C0
+    int GetUsed08();       // 0x001C10D0
 };
 
-int UnkObj1C0E80::GetField4()
+int ByteBuffer1C0E80::GetCapacity04()
 {
-    return mField4;
+    return mCapacity04;
 }
 
-void UnkObj1C0E80::Method1C0F58()
+void ByteBuffer1C0E80::Method1C0F58()
 {
-    func_001BB128(mField70);
+    ArrayClear1BB128(mArray70);
     mField20 = func_001C0840(this);
 }
 
-void UnkObj1C0E80::Method1C0FF0()
+void ByteBuffer1C0E80::ClearUsed1C0FF0()
 {
-    mField8 = 0;
+    mUsed08 = 0;
 }
 
-void UnkObj1C0E80::Method1C1070()
+void ByteBuffer1C0E80::Destroy1C1070()
 {
-    MemFree1BD978(mFieldC);
+    MemFree1BD978(mData0C);
     MemFree1BD978(this);
 }
 
-int UnkObj1C0E80::Method1C10C0()
+int ByteBuffer1C0E80::GetRemaining1C10C0()
 {
-    return mField4 - mField8;
+    return mCapacity04 - mUsed08;
 }
 
-int UnkObj1C0E80::GetField8()
+int ByteBuffer1C0E80::GetUsed08()
 {
-    return mField8;
+    return mUsed08;
 }
 
-// UnkObj1C10D8 (0x001C10D8..0x001C10E0): no RTTI; its layout is the fields these methods use.
-struct UnkObj1C10D8
+// ByteBuffer1C10D8 (0x001C10D8..0x001C10E0): no RTTI; its layout is the fields these methods use.
+struct ByteBuffer1C10D8
 {
     char field_0x0[0x4];
-    int mField4;         // 0x4
-    int mField8;         // 0x8
-    int mFieldC;         // 0xC
+    int mCapacity04;         // 0x4
+    int mUsed08;         // 0x8
+    int mData0C;         // 0xC
 
-    int GetFieldC();     // 0x001C10D8
-    int Method1C10E0();  // 0x001C10E0
+    int GetData0C();     // 0x001C10D8
+    int GetFreePtr1C10E0();  // 0x001C10E0
 };
 
-int UnkObj1C10D8::GetFieldC()
+int ByteBuffer1C10D8::GetData0C()
 {
-    return mFieldC;
+    return mData0C;
 }
 
-int UnkObj1C10D8::Method1C10E0()
+int ByteBuffer1C10D8::GetFreePtr1C10E0()
 {
     int tmp;
 
-    tmp = mField8;
-    if (mField4 != tmp)
+    tmp = mUsed08;
+    if (mCapacity04 != tmp)
     {
-        return mFieldC + tmp;
+        return mData0C + tmp;
     }
     return 0;
 }
@@ -303,27 +303,27 @@ int UnkParser::IsValueTrue1C3988()
     return 1;
 }
 
-struct UnkBuf1C1008
+struct ByteBuffer1C1008
 {
     int mField00;
-    int mSize04;
-    int mField08;
+    int mCapacity04;
+    int mUsed08;
     void *mData0C;
 };
 
 void *MemAlloc1BD958(int);       // 0x001BD958
-void *func_001BD558(int, int);   // 0x001BD558
+void *MemAllocAligned1BD558(int, int);   // 0x001BD558
 void MemFree1BD978(void *);      // 0x001BD978
 
-UnkBuf1C1008 *func_001C1008(int arg0)
+ByteBuffer1C1008 *ByteBufferNew1C1008(int arg0)
 {
-    UnkBuf1C1008 *p = (UnkBuf1C1008 *)MemAlloc1BD958(0x10);
+    ByteBuffer1C1008 *p = (ByteBuffer1C1008 *)MemAlloc1BD958(0x10);
     if (p != 0)
     {
         p->mField00 = 0;
-        p->mSize04 = arg0;
-        p->mField08 = 0;
-        void *buf = func_001BD558(arg0, 7);
+        p->mCapacity04 = arg0;
+        p->mUsed08 = 0;
+        void *buf = MemAllocAligned1BD558(arg0, 7);
         p->mData0C = buf;
         if (buf == 0)
         {

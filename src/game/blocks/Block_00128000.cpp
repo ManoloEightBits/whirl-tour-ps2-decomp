@@ -148,12 +148,12 @@ void UnkObj129CD8::Method129CD8()
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-void func_00198210(int);  // 0x00198210
+void SceneRootDestroy198210(int);  // 0x00198210
 extern int data_0025DE20;
 
 void func_00129D40()
 {
-    func_00198210(data_0025DE20);
+    SceneRootDestroy198210(data_0025DE20);
     data_0025DE20 = 0;
 }
 
@@ -304,7 +304,7 @@ void func_001286C8()
     }
 }
 
-void func_001BB250(int, int *); // 0x001BB250
+void ArrayPushBack1BB250(int, int *); // 0x001BB250
 
 struct UnkGlobal128700
 {
@@ -316,7 +316,7 @@ void func_00128700(int *arg0)
 {
     if (data_0025DD40 != 0)
     {
-        func_001BB250(((UnkGlobal128700 *)data_0025DD40)->mField10, arg0);
+        ArrayPushBack1BB250(((UnkGlobal128700 *)data_0025DD40)->mField10, arg0);
     }
 }
 
@@ -331,8 +331,8 @@ void func_00128F50(int arg0, int arg1, int arg2)
     *(u16 *)(p + 0xDB8) = *(u16 *)(p + 0xDB8) | (arg2 & 0xFF);
 }
 
-struct UnkArray1BB0D0 { void Destroy(); };    // 0x001BB168
-struct UnkObj1BEC48 { void Method1BEC48(); }; // 0x001BEC48
+struct DynArray1BB0D0 { void Destroy(); };    // 0x001BB168
+struct AssetTable1BEC48 { void Destroy1BEC48(); }; // 0x001BEC48
 void func_00126138(int);                      // 0x00126138
 void func_00199030();                         // 0x00199030
 void func_001BBC50();                         // 0x001BBC50
@@ -341,15 +341,15 @@ struct UnkObj128678
 {
     char pad00[0xC];
     UnkObj129CD8 *mField0C;   // 0x0C
-    UnkArray1BB0D0 *mField10; // 0x10
-    UnkObj1BEC48 *mField14;   // 0x14
+    DynArray1BB0D0 *mField10; // 0x10
+    AssetTable1BEC48 *mField14;   // 0x14
 };
 
 void func_00128678(int unused, UnkObj128678 *arg1)
 {
     arg1->mField0C->Method129CD8();
     arg1->mField10->Destroy();
-    arg1->mField14->Method1BEC48();
+    arg1->mField14->Destroy1BEC48();
     func_00126138(0x2710);
     func_00199030();
     func_001BBC50();

@@ -75,7 +75,7 @@ void func_0015F3C8(void *arg0)
 
 int func_0012E848(int);            // 0x0012E848
 int func_001263D0(int);            // 0x001263D0
-void func_001BB250(int, int *);    // 0x001BB250
+void ArrayPushBack1BB250(int, int *);    // 0x001BB250
 
 struct UnkObj15F580
 {
@@ -90,21 +90,21 @@ int func_0015F580(UnkObj15F580 *arg0, int unused1, int unused2, int arg3)
     {
         int sp0 = func_001263D0(arg0->mField00);
         if (sp0 != 0)
-            func_001BB250(arg3, &sp0);
+            ArrayPushBack1BB250(arg3, &sp0);
     }
     return 1;
 }
 
 extern "C" int rand();
-struct UnkAnim1B8
+struct AnimPlayer1B8
 {
     u8 *GetField44();   // 0x001B8778
 };
-extern "C" int Action1B6958__10UnkAnim1B8i(UnkAnim1B8 *); // 0x001B8748
+extern "C" int Action1B6958__13AnimPlayer1B8i(AnimPlayer1B8 *); // 0x001B8748
 
 struct UnkActor11A
 {
-    UnkAnim1B8 *GetField50(); // 0x0011A270
+    AnimPlayer1B8 *GetField50(); // 0x0011A270
 };
 
 void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *); // 0x001B3EC8
@@ -131,7 +131,7 @@ struct UnkObj15F200
 void func_0015F200(UnkObj15F200 *arg0)
 {
     Mat4x4f sp0;
-    int n = Action1B6958__10UnkAnim1B8i(arg0->mActor15C->GetField50());
+    int n = Action1B6958__13AnimPlayer1B8i(arg0->mActor15C->GetField50());
     u8 *mats = arg0->mActor15C->GetField50()->GetField44();
     Mat4x4Mul1B3EC8(&sp0, (const Mat4x4f *)(mats + ((rand() % n) << 6)), &arg0->mMatB0);
     for (u32 i = 0; i < arg0->mSub1D8->mCount1FC && arg0->mArr208[i] != 0; i = (i + 1) & 0xFF)

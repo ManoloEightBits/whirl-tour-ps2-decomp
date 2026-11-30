@@ -12,7 +12,7 @@ int func_0012ECB8(int arg0)
     return arg0 + 0x10;
 }
 
-void func_001BB128(int);    // 0x001BB128
+void ArrayClear1BB128(int);    // 0x001BB128
 void ArrayDestroy1BB168(int);    // 0x001BB168
 void func_001BCAC0(int);    // 0x001BCAC0
 void MemFree1BD978(void *); // 0x001BD978
@@ -29,14 +29,14 @@ struct UnkObj12D0F0
 
 void UnkObj12D0F0::ClearArrays12D0F0()
 {
-    func_001BB128(mArray0);
-    func_001BB128(mArray4);
+    ArrayClear1BB128(mArray0);
+    ArrayClear1BB128(mArray4);
 }
 
 void UnkObj12D0F0::Destroy12D178()
 {
-    func_001BB128(mArray0);
-    func_001BB128(mArray4);
+    ArrayClear1BB128(mArray0);
+    ArrayClear1BB128(mArray4);
     ArrayDestroy1BB168(mArray0);
     ArrayDestroy1BB168(mArray4);
     MemFree1BD978(this);
@@ -117,7 +117,7 @@ void UnkObj12F188::RemoveFlags12F1A0(int arg1)
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-void func_001BB250(int, int *); // 0x001BB250
+void ArrayPushBack1BB250(int, int *); // 0x001BB250
 extern int data_0025E19C;
 
 int func_0012ECC0()
@@ -130,7 +130,7 @@ void func_0012EEB8(int *arg0, int arg1)
     int sp0;
 
     sp0 = arg1;
-    func_001BB250(*arg0, &sp0);
+    ArrayPushBack1BB250(*arg0, &sp0);
 }
 
 void *MemAlloc1BD958(int);          // 0x001BD958
@@ -221,41 +221,41 @@ void func_0012D0B8(UnkObj12D0B8 *arg0, const char *arg1)
     arg0->mField08 = 0;
 }
 
-struct UnkObj1BD870
+struct Heap1BD870
 {
-    void Method1BD8B8(); // 0x001BD8B8
-    void *GetField8(); // 0x001BD8C8
+    void SetFlagBit1(); // 0x001BD8B8
+    void *GetBase08(); // 0x001BD8C8
 };
 
 struct UnkObj12CBA0
 {
     char pad00[0x94];
-    UnkObj1BD870 *mField94; // 0x94
+    Heap1BD870 *mField94; // 0x94
 };
 
 void func_0012CBA0(UnkObj12CBA0 *arg0)
 {
-    MemFree1BD978(arg0->mField94->GetField8());
+    MemFree1BD978(arg0->mField94->GetBase08());
     MemFree1BD978(arg0);
 }
 
-struct UnkObj1BEAD0
+struct AssetTable1BEAD0
 {
-    int GetField8(); // 0x001BEAD0
+    int GetCount08(); // 0x001BEAD0
 };
 
 struct UnkObj12CE38
 {
     char pad00[8];
-    UnkObj1BEAD0 *mArr08[1];
+    AssetTable1BEAD0 *mArr08[1];
 };
 
 int func_0012CE38(UnkObj12CE38 *arg0, int arg1)
 {
-    UnkObj1BEAD0 *obj = arg0->mArr08[arg1];
+    AssetTable1BEAD0 *obj = arg0->mArr08[arg1];
     int ret = 0;
     if (obj != 0)
-        ret = obj->GetField8();
+        ret = obj->GetCount08();
     return ret;
 }
 
@@ -317,17 +317,17 @@ void func_0012E7B8(UnkObj12E7B8 *arg0, int arg1)
     func_0012DE00(arg1, arg0->mField1C);
 }
 
-struct UnkArray1BB0D0 { void Destroy(); }; // 0x001BB168
+struct DynArray1BB0D0 { void Destroy(); }; // 0x001BB168
 void MemFree1BD978(void *);               // 0x001BD978
-struct UnkObj198158;
-void func_001984B8(UnkObj198158 *, int);  // 0x001984B8
+struct SceneRoot198158;
+void SceneRootRemoveByOwner1984B8(SceneRoot198158 *, int);  // 0x001984B8
 struct UnkObj12E7F8
 {
-    UnkArray1BB0D0 *mField00; // 0x00
+    DynArray1BB0D0 *mField00; // 0x00
     char pad04[0x4];
     void *mField08;           // 0x08
     char pad0C[0xC];
-    UnkObj198158 *mField18;   // 0x18
+    SceneRoot198158 *mField18;   // 0x18
 };
 
 void func_0012E7F8(int unused, UnkObj12E7F8 *arg1)
@@ -335,17 +335,17 @@ void func_0012E7F8(int unused, UnkObj12E7F8 *arg1)
     arg1->mField00->Destroy();
     if (arg1->mField08 != 0)
         MemFree1BD978(arg1->mField08);
-    func_001984B8(arg1->mField18, (int)(void *)Nop12E5F8);
+    SceneRootRemoveByOwner1984B8(arg1->mField18, (int)(void *)Nop12E5F8);
 }
 
 void *MemAlloc1BD958(int); // 0x001BD958
 
-UnkObj1BD870 *func_001BD7D8(void *, int); // 0x001BD7D8
+Heap1BD870 *HeapInit1BD7D8(void *, int); // 0x001BD7D8
 
 struct UnkObj12CAD0
 {
     int mArr00[0x25]; // 0x00..0x90
-    UnkObj1BD870 *mField94; // 0x94
+    Heap1BD870 *mField94; // 0x94
 };
 
 UnkObj12CAD0 *func_0012CAD0(int arg0)
@@ -353,8 +353,8 @@ UnkObj12CAD0 *func_0012CAD0(int arg0)
     UnkObj12CAD0 *obj = (UnkObj12CAD0 *)MemAlloc1BD958(0x98);
     if (obj != 0)
     {
-        UnkObj1BD870 *sub = func_001BD7D8(MemAlloc1BD958(arg0), arg0);
-        sub->Method1BD8B8();
+        Heap1BD870 *sub = HeapInit1BD7D8(MemAlloc1BD958(arg0), arg0);
+        sub->SetFlagBit1();
         obj->mField94 = sub;
         obj->mArr00[0] = 0;
         obj->mArr00[1] = 0;
@@ -437,11 +437,11 @@ void func_0012E368(UnkObj12E280 *arg0, int arg1, int arg2)
     func_001B39A8(arg0->mSub40, &sp0, arg2);
 }
 
-void func_001BD818(UnkObj1BD870 *); // 0x001BD818
+void HeapReset1BD818(Heap1BD870 *); // 0x001BD818
 
 void func_0012CB58(UnkObj12CAD0 *arg0)
 {
-    func_001BD818(arg0->mField94);
+    HeapReset1BD818(arg0->mField94);
     arg0->mArr00[0] = 0;
     arg0->mArr00[1] = 0;
     for (int i = 0x22; i >= 0; i--)
@@ -697,14 +697,14 @@ int func_0012F1B8(void *arg0, int arg1)
     return *(int *)((char *)arg0 + 0x94) & 1;
 }
 
-struct UnkObj1BEAD8;
-int *func_001BEAD8(UnkObj1BEAD8 *, int, int *, int *);
+struct AssetTable1BEAD8;
+int *AssetTableGetData1BEAD8(AssetTable1BEAD8 *, int, int *, int *);
 
 int func_0012CE68(int arg0, int arg1, int arg2)
 {
-    UnkObj1BEAD8 *p = *(UnkObj1BEAD8 **)(arg0 + (arg1 << 2) + 8);
+    AssetTable1BEAD8 *p = *(AssetTable1BEAD8 **)(arg0 + (arg1 << 2) + 8);
     if (p != 0)
-        return *func_001BEAD8(p, arg2, 0, 0);
+        return *AssetTableGetData1BEAD8(p, arg2, 0, 0);
     return 0;
 }
 

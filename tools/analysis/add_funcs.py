@@ -16,7 +16,7 @@ A `=== file NAME` section names a file in src/game/blocks (a bare name), or a pa
    the files back as they were and prints only the error lines, so nothing is left half done;
 2. reads the objects and adds to config/symbols.txt each function the new code defines and each function
    or variable it only declares, when the symbol is not there yet. The address of a symbol is the hex
-   number its name ends with, which is the repository's naming convention: `PopBack1B64D0__12UnkStr1B64D0`,
+   number its name ends with, which is the repository's naming convention: `PopBack1B64D0__12StrBuf1B64D0`,
    `func_0020AAE8__Fv`, `data_0027C0C0` (6 to 8 hex digits, after the last `_` or letter). A new symbol
    without that suffix is reported and skipped: rename it;
 3. runs verify.py on the files again and prints one line per new function: `ok` or `FAIL` with how many

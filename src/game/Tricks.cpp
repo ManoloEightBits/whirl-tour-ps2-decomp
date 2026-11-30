@@ -9,7 +9,7 @@ void DrawModel196110(void *model); // 0x00196110
 extern "C" void *func_00182258();
 extern "C" void func_00183480(void *);
 extern "C" void func_001834A0(void *, int, const char *, int, int);
-void func_001B92F8(char *dst, const char *a, const char *b, const char *c);
+void StrCat3_1B92F8(char *dst, const char *a, const char *b, const char *c);
 extern "C" int func_002320C8(const char *, const char *);
 
 extern UnkTrickScores data_0025A398;
@@ -660,9 +660,9 @@ void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3)
         return;
     char buf[256];
     if (func_002320C8(arg1, ".ddf") != 0)
-        func_001B92F8(buf, arg1, ".ps2", ".ps2");
+        StrCat3_1B92F8(buf, arg1, ".ps2", ".ps2");
     else
-        func_001B92F8(buf, arg1, ".ps2", ".ddf");
+        StrCat3_1B92F8(buf, arg1, ".ps2", ".ddf");
     func_001834A0(data_0025DC60, arg0, buf, arg2, arg3);
 }
 #endif
@@ -729,9 +729,9 @@ void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3)
     if (data_0025DC60 != 0)
     {
         if (func_002320C8(arg1, ".ddf") != 0)
-            func_001B92F8(sp0, arg1, "", "");
+            StrCat3_1B92F8(sp0, arg1, "", "");
         else
-            func_001B92F8(sp0, arg1, "", ".ps2");
+            StrCat3_1B92F8(sp0, arg1, "", ".ps2");
         func_001834A0(data_0025DC60, arg0, sp0, arg2, arg3);
     }
 }

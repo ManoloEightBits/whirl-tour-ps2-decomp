@@ -4,7 +4,7 @@
 // Functions of 0x001BC000..0x001BFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_001BD4A0();           // 0x001BD4A0
+void MemFreeBlock1BD4A0();           // 0x001BD4A0
 void MemFree1BD978(void *arg0); // 0x001BD978
 void FlushCache(int);        // 0x00239BE0
 void func_0023CCF8(int);        // 0x0023CCF8
@@ -42,7 +42,7 @@ void func_001BD810()
 
 void MemFree1BD978(void *arg0)
 {
-    func_001BD4A0();
+    MemFreeBlock1BD4A0();
 }
 
 void func_001BDA00()
@@ -112,68 +112,72 @@ int UnkObj1BD3E8::GetField4()
     return mField4;
 }
 
-// UnkObj1BD870 (0x001BD870..0x001BD8D8): no RTTI; its layout is the fields these methods use.
-struct UnkObj1BD870
+// Heap1BD870 (0x001BD870..0x001BD8D8): no RTTI; its layout is the fields these methods use.
+// The game's heap: a free-list allocator over one block (HeapInit1BD7D8 puts a free block at +0x1C and the size at +0xC;
+// HeapAllocAligned1BD418 takes the first free block that fits, aligned to 1 << mAlignShift14, from mRover18 on).
+// MemAllocAligned1BD558(size, alignShift) tries each heap of the list at data_0027B6CC and, when none has room, mallocs a new
+// heap block (data_0027B6C4 is its size); MemAlloc1BD958 is alignShift 3 (8 bytes). Heap1BD7D8, Heap1BD850 and Heap1BD9F0 are the same object.
+struct Heap1BD870
 {
     char field_0x0[0x4];
     int mFlags;               // 0x4
-    int mField8;               // 0x8
-    int mFieldC;               // 0xC
-    int mField10;              // 0x10
-    int mField14;              // 0x14
+    int mBase08;               // 0x8
+    int mSize0C;               // 0xC
+    int mUsed10;              // 0x10
+    int mAlignShift14;              // 0x14
 
-    void SetField14(int v); // 0x001BD870
+    void SetAlignShift14(int v); // 0x001BD870
     void SetFlagBit0();       // 0x001BD878
     void ClearFlagBit0();       // 0x001BD888
     void ClearFlagBit1();       // 0x001BD8A0
-    void Method1BD8B8();       // 0x001BD8B8
-    int GetField8();           // 0x001BD8C8
-    int GetField10();          // 0x001BD8D0
-    int GetFieldC();           // 0x001BD8D8
+    void SetFlagBit1();       // 0x001BD8B8
+    int GetBase08();           // 0x001BD8C8
+    int GetUsed10();          // 0x001BD8D0
+    int GetSize0C();           // 0x001BD8D8
 };
 
-void UnkObj1BD870::SetField14(int v)
+void Heap1BD870::SetAlignShift14(int v)
 {
-    mField14 = v;
+    mAlignShift14 = v;
 }
 
-void UnkObj1BD870::SetFlagBit0()
+void Heap1BD870::SetFlagBit0()
 {
     mFlags |= 1;
 }
 
-void UnkObj1BD870::ClearFlagBit0()
+void Heap1BD870::ClearFlagBit0()
 {
     mFlags &= 0xFFFFFFFE;
 }
 
-void UnkObj1BD870::ClearFlagBit1()
+void Heap1BD870::ClearFlagBit1()
 {
     mFlags &= 0xFFFFFFFD;
 }
 
-void UnkObj1BD870::Method1BD8B8()
+void Heap1BD870::SetFlagBit1()
 {
     mFlags |= 2;
 }
 
-int UnkObj1BD870::GetField8()
+int Heap1BD870::GetBase08()
 {
-    return mField8;
+    return mBase08;
 }
 
-int UnkObj1BD870::GetField10()
+int Heap1BD870::GetUsed10()
 {
-    return mField10;
+    return mUsed10;
 }
 
-int UnkObj1BD870::GetFieldC()
+int Heap1BD870::GetSize0C()
 {
-    return mFieldC;
+    return mSize0C;
 }
 
-// UnkObj1BD9F0 (0x001BD9F0): no RTTI; its layout is the fields these methods use.
-struct UnkObj1BD9F0
+// Heap1BD9F0 (0x001BD9F0): no RTTI; its layout is the fields these methods use.
+struct Heap1BD9F0
 {
     char field_0x0[0x4];
     int mFlags;         // 0x4
@@ -181,7 +185,7 @@ struct UnkObj1BD9F0
     int TestFlagBit0();  // 0x001BD9F0
 };
 
-int UnkObj1BD9F0::TestFlagBit0()
+int Heap1BD9F0::TestFlagBit0()
 {
     return mFlags & 1;
 }
@@ -200,38 +204,40 @@ f32 UnkObj1BDCE8::Method1BDCE8()
     return mField0 + mField4;
 }
 
-// UnkObj1BEAD0 (0x001BEAD0): no RTTI; its layout is the fields these methods use.
-struct UnkObj1BEAD0
+// AssetTable1BEAD0 (0x001BEAD0): no RTTI; its layout is the fields these methods use.
+struct AssetTable1BEAD0
 {
     char field_0x0[0x8];
-    int mField8;         // 0x8
+    int mCount08;         // 0x8
 
-    int GetField8();     // 0x001BEAD0
+    int GetCount08();     // 0x001BEAD0
 };
 
-int UnkObj1BEAD0::GetField8()
+int AssetTable1BEAD0::GetCount08()
 {
-    return mField8;
+    return mCount08;
 }
 
-// UnkObj1BEC48 (0x001BEC48): no RTTI; its layout is the fields these methods use.
-struct UnkObj1BEC48
+// AssetTable1BEC48 (0x001BEC48): no RTTI; its layout is the fields these methods use.
+// AssetTable1BEAD0, AssetTable1BEAD8 and AssetTable1BEC48 are one object seen by three groups of functions: count at +8,
+// entries (key, key, offset) at +0x1C, data base at +0x20. A tool for loaded files holds up to 17 of them (AssetBundle1B9).
+struct AssetTable1BEC48
 {
     char field_0x0[0x4];
     int mFlags;          // 0x4
-    int mField8;          // 0x8
+    int mCount08;          // 0x8
     int mFieldC;          // 0xC
     int mField10;         // 0x10
     int mField14;         // 0x14
     char field_0x18[0x4];
-    void *mField1C;       // 0x1C
-    void *mField20;       // 0x20
+    void *mEntries1C;       // 0x1C
+    void *mBase20;       // 0x20
     void *mField24;       // 0x24
 
-    void Method1BEC48();  // 0x001BEC48
+    void Destroy1BEC48();  // 0x001BEC48
 };
 
-void UnkObj1BEC48::Method1BEC48()
+void AssetTable1BEC48::Destroy1BEC48()
 {
     int temp_v1;
     void *temp_a0;
@@ -247,24 +253,24 @@ void UnkObj1BEC48::Method1BEC48()
     }
     else
     {
-        temp_a0 = mField20;
+        temp_a0 = mBase20;
         if (temp_a0 != NULL)
         {
             MemFree1BD978(temp_a0);
         }
-        temp_a0_2 = mField1C;
+        temp_a0_2 = mEntries1C;
         if (temp_a0_2 != NULL)
         {
             MemFree1BD978(temp_a0_2);
         }
     }
-    mField20 = NULL;
+    mBase20 = NULL;
     mField24 = NULL;
-    mField8 = 0;
+    mCount08 = 0;
     mFieldC = 0;
     mField10 = 0;
     mField14 = 0;
-    mField1C = NULL;
+    mEntries1C = NULL;
     MemFree1BD978(this);
 }
 
@@ -306,63 +312,65 @@ void UnkObj1BF6C8::Method1BF6C8(int arg1)
     }
 }
 
-// UnkObj1BFAD0 (0x001BFAD0..0x001BFAE8): no RTTI; its layout is the fields these methods use.
-struct UnkObj1BFAD0
+// StreamReq1BFAD0 (0x001BFAD0..0x001BFAE8): no RTTI; its layout is the fields these methods use.
+struct StreamReq1BFAD0
 {
     char field_0x0[0x8];
-    u32 mField8;         // 0x8
-    u32 mFieldC;         // 0xC
+    u32 mSize08;         // 0x8
+    u32 mBytesDone0C;         // 0xC
     int mField10;        // 0x10
 
-    int Method1BFAD0();  // 0x001BFAD0
+    int IsAllLoaded1BFAD0();  // 0x001BFAD0
     int GetField10();    // 0x001BFAE8
 };
 
-int UnkObj1BFAD0::Method1BFAD0()
+int StreamReq1BFAD0::IsAllLoaded1BFAD0()
 {
-    return (u32) mFieldC >= (u32) mField8;
+    return (u32) mBytesDone0C >= (u32) mSize08;
 }
 
-int UnkObj1BFAD0::GetField10()
+int StreamReq1BFAD0::GetField10()
 {
     return mField10;
 }
 
-// UnkObj1BFAF0 (0x001BFAF0..0x001BFB60): no RTTI; its layout is the fields these methods use.
-struct UnkObj1BFAF0
+// StreamReq1BFAF0 (0x001BFAF0..0x001BFB60): no RTTI; its layout is the fields these methods use.
+// A read request that counts bytes: state 3 (set by AddBytes1BFB60 when mBytesDone0C reaches mSize08) is "complete";
+// StreamReq1BFAD0 is the same object.
+struct StreamReq1BFAF0
 {
-    int mField0;                 // 0x0
+    int mState00;                 // 0x0
     char field_0x4[0x4];
-    int mField8;                 // 0x8
-    int mFieldC;                 // 0xC
+    int mSize08;                 // 0x8
+    int mBytesDone0C;                 // 0xC
     char field_0x10[0x4];
-    int mField14;                // 0x14
+    int mBytesTotal14;                // 0x14
 
-    int GetFieldC();             // 0x001BFAF0
-    int GetField8();             // 0x001BFAF8
-    void Method1BFB60(int arg1); // 0x001BFB60
+    int GetBytesDone0C();             // 0x001BFAF0
+    int GetSize08();             // 0x001BFAF8
+    void AddBytes1BFB60(int arg1); // 0x001BFB60
 };
 
-int UnkObj1BFAF0::GetFieldC()
+int StreamReq1BFAF0::GetBytesDone0C()
 {
-    return mFieldC;
+    return mBytesDone0C;
 }
 
-int UnkObj1BFAF0::GetField8()
+int StreamReq1BFAF0::GetSize08()
 {
-    return mField8;
+    return mSize08;
 }
 
-void UnkObj1BFAF0::Method1BFB60(int arg1)
+void StreamReq1BFAF0::AddBytes1BFB60(int arg1)
 {
     int tmp;
 
-    tmp = mFieldC + arg1;
-    mFieldC = tmp;
-    mField14 += arg1;
-    if (tmp == mField8)
+    tmp = mBytesDone0C + arg1;
+    mBytesDone0C = tmp;
+    mBytesTotal14 += arg1;
+    if (tmp == mSize08)
     {
-        mField0 = 3;
+        mState00 = 3;
     }
 }
 
@@ -425,8 +433,8 @@ int func_001BCF00(int *arg0)
     return *arg0;
 }
 
-void func_001BD0C0(int);           // 0x001BD0C0
-void func_001BD228(void *);        // 0x001BD228
+void ListHolderDestroy1BD0C0(int);           // 0x001BD0C0
+void ListInit1BD228(void *);        // 0x001BD228
 void *func_001BE268(int, int *);   // 0x001BE268
 int func_001BFEE0(int);            // 0x001BFEE0
 void func_001C00F8(int, void *, int); // 0x001C00F8
@@ -448,34 +456,34 @@ void func_001BC4B0(u8 *table)
 
 void func_001BC960()
 {
-    func_001BD0C0(data_0027B6BC);
-    func_001BD0C0(data_0027B6C0);
+    ListHolderDestroy1BD0C0(data_0027B6BC);
+    ListHolderDestroy1BD0C0(data_0027B6C0);
     data_0027B6BC = 0;
     data_0027B6C0 = 0;
 }
 
-struct UnkObj1BD038
+struct ListHolder1BD038
 {
     int mField00;       // 0x00
-    int mSub04[3];      // 0x04: set up by func_001BD228
+    int mList04[3];      // 0x04: set up by ListInit1BD228
 };
 
-// Allocates a UnkObj1BD038 and initializes it (as func_001BD120).
-UnkObj1BD038 *func_001BD038()
+// Allocates a ListHolder1BD038 and initializes it (as ListHolderInit1BD120).
+ListHolder1BD038 *ListHolderNew1BD038()
 {
-    UnkObj1BD038 *obj = (UnkObj1BD038 *)MemAlloc1BD958(0x10);
+    ListHolder1BD038 *obj = (ListHolder1BD038 *)MemAlloc1BD958(0x10);
     if (obj != 0)
     {
         obj->mField00 = 0;
-        func_001BD228(&obj->mSub04);
+        ListInit1BD228(&obj->mList04);
     }
     return obj;
 }
 
-void func_001BD120(UnkObj1BD038 *obj)
+void ListHolderInit1BD120(ListHolder1BD038 *obj)
 {
     obj->mField00 = 0;
-    func_001BD228(&obj->mSub04);
+    ListInit1BD228(&obj->mList04);
 }
 
 int func_001BF0C0(int arg0, int arg1)
@@ -496,12 +504,12 @@ int func_001BF0C0(int arg0, int arg1)
     return 0;
 }
 
-void *func_001BD558(int size, int kind); // 0x001BD558
+void *MemAllocAligned1BD558(int size, int alignShift); // 0x001BD558
 
-// The game's allocator: func_001BD558 with kind 3.
+// The game's allocator: MemAllocAligned1BD558 with alignShift 3.
 void *MemAlloc1BD958(int size)
 {
-    return func_001BD558(size, 3);
+    return MemAllocAligned1BD558(size, 3);
 }
 
 int func_001BFAC0(int arg0)
@@ -572,7 +580,7 @@ struct UnkEntry1BEAD8
     int mField08;
 };
 
-struct UnkObj1BEAD8
+struct AssetTable1BEAD8
 {
     char pad00[0x08];
     int mCount08;             // 0x08
@@ -581,7 +589,7 @@ struct UnkObj1BEAD8
     int mBase20;              // 0x20
 };
 
-int func_001BEAD8(UnkObj1BEAD8 *arg0, int arg1, int *arg2, int *arg3)
+int AssetTableGetData1BEAD8(AssetTable1BEAD8 *arg0, int arg1, int *arg2, int *arg3)
 {
     int ret;
     if (arg1 < 0 || arg1 >= arg0->mCount08)
@@ -613,20 +621,20 @@ void func_001BCEA0(f32 arg0)
     }
 }
 
-struct UnkObj1BDAE0
+struct RingQueue1BDAE0
 {
-    int mField00;
-    void *mField04;
-    int mField08;
+    int mCount00;
+    void *mReadPtr04;
+    int mWritePtr08;
     int mSize0C;
 };
 
-int func_001BDAE0(UnkObj1BDAE0 *arg0, void *arg1)
+int RingPeek1BDAE0(RingQueue1BDAE0 *arg0, void *arg1)
 {
     int ret = 0;
-    if (arg0->mField00 != 0)
+    if (arg0->mCount00 != 0)
     {
-        memcpy(arg1, arg0->mField04, arg0->mSize0C);
+        memcpy(arg1, arg0->mReadPtr04, arg0->mSize0C);
         ret = 1;
     }
     return ret;
@@ -657,15 +665,15 @@ struct UnkObj1BDCF8
 
 void func_001BCAC0(int); // 0x001BCAC0
 
-struct UnkList1BD0C0
+struct ListHolder1BD0C0
 {
     char pad00[0x4];
     void **mHead04; // 0x04
 };
 
-void func_001BD078(void *arg0)
+void ListHolderDestroyNodes1BD078(void *arg0)
 {
-    UnkList1BD0C0 *list = (UnkList1BD0C0 *)arg0;
+    ListHolder1BD0C0 *list = (ListHolder1BD0C0 *)arg0;
     void **cur = list->mHead04;
     void **next = (void **)*cur;
     if (next != 0)
@@ -679,9 +687,9 @@ void func_001BD078(void *arg0)
     }
 }
 
-void func_001BD0C0(int arg0Int)
+void ListHolderDestroy1BD0C0(int arg0Int)
 {
-    UnkList1BD0C0 *list = (UnkList1BD0C0 *)arg0Int;
+    ListHolder1BD0C0 *list = (ListHolder1BD0C0 *)arg0Int;
     void **cur = list->mHead04;
     void **next = (void **)*cur;
     if (next != 0)
@@ -740,39 +748,39 @@ UnkNode1BD3F0 *func_001BD3F0(UnkNode1BD3F0 *arg0)
     return arg0;
 }
 
-struct UnkNode1BD388
+struct ListNode1BD388
 {
-    UnkNode1BD388 *mPrev00; // 0x00
-    UnkNode1BD388 *mNext04; // 0x04
+    ListNode1BD388 *mNext00; // 0x00
+    ListNode1BD388 *mPrev04; // 0x04
 };
 
-void func_001BD388(UnkNode1BD388 *arg0, UnkNode1BD388 *arg1)
+void ListInsertBefore1BD388(ListNode1BD388 *arg0, ListNode1BD388 *arg1)
 {
-    arg0->mNext04->mPrev00 = arg1;
-    arg1->mNext04 = arg0->mNext04;
-    arg0->mNext04 = arg1;
-    arg1->mPrev00 = arg0;
+    arg0->mPrev04->mNext00 = arg1;
+    arg1->mPrev04 = arg0->mPrev04;
+    arg0->mPrev04 = arg1;
+    arg1->mNext00 = arg0;
 }
 
-void func_001BD3A8(UnkNode1BD388 **arg0, UnkNode1BD388 *arg1)
+void func_001BD3A8(ListNode1BD388 **arg0, ListNode1BD388 *arg1)
 {
-    (*arg0)->mNext04 = arg1;
-    arg1->mPrev00 = *arg0;
+    (*arg0)->mPrev04 = arg1;
+    arg1->mNext00 = *arg0;
     *arg0 = arg1;
-    arg1->mNext04 = (UnkNode1BD388 *)arg0;
+    arg1->mPrev04 = (ListNode1BD388 *)arg0;
 }
 
-void func_001BD418(void *, int, int); // 0x001BD418
+void HeapAllocAligned1BD418(void *, int, int); // 0x001BD418
 
-struct UnkObj1BD850
+struct Heap1BD850
 {
     char pad00[0x14];
-    int mField14; // 0x14
+    int mAlignShift14; // 0x14
 };
 
-void func_001BD850(UnkObj1BD850 *arg0, int arg1)
+void HeapAlloc1BD850(Heap1BD850 *arg0, int arg1)
 {
-    func_001BD418(arg0, arg1, arg0->mField14);
+    HeapAllocAligned1BD418(arg0, arg1, arg0->mAlignShift14);
 }
 
 struct UnkObj1BDC18
@@ -854,23 +862,25 @@ void func_001BDE60(UnkObj1BDCF8 *arg0, f32 arg1)
     }
 }
 
-struct UnkObj1BF628
+// 0x70000000 with 0x4000 bytes is the EE scratchpad: a bump allocator over it, 16-byte aligned (ScratchpadArena1BF688
+// is the same object seen by ScratchpadArenaAlloc1BF688).
+struct ScratchpadArena1BF628
 {
     u32 mBase00; // 0x00
     u32 mSize04; // 0x04
     u32 mCur08;  // 0x08
-    u32 mLast0C; // 0x0C
+    u32 mLastSize0C; // 0x0C
 };
 
-UnkObj1BF628 *func_001BF628()
+ScratchpadArena1BF628 *ScratchpadArenaNew1BF628()
 {
-    UnkObj1BF628 *p = (UnkObj1BF628 *)MemAlloc1BD958(0x10);
+    ScratchpadArena1BF628 *p = (ScratchpadArena1BF628 *)MemAlloc1BD958(0x10);
     if (p != 0)
     {
         p->mBase00 = 0x70000000;
         p->mCur08 = 0x70000000;
         p->mSize04 = 0x4000;
-        p->mLast0C = 0;
+        p->mLastSize0C = 0;
     }
     return p;
 }
@@ -901,7 +911,7 @@ UnkObj1BEB60 *func_001BEB60(int arg0)
 
 extern int data_0027B6B8;
 void func_001BCF08(int *, int);   // 0x001BCF08
-void func_001BD360(void *);       // 0x001BD360
+void ListRemove1BD360(void *);       // 0x001BD360
 void MemFree1BD978(void *);       // 0x001BD978
 
 struct UnkObj1BCAC0
@@ -925,7 +935,7 @@ void func_001BCAC0(int arg0Int)
         func_001BCF08((int *)data_0027B6B8, 0);
     if (arg0->mField00 != 0 || arg0->mField04 != 0)
     {
-        func_001BD360(arg0);
+        ListRemove1BD360(arg0);
         arg0->mField10 = 0;
     }
     if (arg0->mCallback0C != 0)
@@ -945,18 +955,21 @@ void func_001BCAC0(int arg0Int)
 }
 #endif
 
-struct UnkObj1BDB20
+// A ring buffer of fixed-size elements: RingInit1BDCC0 sets count 0, read and write pointers at the start,
+// capacity and element size; RingPop1BDB20 copies out the element at the read pointer and wraps it at the end;
+// RingPeek1BDAE0 copies it without advancing. RingQueue1BDAE0 and RingQueue1BDCC0 are the same object.
+struct RingQueue1BDB20
 {
     int mCount00;   // 0x00
     u32 mReadPtr04; // 0x04
-    int mField08;   // 0x08
+    int mWritePtr08;   // 0x08
     u32 mElemSize0C;// 0x0C
-    int mField10;   // 0x10
+    int mCapacity10;   // 0x10
     u32 mStart14;   // 0x14
     u32 mEnd18;     // 0x18
 };
 
-int func_001BDB20(UnkObj1BDB20 *arg0, void *arg1)
+int RingPop1BDB20(RingQueue1BDB20 *arg0, void *arg1)
 {
 {
     int ret = 0;
@@ -977,25 +990,25 @@ int func_001BDB20(UnkObj1BDB20 *arg0, void *arg1)
 }
 }
 
-struct UnkNode1BD228
+struct ListNode1BD228
 {
-    UnkNode1BD228 *mNext00; // 0x00
-    UnkNode1BD228 *mPrev04; // 0x04
+    ListNode1BD228 *mNext00; // 0x00
+    ListNode1BD228 *mPrev04; // 0x04
 };
 
-struct UnkList1BD228
+struct LinkedList1BD228
 {
-    UnkNode1BD228 *mHead00;    // 0x00
-    UnkNode1BD228 *mTail04;    // 0x04
-    UnkNode1BD228 *mTailPtr08; // 0x08
+    ListNode1BD228 *mHead00;    // 0x00
+    ListNode1BD228 *mTailNull04;    // 0x04
+    ListNode1BD228 *mTailPred08; // 0x08
 };
 
-void func_001BD228(void *arg0)
+void ListInit1BD228(void *arg0)
 {
-    UnkList1BD228 *list = (UnkList1BD228 *)arg0;
-    list->mHead00 = (UnkNode1BD228 *)&list->mTail04;
-    list->mTailPtr08 = (UnkNode1BD228 *)list;
-    list->mTail04 = 0;
+    LinkedList1BD228 *list = (LinkedList1BD228 *)arg0;
+    list->mHead00 = (ListNode1BD228 *)&list->mTailNull04;
+    list->mTailPred08 = (ListNode1BD228 *)list;
+    list->mTailNull04 = 0;
 }
 
 // Rounds mPos24 up to a multiple of 1 << mShift18.
@@ -1022,26 +1035,26 @@ void UnkAlign1BF370::AlignPos1BF370()
 }
 #endif
 
-struct UnkObj1BDCC0
+struct RingQueue1BDCC0
 {
-    int mField00; // 0x00
-    int mField04; // 0x04
-    int mField08; // 0x08
-    int mField0C; // 0x0C
-    int mField10; // 0x10
-    int mField14; // 0x14
-    int mField18; // 0x18
+    int mCount00; // 0x00
+    int mReadPtr04; // 0x04
+    int mWritePtr08; // 0x08
+    int mElemSize0C; // 0x0C
+    int mCapacity10; // 0x10
+    int mStart14; // 0x14
+    int mEnd18; // 0x18
 };
 
-void func_001BDCC0(UnkObj1BDCC0 *arg0, int arg1, int arg2, int arg3)
+void RingInit1BDCC0(RingQueue1BDCC0 *arg0, int arg1, int arg2, int arg3)
 {
-    arg0->mField00 = 0;
-    arg0->mField04 = arg3;
-    arg0->mField08 = arg3;
-    arg0->mField0C = arg2;
-    arg0->mField10 = arg1;
-    arg0->mField14 = arg3;
-    arg0->mField18 = arg1 * arg2 + arg3;
+    arg0->mCount00 = 0;
+    arg0->mReadPtr04 = arg3;
+    arg0->mWritePtr08 = arg3;
+    arg0->mElemSize0C = arg2;
+    arg0->mCapacity10 = arg1;
+    arg0->mStart14 = arg3;
+    arg0->mEnd18 = arg1 * arg2 + arg3;
 }
 
 struct UnkObj1BEAB0
@@ -1058,48 +1071,48 @@ int func_001BEAB0(UnkObj1BEAB0 *arg0)
     return arg0->mField14 + a;
 }
 
-struct UnkObj1BF688
+struct ScratchpadArena1BF688
 {
-    int mField00; // 0x00
-    int mField04; // 0x04
-    int mField08; // 0x08
-    int mField0C; // 0x0C
+    int mBase00; // 0x00
+    int mSize04; // 0x04
+    int mCur08; // 0x08
+    int mLastSize0C; // 0x0C
 };
 
 #ifdef NON_MATCHING
 // 2 of 16 instructions differ: the final addu goes to $v1 in the game, $v0 in ours (m2c draft: regs only). Tried shift vs multiply, +=, and store order.
-void func_001BF688(UnkObj1BF688 *arg0, int arg1)
+void ScratchpadArenaAlloc1BF688(ScratchpadArena1BF688 *arg0, int arg1)
 {
-    int temp_a2 = arg0->mField00;
+    int temp_a2 = arg0->mBase00;
     int temp_a1 = ((unsigned)(arg1 + 0xF) >> 4) * 0x10;
-    if ((unsigned)(arg0->mField08 + temp_a1) >= (unsigned)(temp_a2 + arg0->mField04))
+    if ((unsigned)(arg0->mCur08 + temp_a1) >= (unsigned)(temp_a2 + arg0->mSize04))
     {
-        arg0->mField08 = temp_a2;
+        arg0->mCur08 = temp_a2;
     }
-    arg0->mField0C = temp_a1;
-    arg0->mField08 = arg0->mField08 + temp_a1;
+    arg0->mLastSize0C = temp_a1;
+    arg0->mCur08 = arg0->mCur08 + temp_a1;
 }
 #endif
 
-struct UnkObj1BB128
+struct DynArray1BB128
 {
-    int mField00; // 0x00
-    int mField04; // 0x04
-    int mField08; // 0x08
-    void *mField0C; // 0x0C
+    int mStride00; // 0x00
+    int mCapacity04; // 0x04
+    int mCount08; // 0x08
+    void *mData0C; // 0x0C
 };
 
-void func_001BB128(int arg0)
+void ArrayClear1BB128(int arg0)
 {
-    UnkObj1BB128 *obj = (UnkObj1BB128 *)arg0;
-    if (obj->mField0C != 0)
+    DynArray1BB128 *obj = (DynArray1BB128 *)arg0;
+    if (obj->mData0C != 0)
     {
-        MemFree1BD978(obj->mField0C);
-        obj->mField0C = 0;
+        MemFree1BD978(obj->mData0C);
+        obj->mData0C = 0;
     }
-    obj->mField08 = 0;
+    obj->mCount08 = 0;
     asm("");
-    obj->mField04 = 0;
+    obj->mCapacity04 = 0;
 }
 
 extern int data_0027B6D4;
@@ -1131,34 +1144,34 @@ void func_001BFB00(int arg0)
     obj->mField18 = 0;
 }
 
-struct UnkObj1BD7D8
+struct Heap1BD7D8
 {
     int mField00; // 0x00
     int mField04; // 0x04
-    UnkObj1BD7D8 *mField08; // 0x08
-    int mField0C; // 0x0C
-    int mField10; // 0x10
-    int mField14; // 0x14
-    int mField18; // 0x18
-    int mField1C; // 0x1C
-    int mField20; // 0x20
+    Heap1BD7D8 *mBase08; // 0x08
+    int mSize0C; // 0x0C
+    int mUsed10; // 0x10
+    int mAlignShift14; // 0x14
+    int mRover18; // 0x18
+    int mFirstFree1C; // 0x1C
+    int mFirstFreeSize20; // 0x20
 };
 
 // NON_MATCHING: 8 of 14 differ: the game stores 0x14,0x1C,0x20 then 0x00..0x10, then 0x18 (ours schedules 0x20,0x0C,0x18 earlier). Wrapping the groups in do-while changes the register use completely.
 #ifdef NON_MATCHING
-void *func_001BD7D8(void *arg0, int arg1)
+void *HeapInit1BD7D8(void *arg0, int arg1)
 {
-    UnkObj1BD7D8 *obj = (UnkObj1BD7D8 *)arg0;
+    Heap1BD7D8 *obj = (Heap1BD7D8 *)arg0;
     int p = (int)obj + 0x1C;
-    obj->mField14 = 3;
-    obj->mField1C = p;
-    obj->mField20 = arg1 - 0x24;
+    obj->mAlignShift14 = 3;
+    obj->mFirstFree1C = p;
+    obj->mFirstFreeSize20 = arg1 - 0x24;
     obj->mField00 = 0;
     obj->mField04 = 0;
-    obj->mField08 = obj;
-    obj->mField0C = arg1;
-    obj->mField10 = 0;
-    obj->mField18 = p;
+    obj->mBase08 = obj;
+    obj->mSize0C = arg1;
+    obj->mUsed10 = 0;
+    obj->mRover18 = p;
     return obj;
 }
 #endif
@@ -1169,7 +1182,7 @@ struct LNode1BD260
     LNode1BD260 **mPrev; // 0x04
 };
 
-void func_001BD260(LNode1BD260 **head, LNode1BD260 *n)
+void ListAddHead1BD260(LNode1BD260 **head, LNode1BD260 *n)
 {
     do {
     n->mNext = *head;
@@ -1179,7 +1192,7 @@ void func_001BD260(LNode1BD260 **head, LNode1BD260 *n)
     } while (0);
 }
 
-void func_001BD240(int arg0, LNode1BD260 *n)
+void ListAddTail1BD240(int arg0, LNode1BD260 *n)
 {
     do {
     n->mPrev = *(LNode1BD260 ***)(arg0 + 8);

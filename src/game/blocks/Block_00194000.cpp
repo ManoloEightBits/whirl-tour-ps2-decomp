@@ -190,63 +190,63 @@ void UnkObj1972B0::Method1972F8()
     func_001AC398(mField8);
 }
 
-// UnkObj1974D8 (0x001974D8): no RTTI; its layout is the fields these methods use.
-struct UnkObj1974D8
+// SceneNode1974D8 (0x001974D8): no RTTI; its layout is the fields these methods use.
+struct SceneNode1974D8
 {
-    void *mField00;           // 0x00
-    void *mField04;           // 0x04
+    void *mNext00;           // 0x00
+    void *mPrev04;           // 0x04
     char field_0x8[0x8];
-    f32 mField10;             // 0x10
-    u16 mField14;             // 0x14
+    f32 mDeltaTime10;             // 0x10
+    u16 mFlags14;             // 0x14
     char field_0x16[0x2];
-    void (*mCallback18)();    // 0x18
+    void (*mUpdateCb18)();    // 0x18
     void (*mFreeCb1C)(void *); // 0x1C
     char field_0x20[0x20];
-    UnkObj1974D8 *mChildren40; // 0x40
+    SceneNode1974D8 *mChildren40; // 0x40
     char field_0x44[0x4C];
     char *mName90;            // 0x90
 
-    void Method1974D8();      // 0x001974D8
-    void Method1975D0();      // 0x001975D0
+    void RequestDestroy1974D8();      // 0x001974D8
+    void Destroy1975D0();      // 0x001975D0
 };
 
-void UnkObj1974D8::Method1974D8()
+void SceneNode1974D8::RequestDestroy1974D8()
 {
     u16 tmp;
 
-    tmp = mField14;
+    tmp = mFlags14;
     if (tmp & 0x10)
     {
-        mField14 = (u16) (tmp | 0x20);
+        mFlags14 = (u16) (tmp | 0x20);
         return;
     }
-    Method1975D0();
+    Destroy1975D0();
 }
 
-void func_001BD360(void *); // 0x001BD360
-void func_0019A6F0(void *); // 0x0019A6F0
+void ListRemove1BD360(void *); // 0x001BD360
+void SceneNodeDraw19A6F0(void *); // 0x0019A6F0
 
-void UnkObj1974D8::Method1975D0()
+void SceneNode1974D8::Destroy1975D0()
 {
     if (mName90 != 0)
     {
         MemFree1BD978(mName90);
         mName90 = 0;
     }
-    UnkObj1974D8 *cur = mChildren40;
-    UnkObj1974D8 *next = *(UnkObj1974D8 **)cur;
+    SceneNode1974D8 *cur = mChildren40;
+    SceneNode1974D8 *next = *(SceneNode1974D8 **)cur;
     if (next != 0)
     {
         do
         {
-            cur->Method1975D0();
+            cur->Destroy1975D0();
             cur = next;
-            next = *(UnkObj1974D8 **)next;
+            next = *(SceneNode1974D8 **)next;
         } while (next != 0);
     }
-    if (mField00 != 0 || mField04 != 0)
+    if (mNext00 != 0 || mPrev04 != 0)
     {
-        func_001BD360(this);
+        ListRemove1BD360(this);
     }
     if (mFreeCb1C != 0)
     {
@@ -256,7 +256,7 @@ void UnkObj1974D8::Method1975D0()
     MemFree1BD978(this);
 }
 
-void func_00197A70(void **arg0)
+void SceneNodeListDraw197A70(void **arg0)
 {
     void **cur = (void **)*arg0;
     void **next = (void **)*cur;
@@ -264,7 +264,7 @@ void func_00197A70(void **arg0)
     {
         do
         {
-            func_0019A6F0(cur);
+            SceneNodeDraw19A6F0(cur);
             cur = next;
             next = (void **)*next;
         } while (next != 0);
@@ -276,8 +276,8 @@ void func_00197A70(void **arg0)
 
 void func_001959B8(int, f32, f32, f32, f32); // 0x001959B8
 void func_001973A0(int, f32, f32, f32);      // 0x001973A0
-void func_00197468(int, int);                // 0x00197468
-int func_001BD558(int, int);                 // 0x001BD558
+void SceneNodeSetName197468(int, int);                // 0x00197468
+int MemAllocAligned1BD558(int, int);                 // 0x001BD558
 int MemAlloc1BD958(int);                     // 0x001BD958
 
 int func_00195940(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
@@ -292,9 +292,9 @@ int func_00195940(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     return temp_v0;
 }
 
-void func_00197468(int objInt, int nameInt)
+void SceneNodeSetName197468(int objInt, int nameInt)
 {
-    UnkObj1974D8 *obj = (UnkObj1974D8 *)objInt;
+    SceneNode1974D8 *obj = (SceneNode1974D8 *)objInt;
     const char *name = (const char *)nameInt;
     if (obj->mName90 != 0)
     {
@@ -329,7 +329,7 @@ void func_00192478(void *, int, void *); // 0x00192478
 void *func_00194DE0(int arg0Int)
 {
     UnkArg194DE0 *arg0 = (UnkArg194DE0 *)arg0Int;
-    UnkRes194DE0 *res = (UnkRes194DE0 *)func_001BD558(arg0->mCount04 * 0x28 + 0xA0, 4);
+    UnkRes194DE0 *res = (UnkRes194DE0 *)MemAllocAligned1BD558(arg0->mCount04 * 0x28 + 0xA0, 4);
     if (res != 0)
     {
         res->mArg10 = arg0;
@@ -342,11 +342,11 @@ int func_00197318(int arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 {
     int temp_v0;
 
-    temp_v0 = func_001BD558(0xA0, 4);
+    temp_v0 = MemAllocAligned1BD558(0xA0, 4);
     if (temp_v0 != 0)
     {
         func_001973A0(temp_v0, fparg0, fparg1, fparg2);
-        func_00197468(temp_v0, arg0);
+        SceneNodeSetName197468(temp_v0, arg0);
     }
     return temp_v0;
 }
@@ -359,7 +359,7 @@ struct UnkObj1978E0
 
 void func_001978E0(UnkObj1978E0 *arg0)
 {
-    func_001BD360(arg0);
+    ListRemove1BD360(arg0);
     arg0->mField08 = 0;
 }
 
@@ -667,18 +667,18 @@ UnkObj197038 *func_00197038(int arg0, int arg1, int arg2, f32 f0, f32 f1, f32 f2
 
 extern "C" int func_002320C8(const char *, const char *); // 0x002320C8
 
-UnkObj1974D8 *func_00197710(UnkObj1974D8 *arg0, const char *arg1)
+SceneNode1974D8 *SceneNodeFindByName197710(SceneNode1974D8 *arg0, const char *arg1)
 {
-    UnkObj1974D8 *ret = 0;
+    SceneNode1974D8 *ret = 0;
     if (arg0->mName90 != 0 && strcmp(arg0->mName90, arg1) == 0)
         ret = arg0;
     else
     {
-        UnkObj1974D8 *c = arg0->mChildren40;
-        UnkObj1974D8 *next;
-        while ((next = (UnkObj1974D8 *)c->mField00) != 0)
+        SceneNode1974D8 *c = arg0->mChildren40;
+        SceneNode1974D8 *next;
+        while ((next = (SceneNode1974D8 *)c->mNext00) != 0)
         {
-            ret = func_00197710(c, arg1);
+            ret = SceneNodeFindByName197710(c, arg1);
             if (ret != 0)
                 break;
             c = next;
@@ -687,7 +687,7 @@ UnkObj1974D8 *func_00197710(UnkObj1974D8 *arg0, const char *arg1)
     return ret;
 }
 
-int func_00197798(UnkObj1974D8 *arg0, const char *arg1, UnkObj1974D8 **arg2)
+int SceneNodeCollectByName197798(SceneNode1974D8 *arg0, const char *arg1, SceneNode1974D8 **arg2)
 {
     int count = 0;
     if (arg0->mName90 != 0 && func_002320C8(arg0->mName90, arg1) != 0)
@@ -695,11 +695,11 @@ int func_00197798(UnkObj1974D8 *arg0, const char *arg1, UnkObj1974D8 **arg2)
         *arg2++ = arg0;
         count = 1;
     }
-    UnkObj1974D8 *c = arg0->mChildren40;
-    UnkObj1974D8 *next;
-    while ((next = (UnkObj1974D8 *)c->mField00) != 0)
+    SceneNode1974D8 *c = arg0->mChildren40;
+    SceneNode1974D8 *next;
+    while ((next = (SceneNode1974D8 *)c->mNext00) != 0)
     {
-        int n = func_00197798(c, arg1, arg2);
+        int n = SceneNodeCollectByName197798(c, arg1, arg2);
         c = next;
         arg2 += n;
         count += n;
@@ -707,18 +707,18 @@ int func_00197798(UnkObj1974D8 *arg0, const char *arg1, UnkObj1974D8 **arg2)
     return count;
 }
 
-int func_00197840(UnkObj1974D8 *arg0, int arg1, int (*arg2)(UnkObj1974D8 *, int), int arg3)
+int SceneNodeVisit197840(SceneNode1974D8 *arg0, int arg1, int (*arg2)(SceneNode1974D8 *, int), int arg3)
 {
     int ret = 1;
     if (arg1 & 1)
         ret = arg2(arg0, arg3);
     if (ret != 0 && (arg1 & 2))
     {
-        UnkObj1974D8 *c = arg0->mChildren40;
-        UnkObj1974D8 *next;
-        while ((next = (UnkObj1974D8 *)c->mField00) != 0)
+        SceneNode1974D8 *c = arg0->mChildren40;
+        SceneNode1974D8 *next;
+        while ((next = (SceneNode1974D8 *)c->mNext00) != 0)
         {
-            ret = func_00197840(c, arg1 | 1, arg2, arg3);
+            ret = SceneNodeVisit197840(c, arg1 | 1, arg2, arg3);
             if (ret == 0)
                 break;
             c = next;
@@ -727,23 +727,23 @@ int func_00197840(UnkObj1974D8 *arg0, int arg1, int (*arg2)(UnkObj1974D8 *, int)
     return ret;
 }
 
-UnkObj1974D8 *func_00197B18(UnkObj1974D8 **arg0, const char *arg1)
+SceneNode1974D8 *SceneNodeListFindByName197B18(SceneNode1974D8 **arg0, const char *arg1)
 {
-    UnkObj1974D8 *ret = 0;
-    UnkObj1974D8 *n = *arg0;
-    UnkObj1974D8 *next;
-    while ((next = (UnkObj1974D8 *)n->mField00) != 0)
+    SceneNode1974D8 *ret = 0;
+    SceneNode1974D8 *n = *arg0;
+    SceneNode1974D8 *next;
+    while ((next = (SceneNode1974D8 *)n->mNext00) != 0)
     {
-        UnkObj1974D8 *res = 0;
+        SceneNode1974D8 *res = 0;
         if (n->mName90 != 0 && strcmp(n->mName90, arg1) == 0)
             res = n;
         else
         {
-            UnkObj1974D8 *c = n->mChildren40;
-            UnkObj1974D8 *cnext;
-            while ((cnext = (UnkObj1974D8 *)c->mField00) != 0)
+            SceneNode1974D8 *c = n->mChildren40;
+            SceneNode1974D8 *cnext;
+            while ((cnext = (SceneNode1974D8 *)c->mNext00) != 0)
             {
-                res = func_00197710(c, arg1);
+                res = SceneNodeFindByName197710(c, arg1);
                 if (res != 0)
                     break;
                 c = cnext;
@@ -758,55 +758,55 @@ UnkObj1974D8 *func_00197B18(UnkObj1974D8 **arg0, const char *arg1)
 }
 
 #ifdef NON_MATCHING
-// 0x00197AB8, 0x00197510: game has an extra nop before jal Method1975D0.
-void func_00197AB8(int arg0)
+// 0x00197AB8, 0x00197510: game has an extra nop before jal Destroy1975D0.
+void SceneNodeListRequestDestroy197AB8(int arg0)
 {
-    UnkObj1974D8 *cur = *(UnkObj1974D8 **)arg0;
-    UnkObj1974D8 *next = *(UnkObj1974D8 **)cur;
+    SceneNode1974D8 *cur = *(SceneNode1974D8 **)arg0;
+    SceneNode1974D8 *next = *(SceneNode1974D8 **)cur;
     if (next != 0)
     {
         do
         {
-            if (cur->mField14 & 0x10)
-                cur->mField14 |= 0x20;
+            if (cur->mFlags14 & 0x10)
+                cur->mFlags14 |= 0x20;
             else
-                cur->Method1975D0();
+                cur->Destroy1975D0();
             cur = next;
-            next = *(UnkObj1974D8 **)next;
+            next = *(SceneNode1974D8 **)next;
         } while (next != 0);
     }
 }
 
-void func_00197680(UnkObj1974D8 *); // 0x00197680
+void func_00197680(SceneNode1974D8 *); // 0x00197680
 
-void func_00197510(UnkObj1974D8 *arg0, f32 arg1)
+void SceneNodeUpdate197510(SceneNode1974D8 *arg0, f32 arg1)
 {
-    arg0->mField10 = arg1;
-    if (arg0->mCallback18 != 0)
+    arg0->mDeltaTime10 = arg1;
+    if (arg0->mUpdateCb18 != 0)
     {
-        arg0->mField14 |= 0x10;
-        arg0->mCallback18();
-        arg0->mField14 &= ~0x10;
+        arg0->mFlags14 |= 0x10;
+        arg0->mUpdateCb18();
+        arg0->mFlags14 &= ~0x10;
     }
-    if (arg0->mField14 & 0x20)
+    if (arg0->mFlags14 & 0x20)
     {
-        if (arg0->mField14 & 0x10)
-            arg0->mField14 |= 0x20;
+        if (arg0->mFlags14 & 0x10)
+            arg0->mFlags14 |= 0x20;
         else
-            arg0->Method1975D0();
+            arg0->Destroy1975D0();
     }
     else
     {
         func_00197680(arg0);
-        UnkObj1974D8 *c = arg0->mChildren40;
-        UnkObj1974D8 *next = (UnkObj1974D8 *)c->mField00;
+        SceneNode1974D8 *c = arg0->mChildren40;
+        SceneNode1974D8 *next = (SceneNode1974D8 *)c->mNext00;
         if (next != 0)
         {
             do
             {
-                func_00197510(c, arg1);
+                SceneNodeUpdate197510(c, arg1);
                 c = next;
-                next = (UnkObj1974D8 *)next->mField00;
+                next = (SceneNode1974D8 *)next->mNext00;
             } while (next != 0);
         }
     }
@@ -865,7 +865,7 @@ UnkObj195AD0 *func_001962D8(int arg0, int arg1, u32 arg2, int arg3)
     return obj;
 }
 
-int func_001BD558(int, int); // 0x001BD558
+int MemAllocAligned1BD558(int, int); // 0x001BD558
 void func_00194FA0(int, int, int, int, f32, f32, f32); // 0x00194FA0
 
 #ifdef NON_MATCHING
@@ -873,7 +873,7 @@ void func_00194FA0(int, int, int, int, f32, f32, f32); // 0x00194FA0
 int func_00195758(int arg0, int arg1, f32 f0, f32 f1, f32 f2)
 {
     int n = arg1;
-    int p = func_001BD558(n * 0x34 + 0x150, 4);
+    int p = MemAllocAligned1BD558(n * 0x34 + 0x150, 4);
     if (p != 0)
         func_00194FA0(p, arg0, n, p + 0x150, f0, f1, f2);
     return p;

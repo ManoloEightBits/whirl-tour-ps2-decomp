@@ -98,8 +98,10 @@ def main():
                 if k:
                     files[p] = t2; n += k
             if kind == 'classname':   # mangled `<len>OLD` -> `<len'>NEW`
+                # the token pass above skips `12UnkObj1BAB90` (a digit before the name), so rewrite the
+                # length-prefixed form of the OLD name directly (class as member, `FP12Name` argument, ...)
                 for p, t in files.items():
-                    t2 = re.sub(r'(?<=[_A-Za-z0-9])%d%s' % (len(old), re.escape(new)), '%d%s' % (len(new), new), t)
+                    t2 = re.sub(r'(?<![0-9])%d%s' % (len(old), re.escape(old)), '%d%s' % (len(new), new), t)
                     files[p] = t2
             if not n:
                 problems.append('no token %s' % old)
@@ -122,6 +124,21 @@ def main():
                     files[p] = t2; n += k
             if not n:
                 problems.append('no method %s::%s' % (cls, old))
+            # call sites: a name that ends in a hex address (`Method1975D0`) belongs to one class, so
+            # `x->OLD(`, `x.OLD(` and a bare `OLD(` inside a method are renamed as well; a generic name
+            # (`GetField8`) is only listed, because other classes may have a method of that name
+            if re.search(r'[0-9A-F]{5,8}$', old):
+                for p, t in files.items():
+                    if p.suffix == '.txt':
+                        continue
+                    t2, k = re.subn(r'(->|\.)%s\(' % re.escape(old), r'\1%s(' % new, t)
+                    t2, k3 = re.subn(r'(?<![A-Za-z0-9_:>.])%s\(' % re.escape(old), '%s(' % new, t2)
+                    if k + k3:
+                        files[p] = t2
+            else:
+                for p, t in files.items():
+                    if p.suffix != '.txt' and re.search(r'(->|\.)%s\(' % re.escape(old), t):
+                        problems.append('call sites of %s remain in %s (check them by hand)' % (old, p.relative_to(REPO)))
         elif kind == 'member':
             cls, old, new, fn = w[1], w[2], w[3], REPO / w[4]
             t = files[fn]

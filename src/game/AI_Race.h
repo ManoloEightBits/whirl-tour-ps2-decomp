@@ -8,7 +8,7 @@
 
 // Race settings: the racer script's keys, read by the parser 0x0010B338 (ParseRacer10B338 in ScriptParams.h, closing keyword "/racer"; keyword table 0x00259D30:
 // properties, catchup, talking, ...) into a buffer of the level loader 0x0012BBB0, which copies it into
-// a 0x28-byte heap object (func_001BD558(0x28, 6)). Field names are the keys (tools/analysis/
+// a 0x28-byte heap object (MemAllocAligned1BD558(0x28, 6)). Field names are the keys (tools/analysis/
 // keyword_fields.py). Not used by matched code yet.
 struct UnkRaceParams
 {
@@ -28,7 +28,7 @@ STATIC_ASSERT(sizeof(UnkRaceParams) == 0x28, UnkRaceParams_size);
 // A list of pointers: a dynamic array of stride 4 (in AI_Race's translation unit, after its methods).
 struct UnkPtrList10C058
 {
-    UnkArray1BB0D0 *mArray00; // 0x00
+    DynArray1BB0D0 *mArray00; // 0x00
 
     void Create();  // 0x0010C058
     void Destroy(); // 0x0010C088
@@ -106,7 +106,7 @@ public:
     f32 mFieldB4;              // 0xB4
     f32 mFieldB8;              // 0xB8
     char field_0xBC[8];
-    void *mListC4;             // 0xC4: a dynamic array of arrays (UnkArray1BB0D0)
+    void *mListC4;             // 0xC4: a dynamic array of arrays (DynArray1BB0D0)
     u8 mStateC8;               // 0xC8
     u8 mPrevStateC9;           // 0xC9: mStateC8 before its last change
     u8 mStateCA;               // 0xCA

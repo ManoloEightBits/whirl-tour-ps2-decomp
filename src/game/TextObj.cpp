@@ -2,36 +2,39 @@
 #include "game/FEScreen.h"
 #include "game/GL.h"
 
+// Font1BAB90 is the object AnimModel.cpp builds (FontCreate1BAAB0) and Glyph1BAD18 is what
+// FontGetGlyph1BAD18 fills in; this file only sees their first fields (they were UnkFont19B2C0 and
+// UnkGlyph19B2C0, the same two objects).
 // TextObj: the lines of text the front end draws (0x00198E48..0x00198F58). They come from the
 // game's allocator (MemAlloc1BD958), not from __builtin_new.
 
 void *MemAlloc1BD958(int size); // 0x001BD958
 void MemFree1BD978(void *p);    // 0x001BD978
 void func_00199858(int count, int alignBits, void **outPtr); // 0x00199858
-extern "C" f32 func_001BACA8(void *, int); // 0x001BACA8
-extern "C" void func_001BAD18(void *, int, void *); // 0x001BAD18
+extern "C" f32 FontGetCharWidth1BACA8(void *, int); // 0x001BACA8
+extern "C" void FontGetGlyph1BAD18(void *, int, void *); // 0x001BAD18
 
 extern f32 data_00265D00;
 extern f32 data_00265D04;
 
-struct UnkTex1BA
+struct FontPage1BA
 {
-    int GetField18(); // 0x001BAA90
+    int GetCellHeight18(); // 0x001BAA90
 };
 
-struct UnkFont19B2C0
+struct Font1BAB90
 {
-    int mField00;       // 0x00
-    f32 mField04;       // 0x04
-    UnkTex1BA *mTex08;  // 0x08
+    int mNameCrc00;    // 0x00
+    f32 mLineScale04;  // 0x04
+    FontPage1BA *mBasePage08;  // 0x08
 };
 
-struct UnkGlyph19B2C0
+struct Glyph1BAD18
 {
-    u32 mTex; // 0x00
-    f32 mW;   // 0x04
-    f32 mH;   // 0x08
-    void *mUV; // 0x0C
+    u32 mTexId00;     // 0x00
+    f32 mCellWidth04; // 0x04
+    f32 mAdvance08;   // 0x08
+    void *mUV0C;      // 0x0C
 };
 
 TextObj *CreateTextObj198E48(void *font, const char *str, f32 x, f32 y, f32 z)
@@ -77,11 +80,11 @@ void DrawText19B778(TextObj *text, f32 arg)
 void DrawTextEx19B2C0(TextObj *text, f32 maxWidth)
 {
     const u8 *str = (const u8 *)text->mString30;
-    UnkFont19B2C0 *font = (UnkFont19B2C0 *)text->mFont2C;
+    Font1BAB90 *font = (Font1BAB90 *)text->mFont2C;
     if (str != 0 && font != 0 && strlen((const char *)str) != 0)
     {
         MeasureText19B138(text);
-        f32 lineH = font->mField04 * (f32)((UnkFont19B2C0 *)text->mFont2C)->mTex08->GetField18() * data_00265D04 * text->mScale1C.y;
+        f32 lineH = font->mLineScale04 * (f32)((Font1BAB90 *)text->mFont2C)->mBasePage08->GetField18() * data_00265D04 * text->mScale1C.y;
         f32 z = text->mPos04.z - text->mOffset10.z;
         f32 startX = text->mPos04.x - text->mOffset10.x;
         f32 y = text->mPos04.y - text->mOffset10.y;
@@ -155,19 +158,19 @@ void DrawTextEx19B2C0(TextObj *text, f32 maxWidth)
             }
             else if (ch == ' ')
             {
-                x += func_001BACA8(text->mFont2C, ' ') * data_00265D00 * text->mScale1C.x;
+                x += FontGetCharWidth1BACA8(text->mFont2C, ' ') * data_00265D00 * text->mScale1C.x;
             }
             else
             {
-                UnkGlyph19B2C0 glyph;
-                func_001BAD18(text->mFont2C, ch, &glyph);
-                f32 gw = glyph.mW * data_00265D00 * text->mScale1C.x;
-                f32 gh = glyph.mH * data_00265D00 * text->mScale1C.x;
-                glBindTexture(0xDE1, glyph.mTex);
+                Glyph1BAD18 glyph;
+                FontGetGlyph1BAD18(text->mFont2C, ch, &glyph);
+                f32 gw = glyph.mCellWidth04 * data_00265D00 * text->mScale1C.x;
+                f32 gh = glyph.mAdvance08 * data_00265D00 * text->mScale1C.x;
+                glBindTexture(0xDE1, glyph.mTexId00);
                 Vec3f *verts;
                 func_00199858(6, 6, (void **)&verts);
                 glVertexPointer(3, 0x1406, 0, verts);
-                glTexCoordPointer(2, 0x1406, 0, glyph.mUV);
+                glTexCoordPointer(2, 0x1406, 0, glyph.mUV0C);
                 f32 y0 = y - lineH;
                 f32 x1 = x + gw;
                 verts[0].x = x;

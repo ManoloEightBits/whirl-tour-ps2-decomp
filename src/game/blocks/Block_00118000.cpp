@@ -136,7 +136,7 @@ struct UnkObj196000
     int GetField4(); // 0x00196010
 };
 
-struct UnkAnim1B8
+struct AnimPlayer1B8
 {
     void SetFlag00_20(); // 0x001B8A08
 };
@@ -145,9 +145,9 @@ UnkObj196000 *func_001262E0(int); // 0x001262E0
 int func_00126310(int);            // 0x00126310
 int func_00126340(int);            // 0x00126340
 int func_001263A0(int);            // 0x001263A0
-UnkAnim1B8 *func_001B81F8(int, int, f32); // 0x001B81F8
-extern "C" int func_001BA658__Fi(int, UnkAnim1B8 *); // 0x001BA658
-void *func_001BD558(int, int);     // 0x001BD558
+AnimPlayer1B8 *func_001B81F8(int, int, f32); // 0x001B81F8
+extern "C" int func_001BA658__Fi(int, AnimPlayer1B8 *); // 0x001BA658
+void *MemAllocAligned1BD558(int, int);     // 0x001BD558
 
 struct UnkObj119AF8
 {
@@ -163,7 +163,7 @@ struct UnkObj119AF8
     void *mField44;         // 0x44
     void *mField48;         // 0x48
     int mField4C;           // 0x4C
-    UnkAnim1B8 *mAnim50;    // 0x50
+    AnimPlayer1B8 *mAnim50;    // 0x50
     f32 mField54;           // 0x54
     int mField58;           // 0x58
     int mField5C;           // 0x5C
@@ -246,8 +246,8 @@ UnkObj119AF8 *func_00119AF8(UnkDef11AB *arg0)
         if (obj->mArr04[0] != 0)
         {
             int sz = obj->mArr04[0]->GetField4() * 0x10;
-            obj->mField44 = func_001BD558(sz, 4);
-            obj->mField48 = func_001BD558(sz, 4);
+            obj->mField44 = MemAllocAligned1BD558(sz, 4);
+            obj->mField48 = MemAllocAligned1BD558(sz, 4);
             memset(obj->mField44, 0, sz);
             memset(obj->mField48, 0, sz);
         }

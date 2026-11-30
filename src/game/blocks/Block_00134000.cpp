@@ -211,7 +211,7 @@ void func_00143170(void *, int);  // 0x00143170
 void func_0012F470(void *);       // 0x0012F470
 struct UnkObj12E7D8 { void Method12E7D8(); }; // 0x0012E7D8
 void func_0013C000(void *);       // 0x0013C000
-void func_00198210(int);          // 0x00198210
+void SceneRootDestroy198210(int);          // 0x00198210
 void func_00101E58(void *, int);  // 0x00101E58
 void func_00139730(void *, int);  // 0x00139730
 void func_00139FB8(void *, int);  // 0x00139FB8
@@ -259,9 +259,9 @@ void func_00134530(int unused, UnkObj134530 *arg1)
     if (arg1->mField64 != 0)
         func_0013C000(arg1->mField64);
     if (arg1->mField18 != 0)
-        func_00198210(arg1->mField18);
+        SceneRootDestroy198210(arg1->mField18);
     if (arg1->mField1C != 0)
-        func_00198210(arg1->mField1C);
+        SceneRootDestroy198210(arg1->mField1C);
     if (arg1->mField0C != 0)
         func_00101E58(arg1->mField0C, 3);
     if (arg1->mField78 != 0)
