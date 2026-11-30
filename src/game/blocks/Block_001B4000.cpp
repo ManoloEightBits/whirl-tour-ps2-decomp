@@ -366,3 +366,122 @@ void UnkStrHolder1B60A0::PopBack1B60A0()
         s->mBuf08[s->mLen04] = 0;
     }
 }
+
+void func_001B6450(char *arg0, const char *arg1, int arg2, int arg3)
+{
+    *(int *)arg0 = arg2;
+    *(int *)(arg0 + 4) = arg3;
+    strncpy(arg0 + 8, arg1, 0x78);
+}
+
+extern int data_0027B6C8;
+extern int data_0027B6CC;
+
+void func_001BD9A8(int arg0)
+{
+    if (arg0 == 0)
+    {
+        int t = data_0027B6C8;
+        if (t != 0)
+        {
+            data_0027B6C8 = 0;
+            data_0027B6CC = t;
+        }
+    }
+    else
+    {
+        if (data_0027B6C8 == 0)
+            data_0027B6C8 = data_0027B6CC;
+        data_0027B6CC = arg0;
+    }
+}
+
+struct UnkObj1B7E28
+{
+    char mField00;      // 0x00
+    char pad01[0x3F];
+    int mField40;       // 0x40
+    int mField44;       // 0x44
+    int mField48;       // 0x48
+    int mField4C;       // 0x4C
+    int mField50;       // 0x50
+};
+
+void func_001B7E28(int arg0)
+{
+    UnkObj1B7E28 *obj = (UnkObj1B7E28 *)MemAlloc1BD958(arg0 * 8 + 0x54);
+    if (obj != 0)
+    {
+        obj->mField4C = arg0;
+        obj->mField40 = 0;
+        obj->mField44 = 0;
+        obj->mField50 = 0;
+        obj->mField48 = 0;
+        obj->mField00 = 0;
+    }
+}
+
+void func_001B49A0(Vec4f *arg0, f32 arg1)
+{
+    f32 half = arg1 * 0.5f;
+    do { arg0->x = 0.0f; } while (0);
+    f32 s = Sin1B1910(half);
+    arg0->z = 0.0f;
+    arg0->y = s;
+    arg0->w = Cos1B19E8(half);
+}
+
+void func_001B49F8(Vec4f *arg0, f32 arg1)
+{
+    f32 half;
+    half = arg1 * 0.5f;
+    do { arg0->x = 0.0f; arg0->y = 0.0f; } while (0);
+    arg0->z = Sin1B1910(half);
+    arg0->w = Cos1B19E8(half);
+}
+
+struct UnkElem1B6050
+{
+    char pad00[0x04];
+    int mField04;   // 0x04
+    char *mField08; // 0x08
+};
+
+struct UnkObj1B6050
+{
+    char pad00[0x04];
+    int mCount04;           // 0x04
+    char pad08[0x04];
+    UnkElem1B6050 **mField0C; // 0x0C
+};
+
+void func_001B6050(UnkObj1B6050 *arg0)
+{
+    for (int i = 0; i < arg0->mCount04; i++)
+    {
+        UnkElem1B6050 *e = arg0->mField0C[i];
+        e->mField04 = 0;
+        *e->mField08 = 0;
+    }
+}
+
+struct UnkObj1B9380
+{
+    int mField00;     // 0x00
+    int mField04;     // 0x04
+    int mField08;     // 0x08
+    int mArr0C[17];   // 0x0C..0x4C
+    int mField50;     // 0x50
+};
+
+void func_001B9380()
+{
+    UnkObj1B9380 *obj = (UnkObj1B9380 *)MemAlloc1BD958(0x54);
+    if (obj != 0)
+    {
+        do { obj->mField04 = 0; obj->mField00 = 0; obj->mField08 = 0; } while (0);
+        for (int i = 0; i < 17; i++)
+            obj->mArr0C[i] = 0;
+        obj->mField50 = 0;
+    }
+}

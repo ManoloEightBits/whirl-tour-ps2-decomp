@@ -315,3 +315,51 @@ void UnkVal1C4370::OrBits1C4370(u32 type, int v)
 }
 
 // out = M * v for a 3x3 matrix stored by rows with 3 floats each.
+
+struct UnkEntry1C47D8
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    int mField08; // 0x08
+};
+extern UnkEntry1C47D8 data_002A8E30[];
+
+int func_001C47D8(int arg0)
+{
+    return data_002A8E30[arg0].mField04;
+}
+
+int func_001C47F8(int arg0)
+{
+    return data_002A8E30[arg0].mField08;
+}
+
+struct UnkObj1C4328
+{
+    char pad00[0x04];
+    f32 mField04; // 0x04
+    f32 mField08; // 0x08
+    f32 mField0C; // 0x0C
+    f32 mField10; // 0x10
+    f32 mField14; // 0x14
+};
+
+void func_001C4328(UnkObj1C4328 *arg0, unsigned arg1, f32 a, f32 b, f32 c, f32 d, f32 e)
+{
+    switch (arg1)
+    {
+    case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7:
+        break;
+    case 8:
+        do {
+        arg0->mField14 = e;
+        arg0->mField04 = a;
+        arg0->mField08 = b;
+        arg0->mField0C = c;
+        } while (0);
+        arg0->mField10 = d;
+        break;
+    case 9: case 10: case 11: case 12: case 13:
+        break;
+    }
+}

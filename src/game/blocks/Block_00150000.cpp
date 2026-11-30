@@ -364,8 +364,13 @@ const char *func_00151D40(u16 id)
 
 struct UnkEntry150AB8
 {
-    char pad00[0x18];
-    f32 mField18; // 0x18
+    int mField00;  // 0x00
+    int mField04;  // 0x04
+    int mField08;  // 0x08
+    int mField0C;  // 0x0C
+    int mField10;  // 0x10
+    int mField14;  // 0x14
+    f32 mField18;  // 0x18
 };
 
 extern UnkEntry150AB8 data_00289810[];
@@ -460,3 +465,33 @@ void func_00151940(UnkObj151940 *arg0)
     arg0->mField06 = arg0->mField06 + 1;
 }
 #endif
+
+int func_001509C8()
+{
+    return data_00289810[data_0025E720].mField0C;
+}
+
+int func_001509F0()
+{
+    return data_00289810[data_0025E720].mField10;
+}
+
+int func_00150A18()
+{
+    return data_00289810[data_0025E720].mField00;
+}
+
+int func_00150A40()
+{
+    return data_00289810[data_0025E720].mField04;
+}
+
+int func_00150A68()
+{
+    return data_00289810[data_0025E720].mField08;
+}
+
+int func_00150A90()
+{
+    return data_00289810[data_0025E720].mField14;
+}

@@ -195,3 +195,36 @@ void func_001B02F8(UnkObj1B02F8 *arg0, float fparg0, float fparg1, float fparg2,
     arg0->mField0C = fparg3;
     arg0->mField10 = fparg4;
 }
+
+struct UnkEntry1B0EB8
+{
+    f32 mField00;   // 0x00
+    int mField04;   // 0x04
+};
+
+struct UnkObj1B0EB8
+{
+    char pad00[0x04];
+    f32 mField04;   // 0x04
+    char pad08[0x2C];
+    u16 mField34;   // 0x34
+    char pad36[0x02];
+    UnkEntry1B0EB8 mArr38[1]; // 0x38, stride 8
+};
+
+void func_001B0EB8(UnkObj1B0EB8 *arg0)
+{
+    u32 i = 0;
+    arg0->mField04 = 0.0f;
+    if (arg0->mField34 != 0)
+    {
+        UnkEntry1B0EB8 *p = arg0->mArr38;
+        do
+        {
+            f32 t = p->mField00;
+            i++;
+            p++;
+            arg0->mField04 = arg0->mField04 + t;
+        } while (i < arg0->mField34);
+    }
+}

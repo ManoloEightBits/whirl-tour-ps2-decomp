@@ -1052,13 +1052,11 @@ struct UnkObj1BEAB0
     int mField14; // 0x14
 };
 
-#ifdef NON_MATCHING
-// 5 of 7 instructions differ: the game multiplies by 12 into $v0 and adds in another register order (m2c draft: regs only). Tried operand orders and a temporary.
 int func_001BEAB0(UnkObj1BEAB0 *arg0)
 {
-    return arg0->mField14 + ((arg0->mField0C * 0xC) + 0x28);
+    int a = arg0->mField0C * 0xC + 0x28;
+    return arg0->mField14 + a;
 }
-#endif
 
 struct UnkObj1BF688
 {
@@ -1080,5 +1078,87 @@ void func_001BF688(UnkObj1BF688 *arg0, int arg1)
     }
     arg0->mField0C = temp_a1;
     arg0->mField08 = arg0->mField08 + temp_a1;
+}
+#endif
+
+struct UnkObj1BB128
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    int mField08; // 0x08
+    void *mField0C; // 0x0C
+};
+
+void func_001BB128(int arg0)
+{
+    UnkObj1BB128 *obj = (UnkObj1BB128 *)arg0;
+    if (obj->mField0C != 0)
+    {
+        MemFree1BD978(obj->mField0C);
+        obj->mField0C = 0;
+    }
+    obj->mField08 = 0;
+    asm("");
+    obj->mField04 = 0;
+}
+
+extern int data_0027B6D4;
+extern int data_0027B6D8;
+void func_001BFFA0(int); // 0x001BFFA0
+
+struct UnkObj1BFB00
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    int mField08; // 0x08
+    int mField0C; // 0x0C
+    char pad10[0x04];
+    int mField14; // 0x14
+    int mField18; // 0x18
+};
+
+void func_001BFB00(int arg0)
+{
+    UnkObj1BFB00 *obj = (UnkObj1BFB00 *)arg0;
+    if (data_0027B6D8 == 0)
+        func_001BFFA0(obj->mField04);
+    data_0027B6D4 -= 1;
+    obj->mField00 = 0;
+    obj->mField04 = 0;
+    obj->mField08 = 0;
+    obj->mField0C = 0;
+    obj->mField14 = 0;
+    obj->mField18 = 0;
+}
+
+struct UnkObj1BD7D8
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    UnkObj1BD7D8 *mField08; // 0x08
+    int mField0C; // 0x0C
+    int mField10; // 0x10
+    int mField14; // 0x14
+    int mField18; // 0x18
+    int mField1C; // 0x1C
+    int mField20; // 0x20
+};
+
+// NON_MATCHING: 8 of 14 differ: the game stores 0x14,0x1C,0x20 then 0x00..0x10, then 0x18 (ours schedules 0x20,0x0C,0x18 earlier). Wrapping the groups in do-while changes the register use completely.
+#ifdef NON_MATCHING
+void *func_001BD7D8(void *arg0, int arg1)
+{
+    UnkObj1BD7D8 *obj = (UnkObj1BD7D8 *)arg0;
+    int p = (int)obj + 0x1C;
+    obj->mField14 = 3;
+    obj->mField1C = p;
+    obj->mField20 = arg1 - 0x24;
+    obj->mField00 = 0;
+    obj->mField04 = 0;
+    obj->mField08 = obj;
+    obj->mField0C = arg1;
+    obj->mField10 = 0;
+    obj->mField18 = p;
+    return obj;
 }
 #endif

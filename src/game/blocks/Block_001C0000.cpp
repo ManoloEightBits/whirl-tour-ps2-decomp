@@ -461,3 +461,47 @@ void func_001C0F40(UnkObj1C0F40 *arg0, int arg1, int arg2, int arg3, int arg4, i
     arg0->mField44 = arg4;
     arg0->mField48 = arg5;
 }
+
+struct UnkObj1C3A00
+{
+    int mField00;       // 0x00
+    char pad04[0x4];
+    int mField08;       // 0x08
+    int mField0C;       // 0x0C
+    char pad10[0x4];
+    int mField14;       // 0x14
+    int mField18;       // 0x18
+    char mField1C;      // 0x1C
+    char pad1D[0xFFF];
+    int mField101C;     // 0x101C
+    int mField1020;     // 0x1020
+    int mField1024;     // 0x1024
+    int mField1028;     // 0x1028
+    int mField102C;     // 0x102C
+    char mField1030;    // 0x1030
+    char pad1031[0xFFF];
+    char mField2030;    // 0x2030
+    char pad2031[0xFFF];
+    char mField3030;    // 0x3030
+};
+
+// NON_MATCHING: 3 of 18 differ: the game loads mField08 into $a2 after the lui (ours $a1 before it); the store order matches with an asm("") before the last store. Tried barriers, order of the first statements, a local copy.
+#ifdef NON_MATCHING
+void func_001C3A00(UnkObj1C3A00 *arg0)
+{
+    arg0->mField00 = 1;
+    arg0->mField0C = arg0->mField08;
+    arg0->mField14 = 0x8001DEAD;
+    arg0->mField3030 = 0;
+    arg0->mField18 = 0;
+    arg0->mField1C = 0;
+    arg0->mField101C = 0;
+    arg0->mField1020 = 0;
+    arg0->mField1024 = 0;
+    arg0->mField1028 = 0;
+    arg0->mField102C = 0;
+    arg0->mField1030 = 0;
+    asm("");
+    arg0->mField2030 = 0;
+}
+#endif

@@ -665,3 +665,95 @@ void UnkObj1820C0::Init1820C0(const char *name, int v)
     mField28 = 0;
     mField2A = 0;
 }
+
+struct UnkObj180520Inner
+{
+    char pad00[0xB0];
+    f32 mFieldB0; // 0xB0
+    f32 mFieldB4; // 0xB4
+    f32 mFieldB8; // 0xB8
+};
+
+struct UnkObj180520Src
+{
+    char pad00[0x9C];
+    UnkObj180520Inner *mField9C; // 0x9C
+};
+
+struct UnkObj180520
+{
+    char pad00[0x04];
+    UnkObj180520Src *mField04; // 0x04
+};
+
+void func_00180520(UnkObj180520 *arg0, Vec3f *arg1)
+{
+    do {
+    UnkObj180520Inner *t = arg0->mField04->mField9C;
+    arg1->x = t->mFieldB0;
+    arg1->y = t->mFieldB4;
+    arg1->z = t->mFieldB8;
+    } while (0);
+}
+
+struct UnkObj1BEAD0
+{
+    int GetField8(); // 0x001BEAD0
+};
+
+struct UnkObj182AF8
+{
+    char pad00[0x10];
+    int mField10;                  // 0x10
+    char pad14[0x80];
+    struct UnkObj182AF8Tbl *mField94; // 0x94
+};
+
+struct UnkObj182AF8Tbl
+{
+    char pad00[0x0C];
+    UnkObj1BEAD0 *mArr0C[1]; // 0x0C
+};
+
+int func_00182AF8(UnkObj182AF8 *arg0, int arg1)
+{
+    int result = 0;
+    if (arg0->mField10 == 0)
+    {
+        UnkObj1BEAD0 *obj = arg0->mField94->mArr0C[arg1];
+        if (obj != 0)
+            result = obj->GetField8();
+    }
+    return result;
+}
+
+int func_00125718(int, f32); // 0x00125718
+
+struct UnkObj185FD8Out
+{
+    f32 mField00; // 0x00
+    int mField04; // 0x04
+    int mField08; // 0x08
+};
+
+struct UnkObj185FD8
+{
+    char pad00[0x2A4];
+    f32 mField2A4; // 0x2A4
+    char pad2A8[0x04];
+    int mField2AC; // 0x2AC
+    int mField2B0; // 0x2B0
+};
+
+// NON_MATCHING: 2 of 26 differ: the game loads $f12 before $a0 for the call. Tried float local before the test, after the stores, barrier, do-while around stores.
+#ifdef NON_MATCHING
+void func_00185FD8(UnkObj185FD8 *arg0, UnkObj185FD8Out *arg1)
+{
+    if (arg1->mField00 < arg0->mField2A4)
+    {
+        arg1->mField00 = arg0->mField2A4;
+        arg1->mField04 = arg0->mField2B0;
+        arg1->mField08 = arg0->mField2AC + func_00125718(arg0->mField2AC, arg0->mField2A4);
+    }
+}
+#endif
