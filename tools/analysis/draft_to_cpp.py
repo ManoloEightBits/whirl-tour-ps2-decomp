@@ -67,6 +67,7 @@ BLOCKS = REPO / 'src' / 'game' / 'blocks'
 SYMS = REPO / 'config' / 'symbols.txt'
 LIBC_H = REPO / 'include' / 'common' / 'libc.h'
 SOUND_LIBRARY = (0x001A5998, 0x001AC000)
+ALLOW_SLOTS = False  # --slots: convert RTTI vtable slots too (name_slots.py names them afterwards)
 SECTION = ('// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants\n'
            '// are literals, variables are data_<addr> in config/symbols.txt.\n')
 SECTION_MARKERS = ('// Converted from m2c sweep drafts', '// Matched from the second m2c sweep')
@@ -255,7 +256,7 @@ class Converter:
             return '4 mod 8 (rebuild.py cannot place it; a switch case piece?)'
         if SOUND_LIBRARY[0] <= addr < SOUND_LIBRARY[1]:
             return 'sound library (open decision)'
-        if addr in self.slots:
+        if addr in self.slots and not ALLOW_SLOTS:
             return 'vtable slot %d of %s (write it in its class)' % (self.slots[addr][1], self.slots[addr][0])
         return None
 
@@ -628,15 +629,19 @@ def main():
     p.add_argument('--status', default='match,regs', help='comma-separated sweep statuses')
     p.add_argument('--write', metavar='FILE', help='write the convertible addresses here')
     p.add_argument('--list', action='store_true', help='one line per draft, with its reason and traps')
+    p.add_argument('--slots', action='store_true', help='also convert RTTI vtable slots (then run name_slots.py --apply)')
     p = sub.add_parser('emit')
     p.add_argument('addrs', nargs='*')
     p.add_argument('--from', dest='from_file', metavar='FILE')
+    p.add_argument('--slots', action='store_true', help='allow RTTI vtable slots (as in plan)')
     sub.add_parser('fixcompile')
     p = sub.add_parser('syms')
     p.add_argument('--drop-stale', action='store_true')
     sub.add_parser('prune')
     sub.add_parser('status')
     args = ap.parse_args()
+    global ALLOW_SLOTS
+    ALLOW_SLOTS = bool(getattr(args, 'slots', False))
     try:
         return {'plan': cmd_plan, 'emit': cmd_emit, 'fixcompile': cmd_fixcompile, 'syms': cmd_syms,
                 'prune': cmd_prune, 'status': cmd_status}[args.cmd](args)

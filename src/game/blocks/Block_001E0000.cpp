@@ -139,7 +139,6 @@ int func_001E17E8(int arg0)
     return arg0;
 }
 
-
 struct UnkObj1E2808
 {
     char pad00[0x10];
@@ -149,4 +148,29 @@ struct UnkObj1E2808
 int func_001E2808(UnkObj1E2808 *arg0)
 {
     return *((u8 *)(arg0->mField10 & 0xFFFFFFF0) + 3) & 0x7F;
+}
+
+f32 IVP_Friction_Sys_Static_Slot2_001E17D8()
+{
+    return 1.0f;
+}
+
+f32 IVP_Friction_System_Slot2_001E2650()
+{
+    return 1.0f;
+}
+
+int IVP_Friction_System_Slot3_001E2660(int arg0)
+{
+    return arg0 + 0x2C;
+}
+
+void IVP_Friction_System_Slot1_001E27F8()
+{
+
+}
+
+void IVP_Friction_Sys_Energy_Slot1_001E2800()
+{
+
 }

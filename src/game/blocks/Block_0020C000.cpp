@@ -246,3 +246,27 @@ void SkipToken20CEE0()
 {
     NextToken20CFF0(0, " \t,;\n");
 }
+
+// Inverse of a quaternion: the conjugate divided by the squared length.
+struct UnkQuat20C1B8
+{
+    f32 mX00;
+    f32 mY04;
+    f32 mZ08;
+    f32 mW0C;
+
+    void Invert20C1B8(); // 0x0020C1B8
+};
+
+void UnkQuat20C1B8::Invert20C1B8()
+{
+    f32 x = mX00;
+    f32 y = mY04;
+    f32 z = mZ08;
+    f32 w = mW0C;
+    f32 inv = 1.0f / (x * x + y * y + z * z + w * w);
+    mX00 = -x * inv;
+    mY04 = -y * inv;
+    mZ08 = -z * inv;
+    mW0C = w * inv;
+}

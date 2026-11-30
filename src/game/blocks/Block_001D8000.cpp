@@ -311,3 +311,57 @@ void func_001D9EC0()
 {
 
 }
+
+void func_0020D0B0(void *); // 0x0020D0B0
+
+// A growable list of ints: a capacity, a count and the data; it grows when the count reaches the capacity.
+struct UnkList1D9900
+{
+    u16 mCapacity00;
+    u16 mCount02;
+    int *mData04;
+};
+
+struct UnkHolder1D9900
+{
+    char pad00[0x5C];
+    UnkList1D9900 mList5C;
+
+    void Push1D9900(int v); // 0x001D9900
+};
+
+// NON_MATCHING 23/25: the game stores $ra before $s0 in the prologue (two words swapped); 7 forms of the body gave
+// the same two differences.
+#ifdef NON_MATCHING
+void UnkHolder1D9900::Push1D9900(int v)
+{
+    UnkList1D9900 *l = &mList5C;
+    if (l->mCount02 >= l->mCapacity00)
+        func_0020D0B0(l);
+    l->mData04[l->mCount02] = v;
+    l->mCount02 = l->mCount02 + 1;
+}
+#endif
+
+void func_0020B8F0(int, void *, void *, f32); // 0x0020B8F0
+f32 func_001D8CA0(int, void *, void *); // 0x001D8CA0
+
+struct UnkObj1D83A0
+{
+    f32 mA00;
+    f32 mB04;
+    char pad08[0x6C];
+    f32 mC74;
+    f32 mD78;
+    f32 mE7C;
+    char pad80[0x60];
+    char mV0E0[0x10];
+    char mV0F0[0x10];
+
+    void Update1D83A0(f32 *v, int c); // 0x001D83A0
+};
+
+void UnkObj1D83A0::Update1D83A0(f32 *v, int c)
+{
+    func_0020B8F0(c, mV0E0, mV0F0, (((v[0] - mC74) + v[1]) - mD78) * mE7C);
+}

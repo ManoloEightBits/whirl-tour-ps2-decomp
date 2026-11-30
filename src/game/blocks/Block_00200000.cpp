@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/libc.h"
 
 // Functions of 0x00200000..0x00203FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -10,7 +11,6 @@ int func_00201C48(int *arg0)
 {
     return *arg0;
 }
-
 
 int func_002020F8();               // 0x002020F8
 void func_0020DB00(int, int, int); // 0x0020DB00
@@ -45,4 +45,16 @@ UnkObj201F60 *func_00201F60(int arg0, int arg1)
         vt[1].mFn04((u8 *)obj + vt[1].mOffset00, 3);
     }
     return obj;
+}
+
+int IVP_U_Active_Terminal_Double_PrintTypeName_Slot2_002035B0()
+{
+    printf("DoubleVal");
+    return 0;
+}
+
+int IVP_U_Active_Terminal_Int_PrintTypeName_Slot2_00203648()
+{
+    printf("IntVal");
+    return 0;
 }

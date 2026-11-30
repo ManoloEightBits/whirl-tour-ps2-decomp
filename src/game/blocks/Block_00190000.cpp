@@ -520,6 +520,7 @@ struct UnkObj191050
     void Request191050(int idx); // 0x00191050
     void Request191090(int idx); // 0x00191090
     int NameEquals1910F0(int idx, const char *name); // 0x001910F0
+    int Begin191128(int idx, const char *name); // 0x00191128
 };
 
 void UnkObj191050::Request191050(int idx)
@@ -576,3 +577,23 @@ struct UnkLevels1917F0
     void Set1917F0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k, f32 l); // 0x001917F0
 };
 
+int func_00190D88(); // 0x00190D88
+
+// NON_MATCHING 24/34: the prologue saves and the use of $s0..$s3 are in another order (name, slot offset and return
+// value live in different registers).
+#ifdef NON_MATCHING
+int UnkObj191050::Begin191128(int idx, const char *name)
+{
+    int ret = 0;
+    if (func_00190D88() == 0)
+    {
+        mSlot48 = idx;
+        strcpy((char *)this + (idx * 0x1A00 + 0x80) + 0x1900, name);
+        mField34 = 0;
+        mAction30 = 3;
+        mField3C = 0;
+        ret = 1;
+    }
+    return ret;
+}
+#endif

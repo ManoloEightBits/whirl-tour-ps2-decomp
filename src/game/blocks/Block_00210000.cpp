@@ -258,7 +258,6 @@ void func_00210858()
     }
 }
 
-
 int func_00212310(int *p)
 {
     return (int)p - ((*p & 0xFFF) * 0x10) - 0x10;
@@ -267,4 +266,19 @@ int func_00212310(int *p)
 void Clear16Bytes212428(void *p)
 {
     memset(p, 0, 0x10);
+}
+
+int IVP_OV_Element_Slot1_00210AF0()
+{
+    return 3;
+}
+
+void IVP_Collision_Delegator_Slot3_00211638()
+{
+
+}
+
+int IVP_Collision_Delegator_Slot4_00211640()
+{
+    return -1;
 }

@@ -50,7 +50,6 @@ int UnkObj1CA2F8::IVP_Synapse_OO_Slot1_001CA560() { return 2; }
 int UnkObj1CA2F8::GetField8() { return mField8; }
 int UnkObj1CA2F8::GetFieldC() { return mFieldC; }
 
-
 struct UnkSub1CA900
 {
     char pad00[0x20];
@@ -109,4 +108,9 @@ void IVP_Synapse_Slot2_001CB1F8(UnkObj1CB1D8 *arg0)
 void func_001CB6C0()
 {
     func_001CA270(1, 0xFFFF);
+}
+
+int IVP_Synapse_Slot1_001CA2F8()
+{
+    return 0;
 }

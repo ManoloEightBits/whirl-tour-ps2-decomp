@@ -345,3 +345,18 @@ void func_0021A8F0(UnkObj21A8D0 *arg0, f32 val)
     arg0->mField40 = val;
     func_00217D90(arg0);
 }
+
+int IVP_Actuator_Slot3_002199A8(int arg0)
+{
+    return arg0 + 4;
+}
+
+int IVP_Actuator_Slot6_002199B0()
+{
+    return 0x5DC;
+}
+
+int IVP_Anchor_Check_Dist_Slot1_00219DB0()
+{
+    return 1;
+}

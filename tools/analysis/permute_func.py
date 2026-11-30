@@ -52,6 +52,10 @@ def link_at(obj, out, addr):
     symbols = verify.load_symbols()
     undefined = [n for n, _, _, _, shndx in verify.Elf32(obj).symbols() if shndx == 0 and n]
     defs = ['--defsym=%s=0x%X' % (n, symbols[n]) for n in undefined if n in symbols]
+    for n in undefined:
+        if n not in symbols:
+            print('permute_func: %s has no address in config/symbols.txt; its relocation stays unresolved' % n, file=sys.stderr)
+    defs.append('--unresolved-symbols=ignore-all')
     # SN's assembler writes a symbol table GNU ld rejects, and a .mdebug section that makes it run out of
     # memory; objcopy rewrites the first and drops the second.
     fixed = Path(str(out) + '.fixed.o')

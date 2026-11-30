@@ -575,3 +575,85 @@ void func_001F36C0(UnkObj1F36C0 *arg0, UnkNode1F36C0 *node)
         head->mPrev = node;
     arg0->mHead80 = node;
 }
+
+extern char data_002AB5D8[];
+extern char data_002AB5C0[];
+void func_001F3DF8(void *, int); // 0x001F3DF8
+void func_001F40E8(void *, void *); // 0x001F40E8
+int func_0020CD70(int); // 0x0020CD70
+
+struct UnkLink1F3D58
+{
+    int mField00;
+    char pad04[0x0C];
+    int mField10;
+    char pad14[0x04];
+    void *mVtbl18;
+    int mField1C;
+};
+
+struct UnkTarget1F3D58
+{
+    char pad00[0x14];
+    int mField14;
+};
+
+UnkLink1F3D58 *func_001F3D58(UnkLink1F3D58 *arg0, UnkTarget1F3D58 *arg1, int *arg2)
+{
+    arg0->mVtbl18 = data_002AB5D8;
+    func_001F3DF8(arg0, arg1->mField14);
+    func_001F40E8(arg1, arg0);
+    arg0->mField10 = func_0020CD70(*arg2);
+    return arg0;
+}
+
+UnkLink1F3D58 *func_001F3F68(UnkLink1F3D58 *arg0, UnkTarget1F3D58 *arg1, int *arg2)
+{
+    arg0->mVtbl18 = data_002AB5D8;
+    func_001F3DF8(arg0, arg1->mField14);
+    func_001F40E8(arg1, arg0);
+    arg0->mField10 = func_0020CD70(*arg2);
+    arg0->mVtbl18 = data_002AB5C0;
+    arg0->mField00 = 1;
+    arg0->mField1C = 0;
+    return arg0;
+}
+
+struct UnkObj1F3BA0Inner
+{
+    char pad00[0x0C];
+    struct UnkObj1F3BA0Mid *mMid0C;
+};
+
+struct UnkObj1F3BA0Mid
+{
+    char pad00[0x10];
+    int mField10;
+};
+
+struct UnkObj1F3BA0Sub
+{
+    char pad00[0x0C];
+    UnkObj1F3BA0Mid *mMid0C;
+    char pad10[0x60];
+    u8 mMode70;
+};
+
+struct UnkObj1F3BA0
+{
+    char pad00[0x9C];
+    UnkObj1F3BA0Sub *mSub9C;
+
+    void Run1F3BA0(); // 0x001F3BA0
+};
+
+struct UnkObj1F3BF8;
+void func_001C82E0(int, UnkObj1F3BF8 *); // 0x001C82E0
+
+void UnkObj1F3BA0::Run1F3BA0()
+{
+    u8 saved = mSub9C->mMode70;
+    mSub9C->mMode70 = 0x21;
+    func_001C82E0(mSub9C->mMid0C->mField10, (UnkObj1F3BF8 *)this);
+    mSub9C->mMode70 = saved;
+}

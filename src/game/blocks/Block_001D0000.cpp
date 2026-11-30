@@ -142,3 +142,40 @@ struct UnkTune1D1FA0
     void *mVtbl30;
 };
 
+void IVP_Mindist_Recursive_Slot6_001D15D8()
+{
+
+}
+
+extern "C" void __builtin_delete(void *);
+extern char data_002A9E78[];
+extern char data_002A9EB8[];
+void func_0020A9A0(void *, int); // 0x0020A9A0
+void func_0020A910(void *, int); // 0x0020A910
+void func_001D3CF8(); // 0x001D3CF8
+
+// Destroys an object with an embedded sub-object at +0x60; bit 0 of the flags deletes it too.
+void func_001D3B40(void **self, int flags)
+{
+    *self = data_002A9E78;
+    func_0020A9A0((char *)self + 0x60, 2);
+    *self = data_002A9EB8;
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+// NON_MATCHING 18/21: the vtable pointer is in $v1 in the game (stored in the call's delay slot) and in $v0 in ours.
+#ifdef NON_MATCHING
+void **func_001D3AE8(void **self)
+{
+    func_001D3CF8();
+    *self = data_002A9E78;
+    func_0020A910((char *)self + 0x60, 8);
+    int i = 0xFF;
+    do
+    {
+        i--;
+    } while (i != -1);
+    return self;
+}
+#endif

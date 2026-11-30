@@ -844,3 +844,32 @@ void func_0019A2E8(int count, UnkVec19A2E8 *v, f32 *scale, f32 *out, f32 add)
     }
 }
 #endif
+
+extern f32 data_002A7158[];
+extern f32 data_002A7038[];
+// The game calls glBindTexture with the target only, leaving $a1 as it was: a one-argument view of it.
+void glBindTextureTarget(unsigned int target) __asm__("glBindTexture");
+
+// Draws the quad number `idx` of two tables of four vertices and texture coordinates each (0x30 bytes per quad).
+// NON_MATCHING 30/36: the registers that walk the two vertex tables differ ($s1/$s2 swapped); the table order, the
+// pointer increments and a one-argument glBindTexture (an asm-label view of it, since the game leaves $a1 alone) are right.
+#ifdef NON_MATCHING
+void func_0019B0A8(int idx)
+{
+    int i = 3;
+    glBindTextureTarget(0xDE1);
+    glBegin(5);
+    int off = idx * 0x30;
+    f32 *xyz = (f32 *)((char *)data_002A7038 + off);
+    f32 *uv = (f32 *)((char *)data_002A7158 + off);
+    do
+    {
+        i--;
+        glTexCoord2fv(uv);
+        uv += 3;
+        glVertex3fv(xyz);
+        xyz += 3;
+    } while (i >= 0);
+    glEnd();
+}
+#endif

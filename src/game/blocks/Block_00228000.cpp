@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/libc.h"
 
 // Functions of 0x00228000..0x0022BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -94,4 +95,102 @@ u8 *func_0022BF70(u8 *arg0, s32 *arg1)
         val |= -1 << shift;
     *arg1 = val;
     return p;
+}
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+int IVP_Constraint_Slot6_002281B8()
+{
+    return 0x195;
+}
+
+int IVP_Constraint_Slot3_002281C0(int arg0)
+{
+    return arg0 + 8;
+}
+
+f32 IVP_Constraint_Slot2_00228240()
+{
+    return 1.0f;
+}
+
+void IVP_Constraint_ChangeFixingPoint_Slot8_00228388()
+{
+    printf("You are changing the fixing point of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_ChangeFixingPoint_Slot9_002283A8()
+{
+    printf("You are changing the fixing point of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_ChangeTranslationAxes_Slot10_002283C8()
+{
+    printf("You are changing the translation axes of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_ChangeTranslationAxes_Slot11_002283E8()
+{
+    printf("You are changing the translation axes of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_FixTranslationAxis_Slot12_00228408()
+{
+    printf("You are fixing a translation axis of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_FreeTranslationAxis_Slot13_00228428()
+{
+    printf("You are freeing a translation axis of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_LimitTranslationAxis_Slot14_00228448()
+{
+    printf("You are limiting a translation axis of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_ChangeMaxForce_Slot15_00228468()
+{
+    printf("You are changing a maxforce define of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_ChangeRotationAxes_Slot16_00228488()
+{
+    printf("You are changing the rotation axes of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_ChangeRotationAxes_Slot17_002284A8()
+{
+    printf("You are changing the rotation axes of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_FixRotationAxis_Slot18_002284C8()
+{
+    printf("You are fixing a rotation axis of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_FreeRotationAxis_Slot19_002284E8()
+{
+    printf("You are freeing a rotation axis of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_LimitRotationAxis_Slot20_00228508()
+{
+    printf("You are limiting a rotation axis of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_ChangeMaxTorque_Slot21_00228528()
+{
+    printf("You are changing a maxtorque define of a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_Reposition_Slot22_00228548()
+{
+    printf("You are repositioning a constraint which does not exist.\n");
+}
+
+void IVP_Constraint_Reposition_Slot23_00228568()
+{
+    printf("You are repositioning a constraint which does not exist.\n");
 }

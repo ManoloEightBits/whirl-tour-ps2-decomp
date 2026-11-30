@@ -127,4 +127,40 @@ void IVP_Constraint_Local_Slot21_0021F460(UnkObj21F260 *arg0, s32 arg1, f32 val)
     b->mField24[0] = arg1;
 }
 
+void func_001F48A0(int); // 0x001F48A0
+void func_0021C640(void *); // 0x0021C640
 
+struct UnkObj21F108
+{
+    char pad00[0x24];
+    int mFlags24[1];
+    char pad28[0x98];
+    int mField0C0;
+    char pad0C4[0x4C];
+    int mField110;
+
+    void Mark21F108(int idx); // 0x0021F108
+    void Unmark21F170(int idx); // 0x0021F170
+};
+
+void UnkObj21F108::Mark21F108(int idx)
+{
+    int a = mField0C0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    mFlags24[idx] = 1;
+    func_0021C640(this);
+}
+
+void UnkObj21F108::Unmark21F170(int idx)
+{
+    int a = mField0C0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    mFlags24[idx] = 0;
+    func_0021C640(this);
+}

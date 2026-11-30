@@ -80,3 +80,7 @@ int func_001E9E70()
     return 0;
 }
 
+void IVP_Listener_Hull_Slot4_001EB3B0()
+{
+
+}

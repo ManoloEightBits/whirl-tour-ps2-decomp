@@ -283,4 +283,10 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **A temporary holding a constant (`int zero = 0; if (n > zero)`) changes the register allocation.** Found
   with decomp-permuter on `UnkTable12E600::Find12E600`: the loop count and counter swapped `$a2`/`$v1` until
   the test used a local that is 0 instead of the literal. Try it when only two registers are exchanged.
+- **A base that is not public makes the game call `__rtti_class` instead of `__rtti_si`.** The flags word of
+  the entry in the base table is `0x40000000` for `public`, `0x80000000` for `protected`, `0xC0000000` for
+  `private`, plus `0x20000000` for a virtual base (a public non-virtual single base has no table: `__rtti_si`).
+  `IVP_Attacher_To_Cores<Z>` derives from `IVP_Listener_Set_Active<IVP_Core>` with `protected`. A template
+  instance's `__tf` is `__tf` + the mangled `t<len><name>1Z<arg>` and is the same function as an ordinary
+  class's: write a template in the stub and the compiler names it (`src/rtti/IVP_Attacher_To_Cores_Buoyancy.cpp`).
 

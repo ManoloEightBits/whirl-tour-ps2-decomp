@@ -56,7 +56,6 @@ void UnkObj1FE830::IVP_SurfaceManager_Slot8_001FE978() {}
 void UnkObj1FE830::IVP_SurfaceManager_Slot9_001FE980() {}
 int UnkObj1FE830::GetField4() { return mField4; }
 
-
 void func_0020B298(void *, int); // 0x0020B298
 
 struct UnkSubElem1FC588
@@ -323,4 +322,14 @@ void IVP_SurfaceManager_Polygon_Slot2_001FF018(UnkObj1FF018 *arg0, UnkVec1FF038 
     out->x = v->x;
     out->y = v->y;
     out->z = v->z;
+}
+
+int IVP_Anomaly_Manager_Slot4_001FD048()
+{
+    return 1;
+}
+
+void IVP_SurfaceManager_Polygon_Slot9_001FF168()
+{
+
 }

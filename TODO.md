@@ -13,20 +13,24 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   the Sony SDK libraries stay assembly. Decide whether progress should also be reported without them.
 - **decomp-permuter.** Set up (2026-11-29) outside the repository: `tools/analysis/permute_func.py prepare/run`
   (docs/TOOLS.md). The pilot `AlignPos1BF370` (`0x001BF370`, 10/12: only the shift register differs) is
-  prepared and compiles to our current code. First result: `Find12E600` matched in 11 iterations (a temporary for the constant 0; see
-  docs/MATCHING.md); `AlignPos1BF370` found nothing in 2,452. Try it on the other register-only `NON_MATCHING`
-  functions. For a function with calls or globals the game's raw bytes have no relocations, so give
-  `target.o` the same symbol names first (not done). It parses C, not C++: give it the function as a plain C function with the object as
-  first parameter. Its output is a hint, to be rewritten into readable code.
+  prepared and compiles to our current code. Results: `Find12E600` matched in 11 iterations (a temporary for the constant 0; see docs/MATCHING.md);
+  `AlignPos1BF370` and six more (`func_00128F70`, `func_0019A2E8`, `func_001ABC10`, `func_00195758`,
+  `func_0018D600`, `func_001875A0`) found nothing in 5 to 25 minutes. It does not compare `.rodata`, so a
+  function that loads a float constant or a string starts with a high score and cannot reach 0; use it on
+  integer functions that differ only in registers (`UnkHolder1D9900::Push1D9900`, `func_001D3AE8`,
+  `UnkObj191050::Begin191128`). Both objects are linked at the function's address, so calls and globals
+  compare as the game's bytes. It parses C, not C++: give it a plain C function with the object as first
+  parameter and `__asm__("name")` labels for C library names. Its output is a hint, to be rewritten into readable code.
 
 ## Next, in order
 
-00. **RTTI classes (`gen_rtti_chains.py`, 2026-11-29).** 51 classes with several bases or inlined
-   ancestors match (stubs in `src/rtti/`, written by the tool; rerun it with `--regen` after changing it).
-   Left: `IVP_Attacher_To_Cores_Buoyancy`, an instance of a template (`__tf51t21IVP_Attacher_To_Cores1Z23...`,
-   `IVP_Attacher_To_Cores<IVP_Controller_Buoyancy>`); it needs a template class in the stub and its symbols.
-   Rule learnt: an ancestor the game calls (`jal __tfBase`) is only declared in the stub, one it inlines is
-   defined with its destructor out of line first (docs/MATCHING.md).
+00. **RTTI classes (`gen_rtti_chains.py`, 2026-11-29).** Every class with several bases, inlined ancestors or
+   a non-public base matches (stubs in `src/rtti/`, written by the tool; rerun with `--regen` after changing
+   it), and the template instance `IVP_Attacher_To_Cores_Buoyancy` by hand. 49 `__tf` functions are left
+   unmatched, all copies of one class's `__tf` in other translation units (`EnvObj` x9, `AI_Agent` x4,
+   `AI_AttackType` x3, the `IVP_U_Set<...>` and `IVP_U_Set_Active<...>` instances x2): `symbols.txt` names
+   only the first copy of each, so they cannot be compared until each copy has its own symbol and a stub with
+   the TU's class set (see the AI vtables item). Virtual bases (`+0x20000000`) are not generated.
 0. **Raw m2c matches from `tools/analysis/m2c_sweep.py`.** Second sweep of game code (2026-11-25, after
    giving m2c the globals' symbols, the switch jump tables, `&sp0` and `cvt.w.s`, and retrying drafts with
    mechanical fixes): of 2465 unmatched functions, 406 match as drafts (26 KB), 240 differ only in registers,
@@ -270,6 +274,9 @@ nothing about its field. Names have to come from evidence, roughly in this order
 - `NextToken20CFF0` `0x0020CFF0`, 20/22 (`Block_0020C000.cpp`): `strtok` plus CR removal; the game loads `0xD` into `$a1` before copying the token pointer into `$v1`, ours the other way round (constant hoisting, a `char` temporary and `++p` did not change it).
 - `UnkAlign1BF370::AlignPos1BF370` `0x001BF370`, 10/12 (`Block_001BC000.cpp`): the shift count lives in `$v0` in the game and in `$a2` in ours.
 - `func_00126540` `0x00126540`, 8/13 (`Block_00124000.cpp`): `func_00183018(data, a, b, c, a)`; the game copies `a` into `$t0` first.
+- `UnkHolder1D9900::Push1D9900` `0x001D9900`, 23/25 (`Block_001D8000.cpp`): prologue saves `$ra` before `$s0`; candidate for decomp-permuter.
+- `func_001D3AE8` `0x001D3AE8`, 18/21 (`Block_001D0000.cpp`): the vtable pointer gets `$v0` instead of `$v1`; candidate for decomp-permuter.
+- `func_0019B0A8` `0x0019B0A8`, 30/36 (`Block_00198000.cpp`) and `UnkObj191050::Begin191128` `0x00191128`, 24/34 (`Block_00190000.cpp`): register order only; candidates for decomp-permuter.
 - `ActionDesc_ParseXML` `0x00181D50`, 2/219 (`Block_00180000.cpp`): `daddu $a0, $v1, $zero` vs `andi $a0, $v1, 0xFFFF` on `u16++` array indexing.
 - `FELevelScreen::VirtSlot2` `0x0016B8A8` (`FEScreens.cpp`): register/scheduling diffs in `NON_MATCHING`.
 - `ParseScreenItem113338` `0x00113338`, 4/282 (`Block_00110000.cpp`), `func_00119AF8` `0x00119AF8` (`Block_00118000.cpp`), `ParseObjectDef13AF38` `0x0013AF38` (`Block_00138000.cpp`): small register/scheduling diffs under `#ifdef NON_MATCHING`.
