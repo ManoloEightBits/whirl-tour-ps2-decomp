@@ -4,7 +4,6 @@
 #include "common/types.h"
 #include "game/AI_Agent.h"
 
-// Pointed to by AI_Vehicle+0x11C (floats read by GetSpeed1C/GetWheelRadius6C).
 struct UnkNode;
 
 // Passed to AI_Vehicle::func_0010E558, which replaces its +0x58 with func_0012CCB0 of it.
@@ -14,13 +13,25 @@ struct UnkObj58
     void *mField58; // 0x58
 };
 
+// Pointed to by AI_Vehicle+0x11C (floats read by GetSpeed1C/GetWheelRadius6C). Field names are the keys
+// of the "vehicle" script block, read by the parser 0x0010DB48 (sections sound, mesh, exhaust, grinds,
+// gap, properties; tools/analysis/keyword_fields.py).
 struct UnkVehicleParams
 {
-    char field_0x00[0x1C];
-    f32 mSpeed1C;          // 0x1C
-    char field_0x20[0x4C];
-    f32 mWheelRadius6C;    // 0x6C
+    char field_0x00[0x10];
+    f32 mRadius10;         // 0x10 "radius"
+    f32 mHonkProb14;       // 0x14 "honkprob"
+    f32 mHonkInterval18;   // 0x18 "honkinterval"
+    f32 mSpeed1C;          // 0x1C "speed"
+    f32 mAcceleration20;   // 0x20 "acceleration"
+    char field_0x24[0x38];
+    f32 mWheelBaseF5C;     // 0x5C "wheelbase_f"
+    f32 mWheelBaseR60;     // 0x60 "wheelbase_r"
+    f32 mTrackF64;         // 0x64 "track_f"
+    f32 mTrackR68;         // 0x68 "track_r"
+    f32 mWheelRadius6C;    // 0x6C "wheelradius"
 };
+
 
 // RTTI: AI_Vehicle : AI_Agent (_vptr at +0x9C). Its __tf is still the generated stub in src/rtti/;
 // this file has the non-virtual accessors after it (0x0010E298..0x0010E37F). Names are offset-based.

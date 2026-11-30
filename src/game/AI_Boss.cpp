@@ -1,4 +1,5 @@
 #include "game/AI_Boss.h"
+#include "game/ScriptParams.h"
 #include "game/UnkEffect.h"
 #include "game/Pickup.h"
 #include "common/libc.h"

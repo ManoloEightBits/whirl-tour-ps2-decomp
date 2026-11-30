@@ -6,7 +6,7 @@
 #include "game/Player.h"
 #include "game/UnkArray.h"
 
-// Race settings: the racer script's keys, read by the parser 0x0010B338 (keyword table 0x00259D30:
+// Race settings: the racer script's keys, read by the parser 0x0010B338 (ParseRacer10B338 in ScriptParams.h, closing keyword "/racer"; keyword table 0x00259D30:
 // properties, catchup, talking, ...) into a buffer of the level loader 0x0012BBB0, which copies it into
 // a 0x28-byte heap object (func_001BD558(0x28, 6)). Field names are the keys (tools/analysis/
 // keyword_fields.py). Not used by matched code yet.

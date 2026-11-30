@@ -63,7 +63,7 @@ struct UnkBossObj1E0
     Mat4x4f mMatrix50; // 0x50
 };
 
-// Boss settings: the boss script's keys, read by the parser 0x0015DD70 (keyword table 0x00262398:
+// Boss settings: the boss script's keys, read by the parser 0x0015DD70 (ParseBoss15DD70 in ScriptParams.h, closing keyword "/boss"; keyword table 0x00262398:
 // properties, talking, view, lookatsettings, states, distancereach, distancesearch, ...) into a buffer
 // of the level loader 0x0012BBB0, which copies it into a 0x20C-byte heap object. Field names are the
 // keys (tools/analysis/keyword_fields.py); the gaps hold values read through other buffers (attack,

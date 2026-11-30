@@ -17,24 +17,87 @@ struct UnkScooterState
     int mField24;  // 0x24: cleared by TakeDamage
 };
 
+// Scooter settings, pointed to by Scooter+0x1C0. Field names are the keys of the "scooter" script block,
+// read by the parser 0x001206F8 (sections material, turning, ramp, wedge, ground, autostraight, autoturn,
+// brake, combo, land, manual, grind, lip, race, slide, tricks, wall, ...; tools/analysis/keyword_fields.py).
+// Keys that repeat (acc, accmax, speedmax, startacc, ...) keep the offset in the name until the section
+// of each is known. mField68 and mField7C are not read by that parser.
 struct UnkScooterParams1C0
 {
-    char field_0x000[0x68];
-    f32 mField68;           // 0x068
+    char field_0x000[0x44];
+    f32 mGround44;                  // 0x044 "ground"
+    f32 mAir48;                     // 0x048 "air"
+    f32 mGroundAcc4C;               // 0x04C "groundacc"
+    f32 mAirAcc50;                  // 0x050 "airacc"
+    f32 mGroundDec54;               // 0x054 "grounddec"
+    f32 mAirDec58;                  // 0x058 "airdec"
+    f32 mRadius5C;                  // 0x05C "radius"
+    f32 mDelay60;                   // 0x060 "delay"
+    f32 mMinSpeed64;                // 0x064 "minspeed"
+    f32 mField68;                   // 0x068
     char field_0x06C[0x10];
-    f32 mField7C;           // 0x07C
-    char field_0x080[0x80];
-    f32 mStartAcc100;       // 0x100
-    char field_0x104[0x14];
-    f32 mSpeedMin118;       // 0x118
-    char field_0x11C[0x08];
-    f32 mStartAcc124;       // 0x124
-    char field_0x128[0x14];
-    f32 mStartAcc13C;       // 0x13C
-    char field_0x140[0x18];
-    f32 mAdrenaline158;     // 0x158
-    f32 mRampLaunch15C;     // 0x15C
-    f32 mWedgeLaunch160;    // 0x160
+    f32 mField7C;                   // 0x07C
+    char field_0x080[0x10];
+    f32 mAcc90;                     // 0x090 "acc"
+    f32 mSpeed94;                   // 0x094 "speed"
+    f32 mFwd98;                     // 0x098 "fwd"
+    f32 mBwd9C;                     // 0x09C "bwd"
+    f32 mMaxSpeedA0;                // 0x0A0 "maxspeed"
+    f32 mAlignA4;                   // 0x0A4 "align"
+    f32 mWallA8;                    // 0x0A8 "wall"
+    f32 mSafeTimeAC;                // 0x0AC "safetime"
+    f32 mSpeedB0;                   // 0x0B0 "speed"
+    f32 mThresholdB4;               // 0x0B4 "threshold"
+    f32 mLaunchSpeedB8;             // 0x0B8 "launchspeed"
+    f32 mLaunchSpeed2BC;            // 0x0BC "launchspeed2"
+    f32 mLaunchSpeed3C0;            // 0x0C0 "launchspeed3"
+    f32 mLaunchAngleC4;             // 0x0C4 "launchangle"
+    f32 mUpSpeedC8;                 // 0x0C8 "upspeed"
+    f32 mUpAngleCC;                 // 0x0CC "upangle"
+    char field_0x0D0[0x4];
+    f32 mUpTimeD4;                  // 0x0D4 "uptime"
+    f32 mLaunchSpeedD8;             // 0x0D8 "launchspeed"
+    f32 mLaunchSpeed2DC;            // 0x0DC "launchspeed2"
+    f32 mLaunchSpeed3E0;            // 0x0E0 "launchspeed3"
+    f32 mThresholdE4;               // 0x0E4 "threshold"
+    f32 mDecelerationE8;            // 0x0E8 "deceleration"
+    f32 mAccEC;                     // 0x0EC "acc"
+    f32 mAccMaxF0;                  // 0x0F0 "accmax"
+    f32 mSpeedMaxF4;                // 0x0F4 "speedmax"
+    f32 mDifficultyF8;              // 0x0F8 "difficulty"
+    f32 mSwitchDelayFC;             // 0x0FC "switchdelay"
+    f32 mStartAcc100;               // 0x100 "startacc"
+    f32 mDeceleration104;           // 0x104 "deceleration"
+    f32 mAcc108;                    // 0x108 "acc"
+    f32 mAccMax10C;                 // 0x10C "accmax"
+    f32 mSpeedMax110;               // 0x110 "speedmax"
+    f32 mDifficulty114;             // 0x114 "difficulty"
+    f32 mSpeedMin118;               // 0x118 "speedmin"
+    f32 mSideVel11C;                // 0x11C "sidevel"
+    f32 mSwitchDelay120;            // 0x120 "switchdelay"
+    f32 mStartAcc124;               // 0x124 "startacc"
+    f32 mAcc128;                    // 0x128 "acc"
+    f32 mAccMax12C;                 // 0x12C "accmax"
+    f32 mSpeedMax130;               // 0x130 "speedmax"
+    f32 mDifficulty134;             // 0x134 "difficulty"
+    f32 mSwitchDelay138;            // 0x138 "switchdelay"
+    f32 mStartAcc13C;               // 0x13C "startacc"
+    f32 mApproachAngle140;          // 0x140 "approachangle"
+    f32 mDeceleration144;           // 0x144 "deceleration"
+    f32 mGravity148;                // 0x148 "gravity"
+    f32 mDeflectAng14C;             // 0x14C "deflectang"
+    f32 mDeflectDec150;             // 0x150 "deflectdec"
+    f32 mMad154;                    // 0x154 "mad"
+    f32 mAdrenaline158;             // 0x158 "adrenaline"
+    f32 mRampLaunch15C;             // 0x15C "ramplaunch"
+    f32 mWedgeLaunch160;            // 0x160 "wedgelaunch"
+    f32 mAnimSpeed164;              // 0x164 "animspeed"
+    f32 mInputWindow168;            // 0x168 "inputwindow"
+    f32 mLandTime16C;               // 0x16C "landtime"
+    f32 mDecreaseRate170;           // 0x170 "decreaserate"
+    f32 mIncrease174;               // 0x174 "increase"
+    f32 mIncreaseRate178;           // 0x178 "increaserate"
+    f32 mTurnAngle17C;              // 0x17C "turnangle"
 };
 
 struct UnkScooterSub1CC_24

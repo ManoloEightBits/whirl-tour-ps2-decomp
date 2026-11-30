@@ -4,20 +4,25 @@
 #include "common/types.h"
 #include "game/AI_Agent.h"
 
-// Pointed to by AI_Pedestrian+0x17C (floats read by the GetParam* accessors).
+// Pointed to by AI_Pedestrian+0x17C (floats read by the Get* accessors). Field names are the keys of
+// the "pedestrian" script block, read by the parser 0x001062A8 (sections talking, idle, dodge, view,
+// action, sounds; tools/analysis/keyword_fields.py). Keys that repeat keep the offset in the name
+// until the section of each is known. The parser also reads "name" into a buffer of its own.
 struct UnkPedParams
 {
     char field_0x00[4];
-    f32 mSpeed04;         // 0x04
-    char field_0x08[0xC];
-    f32 mProbability14;   // 0x14
-    f32 mTimeIn18;        // 0x18
-    f32 mTimeOut1C;       // 0x1C
-    f32 mProbability20;   // 0x20
-    f32 mStopRange24;     // 0x24
-    f32 mTime28;          // 0x28
-    f32 mSpeed2C;         // 0x2C
-    f32 mLookAtRange30;   // 0x30
+    f32 mSpeed04;         // 0x04 "speed"
+    f32 mAcceleration08;  // 0x08 "acceleration"
+    f32 mInterval0C;      // 0x0C "interval"
+    f32 mProbability10;   // 0x10 "probability"
+    f32 mProbability14;   // 0x14 "probability"
+    f32 mTimeIn18;        // 0x18 "timein"
+    f32 mTimeOut1C;       // 0x1C "timeout"
+    f32 mProbability20;   // 0x20 "probability"
+    f32 mStopRange24;     // 0x24 "stoprange"
+    f32 mTime28;          // 0x28 "time"
+    f32 mSpeed2C;         // 0x2C "speed"
+    f32 mLookAtRange30;   // 0x30 "lookatrange"
 };
 
 // RTTI: AI_Pedestrian : AI_Agent (_vptr at +0x9C). Its __tf is the generated stub in src/rtti/;
