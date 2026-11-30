@@ -5,12 +5,28 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
 
 ## Open decisions
 
-- **IVP source (29% of `.text`).** Many classes are Ipion Virtual Physics (`IVP_*`). Check whether an
-  official IVP source release exists, its exact version and its license, and decide whether to only
-  consult it or copy from it. Copies that come from leaks must not be used. Until then nothing from it is
-  in this repo. If there is no usable release, IVP is done by hand like game code; decide its priority.
-- **Runtime region (13%).** libgcc/libc might be built from their GPL/BSD sources with the same compiler;
-  the Sony SDK libraries stay assembly. Decide whether progress should also be reported without them.
+- **IVP source (29% of `.text`): decided (2026-11-30).** No IVP source is consulted or copied, to avoid
+  any license problem. IVP is reverse-engineered from the binary like game code. Open: its priority
+  against game code.
+- **Runtime region (13%): decided (2026-11-30): all by hand.** No newlib, libgcc or other third-party
+  source is consulted or copied, so everything in the repo is our own code (same rule as IVP). Option B
+  (building from GPL/BSD sources) was probed and dropped. `tools/analysis/runtime_classify.py` over the
+  region (966 functions, 185 KB): plain 329 functions / 18.6 KB (10%), ldsd (plain C with 64-bit saves)
+  532 / 124 KB (67%), ldlr 17 / 8 KB (4%), mmi 66 / 32 KB (17%: `memcpy`, `memset`, `strcpy`, `strlen`,
+  `strcmp`, `strncpy`, `qsort`; hand-written EE code, needs inline `asm`), vu0 22 / 2 KB (1%). Start with
+  `plain`, then `ldsd`, small to large. Open: report progress also without the runtime and the Sony SDK
+  libraries: yes, `progress.py` now also prints the share without the runtime region (12.95% on
+  2026-11-30 against 11.25% of the whole `.text`; the Sony SDK part cannot be separated yet).
+  `gemini_handoff.py identify` no longer asks a chat for library source (names and origin only).
+  **Runtime sweep (2026-11-30, `runtime_classify.py --sweep`):** of 964 unmatched functions the raw m2c
+  draft matches for 33 (688 B, all `plain`), differs only in registers for 7, compiles but differs for 357
+  (47.7 KB; 7 score >= 0.9, the best `0x00238180` 0.97), fails to compile for 304 (76.8 KB), fails in m2c
+  for 44 (39 KB) and is asm-only for 219 (20.5 KB: m2c cannot read MMI/VU0/`ldl`). Compile errors: 85 an
+  `int` used as a pointer, 87 `sp` (the `&sp0` form), 36 "unsupported wide integer operation" (13.6 KB,
+  128-bit or `long long` ops that ee-gcc 2.95.3 rejects as drafted), 54 `parse error before .`. Next:
+  the 33 + 7 easy ones with `draft_to_cpp.py` (14 convert as they are, 26 read struct fields), then the
+  `diff` ones above 0.75, then the typed fixes for the pointer and `sp` errors in bulk; `malloc`
+  (`0x0022E8E0`) is a one-call wrapper of `_impure_ptr` (declare the variable instead of `*(s32 *)`).
 - **decomp-permuter.** Set up (2026-11-29) outside the repository: `tools/analysis/permute_func.py prepare/run`
   (docs/TOOLS.md). The pilot `AlignPos1BF370` (`0x001BF370`, 10/12: only the shift register differs) is
   prepared and compiles to our current code. Results: `Find12E600` matched in 11 iterations (a temporary for the constant 0; see docs/MATCHING.md);

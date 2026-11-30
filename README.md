@@ -12,6 +12,7 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 | Metric | Matched / Confirmed | Total in `.text` | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
 | **Total `.text` bytes** | **157,708 B** | 1,401,448 B | **11.253%** | `███░░░░░░░░░░░░░░░░░` |
+| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **157,560 B** | 1,216,304 B | **12.954%** | `███░░░░░░░░░░░░░░░░░` |
 | **Game logic bytes** (`0x100000..0x1C62CF`) | **116,548 B** | 811,728 B | **14.358%** | `███░░░░░░░░░░░░░░░░░` |
 | **Matched functions (`verify.py`)** | **2670** | ~7,125 | **37.474%** | `████████░░░░░░░░░░░░` |
 | **Confirmed vtable slots (`verify_vtables.py`)** | **246** | ~889 | **27.672%** | `██████░░░░░░░░░░░░░░` |

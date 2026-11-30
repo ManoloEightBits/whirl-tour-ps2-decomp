@@ -132,17 +132,15 @@ IDENTIFY = """\
 I am decompiling a PS2 game (MIPS R5900, 2002, built with ee-gcc 2.95.3 `-O2`). The code below is from its
 runtime region (libgcc, libc, the C++ runtime that the compiler links in, and Sony SDK libraries). Each item
 is a raw draft from the m2c decompiler: field names (`unkXX`), types and control flow are approximate.
-Use web search: GCC 2.95 libgcc2 / fp-bit / `__eh_*` / tinfo sources, newlib (mprec, dtoa, vfprintf,
-strtod, memcpy...), the PS2 `ee-gcc` libc, public PS2 SDK knowledge. Take your time and check the
-sources; I prefer fewer, certain answers over many guesses.
+Identify them from the code itself (instructions, constants, call patterns) and from public documentation
+of what each routine does. Do NOT quote, paste or paraphrase source code from any library (newlib, libgcc,
+GNU, Sony or other): this project writes its own code and must contain no third-party source. I prefer
+fewer, certain answers over many guesses.
 
 For every function, answer with:
 1. **Name**: the standard routine it implements, or `unknown`. Confidence: high, medium or low.
 2. **Reason**: at most two lines naming the instructions or constants that identify it.
-3. **Source**: the standard C or C++ source of that routine from the library you think it came from, as it
-   appears there (not cleaned up), in a fenced block, or `none`. It must compile with a 2002 compiler:
-   no `long long` tricks the original did not use, no C99.
-4. **Origin**: libgcc / libc / libm / C++ runtime / Sony SDK / game code.
+3. **Origin**: libgcc / libc / libm / C++ runtime / Sony SDK / game code.
 
 Neighbours are usually from the same file: functions with close addresses often belong to one library
 source file (the list is in address order). Use that to identify the unknown ones, and say which file you
