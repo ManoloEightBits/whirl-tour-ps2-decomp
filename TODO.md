@@ -17,6 +17,15 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
 
 ## Next, in order
 
+00. **RTTI classes that `gen_rtti_chains.py` could not match (16 left, 2026-11-29).** The tool matched 36
+   classes (several bases, or ancestors whose type info the game compiles inline: see docs/MATCHING.md).
+   Left, with the failing `__tf`: the `IVP_Actuator*` family (`__tf22IVP_Actuator_Two_Point` and
+   `__tf23IVP_Actuator_Four_Point`, 52/52 words differ: the chain is deeper than the generator's shape),
+   `IVP_Mindist`/`IVP_Mindist_Recursive`, `IVP_OO_Watcher`, `IVP_Synapse_Real`, `IVP_Controller_Golem`, and
+   `IVP_Attacher_To_Cores_Buoyancy` (a template instance, `__tf51t21...`). Dump one of their `__tf` with
+   `inspect_tu.py --func A --dis`, compare with the stub the tool wrote (`--keep-failed`), and extend
+   `gen_rtti_chains.py`; each class is 100 to 250 B.
+
 0. **Raw m2c matches from `tools/analysis/m2c_sweep.py`.** Second sweep of game code (2026-11-25, after
    giving m2c the globals' symbols, the switch jump tables, `&sp0` and `cvt.w.s`, and retrying drafts with
    mechanical fixes): of 2465 unmatched functions, 406 match as drafts (26 KB), 240 differ only in registers,
@@ -263,7 +272,7 @@ nothing about its field. Names have to come from evidence, roughly in this order
 - `func_00126540` `0x00126540`, 8/13 (`Block_00124000.cpp`): `func_00183018(data, a, b, c, a)`; the game copies `a` into `$t0` first.
 - `ActionDesc_ParseXML` `0x00181D50`, 2/219 (`Block_00180000.cpp`): `daddu $a0, $v1, $zero` vs `andi $a0, $v1, 0xFFFF` on `u16++` array indexing.
 - `FELevelScreen::VirtSlot2` `0x0016B8A8` (`FEScreens.cpp`): register/scheduling diffs in `NON_MATCHING`.
-- `func_00113338` `0x00113338`, 4/282 (`Block_00110000.cpp`), `func_00119AF8` `0x00119AF8` (`Block_00118000.cpp`), `func_0013AF38` `0x0013AF38` (`Block_00138000.cpp`): small register/scheduling diffs under `#ifdef NON_MATCHING`.
+- `ParseScreenItem113338` `0x00113338`, 4/282 (`Block_00110000.cpp`), `func_00119AF8` `0x00119AF8` (`Block_00118000.cpp`), `ParseObjectDef13AF38` `0x0013AF38` (`Block_00138000.cpp`): small register/scheduling diffs under `#ifdef NON_MATCHING`.
 - IVP `NON_MATCHING` (`Block_001D0000.cpp`, `Block_00204000.cpp`, `Block_0020C000.cpp`, `Block_00224000.cpp`): `func_001D2058` (`0x001D2058`), `func_002076D0` (`0x002076D0`, 2/57), `func_0020F308` (`0x0020F308`), `func_00224D50` (`0x00224D50`, 5/91).
 
 ## Unverified names

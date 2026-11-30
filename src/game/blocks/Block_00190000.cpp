@@ -552,3 +552,27 @@ int UnkObj191050::NameEquals1910F0(int idx, const char *name)
 {
     return strcmp((const char *)this + (idx * 0x1A00 + 0x80) + 0x1901, name) == 0;
 }
+
+// Stores twelve levels given as floats in 0..1 as integers in 0..127.
+struct UnkLevels1917F0
+{
+    char pad00[0x10];
+    int mLevel10;
+    int mLevel14;
+    int mLevel18;
+    char pad1C[0x04];
+    int mLevel20;
+    int mLevel24;
+    int mLevel28;
+    char pad2C[0x04];
+    int mLevel30;
+    int mLevel34;
+    int mLevel38;
+    char pad3C[0x04];
+    int mLevel40;
+    int mLevel44;
+    int mLevel48;
+
+    void Set1917F0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k, f32 l); // 0x001917F0
+};
+

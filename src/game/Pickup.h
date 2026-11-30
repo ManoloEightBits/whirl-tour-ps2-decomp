@@ -49,7 +49,7 @@ void func_00194F90(UnkNode *);   // 0x00194F90
 // Definition data of a pickup type (name from FindPickupDef, 0x00126518).
 struct PickupDef
 {
-    // Field names are the keys of a "pickup" block (see func_0011AD28).
+    // Field names are the keys of a "pickup" block (see ParseDef11AD28).
     char mName00[0x40];          // 0x00: at most 63 characters are copied
     int mNumMeshes40;            // 0x40
     u32 mMeshes44[5];            // 0x44: CRC32s of the "mesh" names (models)
@@ -64,7 +64,7 @@ struct PickupDef
     f32 mRegenDelta98;           // 0x98: "regendelta"
     u32 mSound9C;                // 0x9C: CRC32 of the "sound" name, played when collected (0 = none)
 
-    void func_0011AD28(char *name, UnkParser *p); // reads a "pickup" block (name: buffer for the name)
+    void ParseDef11AD28(char *name, UnkParser *p); // reads a "pickup" block (name: buffer for the name)
     void func_0011CAD0(const char *name); // resets the definition and sets its name
 };
 

@@ -43,26 +43,26 @@ void ParseTrickScores123CD0(UnkParser *parser)
 
     while (!parser->mEof102C && !done)
     {
-        parser->func_001C1D28(data_0025A638);
+        parser->NextKeyword1C1D28(data_0025A638);
         switch (parser->mToken14)
         {
         case 14:
             done = 1;
             break;
         case 0:
-            if (parser->func_001C3270("max", &sp0))
+            if (parser->ReadFloat1C3270("max", &sp0))
                 data_0025A398.mSickMax00 = sp0;
-            if (parser->func_001C3270("dec", &sp0))
+            if (parser->ReadFloat1C3270("dec", &sp0))
                 data_0025A398.mSickDec04 = sp0;
             break;
         case 1:
-            if (parser->func_001C3270("max", &sp4))
+            if (parser->ReadFloat1C3270("max", &sp4))
                 data_0025A398.mAdrenalineMax08 = sp4;
-            if (parser->func_001C3270("dec", &sp4))
+            if (parser->ReadFloat1C3270("dec", &sp4))
                 data_0025A398.mAdrenalineDec0C = sp4;
             break;
         case 3:
-            parser->func_001C3270("value", &sp8);
+            parser->ReadFloat1C3270("value", &sp8);
             switch (section)
             {
             case 2:
@@ -74,7 +74,7 @@ void ParseTrickScores123CD0(UnkParser *parser)
             }
             break;
         case 5:
-            parser->func_001C3270("value", &spC);
+            parser->ReadFloat1C3270("value", &spC);
             switch (section)
             {
             case 4:
@@ -109,35 +109,35 @@ void ParseTrickScores123CD0(UnkParser *parser)
             data_0025A398.mTrickDegradCount200 = 0;
             break;
         case 8:
-            if (parser->func_001C3270("interval", &sp10))
+            if (parser->ReadFloat1C3270("interval", &sp10))
                 data_0025A398.mHoldInterval27C = sp10;
-            if (parser->func_001C3270("multiplier", &sp10))
+            if (parser->ReadFloat1C3270("multiplier", &sp10))
                 data_0025A398.mHoldMultiplier280 = sp10;
-            if (parser->func_001C3270("increase_interval", &sp10))
+            if (parser->ReadFloat1C3270("increase_interval", &sp10))
                 data_0025A398.mHoldIncreaseInterval284 = sp10;
-            if (parser->func_001C3270("increase_multiplier", &sp10))
+            if (parser->ReadFloat1C3270("increase_multiplier", &sp10))
                 data_0025A398.mHoldIncreaseMultiplier288 = sp10;
             break;
         case 10:
-            if (parser->func_001C3270("value", &sp14))
+            if (parser->ReadFloat1C3270("value", &sp14))
                 data_0025A624 = sp14;
             break;
         case 11:
             break;
         case 12:
-            if (parser->func_001C3270("score", &sp18))
+            if (parser->ReadFloat1C3270("score", &sp18))
                 data_0025A628 = sp18;
-            if (parser->func_001C3270("kill", &sp18))
+            if (parser->ReadFloat1C3270("kill", &sp18))
                 data_0025A62C = sp18;
             break;
         case 13:
-            if (parser->func_001C3270("score", &sp1C))
+            if (parser->ReadFloat1C3270("score", &sp1C))
                 data_0025A630 = sp1C;
-            if (parser->func_001C3270("kill", &sp1C))
+            if (parser->ReadFloat1C3270("kill", &sp1C))
                 data_0025A634 = sp1C;
             break;
         default:
-            parser->func_001C2C10();
+            parser->SkipKeyword1C2C10();
             break;
         }
     }
@@ -682,11 +682,11 @@ void ParseTrickList1240F8(UnkParser *p, UnkTrickList *list, char *name)
         list->mSequence144[i] = -1;
         list->mUnlocked000[i] = 0;
     }
-    p->func_001C2C78("name", name);
+    p->ReadString1C2C78("name", name);
     int done = 0;
     while (p->mEof102C == 0 && !done)
     {
-        p->func_001C1D28(data_0025DC28);
+        p->NextKeyword1C1D28(data_0025DC28);
         switch (p->mToken14)
         {
         case 2: // trick
@@ -694,9 +694,9 @@ void ParseTrickList1240F8(UnkParser *p, UnkTrickList *list, char *name)
             char trick[64];
             char sequence[16];
             char lock[16];
-            p->func_001C2C78("name", trick);
-            p->func_001C2C78("sequence", sequence);
-            p->func_001C2C78("lock", lock);
+            p->ReadString1C2C78("name", trick);
+            p->ReadString1C2C78("sequence", sequence);
+            p->ReadString1C2C78("lock", lock);
             int seq = func_00124280(sequence);
             int idx = func_00125880(trick);
             if (idx >= 0)
@@ -715,7 +715,7 @@ void ParseTrickList1240F8(UnkParser *p, UnkTrickList *list, char *name)
             done = 1;
             break;
         default:
-            p->func_001C2C10();
+            p->SkipKeyword1C2C10();
             break;
         }
     }

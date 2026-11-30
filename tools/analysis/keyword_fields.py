@@ -5,8 +5,8 @@ Usage:
   keyword_fields.py [--range A B | --func A] [--class C] [--all] [--tables]
 
 The game's script parser (UnkParser in src/game/Parser.h) reads values with
-  0x001C3270  UnkParser::func_001C3270(const char *key, f32 *out)   a float
-  0x001C2C78  UnkParser::func_001C2C78(const char *key, char *out)  a string
+  0x001C3270  UnkParser::ReadFloat1C3270(const char *key, f32 *out)   a float
+  0x001C2C78  UnkParser::ReadString1C2C78(const char *key, char *out)  a string
 and the key is the name the value has in the script ("speed", "radius", "accmax", ...). For every
 such call this tool finds the key string ($a1) and where the value goes ($a2), following the
 registers of the calling function in address order: "arg1+0x2C" is the second incoming argument (or a
@@ -16,7 +16,7 @@ followed to the store that copies it into the object a few instructions later. T
 per call: function (with its symbol when we have one), value type, key, destination. Destinations
 the straight-line tracking cannot resolve are printed as the raw instruction (hidden without --all).
 
---tables also lists the keyword tables given to UnkParser::func_001C1D28 (pairs {id, "name"}),
+--tables also lists the keyword tables given to UnkParser::NextKeyword1C1D28 (pairs {id, "name"}),
 which name the cases of the switch on UnkParser::mToken14 that follows.
 --class C keeps the functions whose symbol belongs to class C (from config/symbols.txt).
 

@@ -70,7 +70,23 @@ def game_bytes(slus, address, length):
     return None
 
 
-def same_data(obj, ro_bytes, ro_relocs, symbols, ours, slus, theirs, text_index, base):
+def same_data(obj, ro_bytes, ro_relocs, symbols, ours, slus, theirs, text_index, base, addresses=None):
+    if addresses is not None and ours in ro_relocs and ro_relocs[ours][0] == verify.R_MIPS_32 \
+            and symbols[ro_relocs[ours][1]][0] in addresses:
+        # A table of words whose pointers go to symbols with a game address (the base list of a class
+        # with several bases: a type_info pointer and a flags word per entry): all of them must equal the game's.
+        off = 0
+        while ours + off in ro_relocs:
+            kind, sym = ro_relocs[ours + off]
+            entry = game_bytes(slus, theirs + off, 8)
+            if kind != verify.R_MIPS_32 or symbols[sym][0] not in addresses or entry is None:
+                return False
+            word, flags = struct.unpack('<II', entry)
+            if word != addresses[symbols[sym][0]] + struct.unpack_from('<I', ro_bytes, ours + off)[0] \
+                    or flags != struct.unpack_from('<I', ro_bytes, ours + off + 4)[0]:
+                return False
+            off += 8
+        return True
     if ours in ro_relocs:
         first = ours
         while ours in ro_relocs:
@@ -138,7 +154,7 @@ def resolve_local_data(source, dest, addresses, slus):
                     continue
                 fits = {t for t in ((h << 16) + sext16(game[offset] & 0xFFFF) for h in highs)
                         if same_data(obj, ro_bytes, ro_relocs, symbols, start + sext16(ours(offset) & 0xFFFF), slus, t,
-                                     rel_sec['info'], base)}
+                                     rel_sec['info'], base, addresses)}
                 ok = ok and len(fits) == 1
                 targets |= fits
             ok = ok and all(any((t + 0x8000) >> 16 & 0xFFFF == game[o] & 0xFFFF for t in targets)
@@ -214,10 +230,13 @@ def compile_functions(compilers_dir, source, addresses, slus):
     resolve_local_data(raw, settled, addresses, slus)
     linked, kept = classify(verify.Elf32(settled), addresses)
     if kept:
+        # One suffix per source file: probe helpers such as a base class's destructor are defined by
+        # several stubs, and the linker rejects equal names from different objects.
+        unlinked = UNLINKED + '_' + re.sub(r'\W', '_', str(source.relative_to(verify.SRC).with_suffix('')))
         names = '|'.join(map(re.escape, kept))
         text = asm.read_bytes().decode('latin-1')
-        text = re.sub(r'(?m)^(\t\.(?:globl|ent|end)\t)(%s)(\r?)$' % names, r'\1\2%s\3' % UNLINKED, text)
-        text = re.sub(r'(?m)^(%s)(:\r?)$' % names, r'\1%s\2' % UNLINKED, text)
+        text = re.sub(r'(?m)^(\t\.(?:globl|ent|end)\t)(%s)(\r?)$' % names, r'\1\2%s\3' % unlinked, text)
+        text = re.sub(r'(?m)^(%s)(:\r?)$' % names, r'\1%s\2' % unlinked, text)
         renamed.write_bytes(text.encode('latin-1'))
         assemble(renamed, relinked)
         resolve_local_data(relinked, settled, addresses, slus)
@@ -334,9 +353,17 @@ def main():
                 raise verify.VerifyError('no cc1plus.exe in %s' % tool_dir)
             sources = sorted(verify.SRC.rglob('*.cpp'))
             results = verify.build_all(lambda source: compile_functions(args.compilers, source, addresses, slus), sources)
+            owner = {}
             for obj, linked, kept in results:
                 objects.append(obj)
-                functions.update((name, obj) for name in linked)
+                for name in linked:
+                    if name in owner:
+                        # The same function (a base class's __tf, say) is in several stubs: link the
+                        # first copy and make the others local, or ld may bind calls to a discarded one.
+                        binutils('objcopy', '--localize-symbol', name, obj)
+                        continue
+                    owner[name] = obj
+                    functions[name] = obj
                 sizes.update(linked)
                 kept_all.update(kept)
             for name in verify.load_probes():

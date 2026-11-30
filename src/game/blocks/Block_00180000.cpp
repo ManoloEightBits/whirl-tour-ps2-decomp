@@ -519,8 +519,8 @@ int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
     f32 dataVal;
     int hasStages;
 
-    parser->func_001C2C78("name", (char *)name);
-    parser->func_001C2C78("type", typeStr);
+    parser->ReadString1C2C78("name", (char *)name);
+    parser->ReadString1C2C78("type", typeStr);
 
     s16 type;
     if (strcmp(typeStr, "startup") == 0)
@@ -542,7 +542,7 @@ int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
 
     while (!parser->mEof102C && !done)
     {
-        parser->func_001C1D28(data_002635B0);
+        parser->NextKeyword1C1D28(data_002635B0);
         switch (parser->mToken14)
         {
         case 2:
@@ -552,15 +552,15 @@ int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
             stage++;
             break;
         case 4:
-            parser->func_001C2C78("name", objName);
-            parser->func_001C2C78("cmd", cmdStr);
-            parser->func_001C3270("data", &dataVal);
+            parser->ReadString1C2C78("name", objName);
+            parser->ReadString1C2C78("cmd", cmdStr);
+            parser->ReadFloat1C3270("data", &dataVal);
             if (strlen(objName) != 0 && strlen(cmdStr) != 0)
             {
                 int cmd = func_00181B18(cmdStr);
                 if (cmd == 0x13)
                 {
-                    parser->func_001C2C78("data", dataStr);
+                    parser->ReadString1C2C78("data", dataStr);
                     dataVal = (f32)func_0012E848(HashStringCRC32(dataStr));
                 }
                 u32 crc = HashStringCRC32(objName);
@@ -579,7 +579,7 @@ int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
             }
             break;
         case 5:
-            parser->func_001C2C78("name", objName);
+            parser->ReadString1C2C78("name", objName);
             if (strlen(objName) != 0)
             {
                 desc->mCalls2EC[desc->mNumCalls2A].mStage04 = stage;
@@ -595,7 +595,7 @@ int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
             done = 1;
             break;
         default:
-            parser->func_001C2C10();
+            parser->SkipKeyword1C2C10();
             break;
         }
     }

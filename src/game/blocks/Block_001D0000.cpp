@@ -121,3 +121,24 @@ void func_001D1D48(UnkObj1D1D28 *arg0)
 {
     func_001D1E60(arg0->mField0C);
 }
+
+extern char data_002A9D28[];
+
+// Default tuning values; mVtbl30 points at the table at 0x002A9D28.
+struct UnkTune1D1FA0
+{
+    int mField00;
+    int mField04;
+    f32 mF08;
+    f32 mF0C;
+    f32 mF10;
+    f32 mF14;
+    f32 mF18;
+    f32 mF1C;
+    f32 mF20;
+    f32 mF24;
+    f32 mF28;
+    f32 mF2C;
+    void *mVtbl30;
+};
+

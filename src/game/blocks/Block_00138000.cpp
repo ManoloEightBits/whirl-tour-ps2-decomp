@@ -233,7 +233,7 @@ extern UnkKeyword data_0025E3B8[]; // 0x0025E3B8
 
 #ifdef NON_MATCHING
 // 0x0013AF38: 119 of 191 diffs — $s1/$s2 swap (parser vs arg1) and 3 insns.
-void func_0013AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
+void ParseObjectDef13AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
 {
     char sp0[0x40];
     char sp40[0x40];
@@ -254,24 +254,24 @@ void func_0013AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
 
     u8 count = 0;
     int done = 0;
-    parser->func_001C2C78("name", arg2);
-    parser->func_001C2C78("animcamera", sp0);
-    parser->func_001C2C78("lightningemitter", sp40);
+    parser->ReadString1C2C78("name", arg2);
+    parser->ReadString1C2C78("animcamera", sp0);
+    parser->ReadString1C2C78("lightningemitter", sp40);
     func_0013B480(arg1);
     arg1->mAnimCameraCRC00 = HashStringCRC32(sp0);
     arg1->mLightningEmitterCRC40 = HashStringCRC32(sp40);
 
     while (!parser->mEof102C && !done)
     {
-        parser->func_001C1D28(data_0025E3B8);
+        parser->NextKeyword1C1D28(data_0025E3B8);
         switch (parser->mToken14)
         {
         case 0:
-            if (parser->func_001C3270("shakefactor", &sp140))
+            if (parser->ReadFloat1C3270("shakefactor", &sp140))
                 arg1->mShakeFactor0C = sp140;
-            if (parser->func_001C3270("fadetotime", &sp144))
+            if (parser->ReadFloat1C3270("fadetotime", &sp144))
                 arg1->mInvFadeToTime10 = 1.0f / sp144;
-            if (parser->func_001C3270("fadefromtime", &sp148))
+            if (parser->ReadFloat1C3270("fadefromtime", &sp148))
                 arg1->mInvFadeFromTime14 = 1.0f / sp148;
             if (func_001C34C8(parser, "fadecolor", &sp14C, &sp150, &sp154))
             {
@@ -293,15 +293,15 @@ void func_0013AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
             }
             break;
         case 1:
-            if (parser->func_001C2C78("start", sp80))
+            if (parser->ReadString1C2C78("start", sp80))
                 arg1->mStartCRC04 = HashStringCRC32(sp80);
-            if (parser->func_001C2C78("end", spA0))
+            if (parser->ReadString1C2C78("end", spA0))
                 arg1->mEndCRC08 = HashStringCRC32(spA0);
             break;
         case 3:
             {
                 char spC0_buf[0x80] = "";
-                parser->func_001C2C78("name", spC0_buf);
+                parser->ReadString1C2C78("name", spC0_buf);
                 arg1->mArr44[count] = HashStringCRC32(spC0_buf);
                 count++;
             }
@@ -313,7 +313,7 @@ void func_0013AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
             done = 1;
             break;
         default:
-            parser->func_001C2C10();
+            parser->SkipKeyword1C2C10();
             break;
         }
     }

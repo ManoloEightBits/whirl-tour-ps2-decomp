@@ -191,10 +191,12 @@ def add_symbols(entries):
 
 
 def load_probes():
-    """config/probes.txt -> set of compiler-emitted helper names that verify.py ignores."""
-    if not PROBES.is_file():
-        return set()
-    return {l.split('#')[0].strip() for l in PROBES.read_text().splitlines() if l.split('#')[0].strip()}
+    """config/probes.txt and config/probes_chains.txt -> compiler-emitted helper names that verify.py ignores."""
+    out = set()
+    for path in (PROBES, PROBES.with_name('probes_chains.txt')):
+        if path.is_file():
+            out |= {l.split('#')[0].strip() for l in path.read_text().splitlines() if l.split('#')[0].strip()}
+    return out
 
 
 def resolve_assembler(compilers_dir):

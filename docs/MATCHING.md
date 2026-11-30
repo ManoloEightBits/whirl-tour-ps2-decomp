@@ -147,15 +147,15 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   class (`GameCtx::Get` became a static function in `FEScreens.cpp`).
 - **`switch` case bodies come out in source order.** The jump table gives each case's address, so their
   order in the game is the order of the `case` labels in the original source. In
-  `PickupDef::func_0011AD28` the `/fountains` case (token 6) comes before `fountain` (token 5).
+  `PickupDef::ParseDef11AD28` the `/fountains` case (token 6) comes before `fountain` (token 5).
 - **An unused return value can decide a register.** In the same function, a value loaded right after a
-  call to `UnkParser::func_001C2C78` gets `$v1` in the game and `$v0` in ours while the function is
+  call to `UnkParser::ReadString1C2C78` gets `$v1` in the game and `$v0` in ours while the function is
   declared `void`. Declared as returning `int` (the result is still ignored), the call sets `$v0`, the
   load gets `$v1`, and a scheduling tie in the prologue also goes the game's way.
 - **Zeroing loops: write them the natural way first.** `for (j = 0; j < 5; j++) a[j] = 0;` compiles to
   a counter going down from 4 (`bgez`) and a pointer going *down* from `&a[4]`, because GCC reverses the
   loop. A hand-reversed `for (j = 4; j >= 0; j--)` gives the same loop but places the counter's
-  initialization differently (one swapped pair in `func_0011AD28`).
+  initialization differently (one swapped pair in `ParseDef11AD28`).
 - **A chain of compares in source order is an `if`/`else if` chain, not a `switch`.** `Pickup::Update`
   tests its state against 0, then 2, then 3. A `switch` with those cases compiles to a decision tree
   (`== 2`, then `< 3`, ...); `if (s == 0) ... else if (s == 2) ... else if (s == 3)` gives the game's code.
@@ -269,3 +269,14 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **An array element at `base + idx * stride + offset` where the game adds the offset after the multiply**
   (`Request191050`: `mult`, then `addiu 0x80`): index through a byte pointer, `u8 *p = (u8 *)this + (idx * 0x1A00 + 0x80);`
   `*(int *)(p + 4)`; an array member `mSlots80[idx].mState04` folds the `0x80` into the `lw` offset instead.
+- **`__tf` of a class whose ancestors are inlined, or that has several bases.** The game's `__tf` has the
+  ancestors' `if (__ti == 0)` registrations inline when each ancestor's virtual destructor is defined out of
+  line in the same translation unit *before* the class that derives from it (a `jal __tfBase` is what you get
+  when the destructor is only declared). The bases of `class D : public A, public B` are tested in the order
+  of the game's table, which is the declaration order; a first base that is bigger than a vtable pointer
+  needs a `char mPad[..]` so the second base starts at the table's offset (the flags word of its entry is
+  `0x40000000 | offset`). `tools/gen_rtti_chains.py` does this for every class it can.
+- **Two stubs define the same base class.** `rebuild.py` links the first copy of a function that several
+  objects define and makes the others local; a table of type_info pointers (`__rtti_class` base list) is
+  confirmed against the game word by word.
+

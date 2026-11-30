@@ -150,7 +150,7 @@ struct UnkObj158D88
     void *mVtbl9C;             // 0x9C
 };
 
-UnkObj158D88 *func_00158D88(UnkObj158D88 *arg0, int arg1, s8 arg2)
+UnkObj158D88 *AIAgentInit158D88(UnkObj158D88 *arg0, int arg1, s8 arg2)
 {
     arg0->mField1E = arg2;
     arg0->mField98 = arg1;

@@ -713,11 +713,11 @@ void func_00142400(UnkEffect1424 *arg0)
     func_00142428((UnkObj142428 *)data_0025E5DC, arg0);
 }
 
-void func_00143780(UnkParser *arg0, char *arg1, char *arg2)
+void ParseNameFile143780(UnkParser *arg0, char *arg1, char *arg2)
 {
     *arg1 = 0;
-    arg0->func_001C2C78("name", arg2);
-    arg0->func_001C2C78("file", arg1);
+    arg0->ReadString1C2C78("name", arg2);
+    arg0->ReadString1C2C78("file", arg1);
 }
 
 // Adds `n` to the position, wrapping to 0x45010 when it passes 0x1E7FBF; returns the old position, or the

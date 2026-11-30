@@ -233,7 +233,7 @@ struct UnkObj113338
 
 #ifdef NON_MATCHING
 // 0x00113338: 4 of 282 words differ — $v0/$a0 register swap on mFlag00 = 1 in case 10.
-void func_00113338(UnkObj113338 *arg0, UnkParser *parser, const char *name)
+void ParseScreenItem113338(UnkObj113338 *arg0, UnkParser *parser, const char *name)
 {
     char sp0[0x80];
     char sp80[0x80];
@@ -247,28 +247,28 @@ void func_00113338(UnkObj113338 *arg0, UnkParser *parser, const char *name)
         strcpy(item->mName00, name);
         item->mNumMeshes44 = 0;
         item->mNumCmds114 = 0;
-        parser->func_001C3270("intime", &item->mInTime20);
-        parser->func_001C3270("outtime", &item->mOutTime24);
+        parser->ReadFloat1C3270("intime", &item->mInTime20);
+        parser->ReadFloat1C3270("outtime", &item->mOutTime24);
 
         while (!parser->mEof102C && !done)
         {
-            parser->func_001C1D28(data_00259E78);
+            parser->NextKeyword1C1D28(data_00259E78);
             switch (parser->mToken14)
             {
             case 6:
-                parser->func_001C3270("scalewidth", &item->mScaleWidth28);
-                parser->func_001C3270("scaleheight", &item->mScaleHeight2C);
+                parser->ReadFloat1C3270("scalewidth", &item->mScaleWidth28);
+                parser->ReadFloat1C3270("scaleheight", &item->mScaleHeight2C);
                 func_001C34C8(parser, "colour", &item->mColour30[0], &item->mColour30[1], &item->mColour30[2]);
                 break;
             case 7:
-                parser->func_001C2C78("mesh", sp0);
-                parser->func_001C2C78("anim", sp80);
+                parser->ReadString1C2C78("mesh", sp0);
+                parser->ReadString1C2C78("anim", sp80);
                 item->mMeshCRC3C = HashStringCRC32(sp0);
                 item->mAnimCRC40 = HashStringCRC32(sp80);
                 break;
             case 8:
-                parser->func_001C3270("scalewidth", &item->mScaleWidthE8);
-                parser->func_001C3270("scaleheight", &item->mScaleHeightEC);
+                parser->ReadFloat1C3270("scalewidth", &item->mScaleWidthE8);
+                parser->ReadFloat1C3270("scaleheight", &item->mScaleHeightEC);
                 func_001C34C8(parser, "colour", &item->mColourF0[0], &item->mColourF0[1], &item->mColourF0[2]);
                 func_001C34C8(parser, "hilight", &item->mHilightFC[0], &item->mHilightFC[1], &item->mHilightFC[2]);
                 func_001C34C8(parser, "disable", &item->mDisable108[0], &item->mDisable108[1], &item->mDisable108[2]);
@@ -276,10 +276,10 @@ void func_00113338(UnkObj113338 *arg0, UnkParser *parser, const char *name)
             case 9:
                 if (item->mNumMeshes44 < 10)
                 {
-                    parser->func_001C2C78("mesh", sp0);
-                    parser->func_001C2C78("meshselect", sp80);
-                    parser->func_001C2C78("meshdisable", sp100);
-                    parser->func_001C2C78("anim", sp180);
+                    parser->ReadString1C2C78("mesh", sp0);
+                    parser->ReadString1C2C78("meshselect", sp80);
+                    parser->ReadString1C2C78("meshdisable", sp100);
+                    parser->ReadString1C2C78("anim", sp180);
                     item->mMeshes48[item->mNumMeshes44].mMeshCRC00 = HashStringCRC32(sp0);
                     item->mMeshes48[item->mNumMeshes44].mMeshSelectCRC04 = HashStringCRC32(sp80);
                     item->mMeshes48[item->mNumMeshes44].mMeshDisableCRC08 = HashStringCRC32(sp100);
@@ -290,11 +290,11 @@ void func_00113338(UnkObj113338 *arg0, UnkParser *parser, const char *name)
             case 10:
                 if (item->mNumCmds114 < 0x46)
                 {
-                    parser->func_001C2C78("name", sp0);
-                    parser->func_001C2C78("cmd", sp80);
+                    parser->ReadString1C2C78("name", sp0);
+                    parser->ReadString1C2C78("cmd", sp80);
                     item->mCmds118[item->mNumCmds114].mNameCRC04 = HashStringCRC32(sp0);
                     item->mCmds118[item->mNumCmds114].mCmd02 = func_00113238(sp80);
-                    parser->func_001C3270("data", &item->mCmds118[item->mNumCmds114].mData08);
+                    parser->ReadFloat1C3270("data", &item->mCmds118[item->mNumCmds114].mData08);
                     int flag = 1;
                     item->mCmds118[item->mNumCmds114].mFlag00 = flag;
                     goto inc_cmd;
@@ -303,11 +303,11 @@ void func_00113338(UnkObj113338 *arg0, UnkParser *parser, const char *name)
             case 11:
                 if (item->mNumCmds114 < 0x46)
                 {
-                    parser->func_001C2C78("name", sp0);
-                    parser->func_001C2C78("cmd", sp80);
+                    parser->ReadString1C2C78("name", sp0);
+                    parser->ReadString1C2C78("cmd", sp80);
                     item->mCmds118[item->mNumCmds114].mNameCRC04 = HashStringCRC32(sp0);
                     item->mCmds118[item->mNumCmds114].mCmd02 = func_00113238(sp80);
-                    parser->func_001C3270("data", &item->mCmds118[item->mNumCmds114].mData08);
+                    parser->ReadFloat1C3270("data", &item->mCmds118[item->mNumCmds114].mData08);
                     item->mCmds118[item->mNumCmds114].mFlag00 = 0;
 inc_cmd:
                     item->mNumCmds114++;
@@ -317,7 +317,7 @@ inc_cmd:
                 done = 1;
                 break;
             default:
-                parser->func_001C2C10();
+                parser->SkipKeyword1C2C10();
                 break;
             }
         }

@@ -314,3 +314,4 @@ void UnkVal1C4370::OrBits1C4370(u32 type, int v)
     }
 }
 
+// out = M * v for a 3x3 matrix stored by rows with 3 floats each.

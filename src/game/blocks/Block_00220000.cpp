@@ -108,7 +108,6 @@ UnkObj2209E8 *func_002209E8(UnkObj2209E8 *arg0)
     return arg0;
 }
 
-
 // Float array with a count at +0 and the elements from +0x10 (0x00223420..0x00223500).
 struct UnkFloatArray223420
 {

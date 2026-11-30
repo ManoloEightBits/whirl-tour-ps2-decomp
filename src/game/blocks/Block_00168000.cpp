@@ -201,7 +201,7 @@ void func_00168338(UnkObj168338 *arg0)
 }
 
 extern "C" int func_001C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
-extern "C" int func_001C3270__9UnkParserPCcPf(UnkParser *, const char *, f32 *); // 0x001C3270
+extern "C" int ReadFloat1C3270__9UnkParserPCcPf(UnkParser *, const char *, f32 *); // 0x001C3270
 int HashStringCRC32(const char *); // 0x001B1CD0
 extern const char data_002A3D20[]; // "name"
 extern const char data_002A3D28[]; // "type"
@@ -226,9 +226,9 @@ void func_00167FB8(UnkParser *arg0, UnkObj1683F8 *arg1, char *arg2)
     f32 sp64;
     f32 sp68;
 
-    arg0->func_001C2C78(data_002A3D20, arg2);
+    arg0->ReadString1C2C78(data_002A3D20, arg2);
     func_001683F8(arg1);
-    if (arg0->func_001C2C78(data_002A3D28, sp0) != 0)
+    if (arg0->ReadString1C2C78(data_002A3D28, sp0) != 0)
     {
         if (strcmp(data_002A3D30, sp0) == 0)
             arg1->mType01 = 4;
@@ -239,20 +239,20 @@ void func_00167FB8(UnkParser *arg0, UnkObj1683F8 *arg1, char *arg2)
         else if (strcmp(data_002A3D50, sp0) == 0)
             arg1->mType01 = 3;
     }
-    if (arg0->func_001C2C78(data_002A3D58, sp20) != 0)
+    if (arg0->ReadString1C2C78(data_002A3D58, sp20) != 0)
     {
         if (strcmp(data_002A3D68, sp20) == 0)
             arg1->mAlignment02 = 1;
         else if (strcmp(data_002A3D70, sp20) == 0)
             arg1->mAlignment02 = 2;
     }
-    if (arg0->func_001C2C78(data_002A3D80, sp40) != 0)
+    if (arg0->ReadString1C2C78(data_002A3D80, sp40) != 0)
         arg1->mLightningDesc0C = HashStringCRC32(sp40);
     if (func_001C2D90__9UnkParserPCcPUc(arg0, data_002A3D90, &sp60) != 0)
         arg1->mNumberOfLightnings00 = sp60;
-    if (func_001C3270__9UnkParserPCcPf(arg0, data_002A3DA8, &sp64) != 0)
+    if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A3DA8, &sp64) != 0)
         arg1->mFireRate04 = sp64;
-    if (func_001C3270__9UnkParserPCcPf(arg0, data_002A3DB8, &sp68) != 0)
+    if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A3DB8, &sp68) != 0)
         arg1->mRadius08 = sp68;
 }
 

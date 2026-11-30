@@ -212,9 +212,9 @@ void TimerPickup::OnCollected(Player *)
     SendScriptEvent(HashStringCRC32("add_time"), 0, &mDef70->mTimeLimit8C);
 }
 
-void PickupDef::func_0011AD28(char *name, UnkParser *p)
+void PickupDef::ParseDef11AD28(char *name, UnkParser *p)
 {
-    p->func_001C2C78("name", name);
+    p->ReadString1C2C78("name", name);
     strncpy(mName00, name, 0x3F);
     mNumCreation5C = 0;
     mNumDestruction60 = 0;
@@ -239,20 +239,20 @@ void PickupDef::func_0011AD28(char *name, UnkParser *p)
     char buf[128];
     while (p->mEof102C == 0 && !done)
     {
-        p->func_001C1D28(data_0025A230);
+        p->NextKeyword1C1D28(data_0025A230);
         switch (p->mToken14)
         {
         case 2: // mesh
-            p->func_001C2C78("name", buf);
+            p->ReadString1C2C78("name", buf);
             if (mNumMeshes40 < 5)
                 mMeshes44[mNumMeshes40++] = HashStringCRC32(buf);
             break;
         case 3: // ics
-            p->func_001C2C78("name", buf);
+            p->ReadString1C2C78("name", buf);
             mIcs58 = HashStringCRC32(buf);
             break;
         case 4: // fountains
-            p->func_001C2C78("type", buf);
+            p->ReadString1C2C78("type", buf);
             if (strcmp(buf, "creation") == 0)
             {
                 creation = 1;
@@ -278,7 +278,7 @@ void PickupDef::func_0011AD28(char *name, UnkParser *p)
             break;
         case 5: // fountain
         {
-            p->func_001C2C78("name", buf);
+            p->ReadString1C2C78("name", buf);
             PickupDef *def = FindPickupDef(buf);
             if (def != 0)
             {
@@ -290,20 +290,20 @@ void PickupDef::func_0011AD28(char *name, UnkParser *p)
             break;
         }
         case 7: // settings
-            p->func_001C3270("timelimit", &mTimeLimit8C);
-            p->func_001C3270("param1", &mParam1_90);
-            p->func_001C3270("regenerate", &mRegenerate94);
-            p->func_001C3270("regendelta", &mRegenDelta98);
+            p->ReadFloat1C3270("timelimit", &mTimeLimit8C);
+            p->ReadFloat1C3270("param1", &mParam1_90);
+            p->ReadFloat1C3270("regenerate", &mRegenerate94);
+            p->ReadFloat1C3270("regendelta", &mRegenDelta98);
             break;
         case 8: // sound
-            p->func_001C2C78("name", buf);
+            p->ReadString1C2C78("name", buf);
             mSound9C = HashStringCRC32(buf);
             break;
         case 9: // /pickup
             done = 1;
             break;
         default:
-            p->func_001C2C10();
+            p->SkipKeyword1C2C10();
             break;
         }
     }

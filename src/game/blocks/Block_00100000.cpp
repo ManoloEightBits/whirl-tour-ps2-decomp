@@ -137,7 +137,7 @@ struct UnkObj101A60
     void *mVt54;  // 0x54
 };
 
-UnkObj101A60 *func_00101A60(UnkObj101A60 *arg0)
+UnkObj101A60 *AIAttackTypeInit101A60(UnkObj101A60 *arg0)
 {
     arg0->mField18 = 0;
     arg0->mVt54 = &data_00281500;
