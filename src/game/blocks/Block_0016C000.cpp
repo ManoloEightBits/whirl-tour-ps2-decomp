@@ -32,3 +32,34 @@ void func_0016F8D0(void *arg0)
     int sp0 = 0;
     func_0016F630__Fi(arg0, 9, &sp0);
 }
+
+struct UnkObj16FC78
+{
+    char mField00;      // 0x00
+    char mField01;      // 0x01
+    char mField02;      // 0x02
+    char pad03;
+    int mField04;       // 0x04
+    int mField08;       // 0x08
+    int mField0C;       // 0x0C
+    int mField10;       // 0x10
+    int mArr14[10];     // 0x14
+};
+
+// NON_MATCHING: 2 of 19 differ: the stores through the +4 pointer come out as +4,+8 in ours and +8,+4 in the game. Tried a pointer local, do-while and asm barriers.
+#ifdef NON_MATCHING
+UnkObj16FC78 *func_0016FC78(UnkObj16FC78 *arg0)
+{
+    arg0->mField00 = 0;
+    int *p = &arg0->mField04;
+    arg0->mField01 = 0;
+    arg0->mField02 = 0;
+    arg0->mField04 = 0;
+    p[2] = 0;
+    p[1] = 0;
+    arg0->mField10 = 0;
+    for (u16 i = 0; i < 10; i++)
+        arg0->mArr14[i] = 0;
+    return arg0;
+}
+#endif

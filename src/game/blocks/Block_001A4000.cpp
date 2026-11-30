@@ -561,3 +561,11 @@ void glBindTexture(unsigned int target, unsigned int texture)
     func_0019E558();
 }
 #endif
+
+void func_001A4F60(int arg0, int arg1, int arg2, int arg3)
+{
+    data_00267140.mField5F4.i = arg0;
+    data_00267140.mField5F8.i = arg1;
+    data_00267140.mField5FC.i = arg2;
+    data_00267140.mField600.i = arg3;
+}

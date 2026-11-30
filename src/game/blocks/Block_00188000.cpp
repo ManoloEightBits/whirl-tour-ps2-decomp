@@ -220,3 +220,77 @@ void UnkObj18B6D8::Start18B710(int a, int b)
         mField54C = b;
     }
 }
+
+struct UnkObj18B988
+{
+    char pad00[0xA0];
+    int mFieldA0; // 0xA0
+};
+
+void func_0018B988(int arg0, int arg1, int arg2, UnkObj18B988 *arg3)
+{
+    *(int *)((char *)arg3 + arg3->mFieldA0 * 0x28 + 0xA4) = arg2;
+    *(int *)((char *)arg3 + arg3->mFieldA0 * 0x28 + 0xA8) = arg1;
+    arg3->mFieldA0 = arg3->mFieldA0 + 1;
+}
+
+struct UnkObj18B648
+{
+    char pad00[0x548];
+    int mField548; // 0x548
+    int mField54C; // 0x54C
+    int mField550; // 0x550
+    int mField554; // 0x554
+    int mField558; // 0x558
+    char pad55C[0xC];
+    int mField568; // 0x568
+    int mField56C; // 0x56C
+};
+
+void func_0018B648(UnkObj18B648 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+{
+    int ok;
+    int t = arg0->mField56C;
+    if (t == 0x32)
+    {
+        arg0->mField568 = t;
+        arg0->mField56C = 0x1F4;
+        ok = 1;
+    }
+    else
+    {
+        ok = 0;
+    }
+    if (ok != 0)
+    {
+        arg0->mField548 = arg1;
+        arg0->mField54C = arg3;
+        arg0->mField550 = arg2;
+        arg0->mField554 = arg5;
+        arg0->mField558 = arg4;
+    }
+}
+
+void func_0018B690(UnkObj18B648 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+{
+    int ok;
+    int t = arg0->mField56C;
+    if (t == 0x32)
+    {
+        arg0->mField568 = t;
+        arg0->mField56C = 0x258;
+        ok = 1;
+    }
+    else
+    {
+        ok = 0;
+    }
+    if (ok != 0)
+    {
+        arg0->mField548 = arg1;
+        arg0->mField54C = arg3;
+        arg0->mField550 = arg2;
+        arg0->mField554 = arg5;
+        arg0->mField558 = arg4;
+    }
+}
