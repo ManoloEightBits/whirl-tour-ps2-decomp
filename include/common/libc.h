@@ -3,7 +3,12 @@
 
 /* The newlib C library functions the game calls. They live in the runtime region (not decompiled) and
    were identified from their code: each reads newlib's _impure_ptr (0x0027D60C) or is one of Sony's
-   128-bit EE string/memory routines. C linkage, as in <stdio.h>, <stdlib.h> and <string.h>. */
+   128-bit EE string/memory routines. C linkage, as in <stdio.h>, <stdlib.h> and <string.h>.
+   Also named in the sources (C++ linkage, the same address has the C name as an alias in symbols.txt):
+   srand 0x002306F0, realloc 0x00230730, free 0x0022E908, atof 0x0022E428, atoi 0x0022E448, abort 0x0022E408,
+   raise 0x00231170, signal 0x00231198, strtod 0x00233038, strtol 0x00233390, and the reentrant cores
+   malloc_r, free_r, realloc_r, strtod_r, strtok_r, raise_r, signal_r, kill_r, sbrk_r (first argument
+   _impure_ptr; the errno slot is its first word, see UnkReent in Block_00230000.cpp). */
 extern "C" {
 void *malloc(unsigned int size);                          /* 0x0022E8E0: _malloc_r(_impure_ptr, size) */
 void *memcpy(void *dst, const void *src, unsigned int n); /* 0x0022F45C: 32/8/1-byte copy loops */

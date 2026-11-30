@@ -9,7 +9,7 @@
 
 extern int _impure_ptr;
 
-int func_00254C48()
+int __errno()
 {
     return _impure_ptr;
 }

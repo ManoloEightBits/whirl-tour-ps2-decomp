@@ -7,77 +7,77 @@
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.
 
-int func_0022D5C8(int *arg0)
+int type_info_name(int *arg0)
 {
     return *arg0;
 }
 
-void func_0022FC28()
+void __malloc_lock()
 {
 
 }
 
-void func_0022FC30()
+void __malloc_unlock()
 {
 
 }
 
-void func_00231170(int);
+void raise(int);
 void func_001000B8(int);
 
-void func_0022E408()
+void abort()
 {
     while (1)
     {
-        func_00231170(6);
+        raise(6);
         func_001000B8(1);
     }
 }
 
-int func_0022CF88();  // 0x0022CF88
+int type_info_equal();  // 0x0022CF88
 
-int func_0022D5A8()
+int type_info_not_equal()
 {
-    return func_0022CF88() ^ 1;
+    return type_info_equal() ^ 1;
 }
 
-void func_00233038(int, int); // 0x00233038
+void strtod(int, int); // 0x00233038
 
-void func_0022E428(int arg0)
+void atof(int arg0)
 {
-    func_00233038(arg0, 0);
+    strtod(arg0, 0);
 }
 
-s64 func_00233390(int, int, int);
-int func_0022E448(int arg0)
+s64 strtol(int, int, int);
+int atoi(int arg0)
 {
-    return (int)func_00233390(arg0, 0, 10);
+    return (int)strtol(arg0, 0, 10);
 }
 
 // touch
 
 extern char data_002AE4C0[];
 extern char data_002AE508[];
-void func_0022CF58();
+void type_info_dtor();
 void func_00231624();
-void func_0022D340() { func_0022CF58(); }
-void func_0022D3D0() { func_0022CF58(); }
-void func_0022D458() { func_0022CF58(); }
-void func_0022E0E8() { func_0022CF58(); }
-void func_0022E158() { func_0022CF58(); }
-void func_0022E1C8() { func_0022CF58(); }
-void func_0022E238() { func_0022CF58(); }
-void func_0022E2A8() { func_0022CF58(); }
-void func_0022E318() { func_0022CF58(); }
-void func_0022E388() { func_0022CF58(); }
+void class_type_info_dtor() { type_info_dtor(); }
+void si_type_info_dtor() { type_info_dtor(); }
+void user_type_info_dtor() { type_info_dtor(); }
+void array_type_info_dtor() { type_info_dtor(); }
+void ptmd_type_info_dtor() { type_info_dtor(); }
+void ptmf_type_info_dtor() { type_info_dtor(); }
+void func_type_info_dtor() { type_info_dtor(); }
+void builtin_type_info_dtor() { type_info_dtor(); }
+void attr_type_info_dtor() { type_info_dtor(); }
+void pointer_type_info_dtor() { type_info_dtor(); }
 void func_0022E8C0() { func_00231624(); }
-void *func_0022D3F0(int *a, int b) { a[0] = b; a[1] = (int)data_002AE4C0; return a; }
-void *func_0022D5D0(int *a, int b) { a[0] = b; a[1] = (int)data_002AE508; return a; }
+void *user_type_info_ctor(int *a, int b) { a[0] = b; a[1] = (int)data_002AE4C0; return a; }
+void *type_info_ctor(int *a, int b) { a[0] = b; a[1] = (int)data_002AE508; return a; }
 
 extern char data_002AE490[];
 extern char data_002AE4A8[];
 extern int *data_002B4CF8;
-int func_0022CF88(int, int);
+int type_info_equal(int, int);
 int strcmp(const char *, const char *);
 void func_0022CAC0(int a0, int *n)
 {
@@ -103,19 +103,19 @@ void func_0022CFC8(int *a, int b, int c, int d)
 void func_0022CFF0(int *a, int b, int c) { if (a != 0) { a[2] = c; a[0] = b; a[1] = (int)data_002AE4A8; } }
 #ifdef NON_MATCHING
 // 0x0022D030: matches except the prologue: the game saves s0 with sd at 0x0 and ra at 0x10; the runtime compiler saves s0 with sq at 0x10 (no cc1 flag found that changes it)
-int func_0022D030(int a, int b, int c, int d) { return func_0022CF88(a, b) == 0 ? 0 : d; }
+int func_0022D030(int a, int b, int c, int d) { return type_info_equal(a, b) == 0 ? 0 : d; }
 #endif
-int func_0022D628(char **a, char **b) { return strcmp(*a, *b) < 0; }
+int type_info_before(char **a, char **b) { return strcmp(*a, *b) < 0; }
 
 struct UnkReent;
 extern UnkReent *_impure_ptr;
-void func_0022EB70(UnkReent *, int);
-void func_0022E8E0(int n) { func_0022EB70(_impure_ptr, n); }
+void *malloc_r(UnkReent *, int);
+extern "C" void *malloc(unsigned int n) { return malloc_r(_impure_ptr, n); }
 
 extern char data_002AE370[];
 extern "C" void __builtin_delete(void *);
-void func_0022D478(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
-void func_0022D510(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
-void func_0022CF58(int *a, int f) { a[1] = (int)data_002AE508; if (f & 1) __builtin_delete(a); }
+void bad_typeid_dtor(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
+void bad_cast_dtor(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
+void type_info_dtor(int *a, int f) { a[1] = (int)data_002AE508; if (f & 1) __builtin_delete(a); }
 void func_0022D010(int *a, int b) { if (a != 0) { a[0] = b; a[1] = (int)data_002AE4C0; } }
-int func_0022B200(int *a) { int *p = (int *)(*(int (**)(int *))((char *)*(int **)a + 4))(a); return *p; }
+int exception_what(int *a) { int *p = (int *)(*(int (**)(int *))((char *)*(int **)a + 4))(a); return *p; }

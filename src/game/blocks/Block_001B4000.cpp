@@ -5,7 +5,7 @@
 // Names are address based; move each function to its file once its TU is identified.
 
 void MemFree1BD978(void *); // 0x001BD978
-void func_002306F0(int);    // 0x002306F0
+void srand(int);    // 0x002306F0
 
 void func_001B4F08()
 {
@@ -13,7 +13,7 @@ void func_001B4F08()
 
 void func_001B4F10()
 {
-    func_002306F0(0);
+    srand(0);
 }
 
 void func_001B4F30()

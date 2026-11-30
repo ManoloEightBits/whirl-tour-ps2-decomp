@@ -44,7 +44,7 @@ void func_002415E8(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 func_002414B0(arg0, 0, arg1, arg2, arg3, arg4, arg5); asm("");
 }
 
-void func_00239D90(int, int *); // 0x00239D90
+void Deci2Call(int, int *); // 0x00239D90
 void func_0023FCA0();           // 0x0023FCA0
 
 void func_00240290()
@@ -57,7 +57,7 @@ void func_00240F60(int arg0)
     int sp0;
 
     sp0 = arg0;
-    func_00239D90(2, &sp0);
+    Deci2Call(2, &sp0);
 }
 
 void func_00240FB8(int arg0)
@@ -65,7 +65,7 @@ void func_00240FB8(int arg0)
     int sp0;
 
     sp0 = arg0;
-    func_00239D90(4, &sp0);
+    Deci2Call(4, &sp0);
 }
 
 void func_00241080(int arg0)
@@ -73,7 +73,7 @@ void func_00241080(int arg0)
     int sp0;
 
     sp0 = arg0;
-    func_00239D90(-8, &sp0);
+    Deci2Call(-8, &sp0);
 }
 
 void func_002410A8(int arg0)
@@ -81,7 +81,7 @@ void func_002410A8(int arg0)
     int sp0;
 
     sp0 = arg0;
-    func_00239D90(-9, &sp0);
+    Deci2Call(-9, &sp0);
 }
 
 void func_002410D0(int arg0)
@@ -89,7 +89,7 @@ void func_002410D0(int arg0)
     int sp0;
 
     sp0 = arg0;
-    func_00239D90(0x10, &sp0);
+    Deci2Call(0x10, &sp0);
 }
 
 void func_002402B0(int, int, int, int, int);              // 0x002402B0
@@ -107,7 +107,7 @@ void func_00240620(int arg0, int arg1, int arg2)
 
 void func_00240F88(int arg0, s8 arg1)
 {
-int sp[2]; sp[0] = arg0; sp[1] = (int)arg1; func_00239D90(3, sp);
+int sp[2]; sp[0] = arg0; sp[1] = (int)arg1; Deci2Call(3, sp);
 }
 
 // touch

@@ -3,7 +3,7 @@
 
 // Runtime part of 0x00228000: from 0x00228F30 on (built with the runtime compiler, see verify.py).
 
-u8 *func_0022BF28(u8 *arg0, s32 *arg1)
+u8 *read_uleb128(u8 *arg0, s32 *arg1)
 {
     u8 b = *arg0;
     s32 shift = 0;
@@ -23,7 +23,7 @@ u8 *func_0022BF28(u8 *arg0, s32 *arg1)
     return p;
 }
 
-u8 *func_0022BF70(u8 *arg0, s32 *arg1)
+u8 *read_sleb128(u8 *arg0, s32 *arg1)
 {
     u8 *p = arg0;
     u32 shift = 0;
@@ -79,7 +79,7 @@ struct UnkFloatInfo22B458
 
 #ifdef NON_MATCHING
 // 0x0022B458: 5 of 36 words differ
-void func_0022B458(u32 *arg0, UnkFloatInfo22B458 *arg1)
+void UnpackFloat22B458(u32 *arg0, UnkFloatInfo22B458 *arg1)
 {
 {
     do {
@@ -114,39 +114,39 @@ extern char data_002AE658[];
 
 struct UnkObj22DB88
 {
-    int mField00;
-    char *mField04;
-    int mField08;
-    int mField0C;
+    int mName00;
+    char *mVtbl04;
+    int mExtra08;
+    int mExtra0C;
 };
 
-void func_0022DB88(UnkObj22DB88 *arg0, int arg1, int arg2, int arg3)
+void attr_type_info_ctor(UnkObj22DB88 *arg0, int arg1, int arg2, int arg3)
 {
     if (arg0 != 0)
     {
-        arg0->mField0C = arg2;
-        arg0->mField00 = arg1;
-        arg0->mField08 = arg3;
-        arg0->mField04 = data_002AE678;
+        arg0->mExtra0C = arg2;
+        arg0->mName00 = arg1;
+        arg0->mExtra08 = arg3;
+        arg0->mVtbl04 = data_002AE678;
     }
 }
 
-void func_0022DB68(UnkObj22DB88 *arg0, int arg1, int arg2)
+void pointer_type_info_ctor(UnkObj22DB88 *arg0, int arg1, int arg2)
 {
     if (arg0 != 0)
     {
-        arg0->mField08 = arg2;
-        arg0->mField00 = arg1;
-        arg0->mField04 = data_002AE688;
+        arg0->mExtra08 = arg2;
+        arg0->mName00 = arg1;
+        arg0->mVtbl04 = data_002AE688;
     }
 }
 
-void func_0022DBB0(UnkObj22DB88 *arg0, int arg1)
+void func_type_info_ctor(UnkObj22DB88 *arg0, int arg1)
 {
     if (arg0 != 0)
     {
-        arg0->mField00 = arg1;
-        arg0->mField04 = data_002AE658;
+        arg0->mName00 = arg1;
+        arg0->mVtbl04 = data_002AE658;
     }
 }
 
@@ -154,30 +154,30 @@ extern char data_002AE648[];
 extern char data_002AE638[];
 extern char data_002AE628[];
 
-void func_0022DBD0(UnkObj22DB88 *arg0, int arg1)
+void ptmf_type_info_ctor(UnkObj22DB88 *arg0, int arg1)
 {
     if (arg0 != 0)
     {
-        arg0->mField00 = arg1;
-        arg0->mField04 = data_002AE648;
+        arg0->mName00 = arg1;
+        arg0->mVtbl04 = data_002AE648;
     }
 }
 
-void func_0022DBF0(UnkObj22DB88 *arg0, int arg1)
+void ptmd_type_info_ctor(UnkObj22DB88 *arg0, int arg1)
 {
     if (arg0 != 0)
     {
-        arg0->mField00 = arg1;
-        arg0->mField04 = data_002AE638;
+        arg0->mName00 = arg1;
+        arg0->mVtbl04 = data_002AE638;
     }
 }
 
-void func_0022DC10(UnkObj22DB88 *arg0, int arg1)
+void array_type_info_ctor(UnkObj22DB88 *arg0, int arg1)
 {
     if (arg0 != 0)
     {
-        arg0->mField00 = arg1;
-        arg0->mField04 = data_002AE628;
+        arg0->mName00 = arg1;
+        arg0->mVtbl04 = data_002AE628;
     }
 }
 
@@ -185,7 +185,7 @@ void func_0022DC10(UnkObj22DB88 *arg0, int arg1)
 // are literals, variables are data_<addr> in config/symbols.txt.
 
 int *func_00229040(); // 0x00229040
-void func_0022E908(); // 0x0022E908
+void free(); // 0x0022E908
 
 int func_0022AC78()
 {
@@ -194,12 +194,12 @@ int func_0022AC78()
 
 void func_0022ACF8()
 {
-    func_0022E908();
+    free();
 }
 
-void func_00229EF8(int *);          // 0x00229EF8
+void PackDouble229EF8(int *);          // 0x00229EF8
 
-void func_0022AB68(int arg0, int arg1, int arg2, s64 arg3)
+void PackDoubleParts22AB68(int arg0, int arg1, int arg2, s64 arg3)
 {
 {
     struct Pack { int a; int b; int c; int pad; s64 d; s64 e; } sp;
@@ -207,14 +207,14 @@ void func_0022AB68(int arg0, int arg1, int arg2, s64 arg3)
     sp.b = arg1;
     sp.c = arg2;
     sp.d = arg3;
-    func_00229EF8((int *)&sp);
+    PackDouble229EF8((int *)&sp);
 }
 }
 
 void func_0022ABF0() __attribute__((noreturn));
 void *malloc(unsigned int);
 
-void func_0022ACD0(unsigned int arg0)
+void MallocOrTerminate22ACD0(unsigned int arg0)
 {
     if (malloc(arg0) == 0)
         func_0022ABF0();
@@ -222,11 +222,11 @@ void func_0022ACD0(unsigned int arg0)
 
 #ifdef NON_MATCHING
 // 0x0022BD58: 25 of 33 words differ
-int func_0022BD58(float arg0)
+int __fixsfsi(float arg0)
 {
     UnkFloatInfo22B458 info;
     float in = arg0;
-    func_0022B458((u32 *)&in, &info);
+    UnpackFloat22B458((u32 *)&in, &info);
     if (info.mKind00 <= 2)
         return 0;
     if (info.mKind00 != 4)
@@ -274,31 +274,31 @@ extern char data_002AE370[];
 extern char data_002AE4D8[];
 extern char data_002AE4F0[];
 
-void **func_0022B258(void **arg0)
+void **bad_exception_ctor(void **arg0)
 {
     *arg0 = data_002AE358;
     return arg0;
 }
 
-void **func_0022B2F0(void **arg0)
+void **exception_ctor(void **arg0)
 {
     *arg0 = data_002AE370;
     return arg0;
 }
 
-void **func_0022D4A8(void **arg0)
+void **bad_typeid_ctor(void **arg0)
 {
     *arg0 = data_002AE4D8;
     return arg0;
 }
 
-void **func_0022D540(void **arg0)
+void **bad_cast_ctor(void **arg0)
 {
     *arg0 = data_002AE4F0;
     return arg0;
 }
 
 extern "C" void __builtin_delete(void *);
-void func_0022B228(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
+void bad_exception_dtor(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
 
-void func_0022B2C0(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
+void exception_dtor(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }

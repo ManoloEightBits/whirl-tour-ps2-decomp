@@ -6,7 +6,7 @@
 
 void func_001BD4A0();           // 0x001BD4A0
 void MemFree1BD978(void *arg0); // 0x001BD978
-void func_00239BE0(int);        // 0x00239BE0
+void FlushCache(int);        // 0x00239BE0
 void func_0023CCF8(int);        // 0x0023CCF8
 
 void func_001BC318(void *arg0)
@@ -75,9 +75,9 @@ void func_001BF668(void *arg0)
 
 void func_001BFFA0(int arg0)
 {
-    func_00239BE0(0);
+    FlushCache(0);
     func_0023CCF8(arg0 - 1);
-    func_00239BE0(0);
+    FlushCache(0);
 }
 
 int func_001BFFD8()

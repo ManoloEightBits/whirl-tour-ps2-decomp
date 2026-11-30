@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/libc.h"
 
 // Functions of 0x00230000..0x00233FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -11,31 +12,41 @@ int func_00231370()
     return 0;
 }
 
+// The C library's per-process reentrancy block, reached through _impure_ptr (0x0027D60C). Layout from use:
+// __errno() returns the pointer itself, so +0x00 is the errno slot (raise_r and signal_r store 0x16 for a bad
+// signal number); the big-number free lists (PushFreeBlock237EF0) start at +0x4C; rand/srand keep their seed
+// at +0x58; strtok passes &+0x5C to strtok_r; init_signal_r allocates 32 handler words at +0x1D4.
 struct UnkReent
 {
-    char pad00[0x58];
-    int mField58; // 0x58
+    int mErrno00;              // 0x00
+    char pad04[0x48];
+    void **mFreeLists4C;       // 0x4C
+    char pad50[0x08];
+    int mRandSeed58;           // 0x58
+    char *mStrtokLast5C;       // 0x5C
+    char pad60[0x174];
+    void **mSignalHandlers1D4; // 0x1D4, 32 entries, zeroed by init_signal_r
 };
 
 extern UnkReent *_impure_ptr;
 
-void func_002306F0(int arg0)
+void srand(int arg0)
 {
-    _impure_ptr->mField58 = arg0;
+    _impure_ptr->mRandSeed58 = arg0;
 }
 
-int func_00239FB8(int);                      // 0x00239FB8
-int func_0023A090(int, int);                 // 0x0023A090
+int sbrk(int);                      // 0x00239FB8
+int kill_self(int, int);                 // 0x0023A090
 extern int data_002B1018;
 
 #ifdef NON_MATCHING
 // 0x00230E68: 11 of 23 words differ
-int func_00230E68(int *arg0, int arg1)
+int sbrk_r(int *arg0, int arg1)
 {
     int temp_v0;
 
     data_002B1018 = 0;
-    temp_v0 = func_00239FB8(arg1);
+    temp_v0 = sbrk(arg1);
     if (temp_v0 == 0xFFFFFFFF)
     {
         if (data_002B1018 != 0)
@@ -49,12 +60,12 @@ int func_00230E68(int *arg0, int arg1)
 
 #ifdef NON_MATCHING
 // 0x00231218: 9 of 23 words differ
-int func_00231218(int *arg0, int arg1, int arg2)
+int kill_r(int *arg0, int arg1, int arg2)
 {
     int temp_v0;
 
     data_002B1018 = 0;
-    temp_v0 = func_0023A090(arg1, arg2);
+    temp_v0 = kill_self(arg1, arg2);
     if (temp_v0 == -1)
     {
         if (data_002B1018 != 0)
@@ -112,29 +123,29 @@ block_7:
 #endif
 
 void func_00236FD8();
-void func_0023A088();
+void getpid();
 void func_00230CD0() { func_00236FD8(); }
-void func_00231278() { func_0023A088(); }
+void getpid_r() { getpid(); }
 
-int func_00230700() { UnkReent *r = _impure_ptr; int v = r->mField58 * 0x41C64E6D + 0x3039; r->mField58 = v; return v & 0x7FFFFFFF; }
+extern "C" int rand() { UnkReent *r = _impure_ptr; int v = r->mRandSeed58 * 0x41C64E6D + 0x3039; r->mRandSeed58 = v; return v & 0x7FFFFFFF; }
 
-void func_00230760(UnkReent *, int, int);
-void func_00230F38(UnkReent *, int, int);
-void func_00230FC8(UnkReent *, int);
-void func_002310B8(UnkReent *, int);
-void func_00230EC8(UnkReent *);
-int func_00232138(UnkReent *, int, int);
-void func_002330B8(int, int, int);
-void func_0022AB98(int);
-int func_00233038(int, int);
+void realloc_r(UnkReent *, int, int);
+void signal_r(UnkReent *, int, int);
+void raise_r(UnkReent *, int);
+void DispatchSignal_r(UnkReent *, int);
+void init_signal_r(UnkReent *);
+int strtod_r(UnkReent *, int, int);
+void strtok_r(int, int, int);
+void __truncdfsf2(int);
+int strtod(int, int);
 void func_00235B18(int, int);
 struct UnkObj231550 { char pad00[0x0E]; short mField0E; char pad10[0x44]; int mField54; };
-void func_00230730(int a, int b) { func_00230760(_impure_ptr, a, b); }
-void func_00231198(int a, int b) { func_00230F38(_impure_ptr, a, b); }
-void func_00231170(int a) { func_00230FC8(_impure_ptr, a); }
-void func_002311F0(int a) { func_002310B8(_impure_ptr, a); }
-void func_002311C8() { func_00230EC8(_impure_ptr); }
-int func_00233038(int a, int b) { return func_00232138(_impure_ptr, a, b); }
-void func_00233068(int a, int b) { func_0022AB98(func_00233038(a, b)); }
-void func_00233090(int a, int b) { func_002330B8(a, b, (int)_impure_ptr + 0x5C); }
+void realloc(int a, int b) { realloc_r(_impure_ptr, a, b); }
+void signal(int a, int b) { signal_r(_impure_ptr, a, b); }
+void raise(int a) { raise_r(_impure_ptr, a); }
+void func_002311F0(int a) { DispatchSignal_r(_impure_ptr, a); }
+void init_signal() { init_signal_r(_impure_ptr); }
+int strtod(int a, int b) { return strtod_r(_impure_ptr, a, b); }
+void strtof(int a, int b) { __truncdfsf2(strtod(a, b)); }
+void func_00233090(int a, int b) { strtok_r(a, b, (int)_impure_ptr + 0x5C); }
 void func_00231550(UnkObj231550 *o) { func_00235B18(o->mField54, o->mField0E); }
