@@ -167,3 +167,56 @@ int func_0018B530(UnkObj18B530 *arg0, int arg1)
     }
     return 0;
 }
+
+// Two setters that start a timed state: only while the state is 0x32 (idle); they save it and enter a new one.
+struct UnkObj18B6D8
+{
+    char pad00[0x548];
+    int mField548;
+    int mField54C;
+    char pad550[0x04];
+    int mField554;
+    int mField558;
+    char pad55C[0x0C];
+    int mPrev568;
+    int mState56C;
+
+    void Start18B6D8(int a, int b); // 0x0018B6D8
+    void Start18B710(int a, int b); // 0x0018B710
+};
+
+void UnkObj18B6D8::Start18B6D8(int a, int b)
+{
+    int ok;
+    if (mState56C == 0x32)
+    {
+        mPrev568 = mState56C;
+        mState56C = 0x2BC;
+        ok = 1;
+    }
+    else
+        ok = 0;
+    if (ok != 0)
+    {
+        mField554 = b;
+        mField558 = a;
+    }
+}
+
+void UnkObj18B6D8::Start18B710(int a, int b)
+{
+    int ok;
+    if (mState56C == 0x32)
+    {
+        mPrev568 = mState56C;
+        mState56C = 0x320;
+        ok = 1;
+    }
+    else
+        ok = 0;
+    if (ok != 0)
+    {
+        mField548 = a;
+        mField54C = b;
+    }
+}

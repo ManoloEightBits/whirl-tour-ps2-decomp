@@ -456,3 +456,13 @@ void func_001272F8(UnkObj1272C8 *arg0, f32 x, f32 y, f32 z)
     v->z = z;
 }
 
+void func_00183018(int, int, int, int, int); // 0x00183018
+
+// NON_MATCHING 8/13: the game copies `a` into $t0 (the fifth argument) first, before the other moves; ours does it
+// last (a local copy, `a + 0` and the order of the temporaries did not change it).
+#ifdef NON_MATCHING
+void func_00126540(int a, int b, int c)
+{
+    func_00183018(data_0025DC60, a, b, c, a);
+}
+#endif

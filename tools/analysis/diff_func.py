@@ -17,7 +17,8 @@ Usage:
    splits it: the text above is inserted before the function (inline helpers), the text below is
    the body. Prints one line per candidate: diff count and the offset of the first difference.
 
-With --apply, the best candidate (fewest differences, first on ties) is written into the source.
+With --apply, the best candidate (fewest differences, first on ties) is written into the source, but only
+when it has fewer differences than the body the file has now.
 """
 import argparse
 import json
@@ -200,6 +201,15 @@ def body_candidates(text, symbol, spec):
 def run_candidates(args, src_path, orig_text, texts, labels, game, game_base, addresses):
     """Build each full source text, print one line per candidate, and return the best index."""
     best, best_diffs = None, None
+    current = None
+    if args.apply:
+        # What the file does now, so that --apply never replaces a better body with a worse candidate.
+        try:
+            src_path.write_text(orig_text)
+            obj = verify.build(args.compilers, src_path, args.defines)
+            current = len(eval_function(obj, args.symbol, game, game_base, addresses)[4])
+        except Exception:
+            current = None
     try:
         for idx, (cand_text, label) in enumerate(zip(texts, labels), 1):
             src_path.write_text(cand_text)
@@ -217,9 +227,11 @@ def run_candidates(args, src_path, orig_text, texts, labels, game, game_base, ad
             print('Variant #%d: %s%s' % (idx, status, ('  -->  ' + label) if label else ''))
     finally:
         final = orig_text
-        if args.apply and best is not None:
+        if args.apply and best is not None and (current is None or best_diffs < current):
             final = texts[best - 1]
             print('Applied variant #%d (%d diffs) to %s' % (best, best_diffs, src_path.name))
+        elif args.apply and best is not None:
+            print('Kept the current body (%d diffs): no candidate is better (best %d)' % (current, best_diffs))
         src_path.write_text(final)
         verify.build(args.compilers, src_path, args.defines)
     return best

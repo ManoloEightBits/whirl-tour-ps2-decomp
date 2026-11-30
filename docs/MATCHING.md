@@ -256,4 +256,16 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **`IVP_*` cache-check helper pattern.** Loading `int limit = obj->mSub14->mField11C; UnkCache1FDA70 *c = obj->mCache40; if (c->mField00 < limit) func_001FD848(c, c);`
   keeps `limit` and `c` in the exact registers expected by `IVP_*` cache-checkers (`func_001FDA70`,
   `func_001FDAF8`, `func_00201F60`, `func_0021A140`, `func_00223198`).
-
+- **A jump-table `switch` that ends with a store and then `nop; jr $ra; nop`.** The game has a lone `nop`
+  before the final `jr $ra` after the last case's store (`UnkVal1C40F0::SetFloat1C40F0`, `OrBits1C4370`).
+  Wrapping the stores of the cases in `do { ... } while (0);` produces it (so does `while (1) { ...; break; }`),
+  and every case label 0..13 has to be written out (empty ones return) so GCC builds the table.
+- **Two stores in the order the game has them, not the order you would read.** When the diff shows only two
+  adjacent stores swapped (`Start18B6D8`: the game stores `+0x558` then `+0x554`, `Request191050`: `+0x34`
+  then `+0x3C`), write them in the other order in the source. GCC reverses a pair of independent stores.
+- **`if (cond) { ... }` that sets a flag and a second `if (flag)`** (`int ok; if (a == 0x32) { ...; ok = 1; }
+  else ok = 0; if (ok != 0) { ... }`) is what the game's `bne`/`daddu $v0, $zero` pair needs; a single `if`
+  compiles to `bnel` instead.
+- **An array element at `base + idx * stride + offset` where the game adds the offset after the multiply**
+  (`Request191050`: `mult`, then `addiu 0x80`): index through a byte pointer, `u8 *p = (u8 *)this + (idx * 0x1A00 + 0x80);`
+  `*(int *)(p + 4)`; an array member `mSlots80[idx].mState04` folds the `0x80` into the `lw` offset instead.

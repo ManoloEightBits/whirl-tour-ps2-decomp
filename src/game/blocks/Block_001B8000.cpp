@@ -570,3 +570,25 @@ int func_001BB4A0(UnkObj1BB4A0 *arg0, int arg1)
     return 0;
 }
 #endif
+
+// Table of 128 entries indexed by the second byte of a key; an empty entry falls back to mDefault08.
+struct UnkTable1BADD8
+{
+    char pad00[0x08];
+    int mDefault08;
+    int mEntries0C[128];
+
+    int Lookup1BADD8(int key); // 0x001BADD8
+};
+
+int UnkTable1BADD8::Lookup1BADD8(int key)
+{
+    int idx = (key >> 8) & 0xFF;
+    int r = mDefault08;
+    if (idx != 0)
+    {
+        int e = mEntries0C[idx - 0x80];
+        r = e != 0 ? e : r;
+    }
+    return r;
+}

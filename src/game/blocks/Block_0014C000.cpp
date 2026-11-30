@@ -606,3 +606,17 @@ void func_0014F858(UnkObj14EDD8 *arg0, int arg1, int arg2, int arg3)
         }
     }
 }
+
+struct UnkCallback14F128
+{
+    char pad00[0x14];
+    void (*mCallback14)(void *, int, int);
+
+    void CallIfSet14F128(int unused, int a, int b); // 0x0014F128
+};
+
+void UnkCallback14F128::CallIfSet14F128(int unused, int a, int b)
+{
+    if (mCallback14 != 0)
+        mCallback14(this, a, b);
+}

@@ -32,6 +32,10 @@ and can trip output filters.
 - `dump_data.py ADDR` for tables (vtables, jump tables, keyword tables), `coverage.py` and `docs/MAP.md`
   to choose what to work on, `gen_accessors.py --range A B --class C` to draft runs of trivial methods,
   `scratch_cc.py --regs` for register-allocation questions and `--cflag` for compiler-flag experiments.
+- New functions: `add_funcs.py <<'SPEC'` (`=== file Block_XXXXXXXX.cpp` + C++) appends them, compiles, registers
+  their symbols (the address is the hex suffix of the name: `PopBack1B64D0`) and prints `ok`/`FAIL n of m` per
+  function; on a compile error it restores the files. Then fix the `FAIL`s with `diff_func.py --bodies - --apply`,
+  which only keeps a candidate that beats the current body. Do not append text and edit `symbols.txt` by hand.
 - Batches: `draft_to_cpp.py plan|emit|fixcompile|syms|prune` turns sweep drafts without struct fields into
   C++ in the block files; `edit_funcs.py FILE <<'SPEC'` rewrites, drops or adds whole functions and
   declarations; `insert_methods.py` adds methods to a class in address order; `body_variants.py` writes
@@ -48,7 +52,7 @@ and can trip output filters.
    stores, a local pointer for a repeated address, `this` left in `$a0` (the callee is a method).
 4. If a few batches leave only register or scheduling differences, put the function under
    `#ifdef NON_MATCHING` with a note of what matches and what was tried, add it to `TODO.md`, and move on.
-5. `python3 tools/check_all.py`, then `python3 tools/progress.py --write`, update the README subsystem
+5. `python3 tools/check_all.py` (it also sorts `config/symbols.txt` by address), then `python3 tools/progress.py --write`, update the README subsystem
    table and `TODO.md`, and regenerate `docs/MAP.md` after a batch of matches.
 
 ## Rules

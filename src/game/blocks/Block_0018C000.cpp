@@ -247,3 +247,24 @@ void func_0018D600(UnkObj18CC70 *arg0)
     }
 }
 #endif
+
+// Clears the pending state unless bit 0 of the flags is set.
+struct UnkObj18E628
+{
+    char pad00[0x18];
+    int mFlags18;
+    char pad1C[0x08];
+    int mField24;
+
+    void Reset18E628(); // 0x0018E628
+};
+
+void UnkObj18E628::Reset18E628()
+{
+    if (!(mFlags18 & 1))
+    {
+        mField24 = 0;
+        mFlags18 &= ~0x10;
+        mFlags18 &= ~0x20;
+    }
+}

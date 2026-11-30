@@ -496,3 +496,59 @@ void func_001922B8(UnkObj1922B8 *arg0, f32 arg1)
     }
 }
 }
+
+// Slots of 0x1A00 bytes from +0x80; a request moves slot `idx` to a new action when the slot is in state 2.
+struct UnkSlot191050
+{
+    int mField00;
+    int mState04;
+    char pad08[0x19F8];
+};
+
+struct UnkObj191050
+{
+    char pad00[0x30];
+    int mAction30;
+    int mField34;
+    char pad38[0x04];
+    int mField3C;
+    char pad40[0x08];
+    int mSlot48;
+    char pad4C[0x34];
+    UnkSlot191050 mSlots80[1];
+
+    void Request191050(int idx); // 0x00191050
+    void Request191090(int idx); // 0x00191090
+    int NameEquals1910F0(int idx, const char *name); // 0x001910F0
+};
+
+void UnkObj191050::Request191050(int idx)
+{
+    u8 *p = (u8 *)this + (idx * 0x1A00 + 0x80);
+    if (*(int *)(p + 4) == 2)
+    {
+        mSlot48 = idx;
+        mAction30 = 0x1B;
+        mField3C = 0;
+        mField34 = 0;
+    }
+}
+
+void UnkObj191050::Request191090(int idx)
+{
+    u8 *p = (u8 *)this + (idx * 0x1A00 + 0x80);
+    if (*(int *)(p + 4) == 2)
+    {
+        mSlot48 = idx;
+        mAction30 = 0x1D;
+        mField3C = 0;
+        mField34 = 0;
+    }
+}
+
+#include "common/libc.h"
+
+int UnkObj191050::NameEquals1910F0(int idx, const char *name)
+{
+    return strcmp((const char *)this + (idx * 0x1A00 + 0x80) + 0x1901, name) == 0;
+}

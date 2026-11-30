@@ -997,3 +997,27 @@ void func_001BD228(void *arg0)
     list->mTailPtr08 = (UnkNode1BD228 *)list;
     list->mTail04 = 0;
 }
+
+// Rounds mPos24 up to a multiple of 1 << mShift18.
+struct UnkAlign1BF370
+{
+    char pad00[0x18];
+    int mShift18;
+    char pad1C[0x08];
+    int mPos24;
+
+    void AlignPos1BF370(); // 0x001BF370
+};
+
+// NON_MATCHING 10/12: the game keeps the shift count in $v0 and ours in $a2 (the same instructions otherwise);
+// loading the position first, naming the mask and the pad did not change it.
+#ifdef NON_MATCHING
+void UnkAlign1BF370::AlignPos1BF370()
+{
+    int size = 1 << mShift18;
+    int pos = mPos24;
+    int pad = size - (pos & (size - 1));
+    int add = (pad ^ size) == 0 ? 0 : pad;
+    mPos24 = pos + add;
+}
+#endif

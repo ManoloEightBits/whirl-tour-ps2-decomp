@@ -328,3 +328,41 @@ void func_001B7058(UnkObj1B7058 *arg0)
     arg0->mField06 = func_001C13D0(arg0->mField06);
 }
 #endif
+
+// A string with its length at +4 and its buffer at +8 (0x001B60A0, 0x001B64D0): removes the last character.
+struct UnkStr1B64D0
+{
+    int mField00;
+    int mLen04;
+    char *mBuf08;
+
+    int PopBack1B64D0(); // 0x001B64D0
+};
+
+struct UnkStrHolder1B60A0
+{
+    char pad00[0x10];
+    UnkStr1B64D0 *mStr10;
+
+    void PopBack1B60A0(); // 0x001B60A0
+};
+
+int UnkStr1B64D0::PopBack1B64D0()
+{
+    if (mLen04 > 0)
+    {
+        mLen04--;
+        mBuf08[mLen04] = 0;
+    }
+    return mLen04 == 0;
+}
+
+void UnkStrHolder1B60A0::PopBack1B60A0()
+{
+    UnkStr1B64D0 *s = mStr10;
+    if (s->mLen04 > 0)
+    {
+        s->mLen04--;
+        s->mBuf08[s->mLen04] = 0;
+    }
+}

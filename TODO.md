@@ -258,6 +258,9 @@ nothing about its field. Names have to come from evidence, roughly in this order
   96/111), `PhysicsDestroy1F21A8` (`0x001F21A8`, 70/97, VU0 `lqc2`/`sqc2`), `func_001F45C0`
   (`0x001F45C0`, 70/75, VU0 `lqc2`/`sqc2` + spill), `func_001F48E0` (`0x001F48E0`, VU0 `vmulx`/`vadd`).
 - `NextToken20CFF0` `0x0020CFF0`, 20/22 (`Block_0020C000.cpp`): `strtok` plus CR removal; the game loads `0xD` into `$a1` before copying the token pointer into `$v1`, ours the other way round (constant hoisting, a `char` temporary and `++p` did not change it).
+- `UnkAlign1BF370::AlignPos1BF370` `0x001BF370`, 10/12 (`Block_001BC000.cpp`): the shift count lives in `$v0` in the game and in `$a2` in ours.
+- `UnkTable12E600::Find12E600` `0x0012E600`, 11/16 (`Block_0012C000.cpp`): the count and the loop counter swap `$a2`/`$v1`.
+- `func_00126540` `0x00126540`, 8/13 (`Block_00124000.cpp`): `func_00183018(data, a, b, c, a)`; the game copies `a` into `$t0` first.
 - `ActionDesc_ParseXML` `0x00181D50`, 2/219 (`Block_00180000.cpp`): `daddu $a0, $v1, $zero` vs `andi $a0, $v1, 0xFFFF` on `u16++` array indexing.
 - `FELevelScreen::VirtSlot2` `0x0016B8A8` (`FEScreens.cpp`): register/scheduling diffs in `NON_MATCHING`.
 - `func_00113338` `0x00113338`, 4/282 (`Block_00110000.cpp`), `func_00119AF8` `0x00119AF8` (`Block_00118000.cpp`), `func_0013AF38` `0x0013AF38` (`Block_00138000.cpp`): small register/scheduling diffs under `#ifdef NON_MATCHING`.

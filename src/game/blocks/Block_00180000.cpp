@@ -646,3 +646,22 @@ int func_001830A0(UnkObj182F88 *arg0, int arg1)
     int a = func_0012CE38__FP12UnkObj12CE38i(arg0->mField440, arg1);
     return a + func_0012CE38__FP12UnkObj12CE38i(arg0->mField444, arg1);
 }
+
+struct UnkObj1820C0
+{
+    char pad00[0x20];
+    s16 mField20;
+    char pad22[0x06];
+    s16 mField28;
+    s16 mField2A;
+
+    void Init1820C0(const char *name, int v); // 0x001820C0
+};
+
+void UnkObj1820C0::Init1820C0(const char *name, int v)
+{
+    strncpy((char *)this, name, 0x20);
+    mField20 = v;
+    mField28 = 0;
+    mField2A = 0;
+}

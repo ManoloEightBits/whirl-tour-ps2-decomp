@@ -237,3 +237,80 @@ void func_001C42E8(UnkObj1C42E8 *arg0, u32 arg1, f32 x, f32 y, f32 z)
     }
     }
 }
+
+// Set a value by type id (0..13): only one id writes a float here.
+struct UnkVal1C40F0
+{
+    int mField00;
+    f32 mFloat04;
+    int mField08;
+    f32 mFloat0C;
+
+    void SetFloat1C40F0(u32 type, f32 v); // 0x001C40F0
+};
+
+void UnkVal1C40F0::SetFloat1C40F0(u32 type, f32 v)
+{
+    switch (type)
+    {
+    case 0:
+        mFloat04 = v;
+        return;
+    case 4:
+        do
+        {
+            mFloat0C = v;
+        } while (0);
+    case 1:
+    case 2:
+    case 3:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    default:
+        return;
+    }
+}
+
+struct UnkVal1C4370
+{
+    int mField00;
+    int mBits04;
+
+    void OrBits1C4370(u32 type, int v); // 0x001C4370
+};
+
+void UnkVal1C4370::OrBits1C4370(u32 type, int v)
+{
+    switch (type)
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        break;
+    case 10:
+        do
+        {
+            mBits04 |= v;
+        } while (0);
+        break;
+    case 11:
+    case 12:
+    case 13:
+        break;
+    }
+}
+

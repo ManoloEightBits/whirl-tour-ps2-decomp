@@ -477,3 +477,40 @@ void func_0012D0A0(UnkObj12D0A0 *arg0, int a, int b, int c, int d)
     arg0->mField0C = d;
 }
 
+// Finds the entry (0x200 bytes each) whose first word is `key`, in an array with its count next to it.
+struct UnkTable12E600
+{
+    char pad00[0x98];
+    int mCount98;
+    int mCount9C;
+    int *mEntries9C_A0;
+
+    int *Find12E600(int key); // 0x0012E600
+};
+
+// NON_MATCHING 11/16: the game keeps the count in $a2 and the loop counter in $v1; ours has them the other
+// way round (declaration order, `for (;;)`, `while (1)` and testing `n > i` did not change it).
+#ifdef NON_MATCHING
+int *UnkTable12E600::Find12E600(int key)
+{
+    if (key != 0)
+    {
+        int n = mCount9C;
+        int i = 0;
+        if (n > 0)
+        {
+            u8 *p = (u8 *)mEntries9C_A0;
+            for (;;)
+            {
+                i++;
+                if (*(int *)p == key)
+                    return (int *)p;
+                p += 0x80;
+                if (i >= n)
+                    break;
+            }
+        }
+    }
+    return 0;
+}
+#endif

@@ -719,3 +719,26 @@ void func_00143780(UnkParser *arg0, char *arg1, char *arg2)
     arg0->func_001C2C78("name", arg2);
     arg0->func_001C2C78("file", arg1);
 }
+
+// Adds `n` to the position, wrapping to 0x45010 when it passes 0x1E7FBF; returns the old position, or the
+// wrapped one.
+struct UnkObj142D38
+{
+    char pad00[0x2C];
+    int mPos2C;
+
+    int Advance142D38(int n); // 0x00142D38
+};
+
+int UnkObj142D38::Advance142D38(int n)
+{
+    int v = mPos2C;
+    int t = v + n;
+    mPos2C = t;
+    if (t > 0x1E7FBF)
+    {
+        mPos2C = 0x45010;
+        v = 0x45010;
+    }
+    return v;
+}
