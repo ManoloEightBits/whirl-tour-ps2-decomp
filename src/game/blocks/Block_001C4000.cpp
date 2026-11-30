@@ -3,7 +3,7 @@
 // Functions of 0x001C4000..0x001C7FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_001B4390(int, int, int); // 0x001B4390
+void QuatSlerp1B4390(int, int, int); // 0x001B4390
 
 // A size in bytes for each type 0..13 (8 for any other). The function list splits it after each
 // `jr $ra`; 0x001C4084..0x001C40AC are its cases.
@@ -38,12 +38,12 @@ int func_001C4058(int type)
 
 void func_001C4788(int arg0, int arg1, int arg2)
 {
-    func_001B4390(arg2, arg0 + 4, arg1 + 4);
+    QuatSlerp1B4390(arg2, arg0 + 4, arg1 + 4);
 }
 
 void func_001C4CE8(int arg0, int arg1, int arg2)
 {
-    func_001B4390(arg2, arg0 + 0x18, arg1 + 0x18);
+    QuatSlerp1B4390(arg2, arg0 + 0x18, arg1 + 0x18);
 }
 
 void func_001C4D18()
@@ -119,7 +119,7 @@ struct UnkObj1C4C38
     f32 mField04; // 0x04
 };
 
-void func_001C4C38(UnkObj1C4C38 *arg0, UnkObj1C4C38 *arg1, f32 *out, f32 t)
+void LerpField04_1C4C38(UnkObj1C4C38 *arg0, UnkObj1C4C38 *arg1, f32 *out, f32 t)
 {
     f32 a = arg0->mField04;
     *out = a + t * (arg1->mField04 - a);
@@ -375,7 +375,7 @@ struct Obj1C4508
     char pad00[4];
     float mField04;
 };
-int func_001C4508(Obj1C4508 *arg0, Obj1C4508 *arg1)
+int NearlyEqual1C4508(Obj1C4508 *arg0, Obj1C4508 *arg1)
 {
     if (fabsf(arg0->mField04 - arg1->mField04) < 0.0001f)
         return 1;

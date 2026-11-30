@@ -35,12 +35,12 @@ void func_001C03A0(void *arg0)
     MemFree1BD978(arg0);
 }
 
-int func_001C13A8(u32 arg0)
+int ByteSwap32_1C13A8(u32 arg0)
 {
     return (arg0 >> 0x18) | ((arg0 >> 8) & 0xFF00) | ((arg0 & 0xFF00) << 8) | (arg0 << 0x18);
 }
 
-int func_001C1428(u32 arg0)
+int ByteSwap32_1C1428(u32 arg0)
 {
     return (arg0 >> 0x18) | ((arg0 >> 8) & 0xFF00) | ((arg0 & 0xFF00) << 8) | (arg0 << 0x18);
 }
@@ -52,8 +52,8 @@ void func_001C38D0(char *arg0, char *arg1)
 
 void func_001BB128(int);         // 0x001BB128
 int func_001C0840(void *);       // 0x001C0840
-int func_001C13A8(unsigned int); // 0x001C13A8
-void func_001C13D0(int);         // 0x001C13D0
+int ByteSwap32_1C13A8(unsigned int); // 0x001C13A8
+void ByteSwap16_1C13D0(int);         // 0x001C13D0
 
 // UnkObj1C0E80 (0x001C0E80..0x001C10D0): no RTTI; its layout is the fields these methods use.
 struct UnkObj1C0E80
@@ -210,17 +210,17 @@ struct UnkObj1C3BA8
 
 void UnkObj1C3BA8::Method1C3BA8()
 {
-    func_001C13D0(mField14);
+    ByteSwap16_1C13D0(mField14);
 }
 
 void UnkObj1C3BA8::Method1C3BC8()
 {
-    func_001C13A8(mField10);
+    ByteSwap32_1C13A8(mField10);
 }
 
 int UnkObj1C3BA8::Method1C3BE8()
 {
-    return func_001C13A8(mFieldC) + 0x30;
+    return ByteSwap32_1C13A8(mFieldC) + 0x30;
 }
 
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are

@@ -58,7 +58,7 @@ void func_001BDEA8()
 {
 }
 
-void func_001BF600(void *dst, const void *src, unsigned int n)
+void MemCopy1BF600(void *dst, const void *src, unsigned int n)
 {
     memcpy(dst, src, n);
 }
@@ -96,7 +96,7 @@ int func_001BFFE8()
 }
 
 void MemFree1BD978(void *);      // 0x001BD978
-int func_001C13A8(unsigned int); // 0x001C13A8
+int ByteSwap32_1C13A8(unsigned int); // 0x001C13A8
 
 // UnkObj1BD3E8 (0x001BD3E8): no RTTI; its layout is the fields these methods use.
 struct UnkObj1BD3E8
@@ -116,16 +116,16 @@ int UnkObj1BD3E8::GetField4()
 struct UnkObj1BD870
 {
     char field_0x0[0x4];
-    int mField4;               // 0x4
+    int mFlags;               // 0x4
     int mField8;               // 0x8
     int mFieldC;               // 0xC
     int mField10;              // 0x10
     int mField14;              // 0x14
 
     void SetField14(int v); // 0x001BD870
-    void Method1BD878();       // 0x001BD878
-    void Method1BD888();       // 0x001BD888
-    void Method1BD8A0();       // 0x001BD8A0
+    void SetFlagBit0();       // 0x001BD878
+    void ClearFlagBit0();       // 0x001BD888
+    void ClearFlagBit1();       // 0x001BD8A0
     void Method1BD8B8();       // 0x001BD8B8
     int GetField8();           // 0x001BD8C8
     int GetField10();          // 0x001BD8D0
@@ -137,24 +137,24 @@ void UnkObj1BD870::SetField14(int v)
     mField14 = v;
 }
 
-void UnkObj1BD870::Method1BD878()
+void UnkObj1BD870::SetFlagBit0()
 {
-    mField4 |= 1;
+    mFlags |= 1;
 }
 
-void UnkObj1BD870::Method1BD888()
+void UnkObj1BD870::ClearFlagBit0()
 {
-    mField4 &= 0xFFFFFFFE;
+    mFlags &= 0xFFFFFFFE;
 }
 
-void UnkObj1BD870::Method1BD8A0()
+void UnkObj1BD870::ClearFlagBit1()
 {
-    mField4 &= 0xFFFFFFFD;
+    mFlags &= 0xFFFFFFFD;
 }
 
 void UnkObj1BD870::Method1BD8B8()
 {
-    mField4 |= 2;
+    mFlags |= 2;
 }
 
 int UnkObj1BD870::GetField8()
@@ -176,14 +176,14 @@ int UnkObj1BD870::GetFieldC()
 struct UnkObj1BD9F0
 {
     char field_0x0[0x4];
-    int mField4;         // 0x4
+    int mFlags;         // 0x4
 
-    int Method1BD9F0();  // 0x001BD9F0
+    int TestFlagBit0();  // 0x001BD9F0
 };
 
-int UnkObj1BD9F0::Method1BD9F0()
+int UnkObj1BD9F0::TestFlagBit0()
 {
-    return mField4 & 1;
+    return mFlags & 1;
 }
 
 // UnkObj1BDCE8 (0x001BDCE8): no RTTI; its layout is the fields these methods use.
@@ -218,7 +218,7 @@ int UnkObj1BEAD0::GetField8()
 struct UnkObj1BEC48
 {
     char field_0x0[0x4];
-    int mField4;          // 0x4
+    int mFlags;          // 0x4
     int mField8;          // 0x8
     int mFieldC;          // 0xC
     int mField10;         // 0x10
@@ -237,7 +237,7 @@ void UnkObj1BEC48::Method1BEC48()
     void *temp_a0;
     void *temp_a0_2;
 
-    temp_v1 = mField4;
+    temp_v1 = mFlags;
     if (temp_v1 & 1)
     {
         if (temp_v1 & 2)
@@ -280,9 +280,9 @@ struct UnkObj1BF4E8
 
 void UnkObj1BF4E8::Method1BF4E8()
 {
-    mField0 = func_001C13A8(mField0);
-    mField8 = func_001C13A8(mField8);
-    mField4 = func_001C13A8(mField4);
+    mField0 = ByteSwap32_1C13A8(mField0);
+    mField8 = ByteSwap32_1C13A8(mField8);
+    mField4 = ByteSwap32_1C13A8(mField4);
 }
 
 // UnkObj1BF6C8 (0x001BF6C8): no RTTI; its layout is the fields these methods use.
@@ -534,15 +534,15 @@ int func_001BE460(int arg0, int arg1)
         {
             int ver = hdr->mField04;
             int count = hdr->mField08;
-            hdr->mField00 = func_001C13A8(hdr->mField00);
-            hdr->mField04 = func_001C13A8(hdr->mField04);
-            hdr->mField08 = func_001C13A8(hdr->mField08);
-            hdr->mField0C = func_001C13A8(hdr->mField0C);
-            hdr->mField10 = func_001C13A8(hdr->mField10);
+            hdr->mField00 = ByteSwap32_1C13A8(hdr->mField00);
+            hdr->mField04 = ByteSwap32_1C13A8(hdr->mField04);
+            hdr->mField08 = ByteSwap32_1C13A8(hdr->mField08);
+            hdr->mField0C = ByteSwap32_1C13A8(hdr->mField0C);
+            hdr->mField10 = ByteSwap32_1C13A8(hdr->mField10);
             u32 *a = &hdr->mField14;
             if (ver > 0x10001)
             {
-                hdr->mField14 = func_001C13A8(hdr->mField14);
+                hdr->mField14 = ByteSwap32_1C13A8(hdr->mField14);
                 a = (u32 *)((u8 *)hdr + 0x18);
             }
             u32 *p = a;
@@ -551,9 +551,9 @@ int func_001BE460(int arg0, int arg1)
                 do
                 {
                     count--;
-                    p[0] = func_001C13A8(p[0]);
-                    p[2] = func_001C13A8(p[2]);
-                    p[1] = func_001C13A8(p[1]);
+                    p[0] = ByteSwap32_1C13A8(p[0]);
+                    p[2] = ByteSwap32_1C13A8(p[2]);
+                    p[1] = ByteSwap32_1C13A8(p[1]);
                     p += 3;
                 } while (count != 0);
             }
