@@ -27,7 +27,14 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   the 33 + 7 easy ones with `draft_to_cpp.py` (14 convert as they are, 26 read struct fields), then the
   `diff` ones above 0.75, then the typed fixes for the pointer and `sp` errors in bulk; `malloc`
   (`0x0022E8E0`) is a one-call wrapper of `_impure_ptr` (declare the variable instead of `*(s32 *)`).
-  **Fan-out 2026-11-30 (three agents):** 28 + 26 game functions with drafts >= 0.9 in `0x100000..0x150000` and
+  **Fan-out 2 (2026-11-30, four agents):** +31 (`0x100000..0x150000`, including `0x0014BBB0` and the five that were
+  not tried), +40 (`0x150000..0x1C62CF`), +60 in the runtime (`0x0023BD30`, the `0x1000xxxx` accesses, libc
+  wrappers) and ~120 field names from the keyword tables (`UnkScooterParams1C0` 66 fields, `ScriptParams.h`,
+  `ParseAftermatch13AF38`). Left: the 0.75-0.90 drafts of the game are mostly untouched; about 25 runtime
+  functions need an `sd` prologue in 16-byte slots that no compiler flag gives (MATCHING.md); `func_00167FB8` and
+  the level-loader parsers `0x00127848..0x0012BBB0` are still unnamed; the section of each repeated scooter key
+  (`acc`, `accmax`, `speedmax`, `startacc`).
+  **Fan-out 1 (2026-11-30, three agents):** 28 + 26 game functions with drafts >= 0.9 in `0x100000..0x150000` and
   `0x150000..0x1C62CF`, and ~66 in the runtime once it was found to be built with `ee-gcc2.95.3-136`
   (docs/MATCHING.md). Left in `NON_MATCHING` with notes: game `0x00141420`, `0x00141280`, `0x0014BBB0`,
   `0x0014EFB8`, `0x00135AE8`, `0x00135D98`, `0x00130AD0`, `0x0010BFA0`, `0x001C3A00`, `0x0016FC78`,

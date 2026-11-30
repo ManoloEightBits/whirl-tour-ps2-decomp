@@ -343,3 +343,33 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   (`lui`/`ori`/`lw`: `0x002457B8`, `0x00245798`, `0x002456C8`) stay unmatched until a form is found.
 - **Tool pitfalls.** `diff_func --bodies` takes only the text between the braces. `add_funcs.py` adds an alias
   symbol when a declaration differs from an existing one.
+
+## Patterns from the second fan-out (2026-11-30)
+
+- **Virtual delete.** A local class with 4 dummy virtuals (vptr at +4) or 6 (vptr at +0) before
+  `virtual ~X();` makes `delete p` emit the game's `lh adj / lw fn / a1=3 / a2=obj` call; the slot offset is
+  8 x (dummies + 1) (`0x0014BBB0`, `0x00148ED0`, `0x001190B8`).
+- **Operand order.** `arg0 + (arg1 << 2) + 8` gives `addu $a0, $a0, $a1`; `arg1 * 4` swaps the operands. A
+  local before an addition (`int a = x * K + C; return y + a;`) fixed four more (`0x00190BA8`, `0x00196618`,
+  `0x001B29A0`, `0x001B9260`). `data[idx++] = v` matches where `data[idx] = v; idx += 1;` does not.
+- **Post-increment return.** `unsigned short f(S *s) { return s->u16++; }` gives the game's `andi` plus `sh` in
+  the delay slot (`0x001AF578`). An `int` return type for `t == 0xFF ? -1 : t` gave `xori`/`movz`; `u8` did not.
+- **`asm("");` as a barrier** after a group of zero stores keeps the game's store order (`0x001B9350`,
+  `0x0018B968`); a trailing one fixed the frame setup of `0x002415E8`.
+- **Global address.** `unsigned *p = &g;` before an if/else puts the `lui` in the `beq` delay slot
+  (`0x001A4DD8`). A `volatile int *` to `0x1000xxxx` gives the game's `lui`/`ori` addressing.
+- **Forwarded calls.** A callee whose first argument is not set up takes `$a0` as it is
+  (`func_001ACF28(arg0, 1, 1.0f)`); a call with one float argument is `f(0.0f)`; a pass-through wrapper needs a
+  one-argument parameter, not `(void)` (`0x0014F180`). A short read and written back around a call is
+  `lhu`/`sh`. Reload after a store: `do { p->f->x = ...; } while (0)` around the one store (`0x00142C78`).
+- **Flag chains.** An if-chain ending in `if (f & 0x40) return a; return b;` matched; the nested form did not.
+  A plain `while` matched where the goto form of the loop failed (`0x00250EE8`); one `||` chain with `== 0`
+  matched `0x0023BD30`.
+- **64-bit stores.** A 64-bit store next to a `sw` needs the source order reversed; `s64` is `long`, not
+  `long long` (which gets 16-byte alignment and `sq`). `(x << 32) >> 32` is folded away by the compiler.
+- **Blocker, runtime prologues.** The runtime saves s-registers with `sd` in 16-byte slots (`s0` at 0, `ra` on
+  top). -136 emits `sq` with `ra` at the bottom, -114 uses `sq`, and `-fopt-stack` gives `sd` in 8-byte slots:
+  no flag reproduces it, so about 25 runtime functions that save s-registers cannot match yet (`0x0022D030`).
+- **Symbols.** When a function's declaration differs from its symbol (a `__FPv` placeholder against the real
+  signature), keep both names in `config/symbols.txt`; a caller declared with the old one is otherwise kept as
+  assembly by `rebuild.py` ("has no address in config/symbols.txt").

@@ -233,7 +233,7 @@ extern UnkKeyword data_0025E3B8[]; // 0x0025E3B8
 
 #ifdef NON_MATCHING
 // 0x0013AF38: 119 of 191 diffs — $s1/$s2 swap (parser vs arg1) and 3 insns.
-void ParseObjectDef13AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
+void ParseAftermatch13AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
 {
     char sp0[0x40];
     char sp40[0x40];

@@ -19,7 +19,7 @@
 //   0x00119FB0  ParseCharSounds119FB0   "/charsounds"
 //   0x001206F8  ParseScooter1206F8      "/scooter"      UnkScooterParams1C0 (Scooter.h)
 //   0x00126760  ParseObject126760       "/object"       (a method: its object is arg0)
-//   0x0013AF38  ParseAftermatch13AF38   "/aftermatch"   (symbol ParseObjectDef13AF38, Block_00138000.cpp)
+//   0x0013AF38  ParseAftermatch13AF38   "/aftermatch"   (symbol ParseAftermatch13AF38, Block_00138000.cpp)
 //   0x00143898  ParseEffects143898      "effects"/"effect"
 //   0x00143AB8  ParseSoundDef143AB8     keys name, sound, radius, retrigger
 //   0x00158FD0  ParseAttack158FD0       "/attack"       (throwobjects, sprayvisuals, quakevisuals)
