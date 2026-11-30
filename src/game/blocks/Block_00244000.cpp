@@ -101,8 +101,7 @@ int func_002452A0()
 // 0x002456C8: 8 of 8 words differ
 void func_002456C8()
 {
-    *(int *)0x10003810 = 1;
-    *(int *)0x10003820 = 6;
+volatile int *a = (volatile int *)0x10003810; *a = 1; volatile int *b = (volatile int *)0x10003820; *b = 6;
 }
 #endif
 
@@ -133,21 +132,10 @@ block_7:
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x00245758: 17 of 17 words differ
 int func_00245758()
 {
-    int var_v0;
-
-    var_v0 = 0;
-    if (func_002457C8() == 1)
-    {
-        var_v0 = 1;
-        *(int *)0x10003810 = 8;
-    }
-    return var_v0;
+if (func_002457C8() == 1) { volatile int *p = (volatile int *)0x10003810; *p = 8; return 1; } return 0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00245798: 5 of 8 words differ
@@ -165,27 +153,19 @@ int func_002457B8()
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x002457C8: still differs from the game.
 int func_002457C8()
 {
-    int temp_a0;
-
-    temp_a0 = *(int *)0x10003800;
-    if (!(temp_a0 & 3))
-    {
-        return 0;
-    }
-    if (temp_a0 & 0x700)
-    {
-        return 1;
-    }
-    if (temp_a0 & 0xC)
-    {
-        return 2;
-    }
-    return !(temp_a0 & 0x3000) ? 4 : 3;
+volatile int *p = (volatile int *)0x10003800; int a = *p; if (!(a & 3)) { return 0; } if (a & 0x700) { return 1; } if (a & 0xC) { return 2; } return (a & 0x3000) ? 3 : 4;
 }
-#endif
 
 // touch
+
+int func_00245AF8()
+{
+    volatile int *p = (volatile int *)0x10003C00;
+    int a = *p;
+    if (!(a & 3)) { return 0; }
+    if (a & 0x700) { return 1; }
+    if (a & 0xC) { return 2; }
+    return (a & 0x3000) ? 3 : 4;
+}

@@ -81,24 +81,15 @@ struct UnkObj23BD30
     int mField04;            // 0x04
 };
 
-#ifdef NON_MATCHING
-// 7 of 11 instructions differ: the game keeps a shared 'return 0' exit and tests the flag with andi/bnez
-// (ours emits xori+andi). Tried nested ifs, early returns, goto, return of the flag.
-// 0x0023BD30
 int func_0023BD30(UnkObj23BD30 *arg0)
 {
-    UnkObj23BD30Sub *sub = arg0->mSub00;
-    if (sub == 0 || arg0->mField04 != sub->mField18)
-    {
-        return 0;
-    }
-    if (sub->mField10 & 1)
-    {
-        return 1;
-    }
+UnkObj23BD30Sub *sub = arg0->mSub00;
+if ((sub == 0) || (arg0->mField04 != sub->mField18) || ((sub->mField10 & 1) == 0))
+{
     return 0;
 }
-#endif
+return 1;
+}
 
 struct UnkRing23A490
 {

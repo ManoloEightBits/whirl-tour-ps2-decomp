@@ -73,18 +73,10 @@ int func_002509A0()
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x00250EE8: still differs from the game.
 void func_00250EE8()
 {
-loop_3:
-    if (func_002507D0(1) != 0)
-    {
-        func_002506B8(8);
-        goto loop_3;
-    }
+while (func_002507D0(1) != 0) { func_002506B8(8); }
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00250F20: 60 of 63 words differ

@@ -297,3 +297,8 @@ void **func_0022D540(void **arg0)
     *arg0 = data_002AE4F0;
     return arg0;
 }
+
+extern "C" void __builtin_delete(void *);
+void func_0022B228(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
+
+void func_0022B2C0(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }

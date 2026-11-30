@@ -111,3 +111,30 @@ block_7:
 }
 #endif
 
+void func_00236FD8();
+void func_0023A088();
+void func_00230CD0() { func_00236FD8(); }
+void func_00231278() { func_0023A088(); }
+
+int func_00230700() { UnkReent *r = _impure_ptr; int v = r->mField58 * 0x41C64E6D + 0x3039; r->mField58 = v; return v & 0x7FFFFFFF; }
+
+void func_00230760(UnkReent *, int, int);
+void func_00230F38(UnkReent *, int, int);
+void func_00230FC8(UnkReent *, int);
+void func_002310B8(UnkReent *, int);
+void func_00230EC8(UnkReent *);
+int func_00232138(UnkReent *, int, int);
+void func_002330B8(int, int, int);
+void func_0022AB98(int);
+int func_00233038(int, int);
+void func_00235B18(int, int);
+struct UnkObj231550 { char pad00[0x0E]; short mField0E; char pad10[0x44]; int mField54; };
+void func_00230730(int a, int b) { func_00230760(_impure_ptr, a, b); }
+void func_00231198(int a, int b) { func_00230F38(_impure_ptr, a, b); }
+void func_00231170(int a) { func_00230FC8(_impure_ptr, a); }
+void func_002311F0(int a) { func_002310B8(_impure_ptr, a); }
+void func_002311C8() { func_00230EC8(_impure_ptr); }
+int func_00233038(int a, int b) { return func_00232138(_impure_ptr, a, b); }
+void func_00233068(int a, int b) { func_0022AB98(func_00233038(a, b)); }
+void func_00233090(int a, int b) { func_002330B8(a, b, (int)_impure_ptr + 0x5C); }
+void func_00231550(UnkObj231550 *o) { func_00235B18(o->mField54, o->mField0E); }
