@@ -153,27 +153,19 @@ int func_002457B8()
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x002457C8: still differs from the game.
 int func_002457C8()
 {
-    int temp_a0;
-
-    temp_a0 = *(int *)0x10003800;
-    if (!(temp_a0 & 3))
-    {
-        return 0;
-    }
-    if (temp_a0 & 0x700)
-    {
-        return 1;
-    }
-    if (temp_a0 & 0xC)
-    {
-        return 2;
-    }
-    return !(temp_a0 & 0x3000) ? 4 : 3;
+volatile int *p = (volatile int *)0x10003800; int a = *p; if (!(a & 3)) { return 0; } if (a & 0x700) { return 1; } if (a & 0xC) { return 2; } return (a & 0x3000) ? 3 : 4;
 }
-#endif
 
 // touch
+
+int func_00245AF8()
+{
+    volatile int *p = (volatile int *)0x10003C00;
+    int a = *p;
+    if (!(a & 3)) { return 0; }
+    if (a & 0x700) { return 1; }
+    if (a & 0xC) { return 2; }
+    return (a & 0x3000) ? 3 : 4;
+}

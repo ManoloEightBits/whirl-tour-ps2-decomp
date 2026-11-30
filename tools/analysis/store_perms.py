@@ -2,7 +2,7 @@
 """Try every order of a function's run of simple statements through diff_func.py.
 
 Usage:
-  store_perms.py FILE.cpp NAME [--max-n 6] [--apply] [--wraps]
+  store_perms.py FILE.cpp NAME [--max-n 6] [--skip K] [-D NON_MATCHING] [--apply] [--wraps]
 
 NAME is the source name of the function (`func_001C0F40`, `Player::Foo`) or its mangled symbol. The tool
 finds its body, takes the longest run of one-line statements that end in `;` and are not `return`/`goto`/`break`
@@ -12,7 +12,9 @@ one that beats the current body is kept. ee-gcc 2.95.3 schedules stores by sourc
 pressure, so a setter whose stores come out in another order than the game's is solved by the order they
 are written in (docs/MATCHING.md, store-order rule). --wraps also tries a `do { } while (0)` around the whole
 run for each order. Typical use: a function that `diff_func.py` reports as 'registers differ' or '5 of 6
-instructions differ' with the same stores in another order.
+instructions differ' with the same stores in another order. --skip K keeps the first K statements of the run in place
+and permutes only the rest (a prologue of loads and stores that must stay first, then 4 zero stores to order);
+-D passes a define to diff_func.py (a function under `#ifdef NON_MATCHING`).
 """
 import argparse
 import itertools
@@ -81,6 +83,8 @@ def main():
     ap.add_argument('--max-n', type=int, default=6)
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--wraps', action='store_true')
+    ap.add_argument('--skip', type=int, default=0, help='keep the first K statements of the run fixed')
+    ap.add_argument('-D', dest='defines', action='append', default=[])
     args = ap.parse_args()
     path = Path(args.file)
     text = path.read_text()
@@ -90,6 +94,7 @@ def main():
         return 2
     body = text[span[0]:span[1]].strip('\n').split('\n')
     a, b = longest_run(body)
+    a += args.skip
     n = b - a
     if n < 2 or n > args.max_n:
         print('store_perms: longest run of simple statements has %d (need 2..%d)' % (n, args.max_n),
@@ -105,6 +110,8 @@ def main():
             cands.append('\n'.join(body[:a] + [ind + 'do {'] + mid + [ind + '} while (0);'] + body[b:]))
     sep = '\n---\n'
     cmd = [sys.executable, str(DIFF), str(path), mangled(args.name), '--bodies', '-']
+    for d in args.defines:
+        cmd += ['-D', d]
     if args.apply:
         cmd.append('--apply')
     r = subprocess.run(cmd, input=sep.join(cands), capture_output=True, text=True)

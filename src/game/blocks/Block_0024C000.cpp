@@ -178,3 +178,25 @@ UnkSub24C0F0 *s = a->mSub40; s->mField70 = 1; s->mField78 = b;
 void func_0024C078(UnkObj24C0F0 *a) {
 UnkSub24C0F0 *s = a->mSub40; s->mField70 = 0; s->mField78 = 0;
 }
+
+struct UnkSub24BDE0 { char pad00[0xB0]; int mFieldB0; char padB4[0x24]; int mFieldD8; int mFieldDC; int mFieldE0; int mFieldE4; };
+struct UnkObj24BDE0 { char pad00[0x40]; UnkSub24BDE0 *mSub40; };
+void func_0024C1C0(UnkObj24BDE0 *);
+void func_0024BDE0(UnkObj24BDE0 *a, int b, int c)
+{
+UnkSub24BDE0 *s = a->mSub40; int v = (b & 0x0FFFFFFF) | 0x20000000; s->mFieldB0 = 1; s->mFieldD8 = v; s->mFieldE4 = c; s->mFieldE0 = 0; s->mFieldDC = 0; func_0024C1C0(a);
+}
+void func_0024BE28(UnkObj24BDE0 *a, int b, int c)
+{
+UnkSub24BDE0 *s = a->mSub40; int v = (b & 0x0FFFFFFF) | 0x20000000; s->mFieldE4 = c; s->mFieldD8 = v; s->mFieldB0 = 0; s->mFieldE0 = 0; s->mFieldDC = 0; func_0024C1C0(a);
+}
+struct UnkEnt24BFC0 { int mField00; int mField04; };
+struct UnkSub24BFC0 { char pad00[0x0C]; UnkEnt24BFC0 mEnt0C[1]; };
+struct UnkObj24BFC0 { char pad00[0x40]; UnkSub24BFC0 *mSub40; };
+#ifdef NON_MATCHING
+// 0x0024BFC0: 5 of 9 words differ: the game forms s+0xC and s+i*8 from the sub pointer in two registers (v1/v0); every address form tried folds to one base
+int func_0024BFC0(UnkObj24BFC0 *a, int i, int c, int d)
+{
+char *s = (char *)a->mSub40; int off = i * 8; int *p = (int *)(s + 0xC + off); ((int *)(s + off))[4] = d; int old = *p; *p = c; return old;
+}
+#endif

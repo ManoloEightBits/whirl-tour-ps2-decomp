@@ -111,3 +111,11 @@ struct UnkReent;
 extern UnkReent *_impure_ptr;
 void func_0022EB70(UnkReent *, int);
 void func_0022E8E0(int n) { func_0022EB70(_impure_ptr, n); }
+
+extern char data_002AE370[];
+extern "C" void __builtin_delete(void *);
+void func_0022D478(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
+void func_0022D510(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
+void func_0022CF58(int *a, int f) { a[1] = (int)data_002AE508; if (f & 1) __builtin_delete(a); }
+void func_0022D010(int *a, int b) { if (a != 0) { a[0] = b; a[1] = (int)data_002AE4C0; } }
+int func_0022B200(int *a) { int *p = (int *)(*(int (**)(int *))((char *)*(int **)a + 4))(a); return *p; }
