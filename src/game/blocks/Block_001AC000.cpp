@@ -69,7 +69,7 @@ void UnkObj1AD5F8::Method1AD5F8()
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-int func_001AF590(f32 *arg0, f32 *arg1)
+int CompareFloat1AF590(f32 *arg0, f32 *arg1)
 {
     return (int) (*arg0 - *arg1);
 }
@@ -134,7 +134,7 @@ f32 func_001AF368(u8 *arg0, u16 *arg1, int arg2, int arg3)
     return sp0;
 }
 
-int func_001AF590(f32 *, f32 *); // 0x001AF590
+int CompareFloat1AF590(f32 *, f32 *); // 0x001AF590
 extern "C" void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 
 struct UnkObj1AF5B0
@@ -145,10 +145,10 @@ struct UnkObj1AF5B0
     u16 mField0C; // 0x0C
 };
 
-void func_001AF5B0(void *arg0)
+void SortEntries1AF5B0(void *arg0)
 {
     UnkObj1AF5B0 *obj = (UnkObj1AF5B0 *)arg0;
-    qsort((char *)arg0 + 0x10, obj->mField0C, obj->mField01 * 4, (int (*)(const void *, const void *))func_001AF590);
+    qsort((char *)arg0 + 0x10, obj->mField0C, obj->mField01 * 4, (int (*)(const void *, const void *))CompareFloat1AF590);
 }
 
 extern "C" int func_0024B260(void *, void *, int); // 0x0024B260

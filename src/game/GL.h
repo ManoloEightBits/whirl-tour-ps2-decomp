@@ -51,6 +51,115 @@
 #define GL_LIGHT1              0x4001
 #define GL_LIGHT2              0x4002
 
+/* The render state at 0x00267140 (both glXxx files use it). Field names come from what the glXxx
+   functions store in them. */
+union GLColorWord
+{
+    int i;
+    f32 f;
+};
+
+struct GLTexture
+{
+    int mName;
+    int mWidth04;       // 0x04
+    int mHeight08;      // 0x08
+    int mLogW0C;        // 0x0C
+    int mLogH10;        // 0x10
+    int mFormat14;      // 0x14
+    const void *mData18; // 0x18
+    int mMinFilter;       // 0x1C
+    int mMagFilter;       // 0x20
+    int mWrapS;       // 0x24
+    int mWrapT;       // 0x28
+    char field_0x2C[0xC];
+    int mField38;       // 0x38
+    int mField3C;       // 0x3C
+    int mField40;       // 0x40
+    int mField44;       // 0x44
+};
+
+struct GLState
+{
+    char field_0x0[0x70];
+    f32 mAmbientR;     // 0x70: GL_LIGHT_MODEL_AMBIENT r
+    f32 mAmbientG;     // 0x74: GL_LIGHT_MODEL_AMBIENT g
+    f32 mAmbientB;     // 0x78: GL_LIGHT_MODEL_AMBIENT b
+    f32 mAmbientA;     // 0x7C: GL_LIGHT_MODEL_AMBIENT a
+    char field_0x80[0x540];
+    int mMatrixMode;      // 0x5C0: matrix mode (GL_MODELVIEW / GL_PROJECTION)
+    Mat4x4f *mProjectionTop; // 0x5C4: projection stack top
+    Mat4x4f *mModelviewTop; // 0x5C8: modelview stack top
+    int mField5CC;      // 0x5CC
+    int mBeginActive;      // 0x5D0
+    int mScreenWidth;      // 0x5D4
+    int mScreenHeight;      // 0x5D8
+    void *mBeginVerts;    // 0x5DC
+    int mField5E0;      // 0x5E0
+    int mVertexCount;      // 0x5E4: vertex count
+    f32 mTexS;      // 0x5E8: texcoord s
+    f32 mTexT;      // 0x5EC: texcoord t
+    f32 mTexR;      // 0x5F0: texcoord r
+    GLColorWord mColorR; // 0x5F4
+    GLColorWord mColorG; // 0x5F8
+    GLColorWord mColorB; // 0x5FC
+    GLColorWord mColorA; // 0x600
+    s8 mClearR;     // 0x604: clear color r
+    s8 mClearG;     // 0x605: clear color g
+    s8 mClearB;     // 0x606: clear color b
+    s8 mClearA;     // 0x607: clear color a
+    unsigned int mPrimitiveMode; // 0x608: primitive mode
+    const void *mVertexPointer; // 0x60C: vertex pointer
+    const void *mTexCoordPointer; // 0x610: texcoord pointer
+    const void *mColorPointer; // 0x614: color pointer
+    int mVertexSize;         // 0x618: vertex size
+    int mTexCoordSize;         // 0x61C: texcoord size
+    int mColorSize;         // 0x620: color size
+    GLTexture *mCurrentTexture;  // 0x624
+    int mBoundTexture;         // 0x628
+    int mTextureCount;         // 0x62C
+    GLTexture mTextures[1000]; // 0x630
+    int mFogEnabled;    // 0x11F70: GL_FOG
+    int mTexture2DEnabled;    // 0x11F74: GL_TEXTURE_2D
+    int mAlphaTestEnabled;    // 0x11F78: GL_ALPHA_TEST
+    int mDepthTestEnabled;    // 0x11F7C: GL_DEPTH_TEST
+    int mBlendEnabled;    // 0x11F80: GL_BLEND
+    int mScissorTestEnabled;    // 0x11F84: GL_SCISSOR_TEST
+    int mPolygonOffsetEnabled;    // 0x11F88: GL_POLYGON_OFFSET_FILL
+    int mLightingEnabled;    // 0x11F8C: GL_LIGHTING
+    int mLight0Enabled;    // 0x11F90: GL_LIGHT0
+    int mLight1Enabled;    // 0x11F94: GL_LIGHT1
+    int mLight2Enabled;    // 0x11F98: GL_LIGHT2
+    int mDepthMask;  // 0x11F9C
+    unsigned int mBlendDst; // 0x11FA0
+    int mField11FA4;  // 0x11FA4
+    int mBlendMode;  // 0x11FA8
+    int mAlphaFunc;  // 0x11FAC: alpha func
+    int mAlphaRef;  // 0x11FB0: alpha ref
+    int mTexCoordArrayEnabled;  // 0x11FB4: GL_TEXTURE_COORD_ARRAY
+    int mColorArrayEnabled;  // 0x11FB8: GL_COLOR_ARRAY
+    int mVertexArrayEnabled;  // 0x11FBC: GL_VERTEX_ARRAY
+    int mViewportX;  // 0x11FC0: viewport x
+    int mViewportY;  // 0x11FC4: viewport y
+    int mViewportWidth;  // 0x11FC8: viewport w
+    int mViewportHeight;  // 0x11FCC: viewport h
+    int mScissorX;  // 0x11FD0: scissor x
+    int mScissorY;  // 0x11FD4: scissor y
+    int mScissorWidth;  // 0x11FD8: scissor w
+    int mScissorHeight;  // 0x11FDC: scissor h
+    f32 mPolygonOffsetFactor;  // 0x11FE0: polygon offset factor
+    f32 mPolygonOffsetUnits;  // 0x11FE4: polygon offset units
+    char field_0x11FE8[0x10];
+    const void *mDefaultTexturePixels; // 0x11FF8
+    char field_0x11FFC[0x4];
+    int mTexGenS;  // 0x12000
+    int mTexGenT;  // 0x12004
+    int mTexGenR;  // 0x12008
+    int mTexGenQ;  // 0x1200C
+};
+
+extern GLState data_00267140;
+
 /* Immediate mode: glBegin starts a primitive in the vertex buffer (0x002670A0), glVertex3f appends a
    0x30-byte vertex with the current texture coordinate and colour (glTexCoord2f, glColor3f/4f; colours
    are kept scaled to the GS range 0..128) and glEnd sends it. glPushMatrix/glPopMatrix move the stack

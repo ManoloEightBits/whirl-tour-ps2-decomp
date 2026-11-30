@@ -7,19 +7,19 @@
 
 int func_001B9D98();        // 0x001B9D98
 void MemFree1BD978(void *); // 0x001BD978
-void func_001C11D8();       // 0x001C11D8
-void func_001C1450(int);    // 0x001C1450
+void ByteSwap4Words1C11D8();       // 0x001C11D8
+void ByteSwap3Words1C1450(int);    // 0x001C1450
 
 void func_001B81C8(int arg0)
 {
-    func_001C11D8();
-    func_001C1450(arg0 + 0x10);
+    ByteSwap4Words1C11D8();
+    ByteSwap3Words1C1450(arg0 + 0x10);
 }
 
 void func_001B9160(int arg0)
 {
-    func_001C11D8();
-    func_001C1450(arg0 + 0x10);
+    ByteSwap4Words1C11D8();
+    ByteSwap3Words1C1450(arg0 + 0x10);
 }
 
 void func_001B9240(void *arg0)
@@ -166,7 +166,7 @@ void func_001B92F8(char *dst, const char *a, const char *b, const char *c)
     func_00151D70(dst, c);
 }
 
-void func_001BBB58(const char *s)
+void SetStr27B538(const char *s)
 {
     data_0027B538[0] = 0;
     if (s != 0)
@@ -175,7 +175,7 @@ void func_001BBB58(const char *s)
     }
 }
 
-void func_001BBB88(const char *s)
+void SetStr27B5B8(const char *s)
 {
     data_0027B5B8[0] = 0;
     if (s != 0)
@@ -184,7 +184,7 @@ void func_001BBB88(const char *s)
     }
 }
 
-void func_001BBBB8(const char *s)
+void SetStr27B638(const char *s)
 {
     data_0027B638[0] = 0;
     if (s != 0)
@@ -209,7 +209,7 @@ int func_001BBE20()
     return ok;
 }
 
-int func_001C1428(u32); // 0x001C1428
+int ByteSwap32_1C1428(u32); // 0x001C1428
 
 struct UnkObj1B8108
 {
@@ -221,8 +221,8 @@ struct UnkObj1B8108
 
 void UnkObj1B8108::ByteSwap1B8108()
 {
-    mField00 = func_001C1428(mField00);
-    mField04 = func_001C1428(mField04);
+    mField00 = ByteSwap32_1C1428(mField00);
+    mField04 = ByteSwap32_1C1428(mField04);
 }
 
 void func_001BDCA0(void *); // 0x001BDCA0
@@ -302,9 +302,9 @@ void UnkObj1B9B30::Method1B9B30(int count, void *buf)
     memset(buf, 0, count * 4);
 }
 
-int func_001C13A8(u32);          // 0x001C13A8
-extern "C" f32 func_001C13E8(f32); // 0x001C13E8
-int func_001C1428(u32);          // 0x001C1428
+int ByteSwap32_1C13A8(u32);          // 0x001C13A8
+extern "C" f32 ByteSwapFloat1C13E8(f32); // 0x001C13E8
+int ByteSwap32_1C1428(u32);          // 0x001C1428
 
 struct UnkPair1B8040
 {
@@ -333,16 +333,16 @@ void func_001B8040(UnkObj1B8040 *arg0)
         do
         {
             i++;
-            p->mField00 = func_001C1428(p->mField00);
-            p->mField04 = func_001C1428(p->mField04);
+            p->mField00 = ByteSwap32_1C1428(p->mField00);
+            p->mField04 = ByteSwap32_1C1428(p->mField04);
             p++;
         } while (i < arg0->mCount48);
     }
-    arg0->mField40 = func_001C13E8(arg0->mField40);
-    arg0->mField44 = func_001C13E8(arg0->mField44);
-    arg0->mField50 = func_001C1428(arg0->mField50);
-    arg0->mCount48 = func_001C13A8(arg0->mCount48);
-    arg0->mField4C = func_001C13A8(arg0->mField4C);
+    arg0->mField40 = ByteSwapFloat1C13E8(arg0->mField40);
+    arg0->mField44 = ByteSwapFloat1C13E8(arg0->mField44);
+    arg0->mField50 = ByteSwap32_1C1428(arg0->mField50);
+    arg0->mCount48 = ByteSwap32_1C13A8(arg0->mCount48);
+    arg0->mField4C = ByteSwap32_1C13A8(arg0->mField4C);
 }
 }
 
@@ -646,7 +646,7 @@ void func_001B9350(Obj1B9350 *arg0)
         arg0->mField0C[i] = 0;
     arg0->mField50 = 0;
 }
-void func_001B7D80(char *arg0, const char *arg1)
+void StrCopyN64_1B7D80(char *arg0, const char *arg1)
 {
     strncpy(arg0, arg1, 0x40);
     arg0[0x3F] = 0;

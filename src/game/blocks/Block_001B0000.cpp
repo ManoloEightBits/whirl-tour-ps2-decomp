@@ -76,7 +76,7 @@ int UnkObj1B0F08::Method1B0F08()
 // literals, variables are data_<addr> in config/symbols.txt.
 
 // Allocates n entries of 16 bytes after a 4-byte count (an array new), and stores n.
-int *func_001B2948(int n)
+int *NewArray16_1B2948(int n)
 {
     int *block = (int *)MemAlloc1BD958((n * 0x10) | 4);
     if (block != 0)
@@ -130,7 +130,7 @@ struct UnkObj1B2720
     Vec3f mMax0C; // 0x0C
 };
 
-void func_001B2720(UnkObj1B2720 *arg0, f32 r)
+void GrowBounds1B2720(UnkObj1B2720 *arg0, f32 r)
 {
     f32 neg = -r;
     arg0->mMin00.x += neg;
@@ -164,7 +164,7 @@ struct UnkObj1B0F90
     UnkSub1B0F90 *mSub08;  // 0x08
 };
 
-void func_001B0F90(UnkObj1B0F90 *arg0, f32 arg1)
+void TickFrameSequence1B0F90(UnkObj1B0F90 *arg0, f32 arg1)
 {
     arg0->mTimer04 += arg1;
     if (arg0->mTimer04 >= arg0->mSub08->mEntries[arg0->mIndex00].mDur00)
@@ -212,7 +212,7 @@ struct UnkObj1B0EB8
     UnkEntry1B0EB8 mArr38[1]; // 0x38, stride 8
 };
 
-void func_001B0EB8(UnkObj1B0EB8 *arg0)
+void SumDurations1B0EB8(UnkObj1B0EB8 *arg0)
 {
     u32 i = 0;
     arg0->mField04 = 0.0f;

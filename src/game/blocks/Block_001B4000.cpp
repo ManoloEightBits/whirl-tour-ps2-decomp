@@ -125,37 +125,37 @@ void UnkObj1B7010::Method1B7010()
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-int func_001B6410(int *arg0)
+int TestTopBit1B6410(int *arg0)
 {
     return *arg0 & 0x80000000;
 }
 
-void func_001B6420(int *arg0)
+void SetTopBit1B6420(int *arg0)
 {
     *arg0 |= 0x80000000;
 }
 
-void func_001B6438(int *arg0)
+void ClearTopBit1B6438(int *arg0)
 {
     *arg0 &= 0x7FFFFFFF;
 }
 
-int func_001B66F8(int *arg0)
+int GetFlags1B66F8(int *arg0)
 {
     return *arg0;
 }
 
-void func_001B6700(int *arg0, int arg1)
+void SetFlags1B6700(int *arg0, int arg1)
 {
     *arg0 |= arg1;
 }
 
-void func_001B6710(int *arg0, int arg1)
+void ClearFlags1B6710(int *arg0, int arg1)
 {
     *arg0 &= ~arg1;
 }
 
-int func_001C13D0(int); // 0x001C13D0
+int ByteSwap16_1C13D0(int); // 0x001C13D0
 
 struct UnkObj1B7CA8
 {
@@ -167,8 +167,8 @@ struct UnkObj1B7CA8
 
 void UnkObj1B7CA8::ByteSwap1B7CA8()
 {
-    mField00 = func_001C13D0(mField00);
-    mField02 = func_001C13D0(mField02);
+    mField00 = ByteSwap16_1C13D0(mField00);
+    mField02 = ByteSwap16_1C13D0(mField02);
 }
 
 void QuatAlignHemisphere1B4E18(f32 *a, f32 *b)
@@ -209,7 +209,7 @@ struct UnkBuf1B6548
 
 void *MemAlloc1BD958(int); // 0x001BD958
 
-UnkBuf1B6548 *func_001B6548(int arg0)
+UnkBuf1B6548 *StrBufNew1B6548(int arg0)
 {
     UnkBuf1B6548 *p = (UnkBuf1B6548 *)MemAlloc1BD958(arg0 + 0xD);
     if (p != 0)
@@ -276,7 +276,7 @@ void func_001B60C8(UnkObj1B60C8 *arg0)
     sub->mLen04 = strlen(sub->mBuf08);
 }
 
-void func_001B64F8(UnkSub1B60C8 *arg0, const char *arg1)
+void StrBufAssign1B64F8(UnkSub1B60C8 *arg0, const char *arg1)
 {
     strncpy(arg0->mBuf08, arg1, arg0->mMaxLen00);
     arg0->mLen04 = strlen(arg0->mBuf08);
@@ -284,8 +284,8 @@ void func_001B64F8(UnkSub1B60C8 *arg0, const char *arg1)
 
 void func_001B81C8(int);  // 0x001B81C8
 void func_001B9160(int);  // 0x001B9160
-int func_001C13D0(int);   // 0x001C13D0
-u32 func_001C13A8(u32);   // 0x001C13A8
+int ByteSwap16_1C13D0(int);   // 0x001C13D0
+u32 ByteSwap32_1C13A8(u32);   // 0x001C13A8
 
 struct UnkObj1B7058
 {
@@ -322,10 +322,10 @@ void func_001B7058(UnkObj1B7058 *arg0)
             i++;
         } while (i < (int)arg0->mCount05);
     }
-    arg0->mCount02 = func_001C13D0(arg0->mCount02);
-    arg0->mCount00 = func_001C13D0(arg0->mCount00);
-    arg0->mField0C = func_001C13A8(arg0->mField0C);
-    arg0->mField06 = func_001C13D0(arg0->mField06);
+    arg0->mCount02 = ByteSwap16_1C13D0(arg0->mCount02);
+    arg0->mCount00 = ByteSwap16_1C13D0(arg0->mCount00);
+    arg0->mField0C = ByteSwap32_1C13A8(arg0->mField0C);
+    arg0->mField06 = ByteSwap16_1C13D0(arg0->mField06);
 }
 #endif
 
@@ -421,7 +421,7 @@ void func_001B7E28(int arg0)
     }
 }
 
-void func_001B49A0(Vec4f *arg0, f32 arg1)
+void QuatFromAngleY1B49A0(Vec4f *arg0, f32 arg1)
 {
     f32 half = arg1 * 0.5f;
     do { arg0->x = 0.0f; } while (0);
@@ -493,22 +493,22 @@ struct Obj1B7C30
     short pad0E;
     float mField10;
 };
-int func_001C13D0(int);
-void func_001C1450(Obj1B7C30 *);
-extern "C" float func_001C13E8(float);
+int ByteSwap16_1C13D0(int);
+void ByteSwap3Words1C1450(Obj1B7C30 *);
+extern "C" float ByteSwapFloat1C13E8(float);
 void func_001B7C30(Obj1B7C30 *arg0)
 {
-    arg0->mField0C = func_001C13D0(arg0->mField0C);
-    func_001C1450(arg0);
+    arg0->mField0C = ByteSwap16_1C13D0(arg0->mField0C);
+    ByteSwap3Words1C1450(arg0);
 }
 void func_001B7CE0(Obj1B7C30 *arg0)
 {
-    arg0->mField0C = func_001C13D0(arg0->mField0C);
-    func_001C1450(arg0);
+    arg0->mField0C = ByteSwap16_1C13D0(arg0->mField0C);
+    ByteSwap3Words1C1450(arg0);
 }
 void func_001B7C68(Obj1B7C30 *arg0)
 {
-    arg0->mField0C = func_001C13D0(arg0->mField0C);
-    func_001C1450(arg0);
-    arg0->mField10 = func_001C13E8(arg0->mField10);
+    arg0->mField0C = ByteSwap16_1C13D0(arg0->mField0C);
+    ByteSwap3Words1C1450(arg0);
+    arg0->mField10 = ByteSwapFloat1C13E8(arg0->mField10);
 }
