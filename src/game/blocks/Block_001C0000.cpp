@@ -442,3 +442,22 @@ int func_001C3D80(UnkObj1C3C08 *arg0, UnkObj1C3C08 *arg1)
     return ret;
 }
 
+struct UnkObj1C0F40
+{
+    char pad00[0x34];
+    int mField34; // 0x34
+    int mField38; // 0x38
+    int mField3C; // 0x3C
+    char pad40[0x04];
+    int mField44; // 0x44
+    int mField48; // 0x48
+};
+
+void func_001C0F40(UnkObj1C0F40 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+{
+    arg0->mField34 = arg1;
+    arg0->mField38 = arg2;
+    arg0->mField3C = arg3;
+    arg0->mField44 = arg4;
+    arg0->mField48 = arg5;
+}

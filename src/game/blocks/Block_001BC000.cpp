@@ -1021,3 +1021,64 @@ void UnkAlign1BF370::AlignPos1BF370()
     mPos24 = pos + add;
 }
 #endif
+
+struct UnkObj1BDCC0
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    int mField08; // 0x08
+    int mField0C; // 0x0C
+    int mField10; // 0x10
+    int mField14; // 0x14
+    int mField18; // 0x18
+};
+
+void func_001BDCC0(UnkObj1BDCC0 *arg0, int arg1, int arg2, int arg3)
+{
+    arg0->mField00 = 0;
+    arg0->mField04 = arg3;
+    arg0->mField08 = arg3;
+    arg0->mField0C = arg2;
+    arg0->mField10 = arg1;
+    arg0->mField14 = arg3;
+    arg0->mField18 = arg1 * arg2 + arg3;
+}
+
+struct UnkObj1BEAB0
+{
+    char pad00[0x0C];
+    int mField0C; // 0x0C
+    char pad10[0x04];
+    int mField14; // 0x14
+};
+
+#ifdef NON_MATCHING
+// 5 of 7 instructions differ: the game multiplies by 12 into $v0 and adds in another register order (m2c draft: regs only). Tried operand orders and a temporary.
+int func_001BEAB0(UnkObj1BEAB0 *arg0)
+{
+    return arg0->mField14 + ((arg0->mField0C * 0xC) + 0x28);
+}
+#endif
+
+struct UnkObj1BF688
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    int mField08; // 0x08
+    int mField0C; // 0x0C
+};
+
+#ifdef NON_MATCHING
+// 2 of 16 instructions differ: the final addu goes to $v1 in the game, $v0 in ours (m2c draft: regs only). Tried shift vs multiply, +=, and store order.
+void func_001BF688(UnkObj1BF688 *arg0, int arg1)
+{
+    int temp_a2 = arg0->mField00;
+    int temp_a1 = ((unsigned)(arg1 + 0xF) >> 4) * 0x10;
+    if ((unsigned)(arg0->mField08 + temp_a1) >= (unsigned)(temp_a2 + arg0->mField04))
+    {
+        arg0->mField08 = temp_a2;
+    }
+    arg0->mField0C = temp_a1;
+    arg0->mField08 = arg0->mField08 + temp_a1;
+}
+#endif

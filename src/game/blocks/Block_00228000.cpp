@@ -194,3 +194,30 @@ void IVP_Constraint_Reposition_Slot23_00228568()
 {
     printf("You are repositioning a constraint which does not exist.\n");
 }
+
+void func_00228FB8()
+{
+
+}
+
+void func_002297C0()
+{
+
+}
+
+struct UnkObj2293F8
+{
+    char pad00[0x04];
+    short mField04; // 0x04
+    short mField06; // 0x06
+};
+
+short func_002293F8(UnkObj2293F8 *arg0)
+{
+    return arg0->mField06;
+}
+
+short func_00229400(UnkObj2293F8 *arg0)
+{
+    return arg0->mField04;
+}

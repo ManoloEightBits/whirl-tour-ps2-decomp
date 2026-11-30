@@ -27,6 +27,12 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   the 33 + 7 easy ones with `draft_to_cpp.py` (14 convert as they are, 26 read struct fields), then the
   `diff` ones above 0.75, then the typed fixes for the pointer and `sp` errors in bulk; `malloc`
   (`0x0022E8E0`) is a one-call wrapper of `_impure_ptr` (declare the variable instead of `*(s32 *)`).
+  **Done 2026-11-30:** the runtime drafts that match or differ in registers and read few fields: 39 of 40
+  (`_impure_ptr` and `data_0027FF54`/`FF80..FF9C` typed; byte ring buffer `func_0023A490`/`0023A4D0`; the
+  pointer-in-`0x40` object `UnkObj24BED8`); `func_0023BD30` is in `NON_MATCHING`. Game code: 9 more of
+  the 'regs' drafts (`0x001B02F8`, `0x001C0F40`, `0x001BDCC0`, `0x00121A88`...) with `store_perms.py`; left in
+  `NON_MATCHING`: `0x001BEAB0`, `0x001BF688`, `0x00142DB0`, `0x00151940`. 82 'match'/'regs' drafts of the game
+  still do not convert as they are (52 read struct fields, 9 call a C function).
 - **decomp-permuter.** Set up (2026-11-29) outside the repository: `tools/analysis/permute_func.py prepare/run`
   (docs/TOOLS.md). The pilot `AlignPos1BF370` (`0x001BF370`, 10/12: only the shift register differs) is
   prepared and compiles to our current code. Results: `Find12E600` matched in 11 iterations (a temporary for the constant 0; see docs/MATCHING.md);

@@ -742,3 +742,30 @@ int UnkObj142D38::Advance142D38(int n)
     }
     return v;
 }
+
+struct UnkObj142DB0
+{
+    short mField00; // 0x00
+    unsigned short mField02; // 0x02
+};
+
+#ifdef NON_MATCHING
+// 5 of 12 instructions differ (m2c draft: regs only); store_perms.py found nothing better.
+int func_00142DB0(UnkObj142DB0 *arg0)
+{
+    int var_a1 = 0;
+    unsigned short temp_v0 = arg0->mField02;
+    if (temp_v0 != 0)
+    {
+        unsigned short temp_v0_2 = temp_v0 - 1;
+        arg0->mField02 = temp_v0_2;
+        if (!(temp_v0_2 & 0xFFFF))
+        {
+            var_a1 = 1;
+            arg0->mField00 = 0;
+            arg0->mField02 = 0;
+        }
+    }
+    return var_a1;
+}
+#endif

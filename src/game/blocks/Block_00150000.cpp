@@ -442,3 +442,21 @@ void func_00151C30(UnkObj151290 *arg0)
     MemFree1BD978(arg0);
     data_0025E73C = 0;
 }
+
+struct UnkObj151940
+{
+    char pad00[0x06];
+    unsigned short mField06; // 0x06
+    int mField08;            // 0x08
+    int *mField0C;           // 0x0C
+};
+
+#ifdef NON_MATCHING
+// 9 of 13 instructions differ (m2c draft: regs only); the game indexes with a different register order.
+void func_00151940(UnkObj151940 *arg0)
+{
+    unsigned short temp_v1 = arg0->mField06;
+    arg0->mField0C[temp_v1] = arg0->mField08 + (temp_v1 * 0x50);
+    arg0->mField06 = arg0->mField06 + 1;
+}
+#endif

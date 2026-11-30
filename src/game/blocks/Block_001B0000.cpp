@@ -177,3 +177,21 @@ void func_001B0F90(UnkObj1B0F90 *arg0, f32 arg1)
         }
     }
 }
+
+struct UnkObj1B02F8
+{
+    float mField00; // 0x00
+    float mField04; // 0x04
+    float mField08; // 0x08
+    float mField0C; // 0x0C
+    float mField10; // 0x10
+};
+
+void func_001B02F8(UnkObj1B02F8 *arg0, float fparg0, float fparg1, float fparg2, float fparg3, float fparg4)
+{
+    arg0->mField00 = fparg0;
+    arg0->mField04 = fparg1;
+    arg0->mField08 = fparg2;
+    arg0->mField0C = fparg3;
+    arg0->mField10 = fparg4;
+}
