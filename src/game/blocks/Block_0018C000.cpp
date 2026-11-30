@@ -56,10 +56,10 @@ struct UnkObj18D1D8
     char field_0x0[0x18];
     int mField18;         // 0x18
 
-    void Method18D1D8();  // 0x0018D1D8
+    void AI_AttackQuake_Slot4_18D1D8();  // 0x0018D1D8
 };
 
-void UnkObj18D1D8::Method18D1D8()
+void UnkObj18D1D8::AI_AttackQuake_Slot4_18D1D8()
 {
     mField18 |= 0x100;
 }
@@ -81,16 +81,16 @@ struct UnkObj18E758
     char field_0x30[0x28];
     s8 mField58;              // 0x58
 
-    void Method18E758();      // 0x0018E758
+    void AI_AttackThrow_Slot6_18E758();      // 0x0018E758
 };
 
-void UnkObj18E758::Method18E758()
+void UnkObj18E758::AI_AttackThrow_Slot6_18E758()
 {
     mField18 = (mField18 | 0x30) & ~1;
     mField58 = rand() % mField2C->mField01;
 }
 
-void func_0018D270()
+void AI_AttackQuake_Slot7_0018D270()
 {
 }
 

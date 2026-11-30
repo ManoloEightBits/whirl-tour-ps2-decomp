@@ -193,7 +193,7 @@ struct UnkObj210B30
     UnkSub210B30 *mPtr24; // 0x24
 };
 
-void func_00210B30(UnkObj210B30 *arg0)
+void IVP_OV_Element_Slot2_00210B30(UnkObj210B30 *arg0)
 {
     UnkSub210B30 *sub = arg0->mPtr24;
     func_001C82E0(sub->mPtr14->mField10, (UnkObj1F3BF8 *)sub);

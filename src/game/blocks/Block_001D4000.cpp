@@ -18,7 +18,7 @@ struct UnkObj1D5238
     void SetField94(int v);             // 0x001D5248
     f32 GetField98();                   // 0x001D5568
     int GetField4();                    // 0x001D5698
-    int func_001D5830();                // 0x001D5830
+    int IVP_SurfaceManager_Ball_Slot11_001D5830();                // 0x001D5830
 
     char field_0x0[0x4];
     int mField4;              // 0x4
@@ -34,7 +34,7 @@ void UnkObj1D5238::SetField4(int v) { mField4 = v; }
 void UnkObj1D5238::SetField94(int v) { mField94 = v; }
 f32 UnkObj1D5238::GetField98() { return mField98; }
 int UnkObj1D5238::GetField4() { return mField4; }
-int UnkObj1D5238::func_001D5830() { return 1; }
+int UnkObj1D5238::IVP_SurfaceManager_Ball_Slot11_001D5830() { return 1; }
 
 struct UnkObj1D64E0
 {

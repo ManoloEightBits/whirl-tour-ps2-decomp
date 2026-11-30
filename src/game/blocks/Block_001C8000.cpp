@@ -27,7 +27,7 @@ struct UnkObj1CA2F8
     s16 GetField1A();                   // 0x001CA308
     int GetField14();                   // 0x001CA340
     f32 GetField54();                   // 0x001CA3F8
-    int func_001CA560();                // 0x001CA560
+    int IVP_Synapse_OO_Slot1_001CA560();                // 0x001CA560
     int GetField8();                    // 0x001CA6F0
     int GetFieldC();                    // 0x001CA6F8
 
@@ -46,7 +46,7 @@ int UnkObj1CA2F8::GetField10() { return mField10; }
 s16 UnkObj1CA2F8::GetField1A() { return mField1A; }
 int UnkObj1CA2F8::GetField14() { return mField14; }
 f32 UnkObj1CA2F8::GetField54() { return mField54; }
-int UnkObj1CA2F8::func_001CA560() { return 2; }
+int UnkObj1CA2F8::IVP_Synapse_OO_Slot1_001CA560() { return 2; }
 int UnkObj1CA2F8::GetField8() { return mField8; }
 int UnkObj1CA2F8::GetFieldC() { return mFieldC; }
 
@@ -96,12 +96,12 @@ struct UnkObj1CB1D8
     s16 mOffset18; // 0x18
 };
 
-void func_001CB1D8(UnkObj1CB1D8 *arg0)
+void IVP_Synapse_Slot4_001CB1D8(UnkObj1CB1D8 *arg0)
 {
     func_001CB258((char *)arg0 + arg0->mOffset18);
 }
 
-void func_001CB1F8(UnkObj1CB1D8 *arg0)
+void IVP_Synapse_Slot2_001CB1F8(UnkObj1CB1D8 *arg0)
 {
     func_001C93E8((char *)arg0 + arg0->mOffset18);
 }

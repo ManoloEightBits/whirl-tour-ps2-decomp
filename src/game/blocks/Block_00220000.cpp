@@ -29,7 +29,7 @@ int func_002221F8(int arg0)
 
 struct UnkObj2221B8
 {
-    int func_002221B8();                // 0x002221B8
+    int IVP_Controller_Motion_Slot6_002221B8();                // 0x002221B8
     f32 GetField50();                   // 0x002221D0
     f32 GetField54();                   // 0x002221D8
     f32 GetField58();                   // 0x002221E0
@@ -46,7 +46,7 @@ struct UnkObj2221B8
     f32 mField5C;             // 0x5C
 };
 
-int UnkObj2221B8::func_002221B8() { return 500; }
+int UnkObj2221B8::IVP_Controller_Motion_Slot6_002221B8() { return 500; }
 f32 UnkObj2221B8::GetField50() { return mField50; }
 f32 UnkObj2221B8::GetField54() { return mField54; }
 f32 UnkObj2221B8::GetField58() { return mField58; }

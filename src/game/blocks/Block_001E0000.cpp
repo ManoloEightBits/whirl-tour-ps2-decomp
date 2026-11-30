@@ -38,7 +38,7 @@ void func_001E2648()
 
 struct UnkObj1E1700
 {
-    int func_001E1708();                // 0x001E1708
+    int IVP_Friction_Sys_Energy_Slot6_001E1708();                // 0x001E1708
     f32 GetField48();                   // 0x001E1A78
     f32 GetField54();                   // 0x001E1A88
     u16 GetField2();                    // 0x001E1B90
@@ -52,7 +52,7 @@ struct UnkObj1E1700
     f32 mField54;             // 0x54
 };
 
-int UnkObj1E1700::func_001E1708() { return 2000; }
+int UnkObj1E1700::IVP_Friction_Sys_Energy_Slot6_001E1708() { return 2000; }
 f32 UnkObj1E1700::GetField48() { return mField48; }
 f32 UnkObj1E1700::GetField54() { return mField54; }
 u16 UnkObj1E1700::GetField2() { return mField2; }

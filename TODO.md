@@ -11,21 +11,22 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   in this repo. If there is no usable release, IVP is done by hand like game code; decide its priority.
 - **Runtime region (13%).** libgcc/libc might be built from their GPL/BSD sources with the same compiler;
   the Sony SDK libraries stay assembly. Decide whether progress should also be reported without them.
-- **decomp-permuter.** Setting it up (Wine `cc1plus` plus the `mtc1` pair nops of `verify.assemble`) would
-  search the register-allocation cases below automatically. Its output is a hint, to be rewritten into
-  readable code, not code to commit as is.
+- **decomp-permuter.** Set up (2026-11-29) outside the repository: `tools/analysis/permute_func.py prepare/run`
+  (docs/TOOLS.md). The pilot `AlignPos1BF370` (`0x001BF370`, 10/12: only the shift register differs) is
+  prepared and compiles to our current code. First result: `Find12E600` matched in 11 iterations (a temporary for the constant 0; see
+  docs/MATCHING.md); `AlignPos1BF370` found nothing in 2,452. Try it on the other register-only `NON_MATCHING`
+  functions. For a function with calls or globals the game's raw bytes have no relocations, so give
+  `target.o` the same symbol names first (not done). It parses C, not C++: give it the function as a plain C function with the object as
+  first parameter. Its output is a hint, to be rewritten into readable code.
 
 ## Next, in order
 
-00. **RTTI classes that `gen_rtti_chains.py` could not match (16 left, 2026-11-29).** The tool matched 36
-   classes (several bases, or ancestors whose type info the game compiles inline: see docs/MATCHING.md).
-   Left, with the failing `__tf`: the `IVP_Actuator*` family (`__tf22IVP_Actuator_Two_Point` and
-   `__tf23IVP_Actuator_Four_Point`, 52/52 words differ: the chain is deeper than the generator's shape),
-   `IVP_Mindist`/`IVP_Mindist_Recursive`, `IVP_OO_Watcher`, `IVP_Synapse_Real`, `IVP_Controller_Golem`, and
-   `IVP_Attacher_To_Cores_Buoyancy` (a template instance, `__tf51t21...`). Dump one of their `__tf` with
-   `inspect_tu.py --func A --dis`, compare with the stub the tool wrote (`--keep-failed`), and extend
-   `gen_rtti_chains.py`; each class is 100 to 250 B.
-
+00. **RTTI classes (`gen_rtti_chains.py`, 2026-11-29).** 51 classes with several bases or inlined
+   ancestors match (stubs in `src/rtti/`, written by the tool; rerun it with `--regen` after changing it).
+   Left: `IVP_Attacher_To_Cores_Buoyancy`, an instance of a template (`__tf51t21IVP_Attacher_To_Cores1Z23...`,
+   `IVP_Attacher_To_Cores<IVP_Controller_Buoyancy>`); it needs a template class in the stub and its symbols.
+   Rule learnt: an ancestor the game calls (`jal __tfBase`) is only declared in the stub, one it inlines is
+   defined with its destructor out of line first (docs/MATCHING.md).
 0. **Raw m2c matches from `tools/analysis/m2c_sweep.py`.** Second sweep of game code (2026-11-25, after
    giving m2c the globals' symbols, the switch jump tables, `&sp0` and `cvt.w.s`, and retrying drafts with
    mechanical fixes): of 2465 unmatched functions, 406 match as drafts (26 KB), 240 differ only in registers,
@@ -268,7 +269,6 @@ nothing about its field. Names have to come from evidence, roughly in this order
   (`0x001F45C0`, 70/75, VU0 `lqc2`/`sqc2` + spill), `func_001F48E0` (`0x001F48E0`, VU0 `vmulx`/`vadd`).
 - `NextToken20CFF0` `0x0020CFF0`, 20/22 (`Block_0020C000.cpp`): `strtok` plus CR removal; the game loads `0xD` into `$a1` before copying the token pointer into `$v1`, ours the other way round (constant hoisting, a `char` temporary and `++p` did not change it).
 - `UnkAlign1BF370::AlignPos1BF370` `0x001BF370`, 10/12 (`Block_001BC000.cpp`): the shift count lives in `$v0` in the game and in `$a2` in ours.
-- `UnkTable12E600::Find12E600` `0x0012E600`, 11/16 (`Block_0012C000.cpp`): the count and the loop counter swap `$a2`/`$v1`.
 - `func_00126540` `0x00126540`, 8/13 (`Block_00124000.cpp`): `func_00183018(data, a, b, c, a)`; the game copies `a` into `$t0` first.
 - `ActionDesc_ParseXML` `0x00181D50`, 2/219 (`Block_00180000.cpp`): `daddu $a0, $v1, $zero` vs `andi $a0, $v1, 0xFFFF` on `u16++` array indexing.
 - `FELevelScreen::VirtSlot2` `0x0016B8A8` (`FEScreens.cpp`): register/scheduling diffs in `NON_MATCHING`.

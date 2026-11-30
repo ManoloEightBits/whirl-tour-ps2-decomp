@@ -251,7 +251,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   nor `ee-gcc2.95.3-114/as.exe` emits this `nop` from `cc1plus` output. Leave these under `#ifdef NON_MATCHING`
   rather than spending turns on C++ rewrites unless a retail assembler/linker flag explains it.
 - **Reverse-index assignment (`[2]`, `[1]`, `[0]`) for `0, 2, 1` store scheduling.** In IVP 3-float/3-int
-  setters (`func_0021F260`, `func_0021F460`), writing `arr[2] = v; arr[1] = v; arr[0] = v;` emits stores
+  setters (`IVP_Constraint_Local_Slot15_0021F260`, `IVP_Constraint_Local_Slot21_0021F460`), writing `arr[2] = v; arr[1] = v; arr[0] = v;` emits stores
   in `0, 2, 1` offset order (`0x0, 0x8, 0x4`), whereas `0, 1, 2` or `0, 2, 1` in source schedules `1, 0, 2`.
 - **`IVP_*` cache-check helper pattern.** Loading `int limit = obj->mSub14->mField11C; UnkCache1FDA70 *c = obj->mCache40; if (c->mField00 < limit) func_001FD848(c, c);`
   keeps `limit` and `c` in the exact registers expected by `IVP_*` cache-checkers (`func_001FDA70`,
@@ -272,11 +272,15 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **`__tf` of a class whose ancestors are inlined, or that has several bases.** The game's `__tf` has the
   ancestors' `if (__ti == 0)` registrations inline when each ancestor's virtual destructor is defined out of
   line in the same translation unit *before* the class that derives from it (a `jal __tfBase` is what you get
-  when the destructor is only declared). The bases of `class D : public A, public B` are tested in the order
+  when the destructor is only declared; the stub of `IVP_Actuator_Two_Point` declares
+  `IVP_Controller_Dependent` and defines `IVP_Actuator`). The bases of `class D : public A, public B` are tested in the order
   of the game's table, which is the declaration order; a first base that is bigger than a vtable pointer
   needs a `char mPad[..]` so the second base starts at the table's offset (the flags word of its entry is
   `0x40000000 | offset`). `tools/gen_rtti_chains.py` does this for every class it can.
 - **Two stubs define the same base class.** `rebuild.py` links the first copy of a function that several
   objects define and makes the others local; a table of type_info pointers (`__rtti_class` base list) is
   confirmed against the game word by word.
+- **A temporary holding a constant (`int zero = 0; if (n > zero)`) changes the register allocation.** Found
+  with decomp-permuter on `UnkTable12E600::Find12E600`: the loop count and counter swapped `$a2`/`$v1` until
+  the test used a local that is 0 instead of the literal. Try it when only two registers are exchanged.
 

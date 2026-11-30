@@ -488,16 +488,14 @@ struct UnkTable12E600
     int *Find12E600(int key); // 0x0012E600
 };
 
-// NON_MATCHING 11/16: the game keeps the count in $a2 and the loop counter in $v1; ours has them the other
-// way round (declaration order, `for (;;)`, `while (1)` and testing `n > i` did not change it).
-#ifdef NON_MATCHING
 int *UnkTable12E600::Find12E600(int key)
 {
     if (key != 0)
     {
         int n = mCount9C;
         int i = 0;
-        if (n > 0)
+        int zero = 0; // a temporary for the constant: it moves the count and the counter to the game's registers
+        if (n > zero)
         {
             u8 *p = (u8 *)mEntries9C_A0;
             for (;;)
@@ -513,4 +511,3 @@ int *UnkTable12E600::Find12E600(int key)
     }
     return 0;
 }
-#endif

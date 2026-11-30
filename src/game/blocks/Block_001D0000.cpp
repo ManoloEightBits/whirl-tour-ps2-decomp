@@ -97,7 +97,7 @@ void *func_001D3C48(UnkObj1D3C48 *arg0)
 
 extern "C" void __builtin_delete(void *);
 
-void func_001D2030(void **arg0)
+void IVP_Range_Manager_Slot3_001D2030(void **arg0)
 {
     if (*arg0 != 0)
         __builtin_delete(arg0);
@@ -112,12 +112,12 @@ struct UnkObj1D1D28
     int mField0C; // 0x0C
 };
 
-void func_001D1D28(UnkObj1D1D28 *arg0)
+void IVP_Synapse_OO_Slot2_001D1D28(UnkObj1D1D28 *arg0)
 {
     func_001D1858(arg0->mField0C);
 }
 
-void func_001D1D48(UnkObj1D1D28 *arg0)
+void IVP_Synapse_OO_Slot3_001D1D48(UnkObj1D1D28 *arg0)
 {
     func_001D1E60(arg0->mField0C);
 }

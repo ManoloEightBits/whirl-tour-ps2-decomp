@@ -71,7 +71,7 @@ struct UnkObj21F260
     s32 mField110; // 0x110
 };
 
-void func_0021F260(UnkObj21F260 *arg0, s32 arg1, f32 val)
+void IVP_Constraint_Local_Slot15_0021F260(UnkObj21F260 *arg0, s32 arg1, f32 val)
 {
 {
     if (arg0->mFieldC0 != 0)
@@ -100,7 +100,7 @@ void func_0021F260(UnkObj21F260 *arg0, s32 arg1, f32 val)
 }
 }
 
-void func_0021F460(UnkObj21F260 *arg0, s32 arg1, f32 val)
+void IVP_Constraint_Local_Slot21_0021F460(UnkObj21F260 *arg0, s32 arg1, f32 val)
 {
     if (arg0->mFieldC0 != 0)
         func_001F48A0(arg0->mFieldC0);

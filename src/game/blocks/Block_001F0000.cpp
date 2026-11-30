@@ -360,7 +360,7 @@ void func_001F0600(UnkObj1F0600 *arg0, int arg1)
 void func_001EB2F0(u8 *, int); // 0x001EB2F0
 void func_001F3E18(u8 *, int); // 0x001F3E18
 
-void func_001F30C0(u8 *arg0, int arg1)
+void IVP_Real_Object_Fast_Slot1_001F30C0(u8 *arg0, int arg1)
 {
     func_001EB2F0(arg0 + 0x44, 2);
     func_001F3E18(arg0, arg1);
@@ -533,7 +533,7 @@ void func_001F3BF8(UnkObj1F3BF8 *arg0)
 void func_001F3E18(u8 *, int); // 0x001F3E18
 void func_001DA030(void *); // 0x001DA030
 
-void func_001F2FE8(u8 *arg0, int arg1)
+void IVP_Real_Object_Fast_Static_Slot1_001F2FE8(u8 *arg0, int arg1)
 {
     func_001F3E18(arg0, arg1);
 }

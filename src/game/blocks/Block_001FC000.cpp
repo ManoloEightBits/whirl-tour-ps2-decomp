@@ -44,16 +44,16 @@ int func_001FDD18(int arg0)
 
 struct UnkObj1FE830
 {
-    void func_001FE978();               // 0x001FE978
-    void func_001FE980();               // 0x001FE980
+    void IVP_SurfaceManager_Slot8_001FE978();               // 0x001FE978
+    void IVP_SurfaceManager_Slot9_001FE980();               // 0x001FE980
     int GetField4();                    // 0x001FE9D0
 
     char field_0x0[0x4];
     int mField4;              // 0x4
 };
 
-void UnkObj1FE830::func_001FE978() {}
-void UnkObj1FE830::func_001FE980() {}
+void UnkObj1FE830::IVP_SurfaceManager_Slot8_001FE978() {}
+void UnkObj1FE830::IVP_SurfaceManager_Slot9_001FE980() {}
 int UnkObj1FE830::GetField4() { return mField4; }
 
 
@@ -170,7 +170,7 @@ struct UnkObj1FE830_2
     int mField10; // 0x10
 };
 
-void func_001FE830(UnkObj1FE830_2 *arg0)
+void IVP_PerformanceCounter_Simple_Slot1_001FE830(UnkObj1FE830_2 *arg0)
 {
     arg0->mField0C = 0;
     arg0->mField10++;
@@ -208,7 +208,7 @@ UnkCache1FDA70 *func_001FDAF8(UnkObj1FDA70 *arg0)
 
 void func_00253CC0(u32, int, int); // 0x00253CC0
 
-void func_001FE870()
+void IVP_PerformanceCounter_Simple_Slot3_001FE870()
 {
     func_00253CC0(0x80200, 0, 0);
 }
@@ -230,7 +230,7 @@ struct UnkObj1FF038
     UnkSub1FF038 *mSub; // 0x04
 };
 
-void func_001FF038(UnkObj1FF038 *arg0, UnkVec1FF038 *out)
+void IVP_SurfaceManager_Polygon_Slot4_001FF038(UnkObj1FF038 *arg0, UnkVec1FF038 *out)
 {
 {
     UnkVec1FF038 *v = &arg0->mSub->mVec;
@@ -306,7 +306,7 @@ struct UnkObj1FEFF8
     void *mPtr04; // 0x04
 };
 
-void func_001FEFF8(UnkObj1FEFF8 *arg0)
+void IVP_SurfaceManager_Polygon_Slot6_001FEFF8(UnkObj1FEFF8 *arg0)
 {
     func_00213F08(arg0->mPtr04);
 }
@@ -317,7 +317,7 @@ struct UnkObj1FF018
     UnkVec1FF038 *mSub; // 0x04
 };
 
-void func_001FF018(UnkObj1FF018 *arg0, UnkVec1FF038 *out)
+void IVP_SurfaceManager_Polygon_Slot2_001FF018(UnkObj1FF018 *arg0, UnkVec1FF038 *out)
 {
     UnkVec1FF038 *v = arg0->mSub;
     out->x = v->x;

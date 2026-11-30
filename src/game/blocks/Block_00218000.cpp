@@ -319,7 +319,7 @@ struct UnkObj21AA68
 
 void func_00218048(int, int); // 0x00218048
 
-void func_0021AA68(UnkObj21AA68 *arg0)
+void IVP_Anchor_Check_Dist_Slot3_0021AA68(UnkObj21AA68 *arg0)
 {
     if (arg0->mField0C != 0)
         func_00218048(arg0->mField0C, 3);
@@ -335,7 +335,7 @@ struct UnkObj21A8D0
     f32 mField40; // 0x40
 };
 
-void func_0021A8D0(UnkObj21A8D0 *arg0)
+void IVP_Anchor_Check_Dist_Slot2_0021A8D0(UnkObj21A8D0 *arg0)
 {
     func_00217D90(arg0->mPtr0C);
 }
