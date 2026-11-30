@@ -309,7 +309,7 @@ struct UnkObj142428
 int func_001425E8();                  // 0x001425E8
 void func_00141860(int);              // 0x00141860
 void func_00141A50(UnkEffect *);  // 0x00141A50
-void func_001BB348(int, int);         // 0x001BB348
+void ArrayRemoveAtSwapLast1BB348(int, int);         // 0x001BB348
 
 int func_00142428(UnkObj142428 *arg0, UnkEffect *arg1)
 {
@@ -321,7 +321,7 @@ int func_00142428(UnkObj142428 *arg0, UnkEffect *arg1)
             func_00141860(arg1->mField24);
             func_00141A50(arg1);
         }
-        func_001BB348(arg0->mField20C, idx);
+        ArrayRemoveAtSwapLast1BB348(arg0->mField20C, idx);
     }
     return 1;
 }
@@ -528,13 +528,13 @@ void func_00141670(UnkObj141670 *arg0)
         ((void (*)(int, int *))Nop1436B0)(arg0->mField08, p);
 }
 
-struct UnkTable1B9CA0;
-void HashTableForEach1B9CA0(UnkTable1B9CA0 *, void (*)(int, int)); // 0x001B9CA0
+struct HashTable1B9CA0;
+void HashTableForEach1B9CA0(HashTable1B9CA0 *, void (*)(int, int)); // 0x001B9CA0
 
 struct UnkGlobal1418B8
 {
     char pad00[0xC];
-    UnkTable1B9CA0 *mTable0C; // 0x0C
+    HashTable1B9CA0 *mTable0C; // 0x0C
 };
 
 void HashTableForEachGlobal1418B8(void (*cb)(int, int))
@@ -634,7 +634,7 @@ void func_00141D38(void *, void *, int *, f32 *, f32 *, f32 *, f32 *); // 0x0014
 extern "C" void SetOwnedBuffer141A38__9UnkEffecti(UnkEffect *, int);         // 0x00141A38
 void Nop1416B0();                                                // 0x001416B0
 void Nop1416B8();                                                // 0x001416B8
-void func_001BB250(int, void *);                                     // 0x001BB250
+void ArrayPushBack1BB250(int, void *);                                     // 0x001BB250
 
 struct UnkObj1420E0
 {
@@ -687,13 +687,13 @@ int func_001420E0(UnkObj1420E0 *arg0, UnkEffect *arg1)
             if (hit != 0)
             {
 add_item:
-                func_001BB250(arg0->mList20C, &sp14);
+                ArrayPushBack1BB250(arg0->mList20C, &sp14);
                 ret = 1;
             }
         }
         else
         {
-            func_001BB250(arg0->mList20C, &sp14);
+            ArrayPushBack1BB250(arg0->mList20C, &sp14);
             ret = 1;
         }
     }

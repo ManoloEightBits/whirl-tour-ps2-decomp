@@ -205,7 +205,7 @@ void func_0014FB08(EnvObj *, UnkObjDef *, int);          // 0x0014FB08
 extern "C" int func_001B07C8(void *, int);               // 0x001B07C8
 extern "C" int func_001B08A0(void *);                    // 0x001B08A0
 extern "C" void func_001B3BE8(void *, void *, void *);   // 0x001B3BE8
-void *func_001BD558(int, int);                // 0x001BD558
+void *MemAllocAligned1BD558(int, int);                // 0x001BD558
 
 struct UnkObj1520D8
 {
@@ -265,7 +265,7 @@ void func_001520D8(UnkObj1520D8 *arg0, UnkSrc1520D8 *arg1, UnkObjDef *arg2)
 
 UnkObj1520D8 *func_00152330(Vec4f *arg0, Vec3f *arg1, int arg2, int arg3, UnkObjDef *arg4, f32 fparg0)
 {
-    UnkObj1520D8 *obj = (UnkObj1520D8 *)func_001BD558(0x80, 4);
+    UnkObj1520D8 *obj = (UnkObj1520D8 *)MemAllocAligned1BD558(0x80, 4);
     if (obj != 0)
     {
         func_0014FB08((EnvObj *)obj, arg4, 0);

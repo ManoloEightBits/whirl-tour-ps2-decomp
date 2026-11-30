@@ -83,7 +83,7 @@ void func_001017A8(void *arg0)
     }
 }
 
-struct UnkArray1BB0D0
+struct DynArray1BB0D0
 {
     int GetCount(); // 0x001BB0D0
 };
@@ -94,7 +94,7 @@ void func_0015DB90(void *);                      // 0x0015DB90
 struct UnkObj102EE8
 {
     char pad00[0x4];
-    UnkArray1BB0D0 *mArr04; // 0x04
+    DynArray1BB0D0 *mArr04; // 0x04
 };
 
 struct UnkElem102EE8
@@ -173,7 +173,7 @@ struct UnkObj101C60
 };
 
 void func_00102338(int, f32);   // 0x00102338
-void func_001BB250(int, int *); // 0x001BB250
+void ArrayPushBack1BB250(int, int *); // 0x001BB250
 
 void SetFlag1000_101C60(UnkObj101C60 *arg0)
 {
@@ -183,7 +183,7 @@ void SetFlag1000_101C60(UnkObj101C60 *arg0)
 void func_00103068(UnkObj101C60 *arg0, int arg1)
 {
     int sp0 = arg1;
-    func_001BB250(arg0->mField1C, &sp0);
+    ArrayPushBack1BB250(arg0->mField1C, &sp0);
 }
 
 void func_001033A0(UnkObj101C60 *arg0)
@@ -212,13 +212,13 @@ int func_00102E78(UnkObj102EE8 *arg0, int arg1)
     return 1;
 }
 
-void func_001BB250(int, int *); // 0x001BB250
+void ArrayPushBack1BB250(int, int *); // 0x001BB250
 
 struct UnkObj102D68
 {
     char pad00[0x4];
-    UnkArray1BB0D0 *mArr04; // 0x04
-    UnkArray1BB0D0 *mArr08; // 0x08
+    DynArray1BB0D0 *mArr04; // 0x04
+    DynArray1BB0D0 *mArr08; // 0x08
 };
 
 struct UnkElem102D68
@@ -236,12 +236,12 @@ void func_00102D68(UnkObj102D68 *arg0, UnkElem102D68 *arg1, int arg2)
     case 2:
     case 4:
         e->mField1D = arg0->mArr04->GetCount();
-        func_001BB250((int) arg0->mArr04, (int *) &e);
+        ArrayPushBack1BB250((int) arg0->mArr04, (int *) &e);
         return;
     case 3:
     case 5:
         e->mField1D = arg0->mArr08->GetCount();
-        func_001BB250((int) arg0->mArr08, (int *) &e);
+        ArrayPushBack1BB250((int) arg0->mArr08, (int *) &e);
         return;
     default:
         return;

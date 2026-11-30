@@ -51,7 +51,7 @@ void func_00197200(void *);
 void func_00192248(void *);
 const int *GetLevelMenuIds155228();
 const char *func_00151D40(u16 id);
-char *func_00151D70(char *dst, const char *src);
+char *StrCat151D70(char *dst, const char *src);
 void *func_001262E0(int);
 void *func_00126280(int id);
 void func_00119560(void *actor, int, int);
@@ -453,7 +453,7 @@ FEChooseScreen::FEChooseScreen(FEOwner *owner)
     for (int i = 0; i < mCount164; i++)
     {
         strcpy(name, "frontend_");
-        func_00151D70(name, GetCharacterName155EF0(i));
+        StrCat151D70(name, GetCharacterName155EF0(i));
         UnkActor11A *actor = (UnkActor11A *)func_00119AF8(FindPickupDef(name));
         mModels168[i] = actor;
         actor->SetFields38_0_3C_1();
@@ -1220,7 +1220,7 @@ void FENameSelectScreen::VirtSlot3()
     char buf[128];
     strcpy(buf, &mField188);
     if (mField184 != 0)
-        func_00151D70(buf, ".");
+        StrCat151D70(buf, ".");
     mText164->mAlign00 &= ~0x22;
     TEXT_SET_POS(mText164, 350.0f, 720.0f, 0.0f);
     TEXT_SET_SCALE(mText164, 1.0f, 1.0f, 1.0f);

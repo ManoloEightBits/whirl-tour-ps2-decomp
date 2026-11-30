@@ -4,8 +4,8 @@
 // Names are address based; move each function to its file once its TU is identified.
 
 void func_001974D8(); // 0x001974D8
-void func_00197510(); // 0x00197510
-void func_0019A6F0(void *); // 0x0019A6F0
+void SceneNodeUpdate197510(); // 0x00197510
+void SceneNodeDraw19A6F0(void *); // 0x0019A6F0
 
 void Nop144F18()
 {
@@ -31,12 +31,12 @@ void Action1974D8At145B20()
 
 void Action197510()
 {
-    func_00197510();
+    SceneNodeUpdate197510();
 }
 
 void Action19A6F0(void *arg0)
 {
-    func_0019A6F0(arg0);
+    SceneNodeDraw19A6F0(arg0);
 }
 
 void Action1974D8At1461C0()
@@ -47,7 +47,7 @@ void Action1974D8At1461C0()
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-void func_00197AB8(int); // 0x00197AB8
+void SceneNodeListRequestDestroy197AB8(int); // 0x00197AB8
 void Action1974D8At145B20();    // 0x00145B20
 
 struct UnkPad145930
@@ -68,7 +68,7 @@ struct UnkObj145930
 
 void Action197AB8At144F20(int arg0, int arg1)
 {
-    func_00197AB8(arg1 + 4);
+    SceneNodeListRequestDestroy197AB8(arg1 + 4);
 }
 
 void UpdateSelectionState145930(UnkObj145930 *arg0)

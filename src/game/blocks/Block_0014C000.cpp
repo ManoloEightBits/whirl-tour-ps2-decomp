@@ -216,11 +216,11 @@ int func_0014C910(int *arg0, int *arg1)
 }
 
 void func_00126620(int, int, int, int); // 0x00126620
-void func_00197AB8(int);           // 0x00197AB8
+void SceneNodeListRequestDestroy197AB8(int);           // 0x00197AB8
 
 void Action197AB8At14C3C0(int arg0, int arg1)
 {
-    func_00197AB8(arg1 + 4);
+    SceneNodeListRequestDestroy197AB8(arg1 + 4);
 }
 
 void Action126620(int arg0, int arg1, int arg2)
@@ -281,19 +281,19 @@ struct UnkObj14EB68
     char padA8[0x08];
 };
 
-void *func_001BD558(int, int);                  // 0x001BD558
+void *MemAllocAligned1BD558(int, int);                  // 0x001BD558
 void func_0014EBE0(UnkObj14EB68 *, int, void *); // 0x0014EBE0
-void func_001BB1B0(void *, int);                // 0x001BB1B0
+void ArrayGrow1BB1B0(void *, int);                // 0x001BB1B0
 
 UnkObj14EB68 *func_0014EB68(int arg0)
 {
-    UnkObj14EB68 *obj = (UnkObj14EB68 *)func_001BD558(0xB0, 4);
+    UnkObj14EB68 *obj = (UnkObj14EB68 *)MemAllocAligned1BD558(0xB0, 4);
     if (obj != 0)
     {
-        func_0014EBE0(obj, arg0, func_001BD558(arg0 << 7, 4));
+        func_0014EBE0(obj, arg0, MemAllocAligned1BD558(arg0 << 7, 4));
         void *arr = ArrayCreate1BB0E0(0x94);
         obj->mFieldA4 = arr;
-        func_001BB1B0(arr, 0x64);
+        ArrayGrow1BB1B0(arr, 0x64);
     }
     return obj;
 }
@@ -395,13 +395,13 @@ struct UnkObj14FA38
 };
 
 int func_00180968(int, int);   // 0x00180968
-void func_001BB250(int, int *); // 0x001BB250
+void ArrayPushBack1BB250(int, int *); // 0x001BB250
 
 void func_0014FA38(UnkObj14FA38 *arg0, int arg1, int arg2)
 {
     int sp0 = func_00180968(arg1, arg2);
     if (sp0 != 0)
-        func_001BB250(arg0->mFieldBC, &sp0);
+        ArrayPushBack1BB250(arg0->mFieldBC, &sp0);
 }
 
 extern "C" void func_00150FD0(int, void *, void *, void *); // 0x00150FD0
@@ -436,7 +436,7 @@ int func_0014E6D8(UnkObj14E830 **arg0, UnkObj14E830 **arg1)
     return b < a;
 }
 
-void func_001BB250(int, int *); // 0x001BB250
+void ArrayPushBack1BB250(int, int *); // 0x001BB250
 
 struct UnkObj14EAF8
 {
@@ -447,7 +447,7 @@ struct UnkObj14EAF8
 void func_0014EAF8(UnkObj14EAF8 *arg0, int arg1)
 {
     int sp0 = arg1;
-    func_001BB250(arg0->mFieldE4, &sp0);
+    ArrayPushBack1BB250(arg0->mFieldE4, &sp0);
 }
 
 int func_0014C910(int *, int *); // 0x0014C910
@@ -550,7 +550,7 @@ void func_0014EE98(UnkObj14EE98 *arg0)
 #endif
 
 void func_00170508(void *, f32, f32, f32, f32);  // 0x00170508
-void func_001BB250(int, int *);                  // 0x001BB250
+void ArrayPushBack1BB250(int, int *);                  // 0x001BB250
 int ArrayGetElement1BB098(void *, int);          // 0x001BB098
 void func_00126620(int, int, int, int);          // 0x00126620
 int Action182F88(int);                          // 0x001264F0
@@ -573,9 +573,9 @@ struct UnkArg14EDD8
 struct UnkObj14EDD8
 {
     char pad00[0xA4];
-    UnkArray1BB0D0 *mArrA4; // 0xA4
+    DynArray1BB0D0 *mArrA4; // 0xA4
     char padA8[0x0C];
-    UnkArray1BB0D0 *mArrB4; // 0xB4
+    DynArray1BB0D0 *mArrB4; // 0xB4
 };
 
 void func_0014EDD8(UnkObj14EDD8 *arg0, int arg1, UnkArg14EDD8 *arg2, int arg3)
@@ -585,7 +585,7 @@ void func_0014EDD8(UnkObj14EDD8 *arg0, int arg1, UnkArg14EDD8 *arg2, int arg3)
         func_00170508(sp0, arg2->mField10 * 0.1f, arg2->mField00, arg2->mField04, arg2->mField08);
     else
         func_00170508(sp0, 0.25f, 1.0f, 0.5019608f, 0.0f);
-    func_001BB250((int)arg0->mArrA4, (int *)sp0);
+    ArrayPushBack1BB250((int)arg0->mArrA4, (int *)sp0);
     func_00126620(arg3, ArrayGetElement1BB098(arg0->mArrA4, arg0->mArrA4->GetCount() - 1), (int)&data_0014ED98, 0);
 }
 
@@ -601,7 +601,7 @@ void func_0014F858(UnkObj14EDD8 *arg0, int arg1, int arg2, int arg3)
         {
             func_001B3BE8(&sp0, arg1, arg2);
             Mat4x4Copy1B3900((Mat4x4f *)(sp40 + 0x10), &sp0);
-            func_001BB250((int)arg0->mArrB4, &sp40);
+            ArrayPushBack1BB250((int)arg0->mArrB4, &sp40);
             func_00126620(arg3, sp40, (int)&data_0014F820, 0);
         }
     }
@@ -622,7 +622,7 @@ void UnkCallback14F128::CallIfSet14F128(int unused, int a, int b)
 }
 
 void func_001B0F60(int, int); // 0x001B0F60
-void func_001BB250(int, int *); // 0x001BB250
+void ArrayPushBack1BB250(int, int *); // 0x001BB250
 
 struct UnkObj14E708
 {
@@ -634,7 +634,7 @@ int func_0014E708(int arg0, int, int, UnkObj14E708 *arg3)
 {
     int buf[4];
     func_001B0F60((int) buf, arg0);
-    func_001BB250(arg3->mFieldD4, buf);
+    ArrayPushBack1BB250(arg3->mFieldD4, buf);
     return 1;
 }
 

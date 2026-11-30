@@ -63,7 +63,7 @@ int func_0013F6C0(int *arg0)
     return *arg0 == 0;
 }
 
-void func_001BB250(int, int *); // 0x001BB250
+void ArrayPushBack1BB250(int, int *); // 0x001BB250
 extern int data_0025E5C4;
 
 struct UnkNamed13FA30
@@ -83,7 +83,7 @@ void Action1BB250(int arg0, int arg1)
     int value;
 
     value = arg1;
-    func_001BB250(data_0025E5C4, &value);
+    ArrayPushBack1BB250(data_0025E5C4, &value);
 }
 
 int func_00155508();         // 0x00155508
@@ -136,7 +136,7 @@ extern "C" void _$_8FESlider(int, int);           // 0x00187DD0
 void func_00141950(void *, int);                 // 0x00141950
 void func_0011A820(void *);                       // 0x0011A820
 void func_00191E40(void *);                       // 0x00191E40
-void func_00198210(int);                          // 0x00198210
+void SceneRootDestroy198210(int);                          // 0x00198210
 void MemFree1BD978(void *);                       // 0x001BD978
 
 struct UnkSub13C000
@@ -226,7 +226,7 @@ void func_0013C000(void *arg0Void)
         } while (i < arg0->mCount74);
     }
     glDeleteTextures(1, &arg0->mTex1CC);
-    func_00198210(arg0->mField120);
+    SceneRootDestroy198210(arg0->mField120);
     MemFree1BD978(arg0);
 }
 #endif

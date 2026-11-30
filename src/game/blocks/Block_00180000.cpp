@@ -109,18 +109,18 @@ void UnkObj180EA8::Method180EA8()
     MemFree1BD978(this);
 }
 
-// UnkObj182AC8 (0x00182AC8): no RTTI; its layout is the fields these methods use.
-struct UnkObj182AC8
+// Resource182AC8 (0x00182AC8): no RTTI; its layout is the fields these methods use.
+struct Resource182AC8
 {
     char field_0x0[0x10];
     int mField10;                // 0x10
     char field_0x14[0x80];
     int *mField94;               // 0x94
 
-    int *Method182AC8(int arg1); // 0x00182AC8
+    int *GetFontByCrc182AC8(int arg1); // 0x00182AC8
 };
 
-int *UnkObj182AC8::Method182AC8(int arg1)
+int *Resource182AC8::GetFontByCrc182AC8(int arg1)
 {
     int *temp_v1;
     int *var_a1;
@@ -278,60 +278,60 @@ void func_00181800(f32 x, f32 y, f32 z, f32 r, f32 segs)
     glEnd();
 }
 
-struct UnkObj1BFAF0
+struct StreamReq1BFAF0
 {
-    int GetField8(); // 0x001BFAF8
+    int GetSize08(); // 0x001BFAF8
 };
 
 struct UnkObj182B80
 {
     char pad00[0x08];
-    UnkObj1BFAF0 *mField08; // 0x08
+    StreamReq1BFAF0 *mField08; // 0x08
     int mField0C;           // 0x0C
     int mField10;           // 0x10
     char pad14[0x0C];
     u8 mSub20[4];           // 0x20
 };
 
-UnkObj1BFAF0 *func_001BF6E8(void *); // 0x001BF6E8
+StreamReq1BFAF0 *func_001BF6E8(void *); // 0x001BF6E8
 
 int func_00182B80(UnkObj182B80 *arg0)
 {
-    UnkObj1BFAF0 *p = func_001BF6E8(arg0->mSub20);
+    StreamReq1BFAF0 *p = func_001BF6E8(arg0->mSub20);
     arg0->mField08 = p;
-    arg0->mField0C = p->GetField8();
+    arg0->mField0C = p->GetSize08();
     arg0->mField10 = 0;
     return arg0->mField08 != 0;
 }
 
-struct UnkScene1B9
+struct AssetBundle1B9
 {
-    int Lookup0C(int);                             // 0x001B97C0
-    int LookupArr0C(int idx, int a);               // 0x001B9748
-    int LookupArr0CEx(int idx, int a, int b, int c); // 0x001B9780
+    int FindInTable0(int);                             // 0x001B97C0
+    int FindInTable(int idx, int a);               // 0x001B9748
+    int FindInTableEx(int idx, int a, int b, int c); // 0x001B9780
 };
 
-struct UnkObj182A68
+struct Resource182A68
 {
     char pad00[0x10];
     int mField10;         // 0x10
     char pad14[0x80];
-    UnkScene1B9 *mScene94; // 0x94
+    AssetBundle1B9 *mScene94; // 0x94
 };
 
-int func_00182A68(UnkObj182A68 *arg0, int idx, int a)
+int ResourceFindInTable182A68(Resource182A68 *arg0, int idx, int a)
 {
     int ret = 0;
     if (arg0->mField10 == 0)
-        ret = arg0->mScene94->LookupArr0C(idx, a);
+        ret = arg0->mScene94->FindInTable(idx, a);
     return ret;
 }
 
-int func_00182A98(UnkObj182A68 *arg0, int idx, int a, int b, int c)
+int ResourceFindInTableEx182A98(Resource182A68 *arg0, int idx, int a, int b, int c)
 {
     int ret = 0;
     if (arg0->mField10 == 0)
-        ret = arg0->mScene94->LookupArr0CEx(idx, a, b, c);
+        ret = arg0->mScene94->FindInTableEx(idx, a, b, c);
     return ret;
 }
 
@@ -364,52 +364,52 @@ void func_00180198(int unused, UnkObj180198 *arg1)
     func_00185578(arg1->mField20C);
 }
 
-struct UnkModel1B7
+struct ModelData1B7
 {
-    static void InitPtrs1B7B08(); // 0x001B7B08
+    static void FixupPointers1B7B08(); // 0x001B7B08
 };
 
 int func_00183CB8()
 {
-    UnkModel1B7::InitPtrs1B7B08();
+    ModelData1B7::FixupPointers1B7B08();
     return 1;
 }
 
-void func_001BD360(void *);           // 0x001BD360
-void func_001B93D0(void *);           // 0x001B93D0
-struct UnkObj1BAB90;
-void func_001BAB90(UnkObj1BAB90 *);   // 0x001BAB90
+void ListRemove1BD360(void *);           // 0x001BD360
+void AssetBundleDestroy1B93D0(void *);           // 0x001B93D0
+struct Font1BAB90;
+void FontDestroy1BAB90(Font1BAB90 *);   // 0x001BAB90
 void MemFree1BD978(void *);           // 0x001BD978
 
-struct UnkObj1829B8
+struct Resource1829B8
 {
-    int mField00;     // 0x00
-    int mField04;     // 0x04
+    int mNext00;     // 0x00
+    int mPrev04;     // 0x04
     char pad08[0x06];
-    u16 mRef0E;       // 0x0E
-    int mType10;      // 0x10
+    u16 mRefCount0E;       // 0x0E
+    int mKind10;      // 0x10
     char pad14[0x80];
     void *mData94;    // 0x94
 };
 
-void func_001829B8(UnkObj1829B8 *arg0, void (*arg1)(void *, int), int arg2)
+void ResourceRelease1829B8(Resource1829B8 *arg0, void (*arg1)(void *, int), int arg2)
 {
 {
-    if (--arg0->mRef0E == 0 || arg2 != 0)
+    if (--arg0->mRefCount0E == 0 || arg2 != 0)
     {
-        if (arg0->mField00 != 0 || arg0->mField04 != 0)
+        if (arg0->mNext00 != 0 || arg0->mPrev04 != 0)
         {
-            func_001BD360(arg0);
+            ListRemove1BD360(arg0);
         }
-        if (arg0->mType10 == 0)
+        if (arg0->mKind10 == 0)
         {
             if (arg1 != 0)
                 arg1(arg0->mData94, 0);
-            func_001B93D0(arg0->mData94);
+            AssetBundleDestroy1B93D0(arg0->mData94);
         }
-        if (arg0->mType10 == 1)
+        if (arg0->mKind10 == 1)
         {
-            func_001BAB90((UnkObj1BAB90 *)arg0->mData94);
+            FontDestroy1BAB90((Font1BAB90 *)arg0->mData94);
         }
         MemFree1BD978(arg0);
     }
@@ -430,29 +430,29 @@ struct UnkObj183BA0
     u16 mCount34; // 0x34
 };
 
-int func_00183BA0(UnkObj183BA0 *arg0, int unused1, int unused2, UnkScene1B9 *arg3)
+int func_00183BA0(UnkObj183BA0 *arg0, int unused1, int unused2, AssetBundle1B9 *arg3)
 {
     for (u32 i = 0; i < arg0->mCount34; i++)
     {
         UnkElem183BA0 *elem = func_001B0EF8(arg0, i);
-        elem->mField04 = arg3->Lookup0C(elem->mField04);
+        elem->mField04 = arg3->FindInTable0(elem->mField04);
     }
     return 1;
 }
 
 void func_001BEFA0(void *, int, int); // 0x001BEFA0
 
-struct UnkSub182B40
+struct AssetBundle182B40
 {
     char pad00[0x0C];
     void *mArr0C[1]; // 0x0C
 };
 
-void func_00182B40(UnkObj1829B8 *arg0, int arg1, int arg2, int arg3)
+void func_00182B40(Resource1829B8 *arg0, int arg1, int arg2, int arg3)
 {
-    if (arg0->mType10 == 0)
+    if (arg0->mKind10 == 0)
     {
-        void *p = ((UnkSub182B40 *)arg0->mData94)->mArr0C[arg1];
+        void *p = ((AssetBundle182B40 *)arg0->mData94)->mArr0C[arg1];
         if (p != 0)
             func_001BEFA0(p, arg2, arg3);
     }
@@ -696,33 +696,33 @@ void func_00180520(UnkObj180520 *arg0, Vec3f *arg1)
     } while (0);
 }
 
-struct UnkObj1BEAD0
+struct AssetTable1BEAD0
 {
-    int GetField8(); // 0x001BEAD0
+    int GetCount08(); // 0x001BEAD0
 };
 
-struct UnkObj182AF8
+struct Resource182AF8
 {
     char pad00[0x10];
     int mField10;                  // 0x10
     char pad14[0x80];
-    struct UnkObj182AF8Tbl *mField94; // 0x94
+    struct AssetBundle182AF8 *mField94; // 0x94
 };
 
-struct UnkObj182AF8Tbl
+struct AssetBundle182AF8
 {
     char pad00[0x0C];
-    UnkObj1BEAD0 *mArr0C[1]; // 0x0C
+    AssetTable1BEAD0 *mArr0C[1]; // 0x0C
 };
 
-int func_00182AF8(UnkObj182AF8 *arg0, int arg1)
+int ResourceGetTableCount182AF8(Resource182AF8 *arg0, int arg1)
 {
     int result = 0;
     if (arg0->mField10 == 0)
     {
-        UnkObj1BEAD0 *obj = arg0->mField94->mArr0C[arg1];
+        AssetTable1BEAD0 *obj = arg0->mField94->mArr0C[arg1];
         if (obj != 0)
-            result = obj->GetField8();
+            result = obj->GetCount08();
     }
     return result;
 }

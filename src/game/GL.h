@@ -90,7 +90,7 @@ struct GLState
     int mMatrixMode;      // 0x5C0: matrix mode (GL_MODELVIEW / GL_PROJECTION)
     Mat4x4f *mProjectionTop; // 0x5C4: projection stack top
     Mat4x4f *mModelviewTop; // 0x5C8: modelview stack top
-    int mField5CC;      // 0x5CC
+    int mInitialized;      // 0x5CC
     int mBeginActive;      // 0x5D0
     int mScreenWidth;      // 0x5D4
     int mScreenHeight;      // 0x5D8
