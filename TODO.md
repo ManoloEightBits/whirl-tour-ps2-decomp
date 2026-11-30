@@ -27,7 +27,14 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   the 33 + 7 easy ones with `draft_to_cpp.py` (14 convert as they are, 26 read struct fields), then the
   `diff` ones above 0.75, then the typed fixes for the pointer and `sp` errors in bulk; `malloc`
   (`0x0022E8E0`) is a one-call wrapper of `_impure_ptr` (declare the variable instead of `*(s32 *)`).
-  **Done 2026-11-30:** the runtime drafts that match or differ in registers and read few fields: 39 of 40
+  **Fan-out 2026-11-30 (three agents):** 28 + 26 game functions with drafts >= 0.9 in `0x100000..0x150000` and
+  `0x150000..0x1C62CF`, and ~66 in the runtime once it was found to be built with `ee-gcc2.95.3-136`
+  (docs/MATCHING.md). Left in `NON_MATCHING` with notes: game `0x00141420`, `0x00141280`, `0x0014BBB0`,
+  `0x0014EFB8`, `0x00135AE8`, `0x00135D98`, `0x00130AD0`, `0x0010BFA0`, `0x001C3A00`, `0x0016FC78`,
+  `0x00185FD8`, `0x001BD7D8`, `0x00151940`, `0x001BF688`; 35 in the runtime (`0x0022B458`, `0x0022BD58`,
+  ... listed by `grep -n NON_MATCHING src/game/blocks/Block_0022*.cpp ..._0025*.cpp`). Not tried: `0x00126208`,
+  `0x00100B40`, `0x00101BE0`, `0x001190B8`, `0x00148ED0` and the rest of the 0.90-1.00 list; the naming sweep.
+  **Done 2026-11-30 (before the fan-out):** the runtime drafts that match or differ in registers and read few fields: 39 of 40
   (`_impure_ptr` and `data_0027FF54`/`FF80..FF9C` typed; byte ring buffer `func_0023A490`/`0023A4D0`; the
   pointer-in-`0x40` object `UnkObj24BED8`); `func_0023BD30` is in `NON_MATCHING`. Game code: 9 more of
   the 'regs' drafts (`0x001B02F8`, `0x001C0F40`, `0x001BDCC0`, `0x00121A88`...) with `store_perms.py`; left in

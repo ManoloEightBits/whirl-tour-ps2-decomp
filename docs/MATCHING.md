@@ -309,3 +309,37 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   away. The same happens with a local buffer: the frame size in the prologue (`addiu $sp, $sp, -0x70`) minus the
   saved registers is the buffer's size (`char sp0[0x50]`, `char sp40[0x30]`).
 
+
+## Patterns from the first fan-out (2026-11-30)
+
+- **Two compilers.** The runtime region (`0x00228F30..0x00256267`) was built with `ee-gcc2.95.3-136`: it saves
+  `$ra` with `sd` where -114 uses `sq`. `verify.compiler_for(source)` picks it from the file name
+  (`Block_<first address>.cpp`; the runtime part of block 0x228000 is `Block_00228F30.cpp`). `permute_func`,
+  `scratch_cc`, `synth_struct_batch` and `verify_vtables` still use -114: give `scratch_cc` a -136 directory
+  with `--compilers`. With -136 the m2c sweep of the runtime went from 33 to 69 exact drafts.
+- **Store order.** The scheduler reorders stores; `store_perms.py` tries every order of a run (up to 6; wrap
+  other lines in `{ }` to shorten a longer run). Ascending field order gave the game's order for `0x0010BC90`
+  and `0x00106A20`. `asm("");` between two stores keeps their source order (`0x001BB128`).
+- **Whole-body wrapper.** `do { } while (0)` around the entire body fixed a swapped `$v0`/`$v1` in a
+  double-pointer load (`0x00180520`, `0x0022B458`); around the zero stores of an FP prologue it moves the
+  `mul.s` above the `sq` saves (`0x001B49F8`); around a final `|=` it gave an extra nop (`0x00144FC0`).
+- **Local before an addition.** `int a = x * 0xC + 0x28; return y + a;` fixes the register order that
+  `y + (x * 0xC + 0x28)` gets wrong (`0x001BEAB0`).
+- **`bnel` from an if/else flag.** `if (t == K) { ...; ok = 1; } else ok = 0; if (ok != 0) { ... }` gives the
+  game's `bnel`; the inverted `t != K` gives a plain `bne` (`0x0018B648`).
+- **Range check.** Nested `if (s > 0) { if (s < 5) }` stops GCC folding `s > 0 && s < 5` into one range test.
+- **Loops.** `for (i = 0; i < n; i++) buf[i]` and a `u8 i` counter (the `& 0xFF` in a draft marks a `u8`)
+  matched where m2c's pointer do-while did not. An `f32` loop with `addiu 8` is an 8-byte struct stride, not
+  `p += 8` on `f32 *`; m2c counts `p + 4` on `s32 *` in bytes.
+- **Reload after a call.** `GameCtx *g = gGameCtx262250;` after the call reproduces the game's reload.
+  `strcpy(a->names[a->count++], s)` puts the count store in the `jal` delay slot.
+- **Stack frame.** A struct local padded to 0x20 bytes gives frame 0x30 with `$ra` at 0x20.
+- **`noreturn`.** A callee declared `__attribute__((noreturn))` puts `ld $ra` in the `bnez` delay slot.
+- **m2c arguments.** m2c drops pass-through argument registers: `callee(K)` with K in `$a1`/`$a3`/`$t0` means
+  the function takes the earlier arguments and forwards them (15+ runtime wrappers). Do not trust its
+  argument counts for wrappers. A `__Fi` placeholder symbol can be defined as `(int arg0)` with a cast.
+- **Cannot be written.** Tail-call wrappers ending in `j callee` (2.95 has no sibling-call optimization:
+  `0x0022E740`, `0x0024D220..0x0024D270`, `0x00228F30`) and accesses to the `0x1000xxxx` hardware registers
+  (`lui`/`ori`/`lw`: `0x002457B8`, `0x00245798`, `0x002456C8`) stay unmatched until a form is found.
+- **Tool pitfalls.** `diff_func --bodies` takes only the text between the braces. `add_funcs.py` adds an alias
+  symbol when a declaration differs from an existing one.
