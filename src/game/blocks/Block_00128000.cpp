@@ -305,7 +305,7 @@ void AddSpawnFlags128F50(int arg0, int arg1, int arg2)
     *(u16 *)(p + 0xDB8) = *(u16 *)(p + 0xDB8) | (arg2 & 0xFF);
 }
 
-struct DynArray1BB0D0 { void Destroy(); };    // 0x001BB168
+struct DynArray1BB0D0 { void Destroy(); int GetCount(); };    // 0x001BB168, 0x001BB0D0
 struct AssetTable1BEC48 { void Destroy1BEC48(); }; // 0x001BEC48
 void func_00126138(int);                      // 0x00126138
 void func_00199030();                         // 0x00199030
@@ -414,4 +414,41 @@ void Action1279C0(int arg0, int arg1, int arg2, int arg3)
 void AddDdf128DB0(WorldDef *arg0, const char *arg1)
 {
     strcpy(arg0->mDdfs950[arg0->mDdfCount94C++], arg1);
+}
+
+void func_001BDEB0(int, int, int *, int); // 0x001BDEB0
+
+void func_00128730(const char *arg0, int arg1)
+{
+    int sp0 = arg1;
+    if (data_0025DD40 != 0)
+    {
+        int h = HashStringCRC32(arg0);
+        func_001BDEB0(data_0025DD40->mField14, h, &sp0, 4);
+    }
+}
+
+void *ArrayGetElement1BB098(void *list, int i); // 0x001BB098
+
+struct UnkObj129BB0
+{
+    char pad00[0x10];
+    UnkArray1BB0D0 *mArr10; // 0x10
+};
+
+int *func_00129BB0(UnkObj129BB0 *arg0, int arg1)
+{
+    int *r = 0;
+    int i = 0;
+    while (i < arg0->mArr10->GetCount())
+    {
+        int *p = (int *)ArrayGetElement1BB098(arg0->mArr10, i);
+        if (*p == arg1)
+        {
+            r = p;
+            break;
+        }
+        i++;
+    }
+    return r;
 }

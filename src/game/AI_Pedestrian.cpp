@@ -256,3 +256,49 @@ AI_Pedestrian::~AI_Pedestrian()
     EnvObjCleanup14FB70((EnvObj *)this);
 }
 #endif
+
+#include "game/Controllers.h"
+
+void func_001F48A0(int); // 0x001F48A0
+
+#ifdef NON_MATCHING
+// left unfinished when the round was stopped; the store order of the three vector copies was being tried
+void AI_Pedestrian::VirtSlot9()
+{
+    func_001F48A0((int)mField154);
+    if (mFlags20 & 0x01000000)
+    {
+        UnkCore *core = ((UnkCtrlObj *)mField154)->mCore9C;
+        do
+        {
+            core->field_0xB0.x = mField11C.x;
+            core->field_0xB0.y = mField11C.y;
+            core->field_0xB0.z = mField11C.z;
+        } while (0);
+        mFlags20 &= 0xFEFFFFFF;
+    }
+}
+#endif
+
+void AI_Pedestrian::VirtSlot10()
+{
+    ((IP_PosCtrl *)mField158)->ClearPos0C();
+    u32 f = mFlags20;
+    UnkCore *core = ((UnkCtrlObj *)mField154)->mCore9C;
+    if (!(f & 0x01000000))
+    {
+        do
+        {
+            mField11C.x = core->field_0xB0.x;
+            mField11C.y = core->field_0xB0.y;
+            mField11C.z = core->field_0xB0.z;
+        } while (0);
+        mFlags20 = f | 0x01000000;
+    }
+    core->field_0xB0.x = 0;
+    core->field_0xB0.y = 0;
+    core->field_0xB0.z = 0;
+    core->field_0x90.x = 0;
+    core->field_0x90.y = 0;
+    core->field_0x90.z = 0;
+}

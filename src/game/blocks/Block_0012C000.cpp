@@ -787,3 +787,108 @@ int func_0012E9A8(int i)
 {
     return data_0025E168[i];
 }
+
+void *func_001BD558(int, int);              // 0x001BD558
+void func_001973A0(int, f32, f32, f32);  // 0x001973A0
+
+struct UnkObj12F4E0
+{
+    char pad00[0x14];
+    u16 mField14; // 0x14
+    char pad16[0x7E];
+    int mField94; // 0x94
+    int mField98; // 0x98
+};
+
+UnkObj12F4E0 *func_0012F4E0()
+{
+    UnkObj12F4E0 *obj = (UnkObj12F4E0 *)func_001BD558(0xF0, 4);
+    if (obj != 0)
+    {
+        func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);
+        obj->mField14 |= 0x40;
+        do { obj->mField98 = 0; obj->mField94 = 0; } while (0);
+    }
+    return obj;
+}
+
+int *func_001BEE68(int, int, int);   // 0x001BEE68
+
+int func_0012CD20(int arg0, const char *arg1)
+{
+    int i;
+    u32 h = HashStringCRC32(arg1);
+    for (i = 0; i < 0x23; i++)
+    {
+        int t = ((int *)(arg0 + 8))[i];
+        if (t != 0)
+        {
+            int *p = func_001BEE68(t, h, 0);
+            if (p != 0)
+                return *p;
+        }
+    }
+    return 0;
+}
+
+struct UnkTbl12E3B0
+{
+    char pad00[0x1];
+    u8 mStride01;   // 0x01
+    char pad02[0xA];
+    u16 mCountC;    // 0x0C
+    char pad0E[0x2];
+    f32 mField10[1]; // 0x10
+};
+
+struct UnkObj12E3B0
+{
+    char pad00[0xC0];
+    UnkTbl12E3B0 *mFieldC0; // 0xC0
+};
+
+int func_0012E3B0(UnkObj12E3B0 *arg0, f32 t)
+{
+    UnkTbl12E3B0 *tbl = arg0->mFieldC0;
+    int r = 0;
+    if (tbl != 0)
+    {
+        if (*(f32 *)((char *)tbl + (tbl->mCountC - 1) * tbl->mStride01 * 4 + 0x10) <= t)
+            r = 1;
+        else if (t < tbl->mField10[0])
+            r = -1;
+    }
+    return r;
+}
+
+f32 func_001B50D8(Vec3f *); // 0x001B50D8
+
+struct UnkRay12F8D8
+{
+    Vec3f mOrigin00; // 0x00
+    Vec3f mDir0C;    // 0x0C
+    f32 mLength18;   // 0x18
+};
+
+#ifdef NON_MATCHING
+// 0x0012F8D8: left unfinished when the round was stopped; not compared further
+void func_0012F8D8(UnkRay12F8D8 *arg0, Vec3f *arg1, Vec3f *arg2)
+{
+    Vec3f d;
+    d.x = arg2->x - arg1->x;
+    d.y = arg2->y - arg1->y;
+    d.z = arg2->z - arg1->z;
+    f32 len = func_001B50D8(&d);
+    Vec3f *p = &arg0->mDir0C;
+    do
+    {
+        arg0->mOrigin00.x = arg1->x;
+        arg0->mOrigin00.y = arg1->y;
+        arg0->mOrigin00.z = arg1->z;
+    } while (0);
+    arg0->mDir0C.x = d.x;
+    p->z = d.z;
+    p->y = d.y;
+    arg0->mLength18 = len;
+}
+#endif

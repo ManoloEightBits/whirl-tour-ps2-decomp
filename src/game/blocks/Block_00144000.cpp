@@ -245,3 +245,115 @@ void func_00144E70(f32 fparg0)
         data_0025E61C = 0.0f;
     DrawEnd19A6B0();
 }
+
+void func_00144A00();                      // 0x00144A00
+void Action197AB8At144F20(int, int);       // 0x00144F20
+void func_001BD228(void *);                // 0x001BD228
+void *func_001BC6A8(void (*)(), int);      // 0x001BC6A8
+extern char data_00288BD8[];               // 0x00288BD8
+
+struct UnkSub144F40
+{
+    void *mField00;         // 0x00
+    char mField04[0xC];     // 0x04
+    int mField10;           // 0x10
+    void *mField14;         // 0x14
+    int mField18;           // 0x18
+};
+
+struct UnkLink144F40
+{
+    char pad00[0xC];
+    void *mField0C;          // 0x0C
+    char pad10[0x4];
+    UnkSub144F40 *mField14;  // 0x14
+};
+
+struct UnkObj144F40
+{
+    char pad00[0x70];
+    UnkLink144F40 *mField70; // 0x70
+};
+
+void func_00144F40(int unused, UnkObj144F40 *arg1)
+{
+    UnkLink144F40 *p = (UnkLink144F40 *)func_001BC6A8(func_00144A00, 0x1C);
+    arg1->mField70 = p;
+    if (p != 0)
+    {
+        UnkSub144F40 *s = p->mField14;
+        asm("");
+        p->mField0C = (void *)Action197AB8At144F20;
+        s->mField00 = arg1;
+        do
+        {
+            func_001BD228(s->mField04);
+            s->mField10 = 7;
+            s->mField14 = data_00288BD8;
+            s->mField18 = 0;
+        } while (0);
+    }
+}
+
+void func_00145020(int, f32, f32);          // 0x00145020
+void DrawBegin19A640();                     // 0x0019A640
+void DrawEnd19A6B0();                       // 0x0019A6B0
+void func_00196E38(void *);                 // 0x00196E38
+
+struct UnkObj145598
+{
+    char pad00[0x98];
+    void *mField98; // 0x98
+    int mField9C;   // 0x9C
+    int mFieldA0;   // 0xA0
+};
+
+void func_00145598(UnkObj145598 *arg0)
+{
+    int t = arg0->mFieldA0;
+    if (t != 0x301 && t != 0xE000)
+    {
+        DrawBegin19A640();
+        func_00145020(arg0->mField9C, 100.0f, 700.0f);
+        DrawEnd19A6B0();
+    }
+    else
+    {
+        if (arg0->mField98 != 0)
+            func_00196E38(arg0->mField98);
+    }
+}
+
+void *func_001BD558(int, int);                            // 0x001BD558
+void func_001973A0(int, f32, f32, f32);                   // 0x001973A0
+void func_00145220();                                     // 0x00145220
+void *CreateDialog130960(int, int, int, void *, int);     // 0x00130960
+extern char data_0025E630[];                              // 0x0025E630
+
+struct UnkObj145648
+{
+    char pad00[0x18];
+    void *mField18; // 0x18
+    void *mField1C; // 0x1C
+    void *mField20; // 0x20
+    char pad24[0x74];
+    int mField98;   // 0x98
+    void *mField9C; // 0x9C
+    int mFieldA0;   // 0xA0
+};
+
+UnkObj145648 *func_00145648()
+{
+    UnkObj145648 *obj = (UnkObj145648 *)func_001BD558(0xB0, 4);
+    if (obj != 0)
+    {
+        func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);
+        do { obj->mField18 = (void *)func_00145220; } while (0);
+        do { obj->mField20 = (void *)func_00145598; } while (0);
+        do { obj->mField1C = (void *)DestroyWithDialog145618; } while (0);
+        do { obj->mField98 = 0; } while (0);
+        obj->mFieldA0 = 0x100;
+        obj->mField9C = CreateDialog130960(0, 0, 3, data_0025E630, 0);
+    }
+    return obj;
+}

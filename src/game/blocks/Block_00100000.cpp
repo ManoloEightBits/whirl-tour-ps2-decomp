@@ -340,3 +340,27 @@ int func_00102D18(UnkVec102D18 *arg0, UnkVec102D18 *arg1)
         return 1;
     return -1;
 }
+
+extern "C" void func_0015EFB8__7AI_Bossf(void *, f32);
+
+struct UnkObj103198
+{
+    char pad00[0x4];
+    UnkArray1BB0D0 *mArr04; // 0x04
+};
+
+void func_00103198(UnkObj103198 *arg0)
+{
+    int i = 0;
+    int n = arg0->mArr04->GetCount();
+    if (n > 0)
+    {
+        do
+        {
+            UnkElem102EE8 *e = *(UnkElem102EE8 **)ArrayGetElement1BB098(arg0->mArr04, i);
+            if (e->mField1E == 1)
+                func_0015EFB8__7AI_Bossf(e, 10.0f);
+            i++;
+        } while (i < n);
+    }
+}

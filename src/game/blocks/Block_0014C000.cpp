@@ -5,6 +5,7 @@
 // Functions of 0x0014C000..0x0014FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
+#include "common/libc.h"
 void func_00126138(int);    // 0x00126138
 void func_0014C4E8(int);    // 0x0014C4E8
 void func_001974D8();       // 0x001974D8
@@ -731,3 +732,225 @@ void func_0014F180(int arg0)
     v[2] = 0;
     func_001F4768(arg0, v);
 }
+
+void func_001BB250(int, int *); // 0x001BB250
+
+struct UnkObj14E760
+{
+    char pad00[0x8];
+    int mField08; // 0x08
+};
+
+struct UnkObj14E760B
+{
+    char pad00[0xD8];
+    int mFieldD8; // 0xD8
+};
+
+int func_0014E760(UnkObj14E760 *arg0, int, int, UnkObj14E760B *arg3)
+{
+    int sp[2];
+    int s = arg0->mField08;
+    sp[1] = 0;
+    sp[0] = 1 << s;
+    func_001BB250(arg3->mFieldD8, sp);
+    return 1;
+}
+
+struct UnkObj14EAA8
+{
+    char pad00[0x98];
+    int mField98; // 0x98
+    char *mField9C; // 0x9C
+};
+
+struct UnkBlob14EAA8
+{
+    char data[0xD0];
+} __attribute__((aligned(16)));
+
+#ifdef NON_MATCHING
+// 0x0014EAA8: left unfinished when the round was stopped; not compared further
+void func_0014EAA8(UnkObj14EAA8 *arg0, UnkBlob14EAA8 *arg1)
+{
+    int n = arg0->mField98;
+    arg0->mField98 = n + 1;
+    *(UnkBlob14EAA8 *)(arg0->mField9C + n * 0xD0) = *arg1;
+}
+#endif
+
+int func_00184E28(int, int, int *); // 0x00184E28
+int func_0018BE68(int, int, int);   // 0x0018BE68
+
+int func_0014F0C0(int arg0)
+{
+    int sp[3];
+    int r;
+    memset(sp, 0, 0xC);
+    r = 0;
+    if (func_00184E28(arg0, 3, sp) != 0)
+        r = func_0018BE68(sp[0], sp[1], sp[2]);
+    return r;
+}
+
+struct UnkSub14E860
+{
+    char pad00[0xD8];
+    UnkArray1BB0D0 *mFieldD8; // 0xD8
+};
+
+struct UnkInner14E860
+{
+    char pad00[0x1C];
+    int mField1C;           // 0x1C
+    UnkSub14E860 *mField20; // 0x20
+};
+
+struct UnkObj14E860
+{
+    char pad00[0xA8];
+    UnkInner14E860 *mFieldA8; // 0xA8
+};
+
+#ifdef NON_MATCHING
+// 0x0014E860: left unfinished when the round was stopped; not compared further
+void func_0014E860(UnkObj14E860 *arg0)
+{
+    UnkInner14E860 *e = arg0->mFieldA8;
+    int i = 0;
+    if (e != 0)
+    {
+        UnkArray1BB0D0 *a = e->mField20->mFieldD8;
+        while (i < a->GetCount())
+        {
+            int *p = (int *)ArrayGetElement1BB098(a, i);
+            i++;
+            if (p[0] & e->mField1C)
+                do { p[1] += 1; } while (0);
+        }
+    }
+}
+#endif
+
+void func_0014FB08(EnvObj *, UnkObjDef *, int);                                     // 0x0014FB08
+extern "C" void *func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef(UnkObj14EFB8 *, UnkObjDef *);
+int func_001B0D08(void *);                                                          // 0x001B0D08
+
+struct UnkObj14E798
+{
+    char pad00[0x18];
+    void *mField18; // 0x18
+    int mField1C;   // 0x1C
+    void *mField20; // 0x20
+};
+
+struct UnkSub14E798
+{
+    char padA8[0xA8];
+    UnkObj14E798 *mFieldA8; // 0xA8
+};
+
+struct UnkOwner14E798
+{
+    char padDC[0xDC];
+    int mFieldDC; // 0xDC
+};
+
+UnkObj14E798 *func_0014E798(UnkOwner14E798 *arg0, UnkObj14EFB8 *arg1, UnkObjDef *arg2)
+{
+    UnkObj14E798 *obj = (UnkObj14E798 *)MemAlloc1BD958(0x24);
+    if (obj != 0)
+    {
+        func_0014FB08((EnvObj *)obj, arg2, 0);
+        UnkSub14E798 *t = (UnkSub14E798 *)func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef(arg1, arg2);
+        obj->mField18 = t;
+        t->mFieldA8 = obj;
+        obj->mField1C = func_001B0D08(arg1);
+        obj->mField20 = arg0;
+        func_001BB250(arg0->mFieldDC, (int *)&obj);
+    }
+    return obj;
+}
+
+#ifdef NON_MATCHING
+// 0x0014E8F0: left unfinished when the round was stopped; not compared further
+void func_0014E8F0(UnkObj14E860 *arg0)
+{
+    UnkInner14E860 *e = arg0->mFieldA8;
+    int i = 0;
+    if (e != 0)
+    {
+        UnkArray1BB0D0 *a = e->mField20->mFieldD8;
+        while (i < a->GetCount())
+        {
+            int *p = (int *)ArrayGetElement1BB098(a, i);
+            i++;
+            if (p[0] & e->mField1C)
+            {
+                int v = p[1] - 1;
+                do { p[1] = (v <= -1) ? 0 : v; } while (0);
+            }
+        }
+    }
+}
+#endif
+
+void func_0014C2D8();                          // 0x0014C2D8
+void Action197AB8At14C3C0(int, int);           // 0x0014C3C0
+void func_001BD228(void *);                    // 0x001BD228
+extern "C" void func_001BD240__FiP11LNode1BD260(void *, int);
+void *func_001BC6A8(void (*)(), int);          // 0x001BC6A8
+
+struct UnkTbl289700
+{
+    int mField00;
+    int (*mFn04)(void *); // 0x04
+};
+
+extern UnkTbl289700 data_00289700; // 0x00289700
+
+struct UnkSub14C3E0
+{
+    void *mField00;     // 0x00
+    char mField04[0xC]; // 0x04
+    int mField10;       // 0x10
+    UnkTbl289700 *mField14; // 0x14
+    int mField18;       // 0x18
+};
+
+struct UnkLink14C3E0
+{
+    char pad00[0xC];
+    void *mField0C;         // 0x0C
+    char pad10[0x4];
+    UnkSub14C3E0 *mField14; // 0x14
+};
+
+struct UnkObj14C3E0
+{
+    char pad00[0x70];
+    UnkLink14C3E0 *mField70; // 0x70
+};
+
+#ifdef NON_MATCHING
+// 0x0014C3E0: left unfinished when the round was stopped; not compared further
+void func_0014C3E0(int unused, UnkObj14C3E0 *arg1)
+{
+    UnkLink14C3E0 *p = (UnkLink14C3E0 *)func_001BC6A8(func_0014C2D8, 0x1C);
+    arg1->mField70 = p;
+    if (p != 0)
+    {
+        UnkSub14C3E0 *s = p->mField14;
+        asm("");
+        p->mField0C = (void *)Action197AB8At14C3C0;
+        s->mField00 = arg1;
+        char *t = s->mField04;
+        func_001BD228(t);
+        s->mField10 = 2;
+        s->mField18 = 0;
+        do { s->mField14 = &data_00289700; } while (0);
+        if (data_00289700.mFn04 != 0)
+            func_001BD240__FiP11LNode1BD260(t, data_00289700.mFn04(arg1));
+    }
+}
+#endif

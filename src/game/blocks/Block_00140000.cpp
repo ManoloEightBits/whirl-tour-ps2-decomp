@@ -892,3 +892,124 @@ UnkObj142C78 *func_00142C78(int arg0, int arg1, int arg2)
     }
     return p;
 }
+
+extern "C" void *__builtin_new(unsigned int);
+int func_00142260(void *);        // 0x00142260
+void func_001A7BD0(int, void *);  // 0x001A7BD0
+
+int func_00142320()
+{
+    if (data_0025E5DC == 0)
+        data_0025E5DC = func_00142260(__builtin_new(0x210));
+    return data_0025E5DC;
+}
+
+int func_001433F8(void *arg0)
+{
+    u8 sp[0x40];
+    func_001A7BD0(func_00142E58(data_0025E5E0, arg0)->mField04, sp);
+    return sp[0x11] == 0;
+}
+
+void func_00143610(void *, void *); // 0x00143610
+void func_001432A0(void *, f32);    // 0x001432A0
+
+struct UnkObj1415B0
+{
+    int *mField00; // 0x00
+    int mField04;  // 0x04
+    void *mField08; // 0x08
+};
+
+void func_001415B0(UnkObj1415B0 *arg0)
+{
+    int *p = arg0->mField00;
+    int t = *p;
+    if (t == 1)
+        func_00143610(arg0->mField08, p);
+    else if (t > 1)
+    {
+        if (t < 5)
+            ((void (*)(void *, int *))func_001432A0)(arg0->mField08, p);
+    }
+}
+
+void func_00143658(void *, void *);          // 0x00143658
+void func_00143318(void *, void *, f32, f32); // 0x00143318
+extern "C" int Action1A87E8__Fv(void *);
+
+struct UnkEntry141608
+{
+    int mField00;
+    f32 mField04;
+    int mField08;
+};
+
+void func_00141608(UnkObj1415B0 *arg0, f32 a, f32 b)
+{
+    UnkEntry141608 *e = (UnkEntry141608 *)arg0->mField00;
+    int t = e->mField00;
+    if (t == 1)
+        func_00143658(arg0->mField08, e);
+    else if (t > 1)
+    {
+        if (t < 5)
+        {
+            f32 s = e->mField04;
+            func_00143318(arg0->mField08, e, s * a, s * b);
+        }
+    }
+}
+
+int func_001416C0(UnkObj1415B0 *arg0)
+{
+    if (arg0->mField04 != 0)
+        return 0;
+    int t = *arg0->mField00;
+    if (t == 1)
+        return Action1A87E8__Fv(arg0->mField08);
+    if (t > 1)
+    {
+        if (t < 5)
+            return func_001433F8(arg0->mField08);
+    }
+    return 0;
+}
+
+int func_00141750(u32 arg0)
+{
+    int *p = func_001B9978(data_0025E5E0[3], arg0);
+    int r;
+    if (p == 0)
+        return 0;
+    r = p[0];
+    if (r == 1)
+        return p[2];
+    if (r > 1)
+    {
+        if (r < 5)
+            return 0;
+    }
+    return 0;
+}
+
+void func_00142DE0(void *arg0, void *arg1)
+{
+    u32 v = (u32)arg1;
+    u32 sel = v >> 16;
+    v &= 0xFFFF;
+    switch (sel)
+    {
+    case 0:
+    default:
+        *(s16 *)((char *)arg0 + v * 0x14 + 0x32) = 1;
+        return;
+    case 3:
+        *(s16 *)((char *)arg0 + v * 0x14 + 0x6E) = 1;
+        return;
+    case 4:
+        *(int *)((char *)arg0 + 0x18) += 1;
+        *(s16 *)((char *)arg0 + v * 0x14 + 0x94) = 0;
+        return;
+    }
+}
