@@ -2,7 +2,7 @@
 """Try every order of a function's run of simple statements through diff_func.py.
 
 Usage:
-  store_perms.py FILE.cpp NAME [--max-n 6] [--skip K] [-D NON_MATCHING] [--apply] [--wraps]
+  store_perms.py FILE.cpp NAME [--max-n 6] [--skip K] [-D NON_MATCHING] [--apply] [--wraps] [-j N]
 
 NAME is the source name of the function (`func_001C0F40`, `Player::Foo`) or its mangled symbol. The tool
 finds its body, takes the longest run of one-line statements that end in `;` and are not `return`/`goto`/`break`
@@ -14,7 +14,8 @@ are written in (docs/MATCHING.md, store-order rule). --wraps also tries a `do { 
 run for each order. Typical use: a function that `diff_func.py` reports as 'registers differ' or '5 of 6
 instructions differ' with the same stores in another order. --skip K keeps the first K statements of the run in place
 and permutes only the rest (a prologue of loads and stores that must stay first, then 4 zero stores to order);
--D passes a define to diff_func.py (a function under `#ifdef NON_MATCHING`).
+-D passes a define to diff_func.py (a function under `#ifdef NON_MATCHING`). -j N builds N candidates at a time
+(default half the cores; see diff_func.py), so 720 orders take minutes, not an hour.
 """
 import argparse
 import itertools
@@ -25,6 +26,7 @@ from pathlib import Path
 
 import whirl_paths  # noqa: F401
 from whirl_paths import REPO
+import verify
 
 DIFF = Path(__file__).with_name('diff_func.py')
 SYMBOLS = REPO / 'config' / 'symbols.txt'
@@ -85,6 +87,8 @@ def main():
     ap.add_argument('--wraps', action='store_true')
     ap.add_argument('--skip', type=int, default=0, help='keep the first K statements of the run fixed')
     ap.add_argument('-D', dest='defines', action='append', default=[])
+    ap.add_argument('-j', '--jobs', type=int, default=verify.default_jobs(),
+                    help='candidates built in parallel (default: half the cores)')
     args = ap.parse_args()
     path = Path(args.file)
     text = path.read_text()
@@ -112,6 +116,7 @@ def main():
     cmd = [sys.executable, str(DIFF), str(path), mangled(args.name), '--bodies', '-']
     for d in args.defines:
         cmd += ['-D', d]
+    cmd += ['-j', str(args.jobs)]
     if args.apply:
         cmd.append('--apply')
     r = subprocess.run(cmd, input=sep.join(cands), capture_output=True, text=True)

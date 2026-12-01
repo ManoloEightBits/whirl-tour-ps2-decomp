@@ -20,7 +20,9 @@ def main():
     ap.add_argument('--no-rebuild', action='store_true', help='skip full binary link (faster iteration)')
     args = ap.parse_args()
 
-    work = ROOT.parent / 'whirl-tour-work'
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import verify
+    work = verify.work_dir()  # ../whirl-tour-work, or the main checkout's sibling in a git worktree
     env = dict(os.environ)
     env.setdefault('WHIRL_COMPILERS', str(work / 'compilers'))
     env.setdefault('WHIRL_SLUS', str(work / 'SLUS_204.89'))

@@ -2,9 +2,9 @@
 """Set up and run decomp-permuter on one function, with the game's compiler and the game's bytes.
 
 Usage:
-  permute_func.py prepare NAME ADDR [--source FILE.c] [--size N]
+  permute_func.py prepare NAME ADDR [--source FILE.c] [--size N] [--compiler game|runtime|DIR]
   permute_func.py run NAME [permuter options, e.g. -j 4 --stop-on-zero]
-  permute_func.py compile in.c -o out.o ; permute_func.py link out.o --addr A   (compile.sh runs both)
+  permute_func.py compile in.c -o out.o [--compiler ...] ; permute_func.py link out.o --addr A   (compile.sh runs both)
 
 decomp-permuter is not part of this repository (its code is not ours): clone
 https://github.com/simonlindholm/decomp-permuter next to the repository as `../whirl-tour-work/decomp-permuter`
@@ -18,7 +18,9 @@ prepare  creates the directory the permuter expects: `base.c` (your C version of
          function list), `compile.sh` (runs `compile` below) and `settings.toml` (R5900 objdump).
 run      starts the permuter. A candidate that scores 0 is written to `<dir>/output-0-*/source.c`; rewrite
          it as readable C++ for src/ (the permuter's output is a hint, not code to commit as is).
-compile  builds a C file as verify.py builds src/ (cpp -Iinclude -Isrc, cc1plus -O2 -G0 -fno-exceptions
+compile  builds a C file as verify.py builds src/ (with the compiler of the function's address: ee-gcc2.95.3-136 in
+         the runtime region 0x00228F30..0x00256267, -114 elsewhere; `prepare` writes it into compile.sh, and
+         --compiler game|runtime|<directory> overrides it) (cpp -Iinclude -Isrc, cc1plus -O2 -G0 -fno-exceptions
          -ffast-math, SN's ps2eeas with the mtc1 pair nops) and copies the object to the output path.
 
 Both objects are linked at the function's address (`ld -Ttext=ADDR`, every symbol the object refers to
@@ -67,14 +69,14 @@ def link_at(obj, out, addr):
         raise SystemExit('ld failed:\n' + r.stderr[:800])
 
 
-def compile_c(source, out):
+def compile_c(source, out, compiler=None):
     """Compile `source` (a C file anywhere) to the object `out`, like verify.py does for src/."""
     scratch = verify.BUILD / 'scratch'
     scratch.mkdir(parents=True, exist_ok=True)
     stem = 'permute_%d' % os.getpid()
     src, ii, asm, obj = (scratch / (stem + e) for e in ('.cpp', '.ii', '.s', '.o'))
     shutil.copyfile(source, src)
-    tool_dir = Path(COMPILERS).resolve() / verify.COMPILER / verify.TOOL_DIR
+    tool_dir = Path(COMPILERS).resolve() / verify.pick_compiler(compiler) / verify.TOOL_DIR
     r = lambda p: p.relative_to(verify.ROOT).as_posix()
     verify.enter_sandbox()
     verify.run_tool(tool_dir, 'cpp.exe', verify.CPPFLAGS + [r(src), r(ii)])
@@ -108,7 +110,8 @@ def prepare(args):
     link_at(d / 'target.raw.o', d / 'target.o', addr)
     if args.source:
         shutil.copyfile(args.source, d / 'base.c')
-    (d / 'compile.sh').write_text('#!/bin/bash\n# usage: compile.sh input.c -o output.o. verify.py\'s sandbox limits memory, which GNU ld cannot live\n# with, so the link is a second process.\nset -e\n%s %s compile "$@"\nexec %s %s link "$3" --addr 0x%X\n' % (sys.executable, Path(__file__).resolve(), sys.executable, Path(__file__).resolve(), addr))
+    compiler = verify.pick_compiler(args.compiler, addr)
+    (d / 'compile.sh').write_text('#!/bin/bash\n# usage: compile.sh input.c -o output.o. verify.py\'s sandbox limits memory, which GNU ld cannot live\n# with, so the link is a second process. Compiler: %s\nset -e\n%s %s compile --compiler %s "$@"\nexec %s %s link "$3" --addr 0x%X\n' % (compiler, sys.executable, Path(__file__).resolve(), compiler, sys.executable, Path(__file__).resolve(), addr))
     (d / 'compile.sh').chmod(0o755)
     (d / 'settings.toml').write_text(SETTINGS)
     print('prepared %s (%d bytes at 0x%08X)%s' % (d, size, addr, '' if args.source else '; put your C in base.c'))
@@ -128,6 +131,7 @@ def main():
     p.add_argument('addr')
     p.add_argument('--source')
     p.add_argument('--size', type=int)
+    p.add_argument('--compiler', help='game (-114), runtime (-136) or a directory; default: from ADDR')
     p = sub.add_parser('run')
     p.add_argument('name')
     p.add_argument('rest', nargs=argparse.REMAINDER)
@@ -137,9 +141,10 @@ def main():
     p = sub.add_parser('compile')
     p.add_argument('source')
     p.add_argument('-o', required=True)
+    p.add_argument('--compiler', help='game (-114), runtime (-136) or a directory; default -114')
     args = ap.parse_args()
     if args.cmd == 'compile':
-        compile_c(args.source, args.o)
+        compile_c(args.source, args.o, args.compiler)
         return 0
     if args.cmd == 'link':
         tmp = Path(args.obj + '.raw')

@@ -4,6 +4,7 @@
 Usage:
   body_variants.py FILE FUNC [--sub 'REGEX=>REPLACEMENT']... [--alt 'TEXT=>ALT1||ALT2']...
                    [--per-match] [--text-macros VAR] [--max N] [-o OUT]
+                   [--diff MANGLED [--apply] [-j N]]
 
 FUNC is the name at the definition (`Draw`, `FEMenu::Draw`); its body (between the `{` and `}` at
 column 0) is the starting point. Each --sub is a Python regex and its replacement, either applied or
@@ -17,11 +18,19 @@ number from diff_func.py can be read back.
   python3 tools/analysis/body_variants.py src/game/FEScreens.cpp FEMenu::Draw --text-macros text \\
       --alt 'int i = 0;=>int i;' -o /tmp/v.txt
   python3 tools/analysis/diff_func.py src/game/FEScreens.cpp Draw__6FEMenu --bodies /tmp/v.txt
+
+--diff MANGLED runs the variants through diff_func.py at once (the same as the second command; with --apply
+the best one is kept), building -j N of them at a time (default half the cores).
 """
 import argparse
 import itertools
 import re
+import subprocess
 import sys
+from pathlib import Path
+
+import whirl_paths  # noqa: F401
+import verify
 
 TEXT_MACROS = [
     ('pos', r'(?m)^(\s*)%s->mPos04\.Set\(([^;]*)\);$', r'\1TEXT_SET_POS(%s, \2);'),
@@ -80,6 +89,10 @@ def main():
     ap.add_argument('--text-macros', metavar='VAR', help='the TEXT_SET_* macros on statements of VAR')
     ap.add_argument('--max', type=int, default=256)
     ap.add_argument('-o', '--out')
+    ap.add_argument('--diff', metavar='MANGLED', help='run the variants through diff_func.py for this symbol')
+    ap.add_argument('--apply', action='store_true', help='with --diff: keep the best variant in FILE')
+    ap.add_argument('-j', '--jobs', type=int, default=verify.default_jobs(),
+                    help='with --diff: variants built in parallel (default: half the cores)')
     args = ap.parse_args()
     body = function_body(open(args.file).read(), args.func)
     groups = choices(body, args)
@@ -102,8 +115,12 @@ def main():
         open(args.out, 'w').write(text)
         open(args.out + '.names', 'w').write('\n'.join(names) + '\n')
         print('%d variants from %d choices -> %s' % (len(outs), len(groups), args.out))
-    else:
+    elif not args.diff:
         sys.stdout.write(text)
+    if args.diff:
+        cmd = [sys.executable, str(Path(__file__).with_name('diff_func.py')), args.file, args.diff,
+               '--bodies', '-', '-j', str(args.jobs)] + (['--apply'] if args.apply else [])
+        return subprocess.run(cmd, input=text, text=True).returncode
     return 0
 
 

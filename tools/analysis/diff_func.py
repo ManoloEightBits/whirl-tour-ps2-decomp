@@ -4,7 +4,7 @@
 Usage:
   diff_func.py <source.cpp> <mangled_symbol> [--all] [-D DEFINE]
   diff_func.py <source.cpp> <mangled_symbol> --variants <variants.json> [--apply]
-  diff_func.py <source.cpp> <mangled_symbol> --bodies <bodies.txt | -> [--apply]
+  diff_func.py <source.cpp> <mangled_symbol> --bodies <bodies.txt | -> [--apply] [-j N]
 
 1. Side-by-side mode: compiles <source.cpp> and compares <mangled_symbol> against SLUS_204.89,
    decoding both instruction streams with rabbitizer (R5900) and showing relocations.
@@ -17,6 +17,9 @@ Usage:
    splits it: the text above is inserted before the function (inline helpers), the text below is
    the body. Prints one line per candidate: diff count and the offset of the first difference.
 
+Candidates are built -j N at a time (default half the cores), each worker in its own workspace under
+build/work/, so the source file is not rewritten between candidates; the output is the same as one at a time.
+
 With --apply, the best candidate (fewest differences, first on ties) is written into the source, but only
 when it has fewer differences than the body the file has now.
 """
@@ -27,6 +30,7 @@ import re
 import struct
 import sys
 import tempfile
+import time
 from pathlib import Path
 import rabbitizer
 
@@ -199,41 +203,62 @@ def body_candidates(text, symbol, spec):
 
 
 def run_candidates(args, src_path, orig_text, texts, labels, game, game_base, addresses):
-    """Build each full source text, print one line per candidate, and return the best index."""
+    """Build each full source text, print one line per candidate, and return the best index.
+
+    The candidates are built by --jobs workers at a time, each in a private workspace under build/work/
+    (verify.build_text), so neither the source file nor build/ is touched while they run; the lines come out
+    in candidate order. Equal texts are built once. With --apply the file is written once, at the end."""
     best, best_diffs = None, None
     current = None
     if args.apply:
         # What the file does now, so that --apply never replaces a better body with a worse candidate.
         try:
-            src_path.write_text(orig_text)
             obj = verify.build(args.compilers, src_path, args.defines)
             current = len(eval_function(obj, args.symbol, game, game_base, addresses)[4])
         except Exception:
             current = None
-    try:
-        for idx, (cand_text, label) in enumerate(zip(texts, labels), 1):
-            src_path.write_text(cand_text)
-            try:
-                obj = verify.build(args.compilers, src_path, args.defines)
-                addr, ow, gw, rn, diffs = eval_function(obj, args.symbol, game, game_base, addresses)
-                if diffs:
-                    status = '%d/%d diffs, first at +0x%03X' % (len(diffs), len(ow), diffs[0] * 4)
-                else:
-                    status = 'MATCH (0 diffs)'
-                if best is None or len(diffs) < best_diffs:
-                    best, best_diffs = idx, len(diffs)
-            except Exception as exc:
-                status = 'BUILD ERROR (%s)' % str(exc).splitlines()[0][:100]
-            print('Variant #%d: %s%s' % (idx, status, ('  -->  ' + label) if label else ''))
-    finally:
-        final = orig_text
-        if args.apply and best is not None and (current is None or best_diffs < current):
-            final = texts[best - 1]
-            print('Applied variant #%d (%d diffs) to %s' % (best, best_diffs, src_path.name))
-        elif args.apply and best is not None:
-            print('Kept the current body (%d diffs): no candidate is better (best %d)' % (current, best_diffs))
-        src_path.write_text(final)
-        verify.build(args.compilers, src_path, args.defines)
+    times, results = {}, {}
+
+    def evaluate(text, work):
+        try:
+            obj = verify.build_text(args.compilers, src_path, text, args.defines, work, times)
+            addr, ow, gw, rn, diffs = eval_function(obj, args.symbol, game, game_base, addresses)
+            return len(ow), diffs, None
+        except Exception as exc:
+            return 0, None, 'BUILD ERROR (%s)' % str(exc).splitlines()[0][:100]
+
+    unique = []
+    for text in texts:
+        if text not in results:
+            results[text] = None
+            unique.append(text)
+    started = time.perf_counter()
+    for text, res in zip(unique, verify.run_parallel(evaluate, unique, max(1, min(args.jobs, len(unique))),
+                                                     verify.BUILD / 'work' / ('p%d' % os.getpid()))):
+        results[text] = res
+    for idx, (cand_text, label) in enumerate(zip(texts, labels), 1):
+        n, diffs, error = results[cand_text]
+        if error:
+            status = error
+        else:
+            if diffs:
+                status = '%d/%d diffs, first at +0x%03X' % (len(diffs), n, diffs[0] * 4)
+            else:
+                status = 'MATCH (0 diffs)'
+            if best is None or len(diffs) < best_diffs:
+                best, best_diffs = idx, len(diffs)
+        print('Variant #%d: %s%s' % (idx, status, ('  -->  ' + label) if label else ''))
+    if args.timings:
+        print('timings: %d builds, %d jobs, %.1f s wall; summed over workers: %s'
+              % (len(unique), args.jobs, time.perf_counter() - started,
+                 ', '.join('%s %.1f s' % kv for kv in sorted(times.items()))), file=sys.stderr)
+    if args.apply and best is not None and (current is None or best_diffs < current):
+        src_path.write_text(texts[best - 1])
+        print('Applied variant #%d (%d diffs) to %s' % (best, best_diffs, src_path.name))
+    elif args.apply and best is not None:
+        print('Kept the current body (%d diffs): no candidate is better (best %d)' % (current, best_diffs))
+    if args.apply:
+        verify.build(args.compilers, src_path, args.defines)  # leave build/ in step with the file
     return best
 
 
@@ -248,6 +273,10 @@ def main():
     ap.add_argument('--variants', type=Path, help='JSON file with {"target": "...", "candidates": ["..."]}')
     ap.add_argument('--bodies', help='file (or - for stdin) with function bodies separated by --- lines')
     ap.add_argument('--apply', action='store_true', help='write the best candidate into the source')
+    ap.add_argument('-j', '--jobs', type=int, default=verify.default_jobs(),
+                    help='candidates built in parallel (default: half the cores, %d here)' % verify.default_jobs())
+    ap.add_argument('--timings', action='store_true',
+                    help='with --bodies/--variants: print wall time and the time per stage (cpp, cc1plus, assembler) to stderr')
     args = ap.parse_args()
 
     verify.enter_sandbox()

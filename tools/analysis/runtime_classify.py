@@ -77,7 +77,7 @@ def main():
     rows = defaultdict(list)
     sweep = {}
     if args.sweep:
-        res = Path(os.environ.get('WHIRL_SWEEP', verify.ROOT.parent / 'whirl-tour-work' / 'sweep')) / 'results.tsv'
+        res = whirl_paths.SWEEP / 'results.tsv'
         for line in res.read_text().splitlines()[1:]:
             f = line.split('\t')
             if len(f) >= 9:

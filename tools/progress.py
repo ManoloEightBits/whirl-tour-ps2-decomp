@@ -97,7 +97,7 @@ def main():
     ap.add_argument('--write', action='store_true', help='update the table in README.md')
     ap.add_argument('--no-rebuild', action='store_true', help='skip rebuild.py and keep the README relink row')
     args = ap.parse_args()
-    work = verify.ROOT.parent / 'whirl-tour-work'
+    work = verify.work_dir()
     os.environ.setdefault('WHIRL_COMPILERS', str(work / 'compilers'))
     os.environ.setdefault('WHIRL_SLUS', str(work / 'SLUS_204.89'))
     os.environ.setdefault('WHIRL_SPLIT', str(work / 'split'))

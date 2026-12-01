@@ -2,7 +2,7 @@
 """Compile a loose C++ snippet with the game's toolchain and show what it turns into.
 
 Usage:
-  scratch_cc.py <file.cpp|-> [--func SUBSTR] [--asm] [--regs] [--vs ADDR] [-D NAME]
+  scratch_cc.py <file.cpp|-> [--func SUBSTR] [--asm] [--regs] [--vs ADDR] [-D NAME] [--compiler game|runtime|DIR]
 
 The snippet ("-" reads it from stdin) is copied to <repo>/build/scratch/ and built the way
 verify.py builds src/: cpp -Iinclude -Isrc, cc1plus -O2 -G0 -fno-exceptions -ffast-math, SN's ps2eeas.
@@ -14,6 +14,9 @@ It can therefore #include "game/....h". Nothing needs to be listed in config/sym
                  global-alloc priority floor_log2(refs)*refs/live, allocation order, hard register
   --vs ADDR      compare the selected function (exactly one) with the game at ADDR, side by side
   -D NAME        preprocessor define (repeatable)
+  --compiler C   game (ee-gcc2.95.3-114), runtime (-136) or a directory name. Default: the compiler of the
+                 --vs address (the runtime region 0x00228F30..0x00256267 uses -136), of the file name when
+                 it is a Block_<address>.cpp, else -114.
 
 Run it with the analysis venv (tools/analysis/requirements.txt), e.g. ../whirl-tour-work/venv/bin/python3.
 """
@@ -31,6 +34,7 @@ from whirl_paths import REPO, SLUS, COMPILERS  # noqa: E402,F401
 import verify  # noqa: E402
 
 SCRATCH = verify.BUILD / 'scratch'
+COMPILER_DIR = verify.COMPILER  # set in main(): see --compiler
 GPR = ['zero', 'at', 'v0', 'v1', 'a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3', 't4', 't5', 't6', 't7',
        's0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 't8', 't9', 'k0', 'k1', 'gp', 'sp', 'fp', 'ra']
 
@@ -56,7 +60,7 @@ def build(src_text, stem, defines, regs):
         old.unlink()
     src.write_text(src_text)
     comp = Path(ARGS.compilers).resolve()
-    tool_dir = comp / verify.COMPILER / verify.TOOL_DIR
+    tool_dir = comp / COMPILER_DIR / verify.TOOL_DIR
     r = lambda p: p.relative_to(verify.ROOT).as_posix()
     verify.run_tool(tool_dir, 'cpp.exe', verify.CPPFLAGS + ['-D' + d for d in defines] + [r(src), r(ii)])
     verify.run_tool(tool_dir, 'cc1plus.exe', verify.CFLAGS + ARGS.cflag + (['-dl', '-dg'] if regs else []) + [r(ii), '-o', r(asm)])
@@ -174,9 +178,13 @@ def main():
     ap.add_argument('-D', dest='defines', action='append', default=[])
     ap.add_argument('--cflag', action='append', default=[],
                     help='extra cc1plus flag, for experiments only (verify.py never uses it)')
+    ap.add_argument('--compiler', help='game (-114), runtime (-136) or a directory; default: from --vs or the file name')
     ap.add_argument('--compilers', default=str(COMPILERS))
     ap.add_argument('--slus', default=str(SLUS))
     ARGS = ap.parse_args()
+    global COMPILER_DIR
+    COMPILER_DIR = verify.pick_compiler(ARGS.compiler, ARGS.vs,
+                                        None if ARGS.source == '-' else Path(ARGS.source).resolve())
     verify.enter_sandbox()  # before reading stdin: it re-executes the script inside the namespace
     if ARGS.source == '-':
         src_text, stem = sys.stdin.read(), 'stdin'

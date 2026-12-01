@@ -19,10 +19,13 @@ import argparse
 import hashlib
 import os
 import re
+import queue
+import shutil
 import socket
 import struct
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -213,11 +216,11 @@ def resolve_assembler(compilers_dir):
     return fallback_dir, ASSEMBLER
 
 
-def run_tool(tool_dir, exe, args):
+def run_tool(tool_dir, exe, args, cwd=ROOT):
     env = dict(os.environ, WINEPREFIX=str(Path.home() / '.wine-ps2'), WINEDEBUG='-all', WINEARCH='win32')
     cmd = ['wine', str(tool_dir / exe), *args]
     try:
-        p = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True,
+        p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True,
                            errors='replace', timeout=TOOL_TIMEOUT)
     except subprocess.TimeoutExpired:
         raise VerifyError('%s timed out after %d s' % (exe, TOOL_TIMEOUT))
@@ -237,6 +240,56 @@ def compiler_for(source):
     m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})', Path(source).stem)
     if m and RUNTIME_RANGE[0] <= int(m.group(1), 16) < RUNTIME_RANGE[1]:
         return RUNTIME_COMPILER
+    return COMPILER
+
+
+def main_checkout():
+    """Root of the repository's main checkout. In a git worktree `.git` is a file naming
+    <main>/.git/worktrees/<name>; in the main checkout it is ROOT itself."""
+    dot_git = ROOT / '.git'
+    if dot_git.is_file():
+        text = dot_git.read_text().strip()
+        if text.startswith('gitdir:'):
+            gitdir = Path(text[len('gitdir:'):].strip())
+            if gitdir.parent.name == 'worktrees':
+                return gitdir.parent.parent.parent
+    return ROOT
+
+
+def work_dir():
+    """The folder outside the repository that holds the game files, compilers and sweep results:
+    `whirl-tour-work` next to the repository, else (in a git worktree, whose parent folder is not the
+    repository's) next to the main checkout."""
+    for base in (ROOT, main_checkout()):
+        if (base.parent / 'whirl-tour-work').is_dir():
+            return base.parent / 'whirl-tour-work'
+    return ROOT.parent / 'whirl-tour-work'
+
+
+def sweep_dir():
+    """Where m2c_sweep.py keeps its drafts and results: WHIRL_SWEEP, else <work_dir()>/sweep."""
+    return Path(os.environ.get('WHIRL_SWEEP') or work_dir() / 'sweep')
+
+
+def compiler_name(spec):
+    """Compiler directory for a user's choice: `game` or `114`, `runtime` or `136`, or a full directory name."""
+    names = {'game': COMPILER, '114': COMPILER, 'runtime': RUNTIME_COMPILER, '136': RUNTIME_COMPILER}
+    if spec in names:
+        return names[spec]
+    if spec.startswith('ee-gcc'):
+        return spec
+    raise VerifyError('unknown compiler %r: use game (114), runtime (136) or a directory name' % spec)
+
+
+def pick_compiler(override=None, addr=None, source=None):
+    """The compiler a tool should use: an explicit override (see compiler_name) first, then the game address
+    the code lives at (compiler_for_addr), then the source file's name (compiler_for), else the game's."""
+    if override:
+        return compiler_name(override)
+    if addr is not None:
+        return compiler_for_addr(addr)
+    if source is not None:
+        return compiler_for(source)
     return COMPILER
 
 
@@ -300,13 +353,14 @@ def mtc1_pair_nops(text):
     return ''.join(out)
 
 
-def assemble(compilers_dir, asm, obj):
-    """Assemble compiler output with SN's ps2eeas.exe, after mtc1_pair_nops()."""
+def assemble(compilers_dir, asm, obj, root=ROOT):
+    """Assemble compiler output with SN's ps2eeas.exe, after mtc1_pair_nops().
+    `root` is the working directory of the tool (the repository, or a private workspace)."""
     asm_dir, asm_exe = resolve_assembler(compilers_dir)
-    r = lambda p: p.relative_to(ROOT).as_posix()
+    r = lambda p: p.relative_to(root).as_posix()
     fixed = asm.with_name(asm.stem + '.as.s')
     fixed.write_text(mtc1_pair_nops(asm.read_text(encoding='latin-1')), encoding='latin-1')
-    run_tool(asm_dir, asm_exe, ASFLAGS + ['-o', r(obj), r(fixed)])
+    run_tool(asm_dir, asm_exe, ASFLAGS + ['-o', r(obj), r(fixed)], cwd=root)
 
 
 def build(compilers_dir, source, defines):
@@ -326,6 +380,82 @@ def build(compilers_dir, source, defines):
     assemble(compilers_dir, asm, obj)
     stamp.write_text(key)
     return obj
+
+
+def make_workspace(work, source):
+    """Private build root for one parallel worker: `work` holds `include` and a `src` tree that is a copy of
+    the repository's, made of symlinks, except that the directory of `source` is a real directory (the worker
+    writes its candidate text there). Everything keeps the repository-relative names the tools see, so the
+    object is the one `build()` would make. Returns the path the candidate text goes to."""
+    rel = source.relative_to(ROOT)
+    parts = rel.parts  # ('src', 'game', 'blocks', 'X.cpp')
+    work.mkdir(parents=True, exist_ok=True)
+    link = work / 'include'
+    if not link.is_symlink():
+        link.symlink_to(INC)
+    here, there = work / 'src', SRC
+    for nxt in parts[1:]:  # the directories under src, then the file itself
+        here.mkdir(exist_ok=True)
+        for entry in there.iterdir():
+            dest = here / entry.name
+            if entry.name != nxt and not dest.is_symlink():
+                dest.symlink_to(entry)
+        here, there = here / nxt, there / nxt
+    return work / rel
+
+
+def build_text(compilers_dir, source, text, defines, work, times=None):
+    """Compile `text` as if it were the contents of `source`, in the private workspace `work`
+    (see make_workspace). Does not touch the repository's source or build folder. Returns the object path.
+    If `times` is a dict, the seconds spent in cpp, cc1plus and the assembler are added to it."""
+    tool_dir = Path(compilers_dir).resolve() / compiler_for(source) / TOOL_DIR
+    cand = make_workspace(work, source)
+    cand.write_text(text)
+    rel = source.relative_to(ROOT)
+    out = work / 'build' / rel.relative_to('src')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    ii, asm, obj = (out.with_suffix(e) for e in ('.ii', '.s', '.o'))
+    r = lambda p: p.relative_to(work).as_posix()
+    t0 = time.perf_counter()
+    run_tool(tool_dir, 'cpp.exe', CPPFLAGS + ['-D' + d for d in defines] + [rel.as_posix(), r(ii)], cwd=work)
+    t1 = time.perf_counter()
+    run_tool(tool_dir, 'cc1plus.exe', CFLAGS + [r(ii), '-o', r(asm)], cwd=work)
+    t2 = time.perf_counter()
+    assemble(compilers_dir, asm, obj, root=work)
+    t3 = time.perf_counter()
+    if times is not None:
+        for key, dt in (('cpp', t1 - t0), ('cc1plus', t2 - t1), ('assembler', t3 - t2)):
+            times[key] = times.get(key, 0.0) + dt
+    return obj
+
+
+def default_jobs():
+    """Default for the -j option of the batch tools: half the cores."""
+    return max(1, (os.cpu_count() or 2) // 2)
+
+
+def run_parallel(function, items, jobs, work_root):
+    """[function(item, work_dir) for item in items] with `jobs` workers, in the items' order.
+
+    Each running call gets a private work_dir (work_root/w<k>, k < jobs), never shared by two calls at
+    once, so builds with build_text() do not clash. The folder work_root is removed afterwards."""
+    slots = queue.Queue()
+    for k in range(jobs):
+        slots.put(k)
+
+    def one(item):
+        k = slots.get()
+        try:
+            return function(item, work_root / ('w%d' % k))
+        finally:
+            slots.put(k)
+
+    try:
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            for result in pool.map(one, items):
+                yield result
+    finally:
+        shutil.rmtree(work_root, ignore_errors=True)
 
 
 def build_all(function, sources):

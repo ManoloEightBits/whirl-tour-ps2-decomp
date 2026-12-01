@@ -11,7 +11,8 @@ unmatched function it runs m2c (`--valid-syntax`, target mipsee-gcc-c) in a subp
 draft to <out>/drafts/<ADDR>.c, compiles it with the game's cc1 at verify.py's flags (inside the same
 network sandbox), and compares the result with the game. One line per function goes to
 <out>/results.tsv as soon as it is done, so the run can be stopped and resumed: functions already in
-the file are skipped unless --redo. <out> defaults to ../whirl-tour-work/sweep (WHIRL_SWEEP), outside
+the file are skipped unless --redo. <out> is WHIRL_SWEEP, else ../whirl-tour-work/sweep next to the repository, else (in a git worktree)
+the same folder next to the main checkout; it lies outside
 the repository, because the drafts are derived from the game.
 
 Status of a function:
@@ -55,7 +56,7 @@ import extract_rtti as e  # noqa: E402
 import inspect_tu as itu  # noqa: E402
 import verify  # noqa: E402
 
-OUT = Path(os.environ.get('WHIRL_SWEEP', WORK / 'sweep'))
+OUT = whirl_paths.SWEEP
 TMP = verify.BUILD / 'sweep'
 REGIONS = {'game': (0x00100000, 0x001C62D0), 'physics': (0x001C62D0, 0x00228F30),
            'runtime': (0x00228F30, e.TEXT_BASE + e.TEXT_SIZE)}
