@@ -302,6 +302,10 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **A mask `& ~3` that compiles to `lui`/`ori` where the game has `addiu $v0, $zero, -4`: the field is signed.** `func_002282B0` matched
   with `int mField04` (an `unsigned int` makes the mask 0xFFFFFFFC). A hash-chain lookup (`func_001B9978`) matched once the result was a
   local set to 0 before the loop and left through `break`, not a `return` inside it.
+- **A function the caller calls with no arguments may still read `$a0`/`$a1`.** The callers (`func_00201FD8`, `func_0018D990`) are thunks
+  that leave their own arguments in place, so m2c names the read `arg1` and the symbol says `Fv`. `Crc2020F8(int, char **)` (CRC-32 of
+  the string at `*arg1`) keeps `func_002020F8__Fv` as an alias in `symbols.txt` for those callers. A mismatch of `lui`/`ori` against
+  `addiu -4` was the field's signedness (see above).
 - **`do { ... } while (0)` around a whole method body changes the order of the prologue saves.** Found with
   decomp-permuter on `UnkHolder1D9900::Push1D9900`: the game stores `$ra` before `$s0`, and ours stored `$s0`
   first until the body was wrapped. Try it when only the order of `sq` saves differs.

@@ -171,3 +171,60 @@ struct UnkAV202D58
     int mField1C; // 0x1C
 };
 
+extern "C" unsigned int strlen(const char *);
+extern unsigned int data_0027B890[];
+unsigned int Crc2020F8(int arg0, char **arg1)
+{
+    unsigned char *s = (unsigned char *)*arg1;
+    int n = strlen((char *)s) - 1;
+    unsigned int crc = 0xFFFFFFFF;
+    if (n >= 0)
+    {
+        do
+        {
+            crc = data_0027B890[(crc ^ *s++) & 0xFF] ^ (crc >> 8);
+            n--;
+        } while (n >= 0);
+    }
+    return crc | 0x80000000;
+}
+
+struct VtEnt2024B0
+{
+    char pad00[8];
+    short mDelta;
+    short mIdx;
+    void (*mFn)(void *, int);
+};
+struct Res2024B0
+{
+    int mField00;
+    int mRef;
+    VtEnt2024B0 *mVt;
+};
+struct Obj2024B0
+{
+    int mField00;
+    int mField04;
+};
+void Release2024B0(Obj2024B0 *arg0, char **arg1)
+{
+    int h = arg0->mField04;
+    Res2024B0 *r = (Res2024B0 *)func_0020D328(h, (int)arg1, Crc2020F8(h, arg1));
+    if (--r->mRef == 0 && r != 0)
+        r->mVt->mFn((char *)r + r->mVt->mDelta, 3);
+}
+
+struct Obj202528
+{
+    int mField00;
+    int mField04;
+    int mField08;
+};
+void Release202528(Obj202528 *arg0, char **arg1)
+{
+    int h = arg0->mField08;
+    Res2024B0 *r = (Res2024B0 *)func_0020D328(h, (int)arg1, Crc2020F8(h, arg1));
+    if (--r->mRef == 0 && r != 0)
+        r->mVt->mFn((char *)r + r->mVt->mDelta, 3);
+}
