@@ -27,6 +27,19 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   the 33 + 7 easy ones with `draft_to_cpp.py` (14 convert as they are, 26 read struct fields), then the
   `diff` ones above 0.75, then the typed fixes for the pointer and `sp` errors in bulk; `malloc`
   (`0x0022E8E0`) is a one-call wrapper of `_impure_ptr` (declare the variable instead of `*(s32 *)`).
+  **Physics classes (2026-11-30, three agents):** ~200 matched physics functions are now methods of `IVP_*`
+  classes with RTTI-derived base chains (`src/game/IVP_*.h/.cpp`, `IVPUtil.h` for the vector, hash helpers and
+  string utilities): friction, universe, objects, time events, materials, surfaces, synapses, mindist, rays,
+  actuators, constraints, controllers, `IVP_U_Active_*`, `IVP_VHash` and its tables. Confirmed vtable slots 246
+  -> 437 in 126 classes (85 slots listed but not decompiled yet). Left: ~400 matched hex-named functions in no
+  class (math and vector helpers `0x204000..0x20B000`, bit-field accessors `0x210000..0x212500`, tails of
+  `0x1FF000..0x204000` and `0x218000..0x21C000`); multi-base classes (`Mindist_Recursive`, `OO_Watcher`,
+  `Delegator_Root_Mindist`, `IVP_U_Active_Terminal_*`, `*_Active`) which `verify_vtables.py` cannot probe;
+  `IVP_Ball` (slot 1 is not a normal destructor); the 12 `IVP_U_Set` template instances; the `3D_Solver`
+  classes (only `__tf`); `IVP_U_Active_Float_Delayed`/`Int_Delayed` destructors (`0x00203418`, `0x002034B0`,
+  placeholders under `NON_MATCHING`); `UnkObj1CA2F8` mixes methods of several classes. New tools:
+  `set_symbols.py`, `method_syms.py`, `sync_syms.py`; `verify.py` checks constructors and destructors defined
+  in `src/game`.
   **Physics round (2026-11-30, three agents + tools):** +65 in `0x1C62D0..0x1E8000`, +95 in
   `0x1E8000..0x208000`, +89 in `0x208000..0x228F2F` (3017 -> 3266 with the merge; the physics region went from
   10.1% to 13.3% of its bytes: the functions are small). Written as free functions with address names and `UnkObj<addr>` structs: grouping them

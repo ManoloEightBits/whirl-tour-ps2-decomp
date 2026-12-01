@@ -21,7 +21,8 @@ public:
     u32 IsUsed20D6F8(int i);                  // 0x0020D6F8: top bit of the key of entry i
     void Free20D840();                        // 0x0020D840: frees an owned table and sets the mask to -1
     void ClearUsedBits20D9A0();               // 0x0020D9A0: clears the top bit of every key
-    IVP_VHash *Init20D790(int size);          // 0x0020D790: constructor (NON_MATCHING in Block_0020C000.cpp)
+    IVP_VHash(int size = 0);                  // 0x0020D790: constructor (NON_MATCHING in Block_0020C000.cpp)
+    IVP_VHash *Init20D790(int size);          // 0x0020D790: the same constructor as a plain method
     void Dtor20D930(int flags);               // 0x0020D930: the deleting destructor
     virtual int KeysEqual(int *a, int *b) = 0; // slot 1
     virtual ~IVP_VHash();                     // slot 2: 0x0020D930

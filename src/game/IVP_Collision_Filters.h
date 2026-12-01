@@ -23,7 +23,7 @@ public:
     // inline here: the exclusive pair's constructor expands it (the out-of-line copy at 0x001C67A0 is the
     // free function func_001C67A0 in IVP_Collision_Filters.cpp, which needs the key function's TU)
     IVP_CFEP_Hash(int size) : IVP_VHash(size) {}
-    virtual void Slot1();      // slot 1: 0x001C65D0
+    virtual int KeysEqual(int *a, int *b);      // slot 1: 0x001C65D0
     virtual ~IVP_CFEP_Hash();  // slot 2: 0x001C67D8
 };
 

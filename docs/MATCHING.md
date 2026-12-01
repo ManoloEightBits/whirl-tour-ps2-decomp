@@ -414,3 +414,19 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **Left open.** Functions whose prologue swaps `sq $ra` with a register move (`0x001DC2D8`, `0x001DC7A0`),
   two vtable addresses loaded into `$v1`/`$v0` in the opposite order (`0x001D16B8`), and an unexplained
   `$a0`-to-`$v0` copy at entry shared by `0x0021C148` and `0x0021C3E0`.
+
+## Physics classes (2026-11-30)
+
+- **Header as the TU's interface.** A class header starts with `#pragma interface` when the game emits the
+  vtable and type info in another translation unit; the key function's TU (the first non-inline, non-pure
+  virtual: `IVP_Listener_Hull::Slot4` is empty and is the key function) emits them.
+- **Constructors and destructors.** A natural `_$_` destructor named in `config/probes*.txt` is checked by
+  `verify.py` once it is defined in `src/game`; an empty placeholder fails, so keep placeholders under
+  `#ifdef NON_MATCHING`. Constructors and deleting destructors that collide with the `src/rtti` stubs are kept as
+  `Init<addr>` / `Dtor<addr>` methods that store the vtable through `VptrAt()` (`IVPUtil.h`).
+- **Base classes with data before the vptr** (`IVP_Listener_Hull` has a word at 0x00, vptr at 0x04;
+  `IVP_VHash` three words) are declared with the words as members; a base constructor that is declared
+  (`IVP_VHash(int size = 0)`) needs a default so derived classes without constructors compile.
+- **Merging two declarations of a class.** Two agents declared the minimal bases they needed
+  (`IVP_Listener_Hull`, `IVP_SurfaceManager`, `IVP_VHash`) differently; keep the richer one (with the fields and
+  typed slots the matched code needs) and make the other branch's headers include it.

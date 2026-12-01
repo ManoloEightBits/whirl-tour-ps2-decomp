@@ -4,7 +4,6 @@
 #define IVP_COLLISION_FILTER_INLINE_DTOR
 #include "game/IVP_Collision_Filters.h"
 
-extern "C" void func_0020A0E8(void *);
 void func_0020D0B0(void *);
 
 extern "C" void func_0020D790(...);

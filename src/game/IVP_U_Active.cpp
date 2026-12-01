@@ -190,6 +190,8 @@ void IVP_U_Active_Terminal_Int::Dtor201E08(int flags)
     }
 }
 
+#ifdef NON_MATCHING
+// Placeholders: the game's 0x00203418 / 0x002034B0 store the vtable and walk the delayed list; not decompiled.
 IVP_U_Active_Float_Delayed::~IVP_U_Active_Float_Delayed()
 {
 }
@@ -197,6 +199,7 @@ IVP_U_Active_Float_Delayed::~IVP_U_Active_Float_Delayed()
 IVP_U_Active_Int_Delayed::~IVP_U_Active_Int_Delayed()
 {
 }
+#endif
 
 int IVP_U_Active_Terminal_Double::PrintTypeName()
 {
