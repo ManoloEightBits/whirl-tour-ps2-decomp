@@ -67,3 +67,13 @@
 0x002AC750 IVP_U_Active_Value_Manager game/IVP_U_Active.h
 0x002AE268 IVP_Constraint game/IVP_Constraint.h
 0x002AD9F0 IVP_Constraint_Local game/IVP_Constraint.h
+0x002AD1B8 IVP_Actuator_Stabilizer game/IVP_Actuator.h
+0x002AD270 IVP_Anchor_Check_Dist game/IVP_Actuator.h
+0x002AD330 IVP_Actuator_Torque game/IVP_Actuator.h
+0x002AD3E8 IVP_Actuator_Rot_Mot game/IVP_Actuator.h
+0x002AD4A0 IVP_Actuator_Force game/IVP_Actuator.h
+0x002AD4F0 IVP_Actuator_Four_Point game/IVP_Actuator.h
+0x002AD540 IVP_Actuator_Two_Point game/IVP_Actuator.h
+0x002AD590 IVP_Actuator game/IVP_Actuator.h
+0x002AD7A8 IVP_Actuator_Suspension game/IVP_Actuator.h
+0x002AD860 IVP_Actuator_Spring game/IVP_Actuator.h

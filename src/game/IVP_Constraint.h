@@ -1,27 +1,13 @@
 #ifndef GAME_IVP_CONSTRAINT_H
 #define GAME_IVP_CONSTRAINT_H
 
-#include "game/IVPUtil.h"
+#include "game/IVP_Controller_Dependent.h"
 
 // IVP_Constraint and IVP_Constraint_Local (0x00228168.. and 0x0021EDB8..). Class names and base chains come
 // from the game's RTTI, slot numbers from the game's vtables. The virtual methods of IVP_Constraint from
 // slot 8 on are named after the message each prints when no constraint exists ("You are fixing a rotation
 // axis of a constraint which does not exist."): the base class implements them as that diagnostic and
 // IVP_Constraint_Local overrides them. Parameter lists are only known where an override uses them.
-
-// Base of the controllers that depend on other objects (vtable 0x002AB948, 7 slots). Only what the
-// constraints override is named; slot 7 is the destructor.
-class IVP_Controller_Dependent
-{
-public:
-    virtual void Slot1(void *core);  // slot 1: the constraints and actuators delete themselves here
-    virtual f32 Slot2();             // slot 2: 0x001F7010, returns 1.0f
-    virtual void *Slot3() = 0;       // slot 3: the constraints and actuators return the address of their vector
-    virtual void Slot4();            // slot 4: 0x001F7020, empty
-    virtual void Slot5() = 0;        // slot 5
-    virtual int Slot6() = 0;         // slot 6: the priority
-    virtual ~IVP_Controller_Dependent(); // slot 7
-};
 
 class IVP_Constraint : public IVP_Controller_Dependent
 {

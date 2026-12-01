@@ -1,0 +1,191 @@
+#include "common/types.h"
+#include "game/IVP_Actuator.h"
+
+// IVP library TU (0x00218000..0x0021C5FF): IVP_Actuator and the actuators derived from it.
+
+extern char data_002AD270[]; // vtable of IVP_Anchor_Check_Dist
+extern char data_002AD2C8[]; // vtable of the Float_Listener base of IVP_Actuator_Torque_Active
+extern char data_002AD2E0[]; // vtable of IVP_Actuator_Torque
+extern char data_002AD380[]; // vtable of the Float_Listener base of IVP_Actuator_Rot_Mot_Active
+extern char data_002AD398[]; // vtable of IVP_Actuator_Rot_Mot
+extern char data_002AD590[]; // vtable of IVP_Actuator
+extern char data_002AD860[]; // vtable of IVP_Actuator_Spring
+extern char data_002AB9D8[]; // vtable of IVP_Controller (the base of the whole chain)
+
+void func_0020A0E8(void *);                    // 0x0020A0E8
+void func_002030D8(void *, void *);            // 0x002030D8: removes a listener from an active value
+void func_00217D90(void *);                    // 0x00217D90
+void func_00218048(int, int);                  // 0x00218048
+
+void IVP_Actuator::Slot1(void *)
+{
+    delete this;
+}
+
+void IVP_Actuator::Slot8()
+{
+    delete this;
+}
+
+void *IVP_Actuator::Slot3()
+{
+    return (char *)this + 4;
+}
+
+int IVP_Actuator::Slot6()
+{
+    return 0x5DC;
+}
+
+IVP_Actuator *IVP_Actuator::Init21A560()
+{
+    SmallVec *v = &mVec04;
+    mVec04.mCap = 0;
+    VptrAt(this, 0) = data_002AD590;
+    v->mSize = 0;
+    v->mData = 0;
+    return this;
+}
+
+void IVP_Actuator::Dtor21A588(int flags)
+{
+    SmallVec *v = &mVec04;
+    VptrAt(this, 0) = data_002AD590;
+    void *p = v->mData;
+    if (p != &v->mInline)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        *(short *)((char *)this + 4) = 0;
+    }
+    v->mSize = 0;
+    VptrAt(this, 0) = data_002AB9D8;
+    if (flags & 1)
+        __builtin_delete(this);
+}
+
+int IVP_Actuator_Two_Point::Method219A40(int i)
+{
+    int x = (i << 6) + 0x10;
+    return (int)this + x;
+}
+
+int IVP_Actuator_Four_Point::Method219AD8(int i)
+{
+    int x = (i << 6) + 0x10;
+    return (int)this + x;
+}
+
+// The two destructors below reach the second base (the active-value listener at 0xD0) and its keys through
+// this view: taking the address of a member of the object, not an offset from `this`, is what the game's
+// code does (the address is recomputed for every call instead of being kept in a register).
+struct UnkActiveView
+{
+    void *mVptr00;
+    char pad04[0xCC];
+    void *mVptrD0; // 0xD0
+    char padD4[0x0C];
+    void *mKeyE0;  // 0xE0
+    void *mKeyE4;  // 0xE4
+    void *mKeyE8;  // 0xE8
+};
+
+void IVP_Actuator_Torque_Active::Dtor21B1D0(int flags)
+{
+    UnkActiveView *a = (UnkActiveView *)this;
+    void *k = a->mKeyE0;
+    a->mVptrD0 = data_002AD2C8;
+    a->mVptr00 = data_002AD2E0;
+    if (k != 0)
+        func_002030D8(k, &a->mVptrD0);
+    k = a->mKeyE4;
+    if (k != 0)
+        func_002030D8(k, &a->mVptrD0);
+    Dtor218C68(flags);
+}
+
+void IVP_Actuator_Rot_Mot_Active::Dtor21AF80(int flags)
+{
+    UnkActiveView *a = (UnkActiveView *)this;
+    void *k = a->mKeyE0;
+    a->mVptrD0 = data_002AD380;
+    a->mVptr00 = data_002AD398;
+    if (k != 0)
+        func_002030D8(k, &a->mVptrD0);
+    k = a->mKeyE4;
+    if (k != 0)
+        func_002030D8(k, &a->mVptrD0);
+    k = a->mKeyE8;
+    if (k != 0)
+        func_002030D8(k, &a->mVptrD0);
+    Dtor218820(flags);
+}
+
+void IVP_Actuator_Spring::Dtor21C1C0(int flags)
+{
+    SmallVec *v = &mVecC0;
+    VptrAt(this, 0) = data_002AD860;
+    void *p = v->mData;
+    if (p != &mVecC0.mInline)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        mVecC0.mCap = 0;
+    }
+    v->mSize = 0;
+    Dtor21A680(flags);
+}
+
+void IVP_Actuator_Suspension::Dtor21C450(int flags)
+{
+    SmallVec *v = &mVecC0;
+    VptrAt(this, 0) = data_002AD860;
+    void *p = v->mData;
+    if (p != &mVecC0.mInline)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        mVecC0.mCap = 0;
+    }
+    v->mSize = 0;
+    Dtor21A680(flags);
+}
+
+int IVP_Anchor_Check_Dist::Slot1()
+{
+    return 1;
+}
+
+void IVP_Anchor_Check_Dist::Slot2()
+{
+    func_00217D90((void *)mField0C);
+}
+
+void IVP_Anchor_Check_Dist::Slot3()
+{
+    if (mField0C != 0)
+        func_00218048(mField0C, 3);
+}
+
+IVP_Anchor_Check_Dist *IVP_Anchor_Check_Dist::Init219DB8()
+{
+    VptrAt(this, 4) = data_002AD270;
+    return this;
+}
+
+void IVP_Anchor_Check_Dist::Dtor21AA38(int flags)
+{
+    int t = flags & 1;
+    VptrAt(this, 4) = data_002AD270;
+    if (t != 0)
+        __builtin_delete(this);
+}
+
+void IVP_Anchor_Check_Dist::Method21A8F0(f32 v)
+{
+    mField40 = v;
+    func_00217D90(this);
+}

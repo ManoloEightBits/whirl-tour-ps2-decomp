@@ -117,40 +117,6 @@ struct UnkObj21C1C0
 };
 extern char data_002AD860;
 
-void func_0021C1C0(UnkObj21C1C0 *a, int f)
-{
-    UnkSmallVec218 *v = (UnkSmallVec218 *)&a->mCapC0;
-    a->mVptr00 = &data_002AD860;
-    void *p = v->mData;
-    if (p != &a->mInlineC8)
-    {
-        if (p != 0)
-            func_0020A0E8(p);
-        v->mData = 0;
-        a->mCapC0 = 0;
-    }
-    v->mSize = 0;
-    func_0021A680(a, f);
-}
-
-void func_0021C450(UnkObj21C1C0 *a, int f)
-{
-    UnkSmallVec218 *v = (UnkSmallVec218 *)&a->mCapC0;
-    a->mVptr00 = &data_002AD860;
-    void *p = v->mData;
-    if (p != &a->mInlineC8)
-    {
-        if (p != 0)
-            func_0020A0E8(p);
-        v->mData = 0;
-        a->mCapC0 = 0;
-    }
-    v->mSize = 0;
-    func_0021A680(a, f);
-}
-
-
-
 struct UnkObj21C148
 {
     char pad00[0xA8];
