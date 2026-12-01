@@ -294,6 +294,11 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   callee(p)`, `func_002113A8`: `p->vptr = &table; callee(p)`). Declare the callee with the object pointer
   (and fix its `symbols.txt` mangling); GCC then keeps the pointer in a second register, as the game does.
   Not enough for the float-argument twins `0x0021C148` family (`Method21A910(float)`), which still differ.
+- **A body that is another function's code, with `-1` and the loaded value in swapped registers: the game inlined that function.** The 19
+  `SOUND_*` command wrappers (`0x001A8F00`..`0x001ABCE8`: `StartCommand(n); EndCommand();`) differed in 5 words
+  (`-1` in `$v1` instead of `$v0`) with the if/else written out, in six comparison forms. Defining
+  `inline void StartCmdInl(s16)` with the original's early `return` in the error branch and calling it matched all 19 at once.
+  When m2c shows an if/else that repeats a matched function's body, try calling an inline copy of that function.
 - **`do { ... } while (0)` around a whole method body changes the order of the prologue saves.** Found with
   decomp-permuter on `UnkHolder1D9900::Push1D9900`: the game stores `$ra` before `$s0`, and ours stored `$s0`
   first until the body was wrapped. Try it when only the order of `sq` saves differs.

@@ -133,23 +133,26 @@ extern const char data_002A7450[];
 extern const char data_002A7478[];
 void SOUND_EndCommand(); // 0x001A5998
 
-#ifdef NON_MATCHING
-// 0x001A8F00..0x001A9F38, 0x001ABAB0: -1 vs data_002795B4 register assignment.
-#define DEFINE_SOUND_CMD_0(name, cmd)     \
-    void name()                           \
-    {                                     \
-        if (data_002795B4 == -1)          \
-        {                                 \
-            data_002795B0 = 0;            \
-            data_002795B4 = (cmd);        \
-        }                                 \
-        else                              \
-        {                                 \
-            printf(data_002A7428);        \
-            printf(data_002A7450, data_002795B4); \
-            printf(data_002A7478);        \
-        }                                 \
-        SOUND_EndCommand();               \
+// SOUND_StartCommand with its body inline (GCC makes the error branch's `return` a jump to the
+// shared SOUND_EndCommand call); a plain if/else keeps -1 in the other register.
+inline void StartCmdInl(s16 arg0)
+{
+    if (data_002795B4 != -1)
+    {
+        printf(data_002A7428);
+        printf(data_002A7450, data_002795B4);
+        printf(data_002A7478);
+        return;
+    }
+    data_002795B4 = (int)arg0;
+    data_002795B0 = 0;
+}
+
+#define DEFINE_SOUND_CMD_0(name, cmd) \
+    void name()                       \
+    {                                 \
+        StartCmdInl(cmd);             \
+        SOUND_EndCommand();           \
     }
 
 DEFINE_SOUND_CMD_0(func_001A8F00, 0x0A)
@@ -160,6 +163,17 @@ DEFINE_SOUND_CMD_0(func_001A9488, 0x21)
 DEFINE_SOUND_CMD_0(func_001A9930, 0x2D)
 DEFINE_SOUND_CMD_0(func_001A9EC0, 0x35)
 DEFINE_SOUND_CMD_0(func_001A9F38, 0x36)
+DEFINE_SOUND_CMD_0(func_001A9FB0, 0x38)
+DEFINE_SOUND_CMD_0(func_001AA028, 0x37)
+DEFINE_SOUND_CMD_0(func_001AA348, 0x3A)
+DEFINE_SOUND_CMD_0(func_001AB710, 0x24)
+DEFINE_SOUND_CMD_0(func_001AA3C0, 0x3B)
+DEFINE_SOUND_CMD_0(func_001AA438, 0x3C)
+DEFINE_SOUND_CMD_0(func_001ABB98, 0x4F)
+DEFINE_SOUND_CMD_0(func_001ABC70, 0x26)
+DEFINE_SOUND_CMD_0(func_001ABCE8, 0x27)
+DEFINE_SOUND_CMD_0(func_001AB970, 0x4B)
+DEFINE_SOUND_CMD_0(func_001AB9E8, 0x4C)
 
 extern int data_00279214;
 extern s16 data_0027A240[];
@@ -167,6 +181,8 @@ extern const char data_002A7D78[];
 extern const char data_002A7758[];
 extern const char data_002A75E0[];
 
+#ifdef NON_MATCHING
+// NON_MATCHING 9/57: the StartCommand part is the same as StartCmdInl, but the early return of the pitch check changes the register use.
 int SOUND_StreamIgnoreVAGPitch(int arg0)
 {
     if (arg0 >= data_00279214)

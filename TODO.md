@@ -38,7 +38,8 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   Closest unmatched small drafts (2026-12-01): `0x001DC1E0`, `0x001DC228`, `0x001DC270` (`new` + constructor
   wrappers, 72 B, one family) differ in 2 instructions only: the game saves `$ra` (`sq`) before moving `$a1`
   to `$s1`, ours after. Tried without effect: nested call, local `p`, `do { } while (0)` (worse, 5 diffs),
-  explicit `return`, swapped copies of the arguments, an empty `if (p != 0)`. The family of five 40 B
+  explicit `return`, swapped copies of the arguments, an empty `if (p != 0)`. decomp-permuter, 30 min / 5,360 iterations (2026-12-01): best score 20 (from 60) only by
+  swapping the argument order, which changes the call; no clean candidate. The family of five 40 B
   drafts (9 vs 10 insns): `0x00209EB8` and `0x002113A8` now match (callee takes the object, see MATCHING.md);
   `0x0021C148`, `0x0021C170`, `0x0021C198` (float argument) are still open.
   **Physics classes (2026-11-30, three agents):** ~200 matched physics functions are now methods of `IVP_*`
