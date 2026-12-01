@@ -21,15 +21,6 @@ void func_001CB250()
 
 }
 
-// IVP_Mindist_Base
-struct UnkObj1CA2F8
-{
-    f32 GetField54(); // 0x001CA3F8
-    char pad00[0x54];
-    f32 mField54;     // 0x54
-};
-f32 UnkObj1CA2F8::GetField54() { return mField54; }
-
 struct ListOwner1CA900
 {
     char pad00[0x20];

@@ -146,8 +146,6 @@ struct UnkObj1D5428 { char pad00[0xE0]; int mFieldE0; };
 void func_001D5428(UnkObj1D5428 *arg0) { arg0->mFieldE0 = 0; }
 struct UnkObj1D5348 { char pad00[0x90]; int mField90; };
 void func_001D5348(UnkObj1D5348 *arg0) { arg0->mField90 = 0; }
-struct UnkObj1D3C78 { char pad00[0x60]; f32 mField60; };
-f32 func_001D3C78(UnkObj1D3C78 *arg0) { return arg0->mField60; }
 struct UnkObj1DA148 { char pad00[0x68]; int mField68; };
 int func_001DA148(UnkObj1DA148 *arg0) { return arg0->mField68; }
 struct UnkObj1CABD0 { char pad00[0x130]; f32 mField130; };
@@ -161,21 +159,13 @@ void func_001D1F38(UnkObj1D1F38 *arg0, UnkPair1D1F38 *arg1)
     arg1->mA = arg0->mField20;
     arg1->mB = arg0->mField30;
 }
-struct UnkObj1CAD78 { char pad00[0x28]; int mField28; char pad2C[0x18]; int mField44; };
-void func_001CAD78(UnkObj1CAD78 *arg0, UnkPair1D1F38 *arg1)
-{
-    arg1->mA = arg0->mField28;
-    arg1->mB = arg0->mField44;
-}
 extern char data_002ABC28[];
 extern char data_002ABC10[];
 extern char data_0027B860[];
-extern char data_002AA080[];
 struct UnkVptr04 { int pad00; void *mVptr; };
 UnkVptr04 *func_001DD970(UnkVptr04 *arg0) { arg0->mVptr = data_002ABC28; return arg0; }
 UnkVptr04 *func_001DD988(UnkVptr04 *arg0) { arg0->mVptr = data_002ABC10; return arg0; }
 void *func_001DC340() { return data_0027B860; }
-void **func_001D63F0(void **arg0) { *arg0 = data_002AA080; return arg0; }
 
 extern "C" void __tf9IVP_VHash();
 extern "C" void func_0022CFF0__FPiii(int *, char *, void *);
@@ -263,16 +253,6 @@ void func_001D6540(UnkObjV1D6540 *arg0, int arg1)
     v->mCount = v->mCount + 1;
 }
 
-void func_001D3CF8();
-extern char data_002A9E58[];
-struct UnkObj1D3C80 { void *mVptr; char pad04[0x5C]; f32 mField60; };
-UnkObj1D3C80 *func_001D3C80(UnkObj1D3C80 *arg0)
-{
-    func_001D3CF8();
-    arg0->mVptr = data_002A9E58;
-    arg0->mField60 = 1e20f;
-    return arg0;
-}
 
 extern "C" void func_0020D930(void *);
 extern char data_002AA060[];

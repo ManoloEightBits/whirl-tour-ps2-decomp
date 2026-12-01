@@ -1,0 +1,52 @@
+#ifndef GAME_IVP_RAY_SOLVER_H
+#define GAME_IVP_RAY_SOLVER_H
+
+// IVP_Ray_Hit_Listener, IVP_Ray_Solver and its two subclasses (class names and base chain from the game's
+// RTTI; the virtual functions are named by slot, the members by offset).
+#include "common/types.h"
+
+class IVP_Ray_Hit_Listener
+{
+public:
+    virtual void Slot1() = 0;
+    inline virtual ~IVP_Ray_Hit_Listener() {}
+};
+
+class IVP_Ray_Solver : public IVP_Ray_Hit_Listener
+{
+public:
+    IVP_Ray_Solver();              // 0x001D3CF8
+    virtual void Slot1() = 0;
+    inline virtual ~IVP_Ray_Solver() {}
+};
+
+// A sub-object with an out-of-line destructor (0x0020A9A0) that the hashing solver holds at +0x60.
+struct IVP_Ray_Hash60
+{
+    ~IVP_Ray_Hash60();             // 0x0020A9A0
+};
+
+class IVP_Ray_Solver_Min_Hash : public IVP_Ray_Solver
+{
+public:
+    char pad04[0x5C];
+    IVP_Ray_Hash60 mHash60;        // 0x60
+    virtual void Slot1();          // 0x001D3D98
+    virtual ~IVP_Ray_Solver_Min_Hash(); // 0x001D3B40
+};
+
+class IVP_Ray_Solver_Min : public IVP_Ray_Solver
+{
+public:
+    char pad04[0x5C];
+    f32 mField60;                  // 0x60: 1e20 while nothing was hit
+    char pad64[0x0C];
+    u8 mField70;                   // 0x70
+    IVP_Ray_Solver_Min();          // 0x001D3C80
+    void *GetHit1D3C48();          // 0x001D3C48: &mField70 once something was hit
+    f32 GetField60();              // 0x001D3C78
+    virtual void Slot1();          // 0x001D43D8
+    virtual ~IVP_Ray_Solver_Min(); // 0x001D3CC8
+};
+
+#endif

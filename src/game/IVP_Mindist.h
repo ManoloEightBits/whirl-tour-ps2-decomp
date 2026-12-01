@@ -1,0 +1,49 @@
+#ifndef GAME_IVP_MINDIST_H
+#define GAME_IVP_MINDIST_H
+
+// IVP_Time_Event, IVP_Collision, IVP_Mindist_Base and IVP_Mindist (class names and base chain from the
+// game's RTTI; the virtual functions are named by slot, the members by offset).
+#include "common/types.h"
+
+class IVP_Time_Event
+{
+public:
+    virtual void Slot1();  // 0x001FBBC8
+    char mPad04[0x10];     // 0x04
+};
+
+class IVP_Collision : public IVP_Time_Event
+{
+public:
+    virtual void Slot2(int *out) = 0;
+    virtual void Slot3() = 0;
+    virtual void Slot4();      // 0x00211770
+    virtual ~IVP_Collision();  // 0x002117A8
+};
+
+class IVP_Mindist_Base : public IVP_Collision
+{
+public:
+    char pad14[0x14];
+    int mField28;      // 0x28
+    char pad2C[0x18];
+    int mField44;      // 0x44
+    char pad48[0xC];
+    f32 mField54;      // 0x54
+    f32 GetField54();  // 0x001CA3F8
+    virtual void Slot2(int *out); // 0x001CAD78: the two values at +0x28 and +0x44
+    virtual void Slot3();         // 0x001CAD90
+    virtual ~IVP_Mindist_Base();  // 0x001CA400
+};
+
+class IVP_Mindist : public IVP_Mindist_Base
+{
+public:
+    virtual void Slot1();         // 0x001C9A88
+    virtual ~IVP_Mindist();       // 0x001C7170
+    virtual void Slot6();         // 0x001D0988
+    virtual void Slot7();         // 0x001CAF08
+    virtual void Slot8();         // 0x001EDA28
+};
+
+#endif

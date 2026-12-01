@@ -61,3 +61,9 @@
 0x002A9930 IVP_Synapse game/IVP_Synapse.h
 0x002A97D0 IVP_Synapse_Real game/IVP_Synapse.h
 0x002A9878 IVP_Synapse_OO game/IVP_Synapse.h
+0x002A98F8 IVP_Mindist_Base game/IVP_Mindist.h
+0x002A9780 IVP_Mindist game/IVP_Mindist.h
+0x002A9EB8 IVP_Ray_Hit_Listener game/IVP_Ray_Solver.h
+0x002A9E98 IVP_Ray_Solver game/IVP_Ray_Solver.h
+0x002A9E58 IVP_Ray_Solver_Min game/IVP_Ray_Solver.h
+0x002A9E78 IVP_Ray_Solver_Min_Hash game/IVP_Ray_Solver.h

@@ -79,22 +79,6 @@ void func_001D2058(UnkObj1D2058 *arg0, UnkObj1D2058_A *arg1, UnkObj1D2058_A *arg
 }
 #endif
 
-struct UnkObj1D3C48
-{
-    char pad00[0x60];
-    f32 mField60; // 0x60
-    char pad64[0x0C];
-    u8 mField70;  // 0x70
-};
-
-void *func_001D3C48(UnkObj1D3C48 *arg0)
-{
-    void *ret = 0;
-    if (arg0->mField60 != 1e20f)
-        ret = &arg0->mField70;
-    return ret;
-}
-
 extern "C" void __builtin_delete(void *);
 
 void IVP_Range_Manager_Slot3_001D2030(void **arg0)
@@ -138,16 +122,6 @@ void func_0020A9A0(void *, int); // 0x0020A9A0
 void func_0020A910(void *, int); // 0x0020A910
 void func_001D3CF8(); // 0x001D3CF8
 
-// Destroys an object with an embedded sub-object at +0x60; bit 0 of the flags deletes it too.
-void IVP_Ray_Solver_Min_Hash_Slot2_001D3B40(void **self, int flags)
-{
-    *self = data_002A9E78;
-    func_0020A9A0((char *)self + 0x60, 2);
-    *self = data_002A9EB8;
-    if (flags & 1)
-        __builtin_delete(self);
-}
-
 // NON_MATCHING 18/21: the vtable pointer is in $v1 in the game (stored in the call's delay slot) and in $v0 in ours.
 #ifdef NON_MATCHING
 void **func_001D3AE8(void **self)
@@ -183,21 +157,6 @@ void func_001D1E60(int arg0)
 {
     if (arg0 != 0)
         delete (UnkDtor1D1E60 *)arg0;
-}
-struct UnkVirt1D0988
-{
-    int mField0;
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void *a, void *b, int c);
-};
-struct UnkMid1D0988 { char pad00[0x14]; struct UnkIn1D0988 *mField14; };
-struct UnkIn1D0988 { char pad00[0x20]; UnkVirt1D0988 *mField20; };
-struct UnkObj1D0988 { char pad00[0x28]; UnkMid1D0988 *mField28; char pad2C[0x18]; int mField44; };
-void func_001D0988(UnkObj1D0988 *arg0)
-{
-    UnkMid1D0988 *m = arg0->mField28;
-    m->mField14->mField20->Slot2(arg0, m, arg0->mField44);
 }
 
 extern "C" void func_001C7010();

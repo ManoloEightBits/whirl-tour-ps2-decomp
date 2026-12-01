@@ -239,6 +239,7 @@ struct IVP_Controller_Phantom
 class IVP_Listener_Phantom
 {
 public:
+    IVP_Listener_Phantom(); // 0x001D63F0: only stores the vptr (defined in IVP_Listener_Phantom.cpp)
     virtual void mindist_entered_volume(IVP_Controller_Phantom *, IVP_Mindist_Base *) = 0; // slot 1
     virtual void mindist_left_volume(IVP_Controller_Phantom *, IVP_Mindist_Base *) = 0;    // slot 2
     virtual void phantom_is_going_to_be_deleted_event(IVP_Controller_Phantom *) = 0;       // slot 3
