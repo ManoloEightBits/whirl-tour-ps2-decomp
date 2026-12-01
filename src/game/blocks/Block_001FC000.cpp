@@ -194,7 +194,6 @@ struct UnkVec1FF038
     f32 x, y, z;
 };
 
-
 void func_0020B298(void *, int); // 0x0020B298
 void func_00213F08(void *); // 0x00213F08
 
@@ -303,26 +302,6 @@ struct UnkObj1FCDC8
     f32 mField18; // 0x18
     f32 mField1C; // 0x1C
 };
-
-f32 func_001FCDC8(UnkObj1FCDC8 *arg0)
-{
-    return arg0->mField04;
-}
-
-f32 func_001FCDD0(UnkObj1FCDC8 *arg0)
-{
-    return arg0->mField0C;
-}
-
-int func_001FCDD8(UnkObj1FCDC8 *arg0)
-{
-    return arg0->mField08;
-}
-
-void func_001FD160(UnkObj1FCDC8 *arg0, int arg1)
-{
-    arg0->mField08 = arg1;
-}
 
 struct UnkObj1FD168
 {
@@ -541,7 +520,6 @@ void **func_001FF170(void **arg0)
     *arg0 = data_002AC118;
     return arg0;
 }
-
 
 void *func_0020A080(int, int); // 0x0020A080
 

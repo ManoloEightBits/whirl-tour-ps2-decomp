@@ -46,6 +46,10 @@ public:
     virtual void Slot1_001FCE90();                       // slot 1: 0x001FCE90
     virtual ~IVP_Anomaly_Limits();                       // slot 2: 0x001FCE60 (the deleting form is DeletingDtor_001FCE60)
     void DeletingDtor_001FCE60(int flags);               // 0x001FCE60
+    f32 GetField04();                                    // 0x001FCDC8
+    f32 GetField0C();                                    // 0x001FCDD0
+    int GetField08();                                    // 0x001FCDD8
+    void SetField08(int v);                              // 0x001FD160
 };
 
 #endif

@@ -281,7 +281,7 @@ UnkObj1D3C80 *func_001D3C80(UnkObj1D3C80 *arg0)
 extern "C" void func_0020D930(void *);
 extern char data_002AA060[];
 struct UnkObj1D68A0 { char pad00[0xC]; void *mVptr0C; };
-void func_001D68A0(UnkObj1D68A0 *arg0)
+void IVP_U_Set_IVP_Mindist_Base_Slot2_001D68A0(UnkObj1D68A0 *arg0)
 {
     arg0->mVptr0C = data_002AA060;
     func_0020D930(arg0);
@@ -297,12 +297,12 @@ void func_001D5620(UnkObj1D5620 *arg0)
     arg0->mVptr18 = data_002A9F40;
     func_001F2610__Fv(arg0);
 }
-void func_001D6A28(UnkObj1D68A0 *arg0)
+void IVP_U_Set_IVP_Real_Object_Slot2_001D6A28(UnkObj1D68A0 *arg0)
 {
     arg0->mVptr0C = data_002AA170;
     func_0020D930(arg0);
 }
-void func_001D6AA0(UnkObj1D68A0 *arg0)
+void IVP_U_Set_IVP_Core_Slot2_001D6AA0(UnkObj1D68A0 *arg0)
 {
     arg0->mVptr0C = data_002AA150;
     func_0020D930(arg0);

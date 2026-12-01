@@ -459,7 +459,7 @@ struct UnkObj1F44C8
     void *mVtbl0C; // 0x0C
 };
 
-void func_001F44C8(UnkObj1F44C8 *arg0)
+void IVP_Controller_VHash_Slot2_001F44C8(UnkObj1F44C8 *arg0)
 {
     arg0->mVtbl0C = data_002AB548;
     func_0020D930(arg0);

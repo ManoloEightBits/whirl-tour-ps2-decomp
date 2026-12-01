@@ -212,7 +212,6 @@ void DeleteIfFlag1DC5F8(void *self, int flags)
         __builtin_delete(self);
 }
 
-extern char data_002ABBD0[];
 extern "C" void *__builtin_new(unsigned int);
 
 extern "C" void func_001CAAB8(char *);

@@ -56,3 +56,23 @@ void IVP_Anomaly_Limits::DeletingDtor_001FCE60(int flags)
     if (flags & 1)
         __builtin_delete(this);
 }
+
+f32 IVP_Anomaly_Limits::GetField04()
+{
+    return mField04;
+}
+
+f32 IVP_Anomaly_Limits::GetField0C()
+{
+    return mField0C;
+}
+
+int IVP_Anomaly_Limits::GetField08()
+{
+    return mField08;
+}
+
+void IVP_Anomaly_Limits::SetField08(int v)
+{
+    mField08 = v;
+}
