@@ -317,11 +317,6 @@ UnkObj1F6FA8 *func_001F6FA8(UnkObj1F6FA8 *arg0, UnkArg1F6FA8 *arg1)
 
 void func_001F2610(); // 0x001F2610
 
-void IVP_Polygon_Slot1_001F7C90()
-{
-    func_001F2610();
-}
-
 struct UnkDeref1F7368
 {
     int Get1F7368(int *p); // 0x001F7368

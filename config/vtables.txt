@@ -75,3 +75,9 @@
 0x002AC088 IVP_SurfaceManager game/IVP_SurfaceManager.h
 0x002AC118 IVP_SurfaceManager_Polygon game/IVP_SurfaceManager.h
 0x002AB1B0 IVP_Listener_Hull game/IVP_Listener_Hull.h
+0x002AB5D8 IVP_Object game/IVP_Object.h
+0x002AB5C0 IVP_Cluster game/IVP_Object.h
+0x002AB5A8 IVP_Real_Object_Fast_Static game/IVP_Object.h
+0x002AB590 IVP_Real_Object_Fast game/IVP_Object.h
+0x002AB568 IVP_Real_Object game/IVP_Object.h
+0x002ABB78 IVP_Polygon game/IVP_Object.h
