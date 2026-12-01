@@ -166,3 +166,24 @@ f32 UnkObj1EB958::Sum1EB958()
     return a + func_001D8CA0(mField104, (char *)this + 0x60, (char *)this + 0x40);
 }
 #endif
+
+struct UnkObj1EADF0
+{
+    char pad00[0x4];
+    f32 *mField04; // 0x04
+    char pad08[0x1C];
+    int mField24; // 0x24
+    int mField28; // 0x28
+};
+
+void func_001EADF0(UnkObj1EADF0 *arg0, int arg1, int arg2, f32 arg3)
+{
+    int i = arg0->mField28 - 1;
+    while (i >= 0)
+    {
+        f32 *d = arg0->mField04;
+        int base = i * arg0->mField24;
+        i--;
+        d[base + arg2] -= arg3 * d[base + arg1];
+    }
+}

@@ -342,3 +342,11 @@ void Matrix3Transpose209A50(f32 *m)
         }
     }
 }
+
+f32 func_002079B8(f32 arg0)
+{
+    f32 t = arg0 * arg0;
+    f32 a = t * 0.5f;
+    f32 b = t * 0.041666668f;
+    return (1.0f - a) + t * b;
+}

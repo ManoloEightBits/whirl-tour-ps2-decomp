@@ -340,3 +340,61 @@ void func_00201A70(UnkVDel201A70 *arg0)
     if (arg0->mField00 != 0)
         delete arg0;
 }
+
+struct UnkVDel201C00
+{
+    int mField00;
+    int mCount04;
+    virtual ~UnkVDel201C00();
+};
+
+void func_00201C00(UnkVDel201C00 *arg0)
+{
+    if (--arg0->mCount04 == 0)
+        delete arg0;
+}
+
+struct UnkAV202D58
+{
+    void *mField00; // 0x00
+    int mField04; // 0x04
+    void *mVtbl08; // 0x08
+    unsigned short mCap0C; // 0x0C
+    unsigned short mCount0E; // 0x0E
+    int *mData10; // 0x10
+    int mField14; // 0x14
+    int mField18; // 0x18
+    int mField1C; // 0x1C
+};
+
+UnkAV202D58 *func_00202D58(UnkAV202D58 *arg0, int arg1)
+{
+    arg0->mVtbl08 = data_002AC6D8;
+    arg0->mField00 = func_0020CD70(arg1);
+    arg0->mField04 = 0;
+    arg0->mVtbl08 = data_002AC6B8;
+    UnkVec20D0B0 *v = (UnkVec20D0B0 *)&arg0->mCap0C;
+    arg0->mCap0C = 0;
+    v->mCount = 0;
+    v->mData = 0;
+    arg0->mField18 = 0;
+    arg0->mField14 = 0;
+    arg0->mField1C = 0;
+    return arg0;
+}
+
+UnkAV202D58 *func_00202DC0(UnkAV202D58 *arg0, int arg1)
+{
+    arg0->mVtbl08 = data_002AC6D8;
+    arg0->mField00 = func_0020CD70(arg1);
+    arg0->mField04 = 0;
+    arg0->mVtbl08 = data_002AC698;
+    UnkVec20D0B0 *v = (UnkVec20D0B0 *)&arg0->mCap0C;
+    arg0->mCap0C = 0;
+    v->mCount = 0;
+    v->mData = 0;
+    arg0->mField18 = 0;
+    arg0->mField14 = 0;
+    arg0->mField1C = 0;
+    return arg0;
+}

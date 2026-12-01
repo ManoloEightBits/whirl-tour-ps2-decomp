@@ -818,3 +818,82 @@ void func_001FE1B8(UnkVDel1FE1B8 *arg0)
     if (arg0->mField00 != 0)
         delete arg0;
 }
+
+void *func_0020A080(int, int); // 0x0020A080
+
+struct UnkObj1FDE10
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    void *mField08; // 0x08
+};
+
+UnkObj1FDE10 *func_001FDE10(UnkObj1FDE10 *arg0, int arg1)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_0020A080(0x70, arg1);
+    arg0->mField04 = 0;
+    return arg0;
+}
+
+void func_0020A0E8(void *); // 0x0020A0E8
+
+struct UnkObj1FD2C8
+{
+    char pad00[0x30];
+    void *mField30; // 0x30
+};
+
+void func_001FD2C8(UnkObj1FD2C8 *arg0, int arg1)
+{
+    void *p = func_0020CD70(arg1);
+    if (p != 0)
+    {
+        if (arg0->mField30 != 0)
+        {
+            func_0020A0E8(arg0->mField30);
+            arg0->mField30 = 0;
+        }
+        arg0->mField30 = p;
+    }
+}
+
+struct UnkObj1FD248
+{
+    char pad00[0x8];
+    int mField08; // 0x08
+    f32 *mField0C; // 0x0C
+};
+
+void func_001FD248(UnkObj1FD248 *arg0, f32 arg1)
+{
+    if (arg0->mField0C != 0)
+    {
+        int i;
+        for (i = 0; i < arg0->mField08 - 1; i++)
+        {
+            arg0->mField0C[i] = arg0->mField0C[i + 1];
+        }
+        arg0->mField0C[i] = arg1;
+    }
+}
+
+struct UnkObj1FD1E0
+{
+    char pad00[0x8];
+    int mField08; // 0x08
+    int *mField0C; // 0x0C
+};
+
+void func_001FD1E0(UnkObj1FD1E0 *arg0, int arg1)
+{
+    if (arg0->mField0C != 0)
+    {
+        int i;
+        for (i = 0; i < arg0->mField08 - 1; i++)
+        {
+            arg0->mField0C[i] = arg0->mField0C[i + 1];
+        }
+        arg0->mField0C[i] = arg1;
+    }
+}

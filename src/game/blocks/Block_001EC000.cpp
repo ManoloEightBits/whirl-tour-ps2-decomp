@@ -109,3 +109,38 @@ void func_001EF620(UnkObj1EF620 *arg0, int arg1)
         i--;
     }
 }
+
+void func_001D7520(void *); // 0x001D7520
+
+struct UnkObj1EF428
+{
+    char pad00[0x70];
+    unsigned char mField70; // 0x70
+};
+
+void func_001EF428(void *arg0, UnkObj1EF428 *arg1)
+{
+    if (arg1->mField70 < 8)
+    {
+        func_001D7520(arg1);
+    }
+}
+
+struct UnkObj1EF5B0
+{
+    char pad00[0x18];
+    UnkVec20D0B0 mVec18; // 0x18
+};
+
+int func_001EF5B0(UnkObj1EF5B0 *arg0, int arg1)
+{
+    UnkVec20D0B0 *v = &arg0->mVec18;
+    int i = v->mCount - 1;
+    while (i >= 0)
+    {
+        if (v->mData[i] == arg1)
+            return 1;
+        i--;
+    }
+    return 0;
+}

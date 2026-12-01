@@ -722,3 +722,28 @@ UnkLink1F3D58 *func_001F31B0(UnkLink1F3D58 *arg0, UnkTarget1F3D58 *arg1, int *ar
     func_001EB298((char *)arg0 + 0x44);
     return arg0;
 }
+
+UnkLink1F3D58 *func_001F3DC0(UnkLink1F3D58 *arg0, int arg1)
+{
+    arg0->mVtbl18 = data_002AB5D8;
+    func_001F3DF8(arg0, arg1);
+    return arg0;
+}
+
+extern char data_002AB548[];
+void func_0020D790(void *, void *); // 0x0020D790
+
+struct UnkObj1F3388
+{
+    char pad00[0xC];
+    void *mVtbl0C; // 0x0C
+    int mField10; // 0x10
+};
+
+UnkObj1F3388 *func_001F3388(UnkObj1F3388 *arg0, int arg1, void *arg2)
+{
+    func_0020D790(arg0, arg2);
+    arg0->mField10 = arg1;
+    arg0->mVtbl0C = data_002AB548;
+    return arg0;
+}

@@ -489,3 +489,40 @@ void func_001F5260(UnkObj1F52D0 *arg0)
            arg0->mField18, arg0->mField20, arg0->mField24, arg0->mField28, arg0->mField14, arg0->mField1C, arg0->mField30, arg0->mField2C, arg0->mField38, arg0->mField3C, arg0->mField48);
     arg0->Clear1F52D0();
 }
+
+void func_0020D930(void *); // 0x0020D930
+extern char data_002AB548[];
+
+struct UnkObj1F44C8
+{
+    char pad00[0xC];
+    void *mVtbl0C; // 0x0C
+};
+
+void func_001F44C8(UnkObj1F44C8 *arg0)
+{
+    arg0->mVtbl0C = data_002AB548;
+    func_0020D930(arg0);
+}
+
+struct UnkObj1F6F58
+{
+    f32 mField00; // 0x00
+    f32 mField04; // 0x04
+    int mField08; // 0x08
+};
+
+UnkObj1F6F58 *func_001F6F58(UnkObj1F6F58 *arg0, int arg1, f32 arg2)
+{
+    arg0->mField08 = arg1;
+    arg0->mField00 = arg2;
+    if (arg2 > 1e-10f)
+    {
+        arg0->mField04 = 1.0f / arg2;
+    }
+    else
+    {
+        arg0->mField04 = 1e10f;
+    }
+    return arg0;
+}
