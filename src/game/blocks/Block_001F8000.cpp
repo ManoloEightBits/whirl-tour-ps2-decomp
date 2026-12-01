@@ -103,3 +103,183 @@ void ListUnlink1FA3C8(void *self, UnkNode1FA370 *n, UnkNode1FA370 **head)
     if (next != 0)
         next->mPrev04 = prev;
 }
+
+struct UnkVec20D0B0
+{
+    unsigned short mCap; // 0x00
+    unsigned short mCount; // 0x02
+    int *mData; // 0x04
+};
+
+void func_0020D0B0(void *); // 0x0020D0B0
+
+struct UnkObj1F9E80
+{
+    char pad00[0xC];
+    UnkVec20D0B0 mVecC; // 0x0C
+};
+
+void func_001F9E80(UnkObj1F9E80 *arg0, int arg1)
+{
+    UnkVec20D0B0 *v = &arg0->mVecC;
+    if (v->mCount >= v->mCap)
+    {
+        func_0020D0B0(v);
+    }
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+}
+
+struct UnkObj1FA248
+{
+    char pad00[0x160];
+    UnkVec20D0B0 mVec160; // 0x160
+    char pad168[0x4];
+    int mField16C; // 0x16C
+};
+
+void func_001F89E8(int, void *, int); // 0x001F89E8
+
+void func_001FA248(UnkObj1FA248 *arg0, int arg1)
+{
+    UnkVec20D0B0 *v = &arg0->mVec160;
+    if (v->mCount >= v->mCap)
+    {
+        func_0020D0B0(v);
+    }
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+    func_001F89E8(arg0->mField16C, arg0, arg1);
+}
+
+struct UnkArr1FA2C8
+{
+    char pad00[0x4];
+    int *mData; // 0x04
+};
+
+struct UnkObj1FA2C8
+{
+    char pad00[0x1C];
+    UnkArr1FA2C8 mArr1C; // 0x1C
+};
+
+void func_001FA2C8(UnkObj1FA2C8 *arg0, int arg1, int arg2)
+{
+    UnkArr1FA2C8 *s = &arg0->mArr1C;
+    int *p = s->mData;
+    int a = p[arg2];
+    int b = p[arg1];
+    p[arg1] = a;
+    s->mData[arg2] = b;
+}
+
+struct UnkNode1FA390
+{
+    unsigned char mKind00; // 0x00
+    char pad01[3];
+    UnkNode1FA390 *mPrev04; // 0x04
+    UnkNode1FA390 *mNext08; // 0x08
+};
+
+struct UnkObj1FA390
+{
+    char pad00[0x14];
+    UnkNode1FA390 *mHead14; // 0x14
+    char pad18[0x18C];
+    UnkNode1FA390 *mHead1A4; // 0x1A4
+};
+
+void func_001FA390(UnkObj1FA390 *arg0, UnkNode1FA390 *arg1)
+{
+    int k = arg1->mKind00;
+    UnkNode1FA390 **slot = (k < 8) ? &arg0->mHead14 : &arg0->mHead1A4;
+    UnkNode1FA390 *h = *slot;
+    arg1->mNext08 = h;
+    if (h != 0)
+    {
+        h->mPrev04 = arg1;
+    }
+    arg1->mPrev04 = 0;
+    *slot = arg1;
+}
+
+int func_001F9F80(UnkObj1F9E80 *arg0, int arg1)
+{
+    UnkVec20D0B0 *v = &arg0->mVecC;
+    int i = v->mCount - 1;
+    while (i >= 0)
+    {
+        if (v->mData[i] == arg1)
+            return 1;
+        i--;
+    }
+    return 0;
+}
+
+struct UnkPtrVec1F99A8
+{
+    unsigned short mCap; // 0x00
+    unsigned short mCount; // 0x02
+    int **mData; // 0x04
+};
+
+struct UnkObj1F99A8
+{
+    char pad00[0x1C];
+    UnkPtrVec1F99A8 mVec1C; // 0x1C
+};
+
+int func_001F99A8(UnkObj1F99A8 *arg0, int arg1)
+{
+    UnkPtrVec1F99A8 *v = &arg0->mVec1C;
+    int i = v->mCount - 1;
+    while (i >= 0)
+    {
+        if (*v->mData[i] == arg1)
+            return 1;
+        i--;
+    }
+    return 0;
+}
+
+void func_00205D80(void *, f32); // 0x00205D80
+
+struct UnkObj1FB3A0
+{
+    char pad00[0xE0];
+    f32 mFieldE0; // 0xE0
+    f32 mFieldE4; // 0xE4
+    f32 mFieldE8; // 0xE8
+    char padEC[0x4];
+    f32 mFieldF0; // 0xF0
+    char padF4[0x4];
+    f32 mFieldF8; // 0xF8
+    char padFC[0x4];
+    f32 mField100; // 0x100
+    f32 mField104; // 0x104
+};
+
+void func_001FB3A0(UnkObj1FB3A0 *arg0)
+{
+    arg0->mFieldF0 = arg0->mFieldE4;
+    arg0->mField100 = arg0->mFieldE8;
+    arg0->mField104 = arg0->mFieldF8;
+    func_00205D80(&arg0->mFieldE0, 1e-10f);
+}
+
+void func_001D9AD8(void *); // 0x001D9AD8
+
+#ifdef NON_MATCHING
+// 0x001FA538: 0x001FA538: matches except the vector pointer is copied into s1 after the prologue (game adds 0xC into a0 first); loop forms tried
+void func_001FA538(UnkObj1F9E80 *arg0)
+{
+    UnkVec20D0B0 *v = &arg0->mVecC;
+    int i = v->mCount - 1;
+    while (i >= 0)
+    {
+        func_001D9AD8((void *)v->mData[i]);
+        i--;
+    }
+}
+#endif

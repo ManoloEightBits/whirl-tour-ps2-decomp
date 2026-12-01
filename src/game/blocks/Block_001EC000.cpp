@@ -45,3 +45,102 @@ extern "C" void func_001EF7A8(UnkObj20DDB0 *arg0, int arg1)
 {
     func_0020DDB0(arg0, arg1);
 }
+
+struct UnkVec20D0B0
+{
+    unsigned short mCap; // 0x00
+    unsigned short mCount; // 0x02
+    int *mData; // 0x04
+};
+
+void func_0020D0B0(void *); // 0x0020D0B0
+
+struct UnkObj1EF3C0
+{
+    char pad00[0x18];
+    UnkVec20D0B0 mVec18; // 0x18
+};
+
+void func_001EF3C0(UnkObj1EF3C0 *arg0, int arg1)
+{
+    UnkVec20D0B0 *v = &arg0->mVec18;
+    if (v->mCount >= v->mCap)
+    {
+        func_0020D0B0(v);
+    }
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+}
+
+struct UnkObj1EF620Elem
+{
+    char pad00[0x40];
+    struct UnkObj1EF620Inner *mField40; // 0x40
+};
+
+struct UnkObj1EF620Inner
+{
+    char pad00[0x54];
+    char mField54; // 0x54
+};
+
+struct UnkObj1EF620List
+{
+    char pad00[0x2];
+    unsigned short mCount; // 0x02
+    UnkObj1EF620Elem **mData; // 0x04
+};
+
+struct UnkObj1EF620
+{
+    char pad00[0x20];
+    int mField20; // 0x20
+};
+
+UnkObj1EF620List *func_001DA0E0(int, int); // 0x001DA0E0
+
+void func_001EF620(UnkObj1EF620 *arg0, int arg1)
+{
+    UnkObj1EF620List *l = func_001DA0E0(arg1, arg0->mField20);
+    int i = l->mCount - 1;
+    while (i >= 0)
+    {
+        l->mData[i]->mField40->mField54 = 0;
+        i--;
+    }
+}
+
+void func_001D7520(void *); // 0x001D7520
+
+struct UnkObj1EF428
+{
+    char pad00[0x70];
+    unsigned char mField70; // 0x70
+};
+
+void func_001EF428(void *arg0, UnkObj1EF428 *arg1)
+{
+    if (arg1->mField70 < 8)
+    {
+        func_001D7520(arg1);
+    }
+}
+
+struct UnkObj1EF5B0
+{
+    char pad00[0x18];
+    UnkVec20D0B0 mVec18; // 0x18
+};
+
+int func_001EF5B0(UnkObj1EF5B0 *arg0, int arg1)
+{
+    UnkVec20D0B0 *v = &arg0->mVec18;
+    int i = v->mCount - 1;
+    while (i >= 0)
+    {
+        if (v->mData[i] == arg1)
+            return 1;
+        i--;
+    }
+    return 0;
+}

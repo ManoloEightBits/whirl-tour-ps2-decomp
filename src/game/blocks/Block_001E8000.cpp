@@ -100,3 +100,90 @@ void Increment1EA3D0(void *self, int *p)
 {
     *p += 1;
 }
+
+struct UnkObj1EA3E0
+{
+    char pad00[0x34];
+    int *mField34; // 0x34
+    int *mField38; // 0x38
+    int mField3C; // 0x3C
+    char pad40[0x4];
+    int mField44; // 0x44
+};
+
+void func_001EA3E0(UnkObj1EA3E0 *arg0, int arg1, int arg2)
+{
+    int *p = arg0->mField34;
+    int a = p[arg2];
+    int b = p[arg1];
+    p[arg1] = a;
+    arg0->mField34[arg2] = b;
+    arg0->mField38[a] = arg1;
+    arg0->mField38[b] = arg2;
+}
+
+void func_001EA430(UnkObj1EA3E0 *arg0, int arg1)
+{
+    int *p = arg0->mField34;
+    int c = arg0->mField44;
+    int a = p[arg1];
+    int b = p[c];
+    p[c] = a;
+    arg0->mField34[arg1] = b;
+    arg0->mField38[a] = c;
+    arg0->mField38[b] = arg1;
+}
+
+void func_001EA6A8(UnkObj1EA3E0 *arg0, int arg1)
+{
+    int i = arg1 + 1;
+    if (i < arg0->mField3C)
+    {
+        int off = i * 4 - 4;
+        do
+        {
+            int *p = arg0->mField34;
+            int a = p[i];
+            int *q = (int *)(off + (int)p);
+            int b = *q;
+            *q = a;
+            arg0->mField34[i] = b;
+            arg0->mField38[a] = i - 1;
+            arg0->mField38[b] = i;
+            i++;
+            off += 4;
+        } while (i < arg0->mField3C);
+    }
+}
+
+#ifdef NON_MATCHING
+// 0x001EB958: matches except the order of the lw/addiu pair before the first call; frame 0x40 needs a 16-byte local (asm placeholder)
+f32 UnkObj1EB958::Sum1EB958()
+{
+    char sp[0x10];
+    asm("" : "=m"(sp));
+    f32 a = func_001D8CA0(mField100, (char *)this + 0x50, (char *)this + 0x30);
+    return a + func_001D8CA0(mField104, (char *)this + 0x60, (char *)this + 0x40);
+}
+#endif
+
+struct UnkObj1EADF0
+{
+    char pad00[0x4];
+    f32 *mField04; // 0x04
+    char pad08[0x1C];
+    int mField24; // 0x24
+    int mField28; // 0x28
+};
+
+void func_001EADF0(UnkObj1EADF0 *arg0, int arg1, int arg2, f32 arg3)
+{
+    int i = arg0->mField28 - 1;
+    while (i >= 0)
+    {
+        f32 *d = arg0->mField04;
+        int base = i * arg0->mField24;
+        i--;
+        d[base + arg2] -= arg3 * d[base + arg1];
+    }
+}

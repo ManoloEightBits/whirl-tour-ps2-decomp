@@ -269,3 +269,70 @@ void Matrix3TransposeCopy206868(f32 *d, f32 *s)
     }
 }
 #endif
+
+struct UnkObj206E60
+{
+    f32 mField00; // 0x00
+    f32 mField04; // 0x04
+    f32 mField08; // 0x08
+    f32 mField0C; // 0x0C
+};
+
+UnkObj206E60 *func_00206E60(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+    return arg0;
+}
+
+UnkObj206E60 *func_00206EC0(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+    return arg0;
+}
+
+UnkObj206E60 *func_00207080(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+    arg0->mField0C = arg4;
+    return arg0;
+}
+
+void *func_0020A080(int, int); // 0x0020A080
+
+struct UnkObj204B98
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    int mField08; // 0x08
+    void *mField0C; // 0x0C
+};
+
+UnkObj204B98 *func_00204B98(UnkObj204B98 *arg0, int arg1, int arg2, int arg3)
+{
+    arg0->mField00 = arg2;
+    arg0->mField08 = arg3;
+    arg0->mField04 = arg1;
+    arg0->mField0C = func_0020A080(4, arg1);
+    return arg0;
+}
+
+struct UnkObj204F78
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    void *mField08; // 0x08
+};
+
+UnkObj204F78 *func_00204F78(UnkObj204F78 *arg0, int arg1, int arg2)
+{
+    arg0->mField04 = arg2;
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_0020A080(4, arg1);
+    return arg0;
+}

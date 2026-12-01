@@ -690,3 +690,60 @@ void func_001F3DF8(UnkInit1F3DF8 *self, int a)
     self->mField10 = 0;
     self->mField00 = 0;
 }
+
+struct UnkObj1F2FB0
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+};
+
+UnkObj1F2FB0 *func_001F2FB0(UnkObj1F2FB0 *arg0)
+{
+    arg0->mField00 = 0;
+    arg0->mField04 = 0;
+    return arg0;
+}
+
+extern char data_002AB5A8[];
+extern char data_002AB590[];
+void func_001EB298(void *); // 0x001EB298
+
+UnkLink1F3D58 *func_001F3080(UnkLink1F3D58 *arg0, UnkTarget1F3D58 *arg1, int *arg2)
+{
+    func_001F3D58(arg0, arg1, arg2);
+    arg0->mVtbl18 = data_002AB5A8;
+    return arg0;
+}
+
+UnkLink1F3D58 *func_001F31B0(UnkLink1F3D58 *arg0, UnkTarget1F3D58 *arg1, int *arg2)
+{
+    func_001F3D58(arg0, arg1, arg2);
+    arg0->mVtbl18 = data_002AB590;
+    func_001EB298((char *)arg0 + 0x44);
+    return arg0;
+}
+
+UnkLink1F3D58 *func_001F3DC0(UnkLink1F3D58 *arg0, int arg1)
+{
+    arg0->mVtbl18 = data_002AB5D8;
+    func_001F3DF8(arg0, arg1);
+    return arg0;
+}
+
+extern char data_002AB548[];
+void func_0020D790(void *, void *); // 0x0020D790
+
+struct UnkObj1F3388
+{
+    char pad00[0xC];
+    void *mVtbl0C; // 0x0C
+    int mField10; // 0x10
+};
+
+UnkObj1F3388 *func_001F3388(UnkObj1F3388 *arg0, int arg1, void *arg2)
+{
+    func_0020D790(arg0, arg2);
+    arg0->mField10 = arg1;
+    arg0->mVtbl0C = data_002AB548;
+    return arg0;
+}
