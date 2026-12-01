@@ -80,11 +80,6 @@ int func_001E9E70()
     return 0;
 }
 
-void IVP_Listener_Hull_Slot4_001EB3B0()
-{
-
-}
-
 f32 func_001D8CA0(int, void *, void *); // 0x001D8CA0
 
 struct UnkObj1EB958

@@ -44,16 +44,12 @@ int func_001FDD18(int arg0)
 
 struct UnkObj1FE830
 {
-    void IVP_SurfaceManager_Slot8_001FE978();               // 0x001FE978
-    void IVP_SurfaceManager_Slot9_001FE980();               // 0x001FE980
     int GetField4();                    // 0x001FE9D0
 
     char field_0x0[0x4];
     int mField4;              // 0x4
 };
 
-void UnkObj1FE830::IVP_SurfaceManager_Slot8_001FE978() {}
-void UnkObj1FE830::IVP_SurfaceManager_Slot9_001FE980() {}
 int UnkObj1FE830::GetField4() { return mField4; }
 
 void func_0020B298(void *, int); // 0x0020B298
@@ -162,20 +158,6 @@ void func_001FEB50(void **arg0, int arg1)
 
 void func_00253CC0(u32, int, int); // 0x00253CC0
 
-struct UnkObj1FE830_2
-{
-    char pad00[0x0C];
-    int mField0C; // 0x0C
-    int mField10; // 0x10
-};
-
-void IVP_PerformanceCounter_Simple_Slot1_001FE830(UnkObj1FE830_2 *arg0)
-{
-    arg0->mField0C = 0;
-    arg0->mField10++;
-    func_00253CC0(0x8003783E, 0, 0);
-}
-
 UnkCache1FDA70 *func_001FDA70(UnkObj1FDA70 *arg0)
 {
     if (arg0->mCache40 == 0)
@@ -207,37 +189,11 @@ UnkCache1FDA70 *func_001FDAF8(UnkObj1FDA70 *arg0)
 
 void func_00253CC0(u32, int, int); // 0x00253CC0
 
-void IVP_PerformanceCounter_Simple_Slot3_001FE870()
-{
-    func_00253CC0(0x80200, 0, 0);
-}
-
 struct UnkVec1FF038
 {
     f32 x, y, z;
 };
 
-struct UnkSub1FF038
-{
-    char pad00[0xC];
-    UnkVec1FF038 mVec; // 0x0C
-};
-
-struct UnkObj1FF038
-{
-    char pad00[4];
-    UnkSub1FF038 *mSub; // 0x04
-};
-
-void IVP_SurfaceManager_Polygon_Slot4_001FF038(UnkObj1FF038 *arg0, UnkVec1FF038 *out)
-{
-{
-    UnkVec1FF038 *v = &arg0->mSub->mVec;
-    out->x = v->x;
-    out->y = v->y;
-    out->z = v->z;
-}
-}
 
 void func_0020B298(void *, int); // 0x0020B298
 void func_00213F08(void *); // 0x00213F08
@@ -299,41 +255,6 @@ UnkVec1FE8F8 *func_001FE918(UnkVec1FE8F8 *arg0)
     return arg0;
 }
 
-struct UnkObj1FEFF8
-{
-    char pad00[4];
-    void *mPtr04; // 0x04
-};
-
-void IVP_SurfaceManager_Polygon_Slot6_001FEFF8(UnkObj1FEFF8 *arg0)
-{
-    func_00213F08(arg0->mPtr04);
-}
-
-struct UnkObj1FF018
-{
-    char pad00[4];
-    UnkVec1FF038 *mSub; // 0x04
-};
-
-void IVP_SurfaceManager_Polygon_Slot2_001FF018(UnkObj1FF018 *arg0, UnkVec1FF038 *out)
-{
-    UnkVec1FF038 *v = arg0->mSub;
-    out->x = v->x;
-    out->y = v->y;
-    out->z = v->z;
-}
-
-int IVP_Anomaly_Manager_Slot4_001FD048()
-{
-    return 1;
-}
-
-void IVP_SurfaceManager_Polygon_Slot9_001FF168()
-{
-
-}
-
 struct UnkFC320
 {
     char pad00[0x38];
@@ -357,41 +278,8 @@ struct UnkCore1FD010
     IVP_U_Float_Point mVecC0;
 };
 
-struct UnkObj1FD010
-{
-    char pad00[0x14];
-    UnkCore1FD010 *mCore14;
-};
-
-struct UnkOwner1FD010
-{
-    f32 Value1FD010(UnkObj1FD010 *o); // 0x001FD010
-};
-
-f32 UnkOwner1FD010::Value1FD010(UnkObj1FD010 *o)
-{
-    UnkCore1FD010 *c = o->mCore14;
-    f32 t = c->mFieldAC;
-    return 2.0f * c->mVecC0.Length208178() * t;
-}
-
 void func_001D41A8(void *); // 0x001D41A8
 void func_001D4188(void *, char *); // 0x001D4188
-
-struct UnkObj1FEED0
-{
-    char pad00[0x04];
-    char *mField04;
-
-    void Run1FEED0(); // 0x001FEED0
-};
-
-void UnkObj1FEED0::Run1FEED0()
-{
-    char sp0[0x50];
-    func_001D41A8(sp0);
-    func_001D4188(sp0, mField04);
-}
 
 struct UnkObj1FC600
 {
@@ -447,26 +335,6 @@ void func_001FD168(UnkObj1FD168 *arg0, f32 arg1)
     arg0->mField08 = arg1;
 }
 
-f32 func_001FE140(UnkObj1FCDC8 *arg0)
-{
-    return arg0->mField10;
-}
-
-f32 func_001FE3C0(UnkObj1FCDC8 *arg0)
-{
-    return arg0->mField0C;
-}
-
-f32 func_001FE3C8(UnkObj1FCDC8 *arg0)
-{
-    return arg0->mField14;
-}
-
-f32 func_001FE3D0(UnkObj1FCDC8 *arg0)
-{
-    return arg0->mField18;
-}
-
 f32 func_00201CC8(UnkObj1FCDC8 *arg0)
 {
     return arg0->mField1C;
@@ -480,15 +348,6 @@ f32 func_00201CD0(UnkObj1FCDC8 *arg0)
 int func_00201D50(UnkObj1FCDC8 *arg0)
 {
     return *(int *)&arg0->mField1C;
-}
-
-int func_001FF158()
-{
-    return 0;
-}
-
-void func_001FF160()
-{
 }
 
 struct UnkObj1FDA48
@@ -584,7 +443,6 @@ extern char data_002ABC58[];
 extern char data_002ABC40[];
 extern char data_002ABEB8[];
 extern char data_002ABE78[];
-extern char data_002ABE28[];
 extern char data_002ABDA8[];
 extern char data_002AC008[];
 extern char data_002AC118[];
@@ -672,11 +530,6 @@ UnkObj1FE0B0 *func_001FE430(UnkObj1FE0B0 *arg0)
     return arg0;
 }
 
-char *func_001FE460()
-{
-    return data_002ABE28;
-}
-
 void **func_001FE6C8(void **arg0)
 {
     *arg0 = data_002AC008;
@@ -689,135 +542,6 @@ void **func_001FF170(void **arg0)
     return arg0;
 }
 
-extern char data_002ABD60[];
-extern char data_002ABE38[];
-
-struct UnkDel1FCE60
-{
-    char pad00[0x10];
-    void *mVtbl10; // 0x10
-};
-
-void func_001FCE60(UnkDel1FCE60 *arg0, int arg1)
-{
-    arg0->mVtbl10 = data_002ABDA8;
-    if (arg1 & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-
-struct UnkDel1FCEE8
-{
-    char pad00[0x4];
-    void *mVtbl04; // 0x04
-};
-
-void func_001FCEE8(UnkDel1FCEE8 *arg0, int arg1)
-{
-    arg0->mVtbl04 = data_002ABD60;
-    if (arg1 & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-
-void func_001FE188(UnkDel1FCEE8 *arg0, int arg1)
-{
-    arg0->mVtbl04 = data_002ABE38;
-    if (arg1 & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-
-struct UnkDel1FE330
-{
-    char pad00[0x8];
-    void *mVtbl08; // 0x08
-};
-
-void func_001FE330(UnkDel1FE330 *arg0, int arg1)
-{
-    arg0->mVtbl08 = data_002ABEB8;
-    if (arg1 & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-
-void func_001FE400(UnkDel1FE330 *arg0, int arg1)
-{
-    arg0->mVtbl08 = data_002ABEB8;
-    if (arg1 & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-
-struct UnkVDel1FE788
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual ~UnkVDel1FE788();
-};
-
-void func_001FE788(UnkVDel1FE788 *arg0)
-{
-    if (arg0 != 0)
-        delete arg0;
-}
-
-struct UnkVDel1FCE90
-{
-    int mField00;
-    char pad04[0xC];
-    virtual void Slot0();
-    virtual ~UnkVDel1FCE90();
-};
-
-void func_001FCE90(UnkVDel1FCE90 *arg0)
-{
-    if (arg0->mField00 != 0)
-        delete arg0;
-}
-
-struct UnkVDel1FCF18
-{
-    int mField00;
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual ~UnkVDel1FCF18();
-};
-
-void func_001FCF18(UnkVDel1FCF18 *arg0)
-{
-    if (arg0->mField00 != 0)
-        delete arg0;
-}
-
-struct UnkVDel1FE1B8
-{
-    int mField00;
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual ~UnkVDel1FE1B8();
-};
-
-void func_001FE1B8(UnkVDel1FE1B8 *arg0)
-{
-    if (arg0->mField00 != 0)
-        delete arg0;
-}
 
 void *func_0020A080(int, int); // 0x0020A080
 

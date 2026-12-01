@@ -1,0 +1,73 @@
+// IVP_Material, IVP_Material_Simple and IVP_Material_Manager: the matched slots. The deleting destructors are
+// written out (vptr reset, then delete when bit 0 of the flags is set) because the destructor symbols of the
+// stub classes collide with the game's.
+#include "game/IVP_Material.h"
+
+extern "C" void __builtin_delete(void *);
+extern char data_002ABEB8[]; // IVP_Material's vtable
+extern char data_002ABE38[]; // IVP_Material_Manager's vtable
+extern char data_002ABE28[]; // "Simple material"
+
+struct IVP_Vptr04
+{
+    int pad00;
+    void *mVtbl04; // 0x04
+};
+
+struct IVP_Vptr08
+{
+    char pad00[0x08];
+    void *mVtbl08; // 0x08
+};
+
+f32 IVP_Material_Simple::Slot1()
+{
+    return mField0C;
+}
+
+f32 IVP_Material_Simple::Slot2()
+{
+    return mField10;
+}
+
+f32 IVP_Material_Simple::Slot3()
+{
+    return mField14;
+}
+
+f32 IVP_Material_Simple::Slot4()
+{
+    return mField18;
+}
+
+char *IVP_Material_Simple::Slot5()
+{
+    return data_002ABE28;
+}
+
+void IVP_Material::DeletingDtor_001FE330(int flags)
+{
+    ((IVP_Vptr08 *)this)->mVtbl08 = data_002ABEB8;
+    if (flags & 1)
+        __builtin_delete(this);
+}
+
+void IVP_Material_Simple::DeletingDtor_001FE400(int flags)
+{
+    ((IVP_Vptr08 *)this)->mVtbl08 = data_002ABEB8;
+    if (flags & 1)
+        __builtin_delete(this);
+}
+
+void IVP_Material_Manager::DeletingDtor_001FE188(int flags)
+{
+    ((IVP_Vptr04 *)this)->mVtbl04 = data_002ABE38;
+    if (flags & 1)
+        __builtin_delete(this);
+}
+
+void IVP_Material_Manager::Slot6_001FE1B8()
+{
+    if (mField00 != 0)
+        delete this;
+}

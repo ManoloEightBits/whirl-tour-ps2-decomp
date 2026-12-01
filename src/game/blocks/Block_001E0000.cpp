@@ -38,7 +38,6 @@ void func_001E2648()
 
 struct UnkObj1E1700
 {
-    int IVP_Friction_Sys_Energy_Slot6_001E1708();                // 0x001E1708
     f32 GetField48();                   // 0x001E1A78
     f32 GetField54();                   // 0x001E1A88
     u16 GetField2();                    // 0x001E1B90
@@ -52,7 +51,6 @@ struct UnkObj1E1700
     f32 mField54;             // 0x54
 };
 
-int UnkObj1E1700::IVP_Friction_Sys_Energy_Slot6_001E1708() { return 2000; }
 f32 UnkObj1E1700::GetField48() { return mField48; }
 f32 UnkObj1E1700::GetField54() { return mField54; }
 u16 UnkObj1E1700::GetField2() { return mField2; }
@@ -116,12 +114,10 @@ struct UnkObj1E17A0
     char pad40[0x08];
     int mField48; // 0x48
 
-    int GetConst0();                    // 0x001E17A0
     void ClearFields3C_38();            // 0x001E1900
     void ClearField48();                // 0x001E1A80
 };
 
-int UnkObj1E17A0::GetConst0() { return 0; }
 void UnkObj1E17A0::ClearFields3C_38() { mField38 = 0; mField3C = 0; }
 void UnkObj1E17A0::ClearField48() { mField48 = 0; }
 
@@ -148,31 +144,6 @@ struct UnkObj1E2808
 int func_001E2808(UnkObj1E2808 *arg0)
 {
     return *((u8 *)(arg0->mField10 & 0xFFFFFFF0) + 3) & 0x7F;
-}
-
-f32 IVP_Friction_Sys_Static_Slot2_001E17D8()
-{
-    return 1.0f;
-}
-
-f32 IVP_Friction_System_Slot2_001E2650()
-{
-    return 1.0f;
-}
-
-int IVP_Friction_System_Slot3_001E2660(int arg0)
-{
-    return arg0 + 0x2C;
-}
-
-void IVP_Friction_System_Slot1_001E27F8()
-{
-
-}
-
-void IVP_Friction_Sys_Energy_Slot1_001E2800()
-{
-
 }
 
 struct UnkElem1E1910

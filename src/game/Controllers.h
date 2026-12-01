@@ -25,6 +25,13 @@ public:
     inline virtual ~IVP_Controller_Independent() {}                    // slot 7: 0x001F7058
 };
 
+// The RTTI chain is IVP_Controller <- IVP_Controller_Dependent (vtable 0x002AB948: slots 3, 5 and 6 stay pure).
+class IVP_Controller_Dependent : public IVP_Controller
+{
+public:
+    inline virtual ~IVP_Controller_Dependent() {}                      // slot 7: 0x001F7110
+};
+
 // Core data written by the controllers (an IVP core; layout from IP_PosCtrl).
 struct UnkCore
 {

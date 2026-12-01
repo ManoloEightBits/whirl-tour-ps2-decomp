@@ -332,41 +332,6 @@ int UnkDeref1F7368::Get1F7368(int *p)
     return *p;
 }
 
-int IVP_Standard_Gravity_Controller_Slot6_001F7260()
-{
-    return 0x3E8;
-}
-
-void IVP_Standard_Gravity_Controller_Slot1_001F7298()
-{
-
-}
-
-int IVP_Friction_System_Slot6_001F7378()
-{
-    return 0x258;
-}
-
-void IVP_Universe_Manager_Slot1_001F7C70()
-{
-
-}
-
-void IVP_Universe_Manager_Slot2_001F7C78()
-{
-
-}
-
-void IVP_Universe_Manager_Slot3_001F7C80()
-{
-
-}
-
-int IVP_Universe_Manager_Slot4_001F7C88()
-{
-    return 0;
-}
-
 struct UnkObj1F52D0
 {
     char pad00[0x0C];
