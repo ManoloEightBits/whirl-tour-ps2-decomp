@@ -380,7 +380,8 @@ struct UnkObj1F52D0
     int mField28;
     int mField2C;
     int mField30;
-    char pad34[0x08];
+    char pad34[0x04];
+    int mField38;
     int mField3C;
     int mField40;
     int mField44;
@@ -434,4 +435,57 @@ void UnkObj1F52D0::Clear1F52D0()
     mField44 = 0;
     mField48 = 0;
     mField30 = 0;
+}
+
+struct UnkObj1F4480
+{
+    char pad00[0x9C];
+    f32 *mField9C; // 0x9C
+};
+
+f32 func_001F4480(UnkObj1F4480 *arg0)
+{
+    return arg0->mField9C[1];
+}
+
+struct UnkObj1F7358
+{
+    char pad00[0x14];
+    int mField14; // 0x14
+    char pad18[0x8];
+    int mField20; // 0x20
+    char pad24[0x1A];
+    short mField3E; // 0x3E
+};
+
+short func_001F7358(UnkObj1F7358 *arg0)
+{
+    return arg0->mField3E;
+}
+
+int func_001F7360(UnkObj1F7358 *arg0)
+{
+    return arg0->mField20;
+}
+
+void func_001F7658(UnkObj1F7358 *arg0)
+{
+    arg0->mField14 = arg0->mField14 + 1;
+}
+
+extern char data_002AB888[];
+
+void **func_001F73C0(void **arg0)
+{
+    *arg0 = data_002AB888;
+    return arg0;
+}
+
+extern "C" int printf(const char *fmt, ...);
+
+void func_001F5260(UnkObj1F52D0 *arg0)
+{
+    printf("nr_impacts %d  hard_resc %d  resc_after %d  delayed %d  sys_strt %d sys_imps %d unmov %d  coll_check %d  mindists %d  gen_mindists %d ov %d\n",
+           arg0->mField18, arg0->mField20, arg0->mField24, arg0->mField28, arg0->mField14, arg0->mField1C, arg0->mField30, arg0->mField2C, arg0->mField38, arg0->mField3C, arg0->mField48);
+    arg0->Clear1F52D0();
 }

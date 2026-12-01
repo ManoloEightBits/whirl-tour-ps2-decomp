@@ -269,3 +269,36 @@ void Matrix3TransposeCopy206868(f32 *d, f32 *s)
     }
 }
 #endif
+
+struct UnkObj206E60
+{
+    f32 mField00; // 0x00
+    f32 mField04; // 0x04
+    f32 mField08; // 0x08
+    f32 mField0C; // 0x0C
+};
+
+UnkObj206E60 *func_00206E60(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+    return arg0;
+}
+
+UnkObj206E60 *func_00206EC0(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+    return arg0;
+}
+
+UnkObj206E60 *func_00207080(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+    arg0->mField0C = arg4;
+    return arg0;
+}
