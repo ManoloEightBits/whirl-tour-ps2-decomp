@@ -547,15 +547,15 @@ int func_001B7820(Obj1B7820 *arg0)
     return arg0->mField40 * 0x10 + a + arg0->mField50 * 4 + arg0->mField58 * 0x10 + (arg0->mField62 << 5);
 }
 
-int func_001B6480(UnkStr1B64D0 *arg0, char arg1)
+int func_001B6480(StrBuf1B64D0 *arg0, char arg1)
 {
     int n = arg0->mLen04;
-    if (n < arg0->mField00)
+    if (n < arg0->mCap00)
     {
-        arg0->mBuf08[n] = arg1;
+        arg0->mChars08[n] = arg1;
         int m = n + 1;
         arg0->mLen04 = m;
-        arg0->mBuf08[m] = 0;
+        arg0->mChars08[m] = 0;
     }
-    return arg0->mLen04 >= arg0->mField00;
+    return arg0->mLen04 >= arg0->mCap00;
 }

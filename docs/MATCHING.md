@@ -373,3 +373,19 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **Symbols.** When a function's declaration differs from its symbol (a `__FPv` placeholder against the real
   signature), keep both names in `config/symbols.txt`; a caller declared with the old one is otherwise kept as
   assembly by `rebuild.py` ("has no address in config/symbols.txt").
+
+## Patterns from the third round (2026-11-30)
+
+- **Constants built with `lui`/`ori`.** A store of `0xFFFFFFFF` that the game builds with `lui`/`ori` needs a
+  `u32` field and a `u32` parameter; with `int` it is a single `addiu` (`0x001A05C0`, `0x001A0898`, `0x001A08E0`).
+- **64-bit types.** `long long` compiles to `lq`/`sq`; use `s64`/`u64` (`long`) for `ld`/`sd`.
+- **Masked store before calls.** `do { x = x & mask; } while (0)` around the lone masked store fixes the
+  prologue schedule (`0x0017FF40`, `0x00180130`).
+- **Range tests.** `r != 0`, `r >= 0` and `r < 3` as separate nested `if`s stop GCC merging them into one
+  range test (`0x0018D208`).
+- **16-bit register writes.** A store the game compiles as `lhu`/`sh` needs the parameter typed `int`, not
+  `short` (`0x001965B8`). A stack frame of an int pair followed by a char buffer is one local struct.
+- **Merging two agents' work.** A branch that renames classes and a branch that adds code written with the old
+  names merge textually but do not compile: re-apply the rename list (`rename_syms.py`) to the new code, and
+  keep an alias symbol in `config/symbols.txt` for a callee whose declaration still carries the old mangled
+  name (`rebuild.py` keeps the caller as assembly otherwise).

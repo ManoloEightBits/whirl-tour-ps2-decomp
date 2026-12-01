@@ -27,6 +27,18 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   the 33 + 7 easy ones with `draft_to_cpp.py` (14 convert as they are, 26 read struct fields), then the
   `diff` ones above 0.75, then the typed fixes for the pointer and `sp` errors in bulk; `malloc`
   (`0x0022E8E0`) is a one-call wrapper of `_impure_ptr` (declare the variable instead of `*(s32 *)`).
+  **Round 3 (2026-11-30):** +33 game functions in `0x150000..0x1C62CF` (drafts 0.75-0.90; 6 left in
+  `NON_MATCHING`: `0x001A0520`, `0x001A0568`, `0x001A04B8`, `0x001AF5E0`, `0x001C1CC0`, `0x001C5C68`; the twin
+  `0x001A0720` and the rest of the 0.75-0.90 list above ~110 B are not tried), 282 renames by class and caller
+  in the same range (`Font1BAB90`, `SceneNode1974D8`, `Heap1BD870`, `ScratchpadArena1BF628` at the EE
+  scratchpad `0x70000000`, `DynArray1BB0D0`, `RingQueue1BDB20`, `StrCat151D70`; `GLState::mField5CC` is
+  `mInitialized`). NOT merged: branch `worktree-agent-ad79c3d18c4aeaf90` (101 renames and 24 class folds in
+  `0x100000..0x14FFFF`: `WorldDef`, `AnimModel`, `ObjCamera`, `SoundEffect`, `ActBody`, `ParseWorld1279C0`,
+  `UpdateLunAct146CA8`) conflicts in 7 files with the high-range renames (`AnimModel.cpp`, `FEScreens.cpp`,
+  `Block_00104000/00118000/00128000/00140000.cpp`, `docs/TOOLS.md`); merge it with the conflicts resolved
+  by hand (its `WorldDef` fold cannot be re-applied from its rename map). The low-range matching agent
+  (`0x100000..0x150000`, 0.75-0.90) was stopped unfinished and its work discarded. Open: `mField5E0`,
+  `mField11FA4` (never read), `UnkObj1CA2F8` (mixes several IVP classes), block `0x190000`.
   **Naming sweep (2026-11-30, three agents, no matched byte changed):** 171 renames in `0x100000..0x150000`
   (113 functions, 29 methods, 28 fields, `UnkEffect1424` folded into `UnkEffect`, 34 empty functions
   `Nop<addr>`), ~128 in `0x150000..0x1C62CF` (73 `GLState` fields, `UnkGLState1A0` and `UnkGLState` are one

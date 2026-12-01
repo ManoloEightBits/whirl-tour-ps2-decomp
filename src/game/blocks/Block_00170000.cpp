@@ -200,7 +200,7 @@ void func_00171128()
     void **g = &data_00262CB8;
     UnkObj171050 *o = (UnkObj171050 *)__builtin_new(8);
     o->mArray0 = ArrayCreate1BB0E0(0x1C);
-    UnkArray1BB0D0 *t = ArrayCreate1BB0E0(0x80);
+    DynArray1BB0D0 *t = ArrayCreate1BB0E0(0x80);
     o->mArray4 = t;
     *g = o;
 }
