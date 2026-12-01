@@ -77,3 +77,6 @@
 0x002AD590 IVP_Actuator game/IVP_Actuator.h
 0x002AD7A8 IVP_Actuator_Suspension game/IVP_Actuator.h
 0x002AD860 IVP_Actuator_Spring game/IVP_Actuator.h
+0x002ADC20 IVP_Controller_Buoyancy game/IVP_Controller_Motion.h
+0x002ADD70 IVP_Controller_Motion game/IVP_Controller_Motion.h
+0x002ADD20 IVP_Controller_Golem game/IVP_Controller_Motion.h

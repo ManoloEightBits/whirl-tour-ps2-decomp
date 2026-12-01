@@ -8,6 +8,7 @@
 
 extern "C" void __builtin_delete(void *);
 
+int func_0020A060(int size);        // 0x0020A060: allocates a block (returns its address)
 void func_0020A0E8(void *ptr);      // 0x0020A0E8: frees a block of the library's allocator
 char *func_0020CD70(const char *s); // 0x0020CD70: copy of a string (strlen + 1, allocate, memcpy), 0 for 0
 
@@ -38,5 +39,23 @@ struct SmallVec
     void *mData; // 0x04
     int mInline; // 0x08
 };
+
+// A float array with the count in the first word and the elements from 0x10, allocated as one block.
+struct FloatArray
+{
+    int mCount00;    // 0x00
+    int pad04[3];    // 0x04
+    f32 mData10[1];  // 0x10
+
+    void Set2232A0(int idx, f32 v);                 // 0x002232A0
+    void Copy2233D8(FloatArray *o);                 // 0x002233D8: count, field 4 and the elements
+    void Sub223420(FloatArray *o);                  // 0x00223420: this -= o
+    void Add223468(FloatArray *o);                  // 0x00223468: this += o
+    void AddScaled2234B0(FloatArray *o, f32 s);     // 0x002234B0: this += o * s
+    void Scale223500(f32 s);                        // 0x00223500: this *= s
+};
+
+FloatArray *CreateFloatArray223140(int n);          // 0x00223140: n zeroed elements
+FloatArray *CreateFloatArrayFrom223198(int n, f32 *src); // 0x00223198: copy of n floats
 
 #endif
