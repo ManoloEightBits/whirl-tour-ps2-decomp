@@ -301,20 +301,40 @@ void func_001D65A8(Obj1D65A8 *arg0, int arg1)
 #ifdef NON_MATCHING
 // 0x001D68C8: the deleting destructor of IVP_U_Set_Active<IVP_Mindist_Base> (vtables 0x002AA040 and 0x002AA060; the
 // same shape is repeated for IVP_Real_Object 0x001D6690, IVP_Core 0x001D67C0 and the copies 0x001DD2D0, 0x001DD4B0,
-// 0x001DD690). As a free function the registers differ (the game keeps &mVec in two locals and saves s0..s3): it should
-// be written as the template class IVP_U_Set<T> / IVP_U_Set_Active<T> (base destructor 0x0020D930), not per function.
+// 0x001DD690; IVP_U_Set<T> derives from IVP_VHash, whose deleting destructor 0x0020D930 it ends with). With the vector's
+// inline helpers (UnkPtrVec::Count/At/Free, which also make the prologue and everything after the loop identical) it is
+// 35 of 56 words: the game's loop body is one instruction shorter (the element stays in $a2, the third argument, with
+// no copy). Tried: raw vtable struct, a real virtual `Notify(set, l)`, do/while and for, a local for the vtable, the
+// fn pointer in a local, `void **` elements.
 #include "game/PtrVec.h"
 
 extern "C" void func_0020A0E8(void *);
 extern "C" void BaseDtor20D930(void *, int) __asm__("func_0020D930");
 extern char data_002AA040[];
 extern char data_002AA060[];
+inline void PtrVecFree1D68C8(UnkPtrVec *v, void *inlineBuf)
+{
+    if (v->mData04 != (int *)inlineBuf)
+    {
+        if (v->mData04 != 0)
+            func_0020A0E8(v->mData04);
+        v->mData04 = 0;
+        v->mCap00 = 0;
+    }
+    v->mCount02 = 0;
+}
 struct VtEnt1D68C8
 {
     char pad00[0x18];
     short mDelta18;
     short mIdx1A;
     void (*mFn1C)(void *, void *, void *);
+};
+struct UnkListenerV
+{
+    virtual void V0();
+    virtual void V1();
+    virtual void Notify(void *set, void *l);
 };
 struct Listener1D68C8
 {
@@ -330,27 +350,13 @@ struct Obj1D68C8
 void func_001D68C8(Obj1D68C8 *arg0, int arg1)
 {
 {
-    UnkPtrVec *v = &arg0->mVec10;
     arg0->mVptr0C = data_002AA040;
-    int i = v->mCount02 - 1;
-    if (i >= 0)
+    for (int i = arg0->mVec10.Count() - 1; i >= 0; i--)
     {
-        do
-        {
-            Listener1D68C8 *l = (Listener1D68C8 *)v->mData04[i];
-            i--;
-            l->mVt00->mFn1C((char *)l + l->mVt00->mDelta18, arg0, l);
-        } while (i >= 0);
+        Listener1D68C8 *l = (Listener1D68C8 *)arg0->mVec10.At(i);
+        l->mVt00->mFn1C((char *)l + l->mVt00->mDelta18, arg0, l);
     }
-    UnkPtrVec *w = &arg0->mVec10;
-    if (w->mData04 != (int *)arg0->mInline18)
-    {
-        if (w->mData04 != 0)
-            func_0020A0E8(w->mData04);
-        w->mData04 = 0;
-        arg0->mVec10.mCap00 = 0;
-    }
-    w->mCount02 = 0;
+    PtrVecFree1D68C8(&arg0->mVec10, arg0->mInline18);
     arg0->mVptr0C = data_002AA060;
     BaseDtor20D930(arg0, arg1);
 }

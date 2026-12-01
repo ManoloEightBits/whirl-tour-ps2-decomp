@@ -55,8 +55,9 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   `0x001E1DA8`; `src/game/PtrVec.h`; the index is copied to a second variable before the shift). Open: the deleting
   destructors of `IVP_U_Set<T>` / `IVP_U_Set_Active<T>` for `IVP_Mindist_Base`, `IVP_Real_Object`, `IVP_Core`
   (`0x001D68C8`, `0x001D6690`, `0x001D67C0`, `0x001DD2D0`, `0x001DD4B0`, `0x001DD690`: 224 B; `0x001D68C8` is written
-  per function in `NON_MATCHING` in `Block_001D4000.cpp` and needs the template classes and base destructor
-  `0x0020D930`); 4 hash lookups that notify listeners (`0x001F5378`, `0x001F54B8`, `0x001F55F8`, `0x001F5738`: 320 B,
+  in `NON_MATCHING` in `Block_001D4000.cpp` with the vector's inline helpers: prologue and everything after the loop
+  match, the loop body is one instruction longer than the game's (the element stays in `$a2`); `IVP_U_Set<T>` derives
+  from `IVP_VHash`, whose deleting destructor `0x0020D930` it ends with); 4 hash lookups that notify listeners (`0x001F5378`, `0x001F54B8`, `0x001F55F8`, `0x001F5738`: 320 B,
   the lookup is repeated each turn of the loop); 4 of 584 B (`0x001FFA18`, `0x001FFDC0`, `0x00200008`, `0x002003B0`),
   4 of 400 B (`0x001FF408`, `0x001FF598`, `0x001FF728`, `0x002005F8`), 4 of 312-328 B (`0x001F5878`, `0x001F59C0`,
   `0x001F5AF8`, `0x001F5C40`), 4 of 232 B (`0x0021A680`, `0x0021A768`, `0x0021ACB0`, `0x0021B450`), 13 of 80 B

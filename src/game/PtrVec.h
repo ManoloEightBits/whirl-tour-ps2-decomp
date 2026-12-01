@@ -10,6 +10,10 @@ struct UnkPtrVec
     short mCap00;
     unsigned short mCount02;
     int *mData04;
+
+    // Inline helpers of the library's vector class (the destructors of the sets that own one use them).
+    int Count() { return mCount02; }
+    int At(int i) { return mData04[i]; }
 };
 
 #endif
