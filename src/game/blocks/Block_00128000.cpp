@@ -42,8 +42,8 @@ void func_001BCAC0(int); // 0x001BCAC0
 // One "world" of the world script (section "world": name, description, class, leveltype, bgcolor, ambient,
 // view_far, with the sections map, shadowmap, fog, level, objects, dataset, ddf, skybox, startpos and the
 // bosses). ParseWorld1279C0 fills a local buffer of this layout and AddWorld128700 stores it. The
-// address-named classes (UnkObj128E48, UnkObj129098, UnkObj128F38, UnkObj128DE8, UnkObj1290B8, UnkObj129108,
-// UnkObj128E58, UnkObj128CE0, UnkObj128D58, UnkObj128E78, UnkObj128DB0, UnkNamed128C80) were views of this
+// address-named classes (WorldDef, WorldDef, WorldDef, WorldDef, WorldDef, WorldDef,
+// WorldDef, WorldDef, WorldDef, WorldDef, WorldDef, WorldDef) were views of this
 // one object (every call takes the same local buffer) and are folded here.
 struct WorldSpawn
 {
@@ -421,10 +421,10 @@ void func_001BDEB0(int, int, int *, int); // 0x001BDEB0
 void func_00128730(const char *arg0, int arg1)
 {
     int sp0 = arg1;
-    if (data_0025DD40 != 0)
+    if (gWorldDb25DD40 != 0)
     {
         int h = HashStringCRC32(arg0);
-        func_001BDEB0(data_0025DD40->mField14, h, &sp0, 4);
+        func_001BDEB0(gWorldDb25DD40->mField14, h, &sp0, 4);
     }
 }
 
@@ -433,7 +433,7 @@ void *ArrayGetElement1BB098(void *list, int i); // 0x001BB098
 struct UnkObj129BB0
 {
     char pad00[0x10];
-    UnkArray1BB0D0 *mArr10; // 0x10
+    DynArray1BB0D0 *mArr10; // 0x10
 };
 
 int *func_00129BB0(UnkObj129BB0 *arg0, int arg1)

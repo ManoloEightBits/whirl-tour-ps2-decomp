@@ -32,12 +32,14 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   `0x001A0720` and the rest of the 0.75-0.90 list above ~110 B are not tried), 282 renames by class and caller
   in the same range (`Font1BAB90`, `SceneNode1974D8`, `Heap1BD870`, `ScratchpadArena1BF628` at the EE
   scratchpad `0x70000000`, `DynArray1BB0D0`, `RingQueue1BDB20`, `StrCat151D70`; `GLState::mField5CC` is
-  `mInitialized`). NOT merged: branch `worktree-agent-ad79c3d18c4aeaf90` (101 renames and 24 class folds in
+  `mInitialized`). The low-range naming branch is merged too (101 renames and 24 class folds in
   `0x100000..0x14FFFF`: `WorldDef`, `AnimModel`, `ObjCamera`, `SoundEffect`, `ActBody`, `ParseWorld1279C0`,
-  `UpdateLunAct146CA8`) conflicts in 7 files with the high-range renames (`AnimModel.cpp`, `FEScreens.cpp`,
-  `Block_00104000/00118000/00128000/00140000.cpp`, `docs/TOOLS.md`); merge it with the conflicts resolved
-  by hand (its `WorldDef` fold cannot be re-applied from its rename map). The low-range matching agent
-  (`0x100000..0x150000`, 0.75-0.90) was stopped unfinished and its work discarded. Open: `mField5E0`,
+  `UpdateLunAct146CA8`; seven conflicts resolved by hand), and so is the unfinished work of the low-range
+  matching agent (+26 functions; 6 left in `NON_MATCHING`: `0x0012F8D8`, `0x0014EAA8`, `0x0014E860`,
+  `0x0014E8F0`, `0x0014C3E0`, `AI_Pedestrian::VirtSlot9`). 3017 functions, relink byte-identical. Merging a
+  renaming branch with a matching branch needs the rename pairs applied to the new code (`rename_syms.py`
+  refuses a NEW that exists, so class folds are applied with sed in the files the matching branch touched).
+  Open: `mField5E0`,
   `mField11FA4` (never read), `UnkObj1CA2F8` (mixes several IVP classes), block `0x190000`.
   **Naming sweep (2026-11-30, three agents, no matched byte changed):** 171 renames in `0x100000..0x150000`
   (113 functions, 29 methods, 28 fields, `UnkEffect1424` folded into `UnkEffect`, 34 empty functions

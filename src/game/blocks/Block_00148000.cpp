@@ -134,7 +134,7 @@ int func_0014C928(int a, int b)
     return a + c;
 }
 
-struct UnkArray1BB0D0
+struct DynArray1BB0D0
 {
     int GetCount(); // 0x001BB0D0
 };
@@ -150,8 +150,8 @@ struct UnkElem149000
 struct UnkObj149000
 {
     char pad00[0xC4];
-    UnkArray1BB0D0 *mArrC4; // 0xC4
-    UnkArray1BB0D0 *mArrC8; // 0xC8
+    DynArray1BB0D0 *mArrC4; // 0xC4
+    DynArray1BB0D0 *mArrC8; // 0xC8
 };
 
 int func_00149000(UnkObj149000 *arg0)

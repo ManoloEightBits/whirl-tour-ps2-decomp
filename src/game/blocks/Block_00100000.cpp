@@ -346,7 +346,7 @@ extern "C" void func_0015EFB8__7AI_Bossf(void *, f32);
 struct UnkObj103198
 {
     char pad00[0x4];
-    UnkArray1BB0D0 *mArr04; // 0x04
+    DynArray1BB0D0 *mArr04; // 0x04
 };
 
 void func_00103198(UnkObj103198 *arg0)

@@ -248,7 +248,7 @@ void func_00144E70(f32 fparg0)
 
 void func_00144A00();                      // 0x00144A00
 void Action197AB8At144F20(int, int);       // 0x00144F20
-void func_001BD228(void *);                // 0x001BD228
+void ListInit1BD228(void *);                // 0x001BD228
 void *func_001BC6A8(void (*)(), int);      // 0x001BC6A8
 extern char data_00288BD8[];               // 0x00288BD8
 
@@ -287,7 +287,7 @@ void func_00144F40(int unused, UnkObj144F40 *arg1)
         s->mField00 = arg1;
         do
         {
-            func_001BD228(s->mField04);
+            ListInit1BD228(s->mField04);
             s->mField10 = 7;
             s->mField14 = data_00288BD8;
             s->mField18 = 0;
@@ -324,7 +324,7 @@ void func_00145598(UnkObj145598 *arg0)
     }
 }
 
-void *func_001BD558(int, int);                            // 0x001BD558
+void *MemAllocAligned1BD558(int, int);                            // 0x001BD558
 void func_001973A0(int, f32, f32, f32);                   // 0x001973A0
 void func_00145220();                                     // 0x00145220
 void *CreateDialog130960(int, int, int, void *, int);     // 0x00130960
@@ -344,7 +344,7 @@ struct UnkObj145648
 
 UnkObj145648 *func_00145648()
 {
-    UnkObj145648 *obj = (UnkObj145648 *)func_001BD558(0xB0, 4);
+    UnkObj145648 *obj = (UnkObj145648 *)MemAllocAligned1BD558(0xB0, 4);
     if (obj != 0)
     {
         func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);

@@ -733,7 +733,7 @@ void func_0014F180(int arg0)
     func_001F4768(arg0, v);
 }
 
-void func_001BB250(int, int *); // 0x001BB250
+void ArrayPushBack1BB250(int, int *); // 0x001BB250
 
 struct UnkObj14E760
 {
@@ -753,7 +753,7 @@ int func_0014E760(UnkObj14E760 *arg0, int, int, UnkObj14E760B *arg3)
     int s = arg0->mField08;
     sp[1] = 0;
     sp[0] = 1 << s;
-    func_001BB250(arg3->mFieldD8, sp);
+    ArrayPushBack1BB250(arg3->mFieldD8, sp);
     return 1;
 }
 
@@ -796,7 +796,7 @@ int func_0014F0C0(int arg0)
 struct UnkSub14E860
 {
     char pad00[0xD8];
-    UnkArray1BB0D0 *mFieldD8; // 0xD8
+    DynArray1BB0D0 *mFieldD8; // 0xD8
 };
 
 struct UnkInner14E860
@@ -820,7 +820,7 @@ void func_0014E860(UnkObj14E860 *arg0)
     int i = 0;
     if (e != 0)
     {
-        UnkArray1BB0D0 *a = e->mField20->mFieldD8;
+        DynArray1BB0D0 *a = e->mField20->mFieldD8;
         while (i < a->GetCount())
         {
             int *p = (int *)ArrayGetElement1BB098(a, i);
@@ -867,7 +867,7 @@ UnkObj14E798 *func_0014E798(UnkOwner14E798 *arg0, UnkObj14EFB8 *arg1, UnkObjDef 
         t->mFieldA8 = obj;
         obj->mField1C = func_001B0D08(arg1);
         obj->mField20 = arg0;
-        func_001BB250(arg0->mFieldDC, (int *)&obj);
+        ArrayPushBack1BB250(arg0->mFieldDC, (int *)&obj);
     }
     return obj;
 }
@@ -880,7 +880,7 @@ void func_0014E8F0(UnkObj14E860 *arg0)
     int i = 0;
     if (e != 0)
     {
-        UnkArray1BB0D0 *a = e->mField20->mFieldD8;
+        DynArray1BB0D0 *a = e->mField20->mFieldD8;
         while (i < a->GetCount())
         {
             int *p = (int *)ArrayGetElement1BB098(a, i);
@@ -897,7 +897,7 @@ void func_0014E8F0(UnkObj14E860 *arg0)
 
 void func_0014C2D8();                          // 0x0014C2D8
 void Action197AB8At14C3C0(int, int);           // 0x0014C3C0
-void func_001BD228(void *);                    // 0x001BD228
+void ListInit1BD228(void *);                    // 0x001BD228
 extern "C" void func_001BD240__FiP11LNode1BD260(void *, int);
 void *func_001BC6A8(void (*)(), int);          // 0x001BC6A8
 
@@ -945,7 +945,7 @@ void func_0014C3E0(int unused, UnkObj14C3E0 *arg1)
         p->mField0C = (void *)Action197AB8At14C3C0;
         s->mField00 = arg1;
         char *t = s->mField04;
-        func_001BD228(t);
+        ListInit1BD228(t);
         s->mField10 = 2;
         s->mField18 = 0;
         do { s->mField14 = &data_00289700; } while (0);

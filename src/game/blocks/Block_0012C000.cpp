@@ -788,7 +788,7 @@ int func_0012E9A8(int i)
     return data_0025E168[i];
 }
 
-void *func_001BD558(int, int);              // 0x001BD558
+void *MemAllocAligned1BD558(int, int);              // 0x001BD558
 void func_001973A0(int, f32, f32, f32);  // 0x001973A0
 
 struct UnkObj12F4E0
@@ -802,7 +802,7 @@ struct UnkObj12F4E0
 
 UnkObj12F4E0 *func_0012F4E0()
 {
-    UnkObj12F4E0 *obj = (UnkObj12F4E0 *)func_001BD558(0xF0, 4);
+    UnkObj12F4E0 *obj = (UnkObj12F4E0 *)MemAllocAligned1BD558(0xF0, 4);
     if (obj != 0)
     {
         func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);

@@ -295,7 +295,7 @@ struct Obj18D208
     char mField44[0x4C];
     char mField90[4];
 };
-void func_0018D208(Obj18D208 *arg0)
+void AI_AttackQuake_Slot5_0018D208(Obj18D208 *arg0)
 {
     if (arg0->mField18 & 0x20)
     {
@@ -306,7 +306,7 @@ void func_0018D208(Obj18D208 *arg0)
                     func_00150FD0(1, (void *)func_0018D1E8, arg0, arg0->mField90);
     }
 }
-void func_0018D9B0(Obj18D208 *arg0)
+void AI_AttackSpray_Slot5_0018D9B0(Obj18D208 *arg0)
 {
     if (arg0->mField18 & 0x20)
     {
