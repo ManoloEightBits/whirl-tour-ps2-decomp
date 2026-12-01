@@ -1,7 +1,9 @@
 #include "common/types.h"
+#include "common/libc.h"
 #include "game/IVPUtil.h"
 
-// Small containers shared by the physics library code: FloatArray (0x00223140..0x0022353F).
+// Small containers and helpers shared by the physics library code: strings and hashes (0x0020CB68..0x0020D768)
+// and FloatArray (0x00223140..0x0022353F).
 
 FloatArray *CreateFloatArray223140(int n)
 {
@@ -83,4 +85,69 @@ void FloatArray::Scale223500(f32 s)
 {
     for (int i = 0; i < mCount00; i++)
         mData10[i] *= s;
+}
+
+// String and hash helpers.
+
+void UpperCaseInPlace20CB68(s8 *arg0)
+{
+    signed char c;
+    while ((c = *arg0) != 0)
+    {
+        if (c >= 'a' && c <= 'z')
+            *arg0 = c - 0x20;
+        arg0++;
+    }
+}
+
+char *CopyString20CD70(const char *s)
+{
+    if (s != 0)
+    {
+        int n = strlen(s) + 1;
+        char *copy = (char *)func_0020A060(n);
+        memcpy(copy, s, n);
+        return copy;
+    }
+    return 0;
+}
+
+int StrLenOrZero20CF80(const char *arg0)
+{
+    if (arg0 == 0 || *arg0 == 0)
+        return 0;
+    return strlen(arg0);
+}
+
+int atoi(int);
+int AtoiOrZero20D080(int s)
+{
+    if (s == 0)
+        return 0;
+    return atoi(s);
+}
+
+int atof(int);
+float __truncdfsf2(int);
+float AtofOrZero20D048(int s)
+{
+    if (s == 0)
+        return 0.0f;
+    return __truncdfsf2(atof(s));
+}
+
+// CRC-32 (table at 0x0027B890) of n bytes, with the top bit set: the key of the library's name hashes.
+extern unsigned data_0027B890[];
+unsigned HashBytes20D710(unsigned char *p, int n)
+{
+    unsigned crc = 0xFFFFFFFF;
+    int i = n - 1;
+    for (; i >= 0; i--)
+        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+    return crc | 0x80000000;
+}
+
+int HashInt20D768(int arg0)
+{
+    return (((int) (arg0 * 0x3E9) >> 0x10) + (arg0 * 0x4B)) | 0x80000000;
 }

@@ -22,11 +22,6 @@ int func_0020F060(int arg0)
     return arg0;
 }
 
-int func_0020D768(int arg0)
-{
-    return (((int) (arg0 * 0x3E9) >> 0x10) + (arg0 * 0x4B)) | 0x80000000;
-}
-
 extern "C" void __builtin_delete(void *);
 void func_0020A0E8(void *); // 0x0020A0E8
 
@@ -109,13 +104,6 @@ void func_0020D9A0(UnkObj20D9A0 *arg0)
 }
 
 extern "C" unsigned int strlen(const char *);
-
-int func_0020CF80(const char *arg0)
-{
-    if (arg0 == 0 || *arg0 == 0)
-        return 0;
-    return strlen(arg0);
-}
 
 struct IVP_U_Quat_20C228
 {
@@ -336,17 +324,6 @@ void func_0020A0E8(void *);
 extern char data_002ACCC0;
 struct UnkObj20D930 { int mField00; int mField04; void *mPtr08; void *mVptr0C; };
 
-void func_0020CB68(s8 *arg0)
-{
-    signed char c;
-    while ((c = *arg0) != 0)
-    {
-        if (c >= 'a' && c <= 'z')
-            *arg0 = c - 0x20;
-        arg0++;
-    }
-}
-
 struct UnkObj20DD90 { int mField00; int mField04; int mField08; int mField0C; int mField10; };
 #ifdef NON_MATCHING
 // NON_MATCHING 5/8: the game stores [0] and only then decrements $a2 in place; ours computes size-1 into $v0 first (store orders, c-- and an asm barrier tried).
@@ -422,39 +399,4 @@ void func_0020A430(UnkObj20A430 *a)
     a->mField10 = 3;
 }
 
-extern unsigned data_0027B890[];
-unsigned func_0020D710(unsigned char *p, int n)
-{
-    unsigned crc = 0xFFFFFFFF;
-    int i = n - 1;
-    for (; i >= 0; i--)
-        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
-    return crc | 0x80000000;
-}
 
-char *func_0020CD70(const char *s)
-{
-    if (s != 0)
-    {
-        int n = strlen(s) + 1;
-        char *copy = func_0020A060(n);
-        memcpy(copy, s, n);
-        return copy;
-    }
-    return 0;
-}
-int atoi(int);
-int func_0020D080(int s)
-{
-    if (s == 0)
-        return 0;
-    return atoi(s);
-}
-int atof(int);
-float __truncdfsf2(int);
-float func_0020D048(int s)
-{
-    if (s == 0)
-        return 0.0f;
-    return __truncdfsf2(atof(s));
-}

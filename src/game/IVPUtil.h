@@ -10,7 +10,13 @@ extern "C" void __builtin_delete(void *);
 
 int func_0020A060(int size);        // 0x0020A060: allocates a block (returns its address)
 void func_0020A0E8(void *ptr);      // 0x0020A0E8: frees a block of the library's allocator
-char *func_0020CD70(const char *s); // 0x0020CD70: copy of a string (strlen + 1, allocate, memcpy), 0 for 0
+char *CopyString20CD70(const char *s);  // 0x0020CD70: copy of a string (strlen + 1, allocate, memcpy), 0 for 0
+void UpperCaseInPlace20CB68(s8 *s);     // 0x0020CB68: 'a'..'z' to upper case
+int StrLenOrZero20CF80(const char *s);  // 0x0020CF80: strlen, 0 for a null pointer
+int AtoiOrZero20D080(int s);            // 0x0020D080: atoi, 0 for a null pointer
+float AtofOrZero20D048(int s);          // 0x0020D048: atof as float, 0 for a null pointer
+unsigned HashBytes20D710(unsigned char *p, int n); // 0x0020D710: CRC-32 of n bytes | 0x80000000
+int HashInt20D768(int x);               // 0x0020D768: integer hash | 0x80000000
 
 // The vtable pointer of an object, at a byte offset, for the hand-written constructors and destructors that
 // store the vtable of each class of the chain in turn.
