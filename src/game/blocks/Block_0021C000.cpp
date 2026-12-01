@@ -224,3 +224,164 @@ void UnkObj21F108::Apply21F038(int arg)
     func_00209800(sp0, arg, sp40);
     Matrix3TransposeCopy206868((f32 *)((char *)this + 0x80), (f32 *)sp40);
 }
+
+struct UnkObj21BD88 { char pad[0xA4]; float mFieldA4; float mFieldA8; float mFieldAC; float mFieldB0; };
+float func_0021BD88(UnkObj21BD88 *a) { return a->mFieldAC; }
+float func_0021BD90(UnkObj21BD88 *a) { return a->mFieldB0; }
+float func_0021BD98(UnkObj21BD88 *a) { return a->mFieldA4; }
+
+struct UnkObj21EF18 { char pad[0xC0]; int mFieldC0; char pad2[0x4C]; int mField110; };
+int func_0021EF18(UnkObj21EF18 *a) { return a->mFieldC0; }
+int func_0021EF20(UnkObj21EF18 *a) { return a->mField110; }
+
+void func_0020A0E8(void *);
+void func_0021A680(void *, int);
+void func_002282E8(void *, int);
+extern "C" void __builtin_delete(void *);
+
+struct UnkSmallVec218
+{
+    short mCap;
+    short mSize;
+    void *mData;
+    int mInline;
+};
+
+struct UnkObj21C1C0
+{
+    void *mVptr00;
+    char pad04[0xBC];
+    short mCapC0;
+    short mSizeC2;
+    void *mDataC4;
+    int mInlineC8;
+};
+extern char data_002AD860;
+
+void func_0021C1C0(UnkObj21C1C0 *a, int f)
+{
+    UnkSmallVec218 *v = (UnkSmallVec218 *)&a->mCapC0;
+    a->mVptr00 = &data_002AD860;
+    void *p = v->mData;
+    if (p != &a->mInlineC8)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        a->mCapC0 = 0;
+    }
+    v->mSize = 0;
+    func_0021A680(a, f);
+}
+
+void func_0021C450(UnkObj21C1C0 *a, int f)
+{
+    UnkSmallVec218 *v = (UnkSmallVec218 *)&a->mCapC0;
+    a->mVptr00 = &data_002AD860;
+    void *p = v->mData;
+    if (p != &a->mInlineC8)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        a->mCapC0 = 0;
+    }
+    v->mSize = 0;
+    func_0021A680(a, f);
+}
+
+struct UnkObj21EE58
+{
+    void *mVptr00;
+    char pad04[0x6C];
+    void *mPtr70;
+    char pad74[0x50];
+    void *mPtrC4;
+    char padC8[0x4C];
+    void *mPtr114;
+};
+extern char data_002AD9F0;
+
+void func_0021EE58(UnkObj21EE58 *a, int f)
+{
+    a->mVptr00 = &data_002AD9F0;
+    if (a->mPtr70 != 0)
+    {
+        __builtin_delete(a->mPtr70);
+        a->mPtr70 = 0;
+    }
+    if (a->mPtrC4 != 0)
+    {
+        __builtin_delete(a->mPtrC4);
+        a->mPtrC4 = 0;
+    }
+    if (a->mPtr114 != 0)
+    {
+        __builtin_delete(a->mPtr114);
+        a->mPtr114 = 0;
+    }
+    func_002282E8(a, f);
+}
+
+struct UnkDel6
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual ~UnkDel6();
+};
+void func_0021EEE0(UnkDel6 *p) { delete p; }
+
+struct UnkObj21C148
+{
+    char pad00[0xA8];
+    float mFieldA8;
+    float mFieldAC;
+    float mFieldB0;
+    float mFieldB4;
+    void Method21A910(float);
+};
+#ifdef NON_MATCHING
+// NON_MATCHING 8/11: the game copies $a0 into $v0 at entry and calls a callee that takes no explicit argument; ours keeps $a0 (method callee, float local and `f *=` forms tried).
+void func_0021C148(UnkObj21C148 *a, float f)
+{
+    float t = f * a->mFieldA8;
+    a->mFieldAC = t;
+    a->Method21A910(t);
+}
+#endif
+
+struct UnkObj21C3E0 { char pad00[0xA8]; float mFieldA8; char padAC[0x24]; float mFieldD0; };
+#ifdef NON_MATCHING
+// NON_MATCHING 13/14: same $a0 to $v0 entry copy as 0x0021C148.
+void func_0021C3E0(UnkObj21C3E0 *a, float v)
+{
+    if (a->mFieldD0 != v)
+    {
+        a->mFieldD0 = v * a->mFieldA8;
+        func_0021A910();
+    }
+}
+#endif
+struct UnkObj21F3D0 { char pad00[0xC0]; int mFieldC0; char padC4[0x4C]; int mField110; };
+void func_001F48A0(int);
+void func_0021C7D0(void *, void *, int);
+struct UnkSlot21F3D0 { char pad00[0x24]; int mField24; char pad28[0x14]; float mField3C; char pad40[0x14]; float mField54; };
+#ifdef NON_MATCHING
+// NON_MATCHING 7/36: the slot pointer is copied into $v1/$a1/$v0 for the three stores and the constant 2 shares $a2 with the call argument; a typed slot struct and a mode local did not reproduce it.
+void func_0021F3D0(UnkObj21F3D0 *a, int i, float x, float y)
+{
+    if (a->mFieldC0 != 0)
+        func_001F48A0(a->mFieldC0);
+    else
+        func_001F48A0(a->mField110);
+    char *v = (char *)a + (i + 3) * 4;
+    *(int *)(v + 0x24) = 2;
+    *(float *)(v + 0x3C) = x;
+    *(float *)(v + 0x54) = y;
+    func_0021C7D0(a, v, 2);
+}
+#endif

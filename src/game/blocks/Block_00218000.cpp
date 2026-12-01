@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/libc.h"
 #include "game/IVP_Common.h"
 
 // Functions of 0x00218000..0x0021BFFF whose class and translation unit are not known yet.
@@ -390,7 +391,6 @@ struct UnkObj21B008
     UnkRef21B008 *mRefE4;
 };
 
-
 // NON_MATCHING 38/40: the two vtable pointers get $v0 and $v1 the other way round (locals for them in either order did
 // not change it).
 #ifdef NON_MATCHING
@@ -418,3 +418,175 @@ UnkObj21B008 *func_0021B008(UnkObj21B008 *self, int a, UnkSrc21B008 *src)
     return self;
 }
 #endif
+
+struct UnkObj219948 { int mField00; int mField04; };
+int func_00219948(UnkObj219948 *a) { return a->mField04; }
+struct UnkObj219950 { int mField00; int mField04; int mField08; };
+int func_00219950(UnkObj219950 *a) { return a->mField08; }
+struct UnkObj219C58 { char pad[0xA4]; float mFieldA4; };
+float func_00219C58(UnkObj219C58 *a) { return a->mFieldA4; }
+struct UnkObj219D18 { char pad[0xA4]; float mFieldA4; };
+float func_00219D18(UnkObj219D18 *a) { return a->mFieldA4; }
+struct UnkObj21AD98 { char pad[0xD0]; struct { char pad[0x1C]; float mField1C; } *mFieldD0; };
+float func_0021AD98(UnkObj21AD98 *a) { return a->mFieldD0->mField1C; }
+struct UnkObj219DB8 { int mField00; void *mField04; };
+extern char data_002AD270;
+void *func_00219DB8(UnkObj219DB8 *a) { a->mField04 = &data_002AD270; return a; }
+
+extern "C" void __builtin_delete(void *);
+void func_0020A0E8(void *);
+void func_0021A680(void *, int);
+
+struct UnkSmallVec218
+{
+    short mCap;
+    short mSize;
+    void *mData;
+    int mInline;
+};
+
+struct UnkObj21A588
+{
+    void *mVptr00;
+    UnkSmallVec218 mVec04;
+};
+
+extern char data_002AD590;
+extern char data_002AB9D8;
+
+void func_0021A588(UnkObj21A588 *a, int f)
+{
+    UnkSmallVec218 *v = &a->mVec04;
+    a->mVptr00 = &data_002AD590;
+    void *p = v->mData;
+    if (p != &v->mInline)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        *(short *)((char *)a + 4) = 0;
+    }
+    v->mSize = 0;
+    a->mVptr00 = &data_002AB9D8;
+    if (f & 1)
+        __builtin_delete(a);
+}
+
+struct UnkObj21B1D0
+{
+    void *mVptr00;
+    char pad04[0xCC];
+    void *mVptrD0;
+    char padD4[0xC];
+    void *mKeyE0;
+    void *mKeyE4;
+    void *mKeyE8;
+};
+void func_002030D8(void *, void *);
+void func_00218C68(void *, int);
+void func_00218820(void *, int);
+extern char data_002AD380;
+extern char data_002AD398;
+
+void func_0021B1D0(UnkObj21B1D0 *a, int f)
+{
+    void *k = a->mKeyE0;
+    a->mVptrD0 = &data_002AD2C8;
+    a->mVptr00 = &data_002AD2E0;
+    if (k != 0)
+        func_002030D8(k, &a->mVptrD0);
+    k = a->mKeyE4;
+    if (k != 0)
+        func_002030D8(k, &a->mVptrD0);
+    func_00218C68(a, f);
+}
+
+void func_0021AF80(UnkObj21B1D0 *a, int f)
+{
+    void *k = a->mKeyE0;
+    a->mVptrD0 = &data_002AD380;
+    a->mVptr00 = &data_002AD398;
+    if (k != 0)
+        func_002030D8(k, &a->mVptrD0);
+    k = a->mKeyE4;
+    if (k != 0)
+        func_002030D8(k, &a->mVptrD0);
+    k = a->mKeyE8;
+    if (k != 0)
+        func_002030D8(k, &a->mVptrD0);
+    func_00218820(a, f);
+}
+
+struct UnkDel21A610
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual ~UnkDel21A610();
+};
+void func_0021A610(UnkDel21A610 *p) { delete p; }
+
+void func_0021A648(UnkDel21A610 *p) { delete p; }
+
+int func_00219A40(int arg0, int arg1)
+{
+    int x = (arg1 << 6) + 0x10;
+    return arg0 + x;
+}
+
+int func_00219AD8(int arg0, int arg1)
+{
+    int x = (arg1 << 6) + 0x10;
+    return arg0 + x;
+}
+
+struct UnkObj21A128 { int mField00; char pad04[0xC]; float mField10; float mField14; float mField18; };
+void func_0021A128(UnkObj21A128 *a, int i, float x, float y, float z)
+{
+    a->mField00 = i;
+    a->mField10 = x;
+    a->mField14 = y;
+    a->mField18 = z;
+}
+
+struct UnkSmallVec21A560 { short mCap; short mSize; void *mData; };
+struct UnkObj21A560 { void *mVptr00; UnkSmallVec21A560 mVec04; };
+extern char data_002AD590;
+UnkObj21A560 *func_0021A560(UnkObj21A560 *a)
+{
+    UnkSmallVec21A560 *v = &a->mVec04;
+    a->mVec04.mCap = 0;
+    a->mVptr00 = &data_002AD590;
+    v->mSize = 0;
+    v->mData = 0;
+    return a;
+}
+
+struct UnkDel21AA38 { int mField00; void *mVptr04; };
+void func_0021AA38(UnkDel21AA38 *a, int f)
+{
+    int t = f & 1;
+    a->mVptr04 = &data_002AD270;
+    if (t != 0)
+        __builtin_delete(a);
+}
+
+extern "C" void *memset(void *, int, unsigned int);
+void *func_0021A0E0(void *a)
+{
+    memset(a, 0, 0x34);
+    return a;
+}
+void *func_00219FE8(void *a)
+{
+    int i = 1;
+    do
+    {
+        i -= 1;
+    } while (i != -1);
+    memset(a, 0, 0x40);
+    return a;
+}

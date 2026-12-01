@@ -342,3 +342,85 @@ void Matrix3Transpose209A50(f32 *m)
         }
     }
 }
+
+// Synthesized from m2c (0x00209EA8)
+struct UnkObj209EA8
+{
+    char pad00[0x10];
+    u16 mField10; // 0x10
+    void Method209EA8();
+};
+
+void UnkObj209EA8::Method209EA8()
+{
+    this->mField10 = (u16) (this->mField10 + 1);
+}
+
+// Synthesized from m2c (0x0020A7E0)
+struct UnkObj20A7E0
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    int mField08; // 0x08
+};
+
+void *func_0020A7E0(UnkObj20A7E0 *arg0, int arg1)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = -1;
+    arg0->mField04 = 0;
+    return arg0;
+}
+
+// Synthesized from m2c (0x0020B098)
+struct UnkObj20B098
+{
+    char pad00[0x10];
+    u16 mField10; // 0x10
+    int Method20B098();
+};
+
+int UnkObj20B098::Method20B098()
+{
+    return this->mField10 != 0;
+}
+
+struct UnkObj20A7D0 { int mField00; struct { int mField00; struct { int mField00; float mField04; } *mField04; } *mField04; };
+float func_0020A7D0(UnkObj20A7D0 *a) { return a->mField04->mField04->mField04; }
+
+extern "C" void *memset(void *, int, unsigned int);
+struct UnkObj2090F0 { float m00; char pad04[0x10]; float m14; char pad18[0x10]; float m28; char pad2C[0x14]; };
+void func_002090F0(UnkObj2090F0 *a)
+{
+    memset(a, 0, 0x30);
+    a->m00 = 1.0f;
+    a->m14 = 1.0f;
+    a->m28 = 1.0f;
+}
+void func_002090B0(UnkObj2090F0 *a)
+{
+    memset(a, 0, 0x40);
+    a->m00 = 1.0f;
+    a->m14 = 1.0f;
+    a->m28 = 1.0f;
+}
+struct UnkVec209B88
+{
+    float x;
+    float y;
+    float z;
+    void Add(const UnkVec209B88 *b)
+    {
+        x += b->x;
+        y += b->y;
+        z += b->z;
+    }
+};
+struct UnkObj209B88 { char pad00[0x30]; UnkVec209B88 mVec30; };
+#ifdef NON_MATCHING
+// NON_MATCHING 4/14: vector add on a sub-object; the game loads b.z early (f4) and interleaves the three adds differently; an inline method, locals and statement order did not change the FP register order.
+void func_00209B88(UnkObj209B88 *a, UnkVec209B88 *b)
+{
+    a->mVec30.Add(b);
+}
+#endif

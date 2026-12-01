@@ -288,3 +288,33 @@ void UnkFloatArray223420::Copy2233D8(UnkFloatArray223420 *o)
         } while (i < mCount00);
     }
 }
+
+void func_0022D010(int *, int);                       // 0x0022D010
+extern int __tit23IVP_Listener_Set_Active1Z8IVP_Core;
+
+int *func_002215D8()
+{
+    if (__tit23IVP_Listener_Set_Active1Z8IVP_Core == 0)
+    {
+        func_0022D010(&__tit23IVP_Listener_Set_Active1Z8IVP_Core, (int)"t23IVP_Listener_Set_Active1Z8IVP_Core");
+    }
+    return &__tit23IVP_Listener_Set_Active1Z8IVP_Core;
+}
+
+struct UnkObj2233C8 { char pad[8]; signed char mField08; };
+signed char func_002233C8(UnkObj2233C8 *a) { return a->mField08; }
+struct UnkObj2233D0 { char pad[0x14]; int mField14; };
+int func_002233D0(UnkObj2233D0 *a) { return a->mField14; }
+
+struct UnkDel6
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual ~UnkDel6();
+};
+void func_00220AC0(UnkDel6 *p) { delete p; }
+void func_002223F8(UnkDel6 *p) { delete p; }

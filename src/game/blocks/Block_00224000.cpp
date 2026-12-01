@@ -92,3 +92,37 @@ int IVP_Object_Callback_Table_Hash_Slot1_00224BE8(void *self, int *a, int *b)
 {
     return *a == *b;
 }
+
+struct UnkObj224AC8 { char pad[0xC]; void *mVptr0C; };
+void *func_0020D790(void *, int);
+extern char data_002ADE38;
+UnkObj224AC8 *func_00224AC8(UnkObj224AC8 *a, int n)
+{
+    func_0020D790(a, n);
+    a->mVptr0C = &data_002ADE38;
+    return a;
+}
+struct UnkObj2246E8 { char pad[0xA0]; };
+f32 func_002246E8(UnkObj2246E8 **a)
+{
+    return 1.5707964f / (((IVP_U_Float_Point *)((char *)*a + 0xA0))->Length208178() + 1e-10f);
+}
+
+struct UnkObj1F7540;
+void func_001F74D0(UnkObj1F7540 *, int);
+struct UnkObj20D930;
+void func_0020D930(UnkObj20D930 *, int);
+struct UnkElem224B00 { int mKey; UnkObj1F7540 *mVal; };
+struct UnkObj224B00 { int mCount; int mField04; UnkElem224B00 *mTable08; void *mVptr0C; };
+void func_00224B00(UnkObj224B00 *a, int f)
+{
+    int i = a->mCount;
+    a->mVptr0C = &data_002ADE38;
+    for (; i >= 0; i--)
+    {
+        UnkObj1F7540 *v = a->mTable08[i].mVal;
+        if (v != 0)
+            func_001F74D0(v, 3);
+    }
+    func_0020D930((UnkObj20D930 *)a, f);
+}
