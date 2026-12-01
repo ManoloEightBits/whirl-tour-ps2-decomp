@@ -227,3 +227,22 @@ void func_001E1D40(UnkObjV34 *arg0, int arg1)
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
 }
+
+#include "game/PtrVec.h"
+
+struct Obj1E1DA8
+{
+    char pad00[0x34];
+    UnkPtrVec mVec34;
+};
+void func_001E1DA8(Obj1E1DA8 *arg0, int arg1)
+{
+    UnkPtrVec *v = &arg0->mVec34;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg1)
+        i--;
+    int j = i;
+    v->mCount02 = v->mCount02 - 1;
+    for (; j < v->mCount02; j++)
+        v->mData04[j] = v->mData04[j + 1];
+}

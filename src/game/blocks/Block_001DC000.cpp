@@ -382,3 +382,79 @@ void func_001DD668(UnkObj1DD2A8 *arg0)
     arg0->mVptr0C = data_002AA060;
     func_0020D930(arg0);
 }
+
+#include "game/PtrVec.h"
+
+struct Obj1DC9C8
+{
+    char pad00[0x130];
+    UnkPtrVec mVec130;
+};
+void func_001DC9C8(Obj1DC9C8 *arg0, int arg1)
+{
+    UnkPtrVec *v = &arg0->mVec130;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg1)
+        i--;
+    int j = i;
+    v->mCount02 = v->mCount02 - 1;
+    for (; j < v->mCount02; j++)
+        v->mData04[j] = v->mData04[j + 1];
+}
+
+#include "game/PtrVec.h"
+
+struct Obj1DCF38
+{
+    char pad00[0xD4];
+    UnkPtrVec mVecD4;
+};
+void func_001DCF38(Obj1DCF38 *arg0, int arg1)
+{
+    UnkPtrVec *v = &arg0->mVecD4;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg1)
+        i--;
+    int j = i;
+    v->mCount02 = v->mCount02 - 1;
+    for (; j < v->mCount02; j++)
+        v->mData04[j] = v->mData04[j + 1];
+}
+
+#include "game/PtrVec.h"
+
+struct Obj1DD038
+{
+    char pad00[0xDC];
+    UnkPtrVec mVecDC;
+};
+void func_001DD038(Obj1DD038 *arg0, int arg1)
+{
+    UnkPtrVec *v = &arg0->mVecDC;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg1)
+        i--;
+    int j = i;
+    v->mCount02 = v->mCount02 - 1;
+    for (; j < v->mCount02; j++)
+        v->mData04[j] = v->mData04[j + 1];
+}
+
+#include "game/PtrVec.h"
+
+struct Obj1DD138
+{
+    char pad00[0xEC];
+    UnkPtrVec mVecEC;
+};
+void func_001DD138(Obj1DD138 *arg0, int arg1)
+{
+    UnkPtrVec *v = &arg0->mVecEC;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg1)
+        i--;
+    int j = i;
+    v->mCount02 = v->mCount02 - 1;
+    for (; j < v->mCount02; j++)
+        v->mData04[j] = v->mData04[j + 1];
+}
