@@ -244,3 +244,172 @@ void IVP_Time_Event_N_Slot1_001DD870(void *self, UnkOwner1DD870 *o)
     o->mMid04->mVal04->mField00 = 0;
     __builtin_delete(self);
 }
+
+extern "C" void func_001CAAB8(char *);
+extern char data_0027B728[];
+void func_001DDA40()
+{
+    func_001CAAB8(data_0027B728);
+}
+
+extern "C" void __tf9IVP_VHash();
+extern "C" void func_0022CFF0__FPiii(int *, char *, void *);
+extern char __ti9IVP_VHash;
+extern int __tit9IVP_U_Set1Z16IVP_Mindist_Base;
+extern int __tit16IVP_U_Set_Active1Z16IVP_Mindist_Base;
+extern int __tit9IVP_U_Set1Z15IVP_Real_Object;
+extern int __tit16IVP_U_Set_Active1Z15IVP_Real_Object;
+extern int __tit9IVP_U_Set1Z8IVP_Core;
+extern int __tit16IVP_U_Set_Active1Z8IVP_Core;
+extern char data_002AA3A0[];
+extern char data_002AA3B8[];
+extern char data_002AA3D8[];
+extern char data_002AA3F8[];
+extern char data_002AA420[];
+extern char data_002AA440[];
+int *func_001DD1D0()
+{
+    if (__tit9IVP_U_Set1Z8IVP_Core == 0)
+    {
+        __tf9IVP_VHash();
+        func_0022CFF0__FPiii(&__tit9IVP_U_Set1Z8IVP_Core, data_002AA3A0, &__ti9IVP_VHash);
+    }
+    return &__tit9IVP_U_Set1Z8IVP_Core;
+}
+int *func_001DD220()
+{
+    if (__tit16IVP_U_Set_Active1Z8IVP_Core == 0)
+    {
+        if (__tit9IVP_U_Set1Z8IVP_Core == 0)
+        {
+            __tf9IVP_VHash();
+            func_0022CFF0__FPiii(&__tit9IVP_U_Set1Z8IVP_Core, data_002AA3A0, &__ti9IVP_VHash);
+        }
+        func_0022CFF0__FPiii(&__tit16IVP_U_Set_Active1Z8IVP_Core, data_002AA3B8, &__tit9IVP_U_Set1Z8IVP_Core);
+    }
+    return &__tit16IVP_U_Set_Active1Z8IVP_Core;
+}
+int *func_001DD3B0()
+{
+    if (__tit9IVP_U_Set1Z15IVP_Real_Object == 0)
+    {
+        __tf9IVP_VHash();
+        func_0022CFF0__FPiii(&__tit9IVP_U_Set1Z15IVP_Real_Object, data_002AA3D8, &__ti9IVP_VHash);
+    }
+    return &__tit9IVP_U_Set1Z15IVP_Real_Object;
+}
+int *func_001DD400()
+{
+    if (__tit16IVP_U_Set_Active1Z15IVP_Real_Object == 0)
+    {
+        if (__tit9IVP_U_Set1Z15IVP_Real_Object == 0)
+        {
+            __tf9IVP_VHash();
+            func_0022CFF0__FPiii(&__tit9IVP_U_Set1Z15IVP_Real_Object, data_002AA3D8, &__ti9IVP_VHash);
+        }
+        func_0022CFF0__FPiii(&__tit16IVP_U_Set_Active1Z15IVP_Real_Object, data_002AA3F8, &__tit9IVP_U_Set1Z15IVP_Real_Object);
+    }
+    return &__tit16IVP_U_Set_Active1Z15IVP_Real_Object;
+}
+int *func_001DD590()
+{
+    if (__tit9IVP_U_Set1Z16IVP_Mindist_Base == 0)
+    {
+        __tf9IVP_VHash();
+        func_0022CFF0__FPiii(&__tit9IVP_U_Set1Z16IVP_Mindist_Base, data_002AA420, &__ti9IVP_VHash);
+    }
+    return &__tit9IVP_U_Set1Z16IVP_Mindist_Base;
+}
+int *func_001DD5E0()
+{
+    if (__tit16IVP_U_Set_Active1Z16IVP_Mindist_Base == 0)
+    {
+        if (__tit9IVP_U_Set1Z16IVP_Mindist_Base == 0)
+        {
+            __tf9IVP_VHash();
+            func_0022CFF0__FPiii(&__tit9IVP_U_Set1Z16IVP_Mindist_Base, data_002AA420, &__ti9IVP_VHash);
+        }
+        func_0022CFF0__FPiii(&__tit16IVP_U_Set_Active1Z16IVP_Mindist_Base, data_002AA440, &__tit9IVP_U_Set1Z16IVP_Mindist_Base);
+    }
+    return &__tit16IVP_U_Set_Active1Z16IVP_Mindist_Base;
+}
+
+struct UnkVec { u16 mCap; u16 mCount; int *mData; };
+void func_0020D0B0(void *);
+struct UnkObjVD4 { char pad00[0xD4]; UnkVec mVec; };
+void func_001DCED0(UnkObjVD4 *arg0, int arg1)
+{
+    UnkVec *v = &arg0->mVec;
+    if (v->mCount >= v->mCap)
+        func_0020D0B0(v);
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+}
+struct UnkObjV130 { char pad00[0x130]; UnkVec mVec; };
+void func_001DC8A8(UnkObjV130 *arg0, int arg1)
+{
+    UnkVec *v = &arg0->mVec;
+    if (v->mCount >= v->mCap)
+        func_0020D0B0(v);
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+}
+struct UnkObjVDC { char pad00[0xDC]; UnkVec mVec; };
+void func_001DCFD0(UnkObjVDC *arg0, int arg1)
+{
+    UnkVec *v = &arg0->mVec;
+    if (v->mCount >= v->mCap)
+        func_0020D0B0(v);
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+}
+struct UnkObjVEC { char pad00[0xEC]; UnkVec mVec; };
+void func_001DD0D0(UnkObjVEC *arg0, int arg1)
+{
+    UnkVec *v = &arg0->mVec;
+    if (v->mCount >= v->mCap)
+        func_0020D0B0(v);
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+}
+
+extern "C" void func_001D5570(void *, int, int, int, int, int);
+extern "C" int func_001F73F8__FPi(int);
+struct UnkObj1DC7A0 { char pad00[0xC]; int mField0C; };
+#ifdef NON_MATCHING
+// 0x001DC7A0: game saves $ra before copying the second argument (2 words swapped in the prologue); do/while, local pointer, asm barrier tried
+void func_001DC7A0(UnkObj1DC7A0 *arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    void *t = __builtin_new(0xB0);
+    func_001D5570(t, func_001F73F8__FPi(arg0->mField0C), arg1, arg2, arg3, arg4);
+}
+#endif
+extern "C" void func_001DA410(void *, int, int, int, int);
+#ifdef NON_MATCHING
+// 0x001DC2D8: game saves $ra before copying the second argument (2 words swapped in the prologue); do/while, local pointer, asm barrier tried
+void func_001DC2D8(int arg0, int arg1, int arg2, int arg3)
+{
+    func_001DA410(__builtin_new(0x160), arg0, arg1, arg2, arg3);
+}
+#endif
+
+extern "C" void func_0020D930(void *);
+extern char data_002AA150[];
+extern char data_002AA170[];
+extern char data_002AA060[];
+struct UnkObj1DD2A8 { char pad00[0xC]; void *mVptr0C; };
+void func_001DD2A8(UnkObj1DD2A8 *arg0)
+{
+    arg0->mVptr0C = data_002AA150;
+    func_0020D930(arg0);
+}
+void func_001DD488(UnkObj1DD2A8 *arg0)
+{
+    arg0->mVptr0C = data_002AA170;
+    func_0020D930(arg0);
+}
+void func_001DD668(UnkObj1DD2A8 *arg0)
+{
+    arg0->mVptr0C = data_002AA060;
+    func_0020D930(arg0);
+}

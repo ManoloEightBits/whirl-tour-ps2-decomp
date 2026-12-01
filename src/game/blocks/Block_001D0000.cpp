@@ -186,3 +186,90 @@ void IVP_OO_Watcher_Slot3_001D1F50(void *self, int *o)
     o[1] = 0;
 }
 
+extern "C" void __builtin_delete(void *);
+void func_0020B298(void *, int);
+extern char data_002A9878[];
+struct UnkObj1D1D68 { int mField00; void *mVptr; char *mField08; };
+void func_001D1D68(UnkObj1D1D68 *arg0, int arg1)
+{
+    arg0->mVptr = data_002A9878;
+    func_0020B298(arg0->mField08 + 0x64, arg0->mField00);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+struct UnkDtor1D1E60
+{
+    int mField0;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual ~UnkDtor1D1E60();
+};
+void func_001D1E60(int arg0)
+{
+    if (arg0 != 0)
+        delete (UnkDtor1D1E60 *)arg0;
+}
+struct UnkVirt1D0988
+{
+    int mField0;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2(void *a, void *b, int c);
+};
+struct UnkMid1D0988 { char pad00[0x14]; struct UnkIn1D0988 *mField14; };
+struct UnkIn1D0988 { char pad00[0x20]; UnkVirt1D0988 *mField20; };
+struct UnkObj1D0988 { char pad00[0x28]; UnkMid1D0988 *mField28; char pad2C[0x18]; int mField44; };
+void func_001D0988(UnkObj1D0988 *arg0)
+{
+    UnkMid1D0988 *m = arg0->mField28;
+    m->mField14->mField20->Slot2(arg0, m, arg0->mField44);
+}
+
+extern "C" void func_001C7010();
+extern char data_002A9700[];
+extern char data_002A9730[];
+struct UnkSmall1D16B8 { u16 mCap; u16 mCount; int mData; };
+struct UnkObj1D16B8
+{
+    int mField00;
+    void *mVptr04;
+    char pad08[0x78];
+    void *mVptr80;
+    char pad84[0xC];
+    int mField90;
+    UnkSmall1D16B8 mVec94;
+    int mField9C;
+};
+#ifdef NON_MATCHING
+// 0x001D16B8: game loads the two vtable addresses into $v1/$v0 in the opposite order and keeps -1 in $v1; local pointers, store order, asm barrier tried
+UnkObj1D16B8 *func_001D16B8(UnkObj1D16B8 *arg0)
+{
+    func_001C7010();
+    arg0->mVptr80 = data_002A9700;
+    UnkSmall1D16B8 *v = &arg0->mVec94;
+    arg0->mVptr04 = data_002A9730;
+    v->mCap = 0;
+    v->mData = 0;
+    v->mCount = 0;
+    arg0->mField90 = -1;
+    arg0->mField9C = 0;
+    return arg0;
+}
+#endif
+
+struct UnkVirt1D17B8
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2(int a);
+};
+struct UnkObj1D17B8 { char pad00[0x8]; UnkVirt1D17B8 *mField08; char pad0C[0x90]; int mField9C; };
+void func_001D17B8(UnkObj1D17B8 *arg0, int arg1)
+{
+    UnkVirt1D17B8 *o = arg0->mField08;
+    arg0->mField9C = arg0->mField9C + arg1;
+    o->Slot2(arg1);
+}

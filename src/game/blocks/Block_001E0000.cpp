@@ -230,3 +230,29 @@ void ClearListMarks1E4A68(void *self, UnkList1E4A68 *l)
         } while (i < l->mCount3E);
     }
 }
+
+struct UnkVec { u16 mCap; u16 mCount; int *mData; };
+void func_0020D0B0(void *);
+void func_001E1A90(UnkVec *arg0, int arg1)
+{
+    if (arg0->mCount >= arg0->mCap)
+        func_0020D0B0(arg0);
+    arg0->mData[arg0->mCount] = arg1;
+    arg0->mCount = arg0->mCount + 1;
+}
+void func_001E1C40(UnkVec *arg0, int arg1)
+{
+    if (arg0->mCount >= arg0->mCap)
+        func_0020D0B0(arg0);
+    arg0->mData[arg0->mCount] = arg1;
+    arg0->mCount = arg0->mCount + 1;
+}
+struct UnkObjV34 { char pad00[0x34]; UnkVec mVec; };
+void func_001E1D40(UnkObjV34 *arg0, int arg1)
+{
+    UnkVec *v = &arg0->mVec;
+    if (v->mCount >= v->mCap)
+        func_0020D0B0(v);
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+}

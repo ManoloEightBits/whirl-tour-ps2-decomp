@@ -456,3 +456,101 @@ void func_001C5C68(Mat3_1C5C18 *a, Mat3_1C5C18 *b)
     a->m[7] = t5;
 }
 #endif
+
+extern "C" void func_0020D790(...);
+extern char data_002A9290[];
+struct UnkObj1C67A0 { char pad00[0xC]; void *mField0C; };
+UnkObj1C67A0 *func_001C67A0(UnkObj1C67A0 *arg0)
+{
+    func_0020D790();
+    arg0->mField0C = data_002A9290;
+    return arg0;
+}
+
+struct UnkVec { u16 mCap; u16 mCount; int *mData; };
+void func_0020D0B0(void *);
+struct UnkObjV1C6BA8 { char pad00[0x8]; UnkVec mVec; };
+void func_001C6BA8(UnkObjV1C6BA8 *arg0, int arg1)
+{
+    UnkVec *v = &arg0->mVec;
+    if (v->mCount >= v->mCap)
+        func_0020D0B0(v);
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+}
+
+extern "C" void *__builtin_new(unsigned int);
+extern "C" void __builtin_delete(void *);
+void func_0020A0E8(void *);
+extern char data_002A92D8[];
+extern char data_002A92B0[];
+extern char data_002A9328[];
+struct UnkHolder1C6AD0 { void *mVptr; void *mField04; };
+UnkHolder1C6AD0 *func_001C6AD0(UnkHolder1C6AD0 *arg0)
+{
+    arg0->mVptr = data_002A92D8;
+    UnkObj1C67A0 *t = (UnkObj1C67A0 *)__builtin_new(0x10);
+    func_0020D790(t, 0x400);
+    arg0->mField04 = t;
+    t->mField0C = data_002A9290;
+    return arg0;
+}
+struct UnkSmallVec1C6D48 { void *mVptr; int mField04; UnkVec mVec; int mInline[1]; };
+void func_001C6D48(UnkSmallVec1C6D48 *arg0, int arg1)
+{
+    UnkVec *v = &arg0->mVec;
+    arg0->mVptr = data_002A92B0;
+    int *p = v->mData;
+    if (p != arg0->mInline)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        v->mCap = 0;
+    }
+    v->mCount = 0;
+    arg0->mVptr = data_002A9328;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+struct UnkDtor1C6B30
+{
+    int mField0;
+    int mField4;
+    int mField8;
+    virtual void Slot0();
+    virtual ~UnkDtor1C6B30();
+};
+struct UnkObj1C6B30 { void *mVptr; UnkDtor1C6B30 *mField04; };
+void func_001C6B30(UnkObj1C6B30 *arg0, int arg1)
+{
+    arg0->mVptr = data_002A92D8;
+    if (arg0->mField04 != 0)
+        delete arg0->mField04;
+    arg0->mField04 = 0;
+    arg0->mVptr = data_002A9328;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+struct UnkDtor2A
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual ~UnkDtor2A();
+};
+struct UnkDtor2B : public UnkDtor2A
+{
+    int mField4;
+};
+void func_001C6A98(UnkDtor2A *arg0)
+{
+    if (arg0 != 0)
+        delete arg0;
+}
+void func_001C6538(UnkDtor2B *arg0)
+{
+    if (arg0->mField4 != 0 && arg0 != 0)
+        delete arg0;
+}
