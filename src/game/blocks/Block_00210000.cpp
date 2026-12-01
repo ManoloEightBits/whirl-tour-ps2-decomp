@@ -430,7 +430,7 @@ struct UnkDel4
     virtual void Slot3();
     virtual ~UnkDel4();
 };
-void func_00211880(UnkDel1 *p) { delete p; }
+void IVP_Collision_Delegator_Root_Mindist_Slot7_00211880(UnkDel1 *p) { delete p; }
 void func_00210AF8(UnkDel4 *p) { delete p; }
 void func_00211770(UnkDel4 *p) { delete p; }
 

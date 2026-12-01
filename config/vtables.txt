@@ -67,3 +67,6 @@
 0x002A9E98 IVP_Ray_Solver game/IVP_Ray_Solver.h
 0x002A9E58 IVP_Ray_Solver_Min game/IVP_Ray_Solver.h
 0x002A9E78 IVP_Ray_Solver_Min_Hash game/IVP_Ray_Solver.h
+0x002A9F78 IVP_SurfaceManager_Ball game/IVP_SurfaceManager.h
+0x002A9D28 IVP_Range_Manager game/IVP_Range_Manager.h
+0x00283F70 IVP_Range_Manager_Papaya game/IVP_Range_Manager.h

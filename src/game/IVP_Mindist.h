@@ -8,13 +8,14 @@
 class IVP_Time_Event
 {
 public:
+    int mField00;          // 0x00 (the vptr is at 0x04: the Mindist_Recursive constructor stores it there)
     virtual void Slot1();  // 0x001FBBC8
-    char mPad04[0x10];     // 0x04
 };
 
 class IVP_Collision : public IVP_Time_Event
 {
 public:
+    char mPad08[0xC];      // 0x08
     virtual void Slot2(int *out) = 0;
     virtual void Slot3() = 0;
     virtual void Slot4();      // 0x00211770

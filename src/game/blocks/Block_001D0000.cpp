@@ -81,12 +81,6 @@ void func_001D2058(UnkObj1D2058 *arg0, UnkObj1D2058_A *arg1, UnkObj1D2058_A *arg
 
 extern "C" void __builtin_delete(void *);
 
-void IVP_Range_Manager_Slot3_001D2030(void **arg0)
-{
-    if (*arg0 != 0)
-        __builtin_delete(arg0);
-}
-
 void func_001D1858(int); // 0x001D1858
 void func_001D1E60(int); // 0x001D1E60
 
