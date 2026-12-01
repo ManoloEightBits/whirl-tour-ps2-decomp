@@ -27,6 +27,17 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   the 33 + 7 easy ones with `draft_to_cpp.py` (14 convert as they are, 26 read struct fields), then the
   `diff` ones above 0.75, then the typed fixes for the pointer and `sp` errors in bulk; `malloc`
   (`0x0022E8E0`) is a one-call wrapper of `_impure_ptr` (declare the variable instead of `*(s32 *)`).
+  **Physics round (2026-11-30, three agents + tools):** +65 in `0x1C62D0..0x1E8000`, +95 in
+  `0x1E8000..0x208000`, +89 in `0x208000..0x228F2F` (3017 -> 3266 with the merge; the physics region went from
+  10.1% to 13.3% of its bytes: the functions are small). Written as free functions with address names and `UnkObj<addr>` structs: grouping them
+  into the `IVP_*` classes (RTTI chains in `config/vtables.txt`, `inspect_tu.py --class`) is the next step for
+  this region, as are about 200 drafts scoring 0.75-0.95 above ~100 B (`0x002232B0`, `0x002212F0`,
+  `0x00221158`...). `NON_MATCHING`: `0x001DC2D8`, `0x001DC7A0`, `0x001D16B8`, `Sum1EB958`, `0x001FA538`,
+  `0x00209B88`, `0x0020D790`, `0x0020DD90`, `0x0020D8F8`, `0x0020B0D8`, `0x0021C148`, `0x0021C3E0`,
+  `0x0021F3D0`. `0x0020A0E8` is a thin `free()` wrapper (171 callers). Tools: `diff_func.py --bodies`,
+  `store_perms.py`, `try_wraps.py` and `body_variants.py` take `-j N` (4x at most: Wine serialises);
+  `permute_func.py`, `scratch_cc.py`, `synth_struct_batch.py` and `verify_vtables.py` pick -114 or -136 by
+  address through `verify.pick_compiler`; sweep paths work from a git worktree.
   **Round 3 (2026-11-30):** +33 game functions in `0x150000..0x1C62CF` (drafts 0.75-0.90; 6 left in
   `NON_MATCHING`: `0x001A0520`, `0x001A0568`, `0x001A04B8`, `0x001AF5E0`, `0x001C1CC0`, `0x001C5C68`; the twin
   `0x001A0720` and the rest of the 0.75-0.90 list above ~110 B are not tried), 282 renames by class and caller

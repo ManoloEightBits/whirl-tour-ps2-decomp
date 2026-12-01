@@ -389,3 +389,28 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   names merge textually but do not compile: re-apply the rename list (`rename_syms.py`) to the new code, and
   keep an alias symbol in `config/symbols.txt` for a callee whose declaration still carries the old mangled
   name (`rebuild.py` keeps the caller as assembly otherwise).
+
+## Patterns from the physics round (2026-11-30, `0x001C62D0..0x00228F2F`)
+
+- **Virtual delete.** A vtable `delete` slot at 8 x (N + 1) means N dummy virtuals before `~X`. When the object
+  has data before the vptr, put the dummies and `~X` in a base class and the fields in a derived one
+  (`0x001C6538`); a local class works for the call sites that only do `delete p`.
+- **Destructor tail calls.** A tail call to a base destructor needs the callee declared with the argument and
+  called with `arg0` (it removes an extra `daddu $v1, $a0`: `0x001D68A0` and siblings). A callee whose symbol has
+  a no-argument mangling can be declared `extern "C" f(...)`. A virtual that forwards `$a1` is called as
+  `o->Slot2(arg1)` (`0x001D17B8`).
+- **Small vectors.** `{u16 cap, u16 count, int *data}` with push-back through a grow call matches as written
+  (10 functions); a small-vector member reaches its first field through `this` and the others through a
+  sub-object pointer: use a local sub-object pointer and a cast store to `(char *)a + off` for the first field.
+  An inlined vector destructor passes size and data through one pointer while the capacity half-word is
+  stored through the owner.
+- **Masks and types.** `-4` and `~3` masks need a signed `int` field (`u32` gives `lui`/`ori`). A `u8` read into
+  an `int` local before a `< 8` test gives `slt` instead of `sltu`.
+- **Operand order.** `int x = i * K + C; return a + x;` and `(char *)a + *a` give the game's order; a swap loop
+  with a byte-offset induction variable (`off + (int)p`) too. A function that returns `this` needs an if/else,
+  not an early `return arg0`; an inverted early `if (p == 0) return 0;` gives the game's `beqz`/`bnez`.
+- **Loops and stores.** An empty `for (i = 1; i >= 0; i--)` reproduces a game loop that does nothing;
+  `store_perms.py --wraps` solves sets of zero stores.
+- **Left open.** Functions whose prologue swaps `sq $ra` with a register move (`0x001DC2D8`, `0x001DC7A0`),
+  two vtable addresses loaded into `$v1`/`$v0` in the opposite order (`0x001D16B8`), and an unexplained
+  `$a0`-to-`$v0` copy at entry shared by `0x0021C148` and `0x0021C3E0`.
