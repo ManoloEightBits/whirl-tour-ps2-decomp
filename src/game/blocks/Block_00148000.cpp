@@ -133,3 +133,39 @@ int func_0014C928(int a, int b)
     int c = b * 0xC + 0x14;
     return a + c;
 }
+
+struct UnkArray1BB0D0
+{
+    int GetCount(); // 0x001BB0D0
+};
+
+void *ArrayGetElement1BB098(void *list, int i); // 0x001BB098
+
+struct UnkElem149000
+{
+    char pad00[0x40];
+    int mField40; // 0x40
+};
+
+struct UnkObj149000
+{
+    char pad00[0xC4];
+    UnkArray1BB0D0 *mArrC4; // 0xC4
+    UnkArray1BB0D0 *mArrC8; // 0xC8
+};
+
+int func_00149000(UnkObj149000 *arg0)
+{
+    int r = 0;
+    int i = 0;
+    while (i < arg0->mArrC4->GetCount())
+    {
+        int idx = i;
+        i++;
+        UnkElem149000 *e = *(UnkElem149000 **)ArrayGetElement1BB098(arg0->mArrC4, idx);
+        int v = e->mField40;
+        if (!(v < arg0->mArrC8->GetCount()))
+            r = r + 1;
+    }
+    return r;
+}
