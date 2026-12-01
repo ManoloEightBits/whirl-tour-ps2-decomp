@@ -299,6 +299,9 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   (`-1` in `$v1` instead of `$v0`) with the if/else written out, in six comparison forms. Defining
   `inline void StartCmdInl(s16)` with the original's early `return` in the error branch and calling it matched all 19 at once.
   When m2c shows an if/else that repeats a matched function's body, try calling an inline copy of that function.
+- **A mask `& ~3` that compiles to `lui`/`ori` where the game has `addiu $v0, $zero, -4`: the field is signed.** `func_002282B0` matched
+  with `int mField04` (an `unsigned int` makes the mask 0xFFFFFFFC). A hash-chain lookup (`func_001B9978`) matched once the result was a
+  local set to 0 before the loop and left through `break`, not a `return` inside it.
 - **`do { ... } while (0)` around a whole method body changes the order of the prologue saves.** Found with
   decomp-permuter on `UnkHolder1D9900::Push1D9900`: the game stores `$ra` before `$s0`, and ours stored `$s0`
   first until the body was wrapped. Try it when only the order of `sq` saves differs.

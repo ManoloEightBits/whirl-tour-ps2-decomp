@@ -1260,3 +1260,14 @@ void func_001BCCA0(Obj1BCCA0 *arg0)
     }
     func_001BCFD0(data_0027B6B8, arg0);
 }
+
+extern int data_0027B6B8;
+void func_001BCE30()
+{
+    if (data_0027B6BC == 0)
+        data_0027B6BC = (int)ListHolderNew1BD038();
+    if (data_0027B6C0 == 0)
+        data_0027B6C0 = (int)ListHolderNew1BD038();
+    if (data_0027B6B8 == 0)
+        data_0027B6B8 = data_0027B6BC;
+}

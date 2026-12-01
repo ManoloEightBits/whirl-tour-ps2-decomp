@@ -678,3 +678,34 @@ void func_001B9190(Obj1B9190 *arg0, int arg1, int arg2, unsigned short arg3, int
     arg0->mField44 = arg3;
     arg0->mField46 = 0;
 }
+
+struct Node1B9978
+{
+    Node1B9978 *mNext;
+    unsigned int mKey;
+    int mValue;
+};
+struct Table1B9978
+{
+    unsigned int mSize;
+    Node1B9978 **mBuckets;
+};
+int *func_001B9978(int arg0, int arg1)
+{
+{
+    Table1B9978 *t = (Table1B9978 *)arg0;
+    unsigned int key = (unsigned int)arg1;
+    int res = 0;
+    Node1B9978 *n = t->mBuckets[key % t->mSize];
+    while (n != 0)
+    {
+        if (n->mKey == key)
+        {
+            res = n->mValue;
+            break;
+        }
+        n = n->mNext;
+    }
+    return (int *)res;
+}
+}

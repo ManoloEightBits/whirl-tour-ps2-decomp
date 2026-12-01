@@ -26,3 +26,19 @@ void func_002280D0(int arg0, int arg1, UnkObj2280D0 *arg2, int arg3, void *arg4)
 }
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.
+
+struct Obj2282B0
+{
+    int mField00;
+    int mField04;
+};
+void func_001F9FE8(Obj2282B0 *, int);
+void func_002282B0(Obj2282B0 *arg0)
+{
+    int f = arg0->mField04;
+    if (f & 3)
+    {
+        arg0->mField04 = f & ~3;
+        func_001F9FE8(arg0, 0);
+    }
+}

@@ -232,3 +232,24 @@ void func_0017FF40(Obj17FF40A *arg0, Obj17FF40B *arg1)
     func_0011A3E0(arg1->mField1A0, arg1->mField550->mField08);
     func_00185918(arg1->mField500);
 }
+
+struct AnimModel
+{
+    void SetFlag4C_1();
+    void ClearField7C();
+    void SetField54(float);
+};
+struct Obj17FD70
+{
+    char pad00[0x70];
+    float mField70;
+    char pad74[0x12C];
+    AnimModel *mField1A0;
+};
+void func_0017FD70(int arg0, Obj17FD70 *arg1)
+{
+    arg1->mField1A0->SetField54(1.0f);
+    if (arg1->mField70 > 0.0f)
+        arg1->mField1A0->SetFlag4C_1();
+    arg1->mField1A0->ClearField7C();
+}

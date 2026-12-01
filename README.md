@@ -11,13 +11,13 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 <!-- progress:begin -->
 | Metric | Matched / Confirmed | Total in `.text` | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **Total `.text` bytes** | **192,368 B** | 1,401,448 B | **13.726%** | `███░░░░░░░░░░░░░░░░░` |
-| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **187,088 B** | 1,216,304 B | **15.382%** | `████░░░░░░░░░░░░░░░░` |
-| **Game logic bytes** (`0x100000..0x1C62CF`) | **132,076 B** | 811,728 B | **16.271%** | `████░░░░░░░░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **3305** | ~7,125 | **46.386%** | `██████████░░░░░░░░░░` |
+| **Total `.text` bytes** | **192,780 B** | 1,401,448 B | **13.756%** | `███░░░░░░░░░░░░░░░░░` |
+| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **187,500 B** | 1,216,304 B | **15.416%** | `████░░░░░░░░░░░░░░░░` |
+| **Game logic bytes** (`0x100000..0x1C62CF`) | **132,356 B** | 811,728 B | **16.305%** | `████░░░░░░░░░░░░░░░░` |
+| **Matched functions (`verify.py`)** | **3310** | ~7,125 | **46.456%** | `██████████░░░░░░░░░░` |
 | **Confirmed vtable slots (`verify_vtables.py`)** | **437** | ~889 | **49.156%** | `██████████░░░░░░░░░░` |
 | **Confirmed RTTI classes (`vtables.txt`)** | **126** | 193 | **65.285%** | `██████████████░░░░░░` |
-| **Full binary relink (`rebuild.py`)** | **3191 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
+| **Full binary relink (`rebuild.py`)** | **3196 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ### Binary `.text` Map (`0x00100000..0x00256268`)

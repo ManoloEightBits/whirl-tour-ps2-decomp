@@ -669,3 +669,22 @@ UnkObj1F3388 *func_001F3388(UnkObj1F3388 *arg0, int arg1, void *arg2)
     arg0->mVtbl0C = data_002AB548;
     return arg0;
 }
+
+void func_001DF8A8(void *, int);
+struct Obj1F1D98
+{
+    char pad00[0x28];
+    char *mField28;
+};
+void func_001F1D98(Obj1F1D98 *arg0)
+{
+{
+    char *p;
+    while ((p = arg0->mField28) != 0)
+    {
+        p = p + *(short *)(p + 0xC);
+        if (p != 0)
+            func_001DF8A8(p, 3);
+    }
+}
+}
