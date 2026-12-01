@@ -126,27 +126,7 @@ int func_001ABC10(UnkObj1ABC10 *arg0)
 }
 #endif
 
-extern int data_002795B0;
-extern int data_002795B4;
-extern const char data_002A7428[];
-extern const char data_002A7450[];
-extern const char data_002A7478[];
-void SOUND_EndCommand(); // 0x001A5998
-
-// SOUND_StartCommand with its body inline (GCC makes the error branch's `return` a jump to the
-// shared SOUND_EndCommand call); a plain if/else keeps -1 in the other register.
-inline void StartCmdInl(s16 arg0)
-{
-    if (data_002795B4 != -1)
-    {
-        printf(data_002A7428);
-        printf(data_002A7450, data_002795B4);
-        printf(data_002A7478);
-        return;
-    }
-    data_002795B4 = (int)arg0;
-    data_002795B0 = 0;
-}
+#include "game/SoundCmd.h"
 
 #define DEFINE_SOUND_CMD_0(name, cmd) \
     void name()                       \
@@ -172,6 +152,15 @@ DEFINE_SOUND_CMD_0(func_001AA438, 0x3C)
 DEFINE_SOUND_CMD_0(func_001ABB98, 0x4F)
 DEFINE_SOUND_CMD_0(func_001ABC70, 0x26)
 DEFINE_SOUND_CMD_0(func_001ABCE8, 0x27)
+
+void func_001A8810(int arg0)
+{
+{
+    StartCmdInl(0x17);
+    data_0027A240[data_002795B0++] = arg0;
+    SOUND_EndCommand();
+}
+}
 DEFINE_SOUND_CMD_0(func_001AB970, 0x4B)
 DEFINE_SOUND_CMD_0(func_001AB9E8, 0x4C)
 
@@ -279,4 +268,156 @@ int func_001A8798(int arg0, int arg1, int arg2)
 {
     func_0023BB40(&data_0027B410, arg0, arg2, arg1, 0x800, &data_0027AA40, 0x800, func_001ABD60, 0);
     return 0;
+}
+
+#include "game/SoundCmd.h"
+
+void func_001A8A90(int arg0, int arg1, int arg2)
+{
+    StartCmdInl(0x15);
+    SOUND_PUSH(arg0);
+    SOUND_PUSH(arg1);
+    SOUND_PUSH(arg2);
+    SOUND_EndCommand();
+}
+
+void func_001A8FF0(int arg0, int arg1, int arg2)
+{
+    StartCmdInl(0xC);
+    SOUND_PUSH(arg0);
+    SOUND_PUSH(arg1);
+    SOUND_PUSH(arg2);
+    SOUND_EndCommand();
+}
+
+void func_001AA628()
+{
+    StartCmdInl(0x3E);
+    SOUND_PUSH(1);
+    SOUND_EndCommand();
+}
+
+void func_001AA788()
+{
+    StartCmdInl(0x41);
+    SOUND_PUSH(1);
+    SOUND_EndCommand();
+}
+
+void func_001AA9F0(int arg0, int arg1)
+{
+    StartCmdInl(0x46);
+    SOUND_PUSH(arg0);
+    SOUND_PUSH(arg1);
+    SOUND_EndCommand();
+}
+
+void func_001AB2B0(int arg0, int arg1)
+{
+    StartCmdInl(0x48);
+    SOUND_PUSH(arg0);
+    SOUND_PUSH(arg1);
+    SOUND_EndCommand();
+}
+
+void func_001AB570()
+{
+    StartCmdInl(0x49);
+    SOUND_PUSH(0);
+    SOUND_PUSH(0);
+    SOUND_EndCommand();
+}
+
+#include "game/SoundCmd.h"
+
+void func_001A88B0(int arg0)
+{
+    StartCmdInl(0x16);
+    SOUND_PUSH(arg0);
+    SOUND_EndCommand();
+}
+
+void func_001A8950(int arg0)
+{
+    StartCmdInl(0x19);
+    SOUND_PUSH(arg0);
+    SOUND_EndCommand();
+}
+
+void func_001A89F0(int arg0)
+{
+    StartCmdInl(0x18);
+    SOUND_PUSH(arg0);
+    SOUND_EndCommand();
+}
+
+void func_001A8B70(int arg0)
+{
+    StartCmdInl(0x14);
+    SOUND_PUSH(arg0);
+    SOUND_EndCommand();
+}
+
+void func_001A9500(int arg0)
+{
+    StartCmdInl(0x20);
+    SOUND_PUSH(arg0);
+    SOUND_EndCommand();
+}
+
+void func_001A9698(int arg0)
+{
+    StartCmdInl(0x2A);
+    SOUND_PUSH(arg0);
+    SOUND_EndCommand();
+}
+
+void func_001A9E00(unsigned short arg0, unsigned short arg1)
+{
+    StartCmdInl(0x33);
+    SOUND_PUSH(arg0);
+    SOUND_PUSH(arg1);
+    SOUND_EndCommand();
+}
+
+void func_001AA230(int arg0)
+{
+    StartCmdInl(0xF);
+    SOUND_PUSH(arg0);
+    SOUND_EndCommand();
+}
+
+void func_001AA590()
+{
+    StartCmdInl(0x3E);
+    SOUND_PUSH(0);
+    SOUND_EndCommand();
+}
+
+void func_001AA6F0()
+{
+    StartCmdInl(0x41);
+    SOUND_PUSH(0);
+    SOUND_EndCommand();
+}
+
+void func_001AB390(int arg0)
+{
+    StartCmdInl(0x25);
+    SOUND_PUSH(arg0);
+    SOUND_EndCommand();
+}
+
+void func_001AB788(int arg0)
+{
+    StartCmdInl(0x23);
+    SOUND_PUSH(arg0);
+    SOUND_EndCommand();
+}
+
+void func_001AB828(unsigned short arg0)
+{
+    StartCmdInl(0x28);
+    SOUND_PUSH(arg0);
+    SOUND_EndCommand();
 }

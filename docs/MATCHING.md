@@ -302,6 +302,11 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **A mask `& ~3` that compiles to `lui`/`ori` where the game has `addiu $v0, $zero, -4`: the field is signed.** `func_002282B0` matched
   with `int mField04` (an `unsigned int` makes the mask 0xFFFFFFFC). A hash-chain lookup (`func_001B9978`) matched once the result was a
   local set to 0 before the loop and left through `break`, not a `return` inside it.
+- **Families of functions with one shape are worth a generator.** The sound library's ~85 command functions are all
+  `StartCmdInl(id); SOUND_PUSH(argN)...; SOUND_EndCommand();` (`src/game/SoundCmd.h`, `tools/analysis/sound_cmds.py`). The queue write that
+  matches is `data_0027A240[data_002795B0++] = arg` (a separate load, store and increment of the counter does not); an argument m2c
+  types `s16` is a plain `int` (the `sh` truncates), one it types `u16`, or pushes as `arg & 0xFFFF`, is `unsigned short`.
+  Found by grouping drafts after normalising addresses and constants (`TODO.md`: families).
 - **A function the caller calls with no arguments may still read `$a0`/`$a1`.** The callers (`func_00201FD8`, `func_0018D990`) are thunks
   that leave their own arguments in place, so m2c names the read `arg1` and the symbol says `Fv`. `Crc2020F8(int, char **)` (CRC-32 of
   the string at `*arg1`) keeps `func_002020F8__Fv` as an alias in `symbols.txt` for those callers. A mismatch of `lui`/`ori` against

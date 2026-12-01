@@ -39,9 +39,21 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   wrappers, 72 B, one family) differ in 2 instructions only: the game saves `$ra` (`sq`) before moving `$a1`
   to `$s1`, ours after. Tried without effect: nested call, local `p`, `do { } while (0)` (worse, 5 diffs),
   explicit `return`, swapped copies of the arguments, an empty `if (p != 0)`. decomp-permuter, 30 min / 5,360 iterations (2026-12-01): best score 20 (from 60) only by
-  swapping the argument order, which changes the call; no clean candidate. The family of five 40 B
+  swapping the argument order, which changes the call; no clean candidate.
+  The same on `0x001DC7A0` (the 136 B twin with four arguments; `0x001DC718`, `0x001DC2D8` are the same shape):
+  six more source forms by hand (temporaries for the arguments, `register`, evaluation order, offset access) and
+  18,000 permuter iterations in 20 min: stuck at 2 differing words, best score 55 (from 60) by a pointless
+  temporary. `0x001D16B8` (two vtable stores in the other register order) is also still open. The family of five 40 B
   drafts (9 vs 10 insns): `0x00209EB8` and `0x002113A8` now match (callee takes the object, see MATCHING.md);
   `0x0021C148`, `0x0021C170`, `0x0021C198` (float argument) are still open.
+  **Families (2026-12-01):** the sound library (`0x001A5998..0x001AC000`) is ~85 command functions of one shape;
+  20 matched through `sound_cmds.py` and 19 more through the macro; the 44 left have range checks and return values (`0x001A6150`, `0x001A6258`,
+  `0x001A8D50`...) and 6 more have another shape. Other groups of near-identical unmatched drafts (grouped by their
+  normalised text): 11 functions of 1,064 B (`0x00123CD0`, `0x001BEFA0`, `0x001139D8`, `0x00118F30`, `0x0012B9C8`,
+  `0x00184668`...), 4 of 704 B (`0x001062A8`, `0x00161AE8`, `0x0015DD70`, `0x001206F8`), 4 of 584 B (`0x001FFA18`,
+  `0x001FFDC0`, `0x00200008`, `0x002003B0`), 8 of 152 B (`0x001C6C10`, `0x001D65A8`, `0x001DC9C8`...), 6 of 224 B
+  (`0x001D68C8`...), 6 of 120 B (`0x001DBE38`, `0x001DCA60`...), 14 of 48 B (`0x001C64F0`, `0x001D3960`...) and 17 of 56 B
+  that fail to compile (`0x0022DCE0`...). One solved form closes a whole group.
   **Physics classes (2026-11-30, three agents):** ~200 matched physics functions are now methods of `IVP_*`
   classes with RTTI-derived base chains (`src/game/IVP_*.h/.cpp`, `IVPUtil.h` for the vector, hash helpers and
   string utilities): friction, universe, objects, time events, materials, surfaces, synapses, mindist, rays,
