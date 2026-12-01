@@ -484,8 +484,8 @@ def compare(obj_path, game, game_base, addresses, verbose, found=None):
         # ps2eeas pads the end of .text to 16 bytes with trailing nops; trim trailing nops
         # if the game has another function or ends at an 8-byte boundary.
         address = addresses.get(name)
-        if name in load_probes():
-            continue
+        if name in load_probes() and ('rtti' in Path(obj_path).parts or address is None):
+            continue  # helpers of a generated probe stub; a real class in src/game is checked
         if address is None:
             problems.append('%s: not in %s' % (name, SYMBOLS.name))
             continue

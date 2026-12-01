@@ -167,15 +167,11 @@ void func_001CAD78(UnkObj1CAD78 *arg0, UnkPair1D1F38 *arg1)
     arg1->mA = arg0->mField28;
     arg1->mB = arg0->mField44;
 }
-extern char data_002A97D0[];
-extern char data_002A9878[];
 extern char data_002ABC28[];
 extern char data_002ABC10[];
 extern char data_0027B860[];
 extern char data_002AA080[];
 struct UnkVptr04 { int pad00; void *mVptr; };
-UnkVptr04 *func_001CA6A0(UnkVptr04 *arg0) { arg0->mVptr = data_002A97D0; return arg0; }
-UnkVptr04 *func_001CA548(UnkVptr04 *arg0) { arg0->mVptr = data_002A9878; return arg0; }
 UnkVptr04 *func_001DD970(UnkVptr04 *arg0) { arg0->mVptr = data_002ABC28; return arg0; }
 UnkVptr04 *func_001DD988(UnkVptr04 *arg0) { arg0->mVptr = data_002ABC10; return arg0; }
 void *func_001DC340() { return data_0027B860; }

@@ -106,22 +106,6 @@ void IVP_Range_Manager_Slot3_001D2030(void **arg0)
 void func_001D1858(int); // 0x001D1858
 void func_001D1E60(int); // 0x001D1E60
 
-struct UnkObj1D1D28
-{
-    char pad00[0xC];
-    int mField0C; // 0x0C
-};
-
-void IVP_Synapse_OO_Slot2_001D1D28(UnkObj1D1D28 *arg0)
-{
-    func_001D1858(arg0->mField0C);
-}
-
-void IVP_Synapse_OO_Slot3_001D1D48(UnkObj1D1D28 *arg0)
-{
-    func_001D1E60(arg0->mField0C);
-}
-
 extern char data_002A9D28[];
 
 // Default tuning values; mVtbl30 points at the table at 0x002A9D28.
@@ -184,18 +168,6 @@ void IVP_OO_Watcher_Slot3_001D1F50(void *self, int *o)
 {
     o[0] = 0;
     o[1] = 0;
-}
-
-extern "C" void __builtin_delete(void *);
-void func_0020B298(void *, int);
-extern char data_002A9878[];
-struct UnkObj1D1D68 { int mField00; void *mVptr; char *mField08; };
-void func_001D1D68(UnkObj1D1D68 *arg0, int arg1)
-{
-    arg0->mVptr = data_002A9878;
-    func_0020B298(arg0->mField08 + 0x64, arg0->mField00);
-    if (arg1 & 1)
-        __builtin_delete(arg0);
 }
 
 struct UnkDtor1D1E60

@@ -52,3 +52,12 @@
 0x00281F08 AI_Vehicle game/AI_Vehicle.h
 0x00281740 AI_Pedestrian game/AI_Pedestrian.h
 0x002A3620 AI_Boss game/AI_Boss.h
+0x002A9328 IVP_Collision_Filter game/CollFilt.h
+0x002A92D8 IVP_Collision_Filter_Exclusive_Pair game/IVP_Collision_Filters.h
+0x002A9300 IVP_Collision_Filter_Coll_Group_Ident game/IVP_Collision_Filters.h
+0x002A92B0 IVP_Meta_Collision_Filter game/IVP_Collision_Filters.h
+0x002A9290 IVP_CFEP_Hash game/IVP_Collision_Filters.h
+0x002AB1B0 IVP_Listener_Hull game/IVP_Synapse.h
+0x002A9930 IVP_Synapse game/IVP_Synapse.h
+0x002A97D0 IVP_Synapse_Real game/IVP_Synapse.h
+0x002A9878 IVP_Synapse_OO game/IVP_Synapse.h

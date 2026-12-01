@@ -169,7 +169,7 @@ def resolve_local_data(source, dest, addresses, slus):
     return resolved
 
 
-def classify(obj, addresses):
+def classify(obj, addresses, probe_file=False):
     symbols = obj.symbols()
     probes = verify.load_probes()
     linked, kept, calls = {}, {}, {}
@@ -179,7 +179,7 @@ def classify(obj, addresses):
         section = obj.sections[shndx]
         if section['name'] != '.text.' + name:
             continue
-        if name in probes:
+        if name in probes and (probe_file or name not in addresses):
             kept[name] = 'probe helper function'
             continue
         reason = None if name in addresses else 'has no address in config/symbols.txt'
@@ -228,7 +228,7 @@ def compile_functions(compilers_dir, source, addresses, slus):
         assemble(asm, raw)
         stamp.write_text(key)
     resolve_local_data(raw, settled, addresses, slus)
-    linked, kept = classify(verify.Elf32(settled), addresses)
+    linked, kept = classify(verify.Elf32(settled), addresses, 'rtti' in source.parts)
     if kept:
         # One suffix per source file: probe helpers such as a base class's destructor are defined by
         # several stubs, and the linker rejects equal names from different objects.

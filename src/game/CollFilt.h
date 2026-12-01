@@ -18,7 +18,12 @@ class IVP_Collision_Filter
 public:
     virtual int check_objects_for_collision_detection(IVP_Real_Object *a, IVP_Real_Object *b) = 0;
     virtual void environment_will_be_deleted(IVP_Environment *env) = 0;
+#ifdef IVP_COLLISION_FILTER_INLINE_DTOR
+    // the IVP translation unit of the filters sees the destructor inline (its subclasses store the vptr)
+    inline virtual ~IVP_Collision_Filter() {}
+#else
     virtual ~IVP_Collision_Filter();  // out of line: lives in its own translation unit (0x1C6478)
+#endif
 };
 
 class CollFilt : public IVP_Collision_Filter
