@@ -23,10 +23,23 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   (47.7 KB; 7 score >= 0.9, the best `0x00238180` 0.97), fails to compile for 304 (76.8 KB), fails in m2c
   for 44 (39 KB) and is asm-only for 219 (20.5 KB: m2c cannot read MMI/VU0/`ldl`). Compile errors: 85 an
   `int` used as a pointer, 87 `sp` (the `&sp0` form), 36 "unsupported wide integer operation" (13.6 KB,
-  128-bit or `long long` ops that ee-gcc 2.95.3 rejects as drafted), 54 `parse error before .`. Next:
-  the 33 + 7 easy ones with `draft_to_cpp.py` (14 convert as they are, 26 read struct fields), then the
-  `diff` ones above 0.75, then the typed fixes for the pointer and `sp` errors in bulk; `malloc`
+  128-bit or `long long` ops that ee-gcc 2.95.3 rejects as drafted), 54 `parse error before .`. Next
+  (updated 2026-12-01: the 33 + 7 easy runtime ones are already matched; `draft_to_cpp.py plan --status
+  match,regs` now converts nothing in any region, and its `diff` batch of 83 runtime drafts gave 0 matches:
+  61 do not compile, 22 differ): the `diff` ones above 0.75 by hand with `diff_func.py --bodies`, then the typed fixes for the pointer and `sp` errors in bulk; `malloc`
   (`0x0022E8E0`) is a one-call wrapper of `_impure_ptr` (declare the variable instead of `*(s32 *)`).
+  **Sweep leftovers (2026-12-01, `m2c_sweep.py report --region all`):** 39 `match` (2.6 KB) and 34 `regs`
+  (4.1 KB) drafts remain, all skipped by `draft_to_cpp.py` and so by hand: ~10 pairs of 80 + 64 B that are
+  copies of `__tf8AI_Agent`/`__tf6EnvObj` in other game TUs (`__rtti_si`/`__rtti_user`, one `__ti` each:
+  `0x0010C1E8`, `0x0010E588`, `0x00158F20`, `0x0015F660`, `0x0018D278`, `0x0018DAE8`, `0x0018E7B0`...), the
+  `__builtin_new/delete/vec_new/vec_delete` wrappers (`0x00100BE8..0x00100C48`), vtable slots
+  (`AI_Agent`/`AI_Boss` `0x00106568`, `0x0010B910`, `0x0010B918`) and drafts that call functions with a
+  wrong arity in `symbols.txt`. Diff drafts scoring 0.90-1.00: 548 (physics and game).
+  Closest unmatched small drafts (2026-12-01): `0x001DC1E0`, `0x001DC228`, `0x001DC270` (`new` + constructor
+  wrappers, 72 B, one family) differ in 2 instructions only: the game saves `$ra` (`sq`) before moving `$a1`
+  to `$s1`, ours after. Tried without effect: nested call, local `p`, `do { } while (0)` (worse, 5 diffs),
+  explicit `return`, swapped copies of the arguments, an empty `if (p != 0)`. Also a family of five 40 B
+  drafts with 9 vs 10 instructions (`0x00209EB8`, `0x002113A8`, `0x0021C148`, `0x0021C170`, `0x0021C198`).
   **Physics classes (2026-11-30, three agents):** ~200 matched physics functions are now methods of `IVP_*`
   classes with RTTI-derived base chains (`src/game/IVP_*.h/.cpp`, `IVPUtil.h` for the vector, hash helpers and
   string utilities): friction, universe, objects, time events, materials, surfaces, synapses, mindist, rays,
