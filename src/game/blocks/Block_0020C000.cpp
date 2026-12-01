@@ -12,41 +12,14 @@ void func_0020CDE8()
 
 }
 
-int func_0020D6B8(int *arg0)
-{
-    return *arg0 + 1;
-}
-
 int func_0020F060(int arg0)
 {
     return arg0;
 }
 
-int func_0020D768(int arg0)
-{
-    return (((int) (arg0 * 0x3E9) >> 0x10) + (arg0 * 0x4B)) | 0x80000000;
-}
-
 extern "C" void __builtin_delete(void *);
 void func_0020A0E8(void *); // 0x0020A0E8
 
-struct UnkObj20D840
-{
-    int mField00;     // 0x00
-    char pad04[0x03];
-    u8 mFlag07;       // 0x07
-    void *mPtr08;     // 0x08
-};
-
-void func_0020D840(UnkObj20D840 *arg0)
-{
-    if (arg0->mFlag07 == 0 && arg0->mPtr08 != 0)
-    {
-        func_0020A0E8(arg0->mPtr08);
-        arg0->mPtr08 = 0;
-    }
-    arg0->mField00 = -1;
-}
 
 struct UnkObj20DDB0
 {
@@ -87,35 +60,9 @@ void func_0020DE10(UnkObj20DE10 *arg0)
     }
 }
 
-struct UnkElem20D9A0
-{
-    int mVal00; // 0x00
-    int mVal04; // 0x04
-};
 
-struct UnkObj20D9A0
-{
-    int mCount00;             // 0x00
-    int mField04;             // 0x04
-    UnkElem20D9A0 *mEntries08;// 0x08
-};
-
-void func_0020D9A0(UnkObj20D9A0 *arg0)
-{
-    for (int i = arg0->mCount00; i >= 0; i--)
-    {
-        arg0->mEntries08[i].mVal00 &= 0x7FFFFFFF;
-    }
-}
 
 extern "C" unsigned int strlen(const char *);
-
-int func_0020CF80(const char *arg0)
-{
-    if (arg0 == 0 || *arg0 == 0)
-        return 0;
-    return strlen(arg0);
-}
 
 struct IVP_U_Quat_20C228
 {
@@ -270,18 +217,6 @@ void UnkQuat20C1B8::Invert20C1B8()
     mW0C = w * inv;
 }
 
-// Synthesized from m2c (0x0020D6C8)
-struct UnkObj20D6C8
-{
-    char pad00[0x4];
-    int mField04; // 0x04
-    int Method20D6C8();
-};
-
-int UnkObj20D6C8::Method20D6C8()
-{
-    return this->mField04 & 0xFFFFFF;
-}
 
 // Synthesized from m2c (0x0020F2B0)
 struct UnkObj20F2B0
@@ -335,32 +270,6 @@ extern "C" void __builtin_delete(void *);
 void func_0020A0E8(void *);
 extern char data_002ACCC0;
 struct UnkObj20D930 { int mField00; int mField04; void *mPtr08; void *mVptr0C; };
-void func_0020D930(UnkObj20D930 *a, int f)
-{
-    a->mVptr0C = &data_002ACCC0;
-    if (((unsigned char *)a)[7] == 0)
-    {
-        void *p = a->mPtr08;
-        if (p != 0)
-        {
-            func_0020A0E8(p);
-            a->mPtr08 = 0;
-        }
-    }
-    if (f & 1)
-        __builtin_delete(a);
-}
-
-void func_0020CB68(s8 *arg0)
-{
-    signed char c;
-    while ((c = *arg0) != 0)
-    {
-        if (c >= 'a' && c <= 'z')
-            *arg0 = c - 0x20;
-        arg0++;
-    }
-}
 
 struct UnkObj20DD90 { int mField00; int mField04; int mField08; int mField0C; int mField10; };
 #ifdef NON_MATCHING
@@ -437,39 +346,3 @@ void func_0020A430(UnkObj20A430 *a)
     a->mField10 = 3;
 }
 
-extern unsigned data_0027B890[];
-unsigned func_0020D710(unsigned char *p, int n)
-{
-    unsigned crc = 0xFFFFFFFF;
-    int i = n - 1;
-    for (; i >= 0; i--)
-        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
-    return crc | 0x80000000;
-}
-
-char *func_0020CD70(const char *s)
-{
-    if (s != 0)
-    {
-        int n = strlen(s) + 1;
-        char *copy = func_0020A060(n);
-        memcpy(copy, s, n);
-        return copy;
-    }
-    return 0;
-}
-int atoi(int);
-int func_0020D080(int s)
-{
-    if (s == 0)
-        return 0;
-    return atoi(s);
-}
-int atof(int);
-float __truncdfsf2(int);
-float func_0020D048(int s)
-{
-    if (s == 0)
-        return 0.0f;
-    return __truncdfsf2(atof(s));
-}

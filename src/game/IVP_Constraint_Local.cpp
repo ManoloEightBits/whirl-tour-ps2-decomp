@@ -1,0 +1,143 @@
+#include "common/types.h"
+#include "game/IVP_Constraint.h"
+
+// IVP library TU (0x0021EDB8..0x0021F5FF): IVP_Constraint_Local.
+
+extern "C" void *__builtin_new(u32);
+void func_001F48A0(int); // 0x001F48A0
+void func_0021C640(void *); // 0x0021C640
+void func_001F3E90(int, void *); // 0x001F3E90
+void func_002090B0(void *); // 0x002090B0
+void func_00209800(void *, int, void *); // 0x00209800
+void Matrix3TransposeCopy206868(f32 *, f32 *); // 0x00206868
+extern char data_002AD9F0[]; // vtable of IVP_Constraint_Local
+
+void IVP_Constraint_Local::Slot1(void *)
+{
+    delete this;
+}
+
+void IVP_Constraint_Local::Dtor21EE58(int flags)
+{
+    VptrAt(this, 0) = data_002AD9F0;
+    if (mPtr70 != 0)
+    {
+        __builtin_delete(mPtr70);
+        mPtr70 = 0;
+    }
+    if (mPtrC4 != 0)
+    {
+        __builtin_delete(mPtrC4);
+        mPtrC4 = 0;
+    }
+    if (mPtr114 != 0)
+    {
+        __builtin_delete(mPtr114);
+        mPtr114 = 0;
+    }
+    Dtor2282E8(flags);
+}
+
+void IVP_Constraint_Local::ChangeTranslationAxes_Slot11(int arg)
+{
+    char sp0[0x40];
+    char sp40[0x30];
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    int b = mFieldC0;
+    int i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    if (b != 0)
+        func_001F3E90(b, sp0);
+    else
+        func_002090B0(sp0);
+    i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    func_00209800(sp0, arg, sp40);
+    Matrix3TransposeCopy206868((f32 *)((char *)this + 0x80), (f32 *)sp40);
+}
+
+void IVP_Constraint_Local::FixTranslationAxis(int idx)
+{
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    mFlags24[idx] = 1;
+    func_0021C640(this);
+}
+
+void IVP_Constraint_Local::FreeTranslationAxis(int idx)
+{
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    mFlags24[idx] = 0;
+    func_0021C640(this);
+}
+
+void IVP_Constraint_Local::ChangeMaxForce(int arg1, f32 val)
+{
+    if (mFieldC0 != 0)
+        func_001F48A0(mFieldC0);
+    else
+        func_001F48A0(mField110);
+
+    if (mPtr70 == 0)
+    {
+        UnkSub21F260 *sub = (UnkSub21F260 *)__builtin_new(0x30);
+        mPtr70 = sub;
+        sub->mField24[2] = 0;
+        sub->mField24[1] = 0;
+        sub->mField24[0] = 0;
+    }
+
+    UnkSub21F260 *a = mPtr70;
+    a->mField00[2] = val;
+    a->mField00[1] = val;
+    a->mField00[0] = val;
+
+    UnkSub21F260 *b = mPtr70;
+    b->mField18[2] = arg1;
+    b->mField18[1] = arg1;
+    b->mField18[0] = arg1;
+}
+
+void IVP_Constraint_Local::ChangeMaxTorque(int arg1, f32 val)
+{
+    if (mFieldC0 != 0)
+        func_001F48A0(mFieldC0);
+    else
+        func_001F48A0(mField110);
+
+    if (mPtr70 == 0)
+    {
+        UnkSub21F260 *sub = (UnkSub21F260 *)__builtin_new(0x30);
+        mPtr70 = sub;
+        sub->mField18[2] = 0;
+        sub->mField18[1] = 0;
+        sub->mField18[0] = 0;
+    }
+
+    UnkSub21F260 *a = mPtr70;
+    a->mField0C[2] = val;
+    a->mField0C[1] = val;
+    a->mField0C[0] = val;
+
+    UnkSub21F260 *b = mPtr70;
+    b->mField24[2] = arg1;
+    b->mField24[1] = arg1;
+    b->mField24[0] = arg1;
+}
