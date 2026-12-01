@@ -80,3 +80,4 @@
 0x002ADC20 IVP_Controller_Buoyancy game/IVP_Controller_Motion.h
 0x002ADD70 IVP_Controller_Motion game/IVP_Controller_Motion.h
 0x002ADD20 IVP_Controller_Golem game/IVP_Controller_Motion.h
+0x002ADBB0 IVP_Attacher_To_Cores_Buoyancy game/IVP_Controller_Motion.h

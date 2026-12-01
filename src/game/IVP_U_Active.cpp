@@ -15,7 +15,18 @@ int func_0020CFB8(int, int); // 0x0020CFB8: compares two strings
 IVP_U_Active_Value::IVP_U_Active_Value(const char *name)
 {
     mName00 = CopyString20CD70(name);
-    mField04 = 0;
+    mRefCount04 = 0;
+}
+
+void IVP_U_Active_Value::AddRef201BF0()
+{
+    mRefCount04 = mRefCount04 + 1;
+}
+
+void IVP_U_Active_Value::Release201C00()
+{
+    if (--mRefCount04 == 0)
+        delete this;
 }
 
 void IVP_U_Active_Value::Dtor202CF8(int flags)
@@ -37,7 +48,7 @@ IVP_U_Active_Float *IVP_U_Active_Float::Init202D58(const char *name)
 {
     VptrAt(this, 8) = data_002AC6D8;
     mName00 = CopyString20CD70(name);
-    mField04 = 0;
+    mRefCount04 = 0;
     VptrAt(this, 8) = data_002AC6B8;
     IntVec *v = &mVec0C;
     mVec0C.mCap = 0;
@@ -53,7 +64,7 @@ IVP_U_Active_Int *IVP_U_Active_Int::Init202DC0(const char *name)
 {
     VptrAt(this, 8) = data_002AC6D8;
     mName00 = CopyString20CD70(name);
-    mField04 = 0;
+    mRefCount04 = 0;
     VptrAt(this, 8) = data_002AC698;
     IntVec *v = &mVec0C;
     mVec0C.mCap = 0;

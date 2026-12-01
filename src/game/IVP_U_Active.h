@@ -17,9 +17,11 @@ class IVP_U_Active_Value
 {
 public:
     char *mName00; // 0x00: owned copy of the name
-    int mField04;  // 0x04: set to 0 by the constructor
+    int mRefCount04; // 0x04: 0 on construction, raised by AddRef, the value deletes itself when Release drops it to 0
 
     IVP_U_Active_Value(const char *name);   // 0x00202CB8
+    void AddRef201BF0();                    // 0x00201BF0
+    void Release201C00();                   // 0x00201C00
     void Dtor202CF8(int flags);             // 0x00202CF8: the deleting destructor, `flags & 1` deletes
     virtual ~IVP_U_Active_Value();          // slot 1: 0x00202CF8
 };

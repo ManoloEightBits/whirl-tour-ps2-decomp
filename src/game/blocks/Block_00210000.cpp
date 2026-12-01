@@ -373,10 +373,6 @@ extern char data_002ACE98;
 struct UnkEnt20B080 { int mField00; int mField04; int mField08; int mField0C; };
 struct UnkObj20B080 { char pad00[4]; UnkEnt20B080 *mTable04; char pad08[6]; u16 mIdx0E; };
 int func_0020B080(UnkObj20B080 *a) { return a->mTable04[a->mIdx0E].mField0C; }
-struct UnkEnt20D6E0 { u32 mField00; int mField04; };
-struct UnkObj20D6E0 { char pad00[8]; UnkEnt20D6E0 *mTable08; };
-int func_0020D6E0(UnkObj20D6E0 *a, int i) { return a->mTable08[i].mField04; }
-u32 func_0020D6F8(UnkObj20D6E0 *a, int i) { return a->mTable08[i].mField00 >> 31; }
 struct UnkObj212150 { int mField00; int mField04; };
 void *func_00212150(UnkObj212150 *a) { return (char *)a + a->mField04; }
 void *func_002121A8(UnkObj212150 *a) { return (char *)a + a->mField04; }

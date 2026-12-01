@@ -15,6 +15,12 @@ public:
     u32 mField04;  // 0x04: bits 24..31 = flag byte at 0x07 (set when the table is not owned)
     void *mTable08; // 0x08: entries of 8 bytes {key, value}
 
+    int Size20D6B8();                         // 0x0020D6B8: mask + 1
+    int Count20D6C8();                        // 0x0020D6C8: number of entries (low 24 bits of field 4)
+    int ValueAt20D6E0(int i);                 // 0x0020D6E0: value of entry i
+    u32 IsUsed20D6F8(int i);                  // 0x0020D6F8: top bit of the key of entry i
+    void Free20D840();                        // 0x0020D840: frees an owned table and sets the mask to -1
+    void ClearUsedBits20D9A0();               // 0x0020D9A0: clears the top bit of every key
     IVP_VHash *Init20D790(int size);          // 0x0020D790: constructor (NON_MATCHING in Block_0020C000.cpp)
     void Dtor20D930(int flags);               // 0x0020D930: the deleting destructor
     virtual int KeysEqual(int *a, int *b) = 0; // slot 1

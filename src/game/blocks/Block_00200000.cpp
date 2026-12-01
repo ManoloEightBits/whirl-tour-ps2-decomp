@@ -56,16 +56,6 @@ struct UnkCount201F10
     int mCount04;
 };
 
-struct UnkObj201BF0
-{
-    char pad00[0x4];
-    int mField04; // 0x04
-};
-
-void func_00201BF0(UnkObj201BF0 *arg0)
-{
-    arg0->mField04 = arg0->mField04 + 1;
-}
 
 extern char data_002AC658[];
 extern char data_002AC6B8[];
@@ -167,18 +157,6 @@ struct UnkVDel201A70
     virtual ~UnkVDel201A70();
 };
 
-struct UnkVDel201C00
-{
-    int mField00;
-    int mCount04;
-    virtual ~UnkVDel201C00();
-};
-
-void func_00201C00(UnkVDel201C00 *arg0)
-{
-    if (--arg0->mCount04 == 0)
-        delete arg0;
-}
 
 struct UnkAV202D58
 {

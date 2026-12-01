@@ -66,4 +66,32 @@ public:
     virtual void Slot8() = 0;                                          // slot 8
 };
 
+// The attacher of IVP_Controller_Buoyancy to cores: a template chain (IVP_Listener_Set_Active<IVP_Core> is a
+// protected base of IVP_Attacher_To_Cores<Z>). The base slots 1..3 and the attacher's slot 4 are not matched.
+class IVP_Core;
+
+template <class Z>
+class IVP_Listener_Set_Active
+{
+public:
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+};
+
+template <class Z>
+class IVP_Attacher_To_Cores : protected IVP_Listener_Set_Active<IVP_Core>
+{
+public:
+    virtual void Slot4();
+};
+
+class IVP_Attacher_To_Cores_Buoyancy : public IVP_Attacher_To_Cores<IVP_Controller_Buoyancy>
+{
+public:
+    virtual void Slot4();          // slot 4: 0x00220B68 (not matched yet)
+    virtual int Slot5();           // slot 5: 0x00220CD8, the address of the member at 0x1C
+    virtual int Slot6(void *o);    // slot 6: 0x00220CE0, field 0x84 of o
+};
+
 #endif

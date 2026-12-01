@@ -84,3 +84,13 @@ void IVP_Controller_Motion::Method2226B8()
 {
     func_001F45C0(mField64, mVec20, mVec10, 1);
 }
+
+int IVP_Attacher_To_Cores_Buoyancy::Slot5()
+{
+    return (int)this + 0x1C;
+}
+
+int IVP_Attacher_To_Cores_Buoyancy::Slot6(void *o)
+{
+    return *(int *)((char *)o + 0x84);
+}

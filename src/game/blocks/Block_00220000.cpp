@@ -7,9 +7,6 @@
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.
 
-
-
-
 struct UnkObj2209E8
 {
     s32 mField00; // 0x00
@@ -27,21 +24,6 @@ UnkObj2209E8 *func_002209E8(UnkObj2209E8 *arg0)
     arg0->mField2C = 0;
     arg0->mField3C = 0;
     return arg0;
-}
-
-
-
-int IVP_Attacher_To_Cores_Buoyancy_Slot5_00220CD8(int arg0)
-{
-    return arg0 + 0x1C;
-}
-
-
-
-
-int IVP_Attacher_To_Cores_Buoyancy_Slot6_00220CE0(void *self, char *o)
-{
-    return *(int *)(o + 0x84);
 }
 
 struct UnkBlk220A08
