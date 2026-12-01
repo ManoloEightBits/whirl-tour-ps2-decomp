@@ -47,30 +47,6 @@ UnkObj201F60 *func_00201F60(int arg0, int arg1)
     return obj;
 }
 
-int IVP_U_Active_Terminal_Double_PrintTypeName_Slot2_002035B0()
-{
-    printf("DoubleVal");
-    return 0;
-}
-
-int IVP_U_Active_Terminal_Int_PrintTypeName_Slot2_00203648()
-{
-    printf("IntVal");
-    return 0;
-}
-
-int func_0020CFB8(int, int); // 0x0020CFB8
-
-struct UnkCmp202170
-{
-    int Equal202170(int *a, int *b); // 0x00202170
-};
-
-int UnkCmp202170::Equal202170(int *a, int *b)
-{
-    return func_0020CFB8(*a, *b) == 0;
-}
-
 int func_002020F8(); // 0x002020F8
 void func_0020D160(int, int, int); // 0x0020D160
 
@@ -120,62 +96,6 @@ struct UnkAV202E28
     char mInline14[1]; // 0x14
 };
 
-void func_00202E28(UnkAV202E28 *arg0, int arg1)
-{
-    arg0->mVtbl08 = data_002AC6B8;
-    UnkVec20D0B0 *v = (UnkVec20D0B0 *)&arg0->mCap0C;
-    int *d = v->mData;
-    if (d != (int *)arg0->mInline14)
-    {
-        if (d != 0)
-        {
-            func_0020A0E8(d);
-        }
-        v->mData = 0;
-        arg0->mCap0C = 0;
-    }
-    v->mCount = 0;
-    void *p = arg0->mField00;
-    arg0->mVtbl08 = data_002AC6D8;
-    if (p != 0)
-    {
-        func_0020A0E8(p);
-        arg0->mField00 = 0;
-    }
-    if (arg1 & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-
-void func_00202EC8(UnkAV202E28 *arg0, int arg1)
-{
-    arg0->mVtbl08 = data_002AC698;
-    UnkVec20D0B0 *v = (UnkVec20D0B0 *)&arg0->mCap0C;
-    int *d = v->mData;
-    if (d != (int *)arg0->mInline14)
-    {
-        if (d != 0)
-        {
-            func_0020A0E8(d);
-        }
-        v->mData = 0;
-        arg0->mCap0C = 0;
-    }
-    v->mCount = 0;
-    void *p = arg0->mField00;
-    arg0->mVtbl08 = data_002AC6D8;
-    if (p != 0)
-    {
-        func_0020A0E8(p);
-        arg0->mField00 = 0;
-    }
-    if (arg1 & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-
 struct UnkAV201D58
 {
     void *mField00; // 0x00
@@ -188,64 +108,6 @@ struct UnkAV201D58
     void *mVtbl20; // 0x20
 };
 
-void func_00201D58(UnkAV201D58 *arg0, int arg1)
-{
-    arg0->mVtbl20 = data_002AC658;
-    arg0->mVtbl08 = data_002AC6B8;
-    UnkVec20D0B0 *v = (UnkVec20D0B0 *)&arg0->mCap0C;
-    int *d = v->mData;
-    if (d != (int *)arg0->mInline14)
-    {
-        if (d != 0)
-        {
-            func_0020A0E8(d);
-        }
-        v->mData = 0;
-        arg0->mCap0C = 0;
-    }
-    v->mCount = 0;
-    void *p = arg0->mField00;
-    arg0->mVtbl08 = data_002AC6D8;
-    if (p != 0)
-    {
-        func_0020A0E8(p);
-        arg0->mField00 = 0;
-    }
-    if (arg1 & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-
-void func_00201E08(UnkAV201D58 *arg0, int arg1)
-{
-    arg0->mVtbl20 = data_002AC618;
-    arg0->mVtbl08 = data_002AC698;
-    UnkVec20D0B0 *v = (UnkVec20D0B0 *)&arg0->mCap0C;
-    int *d = v->mData;
-    if (d != (int *)arg0->mInline14)
-    {
-        if (d != 0)
-        {
-            func_0020A0E8(d);
-        }
-        v->mData = 0;
-        arg0->mCap0C = 0;
-    }
-    v->mCount = 0;
-    void *p = arg0->mField00;
-    arg0->mVtbl08 = data_002AC6D8;
-    if (p != 0)
-    {
-        func_0020A0E8(p);
-        arg0->mField00 = 0;
-    }
-    if (arg1 & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-
 struct UnkAV202CB8
 {
     void *mField00; // 0x00
@@ -253,41 +115,11 @@ struct UnkAV202CB8
     void *mVtbl08; // 0x08
 };
 
-UnkAV202CB8 *func_00202CB8(UnkAV202CB8 *arg0, int arg1)
-{
-    arg0->mVtbl08 = data_002AC6D8;
-    arg0->mField00 = func_0020CD70(arg1);
-    arg0->mField04 = 0;
-    return arg0;
-}
-
-void func_00202CF8(UnkAV202CB8 *arg0, int arg1)
-{
-    arg0->mVtbl08 = data_002AC6D8;
-    void *p = arg0->mField00;
-    if (p != 0)
-    {
-        func_0020A0E8(p);
-        arg0->mField00 = 0;
-    }
-    if (arg1 & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-
 struct UnkObj202018
 {
     char pad00[0xC];
     void *mVtbl0C; // 0x0C
 };
-
-UnkObj202018 *func_00202018(UnkObj202018 *arg0)
-{
-    func_0020D790(arg0);
-    arg0->mVtbl0C = data_002AC3B0;
-    return arg0;
-}
 
 void func_00201F10(int arg0, UnkCount201F10 *arg1)
 {
@@ -335,12 +167,6 @@ struct UnkVDel201A70
     virtual ~UnkVDel201A70();
 };
 
-void func_00201A70(UnkVDel201A70 *arg0)
-{
-    if (arg0->mField00 != 0)
-        delete arg0;
-}
-
 struct UnkVDel201C00
 {
     int mField00;
@@ -367,34 +193,3 @@ struct UnkAV202D58
     int mField1C; // 0x1C
 };
 
-UnkAV202D58 *func_00202D58(UnkAV202D58 *arg0, int arg1)
-{
-    arg0->mVtbl08 = data_002AC6D8;
-    arg0->mField00 = func_0020CD70(arg1);
-    arg0->mField04 = 0;
-    arg0->mVtbl08 = data_002AC6B8;
-    UnkVec20D0B0 *v = (UnkVec20D0B0 *)&arg0->mCap0C;
-    arg0->mCap0C = 0;
-    v->mCount = 0;
-    v->mData = 0;
-    arg0->mField18 = 0;
-    arg0->mField14 = 0;
-    arg0->mField1C = 0;
-    return arg0;
-}
-
-UnkAV202D58 *func_00202DC0(UnkAV202D58 *arg0, int arg1)
-{
-    arg0->mVtbl08 = data_002AC6D8;
-    arg0->mField00 = func_0020CD70(arg1);
-    arg0->mField04 = 0;
-    arg0->mVtbl08 = data_002AC698;
-    UnkVec20D0B0 *v = (UnkVec20D0B0 *)&arg0->mCap0C;
-    arg0->mCap0C = 0;
-    v->mCount = 0;
-    v->mData = 0;
-    arg0->mField18 = 0;
-    arg0->mField14 = 0;
-    arg0->mField1C = 0;
-    return arg0;
-}

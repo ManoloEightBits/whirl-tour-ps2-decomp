@@ -335,21 +335,6 @@ extern "C" void __builtin_delete(void *);
 void func_0020A0E8(void *);
 extern char data_002ACCC0;
 struct UnkObj20D930 { int mField00; int mField04; void *mPtr08; void *mVptr0C; };
-void func_0020D930(UnkObj20D930 *a, int f)
-{
-    a->mVptr0C = &data_002ACCC0;
-    if (((unsigned char *)a)[7] == 0)
-    {
-        void *p = a->mPtr08;
-        if (p != 0)
-        {
-            func_0020A0E8(p);
-            a->mPtr08 = 0;
-        }
-    }
-    if (f & 1)
-        __builtin_delete(a);
-}
 
 void func_0020CB68(s8 *arg0)
 {

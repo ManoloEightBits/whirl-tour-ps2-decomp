@@ -193,12 +193,6 @@ struct UnkObj210B30
     UnkSub210B30 *mPtr24; // 0x24
 };
 
-void IVP_OV_Element_Slot2_00210B30(UnkObj210B30 *arg0)
-{
-    UnkSub210B30 *sub = arg0->mPtr24;
-    func_001C82E0(sub->mPtr14->mField10, (UnkObj1F3BF8 *)sub);
-}
-
 struct UnkObj211750
 {
     char pad00[0xC];
@@ -266,21 +260,6 @@ int func_00212310(int *p)
 void Clear16Bytes212428(void *p)
 {
     memset(p, 0, 0x10);
-}
-
-int IVP_OV_Element_Slot1_00210AF0()
-{
-    return 3;
-}
-
-void IVP_Collision_Delegator_Slot3_00211638()
-{
-
-}
-
-int IVP_Collision_Delegator_Slot4_00211640()
-{
-    return -1;
 }
 
 extern char data_002A98B0[];
@@ -390,12 +369,6 @@ int func_0020F0D0(UnkObj20F0D0 *a) { return a->mField14; }
 struct UnkObj211370 { char pad[0xC]; void *mVptr0C; };
 void *func_0020D790(void *, int);
 extern char data_002ACE98;
-UnkObj211370 *func_00211370(UnkObj211370 *a, int n)
-{
-    func_0020D790(a, n);
-    a->mVptr0C = &data_002ACE98;
-    return a;
-}
 
 struct UnkEnt20B080 { int mField00; int mField04; int mField08; int mField0C; };
 struct UnkObj20B080 { char pad00[4]; UnkEnt20B080 *mTable04; char pad08[6]; u16 mIdx0E; };
@@ -431,8 +404,6 @@ struct UnkDel4
     virtual ~UnkDel4();
 };
 void func_00211880(UnkDel1 *p) { delete p; }
-void func_00210AF8(UnkDel4 *p) { delete p; }
-void func_00211770(UnkDel4 *p) { delete p; }
 
 int func_002120B0(int arg0, int arg1)
 {
@@ -490,14 +461,6 @@ void func_002120D8(UnkObj2120D8 *a, int b)
 
 struct UnkObj2117D8 { int mField00; void *mVptr04; int mField08; int mField0C; int mField10; };
 extern char data_002ACED8;
-UnkObj2117D8 *func_002117D8(UnkObj2117D8 *a, int b)
-{
-    a->mVptr04 = &data_002ACED8;
-    a->mField08 = b;
-    a->mField10 = -1;
-    a->mField0C = -1;
-    return a;
-}
 
 extern "C" void __builtin_delete(void *);
 extern char data_0027C0D8;
@@ -507,10 +470,3 @@ int func_00212280(int a) { return a + *(int *)((a & 0xC) + &data_0027C0D8); }
 int func_002122A0(int a) { return a + *(int *)((a & 0xC) + &data_0027C0E8); }
 int func_002122C0(int a) { return a + *(int *)((a & 0xC) + &data_0027C0E8); }
 struct UnkDel2117A8 { int mField00; void *mVptr04; };
-void func_002117A8(UnkDel2117A8 *a, int f)
-{
-    int t = f & 1;
-    a->mVptr04 = &data_002ACED8;
-    if (t != 0)
-        __builtin_delete(a);
-}
