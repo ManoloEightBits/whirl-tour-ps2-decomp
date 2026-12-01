@@ -5,16 +5,7 @@
 // chains are the game's RTTI; the virtual functions are named by slot, the members by offset.
 #include "common/types.h"
 
-// Base of the synapses: three pure virtual slots and one empty one (0x001EB3B0, its key function).
-class IVP_Listener_Hull
-{
-public:
-    int mField00;       // 0x00 (the vptr is at 0x04)
-    virtual int Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4();   // 0x001EB3B0
-};
+#include "game/IVP_Listener_Hull.h"
 
 // A link between an object and a mindist or watcher: it sits inside a bigger object (mOffset18 is the
 // distance back to it) and is chained in lists held by its owner (see ListLinkPushFront20_1CA900).

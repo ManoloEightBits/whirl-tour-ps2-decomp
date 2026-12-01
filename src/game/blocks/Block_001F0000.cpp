@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/IVP_Object.h"
 
 // Functions of 0x001F0000..0x001F3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -71,13 +72,6 @@ struct UnkIVPEnv14
     void *mField10;       // 0x10
     char pad14[0xF0];
     UnkIVPTime mTime104;  // 0x104
-};
-
-struct IVP_Real_Object
-{
-    char pad00[0x14];
-    UnkIVPEnv14 *mEnv14;  // 0x14
-    virtual ~IVP_Real_Object(); // 0x18 (vptr)
 };
 
 struct UnkIVPSub94
@@ -297,50 +291,6 @@ int func_001F3208(int arg0)
     return arg0 + 0x44;
 }
 
-struct UnkObj1F31F0
-{
-    int GetField80();                   // 0x001F31F0
-    int GetField20();                   // 0x001F31F8
-    int GetField28();                   // 0x001F3200
-    int GetField84();                   // 0x001F3210
-    int GetField94();                   // 0x001F3218
-    void SetField78(u8 v);              // 0x001F3220
-    f32 GetField98();                   // 0x001F3228
-    int GetField9C();                   // 0x001F3238
-    int GetFieldA4();                   // 0x001F3240
-    u8 GetField78();                    // 0x001F3248
-    int GetField1C();                   // 0x001F3268
-
-    char field_0x0[0x1C];
-    int mField1C;             // 0x1C
-    int mField20;             // 0x20
-    char field_0x24[0x4];
-    int mField28;             // 0x28
-    char field_0x2C[0x4C];
-    u8 mField78;              // 0x78
-    char field_0x79[0x7];
-    int mField80;             // 0x80
-    int mField84;             // 0x84
-    char field_0x88[0xC];
-    int mField94;             // 0x94
-    f32 mField98;             // 0x98
-    int mField9C;             // 0x9C
-    char field_0xA0[0x4];
-    int mFieldA4;             // 0xA4
-};
-
-int UnkObj1F31F0::GetField80() { return mField80; }
-int UnkObj1F31F0::GetField20() { return mField20; }
-int UnkObj1F31F0::GetField28() { return mField28; }
-int UnkObj1F31F0::GetField84() { return mField84; }
-int UnkObj1F31F0::GetField94() { return mField94; }
-void UnkObj1F31F0::SetField78(u8 v) { mField78 = v; }
-f32 UnkObj1F31F0::GetField98() { return mField98; }
-int UnkObj1F31F0::GetField9C() { return mField9C; }
-int UnkObj1F31F0::GetFieldA4() { return mFieldA4; }
-u8 UnkObj1F31F0::GetField78() { return mField78; }
-int UnkObj1F31F0::GetField1C() { return mField1C; }
-
 extern "C" void __builtin_delete(void *);
 
 struct UnkObj1F0600
@@ -359,12 +309,6 @@ void func_001F0600(UnkObj1F0600 *arg0, int arg1)
 
 void func_001EB2F0(u8 *, int); // 0x001EB2F0
 void func_001F3E18(u8 *, int); // 0x001F3E18
-
-void IVP_Real_Object_Fast_Slot1_001F30C0(u8 *arg0, int arg1)
-{
-    func_001EB2F0(arg0 + 0x44, 2);
-    func_001F3E18(arg0, arg1);
-}
 
 int func_001F44F0();                // 0x001F44F0
 void func_0020D160(int, int, int);  // 0x0020D160
@@ -430,23 +374,6 @@ int func_001F3230(int arg0)
 {
     return arg0;
 }
-
-struct UnkObj1F2EF8
-{
-    char field_0x0[0x10];
-    int mField10;             // 0x10
-    int mField14;             // 0x14
-    char field_0x18[0x4];
-    int mField1C;             // 0x1C
-
-    int GetField10();         // 0x001F2EF8
-    int GetField14();         // 0x001F2F00
-    int GetField1C();         // 0x001F2FA0
-};
-
-int UnkObj1F2EF8::GetField10() { return mField10; }
-int UnkObj1F2EF8::GetField14() { return mField14; }
-int UnkObj1F2EF8::GetField1C() { return mField1C; }
 
 struct UnkSub1F3648_14
 {
@@ -532,11 +459,6 @@ void func_001F3BF8(UnkObj1F3BF8 *arg0)
 
 void func_001F3E18(u8 *, int); // 0x001F3E18
 void func_001DA030(void *); // 0x001DA030
-
-void IVP_Real_Object_Fast_Static_Slot1_001F2FE8(u8 *arg0, int arg1)
-{
-    func_001F3E18(arg0, arg1);
-}
 
 struct UnkObj1F3450
 {

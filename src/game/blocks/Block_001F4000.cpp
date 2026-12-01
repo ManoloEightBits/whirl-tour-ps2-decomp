@@ -317,11 +317,6 @@ UnkObj1F6FA8 *func_001F6FA8(UnkObj1F6FA8 *arg0, UnkArg1F6FA8 *arg1)
 
 void func_001F2610(); // 0x001F2610
 
-void IVP_Polygon_Slot1_001F7C90()
-{
-    func_001F2610();
-}
-
 struct UnkDeref1F7368
 {
     int Get1F7368(int *p); // 0x001F7368
@@ -330,41 +325,6 @@ struct UnkDeref1F7368
 int UnkDeref1F7368::Get1F7368(int *p)
 {
     return *p;
-}
-
-int IVP_Standard_Gravity_Controller_Slot6_001F7260()
-{
-    return 0x3E8;
-}
-
-void IVP_Standard_Gravity_Controller_Slot1_001F7298()
-{
-
-}
-
-int IVP_Friction_System_Slot6_001F7378()
-{
-    return 0x258;
-}
-
-void IVP_Universe_Manager_Slot1_001F7C70()
-{
-
-}
-
-void IVP_Universe_Manager_Slot2_001F7C78()
-{
-
-}
-
-void IVP_Universe_Manager_Slot3_001F7C80()
-{
-
-}
-
-int IVP_Universe_Manager_Slot4_001F7C88()
-{
-    return 0;
 }
 
 struct UnkObj1F52D0
@@ -499,7 +459,7 @@ struct UnkObj1F44C8
     void *mVtbl0C; // 0x0C
 };
 
-void func_001F44C8(UnkObj1F44C8 *arg0)
+void IVP_Controller_VHash_Slot2_001F44C8(UnkObj1F44C8 *arg0)
 {
     arg0->mVtbl0C = data_002AB548;
     func_0020D930(arg0);
