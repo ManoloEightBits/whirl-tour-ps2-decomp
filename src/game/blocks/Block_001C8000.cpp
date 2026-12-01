@@ -119,3 +119,106 @@ int IVP_Synapse_Slot1_001CA2F8()
 {
     return 0;
 }
+
+struct UnkObj1CA348
+{
+    char pad00[0x18];
+    s16 mField18; // 0x18
+};
+void *func_001CA348(UnkObj1CA348 *arg0)
+{
+    return (char *)arg0 + arg0->mField18;
+}
+void *func_001CA700(UnkObj1CA348 *arg0)
+{
+    return (char *)arg0 + arg0->mField18;
+}
+struct UnkObj1CA6D0
+{
+    char pad00[0x10];
+    int *mField10; // 0x10
+};
+int func_001CA6D0(UnkObj1CA6D0 *arg0)
+{
+    return arg0->mField10[0x9C / 4];
+}
+struct UnkObj1CA6E0
+{
+    char pad00[0x10];
+    int mField10; // 0x10
+};
+int func_001CA6E0(UnkObj1CA6E0 *arg0)
+{
+    return arg0->mField10 + 0x44;
+}
+struct UnkObj1CA800
+{
+    char pad00[0x28];
+    int *mField28; // 0x28
+};
+int func_001CA800(UnkObj1CA800 *arg0)
+{
+    return arg0->mField28[0x14 / 4];
+}
+struct UnkObj1D8258
+{
+    s16 mField00; // 0x00
+    char pad02[0x2];
+    int mField04; // 0x04
+};
+void func_001D8258(UnkObj1D8258 *arg0)
+{
+    arg0->mField00 = 1;
+    arg0->mField04 = (int)arg0 + 8;
+}
+struct UnkObj1DBE20
+{
+    char pad00[0xAC];
+    f32 mFieldAC; // 0xAC
+    f32 mFieldB0; // 0xB0
+};
+void func_001DBE20(UnkObj1DBE20 *arg0, f32 fparg0)
+{
+    arg0->mFieldAC = fparg0;
+    arg0->mFieldB0 = 1.0f / fparg0;
+}
+
+extern "C" void __builtin_delete(void *);
+extern char data_002A9930[];
+struct UnkDtor4A
+{
+    int mField0;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual ~UnkDtor4A();
+};
+struct UnkOff18 { char pad00[0x18]; s16 mOffset18; };
+void func_001CB218(UnkOff18 *arg0)
+{
+    UnkDtor4A *q = (UnkDtor4A *)((char *)arg0 + arg0->mOffset18);
+    if (q != 0)
+        delete q;
+}
+struct UnkVptr04b { int mField0; void *mVptr; };
+void func_001CA310(UnkVptr04b *arg0, int arg1)
+{
+    arg0->mVptr = data_002A9930;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+extern "C" void func_001C8B90(void *, int, int);
+struct UnkNode1CB140 { char pad00[0x74]; UnkNode1CB140 *mNext74; };
+struct UnkObj1CB140 { char pad00[0x8]; UnkNode1CB140 *mField08; };
+void func_001CB140(UnkObj1CB140 *arg0)
+{
+    UnkNode1CB140 *p = arg0->mField08;
+    while (p != 0)
+    {
+        UnkNode1CB140 *next = p->mNext74;
+        func_001C8B90(p, 1, 1);
+        p = next;
+    }
+}

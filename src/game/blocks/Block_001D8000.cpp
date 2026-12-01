@@ -394,3 +394,13 @@ void UnkVec2_1D8D30::Set1D8D30(f32 x, f32 y)
     mX04 = x;
     mY08 = y;
 }
+
+struct UnkVec { u16 mCap; u16 mCount; int *mData; };
+void func_0020D0B0(void *);
+void func_001D8300(int arg0, UnkVec *arg1)
+{
+    if (arg1->mCount >= arg1->mCap)
+        func_0020D0B0(arg1);
+    arg1->mData[arg1->mCount] = arg0;
+    arg1->mCount = arg1->mCount + 1;
+}
