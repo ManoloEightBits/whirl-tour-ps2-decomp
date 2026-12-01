@@ -4,7 +4,7 @@
 #include "common/types.h"
 #include "game/Parser.h"
 #include "game/Player.h"
-#include "game/UnkEffect.h"
+#include "game/SoundEffect.h"
 
 // Whirl Tour: EnvObj, Pickup and its 10 subclasses (all RTTI class names).
 // Note: in EnvObj, the vtable pointer is at offset +0x7C (after 0x7C bytes of non-polymorphic

@@ -237,8 +237,8 @@ void EnvObjCleanup14FB70(EnvObj *obj)
 {
 }
 
-// UnkObj14CAF0 (0x0014CAF0..0x0014CCB0): EnvObj-derived object with matrix at +0x20, physics at +0x70, model at +0x78.
-struct UnkObj14CAF0
+// ActBody (0x0014CAF0..0x0014CCB0): EnvObj-derived object with matrix at +0x20, physics at +0x70, model at +0x78.
+struct ActBody
 {
     char field_0x0[0x8];
     int mField8;                 // 0x08
@@ -254,19 +254,19 @@ struct UnkObj14CAF0
     void Draw14CCB0();           // 0x0014CCB0
 };
 
-int UnkObj14CAF0::GetField8()
+int ActBody::GetField8()
 {
     return mField8;
 }
 
-void UnkObj14CAF0::Destroy14CC78()
+void ActBody::Destroy14CC78()
 {
     EnvObjCleanup14FB70((EnvObj *)this);
     func_001F39D0(mPhysics70);
     MemFree1BD978(this);
 }
 
-void UnkObj14CAF0::Draw14CCB0()
+void ActBody::Draw14CCB0()
 {
     glPushMatrix();
     glMultMatrixf(mMatrix20);
@@ -405,11 +405,11 @@ void func_0014FA38(UnkObj14FA38 *arg0, int arg1, int arg2)
 }
 
 extern "C" void func_00150FD0(int, void *, void *, void *); // 0x00150FD0
-extern "C" void Draw14CCB0__12UnkObj14CAF0();                // 0x0014CCB0
+extern "C" void Draw14CCB0__7ActBody();                // 0x0014CCB0
 
-void func_0014CCF0(UnkObj14CAF0 *arg0)
+void func_0014CCF0(ActBody *arg0)
 {
-    func_00150FD0((*(int *)arg0->mModel78 >> 0xF) & 1, (void *)Draw14CCB0__12UnkObj14CAF0, arg0, &arg0->mMatrix20[12]);
+    func_00150FD0((*(int *)arg0->mModel78 >> 0xF) & 1, (void *)Draw14CCB0__7ActBody, arg0, &arg0->mMatrix20[12]);
 }
 
 void PhysicsRelease1F3A70(void *); // 0x001F3A70
@@ -638,17 +638,17 @@ int func_0014E708(int arg0, int, int, UnkObj14E708 *arg3)
     return 1;
 }
 
-#include "game/UnkEffect.h"
+#include "game/SoundEffect.h"
 
-void func_0014F918(UnkEffect *arg0, int arg1, int arg2)
+void func_0014F918(SoundEffect *arg0, int arg1, int arg2)
 {
     switch (arg2)
     {
     case 4:
-        arg0->func_001419A0(0);
+        arg0->Start1419A0(0);
         return;
     case 5:
-        arg0->func_00141A18();
+        arg0->Release141A18();
         break;
     }
 }

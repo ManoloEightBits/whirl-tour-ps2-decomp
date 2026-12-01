@@ -152,7 +152,7 @@ void func_00146148(UnkObj146148 *arg0)
 void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
 int func_00126068();                            // 0x00126068
 int FindPickupDef(const char *);                // 0x00126518
-void *func_00119AF8(int);                       // 0x00119AF8
+void *CreateAnimModel119AF8(int);                       // 0x00119AF8
 int UpdateDialog130760(void *, struct FEPad *, int); // 0x00130760
 void Action1974D8At1461C0();                           // 0x001461C0
 extern const char *data_0025E670[];
@@ -189,7 +189,7 @@ void QueueAssetsForState145DC8(UnkObj146148 *arg0)
             int def = FindPickupDef(data_0025E670[i]);
             arg0->mPickupDefs9C[i] = def;
             if (def != 0)
-                arg0->mArrB8[i] = func_00119AF8(def);
+                arg0->mArrB8[i] = CreateAnimModel119AF8(def);
         }
         arg0->mStateD8 = 0x400;
         break;

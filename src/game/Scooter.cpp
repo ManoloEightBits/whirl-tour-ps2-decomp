@@ -3,7 +3,7 @@
 #include "game/CollisionListeners.h"
 #include "game/Tricks.h"
 #include "game/GameCtx.h"
-#include "game/UnkEffect.h"
+#include "game/SoundEffect.h"
 
 int func_0011A940(void *obj); // 0x0011A940
 
@@ -14,7 +14,7 @@ void PhysicsClear1F34B0(void *obj, int flag); // 0x001F34B0
 void func_0011A3E0(void *obj, int id);        // 0x0011A3E0
 void func_0011A590(void *obj);                // 0x0011A590
 void func_001BC438(void *obj, f32 a, f32 b);  // 0x001BC438
-f32 func_001255C8();                          // 0x001255C8: the adrenaline cap
+f32 GetSickMeterMax1255C8();                          // 0x001255C8: the adrenaline cap
 int func_00125968(int id);                    // 0x00125968
 void func_00186080(int value);                // 0x00186080
 int func_001860F0(int obj);                   // 0x001860F0
@@ -304,9 +304,9 @@ void Scooter::ApplySpecialAction(int mode)
     if (mBoostState != 0)
     {
         if (mode)
-            mField6C += func_00125808();
+            mField6C += GetAttackKill125808();
         else
-            mField6C += func_001257E0();
+            mField6C += GetAttackScore1257E0();
         return;
     }
     func_00186080(mField500);
@@ -444,7 +444,7 @@ int Scooter::HasAdrenaline()
 
 f32 Scooter::AddAdrenaline(f32 amount)
 {
-    f32 max = func_001255C8();
+    f32 max = GetSickMeterMax1255C8();
     f32 next = mAdrenaline + amount;
     if (next > max)
     {
@@ -494,15 +494,15 @@ void Scooter::func_0017EF30()
     int v = func_0011A940(mField368);
     if (v != 0)
     {
-        mField370->func_00141A18();
-        mField370->SetField28(v);
-        mField370->func_001419A0(0);
+        mField370->Release141A18();
+        mField370->SetSoundId(v);
+        mField370->Start1419A0(0);
     }
 }
 
 void Scooter::Action1850D0(int seq)
 {
-    func_001850D0(mField20C, func_001258F8(seq));
+    func_001850D0(mField20C, GetTrickSeq1258F8(seq));
 }
 
 void Scooter::func_0017F500(int a, int b)
@@ -589,10 +589,10 @@ int Scooter::Method17F8F0(f32 v)
     int trick = -1;
     if (v < mField90)
     {
-        if (func_001850D0(mField20C, func_001258F8(0x27)) != 0)
+        if (func_001850D0(mField20C, GetTrickSeq1258F8(0x27)) != 0)
             trick = 0x4F;
         else
-            trick = (func_001850D0(mField20C, func_001258F8(0x26)) != 0) ? 0x50 : -1;
+            trick = (func_001850D0(mField20C, GetTrickSeq1258F8(0x26)) != 0) ? 0x50 : -1;
     }
     return trick;
 }

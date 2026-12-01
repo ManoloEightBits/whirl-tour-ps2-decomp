@@ -41,12 +41,12 @@ void func_0011A820(void *);
 int func_0011A470(void *);
 int func_0011A570(void *);
 void func_0011A3E0(void *, int);
-void func_00119210(void *, f32);
+void UpdateAnimModel119210(void *, f32);
 void func_00191E40(void *);
 void PhysicsRelease1F3A70(void *);
 void MemFree1BD978(void *);
 void *func_00192130(int, int, void *, void *, f32);
-void *func_00113FA0();
+void *CreateObjStat113FA0();
 void func_00197200(void *);
 void func_00192248(void *);
 const int *GetLevelMenuIds155228();
@@ -54,7 +54,7 @@ const char *func_00151D40(u16 id);
 char *StrCat151D70(char *dst, const char *src);
 void *func_001262E0(int);
 void *func_00126280(int id);
-void func_00119560(void *actor, int, int);
+void DrawAnimModel119560(void *actor, int, int);
 void func_00191F80(void *cam, Mat4x4f *view, Mat4x4f *m);
 void func_00191FD0(void *cam, Mat4x4f *proj);
 void func_00196430(void *model, void *tex);
@@ -421,7 +421,7 @@ int FEPlaylistScreen::VirtSlot8()
 const char *GetCharacterName155EF0(int player);
 const char *GetScooterModel1561D8(int player);
 void *FindPickupDef(const char *name);
-void *func_00119AF8(void *def);
+void *CreateAnimModel119AF8(void *def);
 void *func_00191DD8(f32 x, f32 y, f32 z);
 void func_001918A0(void *cam);
 
@@ -437,7 +437,7 @@ struct UnkFECam
     f32 mField28;
 };
 
-struct UnkActor11A
+struct AnimModel
 {
     void SetFields38_0_3C_1(); // 0x0011A3C0
     void SetField80(int v);    // 0x0011A248
@@ -454,11 +454,11 @@ FEChooseScreen::FEChooseScreen(FEOwner *owner)
     {
         strcpy(name, "frontend_");
         StrCat151D70(name, GetCharacterName155EF0(i));
-        UnkActor11A *actor = (UnkActor11A *)func_00119AF8(FindPickupDef(name));
+        AnimModel *actor = (AnimModel *)CreateAnimModel119AF8(FindPickupDef(name));
         mModels168[i] = actor;
         actor->SetFields38_0_3C_1();
-        ((UnkActor11A *)mModels168[i])->SetField80(gGameCtx262250->mArr2B0[i]);
-        func_00119210(mModels168[i], 0.0f);
+        ((AnimModel *)mModels168[i])->SetField80(gGameCtx262250->mArr2B0[i]);
+        UpdateAnimModel119210(mModels168[i], 0.0f);
         FEChooseDef *def = (FEChooseDef *)FindPickupDef(GetScooterModel1561D8(i));
         mDefs1E0[i] = def;
         if (def != 0)
@@ -530,7 +530,7 @@ void FEChooseScreen::VirtSlot3()
         glTranslatef(x, -0.8f, z);
         glRotatef(-30.0f, 0.0f, 1.0f, 0.0f);
         if (mModels168[i] != 0 && mClosing20C == 0)
-            func_00119560(mModels168[i], 0, 1);
+            DrawAnimModel119560(mModels168[i], 0, 1);
         glPopMatrix();
         glPushMatrix();
         glTranslatef(x - 0.1f, -0.8f, z - 0.7f);
@@ -582,7 +582,7 @@ void FEChooseScreen::VirtSlot2(f32 dt)
                 func_0011A3E0(mModels168[i], 0x14001);
                 func_0011A3E0(mModels168[i], 0x11002);
             }
-            func_00119210(mModels168[i], dt);
+            UpdateAnimModel119210(mModels168[i], dt);
         }
     }
 }
@@ -634,7 +634,7 @@ FEMovScreen::FEMovScreen(FEOwner *owner, int a2, int a3, int a4)
         mField170 = 10;
         mStream194 = func_00143100("BGM:pean_hip", 4);
         func_001432A0(mStream194, 1.0f);
-        mSub198 = (FEMovSub198 *)func_00113FA0();
+        mSub198 = (FEMovSub198 *)CreateObjStat113FA0();
     }
 }
 
@@ -1603,7 +1603,7 @@ void FECharacterScreen::VirtSlot3()
         glTranslatef(x0 + side * 0.8f, -0.85f, 0.0f);
         glRotatef(side * -30.0f, 0.0f, 1.0f, 0.0f);
         if (mModels1D4[i] != 0 && mClosing34C == 0 && mArr24C[i] == 0)
-            func_00119560(mModels1D4[i], 0, 1);
+            DrawAnimModel119560(mModels1D4[i], 0, 1);
         mText320->mPos04.Set(0.0f, 0.0f, 0.0f);
         mText320->mScale1C.Set(0.003f, 0.003f, 1.0f);
         TEXT_SET_STRING(mText320, func_00151D40(GetCharacterTextIds155F30()[mArr2C4[i]]));

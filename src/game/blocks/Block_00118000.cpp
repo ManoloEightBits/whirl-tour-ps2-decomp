@@ -110,10 +110,10 @@ struct UnkPair11AB
     int *mPtr04;  // 0x04
 };
 
-struct UnkDef11AB
+struct AnimModelDef
 {
     char pad00[0x20];
-    int mArr20[3];           // 0x20
+    int mModelIds20[3];           // 0x20
     int mArr2C[3];           // 0x2C
     int mArr38[3];           // 0x38
     int mField44;            // 0x44
@@ -149,10 +149,10 @@ AnimPlayer1B8 *func_001B81F8(int, int, f32); // 0x001B81F8
 extern "C" int func_001BA658__Fi(int, AnimPlayer1B8 *); // 0x001BA658
 void *MemAllocAligned1BD558(int, int);     // 0x001BD558
 
-struct UnkObj119AF8
+struct AnimModel
 {
-    UnkDef11AB *mDef00;     // 0x00
-    UnkObj196000 *mArr04[3]; // 0x04
+    AnimModelDef *mDef00;     // 0x00
+    UnkObj196000 *mModels04[3]; // 0x04
     int mArr10[3];          // 0x10
     int mArr1C[3];          // 0x1C
     int mArr28[3];          // 0x28
@@ -181,9 +181,9 @@ struct UnkObj119AF8
 
 #ifdef NON_MATCHING
 // 0x00119AF8: 153 of 216 diffs — register shift ($s4-$s7/$fp) and 5 insns in loops/tail.
-UnkObj119AF8 *func_00119AF8(UnkDef11AB *arg0)
+AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
 {
-    UnkObj119AF8 *obj = (UnkObj119AF8 *)MemAlloc1BD958(0x88);
+    AnimModel *obj = (AnimModel *)MemAlloc1BD958(0x88);
     if (obj != 0)
     {
         obj->mField3C = 0;
@@ -196,21 +196,21 @@ UnkObj119AF8 *func_00119AF8(UnkDef11AB *arg0)
 
         for (u32 i = 0; i < 3; i++)
         {
-            obj->mArr04[i] = func_001262E0(arg0->mArr20[i]);
+            obj->mModels04[i] = func_001262E0(arg0->mModelIds20[i]);
             obj->mArr10[i] = func_00126310(arg0->mArr2C[i]);
             obj->mArr28[i] = func_00126340(arg0->mArr38[i]);
-            if ((obj->mArr04[i] == 0 || obj->mArr10[i] == 0) && i != 0)
+            if ((obj->mModels04[i] == 0 || obj->mArr10[i] == 0) && i != 0)
             {
-                obj->mArr04[i] = obj->mArr04[i - 1];
+                obj->mModels04[i] = obj->mModels04[i - 1];
                 obj->mArr10[i] = obj->mArr10[i - 1];
             }
             obj->mArr1C[i] = 0;
-            if (obj->mArr04[i] != 0)
+            if (obj->mModels04[i] != 0)
             {
                 if (obj->mArr10[i] != 0)
                     obj->mArr1C[i] = func_001BA658__Fi(obj->mArr10[i], obj->mAnim50);
-                if (obj->mArr04[i] != 0)
-                    obj->mArr04[i]->mFlags00 |= 0x40;
+                if (obj->mModels04[i] != 0)
+                    obj->mModels04[i]->mFlags00 |= 0x40;
             }
             if (obj->mArr28[i] == 0 && i != 0)
                 obj->mArr28[i] = obj->mArr28[i - 1];
@@ -220,10 +220,10 @@ UnkObj119AF8 *func_00119AF8(UnkDef11AB *arg0)
         {
             for (u32 i = 0; i < 3; i++)
             {
-                if (obj->mArr04[i] != 0)
+                if (obj->mModels04[i] != 0)
                 {
-                    obj->mArr04[i]->mFlags00 |= 0x40;
-                    obj->mArr04[i]->mFlags00 &= ~0x10;
+                    obj->mModels04[i]->mFlags00 |= 0x40;
+                    obj->mModels04[i]->mFlags00 &= ~0x10;
                 }
             }
         }
@@ -243,9 +243,9 @@ UnkObj119AF8 *func_00119AF8(UnkDef11AB *arg0)
         obj->mField40 = 0;
         obj->mField44 = 0;
         obj->mField48 = 0;
-        if (obj->mArr04[0] != 0)
+        if (obj->mModels04[0] != 0)
         {
-            int sz = obj->mArr04[0]->GetField4() * 0x10;
+            int sz = obj->mModels04[0]->GetField4() * 0x10;
             obj->mField44 = MemAllocAligned1BD558(sz, 4);
             obj->mField48 = MemAllocAligned1BD558(sz, 4);
             memset(obj->mField44, 0, sz);
@@ -262,7 +262,7 @@ UnkObj119AF8 *func_00119AF8(UnkDef11AB *arg0)
         obj->mField7C = 0;
         obj->mField58 = 0;
         obj->mField5C = 0;
-        UnkObj119AF8 *sub60 = (UnkObj119AF8 *)((u8 *)obj + 0x60);
+        AnimModel *sub60 = (AnimModel *)((u8 *)obj + 0x60);
         obj->mField60 = 0;
         obj->mField4C = 1;
         *(int *)((u8 *)sub60 + 8) = 0;

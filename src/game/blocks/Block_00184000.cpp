@@ -5,7 +5,7 @@
 // Functions of 0x00184000..0x00187FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-int func_00125630(int);     // 0x00125630
+int GetSpinSwitchBonus125630(int);     // 0x00125630
 void func_00187750(int);    // 0x00187750
 void MemFree1BD978(void *); // 0x001BD978
 
@@ -42,7 +42,7 @@ struct UnkObj186040
 
 void UnkObj186040::Method186040()
 {
-    mField29C = (int) (mField29C + func_00125630(1));
+    mField29C = (int) (mField29C + GetSpinSwitchBonus125630(1));
     func_00187750(mField0);
 }
 
@@ -408,7 +408,7 @@ void func_00187A00(void *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-int func_00125718(int, f32); // 0x00125718
+int CalcHoldBonus125718(int, f32); // 0x00125718
 
 void func_00186430(UnkObj187700 *, f32); // 0x00186430
 
@@ -431,7 +431,7 @@ void func_00186178(UnkObj186178 *arg0, f32 dt)
 {
     if (arg0->mField2AC > 0)
     {
-        arg0->mField2A8 = func_00125718(arg0->mField2AC, arg0->mField2A4);
+        arg0->mField2A8 = CalcHoldBonus125718(arg0->mField2AC, arg0->mField2A4);
         arg0->mField2A4 += dt;
     }
     arg0->mSub00->Method187700(arg0->mField298);

@@ -612,7 +612,7 @@ void func_001562E8()
 
 void func_00151D20(int);          // 0x00151D20
 int func_00142320();              // 0x00142320
-void func_001425E0(int, f32);     // 0x001425E0
+void SetFxVolume1425E0(int, f32);     // 0x001425E0
 extern int data_0025E5DC;
 extern const int data_002A2DB8[];
 extern const int data_002A2DD8[];
@@ -627,7 +627,7 @@ void func_00154F88(f32 vol)
 {
     gGameCtx262250->mFxVolume = vol;
     if (data_0025E5DC != 0)
-        func_001425E0(func_00142320(), vol);
+        SetFxVolume1425E0(func_00142320(), vol);
 }
 
 int func_00155198()

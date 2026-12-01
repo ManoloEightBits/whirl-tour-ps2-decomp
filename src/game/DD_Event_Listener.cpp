@@ -1,6 +1,6 @@
 // Game TU at 0x00116B00..0x00117727: DD_Collision_Listener, Global_Phantom_Listener and DD_Event_Listener.
 #include "game/CollisionListeners.h"
-#include "game/UnkEffect.h"
+#include "game/SoundEffect.h"
 
 void func_00126708(void *obj, int);           // 0x00126708
 void func_001F3F30(void *obj, void *a, void *b); // 0x001F3F30 (IVP code; fills b with the object's position)
@@ -35,9 +35,9 @@ void func_00116B00(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Event_C
                     p.y = pos.y;
                     p.z = pos.z;
                 } while (0);
-                UnkEffect *e = new UnkEffect(fx->mId00, &p, 0, data->field_0xF0, 1.0f, 1.0f);
+                SoundEffect *e = new SoundEffect(fx->mId00, &p, 0, data->field_0xF0, 1.0f, 1.0f);
                 e->field_0x1C = sum * 0.1f <? 1.0f;
-                e->func_001419A0(1);
+                e->Start1419A0(1);
             }
         }
     }

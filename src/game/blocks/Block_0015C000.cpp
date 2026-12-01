@@ -45,7 +45,7 @@ f32 func_00151758(f32 *);                     // 0x00151758
 void func_00151760();                         // 0x00151760
 void SetDiffuseLights151768();                         // 0x00151768
 void func_001517C0(f32);                      // 0x001517C0
-void func_00119560(void *, int, int);        // 0x00119560
+void DrawAnimModel119560(void *, int, int);        // 0x00119560
 
 struct UnkObj15F3C8
 {
@@ -68,7 +68,7 @@ void func_0015F3C8(void *arg0)
     glMultMatrixf(obj->mMatF0);
     func_00151760();
     func_001517C0(func_00151758(obj->mPtr210));
-    func_00119560(obj->mField15C, obj->mField18, 1);
+    DrawAnimModel119560(obj->mField15C, obj->mField18, 1);
     SetDiffuseLights151768();
     glPopMatrix();
 }
@@ -102,7 +102,7 @@ struct AnimPlayer1B8
 };
 extern "C" int Action1B6958__13AnimPlayer1B8i(AnimPlayer1B8 *); // 0x001B8748
 
-struct UnkActor11A
+struct AnimModel
 {
     AnimPlayer1B8 *GetField50(); // 0x0011A270
 };
@@ -121,7 +121,7 @@ struct UnkObj15F200
     char pad00[0xB0];
     Mat4x4f mMatB0;        // 0xB0
     char padF0[0x6C];
-    UnkActor11A *mActor15C; // 0x15C
+    AnimModel *mActor15C; // 0x15C
     char pad160[0x78];
     UnkSub15F200 *mSub1D8; // 0x1D8
     char pad1DC[0x2C];

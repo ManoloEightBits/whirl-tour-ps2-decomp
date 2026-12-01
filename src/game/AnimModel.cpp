@@ -1,7 +1,7 @@
 #include "common/types.h"
 
-// UnkActor11A (0x0011A198..0x0011A820), UnkTable11A8 (0x0011A8C8..0x0011A910),
-// UnkDef11AB (0x0011AB78..0x0011AC98), AnimClip1B7 (0x001B7D18..0x001B7F90) and
+// AnimModel (0x0011A198..0x0011A820), UnkTable11A8 (0x0011A8C8..0x0011A910),
+// AnimModelDef (0x0011AB78..0x0011AC98), AnimClip1B7 (0x001B7D18..0x001B7F90) and
 // AnimPlayer1B8 (0x001B8748..0x001B8A30). No RTTI; names are ours from address ranges.
 
 struct AnimClipEntry1B7
@@ -368,7 +368,7 @@ struct UnkPair98
     void *mPtr04;
 };
 
-struct UnkDef11AB
+struct AnimModelDef
 {
     char field_0x00[0x4C];
     int mCount4C;             // 0x4C
@@ -392,10 +392,10 @@ struct UnkDef11AB
     void ResolveEntries11AC98();         // 0x0011AC98
 };
 
-struct UnkActor11A
+struct AnimModel
 {
-    UnkDef11AB *mDef00;   // 0x00
-    int mArr04[3];        // 0x04..0x0F
+    AnimModelDef *mDef00;   // 0x00
+    int mModels04[3];        // 0x04..0x0F
     int mArr10[3];        // 0x10..0x1B
     char field_0x1C[0x18];
     int mField34;         // 0x34
@@ -429,7 +429,7 @@ struct UnkActor11A
     void SetField84Bounded(u32 v);            // 0x0011A250
     AnimPlayer1B8 *GetField50();                 // 0x0011A270
     int GetField34();                         // 0x0011A278
-    int GetArr04(u32 idx);                    // 0x0011A280
+    int GetModel04(u32 idx);                    // 0x0011A280
     int GetArr10(u32 idx);                    // 0x0011A2A0
     int GetField58();                         // 0x0011A2C0
     int GetField5C();                         // 0x0011A2C8
@@ -437,7 +437,7 @@ struct UnkActor11A
     f32 GetEntry7C_4(int id);                 // 0x0011A2F0
     void SetField54(f32 v);                   // 0x0011A310
     void Action1B8A30(f32 v);                 // 0x0011A318
-    void func_0011A338(f32 v);                // 0x0011A338
+    void SetAnimTimeFraction11A338(f32 v);                // 0x0011A338
     void Action1B89C0(f32 v);                 // 0x0011A380
     void SetVec60(const Vec3f *v);            // 0x0011A3A0
     void SetFields38_0_3C_1();                // 0x0011A3C0
@@ -453,133 +453,133 @@ struct UnkActor11A
     int Action1B8990();                       // 0x0011A570
     void Action1B88B0();                      // 0x0011A590
     void Action1B89E0(int enable);            // 0x0011A5B0
-    void CopyFrom11A5D0(UnkActor11A *other);  // 0x0011A5D0
+    void CopyFrom11A5D0(AnimModel *other);  // 0x0011A5D0
     void Nop11A818();                      // 0x0011A818
 };
 
-UnkPair84 *UnkActor11A::GetDefPair84(int idx)
+UnkPair84 *AnimModel::GetDefPair84(int idx)
 {
     return &mDef00->mArr84[idx];
 }
 
-void UnkActor11A::SetFlag4C_1()
+void AnimModel::SetFlag4C_1()
 {
     mFlags4C |= 1;
 }
 
-void UnkActor11A::ClearFlag4C_1()
+void AnimModel::ClearFlag4C_1()
 {
     mFlags4C &= ~1;
 }
 
-void UnkActor11A::SetVec70(f32 x, f32 y, f32 z)
+void AnimModel::SetVec70(f32 x, f32 y, f32 z)
 {
     mVec70X = x;
     mVec70Y = y;
     mVec70Z = z;
 }
 
-void UnkActor11A::SetField6C(f32 v)
+void AnimModel::SetField6C(f32 v)
 {
     mField6C = v;
 }
 
-void UnkActor11A::SetField7C_1()
+void AnimModel::SetField7C_1()
 {
     mField7C = 1.0f;
 }
 
-void UnkActor11A::SetField7C_001()
+void AnimModel::SetField7C_001()
 {
     mField7C = 0.001f;
 }
 
-void UnkActor11A::ClearField7C()
+void AnimModel::ClearField7C()
 {
     *(int *)&mField7C = 0;
 }
 
-int UnkActor11A::IsField7CNonZero()
+int AnimModel::IsField7CNonZero()
 {
     return mField7C != 0.0f;
 }
 
-void UnkActor11A::SetField80(int v)
+void AnimModel::SetField80(int v)
 {
     mField80 = v;
 }
 
-void UnkActor11A::SetField84Bounded(u32 v)
+void AnimModel::SetField84Bounded(u32 v)
 {
     if (v < (u32)mDef00->mCountC8)
         mField84 = v;
 }
 
-AnimPlayer1B8 *UnkActor11A::GetField50()
+AnimPlayer1B8 *AnimModel::GetField50()
 {
     return mAnim50;
 }
 
-int UnkActor11A::GetField34()
+int AnimModel::GetField34()
 {
     return mField34;
 }
 
-int UnkActor11A::GetArr04(u32 idx)
+int AnimModel::GetModel04(u32 idx)
 {
     if (idx > 3)
         idx = 3;
-    return mArr04[idx];
+    return mModels04[idx];
 }
 
-int UnkActor11A::GetArr10(u32 idx)
+int AnimModel::GetArr10(u32 idx)
 {
     if (idx > 3)
         idx = 3;
     return mArr10[idx];
 }
 
-int UnkActor11A::GetField58()
+int AnimModel::GetField58()
 {
     return mField58;
 }
 
-int UnkActor11A::GetField5C()
+int AnimModel::GetField5C()
 {
     return mField5C;
 }
 
-int UnkActor11A::GetEntry7C_8(int id)
+int AnimModel::GetEntry7C_8(int id)
 {
     return mDef00->mEntries7C->mEntries04[(id & 0xFFF) - 1].mField04;
 }
 
-f32 UnkActor11A::GetEntry7C_4(int id)
+f32 AnimModel::GetEntry7C_4(int id)
 {
     return mDef00->mEntries7C->mEntries04[(id & 0xFFF) - 1].mField00;
 }
 
-void UnkActor11A::SetField54(f32 v)
+void AnimModel::SetField54(f32 v)
 {
     mField54 = v;
 }
 
-void UnkActor11A::Action1B8A30(f32 v)
+void AnimModel::Action1B8A30(f32 v)
 {
     mAnim50->SetField4(v);
 }
 
-void UnkActor11A::func_0011A338(f32 v)
+void AnimModel::SetAnimTimeFraction11A338(f32 v)
 {
     mAnim50->SetField2C(v * mAnim50->GetField10()->GetDuration44_40());
 }
 
-void UnkActor11A::Action1B89C0(f32 v)
+void AnimModel::Action1B89C0(f32 v)
 {
     mAnim50->SetField8(v);
 }
 
-void UnkActor11A::SetVec60(const Vec3f *v)
+void AnimModel::SetVec60(const Vec3f *v)
 {
     Vec3f *d = &mVec60;
     d->x = v->x;
@@ -587,101 +587,101 @@ void UnkActor11A::SetVec60(const Vec3f *v)
     d->z = v->z;
 }
 
-void UnkActor11A::SetFields38_0_3C_1()
+void AnimModel::SetFields38_0_3C_1()
 {
     mField38 = 0;
     mField3C = 1;
 }
 
-void UnkActor11A::SetFields3C_0_38_1()
+void AnimModel::SetFields3C_0_38_1()
 {
     mField3C = 0;
     mField38 = 1;
 }
 
-int UnkActor11A::Action1B8960()
+int AnimModel::Action1B8960()
 {
     return mAnim50->TestFlag00_1();
 }
 
-int UnkActor11A::Action1B8970()
+int AnimModel::Action1B8970()
 {
     return mAnim50->TestFlag00_4();
 }
 
-int UnkActor11A::Action1B8980()
+int AnimModel::Action1B8980()
 {
     return mAnim50->TestFlag00_8();
 }
 
-void UnkActor11A::Action1B88F0()
+void AnimModel::Action1B88F0()
 {
     mAnim50->ClearFlags00_C();
 }
 
-void UnkActor11A::Action1B8908()
+void AnimModel::Action1B8908()
 {
     mAnim50->SetFlag00_2();
 }
 
-void UnkActor11A::Action1B8918()
+void AnimModel::Action1B8918()
 {
     mAnim50->func_001B8918();
 }
 
-int UnkActor11A::Action1B89A0()
+int AnimModel::Action1B89A0()
 {
     return mAnim50->GetField24();
 }
 
-void UnkActor11A::Action1B8820()
+void AnimModel::Action1B8820()
 {
     mAnim50->Action1B6950();
 }
 
-int UnkActor11A::Action1B8990()
+int AnimModel::Action1B8990()
 {
     return mAnim50->GetSub34Field00();
 }
 
-void UnkActor11A::Action1B88B0()
+void AnimModel::Action1B88B0()
 {
     func_001B88B0(mAnim50);
 }
 
-void UnkActor11A::Action1B89E0(int enable)
+void AnimModel::Action1B89E0(int enable)
 {
     mAnim50->SetFlag00_10(enable);
 }
 
-void UnkActor11A::CopyFrom11A5D0(UnkActor11A *other)
+void AnimModel::CopyFrom11A5D0(AnimModel *other)
 {
     mField54 = other->mField54;
     mFlags4C = other->mFlags4C;
     func_001B8A38(mAnim50, other->mAnim50);
 }
 
-void UnkActor11A::Nop11A818()
+void AnimModel::Nop11A818()
 {
 }
 
-// UnkObj11A910 (0x0011A910): no RTTI; three arrays of 10 that Init resets to 1.0, 0 and 0.
-struct UnkObj11A910
+// AnimSet (0x0011A910): no RTTI; three arrays of 10 that Init resets to 1.0, 0 and 0.
+struct AnimSet
 {
-    f32 mField00[10]; // 0x00
-    int mField28[10]; // 0x28
-    int mField50[10]; // 0x50
+    f32 mValue00[10]; // 0x00
+    int mMinScore28[10]; // 0x28
+    int mCount50[10]; // 0x50
 
     void Init(); // 0x0011A910
 };
 
-void UnkObj11A910::Init()
+void AnimSet::Init()
 {
     for (int i = 0; i < 10; i++)
     {
-        mField50[i] = 0;
-        mField00[i] = 1.0f;
-        mField28[i] = 0;
+        mCount50[i] = 0;
+        mValue00[i] = 1.0f;
+        mMinScore28[i] = 0;
     }
 }
 
@@ -718,49 +718,49 @@ void UnkTable11A8::AddEntry(int a, f32 b)
     mCount00++;
 }
 
-void UnkDef11AB::SetField78(f32 v)
+void AnimModelDef::SetField78(f32 v)
 {
     mField78 = v;
 }
 
-void UnkDef11AB::SetField7C(UnkTable8 *v)
+void AnimModelDef::SetField7C(UnkTable8 *v)
 {
     mEntries7C = v;
 }
 
-void UnkDef11AB::AddEntry84(int a, s8 b)
+void AnimModelDef::AddEntry84(int a, s8 b)
 {
     mArr84[mCount80].mField00 = b;
     mArr84[mCount80].mField04 = a;
     mCount80++;
 }
 
-void UnkDef11AB::ClearCounts80_C8()
+void AnimModelDef::ClearCounts80_C8()
 {
     mCount80 = 0;
     mCountC8 = 0;
 }
 
-void UnkDef11AB::AddEntry98(int id)
+void AnimModelDef::AddEntry98(int id)
 {
     mArr98[mCount94].mId00 = id;
     mArr98[mCount94].mPtr04 = func_00126280(id);
     mCount94++;
 }
 
-void UnkDef11AB::AddEntry50(int val)
+void AnimModelDef::AddEntry50(int val)
 {
     mArr50[mCount4C++] = val;
 }
 
-void UnkDef11AB::AddEntryCC(int id)
+void AnimModelDef::AddEntryCC(int id)
 {
     mArrCC[mCountC8].mId00 = id;
     mArrCC[mCountC8].mPtr04 = func_00126280(id);
     mCountC8++;
 }
 
-void UnkDef11AB::ResolveEntries11AC98()
+void AnimModelDef::ResolveEntries11AC98()
 {
     u32 i;
     for (i = 0; i < (u32)mCount94; i++)

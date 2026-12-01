@@ -727,7 +727,7 @@ int ResourceGetTableCount182AF8(Resource182AF8 *arg0, int arg1)
     return result;
 }
 
-int func_00125718(int, f32); // 0x00125718
+int CalcHoldBonus125718(int, f32); // 0x00125718
 
 struct UnkObj185FD8Out
 {
@@ -753,7 +753,7 @@ void func_00185FD8(UnkObj185FD8 *arg0, UnkObj185FD8Out *arg1)
     {
         arg1->mField00 = arg0->mField2A4;
         arg1->mField04 = arg0->mField2B0;
-        arg1->mField08 = arg0->mField2AC + func_00125718(arg0->mField2AC, arg0->mField2A4);
+        arg1->mField08 = arg0->mField2AC + CalcHoldBonus125718(arg0->mField2AC, arg0->mField2A4);
     }
 }
 #endif

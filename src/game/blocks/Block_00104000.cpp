@@ -71,7 +71,7 @@ f32 func_00106C68(UnkObj106C68 *arg0, f32 arg1)
     return limit;
 }
 
-struct UnkActor11A { void *GetField50(); }; // 0x0011A270
+struct AnimModel { void *GetField50(); }; // 0x0011A270
 struct AnimPlayer1B8  { void *GetField3C(); }; // 0x001B8768
 void *SkelGetEntryA1B6960(void *, int);           // 0x001B6960
 void RotateZ1B49F8(Vec4f *, f32);           // 0x001B49F8
@@ -80,7 +80,7 @@ void func_001B42D8(void *, Vec4f *, void *); // 0x001B42D8
 struct UnkObj106BB0
 {
     char pad00[0x13C];
-    UnkActor11A *mActor13C; // 0x13C
+    AnimModel *mActor13C; // 0x13C
     char pad140[0x04];
     int mField144;          // 0x144
     char pad148[0x04];
