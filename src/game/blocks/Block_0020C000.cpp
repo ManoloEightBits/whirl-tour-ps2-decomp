@@ -201,7 +201,6 @@ int func_0020CDD8()
     return data_0027C0C4;
 }
 
-
 char *func_0020A060(int); // 0x0020A060
 
 char *NextToken20CFF0(char *s, const char *delim); // 0x0020CFF0
@@ -269,4 +268,208 @@ void UnkQuat20C1B8::Invert20C1B8()
     mY04 = -y * inv;
     mZ08 = -z * inv;
     mW0C = w * inv;
+}
+
+// Synthesized from m2c (0x0020D6C8)
+struct UnkObj20D6C8
+{
+    char pad00[0x4];
+    int mField04; // 0x04
+    int Method20D6C8();
+};
+
+int UnkObj20D6C8::Method20D6C8()
+{
+    return this->mField04 & 0xFFFFFF;
+}
+
+// Synthesized from m2c (0x0020F2B0)
+struct UnkObj20F2B0
+{
+    f32 mField00; // 0x00
+    f32 mField04; // 0x04
+    void Method20F2B0(f32 fparg0);
+};
+
+void UnkObj20F2B0::Method20F2B0(f32 fparg0)
+{
+    this->mField00 = fparg0;
+    this->mField04 = (f32) (1.0f / fparg0);
+}
+
+struct UnkObj20B0A8 { int mField00; int mField04; float mField08; };
+float func_0020B0A8(UnkObj20B0A8 *a) { return a->mField08; }
+
+struct UnkVHash20D790
+{
+    int mField00;
+    u32 mField04;
+    void *mPtr08;
+    void *mVptr0C;
+};
+extern char data_002ACCC0;
+void *func_0020A080(int, int);
+#ifdef NON_MATCHING
+// NON_MATCHING 7/23: constructor of the hash base; the game stores the vtable and moves the size argument ($a1 to $a0) before computing size-1, ours schedules the mask and the decrement earlier (an asm barrier gets it to 7 words).
+UnkVHash20D790 *func_0020D790(UnkVHash20D790 *a, int size)
+{
+    a->mVptr0C = &data_002ACCC0;
+    asm("");
+    a->mField00 = size - 1;
+    a->mField04 = a->mField04 & 0xFF000000;
+    ((unsigned char *)a)[7] = 0;
+    a->mPtr08 = func_0020A080(size, 8);
+    return a;
+}
+#endif
+
+float func_001B18B8(float);
+struct UnkObj20BB58 { float mField00; float mField04; float mField08; };
+void func_0020BB58(UnkObj20BB58 *a, UnkObj20BB58 *b)
+{
+    b->mField00 = 2.0f * func_001B18B8(a->mField00);
+    b->mField04 = 2.0f * func_001B18B8(a->mField04);
+    b->mField08 = 2.0f * func_001B18B8(a->mField08);
+}
+extern "C" void __builtin_delete(void *);
+void func_0020A0E8(void *);
+extern char data_002ACCC0;
+struct UnkObj20D930 { int mField00; int mField04; void *mPtr08; void *mVptr0C; };
+void func_0020D930(UnkObj20D930 *a, int f)
+{
+    a->mVptr0C = &data_002ACCC0;
+    if (((unsigned char *)a)[7] == 0)
+    {
+        void *p = a->mPtr08;
+        if (p != 0)
+        {
+            func_0020A0E8(p);
+            a->mPtr08 = 0;
+        }
+    }
+    if (f & 1)
+        __builtin_delete(a);
+}
+
+void func_0020CB68(s8 *arg0)
+{
+    signed char c;
+    while ((c = *arg0) != 0)
+    {
+        if (c >= 'a' && c <= 'z')
+            *arg0 = c - 0x20;
+        arg0++;
+    }
+}
+
+struct UnkObj20DD90 { int mField00; int mField04; int mField08; int mField0C; int mField10; };
+#ifdef NON_MATCHING
+// NON_MATCHING 5/8: the game stores [0] and only then decrements $a2 in place; ours computes size-1 into $v0 first (store orders, c-- and an asm barrier tried).
+UnkObj20DD90 *func_0020DD90(UnkObj20DD90 *a, int b, int c)
+{
+    a->mField00 = c;
+    a->mField04 = c - 1;
+    a->mField08 = 0;
+    a->mField10 = b;
+    a->mField0C = b;
+    return a;
+}
+#endif
+
+struct UnkNode20B0D8 { int mField00; unsigned short mNext04; short pad06; int mField08; int mField0C; };
+struct UnkPoolHdr20B0D8 { int mField00; UnkNode20B0D8 *mNodes04; };
+struct UnkPool20B0D8 { UnkPoolHdr20B0D8 *mHdr00; int mFree04; };
+// NON_MATCHING 5/14: the game indexes with `idx * 0x10 + nodes` into $v0 and reads the next link into $a0 before the field at 0xC; our register assignment differs (several index forms tried).
+#ifdef NON_MATCHING
+int func_0020B0D8(UnkPool20B0D8 *p)
+{
+    int idx = p->mFree04;
+    if (idx == 0xFFFF)
+        return 0;
+    UnkNode20B0D8 *n = (UnkNode20B0D8 *)((idx * 0x10) + (int)p->mHdr00->mNodes04);
+    int nx = n->mNext04;
+    int r = n->mField0C;
+    p->mFree04 = nx;
+    return r;
+}
+#endif
+UnkNode20B0D8 *func_0020B110(UnkPool20B0D8 *p)
+{
+    int idx = p->mFree04;
+    if (idx == 0xFFFF)
+        return 0;
+    UnkNode20B0D8 *n = p->mHdr00->mNodes04 + idx;
+    p->mFree04 = n->mNext04;
+    return n;
+}
+struct UnkIn20A7B0 { int mField00; int mField04; int mField08; int mField0C; };
+struct UnkMid20A7B0 { int mField00; UnkIn20A7B0 *mField04; };
+struct UnkObj20A7B0 { int mField00; UnkMid20A7B0 *mField04; };
+int func_0020A7B0(UnkObj20A7B0 *a)
+{
+    UnkIn20A7B0 *n = a->mField04->mField04;
+    if (n == 0)
+        return 0;
+    return n->mField0C;
+}
+struct UnkObj20D8F8 { int mField00; unsigned mField04; int mField08; void *mVptr0C; };
+extern char data_002ACCC0;
+#ifdef NON_MATCHING
+// NON_MATCHING 11/14: second hash constructor (flag byte 1); stores and the mask come out in another order (store_perms with wraps tried).
+UnkObj20D8F8 *func_0020D8F8(UnkObj20D8F8 *a, int b, int c)
+{
+    a->mField08 = b;
+    a->mVptr0C = &data_002ACCC0;
+    a->mField00 = c - 1;
+    a->mField04 = a->mField04 & 0xFF000000;
+    ((signed char *)a)[7] = 1;
+    return a;
+}
+#endif
+struct UnkObj20A430 { int mField00; int mField04; int mField08; int mField0C; short mField10; short mField12; };
+void func_0020A430(UnkObj20A430 *a)
+{
+    a->mField00 = 0;
+    a->mField12 = 0;
+    a->mField08 = 0;
+    a->mField0C = 0;
+    a->mField04 = 0;
+    a->mField10 = 3;
+}
+
+extern unsigned data_0027B890[];
+unsigned func_0020D710(unsigned char *p, int n)
+{
+    unsigned crc = 0xFFFFFFFF;
+    int i = n - 1;
+    for (; i >= 0; i--)
+        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+    return crc | 0x80000000;
+}
+
+char *func_0020CD70(const char *s)
+{
+    if (s != 0)
+    {
+        int n = strlen(s) + 1;
+        char *copy = func_0020A060(n);
+        memcpy(copy, s, n);
+        return copy;
+    }
+    return 0;
+}
+int atoi(int);
+int func_0020D080(int s)
+{
+    if (s == 0)
+        return 0;
+    return atoi(s);
+}
+int atof(int);
+float __truncdfsf2(int);
+float func_0020D048(int s)
+{
+    if (s == 0)
+        return 0.0f;
+    return __truncdfsf2(atof(s));
 }

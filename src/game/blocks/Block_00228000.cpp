@@ -155,3 +155,32 @@ void IVP_Constraint_Reposition_Slot23_00228568()
     printf("You are repositioning a constraint which does not exist.\n");
 }
 
+struct UnkInner228250 { char pad00[0xC]; int mField0C; };
+struct UnkObj228250 { char pad00[0xC]; UnkInner228250 **mField0C; };
+int func_00228250(UnkObj228250 *a) { return (*a->mField0C)->mField0C; }
+
+struct UnkSmallVec228 { short mCap; short mSize; void *mData; int mInline; };
+struct UnkObj228200 { void *mVptr00; int mFlags04; UnkSmallVec228 mVec08; };
+extern char data_002AE268;
+UnkObj228200 *func_00228200(UnkObj228200 *a)
+{
+    UnkSmallVec228 *v = &a->mVec08;
+    a->mVptr00 = &data_002AE268;
+    v->mData = &v->mInline;
+    v->mCap = 2;
+    v->mSize = 0;
+    a->mFlags04 = (a->mFlags04 & ~3) | 1;
+    return a;
+}
+
+struct UnkDel6
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual ~UnkDel6();
+};
+void func_002281C8(UnkDel6 *p) { delete p; }

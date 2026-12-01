@@ -314,3 +314,203 @@ int UnkArr211740::Get211740(int idx)
 {
     return mData0C[idx];
 }
+
+// Synthesized from m2c (0x00212080)
+struct UnkObj212080
+{
+    char pad00[0x3];
+    u8 mField03; // 0x03
+    int Method212080();
+};
+
+int UnkObj212080::Method212080()
+{
+    return this->mField03 & 0x7F;
+}
+
+// Synthesized from m2c (0x00212140)
+struct UnkObj212140
+{
+    char pad00[0x8];
+    int mField08; // 0x08
+    int Method212140();
+};
+
+int UnkObj212140::Method212140()
+{
+    return (this->mField08 & 3) == 0;
+}
+
+// Synthesized from m2c (0x00212168)
+struct UnkObj212168
+{
+    char pad00[0x8];
+    u32 mField08; // 0x08
+    int Method212168();
+};
+
+int UnkObj212168::Method212168()
+{
+    return ((u32) this->mField08 >> 8) * 0x10;
+}
+
+// Synthesized from m2c (0x00212178)
+struct UnkObj212178
+{
+    char pad00[0x8];
+    u32 mField08; // 0x08
+    int Method212178();
+};
+
+int UnkObj212178::Method212178()
+{
+    return ((u32) this->mField08 >> 2) & 3;
+}
+
+// Synthesized from m2c (0x00212190)
+struct UnkObj212190
+{
+    char pad00[0x4];
+    int mField04; // 0x04
+    int mField08; // 0x08
+    void Method212190(int arg1);
+};
+
+void UnkObj212190::Method212190(int arg1)
+{
+    if (!(this->mField08 & 3))
+    {
+        this->mField04 = arg1;
+    }
+}
+
+struct UnkObj20F0D0 { char pad[0x14]; int mField14; };
+int func_0020F0D0(UnkObj20F0D0 *a) { return a->mField14; }
+
+struct UnkObj211370 { char pad[0xC]; void *mVptr0C; };
+void *func_0020D790(void *, int);
+extern char data_002ACE98;
+UnkObj211370 *func_00211370(UnkObj211370 *a, int n)
+{
+    func_0020D790(a, n);
+    a->mVptr0C = &data_002ACE98;
+    return a;
+}
+
+struct UnkEnt20B080 { int mField00; int mField04; int mField08; int mField0C; };
+struct UnkObj20B080 { char pad00[4]; UnkEnt20B080 *mTable04; char pad08[6]; u16 mIdx0E; };
+int func_0020B080(UnkObj20B080 *a) { return a->mTable04[a->mIdx0E].mField0C; }
+struct UnkEnt20D6E0 { u32 mField00; int mField04; };
+struct UnkObj20D6E0 { char pad00[8]; UnkEnt20D6E0 *mTable08; };
+int func_0020D6E0(UnkObj20D6E0 *a, int i) { return a->mTable08[i].mField04; }
+u32 func_0020D6F8(UnkObj20D6E0 *a, int i) { return a->mTable08[i].mField00 >> 31; }
+struct UnkObj212150 { int mField00; int mField04; };
+void *func_00212150(UnkObj212150 *a) { return (char *)a + a->mField04; }
+void *func_002121A8(UnkObj212150 *a) { return (char *)a + a->mField04; }
+struct UnkSrc20B0C0 { char pad00[0xE]; u16 mField0E; };
+struct UnkObj20B0C0 { UnkSrc20B0C0 *mField00; int mField04; };
+UnkObj20B0C0 *func_0020B0C0(UnkObj20B0C0 *a, UnkSrc20B0C0 *s)
+{
+    a->mField00 = s;
+    a->mField04 = s->mField0E;
+    return a;
+}
+
+struct UnkDel1
+{
+    virtual void Slot0();
+    virtual ~UnkDel1();
+};
+struct UnkDel4
+{
+    int mField0;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual ~UnkDel4();
+};
+void func_00211880(UnkDel1 *p) { delete p; }
+void func_00210AF8(UnkDel4 *p) { delete p; }
+void func_00211770(UnkDel4 *p) { delete p; }
+
+int func_002120B0(int arg0, int arg1)
+{
+    int x = arg1 * 4 + 4;
+    return arg0 + x;
+}
+
+void *func_00212110(int *arg0)
+{
+    return (char *)arg0 + *arg0;
+}
+
+void *func_00212120(int *arg0)
+{
+    return (char *)arg0 + *arg0;
+}
+
+void *func_002121C0(int *arg0)
+{
+    return (char *)arg0 + *arg0;
+}
+
+void *func_00212238(u16 *arg0, int *arg1)
+{
+    return (char *)arg1 + *arg1 + (*arg0 * 0x10);
+}
+
+s16 *func_00212328(s16 *arg0)
+{
+    *arg0 = 0;
+    *(int *)arg0 = *(int *)arg0 & 0x8000FFFF;
+    return arg0;
+}
+
+struct UnkSub210C78 { short mA; short mB; int mC; };
+struct UnkObj210C78 { char pad00[0x14]; int mField14; UnkSub210C78 mS18; UnkSub210C78 mS20; };
+UnkObj210C78 *func_00210C78(UnkObj210C78 *a)
+{
+    UnkSub210C78 *s = &a->mS18;
+    a->mS18.mA = 0;
+    s->mB = 0;
+    s->mC = 0;
+    UnkSub210C78 *t = &a->mS20;
+    a->mS20.mA = 0;
+    t->mB = 0;
+    t->mC = 0;
+    a->mField14 = 0;
+    return a;
+}
+struct UnkObj2120D8 { char pad00[8]; unsigned char mByte08; };
+void func_002120D8(UnkObj2120D8 *a, int b)
+{
+    *(int *)&a->mByte08 = a->mByte08 | ((b >> 4) << 8);
+}
+
+struct UnkObj2117D8 { int mField00; void *mVptr04; int mField08; int mField0C; int mField10; };
+extern char data_002ACED8;
+UnkObj2117D8 *func_002117D8(UnkObj2117D8 *a, int b)
+{
+    a->mVptr04 = &data_002ACED8;
+    a->mField08 = b;
+    a->mField10 = -1;
+    a->mField0C = -1;
+    return a;
+}
+
+extern "C" void __builtin_delete(void *);
+extern char data_0027C0D8;
+extern char data_0027C0E8;
+int func_00212250(int a) { return a + *(int *)((a & 0xC) + &data_0027C0D8); }
+int func_00212280(int a) { return a + *(int *)((a & 0xC) + &data_0027C0D8); }
+int func_002122A0(int a) { return a + *(int *)((a & 0xC) + &data_0027C0E8); }
+int func_002122C0(int a) { return a + *(int *)((a & 0xC) + &data_0027C0E8); }
+struct UnkDel2117A8 { int mField00; void *mVptr04; };
+void func_002117A8(UnkDel2117A8 *a, int f)
+{
+    int t = f & 1;
+    a->mVptr04 = &data_002ACED8;
+    if (t != 0)
+        __builtin_delete(a);
+}
