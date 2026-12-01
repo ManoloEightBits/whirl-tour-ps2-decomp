@@ -432,3 +432,15 @@ void func_00209B88(UnkObj209B88 *a, UnkVec209B88 *b)
     a->mVec30.Add(b);
 }
 #endif
+
+struct UnkObj209EB8
+{
+    char pad00[0x10];
+    unsigned short mField10;
+};
+void func_0020A250(UnkObj209EB8 *);
+void func_00209EB8(UnkObj209EB8 *arg0)
+{
+    arg0->mField10 = arg0->mField10 - 1;
+    func_0020A250(arg0);
+}

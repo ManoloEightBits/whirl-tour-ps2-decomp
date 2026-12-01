@@ -466,3 +466,10 @@ int func_00212280(int a) { return a + *(int *)((a & 0xC) + &data_0027C0D8); }
 int func_002122A0(int a) { return a + *(int *)((a & 0xC) + &data_0027C0E8); }
 int func_002122C0(int a) { return a + *(int *)((a & 0xC) + &data_0027C0E8); }
 struct UnkDel2117A8 { int mField00; void *mVptr04; };
+
+void func_0020D930(void *);
+void func_002113A8(UnkObj211370 *arg0)
+{
+    arg0->mVptr0C = &data_002ACE98;
+    func_0020D930(arg0);
+}

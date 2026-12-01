@@ -272,18 +272,18 @@ extern char data_002ACCC0;
 struct UnkObj20D930 { int mField00; int mField04; void *mPtr08; void *mVptr0C; };
 
 struct UnkObj20DD90 { int mField00; int mField04; int mField08; int mField0C; int mField10; };
-#ifdef NON_MATCHING
-// NON_MATCHING 5/8: the game stores [0] and only then decrements $a2 in place; ours computes size-1 into $v0 first (store orders, c-- and an asm barrier tried).
 UnkObj20DD90 *func_0020DD90(UnkObj20DD90 *a, int b, int c)
 {
-    a->mField00 = c;
-    a->mField04 = c - 1;
-    a->mField08 = 0;
-    a->mField10 = b;
-    a->mField0C = b;
-    return a;
+    do
+    {
+        a->mField00 = c;
+        a->mField04 = c - 1;
+        a->mField08 = 0;
+        a->mField10 = b;
+        a->mField0C = b;
+        return a;
+    } while (0);
 }
-#endif
 
 struct UnkNode20B0D8 { int mField00; unsigned short mNext04; short pad06; int mField08; int mField0C; };
 struct UnkPoolHdr20B0D8 { int mField00; UnkNode20B0D8 *mNodes04; };

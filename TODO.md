@@ -38,8 +38,9 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   Closest unmatched small drafts (2026-12-01): `0x001DC1E0`, `0x001DC228`, `0x001DC270` (`new` + constructor
   wrappers, 72 B, one family) differ in 2 instructions only: the game saves `$ra` (`sq`) before moving `$a1`
   to `$s1`, ours after. Tried without effect: nested call, local `p`, `do { } while (0)` (worse, 5 diffs),
-  explicit `return`, swapped copies of the arguments, an empty `if (p != 0)`. Also a family of five 40 B
-  drafts with 9 vs 10 instructions (`0x00209EB8`, `0x002113A8`, `0x0021C148`, `0x0021C170`, `0x0021C198`).
+  explicit `return`, swapped copies of the arguments, an empty `if (p != 0)`. The family of five 40 B
+  drafts (9 vs 10 insns): `0x00209EB8` and `0x002113A8` now match (callee takes the object, see MATCHING.md);
+  `0x0021C148`, `0x0021C170`, `0x0021C198` (float argument) are still open.
   **Physics classes (2026-11-30, three agents):** ~200 matched physics functions are now methods of `IVP_*`
   classes with RTTI-derived base chains (`src/game/IVP_*.h/.cpp`, `IVPUtil.h` for the vector, hash helpers and
   string utilities): friction, universe, objects, time events, materials, surfaces, synapses, mindist, rays,
@@ -59,7 +60,7 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   into the `IVP_*` classes (RTTI chains in `config/vtables.txt`, `inspect_tu.py --class`) is the next step for
   this region, as are about 200 drafts scoring 0.75-0.95 above ~100 B (`0x002232B0`, `0x002212F0`,
   `0x00221158`...). `NON_MATCHING`: `0x001DC2D8`, `0x001DC7A0`, `0x001D16B8`, `Sum1EB958`, `0x001FA538`,
-  `0x00209B88`, `0x0020D790`, `0x0020DD90`, `0x0020D8F8`, `0x0020B0D8`, `0x0021C148`, `0x0021C3E0`,
+  `0x00209B88`, `0x0020D790`, `0x0020D8F8`, `0x0020B0D8`, `0x0021C148`, `0x0021C3E0`,
   `0x0021F3D0`. `0x0020A0E8` is a thin `free()` wrapper (171 callers). Tools: `diff_func.py --bodies`,
   `store_perms.py`, `try_wraps.py` and `body_variants.py` take `-j N` (4x at most: Wine serialises);
   `permute_func.py`, `scratch_cc.py`, `synth_struct_batch.py` and `verify_vtables.py` pick -114 or -136 by

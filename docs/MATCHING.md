@@ -289,9 +289,15 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   `IVP_Attacher_To_Cores<Z>` derives from `IVP_Listener_Set_Active<IVP_Core>` with `protected`. A template
   instance's `__tf` is `__tf` + the mangled `t<len><name>1Z<arg>` and is the same function as an ordinary
   class's: write a template in the stub and the compiler names it (`src/rtti/IVP_Attacher_To_Cores_Buoyancy.cpp`).
+- **The game copies `$a0` into `$v1` at entry and the m2c draft calls a callee with no arguments: the callee
+  takes the object.** m2c drops an argument that is still in `$a0` at the `jal` (`func_00209EB8`: `p->n--;
+  callee(p)`, `func_002113A8`: `p->vptr = &table; callee(p)`). Declare the callee with the object pointer
+  (and fix its `symbols.txt` mangling); GCC then keeps the pointer in a second register, as the game does.
+  Not enough for the float-argument twins `0x0021C148` family (`Method21A910(float)`), which still differ.
 - **`do { ... } while (0)` around a whole method body changes the order of the prologue saves.** Found with
   decomp-permuter on `UnkHolder1D9900::Push1D9900`: the game stores `$ra` before `$s0`, and ours stored `$s0`
   first until the body was wrapped. Try it when only the order of `sq` saves differs.
+- **`do { } while (0)` around a setter whose stores differ in a `c - 1` temporary.** `func_0020DD90` (stores `[0]`, then `$a2` decremented in place) only matched with the wrap; `try_wraps.py -j 4` over the 147 `NON_MATCHING` blocks (about 10 min) found this one and no other.
 - **How far `do { } while (0)` around the whole body goes.** `tools/analysis/try_wraps.py` tried it (and around
   the first, last and all-but-last statement) on the 43 `NON_MATCHING` functions that have one function per
   block: none became exact, `glRotatef` went from 57 to 9 differing words and `func_001BB4A0` from 22 to 14, and
