@@ -197,6 +197,17 @@ def body_candidates(text, symbol, spec):
         if not sep:
             prelude, body = '', cand
         body = body.strip('\n')
+        stripped = body.strip()
+        if stripped.startswith('{') and stripped.endswith('}'):
+            # A candidate that carries its own braces (`{ ... }`): the file already has them, so drop the pair,
+            # but only when the first `{` closes at the very last `}` (not `{ a } { b }`).
+            depth = 0
+            for k, ch in enumerate(stripped):
+                depth += {'{': 1, '}': -1}.get(ch, 0)
+                if depth == 0:
+                    break
+            if k == len(stripped) - 1:
+                body = stripped[1:-1].strip('\n')
         out.append(text[:line_start] + (prelude.rstrip('\n') + '\n\n' if prelude.strip() else '')
                    + text[line_start:open_brace] + '{\n' + body + '\n' + text[close_brace:])
     return out

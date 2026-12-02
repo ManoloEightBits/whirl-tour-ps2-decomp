@@ -325,7 +325,6 @@ struct AnimClip1B8040
 
 void AnimClipByteSwap1B8040(AnimClip1B8040 *arg0)
 {
-{
     int i = 0;
     if (arg0->mCount48 > 0)
     {
@@ -343,7 +342,6 @@ void AnimClipByteSwap1B8040(AnimClip1B8040 *arg0)
     arg0->mField50 = ByteSwap32_1C1428(arg0->mField50);
     arg0->mCount48 = ByteSwap32_1C13A8(arg0->mCount48);
     arg0->mField4C = ByteSwap32_1C13A8(arg0->mField4C);
-}
 }
 
 struct HashNode1B9CA0
@@ -520,7 +518,6 @@ struct UnkObj1B8BF0
 
 void func_001B8BF0(UnkObj1B8BF0 *arg0, UnkObj1B6F00 *arg1, int arg2, int arg3, int arg4, f32 arg5, f32 arg6, f32 arg7)
 {
-{
     arg0->mField04 = arg2;
     arg0->mField08 = arg3;
     arg0->mField0C = arg5;
@@ -532,7 +529,6 @@ void func_001B8BF0(UnkObj1B8BF0 *arg0, UnkObj1B6F00 *arg1, int arg2, int arg3, i
     arg0->mField1C = 0;
     arg0->mField24 = 0;
     arg1->Method1B6F00();
-}
 }
 
 int func_001BFEE0(int);             // 0x001BFEE0
@@ -692,7 +688,6 @@ struct Table1B9978
 };
 int *func_001B9978(int arg0, int arg1)
 {
-{
     Table1B9978 *t = (Table1B9978 *)arg0;
     unsigned int key = (unsigned int)arg1;
     int res = 0;
@@ -707,5 +702,4 @@ int *func_001B9978(int arg0, int arg1)
         n = n->mNext;
     }
     return (int *)res;
-}
 }

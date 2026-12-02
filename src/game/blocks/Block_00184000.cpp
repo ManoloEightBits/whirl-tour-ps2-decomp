@@ -481,7 +481,6 @@ struct UnkObj185828
 
 UnkObj185828 *func_00185828(UnkObj185828 *arg0)
 {
-{
     void *buf = __builtin_vec_new(0x140);
     arg0->mField04 = 0;
     arg0->mField294 = 0;
@@ -511,7 +510,6 @@ UnkObj185828 *func_00185828(UnkObj185828 *arg0)
     }
     arg0->mSub00 = func_001862F8(__builtin_new(0x94));
     return arg0;
-}
 }
 
 struct UnkObj1873B8
@@ -556,14 +554,12 @@ struct UnkObj1862A8
 
 void func_001862A8(int unused, UnkObj1862A8 *arg1, const UnkObj1862A8 *arg2)
 {
-{
     if (arg1->mField04 == -1 || (arg2->mField04 >= 0 && arg2->mField00 > arg1->mField00))
     {
         arg1->mField04 = arg2->mField04;
         arg1->mField00 = arg2->mField00;
         arg1->mField08 = arg2->mField08;
     }
-}
 }
 
 void func_00187160(); // 0x00187160

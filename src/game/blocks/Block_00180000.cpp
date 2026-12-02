@@ -222,7 +222,6 @@ struct UnkBox1810C8
 // Draws a wireframe axis-aligned bounding box (min/max).
 void func_001810C8(UnkBox1810C8 *box)
 {
-{
     glBegin(3);
     Vec3f *max = &box->mMax;
     glVertex3f(box->mMin.x, box->mMin.y, box->mMin.z);
@@ -248,7 +247,6 @@ void func_001810C8(UnkBox1810C8 *box)
     glVertex3f(box->mMin.x, box->mMin.y, max->z);
     glVertex3f(box->mMin.x, max->y, max->z);
     glEnd();
-}
 }
 
 // Draws a wireframe sphere as three orthogonal circles.
@@ -394,7 +392,6 @@ struct Resource1829B8
 
 void ResourceRelease1829B8(Resource1829B8 *arg0, void (*arg1)(void *, int), int arg2)
 {
-{
     if (--arg0->mRefCount0E == 0 || arg2 != 0)
     {
         if (arg0->mNext00 != 0 || arg0->mPrev04 != 0)
@@ -413,7 +410,6 @@ void ResourceRelease1829B8(Resource1829B8 *arg0, void (*arg1)(void *, int), int 
         }
         MemFree1BD978(arg0);
     }
-}
 }
 
 struct UnkElem183BA0

@@ -971,7 +971,6 @@ struct RingQueue1BDB20
 
 int RingPop1BDB20(RingQueue1BDB20 *arg0, void *arg1)
 {
-{
     int ret = 0;
     if (arg0->mCount00 != 0)
     {
@@ -987,7 +986,6 @@ int RingPop1BDB20(RingQueue1BDB20 *arg0, void *arg1)
             arg0->mReadPtr04 = arg0->mStart14;
     }
     return ret;
-}
 }
 
 struct ListNode1BD228

@@ -47,7 +47,7 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   drafts (9 vs 10 insns): `0x00209EB8` and `0x002113A8` now match (callee takes the object, see MATCHING.md);
   `0x0021C148`, `0x0021C170`, `0x0021C198` (float argument) are still open.
   **Families (2026-12-01):** the sound library (`0x001A5998..0x001AC000`) is ~85 command functions of one shape;
-  20 matched through `sound_cmds.py` and 19 more through the macro; the 44 left have range checks and return values (`0x001A6150`, `0x001A6258`,
+  20 matched through `sound_cmds.py` and 19 more through the macro; the 44 left have range checks and return values (3 more done by hand: `0x001A87E8`, `0x001A8C10`, `0x001A6368`; `0x001A9A58`, `0x001AAE08` (movn) and `0x001A6458` stay in `NON_MATCHING`) (`0x001A6150`, `0x001A6258`,
   `0x001A8D50`...) and 6 more have another shape. Groups of near-identical unmatched drafts, grouped by normalised
   text (the sweep's status is stale after a batch: run `check_all.py --no-rebuild` and filter with
   `whirl_paths.matched_addresses`, as `sound_cmds.py` does). Done: 7 copies of "remove the last entry equal to a value

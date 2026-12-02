@@ -102,7 +102,6 @@ struct IVP_Real_Object_Fields
 
 void PhysicsClear1F34B0(void *objVoid, int enable)
 {
-{
     IVP_Real_Object_Fields *obj = (IVP_Real_Object_Fields *)objVoid;
     if (enable != 0)
     {
@@ -120,7 +119,6 @@ void PhysicsClear1F34B0(void *objVoid, int enable)
         obj->mFlags78.mCollDet78 = 0;
         func_001F2768(obj, 1);
     }
-}
 }
 
 void func_001F3470(IVP_Real_Object_Fields *obj)
@@ -678,7 +676,6 @@ struct Obj1F1D98
 };
 void func_001F1D98(Obj1F1D98 *arg0)
 {
-{
     char *p;
     while ((p = arg0->mField28) != 0)
     {
@@ -686,5 +683,4 @@ void func_001F1D98(Obj1F1D98 *arg0)
         if (p != 0)
             func_001DF8A8(p, 3);
     }
-}
 }

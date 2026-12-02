@@ -81,7 +81,6 @@ struct UnkFloatInfo22B458
 // 0x0022B458: 5 of 36 words differ
 void UnpackFloat22B458(u32 *arg0, UnkFloatInfo22B458 *arg1)
 {
-{
     do {
     u32 v = *arg0; u32 mant = v & 0x7FFFFF; int exp = (v >> 23) & 0xFF; arg1->mSign04 = v >> 31;
     if (exp == 0) { arg1->mKind00 = 2; return; }
@@ -96,7 +95,6 @@ void UnpackFloat22B458(u32 *arg0, UnkFloatInfo22B458 *arg1)
     arg1->mExp08 = exp - 0x7F;
     arg1->mKind00 = 3;
     } while (0);
-}
 }
 #endif
 
@@ -201,14 +199,12 @@ void PackDouble229EF8(int *);          // 0x00229EF8
 
 void PackDoubleParts22AB68(int arg0, int arg1, int arg2, s64 arg3)
 {
-{
     struct Pack { int a; int b; int c; int pad; s64 d; s64 e; } sp;
     sp.a = arg0;
     sp.b = arg1;
     sp.c = arg2;
     sp.d = arg3;
     PackDouble229EF8((int *)&sp);
-}
 }
 
 void func_0022ABF0() __attribute__((noreturn));

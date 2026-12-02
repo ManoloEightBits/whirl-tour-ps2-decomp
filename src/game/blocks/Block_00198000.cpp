@@ -191,7 +191,6 @@ extern UnkObj199C88 data_00265CE8;
 
 void UnkObj199C88::Method199C58(u32 a, u32 b)
 {
-{
     do {
         mField4 = b;
         mFieldC = a;
@@ -201,14 +200,11 @@ void UnkObj199C88::Method199C58(u32 a, u32 b)
     mField8 = a;
     mField10 = 0;
 }
-}
 
 void UnkObj199C88::Method199C78(void *a, int b)
 {
-{
     do { mField14 = b; } while (0);
     mField10 = a;
-}
 }
 
 void UnkObj199C88::Method199CA8(int alignBits)
@@ -220,7 +216,6 @@ void UnkObj199C88::Method199CA8(int alignBits)
 }
 
 u32 UnkObj199C88::Method199CD8(int size, int alignBits)
-{
 {
     u32 align = 1 << alignBits;
     u32 mask = align - 1;
@@ -239,7 +234,6 @@ u32 UnkObj199C88::Method199CD8(int size, int alignBits)
     u32 cur = mField8;
     mField8 = cur + size;
     return cur;
-}
 }
 
 u32 func_00199740(int size, int alignBits)
@@ -373,13 +367,11 @@ struct UnkObj19AE48
 
 void SetViewport19AE48(UnkObj19AE48 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
-{
     arg0->mField60 = arg1;
     arg0->mField64 = arg2;
     arg0->mField68 = arg3;
     arg0->mField6C = arg4;
     glViewport(arg1, arg2, arg3, arg4);
-}
 }
 
 void UnkObj199C88::Method199C88()
@@ -591,7 +583,6 @@ struct SceneRoot198158
 
 int SceneRootHasOwner198538(void *arg0, int arg1)
 {
-{
     SceneEntry198628 *node = ((SceneRoot198158 *)arg0)->mEntries18;
     SceneEntry198628 *next = node->mNext00;
     while (next != 0)
@@ -602,7 +593,6 @@ int SceneRootHasOwner198538(void *arg0, int arg1)
         next = next->mNext00;
     }
     return 0;
-}
 }
 
 
@@ -615,7 +605,6 @@ void SceneEntryDestroy1985E0(SceneEntry198628 *arg0)
 
 void SceneEntryInit198628(int arg0, int arg1, int arg2, int arg3)
 {
-{
     SceneEntry198628 *obj = (SceneEntry198628 *)arg0;
     obj->mPrev04 = 0;
     obj->mNext00 = 0;
@@ -624,7 +613,6 @@ void SceneEntryInit198628(int arg0, int arg1, int arg2, int arg3)
         obj->mField10 = arg3;
     } while (0);
     obj->mOwner0C = arg2;
-}
 }
 
 int func_00198D38(int arg0)
@@ -649,7 +637,6 @@ struct UnkObj198E08
 
 void func_00198E08(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
 {
-{
     UnkObj198E08 *obj = (UnkObj198E08 *)arg0;
     do {
         obj->mField10 = arg1;
@@ -667,7 +654,6 @@ void func_00198E08(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, i
         obj->mField20 = one;
     } while (0);
     obj->mField28 = 0;
-}
 }
 
 void SceneRootClear198158(SceneRoot198158 *arg0)

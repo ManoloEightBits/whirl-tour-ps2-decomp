@@ -123,7 +123,6 @@ void RingAdvanceHead23A4D0(UnkRing23A490 *arg0)
 
 int __clzsi2(unsigned int a)
 {
-{
     int x = a, n = 0;
     if (!(x & 0xFFFF0000)) { n = 16; x <<= 16; }
     if (!(x & 0xFF000000)) { n += 8; x <<= 8; }
@@ -132,12 +131,10 @@ int __clzsi2(unsigned int a)
     if (x >= 0) { n += 1; if (!(x & 0x40000000)) return 32; }
     return n;
 }
-}
 
 #ifdef NON_MATCHING
 // 0x0023A348: 5 of 13 words differ
 int CopyWords23A348(int *arg0, int *arg1, unsigned int arg2)
-{
 {
     unsigned int n = arg2 >> 2;
     unsigned int i = 0;
@@ -153,7 +150,6 @@ int CopyWords23A348(int *arg0, int *arg1, unsigned int arg2)
         } while (i < n);
     }
     return 0;
-}
 }
 #endif
 
@@ -315,11 +311,9 @@ int func_002394D8(int *arg0, int arg1, int arg2)
 // 0x00238F10: 13 of 14 words differ
 u32 isnan(s64 arg0)
 {
-{
     int hi = arg0 >> 0x20;
     int lo = (int)arg0;
     return (u32)(0x7FF00000 - ((hi & 0x7FFFFFFF) | ((u32)(lo | -lo) >> 0x1F))) >> 0x1F;
-}
 }
 #endif
 
@@ -327,12 +321,10 @@ u32 isnan(s64 arg0)
 // 0x00238EC8: 17 of 18 words differ
 int isinf(s64 arg0)
 {
-{
     int hi = arg0 >> 0x20;
     int lo = (int)arg0;
     int t = 0x7FF00000 - ((hi & 0x7FFFFFFF) | ((u32)(lo | -lo) >> 0x1F));
     return 1 - ((u32)(t | -t) >> 0x1F);
-}
 }
 #endif
 

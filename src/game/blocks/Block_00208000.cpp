@@ -169,7 +169,6 @@ struct IVP_U_Float_Hesse_208C38
 
 void func_00208C38(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, const IVP_U_Float_Point *p2, const IVP_U_Float_Point *p3)
 {
-{
     f32 x1 = p1->x;
     f32 y1 = p1->y;
     f32 z1 = p1->z;
@@ -186,7 +185,6 @@ void func_00208C38(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, c
     out->y = ny;
     out->z = nz;
     out->d = -(nx * x1 + ny * y1 + nz * z1);
-}
 }
 
 void func_00208CC8(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, const IVP_U_Float_Point *p2, const IVP_U_Float_Point *p3)

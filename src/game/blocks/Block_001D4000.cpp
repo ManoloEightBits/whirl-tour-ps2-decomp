@@ -349,7 +349,6 @@ struct Obj1D68C8
 };
 void func_001D68C8(Obj1D68C8 *arg0, int arg1)
 {
-{
     arg0->mVptr0C = data_002AA040;
     for (int i = arg0->mVec10.Count() - 1; i >= 0; i--)
     {
@@ -359,6 +358,5 @@ void func_001D68C8(Obj1D68C8 *arg0, int arg1)
     PtrVecFree1D68C8(&arg0->mVec10, arg0->mInline18);
     arg0->mVptr0C = data_002AA060;
     BaseDtor20D930(arg0, arg1);
-}
 }
 #endif

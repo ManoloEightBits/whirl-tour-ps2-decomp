@@ -85,10 +85,8 @@ void glTexCoord3fv(const f32 *v)
 
 void glPolygonOffset(f32 factor, f32 units)
 {
-{
     data_00267140.mPolygonOffsetFactor = factor;
     data_00267140.mPolygonOffsetUnits = units;
-}
 }
 
 void glTexCoord2f(f32 s, f32 t)
@@ -492,3 +490,41 @@ void func_001A4DD8(int arg0)
     else
         *p &= 0xFFFFFFFE;
 }
+
+#include "game/SoundCmd.h"
+extern int data_00279360[];
+extern int data_002792A0[];
+
+int func_001A6368(unsigned int arg0)
+{
+    if (arg0 >= 0x30)
+        return -1;
+    int *p = &data_00279360[arg0];
+    if (*p == 0)
+    {
+        *p = 1;
+        StartCmdInl(3);
+        SOUND_PUSH(arg0);
+        SOUND_PUSH(0);
+        SOUND_EndCommand();
+    }
+    return 0;
+}
+
+#ifdef NON_MATCHING
+// NON_MATCHING 18/64: the game keeps the counter's address in $a3 and loads data_002792A0[arg0] between the two queue stores (the same body as func_001A6368 matched with SOUND_PUSH); index form, explicit counter and offset locals tried.
+int func_001A6458(unsigned int arg0)
+{
+    if (arg0 >= 0x30)
+        return -1;
+    if (data_00279360[arg0] != 0)
+    {
+        data_00279360[arg0] = 0;
+        StartCmdInl(3);
+        SOUND_PUSH(arg0);
+        SOUND_PUSH(((short *)data_002792A0)[arg0 * 2]);
+        SOUND_EndCommand();
+    }
+    return 0;
+}
+#endif

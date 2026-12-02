@@ -479,7 +479,6 @@ struct UnkObj1922B8
 
 void func_001922B8(UnkObj1922B8 *arg0, f32 arg1)
 {
-{
     arg0->mTimer1C += arg0->mSpeed04 * arg1;
     if (arg0->mTimer1C >= 1100.0f)
     {
@@ -494,7 +493,6 @@ void func_001922B8(UnkObj1922B8 *arg0, f32 arg1)
             arg0->mIndex10 = 0;
         }
     }
-}
 }
 
 // Slots of 0x1A00 bytes from +0x80; a request moves slot `idx` to a new action when the slot is in state 2.

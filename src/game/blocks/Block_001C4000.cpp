@@ -465,7 +465,6 @@ struct Obj1C6C10
 };
 void func_001C6C10(Obj1C6C10 *arg0, int arg1)
 {
-{
     UnkPtrVec *v = &arg0->mVec08;
     int i = v->mCount02 - 1;
     while (i >= 0 && v->mData04[i] != arg1)
@@ -474,5 +473,4 @@ void func_001C6C10(Obj1C6C10 *arg0, int arg1)
     v->mCount02 = v->mCount02 - 1;
     for (; j < v->mCount02; j++)
         v->mData04[j] = v->mData04[j + 1];
-}
 }

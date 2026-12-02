@@ -155,11 +155,9 @@ DEFINE_SOUND_CMD_0(func_001ABCE8, 0x27)
 
 void func_001A8810(int arg0)
 {
-{
     StartCmdInl(0x17);
     data_0027A240[data_002795B0++] = arg0;
     SOUND_EndCommand();
-}
 }
 DEFINE_SOUND_CMD_0(func_001AB970, 0x4B)
 DEFINE_SOUND_CMD_0(func_001AB9E8, 0x4C)
@@ -421,3 +419,74 @@ void func_001AB828(unsigned short arg0)
     SOUND_PUSH(arg0);
     SOUND_EndCommand();
 }
+
+extern unsigned char data_00279270[];
+extern const char data_002A7990[];
+extern const char data_002A7948[];
+extern const char data_002A7968[];
+
+int func_001A87E8(unsigned int arg0)
+{
+    if (arg0 >= 0x30)
+        return -1;
+    return data_00279270[arg0];
+}
+
+int func_001A8C10(unsigned int arg0, unsigned int arg1)
+{
+    if (arg0 >= 0x30)
+        return -2;
+    if (arg1 < arg0 || arg1 >= 0x30)
+        return -3;
+    for (unsigned int i = arg0; i <= arg1; i++)
+    {
+        if (data_00279270[i] == 0)
+        {
+            data_00279270[i] = 3;
+            return i;
+        }
+    }
+    return -1;
+}
+
+#ifdef NON_MATCHING
+// NON_MATCHING 16/18: the game compiles `(t > -1 ? t : t + 0xFFF) >> 12` with a conditional move (movn); the same source gives bltzl here.
+int func_001AAE08(int arg0, int arg1)
+{
+    int v = arg1;
+    int mirrored = 0;
+    if (v >= 0x4000)
+    {
+        mirrored = 1;
+        v = 0x7FFF - v;
+    }
+    int t = v * arg0;
+    int r = (t > -1 ? t : t + 0xFFF) >> 12;
+    if (mirrored == 1)
+        r = 0x7FFF - r;
+    return r;
+}
+#endif
+
+struct UnkTable1A9A58
+{
+    char pad00[8];
+    unsigned int mCount08;
+    int mData0C[1];
+};
+#ifdef NON_MATCHING
+// NON_MATCHING 8/31: the game reuses $a1 for `arg1 + 0xC` (the pointer printed and indexed); ours keeps it in another register.
+int func_001A9A58(unsigned int arg0, UnkTable1A9A58 *arg1)
+{
+    unsigned int n = arg1->mCount08;
+    char *p = (char *)arg1 + 0xC;
+    if (arg0 >= n)
+    {
+        printf(data_002A7990, p);
+        printf(data_002A7948, n);
+        printf(data_002A7968, arg0);
+        return -1;
+    }
+    return *(int *)(p + (arg0 * 4 + 0xC));
+}
+#endif
