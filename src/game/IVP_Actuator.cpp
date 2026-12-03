@@ -189,3 +189,177 @@ void IVP_Anchor_Check_Dist::Method21A8F0(f32 v)
     mField40 = v;
     func_00217D90(this);
 }
+
+extern char data_002AD540[]; // vtable of IVP_Actuator_Two_Point
+void func_001F9FE8(void *, int);
+
+struct UnkObj21B248
+{
+    char mPad[0x40];
+    ~UnkObj21B248();
+};
+
+struct AnchorArr2
+{
+    UnkObj21B248 a[2];
+};
+
+void IVP_Actuator_Two_Point::Dtor21A680(int flags)
+{
+    VptrAt(this, 0) = data_002AD540;
+    func_001F9FE8(this, 1);
+    ((AnchorArr2 *)mPad10)->~AnchorArr2();
+    SmallVec *v = &mVec04;
+    VptrAt(this, 0) = data_002AD590;
+    void *p = v->mData;
+    if (p != &v->mInline)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        *(short *)((char *)this + 4) = 0;
+    }
+    v->mSize = 0;
+    VptrAt(this, 0) = data_002AB9D8;
+    if (flags & 1)
+        __builtin_delete(this);
+}
+
+extern char data_002AD4F0[]; // vtable of IVP_Actuator_Four_Point
+
+struct AnchorArr4
+{
+    UnkObj21B248 a[4];
+};
+
+void IVP_Actuator_Four_Point::Dtor21A768(int flags)
+{
+    VptrAt(this, 0) = data_002AD4F0;
+    func_001F9FE8(this, 1);
+    ((AnchorArr4 *)((char *)this + 0x10))->~AnchorArr4();
+    SmallVec *v = &mVec04;
+    VptrAt(this, 0) = data_002AD590;
+    void *p = v->mData;
+    if (p != &v->mInline)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        *(short *)((char *)this + 4) = 0;
+    }
+    v->mSize = 0;
+    VptrAt(this, 0) = data_002AB9D8;
+    if (flags & 1)
+        __builtin_delete(this);
+}
+
+void IVP_Actuator_Force::Dtor21ACB0(int flags)
+{
+    VptrAt(this, 0) = data_002AD540;
+    func_001F9FE8(this, 1);
+    ((AnchorArr2 *)((char *)this + 0x10))->~AnchorArr2();
+    SmallVec *v = &mVec04;
+    VptrAt(this, 0) = data_002AD590;
+    void *p = v->mData;
+    if (p != &v->mInline)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        *(short *)((char *)this + 4) = 0;
+    }
+    v->mSize = 0;
+    VptrAt(this, 0) = data_002AB9D8;
+    if (flags & 1)
+        __builtin_delete(this);
+}
+
+void IVP_Actuator_Stabilizer::Dtor21B450(int flags)
+{
+    VptrAt(this, 0) = data_002AD4F0;
+    func_001F9FE8(this, 1);
+    ((AnchorArr4 *)((char *)this + 0x10))->~AnchorArr4();
+    SmallVec *v = &mVec04;
+    VptrAt(this, 0) = data_002AD590;
+    void *p = v->mData;
+    if (p != &v->mInline)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        *(short *)((char *)this + 4) = 0;
+    }
+    v->mSize = 0;
+    VptrAt(this, 0) = data_002AB9D8;
+    if (flags & 1)
+        __builtin_delete(this);
+}
+
+extern char data_002AD330[]; // vtable of IVP_Actuator_Torque
+extern char data_002AD3E8[]; // vtable of IVP_Actuator_Rot_Mot
+
+struct UnkRef218C68
+{
+    int mField0;
+    int mRef;
+    virtual ~UnkRef218C68();
+};
+
+#ifdef NON_MATCHING
+// 0x00218C68 & 0x00218820: 46/77 diffs — $s-register assignment and one nop after inlining Dtor21A680.
+void IVP_Actuator_Torque::Dtor218C68(int flags)
+{
+    VptrAt(this, 0) = data_002AD330;
+    UnkRef218C68 *r = *(UnkRef218C68 **)((char *)this + 0xC4);
+    if (r != 0)
+    {
+        if (--r->mRef == 0)
+            delete r;
+    }
+    VptrAt(this, 0) = data_002AD540;
+    func_001F9FE8(this, 1);
+    ((AnchorArr2 *)mPad10)->~AnchorArr2();
+    SmallVec *v = &mVec04;
+    VptrAt(this, 0) = data_002AD590;
+    void *p = v->mData;
+    if (p != &v->mInline)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        *(short *)((char *)this + 4) = 0;
+    }
+    v->mSize = 0;
+    VptrAt(this, 0) = data_002AB9D8;
+    if (flags & 1)
+        __builtin_delete(this);
+}
+
+void IVP_Actuator_Rot_Mot::Dtor218820(int flags)
+{
+    VptrAt(this, 0) = data_002AD3E8;
+    UnkRef218C68 *r = *(UnkRef218C68 **)((char *)this + 0xC4);
+    if (r != 0)
+    {
+        if (--r->mRef == 0)
+            delete r;
+    }
+    VptrAt(this, 0) = data_002AD540;
+    func_001F9FE8(this, 1);
+    ((AnchorArr2 *)mPad10)->~AnchorArr2();
+    SmallVec *v = &mVec04;
+    VptrAt(this, 0) = data_002AD590;
+    void *p = v->mData;
+    if (p != &v->mInline)
+    {
+        if (p != 0)
+            func_0020A0E8(p);
+        v->mData = 0;
+        *(short *)((char *)this + 4) = 0;
+    }
+    v->mSize = 0;
+    VptrAt(this, 0) = data_002AB9D8;
+    if (flags & 1)
+        __builtin_delete(this);
+}
+#endif

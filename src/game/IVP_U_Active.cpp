@@ -230,3 +230,177 @@ void IVP_U_Active_Value_Manager::Slot2()
     if (mField00 != 0)
         delete this;
 }
+
+extern char data_002AC5E0[];
+extern char data_002AC5F8[];
+
+void func_001FF408(IVP_U_Active_Float *arg0, int arg1)
+{
+    void *listener = (char *)arg0 + 0x20;
+    VptrAt(arg0, 0x20) = data_002AC5E0;
+    IVP_U_Active_Float *src = *(IVP_U_Active_Float **)((char *)arg0 + 0x24);
+    VptrAt(arg0, 8) = data_002AC5F8;
+    IntVec *sv = &src->mVec0C;
+    int i = sv->mCount - 1;
+    while (i >= 0 && sv->mData[i] != (int)listener)
+        i--;
+    int j = i;
+    sv->mCount = sv->mCount - 1;
+    for (; j < sv->mCount; j++)
+        sv->mData[j] = sv->mData[j + 1];
+    if (--src->mRefCount04 == 0 && src != 0)
+        delete src;
+    VptrAt(arg0, 8) = data_002AC6B8;
+    IntVec *v = &arg0->mVec0C;
+    int *d = v->mData;
+    if (d != arg0->mInline14)
+    {
+        if (d != 0)
+            func_0020A0E8(d);
+        v->mData = 0;
+        arg0->mVec0C.mCap = 0;
+    }
+    v->mCount = 0;
+    void *p = arg0->mName00;
+    VptrAt(arg0, 8) = data_002AC6D8;
+    if (p != 0)
+    {
+        func_0020A0E8(p);
+        arg0->mName00 = 0;
+    }
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+extern char data_002AC5A8[];
+extern char data_002AC5C0[];
+extern char data_002AC570[];
+extern char data_002AC588[];
+extern char data_002AC458[];
+extern char data_002AC470[];
+
+static inline void DtorActiveFloat1Op(IVP_U_Active_Float *arg0, int arg1, char *vt20, char *vt8)
+{
+    void *listener = (char *)arg0 + 0x20;
+    VptrAt(arg0, 0x20) = vt20;
+    IVP_U_Active_Float *src = *(IVP_U_Active_Float **)((char *)arg0 + 0x24);
+    VptrAt(arg0, 8) = vt8;
+    IntVec *sv = &src->mVec0C;
+    int i = sv->mCount - 1;
+    while (i >= 0 && sv->mData[i] != (int)listener)
+        i--;
+    int j = i;
+    sv->mCount = sv->mCount - 1;
+    for (; j < sv->mCount; j++)
+        sv->mData[j] = sv->mData[j + 1];
+    if (--src->mRefCount04 == 0 && src != 0)
+        delete src;
+    VptrAt(arg0, 8) = data_002AC6B8;
+    IntVec *v = &arg0->mVec0C;
+    int *d = v->mData;
+    if (d != arg0->mInline14)
+    {
+        if (d != 0)
+            func_0020A0E8(d);
+        v->mData = 0;
+        arg0->mVec0C.mCap = 0;
+    }
+    v->mCount = 0;
+    void *p = arg0->mName00;
+    VptrAt(arg0, 8) = data_002AC6D8;
+    if (p != 0)
+    {
+        func_0020A0E8(p);
+        arg0->mName00 = 0;
+    }
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+void func_001FF598(IVP_U_Active_Float *arg0, int arg1)
+{
+    DtorActiveFloat1Op(arg0, arg1, data_002AC5A8, data_002AC5C0);
+}
+
+void func_001FF728(IVP_U_Active_Float *arg0, int arg1)
+{
+    DtorActiveFloat1Op(arg0, arg1, data_002AC570, data_002AC588);
+}
+
+void func_002005F8(IVP_U_Active_Float *arg0, int arg1)
+{
+    DtorActiveFloat1Op(arg0, arg1, data_002AC458, data_002AC470);
+}
+
+extern char data_002AC538[];
+extern char data_002AC550[];
+extern char data_002AC500[];
+extern char data_002AC518[];
+extern char data_002AC4C8[];
+extern char data_002AC4E0[];
+extern char data_002AC490[];
+extern char data_002AC4A8[];
+
+static inline void RemoveAndRelease(IVP_U_Active_Float *src, void *listener)
+{
+    IntVec *sv = &src->mVec0C;
+    int i = sv->mCount - 1;
+    while (i >= 0 && sv->mData[i] != (int)listener)
+        i--;
+    int j = i;
+    sv->mCount = sv->mCount - 1;
+    for (; j < sv->mCount; j++)
+        sv->mData[j] = sv->mData[j + 1];
+    if (--src->mRefCount04 == 0 && src != 0)
+        delete src;
+}
+
+static inline void DtorActiveFloat2Op(IVP_U_Active_Float *arg0, int arg1, char *vt20, char *vt8)
+{
+    VptrAt(arg0, 0x20) = vt20;
+    IVP_U_Active_Float *src1 = *(IVP_U_Active_Float **)((char *)arg0 + 0x24);
+    VptrAt(arg0, 8) = vt8;
+    RemoveAndRelease(src1, (char *)arg0 + 0x20);
+    IVP_U_Active_Float *src2 = *(IVP_U_Active_Float **)((char *)arg0 + 0x28);
+    RemoveAndRelease(src2, (char *)arg0 + 0x20);
+    VptrAt(arg0, 8) = data_002AC6B8;
+    IntVec *v = &arg0->mVec0C;
+    int *d = v->mData;
+    if (d != arg0->mInline14)
+    {
+        if (d != 0)
+            func_0020A0E8(d);
+        v->mData = 0;
+        arg0->mVec0C.mCap = 0;
+    }
+    v->mCount = 0;
+    void *p = arg0->mName00;
+    VptrAt(arg0, 8) = data_002AC6D8;
+    if (p != 0)
+    {
+        func_0020A0E8(p);
+        arg0->mName00 = 0;
+    }
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+void func_001FFA18(IVP_U_Active_Float *arg0, int arg1)
+{
+    DtorActiveFloat2Op(arg0, arg1, data_002AC538, data_002AC550);
+}
+
+void func_001FFDC0(IVP_U_Active_Float *arg0, int arg1)
+{
+    DtorActiveFloat2Op(arg0, arg1, data_002AC500, data_002AC518);
+}
+
+void func_00200008(IVP_U_Active_Float *arg0, int arg1)
+{
+    DtorActiveFloat2Op(arg0, arg1, data_002AC4C8, data_002AC4E0);
+}
+
+void func_002003B0(IVP_U_Active_Float *arg0, int arg1)
+{
+    DtorActiveFloat2Op(arg0, arg1, data_002AC490, data_002AC4A8);
+}

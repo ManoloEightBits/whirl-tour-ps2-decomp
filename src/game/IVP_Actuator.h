@@ -45,12 +45,14 @@ class IVP_Actuator_Four_Point : public IVP_Actuator
 {
 public:
     int Method219AD8(int i);               // 0x00219AD8: address of element i (0x40 bytes each, from 0x10)
+    void Dtor21A768(int flags);            // 0x0021A768: the deleting destructor
     virtual ~IVP_Actuator_Four_Point();    // slot 7: 0x0021A768
 };
 
 class IVP_Actuator_Stabilizer : public IVP_Actuator_Four_Point
 {
 public:
+    void Dtor21B450(int flags);            // 0x0021B450: the deleting destructor
     virtual void Slot5();                  // slot 5: 0x002193B8
     virtual ~IVP_Actuator_Stabilizer();    // slot 7: 0x0021B450
 };
@@ -59,6 +61,7 @@ class IVP_Actuator_Force : public IVP_Actuator_Two_Point
 {
 public:
     char mPadA0[0x30]; // 0xA0
+    void Dtor21ACB0(int flags);            // 0x0021ACB0: the deleting destructor
     virtual void Slot5();                  // slot 5: 0x00218ED8
     virtual ~IVP_Actuator_Force();         // slot 7: 0x0021ACB0
 };

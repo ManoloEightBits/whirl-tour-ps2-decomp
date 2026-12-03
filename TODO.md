@@ -57,10 +57,10 @@ map of the binary, regenerated with `tools/analysis/coverage.py --map docs/MAP.m
   in `NON_MATCHING` in `Block_001D4000.cpp` with the vector's inline helpers: prologue and everything after the loop
   match, the loop body is one instruction longer than the game's (the element stays in `$a2`); `IVP_U_Set<T>` derives
   from `IVP_VHash`, whose deleting destructor `0x0020D930` it ends with); 4 hash lookups that notify listeners (`0x001F5378`, `0x001F54B8`, `0x001F55F8`, `0x001F5738`: 320 B,
-  the lookup is repeated each turn of the loop); 4 of 584 B (`0x001FFA18`, `0x001FFDC0`, `0x00200008`, `0x002003B0`),
-  4 of 400 B (`0x001FF408`, `0x001FF598`, `0x001FF728`, `0x002005F8`), 4 of 312-328 B (`0x001F5878`, `0x001F59C0`,
-  `0x001F5AF8`, `0x001F5C40`), 4 of 232 B (`0x0021A680`, `0x0021A768`, `0x0021ACB0`, `0x0021B450`), 13 of 80 B
-  (`0x0022D4C0`... type_info), 17 of 56 B that fail to compile (`0x0022DCE0`...). The 10 "parser" drafts of different
+  the lookup is repeated each turn of the loop; `0x001F5378` in `NON_MATCHING` in `Block_001F4000.cpp`), 4 of 312-328 B (`0x001F5878`, `0x001F59C0`,
+  `0x001F5AF8`, `0x001F5C40`), 13 of 80 B
+  (`0x0022D4C0`... type_info), 17 of 56 B that fail to compile (`0x0022DCE0`...). Done (2026-12-03): 4 of 584 B (`0x001FFA18`, `0x001FFDC0`, `0x00200008`, `0x002003B0`: `IVP_U_Active_Add/Sub/Add_Multiple/Mult` destructors),
+  4 of 400 B (`0x001FF408`, `0x001FF598`, `0x001FF728`, `0x002005F8`: `IVP_U_Active_Sine/Square/Pulse/Limit` destructors), and 4 of 232 B (`0x0021A680`, `0x0021A768`, `0x0021ACB0`, `0x0021B450`: `IVP_Actuator_Two_Point/Four_Point/Force/Stabilizer` destructors via `~UnkObj21B248()` array; `0x00218C68` and `0x00218820` in `NON_MATCHING` in `IVP_Actuator.cpp`). The 10 "parser" drafts of different
   sizes (`0x001BEFA0`..`0x0013AF38`) are not copies: they are the level-script block parsers (`ScriptParams.h`), each its
   own function. One solved form closes a whole group.
   **Physics classes (2026-11-30, three agents):** ~200 matched physics functions are now methods of `IVP_*`

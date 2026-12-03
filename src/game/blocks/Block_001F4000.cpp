@@ -486,3 +486,74 @@ UnkObj1F6F58 *func_001F6F58(UnkObj1F6F58 *arg0, int arg1, f32 arg2)
     }
     return arg0;
 }
+
+int func_00224B88(int, int);
+int func_0020DB00(int, UnkObj1F7540 *, int);
+
+struct UnkObj1F5378A
+{
+    int mField00;
+    int mField04;
+    int mField08;
+};
+
+struct UnkObj1F5378B
+{
+    int mField00;
+    int mField04;
+};
+
+struct UnkListener1F5378
+{
+    virtual void Slot0(void *, void *);
+    virtual void Slot1(void *, void *);
+    virtual void Slot2(void *, void *);
+    virtual void Slot3(void *, void *);
+};
+
+static inline UnkObj1F7540 *Lookup1F5378(int tbl, int key)
+{
+    UnkObj1F7540 tmp;
+    tmp.mField00 = key;
+    tmp.mSub04.mField00 = 0;
+    tmp.mSub04.mField02 = 0;
+    tmp.mSub04.mPtr04 = 0;
+    UnkObj1F7540 *res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, func_00224B88(tbl, key));
+    func_001F74D0(&tmp, 2);
+    return res;
+}
+
+#ifdef NON_MATCHING
+// 0x001F5378: 73/77 diffs — UnkObj1F7540 constructor/destructor and virtual call $a2 register allocation.
+void func_001F5378(UnkObj1F5378A *arg0, UnkObj1F5378B *arg1)
+{
+    int key = arg1->mField04;
+    UnkObj1F7540 tmp;
+    UnkSub1F7540 *sub = &tmp.mSub04;
+    sub->mField00 = 0;
+    sub->mField02 = 0;
+    sub->mPtr04 = 0;
+    tmp.mField00 = key;
+    UnkObj1F7540 *entry = (UnkObj1F7540 *)func_0020DB00(arg0->mField08, &tmp, func_00224B88(arg0->mField08, key));
+    func_001F74D0(&tmp, 2);
+    if (entry != 0)
+    {
+        for (int i = (u16)entry->mSub04.mField02 - 1; i >= 0; i--)
+        {
+            UnkListener1F5378 *l = ((UnkListener1F5378 **)entry->mSub04.mPtr04)[i];
+            l->Slot0(arg1, l);
+            if (i > 0)
+            {
+                sub->mField00 = 0;
+                sub->mField02 = 0;
+                sub->mPtr04 = 0;
+                tmp.mField00 = key;
+                UnkObj1F7540 *entry2 = (UnkObj1F7540 *)func_0020DB00(arg0->mField08, &tmp, func_00224B88(arg0->mField08, key));
+                func_001F74D0(&tmp, 2);
+                if (entry2 == 0)
+                    break;
+            }
+        }
+    }
+}
+#endif
