@@ -473,3 +473,18 @@ void func_002113A8(UnkObj211370 *arg0)
     arg0->mVptr0C = &data_002ACE98;
     func_0020D930(arg0);
 }
+
+void func_0020D0B0(void *);
+void func_00210B58(void *arg0, void *arg1)
+{
+    char *sub = (char *)arg0 + 0x28;
+    if (*(unsigned short *)(sub + 2) >= *(unsigned short *)sub)
+        func_0020D0B0(sub);
+    *(void **)(*(char **)(sub + 4) + *(unsigned short *)(sub + 2) * 4) = arg1;
+    unsigned short idx = *(unsigned short *)(sub + 2);
+    if (*(int *)((char *)arg1 + 0xC) == -1)
+        *(int *)((char *)arg1 + 0xC) = idx;
+    else
+        *(int *)((char *)arg1 + 0x10) = idx;
+    (*(unsigned short *)(sub + 2))++;
+}

@@ -773,20 +773,6 @@ void *func_00143138(const char *arg0, int arg1, int arg2, int arg3)
 
 extern "C" void func_001A6150(int, int, int); // 0x001A6150
 
-// NON_MATCHING 2/20: the loop test is in $v0, the game's in $v1 (do-while, for, ++i forms and int/u32 tried).
-#ifdef NON_MATCHING
-void func_00141420()
-{
-    int i = 0;
-    do
-    {
-        ((void (*)(int)) func_001A8D50)(i);
-        func_001A6150(i++, 0, 0);
-    } while ((u32) i < 0x30U);
-    func_001A7018(0);
-}
-#endif
-
 extern "C" void func_001ABCE8();     // 0x001ABCE8
 extern "C" void func_001ABC70();     // 0x001ABC70
 void func_001A9488();                // 0x001A9488
@@ -1012,4 +998,42 @@ void func_00142DE0(void *arg0, void *arg1)
         *(s16 *)((char *)arg0 + v * 0x14 + 0x94) = 0;
         return;
     }
+}
+
+void func_001A8D50(int);
+void func_001A6150(int, int, int);
+void func_001A7018(int);
+#ifdef NON_MATCHING
+// 2/20 diffs: loop test in $v0 vs $v1
+void func_00141420(void)
+{
+    for (int i = 0; i < 0x30; i++)
+    {
+        func_001A8D50(i);
+        func_001A6150(i, 0, 0);
+    }
+    func_001A7018(0);
+}
+
+void func_00141370(int, int);
+// 2/34 diffs: same 0x30 loop test in $v0 vs $v1
+void func_00141470(void)
+{
+    for (int i = 0; i < 0x30; i++)
+    {
+        func_001A8D50(i);
+        func_001A6150(i, 0, 0);
+    }
+    func_001A7018(0);
+    HashTableForEach1B9CA0(((UnkGlobal1418B8 *)data_0025E5E0)->mTable0C, func_00141370);
+    data_0025E5E0[0x2C / 4] = 0x45010;
+    func_001A7018(0);
+}
+#endif
+
+int func_00142EB8(const char *, int, f32, f32);
+int func_00143100(const char *arg0, int arg1)
+{
+    f32 v = gGameCtx262250->mField37C * 0.5f;
+    return func_00142EB8(arg0, arg1, v, v);
 }

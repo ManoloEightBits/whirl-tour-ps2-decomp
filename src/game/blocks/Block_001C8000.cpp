@@ -103,3 +103,21 @@ void func_001CB140(UnkObj1CB140 *arg0)
         p = next;
     }
 }
+
+extern char data_0027B728[];
+void func_001C6EE8(char *);
+void func_001CA270(int arg0, int arg1)
+{
+    if (arg1 == 0xFFFF && arg0 != 0)
+        func_001C6EE8(data_0027B728);
+}
+
+int func_001CA800(void *arg0)
+{
+    return *(int *)(*(char **)((char *)arg0 + 0x28) + 0x14);
+}
+
+void func_001CB258(void *arg0, f32 arg1, f32 arg2)
+{
+    *(f32 *)((char *)arg0 + 0x5C) += (arg1 - arg2);
+}

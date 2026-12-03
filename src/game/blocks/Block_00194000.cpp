@@ -900,3 +900,29 @@ void func_001965B8(int arg0)
         p->mField00 = 0;
     }
 }
+
+void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *);
+void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
+void func_001B3BE8(Mat4x4f *, Vec3f *, Vec3f *);
+struct UnkNode197908
+{
+    char pad00[0x8];
+    UnkNode197908 *mParent08;
+    char pad0C[0x18];
+    Vec3f mRot24;
+    Vec3f mPos30;
+};
+void func_00197908(UnkNode197908 *arg0, Mat4x4f *arg1)
+{
+    Mat4x4f sp0;
+    Mat4x4f sp40;
+    UnkNode197908 *cur = arg0->mParent08;
+    func_001B3BE8(arg1, &arg0->mPos30, &arg0->mRot24);
+    while (cur != 0)
+    {
+        func_001B3BE8(&sp0, &cur->mPos30, &cur->mRot24);
+        Mat4x4Mul1B3EC8(&sp40, &sp0, arg1);
+        Mat4x4Copy1B3900(arg1, &sp40);
+        cur = cur->mParent08;
+    }
+}

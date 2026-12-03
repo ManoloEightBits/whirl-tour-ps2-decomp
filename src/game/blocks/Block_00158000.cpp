@@ -19,7 +19,11 @@ void func_00158F88()
 // UnkObj158860 (0x00158860..0x00158888): no RTTI; its layout is the fields these methods use.
 struct UnkObj158860
 {
-    char field_0x0[0x2C];
+    char field_0x0[0x18];
+    int mField18;                // 0x18
+    int mField1C;                // 0x1C
+    int mField20;                // 0x20
+    char field_0x24[0x8];
     int mField2C;                // 0x2C
     char field_0x30[0xC];
     int mField3C;                // 0x3C
@@ -179,4 +183,19 @@ UnkObj158D88 *AIAgentInit158D88(UnkObj158D88 *arg0, int arg1, s8 arg2)
     arg0->mField24 = 0;
     arg0->mField20 = 0;
     return arg0;
+}
+
+int func_00158790(void *arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    UnkObj158860 *o = (UnkObj158860 *)arg0;
+    if (o->Method158860() != 0)
+    {
+        o->mField1C = arg3;
+        o->mField18 = arg2;
+        o->mField20 = arg4;
+        o->mField2C = arg1;
+        o->Method158870(6);
+        return 1;
+    }
+    return 0;
 }

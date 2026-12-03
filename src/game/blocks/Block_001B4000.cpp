@@ -559,3 +559,8 @@ int func_001B6480(StrBuf1B64D0 *arg0, char arg1)
     }
     return arg0->mLen04 >= arg0->mCap00;
 }
+
+int func_001B61C0(void *arg0, int arg1)
+{
+    return *(int *)(*(int *)(*(int *)((char *)arg0 + 0xC) + arg1 * 4) + 8);
+}

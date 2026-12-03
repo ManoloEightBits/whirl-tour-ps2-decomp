@@ -599,3 +599,20 @@ void func_001FD1E0(UnkObj1FD1E0 *arg0, int arg1)
         arg0->mField0C[i] = arg1;
     }
 }
+
+int func_0020AD18(int, f32);
+int func_0020AD18_3(int, int *, f32) __asm__("func_0020AD18__Fif");
+void func_0020B298(int, int) __asm__("func_0020B298__FPvi");
+void func_001FC458(void *arg0, int *arg1, void *arg2)
+{
+    *arg1 = func_0020AD18(*(int *)((char *)arg0 + 8),
+        ((*(f32 *)arg2 - *(f32 *)((char *)arg0 + 0x14)) + *(f32 *)((char *)arg2 + 4)) - *(f32 *)((char *)arg0 + 0x18));
+}
+
+void func_001FC4C0(void *arg0, int *arg1, void *arg2)
+{
+    f32 v = ((*(f32 *)arg2 - *(f32 *)((char *)arg0 + 0x14)) + *(f32 *)((char *)arg2 + 4)) - *(f32 *)((char *)arg0 + 0x18);
+    int a = *(int *)((char *)arg0 + 8);
+    func_0020B298(a, *arg1);
+    *arg1 = func_0020AD18_3(*(int *)((char *)arg0 + 8), arg1, v);
+}

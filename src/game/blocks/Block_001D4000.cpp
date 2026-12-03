@@ -360,3 +360,18 @@ void func_001D68C8(Obj1D68C8 *arg0, int arg1)
     BaseDtor20D930(arg0, arg1);
 }
 #endif
+
+extern char data_002A9F78[];
+void func_0020A160(void *);
+void func_001FE988(void *, int);
+void func_001D57D8(void *arg0, int arg1)
+{
+    *(char **)arg0 = data_002A9F78;
+    void *p = *(void **)((char *)arg0 + 4);
+    if (p != 0)
+    {
+        func_0020A160(p);
+        *(void **)((char *)arg0 + 4) = 0;
+    }
+    func_001FE988(arg0, arg1);
+}

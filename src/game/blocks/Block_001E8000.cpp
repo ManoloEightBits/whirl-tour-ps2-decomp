@@ -182,3 +182,13 @@ void func_001EADF0(UnkObj1EADF0 *arg0, int arg1, int arg2, f32 arg3)
         d[base + arg2] -= arg3 * d[base + arg1];
     }
 }
+
+f32 func_001D8CA0(int, void *, void *);
+#ifdef NON_MATCHING
+// 8/20 diffs: stack frame 0x30 vs 0x40 (all logic instructions match)
+f32 func_001EB958(void *arg0)
+{
+    return func_001D8CA0(*(int *)((char *)arg0 + 0x100), (char *)arg0 + 0x50, (char *)arg0 + 0x30)
+         + func_001D8CA0(*(int *)((char *)arg0 + 0x104), (char *)arg0 + 0x60, (char *)arg0 + 0x40);
+}
+#endif

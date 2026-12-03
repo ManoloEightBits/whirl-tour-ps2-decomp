@@ -66,3 +66,9 @@ void func_00115EC0(int arg0)
 {
     data_0025A058[data_0025A050++] = arg0;
 }
+
+extern "C" void __builtin_delete(void *);
+void func_00115F38(void *arg0)
+{
+    __builtin_delete(arg0);
+}

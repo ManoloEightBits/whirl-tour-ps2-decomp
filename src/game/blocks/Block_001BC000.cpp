@@ -1269,3 +1269,100 @@ void func_001BCE30()
     if (data_0027B6B8 == 0)
         data_0027B6B8 = data_0027B6BC;
 }
+
+void *func_001BF688(void *arg0, int arg1)
+{
+    unsigned int sz = ((unsigned int)(arg1 + 0xF) >> 4) * 0x10;
+    unsigned int base = *(unsigned int *)arg0;
+    if (*(unsigned int *)((char *)arg0 + 8) + sz >= base + *(unsigned int *)((char *)arg0 + 4))
+        *(unsigned int *)((char *)arg0 + 8) = base;
+    void *ret = *(void **)((char *)arg0 + 8);
+    *(int *)((char *)arg0 + 0xC) = sz;
+    *(unsigned int *)((char *)arg0 + 8) += sz;
+    return ret;
+}
+
+struct UnkNode1BD360
+{
+    UnkNode1BD360 *mNext;
+    UnkNode1BD360 **mPrev;
+};
+void func_001BD360(void *arg0)
+{
+    UnkNode1BD360 *n = (UnkNode1BD360 *)arg0;
+    UnkNode1BD360 **prev = n->mPrev;
+    do { *prev = n->mNext; } while (0);
+    n->mNext->mPrev = n->mPrev;
+    do { n->mNext = 0; } while (0);
+    n->mPrev = 0;
+}
+
+struct UnkObj1BD7D8
+{
+    int mField00;
+    int mField04;
+    void *mField08;
+    int mField0C;
+    int mField10;
+    int mField14;
+    void *mField18;
+    void *mField1C;
+    int mField20;
+};
+#ifdef NON_MATCHING
+// 8/14 diffs: store order (mField18 stored last in delay slot)
+void *func_001BD7D8(void *arg0, int arg1)
+{
+    UnkObj1BD7D8 *o = (UnkObj1BD7D8 *)arg0;
+    void *p = &o->mField1C;
+    o->mField14 = 3;
+    o->mField1C = p;
+    o->mField20 = arg1 - 0x24;
+    o->mField00 = 0;
+    o->mField04 = 0;
+    o->mField08 = arg0;
+    o->mField0C = arg1;
+    o->mField10 = 0;
+    o->mField18 = p;
+    return arg0;
+}
+#endif
+
+struct UnkObj1BEBB8
+{
+    char pad00[0x4];
+    int mField04;
+    int mField08;
+    int mField0C;
+    int mField10;
+    int mField14;
+    char pad18[0x4];
+    void *mField1C;
+    void *mField20;
+    void *mField24;
+};
+#ifdef NON_MATCHING
+// 10/35 diffs: store scheduling of zeroed fields (0x1C hoisted into delay slots)
+void func_001BEBB8(UnkObj1BEBB8 *arg0)
+{
+    if (arg0->mField04 & 1)
+    {
+        if (arg0->mField04 & 2)
+            MemFree1BD978(arg0->mField24);
+    }
+    else
+    {
+        if (arg0->mField20 != 0)
+            MemFree1BD978(arg0->mField20);
+        if (arg0->mField1C != 0)
+            MemFree1BD978(arg0->mField1C);
+    }
+    arg0->mField1C = 0;
+    arg0->mField20 = 0;
+    arg0->mField24 = 0;
+    arg0->mField08 = 0;
+    arg0->mField0C = 0;
+    arg0->mField10 = 0;
+    arg0->mField14 = 0;
+}
+#endif

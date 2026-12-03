@@ -347,3 +347,18 @@ void Walk18D600(Obj18D600 *arg0)
     }
 }
 #endif
+
+void DrawModel196110(void *);
+void func_0018E678_impl(void *arg0) __asm__("func_0018E678__Fv");
+void func_0018E678_impl(void *arg0)
+{
+    struct Sub { char pad00[0x2C]; void *mModels2C[1]; };
+    if (!(*(u32 *)((char *)arg0 + 0x18) & 1))
+    {
+        glPushMatrix();
+        glMultMatrixf((f32 *)((char *)arg0 + 0x70));
+        Sub *s = *(Sub **)((char *)arg0 + 0x2C);
+        DrawModel196110(s->mModels2C[*(u8 *)((char *)arg0 + 0x58)]);
+        glPopMatrix();
+    }
+}

@@ -808,7 +808,8 @@ void func_0019A2E8(int count, UnkVec19A2E8 *v, f32 *scale, f32 *out, f32 add)
 {
     while (count-- != 0)
     {
-        f32 val = *scale++ * ((v->x + add) * v->y + v->z);
+        f32 s = *scale++;
+        f32 val = s * ((v->x + add) * v->y + v->z);
         if (val > 1.0f)
             val = 1.0f;
         if (val < 0.0f)

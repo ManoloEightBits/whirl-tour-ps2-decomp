@@ -812,3 +812,25 @@ void func_00180130(Obj180130A *arg0, Obj180130B *arg1)
     func_00185918(arg1->mField500);
     arg1->mField358->Release141A18();
 }
+
+int func_0012CE38(int, int);
+int func_0012CE68(int, int, int);
+void func_001830F0(int arg0, int arg1, int arg2)
+{
+    if (func_0012CE68(*(int *)(arg0 + 0x440), arg1, arg2) == 0)
+    {
+        func_0012CE68(*(int *)(arg0 + 0x444), arg1, (arg2 - func_0012CE38(*(int *)(arg0 + 0x440), arg1)) + 1);
+    }
+}
+
+int func_0012CDA0(int, int, int, int);
+int func_00183018(int arg0, int arg1, int arg2, int arg3)
+{
+    int n = func_0012CDA0(*(int *)(arg0 + 0x440), arg1, arg2, arg3);
+    int m = 0;
+    if (n < arg3)
+    {
+        m = func_0012CDA0(*(int *)(arg0 + 0x444), arg1, arg2 + n * 4, arg3 - n);
+    }
+    return n + m;
+}

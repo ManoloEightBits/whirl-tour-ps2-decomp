@@ -528,3 +528,10 @@ int func_001A6458(unsigned int arg0)
     return 0;
 }
 #endif
+
+extern int data_00279190[];
+void func_001A5800(void)
+{
+    data_00279190[0] = 0;
+    data_00279190[1] = 0;
+}

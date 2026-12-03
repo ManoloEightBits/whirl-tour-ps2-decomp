@@ -703,3 +703,29 @@ int *func_001B9978(int arg0, int arg1)
     }
     return (int *)res;
 }
+
+void MemFree1BD978(void *);
+struct UnkNode1B9BC8
+{
+    UnkNode1B9BC8 *mNext;
+};
+struct UnkTable1B9BC8
+{
+    int mNumBuckets;
+    UnkNode1B9BC8 **mBuckets;
+};
+extern "C" void func_001B9BC8(void *arg0)
+{
+    UnkTable1B9BC8 *t = (UnkTable1B9BC8 *)arg0;
+    for (int i = 0; i < t->mNumBuckets; i++)
+    {
+        UnkNode1B9BC8 *n = t->mBuckets[i];
+        while (n != 0)
+        {
+            UnkNode1B9BC8 *next = n->mNext;
+            MemFree1BD978(n);
+            n = next;
+        }
+    }
+    MemFree1BD978(t);
+}

@@ -642,3 +642,50 @@ int func_00190B08(int arg0, int *arg1)
     sum += (arg0 + 1) / 2;
     return sum + 2;
 }
+
+void func_001918A0_1(void *) __asm__("func_001918A0__FPvP7Mat4x4fT1");
+void func_00191A10(void *, Mat4x4f *, Mat4x4f *);
+void func_00191F80(void *arg0, Mat4x4f *arg1, Mat4x4f *arg2)
+{
+    func_001918A0_1(arg0);
+    func_00191A10(arg0, arg1, arg2);
+}
+
+int func_00190D88(void *);
+extern "C" char *strcpy(char *, const char *);
+struct UnkElem191128
+{
+    char pad00[0x80];
+    char mStr80[0x1980];
+};
+struct UnkObj191128
+{
+    char pad00[0x30];
+    int mField30;
+    int mField34;
+    char pad38[0x4];
+    int mField3C;
+    char pad40[0x8];
+    int mField48;
+    char pad4C[0x18B4];
+    UnkElem191128 mArr1900[1];
+};
+#ifdef NON_MATCHING
+// 2/34 diffs: mField34/mField3C store order at +0x05C
+int func_00191128(void *arg0, int arg1, const char *arg2)
+{
+    int ret = 0;
+    if (func_00190D88(arg0) == 0)
+    {
+        UnkObj191128 *o = (UnkObj191128 *)arg0;
+        o->mField48 = arg1;
+        char *p = (char *)arg0 + (arg1 * 0x1A00 + 0x80);
+        strcpy(p + 0x1900, arg2);
+        o->mField34 = 0;
+        o->mField30 = 3;
+        o->mField3C = 0;
+        ret = 1;
+    }
+    return ret;
+}
+#endif

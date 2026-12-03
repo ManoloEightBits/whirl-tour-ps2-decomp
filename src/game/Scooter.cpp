@@ -596,3 +596,22 @@ int Scooter::Method17F8F0(f32 v)
     }
     return trick;
 }
+
+extern "C" void func_00150FD0(int, void *, void *, void *);
+extern void func_00172D10();
+extern void func_0017F050();
+extern void func_0017F1B0();
+extern void func_0018F980();
+extern int data_002659D4;
+
+void func_0017F288(Scooter *arg0, void *arg1, void *arg2)
+{
+    void *pos = (char *)arg0 + 0x78;
+    func_00150FD0(8, (void *)func_00172D10, arg0, pos);
+    if (data_002659D4 == 0)
+    {
+        func_00150FD0(0x100, (void *)func_0017F050, arg0, pos);
+    }
+    func_00150FD0(1, (void *)func_0018F980, *(void **)((char *)arg0 + 0x1F0), pos);
+    func_00150FD0(1, (void *)func_0017F1B0, arg0, pos);
+}

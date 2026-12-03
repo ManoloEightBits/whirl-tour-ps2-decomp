@@ -198,3 +198,41 @@ void func_001D17B8(UnkObj1D17B8 *arg0, int arg1)
     arg0->mField9C = arg0->mField9C + arg1;
     o->Slot2(arg1);
 }
+
+extern char data_002A9D28[];
+struct UnkObj1D1FA0
+{
+    int mField00;
+    int mField04;
+    f32 mField08;
+    f32 mField0C;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+    f32 mField1C;
+    f32 mField20;
+    f32 mField24;
+    f32 mField28;
+    f32 mField2C;
+    void *mVptr30;
+};
+#ifdef NON_MATCHING
+// 12/36 diffs: float constant register/store scheduling
+UnkObj1D1FA0 *func_001D1FA0(UnkObj1D1FA0 *arg0, int arg1, int arg2)
+{
+    arg0->mVptr30 = data_002A9D28;
+    arg0->mField00 = arg2;
+    arg0->mField04 = arg1;
+    arg0->mField1C = 1.0f;
+    arg0->mField20 = 5.0f;
+    arg0->mField28 = 15.0f;
+    arg0->mField08 = 0.5f;
+    arg0->mField0C = 0.9f;
+    arg0->mField10 = 0.8f;
+    arg0->mField14 = 10.0f;
+    arg0->mField18 = 0.1f;
+    arg0->mField24 = 0.5f;
+    arg0->mField2C = 0.1f;
+    return arg0;
+}
+#endif

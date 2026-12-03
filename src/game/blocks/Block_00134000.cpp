@@ -566,3 +566,12 @@ void func_00136028()
         } while (i < gGameCtx262250->mCount1C);
     }
 }
+
+void func_00136C50_f(f32) __asm__("func_00136C50__Fif");
+void func_00136C20(int arg0, f32 arg1)
+{
+    if (*(int *)(arg0 + 4) < 0)
+        arg1 = 0.0f;
+    *(f32 *)(arg0 + 0x14) = arg1;
+    func_00136C50_f(arg1);
+}
