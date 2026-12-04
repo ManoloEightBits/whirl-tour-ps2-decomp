@@ -227,8 +227,6 @@ void PhysicsClear1F34B0(void *, int);       // 0x001F34B0
 void PhysicsRelease1F3A70(void *);          // 0x001F3A70
 void func_00141950(void *, int);            // 0x00141950
 
-#ifdef NON_MATCHING
-// Matches 100% (59/59 insns); gated until AI_Agent : EnvObj is wired so __tf8AI_Agent matches.
 AI_Pedestrian::~AI_Pedestrian()
 {
     if (mField140 != 0)
@@ -255,7 +253,6 @@ AI_Pedestrian::~AI_Pedestrian()
         func_00141950(mField188, 3);
     EnvObjCleanup14FB70((EnvObj *)this);
 }
-#endif
 
 #include "game/Controllers.h"
 

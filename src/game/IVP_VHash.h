@@ -48,4 +48,11 @@ public:
     virtual int KeysEqual(int *a, int *b);                   // slot 1: 0x00224BE8
 };
 
+class IVP_Controller_VHash : protected IVP_VHash
+{
+public:
+    virtual ~IVP_Controller_VHash();                         // slot 2: 0x001F44C8
+    virtual int KeysEqual(int *a, int *b);                   // slot 1: 0x001F4550
+};
+
 #endif

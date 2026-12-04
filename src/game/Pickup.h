@@ -2,6 +2,7 @@
 #define GAME_PICKUP_H
 
 #include "common/types.h"
+#include "game/EnvObj.h"
 #include "game/Parser.h"
 #include "game/Player.h"
 #include "game/SoundEffect.h"
@@ -68,12 +69,9 @@ struct PickupDef
     void func_0011CAD0(const char *name); // resets the definition and sets its name
 };
 
-class EnvObj
+class Pickup : public EnvObj
 {
 public:
-    void *mField00;          // 0x00
-    char field_0x04[0x14];
-    void *mPhysicsObj18;     // 0x18
     int mCount1C;            // 0x1C: models drawn by PickupHelper11B2A0
     void *mArray20[5];       // 0x20
     int mCount34;            // 0x34
@@ -90,11 +88,7 @@ public:
     PickupDef *mDef70;       // 0x70
     f32 mHeightOffset74;     // 0x74
     f32 mField78;            // 0x78
-};
 
-class Pickup : public EnvObj
-{
-public:
     Pickup();
     Pickup(const Vec3f *pos, UnkObjDef *objDef, PickupDef *def); // 0x0011B060
     inline virtual ~Pickup();                        // 0x0011CB58

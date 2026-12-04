@@ -127,3 +127,15 @@
 0x002ADD70 IVP_Controller_Motion game/IVP_Controller_Motion.h
 0x002ADD20 IVP_Controller_Golem game/IVP_Controller_Motion.h
 0x002ADBB0 IVP_Attacher_To_Cores_Buoyancy game/IVP_Controller_Motion.h
+0x002AB548 IVP_Controller_VHash game/IVP_VHash.h
+0x002A9F40 IVP_Ball game/IVP_Object.h
+0x002ACD08 IVP_3D_Solver game/IVP_3D_Solver.h
+0x002A9A60 IVP_3D_Solver_KK_PARALLEL game/IVP_3D_Solver.h
+0x002A9A78 IVP_3D_Solver_KK_COLL game/IVP_3D_Solver.h
+0x002A9A90 IVP_3D_Solver_PF_NPF game/IVP_3D_Solver.h
+0x002A9AA8 IVP_3D_Solver_PK_COLL game/IVP_3D_Solver.h
+0x002A9AC0 IVP_3D_Solver_PK_KK game/IVP_3D_Solver.h
+0x002A9AD8 IVP_3D_Solver_S_VALS game/IVP_3D_Solver.h
+0x002A9AF0 IVP_3D_Solver_DISTANCE_OF_TWO_POINTS game/IVP_3D_Solver.h
+0x002A9B08 IVP_3D_Solver_VEC_PARALLEL_AREA game/IVP_3D_Solver.h
+0x002A9B20 IVP_3D_Solver_PF_COLL game/IVP_3D_Solver.h

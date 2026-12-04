@@ -88,4 +88,10 @@ public:
     void DeletingDtor_001F7C90(int flags);          // 0x001F7C90
 };
 
+class IVP_Ball : public IVP_Real_Object
+{
+public:
+    virtual ~IVP_Ball();                            // slot 1: 0x001D5620
+};
+
 #endif

@@ -185,8 +185,6 @@ struct UnkObj194EC0
     void Method194EC0();                    // 0x00194EC0
 };
 
-#ifdef NON_MATCHING
-// Matches 100% (47/47 insns); gated until AI_Agent : EnvObj is wired so __tf8AI_Agent matches.
 AI_Vehicle::~AI_Vehicle()
 {
     func_00151608(mField13C);
@@ -207,4 +205,3 @@ AI_Vehicle::~AI_Vehicle()
         ((UnkObj194EC0 *)mNode138)->Method194EC0();
     EnvObjCleanup14FB70((EnvObj *)this);
 }
-#endif

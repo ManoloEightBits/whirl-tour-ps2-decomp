@@ -314,8 +314,6 @@ void func_001BDCA0(void *);                 // 0x001BDCA0
 void MemFree1BD978(void *);                 // 0x001BD978
 void func_00141950(void *, int);            // 0x00141950
 
-#ifdef NON_MATCHING
-// Matches 100% (36/36 insns); gated until AI_Agent : EnvObj is wired so __tf8AI_Agent matches.
 AI_Race::~AI_Race()
 {
     if (mField148 != 0)
@@ -328,4 +326,3 @@ AI_Race::~AI_Race()
     if (mField144 != 0)
         func_00141950(mField144, 3);
 }
-#endif

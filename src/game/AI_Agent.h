@@ -2,6 +2,9 @@
 #define GAME_AI_AGENT_H
 
 #include "common/types.h"
+#include "game/EnvObj.h"
+
+#pragma interface
 
 // Base of AI_Pedestrian, AI_Race, AI_Vehicle and AI_Boss (RTTI: AI_Agent : EnvObj; the EnvObj part is
 // still the padding below). _vptr is at +0x9C (map_tus.py): g++ 2.95 puts it after the data of the
@@ -9,10 +12,10 @@
 // slots 1-7 and its own functions in 8-10: they were inline (emitted once, in the first TU that needed
 // them: slot 8 in AI_Pedestrian's, 9 and 10 in AI_Race's, which is why those addresses sit there).
 // Slots 5-7 are the agent's matrix: row 3 (the position), row 2 and the whole matrix.
-class AI_Agent
+class AI_Agent : public EnvObj
 {
 public:
-    char field_0x00[0x1D];
+    char field_0x1C;
     s8 mField1D;                // 0x1D
     char field_0x1E[0x2];
     u32 mFlags20;               // 0x20: AI_Race::func_0010BC20 tests 0x2000 and sets 8
