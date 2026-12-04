@@ -453,3 +453,40 @@ void func_001677E8(char *arg0)
     *(u8 *)(arg0 + 0x36) = 0x80;
     *(u8 *)(arg0 + 0x37) = 0x80;
 }
+
+struct Vec3f;
+void func_001B50D8(Vec3f *); // 0x001B50D8
+
+struct Vec3f_164F90
+{
+    f32 x, y, z;
+};
+
+struct UnkObj164F90
+{
+    char pad00[0xDC];
+    int mWidthDC;           // 0xDC
+    int mHeightE0;          // 0xE0
+    char padE4[0x08];
+    Vec3f_164F90 *mNormsEC; // 0xEC
+    char padF0[0x04];
+    f32 *mHeightsF4;        // 0xF4
+};
+
+void func_00164F90(UnkObj164F90 *arg0)
+{
+    int idx = arg0->mWidthDC + 1;
+    for (int y = 1; y < arg0->mHeightE0 - 1; y++)
+    {
+        for (int x = 1; x < arg0->mWidthDC - 1; x++)
+        {
+            Vec3f_164F90 *n = &arg0->mNormsEC[idx];
+            n->y = 1.0f;
+            n->x = arg0->mHeightsF4[idx - 1] - arg0->mHeightsF4[idx + 1];
+            n->z = arg0->mHeightsF4[idx - arg0->mWidthDC] - arg0->mHeightsF4[idx + arg0->mWidthDC];
+            func_001B50D8((Vec3f *)n);
+            idx++;
+        }
+        idx += 2;
+    }
+}

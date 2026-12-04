@@ -862,3 +862,51 @@ void func_00193100(UnkNode193100 *arg0)
     }
 }
 #endif
+
+int func_00190D88(void *); // 0x00190D88
+int func_001509F0(); // 0x001509F0
+int func_001509C8(); // 0x001509C8
+
+struct UnkEntry1911F0
+{
+    int mField00;      // 0x00
+    char mName04[0x40]; // 0x04
+    int mField44;      // 0x44
+    int mField48;      // 0x48
+};
+
+struct UnkObj1911F0
+{
+    char pad00[0x04];
+    char mStr04[0x40]; // 0x04
+    int mField44;      // 0x44
+    char pad48[0x3438];
+    int mCount3480;    // 0x3480
+    UnkEntry1911F0 mEntries3484[20]; // 0x3484
+};
+
+#ifdef NON_MATCHING
+// 0x001911F0: still differs from the game.
+int func_001911F0(UnkObj1911F0 *arg0, const char *arg1, int arg2, int arg3)
+{
+    int ok = 0;
+    arg0->mField44 = 0;
+    if (func_00190D88(arg0) == 0 && arg0->mCount3480 < 0x14)
+    {
+        ok = 1;
+        if (arg1 != 0)
+        {
+            strcpy(arg0->mEntries3484[arg0->mCount3480].mName04, arg1);
+        }
+        else
+        {
+            sprintf(arg0->mEntries3484[arg0->mCount3480].mName04, "%s%05d%s", func_001509F0(), func_001509C8(), arg0->mStr04);
+        }
+        arg0->mEntries3484[arg0->mCount3480].mField00 = -1;
+        arg0->mEntries3484[arg0->mCount3480].mField44 = arg2;
+        arg0->mEntries3484[arg0->mCount3480].mField48 = arg3;
+        arg0->mCount3480++;
+    }
+    return ok;
+}
+#endif

@@ -1035,3 +1035,44 @@ UnkObj1803C8 *func_001803C8(UnkObjDef *arg0, const Vec3f *arg1, const Vec4f *arg
     return obj;
 }
 #endif
+
+void func_00231B48(char *); // 0x00231B48
+int func_001BF6E8(const char *); // 0x001BF6E8
+void func_001BFB00(int); // 0x001BFB00
+
+struct UnkObj182C00
+{
+    int mField00;     // 0x00
+    int mField04;     // 0x04
+    int mField08;     // 0x08
+    int mField0C;     // 0x0C
+    int mField10;     // 0x10
+    int mField14;     // 0x14
+    int mField18;     // 0x18
+    int mField1C;     // 0x1C
+    char mName20[32]; // 0x20
+};
+
+#ifdef NON_MATCHING
+// 0x00182C00: still differs from the game.
+int func_00182C00(UnkObj182C00 *arg0, int arg1, const char *arg2, int arg3, int arg4)
+{
+    arg0->mField04 = arg1;
+    arg0->mField00 = 0;
+    arg0->mField0C = 0;
+    arg0->mField10 = 0;
+    arg0->mField08 = 0;
+    arg0->mField14 = 0;
+    arg0->mField18 = arg3;
+    arg0->mField1C = arg4;
+    strcpy(arg0->mName20, arg2);
+    func_00231B48(arg0->mName20);
+    StreamReq1BFAF0 *req = (StreamReq1BFAF0 *)func_001BF6E8(arg2);
+    if (req != 0)
+    {
+        arg0->mField0C = req->GetSize08();
+        func_001BFB00((int)req);
+    }
+    return 1;
+}
+#endif

@@ -290,3 +290,64 @@ int func_001E7998(UnkObj1E5BE0 *arg0)
     }
     return ret;
 }
+
+struct UnkSub1E7C08
+{
+    int mField00;   // 0x00
+    int mCount04;   // 0x04
+    int mStride08;  // 0x08
+    f32 *mMat0C;    // 0x0C
+    f32 *mVec10;    // 0x10
+    f32 *mOut14;    // 0x14
+};
+
+struct UnkObj1E7C08
+{
+    char pad00[0x14];
+    f32 *mArr14;    // 0x14
+    char pad18[0x04];
+    f32 *mArr1C;    // 0x1C
+    f32 *mArr20;    // 0x20
+    char pad24[0x04];
+    f32 *mArr28;    // 0x28
+    f32 *mArr2C;    // 0x2C
+    f32 *mArr30;    // 0x30
+    char pad34[0x0C];
+    int mCount40;   // 0x40
+    int mField44;   // 0x44
+    char pad48[0x54];
+    int mField9C;   // 0x9C
+    char padA0[0x10];
+    UnkSub1E7C08 mSubB0; // 0xB0
+};
+
+#ifdef NON_MATCHING
+// 0x001E7C08: still differs from the game.
+void func_001E7C08(UnkObj1E7C08 *arg0)
+{
+    arg0->mField9C = arg0->mField44;
+    for (int i = 0; i < arg0->mCount40; i++)
+    {
+        arg0->mArr2C[i] = arg0->mArr1C[i];
+    }
+    arg0->mSubB0.mOut14 = arg0->mArr30;
+    arg0->mSubB0.mVec10 = arg0->mArr2C;
+    UnkSub1E7C08 *s = &arg0->mSubB0;
+    for (int i = 0; i < s->mCount04; i++)
+    {
+        f32 sum = 0.0f;
+        f32 *row = s->mMat0C + i * s->mStride08;
+        for (int j = 0; j < s->mCount04; j++)
+        {
+            sum += row[j] * s->mVec10[j];
+        }
+        s->mOut14[i] = sum;
+    }
+    arg0->mSubB0.mOut14 = arg0->mArr28;
+    arg0->mSubB0.mVec10 = arg0->mArr20;
+    for (int i = 0; i < arg0->mCount40; i++)
+    {
+        arg0->mArr30[i] -= arg0->mArr14[i];
+    }
+}
+#endif

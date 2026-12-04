@@ -910,3 +910,43 @@ UnkObj1987B0 *func_001987B0()
     }
     return obj;
 }
+
+struct SceneEntry1986D8
+{
+    SceneEntry1986D8 *mNext00;  // 0x00
+    SceneEntry1986D8 **mPrev04; // 0x04
+    int mKey08;                 // 0x08
+    int mField0C;               // 0x0C
+    int mField10;               // 0x10
+};
+
+struct UnkList1986D8
+{
+    char pad00[0x18];
+    SceneEntry1986D8 *mHead18; // 0x18
+};
+
+#ifdef NON_MATCHING
+// 0x001986D8: still differs from the game.
+SceneEntry1986D8 *func_001986D8(UnkList1986D8 *arg0, int arg1, int arg2, int arg3)
+{
+    SceneEntry1986D8 *entry = (SceneEntry1986D8 *)MemAlloc1BD958(0x14);
+    if (entry != 0)
+    {
+        SceneEntryInit198628((int)entry, arg1, arg2, arg3);
+    }
+    if (entry != 0)
+    {
+        SceneEntry1986D8 *cur = arg0->mHead18;
+        while (cur->mNext00 != 0 && entry->mKey08 >= cur->mKey08)
+        {
+            cur = cur->mNext00;
+        }
+        *cur->mPrev04 = entry;
+        entry->mPrev04 = cur->mPrev04;
+        cur->mPrev04 = &entry->mNext00;
+        entry->mNext00 = cur;
+    }
+    return entry;
+}
+#endif

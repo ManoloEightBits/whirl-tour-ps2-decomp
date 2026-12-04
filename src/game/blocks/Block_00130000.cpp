@@ -317,3 +317,60 @@ void func_00131320(UnkObj131320 *arg0, int arg1)
         }
     }
 }
+
+int func_001560C0(); // 0x001560C0
+int func_00156088(); // 0x00156088
+void func_00153170(); // 0x00153170
+int func_001555C0(); // 0x001555C0
+
+struct UnkObj12F188
+{
+    void RemoveFlags12F1A0(int); // 0x0012F1A0
+};
+
+struct UnkObj1325D0
+{
+    int mField00;          // 0x00
+    int mField04;          // 0x04
+    char pad08[0x0C];
+    UnkObj12F188 *mObj14;  // 0x14
+    char pad18[0xA0];
+    int mFieldB8;          // 0xB8
+    int mFieldBC;          // 0xBC
+};
+
+#ifdef NON_MATCHING
+// 0x001325D0: still differs from the game.
+void func_001325D0(UnkObj1325D0 *arg0)
+{
+    int ok = 0;
+    if (gGameCtx262250->mField18 == 1 &&
+        arg0->mFieldB8 == 0 &&
+        func_001560C0() != 0 &&
+        arg0->mFieldBC != 0 &&
+        (gGameCtx262250->mArr510[func_00156088()] == 0 ||
+         (gGameCtx262250->mLevel14 == 6 && gGameCtx262250->mField54C == 0)))
+    {
+        ok = 1;
+    }
+    if (ok != 0)
+    {
+        func_00153170();
+        arg0->mObj14->RemoveFlags12F1A0(1);
+        arg0->mField00 = 6;
+        arg0->mField04 = 0;
+        return;
+    }
+    int v0 = 0xD;
+    if (func_001555C0() == 0)
+    {
+        v0 = 0xC;
+        if (gGameCtx262250->mMode00 == 5)
+        {
+            v0 = 0xD;
+        }
+    }
+    arg0->mField04 = 0;
+    arg0->mField00 = v0;
+}
+#endif

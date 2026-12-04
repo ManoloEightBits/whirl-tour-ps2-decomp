@@ -573,3 +573,32 @@ void func_0020D9E0(UnkHash20D9E0 *arg0, int arg1)
     }
     arg0->mFlag07 = 0;
 }
+
+struct UnkElem20E458
+{
+    int mField00;
+    int mField04;
+    int mField08;
+};
+
+struct UnkObj20E458
+{
+    int mCount00;          // 0x00
+    int mMask04;           // 0x04
+    int mField08;          // 0x08
+    UnkElem20E458 *mArr0C; // 0x0C
+};
+
+#ifdef NON_MATCHING
+// 0x0020E458: still differs from the game.
+void func_0020E458(UnkObj20E458 *arg0)
+{
+    printf("%i:", arg0->mCount00);
+    for (int i = 0; i < arg0->mCount00; i++)
+    {
+        UnkElem20E458 *e = &arg0->mArr0C[i];
+        printf(" %i:%X:%X:%X  ", e->mField00 & arg0->mMask04, e->mField04, e->mField08, e->mField00);
+    }
+    printf("\n");
+}
+#endif

@@ -712,3 +712,83 @@ extern "C" void func_00136EC0__FP12UnkObj136EC0(void *, UnkObj136EC0 *arg0)
     SceneRootDestroy198210(arg0->mRoot1C);
     func_00115BB0__Fv(arg0->mField18);
 }
+
+int func_001262E0(int); // 0x001262E0
+
+struct UnkSub137730_00
+{
+    char pad00[0x1890];
+    f32 mField1890; // 0x1890
+    f32 mField1894; // 0x1894
+    f32 mField1898; // 0x1898
+    char pad189C[0x0C];
+    u32 mCount18A8; // 0x18A8
+    int mArr18AC[1]; // 0x18AC
+};
+
+struct UnkSub137730_1C
+{
+    char pad00[0x28];
+    u32 mFlags28;   // 0x28
+    char pad2C[0x28];
+    int mCount54;   // 0x54
+    int mArr58[1];  // 0x58
+    char pad5C[0x58];
+    f32 mFieldB4;   // 0xB4
+    f32 mFieldB8;   // 0xB8
+    f32 mFieldBC;   // 0xBC
+};
+
+struct UnkObj137730
+{
+    UnkSub137730_00 *mSub00; // 0x00
+    char pad04[0x18];
+    UnkSub137730_1C *mSub1C; // 0x1C
+};
+
+#ifdef NON_MATCHING
+// 0x00137730: still differs from the game.
+void func_00137730(UnkObj137730 *arg0)
+{
+    UnkSub137730_00 *s2 = arg0->mSub00;
+    arg0->mSub1C->mFieldB4 = s2->mField1890;
+    arg0->mSub1C->mFieldB8 = s2->mField1894;
+    arg0->mSub1C->mFieldBC = s2->mField1898;
+    arg0->mSub1C->mFlags28 &= ~1;
+    for (u32 i = 0; i < s2->mCount18A8; i++)
+    {
+        UnkSub137730_1C *s0 = arg0->mSub1C;
+        int v = func_001262E0(s2->mArr18AC[i]);
+        if (v != 0)
+        {
+            s0->mArr58[s0->mCount54] = v;
+            s0->mCount54++;
+            arg0->mSub1C->mFlags28 |= 1;
+        }
+    }
+}
+#endif
+
+void func_00136DC0(UnkObj136EC0 *arg0)
+{
+    if (arg0->mSub00->mCb18DC != 0)
+    {
+        ((void (*)(UnkObj1BCAC0 *, void *))arg0->mSub00->mCb18DC)(arg0->mObj6C, arg0);
+    }
+    func_001BCBB8(arg0->mObj6C);
+    func_001BDE60__Fi(arg0->mField0C, 0.0f);
+    func_001B6358(arg0->mField20);
+    arg0->mField20 = 0;
+    Action1974D8At14EC80(arg0->mField34);
+    Action1974D8At14E9B0(arg0->mField38);
+    func_00171178();
+    func_00142368();
+    func_00141420();
+    func_001265D0();
+    SceneRootClear198158(arg0->mRoot1C);
+    int v = func_00115F58__Fv(arg0->mField18);
+    arg0->mField38 = 0;
+    arg0->mField34 = 0;
+    arg0->mField18 = v;
+    func_001515B8(0, 1.0f, 1.0f);
+}

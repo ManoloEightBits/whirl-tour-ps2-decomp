@@ -456,3 +456,35 @@ void func_001B3490(Mat4x4f_1B3490 *dst, const Mat4x4f_1B3490 *src)
     dst->m[3][2] = -(r3[0] * src->m[2][0] + r3[1] * r2[1] + r3[2] * r2[2]);
     dst->m[3][3] = 1.0f;
 }
+
+f32 Cos1B19E8(f32); // 0x001B19E8
+f32 Sin1B1910(f32); // 0x001B1910
+
+#ifdef NON_MATCHING
+// 0x001B3F80: still differs from the game.
+void func_001B3F80(Mat4x4f_1B3490 *arg0, f32 angle)
+{
+    f32 c = Cos1B19E8(angle);
+    f32 s = Sin1B1910(angle);
+    arg0->m[0][0] = 1.0f;
+    arg0->m[0][1] = 0.0f;
+    arg0->m[0][2] = 0.0f;
+    arg0->m[0][3] = 0.0f;
+    arg0->m[1][0] = 0.0f;
+    arg0->m[1][1] = 1.0f;
+    arg0->m[1][2] = 0.0f;
+    arg0->m[1][3] = 0.0f;
+    arg0->m[2][0] = 0.0f;
+    arg0->m[2][1] = 0.0f;
+    arg0->m[2][2] = 1.0f;
+    arg0->m[2][3] = 0.0f;
+    arg0->m[3][0] = 0.0f;
+    arg0->m[3][1] = 0.0f;
+    arg0->m[3][2] = 0.0f;
+    arg0->m[3][3] = 1.0f;
+    arg0->m[0][0] = c;
+    arg0->m[1][1] = c;
+    arg0->m[0][1] = s;
+    arg0->m[1][0] = -s;
+}
+#endif

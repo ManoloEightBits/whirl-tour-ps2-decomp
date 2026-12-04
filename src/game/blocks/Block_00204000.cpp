@@ -550,3 +550,39 @@ void func_00207810(UnkVec2077F0 *dst, const UnkVec2077F0 *src)
     dst->y = src->y;
     dst->z = src->z;
 }
+
+extern u32 data_0027B890[256];
+
+struct HashNode205078
+{
+    HashNode205078 *mNext00; // 0x00
+    int mVal04;              // 0x04
+    char mName08[1];         // 0x08
+};
+
+struct HashTable205078
+{
+    u32 mCap00;               // 0x00
+    int mDefault04;           // 0x04
+    HashNode205078 **mBuckets08; // 0x08
+};
+
+int func_00205078(HashTable205078 *arg0, const char *arg1)
+{
+    const u8 *p = (const u8 *)arg1;
+    u32 crc = 0xFFFFFFFF;
+    for (int i = strlen(arg1) - 1; i >= 0; i--)
+    {
+        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+    }
+    HashNode205078 *n = arg0->mBuckets08[crc % arg0->mCap00];
+    while (n != 0 && strcmp(n->mName08, arg1) != 0)
+    {
+        n = n->mNext00;
+    }
+    if (n != 0)
+    {
+        return n->mVal04;
+    }
+    return arg0->mDefault04;
+}

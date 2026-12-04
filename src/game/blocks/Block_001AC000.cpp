@@ -595,3 +595,96 @@ void func_001ACDC0(UnkObj1ACDC0 *arg0)
     } while (0);
     arg0->mField4C = 0;
 }
+
+struct UnkObj1AEB00
+{
+    u8 mField00;    // 0x00
+    u8 mStride01;   // 0x01
+    char pad02[0x0A];
+    u16 mCount0C;   // 0x0C
+    char pad0E[0x02];
+    f32 mData10[1];  // 0x10
+};
+
+struct UnkElem1AEB00
+{
+    f32 mVal00;
+    int mFlags04;
+};
+
+#ifdef NON_MATCHING
+// 0x001AEB00: still differs from the game.
+void func_001AEB00(UnkObj1AEB00 *arg0)
+{
+    if (arg0->mCount0C >= 2)
+    {
+        for (u32 i = 0; i < (u32)(arg0->mCount0C - 1); i++)
+        {
+            u32 next = i + 1;
+            UnkElem1AEB00 *a = (UnkElem1AEB00 *)&arg0->mData10[i * arg0->mStride01];
+            UnkElem1AEB00 *b = (UnkElem1AEB00 *)&arg0->mData10[next * arg0->mStride01];
+            if (__builtin_fabsf(a->mVal00 - b->mVal00) < 0.0001f)
+            {
+                a->mFlags04 |= b->mFlags04;
+                arg0->mCount0C--;
+                int rem = arg0->mCount0C - next;
+                if (rem != 0)
+                {
+                    memcpy(&arg0->mData10[next * arg0->mStride01],
+                           &arg0->mData10[(i + 2) * arg0->mStride01],
+                           rem * 4 * arg0->mStride01);
+                }
+                i--;
+            }
+        }
+    }
+    for (u32 i = 0; i < arg0->mCount0C; i++)
+    {
+        f32 *p = &arg0->mData10[i * arg0->mStride01];
+        if (i == 0)
+            *p += 1.0f;
+        else
+            *p -= 1.0f;
+    }
+}
+#endif
+
+struct UnkRing1ACFA0
+{
+    char pad00[0x44];
+    int mBuf44;     // 0x44
+    int mSize48;    // 0x48
+    int mReadPos4C; // 0x4C
+};
+
+#ifdef NON_MATCHING
+// 0x001ACFA0: still differs from the game.
+void func_001ACFA0(int *arg0, int *arg1, int *arg2, int *arg3, UnkRing1ACFA0 *arg4, int arg5)
+{
+    int size = arg4->mSize48;
+    int readPos = arg4->mReadPos4C;
+    int avail = ((arg5 + size - readPos) - 0x400) % size;
+    if ((u32)(arg5 - readPos) < 0x400U)
+    {
+        *arg0 = arg4->mBuf44;
+        *arg1 = 0;
+        *arg2 = arg4->mBuf44;
+        *arg3 = 0;
+        return;
+    }
+    int aligned = (avail / 0x400) << 10;
+    int buf = arg4->mBuf44;
+    if (size - readPos >= aligned)
+    {
+        *arg0 = buf + readPos;
+        *arg1 = aligned;
+        *arg2 = 0;
+        *arg3 = 0;
+        return;
+    }
+    *arg0 = buf + readPos;
+    *arg1 = arg4->mSize48 - arg4->mReadPos4C;
+    *arg2 = arg4->mBuf44;
+    *arg3 = aligned - (arg4->mSize48 - arg4->mReadPos4C);
+}
+#endif

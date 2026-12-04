@@ -580,3 +580,30 @@ int func_001C50A0(UnkObj1C50A0 *arg0, u8 **arg1, u32 *arg2, u32 arg3)
     *arg1 += n;
     return arg0->mPos10 == arg3;
 }
+
+struct UnkPts1C4A78
+{
+    f32 mField00;
+    f32 x0, y0, z0; // 0x04..0x0C
+    f32 x1, y1, z1; // 0x10..0x18
+    f32 x2, y2, z2; // 0x1C..0x24
+};
+
+struct Vec3f_1C4A78
+{
+    f32 x, y, z;
+};
+
+#ifdef NON_MATCHING
+// 0x001C4A78: still differs from the game.
+void func_001C4A78(const UnkPts1C4A78 *arg0, const UnkPts1C4A78 *arg1, Vec3f_1C4A78 *arg2, f32 t)
+{
+    f32 c0 = t * -6.0f + 6.0f;
+    f32 t18 = t * 18.0f;
+    f32 c2 = t18 - 12.0f;
+    f32 c1 = 6.0f - t18;
+    arg2->x = c0 * arg0->x0 + c2 * arg0->x2 + c1 * arg1->x1 + t * (arg1->x0 * 6.0f);
+    arg2->y = c0 * arg0->y0 + c2 * arg0->y2 + c1 * arg1->y1 + t * (arg1->y0 * 6.0f);
+    arg2->z = c0 * arg0->z0 + c2 * arg0->z2 + c1 * arg1->z1 + t * (arg1->z0 * 6.0f);
+}
+#endif

@@ -48,6 +48,26 @@ void IVP_Meta_Collision_Filter::AddFilter1C6BA8(int filter)
     v->mCount = v->mCount + 1;
 }
 
+#ifdef NON_MATCHING
+// 34/37 diffs at 0x001C6CA8: IVP_Small_Vec addressing/register scheduling.
+int IVP_Meta_Collision_Filter::check_objects_for_collision_detection(IVP_Real_Object *a, IVP_Real_Object *b)
+{
+    IVP_Small_Vec *v = &mFilters08;
+    int i = v->mCount - 1;
+    int res = 1;
+    if (i >= 0)
+    {
+        do
+        {
+            IVP_Collision_Filter *f = (IVP_Collision_Filter *)v->mData[i];
+            i--;
+            res &= f->check_objects_for_collision_detection(a, b);
+        } while (i >= 0);
+    }
+    return res;
+}
+#endif
+
 IVP_Meta_Collision_Filter::~IVP_Meta_Collision_Filter()
 {
     IVP_Small_Vec *v = &mFilters08;

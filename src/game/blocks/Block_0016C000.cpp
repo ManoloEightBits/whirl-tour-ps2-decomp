@@ -75,3 +75,28 @@ void func_0016FDB8(EnvObj *obj)
     EnvObjCleanup14FB70(obj);
     MemFree1BD978(obj);
 }
+
+extern char data_00262838[32][32];
+
+int func_0016EFC8(const char *arg0)
+{
+    int i = 0;
+    while (i < 0x20)
+    {
+        char *s = data_00262838[i];
+        if (strlen(s) != 0)
+        {
+            if (strcmp(arg0, s) == 0)
+            {
+                break;
+            }
+        }
+        else
+        {
+            strcpy(s, arg0);
+            break;
+        }
+        i++;
+    }
+    return 1 << i;
+}

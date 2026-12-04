@@ -846,3 +846,54 @@ void func_001FC6D8(UnkArg0_1FC6D8 *arg0, UnkArg1_1FC6D8 *arg1, f32 f0)
     o = arg1->mObj28;
     (*o)->mFn1C((char *)o + (*o)->mOff18);
 }
+
+struct SmallVec1FD510
+{
+    u16 mCap00;
+    u16 mCount02;
+    int *mData04;
+
+    int IndexOf(int val)
+    {
+        int i = mCount02 - 1;
+        while (i >= 0 && mData04[i] != val)
+            i--;
+        return i;
+    }
+
+    void Remove(int val)
+    {
+        int idx = IndexOf(val);
+        mCount02--;
+        for (int i = idx; i < mCount02; i++)
+            mData04[i] = mData04[i + 1];
+    }
+};
+
+struct UnkObj1FD660
+{
+    int mField00;
+    SmallVec1FD510 mVec04;
+};
+
+struct UnkObj1FD510
+{
+    char pad00[0x0C];
+    SmallVec1FD510 mVec0C;
+};
+
+void func_001FD660(UnkObj1FD660 *arg0, int arg1)
+{
+    if (arg0->mVec04.IndexOf(arg1) != -1)
+    {
+        arg0->mVec04.Remove(arg1);
+    }
+}
+
+void func_001FD510(UnkObj1FD510 *arg0, int arg1)
+{
+    if (arg0->mVec0C.IndexOf(arg1) != -1)
+    {
+        arg0->mVec0C.Remove(arg1);
+    }
+}

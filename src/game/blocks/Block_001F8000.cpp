@@ -460,3 +460,52 @@ void func_001F9FE8(UnkVtbl1F9FE8 **arg0, int arg1)
         }
     }
 }
+
+extern "C" void func_001F9260(void *, void *, int);
+
+struct UnkNode1F9700
+{
+    char pad00[0x08];
+    UnkNode1F9700 *mNext08; // 0x08
+};
+
+struct UnkArg1F9700_1
+{
+    char pad00[0xAC];
+    f32 mFieldAC; // 0xAC
+    f32 mFieldB0; // 0xB0
+};
+
+struct UnkObj1F9700
+{
+    char pad00[0x14];
+    UnkNode1F9700 *mHead14; // 0x14
+};
+
+struct UnkSp1F9700
+{
+    f32 f0;
+    f32 f4;
+    UnkArg1F9700_1 *p8;
+};
+
+static inline void Recurse1F9700(UnkNode1F9700 *n, UnkSp1F9700 *sp, int arg2)
+{
+    if (n != 0)
+    {
+        Recurse1F9700(n->mNext08, sp, arg2);
+        func_001F9260(n, sp, arg2);
+    }
+}
+
+#ifdef NON_MATCHING
+// 0x001F9700: still differs from the game.
+void func_001F9700(UnkObj1F9700 *arg0, UnkArg1F9700_1 *arg1, int arg2)
+{
+    UnkSp1F9700 sp;
+    sp.f4 = arg1->mFieldB0;
+    sp.f0 = arg1->mFieldAC;
+    sp.p8 = arg1;
+    Recurse1F9700(arg0->mHead14, &sp, arg2);
+}
+#endif

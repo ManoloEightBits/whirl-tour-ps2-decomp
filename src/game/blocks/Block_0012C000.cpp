@@ -966,3 +966,40 @@ int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
     return hit;
 }
 #endif
+
+void func_001BD9A8(int); // 0x001BD9A8
+void *func_001BD558(int, int); // 0x001BD558
+int func_001BEB60(int); // 0x001BEB60
+void func_001BDEB0(int, int, void *, int); // 0x001BDEB0
+
+struct UnkObj12CBD8
+{
+    int mCount00;      // 0x00
+    int mSize04;       // 0x04
+    int mArr08[35];    // 0x08
+    int mField94;      // 0x94
+};
+
+#ifdef NON_MATCHING
+// 0x0012CBD8: still differs from the game.
+void *func_0012CBD8(UnkObj12CBD8 *arg0, int arg1, int arg2, const void *arg3, int arg4)
+{
+    void *sp0;
+    func_001BD9A8(arg0->mField94);
+    arg0->mCount00++;
+    arg0->mSize04 += arg4;
+    sp0 = func_001BD558(arg4, 6);
+    if (sp0 != 0)
+    {
+        memcpy(sp0, arg3, arg4);
+        int *base = arg0->mArr08;
+        if (base[arg1] == 0)
+        {
+            base[arg1] = func_001BEB60(3);
+        }
+        func_001BDEB0(base[arg1], arg2, &sp0, 4);
+    }
+    func_001BD9A8(0);
+    return sp0;
+}
+#endif

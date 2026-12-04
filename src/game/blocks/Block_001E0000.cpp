@@ -526,3 +526,48 @@ void func_001E1B98(UnkObj1E1B98 *arg0)
     }
 }
 #endif
+
+struct UnkObj1E2208
+{
+    char pad00[0x30];
+    f32 mF30; // 0x30
+    f32 mF34; // 0x34
+    f32 mF38; // 0x38
+    f32 mF3C; // 0x3C
+    f32 mF40; // 0x40
+    f32 mF44; // 0x44
+    f32 mF48; // 0x48
+    f32 mF4C; // 0x4C
+    f32 mF50; // 0x50
+    f32 mF54; // 0x54
+    f32 mF58; // 0x58
+    f32 mF5C; // 0x5C
+    char pad60[0x08];
+    f32 mF68; // 0x68
+};
+
+#ifdef NON_MATCHING
+// 0x001E2208: still differs from the game.
+void func_001E2208(UnkObj1E2208 *arg0)
+{
+    f32 f12 = arg0->mF50;
+    f32 f8 = arg0->mF54;
+    f32 f13 = arg0->mF3C;
+    f32 f9 = arg0->mF40;
+    f32 f2 = arg0->mF44;
+    f32 f3 = arg0->mF30;
+    f32 f10 = f2 / (f12 + f8);
+    f32 f6 = arg0->mF4C;
+    f32 f7 = arg0->mF38;
+    f32 f11 = f3 / (f13 + f9);
+    f32 f2_2 = f2 - f10 * f8;
+    f32 f3_2 = f3 - f11 * f9;
+    f32 f2_3 = f10 * f12;
+    f32 f3_3 = f11 * f13;
+    f32 e0 = (f6 * f2 * f2 - arg0->mF48 * f2_3 * f2_3 - f6 * f2_2 * f2_2) * 0.5f;
+    f32 e1 = (f7 * f3 * f3 - arg0->mF34 * f3_3 * f3_3 - f7 * f3_2 * f3_2) * 0.5f;
+    arg0->mF58 = e0;
+    arg0->mF5C = e1;
+    arg0->mF68 = e1 + e0;
+}
+#endif
