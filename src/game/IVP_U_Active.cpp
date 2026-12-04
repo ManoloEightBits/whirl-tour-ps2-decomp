@@ -404,3 +404,170 @@ void func_002003B0(IVP_U_Active_Float *arg0, int arg1)
 {
     DtorActiveFloat2Op(arg0, arg1, data_002AC490, data_002AC4A8);
 }
+
+void func_00203ED0(void *, void *); // 0x00203ED0
+void func_00203FF0(void *, void *); // 0x00203FF0
+void func_00204280(void *, void *); // 0x00204280
+void func_002043F0(void *, void *); // 0x002043F0
+
+static inline void AddListener(IVP_U_Active_Float *src, void *listener)
+{
+    IntVec *v = &src->mVec0C;
+    if ((u16)v->mCount >= (u16)v->mCap)
+        v->Grow20D0B0();
+    v->mData[v->mCount] = (int)listener;
+    v->mCount++;
+    src->mRefCount04++;
+}
+
+#define CTOR_ACTIVE_FLOAT_2OP(arg0, name, arg2, arg3, vt20, vt8, extra) \
+    VptrAt(arg0, 8) = data_002AC6D8; \
+    arg0->mName00 = CopyString20CD70(name); \
+    arg0->mRefCount04 = 0; \
+    VptrAt(arg0, 8) = data_002AC6B8; \
+    IntVec *v = &arg0->mVec0C; \
+    arg0->mVec0C.mCap = 0; \
+    v->mCount = 0; \
+    v->mData = 0; \
+    VptrAt(arg0, 0x20) = vt20; \
+    VptrAt(arg0, 8) = vt8; \
+    *(IVP_U_Active_Float **)((char *)arg0 + 0x28) = arg3; \
+    extra \
+    arg0->mInline14[1] = 0; \
+    arg0->mInline14[0] = 0; \
+    arg0->mInline14[2] = 0; \
+    *(IVP_U_Active_Float **)((char *)arg0 + 0x24) = arg2; \
+    AddListener(arg2, (char *)arg0 + 0x20); \
+    AddListener(*(IVP_U_Active_Float **)((char *)arg0 + 0x28), (char *)arg0 + 0x20);
+
+IVP_U_Active_Float *func_001FF8B8(IVP_U_Active_Float *arg0, const char *name, IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3)
+{
+    CTOR_ACTIVE_FLOAT_2OP(arg0, name, arg2, arg3, data_002AC538, data_002AC550, );
+    func_00203ED0(arg0, arg0);
+    return arg0;
+}
+
+IVP_U_Active_Float *func_001FFC60(IVP_U_Active_Float *arg0, const char *name, IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3)
+{
+    CTOR_ACTIVE_FLOAT_2OP(arg0, name, arg2, arg3, data_002AC500, data_002AC518, );
+    func_00203FF0(arg0, arg0);
+    return arg0;
+}
+
+IVP_U_Active_Float *func_00200250(IVP_U_Active_Float *arg0, const char *name, IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3)
+{
+    CTOR_ACTIVE_FLOAT_2OP(arg0, name, arg2, arg3, data_002AC490, data_002AC4A8, );
+    func_002043F0(arg0, arg0);
+    return arg0;
+}
+
+IVP_U_Active_Float *func_00204110(IVP_U_Active_Float *arg0, const char *name, IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3, f32 scale)
+{
+    CTOR_ACTIVE_FLOAT_2OP(arg0, name, arg2, arg3, data_002AC4C8, data_002AC4E0, *(f32 *)((char *)arg0 + 0x2C) = scale;);
+    func_00204280(arg0, arg0);
+    return arg0;
+}
+
+extern char data_002AC3D0[];
+extern char data_002AC3E8[];
+extern char data_002AC400[];
+extern char data_002AC420[];
+extern char data_002AC438[];
+void func_002047D0(void *, void *); // 0x002047D0
+void func_00204948(void *, void *); // 0x00204948
+
+IVP_U_Active_Int *func_00200788(
+    IVP_U_Active_Int *arg0, const char *name,
+    IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3, IVP_U_Active_Float *arg4)
+{
+    VptrAt(arg0, 8) = data_002AC6D8;
+    arg0->mName00 = CopyString20CD70(name);
+    arg0->mRefCount04 = 0;
+    VptrAt(arg0, 8) = data_002AC698;
+    IntVec *v = &arg0->mVec0C;
+    arg0->mVec0C.mCap = 0;
+    v->mCount = 0;
+    v->mData = 0;
+    VptrAt(arg0, 0x20) = data_002AC420;
+    VptrAt(arg0, 8) = data_002AC438;
+    *(IVP_U_Active_Float **)((char *)arg0 + 0x28) = arg3;
+    *(IVP_U_Active_Float **)((char *)arg0 + 0x2C) = arg4;
+    arg0->mInline14[1] = 0;
+    arg0->mInline14[0] = 0;
+    arg0->mInline14[2] = 0;
+    *(IVP_U_Active_Float **)((char *)arg0 + 0x24) = arg2;
+    AddListener(arg2, (char *)arg0 + 0x20);
+    AddListener(*(IVP_U_Active_Float **)((char *)arg0 + 0x28), (char *)arg0 + 0x20);
+    AddListener(*(IVP_U_Active_Float **)((char *)arg0 + 0x2C), (char *)arg0 + 0x20);
+    func_002047D0(arg0, arg0);
+    return arg0;
+}
+
+IVP_U_Active_Float *func_00200C40(
+    IVP_U_Active_Float *arg0, const char *name,
+    IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3, IVP_U_Active_Float *arg4)
+{
+    VptrAt(arg0, 8) = data_002AC6D8;
+    arg0->mName00 = CopyString20CD70(name);
+    arg0->mRefCount04 = 0;
+    VptrAt(arg0, 8) = data_002AC6B8;
+    IntVec *v = &arg0->mVec0C;
+    arg0->mVec0C.mCap = 0;
+    v->mCount = 0;
+    v->mData = 0;
+    VptrAt(arg0, 0x20) = data_002AC3E8;
+    VptrAt(arg0, 0x24) = data_002AC3D0;
+    VptrAt(arg0, 8) = data_002AC400;
+    *(IVP_U_Active_Float **)((char *)arg0 + 0x2C) = arg3;
+    *(IVP_U_Active_Float **)((char *)arg0 + 0x30) = arg4;
+    arg0->mInline14[1] = 0;
+    arg0->mInline14[0] = 0;
+    arg0->mInline14[2] = 0;
+    *(IVP_U_Active_Float **)((char *)arg0 + 0x28) = arg2;
+    AddListener(arg2, (char *)arg0 + 0x24);
+    AddListener(*(IVP_U_Active_Float **)((char *)arg0 + 0x2C), (char *)arg0 + 0x20);
+    AddListener(*(IVP_U_Active_Float **)((char *)arg0 + 0x30), (char *)arg0 + 0x20);
+    func_00204948(arg0, arg0);
+    return arg0;
+}
+
+#ifdef NON_MATCHING
+// 2/36 diffs at 0x002032F8 and 0x00203388: 0x1C and 0x24 store order
+IVP_U_Active_Float *func_002032F8(IVP_U_Active_Float *arg0, const char *name, f32 val)
+{
+    VptrAt(arg0, 8) = data_002AC6D8;
+    arg0->mName00 = CopyString20CD70(name);
+    arg0->mRefCount04 = 0;
+    VptrAt(arg0, 8) = data_002AC6B8;
+    IntVec *v = &arg0->mVec0C;
+    arg0->mVec0C.mCap = 0;
+    v->mCount = 0;
+    v->mData = 0;
+    *(f32 *)((char *)arg0 + 0x24) = val;
+    *(f32 *)((char *)arg0 + 0x1C) = val;
+    VptrAt(arg0, 0x20) = data_002AC658;
+    VptrAt(arg0, 8) = (void *)&_vt$28IVP_U_Active_Terminal_Double;
+    arg0->mInline14[1] = 0;
+    arg0->mInline14[0] = 0;
+    return arg0;
+}
+
+IVP_U_Active_Int *func_00203388(IVP_U_Active_Int *arg0, const char *name, int val)
+{
+    VptrAt(arg0, 8) = data_002AC6D8;
+    arg0->mName00 = CopyString20CD70(name);
+    arg0->mRefCount04 = 0;
+    VptrAt(arg0, 8) = data_002AC698;
+    IntVec *v = &arg0->mVec0C;
+    arg0->mVec0C.mCap = 0;
+    v->mCount = 0;
+    v->mData = 0;
+    *(int *)((char *)arg0 + 0x24) = val;
+    arg0->mInline14[2] = val;
+    VptrAt(arg0, 0x20) = data_002AC618;
+    VptrAt(arg0, 8) = (void *)&_vt$25IVP_U_Active_Terminal_Int;
+    arg0->mInline14[1] = 0;
+    arg0->mInline14[0] = 0;
+    return arg0;
+}
+#endif

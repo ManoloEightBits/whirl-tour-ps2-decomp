@@ -616,3 +616,135 @@ void func_001FC4C0(void *arg0, int *arg1, void *arg2)
     func_0020B298(a, *arg1);
     *arg1 = func_0020AD18_3(*(int *)((char *)arg0 + 8), arg1, v);
 }
+
+extern "C" void __builtin_delete(void *);
+
+struct UnkVec1FD7A8
+{
+    s16 mCap00;
+    s16 mCount02;
+    void **mData04;
+};
+
+struct UnkObj1FD7A8
+{
+    int mField00;
+    UnkVec1FD7A8 mVec04;
+    UnkVec1FD7A8 mVec0C;
+    char mInline14[8];
+};
+
+static inline void FreeVec1FD7A8(UnkVec1FD7A8 *v, void *inlineBuf)
+{
+    if (v->mData04 != inlineBuf)
+    {
+        if (v->mData04 != 0)
+            func_0020A0E8(v->mData04);
+        v->mData04 = 0;
+        v->mCap00 = 0;
+    }
+    v->mCount02 = 0;
+}
+
+void func_001FD7A8(UnkObj1FD7A8 *arg0, int flags)
+{
+    FreeVec1FD7A8(&arg0->mVec0C, arg0->mInline14);
+    FreeVec1FD7A8(&arg0->mVec04, &arg0->mVec0C);
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+
+struct UnkElem1FD388_4
+{
+    virtual void Slot1(int *) = 0;
+};
+
+struct UnkObj1FD388
+{
+    int mField00;
+    UnkVec1FD7A8 mVec04;
+    UnkVec1FD7A8 mVec0C;
+    char mInline14[4];
+    int mField18;
+};
+
+#ifdef NON_MATCHING
+// 11/57 diffs at 0x001FD388: $s3/$s4 register swap on loop index vs mVec04
+void func_001FD388(UnkObj1FD388 *arg0)
+{
+    if (arg0->mField00 != 0 && arg0->mField18 == 0)
+    {
+        UnkVec1FD7A8 *v1 = &arg0->mVec04;
+        int i;
+        for (i = 0; i < (int)(u16)v1->mCount02; i++)
+        {
+            UnkElem1FD388_4 *s1 = (UnkElem1FD388_4 *)v1->mData04[i];
+            UnkVec1FD7A8 *v2 = &arg0->mVec0C;
+            int j;
+            for (j = 0; j < (int)(u16)v2->mCount02; j++)
+            {
+                int *a1 = (int *)v2->mData04[j];
+                if (*a1 != 0)
+                {
+                    s1->Slot1(a1);
+                }
+            }
+        }
+    }
+}
+#endif
+
+struct UnkSub1FDE50_40
+{
+    int mField00;
+    int mField04;
+    void *mField08;
+};
+
+struct UnkSub1FDE50_8
+{
+    char pad_00[0x40];
+    UnkSub1FDE50_40 *mSub40;
+};
+
+struct UnkElem1FDE50
+{
+    char pad_00[0x8];
+    UnkSub1FDE50_8 *mSub08;
+    char pad_0C[0x64];
+};
+
+struct UnkObj1FDE50
+{
+    int mCount00;
+    int mField04;
+    UnkElem1FDE50 *mArr08;
+};
+
+#ifdef NON_MATCHING
+// 1/41 diffs at 0x001FDE50: addu $v0, $a1, $v0 vs $v0, $a1 operand order
+void func_001FDE50(UnkObj1FDE50 *arg0, int flags)
+{
+    int i;
+    for (i = 0; i < arg0->mCount00; i++)
+    {
+        UnkSub1FDE50_8 *p = arg0->mArr08[i].mSub08;
+        if (p != 0 && p->mSub40 != 0)
+        {
+            p->mSub40->mField08 = 0;
+            p->mSub40 = 0;
+        }
+    }
+    if (arg0->mArr08 != 0)
+    {
+        func_0020A0E8(arg0->mArr08);
+        arg0->mArr08 = 0;
+    }
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+#endif

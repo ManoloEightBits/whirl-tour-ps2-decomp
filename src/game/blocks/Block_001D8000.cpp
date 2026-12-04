@@ -404,3 +404,78 @@ void func_001D8300(int arg0, UnkVec *arg1)
     arg1->mData[arg1->mCount] = arg0;
     arg1->mCount = arg1->mCount + 1;
 }
+
+struct UnkVt1D8438
+{
+    int mField00;
+    virtual void Slot1(void *, void *, void *) = 0;
+    virtual void Slot2(void *, void *, void *) = 0;
+};
+
+struct UnkSub1D8438_24
+{
+    int mField00;
+    f32 mField04;
+    int mField08;
+    f32 mField0C;
+};
+
+struct UnkSub1D8438_C
+{
+    char pad_00[0x20];
+    UnkVt1D8438 *mSub20;
+    UnkSub1D8438_24 *mSub24;
+    char pad_28[0x88];
+    f32 mFieldB0;
+};
+
+struct UnkVec1D8438
+{
+    f32 x, y, z;
+};
+
+struct UnkObj1D8438
+{
+    char pad_00[0x8];
+    f32 mField08;
+    UnkSub1D8438_C *mSub0C;
+    int mField10;
+    char pad_14[0x44];
+    UnkVec1D8438 *mSub58;
+};
+
+void func_001D8438(UnkObj1D8438 *arg0, UnkVec1D8438 *arg1, UnkVec1D8438 *arg2)
+{
+    UnkSub1D8438_C *v1 = arg0->mSub0C;
+    UnkVec1D8438 *lim = arg0->mSub58;
+    UnkSub1D8438_24 *s1 = v1->mSub24;
+    if (lim != 0)
+    {
+        if (lim->x < arg2->x)
+            arg2->x = lim->x;
+        else if (arg2->x < -lim->x)
+            arg2->x = -lim->x;
+        if (arg0->mSub58->y < arg2->y)
+            arg2->y = arg0->mSub58->y;
+        else if (arg2->y < -arg0->mSub58->y)
+            arg2->y = -arg0->mSub58->y;
+        if (arg0->mSub58->z < arg2->z)
+            arg2->z = arg0->mSub58->z;
+        else if (arg2->z < -arg0->mSub58->z)
+            arg2->z = -arg0->mSub58->z;
+    }
+    else if (arg0->mField10 == 0 || arg0->mField08 != 0.0f)
+    {
+        f32 lenSq = arg2->x * arg2->x + arg2->y * arg2->y + arg2->z * arg2->z;
+        f32 maxLen = s1->mField0C * v1->mFieldB0;
+        if (maxLen * maxLen < lenSq)
+        {
+            v1->mSub20->Slot2(s1, arg0, arg2);
+        }
+    }
+    f32 maxLen1 = s1->mField04;
+    if (maxLen1 * maxLen1 < arg1->x * arg1->x + arg1->y * arg1->y + arg1->z * arg1->z)
+    {
+        arg0->mSub0C->mSub20->Slot1(s1, arg0, arg1);
+    }
+}

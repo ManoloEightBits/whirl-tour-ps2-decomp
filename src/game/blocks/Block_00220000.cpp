@@ -91,3 +91,170 @@ signed char func_002233C8(UnkObj2233C8 *a) { return a->mField08; }
 struct UnkObj2233D0 { char pad[0x14]; int mField14; };
 int func_002233D0(UnkObj2233D0 *a) { return a->mField14; }
 
+extern "C" void *__builtin_new(unsigned int);
+extern "C" void *__builtin_vec_new(unsigned int);
+extern "C" void __builtin_delete(void *);
+void func_0020A0E8(void *); // 0x0020A0E8
+struct IVP_Controller;
+void func_001FA148(IVP_Controller *, void *); // 0x001FA148
+void func_0020DF10(void *, void *, void *, int); // 0x0020DF10
+extern char _vt$23IVP_Controller_Buoyancy[];
+
+struct UnkSub221158_28
+{
+    int mField00;
+    char pad_04[0xC];
+    int mField10;
+    int mField14;
+    int mField18;
+};
+
+struct UnkSub221158_8
+{
+    char pad_00[0x5E];
+    u16 mCount5E;
+    int *mArr60;
+};
+
+struct UnkSub221158_10
+{
+    int mField00;
+    int mField04;
+    int mField08;
+};
+
+struct UnkObj221158
+{
+    void *mVptr00;
+    int mField04;
+    UnkSub221158_8 *mSub08;
+    int mField0C;
+    UnkSub221158_10 mSub10;
+    int mField1C;
+    int mField20;
+    int mField24;
+    UnkSub221158_28 *mArr28;
+    int mField2C;
+    int mField30;
+};
+
+#define INIT_221158(obj, a1, a2) \
+    (obj)->mField04 = (a1); \
+    (obj)->mVptr00 = _vt$23IVP_Controller_Buoyancy; \
+    (obj)->mSub08 = (a2); \
+    func_001FA148((IVP_Controller *)(obj), (a2)); \
+    UnkSub221158_10 *s = &(obj)->mSub10; \
+    s->mField00 = 0; \
+    s->mField04 = 0; \
+    s->mField08 = 0; \
+    (obj)->mField24 = 0; \
+    (obj)->mField20 = 0; \
+    u16 n = (obj)->mSub08->mCount5E; \
+    (obj)->mArr28 = (UnkSub221158_28 *)__builtin_vec_new(n * 0x1C); \
+    int i; \
+    for (i = 0; i < (int)n; i++) \
+    { \
+        (obj)->mArr28[i].mField00 = (obj)->mSub08->mArr60[i]; \
+        (obj)->mArr28[i].mField10 = 0; \
+        (obj)->mArr28[i].mField14 = 0; \
+        (obj)->mArr28[i].mField18 = 0; \
+    } \
+    (obj)->mField2C = 0; \
+    (obj)->mField30 = 0;
+
+UnkObj221158 *func_00221158(UnkObj221158 *arg0, int arg1, UnkSub221158_8 *arg2)
+{
+    INIT_221158(arg0, arg1, arg2);
+    return arg0;
+}
+
+void func_002212F0(char *arg0, void *unused, UnkSub221158_8 *arg2)
+{
+    UnkObj221158 *obj = (UnkObj221158 *)__builtin_new(0x40);
+    INIT_221158(obj, (int)arg0, arg2);
+    func_0020DF10(arg0 + 4, arg2, obj, i);
+}
+
+struct UnkObj2232B0
+{
+    void **mArr00;
+    void **mArr04;
+    s8 mCount08;
+};
+
+void func_002232B0(UnkObj2232B0 *arg0, int flags)
+{
+    int i;
+    for (i = 0; i < arg0->mCount08; i++)
+    {
+        if (arg0->mArr00[i] != 0)
+        {
+            func_0020A0E8(arg0->mArr00[i]);
+            arg0->mArr00[i] = 0;
+        }
+    }
+    for (i = 0; i <= arg0->mCount08; i++)
+    {
+        if (arg0->mArr04[i] != 0)
+        {
+            func_0020A0E8(arg0->mArr04[i]);
+            arg0->mArr04[i] = 0;
+        }
+    }
+    if (arg0->mArr00 != 0)
+    {
+        func_0020A0E8(arg0->mArr00);
+        arg0->mArr00 = 0;
+    }
+    if (arg0->mArr04 != 0)
+    {
+        func_0020A0E8(arg0->mArr04);
+        arg0->mArr04 = 0;
+    }
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+
+struct UnkObj20DDB0;
+void func_0020DDB0(UnkObj20DDB0 *, int); // 0x0020DDB0
+extern char data_002AA2F8[];
+
+struct UnkVec221400
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+};
+
+struct UnkSub221400_18
+{
+    char pad_00[0x10];
+    UnkVec221400 mVec10;
+};
+
+struct UnkObj221400
+{
+    void *mVptr00;
+    char mSub04[0x14];
+    UnkSub221400_18 *mSub18;
+};
+
+void func_00221400(UnkObj221400 *arg0, int flags)
+{
+    arg0->mVptr00 = data_002AA2F8;
+    UnkVec221400 *v = &arg0->mSub18->mVec10;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg0)
+        i--;
+    int j = i;
+    v->mCount02--;
+    for (; j < (int)v->mCount02; j++)
+        v->mData04[j] = v->mData04[j + 1];
+    func_0020DDB0((UnkObj20DDB0 *)arg0->mSub04, 2);
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}

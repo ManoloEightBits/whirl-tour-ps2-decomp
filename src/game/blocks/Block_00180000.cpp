@@ -834,3 +834,25 @@ int func_00183018(int arg0, int arg1, int arg2, int arg3)
     }
     return n + m;
 }
+
+#include "common/libc.h"
+#include "game/Parser.h"
+int func_00128780(const char *); // 0x00128780
+
+int EventDescParseXML1821A8(int *arg0, char *arg1, UnkParser *arg2)
+{
+    char sp0[0x100];
+    int ret = 0;
+    arg2->ReadString1C2C78("name", arg1);
+    arg2->ReadString1C2C78("function", sp0);
+    if (strlen(arg1) != 0 && strlen(sp0) != 0)
+    {
+        ret = 1;
+        *arg0 = func_00128780(sp0);
+    }
+    else
+    {
+        printf("error : EventDesc_ParseXML() : Event '%s' needs function name\n", arg1);
+    }
+    return ret;
+}

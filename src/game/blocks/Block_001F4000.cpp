@@ -557,3 +557,46 @@ void func_001F5378(UnkObj1F5378A *arg0, UnkObj1F5378B *arg1)
     }
 }
 #endif
+
+#include "common/libc.h"
+extern "C" void *__builtin_new(unsigned int);
+void *func_001F3FE8(void *, int); // 0x001F3FE8
+void func_0020D790(void *, int); // 0x0020D790
+extern char data_002AD038[];
+extern char data_002ADE38[];
+
+struct UnkHash1F7400
+{
+    char pad_00[0xC];
+    void *mVptr0C;
+    int mSize10;
+};
+
+struct UnkObj1F7400
+{
+    void *mField00;
+    int mField04;
+    UnkHash1F7400 *mHash08;
+    UnkHash1F7400 *mHash0C;
+    int mField10;
+    int mField14;
+};
+
+#ifdef NON_MATCHING
+// 3/42 diffs at 0x001F7400: $v0/$v1 register swap on data_002ADE38
+UnkObj1F7400 *func_001F7400(UnkObj1F7400 *arg0, int arg1)
+{
+    memset(arg0, 0, 0x18);
+    arg0->mField04 = arg1;
+    arg0->mField00 = func_001F3FE8(__builtin_new(0x20), arg1);
+    UnkHash1F7400 *h1 = (UnkHash1F7400 *)__builtin_new(0x10);
+    func_0020D790(h1, 0x10);
+    arg0->mHash08 = h1;
+    h1->mVptr0C = data_002ADE38;
+    UnkHash1F7400 *h2 = (UnkHash1F7400 *)__builtin_new(0x10);
+    func_0020D790(h2, 0x10);
+    arg0->mHash0C = h2;
+    h2->mVptr0C = data_002AD038;
+    return arg0;
+}
+#endif

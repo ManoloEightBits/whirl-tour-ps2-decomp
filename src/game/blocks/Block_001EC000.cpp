@@ -144,3 +144,76 @@ int func_001EF5B0(UnkObj1EF5B0 *arg0, int arg1)
     }
     return 0;
 }
+
+int func_001E1FA0(void *, void *); // 0x001E1FA0
+struct UnkObj1EF5B0;
+int func_001EF5B0(UnkObj1EF5B0 *, int); // 0x001EF5B0
+void func_0020D0B0(void *); // 0x0020D0B0
+
+struct UnkVec1EF458
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+};
+
+struct UnkSub1EF458_1C4
+{
+    char pad_00[0x20];
+    int mField20;
+};
+
+struct UnkArg1EF458
+{
+    char pad_00[0x1C4];
+    UnkSub1EF458_1C4 *mSub1C4;
+};
+
+struct UnkSub1EF458_20
+{
+    char pad_00[0x36];
+    u16 mCount36;
+    void **mData38;
+};
+
+struct UnkElem1EF458
+{
+    char pad_00[0x30];
+    UnkArg1EF458 *mField30;
+    UnkArg1EF458 *mField34;
+};
+
+struct UnkObj1EF458
+{
+    char pad_00[0x8];
+    UnkVec1EF458 mVec08;
+    char pad_10[0x8];
+    UnkVec1EF458 mVec18;
+    UnkSub1EF458_20 *mSub20;
+};
+
+void func_001EF458(UnkObj1EF458 *arg0, UnkArg1EF458 *arg1, UnkElem1EF458 *arg2)
+{
+    UnkVec1EF458 *v0 = &arg0->mVec08;
+    if ((u16)v0->mCount02 >= (u16)v0->mCap00)
+        func_0020D0B0(v0);
+    v0->mData04[v0->mCount02] = arg1;
+    v0->mCount02++;
+    arg1->mSub1C4->mField20 = 1;
+    int i;
+    for (i = arg0->mSub20->mCount36 - 1; i >= 0; i--)
+    {
+        UnkElem1EF458 *e = (UnkElem1EF458 *)arg0->mSub20->mData38[i];
+        if ((e->mField30 == arg1 || e->mField34 == arg1) && e != arg2 && func_001EF5B0((UnkObj1EF5B0 *)arg0, (int)e) == 0)
+        {
+            if (func_001E1FA0(e, arg0->mSub20) > 0)
+            {
+                UnkVec1EF458 *v1 = &arg0->mVec18;
+                if ((u16)v1->mCount02 >= (u16)v1->mCap00)
+                    func_0020D0B0(v1);
+                v1->mData04[v1->mCount02] = e;
+                v1->mCount02++;
+            }
+        }
+    }
+}

@@ -303,3 +303,86 @@ void func_001190B8(UnkObj1190B8 *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+#include "common/libc.h"
+
+struct UnkObj11A940
+{
+    f32 mProb00[20];
+    int mCount50[5];
+    char pad64[0x14];
+    int mItems78[1];
+};
+
+#ifdef NON_MATCHING
+// 5/57 diffs at 0x0011A940: operand order on +0x50 and +0x78 pointer arithmetic
+int func_0011A940(UnkObj11A940 *arg0, int arg1)
+{
+    if (arg0 != 0)
+    {
+        int *p = (int *)((char *)arg0 + 0x50) + arg1;
+        if (*p > 0)
+        {
+            if ((f32)(rand() % 10001) * 0.0001f <= arg0->mProb00[arg1])
+            {
+                return *(int *)((char *)arg0 + (rand() % *p) * 4 + arg1 * 0x14 + 0x78);
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+extern "C" int GetField44__10UnkAnim1B8(int);
+extern "C" int GetFieldC__12UnkObj196000(int);
+void func_001B7128(int, int, int, int); // 0x001B7128
+void func_001B8408(int, f32); // 0x001B8408
+void func_001BA680(int, int, int, int); // 0x001BA680
+
+struct UnkObj119210
+{
+    int mField00;
+    int mField04;
+    char pad_08[0x8];
+    int mField10;
+    char pad_14[0x8];
+    int mField1C;
+    char pad_20[0x18];
+    int mField38;
+    int mField3C;
+    int mField40;
+    int mArr44[2];
+    char pad_4C[0x4];
+    int mField50;
+    f32 mField54;
+    char pad_58[0x14];
+    f32 mField6C;
+    char pad_70[0xC];
+    f32 mField7C;
+};
+
+#ifdef NON_MATCHING
+// 46/79 diffs at 0x00119210: register/scheduling differences
+void func_00119210(UnkObj119210 *arg0, f32 dt)
+{
+    func_001B8408(arg0->mField50, arg0->mField54);
+    if (arg0->mField7C != 0.0f)
+    {
+        f32 v = arg0->mField7C - arg0->mField6C * dt;
+        arg0->mField7C = v;
+        if (v <= 0.0f)
+            arg0->mField7C = 1.0f;
+    }
+    int f4 = arg0->mField04;
+    if (f4 != 0)
+    {
+        arg0->mField40 = (arg0->mField40 + arg0->mField38) & 1;
+        int f44 = GetField44__10UnkAnim1B8(arg0->mField50);
+        if (arg0->mField1C != 0)
+            func_001BA680(arg0->mField1C, f44, arg0->mArr44[arg0->mField40], GetFieldC__12UnkObj196000(f4));
+        else
+            func_001B7128(arg0->mField10, f44, arg0->mArr44[arg0->mField40], GetFieldC__12UnkObj196000(f4));
+        arg0->mField40 = (arg0->mField40 + arg0->mField3C) & 1;
+    }
+}
+#endif

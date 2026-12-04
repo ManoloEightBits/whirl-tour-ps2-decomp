@@ -684,3 +684,48 @@ void func_001F1D98(Obj1F1D98 *arg0)
             func_001DF8A8(p, 3);
     }
 }
+
+int func_001E2828(void *, void *); // 0x001E2828
+
+struct UnkSub1F1B28
+{
+    char pad_00[0x10];
+    int mField10;
+    char pad_14[0x10];
+    int mField24;
+};
+
+struct UnkNode1F1B28
+{
+    UnkNode1F1B28 *mNext00;
+    char pad_04[0x8];
+    s16 mOff0C;
+};
+
+struct UnkHolder1F1B28
+{
+    char pad_00[0x28];
+    UnkNode1F1B28 *mHead28;
+};
+
+struct UnkObj1F1B28
+{
+    char pad_00[0x28];
+    UnkHolder1F1B28 *mSub28;
+    char pad_2C[0x18];
+    int mField44;
+};
+
+void *func_001F1B28(UnkObj1F1B28 *arg0)
+{
+    UnkNode1F1B28 *s1 = arg0->mSub28->mHead28;
+    int target = arg0->mField44;
+    while (s1 != 0)
+    {
+        UnkSub1F1B28 *s0 = (UnkSub1F1B28 *)((char *)s1 + s1->mOff0C);
+        if ((s0->mField10 == target || s0->mField24 == target) && func_001E2828(s0, arg0) != 0)
+            return s0;
+        s1 = s1->mNext00;
+    }
+    return 0;
+}

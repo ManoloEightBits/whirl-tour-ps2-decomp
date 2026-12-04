@@ -314,3 +314,66 @@ void func_001E20F8(UnkObj1E20F8 *arg0)
         arg0->mField2C -= d;
     }
 }
+
+struct UnkVec3_1E2370
+{
+    f32 x, y, z;
+};
+
+struct UnkCore1E2370
+{
+    char pad_00[0x80];
+    UnkVec3_1E2370 mMat80;
+    int mPad8C;
+    UnkVec3_1E2370 mMat90;
+    int mPad9C;
+    int mFieldA0;
+};
+
+static inline f32 Dot1E2370(UnkVec3_1E2370 *a, UnkVec3_1E2370 *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+struct UnkSub1E2370_10
+{
+    char pad_00[0x9C];
+    int mField9C;
+};
+
+struct UnkElem1E2370
+{
+    char pad_00[0x10];
+    UnkSub1E2370_10 *mSub10;
+    char pad_14[0x24];
+    f32 mField38;
+    f32 mField3C;
+    UnkCore1E2370 *mCore40;
+};
+
+struct UnkVec1E2370
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkElem1E2370 **mData04;
+    char pad_08[0x28];
+    int mField30;
+};
+
+#ifdef NON_MATCHING
+// 23/51 diffs at 0x001E2370: $t0/$a3 register swap
+void func_001E2370(UnkVec1E2370 *arg0, UnkVec3_1E2370 *arg1)
+{
+    int i;
+    for (i = arg0->mCount02 - 1; i >= 0; i--)
+    {
+        f32 sign = -1.0f;
+        UnkElem1E2370 *e = arg0->mData04[i];
+        UnkCore1E2370 *c = e->mCore40;
+        if (e->mSub10->mField9C == arg0->mField30)
+            sign = 1.0f;
+        e->mField38 = Dot1E2370(arg1, &c->mMat80) * sign;
+        e->mField3C = Dot1E2370(arg1, &c->mMat90) * sign;
+    }
+}
+#endif

@@ -392,3 +392,109 @@ int PrintActiveAddMult204348(UnkObj204348 *arg0)
     printf(")");
     return 0;
 }
+
+extern "C" void __builtin_delete(void *);
+void func_0020A0E8(void *); // 0x0020A0E8
+
+struct UnkNode204FB8
+{
+    UnkNode204FB8 *mNext00;
+};
+
+struct UnkObj204FB8
+{
+    int mSize00;
+    int mField04;
+    UnkNode204FB8 **mBuckets08;
+};
+
+void func_00204FB8(UnkObj204FB8 *arg0, int flags)
+{
+    int i;
+    for (i = 0; i < arg0->mSize00; i++)
+    {
+        UnkNode204FB8 *n = arg0->mBuckets08[i];
+        while (n != 0)
+        {
+            UnkNode204FB8 *next = n->mNext00;
+            if (n != 0)
+                func_0020A0E8(n);
+            n = next;
+        }
+    }
+    if (arg0->mBuckets08 != 0)
+    {
+        func_0020A0E8(arg0->mBuckets08);
+        arg0->mBuckets08 = 0;
+    }
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+
+struct UnkObj204BD8
+{
+    int mField00;
+    int mSize04;
+    int mField08;
+    UnkNode204FB8 **mBuckets0C;
+};
+
+void func_00204BD8(UnkObj204BD8 *arg0, int flags)
+{
+    int i;
+    for (i = 0; i < arg0->mSize04; i++)
+    {
+        UnkNode204FB8 *n = arg0->mBuckets0C[i];
+        while (n != 0)
+        {
+            UnkNode204FB8 *next = n->mNext00;
+            if (n != 0)
+                func_0020A0E8(n);
+            n = next;
+        }
+    }
+    if (arg0->mBuckets0C != 0)
+    {
+        func_0020A0E8(arg0->mBuckets0C);
+        arg0->mBuckets0C = 0;
+    }
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+
+struct UnkObj2048A8
+{
+    char pad_00[0x24];
+    UnkSub2040B0 *mField24;
+    UnkSub2040B0 *mField28;
+    UnkSub2040B0 *mField2C;
+    UnkSub2040B0 *mField30;
+};
+
+int func_002048A8(UnkObj2048A8 *arg0)
+{
+    printf("TestRange[");
+    arg0->mField28->Print();
+    printf(", ");
+    arg0->mField2C->Print();
+    printf("](");
+    arg0->mField24->Print();
+    printf(")");
+    return 0;
+}
+
+int func_00204A48(UnkObj2048A8 *arg0)
+{
+    printf("Cond[");
+    arg0->mField2C->Print();
+    printf(", ");
+    arg0->mField30->Print();
+    printf("](");
+    arg0->mField28->Print();
+    printf(")");
+    return 0;
+}

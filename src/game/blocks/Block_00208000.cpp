@@ -469,3 +469,28 @@ void func_00209130(UnkMat209130 *arg0, UnkMat209130 *arg1)
     func_00205C00(arg0);
 }
 #endif
+
+struct UnkVec209C38
+{
+    f32 x, y, z, w;
+};
+
+struct UnkMat209C38
+{
+    UnkVec209C38 rows[3];
+};
+
+static inline f32 DistSq209C38(UnkVec209C38 *a, UnkVec209C38 *b)
+{
+    f32 dx = a->x - b->x;
+    f32 dy = a->y - b->y;
+    f32 dz = a->z - b->z;
+    return dx * dx + dy * dy + dz * dz;
+}
+
+f32 func_00209C38(UnkMat209C38 *arg0, UnkMat209C38 *arg1)
+{
+    return DistSq209C38(&arg0->rows[0], &arg1->rows[0])
+         + DistSq209C38(&arg0->rows[1], &arg1->rows[1])
+         + DistSq209C38(&arg0->rows[2], &arg1->rows[2]);
+}

@@ -167,3 +167,55 @@ void func_0021F3D0(UnkObj21F3D0 *a, int i, float x, float y)
     func_0021C7D0(a, v, 2);
 }
 #endif
+
+void func_002030D8(void *, void *); // 0x002030D8
+void func_0020A0E8(void *); // 0x0020A0E8
+void func_0021A680(void *, int); // 0x0021A680
+extern char data_002AD7F8[];
+extern char data_002AD810[];
+
+struct UnkVec21C300
+{
+    s16 mCap00;
+    s16 mCount02;
+    void *mData04;
+};
+
+struct UnkObj21C300
+{
+    void *mVptr00;
+    char pad_04[0xBC];
+    UnkVec21C300 mVecC0;
+    char mInlineC8[8];
+    void *mVptrD0;
+    char pad_D4[0xC];
+    void *mSubE0;
+    void *mSubE4;
+    void *mSubE8;
+    void *mSubEC;
+};
+
+void func_0021C300(UnkObj21C300 *arg0, int flags)
+{
+    arg0->mVptrD0 = data_002AD7F8;
+    arg0->mVptr00 = data_002AD810;
+    if (arg0->mSubE0 != 0)
+        func_002030D8(arg0->mSubE0, &arg0->mVptrD0);
+    if (arg0->mSubE4 != 0)
+        func_002030D8(arg0->mSubE4, &arg0->mVptrD0);
+    if (arg0->mSubE8 != 0)
+        func_002030D8(arg0->mSubE8, &arg0->mVptrD0);
+    if (arg0->mSubEC != 0)
+        func_002030D8(arg0->mSubEC, &arg0->mVptrD0);
+    arg0->mVptr00 = &data_002AD860;
+    UnkVec21C300 *v = &arg0->mVecC0;
+    if (v->mData04 != arg0->mInlineC8)
+    {
+        if (v->mData04 != 0)
+            func_0020A0E8(v->mData04);
+        v->mData04 = 0;
+        arg0->mVecC0.mCap00 = 0;
+    }
+    v->mCount02 = 0;
+    func_0021A680(arg0, flags);
+}

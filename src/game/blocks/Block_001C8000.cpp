@@ -121,3 +121,71 @@ void func_001CB258(void *arg0, f32 arg1, f32 arg2)
 {
     *(f32 *)((char *)arg0 + 0x5C) += (arg1 - arg2);
 }
+
+extern "C" void __builtin_delete(void *);
+void func_0020A0E8(void *); // 0x0020A0E8
+
+struct UnkNodeBase1CB5D0
+{
+    int mField00;
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void Slot3() = 0;
+    virtual ~UnkNodeBase1CB5D0() = 0;
+};
+
+struct UnkNode1CB5D0 : public UnkNodeBase1CB5D0
+{
+    char pad_08[0x6C];
+    UnkNode1CB5D0 *mNext74;
+};
+
+struct UnkVec1CB5D0
+{
+    s16 mCap00;
+    s16 mCount02;
+    void *mData04;
+};
+
+struct UnkObj1CB5D0
+{
+    int mField00;
+    int mField04;
+    UnkNode1CB5D0 *mList08;
+    UnkVec1CB5D0 mVec0C;
+    UnkNode1CB5D0 *mList14;
+};
+
+void func_001CB5D0(UnkObj1CB5D0 *arg0, int flags)
+{
+    UnkNode1CB5D0 *p = arg0->mList08;
+    while (p != 0)
+    {
+        UnkNode1CB5D0 *next = p->mNext74;
+        if (p != 0)
+            delete p;
+        p = next;
+    }
+    p = arg0->mList14;
+    UnkVec1CB5D0 *v = &arg0->mVec0C;
+    while (p != 0)
+    {
+        UnkNode1CB5D0 *next = p->mNext74;
+        if (p != 0)
+            delete p;
+        p = next;
+    }
+    if (v->mData04 != &arg0->mList14)
+    {
+        if (v->mData04 != 0)
+            func_0020A0E8(v->mData04);
+        v->mData04 = 0;
+        arg0->mVec0C.mCap00 = 0;
+    }
+    v->mCount02 = 0;
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}

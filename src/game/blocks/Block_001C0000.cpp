@@ -561,3 +561,45 @@ int func_001C0088(int arg0, int arg1, int arg2)
     FlushCache(0);
     return r;
 }
+
+#include "common/libc.h"
+char *func_001C25B8(char *, char *, char *); // 0x001C25B8
+
+int func_001C3A98(char *arg0, char *arg1, char *arg2)
+{
+    char sp0[0x400];
+    char sp400[0x400];
+    int found = 0;
+    char *p = arg0 + 0x2030;
+    while ((p = func_001C25B8(p, sp0, sp400)) != 0)
+    {
+        if (strcmp(arg1, sp0) == 0)
+        {
+            strcpy(arg2, sp400);
+            found = 1;
+            break;
+        }
+    }
+    if (found == 0)
+    {
+        if (strcmp(arg1, arg0 + 0x1030) == 0)
+        {
+            strcpy(arg2, arg0 + 0x3030);
+            found = 1;
+        }
+        if (found == 0)
+        {
+            p = arg0 + 0x3030;
+            while ((p = func_001C25B8(p, sp0, sp400)) != 0)
+            {
+                if (strcmp(arg1, sp0) == 0)
+                {
+                    strcpy(arg2, sp400);
+                    found = 1;
+                    break;
+                }
+            }
+        }
+    }
+    return found;
+}

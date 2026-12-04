@@ -458,3 +458,46 @@ void func_001DD138(Obj1DD138 *arg0, int arg1)
     for (; j < v->mCount02; j++)
         v->mData04[j] = v->mData04[j + 1];
 }
+
+extern "C" void __builtin_delete(void *);
+struct UnkObj20DDB0;
+void func_0020DDB0(UnkObj20DDB0 *, int); // 0x0020DDB0
+extern char data_002AA2F8[];
+
+struct UnkVec1DDAD0
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+};
+
+struct UnkSub1DDAD0_18
+{
+    char pad_00[0x10];
+    UnkVec1DDAD0 mVec10;
+};
+
+struct UnkObj1DDAD0
+{
+    void *mVptr00;
+    char mSub04[0x14];
+    UnkSub1DDAD0_18 *mSub18;
+};
+
+void func_001DDAD0(UnkObj1DDAD0 *arg0, int flags)
+{
+    arg0->mVptr00 = data_002AA2F8;
+    UnkVec1DDAD0 *v = &arg0->mSub18->mVec10;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg0)
+        i--;
+    int j = i;
+    v->mCount02--;
+    for (; j < (int)v->mCount02; j++)
+        v->mData04[j] = v->mData04[j + 1];
+    func_0020DDB0((UnkObj20DDB0 *)arg0->mSub04, 2);
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}

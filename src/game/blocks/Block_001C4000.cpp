@@ -474,3 +474,31 @@ void func_001C6C10(Obj1C6C10 *arg0, int arg1)
     for (; j < v->mCount02; j++)
         v->mData04[j] = v->mData04[j + 1];
 }
+
+void *MemAlloc1BD958(int); // 0x001BD958
+void MemFree1BD978(void *); // 0x001BD978
+void func_001C55E0(void *, void *, int, void *, int *); // 0x001C55E0
+
+#ifdef NON_MATCHING
+// 3/66 diffs at 0x001C4EE0: jalr $s4 delay slot scheduling
+void func_001C4EE0(void (*arg0)(void *, void *, int), void *arg1, char *arg2)
+{
+    int sp0, sp4, sp8, spC, sp10;
+    void *s5 = MemAlloc1BD958(0x4010);
+    arg0(arg1, &sp0, 4);
+    arg0(arg1, &sp4, 4);
+    arg0(arg1, &sp8, 4);
+    char *s1 = (char *)MemAlloc1BD958(sp8 + 0x400);
+    arg0(arg1, &spC, 4);
+    int n = spC;
+    while (n != 0)
+    {
+        arg0(arg1, s1, n + 4);
+        func_001C55E0(s5, s1, n, arg2, &sp10);
+        n = *(int *)(s1 + n);
+        arg2 += sp10;
+    }
+    MemFree1BD978(s1);
+    MemFree1BD978(s5);
+}
+#endif
