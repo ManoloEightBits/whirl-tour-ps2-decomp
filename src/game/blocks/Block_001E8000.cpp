@@ -238,3 +238,87 @@ f32 func_001EB958(void *arg0)
          + func_001D8CA0(*(int *)((char *)arg0 + 0x104), (char *)arg0 + 0x60, (char *)arg0 + 0x40);
 }
 #endif
+
+extern "C" void printf(const char *, ...);
+
+struct UnkObj1EA488
+{
+    char pad00[0x10];
+    f32 *mA10;       // 0x10
+    f32 *mB14;       // 0x14
+    char pad18[0x24];
+    int mCount3C;    // 0x3C
+    int mStride40;   // 0x40
+};
+
+#ifdef NON_MATCHING
+// 0x001EA488: still differs from the game.
+void func_001EA488(UnkObj1EA488 *arg0)
+{
+    int i;
+    int j;
+    printf("b_vals ");
+    for (i = 0; i < arg0->mCount3C; i++)
+    {
+        printf("%.4f ", arg0->mB14[i]);
+    }
+    printf("\n");
+    printf("matrix:\n");
+    for (i = 0; i < arg0->mCount3C; i++)
+    {
+        for (j = 0; j < arg0->mCount3C; j++)
+        {
+            printf("%.4f ", arg0->mA10[i * arg0->mStride40 + j]);
+        }
+        printf("\n");
+    }
+    printf("\n");
+}
+#endif
+
+struct UnkObj1E9CF0
+{
+    char pad00[0x04];
+    int mCols04;    // 0x04
+    int mStride08;  // 0x08
+    f32 *mMat0C;    // 0x0C
+    f32 *mVec10;    // 0x10
+};
+
+#ifdef NON_MATCHING
+// 0x001E9CF0: still differs from the game.
+void func_001E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2)
+{
+    int stride = arg0->mStride08;
+    f32 *base = arg0->mMat0C;
+    f32 *r1 = base + arg1 * stride;
+    int n = arg0->mCols04;
+    f32 *r2 = base + arg2 * stride;
+    while (n > 0)
+    {
+        n -= 4;
+        f32 t0 = r1[0];
+        f32 u0 = r2[0];
+        r2[0] = t0;
+        r1[0] = u0;
+        f32 t1 = r1[1];
+        f32 u1 = r2[1];
+        r2[1] = t1;
+        r1[1] = u1;
+        f32 t2 = r1[2];
+        f32 u2 = r2[2];
+        r2[2] = t2;
+        r1[2] = u2;
+        f32 t3 = r1[3];
+        f32 u3 = r2[3];
+        r2[3] = t3;
+        r1[3] = u3;
+        r2 += 4;
+        r1 += 4;
+    }
+    f32 *v = arg0->mVec10;
+    f32 t = v[arg1];
+    v[arg1] = v[arg2];
+    arg0->mVec10[arg2] = t;
+}
+#endif

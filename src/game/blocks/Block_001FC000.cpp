@@ -788,3 +788,61 @@ int func_00201D50(UnkObj1FCDC8 *arg0)
 {
     return *(int *)&arg0->mField1C;
 }
+
+struct UnkVt1FC6D8_A
+{
+    char pad00[0x08];
+    short mOff08; // 0x08
+    short pad0A;
+    void (*mFn0C)(void *); // 0x0C
+    char pad10[0x08];
+    short mOff18; // 0x18
+    short pad1A;
+    void (*mFn1C)(void *); // 0x1C
+};
+
+struct UnkArg1_1FC6D8
+{
+    char pad00[0x28];
+    UnkVt1FC6D8_A **mObj28; // 0x28
+};
+
+struct UnkVt1FC6D8_B
+{
+    char pad00[0x10];
+    short mOff10; // 0x10
+    short pad12;
+    void (*mFn14)(void *, void *, UnkArg1_1FC6D8 *, int, void *, f32); // 0x14
+};
+
+struct UnkSub1FC6D8
+{
+    int pad00;
+    UnkVt1FC6D8_B *mVt04; // 0x04
+};
+
+struct UnkArg0_1FC6D8
+{
+    int pad00;
+    UnkSub1FC6D8 *mSub04; // 0x04
+    int pad08;
+    int mField0C; // 0x0C
+};
+
+void func_001FC6D8(UnkArg0_1FC6D8 *arg0, UnkArg1_1FC6D8 *arg1, f32 f0)
+{
+    if (f0 < 0.005f)
+    {
+        f0 = 0.005f;
+    }
+    if (f0 > 0.1f)
+    {
+        f0 = 0.1f;
+    }
+    UnkVt1FC6D8_A **o = arg1->mObj28;
+    (*o)->mFn0C((char *)o + (*o)->mOff08);
+    UnkSub1FC6D8 *s = arg0->mSub04;
+    ((void (*)(void *, void *, UnkArg1_1FC6D8 *, int, f32))s->mVt04->mFn14)((char *)s + s->mVt04->mOff10, arg0, arg1, arg0->mField0C, f0);
+    o = arg1->mObj28;
+    (*o)->mFn1C((char *)o + (*o)->mOff18);
+}

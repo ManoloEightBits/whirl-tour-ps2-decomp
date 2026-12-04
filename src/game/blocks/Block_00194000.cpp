@@ -966,3 +966,98 @@ int func_00196038(int *arg0)
         s0 += func_00196648(a2 / 3U);
     return s0 + 0x2C;
 }
+
+void func_00197680(SceneNode1974D8 *); // 0x00197680
+extern "C" void SceneNodeUpdate197510__Fv(SceneNode1974D8 *, f32);
+
+#ifdef NON_MATCHING
+// 0x00197998: still differs from the game.
+void func_00197998(SceneNode1974D8 **arg0, f32 arg1)
+{
+    SceneNode1974D8 *cur = *arg0;
+    SceneNode1974D8 *next = (SceneNode1974D8 *)cur->mNext00;
+    if (next != 0)
+    {
+        do
+        {
+            void (*cb)(SceneNode1974D8 *) = (void (*)(SceneNode1974D8 *))cur->mUpdateCb18;
+            cur->mDeltaTime10 = arg1;
+            if (cb != 0)
+            {
+                cur->mFlags14 |= 0x10;
+                cb(cur);
+                cur->mFlags14 &= ~0x10;
+            }
+            u16 flags = cur->mFlags14;
+            if (flags & 0x20)
+            {
+                if (flags & 0x10)
+                {
+                    cur->mFlags14 = flags | 0x20;
+                }
+                else
+                {
+                    cur->Destroy1975D0();
+                }
+            }
+            else
+            {
+                func_00197680(cur);
+                SceneNode1974D8 *c = cur->mChildren40;
+                SceneNode1974D8 *cnext = (SceneNode1974D8 *)c->mNext00;
+                if (cnext != 0)
+                {
+                    do
+                    {
+                        SceneNodeUpdate197510__Fv(c, arg1);
+                        c = cnext;
+                        cnext = (SceneNode1974D8 *)cnext->mNext00;
+                    } while (cnext != 0);
+                }
+            }
+            cur = next;
+            next = (SceneNode1974D8 *)next->mNext00;
+        } while (next != 0);
+    }
+}
+#endif
+
+int func_00196648(int); // 0x00196648
+
+int func_00196498(int arg0, int arg1, u32 arg2, int arg3)
+{
+    int s0 = 0;
+    switch (arg0 & 0xF)
+    {
+    case 1:
+        s0 = 0xC;
+        break;
+    case 5:
+        s0 = 0x10;
+        break;
+    case 7:
+        s0 = 0x1C;
+        break;
+    case 9:
+        s0 = 0x14;
+        break;
+    case 11:
+        s0 = 0x20;
+        break;
+    case 3:
+    case 13:
+        s0 = 0x18;
+        break;
+    case 15:
+        s0 = 0x24;
+        break;
+    }
+    s0 *= arg1;
+    s0 += arg3 * 0x14;
+    s0 += arg2 * 2;
+    if (arg0 & 0x200)
+    {
+        s0 += func_00196648(arg2 / 3U);
+    }
+    return s0;
+}

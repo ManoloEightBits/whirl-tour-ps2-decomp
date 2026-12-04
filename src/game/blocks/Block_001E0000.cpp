@@ -476,3 +476,53 @@ void ClearListMarks1E4A68(void *self, UnkList1E4A68 *l)
         } while (i < l->mCount3E);
     }
 }
+
+extern "C" {
+void func_001DF0C8(void *);
+void func_001DF588(void *, int);
+}
+
+struct UnkCore1E1B98
+{
+    char pad00[0x20];
+    int mField20; // 0x20
+};
+
+struct UnkVec1E1B98
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkCore1E1B98 **mData04;
+};
+
+struct UnkObj1E1B98
+{
+    char pad00[0x04];
+    struct { char pad00[0xA0]; int mFieldA0; } *mField04; // 0x04
+    char pad08[0x2C];
+    UnkVec1E1B98 mVec34; // 0x34
+};
+
+#ifdef NON_MATCHING
+// 0x001E1B98: still differs from the game.
+void func_001E1B98(UnkObj1E1B98 *arg0)
+{
+    func_001DF0C8(arg0);
+    int i = arg0->mVec34.mCount02 - 1;
+    if (i >= 0)
+    {
+        UnkVec1E1B98 *v = &arg0->mVec34;
+        do
+        {
+            UnkCore1E1B98 *c = v->mData04[i];
+            c->mField20--;
+            if (c->mField20 == 0)
+            {
+                func_001DF588(c, arg0->mField04->mFieldA0);
+                c->mField20 = 5;
+            }
+            i--;
+        } while (i >= 0);
+    }
+}
+#endif

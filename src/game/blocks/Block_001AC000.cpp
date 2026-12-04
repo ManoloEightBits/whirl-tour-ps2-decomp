@@ -496,3 +496,102 @@ void ActionMemFree1AFBF8(void *arg0)
 {
     MemFree1BD978(arg0);
 }
+
+struct UnkObj1AFC18
+{
+    int mFlags00; // 0x00
+    f32 mField04; // 0x04
+    f32 mField08; // 0x08
+    int pad0C;
+    f32 mField10; // 0x10
+    f32 mField14; // 0x14
+    f32 mField18; // 0x18
+    f32 mField1C; // 0x1C
+};
+
+#ifdef NON_MATCHING
+// 23/70 diffs at 0x001AFC18: bitfield mask scheduling and tail float compare nop.
+void func_001AFC18(UnkObj1AFC18 *arg0, u32 arg1, f32 f0)
+{
+    arg0->mFlags00 &= ~3;
+    switch (arg1)
+    {
+    case 0:
+        arg0->mField1C = f0;
+        arg0->mField18 = arg0->mField10;
+        break;
+    case 1:
+        arg0->mField1C = 1.0f;
+        arg0->mField18 = arg0->mField14 * f0;
+        break;
+    case 2:
+        arg0->mField1C = 1.0f;
+        arg0->mField18 = arg0->mField04 + arg0->mField14 * f0;
+        break;
+    case 3:
+        arg0->mField1C = 1.0f;
+        arg0->mField18 = arg0->mField04 - arg0->mField14 * f0;
+        break;
+    case 4:
+    {
+        f32 v = arg0->mField14 * f0;
+        arg0->mField1C = 1.0f;
+        arg0->mField18 = v;
+        arg0->mField08 = v;
+        arg0->mField04 = v;
+        break;
+    }
+    case 5:
+        arg0->mFlags00 |= 1;
+        break;
+    default:
+        break;
+    }
+    if (arg0->mField04 > arg0->mField18)
+    {
+        arg0->mFlags00 |= 2;
+    }
+}
+#endif
+
+struct UnkObj1ACDC0
+{
+    int mField00; // 0x00
+    char pad04[0x28];
+    int mField2C; // 0x2C
+    int pad30;
+    int mField34; // 0x34
+    int mField38; // 0x38
+    int pad3C;
+    int mField40; // 0x40
+    int mField44; // 0x44
+    int pad48;
+    int mField4C; // 0x4C
+    int mField50; // 0x50
+    int mField54; // 0x54
+    int mField58; // 0x58
+    int mField5C; // 0x5C
+};
+
+extern "C" {
+void func_001ACF28__FPvif(int, int, f32);
+int func_00253E88(...);
+}
+
+void func_001ACDC0(UnkObj1ACDC0 *arg0)
+{
+    arg0->mField00 = 3;
+    func_001ACF28__FPvif((int)arg0, 1, 0.0f);
+    arg0->mField50 = (func_00253E88(1, 0x80E0, 0, 2, 0, 0) & 0xFFFFFF) - arg0->mField44;
+    func_00253E88(1, 0x80D0, 0, 0, arg0->mField58, 0x4000, arg0->mField5C);
+    do {
+        arg0->mField50 = 0;
+        arg0->mField00 = 0;
+        arg0->mField2C = 0;
+        arg0->mField34 = 0;
+        arg0->mField38 = 0;
+        arg0->mField40 = 0;
+        arg0->mField54 = 0;
+    } while (0);
+    arg0->mField4C = 0;
+}

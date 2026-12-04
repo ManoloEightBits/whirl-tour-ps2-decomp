@@ -414,3 +414,49 @@ void **InitZeroed1FE7F0(void **self)
     memset((char *)self + 4, 0, 0xA0);
     return self;
 }
+
+struct UnkSub1F9FE8
+{
+    int mFlags00; // 0x00
+    char pad04[0x0C];
+    struct {
+        char pad00[0x0C];
+        int mField0C;
+    } **mSub10; // 0x10
+};
+
+struct UnkVtbl1F9FE8
+{
+    char pad00[0x18];
+    short mOff18; // 0x18
+    short pad1A;
+    UnkVec20D0B0 *(*mGetVec1C)(void *); // 0x1C
+};
+
+void func_001F9FE8(UnkVtbl1F9FE8 **arg0, int arg1)
+{
+    UnkVtbl1F9FE8 *vt = *arg0;
+    UnkVec20D0B0 *vec = vt->mGetVec1C((char *)arg0 + vt->mOff18);
+    UnkSub1F9FE8 *last = 0;
+    for (int i = vec->mCount - 1; i >= 0; i--)
+    {
+        UnkObj1FA248 *item = (UnkObj1FA248 *)vec->mData[i];
+        func_001FA198(item, arg0);
+        last = (UnkSub1F9FE8 *)item->mField16C;
+    }
+    if (last != 0)
+    {
+        last->mFlags00 = (last->mFlags00 & ~0x300) | 0x100;
+        if (arg1 == 0)
+        {
+            if ((u8)last->mFlags00 >= 8)
+            {
+                func_001FA430((int)last, (*last->mSub10)->mField0C);
+            }
+            else
+            {
+                func_001FA538((UnkObj1F9E80 *)last);
+            }
+        }
+    }
+}

@@ -294,3 +294,31 @@ void **func_001D3AE8(void **self)
     return self;
 }
 #endif
+
+struct UnkObj1D2178
+{
+    int pad00;
+    UnkSub1D2058_4 *mSub04; // 0x04
+    char pad08[0x14];
+    f32 mField1C; // 0x1C
+    f32 mField20; // 0x20
+    f32 mField24; // 0x24
+    f32 mField28; // 0x28
+    f32 mField2C; // 0x2C
+};
+
+f32 func_001D2178(UnkObj1D2178 *arg0, UnkObj1D2058_A *arg1)
+{
+    UnkCore1D2058 *c = arg1->mCore9C;
+    f32 f4 = c->mField150 + c->mField158 + 1e-10f;
+    f32 f5 = c->mField04;
+    f32 v = f4 * arg0->mField1C;
+    f32 t0 = f5 * arg0->mField20;
+    if (t0 < v) v = t0;
+    if (v < arg0->mField24) v = arg0->mField24;
+    if (arg0->mField28 < v) v = arg0->mField28;
+    f32 lo = f5 + arg0->mField2C * f4;
+    v -= f4 * arg0->mSub04->mFieldAC;
+    if (v < lo) v = lo;
+    return v;
+}

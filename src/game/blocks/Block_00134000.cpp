@@ -639,3 +639,76 @@ void func_00137818(UnkObj137818 *arg0)
 {
     arg0->mField1C->mField28 &= 0xFFFFFFFE;
 }
+
+struct UnkObj1BCAC0;
+struct SceneRoot198158;
+void func_001BCBB8(UnkObj1BCAC0 *); // 0x001BCBB8
+extern "C" void func_001BDE60__Fi(void *, f32); // 0x001BDE60
+void func_001B6358(int); // 0x001B6358
+void Action1974D8At14EC80(int); // 0x0014EC80
+void Action1974D8At14E9B0(int); // 0x0014E9B0
+void func_00171178(); // 0x00171178
+void func_00142368(); // 0x00142368
+void func_00141420(); // 0x00141420
+void func_001265D0(); // 0x001265D0
+void SceneRootClear198158(SceneRoot198158 *); // 0x00198158
+extern "C" int func_00115F58__Fv(int); // 0x00115F58
+void func_001515B8(int, f32, f32); // 0x001515B8
+void func_00141470(); // 0x00141470
+void func_00126138(int); // 0x00126138
+void SceneRootDestroy198210(SceneRoot198158 *); // 0x00198210
+extern "C" void func_00115BB0__Fv(int); // 0x00115BB0
+
+struct UnkSub136EC0
+{
+    char pad00[0x18DC];
+    void (*mCb18DC)(UnkObj1BCAC0 *); // 0x18DC
+    void (*mCb18E0)(UnkObj1BCAC0 *, void *); // 0x18E0
+};
+
+struct UnkObj136EC0
+{
+    UnkSub136EC0 *mSub00; // 0x00
+    char pad04[0x08];
+    char mField0C[0x0C];  // 0x0C
+    int mField18;         // 0x18
+    SceneRoot198158 *mRoot1C; // 0x1C
+    int mField20;         // 0x20
+    char pad24[0x10];
+    int mField34;         // 0x34
+    int mField38;         // 0x38
+    char pad3C[0x30];
+    UnkObj1BCAC0 *mObj6C; // 0x6C
+};
+
+extern "C" void func_00136EC0__FP12UnkObj136EC0(void *, UnkObj136EC0 *arg0)
+{
+    if (arg0->mSub00->mCb18DC != 0)
+    {
+        arg0->mSub00->mCb18DC(arg0->mObj6C);
+    }
+    func_001BCBB8(arg0->mObj6C);
+    func_001BDE60__Fi(arg0->mField0C, 0.0f);
+    func_001B6358(arg0->mField20);
+    arg0->mField20 = 0;
+    Action1974D8At14EC80(arg0->mField34);
+    Action1974D8At14E9B0(arg0->mField38);
+    func_00171178();
+    func_00142368();
+    func_00141420();
+    func_001265D0();
+    SceneRootClear198158(arg0->mRoot1C);
+    int v = func_00115F58__Fv(arg0->mField18);
+    arg0->mField34 = 0;
+    arg0->mField38 = 0;
+    arg0->mField18 = v;
+    func_001515B8(0, 1.0f, 1.0f);
+    if (arg0->mSub00->mCb18E0 != 0)
+    {
+        arg0->mSub00->mCb18E0(arg0->mObj6C, arg0);
+    }
+    func_00141470();
+    func_00126138(0);
+    SceneRootDestroy198210(arg0->mRoot1C);
+    func_00115BB0__Fv(arg0->mField18);
+}

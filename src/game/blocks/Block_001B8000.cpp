@@ -899,3 +899,114 @@ int func_001BBE20()
     }
     return ok;
 }
+
+struct UnkArr1BB1B0
+{
+    int mElemSize00; // 0x00
+    int mCap04;      // 0x04
+    int mCount08;    // 0x08
+    void *mData0C;   // 0x0C
+};
+
+extern "C" void *func_001BD558(int, int);
+extern "C" void *memcpy(void *, const void *, unsigned int);
+void MemFree1BD978(void *);
+
+int ArrayGrow1BB1B0(void *p, int arg1)
+{
+    int ok = 0;
+    UnkArr1BB1B0 *arg0 = (UnkArr1BB1B0 *)p;
+    int newCap = arg0->mCap04 + arg1;
+    void *buf = func_001BD558(newCap * arg0->mElemSize00, 4);
+    if (buf != 0)
+    {
+        if (arg0->mData0C != 0)
+        {
+            memcpy(buf, arg0->mData0C, arg0->mCount08 * arg0->mElemSize00);
+            MemFree1BD978(arg0->mData0C);
+        }
+        arg0->mData0C = buf;
+        arg0->mCap04 = newCap;
+        ok = 1;
+    }
+    return ok;
+}
+
+void func_001BB778(const char *); // 0x001BB778
+int func_001BB570(const char *, const char *); // 0x001BB570
+
+#ifdef NON_MATCHING
+// 0x001BBD10: still differs from the game.
+void func_001BBD10(const char *arg0, const char *arg1)
+{
+    if (data_0027B530 == 0)
+    {
+        data_0027B528 = 0;
+        data_0027B530 = MemAlloc1BD958(0x50);
+        if (data_0027B530 != 0)
+        {
+            data_0027B538[0] = 0;
+            data_0027B52C = 0xA;
+            data_0027B5B8[0] = 0;
+            data_0027B638[0] = 0;
+        }
+    }
+    func_001BB778(arg0);
+    func_001BB570(arg0, arg1);
+}
+#endif
+
+int func_001BFF40(); // 0x001BFF40
+int func_001C0088(int, void *, int); // 0x001C0088
+void *func_001BD558(int, int); // 0x001BD558
+void MemFree1BD978(void *); // 0x001BD978
+
+#ifdef NON_MATCHING
+// 0x001BAF30: still differs from the game.
+void *func_001BAF30()
+{
+    int sp0;
+    int sp4;
+    int sp8;
+    int spC;
+    DynArray1BB0D0 *arr = 0;
+    int fd = func_001BFF40();
+    if (fd != 0)
+    {
+        func_001C0088(fd, &sp0, 4);
+        func_001C0088(fd, &sp4, 4);
+        if (sp0 == 0x64617073 && sp4 <= 0x10000)
+        {
+            func_001C0088(fd, &sp8, 4);
+            func_001C0088(fd, &spC, 4);
+            arr = (DynArray1BB0D0 *)MemAlloc1BD958(0x10);
+            if (arr != 0)
+            {
+                arr->mStride00 = spC;
+                arr->mCapacity04 = 0;
+                arr->mCount08 = 0;
+                arr->mData0C = 0;
+            }
+            if (arr != 0)
+            {
+                int newCap = arr->mCapacity04 + sp8;
+                void *newData = func_001BD558(newCap * arr->mStride00, 4);
+                if (newData != 0)
+                {
+                    if (arr->mData0C != 0)
+                    {
+                        memcpy(newData, arr->mData0C, arr->mCount08 * arr->mStride00);
+                        MemFree1BD978(arr->mData0C);
+                    }
+                    arr->mData0C = newData;
+                    arr->mCapacity04 = newCap;
+                }
+                arr->mCount08 = sp8;
+                func_001C0088(fd, arr->mData0C, sp8 * spC);
+            }
+        }
+        func_001BFFA0(fd);
+    }
+    return arr;
+}
+#endif

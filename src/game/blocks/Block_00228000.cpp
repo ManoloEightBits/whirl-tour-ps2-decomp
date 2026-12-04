@@ -42,3 +42,49 @@ void func_002282B0(Obj2282B0 *arg0)
         func_001F9FE8(arg0, 0);
     }
 }
+
+struct UnkVec2282E8
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+};
+
+struct UnkObj2282E8
+{
+    void *mVt00; // 0x00
+    int mFlags04; // 0x04
+    UnkVec2282E8 mVec08; // 0x08
+    char pad10[0x04];
+};
+
+extern char data_002AE268[];
+extern char data_002AB9D8[];
+void func_001F9FE8(UnkObj2282E8 *, int);
+void ActionFree20A0E8(void *);
+extern "C" void __builtin_delete(void *);
+
+void func_002282E8(UnkObj2282E8 *arg0, int arg1)
+{
+    arg0->mVt00 = data_002AE268;
+    if (arg0->mFlags04 & 3)
+    {
+        func_001F9FE8(arg0, 1);
+    }
+    UnkVec2282E8 *v = &arg0->mVec08;
+    if (v->mData04 != (void **)arg0->pad10)
+    {
+        if (v->mData04 != 0)
+        {
+            ActionFree20A0E8(v->mData04);
+        }
+        v->mData04 = 0;
+        v->mCap00 = 0;
+    }
+    v->mCount02 = 0;
+    arg0->mVt00 = data_002AB9D8;
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}

@@ -720,3 +720,145 @@ int UnkObj192470::GetField20()
 {
     return mField20;
 }
+
+#include "../GL.h"
+
+struct UnkSub193100
+{
+    int pad00;
+    int mCount04; // 0x04
+};
+
+struct UnkNode193100
+{
+    char pad00[0x10];
+    UnkSub193100 *mSub10; // 0x10
+    char pad14[0x08];
+    u16 mFlags1C; // 0x1C
+    short mIdx1E; // 0x1E
+    int mField20; // 0x20
+    char pad24[0x50];
+    void *mVerts74; // 0x74
+    void *mTex78[2]; // 0x78
+    void *mCol80[2]; // 0x80
+    int pad88;
+    unsigned int mTexId8C; // 0x8C
+};
+
+extern f32 data_00265840[];
+int func_00199740(int, int);
+extern "C" {
+void func_00193400(UnkNode193100 *, int *);
+void func_00193E70(UnkNode193100 *, int *);
+void func_00193A58(UnkNode193100 *, int *);
+void func_00194330(UnkNode193100 *, int *);
+void EmptyStub1A4E98__Fv(int, u8 *);
+}
+
+#ifdef NON_MATCHING
+// 5/190 diffs at 0x00193100: extra nop before lq $s0 in epilogue.
+void func_00193100(UnkNode193100 *arg0)
+{
+    struct {
+        u8 sp0;
+        u8 sp1;
+        char pad[0x2E];
+        int count;
+    } st;
+    st.count = 0;
+    if (arg0->mFlags1C & 1)
+    {
+        return;
+    }
+    arg0->mVerts74 = (void *)func_00199740(arg0->mSub10->mCount04 * 0x48, 4);
+    if (arg0->mField20 != 0)
+    {
+        u16 flags = arg0->mFlags1C;
+        if (flags & 8)
+        {
+            if ((flags & 0x10) == 0)
+            {
+                func_00193400(arg0, &st.count);
+            }
+            else
+            {
+                func_00193E70(arg0, &st.count);
+            }
+        }
+        else if ((flags & 0x10) == 0)
+        {
+            func_00193A58(arg0, &st.count);
+        }
+        else
+        {
+            func_00194330(arg0, &st.count);
+        }
+    }
+    if (st.count != 0)
+    {
+        glPushMatrix();
+        glLoadMatrixf(data_00265840);
+        switch (arg0->mFlags1C & 0x180)
+        {
+        case 0x0:
+            glDepthMask(1);
+            glDisable(0xBE2);
+            glEnable(0xBC0);
+            break;
+        case 0x80:
+            glDepthMask(0);
+            glEnable(0xBE2);
+            glBlendFunc(0x302, 0x303);
+            break;
+        case 0x100:
+            glDepthMask(0);
+            glEnable(0xBE2);
+            glBlendFunc(1, 1);
+            break;
+        case 0x180:
+            glDepthMask(0);
+            glEnable(0xBE2);
+            glBlendFunc(0, 0x301);
+            break;
+        }
+        glBindTexture(0xDE1, arg0->mTexId8C);
+        glEnable(0xDE1);
+        glDisable(0xB44);
+        EmptyStub1A4E98__Fv(0xB60, &st.sp0);
+        EmptyStub1A4E98__Fv(0xB50, &st.sp1);
+        if (st.sp0 != 0)
+        {
+            glDisable(0xB60);
+        }
+        if (st.sp1 != 0)
+        {
+            glDisable(0xB50);
+        }
+        glEnableClientState(0x8074);
+        glEnableClientState(0x8078);
+        glEnableClientState(0x8076);
+        glVertexPointer(3, 0x1406, 0, arg0->mVerts74);
+        glTexCoordPointer(2, 0x1406, 0, arg0->mTex78[arg0->mIdx1E]);
+        glColorPointer(4, 0x1401, 0, arg0->mCol80[arg0->mIdx1E]);
+        glDrawArrays(4, 0, st.count * 6);
+        glDisableClientState(0x8074);
+        glDisableClientState(0x8078);
+        glDisableClientState(0x8076);
+        glBlendFunc(0x302, 0x303);
+        glDisable(0xDE1);
+        glEnable(0xB44);
+        glDisable(0xBE2);
+        glDisable(0xBC0);
+        glDepthMask(1);
+        if (st.sp0 != 0)
+        {
+            glEnable(0xB60);
+        }
+        if (st.sp1 != 0)
+        {
+            glEnable(0xB50);
+        }
+        glPopMatrix();
+    }
+}
+#endif

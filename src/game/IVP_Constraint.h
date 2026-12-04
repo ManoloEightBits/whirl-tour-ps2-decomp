@@ -31,7 +31,7 @@ public:
     virtual void ChangeTranslationAxes_Slot11(int); // 0x002283E8
     virtual void FixTranslationAxis(int);        // slot 12: 0x00228408
     virtual void FreeTranslationAxis(int);       // slot 13: 0x00228428
-    virtual void LimitTranslationAxis();         // slot 14: 0x00228448
+    virtual void LimitTranslationAxis(int, f32, f32);         // slot 14: 0x00228448
     virtual void ChangeMaxForce(int, f32);       // slot 15: 0x00228468
     virtual void ChangeRotationAxes_Slot16();    // 0x00228488
     virtual void ChangeRotationAxes_Slot17();    // 0x002284A8
@@ -56,7 +56,11 @@ class IVP_Constraint_Local : public IVP_Constraint
 public:
     char mPad14[0x10];          // 0x14
     int mFlags24[3];            // 0x24: one flag per translation axis (set by FixTranslationAxis)
-    char mPad30[0x40];          // 0x30
+    char mPad30[0x0C];          // 0x30
+    f32 mTransMin3C[3];         // 0x3C
+    char mPad48[0x0C];          // 0x48
+    f32 mTransMax54[3];         // 0x54
+    char mPad60[0x10];          // 0x60
     UnkSub21F260 *mPtr70;       // 0x70: allocated on first use (0x30 bytes)
     char mPad74[0x0C];          // 0x74
     char mMatrix80[0x40];       // 0x80
@@ -77,7 +81,7 @@ public:
     virtual void ChangeTranslationAxes_Slot11(int);  // slot 11: 0x0021F038
     virtual void FixTranslationAxis(int);            // slot 12: 0x0021F108
     virtual void FreeTranslationAxis(int);           // slot 13: 0x0021F170
-    virtual void LimitTranslationAxis();             // slot 14: 0x0021F1D0 (not matched)
+    virtual void LimitTranslationAxis(int, f32, f32);             // slot 14: 0x0021F1D0
     virtual void ChangeMaxForce(int, f32);           // slot 15: 0x0021F260
     virtual void ChangeRotationAxes_Slot16();        // 0x0021EAE8 (not matched)
     virtual void ChangeRotationAxes_Slot17();        // 0x0021ECA8 (not matched)

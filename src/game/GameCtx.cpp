@@ -31,6 +31,29 @@ extern const int data_002A2CD8[8][7];
 extern const int gUnlockGoals261CB8[];
 extern FEPad *gFEPads2659A0[4];
 
+extern "C" void *__builtin_new(u32);
+int *FindPickupDef(const char *); // 0x00126518
+UnkObj125CD8 *InitTrickList125C18(UnkObj125CD8 *, const char *); // 0x00125C18
+
+GameCtx::GameCtx()
+{
+    mField48 = FindPickupDef("tracklist");
+    mNumTracks50 = *mField48;
+    if (*mField48 > 0)
+    {
+        mBGMTable384 = new BGMInfo[*mField48];
+        for (int i = 0; i < *mField48; i++)
+        {
+            mBGMTable384[i].mName00 = (char *)mField48 + 4 + i * 0x74;
+        }
+    }
+    for (int i = 0; i < 10; i++)
+    {
+        mObjs334[i] = InitTrickList125C18((UnkObj125CD8 *)__builtin_new(0x1A4), 0);
+    }
+    mSub5AC = new GameCtxSub5AC[8];
+}
+
 
 // Creates the context once (at start-up) and fills it (func_00152610).
 #ifdef NON_MATCHING

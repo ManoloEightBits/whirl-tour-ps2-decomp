@@ -331,3 +331,33 @@ void func_0013FCC8(char *arg0)
             func_0013FE68((UnkObj13FDF0 *)arg0);
     }
 }
+
+struct UnkObj13FC20
+{
+    u8 pad00;
+    u8 mCount01; // 0x01
+    u16 pad02;
+    int pad04;
+    void **mArr08; // 0x08
+};
+
+void MemFree1BD978(void *);
+extern "C" void __builtin_delete(void *);
+
+void func_0013FC20(UnkObj13FC20 *arg0, int arg1)
+{
+    for (int i = 0; i < arg0->mCount01; i++)
+    {
+        void *p = arg0->mArr08[i];
+        if (p != 0)
+        {
+            func_001190B8((UnkObj1190B8 *)p, 3);
+            arg0->mArr08[i] = 0;
+        }
+    }
+    MemFree1BD978(arg0->mArr08);
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}

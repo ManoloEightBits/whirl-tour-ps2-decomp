@@ -451,3 +451,115 @@ void *func_0018EB78(char *arg0, int arg1)
     return arg0;
 }
 #endif
+
+struct UnkEntry18FC48
+{
+    char mName00[0x40]; // 0x00 (at +0x3488)
+    int mField40; // 0x40 (at +0x34C8)
+    int mField44; // 0x44 (at +0x34CC)
+};
+
+struct UnkObj18FC48
+{
+    int pad00;
+    char mName04[0x40]; // 0x04
+    int mField44; // 0x44
+    char pad48[0x3438];
+    int mCount3480; // 0x3480
+    int mField3484; // 0x3484
+    UnkEntry18FC48 mEntries3488[0x14]; // 0x3488 (stride 0x4C? wait: 34C8 - 3488 = 0x40)
+};
+
+int func_00190D88();
+int func_001509F0();
+int func_001509C8();
+extern "C" {
+int sprintf(char *, const char *, ...);
+char *strcpy(char *, const char *);
+}
+void StrCat151D70(char *, const char *);
+
+#ifdef NON_MATCHING
+// 59/71 diffs at 0x0018FC48: register allocation and return variable around sprintf/func_00190D88.
+int func_0018FC48(UnkObj18FC48 *arg0, const char *arg1, int arg2, int arg3)
+{
+    char buf[256];
+    int ret = 0;
+    if (func_00190D88() == 0)
+    {
+        int ok = 0;
+        int a = func_001509F0();
+        sprintf(buf, "%s%05d%s", a, func_001509C8(), arg0->mName04);
+        StrCat151D70(buf, "/");
+        StrCat151D70(buf, arg1);
+        arg0->mField44 = 0;
+        if (func_00190D88() == 0)
+        {
+            int cnt = arg0->mCount3480;
+            if (cnt < 0x14)
+            {
+                ok = 1;
+                char *slot = (char *)arg0 + cnt * 0x4C;
+                strcpy(slot + 0x3488, buf);
+                *(int *)(slot + 0x3484) = -1;
+                *(int *)(slot + 0x34C8) = arg2;
+                *(int *)(slot + 0x34CC) = arg3;
+                arg0->mCount3480++;
+            }
+            ret = ok;
+        }
+    }
+    return ret;
+}
+#endif
+
+void func_001F48A0(int); // 0x001F48A0
+void PhysicsClear1F34B0(void *, int); // 0x001F34B0
+
+struct UnkSub18DA18_10
+{
+    char pad00[0x4C];
+    f32 mField4C; // 0x4C
+};
+
+struct UnkElem18DA18
+{
+    char pad00[0x10];
+    UnkSub18DA18_10 *mSub10; // 0x10
+    char pad14[0x5C];
+    f32 mField70; // 0x70
+};
+
+struct UnkSub18DA18_2C
+{
+    u8 pad00[0x02];
+    u8 mCount02; // 0x02
+};
+
+struct UnkObj18DA18
+{
+    char pad00[0x18];
+    int mFlags18;           // 0x18
+    char pad1C[0x08];
+    int mField24;           // 0x24
+    char pad28[0x04];
+    UnkSub18DA18_2C *mSub2C; // 0x2C
+    void *mField30;         // 0x30
+    char pad34[0x24];
+    UnkElem18DA18 **mArr58; // 0x58
+};
+
+void func_0018DA18(UnkObj18DA18 *arg0)
+{
+    arg0->mField24 = 0;
+    arg0->mFlags18 |= 0x30;
+    arg0->mFlags18 &= ~0x100;
+    arg0->mFlags18 &= ~0x200;
+    for (u8 i = 0; i < arg0->mSub2C->mCount02; i++)
+    {
+        UnkElem18DA18 *e = arg0->mArr58[i];
+        e->mField70 = e->mSub10->mField4C;
+    }
+    func_001F48A0((int)arg0->mField30);
+    PhysicsClear1F34B0(arg0->mField30, 1);
+}

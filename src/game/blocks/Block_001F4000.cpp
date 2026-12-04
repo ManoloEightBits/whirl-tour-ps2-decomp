@@ -705,3 +705,60 @@ void func_001F75B0(char *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+struct UnkVec1F6AE8
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    ~UnkVec1F6AE8()
+    {
+        if (mData04 != (void **)(this + 1))
+        {
+            if (mData04 != 0)
+            {
+                ActionFree20A0E8(mData04);
+            }
+            mData04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct UnkObj1F6AE8
+{
+    void *mVt00; // 0x00
+    int pad04;
+    void *mVt08; // 0x08
+    int pad0C;
+    void *mVt10; // 0x10
+    char pad14[0x10];
+    UnkVec1F6AE8 mVec24; // 0x24
+    UnkVec1F6AE8 mVec2C; // 0x2C
+    UnkVec1F6AE8 mVec34; // 0x34
+    char pad3C[0x04];
+};
+
+extern char data_002AB8B8[];
+extern char data_002AB9D8[];
+extern "C" void __builtin_delete(void *);
+
+#ifdef NON_MATCHING
+// 15/61 diffs at 0x001F6AE8: stack frame (-0x60 vs -0x50) and vptr store order in base class dtor.
+void func_001F6AE8(UnkObj1F6AE8 *arg0, int arg1)
+{
+    arg0->mVt00 = data_002AB8B8;
+    arg0->mVec34.~UnkVec1F6AE8();
+    arg0->mVec2C.~UnkVec1F6AE8();
+    arg0->mVec24.~UnkVec1F6AE8();
+    arg0->mVt00 = data_002AB9D8;
+    arg0->mVt10 = data_002AB9D8;
+    arg0->mVt08 = data_002AB9D8;
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+#endif

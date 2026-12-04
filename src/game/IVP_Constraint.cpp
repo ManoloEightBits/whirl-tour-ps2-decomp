@@ -106,7 +106,7 @@ void IVP_Constraint::FreeTranslationAxis(int)
     printf("You are freeing a translation axis of a constraint which does not exist.\n");
 }
 
-void IVP_Constraint::LimitTranslationAxis()
+void IVP_Constraint::LimitTranslationAxis(int, f32, f32)
 {
     printf("You are limiting a translation axis of a constraint which does not exist.\n");
 }

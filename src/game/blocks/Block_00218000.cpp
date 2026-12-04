@@ -555,3 +555,78 @@ UnkObj21BF08 *func_0021BF08(UnkObj21BF08 *arg0)
     arg0->mField24 = 1e9f;
     return arg0;
 }
+
+void func_001F3E90(int, void *); // 0x001F3E90
+void func_00209AA8(void *, int, void *); // 0x00209AA8
+
+struct UnkMat21A270
+{
+    f32 m[16];
+};
+
+struct UnkVec21A270
+{
+    f32 x, y, z, w;
+    UnkVec21A270() {}
+};
+
+struct UnkObj21A270
+{
+    UnkObj1FDA70 *mObj00; // 0x00
+    char pad04[0x0C];
+    char mData10[0x10];   // 0x10
+};
+
+#ifdef NON_MATCHING
+// 0x0021A270: still differs from the game.
+void func_0021A270(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, int arg2)
+{
+    UnkMat21A270 sp0;
+    arg0->mObj00 = arg1;
+    struct El { f32 x; El() {} } sp40[3];
+    func_001F3E90((int)arg1, &sp0);
+    func_00209AA8(&sp0, arg2, sp40);
+    arg0->mObj00 = arg1;
+    if (arg1->mCache40 == 0)
+    {
+        arg1->mCache40 = func_001FDD40(arg1->mSub14->mField94, arg1);
+    }
+    if (arg1->mFlags78 < 8)
+    {
+        UnkCache1FDA70 *c = arg1->mCache40;
+        if (c->mField00 < arg1->mSub14->mField11C)
+        {
+            func_001FD848(c, c);
+        }
+    }
+    func_001FDF58(arg1->mCache40, (int)sp40, arg0->mData10);
+}
+#endif
+
+struct UnkObj21A1D8
+{
+    UnkObj1FDA70 *mObj00; // 0x00
+    char pad04[0x0C];
+    char mData10[0x0C];   // 0x10
+};
+
+void func_0021A1D8(UnkObj21A1D8 *arg0, UnkObj1FDA70 *arg1, f32 x, f32 y, f32 z)
+{
+    f32 sp[3];
+    arg0->mObj00 = arg1;
+    sp[0] = x;
+    sp[1] = y;
+    sp[2] = z;
+    if (arg1->mCache40 == 0)
+    {
+        arg1->mCache40 = func_001FDD40(arg1->mSub14->mField94, arg1);
+    }
+    if (arg1->mFlags78 < 8)
+    {
+        if (arg1->mSub14->mField11C > arg1->mCache40->mField00)
+        {
+            func_001FD848(arg1->mCache40, arg1->mCache40);
+        }
+    }
+    func_001FDF58(arg1->mCache40, (int)sp, arg0->mData10);
+}

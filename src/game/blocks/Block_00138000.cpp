@@ -406,3 +406,72 @@ void func_0013B400(AI_Vehicle *arg0, UnkObj13B400 *arg1)
     }
     arg1->mField40 = arg0->func_0012CCB0(arg1->mField40);
 }
+
+struct UnkElem139730
+{
+    int pad00;
+    void *mField04; // 0x04
+};
+
+struct UnkObj139730
+{
+    u8 pad00[2];
+    u8 mCount02; // 0x02
+    u8 pad03;
+    char pad04[0x18];
+    UnkElem139730 *mArr1C; // 0x1C
+    void *mField20; // 0x20
+};
+
+struct UnkObj1190B8;
+void func_001190B8(UnkObj1190B8 *, int);
+void MemFree1BD978(void *);
+void Release198F38(void *);
+extern "C" void __builtin_delete(void *);
+
+void func_00139730(UnkObj139730 *arg0, int arg1)
+{
+    for (int i = 0; i < arg0->mCount02; i++)
+    {
+        void *p = arg0->mArr1C[i].mField04;
+        if (p != 0)
+        {
+            func_001190B8((UnkObj1190B8 *)p, 3);
+            arg0->mArr1C[i].mField04 = 0;
+        }
+    }
+    MemFree1BD978(arg0->mArr1C);
+    Release198F38(arg0->mField20);
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+
+void func_0013B480(UnkObj13AF38 *arg0)
+{
+    Vec3f *v30 = &arg0->mFadeColor30;
+    Vec3f *v18 = &arg0->mFountainOffset18;
+    Vec3f *v24 = &arg0->mLightningOffset24;
+    arg0->mAnimCameraCRC00 = 0;
+    arg0->mShakeFactor0C = 0.1f;
+    arg0->mStartCRC04 = 0;
+    arg0->mEndCRC08 = 0;
+    arg0->mCount3C = 0;
+    arg0->mInvFadeToTime10 = 1.0f;
+    arg0->mInvFadeFromTime14 = 1.0f;
+    v30->x = 1.0f;
+    v30->y = 1.0f;
+    v30->z = 1.0f;
+    v18->x = 0.0f;
+    v18->y = 0.0f;
+    v18->z = 0.0f;
+    v24->x = 0.0f;
+    v24->y = 0.0f;
+    v24->z = 0.0f;
+    arg0->mLightningEmitterCRC40 = 0;
+    for (u8 i = 0; i < 4; i++)
+    {
+        arg0->mArr44[i] = 0;
+    }
+}

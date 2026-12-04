@@ -24,3 +24,44 @@ struct UnkObj20D930;
 void IVP_VHash_Slot2_0020D930(UnkObj20D930 *, int);
 struct UnkElem2145D0 { int mKey; UnkObj1F7540 *mVal; };
 struct UnkObj2145D0 { int mCount; int mField04; UnkElem2145D0 *mTable08; void *mVptr0C; };
+
+struct UnkArg217368
+{
+    int pad00;
+    int mField04; // 0x04
+};
+
+extern int data_0027C0D8[];
+extern "C" {
+void func_00213FA8(int, int, UnkArg217368 *, f32 *);
+void func_00212A70(int, int, f32 *, int *);
+void func_00214958(int, int, f32 *, int, int, UnkArg217368 *);
+f32 func_002137E8(f32 *, int, int);
+void func_002175A0(int, int, int, int, UnkArg217368 *);
+}
+
+void func_00217368(int arg0, int arg1, int arg2, int arg3, UnkArg217368 *arg4)
+{
+    f32 sp0[4];
+    int sp10[3];
+    func_00213FA8(arg1, arg3, arg4, sp0);
+    func_00212A70(arg4->mField04, arg2, sp0, sp10);
+    if ((sp10[0] | sp10[1] | sp10[2]) >= 0)
+    {
+        func_00214958(arg0, arg1, sp0, arg2, arg3, arg4);
+        return;
+    }
+    f32 best = 1e20f;
+    int bestIdx = 0;
+    for (int i = 2; i >= 0; i--)
+    {
+        f32 d = func_002137E8(sp0, arg4->mField04, arg2);
+        if (d < best)
+        {
+            best = d;
+            bestIdx = arg2;
+        }
+        arg2 += *(int *)((char *)data_0027C0D8 + (arg2 & 0xC));
+    }
+    func_002175A0(arg0, arg1, bestIdx, arg3, arg4);
+}

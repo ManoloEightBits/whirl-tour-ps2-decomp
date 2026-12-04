@@ -164,3 +164,77 @@ void ObjCamera::Destroy11FA48()
     EnvObjCleanup14FB70((EnvObj *)this);
     MemFree1BD978(this);
 }
+
+struct Mat4x4f;
+struct Vec3f_11F408
+{
+    f32 x, y, z;
+};
+struct UnkSub11F408
+{
+    char pad00[0xD0];
+    f32 mFieldD0; // 0xD0
+    char padD4[0xC];
+    f32 mFieldE0; // 0xE0
+};
+struct UnkObj11F408
+{
+    char pad00[0x1C];
+    int mField1C;        // 0x1C
+    char pad20[0x8];
+    f32 mField28;        // 0x28
+    f32 mField2C;        // 0x2C
+    char pad30[0x3C];
+    UnkSub11F408 *mField6C; // 0x6C
+    char pad70[0xC];
+    int mField7C;        // 0x7C
+    f32 mField80;        // 0x80
+    char pad84[0xC];
+    char mMat90[0x40];   // 0x90
+    Vec3f_11F408 mVecD0; // 0xD0
+};
+
+void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *); // 0x001B3900
+void Nop1416A8(); // 0x001416A8
+void func_0011D888(UnkObj11F408 *, int, const Mat4x4f *, f32); // 0x0011D888
+void func_0011DB90(UnkObj11F408 *, int, const Mat4x4f *, const Vec3f_11F408 *, f32); // 0x0011DB90
+void func_0011E3F0(UnkObj11F408 *, int, const Mat4x4f *, const Vec3f_11F408 *, int, f32); // 0x0011E3F0
+void func_0011EBC8(UnkObj11F408 *, int, f32); // 0x0011EBC8
+
+#ifdef NON_MATCHING
+// 0x0011F408: still differs from the game.
+void func_0011F408(UnkObj11F408 *arg0, int arg1, const Mat4x4f *arg2, const Vec3f_11F408 *arg3, int arg4, f32 arg5)
+{
+    Mat4x4Copy1B3900((Mat4x4f *)arg0->mMat90, arg2);
+    arg0->mVecD0 = *arg3;
+    if (!(arg1 & 0x100))
+    {
+        UnkSub11F408 *s = arg0->mField6C;
+        arg0->mField28 = s->mFieldD0;
+        arg0->mField2C = s->mFieldE0;
+    }
+    f32 d = arg5 * 10.0f;
+    if (arg0->mField7C != 0)
+    {
+        f32 v = arg0->mField80 + d;
+        if (v >= 1.0f)
+            arg0->mField80 = 1.0f;
+        else
+            arg0->mField80 = v;
+    }
+    else
+    {
+        f32 v = arg0->mField80 - d;
+        if (v <= 0.0f)
+            arg0->mField80 = 0.0f;
+        else
+            arg0->mField80 = v;
+    }
+    Nop1416A8();
+    arg0->mField1C = arg1;
+    func_0011D888(arg0, arg1, arg2, arg5);
+    func_0011DB90(arg0, arg1, arg2, arg3, arg5);
+    func_0011E3F0(arg0, arg1, arg2, arg3, arg4, arg5);
+    func_0011EBC8(arg0, arg1, arg5);
+}
+#endif

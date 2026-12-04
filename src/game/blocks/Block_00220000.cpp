@@ -386,3 +386,22 @@ UnkObj220938 *func_00220938(UnkObj220938 *arg0)
     return arg0;
 }
 #endif
+
+extern "C" void __builtin_delete(void *);
+
+void IVP_Attacher_To_Cores_Buoyancy_Slot4_00220B68(UnkObj221400 *arg0, int arg1)
+{
+    arg0->mVptr00 = data_002AA2F8;
+    UnkVec221400 *v = &(*(UnkSub221400_18 **)(arg0->mSub04 + 0x14))->mVec10;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg0)
+        i--;
+    v->mCount02 = v->mCount02 - 1;
+    for (; i < v->mCount02; i++)
+        v->mData04[i] = v->mData04[i + 1];
+    func_0020DDB0((UnkObj20DDB0 *)arg0->mSub04, 2);
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}

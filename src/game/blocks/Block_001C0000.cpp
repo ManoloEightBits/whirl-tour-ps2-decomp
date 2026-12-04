@@ -618,3 +618,84 @@ int func_001C0300(int arg0)
     FlushCache(0);
     return size;
 }
+
+struct UnkObj1C1B50
+{
+    char pad00[0x100];
+    int mField100; // 0x100
+    int mField104; // 0x104
+    int mField108; // 0x108
+    int mField10C; // 0x10C
+    int mField110; // 0x110
+    int mField114; // 0x114
+    u16 mField118; // 0x118
+    u16 pad11A;
+    int mField11C; // 0x11C
+    int mField120; // 0x120
+    int pad124;
+    int mField128; // 0x128
+    int mField12C; // 0x12C
+    u8 mField130; // 0x130
+    u8 mField131; // 0x131
+    u8 mField132; // 0x132
+    u8 mField133; // 0x133
+    u16 mField134; // 0x134
+    u16 mField136; // 0x136
+    u16 mField138; // 0x138
+    u16 mField13A; // 0x13A
+    u8 mArr13C[12]; // 0x13C..0x147
+    u8 mArr148[6]; // 0x148..0x14D
+    u8 mArr14E[6]; // 0x14E..0x153
+};
+
+extern int data_0027B6E8;
+extern "C" {
+int func_00252A48(int);
+void func_00252CA8(int, int, UnkObj1C1B50 *);
+}
+
+#ifdef NON_MATCHING
+// 6/73 diffs at 0x001C1B50: mArr13C reverse loop and mField100..10C store order.
+int func_001C1B50(UnkObj1C1B50 *arg0, int arg1, int arg2, int arg3)
+{
+    int ret = 0;
+    for (int i = 0; i < 6; i++)
+    {
+        arg0->mArr148[i] = 0;
+        arg0->mArr14E[i] = 0xFF;
+    }
+    u8 *p = &arg0->mArr13C[11];
+    for (int i = 11; i >= 0; i--)
+    {
+        *p-- = 0;
+    }
+    arg0->mArr14E[0] = 0;
+    arg0->mArr14E[1] = 1;
+    arg0->mField110 = arg1;
+    arg0->mField114 = arg2;
+    arg0->mField11C = 0;
+    arg0->mField118 = 0;
+    arg0->mField12C = 0;
+    arg0->mField120 = 0;
+    if (data_0027B6E8 == 0)
+    {
+        ret = func_00252A48(0);
+        data_0027B6E8 = 1;
+    }
+    arg0->mField130 = 0;
+    arg0->mField131 = 0;
+    arg0->mField132 = 0;
+    arg0->mField133 = 0;
+    arg0->mField134 = 0;
+    arg0->mField136 = 0;
+    arg0->mField138 = 0;
+    arg0->mField13A = 0;
+    func_00252CA8(arg1, arg2, arg0);
+    arg0->mField128 = arg3;
+    arg0->mField100 = 0;
+    arg0->mField104 = 0;
+    arg0->mField108 = 0;
+    arg0->mField10C = 0;
+    return ret;
+}
+#endif

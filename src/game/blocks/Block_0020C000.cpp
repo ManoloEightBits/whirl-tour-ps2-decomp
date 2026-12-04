@@ -506,3 +506,70 @@ void *func_0020F478(char *arg0)
     } while (i >= 0);
     return arg0;
 }
+
+struct UnkVec20D0B0
+{
+    u16 mCap00; // 0x00
+    u16 mCount02; // 0x02
+    int *mData04; // 0x04
+    int mInline08[1]; // 0x08
+};
+
+void func_0020D0B0(void *p)
+{
+    UnkVec20D0B0 *arg0 = (UnkVec20D0B0 *)p;
+    int *newBuf = (int *)ActionMalloc20A060((arg0->mCap00 + 1) * 8);
+    arg0->mCap00 = arg0->mCap00 * 2 + 1;
+    for (int i = 0; i < arg0->mCount02; i++)
+    {
+        newBuf[i] = arg0->mData04[i];
+    }
+    int *old = arg0->mData04;
+    if (old != arg0->mInline08 && old != 0)
+    {
+        ActionFree20A0E8(old);
+        arg0->mData04 = 0;
+    }
+    arg0->mData04 = newBuf;
+}
+
+struct UnkEntry20D9E0
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+};
+
+struct UnkHash20D9E0
+{
+    int mCapM1_00; // 0x00
+    unsigned int mSize04 : 24; // 0x04
+    unsigned int mFlag07 : 8; // 0x07
+    UnkEntry20D9E0 *mEntries08; // 0x08
+};
+
+void func_0020D160(UnkHash20D9E0 *, int, int);
+
+void func_0020D9E0(UnkHash20D9E0 *arg0, int arg1)
+{
+    int oldCapM1 = arg0->mCapM1_00;
+    UnkEntry20D9E0 *oldEntries = arg0->mEntries08;
+    arg0->mCapM1_00 = arg1 - 1;
+    arg0->mEntries08 = (UnkEntry20D9E0 *)func_0020A080(arg1, 8);
+    int savedSize = arg0->mSize04;
+    UnkEntry20D9E0 *cur = oldEntries;
+    for (int i = oldCapM1; i >= 0; i--)
+    {
+        int v = cur->mField04;
+        if (v != 0)
+        {
+            func_0020D160(arg0, v, cur->mField00);
+        }
+        cur++;
+    }
+    arg0->mSize04 = savedSize;
+    if (arg0->mFlag07 == 0 && oldEntries != 0)
+    {
+        ActionFree20A0E8(oldEntries);
+    }
+    arg0->mFlag07 = 0;
+}

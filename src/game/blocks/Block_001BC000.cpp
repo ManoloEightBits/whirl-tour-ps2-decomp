@@ -1658,3 +1658,80 @@ void func_001BF288(u32 *arg0)
     }
 }
 #endif
+
+struct UnkObj1BE0C8
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    int mCount08; // 0x08
+    int mCap0C;   // 0x0C
+    int mUsed10;  // 0x10
+    int mBufCap14; // 0x14
+    int mAlign18; // 0x18
+    void *mArr1C; // 0x1C
+    char *mBuf20; // 0x20
+    char *mCur24; // 0x24
+};
+
+void *MemAlloc1BD958(int);
+void MemFree1BD978(void *);
+void *MemAllocAligned1BD558(int, int);
+
+#ifdef NON_MATCHING
+// 88/100 diffs at 0x001BE0C8: double null check on dst from inline ctor/helper.
+UnkObj1BE0C8 *func_001BE0C8(UnkObj1BE0C8 *arg0)
+{
+    int align = arg0->mAlign18;
+    UnkObj1BE0C8 *dst = (UnkObj1BE0C8 *)MemAlloc1BD958(0x28);
+    if (dst != 0)
+    {
+        dst->mAlign18 = align;
+        dst->mField00 = 0;
+        dst->mField04 = 0;
+        dst->mCount08 = 0;
+        dst->mCap0C = 0;
+        dst->mUsed10 = 0;
+        dst->mBufCap14 = 0;
+        dst->mArr1C = 0;
+        dst->mBuf20 = 0;
+        dst->mCur24 = 0;
+        if (dst != 0)
+        {
+            dst->mField00 = arg0->mField00;
+            dst->mField04 = arg0->mField04;
+            dst->mCount08 = arg0->mCount08;
+            int cnt = arg0->mCount08;
+            int used = arg0->mUsed10;
+            int newCap = dst->mCap0C + (cnt != 0 ? cnt : 5);
+            void *newArr = MemAlloc1BD958(newCap * 0xC);
+            if (newArr != 0)
+            {
+                if (dst->mArr1C != 0)
+                {
+                    memcpy(newArr, dst->mArr1C, dst->mCount08 * 0xC);
+                    MemFree1BD978(dst->mArr1C);
+                }
+                dst->mArr1C = newArr;
+                dst->mCap0C = newCap;
+            }
+            int newBufCap = dst->mUsed10 + (used != 0 ? used : 0x400);
+            char *newBuf = (char *)MemAllocAligned1BD558(newBufCap, dst->mAlign18);
+            if (newBuf != 0)
+            {
+                if (dst->mBuf20 != 0)
+                {
+                    memcpy(newBuf, dst->mBuf20, dst->mUsed10);
+                    MemFree1BD978(dst->mBuf20);
+                }
+                dst->mBufCap14 = newBufCap;
+                dst->mBuf20 = newBuf;
+                dst->mCur24 = newBuf + dst->mUsed10;
+            }
+            memcpy(dst->mArr1C, arg0->mArr1C, arg0->mCap0C * 0xC);
+            memcpy(dst->mBuf20, arg0->mBuf20, arg0->mUsed10);
+            dst->mCur24 = dst->mBuf20 + dst->mUsed10;
+        }
+    }
+    return dst;
+}
+#endif

@@ -374,3 +374,85 @@ int func_001B20C0(Box1B20C0 *arg0, Plane1B20C0 *arg1)
     return 0;
 }
 #endif
+
+struct UnkMat1B2AD8
+{
+    Vec3f mRow0; // 0x00
+    Vec3f mRow1; // 0x0C
+    Vec3f mRow2; // 0x18
+};
+
+struct UnkQuat1B2AD8
+{
+    f32 x, y, z, w;
+};
+
+extern "C" void func_001C5BE0();
+static inline f32 fabsf_in(f32 x) { return x < 0.0f ? -x : x; }
+
+#ifdef NON_MATCHING
+// 40/81 diffs at 0x001B2AD8: float register/load order in fabsf_in + quat->mat.
+void func_001B2AD8(UnkMat1B2AD8 *arg0, UnkQuat1B2AD8 *arg1)
+{
+    if (fabsf_in(arg1->x) < 1e-5f && fabsf_in(arg1->y) < 1e-5f && fabsf_in(arg1->z) < 1e-5f && fabsf_in(arg1->w) > 0.99999f)
+    {
+        func_001C5BE0();
+        return;
+    }
+    f32 x = arg1->x;
+    f32 z = arg1->z;
+    f32 y = arg1->y;
+    f32 x2 = 2.0f * x;
+    f32 y2 = 2.0f * y;
+    f32 w = arg1->w;
+    f32 z2 = 2.0f * z;
+    f32 xx = x * x2;
+    f32 xz = x * z2;
+    f32 yz = y * z2;
+    f32 yy = y * y2;
+    f32 wy = w * y2;
+    f32 xy = x * y2;
+    f32 zz = z * z2;
+    f32 wz = w * z2;
+    f32 wx = w * x2;
+    Vec3f *r1 = &arg0->mRow1;
+    Vec3f *r2 = &arg0->mRow2;
+    r1->x = xy + wz;
+    arg0->mRow0.x = 1.0f - (yy + zz);
+    arg0->mRow0.z = xz + wy;
+    arg0->mRow0.y = xy - wz;
+    r1->y = 1.0f - (xx + zz);
+    r1->z = yz - wx;
+    r2->x = xz - wy;
+    r2->y = yz + wx;
+    r2->z = 1.0f - (xx + yy);
+}
+#endif
+
+struct Mat4x4f_1B3490
+{
+    f32 m[4][4];
+};
+
+void func_001B3490(Mat4x4f_1B3490 *dst, const Mat4x4f_1B3490 *src)
+{
+    const f32 *r3 = src->m[3];
+    const f32 *r1 = src->m[1];
+    const f32 *r2 = src->m[2];
+    dst->m[0][0] = src->m[0][0];
+    dst->m[0][1] = src->m[1][0];
+    dst->m[0][2] = src->m[2][0];
+    dst->m[0][3] = 0.0f;
+    dst->m[1][0] = src->m[0][1];
+    dst->m[1][1] = src->m[1][1];
+    dst->m[1][2] = src->m[2][1];
+    dst->m[1][3] = 0.0f;
+    dst->m[2][0] = src->m[0][2];
+    dst->m[2][1] = src->m[1][2];
+    dst->m[2][2] = src->m[2][2];
+    dst->m[2][3] = 0.0f;
+    dst->m[3][0] = -(r3[0] * src->m[0][0] + r3[1] * src->m[0][1] + r3[2] * src->m[0][2]);
+    dst->m[3][1] = -(r3[0] * src->m[1][0] + r3[1] * r1[1] + r3[2] * r1[2]);
+    dst->m[3][2] = -(r3[0] * src->m[2][0] + r3[1] * r2[1] + r3[2] * r2[2]);
+    dst->m[3][3] = 1.0f;
+}

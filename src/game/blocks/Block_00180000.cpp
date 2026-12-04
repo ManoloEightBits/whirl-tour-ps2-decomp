@@ -990,3 +990,48 @@ void func_00185FD8(UnkObj185FD8 *arg0, UnkObj185FD8Out *arg1)
     }
 }
 #endif
+
+struct UnkObj1803C8
+{
+    f32 mField00; // 0x00
+    int mField04; // 0x04
+    int mField08; // 0x08
+};
+
+struct UnkObjDef;
+struct UnkObj1D5430 { char pad[0x170]; };
+extern void *data_00259F30;
+int func_00116560(UnkObjDef *, const Vec3f *, const Vec4f *, int);
+void CreateConstraintLocal1D5430(void *, UnkObj1D5430 *);
+extern "C" {
+void func_001D4410(UnkObj1D5430 *);
+void func_001D4560(UnkObj1D5430 *, int, Vec3f *, Vec3f *, int, int, int, int);
+}
+
+#ifdef NON_MATCHING
+// 2/72 diffs at 0x001803C8: obj->mField08 delay-slot store + sp180.z pointer.
+UnkObj1803C8 *func_001803C8(UnkObjDef *arg0, const Vec3f *arg1, const Vec4f *arg2, const Vec3f *arg3, const Vec4f *arg4, int arg5, int arg6)
+{
+    UnkObj1803C8 *obj = (UnkObj1803C8 *)MemAlloc1BD958(0xC);
+    if (obj != 0)
+    {
+        UnkObj1D5430 sp0;
+        Vec3f sp170;
+        Vec3f sp180;
+        obj->mField00 = 1.0f;
+        obj->mField04 = func_00116560(arg0, arg1, arg2, arg5);
+        obj->mField08 = func_00116560(arg0, arg3, arg4, arg6);
+        func_001D4410(&sp0);
+        Vec3f *p2 = &sp180;
+        *(int *)&sp170.x = 0;
+        *(int *)&sp170.y = 0;
+        *(int *)&sp170.z = 0;
+        *(int *)&p2->x = 0;
+        p2->y = 1.0f;
+        *(int *)&sp180.z = 0;
+        func_001D4560(&sp0, obj->mField08, &sp170, p2, 3, 2, obj->mField04, 0);
+        CreateConstraintLocal1D5430(data_00259F30, &sp0);
+    }
+    return obj;
+}
+#endif

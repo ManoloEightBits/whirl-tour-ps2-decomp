@@ -292,3 +292,103 @@ void func_00168270(char *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+void *func_001BD558(int, int); // 0x001BD558
+void MemFree1BD978(void *); // 0x001BD978
+
+struct Vec3f_168428
+{
+    f32 x, y, z;
+};
+
+struct UnkEntry168428
+{
+    f32 mA[3];
+    f32 mB[3];
+};
+
+struct UnkUV168428
+{
+    f32 u, v;
+};
+
+struct UnkCol168428
+{
+    f32 r, g, b, a;
+};
+
+struct UnkObj168428
+{
+    char pad00[0x04];
+    int mField04;         // 0x04
+    int mCap08;           // 0x08
+    int mCount0C;         // 0x0C
+    f32 mField10;         // 0x10
+    f32 mField14;         // 0x14
+    int mGrow18;          // 0x18
+    UnkUV168428 *mPtr1C;  // 0x1C
+    UnkEntry168428 *mPtr20; // 0x20
+    void *mPtr24;         // 0x24
+    UnkCol168428 *mPtr28; // 0x28
+};
+
+static inline int Grow168428(UnkObj168428 *arg0)
+{
+    void *old20 = arg0->mPtr20;
+    arg0->mCap08 += arg0->mGrow18;
+    void *old24 = arg0->mPtr24;
+    void *old28 = arg0->mPtr28;
+    void *old1C = arg0->mPtr1C;
+    arg0->mPtr20 = (UnkEntry168428 *)func_001BD558(arg0->mCap08 * 0x18, 4);
+    arg0->mPtr24 = func_001BD558(arg0->mCap08 * 8, 4);
+    arg0->mPtr28 = (UnkCol168428 *)func_001BD558(arg0->mCap08 * 0x10, 4);
+    arg0->mPtr1C = (UnkUV168428 *)func_001BD558(arg0->mCap08 * 8, 4);
+    memset(arg0->mPtr24, 0, arg0->mCap08 * 8);
+    memcpy(arg0->mPtr20, old20, arg0->mCount0C * 0x18);
+    memcpy(arg0->mPtr24, old24, arg0->mCount0C * 8);
+    memcpy(arg0->mPtr28, old28, arg0->mCount0C * 0x10);
+    memcpy(arg0->mPtr1C, old1C, arg0->mCount0C * 8);
+    MemFree1BD978(old20);
+    MemFree1BD978(old24);
+    MemFree1BD978(old28);
+    MemFree1BD978(old1C);
+    return arg0->mCount0C < arg0->mCap08;
+}
+
+#ifdef NON_MATCHING
+// 0x00168428: still differs from the game.
+void func_00168428(UnkObj168428 *arg0, const Vec3f_168428 *arg1, const Vec3f_168428 *arg2, f32 fp0, f32 fp1)
+{
+    arg0->mField04 = 0;
+    if (arg0->mCount0C < 0xC9)
+    {
+        if (arg0->mCount0C < arg0->mCap08 || Grow168428(arg0))
+        {
+            if (arg0->mField10 >= arg0->mField14)
+            {
+                arg0->mField10 -= arg0->mField14;
+            }
+            else if (arg0->mCount0C >= 2)
+            {
+                arg0->mCount0C--;
+            }
+            UnkEntry168428 *e = &arg0->mPtr20[arg0->mCount0C];
+            e->mA[0] = arg1->x;
+            e->mA[1] = arg1->y;
+            e->mA[2] = arg1->z;
+            e->mB[0] = arg2->x;
+            e->mB[1] = arg2->y;
+            e->mB[2] = arg2->z;
+            UnkUV168428 *uv = &arg0->mPtr1C[arg0->mCount0C];
+            uv->u = fp0;
+            uv->v = fp1;
+            UnkCol168428 *c = &arg0->mPtr28[arg0->mCount0C];
+            c->r = (f32)arg0->mCount0C;
+            c->g = 0.0f;
+            c->b = (f32)arg0->mCount0C;
+            c->a = 1.0f;
+            arg0->mCount0C++;
+        }
+    }
+}
+#endif

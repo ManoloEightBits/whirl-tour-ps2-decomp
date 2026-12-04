@@ -80,3 +80,36 @@ void Action115D70At116200()
 {
     func_00115D70(0, 0xFFFF);
 }
+
+extern "C" void *__builtin_new(u32);
+extern char data_002AC118[];
+void func_0020D0B0(void *); // 0x0020D0B0
+
+struct UnkVec116150
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+};
+
+extern UnkVec116150 data_00259F28;
+
+struct UnkObj116150
+{
+    void *mVt00;
+    int mField04;
+};
+
+UnkObj116150 *func_00116150(int arg0)
+{
+    UnkObj116150 *obj = (UnkObj116150 *)__builtin_new(8);
+    obj->mField04 = arg0;
+    obj->mVt00 = data_002AC118;
+    if (data_00259F28.mCount02 >= data_00259F28.mCap00)
+    {
+        func_0020D0B0(&data_00259F28);
+    }
+    data_00259F28.mData04[data_00259F28.mCount02] = obj;
+    data_00259F28.mCount02++;
+    return obj;
+}

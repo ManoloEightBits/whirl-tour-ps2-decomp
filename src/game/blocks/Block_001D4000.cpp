@@ -455,3 +455,68 @@ void *func_001DC340() { return data_0027B860; }
 UnkVptr04 *func_001DD970(UnkVptr04 *arg0) { arg0->mVptr = data_002ABC28; return arg0; }
 
 UnkVptr04 *func_001DD988(UnkVptr04 *arg0) { arg0->mVptr = data_002ABC10; return arg0; }
+
+struct UnkStatic1D5480
+{
+    void *mVt00;
+    void *mPtr04;
+};
+
+extern UnkStatic1D5480 data_002B4898;
+extern char data_002A9F78[];
+void *func_0020A108(int, int);
+extern "C" void *memset(void *, int, unsigned int);
+void ActionFree20A160(void *);
+void func_001FE988(void *, int);
+
+void func_001D5480(int arg0, int arg1)
+{
+    if (arg1 == 0xFFFF)
+    {
+        if (arg0 != 0)
+        {
+            data_002B4898.mVt00 = data_002A9F78;
+            void *p = func_0020A108(0x20, 0x10);
+            data_002B4898.mPtr04 = p;
+            memset(p, 0, 0x20);
+            return;
+        }
+        data_002B4898.mVt00 = data_002A9F78;
+        if (data_002B4898.mPtr04 != 0)
+        {
+            ActionFree20A160(data_002B4898.mPtr04);
+            data_002B4898.mPtr04 = 0;
+        }
+        func_001FE988(&data_002B4898, 2);
+    }
+}
+
+struct UnkObj1D56C8
+{
+    int pad00;
+    int mField04; // 0x04
+};
+
+struct UnkVec204AE8
+{
+    int mCap00;   // 0x00
+    int mCount04; // 0x04
+    int *mData08; // 0x08
+};
+
+void func_00204AE8(UnkVec204AE8 *);
+
+void IVP_SurfaceManager_Ball_Slot5_001D56C8(UnkObj1D56C8 *arg0, Vec3f *arg1, int, int, int, UnkVec204AE8 *arg5, f32 f0)
+{
+    if (arg1->x * arg1->x + arg1->y * arg1->y + arg1->z * arg1->z > f0 * f0)
+    {
+        return;
+    }
+    int val = arg0->mField04;
+    if (arg5->mCount04 >= arg5->mCap00)
+    {
+        func_00204AE8(arg5);
+    }
+    arg5->mData08[arg5->mCount04] = val;
+    arg5->mCount04++;
+}

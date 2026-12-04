@@ -556,3 +556,141 @@ void func_00212448(int *arg0)
     func_00209FD8(arg0 + 4);
     func_00209FD8(arg0 + 5);
 }
+
+struct UnkVec210938
+{
+    u16 mCap00; // 0x00
+    u16 mCount02; // 0x02
+    void **mData04; // 0x04
+};
+
+struct UnkObj210938
+{
+    int mField00; // 0x00
+    void *mVt04; // 0x04
+    int pad08;
+    int mField0C; // 0x0C
+    char pad10[0x14];
+    struct {
+        char pad00[0x14];
+        struct {
+            char pad00[0x14];
+            int mField14; // 0x14
+        } *mSub14; // 0x14
+    } *mField24; // 0x24
+    UnkVec210938 mVec28; // 0x28
+    char pad30[0x10];
+};
+
+extern char data_002ACE48[];
+void func_0020B298(void *, int);
+extern "C" {
+void func_001DBE38(void *, void *);
+void func_002106D8(int, UnkObj210938 *);
+void __builtin_delete(void *);
+}
+void ActionFree20A0E8(void *);
+
+void func_00210938(UnkObj210938 *arg0, int arg1)
+{
+    arg0->mVt04 = data_002ACE48;
+    if (arg0->mField0C != 0)
+    {
+        func_0020B298((char *)arg0->mField0C + 0x20, arg0->mField00);
+        arg0->mField0C = 0;
+    }
+    void *sub = arg0->mField24;
+    UnkVec210938 *vec = &arg0->mVec28;
+    func_001DBE38(*(void **)((char *)sub + 0x14), sub);
+    func_002106D8(arg0->mField24->mSub14->mField14, arg0);
+    void *buf = vec->mData04;
+    if (buf != (void *)arg0->pad30)
+    {
+        if (buf == 0)
+        {
+            vec->mCap00 = 0;
+        }
+        else
+        {
+            ActionFree20A0E8(buf);
+            vec->mData04 = 0;
+            vec->mCap00 = 0;
+        }
+    }
+    vec->mCount02 = 0;
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+
+struct UnkVt211470
+{
+    char pad00[0x08];
+    short mOff08; // 0x08
+    short pad0A;
+    void *(*mFn0C)(void *); // 0x0C
+};
+
+struct UnkSub211470
+{
+    char pad00[0x08];
+    int mFlags08; // 0x08
+    char pad0C[0x08];
+    char pad14[4];
+};
+
+struct UnkArg211470
+{
+    char pad00[0x14];
+    int mField14; // 0x14
+    char pad18[0x6C];
+    UnkVt211470 **mObj84; // 0x84
+    char pad88[0x0C];
+    void *mField94; // 0x94
+};
+
+extern "C" {
+void *__builtin_new(unsigned int);
+int func_001C7010(void *, int, int);
+void func_001C7468(int, UnkArg211470 *, UnkArg211470 *, void *, void *);
+int func_001D1A20(void *, int, UnkArg211470 *, UnkArg211470 *);
+}
+struct UnkObj1D16B8;
+int func_001D16B8(UnkObj1D16B8 *, int, int);
+void func_00210B58(void *, void *);
+
+#ifdef NON_MATCHING
+// 38/85 diffs at 0x00211470: register/scheduling around s1/s2 virtual calls.
+int func_00211470(int arg0, UnkArg211470 *arg1, UnkArg211470 *arg2)
+{
+    UnkVt211470 **o1 = arg1->mObj84;
+    UnkSub211470 *s1 = (UnkSub211470 *)(*o1)->mFn0C((char *)o1 + (*o1)->mOff08);
+    UnkVt211470 **o2 = arg2->mObj84;
+    UnkSub211470 *s2 = (UnkSub211470 *)(*o2)->mFn0C((char *)o2 + (*o2)->mOff08);
+    int res;
+    if (s1 != 0 && s2 != 0)
+    {
+        char *p1 = (char *)s1 + 0x10;
+        char *p2 = (char *)s2 + 0x10;
+        int f14 = arg1->mField14;
+        if ((s1->mFlags08 & 3) || (s2->mFlags08 & 3))
+        {
+            res = func_001D16B8((UnkObj1D16B8 *)__builtin_new(0xA0), f14, arg0);
+        }
+        else
+        {
+            res = func_001C7010(__builtin_new(0x80), f14, arg0);
+        }
+        func_001C7468(res, arg1, arg2, p1 + 4, p2 + 4);
+    }
+    else
+    {
+        res = func_001D1A20(__builtin_new(0x40), arg0, arg1, arg2);
+    }
+    void *f94 = arg2->mField94;
+    func_00210B58(arg1->mField94, (void *)res);
+    func_00210B58(f94, (void *)res);
+    return res;
+}
+#endif

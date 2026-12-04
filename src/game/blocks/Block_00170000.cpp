@@ -263,3 +263,144 @@ void func_0017FF40(Obj17FF40A *arg0, Obj17FF40B *arg1)
     func_0011A3E0(arg1->mField1A0, arg1->mField550->mField08);
     func_00185918(arg1->mField500);
 }
+
+struct UnkMesh170660
+{
+    unsigned int mMode00; // 0x00
+    int mCount04;         // 0x04
+    void *mVerts08;       // 0x08
+    void *mTex0C;         // 0x0C
+    void *mCol10;         // 0x10
+};
+
+struct UnkElem170660
+{
+    char pad00[0x0C];
+    u32 mFlags0C; // 0x0C
+    char pad10[0x7C];
+    int mField8C; // 0x8C
+    UnkMesh170660 *mMesh90; // 0x90
+};
+
+extern f32 data_00265840[];
+void *ArrayGetElement1BB098(void *, int);
+void func_001B3928(void *, f32 *, int);
+int func_00155940();
+extern "C" void func_0016FDE8(char *, int, int, char *, char *);
+
+void func_00170660(DynArray1BB0D0 *arg0)
+{
+    f32 sp0[3];
+    int sp10;
+    glGetIntegerv(0xB60, &sp10);
+    glDisable(0xB60);
+    int n = arg0->GetCount();
+    if (n != 0)
+    {
+        glPushMatrix();
+        glLoadIdentity();
+        glBlendFunc(1, 1);
+        glEnable(0xBE2);
+        glDisable(0xB44);
+        glDepthMask(0);
+        int i;
+        for (i = 0; i < n; i++)
+        {
+            UnkElem170660 *e = (UnkElem170660 *)ArrayGetElement1BB098(arg0, i);
+            if (e->mFlags0C & 2)
+            {
+                func_001B3928(data_00265840, (f32 *)e, (int)sp0);
+                glPushMatrix();
+                glTranslatef(sp0[0], sp0[1], sp0[2]);
+                UnkMesh170660 *m = e->mMesh90;
+                glEnableClientState(0x8074);
+                glVertexPointer(3, 0x1406, 0, m->mVerts08);
+                if (m->mTex0C != 0)
+                {
+                    glEnableClientState(0x8078);
+                    glTexCoordPointer(2, 0x1406, 0, m->mTex0C);
+                }
+                if (m->mCol10 != 0)
+                {
+                    glEnableClientState(0x8076);
+                    glColorPointer(4, 0x1401, 0, m->mCol10);
+                }
+                glDrawArrays(m->mMode00, 0, m->mCount04);
+                glDisableClientState(0x8074);
+                glDisableClientState(0x8078);
+                glDisableClientState(0x8076);
+                glPopMatrix();
+            }
+        }
+        if (func_00155940() == 0)
+        {
+            for (i = 0; i < n; i++)
+            {
+                UnkElem170660 *e = (UnkElem170660 *)ArrayGetElement1BB098(arg0, i);
+                if (e->mFlags0C & 2)
+                {
+                    func_0016FDE8((char *)e + 0x2C, e->mField8C, 7, (char *)e + 0x1C, (char *)e + 0x10);
+                }
+            }
+        }
+        glDepthMask(1);
+        glEnable(0xB44);
+        glDisable(0xBE2);
+        glBlendFunc(0x302, 0x303);
+        glPopMatrix();
+    }
+    if (sp10 != 0)
+    {
+        glEnable(0xB60);
+    }
+}
+
+void func_00151760(); // 0x00151760
+f32 func_00151758(f32 *); // 0x00151758
+void func_001517C0(f32); // 0x001517C0
+struct UnkPair84_172D10 { int mField00; void *mField04; };
+extern "C" UnkPair84_172D10 *GetDefPair84__9AnimModeli(void *, int);
+void func_0011A608(void *, int); // 0x0011A608
+void func_00180280(void *, void *, void *); // 0x00180280
+void func_00119560(void *, u8, int); // 0x00119560
+void SetDiffuseLights151768(); // 0x00151768
+
+struct UnkObj172D10
+{
+    char pad00[0x14];
+    f32 *mField14;      // 0x14
+    char pad18[0x118];
+    f32 mMat130[16];    // 0x130
+    int mField170;      // 0x170
+    f32 mScaleX174;     // 0x174
+    f32 mScaleY178;     // 0x178
+    f32 mScaleZ17C;     // 0x17C
+    f32 mField180;      // 0x180
+    char pad184[0x1C];
+    void *mModel1A0;    // 0x1A0
+    char pad1A4[0x58];
+    void *mField1FC;    // 0x1FC
+};
+
+extern "C" void func_00172D10__Fv(UnkObj172D10 *arg0)
+{
+    func_00151760();
+    func_001517C0(func_00151758(arg0->mField14));
+    if (arg0->mField1FC != 0)
+    {
+        UnkPair84_172D10 *p0 = GetDefPair84__9AnimModeli(arg0->mModel1A0, 0);
+        UnkPair84_172D10 *p1 = GetDefPair84__9AnimModeli(arg0->mModel1A0, 1);
+        func_0011A608(arg0->mModel1A0, 0);
+        func_00180280(arg0->mField1FC, p0->mField04, p1->mField04);
+    }
+    glPushMatrix();
+    glMultMatrixf(arg0->mMat130);
+    glTranslatef(0.0f, arg0->mField180 + -0.4f, 0.0f);
+    if (arg0->mField170 != 0)
+    {
+        glScalef(arg0->mScaleX174, arg0->mScaleY178, arg0->mScaleZ17C);
+    }
+    func_00119560(arg0->mModel1A0, 0, 1);
+    glPopMatrix();
+    SetDiffuseLights151768();
+}

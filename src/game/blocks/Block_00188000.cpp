@@ -101,6 +101,25 @@ struct Obj18B968
 
 extern char data_0018AFF0[];
 
+void Release198F38(void *); // 0x00198F38
+
+FETrickSub164::~FETrickSub164()
+{
+    Release198F38(*(void **)((char *)this + 0x240));
+    for (int i = 0; i < mCount00; i++)
+    {
+        char *base = (char *)this + 0x5C;
+        char **arr = (char **)(base + i * 0x28);
+        for (int j = 0; j < 10; j++)
+        {
+            if (arr[j] != 0)
+            {
+                delete[] arr[j];
+            }
+        }
+    }
+}
+
 int FETrickSub164::GetStatus189090()
 {
     int valid = 1;
@@ -316,3 +335,134 @@ void func_0018BFA0(int arg0, int arg1, UnkObj18BFA0 *arg2)
     }
     func_001AFC18(arg0, mode, arg2->mField08);
 }
+
+struct UnkSub190C88;
+void *func_001BD558(int, int); // 0x001BD558
+void func_001973A0(void *, f32, f32, f32); // 0x001973A0
+void *func_00190C88(); // 0x00190C88
+const char *func_00150A18(); // 0x00150A18
+const char *func_00150A40(); // 0x00150A40
+int func_00150A68(); // 0x00150A68
+void func_00190DC8(UnkSub190C88 *, const char *, const char *, int); // 0x00190DC8
+int func_00191578(UnkSub190C88 *, const char *, const char *, const char *); // 0x00191578
+int func_00156300(); // 0x00156300
+int func_00156308(); // 0x00156308
+void func_00156310(void *); // 0x00156310
+void ActionSprintf190E18(char *, char *); // 0x00190E18
+void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
+void func_0018B9C0(); // 0x0018B9C0
+
+struct MemCardEntry18B200
+{
+    int mSize;       // 0x00
+    void *mBuf;      // 0x04
+    char mName[0x20]; // 0x08
+};
+
+struct UnkObj18B200
+{
+    char pad00[0x18];
+    void *mField18;       // 0x18
+    void (*mField1C)();   // 0x1C
+    void (*mField20)();   // 0x20
+    char pad24[0x70];
+    UnkSub190C88 *mField94; // 0x94
+    int mField98;         // 0x98
+    char pad9C[0x4];
+    int mFieldA0;         // 0xA0
+    int mFieldA4;         // 0xA4
+    int mFieldA8;         // 0xA8
+    char mNameAC[0x20];   // 0xAC
+    int mFieldCC;         // 0xCC
+    int mFieldD0;         // 0xD0
+    char mNameD4[0x20];   // 0xD4
+    char padF4[0x50];
+    int mCount144;        // 0x144
+    MemCardEntry18B200 mEntries148[9]; // 0x148..0x2AF
+    char pad2B0[0x288];
+    int mField538;        // 0x538
+    void *mField53C;      // 0x53C
+    int mField540;        // 0x540
+    void *mField544;      // 0x544
+    char pad548[0x14];
+    int mField55C;        // 0x55C
+    int mField560;        // 0x560
+    int mField564;        // 0x564
+    int mField568;        // 0x568
+    int mField56C;        // 0x56C
+};
+
+#ifdef NON_MATCHING
+// 0x0018B200: still differs from the game.
+UnkObj18B200 *func_0018B200()
+{
+    char sp0[0x80];
+    UnkObj18B200 *obj = (UnkObj18B200 *)func_001BD558(0x570, 4);
+    if (obj != 0)
+    {
+        func_001973A0(obj, 0.0f, 0.0f, 0.0f);
+        obj->mField18 = data_0018AFF0;
+        obj->mField20 = func_0018B528;
+        obj->mField1C = func_0018B9C0;
+        obj->mField94 = (UnkSub190C88 *)func_00190C88();
+        const char *a = func_00150A18();
+        const char *b = func_00150A40();
+        func_00190DC8(obj->mField94, a, b, func_00150A68());
+        int v = func_00191578(obj->mField94, "list.ico", "list.ico", "list.ico");
+        obj->mField564 = 0;
+        obj->mField56C = 0;
+        obj->mField560 = 0;
+        obj->mField568 = 0x32;
+        obj->mField98 = v;
+        int s1 = func_00156300();
+        obj->mField538 = s1;
+        obj->mField53C = func_001BD558(s1, 5);
+        int s2 = func_00156308();
+        obj->mField540 = s2;
+        void *p2 = func_001BD558(s2, 5);
+        obj->mField544 = p2;
+        func_00156310(p2);
+        memset(obj->mField53C, 0, obj->mField538);
+        ActionSprintf190E18((char *)obj->mField94, sp0);
+        obj->mFieldA0 = 1;
+        obj->mFieldA4 = 0x3C4;
+        obj->mFieldA8 = obj->mField98;
+        strncpy(obj->mNameAC, "icon.sys", 0x1F);
+        obj->mFieldCC = 0;
+        obj->mFieldD0 = 0;
+        strncpy(obj->mNameD4, "list.ico", 0x1F);
+        QueueAssetLoad125FA8(0x1234, "DATA:icons/list", (int)func_0018B988, (int)obj);
+        obj->mCount144 = 8;
+        obj->mEntries148[0].mSize = obj->mField538;
+        obj->mEntries148[0].mBuf = obj->mField53C;
+        strncpy(obj->mEntries148[0].mName, "save00.dat", 0x1F);
+        obj->mEntries148[1].mBuf = obj->mField53C;
+        obj->mEntries148[1].mSize = obj->mField538;
+        strncpy(obj->mEntries148[1].mName, "save01.dat", 0x1F);
+        obj->mEntries148[2].mBuf = obj->mField53C;
+        obj->mEntries148[2].mSize = obj->mField538;
+        strncpy(obj->mEntries148[2].mName, "save02.dat", 0x1F);
+        obj->mEntries148[3].mBuf = obj->mField53C;
+        obj->mEntries148[3].mSize = obj->mField538;
+        strncpy(obj->mEntries148[3].mName, "save03.dat", 0x1F);
+        obj->mEntries148[4].mBuf = obj->mField53C;
+        obj->mEntries148[4].mSize = obj->mField538;
+        strncpy(obj->mEntries148[4].mName, "save04.dat", 0x1F);
+        obj->mEntries148[5].mBuf = obj->mField53C;
+        obj->mEntries148[5].mSize = obj->mField538;
+        strncpy(obj->mEntries148[5].mName, "save05.dat", 0x1F);
+        obj->mEntries148[6].mBuf = obj->mField53C;
+        obj->mEntries148[6].mSize = obj->mField538;
+        strncpy(obj->mEntries148[6].mName, "save06.dat", 0x1F);
+        obj->mEntries148[7].mBuf = obj->mField53C;
+        obj->mEntries148[7].mSize = obj->mField538;
+        strncpy(obj->mEntries148[7].mName, "save07.dat", 0x1F);
+        obj->mEntries148[8].mBuf = obj->mField544;
+        obj->mEntries148[8].mSize = obj->mField540;
+        strncpy(obj->mEntries148[8].mName, sp0, 0x1F);
+        obj->mField55C = 0;
+        obj->mCount144++;
+    }
+    return obj;
+}
+#endif

@@ -88,6 +88,19 @@ void IVP_Constraint_Local::FreeTranslationAxis(int idx)
     func_0021C640(this);
 }
 
+void IVP_Constraint_Local::LimitTranslationAxis(int idx, f32 minVal, f32 maxVal)
+{
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    mFlags24[idx] = 2;
+    mTransMin3C[idx] = minVal;
+    mTransMax54[idx] = maxVal;
+    func_0021C640(this);
+}
+
 void IVP_Constraint_Local::ChangeMaxForce(int arg1, f32 val)
 {
     if (mFieldC0 != 0)

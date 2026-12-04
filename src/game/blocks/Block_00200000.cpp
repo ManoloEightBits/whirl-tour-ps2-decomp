@@ -314,3 +314,164 @@ UnkObj203940 *func_00203940(UnkObj203940 *arg0, int arg1, UnkArg203940 *arg2, f3
     arg0->mField30 = f2;
     return arg0;
 }
+
+struct UnkObj203BD8
+{
+    void *mField00; // 0x00
+    int mField04; // 0x04
+    void *mVt08; // 0x08
+    UnkVec203940 mVec0C; // 0x0C
+    int mField14; // 0x14
+    int mField18; // 0x18
+    int mField1C; // 0x1C
+    void *mVt20; // 0x20
+    UnkArg203940 *mOwner24; // 0x24
+    f32 mField28; // 0x28
+    f32 mField2C; // 0x2C
+    f32 mField30; // 0x30
+    int mField34; // 0x34
+    int mField38; // 0x38
+};
+
+extern char data_002AC570[];
+extern char data_002AC588[];
+extern "C" void func_00203D28(UnkObj203BD8 *);
+
+#ifdef NON_MATCHING
+// 2/83 diffs at 0x00203BD8: float store order f22/f20/f21 at +0x100.
+UnkObj203BD8 *func_00203BD8(UnkObj203BD8 *arg0, int arg1, UnkArg203940 *arg2, int arg3, int arg4, f32 f0, f32 f1, f32 f2)
+{
+    UnkVec203940 *vec = &arg2->mVec0C;
+    arg0->mVt08 = data_002AC6D8;
+    arg0->mField00 = func_0020CD70(arg1);
+    arg0->mField04 = 0;
+    arg0->mVt08 = data_002AC6B8;
+    UnkVec203940 *selfVec = &arg0->mVec0C;
+    selfVec->mCap00 = 0;
+    void **vt20 = &arg0->mVt20;
+    selfVec->mCount02 = 0;
+    selfVec->mData04 = 0;
+    *vt20 = data_002AC570;
+    arg0->mVt08 = data_002AC588;
+    arg0->mField18 = 0;
+    arg0->mField14 = 0;
+    arg0->mField1C = 0;
+    arg0->mOwner24 = arg2;
+    if (vec->mCount02 >= vec->mCap00)
+    {
+        func_0020D0B0(vec);
+    }
+    vec->mData04[vec->mCount02] = vt20;
+    vec->mCount02++;
+    arg2->mCount04 += 1;
+    arg0->mField2C = f1;
+    arg0->mField28 = f0;
+    arg0->mField30 = f2;
+    arg0->mField34 = arg3;
+    arg0->mField38 = arg4;
+    ((void (*)(UnkObj203BD8 *, UnkObj203BD8 *))func_00203D28)(arg0, arg0);
+    return arg0;
+}
+#endif
+
+extern char data_002AC5E0[];
+extern char data_002AC5F8[];
+void func_002037B0(void *); // 0x002037B0
+
+struct UnkVec203670
+{
+    u16 mCap00;   // 0x00
+    u16 mCount02; // 0x02
+    void **mData04; // 0x04
+};
+
+struct UnkArg203670
+{
+    char pad00[0x04];
+    int mField04;         // 0x04
+    char pad08[0x04];
+    UnkVec203670 mVec0C;  // 0x0C
+};
+
+struct UnkObj203670
+{
+    void *mField00;     // 0x00
+    int mField04;       // 0x04
+    void *mVt08;        // 0x08
+    u16 mField0C;       // 0x0C
+    u16 mField0E;       // 0x0E
+    int mField10;       // 0x10
+    int mField14;       // 0x14
+    int mField18;       // 0x18
+    int mField1C;       // 0x1C
+    void *mVt20;        // 0x20
+    UnkArg203670 *mArg24; // 0x24
+    f32 mField28;       // 0x28
+    f32 mField2C;       // 0x2C
+    f32 mField30;       // 0x30
+    f32 mField34;       // 0x34
+};
+
+#ifdef NON_MATCHING
+// 0x00203670: still differs from the game.
+UnkObj203670 *func_00203670(UnkObj203670 *arg0, int arg1, UnkArg203670 *arg2, f32 fp0, f32 fp1, f32 fp2, f32 fp3)
+{
+    arg0->mVt08 = data_002AC6D8;
+    arg0->mField00 = func_0020CD70(arg1);
+    arg0->mField04 = 0;
+    arg0->mVt08 = data_002AC6B8;
+    UnkVec203670 *vec = (UnkVec203670 *)&arg0->mField0C;
+    vec->mData04 = 0;
+    vec->mCount02 = 0;
+    void **sub = &arg0->mVt20;
+    *sub = data_002AC5E0;
+    arg0->mVt08 = data_002AC5F8;
+    arg0->mField18 = 0;
+    arg0->mField14 = 0;
+    arg0->mField1C = 0;
+    arg0->mArg24 = arg2;
+    UnkVec203670 *v = &arg2->mVec0C;
+    if (v->mCount02 >= v->mCap00)
+    {
+        func_0020D0B0(v);
+    }
+    v->mData04[v->mCount02] = sub;
+    v->mCount02++;
+    arg2->mField04++;
+    arg0->mField28 = fp0;
+    arg0->mField2C = fp1;
+    arg0->mField30 = fp2;
+    arg0->mField34 = fp3;
+    func_002037B0(arg0);
+    return arg0;
+}
+#endif
+
+struct UnkVirt203888
+{
+    int mField00;
+    int mField04;
+    virtual void Slot1();
+    virtual void Slot2();
+};
+
+struct UnkObj203888
+{
+    char pad00[0x24];
+    UnkVirt203888 *mObj24; // 0x24
+    f32 mField28;          // 0x28
+    f32 mField2C;          // 0x2C
+    f32 mField30;          // 0x30
+    f32 mField34;          // 0x34
+};
+
+#ifdef NON_MATCHING
+// 0x00203888: still differs from the game.
+int func_00203888(UnkObj203888 *arg0)
+{
+    printf("Sine[F %g, A %g, N %g, ts %g](", arg0->mField28, arg0->mField2C, arg0->mField30, arg0->mField34);
+    arg0->mObj24->Slot2();
+    printf(")");
+    return 0;
+}
+#endif

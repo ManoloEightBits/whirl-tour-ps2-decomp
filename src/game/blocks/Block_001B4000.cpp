@@ -757,3 +757,123 @@ void func_001BD9A8(int arg0)
         data_0027B6CC = arg0;
     }
 }
+
+void SkeletonByteSwap1B7058(Skeleton1B7058 *arg0)
+{
+    for (int i = 0; i < arg0->mCount02; i++)
+    {
+        func_001B81C8((int)((char *)arg0 + 0x10 + i * 0x20));
+    }
+    for (int i = 0; i < arg0->mCount05; i++)
+    {
+        func_001B9160((int)((char *)arg0 + 0x10 + (arg0->mCount00 * 0x20) + i * 0x20));
+    }
+    arg0->mCount02 = ByteSwap16_1C13D0(arg0->mCount02);
+    arg0->mCount00 = ByteSwap16_1C13D0(arg0->mCount00);
+    arg0->mField0C = ByteSwap32_1C13A8(arg0->mField0C);
+    arg0->mField06 = ByteSwap16_1C13D0(arg0->mField06);
+}
+
+struct UnkMat1B4130
+{
+    f32 m[16];
+};
+
+#ifdef NON_MATCHING
+// 35/78 diffs at 0x001B4130: float callee-saved register allocation around Sin/Cos calls.
+void func_001B4130(UnkMat1B4130 *arg0, f32 f0, f32 f1, f32 f2)
+{
+    f32 c0 = Cos1B19E8(f0);
+    f32 s0 = Sin1B1910(f0);
+    f32 c1 = Cos1B19E8(f1);
+    f32 s1 = Sin1B1910(f1);
+    f32 c2 = Cos1B19E8(f2);
+    f32 s2 = Sin1B1910(f2);
+    f32 c0c2 = c0 * c2;
+    arg0->m[3] = 0.0f;
+    arg0->m[15] = 1.0f;
+    arg0->m[7] = 0.0f;
+    arg0->m[11] = 0.0f;
+    arg0->m[12] = 0.0f;
+    arg0->m[13] = 0.0f;
+    arg0->m[14] = 0.0f;
+    arg0->m[10] = c0 * c1;
+    arg0->m[0] = c1 * c2;
+    arg0->m[1] = c1 * s2;
+    arg0->m[6] = c1 * s0;
+    arg0->m[9] = (-c2 * s0) + (c0 * s1 * s2);
+    arg0->m[4] = (c2 * s0 * s1) - (c0 * s2);
+    arg0->m[8] = (c0c2 * s1) + (s0 * s2);
+    arg0->m[5] = c0c2 + (s0 * s1 * s2);
+    arg0->m[2] = -s1;
+}
+#endif
+
+struct Mat4x4f;
+void func_001B3BE8(void *, void *, void *);
+void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
+void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *);
+
+struct SkelJoint1B6D30
+{
+    char pad00[0x10];
+    char mPos10[0x0C];
+    u8 mParent1C;
+    char pad1D[0x03];
+};
+
+struct Mat4x4f_1B6D30
+{
+    f32 m[16];
+};
+
+#ifdef NON_MATCHING
+// 0x001B6D30: still differs from the game.
+void func_001B6D30(Skeleton1B7058 *arg0, Mat4x4f *arg1, Mat4x4f *arg2)
+{
+    Mat4x4f_1B6D30 sp0;
+    Mat4x4f_1B6D30 sp40;
+    int i = 0;
+    if (arg0->mCount02 != 0)
+    {
+        Mat4x4f *dst4 = arg1;
+        Mat4x4f *dst3 = arg1;
+        void *pos = (u8 *)arg0 + 0x20;
+        SkelJoint1B6D30 *j = (SkelJoint1B6D30 *)((u8 *)arg0 + 0x10);
+        do
+        {
+            func_001B3BE8(&sp0, j, pos);
+            u8 p = j->mParent1C;
+            if (p != 0xFF)
+            {
+                Mat4x4Mul1B3EC8(dst3, (Mat4x4f *)&sp0, (Mat4x4f *)((u8 *)arg1 + (p << 6)));
+            }
+            else
+            {
+                Mat4x4Copy1B3900(dst4, (Mat4x4f *)&sp0);
+            }
+            i++;
+            dst4 = (Mat4x4f *)((u8 *)dst4 + 0x40);
+            dst3 = (Mat4x4f *)((u8 *)dst3 + 0x40);
+            pos = (u8 *)pos + 0x20;
+            j++;
+        } while (i < (int)arg0->mCount02);
+    }
+    if (arg2 != 0)
+    {
+        int k = 0;
+        if (arg0->mCount05 != 0)
+        {
+            Mat4x4f *dst2 = arg2;
+            do
+            {
+                SkelJoint1B6D30 *j2 = (SkelJoint1B6D30 *)((u8 *)arg0 + ((arg0->mCount00 << 5) + 0x10) + (k << 5));
+                func_001B3BE8(&sp40, j2, j2->mPos10);
+                k++;
+                Mat4x4Mul1B3EC8(dst2, (Mat4x4f *)&sp40, (Mat4x4f *)((u8 *)arg1 + (j2->mParent1C << 6)));
+                dst2 = (Mat4x4f *)((u8 *)dst2 + 0x40);
+            } while (k < (int)arg0->mCount05);
+        }
+    }
+}
+#endif

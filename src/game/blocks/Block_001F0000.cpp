@@ -729,3 +729,37 @@ void *func_001F1B28(UnkObj1F1B28 *arg0)
     }
     return 0;
 }
+
+struct UnkObj1F3E18
+{
+    char pad00[0x0C];
+    void *mField0C; // 0x0C
+    void *mField10; // 0x10
+    int mField14;   // 0x14
+    void *mVtbl18;  // 0x18
+};
+
+void func_001F4110(void *, UnkObj1F3E18 *);
+void ActionFree20A0E8(void *);
+extern "C" void __builtin_delete(void *);
+
+void func_001F3E18(UnkObj1F3E18 *arg0, int arg1)
+{
+    arg0->mVtbl18 = data_002AB5D8;
+    void *p = arg0->mField0C;
+    if (p != 0)
+    {
+        func_001F4110(p, arg0);
+    }
+    void *q = arg0->mField10;
+    if (q != 0)
+    {
+        ActionFree20A0E8(q);
+        arg0->mField10 = 0;
+    }
+    arg0->mField14 = 0;
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}

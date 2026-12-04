@@ -535,3 +535,36 @@ void func_001A5800(void)
     data_00279190[0] = 0;
     data_00279190[1] = 0;
 }
+
+f32 Sin1B1910(f32); // 0x001B1910
+f32 Cos1B19E8(f32); // 0x001B19E8
+
+struct Mat3x4_1A5478
+{
+    f32 m[3][4];
+};
+
+void func_001A5478(Mat3x4_1A5478 *arg0, f32 rx, f32 ry, f32 rz)
+{
+    f32 sx = Sin1B1910(rx);
+    f32 cx = Cos1B19E8(rx);
+    f32 sy = Sin1B1910(ry);
+    f32 cy = Cos1B19E8(ry);
+    f32 sz = Sin1B1910(rz);
+    f32 cz = Cos1B19E8(rz);
+
+    arg0->m[0][0] = cy * cz;
+    arg0->m[0][1] = cy * sz;
+    arg0->m[0][2] = -sy;
+    arg0->m[0][3] = 0.0f;
+
+    arg0->m[1][0] = (sx * sy) * cz - cx * sz;
+    arg0->m[1][1] = (sx * sy) * sz + cx * cz;
+    arg0->m[1][2] = sx * cy;
+    arg0->m[1][3] = 0.0f;
+
+    arg0->m[2][0] = (cx * sy) * cz + sx * sz;
+    arg0->m[2][1] = (cx * sy) * sz - sx * cz;
+    arg0->m[2][2] = cx * cy;
+    arg0->m[2][3] = 0.0f;
+}

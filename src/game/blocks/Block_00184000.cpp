@@ -725,3 +725,39 @@ void *RegisterGap1843A8(int arg0, UnkObjDef *arg1, char *arg2)
     }
     return obj;
 }
+
+struct UnkElem187650
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    char pad08[0x18];
+    f32 mField20; // 0x20
+    int pad24;
+};
+
+struct UnkObj187650
+{
+    UnkElem187650 *mArr00; // 0x00
+    int pad04;
+    int mCount08; // 0x08
+    int pad0C;
+    int mHead10; // 0x10
+};
+
+#ifdef NON_MATCHING
+// 2/44 diffs at 0x00187650: sq $s0 / daddu $s1, $a0 prologue order.
+void func_00187650(UnkObj187650 *arg0, int arg1)
+{
+    func_00187160();
+    UnkElem187650 *e = &arg0->mArr00[(arg0->mHead10 + arg0->mCount08) % 20];
+    e->mField00 = -1;
+    e->mField04 = arg1;
+    e->mField20 = 100.0f;
+    if (arg0->mCount08 < 0x14)
+    {
+        arg0->mCount08++;
+        return;
+    }
+    arg0->mHead10 = (arg0->mHead10 + 1) % 20;
+}
+#endif

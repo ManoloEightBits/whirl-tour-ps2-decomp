@@ -557,3 +557,26 @@ void func_001C6C10(Obj1C6C10 *arg0, int arg1)
     for (; j < v->mCount02; j++)
         v->mData04[j] = v->mData04[j + 1];
 }
+
+struct UnkObj1C50A0
+{
+    char pad00[0x0C];
+    u8 *mBuf0C; // 0x0C
+    u32 mPos10; // 0x10
+};
+
+int func_001C50A0(UnkObj1C50A0 *arg0, u8 **arg1, u32 *arg2, u32 arg3)
+{
+    u32 pos = arg0->mPos10;
+    if (pos >= arg3)
+    {
+        return 1;
+    }
+    u32 rem = arg3 - pos;
+    u32 n = (*arg2 < rem) ? *arg2 : rem;
+    memcpy(arg0->mBuf0C + pos, *arg1, n);
+    arg0->mPos10 += n;
+    *arg2 -= n;
+    *arg1 += n;
+    return arg0->mPos10 == arg3;
+}

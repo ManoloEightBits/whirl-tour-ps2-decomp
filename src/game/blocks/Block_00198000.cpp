@@ -864,3 +864,49 @@ SceneNode1974D8 *func_00198350(SceneRoot198158 *arg0, const char *arg1)
     }
     return r;
 }
+
+struct UnkObj1987B0
+{
+    char pad00[0x14C];
+    void *mField14C; // 0x14C
+};
+
+extern int data_002659D0;
+extern int data_002B2500[];
+extern "C" {
+void *func_001BD558(int, int);
+void func_001988E0(UnkObj1987B0 *, Vec3f *, Vec3f *, f32);
+}
+void MemFree1BD978(void *);
+
+UnkObj1987B0 *func_001987B0()
+{
+    if (data_002659D0 >= 0xA)
+    {
+        return 0;
+    }
+    UnkObj1987B0 *obj = (UnkObj1987B0 *)func_001BD558(0x160, 4);
+    if (obj != 0)
+    {
+        Vec3f v1;
+        Vec3f v2;
+        Vec3f *p1 = &v1;
+        *(int *)&p1->x = 0;
+        *(int *)&p1->y = 0;
+        *(int *)&p1->z = 0;
+        v2.x = 3000.0f;
+        *(int *)&v2.y = 0;
+        *(int *)&v2.z = 0;
+        func_001988E0(obj, p1, &v2, 1.0f);
+        obj->mField14C = 0;
+        void *buf = func_001BD558(0x10000, 4);
+        obj->mField14C = obj;
+        glBindTexture(0xDE1, (unsigned int)obj);
+        glTexImage2D(0xDE1, 0, 0x1902, 0x80, 0x80, 0, 0x1908, 0x1401, buf);
+        glTexParameteri(0xDE1, 0x2801, 0x2601);
+        glTexParameteri(0xDE1, 0x2800, 0x2601);
+        MemFree1BD978(buf);
+        data_002B2500[data_002659D0++] = (int)obj;
+    }
+    return obj;
+}

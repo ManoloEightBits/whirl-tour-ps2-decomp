@@ -580,3 +580,38 @@ void func_001DDCC8()
 {
     func_001DBAE0(0, 0xFFFF);
 }
+
+struct UnkVirt1DCC40
+{
+    int mFlags00; // 0x00
+    virtual void Slot1(int);
+};
+
+struct UnkVec1DCC40
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkVirt1DCC40 **mData04;
+};
+
+struct UnkObj1DCC40
+{
+    char pad00[0xD4];
+    UnkVec1DCC40 mVecD4; // 0xD4
+};
+
+#ifdef NON_MATCHING
+// 0x001DCC40: still differs from the game.
+void func_001DCC40(UnkObj1DCC40 *arg0, int arg1)
+{
+    UnkVec1DCC40 *v = &arg0->mVecD4;
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+    {
+        UnkVirt1DCC40 *e = v->mData04[i];
+        if (e->mFlags00 & 1)
+        {
+            e->Slot1(arg1);
+        }
+    }
+}
+#endif
