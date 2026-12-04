@@ -258,3 +258,33 @@ void DtorBuoyancy221400(UnkObj221400 *arg0, int flags)
         __builtin_delete(arg0);
     }
 }
+
+void func_0020E130(int, void *);
+void func_001FA170(IVP_Controller *, void *);
+extern char _vt$14IVP_Controller[];
+
+void func_00221240(char *arg0, int arg1)
+{
+    *(void **)arg0 = _vt$23IVP_Controller_Buoyancy;
+    char *p28 = *(char **)(arg0 + 0x28);
+    u16 n = *(u16 *)(*(char **)(arg0 + 8) + 0x5E);
+    if (p28 != 0)
+    {
+        int i = n;
+        if (i != 0)
+        {
+            do
+            {
+                i--;
+            } while (i != 0);
+        }
+        if (p28 != 0)
+            delete[] p28;
+        *(void **)(arg0 + 0x28) = 0;
+    }
+    func_0020E130(*(int *)(arg0 + 4) + 4, *(void **)(arg0 + 8));
+    func_001FA170((IVP_Controller *)arg0, *(void **)(arg0 + 8));
+    *(void **)arg0 = _vt$14IVP_Controller;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

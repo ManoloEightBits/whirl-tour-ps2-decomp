@@ -192,3 +192,19 @@ f32 func_001EB958(void *arg0)
          + func_001D8CA0(*(int *)((char *)arg0 + 0x104), (char *)arg0 + 0x60, (char *)arg0 + 0x40);
 }
 #endif
+
+void func_001EA010(char *arg0)
+{
+    int i;
+    for (i = 0; i < *(int *)(arg0 + 4); i++)
+    {
+        f32 sum = 0.0f;
+        f32 *row = (f32 *)(*(char **)(arg0 + 0xC) + i * *(int *)(arg0 + 8) * 4);
+        int j;
+        for (j = 0; j < *(int *)(arg0 + 4); j++)
+        {
+            sum += row[j] * (*(f32 **)(arg0 + 0x10))[j];
+        }
+        (*(f32 **)(arg0 + 0x14))[i] = sum;
+    }
+}

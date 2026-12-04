@@ -272,3 +272,23 @@ void func_001683C8(AI_Vehicle *arg0, UnkObj1683C8 *arg1)
 {
     arg1->mField0C = arg0->func_0012CCB0(arg1->mField0C);
 }
+
+struct UnkObj1675D8;
+void func_001675D8(UnkObj1675D8 *, int);
+
+void func_00168270(char *arg0, int arg1)
+{
+    u8 i;
+    for (i = 0; i < *(u8 *)(arg0 + 1); i++)
+    {
+        UnkObj1675D8 *item = (*(UnkObj1675D8 ***)(arg0 + 0x50))[i];
+        if (item != 0)
+        {
+            func_001675D8(item, 3);
+            (*(UnkObj1675D8 ***)(arg0 + 0x50))[i] = 0;
+        }
+    }
+    MemFree1BD978(*(void **)(arg0 + 0x50));
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

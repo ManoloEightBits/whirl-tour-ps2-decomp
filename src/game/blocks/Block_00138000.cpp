@@ -319,3 +319,42 @@ void ParseAftermatch13AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
     }
 }
 #endif
+
+void func_00138930(UnkParser *parser, UnkObj139720 *arg1, char *arg2)
+{
+    char sp0[64];
+    char sp40[64];
+    char sp80[64];
+
+    arg1->ClearFields0_4_8_139720();
+    parser->ReadString1C2C78("name", arg2);
+    if (parser->ReadString1C2C78("animcamera", sp0))
+        *(int *)((char *)arg1 + 4) = HashStringCRC32(sp0);
+    if (parser->ReadString1C2C78("objective", sp40))
+    {
+        if (strcmp("highscore", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 0;
+        else if (strcmp("switches", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 1;
+        else if (strcmp("geomod", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 2;
+        else if (strcmp("trick", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 3;
+        else if (strcmp("transmitter", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 5;
+        else if (strcmp("bgm", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 6;
+        else if (strcmp("boss1", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 7;
+        else if (strcmp("boss2", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 8;
+        else if (strcmp("secret", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 9;
+        else if (strcmp("level", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 10;
+        else
+            *(int *)((char *)arg1 + 8) = 0;
+    }
+    if (parser->ReadString1C2C78("action", sp80))
+        *(int *)arg1 = HashStringCRC32(sp80);
+}

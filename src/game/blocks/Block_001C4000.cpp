@@ -502,3 +502,44 @@ void func_001C4EE0(void (*arg0)(void *, void *, int), void *arg1, char *arg2)
     MemFree1BD978(s5);
 }
 #endif
+
+extern f32 Cos1B19E8(f32);
+extern f32 Sin1B1910(f32);
+
+#ifdef NON_MATCHING
+// 8/59 diffs at 0x001C60D8: $f4/$f5 register swap on omc * x vs omc * x * y
+void func_001C60D8(f32 *arg0, f32 *arg1)
+{
+    f32 c = Cos1B19E8(arg1[3]);
+    f32 s = Sin1B1910(arg1[3]);
+    f32 *r1 = arg0 + 3;
+    f32 *r2 = arg0 + 6;
+    f32 omc = 1.0f - c;
+    f32 x = arg1[0];
+    f32 y = arg1[1];
+    f32 z = arg1[2];
+
+    arg0[0] = omc * x * x + c;
+    arg0[1] = omc * y * x + s * z;
+    arg0[3] = omc * x * y - s * z;
+    arg0[2] = omc * z * x - s * y;
+    r1[1] = omc * y * y + c;
+    r1[2] = omc * z * y + s * x;
+    arg0[6] = omc * x * z + s * y;
+    r2[1] = omc * y * z - s * x;
+    r2[2] = omc * z * z + c;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 29/31 diffs at 0x001C5CB8: $f0/$f1/$f4/$f5 register allocation across dot products
+void func_001C5CB8(f32 *arg0, f32 *arg1, f32 *arg2)
+{
+    f32 x = arg1[0];
+    f32 y = arg1[1];
+    f32 z = arg1[2];
+    arg2[0] = arg0[0] * x + arg0[1] * y + arg0[2] * z;
+    arg2[1] = arg0[3] * x + arg0[4] * y + arg0[5] * z;
+    arg2[2] = arg0[6] * x + arg0[7] * y + arg0[8] * z;
+}
+#endif

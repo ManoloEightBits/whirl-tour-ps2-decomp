@@ -784,3 +784,27 @@ int PrintActiveCond204A48(ActivePrint3Op *arg0)
     printf(")");
     return 0;
 }
+
+extern "C" void Dtor20D930__9IVP_VHashi(void *, int);
+
+void func_00202050(char *arg0, int arg1)
+{
+    int i = *(int *)arg0;
+    *(void **)(arg0 + 0xC) = data_002AC3B0;
+    while (i >= 0)
+    {
+        char *item = *(char **)(*(char **)(arg0 + 8) + i * 8 + 4);
+        if (item != 0)
+        {
+            int rc = *(int *)(item + 4) - 1;
+            *(int *)(item + 4) = rc;
+            if (rc == 0)
+            {
+                char *vt = *(char **)(item + 8);
+                ((void (*)(char *, int))(*(int *)(vt + 0xC)))(item + *(s16 *)(vt + 8), 3);
+            }
+        }
+        i--;
+    }
+    Dtor20D930__9IVP_VHashi(arg0, arg1);
+}

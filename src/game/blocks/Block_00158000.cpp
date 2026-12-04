@@ -218,3 +218,61 @@ void func_00159458(AI_Vehicle *arg0, UnkObj159458 *arg1)
         arg1->mArr44[i] = arg0->func_0012CCB0(arg1->mArr44[i]);
     }
 }
+
+struct EnvObj;
+struct AI_Agent;
+struct UnkObj12FE80;
+struct UnkObj161708 { void Destroy161708(); };
+struct UnkObj194EC0 { void Method194EC0(); };
+extern "C" void _$_8AI_Agent(AI_Agent *, int);
+void EnvObjCleanup14FB70(EnvObj *);
+void MemFree1BD978(void *);
+void PhysicsClear1F34B0(void *, int);
+void PhysicsDestroy1F21A8(void *);
+void PhysicsRelease1F3A70(void *);
+void func_0011A820(void *);
+void func_0012FE80(UnkObj12FE80 *, int);
+void func_00141950(void *, int);
+void func_00151608(void *);
+void func_0018C720(int, int);
+void func_00198B30(int);
+extern void *data_002A3620;
+
+void func_00159B48(char *arg0, int arg1)
+{
+    *(void **)(arg0 + 0x9C) = &data_002A3620;
+    void *p1E4 = *(void **)(arg0 + 0x1E4);
+    if (p1E4 != 0)
+    {
+        PhysicsDestroy1F21A8(p1E4);
+        PhysicsClear1F34B0(*(void **)(arg0 + 0x1E4), 0);
+        PhysicsRelease1F3A70(*(void **)(arg0 + 0x1E4));
+        *(void **)(arg0 + 0x1E4) = 0;
+    }
+    void *p1F0 = *(void **)(arg0 + 0x1F0);
+    if (p1F0 != 0)
+        func_00141950(p1F0, 3);
+    void *p1F4 = *(void **)(arg0 + 0x1F4);
+    if (p1F4 != 0)
+        func_00141950(p1F4, 3);
+    u8 i = 0;
+    while (i < *(u8 *)(*(char **)(arg0 + 0x1D8) + 0x1FC) && (*(UnkObj194EC0 ***)(arg0 + 0x208))[i] != 0)
+    {
+        (*(UnkObj194EC0 ***)(arg0 + 0x208))[i]->Method194EC0();
+        (*(UnkObj194EC0 ***)(arg0 + 0x208))[i] = 0;
+        i++;
+    }
+    MemFree1BD978(*(void **)(arg0 + 0x208));
+    (*(UnkObj161708 **)(arg0 + 0x1E0))->Destroy161708();
+    func_0011A820(*(void **)(arg0 + 0x15C));
+    func_00198B30(*(int *)(arg0 + 0x20C));
+    func_00151608(*(void **)(arg0 + 0x210));
+    EnvObjCleanup14FB70((EnvObj *)arg0);
+    int pA0 = *(int *)(arg0 + 0xA0);
+    if (pA0 != 0)
+        func_0018C720(pA0, 3);
+    UnkObj12FE80 *p160 = *(UnkObj12FE80 **)(arg0 + 0x160);
+    if (p160 != 0)
+        func_0012FE80(p160, 3);
+    _$_8AI_Agent((AI_Agent *)arg0, arg1);
+}

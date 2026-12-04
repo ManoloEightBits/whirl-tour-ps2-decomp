@@ -926,3 +926,43 @@ void func_00197908(UnkNode197908 *arg0, Mat4x4f *arg1)
         cur = cur->mParent08;
     }
 }
+
+int func_00196038(int *arg0)
+{
+    int a4 = arg0[0];
+    int a1 = arg0[1];
+    u32 a2 = (u32)arg0[6];
+    int a6 = arg0[7];
+    int s0 = 0;
+    switch (a4 & 0xF)
+    {
+    case 1:
+        s0 = 0xC;
+        break;
+    case 5:
+        s0 = 0x10;
+        break;
+    case 7:
+        s0 = 0x1C;
+        break;
+    case 9:
+        s0 = 0x14;
+        break;
+    case 11:
+        s0 = 0x20;
+        break;
+    case 3:
+    case 13:
+        s0 = 0x18;
+        break;
+    case 15:
+        s0 = 0x24;
+        break;
+    }
+    s0 *= a1;
+    s0 += a6 * 0x14;
+    s0 += a2 * 2;
+    if (a4 & 0x200)
+        s0 += func_00196648(a2 / 3U);
+    return s0 + 0x2C;
+}

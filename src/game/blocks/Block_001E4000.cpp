@@ -107,3 +107,120 @@ void func_001E5EE0(UnkObj1E5EE0 *arg0)
         }
     }
 }
+
+void func_001E5578(void *, int); // 0x001E5578
+void func_001E6020(void *); // 0x001E6020
+void func_001E7310(void *, int); // 0x001E7310
+
+struct UnkObj1E5BE0
+{
+    f32 mField00;
+    f32 mField04;
+    f32 mField08;
+    f32 mField0C;
+    int mField10;
+    f32 *mField14;
+    int mField18;
+    int *mField1C;
+    int mField20;
+    f32 *mArr24;
+    int mField28;
+    char pad_2C[0x8];
+    int *mArr34;
+    int *mArr38;
+    int mField3C;
+    int mField40;
+    int mField44;
+    int mField48;
+    int mField4C;
+    int mField50;
+    int mField54;
+    int mField58;
+    int mField5C;
+    int mField60;
+    int mField64;
+    int mField68;
+    f32 mField6C;
+    char pad_70[0x18];
+    int mField88;
+    int mField8C;
+    int mField90;
+    int mField94;
+    f32 mField98;
+    char pad_9C[0x8];
+    int mFieldA4;
+    int mFieldA8;
+    int mFieldAC;
+    f32 mFieldB0;
+    int mFieldB4;
+    int mFieldB8;
+    int mFieldBC;
+    int mFieldC0;
+    int mFieldC4;
+    char pad_C8[0x18];
+    f32 mFieldE0;
+    char pad_E4[0x8];
+    int mFieldEC;
+    int mFieldF0;
+    int mFieldF4;
+};
+
+#ifdef NON_MATCHING
+// 10/113 diffs at 0x001E5BE0: scheduler hoists mFieldE0 = 1e-7f store before mFieldB0..mField98
+void func_001E5BE0(UnkObj1E5BE0 *arg0, int arg1, f32 *arg2, int *arg3, int arg4, int arg5, int arg6)
+{
+    arg0->mField3C = arg4;
+    arg0->mField40 = (arg4 + 3) & 0xFFFFFFFC;
+    func_001E5578(arg0, arg6);
+    int n = arg0->mField40;
+    arg0->mField08 = 1e-7f * 1000.0f;
+    arg0->mField0C = 10000.0f;
+    arg0->mField6C = 1e-6f;
+    arg0->mField18 = arg0->mField88;
+    arg0->mFieldB4 = arg4;
+    arg0->mFieldC0 = arg0->mField20;
+    arg0->mFieldC4 = arg0->mField28;
+    arg0->mFieldB0 = 1e-7f;
+    arg0->mField44 = 0;
+    arg0->mField4C = 0;
+    arg0->mField00 = 1e-7f;
+    arg0->mField04 = 1e-7f;
+    arg0->mField68 = 0;
+    arg0->mField90 = n;
+    arg0->mField94 = 0;
+    arg0->mField98 = 1e-7f;
+    arg0->mFieldB8 = n;
+    arg0->mFieldE0 = 1e-7f;
+    arg0->mFieldBC = arg1;
+    int i;
+    for (i = 0; i < arg0->mField40; i++)
+    {
+        arg0->mArr34[i] = i;
+        arg0->mArr38[i] = i;
+        arg3[i] = 0;
+        arg0->mArr24[i] = -arg2[i];
+    }
+    arg0->mField10 = arg1;
+    arg0->mField14 = arg2;
+    arg0->mField1C = arg3;
+    arg0->mField58 = 0;
+    arg0->mField5C = 0;
+    arg0->mField60 = 0;
+    arg0->mField64 = 0;
+    arg0->mField54 = 0;
+    arg0->mField50 = 0;
+    func_001E7310(arg0, arg5);
+    func_001E6020(arg0);
+    do {
+        arg0->mFieldC4 = 0;
+        arg0->mFieldEC = 0;
+        arg0->mFieldC0 = 0;
+        arg0->mFieldBC = 0;
+        arg0->mFieldAC = 0;
+        arg0->mFieldA8 = 0;
+        arg0->mFieldA4 = 0;
+        arg0->mFieldF4 = 0;
+    } while (0);
+    arg0->mFieldF0 = 0;
+}
+#endif

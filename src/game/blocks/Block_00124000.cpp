@@ -525,3 +525,39 @@ void func_001273D8(UnkObj1273D8 *arg0, int arg1, int arg2, int arg3, int arg4)
     e->mField0 = arg1;
 }
 #endif
+
+void func_001270C0(char *arg0, const char *arg1, int arg2, int arg3)
+{
+    strncpy(arg0, arg1, 0x1F);
+    *(int *)(arg0 + 0x20) = arg2;
+    *(int *)(arg0 + 0x24) = arg3;
+    *(int *)(arg0 + 0x28) = 5;
+    *(f32 *)(arg0 + 0x2C) = 1.0f;
+    *(f32 *)(arg0 + 0x30) = 0.2f;
+    *(f32 *)(arg0 + 0x34) = 0.2f;
+    *(f32 *)(arg0 + 0x38) = 0.1f;
+    *(f32 *)(arg0 + 0x3C) = 0.05f;
+    *(f32 *)(arg0 + 0xF0) = 1.0f;
+    f32 *p40 = (f32 *)(arg0 + 0x40);
+    *(f32 *)(arg0 + 0x40) = 0.1f;
+    p40[1] = 0.1f;
+    p40[2] = 0.1f;
+    f32 *p4C = (f32 *)(arg0 + 0x4C);
+    *(f32 *)(arg0 + 0x4C) = 1.0f;
+    p4C[1] = 1.0f;
+    p4C[2] = 1.0f;
+    int *p58 = (int *)(arg0 + 0x58);
+    *(int *)(arg0 + 0x58) = 0;
+    p58[1] = 0;
+    p58[2] = 0;
+    do {
+        *(int *)(arg0 + 0x70) = 0;
+        *(int *)(arg0 + 0x64) = 0;
+        *(int *)(arg0 + 0x68) = 0;
+        arg0[0x6C] = 0;
+        arg0[0x6D] = 0;
+        arg0[0x6E] = 0;
+        arg0[0x6F] = 0;
+    } while (0);
+    arg0[0xF4] = 0;
+}

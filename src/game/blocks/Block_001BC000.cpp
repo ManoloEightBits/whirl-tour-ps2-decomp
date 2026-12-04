@@ -655,7 +655,7 @@ void UnkObj1BC438::Method1BC438(f32 a, f32 b)
     mFieldB0 = b;
 }
 
-void func_001BDD78(f32); // 0x001BDD78
+void func_001BDD78(void *, f32); // 0x001BDD78
 
 struct UnkObj1BDCF8
 {
@@ -726,7 +726,7 @@ void func_001BDCF8(void *arg0, f32 dt)
     }
     else
     {
-        func_001BDD78(fabsf(dt));
+        func_001BDD78(arg0, fabsf(dt));
     }
 }
 
@@ -1425,3 +1425,70 @@ void func_001BD308(ListHead1BD308 *arg0, ListHead1BD308 *arg1)
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001BCBB8: same 2 extra nops before lw/jal in child loop as func_001BCAC0
+void func_001BCBB8(UnkObj1BCAC0 *arg0)
+{
+    UnkObj1BCAC0 *c = arg0->mChildren2C;
+    UnkObj1BCAC0 *next = (UnkObj1BCAC0 *)c->mField00;
+    while (next != 0)
+    {
+        if (c == (UnkObj1BCAC0 *)func_001BCF00((int *)data_0027B6B8))
+            func_001BCF08((int *)data_0027B6B8, 0);
+        if (c->mField00 != 0 || c->mField04 != 0)
+        {
+            ListRemove1BD360(c);
+            c->mField10 = 0;
+        }
+        if (c->mCallback0C != 0)
+            c->mCallback0C(c, c->mField14);
+        UnkObj1BCAC0 *sub = c->mChildren2C;
+        UnkObj1BCAC0 *subNext = (UnkObj1BCAC0 *)sub->mField00;
+        if (subNext != 0)
+        {
+            do
+            {
+                func_001BCAC0((int)sub);
+                sub = subNext;
+                subNext = (UnkObj1BCAC0 *)subNext->mField00;
+            } while (subNext != 0);
+        }
+        MemFree1BD978(c);
+        c = next;
+        next = (UnkObj1BCAC0 *)next->mField00;
+    }
+}
+#endif
+
+void func_001BDD78(void *arg0, f32 dt)
+{
+    UnkObj1BDCF8 *obj = (UnkObj1BDCF8 *)arg0;
+
+    if (dt >= 0.0f)
+    {
+        obj->mField04 -= dt;
+        while (obj->mField04 <= -1.0f)
+        {
+            obj->mField04 += 1.0f;
+            obj->mField00 -= 1.0f;
+        }
+    }
+    else
+    {
+        f32 adt = fabsf(dt);
+        if (adt >= 0.0f)
+        {
+            obj->mField04 += adt;
+            while (obj->mField04 >= 1.0f)
+            {
+                obj->mField04 -= 1.0f;
+                obj->mField00 += 1.0f;
+            }
+        }
+        else
+        {
+            func_001BDD78(arg0, fabsf(adt));
+        }
+    }
+}

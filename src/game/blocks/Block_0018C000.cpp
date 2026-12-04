@@ -362,3 +362,92 @@ void func_0018E678_impl(void *arg0)
         glPopMatrix();
     }
 }
+
+struct UnkObj101BE0;
+struct UnkObj194EC0 { void Method194EC0(); };
+void func_00101BE0(UnkObj101BE0 *, int);
+extern void *data_002A5410;
+extern void *data_002A5380;
+
+void func_0018D7B8(char *arg0, int arg1)
+{
+    *(void **)(arg0 + 0x54) = &data_002A5410;
+    u8 i;
+    for (i = 0; i < *(u8 *)(*(char **)(arg0 + 0x2C) + 2); i++)
+    {
+        UnkObj194EC0 *item = (*(UnkObj194EC0 ***)(arg0 + 0x58))[i];
+        if (item != 0)
+        {
+            item->Method194EC0();
+            (*(UnkObj194EC0 ***)(arg0 + 0x58))[i] = 0;
+        }
+    }
+    MemFree1BD978(*(void **)(arg0 + 0x58));
+    func_00101BE0((UnkObj101BE0 *)arg0, arg1);
+}
+
+void func_0018D070(char *arg0, int arg1)
+{
+    *(void **)(arg0 + 0x54) = &data_002A5380;
+    u8 i;
+    for (i = 0; i < *(u8 *)(*(char **)(arg0 + 0x2C) + 2); i++)
+    {
+        UnkObj194EC0 *item = (*(UnkObj194EC0 ***)(arg0 + 0x58))[i];
+        if (item != 0)
+        {
+            item->Method194EC0();
+            (*(UnkObj194EC0 ***)(arg0 + 0x58))[i] = 0;
+        }
+    }
+    MemFree1BD978(*(void **)(arg0 + 0x58));
+    func_00101BE0((UnkObj101BE0 *)arg0, arg1);
+}
+
+void func_0018C970(char *arg0, int arg1, int arg2)
+{
+    u32 i;
+    *(int *)(arg0 + 0x18) = (*(int *)(arg0 + 0x18) | 0xC0) & ~1;
+    for (i = 0; i < *(u32 *)(arg0 + 0x34); i++)
+    {
+        *(int *)((*(char ***)(arg0 + 0x38))[i] + 0x3C) = arg1;
+        *(int *)((*(char ***)(arg0 + 0x38))[i] + 0x40) = arg2;
+    }
+}
+
+struct UnkElem18EB78
+{
+    int a, b, c;
+    int d, e, f;
+    int g, h;
+    UnkElem18EB78() : c(0), a(0), b(0), f(0), d(0), e(0), g(0), h(0) {}
+};
+
+#ifdef NON_MATCHING
+// 46/58 diffs at 0x0018EB78: new[] Vec3 ctor inlining and arg0 in $s0
+void *func_0018EB78(char *arg0, int arg1)
+{
+    int *p24 = (int *)(arg0 + 0x24);
+    int *p30 = (int *)(arg0 + 0x30);
+    *(int *)(arg0 + 4) = arg1;
+    int *p3C = (int *)(arg0 + 0x3C);
+    *(f32 *)(arg0 + 0xC) = 60.0f;
+    *(f32 *)(arg0 + 0x10) = 0.5f;
+    *(f32 *)(arg0 + 0x14) = 0.3f;
+    *(int *)(arg0 + 0x18) = 0;
+    *(int *)(arg0 + 8) = 0;
+    *(int *)(arg0 + 0x1C) = 0;
+    *(int *)(arg0 + 0x20) = 0;
+    *(int *)(arg0 + 0x24) = 0;
+    p24[2] = 0;
+    p24[1] = 0;
+    *(int *)(arg0 + 0x30) = 0;
+    p30[2] = 0;
+    p30[1] = 0;
+    *(int *)(arg0 + 0x3C) = 0;
+    p3C[2] = 0;
+    p3C[1] = 0;
+    UnkElem18EB78 *arr = new UnkElem18EB78[*(int *)(arg0 + 4)];
+    *(UnkElem18EB78 **)arg0 = arr;
+    return arg0;
+}
+#endif

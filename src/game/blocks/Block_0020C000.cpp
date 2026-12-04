@@ -346,3 +346,66 @@ void func_0020A430(UnkObj20A430 *a)
     a->mField10 = 3;
 }
 
+extern "C" void *__builtin_new(unsigned int);
+UnkVHash20D790 *func_0020D790(UnkVHash20D790 *, int);
+extern char data_002ACE98[];
+
+void *func_0020F478(char *arg0)
+{
+    char *v15C = arg0 + 0x15C;
+    *(s16 *)v15C = 0;
+    *(s16 *)(v15C + 2) = 0;
+    *(int *)(v15C + 4) = 0;
+    char *v164 = arg0 + 0x164;
+    *(s16 *)v164 = 0;
+    *(s16 *)(v164 + 2) = 0;
+    *(int *)(v164 + 4) = 0;
+    *(int *)(arg0 + 0x158) = 0;
+    *(int *)(arg0 + 0x174) = 0;
+    *(int *)(arg0 + 0x178) = 0;
+    UnkVHash20D790 *h = (UnkVHash20D790 *)__builtin_new(0x10);
+    func_0020D790(h, 0x100);
+    *(void **)((char *)h + 0xC) = data_002ACE98;
+    *(UnkVHash20D790 **)(arg0 + 0x170) = h;
+    f32 f0 = 1.0f;
+    f32 f1 = 1.0f;
+    f32 *p0 = (f32 *)(arg0 + 0xA0);
+    f32 *p1 = p0;
+    int i = 0x28;
+    do
+    {
+        *p0 = f0;
+        i--;
+        *p1 = f1;
+        f0 *= 2.0f;
+        f1 *= 0.5f;
+        p1--;
+        p0++;
+    } while (i >= 0);
+    return arg0;
+}
+
+void func_0020F1E8(char *arg0, char *arg1)
+{
+    if (*(int *)(arg0 + 0x10) != *(int *)arg1)
+    {
+        char *sub = *(char **)(arg1 + 8);
+        *(char **)arg0 = sub;
+        *(int *)(arg0 + 4) = *(int *)(sub + 0x9C);
+        int t = *(u8 *)(sub + 0x78);
+        if (t >= 8)
+        {
+            int i;
+            for (i = 0x14; i >= 0; i--)
+                ((char **)(arg0 + 0x14))[i] = arg1 + 0x20;
+        }
+        else
+        {
+            int i;
+            for (i = 0x14; i > 0; i--)
+                ((int *)(arg0 + 0x14))[i] = 0;
+            *(char **)(arg0 + 0x14) = arg1 + 0x20;
+        }
+        *(int *)(arg0 + 0x10) = *(int *)arg1;
+    }
+}

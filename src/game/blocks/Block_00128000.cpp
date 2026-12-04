@@ -452,3 +452,21 @@ int *func_00129BB0(UnkObj129BB0 *arg0, int arg1)
     }
     return r;
 }
+
+int *func_00245E18(int);
+void func_00246168(int *, int);
+void func_002466B8(int *, int, int);
+extern char data_00256280[];
+extern char data_00256A40[];
+extern char data_00256DF0[];
+extern int data_0025DE28;
+
+void func_00129DB0(void)
+{
+    int *p = func_00245E18(0);
+    *p |= 0x40;
+    func_00246168(p, (int)data_00256280 & 0x0FFFFFFF);
+    func_002466B8(p, 0, 0xFF);
+    data_0025DE28 = 0x160;
+    memcpy((void *)0x11000B00, data_00256A40, data_00256DF0 - data_00256A40);
+}

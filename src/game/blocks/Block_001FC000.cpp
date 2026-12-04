@@ -748,3 +748,29 @@ void func_001FDE50(UnkObj1FDE50 *arg0, int flags)
     }
 }
 #endif
+
+extern "C" void *memset(void *, int, unsigned int);
+extern "C" void *__builtin_new(unsigned int);
+int func_0020B198(void *, int);
+extern char _vt$26IVP_Event_Manager_Standard[];
+
+#ifdef NON_MATCHING
+// 2/37 diffs at 0x001FC338: scheduler swaps sw $v0, 0x4($s0) and sw $zero, 0x0($v0)
+void *func_001FC338(char *arg0)
+{
+    int sp0[2];
+    memset(arg0, 0, 0x1C);
+    char *v0 = (char *)__builtin_new(8);
+    *(int *)(v0 + 0) = 0;
+    *(void **)(v0 + 4) = _vt$26IVP_Event_Manager_Standard;
+    *(void **)(arg0 + 4) = v0;
+    *(int *)(arg0 + 8) = func_0020B198(__builtin_new(0x14), 0x10);
+    int *v1 = (int *)__builtin_new(8);
+    *(void **)(v1 + 1) = data_002ABC40;
+    *(void **)(arg0 + 0xC) = v1;
+    sp0[0] = 0;
+    sp0[1] = 0;
+    func_001FC458(arg0, v1, sp0);
+    return arg0;
+}
+#endif

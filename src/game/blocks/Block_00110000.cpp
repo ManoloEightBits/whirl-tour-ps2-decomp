@@ -348,3 +348,49 @@ void func_00112160(int arg0, UnkObj112160 *arg1)
     if (p != 0)
         *p->mField14 = arg1;
 }
+
+struct UnkObj1190B8;
+extern "C" void _$_7FESub08(void *, int);
+void Release198F38(void *);
+void func_001190B8(UnkObj1190B8 *, int);
+void func_00158678(void *, int);
+
+struct UnkItem112028
+{
+    int mField00;
+    void *mSub04;
+    int mField08;
+};
+
+void func_00112028(int, char *arg0)
+{
+    int i;
+    if (*(UnkItem112028 **)(arg0 + 0x78) != 0)
+    {
+        for (i = 0; i < *(int *)(arg0 + 0x74); i++)
+        {
+            void *sub = (*(UnkItem112028 **)(arg0 + 0x78))[i].mSub04;
+            if (sub != 0)
+                _$_7FESub08(sub, 3);
+        }
+        UnkItem112028 *arr2 = *(UnkItem112028 **)(arg0 + 0x78);
+        if (arr2 != 0)
+            delete[] arr2;
+    }
+    UnkObj1190B8 *p7C = *(UnkObj1190B8 **)(arg0 + 0x7C);
+    if (p7C != 0)
+        func_001190B8(p7C, 3);
+    void *p6C = *(void **)(arg0 + 0x6C);
+    if (p6C != 0)
+        func_00143170(p6C, 4);
+    Release198F38(*(void **)(arg0 + 0x84));
+    void *p80 = *(void **)(arg0 + 0x80);
+    if (p80 != 0)
+        func_00158678(p80, 3);
+    char *p5C = *(char **)(arg0 + 0x5C);
+    if (p5C != 0)
+    {
+        char *vt = *(char **)(p5C + 0x160);
+        ((void (*)(char *, int))(*(int *)(vt + 0xC)))(p5C + *(s16 *)(vt + 8), 3);
+    }
+}

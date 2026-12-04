@@ -856,3 +856,77 @@ int EventDescParseXML1821A8(int *arg0, char *arg1, UnkParser *arg2)
     }
     return ret;
 }
+
+struct UnkTableEntry183A70
+{
+    int mIdx;
+    int mVal;
+};
+extern UnkTableEntry183A70 data_002A4D18[];
+extern UnkTableEntry183A70 data_002A4CA8[];
+
+void func_00183AF8(char *arg0)
+{
+    void **arr = (void **)(arg0 + 0xC);
+    u32 i;
+    for (i = 0; i < 0xC; i++)
+    {
+        int a1 = data_002A4D18[i].mVal;
+        int off = data_002A4D18[i].mIdx * 4;
+        void *v = *(void **)((char *)arr + off);
+        if (a1 != 0 && v != 0)
+            func_001BEFA0(v, a1, (int)arg0);
+    }
+}
+
+void func_00183A70(char *arg0)
+{
+    void **arr = (void **)(arg0 + 0xC);
+    u32 i;
+    for (i = 0; i < 0xE; i++)
+    {
+        int a1 = data_002A4CA8[i].mVal;
+        int off = data_002A4CA8[i].mIdx * 4;
+        void *v = *(void **)((char *)arr + off);
+        if (a1 != 0 && v != 0)
+            func_001BEFA0(v, a1, (int)arg0);
+    }
+}
+
+struct UnkObj1BDC18;
+struct UnkObj12CAD0;
+void func_001BDC18(UnkObj1BDC18 *, int); // 0x001BDC18
+void func_0012CB58(UnkObj12CAD0 *);      // 0x0012CB58
+
+#ifdef NON_MATCHING
+// 48/48 diffs (stack frame / saved reg allocation around ResourceRelease1829B8)
+void func_001832A8(int arg0, int arg1)
+{
+    Resource1829B8 *cur = *(Resource1829B8 **)(arg0 + 0x434);
+    Resource1829B8 *next = (Resource1829B8 *)cur->mNext00;
+    while (next != 0)
+    {
+        int tag = *(int *)((char *)cur + 8);
+        if ((arg1 == 0 && tag != 0x2710) || tag == arg1)
+        {
+            ResourceRelease1829B8(cur, *(void (**)(void *, int))(arg0 + 0x44C), arg1 == 0);
+        }
+        cur = next;
+        next = (Resource1829B8 *)next->mNext00;
+    }
+    if (arg1 == 0)
+    {
+        u32 *obj = *(u32 **)(arg0 + 0x10);
+        u32 val = *(u32 *)(arg0 + 8);
+        u32 limit = *obj;
+        *(int *)(arg0 + 0xC) = 0;
+        if (val < limit)
+            val = 0;
+        else
+            val -= limit;
+        *(u32 *)(arg0 + 8) = val;
+        func_001BDC18((UnkObj1BDC18 *)obj, val);
+        func_0012CB58(*(UnkObj12CAD0 **)(arg0 + 0x440));
+    }
+}
+#endif

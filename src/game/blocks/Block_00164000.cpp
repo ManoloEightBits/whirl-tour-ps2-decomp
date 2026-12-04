@@ -223,7 +223,8 @@ struct UnkObj164CC8
 {
     char pad00[0x14];
     int mField14;       // 0x14
-    char pad18[0x18];
+    char pad18[0x14];
+    int mTex2C;         // 0x2C
     int mTex30;         // 0x30
     char pad34[0x4C];
     f32 mMat80[16];     // 0x80
@@ -241,6 +242,7 @@ struct UnkObj164CC8
     char pad120[0x04];
     void *mColors124;   // 0x124
     void *mTexCoords128;// 0x128
+    void *mTexCoords12C;// 0x12C
 };
 
 void func_00164CC8(UnkObj164CC8 *arg0)
@@ -292,4 +294,162 @@ struct Obj164F00
 void func_00164F00(Obj164F00 *arg0, int arg1, int arg2, UnkArg130638 *arg3)
 {
     func_00130638(arg0->mFieldC0, arg2, arg3);
+}
+
+#include "common/libc.h"
+void *MemAlloc1BD958(int); // 0x001BD958
+void *func_001BD558(int, int); // 0x001BD558
+
+struct UnkSub165E78
+{
+    char pad_00[0x32];
+    u8 mField32;
+    u8 mField33;
+};
+
+struct UnkVec165E78
+{
+    f32 x, y, z;
+};
+
+struct UnkObj165E78
+{
+    s16 mField00;
+    s16 mField02;
+    s16 mField04;
+    char pad_06[0x2];
+    s8 mField08;
+    s8 mField09;
+    s8 mField0A;
+    char pad_0B[0x1];
+    void *mArr0C;
+    void *mArr10;
+    void *mArr14;
+    int mField18;
+    int mField1C;
+    int mField20;
+    void *mArr24;
+    char pad_28[0xC];
+    UnkVec165E78 mVec34;
+    UnkVec165E78 mVec40;
+    UnkVec165E78 mVec4C;
+    UnkSub165E78 *mSub58;
+};
+
+#ifdef NON_MATCHING
+// 62/81 diffs at 0x00165E78: $s0/$s1/$s2/$s3 register allocation across func_001BD558 calls
+UnkObj165E78 *func_00165E78(UnkObj165E78 *arg0, UnkSub165E78 *arg1)
+{
+    arg0->mSub58 = arg1;
+    arg0->mField08 = 0;
+    arg0->mField09 = 0;
+    arg0->mField0A = 0;
+    arg0->mField04 = 0;
+    arg0->mField1C = 0;
+    arg0->mField20 = 0;
+    arg0->mField18 = 0;
+    arg0->mField00 = arg1->mField33;
+    arg0->mField02 = arg1->mField32 * 2;
+    int n = (u16)arg0->mField02 + 4;
+    int s3 = n * 0xC;
+    int s2 = n * 8;
+    int s1 = n * 4;
+    arg0->mArr0C = func_001BD558(s3, 4);
+    memset(arg0->mArr0C, 0, s3);
+    arg0->mArr10 = func_001BD558(s2, 4);
+    memset(arg0->mArr10, 0, s2);
+    arg0->mArr14 = func_001BD558(s1, 4);
+    memset(arg0->mArr14, 0, s1);
+    int s3_2 = arg0->mSub58->mField32 * 0x38;
+    arg0->mArr24 = MemAlloc1BD958(s3_2);
+    memset(arg0->mArr24, 0, s3_2);
+    arg0->mVec34.x = 0.0f;
+    arg0->mVec34.z = 0.0f;
+    arg0->mVec34.y = 0.0f;
+    arg0->mVec40.x = 1.0f;
+    arg0->mVec40.z = 0.0f;
+    arg0->mVec40.y = 0.0f;
+    arg0->mVec4C.x = 0.0f;
+    arg0->mVec4C.y = 1.0f;
+    arg0->mVec4C.z = 0.0f;
+    return arg0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 5/98 diffs at 0x00164B40: $s2/$s3 register swap between loop counter i and step
+void func_00164B40(UnkObj164CC8 *arg0)
+{
+    if (arg0->mTex2C != 0)
+    {
+        int i = 0;
+        arg0->mField14 = 1;
+        glPushMatrix();
+        glMultMatrixf(arg0->mMat80);
+        Vec3f *pos = &arg0->mPosC4;
+        glTranslatef((-arg0->mSizeD0 * 0.5f) - arg0->mPosC4.x, -pos->y - arg0->mSizeD8, (-arg0->mSizeD4 * 0.5f) - pos->z);
+        glEnable(GL_TEXTURE_2D);
+        glBindTexture(GL_TEXTURE_2D, arg0->mTex2C);
+        glDepthMask(0);
+        glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+        glEnableClientState(GL_VERTEX_ARRAY);
+        glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+        glVertexPointer(3, GL_FLOAT, 0, arg0->mVerts11C);
+        glTexCoordPointer(2, GL_FLOAT, 0, arg0->mTexCoords12C);
+        int step = arg0->mStride104 * 2;
+        if (arg0->mCountE0 - 1 > 0)
+        {
+            int first = 0;
+            do
+            {
+                i++;
+                glDrawArrays(GL_TRIANGLE_STRIP, first, arg0->mCountDC * 2);
+                first += step;
+            } while (i < arg0->mCountE0 - 1);
+        }
+        glDisableClientState(GL_VERTEX_ARRAY);
+        glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+        glDisable(GL_BLEND);
+        glDepthMask(1);
+        glDisable(GL_TEXTURE_2D);
+        glPopMatrix();
+    }
+}
+#endif
+
+void func_00166C18(char *arg0, int arg1)
+{
+    int a1 = (arg1 + 2) * 8;
+    int a3 = a1 + 4;
+    (*(char **)(arg0 + 0x14))[a1 + 0] = (*(char **)(arg0 + 0x58))[0x34];
+    (*(char **)(arg0 + 0x14))[a1 + 1] = (*(char **)(arg0 + 0x58))[0x35];
+    (*(char **)(arg0 + 0x14))[a1 + 2] = (*(char **)(arg0 + 0x58))[0x36];
+    (*(char **)(arg0 + 0x14))[a1 + 3] = (*(char **)(arg0 + 0x58))[0x37];
+    (*(char **)(arg0 + 0x14))[a3 + 0] = (*(char **)(arg0 + 0x58))[0x34];
+    (*(char **)(arg0 + 0x14))[a3 + 1] = (*(char **)(arg0 + 0x58))[0x35];
+    (*(char **)(arg0 + 0x14))[a3 + 2] = (*(char **)(arg0 + 0x58))[0x36];
+    (*(char **)(arg0 + 0x14))[a3 + 3] = (*(char **)(arg0 + 0x58))[0x37];
+}
+
+void func_001677E8(char *arg0)
+{
+    *(int *)(arg0 + 0) = 0;
+    *(f32 *)(arg0 + 0xC) = 10.0f;
+    *(f32 *)(arg0 + 0x10) = 1.0f;
+    *(f32 *)(arg0 + 0x14) = 0.1f;
+    *(f32 *)(arg0 + 8) = 0.25f;
+    *(f32 *)(arg0 + 0x18) = 10.0f;
+    *(f32 *)(arg0 + 4) = 0.5f;
+    *(f32 *)(arg0 + 0x1C) = 10.0f;
+    *(f32 *)(arg0 + 0x20) = 10.0f;
+    *(f32 *)(arg0 + 0x24) = 5.0f;
+    *(int *)(arg0 + 0x28) = 0;
+    *(f32 *)(arg0 + 0x2C) = 0.5f;
+    *(s16 *)(arg0 + 0x30) = 0;
+    *(u8 *)(arg0 + 0x32) = 0xA;
+    *(u8 *)(arg0 + 0x33) = 0;
+    *(u8 *)(arg0 + 0x34) = 0x80;
+    *(u8 *)(arg0 + 0x35) = 0x80;
+    *(u8 *)(arg0 + 0x36) = 0x80;
+    *(u8 *)(arg0 + 0x37) = 0x80;
 }

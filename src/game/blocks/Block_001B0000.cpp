@@ -278,3 +278,17 @@ int BinarySearchFloat1B1C10(f32 *arr, int count, f32 val)
     }
     return lo;
 }
+
+void func_001B3928(void *, f32 *, int);
+void func_001B39A8(u8 *, Vec4f *, int);
+
+void func_001B28B0(char *arg0, char *arg1, int arg2)
+{
+    func_001B3928((void *)arg2, (f32 *)arg1, (int)arg0);
+    func_001B39A8((u8 *)arg2, (Vec4f *)(arg1 + 0xC), (int)(arg0 + 0xC));
+    func_001B39A8((u8 *)arg2, (Vec4f *)(arg1 + 0x1C), (int)(arg0 + 0x1C));
+    func_001B39A8((u8 *)arg2, (Vec4f *)(arg1 + 0x2C), (int)(arg0 + 0x2C));
+    *(f32 *)(arg0 + 0x18) = *(f32 *)(arg1 + 0x18);
+    *(f32 *)(arg0 + 0x28) = *(f32 *)(arg1 + 0x28);
+    *(f32 *)(arg0 + 0x38) = *(f32 *)(arg1 + 0x38);
+}

@@ -386,3 +386,30 @@ void func_00119210(UnkObj119210 *arg0, f32 dt)
     }
 }
 #endif
+
+int HashStringCRC32(const char *);
+void func_0011AB00(void *, u32, int, int, int);
+
+#ifdef NON_MATCHING
+// 6/54 diffs at 0x0011AA28: scheduler reorders 0x11C store before 0x51C..0xC8
+void func_0011AA28(char *arg0, int arg1, int arg2, int arg3, const char *arg4)
+{
+    u32 i = 0;
+    arg0[0] = 0;
+    for (i = 0; i < 3; i++)
+        func_0011AB00(arg0, i, arg1, arg2, arg3);
+    *(int *)(arg0 + 0x44) = HashStringCRC32(arg4);
+    *(int *)(arg0 + 0x48) = 0;
+    *(int *)(arg0 + 0x4C) = 0;
+    int j;
+    for (j = 9; j >= 0; j--)
+        *(int *)(arg0 + 0x50 + j * 4) = 0;
+    *(int *)(arg0 + 0x51C) = 0;
+    *(f32 *)(arg0 + 0x78) = 1.0f;
+    *(int *)(arg0 + 0x80) = 0;
+    *(int *)(arg0 + 0x7C) = 0;
+    *(int *)(arg0 + 0x94) = 0;
+    *(int *)(arg0 + 0xC8) = 0;
+    arg0[0x11C] = 0;
+}
+#endif

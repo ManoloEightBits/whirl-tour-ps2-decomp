@@ -36,3 +36,67 @@ void func_0010BCE0(UnkObj10BCE0 *arg0)
     SetScooterFieldC8__6Playerf(arg0->mField110, 1.0f);
     arg0->mFieldD0->mField24 = 0;
 }
+
+struct UnkObj1BDC18;
+extern "C" int *Action10BE90__7AI_Race(void *);
+extern "C" char *Action10BF08__7AI_Race(void *);
+extern "C" int GetCount__14DynArray1BB0D0(int);
+extern "C" void func_00123488__6Playerif(int, char *, f32);
+extern "C" int rand();
+f32 FastAtan2_1B1048(f32, f32);
+void func_001BDC18(UnkObj1BDC18 *, int);
+
+#ifdef NON_MATCHING
+// 67/85 diffs at 0x0010B048: 0xFF constant reuse ($a1) and store scheduling across field clears
+void func_0010B048(char *arg0)
+{
+    int *pC0 = *(int **)(arg0 + 0xC0);
+    int v0 = pC0[1];
+    *(int *)(arg0 + 0xC4) = v0;
+    if (v0 == 0)
+    {
+        *(int *)(arg0 + 0x20) |= 0x1000;
+        *(int *)(arg0 + 0xC4) = pC0[0];
+        return;
+    }
+    arg0[0xC9] = 0;
+    arg0[0xCB] = 0;
+    arg0[0xCA] = 0;
+    *(int *)(arg0 + 0xD8) = 0;
+    *(int *)(arg0 + 0x14C) = 0;
+    arg0[0x150] = 0;
+    arg0[0x151] = 0;
+    arg0[0x152] = 0;
+    arg0[0x153] = 0;
+    *(int *)(arg0 + 0xE0) = 0;
+    *(int *)(arg0 + 0xE4) = 0;
+    *(int *)(arg0 + 0xE8) = 0;
+    *(int *)(arg0 + 0xEC) = 0;
+    *(int *)(arg0 + 0xF8) = 0;
+    *(int *)(arg0 + 0xFC) = 0;
+    *(int *)(arg0 + 0x100) = 0;
+    *(int *)(arg0 + 0x104) = 0;
+    *(int *)(arg0 + 0x108) = 0;
+    *(int *)(arg0 + 0x10C) = 0;
+    *(int *)(arg0 + 0xB4) = 0;
+    *(int *)(arg0 + 0xB8) = 0;
+    *(int *)(arg0 + 0xF0) = 0;
+    *(int *)(arg0 + 0xAC) = 0;
+    *(u8 *)(arg0 + 0xC8) = 0xFF;
+    *(int *)(arg0 + 0xA0) = 0xA;
+    *(int *)(arg0 + 0x20) = 0x2000;
+    func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4), 0xFF);
+    u8 c8 = *(u8 *)(arg0 + 0xC8);
+    arg0[0xC9] = c8;
+    *(u8 *)(arg0 + 0xC8) = c8 + 1;
+    int *arr = Action10BE90__7AI_Race(arg0);
+    if (arr == 0)
+        *(int *)(arg0 + 0x20) |= 0x1000;
+    int cnt = GetCount__14DynArray1BB0D0(*arr);
+    int r = rand() % cnt;
+    arg0[0xCB] = arg0[0xCA];
+    arg0[0xCA] = r;
+    char *node = Action10BF08__7AI_Race(arg0);
+    func_00123488__6Playerif(*(int *)(arg0 + 0x110), node + 0x30, FastAtan2_1B1048(*(f32 *)(node + 0x20), *(f32 *)(node + 0x28)));
+}
+#endif

@@ -521,3 +521,61 @@ int func_001524D8(Obj1524D8 *arg0)
         return arg0->mField6C->TestFlag04_1() | (arg0->mField04 & 0x10);
     return arg0->mField04 & 0x10;
 }
+
+void func_00152010(char *arg0, Vec4f *arg1, Vec3f *arg2, int arg3, int arg4, UnkObjDef *arg5, f32 fparg0)
+{
+    func_0014FB08((EnvObj *)arg0, arg5, 0);
+    func_001B3BE8(arg0 + 0x20, arg1, arg2);
+    *(f32 *)(arg0 + 0x64) = fparg0;
+    *(int *)(arg0 + 0x70) = arg3;
+    *(int *)(arg0 + 0x60) = 0;
+    *(void **)(arg0 + 0x68) = 0;
+    *(int *)(arg0 + 0x6C) = 0;
+    *(int *)(arg0 + 0x74) = 0;
+    *(int *)(arg0 + 0x78) = 0;
+    *(int *)(arg0 + 0x7C) = 0;
+    void *sub = func_00116560(arg5, arg2, arg1, arg4);
+    *(void **)(arg0 + 0x68) = sub;
+    if (sub != 0)
+        *(void **)((char *)sub + 0xA8) = arg0;
+}
+
+void *func_00151860(int arg0, int arg1, int arg2, int arg3)
+{
+    char *p = (char *)MemAlloc1BD958(0x30);
+    if (p != 0)
+    {
+        *(s16 *)(p + 4) = arg0;
+        *(s16 *)(p + 6) = 0;
+        *(int *)(p + 0) = arg1 | 4;
+        *(void **)(p + 8) = MemAllocAligned1BD558(arg0 * 0x50, 4);
+        *(void **)(p + 0xC) = 0;
+        *(void **)(p + 0xC) = MemAlloc1BD958(arg0 * 4);
+        *(int *)(p + 0x10) = arg2;
+        *(int *)(p + 0x14) = arg3;
+    }
+    return p;
+}
+
+struct UnkObj198D20 { int GetField14C(); };
+void func_001961B8(int, int, int);
+int func_00198D10(int);
+
+void func_00150578(int arg0, int arg1, int arg2)
+{
+    int sp0;
+    glGetIntegerv(GL_FOG, &sp0);
+    if (sp0 != 0)
+        glDisable(GL_FOG);
+    glEnable(GL_BLEND);
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, ((UnkObj198D20 *)arg2)->GetField14C());
+    glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
+    glBlendFunc(0, 0x301);
+    func_001961B8(arg0, func_00198D10(arg2), arg1);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glDisable(GL_TEXTURE_2D);
+    glDisable(GL_BLEND);
+    if (sp0 != 0)
+        glEnable(GL_FOG);
+}

@@ -954,3 +954,54 @@ void func_0014C3E0(int unused, UnkObj14C3E0 *arg1)
     }
 }
 #endif
+
+int func_00194DE0(int);
+
+void func_0014F778(char *arg0, int arg1, int arg2, int arg3)
+{
+    Mat4x4f sp0;
+    int sp40;
+    int v = Action182F88(arg3);
+    if (v != 0)
+    {
+        sp40 = func_00194DE0(v);
+        if (sp40 != 0)
+        {
+            func_001B3BE8(&sp0, arg1, arg2);
+            Mat4x4Copy1B3900((Mat4x4f *)(sp40 + 0x30), &sp0);
+            ArrayPushBack1BB250(*(int *)(arg0 + 0xB0), &sp40);
+            func_00126620(arg3, sp40, (int)func_0014F730, 0);
+        }
+    }
+}
+
+void func_00126198(int, int, int);
+void func_0014E9D0(void *, int, void *);
+
+void *func_0014CDC0(int arg0)
+{
+    char *p = (char *)MemAllocAligned1BD558(0xF0, 4);
+    if (p != 0)
+    {
+        func_0014E9D0(p, arg0, MemAllocAligned1BD558(arg0 * 0xD0, 4));
+        *(void **)(p + 0xA0) = ArrayCreate1BB0E0(4);
+        *(void **)(p + 0xA4) = ArrayCreate1BB0E0(4);
+        *(void **)(p + 0xA8) = ArrayCreate1BB0E0(4);
+        *(void **)(p + 0xAC) = ArrayCreate1BB0E0(4);
+        *(void **)(p + 0xB0) = ArrayCreate1BB0E0(4);
+        *(void **)(p + 0xB4) = ArrayCreate1BB0E0(4);
+        *(void **)(p + 0xB8) = ArrayCreate1BB0E0(4);
+        *(void **)(p + 0xBC) = ArrayCreate1BB0E0(4);
+        *(void **)(p + 0xC4) = ArrayCreate1BB0E0(4);
+        *(void **)(p + 0xC8) = ArrayCreate1BB0E0(4);
+        *(void **)(p + 0xCC) = ArrayCreate1BB0E0(4);
+        *(void **)(p + 0xD4) = ArrayCreate1BB0E0(0xC);
+        *(void **)(p + 0xD8) = ArrayCreate1BB0E0(8);
+        *(void **)(p + 0xDC) = ArrayCreate1BB0E0(4);
+        *(void **)(p + 0xE4) = ArrayCreate1BB0E0(4);
+        func_00126198(9, (int)func_0014E708, (int)p);
+        func_00126198(0xF, (int)func_0014E760, (int)p);
+        *(u32 *)(p + 0xE0) = 0xFFFFFFFF;
+    }
+    return p;
+}

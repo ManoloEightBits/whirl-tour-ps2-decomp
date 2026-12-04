@@ -338,3 +338,27 @@ void func_001FA0D0(int unused, UnkObj1FA0D0 *arg1)
         }
     }
 }
+
+void func_001FA3F0(int, int);
+
+#ifdef NON_MATCHING
+// 30/38 diffs at 0x001F9D48: arr = arg1 + 0xC passed via $a0 before $s2
+void func_001F9D48(int arg0, char *arg1)
+{
+    char *v1 = 0;
+    char *arr = arg1 + 0xC;
+    int i = 0;
+    if (*(u16 *)(arr + 2) != 0)
+    {
+        do
+        {
+            char *item = (*(char ***)(arr + 4))[i];
+            func_001F9E80((UnkObj1F9E80 *)arg0, (int)item);
+            *(int *)(item + 0x16C) = arg0;
+            v1 = *(char **)(item + 0xC);
+            i++;
+        } while (i < (int)*(u16 *)(arr + 2));
+    }
+    func_001FA3F0(*(int *)(v1 + 8), (int)arg1);
+}
+#endif

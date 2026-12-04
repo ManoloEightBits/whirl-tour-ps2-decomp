@@ -247,3 +247,87 @@ void func_0013FE68(UnkObj13FDF0 *arg0)
             data_0025E5DC->mField20A = 0;
     }
 }
+
+struct UnkObj1190B8;
+extern "C" void *__builtin_new(unsigned int);
+void *MemAlloc1BD958(int);
+void *func_00118478(void *, int, int, int);
+void func_001190B8(UnkObj1190B8 *, int);
+int Action182F88(int);
+void func_00126540(int, int, int);
+u8 Action1830A0(int);
+void func_00126620(int, int, int, int);
+extern char data_0013FEB8;
+
+#ifdef NON_MATCHING
+// 63/101 diffs at 0x0013FA80: saved register allocation ($s0-$s7) and tmp[i] pointer walk
+void *func_0013FA80(char *arg0)
+{
+    int i;
+    arg0[0] = 0;
+    *(int *)(arg0 + 4) = 0;
+    int count = Action1830A0(7);
+    arg0[1] = count;
+    int sz1 = (count & 0xFF) * 4;
+    void **tmp = (void **)MemAlloc1BD958(sz1);
+    memset(tmp, 0, sz1);
+    func_00126540(7, (int)tmp, (u8)arg0[1]);
+    int sz2 = (u8)arg0[1] * 4;
+    void **arr = (void **)MemAlloc1BD958(sz2);
+    *(void ***)(arg0 + 8) = arr;
+    memset(arr, 0, sz2);
+    for (i = 0; i < (int)(u8)arg0[1]; i++)
+    {
+        void *item = tmp[i];
+        int id = Action182F88(*(int *)((char *)item + 4));
+        if (id != 0)
+        {
+            void *obj = func_00118478(__builtin_new(0x60), id, 0, 0);
+            (*(void ***)(arg0 + 8))[i] = obj;
+            char *cur = (char *)(*(void ***)(arg0 + 8))[i];
+            if (!(*(u16 *)(cur + 0x4A) & 0x40))
+            {
+                int cb = *(int *)item;
+                if (cb != 0)
+                    func_00126620(cb, (int)arg0, (int)&data_0013FEB8, (int)cur);
+            }
+            else
+            {
+                if (cur != 0)
+                    func_001190B8((UnkObj1190B8 *)cur, 3);
+                (*(void ***)(arg0 + 8))[i] = 0;
+            }
+        }
+        else
+        {
+            (*(void ***)(arg0 + 8))[i] = 0;
+        }
+    }
+    MemFree1BD978(tmp);
+    return arg0;
+}
+#endif
+
+void func_00118730(void *);
+void func_00141FD8(void *, int, int, Vec3f *, Vec3f *, int, int);
+void *func_00142320();
+void func_00191F80(void *, Mat4x4f *, Mat4x4f *);
+
+void func_0013FCC8(char *arg0)
+{
+    Mat4x4f sp0;
+    f32 sp40[8];
+    f32 sp60[8];
+    void *p4 = *(void **)(arg0 + 4);
+    if (p4 != 0)
+    {
+        func_00118730(p4);
+        char *s2 = (char *)func_00142320();
+        char *s0 = *(char **)(*(char **)(arg0 + 4) + 0x18);
+        func_00191F80(s0, &sp0, (Mat4x4f *)sp40);
+        func_00141FD8(s2, 0, (int)(s0 + 4), (Vec3f *)sp60, (Vec3f *)sp40, 0, 1);
+        *(int *)(s2 + 0x204) = 1;
+        if (*(u16 *)(*(char **)(arg0 + 4) + 0x4A) & 0x20)
+            func_0013FE68((UnkObj13FDF0 *)arg0);
+    }
+}

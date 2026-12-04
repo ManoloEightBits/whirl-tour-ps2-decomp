@@ -255,3 +255,52 @@ void func_00130050(UnkEntry130090 *arg0, int arg1, int arg2, int arg3, const int
     arg0->mField90 = arg5;
     arg0->mField94 = arg6;
 }
+
+struct UnkObj102D68;
+struct UnkElem102D68;
+extern "C" void *__builtin_new(unsigned int);
+int *FindPickupDef(const char *);
+void func_00102D68(UnkObj102D68 *, UnkElem102D68 *, int);
+int func_001033E0(void *, int *, int, int *, int, int, u16);
+int func_00106918(void *, int *, int, int *, int, int, int, f32);
+int func_001263D0(int);
+int Action182F88(int);
+
+#ifdef NON_MATCHING
+// 67/97 diffs (arg0/off register allocation and inlined field loads)
+void func_00131018(char *arg0, int arg1)
+{
+    int off = arg1 * 0x58 + 0xD74;
+    if (strcmp(**(char ***)(arg0 + 8) + off, "") != 0)
+    {
+        int *def20 = FindPickupDef(**(char ***)(arg0 + 8) + off + 0x20);
+        if (def20 != 0)
+        {
+            int a2 = Action182F88(*def20);
+            if (a2 != 0)
+            {
+                int *def0 = FindPickupDef(**(char ***)(arg0 + 8) + off);
+                if (def0 != 0)
+                {
+                    int a5 = func_001263D0(*(int *)(**(char ***)(arg0 + 8) + off + 0x40));
+                    if (a5 != 0)
+                    {
+                        int obj;
+                        if (*(u16 *)(**(char ***)(arg0 + 8) + off + 0x44) & 0x80)
+                        {
+                            obj = func_001033E0(__builtin_new(0x1A0), def20, a2, def0, *(int *)(arg0 + 0x14), a5, *(u16 *)(**(char ***)(arg0 + 8) + off + 0x46));
+                        }
+                        else
+                        {
+                            char *base = **(char ***)(arg0 + 8) + off;
+                            obj = func_00106918(__builtin_new(0x1A0), def20, a2, def0, *(int *)(arg0 + 0x14), a5, (int)(base + 0x48), *(f32 *)(base + 0x54));
+                        }
+                        if (obj != 0)
+                            func_00102D68(*(UnkObj102D68 **)(arg0 + 0xC), (UnkElem102D68 *)obj, 3);
+                    }
+                }
+            }
+        }
+    }
+}
+#endif

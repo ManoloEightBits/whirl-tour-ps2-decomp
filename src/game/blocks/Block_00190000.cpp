@@ -575,6 +575,22 @@ struct UnkLevels1917F0
     void Set1917F0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k, f32 l); // 0x001917F0
 };
 
+void UnkLevels1917F0::Set1917F0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k, f32 l)
+{
+    mLevel10 = (int)(a * 127.0f);
+    mLevel14 = (int)(b * 127.0f);
+    mLevel18 = (int)(c * 127.0f);
+    mLevel20 = (int)(d * 127.0f);
+    mLevel24 = (int)(e * 127.0f);
+    mLevel28 = (int)(f * 127.0f);
+    mLevel30 = (int)(g * 127.0f);
+    mLevel34 = (int)(h * 127.0f);
+    mLevel38 = (int)(i * 127.0f);
+    mLevel40 = (int)(j * 127.0f);
+    mLevel44 = (int)(k * 127.0f);
+    mLevel48 = (int)(l * 127.0f);
+}
+
 int func_00190D88(); // 0x00190D88
 
 // NON_MATCHING 24/34: the prologue saves and the use of $s0..$s3 are in another order (name, slot offset and return

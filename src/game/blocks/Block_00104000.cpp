@@ -225,3 +225,38 @@ void func_00106DF8(UnkObj106DF8 *arg0)
     arg0->mField30 = 100.0f;
     arg0->mField34 = 0;
 }
+
+struct SoundEffect
+{
+    void Start1419A0(int);
+    void Release141A18();
+    void SetSoundId(int);
+};
+extern "C" int rand();
+extern s8 data_00262338;
+
+#ifdef NON_MATCHING
+// 7/76 diffs at 0x00106178: $a2 vs $s0 for indexed sound table and div-by-zero check scheduling
+void func_00106178(char *arg0)
+{
+    char *s180 = *(char **)(arg0 + 0x180);
+    if (*(u8 *)(s180 + 0xF) != 0 && data_00262338 == -1)
+    {
+        char *sfx = *(char **)(arg0 + 0x184);
+        if (*(int *)(sfx + 0x2C) & 0x20)
+            ((SoundEffect *)sfx)->Release141A18();
+        char *s180b = *(char **)(arg0 + 0x180);
+        int idx = rand() % *(u8 *)(*(char **)(arg0 + 0x180) + 0xF);
+        ((SoundEffect *)*(char **)(arg0 + 0x184))->SetSoundId(*(int *)(s180b + idx * 4 + 0x58));
+        *(f32 *)(*(char **)(arg0 + 0x184) + 0x1C) = 1.0f - (f32)(rand() % 10001) * (0.3f / 10000.0f);
+        char *vt = *(char **)(arg0 + 0x9C);
+        f32 *pos = ((f32 *(*)(char *))(*(int *)(vt + 0x2C)))(arg0 + *(s16 *)(vt + 0x28));
+        f32 *dst = *(f32 **)(arg0 + 0x184);
+        dst[0] = pos[0];
+        dst[1] = pos[1];
+        dst[2] = pos[2];
+        ((SoundEffect *)*(char **)(arg0 + 0x184))->Start1419A0(0);
+        data_00262338 = arg0[0x1D];
+    }
+}
+#endif

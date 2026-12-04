@@ -357,3 +357,42 @@ void func_001AF5E0(Obj1AF5E0 *arg0, int arg1)
     }
 }
 #endif
+
+struct UnkObj1C43F0;
+void QuatAlignHemisphere1B4E18(f32 *, f32 *);
+int func_001C43F0(UnkObj1C43F0 *, UnkObj1C43F0 *);
+
+#ifdef NON_MATCHING
+// 61/83 diffs at 0x001AE198: loop structure on stride * 4 keyframe alignment
+void func_001AE198(char *arg0)
+{
+    u32 i;
+    for (i = 0; i < *(u16 *)(arg0 + 0xC); i++)
+    {
+        if (i != 0)
+        {
+            u8 stride = *(u8 *)(arg0 + 1);
+            QuatAlignHemisphere1B4E18((f32 *)(arg0 + i * stride * 4 + 0x14), (f32 *)(arg0 + (i - 1) * stride * 4 + 0x14));
+        }
+    }
+    if (*(u16 *)(arg0 + 0xC) >= 2)
+    {
+        for (i = 0; i < (u32)(*(u16 *)(arg0 + 0xC) - 1); i++)
+        {
+            u8 stride = *(u8 *)(arg0 + 1);
+            if (func_001C43F0((UnkObj1C43F0 *)(arg0 + i * stride * 4 + 0x10), (UnkObj1C43F0 *)(arg0 + (i + 1) * stride * 4 + 0x10)) != 0)
+            {
+                u16 cnt = *(u16 *)(arg0 + 0xC) - 1;
+                *(u16 *)(arg0 + 0xC) = cnt;
+                int rem = cnt - (i + 1);
+                if (rem != 0)
+                {
+                    u8 s2 = *(u8 *)(arg0 + 1);
+                    memcpy(arg0 + (i + 1) * s2 * 4 + 0x10, arg0 + (i + 2) * s2 * 4 + 0x10, rem * 4 * s2);
+                }
+                i--;
+            }
+        }
+    }
+}
+#endif

@@ -892,3 +892,77 @@ void func_0012F8D8(UnkRay12F8D8 *arg0, Vec3f *arg1, Vec3f *arg2)
     arg0->mLength18 = len;
 }
 #endif
+
+struct UnkCheat12FF60
+{
+    int mField00;
+    char *mPtr04;
+    int mIdx08;
+    int mCount0C;
+    int mKeys10[32];
+    void (*mFn90)(int, int);
+    int mArg94;
+};
+extern int data_0025E1A4;
+extern UnkCheat12FF60 data_002B11E8[];
+
+void func_0012FF60(void)
+{
+    int i = 0;
+    UnkCheat12FF60 *p = data_002B11E8;
+    while (i < data_0025E1A4)
+    {
+        int key = *(int *)(p->mPtr04 + 0x1C);
+        if (key != 0)
+        {
+            if (key == p->mKeys10[p->mIdx08])
+            {
+                p->mIdx08++;
+                if (p->mIdx08 == p->mCount0C)
+                {
+                    p->mFn90(p->mField00, p->mArg94);
+                    p->mIdx08 = 0;
+                }
+            }
+            else
+            {
+                p->mIdx08 = 0;
+            }
+        }
+        i++;
+        p++;
+    }
+}
+
+void func_0012F8D8(UnkRay12F8D8 *, Vec3f *, Vec3f *);
+int func_0012F718(int, UnkRay12F8D8 *);
+f32 func_00184A98(Vec3f *, Vec3f *, int, f32 *);
+
+#ifdef NON_MATCHING
+// 23/76 diffs (saved register allocation and p4/p3 evaluation order)
+int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
+{
+    UnkRay12F8D8 sp0;
+    f32 sp20;
+    u32 i;
+    int hit = 0;
+    for (i = 0; i < (u32)(*(u16 *)(arg0 + 0xC) - 1); i++)
+    {
+        u32 next = i + 1;
+        u8 stride = *(u8 *)(arg0 + 1);
+        f32 *p4 = (f32 *)(arg0 + ((next * stride * 4) + 0x10));
+        f32 *p3 = (f32 *)(arg0 + ((i * stride * 4) + 0x10));
+        Vec3f *v1 = (Vec3f *)(p4 + 1);
+        Vec3f *v0 = (Vec3f *)(p3 + 1);
+        func_0012F8D8(&sp0, v0, v1);
+        if (func_0012F718(arg1, &sp0) != 0)
+        {
+            hit = 1;
+            *arg3 = func_00184A98(v0, v1, arg1, &sp20);
+            *arg2 = p3[0] + sp20 * (p4[0] - p3[0]);
+            break;
+        }
+    }
+    return hit;
+}
+#endif

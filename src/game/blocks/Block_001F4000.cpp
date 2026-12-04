@@ -600,3 +600,75 @@ UnkObj1F7400 *func_001F7400(UnkObj1F7400 *arg0, int arg1)
     return arg0;
 }
 #endif
+
+extern char data_002AB5C0[];
+extern char data_002AB5D8[];
+
+void func_001F4038(char *arg0, int arg1)
+{
+    *(void **)(arg0 + 0x18) = data_002AB5C0;
+    while (*(char **)(arg0 + 0x1C) != 0)
+    {
+        char *c = *(char **)(arg0 + 0x1C);
+        char *vt = *(char **)(c + 0x18);
+        ((void (*)(char *, int))(*(int *)(vt + 0xC)))(c + *(s16 *)(vt + 8), 3);
+    }
+    UnkObj1F4110 *pC = *(UnkObj1F4110 **)(arg0 + 0xC);
+    *(void **)(arg0 + 0x18) = data_002AB5D8;
+    if (pC != 0)
+        func_001F4110(pC, (UnkNode1F4110 *)arg0);
+    void *p10 = *(void **)(arg0 + 0x10);
+    if (p10 != 0)
+    {
+        func_0020A0E8(p10);
+        *(void **)(arg0 + 0x10) = 0;
+    }
+    *(void **)(arg0 + 0x14) = 0;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+struct UnkVec;
+struct UnkObjV34;
+void func_001E1C40(UnkVec *, int);
+void func_001E1D40(UnkObjV34 *, int);
+void *func_001E1E40(int, int, int);
+void *func_001E2328(void *);
+
+void func_001F7990(int arg0, char *arg1)
+{
+    int s2 = *(int *)(*(char **)(arg1 + 0x10) + 0x9C);
+    int s3 = *(int *)(*(char **)(arg1 + 0x24) + 0x9C);
+    char *v = (char *)func_001E1E40(arg0, s2, s3);
+    if (v == 0)
+    {
+        v = (char *)func_001E2328(__builtin_new(0x40));
+        *(int *)(v + 0x30) = s2;
+        *(int *)(v + 0x34) = s3;
+        func_001E1D40((UnkObjV34 *)arg0, (int)v);
+    }
+    func_001E1C40((UnkVec *)v, (int)arg1);
+}
+
+struct UnkObj1E1700 { int GetField2b(); };
+struct Obj1E1DA8;
+struct UnkObj1E22C0;
+void func_001E1CA8(int *, char *);
+void func_001E1DA8(Obj1E1DA8 *, int);
+void func_001E22C0(UnkObj1E22C0 *, int);
+
+int func_001F78C8(int arg0, char *arg1)
+{
+    int *v0 = (int *)func_001E1E40(arg0, *(int *)(*(char **)(arg1 + 0x10) + 0x9C), *(int *)(*(char **)(arg1 + 0x24) + 0x9C));
+    if (v0 == 0)
+        *v0 = 0;
+    func_001E1CA8(v0, arg1);
+    if (((UnkObj1E1700 *)v0)->GetField2b() == 0)
+    {
+        func_001E1DA8((Obj1E1DA8 *)arg0, (int)v0);
+        if (v0 != 0)
+            func_001E22C0((UnkObj1E22C0 *)v0, 3);
+        return 1;
+    }
+    return 0;
+}

@@ -580,3 +580,60 @@ void Vec4Lerp1B4E90(UnkVec1B4E90 *dst, UnkVec1B4E90 *a, UnkVec1B4E90 *b, f32 t)
         dst->w = inv * a->w + t * b->w;
     } while (0);
 }
+
+u32 ByteSwap32_1C1428(u32);
+void func_001C14F0(int);
+
+#ifdef NON_MATCHING
+// 10/149 diffs at 0x001B73E0: sll $s0 vs lw $s0 in array index computation across 4 loops
+void func_001B73E0(char *arg0)
+{
+    *(char **)(arg0 + 0x64) = arg0 + 0x70;
+    *(char **)(arg0 + 0x44) = *(char **)(arg0 + 0x64) + (*(u16 *)(arg0 + 0x62) << 5);
+    *(char **)(arg0 + 0x4C) = *(char **)(arg0 + 0x44) + (*(u16 *)(arg0 + 0x40) * 0x10);
+    *(char **)(arg0 + 0x54) = *(char **)(arg0 + 0x4C) + (*(u16 *)(arg0 + 0x48) * 0x14);
+    *(char **)(arg0 + 0x5C) = *(char **)(arg0 + 0x54) + (*(u16 *)(arg0 + 0x50) * 4);
+
+    u32 i;
+    for (i = 0; i < *(u16 *)(arg0 + 0x42); i++)
+    {
+        char *item = i * 0x10 + *(char **)(arg0 + 0x44);
+        *(u16 *)(item + 0xC) = ByteSwap16_1C13D0(*(u16 *)(item + 0xC));
+        ByteSwap3Words1C1450((AnimKey1B7C30 *)item);
+    }
+    for (i = 0; i < *(u16 *)(arg0 + 0x4A); i++)
+    {
+        char *item = *(char **)(arg0 + 0x4C) + i * 0x14;
+        *(u16 *)(item + 0xC) = ByteSwap16_1C13D0(*(u16 *)(item + 0xC));
+        ByteSwap3Words1C1450((AnimKey1B7C30 *)item);
+        *(f32 *)(item + 0x10) = ByteSwapFloat1C13E8(*(f32 *)(item + 0x10));
+    }
+    for (i = 0; i < *(u16 *)(arg0 + 0x52); i++)
+    {
+        u16 *item = (u16 *)(i * 4 + *(char **)(arg0 + 0x54));
+        item[0] = ByteSwap16_1C13D0(item[0]);
+        item[1] = ByteSwap16_1C13D0(item[1]);
+    }
+    for (i = 0; i < *(u16 *)(arg0 + 0x5A); i++)
+    {
+        char *item = i * 0x10 + *(char **)(arg0 + 0x5C);
+        *(u16 *)(item + 0xC) = ByteSwap16_1C13D0(*(u16 *)(item + 0xC));
+        ByteSwap3Words1C1450((AnimKey1B7C30 *)item);
+    }
+    func_001C14F0((int)arg0);
+    *(u16 *)(arg0 + 0x42) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x42));
+    *(u16 *)(arg0 + 0x40) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x40));
+    *(u32 *)(arg0 + 0x44) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x44));
+    *(u16 *)(arg0 + 0x4A) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x4A));
+    *(u16 *)(arg0 + 0x48) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x48));
+    *(u32 *)(arg0 + 0x4C) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x4C));
+    *(u16 *)(arg0 + 0x52) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x52));
+    *(u16 *)(arg0 + 0x50) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x50));
+    *(u32 *)(arg0 + 0x54) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x54));
+    *(u16 *)(arg0 + 0x5A) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x5A));
+    *(u16 *)(arg0 + 0x58) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x58));
+    *(u32 *)(arg0 + 0x5C) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x5C));
+    *(u16 *)(arg0 + 0x62) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x62));
+    *(u32 *)(arg0 + 0x64) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x64));
+}
+#endif
