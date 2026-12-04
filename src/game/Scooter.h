@@ -98,6 +98,10 @@ struct UnkScooterParams1C0
     f32 mIncrease174;               // 0x174 "increase"
     f32 mIncreaseRate178;           // 0x178 "increaserate"
     f32 mTurnAngle17C;              // 0x17C "turnangle"
+    char field_0x180[0x384];
+    int mField504;                  // 0x504
+    int mField508;                  // 0x508
+    int mField50C;                  // 0x50C
 };
 
 struct UnkScooterSub1CC_24
@@ -257,7 +261,15 @@ public:
     char field_0x214[0x68];
     int mField27C;             // 0x27C
     int mField280;             // 0x280
-    char field_0x284[0xE4];
+    char field_0x284[0xC0];
+    struct SoundEffect *mField344[1]; // 0x344
+    struct SoundEffect *mField348[1]; // 0x348
+    struct SoundEffect *mField34C[1]; // 0x34C
+    struct SoundEffect *mField350[1]; // 0x350
+    struct SoundEffect *mField354[1]; // 0x354
+    struct SoundEffect *mField358;    // 0x358
+    char field_0x35C[0x8];
+    int mField364;                    // 0x364
     void *mField368;           // 0x368
     int mField36C;             // 0x36C: set to 1 by TakeDamage
     struct SoundEffect *mField370; // 0x370

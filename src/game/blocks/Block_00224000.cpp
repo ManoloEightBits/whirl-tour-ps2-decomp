@@ -7,6 +7,7 @@
 // are literals, variables are data_<addr> in config/symbols.txt.
 
 #include "common/types.h"
+
 #include "game/IVP_Common.h"
 
 struct UnkObj224D50
@@ -28,6 +29,39 @@ struct UnkObj224D50
 void func_001FDFC8(UnkCache1FDA70 *, void *, void *);              // 0x001FDFC8
 void func_00226970(UnkObj224D50 *, UnkObj1FDA70 *, int, int);      // 0x00226970
 void func_00226E88(UnkObj224D50 *, UnkObj1FDA70 *, int);           // 0x00226E88
+
+struct UnkObj224AC8 { char pad[0xC]; void *mVptr0C; };
+
+void *func_0020D790(void *, int);
+
+extern char data_002ADE38;
+
+struct UnkObj2246E8 { char pad[0xA0]; };
+
+struct UnkObj1F7540;
+
+void func_001F74D0(UnkObj1F7540 *, int);
+
+struct UnkObj20D930;
+
+void IVP_VHash_Slot2_0020D930(UnkObj20D930 *, int);
+
+struct UnkElem224B00 { int mKey; UnkObj1F7540 *mVal; };
+
+struct UnkObj224B00 { int mCount; int mField04; UnkElem224B00 *mTable08; void *mVptr0C; };
+
+f32 func_002246E8(UnkObj2246E8 **a)
+{
+    return 1.5707964f / (((IVP_U_Float_Point *)((char *)*a + 0xA0))->Length208178() + 1e-10f);
+}
+
+int func_00224B88(int, int); // 0x00224B88
+void func_0020D160(int, int, int); // 0x0020D160
+
+void func_002249C0(int a, int *b)
+{
+    func_0020D160(a, (int)b, func_00224B88(a, *b));
+}
 
 #ifdef NON_MATCHING
 // 0x00224D50: 5 of 91 words differ — $v0/$v1 and return 1/0 branch at tail.
@@ -78,27 +112,3 @@ int func_00224D50(UnkObj224D50 *arg0, int arg1, int arg2, UnkObj1FDA70 *arg3)
     return 0;
 }
 #endif
-
-int func_00224B88(int, int); // 0x00224B88
-void func_0020D160(int, int, int); // 0x0020D160
-
-void func_002249C0(int a, int *b)
-{
-    func_0020D160(a, (int)b, func_00224B88(a, *b));
-}
-
-struct UnkObj224AC8 { char pad[0xC]; void *mVptr0C; };
-void *func_0020D790(void *, int);
-extern char data_002ADE38;
-struct UnkObj2246E8 { char pad[0xA0]; };
-f32 func_002246E8(UnkObj2246E8 **a)
-{
-    return 1.5707964f / (((IVP_U_Float_Point *)((char *)*a + 0xA0))->Length208178() + 1e-10f);
-}
-
-struct UnkObj1F7540;
-void func_001F74D0(UnkObj1F7540 *, int);
-struct UnkObj20D930;
-void func_0020D930(UnkObj20D930 *, int);
-struct UnkElem224B00 { int mKey; UnkObj1F7540 *mVal; };
-struct UnkObj224B00 { int mCount; int mField04; UnkElem224B00 *mTable08; void *mVptr0C; };

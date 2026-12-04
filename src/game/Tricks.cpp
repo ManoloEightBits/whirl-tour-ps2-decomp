@@ -1,31 +1,73 @@
 #include "common/libc.h"
+
 #include "game/Tricks.h"
 
 extern UnkKeyword data_0025DC28[]; // "trickscores", "scoring", "trick", "/trickscores", "tricklist", "/tricklist"
 int ParseTrickSequence124280(const char *sequence);  // 0x00124280: parses a "sequence" string
 extern "C" void func_00124A28(void *, ...);
+
 void *FindPickupDef(const char *);
+
 void DrawModel196110(void *model); // 0x00196110
 extern "C" void *func_00182258();
+
 extern "C" void func_00183480(void *);
+
 extern "C" void func_001834A0(void *, int, const char *, int, int);
+
 void StrCat3_1B92F8(char *dst, const char *a, const char *b, const char *c);
+
 extern "C" int func_002320C8(const char *, const char *);
 
 extern UnkTrickScores data_0025A398;
+
 extern UnkKeyword data_0025A638[];
+
 extern f32 data_0025A624; // "health_bonus"
 extern f32 data_0025A628; // "attack" -> "score"
 extern f32 data_0025A62C; // "attack" -> "kill"
 extern f32 data_0025A630; // "combo" -> "score"
 extern f32 data_0025A634; // "combo" -> "kill"
 extern UnkTrickDef data_0025ABC0[NUM_TRICKS];
+
 extern UnkTrickSeq data_0025C510[];
+
 extern int data_0025D9C8[];
+
 extern int data_0025D9F0[];
+
 extern int data_0025DBD8[];
+
 extern int data_0025DC00[];
+
 extern void *data_0025DC60;
+
+struct UnkObj125CD8
+{
+    s8 mSub00[0x4E];            // 0x000
+    s8 mSub4E[0x4E];            // 0x04E
+    s8 mSub9C[0x4E];            // 0x09C
+    s8 mSubEA[0x4E];            // 0x0EA
+    int mField138;              // 0x138
+    int mField13C;              // 0x13C
+    int mField140;              // 0x140
+    int mField144;              // 0x144
+    int mField148;              // 0x148
+    u8 mUnlocked14C[NUM_TRICKS]; // 0x14C
+    char pad19D[3];             // 0x19D
+    UnkTrickList *mList1A0;     // 0x1A0
+
+    ~UnkObj125CD8();            // 0x00125CD8
+};
+
+void func_00125D00(UnkObj125CD8 *obj);
+
+// 0x00125CD8
+UnkObj125CD8::~UnkObj125CD8()
+{
+}
+
+// 0x00125FA8
 
 // 0x00123CD0
 void ParseTrickScores123CD0(UnkParser *parser)
@@ -142,6 +184,60 @@ void ParseTrickScores123CD0(UnkParser *parser)
         }
     }
 }
+
+#ifdef NON_MATCHING
+// 93 of 97 instructions match. In the game both branches of the lock test compute
+// &mUnlocked000[idx] into $v0, so reorg merges them into the bnez delay slot, and the 1 goes in
+// $v1. Computing the pointer once after strcmp (below) gives that shape and fixes `list` ($s5)
+// and the sequence buffer ($s4), but GCC ties the pointer to $s0 (idx * 4 dies there) instead of
+// $v0. A plain if/else gets the pointer into $v1 and swaps $s4/$s5 (39 differences); a ternary or
+// a value variable compiles to sltu without branches (94 instructions). Case 2 must come first.
+void ParseTrickList1240F8(UnkParser *p, UnkTrickList *list, char *name)
+{
+    for (int i = 0; i < NUM_TRICKS; i++)
+    {
+        list->mSequence144[i] = -1;
+        list->mUnlocked000[i] = 0;
+    }
+    p->ReadString1C2C78("name", name);
+    int done = 0;
+    while (p->mEof102C == 0 && !done)
+    {
+        p->NextKeyword1C1D28(data_0025DC28);
+        switch (p->mToken14)
+        {
+        case 2: // trick
+        {
+            char trick[64];
+            char sequence[16];
+            char lock[16];
+            p->ReadString1C2C78("name", trick);
+            p->ReadString1C2C78("sequence", sequence);
+            p->ReadString1C2C78("lock", lock);
+            int seq = ParseTrickSequence124280(sequence);
+            int idx = FindTrickByName125880(trick);
+            if (idx >= 0)
+            {
+                list->mSequence144[idx] = seq;
+                int r = strcmp(lock, "yes");
+                int *unlocked = &list->mUnlocked000[idx];
+                if (r == 0)
+                    *unlocked = 0;
+                else
+                    *unlocked = 1;
+            }
+            break;
+        }
+        case 5: // /tricklist
+            done = 1;
+            break;
+        default:
+            p->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+#endif
 
 // 0x001255C8
 f32 GetSickMeterMax1255C8()
@@ -377,6 +473,18 @@ int GetTrickReverseFs125AE8(int idx)
     return 0;
 }
 
+// 0x00125B18
+int GetTrickReverse125B18(int idx)
+{
+    if ((u32)idx < NUM_TRICKS)
+    {
+        if (data_0025ABC0[idx].mReverseBs4C != 0)
+            return data_0025ABC0[idx].mReverseBs4C;
+        return data_0025ABC0[idx].mReverseFs48;
+    }
+    return 0;
+}
+
 // 0x00125B58
 int func_00125B58(int idx)
 {
@@ -390,18 +498,6 @@ int GetTrickNext125B88(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
         return data_0025ABC0[idx].mNext40;
-    return 0;
-}
-
-// 0x00125B18
-int GetTrickReverse125B18(int idx)
-{
-    if ((u32)idx < NUM_TRICKS)
-    {
-        if (data_0025ABC0[idx].mReverseBs4C != 0)
-            return data_0025ABC0[idx].mReverseBs4C;
-        return data_0025ABC0[idx].mReverseFs48;
-    }
     return 0;
 }
 
@@ -428,26 +524,6 @@ int func_00125C00(int idx)
 {
     return data_0025DC00[idx];
 }
-
-struct UnkObj125CD8
-{
-    s8 mSub00[0x4E];            // 0x000
-    s8 mSub4E[0x4E];            // 0x04E
-    s8 mSub9C[0x4E];            // 0x09C
-    s8 mSubEA[0x4E];            // 0x0EA
-    int mField138;              // 0x138
-    int mField13C;              // 0x13C
-    int mField140;              // 0x140
-    int mField144;              // 0x144
-    int mField148;              // 0x148
-    u8 mUnlocked14C[NUM_TRICKS]; // 0x14C
-    char pad19D[3];             // 0x19D
-    UnkTrickList *mList1A0;     // 0x1A0
-
-    ~UnkObj125CD8();            // 0x00125CD8
-};
-
-void func_00125D00(UnkObj125CD8 *obj);
 
 #ifdef NON_MATCHING
 // 14 of 47 instructions differ: scheduling of mField138..148 stores and loop address setup.
@@ -480,11 +556,6 @@ UnkObj125CD8 *InitTrickList125C18(UnkObj125CD8 *obj, const char *name)
     return obj;
 }
 #endif
-
-// 0x00125CD8
-UnkObj125CD8::~UnkObj125CD8()
-{
-}
 
 // 0x00125D00
 void func_00125D00(UnkObj125CD8 *obj)
@@ -650,7 +721,6 @@ void func_00125F70()
     }
 }
 
-// 0x00125FA8
 #ifdef NON_MATCHING
 // Stack frame is 0x170 vs 0x160 because GCC CSEs ".ddf" and ".ps2" into $s registers.
 // 0x00125FA8
@@ -664,61 +734,6 @@ void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3)
     else
         StrCat3_1B92F8(buf, arg1, ".ps2", ".ddf");
     func_001834A0(data_0025DC60, arg0, buf, arg2, arg3);
-}
-#endif
-
-
-#ifdef NON_MATCHING
-// 93 of 97 instructions match. In the game both branches of the lock test compute
-// &mUnlocked000[idx] into $v0, so reorg merges them into the bnez delay slot, and the 1 goes in
-// $v1. Computing the pointer once after strcmp (below) gives that shape and fixes `list` ($s5)
-// and the sequence buffer ($s4), but GCC ties the pointer to $s0 (idx * 4 dies there) instead of
-// $v0. A plain if/else gets the pointer into $v1 and swaps $s4/$s5 (39 differences); a ternary or
-// a value variable compiles to sltu without branches (94 instructions). Case 2 must come first.
-void ParseTrickList1240F8(UnkParser *p, UnkTrickList *list, char *name)
-{
-    for (int i = 0; i < NUM_TRICKS; i++)
-    {
-        list->mSequence144[i] = -1;
-        list->mUnlocked000[i] = 0;
-    }
-    p->ReadString1C2C78("name", name);
-    int done = 0;
-    while (p->mEof102C == 0 && !done)
-    {
-        p->NextKeyword1C1D28(data_0025DC28);
-        switch (p->mToken14)
-        {
-        case 2: // trick
-        {
-            char trick[64];
-            char sequence[16];
-            char lock[16];
-            p->ReadString1C2C78("name", trick);
-            p->ReadString1C2C78("sequence", sequence);
-            p->ReadString1C2C78("lock", lock);
-            int seq = ParseTrickSequence124280(sequence);
-            int idx = FindTrickByName125880(trick);
-            if (idx >= 0)
-            {
-                list->mSequence144[idx] = seq;
-                int r = strcmp(lock, "yes");
-                int *unlocked = &list->mUnlocked000[idx];
-                if (r == 0)
-                    *unlocked = 0;
-                else
-                    *unlocked = 1;
-            }
-            break;
-        }
-        case 5: // /tricklist
-            done = 1;
-            break;
-        default:
-            p->SkipKeyword1C2C10();
-            break;
-        }
-    }
 }
 #endif
 

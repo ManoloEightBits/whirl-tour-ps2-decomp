@@ -1,9 +1,11 @@
 // IVP_Anomaly_Manager and IVP_Anomaly_Limits: the matched slots. The deleting destructors are written out
 // (vptr reset, then delete when bit 0 of the flags is set) because the destructor symbol of the stub classes
 // collides with the game's.
+
 #include "game/IVP_Anomaly.h"
 
 extern "C" void __builtin_delete(void *);
+
 extern char data_002ABD60[]; // IVP_Anomaly_Manager's vtable
 extern char data_002ABDA8[]; // IVP_Anomaly_Limits' vtable
 
@@ -19,9 +21,39 @@ struct IVP_Vptr10
     void *mVtbl10; // 0x10
 };
 
-int IVP_Anomaly_Manager::Slot4_001FD048()
+f32 IVP_Anomaly_Limits::GetField04()
 {
-    return 1;
+    return mField04;
+}
+
+f32 IVP_Anomaly_Limits::GetField0C()
+{
+    return mField0C;
+}
+
+int IVP_Anomaly_Limits::GetField08()
+{
+    return mField08;
+}
+
+void IVP_Anomaly_Limits::DeletingDtor_001FCE60(int flags)
+{
+    ((IVP_Vptr10 *)this)->mVtbl10 = data_002ABDA8;
+    if (flags & 1)
+        __builtin_delete(this);
+}
+
+void IVP_Anomaly_Limits::Slot1_001FCE90()
+{
+    if (mField00 != 0)
+        delete this;
+}
+
+void IVP_Anomaly_Manager::DeletingDtor_001FCEE8(int flags)
+{
+    ((IVP_Vptr04 *)this)->mVtbl04 = data_002ABD60;
+    if (flags & 1)
+        __builtin_delete(this);
 }
 
 void IVP_Anomaly_Manager::Slot5_001FCF18()
@@ -37,39 +69,9 @@ f32 IVP_Anomaly_Manager::Slot6_001FD010(IVP_Anomaly_Object *obj)
     return 2.0f * c->mVecC0.Length208178() * t;
 }
 
-void IVP_Anomaly_Manager::DeletingDtor_001FCEE8(int flags)
+int IVP_Anomaly_Manager::Slot4_001FD048()
 {
-    ((IVP_Vptr04 *)this)->mVtbl04 = data_002ABD60;
-    if (flags & 1)
-        __builtin_delete(this);
-}
-
-void IVP_Anomaly_Limits::Slot1_001FCE90()
-{
-    if (mField00 != 0)
-        delete this;
-}
-
-void IVP_Anomaly_Limits::DeletingDtor_001FCE60(int flags)
-{
-    ((IVP_Vptr10 *)this)->mVtbl10 = data_002ABDA8;
-    if (flags & 1)
-        __builtin_delete(this);
-}
-
-f32 IVP_Anomaly_Limits::GetField04()
-{
-    return mField04;
-}
-
-f32 IVP_Anomaly_Limits::GetField0C()
-{
-    return mField0C;
-}
-
-int IVP_Anomaly_Limits::GetField08()
-{
-    return mField08;
+    return 1;
 }
 
 void IVP_Anomaly_Limits::SetField08(int v)

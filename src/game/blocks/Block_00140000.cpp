@@ -398,7 +398,7 @@ UnkEntry143078 *func_00143078(const char *arg0, int arg1, f32 arg2)
 }
 
 void Release198F38(void *);     // 0x00198F38
-void func_00191E40(void *);    // 0x00191E40
+void ActionMemFree191E40(void *);    // 0x00191E40
 void __builtin_delete(void *); // 0x00100C08
 void Action142428();          // 0x00142400
 
@@ -418,7 +418,7 @@ struct UnkObj140FA8
 void func_00140FA8(UnkObj140FA8 *arg0, int arg1)
 {
     Release198F38(arg0->mField00);
-    func_00191E40(arg0->mField04);
+    ActionMemFree191E40(arg0->mField04);
     if (arg1 & 1)
         __builtin_delete(arg0);
 }

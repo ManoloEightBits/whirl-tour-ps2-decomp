@@ -8,8 +8,8 @@
 
 extern "C" void __builtin_delete(void *);
 
-int func_0020A060(int size);        // 0x0020A060: allocates a block (returns its address)
-void func_0020A0E8(void *ptr);      // 0x0020A0E8: frees a block of the library's allocator
+int ActionMalloc20A060(int size);        // 0x0020A060: allocates a block (returns its address)
+void ActionFree20A0E8(void *ptr);      // 0x0020A0E8: frees a block of the library's allocator
 char *CopyString20CD70(const char *s);  // 0x0020CD70: copy of a string (strlen + 1, allocate, memcpy), 0 for 0
 void UpperCaseInPlace20CB68(s8 *s);     // 0x0020CB68: 'a'..'z' to upper case
 int StrLenOrZero20CF80(const char *s);  // 0x0020CF80: strlen, 0 for a null pointer

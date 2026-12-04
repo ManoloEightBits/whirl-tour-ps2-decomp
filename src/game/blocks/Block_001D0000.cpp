@@ -1,21 +1,5 @@
 #include "common/types.h"
 
-// Functions of 0x001D0000..0x001D3FFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
-// are literals, variables are data_<addr> in config/symbols.txt.
-
-void func_001D08D8()
-{
-
-}
-
-int func_001D3AE0(int arg0)
-{
-    return arg0 + 0x60;
-}
-
 struct UnkSub1D2058_4
 {
     char pad00[0xAC];
@@ -49,6 +33,218 @@ struct UnkObj1D2058_A
     UnkCore1D2058 *mCore9C; // 0x9C
 };
 
+extern "C" void __builtin_delete(void *);
+
+void func_001D1858(int); // 0x001D1858
+void func_001D1E60(int); // 0x001D1E60
+
+extern char data_002A9D28[];
+
+// Default tuning values; mVtbl30 points at the table at 0x002A9D28.
+struct UnkTune1D1FA0
+{
+    int mField00;
+    int mField04;
+    f32 mF08;
+    f32 mF0C;
+    f32 mF10;
+    f32 mF14;
+    f32 mF18;
+    f32 mF1C;
+    f32 mF20;
+    f32 mF24;
+    f32 mF28;
+    f32 mF2C;
+    void *mVtbl30;
+};
+
+extern "C" void __builtin_delete(void *);
+
+extern char data_002A9E78[];
+
+extern char data_002A9EB8[];
+
+void func_0020A9A0(void *, int); // 0x0020A9A0
+void func_0020A910(void *, int); // 0x0020A910
+void func_001D3CF8(); // 0x001D3CF8
+
+// NON_MATCHING 18/21: the vtable pointer is in $v1 in the game (stored in the call's delay slot) and in $v0 in ours.
+
+struct UnkDtor1D1E60
+{
+    int mField0;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual ~UnkDtor1D1E60();
+};
+
+extern "C" void func_001C7010();
+
+extern char data_002A9700[];
+
+extern char data_002A9730[];
+
+struct UnkSmall1D16B8 { u16 mCap; u16 mCount; int mData; };
+
+struct UnkObj1D16B8
+{
+    int mField00;
+    void *mVptr04;
+    char pad08[0x78];
+    void *mVptr80;
+    char pad84[0xC];
+    int mField90;
+    UnkSmall1D16B8 mVec94;
+    int mField9C;
+};
+
+struct UnkVirt1D17B8
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2(int a);
+};
+
+struct UnkObj1D17B8 { char pad00[0x8]; UnkVirt1D17B8 *mField08; char pad0C[0x90]; int mField9C; };
+
+extern char data_002A9D28[];
+
+struct UnkObj1D1FA0
+{
+    int mField00;
+    int mField04;
+    f32 mField08;
+    f32 mField0C;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+    f32 mField1C;
+    f32 mField20;
+    f32 mField24;
+    f32 mField28;
+    f32 mField2C;
+    void *mVptr30;
+};
+
+void ActionFree20A0E8(void *); // 0x0020A0E8
+
+struct IntVec1D15E0
+{
+    u16 mCap00;
+    u16 mCount02;
+    char **mElems04;
+};
+
+// Functions of 0x001D0000..0x001D3FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+void Nop1D08D8()
+{
+
+}
+
+void IVP_Mindist_Recursive_Slot6_001D15D8()
+{
+
+}
+
+#ifdef NON_MATCHING
+// 36/52 diffs ($s1/$s2 regalloc around inline IntVec1D15E0 clear)
+void func_001D15E0(char *arg0)
+{
+    IntVec1D15E0 *v = (IntVec1D15E0 *)(arg0 + 0x94);
+    u16 count = v->mCount02;
+    for (int i = count - 1; i >= 0; i--)
+    {
+        char *elem = v->mElems04[i];
+        if (elem != 0)
+        {
+            char *vt = *(char **)(elem + 4);
+            int delta = *(short *)(vt + 0x28);
+            void (*dtor)(char *, int) = *(void (**)(char *, int))(vt + 0x2C);
+            dtor(elem + delta, 3);
+        }
+    }
+    char *vt2 = *(char **)(arg0 + 0x80);
+    int delta2 = *(short *)(vt2 + 0x18);
+    void (*fn)(char *, int) = *(void (**)(char *, int))(vt2 + 0x1C);
+    fn(arg0 + 0x80 + delta2, -(int)count);
+    void *buf = v->mElems04;
+    if (buf != arg0 + 0x9C)
+    {
+        if (buf != 0)
+        {
+            ActionFree20A0E8(buf);
+            v->mElems04 = 0;
+        }
+        v->mCap00 = 0;
+    }
+    v->mCount02 = 0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001D16B8: game loads the two vtable addresses into $v1/$v0 in the opposite order and keeps -1 in $v1; local pointers, store order, asm barrier tried
+UnkObj1D16B8 *func_001D16B8(UnkObj1D16B8 *arg0)
+{
+    func_001C7010();
+    arg0->mVptr80 = data_002A9700;
+    UnkSmall1D16B8 *v = &arg0->mVec94;
+    arg0->mVptr04 = data_002A9730;
+    v->mCap = 0;
+    v->mData = 0;
+    v->mCount = 0;
+    arg0->mField90 = -1;
+    arg0->mField9C = 0;
+    return arg0;
+}
+#endif
+
+void func_001D17B8(UnkObj1D17B8 *arg0, int arg1)
+{
+    UnkVirt1D17B8 *o = arg0->mField08;
+    arg0->mField9C = arg0->mField9C + arg1;
+    o->Slot2(arg1);
+}
+
+void func_001D1E60(int arg0)
+{
+    if (arg0 != 0)
+        delete (UnkDtor1D1E60 *)arg0;
+}
+
+void IVP_OO_Watcher_Slot3_001D1F50(void *self, int *o)
+{
+    o[0] = 0;
+    o[1] = 0;
+}
+
+#ifdef NON_MATCHING
+// 12/36 diffs: float constant register/store scheduling
+UnkObj1D1FA0 *func_001D1FA0(UnkObj1D1FA0 *arg0, int arg1, int arg2)
+{
+    arg0->mVptr30 = data_002A9D28;
+    arg0->mField00 = arg2;
+    arg0->mField04 = arg1;
+    arg0->mField1C = 1.0f;
+    arg0->mField20 = 5.0f;
+    arg0->mField28 = 15.0f;
+    arg0->mField08 = 0.5f;
+    arg0->mField0C = 0.9f;
+    arg0->mField10 = 0.8f;
+    arg0->mField14 = 10.0f;
+    arg0->mField18 = 0.1f;
+    arg0->mField24 = 0.5f;
+    arg0->mField2C = 0.1f;
+    return arg0;
+}
+#endif
+
 #ifdef NON_MATCHING
 // 0x001D2058: 62 of 67 diffs — float reg/scheduling in c1/c2 inline getters.
 void func_001D2058(UnkObj1D2058 *arg0, UnkObj1D2058_A *arg1, UnkObj1D2058_A *arg2, f32 *arg3, f32 *arg4)
@@ -79,44 +275,11 @@ void func_001D2058(UnkObj1D2058 *arg0, UnkObj1D2058_A *arg1, UnkObj1D2058_A *arg
 }
 #endif
 
-extern "C" void __builtin_delete(void *);
-
-void func_001D1858(int); // 0x001D1858
-void func_001D1E60(int); // 0x001D1E60
-
-extern char data_002A9D28[];
-
-// Default tuning values; mVtbl30 points at the table at 0x002A9D28.
-struct UnkTune1D1FA0
+int func_001D3AE0(int arg0)
 {
-    int mField00;
-    int mField04;
-    f32 mF08;
-    f32 mF0C;
-    f32 mF10;
-    f32 mF14;
-    f32 mF18;
-    f32 mF1C;
-    f32 mF20;
-    f32 mF24;
-    f32 mF28;
-    f32 mF2C;
-    void *mVtbl30;
-};
-
-void IVP_Mindist_Recursive_Slot6_001D15D8()
-{
-
+    return arg0 + 0x60;
 }
 
-extern "C" void __builtin_delete(void *);
-extern char data_002A9E78[];
-extern char data_002A9EB8[];
-void func_0020A9A0(void *, int); // 0x0020A9A0
-void func_0020A910(void *, int); // 0x0020A910
-void func_001D3CF8(); // 0x001D3CF8
-
-// NON_MATCHING 18/21: the vtable pointer is in $v1 in the game (stored in the call's delay slot) and in $v0 in ours.
 #ifdef NON_MATCHING
 void **func_001D3AE8(void **self)
 {
@@ -129,110 +292,5 @@ void **func_001D3AE8(void **self)
         i--;
     } while (i != -1);
     return self;
-}
-#endif
-
-void IVP_OO_Watcher_Slot3_001D1F50(void *self, int *o)
-{
-    o[0] = 0;
-    o[1] = 0;
-}
-
-struct UnkDtor1D1E60
-{
-    int mField0;
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual ~UnkDtor1D1E60();
-};
-void func_001D1E60(int arg0)
-{
-    if (arg0 != 0)
-        delete (UnkDtor1D1E60 *)arg0;
-}
-
-extern "C" void func_001C7010();
-extern char data_002A9700[];
-extern char data_002A9730[];
-struct UnkSmall1D16B8 { u16 mCap; u16 mCount; int mData; };
-struct UnkObj1D16B8
-{
-    int mField00;
-    void *mVptr04;
-    char pad08[0x78];
-    void *mVptr80;
-    char pad84[0xC];
-    int mField90;
-    UnkSmall1D16B8 mVec94;
-    int mField9C;
-};
-#ifdef NON_MATCHING
-// 0x001D16B8: game loads the two vtable addresses into $v1/$v0 in the opposite order and keeps -1 in $v1; local pointers, store order, asm barrier tried
-UnkObj1D16B8 *func_001D16B8(UnkObj1D16B8 *arg0)
-{
-    func_001C7010();
-    arg0->mVptr80 = data_002A9700;
-    UnkSmall1D16B8 *v = &arg0->mVec94;
-    arg0->mVptr04 = data_002A9730;
-    v->mCap = 0;
-    v->mData = 0;
-    v->mCount = 0;
-    arg0->mField90 = -1;
-    arg0->mField9C = 0;
-    return arg0;
-}
-#endif
-
-struct UnkVirt1D17B8
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(int a);
-};
-struct UnkObj1D17B8 { char pad00[0x8]; UnkVirt1D17B8 *mField08; char pad0C[0x90]; int mField9C; };
-void func_001D17B8(UnkObj1D17B8 *arg0, int arg1)
-{
-    UnkVirt1D17B8 *o = arg0->mField08;
-    arg0->mField9C = arg0->mField9C + arg1;
-    o->Slot2(arg1);
-}
-
-extern char data_002A9D28[];
-struct UnkObj1D1FA0
-{
-    int mField00;
-    int mField04;
-    f32 mField08;
-    f32 mField0C;
-    f32 mField10;
-    f32 mField14;
-    f32 mField18;
-    f32 mField1C;
-    f32 mField20;
-    f32 mField24;
-    f32 mField28;
-    f32 mField2C;
-    void *mVptr30;
-};
-#ifdef NON_MATCHING
-// 12/36 diffs: float constant register/store scheduling
-UnkObj1D1FA0 *func_001D1FA0(UnkObj1D1FA0 *arg0, int arg1, int arg2)
-{
-    arg0->mVptr30 = data_002A9D28;
-    arg0->mField00 = arg2;
-    arg0->mField04 = arg1;
-    arg0->mField1C = 1.0f;
-    arg0->mField20 = 5.0f;
-    arg0->mField28 = 15.0f;
-    arg0->mField08 = 0.5f;
-    arg0->mField0C = 0.9f;
-    arg0->mField10 = 0.8f;
-    arg0->mField14 = 10.0f;
-    arg0->mField18 = 0.1f;
-    arg0->mField24 = 0.5f;
-    arg0->mField2C = 0.1f;
-    return arg0;
 }
 #endif

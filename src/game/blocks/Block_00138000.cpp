@@ -1,28 +1,8 @@
 #include "common/types.h"
+
 #include "game/Parser.h"
+
 #include "game/UnkCommon.h"
-
-// Functions of 0x00138000..0x0013BFFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-void func_0013B300(); // 0x0013B300
-
-void Nop138918()
-{
-}
-
-void Nop138920()
-{
-}
-
-void Nop138928()
-{
-}
-
-void Action13B300()
-{
-    func_0013B300();
-}
 
 // UnkObj13B240 (0x0013B240): no RTTI; its layout is the fields these methods use.
 struct UnkObj13B240
@@ -34,15 +14,6 @@ struct UnkObj13B240
 
     void Method13B240();   // 0x0013B240
 };
-
-void UnkObj13B240::Method13B240()
-{
-    u8 *tmp;
-
-    tmp = mField4C;
-    *tmp &= 0xFE;
-    mField18 = (f32) (mField18 - 0.2f);
-}
 
 struct UnkObj1397E0A
 {
@@ -56,12 +27,6 @@ struct UnkObj1397E0B
     u16 mField4A; // 0x4A
 };
 
-void func_001397E0(UnkObj1397E0A *arg0, UnkObj1397E0B *arg1)
-{
-    arg1->mField4A |= 0x20;
-    arg0->mField03 = 0;
-}
-
 struct UnkData1397F8
 {
     char pad00[0x20A];
@@ -69,16 +34,6 @@ struct UnkData1397F8
 };
 
 extern UnkData1397F8 *data_0025E5DC;
-void func_00119140(UnkObj1397E0B *); // 0x00119140
-
-void func_001397F8(u8 *arg0, UnkObj1397E0B *arg1)
-{
-    func_00119140(arg1);
-    arg1->mField4A |= 0x20;
-    *arg0 |= 0x80;
-    if (data_0025E5DC != 0)
-        data_0025E5DC->mField20A = 0;
-}
 
 struct UnkInner1398E0
 {
@@ -100,14 +55,6 @@ struct UnkObj1398E0
     UnkEntry1398E0 *mArr1C;  // 0x1C
 };
 
-int func_001398E0(UnkObj1398E0 *arg0)
-{
-    s8 idx = arg0->mIdx01;
-    if (idx != -1)
-        return arg0->mArr1C[idx].mInner04->mField18;
-    return 0;
-}
-
 // Synthesized from m2c (0x00139720)
 struct UnkObj139720
 {
@@ -117,14 +64,8 @@ struct UnkObj139720
     void ClearFields0_4_8_139720();
 };
 
-void UnkObj139720::ClearFields0_4_8_139720()
-{
-    mField00 = 0;
-    mField04 = 0;
-    mField08 = 0;
-}
-
 struct UnkNode;
+
 void func_00194F90(UnkNode *); // 0x00194F90
 
 struct UnkSub13B270
@@ -142,19 +83,6 @@ struct UnkObj13B270
     char pad40[0x8];
     UnkNode **mNodes48;    // 0x48
 };
-
-void func_0013B270(void *arg0, int arg1)
-{
-    UnkObj13B270 *obj = (UnkObj13B270 *)arg0;
-    u32 idx = arg1 & 0xFF;
-    if (idx < obj->mSub3C->mCount3C)
-    {
-        UnkNode *node = obj->mNodes48[idx];
-        if (node != 0)
-            func_00194F90(node);
-    }
-    obj->mField18 = obj->mField18 - 0.2f;
-}
 
 void func_00118B50(int); // 0x00118B50
 
@@ -174,19 +102,6 @@ struct UnkObj139858
     UnkElem139858 *mArr1C;   // 0x1C
 };
 
-void func_00139858(UnkObj139858 *arg0)
-{
-    arg0->mField01 = -1;
-    arg0->mField03 = 0;
-    arg0->mFlags00 &= 0x7F;
-    for (int i = 0; i < arg0->mCount02; i++)
-    {
-        int p = arg0->mArr1C[i].mField04;
-        if (p != 0)
-            func_00118B50(p);
-    }
-}
-
 struct AI_Vehicle
 {
     void *func_0012CCB0(void *); // 0x0012CCB0
@@ -200,15 +115,6 @@ struct UnkObj13B400
     void *mField40;   // 0x40
     void *mArr44[1];  // 0x44
 };
-
-void func_0013B400(AI_Vehicle *arg0, UnkObj13B400 *arg1)
-{
-    for (int i = 0; i < arg1->mCount3C; i++)
-    {
-        arg1->mArr44[i] = arg0->func_0012CCB0(arg1->mArr44[i]);
-    }
-    arg1->mField40 = arg0->func_0012CCB0(arg1->mField40);
-}
 
 struct UnkObj13AF38
 {
@@ -230,6 +136,151 @@ struct UnkObj13AF38
 void func_0013B480(UnkObj13AF38 *); // 0x0013B480
 int func_001C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
 extern UnkKeyword data_0025E3B8[]; // 0x0025E3B8
+
+struct UnkCtx262250
+{
+    char pad00[0x14];
+    int mField14;
+    int mField18;
+};
+
+extern UnkCtx262250 *gGameCtx262250;
+
+struct Sub139640 { u16 v[11]; };
+
+struct Tbl139640 { Sub139640 r[3]; };
+
+extern Tbl139640 data_0025E1A8[];
+
+void func_00151D40(u16); // 0x00151D40
+
+struct UnkElem139640
+{
+    int *mPtr00;
+    int mPad04;
+};
+
+// Functions of 0x00138000..0x0013BFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+void func_0013B300(); // 0x0013B300
+
+void Nop138918()
+{
+}
+
+void Nop138920()
+{
+}
+
+void Nop138928()
+{
+}
+
+void func_00138930(UnkParser *parser, UnkObj139720 *arg1, char *arg2)
+{
+    char sp0[64];
+    char sp40[64];
+    char sp80[64];
+
+    arg1->ClearFields0_4_8_139720();
+    parser->ReadString1C2C78("name", arg2);
+    if (parser->ReadString1C2C78("animcamera", sp0))
+        *(int *)((char *)arg1 + 4) = HashStringCRC32(sp0);
+    if (parser->ReadString1C2C78("objective", sp40))
+    {
+        if (strcmp("highscore", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 0;
+        else if (strcmp("switches", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 1;
+        else if (strcmp("geomod", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 2;
+        else if (strcmp("trick", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 3;
+        else if (strcmp("transmitter", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 5;
+        else if (strcmp("bgm", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 6;
+        else if (strcmp("boss1", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 7;
+        else if (strcmp("boss2", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 8;
+        else if (strcmp("secret", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 9;
+        else if (strcmp("level", sp40) == 0)
+            *(int *)((char *)arg1 + 8) = 10;
+        else
+            *(int *)((char *)arg1 + 8) = 0;
+    }
+    if (parser->ReadString1C2C78("action", sp80))
+        *(int *)arg1 = HashStringCRC32(sp80);
+}
+
+void func_00139640(char *arg0)
+{
+    int idx = 0;
+    UnkElem139640 *arr = *(UnkElem139640 **)(arg0 + 0x1C);
+    switch (arr[*(s8 *)(arg0 + 1)].mPtr00[2])
+    {
+    case 0: idx = 0; break;
+    case 1: idx = 1; break;
+    case 2: idx = 2; break;
+    case 3: idx = 3; break;
+    case 5: idx = 4; break;
+    case 6: idx = 5; break;
+    case 4:
+    case 7: idx = 6; break;
+    case 8: idx = 7; break;
+    case 9: idx = 8; break;
+    case 10: idx = 9; break;
+    }
+    func_00151D40(data_0025E1A8[gGameCtx262250->mField14].r[gGameCtx262250->mField18].v[idx]);
+}
+
+void UnkObj139720::ClearFields0_4_8_139720()
+{
+    mField00 = 0;
+    mField04 = 0;
+    mField08 = 0;
+}
+
+void func_001397E0(UnkObj1397E0A *arg0, UnkObj1397E0B *arg1)
+{
+    arg1->mField4A |= 0x20;
+    arg0->mField03 = 0;
+}
+
+void ActionPhysicsClear119140(UnkObj1397E0B *); // 0x00119140
+
+void func_001397F8(u8 *arg0, UnkObj1397E0B *arg1)
+{
+    ActionPhysicsClear119140(arg1);
+    arg1->mField4A |= 0x20;
+    *arg0 |= 0x80;
+    if (data_0025E5DC != 0)
+        data_0025E5DC->mField20A = 0;
+}
+
+void func_00139858(UnkObj139858 *arg0)
+{
+    arg0->mField01 = -1;
+    arg0->mField03 = 0;
+    arg0->mFlags00 &= 0x7F;
+    for (int i = 0; i < arg0->mCount02; i++)
+    {
+        int p = arg0->mArr1C[i].mField04;
+        if (p != 0)
+            func_00118B50(p);
+    }
+}
+
+int func_001398E0(UnkObj1398E0 *arg0)
+{
+    s8 idx = arg0->mIdx01;
+    if (idx != -1)
+        return arg0->mArr1C[idx].mInner04->mField18;
+    return 0;
+}
 
 #ifdef NON_MATCHING
 // 0x0013AF38: 119 of 191 diffs — $s1/$s2 swap (parser vs arg1) and 3 insns.
@@ -320,41 +371,38 @@ void ParseAftermatch13AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
 }
 #endif
 
-void func_00138930(UnkParser *parser, UnkObj139720 *arg1, char *arg2)
+void UnkObj13B240::Method13B240()
 {
-    char sp0[64];
-    char sp40[64];
-    char sp80[64];
+    u8 *tmp;
 
-    arg1->ClearFields0_4_8_139720();
-    parser->ReadString1C2C78("name", arg2);
-    if (parser->ReadString1C2C78("animcamera", sp0))
-        *(int *)((char *)arg1 + 4) = HashStringCRC32(sp0);
-    if (parser->ReadString1C2C78("objective", sp40))
+    tmp = mField4C;
+    *tmp &= 0xFE;
+    mField18 = (f32) (mField18 - 0.2f);
+}
+
+void func_0013B270(void *arg0, int arg1)
+{
+    UnkObj13B270 *obj = (UnkObj13B270 *)arg0;
+    u32 idx = arg1 & 0xFF;
+    if (idx < obj->mSub3C->mCount3C)
     {
-        if (strcmp("highscore", sp40) == 0)
-            *(int *)((char *)arg1 + 8) = 0;
-        else if (strcmp("switches", sp40) == 0)
-            *(int *)((char *)arg1 + 8) = 1;
-        else if (strcmp("geomod", sp40) == 0)
-            *(int *)((char *)arg1 + 8) = 2;
-        else if (strcmp("trick", sp40) == 0)
-            *(int *)((char *)arg1 + 8) = 3;
-        else if (strcmp("transmitter", sp40) == 0)
-            *(int *)((char *)arg1 + 8) = 5;
-        else if (strcmp("bgm", sp40) == 0)
-            *(int *)((char *)arg1 + 8) = 6;
-        else if (strcmp("boss1", sp40) == 0)
-            *(int *)((char *)arg1 + 8) = 7;
-        else if (strcmp("boss2", sp40) == 0)
-            *(int *)((char *)arg1 + 8) = 8;
-        else if (strcmp("secret", sp40) == 0)
-            *(int *)((char *)arg1 + 8) = 9;
-        else if (strcmp("level", sp40) == 0)
-            *(int *)((char *)arg1 + 8) = 10;
-        else
-            *(int *)((char *)arg1 + 8) = 0;
+        UnkNode *node = obj->mNodes48[idx];
+        if (node != 0)
+            func_00194F90(node);
     }
-    if (parser->ReadString1C2C78("action", sp80))
-        *(int *)arg1 = HashStringCRC32(sp80);
+    obj->mField18 = obj->mField18 - 0.2f;
+}
+
+void Action13B300()
+{
+    func_0013B300();
+}
+
+void func_0013B400(AI_Vehicle *arg0, UnkObj13B400 *arg1)
+{
+    for (int i = 0; i < arg1->mCount3C; i++)
+    {
+        arg1->mArr44[i] = arg0->func_0012CCB0(arg1->mArr44[i]);
+    }
+    arg1->mField40 = arg0->func_0012CCB0(arg1->mField40);
 }

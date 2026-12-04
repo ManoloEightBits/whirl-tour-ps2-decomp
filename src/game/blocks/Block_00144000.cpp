@@ -1,49 +1,5 @@
 #include "common/types.h"
 
-// Functions of 0x00144000..0x00147FFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-void func_001974D8(); // 0x001974D8
-void SceneNodeUpdate197510(); // 0x00197510
-void SceneNodeDraw19A6F0(void *); // 0x0019A6F0
-
-void Nop144F18()
-{
-}
-
-void Nop145010()
-{
-}
-
-void Nop145018()
-{
-}
-
-void Action1974D8At1456E8()
-{
-    func_001974D8();
-}
-
-void Action1974D8At145B20()
-{
-    func_001974D8();
-}
-
-void Action197510()
-{
-    SceneNodeUpdate197510();
-}
-
-void Action19A6F0(void *arg0)
-{
-    SceneNodeDraw19A6F0(arg0);
-}
-
-void Action1974D8At1461C0()
-{
-    func_001974D8();
-}
-
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
@@ -56,6 +12,7 @@ struct UnkPad145930
     int mField1C; // 0x1C
     int mField20; // 0x20
 };
+
 extern UnkPad145930 *gFEPad2659B0;
 
 struct UnkObj145930
@@ -66,9 +23,234 @@ struct UnkObj145930
     int mStateA8; // 0xA8
 };
 
+struct UnkObj145618
+{
+    char pad00[0x9C];
+    void *mField9C; // 0x9C
+};
+
+void Release198F38(void *); // 0x00198F38
+
+struct UnkObj145A00
+{
+    char pad00[0xA4];
+    void *mFieldA4; // 0xA4
+};
+
+void ActionMemFree191E40(void *);  // 0x00191E40
+void func_0011A820(void *);  // 0x0011A820
+void func_00126138(int);     // 0x00126138
+
+struct UnkObj146148
+{
+    char pad00[0x94];
+    void *mField94;     // 0x94
+    char pad98[0x4];
+    int mPickupDefs9C[7];      // 0x9C
+    void *mArrB8[7];    // 0xB8
+    void *mFieldD4;     // 0xD4
+    int mStateD8;       // 0xD8
+};
+
+void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
+int func_00126068();                            // 0x00126068
+int FindPickupDef(const char *);                // 0x00126518
+void *CreateAnimModel119AF8(int);                       // 0x00119AF8
+int UpdateDialog130760(void *, struct FEPad *, int); // 0x00130760
+void Action1974D8At1461C0();                           // 0x001461C0
+extern const char *data_0025E670[];
+
+void func_001BCAC0(int); // 0x001BCAC0
+
+struct UnkObj144FC0
+{
+    char field_0x0[0x4];
+    int mField4;
+    char field_0x8[0x68];
+    int mField70;
+};
+
+void DrawBegin19A640();                  // 0x0019A640
+void DrawEnd19A6B0();                    // 0x0019A6B0
+void func_00144768(f32);                 // 0x00144768
+void func_001444C8(f32, f32, f32, f32);  // 0x001444C8
+extern f32 data_0025E618;
+
+extern f32 data_0025E61C;
+
+void func_00144A00();                      // 0x00144A00
+void Action197AB8At144F20(int, int);       // 0x00144F20
+void ListInit1BD228(void *);                // 0x001BD228
+void *func_001BC6A8(void (*)(), int);      // 0x001BC6A8
+extern char data_00288BD8[];               // 0x00288BD8
+
+struct UnkSub144F40
+{
+    void *mField00;         // 0x00
+    char mField04[0xC];     // 0x04
+    int mField10;           // 0x10
+    void *mField14;         // 0x14
+    int mField18;           // 0x18
+};
+
+struct UnkLink144F40
+{
+    char pad00[0xC];
+    void *mField0C;          // 0x0C
+    char pad10[0x4];
+    UnkSub144F40 *mField14;  // 0x14
+};
+
+struct UnkObj144F40
+{
+    char pad00[0x70];
+    UnkLink144F40 *mField70; // 0x70
+};
+
+void func_00145020(int, f32, f32);          // 0x00145020
+void DrawBegin19A640();                     // 0x0019A640
+void DrawEnd19A6B0();                       // 0x0019A6B0
+void func_00196E38(void *);                 // 0x00196E38
+
+struct UnkObj145598
+{
+    char pad00[0x98];
+    void *mField98; // 0x98
+    int mField9C;   // 0x9C
+    int mFieldA0;   // 0xA0
+};
+
+void *MemAllocAligned1BD558(int, int);                            // 0x001BD558
+void func_001973A0(int, f32, f32, f32);                   // 0x001973A0
+void func_00145220();                                     // 0x00145220
+void *CreateDialog130960(int, int, int, void *, int);     // 0x00130960
+extern char data_0025E630[];                              // 0x0025E630
+
+struct UnkObj145648
+{
+    char pad00[0x18];
+    void *mField18; // 0x18
+    void *mField1C; // 0x1C
+    void *mField20; // 0x20
+    char pad24[0x74];
+    int mField98;   // 0x98
+    void *mField9C; // 0x9C
+    int mFieldA0;   // 0xA0
+};
+
+void func_00144E70(f32 fparg0)
+{
+    DrawBegin19A640();
+    data_0025E618 = data_0025E618 + fparg0;
+    func_00144768(data_0025E618);
+    data_0025E61C = data_0025E61C + fparg0 * 0.1f;
+    func_001444C8(800.0f, 800.0f, 100.0f, data_0025E61C);
+    if (data_0025E61C >= 1.0f)
+        data_0025E61C = 0.0f;
+    DrawEnd19A6B0();
+}
+
+// Functions of 0x00144000..0x00147FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+void func_001974D8(); // 0x001974D8
+void SceneNodeUpdate197510(); // 0x00197510
+void SceneNodeDraw19A6F0(void *); // 0x0019A6F0
+
+void Nop144F18()
+{
+}
+
 void Action197AB8At144F20(int arg0, int arg1)
 {
     SceneNodeListRequestDestroy197AB8(arg1 + 4);
+}
+
+void func_00144F40(int unused, UnkObj144F40 *arg1)
+{
+    UnkLink144F40 *p = (UnkLink144F40 *)func_001BC6A8(func_00144A00, 0x1C);
+    arg1->mField70 = p;
+    if (p != 0)
+    {
+        UnkSub144F40 *s = p->mField14;
+        asm("");
+        p->mField0C = (void *)Action197AB8At144F20;
+        s->mField00 = arg1;
+        do
+        {
+            ListInit1BD228(s->mField04);
+            s->mField10 = 7;
+            s->mField14 = data_00288BD8;
+            s->mField18 = 0;
+        } while (0);
+    }
+}
+
+void func_00144FC0(int, UnkObj144FC0 *arg1)
+{
+    if (arg1->mField70 != 0)
+    {
+        func_001BCAC0(arg1->mField70);
+        arg1->mField70 = 0;
+    }
+    do
+    {
+        arg1->mField4 |= 0x20000000;
+    } while (0);
+}
+
+void Nop145010()
+{
+}
+
+void Nop145018()
+{
+}
+
+void func_00145598(UnkObj145598 *arg0)
+{
+    int t = arg0->mFieldA0;
+    if (t != 0x301 && t != 0xE000)
+    {
+        DrawBegin19A640();
+        func_00145020(arg0->mField9C, 100.0f, 700.0f);
+        DrawEnd19A6B0();
+    }
+    else
+    {
+        if (arg0->mField98 != 0)
+            func_00196E38(arg0->mField98);
+    }
+}
+
+void CleanupDialog1309E0(void *); // 0x001309E0
+void MemFree1BD978(void *);       // 0x001BD978
+
+void DestroyWithDialog145618(UnkObj145618 *arg0)
+{
+    CleanupDialog1309E0(arg0->mField9C);
+    MemFree1BD978(arg0);
+}
+
+UnkObj145648 *func_00145648()
+{
+    UnkObj145648 *obj = (UnkObj145648 *)MemAllocAligned1BD558(0xB0, 4);
+    if (obj != 0)
+    {
+        func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);
+        do { obj->mField18 = (void *)func_00145220; } while (0);
+        do { obj->mField20 = (void *)func_00145598; } while (0);
+        do { obj->mField1C = (void *)DestroyWithDialog145618; } while (0);
+        do { obj->mField98 = 0; } while (0);
+        obj->mFieldA0 = 0x100;
+        obj->mField9C = CreateDialog130960(0, 0, 3, data_0025E630, 0);
+    }
+    return obj;
+}
+
+void Action1974D8At1456E8()
+{
+    func_001974D8();
 }
 
 void UpdateSelectionState145930(UnkObj145930 *arg0)
@@ -92,70 +274,26 @@ void UpdateSelectionState145930(UnkObj145930 *arg0)
     }
 }
 
-struct UnkObj145618
-{
-    char pad00[0x9C];
-    void *mField9C; // 0x9C
-};
-
-void CleanupDialog1309E0(void *); // 0x001309E0
-void MemFree1BD978(void *);       // 0x001BD978
-
-void DestroyWithDialog145618(UnkObj145618 *arg0)
-{
-    CleanupDialog1309E0(arg0->mField9C);
-    MemFree1BD978(arg0);
-}
-
-void Release198F38(void *); // 0x00198F38
-
-struct UnkObj145A00
-{
-    char pad00[0xA4];
-    void *mFieldA4; // 0xA4
-};
-
 void DestroyWithRelease145A00(UnkObj145A00 *arg0)
 {
     Release198F38(arg0->mFieldA4);
     MemFree1BD978(arg0);
 }
 
-void func_00191E40(void *);  // 0x00191E40
-void func_0011A820(void *);  // 0x0011A820
-void func_00126138(int);     // 0x00126138
-
-struct UnkObj146148
+void Action1974D8At145B20()
 {
-    char pad00[0x94];
-    void *mField94;     // 0x94
-    char pad98[0x4];
-    int mPickupDefs9C[7];      // 0x9C
-    void *mArrB8[7];    // 0xB8
-    void *mFieldD4;     // 0xD4
-    int mStateD8;       // 0xD8
-};
-
-void func_00146148(UnkObj146148 *arg0)
-{
-    func_00191E40(arg0->mField94);
-    for (u32 i = 0; i < 7; i++)
-    {
-        if (arg0->mArrB8[i] != 0)
-            func_0011A820(arg0->mArrB8[i]);
-    }
-    CleanupDialog1309E0(arg0->mFieldD4);
-    MemFree1BD978(arg0);
-    func_00126138(0);
+    func_001974D8();
 }
 
-void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
-int func_00126068();                            // 0x00126068
-int FindPickupDef(const char *);                // 0x00126518
-void *CreateAnimModel119AF8(int);                       // 0x00119AF8
-int UpdateDialog130760(void *, struct FEPad *, int); // 0x00130760
-void Action1974D8At1461C0();                           // 0x001461C0
-extern const char *data_0025E670[];
+void Action197510()
+{
+    SceneNodeUpdate197510();
+}
+
+void Action19A6F0(void *arg0)
+{
+    SceneNodeDraw19A6F0(arg0);
+}
 
 void QueueAssetsForState145DC8(UnkObj146148 *arg0)
 {
@@ -204,156 +342,20 @@ void QueueAssetsForState145DC8(UnkObj146148 *arg0)
     }
 }
 
-void func_001BCAC0(int); // 0x001BCAC0
-
-struct UnkObj144FC0
+void func_00146148(UnkObj146148 *arg0)
 {
-    char field_0x0[0x4];
-    int mField4;
-    char field_0x8[0x68];
-    int mField70;
-};
-
-void func_00144FC0(int, UnkObj144FC0 *arg1)
-{
-    if (arg1->mField70 != 0)
+    ActionMemFree191E40(arg0->mField94);
+    for (u32 i = 0; i < 7; i++)
     {
-        func_001BCAC0(arg1->mField70);
-        arg1->mField70 = 0;
+        if (arg0->mArrB8[i] != 0)
+            func_0011A820(arg0->mArrB8[i]);
     }
-    do
-    {
-        arg1->mField4 |= 0x20000000;
-    } while (0);
+    CleanupDialog1309E0(arg0->mFieldD4);
+    MemFree1BD978(arg0);
+    func_00126138(0);
 }
 
-void DrawBegin19A640();                  // 0x0019A640
-void DrawEnd19A6B0();                    // 0x0019A6B0
-void func_00144768(f32);                 // 0x00144768
-void func_001444C8(f32, f32, f32, f32);  // 0x001444C8
-extern f32 data_0025E618;
-extern f32 data_0025E61C;
-
-void func_00144E70(f32 fparg0)
+void Action1974D8At1461C0()
 {
-    DrawBegin19A640();
-    data_0025E618 = data_0025E618 + fparg0;
-    func_00144768(data_0025E618);
-    data_0025E61C = data_0025E61C + fparg0 * 0.1f;
-    func_001444C8(800.0f, 800.0f, 100.0f, data_0025E61C);
-    if (data_0025E61C >= 1.0f)
-        data_0025E61C = 0.0f;
-    DrawEnd19A6B0();
-}
-
-void func_00144A00();                      // 0x00144A00
-void Action197AB8At144F20(int, int);       // 0x00144F20
-void ListInit1BD228(void *);                // 0x001BD228
-void *func_001BC6A8(void (*)(), int);      // 0x001BC6A8
-extern char data_00288BD8[];               // 0x00288BD8
-
-struct UnkSub144F40
-{
-    void *mField00;         // 0x00
-    char mField04[0xC];     // 0x04
-    int mField10;           // 0x10
-    void *mField14;         // 0x14
-    int mField18;           // 0x18
-};
-
-struct UnkLink144F40
-{
-    char pad00[0xC];
-    void *mField0C;          // 0x0C
-    char pad10[0x4];
-    UnkSub144F40 *mField14;  // 0x14
-};
-
-struct UnkObj144F40
-{
-    char pad00[0x70];
-    UnkLink144F40 *mField70; // 0x70
-};
-
-void func_00144F40(int unused, UnkObj144F40 *arg1)
-{
-    UnkLink144F40 *p = (UnkLink144F40 *)func_001BC6A8(func_00144A00, 0x1C);
-    arg1->mField70 = p;
-    if (p != 0)
-    {
-        UnkSub144F40 *s = p->mField14;
-        asm("");
-        p->mField0C = (void *)Action197AB8At144F20;
-        s->mField00 = arg1;
-        do
-        {
-            ListInit1BD228(s->mField04);
-            s->mField10 = 7;
-            s->mField14 = data_00288BD8;
-            s->mField18 = 0;
-        } while (0);
-    }
-}
-
-void func_00145020(int, f32, f32);          // 0x00145020
-void DrawBegin19A640();                     // 0x0019A640
-void DrawEnd19A6B0();                       // 0x0019A6B0
-void func_00196E38(void *);                 // 0x00196E38
-
-struct UnkObj145598
-{
-    char pad00[0x98];
-    void *mField98; // 0x98
-    int mField9C;   // 0x9C
-    int mFieldA0;   // 0xA0
-};
-
-void func_00145598(UnkObj145598 *arg0)
-{
-    int t = arg0->mFieldA0;
-    if (t != 0x301 && t != 0xE000)
-    {
-        DrawBegin19A640();
-        func_00145020(arg0->mField9C, 100.0f, 700.0f);
-        DrawEnd19A6B0();
-    }
-    else
-    {
-        if (arg0->mField98 != 0)
-            func_00196E38(arg0->mField98);
-    }
-}
-
-void *MemAllocAligned1BD558(int, int);                            // 0x001BD558
-void func_001973A0(int, f32, f32, f32);                   // 0x001973A0
-void func_00145220();                                     // 0x00145220
-void *CreateDialog130960(int, int, int, void *, int);     // 0x00130960
-extern char data_0025E630[];                              // 0x0025E630
-
-struct UnkObj145648
-{
-    char pad00[0x18];
-    void *mField18; // 0x18
-    void *mField1C; // 0x1C
-    void *mField20; // 0x20
-    char pad24[0x74];
-    int mField98;   // 0x98
-    void *mField9C; // 0x9C
-    int mFieldA0;   // 0xA0
-};
-
-UnkObj145648 *func_00145648()
-{
-    UnkObj145648 *obj = (UnkObj145648 *)MemAllocAligned1BD558(0xB0, 4);
-    if (obj != 0)
-    {
-        func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);
-        do { obj->mField18 = (void *)func_00145220; } while (0);
-        do { obj->mField20 = (void *)func_00145598; } while (0);
-        do { obj->mField1C = (void *)DestroyWithDialog145618; } while (0);
-        do { obj->mField98 = 0; } while (0);
-        obj->mFieldA0 = 0x100;
-        obj->mField9C = CreateDialog130960(0, 0, 3, data_0025E630, 0);
-    }
-    return obj;
+    func_001974D8();
 }

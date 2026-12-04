@@ -22,7 +22,7 @@ void func_001ABD60()
     func_001A6780();
 }
 
-int func_001ABE88()
+int Return0_1ABE88()
 {
     return 0;
 }

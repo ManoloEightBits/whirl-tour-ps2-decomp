@@ -1,29 +1,5 @@
 #include "common/types.h"
 
-// Functions of 0x00104000..0x00107FFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-void func_00105F18(); // 0x00105F18
-void Nop106C38(); // 0x00106C38
-
-void Action106C38()
-{
-    Nop106C38();
-}
-
-void Nop106C38()
-{
-}
-
-void Action105F18()
-{
-    func_00105F18();
-}
-
-void Nop106C60()
-{
-}
-
 // UnkObj106E68 (0x00106E68): no RTTI; its layout is the fields these methods use.
 struct UnkObj106E68
 {
@@ -32,11 +8,6 @@ struct UnkObj106E68
 
     void ClearFlag400000_106E68();  // 0x00106E68
 };
-
-void UnkObj106E68::ClearFlag400000_106E68()
-{
-    mFlags20 &= 0xFFBFFFFF;
-}
 
 struct UnkSub106C68
 {
@@ -54,23 +25,6 @@ struct UnkObj106C68
     UnkSub106C68 *mSub17C; // 0x17C
 };
 
-f32 func_00106C68(UnkObj106C68 *arg0, f32 arg1)
-{
-    int flags = arg0->mField20 & 0xFFFEFFFF;
-    UnkSub106C68 *sub = arg0->mSub17C;
-    arg0->mField20 = flags;
-    f32 val = arg0->mField130 + arg1;
-    if (val < sub->mField04)
-    {
-        arg0->mField130 = val;
-        return val;
-    }
-    arg0->mField20 = flags & 0xFFFBFFFF;
-    f32 limit = sub->mField04;
-    arg0->mField130 = limit;
-    return limit;
-}
-
 struct AnimModel { void *GetField50(); }; // 0x0011A270
 struct AnimPlayer1B8  { void *GetField3C(); }; // 0x001B8768
 void *SkelGetEntryA1B6960(void *, int);           // 0x001B6960
@@ -87,15 +41,6 @@ struct UnkObj106BB0
     f32 mField14C;          // 0x14C
 };
 
-void func_00106BB0(int unused, UnkObj106BB0 *arg1)
-{
-    Vec4f sp0;
-    AnimPlayer1B8 *anim = (AnimPlayer1B8 *)arg1->mActor13C->GetField50();
-    void *node = SkelGetEntryA1B6960(anim->GetField3C(), arg1->mField144);
-    RotateZ1B49F8(&sp0, arg1->mField14C);
-    func_001B42D8(node, &sp0, node);
-}
-
 struct UnkSub106E80
 {
     char pad00[0x20];
@@ -107,11 +52,6 @@ struct UnkObj106E80
     char pad00[0xA8];
     UnkSub106E80 *mSubA8; // 0xA8
 };
-
-void func_00106E80(UnkObj106E80 *arg0)
-{
-    arg0->mSubA8->mFlags20 |= 0x100;
-}
 
 struct UnkInt3106A20
 {
@@ -153,6 +93,61 @@ struct UnkObj106A20
     int mField180;
 };
 
+struct UnkObj106DF8
+{
+    int mField0;
+    f32 mField4;
+    f32 mField8;
+    f32 mFieldC;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+    f32 mField1C;
+    f32 mField20;
+    f32 mField24;
+    f32 mField28;
+    f32 mField2C;
+    f32 mField30;
+    int mField34;
+};
+
+struct SoundEffect
+{
+    void Start1419A0(int);
+    void Release141A18();
+    void SetSoundId(int);
+};
+
+extern "C" int rand();
+
+extern s8 data_00262338;
+
+#ifdef NON_MATCHING
+// 7/76 diffs at 0x00106178: $a2 vs $s0 for indexed sound table and div-by-zero check scheduling
+void func_00106178(char *arg0)
+{
+    char *s180 = *(char **)(arg0 + 0x180);
+    if (*(u8 *)(s180 + 0xF) != 0 && data_00262338 == -1)
+    {
+        char *sfx = *(char **)(arg0 + 0x184);
+        if (*(int *)(sfx + 0x2C) & 0x20)
+            ((SoundEffect *)sfx)->Release141A18();
+        char *s180b = *(char **)(arg0 + 0x180);
+        int idx = rand() % *(u8 *)(*(char **)(arg0 + 0x180) + 0xF);
+        ((SoundEffect *)*(char **)(arg0 + 0x184))->SetSoundId(*(int *)(s180b + idx * 4 + 0x58));
+        *(f32 *)(*(char **)(arg0 + 0x184) + 0x1C) = 1.0f - (f32)(rand() % 10001) * (0.3f / 10000.0f);
+        char *vt = *(char **)(arg0 + 0x9C);
+        f32 *pos = ((f32 *(*)(char *))(*(int *)(vt + 0x2C)))(arg0 + *(s16 *)(vt + 0x28));
+        f32 *dst = *(f32 **)(arg0 + 0x184);
+        dst[0] = pos[0];
+        dst[1] = pos[1];
+        dst[2] = pos[2];
+        ((SoundEffect *)*(char **)(arg0 + 0x184))->Start1419A0(0);
+        data_00262338 = arg0[0x1D];
+    }
+}
+#endif
+
 void func_00106A20(UnkObj106A20 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
     UnkSub106A20 *s110 = &arg0->mSub110;
@@ -190,23 +185,55 @@ void func_00106A20(UnkObj106A20 *arg0, int arg1, int arg2, int arg3, int arg4)
     } while (i < 4U);
 }
 
-struct UnkObj106DF8
+void func_00106BB0(int unused, UnkObj106BB0 *arg1)
 {
-    int mField0;
-    f32 mField4;
-    f32 mField8;
-    f32 mFieldC;
-    f32 mField10;
-    f32 mField14;
-    f32 mField18;
-    f32 mField1C;
-    f32 mField20;
-    f32 mField24;
-    f32 mField28;
-    f32 mField2C;
-    f32 mField30;
-    int mField34;
-};
+    Vec4f sp0;
+    AnimPlayer1B8 *anim = (AnimPlayer1B8 *)arg1->mActor13C->GetField50();
+    void *node = SkelGetEntryA1B6960(anim->GetField3C(), arg1->mField144);
+    RotateZ1B49F8(&sp0, arg1->mField14C);
+    func_001B42D8(node, &sp0, node);
+}
+
+// Functions of 0x00104000..0x00107FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+void func_00105F18(); // 0x00105F18
+void Nop106C38(); // 0x00106C38
+
+void Action106C38()
+{
+    Nop106C38();
+}
+
+void Nop106C38()
+{
+}
+
+void Action105F18()
+{
+    func_00105F18();
+}
+
+void Nop106C60()
+{
+}
+
+f32 func_00106C68(UnkObj106C68 *arg0, f32 arg1)
+{
+    int flags = arg0->mField20 & 0xFFFEFFFF;
+    UnkSub106C68 *sub = arg0->mSub17C;
+    arg0->mField20 = flags;
+    f32 val = arg0->mField130 + arg1;
+    if (val < sub->mField04)
+    {
+        arg0->mField130 = val;
+        return val;
+    }
+    arg0->mField20 = flags & 0xFFFBFFFF;
+    f32 limit = sub->mField04;
+    arg0->mField130 = limit;
+    return limit;
+}
 
 void func_00106DF8(UnkObj106DF8 *arg0)
 {
@@ -226,37 +253,12 @@ void func_00106DF8(UnkObj106DF8 *arg0)
     arg0->mField34 = 0;
 }
 
-struct SoundEffect
+void UnkObj106E68::ClearFlag400000_106E68()
 {
-    void Start1419A0(int);
-    void Release141A18();
-    void SetSoundId(int);
-};
-extern "C" int rand();
-extern s8 data_00262338;
-
-#ifdef NON_MATCHING
-// 7/76 diffs at 0x00106178: $a2 vs $s0 for indexed sound table and div-by-zero check scheduling
-void func_00106178(char *arg0)
-{
-    char *s180 = *(char **)(arg0 + 0x180);
-    if (*(u8 *)(s180 + 0xF) != 0 && data_00262338 == -1)
-    {
-        char *sfx = *(char **)(arg0 + 0x184);
-        if (*(int *)(sfx + 0x2C) & 0x20)
-            ((SoundEffect *)sfx)->Release141A18();
-        char *s180b = *(char **)(arg0 + 0x180);
-        int idx = rand() % *(u8 *)(*(char **)(arg0 + 0x180) + 0xF);
-        ((SoundEffect *)*(char **)(arg0 + 0x184))->SetSoundId(*(int *)(s180b + idx * 4 + 0x58));
-        *(f32 *)(*(char **)(arg0 + 0x184) + 0x1C) = 1.0f - (f32)(rand() % 10001) * (0.3f / 10000.0f);
-        char *vt = *(char **)(arg0 + 0x9C);
-        f32 *pos = ((f32 *(*)(char *))(*(int *)(vt + 0x2C)))(arg0 + *(s16 *)(vt + 0x28));
-        f32 *dst = *(f32 **)(arg0 + 0x184);
-        dst[0] = pos[0];
-        dst[1] = pos[1];
-        dst[2] = pos[2];
-        ((SoundEffect *)*(char **)(arg0 + 0x184))->Start1419A0(0);
-        data_00262338 = arg0[0x1D];
-    }
+    mFlags20 &= 0xFFBFFFFF;
 }
-#endif
+
+void func_00106E80(UnkObj106E80 *arg0)
+{
+    arg0->mSubA8->mFlags20 |= 0x100;
+}

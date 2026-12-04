@@ -291,7 +291,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   class's: write a template in the stub and the compiler names it (`src/rtti/IVP_Attacher_To_Cores_Buoyancy.cpp`).
 - **The game copies `$a0` into `$v1` at entry and the m2c draft calls a callee with no arguments: the callee
   takes the object.** m2c drops an argument that is still in `$a0` at the `jal` (`func_00209EB8`: `p->n--;
-  callee(p)`, `func_002113A8`: `p->vptr = &table; callee(p)`). Declare the callee with the object pointer
+  callee(p)`, `IVP_ov_tree_hash_Slot2_002113A8`: `p->vptr = &table; callee(p)`). Declare the callee with the object pointer
   (and fix its `symbols.txt` mangling); GCC then keeps the pointer in a second register, as the game does.
   Not enough for the float-argument twins `0x0021C148` family (`Method21A910(float)`), which still differ.
 - **A body that is another function's code, with `-1` and the loaded value in swapped registers: the game inlined that function.** The 19

@@ -3,7 +3,7 @@
 // Functions of 0x00158000..0x0015BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-f32 func_00158F70()
+f32 Return0f_158F70()
 {
     return 0.0f;
 }
@@ -233,12 +233,12 @@ void PhysicsRelease1F3A70(void *);
 void func_0011A820(void *);
 void func_0012FE80(UnkObj12FE80 *, int);
 void func_00141950(void *, int);
-void func_00151608(void *);
+void ActionMemFree151608(void *);
 void func_0018C720(int, int);
 void func_00198B30(int);
 extern void *data_002A3620;
 
-void func_00159B48(char *arg0, int arg1)
+void AI_Boss_Slot1_00159B48(char *arg0, int arg1)
 {
     *(void **)(arg0 + 0x9C) = &data_002A3620;
     void *p1E4 = *(void **)(arg0 + 0x1E4);
@@ -266,7 +266,7 @@ void func_00159B48(char *arg0, int arg1)
     (*(UnkObj161708 **)(arg0 + 0x1E0))->Destroy161708();
     func_0011A820(*(void **)(arg0 + 0x15C));
     func_00198B30(*(int *)(arg0 + 0x20C));
-    func_00151608(*(void **)(arg0 + 0x210));
+    ActionMemFree151608(*(void **)(arg0 + 0x210));
     EnvObjCleanup14FB70((EnvObj *)arg0);
     int pA0 = *(int *)(arg0 + 0xA0);
     if (pA0 != 0)

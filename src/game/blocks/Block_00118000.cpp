@@ -1,5 +1,7 @@
 #include "common/types.h"
+
 #include "common/libc.h"
+
 #include "game/UnkCommon.h"
 
 // Functions of 0x00118000..0x0011BFFF whose class and translation unit are not known yet.
@@ -25,43 +27,7 @@ struct UnkObj119120
     void *mField58;       // 0x58
 };
 
-void func_00119120(UnkObj119120 *arg0)
-{
-    PhysicsClear1F34B0(arg0->mField58, 1);
-}
-
-void func_00119140(UnkObj119120 *arg0)
-{
-    PhysicsClear1F34B0(arg0->mField58, 0);
-}
-
-void func_00119160(UnkObj119120 *arg0)
-{
-    Vec3f *src = arg0->mVec20;
-    if (src != 0)
-    {
-        UnkSub119160 *sub = arg0->mSub18;
-        Vec3f *dst = &sub->mPos10;
-        sub->mPos10.x = src->x;
-        dst->y = src->y;
-        dst->z = src->z;
-    }
-}
-
-void func_00119198(UnkObj119120 *arg0)
-{
-    Vec3f *src = arg0->mVec24;
-    if (src != 0)
-    {
-        UnkSub119160 *sub = arg0->mSub18;
-        Vec3f *dst = &sub->mPos04;
-        sub->mPos04.x = src->x;
-        dst->y = src->y;
-        dst->z = src->z;
-    }
-}
-
-void func_001BA638(void *); // 0x001BA638
+void ActionMemFree1BA638(void *); // 0x001BA638
 struct UnkObj1B8B30
 {
     void Destroy1B8B30(); // 0x001B8B30
@@ -78,25 +44,6 @@ struct UnkObj11A820
     char pad54[0x08];
     void *mPtr5C;          // 0x5C
 };
-
-void func_0011A820(void *arg0)
-{
-    UnkObj11A820 *obj = (UnkObj11A820 *)arg0;
-    for (u32 i = 0; i < 2; i++)
-    {
-        if (obj->mArr44[i] != 0)
-            MemFree1BD978(obj->mArr44[i]);
-    }
-    for (u32 i = 0; i < 3; i++)
-    {
-        if (obj->mArr1C[i] != 0)
-            func_001BA638(obj->mArr1C[i]);
-    }
-    obj->mObj50->Destroy1B8B30();
-    if (obj->mPtr5C != 0)
-        MemFree1BD978(obj->mPtr5C);
-    MemFree1BD978(obj);
-}
 
 struct UnkSub11AB_7C
 {
@@ -178,6 +125,144 @@ struct AnimModel
     int mField80;           // 0x80
     int mField84;           // 0x84
 };
+
+void ActionMemFree191E40(void *);
+
+void __builtin_delete(void *);
+
+struct UnkDtor1190B8
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual ~UnkDtor1190B8();
+};
+
+struct UnkObj1190B8
+{
+    char pad00[0x18];
+    void *mField18;
+    char pad1C[0x40];
+    UnkDtor1190B8 *mField5C;
+};
+
+#include "common/libc.h"
+
+struct UnkObj11A940
+{
+    f32 mProb00[20];
+    int mCount50[5];
+    char pad64[0x14];
+    int mItems78[1];
+};
+
+extern "C" int GetField44__10UnkAnim1B8(int);
+
+extern "C" int GetFieldC__12UnkObj196000(int);
+
+void func_001B7128(int, int, int, int); // 0x001B7128
+void func_001B8408(int, f32); // 0x001B8408
+void func_001BA680(int, int, int, int); // 0x001BA680
+
+struct UnkObj119210
+{
+    int mField00;
+    int mField04;
+    char pad_08[0x8];
+    int mField10;
+    char pad_14[0x8];
+    int mField1C;
+    char pad_20[0x18];
+    int mField38;
+    int mField3C;
+    int mField40;
+    int mArr44[2];
+    char pad_4C[0x4];
+    int mField50;
+    f32 mField54;
+    char pad_58[0x14];
+    f32 mField6C;
+    char pad_70[0xC];
+    f32 mField7C;
+};
+
+int HashStringCRC32(const char *);
+
+void func_0011AB00(void *, u32, int, int, int);
+
+void func_001190B8(UnkObj1190B8 *arg0, int arg1)
+{
+    ActionMemFree191E40(arg0->mField18);
+    if (arg0->mField5C != 0)
+        delete arg0->mField5C;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+void ActionPhysicsClear119120(UnkObj119120 *arg0)
+{
+    PhysicsClear1F34B0(arg0->mField58, 1);
+}
+
+void ActionPhysicsClear119140(UnkObj119120 *arg0)
+{
+    PhysicsClear1F34B0(arg0->mField58, 0);
+}
+
+void func_00119160(UnkObj119120 *arg0)
+{
+    Vec3f *src = arg0->mVec20;
+    if (src != 0)
+    {
+        UnkSub119160 *sub = arg0->mSub18;
+        Vec3f *dst = &sub->mPos10;
+        sub->mPos10.x = src->x;
+        dst->y = src->y;
+        dst->z = src->z;
+    }
+}
+
+void func_00119198(UnkObj119120 *arg0)
+{
+    Vec3f *src = arg0->mVec24;
+    if (src != 0)
+    {
+        UnkSub119160 *sub = arg0->mSub18;
+        Vec3f *dst = &sub->mPos04;
+        sub->mPos04.x = src->x;
+        dst->y = src->y;
+        dst->z = src->z;
+    }
+}
+
+#ifdef NON_MATCHING
+// 46/79 diffs at 0x00119210: register/scheduling differences
+void func_00119210(UnkObj119210 *arg0, f32 dt)
+{
+    func_001B8408(arg0->mField50, arg0->mField54);
+    if (arg0->mField7C != 0.0f)
+    {
+        f32 v = arg0->mField7C - arg0->mField6C * dt;
+        arg0->mField7C = v;
+        if (v <= 0.0f)
+            arg0->mField7C = 1.0f;
+    }
+    int f4 = arg0->mField04;
+    if (f4 != 0)
+    {
+        arg0->mField40 = (arg0->mField40 + arg0->mField38) & 1;
+        int f44 = GetField44__10UnkAnim1B8(arg0->mField50);
+        if (arg0->mField1C != 0)
+            func_001BA680(arg0->mField1C, f44, arg0->mArr44[arg0->mField40], GetFieldC__12UnkObj196000(f4));
+        else
+            func_001B7128(arg0->mField10, f44, arg0->mArr44[arg0->mField40], GetFieldC__12UnkObj196000(f4));
+        arg0->mField40 = (arg0->mField40 + arg0->mField3C) & 1;
+    }
+}
+#endif
 
 #ifdef NON_MATCHING
 // 0x00119AF8: 153 of 216 diffs — register shift ($s4-$s7/$fp) and 5 insns in loops/tail.
@@ -273,46 +358,24 @@ AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
 }
 #endif
 
-void func_00191E40(void *);
-void __builtin_delete(void *);
-
-struct UnkDtor1190B8
+void func_0011A820(void *arg0)
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual ~UnkDtor1190B8();
-};
-
-struct UnkObj1190B8
-{
-    char pad00[0x18];
-    void *mField18;
-    char pad1C[0x40];
-    UnkDtor1190B8 *mField5C;
-};
-
-void func_001190B8(UnkObj1190B8 *arg0, int arg1)
-{
-    func_00191E40(arg0->mField18);
-    if (arg0->mField5C != 0)
-        delete arg0->mField5C;
-    if (arg1 & 1)
-        __builtin_delete(arg0);
+    UnkObj11A820 *obj = (UnkObj11A820 *)arg0;
+    for (u32 i = 0; i < 2; i++)
+    {
+        if (obj->mArr44[i] != 0)
+            MemFree1BD978(obj->mArr44[i]);
+    }
+    for (u32 i = 0; i < 3; i++)
+    {
+        if (obj->mArr1C[i] != 0)
+            ActionMemFree1BA638(obj->mArr1C[i]);
+    }
+    obj->mObj50->Destroy1B8B30();
+    if (obj->mPtr5C != 0)
+        MemFree1BD978(obj->mPtr5C);
+    MemFree1BD978(obj);
 }
-
-#include "common/libc.h"
-
-struct UnkObj11A940
-{
-    f32 mProb00[20];
-    int mCount50[5];
-    char pad64[0x14];
-    int mItems78[1];
-};
 
 #ifdef NON_MATCHING
 // 5/57 diffs at 0x0011A940: operand order on +0x50 and +0x78 pointer arithmetic
@@ -332,63 +395,6 @@ int func_0011A940(UnkObj11A940 *arg0, int arg1)
     return 0;
 }
 #endif
-
-extern "C" int GetField44__10UnkAnim1B8(int);
-extern "C" int GetFieldC__12UnkObj196000(int);
-void func_001B7128(int, int, int, int); // 0x001B7128
-void func_001B8408(int, f32); // 0x001B8408
-void func_001BA680(int, int, int, int); // 0x001BA680
-
-struct UnkObj119210
-{
-    int mField00;
-    int mField04;
-    char pad_08[0x8];
-    int mField10;
-    char pad_14[0x8];
-    int mField1C;
-    char pad_20[0x18];
-    int mField38;
-    int mField3C;
-    int mField40;
-    int mArr44[2];
-    char pad_4C[0x4];
-    int mField50;
-    f32 mField54;
-    char pad_58[0x14];
-    f32 mField6C;
-    char pad_70[0xC];
-    f32 mField7C;
-};
-
-#ifdef NON_MATCHING
-// 46/79 diffs at 0x00119210: register/scheduling differences
-void func_00119210(UnkObj119210 *arg0, f32 dt)
-{
-    func_001B8408(arg0->mField50, arg0->mField54);
-    if (arg0->mField7C != 0.0f)
-    {
-        f32 v = arg0->mField7C - arg0->mField6C * dt;
-        arg0->mField7C = v;
-        if (v <= 0.0f)
-            arg0->mField7C = 1.0f;
-    }
-    int f4 = arg0->mField04;
-    if (f4 != 0)
-    {
-        arg0->mField40 = (arg0->mField40 + arg0->mField38) & 1;
-        int f44 = GetField44__10UnkAnim1B8(arg0->mField50);
-        if (arg0->mField1C != 0)
-            func_001BA680(arg0->mField1C, f44, arg0->mArr44[arg0->mField40], GetFieldC__12UnkObj196000(f4));
-        else
-            func_001B7128(arg0->mField10, f44, arg0->mArr44[arg0->mField40], GetFieldC__12UnkObj196000(f4));
-        arg0->mField40 = (arg0->mField40 + arg0->mField3C) & 1;
-    }
-}
-#endif
-
-int HashStringCRC32(const char *);
-void func_0011AB00(void *, u32, int, int, int);
 
 #ifdef NON_MATCHING
 // 6/54 diffs at 0x0011AA28: scheduler reorders 0x11C store before 0x51C..0xC8

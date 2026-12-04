@@ -42,12 +42,12 @@ u8 *read_sleb128(u8 *arg0, s32 *arg1)
     return p;
 }
 
-void func_00228FB8()
+void Nop228FB8()
 {
 
 }
 
-void func_002297C0()
+void Nop2297C0()
 {
 
 }
@@ -190,7 +190,7 @@ int func_0022AC78()
     return *func_00229040();
 }
 
-void func_0022ACF8()
+void ActionFree22ACF8()
 {
     free();
 }

@@ -35,7 +35,7 @@ void IVP_U_Active_Value::Dtor202CF8(int flags)
     void *p = mName00;
     if (p != 0)
     {
-        func_0020A0E8(p);
+        ActionFree20A0E8(p);
         mName00 = 0;
     }
     if (flags & 1)
@@ -85,7 +85,7 @@ void IVP_U_Active_Float::Dtor202E28(int flags)
     {
         if (d != 0)
         {
-            func_0020A0E8(d);
+            ActionFree20A0E8(d);
         }
         v->mData = 0;
         mVec0C.mCap = 0;
@@ -95,7 +95,7 @@ void IVP_U_Active_Float::Dtor202E28(int flags)
     VptrAt(this, 8) = data_002AC6D8;
     if (p != 0)
     {
-        func_0020A0E8(p);
+        ActionFree20A0E8(p);
         mName00 = 0;
     }
     if (flags & 1)
@@ -113,7 +113,7 @@ void IVP_U_Active_Int::Dtor202EC8(int flags)
     {
         if (d != 0)
         {
-            func_0020A0E8(d);
+            ActionFree20A0E8(d);
         }
         v->mData = 0;
         mVec0C.mCap = 0;
@@ -123,7 +123,7 @@ void IVP_U_Active_Int::Dtor202EC8(int flags)
     VptrAt(this, 8) = data_002AC6D8;
     if (p != 0)
     {
-        func_0020A0E8(p);
+        ActionFree20A0E8(p);
         mName00 = 0;
     }
     if (flags & 1)
@@ -142,7 +142,7 @@ void IVP_U_Active_Terminal_Double::Dtor201D58(int flags)
     {
         if (d != 0)
         {
-            func_0020A0E8(d);
+            ActionFree20A0E8(d);
         }
         v->mData = 0;
         mVec0C.mCap = 0;
@@ -152,7 +152,7 @@ void IVP_U_Active_Terminal_Double::Dtor201D58(int flags)
     VptrAt(this, 8) = data_002AC6D8;
     if (p != 0)
     {
-        func_0020A0E8(p);
+        ActionFree20A0E8(p);
         mName00 = 0;
     }
     if (flags & 1)
@@ -171,7 +171,7 @@ void IVP_U_Active_Terminal_Int::Dtor201E08(int flags)
     {
         if (d != 0)
         {
-            func_0020A0E8(d);
+            ActionFree20A0E8(d);
         }
         v->mData = 0;
         mVec0C.mCap = 0;
@@ -181,7 +181,7 @@ void IVP_U_Active_Terminal_Int::Dtor201E08(int flags)
     VptrAt(this, 8) = data_002AC6D8;
     if (p != 0)
     {
-        func_0020A0E8(p);
+        ActionFree20A0E8(p);
         mName00 = 0;
     }
     if (flags & 1)
@@ -234,7 +234,7 @@ void IVP_U_Active_Value_Manager::Slot2()
 extern char data_002AC5E0[];
 extern char data_002AC5F8[];
 
-void func_001FF408(IVP_U_Active_Float *arg0, int arg1)
+void IVP_U_Active_Sine_Slot1_001FF408(IVP_U_Active_Float *arg0, int arg1)
 {
     void *listener = (char *)arg0 + 0x20;
     VptrAt(arg0, 0x20) = data_002AC5E0;
@@ -256,7 +256,7 @@ void func_001FF408(IVP_U_Active_Float *arg0, int arg1)
     if (d != arg0->mInline14)
     {
         if (d != 0)
-            func_0020A0E8(d);
+            ActionFree20A0E8(d);
         v->mData = 0;
         arg0->mVec0C.mCap = 0;
     }
@@ -265,7 +265,7 @@ void func_001FF408(IVP_U_Active_Float *arg0, int arg1)
     VptrAt(arg0, 8) = data_002AC6D8;
     if (p != 0)
     {
-        func_0020A0E8(p);
+        ActionFree20A0E8(p);
         arg0->mName00 = 0;
     }
     if (arg1 & 1)
@@ -301,7 +301,7 @@ static inline void DtorActiveFloat1Op(IVP_U_Active_Float *arg0, int arg1, char *
     if (d != arg0->mInline14)
     {
         if (d != 0)
-            func_0020A0E8(d);
+            ActionFree20A0E8(d);
         v->mData = 0;
         arg0->mVec0C.mCap = 0;
     }
@@ -310,24 +310,24 @@ static inline void DtorActiveFloat1Op(IVP_U_Active_Float *arg0, int arg1, char *
     VptrAt(arg0, 8) = data_002AC6D8;
     if (p != 0)
     {
-        func_0020A0E8(p);
+        ActionFree20A0E8(p);
         arg0->mName00 = 0;
     }
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
 
-void func_001FF598(IVP_U_Active_Float *arg0, int arg1)
+void IVP_U_Active_Square_Slot1_001FF598(IVP_U_Active_Float *arg0, int arg1)
 {
     DtorActiveFloat1Op(arg0, arg1, data_002AC5A8, data_002AC5C0);
 }
 
-void func_001FF728(IVP_U_Active_Float *arg0, int arg1)
+void IVP_U_Active_Pulse_Slot1_001FF728(IVP_U_Active_Float *arg0, int arg1)
 {
     DtorActiveFloat1Op(arg0, arg1, data_002AC570, data_002AC588);
 }
 
-void func_002005F8(IVP_U_Active_Float *arg0, int arg1)
+void IVP_U_Active_Limit_Slot1_002005F8(IVP_U_Active_Float *arg0, int arg1)
 {
     DtorActiveFloat1Op(arg0, arg1, data_002AC458, data_002AC470);
 }
@@ -369,7 +369,7 @@ static inline void DtorActiveFloat2Op(IVP_U_Active_Float *arg0, int arg1, char *
     if (d != arg0->mInline14)
     {
         if (d != 0)
-            func_0020A0E8(d);
+            ActionFree20A0E8(d);
         v->mData = 0;
         arg0->mVec0C.mCap = 0;
     }
@@ -378,29 +378,29 @@ static inline void DtorActiveFloat2Op(IVP_U_Active_Float *arg0, int arg1, char *
     VptrAt(arg0, 8) = data_002AC6D8;
     if (p != 0)
     {
-        func_0020A0E8(p);
+        ActionFree20A0E8(p);
         arg0->mName00 = 0;
     }
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
 
-void func_001FFA18(IVP_U_Active_Float *arg0, int arg1)
+void IVP_U_Active_Add_Slot1_001FFA18(IVP_U_Active_Float *arg0, int arg1)
 {
     DtorActiveFloat2Op(arg0, arg1, data_002AC538, data_002AC550);
 }
 
-void func_001FFDC0(IVP_U_Active_Float *arg0, int arg1)
+void IVP_U_Active_Sub_Slot1_001FFDC0(IVP_U_Active_Float *arg0, int arg1)
 {
     DtorActiveFloat2Op(arg0, arg1, data_002AC500, data_002AC518);
 }
 
-void func_00200008(IVP_U_Active_Float *arg0, int arg1)
+void IVP_U_Active_Add_Multiple_Slot1_00200008(IVP_U_Active_Float *arg0, int arg1)
 {
     DtorActiveFloat2Op(arg0, arg1, data_002AC4C8, data_002AC4E0);
 }
 
-void func_002003B0(IVP_U_Active_Float *arg0, int arg1)
+void IVP_U_Active_Mult_Slot1_002003B0(IVP_U_Active_Float *arg0, int arg1)
 {
     DtorActiveFloat2Op(arg0, arg1, data_002AC490, data_002AC4A8);
 }
@@ -787,7 +787,7 @@ int PrintActiveCond204A48(ActivePrint3Op *arg0)
 
 extern "C" void Dtor20D930__9IVP_VHashi(void *, int);
 
-void func_00202050(char *arg0, int arg1)
+void IVP_Active_Value_Hash_Slot2_00202050(char *arg0, int arg1)
 {
     int i = *(int *)arg0;
     *(void **)(arg0 + 0xC) = data_002AC3B0;
@@ -807,4 +807,78 @@ void func_00202050(char *arg0, int arg1)
         i--;
     }
     Dtor20D930__9IVP_VHashi(arg0, arg1);
+}
+
+class IVP_U_Active_Int;
+int Crc2020F8(int, const char **);                                        // 0x002020F8
+int func_0020DB00(int, int, int);                                         // 0x0020DB00
+IVP_U_Active_Float *func_002032F8(IVP_U_Active_Float *, const char *, f32); // 0x002032F8
+IVP_U_Active_Int *func_00203388(IVP_U_Active_Int *, const char *, int);     // 0x00203388
+
+IVP_U_Active_Float *IVP_U_Active_Value_Manager_Slot12_002029A8(char *arg0, const char *arg1, f32 arg2)
+{
+    **(const char ***)(arg0 + 0x20) = arg1;
+    int tbl = *(int *)(arg0 + 4);
+    const char **key = *(const char ***)(arg0 + 0x20);
+    IVP_U_Active_Float *res = (IVP_U_Active_Float *)func_0020DB00(tbl, (int)key, Crc2020F8(tbl, key));
+    **(const char ***)(arg0 + 0x20) = 0;
+    if (res != 0)
+        return res;
+    IVP_U_Active_Float *created = func_002032F8((IVP_U_Active_Float *)__builtin_new(0x28), arg1, arg2);
+    char *vt = *(char **)(arg0 + 0x24);
+    int delta = *(short *)(vt + 0x18);
+    void (*fn)(char *, IVP_U_Active_Float *) = *(void (**)(char *, IVP_U_Active_Float *))(vt + 0x1C);
+    fn(arg0 + delta, created);
+    return created;
+}
+
+IVP_U_Active_Float *IVP_U_Active_Value_Manager_Slot13_00202A70(char *arg0, const char *arg1, f32 arg2)
+{
+    **(const char ***)(arg0 + 0x20) = arg1;
+    int tbl = *(int *)(arg0 + 4);
+    const char **key = *(const char ***)(arg0 + 0x20);
+    int found = func_0020DB00(tbl, (int)key, Crc2020F8(tbl, key));
+    **(const char ***)(arg0 + 0x20) = 0;
+    if (found != 0)
+        return 0;
+    IVP_U_Active_Float *res = func_002032F8((IVP_U_Active_Float *)__builtin_new(0x28), arg1, arg2);
+    char *vt = *(char **)(arg0 + 0x24);
+    int delta = *(short *)(vt + 0x18);
+    void (*fn)(char *, IVP_U_Active_Float *) = *(void (**)(char *, IVP_U_Active_Float *))(vt + 0x1C);
+    fn(arg0 + delta, res);
+    return res;
+}
+
+IVP_U_Active_Int *IVP_U_Active_Value_Manager_Slot15_00202B30(char *arg0, const char *arg1, int arg2)
+{
+    **(const char ***)(arg0 + 0x20) = arg1;
+    int tbl = *(int *)(arg0 + 8);
+    const char **key = *(const char ***)(arg0 + 0x20);
+    int found = func_0020DB00(tbl, (int)key, Crc2020F8(tbl, key));
+    **(const char ***)(arg0 + 0x20) = 0;
+    if (found != 0)
+        return 0;
+    IVP_U_Active_Int *res = func_00203388((IVP_U_Active_Int *)__builtin_new(0x28), arg1, arg2);
+    char *vt = *(char **)(arg0 + 0x24);
+    int delta = *(short *)(vt + 0x28);
+    void (*fn)(char *, IVP_U_Active_Int *) = *(void (**)(char *, IVP_U_Active_Int *))(vt + 0x2C);
+    fn(arg0 + delta, res);
+    return res;
+}
+
+IVP_U_Active_Int *IVP_U_Active_Value_Manager_Slot14_00202BF0(char *arg0, const char *arg1, int arg2)
+{
+    **(const char ***)(arg0 + 0x20) = arg1;
+    int tbl = *(int *)(arg0 + 8);
+    const char **key = *(const char ***)(arg0 + 0x20);
+    IVP_U_Active_Int *res = (IVP_U_Active_Int *)func_0020DB00(tbl, (int)key, Crc2020F8(tbl, key));
+    **(const char ***)(arg0 + 0x20) = 0;
+    if (res != 0)
+        return res;
+    IVP_U_Active_Int *created = func_00203388((IVP_U_Active_Int *)__builtin_new(0x28), arg1, arg2);
+    char *vt = *(char **)(arg0 + 0x24);
+    int delta = *(short *)(vt + 0x28);
+    void (*fn)(char *, IVP_U_Active_Int *) = *(void (**)(char *, IVP_U_Active_Int *))(vt + 0x2C);
+    fn(arg0 + delta, created);
+    return created;
 }

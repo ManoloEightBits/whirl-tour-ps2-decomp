@@ -1,17 +1,5 @@
 #include "common/types.h"
 
-// Functions of 0x001EC000..0x001EFFFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
-// are literals, variables are data_<addr> in config/symbols.txt.
-
-int func_001EEBB0(int arg0)
-{
-    return arg0;
-}
-
-
 struct UnkNode1EF5F8
 {
     UnkNode1EF5F8 *mNext; // 0x00
@@ -25,20 +13,8 @@ struct UnkObj1EF5F8
     UnkNode1EF5F8 *mHead; // 0x20
 };
 
-void func_001EF5F8(UnkObj1EF5F8 *arg0)
-{
-    UnkNode1EF5F8 *node = arg0->mHead;
-    if (node != 0)
-    {
-        do
-        {
-            node->mField40 = 0;
-            node = node->mNext;
-        } while (node != 0);
-    }
-}
-
 struct UnkObj20DDB0;
+
 void func_0020DDB0(UnkObj20DDB0 *, int); // 0x0020DDB0
 
 extern "C" void func_001EF7A8(UnkObj20DDB0 *arg0, int arg1)
@@ -60,17 +36,6 @@ struct UnkObj1EF3C0
     char pad00[0x18];
     UnkVec20D0B0 mVec18; // 0x18
 };
-
-void func_001EF3C0(UnkObj1EF3C0 *arg0, int arg1)
-{
-    UnkVec20D0B0 *v = &arg0->mVec18;
-    if (v->mCount >= v->mCap)
-    {
-        func_0020D0B0(v);
-    }
-    v->mData[v->mCount] = arg1;
-    v->mCount = v->mCount + 1;
-}
 
 struct UnkObj1EF620Elem
 {
@@ -97,19 +62,6 @@ struct UnkObj1EF620
     int mField20; // 0x20
 };
 
-UnkObj1EF620List *func_001DA0E0(int, int); // 0x001DA0E0
-
-void func_001EF620(UnkObj1EF620 *arg0, int arg1)
-{
-    UnkObj1EF620List *l = func_001DA0E0(arg1, arg0->mField20);
-    int i = l->mCount - 1;
-    while (i >= 0)
-    {
-        l->mData[i]->mField40->mField54 = 0;
-        i--;
-    }
-}
-
 void func_001D7520(void *); // 0x001D7520
 
 struct UnkObj1EF428
@@ -118,35 +70,15 @@ struct UnkObj1EF428
     unsigned char mField70; // 0x70
 };
 
-void func_001EF428(void *arg0, UnkObj1EF428 *arg1)
-{
-    if (arg1->mField70 < 8)
-    {
-        func_001D7520(arg1);
-    }
-}
-
 struct UnkObj1EF5B0
 {
     char pad00[0x18];
     UnkVec20D0B0 mVec18; // 0x18
 };
 
-int func_001EF5B0(UnkObj1EF5B0 *arg0, int arg1)
-{
-    UnkVec20D0B0 *v = &arg0->mVec18;
-    int i = v->mCount - 1;
-    while (i >= 0)
-    {
-        if (v->mData[i] == arg1)
-            return 1;
-        i--;
-    }
-    return 0;
-}
-
 int func_001E1FA0(void *, void *); // 0x001E1FA0
 struct UnkObj1EF5B0;
+
 int func_001EF5B0(UnkObj1EF5B0 *, int); // 0x001EF5B0
 void func_0020D0B0(void *); // 0x0020D0B0
 
@@ -192,6 +124,36 @@ struct UnkObj1EF458
     UnkSub1EF458_20 *mSub20;
 };
 
+// Functions of 0x001EC000..0x001EFFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+int func_001EEBB0(int arg0)
+{
+    return arg0;
+}
+
+void func_001EF3C0(UnkObj1EF3C0 *arg0, int arg1)
+{
+    UnkVec20D0B0 *v = &arg0->mVec18;
+    if (v->mCount >= v->mCap)
+    {
+        func_0020D0B0(v);
+    }
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+}
+
+void func_001EF428(void *arg0, UnkObj1EF428 *arg1)
+{
+    if (arg1->mField70 < 8)
+    {
+        func_001D7520(arg1);
+    }
+}
+
 void func_001EF458(UnkObj1EF458 *arg0, UnkArg1EF458 *arg1, UnkElem1EF458 *arg2)
 {
     UnkVec1EF458 *v0 = &arg0->mVec08;
@@ -215,5 +177,44 @@ void func_001EF458(UnkObj1EF458 *arg0, UnkArg1EF458 *arg1, UnkElem1EF458 *arg2)
                 v1->mCount02++;
             }
         }
+    }
+}
+
+int func_001EF5B0(UnkObj1EF5B0 *arg0, int arg1)
+{
+    UnkVec20D0B0 *v = &arg0->mVec18;
+    int i = v->mCount - 1;
+    while (i >= 0)
+    {
+        if (v->mData[i] == arg1)
+            return 1;
+        i--;
+    }
+    return 0;
+}
+
+void func_001EF5F8(UnkObj1EF5F8 *arg0)
+{
+    UnkNode1EF5F8 *node = arg0->mHead;
+    if (node != 0)
+    {
+        do
+        {
+            node->mField40 = 0;
+            node = node->mNext;
+        } while (node != 0);
+    }
+}
+
+UnkObj1EF620List *func_001DA0E0(int, int); // 0x001DA0E0
+
+void func_001EF620(UnkObj1EF620 *arg0, int arg1)
+{
+    UnkObj1EF620List *l = func_001DA0E0(arg1, arg0->mField20);
+    int i = l->mCount - 1;
+    while (i >= 0)
+    {
+        l->mData[i]->mField40->mField54 = 0;
+        i--;
     }
 }

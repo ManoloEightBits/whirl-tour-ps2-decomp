@@ -13,7 +13,7 @@ void func_001957F0()
     func_001974D8();
 }
 
-void func_00195A10(void *arg0)
+void ActionMemFree195A10(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -34,7 +34,7 @@ void func_001962D0()
 {
 }
 
-void func_00196410(void *arg0)
+void ActionMemFree196410(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -53,7 +53,7 @@ int func_00196648(int arg0)
     return ((arg0 - 1) * 0xC) + 0x10;
 }
 
-int func_00196D80()
+int Return0_196D80()
 {
     return 0;
 }

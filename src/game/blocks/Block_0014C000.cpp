@@ -322,7 +322,7 @@ struct UnkObj14C128
 
 void func_001982D0(int, int);      // 0x001982D0
 void Release198F38(void *);       // 0x00198F38
-void func_00191E40(void *);       // 0x00191E40
+void ActionMemFree191E40(void *);       // 0x00191E40
 void ArrayDestroy1BB168(int);     // 0x001BB168
 void CleanupDialog1309E0(void *); // 0x001309E0
 void FreeMem14CAC8(void *);       // 0x0014CAC8
@@ -331,7 +331,7 @@ void func_0014C128(UnkObj14C128 *arg0)
 {
     func_001982D0(arg0->mField98->mField1C, 0);
     Release198F38(arg0->mFieldA0);
-    func_00191E40(arg0->mField9C);
+    ActionMemFree191E40(arg0->mField9C);
     ArrayDestroy1BB168(arg0->mFieldC0);
     ArrayDestroy1BB168(arg0->mFieldBC);
     CleanupDialog1309E0(arg0->mFieldCC);
@@ -454,7 +454,7 @@ void func_0014EAF8(UnkObj14EAF8 *arg0, int arg1)
 int func_0014C910(int *, int *); // 0x0014C910
 extern "C" void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 
-void func_0014C940(void *arg0)
+void ActionQsort14C940(void *arg0)
 {
     qsort((char *)arg0 + 0x14, 0xB, 0xC, (int (*)(const void *, const void *))func_0014C910);
 }
@@ -1005,3 +1005,83 @@ void *func_0014CDC0(int arg0)
     }
     return p;
 }
+
+void func_0014F960(char *arg0, int, const Vec3f *arg2, int arg3)
+{
+    int *info = (int *)Action182F88(arg3);
+    if (info != 0)
+    {
+        SoundEffect *sp0 = new SoundEffect(info[1], arg2, 0, *(f32 *)&info[2], 1.0f, 1.0f);
+        if (sp0 != 0)
+        {
+            if (info[0] != 0)
+                sp0->mFlags2C |= 2;
+            sp0->Start1419A0(0);
+            ArrayPushBack1BB250(*(int *)(arg0 + 0xB8), (int *)&sp0);
+            func_00126620(arg3, (int)sp0, (int)func_0014F918, 0);
+        }
+    }
+}
+
+struct UnkObj14F298
+{
+    char pad00[0x14];
+    void *mField14; // 0x14
+    char pad18[0x50];
+    int mField68; // 0x68
+    int mField6C; // 0x6C
+    char pad70[0x10];
+};
+
+struct UnkMgr14F298
+{
+    char pad00[0x9C];
+    int mCount9C; // 0x9C
+    UnkObj14F298 *mPoolA0; // 0xA0
+};
+
+extern int CallIfSet14F128__17UnkCallback14F128iii[];
+extern int Method152498__12UnkObj152498[];
+extern "C" {
+void *memset(void *, int, unsigned int);
+void *__builtin_new(unsigned int);
+void func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(UnkObj14F298 *, int *);
+int func_0016F768(void *, int, int, int, int);
+void func_0016F8D0__FPv(int, int);
+void func_001F1E40(int, int);
+void func_001F3470__FP22IVP_Real_Object_Fields(int);
+void func_00126620__Fiiii(int, UnkObj14F298 *, int *, int);
+}
+int func_00184E28(int, int, int *);
+void func_001F48A0(int);
+
+#ifdef NON_MATCHING
+// 5/67 diffs: $v0/$v1 register swap on arg0->mCount9C++ in pool indexing.
+UnkObj14F298 *func_0014F298(UnkMgr14F298 *arg0, int *arg1)
+{
+    int sp[3];
+    UnkObj14F298 *obj = &arg0->mPoolA0[arg0->mCount9C++];
+    if (obj != 0)
+    {
+        func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(obj, arg1);
+        int phys = 0;
+        int field68 = obj->mField68;
+        memset(sp, 0, 0xC);
+        if (func_00184E28(*arg1, 3, sp) != 0)
+        {
+            phys = func_0016F768(__builtin_new(0x58), field68, sp[0], sp[1], sp[2]);
+            func_0016F8D0__FPv(phys, 0);
+            func_001F48A0(field68);
+            func_001F1E40(field68, 0);
+            func_001F3470__FP22IVP_Real_Object_Fields(field68);
+        }
+        obj->mField6C = phys;
+        if (phys != 0)
+        {
+            func_00126620__Fiiii(*arg1, obj, CallIfSet14F128__17UnkCallback14F128iii, 0);
+            obj->mField14 = Method152498__12UnkObj152498;
+        }
+    }
+    return obj;
+}
+#endif

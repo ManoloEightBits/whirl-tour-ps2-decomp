@@ -1,5 +1,28 @@
 #include "game/AI_Race.h"
 
+struct UnkObj125CD8
+{
+    ~UnkObj125CD8();                        // 0x00125CD8
+};
+
+void ActionMemFree1BC318(void *);                 // 0x001BC318
+void func_001BDCA0(void *);                 // 0x001BDCA0
+void MemFree1BD978(void *);                 // 0x001BD978
+void func_00141950(void *, int);            // 0x00141950
+
+AI_Race::~AI_Race()
+{
+    if (mField148 != 0)
+        delete (UnkObj125CD8 *)mField148;
+    ActionMemFree1BC318((void *)mFieldDC);
+    func_001BDCA0((void *)mFieldF4);
+    func_001BDCA0((void *)mFieldB0);
+    MemFree1BD978(mField118);
+    MemFree1BD978(mField114);
+    if (mField144 != 0)
+        func_00141950(mField144, 3);
+}
+
 int ArrayGetCount1BB0D0(void *list);          // 0x001BB0D0: number of elements
 void *ArrayGetElement1BB098(void *list, int i); // 0x001BB098: element i
 
@@ -89,14 +112,6 @@ int AI_Race::GetFieldCC()
 void AI_Race::SetFieldCC(int v)
 {
     mFieldCC = v;
-}
-
-void AI_Race::VirtSlot3()
-{
-}
-
-void AI_Race::VirtSlot4()
-{
 }
 
 Vec3f *AI_Race::GetPosition()
@@ -244,24 +259,8 @@ void AI_Race::SubFieldD8(f32 v)
     mFieldD8 -= v;
 }
 
-void AI_Race::Action122EC8()
+void AI_Race::VirtSlot3()
 {
-    func_00122EC8(mPlayer110);
-}
-
-void AI_Race::Action10B198()
-{
-    func_0010B198();
-}
-
-void AI_Race::Action10BE90()
-{
-    func_0010BE90(mStateC8);
-}
-
-void AI_Race::Action10BF08()
-{
-    func_0010BF08(mStateCA);
 }
 
 void AI_Race::func_0010BC20()
@@ -274,11 +273,35 @@ void AI_Race::func_0010BC20()
     }
 }
 
+void AI_Race::Action122EC8()
+{
+    func_00122EC8(mPlayer110);
+}
+
+void AI_Race::Action10B198()
+{
+    func_0010B198();
+}
+
+void AI_Race::VirtSlot4()
+{
+}
+
+void AI_Race::Action10BE90()
+{
+    func_0010BE90(mStateC8);
+}
+
 void *AI_Race::func_0010BE90(int i)
 {
     if (i >= ArrayGetCount1BB0D0(mListC4))
         return 0;
     return ArrayGetElement1BB098(mListC4, i);
+}
+
+void AI_Race::Action10BF08()
+{
+    func_0010BF08(mStateCA);
 }
 
 void *AI_Race::func_0010BF08(int i)
@@ -302,27 +325,4 @@ void UnkPtrList10C058::Destroy()
 {
     mArray00->Destroy();
     mArray00 = NULL;
-}
-
-struct UnkObj125CD8
-{
-    ~UnkObj125CD8();                        // 0x00125CD8
-};
-
-void func_001BC318(void *);                 // 0x001BC318
-void func_001BDCA0(void *);                 // 0x001BDCA0
-void MemFree1BD978(void *);                 // 0x001BD978
-void func_00141950(void *, int);            // 0x00141950
-
-AI_Race::~AI_Race()
-{
-    if (mField148 != 0)
-        delete (UnkObj125CD8 *)mField148;
-    func_001BC318((void *)mFieldDC);
-    func_001BDCA0((void *)mFieldF4);
-    func_001BDCA0((void *)mFieldB0);
-    MemFree1BD978(mField118);
-    MemFree1BD978(mField114);
-    if (mField144 != 0)
-        func_00141950(mField144, 3);
 }

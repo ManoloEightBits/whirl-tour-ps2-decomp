@@ -1,5 +1,7 @@
 #include "common/types.h"
+
 #include "common/libc.h"
+
 #include "game/IVP_Constraint.h"
 
 // IVP library TU (0x00228168..0x0022856F): IVP_Constraint.
@@ -7,6 +9,7 @@
 extern char data_002AE268[]; // vtable of IVP_Constraint
 
 struct UnkObj228260;
+
 void func_001F8720(int, UnkObj228260 *); // 0x001F8720
 
 struct UnkSub228260_C_C
@@ -27,21 +30,6 @@ struct UnkInner228250
     int mField0C;
 };
 
-void IVP_Constraint::Slot1(void *)
-{
-    delete this;
-}
-
-void IVP_Constraint::Method228260()
-{
-    int flags = mFlags04;
-    if (!(flags & 3))
-    {
-        mFlags04 = (flags & ~3) | 1;
-        func_001F8720((*(UnkSub228260_C **)mVec08.mData)->mSub0C->mField90, (UnkObj228260 *)this);
-    }
-}
-
 int IVP_Constraint::Slot6()
 {
     return 0x195;
@@ -52,9 +40,40 @@ void *IVP_Constraint::Slot3()
     return (char *)this + 8;
 }
 
+void IVP_Constraint::Slot1(void *)
+{
+    delete this;
+}
+
+IVP_Constraint *IVP_Constraint::Init228200()
+{
+    SmallVec *v = &mVec08;
+    VptrAt(this, 0) = data_002AE268;
+    v->mData = &v->mInline;
+    v->mCap = 2;
+    v->mSize = 0;
+    mFlags04 = (mFlags04 & ~3) | 1;
+    return this;
+}
+
 f32 IVP_Constraint::Slot2()
 {
     return 1.0f;
+}
+
+int IVP_Constraint::Method228250()
+{
+    return (*(UnkInner228250 **)mVec08.mData)->mField0C;
+}
+
+void IVP_Constraint::Method228260()
+{
+    int flags = mFlags04;
+    if (!(flags & 3))
+    {
+        mFlags04 = (flags & ~3) | 1;
+        func_001F8720((*(UnkSub228260_C **)mVec08.mData)->mSub0C->mField90, (UnkObj228260 *)this);
+    }
 }
 
 void IVP_Constraint::ChangeFixingPoint_Slot8()
@@ -135,20 +154,4 @@ void IVP_Constraint::Reposition_Slot22()
 void IVP_Constraint::Reposition_Slot23()
 {
     printf("You are repositioning a constraint which does not exist.\n");
-}
-
-int IVP_Constraint::Method228250()
-{
-    return (*(UnkInner228250 **)mVec08.mData)->mField0C;
-}
-
-IVP_Constraint *IVP_Constraint::Init228200()
-{
-    SmallVec *v = &mVec08;
-    VptrAt(this, 0) = data_002AE268;
-    v->mData = &v->mInline;
-    v->mCap = 2;
-    v->mSize = 0;
-    mFlags04 = (mFlags04 & ~3) | 1;
-    return this;
 }

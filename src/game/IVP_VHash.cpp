@@ -1,4 +1,5 @@
 #include "common/types.h"
+
 #include "game/IVP_VHash.h"
 
 // IVP library TU (0x0020D6xx..0x0020DExx): IVP_VHash, the base of the library's hash tables.
@@ -35,18 +36,10 @@ void IVP_VHash::Free20D840()
 {
     if (((unsigned char *)this)[7] == 0 && mTable08 != 0)
     {
-        func_0020A0E8(mTable08);
+        ActionFree20A0E8(mTable08);
         mTable08 = 0;
     }
     mMask00 = -1;
-}
-
-void IVP_VHash::ClearUsedBits20D9A0()
-{
-    for (int i = mMask00; i >= 0; i--)
-    {
-        ((UnkEntry20D6E0 *)mTable08)[i].mKey00 &= 0x7FFFFFFF;
-    }
 }
 
 void IVP_VHash::Dtor20D930(int flags)
@@ -57,12 +50,20 @@ void IVP_VHash::Dtor20D930(int flags)
         void *p = mTable08;
         if (p != 0)
         {
-            func_0020A0E8(p);
+            ActionFree20A0E8(p);
             mTable08 = 0;
         }
     }
     if (flags & 1)
     {
         __builtin_delete(this);
+    }
+}
+
+void IVP_VHash::ClearUsedBits20D9A0()
+{
+    for (int i = mMask00; i >= 0; i--)
+    {
+        ((UnkEntry20D6E0 *)mTable08)[i].mKey00 &= 0x7FFFFFFF;
     }
 }

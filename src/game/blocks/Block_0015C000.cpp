@@ -30,7 +30,7 @@ void func_0015F438()
     func_0015F458();
 }
 
-int func_0015F578()
+int Return0_15F578()
 {
     return 0;
 }

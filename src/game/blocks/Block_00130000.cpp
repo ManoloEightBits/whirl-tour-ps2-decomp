@@ -1,16 +1,149 @@
 #include "common/types.h"
+
 #include "common/libc.h"
+
 #include "game/FEScreen.h"
+
 #include "game/GameCtx.h"
 
-// Functions of 0x00130000..0x00133FFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-void MemFree1BD978(void *); // 0x001BD978
-
-void CleanupDialog1309E0(void *arg0)
+// UnkObj130AC0 (0x00130AC0..0x00130AC8): no RTTI; its layout is the fields these methods use.
+struct UnkObj130AC0
 {
-    MemFree1BD978(arg0);
+    char field_0x0[0x18];
+    int mField18;              // 0x18
+    int mField1C;              // 0x1C
+
+    void SetField18(int v); // 0x00130AC0
+    void SetField1C(int v); // 0x00130AC8
+};
+
+// Matched from the second m2c sweep (globals, switch tables): strings and float constants are
+// literals, variables are data_<addr> in config/symbols.txt.
+
+extern int data_0025E1A0;
+
+extern int data_0025E1A4;
+
+FESub08::~FESub08()
+{
+}
+
+struct UnkObj131320
+{
+    char pad00[0x28];
+    int mField28;         // 0x28
+    void *mField2C;       // 0x2C
+    char pad30[0x0C];
+    char mField3C[0x40];  // 0x3C
+    f32 mField7C;         // 0x7C
+    char pad80[0x4A4];
+    char mBuf524[0x100];  // 0x524
+    char mBuf624[0x100];  // 0x624
+    char mBuf724[0x100];  // 0x724
+};
+
+extern "C" void func_00130030();  // 0x00130030
+int func_001BC9D0(void *, int);    // 0x001BC9D0
+
+void func_001300F8()
+{
+    if (data_0025E1A0 == 0)
+    {
+        data_0025E1A0 = func_001BC9D0((void *)func_00130030, 0);
+    }
+}
+
+struct UnkObj130938
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+    int mField10;
+    int mField14;
+    int mField18;
+    int mField1C;
+};
+
+struct UnkElem130B50
+{
+    int mFlags00; // 0x00
+    char pad04[0x0C];
+};
+
+struct UnkObj130B50
+{
+    char pad00[0x10];
+    UnkElem130B50 *mArr10; // 0x10
+};
+
+struct UnkEntry130090
+{
+    int mField00;     // 0x00
+    int mField04;     // 0x04
+    int mField08;     // 0x08
+    int mCount0C;     // 0x0C
+    int mArr10[0x20]; // 0x10..0x8C
+    int mField90;     // 0x90
+    int mField94;     // 0x94
+};
+
+extern UnkEntry130090 data_002B11E8[];
+
+extern int data_0025E1A4;
+
+struct UnkObj102D68;
+
+struct UnkElem102D68;
+
+extern "C" void *__builtin_new(unsigned int);
+
+int *FindPickupDef(const char *);
+
+void func_00102D68(UnkObj102D68 *, UnkElem102D68 *, int);
+
+int func_001033E0(void *, int *, int, int *, int, int, u16);
+
+int func_00106918(void *, int *, int, int *, int, int, int, f32);
+
+int func_001263D0(int);
+
+int Action182F88(int);
+
+void func_00130008()
+{
+    data_0025E1A4 = 0;
+}
+
+void func_00130018()
+{
+    data_0025E1A4 = 0;
+    data_0025E1A0 = 0;
+}
+
+void func_00130050(UnkEntry130090 *arg0, int arg1, int arg2, int arg3, const int *arg4, int arg5, int arg6)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = 0;
+    arg0->mCount0C = arg3;
+    for (int i = 0; i < arg3; i++)
+        arg0->mArr10[i] = arg4[i];
+    arg0->mField90 = arg5;
+    arg0->mField94 = arg6;
+}
+
+void func_00130090(int arg0, int arg1, int arg2, const int *arg3, int arg4, int arg5)
+{
+    UnkEntry130090 *e = &data_002B11E8[data_0025E1A4++];
+    e->mField00 = arg0;
+    e->mField04 = arg1;
+    e->mField08 = 0;
+    e->mCount0C = arg2;
+    for (int i = 0; i < arg2; i++)
+        e->mArr10[i] = arg3[i];
+    e->mField90 = arg4;
+    e->mField94 = arg5;
 }
 
 int FESub08::Method130608()
@@ -36,16 +169,46 @@ int FESub08::Method130750()
     return mField88 & 1;
 }
 
-// UnkObj130AC0 (0x00130AC0..0x00130AC8): no RTTI; its layout is the fields these methods use.
-struct UnkObj130AC0
+void func_00130938(UnkObj130938 *arg0, int a1, int a2, int a3, int a4, int a5)
 {
-    char field_0x0[0x18];
-    int mField18;              // 0x18
-    int mField1C;              // 0x1C
+    arg0->mField00 = a1;
+    arg0->mField04 = a2;
+    arg0->mField0C = a3;
+    arg0->mField10 = a4;
+    arg0->mField14 = a5;
+    arg0->mField08 = 0;
+    arg0->mField18 = 0;
+    arg0->mField1C = 0;
+}
 
-    void SetField18(int v); // 0x00130AC0
-    void SetField1C(int v); // 0x00130AC8
-};
+void *MemAlloc1BD958(int); // 0x001BD958
+
+UnkObj130938 *CreateDialog130960(int arg0, int arg1, int arg2, void *arg3, int arg4)
+{
+    UnkObj130938 *obj = (UnkObj130938 *)MemAlloc1BD958(0x20);
+    if (obj != 0)
+    {
+        obj->mField00 = arg0;
+        obj->mField04 = arg1;
+        obj->mField0C = arg2;
+        obj->mField10 = (int)arg3;
+        obj->mField14 = arg4;
+        obj->mField08 = 0;
+        obj->mField18 = 0;
+        obj->mField1C = 0;
+    }
+    return obj;
+}
+
+// Functions of 0x00130000..0x00133FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+void MemFree1BD978(void *); // 0x001BD978
+
+void CleanupDialog1309E0(void *arg0)
+{
+    MemFree1BD978(arg0);
+}
 
 void UnkObj130AC0::SetField18(int v)
 {
@@ -57,40 +220,49 @@ void UnkObj130AC0::SetField1C(int v)
     mField1C = v;
 }
 
-// Matched from the second m2c sweep (globals, switch tables): strings and float constants are
-// literals, variables are data_<addr> in config/symbols.txt.
-
-extern int data_0025E1A0;
-extern int data_0025E1A4;
-
-void func_00130008()
+void func_00130B50(UnkObj130B50 *arg0, int arg1)
 {
-    data_0025E1A4 = 0;
+    arg0->mArr10[arg1].mFlags00 &= ~2;
 }
 
-void func_00130018()
+#ifdef NON_MATCHING
+// 67/97 diffs (arg0/off register allocation and inlined field loads)
+void func_00131018(char *arg0, int arg1)
 {
-    data_0025E1A4 = 0;
-    data_0025E1A0 = 0;
+    int off = arg1 * 0x58 + 0xD74;
+    if (strcmp(**(char ***)(arg0 + 8) + off, "") != 0)
+    {
+        int *def20 = FindPickupDef(**(char ***)(arg0 + 8) + off + 0x20);
+        if (def20 != 0)
+        {
+            int a2 = Action182F88(*def20);
+            if (a2 != 0)
+            {
+                int *def0 = FindPickupDef(**(char ***)(arg0 + 8) + off);
+                if (def0 != 0)
+                {
+                    int a5 = func_001263D0(*(int *)(**(char ***)(arg0 + 8) + off + 0x40));
+                    if (a5 != 0)
+                    {
+                        int obj;
+                        if (*(u16 *)(**(char ***)(arg0 + 8) + off + 0x44) & 0x80)
+                        {
+                            obj = func_001033E0(__builtin_new(0x1A0), def20, a2, def0, *(int *)(arg0 + 0x14), a5, *(u16 *)(**(char ***)(arg0 + 8) + off + 0x46));
+                        }
+                        else
+                        {
+                            char *base = **(char ***)(arg0 + 8) + off;
+                            obj = func_00106918(__builtin_new(0x1A0), def20, a2, def0, *(int *)(arg0 + 0x14), a5, (int)(base + 0x48), *(f32 *)(base + 0x54));
+                        }
+                        if (obj != 0)
+                            func_00102D68(*(UnkObj102D68 **)(arg0 + 0xC), (UnkElem102D68 *)obj, 3);
+                    }
+                }
+            }
+        }
+    }
 }
-
-FESub08::~FESub08()
-{
-}
-
-struct UnkObj131320
-{
-    char pad00[0x28];
-    int mField28;         // 0x28
-    void *mField2C;       // 0x2C
-    char pad30[0x0C];
-    char mField3C[0x40];  // 0x3C
-    f32 mField7C;         // 0x7C
-    char pad80[0x4A4];
-    char mBuf524[0x100];  // 0x524
-    char mBuf624[0x100];  // 0x624
-    char mBuf724[0x100];  // 0x724
-};
+#endif
 
 void *func_00143100(const char *, int); // 0x00143100
 void func_00143170(void *, int);        // 0x00143170
@@ -145,162 +317,3 @@ void func_00131320(UnkObj131320 *arg0, int arg1)
         }
     }
 }
-
-extern "C" void func_00130030();  // 0x00130030
-int func_001BC9D0(void *, int);    // 0x001BC9D0
-
-void func_001300F8()
-{
-    if (data_0025E1A0 == 0)
-    {
-        data_0025E1A0 = func_001BC9D0((void *)func_00130030, 0);
-    }
-}
-
-struct UnkObj130938
-{
-    int mField00;
-    int mField04;
-    int mField08;
-    int mField0C;
-    int mField10;
-    int mField14;
-    int mField18;
-    int mField1C;
-};
-
-void func_00130938(UnkObj130938 *arg0, int a1, int a2, int a3, int a4, int a5)
-{
-    arg0->mField00 = a1;
-    arg0->mField04 = a2;
-    arg0->mField0C = a3;
-    arg0->mField10 = a4;
-    arg0->mField14 = a5;
-    arg0->mField08 = 0;
-    arg0->mField18 = 0;
-    arg0->mField1C = 0;
-}
-
-struct UnkElem130B50
-{
-    int mFlags00; // 0x00
-    char pad04[0x0C];
-};
-
-struct UnkObj130B50
-{
-    char pad00[0x10];
-    UnkElem130B50 *mArr10; // 0x10
-};
-
-void func_00130B50(UnkObj130B50 *arg0, int arg1)
-{
-    arg0->mArr10[arg1].mFlags00 &= ~2;
-}
-
-void *MemAlloc1BD958(int); // 0x001BD958
-
-UnkObj130938 *CreateDialog130960(int arg0, int arg1, int arg2, void *arg3, int arg4)
-{
-    UnkObj130938 *obj = (UnkObj130938 *)MemAlloc1BD958(0x20);
-    if (obj != 0)
-    {
-        obj->mField00 = arg0;
-        obj->mField04 = arg1;
-        obj->mField0C = arg2;
-        obj->mField10 = (int)arg3;
-        obj->mField14 = arg4;
-        obj->mField08 = 0;
-        obj->mField18 = 0;
-        obj->mField1C = 0;
-    }
-    return obj;
-}
-
-struct UnkEntry130090
-{
-    int mField00;     // 0x00
-    int mField04;     // 0x04
-    int mField08;     // 0x08
-    int mCount0C;     // 0x0C
-    int mArr10[0x20]; // 0x10..0x8C
-    int mField90;     // 0x90
-    int mField94;     // 0x94
-};
-
-extern UnkEntry130090 data_002B11E8[];
-extern int data_0025E1A4;
-
-void func_00130090(int arg0, int arg1, int arg2, const int *arg3, int arg4, int arg5)
-{
-    UnkEntry130090 *e = &data_002B11E8[data_0025E1A4++];
-    e->mField00 = arg0;
-    e->mField04 = arg1;
-    e->mField08 = 0;
-    e->mCount0C = arg2;
-    for (int i = 0; i < arg2; i++)
-        e->mArr10[i] = arg3[i];
-    e->mField90 = arg4;
-    e->mField94 = arg5;
-}
-
-void func_00130050(UnkEntry130090 *arg0, int arg1, int arg2, int arg3, const int *arg4, int arg5, int arg6)
-{
-    arg0->mField00 = arg1;
-    arg0->mField04 = arg2;
-    arg0->mField08 = 0;
-    arg0->mCount0C = arg3;
-    for (int i = 0; i < arg3; i++)
-        arg0->mArr10[i] = arg4[i];
-    arg0->mField90 = arg5;
-    arg0->mField94 = arg6;
-}
-
-struct UnkObj102D68;
-struct UnkElem102D68;
-extern "C" void *__builtin_new(unsigned int);
-int *FindPickupDef(const char *);
-void func_00102D68(UnkObj102D68 *, UnkElem102D68 *, int);
-int func_001033E0(void *, int *, int, int *, int, int, u16);
-int func_00106918(void *, int *, int, int *, int, int, int, f32);
-int func_001263D0(int);
-int Action182F88(int);
-
-#ifdef NON_MATCHING
-// 67/97 diffs (arg0/off register allocation and inlined field loads)
-void func_00131018(char *arg0, int arg1)
-{
-    int off = arg1 * 0x58 + 0xD74;
-    if (strcmp(**(char ***)(arg0 + 8) + off, "") != 0)
-    {
-        int *def20 = FindPickupDef(**(char ***)(arg0 + 8) + off + 0x20);
-        if (def20 != 0)
-        {
-            int a2 = Action182F88(*def20);
-            if (a2 != 0)
-            {
-                int *def0 = FindPickupDef(**(char ***)(arg0 + 8) + off);
-                if (def0 != 0)
-                {
-                    int a5 = func_001263D0(*(int *)(**(char ***)(arg0 + 8) + off + 0x40));
-                    if (a5 != 0)
-                    {
-                        int obj;
-                        if (*(u16 *)(**(char ***)(arg0 + 8) + off + 0x44) & 0x80)
-                        {
-                            obj = func_001033E0(__builtin_new(0x1A0), def20, a2, def0, *(int *)(arg0 + 0x14), a5, *(u16 *)(**(char ***)(arg0 + 8) + off + 0x46));
-                        }
-                        else
-                        {
-                            char *base = **(char ***)(arg0 + 8) + off;
-                            obj = func_00106918(__builtin_new(0x1A0), def20, a2, def0, *(int *)(arg0 + 0x14), a5, (int)(base + 0x48), *(f32 *)(base + 0x54));
-                        }
-                        if (obj != 0)
-                            func_00102D68(*(UnkObj102D68 **)(arg0 + 0xC), (UnkElem102D68 *)obj, 3);
-                    }
-                }
-            }
-        }
-    }
-}
-#endif

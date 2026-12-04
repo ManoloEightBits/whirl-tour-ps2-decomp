@@ -55,7 +55,7 @@ IVP_Meta_Collision_Filter::~IVP_Meta_Collision_Filter()
     if (p != mInline10)
     {
         if (p != 0)
-            func_0020A0E8(p);
+            ActionFree20A0E8(p);
         v->mData = 0;
         v->mCapacity = 0;
     }

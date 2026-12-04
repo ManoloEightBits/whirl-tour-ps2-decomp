@@ -1,4 +1,5 @@
 #include "common/types.h"
+
 #include "common/libc.h"
 
 struct UnkObj2528E8
@@ -10,26 +11,10 @@ struct UnkObj2528E8
     int mField28;      // 0x28
 };
 
-unsigned func_002528E8(UnkObj2528E8 *arg0, int arg1)
-{
-    unsigned v = arg0->mField08 + (arg1 >> 3);
-    if (v >= arg0->mField24)
-    {
-        v -= arg0->mField28;
-    }
-    return v;
-}
-
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.
 
 extern int data_002809B8;
-int func_00253E78(int arg0)
-{
-    int old = data_002809B8;
-    data_002809B8 = arg0;
-    return old;
-}
 
 void func_002506B8(int);           // 0x002506B8
 int func_002507D0(int);            // 0x002507D0
@@ -37,21 +22,37 @@ void func_00250EE8();              // 0x00250EE8
 int func_00252740();               // 0x00252740
 void func_00252760(int, int);      // 0x00252760
 extern int data_002800F8;
+
 extern int data_002800FC;
+
 extern int data_00280184;
+
 extern int data_00280188;
+
 extern int data_0028018C;
+
 extern int data_00280190;
+
 extern int data_00280194;
+
 extern int data_00280198;
+
 extern int data_002801B8;
+
 extern int data_002801C0;
+
 extern int data_00280400;
+
 extern int data_00280840;
+
 extern int data_002808B0;
+
 extern int data_002808B4;
+
 extern int data_002808B8;
+
 extern int data_002808EC;
+
 extern int data_002808F0;
 
 #ifdef NON_MATCHING
@@ -155,6 +156,14 @@ void func_00251288()
 #endif
 
 #ifdef NON_MATCHING
+// 0x00252740: 3 of 8 words differ: the game returns with dsra32 in the jr delay slot.
+s64 func_00252740(u64 *arg0, int arg1)
+{
+    return (int)(*arg0 >> (0x40 - arg1));
+}
+#endif
+
+#ifdef NON_MATCHING
 // 0x002527F8: 10 of 19 words differ
 int func_002527F8(int arg0, int arg1)
 {
@@ -166,10 +175,19 @@ int func_002527F8(int arg0, int arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x00252740: 3 of 8 words differ: the game returns with dsra32 in the jr delay slot.
-s64 func_00252740(u64 *arg0, int arg1)
+unsigned func_002528E8(UnkObj2528E8 *arg0, int arg1)
 {
-    return (int)(*arg0 >> (0x40 - arg1));
+    unsigned v = arg0->mField08 + (arg1 >> 3);
+    if (v >= arg0->mField24)
+    {
+        v -= arg0->mField28;
+    }
+    return v;
 }
-#endif
+
+int func_00253E78(int arg0)
+{
+    int old = data_002809B8;
+    data_002809B8 = arg0;
+    return old;
+}

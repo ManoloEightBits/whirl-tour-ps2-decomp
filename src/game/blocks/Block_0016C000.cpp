@@ -7,31 +7,10 @@
 // literals, variables are data_<addr> in config/symbols.txt.
 
 struct EnvObj;
-void EnvObjCleanup14FB70(EnvObj *); // 0x0014FB70
-
-void MemFree1BD978(void *);         // 0x001BD978
-
-void func_0016FDB8(EnvObj *obj)
-{
-    EnvObjCleanup14FB70(obj);
-    MemFree1BD978(obj);
-}
 
 extern "C" void __builtin_delete(void *);
 
-void func_0016FCC8(void *arg0, int arg1)
-{
-    if (arg1 & 1)
-        __builtin_delete(arg0);
-}
-
 extern "C" void func_0016F630__Fi(void *, int, int *);
-
-void func_0016F8D0(void *arg0)
-{
-    int sp0 = 0;
-    func_0016F630__Fi(arg0, 9, &sp0);
-}
 
 struct UnkObj16FC78
 {
@@ -47,6 +26,23 @@ struct UnkObj16FC78
 };
 
 // NON_MATCHING: 2 of 19 differ: the stores through the +4 pointer come out as +4,+8 in ours and +8,+4 in the game. Tried a pointer local, do-while and asm barriers.
+
+extern char *data_00262C38[];
+
+extern char data_00262838[][0x20];
+
+void func_0016EF60()
+{
+    for (int i = 0; i < 0x20; i++)
+        strcpy(data_00262838[i], data_00262C38[i]);
+}
+
+void func_0016F8D0(void *arg0)
+{
+    int sp0 = 0;
+    func_0016F630__Fi(arg0, 9, &sp0);
+}
+
 #ifdef NON_MATCHING
 UnkObj16FC78 *func_0016FC78(UnkObj16FC78 *arg0)
 {
@@ -64,10 +60,18 @@ UnkObj16FC78 *func_0016FC78(UnkObj16FC78 *arg0)
 }
 #endif
 
-extern char *data_00262C38[];
-extern char data_00262838[][0x20];
-void func_0016EF60()
+void func_0016FCC8(void *arg0, int arg1)
 {
-    for (int i = 0; i < 0x20; i++)
-        strcpy(data_00262838[i], data_00262C38[i]);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+void EnvObjCleanup14FB70(EnvObj *); // 0x0014FB70
+
+void MemFree1BD978(void *);         // 0x001BD978
+
+void func_0016FDB8(EnvObj *obj)
+{
+    EnvObjCleanup14FB70(obj);
+    MemFree1BD978(obj);
 }

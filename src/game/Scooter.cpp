@@ -1,8 +1,13 @@
 #include "common/libc.h"
+
 #include "game/Scooter.h"
+
 #include "game/CollisionListeners.h"
+
 #include "game/Tricks.h"
+
 #include "game/GameCtx.h"
+
 #include "game/SoundEffect.h"
 
 int func_0011A940(void *obj); // 0x0011A940
@@ -30,6 +35,81 @@ struct UnkScooterTimer
 
     void Init(u32 mask, f32 dur);      // 0x0017E0E0
 };
+
+extern "C" void func_00150FD0(int, void *, void *, void *);
+
+extern void func_00172D10();
+
+extern void func_0017F050();
+
+extern void func_0017F1B0();
+
+extern void func_0018F980();
+
+extern int data_002659D4;
+
+static inline void SetSoundPos172A18(SoundEffect *s, const Vec3f &v)
+{
+    s->mPos00.x = v.x;
+    s->mPos00.y = v.y;
+    s->mPos00.z = v.z;
+}
+
+void func_00172A18(Scooter *arg0)
+{
+    f32 ratio = arg0->mField90 / arg0->mParams1C0->mField7C;
+    f32 scale = 1.0f;
+    int i;
+    if (ratio < 1.0f)
+        scale = ratio * 0.5f + 0.5f;
+
+    for (i = 0; i < 1; i++)
+    {
+        SetSoundPos172A18(arg0->mField344[i], arg0->mPos78);
+        SetSoundPos172A18(arg0->mField348[i], arg0->mPos78);
+        SetSoundPos172A18(arg0->mField34C[i], arg0->mPos78);
+        SetSoundPos172A18(arg0->mField350[i], arg0->mPos78);
+        SetSoundPos172A18(arg0->mField354[i], arg0->mPos78);
+        switch (*(int *)arg0->mState208)
+        {
+        case 1:
+        case 3:
+        case 10:
+        case 11:
+        case 12:
+            arg0->mField354[i]->mField20 = 1.1f;
+            break;
+        case 5:
+        case 7:
+        case 14:
+            arg0->mField354[i]->mField20 = scale;
+            break;
+        }
+    }
+
+    SetSoundPos172A18(arg0->mField358, arg0->mPos78);
+    SetSoundPos172A18(arg0->mField370, arg0->mPos78);
+
+    if (arg0->mField364 != 0)
+    {
+        if (!(arg0->mFlags18 & 0x20))
+        {
+            for (i = 0; i < arg0->mParams1C0->mField504; i++)
+                arg0->mField350[i]->Release141A18();
+            for (i = 0; i < arg0->mParams1C0->mField50C; i++)
+                arg0->mField354[i]->Start1419A0(0);
+            arg0->mField364 = 0;
+        }
+    }
+    else if (arg0->mFlags18 & 0x20)
+    {
+        for (i = 0; i < arg0->mParams1C0->mField504; i++)
+            arg0->mField350[i]->Start1419A0(0);
+        for (i = 0; i < arg0->mParams1C0->mField50C; i++)
+            arg0->mField354[i]->Release141A18();
+        arg0->mField364 = 1;
+    }
+}
 
 void UnkScooterTimer::Init(u32 mask, f32 dur)
 {
@@ -435,6 +515,11 @@ void *Scooter::GetField1A0()
     return mField1A0;
 }
 
+int Scooter::IsGrounded()
+{
+    return (mFlags18 & 4) || mGround68 != 0;
+}
+
 int Scooter::HasAdrenaline()
 {
     if (mAdrenaline > 0.0f)
@@ -455,10 +540,26 @@ f32 Scooter::AddAdrenaline(f32 amount)
     return amount;
 }
 
-int Scooter::IsGrounded()
+#ifdef NON_MATCHING
+// 5 of 12 instructions match. The logic is right; the FP registers are not: here `cur` gets $f0
+// (it is returned) before the 0.0f constant, which sched1 hoists above the subtraction so that it
+// lives longer and loses priority. In the game 0.0f gets $f0, next $f1 and cur $f2, and the
+// zero store moves into a bc1tl delay slot. Result variables, do/while(0) and reordered
+// conditions did not change it, and neither did -ffast-math (with >=, 0.0f >, a zero variable or
+// the result in a variable).
+f32 Scooter::ConsumeAdrenaline(f32 amount)
 {
-    return (mFlags18 & 4) || mGround68 != 0;
+    f32 cur = mAdrenaline;
+    f32 next = cur - amount;
+    if (next < 0.0f)
+    {
+        mAdrenaline = 0.0f;
+        return cur;
+    }
+    mAdrenaline = next;
+    return amount;
 }
+#endif
 
 void Scooter::func_0017ED58(int arg)
 {
@@ -498,6 +599,18 @@ void Scooter::func_0017EF30()
         mField370->SetSoundId(v);
         mField370->Start1419A0(0);
     }
+}
+
+void func_0017F288(Scooter *arg0, void *arg1, void *arg2)
+{
+    void *pos = (char *)arg0 + 0x78;
+    func_00150FD0(8, (void *)func_00172D10, arg0, pos);
+    if (data_002659D4 == 0)
+    {
+        func_00150FD0(0x100, (void *)func_0017F050, arg0, pos);
+    }
+    func_00150FD0(1, (void *)func_0018F980, *(void **)((char *)arg0 + 0x1F0), pos);
+    func_00150FD0(1, (void *)func_0017F1B0, arg0, pos);
 }
 
 void Scooter::Action1850D0(int seq)
@@ -563,27 +676,6 @@ void Scooter::func_0017F898(f32 x, f32 y, f32 z)
     sub->mSub24->mField98 += v.z;
 }
 
-#ifdef NON_MATCHING
-// 5 of 12 instructions match. The logic is right; the FP registers are not: here `cur` gets $f0
-// (it is returned) before the 0.0f constant, which sched1 hoists above the subtraction so that it
-// lives longer and loses priority. In the game 0.0f gets $f0, next $f1 and cur $f2, and the
-// zero store moves into a bc1tl delay slot. Result variables, do/while(0) and reordered
-// conditions did not change it, and neither did -ffast-math (with >=, 0.0f >, a zero variable or
-// the result in a variable).
-f32 Scooter::ConsumeAdrenaline(f32 amount)
-{
-    f32 cur = mAdrenaline;
-    f32 next = cur - amount;
-    if (next < 0.0f)
-    {
-        mAdrenaline = 0.0f;
-        return cur;
-    }
-    mAdrenaline = next;
-    return amount;
-}
-#endif
-
 int Scooter::Method17F8F0(f32 v)
 {
     int trick = -1;
@@ -595,23 +687,4 @@ int Scooter::Method17F8F0(f32 v)
             trick = (func_001850D0(mField20C, GetTrickSeq1258F8(0x26)) != 0) ? 0x50 : -1;
     }
     return trick;
-}
-
-extern "C" void func_00150FD0(int, void *, void *, void *);
-extern void func_00172D10();
-extern void func_0017F050();
-extern void func_0017F1B0();
-extern void func_0018F980();
-extern int data_002659D4;
-
-void func_0017F288(Scooter *arg0, void *arg1, void *arg2)
-{
-    void *pos = (char *)arg0 + 0x78;
-    func_00150FD0(8, (void *)func_00172D10, arg0, pos);
-    if (data_002659D4 == 0)
-    {
-        func_00150FD0(0x100, (void *)func_0017F050, arg0, pos);
-    }
-    func_00150FD0(1, (void *)func_0018F980, *(void **)((char *)arg0 + 0x1F0), pos);
-    func_00150FD0(1, (void *)func_0017F1B0, arg0, pos);
 }

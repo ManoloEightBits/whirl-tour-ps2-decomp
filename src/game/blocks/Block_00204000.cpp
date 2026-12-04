@@ -1,5 +1,331 @@
 #include "common/types.h"
+
 #include "game/IVP_Common.h"
+
+struct IVP_U_Quat_2076D0
+{
+    f32 x, y, z, w;
+};
+
+struct IVP_U_Quat_2077B8
+{
+    f32 x, y, z, w;
+};
+
+struct UnkVec2077F0
+{
+    f32 x, y, z;
+};
+
+struct UnkVec3_2077E0
+{
+    f32 mX00;
+    f32 mY04;
+    f32 mZ08;
+
+    void Set2077E0(f32 x, f32 y, f32 z); // 0x002077E0
+};
+
+// Copies the 3x3 part of a matrix with rows of four floats, transposing it.
+// NON_MATCHING 26/32: the game walks four pointers with a count-down inner loop and uses other registers for the
+// loaded values; the index form here and a pointer form (21 diffs) both differ.
+
+struct UnkObj206E60
+{
+    f32 mField00; // 0x00
+    f32 mField04; // 0x04
+    f32 mField08; // 0x08
+    f32 mField0C; // 0x0C
+};
+
+void *func_0020A080(int, int); // 0x0020A080
+
+struct UnkObj204B98
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    int mField08; // 0x08
+    void *mField0C; // 0x0C
+};
+
+struct UnkObj204F78
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    void *mField08; // 0x08
+};
+
+extern "C" void __builtin_delete(void *);
+
+void ActionFree20A0E8(void *); // 0x0020A0E8
+
+struct UnkNode204FB8
+{
+    UnkNode204FB8 *mNext00;
+};
+
+struct UnkObj204FB8
+{
+    int mSize00;
+    int mField04;
+    UnkNode204FB8 **mBuckets08;
+};
+
+struct UnkObj204BD8
+{
+    int mField00;
+    int mSize04;
+    int mField08;
+    UnkNode204FB8 **mBuckets0C;
+};
+
+extern u32 data_0027B890[];
+
+extern "C" int func_0022F3C8(const void *, const void *, int); // 0x0022F3C8
+
+struct UnkBucket204C98
+{
+    UnkBucket204C98 *mNext;
+    int mVal;
+    char mKey[1];
+};
+
+struct UnkHash204C98
+{
+    int mKeyLen00;
+    u32 mNumBuckets04;
+    int mDefault08;
+    UnkBucket204C98 **mBuckets0C;
+};
+
+struct UnkVec204AE8
+{
+    int mCap00;
+    int mCount04;
+    int *mData08;
+};
+
+extern int data_0027B888;
+
+extern char data_002AC6D8[];
+
+extern char data_002AC6B8[];
+
+extern char data_002AC458[];
+
+extern char data_002AC470[];
+
+char *CopyString20CD70(const char *); // 0x0020CD70
+void Grow20D0B0(void *);              // 0x0020D0B0
+
+#ifdef NON_MATCHING
+// 56/61 diffs (constructor base-to-derived vtable / IntVec init scheduling)
+char *func_00204550(char *arg0, const char *arg1, char *arg2, f32 arg3, f32 arg4)
+{
+    *(char **)(arg0 + 8) = data_002AC6D8;
+    *(char **)arg0 = CopyString20CD70(arg1);
+    *(int *)(arg0 + 4) = 0;
+    *(char **)(arg0 + 8) = data_002AC6B8;
+    *(u16 *)(arg0 + 0xC) = 0;
+    *(u16 *)(arg0 + 0xE) = 0;
+    *(int *)(arg0 + 0x10) = 0;
+    *(char **)(arg0 + 0x20) = data_002AC458;
+    *(char **)(arg0 + 8) = data_002AC470;
+    *(f32 *)(arg0 + 0x28) = arg3;
+    *(f32 *)(arg0 + 0x2C) = arg4;
+    *(int *)(arg0 + 0x18) = 0;
+    *(int *)(arg0 + 0x14) = 0;
+    *(f32 *)(arg0 + 0x1C) = 0.0f;
+    *(char **)(arg0 + 0x24) = arg2;
+    u16 cap = *(u16 *)(arg2 + 0xC);
+    u16 cnt = *(u16 *)(arg2 + 0xE);
+    if (cnt >= cap)
+        Grow20D0B0(arg2 + 0xC);
+    (*(char ***)(arg2 + 0x10))[*(u16 *)(arg2 + 0xE)] = arg0 + 0x20;
+    (*(u16 *)(arg2 + 0xE))++;
+    (*(int *)(arg2 + 4))++;
+    func_00204670(arg0);
+    return arg0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 4/54 diffs (bltzl vs bltz and $v1/$s2 move at +0x078..+0x088)
+void func_00204670(char *arg0)
+{
+    if (*(int *)(arg0 + 0x18) != data_0027B888)
+    {
+        *(int *)(arg0 + 0x18) = data_0027B888;
+        f32 val = *(f32 *)(*(char **)(arg0 + 0x24) + 0x1C);
+        f32 lo = *(f32 *)(arg0 + 0x28);
+        if (val < lo)
+            val = lo;
+        f32 hi = *(f32 *)(arg0 + 0x2C);
+        if (hi < val)
+            val = hi;
+        if (val != *(f32 *)(arg0 + 0x1C))
+        {
+            do { *(f32 *)(arg0 + 0x1C) = val; } while (0);
+            char *v = arg0 + 0xC;
+            for (int i = *(u16 *)(v + 2) - 1; i >= 0; i--)
+            {
+                char **listener = (*(char ****)(v + 4))[i];
+                char *vt = *listener;
+                int delta = *(short *)(vt + 8);
+                void (*fn)(char *, char *) = *(void (**)(char *, char *))(vt + 0xC);
+                fn((char *)listener + delta, arg0);
+            }
+        }
+    }
+}
+#endif
+
+void func_00204AE8(UnkVec204AE8 *arg0)
+{
+    int *newData = (int *)ActionMalloc20A060((arg0->mCap00 + 1) * 8);
+    arg0->mCap00 = arg0->mCap00 * 2 + 1;
+    for (int i = 0; i < arg0->mCount04; i++)
+        newData[i] = arg0->mData08[i];
+    if (arg0->mData08 != (int *)((char *)arg0 + 0xC) && arg0->mData08 != 0)
+    {
+        ActionFree20A0E8(arg0->mData08);
+        arg0->mData08 = 0;
+    }
+    arg0->mData08 = newData;
+}
+
+UnkObj204B98 *func_00204B98(UnkObj204B98 *arg0, int arg1, int arg2, int arg3)
+{
+    arg0->mField00 = arg2;
+    arg0->mField08 = arg3;
+    arg0->mField04 = arg1;
+    arg0->mField0C = func_0020A080(4, arg1);
+    return arg0;
+}
+
+void func_00204BD8(UnkObj204BD8 *arg0, int flags)
+{
+    int i;
+    for (i = 0; i < arg0->mSize04; i++)
+    {
+        UnkNode204FB8 *n = arg0->mBuckets0C[i];
+        while (n != 0)
+        {
+            UnkNode204FB8 *next = n->mNext00;
+            if (n != 0)
+                ActionFree20A0E8(n);
+            n = next;
+        }
+    }
+    if (arg0->mBuckets0C != 0)
+    {
+        ActionFree20A0E8(arg0->mBuckets0C);
+        arg0->mBuckets0C = 0;
+    }
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+
+int func_00204C98(UnkHash204C98 *arg0, const u8 *arg1)
+{
+    u32 crc = 0xFFFFFFFF;
+    int i = arg0->mKeyLen00 - 1;
+    const u8 *p = arg1;
+    while (i >= 0)
+    {
+        u8 b = *p++;
+        i--;
+        crc = data_0027B890[(crc ^ b) & 0xFF] ^ (crc >> 8);
+    }
+    UnkBucket204C98 *cur = arg0->mBuckets0C[crc % arg0->mNumBuckets04];
+    while (cur != 0 && func_0022F3C8(cur->mKey, arg1, arg0->mKeyLen00) != 0)
+        cur = cur->mNext;
+    return (cur != 0) ? cur->mVal : arg0->mDefault08;
+}
+
+UnkObj204F78 *func_00204F78(UnkObj204F78 *arg0, int arg1, int arg2)
+{
+    arg0->mField04 = arg2;
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_0020A080(4, arg1);
+    return arg0;
+}
+
+void func_00204FB8(UnkObj204FB8 *arg0, int flags)
+{
+    int i;
+    for (i = 0; i < arg0->mSize00; i++)
+    {
+        UnkNode204FB8 *n = arg0->mBuckets08[i];
+        while (n != 0)
+        {
+            UnkNode204FB8 *next = n->mNext00;
+            if (n != 0)
+                ActionFree20A0E8(n);
+            n = next;
+        }
+    }
+    if (arg0->mBuckets08 != 0)
+    {
+        ActionFree20A0E8(arg0->mBuckets08);
+        arg0->mBuckets08 = 0;
+    }
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+
+#ifdef NON_MATCHING
+void Matrix3TransposeCopy206868(f32 *d, f32 *s)
+{
+    d[0] = s[0];
+    d[5] = s[5];
+    d[10] = s[10];
+    for (int i = 1; i < 3; i++)
+    {
+        for (int j = 0; j < i; j++)
+        {
+            f32 a = s[i + 4 * j];
+            f32 b = s[i * 4 + j];
+            d[i * 4 + j] = a;
+            d[i + 4 * j] = b;
+        }
+    }
+}
+#endif
+
+void func_002073C0(void *, void *); // 0x002073C0
+
+void func_00206E20(int *arg0)
+{
+    func_00209FD8(arg0);
+    func_00209FD8(arg0 + 1);
+    func_00209FD8(arg0 + 2);
+}
+
+int func_00206E58(int arg0)
+{
+    return arg0;
+}
+
+UnkObj206E60 *func_00206E60(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+    return arg0;
+}
+
+void func_00206E78(int *arg0)
+{
+    func_00209FD8(arg0);
+    func_00209FD8(arg0 + 1);
+    func_00209FD8(arg0 + 2);
+    func_00209FD8(arg0 + 3);
+}
 
 // Functions of 0x00204000..0x00207FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -12,9 +338,70 @@ int func_00206EB8(int arg0)
     return arg0;
 }
 
-f32 func_00206EE8(f32 fparg0)
+UnkObj206E60 *func_00206EC0(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+    return arg0;
+}
+
+f32 ActionFabsf206EE8(f32 fparg0)
 {
     return fabsf(fparg0);
+}
+
+void func_00247170(); // 0x00247170
+
+void func_00206F00()
+{
+    func_00247170();
+}
+
+void func_00246FA0(); // 0x00246FA0
+void func_001B1850(); // 0x001B1850
+void func_001B18B8(); // 0x001B18B8
+void func_001B1750(); // 0x001B1750
+void expf(); // 0x00247430
+f32 FastAtan2_1B1048(f32, f32); // 0x001B1048
+
+void func_00206F20() { func_00246FA0(); }
+
+void func_00206F40() { func_00247170(); }
+
+void func_00206F60() { func_00246FA0(); }
+
+void func_00206F80() { func_001B1850(); }
+
+void func_00206FA0() { func_001B18B8(); }
+
+void func_00206FC0() { func_001B1750(); }
+
+void func_00206FE0() { expf(); }
+
+f32 ActionFastAtan2_207000(f32 y, f32 x)
+{
+    return FastAtan2_1B1048(y, x);
+}
+
+void func_00207040(f32 *arg0, f32 *arg1)
+{
+    func_002073C0(arg0, arg1);
+    arg0[3] = arg1[3];
+}
+
+int func_00207078(int arg0)
+{
+    return arg0;
+}
+
+UnkObj206E60 *func_00207080(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+    arg0->mField0C = arg4;
+    return arg0;
 }
 
 void func_00209FD8(int *); // 0x00209FD8
@@ -29,12 +416,27 @@ void func_00207098(int *arg0)
     func_00209FD8(p);
 }
 
-void func_00206E78(int *arg0)
+int func_00207130(int arg0)
 {
-    func_00209FD8(arg0);
-    func_00209FD8(arg0 + 1);
-    func_00209FD8(arg0 + 2);
-    func_00209FD8(arg0 + 3);
+    return arg0 + 0x30;
+}
+
+int func_00207138(int arg0)
+{
+    return arg0 + 0x30;
+}
+
+int func_00207178(int arg0)
+{
+    return arg0;
+}
+
+void func_0020B4D0(); // 0x0020B4D0
+
+int func_002071B0(int arg0)
+{
+    func_0020B4D0();
+    return arg0;
 }
 
 void func_002071D8(int *arg0)
@@ -53,6 +455,18 @@ void func_00207218(int *arg0)
     func_00209FD8(arg0 + 3);
 }
 
+void func_00207280(IVP_U_Float_Point *p, f32 s)
+{
+    p->x *= s;
+    p->y *= s;
+    p->z *= s;
+}
+
+f32 func_00207350(IVP_U_Float_Point *p)
+{
+    return p->x * p->x + p->y * p->y + p->z * p->z;
+}
+
 f32 func_00207378(const f32 *arg0, const f32 *arg1)
 {
     f32 dx = arg0[0] - arg1[0];
@@ -61,24 +475,9 @@ f32 func_00207378(const f32 *arg0, const f32 *arg1)
     return dx * dx + dy * dy + dz * dz;
 }
 
-f32 func_00207620(const f32 *arg0, const f32 *arg1)
+f32 func_002073F0(IVP_U_Float_Point *a, IVP_U_Float_Point *b)
 {
-    return arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3] * arg1[3];
-}
-
-void func_002073C0(void *, void *); // 0x002073C0
-
-void func_00206E20(int *arg0)
-{
-    func_00209FD8(arg0);
-    func_00209FD8(arg0 + 1);
-    func_00209FD8(arg0 + 2);
-}
-
-void func_00207040(f32 *arg0, f32 *arg1)
-{
-    func_002073C0(arg0, arg1);
-    arg0[3] = arg1[3];
+    return a->x * b->x + a->y * b->y + a->z * b->z;
 }
 
 f32 func_00207458(const f32 *arg0, const f32 *arg1)
@@ -91,20 +490,10 @@ f32 func_00207490(const f32 *arg0, const f32 *arg1)
     return arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3];
 }
 
-int func_00206E58(int arg0)
+f32 func_00207620(const f32 *arg0, const f32 *arg1)
 {
-    return arg0;
+    return arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3] * arg1[3];
 }
-
-f32 func_002073F0(IVP_U_Float_Point *a, IVP_U_Float_Point *b)
-{
-    return a->x * b->x + a->y * b->y + a->z * b->z;
-}
-
-struct IVP_U_Quat_2076D0
-{
-    f32 x, y, z, w;
-};
 
 #ifdef NON_MATCHING
 // 0x002076D0: 2 of 57 words differ (+0x03c add.s/mul.s reg order).
@@ -133,31 +522,6 @@ void func_002076D0(IVP_U_Quat_2076D0 *q, int its)
 }
 #endif
 
-void func_0020B4D0(); // 0x0020B4D0
-
-int func_002071B0(int arg0)
-{
-    func_0020B4D0();
-    return arg0;
-}
-
-void func_00207280(IVP_U_Float_Point *p, f32 s)
-{
-    p->x *= s;
-    p->y *= s;
-    p->z *= s;
-}
-
-f32 func_00207350(IVP_U_Float_Point *p)
-{
-    return p->x * p->x + p->y * p->y + p->z * p->z;
-}
-
-struct IVP_U_Quat_2077B8
-{
-    f32 x, y, z, w;
-};
-
 void func_002077B8(IVP_U_Quat_2077B8 *dst, IVP_U_Quat_2077B8 *src)
 {
     dst->x = src->x;
@@ -166,37 +530,12 @@ void func_002077B8(IVP_U_Quat_2077B8 *dst, IVP_U_Quat_2077B8 *src)
     dst->w = src->w;
 }
 
-void func_00247170(); // 0x00247170
-
-void func_00206F00()
+void UnkVec3_2077E0::Set2077E0(f32 x, f32 y, f32 z)
 {
-    func_00247170();
+    mX00 = x;
+    mY04 = y;
+    mZ08 = z;
 }
-
-void func_00246FA0(); // 0x00246FA0
-void func_001B1850(); // 0x001B1850
-void func_001B18B8(); // 0x001B18B8
-void func_001B1750(); // 0x001B1750
-void expf(); // 0x00247430
-f32 FastAtan2_1B1048(f32, f32); // 0x001B1048
-
-void func_00206F20() { func_00246FA0(); }
-void func_00206F40() { func_00247170(); }
-void func_00206F60() { func_00246FA0(); }
-void func_00206F80() { func_001B1850(); }
-void func_00206FA0() { func_001B18B8(); }
-void func_00206FC0() { func_001B1750(); }
-void func_00206FE0() { expf(); }
-
-f32 func_00207000(f32 y, f32 x)
-{
-    return FastAtan2_1B1048(y, x);
-}
-
-struct UnkVec2077F0
-{
-    f32 x, y, z;
-};
 
 void func_002077F0(UnkVec2077F0 *dst, const UnkVec2077F0 *src)
 {
@@ -210,202 +549,4 @@ void func_00207810(UnkVec2077F0 *dst, const UnkVec2077F0 *src)
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;
-}
-
-int func_00207078(int arg0)
-{
-    return arg0;
-}
-
-int func_00207130(int arg0)
-{
-    return arg0 + 0x30;
-}
-
-int func_00207138(int arg0)
-{
-    return arg0 + 0x30;
-}
-
-int func_00207178(int arg0)
-{
-    return arg0;
-}
-
-struct UnkVec3_2077E0
-{
-    f32 mX00;
-    f32 mY04;
-    f32 mZ08;
-
-    void Set2077E0(f32 x, f32 y, f32 z); // 0x002077E0
-};
-
-void UnkVec3_2077E0::Set2077E0(f32 x, f32 y, f32 z)
-{
-    mX00 = x;
-    mY04 = y;
-    mZ08 = z;
-}
-
-// Copies the 3x3 part of a matrix with rows of four floats, transposing it.
-// NON_MATCHING 26/32: the game walks four pointers with a count-down inner loop and uses other registers for the
-// loaded values; the index form here and a pointer form (21 diffs) both differ.
-#ifdef NON_MATCHING
-void Matrix3TransposeCopy206868(f32 *d, f32 *s)
-{
-    d[0] = s[0];
-    d[5] = s[5];
-    d[10] = s[10];
-    for (int i = 1; i < 3; i++)
-    {
-        for (int j = 0; j < i; j++)
-        {
-            f32 a = s[i + 4 * j];
-            f32 b = s[i * 4 + j];
-            d[i * 4 + j] = a;
-            d[i + 4 * j] = b;
-        }
-    }
-}
-#endif
-
-struct UnkObj206E60
-{
-    f32 mField00; // 0x00
-    f32 mField04; // 0x04
-    f32 mField08; // 0x08
-    f32 mField0C; // 0x0C
-};
-
-UnkObj206E60 *func_00206E60(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3)
-{
-    arg0->mField00 = arg1;
-    arg0->mField04 = arg2;
-    arg0->mField08 = arg3;
-    return arg0;
-}
-
-UnkObj206E60 *func_00206EC0(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3)
-{
-    arg0->mField00 = arg1;
-    arg0->mField04 = arg2;
-    arg0->mField08 = arg3;
-    return arg0;
-}
-
-UnkObj206E60 *func_00207080(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
-{
-    arg0->mField00 = arg1;
-    arg0->mField04 = arg2;
-    arg0->mField08 = arg3;
-    arg0->mField0C = arg4;
-    return arg0;
-}
-
-void *func_0020A080(int, int); // 0x0020A080
-
-struct UnkObj204B98
-{
-    int mField00; // 0x00
-    int mField04; // 0x04
-    int mField08; // 0x08
-    void *mField0C; // 0x0C
-};
-
-UnkObj204B98 *func_00204B98(UnkObj204B98 *arg0, int arg1, int arg2, int arg3)
-{
-    arg0->mField00 = arg2;
-    arg0->mField08 = arg3;
-    arg0->mField04 = arg1;
-    arg0->mField0C = func_0020A080(4, arg1);
-    return arg0;
-}
-
-struct UnkObj204F78
-{
-    int mField00; // 0x00
-    int mField04; // 0x04
-    void *mField08; // 0x08
-};
-
-UnkObj204F78 *func_00204F78(UnkObj204F78 *arg0, int arg1, int arg2)
-{
-    arg0->mField04 = arg2;
-    arg0->mField00 = arg1;
-    arg0->mField08 = func_0020A080(4, arg1);
-    return arg0;
-}
-
-extern "C" void __builtin_delete(void *);
-void func_0020A0E8(void *); // 0x0020A0E8
-
-struct UnkNode204FB8
-{
-    UnkNode204FB8 *mNext00;
-};
-
-struct UnkObj204FB8
-{
-    int mSize00;
-    int mField04;
-    UnkNode204FB8 **mBuckets08;
-};
-
-void func_00204FB8(UnkObj204FB8 *arg0, int flags)
-{
-    int i;
-    for (i = 0; i < arg0->mSize00; i++)
-    {
-        UnkNode204FB8 *n = arg0->mBuckets08[i];
-        while (n != 0)
-        {
-            UnkNode204FB8 *next = n->mNext00;
-            if (n != 0)
-                func_0020A0E8(n);
-            n = next;
-        }
-    }
-    if (arg0->mBuckets08 != 0)
-    {
-        func_0020A0E8(arg0->mBuckets08);
-        arg0->mBuckets08 = 0;
-    }
-    if (flags & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-
-struct UnkObj204BD8
-{
-    int mField00;
-    int mSize04;
-    int mField08;
-    UnkNode204FB8 **mBuckets0C;
-};
-
-void func_00204BD8(UnkObj204BD8 *arg0, int flags)
-{
-    int i;
-    for (i = 0; i < arg0->mSize04; i++)
-    {
-        UnkNode204FB8 *n = arg0->mBuckets0C[i];
-        while (n != 0)
-        {
-            UnkNode204FB8 *next = n->mNext00;
-            if (n != 0)
-                func_0020A0E8(n);
-            n = next;
-        }
-    }
-    if (arg0->mBuckets0C != 0)
-    {
-        func_0020A0E8(arg0->mBuckets0C);
-        arg0->mBuckets0C = 0;
-    }
-    if (flags & 1)
-    {
-        __builtin_delete(arg0);
-    }
 }

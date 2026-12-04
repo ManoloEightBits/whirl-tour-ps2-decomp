@@ -1,53 +1,8 @@
 #include "common/types.h"
+
 #include "common/libc.h"
+
 #include "game/UnkArray.h"
-
-// Functions of 0x001B8000..0x001BBFFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-int func_001B9D98();        // 0x001B9D98
-void MemFree1BD978(void *); // 0x001BD978
-void ByteSwap4Words1C11D8();       // 0x001C11D8
-void ByteSwap3Words1C1450(int);    // 0x001C1450
-
-void func_001B81C8(int arg0)
-{
-    ByteSwap4Words1C11D8();
-    ByteSwap3Words1C1450(arg0 + 0x10);
-}
-
-void func_001B9160(int arg0)
-{
-    ByteSwap4Words1C11D8();
-    ByteSwap3Words1C1450(arg0 + 0x10);
-}
-
-void func_001B9240(void *arg0)
-{
-    MemFree1BD978(arg0);
-}
-
-void func_001B9D78(void *arg0)
-{
-    MemFree1BD978(arg0);
-}
-
-void func_001BA638(void *arg0)
-{
-    MemFree1BD978(arg0);
-}
-
-int func_001BA658(int arg0)
-{
-    int result;
-
-    result = 0;
-    if (arg0 != 0)
-    {
-        result = func_001B9D98();
-    }
-    return result;
-}
 
 // UnkObj1B8D20 (0x001B8D20): no RTTI; its layout is the fields these methods use.
 struct UnkObj1B8D20
@@ -59,17 +14,6 @@ struct UnkObj1B8D20
     f32 Method1B8D20();   // 0x001B8D20
 };
 
-f32 UnkObj1B8D20::Method1B8D20()
-{
-    f32 temp_f0;
-    f32 temp_f1;
-
-    temp_f0 = mField20;
-    temp_f1 = mField24;
-    mField24 = temp_f0;
-    return temp_f0 - temp_f1;
-}
-
 // UnkObj1B91D8 (0x001B91D8): no RTTI; its layout is the fields these methods use.
 struct UnkObj1B91D8
 {
@@ -78,36 +22,6 @@ struct UnkObj1B91D8
 
     u16 GetField2();     // 0x001B91D8
 };
-
-u16 UnkObj1B91D8::GetField2()
-{
-    return mField2;
-}
-
-int DynArray1BB0D0::GetCount()
-{
-    return mCount08;
-}
-
-void DynArray1BB0D0::Clear()
-{
-    mCount08 = 0;
-}
-
-void DynArray1BB0D0::Destroy()
-{
-    void *tmp;
-
-    tmp = mData0C;
-    if (tmp != NULL)
-    {
-        MemFree1BD978(tmp);
-        mData0C = NULL;
-    }
-    mCapacity04 = 0;
-    mCount08 = 0;
-    MemFree1BD978(this);
-}
 
 // UnkObj1BB3E0 (0x001BB3E0): no RTTI; its layout is the fields these methods use.
 struct UnkObj1BB3E0
@@ -120,94 +34,18 @@ struct UnkObj1BB3E0
     void Method1BB3E0(int arg1); // 0x001BB3E0
 };
 
-void UnkObj1BB3E0::Method1BB3E0(int arg1)
-{
-    int tmp;
-
-    tmp = mField8;
-    if (tmp != 0)
-    {
-        qsort((void *)mFieldC, tmp, mField0, (int (*)(const void *, const void *))arg1);
-    }
-}
-
-// Matched from the second m2c sweep (globals, switch tables): strings and float constants are
-// literals, variables are data_<addr> in config/symbols.txt.
-
-int func_001B8E40(int *arg0)
-{
-    return *arg0 & 2;
-}
-
-int func_001B91E0(u16 *arg0)
-{
-    return ((*arg0 - 1) * 0x50) + 0x60;
-}
-
-int ArrayGetStride1BB0D8(int *arg0)
-{
-    return *arg0;
-}
-
 char *StrCat151D70(char *dst, const char *src); // 0x00151D70: appends src (a strcat)
 void *MemAlloc1BD958(int);     // 0x001BD958
 extern int data_0027B528;
+
 extern int data_0027B52C;
+
 extern void *data_0027B530;   // an array of 8-byte entries: data_0027B528 used of data_0027B52C
 extern char data_0027B538[0x80];
+
 extern char data_0027B5B8[0x80];
+
 extern char data_0027B638[0x80];
-
-// Writes a, b and c one after another into dst.
-void StrCat3_1B92F8(char *dst, const char *a, const char *b, const char *c)
-{
-    strcpy(dst, a);
-    StrCat151D70(dst, b);
-    StrCat151D70(dst, c);
-}
-
-void SetStr27B538(const char *s)
-{
-    data_0027B538[0] = 0;
-    if (s != 0)
-    {
-        strcpy(data_0027B538, s);
-    }
-}
-
-void SetStr27B5B8(const char *s)
-{
-    data_0027B5B8[0] = 0;
-    if (s != 0)
-    {
-        strcpy(data_0027B5B8, s);
-    }
-}
-
-void SetStr27B638(const char *s)
-{
-    data_0027B638[0] = 0;
-    if (s != 0)
-    {
-        strcpy(data_0027B638, s);
-    }
-}
-
-// Doubles the capacity of the data_0027B530 array; returns 1 when the allocation worked.
-int func_001BBE20()
-{
-    int ok = 0;
-    void *grown = MemAlloc1BD958(data_0027B52C * 0x10);
-    if (grown != 0)
-    {
-        ok = 1;
-        memcpy(grown, data_0027B530, data_0027B528 * 8);
-        MemFree1BD978(data_0027B530);
-        data_0027B530 = grown;
-        data_0027B52C *= 2;
-    }
-    return ok;
-}
 
 int ByteSwap32_1C1428(u32); // 0x001C1428
 
@@ -219,14 +57,9 @@ struct UnkObj1B8108
     void ByteSwap1B8108(); // 0x001B8108
 };
 
-void UnkObj1B8108::ByteSwap1B8108()
-{
-    mField00 = ByteSwap32_1C1428(mField00);
-    mField04 = ByteSwap32_1C1428(mField04);
-}
-
 void func_001BDCA0(void *); // 0x001BDCA0
 struct UnkObj1B7010 { void Method1B7010(); };
+
 struct UnkObj1B6F00 { void Method1B6F00(); };
 
 struct UnkObj1B8B30
@@ -244,19 +77,6 @@ struct UnkObj1B8B30
     void Destroy1B8B30();   // 0x001B8B30
 };
 
-void UnkObj1B8B30::Destroy1B8B30()
-{
-    func_001BDCA0(mField34);
-    mField0C->Method1B7010();
-    mField38->Method1B7010();
-    mField3C->Method1B7010();
-    MemFree1BD978(mField40);
-    MemFree1BD978(mField44);
-    if (mField48 != 0)
-        MemFree1BD978(mField48);
-    MemFree1BD978(this);
-}
-
 struct UnkObj1B8BA0
 {
     UnkObj1B6F00 *mField00; // 0x00
@@ -273,20 +93,6 @@ struct UnkObj1B8BA0
     void Method1B8BA0(int a, int b, int c, f32 x, f32 y, f32 z); // 0x001B8BA0
 };
 
-void UnkObj1B8BA0::Method1B8BA0(int a, int b, int c, f32 x, f32 y, f32 z)
-{
-    mField04 = a;
-    mField08 = b;
-    mField0C = x;
-    mField10 = y;
-    mField14 = z;
-    mField18 = c;
-    mField20 = 1e-5f;
-    mField1C = 0;
-    mField24 = 0;
-    mField00->Method1B6F00();
-}
-
 struct UnkObj1B9B30
 {
     int mField00;  // 0x00
@@ -294,13 +100,6 @@ struct UnkObj1B9B30
 
     void Method1B9B30(int count, void *buf); // 0x001B9B30
 };
-
-void UnkObj1B9B30::Method1B9B30(int count, void *buf)
-{
-    mField00 = count;
-    mField04 = buf;
-    memset(buf, 0, count * 4);
-}
 
 int ByteSwap32_1C13A8(u32);          // 0x001C13A8
 extern "C" f32 ByteSwapFloat1C13E8(f32); // 0x001C13E8
@@ -323,27 +122,6 @@ struct AnimClip1B8040
     AnimClipEntry1B8040 mPairs54[1]; // 0x54
 };
 
-void AnimClipByteSwap1B8040(AnimClip1B8040 *arg0)
-{
-    int i = 0;
-    if (arg0->mCount48 > 0)
-    {
-        AnimClipEntry1B8040 *p = arg0->mPairs54;
-        do
-        {
-            i++;
-            p->mField00 = ByteSwap32_1C1428(p->mField00);
-            p->mField04 = ByteSwap32_1C1428(p->mField04);
-            p++;
-        } while (i < arg0->mCount48);
-    }
-    arg0->mStartTime40 = ByteSwapFloat1C13E8(arg0->mStartTime40);
-    arg0->mEndTime44 = ByteSwapFloat1C13E8(arg0->mEndTime44);
-    arg0->mField50 = ByteSwap32_1C1428(arg0->mField50);
-    arg0->mCount48 = ByteSwap32_1C13A8(arg0->mCount48);
-    arg0->mField4C = ByteSwap32_1C13A8(arg0->mField4C);
-}
-
 struct HashNode1B9CA0
 {
     HashNode1B9CA0 *mNext00;
@@ -356,48 +134,6 @@ struct HashTable1B9CA0
     int mBucketCount00;
     HashNode1B9CA0 **mBuckets04;
 };
-
-void HashTableForEach1B9CA0(HashTable1B9CA0 *arg0, void (*cb)(int, int))
-{
-    for (int i = 0; i < arg0->mBucketCount00; i++)
-    {
-        HashNode1B9CA0 *node = arg0->mBuckets04[i];
-        while (node != 0)
-        {
-            int a1 = node->mValue08;
-            int a0 = node->mKey04;
-            node = node->mNext00;
-            cb(a0, a1);
-        }
-    }
-}
-
-void *MemAlloc1BD958(int); // 0x001BD958
-
-HashTable1B9CA0 *HashTableCreate1B9B60(int arg0)
-{
-    int bytes = arg0 * 4;
-    HashTable1B9CA0 *t = (HashTable1B9CA0 *)MemAlloc1BD958(bytes + 8);
-    HashNode1B9CA0 **buckets = (HashNode1B9CA0 **)(t + 1);
-    if (t != 0)
-    {
-        t->mBucketCount00 = arg0;
-        t->mBuckets04 = buckets;
-        memset(buckets, 0, bytes);
-    }
-    return t;
-}
-
-void HashNodeAlloc1B9D30(int arg0, int arg1)
-{
-    HashNode1B9CA0 *node = (HashNode1B9CA0 *)MemAlloc1BD958(0xC);
-    if (node != 0)
-    {
-        node->mKey04 = arg0;
-        node->mValue08 = arg1;
-        node->mNext00 = 0;
-    }
-}
 
 struct AnimClip1B7
 {
@@ -413,16 +149,6 @@ struct UnkObj1B8CC0
     f32 mField24;          // 0x24
 };
 
-f32 func_001B8CC0(UnkObj1B8CC0 *arg0)
-{
-    return arg0->mField20 + arg0->mClip04->GetStartTime40();
-}
-
-f32 func_001B8CF0(UnkObj1B8CC0 *arg0)
-{
-    return arg0->mField24 + arg0->mClip04->GetStartTime40();
-}
-
 void MemFree1BD978(void *);         // 0x001BD978
 void *MemAlloc1BD958(int);          // 0x001BD958
 
@@ -431,11 +157,6 @@ struct UnkObj1B95D8
     char pad00[0xC];
     int *mArr0C[1]; // 0x0C
 };
-
-void func_001B95D8(UnkObj1B95D8 *arg0, int *arg1)
-{
-    arg0->mArr0C[*arg1] = arg1;
-}
 
 struct UnkObj1B8F40
 {
@@ -461,6 +182,317 @@ struct UnkObj1B8F40
     int mField4C;          // 0x4C
     int mField50;          // 0x50
 };
+
+struct UnkObj1B8BF0
+{
+    UnkObj1B6F00 *mSub00; // 0x00
+    int mField04;         // 0x04
+    int mField08;         // 0x08
+    f32 mField0C;         // 0x0C
+    f32 mField10;         // 0x10
+    f32 mField14;         // 0x14
+    int mField18;         // 0x18
+    int mField1C;         // 0x1C
+    f32 mField20;         // 0x20
+    int mField24;         // 0x24
+};
+
+int func_001BFEE0(int);             // 0x001BFEE0
+void func_001C00F8(int, void *, int);// 0x001C00F8
+void func_001BFFA0(int);            // 0x001BFFA0
+
+struct UnkObj1BB4A0
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    int mCount08; // 0x08
+    void *mData0C;// 0x0C
+};
+
+// Table of 128 entries indexed by the second byte of a key; an empty entry falls back to mDefault08.
+struct UnkTable1BADD8
+{
+    char pad00[0x08];
+    int mDefault08;
+    int mEntries0C[128];
+
+    int Lookup1BADD8(int key); // 0x001BADD8
+};
+
+struct Obj1B80E8
+{
+    unsigned char mField00;
+    char pad01[0x3F];
+    int mField40;
+    int mField44;
+    int mField48;
+    int mField4C;
+    int mField50;
+};
+
+struct Obj1B9350
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C[16];
+    int mField4C;
+    int mField50;
+};
+
+void func_001B3BE8(void *, int, int); // 0x001B3BE8
+struct Obj1B9190
+{
+    int mField00;
+    char pad04[0x3C];
+    int mField40;
+    short mField44;
+    short mField46;
+};
+
+struct Node1B9978
+{
+    Node1B9978 *mNext;
+    unsigned int mKey;
+    int mValue;
+};
+
+struct Table1B9978
+{
+    unsigned int mSize;
+    Node1B9978 **mBuckets;
+};
+
+void MemFree1BD978(void *);
+
+struct UnkNode1B9BC8
+{
+    UnkNode1B9BC8 *mNext;
+};
+
+struct UnkTable1B9BC8
+{
+    int mNumBuckets;
+    UnkNode1B9BC8 **mBuckets;
+};
+
+extern "C" void func_001B9BC8(void *arg0)
+{
+    UnkTable1B9BC8 *t = (UnkTable1B9BC8 *)arg0;
+    for (int i = 0; i < t->mNumBuckets; i++)
+    {
+        UnkNode1B9BC8 *n = t->mBuckets[i];
+        while (n != 0)
+        {
+            UnkNode1B9BC8 *next = n->mNext;
+            MemFree1BD978(n);
+            n = next;
+        }
+    }
+    MemFree1BD978(t);
+}
+
+struct UnkNode1B9C50
+{
+    UnkNode1B9C50 *mNext00;
+};
+
+struct UnkTable1B9C50
+{
+    int mSize00;
+    UnkNode1B9C50 **mBuckets04;
+};
+
+void func_00231B48(char *); // 0x00231B48
+
+struct Entry27B530
+{
+    char *mKey;
+    char *mVal;
+};
+
+struct UnkObj1B6F58;
+
+void func_001B6BE0(UnkObj1B6F58 *, UnkObj1B6F58 *); // 0x001B6BE0
+void ActionMemcpy1B6F30(UnkObj1B6F58 *, UnkObj1B6F58 *); // 0x001B6F30
+
+struct UnkObj1B8E50
+{
+    int mFlags00;
+    int mField04;
+    int mField08;
+    UnkObj1B8BA0 mSub0C;
+    char pad_34[4];
+    UnkObj1B6F58 *mPtr38;
+    UnkObj1B6F58 *mPtr3C;
+};
+
+void StrCopyN64_1B7D80(char *arg0, const char *arg1)
+{
+    strncpy(arg0, arg1, 0x40);
+    arg0[0x3F] = 0;
+}
+
+void AnimClipByteSwap1B8040(AnimClip1B8040 *arg0)
+{
+    int i = 0;
+    if (arg0->mCount48 > 0)
+    {
+        AnimClipEntry1B8040 *p = arg0->mPairs54;
+        do
+        {
+            i++;
+            p->mField00 = ByteSwap32_1C1428(p->mField00);
+            p->mField04 = ByteSwap32_1C1428(p->mField04);
+            p++;
+        } while (i < arg0->mCount48);
+    }
+    arg0->mStartTime40 = ByteSwapFloat1C13E8(arg0->mStartTime40);
+    arg0->mEndTime44 = ByteSwapFloat1C13E8(arg0->mEndTime44);
+    arg0->mField50 = ByteSwap32_1C1428(arg0->mField50);
+    arg0->mCount48 = ByteSwap32_1C13A8(arg0->mCount48);
+    arg0->mField4C = ByteSwap32_1C13A8(arg0->mField4C);
+}
+
+void func_001B80E8(Obj1B80E8 *arg0, int arg1)
+{
+    arg0->mField4C = arg1;
+    arg0->mField00 = 0;
+    asm("");
+    arg0->mField40 = 0;
+    asm("");
+    arg0->mField44 = 0;
+    asm("");
+    arg0->mField50 = 0;
+    asm("");
+    arg0->mField48 = 0;
+}
+
+void UnkObj1B8108::ByteSwap1B8108()
+{
+    mField00 = ByteSwap32_1C1428(mField00);
+    mField04 = ByteSwap32_1C1428(mField04);
+}
+
+// Functions of 0x001B8000..0x001BBFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+int func_001B9D98();        // 0x001B9D98
+void MemFree1BD978(void *); // 0x001BD978
+void ByteSwap4Words1C11D8();       // 0x001C11D8
+void ByteSwap3Words1C1450(int);    // 0x001C1450
+
+void func_001B81C8(int arg0)
+{
+    ByteSwap4Words1C11D8();
+    ByteSwap3Words1C1450(arg0 + 0x10);
+}
+
+void UnkObj1B8B30::Destroy1B8B30()
+{
+    func_001BDCA0(mField34);
+    mField0C->Method1B7010();
+    mField38->Method1B7010();
+    mField3C->Method1B7010();
+    MemFree1BD978(mField40);
+    MemFree1BD978(mField44);
+    if (mField48 != 0)
+        MemFree1BD978(mField48);
+    MemFree1BD978(this);
+}
+
+void UnkObj1B8BA0::Method1B8BA0(int a, int b, int c, f32 x, f32 y, f32 z)
+{
+    mField04 = a;
+    mField08 = b;
+    mField0C = x;
+    mField10 = y;
+    mField14 = z;
+    mField18 = c;
+    mField20 = 1e-5f;
+    mField1C = 0;
+    mField24 = 0;
+    mField00->Method1B6F00();
+}
+
+void func_001B8BF0(UnkObj1B8BF0 *arg0, UnkObj1B6F00 *arg1, int arg2, int arg3, int arg4, f32 arg5, f32 arg6, f32 arg7)
+{
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+    arg0->mField0C = arg5;
+    arg0->mField10 = arg6;
+    arg0->mField14 = arg7;
+    arg0->mField18 = arg4;
+    arg0->mField20 = 0.00001f;
+    arg0->mSub00 = arg1;
+    arg0->mField1C = 0;
+    arg0->mField24 = 0;
+    arg1->Method1B6F00();
+}
+
+f32 func_001B8CC0(UnkObj1B8CC0 *arg0)
+{
+    return arg0->mField20 + arg0->mClip04->GetStartTime40();
+}
+
+f32 func_001B8CF0(UnkObj1B8CC0 *arg0)
+{
+    return arg0->mField24 + arg0->mClip04->GetStartTime40();
+}
+
+f32 UnkObj1B8D20::Method1B8D20()
+{
+    f32 temp_f0;
+    f32 temp_f1;
+
+    temp_f0 = mField20;
+    temp_f1 = mField24;
+    mField24 = temp_f0;
+    return temp_f0 - temp_f1;
+}
+
+// Matched from the second m2c sweep (globals, switch tables): strings and float constants are
+// literals, variables are data_<addr> in config/symbols.txt.
+
+int func_001B8E40(int *arg0)
+{
+    return *arg0 & 2;
+}
+
+#ifdef NON_MATCHING
+// 4/59 diffs ($s1/$s2 register allocation swap between arg1 and arg3)
+void func_001B8E50(UnkObj1B8E50 *arg0, int arg1, int arg2, int arg3, f32 arg4, f32 arg5, f32 arg6)
+{
+    int a3 = arg3;
+    int a1 = arg1;
+    func_001B6BE0(arg0->mPtr38, arg0->mPtr3C);
+    ActionMemcpy1B6F30(arg0->mPtr38, arg0->mPtr3C);
+    f32 eps = 1e-5f;
+    UnkObj1B8BA0 *s = &arg0->mSub0C;
+    do
+    {
+        s->mField04 = a1;
+        s->mField0C = arg4;
+        s->mField10 = arg5;
+        s->mField14 = arg6;
+        s->mField18 = a3;
+        s->mField20 = eps;
+        s->mField24 = 0;
+    } while (0);
+    s->mField08 = arg2;
+    s->mField1C = 0;
+    s->mField00->Method1B6F00();
+    do
+    {
+        arg0->mField08 = 0;
+    } while (0);
+    arg0->mFlags00 &= ~0xB;
+    if (arg2 & 0x100)
+        arg0->mFlags00 |= 4;
+    else
+        arg0->mFlags00 &= ~4;
+}
+#endif
 
 void func_001B8F40(UnkObj1B8F40 *arg0, int arg1, UnkObj1B6F00 *arg2, int arg3, int arg4, f32 arg5)
 {
@@ -489,6 +521,193 @@ void func_001B8F40(UnkObj1B8F40 *arg0, int arg1, UnkObj1B6F00 *arg2, int arg3, i
     arg0->mSub0C->Method1B6F00();
 }
 
+void func_001B9160(int arg0)
+{
+    ByteSwap4Words1C11D8();
+    ByteSwap3Words1C1450(arg0 + 0x10);
+}
+
+void func_001B9190(Obj1B9190 *arg0, int arg1, int arg2, unsigned short arg3, int arg4)
+{
+    func_001B3BE8(arg0, arg1, arg2);
+    arg0->mField40 = arg4;
+    arg0->mField44 = arg3;
+    arg0->mField46 = 0;
+}
+
+u16 UnkObj1B91D8::GetField2()
+{
+    return mField2;
+}
+
+int func_001B91E0(u16 *arg0)
+{
+    return ((*arg0 - 1) * 0x50) + 0x60;
+}
+
+void ActionMemFree1B9240(void *arg0)
+{
+    MemFree1BD978(arg0);
+}
+
+int func_001B9260(int arg0, int arg1)
+{
+    int a = arg1 * 0x50 + 0x10;
+    return arg0 + a;
+}
+
+// Writes a, b and c one after another into dst.
+void StrCat3_1B92F8(char *dst, const char *a, const char *b, const char *c)
+{
+    strcpy(dst, a);
+    StrCat151D70(dst, b);
+    StrCat151D70(dst, c);
+}
+
+void func_001B9350(Obj1B9350 *arg0)
+{
+    int i;
+    arg0->mField04 = 0;
+    arg0->mField00 = 0;
+    arg0->mField08 = 0;
+    asm("");
+    for (i = 0; i < 17; i++)
+        arg0->mField0C[i] = 0;
+    arg0->mField50 = 0;
+}
+
+void func_001B95D8(UnkObj1B95D8 *arg0, int *arg1)
+{
+    arg0->mArr0C[*arg1] = arg1;
+}
+
+int *func_001B9978(int arg0, int arg1)
+{
+    Table1B9978 *t = (Table1B9978 *)arg0;
+    unsigned int key = (unsigned int)arg1;
+    int res = 0;
+    Node1B9978 *n = t->mBuckets[key % t->mSize];
+    while (n != 0)
+    {
+        if (n->mKey == key)
+        {
+            res = n->mValue;
+            break;
+        }
+        n = n->mNext;
+    }
+    return (int *)res;
+}
+
+void UnkObj1B9B30::Method1B9B30(int count, void *buf)
+{
+    mField00 = count;
+    mField04 = buf;
+    memset(buf, 0, count * 4);
+}
+
+void *MemAlloc1BD958(int); // 0x001BD958
+
+HashTable1B9CA0 *HashTableCreate1B9B60(int arg0)
+{
+    int bytes = arg0 * 4;
+    HashTable1B9CA0 *t = (HashTable1B9CA0 *)MemAlloc1BD958(bytes + 8);
+    HashNode1B9CA0 **buckets = (HashNode1B9CA0 **)(t + 1);
+    if (t != 0)
+    {
+        t->mBucketCount00 = arg0;
+        t->mBuckets04 = buckets;
+        memset(buckets, 0, bytes);
+    }
+    return t;
+}
+
+int HashTableCount1B9C50(UnkTable1B9C50 *arg0)
+{
+    int count = 0;
+    int i;
+    for (i = 0; i < arg0->mSize00; i++)
+    {
+        UnkNode1B9C50 *n = arg0->mBuckets04[i];
+        while (n != 0)
+        {
+            n = n->mNext00;
+            count++;
+        }
+    }
+    return count;
+}
+
+void HashTableForEach1B9CA0(HashTable1B9CA0 *arg0, void (*cb)(int, int))
+{
+    for (int i = 0; i < arg0->mBucketCount00; i++)
+    {
+        HashNode1B9CA0 *node = arg0->mBuckets04[i];
+        while (node != 0)
+        {
+            int a1 = node->mValue08;
+            int a0 = node->mKey04;
+            node = node->mNext00;
+            cb(a0, a1);
+        }
+    }
+}
+
+void HashNodeAlloc1B9D30(int arg0, int arg1)
+{
+    HashNode1B9CA0 *node = (HashNode1B9CA0 *)MemAlloc1BD958(0xC);
+    if (node != 0)
+    {
+        node->mKey04 = arg0;
+        node->mValue08 = arg1;
+        node->mNext00 = 0;
+    }
+}
+
+void ActionMemFree1B9D78(void *arg0)
+{
+    MemFree1BD978(arg0);
+}
+
+void ActionMemFree1BA638(void *arg0)
+{
+    MemFree1BD978(arg0);
+}
+
+int func_001BA658(int arg0)
+{
+    int result;
+
+    result = 0;
+    if (arg0 != 0)
+    {
+        result = func_001B9D98();
+    }
+    return result;
+}
+
+int UnkTable1BADD8::Lookup1BADD8(int key)
+{
+    int idx = (key >> 8) & 0xFF;
+    int r = mDefault08;
+    if (idx != 0)
+    {
+        int e = mEntries0C[idx - 0x80];
+        r = e != 0 ? e : r;
+    }
+    return r;
+}
+
+int DynArray1BB0D0::GetCount()
+{
+    return mCount08;
+}
+
+int ArrayGetStride1BB0D8(int *arg0)
+{
+    return *arg0;
+}
+
 DynArray1BB0D0 *ArrayCreate1BB0E0(int arg0)
 {
     DynArray1BB0D0 *arr = (DynArray1BB0D0 *)MemAlloc1BD958(0x10);
@@ -502,46 +721,36 @@ DynArray1BB0D0 *ArrayCreate1BB0E0(int arg0)
     return arr;
 }
 
-struct UnkObj1B8BF0
+void DynArray1BB0D0::Clear()
 {
-    UnkObj1B6F00 *mSub00; // 0x00
-    int mField04;         // 0x04
-    int mField08;         // 0x08
-    f32 mField0C;         // 0x0C
-    f32 mField10;         // 0x10
-    f32 mField14;         // 0x14
-    int mField18;         // 0x18
-    int mField1C;         // 0x1C
-    f32 mField20;         // 0x20
-    int mField24;         // 0x24
-};
-
-void func_001B8BF0(UnkObj1B8BF0 *arg0, UnkObj1B6F00 *arg1, int arg2, int arg3, int arg4, f32 arg5, f32 arg6, f32 arg7)
-{
-    arg0->mField04 = arg2;
-    arg0->mField08 = arg3;
-    arg0->mField0C = arg5;
-    arg0->mField10 = arg6;
-    arg0->mField14 = arg7;
-    arg0->mField18 = arg4;
-    arg0->mField20 = 0.00001f;
-    arg0->mSub00 = arg1;
-    arg0->mField1C = 0;
-    arg0->mField24 = 0;
-    arg1->Method1B6F00();
+    mCount08 = 0;
 }
 
-int func_001BFEE0(int);             // 0x001BFEE0
-void func_001C00F8(int, void *, int);// 0x001C00F8
-void func_001BFFA0(int);            // 0x001BFFA0
-
-struct UnkObj1BB4A0
+void DynArray1BB0D0::Destroy()
 {
-    int mField00; // 0x00
-    int mField04; // 0x04
-    int mCount08; // 0x08
-    void *mData0C;// 0x0C
-};
+    void *tmp;
+
+    tmp = mData0C;
+    if (tmp != NULL)
+    {
+        MemFree1BD978(tmp);
+        mData0C = NULL;
+    }
+    mCapacity04 = 0;
+    mCount08 = 0;
+    MemFree1BD978(this);
+}
+
+void UnkObj1BB3E0::Method1BB3E0(int arg1)
+{
+    int tmp;
+
+    tmp = mField8;
+    if (tmp != 0)
+    {
+        qsort((void *)mFieldC, tmp, mField0, (int (*)(const void *, const void *))arg1);
+    }
+}
 
 #ifdef NON_MATCHING
 // 0x001BB4A0: register/stack ordering on hdr/ver and mCount08*mField00.
@@ -570,82 +779,99 @@ int func_001BB4A0(UnkObj1BB4A0 *arg0, int arg1)
 }
 #endif
 
-// Table of 128 entries indexed by the second byte of a key; an empty entry falls back to mDefault08.
-struct UnkTable1BADD8
+#ifdef NON_MATCHING
+// 64/130 diffs (register allocation for extern data_0027B5xx globals)
+int func_001BB570(const char *arg0, const char *arg1)
 {
-    char pad00[0x08];
-    int mDefault08;
-    int mEntries0C[128];
-
-    int Lookup1BADD8(int key); // 0x001BADD8
-};
-
-int UnkTable1BADD8::Lookup1BADD8(int key)
-{
-    int idx = (key >> 8) & 0xFF;
-    int r = mDefault08;
-    if (idx != 0)
+    if (data_0027B530 == 0)
     {
-        int e = mEntries0C[idx - 0x80];
-        r = e != 0 ? e : r;
+        data_0027B528 = 0;
+        data_0027B530 = MemAlloc1BD958(0x50);
+        if (data_0027B530 != 0)
+        {
+            data_0027B52C = 0xA;
+            data_0027B538[0] = 0;
+            data_0027B5B8[0] = 0;
+            data_0027B638[0] = 0;
+        }
     }
-    return r;
+    int ok = 1;
+    if (data_0027B528 >= data_0027B52C)
+    {
+        int grownOk = 0;
+        void *grown = MemAlloc1BD958(data_0027B52C * 0x10);
+        if (grown != 0)
+        {
+            grownOk = 1;
+            memcpy(grown, data_0027B530, data_0027B528 * 8);
+            MemFree1BD978(data_0027B530);
+            data_0027B530 = grown;
+            data_0027B52C *= 2;
+        }
+        ok = grownOk;
+    }
+    if (ok != 0)
+    {
+        int ret = 0;
+        int len0 = strlen(arg0);
+        int len1 = strlen(arg1);
+        char *s0 = (char *)MemAlloc1BD958(len0 + 2);
+        char *s1 = (char *)MemAlloc1BD958(len1 + 2);
+        if (s0 != 0)
+        {
+            if (s1 != 0)
+            {
+                strcpy(s0, arg0);
+                strcpy(s1, arg1);
+                func_00231B48(s0);
+                func_00231B48(s1);
+                if (arg0[len0 - 1] != ':')
+                    StrCat151D70(s0, ":");
+                char last = arg1[len1 - 1];
+                if (last != '/' && last != '\\')
+                    StrCat151D70(s1, "/");
+                ret = 1;
+                Entry27B530 *entries = (Entry27B530 *)data_0027B530;
+                entries[data_0027B528].mVal = s1;
+                entries[data_0027B528].mKey = s0;
+                data_0027B528++;
+                return ret;
+            }
+            MemFree1BD978(s0);
+        }
+        if (s1 != 0)
+            MemFree1BD978(s1);
+        ok = ret;
+    }
+    return ok;
+}
+#endif
+
+void SetStr27B538(const char *s)
+{
+    data_0027B538[0] = 0;
+    if (s != 0)
+    {
+        strcpy(data_0027B538, s);
+    }
 }
 
-int func_001B9260(int arg0, int arg1)
+void SetStr27B5B8(const char *s)
 {
-    int a = arg1 * 0x50 + 0x10;
-    return arg0 + a;
+    data_0027B5B8[0] = 0;
+    if (s != 0)
+    {
+        strcpy(data_0027B5B8, s);
+    }
 }
 
-struct Obj1B80E8
+void SetStr27B638(const char *s)
 {
-    unsigned char mField00;
-    char pad01[0x3F];
-    int mField40;
-    int mField44;
-    int mField48;
-    int mField4C;
-    int mField50;
-};
-void func_001B80E8(Obj1B80E8 *arg0, int arg1)
-{
-    arg0->mField4C = arg1;
-    arg0->mField00 = 0;
-    asm("");
-    arg0->mField40 = 0;
-    asm("");
-    arg0->mField44 = 0;
-    asm("");
-    arg0->mField50 = 0;
-    asm("");
-    arg0->mField48 = 0;
-}
-
-struct Obj1B9350
-{
-    int mField00;
-    int mField04;
-    int mField08;
-    int mField0C[16];
-    int mField4C;
-    int mField50;
-};
-void func_001B9350(Obj1B9350 *arg0)
-{
-    int i;
-    arg0->mField04 = 0;
-    arg0->mField00 = 0;
-    arg0->mField08 = 0;
-    asm("");
-    for (i = 0; i < 17; i++)
-        arg0->mField0C[i] = 0;
-    arg0->mField50 = 0;
-}
-void StrCopyN64_1B7D80(char *arg0, const char *arg1)
-{
-    strncpy(arg0, arg1, 0x40);
-    arg0[0x3F] = 0;
+    data_0027B638[0] = 0;
+    if (s != 0)
+    {
+        strcpy(data_0027B638, s);
+    }
 }
 
 void func_001BBDE0(char *arg0)
@@ -658,101 +884,18 @@ void func_001BBDE0(char *arg0)
     }
 }
 
-void func_001B3BE8(void *, int, int); // 0x001B3BE8
-struct Obj1B9190
+// Doubles the capacity of the data_0027B530 array; returns 1 when the allocation worked.
+int func_001BBE20()
 {
-    int mField00;
-    char pad04[0x3C];
-    int mField40;
-    short mField44;
-    short mField46;
-};
-void func_001B9190(Obj1B9190 *arg0, int arg1, int arg2, unsigned short arg3, int arg4)
-{
-    func_001B3BE8(arg0, arg1, arg2);
-    arg0->mField40 = arg4;
-    arg0->mField44 = arg3;
-    arg0->mField46 = 0;
-}
-
-struct Node1B9978
-{
-    Node1B9978 *mNext;
-    unsigned int mKey;
-    int mValue;
-};
-struct Table1B9978
-{
-    unsigned int mSize;
-    Node1B9978 **mBuckets;
-};
-int *func_001B9978(int arg0, int arg1)
-{
-    Table1B9978 *t = (Table1B9978 *)arg0;
-    unsigned int key = (unsigned int)arg1;
-    int res = 0;
-    Node1B9978 *n = t->mBuckets[key % t->mSize];
-    while (n != 0)
+    int ok = 0;
+    void *grown = MemAlloc1BD958(data_0027B52C * 0x10);
+    if (grown != 0)
     {
-        if (n->mKey == key)
-        {
-            res = n->mValue;
-            break;
-        }
-        n = n->mNext;
+        ok = 1;
+        memcpy(grown, data_0027B530, data_0027B528 * 8);
+        MemFree1BD978(data_0027B530);
+        data_0027B530 = grown;
+        data_0027B52C *= 2;
     }
-    return (int *)res;
-}
-
-void MemFree1BD978(void *);
-struct UnkNode1B9BC8
-{
-    UnkNode1B9BC8 *mNext;
-};
-struct UnkTable1B9BC8
-{
-    int mNumBuckets;
-    UnkNode1B9BC8 **mBuckets;
-};
-extern "C" void func_001B9BC8(void *arg0)
-{
-    UnkTable1B9BC8 *t = (UnkTable1B9BC8 *)arg0;
-    for (int i = 0; i < t->mNumBuckets; i++)
-    {
-        UnkNode1B9BC8 *n = t->mBuckets[i];
-        while (n != 0)
-        {
-            UnkNode1B9BC8 *next = n->mNext;
-            MemFree1BD978(n);
-            n = next;
-        }
-    }
-    MemFree1BD978(t);
-}
-
-struct UnkNode1B9C50
-{
-    UnkNode1B9C50 *mNext00;
-};
-
-struct UnkTable1B9C50
-{
-    int mSize00;
-    UnkNode1B9C50 **mBuckets04;
-};
-
-int HashTableCount1B9C50(UnkTable1B9C50 *arg0)
-{
-    int count = 0;
-    int i;
-    for (i = 0; i < arg0->mSize00; i++)
-    {
-        UnkNode1B9C50 *n = arg0->mBuckets04[i];
-        while (n != 0)
-        {
-            n = n->mNext00;
-            count++;
-        }
-    }
-    return count;
+    return ok;
 }

@@ -10,16 +10,6 @@ void func_00237A68(int, int, int); // 0x00237A68
 void func_00237AF0(int);           // 0x00237AF0
 extern int _impure_ptr;
 
-void func_00237B00(int arg0, int arg1)
-{
-    func_00237A68(_impure_ptr, arg0, arg1);
-}
-
-void func_00237B30()
-{
-    func_00237AF0(_impure_ptr);
-}
-
 int func_00239E80(int, int, int); // 0x00239E80
 extern int data_002B1018;
 
@@ -79,6 +69,16 @@ block_5:
     return (((var_v0 & (-1 << 0x20)) | (u32) sp0) & (0xFFFF0000U >> 0x20)) | ((s64) sp4 << 0x20);
 }
 #endif
+
+void func_00237B00(int arg0, int arg1)
+{
+    func_00237A68(_impure_ptr, arg0, arg1);
+}
+
+void func_00237B30()
+{
+    func_00237AF0(_impure_ptr);
+}
 
 #ifdef NON_MATCHING
 // 0x00237D08: 12 of 15 words differ

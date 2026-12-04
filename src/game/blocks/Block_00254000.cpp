@@ -21,7 +21,7 @@ extern u8 data_002809F7;
 
 #ifdef NON_MATCHING
 // 0x002545A8: 32 of 33 words differ
-u8 func_002545A8()
+u8 PrintTimeNotation2545A8()
 {
     u32 sp0;
     u8 sp4;

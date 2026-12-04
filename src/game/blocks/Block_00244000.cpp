@@ -1,44 +1,8 @@
 #include "common/types.h"
+
 #include "common/libc.h"
 
-// Functions of 0x00244000..0x00247FFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
-// are literals, variables are data_<addr> in config/symbols.txt.
-
-int func_00246898(u32 *arg0, u32 arg1)
-{
-    u32 temp_v0;
-
-    temp_v0 = *arg0;
-    *arg0 = arg1;
-    return (temp_v0 >> 8) & 1;
-}
-
 extern int data_0027FDA0;
-int func_00245F20(int arg0)
-{
-    int old = data_0027FDA0;
-    data_0027FDA0 = arg0;
-    return old;
-}
-
-void func_00239C80();           // 0x00239C80
-void func_002451E0(u16 *, int); // 0x002451E0
-
-u16 func_002453C8()
-{
-    u16 sp0;
-
-    func_002451E0(&sp0, 0x43A);
-    return sp0;
-}
-
-void func_00246EA8()
-{
-    func_00239C80();
-}
 
 void func_00244BF8(int, int, int, int, int); // 0x00244BF8
 int func_00244EC0();                    // 0x00244EC0
@@ -96,6 +60,17 @@ int func_002452A0()
     return var_v0;
 }
 #endif
+
+void func_00239C80();           // 0x00239C80
+void func_002451E0(u16 *, int); // 0x002451E0
+
+u16 func_002453C8()
+{
+    u16 sp0;
+
+    func_002451E0(&sp0, 0x43A);
+    return sp0;
+}
 
 #ifdef NON_MATCHING
 // 0x002456C8: 8 of 8 words differ
@@ -168,4 +143,31 @@ int func_00245AF8()
     if (a & 0x700) { return 1; }
     if (a & 0xC) { return 2; }
     return (a & 0x3000) ? 3 : 4;
+}
+
+int func_00245F20(int arg0)
+{
+    int old = data_0027FDA0;
+    data_0027FDA0 = arg0;
+    return old;
+}
+
+// Functions of 0x00244000..0x00247FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+int func_00246898(u32 *arg0, u32 arg1)
+{
+    u32 temp_v0;
+
+    temp_v0 = *arg0;
+    *arg0 = arg1;
+    return (temp_v0 >> 8) & 1;
+}
+
+void func_00246EA8()
+{
+    func_00239C80();
 }

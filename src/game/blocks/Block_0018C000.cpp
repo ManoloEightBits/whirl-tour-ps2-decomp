@@ -31,7 +31,7 @@ void func_0018F980()
     func_0018EFD8();
 }
 
-void func_0018FA18(void *arg0)
+void ActionMemFree18FA18(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -369,7 +369,7 @@ void func_00101BE0(UnkObj101BE0 *, int);
 extern void *data_002A5410;
 extern void *data_002A5380;
 
-void func_0018D7B8(char *arg0, int arg1)
+void AI_AttackSpray_Slot1_0018D7B8(char *arg0, int arg1)
 {
     *(void **)(arg0 + 0x54) = &data_002A5410;
     u8 i;
@@ -386,7 +386,7 @@ void func_0018D7B8(char *arg0, int arg1)
     func_00101BE0((UnkObj101BE0 *)arg0, arg1);
 }
 
-void func_0018D070(char *arg0, int arg1)
+void AI_AttackQuake_Slot1_0018D070(char *arg0, int arg1)
 {
     *(void **)(arg0 + 0x54) = &data_002A5380;
     u8 i;

@@ -6,22 +6,22 @@
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.
 
-int func_00239FA0()
+int ReturnNeg1_239FA0()
 {
     return -1;
 }
 
-int func_00239FA8()
+int ReturnNeg1_239FA8()
 {
     return -1;
 }
 
-int func_00239FB0()
+int ReturnNeg1_239FB0()
 {
     return -1;
 }
 
-int func_0023A068()
+int Return1_23A068()
 {
     return 1;
 }

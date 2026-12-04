@@ -64,7 +64,7 @@ struct UnkObj1491D8
 
 void func_001982D0(int, int); // 0x001982D0
 void Release198F38(void *);  // 0x00198F38
-void func_00191E40(void *);  // 0x00191E40
+void ActionMemFree191E40(void *);  // 0x00191E40
 void ArrayDestroy1BB168(int); // 0x001BB168
 void CleanupDialog1309E0(void *); // 0x001309E0
 void MemFree1BD978(void *);  // 0x001BD978
@@ -74,7 +74,7 @@ void func_001491D8(UnkObj1491D8 *arg0)
 {
     func_001982D0(arg0->mField98->mField1C, 0);
     Release198F38(arg0->mFieldA4);
-    func_00191E40(arg0->mField9C);
+    ActionMemFree191E40(arg0->mField9C);
     ArrayDestroy1BB168(arg0->mFieldCC);
     ArrayDestroy1BB168(arg0->mFieldC4);
     ArrayDestroy1BB168(arg0->mFieldC8);

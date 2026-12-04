@@ -1,26 +1,5 @@
 #include "common/types.h"
 
-// Functions of 0x001C8000..0x001CBFFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
-// are literals, variables are data_<addr> in config/symbols.txt.
-
-int func_001CA2A0(int arg0)
-{
-    return arg0;
-}
-
-void func_001CADE0()
-{
-
-}
-
-void func_001CB250()
-{
-
-}
-
 struct ListOwner1CA900
 {
     char pad00[0x20];
@@ -36,94 +15,33 @@ struct ListLink1CA900
     ListOwner1CA900 *mParent; // 0x10
 };
 
-void ListLinkPushFront20_1CA900(ListLink1CA900 *arg0)
-{
-    ListLink1CA900 *head = (ListLink1CA900 *)arg0->mParent->mListHead20;
-    arg0->mNext = head;
-    if (head != 0)
-        head->mPrev = arg0;
-    arg0->mPrev = 0;
-    arg0->mParent->mListHead20 = arg0;
-}
-
-void ListLinkPushFront24_1CA960(ListLink1CA900 *arg0)
-{
-    ListLink1CA900 *head = (ListLink1CA900 *)arg0->mParent->mListHead24;
-    arg0->mNext = head;
-    if (head != 0)
-        head->mPrev = arg0;
-    arg0->mPrev = 0;
-    arg0->mParent->mListHead24 = arg0;
-}
-
-void func_001CB258(void *); // 0x001CB258
-void func_001C93E8(void *); // 0x001C93E8
-void func_001CA270(int, int); // 0x001CA270
-
-
-void func_001CB6C0()
-{
-    func_001CA270(1, 0xFFFF);
-}
-
-
 struct UnkObj1D8258
 {
     s16 mField00; // 0x00
     char pad02[0x2];
     int mField04; // 0x04
 };
-void func_001D8258(UnkObj1D8258 *arg0)
-{
-    arg0->mField00 = 1;
-    arg0->mField04 = (int)arg0 + 8;
-}
+
 struct UnkObj1DBE20
 {
     char pad00[0xAC];
     f32 mFieldAC; // 0xAC
     f32 mFieldB0; // 0xB0
 };
-void func_001DBE20(UnkObj1DBE20 *arg0, f32 fparg0)
-{
-    arg0->mFieldAC = fparg0;
-    arg0->mFieldB0 = 1.0f / fparg0;
-}
 
 extern "C" void func_001C8B90(void *, int, int);
+
 struct UnkNode1CB140 { char pad00[0x74]; UnkNode1CB140 *mNext74; };
+
 struct UnkObj1CB140 { char pad00[0x8]; UnkNode1CB140 *mField08; };
-void func_001CB140(UnkObj1CB140 *arg0)
-{
-    UnkNode1CB140 *p = arg0->mField08;
-    while (p != 0)
-    {
-        UnkNode1CB140 *next = p->mNext74;
-        func_001C8B90(p, 1, 1);
-        p = next;
-    }
-}
 
 extern char data_0027B728[];
+
 void func_001C6EE8(char *);
-void func_001CA270(int arg0, int arg1)
-{
-    if (arg1 == 0xFFFF && arg0 != 0)
-        func_001C6EE8(data_0027B728);
-}
-
-int func_001CA800(void *arg0)
-{
-    return *(int *)(*(char **)((char *)arg0 + 0x28) + 0x14);
-}
-
-void func_001CB258(void *arg0, f32 arg1, f32 arg2)
-{
-    *(f32 *)((char *)arg0 + 0x5C) += (arg1 - arg2);
-}
 
 extern "C" void __builtin_delete(void *);
-void func_0020A0E8(void *); // 0x0020A0E8
+
+void ActionFree20A0E8(void *); // 0x0020A0E8
 
 struct UnkNodeBase1CB5D0
 {
@@ -157,6 +75,74 @@ struct UnkObj1CB5D0
     UnkNode1CB5D0 *mList14;
 };
 
+void func_001CA270(int arg0, int arg1)
+{
+    if (arg1 == 0xFFFF && arg0 != 0)
+        func_001C6EE8(data_0027B728);
+}
+
+// Functions of 0x001C8000..0x001CBFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+int func_001CA2A0(int arg0)
+{
+    return arg0;
+}
+
+int func_001CA800(void *arg0)
+{
+    return *(int *)(*(char **)((char *)arg0 + 0x28) + 0x14);
+}
+
+void ListLinkPushFront20_1CA900(ListLink1CA900 *arg0)
+{
+    ListLink1CA900 *head = (ListLink1CA900 *)arg0->mParent->mListHead20;
+    arg0->mNext = head;
+    if (head != 0)
+        head->mPrev = arg0;
+    arg0->mPrev = 0;
+    arg0->mParent->mListHead20 = arg0;
+}
+
+void ListLinkPushFront24_1CA960(ListLink1CA900 *arg0)
+{
+    ListLink1CA900 *head = (ListLink1CA900 *)arg0->mParent->mListHead24;
+    arg0->mNext = head;
+    if (head != 0)
+        head->mPrev = arg0;
+    arg0->mPrev = 0;
+    arg0->mParent->mListHead24 = arg0;
+}
+
+void Nop1CADE0()
+{
+
+}
+
+void func_001CB140(UnkObj1CB140 *arg0)
+{
+    UnkNode1CB140 *p = arg0->mField08;
+    while (p != 0)
+    {
+        UnkNode1CB140 *next = p->mNext74;
+        func_001C8B90(p, 1, 1);
+        p = next;
+    }
+}
+
+void Nop1CB250()
+{
+
+}
+
+void func_001CB258(void *arg0, f32 arg1, f32 arg2)
+{
+    *(f32 *)((char *)arg0 + 0x5C) += (arg1 - arg2);
+}
+
 void func_001CB5D0(UnkObj1CB5D0 *arg0, int flags)
 {
     UnkNode1CB5D0 *p = arg0->mList08;
@@ -179,7 +165,7 @@ void func_001CB5D0(UnkObj1CB5D0 *arg0, int flags)
     if (v->mData04 != &arg0->mList14)
     {
         if (v->mData04 != 0)
-            func_0020A0E8(v->mData04);
+            ActionFree20A0E8(v->mData04);
         v->mData04 = 0;
         arg0->mVec0C.mCap00 = 0;
     }
@@ -188,4 +174,26 @@ void func_001CB5D0(UnkObj1CB5D0 *arg0, int flags)
     {
         __builtin_delete(arg0);
     }
+}
+
+void func_001CB258(void *); // 0x001CB258
+void func_001C93E8(void *); // 0x001C93E8
+void func_001CA270(int, int); // 0x001CA270
+
+
+void func_001CB6C0()
+{
+    func_001CA270(1, 0xFFFF);
+}
+
+void func_001D8258(UnkObj1D8258 *arg0)
+{
+    arg0->mField00 = 1;
+    arg0->mField04 = (int)arg0 + 8;
+}
+
+void func_001DBE20(UnkObj1DBE20 *arg0, f32 fparg0)
+{
+    arg0->mFieldAC = fparg0;
+    arg0->mFieldB0 = 1.0f / fparg0;
 }

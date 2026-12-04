@@ -1,4 +1,5 @@
 #include "common/types.h"
+
 #include "common/libc.h"
 
 struct PickupDef;
@@ -21,33 +22,6 @@ struct UnkObj1272A0
     void SetField3CMin005_127328(f32 fparg0); // 0x00127328
 };
 
-void UnkObj1272A0::AddFlags1272A0(int arg1)
-{
-    mFlags28 |= arg1;
-}
-
-void UnkObj1272A0::RemoveFlags1272B0(int arg1)
-{
-    mFlags28 &= ~arg1;
-}
-
-void UnkObj1272A0::SetField2C(f32 fparg0)
-{
-    mField2C = fparg0;
-}
-
-void UnkObj1272A0::SetField3CMin005_127328(f32 fparg0)
-{
-    f32 tmp;
-
-    tmp = fparg0;
-    if (tmp < 0.05f)
-    {
-        tmp = 0.05f;
-    }
-    mField3C = tmp;
-}
-
 // UnkObj127458 (0x00127458): no RTTI; its layout is the fields these methods use.
 struct UnkObj127458
 {
@@ -56,11 +30,6 @@ struct UnkObj127458
 
     void SetField6F(s8 v); // 0x00127458
 };
-
-void UnkObj127458::SetField6F(s8 v)
-{
-    mField6F = v;
-}
 
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
@@ -74,7 +43,96 @@ int func_00182E98(int, int, int, int, int);  // 0x00182E98
 void func_001832A8(int, int);                // 0x001832A8
 int func_00183580(int);                      // 0x00183580
 extern int data_0025DC60;
+
 extern int data_0025DC64;
+
+void func_0012CEA8(int, void *, int);              // 0x0012CEA8
+void func_0012D2F0(int, u32, int, void *);         // 0x0012D2F0
+void func_0012D398(int);                  // 0x0012D398
+struct UnkObj182F88;
+
+extern int data_0025DC68;
+
+struct UnkObj127048
+{
+    int mField0; // 0x00
+    int mField4; // 0x04
+
+    void SetFields4_0(int a, int b); // 0x00127048
+};
+
+struct UnkObj12D0F0
+{
+    void ClearArrays12D0F0(); // 0x0012D0F0
+    void Destroy12D178(); // 0x0012D178
+};
+
+extern int data_0025DC60;
+
+struct UnkObj183480
+{
+    int GetField8(); // 0x00183578
+};
+
+// Synthesized from m2c (0x00127310)
+struct UnkObj127310
+{
+    char pad00[0x30];
+    f32 mField30; // 0x30
+    f32 mField34; // 0x34
+    void SetFields30And34_127310(f32 fparg0, f32 fparg1);
+};
+
+struct UnkObj1272C8
+{
+    char pad00[0x38];
+    f32 mField38; // 0x38
+    char pad3C[0x4];
+    Vec3f mVec40; // 0x40
+    Vec3f mVec4C; // 0x4C
+    Vec3f mVec58; // 0x58
+};
+
+void func_00183018(int, int, int, int, int); // 0x00183018
+
+// NON_MATCHING 8/13: the game copies `a` into $t0 (the fifth argument) first, before the other moves; ours does it
+// last (a local copy, `a + 0` and the order of the temporaries did not change it).
+
+extern int data_0025DC60;
+
+int func_00182E98(int, int, int, int, int);
+
+struct UnkObj127270
+{
+    char pad00[0xF4];
+    u8 mFieldF4;
+    char padF5[3];
+    char mBufF8[1];
+};
+
+struct UnkEntry1273D8
+{
+    int mField0;
+    int mField4;
+    int mField8;
+    int mFieldC;
+};
+
+struct UnkObj1273D8
+{
+    char pad00[0x6D];
+    u8 mField6D;
+    char pad6E[0x1A];
+    UnkEntry1273D8 mEntries88[1];
+};
+
+int func_00126068()
+{
+    int ret = 0;
+    if (data_0025DC60 != 0)
+        ret = ((UnkObj183480 *)data_0025DC60)->GetField8();
+    return ret;
+}
 
 int func_001260A0()
 {
@@ -126,6 +184,14 @@ int func_001261D0(int arg0, int arg1)
         var_v0 = func_00182E20(data_0025DC60, arg0, arg1);
     }
     return var_v0;
+}
+
+int func_00126208(int a, int b, int c, int d)
+{
+    int r = 0;
+    if (data_0025DC60 != 0)
+        r = func_00182E98(data_0025DC60, a, b, c, d);
+    return r;
 }
 
 int func_00126250(int arg0)
@@ -260,6 +326,72 @@ int func_00126430(int arg0, int arg1, int arg2)
     return var_v0;
 }
 
+void func_00182F88(UnkObj182F88 *, int);             // 0x00182F88
+PickupDef *func_00182FD0(UnkObj182F88 *, const char *); // 0x00182FD0
+void func_001830A0(UnkObj182F88 *, int);             // 0x001830A0
+void func_001830F0(int, int, int);        // 0x001830F0
+void func_001831F8(int, int, int, const char *);   // 0x001831F8
+
+void RequestFontSet126470(int arg0, int arg1)
+{
+    if (data_0025DC60 != 0)
+    {
+        func_001831F8(data_0025DC60, arg0, arg1, "db_fontset");
+    }
+}
+
+u32 HashStringCRC32(const char *); // 0x001B1CD0
+int func_00182F38(int, u32);       // 0x00182F38
+
+int FindFont1264A8(const char *name)
+{
+    int ret = 0;
+    if (data_0025DC60 != 0)
+        ret = func_00182F38(data_0025DC60, HashStringCRC32(name));
+    return ret;
+}
+
+void Action182F88(int arg0)
+{
+    func_00182F88((UnkObj182F88 *)data_0025DC60, arg0);
+}
+
+// Looks a pickup type's definition up by name in the definition database (data_0025DC60).
+PickupDef *FindPickupDef(const char *name)
+{
+    return func_00182FD0((UnkObj182F88 *)data_0025DC60, name);
+}
+
+#ifdef NON_MATCHING
+void func_00126540(int a, int b, int c)
+{
+    func_00183018(data_0025DC60, a, b, c, a);
+}
+#endif
+
+void Action1830A0(int arg0)
+{
+    func_001830A0((UnkObj182F88 *)data_0025DC60, arg0);
+}
+
+void func_001265A0(int arg0, int arg1)
+{
+    func_001830F0(data_0025DC60, arg0, arg1);
+}
+
+void func_001265D0()
+{
+    if (data_0025DC64 != 0)
+    {
+        ((UnkObj12D0F0 *)data_0025DC64)->ClearArrays12D0F0();
+        if (data_0025DC64 != 0)
+        {
+            ((UnkObj12D0F0 *)data_0025DC64)->Destroy12D178();
+            data_0025DC64 = 0;
+        }
+    }
+}
+
 void func_00126620(int arg0, int arg1, int arg2, int arg3)
 {
     if (data_0025DC64 == 0)
@@ -277,45 +409,6 @@ void func_001266A0(int arg0)
     {
         func_0012D278(data_0025DC64, arg0);
     }
-}
-
-void func_0012CEA8(int, void *, int);              // 0x0012CEA8
-void func_0012D2F0(int, u32, int, void *);         // 0x0012D2F0
-void func_0012D398(int);                  // 0x0012D398
-struct UnkObj182F88;
-void func_00182F88(UnkObj182F88 *, int);             // 0x00182F88
-PickupDef *func_00182FD0(UnkObj182F88 *, const char *); // 0x00182FD0
-void func_001830A0(UnkObj182F88 *, int);             // 0x001830A0
-void func_001830F0(int, int, int);        // 0x001830F0
-void func_001831F8(int, int, int, const char *);   // 0x001831F8
-
-void RequestFontSet126470(int arg0, int arg1)
-{
-    if (data_0025DC60 != 0)
-    {
-        func_001831F8(data_0025DC60, arg0, arg1, "db_fontset");
-    }
-}
-
-void Action182F88(int arg0)
-{
-    func_00182F88((UnkObj182F88 *)data_0025DC60, arg0);
-}
-
-// Looks a pickup type's definition up by name in the definition database (data_0025DC60).
-PickupDef *FindPickupDef(const char *name)
-{
-    return func_00182FD0((UnkObj182F88 *)data_0025DC60, name);
-}
-
-void Action1830A0(int arg0)
-{
-    func_001830A0((UnkObj182F88 *)data_0025DC60, arg0);
-}
-
-void func_001265A0(int arg0, int arg1)
-{
-    func_001830F0(data_0025DC60, arg0, arg1);
 }
 
 void SendScriptEvent(u32 eventCrc, int arg1, void *arg2)
@@ -342,189 +435,16 @@ void Action12D398()
     }
 }
 
-extern int data_0025DC68;
-
 void *func_00127038()
 {
     return &data_0025DC68;
 }
-
-struct UnkObj127048
-{
-    int mField0; // 0x00
-    int mField4; // 0x04
-
-    void SetFields4_0(int a, int b); // 0x00127048
-};
 
 void UnkObj127048::SetFields4_0(int a, int b)
 {
     mField0 = b;
     mField4 = a;
 }
-
-struct UnkObj12D0F0
-{
-    void ClearArrays12D0F0(); // 0x0012D0F0
-    void Destroy12D178(); // 0x0012D178
-};
-
-void func_001265D0()
-{
-    if (data_0025DC64 != 0)
-    {
-        ((UnkObj12D0F0 *)data_0025DC64)->ClearArrays12D0F0();
-        if (data_0025DC64 != 0)
-        {
-            ((UnkObj12D0F0 *)data_0025DC64)->Destroy12D178();
-            data_0025DC64 = 0;
-        }
-    }
-}
-
-extern int data_0025DC60;
-u32 HashStringCRC32(const char *); // 0x001B1CD0
-int func_00182F38(int, u32);       // 0x00182F38
-
-int FindFont1264A8(const char *name)
-{
-    int ret = 0;
-    if (data_0025DC60 != 0)
-        ret = func_00182F38(data_0025DC60, HashStringCRC32(name));
-    return ret;
-}
-
-struct UnkObj183480
-{
-    int GetField8(); // 0x00183578
-};
-
-int func_00126068()
-{
-    int ret = 0;
-    if (data_0025DC60 != 0)
-        ret = ((UnkObj183480 *)data_0025DC60)->GetField8();
-    return ret;
-}
-
-// Synthesized from m2c (0x00127310)
-struct UnkObj127310
-{
-    char pad00[0x30];
-    f32 mField30; // 0x30
-    f32 mField34; // 0x34
-    void SetFields30And34_127310(f32 fparg0, f32 fparg1);
-};
-
-void UnkObj127310::SetFields30And34_127310(f32 fparg0, f32 fparg1)
-{
-    this->mField30 = fparg0;
-    this->mField34 = fparg1;
-}
-
-struct UnkObj1272C8
-{
-    char pad00[0x38];
-    f32 mField38; // 0x38
-    char pad3C[0x4];
-    Vec3f mVec40; // 0x40
-    Vec3f mVec4C; // 0x4C
-    Vec3f mVec58; // 0x58
-};
-
-void func_001272C8(UnkObj1272C8 *arg0, f32 a, f32 x, f32 y, f32 z)
-{
-    Vec3f *v = &arg0->mVec40;
-    arg0->mField38 = a;
-    arg0->mVec40.x = x;
-    v->y = y;
-    v->z = z;
-}
-
-void func_001272E0(UnkObj1272C8 *arg0, f32 x, f32 y, f32 z)
-{
-    Vec3f *v = &arg0->mVec4C;
-    arg0->mVec4C.x = x;
-    v->y = y;
-    v->z = z;
-}
-
-void func_001272F8(UnkObj1272C8 *arg0, f32 x, f32 y, f32 z)
-{
-    Vec3f *v = &arg0->mVec58;
-    arg0->mVec58.x = x;
-    v->y = y;
-    v->z = z;
-}
-
-void func_00183018(int, int, int, int, int); // 0x00183018
-
-// NON_MATCHING 8/13: the game copies `a` into $t0 (the fifth argument) first, before the other moves; ours does it
-// last (a local copy, `a + 0` and the order of the temporaries did not change it).
-#ifdef NON_MATCHING
-void func_00126540(int a, int b, int c)
-{
-    func_00183018(data_0025DC60, a, b, c, a);
-}
-#endif
-
-extern int data_0025DC60;
-int func_00182E98(int, int, int, int, int);
-int func_00126208(int a, int b, int c, int d)
-{
-    int r = 0;
-    if (data_0025DC60 != 0)
-        r = func_00182E98(data_0025DC60, a, b, c, d);
-    return r;
-}
-
-
-struct UnkObj127270
-{
-    char pad00[0xF4];
-    u8 mFieldF4;
-    char padF5[3];
-    char mBufF8[1];
-};
-
-
-#ifdef NON_MATCHING
-// 0x00127270: 5/12: the game keeps arg0 in $v0 and loads the count into $v1; ours uses $v1/$v2 (local copies, store order tried).
-void func_00127270(UnkObj127270 *arg0, UnkObj127270 *arg1)
-{
-    u8 n = arg1->mFieldF4;
-    arg0->mFieldF4 = n;
-    memcpy(arg0->mBufF8, arg1->mBufF8, n);
-}
-#endif
-
-struct UnkEntry1273D8
-{
-    int mField0;
-    int mField4;
-    int mField8;
-    int mFieldC;
-};
-
-struct UnkObj1273D8
-{
-    char pad00[0x6D];
-    u8 mField6D;
-    char pad6E[0x1A];
-    UnkEntry1273D8 mEntries88[1];
-};
-
-#ifdef NON_MATCHING
-// 0x001273D8: 5/12: the game masks the index with andi 0xFF after lbu and stores field C, 4, 8, 0 in that order; ours moves instead of andi and stores field 0 first (u8, int, & 0xFF forms tried).
-void func_001273D8(UnkObj1273D8 *arg0, int arg1, int arg2, int arg3, int arg4)
-{
-    UnkEntry1273D8 *e = &arg0->mEntries88[arg0->mField6D++];
-    e->mFieldC = arg4;
-    e->mField4 = arg2;
-    e->mField8 = arg3;
-    e->mField0 = arg1;
-}
-#endif
 
 void func_001270C0(char *arg0, const char *arg1, int arg2, int arg3)
 {
@@ -560,4 +480,89 @@ void func_001270C0(char *arg0, const char *arg1, int arg2, int arg3)
         arg0[0x6F] = 0;
     } while (0);
     arg0[0xF4] = 0;
+}
+
+#ifdef NON_MATCHING
+// 0x00127270: 5/12: the game keeps arg0 in $v0 and loads the count into $v1; ours uses $v1/$v2 (local copies, store order tried).
+void func_00127270(UnkObj127270 *arg0, UnkObj127270 *arg1)
+{
+    u8 n = arg1->mFieldF4;
+    arg0->mFieldF4 = n;
+    memcpy(arg0->mBufF8, arg1->mBufF8, n);
+}
+#endif
+
+void UnkObj1272A0::AddFlags1272A0(int arg1)
+{
+    mFlags28 |= arg1;
+}
+
+void UnkObj1272A0::RemoveFlags1272B0(int arg1)
+{
+    mFlags28 &= ~arg1;
+}
+
+void func_001272C8(UnkObj1272C8 *arg0, f32 a, f32 x, f32 y, f32 z)
+{
+    Vec3f *v = &arg0->mVec40;
+    arg0->mField38 = a;
+    arg0->mVec40.x = x;
+    v->y = y;
+    v->z = z;
+}
+
+void func_001272E0(UnkObj1272C8 *arg0, f32 x, f32 y, f32 z)
+{
+    Vec3f *v = &arg0->mVec4C;
+    arg0->mVec4C.x = x;
+    v->y = y;
+    v->z = z;
+}
+
+void func_001272F8(UnkObj1272C8 *arg0, f32 x, f32 y, f32 z)
+{
+    Vec3f *v = &arg0->mVec58;
+    arg0->mVec58.x = x;
+    v->y = y;
+    v->z = z;
+}
+
+void UnkObj127310::SetFields30And34_127310(f32 fparg0, f32 fparg1)
+{
+    this->mField30 = fparg0;
+    this->mField34 = fparg1;
+}
+
+void UnkObj1272A0::SetField2C(f32 fparg0)
+{
+    mField2C = fparg0;
+}
+
+void UnkObj1272A0::SetField3CMin005_127328(f32 fparg0)
+{
+    f32 tmp;
+
+    tmp = fparg0;
+    if (tmp < 0.05f)
+    {
+        tmp = 0.05f;
+    }
+    mField3C = tmp;
+}
+
+#ifdef NON_MATCHING
+// 0x001273D8: 5/12: the game masks the index with andi 0xFF after lbu and stores field C, 4, 8, 0 in that order; ours moves instead of andi and stores field 0 first (u8, int, & 0xFF forms tried).
+void func_001273D8(UnkObj1273D8 *arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    UnkEntry1273D8 *e = &arg0->mEntries88[arg0->mField6D++];
+    e->mFieldC = arg4;
+    e->mField4 = arg2;
+    e->mField8 = arg3;
+    e->mField0 = arg1;
+}
+#endif
+
+void UnkObj127458::SetField6F(s8 v)
+{
+    mField6F = v;
 }

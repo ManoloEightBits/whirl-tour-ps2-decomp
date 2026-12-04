@@ -1,41 +1,6 @@
 #include "common/types.h"
+
 #include "common/libc.h"
-
-// Functions of 0x00190000..0x00193FFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-int func_00190D88();        // 0x00190D88
-void MemFree1BD978(void *); // 0x001BD978
-
-int func_00190BB8(int arg0)
-{
-    return arg0 + 0x1900;
-}
-
-int func_00190D90()
-{
-    return func_00190D88() == 0;
-}
-
-int func_00190DB8(int arg0)
-{
-    return arg0 + 0xC;
-}
-
-int func_00190DC0(int arg0)
-{
-    return arg0 + 4;
-}
-
-void func_00191768(void *arg0)
-{
-    MemFree1BD978(arg0);
-}
-
-void func_00191E40(void *arg0)
-{
-    MemFree1BD978(arg0);
-}
 
 // UnkObj190B68 (0x00190B68..0x00190BA0): no RTTI; its layout is the fields these methods use.
 struct UnkObj190B68
@@ -50,21 +15,6 @@ struct UnkObj190B68
     int Method190B70();   // 0x00190B70
     int GetField14();     // 0x00190BA0
 };
-
-int UnkObj190B68::GetField8()
-{
-    return mField8;
-}
-
-int UnkObj190B68::Method190B70()
-{
-    return mFieldC != 0;
-}
-
-int UnkObj190B68::GetField14()
-{
-    return mField14;
-}
 
 // UnkObj190D70 (0x00190D70..0x00190D88): no RTTI; its layout is the fields these methods use.
 struct UnkObj190D70
@@ -82,26 +32,6 @@ struct UnkObj190D70
     int GetField30();     // 0x00190D88
 };
 
-int UnkObj190D70::GetField48()
-{
-    return mField48;
-}
-
-int UnkObj190D70::GetField44()
-{
-    return mField44;
-}
-
-int UnkObj190D70::GetField40()
-{
-    return mField40;
-}
-
-int UnkObj190D70::GetField30()
-{
-    return mField30;
-}
-
 // UnkObj190DB0 (0x00190DB0): no RTTI; its layout is the fields these methods use.
 struct UnkObj190DB0
 {
@@ -111,11 +41,6 @@ struct UnkObj190DB0
     int GetField2C();     // 0x00190DB0
 };
 
-int UnkObj190DB0::GetField2C()
-{
-    return mField2C;
-}
-
 // UnkObj191320 (0x00191320): no RTTI; its layout is the fields these methods use.
 struct UnkObj191320
 {
@@ -124,15 +49,6 @@ struct UnkObj191320
 
     int Method191320();     // 0x00191320
 };
-
-int UnkObj191320::Method191320()
-{
-    if (func_00190D88() == 0)
-    {
-        mField3480 = 0;
-    }
-    return 1;
-}
 
 // UnkObj1914A0 (0x001914A0..0x00191568): no RTTI; its layout is the fields these methods use.
 struct UnkObj1914A0
@@ -149,21 +65,6 @@ struct UnkObj1914A0
     void Method191568();     // 0x00191568
 };
 
-int UnkObj1914A0::GetField3480()
-{
-    return mField3480;
-}
-
-int UnkObj1914A0::GetField4()
-{
-    return mField4;
-}
-
-void UnkObj1914A0::Method191568()
-{
-    mField34 += 1;
-}
-
 // UnkObj192470 (0x00192470): no RTTI; its layout is the fields these methods use.
 struct UnkObj192470
 {
@@ -173,39 +74,6 @@ struct UnkObj192470
     int GetField20();     // 0x00192470
 };
 
-int UnkObj192470::GetField20()
-{
-    return mField20;
-}
-
-// Matched from the second m2c sweep (globals, switch tables): strings and float constants are
-// literals, variables are data_<addr> in config/symbols.txt.
-
-void func_00191E60(int, f32, f32, f32); // 0x00191E60
-int MemAlloc1BD958(int);                // 0x001BD958
-
-int func_00190B80(int *arg0)
-{
-    return *arg0;
-}
-
-int func_00191560(int *arg0)
-{
-    return *arg0;
-}
-
-int func_00191DD8(f32 fparg0, f32 fparg1, f32 fparg2)
-{
-    int temp_v0;
-
-    temp_v0 = MemAlloc1BD958(0x3C);
-    if (temp_v0 != 0)
-    {
-        func_00191E60(temp_v0, fparg0, fparg1, fparg2);
-    }
-    return temp_v0;
-}
-
 int *func_00190E80();    // 0x00190E80
 void func_00191510(int, int); // 0x00191510
 
@@ -214,27 +82,6 @@ struct UnkObj190BC0
     char pad0000[0x1900];
     char mPath1900[0x100]; // 0x1900: length unknown
 };
-
-// Whether the path at +0x1900 is the root, "/".
-int func_00190BC0(UnkObj190BC0 *obj)
-{
-    return strcmp(obj->mPath1900, "/") == 0;
-}
-
-void func_00190D50(int arg0)
-{
-    func_00191510(arg0, 0x1F);
-}
-
-int func_00190E98()
-{
-    return *func_00190E80();
-}
-
-void func_00191550(int *arg0, int arg1)
-{
-    *arg0 = arg1;
-}
 
 struct UnkElem190B88
 {
@@ -247,11 +94,6 @@ struct UnkObj190B88
     u16 mField54; // 0x54
 };
 
-int func_00190B88(int arg0, int arg1)
-{
-    return ((UnkObj190B88 *)(arg0 + (arg1 << 6)))->mField54 & 0x20;
-}
-
 struct UnkElem190EB8
 {
     char field_0x0[0x84];
@@ -262,22 +104,8 @@ struct UnkElem190EB8
     char field_0x94[0x1A00 - 0x94];
 };
 
-int func_00190EB8(int arg0, int arg1)
-{
-    return ((UnkElem190EB8 *)((char *)arg0 + arg1 * 0x1A00))->mField84;
-}
-
-int func_00190ED0(int arg0, int arg1)
-{
-    return ((UnkElem190EB8 *)((char *)arg0 + arg1 * 0x1A00))->mField90;
-}
-
-int func_001911B0(int arg0, int arg1)
-{
-    return ((UnkElem190EB8 *)((char *)arg0 + arg1 * 0x1A00))->mField88;
-}
-
 struct UnkSub190C88;
+
 void func_00190DC8(UnkSub190C88 *, const char *, const char *, int); // 0x00190DC8
 void func_00191510(int, int);                                        // 0x00191510
 void *func_001BC9D0(void *, int);                                    // 0x001BC9D0
@@ -301,6 +129,214 @@ struct UnkAlloc190C88
     char pad00[0x14];
     UnkSub190C88 *mPtr14; // 0x14
 };
+
+struct UnkObj1911C8
+{
+    char pad00[0xC];
+    int mField0C; // 0x0C
+};
+
+struct UnkSub191350
+{
+    int mField00;
+    char pad04[0x48];
+};
+
+struct UnkObj191350
+{
+    char pad00[0x30];
+    int mField30;                // 0x30
+    int mField34;                // 0x34
+    char pad38[0x04];
+    int mField3C;                // 0x3C
+    int mField40;                // 0x40
+    int mField44;                // 0x44
+    int mField48;                // 0x48
+    char pad4C[0x3434];
+    int mCount3480;              // 0x3480
+    char pad3484[0x48];
+    UnkSub191350 mItems34CC[1];  // 0x34CC (val at +0x4C -> +0x34CC)
+};
+
+struct UnkEntry1922B8
+{
+    char pad00[0x38];
+    f32 mDur38; // 0x38
+};
+
+struct UnkObj1922B8
+{
+    int mField00;               // 0x00
+    f32 mSpeed04;               // 0x04
+    u32 mLimit08;               // 0x08
+    int mField0C;               // 0x0C
+    u32 mIndex10;               // 0x10
+    u32 mCount14;               // 0x14
+    UnkEntry1922B8 **mArr18;    // 0x18
+    f32 mTimer1C;               // 0x1C
+    int mDone20;                // 0x20
+};
+
+// Slots of 0x1A00 bytes from +0x80; a request moves slot `idx` to a new action when the slot is in state 2.
+struct UnkSlot191050
+{
+    int mField00;
+    int mState04;
+    char pad08[0x19F8];
+};
+
+struct UnkObj191050
+{
+    char pad00[0x30];
+    int mAction30;
+    int mField34;
+    char pad38[0x04];
+    int mField3C;
+    char pad40[0x08];
+    int mSlot48;
+    char pad4C[0x34];
+    UnkSlot191050 mSlots80[1];
+
+    void Request191050(int idx); // 0x00191050
+    void Request191090(int idx); // 0x00191090
+    int NameEquals1910F0(int idx, const char *name); // 0x001910F0
+    int Begin191128(int idx, const char *name); // 0x00191128
+};
+
+#include "common/libc.h"
+
+// Stores twelve levels given as floats in 0..1 as integers in 0..127.
+struct UnkLevels1917F0
+{
+    char pad00[0x10];
+    int mLevel10;
+    int mLevel14;
+    int mLevel18;
+    char pad1C[0x04];
+    int mLevel20;
+    int mLevel24;
+    int mLevel28;
+    char pad2C[0x04];
+    int mLevel30;
+    int mLevel34;
+    int mLevel38;
+    char pad3C[0x04];
+    int mLevel40;
+    int mLevel44;
+    int mLevel48;
+
+    void Set1917F0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k, f32 l); // 0x001917F0
+};
+
+int func_00190D88(); // 0x00190D88
+
+// NON_MATCHING 24/34: the prologue saves and the use of $s0..$s3 are in another order (name, slot offset and return
+// value live in different registers).
+
+struct Obj1917C8
+{
+    char pad00[0x50];
+    float mField50;
+    float mField54;
+    float mField58;
+    float mField5C;
+};
+
+int func_001509C8();
+
+int func_001509F0();
+
+int sprintf(char *, const char *, ...);
+
+void func_001918A0_1(void *) __asm__("func_001918A0__FPvP7Mat4x4fT1");
+
+void func_00191A10(void *, Mat4x4f *, Mat4x4f *);
+
+int func_00190D88(void *);
+
+extern "C" char *strcpy(char *, const char *);
+
+struct UnkElem191128
+{
+    char pad00[0x80];
+    char mStr80[0x1980];
+};
+
+struct UnkObj191128
+{
+    char pad00[0x30];
+    int mField30;
+    int mField34;
+    char pad38[0x4];
+    int mField3C;
+    char pad40[0x8];
+    int mField48;
+    char pad4C[0x18B4];
+    UnkElem191128 mArr1900[1];
+};
+
+int func_00190B08(int arg0, int *arg1)
+{
+    int sum = 0;
+    for (int i = 0; i < arg0; i++)
+        sum += (arg1[i] + 0x3FF) / 1024;
+    sum += (arg0 + 1) / 2;
+    return sum + 2;
+}
+
+int UnkObj190B68::GetField8()
+{
+    return mField8;
+}
+
+int UnkObj190B68::Method190B70()
+{
+    return mFieldC != 0;
+}
+
+// Matched from the second m2c sweep (globals, switch tables): strings and float constants are
+// literals, variables are data_<addr> in config/symbols.txt.
+
+void func_00191E60(int, f32, f32, f32); // 0x00191E60
+int MemAlloc1BD958(int);                // 0x001BD958
+
+int func_00190B80(int *arg0)
+{
+    return *arg0;
+}
+
+int func_00190B88(int arg0, int arg1)
+{
+    return ((UnkObj190B88 *)(arg0 + (arg1 << 6)))->mField54 & 0x20;
+}
+
+int UnkObj190B68::GetField14()
+{
+    return mField14;
+}
+
+int func_00190BA8(int arg0, int arg1)
+{
+    int a = (arg1 << 6) + 0x40;
+    return arg0 + a;
+}
+
+// Functions of 0x00190000..0x00193FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+int func_00190D88();        // 0x00190D88
+void MemFree1BD978(void *); // 0x001BD978
+
+int func_00190BB8(int arg0)
+{
+    return arg0 + 0x1900;
+}
+
+// Whether the path at +0x1900 is the root, "/".
+int func_00190BC0(UnkObj190BC0 *obj)
+{
+    return strcmp(obj->mPath1900, "/") == 0;
+}
 
 void *func_00190C88()
 {
@@ -333,56 +369,184 @@ void *func_00190C88()
     return alloc->mPtr14;
 }
 
-void func_00191520(u8 *arg0)
+void func_00190D50(int arg0)
 {
-    *(int *)(arg0 + 0x04) = 0;
-    *(int *)(arg0 + 0x00) = 1;
-    *(int *)(arg0 + 0x08) = 0;
-    *(int *)(arg0 + 0x0C) = 0;
-    *(int *)(arg0 + 0x10) = 0;
-    *(int *)(arg0 + 0x14) = 0;
-    *(u16 *)(arg0 + 0x1900) = data_002A55B0;
+    func_00191510(arg0, 0x1F);
 }
 
-struct UnkObj1911C8
+int UnkObj190D70::GetField48()
 {
-    char pad00[0xC];
-    int mField0C; // 0x0C
-};
+    return mField48;
+}
+
+int UnkObj190D70::GetField44()
+{
+    return mField44;
+}
+
+int UnkObj190D70::GetField40()
+{
+    return mField40;
+}
+
+int UnkObj190D70::GetField30()
+{
+    return mField30;
+}
+
+int func_00190D90()
+{
+    return func_00190D88() == 0;
+}
+
+int UnkObj190DB0::GetField2C()
+{
+    return mField2C;
+}
+
+int func_00190DB8(int arg0)
+{
+    return arg0 + 0xC;
+}
+
+int func_00190DC0(int arg0)
+{
+    return arg0 + 4;
+}
+
+void ActionSprintf190E18(char *arg0, char *arg1)
+{
+    sprintf(arg1, "%s%05d%s", (char *)func_001509F0(), func_001509C8(), arg0 + 4);
+}
+
+int func_00190E98()
+{
+    return *func_00190E80();
+}
+
+int func_00190EB8(int arg0, int arg1)
+{
+    return ((UnkElem190EB8 *)((char *)arg0 + arg1 * 0x1A00))->mField84;
+}
+
+int func_00190ED0(int arg0, int arg1)
+{
+    return ((UnkElem190EB8 *)((char *)arg0 + arg1 * 0x1A00))->mField90;
+}
+
+void func_00190EE8(UnkObj191350 *arg0, int arg1)
+{
+    if (((UnkObj190D70 *)arg0)->GetField30() == 0)
+    {
+        arg0->mField48 = arg1;
+        arg0->mField30 = 1;
+        arg0->mField3C = 0;
+        arg0->mField34 = 0;
+    }
+}
+
+void func_00190F30(UnkObj191350 *arg0, int arg1)
+{
+    if (((UnkObj190D70 *)arg0)->GetField30() == 0)
+    {
+        arg0->mField48 = arg1;
+        arg0->mField30 = 2;
+        arg0->mField3C = 0;
+        arg0->mField34 = 0;
+    }
+}
+
+void UnkObj191050::Request191050(int idx)
+{
+    u8 *p = (u8 *)this + (idx * 0x1A00 + 0x80);
+    if (*(int *)(p + 4) == 2)
+    {
+        mSlot48 = idx;
+        mAction30 = 0x1B;
+        mField3C = 0;
+        mField34 = 0;
+    }
+}
+
+void UnkObj191050::Request191090(int idx)
+{
+    u8 *p = (u8 *)this + (idx * 0x1A00 + 0x80);
+    if (*(int *)(p + 4) == 2)
+    {
+        mSlot48 = idx;
+        mAction30 = 0x1D;
+        mField3C = 0;
+        mField34 = 0;
+    }
+}
+
+int func_001910D0(int arg0, int arg1, int arg2)
+{
+    int a = arg1 * 0x1A00 + 0x80;
+    int b = arg0 + a;
+    return (arg2 << 6) + b + 0x60;
+}
+
+int UnkObj191050::NameEquals1910F0(int idx, const char *name)
+{
+    return strcmp((const char *)this + (idx * 0x1A00 + 0x80) + 0x1901, name) == 0;
+}
+
+#ifdef NON_MATCHING
+int UnkObj191050::Begin191128(int idx, const char *name)
+{
+    int ret = 0;
+    if (func_00190D88() == 0)
+    {
+        mSlot48 = idx;
+        strcpy((char *)this + (idx * 0x1A00 + 0x80) + 0x1900, name);
+        mField34 = 0;
+        mAction30 = 3;
+        mField3C = 0;
+        ret = 1;
+    }
+    return ret;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 2/34 diffs: mField34/mField3C store order at +0x05C
+int func_00191128(void *arg0, int arg1, const char *arg2)
+{
+    int ret = 0;
+    if (func_00190D88(arg0) == 0)
+    {
+        UnkObj191128 *o = (UnkObj191128 *)arg0;
+        o->mField48 = arg1;
+        char *p = (char *)arg0 + (arg1 * 0x1A00 + 0x80);
+        strcpy(p + 0x1900, arg2);
+        o->mField34 = 0;
+        o->mField30 = 3;
+        o->mField3C = 0;
+        ret = 1;
+    }
+    return ret;
+}
+#endif
+
+int func_001911B0(int arg0, int arg1)
+{
+    return ((UnkElem190EB8 *)((char *)arg0 + arg1 * 0x1A00))->mField88;
+}
 
 int func_001911C8()
 {
     return ((UnkObj1911C8 *)func_00190E80())->mField0C != 0;
 }
 
-void func_00191510(int arg0, int arg1)
+int UnkObj191320::Method191320()
 {
-    *(int *)(arg0 + 0x30) = arg1;
-    *(int *)(arg0 + 0x3C) = 0;
-    *(int *)(arg0 + 0x34) = 0;
+    if (func_00190D88() == 0)
+    {
+        mField3480 = 0;
+    }
+    return 1;
 }
-
-struct UnkSub191350
-{
-    int mField00;
-    char pad04[0x48];
-};
-
-struct UnkObj191350
-{
-    char pad00[0x30];
-    int mField30;                // 0x30
-    int mField34;                // 0x34
-    char pad38[0x04];
-    int mField3C;                // 0x3C
-    int mField40;                // 0x40
-    int mField44;                // 0x44
-    int mField48;                // 0x48
-    char pad4C[0x3434];
-    int mCount3480;              // 0x3480
-    char pad3484[0x48];
-    UnkSub191350 mItems34CC[1];  // 0x34CC (val at +0x4C -> +0x34CC)
-};
 
 int func_00191350(UnkObj191350 *arg0)
 {
@@ -436,46 +600,103 @@ void func_00191410(UnkObj191350 *arg0, int arg1)
     }
 }
 
-void func_00190EE8(UnkObj191350 *arg0, int arg1)
+int UnkObj1914A0::GetField3480()
 {
-    if (((UnkObj190D70 *)arg0)->GetField30() == 0)
-    {
-        arg0->mField48 = arg1;
-        arg0->mField30 = 1;
-        arg0->mField3C = 0;
-        arg0->mField34 = 0;
-    }
+    return mField3480;
 }
 
-void func_00190F30(UnkObj191350 *arg0, int arg1)
+void func_00191510(int arg0, int arg1)
 {
-    if (((UnkObj190D70 *)arg0)->GetField30() == 0)
-    {
-        arg0->mField48 = arg1;
-        arg0->mField30 = 2;
-        arg0->mField3C = 0;
-        arg0->mField34 = 0;
-    }
+    *(int *)(arg0 + 0x30) = arg1;
+    *(int *)(arg0 + 0x3C) = 0;
+    *(int *)(arg0 + 0x34) = 0;
 }
 
-struct UnkEntry1922B8
+void func_00191520(u8 *arg0)
 {
-    char pad00[0x38];
-    f32 mDur38; // 0x38
-};
+    *(int *)(arg0 + 0x04) = 0;
+    *(int *)(arg0 + 0x00) = 1;
+    *(int *)(arg0 + 0x08) = 0;
+    *(int *)(arg0 + 0x0C) = 0;
+    *(int *)(arg0 + 0x10) = 0;
+    *(int *)(arg0 + 0x14) = 0;
+    *(u16 *)(arg0 + 0x1900) = data_002A55B0;
+}
 
-struct UnkObj1922B8
+void func_00191550(int *arg0, int arg1)
 {
-    int mField00;               // 0x00
-    f32 mSpeed04;               // 0x04
-    u32 mLimit08;               // 0x08
-    int mField0C;               // 0x0C
-    u32 mIndex10;               // 0x10
-    u32 mCount14;               // 0x14
-    UnkEntry1922B8 **mArr18;    // 0x18
-    f32 mTimer1C;               // 0x1C
-    int mDone20;                // 0x20
-};
+    *arg0 = arg1;
+}
+
+int UnkObj1914A0::GetField4()
+{
+    return mField4;
+}
+
+int func_00191560(int *arg0)
+{
+    return *arg0;
+}
+
+void UnkObj1914A0::Method191568()
+{
+    mField34 += 1;
+}
+
+void ActionMemFree191768(void *arg0)
+{
+    MemFree1BD978(arg0);
+}
+
+#ifdef NON_MATCHING
+// 0x001917C8: game copies the object pointer into several registers (daddu) between the stores; 4 variants (local pointers, asm barriers, do/while) did not reproduce it
+void func_001917C8(Obj1917C8 *arg0, int arg1, float f0, float f1, float f2)
+{
+    char *p = (char *)arg0 + (arg1 - 1) * 0x10;
+    ((Obj1917C8 *)p)->mField50 = f0;
+    ((Obj1917C8 *)p)->mField54 = f1;
+    ((Obj1917C8 *)p)->mField58 = f2;
+}
+#endif
+
+void UnkLevels1917F0::Set1917F0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k, f32 l)
+{
+    mLevel10 = (int)(a * 127.0f);
+    mLevel14 = (int)(b * 127.0f);
+    mLevel18 = (int)(c * 127.0f);
+    mLevel20 = (int)(d * 127.0f);
+    mLevel24 = (int)(e * 127.0f);
+    mLevel28 = (int)(f * 127.0f);
+    mLevel30 = (int)(g * 127.0f);
+    mLevel34 = (int)(h * 127.0f);
+    mLevel38 = (int)(i * 127.0f);
+    mLevel40 = (int)(j * 127.0f);
+    mLevel44 = (int)(k * 127.0f);
+    mLevel48 = (int)(l * 127.0f);
+}
+
+int func_00191DD8(f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    int temp_v0;
+
+    temp_v0 = MemAlloc1BD958(0x3C);
+    if (temp_v0 != 0)
+    {
+        func_00191E60(temp_v0, fparg0, fparg1, fparg2);
+    }
+    return temp_v0;
+}
+
+void ActionMemFree191E40(void *arg0)
+{
+    MemFree1BD978(arg0);
+}
+
+void func_00191F80(void *arg0, Mat4x4f *arg1, Mat4x4f *arg2)
+{
+    func_001918A0_1(arg0);
+    func_00191A10(arg0, arg1, arg2);
+}
 
 void func_001922B8(UnkObj1922B8 *arg0, f32 arg1)
 {
@@ -495,213 +716,7 @@ void func_001922B8(UnkObj1922B8 *arg0, f32 arg1)
     }
 }
 
-// Slots of 0x1A00 bytes from +0x80; a request moves slot `idx` to a new action when the slot is in state 2.
-struct UnkSlot191050
+int UnkObj192470::GetField20()
 {
-    int mField00;
-    int mState04;
-    char pad08[0x19F8];
-};
-
-struct UnkObj191050
-{
-    char pad00[0x30];
-    int mAction30;
-    int mField34;
-    char pad38[0x04];
-    int mField3C;
-    char pad40[0x08];
-    int mSlot48;
-    char pad4C[0x34];
-    UnkSlot191050 mSlots80[1];
-
-    void Request191050(int idx); // 0x00191050
-    void Request191090(int idx); // 0x00191090
-    int NameEquals1910F0(int idx, const char *name); // 0x001910F0
-    int Begin191128(int idx, const char *name); // 0x00191128
-};
-
-void UnkObj191050::Request191050(int idx)
-{
-    u8 *p = (u8 *)this + (idx * 0x1A00 + 0x80);
-    if (*(int *)(p + 4) == 2)
-    {
-        mSlot48 = idx;
-        mAction30 = 0x1B;
-        mField3C = 0;
-        mField34 = 0;
-    }
+    return mField20;
 }
-
-void UnkObj191050::Request191090(int idx)
-{
-    u8 *p = (u8 *)this + (idx * 0x1A00 + 0x80);
-    if (*(int *)(p + 4) == 2)
-    {
-        mSlot48 = idx;
-        mAction30 = 0x1D;
-        mField3C = 0;
-        mField34 = 0;
-    }
-}
-
-#include "common/libc.h"
-
-int UnkObj191050::NameEquals1910F0(int idx, const char *name)
-{
-    return strcmp((const char *)this + (idx * 0x1A00 + 0x80) + 0x1901, name) == 0;
-}
-
-// Stores twelve levels given as floats in 0..1 as integers in 0..127.
-struct UnkLevels1917F0
-{
-    char pad00[0x10];
-    int mLevel10;
-    int mLevel14;
-    int mLevel18;
-    char pad1C[0x04];
-    int mLevel20;
-    int mLevel24;
-    int mLevel28;
-    char pad2C[0x04];
-    int mLevel30;
-    int mLevel34;
-    int mLevel38;
-    char pad3C[0x04];
-    int mLevel40;
-    int mLevel44;
-    int mLevel48;
-
-    void Set1917F0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k, f32 l); // 0x001917F0
-};
-
-void UnkLevels1917F0::Set1917F0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k, f32 l)
-{
-    mLevel10 = (int)(a * 127.0f);
-    mLevel14 = (int)(b * 127.0f);
-    mLevel18 = (int)(c * 127.0f);
-    mLevel20 = (int)(d * 127.0f);
-    mLevel24 = (int)(e * 127.0f);
-    mLevel28 = (int)(f * 127.0f);
-    mLevel30 = (int)(g * 127.0f);
-    mLevel34 = (int)(h * 127.0f);
-    mLevel38 = (int)(i * 127.0f);
-    mLevel40 = (int)(j * 127.0f);
-    mLevel44 = (int)(k * 127.0f);
-    mLevel48 = (int)(l * 127.0f);
-}
-
-int func_00190D88(); // 0x00190D88
-
-// NON_MATCHING 24/34: the prologue saves and the use of $s0..$s3 are in another order (name, slot offset and return
-// value live in different registers).
-#ifdef NON_MATCHING
-int UnkObj191050::Begin191128(int idx, const char *name)
-{
-    int ret = 0;
-    if (func_00190D88() == 0)
-    {
-        mSlot48 = idx;
-        strcpy((char *)this + (idx * 0x1A00 + 0x80) + 0x1900, name);
-        mField34 = 0;
-        mAction30 = 3;
-        mField3C = 0;
-        ret = 1;
-    }
-    return ret;
-}
-#endif
-
-int func_00190BA8(int arg0, int arg1)
-{
-    int a = (arg1 << 6) + 0x40;
-    return arg0 + a;
-}
-
-int func_001910D0(int arg0, int arg1, int arg2)
-{
-    int a = arg1 * 0x1A00 + 0x80;
-    int b = arg0 + a;
-    return (arg2 << 6) + b + 0x60;
-}
-struct Obj1917C8
-{
-    char pad00[0x50];
-    float mField50;
-    float mField54;
-    float mField58;
-    float mField5C;
-};
-#ifdef NON_MATCHING
-// 0x001917C8: game copies the object pointer into several registers (daddu) between the stores; 4 variants (local pointers, asm barriers, do/while) did not reproduce it
-void func_001917C8(Obj1917C8 *arg0, int arg1, float f0, float f1, float f2)
-{
-    char *p = (char *)arg0 + (arg1 - 1) * 0x10;
-    ((Obj1917C8 *)p)->mField50 = f0;
-    ((Obj1917C8 *)p)->mField54 = f1;
-    ((Obj1917C8 *)p)->mField58 = f2;
-}
-#endif
-
-int func_001509C8();
-int func_001509F0();
-int sprintf(char *, const char *, ...);
-void func_00190E18(char *arg0, char *arg1)
-{
-    sprintf(arg1, "%s%05d%s", (char *)func_001509F0(), func_001509C8(), arg0 + 4);
-}
-int func_00190B08(int arg0, int *arg1)
-{
-    int sum = 0;
-    for (int i = 0; i < arg0; i++)
-        sum += (arg1[i] + 0x3FF) / 1024;
-    sum += (arg0 + 1) / 2;
-    return sum + 2;
-}
-
-void func_001918A0_1(void *) __asm__("func_001918A0__FPvP7Mat4x4fT1");
-void func_00191A10(void *, Mat4x4f *, Mat4x4f *);
-void func_00191F80(void *arg0, Mat4x4f *arg1, Mat4x4f *arg2)
-{
-    func_001918A0_1(arg0);
-    func_00191A10(arg0, arg1, arg2);
-}
-
-int func_00190D88(void *);
-extern "C" char *strcpy(char *, const char *);
-struct UnkElem191128
-{
-    char pad00[0x80];
-    char mStr80[0x1980];
-};
-struct UnkObj191128
-{
-    char pad00[0x30];
-    int mField30;
-    int mField34;
-    char pad38[0x4];
-    int mField3C;
-    char pad40[0x8];
-    int mField48;
-    char pad4C[0x18B4];
-    UnkElem191128 mArr1900[1];
-};
-#ifdef NON_MATCHING
-// 2/34 diffs: mField34/mField3C store order at +0x05C
-int func_00191128(void *arg0, int arg1, const char *arg2)
-{
-    int ret = 0;
-    if (func_00190D88(arg0) == 0)
-    {
-        UnkObj191128 *o = (UnkObj191128 *)arg0;
-        o->mField48 = arg1;
-        char *p = (char *)arg0 + (arg1 * 0x1A00 + 0x80);
-        strcpy(p + 0x1900, arg2);
-        o->mField34 = 0;
-        o->mField30 = 3;
-        o->mField3C = 0;
-        ret = 1;
-    }
-    return ret;
-}
-#endif

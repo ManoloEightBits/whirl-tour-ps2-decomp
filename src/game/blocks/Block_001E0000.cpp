@@ -1,41 +1,5 @@
 #include "common/types.h"
 
-// Functions of 0x001E0000..0x001E3FFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
-// are literals, variables are data_<addr> in config/symbols.txt.
-
-void func_001E0888()
-{
-
-}
-
-void func_001E0F78()
-{
-
-}
-
-f32 func_001E1740()
-{
-    return 1.0f;
-}
-
-void func_001E19D0()
-{
-
-}
-
-void func_001E2440()
-{
-
-}
-
-void func_001E2648()
-{
-
-}
-
 struct UnkObj1E1700
 {
     f32 GetField48();                   // 0x001E1A78
@@ -50,11 +14,6 @@ struct UnkObj1E1700
     char field_0x4C[0x8];
     f32 mField54;             // 0x54
 };
-
-f32 UnkObj1E1700::GetField48() { return mField48; }
-f32 UnkObj1E1700::GetField54() { return mField54; }
-u16 UnkObj1E1700::GetField2() { return mField2; }
-u16 UnkObj1E1700::GetField2b() { return mField2; }
 
 struct UnkSub1E1950
 {
@@ -72,17 +31,9 @@ struct UnkObj1E1950
     UnkSub1E1950 *mSub40; // 0x40
 };
 
-void func_001E1950(UnkObj1E1950 *arg0, const f32 *arg1)
-{
-    UnkSub1E1950 *sub = arg0->mSub40;
-    f32 *r0 = sub->mRow80;
-    f32 *r1 = sub->mRow90;
-    arg0->mField38 += arg1[0] * r0[0] + arg1[1] * r0[1] + arg1[2] * r0[2];
-    arg0->mField3C += arg1[0] * r1[0] + arg1[1] * r1[1] + arg1[2] * r1[2];
-}
-
 extern "C" void __builtin_delete(void *);
-void func_0020A0E8(void *); // 0x0020A0E8
+
+void ActionFree20A0E8(void *); // 0x0020A0E8
 
 struct UnkObj1E22C0
 {
@@ -91,20 +42,6 @@ struct UnkObj1E22C0
     void *mPtr04;   // 0x04
     char mInline08; // 0x08
 };
-
-void func_001E22C0(UnkObj1E22C0 *arg0, int arg1)
-{
-    if (arg0->mPtr04 != &arg0->mInline08)
-    {
-        if (arg0->mPtr04 != 0)
-            func_0020A0E8(arg0->mPtr04);
-        arg0->mPtr04 = 0;
-        arg0->mField00 = 0;
-    }
-    arg0->mField02 = 0;
-    if (arg1 & 1)
-        __builtin_delete(arg0);
-}
 
 struct UnkObj1E17A0
 {
@@ -118,9 +55,6 @@ struct UnkObj1E17A0
     void ClearField48();                // 0x001E1A80
 };
 
-void UnkObj1E17A0::ClearFields3C_38() { mField38 = 0; mField3C = 0; }
-void UnkObj1E17A0::ClearField48() { mField48 = 0; }
-
 struct UnkSub1E17E8
 {
     inline UnkSub1E17E8()
@@ -129,22 +63,11 @@ struct UnkSub1E17E8
     }
 };
 
-int func_001E17E8(int arg0)
-{
-    UnkSub1E17E8 a0, a1, a2, a3, a4;
-    return arg0;
-}
-
 struct UnkObj1E2808
 {
     char pad00[0x10];
     u32 mField10; // 0x10
 };
-
-int func_001E2808(UnkObj1E2808 *arg0)
-{
-    return *((u8 *)(arg0->mField10 & 0xFFFFFFF0) + 3) & 0x7F;
-}
 
 struct UnkElem1E1910
 {
@@ -162,16 +85,6 @@ struct UnkList1E1910
     void ClearAll1E1910(); // 0x001E1910
 };
 
-void UnkList1E1910::ClearAll1E1910()
-{
-    for (int i = mCount02 - 1; i >= 0; i--)
-    {
-        UnkElem1E1910 *e = mData04[i];
-        e->mField38 = 0;
-        e->mField3C = 0;
-    }
-}
-
 struct UnkNode1E4A68
 {
     UnkNode1E4A68 *mNext00;
@@ -187,46 +100,11 @@ struct UnkList1E4A68
     s16 mCount3E;
 };
 
-void ClearListMarks1E4A68(void *self, UnkList1E4A68 *l)
-{
-    int i = 0;
-    UnkNode1E4A68 *p = l->mHead20;
-    if (l->mCount3E > 0)
-    {
-        do
-        {
-            p->mField54 = 0;
-            i++;
-            p = p->mNext00;
-        } while (i < l->mCount3E);
-    }
-}
-
 struct UnkVec { u16 mCap; u16 mCount; int *mData; };
+
 void func_0020D0B0(void *);
-void func_001E1A90(UnkVec *arg0, int arg1)
-{
-    if (arg0->mCount >= arg0->mCap)
-        func_0020D0B0(arg0);
-    arg0->mData[arg0->mCount] = arg1;
-    arg0->mCount = arg0->mCount + 1;
-}
-void func_001E1C40(UnkVec *arg0, int arg1)
-{
-    if (arg0->mCount >= arg0->mCap)
-        func_0020D0B0(arg0);
-    arg0->mData[arg0->mCount] = arg1;
-    arg0->mCount = arg0->mCount + 1;
-}
+
 struct UnkObjV34 { char pad00[0x34]; UnkVec mVec; };
-void func_001E1D40(UnkObjV34 *arg0, int arg1)
-{
-    UnkVec *v = &arg0->mVec;
-    if (v->mCount >= v->mCap)
-        func_0020D0B0(v);
-    v->mData[v->mCount] = arg1;
-    v->mCount = v->mCount + 1;
-}
 
 #include "game/PtrVec.h"
 
@@ -235,17 +113,6 @@ struct Obj1E1DA8
     char pad00[0x34];
     UnkPtrVec mVec34;
 };
-void func_001E1DA8(Obj1E1DA8 *arg0, int arg1)
-{
-    UnkPtrVec *v = &arg0->mVec34;
-    int i = v->mCount02 - 1;
-    while (i >= 0 && v->mData04[i] != arg1)
-        i--;
-    int j = i;
-    v->mCount02 = v->mCount02 - 1;
-    for (; j < v->mCount02; j++)
-        v->mData04[j] = v->mData04[j + 1];
-}
 
 struct UnkElem1E25E0
 {
@@ -253,20 +120,6 @@ struct UnkElem1E25E0
     int mField30;
     int mField34;
 };
-
-void *func_001E25E0(Obj1E1DA8 *arg0, int arg1, int arg2)
-{
-    UnkPtrVec *v = &arg0->mVec34;
-    int i = v->mCount02 - 1;
-    while (i >= 0)
-    {
-        UnkElem1E25E0 *e = (UnkElem1E25E0 *)v->mData04[i];
-        if ((e->mField30 == arg1 && e->mField34 == arg2) || (e->mField30 == arg2 && e->mField34 == arg1))
-            return e;
-        i--;
-    }
-    return 0;
-}
 
 f32 func_001E0D08(f32); // 0x001E0D08
 
@@ -300,21 +153,6 @@ struct UnkObj1E20F8
     UnkSub1E20F8 *mSub34;
 };
 
-void func_001E20F8(UnkObj1E20F8 *arg0)
-{
-    UnkSub1E20F8 *s30 = arg0->mSub30;
-    f32 f = arg0->mField2C * s30->mSub0C->mField12C;
-    arg0->mField2C = f;
-    if (f < 0.0f)
-        return;
-    if (s30->mField10 == 0 && arg0->mSub34->mField10 == 0)
-    {
-        f32 d = func_001E0D08(f);
-        arg0->mSub30->mSub0C->mSub34.Add(d);
-        arg0->mField2C -= d;
-    }
-}
-
 struct UnkVec3_1E2370
 {
     f32 x, y, z;
@@ -329,11 +167,6 @@ struct UnkCore1E2370
     int mPad9C;
     int mFieldA0;
 };
-
-static inline f32 Dot1E2370(UnkVec3_1E2370 *a, UnkVec3_1E2370 *b)
-{
-    return a->x * b->x + a->y * b->y + a->z * b->z;
-}
 
 struct UnkSub1E2370_10
 {
@@ -360,6 +193,195 @@ struct UnkVec1E2370
     int mField30;
 };
 
+struct UnkNode1E3E50
+{
+    UnkNode1E3E50 *mNext00; // 0x00
+    char pad04[0x0C];
+    struct {
+        char pad00[0x9C];
+        int mField9C;
+    } *mObj10; // 0x10
+    char pad14[0x10];
+    struct {
+        char pad00[0x9C];
+        int mField9C;
+    } *mObj24; // 0x24
+    char pad28[0x18];
+    struct UnkTarget1E3E50 {
+        char pad00[0x50];
+        short mField50; // 0x50
+        short pad52;
+        int pad54;
+        int mField58; // 0x58
+        int mField5C; // 0x5C
+        int mField60; // 0x60
+        f32 mField64; // 0x64
+    } *mTarget40; // 0x40
+    char pad44[0x14];
+    f32 mField58; // 0x58
+    int mField5C; // 0x5C
+    int mField60; // 0x60
+};
+
+struct UnkArg1E3E50
+{
+    char pad00[0x20];
+    UnkNode1E3E50 *mHead20; // 0x20
+    char pad24[0x1C];
+    short mLimit40; // 0x40
+};
+
+struct UnkVec1E3E50
+{
+    u16 mCap00; // 0x00
+    u16 mCount02; // 0x02
+    UnkNode1E3E50::UnkTarget1E3E50 **mData04; // 0x04
+};
+
+struct UnkSelf1E3E50
+{
+    char pad00[0x24];
+    UnkVec1E3E50 mVec24; // 0x24
+};
+
+int func_001DA0E0(int, UnkArg1E3E50 *);
+
+void func_0020D0B0(void *);
+
+// Functions of 0x001E0000..0x001E3FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+void Nop1E0888()
+{
+
+}
+
+void Nop1E0F78()
+{
+
+}
+
+f32 Return1f_1E1740()
+{
+    return 1.0f;
+}
+
+int func_001E17E8(int arg0)
+{
+    UnkSub1E17E8 a0, a1, a2, a3, a4;
+    return arg0;
+}
+
+void UnkObj1E17A0::ClearFields3C_38() { mField38 = 0; mField3C = 0; }
+
+void UnkList1E1910::ClearAll1E1910()
+{
+    for (int i = mCount02 - 1; i >= 0; i--)
+    {
+        UnkElem1E1910 *e = mData04[i];
+        e->mField38 = 0;
+        e->mField3C = 0;
+    }
+}
+
+void func_001E1950(UnkObj1E1950 *arg0, const f32 *arg1)
+{
+    UnkSub1E1950 *sub = arg0->mSub40;
+    f32 *r0 = sub->mRow80;
+    f32 *r1 = sub->mRow90;
+    arg0->mField38 += arg1[0] * r0[0] + arg1[1] * r0[1] + arg1[2] * r0[2];
+    arg0->mField3C += arg1[0] * r1[0] + arg1[1] * r1[1] + arg1[2] * r1[2];
+}
+
+void Nop1E19D0()
+{
+
+}
+
+f32 UnkObj1E1700::GetField48() { return mField48; }
+
+void UnkObj1E17A0::ClearField48() { mField48 = 0; }
+
+f32 UnkObj1E1700::GetField54() { return mField54; }
+
+void func_001E1A90(UnkVec *arg0, int arg1)
+{
+    if (arg0->mCount >= arg0->mCap)
+        func_0020D0B0(arg0);
+    arg0->mData[arg0->mCount] = arg1;
+    arg0->mCount = arg0->mCount + 1;
+}
+
+u16 UnkObj1E1700::GetField2() { return mField2; }
+
+u16 UnkObj1E1700::GetField2b() { return mField2; }
+
+void func_001E1C40(UnkVec *arg0, int arg1)
+{
+    if (arg0->mCount >= arg0->mCap)
+        func_0020D0B0(arg0);
+    arg0->mData[arg0->mCount] = arg1;
+    arg0->mCount = arg0->mCount + 1;
+}
+
+void func_001E1D40(UnkObjV34 *arg0, int arg1)
+{
+    UnkVec *v = &arg0->mVec;
+    if (v->mCount >= v->mCap)
+        func_0020D0B0(v);
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+}
+
+void func_001E1DA8(Obj1E1DA8 *arg0, int arg1)
+{
+    UnkPtrVec *v = &arg0->mVec34;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg1)
+        i--;
+    int j = i;
+    v->mCount02 = v->mCount02 - 1;
+    for (; j < v->mCount02; j++)
+        v->mData04[j] = v->mData04[j + 1];
+}
+
+void func_001E20F8(UnkObj1E20F8 *arg0)
+{
+    UnkSub1E20F8 *s30 = arg0->mSub30;
+    f32 f = arg0->mField2C * s30->mSub0C->mField12C;
+    arg0->mField2C = f;
+    if (f < 0.0f)
+        return;
+    if (s30->mField10 == 0 && arg0->mSub34->mField10 == 0)
+    {
+        f32 d = func_001E0D08(f);
+        arg0->mSub30->mSub0C->mSub34.Add(d);
+        arg0->mField2C -= d;
+    }
+}
+
+void func_001E22C0(UnkObj1E22C0 *arg0, int arg1)
+{
+    if (arg0->mPtr04 != &arg0->mInline08)
+    {
+        if (arg0->mPtr04 != 0)
+            ActionFree20A0E8(arg0->mPtr04);
+        arg0->mPtr04 = 0;
+        arg0->mField00 = 0;
+    }
+    arg0->mField02 = 0;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+static inline f32 Dot1E2370(UnkVec3_1E2370 *a, UnkVec3_1E2370 *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
 #ifdef NON_MATCHING
 // 23/51 diffs at 0x001E2370: $t0/$a3 register swap
 void func_001E2370(UnkVec1E2370 *arg0, UnkVec3_1E2370 *arg1)
@@ -377,3 +399,80 @@ void func_001E2370(UnkVec1E2370 *arg0, UnkVec3_1E2370 *arg1)
     }
 }
 #endif
+
+void Nop1E2440()
+{
+
+}
+
+void *func_001E25E0(Obj1E1DA8 *arg0, int arg1, int arg2)
+{
+    UnkPtrVec *v = &arg0->mVec34;
+    int i = v->mCount02 - 1;
+    while (i >= 0)
+    {
+        UnkElem1E25E0 *e = (UnkElem1E25E0 *)v->mData04[i];
+        if ((e->mField30 == arg1 && e->mField34 == arg2) || (e->mField30 == arg2 && e->mField34 == arg1))
+            return e;
+        i--;
+    }
+    return 0;
+}
+
+void Nop1E2648()
+{
+
+}
+
+int func_001E2808(UnkObj1E2808 *arg0)
+{
+    return *((u8 *)(arg0->mField10 & 0xFFFFFFF0) + 3) & 0x7F;
+}
+
+void func_001E3E50(UnkSelf1E3E50 *arg0, UnkArg1E3E50 *arg1)
+{
+    int idx = 0;
+    int count = 0;
+    UnkNode1E3E50 *cur = arg1->mHead20;
+    while (cur != 0)
+    {
+        UnkNode1E3E50::UnkTarget1E3E50 *target = cur->mTarget40;
+        if (count < arg1->mLimit40)
+        {
+            target->mField50 = -1;
+        }
+        else
+        {
+            UnkVec1E3E50 *vec = &arg0->mVec24;
+            count += 1;
+            target->mField58 = func_001DA0E0(cur->mObj10->mField9C, arg1);
+            target->mField5C = func_001DA0E0(cur->mObj24->mField9C, arg1);
+            target->mField64 = cur->mField58;
+            target->mField60 = cur->mField60;
+            if (vec->mCount02 >= vec->mCap00)
+            {
+                func_0020D0B0(vec);
+            }
+            vec->mData04[vec->mCount02] = target;
+            vec->mCount02++;
+            target->mField50 = idx;
+            idx += 1;
+        }
+        cur = cur->mNext00;
+    }
+}
+
+void ClearListMarks1E4A68(void *self, UnkList1E4A68 *l)
+{
+    int i = 0;
+    UnkNode1E4A68 *p = l->mHead20;
+    if (l->mCount3E > 0)
+    {
+        do
+        {
+            p->mField54 = 0;
+            i++;
+            p = p->mNext00;
+        } while (i < l->mCount3E);
+    }
+}

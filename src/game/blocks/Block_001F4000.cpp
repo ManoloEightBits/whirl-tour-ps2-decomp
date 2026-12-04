@@ -183,7 +183,7 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
 #endif
 
 extern "C" void __builtin_delete(void *);
-void func_0020A0E8(void *); // 0x0020A0E8
+void ActionFree20A0E8(void *); // 0x0020A0E8
 
 struct UnkSub1F7540
 {
@@ -205,7 +205,7 @@ void func_001F7540(UnkObj1F7540 *arg0, int arg1)
     if (sub->mPtr04 != &arg0->mInline0C)
     {
         if (sub->mPtr04 != 0)
-            func_0020A0E8(sub->mPtr04);
+            ActionFree20A0E8(sub->mPtr04);
         sub->mPtr04 = 0;
         sub->mField00 = 0;
     }
@@ -220,7 +220,7 @@ void func_001F74D0(UnkObj1F7540 *arg0, int arg1)
     if (sub->mPtr04 != &arg0->mInline0C)
     {
         if (sub->mPtr04 != 0)
-            func_0020A0E8(sub->mPtr04);
+            ActionFree20A0E8(sub->mPtr04);
         sub->mPtr04 = 0;
         sub->mField00 = 0;
     }
@@ -450,7 +450,7 @@ void func_001F5260(UnkObj1F52D0 *arg0)
     arg0->Clear1F52D0();
 }
 
-void func_0020D930(void *); // 0x0020D930
+void IVP_VHash_Slot2_0020D930(void *); // 0x0020D930
 extern char data_002AB548[];
 
 struct UnkObj1F44C8
@@ -462,7 +462,7 @@ struct UnkObj1F44C8
 void IVP_Controller_VHash_Slot2_001F44C8(UnkObj1F44C8 *arg0)
 {
     arg0->mVtbl0C = data_002AB548;
-    func_0020D930(arg0);
+    IVP_VHash_Slot2_0020D930(arg0);
 }
 
 struct UnkObj1F6F58
@@ -604,7 +604,7 @@ UnkObj1F7400 *func_001F7400(UnkObj1F7400 *arg0, int arg1)
 extern char data_002AB5C0[];
 extern char data_002AB5D8[];
 
-void func_001F4038(char *arg0, int arg1)
+void IVP_Cluster_Slot1_001F4038(char *arg0, int arg1)
 {
     *(void **)(arg0 + 0x18) = data_002AB5C0;
     while (*(char **)(arg0 + 0x1C) != 0)
@@ -620,7 +620,7 @@ void func_001F4038(char *arg0, int arg1)
     void *p10 = *(void **)(arg0 + 0x10);
     if (p10 != 0)
     {
-        func_0020A0E8(p10);
+        ActionFree20A0E8(p10);
         *(void **)(arg0 + 0x10) = 0;
     }
     *(void **)(arg0 + 0x14) = 0;
@@ -671,4 +671,37 @@ int func_001F78C8(int arg0, char *arg1)
         return 1;
     }
     return 0;
+}
+
+void func_001F75B0(char *arg0, int arg1)
+{
+    char *p0 = *(char **)arg0;
+    if (p0 != 0)
+    {
+        char *vt = *(char **)(p0 + 0x18);
+        int delta = *(short *)(vt + 8);
+        void (*dtor)(char *, int) = *(void (**)(char *, int))(vt + 0xC);
+        dtor(p0 + delta, 3);
+    }
+    *(void **)arg0 = 0;
+    char *p8 = *(char **)(arg0 + 8);
+    if (p8 != 0)
+    {
+        char *vt = *(char **)(p8 + 0xC);
+        int delta = *(short *)(vt + 0x10);
+        void (*dtor)(char *, int) = *(void (**)(char *, int))(vt + 0x14);
+        dtor(p8 + delta, 3);
+    }
+    *(void **)(arg0 + 8) = 0;
+    char *pc = *(char **)(arg0 + 0xC);
+    if (pc != 0)
+    {
+        char *vt = *(char **)(pc + 0xC);
+        int delta = *(short *)(vt + 0x10);
+        void (*dtor)(char *, int) = *(void (**)(char *, int))(vt + 0x14);
+        dtor(pc + delta, 3);
+    }
+    *(void **)(arg0 + 0xC) = 0;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
 }

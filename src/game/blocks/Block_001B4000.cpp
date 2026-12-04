@@ -1,5 +1,316 @@
 #include "common/types.h"
+
 #include "common/libc.h"
+
+// UnkObj1B61B0 (0x001B61B0..0x001B61B8): no RTTI; its layout is the fields these methods use.
+struct UnkObj1B61B0
+{
+    char field_0x0[0x4];
+    int mField4;         // 0x4
+    int mField8;         // 0x8
+
+    int GetField4();     // 0x001B61B0
+    int GetField8();     // 0x001B61B8
+};
+
+// UnkObj1B6530 (0x001B6530): no RTTI; its layout is the fields these methods use.
+struct UnkObj1B6530
+{
+    char field_0x0[0x4];
+    int mField4;         // 0x4
+    s8 *mField8;         // 0x8
+
+    void Method1B6530(); // 0x001B6530
+};
+
+// UnkObj1B6540 (0x001B6540): no RTTI; its layout is the fields these methods use.
+struct UnkObj1B6540
+{
+    char field_0x0[0x8];
+    int mField8;         // 0x8
+
+    int GetField8();     // 0x001B6540
+};
+
+// UnkObj1B6F00 (0x001B6F00): no RTTI; its layout is the fields these methods use.
+struct UnkObj1B6F00
+{
+    char field_0x0[0x6];
+    u16 mField6;         // 0x6
+    u8 *mField8;         // 0x8
+
+    void Method1B6F00(); // 0x001B6F00
+};
+
+// UnkObj1B7010 (0x001B7010): no RTTI; its layout is the fields these methods use.
+struct UnkObj1B7010
+{
+    char field_0x0[0x6];
+    s16 mField6;         // 0x6
+    void *mField8;       // 0x8
+
+    void Method1B7010(); // 0x001B7010
+};
+
+int ByteSwap16_1C13D0(int); // 0x001C13D0
+
+struct UnkObj1B7CA8
+{
+    u16 mField00; // 0x00
+    u16 mField02; // 0x02
+
+    void ByteSwap1B7CA8(); // 0x001B7CA8
+};
+
+struct StrBuf1B6548
+{
+    int mCap00;  // 0x00
+    int mLen04;  // 0x04
+    char *mChars08; // 0x08
+    char mBuf0C[1]; // 0x0C
+};
+
+struct UnkObj1B6F58
+{
+    char pad00[0x06];
+    u16 mField06; // 0x06
+    void *mField08; // 0x08
+};
+
+extern "C" void *memcpy(void *, const void *, unsigned int);
+
+struct StrBuf1B60C8
+{
+    int mCap00; // 0x00
+    int mLen04;    // 0x04
+    char *mChars08;  // 0x08
+};
+
+struct StrHistory1B60C8
+{
+    char pad00[0x10];
+    StrBuf1B60C8 *mBuf10; // 0x10
+    char pad14[0x0C];
+    int mIndex20;         // 0x20
+    char pad24[0x04];
+    const char **mEntries28;  // 0x28
+};
+
+void func_001B81C8(int);  // 0x001B81C8
+void func_001B9160(int);  // 0x001B9160
+int ByteSwap16_1C13D0(int);   // 0x001C13D0
+u32 ByteSwap32_1C13A8(u32);   // 0x001C13A8
+
+struct Skeleton1B7058
+{
+    u16 mCount00;  // 0x00
+    u16 mCount02;  // 0x02
+    u8 mField04;   // 0x04
+    u8 mCount05;   // 0x05
+    u16 mField06;  // 0x06
+    u32 mField08;  // 0x08
+    u32 mField0C;  // 0x0C
+};
+
+// A string with its length at +4 and its buffer at +8 (0x001B60A0, 0x001B64D0): removes the last character.
+struct StrBuf1B64D0
+{
+    int mCap00;
+    int mLen04;
+    char *mChars08;
+
+    int PopBack1B64D0(); // 0x001B64D0
+};
+
+struct StrBufHolder1B60A0
+{
+    char pad00[0x10];
+    StrBuf1B64D0 *mStr10;
+
+    void PopBack1B60A0(); // 0x001B60A0
+};
+
+extern int data_0027B6C8;
+
+extern int data_0027B6CC;
+
+struct UnkObj1B7E28
+{
+    char mField00;      // 0x00
+    char pad01[0x3F];
+    int mField40;       // 0x40
+    int mField44;       // 0x44
+    int mField48;       // 0x48
+    int mField4C;       // 0x4C
+    int mField50;       // 0x50
+};
+
+struct UnkElem1B6050
+{
+    char pad00[0x04];
+    int mField04;   // 0x04
+    char *mField08; // 0x08
+};
+
+struct UnkObj1B6050
+{
+    char pad00[0x04];
+    int mCount04;           // 0x04
+    char pad08[0x04];
+    UnkElem1B6050 **mField0C; // 0x0C
+};
+
+struct UnkObj1B9380
+{
+    int mField00;     // 0x00
+    int mField04;     // 0x04
+    int mField08;     // 0x08
+    int mArr0C[17];   // 0x0C..0x4C
+    int mField50;     // 0x50
+};
+
+struct AnimKey1B7C30
+{
+    char pad00[0xC];
+    unsigned short mField0C;
+    short pad0E;
+    float mField10;
+};
+
+int ByteSwap16_1C13D0(int);
+
+void ByteSwap3Words1C1450(AnimKey1B7C30 *);
+
+extern "C" float ByteSwapFloat1C13E8(float);
+
+struct Obj1B61D8
+{
+    char pad00[0x14];
+    int mField14;
+};
+
+struct Obj1B7820
+{
+    char pad00[0x40];
+    unsigned short mField40;
+    char pad42[6];
+    unsigned short mField48;
+    char pad4A[6];
+    unsigned short mField50;
+    char pad52[6];
+    unsigned short mField58;
+    char pad5A[8];
+    unsigned short mField62;
+};
+
+struct UnkVec1B4E90
+{
+    f32 x, y, z, w;
+};
+
+u32 ByteSwap32_1C1428(u32);
+
+void func_001C14F0(int);
+
+void func_001B3BE8(Mat4x4f *, Vec3f *, Vec3f *);               // 0x001B3BE8
+void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *); // 0x001B3EC8
+void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *);             // 0x001B3900
+void func_001B3218(Mat4x4f *, const Mat4x4f *);                // 0x001B3218
+
+struct BoneState1B6830
+{
+    Vec3f mPos00;
+    char pad_0C[4];
+    Vec3f mRot10;
+    u8 mParent1C;
+    char pad_1D[3];
+};
+
+struct Pose1B6830
+{
+    u16 mFlags00;
+    u16 mCount02;
+    char pad_04[4];
+    u16 *mData08;
+    int mField0C;
+    BoneState1B6830 mBones10[1];
+};
+
+struct AnimClip1B7
+{
+    int GetField50();     // 0x001B7D78
+    int GetEntry54(int);  // 0x001B7D58
+    int GetEntry58(int);  // 0x001B7D68
+};
+
+struct UnkObj1B6618
+{
+    char pad00[0x8];
+    int mMaxLen08;
+    char pad0C[0x10];
+    int mCap1C;
+    int mField20;
+    int mCount24;
+    char **mArr28;
+};
+
+f32 Sin1B1910(f32); // 0x001B1910
+f32 Cos1B19E8(f32); // 0x001B19E8
+
+void QuatFromAngleX1B4948(f32 *q, f32 angle)
+{
+    f32 half = angle * 0.5f;
+    f32 s = Sin1B1910(half);
+    q[1] = 0.0f;
+    q[2] = 0.0f;
+    q[0] = s;
+    q[3] = Cos1B19E8(half);
+}
+
+void QuatFromAngleY1B49A0(Vec4f *arg0, f32 arg1)
+{
+    f32 half = arg1 * 0.5f;
+    do { arg0->x = 0.0f; } while (0);
+    f32 s = Sin1B1910(half);
+    arg0->z = 0.0f;
+    arg0->y = s;
+    arg0->w = Cos1B19E8(half);
+}
+
+void RotateZ1B49F8(Vec4f *arg0, f32 arg1)
+{
+    f32 half;
+    half = arg1 * 0.5f;
+    do { arg0->x = 0.0f; arg0->y = 0.0f; } while (0);
+    arg0->z = Sin1B1910(half);
+    arg0->w = Cos1B19E8(half);
+}
+
+void QuatAlignHemisphere1B4E18(f32 *a, f32 *b)
+{
+    f32 x = a[0];
+    f32 y = a[1];
+    f32 z = a[2];
+    f32 w = a[3];
+    if (x * b[0] + y * b[1] + z * b[2] + w * b[3] < 0.0f)
+    {
+        a[0] = -x;
+        a[1] = -y;
+        a[2] = -z;
+        a[3] = -w;
+    }
+}
+
+void Vec4Lerp1B4E90(UnkVec1B4E90 *dst, UnkVec1B4E90 *a, UnkVec1B4E90 *b, f32 t)
+{
+    f32 inv = 1.0f - t;
+    do {
+        dst->x = inv * a->x + t * b->x;
+        dst->y = inv * a->y + t * b->y;
+        dst->z = inv * a->z + t * b->z;
+        dst->w = inv * a->w + t * b->w;
+    } while (0);
+}
 
 // Functions of 0x001B4000..0x001B7FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -20,22 +331,36 @@ void func_001B4F30()
 {
 }
 
-void func_001B6590(void *arg0)
+void func_001B6050(UnkObj1B6050 *arg0)
 {
-    MemFree1BD978(arg0);
+    for (int i = 0; i < arg0->mCount04; i++)
+    {
+        UnkElem1B6050 *e = arg0->mField0C[i];
+        e->mField04 = 0;
+        *e->mField08 = 0;
+    }
 }
 
-
-// UnkObj1B61B0 (0x001B61B0..0x001B61B8): no RTTI; its layout is the fields these methods use.
-struct UnkObj1B61B0
+void StrBufHolder1B60A0::PopBack1B60A0()
 {
-    char field_0x0[0x4];
-    int mField4;         // 0x4
-    int mField8;         // 0x8
+    StrBuf1B64D0 *s = mStr10;
+    if (s->mLen04 > 0)
+    {
+        s->mLen04--;
+        s->mChars08[s->mLen04] = 0;
+    }
+}
 
-    int GetField4();     // 0x001B61B0
-    int GetField8();     // 0x001B61B8
-};
+void StrHistoryPrev1B60C8(StrHistory1B60C8 *arg0)
+{
+    if (arg0->mIndex20 > 0)
+    {
+        arg0->mIndex20 = arg0->mIndex20 - 1;
+    }
+    StrBuf1B60C8 *sub = arg0->mBuf10;
+    strncpy(sub->mChars08, arg0->mEntries28[arg0->mIndex20], sub->mCap00);
+    sub->mLen04 = strlen(sub->mChars08);
+}
 
 int UnkObj1B61B0::GetField4()
 {
@@ -47,79 +372,19 @@ int UnkObj1B61B0::GetField8()
     return mField8;
 }
 
-// UnkObj1B6530 (0x001B6530): no RTTI; its layout is the fields these methods use.
-struct UnkObj1B6530
+int func_001B61C0(void *arg0, int arg1)
 {
-    char field_0x0[0x4];
-    int mField4;         // 0x4
-    s8 *mField8;         // 0x8
-
-    void Method1B6530(); // 0x001B6530
-};
-
-void UnkObj1B6530::Method1B6530()
-{
-    mField4 = 0;
-    *mField8 = 0;
+    return *(int *)(*(int *)(*(int *)((char *)arg0 + 0xC) + arg1 * 4) + 8);
 }
 
-// UnkObj1B6540 (0x001B6540): no RTTI; its layout is the fields these methods use.
-struct UnkObj1B6540
+void func_001BB250(int, int *); // 0x001BB250
+void func_001B61D8(Obj1B61D8 *arg0, const char *arg1, int arg2, int arg3)
 {
-    char field_0x0[0x8];
-    int mField8;         // 0x8
-
-    int GetField8();     // 0x001B6540
-};
-
-int UnkObj1B6540::GetField8()
-{
-    return mField8;
-}
-
-// UnkObj1B6F00 (0x001B6F00): no RTTI; its layout is the fields these methods use.
-struct UnkObj1B6F00
-{
-    char field_0x0[0x6];
-    u16 mField6;         // 0x6
-    u8 *mField8;         // 0x8
-
-    void Method1B6F00(); // 0x001B6F00
-};
-
-void UnkObj1B6F00::Method1B6F00()
-{
-    u8 *buf;
-
-    buf = mField8;
-    if (buf != NULL)
-    {
-        memset(buf + 2, 0, mField6 - 2);
-    }
-}
-
-// UnkObj1B7010 (0x001B7010): no RTTI; its layout is the fields these methods use.
-struct UnkObj1B7010
-{
-    char field_0x0[0x6];
-    s16 mField6;         // 0x6
-    void *mField8;       // 0x8
-
-    void Method1B7010(); // 0x001B7010
-};
-
-void UnkObj1B7010::Method1B7010()
-{
-    void *tmp;
-
-    mField6 = 0;
-    tmp = mField8;
-    if (tmp != NULL)
-    {
-        MemFree1BD978(tmp);
-        mField8 = NULL;
-    }
-    MemFree1BD978(this);
+    struct { int v[2]; char name[0x78]; } s;
+    s.v[0] = arg2;
+    s.v[1] = arg3;
+    strncpy(s.name, arg1, 0x78);
+    func_001BB250(arg0->mField14, s.v);
 }
 
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
@@ -140,72 +405,52 @@ void ClearTopBit1B6438(int *arg0)
     *arg0 &= 0x7FFFFFFF;
 }
 
-int GetFlags1B66F8(int *arg0)
+void func_001B6450(char *arg0, const char *arg1, int arg2, int arg3)
 {
-    return *arg0;
+    *(int *)arg0 = arg2;
+    *(int *)(arg0 + 4) = arg3;
+    strncpy(arg0 + 8, arg1, 0x78);
 }
 
-void SetFlags1B6700(int *arg0, int arg1)
+int func_001B6480(StrBuf1B64D0 *arg0, char arg1)
 {
-    *arg0 |= arg1;
-}
-
-void ClearFlags1B6710(int *arg0, int arg1)
-{
-    *arg0 &= ~arg1;
-}
-
-int ByteSwap16_1C13D0(int); // 0x001C13D0
-
-struct UnkObj1B7CA8
-{
-    u16 mField00; // 0x00
-    u16 mField02; // 0x02
-
-    void ByteSwap1B7CA8(); // 0x001B7CA8
-};
-
-void UnkObj1B7CA8::ByteSwap1B7CA8()
-{
-    mField00 = ByteSwap16_1C13D0(mField00);
-    mField02 = ByteSwap16_1C13D0(mField02);
-}
-
-void QuatAlignHemisphere1B4E18(f32 *a, f32 *b)
-{
-    f32 x = a[0];
-    f32 y = a[1];
-    f32 z = a[2];
-    f32 w = a[3];
-    if (x * b[0] + y * b[1] + z * b[2] + w * b[3] < 0.0f)
+    int n = arg0->mLen04;
+    if (n < arg0->mCap00)
     {
-        a[0] = -x;
-        a[1] = -y;
-        a[2] = -z;
-        a[3] = -w;
+        arg0->mChars08[n] = arg1;
+        int m = n + 1;
+        arg0->mLen04 = m;
+        arg0->mChars08[m] = 0;
     }
+    return arg0->mLen04 >= arg0->mCap00;
 }
 
-f32 Sin1B1910(f32); // 0x001B1910
-f32 Cos1B19E8(f32); // 0x001B19E8
-
-void QuatFromAngleX1B4948(f32 *q, f32 angle)
+int StrBuf1B64D0::PopBack1B64D0()
 {
-    f32 half = angle * 0.5f;
-    f32 s = Sin1B1910(half);
-    q[1] = 0.0f;
-    q[2] = 0.0f;
-    q[0] = s;
-    q[3] = Cos1B19E8(half);
+    if (mLen04 > 0)
+    {
+        mLen04--;
+        mChars08[mLen04] = 0;
+    }
+    return mLen04 == 0;
 }
 
-struct StrBuf1B6548
+void StrBufAssign1B64F8(StrBuf1B60C8 *arg0, const char *arg1)
 {
-    int mCap00;  // 0x00
-    int mLen04;  // 0x04
-    char *mChars08; // 0x08
-    char mBuf0C[1]; // 0x0C
-};
+    strncpy(arg0->mChars08, arg1, arg0->mCap00);
+    arg0->mLen04 = strlen(arg0->mChars08);
+}
+
+void UnkObj1B6530::Method1B6530()
+{
+    mField4 = 0;
+    *mField8 = 0;
+}
+
+int UnkObj1B6540::GetField8()
+{
+    return mField8;
+}
 
 void *MemAlloc1BD958(int); // 0x001BD958
 
@@ -222,12 +467,109 @@ StrBuf1B6548 *StrBufNew1B6548(int arg0)
     return p;
 }
 
-struct UnkObj1B6F58
+void func_001B6590(void *arg0)
 {
-    char pad00[0x06];
-    u16 mField06; // 0x06
-    void *mField08; // 0x08
-};
+    MemFree1BD978(arg0);
+}
+
+void func_001B6618(UnkObj1B6618 *arg0, const char *arg1)
+{
+    if (arg0->mCount24 >= arg0->mCap1C)
+    {
+        char *first = arg0->mArr28[0];
+        for (int i = 0; i < arg0->mCap1C - 1; i++)
+            arg0->mArr28[i] = arg0->mArr28[i + 1];
+        arg0->mArr28[arg0->mCap1C - 1] = first;
+        arg0->mArr28[arg0->mCap1C - 1][0] = 0;
+        do { arg0->mCount24 = arg0->mCap1C - 1; } while (0);
+        arg0->mField20 = arg0->mCap1C - 1;
+    }
+    strncpy(arg0->mArr28[arg0->mCount24], arg1, arg0->mMaxLen08);
+    int next = arg0->mCount24 + 1;
+    arg0->mCount24 = next;
+    arg0->mField20 = next;
+}
+
+int GetFlags1B66F8(int *arg0)
+{
+    return *arg0;
+}
+
+void SetFlags1B6700(int *arg0, int arg1)
+{
+    *arg0 |= arg1;
+}
+
+void ClearFlags1B6710(int *arg0, int arg1)
+{
+    *arg0 &= ~arg1;
+}
+
+#ifdef NON_MATCHING
+// 58/70 diffs (stack frame size -0x110 vs -0xD0 and Mat4x4Mul/Copy scheduling)
+void func_001B6830(Pose1B6830 *arg0, Mat4x4f *arg1)
+{
+    for (int i = 0; i < (int)arg0->mCount02; i++)
+    {
+        Mat4x4f sp0;
+        func_001B3BE8(&sp0, &arg0->mBones10[i].mPos00, &arg0->mBones10[i].mRot10);
+        u8 parent = arg0->mBones10[i].mParent1C;
+        if (parent == 0xFF)
+            Mat4x4Copy1B3900(&arg1[i], &sp0);
+        else
+            Mat4x4Mul1B3EC8(&arg1[i], &sp0, &arg1[parent]);
+    }
+    for (int i = 0; i < (int)arg0->mCount02; i++)
+    {
+        Mat4x4f sp40;
+        func_001B3218(&sp40, &arg1[i]);
+        Mat4x4Copy1B3900(&arg1[i], &sp40);
+    }
+}
+#endif
+
+void func_001AFA08(int, u16 *, int *, f32, f32); // 0x001AFA08
+void func_001AF368(u8 *, u16 *, int, int);      // 0x001AF368
+
+int func_001B69B8(Pose1B6830 *arg0, AnimClip1B7 *arg1, f32 arg2, f32 arg3)
+{
+    f32 sp0 = arg2;
+    u16 *p = arg0->mData08;
+    if (arg1->GetField50() != 0)
+        func_001AFA08(arg1->GetField50(), p, &arg0->mField0C, sp0, arg3);
+    else
+        arg0->mField0C = 0;
+
+    u16 cnt = arg0->mCount02;
+    p++;
+    for (int i = 0; i < (int)cnt; i++)
+    {
+        int e58 = arg1->GetEntry58(i);
+        if (e58 != 0)
+            func_001AF368((u8 *)e58, p, (int)&sp0, (int)&arg0->mBones10[i].mPos00);
+        int e54 = arg1->GetEntry54(i);
+        if (e54 != 0)
+            func_001AF368((u8 *)e54, p + 1, (int)&sp0, (int)&arg0->mBones10[i].mRot10);
+        p += 2;
+    }
+    return arg0->mField0C;
+}
+
+void UnkObj1B6F00::Method1B6F00()
+{
+    u8 *buf;
+
+    buf = mField8;
+    if (buf != NULL)
+    {
+        memset(buf + 2, 0, mField6 - 2);
+    }
+}
+
+void ActionMemcpy1B6F30(UnkObj1B6F58 *arg0, UnkObj1B6F58 *arg1)
+{
+    memcpy(arg0->mField08, arg1->mField08, arg0->mField06);
+}
 
 void MemFree1BD978(void *); // 0x001BD978
 
@@ -241,62 +583,19 @@ void func_001B6F58(UnkObj1B6F58 *arg0)
     }
 }
 
-extern "C" void *memcpy(void *, const void *, unsigned int);
-
-void func_001B6F30(UnkObj1B6F58 *arg0, UnkObj1B6F58 *arg1)
+void UnkObj1B7010::Method1B7010()
 {
-    memcpy(arg0->mField08, arg1->mField08, arg0->mField06);
-}
+    void *tmp;
 
-struct StrBuf1B60C8
-{
-    int mCap00; // 0x00
-    int mLen04;    // 0x04
-    char *mChars08;  // 0x08
-};
-
-struct StrHistory1B60C8
-{
-    char pad00[0x10];
-    StrBuf1B60C8 *mBuf10; // 0x10
-    char pad14[0x0C];
-    int mIndex20;         // 0x20
-    char pad24[0x04];
-    const char **mEntries28;  // 0x28
-};
-
-void StrHistoryPrev1B60C8(StrHistory1B60C8 *arg0)
-{
-    if (arg0->mIndex20 > 0)
+    mField6 = 0;
+    tmp = mField8;
+    if (tmp != NULL)
     {
-        arg0->mIndex20 = arg0->mIndex20 - 1;
+        MemFree1BD978(tmp);
+        mField8 = NULL;
     }
-    StrBuf1B60C8 *sub = arg0->mBuf10;
-    strncpy(sub->mChars08, arg0->mEntries28[arg0->mIndex20], sub->mCap00);
-    sub->mLen04 = strlen(sub->mChars08);
+    MemFree1BD978(this);
 }
-
-void StrBufAssign1B64F8(StrBuf1B60C8 *arg0, const char *arg1)
-{
-    strncpy(arg0->mChars08, arg1, arg0->mCap00);
-    arg0->mLen04 = strlen(arg0->mChars08);
-}
-
-void func_001B81C8(int);  // 0x001B81C8
-void func_001B9160(int);  // 0x001B9160
-int ByteSwap16_1C13D0(int);   // 0x001C13D0
-u32 ByteSwap32_1C13A8(u32);   // 0x001C13A8
-
-struct Skeleton1B7058
-{
-    u16 mCount00;  // 0x00
-    u16 mCount02;  // 0x02
-    u8 mField04;   // 0x04
-    u8 mCount05;   // 0x05
-    u16 mField06;  // 0x06
-    u32 mField08;  // 0x08
-    u32 mField0C;  // 0x0C
-};
 
 #ifdef NON_MATCHING
 // 0x001B7058: strength reduction on second loop index and $s1/$s2 assignment.
@@ -328,261 +627,6 @@ void SkeletonByteSwap1B7058(Skeleton1B7058 *arg0)
     arg0->mField06 = ByteSwap16_1C13D0(arg0->mField06);
 }
 #endif
-
-// A string with its length at +4 and its buffer at +8 (0x001B60A0, 0x001B64D0): removes the last character.
-struct StrBuf1B64D0
-{
-    int mCap00;
-    int mLen04;
-    char *mChars08;
-
-    int PopBack1B64D0(); // 0x001B64D0
-};
-
-struct StrBufHolder1B60A0
-{
-    char pad00[0x10];
-    StrBuf1B64D0 *mStr10;
-
-    void PopBack1B60A0(); // 0x001B60A0
-};
-
-int StrBuf1B64D0::PopBack1B64D0()
-{
-    if (mLen04 > 0)
-    {
-        mLen04--;
-        mChars08[mLen04] = 0;
-    }
-    return mLen04 == 0;
-}
-
-void StrBufHolder1B60A0::PopBack1B60A0()
-{
-    StrBuf1B64D0 *s = mStr10;
-    if (s->mLen04 > 0)
-    {
-        s->mLen04--;
-        s->mChars08[s->mLen04] = 0;
-    }
-}
-
-void func_001B6450(char *arg0, const char *arg1, int arg2, int arg3)
-{
-    *(int *)arg0 = arg2;
-    *(int *)(arg0 + 4) = arg3;
-    strncpy(arg0 + 8, arg1, 0x78);
-}
-
-extern int data_0027B6C8;
-extern int data_0027B6CC;
-
-void func_001BD9A8(int arg0)
-{
-    if (arg0 == 0)
-    {
-        int t = data_0027B6C8;
-        if (t != 0)
-        {
-            data_0027B6C8 = 0;
-            data_0027B6CC = t;
-        }
-    }
-    else
-    {
-        if (data_0027B6C8 == 0)
-            data_0027B6C8 = data_0027B6CC;
-        data_0027B6CC = arg0;
-    }
-}
-
-struct UnkObj1B7E28
-{
-    char mField00;      // 0x00
-    char pad01[0x3F];
-    int mField40;       // 0x40
-    int mField44;       // 0x44
-    int mField48;       // 0x48
-    int mField4C;       // 0x4C
-    int mField50;       // 0x50
-};
-
-void func_001B7E28(int arg0)
-{
-    UnkObj1B7E28 *obj = (UnkObj1B7E28 *)MemAlloc1BD958(arg0 * 8 + 0x54);
-    if (obj != 0)
-    {
-        obj->mField4C = arg0;
-        obj->mField40 = 0;
-        obj->mField44 = 0;
-        obj->mField50 = 0;
-        obj->mField48 = 0;
-        obj->mField00 = 0;
-    }
-}
-
-void QuatFromAngleY1B49A0(Vec4f *arg0, f32 arg1)
-{
-    f32 half = arg1 * 0.5f;
-    do { arg0->x = 0.0f; } while (0);
-    f32 s = Sin1B1910(half);
-    arg0->z = 0.0f;
-    arg0->y = s;
-    arg0->w = Cos1B19E8(half);
-}
-
-void RotateZ1B49F8(Vec4f *arg0, f32 arg1)
-{
-    f32 half;
-    half = arg1 * 0.5f;
-    do { arg0->x = 0.0f; arg0->y = 0.0f; } while (0);
-    arg0->z = Sin1B1910(half);
-    arg0->w = Cos1B19E8(half);
-}
-
-struct UnkElem1B6050
-{
-    char pad00[0x04];
-    int mField04;   // 0x04
-    char *mField08; // 0x08
-};
-
-struct UnkObj1B6050
-{
-    char pad00[0x04];
-    int mCount04;           // 0x04
-    char pad08[0x04];
-    UnkElem1B6050 **mField0C; // 0x0C
-};
-
-void func_001B6050(UnkObj1B6050 *arg0)
-{
-    for (int i = 0; i < arg0->mCount04; i++)
-    {
-        UnkElem1B6050 *e = arg0->mField0C[i];
-        e->mField04 = 0;
-        *e->mField08 = 0;
-    }
-}
-
-struct UnkObj1B9380
-{
-    int mField00;     // 0x00
-    int mField04;     // 0x04
-    int mField08;     // 0x08
-    int mArr0C[17];   // 0x0C..0x4C
-    int mField50;     // 0x50
-};
-
-void AssetBundleNew1B9380()
-{
-    UnkObj1B9380 *obj = (UnkObj1B9380 *)MemAlloc1BD958(0x54);
-    if (obj != 0)
-    {
-        do { obj->mField04 = 0; obj->mField00 = 0; obj->mField08 = 0; } while (0);
-        for (int i = 0; i < 17; i++)
-            obj->mArr0C[i] = 0;
-        obj->mField50 = 0;
-    }
-}
-
-struct AnimKey1B7C30
-{
-    char pad00[0xC];
-    unsigned short mField0C;
-    short pad0E;
-    float mField10;
-};
-int ByteSwap16_1C13D0(int);
-void ByteSwap3Words1C1450(AnimKey1B7C30 *);
-extern "C" float ByteSwapFloat1C13E8(float);
-void AnimKeyByteSwap1B7C30(AnimKey1B7C30 *arg0)
-{
-    arg0->mField0C = ByteSwap16_1C13D0(arg0->mField0C);
-    ByteSwap3Words1C1450(arg0);
-}
-void AnimKeyByteSwap1B7CE0(AnimKey1B7C30 *arg0)
-{
-    arg0->mField0C = ByteSwap16_1C13D0(arg0->mField0C);
-    ByteSwap3Words1C1450(arg0);
-}
-void AnimKeyByteSwapF1B7C68(AnimKey1B7C30 *arg0)
-{
-    arg0->mField0C = ByteSwap16_1C13D0(arg0->mField0C);
-    ByteSwap3Words1C1450(arg0);
-    arg0->mField10 = ByteSwapFloat1C13E8(arg0->mField10);
-}
-
-struct Obj1B61D8
-{
-    char pad00[0x14];
-    int mField14;
-};
-void func_001BB250(int, int *); // 0x001BB250
-void func_001B61D8(Obj1B61D8 *arg0, const char *arg1, int arg2, int arg3)
-{
-    struct { int v[2]; char name[0x78]; } s;
-    s.v[0] = arg2;
-    s.v[1] = arg3;
-    strncpy(s.name, arg1, 0x78);
-    func_001BB250(arg0->mField14, s.v);
-}
-
-struct Obj1B7820
-{
-    char pad00[0x40];
-    unsigned short mField40;
-    char pad42[6];
-    unsigned short mField48;
-    char pad4A[6];
-    unsigned short mField50;
-    char pad52[6];
-    unsigned short mField58;
-    char pad5A[8];
-    unsigned short mField62;
-};
-int func_001B7820(Obj1B7820 *arg0)
-{
-    int a = arg0->mField48 * 0x14 + 0x70;
-    return arg0->mField40 * 0x10 + a + arg0->mField50 * 4 + arg0->mField58 * 0x10 + (arg0->mField62 << 5);
-}
-
-int func_001B6480(StrBuf1B64D0 *arg0, char arg1)
-{
-    int n = arg0->mLen04;
-    if (n < arg0->mCap00)
-    {
-        arg0->mChars08[n] = arg1;
-        int m = n + 1;
-        arg0->mLen04 = m;
-        arg0->mChars08[m] = 0;
-    }
-    return arg0->mLen04 >= arg0->mCap00;
-}
-
-int func_001B61C0(void *arg0, int arg1)
-{
-    return *(int *)(*(int *)(*(int *)((char *)arg0 + 0xC) + arg1 * 4) + 8);
-}
-
-struct UnkVec1B4E90
-{
-    f32 x, y, z, w;
-};
-
-void Vec4Lerp1B4E90(UnkVec1B4E90 *dst, UnkVec1B4E90 *a, UnkVec1B4E90 *b, f32 t)
-{
-    f32 inv = 1.0f - t;
-    do {
-        dst->x = inv * a->x + t * b->x;
-        dst->y = inv * a->y + t * b->y;
-        dst->z = inv * a->z + t * b->z;
-        dst->w = inv * a->w + t * b->w;
-    } while (0);
-}
-
-u32 ByteSwap32_1C1428(u32);
-void func_001C14F0(int);
 
 #ifdef NON_MATCHING
 // 10/149 diffs at 0x001B73E0: sll $s0 vs lw $s0 in array index computation across 4 loops
@@ -637,3 +681,79 @@ void func_001B73E0(char *arg0)
     *(u32 *)(arg0 + 0x64) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x64));
 }
 #endif
+
+int func_001B7820(Obj1B7820 *arg0)
+{
+    int a = arg0->mField48 * 0x14 + 0x70;
+    return arg0->mField40 * 0x10 + a + arg0->mField50 * 4 + arg0->mField58 * 0x10 + (arg0->mField62 << 5);
+}
+
+void AnimKeyByteSwap1B7C30(AnimKey1B7C30 *arg0)
+{
+    arg0->mField0C = ByteSwap16_1C13D0(arg0->mField0C);
+    ByteSwap3Words1C1450(arg0);
+}
+
+void AnimKeyByteSwapF1B7C68(AnimKey1B7C30 *arg0)
+{
+    arg0->mField0C = ByteSwap16_1C13D0(arg0->mField0C);
+    ByteSwap3Words1C1450(arg0);
+    arg0->mField10 = ByteSwapFloat1C13E8(arg0->mField10);
+}
+
+void UnkObj1B7CA8::ByteSwap1B7CA8()
+{
+    mField00 = ByteSwap16_1C13D0(mField00);
+    mField02 = ByteSwap16_1C13D0(mField02);
+}
+
+void AnimKeyByteSwap1B7CE0(AnimKey1B7C30 *arg0)
+{
+    arg0->mField0C = ByteSwap16_1C13D0(arg0->mField0C);
+    ByteSwap3Words1C1450(arg0);
+}
+
+void func_001B7E28(int arg0)
+{
+    UnkObj1B7E28 *obj = (UnkObj1B7E28 *)MemAlloc1BD958(arg0 * 8 + 0x54);
+    if (obj != 0)
+    {
+        obj->mField4C = arg0;
+        obj->mField40 = 0;
+        obj->mField44 = 0;
+        obj->mField50 = 0;
+        obj->mField48 = 0;
+        obj->mField00 = 0;
+    }
+}
+
+void AssetBundleNew1B9380()
+{
+    UnkObj1B9380 *obj = (UnkObj1B9380 *)MemAlloc1BD958(0x54);
+    if (obj != 0)
+    {
+        do { obj->mField04 = 0; obj->mField00 = 0; obj->mField08 = 0; } while (0);
+        for (int i = 0; i < 17; i++)
+            obj->mArr0C[i] = 0;
+        obj->mField50 = 0;
+    }
+}
+
+void func_001BD9A8(int arg0)
+{
+    if (arg0 == 0)
+    {
+        int t = data_0027B6C8;
+        if (t != 0)
+        {
+            data_0027B6C8 = 0;
+            data_0027B6CC = t;
+        }
+    }
+    else
+    {
+        if (data_0027B6C8 == 0)
+            data_0027B6C8 = data_0027B6CC;
+        data_0027B6CC = arg0;
+    }
+}

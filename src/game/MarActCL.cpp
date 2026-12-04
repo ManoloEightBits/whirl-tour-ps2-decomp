@@ -86,3 +86,51 @@ IVP_Real_Object_Stub *ActBody::GetPhysObj14CB80()
 {
     return mObj70;
 }
+
+void *MemAllocAligned1BD558(int, int);                  // 0x001BD558
+void *FindFont1264A8(const char *);                    // 0x001264A8
+int CreateTextObj198E48(void *, const char *, f32, f32, f32); // 0x00198E48
+struct IVP_Real_Object_Fields;
+void func_001F3620(IVP_Real_Object_Fields *, int);     // 0x001F3620
+int HashStringCRC32(const char *);                     // 0x001B1CD0
+int func_001262E0(int);                                // 0x001262E0
+
+struct UnkArg14BA60
+{
+    char pad00[0x18];
+    Vec3f mPos18;
+    f32 mField24;
+    f32 mField28;
+    f32 mField2C;
+    f32 mField30;
+};
+
+#ifdef NON_MATCHING
+// 26/81 diffs (with explicit .x/.y/.z) or 61/80 diffs (with Vec3f struct copy): delay-slot / tail scheduling.
+MarAct *func_0014BA60(int arg0, int arg1, ActBody *arg2, UnkArg14BA60 *arg3, int arg4)
+{
+    MarAct *obj = (MarAct *)MemAllocAligned1BD558(0x48, 4);
+    if (obj != 0)
+    {
+        obj->field_0x00 = arg0;
+        obj->mBody08 = arg2;
+        obj->mFlags04 = 0;
+        int txt = CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
+        obj->mField10 = arg1;
+        *(f32 *)&obj->mField14 = 0.0f;
+        obj->mField18 = 0;
+        obj->mField1C = 0;
+        obj->mField0C = txt;
+        obj->mCL20 = new MarActCL(obj);
+        func_001F3620((IVP_Real_Object_Fields *)obj->mBody08->GetPhysObj14CB80(), (int)obj->mCL20);
+        obj->mField24 = arg4;
+        obj->mField28 = func_001262E0(HashStringCRC32("mesh | data | specular 01"));
+        obj->mPos2C = arg3->mPos18;
+        obj->mField38 = arg3->mField24;
+        obj->mField3C = arg3->mField28;
+        obj->mField40 = arg3->mField2C;
+        obj->mField44 = arg3->mField30;
+    }
+    return obj;
+}
+#endif

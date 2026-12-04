@@ -1,50 +1,10 @@
 #include "common/types.h"
 
-// Functions of 0x00134000..0x00137FFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-void func_001562E8();    // 0x001562E8
-void Nop136FB8();    // 0x00136FB8
-void func_001BDCF8(void *, f32); // 0x001BDCF8
-void func_001BDE60(int); // 0x001BDE60
-
-void Action1562E8()
-{
-    func_001562E8();
-}
-
-void Action1BDCF8(int arg0, f32 dt)
-{
-    func_001BDCF8((void *)(arg0 + 0xC), dt);
-}
-
 struct UnkObj136FD8
 {
     char pad00[0x70];
     int mField70; // 0x70
 };
-
-void func_001BCAC0(int); // 0x001BCAC0
-
-void Action1BCAC0At136FD8(int unused, UnkObj136FD8 *arg1)
-{
-    int p = arg1->mField70;
-    if (p != 0)
-        func_001BCAC0(p);
-}
-
-void Action1BDE60(int arg0)
-{
-    func_001BDE60(arg0 + 0xC);
-}
-
-void Nop136FB8()
-{
-}
-
-void Nop136FD0()
-{
-}
 
 void func_001BCAC0(int); // 0x001BCAC0
 
@@ -64,26 +24,6 @@ struct UnkObj135A50
     void SetFlag114();   // 0x00135B48
 };
 
-void UnkObj135A50::SetFlagC4()
-{
-    mFlagC4 = 1;
-}
-
-void UnkObj135A50::SetFlagC8()
-{
-    mFlagC8 = 1;
-}
-
-void UnkObj135A50::SetFlagCC()
-{
-    mFlagCC = 1;
-}
-
-void UnkObj135A50::SetFlag114()
-{
-    mFlag114 = 1;
-}
-
 // UnkObj136B90 (0x00136B90): no RTTI; its layout is the fields these methods use.
 struct UnkObj136B90
 {
@@ -97,22 +37,6 @@ struct UnkObj136B90
     void SetRamp136B90(f32 fparg0, f32 fparg1, f32 fparg2); // 0x00136B90
 };
 
-void UnkObj136B90::SetRamp136B90(f32 fparg0, f32 fparg1, f32 fparg2)
-{
-    mElapsed10 = 0.0f;
-    mFrom0 = fparg0;
-    mTo4 = fparg1;
-    mDuration8 = fparg2;
-    mCurrent14 = fparg0;
-    if (fparg2 != mElapsed10)
-    {
-        mRateC = (f32) ((fparg1 - fparg0) / fparg2);
-        return;
-    }
-    mCurrent14 = fparg1;
-    mRateC = (f32) (fparg1 - fparg0);
-}
-
 // UnkObj136D78 (0x00136D78): no RTTI; its layout is the fields these methods use.
 struct UnkObj136D78
 {
@@ -122,21 +46,11 @@ struct UnkObj136D78
     void Method136D78();  // 0x00136D78
 };
 
-void UnkObj136D78::Method136D78()
-{
-    func_001BCAC0(mField6C);
-}
-
 struct UnkObj136FC0
 {
     char pad00[0x08];
     void *mField08; // 0x08
 };
-
-void func_00136FC0(UnkObj136FC0 *arg0)
-{
-    arg0->mField08 = (void *)Nop136FB8;
-}
 
 struct UnkSub137818
 {
@@ -150,12 +64,8 @@ struct UnkObj137818
     UnkSub137818 *mField1C; // 0x1C
 };
 
-void func_00137818(UnkObj137818 *arg0)
-{
-    arg0->mField1C->mField28 &= 0xFFFFFFFE;
-}
-
 struct UnkObj136E80;
+
 typedef void (*UnkCb136E80)(int, UnkObj136E80 *);
 
 struct UnkSub136E80
@@ -171,18 +81,6 @@ struct UnkObj136E80
     int mField6C;          // 0x6C
 };
 
-void func_00141470();   // 0x00141470
-void func_00126138(int); // 0x00126138
-
-void func_00136E80(UnkObj136E80 *arg0)
-{
-    UnkCb136E80 cb = arg0->mSub00->mCb18E0;
-    if (cb != 0)
-        cb(arg0->mField6C, arg0);
-    func_00141470();
-    func_00126138(0);
-}
-
 // Synthesized from m2c (0x00136D98)
 struct UnkObj136D98
 {
@@ -191,18 +89,6 @@ struct UnkObj136D98
     int mItems28[1]; // 0x28
     void PushBack3_136D98(int arg1);
 };
-
-void UnkObj136D98::PushBack3_136D98(int arg1)
-{
-    u32 temp_v1;
-
-    temp_v1 = this->mCount24;
-    if (temp_v1 < 3U)
-    {
-        this->mItems28[temp_v1] = arg1;
-        this->mCount24 = (u32) (temp_v1 + 1);
-    }
-}
 
 void func_0012EAF8();             // 0x0012EAF8
 void func_00168D28();             // 0x00168D28
@@ -244,6 +130,163 @@ struct UnkObj134530
     void *mField120;          // 0x120
 };
 
+struct UnkObj135A70
+{
+    char pad00[0xE8];
+    int mArrE8[5]; // 0xE8
+};
+
+struct UnkObj1359D0
+{
+    char pad00[0xD0];
+    int mArrD0[5]; // 0xD0
+    int mFieldE4;  // 0xE4
+};
+
+struct UnkObj1BDCE8
+{
+    f32 Method1BDCE8(); // 0x001BDCE8
+};
+
+// NON_MATCHING 2/24: the zero for the compare is in $f12 in the game, $f1 here (temporary, swapped compare, wrapper tried).
+
+#include "game/GameCtx.h"
+
+int func_001560C0();   // 0x001560C0
+int func_00156088();   // 0x00156088
+
+struct UnkObj135CE8
+{
+    char pad00[0xB8];
+    int mFieldB8;
+    int mFieldBC;
+};
+
+#include "common/libc.h"
+
+void *func_00143138(const char *, int, int, int); // 0x00143138
+void func_001432A0(void *, f32);                  // 0x001432A0
+
+struct UnkName135D98
+{
+    char pad00[0x10];
+    char mName10[1];
+};
+
+struct UnkObj135D98
+{
+    char pad00[0x28];
+    UnkName135D98 *mField28;
+    void *mField2C;
+    char pad30[0xC];
+    char mBuf3C[1];
+};
+
+// NON_MATCHING 31/39: the game keeps arg0 in $s0 and the strcpy result in $s1 (shared with arg1), computes buf+0x3C once; ours swaps $s0/$s1 (hoisted buf, name locals, discarded return tried).
+
+struct UnkLink135FE8
+{
+    char pad00[0x14];
+    int *mField14;
+};
+
+struct UnkObj135FE8
+{
+    char pad00[0x70];
+    UnkLink135FE8 *mField70;
+};
+
+void func_00134678();
+
+UnkLink135FE8 *func_001BC6A8(void (*)(), int);
+
+struct UnkObj1360C0
+{
+    char pad00[0x64];
+    int mField64; // 0x64
+};
+
+int func_00153050(void *); // 0x00153050
+
+struct UnkSub135F78
+{
+    char pad00[0x24];
+    int mField24; // 0x24
+    int mField28; // 0x28
+};
+
+struct UnkInner135F78
+{
+    char pad00[0x4];
+    u32 mField04; // 0x04
+    char pad08[0x64];
+    UnkSub135F78 *mField6C; // 0x6C
+};
+
+struct UnkObj135F78
+{
+    char pad00[0x8];
+    UnkInner135F78 *mField08; // 0x08
+};
+
+void func_00143398(void *);   // 0x00143398
+void Action1424C8();          // 0x001424C8
+
+struct UnkInner135E48
+{
+    char pad00[0x4];
+    u32 mField04; // 0x04
+};
+
+struct UnkObj135E48
+{
+    char pad00[0x8];
+    UnkInner135E48 *mField08; // 0x08
+    char pad0C[0x20];
+    void *mField2C;           // 0x2C
+    char pad30[0x4];
+    s16 mField34;             // 0x34
+    s16 mField36;             // 0x36
+    int mField38;             // 0x38
+};
+
+void func_00136C50_f(f32) __asm__("func_00136C50__Fif");
+
+struct UnkObj131320;
+
+void func_00131320(UnkObj131320 *, int); // 0x00131320
+void Action142568();                     // 0x00142540
+void func_001432A0(void *, f32);         // 0x001432A0
+void func_001433C8(void *);              // 0x001433C8
+
+struct UnkGameCtx135ED8
+{
+    char pad_00[0x4C];
+    int mField4C;
+    char pad_50[0x32C];
+    f32 mField37C;
+    int mField380;
+};
+
+struct UnkSub135ED8_8
+{
+    int mField00;
+    u32 mRest04 : 31;
+    u32 mFlag04 : 1;
+};
+
+struct UnkObj135ED8
+{
+    char pad_00[0x8];
+    UnkSub135ED8_8 *mSub08;
+    char pad_0C[0x20];
+    void *mField2C;
+    char pad_30[0x4];
+    s16 mField34;
+    s16 mField36;
+    int mField38;
+};
+
 void func_00134530(int unused, UnkObj134530 *arg1)
 {
     func_0012EAF8();
@@ -278,43 +321,6 @@ void func_00134530(int unused, UnkObj134530 *arg1)
         func_00187A00(arg1->mField110, 3);
 }
 
-struct UnkObj135A70
-{
-    char pad00[0xE8];
-    int mArrE8[5]; // 0xE8
-};
-
-void func_00135A70(UnkObj135A70 *arg0, int unused, int arg2)
-{
-    int idx = 0;
-    switch (arg2)
-    {
-    case 14:
-        idx = 0;
-        break;
-    case 15:
-        idx = 1;
-        break;
-    case 16:
-        idx = 2;
-        break;
-    case 17:
-        idx = 3;
-        break;
-    case 18:
-        idx = 4;
-        break;
-    }
-    arg0->mArrE8[idx] = 1;
-}
-
-struct UnkObj1359D0
-{
-    char pad00[0xD0];
-    int mArrD0[5]; // 0xD0
-    int mFieldE4;  // 0xE4
-};
-
 void func_001359D0(UnkObj1359D0 *arg0, int unused, int arg2)
 {
     int idx = 0;
@@ -343,12 +349,45 @@ void func_001359D0(UnkObj1359D0 *arg0, int unused, int arg2)
     }
 }
 
-struct UnkObj1BDCE8
+void UnkObj135A50::SetFlagC4()
 {
-    f32 Method1BDCE8(); // 0x001BDCE8
-};
+    mFlagC4 = 1;
+}
 
-// NON_MATCHING 2/24: the zero for the compare is in $f12 in the game, $f1 here (temporary, swapped compare, wrapper tried).
+void UnkObj135A50::SetFlagC8()
+{
+    mFlagC8 = 1;
+}
+
+void func_00135A70(UnkObj135A70 *arg0, int unused, int arg2)
+{
+    int idx = 0;
+    switch (arg2)
+    {
+    case 14:
+        idx = 0;
+        break;
+    case 15:
+        idx = 1;
+        break;
+    case 16:
+        idx = 2;
+        break;
+    case 17:
+        idx = 3;
+        break;
+    case 18:
+        idx = 4;
+        break;
+    }
+    arg0->mArrE8[idx] = 1;
+}
+
+void UnkObj135A50::SetFlagCC()
+{
+    mFlagCC = 1;
+}
+
 #ifdef NON_MATCHING
 void func_00135AE8(int arg0, int, int, f32 *arg3)
 {
@@ -359,17 +398,23 @@ void func_00135AE8(int arg0, int, int, f32 *arg3)
 }
 #endif
 
-#include "game/GameCtx.h"
-
-int func_001560C0();   // 0x001560C0
-int func_00156088();   // 0x00156088
-
-struct UnkObj135CE8
+void UnkObj135A50::SetFlag114()
 {
-    char pad00[0xB8];
-    int mFieldB8;
-    int mFieldBC;
-};
+    mFlag114 = 1;
+}
+
+// Functions of 0x00134000..0x00137FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+void func_001562E8();    // 0x001562E8
+void Nop136FB8();    // 0x00136FB8
+void func_001BDCF8(void *, f32); // 0x001BDCF8
+void func_001BDE60(int); // 0x001BDE60
+
+void Action1562E8()
+{
+    func_001562E8();
+}
 
 int func_00135CE8(UnkObj135CE8 *arg0)
 {
@@ -393,27 +438,6 @@ int func_00135CE8(UnkObj135CE8 *arg0)
     return r;
 }
 
-#include "common/libc.h"
-
-void *func_00143138(const char *, int, int, int); // 0x00143138
-void func_001432A0(void *, f32);                  // 0x001432A0
-
-struct UnkName135D98
-{
-    char pad00[0x10];
-    char mName10[1];
-};
-
-struct UnkObj135D98
-{
-    char pad00[0x28];
-    UnkName135D98 *mField28;
-    void *mField2C;
-    char pad30[0xC];
-    char mBuf3C[1];
-};
-
-// NON_MATCHING 31/39: the game keeps arg0 in $s0 and the strcpy result in $s1 (shared with arg1), computes buf+0x3C once; ours swaps $s0/$s1 (hoisted buf, name locals, discarded return tried).
 #ifdef NON_MATCHING
 void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
 {
@@ -435,99 +459,6 @@ void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
 }
 #endif
 
-struct UnkLink135FE8
-{
-    char pad00[0x14];
-    int *mField14;
-};
-
-struct UnkObj135FE8
-{
-    char pad00[0x70];
-    UnkLink135FE8 *mField70;
-};
-
-void func_00134678();
-UnkLink135FE8 *func_001BC6A8(void (*)(), int);
-
-void func_00135FE8(int arg0, UnkObj135FE8 *arg1)
-{
-    UnkLink135FE8 *p = func_001BC6A8(func_00134678, 0x824);
-    arg1->mField70 = p;
-    if (p != 0)
-        p->mField14[2] = (int)arg1;
-}
-
-struct UnkObj1360C0
-{
-    char pad00[0x64];
-    int mField64; // 0x64
-};
-
-void func_0013DCE8(int, f32, f32); // 0x0013DCE8
-
-void func_001360C0(int unused, UnkObj1360C0 *arg1)
-{
-    if (arg1->mField64 != 0)
-        func_0013DCE8(arg1->mField64, 200.0f, 500.0f);
-}
-
-int func_00153050(void *); // 0x00153050
-
-struct UnkSub135F78
-{
-    char pad00[0x24];
-    int mField24; // 0x24
-    int mField28; // 0x28
-};
-
-struct UnkInner135F78
-{
-    char pad00[0x4];
-    u32 mField04; // 0x04
-    char pad08[0x64];
-    UnkSub135F78 *mField6C; // 0x6C
-};
-
-struct UnkObj135F78
-{
-    char pad00[0x8];
-    UnkInner135F78 *mField08; // 0x08
-};
-
-void func_00135F78(UnkObj135F78 *arg0, int arg1, int arg2)
-{
-    gGameCtx262250->mLevel14 = arg1;
-    gGameCtx262250->mField18 = arg2;
-    gGameCtx262250->mField1DC = 0;
-    UnkSub135F78 *s = arg0->mField08->mField6C;
-    do { s->mField24 |= 2; } while (0);
-    int r = func_00153050(s);
-    do { arg0->mField08->mField6C->mField28 = r; } while (0);
-    arg0->mField08->mField04 |= 0x20000000;
-}
-
-void func_00143398(void *);   // 0x00143398
-void Action1424C8();          // 0x001424C8
-
-struct UnkInner135E48
-{
-    char pad00[0x4];
-    u32 mField04; // 0x04
-};
-
-struct UnkObj135E48
-{
-    char pad00[0x8];
-    UnkInner135E48 *mField08; // 0x08
-    char pad0C[0x20];
-    void *mField2C;           // 0x2C
-    char pad30[0x4];
-    s16 mField34;             // 0x34
-    s16 mField36;             // 0x36
-    int mField38;             // 0x38
-};
-
 void func_00135E48(UnkObj135E48 *arg0, int arg1)
 {
     void *x = arg0->mField2C;
@@ -545,70 +476,6 @@ void func_00135E48(UnkObj135E48 *arg0, int arg1)
     Action1424C8();
     do { arg0->mField08->mField04 |= 0x80000000; } while (0);
 }
-
-void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
-void QueueCharacterAssets1565F0(unsigned int);          // 0x001565F0
-int GetPlayerScooter155F68(int);                        // 0x00155F68
-void QueueScooterAssets154A70(unsigned int);            // 0x00154A70
-
-void func_00136028()
-{
-    int i = 0;
-    QueueAssetLoad125FA8(0, "DATA:skel_m", 0, 0);
-    if (gGameCtx262250->mCount1C > 0)
-    {
-        do
-        {
-            QueueCharacterAssets1565F0(gGameCtx262250->mCharacter288[i]);
-            int s = GetPlayerScooter155F68(i);
-            i++;
-            QueueScooterAssets154A70(s);
-        } while (i < gGameCtx262250->mCount1C);
-    }
-}
-
-void func_00136C50_f(f32) __asm__("func_00136C50__Fif");
-void func_00136C20(int arg0, f32 arg1)
-{
-    if (*(int *)(arg0 + 4) < 0)
-        arg1 = 0.0f;
-    *(f32 *)(arg0 + 0x14) = arg1;
-    func_00136C50_f(arg1);
-}
-
-struct UnkObj131320;
-void func_00131320(UnkObj131320 *, int); // 0x00131320
-void Action142568();                     // 0x00142540
-void func_001432A0(void *, f32);         // 0x001432A0
-void func_001433C8(void *);              // 0x001433C8
-
-struct UnkGameCtx135ED8
-{
-    char pad_00[0x4C];
-    int mField4C;
-    char pad_50[0x32C];
-    f32 mField37C;
-    int mField380;
-};
-
-struct UnkSub135ED8_8
-{
-    int mField00;
-    u32 mRest04 : 31;
-    u32 mFlag04 : 1;
-};
-
-struct UnkObj135ED8
-{
-    char pad_00[0x8];
-    UnkSub135ED8_8 *mSub08;
-    char pad_0C[0x20];
-    void *mField2C;
-    char pad_30[0x4];
-    s16 mField34;
-    s16 mField36;
-    int mField38;
-};
 
 #ifdef NON_MATCHING
 // 7/40 diffs at 0x00135ED8: $v0/$a0 register swap on final mSub08->mFlag04 = 0
@@ -633,3 +500,142 @@ void func_00135ED8(UnkObj135ED8 *arg0, int arg1)
     arg0->mSub08->mFlag04 = 0;
 }
 #endif
+
+void func_00135F78(UnkObj135F78 *arg0, int arg1, int arg2)
+{
+    gGameCtx262250->mLevel14 = arg1;
+    gGameCtx262250->mField18 = arg2;
+    gGameCtx262250->mField1DC = 0;
+    UnkSub135F78 *s = arg0->mField08->mField6C;
+    do { s->mField24 |= 2; } while (0);
+    int r = func_00153050(s);
+    do { arg0->mField08->mField6C->mField28 = r; } while (0);
+    arg0->mField08->mField04 |= 0x20000000;
+}
+
+void func_00135FE8(int arg0, UnkObj135FE8 *arg1)
+{
+    UnkLink135FE8 *p = func_001BC6A8(func_00134678, 0x824);
+    arg1->mField70 = p;
+    if (p != 0)
+        p->mField14[2] = (int)arg1;
+}
+
+void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
+void QueueCharacterAssets1565F0(unsigned int);          // 0x001565F0
+int GetPlayerScooter155F68(int);                        // 0x00155F68
+void QueueScooterAssets154A70(unsigned int);            // 0x00154A70
+
+void LoadSkel136028()
+{
+    int i = 0;
+    QueueAssetLoad125FA8(0, "DATA:skel_m", 0, 0);
+    if (gGameCtx262250->mCount1C > 0)
+    {
+        do
+        {
+            QueueCharacterAssets1565F0(gGameCtx262250->mCharacter288[i]);
+            int s = GetPlayerScooter155F68(i);
+            i++;
+            QueueScooterAssets154A70(s);
+        } while (i < gGameCtx262250->mCount1C);
+    }
+}
+
+void func_0013DCE8(int, f32, f32); // 0x0013DCE8
+
+void func_001360C0(int unused, UnkObj1360C0 *arg1)
+{
+    if (arg1->mField64 != 0)
+        func_0013DCE8(arg1->mField64, 200.0f, 500.0f);
+}
+
+void UnkObj136B90::SetRamp136B90(f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    mElapsed10 = 0.0f;
+    mFrom0 = fparg0;
+    mTo4 = fparg1;
+    mDuration8 = fparg2;
+    mCurrent14 = fparg0;
+    if (fparg2 != mElapsed10)
+    {
+        mRateC = (f32) ((fparg1 - fparg0) / fparg2);
+        return;
+    }
+    mCurrent14 = fparg1;
+    mRateC = (f32) (fparg1 - fparg0);
+}
+
+void func_00136C20(int arg0, f32 arg1)
+{
+    if (*(int *)(arg0 + 4) < 0)
+        arg1 = 0.0f;
+    *(f32 *)(arg0 + 0x14) = arg1;
+    func_00136C50_f(arg1);
+}
+
+void Action1BDCF8(int arg0, f32 dt)
+{
+    func_001BDCF8((void *)(arg0 + 0xC), dt);
+}
+
+void Action1BDE60(int arg0)
+{
+    func_001BDE60(arg0 + 0xC);
+}
+
+void UnkObj136D78::Method136D78()
+{
+    func_001BCAC0(mField6C);
+}
+
+void UnkObj136D98::PushBack3_136D98(int arg1)
+{
+    u32 temp_v1;
+
+    temp_v1 = this->mCount24;
+    if (temp_v1 < 3U)
+    {
+        this->mItems28[temp_v1] = arg1;
+        this->mCount24 = (u32) (temp_v1 + 1);
+    }
+}
+
+void func_00141470();   // 0x00141470
+void func_00126138(int); // 0x00126138
+
+void func_00136E80(UnkObj136E80 *arg0)
+{
+    UnkCb136E80 cb = arg0->mSub00->mCb18E0;
+    if (cb != 0)
+        cb(arg0->mField6C, arg0);
+    func_00141470();
+    func_00126138(0);
+}
+
+void Nop136FB8()
+{
+}
+
+void func_00136FC0(UnkObj136FC0 *arg0)
+{
+    arg0->mField08 = (void *)Nop136FB8;
+}
+
+void Nop136FD0()
+{
+}
+
+void func_001BCAC0(int); // 0x001BCAC0
+
+void Action1BCAC0At136FD8(int unused, UnkObj136FD8 *arg1)
+{
+    int p = arg1->mField70;
+    if (p != 0)
+        func_001BCAC0(p);
+}
+
+void func_00137818(UnkObj137818 *arg0)
+{
+    arg0->mField1C->mField28 &= 0xFFFFFFFE;
+}

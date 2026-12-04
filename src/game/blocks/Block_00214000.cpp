@@ -21,6 +21,6 @@ extern char data_002AD038;
 struct UnkObj1F7540;
 void func_001F7540(UnkObj1F7540 *, int);
 struct UnkObj20D930;
-void func_0020D930(UnkObj20D930 *, int);
+void IVP_VHash_Slot2_0020D930(UnkObj20D930 *, int);
 struct UnkElem2145D0 { int mKey; UnkObj1F7540 *mVal; };
 struct UnkObj2145D0 { int mCount; int mField04; UnkElem2145D0 *mTable08; void *mVptr0C; };

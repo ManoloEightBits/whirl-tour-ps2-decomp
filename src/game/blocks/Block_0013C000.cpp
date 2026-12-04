@@ -73,7 +73,7 @@ struct UnkNamed13FA30
 };
 
 // A qsort comparison: by the name at +0x10 of the objects two entries point to.
-int func_0013FA30(UnkNamed13FA30 **a, UnkNamed13FA30 **b)
+int ActionStrcmp13FA30(UnkNamed13FA30 **a, UnkNamed13FA30 **b)
 {
     return strcmp((*a)->mName10, (*b)->mName10);
 }
@@ -87,7 +87,7 @@ void Action1BB250(int arg0, int arg1)
 }
 
 int func_00155508();         // 0x00155508
-void func_00119120(int);     // 0x00119120
+void ActionPhysicsClear119120(int);     // 0x00119120
 void func_00155558(int);     // 0x00155558
 
 struct UnkCtx13FDF0
@@ -116,7 +116,7 @@ void func_0013FDF0(UnkObj13FDF0 *arg0, int arg1)
     if (gGameCtx262250->mField364 != 0 && func_00155508() != 0)
     {
         arg0->mField04 = arg1;
-        func_00119120(arg1);
+        ActionPhysicsClear119120(arg1);
         func_00155558(1);
         if (data_0025E5DC != 0)
             data_0025E5DC->mField20A = 1;
@@ -135,7 +135,7 @@ void func_00187EE8(UnkObj187E78 *, int);          // 0x00187EE8
 extern "C" void _$_8FESlider(int, int);           // 0x00187DD0
 void func_00141950(void *, int);                 // 0x00141950
 void func_0011A820(void *);                       // 0x0011A820
-void func_00191E40(void *);                       // 0x00191E40
+void ActionMemFree191E40(void *);                       // 0x00191E40
 void SceneRootDestroy198210(int);                          // 0x00198210
 void MemFree1BD978(void *);                       // 0x001BD978
 
@@ -220,7 +220,7 @@ void func_0013C000(void *arg0Void)
             if (p->mField20 != 0)
                 func_0011A820(p->mField20);
             if (p->mField00 != 0)
-                func_00191E40(p->mField00);
+                ActionMemFree191E40(p->mField00);
             i++;
             p = (UnkSub13C000 *)((u8 *)p + 4);
         } while (i < arg0->mCount74);
@@ -233,7 +233,7 @@ void func_0013C000(void *arg0Void)
 
 struct UnkObj1397E0B;
 void func_00118B50(int);                 // 0x00118B50
-void func_00119140(UnkObj1397E0B *);     // 0x00119140
+void ActionPhysicsClear119140(UnkObj1397E0B *);     // 0x00119140
 
 void func_0013FE68(UnkObj13FDF0 *arg0)
 {
@@ -241,7 +241,7 @@ void func_0013FE68(UnkObj13FDF0 *arg0)
     if (h != 0)
     {
         func_00118B50(h);
-        func_00119140((UnkObj1397E0B *) arg0->mField04);
+        ActionPhysicsClear119140((UnkObj1397E0B *) arg0->mField04);
         arg0->mField04 = 0;
         if (data_0025E5DC != 0)
             data_0025E5DC->mField20A = 0;

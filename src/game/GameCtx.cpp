@@ -81,7 +81,7 @@ void DestroyGameCtx154C58()
     }
 }
 
-void func_00154DE0(void *p)
+void ActionMemset154DE0(void *p)
 {
     memset(p, 0, 0x74);
 }
@@ -132,7 +132,7 @@ void func_00155030()
     UnlockAllScooters156158();
 }
 
-void func_00155A28()
+void ActionStrlen155A28()
 {
     strlen(func_00151D40(0x82));
 }
@@ -811,11 +811,11 @@ void func_00154CF8(GameCtxSub5AC *p, int arg1)
     int i;
     memset(p, 0, 0xB8);
     for (i = 0; i < 4; i++)
-        func_00154DE0(&p->mSubB8[i]);
+        ActionMemset154DE0(&p->mSubB8[i]);
     memset(p->mArr288, 0, 0xB8);
     for (i = 0; i < 8; i++)
         p->mArr288[i].mField04 = 1e9f;
-    func_00154DE0(&p->mSub340);
+    ActionMemset154DE0(&p->mSub340);
     memset(p->mArr3B4, 0, 0xB8);
     if (arg1 != 0)
     {

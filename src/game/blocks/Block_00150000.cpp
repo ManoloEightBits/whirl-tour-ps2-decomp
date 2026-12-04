@@ -1,58 +1,8 @@
 #include "common/types.h"
+
 #include "common/libc.h"
+
 #include "game/GL.h"
-
-// Functions of 0x00150000..0x00153FFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-void func_001974D8();       // 0x001974D8
-void MemFree1BD978(void *); // 0x001BD978
-
-void func_00151608(void *arg0)
-{
-    MemFree1BD978(arg0);
-}
-
-void func_00151760()
-{
-}
-
-void func_001519E0()
-{
-}
-
-void func_001519E8()
-{
-}
-
-void func_001519F0()
-{
-}
-
-void func_001519F8()
-{
-}
-
-void func_00151A00()
-{
-}
-
-void func_00151A08()
-{
-}
-
-void func_00151A10()
-{
-}
-
-void func_00151C28()
-{
-}
-
-void func_00151CB8()
-{
-    func_001974D8();
-}
 
 void func_0016F630(int); // 0x0016F630
 void func_001F48A0(int); // 0x001F48A0
@@ -69,18 +19,6 @@ struct UnkObj151900
     void Method151938(); // 0x00151938
 };
 
-void UnkObj151900::Method151900()
-{
-    MemFree1BD978(mFieldC);
-    MemFree1BD978(mField8);
-    MemFree1BD978(this);
-}
-
-void UnkObj151900::Method151938()
-{
-    mField6 = 0;
-}
-
 // UnkObj152498 (0x00152498): no RTTI; its layout is the fields these methods use.
 struct UnkObj152498
 {
@@ -91,26 +29,18 @@ struct UnkObj152498
     void Method152498();  // 0x00152498
 };
 
-void UnkObj152498::Method152498()
-{
-    int tmp;
-
-    tmp = mField6C;
-    if (tmp != 0)
-    {
-        func_0016F630(tmp);
-        func_001F48A0(mField68);
-    }
-}
-
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
 f32 *MemAlloc1BD958(int); // 0x001BD958
 extern f32 data_002B24F8;
+
 extern f32 data_002B24FC;
+
 extern int data_0025E720;
+
 extern int data_0025E738;
+
 // The object at data_0025E73C; only the fields read by func_001519B0..func_001519D0 are known.
 struct UnkObj25E73C
 {
@@ -121,83 +51,13 @@ struct UnkObj25E73C
     int padD4;
     int mFieldD8; // 0xD8
 };
+
 extern UnkObj25E73C *data_0025E73C;
+
 extern int data_00261C4C;
 
-void func_00150928(int arg0)
-{
-    data_0025E720 = arg0;
-}
-
-int func_00150938()
-{
-    return data_0025E720;
-}
-
-void func_001515B8(int arg0, f32 fparg0, f32 fparg1)
-{
-    data_0025E738 = arg0;
-    data_002B24F8 = fparg0;
-    data_002B24FC = fparg1;
-}
-
-void func_001515D8()
-{
-    f32 *temp_v0;
-
-    temp_v0 = MemAlloc1BD958(4);
-    if (temp_v0 != NULL)
-    {
-        *temp_v0 = 1.0f;
-    }
-}
-
-f32 func_00151758(f32 *arg0)
-{
-    return *arg0;
-}
-
-int func_001519B0()
-{
-    return data_0025E73C->mFieldCC;
-}
-
-int func_001519C0()
-{
-    return data_0025E73C->mFieldD0;
-}
-
-int func_001519D0()
-{
-    return data_0025E73C->mFieldD8;
-}
-
-UnkObj25E73C *func_00151D10()
-{
-    return data_0025E73C;
-}
-
-void func_00151D20(int arg0)
-{
-    data_00261C4C = arg0;
-}
-
-int func_00151D30()
-{
-    return data_00261C4C;
-}
-
-void func_00151CD8()
-{
-    data_0025E73C->mFieldC8 |= 1;
-}
-
-void func_00151CF0()
-{
-    data_0025E73C->mFieldC8 &= ~1;
-}
-
 struct EnvObj;
+
 struct UnkObjDef;
 
 void *func_00116560(UnkObjDef *, const Vec3f *, const Vec4f *, int); // 0x00116560
@@ -238,6 +98,422 @@ struct UnkSub1520D8
     char pad00[0xA8];
     void *mFieldA8;   // 0xA8
 };
+
+struct UnkSub152420
+{
+    char pad00[0x6E];
+    u8 mCount6E;     // 0x6E
+    char pad6F[0x79];
+    int mArrE8[1];   // 0xE8
+};
+
+struct UnkObj152420
+{
+    char pad00[0x08];
+    UnkSub152420 *mField08; // 0x08
+    char pad0C[0x70];
+    int mField7C;           // 0x7C
+};
+
+extern f32 data_002656F0[3][4];
+
+struct UnkObj151978
+{
+    int mFlags00;   // 0x00
+    u16 mField04;   // 0x04
+    u16 mCount06;   // 0x06
+    void *mField08; // 0x08
+    void *mArr0C;   // 0x0C
+    char pad10[0x0C];
+    int mField1C;   // 0x1C
+    int mField20;   // 0x20
+    int mField24;   // 0x24
+    int mField28;   // 0x28
+    int mField2C;   // 0x2C
+};
+
+extern "C" int func_00151578(const void *, const void *);
+
+extern int data_002B24E8[];
+
+extern const char **data_00261C30[];
+
+struct UnkEntry150AB8
+{
+    int mField00;  // 0x00
+    int mField04;  // 0x04
+    int mField08;  // 0x08
+    int mField0C;  // 0x0C
+    int mField10;  // 0x10
+    int mField14;  // 0x14
+    f32 mField18;  // 0x18
+};
+
+extern UnkEntry150AB8 data_00289810[];
+
+extern int data_0025E720;
+
+void func_00150AE0(UnkObj151978 *); // 0x00150AE0
+
+struct UnkObj151290
+{
+    char pad00[0x94];
+    UnkObj151978 *mArr94[0xD]; // 0x94
+    int mFlagsC8;              // 0xC8
+    int mFieldCC;              // 0xCC
+    int mFieldD0;              // 0xD0
+    int mFieldD4;              // 0xD4
+    int mFieldD8;              // 0xD8
+    int mFieldDC;              // 0xDC
+};
+
+struct UnkObj151940
+{
+    char pad00[0x06];
+    unsigned short mField06; // 0x06
+    int mField08;            // 0x08
+    int *mField0C;           // 0x0C
+};
+
+class IP_AnimCtrl
+{
+public:
+    int TestFlag04_1();
+};
+
+struct Obj1524D8
+{
+    char pad00[4];
+    int mField04;
+    char pad08[0x64];
+    IP_AnimCtrl *mField6C;
+};
+
+struct UnkObj198D20 { int GetField14C(); };
+
+void func_001961B8(int, int, int);
+
+int func_00198D10(int);
+
+void func_00150578(int arg0, int arg1, int arg2)
+{
+    int sp0;
+    glGetIntegerv(GL_FOG, &sp0);
+    if (sp0 != 0)
+        glDisable(GL_FOG);
+    glEnable(GL_BLEND);
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, ((UnkObj198D20 *)arg2)->GetField14C());
+    glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
+    glBlendFunc(0, 0x301);
+    func_001961B8(arg0, func_00198D10(arg2), arg1);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glDisable(GL_TEXTURE_2D);
+    glDisable(GL_BLEND);
+    if (sp0 != 0)
+        glEnable(GL_FOG);
+}
+
+void func_00150928(int arg0)
+{
+    data_0025E720 = arg0;
+}
+
+int func_00150938()
+{
+    return data_0025E720;
+}
+
+int func_001509C8()
+{
+    return data_00289810[data_0025E720].mField0C;
+}
+
+int func_001509F0()
+{
+    return data_00289810[data_0025E720].mField10;
+}
+
+int func_00150A18()
+{
+    return data_00289810[data_0025E720].mField00;
+}
+
+int func_00150A40()
+{
+    return data_00289810[data_0025E720].mField04;
+}
+
+int func_00150A68()
+{
+    return data_00289810[data_0025E720].mField08;
+}
+
+int func_00150A90()
+{
+    return data_00289810[data_0025E720].mField14;
+}
+
+f32 func_00150AB8()
+{
+    return data_00289810[data_0025E720].mField18;
+}
+
+void func_00151290(UnkObj151290 *arg0)
+{
+    for (u32 i = 0; i < 0xD; i++)
+    {
+        UnkObj151978 *cur = arg0->mArr94[i];
+        if (cur != 0 && (cur->mFlags00 & 1))
+        {
+            qsort(cur->mArr0C, cur->mCount06, 4, func_00151578);
+        }
+    }
+    arg0->mFieldCC = 0;
+    arg0->mFieldD0 = 0;
+    arg0->mFieldD4 = 0;
+    arg0->mFieldD8 = 0;
+    arg0->mFieldDC = 0;
+    for (u32 i = 0; i < 0xD; i++)
+    {
+        if (arg0->mArr94[i] != 0)
+        {
+            func_00150AE0(arg0->mArr94[i]);
+            arg0->mFieldCC += arg0->mArr94[i]->mField1C;
+            arg0->mFieldD0 += arg0->mArr94[i]->mField20;
+            arg0->mFieldD4 += arg0->mArr94[i]->mField28;
+            arg0->mFieldD8 += arg0->mArr94[i]->mField2C;
+            arg0->mFieldDC += arg0->mArr94[i]->mField24;
+        }
+    }
+    if (arg0->mFlagsC8 & 1)
+    {
+        for (u32 j = 0; j < 0xD; j++)
+        {
+            if (arg0->mArr94[j] != 0)
+                arg0->mArr94[j]->mCount06 = 0;
+        }
+    }
+}
+
+void func_001515B8(int arg0, f32 fparg0, f32 fparg1)
+{
+    data_0025E738 = arg0;
+    data_002B24F8 = fparg0;
+    data_002B24FC = fparg1;
+}
+
+void func_001515D8()
+{
+    f32 *temp_v0;
+
+    temp_v0 = MemAlloc1BD958(4);
+    if (temp_v0 != NULL)
+    {
+        *temp_v0 = 1.0f;
+    }
+}
+
+// Functions of 0x00150000..0x00153FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+void func_001974D8();       // 0x001974D8
+void MemFree1BD978(void *); // 0x001BD978
+
+void ActionMemFree151608(void *arg0)
+{
+    MemFree1BD978(arg0);
+}
+
+f32 func_00151758(f32 *arg0)
+{
+    return *arg0;
+}
+
+void func_00151760()
+{
+}
+
+void SetDiffuseLights151768()
+{
+    glLightfv(0x4000, 0x1201, data_002656F0[0]);
+    glLightfv(0x4001, 0x1201, data_002656F0[1]);
+    glLightfv(0x4002, 0x1201, data_002656F0[2]);
+}
+
+void *func_00151860(int arg0, int arg1, int arg2, int arg3)
+{
+    char *p = (char *)MemAlloc1BD958(0x30);
+    if (p != 0)
+    {
+        *(s16 *)(p + 4) = arg0;
+        *(s16 *)(p + 6) = 0;
+        *(int *)(p + 0) = arg1 | 4;
+        *(void **)(p + 8) = MemAllocAligned1BD558(arg0 * 0x50, 4);
+        *(void **)(p + 0xC) = 0;
+        *(void **)(p + 0xC) = MemAlloc1BD958(arg0 * 4);
+        *(int *)(p + 0x10) = arg2;
+        *(int *)(p + 0x14) = arg3;
+    }
+    return p;
+}
+
+void UnkObj151900::Method151900()
+{
+    MemFree1BD978(mFieldC);
+    MemFree1BD978(mField8);
+    MemFree1BD978(this);
+}
+
+void UnkObj151900::Method151938()
+{
+    mField6 = 0;
+}
+
+#ifdef NON_MATCHING
+// 9 of 13 instructions differ (m2c draft: regs only); best variant (u16 local, product + base) leaves 5: the game adds base + product in the other operand order. 12 variants tried.
+void func_00151940(UnkObj151940 *arg0)
+{
+    unsigned short temp_v1 = arg0->mField06;
+    arg0->mField0C[temp_v1] = arg0->mField08 + (temp_v1 * 0x50);
+    arg0->mField06 = arg0->mField06 + 1;
+}
+#endif
+
+void func_00151978(UnkObj151978 *arg0)
+{
+    if (arg0->mFlags00 & 1)
+        qsort(arg0->mArr0C, arg0->mCount06, 4, func_00151578);
+}
+
+int func_001519B0()
+{
+    return data_0025E73C->mFieldCC;
+}
+
+int func_001519C0()
+{
+    return data_0025E73C->mFieldD0;
+}
+
+int func_001519D0()
+{
+    return data_0025E73C->mFieldD8;
+}
+
+void func_001519E0()
+{
+}
+
+void func_001519E8()
+{
+}
+
+void func_001519F0()
+{
+}
+
+void func_001519F8()
+{
+}
+
+void func_00151A00()
+{
+}
+
+void func_00151A08()
+{
+}
+
+void func_00151A10()
+{
+}
+
+void SetViewport128x128_151A18()
+{
+    glGetIntegerv(0xBA2, data_002B24E8);
+    glViewport(0, 0, 0x80, 0x80);
+}
+
+void func_00151A88(char *arg0, short arg1, short arg2, float f)
+{
+    *(short *)(arg0 + 0) = arg1;
+    *(short *)(arg0 + 2) = arg2;
+    *(float *)(arg0 + 4) = f;
+}
+
+void func_00151C28()
+{
+}
+
+void func_00151C30(UnkObj151290 *arg0)
+{
+    for (u32 i = 0; i < 0xD; i++)
+    {
+        UnkObj151978 *p = arg0->mArr94[i];
+        if (p != 0)
+        {
+            MemFree1BD978(p->mArr0C);
+            MemFree1BD978(p->mField08);
+            MemFree1BD978(p);
+        }
+    }
+    MemFree1BD978(arg0);
+    data_0025E73C = 0;
+}
+
+void func_00151CB8()
+{
+    func_001974D8();
+}
+
+void func_00151CD8()
+{
+    data_0025E73C->mFieldC8 |= 1;
+}
+
+void func_00151CF0()
+{
+    data_0025E73C->mFieldC8 &= ~1;
+}
+
+UnkObj25E73C *func_00151D10()
+{
+    return data_0025E73C;
+}
+
+void func_00151D20(int arg0)
+{
+    data_00261C4C = arg0;
+}
+
+int func_00151D30()
+{
+    return data_00261C4C;
+}
+
+const char *func_00151D40(u16 id)
+{
+    return data_00261C30[data_00261C4C][id];
+}
+
+void func_00152010(char *arg0, Vec4f *arg1, Vec3f *arg2, int arg3, int arg4, UnkObjDef *arg5, f32 fparg0)
+{
+    func_0014FB08((EnvObj *)arg0, arg5, 0);
+    func_001B3BE8(arg0 + 0x20, arg1, arg2);
+    *(f32 *)(arg0 + 0x64) = fparg0;
+    *(int *)(arg0 + 0x70) = arg3;
+    *(int *)(arg0 + 0x60) = 0;
+    *(void **)(arg0 + 0x68) = 0;
+    *(int *)(arg0 + 0x6C) = 0;
+    *(int *)(arg0 + 0x74) = 0;
+    *(int *)(arg0 + 0x78) = 0;
+    *(int *)(arg0 + 0x7C) = 0;
+    void *sub = func_00116560(arg5, arg2, arg1, arg4);
+    *(void **)(arg0 + 0x68) = sub;
+    if (sub != 0)
+        *(void **)((char *)sub + 0xA8) = arg0;
+}
 
 void func_001520D8(UnkObj1520D8 *arg0, UnkSrc1520D8 *arg1, UnkObjDef *arg2)
 {
@@ -287,22 +563,6 @@ UnkObj1520D8 *func_00152330(Vec4f *arg0, Vec3f *arg1, int arg2, int arg3, UnkObj
     return obj;
 }
 
-struct UnkSub152420
-{
-    char pad00[0x6E];
-    u8 mCount6E;     // 0x6E
-    char pad6F[0x79];
-    int mArrE8[1];   // 0xE8
-};
-
-struct UnkObj152420
-{
-    char pad00[0x08];
-    UnkSub152420 *mField08; // 0x08
-    char pad0C[0x70];
-    int mField7C;           // 0x7C
-};
-
 int func_00194DE0(int); // 0x00194DE0
 
 void func_00152420(UnkObj152420 *arg0)
@@ -315,267 +575,21 @@ void func_00152420(UnkObj152420 *arg0)
     }
 }
 
-extern f32 data_002656F0[3][4];
-
-void SetDiffuseLights151768()
+void UnkObj152498::Method152498()
 {
-    glLightfv(0x4000, 0x1201, data_002656F0[0]);
-    glLightfv(0x4001, 0x1201, data_002656F0[1]);
-    glLightfv(0x4002, 0x1201, data_002656F0[2]);
-}
+    int tmp;
 
-struct UnkObj151978
-{
-    int mFlags00;   // 0x00
-    u16 mField04;   // 0x04
-    u16 mCount06;   // 0x06
-    void *mField08; // 0x08
-    void *mArr0C;   // 0x0C
-    char pad10[0x0C];
-    int mField1C;   // 0x1C
-    int mField20;   // 0x20
-    int mField24;   // 0x24
-    int mField28;   // 0x28
-    int mField2C;   // 0x2C
-};
-
-extern "C" int func_00151578(const void *, const void *);
-
-void func_00151978(UnkObj151978 *arg0)
-{
-    if (arg0->mFlags00 & 1)
-        qsort(arg0->mArr0C, arg0->mCount06, 4, func_00151578);
-}
-
-extern int data_002B24E8[];
-
-void SetViewport128x128_151A18()
-{
-    glGetIntegerv(0xBA2, data_002B24E8);
-    glViewport(0, 0, 0x80, 0x80);
-}
-
-extern const char **data_00261C30[];
-
-const char *func_00151D40(u16 id)
-{
-    return data_00261C30[data_00261C4C][id];
-}
-
-struct UnkEntry150AB8
-{
-    int mField00;  // 0x00
-    int mField04;  // 0x04
-    int mField08;  // 0x08
-    int mField0C;  // 0x0C
-    int mField10;  // 0x10
-    int mField14;  // 0x14
-    f32 mField18;  // 0x18
-};
-
-extern UnkEntry150AB8 data_00289810[];
-extern int data_0025E720;
-
-f32 func_00150AB8()
-{
-    return data_00289810[data_0025E720].mField18;
-}
-
-void func_00150AE0(UnkObj151978 *); // 0x00150AE0
-
-struct UnkObj151290
-{
-    char pad00[0x94];
-    UnkObj151978 *mArr94[0xD]; // 0x94
-    int mFlagsC8;              // 0xC8
-    int mFieldCC;              // 0xCC
-    int mFieldD0;              // 0xD0
-    int mFieldD4;              // 0xD4
-    int mFieldD8;              // 0xD8
-    int mFieldDC;              // 0xDC
-};
-
-void func_00151290(UnkObj151290 *arg0)
-{
-    for (u32 i = 0; i < 0xD; i++)
+    tmp = mField6C;
+    if (tmp != 0)
     {
-        UnkObj151978 *cur = arg0->mArr94[i];
-        if (cur != 0 && (cur->mFlags00 & 1))
-        {
-            qsort(cur->mArr0C, cur->mCount06, 4, func_00151578);
-        }
-    }
-    arg0->mFieldCC = 0;
-    arg0->mFieldD0 = 0;
-    arg0->mFieldD4 = 0;
-    arg0->mFieldD8 = 0;
-    arg0->mFieldDC = 0;
-    for (u32 i = 0; i < 0xD; i++)
-    {
-        if (arg0->mArr94[i] != 0)
-        {
-            func_00150AE0(arg0->mArr94[i]);
-            arg0->mFieldCC += arg0->mArr94[i]->mField1C;
-            arg0->mFieldD0 += arg0->mArr94[i]->mField20;
-            arg0->mFieldD4 += arg0->mArr94[i]->mField28;
-            arg0->mFieldD8 += arg0->mArr94[i]->mField2C;
-            arg0->mFieldDC += arg0->mArr94[i]->mField24;
-        }
-    }
-    if (arg0->mFlagsC8 & 1)
-    {
-        for (u32 j = 0; j < 0xD; j++)
-        {
-            if (arg0->mArr94[j] != 0)
-                arg0->mArr94[j]->mCount06 = 0;
-        }
+        func_0016F630(tmp);
+        func_001F48A0(mField68);
     }
 }
 
-void func_00151C30(UnkObj151290 *arg0)
-{
-    for (u32 i = 0; i < 0xD; i++)
-    {
-        UnkObj151978 *p = arg0->mArr94[i];
-        if (p != 0)
-        {
-            MemFree1BD978(p->mArr0C);
-            MemFree1BD978(p->mField08);
-            MemFree1BD978(p);
-        }
-    }
-    MemFree1BD978(arg0);
-    data_0025E73C = 0;
-}
-
-struct UnkObj151940
-{
-    char pad00[0x06];
-    unsigned short mField06; // 0x06
-    int mField08;            // 0x08
-    int *mField0C;           // 0x0C
-};
-
-#ifdef NON_MATCHING
-// 9 of 13 instructions differ (m2c draft: regs only); best variant (u16 local, product + base) leaves 5: the game adds base + product in the other operand order. 12 variants tried.
-void func_00151940(UnkObj151940 *arg0)
-{
-    unsigned short temp_v1 = arg0->mField06;
-    arg0->mField0C[temp_v1] = arg0->mField08 + (temp_v1 * 0x50);
-    arg0->mField06 = arg0->mField06 + 1;
-}
-#endif
-
-int func_001509C8()
-{
-    return data_00289810[data_0025E720].mField0C;
-}
-
-int func_001509F0()
-{
-    return data_00289810[data_0025E720].mField10;
-}
-
-int func_00150A18()
-{
-    return data_00289810[data_0025E720].mField00;
-}
-
-int func_00150A40()
-{
-    return data_00289810[data_0025E720].mField04;
-}
-
-int func_00150A68()
-{
-    return data_00289810[data_0025E720].mField08;
-}
-
-int func_00150A90()
-{
-    return data_00289810[data_0025E720].mField14;
-}
-
-void func_00151A88(char *arg0, short arg1, short arg2, float f)
-{
-    *(short *)(arg0 + 0) = arg1;
-    *(short *)(arg0 + 2) = arg2;
-    *(float *)(arg0 + 4) = f;
-}
-
-class IP_AnimCtrl
-{
-public:
-    int TestFlag04_1();
-};
-struct Obj1524D8
-{
-    char pad00[4];
-    int mField04;
-    char pad08[0x64];
-    IP_AnimCtrl *mField6C;
-};
 int func_001524D8(Obj1524D8 *arg0)
 {
     if (arg0->mField6C != 0)
         return arg0->mField6C->TestFlag04_1() | (arg0->mField04 & 0x10);
     return arg0->mField04 & 0x10;
-}
-
-void func_00152010(char *arg0, Vec4f *arg1, Vec3f *arg2, int arg3, int arg4, UnkObjDef *arg5, f32 fparg0)
-{
-    func_0014FB08((EnvObj *)arg0, arg5, 0);
-    func_001B3BE8(arg0 + 0x20, arg1, arg2);
-    *(f32 *)(arg0 + 0x64) = fparg0;
-    *(int *)(arg0 + 0x70) = arg3;
-    *(int *)(arg0 + 0x60) = 0;
-    *(void **)(arg0 + 0x68) = 0;
-    *(int *)(arg0 + 0x6C) = 0;
-    *(int *)(arg0 + 0x74) = 0;
-    *(int *)(arg0 + 0x78) = 0;
-    *(int *)(arg0 + 0x7C) = 0;
-    void *sub = func_00116560(arg5, arg2, arg1, arg4);
-    *(void **)(arg0 + 0x68) = sub;
-    if (sub != 0)
-        *(void **)((char *)sub + 0xA8) = arg0;
-}
-
-void *func_00151860(int arg0, int arg1, int arg2, int arg3)
-{
-    char *p = (char *)MemAlloc1BD958(0x30);
-    if (p != 0)
-    {
-        *(s16 *)(p + 4) = arg0;
-        *(s16 *)(p + 6) = 0;
-        *(int *)(p + 0) = arg1 | 4;
-        *(void **)(p + 8) = MemAllocAligned1BD558(arg0 * 0x50, 4);
-        *(void **)(p + 0xC) = 0;
-        *(void **)(p + 0xC) = MemAlloc1BD958(arg0 * 4);
-        *(int *)(p + 0x10) = arg2;
-        *(int *)(p + 0x14) = arg3;
-    }
-    return p;
-}
-
-struct UnkObj198D20 { int GetField14C(); };
-void func_001961B8(int, int, int);
-int func_00198D10(int);
-
-void func_00150578(int arg0, int arg1, int arg2)
-{
-    int sp0;
-    glGetIntegerv(GL_FOG, &sp0);
-    if (sp0 != 0)
-        glDisable(GL_FOG);
-    glEnable(GL_BLEND);
-    glEnable(GL_TEXTURE_2D);
-    glBindTexture(GL_TEXTURE_2D, ((UnkObj198D20 *)arg2)->GetField14C());
-    glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
-    glBlendFunc(0, 0x301);
-    func_001961B8(arg0, func_00198D10(arg2), arg1);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    glDisable(GL_TEXTURE_2D);
-    glDisable(GL_BLEND);
-    if (sp0 != 0)
-        glEnable(GL_FOG);
 }

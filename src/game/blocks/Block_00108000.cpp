@@ -1,13 +1,5 @@
 #include "common/types.h"
 
-// Functions of 0x00108000..0x0010BFFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-f32 func_0010B900()
-{
-    return 0.0f;
-}
-
 struct UnkSub10BCE0
 {
     char pad00[0x24];
@@ -25,25 +17,25 @@ struct UnkObj10BCE0
 };
 
 extern "C" void Action17E2A0__6Playerf(void *, int, int, int, int, int);
+
 extern "C" void Action17ED58_100FA__6Player(void *);
+
 extern "C" void SetScooterFieldC8__6Playerf(void *, f32);
 
-void func_0010BCE0(UnkObj10BCE0 *arg0)
-{
-    int a = arg0->mField118;
-    Action17E2A0__6Playerf(arg0->mField110, a, a, arg0->mField114, 0, 0);
-    Action17ED58_100FA__6Player(arg0->mField110);
-    SetScooterFieldC8__6Playerf(arg0->mField110, 1.0f);
-    arg0->mFieldD0->mField24 = 0;
-}
-
 struct UnkObj1BDC18;
+
 extern "C" int *Action10BE90__7AI_Race(void *);
+
 extern "C" char *Action10BF08__7AI_Race(void *);
+
 extern "C" int GetCount__14DynArray1BB0D0(int);
+
 extern "C" void func_00123488__6Playerif(int, char *, f32);
+
 extern "C" int rand();
+
 f32 FastAtan2_1B1048(f32, f32);
+
 void func_001BDC18(UnkObj1BDC18 *, int);
 
 #ifdef NON_MATCHING
@@ -100,3 +92,20 @@ void func_0010B048(char *arg0)
     func_00123488__6Playerif(*(int *)(arg0 + 0x110), node + 0x30, FastAtan2_1B1048(*(f32 *)(node + 0x20), *(f32 *)(node + 0x28)));
 }
 #endif
+
+// Functions of 0x00108000..0x0010BFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+f32 Return0f_10B900()
+{
+    return 0.0f;
+}
+
+void func_0010BCE0(UnkObj10BCE0 *arg0)
+{
+    int a = arg0->mField118;
+    Action17E2A0__6Playerf(arg0->mField110, a, a, arg0->mField114, 0, 0);
+    Action17ED58_100FA__6Player(arg0->mField110);
+    SetScooterFieldC8__6Playerf(arg0->mField110, 1.0f);
+    arg0->mFieldD0->mField24 = 0;
+}

@@ -88,7 +88,7 @@ int func_00198D50(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
     return result;
 }
 
-void func_00198DE8(void *arg0)
+void ActionMemFree198DE8(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -457,9 +457,9 @@ void DeleteTexture19A618(int arg0)
 // the four pads (func_001BC2B8(1, n)), their copies at 0x002659B0, a pad of type 2 over all four and
 // a 0x101-byte buffer (func_001BC448).
 FEPad *func_001BC2B8(int type, int index); // 0x001BC2B8
-void func_001BC318(void *pad);             // 0x001BC318
+void ActionMemFree1BC318(void *pad);             // 0x001BC318
 s8 *func_001BC448();                       // 0x001BC448
-void func_001BC490(void *buffer);          // 0x001BC490
+void ActionMemFree1BC490(void *buffer);          // 0x001BC490
 void func_001996F8(int pool, int size);    // 0x001996F8
 extern FEPad *gFEPads2659A0[4];
 extern FEPad *data_002659B8;
@@ -489,11 +489,11 @@ void func_00199030()
     for (int i = 0; i < 4; i++)
     {
         if (gFEPads2659A0[i] != 0)
-            func_001BC318(gFEPads2659A0[i]);
+            ActionMemFree1BC318(gFEPads2659A0[i]);
     }
     if (data_002659C0 != 0)
-        func_001BC318(data_002659C0);
-    func_001BC490(data_002659C4);
+        ActionMemFree1BC318(data_002659C0);
+    ActionMemFree1BC490(data_002659C4);
     MemFree1BD978((void *)data_002659D8);
     data_002659D8 = 0;
     data_002659DC = 0;

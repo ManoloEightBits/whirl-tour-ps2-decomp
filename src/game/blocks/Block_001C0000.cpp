@@ -30,7 +30,7 @@ int func_001C02A0(int arg0, int arg1, int arg2)
     return result;
 }
 
-void func_001C03A0(void *arg0)
+void ActionMemFree1C03A0(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -45,7 +45,7 @@ int ByteSwap32_1C1428(u32 arg0)
     return (arg0 >> 0x18) | ((arg0 >> 8) & 0xFF00) | ((arg0 & 0xFF00) << 8) | (arg0 << 0x18);
 }
 
-void func_001C38D0(char *arg0, char *arg1)
+void ActionStrcpy1C38D0(char *arg0, char *arg1)
 {
     strcpy(arg1, arg0 + 0x3030);
 }
@@ -602,4 +602,19 @@ int func_001C3A98(char *arg0, char *arg1, char *arg2)
         }
     }
     return found;
+}
+
+int func_001C0300(int arg0)
+{
+    FlushCache(0);
+    int fd = arg0 - 1;
+    int pos = func_0023CE78(fd, 0, 1);
+    FlushCache(0);
+    FlushCache(0);
+    int size = func_0023CE78(fd, 0, 2);
+    FlushCache(0);
+    FlushCache(0);
+    func_0023CE78(fd, pos, 0);
+    FlushCache(0);
+    return size;
 }

@@ -1,26 +1,12 @@
 #include "common/types.h"
+
 #include "common/libc.h"
+
 #include "game/GameCtx.h"
+
 #include "game/Parser.h"
+
 #include "game/UnkCommon.h"
-
-// Functions of 0x00110000..0x00113FFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-void func_0010EF48(); // 0x0010EF48
-
-void Action10EF48()
-{
-    func_0010EF48();
-}
-
-void Nop112150()
-{
-}
-
-void Nop112158()
-{
-}
 
 void SpawnGlassImpactSounds10F550(int); // 0x0010F550
 
@@ -33,11 +19,6 @@ struct UnkObj110020
     void Method110020();  // 0x00110020
 };
 
-void UnkObj110020::Method110020()
-{
-    SpawnGlassImpactSounds10F550(mFieldA8);
-}
-
 // UnkObj111EB8 (0x00111EB8..0x00111ED0): no RTTI; its layout is the fields these methods use.
 struct UnkObj111EB8
 {
@@ -48,21 +29,6 @@ struct UnkObj111EB8
     void ClearFlag68();  // 0x00111EC8
     int GetField68();     // 0x00111ED0
 };
-
-void UnkObj111EB8::SetFlag68()
-{
-    mFlag68 = 1;
-}
-
-void UnkObj111EB8::ClearFlag68()
-{
-    mFlag68 = 0;
-}
-
-int UnkObj111EB8::GetField68()
-{
-    return mFlag68;
-}
 
 void func_00136C20(int, f32); // 0x00136C20
 
@@ -76,16 +42,6 @@ struct UnkObj112140
     void Method112140(); // 0x00112140
 };
 
-void func_00112120(UnkObj112140 *arg0, int arg1)
-{
-    func_00136C20(arg1, arg0->mField1C);
-}
-
-void UnkObj112140::Method112140()
-{
-    mField08 = (void *)func_00112120;
-}
-
 void func_001BCAC0(int); // 0x001BCAC0
 
 struct UnkObj1121A0
@@ -93,12 +49,6 @@ struct UnkObj1121A0
     char field_0x0[0x70];
     int mField70; // 0x70
 };
-
-void Action1BCAC0At1121A0(int, UnkObj1121A0 *arg1)
-{
-    if (arg1->mField70 != 0)
-        func_001BCAC0(arg1->mField70);
-}
 
 struct FEScreenDef
 {
@@ -115,72 +65,12 @@ struct FEScreenTable
     FEScreenDef mDefs128[1]; // 0x128
 };
 
-void func_001139C0(FEScreenTable *table)
-{
-    table->mCount124 = 0;
-    table->mField08 = 0;
-    table->mField00 = 0;
-    table->mField04 = 0;
-}
-
-void *FindScreenDef113B48(void *arg0, const char *name)
-{
-    FEScreenTable *table = (FEScreenTable *)arg0;
-    void *found = 0;
-    for (int i = 0; i < table->mCount124; i++)
-    {
-        if (strcmp(table->mDefs128[i].mName, name) == 0)
-        {
-            found = &table->mDefs128[i];
-            break;
-        }
-    }
-    return found;
-}
-
 struct UnkObj111ED8
 {
     char pad00[0x68];
     int mField68;  // 0x68
     void *mField6C; // 0x6C
 };
-
-int func_001433F8(void *);               // 0x001433F8
-void func_001431D8(void *);              // 0x001431D8
-void *func_00143100(const char *, int);  // 0x00143100
-void func_001432A0(void *, f32);         // 0x001432A0
-
-void UpdateMenuMusic111ED8(UnkObj111ED8 *arg0, int arg1)
-{
-    if (arg0->mField68 != 0)
-    {
-        if (arg0->mField6C != 0)
-        {
-            if (func_001433F8(arg0->mField6C) != 0)
-                func_001431D8(arg0->mField6C);
-        }
-        else if (arg1 != 0)
-        {
-            void *snd = func_00143100("BGM:pean_hip", 4);
-            arg0->mField6C = snd;
-            if (snd != 0)
-                func_001432A0(snd, gGameCtx262250->mMusicVolume);
-        }
-    }
-}
-
-void func_00143270(void *); // 0x00143270
-void func_00143170(void *, int); // 0x00143170
-
-void func_00111F60(UnkObj111ED8 *arg0)
-{
-    if (arg0->mField6C != 0)
-    {
-        func_00143270(arg0->mField6C);
-        func_00143170(arg0->mField6C, 4);
-        arg0->mField6C = 0;
-    }
-}
 
 s16 ParseScreenItemCommand113238(const char *); // 0x00113238
 void func_001C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
@@ -230,6 +120,171 @@ struct UnkObj113338
     int mCount124;             // 0x124
     UnkItem113338 mItems128[1];// 0x128
 };
+
+struct UnkLink112160
+{
+    char pad00[0x14];
+    void **mField14;
+};
+
+struct UnkObj112160
+{
+    char pad00[0x70];
+    UnkLink112160 *mField70;
+};
+
+void func_00111C00();
+
+UnkLink112160 *func_001BC6A8(void (*)(), int);
+
+struct UnkObj1190B8;
+
+extern "C" void _$_7FESub08(void *, int);
+
+void Release198F38(void *);
+
+void func_001190B8(UnkObj1190B8 *, int);
+
+void func_00158678(void *, int);
+
+struct UnkItem112028
+{
+    int mField00;
+    void *mSub04;
+    int mField08;
+};
+
+// Functions of 0x00110000..0x00113FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+void func_0010EF48(); // 0x0010EF48
+
+void Action10EF48()
+{
+    func_0010EF48();
+}
+
+void UnkObj110020::Method110020()
+{
+    SpawnGlassImpactSounds10F550(mFieldA8);
+}
+
+void UnkObj111EB8::SetFlag68()
+{
+    mFlag68 = 1;
+}
+
+void UnkObj111EB8::ClearFlag68()
+{
+    mFlag68 = 0;
+}
+
+int UnkObj111EB8::GetField68()
+{
+    return mFlag68;
+}
+
+int func_001433F8(void *);               // 0x001433F8
+void func_001431D8(void *);              // 0x001431D8
+void *func_00143100(const char *, int);  // 0x00143100
+void func_001432A0(void *, f32);         // 0x001432A0
+
+void UpdateMenuMusic111ED8(UnkObj111ED8 *arg0, int arg1)
+{
+    if (arg0->mField68 != 0)
+    {
+        if (arg0->mField6C != 0)
+        {
+            if (func_001433F8(arg0->mField6C) != 0)
+                func_001431D8(arg0->mField6C);
+        }
+        else if (arg1 != 0)
+        {
+            void *snd = func_00143100("BGM:pean_hip", 4);
+            arg0->mField6C = snd;
+            if (snd != 0)
+                func_001432A0(snd, gGameCtx262250->mMusicVolume);
+        }
+    }
+}
+
+void func_00143270(void *); // 0x00143270
+void func_00143170(void *, int); // 0x00143170
+
+void func_00111F60(UnkObj111ED8 *arg0)
+{
+    if (arg0->mField6C != 0)
+    {
+        func_00143270(arg0->mField6C);
+        func_00143170(arg0->mField6C, 4);
+        arg0->mField6C = 0;
+    }
+}
+
+void func_00112028(int, char *arg0)
+{
+    int i;
+    if (*(UnkItem112028 **)(arg0 + 0x78) != 0)
+    {
+        for (i = 0; i < *(int *)(arg0 + 0x74); i++)
+        {
+            void *sub = (*(UnkItem112028 **)(arg0 + 0x78))[i].mSub04;
+            if (sub != 0)
+                _$_7FESub08(sub, 3);
+        }
+        UnkItem112028 *arr2 = *(UnkItem112028 **)(arg0 + 0x78);
+        if (arr2 != 0)
+            delete[] arr2;
+    }
+    UnkObj1190B8 *p7C = *(UnkObj1190B8 **)(arg0 + 0x7C);
+    if (p7C != 0)
+        func_001190B8(p7C, 3);
+    void *p6C = *(void **)(arg0 + 0x6C);
+    if (p6C != 0)
+        func_00143170(p6C, 4);
+    Release198F38(*(void **)(arg0 + 0x84));
+    void *p80 = *(void **)(arg0 + 0x80);
+    if (p80 != 0)
+        func_00158678(p80, 3);
+    char *p5C = *(char **)(arg0 + 0x5C);
+    if (p5C != 0)
+    {
+        char *vt = *(char **)(p5C + 0x160);
+        ((void (*)(char *, int))(*(int *)(vt + 0xC)))(p5C + *(s16 *)(vt + 8), 3);
+    }
+}
+
+void func_00112120(UnkObj112140 *arg0, int arg1)
+{
+    func_00136C20(arg1, arg0->mField1C);
+}
+
+void UnkObj112140::Method112140()
+{
+    mField08 = (void *)func_00112120;
+}
+
+void Nop112150()
+{
+}
+
+void Nop112158()
+{
+}
+
+void func_00112160(int arg0, UnkObj112160 *arg1)
+{
+    UnkLink112160 *p = func_001BC6A8(func_00111C00, 0xB8);
+    arg1->mField70 = p;
+    if (p != 0)
+        *p->mField14 = arg1;
+}
+
+void Action1BCAC0At1121A0(int, UnkObj1121A0 *arg1)
+{
+    if (arg1->mField70 != 0)
+        func_001BCAC0(arg1->mField70);
+}
 
 #ifdef NON_MATCHING
 // 0x00113338: 4 of 282 words differ — $v0/$a0 register swap on mFlag00 = 1 in case 10.
@@ -326,71 +381,25 @@ inc_cmd:
 }
 #endif
 
-struct UnkLink112160
+void func_001139C0(FEScreenTable *table)
 {
-    char pad00[0x14];
-    void **mField14;
-};
-
-struct UnkObj112160
-{
-    char pad00[0x70];
-    UnkLink112160 *mField70;
-};
-
-void func_00111C00();
-UnkLink112160 *func_001BC6A8(void (*)(), int);
-
-void func_00112160(int arg0, UnkObj112160 *arg1)
-{
-    UnkLink112160 *p = func_001BC6A8(func_00111C00, 0xB8);
-    arg1->mField70 = p;
-    if (p != 0)
-        *p->mField14 = arg1;
+    table->mCount124 = 0;
+    table->mField08 = 0;
+    table->mField00 = 0;
+    table->mField04 = 0;
 }
 
-struct UnkObj1190B8;
-extern "C" void _$_7FESub08(void *, int);
-void Release198F38(void *);
-void func_001190B8(UnkObj1190B8 *, int);
-void func_00158678(void *, int);
-
-struct UnkItem112028
+void *FindScreenDef113B48(void *arg0, const char *name)
 {
-    int mField00;
-    void *mSub04;
-    int mField08;
-};
-
-void func_00112028(int, char *arg0)
-{
-    int i;
-    if (*(UnkItem112028 **)(arg0 + 0x78) != 0)
+    FEScreenTable *table = (FEScreenTable *)arg0;
+    void *found = 0;
+    for (int i = 0; i < table->mCount124; i++)
     {
-        for (i = 0; i < *(int *)(arg0 + 0x74); i++)
+        if (strcmp(table->mDefs128[i].mName, name) == 0)
         {
-            void *sub = (*(UnkItem112028 **)(arg0 + 0x78))[i].mSub04;
-            if (sub != 0)
-                _$_7FESub08(sub, 3);
+            found = &table->mDefs128[i];
+            break;
         }
-        UnkItem112028 *arr2 = *(UnkItem112028 **)(arg0 + 0x78);
-        if (arr2 != 0)
-            delete[] arr2;
     }
-    UnkObj1190B8 *p7C = *(UnkObj1190B8 **)(arg0 + 0x7C);
-    if (p7C != 0)
-        func_001190B8(p7C, 3);
-    void *p6C = *(void **)(arg0 + 0x6C);
-    if (p6C != 0)
-        func_00143170(p6C, 4);
-    Release198F38(*(void **)(arg0 + 0x84));
-    void *p80 = *(void **)(arg0 + 0x80);
-    if (p80 != 0)
-        func_00158678(p80, 3);
-    char *p5C = *(char **)(arg0 + 0x5C);
-    if (p5C != 0)
-    {
-        char *vt = *(char **)(p5C + 0x160);
-        ((void (*)(char *, int))(*(int *)(vt + 0xC)))(p5C + *(s16 *)(vt + 8), 3);
-    }
+    return found;
 }

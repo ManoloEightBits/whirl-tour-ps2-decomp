@@ -1,25 +1,5 @@
 #include "common/types.h"
 
-// Functions of 0x001AC000..0x001AFFFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-void MemFree1BD978(void *); // 0x001BD978
-
-int func_001ACC08()
-{
-    return 1;
-}
-
-void func_001AF330(void *arg0)
-{
-    MemFree1BD978(arg0);
-}
-
-void func_001AFBF8(void *arg0)
-{
-    MemFree1BD978(arg0);
-}
-
 void func_001BFB00(int); // 0x001BFB00
 void func_0023CCF8(int); // 0x0023CCF8
 void func_00244948();    // 0x00244948
@@ -35,11 +15,6 @@ struct UnkObj1ACD40
     int Method1ACD40();   // 0x001ACD40
 };
 
-int UnkObj1ACD40::Method1ACD40()
-{
-    return mField54 >= mField48;
-}
-
 // UnkObj1AD5F8 (0x001AD5F8): no RTTI; its layout is the fields these methods use.
 struct UnkObj1AD5F8
 {
@@ -52,32 +27,10 @@ struct UnkObj1AD5F8
     void Method1AD5F8(); // 0x001AD5F8
 };
 
-void UnkObj1AD5F8::Method1AD5F8()
-{
-    if (mField4 != 0)
-    {
-        func_00244948();
-        func_001BFB00(mField10);
-    }
-    else
-    {
-        func_0023CCF8(mField14);
-    }
-    MemFree1BD978(this);
-}
-
-// Matched from the second m2c sweep (globals, switch tables): strings and float constants are
-// literals, variables are data_<addr> in config/symbols.txt.
-
-int CompareFloat1AF590(f32 *arg0, f32 *arg1)
-{
-    return (int) (*arg0 - *arg1);
-}
-
 void MemFree1BD978(void *); // 0x001BD978
 extern "C" void func_001ACDC0(void *); // 0x001ACDC0
 extern "C" void func_0023F9C8(int);    // 0x0023F9C8
-extern "C" void func_0024BDA0(void *); // 0x0024BDA0
+extern "C" void Return1_24BDA0(void *); // 0x0024BDA0
 extern "C" void func_0024BF18(void *); // 0x0024BF18
 
 struct UnkObj1AC2F8
@@ -101,38 +54,7 @@ struct UnkObj1AC2F8
     UnkObj1AD5F8 *mFieldFC; // 0xFC
 };
 
-void func_001AC2F8(UnkObj1AC2F8 *arg0)
-{
-    func_001ACDC0(arg0->mField90);
-    func_0024BF18(arg0->mField48);
-    func_0024BDA0(arg0->mField48);
-    MemFree1BD978(arg0->mField18);
-    MemFree1BD978(arg0->mField10);
-    MemFree1BD978(arg0->mField20);
-    MemFree1BD978(arg0->mField24);
-    MemFree1BD978(arg0->mField2C);
-    func_0023F9C8(arg0->mField34);
-    MemFree1BD978(arg0->mField38);
-    func_0023F9C8(arg0->mField3C);
-    if (arg0->mFieldFC != 0)
-        arg0->mFieldFC->Method1AD5F8();
-    MemFree1BD978(arg0);
-}
-
 typedef void (*UnkCurveFn)(int, int, int, f32);
-UnkCurveFn func_001C47B8(int);                               // 0x001C47B8
-u16 func_001AD8E8(u8 *, u16, int, f32 *, int *, int *);      // 0x001AD8E8
-
-f32 func_001AF368(u8 *arg0, u16 *arg1, int arg2, int arg3)
-{
-    f32 sp0;
-    int sp4;
-    int sp8;
-    UnkCurveFn fn = func_001C47B8(*arg0);
-    *arg1 = func_001AD8E8(arg0, *arg1, arg2, &sp0, &sp4, &sp8);
-    fn(sp4, sp8, arg3, sp0);
-    return sp0;
-}
 
 int CompareFloat1AF590(f32 *, f32 *); // 0x001AF590
 extern "C" void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
@@ -144,12 +66,6 @@ struct UnkObj1AF5B0
     char pad02[0x0A];
     u16 mField0C; // 0x0C
 };
-
-void SortEntries1AF5B0(void *arg0)
-{
-    UnkObj1AF5B0 *obj = (UnkObj1AF5B0 *)arg0;
-    qsort((char *)arg0 + 0x10, obj->mField0C, obj->mField01 * 4, (int (*)(const void *, const void *))CompareFloat1AF590);
-}
 
 extern "C" int func_0024B260(void *, void *, int); // 0x0024B260
 
@@ -164,6 +80,111 @@ struct UnkObj1AC7F8
     char pad104[0x14];
     int mTotal118;                             // 0x118
 };
+
+extern "C" void *memset(void *, int, unsigned int);
+
+void func_001AD1B8(int, void *, int);          // 0x001AD1B8
+void func_001ACF28(void *, int, f32);          // 0x001ACF28
+
+struct UnkObj1ACB58
+{
+    int mField00;     // 0x00
+    char pad04[0x28];
+    int mField2C;     // 0x2C
+    int mField30;     // 0x30
+    int mField34;     // 0x34
+    int mField38;     // 0x38
+    int mField3C;     // 0x3C
+    int mField40;     // 0x40
+    int mField44;     // 0x44
+    int mField48;     // 0x48
+    int mField4C;     // 0x4C
+    int mField50;     // 0x50
+    int mField54;     // 0x54
+    int mField58;     // 0x58
+    int mField5C;     // 0x5C
+    f32 mField60;     // 0x60
+    int mField64;     // 0x64
+};
+
+struct Obj1AF350
+{
+    char pad00;
+    unsigned char mField01;
+    char pad02[0xA];
+    unsigned short mField0C;
+    unsigned short mField0E;
+};
+
+struct Obj1AC8A8
+{
+    char pad00[0x120];
+    int mField120;
+    char mNames[1][0x100];
+};
+
+struct StrHolder1AC7C0
+{
+    int pad;
+    char *mStr;
+};
+
+void func_001ACF28(void *, int, float);
+
+void func_001ACD58(int);
+
+struct Obj1AC8A8b
+{
+    char pad00[0x120];
+    int mField120;
+    char mNames[1][0x100];
+};
+
+struct Obj1AF5E0
+{
+    char pad00[1];
+    unsigned char mField01;
+    char pad02[0xA];
+    unsigned short mField0C;
+    unsigned short pad0E;
+    int mData10[1];
+};
+
+struct UnkObj1C43F0;
+
+void QuatAlignHemisphere1B4E18(f32 *, f32 *);
+
+int func_001C43F0(UnkObj1C43F0 *, UnkObj1C43F0 *);
+
+struct Obj1C4508;
+
+int Vec3NearEqual1C4540(f32 *, f32 *); // 0x001C4540
+struct UnkObj1C3C08;
+
+void func_001AC2F8(UnkObj1AC2F8 *arg0)
+{
+    func_001ACDC0(arg0->mField90);
+    func_0024BF18(arg0->mField48);
+    Return1_24BDA0(arg0->mField48);
+    MemFree1BD978(arg0->mField18);
+    MemFree1BD978(arg0->mField10);
+    MemFree1BD978(arg0->mField20);
+    MemFree1BD978(arg0->mField24);
+    MemFree1BD978(arg0->mField2C);
+    func_0023F9C8(arg0->mField34);
+    MemFree1BD978(arg0->mField38);
+    func_0023F9C8(arg0->mField3C);
+    if (arg0->mFieldFC != 0)
+        arg0->mFieldFC->Method1AD5F8();
+    MemFree1BD978(arg0);
+}
+
+int func_001AC7C0(int arg0, StrHolder1AC7C0 *arg1, Obj1AC8A8 *arg2)
+{
+    char *s = arg1->mStr;
+    strcpy(arg2->mNames[arg2->mField120++], s);
+    return 1;
+}
 
 int func_001AC7F8(UnkObj1AC7F8 *arg0, void *arg1, int arg2)
 {
@@ -193,30 +214,10 @@ int func_001AC7F8(UnkObj1AC7F8 *arg0, void *arg1, int arg2)
     return copied;
 }
 
-extern "C" void *memset(void *, int, unsigned int);
-void func_001AD1B8(int, void *, int);          // 0x001AD1B8
-void func_001ACF28(void *, int, f32);          // 0x001ACF28
-
-struct UnkObj1ACB58
+void ActionStrcpy1AC8A8(Obj1AC8A8b *arg0, const char *arg1)
 {
-    int mField00;     // 0x00
-    char pad04[0x28];
-    int mField2C;     // 0x2C
-    int mField30;     // 0x30
-    int mField34;     // 0x34
-    int mField38;     // 0x38
-    int mField3C;     // 0x3C
-    int mField40;     // 0x40
-    int mField44;     // 0x44
-    int mField48;     // 0x48
-    int mField4C;     // 0x4C
-    int mField50;     // 0x50
-    int mField54;     // 0x54
-    int mField58;     // 0x58
-    int mField5C;     // 0x5C
-    f32 mField60;     // 0x60
-    int mField64;     // 0x64
-};
+    strcpy(arg0->mNames[arg0->mField120++], arg1);
+}
 
 int func_001ACB58(UnkObj1ACB58 *arg0, int arg1, int arg2, int arg3, int arg4, void *arg5, int arg6, int arg7)
 {
@@ -240,6 +241,27 @@ int func_001ACB58(UnkObj1ACB58 *arg0, int arg1, int arg2, int arg3, int arg4, vo
     arg0->mField64 = 0;
     func_001ACF28(arg0, 1, arg0->mField60);
     return 1;
+}
+
+// Functions of 0x001AC000..0x001AFFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+void MemFree1BD978(void *); // 0x001BD978
+
+int Return1_1ACC08()
+{
+    return 1;
+}
+
+int UnkObj1ACD40::Method1ACD40()
+{
+    return mField54 >= mField48;
+}
+
+void func_001ACEF0(int arg0)
+{
+    func_001ACF28((void *)arg0, 1, 1.0f);
+    func_001ACD58(arg0);
 }
 
 int func_001AD070(int arg0, int arg1, int arg2, int arg3, u8 *arg4, int arg5, u8 *arg6, int arg7)
@@ -280,87 +302,19 @@ int func_001AD070(int arg0, int arg1, int arg2, int arg3, u8 *arg4, int arg5, u8
     return arg5 + arg7;
 }
 
-struct Obj1AF350
+void UnkObj1AD5F8::Method1AD5F8()
 {
-    char pad00;
-    unsigned char mField01;
-    char pad02[0xA];
-    unsigned short mField0C;
-    unsigned short mField0E;
-};
-int func_001AF350(Obj1AF350 *arg0)
-{
-    int a = arg0->mField0E * 4;
-    return a * arg0->mField01 + 0x10;
-}
-unsigned short func_001AF578(Obj1AF350 *arg0)
-{
-    return arg0->mField0C++;
-}
-
-struct Obj1AC8A8
-{
-    char pad00[0x120];
-    int mField120;
-    char mNames[1][0x100];
-};
-struct StrHolder1AC7C0
-{
-    int pad;
-    char *mStr;
-};
-int func_001AC7C0(int arg0, StrHolder1AC7C0 *arg1, Obj1AC8A8 *arg2)
-{
-    char *s = arg1->mStr;
-    strcpy(arg2->mNames[arg2->mField120++], s);
-    return 1;
-}
-
-void func_001ACF28(void *, int, float);
-void func_001ACD58(int);
-void func_001ACEF0(int arg0)
-{
-    func_001ACF28((void *)arg0, 1, 1.0f);
-    func_001ACD58(arg0);
-}
-struct Obj1AC8A8b
-{
-    char pad00[0x120];
-    int mField120;
-    char mNames[1][0x100];
-};
-void func_001AC8A8(Obj1AC8A8b *arg0, const char *arg1)
-{
-    strcpy(arg0->mNames[arg0->mField120++], arg1);
-}
-
-struct Obj1AF5E0
-{
-    char pad00[1];
-    unsigned char mField01;
-    char pad02[0xA];
-    unsigned short mField0C;
-    unsigned short pad0E;
-    int mData10[1];
-};
-#ifdef NON_MATCHING
-// 0x001AF5E0: 0x001AF5E0: game keeps this in $a3 (copy at entry) and addresses the data through it; ours uses $v1; int/short temporaries, array member and byte offsets tried
-void func_001AF5E0(Obj1AF5E0 *arg0, int arg1)
-{
-    unsigned short n = arg0->mField0C - 1;
-    arg0->mField0C = n;
-    int rem = n - arg1;
-    if (rem != 0)
+    if (mField4 != 0)
     {
-        unsigned char s = arg0->mField01;
-        memcpy((char *)arg0 + arg1 * s * 4 + 0x10, (char *)arg0 + (arg1 * s + s) * 4 + 0x10, rem * 4 * s);
+        func_00244948();
+        func_001BFB00(mField10);
     }
+    else
+    {
+        func_0023CCF8(mField14);
+    }
+    MemFree1BD978(this);
 }
-#endif
-
-struct UnkObj1C43F0;
-void QuatAlignHemisphere1B4E18(f32 *, f32 *);
-int func_001C43F0(UnkObj1C43F0 *, UnkObj1C43F0 *);
 
 #ifdef NON_MATCHING
 // 61/83 diffs at 0x001AE198: loop structure on stride * 4 keyframe alignment
@@ -396,3 +350,149 @@ void func_001AE198(char *arg0)
     }
 }
 #endif
+
+void ActionMemFree1AF330(void *arg0)
+{
+    MemFree1BD978(arg0);
+}
+
+int func_001AF350(Obj1AF350 *arg0)
+{
+    int a = arg0->mField0E * 4;
+    return a * arg0->mField01 + 0x10;
+}
+
+UnkCurveFn func_001C47B8(int);                               // 0x001C47B8
+u16 func_001AD8E8(u8 *, u16, int, f32 *, int *, int *);      // 0x001AD8E8
+
+f32 func_001AF368(u8 *arg0, u16 *arg1, int arg2, int arg3)
+{
+    f32 sp0;
+    int sp4;
+    int sp8;
+    UnkCurveFn fn = func_001C47B8(*arg0);
+    *arg1 = func_001AD8E8(arg0, *arg1, arg2, &sp0, &sp4, &sp8);
+    fn(sp4, sp8, arg3, sp0);
+    return sp0;
+}
+
+unsigned short func_001AF578(Obj1AF350 *arg0)
+{
+    return arg0->mField0C++;
+}
+
+// Matched from the second m2c sweep (globals, switch tables): strings and float constants are
+// literals, variables are data_<addr> in config/symbols.txt.
+
+int CompareFloat1AF590(f32 *arg0, f32 *arg1)
+{
+    return (int) (*arg0 - *arg1);
+}
+
+void SortEntries1AF5B0(void *arg0)
+{
+    UnkObj1AF5B0 *obj = (UnkObj1AF5B0 *)arg0;
+    qsort((char *)arg0 + 0x10, obj->mField0C, obj->mField01 * 4, (int (*)(const void *, const void *))CompareFloat1AF590);
+}
+
+#ifdef NON_MATCHING
+// 0x001AF5E0: 0x001AF5E0: game keeps this in $a3 (copy at entry) and addresses the data through it; ours uses $v1; int/short temporaries, array member and byte offsets tried
+void func_001AF5E0(Obj1AF5E0 *arg0, int arg1)
+{
+    unsigned short n = arg0->mField0C - 1;
+    arg0->mField0C = n;
+    int rem = n - arg1;
+    if (rem != 0)
+    {
+        unsigned char s = arg0->mField01;
+        memcpy((char *)arg0 + arg1 * s * 4 + 0x10, (char *)arg0 + (arg1 * s + s) * 4 + 0x10, rem * 4 * s);
+    }
+}
+#endif
+
+int NearlyEqual1C4508(Obj1C4508 *, Obj1C4508 *); // 0x001C4508
+
+void func_001AF648(char *arg0)
+{
+    if (*(u16 *)(arg0 + 0xC) >= 2)
+    {
+        for (u32 i = 0; i < (u32)(*(u16 *)(arg0 + 0xC) - 1); i++)
+        {
+            u32 next = i + 1;
+            u8 stride = *(u8 *)(arg0 + 1);
+            if (NearlyEqual1C4508((Obj1C4508 *)(arg0 + (i * stride * 4 + 0x10)), (Obj1C4508 *)(arg0 + (next * stride * 4 + 0x10))) != 0)
+            {
+                *(u16 *)(arg0 + 0xC) = *(u16 *)(arg0 + 0xC) - 1;
+                int rem = *(u16 *)(arg0 + 0xC) - next;
+                if (rem != 0)
+                {
+                    int bytes = rem * 4;
+                    u8 s2 = *(u8 *)(arg0 + 1);
+                    int off1 = next * s2 * 4 + 0x10;
+                    int off2 = (i + 2) * s2 * 4 + 0x10;
+                    memcpy(arg0 + off1, arg0 + off2, bytes * s2);
+                }
+                i--;
+            }
+        }
+    }
+}
+
+int func_001C3C08(UnkObj1C3C08 *, UnkObj1C3C08 *); // 0x001C3C08
+
+void func_001AF800(char *arg0)
+{
+    if (*(u16 *)(arg0 + 0xC) >= 2)
+    {
+        for (u32 i = 0; i < (u32)(*(u16 *)(arg0 + 0xC) - 1); i++)
+        {
+            u32 next = i + 1;
+            u8 stride = *(u8 *)(arg0 + 1);
+            if (Vec3NearEqual1C4540((f32 *)(arg0 + (i * stride * 4 + 0x10)), (f32 *)(arg0 + (next * stride * 4 + 0x10))) != 0)
+            {
+                *(u16 *)(arg0 + 0xC) = *(u16 *)(arg0 + 0xC) - 1;
+                int rem = *(u16 *)(arg0 + 0xC) - next;
+                if (rem != 0)
+                {
+                    int bytes = rem * 4;
+                    u8 s2 = *(u8 *)(arg0 + 1);
+                    int off1 = next * s2 * 4 + 0x10;
+                    int off2 = (i + 2) * s2 * 4 + 0x10;
+                    memcpy(arg0 + off1, arg0 + off2, bytes * s2);
+                }
+                i--;
+            }
+        }
+    }
+}
+
+void func_001AF8F8(char *arg0, f32 arg1)
+{
+    if (*(u16 *)(arg0 + 0xC) >= 2 && arg1 != 0.0f)
+    {
+        for (u32 i = 0; i < (u32)(*(u16 *)(arg0 + 0xC) - 1); i++)
+        {
+            u32 next = i + 1;
+            u8 stride = *(u8 *)(arg0 + 1);
+            if (func_001C3C08((UnkObj1C3C08 *)(arg0 + (i * stride * 4 + 0x10)), (UnkObj1C3C08 *)(arg0 + (next * stride * 4 + 0x10))) != 0)
+            {
+                *(u16 *)(arg0 + 0xC) = *(u16 *)(arg0 + 0xC) - 1;
+                int rem = *(u16 *)(arg0 + 0xC) - next;
+                if (rem != 0)
+                {
+                    int bytes = rem * 4;
+                    u8 s2 = *(u8 *)(arg0 + 1);
+                    int off1 = next * s2 * 4 + 0x10;
+                    int off2 = (i + 2) * s2 * 4 + 0x10;
+                    memcpy(arg0 + off1, arg0 + off2, bytes * s2);
+                }
+                i--;
+            }
+        }
+    }
+}
+
+void ActionMemFree1AFBF8(void *arg0)
+{
+    MemFree1BD978(arg0);
+}

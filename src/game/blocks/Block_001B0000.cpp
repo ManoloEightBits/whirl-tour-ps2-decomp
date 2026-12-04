@@ -7,7 +7,7 @@ void func_001B0F60(int, int); // 0x001B0F60
 int MemAlloc1BD958(int);       // 0x001BD958
 void MemFree1BD978(void *);   // 0x001BD978
 
-void func_001B0E98(void *arg0)
+void ActionMemFree1B0E98(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -24,7 +24,7 @@ int func_001B0F18(int arg0)
     return result;
 }
 
-void func_001B0F70(void *arg0)
+void ActionMemFree1B0F70(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -34,12 +34,12 @@ int func_001B1038(int arg0)
     return (arg0 * 8) + 0x38;
 }
 
-int func_001B2940()
+int Return0_1B2940()
 {
     return 0;
 }
 
-void func_001B2980(void *arg0)
+void ActionMemFree1B2980(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -292,3 +292,85 @@ void func_001B28B0(char *arg0, char *arg1, int arg2)
     *(f32 *)(arg0 + 0x28) = *(f32 *)(arg1 + 0x28);
     *(f32 *)(arg0 + 0x38) = *(f32 *)(arg1 + 0x38);
 }
+
+int func_001B2570(f32 *arg0, f32 *arg1)
+{
+    f32 d2 = 0.0f;
+    f32 x = arg1[0];
+    if (x < arg0[0])
+    {
+        f32 d = x - arg0[0];
+        d2 = d * d;
+    }
+    else if (x > arg0[3])
+    {
+        f32 d = x - arg0[3];
+        d2 = d * d;
+    }
+    f32 y = arg1[1];
+    if (y < arg0[1])
+    {
+        f32 d = y - arg0[1];
+        d2 += d * d;
+    }
+    else if (y > arg0[4])
+    {
+        f32 d = y - arg0[4];
+        d2 += d * d;
+    }
+    f32 z = arg1[2];
+    if (z < arg0[2])
+    {
+        f32 d = z - arg0[2];
+        d2 += d * d;
+    }
+    else if (z > arg0[5])
+    {
+        f32 d = z - arg0[5];
+        d2 += d * d;
+    }
+    f32 r = arg1[3];
+    if (r * r < d2)
+        return 0;
+    return 1;
+}
+
+struct Box1B20C0
+{
+    Vec3f mCenter;
+    Vec3f mAxisX;
+    f32 mExtX;
+    Vec3f mAxisY;
+    f32 mExtY;
+    Vec3f mAxisZ;
+    f32 mExtZ;
+};
+
+struct Plane1B20C0
+{
+    Vec3f mNormal;
+    f32 mDist;
+};
+
+static inline f32 Dot1B20C0(const Vec3f &a, const Vec3f &b)
+{
+    return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+
+#ifdef NON_MATCHING
+// 43/65 diffs (float register allocation and scheduling in Box/Plane dot products)
+int func_001B20C0(Box1B20C0 *arg0, Plane1B20C0 *arg1)
+{
+    f32 r = __builtin_fabsf(arg0->mExtX * Dot1B20C0(arg1->mNormal, arg0->mAxisX))
+          + __builtin_fabsf(arg0->mExtY * Dot1B20C0(arg1->mNormal, arg0->mAxisY))
+          + __builtin_fabsf(arg0->mExtZ * Dot1B20C0(arg1->mNormal, arg0->mAxisZ));
+    f32 d = Dot1B20C0(arg1->mNormal, arg0->mCenter) - arg1->mDist;
+    if (r < __builtin_fabsf(d))
+    {
+        if (d < 0.0f)
+            return 1;
+        return 2;
+    }
+    return 0;
+}
+#endif

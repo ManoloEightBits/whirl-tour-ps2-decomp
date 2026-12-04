@@ -1,5 +1,7 @@
 #include "game/Player.h"
+
 #include "game/CollisionListeners.h"
+
 #include "game/AI_Boss.h"
 
 void UnlockScooterGlobal(int scooterId);  // 0x00153C10
@@ -69,7 +71,94 @@ struct ObjCamera
     f32 GetField2C();                   // 0x0011FA38
     void SetField2C(f32 v);             // 0x0011FA40
 };
+
 struct EnvObj;
+
+struct UnkGapActor
+{
+    char field_0x00[0x1C];
+    int mField1C;   // 0x1C
+    char field_0x20[4];
+    u32 mFlags24;   // 0x24
+};
+
+//With -ffast-math (verify.py) GCC turns this into a bare sqrt.s, as in the game.
+extern "C" float sqrtf(float);
+
+void Nop1416A0(void *); // 0x001416A0
+
+f32 ObjCamera::GetSub08Field3C()
+{
+    return mNode08->mField3C;
+}
+
+void ObjCamera::GetNode50Pos(Vec3f *out)
+{
+    Vec3f *s = &mNode50->mVec10;
+    out->x = s->x;
+    out->y = s->y;
+    out->z = s->z;
+}
+
+void ObjCamera::SetNode50Pos(const Vec3f *v)
+{
+    Vec3f *d = &mNode50->mVec10;
+    d->x = v->x;
+    d->y = v->y;
+    d->z = v->z;
+}
+
+f32 ObjCamera::GetSub6CField158()
+{
+    return mNode6C->mField158;
+}
+
+int ObjCamera::GetField7C()
+{
+    return mField7C;
+}
+
+int ObjCamera::GetPhysics70()
+{
+    return mPhysics70;
+}
+
+int ObjCamera::GetSelectFlags()
+{
+    return mSelectFlags1C;
+}
+
+void func_0011F9F0(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
+{
+    ((ObjCamera *)other->mActorA8)->mField7C = 1;
+    Nop1416A0(self->mActorA8);
+}
+
+void func_0011FA18(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
+{
+    ((ObjCamera *)other->mActorA8)->mField7C = 0;
+}
+
+f32 ObjCamera::GetField28()
+{
+    return mField28;
+}
+
+void ObjCamera::SetField28(f32 v)
+{
+    mField28 = v;
+}
+
+f32 ObjCamera::GetField2C()
+{
+    return mField2C;
+}
+
+void ObjCamera::SetField2C(f32 v)
+{
+    mField2C = v;
+}
+
 void EnvObjCleanup14FB70(EnvObj *);                  // 0x0014FB70
 void MemFree1BD978(void *);                          // 0x001BD978
 
@@ -569,14 +658,6 @@ void Nop123930(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP
 {
 }
 
-struct UnkGapActor
-{
-    char field_0x00[0x1C];
-    int mField1C;   // 0x1C
-    char field_0x20[4];
-    u32 mFlags24;   // 0x24
-};
-
 // "player_hit_gap"
 void func_00123938(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
 {
@@ -676,9 +757,6 @@ void func_00123AC8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
         player->mOtherPlayer38 = 0;
 }
 
-//With -ffast-math (verify.py) GCC turns this into a bare sqrt.s, as in the game.
-extern "C" float sqrtf(float);
-
 // "player_hit_boss": within 5 units, the player hits the boss when its boost state and the side
 // the boss is on agree; otherwise the boss's attack hits the player.
 void func_00123AE8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
@@ -712,78 +790,4 @@ void func_00123AE8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
     {
         player->Action1722B0(boss->GetPosition(), boss->mAttack1D8->mField10);
     }
-}
-
-void Nop1416A0(void *); // 0x001416A0
-
-f32 ObjCamera::GetSub08Field3C()
-{
-    return mNode08->mField3C;
-}
-
-void ObjCamera::GetNode50Pos(Vec3f *out)
-{
-    Vec3f *s = &mNode50->mVec10;
-    out->x = s->x;
-    out->y = s->y;
-    out->z = s->z;
-}
-
-void ObjCamera::SetNode50Pos(const Vec3f *v)
-{
-    Vec3f *d = &mNode50->mVec10;
-    d->x = v->x;
-    d->y = v->y;
-    d->z = v->z;
-}
-
-f32 ObjCamera::GetSub6CField158()
-{
-    return mNode6C->mField158;
-}
-
-int ObjCamera::GetField7C()
-{
-    return mField7C;
-}
-
-int ObjCamera::GetPhysics70()
-{
-    return mPhysics70;
-}
-
-int ObjCamera::GetSelectFlags()
-{
-    return mSelectFlags1C;
-}
-
-void func_0011F9F0(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
-{
-    ((ObjCamera *)other->mActorA8)->mField7C = 1;
-    Nop1416A0(self->mActorA8);
-}
-
-void func_0011FA18(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
-{
-    ((ObjCamera *)other->mActorA8)->mField7C = 0;
-}
-
-f32 ObjCamera::GetField28()
-{
-    return mField28;
-}
-
-void ObjCamera::SetField28(f32 v)
-{
-    mField28 = v;
-}
-
-f32 ObjCamera::GetField2C()
-{
-    return mField2C;
-}
-
-void ObjCamera::SetField2C(f32 v)
-{
-    mField2C = v;
 }

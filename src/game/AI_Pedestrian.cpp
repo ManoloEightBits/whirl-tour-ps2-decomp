@@ -221,7 +221,7 @@ struct UnkObj12FE80;
 void EnvObjCleanup14FB70(EnvObj *);         // 0x0014FB70
 void func_0012FE80(UnkObj12FE80 *, int);    // 0x0012FE80
 void func_0011A820(void *);                 // 0x0011A820
-void func_00151608(void *);                 // 0x00151608
+void ActionMemFree151608(void *);                 // 0x00151608
 void PhysicsDestroy1F21A8(void *);          // 0x001F21A8
 void PhysicsClear1F34B0(void *, int);       // 0x001F34B0
 void PhysicsRelease1F3A70(void *);          // 0x001F3A70
@@ -232,7 +232,7 @@ AI_Pedestrian::~AI_Pedestrian()
     if (mField140 != 0)
         func_0012FE80((UnkObj12FE80 *)mField140, 3);
     func_0011A820((void *)mField13C);
-    func_00151608(mField19C);
+    ActionMemFree151608(mField19C);
     if (mField150 != 0)
     {
         PhysicsDestroy1F21A8(mField150);

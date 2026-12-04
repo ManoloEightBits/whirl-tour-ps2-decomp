@@ -695,3 +695,33 @@ void func_00187A28(UnkObj187A28 *arg0)
     }
 }
 #endif
+
+struct EnvObj;
+struct UnkObjDef;
+void *MemAlloc1BD958(int);                         // 0x001BD958
+extern "C" int sprintf(char *, const char *, ...); // 0x00231300
+void func_0014FB08(EnvObj *, UnkObjDef *, int);    // 0x0014FB08
+void *FindPickupDef(const char *);                 // 0x00126518
+int HashStringCRC32(const char *);                 // 0x001B1CD0
+void func_001841F8();                              // 0x001841F8
+void func_00126620(int, void *, void (*)(), int);  // 0x00126620
+
+void *RegisterGap1843A8(int arg0, UnkObjDef *arg1, char *arg2)
+{
+    char buf[0x80];
+    char *obj = (char *)MemAlloc1BD958(0x28);
+    if (obj != 0)
+    {
+        int id = arg0 & ~1;
+        sprintf(buf, "gap_%d", id);
+        func_0014FB08((EnvObj *)obj, arg1, 0);
+        *(int *)(obj + 0x18) = arg0;
+        *(void **)(obj + 0x1C) = FindPickupDef(buf);
+        *(int *)(obj + 0x24) = 0;
+        *(char **)(obj + 0x20) = arg2;
+        *(char **)(arg2 + 0xA8) = obj;
+        sprintf(buf, "action_gap_%d", id);
+        func_00126620(HashStringCRC32(buf), obj, func_001841F8, 0);
+    }
+    return obj;
+}

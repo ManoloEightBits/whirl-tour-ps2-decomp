@@ -1,5 +1,7 @@
 #include "common/libc.h"
+
 #include "game/FEScreen.h"
+
 #include "game/GL.h"
 
 // Font1BAB90 is the object AnimModel.cpp builds (FontCreate1BAAB0) and Glyph1BAD18 is what
@@ -15,6 +17,7 @@ extern "C" f32 FontGetCharWidth1BACA8(void *, int); // 0x001BACA8
 extern "C" void FontGetGlyph1BAD18(void *, int, void *); // 0x001BAD18
 
 extern f32 data_00265D00;
+
 extern f32 data_00265D04;
 
 struct FontPage1BA
@@ -61,16 +64,6 @@ void TextObj::Init(void *font, const char *str, f32 x, f32 y, f32 z)
 void Release198F38(void *text)
 {
     MemFree1BD978(text);
-}
-
-void DrawText19B758(TextObj *text)
-{
-    DrawTextEx19B2C0(text, 0.0f);
-}
-
-void DrawText19B778(TextObj *text, f32 arg)
-{
-    DrawTextEx19B2C0(text, arg);
 }
 
 #ifdef NON_MATCHING
@@ -197,3 +190,13 @@ void DrawTextEx19B2C0(TextObj *text, f32 maxWidth)
     }
 }
 #endif
+
+void DrawText19B758(TextObj *text)
+{
+    DrawTextEx19B2C0(text, 0.0f);
+}
+
+void DrawText19B778(TextObj *text, f32 arg)
+{
+    DrawTextEx19B2C0(text, arg);
+}

@@ -17,40 +17,7 @@ struct IVP_U_Float_Point
     f32 Length208178(); // 0x00208178
 };
 
-f32 IVP_U_Float_Point::Length208178()
-{
-    return sqrtf(x * x + y * y + z * z);
-}
-
 extern "C" void __builtin_delete(void *);
-void func_0020A0E8(void *); // 0x0020A0E8
-void func_0020A450(void *); // 0x0020A450
-
-f32 func_00208078(const f32 *arg0, const f32 *arg1)
-{
-    f32 d = arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3] * arg1[3];
-    return 2.0f * (1.0f - d * d);
-}
-
-void func_00209650(f32 *arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3)
-{
-    arg0[0] = arg1[0];
-    arg0[4] = arg1[1];
-    arg0[8] = arg1[2];
-    arg0[1] = arg2[0];
-    arg0[5] = arg2[1];
-    arg0[9] = arg2[2];
-    arg0[2] = arg3[0];
-    arg0[6] = arg3[1];
-    arg0[10] = arg3[2];
-}
-
-void func_0020A180(void *arg0, int arg1)
-{
-    func_0020A450(arg0);
-    if (arg1 & 1)
-        __builtin_delete(arg0);
-}
 
 struct UnkObj20B240
 {
@@ -58,78 +25,9 @@ struct UnkObj20B240
     void *mPtr04; // 0x04
 };
 
-void func_0020B240(UnkObj20B240 *arg0, int arg1)
-{
-    if (arg0->mPtr04 != 0)
-    {
-        func_0020A0E8(arg0->mPtr04);
-        arg0->mPtr04 = 0;
-    }
-    if (arg1 & 1)
-        __builtin_delete(arg0);
-}
-
 extern "C" void *malloc(unsigned int);
+
 extern "C" void *memset(void *, int, unsigned int);
-
-void *func_0020A080(int arg0, int arg1)
-{
-    int size = arg0 * arg1;
-    void *p = malloc(size);
-    memset(p, 0, size);
-    return p;
-}
-
-void func_00208BC8(f32 *arg0, const f32 *arg1)
-{
-    arg0[3] = -(arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2]);
-}
-
-void func_00208C00(f32 *arg0, f32 arg1)
-{
-    arg0[0] *= arg1;
-    arg0[1] *= arg1;
-    arg0[2] *= arg1;
-    arg0[3] *= arg1;
-}
-
-void func_00208DB0(f32 *arg0, f32 arg1)
-{
-    arg0[0] *= arg1;
-    arg0[1] *= arg1;
-    arg0[2] *= arg1;
-    arg0[3] *= arg1;
-}
-
-void func_00208EE8(f32 *arg0, const f32 *arg1)
-{
-    arg0[3] = -(arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2]);
-}
-
-void func_0020B0B0()
-{
-
-}
-
-void func_0020B0B8()
-{
-
-}
-
-void func_002056A8();    // 0x002056A8
-void func_00205728(int); // 0x00205728
-
-void func_00208B28(int arg0)
-{
-    func_002056A8();
-    func_00205728(arg0);
-}
-
-int func_0020A8E0(int *arg0, int *arg1)
-{
-    int v = *arg1;
-    return (((u32)(v * 0x65) >> 8) + v * 0x3E9) & (*arg0 - 1);
-}
 
 struct IVP_U_Float_Point_209D00
 {
@@ -151,14 +49,6 @@ struct IVP_U_Matrix_209D00
     IVP_U_Float_Point_209D00 vv;
 };
 
-f32 func_00209D00(const IVP_U_Matrix_209D00 *a, const IVP_U_Matrix_209D00 *b)
-{
-    return a->rows[0].quad_distance_to(&b->rows[0])
-         + a->rows[1].quad_distance_to(&b->rows[1])
-         + a->rows[2].quad_distance_to(&b->rows[2])
-         + a->vv.quad_distance_to(&b->vv);
-}
-
 struct IVP_U_Float_Hesse_208C38
 {
     f32 x;
@@ -166,6 +56,174 @@ struct IVP_U_Float_Hesse_208C38
     f32 z;
     f32 d;
 };
+
+extern "C" void *malloc(u32);
+
+extern "C" void *realloc(u32, u32); // 0x00230730
+extern "C" void free(void *); // 0x0022E908
+
+void func_0020A040(u16 *arg0)
+{
+    u16 v = *arg0;
+    *arg0 = (v >> 8) | ((v & 0xFF) << 8);
+}
+
+extern int gRandSeed27C0C0;
+
+// Synthesized from m2c (0x00209EA8)
+struct UnkObj209EA8
+{
+    char pad00[0x10];
+    u16 mField10; // 0x10
+    void Method209EA8();
+};
+
+// Synthesized from m2c (0x0020A7E0)
+struct UnkObj20A7E0
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    int mField08; // 0x08
+};
+
+// Synthesized from m2c (0x0020B098)
+struct UnkObj20B098
+{
+    char pad00[0x10];
+    u16 mField10; // 0x10
+    int Method20B098();
+};
+
+struct UnkObj20A7D0 { int mField00; struct { int mField00; struct { int mField00; float mField04; } *mField04; } *mField04; };
+
+extern "C" void *memset(void *, int, unsigned int);
+
+struct UnkObj2090F0 { float m00; char pad04[0x10]; float m14; char pad18[0x10]; float m28; char pad2C[0x14]; };
+
+struct UnkVec209B88
+{
+    float x;
+    float y;
+    float z;
+    void Add(const UnkVec209B88 *b)
+    {
+        x += b->x;
+        y += b->y;
+        z += b->z;
+    }
+};
+
+struct UnkObj209B88 { char pad00[0x30]; UnkVec209B88 mVec30; };
+
+struct UnkObj209EB8
+{
+    char pad00[0x10];
+    unsigned short mField10;
+};
+
+void func_0020A250(UnkObj209EB8 *);
+
+void func_00205C00(void *); // 0x00205C00
+
+typedef unsigned int u128_t __attribute__((mode(TI)));
+
+struct UnkMat209130
+{
+    u128_t mRow0;
+    u128_t mRow1;
+    u128_t mRow2;
+    u128_t mRow3;
+};
+
+struct UnkVec209C38
+{
+    f32 x, y, z, w;
+};
+
+struct UnkMat209C38
+{
+    UnkVec209C38 rows[3];
+};
+
+f32 func_002079B8(f32 arg0)
+{
+    f32 t = arg0 * arg0;
+    f32 a = t * 0.5f;
+    f32 b = t * 0.041666668f;
+    return (1.0f - a) + t * b;
+}
+
+void ActionFree20A0E8(void *); // 0x0020A0E8
+void func_0020A450(void *); // 0x0020A450
+
+f32 func_00208078(const f32 *arg0, const f32 *arg1)
+{
+    f32 d = arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3] * arg1[3];
+    return 2.0f * (1.0f - d * d);
+}
+
+f32 IVP_U_Float_Point::Length208178()
+{
+    return sqrtf(x * x + y * y + z * z);
+}
+
+void func_0020A620(int, int, f32); // 0x0020A620
+void func_0020AAE8();              // 0x0020AAE8
+
+// Component-wise minimum / maximum of two three-float vectors (walked from the last element).
+void Vec3Min208848(f32 *a, f32 *b)
+{
+    f32 *pb = b + 2;
+    f32 *pa = a + 2;
+    int i = 2;
+    do
+    {
+        f32 t = *pb;
+        i -= 1;
+        pb -= 1;
+        if (t < *pa)
+            *pa = t;
+        pa -= 1;
+    } while (i >= 0);
+}
+
+void Vec3Max208888(f32 *a, f32 *b)
+{
+    f32 *pb = b + 2;
+    f32 *pa = a + 2;
+    int i = 2;
+    do
+    {
+        f32 t = *pb;
+        i -= 1;
+        pb -= 1;
+        if (*pa < t)
+            *pa = t;
+        pa -= 1;
+    } while (i >= 0);
+}
+
+void func_002056A8();    // 0x002056A8
+void func_00205728(int); // 0x00205728
+
+void func_00208B28(int arg0)
+{
+    func_002056A8();
+    func_00205728(arg0);
+}
+
+void func_00208BC8(f32 *arg0, const f32 *arg1)
+{
+    arg0[3] = -(arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2]);
+}
+
+void func_00208C00(f32 *arg0, f32 arg1)
+{
+    arg0[0] *= arg1;
+    arg0[1] *= arg1;
+    arg0[2] *= arg1;
+    arg0[3] *= arg1;
+}
 
 void func_00208C38(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, const IVP_U_Float_Point *p2, const IVP_U_Float_Point *p3)
 {
@@ -207,6 +265,14 @@ void func_00208CC8(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, c
     out->d = -(nx * x1 + ny * y1 + nz * z1);
 }
 
+void func_00208DB0(f32 *arg0, f32 arg1)
+{
+    arg0[0] *= arg1;
+    arg0[1] *= arg1;
+    arg0[2] *= arg1;
+    arg0[3] *= arg1;
+}
+
 void func_00208E58(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, const IVP_U_Float_Point *p2, const IVP_U_Float_Point *p3)
 {
     f32 x1 = p1->x;
@@ -227,182 +293,11 @@ void func_00208E58(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, c
     out->d = -(nx * x1 + ny * y1 + nz * z1);
 }
 
-void func_0020A430(); // 0x0020A430
-
-int func_0020A408(int arg0)
+void func_00208EE8(f32 *arg0, const f32 *arg1)
 {
-    func_0020A430();
-    return arg0;
+    arg0[3] = -(arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2]);
 }
 
-extern "C" void *malloc(u32);
-extern "C" void *realloc(u32, u32); // 0x00230730
-extern "C" void free(void *); // 0x0022E908
-
-void func_0020A040(u16 *arg0)
-{
-    u16 v = *arg0;
-    *arg0 = (v >> 8) | ((v & 0xFF) << 8);
-}
-
-void *func_0020A060(int size)
-{
-    return malloc(size);
-}
-
-void *func_0020A0C8(u32 count, u32 size)
-{
-    return realloc(count, size);
-}
-
-void func_0020A0E8(void *p)
-{
-    free(p);
-}
-
-void func_0020A160(void *p)
-{
-    free(*((void **)p - 1));
-}
-
-
-extern int gRandSeed27C0C0;
-
-void func_0020A620(int, int, f32); // 0x0020A620
-void func_0020AAE8();              // 0x0020AAE8
-
-// Component-wise minimum / maximum of two three-float vectors (walked from the last element).
-void Vec3Min208848(f32 *a, f32 *b)
-{
-    f32 *pb = b + 2;
-    f32 *pa = a + 2;
-    int i = 2;
-    do
-    {
-        f32 t = *pb;
-        i -= 1;
-        pb -= 1;
-        if (t < *pa)
-            *pa = t;
-        pa -= 1;
-    } while (i >= 0);
-}
-
-void Vec3Max208888(f32 *a, f32 *b)
-{
-    f32 *pb = b + 2;
-    f32 *pa = a + 2;
-    int i = 2;
-    do
-    {
-        f32 t = *pb;
-        i -= 1;
-        pb -= 1;
-        if (*pa < t)
-            *pa = t;
-        pa -= 1;
-    } while (i >= 0);
-}
-
-void func_00209FD0()
-{
-}
-
-void func_0020A760(int a, int b, f32 f)
-{
-    func_0020AAE8();
-    func_0020A620(a, b, f);
-}
-
-// Linear congruential generator in [0, 1): seed * 75, low 16 bits / 65536.
-f32 RandomFloat20B3D8()
-{
-    int t = gRandSeed27C0C0 * 0x4B;
-    gRandSeed27C0C0 = t;
-    return (f32)(t & 0xFFFF) * 0.000015258789f;
-}
-
-void SeedRandom20B410(int seed)
-{
-    gRandSeed27C0C0 = seed != 0 ? seed : 1;
-}
-
-// Transposes the 3x3 part of a matrix stored with a row stride of four floats.
-void Matrix3Transpose209A50(f32 *m)
-{
-    for (int i = 1; i < 3; i++)
-    {
-        for (int j = 0; j < i; j++)
-        {
-            f32 t = m[i * 4 + j];
-            m[i * 4 + j] = m[j * 4 + i];
-            m[j * 4 + i] = t;
-        }
-    }
-}
-
-f32 func_002079B8(f32 arg0)
-{
-    f32 t = arg0 * arg0;
-    f32 a = t * 0.5f;
-    f32 b = t * 0.041666668f;
-    return (1.0f - a) + t * b;
-}
-
-// Synthesized from m2c (0x00209EA8)
-struct UnkObj209EA8
-{
-    char pad00[0x10];
-    u16 mField10; // 0x10
-    void Method209EA8();
-};
-
-void UnkObj209EA8::Method209EA8()
-{
-    this->mField10 = (u16) (this->mField10 + 1);
-}
-
-// Synthesized from m2c (0x0020A7E0)
-struct UnkObj20A7E0
-{
-    int mField00; // 0x00
-    int mField04; // 0x04
-    int mField08; // 0x08
-};
-
-void *func_0020A7E0(UnkObj20A7E0 *arg0, int arg1)
-{
-    arg0->mField00 = arg1;
-    arg0->mField08 = -1;
-    arg0->mField04 = 0;
-    return arg0;
-}
-
-// Synthesized from m2c (0x0020B098)
-struct UnkObj20B098
-{
-    char pad00[0x10];
-    u16 mField10; // 0x10
-    int Method20B098();
-};
-
-int UnkObj20B098::Method20B098()
-{
-    return this->mField10 != 0;
-}
-
-struct UnkObj20A7D0 { int mField00; struct { int mField00; struct { int mField00; float mField04; } *mField04; } *mField04; };
-float func_0020A7D0(UnkObj20A7D0 *a) { return a->mField04->mField04->mField04; }
-
-extern "C" void *memset(void *, int, unsigned int);
-struct UnkObj2090F0 { float m00; char pad04[0x10]; float m14; char pad18[0x10]; float m28; char pad2C[0x14]; };
-void func_002090F0(UnkObj2090F0 *a)
-{
-    memset(a, 0, 0x30);
-    a->m00 = 1.0f;
-    a->m14 = 1.0f;
-    a->m28 = 1.0f;
-}
 void func_002090B0(UnkObj2090F0 *a)
 {
     memset(a, 0, 0x40);
@@ -410,49 +305,14 @@ void func_002090B0(UnkObj2090F0 *a)
     a->m14 = 1.0f;
     a->m28 = 1.0f;
 }
-struct UnkVec209B88
+
+void func_002090F0(UnkObj2090F0 *a)
 {
-    float x;
-    float y;
-    float z;
-    void Add(const UnkVec209B88 *b)
-    {
-        x += b->x;
-        y += b->y;
-        z += b->z;
-    }
-};
-struct UnkObj209B88 { char pad00[0x30]; UnkVec209B88 mVec30; };
-#ifdef NON_MATCHING
-// NON_MATCHING 4/14: vector add on a sub-object; the game loads b.z early (f4) and interleaves the three adds differently; an inline method, locals and statement order did not change the FP register order.
-void func_00209B88(UnkObj209B88 *a, UnkVec209B88 *b)
-{
-    a->mVec30.Add(b);
+    memset(a, 0, 0x30);
+    a->m00 = 1.0f;
+    a->m14 = 1.0f;
+    a->m28 = 1.0f;
 }
-#endif
-
-struct UnkObj209EB8
-{
-    char pad00[0x10];
-    unsigned short mField10;
-};
-void func_0020A250(UnkObj209EB8 *);
-void func_00209EB8(UnkObj209EB8 *arg0)
-{
-    arg0->mField10 = arg0->mField10 - 1;
-    func_0020A250(arg0);
-}
-
-void func_00205C00(void *); // 0x00205C00
-
-typedef unsigned int u128_t __attribute__((mode(TI)));
-struct UnkMat209130
-{
-    u128_t mRow0;
-    u128_t mRow1;
-    u128_t mRow2;
-    u128_t mRow3;
-};
 
 #ifdef NON_MATCHING
 // 5/15 diffs at 0x00209130: register scheduling of lq/sq before func_00205C00
@@ -470,15 +330,40 @@ void func_00209130(UnkMat209130 *arg0, UnkMat209130 *arg1)
 }
 #endif
 
-struct UnkVec209C38
+void func_00209650(f32 *arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3)
 {
-    f32 x, y, z, w;
-};
+    arg0[0] = arg1[0];
+    arg0[4] = arg1[1];
+    arg0[8] = arg1[2];
+    arg0[1] = arg2[0];
+    arg0[5] = arg2[1];
+    arg0[9] = arg2[2];
+    arg0[2] = arg3[0];
+    arg0[6] = arg3[1];
+    arg0[10] = arg3[2];
+}
 
-struct UnkMat209C38
+// Transposes the 3x3 part of a matrix stored with a row stride of four floats.
+void Matrix3Transpose209A50(f32 *m)
 {
-    UnkVec209C38 rows[3];
-};
+    for (int i = 1; i < 3; i++)
+    {
+        for (int j = 0; j < i; j++)
+        {
+            f32 t = m[i * 4 + j];
+            m[i * 4 + j] = m[j * 4 + i];
+            m[j * 4 + i] = t;
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// NON_MATCHING 4/14: vector add on a sub-object; the game loads b.z early (f4) and interleaves the three adds differently; an inline method, locals and statement order did not change the FP register order.
+void func_00209B88(UnkObj209B88 *a, UnkVec209B88 *b)
+{
+    a->mVec30.Add(b);
+}
+#endif
 
 static inline f32 DistSq209C38(UnkVec209C38 *a, UnkVec209C38 *b)
 {
@@ -494,3 +379,171 @@ f32 func_00209C38(UnkMat209C38 *arg0, UnkMat209C38 *arg1)
          + DistSq209C38(&arg0->rows[1], &arg1->rows[1])
          + DistSq209C38(&arg0->rows[2], &arg1->rows[2]);
 }
+
+f32 func_00209D00(const IVP_U_Matrix_209D00 *a, const IVP_U_Matrix_209D00 *b)
+{
+    return a->rows[0].quad_distance_to(&b->rows[0])
+         + a->rows[1].quad_distance_to(&b->rows[1])
+         + a->rows[2].quad_distance_to(&b->rows[2])
+         + a->vv.quad_distance_to(&b->vv);
+}
+
+void UnkObj209EA8::Method209EA8()
+{
+    this->mField10 = (u16) (this->mField10 + 1);
+}
+
+void func_00209EB8(UnkObj209EB8 *arg0)
+{
+    arg0->mField10 = arg0->mField10 - 1;
+    func_0020A250(arg0);
+}
+
+void func_00209FD0()
+{
+}
+
+void *ActionMalloc20A060(int size)
+{
+    return malloc(size);
+}
+
+void *func_0020A080(int arg0, int arg1)
+{
+    int size = arg0 * arg1;
+    void *p = malloc(size);
+    memset(p, 0, size);
+    return p;
+}
+
+void *ActionRealloc20A0C8(u32 count, u32 size)
+{
+    return realloc(count, size);
+}
+
+void ActionFree20A0E8(void *p)
+{
+    free(p);
+}
+
+void ActionFree20A160(void *p)
+{
+    free(*((void **)p - 1));
+}
+
+void func_0020A180(void *arg0, int arg1)
+{
+    func_0020A450(arg0);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+void func_0020A430(); // 0x0020A430
+
+int func_0020A408(int arg0)
+{
+    func_0020A430();
+    return arg0;
+}
+
+void func_0020A760(int a, int b, f32 f)
+{
+    func_0020AAE8();
+    func_0020A620(a, b, f);
+}
+
+float func_0020A7D0(UnkObj20A7D0 *a) { return a->mField04->mField04->mField04; }
+
+void *func_0020A7E0(UnkObj20A7E0 *arg0, int arg1)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = -1;
+    arg0->mField04 = 0;
+    return arg0;
+}
+
+int func_0020A8E0(int *arg0, int *arg1)
+{
+    int v = *arg1;
+    return (((u32)(v * 0x65) >> 8) + v * 0x3E9) & (*arg0 - 1);
+}
+
+int UnkObj20B098::Method20B098()
+{
+    return this->mField10 != 0;
+}
+
+void Nop20B0B0()
+{
+
+}
+
+void Nop20B0B8()
+{
+
+}
+
+void func_0020B240(UnkObj20B240 *arg0, int arg1)
+{
+    if (arg0->mPtr04 != 0)
+    {
+        ActionFree20A0E8(arg0->mPtr04);
+        arg0->mPtr04 = 0;
+    }
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+// Linear congruential generator in [0, 1): seed * 75, low 16 bits / 65536.
+f32 RandomFloat20B3D8()
+{
+    int t = gRandSeed27C0C0 * 0x4B;
+    gRandSeed27C0C0 = t;
+    return (f32)(t & 0xFFFF) * 0.000015258789f;
+}
+
+void SeedRandom20B410(int seed)
+{
+    gRandSeed27C0C0 = seed != 0 ? seed : 1;
+}
+
+#ifdef NON_MATCHING
+// 41/48 diffs (float scheduling / register allocation in QuatToMat44)
+void func_0020BE90(f32 *q, f32 *m)
+{
+    f32 x = q[0];
+    f32 y = q[1];
+    f32 z = q[2];
+    f32 w = q[3];
+    f32 xs = x * 2.0f;
+    f32 ys = y * 2.0f;
+    f32 zs = z * 2.0f;
+    f32 wx = w * xs;
+    f32 wy = w * ys;
+    f32 wz = w * zs;
+    f32 xx = x * xs;
+    f32 xy = x * ys;
+    f32 xz = x * zs;
+    f32 yy = y * ys;
+    f32 yz = y * zs;
+    f32 zz = z * zs;
+
+    m[3] = 0.0f;
+    m[15] = 1.0f;
+    m[7] = 0.0f;
+    m[11] = 0.0f;
+    m[12] = 0.0f;
+    m[13] = 0.0f;
+    m[14] = 0.0f;
+
+    m[8] = xz - wy;
+    m[4] = xy + wz;
+    m[9] = yz + wx;
+    m[0] = 1.0f - (yy + zz);
+    m[5] = 1.0f - (xx + zz);
+    m[10] = 1.0f - (xx + yy);
+    m[1] = xy - wz;
+    m[2] = xz + wy;
+    m[6] = yz - wx;
+}
+#endif

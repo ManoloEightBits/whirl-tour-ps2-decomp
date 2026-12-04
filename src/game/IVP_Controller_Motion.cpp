@@ -1,5 +1,7 @@
 #include "common/types.h"
+
 #include "game/IVP_Controller_Motion.h"
+
 #include "game/IVPUtil.h"
 
 // IVP library TU (0x00220A08..0x00222740): IVP_Controller_Buoyancy, IVP_Controller_Motion, IVP_Controller_Golem.
@@ -23,6 +25,16 @@ int IVP_Controller_Buoyancy::get_controller_priority()
     return 0x640;
 }
 
+int IVP_Attacher_To_Cores_Buoyancy::Slot5()
+{
+    return (int)this + 0x1C;
+}
+
+int IVP_Attacher_To_Cores_Buoyancy::Slot6(void *o)
+{
+    return *(int *)((char *)o + 0x84);
+}
+
 int IVP_Controller_Motion::get_controller_priority()
 {
     return 500;
@@ -38,6 +50,14 @@ int IVP_Controller_Motion::Vec30Addr2221C8()
     return (int)this + 0x30;
 }
 
+f32 IVP_Controller_Motion::GetField50() { return mField50; }
+
+f32 IVP_Controller_Motion::GetField54() { return mField54; }
+
+f32 IVP_Controller_Motion::GetField58() { return mField58; }
+
+f32 IVP_Controller_Motion::GetField5C() { return mField5C; }
+
 int IVP_Controller_Motion::Vec10Addr2221F0()
 {
     return (int)this + 0x10;
@@ -48,13 +68,12 @@ int IVP_Controller_Motion::Vec20Addr2221F8()
     return (int)this + 0x20;
 }
 
-f32 IVP_Controller_Motion::GetField50() { return mField50; }
-f32 IVP_Controller_Motion::GetField54() { return mField54; }
-f32 IVP_Controller_Motion::GetField58() { return mField58; }
-f32 IVP_Controller_Motion::GetField5C() { return mField5C; }
 void IVP_Controller_Motion::SetField50(f32 v) { mField50 = v; }
+
 void IVP_Controller_Motion::SetField54(f32 v) { mField54 = v; }
+
 void IVP_Controller_Motion::SetField58(f32 v) { mField58 = v; }
+
 void IVP_Controller_Motion::SetField5C(f32 v) { mField5C = v; }
 
 void IVP_Controller_Motion::core_is_going_to_be_deleted_event(void *)
@@ -83,14 +102,4 @@ void IVP_Controller_Golem::Dtor222658(int flags)
 void IVP_Controller_Motion::Method2226B8()
 {
     func_001F45C0(mField64, mVec20, mVec10, 1);
-}
-
-int IVP_Attacher_To_Cores_Buoyancy::Slot5()
-{
-    return (int)this + 0x1C;
-}
-
-int IVP_Attacher_To_Cores_Buoyancy::Slot6(void *o)
-{
-    return *(int *)((char *)o + 0x84);
 }

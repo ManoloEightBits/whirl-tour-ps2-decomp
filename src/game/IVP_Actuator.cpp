@@ -12,7 +12,7 @@ extern char data_002AD590[]; // vtable of IVP_Actuator
 extern char data_002AD860[]; // vtable of IVP_Actuator_Spring
 extern char data_002AB9D8[]; // vtable of IVP_Controller (the base of the whole chain)
 
-void func_0020A0E8(void *);                    // 0x0020A0E8
+void ActionFree20A0E8(void *);                    // 0x0020A0E8
 void func_002030D8(void *, void *);            // 0x002030D8: removes a listener from an active value
 void func_00217D90(void *);                    // 0x00217D90
 void func_00218048(int, int);                  // 0x00218048
@@ -55,7 +55,7 @@ void IVP_Actuator::Dtor21A588(int flags)
     if (p != &v->mInline)
     {
         if (p != 0)
-            func_0020A0E8(p);
+            ActionFree20A0E8(p);
         v->mData = 0;
         *(short *)((char *)this + 4) = 0;
     }
@@ -130,7 +130,7 @@ void IVP_Actuator_Spring::Dtor21C1C0(int flags)
     if (p != &mVecC0.mInline)
     {
         if (p != 0)
-            func_0020A0E8(p);
+            ActionFree20A0E8(p);
         v->mData = 0;
         mVecC0.mCap = 0;
     }
@@ -146,7 +146,7 @@ void IVP_Actuator_Suspension::Dtor21C450(int flags)
     if (p != &mVecC0.mInline)
     {
         if (p != 0)
-            func_0020A0E8(p);
+            ActionFree20A0E8(p);
         v->mData = 0;
         mVecC0.mCap = 0;
     }
@@ -215,7 +215,7 @@ void IVP_Actuator_Two_Point::Dtor21A680(int flags)
     if (p != &v->mInline)
     {
         if (p != 0)
-            func_0020A0E8(p);
+            ActionFree20A0E8(p);
         v->mData = 0;
         *(short *)((char *)this + 4) = 0;
     }
@@ -243,7 +243,7 @@ void IVP_Actuator_Four_Point::Dtor21A768(int flags)
     if (p != &v->mInline)
     {
         if (p != 0)
-            func_0020A0E8(p);
+            ActionFree20A0E8(p);
         v->mData = 0;
         *(short *)((char *)this + 4) = 0;
     }
@@ -264,7 +264,7 @@ void IVP_Actuator_Force::Dtor21ACB0(int flags)
     if (p != &v->mInline)
     {
         if (p != 0)
-            func_0020A0E8(p);
+            ActionFree20A0E8(p);
         v->mData = 0;
         *(short *)((char *)this + 4) = 0;
     }
@@ -285,7 +285,7 @@ void IVP_Actuator_Stabilizer::Dtor21B450(int flags)
     if (p != &v->mInline)
     {
         if (p != 0)
-            func_0020A0E8(p);
+            ActionFree20A0E8(p);
         v->mData = 0;
         *(short *)((char *)this + 4) = 0;
     }
@@ -325,7 +325,7 @@ void IVP_Actuator_Torque::Dtor218C68(int flags)
     if (p != &v->mInline)
     {
         if (p != 0)
-            func_0020A0E8(p);
+            ActionFree20A0E8(p);
         v->mData = 0;
         *(short *)((char *)this + 4) = 0;
     }
@@ -353,7 +353,7 @@ void IVP_Actuator_Rot_Mot::Dtor218820(int flags)
     if (p != &v->mInline)
     {
         if (p != 0)
-            func_0020A0E8(p);
+            ActionFree20A0E8(p);
         v->mData = 0;
         *(short *)((char *)this + 4) = 0;
     }

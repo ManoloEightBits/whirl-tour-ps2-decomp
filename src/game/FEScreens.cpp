@@ -42,7 +42,7 @@ int func_0011A470(void *);
 int func_0011A570(void *);
 void func_0011A3E0(void *, int);
 void UpdateAnimModel119210(void *, f32);
-void func_00191E40(void *);
+void ActionMemFree191E40(void *);
 void PhysicsRelease1F3A70(void *);
 void MemFree1BD978(void *);
 void *func_00192130(int, int, void *, void *, f32);
@@ -565,7 +565,7 @@ FEChooseScreen::~FEChooseScreen()
         if (mModels168[i] != 0)
             func_0011A820(mModels168[i]);
     }
-    func_00191E40(mCam208);
+    ActionMemFree191E40(mCam208);
 }
 
 void FEChooseScreen::VirtSlot2(f32 dt)
@@ -602,7 +602,7 @@ int FEChooseScreen::VirtSlot5()
 // 5. FEMovScreen
 inline void FEMovSub198::Destroy114C88()
 {
-    func_00191E40(mCam54);
+    ActionMemFree191E40(mCam54);
     PhysicsRelease1F3A70(mPhys5C);
     for (int i = 0; i < 10; i++)
     {
@@ -1537,7 +1537,7 @@ void FEScooterScreen::VirtSlot3()
 
 FEScooterScreen::~FEScooterScreen()
 {
-    func_00191E40(mCam1B8);
+    ActionMemFree191E40(mCam1B8);
     Release198F38(mText2B4);
 }
 
@@ -1628,7 +1628,7 @@ FECharacterScreen::~FECharacterScreen()
         if (mModels1D4[i] != 0)
             func_0011A820(mModels1D4[i]);
     }
-    func_00191E40(mCam314);
+    ActionMemFree191E40(mCam314);
     for (i = 0; i < 10; i++)
     {
         if (mSounds324[i] != 0)

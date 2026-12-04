@@ -9,12 +9,12 @@ void MemFree1BD978(void *arg0); // 0x001BD978
 void FlushCache(int);        // 0x00239BE0
 void func_0023CCF8(int);        // 0x0023CCF8
 
-void func_001BC318(void *arg0)
+void ActionMemFree1BC318(void *arg0)
 {
     MemFree1BD978(arg0);
 }
 
-void func_001BC490(void *arg0)
+void ActionMemFree1BC490(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -63,12 +63,12 @@ void MemCopy1BF600(void *dst, const void *src, unsigned int n)
     memcpy(dst, src, n);
 }
 
-int func_001BF620()
+int Return1_1BF620()
 {
     return 1;
 }
 
-void func_001BF668(void *arg0)
+void ActionMemFree1BF668(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -80,17 +80,17 @@ void func_001BFFA0(int arg0)
     FlushCache(0);
 }
 
-int func_001BFFD8()
+int Return0_1BFFD8()
 {
     return 0;
 }
 
-int func_001BFFE0()
+int Return0_1BFFE0()
 {
     return 0;
 }
 
-int func_001BFFE8()
+int Return0_1BFFE8()
 {
     return 0;
 }
@@ -1492,3 +1492,169 @@ void func_001BDD78(void *arg0, f32 dt)
         }
     }
 }
+
+void func_001BB8B8(const char *, char *); // 0x001BB8B8
+int func_0023CA70(char *, int);           // 0x0023CA70
+int func_0023CE78(int, int, int);         // 0x0023CE78
+void *MemAllocAligned1BD558(int, int);    // 0x001BD558
+int func_0023D0B0(int, void *, int);      // 0x0023D0B0
+
+static inline int FileOpen1BFB98(const char *arg0)
+{
+    char buf[0x400];
+    if (*arg0 != 0)
+    {
+        func_001BB8B8(arg0, buf);
+        FlushCache(0);
+        int fd = func_0023CA70(buf, 1);
+        FlushCache(0);
+        return (fd < 0) ? 0 : (fd + 1);
+    }
+    return 0;
+}
+
+static inline int FileSize1BFB98(int h)
+{
+    FlushCache(0);
+    int fd = h - 1;
+    int pos = func_0023CE78(fd, 0, 1);
+    FlushCache(0);
+    FlushCache(0);
+    int size = func_0023CE78(fd, 0, 2);
+    FlushCache(0);
+    FlushCache(0);
+    func_0023CE78(fd, pos, 0);
+    FlushCache(0);
+    return size;
+}
+
+static inline int FileRead1BFB98(int h, void *buf, int size)
+{
+    int fd = h - 1;
+    int n;
+    if (size != 0)
+    {
+        FlushCache(0);
+        n = func_0023D0B0(fd, buf, size);
+        FlushCache(0);
+    }
+    else
+    {
+        n = 0;
+    }
+    return n;
+}
+
+static inline void FileClose1BFB98(int h)
+{
+    FlushCache(0);
+    func_0023CCF8(h - 1);
+    FlushCache(0);
+}
+
+void *func_001BFB98(const char *arg0, int *arg1)
+{
+    void *ret = 0;
+    int h = FileOpen1BFB98(arg0);
+    if (h != 0)
+    {
+        int size = FileSize1BFB98(h);
+        ret = MemAllocAligned1BD558(size, 7);
+        if (ret != 0)
+        {
+            int n = FileRead1BFB98(h, ret, size);
+            if (arg1 != 0)
+                *arg1 = n;
+        }
+        FileClose1BFB98(h);
+    }
+    return ret;
+}
+
+void *func_001BFD00(const char *arg0, int *arg1, int arg2)
+{
+    void *ret = 0;
+    int h = FileOpen1BFB98(arg0);
+    if (h != 0)
+    {
+        int size = FileSize1BFB98(h);
+        ret = MemAllocAligned1BD558(size, arg2);
+        if (ret != 0)
+        {
+            int size2 = FileSize1BFB98(h);
+            int n = FileRead1BFB98(h, ret, size2);
+            if (arg1 != 0)
+                *arg1 = n;
+        }
+        FileClose1BFB98(h);
+    }
+    return ret;
+}
+
+void func_001BC508(void *, f32); // 0x001BC508
+
+void func_001BC8B0(f32 arg0)
+{
+    if (data_0027B6BC == 0)
+        data_0027B6BC = (int)ListHolderNew1BD038();
+    if (data_0027B6C0 == 0)
+        data_0027B6C0 = (int)ListHolderNew1BD038();
+    if (data_0027B6B8 == 0)
+        data_0027B6B8 = data_0027B6BC;
+    data_0027B6B8 = data_0027B6C0;
+    void **cur = *(void ***)func_001BCEF8(data_0027B6C0);
+    void **next = (void **)*cur;
+    while (next != 0)
+    {
+        func_001BC508(cur, arg0);
+        cur = next;
+        next = (void **)*next;
+    }
+}
+
+void func_001BC800(f32 arg0)
+{
+    if (data_0027B6BC == 0)
+        data_0027B6BC = (int)ListHolderNew1BD038();
+    if (data_0027B6C0 == 0)
+        data_0027B6C0 = (int)ListHolderNew1BD038();
+    if (data_0027B6B8 == 0)
+        data_0027B6B8 = data_0027B6BC;
+    data_0027B6B8 = data_0027B6BC;
+    void **cur = *(void ***)func_001BCEF8(data_0027B6BC);
+    void **next = (void **)*cur;
+    while (next != 0)
+    {
+        func_001BC508(cur, arg0);
+        cur = next;
+        next = (void **)*next;
+    }
+}
+
+#ifdef NON_MATCHING
+// 37/57 diffs (saved register order $s1/$s2 around arg0[0] ByteSwap32)
+void func_001BF288(u32 *arg0)
+{
+    u32 ver = arg0[1];
+    int count = (int)arg0[2];
+    u32 *p = arg0;
+    p[0] = ByteSwap32_1C13A8(p[0]);
+    arg0[1] = ByteSwap32_1C13A8(arg0[1]);
+    arg0[2] = ByteSwap32_1C13A8(arg0[2]);
+    arg0[3] = ByteSwap32_1C13A8(arg0[3]);
+    arg0[4] = ByteSwap32_1C13A8(arg0[4]);
+    p = arg0 + 5;
+    if ((int)ver > 0x10001)
+    {
+        arg0[5] = ByteSwap32_1C13A8(arg0[5]);
+        p = arg0 + 6;
+    }
+    for (int i = count; i > 0; i--)
+    {
+        p[0] = ByteSwap32_1C13A8(p[0]);
+        p[2] = ByteSwap32_1C13A8(p[2]);
+        p[1] = ByteSwap32_1C13A8(p[1]);
+        p += 3;
+    }
+}
+#endif

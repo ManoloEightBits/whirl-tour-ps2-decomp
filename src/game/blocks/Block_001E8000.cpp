@@ -1,17 +1,6 @@
 #include "common/types.h"
 
-// Functions of 0x001E8000..0x001EBFFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
-// are literals, variables are data_<addr> in config/symbols.txt.
-
-void func_001E99B0()
-{
-
-}
-
-int func_0020A060(int); // 0x0020A060
+int ActionMalloc20A060(int); // 0x0020A060
 
 struct UnkObj1E9E78
 {
@@ -23,37 +12,9 @@ struct UnkObj1E9E78
     int mData14;   // 0x14
 };
 
-UnkObj1E9E78 *func_001E9E78(UnkObj1E9E78 *arg0, int arg1)
-{
-    u32 aligned = (arg1 + 3) & 0xFFFFFFFCU;
-    arg0->mEps00 = 1e-9f;
-    arg0->mField04 = arg1;
-    arg0->mStride08 = aligned;
-    arg0->mData0C = func_0020A060(arg1 * aligned * 4);
-    arg0->mData10 = func_0020A060(arg0->mStride08 * 4);
-    arg0->mData14 = func_0020A060(arg0->mStride08 * 4);
-    return arg0;
-}
-
 extern "C" void __builtin_delete(void *);
+
 struct UnkObj20B240;
-void func_0020B240(UnkObj20B240 *, int); // 0x0020B240
-
-void func_001EB2F0(u8 *arg0, int arg1)
-{
-    func_0020B240((UnkObj20B240 *)(arg0 + 0x20), 2);
-    if (arg1 & 1)
-        __builtin_delete(arg0);
-}
-
-void func_001E4D80();    // 0x001E4D80
-void func_001E4F98(int); // 0x001E4F98
-
-void func_001E9AE0(int arg0)
-{
-    func_001E4D80();
-    func_001E4F98(arg0);
-}
 
 struct UnkObj1E9EF8
 {
@@ -64,21 +25,6 @@ struct UnkObj1E9EF8
     s32 mField10; // 0x10
     s32 mField14; // 0x14
 };
-
-UnkObj1E9EF8 *func_001E9EF8(UnkObj1E9EF8 *arg0)
-{
-    arg0->mField0C = 0;
-    arg0->mField00 = 1e-9f;
-    arg0->mField10 = 0;
-    arg0->mField14 = 0;
-    arg0->mField04 = 0;
-    return arg0;
-}
-
-int func_001E9E70()
-{
-    return 0;
-}
 
 f32 func_001D8CA0(int, void *, void *); // 0x001D8CA0
 
@@ -91,11 +37,6 @@ struct UnkObj1EB958
     f32 Sum1EB958(); // 0x001EB958
 };
 
-void Increment1EA3D0(void *self, int *p)
-{
-    *p += 1;
-}
-
 struct UnkObj1EA3E0
 {
     char pad00[0x34];
@@ -105,6 +46,97 @@ struct UnkObj1EA3E0
     char pad40[0x4];
     int mField44; // 0x44
 };
+
+struct UnkObj1EADF0
+{
+    char pad00[0x4];
+    f32 *mField04; // 0x04
+    char pad08[0x1C];
+    int mField24; // 0x24
+    int mField28; // 0x28
+};
+
+f32 func_001D8CA0(int, void *, void *);
+
+struct UnkMat1EAFE0
+{
+    char pad00[0x08];
+    f32 *mData08; // 0x08
+    char pad0C[0x0C];
+    f32 *mVec18; // 0x18
+    f32 *mVec1C; // 0x1C
+    int pad20;
+    int mStride24; // 0x24
+    int mDim28; // 0x28
+};
+
+// Functions of 0x001E8000..0x001EBFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+void Nop1E99B0()
+{
+
+}
+
+void func_001E4D80();    // 0x001E4D80
+void func_001E4F98(int); // 0x001E4F98
+
+void func_001E9AE0(int arg0)
+{
+    func_001E4D80();
+    func_001E4F98(arg0);
+}
+
+int Return0_1E9E70()
+{
+    return 0;
+}
+
+UnkObj1E9E78 *func_001E9E78(UnkObj1E9E78 *arg0, int arg1)
+{
+    u32 aligned = (arg1 + 3) & 0xFFFFFFFCU;
+    arg0->mEps00 = 1e-9f;
+    arg0->mField04 = arg1;
+    arg0->mStride08 = aligned;
+    arg0->mData0C = ActionMalloc20A060(arg1 * aligned * 4);
+    arg0->mData10 = ActionMalloc20A060(arg0->mStride08 * 4);
+    arg0->mData14 = ActionMalloc20A060(arg0->mStride08 * 4);
+    return arg0;
+}
+
+UnkObj1E9EF8 *func_001E9EF8(UnkObj1E9EF8 *arg0)
+{
+    arg0->mField0C = 0;
+    arg0->mField00 = 1e-9f;
+    arg0->mField10 = 0;
+    arg0->mField14 = 0;
+    arg0->mField04 = 0;
+    return arg0;
+}
+
+void func_001EA010(char *arg0)
+{
+    int i;
+    for (i = 0; i < *(int *)(arg0 + 4); i++)
+    {
+        f32 sum = 0.0f;
+        f32 *row = (f32 *)(*(char **)(arg0 + 0xC) + i * *(int *)(arg0 + 8) * 4);
+        int j;
+        for (j = 0; j < *(int *)(arg0 + 4); j++)
+        {
+            sum += row[j] * (*(f32 **)(arg0 + 0x10))[j];
+        }
+        (*(f32 **)(arg0 + 0x14))[i] = sum;
+    }
+}
+
+void Increment1EA3D0(void *self, int *p)
+{
+    *p += 1;
+}
 
 void func_001EA3E0(UnkObj1EA3E0 *arg0, int arg1, int arg2)
 {
@@ -151,26 +183,6 @@ void func_001EA6A8(UnkObj1EA3E0 *arg0, int arg1)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x001EB958: matches except the order of the lw/addiu pair before the first call; frame 0x40 needs a 16-byte local (asm placeholder)
-f32 UnkObj1EB958::Sum1EB958()
-{
-    char sp[0x10];
-    asm("" : "=m"(sp));
-    f32 a = func_001D8CA0(mField100, (char *)this + 0x50, (char *)this + 0x30);
-    return a + func_001D8CA0(mField104, (char *)this + 0x60, (char *)this + 0x40);
-}
-#endif
-
-struct UnkObj1EADF0
-{
-    char pad00[0x4];
-    f32 *mField04; // 0x04
-    char pad08[0x1C];
-    int mField24; // 0x24
-    int mField28; // 0x28
-};
-
 void func_001EADF0(UnkObj1EADF0 *arg0, int arg1, int arg2, f32 arg3)
 {
     int i = arg0->mField28 - 1;
@@ -183,7 +195,41 @@ void func_001EADF0(UnkObj1EADF0 *arg0, int arg1, int arg2, f32 arg3)
     }
 }
 
-f32 func_001D8CA0(int, void *, void *);
+void func_001EAFE0(UnkMat1EAFE0 *arg0)
+{
+    for (int i = arg0->mDim28 - 1; i >= 0; i--)
+    {
+        f32 sum = 0.0f;
+        for (int j = arg0->mDim28 - 1; j > i; j--)
+        {
+            sum += arg0->mData08[i * arg0->mStride24 + j] * arg0->mVec1C[j];
+        }
+        f32 val = arg0->mVec1C[i] - sum;
+        arg0->mVec1C[i] = val;
+        arg0->mVec18[i] = val;
+    }
+}
+
+void func_0020B240(UnkObj20B240 *, int); // 0x0020B240
+
+void func_001EB2F0(u8 *arg0, int arg1)
+{
+    func_0020B240((UnkObj20B240 *)(arg0 + 0x20), 2);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+#ifdef NON_MATCHING
+// 0x001EB958: matches except the order of the lw/addiu pair before the first call; frame 0x40 needs a 16-byte local (asm placeholder)
+f32 UnkObj1EB958::Sum1EB958()
+{
+    char sp[0x10];
+    asm("" : "=m"(sp));
+    f32 a = func_001D8CA0(mField100, (char *)this + 0x50, (char *)this + 0x30);
+    return a + func_001D8CA0(mField104, (char *)this + 0x60, (char *)this + 0x40);
+}
+#endif
+
 #ifdef NON_MATCHING
 // 8/20 diffs: stack frame 0x30 vs 0x40 (all logic instructions match)
 f32 func_001EB958(void *arg0)
@@ -192,19 +238,3 @@ f32 func_001EB958(void *arg0)
          + func_001D8CA0(*(int *)((char *)arg0 + 0x104), (char *)arg0 + 0x60, (char *)arg0 + 0x40);
 }
 #endif
-
-void func_001EA010(char *arg0)
-{
-    int i;
-    for (i = 0; i < *(int *)(arg0 + 4); i++)
-    {
-        f32 sum = 0.0f;
-        f32 *row = (f32 *)(*(char **)(arg0 + 0xC) + i * *(int *)(arg0 + 8) * 4);
-        int j;
-        for (j = 0; j < *(int *)(arg0 + 4); j++)
-        {
-            sum += row[j] * (*(f32 **)(arg0 + 0x10))[j];
-        }
-        (*(f32 **)(arg0 + 0x14))[i] = sum;
-    }
-}

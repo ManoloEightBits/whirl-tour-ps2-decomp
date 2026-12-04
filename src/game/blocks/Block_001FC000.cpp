@@ -1,46 +1,6 @@
 #include "common/types.h"
+
 #include "game/IVP_Common.h"
-
-// Functions of 0x001FC000..0x001FFFFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
-// are literals, variables are data_<addr> in config/symbols.txt.
-
-void func_001FD2A8(int *arg0)
-{
-    *arg0 = 1;
-}
-
-void func_001FD2B8(int *arg0)
-{
-    *arg0 = 0;
-}
-
-int func_001FD2C0(int *arg0)
-{
-    return *arg0;
-}
-
-void func_001FD748(int *arg0)
-{
-    *arg0 = 1;
-}
-
-void func_001FD758(int *arg0)
-{
-    *arg0 = 0;
-}
-
-int func_001FD760(int *arg0)
-{
-    return *arg0;
-}
-
-int func_001FDD18(int arg0)
-{
-    return arg0;
-}
 
 struct UnkObj1FE830
 {
@@ -49,8 +9,6 @@ struct UnkObj1FE830
     char field_0x0[0x4];
     int mField4;              // 0x4
 };
-
-int UnkObj1FE830::GetField4() { return mField4; }
 
 void func_0020B298(void *, int); // 0x0020B298
 
@@ -79,20 +37,331 @@ struct UnkObj1FC588
     f32 mField18;         // 0x18
 };
 
-int *func_001FC588(UnkObj1FC588 *arg0, const f32 *arg1)
+extern "C" void __builtin_delete(void *);
+
+struct UnkObj1FD330
 {
-    UnkSub1FC588 *sub = arg0->mSub08;
-    if (sub->mField08 < ((arg1[0] - arg0->mField14) + arg1[1]) - arg0->mField18)
-    {
-        int *ret = sub->mArr04[sub->mIdx0E].mPtr0C;
-        func_0020B298(sub, *ret);
-        return ret;
-    }
-    return 0;
-}
+    char pad00[0x30];
+    void *mPtr30; // 0x30
+};
+
+void func_00253CC0(u32, int, int); // 0x00253CC0
+
+struct UnkVec1FF038
+{
+    f32 x, y, z;
+};
+
+void func_0020B298(void *, int); // 0x0020B298
+void func_00213F08(void *); // 0x00213F08
+
+struct UnkObj1FC4A0
+{
+    char pad00[8];
+    void *mPtr08; // 0x08
+};
+
+struct UnkSub1FDD20
+{
+    char pad00[8];
+    int mField08; // 0x08
+};
+
+struct UnkObj1FDD20_B
+{
+    char pad00[0x40];
+    UnkSub1FDD20 *mPtr40; // 0x40
+};
+
+struct UnkVec1FE8F8
+{
+    int mCap; // 0x00
+    int mLen; // 0x04
+    void **mPtr; // 0x08
+    void *mInline[1]; // 0x0C
+};
+
+struct UnkFC320
+{
+    char pad00[0x38];
+    int mField38;
+    int mField3C;
+
+    void Set1FD320(int a, int b); // 0x001FD320
+};
+
+struct UnkCore1FD010
+{
+    char pad00[0xAC];
+    f32 mFieldAC;
+    char padB0[0x10];
+    IVP_U_Float_Point mVecC0;
+};
+
+void func_001D41A8(void *); // 0x001D41A8
+void func_001D4188(void *, char *); // 0x001D4188
+
+struct UnkObj1FC600
+{
+    char pad00[0x8];
+    unsigned short *mField08; // 0x08
+};
+
+struct UnkObj1FCDC8
+{
+    int mField00; // 0x00
+    f32 mField04; // 0x04
+    int mField08; // 0x08
+    f32 mField0C; // 0x0C
+    f32 mField10; // 0x10
+    f32 mField14; // 0x14
+    f32 mField18; // 0x18
+    f32 mField1C; // 0x1C
+};
+
+struct UnkObj1FD168
+{
+    char pad00[0x8];
+    f32 mField08; // 0x08
+};
+
+struct UnkObj1FDA48
+{
+    char pad00[0x4];
+    int mField04; // 0x04
+    int mField08; // 0x08
+    int *mField0C; // 0x0C
+};
+
+void func_0020D0B0(void *); // 0x0020D0B0
+
+struct UnkVec20D0B0
+{
+    unsigned short mCap; // 0x00
+    unsigned short mCount; // 0x02
+    int *mData; // 0x04
+};
+
+struct UnkObj1FD4A8
+{
+    char pad00[0xC];
+    UnkVec20D0B0 mVecC; // 0x0C
+};
+
+struct UnkObj1FD5F8
+{
+    char pad00[0x4];
+    UnkVec20D0B0 mVec4; // 0x04
+};
+
+extern char data_002ABC58[];
+
+extern char data_002ABC40[];
+
+extern char data_002ABEB8[];
+
+extern char data_002ABE78[];
+
+extern char data_002ABDA8[];
+
+extern char data_002AC008[];
+
+extern char data_002AC118[];
+
+struct UnkObj1FBBB0
+{
+    char pad00[0x4];
+    void *mVtbl04; // 0x04
+};
+
+struct UnkObj1FCE20
+{
+    int mField00; // 0x00
+    f32 mField04; // 0x04
+    int mField08; // 0x08
+    f32 mField0C; // 0x0C
+    void *mVtbl10; // 0x10
+};
+
+struct UnkObj1FDC48Inner
+{
+    char pad00[0x4];
+    int mField04; // 0x04
+};
+
+struct UnkObj1FDC48
+{
+    char pad00[0x8];
+    UnkObj1FDC48Inner *mField08; // 0x08
+};
+
+struct UnkObj1FE0B0
+{
+    char pad00[0x4];
+    int mField04; // 0x04
+    void *mVtbl08; // 0x08
+    int mField0C; // 0x0C
+    char pad10[0x4];
+    f32 mField14; // 0x14
+    int mField18; // 0x18
+};
+
+void *func_0020A080(int, int); // 0x0020A080
+
+struct UnkObj1FDE10
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+    void *mField08; // 0x08
+};
+
+void ActionFree20A0E8(void *); // 0x0020A0E8
+
+struct UnkObj1FD2C8
+{
+    char pad00[0x30];
+    void *mField30; // 0x30
+};
+
+struct UnkObj1FD248
+{
+    char pad00[0x8];
+    int mField08; // 0x08
+    f32 *mField0C; // 0x0C
+};
+
+struct UnkObj1FD1E0
+{
+    char pad00[0x8];
+    int mField08; // 0x08
+    int *mField0C; // 0x0C
+};
+
+int func_0020AD18(int, f32);
+
+int func_0020AD18_3(int, int *, f32) __asm__("func_0020AD18__Fif");
+
+void func_0020B298(int, int) __asm__("func_0020B298__FPvi");
 
 extern "C" void __builtin_delete(void *);
-void func_0020A0E8(void *);    // 0x0020A0E8
+
+struct UnkVec1FD7A8
+{
+    s16 mCap00;
+    s16 mCount02;
+    void **mData04;
+};
+
+struct UnkObj1FD7A8
+{
+    int mField00;
+    UnkVec1FD7A8 mVec04;
+    UnkVec1FD7A8 mVec0C;
+    char mInline14[8];
+};
+
+struct UnkElem1FD388_4
+{
+    virtual void Slot1(int *) = 0;
+};
+
+struct UnkObj1FD388
+{
+    int mField00;
+    UnkVec1FD7A8 mVec04;
+    UnkVec1FD7A8 mVec0C;
+    char mInline14[4];
+    int mField18;
+};
+
+struct UnkSub1FDE50_40
+{
+    int mField00;
+    int mField04;
+    void *mField08;
+};
+
+struct UnkSub1FDE50_8
+{
+    char pad_00[0x40];
+    UnkSub1FDE50_40 *mSub40;
+};
+
+struct UnkElem1FDE50
+{
+    char pad_00[0x8];
+    UnkSub1FDE50_8 *mSub08;
+    char pad_0C[0x64];
+};
+
+struct UnkObj1FDE50
+{
+    int mCount00;
+    int mField04;
+    UnkElem1FDE50 *mArr08;
+};
+
+extern "C" void *memset(void *, int, unsigned int);
+
+extern "C" void *__builtin_new(unsigned int);
+
+int func_0020B198(void *, int);
+
+extern char _vt$26IVP_Event_Manager_Standard[];
+
+UnkObj1FBBB0 *func_001FBBB0(UnkObj1FBBB0 *arg0)
+{
+    arg0->mVtbl04 = data_002ABC58;
+    return arg0;
+}
+
+UnkObj1FBBB0 *func_001FBC50(UnkObj1FBBB0 *arg0)
+{
+    arg0->mVtbl04 = data_002ABC40;
+    return arg0;
+}
+
+#ifdef NON_MATCHING
+// 2/37 diffs at 0x001FC338: scheduler swaps sw $v0, 0x4($s0) and sw $zero, 0x0($v0)
+void *func_001FC338(char *arg0)
+{
+    int sp0[2];
+    memset(arg0, 0, 0x1C);
+    char *v0 = (char *)__builtin_new(8);
+    *(int *)(v0 + 0) = 0;
+    *(void **)(v0 + 4) = _vt$26IVP_Event_Manager_Standard;
+    *(void **)(arg0 + 4) = v0;
+    *(int *)(arg0 + 8) = func_0020B198(__builtin_new(0x14), 0x10);
+    int *v1 = (int *)__builtin_new(8);
+    *(void **)(v1 + 1) = data_002ABC40;
+    *(void **)(arg0 + 0xC) = v1;
+    sp0[0] = 0;
+    sp0[1] = 0;
+    func_001FC458(arg0, v1, sp0);
+    return arg0;
+}
+#endif
+
+void func_001FC458(void *arg0, int *arg1, void *arg2)
+{
+    *arg1 = func_0020AD18(*(int *)((char *)arg0 + 8),
+        ((*(f32 *)arg2 - *(f32 *)((char *)arg0 + 0x14)) + *(f32 *)((char *)arg2 + 4)) - *(f32 *)((char *)arg0 + 0x18));
+}
+
+void func_001FC4A0(UnkObj1FC4A0 *arg0, int *arg1)
+{
+    func_0020B298(arg0->mPtr08, *arg1);
+}
+
+void func_001FC4C0(void *arg0, int *arg1, void *arg2)
+{
+    f32 v = ((*(f32 *)arg2 - *(f32 *)((char *)arg0 + 0x14)) + *(f32 *)((char *)arg2 + 4)) - *(f32 *)((char *)arg0 + 0x18);
+    int a = *(int *)((char *)arg0 + 8);
+    func_0020B298(a, *arg1);
+    *arg1 = func_0020AD18_3(*(int *)((char *)arg0 + 8), arg1, v);
+}
+
+void ActionFree20A0E8(void *);    // 0x0020A0E8
 void *func_0020CD70(int);      // 0x0020CD70
 
 int *func_001FC530(UnkObj1FC588 *arg0)
@@ -107,53 +376,209 @@ int *func_001FC530(UnkObj1FC588 *arg0)
     return 0;
 }
 
-struct UnkObj1FD330
+int *func_001FC588(UnkObj1FC588 *arg0, const f32 *arg1)
 {
-    char pad00[0x30];
-    void *mPtr30; // 0x30
-};
+    UnkSub1FC588 *sub = arg0->mSub08;
+    if (sub->mField08 < ((arg1[0] - arg0->mField14) + arg1[1]) - arg0->mField18)
+    {
+        int *ret = sub->mArr04[sub->mIdx0E].mPtr0C;
+        func_0020B298(sub, *ret);
+        return ret;
+    }
+    return 0;
+}
+
+unsigned short func_001FC600(UnkObj1FC600 *arg0)
+{
+    return arg0->mField08[8];
+}
+
+UnkObj1FCE20 *func_001FCE20(UnkObj1FCE20 *arg0, int arg1)
+{
+    arg0->mVtbl10 = data_002ABDA8;
+    arg0->mField00 = arg1;
+    arg0->mField04 = 2000.0f;
+    arg0->mField0C = 1.5707964f;
+    arg0->mField08 = 0x11170;
+    return arg0;
+}
+
+void func_001FD168(UnkObj1FD168 *arg0, f32 arg1)
+{
+    arg0->mField08 = arg1;
+}
+
+void func_001FD1E0(UnkObj1FD1E0 *arg0, int arg1)
+{
+    if (arg0->mField0C != 0)
+    {
+        int i;
+        for (i = 0; i < arg0->mField08 - 1; i++)
+        {
+            arg0->mField0C[i] = arg0->mField0C[i + 1];
+        }
+        arg0->mField0C[i] = arg1;
+    }
+}
+
+void func_001FD248(UnkObj1FD248 *arg0, f32 arg1)
+{
+    if (arg0->mField0C != 0)
+    {
+        int i;
+        for (i = 0; i < arg0->mField08 - 1; i++)
+        {
+            arg0->mField0C[i] = arg0->mField0C[i + 1];
+        }
+        arg0->mField0C[i] = arg1;
+    }
+}
+
+// Functions of 0x001FC000..0x001FFFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+void func_001FD2A8(int *arg0)
+{
+    *arg0 = 1;
+}
+
+void func_001FD2B8(int *arg0)
+{
+    *arg0 = 0;
+}
+
+int func_001FD2C0(int *arg0)
+{
+    return *arg0;
+}
+
+void func_001FD2C8(UnkObj1FD2C8 *arg0, int arg1)
+{
+    void *p = func_0020CD70(arg1);
+    if (p != 0)
+    {
+        if (arg0->mField30 != 0)
+        {
+            ActionFree20A0E8(arg0->mField30);
+            arg0->mField30 = 0;
+        }
+        arg0->mField30 = p;
+    }
+}
+
+void UnkFC320::Set1FD320(int a, int b)
+{
+    mField38 = a;
+    mField3C = b;
+}
 
 void func_001FD330(UnkObj1FD330 *arg0, int arg1)
 {
     if (arg0->mPtr30 != 0)
     {
-        func_0020A0E8(arg0->mPtr30);
+        ActionFree20A0E8(arg0->mPtr30);
         arg0->mPtr30 = 0;
     }
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
 
-void func_001FEA10(void **arg0, int arg1)
+#ifdef NON_MATCHING
+// 11/57 diffs at 0x001FD388: $s3/$s4 register swap on loop index vs mVec04
+void func_001FD388(UnkObj1FD388 *arg0)
 {
-    if (*arg0 != 0)
+    if (arg0->mField00 != 0 && arg0->mField18 == 0)
     {
-        func_0020A0E8(*arg0);
-        *arg0 = 0;
+        UnkVec1FD7A8 *v1 = &arg0->mVec04;
+        int i;
+        for (i = 0; i < (int)(u16)v1->mCount02; i++)
+        {
+            UnkElem1FD388_4 *s1 = (UnkElem1FD388_4 *)v1->mData04[i];
+            UnkVec1FD7A8 *v2 = &arg0->mVec0C;
+            int j;
+            for (j = 0; j < (int)(u16)v2->mCount02; j++)
+            {
+                int *a1 = (int *)v2->mData04[j];
+                if (*a1 != 0)
+                {
+                    s1->Slot1(a1);
+                }
+            }
+        }
     }
-    if (arg1 & 1)
-        __builtin_delete(arg0);
+}
+#endif
+
+void func_001FD4A8(UnkObj1FD4A8 *arg0, int arg1)
+{
+    UnkVec20D0B0 *v = &arg0->mVecC;
+    if (v->mCount >= v->mCap)
+    {
+        func_0020D0B0(v);
+    }
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
 }
 
-void func_001FEA68(void **arg0, int arg1)
+void func_001FD5F8(UnkObj1FD5F8 *arg0, int arg1)
 {
-    if (*arg0 != 0)
+    UnkVec20D0B0 *v = &arg0->mVec4;
+    if (v->mCount >= v->mCap)
     {
-        func_0020A0E8(*arg0);
-        *arg0 = 0;
+        func_0020D0B0(v);
     }
-    *arg0 = func_0020CD70(arg1);
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
 }
 
-void func_001FEB50(void **arg0, int arg1)
+void func_001FD748(int *arg0)
 {
-    if (*arg0 != 0)
+    *arg0 = 1;
+}
+
+void func_001FD758(int *arg0)
+{
+    *arg0 = 0;
+}
+
+int func_001FD760(int *arg0)
+{
+    return *arg0;
+}
+
+static inline void FreeVec1FD7A8(UnkVec1FD7A8 *v, void *inlineBuf)
+{
+    if (v->mData04 != inlineBuf)
     {
-        func_0020A0E8(*arg0);
-        *arg0 = 0;
+        if (v->mData04 != 0)
+            ActionFree20A0E8(v->mData04);
+        v->mData04 = 0;
+        v->mCap00 = 0;
     }
-    if (arg1 & 1)
+    v->mCount02 = 0;
+}
+
+void func_001FD7A8(UnkObj1FD7A8 *arg0, int flags)
+{
+    FreeVec1FD7A8(&arg0->mVec0C, arg0->mInline14);
+    FreeVec1FD7A8(&arg0->mVec04, &arg0->mVec0C);
+    if (flags & 1)
+    {
         __builtin_delete(arg0);
+    }
+}
+
+void func_001FDA48(UnkObj1FDA48 *arg0)
+{
+    arg0->mField04 = arg0->mField04 - 1;
+}
+
+int func_001FDA58(UnkObj1FDA48 *arg0, int arg1)
+{
+    return arg0->mField08 + arg1 * 0x70;
 }
 
 void func_00253CC0(u32, int, int); // 0x00253CC0
@@ -187,166 +612,6 @@ UnkCache1FDA70 *func_001FDAF8(UnkObj1FDA70 *arg0)
     return arg0->mCache40;
 }
 
-void func_00253CC0(u32, int, int); // 0x00253CC0
-
-struct UnkVec1FF038
-{
-    f32 x, y, z;
-};
-
-void func_0020B298(void *, int); // 0x0020B298
-void func_00213F08(void *); // 0x00213F08
-
-struct UnkObj1FC4A0
-{
-    char pad00[8];
-    void *mPtr08; // 0x08
-};
-
-void func_001FC4A0(UnkObj1FC4A0 *arg0, int *arg1)
-{
-    func_0020B298(arg0->mPtr08, *arg1);
-}
-
-struct UnkSub1FDD20
-{
-    char pad00[8];
-    int mField08; // 0x08
-};
-
-struct UnkObj1FDD20_B
-{
-    char pad00[0x40];
-    UnkSub1FDD20 *mPtr40; // 0x40
-};
-
-void func_001FDD20(UnkObj1FDD20_B *arg0)
-{
-    UnkSub1FDD20 *sub = arg0->mPtr40;
-    if (sub != 0)
-    {
-        sub->mField08 = 0;
-        arg0->mPtr40 = 0;
-    }
-}
-
-struct UnkVec1FE8F8
-{
-    int mCap; // 0x00
-    int mLen; // 0x04
-    void **mPtr; // 0x08
-    void *mInline[1]; // 0x0C
-};
-
-UnkVec1FE8F8 *func_001FE8F8(UnkVec1FE8F8 *arg0)
-{
-    arg0->mCap = 0x10;
-    arg0->mPtr = arg0->mInline;
-    arg0->mLen = 0;
-    return arg0;
-}
-
-UnkVec1FE8F8 *func_001FE918(UnkVec1FE8F8 *arg0)
-{
-    arg0->mCap = 0x100;
-    arg0->mPtr = arg0->mInline;
-    arg0->mLen = 0;
-    return arg0;
-}
-
-struct UnkFC320
-{
-    char pad00[0x38];
-    int mField38;
-    int mField3C;
-
-    void Set1FD320(int a, int b); // 0x001FD320
-};
-
-void UnkFC320::Set1FD320(int a, int b)
-{
-    mField38 = a;
-    mField3C = b;
-}
-
-struct UnkCore1FD010
-{
-    char pad00[0xAC];
-    f32 mFieldAC;
-    char padB0[0x10];
-    IVP_U_Float_Point mVecC0;
-};
-
-void func_001D41A8(void *); // 0x001D41A8
-void func_001D4188(void *, char *); // 0x001D4188
-
-struct UnkObj1FC600
-{
-    char pad00[0x8];
-    unsigned short *mField08; // 0x08
-};
-
-unsigned short func_001FC600(UnkObj1FC600 *arg0)
-{
-    return arg0->mField08[8];
-}
-
-struct UnkObj1FCDC8
-{
-    int mField00; // 0x00
-    f32 mField04; // 0x04
-    int mField08; // 0x08
-    f32 mField0C; // 0x0C
-    f32 mField10; // 0x10
-    f32 mField14; // 0x14
-    f32 mField18; // 0x18
-    f32 mField1C; // 0x1C
-};
-
-struct UnkObj1FD168
-{
-    char pad00[0x8];
-    f32 mField08; // 0x08
-};
-
-void func_001FD168(UnkObj1FD168 *arg0, f32 arg1)
-{
-    arg0->mField08 = arg1;
-}
-
-f32 func_00201CC8(UnkObj1FCDC8 *arg0)
-{
-    return arg0->mField1C;
-}
-
-f32 func_00201CD0(UnkObj1FCDC8 *arg0)
-{
-    return arg0->mField1C;
-}
-
-int func_00201D50(UnkObj1FCDC8 *arg0)
-{
-    return *(int *)&arg0->mField1C;
-}
-
-struct UnkObj1FDA48
-{
-    char pad00[0x4];
-    int mField04; // 0x04
-    int mField08; // 0x08
-    int *mField0C; // 0x0C
-};
-
-void func_001FDA48(UnkObj1FDA48 *arg0)
-{
-    arg0->mField04 = arg0->mField04 - 1;
-}
-
-int func_001FDA58(UnkObj1FDA48 *arg0, int arg1)
-{
-    return arg0->mField08 + arg1 * 0x70;
-}
-
 int func_001FDB70(UnkObj1FDA48 *arg0)
 {
     return arg0->mField04;
@@ -362,135 +627,60 @@ int func_001FDB80(UnkObj1FDA48 *arg0)
     return arg0->mField0C[0x27];
 }
 
-int func_001FEEB0(UnkObj1FDA48 *arg0)
-{
-    return arg0->mField04;
-}
-
-void func_001FE9B8(UnkObj1FDA48 *arg0, int arg1)
-{
-    if (!(arg0->mField08 & 3))
-    {
-        arg0->mField04 = arg1;
-    }
-}
-
-void func_0020D0B0(void *); // 0x0020D0B0
-
-struct UnkVec20D0B0
-{
-    unsigned short mCap; // 0x00
-    unsigned short mCount; // 0x02
-    int *mData; // 0x04
-};
-
-struct UnkObj1FD4A8
-{
-    char pad00[0xC];
-    UnkVec20D0B0 mVecC; // 0x0C
-};
-
-void func_001FD4A8(UnkObj1FD4A8 *arg0, int arg1)
-{
-    UnkVec20D0B0 *v = &arg0->mVecC;
-    if (v->mCount >= v->mCap)
-    {
-        func_0020D0B0(v);
-    }
-    v->mData[v->mCount] = arg1;
-    v->mCount = v->mCount + 1;
-}
-
-struct UnkObj1FD5F8
-{
-    char pad00[0x4];
-    UnkVec20D0B0 mVec4; // 0x04
-};
-
-void func_001FD5F8(UnkObj1FD5F8 *arg0, int arg1)
-{
-    UnkVec20D0B0 *v = &arg0->mVec4;
-    if (v->mCount >= v->mCap)
-    {
-        func_0020D0B0(v);
-    }
-    v->mData[v->mCount] = arg1;
-    v->mCount = v->mCount + 1;
-}
-
-extern char data_002ABC58[];
-extern char data_002ABC40[];
-extern char data_002ABEB8[];
-extern char data_002ABE78[];
-extern char data_002ABDA8[];
-extern char data_002AC008[];
-extern char data_002AC118[];
-
-struct UnkObj1FBBB0
-{
-    char pad00[0x4];
-    void *mVtbl04; // 0x04
-};
-
-UnkObj1FBBB0 *func_001FBBB0(UnkObj1FBBB0 *arg0)
-{
-    arg0->mVtbl04 = data_002ABC58;
-    return arg0;
-}
-
-UnkObj1FBBB0 *func_001FBC50(UnkObj1FBBB0 *arg0)
-{
-    arg0->mVtbl04 = data_002ABC40;
-    return arg0;
-}
-
-struct UnkObj1FCE20
-{
-    int mField00; // 0x00
-    f32 mField04; // 0x04
-    int mField08; // 0x08
-    f32 mField0C; // 0x0C
-    void *mVtbl10; // 0x10
-};
-
-UnkObj1FCE20 *func_001FCE20(UnkObj1FCE20 *arg0, int arg1)
-{
-    arg0->mVtbl10 = data_002ABDA8;
-    arg0->mField00 = arg1;
-    arg0->mField04 = 2000.0f;
-    arg0->mField0C = 1.5707964f;
-    arg0->mField08 = 0x11170;
-    return arg0;
-}
-
-struct UnkObj1FDC48Inner
-{
-    char pad00[0x4];
-    int mField04; // 0x04
-};
-
-struct UnkObj1FDC48
-{
-    char pad00[0x8];
-    UnkObj1FDC48Inner *mField08; // 0x08
-};
-
 void func_001FDC48(UnkObj1FDC48 *arg0)
 {
     UnkObj1FDC48Inner *p = arg0->mField08;
     p->mField04 = p->mField04 - 1;
 }
 
-struct UnkObj1FE0B0
+int func_001FDD18(int arg0)
 {
-    char pad00[0x4];
-    int mField04; // 0x04
-    void *mVtbl08; // 0x08
-    int mField0C; // 0x0C
-    char pad10[0x4];
-    f32 mField14; // 0x14
-    int mField18; // 0x18
-};
+    return arg0;
+}
+
+void func_001FDD20(UnkObj1FDD20_B *arg0)
+{
+    UnkSub1FDD20 *sub = arg0->mPtr40;
+    if (sub != 0)
+    {
+        sub->mField08 = 0;
+        arg0->mPtr40 = 0;
+    }
+}
+
+UnkObj1FDE10 *func_001FDE10(UnkObj1FDE10 *arg0, int arg1)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_0020A080(0x70, arg1);
+    arg0->mField04 = 0;
+    return arg0;
+}
+
+#ifdef NON_MATCHING
+// 1/41 diffs at 0x001FDE50: addu $v0, $a1, $v0 vs $v0, $a1 operand order
+void func_001FDE50(UnkObj1FDE50 *arg0, int flags)
+{
+    int i;
+    for (i = 0; i < arg0->mCount00; i++)
+    {
+        UnkSub1FDE50_8 *p = arg0->mArr08[i].mSub08;
+        if (p != 0 && p->mSub40 != 0)
+        {
+            p->mSub40->mField08 = 0;
+            p->mSub40 = 0;
+        }
+    }
+    if (arg0->mArr08 != 0)
+    {
+        ActionFree20A0E8(arg0->mArr08);
+        arg0->mArr08 = 0;
+    }
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+#endif
 
 UnkObj1FE0B0 *func_001FE0B0(UnkObj1FE0B0 *arg0)
 {
@@ -515,262 +705,86 @@ void **func_001FE6C8(void **arg0)
     return arg0;
 }
 
+UnkVec1FE8F8 *func_001FE8F8(UnkVec1FE8F8 *arg0)
+{
+    arg0->mCap = 0x10;
+    arg0->mPtr = arg0->mInline;
+    arg0->mLen = 0;
+    return arg0;
+}
+
+UnkVec1FE8F8 *func_001FE918(UnkVec1FE8F8 *arg0)
+{
+    arg0->mCap = 0x100;
+    arg0->mPtr = arg0->mInline;
+    arg0->mLen = 0;
+    return arg0;
+}
+
+void func_001FE9B8(UnkObj1FDA48 *arg0, int arg1)
+{
+    if (!(arg0->mField08 & 3))
+    {
+        arg0->mField04 = arg1;
+    }
+}
+
+int UnkObj1FE830::GetField4() { return mField4; }
+
+void func_001FEA10(void **arg0, int arg1)
+{
+    if (*arg0 != 0)
+    {
+        ActionFree20A0E8(*arg0);
+        *arg0 = 0;
+    }
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+void func_001FEA68(void **arg0, int arg1)
+{
+    if (*arg0 != 0)
+    {
+        ActionFree20A0E8(*arg0);
+        *arg0 = 0;
+    }
+    *arg0 = func_0020CD70(arg1);
+}
+
+void func_001FEB50(void **arg0, int arg1)
+{
+    if (*arg0 != 0)
+    {
+        ActionFree20A0E8(*arg0);
+        *arg0 = 0;
+    }
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+int func_001FEEB0(UnkObj1FDA48 *arg0)
+{
+    return arg0->mField04;
+}
+
 void **func_001FF170(void **arg0)
 {
     *arg0 = data_002AC118;
     return arg0;
 }
 
-void *func_0020A080(int, int); // 0x0020A080
-
-struct UnkObj1FDE10
+f32 func_00201CC8(UnkObj1FCDC8 *arg0)
 {
-    int mField00; // 0x00
-    int mField04; // 0x04
-    void *mField08; // 0x08
-};
-
-UnkObj1FDE10 *func_001FDE10(UnkObj1FDE10 *arg0, int arg1)
-{
-    arg0->mField00 = arg1;
-    arg0->mField08 = func_0020A080(0x70, arg1);
-    arg0->mField04 = 0;
-    return arg0;
+    return arg0->mField1C;
 }
 
-void func_0020A0E8(void *); // 0x0020A0E8
-
-struct UnkObj1FD2C8
+f32 func_00201CD0(UnkObj1FCDC8 *arg0)
 {
-    char pad00[0x30];
-    void *mField30; // 0x30
-};
-
-void func_001FD2C8(UnkObj1FD2C8 *arg0, int arg1)
-{
-    void *p = func_0020CD70(arg1);
-    if (p != 0)
-    {
-        if (arg0->mField30 != 0)
-        {
-            func_0020A0E8(arg0->mField30);
-            arg0->mField30 = 0;
-        }
-        arg0->mField30 = p;
-    }
+    return arg0->mField1C;
 }
 
-struct UnkObj1FD248
+int func_00201D50(UnkObj1FCDC8 *arg0)
 {
-    char pad00[0x8];
-    int mField08; // 0x08
-    f32 *mField0C; // 0x0C
-};
-
-void func_001FD248(UnkObj1FD248 *arg0, f32 arg1)
-{
-    if (arg0->mField0C != 0)
-    {
-        int i;
-        for (i = 0; i < arg0->mField08 - 1; i++)
-        {
-            arg0->mField0C[i] = arg0->mField0C[i + 1];
-        }
-        arg0->mField0C[i] = arg1;
-    }
+    return *(int *)&arg0->mField1C;
 }
-
-struct UnkObj1FD1E0
-{
-    char pad00[0x8];
-    int mField08; // 0x08
-    int *mField0C; // 0x0C
-};
-
-void func_001FD1E0(UnkObj1FD1E0 *arg0, int arg1)
-{
-    if (arg0->mField0C != 0)
-    {
-        int i;
-        for (i = 0; i < arg0->mField08 - 1; i++)
-        {
-            arg0->mField0C[i] = arg0->mField0C[i + 1];
-        }
-        arg0->mField0C[i] = arg1;
-    }
-}
-
-int func_0020AD18(int, f32);
-int func_0020AD18_3(int, int *, f32) __asm__("func_0020AD18__Fif");
-void func_0020B298(int, int) __asm__("func_0020B298__FPvi");
-void func_001FC458(void *arg0, int *arg1, void *arg2)
-{
-    *arg1 = func_0020AD18(*(int *)((char *)arg0 + 8),
-        ((*(f32 *)arg2 - *(f32 *)((char *)arg0 + 0x14)) + *(f32 *)((char *)arg2 + 4)) - *(f32 *)((char *)arg0 + 0x18));
-}
-
-void func_001FC4C0(void *arg0, int *arg1, void *arg2)
-{
-    f32 v = ((*(f32 *)arg2 - *(f32 *)((char *)arg0 + 0x14)) + *(f32 *)((char *)arg2 + 4)) - *(f32 *)((char *)arg0 + 0x18);
-    int a = *(int *)((char *)arg0 + 8);
-    func_0020B298(a, *arg1);
-    *arg1 = func_0020AD18_3(*(int *)((char *)arg0 + 8), arg1, v);
-}
-
-extern "C" void __builtin_delete(void *);
-
-struct UnkVec1FD7A8
-{
-    s16 mCap00;
-    s16 mCount02;
-    void **mData04;
-};
-
-struct UnkObj1FD7A8
-{
-    int mField00;
-    UnkVec1FD7A8 mVec04;
-    UnkVec1FD7A8 mVec0C;
-    char mInline14[8];
-};
-
-static inline void FreeVec1FD7A8(UnkVec1FD7A8 *v, void *inlineBuf)
-{
-    if (v->mData04 != inlineBuf)
-    {
-        if (v->mData04 != 0)
-            func_0020A0E8(v->mData04);
-        v->mData04 = 0;
-        v->mCap00 = 0;
-    }
-    v->mCount02 = 0;
-}
-
-void func_001FD7A8(UnkObj1FD7A8 *arg0, int flags)
-{
-    FreeVec1FD7A8(&arg0->mVec0C, arg0->mInline14);
-    FreeVec1FD7A8(&arg0->mVec04, &arg0->mVec0C);
-    if (flags & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-
-struct UnkElem1FD388_4
-{
-    virtual void Slot1(int *) = 0;
-};
-
-struct UnkObj1FD388
-{
-    int mField00;
-    UnkVec1FD7A8 mVec04;
-    UnkVec1FD7A8 mVec0C;
-    char mInline14[4];
-    int mField18;
-};
-
-#ifdef NON_MATCHING
-// 11/57 diffs at 0x001FD388: $s3/$s4 register swap on loop index vs mVec04
-void func_001FD388(UnkObj1FD388 *arg0)
-{
-    if (arg0->mField00 != 0 && arg0->mField18 == 0)
-    {
-        UnkVec1FD7A8 *v1 = &arg0->mVec04;
-        int i;
-        for (i = 0; i < (int)(u16)v1->mCount02; i++)
-        {
-            UnkElem1FD388_4 *s1 = (UnkElem1FD388_4 *)v1->mData04[i];
-            UnkVec1FD7A8 *v2 = &arg0->mVec0C;
-            int j;
-            for (j = 0; j < (int)(u16)v2->mCount02; j++)
-            {
-                int *a1 = (int *)v2->mData04[j];
-                if (*a1 != 0)
-                {
-                    s1->Slot1(a1);
-                }
-            }
-        }
-    }
-}
-#endif
-
-struct UnkSub1FDE50_40
-{
-    int mField00;
-    int mField04;
-    void *mField08;
-};
-
-struct UnkSub1FDE50_8
-{
-    char pad_00[0x40];
-    UnkSub1FDE50_40 *mSub40;
-};
-
-struct UnkElem1FDE50
-{
-    char pad_00[0x8];
-    UnkSub1FDE50_8 *mSub08;
-    char pad_0C[0x64];
-};
-
-struct UnkObj1FDE50
-{
-    int mCount00;
-    int mField04;
-    UnkElem1FDE50 *mArr08;
-};
-
-#ifdef NON_MATCHING
-// 1/41 diffs at 0x001FDE50: addu $v0, $a1, $v0 vs $v0, $a1 operand order
-void func_001FDE50(UnkObj1FDE50 *arg0, int flags)
-{
-    int i;
-    for (i = 0; i < arg0->mCount00; i++)
-    {
-        UnkSub1FDE50_8 *p = arg0->mArr08[i].mSub08;
-        if (p != 0 && p->mSub40 != 0)
-        {
-            p->mSub40->mField08 = 0;
-            p->mSub40 = 0;
-        }
-    }
-    if (arg0->mArr08 != 0)
-    {
-        func_0020A0E8(arg0->mArr08);
-        arg0->mArr08 = 0;
-    }
-    if (flags & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-#endif
-
-extern "C" void *memset(void *, int, unsigned int);
-extern "C" void *__builtin_new(unsigned int);
-int func_0020B198(void *, int);
-extern char _vt$26IVP_Event_Manager_Standard[];
-
-#ifdef NON_MATCHING
-// 2/37 diffs at 0x001FC338: scheduler swaps sw $v0, 0x4($s0) and sw $zero, 0x0($v0)
-void *func_001FC338(char *arg0)
-{
-    int sp0[2];
-    memset(arg0, 0, 0x1C);
-    char *v0 = (char *)__builtin_new(8);
-    *(int *)(v0 + 0) = 0;
-    *(void **)(v0 + 4) = _vt$26IVP_Event_Manager_Standard;
-    *(void **)(arg0 + 4) = v0;
-    *(int *)(arg0 + 8) = func_0020B198(__builtin_new(0x14), 0x10);
-    int *v1 = (int *)__builtin_new(8);
-    *(void **)(v1 + 1) = data_002ABC40;
-    *(void **)(arg0 + 0xC) = v1;
-    sp0[0] = 0;
-    sp0[1] = 0;
-    func_001FC458(arg0, v1, sp0);
-    return arg0;
-}
-#endif

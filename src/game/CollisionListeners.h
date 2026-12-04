@@ -318,6 +318,14 @@ struct MarAct
     int mField14;
     int mField18;      // 0x18
     int mField1C;      // 0x1C
+    class MarActCL *mCL20; // 0x20
+    int mField24;      // 0x24
+    int mField28;      // 0x28
+    Vec3f mPos2C;      // 0x2C
+    f32 mField38;      // 0x38
+    f32 mField3C;      // 0x3C
+    f32 mField40;      // 0x40
+    f32 mField44;      // 0x44
 };
 
 // Owner of a LunActCL (name inferred from the listener's RTTI name; no RTTI of its own).

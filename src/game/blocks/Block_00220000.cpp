@@ -94,7 +94,7 @@ int func_002233D0(UnkObj2233D0 *a) { return a->mField14; }
 extern "C" void *__builtin_new(unsigned int);
 extern "C" void *__builtin_vec_new(unsigned int);
 extern "C" void __builtin_delete(void *);
-void func_0020A0E8(void *); // 0x0020A0E8
+void ActionFree20A0E8(void *); // 0x0020A0E8
 struct IVP_Controller;
 void func_001FA148(IVP_Controller *, void *); // 0x001FA148
 void func_0020DF10(void *, void *, void *, int); // 0x0020DF10
@@ -189,7 +189,7 @@ void func_002232B0(UnkObj2232B0 *arg0, int flags)
     {
         if (arg0->mArr00[i] != 0)
         {
-            func_0020A0E8(arg0->mArr00[i]);
+            ActionFree20A0E8(arg0->mArr00[i]);
             arg0->mArr00[i] = 0;
         }
     }
@@ -197,18 +197,18 @@ void func_002232B0(UnkObj2232B0 *arg0, int flags)
     {
         if (arg0->mArr04[i] != 0)
         {
-            func_0020A0E8(arg0->mArr04[i]);
+            ActionFree20A0E8(arg0->mArr04[i]);
             arg0->mArr04[i] = 0;
         }
     }
     if (arg0->mArr00 != 0)
     {
-        func_0020A0E8(arg0->mArr00);
+        ActionFree20A0E8(arg0->mArr00);
         arg0->mArr00 = 0;
     }
     if (arg0->mArr04 != 0)
     {
-        func_0020A0E8(arg0->mArr04);
+        ActionFree20A0E8(arg0->mArr04);
         arg0->mArr04 = 0;
     }
     if (flags & 1)
@@ -263,7 +263,7 @@ void func_0020E130(int, void *);
 void func_001FA170(IVP_Controller *, void *);
 extern char _vt$14IVP_Controller[];
 
-void func_00221240(char *arg0, int arg1)
+void IVP_Controller_Buoyancy_Slot7_00221240(char *arg0, int arg1)
 {
     *(void **)arg0 = _vt$23IVP_Controller_Buoyancy;
     char *p28 = *(char **)(arg0 + 0x28);
@@ -288,3 +288,101 @@ void func_00221240(char *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+extern "C" void *memset(void *, int, unsigned int); // 0x0022F50C
+
+struct UnkObj2225A8
+{
+    f32 mField00;
+    f32 mField04;
+    f32 mField08;
+    f32 mField0C;
+    Vec3f mVec10;
+    char pad_1C[4];
+    f32 mField20;
+    char pad_24[0xC];
+    f32 mField30;
+    f32 mField34;
+    f32 mField38;
+    f32 mField3C;
+    f32 mField40;
+};
+
+#ifdef NON_MATCHING
+// 28/44 diffs (store scheduling of Vec3f and float constants)
+UnkObj2225A8 *func_002225A8(UnkObj2225A8 *arg0)
+{
+    memset(arg0, 0, 0x30);
+    Vec3f *v = &arg0->mVec10;
+    arg0->mVec10.x = 1000000.0f;
+    v->z = 1000000.0f;
+    v->y = 1000000.0f;
+    arg0->mField20 = 1000000.0f;
+    arg0->mField08 = 0.8f;
+    arg0->mField0C = 1.0f;
+    arg0->mField34 = 1.5707964f;
+    arg0->mField38 = 10.0f;
+    arg0->mField3C = 1e20f;
+    arg0->mField40 = 5.0f;
+    do
+    {
+        arg0->mField00 = 0.8f;
+        arg0->mField04 = 1.0f;
+        arg0->mField30 = 10.0f;
+    } while (0);
+    return arg0;
+}
+#endif
+
+struct UnkObj220938
+{
+    int mField00;
+    f32 mField04;
+    f32 mField08;
+    f32 mField0C;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+    f32 mField1C;
+    f32 mField20;
+    int mField24;
+    int mField28;
+    int mField2C;
+    int mField30;
+    int mField34;
+    f32 mField38;
+    f32 mField3C;
+    f32 mField40;
+    f32 mField44;
+    int mField48;
+};
+
+#ifdef NON_MATCHING
+// 16/43 diffs (float constant scheduling in constructor)
+UnkObj220938 *func_00220938(UnkObj220938 *arg0)
+{
+    arg0->mField08 = 0.1f;
+    arg0->mField0C = 0.05f;
+    arg0->mField04 = 0.3f;
+    arg0->mField14 = 1e-10f;
+    arg0->mField20 = 2.0f;
+    arg0->mField28 = 10;
+    arg0->mField2C = 15;
+    arg0->mField40 = 1.0f;
+    arg0->mField44 = 0.01f;
+    arg0->mField48 = 1;
+    do
+    {
+        arg0->mField00 = 0;
+        arg0->mField10 = 1.0f;
+        arg0->mField1C = 0.01f;
+        arg0->mField18 = 0.01f;
+        arg0->mField24 = 0;
+        arg0->mField30 = 1;
+        arg0->mField34 = 1;
+        arg0->mField38 = 1.0f;
+        arg0->mField3C = 1.0f;
+    } while (0);
+    return arg0;
+}
+#endif

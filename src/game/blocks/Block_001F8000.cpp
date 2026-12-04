@@ -1,26 +1,6 @@
 #include "common/types.h"
+
 #include "common/libc.h"
-
-// Functions of 0x001F8000..0x001FBFFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
-
-// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
-// are literals, variables are data_<addr> in config/symbols.txt.
-
-u8 func_001F9860(u8 *arg0)
-{
-    return *arg0;
-}
-
-void func_001F9868(s8 *arg0, s8 arg1)
-{
-    *arg0 = arg1;
-}
-
-void func_001F98B0()
-{
-
-}
 
 #include "game/Controllers.h"
 
@@ -39,41 +19,7 @@ extern "C" void func_001F9FC8(void *, UnkIVP1F9FC8 *arg1)
     func_001F7B18(arg1->mField0C);
 }
 
-void func_001FA148(IVP_Controller *controller, void *core)
-{
-    func_001FA248(core, controller);
-}
-
-void func_001FA170(IVP_Controller *controller, void *core)
-{
-    func_001FA198(core, controller);
-}
-
-void func_001F97E0(int, int); // 0x001F97E0
-
-void func_001FA918()
-{
-    func_001F97E0(1, 0xFFFF);
-}
-
-void func_001FA938()
-{
-    func_001F97E0(0, 0xFFFF);
-}
-
-int func_001FBB68(int arg0)
-{
-    return arg0;
-}
-
 extern char data_002ABFC8[];
-
-void **InitZeroed1FE7F0(void **self)
-{
-    *self = data_002ABFC8;
-    memset((char *)self + 4, 0, 0xA0);
-    return self;
-}
 
 struct UnkNode1FA370
 {
@@ -81,28 +27,6 @@ struct UnkNode1FA370
     UnkNode1FA370 *mPrev04;
     UnkNode1FA370 *mNext08;
 };
-
-void ListPushFront1FA370(void *self, UnkNode1FA370 *n, UnkNode1FA370 **head)
-{
-    UnkNode1FA370 *h = *head;
-    n->mNext08 = h;
-    if (h != 0)
-        h->mPrev04 = n;
-    n->mPrev04 = 0;
-    *head = n;
-}
-
-void ListUnlink1FA3C8(void *self, UnkNode1FA370 *n, UnkNode1FA370 **head)
-{
-    UnkNode1FA370 *prev = n->mPrev04;
-    UnkNode1FA370 *next = n->mNext08;
-    if (prev != 0)
-        prev->mNext08 = next;
-    else
-        *head = next;
-    if (next != 0)
-        next->mPrev04 = prev;
-}
 
 struct UnkVec20D0B0
 {
@@ -119,17 +43,6 @@ struct UnkObj1F9E80
     UnkVec20D0B0 mVecC; // 0x0C
 };
 
-void func_001F9E80(UnkObj1F9E80 *arg0, int arg1)
-{
-    UnkVec20D0B0 *v = &arg0->mVecC;
-    if (v->mCount >= v->mCap)
-    {
-        func_0020D0B0(v);
-    }
-    v->mData[v->mCount] = arg1;
-    v->mCount = v->mCount + 1;
-}
-
 struct UnkObj1FA248
 {
     char pad00[0x160];
@@ -137,20 +50,6 @@ struct UnkObj1FA248
     char pad168[0x4];
     int mField16C; // 0x16C
 };
-
-void func_001F89E8(int, void *, int); // 0x001F89E8
-
-void func_001FA248(UnkObj1FA248 *arg0, int arg1)
-{
-    UnkVec20D0B0 *v = &arg0->mVec160;
-    if (v->mCount >= v->mCap)
-    {
-        func_0020D0B0(v);
-    }
-    v->mData[v->mCount] = arg1;
-    v->mCount = v->mCount + 1;
-    func_001F89E8(arg0->mField16C, arg0, arg1);
-}
 
 struct UnkArr1FA2C8
 {
@@ -163,16 +62,6 @@ struct UnkObj1FA2C8
     char pad00[0x1C];
     UnkArr1FA2C8 mArr1C; // 0x1C
 };
-
-void func_001FA2C8(UnkObj1FA2C8 *arg0, int arg1, int arg2)
-{
-    UnkArr1FA2C8 *s = &arg0->mArr1C;
-    int *p = s->mData;
-    int a = p[arg2];
-    int b = p[arg1];
-    p[arg1] = a;
-    s->mData[arg2] = b;
-}
 
 struct UnkNode1FA390
 {
@@ -190,33 +79,6 @@ struct UnkObj1FA390
     UnkNode1FA390 *mHead1A4; // 0x1A4
 };
 
-void func_001FA390(UnkObj1FA390 *arg0, UnkNode1FA390 *arg1)
-{
-    int k = arg1->mKind00;
-    UnkNode1FA390 **slot = (k < 8) ? &arg0->mHead14 : &arg0->mHead1A4;
-    UnkNode1FA390 *h = *slot;
-    arg1->mNext08 = h;
-    if (h != 0)
-    {
-        h->mPrev04 = arg1;
-    }
-    arg1->mPrev04 = 0;
-    *slot = arg1;
-}
-
-int func_001F9F80(UnkObj1F9E80 *arg0, int arg1)
-{
-    UnkVec20D0B0 *v = &arg0->mVecC;
-    int i = v->mCount - 1;
-    while (i >= 0)
-    {
-        if (v->mData[i] == arg1)
-            return 1;
-        i--;
-    }
-    return 0;
-}
-
 struct UnkPtrVec1F99A8
 {
     unsigned short mCap; // 0x00
@@ -229,19 +91,6 @@ struct UnkObj1F99A8
     char pad00[0x1C];
     UnkPtrVec1F99A8 mVec1C; // 0x1C
 };
-
-int func_001F99A8(UnkObj1F99A8 *arg0, int arg1)
-{
-    UnkPtrVec1F99A8 *v = &arg0->mVec1C;
-    int i = v->mCount - 1;
-    while (i >= 0)
-    {
-        if (*v->mData[i] == arg1)
-            return 1;
-        i--;
-    }
-    return 0;
-}
 
 void func_00205D80(void *, f32); // 0x00205D80
 
@@ -260,32 +109,11 @@ struct UnkObj1FB3A0
     f32 mField104; // 0x104
 };
 
-void func_001FB3A0(UnkObj1FB3A0 *arg0)
-{
-    arg0->mFieldF0 = arg0->mFieldE4;
-    arg0->mField100 = arg0->mFieldE8;
-    arg0->mField104 = arg0->mFieldF8;
-    func_00205D80(&arg0->mFieldE0, 1e-10f);
-}
-
 void func_001D9AD8(void *); // 0x001D9AD8
-
-#ifdef NON_MATCHING
-// 0x001FA538: 0x001FA538: matches except the vector pointer is copied into s1 after the prologue (game adds 0xC into a0 first); loop forms tried
-void func_001FA538(UnkObj1F9E80 *arg0)
-{
-    UnkVec20D0B0 *v = &arg0->mVecC;
-    int i = v->mCount - 1;
-    while (i >= 0)
-    {
-        func_001D9AD8((void *)v->mData[i]);
-        i--;
-    }
-}
-#endif
 
 void func_001FA430(int, int); // 0x001FA430
 struct UnkObj1F9E80;
+
 void func_001FA538(UnkObj1F9E80 *); // 0x001FA538
 
 struct UnkSub1FA0D0_10
@@ -321,25 +149,91 @@ struct UnkObj1FA0D0
     virtual UnkSub1FA0D0_V *GetVec() = 0;
 };
 
-void func_001FA0D0(int unused, UnkObj1FA0D0 *arg1)
+void func_001FA3F0(int, int);
+
+void ActionFree20A0E8(void *); // 0x0020A0E8
+void __builtin_delete(void *);
+
+struct IntVec1F9C60
 {
-    UnkSub1FA0D0_V *v = arg1->GetVec();
-    int n = v->mCount02;
-    if (n > 0)
-    {
-        UnkSub1FA0D0_A0 *a0 = v->mArr04[0]->mSub16C;
-        if (a0->mField00 >= 8)
-        {
-            func_001FA430((int)a0, (*a0->mSub10)->mField0C);
-        }
-        else
-        {
-            func_001FA538((UnkObj1F9E80 *)a0);
-        }
-    }
+    s16 mCap00;
+    s16 mCount02;
+    void **mElems04;
+};
+
+struct Elem1F9C60
+{
+    int mField00;
+    IntVec1F9C60 mVec04;
+};
+
+// Functions of 0x001F8000..0x001FBFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+u8 func_001F9860(u8 *arg0)
+{
+    return *arg0;
 }
 
-void func_001FA3F0(int, int);
+void func_001F9868(s8 *arg0, s8 arg1)
+{
+    *arg0 = arg1;
+}
+
+void Nop1F98B0()
+{
+
+}
+
+int func_001F99A8(UnkObj1F99A8 *arg0, int arg1)
+{
+    UnkPtrVec1F99A8 *v = &arg0->mVec1C;
+    int i = v->mCount - 1;
+    while (i >= 0)
+    {
+        if (*v->mData[i] == arg1)
+            return 1;
+        i--;
+    }
+    return 0;
+}
+
+#ifdef NON_MATCHING
+// 51/55 diffs (saved register assignment $s3/$s4 around inline IntVec1F9C60::clear)
+void func_001F9C60(char *arg0)
+{
+    IntVec1F9C60 *v = (IntVec1F9C60 *)(arg0 + 0x1C);
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+    {
+        Elem1F9C60 *elem = (Elem1F9C60 *)v->mElems04[i];
+        if (elem != 0)
+        {
+            IntVec1F9C60 *ev = &elem->mVec04;
+            if (ev->mElems04 != (void **)((char *)elem + 0xC))
+            {
+                if (ev->mElems04 != 0)
+                    ActionFree20A0E8(ev->mElems04);
+                ev->mElems04 = 0;
+                ev->mCap00 = 0;
+            }
+            ev->mCount02 = 0;
+            __builtin_delete(elem);
+        }
+    }
+    IntVec1F9C60 *v2 = (IntVec1F9C60 *)(arg0 + 0x1C);
+    if (v2->mElems04 != (void **)(arg0 + 0x24))
+    {
+        if (v2->mElems04 != 0)
+            ActionFree20A0E8(v2->mElems04);
+        v2->mElems04 = 0;
+        v2->mCap00 = 0;
+    }
+    v2->mCount02 = 0;
+}
+#endif
 
 #ifdef NON_MATCHING
 // 30/38 diffs at 0x001F9D48: arr = arg1 + 0xC passed via $a0 before $s2
@@ -362,3 +256,161 @@ void func_001F9D48(int arg0, char *arg1)
     func_001FA3F0(*(int *)(v1 + 8), (int)arg1);
 }
 #endif
+
+void func_001F9E80(UnkObj1F9E80 *arg0, int arg1)
+{
+    UnkVec20D0B0 *v = &arg0->mVecC;
+    if (v->mCount >= v->mCap)
+    {
+        func_0020D0B0(v);
+    }
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+}
+
+int func_001F9F80(UnkObj1F9E80 *arg0, int arg1)
+{
+    UnkVec20D0B0 *v = &arg0->mVecC;
+    int i = v->mCount - 1;
+    while (i >= 0)
+    {
+        if (v->mData[i] == arg1)
+            return 1;
+        i--;
+    }
+    return 0;
+}
+
+void func_001FA0D0(int unused, UnkObj1FA0D0 *arg1)
+{
+    UnkSub1FA0D0_V *v = arg1->GetVec();
+    int n = v->mCount02;
+    if (n > 0)
+    {
+        UnkSub1FA0D0_A0 *a0 = v->mArr04[0]->mSub16C;
+        if (a0->mField00 >= 8)
+        {
+            func_001FA430((int)a0, (*a0->mSub10)->mField0C);
+        }
+        else
+        {
+            func_001FA538((UnkObj1F9E80 *)a0);
+        }
+    }
+}
+
+void func_001FA148(IVP_Controller *controller, void *core)
+{
+    func_001FA248(core, controller);
+}
+
+void func_001FA170(IVP_Controller *controller, void *core)
+{
+    func_001FA198(core, controller);
+}
+
+void func_001F89E8(int, void *, int); // 0x001F89E8
+
+void func_001FA248(UnkObj1FA248 *arg0, int arg1)
+{
+    UnkVec20D0B0 *v = &arg0->mVec160;
+    if (v->mCount >= v->mCap)
+    {
+        func_0020D0B0(v);
+    }
+    v->mData[v->mCount] = arg1;
+    v->mCount = v->mCount + 1;
+    func_001F89E8(arg0->mField16C, arg0, arg1);
+}
+
+void func_001FA2C8(UnkObj1FA2C8 *arg0, int arg1, int arg2)
+{
+    UnkArr1FA2C8 *s = &arg0->mArr1C;
+    int *p = s->mData;
+    int a = p[arg2];
+    int b = p[arg1];
+    p[arg1] = a;
+    s->mData[arg2] = b;
+}
+
+void ListPushFront1FA370(void *self, UnkNode1FA370 *n, UnkNode1FA370 **head)
+{
+    UnkNode1FA370 *h = *head;
+    n->mNext08 = h;
+    if (h != 0)
+        h->mPrev04 = n;
+    n->mPrev04 = 0;
+    *head = n;
+}
+
+void func_001FA390(UnkObj1FA390 *arg0, UnkNode1FA390 *arg1)
+{
+    int k = arg1->mKind00;
+    UnkNode1FA390 **slot = (k < 8) ? &arg0->mHead14 : &arg0->mHead1A4;
+    UnkNode1FA390 *h = *slot;
+    arg1->mNext08 = h;
+    if (h != 0)
+    {
+        h->mPrev04 = arg1;
+    }
+    arg1->mPrev04 = 0;
+    *slot = arg1;
+}
+
+void ListUnlink1FA3C8(void *self, UnkNode1FA370 *n, UnkNode1FA370 **head)
+{
+    UnkNode1FA370 *prev = n->mPrev04;
+    UnkNode1FA370 *next = n->mNext08;
+    if (prev != 0)
+        prev->mNext08 = next;
+    else
+        *head = next;
+    if (next != 0)
+        next->mPrev04 = prev;
+}
+
+#ifdef NON_MATCHING
+// 0x001FA538: 0x001FA538: matches except the vector pointer is copied into s1 after the prologue (game adds 0xC into a0 first); loop forms tried
+void func_001FA538(UnkObj1F9E80 *arg0)
+{
+    UnkVec20D0B0 *v = &arg0->mVecC;
+    int i = v->mCount - 1;
+    while (i >= 0)
+    {
+        func_001D9AD8((void *)v->mData[i]);
+        i--;
+    }
+}
+#endif
+
+void func_001F97E0(int, int); // 0x001F97E0
+
+void func_001FA918()
+{
+    func_001F97E0(1, 0xFFFF);
+}
+
+void func_001FA938()
+{
+    func_001F97E0(0, 0xFFFF);
+}
+
+void func_001FB3A0(UnkObj1FB3A0 *arg0)
+{
+    arg0->mFieldF0 = arg0->mFieldE4;
+    arg0->mField100 = arg0->mFieldE8;
+    arg0->mField104 = arg0->mFieldF8;
+    func_00205D80(&arg0->mFieldE0, 1e-10f);
+}
+
+int func_001FBB68(int arg0)
+{
+    return arg0;
+}
+
+void **InitZeroed1FE7F0(void **self)
+{
+    *self = data_002ABFC8;
+    memset((char *)self + 4, 0, 0xA0);
+    return self;
+}

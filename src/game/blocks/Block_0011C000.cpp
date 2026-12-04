@@ -4,8 +4,9 @@
 // Names are address based; move each function to its file once its TU is identified.
 
 struct EnvObj;
+
 void PhysicsRelease1F3A70(void *); // 0x001F3A70
-void func_00191E40(void *);        // 0x00191E40
+void ActionMemFree191E40(void *);        // 0x00191E40
 void EnvObjCleanup14FB70(EnvObj *); // 0x0014FB70
 void MemFree1BD978(void *);        // 0x001BD978
 
@@ -27,36 +28,6 @@ struct ObjCamera
     void SetField20FromOneBased11F568(int arg1); // 0x0011F568
     void Destroy11FA48();          // 0x0011FA48
 };
-
-void ObjCamera::SetField20FromOneBased11F568(int arg1)
-{
-    mField20 = (int) (arg1 - 1);
-}
-
-void ObjCamera::Destroy11FA48()
-{
-    PhysicsRelease1F3A70(mPhysics70);
-    func_00191E40(mNode4C);
-    func_00191E40(mNode50);
-    func_00191E40(mNode54);
-    func_00191E40(mNode58);
-    EnvObjCleanup14FB70((EnvObj *)this);
-    MemFree1BD978(this);
-}
-
-int SelectNode11F650(ObjCamera *arg0)
-{
-    int f = arg0->mSelectFlags1C;
-    if (f & 2)
-        return (int)arg0->mNode50;
-    if (f & 4)
-        return (int)arg0->mNode54;
-    if (f & 0x20)
-        return (int)arg0->mNode58;
-    if (f & 0x40)
-        return (int)arg0->mNode54;
-    return (int)arg0->mNode4C;
-}
 
 #ifdef NON_MATCHING
 // 42/145 diffs at 0x0011D640: float constant regalloc ($f0/$f1/$f2) and store scheduling
@@ -163,3 +134,33 @@ void func_0011D640(void *arg0)
     *(f32 *)(base + 0x1DC) = 60.0f;
 }
 #endif
+
+void ObjCamera::SetField20FromOneBased11F568(int arg1)
+{
+    mField20 = (int) (arg1 - 1);
+}
+
+int SelectNode11F650(ObjCamera *arg0)
+{
+    int f = arg0->mSelectFlags1C;
+    if (f & 2)
+        return (int)arg0->mNode50;
+    if (f & 4)
+        return (int)arg0->mNode54;
+    if (f & 0x20)
+        return (int)arg0->mNode58;
+    if (f & 0x40)
+        return (int)arg0->mNode54;
+    return (int)arg0->mNode4C;
+}
+
+void ObjCamera::Destroy11FA48()
+{
+    PhysicsRelease1F3A70(mPhysics70);
+    ActionMemFree191E40(mNode4C);
+    ActionMemFree191E40(mNode50);
+    ActionMemFree191E40(mNode54);
+    ActionMemFree191E40(mNode58);
+    EnvObjCleanup14FB70((EnvObj *)this);
+    MemFree1BD978(this);
+}
