@@ -101,6 +101,7 @@ public:
     char mPad04[0x20];
     virtual ~IVP_U_Active_Value_Manager(); // slot 1: 0x001FF1B0 (not matched)
     virtual void Slot2();                  // slot 2: 0x00201A70, deletes the manager when mField00 is set
+    virtual void Slot3(IVP_U_Active_Float *); // slot 3
 };
 
 #endif

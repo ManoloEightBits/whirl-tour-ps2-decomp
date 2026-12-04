@@ -337,62 +337,6 @@ UnkObj204F78 *func_00204F78(UnkObj204F78 *arg0, int arg1, int arg2)
     return arg0;
 }
 
-#include "common/libc.h"
-
-struct UnkSub2040B0
-{
-    int mField00;
-    int mField04;
-    virtual void Slot0() = 0;
-    virtual int Print() = 0;
-};
-
-struct UnkObj2040B0
-{
-    char pad_00[0x24];
-    UnkSub2040B0 *mLeft24;
-    UnkSub2040B0 *mRight28;
-};
-
-int PrintActiveSub2040B0(UnkObj2040B0 *arg0)
-{
-    arg0->mLeft24->Print();
-    printf(" - ");
-    arg0->mRight28->Print();
-    return 0;
-}
-
-int PrintActiveMult2044B0(UnkObj2040B0 *arg0)
-{
-    printf("(");
-    arg0->mLeft24->Print();
-    printf(")");
-    printf(" * ");
-    printf("(");
-    arg0->mRight28->Print();
-    printf(")");
-    return 0;
-}
-
-struct UnkObj204348
-{
-    char pad_00[0x24];
-    UnkSub2040B0 *mLeft24;
-    UnkSub2040B0 *mRight28;
-    f32 mScale2C;
-};
-
-int PrintActiveAddMult204348(UnkObj204348 *arg0)
-{
-    printf("(");
-    arg0->mLeft24->Print();
-    printf(")");
-    printf(" + %g * (", (double)arg0->mScale2C);
-    arg0->mRight28->Print();
-    printf(")");
-    return 0;
-}
-
 extern "C" void __builtin_delete(void *);
 void func_0020A0E8(void *); // 0x0020A0E8
 
@@ -464,37 +408,4 @@ void func_00204BD8(UnkObj204BD8 *arg0, int flags)
     {
         __builtin_delete(arg0);
     }
-}
-
-struct UnkObj2048A8
-{
-    char pad_00[0x24];
-    UnkSub2040B0 *mField24;
-    UnkSub2040B0 *mField28;
-    UnkSub2040B0 *mField2C;
-    UnkSub2040B0 *mField30;
-};
-
-int func_002048A8(UnkObj2048A8 *arg0)
-{
-    printf("TestRange[");
-    arg0->mField28->Print();
-    printf(", ");
-    arg0->mField2C->Print();
-    printf("](");
-    arg0->mField24->Print();
-    printf(")");
-    return 0;
-}
-
-int func_00204A48(UnkObj2048A8 *arg0)
-{
-    printf("Cond[");
-    arg0->mField2C->Print();
-    printf(", ");
-    arg0->mField30->Print();
-    printf("](");
-    arg0->mField28->Print();
-    printf(")");
-    return 0;
 }

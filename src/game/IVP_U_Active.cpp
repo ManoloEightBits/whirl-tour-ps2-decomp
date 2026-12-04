@@ -405,7 +405,50 @@ void func_002003B0(IVP_U_Active_Float *arg0, int arg1)
     DtorActiveFloat2Op(arg0, arg1, data_002AC490, data_002AC4A8);
 }
 
-void func_00203ED0(void *, void *); // 0x00203ED0
+extern int data_0027B888;
+
+struct ActiveListener203ED0
+{
+    virtual void Notify(IVP_U_Active_Float *) = 0;
+};
+
+extern "C" void *__builtin_new(unsigned int);
+IVP_U_Active_Float *func_002032F8(IVP_U_Active_Float *arg0, const char *name, f32 val); // 0x002032F8
+void func_00203ED0(IVP_U_Active_Float *, void *); // 0x00203ED0
+
+void CreateDefaultActiveValues202268(void *arg0)
+{
+    IVP_U_Active_Float *nullVal = func_002032F8((IVP_U_Active_Float *)__builtin_new(0x28), "double_null", 0.0f);
+    IVP_U_Active_Float *timeVal = func_002032F8((IVP_U_Active_Float *)__builtin_new(0x28), "current_time", 0.0f);
+    *(IVP_U_Active_Float **)((char *)arg0 + 0x1C) = timeVal;
+    ((IVP_U_Active_Value_Manager *)arg0)->Slot3(nullVal);
+    ((IVP_U_Active_Value_Manager *)arg0)->Slot3(*(IVP_U_Active_Float **)((char *)arg0 + 0x1C));
+}
+
+#ifdef NON_MATCHING
+// 4/48 diffs at 0x00203ED0: bltzl vs bltz + daddu $s2, $v1, $zero on IntVec *v before loop
+void func_00203ED0(IVP_U_Active_Float *arg0, void *unused)
+{
+    if (arg0->mInline14[1] != data_0027B888)
+    {
+        arg0->mInline14[1] = data_0027B888;
+        f32 v0 = *(f32 *)((char *)*(IVP_U_Active_Float **)((char *)arg0 + 0x24) + 0x1C);
+        f32 v1 = *(f32 *)((char *)*(IVP_U_Active_Float **)((char *)arg0 + 0x28) + 0x1C);
+        f32 sum = v0 + v1;
+        if (sum != *(f32 *)&arg0->mInline14[2])
+        {
+            *(f32 *)&arg0->mInline14[2] = sum;
+            IntVec *v = &arg0->mVec0C;
+            int i;
+            for (i = (u16)v->mCount - 1; i >= 0; i--)
+            {
+                ActiveListener203ED0 *l = (ActiveListener203ED0 *)v->mData[i];
+                l->Notify(arg0);
+            }
+        }
+    }
+}
+#endif
 void func_00203FF0(void *, void *); // 0x00203FF0
 void func_00204280(void *, void *); // 0x00204280
 void func_002043F0(void *, void *); // 0x002043F0
@@ -440,28 +483,28 @@ static inline void AddListener(IVP_U_Active_Float *src, void *listener)
     AddListener(arg2, (char *)arg0 + 0x20); \
     AddListener(*(IVP_U_Active_Float **)((char *)arg0 + 0x28), (char *)arg0 + 0x20);
 
-IVP_U_Active_Float *func_001FF8B8(IVP_U_Active_Float *arg0, const char *name, IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3)
+IVP_U_Active_Float *InitActiveAdd1FF8B8(IVP_U_Active_Float *arg0, const char *name, IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3)
 {
     CTOR_ACTIVE_FLOAT_2OP(arg0, name, arg2, arg3, data_002AC538, data_002AC550, );
     func_00203ED0(arg0, arg0);
     return arg0;
 }
 
-IVP_U_Active_Float *func_001FFC60(IVP_U_Active_Float *arg0, const char *name, IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3)
+IVP_U_Active_Float *InitActiveSub1FFC60(IVP_U_Active_Float *arg0, const char *name, IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3)
 {
     CTOR_ACTIVE_FLOAT_2OP(arg0, name, arg2, arg3, data_002AC500, data_002AC518, );
     func_00203FF0(arg0, arg0);
     return arg0;
 }
 
-IVP_U_Active_Float *func_00200250(IVP_U_Active_Float *arg0, const char *name, IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3)
+IVP_U_Active_Float *InitActiveMult200250(IVP_U_Active_Float *arg0, const char *name, IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3)
 {
     CTOR_ACTIVE_FLOAT_2OP(arg0, name, arg2, arg3, data_002AC490, data_002AC4A8, );
     func_002043F0(arg0, arg0);
     return arg0;
 }
 
-IVP_U_Active_Float *func_00204110(IVP_U_Active_Float *arg0, const char *name, IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3, f32 scale)
+IVP_U_Active_Float *InitActiveAddMult204110(IVP_U_Active_Float *arg0, const char *name, IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3, f32 scale)
 {
     CTOR_ACTIVE_FLOAT_2OP(arg0, name, arg2, arg3, data_002AC4C8, data_002AC4E0, *(f32 *)((char *)arg0 + 0x2C) = scale;);
     func_00204280(arg0, arg0);
@@ -476,7 +519,7 @@ extern char data_002AC438[];
 void func_002047D0(void *, void *); // 0x002047D0
 void func_00204948(void *, void *); // 0x00204948
 
-IVP_U_Active_Int *func_00200788(
+IVP_U_Active_Int *InitActiveTestRange200788(
     IVP_U_Active_Int *arg0, const char *name,
     IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3, IVP_U_Active_Float *arg4)
 {
@@ -503,7 +546,7 @@ IVP_U_Active_Int *func_00200788(
     return arg0;
 }
 
-IVP_U_Active_Float *func_00200C40(
+IVP_U_Active_Float *InitActiveSwitch200C40(
     IVP_U_Active_Float *arg0, const char *name,
     IVP_U_Active_Float *arg2, IVP_U_Active_Float *arg3, IVP_U_Active_Float *arg4)
 {
@@ -571,3 +614,173 @@ IVP_U_Active_Int *func_00203388(IVP_U_Active_Int *arg0, const char *name, int va
     return arg0;
 }
 #endif
+
+extern "C" void *__18IVP_U_Active_ValuePCc(void *, const char *); // 0x00202CB8
+extern "C" void *func_0020D790(void *, int); // 0x0020D790
+
+struct UnkVec202198
+{
+    s16 mCap00;
+    s16 mCount02;
+    void *mData04;
+};
+
+struct UnkHash202198
+{
+    char pad_00[0xC];
+    void *mVptr0C;
+    int mSize10;
+};
+
+struct UnkObj202198
+{
+    int mField00;
+    UnkHash202198 *mHash04;
+    UnkHash202198 *mHash08;
+    UnkVec202198 mVec0C;
+    UnkVec202198 mVec14;
+    int mField1C;
+    void *mVal20;
+    void *mVptr24;
+};
+
+UnkObj202198 *InitActiveValueManager202198(UnkObj202198 *arg0, int arg1)
+{
+    UnkVec202198 *v0 = &arg0->mVec0C;
+    arg0->mVptr24 = (void *)&_vt$26IVP_U_Active_Value_Manager;
+    v0->mCap00 = 0;
+    v0->mCount02 = 0;
+    v0->mData04 = 0;
+    UnkVec202198 *v1 = &arg0->mVec14;
+    v1->mCap00 = 0;
+    v1->mCount02 = 0;
+    v1->mData04 = 0;
+    arg0->mField00 = arg1;
+    UnkHash202198 *h1 = (UnkHash202198 *)__builtin_new(0x10);
+    func_0020D790(h1, 0x10);
+    arg0->mHash04 = h1;
+    h1->mVptr0C = data_002AC3B0;
+    UnkHash202198 *h2 = (UnkHash202198 *)__builtin_new(0x10);
+    func_0020D790(h2, 0x10);
+    arg0->mHash08 = h2;
+    h2->mVptr0C = data_002AC3B0;
+    void *v = __18IVP_U_Active_ValuePCc(__builtin_new(0xC), 0);
+    arg0->mField1C = 0;
+    arg0->mVal20 = v;
+    CreateDefaultActiveValues202268(arg0);
+    return arg0;
+}
+
+struct ActivePrintNode
+{
+    int mField00;
+    int mField04;
+    virtual void Slot0() = 0;
+    virtual int Print() = 0;
+};
+
+struct ActivePrint2Op
+{
+    char pad_00[0x24];
+    ActivePrintNode *mLeft24;
+    ActivePrintNode *mRight28;
+};
+
+struct ActivePrintPulse
+{
+    char pad_00[0x24];
+    ActivePrintNode *mChild24;
+    f32 mFreq28;
+    f32 mLow2C;
+    f32 mHigh30;
+    int mField34;
+    int mField38;
+};
+
+struct ActivePrintAddMult
+{
+    char pad_00[0x24];
+    ActivePrintNode *mLeft24;
+    ActivePrintNode *mRight28;
+    f32 mScale2C;
+};
+
+struct ActivePrint3Op
+{
+    char pad_00[0x24];
+    ActivePrintNode *mField24;
+    ActivePrintNode *mField28;
+    ActivePrintNode *mField2C;
+    ActivePrintNode *mField30;
+};
+
+int PrintActivePulse203E28(ActivePrintPulse *arg0)
+{
+    printf("Pulse[F %g, L %g, H %g, %d:%d](", (double)arg0->mFreq28, (double)arg0->mLow2C, (double)arg0->mHigh30, arg0->mField34, arg0->mField38);
+    arg0->mChild24->Print();
+    printf(")");
+    return 0;
+}
+
+int PrintActiveAdd203F90(ActivePrint2Op *arg0)
+{
+    arg0->mLeft24->Print();
+    printf(" + ");
+    arg0->mRight28->Print();
+    return 0;
+}
+
+int PrintActiveSub2040B0(ActivePrint2Op *arg0)
+{
+    arg0->mLeft24->Print();
+    printf(" - ");
+    arg0->mRight28->Print();
+    return 0;
+}
+
+int PrintActiveAddMult204348(ActivePrintAddMult *arg0)
+{
+    printf("(");
+    arg0->mLeft24->Print();
+    printf(")");
+    printf(" + %g * (", (double)arg0->mScale2C);
+    arg0->mRight28->Print();
+    printf(")");
+    return 0;
+}
+
+int PrintActiveMult2044B0(ActivePrint2Op *arg0)
+{
+    printf("(");
+    arg0->mLeft24->Print();
+    printf(")");
+    printf(" * ");
+    printf("(");
+    arg0->mRight28->Print();
+    printf(")");
+    return 0;
+}
+
+int PrintActiveTestRange2048A8(ActivePrint3Op *arg0)
+{
+    printf("TestRange[");
+    arg0->mField28->Print();
+    printf(", ");
+    arg0->mField2C->Print();
+    printf("](");
+    arg0->mField24->Print();
+    printf(")");
+    return 0;
+}
+
+int PrintActiveCond204A48(ActivePrint3Op *arg0)
+{
+    printf("Cond[");
+    arg0->mField2C->Print();
+    printf(", ");
+    arg0->mField30->Print();
+    printf("](");
+    arg0->mField28->Print();
+    printf(")");
+    return 0;
+}

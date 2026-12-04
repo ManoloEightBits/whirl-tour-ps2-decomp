@@ -162,13 +162,13 @@ struct UnkObj221158
     (obj)->mField2C = 0; \
     (obj)->mField30 = 0;
 
-UnkObj221158 *func_00221158(UnkObj221158 *arg0, int arg1, UnkSub221158_8 *arg2)
+UnkObj221158 *InitBuoyancyController221158(UnkObj221158 *arg0, int arg1, UnkSub221158_8 *arg2)
 {
     INIT_221158(arg0, arg1, arg2);
     return arg0;
 }
 
-void func_002212F0(char *arg0, void *unused, UnkSub221158_8 *arg2)
+void AttachBuoyancyController2212F0(char *arg0, void *unused, UnkSub221158_8 *arg2)
 {
     UnkObj221158 *obj = (UnkObj221158 *)__builtin_new(0x40);
     INIT_221158(obj, (int)arg0, arg2);
@@ -241,7 +241,7 @@ struct UnkObj221400
     UnkSub221400_18 *mSub18;
 };
 
-void func_00221400(UnkObj221400 *arg0, int flags)
+void DtorBuoyancy221400(UnkObj221400 *arg0, int flags)
 {
     arg0->mVptr00 = data_002AA2F8;
     UnkVec221400 *v = &arg0->mSub18->mVec10;
