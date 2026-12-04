@@ -228,3 +228,45 @@ void Release202528(Obj202528 *arg0, char **arg1)
     if (--r->mRef == 0 && r != 0)
         r->mVt->mFn((char *)r + r->mVt->mDelta, 3);
 }
+
+struct UnkSub203F90
+{
+    int mField00;
+    int mField04;
+    virtual void Slot0() = 0;
+    virtual int Print() = 0;
+};
+
+struct UnkObj203F90
+{
+    char pad_00[0x24];
+    UnkSub203F90 *mLeft24;
+    UnkSub203F90 *mRight28;
+};
+
+int PrintActiveAdd203F90(UnkObj203F90 *arg0)
+{
+    arg0->mLeft24->Print();
+    printf(" + ");
+    arg0->mRight28->Print();
+    return 0;
+}
+
+struct UnkObj203E28
+{
+    char pad_00[0x24];
+    UnkSub203F90 *mChild24;
+    f32 mFreq28;
+    f32 mLow2C;
+    f32 mHigh30;
+    int mField34;
+    int mField38;
+};
+
+int PrintActivePulse203E28(UnkObj203E28 *arg0)
+{
+    printf("Pulse[F %g, L %g, H %g, %d:%d](", (double)arg0->mFreq28, (double)arg0->mLow2C, (double)arg0->mHigh30, arg0->mField34, arg0->mField38);
+    arg0->mChild24->Print();
+    printf(")");
+    return 0;
+}

@@ -261,3 +261,20 @@ void func_001B0E58(int arg0)
         p->mField00 = 0;
     }
 }
+
+int BinarySearchFloat1B1C10(f32 *arr, int count, f32 val)
+{
+    int lo = 0;
+    int hi = count - 1;
+    while (lo < hi)
+    {
+        int mid = (lo + hi) / 2;
+        if (arr[mid] < val)
+            lo = mid + 1;
+        else if (val < arr[mid])
+            hi = mid - 1;
+        else
+            return mid;
+    }
+    return lo;
+}

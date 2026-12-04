@@ -283,3 +283,58 @@ void func_001FA538(UnkObj1F9E80 *arg0)
     }
 }
 #endif
+
+void func_001FA430(int, int); // 0x001FA430
+struct UnkObj1F9E80;
+void func_001FA538(UnkObj1F9E80 *); // 0x001FA538
+
+struct UnkSub1FA0D0_10
+{
+    char pad_00[0xC];
+    int mField0C;
+};
+
+struct UnkSub1FA0D0_A0
+{
+    u8 mField00;
+    char pad_01[0xF];
+    UnkSub1FA0D0_10 **mSub10;
+};
+
+struct UnkSub1FA0D0_4
+{
+    char pad_00[0x16C];
+    UnkSub1FA0D0_A0 *mSub16C;
+};
+
+struct UnkSub1FA0D0_V
+{
+    char pad_00[0x2];
+    u16 mCount02;
+    UnkSub1FA0D0_4 **mArr04;
+};
+
+struct UnkObj1FA0D0
+{
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual UnkSub1FA0D0_V *GetVec() = 0;
+};
+
+void func_001FA0D0(int unused, UnkObj1FA0D0 *arg1)
+{
+    UnkSub1FA0D0_V *v = arg1->GetVec();
+    int n = v->mCount02;
+    if (n > 0)
+    {
+        UnkSub1FA0D0_A0 *a0 = v->mArr04[0]->mSub16C;
+        if (a0->mField00 >= 8)
+        {
+            func_001FA430((int)a0, (*a0->mSub10)->mField0C);
+        }
+        else
+        {
+            func_001FA538((UnkObj1F9E80 *)a0);
+        }
+    }
+}

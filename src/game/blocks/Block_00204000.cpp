@@ -336,3 +336,59 @@ UnkObj204F78 *func_00204F78(UnkObj204F78 *arg0, int arg1, int arg2)
     arg0->mField08 = func_0020A080(4, arg1);
     return arg0;
 }
+
+#include "common/libc.h"
+
+struct UnkSub2040B0
+{
+    int mField00;
+    int mField04;
+    virtual void Slot0() = 0;
+    virtual int Print() = 0;
+};
+
+struct UnkObj2040B0
+{
+    char pad_00[0x24];
+    UnkSub2040B0 *mLeft24;
+    UnkSub2040B0 *mRight28;
+};
+
+int PrintActiveSub2040B0(UnkObj2040B0 *arg0)
+{
+    arg0->mLeft24->Print();
+    printf(" - ");
+    arg0->mRight28->Print();
+    return 0;
+}
+
+int PrintActiveMult2044B0(UnkObj2040B0 *arg0)
+{
+    printf("(");
+    arg0->mLeft24->Print();
+    printf(")");
+    printf(" * ");
+    printf("(");
+    arg0->mRight28->Print();
+    printf(")");
+    return 0;
+}
+
+struct UnkObj204348
+{
+    char pad_00[0x24];
+    UnkSub2040B0 *mLeft24;
+    UnkSub2040B0 *mRight28;
+    f32 mScale2C;
+};
+
+int PrintActiveAddMult204348(UnkObj204348 *arg0)
+{
+    printf("(");
+    arg0->mLeft24->Print();
+    printf(")");
+    printf(" + %g * (", (double)arg0->mScale2C);
+    arg0->mRight28->Print();
+    printf(")");
+    return 0;
+}

@@ -488,3 +488,35 @@ void func_00210B58(void *arg0, void *arg1)
         *(int *)((char *)arg1 + 0x10) = idx;
     (*(unsigned short *)(sub + 2))++;
 }
+
+extern "C" void __builtin_delete(void *);
+struct UnkObj20F308;
+void func_0020F308(UnkObj20F308 *, int); // 0x0020F308
+
+struct UnkSub210CA8
+{
+    char pad_00[0xC];
+    virtual void Slot0() = 0;
+    virtual ~UnkSub210CA8() = 0;
+};
+
+struct UnkObj210CA8
+{
+    char pad_00[0x144];
+    char mSub144[0x2C];
+    UnkSub210CA8 *mSub170;
+};
+
+void func_00210CA8(UnkObj210CA8 *arg0, int flags)
+{
+    if (arg0->mSub170 != 0)
+    {
+        delete arg0->mSub170;
+    }
+    arg0->mSub170 = 0;
+    func_0020F308((UnkObj20F308 *)arg0->mSub144, 2);
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}

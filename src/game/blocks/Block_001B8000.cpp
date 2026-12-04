@@ -729,3 +729,30 @@ extern "C" void func_001B9BC8(void *arg0)
     }
     MemFree1BD978(t);
 }
+
+struct UnkNode1B9C50
+{
+    UnkNode1B9C50 *mNext00;
+};
+
+struct UnkTable1B9C50
+{
+    int mSize00;
+    UnkNode1B9C50 **mBuckets04;
+};
+
+int HashTableCount1B9C50(UnkTable1B9C50 *arg0)
+{
+    int count = 0;
+    int i;
+    for (i = 0; i < arg0->mSize00; i++)
+    {
+        UnkNode1B9C50 *n = arg0->mBuckets04[i];
+        while (n != 0)
+        {
+            n = n->mNext00;
+            count++;
+        }
+    }
+    return count;
+}

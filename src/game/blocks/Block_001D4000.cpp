@@ -375,3 +375,21 @@ void func_001D57D8(void *arg0, int arg1)
     }
     func_001FE988(arg0, arg1);
 }
+
+extern "C" void *__builtin_new(unsigned int);
+void *func_0021C588(void *, void *); // 0x0021C588
+
+struct UnkObj1D5430
+{
+    int mField00;
+    int mField04;
+    char pad_08[0x8C];
+    int mField94;
+};
+
+void *CreateConstraintLocal1D5430(void *unused, UnkObj1D5430 *arg1)
+{
+    if (arg1->mField04 == 0 && arg1->mField94 == 0)
+        return 0;
+    return func_0021C588(__builtin_new(0x130), arg1);
+}

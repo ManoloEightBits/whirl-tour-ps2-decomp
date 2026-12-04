@@ -564,3 +564,19 @@ int func_001B61C0(void *arg0, int arg1)
 {
     return *(int *)(*(int *)(*(int *)((char *)arg0 + 0xC) + arg1 * 4) + 8);
 }
+
+struct UnkVec1B4E90
+{
+    f32 x, y, z, w;
+};
+
+void Vec4Lerp1B4E90(UnkVec1B4E90 *dst, UnkVec1B4E90 *a, UnkVec1B4E90 *b, f32 t)
+{
+    f32 inv = 1.0f - t;
+    do {
+        dst->x = inv * a->x + t * b->x;
+        dst->y = inv * a->y + t * b->y;
+        dst->z = inv * a->z + t * b->z;
+        dst->w = inv * a->w + t * b->w;
+    } while (0);
+}

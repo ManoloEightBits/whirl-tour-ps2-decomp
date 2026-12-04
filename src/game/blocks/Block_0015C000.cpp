@@ -158,3 +158,22 @@ void func_0015F458_impl(void *arg0)
     }
     Method198C78__12UnkObj198C78(*(void **)((char *)arg0 + 0x20C));
 }
+
+#include "game/AI_Vehicle.h"
+
+struct UnkObj15F5F0
+{
+    char pad_00[0x1FC];
+    u8 mCount1FC;
+    char pad_1FD[3];
+    void *mArr200[1];
+};
+
+void func_0015F5F0(AI_Vehicle *arg0, UnkObj15F5F0 *arg1)
+{
+    int i;
+    for (i = 0; i < (int)arg1->mCount1FC; i++)
+    {
+        arg1->mArr200[i] = arg0->func_0012CCB0(arg1->mArr200[i]);
+    }
+}

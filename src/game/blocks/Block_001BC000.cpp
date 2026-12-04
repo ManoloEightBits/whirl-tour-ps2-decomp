@@ -1366,3 +1366,62 @@ void func_001BEBB8(UnkObj1BEBB8 *arg0)
     arg0->mField14 = 0;
 }
 #endif
+
+int RingPush1BDB20(RingQueue1BDB20 *arg0, void *arg1)
+{
+    int ret = 0;
+    if (arg0->mCount00 != arg0->mCapacity10)
+    {
+        memcpy((void *)arg0->mWritePtr08, arg1, arg0->mElemSize0C);
+        arg0->mCount00++;
+        u32 next = arg0->mWritePtr08 + arg0->mElemSize0C;
+        arg0->mWritePtr08 = next;
+        if (next >= arg0->mEnd18)
+            arg0->mWritePtr08 = arg0->mStart14;
+        ret = 1;
+    }
+    return ret;
+}
+
+#ifdef NON_MATCHING
+// 4/28 diffs at 0x001BDC30: mStart14 = buf hoisted before mCount00 = 0
+RingQueue1BDB20 *RingCreate1BDB20(int arg0, int arg1)
+{
+    int size = arg1 * arg0;
+    RingQueue1BDB20 *q = (RingQueue1BDB20 *)MemAlloc1BD958(size + 0x1C);
+    if (q != 0)
+    {
+        u32 buf = (u32)(q + 1);
+        q->mElemSize0C = arg1;
+        q->mCapacity10 = arg0;
+        q->mEnd18 = buf + size;
+        q->mCount00 = 0;
+        q->mReadPtr04 = buf;
+        q->mWritePtr08 = buf;
+        q->mStart14 = buf;
+    }
+    return q;
+}
+
+struct ListHead1BD308
+{
+    ListNode1BD228 *mHead00;
+    ListNode1BD228 *mNull04;
+    ListNode1BD228 **mTail08;
+};
+
+// 4/22 diffs at 0x001BD308: arg0/arg1 register move and sentinel scheduling
+void func_001BD308(ListHead1BD308 *arg0, ListHead1BD308 *arg1)
+{
+    if (arg1->mHead00 != (ListNode1BD228 *)&arg1->mNull04)
+    {
+        arg1->mHead00->mPrev04 = arg0->mHead00->mPrev04;
+        arg0->mHead00->mPrev04 = (ListNode1BD228 *)arg1->mTail08;
+        *arg1->mTail08 = arg0->mHead00;
+        arg0->mHead00 = arg1->mHead00;
+        arg1->mHead00 = (ListNode1BD228 *)&arg1->mNull04;
+        do { arg1->mNull04 = 0; } while (0);
+        arg1->mTail08 = (ListNode1BD228 **)arg1;
+    }
+}
+#endif

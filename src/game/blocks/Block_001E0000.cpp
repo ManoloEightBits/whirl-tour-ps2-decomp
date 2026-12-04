@@ -246,3 +246,71 @@ void func_001E1DA8(Obj1E1DA8 *arg0, int arg1)
     for (; j < v->mCount02; j++)
         v->mData04[j] = v->mData04[j + 1];
 }
+
+struct UnkElem1E25E0
+{
+    char pad00[0x30];
+    int mField30;
+    int mField34;
+};
+
+void *func_001E25E0(Obj1E1DA8 *arg0, int arg1, int arg2)
+{
+    UnkPtrVec *v = &arg0->mVec34;
+    int i = v->mCount02 - 1;
+    while (i >= 0)
+    {
+        UnkElem1E25E0 *e = (UnkElem1E25E0 *)v->mData04[i];
+        if ((e->mField30 == arg1 && e->mField34 == arg2) || (e->mField30 == arg2 && e->mField34 == arg1))
+            return e;
+        i--;
+    }
+    return 0;
+}
+
+f32 func_001E0D08(f32); // 0x001E0D08
+
+struct UnkSub1E20F8_34
+{
+    char pad_00[0x34];
+    f32 mField34;
+    void Add(f32 d) { mField34 += d; }
+};
+
+struct UnkSub1E20F8_C
+{
+    char pad_00[0x34];
+    UnkSub1E20F8_34 mSub34;
+    char pad_6C[0xC0];
+    f32 mField12C;
+};
+
+struct UnkSub1E20F8
+{
+    char pad_00[0xC];
+    UnkSub1E20F8_C *mSub0C;
+    int mField10;
+};
+
+struct UnkObj1E20F8
+{
+    char pad_00[0x2C];
+    f32 mField2C;
+    UnkSub1E20F8 *mSub30;
+    UnkSub1E20F8 *mSub34;
+};
+
+void func_001E20F8(UnkObj1E20F8 *arg0)
+{
+    UnkSub1E20F8 *s30 = arg0->mSub30;
+    f32 f = arg0->mField2C * s30->mSub0C->mField12C;
+    arg0->mField2C = f;
+    if (f < 0.0f)
+        return;
+    if (s30->mField10 == 0 && arg0->mSub34->mField10 == 0)
+    {
+        f32 d = func_001E0D08(f);
+        arg0->mSub30->mSub0C->mSub34.Add(d);
+        arg0->mField2C -= d;
+    }
+}

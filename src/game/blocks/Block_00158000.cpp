@@ -199,3 +199,22 @@ int func_00158790(void *arg0, int arg1, int arg2, int arg3, int arg4)
     }
     return 0;
 }
+
+#include "game/AI_Vehicle.h"
+
+struct UnkObj159458
+{
+    char pad_00[2];
+    u8 mCount02;
+    char pad_03[0x41];
+    void *mArr44[1];
+};
+
+void func_00159458(AI_Vehicle *arg0, UnkObj159458 *arg1)
+{
+    int i;
+    for (i = 0; i < (int)arg1->mCount02; i++)
+    {
+        arg1->mArr44[i] = arg0->func_0012CCB0(arg1->mArr44[i]);
+    }
+}

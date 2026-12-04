@@ -662,3 +662,36 @@ void func_00185DC0(Obj185DC0 *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+void func_00138458(int, int, f32, f32, f32, f32); // 0x00138458
+
+struct UnkObj187A28
+{
+    u32 mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+    f32 mField1C;
+    f32 mField20;
+};
+
+#ifdef NON_MATCHING
+// 29/31 diffs at 0x00187A28: GCC folds (mField00 != 0 && mField00 < 5) into (mField00 - 1) < 4
+void func_00187A28(UnkObj187A28 *arg0)
+{
+    if (arg0->mField00 != 0 && arg0->mField00 < 5)
+    {
+        f32 f18 = arg0->mField18;
+        func_00138458(
+            arg0->mField04,
+            arg0->mField08,
+            ((arg0->mField10 + f18 + 20.0f) * arg0->mField20) - (f18 + 20.0f),
+            arg0->mField14,
+            f18,
+            arg0->mField1C * 1.2444444f);
+    }
+}
+#endif

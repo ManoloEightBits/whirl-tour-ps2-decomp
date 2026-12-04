@@ -575,3 +575,61 @@ void func_00136C20(int arg0, f32 arg1)
     *(f32 *)(arg0 + 0x14) = arg1;
     func_00136C50_f(arg1);
 }
+
+struct UnkObj131320;
+void func_00131320(UnkObj131320 *, int); // 0x00131320
+void Action142568();                     // 0x00142540
+void func_001432A0(void *, f32);         // 0x001432A0
+void func_001433C8(void *);              // 0x001433C8
+
+struct UnkGameCtx135ED8
+{
+    char pad_00[0x4C];
+    int mField4C;
+    char pad_50[0x32C];
+    f32 mField37C;
+    int mField380;
+};
+
+struct UnkSub135ED8_8
+{
+    int mField00;
+    u32 mRest04 : 31;
+    u32 mFlag04 : 1;
+};
+
+struct UnkObj135ED8
+{
+    char pad_00[0x8];
+    UnkSub135ED8_8 *mSub08;
+    char pad_0C[0x20];
+    void *mField2C;
+    char pad_30[0x4];
+    s16 mField34;
+    s16 mField36;
+    int mField38;
+};
+
+#ifdef NON_MATCHING
+// 7/40 diffs at 0x00135ED8: $v0/$a0 register swap on final mSub08->mFlag04 = 0
+void func_00135ED8(UnkObj135ED8 *arg0, int arg1)
+{
+    if (arg1 != 0)
+    {
+        if (arg0->mField2C != 0 &&
+            arg0->mField34 == ((UnkGameCtx135ED8 *)gGameCtx262250)->mField380 &&
+            arg0->mField36 == ((UnkGameCtx135ED8 *)gGameCtx262250)->mField4C)
+        {
+            func_001432A0(arg0->mField2C, ((UnkGameCtx135ED8 *)gGameCtx262250)->mField37C);
+            func_001433C8(arg0->mField2C);
+        }
+        else
+        {
+            func_00131320((UnkObj131320 *)arg0, 0);
+        }
+        arg0->mField38 = 0;
+    }
+    Action142568();
+    arg0->mSub08->mFlag04 = 0;
+}
+#endif

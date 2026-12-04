@@ -442,3 +442,30 @@ void func_00209EB8(UnkObj209EB8 *arg0)
     arg0->mField10 = arg0->mField10 - 1;
     func_0020A250(arg0);
 }
+
+void func_00205C00(void *); // 0x00205C00
+
+typedef unsigned int u128_t __attribute__((mode(TI)));
+struct UnkMat209130
+{
+    u128_t mRow0;
+    u128_t mRow1;
+    u128_t mRow2;
+    u128_t mRow3;
+};
+
+#ifdef NON_MATCHING
+// 5/15 diffs at 0x00209130: register scheduling of lq/sq before func_00205C00
+void func_00209130(UnkMat209130 *arg0, UnkMat209130 *arg1)
+{
+    u128_t r0 = arg1->mRow0;
+    u128_t r1 = arg1->mRow1;
+    u128_t r2 = arg1->mRow2;
+    u128_t r3 = arg1->mRow3;
+    arg0->mRow0 = r0;
+    arg0->mRow1 = r1;
+    arg0->mRow2 = r2;
+    arg0->mRow3 = r3;
+    func_00205C00(arg0);
+}
+#endif
