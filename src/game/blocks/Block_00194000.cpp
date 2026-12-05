@@ -1061,3 +1061,77 @@ int func_00196498(int arg0, int arg1, u32 arg2, int arg3)
     }
     return s0;
 }
+
+struct UnkObj195C78
+{
+    int mFlags00;
+    u32 mCount04;
+    char *mPtr08;
+    char *mPtr0C;
+    int *mPtr10;
+    char *mPtr14;
+    int mCount18;
+    int mCount1C;
+    void *mPtr20;
+    void *mPtr24;
+    void *mPtr28;
+};
+
+extern "C" void *memcpy(void *, const void *, unsigned int);
+void *func_00196850(UnkObj195C78 *);
+
+#ifdef NON_MATCHING
+// 0x00195C78: still differs from the game.
+void func_00195C78(UnkObj195C78 *arg0, char *arg1, const void *arg2, const void *arg3)
+{
+    if (arg0->mFlags00 & 0x200)
+        func_00196648((u32)arg0->mCount18 / 3U);
+    u32 i = 0;
+    if (arg0->mCount04 != 0)
+    {
+        char *p = arg1 + 0xC;
+        int off = 0;
+        do
+        {
+            if (arg0->mPtr08 != 0)
+            {
+                f32 *dst = (f32 *)(arg0->mPtr08 + off);
+                dst[0] = *(f32 *)(p - 0xC);
+                dst[2] = *(f32 *)(p - 0x4);
+                dst[1] = *(f32 *)(p - 0x8);
+            }
+            if (arg0->mPtr0C != 0)
+            {
+                f32 *dst = (f32 *)(arg0->mPtr0C + off);
+                dst[0] = *(f32 *)(p + 0x0);
+                dst[2] = *(f32 *)(p + 0x8);
+                dst[1] = *(f32 *)(p + 0x4);
+            }
+            if (arg0->mPtr10 != 0)
+            {
+                arg0->mPtr10[i] = *(int *)(p + 0xC);
+            }
+            if (arg0->mPtr14 != 0)
+            {
+                f32 *dst = (f32 *)(arg0->mPtr14 + i * 8);
+                dst[0] = *(f32 *)(p + 0x10);
+                dst[1] = *(f32 *)(p + 0x14);
+            }
+            i++;
+            p += 0x28;
+            off += 0xC;
+        } while (i < arg0->mCount04);
+    }
+    memcpy(arg0->mPtr24, arg3, arg0->mCount1C * 0x14);
+    memcpy(arg0->mPtr20, arg2, arg0->mCount18 * 2);
+    if (arg0->mPtr28 != 0)
+    {
+        UnkObj196630 *res = (UnkObj196630 *)func_00196850(arg0);
+        if (res != 0)
+        {
+            memcpy(arg0->mPtr28, res, res->Method196630());
+            func_001965F8(res);
+        }
+    }
+}
+#endif

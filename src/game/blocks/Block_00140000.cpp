@@ -1037,3 +1037,110 @@ int func_00143100(const char *arg0, int arg1)
     f32 v = gGameCtx262250->mField37C * 0.5f;
     return func_00142EB8(arg0, arg1, v, v);
 }
+
+extern "C" {
+void *HashTableCreate1B9B60__Fi(int);
+void func_001BB8B8__FPCcPc(const char *, char *);
+void func_002333C8__FPc(char *);
+int func_002404D8__FPcii(char *, int, int);
+void func_001A5818();
+void func_001A90D0__Fv();
+void func_001A9698__Fi(int);
+void func_001A8FF0__Fiii(int, int, int);
+void func_001A8C80__FUi(u32);
+void SOUND_SetMaxStreamLimit__FUi(u32);
+void func_001AB390__Fi(int);
+}
+
+#ifdef NON_MATCHING
+void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
+{
+    char sp0[0x100];
+    *(int *)(arg0 + 0x8) = arg1;
+    *(int *)(arg0 + 0x4) = arg3;
+    void *ht = HashTableCreate1B9B60__Fi(0x71);
+    *(int *)(arg0 + 0x10) = 2;
+    *(int *)(arg0 + 0x2C) = 0x45010;
+    *(void **)(arg0 + 0xC) = ht;
+    *(int *)(arg0 + 0x18) = 1;
+    int a5 = 0;
+    *(int *)(arg0 + 0x28) = 0x78;
+    int a4 = 0;
+    *(int *)(arg0 + 0x14) = 1;
+    int a3 = 0x5010;
+    *(int *)(arg0 + 0x1C) = 0;
+    *(int *)(arg0 + 0x24) = 0;
+    *(int *)(arg0 + 0x20) = 0;
+    u32 i = 0;
+    char *p1 = arg0 + 0x30;
+    do
+    {
+        *(s16 *)(p1 + 0x0) = 0;
+        *(s16 *)(p1 + 0x2) = 0;
+        *(int *)(p1 + 0x4) = a5;
+        *(int *)(p1 + 0x8) = 0;
+        *(int *)(p1 + 0xC) = a4;
+        *(int *)(p1 + 0x10) = a3;
+        if (i != 0)
+        {
+            a3 += 0x10000;
+            a4 += 1;
+            a5 += 1;
+        }
+        i += 1;
+        p1 += 0x14;
+    } while (i < 3U);
+    asm("");
+    u32 j = 0;
+    char *p2 = arg0 + 0x6C;
+    do
+    {
+        *(s16 *)(p2 + 0x0) = 0;
+        *(s16 *)(p2 + 0x2) = 0;
+        *(int *)(p2 + 0x4) = a5;
+        *(int *)(p2 + 0x8) = 0;
+        *(int *)(p2 + 0xC) = a4;
+        *(int *)(p2 + 0x10) = a3;
+        if (j != 0)
+        {
+            a3 += 0x10000;
+            a4 += 1;
+            a5 += 1;
+        }
+        j += 1;
+        p2 += 0x14;
+    } while (j < 2U);
+    asm("");
+    u32 k = 0;
+    char *p3 = arg0 + 0x94;
+    do
+    {
+        *(s16 *)(p3 + 0x0) = 0;
+        *(s16 *)(p3 + 0x2) = 0;
+        *(int *)(p3 + 0x4) = a5;
+        *(int *)(p3 + 0x8) = 0;
+        *(int *)(p3 + 0xC) = a4;
+        *(int *)(p3 + 0x10) = a3;
+        if (k != 0)
+        {
+            a3 += 0x10000;
+            a4 += 1;
+            a5 += 1;
+        }
+        k += 1;
+        p3 += 0x14;
+    } while (k < 2U);
+    func_001BB8B8__FPCcPc("MODULES:multistr.irx", sp0);
+    func_002333C8__FPc(sp0 + 6);
+    while (func_002404D8__FPcii(sp0, 0, 0) < 0)
+        ;
+    func_001A5818();
+    func_001A90D0__Fv();
+    func_001A9698__Fi((arg2 != 0) ? 2 : 1);
+    func_001A8FF0__Fiii(0, 7, 0);
+    func_001A8C80__FUi(0x45010);
+    SOUND_SetMaxStreamLimit__FUi(7);
+    func_001AB390__Fi(*(int *)(arg0 + 0x28));
+    func_001A7018(0);
+}
+#endif

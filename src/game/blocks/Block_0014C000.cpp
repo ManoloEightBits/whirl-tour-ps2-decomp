@@ -1085,3 +1085,133 @@ UnkObj14F298 *func_0014F298(UnkMgr14F298 *arg0, int *arg1)
     return obj;
 }
 #endif
+
+extern "C" void *func_001BD558__Fii(int, int);
+extern "C" int func_001B07C8(int *, int);
+extern "C" int func_0014F010(void *, int *);
+extern "C" void func_0016F630__Fi(int, int, int *);
+
+#ifdef NON_MATCHING
+// 0x0014CB88: still differs from the game.
+char *func_0014CB88(char *arg0, UnkObjDef *arg1)
+{
+    char *obj = (char *)func_001BD558__Fii(0x80, 4);
+    if (obj != 0)
+    {
+        func_0014FB08((EnvObj *)obj, arg1, 0);
+        func_001B3BE8(obj + 0x20, (int)(arg0 + 0x24), (int)(arg0 + 0x18));
+        *(f32 *)(obj + 0x60) = *(f32 *)(arg0 + 0x24);
+        *(f32 *)(obj + 0x64) = *(f32 *)(arg0 + 0x28);
+        *(f32 *)(obj + 0x68) = *(f32 *)(arg0 + 0x2C);
+        *(f32 *)(obj + 0x6C) = *(f32 *)(arg0 + 0x30);
+        char *sub = (char *)func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef((UnkObj14EFB8 *)arg0, arg1);
+        *(char **)(obj + 0x70) = sub;
+        *(char **)(sub + 0xA8) = obj;
+        *(char **)(obj + 0xC) = arg0;
+        *(int *)(obj + 0x78) = func_001B07C8((int *)arg0, 0);
+        int res = func_0014F010(sub, (int *)arg0);
+        *(int *)(obj + 0x74) = res;
+        if (res != 0)
+        {
+            int sp[4];
+            sp[2] = 0;
+            sp[1] = 8;
+            sp[0] = 0;
+            sp[3] = 0;
+            func_0016F630__Fi(res, 8, sp);
+        }
+    }
+    return obj;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0014DCF0: still differs from the game.
+UnkObj14F298 *func_0014DCF0(UnkMgr14F298 *arg0, int *arg1, int arg2)
+{
+    int sp[3];
+    if (func_001B07C8(arg1, 0) == 0)
+        return 0;
+    UnkObj14F298 *obj = &arg0->mPoolA0[arg0->mCount9C++];
+    if (obj != 0)
+    {
+        int phys = 0;
+        ((void (*)(UnkObj14F298 *, int *, int))func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef)(obj, arg1, arg2);
+        int field68 = obj->mField68;
+        memset(sp, 0, 0xC);
+        if (func_00184E28(*arg1, 3, sp) != 0)
+        {
+            phys = func_0016F768(__builtin_new(0x58), field68, sp[0], sp[1], sp[2]);
+            func_0016F8D0__FPv(phys, 0);
+            func_001F48A0(field68);
+            func_001F1E40(field68, 0);
+            func_001F3470__FP22IVP_Real_Object_Fields(field68);
+        }
+        obj->mField6C = phys;
+        if (phys != 0)
+        {
+            func_00126620__Fiiii(*arg1, obj, CallIfSet14F128__17UnkCallback14F128iii, 0);
+            obj->mField14 = Method152498__12UnkObj152498;
+        }
+    }
+    *(int **)((char *)obj + 0xC) = arg1;
+    *(UnkObj14F298 **)((char *)obj + 0x78) = obj;
+    *(int *)((char *)obj + 0x4) |= 0x100;
+    return obj;
+}
+#endif
+
+#ifdef NON_MATCHING
+int func_0014C720(char *arg0, char *arg1)
+{
+    int ret = 0;
+    if (*(int *)(arg1 + 0x1C) & 0x80000)
+    {
+        int pos = *(int *)(arg0 + 8) + 1;
+        char *buf = arg0 + 0xC;
+        *(int *)(arg0 + 8) = pos;
+        buf[pos] = 'A';
+        if (*(int *)(arg0 + 8) == 5)
+        {
+            struct UnkName5 { char c[5]; };
+            *(int *)(arg0 + 0x8C) = *(int *)(arg0 + 4);
+            *(UnkName5 *)(arg0 + 0x90) = *(UnkName5 *)(arg0 + 0xC);
+            *(s8 *)(arg0 + 0x95) = 0;
+            qsort(arg0 + 0x14, 0xB, 0xC, (int (*)(const void *, const void *))func_0014C910);
+            *(s8 *)(arg0 + 0xC) = 'A';
+            *(int *)(arg0 + 4) = 0;
+            *(int *)(arg0 + 8) = 0;
+            u32 i = 1;
+            do
+            {
+                buf[i] = '.';
+                i++;
+            } while (i < 5U);
+            ret = 1;
+            buf[i] = 0;
+        }
+    }
+    if (*(int *)(arg1 + 0x1C) & 0x100000)
+    {
+        int pos = *(int *)(arg0 + 8);
+        if (pos != 0)
+        {
+            arg0[pos + 0xC] = '.';
+            *(int *)(arg0 + 8) -= 1;
+        }
+    }
+    if (*(int *)(arg1 + 0x20) & 0x40000000)
+    {
+        arg0[0xC + *(int *)(arg0 + 8)] += 1;
+        if ((s8)arg0[0xC + *(int *)(arg0 + 8)] >= 0x5B)
+            arg0[0xC + *(int *)(arg0 + 8)] = 0x20;
+    }
+    if (*(int *)(arg1 + 0x20) & 0x10000000)
+    {
+        arg0[0xC + *(int *)(arg0 + 8)] -= 1;
+        if ((s8)arg0[0xC + *(int *)(arg0 + 8)] < 0x20)
+            arg0[0xC + *(int *)(arg0 + 8)] = 0x5A;
+    }
+    return ret;
+}
+#endif

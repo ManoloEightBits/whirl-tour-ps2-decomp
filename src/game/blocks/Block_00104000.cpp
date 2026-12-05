@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/Parser.h"
 
 // UnkObj106E68 (0x00106E68): no RTTI; its layout is the fields these methods use.
 struct UnkObj106E68
@@ -261,4 +262,112 @@ void UnkObj106E68::ClearFlag400000_106E68()
 void func_00106E80(UnkObj106E80 *arg0)
 {
     arg0->mSubA8->mFlags20 |= 0x100;
+}
+
+u32 HashStringCRC32(const char *); // 0x001B1CD0
+extern UnkKeyword data_00259548[];
+
+void func_001062A8(UnkParser *arg0, UnkObj106DF8 *arg1, char *arg2)
+{
+    char buf0[0x40];
+    char buf1[0x100];
+    f32 v140, v144, v148, v14C, v150, v154, v158, v15C, v160, v164, v168, v16C;
+
+    arg0->ReadString1C2C78("name", arg2);
+    func_00106DF8(arg1);
+    if (arg0->ReadFloat1C3270("speed", &v140) != 0)
+        arg1->mField4 = v140;
+    if (arg0->ReadFloat1C3270("acceleration", &v144) != 0)
+        arg1->mField8 = v144;
+    if (arg0->ReadString1C2C78("pedsound", buf0) != 0)
+        arg1->mField0 = HashStringCRC32(buf0);
+    int done = 0;
+    while (arg0->mEof102C == 0 && done == 0)
+    {
+        arg0->NextKeyword1C1D28(data_00259548);
+        switch (arg0->mToken14)
+        {
+        case 0:
+            if (arg0->ReadFloat1C3270("interval", &v148) != 0)
+                arg1->mFieldC = v148;
+            if (arg0->ReadFloat1C3270("probability", &v14C) != 0)
+                arg1->mField10 = v14C;
+            break;
+        case 1:
+            if (arg0->ReadFloat1C3270("probability", &v150) != 0)
+                arg1->mField14 = v150;
+            if (arg0->ReadFloat1C3270("timein", &v154) != 0)
+                arg1->mField18 = v154;
+            if (arg0->ReadFloat1C3270("timeout", &v158) != 0)
+                arg1->mField1C = v158;
+            break;
+        case 2:
+            if (arg0->ReadFloat1C3270("probability", &v15C) != 0)
+                arg1->mField20 = v15C;
+            if (arg0->ReadFloat1C3270("stoprange", &v160) != 0)
+                arg1->mField24 = v160 * v160;
+            if (arg0->ReadFloat1C3270("time", &v164) != 0)
+                arg1->mField28 = v164;
+            if (arg0->ReadFloat1C3270("speed", &v168) != 0)
+                arg1->mField2C = v168;
+            break;
+        case 3:
+            if (arg0->ReadFloat1C3270("lookatrange", &v16C) != 0)
+                arg1->mField30 = v16C * v16C;
+            break;
+        case 4:
+            if (arg0->ReadString1C2C78("name", buf1) != 0)
+                arg1->mField34 = HashStringCRC32(buf1);
+            break;
+        case 8:
+            done = 1;
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+
+extern "C" int Action1B89A0__9AnimModel(void *);
+void func_0011A590(void *);
+void func_0011A3E0(void *, int);
+void func_00106178(char *);
+extern "C" int Action1B8980__9AnimModel(void *);
+extern "C" void Action1B88F0__9AnimModel(void *);
+extern "C" void Action1B8908__9AnimModel(void *);
+extern "C" void SetPos0C__10IP_PosCtrlPC5Vec3f(void *, Vec3f *);
+
+void func_00105C90(char *arg0, f32 dt)
+{
+    Vec3f sp0;
+    if (Action1B89A0__9AnimModel(*(void **)(arg0 + 0x13C)) != 1)
+    {
+        func_0011A590(*(void **)(arg0 + 0x13C));
+        func_0011A3E0(*(void **)(arg0 + 0x13C), 0x9001);
+        *(f32 *)(arg0 + 0x138) = 1.0f;
+        func_00106178(arg0);
+    }
+    else if (Action1B8980__9AnimModel(*(void **)(arg0 + 0x13C)) != 0)
+    {
+        Action1B88F0__9AnimModel(*(void **)(arg0 + 0x13C));
+        Action1B8908__9AnimModel(*(void **)(arg0 + 0x13C));
+        *(int *)(arg0 + 0x130) = 0;
+        *(u32 *)(arg0 + 0x20) = (((*(u32 *)(arg0 + 0x20) | 0x40U) & 0xFFEFFE7FU) | 0x10000U) & 0xFFF9FFFFU;
+    }
+    char *s = *(char **)(*(char **)(arg0 + 0x154) + 0x9C);
+    f32 ny = -1.0f;
+    f32 sy = *(f32 *)(s + 0xB4);
+    if (sy <= 0.0f)
+        ny = sy;
+    Vec3f *v = (Vec3f *)(arg0 + 0x110);
+    f32 nx = v->x;
+    f32 vy = v->y;
+    f32 vz = v->z;
+    f32 g = dt * -9.81f;
+    f32 dot = nx * *(f32 *)(s + 0xB0) + vy * ny + vz * *(f32 *)(s + 0xB8);
+    sp0.x = nx * dot + g * nx;
+    sp0.y = vy * dot + g * vy;
+    sp0.z = vz * dot + g * vz;
+    SetPos0C__10IP_PosCtrlPC5Vec3f(*(void **)(arg0 + 0x158), &sp0);
 }

@@ -362,4 +362,49 @@ void IVP_Actuator_Rot_Mot::Dtor218820(int flags)
     if (flags & 1)
         __builtin_delete(this);
 }
+
+extern char data_002AD208[];
+extern char data_002AD220[];
+
+void IVP_Actuator_Extra_Dtor_00218430(IVP_Actuator_Two_Point *arg0, int arg1)
+{
+    VptrAt(arg0, 0xA0) = data_002AD208;
+    VptrAt(arg0, 0) = data_002AD220;
+    void *p;
+    p = *(void **)((char *)arg0 + 0xC0);
+    if (p != 0)
+        func_002030D8(p, (char *)arg0 + 0xA0);
+    p = *(void **)((char *)arg0 + 0xC4);
+    if (p != 0)
+        func_002030D8(p, (char *)arg0 + 0xA0);
+    p = *(void **)((char *)arg0 + 0xC8);
+    if (p != 0)
+        func_002030D8(p, (char *)arg0 + 0xA0);
+    p = *(void **)((char *)arg0 + 0xCC);
+    if (p != 0)
+        func_002030D8(p, (char *)arg0 + 0xA0);
+    p = *(void **)((char *)arg0 + 0xD0);
+    if (p != 0)
+        func_002030D8(p, (char *)arg0 + 0xA0);
+    p = *(void **)((char *)arg0 + 0xB8);
+    if (p != 0)
+        func_002030D8(p, (char *)arg0 + 0xA0);
+    VptrAt(arg0, 0) = data_002AD540;
+    func_001F9FE8(arg0, 1);
+    ((AnchorArr2 *)arg0->mPad10)->~AnchorArr2();
+    SmallVec *v = &arg0->mVec04;
+    VptrAt(arg0, 0) = data_002AD590;
+    void *d = v->mData;
+    if (d != &v->mInline)
+    {
+        if (d != 0)
+            ActionFree20A0E8(d);
+        v->mData = 0;
+        *(short *)((char *)arg0 + 4) = 0;
+    }
+    v->mSize = 0;
+    VptrAt(arg0, 0) = data_002AB9D8;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
 #endif

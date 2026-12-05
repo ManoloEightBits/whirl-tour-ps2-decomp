@@ -405,3 +405,39 @@ void IVP_Attacher_To_Cores_Buoyancy_Slot4_00220B68(UnkObj221400 *arg0, int arg1)
         __builtin_delete(arg0);
     }
 }
+
+extern "C" int printf(const char *, ...);
+
+void func_00223568(int cols, int rows, f32 **mat)
+{
+    struct Col223568 { f32 pad[4]; f32 m[1]; };
+    for (int r = 0; r < rows; r++)
+    {
+        printf("     [ ");
+        for (int c = 0; c <= cols; c++)
+        {
+            printf("% 1.3e ", ((Col223568 **)mat)[c]->m[r]);
+        }
+        printf("] \n");
+    }
+    printf("\n");
+}
+
+#ifdef NON_MATCHING
+char *func_002222A8(char *arg0)
+{
+    memset(arg0, 0, 0x30);
+    Vec3f *v10 = (Vec3f *)(arg0 + 0x10);
+    v10->x = 1000000.0f;
+    do { v10->z = 1000000.0f; } while (0);
+    v10->y = 1000000.0f;
+    *(f32 *)(arg0 + 0x20) = 1000000.0f;
+    do {
+        *(f32 *)(arg0 + 8) = 0.8f;
+        *(f32 *)(arg0 + 0xC) = 1.0f;
+    } while (0);
+    *(f32 *)(arg0 + 0) = 0.8f;
+    *(f32 *)(arg0 + 4) = 1.0f;
+    return arg0;
+}
+#endif

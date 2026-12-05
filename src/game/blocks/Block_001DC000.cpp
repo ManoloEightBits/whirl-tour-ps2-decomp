@@ -615,3 +615,182 @@ void func_001DCC40(UnkObj1DCC40 *arg0, int arg1)
     }
 }
 #endif
+
+struct Vec1DFC08
+{
+    u16 mCap;
+    u16 mCount;
+    int *mData;
+};
+
+struct Obj1DFC08_A
+{
+    char mPad00[0x16C];
+    int *mPtr16C;
+};
+
+struct Obj1DFC08_B
+{
+    char mPad00[0x9C];
+    Obj1DFC08_A *mObj9C;
+};
+
+struct Obj1DFC08_Arg1
+{
+    char mPad00[0x10];
+    Obj1DFC08_B *mObj10;
+    char mPad14[0x0C];
+    void *mNext20;
+    Obj1DFC08_B *mObj24;
+};
+
+struct Obj1DFC08_Arg0
+{
+    void *mVptr00;
+    char mPad04[0x3E];
+    s8 mFlag42;
+};
+
+void func_001D9AD8(void *);
+void func_001F7958(void *, void *);
+s8 func_001F78C8(void *, void *);
+Vec1DFC08 *func_001DA0E0(void *, void *);
+void func_001DA280(void *, void *);
+void func_001F6CD8(void *, void *);
+void func_001DF8A8(void *, int);
+
+static inline void VecRemove1DFC08(Vec1DFC08 *v, int val)
+{
+    int i = v->mCount - 1;
+    while (i >= 0 && v->mData[i] != val)
+        i--;
+    v->mCount = v->mCount - 1;
+    for (; i < v->mCount; i++)
+        v->mData[i] = v->mData[i + 1];
+}
+
+void func_001DFC08(Obj1DFC08_Arg0 *arg0, Obj1DFC08_Arg1 *arg1)
+{
+    Obj1DFC08_A *a0 = arg1->mObj10->mObj9C;
+    Obj1DFC08_A *a1 = arg1->mObj24->mObj9C;
+    func_001D9AD8(a0);
+    func_001D9AD8(a1);
+    func_001F7958(arg0, arg1);
+    s8 res = func_001F78C8(arg0, arg1);
+    if (res == 1)
+        arg0->mFlag42 = res;
+    Vec1DFC08 *v0 = func_001DA0E0(a0, arg0);
+    Vec1DFC08 *v1 = func_001DA0E0(a1, arg0);
+    int i0 = v0->mCount - 1;
+    while (i0 >= 0 && v0->mData[i0] != (int)arg1)
+        i0--;
+    v0->mCount--;
+    for (int j0 = i0; j0 < v0->mCount; j0++)
+        v0->mData[j0] = v0->mData[j0 + 1];
+    if (v0->mCount == 0)
+    {
+        func_001DA280(a0, v0);
+        func_001F6CD8(arg0, a0);
+        *a0->mPtr16C = (*a0->mPtr16C & ~0x300) | 0x100;
+    }
+    int i1 = v1->mCount - 1;
+    while (i1 >= 0 && v1->mData[i1] != (int)arg1)
+        i1--;
+    v1->mCount--;
+    for (int j1 = i1; j1 < v1->mCount; j1++)
+        v1->mData[j1] = v1->mData[j1 + 1];
+    if (v1->mCount == 0)
+    {
+        func_001DA280(a1, v1);
+        func_001F6CD8(arg0, a1);
+        *a1->mPtr16C = (*a1->mPtr16C & ~0x300) | 0x100;
+    }
+    if (arg1 != 0)
+        func_001DF8A8(arg1, 3);
+}
+
+struct Vec1DFE48
+{
+    u16 mCap;
+    u16 mCount;
+    int *mData;
+    void *mObj08;
+};
+
+struct UnkVtbl1DFE48
+{
+    virtual void S1() = 0;
+    virtual void S2() = 0;
+    virtual void S3() = 0;
+    virtual void S4() = 0;
+    virtual void S5() = 0;
+    virtual void S6() = 0;
+    virtual ~UnkVtbl1DFE48() = 0;
+};
+
+void func_001F7A30(void *, void *);
+void func_001F7990(void *, void *);
+void func_0020D0B0(void *);
+void func_001DA238(int, void *);
+void func_001DA150(int, void *);
+void func_001F6BE0(void *, int);
+
+#ifdef NON_MATCHING
+// 0x001DFE48: still differs from the game.
+void func_001DFE48(void *arg0, char *arg1)
+{
+    void **cur = *(void ***)(arg1 + 0x20);
+    Vec1DFE48 *vec = (Vec1DFE48 *)(arg1 + 0x24);
+    while (cur != 0)
+    {
+        void **next = (void **)*cur;
+        func_001F7958(arg1, cur);
+        func_001F78C8(arg1, cur);
+        func_001F7A30(arg0, cur);
+        func_001F7990(arg0, cur);
+        cur = next;
+    }
+    for (int i = vec->mCount - 1; i >= 0; i--)
+    {
+        int elem = vec->mData[i];
+        Vec1DFE48 *v1 = (Vec1DFE48 *)func_001DA0E0((void *)elem, arg1);
+        Vec1DFE48 *v0 = (Vec1DFE48 *)func_001DA0E0((void *)elem, arg0);
+        if (v0 != 0)
+        {
+            Vec1DFE48 *v1b = (Vec1DFE48 *)func_001DA0E0((void *)elem, arg1);
+            for (int j = v1b->mCount - 1; j >= 0; j--)
+            {
+                int val = v1b->mData[j];
+                if (v0->mCount >= v0->mCap)
+                    func_0020D0B0(v0);
+                v0->mData[v0->mCount++] = val;
+                int k = v1b->mCount - 1;
+                while (k >= 0 && v1b->mData[k] != val)
+                    k--;
+                v1b->mCount--;
+                for (int m = k; m < v1b->mCount; m++)
+                    v1b->mData[m] = v1b->mData[m + 1];
+            }
+            func_001DA280((void *)elem, v1b);
+        }
+        else
+        {
+            func_001DA238(elem, v1);
+            v1->mObj08 = arg0;
+            func_001DA150(elem, v1);
+            func_001F6CD8(arg0, (void *)elem);
+            func_001F6BE0(arg0, elem);
+        }
+    }
+    if (arg1 != 0)
+        delete (UnkVtbl1DFE48 *)arg1;
+}
+#endif
+
+extern "C" void *func_001F7D00(void *, int, int, int, int, int);
+
+void *func_001DC718(char *arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    void *s0 = __builtin_new(0xB0);
+    return func_001F7D00(s0, func_001F73F8__FPi(*(int *)(arg0 + 0xC)), arg1, arg2, arg3, arg4);
+}

@@ -566,3 +566,82 @@ void UnkObj127458::SetField6F(s8 v)
 {
     mField6F = v;
 }
+
+struct Unk1244D0
+{
+    int f00;
+    int count;
+    int rest[14];
+};
+
+extern "C" {
+extern Unk1244D0 data_0025C510[];
+extern const char D_00284F98[];
+extern const char D_00284FA0[];
+extern const char D_00284FA8[];
+extern const char D_00284FB0[];
+extern const char D_00284FB8[];
+extern const char D_00284FC0[];
+extern const char D_00284FC8[];
+extern const char D_00284FD0[];
+extern const char D_00284FD8[];
+extern const char D_00284FE0[];
+extern const char D_00284FE8[];
+extern const char D_00284FF0[];
+void StrCat151D70__FPcPCc(char *, const char *);
+}
+
+#ifdef NON_MATCHING
+void func_001244D0(s8 *arg0, int arg1)
+{
+    int count = data_0025C510[arg1].count;
+    *arg0 = 0;
+    if (count + 2 > 2)
+    {
+        int i = 2;
+        do
+        {
+            switch (((int *)&data_0025C510[arg1])[i])
+        {
+        case 0x40000000:
+            StrCat151D70__FPcPCc((char *)arg0, D_00284F98);
+            break;
+        case 0x10000000:
+            StrCat151D70__FPcPCc((char *)arg0, D_00284FA0);
+            break;
+        case (int)0x80000000:
+            StrCat151D70__FPcPCc((char *)arg0, D_00284FA8);
+            break;
+        case 0x20000000:
+            StrCat151D70__FPcPCc((char *)arg0, D_00284FB0);
+            break;
+        case (int)0xC0000000:
+            StrCat151D70__FPcPCc((char *)arg0, D_00284FB8);
+            break;
+        case 0x60000000:
+            StrCat151D70__FPcPCc((char *)arg0, D_00284FC0);
+            break;
+        case (int)0x90000000:
+            StrCat151D70__FPcPCc((char *)arg0, D_00284FC8);
+            break;
+        case 0x30000000:
+            StrCat151D70__FPcPCc((char *)arg0, D_00284FD0);
+            break;
+        case 0x200000:
+            StrCat151D70__FPcPCc((char *)arg0, D_00284FD8);
+            break;
+        case 0x40000:
+            StrCat151D70__FPcPCc((char *)arg0, D_00284FE0);
+            break;
+        case 0x100000:
+            StrCat151D70__FPcPCc((char *)arg0, D_00284FE8);
+            break;
+        case 0x80000:
+            StrCat151D70__FPcPCc((char *)arg0, D_00284FF0);
+            break;
+        }
+        i++;
+        } while (i < count + 2);
+    }
+}
+#endif

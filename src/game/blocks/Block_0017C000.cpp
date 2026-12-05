@@ -56,3 +56,23 @@ void func_0017F578(UnkObj17F578 *arg0)
     }
 }
 #endif
+
+extern "C" {
+int func_0011A570__FPv(void *);
+void func_0011A590__FPv(void *);
+void Action1B88F0__9AnimModel(void *);
+void Action1B8908__9AnimModel(void *);
+void func_00185918__FPv(void *);
+}
+
+#ifdef NON_MATCHING
+void func_0017FDD0(char *arg0, char *arg1)
+{
+    *(int *)(arg0 + 4) &= ~0x01000000;
+    if (func_0011A570__FPv(*(void **)(arg1 + 0x1A0)) >= 2)
+        func_0011A590__FPv(*(void **)(arg1 + 0x1A0));
+    Action1B88F0__9AnimModel(*(void **)(arg1 + 0x1A0));
+    Action1B8908__9AnimModel(*(void **)(arg1 + 0x1A0));
+    func_00185918__FPv(*(void **)(arg1 + 0x500));
+}
+#endif

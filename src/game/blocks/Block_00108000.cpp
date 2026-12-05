@@ -37,6 +37,7 @@ extern "C" int rand();
 f32 FastAtan2_1B1048(f32, f32);
 
 void func_001BDC18(UnkObj1BDC18 *, int);
+void func_001BDC18(UnkObj1BDC18 *);
 
 #ifdef NON_MATCHING
 // 67/85 diffs at 0x0010B048: 0xFF constant reuse ($a1) and store scheduling across field clears
@@ -109,3 +110,72 @@ void func_0010BCE0(UnkObj10BCE0 *arg0)
     SetScooterFieldC8__6Playerf(arg0->mField110, 1.0f);
     arg0->mFieldD0->mField24 = 0;
 }
+
+extern "C" void Action17F500__6Player(void *, void *, int);
+extern "C" int Action17E4B8__6Player(void *);
+extern "C" void SetScooterField544__6Playerf(void *, f32);
+void func_00107BF8(void *, f32);
+
+#ifdef NON_MATCHING
+// 0x00109638: still differs from the game.
+void func_00109638(char *arg0, f32 dt)
+{
+    char *sub = arg0 + 0xF8;
+    void *pF8 = *(void **)(arg0 + 0xF8);
+    *(int *)(arg0 + 0x20) &= ~0x4000;
+    if (pF8 != 0)
+    {
+        Action17F500__6Player(*(void **)(arg0 + 0x110), pF8, *(int *)((char *)pF8 + 0x14));
+        *(void **)(arg0 + 0xF8) = 0;
+    }
+    else
+    {
+        *(int *)(sub + 4) = 0;
+        if (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) != 1)
+        {
+            *(f32 *)(arg0 + 0xAC) += dt;
+        }
+    }
+    if (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 7)
+    {
+        if (*(int *)(arg0 + 0x20) & 0x20000)
+        {
+            f32 t = *(f32 *)(sub + 0x10) - dt;
+            *(f32 *)(sub + 0x10) = t;
+            if (t < 0.0f)
+            {
+                *(f32 *)(arg0 + 0xF0) = 0.0f;
+                *(f32 *)(arg0 + 0xAC) = 0.0f;
+                *(int *)(arg0 + 0x20) = ((*(int *)(arg0 + 0x20) & ~0x10000) | 0x4000) & ~0x200;
+            }
+        }
+        f32 f0 = *(f32 *)(arg0 + 0xF0);
+        if (f0 > 0.3f)
+        {
+            *(int *)(arg0 + 0x20) &= ~0x04000000;
+        }
+        else if (f0 < -0.3f)
+        {
+            *(int *)(arg0 + 0x20) |= 0x04000000;
+        }
+        if (*(int *)(arg0 + 0x20) & 0x04000000)
+        {
+            *(f32 *)(arg0 + 0xF0) += (f32)(rand() % 10001) * (dt * 0.0001f);
+        }
+        else
+        {
+            *(f32 *)(arg0 + 0xF0) -= (f32)(rand() % 10001) * 0.0001f * dt;
+        }
+        SetScooterField544__6Playerf(*(void **)(arg0 + 0x110), *(f32 *)(arg0 + 0xF0));
+        func_00107BF8(arg0, dt);
+    }
+    else if ((Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 6 || *(f32 *)(arg0 + 0xAC) > 0.1f) && Action17E4B8__6Player(*(void **)(arg0 + 0x110)) != 7)
+    {
+        *(f32 *)(arg0 + 0xF0) = 0.0f;
+        *(f32 *)(arg0 + 0xAC) = 0.0f;
+        *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x10000) | 0x4000;
+        func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
+        *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) | 0x20) & ~0x200;
+    }
+}
+#endif

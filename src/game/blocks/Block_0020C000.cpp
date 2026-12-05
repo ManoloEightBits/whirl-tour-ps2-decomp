@@ -602,3 +602,77 @@ void func_0020E458(UnkObj20E458 *arg0)
     printf("\n");
 }
 #endif
+
+char *func_0020CD70(const char *);
+
+#ifdef NON_MATCHING
+// 0x0020CCB8: still differs from the game.
+char *func_0020CCB8(const char *arg0)
+{
+    char *dst = func_0020CD70(arg0);
+    char *out = dst;
+    char *in = dst;
+    while (*in != 0)
+    {
+        char c = *in++;
+        if (c == '\\')
+        {
+            char esc = *in++;
+            if (esc == 0)
+                break;
+            switch (esc)
+            {
+            case 'n':
+                *out++ = '\n';
+                break;
+            case 't':
+                *out++ = '\t';
+                break;
+            case '0':
+                *out++ = '\0';
+                break;
+            default:
+                *out++ = esc;
+                break;
+            }
+        }
+        else
+        {
+            *out++ = c;
+        }
+    }
+    *out = 0;
+    return dst;
+}
+#endif
+
+#ifdef NON_MATCHING
+char *func_0020F148(char *arg0, char *arg1)
+{
+    char *a3 = *(char **)(arg1 + 8);
+    void *a5 = arg1 + 0x20;
+    void **arr = (void **)(arg0 + 0x14);
+    for (int i = 20; i >= 0; i--)
+    {
+        for (int j = 2; j >= 0; j--)
+            ;
+    }
+    *(char **)(arg0 + 0) = a3;
+    *(int *)(arg0 + 4) = *(int *)(a3 + 0x9C);
+    if ((int)*(u8 *)(a3 + 0x78) >= 8)
+    {
+        void **p = &arr[0x14];
+        for (int k = 0x14; k >= 0; k--, p--)
+            *p = a5;
+    }
+    else
+    {
+        void **p = &arr[0x14];
+        for (int k = 0x14; k > 0; k--, p--)
+            *p = 0;
+        *(void **)(arg0 + 0x14) = a5;
+    }
+    *(int *)(arg0 + 0x10) = *(int *)(arg1 + 0);
+    return arg0;
+}
+#endif

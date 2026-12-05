@@ -509,3 +509,55 @@ void func_001F9700(UnkObj1F9700 *arg0, UnkArg1F9700_1 *arg1, int arg2)
     Recurse1F9700(arg0->mHead14, &sp, arg2);
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001F84D8: still differs from the game.
+void func_001F84D8(char *arg0, int arg1)
+{
+    IntVec1F9C60 *v1C = (IntVec1F9C60 *)(arg0 + 0x1C);
+    for (int i = v1C->mCount02 - 1; i >= 0; i--)
+    {
+        Elem1F9C60 *elem = (Elem1F9C60 *)v1C->mElems04[i];
+        if (elem != 0)
+        {
+            IntVec1F9C60 *ev = &elem->mVec04;
+            if (ev->mElems04 != (void **)((char *)elem + 0xC))
+            {
+                if (ev->mElems04 != 0)
+                    ActionFree20A0E8(ev->mElems04);
+                ev->mElems04 = 0;
+                ev->mCap00 = 0;
+            }
+            ev->mCount02 = 0;
+            __builtin_delete(elem);
+        }
+    }
+    if (v1C->mElems04 != (void **)(arg0 + 0x24))
+    {
+        if (v1C->mElems04 != 0)
+            ActionFree20A0E8(v1C->mElems04);
+        v1C->mElems04 = 0;
+        v1C->mCap00 = 0;
+    }
+    v1C->mCount02 = 0;
+    if (v1C->mElems04 != (void **)(arg0 + 0x24))
+    {
+        if (v1C->mElems04 != 0)
+            ActionFree20A0E8(v1C->mElems04);
+        v1C->mElems04 = 0;
+        v1C->mCap00 = 0;
+    }
+    v1C->mCount02 = 0;
+    IntVec1F9C60 *vC = (IntVec1F9C60 *)(arg0 + 0x0C);
+    if (vC->mElems04 != (void **)(arg0 + 0x14))
+    {
+        if (vC->mElems04 != 0)
+            ActionFree20A0E8(vC->mElems04);
+        vC->mElems04 = 0;
+        vC->mCap00 = 0;
+    }
+    vC->mCount02 = 0;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+#endif

@@ -688,3 +688,346 @@ int Scooter::Method17F8F0(f32 v)
     }
     return trick;
 }
+
+struct UnkScooterSub368_173950
+{
+    char mPad00[0x30];
+    int mField30;
+};
+
+void func_00185B78(int, int);
+int func_0011A940(void *, int);
+
+void func_00173950(Scooter *arg0, int arg1)
+{
+    if (((UnkScooterSub500 *)arg0->mField500)->mField04 != 0)
+    {
+        int prev = func_001860F0(arg0->mField500);
+        func_00185B78(arg0->mField500, arg1);
+        if (arg1 != 0)
+        {
+            f32 diff = (f32)(func_001860F0(arg0->mField500) - prev);
+            asm("");
+            arg0->mAdrenaline += diff;
+            int cur = func_001860F0(arg0->mField500);
+            arg0->mField6C += cur;
+            arg0->mField508 = 1;
+            if (arg0->mField368 != 0 && func_001860F0(arg0->mField500) >= ((UnkScooterSub368_173950 *)arg0->mField368)->mField30)
+            {
+                int snd = func_0011A940(arg0->mField368, 2);
+                if (snd != 0)
+                {
+                    arg0->mField370->Release141A18();
+                    arg0->mField370->SetSoundId(snd);
+                    arg0->mField370->Start1419A0(0);
+                }
+            }
+        }
+        else
+        {
+            arg0->mField50C = 1;
+        }
+        arg0->mField504 = func_001860F0(arg0->mField500);
+        *(int *)&arg0->mField638 = -1;
+    }
+    arg0->mField510 = 0;
+    arg0->mField514 = 0;
+    int *v1 = (int *)((char *)arg0 + 0x544);
+    int *v2 = (int *)((char *)arg0 + 0x558);
+    int *v3 = (int *)((char *)arg0 + 0x5BC);
+    arg0->mField544 = 0;
+    v1[2] = 0;
+    asm("");
+    v1[1] = 0;
+    arg0->mField558 = 0;
+    v2[2] = 0;
+    asm("");
+    v2[1] = 0;
+    arg0->mField5BC = 0;
+    v3[2] = 0;
+    asm("");
+    v3[1] = 0;
+    *(int *)((char *)arg0 + 0x5C8) = 0;
+    asm("");
+    *(int *)((char *)arg0 + 0x56C) = 0;
+    asm("");
+    *(int *)((char *)arg0 + 0x570) = 0;
+}
+
+void func_001F3F30(int, void *, void *);
+extern "C" float sqrtf(float);
+
+#ifdef NON_MATCHING
+void func_00174348(Scooter *arg0)
+{
+    Vec3f sp0;
+    char sp10[0x10];
+    Vec3f sp20;
+    func_001F3F30(arg0->mField1D0, sp10, &sp0);
+    Vec3f *p78 = (Vec3f *)((char *)arg0 + 0x78);
+    p78->x = sp0.x;
+    p78->z = sp0.z;
+    p78->y = sp0.y;
+    char *s = *(char **)(arg0->mField1CC + 0x24);
+    f32 vx = *(f32 *)(s + 0xB0);
+    *(f32 *)((char *)arg0 + 0x84) = vx;
+    f32 vy = *(f32 *)(s + 0xB4);
+    *(f32 *)((char *)arg0 + 0x88) = vy;
+    f32 vz = *(f32 *)(s + 0xB8);
+    *(f32 *)((char *)arg0 + 0x8C) = vz;
+    Vec3f *v84 = (Vec3f *)((char *)arg0 + 0x84);
+    Vec3f *vD4 = (Vec3f *)((char *)arg0 + 0xD4);
+    arg0->mField90 = sqrtf(vx * vx + v84->y * v84->y + v84->z * v84->z);
+    f32 dot = vx * vD4->x + v84->y * vD4->y + v84->z * vD4->z;
+    f32 dx = vx - dot * vD4->x;
+    f32 dy = v84->y - dot * vD4->y;
+    f32 dz = v84->z - dot * vD4->z;
+    sp20.x = dx;
+    sp20.y = dy;
+    sp20.z = dz;
+    arg0->mField94 = sqrtf(dx * dx + dy * dy + dz * dz);
+}
+#endif
+
+void func_001B50D8(Vec3f *);
+extern "C" f32 func_001B1850__Fv(f32);
+f32 FastAtan2_1B1048(f32, f32);
+
+#ifdef NON_MATCHING
+f32 func_00174448(Scooter *arg0, Vec3f *arg1)
+{
+    Vec3f sp0;
+    Vec3f sp10;
+    Vec3f sp20;
+    Vec3f sp30;
+
+    Vec3f *d4 = (Vec3f *)((char *)arg0 + 0xD4);
+    sp10.y = 0.0f;
+    sp10.z = d4->x;
+    sp10.x = -d4->z;
+    func_001B50D8(&sp10);
+
+    sp0.x = sp10.y * d4->z - sp10.z * d4->y;
+    sp0.z = sp10.x * d4->y - sp10.y * d4->x;
+    sp0.y = sp10.z * d4->x - sp10.x * d4->z;
+    func_001B50D8(&sp0);
+
+    f32 dot = arg1->x * d4->x + arg1->y * d4->y + arg1->z * d4->z;
+    sp20.z = arg1->z - dot * d4->z;
+    sp20.x = arg1->x - dot * d4->x;
+    sp20.y = arg1->y - dot * d4->y;
+    func_001B50D8(&sp20);
+
+    f32 c = sp20.x * sp0.x + sp20.y * sp0.y + sp20.z * sp0.z;
+    if (c > 1.0f)
+        c = 1.0f;
+    else if (c < -1.0f)
+        c = -1.0f;
+    f32 ang = func_001B1850__Fv(c);
+    if (sp20.x * sp10.x + sp20.y * sp10.y + sp20.z * sp10.z < 0.0f)
+        ang = -ang;
+    sp30.y = 0.0f;
+    sp30.z = sp10.x;
+    sp30.x = -sp10.z;
+    func_001B50D8(&sp30);
+    return ang + FastAtan2_1B1048(sp30.x, sp30.z);
+}
+#endif
+
+extern "C" {
+void Action1B88F0__9AnimModel(void *);
+void Action1B8908__9AnimModel(void *);
+void SetField54__9AnimModelf(void *, f32);
+void Method186040__12UnkObj186040(void *);
+}
+
+#ifdef NON_MATCHING
+void func_00177050(char *arg0, char *arg1)
+{
+    Action1B88F0__9AnimModel(*(void **)(arg1 + 0x1A0));
+    Action1B8908__9AnimModel(*(void **)(arg1 + 0x1A0));
+    SetField54__9AnimModelf(*(void **)(arg1 + 0x1A0), 1.0f);
+    *(int *)(arg0 + 0x4) &= ~0x38000000;
+    do {
+        *(int *)(*(char **)(arg1 + 0x1CC) + 0x4) &= ~7;
+        *(int *)(arg0 + 0x4) = 0;
+        *(int *)(arg1 + 0x18) &= ~0x100;
+    } while (0);
+    func_0011A3E0(*(void **)(arg1 + 0x1A0), 0x11101);
+    if (*(int *)(arg1 + 0x518) != 0)
+    {
+        f32 target = *(f32 *)(arg1 + 0x98);
+        f32 f510 = *(f32 *)(arg1 + 0x510);
+        int dir = 0;
+        if (fabsf(target - f510) >= 2.6179938f)
+        {
+            do
+            {
+                dir = (f510 < target) ? 1 : -1;
+                *(int *)(*(char **)(arg1 + 0x500) + 0x298) += 1;
+                f32 cur = *(f32 *)(arg1 + 0x510);
+                f510 = cur + (((target - cur) >= 0.0f) ? 3.1415927f : -3.1415927f);
+                *(f32 *)(arg1 + 0x510) = f510;
+            } while (fabsf(target - f510) >= 2.6179938f);
+        }
+        if (dir != 0)
+        {
+            int cur514 = *(int *)(arg1 + 0x514);
+            if (cur514 != 0 && cur514 != dir)
+                Method186040__12UnkObj186040(*(void **)(arg1 + 0x500));
+            *(int *)(arg1 + 0x514) = dir;
+        }
+    }
+}
+#endif
+
+extern "C" {
+void Mat4x4RotX1B40A0__FP7Mat4x4ff(Mat4x4f *, f32);
+void func_001B38D0__FPv(void *);
+void func_001B3F80__FP14Mat4x4f_1B3490f(void *, f32);
+void MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(Mat4x4f *, Vec3f *, Vec3f *);
+void func_001B39A8__FPUcP5Vec4fi(u8 *, Vec4f *, int);
+f32 func_002475A8(f32, f32);
+void func_00184858(void *, void *, void *);
+void func_001733A0(void *, int);
+}
+
+#ifdef NON_MATCHING
+void func_00174630(char *arg0, f32 fparg0)
+{
+    Vec4f sp0;
+    Vec3f sp10;
+    Vec3f sp20;
+    Vec3f sp30;
+    Mat4x4f sp40;
+    Mat4x4f sp80;
+
+    f32 t = fparg0 * 7.5f;
+    *(f32 *)(arg0 + 0x120) += t * (*(f32 *)(arg0 + 0xD4) - *(f32 *)(arg0 + 0x120));
+    *(f32 *)(arg0 + 0x124) += t * (*(f32 *)(arg0 + 0xD8) - *(f32 *)(arg0 + 0x124));
+    *(f32 *)(arg0 + 0x128) += t * (*(f32 *)(arg0 + 0xDC) - *(f32 *)(arg0 + 0x128));
+    func_001B50D8((Vec3f *)(arg0 + 0x120));
+    int mode = **(int **)(arg0 + 0x208);
+    if (mode == 7 || mode == 11)
+        Mat4x4RotX1B40A0__FP7Mat4x4ff(&sp40, 0.0f);
+    else
+        func_001B38D0__FPv(&sp40);
+    f32 tilt = 0.0f;
+    f32 yaw = *(f32 *)(arg0 + 0x98);
+    int mode2 = **(int **)(arg0 + 0x208);
+    if (mode2 == 5)
+    {
+        f32 scale = 1.0f;
+        char *p1c0 = *(char **)(arg0 + 0x1C0);
+        if (*(int *)(arg0 + 0x18) & 0x400)
+            scale = *(f32 *)(p1c0 + 0x158);
+        if (*(f32 *)(arg0 + 0x63C) > tilt)
+            scale *= *(f32 *)(arg0 + 0x64C);
+        f32 a0 = *(f32 *)(arg0 + 0xA0);
+        tilt = a0 + (((*(f32 *)(arg0 + 0x9C) * (*(f32 *)(arg0 + 0x90) / (*(f32 *)(arg0 + 0xC8) * scale * *(f32 *)(p1c0 + 0x7C))) * -0.43633235f) - a0) * fparg0 * 10.0f);
+        *(f32 *)(arg0 + 0xA0) = tilt;
+    }
+    else if (mode2 == 10)
+    {
+        yaw += *(f32 *)(arg0 + 0x5A4);
+    }
+    Mat4x4f *mE0 = (Mat4x4f *)(arg0 + 0xE0);
+    func_001B3F80__FP14Mat4x4f_1B3490f(&sp80, tilt);
+    MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(mE0, (Vec3f *)(arg0 + 0x120), &sp20);
+    func_001B39A8__FPUcP5Vec4fi((u8 *)&sp40, (Vec4f *)&sp20, (int)&sp30);
+    func_001B39A8__FPUcP5Vec4fi((u8 *)&sp80, (Vec4f *)&sp30, (int)&sp20);
+    func_001B39A8__FPUcP5Vec4fi((u8 *)mE0, (Vec4f *)&sp20, (int)&sp10);
+    sp0.x = sp10.x;
+    sp0.y = sp10.y;
+    sp0.z = sp10.z;
+    sp0.w = func_002475A8(yaw, 6.2831855f);
+    func_00184858(arg0 + 0x130, &sp0, arg0 + 0x78);
+}
+
+int func_001756B8(char *arg0)
+{
+    int ret = 0;
+    if (*(int *)(arg0 + 0x1AC) & 0x100000)
+    {
+        char *p52c = *(char **)(arg0 + 0x52C);
+        if (p52c != 0)
+        {
+            u16 bc = *(u16 *)(p52c + 0xBC);
+            if (bc != 5 && bc != 7 && bc != 8)
+            {
+                int mode = **(int **)(arg0 + 0x208);
+                if ((mode == 5 || mode == 7 || mode == 3) && ((bc == 1 && **(int **)(arg0 + 0x208) == 3) || bc == 2) && fabsf(*(f32 *)(arg0 + 0x534)) < *(f32 *)(*(char **)(arg0 + 0x1C0) + 0x140) && *(f32 *)(arg0 + 0x538) < 0.0f)
+                {
+                    s8 found = -1;
+                    if (*(f32 *)(arg0 + 0x540) > 0.0f)
+                    {
+                        s8 *p = (s8 *)(arg0 + 0x45E);
+                        int *p4fc = (int *)(arg0 + 0x4FC);
+                        for (int i = 0; i < 0x4E; i++, p++)
+                        {
+                            if (*p >= 0)
+                            {
+                                if (GetTrickScore1259C8(*p) != 0)
+                                {
+                                    int ok = 0;
+                                    if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
+                                        ok = 1;
+                                    if (!ok)
+                                        continue;
+                                }
+                                if (func_001850D0(*(void **)(arg0 + 0x20C), GetTrickSeq1258F8(i)) != 0)
+                                {
+                                    found = *p;
+                                    if (p4fc != 0)
+                                        *p4fc = GetTrickSequenceLastStep125910(i);
+                                    break;
+                                }
+                            }
+                        }
+                        if (found >= 0)
+                        {
+                            func_001733A0(arg0, found);
+                            ret = 1;
+                            *(int *)(arg0 + 0x210) = found;
+                        }
+                    }
+                }
+                if (ret == 0 && *(f32 *)(arg0 + 0x5A8) > 0.25f)
+                {
+                    if (**(int **)(arg0 + 0x208) != 3 || *(f32 *)(arg0 + 0x88) >= 0.0f)
+                    {
+                        s8 found2 = -1;
+                        s8 *p = (s8 *)(arg0 + 0x410);
+                        for (int i = 0; i < 0x4E; i++, p++)
+                        {
+                            if (*p >= 0)
+                            {
+                                if (GetTrickScore1259C8(*p) != 0)
+                                {
+                                    int ok = 0;
+                                    if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
+                                        ok = 1;
+                                    if (!ok)
+                                        continue;
+                                }
+                                if (func_001850D0(*(void **)(arg0 + 0x20C), GetTrickSeq1258F8(i)) != 0)
+                                {
+                                    found2 = *p;
+                                    break;
+                                }
+                            }
+                        }
+                        if (found2 >= 0)
+                        {
+                            func_001733A0(arg0, found2);
+                            ret = 1;
+                            *(int *)(arg0 + 0x210) = found2;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
+#endif

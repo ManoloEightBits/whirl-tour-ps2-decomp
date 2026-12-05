@@ -688,3 +688,125 @@ void func_001ACFA0(int *arg0, int *arg1, int *arg2, int *arg3, UnkRing1ACFA0 *ar
     *arg3 = aligned - (arg4->mSize48 - arg4->mReadPos4C);
 }
 #endif
+
+void func_001BBBE8();
+extern "C" char *strcpy(char *, const char *);
+void StrCat151D70(char *, const char *); // 0x00151D70
+void SetStr27B538(const char *); // 0x001BBB58
+void func_001BB8B8(const char *, char *); // 0x001BB8B8
+void func_0023B300(int);
+void func_00244008(int);
+void func_002444E0(int);
+void func_002333C8(char *);
+int func_002409D8(char *);
+int func_002409A0();
+void func_0023CA38();
+void func_00231B48(char *);
+int func_002320C8(const char *, const char *);
+int func_002404D8(char *, int, int);
+void func_002456C8();
+void func_002459F8();
+void func_00244D78();
+void func_00245228();
+void func_00246A50();
+void func_00245E40(int);
+void func_0023F7D8();
+void func_00253D48();
+void func_00253E88(int, int, int);
+void func_001B4F10();
+void func_001BF9D0(int);
+
+#ifdef NON_MATCHING
+// 0x001AD650: still differs from the game.
+void func_001AD650(int arg0, int arg1, const char *arg2, const char **arg3)
+{
+    char sp0[6];
+    char sp6[0x7A];
+    char sp80[0x80];
+    char sp100[0x80];
+    char sp180[6];
+    char sp186[0x7A];
+    int s7 = 0;
+    int s6 = 0;
+
+    func_001BBBE8();
+    strcpy(sp80, arg2);
+    StrCat151D70(sp80, "IOPRP23.IMG");
+    if (arg0 != 0)
+    {
+        int s1 = (arg1 != 0) ? 2 : 1;
+        SetStr27B538("cdrom0:");
+        func_001BB8B8(sp80, sp0);
+        func_0023B300(0);
+        func_00244008(0);
+        func_002444E0(s1);
+        func_002333C8(sp6);
+        while (func_002409D8(sp0) == 0) {}
+        while (func_002409A0() == 0) {}
+        func_0023B300(0);
+        func_00244008(0);
+        func_002444E0(s1);
+        func_0023CA38();
+    }
+    else
+    {
+        SetStr27B538("host0:");
+        func_001BB8B8(sp80, sp0);
+        func_0023B300(0);
+        while (func_002409D8(sp0) == 0) {}
+        while (func_002409A0() == 0) {}
+        func_0023B300(0);
+        func_0023CA38();
+    }
+    if (arg3 != 0 && *arg3 != 0)
+    {
+        do
+        {
+            strcpy(sp100, arg2);
+            StrCat151D70(sp100, *arg3);
+            func_00231B48(sp100);
+            func_001BB8B8(sp100, sp180);
+            s7 = (func_002320C8(sp100, "sdrdrv") != 0) ? 1 : s7;
+            s6 = (func_002320C8(sp100, "libsd") != 0) ? 1 : s6;
+            func_002333C8(sp186);
+            arg3++;
+            while (func_002404D8(sp180, 0, 0) < 0) {}
+        } while (*arg3 != 0);
+    }
+    func_002456C8();
+    func_002459F8();
+    func_00244D78();
+    func_00245228();
+    func_00246A50();
+    func_00245E40(1);
+    func_0023F7D8();
+    if (s7 != 0 && s6 != 0)
+    {
+        func_00253D48();
+        func_00253E88(1, 0x8000, 0);
+    }
+    func_001B4F10();
+    func_001BF9D0(arg0);
+}
+#endif
+
+extern "C" void *MemAlloc1BD958__Fi(int);
+
+void *func_001AFB90(f32 fparg0, f32 fparg1)
+{
+    char *p = (char *)MemAlloc1BD958__Fi(0x20);
+    if (p != 0)
+    {
+        f32 diff = fparg1 - fparg0;
+        *(int *)(p + 0) = 1;
+        *(f32 *)(p + 0x18) = fparg1;
+        *(f32 *)(p + 0x14) = diff;
+        *(int *)(p + 4) = 0;
+        *(int *)(p + 8) = 0;
+        asm("");
+        *(f32 *)(p + 0xC) = fparg0;
+        *(f32 *)(p + 0x10) = fparg1;
+        *(int *)(p + 0x1C) = 0;
+    }
+    return p;
+}

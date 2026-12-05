@@ -591,7 +591,7 @@ void __builtin_delete(void *);
 }
 void ActionFree20A0E8(void *);
 
-void func_00210938(UnkObj210938 *arg0, int arg1)
+void IVP_OV_Element_Slot5_00210938(UnkObj210938 *arg0, int arg1)
 {
     arg0->mVt04 = data_002ACE48;
     if (arg0->mField0C != 0)
@@ -692,5 +692,239 @@ int func_00211470(int arg0, UnkArg211470 *arg1, UnkArg211470 *arg2)
     func_00210B58(arg1->mField94, (void *)res);
     func_00210B58(f94, (void *)res);
     return res;
+}
+#endif
+
+struct Vec2106D8
+{
+    u16 mCap;
+    u16 mCount;
+    int *mData;
+};
+
+struct UnkNode2106D8
+{
+    char mPad00[0x14];
+    UnkNode2106D8 *mParent14;
+    char mPad18[0x02];
+    u16 mField1A;
+    char mPad1C[0x04];
+    Vec2106D8 mVec20;
+};
+
+struct UnkArg2106D8_1
+{
+    char mPad00[0x08];
+    UnkNode2106D8 *mNode08;
+};
+
+struct UnkArg2106D8_0
+{
+    char mPad00[0x170];
+    int mField170;
+    char mPad174[0x04];
+    int mField178;
+};
+
+int func_002113D0(int, UnkNode2106D8 *);
+void func_0020D328(int, int, int);
+void func_0020F308(void *, int);
+
+#ifdef NON_MATCHING
+// 0x002106D8: still differs from the game.
+void func_002106D8(UnkArg2106D8_0 *arg0, UnkArg2106D8_1 *arg1)
+{
+    UnkNode2106D8 *n = arg1->mNode08;
+    if (n != 0)
+    {
+        arg1->mNode08 = 0;
+        Vec2106D8 *v = &n->mVec20;
+        int i = v->mCount - 1;
+        while (i >= 0 && v->mData[i] != (int)arg1)
+            i--;
+        v->mCount--;
+        for (int j = i; j < v->mCount; j++)
+            v->mData[j] = v->mData[j + 1];
+        do
+        {
+            if (*(u16 *)((char *)n + 0x22) != 0)
+            {
+                n = 0;
+            }
+            else if (n->mField1A == 0)
+            {
+                if (n->mParent14 == 0)
+                    arg0->mField178 = 0;
+                int tbl = arg0->mField170;
+                func_0020D328(tbl, (int)n, func_002113D0(tbl, n));
+                UnkNode2106D8 *p = n->mParent14;
+                if (n != 0)
+                    func_0020F308(n, 3);
+                n = p;
+            }
+            else
+            {
+                n = 0;
+            }
+        } while (n != 0);
+    }
+}
+#endif
+
+struct UnkBit211990_0
+{
+    u32 a : 12;
+    u32 b : 12;
+    u32 c : 7;
+    u32 d : 1;
+};
+
+struct UnkBit211990_4
+{
+    u32 x : 16;
+    u32 y : 15;
+    u32 z : 1;
+};
+
+struct UnkObj211990
+{
+    UnkBit211990_0 w0;
+    UnkBit211990_4 w[3];
+};
+
+void func_00209FD8(int *);
+
+#ifdef NON_MATCHING
+// 0x00211990: still differs from the game.
+void func_00211990(UnkObj211990 *arg0)
+{
+    UnkBit211990_0 t0 = arg0->w0;
+    func_00209FD8((int *)&t0);
+    arg0->w0.a = t0.a;
+    arg0->w0.b = t0.b;
+    arg0->w0.c = t0.c;
+    arg0->w0.d = t0.d;
+
+    UnkBit211990_4 t1 = arg0->w[0];
+    func_00209FD8((int *)&t1);
+    arg0->w[0].x = t1.x;
+    arg0->w[0].y = t1.y;
+    arg0->w[0].z = t1.z;
+
+    UnkBit211990_4 t2 = arg0->w[1];
+    func_00209FD8((int *)&t2);
+    arg0->w[1].x = t2.x;
+    arg0->w[1].y = t2.y;
+    arg0->w[1].z = t2.z;
+
+    UnkBit211990_4 t3 = arg0->w[2];
+    func_00209FD8((int *)&t3);
+    arg0->w[2].x = t3.x;
+    arg0->w[2].y = t3.y;
+    arg0->w[2].z = t3.z;
+}
+#endif
+
+struct UnkSphere210F28
+{
+    char mPad00[0x10];
+    Vec3f mPos10;
+    char mPad1C[0x04];
+    f32 mRad20;
+};
+
+struct UnkTree210F28
+{
+    char mPad00[0x18];
+    Vec2106D8 mChildren18;
+    Vec2106D8 mElems20;
+};
+
+struct UnkArg210F28_0
+{
+    char mPad00[0x16C];
+    Vec2106D8 *mVec16C;
+};
+
+void func_0020D0B0(Vec2106D8 *);
+
+#ifdef NON_MATCHING
+// 0x00210F28: still differs from the game.
+void func_00210F28(UnkArg210F28_0 *arg0, UnkSphere210F28 *arg1, UnkTree210F28 *arg2)
+{
+    Vec2106D8 *elems = &arg2->mElems20;
+    for (int i = elems->mCount - 1; i >= 0; i--)
+    {
+        UnkSphere210F28 *s = (UnkSphere210F28 *)elems->mData[i];
+        f32 dx = s->mPos10.x - arg1->mPos10.x;
+        f32 dy = s->mPos10.y - arg1->mPos10.y;
+        f32 dz = s->mPos10.z - arg1->mPos10.z;
+        f32 r = arg1->mRad20 + s->mRad20;
+        if (!(r * r < dx * dx + dy * dy + dz * dz))
+        {
+            Vec2106D8 *dst = arg0->mVec16C;
+            if (dst->mCount >= dst->mCap)
+                func_0020D0B0(dst);
+            dst->mData[dst->mCount++] = (int)s;
+        }
+    }
+    Vec2106D8 *ch = &arg2->mChildren18;
+    for (int i = ch->mCount - 1; i >= 0; i--)
+    {
+        func_00210F28(arg0, arg1, (UnkTree210F28 *)ch->mData[i]);
+    }
+}
+#endif
+
+struct UnkOctNode210E50
+{
+    int mX00;
+    int mY04;
+    int mZ08;
+    int mLevel0C;
+    char mPad10[0x08];
+    Vec2106D8 mChildren18;
+};
+
+#ifdef NON_MATCHING
+// 0x00210E50: still differs from the game.
+UnkOctNode210E50 *func_00210E50(void *, UnkOctNode210E50 *arg1, UnkOctNode210E50 *arg2)
+{
+restart:
+    Vec2106D8 *ch = &arg1->mChildren18;
+    int n = ch->mCount;
+    int shift = arg1->mLevel0C - (arg2->mLevel0C + 1);
+    if (n != 0)
+    {
+        UnkOctNode210E50 **p = (UnkOctNode210E50 **)ch->mData;
+        int ax = arg2->mX00;
+        int span = (2 << shift) - 2;
+        for (int i = 0; i < n; i++)
+        {
+            UnkOctNode210E50 *c = p[i];
+            int cx = c->mX00 << shift;
+            int cy = c->mY04 << shift;
+            int cz = c->mZ08 << shift;
+            int inside = 0;
+            if (ax >= cx)
+            {
+                int ay = arg2->mY04;
+                if (ay >= cy)
+                {
+                    int az = arg2->mZ08;
+                    if (az >= cz && cx + span >= ax && cy + span >= ay && cz + span >= az)
+                    {
+                        inside = 1;
+                    }
+                }
+            }
+            if (inside == 1)
+            {
+                arg1 = c;
+                goto restart;
+            }
+        }
+    }
+    return arg1;
 }
 #endif

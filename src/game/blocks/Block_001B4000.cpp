@@ -914,3 +914,37 @@ void func_001B4010(Mat4x4f_1B4010 *arg0, f32 angle)
     arg0->m[2][0] = -s;
 }
 #endif
+
+struct UnkElem1B6AD8
+{
+    f32 q[4];
+    Vec3f v;
+    int mPad;
+};
+
+struct UnkArr1B6AD8
+{
+    u16 mCap;
+    u16 mCount;
+    int mPad04[2];
+    int mField0C;
+    UnkElem1B6AD8 mElems[1];
+};
+
+extern "C" void QuatSlerp1B4390__Fiii(f32 *, f32 *, f32 *, f32);
+
+#ifdef NON_MATCHING
+// 0x001B6AD8: still differs from the game.
+void func_001B6AD8(UnkArr1B6AD8 *dst, UnkArr1B6AD8 *a, UnkArr1B6AD8 *b, f32 t)
+{
+    dst->mField0C = b->mField0C;
+    for (int i = 0; i < a->mCount; i++)
+    {
+        QuatAlignHemisphere1B4E18(b->mElems[i].q, a->mElems[i].q);
+        QuatSlerp1B4390__Fiii(dst->mElems[i].q, a->mElems[i].q, b->mElems[i].q, t);
+        dst->mElems[i].v.x = a->mElems[i].v.x + t * (b->mElems[i].v.x - a->mElems[i].v.x);
+        dst->mElems[i].v.y = a->mElems[i].v.y + t * (b->mElems[i].v.y - a->mElems[i].v.y);
+        dst->mElems[i].v.z = a->mElems[i].v.z + t * (b->mElems[i].v.z - a->mElems[i].v.z);
+    }
+}
+#endif

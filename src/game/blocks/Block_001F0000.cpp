@@ -306,7 +306,7 @@ void func_001F0600(UnkObj1F0600 *arg0, int arg1)
 }
 
 void func_001EB2F0(u8 *, int); // 0x001EB2F0
-void func_001F3E18(u8 *, int); // 0x001F3E18
+void IVP_Object_Slot1_001F3E18(u8 *, int); // 0x001F3E18
 
 int func_001F44F0();                // 0x001F44F0
 void func_0020D160(int, int, int);  // 0x0020D160
@@ -455,7 +455,7 @@ void func_001F3BF8(UnkObj1F3BF8 *arg0)
         func_001C82E0(arg0->mSub9C->mSub0C->mField10, arg0);
 }
 
-void func_001F3E18(u8 *, int); // 0x001F3E18
+void IVP_Object_Slot1_001F3E18(u8 *, int); // 0x001F3E18
 void func_001DA030(void *); // 0x001DA030
 
 struct UnkObj1F3450
@@ -743,7 +743,7 @@ void func_001F4110(void *, UnkObj1F3E18 *);
 void ActionFree20A0E8(void *);
 extern "C" void __builtin_delete(void *);
 
-void func_001F3E18(UnkObj1F3E18 *arg0, int arg1)
+void IVP_Object_Slot1_001F3E18(UnkObj1F3E18 *arg0, int arg1)
 {
     arg0->mVtbl18 = data_002AB5D8;
     void *p = arg0->mField0C;
@@ -762,4 +762,212 @@ void func_001F3E18(UnkObj1F3E18 *arg0, int arg1)
     {
         __builtin_delete(arg0);
     }
+}
+
+struct UnkVtbl1F2338_94
+{
+    char mPad00[0x04];
+    virtual void S1() = 0;
+    virtual void S2() = 0;
+    virtual void S3() = 0;
+    virtual void S4() = 0;
+    virtual ~UnkVtbl1F2338_94() = 0;
+};
+
+struct UnkVtbl1F2338_Arg1
+{
+    virtual void S1() = 0;
+    virtual void S2() = 0;
+    virtual void S4(Vec3f *, f32 *, f32 *) = 0;
+};
+
+struct UnkSub1F2338_14
+{
+    char mPad00[0x10];
+    void *mField10;
+};
+
+struct UnkSub1F2338_9C
+{
+    char mPad00[0x04];
+    f32 mMaxA04;
+    f32 mMaxB08;
+};
+
+struct UnkObj1F2338
+{
+    int mType00;
+    char mPad04[0x10];
+    UnkSub1F2338_14 *mEnv14;
+    char mPad18[0x18];
+    Vec3f mPos30;
+    char mPad3C[0x3C];
+    u64 mPad78_0 : 8;
+    s64 mBits78 : 2;
+    u64 mPad78_10 : 54;
+    char mPad80[0x04];
+    UnkVtbl1F2338_Arg1 *mArg84;
+    char mPad88[0x0C];
+    UnkVtbl1F2338_94 *mSub94;
+    f32 mOff98;
+    UnkSub1F2338_9C *mSub9C;
+};
+
+extern "C" f32 Length208178__17IVP_U_Float_Point(Vec3f *);
+
+#ifdef NON_MATCHING
+// 0x001F2338: still differs from the game.
+void func_001F2338(UnkObj1F2338 *arg0, UnkVtbl1F2338_Arg1 *arg1)
+{
+    f32 sp10, sp14;
+    int hadBits = arg0->mBits78;
+    if (hadBits != 0)
+    {
+        if (arg0->mSub94 != 0)
+            delete arg0->mSub94;
+        arg0->mSub94 = 0;
+        arg0->mBits78 = 0;
+        func_001F2768(arg0, 1);
+    }
+    arg0->mArg84 = arg1;
+    switch (arg0->mType00)
+    {
+    case 3:
+        sp10 = 0.0f;
+        sp14 = 0.0f;
+        break;
+    case 2:
+        {
+            Vec3f neg;
+            neg.x = -arg0->mPos30.x;
+            neg.z = -arg0->mPos30.z;
+            neg.y = -arg0->mPos30.y;
+            arg1->S4(&neg, &sp10, &sp14);
+        }
+        break;
+    default:
+        *(int *)0 = 0;
+        break;
+    }
+    sp10 += arg0->mOff98;
+    if (arg0->mSub9C->mMaxA04 < sp10)
+        arg0->mSub9C->mMaxA04 = sp10;
+    if (arg0->mSub9C->mMaxB08 < sp14)
+        arg0->mSub9C->mMaxB08 = sp14;
+    if (hadBits != 0)
+    {
+        if (arg0->mBits78 == 0)
+        {
+            func_001CB0C8(arg0->mEnv14->mField10, arg0);
+            arg0->mBits78 = 1;
+        }
+    }
+    else if (arg0->mBits78 != 0)
+    {
+        if (arg0->mSub94 != 0)
+            delete arg0->mSub94;
+        arg0->mSub94 = 0;
+        arg0->mBits78 = 0;
+        func_001F2768(arg0, 1);
+    }
+}
+#endif
+
+void func_001F2520(UnkObj1F2338 *arg0)
+{
+    f32 sp10, sp14;
+    switch (arg0->mType00)
+    {
+    case 2:
+        {
+            Vec3f neg;
+            Vec3f *v = &arg0->mPos30;
+            neg.x = -v->x;
+            neg.y = -v->y;
+            neg.z = -v->z;
+            arg0->mArg84->S4(&neg, &sp10, &sp14);
+        }
+        break;
+    case 3:
+        {
+            f32 len = Length208178__17IVP_U_Float_Point(&arg0->mPos30);
+            sp14 = len;
+            sp10 = len;
+        }
+        break;
+    default:
+        *(int *)0 = 0;
+        break;
+    }
+    sp10 += arg0->mOff98;
+    if (arg0->mSub9C->mMaxA04 < sp10)
+        arg0->mSub9C->mMaxA04 = sp10;
+    if (arg0->mSub9C->mMaxB08 < sp14)
+        arg0->mSub9C->mMaxB08 = sp14;
+}
+
+struct UnkElem1F0720
+{
+    u64 mBits00_0 : 2;
+    s64 mBits00_2 : 2;
+    u64 mBits00_4 : 60;
+    char mPad08[0x68];
+    u8 mField70;
+};
+
+struct UnkObj1F0720
+{
+    char mPad00[0x18];
+    int mCount18;
+    UnkElem1F0720 **mElems1C;
+    UnkElem1F0720 *mBest20;
+    int mField24;
+    UnkElem1F0720 *mSub28;
+};
+
+#ifdef NON_MATCHING
+// 0x001F0720: still differs from the game.
+void func_001F0720(UnkObj1F0720 *arg0)
+{
+    arg0->mBest20 = 0;
+    arg0->mSub28->mBits00_0 = 1;
+    arg0->mField24 = 8;
+    for (int i = 0; i < arg0->mCount18; i++)
+    {
+        UnkElem1F0720 *e = arg0->mElems1C[i];
+        if (e->mBits00_0 == 0)
+            arg0->mSub28->mBits00_0 = 0;
+        if (e->mBits00_2 == 1)
+        {
+            arg0->mBest20 = e;
+        }
+        else if (e->mField70 < 8)
+        {
+            arg0->mField24 = e->mField70;
+        }
+    }
+    arg0->mSub28->mField70 = 8;
+    if (arg0->mBest20 != 0)
+    {
+        arg0->mSub28->mField70 = 0x10;
+        arg0->mSub28->mBits00_2 = 1;
+    }
+    else
+    {
+        arg0->mSub28->mBits00_2 = 0;
+    }
+}
+#endif
+
+extern "C" void *memset(void *, int, unsigned int);
+
+void *func_001F0590(char *arg0, int arg1, int arg2, int arg3)
+{
+    memset(arg0, 0, 0x2C);
+    *(int *)(arg0 + 0x28) = arg1;
+    *(int *)(arg0 + 0) = arg2;
+    *(int *)(arg0 + 4) = arg3;
+    *(int *)(arg0 + 0x18) = 2;
+    *(void **)(arg0 + 0x1C) = arg0;
+    return arg0;
 }

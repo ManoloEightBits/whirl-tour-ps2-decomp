@@ -361,3 +361,44 @@ void func_0013FC20(UnkObj13FC20 *arg0, int arg1)
         __builtin_delete(arg0);
     }
 }
+
+struct UnkSub13FEB8
+{
+    char mPad00[0x18];
+    int mField18;
+};
+
+struct UnkObj13FEB8
+{
+    int mField00;
+    UnkSub13FEB8 *mField04;
+};
+
+#ifdef NON_MATCHING
+// 0x0013FEB8: still differs from the game.
+void func_0013FEB8(UnkObj13FEB8 *arg0, UnkSub13FEB8 *arg1)
+{
+    if (arg0->mField04 != 0 && arg0->mField04->mField18 != 0)
+    {
+        if (arg0->mField04 != 0)
+        {
+            func_00118B50((int)arg0->mField04);
+            ActionPhysicsClear119140((UnkObj1397E0B *)arg0->mField04);
+            arg0->mField04 = 0;
+            if (data_0025E5DC != 0)
+                data_0025E5DC->mField20A = 0;
+        }
+    }
+    else
+    {
+        if (gGameCtx262250->mField364 != 0 && func_00155508() != 0)
+        {
+            arg0->mField04 = arg1;
+            ActionPhysicsClear119120((int)arg1);
+            func_00155558(1);
+            if (data_0025E5DC != 0)
+                data_0025E5DC->mField20A = 1;
+        }
+    }
+}
+#endif

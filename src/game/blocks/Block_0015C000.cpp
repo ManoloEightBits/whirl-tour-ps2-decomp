@@ -177,3 +177,82 @@ void func_0015F5F0(AI_Vehicle *arg0, UnkObj15F5F0 *arg1)
         arg1->mArr200[i] = arg0->func_0012CCB0(arg1->mArr200[i]);
     }
 }
+
+extern "C" {
+void *func_001BD558__Fii(int, int);
+void *FindPickupDef__FPCc(const char *);
+void func_0014FB08__FP6EnvObjP9UnkObjDefi(void *, void *, int);
+f32 Sin1B1910__Ff(f32);
+f32 Cos1B19E8__Ff(f32);
+int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(void *, int, void *, int);
+void *__builtin_new(unsigned int);
+void func_001F3620__FP22IVP_Real_Object_Fieldsi(int, void *, int);
+void func_001B3BE8__FPvii(void *, void *, int);
+int func_0016FC78__FP12UnkObj16FC78(void *);
+void func_00161900(void *, int);
+void *__6MBCtrlP10UnkCtrlObj(void *, int);
+}
+extern char data_002A3970[];
+
+#ifdef NON_MATCHING
+// 0x0015F6F0: still differs from the game.
+char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
+{
+    char *obj = (char *)func_001BD558__Fii(0x110, 4);
+    if (obj != 0)
+    {
+        void *def = FindPickupDef__FPCc("objboss");
+        func_0014FB08__FP6EnvObjP9UnkObjDefi(obj, def, 0);
+        f32 half = arg2 * 0.5f;
+        Vec4f q;
+        f32 s = Sin1B1910__Ff(half);
+        q.x = 0.0f;
+        q.y = s;
+        q.z = 0.0f;
+        q.w = Cos1B19E8__Ff(half);
+        int ivp = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, arg0, &q, 0);
+        *(int *)(obj + 0xF8) = ivp;
+        int *mbcl = (int *)__builtin_new(0x1C);
+        int ivp2 = *(int *)(obj + 0xF8);
+        mbcl[1] = (int)data_002A3970;
+        mbcl[2] = ivp2;
+        mbcl[0] = 3;
+        mbcl[6] = 0;
+        *(int **)(obj + 0xFC) = mbcl;
+        func_001F3620__FP22IVP_Real_Object_Fieldsi(*(int *)(obj + 0xF8), mbcl, ivp2);
+        func_001B3BE8__FPvii(obj + 0x50, &q, arg0);
+        *(int **)(obj + 0x18) = arg1;
+        int s2 = func_0016FC78__FP12UnkObj16FC78(__builtin_new(0x3C));
+        *(int *)(obj + 0x1C) = 0;
+        *(int *)(obj + 0xF4) = s2;
+        func_00161900(obj, 0x20);
+        *(int *)(obj + 0x28) = 0;
+        *(f32 *)(obj + 0xF0) = 1.0f;
+        *(f32 *)(obj + 0x2C) = *(f32 *)&arg1[1];
+        *(u8 *)(obj + 0x26) = 0;
+        char *p = obj + 0x21;
+        for (u32 i = 0; i < 5U; i++)
+        {
+            p[i] = 0;
+        }
+        *(u8 *)(obj + 0x20) = 0;
+        *(int *)(obj + 0x4C) = 0;
+        *(int *)(obj + 0x3C) = 0;
+        *(int *)(obj + 0x40) = 0;
+        *(int *)(obj + 0x48) = 0;
+        *(int *)(obj + 0x44) = 0;
+        Vec3f *v = (Vec3f *)(obj + 0xB4);
+        int cnt = 2;
+        do
+        {
+            v->x = 0.0f;
+            v->y = 0.0f;
+            v->z = 0.0f;
+            cnt--;
+            v++;
+        } while (cnt >= 0);
+        *(void **)(obj + 0x100) = __6MBCtrlP10UnkCtrlObj(__builtin_new(0x28), *(int *)(obj + 0xF8));
+    }
+    return obj;
+}
+#endif

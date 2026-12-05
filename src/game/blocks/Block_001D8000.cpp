@@ -510,3 +510,30 @@ void func_001DBF90(int arg0, UnkArg1DBF90 *arg1)
     }
     func_0021ADE0(__builtin_new(0xD0), arg0, arg1);
 }
+
+struct Vec1D9CF0
+{
+    u16 mCap;
+    u16 mCount;
+    int *mData;
+};
+
+void func_001D7800();
+
+int func_001D9CF0(char *arg0, int arg1)
+{
+    func_001D7800();
+    int k = 2;
+    do
+    {
+        k--;
+    } while (k != -1);
+    Vec1D9CF0 *v = (Vec1D9CF0 *)(arg0 + 0x5C);
+    int i = v->mCount - 1;
+    while (i >= 0 && v->mData[i] != arg1)
+        i--;
+    v->mCount--;
+    for (int j = i; j < v->mCount; j++)
+        v->mData[j] = v->mData[j + 1];
+    return (int)arg0;
+}

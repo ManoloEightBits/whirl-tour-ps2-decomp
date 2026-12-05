@@ -897,3 +897,77 @@ void func_001FD510(UnkObj1FD510 *arg0, int arg1)
         arg0->mVec0C.Remove(arg1);
     }
 }
+
+struct UnkObj1FDB90_Arg0
+{
+    void *mEnd00;
+    int *mStart04;
+    UnkCache1FDA70 *mCache08;
+    UnkObj1FDA70 *mArg1_0C;
+};
+
+#ifdef NON_MATCHING
+// 0x001FDB90: still differs from the game.
+void func_001FDB90(UnkObj1FDB90_Arg0 *arg0, UnkObj1FDA70 *arg1, int *arg2)
+{
+    arg0->mStart04 = arg2;
+    if (arg1->mCache40 == 0)
+    {
+        arg1->mCache40 = func_001FDD40(arg1->mSub14->mField94, arg1);
+    }
+    arg1->mCache40->mRef04++;
+    if (*(u8 *)((char *)arg1 + 0x78) < 8)
+    {
+        UnkCache1FDA70 *c = arg1->mCache40;
+        if (c->mField00 < arg1->mSub14->mField11C)
+        {
+            func_001FD848(c, c);
+        }
+    }
+    arg0->mArg1_0C = arg1;
+    arg0->mCache08 = arg1->mCache40;
+    arg0->mEnd00 = (char *)arg2 + *arg2;
+}
+#endif
+
+#ifdef NON_MATCHING
+struct UnkVec1FF2D0
+{
+    u16 memsize;
+    u16 n_elems;
+    void **elems;
+    inline void clear()
+    {
+        if (elems != (void **)(this + 1))
+        {
+            if (elems != 0)
+                ActionFree20A0E8(elems);
+            elems = 0;
+            memsize = 0;
+        }
+        n_elems = 0;
+    }
+};
+
+void func_001FF2D0(char *arg0)
+{
+    UnkVec1FF2D0 *v1 = (UnkVec1FF2D0 *)(arg0 + 0xC);
+    for (int i = 0; i < v1->n_elems; i++)
+    {
+        char *elem = (char *)v1->elems[i];
+        char *vt = *(char **)elem;
+        typedef void (*Fn)(void *);
+        ((Fn)*(void **)(vt + 0xC))(elem + *(short *)(vt + 8));
+    }
+    ((UnkVec1FF2D0 *)(arg0 + 0xC))->clear();
+    UnkVec1FF2D0 *v2 = (UnkVec1FF2D0 *)(arg0 + 0x14);
+    for (int i = 0; i < v2->n_elems; i++)
+    {
+        char *elem = (char *)v2->elems[i];
+        char *vt = *(char **)elem;
+        typedef void (*Fn)(void *);
+        ((Fn)*(void **)(vt + 0xC))(elem + *(short *)(vt + 8));
+    }
+    v2->clear();
+}
+#endif

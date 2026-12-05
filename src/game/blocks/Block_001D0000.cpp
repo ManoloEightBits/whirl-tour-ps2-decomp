@@ -307,7 +307,7 @@ struct UnkObj1D2178
     f32 mField2C; // 0x2C
 };
 
-f32 func_001D2178(UnkObj1D2178 *arg0, UnkObj1D2058_A *arg1)
+f32 IVP_Range_Manager_Slot2_001D2178(UnkObj1D2178 *arg0, UnkObj1D2058_A *arg1)
 {
     UnkCore1D2058 *c = arg1->mCore9C;
     f32 f4 = c->mField150 + c->mField158 + 1e-10f;

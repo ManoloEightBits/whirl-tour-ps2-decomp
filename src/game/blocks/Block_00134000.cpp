@@ -792,3 +792,100 @@ void func_00136DC0(UnkObj136EC0 *arg0)
     arg0->mField18 = v;
     func_001515B8(0, 1.0f, 1.0f);
 }
+
+struct UnkObj135B78_8
+{
+    char *mBase00;
+    char mPad04[0x34];
+    int mField38;
+};
+
+struct UnkObj135B78
+{
+    char mPad00[0x08];
+    UnkObj135B78_8 *mField08;
+    void *mField0C;
+    int mField10;
+    int mField14;
+};
+
+extern "C" int strcmp(const char *, const char *);
+extern "C" void *__builtin_new(unsigned int);
+int *FindPickupDef(const char *);
+int func_001263D0(int);
+int func_0010C278(void *, int *, int, u16, int, int, int);
+void func_00102D68(void *, int, int);
+
+void func_00135B78(UnkObj135B78 *arg0, int arg1)
+{
+    int off = arg1 * 0x58;
+    int baseOff = off + 0xD74;
+    if (strcmp(arg0->mField08->mBase00 + baseOff, "") != 0)
+    {
+        int *def = FindPickupDef(arg0->mField08->mBase00 + baseOff + 0x20);
+        int mdl = func_001263D0(def[3]);
+        if (mdl != 0)
+        {
+            int obj = func_0010C278(__builtin_new(0x140), def, mdl, *(u16 *)(arg0->mField08->mBase00 + off + 0xDBA), arg0->mField14, arg0->mField10, arg0->mField08->mField38);
+            if (obj != 0)
+            {
+                func_00102D68(arg0->mField0C, obj, 4);
+            }
+        }
+    }
+}
+
+struct UnkObj135C50_1C
+{
+    char mPad00[0x28];
+    int mFlags28;
+    char mPad2C[0x28];
+    int mField54;
+};
+
+struct UnkObj135C50_8
+{
+    char mPad00[0x1C];
+    UnkObj135C50_1C *mObj1C;
+    char mPad20[0x14];
+    int mField34;
+    int mField38;
+};
+
+struct UnkObj135C50
+{
+    char mPad00[0x08];
+    UnkObj135C50_8 *mObj08;
+    char mPad0C[0x08];
+    void *mPtr14;
+};
+
+extern "C" void func_0012F120__FP13UnkList12F120(void *);
+void func_0012EB98();
+void func_00168E20();
+void func_00150FD0(int, void *, void *, void *);
+void func_0014FD78(int);
+void func_00150278(int);
+extern void func_0019AE90();
+
+void func_00135C50(UnkObj135C50 *arg0)
+{
+    Vec3f sp0;
+    func_0012F120__FP13UnkList12F120(arg0->mPtr14);
+    func_0012EB98();
+    func_00168E20();
+    UnkObj135C50_1C *s = arg0->mObj08->mObj1C;
+    if (s != 0 && (s->mFlags28 & 1))
+    {
+        char *s2 = (char *)s + 0x2C;
+        if (*(int *)(s2 + 0x28) != 0)
+        {
+            sp0.x = 0.0f;
+            sp0.y = 0.0f;
+            sp0.z = 0.0f;
+            func_00150FD0(0x400, (void *)func_0019AE90, s2, &sp0);
+        }
+    }
+    func_0014FD78(arg0->mObj08->mField38);
+    func_00150278(arg0->mObj08->mField34);
+}

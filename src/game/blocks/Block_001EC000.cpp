@@ -218,3 +218,100 @@ void func_001EF620(UnkObj1EF620 *arg0, int arg1)
         i--;
     }
 }
+
+struct Vec1EFB70
+{
+    u16 mCap;
+    u16 mCount;
+    void **mData;
+};
+
+struct UnkVtbl1EFB70
+{
+    char mPad00[0x18];
+    void *mVptr18;
+};
+
+struct UnkVtbl1EFB70_Slot3
+{
+    virtual void S1() = 0;
+    virtual void S2() = 0;
+    virtual void S3(void *) = 0;
+};
+
+void func_00206660(void *, void *, void *);
+void func_001F3E90(int, void *);
+void func_00209708(void *, void *, void *);
+void func_002068E8(void *, void *);
+
+#ifdef NON_MATCHING
+// 0x001EFB70: still differs from the game.
+void func_001EFB70(char *arg0)
+{
+    char sp0[0x40];
+    char sp40[0x40];
+    char sp80[0x40];
+    char spC0[0x40];
+    for (int i = 0; i < *(int *)(arg0 + 0x18); i++)
+    {
+        char *elem = *(char **)(*(int *)(arg0 + 0x1C) + i * 4);
+        int k = 2;
+        do { k--; } while (k != -1);
+        func_00206660(*(char **)(arg0 + 0x28) + 0x100, elem + 0x100, sp0);
+        Vec1EFB70 *v = (Vec1EFB70 *)(elem + 0x5C);
+        for (int j = v->mCount - 1; j >= 0; j--)
+        {
+            UnkVtbl1EFB70 *s = (UnkVtbl1EFB70 *)v->mData[j];
+            int k2 = 2;
+            do { k2--; } while (k2 != -1);
+            func_001F3E90((int)s, sp40);
+            int k3 = 2;
+            do { k3--; } while (k3 != -1);
+            func_00209708(sp0, sp40, sp80);
+            int k4 = 2;
+            do { k4--; } while (k4 != -1);
+            func_002068E8(spC0, sp80);
+            ((UnkVtbl1EFB70_Slot3 *)&s->mVptr18)->S3(spC0);
+        }
+    }
+}
+#endif
+
+extern "C" {
+extern f32 D_0027B848;
+f32 func_001EE648(void *, void *);
+}
+
+void func_001EE7B0(char *arg0)
+{
+    char *s0 = *(char **)(arg0 + 0x40);
+    *(u8 *)(s0 + 0x54) = 1;
+    if (*(f32 *)(arg0 + 0x58) > D_0027B848)
+    {
+        *(f32 *)(s0 + 0x5C) = 1e20f;
+        return;
+    }
+    char *s2 = *(char **)(*(char **)(arg0 + 0x10) + 0x14);
+    f32 f0 = func_001EE648(arg0, s2);
+    char *a1 = *(char **)(s0 + 0x70);
+    f32 f8 = 0.0f;
+    *(f32 *)(s0 + 0x58) = f0;
+    if (a1 != 0)
+    {
+        Vec3f *vb = (Vec3f *)(a1 + 0xB0);
+        Vec3f *va = (Vec3f *)(a1 + 0xA0);
+        Vec3f *sc = (Vec3f *)(s0 + 0xC0);
+        f8 = vb->x * *(f32 *)(s0 + 0x0) + vb->y * *(f32 *)(s0 + 0x4) + vb->z * *(f32 *)(s0 + 0x8)
+           + (va->x * sc->x + va->y * sc->y + va->z * sc->z);
+    }
+    char *a1_2 = *(char **)(s0 + 0x74);
+    if (a1_2 != 0)
+    {
+        Vec3f *vb = (Vec3f *)(a1_2 + 0xB0);
+        Vec3f *va = (Vec3f *)(a1_2 + 0xA0);
+        Vec3f *sd = (Vec3f *)(s0 + 0xD0);
+        f8 -= vb->x * *(f32 *)(s0 + 0x0) + vb->y * *(f32 *)(s0 + 0x4) + vb->z * *(f32 *)(s0 + 0x8)
+            + (va->x * sd->x + va->y * sd->y + va->z * sd->z);
+    }
+    *(f32 *)(s0 + 0x5C) = *(f32 *)(arg0 + 0x58) - (f8 + f0 * 0.5f) * *(f32 *)(s2 + 0xAC);
+}

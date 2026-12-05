@@ -38,7 +38,7 @@ void ActionFree20A0E8(void *);
 
 void IVP_Actuator_Two_Point_Slot7_0021A680(void *, int);
 
-void func_002282E8(void *, int);
+void IVP_Constraint_Slot7_002282E8(void *, int);
 
 extern "C" void __builtin_delete(void *);
 

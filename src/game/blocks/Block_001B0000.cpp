@@ -488,3 +488,36 @@ void func_001B3F80(Mat4x4f_1B3490 *arg0, f32 angle)
     arg0->m[1][0] = -s;
 }
 #endif
+
+#ifdef NON_MATCHING
+void func_001B0370(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, Vec3f *arg7, Vec4f *arg8, Vec4f *arg9, Vec3f *arg10, Vec3f *arg11)
+{
+    *(int *)(arg0 + 0x4) = arg2;
+    Vec3f *v18 = (Vec3f *)(arg0 + 0x18);
+    *(int *)(arg0 + 0x8) = arg3;
+    *(int *)(arg0 + 0xC) = arg4;
+    *(int *)(arg0 + 0x10) = arg5;
+    *(int *)(arg0 + 0x14) = arg6;
+    *(int *)(arg0 + 0x0) = arg1;
+    v18->x = arg7->x;
+    v18->y = arg7->y;
+    v18->z = arg7->z;
+    *(f32 *)(arg0 + 0x24) = arg8->x;
+    *(f32 *)(arg0 + 0x28) = arg8->y;
+    *(f32 *)(arg0 + 0x2C) = arg8->z;
+    *(f32 *)(arg0 + 0x30) = arg8->w;
+    *(f32 *)(arg0 + 0x34) = arg9->x;
+    *(f32 *)(arg0 + 0x38) = arg9->y;
+    *(f32 *)(arg0 + 0x3C) = arg9->z;
+    *(f32 *)(arg0 + 0x40) = arg9->w;
+    Vec3f *v44 = (Vec3f *)(arg0 + 0x44);
+    v44->x = arg10->x;
+    v44->y = arg10->y;
+    v44->z = arg10->z;
+    Vec3f *v50 = (Vec3f *)(arg0 + 0x50);
+    v50->x = arg11->x;
+    v50->y = arg11->y;
+    v50->z = arg11->z;
+    *(int *)(arg0 + 0x5C) = 0;
+}
+#endif

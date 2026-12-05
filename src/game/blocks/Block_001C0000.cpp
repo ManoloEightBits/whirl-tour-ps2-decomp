@@ -699,3 +699,111 @@ int func_001C1B50(UnkObj1C1B50 *arg0, int arg1, int arg2, int arg3)
     return ret;
 }
 #endif
+
+struct UnkSub1C0A10_2C
+{
+    char mPad00[0x14];
+    void *mOwner14;
+};
+
+struct UnkSub1C0A10_60
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+};
+
+struct UnkObj1C0A10
+{
+    char mStr00[0x20];
+    int mField20;
+    int mField24;
+    u8 mField28;
+    u8 mField29;
+    u8 mField2A;
+    u8 mPad2B;
+    UnkSub1C0A10_2C *mSub2C;
+    int mField30;
+    int mField34;
+    int mField38;
+    int mField3C;
+    int mField40;
+    char mPad44[0x14];
+    int mField58;
+    int mField5C;
+    UnkSub1C0A10_60 *mSub60;
+    int mField64;
+    int mField68;
+    int mField6C;
+    int mArray70;
+};
+
+int ArrayCreate1BB0E0(int, int); // 0x001BB0E0
+UnkSub1C0A10_2C *func_001BC6A8(void (*)(void), int); // 0x001BC6A8
+int func_001BD558(int, int); // 0x001BD558
+int func_0023F860(int);
+int func_00244880(int, int, int);
+extern "C" char *strcpy(char *, const char *);
+void func_001C0B88(); // 0x001C0B88
+extern char data_002A8C40;
+
+#ifdef NON_MATCHING
+// 0x001C0A10: still differs from the game.
+UnkObj1C0A10 *func_001C0A10(const char *arg0)
+{
+    UnkObj1C0A10 *obj = (UnkObj1C0A10 *)MemAlloc1BD958(0x74);
+    if (obj != 0)
+    {
+        obj->mField20 = 0;
+        obj->mField2A = 0;
+        obj->mField29 = 1;
+        obj->mField24 = 0x800;
+        obj->mField28 = 0xFF;
+        obj->mArray70 = ArrayCreate1BB0E0(0x3C, 0x800);
+        UnkSub1C0A10_2C *s2c = func_001BC6A8(func_001C0B88, 0);
+        obj->mField30 = 0;
+        obj->mField34 = 0;
+        obj->mField38 = 0;
+        obj->mField3C = 0;
+        obj->mField5C = 0;
+        obj->mField58 = 0xA000;
+        obj->mSub2C = s2c;
+        UnkSub1C0A10_60 *s60 = (UnkSub1C0A10_60 *)MemAlloc1BD958(0x10);
+        if (s60 != 0)
+        {
+            s60->mField04 = 0xA000;
+            s60->mField00 = 0;
+            s60->mField08 = 0;
+            int buf = func_001BD558(0xA000, 7);
+            s60->mField0C = buf;
+            if (buf == 0)
+            {
+                MemFree1BD978(s60);
+                s60 = 0;
+            }
+        }
+        obj->mSub60 = s60;
+        obj->mField40 = 0;
+        obj->mField64 = 3;
+        obj->mField68 = 0x90;
+        int dma = func_0023F860(0x48080);
+        obj->mField6C = dma;
+        if (dma != 0)
+        {
+            while (func_00244880(obj->mField68, obj->mField64, (obj->mField6C + 0x7F) & ~0x7F) == 0)
+            {
+            }
+        }
+        obj->mSub2C->mOwner14 = obj;
+        obj->mStr00[0] = data_002A8C40;
+        if (arg0 != 0)
+        {
+            strcpy(obj->mStr00, arg0);
+        }
+        ArrayClear1BB128(obj->mArray70);
+        obj->mField20 = func_001C0840(obj);
+    }
+    return obj;
+}
+#endif

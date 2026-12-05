@@ -571,3 +571,28 @@ void func_001E2208(UnkObj1E2208 *arg0)
     arg0->mF68 = e1 + e0;
 }
 #endif
+
+#ifdef NON_MATCHING
+struct UnkVec1E19D8
+{
+    u16 memsize;
+    u16 n_elems;
+    void **elems;
+};
+
+void func_001E19D8(char *arg0)
+{
+    UnkVec1E19D8 *vec = (UnkVec1E19D8 *)(arg0 + 0x34);
+    for (int i = vec->n_elems - 1; i >= 0; i--)
+    {
+        char *s0 = (char *)vec->elems[i];
+        int v = *(int *)(s0 + 0x20) - 1;
+        *(int *)(s0 + 0x20) = v;
+        if (v == 0)
+        {
+            func_001DF588(s0, *(int *)(*(char **)(arg0 + 4) + 0xA0));
+            *(int *)(s0 + 0x20) = 5;
+        }
+    }
+}
+#endif

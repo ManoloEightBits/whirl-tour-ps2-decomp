@@ -1735,3 +1735,94 @@ UnkObj1BE0C8 *func_001BE0C8(UnkObj1BE0C8 *arg0)
     return dst;
 }
 #endif
+
+struct UnkObj1BC338
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    f32 mField0C;
+    f32 mField10;
+    int mField14;
+    int mField18;
+    int mField1C;
+    int mField20;
+    int mField24;
+    int mArr28[13];
+    Vec3f mArr5C[2][2];
+    char mPad8C[4];
+    int mField90;
+    int mArr94[6];
+    int mFieldAC;
+    int mFieldB0;
+    int mFieldB4;
+};
+
+#ifdef NON_MATCHING
+// 0x001BC338: still differs from the game.
+void func_001BC338(UnkObj1BC338 *arg0, int arg1, int arg2)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = arg2;
+    arg0->mField0C = 0.13333334f;
+    arg0->mField10 = 0.26666668f;
+    arg0->mField04 = 0;
+    arg0->mField14 = 0;
+    arg0->mField18 = 0;
+    arg0->mField1C = 0;
+    arg0->mField20 = 0;
+    arg0->mField24 = 0;
+    arg0->mFieldB4 = 0;
+    arg0->mField90 = 0;
+    for (u32 i = 0; i < 6U; i++)
+    {
+        arg0->mArr94[i] = 0;
+    }
+    for (int i = 11; i >= 0; i--)
+    {
+        arg0->mArr28[i + 1] = 0;
+    }
+    for (int i = 0; i < 2; i++)
+    {
+        for (int j = 0; j < 2; j++)
+        {
+            int *p = (int *)&arg0->mArr5C[i][j];
+            for (int k = 2; k >= 0; k--)
+            {
+                p[k] = 0;
+            }
+        }
+    }
+    arg0->mFieldB0 = 0;
+    arg0->mFieldAC = 0;
+}
+#endif
+
+void *MemAlloc1BD958(int);
+
+#ifdef NON_MATCHING
+// 0x001BF530: still differs from the game.
+void func_001BF530(int arg0)
+{
+    if (data_0027B6D0 == 0)
+    {
+        u32 *p = (u32 *)MemAlloc1BD958(0x10);
+        if (p != 0)
+        {
+            p[2] = 0x70000000;
+            p[1] = 0x4000;
+            p[0] = 0x70000000;
+            p[3] = 0;
+        }
+        data_0027B6D0 = (UnkObj1BF5D8 *)p;
+    }
+    u32 sz = ((u32)(arg0 + 0xF) >> 4) * 0x10;
+    u32 base = *(u32 *)data_0027B6D0;
+    if ((u32)(data_0027B6D0->mField08 + sz) >= base + ((u32 *)data_0027B6D0)[1])
+    {
+        data_0027B6D0->mField08 = base;
+    }
+    data_0027B6D0->mField0C = sz;
+    data_0027B6D0->mField08 += sz;
+}
+#endif

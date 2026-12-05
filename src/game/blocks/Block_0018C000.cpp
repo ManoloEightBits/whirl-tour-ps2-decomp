@@ -549,7 +549,7 @@ struct UnkObj18DA18
     UnkElem18DA18 **mArr58; // 0x58
 };
 
-void func_0018DA18(UnkObj18DA18 *arg0)
+void AI_AttackSpray_Slot6_0018DA18(UnkObj18DA18 *arg0)
 {
     arg0->mField24 = 0;
     arg0->mFlags18 |= 0x30;
@@ -563,3 +563,286 @@ void func_0018DA18(UnkObj18DA18 *arg0)
     func_001F48A0((int)arg0->mField30);
     PhysicsClear1F34B0(arg0->mField30, 1);
 }
+
+void func_00101AA0(void *, int, int, int, int, void *, int);
+void *MemAlloc1BD958(int);
+extern "C" void *memset(void *, int, unsigned int);
+void *func_00194DE0(int);
+void func_001D65A8(int, int);
+extern int data_00259F34;
+extern char _vt$14AI_AttackQuake[];
+extern char _vt$14AI_AttackSpray[];
+
+static inline void *InitAttackBase(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5, char *vtbl)
+{
+    func_00101AA0(arg0, arg1, arg2, arg3, arg4, arg5, 1);
+    *(char **)(arg0 + 0x54) = vtbl;
+    int sz = *(u8 *)(arg5 + 2) * 4;
+    void *arr = MemAlloc1BD958(sz);
+    *(void **)(arg0 + 0x58) = arr;
+    memset(arr, 0, sz);
+    for (u32 i = 0; i < *(u8 *)(arg5 + 2); i++)
+    {
+        ((void **)*(void **)(arg0 + 0x58))[i] = func_00194DE0(*(int *)(arg5 + 0x44 + i * 4));
+    }
+    *(int *)(arg0 + 0x44) = 0;
+    *(int *)(arg0 + 0x4C) = 0;
+    *(int *)(arg0 + 0x48) = 0;
+    *(f32 *)(arg0 + 0x50) = 5.0f;
+    func_001D65A8(*(int *)(*(char **)(arg0 + 0x30) + 0x1C), data_00259F34);
+    return arg0;
+}
+
+#ifdef NON_MATCHING
+// 0x0018CF78: still differs from the game.
+void *func_0018CF78(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5)
+{
+    return InitAttackBase(arg0, arg1, arg2, arg3, arg4, arg5, _vt$14AI_AttackQuake);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0018D6C0: still differs from the game.
+void *func_0018D6C0(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5)
+{
+    return InitAttackBase(arg0, arg1, arg2, arg3, arg4, arg5, _vt$14AI_AttackSpray);
+}
+#endif
+
+struct Mat4x4f;
+void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
+void func_0018DE38(char *, Vec3f *, Vec3f *, f32 *);
+extern "C" int rand();
+void func_0018E260(char *, Vec3f *);
+extern "C" float sqrtf(float);
+extern "C" void *__builtin_new(unsigned int);
+char *func_00100C68(void *, Mat4x4f *, void *, int, int);
+void func_001F47D0(int, Vec3f *, Vec3f *);
+
+#ifdef NON_MATCHING
+// 0x0018DB78: still differs from the game.
+void func_0018DB78(char *arg0)
+{
+    char sp0[0x30];
+    Vec3f sp30;
+    Vec3f sp40;
+    Vec3f sp50;
+    Vec3f sp60;
+    Vec3f sp70;
+    Vec3f sp80;
+    f32 sp90;
+
+    int flags = *(int *)(arg0 + 0x18);
+    *(int *)(arg0 + 0x18) = flags & ~2;
+    if (!(flags & 0x100))
+    {
+        Mat4x4Mul1B3EC8((Mat4x4f *)sp0, *(const Mat4x4f **)(arg0 + 0x34), *(const Mat4x4f **)(arg0 + 0x38));
+    }
+    sp90 = 0.0f;
+    func_0018DE38(arg0, &sp40, &sp30, &sp90);
+    sp50.x = sp30.x + sp90 * sp40.x;
+    *(int *)(arg0 + 0x18) |= 1;
+    sp50.y = sp30.y + sp90 * sp40.y;
+    sp50.z = sp30.z + sp90 * sp40.z;
+    if (*(f32 *)(*(char **)(arg0 + 0x2C) + 0x1C) < (f32)(rand() % 10001) * 0.0001f)
+    {
+        func_0018E260(arg0, &sp50);
+    }
+    f32 dx = sp50.x - sp30.x;
+    f32 dy = sp50.y - sp30.y;
+    f32 dz = sp50.z - sp30.z;
+    sp60.x = dx;
+    sp60.y = dy;
+    f32 len = sqrtf(dx * dx + dy * dy + dz * dz);
+    sp60.z = dz;
+    if (len > 0.00001f)
+    {
+        f32 inv = 1.0f / len;
+        sp60.z = dz * inv;
+        sp60.x = dx * inv;
+        sp60.y = dy * inv;
+    }
+    Vec3f *fwd = (Vec3f *)(*(char **)(arg0 + 0x38) + 0x20);
+    if (sp60.x * fwd->x + sp60.y * fwd->y + sp60.z * fwd->z < 0.5f)
+    {
+        *(int *)(arg0 + 0x18) |= 2;
+    }
+    if (*(int *)(arg0 + 0x18) & 2)
+    {
+        Vec3f *f = (Vec3f *)(*(char **)(arg0 + 0x38) + 0x20);
+        sp60.x = f->x;
+        sp60.y = f->y;
+        sp60.z = f->z;
+    }
+    char *sub = *(char **)(arg0 + 0x2C);
+    f32 spd = *(f32 *)(arg0 + 0x28) * *(f32 *)(sub + 0x14);
+    sp60.y *= spd;
+    sp60.z *= spd;
+    sp60.x *= spd;
+    sp60.y += sp90 * (*(f32 *)(sub + 0x14) * 4.905f);
+    sp70.x = sp60.x;
+    sp70.y = sp60.y;
+    sp70.z = sp60.z;
+    char *proj = func_00100C68(__builtin_new(0xC0), (Mat4x4f *)sp0, *(void **)(arg0 + 0x2C), *(int *)(arg0 + 0x60), *(int *)(arg0 + 0x58));
+    sp80.x = sp30.x;
+    sp80.y = sp30.y;
+    sp80.z = sp30.z;
+    func_001F47D0(*(int *)(proj + 0x68), &sp80, &sp70);
+}
+#endif
+
+extern "C" void func_00141950__FPvi(void *, int);
+
+void func_0018C720(char *arg0, int arg1)
+{
+    void *p24 = *(void **)(arg0 + 0x24);
+    if (p24 != 0)
+        func_00141950__FPvi(p24, 3);
+    void *p28 = *(void **)(arg0 + 0x28);
+    if (p28 != 0)
+        func_00141950__FPvi(p28, 3);
+    for (u32 i = 0; i < *(u32 *)(arg0 + 0x34); i++)
+    {
+        char *elem = *(char **)(*(char **)(arg0 + 0x38) + i * 4);
+        if (elem != 0)
+        {
+            char *vt = *(char **)(elem + 0x54);
+            typedef void (*DtorFn)(void *, int);
+            ((DtorFn)(*(void **)(vt + 0xC)))(elem + *(short *)(vt + 0x8), 3);
+        }
+    }
+    MemFree1BD978(*(void **)(arg0 + 0x38));
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+void func_0018C7E8(char *arg0)
+{
+    *(int *)(arg0 + 0x18) &= ~2;
+    *(int *)(arg0 + 0x18) &= ~0x80;
+    *(int *)(arg0 + 0x18) &= ~0x100;
+    *(int *)(arg0 + 0x18) &= ~0x200;
+    *(int *)(arg0 + 0x18) &= ~0x400;
+    for (u32 i = 0; i < *(u32 *)(arg0 + 0x34); i++)
+    {
+        char *elem = *(char **)(*(char **)(arg0 + 0x38) + i * 4);
+        char *vt = *(char **)(elem + 0x54);
+        typedef void (*SlotFn)(void *);
+        ((SlotFn)(*(void **)(vt + 0x1C)))(elem + *(short *)(vt + 0x18));
+    }
+}
+
+extern "C" {
+f32 Cos1B19E8__Ff(f32);
+f32 Sin1B1910__Ff(f32);
+}
+
+void func_0018E260(char *arg0, Vec3f *arg1)
+{
+    f32 cx = Cos1B19E8__Ff((f32)(rand() % 10001) * 0.00031415926f);
+    Vec3f v;
+    v.z = Sin1B1910__Ff((f32)(rand() % 10001) * 0.00031415926f);
+    v.x = cx;
+    v.y = 0.0f;
+    f32 maxR = 2.0f * *(f32 *)(*(char **)(arg0 + 0x2C) + 0x24) * 1.5f;
+    f32 r;
+    if (maxR < (f32)(rand() % 10001) * ({ f32 s = *(f32 *)(*(char **)(arg0 + 0x2C) + 0x20) * 0.0001f; s; }))
+        r = 2.0f * *(f32 *)(*(char **)(arg0 + 0x2C) + 0x24) * 1.5f;
+    else
+        r = (f32)(rand() % 10001) * ({ f32 s = *(f32 *)(*(char **)(arg0 + 0x2C) + 0x20) * 0.0001f; s; });
+    v.x *= r;
+    v.y *= r;
+    v.z *= r;
+    arg1->x += v.x;
+    arg1->y += v.y;
+    arg1->z += v.z;
+}
+
+#ifdef NON_MATCHING
+char *AI_AttackThrow_Ctor_0018E470(char *arg0, void *arg1, void *arg2, int arg3, int arg4, void *arg5, int arg6)
+{
+    func_00101AA0(arg0, (int)arg1, (int)arg2, arg3, arg4, arg5, 0);
+    *(int *)(arg0 + 0x60) = arg6;
+    *(u8 *)(arg0 + 0x58) = 0;
+    *(void **)(arg0 + 0x54) = data_002A54A0;
+    Vec3f *v = (Vec3f *)(arg0 + 0x44);
+    v->x = 0.0f;
+    v->z = 0.0f;
+    v->y = 0.0f;
+    *(f32 *)(arg0 + 0x50) = 3.0f;
+    return arg0;
+}
+
+extern "C" {
+void *__11SoundEffectiPC5Vec3fifff(void *, int, Vec3f *, int, f32, f32, f32);
+void *func_0018CF78__FPciiiiT0(void *, char *, void *, int, int, void *);
+void *func_0018D6C0__FPciiiiT0(void *, char *, void *, int, int, void *);
+}
+
+char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, char *arg5, char *arg6)
+{
+    *(int *)(arg0 + 0x18) = 1;
+    *(int *)(arg0 + 0x30) = 0;
+    *(int *)(arg0 + 0x34) = 0;
+    *(void **)(arg0 + 0x2C) = arg6;
+    *(void **)(arg0 + 0x1C) = arg1;
+    *(void **)(arg0 + 0x20) = arg2;
+    if (arg3 > 0)
+    {
+        char *p = arg4 + 0x1D;
+        for (int i = arg3; i != 0; i--, p += 0x20)
+        {
+            if ((*p & 0xE0) == 0x20)
+                *(int *)(arg0 + 0x34) += 1;
+        }
+    }
+    Vec3f *pos = (Vec3f *)(arg6 + 0x30);
+    *(void **)(arg0 + 0x24) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, pos, 0, *(f32 *)(arg2 + 4), 1.0f, 1.0f);
+    *(void **)(arg0 + 0x28) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, pos, 0, *(f32 *)(arg2 + 4), 1.0f, 1.0f);
+    *(int *)(*(char **)(arg0 + 0x24) + 0x2C) |= 1;
+    *(int *)(*(char **)(arg0 + 0x28) + 0x2C) |= 1;
+    int sz = *(int *)(arg0 + 0x34) * 4;
+    void *arr = MemAlloc1BD958(sz);
+    *(void **)(arg0 + 0x38) = arr;
+    memset(arr, 0, sz);
+    int idx = 0;
+    for (int i = 0; i < arg3; i++)
+    {
+        char *entry = arg4 + (i << 5);
+        if ((entry[0x1D] & 0xE0) == 0x20)
+        {
+            switch ((u8)entry[0x1D])
+            {
+            case 36:
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x08000000, 0x01000000, arg1, (int)arg2);
+                break;
+            case 38:
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x02000000, 0x00400000, arg1, (int)arg2);
+                break;
+            case 37:
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x04000000, 0x00800000, arg1, (int)arg2);
+                break;
+            case 33:
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00200000, 0x00040000, arg1);
+                break;
+            case 35:
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00080000, 0x00010000, arg1);
+                break;
+            case 34:
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00100000, 0x00020000, arg1);
+                break;
+            case 39:
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018CF78__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00008000, -1, arg1);
+                break;
+            case 41:
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018CF78__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00002000, -1, arg1);
+                break;
+            case 40:
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018CF78__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00004000, -1, arg1);
+                break;
+            }
+        }
+    }
+    return arg0;
+}
+#endif

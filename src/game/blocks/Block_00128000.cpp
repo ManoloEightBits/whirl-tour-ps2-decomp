@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/Parser.h"
 
 #include "common/libc.h"
 
@@ -478,3 +479,281 @@ void func_00129DB0(void)
     data_0025DE28 = 0x160;
     memcpy((void *)0x11000B00, data_00256A40, data_00256DF0 - data_00256A40);
 }
+
+void func_0011D640(void *); // 0x0011D640
+int func_001C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
+extern UnkKeyword data_0025DE30[];
+
+#ifdef NON_MATCHING
+// 0x0012A3A0: still differs from the game.
+void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
+{
+    f32 sp0, sp4, sp8, spC;
+    f32 sp10, sp14, sp18;
+    f32 sp1C;
+    f32 sp20, sp24, sp28, sp2C;
+    f32 sp30, sp34;
+    f32 sp38, sp3C, sp40;
+    f32 sp44, sp48;
+    f32 sp4C;
+    f32 sp50, sp54, sp58, sp5C, sp60, sp64, sp68;
+
+    int mode = 0;
+    int done = 0;
+    arg0->ReadString1C2C78("name", arg2);
+    func_0011D640(arg1);
+    strcpy(arg1, arg2);
+    while (arg0->mEof102C == 0 && done == 0)
+    {
+        arg0->NextKeyword1C1D28(data_0025DE30);
+        switch (arg0->mToken14)
+        {
+        case 0x2F:
+            if (func_001C34C8(arg0, "force", &sp10, &sp14, &sp18) != 0)
+            {
+                *(f32 *)(arg1 + 0x80) = sp10;
+                *(f32 *)(arg1 + 0x88) = sp18;
+                *(f32 *)(arg1 + 0x84) = sp14;
+            }
+            if (func_001C34C8(arg0, "max", &sp10, &sp14, &sp18) != 0)
+            {
+                *(f32 *)(arg1 + 0x8C) = sp10;
+                *(f32 *)(arg1 + 0x94) = sp18;
+                *(f32 *)(arg1 + 0x90) = sp14;
+            }
+            if (func_001C34C8(arg0, "damp", &sp10, &sp14, &sp18) != 0)
+            {
+                *(f32 *)(arg1 + 0x98) = sp10;
+                *(f32 *)(arg1 + 0xA0) = sp18;
+                *(f32 *)(arg1 + 0x9C) = sp14;
+            }
+            break;
+        case 0x31:
+            mode = 0;
+            break;
+        case 0x32:
+            mode = 1;
+            break;
+        case 0x33:
+            arg0->ReadFloat1C3270("range", &sp1C);
+            mode = 2;
+            *(f32 *)(arg1 + 0x158) = sp1C * sp1C;
+            break;
+        case 0x34:
+            mode = 3;
+            break;
+        case 0x35:
+            arg0->ReadFloat1C3270("pos", &sp20);
+            arg0->ReadFloat1C3270("speed", &sp24);
+            arg0->ReadFloat1C3270("factor", &sp28);
+            arg0->ReadFloat1C3270("maxfactor", &sp2C);
+            sp20 *= 0.017453294f;
+            switch (mode)
+            {
+            case 0:
+                *(f32 *)(arg1 + 0xD0) = sp20;
+                *(f32 *)(arg1 + 0xD4) = sp24;
+                *(f32 *)(arg1 + 0xD8) = sp28;
+                *(f32 *)(arg1 + 0xDC) = sp2C;
+                break;
+            case 1:
+                *(f32 *)(arg1 + 0x12C) = sp20;
+                *(f32 *)(arg1 + 0x130) = sp24;
+                break;
+            case 2:
+                *(f32 *)(arg1 + 0x17C) = sp20;
+                *(f32 *)(arg1 + 0x180) = sp24;
+                *(f32 *)(arg1 + 0x184) = sp28;
+                *(f32 *)(arg1 + 0x188) = sp2C;
+                break;
+            case 3:
+                *(f32 *)(arg1 + 0x1BC) = sp20;
+                *(f32 *)(arg1 + 0x1C0) = sp24;
+                break;
+            }
+            break;
+        case 0x36:
+            arg0->ReadFloat1C3270("pos", &sp30);
+            arg0->ReadFloat1C3270("speed", &sp34);
+            sp30 *= 0.017453294f;
+            switch (mode)
+            {
+            case 0:
+                *(f32 *)(arg1 + 0xE0) = sp30;
+                *(f32 *)(arg1 + 0xE4) = sp34;
+                break;
+            case 1:
+                *(f32 *)(arg1 + 0x134) = sp30;
+                *(f32 *)(arg1 + 0x138) = sp34;
+                break;
+            case 2:
+                *(f32 *)(arg1 + 0x18C) = sp30;
+                *(f32 *)(arg1 + 0x190) = sp34;
+                break;
+            case 3:
+                *(f32 *)(arg1 + 0x1C4) = sp30;
+                *(f32 *)(arg1 + 0x1C8) = sp34;
+                break;
+            }
+            break;
+        case 0x37:
+            arg0->ReadFloat1C3270("pos", &sp38);
+            arg0->ReadFloat1C3270("speed", &sp3C);
+            arg0->ReadFloat1C3270("factor", &sp40);
+            switch (mode)
+            {
+            case 0:
+                *(f32 *)(arg1 + 0xC4) = sp38;
+                *(f32 *)(arg1 + 0xC8) = sp3C;
+                *(f32 *)(arg1 + 0xCC) = sp40;
+                break;
+            case 1:
+                *(f32 *)(arg1 + 0x120) = sp38;
+                *(f32 *)(arg1 + 0x128) = sp3C;
+                *(f32 *)(arg1 + 0x124) = sp40;
+                break;
+            case 2:
+                *(f32 *)(arg1 + 0x170) = sp38;
+                *(f32 *)(arg1 + 0x174) = sp3C;
+                *(f32 *)(arg1 + 0x178) = sp40;
+                break;
+            case 3:
+                *(f32 *)(arg1 + 0x1B0) = sp38;
+                *(f32 *)(arg1 + 0x1B8) = sp3C;
+                *(f32 *)(arg1 + 0x1B4) = sp40;
+                break;
+            }
+            break;
+        case 0x38:
+            arg0->ReadFloat1C3270("pos", &sp44);
+            arg0->ReadFloat1C3270("speed", &sp48);
+            switch (mode)
+            {
+            case 0:
+                *(f32 *)(arg1 + 0xE8) = sp48;
+                *(f32 *)(arg1 + 0xEC) = sp44;
+                break;
+            case 1:
+                *(f32 *)(arg1 + 0x13C) = sp44;
+                *(f32 *)(arg1 + 0x140) = sp48;
+                break;
+            case 2:
+                *(f32 *)(arg1 + 0x194) = sp48;
+                *(f32 *)(arg1 + 0x198) = sp44;
+                break;
+            case 3:
+                *(f32 *)(arg1 + 0x1CC) = sp44;
+                *(f32 *)(arg1 + 0x1D0) = sp48;
+                break;
+            }
+            break;
+        case 0x39:
+            arg0->ReadFloat1C3270("pos1", &sp0);
+            arg0->ReadFloat1C3270("pos2", &sp4);
+            arg0->ReadFloat1C3270("pos3", &sp8);
+            arg0->ReadFloat1C3270("pos4", &spC);
+            arg0->ReadFloat1C3270("speed", &sp4C);
+            switch (mode)
+            {
+            case 0:
+                *(f32 *)(arg1 + 0x100) = sp4C;
+                *(f32 *)(arg1 + 0xF0) = sp0;
+                *(f32 *)(arg1 + 0xF4) = sp4;
+                *(f32 *)(arg1 + 0xF8) = sp8;
+                *(f32 *)(arg1 + 0xFC) = spC;
+                break;
+            case 1:
+                *(f32 *)(arg1 + 0x154) = sp4C;
+                *(f32 *)(arg1 + 0x144) = sp0;
+                *(f32 *)(arg1 + 0x148) = sp4;
+                *(f32 *)(arg1 + 0x14C) = sp8;
+                *(f32 *)(arg1 + 0x150) = spC;
+                break;
+            case 3:
+                *(f32 *)(arg1 + 0x1E4) = sp4C;
+                *(f32 *)(arg1 + 0x1D4) = sp0;
+                *(f32 *)(arg1 + 0x1D8) = sp4;
+                *(f32 *)(arg1 + 0x1DC) = sp8;
+                *(f32 *)(arg1 + 0x1E0) = spC;
+                break;
+            }
+            break;
+        case 0x30:
+            func_001C34C8(arg0, "offset", &sp50, &sp54, &sp58);
+            arg0->ReadFloat1C3270("speed", &sp5C);
+            arg0->ReadFloat1C3270("factor", &sp60);
+            arg0->ReadFloat1C3270("lookfactor", &sp64);
+            arg0->ReadFloat1C3270("lookspeed", &sp68);
+            switch (mode)
+            {
+            case 0:
+                *(f32 *)(arg1 + 0xB0) = sp50;
+                *(f32 *)(arg1 + 0xB8) = sp58;
+                *(f32 *)(arg1 + 0xB4) = sp54;
+                *(f32 *)(arg1 + 0xBC) = sp5C;
+                *(f32 *)(arg1 + 0xC0) = sp60;
+                *(f32 *)(arg1 + 0x104) = sp64;
+                *(f32 *)(arg1 + 0x108) = sp68;
+                break;
+            case 1:
+                *(f32 *)(arg1 + 0x10C) = sp50;
+                *(f32 *)(arg1 + 0x114) = sp58;
+                *(f32 *)(arg1 + 0x110) = sp54;
+                *(f32 *)(arg1 + 0x118) = sp5C;
+                *(f32 *)(arg1 + 0x11C) = sp60;
+                break;
+            case 2:
+                *(f32 *)(arg1 + 0xB0) = sp50;
+                *(f32 *)(arg1 + 0xB8) = sp58;
+                *(f32 *)(arg1 + 0xB4) = sp54;
+                *(f32 *)(arg1 + 0x168) = sp5C;
+                *(f32 *)(arg1 + 0x16C) = sp60;
+                break;
+            case 3:
+                *(f32 *)(arg1 + 0x19C) = sp50;
+                *(f32 *)(arg1 + 0x1A4) = sp58;
+                *(f32 *)(arg1 + 0x1A0) = sp54;
+                *(f32 *)(arg1 + 0x1A8) = sp5C;
+                *(f32 *)(arg1 + 0x1AC) = sp60;
+                break;
+            }
+            break;
+        case 0x3A:
+            done = 1;
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+#endif
+
+extern "C" {
+void func_00198F58__Fi(int);
+void func_00125F38__Fv(void *, void *);
+void SetStr27B538__FPCc(const char *);
+void SetStr27B5B8__FPCc(const char *);
+void SetStr27B638__FPCc(const char *);
+void QueueAssetLoad125FA8__FiPCcii(int, const char *, void *, void *);
+void func_00183A70__FPc();
+void func_00183AF8__FPc();
+void func_00127460();
+}
+
+#ifdef NON_MATCHING
+void func_001285B0(char *arg0, int *arg1)
+{
+    func_00198F58__Fi(0x40000);
+    func_00125F38__Fv((void *)func_00183A70__FPc, (void *)func_00183AF8__FPc);
+    SetStr27B538__FPCc("");
+    SetStr27B5B8__FPCc("");
+    SetStr27B638__FPCc("");
+    if (*arg1 & 1)
+        SetStr27B538__FPCc("cdrom0:");
+    else
+        SetStr27B538__FPCc("host0:");
+    QueueAssetLoad125FA8__FiPCcii(0, "data/scripts/system.ddf", (void *)Action127848, arg1);
+    *(void **)(arg0 + 8) = (void *)func_00127460;
+}
+#endif

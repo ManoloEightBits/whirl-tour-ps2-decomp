@@ -64,7 +64,7 @@ void func_001F9FE8(UnkObj2282E8 *, int);
 void ActionFree20A0E8(void *);
 extern "C" void __builtin_delete(void *);
 
-void func_002282E8(UnkObj2282E8 *arg0, int arg1)
+void IVP_Constraint_Slot7_002282E8(UnkObj2282E8 *arg0, int arg1)
 {
     arg0->mVt00 = data_002AE268;
     if (arg0->mFlags04 & 3)

@@ -10,6 +10,7 @@ void func_001F3E90(int, void *); // 0x001F3E90
 void func_002090B0(void *); // 0x002090B0
 void func_00209800(void *, int, void *); // 0x00209800
 void Matrix3TransposeCopy206868(f32 *, f32 *); // 0x00206868
+void func_002067A0(void *, void *, void *); // 0x002067A0
 extern char data_002AD9F0[]; // vtable of IVP_Constraint_Local
 
 void IVP_Constraint_Local::Slot1(void *)
@@ -37,6 +38,53 @@ void IVP_Constraint_Local::Dtor21EE58(int flags)
     }
     Dtor2282E8(flags);
 }
+
+#ifdef NON_MATCHING
+void IVP_Constraint_Local::ChangeTranslationAxes_Slot10()
+{
+    char sp0[0x40];
+    char sp40[0x30];
+    char sp70[0x30];
+    Vec4f spA0[3];
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    int b = mFieldC0;
+    int i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    if (b != 0)
+        func_001F3E90(b, sp0);
+    else
+        func_002090B0(sp0);
+    i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    func_00209800(sp0, 0, sp40);
+    i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    func_00209800((char *)this + 0x80, (int)sp40, sp70);
+    Matrix3TransposeCopy206868((f32 *)((char *)this + 0x80), (f32 *)sp40);
+    i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    func_002067A0(sp70, (char *)this + 0xD0, spA0);
+    *(Vec4f *)((char *)this + 0xD0) = spA0[0];
+    *(Vec4f *)((char *)this + 0xE0) = spA0[1];
+    *(Vec4f *)((char *)this + 0xF0) = spA0[2];
+}
+#endif
 
 void IVP_Constraint_Local::ChangeTranslationAxes_Slot11(int arg)
 {
