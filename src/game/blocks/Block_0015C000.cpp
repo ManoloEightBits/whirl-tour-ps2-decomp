@@ -1,9 +1,11 @@
 #include "common/types.h"
+#include "game/Parser.h"
 
 // Functions of 0x0015C000..0x0015FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_0015F318();       // 0x0015F318
+class AI_Boss;
+extern "C" void Method15F318__7AI_Boss(AI_Boss *); // 0x0015F318
 void func_0015F3C8(void *); // 0x0015F3C8
 void func_0015F458();       // 0x0015F458
 
@@ -15,9 +17,9 @@ void func_0015E960()
 {
 }
 
-void func_0015F2F8()
+void func_0015F2F8(AI_Boss *arg0)
 {
-    func_0015F318();
+    Method15F318__7AI_Boss(arg0);
 }
 
 void func_0015F3A8(void *arg0)
@@ -256,3 +258,233 @@ char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
     return obj;
 }
 #endif
+
+extern UnkKeyword data_00262398[];
+extern "C" int strcmp(const char *, const char *);
+extern "C" void *memset(void *, int, unsigned int);
+void func_0015E7E0(void *); // 0x0015E7E0
+int func_001C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
+u32 HashStringCRC32(const char *); // 0x001B1CD0
+f32 Cos1B19E8(f32); // 0x001B19E8
+extern "C" f32 Cos1B19E8__Ff(f32);
+
+void ParseBoss15DD70(UnkParser *arg0, char *arg1, char *arg2)
+{
+    struct UnkBoss15DD70 {
+        char pad00[0x50];
+        f32 mArr50[16];
+        char pad90[0x16C];
+        u8 mCount1FC;
+        char pad1FD[3];
+        u32 mArr200[4];
+    };
+    char sp0[0x80];
+    char sp80[0x80];
+    char sp100[0x80];
+    char sp180[0x20];
+    f32 sp220, sp224, sp228, sp22C, sp230, sp234, sp238;
+    f32 sp23C, sp240;
+    f32 sp244, sp248, sp24C, sp250, sp254, sp258, sp25C, sp260, sp264, sp268;
+    f32 sp26C, sp270;
+    f32 sp274;
+    f32 sp278, sp27C, sp280;
+    f32 sp284, sp288, sp28C, sp290;
+    f32 sp294, sp298, sp29C;
+    f32 sp2A0, sp2A4, sp2A8, sp2AC, sp2B0;
+    f32 sp2B4, sp2B8, sp2BC;
+    f32 sp2C0, sp2C4, sp2C8, sp2CC;
+    f32 sp2D0;
+    f32 sp2D4;
+    f32 sp2D8;
+
+    arg0->ReadString1C2C78("name", arg2);
+    func_0015E7E0(arg1);
+    sp0[0] = 0;
+    sp80[0] = 0;
+    sp100[0] = 0;
+    if (arg0->ReadString1C2C78("attack", sp0) != 0)
+        *(u32 *)(arg1 + 0x0) = HashStringCRC32(sp0);
+    if (arg0->ReadString1C2C78("bosssound", sp80) != 0)
+        *(u32 *)(arg1 + 0x4) = HashStringCRC32(sp80);
+    if (arg0->ReadString1C2C78("bossmovement", sp100) != 0)
+        *(u32 *)(arg1 + 0x8) = HashStringCRC32(sp100);
+
+    int curState = 0;
+    int done = 0;
+    while (arg0->mEof102C == 0 && done == 0)
+    {
+        arg0->NextKeyword1C1D28(data_00262398);
+        switch (arg0->mToken14)
+        {
+        case 0:
+            if (arg0->ReadFloat1C3270("weakness", &sp220) != 0)
+                *(f32 *)(arg1 + 0xC) = sp220;
+            if (arg0->ReadFloat1C3270("collisiondamage", &sp224) != 0)
+                *(f32 *)(arg1 + 0x10) = sp224;
+            if (arg0->ReadFloat1C3270("invtime", &sp228) != 0)
+                *(f32 *)(arg1 + 0x58) = sp228;
+            if (func_001C34C8(arg0, "invcolor", &sp22C, &sp230, &sp234) != 0)
+            {
+                f32 *v = (f32 *)(arg1 + 0x1F0);
+                v[0] = sp22C;
+                v[1] = sp230;
+                v[2] = sp234;
+            }
+            if (arg0->ReadFloat1C3270("maxrandchange", &sp238) != 0)
+                *(f32 *)(arg1 + 0x40) = sp238;
+            break;
+        case 1:
+            if (arg0->ReadFloat1C3270("interval", &sp23C) != 0)
+                *(f32 *)(arg1 + 0x1EC) = sp23C;
+            if (arg0->ReadFloat1C3270("probability", &sp240) != 0)
+                *(f32 *)(arg1 + 0x1E8) = sp240;
+            break;
+        case 2:
+            if (arg0->ReadFloat1C3270("hfov", &sp244) != 0)
+                *(f32 *)(arg1 + 0x14) = Cos1B19E8__Ff(sp244 * 0.008726647f);
+            if (arg0->ReadFloat1C3270("vfov", &sp248) != 0)
+                *(f32 *)(arg1 + 0x18) = Cos1B19E8__Ff(sp248 * 0.008726647f);
+            if (arg0->ReadFloat1C3270("range", &sp24C) != 0)
+                *(f32 *)(arg1 + 0x1C) = sp24C * sp24C;
+            if (arg0->ReadFloat1C3270("wall", &sp250) != 0)
+                *(f32 *)(arg1 + 0x20) = sp250;
+            if (arg0->ReadFloat1C3270("lookat", &sp254) != 0)
+                *(f32 *)(arg1 + 0x24) = sp254 * sp254;
+            if (arg0->ReadFloat1C3270("minapproach", &sp258) != 0)
+                *(f32 *)(arg1 + 0x34) = sp258 * sp258;
+            if (arg0->ReadFloat1C3270("maxapproach", &sp25C) != 0)
+                *(f32 *)(arg1 + 0x38) = sp25C * sp25C;
+            if (arg0->ReadFloat1C3270("minpercentage", &sp260) != 0)
+                *(f32 *)(arg1 + 0x3C) = sp260 * sp260;
+            if (arg0->ReadFloat1C3270("hearrange", &sp264) != 0)
+                *(f32 *)(arg1 + 0x30) = sp264 * sp264;
+            if (arg0->ReadFloat1C3270("turnthreshold", &sp268) != 0)
+                *(f32 *)(arg1 + 0x44) = sp268;
+            break;
+        case 3:
+            if (arg0->ReadFloat1C3270("lookat", &sp26C) != 0)
+                *(f32 *)(arg1 + 0x24) = sp26C * sp26C;
+            if (arg0->ReadFloat1C3270("bodytoheadturn", &sp270) != 0)
+                *(f32 *)(arg1 + 0x28) = sp270;
+            if (arg0->ReadString1C2C78("bone", sp180) != 0)
+            {
+                if (strcmp("head", sp180) == 0)
+                    *(int *)(arg1 + 0x2C) = 1;
+                else if (strcmp("neck", sp180) == 0)
+                    *(int *)(arg1 + 0x2C) = 2;
+            }
+            break;
+        case 5:
+            {
+                char sp1A0[0x80] = "";
+                if (arg0->ReadString1C2C78("name", sp1A0) != 0)
+                {
+                    ((UnkBoss15DD70 *)arg1)->mArr200[((UnkBoss15DD70 *)arg1)->mCount1FC] = HashStringCRC32(sp1A0);
+                    ((UnkBoss15DD70 *)arg1)->mCount1FC++;
+                }
+            }
+            break;
+        case 8:
+            arg0->ReadString1C2C78("name", sp180);
+            arg0->ReadFloat1C3270("time", &sp274);
+            if (strcmp("wandering", sp180) == 0)
+                curState = 0xE;
+            else if (strcmp("patrolling", sp180) == 0)
+                curState = 0xF;
+            else if (strcmp("looking", sp180) == 0)
+                curState = 0xC;
+            else if (strcmp("following", sp180) == 0)
+                curState = 8;
+            else if (strcmp("investigating", sp180) == 0)
+                curState = 9;
+            else if (strcmp("evading", sp180) == 0)
+                curState = 7;
+            else if (strcmp("attacking", sp180) == 0)
+                curState = 4;
+            else
+                curState = -1;
+            if (curState != -1)
+                ((UnkBoss15DD70 *)arg1)->mArr50[curState] = sp274;
+            break;
+        case 9:
+            switch (curState)
+            {
+            case 14:
+                if (arg0->ReadFloat1C3270("patrol", &sp278) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x94) = sp278;
+                if (arg0->ReadFloat1C3270("look", &sp27C) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x98) = sp27C + sp278;
+                if (arg0->ReadFloat1C3270("follow", &sp280) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x9C) = sp280;
+                break;
+            case 15:
+                if (arg0->ReadFloat1C3270("changepath", &sp284) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x94) = sp284;
+                if (arg0->ReadFloat1C3270("wander", &sp288) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x98) = sp288;
+                if (arg0->ReadFloat1C3270("look", &sp28C) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x9C) = sp28C;
+                if (arg0->ReadFloat1C3270("follow", &sp290) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0xA0) = sp290;
+                break;
+            case 12:
+                if (arg0->ReadFloat1C3270("wander", &sp294) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x94) = sp294;
+                if (arg0->ReadFloat1C3270("patrol", &sp298) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x98) = sp298 + sp294;
+                if (arg0->ReadFloat1C3270("follow", &sp29C) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x9C) = sp29C;
+                break;
+            case 8:
+                if (arg0->ReadFloat1C3270("attack", &sp2A0) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x94) = sp2A0;
+                if (arg0->ReadFloat1C3270("evade", &sp2A4) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x98) = sp2A4;
+                if (arg0->ReadFloat1C3270("wander", &sp2A8) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x9C) = sp2A8;
+                if (arg0->ReadFloat1C3270("patrol", &sp2AC) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0xA0) = sp2AC + sp2A8;
+                if (arg0->ReadFloat1C3270("look", &sp2B0) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0xA4) = sp2B0;
+                break;
+            case 9:
+                if (arg0->ReadFloat1C3270("wander", &sp2B4) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x94) = sp2B4;
+                if (arg0->ReadFloat1C3270("look", &sp2B8) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x98) = sp2B8;
+                if (arg0->ReadFloat1C3270("follow", &sp2BC) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x9C) = sp2BC;
+                break;
+            case 7:
+                if (arg0->ReadFloat1C3270("attack", &sp2C0) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x94) = sp2C0;
+                if (arg0->ReadFloat1C3270("look", &sp2C4) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x98) = sp2C4;
+                if (arg0->ReadFloat1C3270("stopevade", &sp2C8) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x9C) = sp2C8;
+                if (arg0->ReadFloat1C3270("patrol", &sp2CC) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0xA0) = sp2CC;
+                break;
+            case 4:
+                if (arg0->ReadFloat1C3270("evade", &sp2D0) != 0)
+                    *(f32 *)(arg1 + curState * 0x14 + 0x94) = sp2D0;
+                break;
+            }
+            break;
+        case 10:
+            if (arg0->ReadFloat1C3270("radius", &sp2D4) != 0)
+                *(f32 *)(arg1 + 0x48) = sp2D4 * sp2D4;
+            break;
+        case 11:
+            if (arg0->ReadFloat1C3270("radius", &sp2D8) != 0)
+                *(f32 *)(arg1 + 0x4C) = sp2D8 * sp2D8;
+            break;
+        case 14:
+            done = 1;
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}

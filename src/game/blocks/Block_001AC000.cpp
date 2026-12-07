@@ -810,3 +810,66 @@ void *func_001AFB90(f32 fparg0, f32 fparg1)
     }
     return p;
 }
+
+struct UnkObj1C43F0;
+int func_001C4610(UnkObj1C43F0 *, UnkObj1C43F0 *); // 0x001C4610
+void func_001C45B8(UnkObj1C43F0 *, UnkObj1C43F0 *, Vec3f *, f32); // 0x001C45B8
+
+#ifdef NON_MATCHING
+// 137/156 diffs at 0x001ADC38: register allocation ($s0-$s2) and address/loop scheduling
+void func_001ADC38(Obj1AF5E0 *arg0, f32 arg1)
+{
+    if (arg0->mField0C >= 2 && arg1 != 0.0f)
+    {
+        for (u32 i = 0; i < (u32)(arg0->mField0C - 1); i++)
+        {
+            u8 stride = arg0->mField01;
+            u32 next = i + 1;
+            UnkObj1C43F0 *a = (UnkObj1C43F0 *)((u8 *)arg0 + i * stride * 4 + 0x10);
+            UnkObj1C43F0 *b = (UnkObj1C43F0 *)((u8 *)arg0 + next * stride * 4 + 0x10);
+            if (func_001C4610(a, b) != 0)
+            {
+                arg0->mField0C--;
+                int rem = arg0->mField0C - next;
+                if (rem != 0)
+                {
+                    u8 s = arg0->mField01;
+                    memcpy((u8 *)arg0 + next * s * 4 + 0x10,
+                           (u8 *)arg0 + (i + 2) * s * 4 + 0x10,
+                           rem * 4 * s);
+                }
+                i--;
+            }
+        }
+    }
+    if (arg0->mField0C >= 3 && arg1 != 0.0f)
+    {
+        for (u32 i = 0; i < (u32)(arg0->mField0C - 2); i++)
+        {
+            u8 s = arg0->mField01;
+            u32 next2 = i + 2;
+            f32 *mid = (f32 *)((u8 *)arg0 + (i * s + s) * 4 + 0x10);
+            f32 *a = (f32 *)((u8 *)arg0 + i * s * 4 + 0x10);
+            f32 *b = (f32 *)((u8 *)arg0 + next2 * s * 4 + 0x10);
+            Vec3f sp0;
+            func_001C45B8((UnkObj1C43F0 *)a, (UnkObj1C43F0 *)b, &sp0, (mid[0] - a[0]) / (b[0] - a[0]));
+            if (fabsf(mid[1] - sp0.x) < arg1 &&
+                fabsf(mid[2] - sp0.y) < arg1 &&
+                fabsf(mid[3] - sp0.z) < arg1)
+            {
+                arg0->mField0C--;
+                u32 next1 = i + 1;
+                int rem = arg0->mField0C - next1;
+                if (rem != 0)
+                {
+                    u8 s2 = arg0->mField01;
+                    memcpy((u8 *)arg0 + next1 * s2 * 4 + 0x10,
+                           (u8 *)arg0 + next2 * s2 * 4 + 0x10,
+                           rem * 4 * s2);
+                }
+                i--;
+            }
+        }
+    }
+}
+#endif

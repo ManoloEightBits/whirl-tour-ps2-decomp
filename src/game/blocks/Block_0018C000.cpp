@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "game/GL.h"
+#include "game/SoundEffect.h"
 
 // Functions of 0x0018C000..0x0018FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -848,7 +849,7 @@ char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, ch
 #endif
 
 void func_00194F90(UnkNode *);
-void func_0018D918(UnkObj18CC70 *arg0)
+void AI_AttackSpray_Slot4_0018D918(UnkObj18CC70 *arg0)
 {
     arg0->mFlags18 |= 0xB00;
     for (u8 i = 0; i < arg0->mSub2C->mCount02; i++)
@@ -884,3 +885,59 @@ void func_0018C888(UnkObj18C888 *arg0)
         arg0->mArr38[i]->Virt3();
     }
 }
+
+#ifdef NON_MATCHING
+// 169/175 diffs at 0x0018C440: register/branch scheduling
+void func_0018C440(char *arg0, int arg1, f32 fparg0, f32 fparg1)
+{
+    if (*(f32 *)(arg0 + 0x30) < *(f32 *)(*(char **)(arg0 + 0x1C) + 0x4))
+    {
+        *(f32 *)(arg0 + 0x30) += fparg1;
+        for (u32 i = 0; i < *(u32 *)(arg0 + 0x34); i++)
+        {
+            char *elem = *(char **)(*(char **)(arg0 + 0x38) + i * 4);
+            char *vt = *(char **)(elem + 0x54);
+            if (*(int *)(elem + 0x1C) & arg1)
+            {
+                typedef void (*Fn)(void *);
+                ((Fn)(*(void **)(vt + 0x34)))(elem + *(short *)(vt + 0x30));
+            }
+            else if (*(int *)(elem + 0x20) & arg1)
+            {
+                typedef void (*Fn)(void *);
+                ((Fn)(*(void **)(vt + 0x3C)))(elem + *(short *)(vt + 0x38));
+            }
+            char *elem2 = *(char **)(*(char **)(arg0 + 0x38) + i * 4);
+            char *vt2 = *(char **)(elem2 + 0x54);
+            typedef void (*UpdateFn)(void *, f32, f32);
+            ((UpdateFn)(*(void **)(vt2 + 0x14)))(elem2 + *(short *)(vt2 + 0x10), fparg0, fparg1);
+            char *elem3 = *(char **)(*(char **)(arg0 + 0x38) + i * 4);
+            if ((*(int *)(elem3 + 0x18) & 0x1000) && !(*(int *)(arg0 + 0x18) & 0x400))
+            {
+                *(f32 *)(arg0 + 0x30) -= *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC);
+                *(int *)(elem3 + 0x18) &= ~0x1000;
+                *(int *)(arg0 + 0x18) |= 0x600;
+            }
+        }
+        if (arg1 & 0x01F8E000)
+        {
+            char *s = *(char **)(arg0 + 0x20);
+            if (*(u8 *)(s + 0x15) != 0)
+            {
+                SoundEffect *se = *(SoundEffect **)(arg0 + 0x28);
+                se->SetSoundId(*(int *)(s + (rand() % (int)*(u8 *)(s + 0x15)) * 4 + 0x9C));
+                se->mField20 = ((f32)((rand() % 101) - 0x32) * 0.02f >= 0.0f) ? 1.25f : 0.75f;
+                se->field_0x1C = 1.0f - (f32)(rand() % 10001) * 0.00002f;
+                se->mPos00 = *(Vec3f *)(*(char **)(arg0 + 0x2C) + 0x30);
+                se->Start1419A0(0);
+            }
+        }
+    }
+    else
+    {
+        *(f32 *)(arg0 + 0x30) = 0.0f;
+        *(int *)(arg0 + 0x18) = (*(int *)(arg0 + 0x18) & ~0x40) | 1;
+        func_0018C7E8(arg0);
+    }
+}
+#endif

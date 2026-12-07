@@ -490,3 +490,35 @@ void func_00164F90(UnkObj164F90 *arg0)
         idx += 2;
     }
 }
+
+struct UnkElem167640
+{
+    u8 m0;
+    u8 m1;
+    u8 m2;
+    u8 m3;
+    u8 m4;
+    u8 m5;
+    u8 m6;
+    u8 m7;
+};
+
+struct UnkObj167640
+{
+    char pad00[0x14];
+    UnkElem167640 *mArr14; // 0x14
+};
+
+void func_00167640(UnkObj167640 *arg0, int arg1)
+{
+    int off = (arg1 + 2) * 8;
+    int off2 = off + 4;
+    ((u8 *)arg0->mArr14)[off + 0] = 0;
+    ((u8 *)arg0->mArr14)[off + 1] = 0;
+    ((u8 *)arg0->mArr14)[off + 2] = 0;
+    ((u8 *)arg0->mArr14)[off + 3] = 0;
+    ((u8 *)arg0->mArr14)[off2 + 0] = 0;
+    ((u8 *)arg0->mArr14)[off2 + 1] = 0;
+    ((u8 *)arg0->mArr14)[off2 + 2] = 0;
+    ((u8 *)arg0->mArr14)[off2 + 3] = 0;
+}

@@ -1031,3 +1031,105 @@ int func_001756B8(char *arg0)
     return ret;
 }
 #endif
+
+void func_00126708(void *, int); // 0x00126708
+
+struct UnkSub174198_1C
+{
+    char pad00[0x4];
+    u32 mKind04;      // 0x04
+    int mFlags08;     // 0x08
+    int mField0C;     // 0x0C
+    char pad10[0x100];
+    int mField110;    // 0x110
+    void *mObj114;    // 0x114
+};
+
+struct UnkArg174198
+{
+    char pad00[0x18];
+    int mField18;            // 0x18
+    UnkSub174198_1C *mSub1C; // 0x1C
+    int mField20;            // 0x20
+    int mFlags24;            // 0x24
+};
+
+#ifdef NON_MATCHING
+// 0x00174198: 85/103 diffs — switch match variable and ok2/ok3 movn scheduling.
+void func_00174198(Scooter *arg0, void *arg1Void)
+{
+    UnkArg174198 *arg1 = (UnkArg174198 *)arg1Void;
+    int match = 0;
+    switch (arg1->mSub1C->mKind04)
+    {
+    case 0:
+        if (arg0->mState208->mState00 == 1 || arg0->mState208->mState00 == 3)
+            match = 1;
+        break;
+    case 4:
+        match = 1;
+        break;
+    case 1:
+        match = (arg0->mState208->mState00 == 0xA);
+        break;
+    case 2:
+        match = (arg0->mState208->mState00 == 7);
+        break;
+    case 3:
+        match = (arg0->mState208->mState00 == 9);
+        break;
+    }
+    UnkSub174198_1C *sub = arg1->mSub1C;
+    int flags = sub->mFlags08;
+    int ok = 1;
+    if (flags & 1)
+    {
+        ok = (arg1->mFlags24 & 1) ? 0 : 1;
+    }
+    if (match != 0 && ok != 0)
+    {
+        int f18 = arg1->mField18;
+        int f638 = *(int *)&arg0->mField638;
+        if ((f18 >> 1) != (f638 >> 1))
+        {
+            *(int *)&arg0->mField638 = f18;
+            return;
+        }
+        if (f18 == f638)
+        {
+            *(int *)&arg0->mField638 = f18;
+            return;
+        }
+        int ok2 = 1;
+        if (sub->mField110 >= 0)
+        {
+            ok2 = (*(int *)((char *)arg0 + 0x214) == sub->mField110) ? 1 : 0;
+        }
+        int ok3 = 1;
+        if (flags & 4)
+        {
+            ok3 = (f18 >= f638) ? 1 : 0;
+        }
+        if (ok2 == 0 || ok3 == 0)
+        {
+            *(int *)&arg0->mField638 = f18;
+        }
+        else
+        {
+            arg1->mFlags24 |= 1;
+            if (sub->mField0C > 0)
+            {
+                func_00185F50(arg0->mField500);
+            }
+            if (arg1->mSub1C->mObj114 != 0)
+            {
+                func_00126708(arg1->mSub1C->mObj114, 0);
+            }
+            if (arg1->mSub1C->mFlags08 & 2)
+            {
+                arg0->mState208->mFlags04 |= 0x40000;
+            }
+        }
+    }
+}
+#endif

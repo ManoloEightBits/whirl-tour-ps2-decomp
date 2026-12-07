@@ -618,3 +618,66 @@ int func_001C6600(void *, const u8 *arg1)
     }
     return crc | 0x80000000;
 }
+
+extern "C" void *__builtin_new(unsigned int);
+int func_0020DB00(int, int, int); // 0x0020DB00
+void func_0020D160(int, int, int); // 0x0020D160
+
+struct UnkPair1C68D0
+{
+    u32 mA;
+    u32 mB;
+};
+
+struct UnkObj1C68D0
+{
+    int mVtbl00;
+    int mHash04;
+};
+
+static inline u32 HashPair1C68D0(UnkPair1C68D0 *p)
+{
+    u8 *s = (u8 *)p;
+    u32 crc = 0xFFFFFFFF;
+    for (int i = 0; i < 4; i++)
+    {
+        crc = data_0027B890[(crc ^ *s++) & 0xFF] ^ (crc >> 8);
+    }
+    return crc | 0x80000000;
+}
+
+void func_001C68D0(UnkObj1C68D0 *arg0, u32 arg1, u32 arg2)
+{
+    UnkPair1C68D0 *pair = (UnkPair1C68D0 *)__builtin_new(8);
+    if (arg1 < arg2)
+    {
+        pair->mA = arg1;
+        pair->mB = arg2;
+    }
+    else
+    {
+        pair->mA = arg2;
+        pair->mB = arg1;
+    }
+    int h = arg0->mHash04;
+    if (func_0020DB00(h, (int)pair, HashPair1C68D0(pair)) == 0)
+    {
+        int h2 = arg0->mHash04;
+        func_0020D160(h2, (int)pair, HashPair1C68D0(pair));
+    }
+}
+
+void func_001C45B8(UnkObj1C43F0 *arg0, UnkObj1C43F0 *arg1, Vec3f *arg2, f32 fparg0)
+{
+    Vec3f *p0 = (Vec3f *)&arg0->mA04;
+    Vec3f *p1 = (Vec3f *)&arg1->mA04;
+    f32 x = p0->x;
+    f32 y = p0->y;
+    f32 z = p0->z;
+    f32 dx = p1->x - x;
+    f32 dy = p1->y - y;
+    f32 dz = p1->z - z;
+    arg2->x = x + fparg0 * dx;
+    arg2->y = y + fparg0 * dy;
+    arg2->z = z + fparg0 * dz;
+}

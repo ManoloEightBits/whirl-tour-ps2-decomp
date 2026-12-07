@@ -928,8 +928,6 @@ void func_001A95A0(int arg0, const char *arg1)
 
 void func_001AAD38(unsigned int, s16, s16);
 
-#ifdef NON_MATCHING
-// 0x001A6150: 2/65 diffs — lhu vs lh on data_0027B438/data_0027B43C.
 int func_001A6150(unsigned short arg0, int arg1, int arg2)
 {
     if ((unsigned int)arg0 >= 0x30U)
@@ -937,12 +935,13 @@ int func_001A6150(unsigned short arg0, int arg1, int arg2)
     func_001AAD38(arg0, arg1, arg2);
     StartCmdInl(2);
     SOUND_PUSH(arg0);
-    SOUND_PUSH(*(s16 *)&data_0027B438);
-    SOUND_PUSH(*(s16 *)&data_0027B43C);
+    int v1 = *(s16 *)&data_0027B438;
+    int v2 = *(s16 *)&data_0027B43C;
+    SOUND_PUSH(v1);
+    SOUND_PUSH(v2);
     SOUND_EndCommand();
     return 0;
 }
-#endif
 
 extern int data_002792A0[];
 

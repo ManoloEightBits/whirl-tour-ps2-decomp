@@ -547,7 +547,62 @@ struct UnkHash20D9E0
     UnkEntry20D9E0 *mEntries08; // 0x08
 };
 
-void func_0020D160(UnkHash20D9E0 *, int, int);
+void func_0020D160(int, int, int);
+
+#ifdef NON_MATCHING
+// 0x0020D160: 10/113 diffs — rehash newCap/i scheduling and swap store order.
+void func_0020D160(int arg0Void, int arg1, int arg2)
+{
+    UnkHash20D9E0 *arg0 = (UnkHash20D9E0 *)arg0Void;
+    if (arg0->mCapM1_00 < (int)(arg0->mSize04 * 2))
+    {
+        int oldCapM1 = arg0->mCapM1_00;
+        UnkEntry20D9E0 *oldEntries = arg0->mEntries08;
+        int newCap = oldCapM1 * 2 + 2;
+        arg0->mCapM1_00 = newCap - 1;
+        arg0->mEntries08 = (UnkEntry20D9E0 *)func_0020A080(newCap, 8);
+        int savedSize = arg0->mSize04;
+        UnkEntry20D9E0 *cur = oldEntries;
+        for (int i = oldCapM1; i >= 0; i--)
+        {
+            int v = cur->mField04;
+            if (v != 0)
+            {
+                func_0020D160((int)arg0, v, cur->mField00);
+            }
+            cur++;
+        }
+        arg0->mSize04 = savedSize;
+        if (arg0->mFlag07 == 0 && oldEntries != 0)
+        {
+            ActionFree20A0E8(oldEntries);
+        }
+        arg0->mFlag07 = 0;
+    }
+    arg0->mSize04 = arg0->mSize04 + 1;
+    int idx = arg2 & arg0->mCapM1_00;
+    int probe = idx;
+    UnkEntry20D9E0 *entry = &arg0->mEntries08[idx];
+    while (entry->mField04 != 0)
+    {
+        int existingKey = entry->mField00;
+        int home = existingKey & arg0->mCapM1_00;
+        if (probe < home)
+        {
+            int tmpVal = entry->mField04;
+            probe = home;
+            entry->mField00 = arg2;
+            entry->mField04 = arg1;
+            arg2 = existingKey;
+            arg1 = tmpVal;
+        }
+        idx = (idx + 1) & arg0->mCapM1_00;
+        entry = &arg0->mEntries08[idx];
+    }
+    arg0->mEntries08[idx].mField04 = arg1;
+    arg0->mEntries08[idx].mField00 = arg2;
+}
+#endif
 
 void func_0020D9E0(UnkHash20D9E0 *arg0, int arg1)
 {
@@ -562,7 +617,7 @@ void func_0020D9E0(UnkHash20D9E0 *arg0, int arg1)
         int v = cur->mField04;
         if (v != 0)
         {
-            func_0020D160(arg0, v, cur->mField00);
+            func_0020D160((int)arg0, v, cur->mField00);
         }
         cur++;
     }

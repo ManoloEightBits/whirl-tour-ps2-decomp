@@ -392,7 +392,6 @@ struct UnkObj18B200
     int mField56C;        // 0x56C
 };
 
-#ifdef NON_MATCHING
 // 0x0018B200: still differs from the game.
 UnkObj18B200 *func_0018B200()
 {
@@ -401,9 +400,9 @@ UnkObj18B200 *func_0018B200()
     if (obj != 0)
     {
         func_001973A0(obj, 0.0f, 0.0f, 0.0f);
-        obj->mField18 = data_0018AFF0;
-        obj->mField20 = func_0018B528;
-        obj->mField1C = func_0018B9C0;
+        do { obj->mField18 = data_0018AFF0; } while (0);
+        do { obj->mField20 = func_0018B528; } while (0);
+        do { obj->mField1C = func_0018B9C0; } while (0);
         obj->mField94 = (UnkSub190C88 *)func_00190C88();
         const char *a = func_00150A18();
         const char *b = func_00150A40();
@@ -465,4 +464,3 @@ UnkObj18B200 *func_0018B200()
     }
     return obj;
 }
-#endif

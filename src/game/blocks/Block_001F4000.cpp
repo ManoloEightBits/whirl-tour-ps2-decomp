@@ -762,3 +762,55 @@ void func_001F6AE8(UnkObj1F6AE8 *arg0, int arg1)
     }
 }
 #endif
+
+extern "C" void *func_001F5D88(void *, void *); // 0x001F5D88
+extern "C" int func_001F4448(void *); // 0x001F4448
+
+#ifdef NON_MATCHING
+// 8/102 diffs at 0x001F5E48: mfc1 nop placement before bltzl/bltz
+void func_001F5E48(char *arg0, char **arg1)
+{
+    char *vt = *(char **)arg1;
+    typedef int *(*GetFn)(void *);
+    int *v = ((GetFn)(*(void **)(vt + 0x24)))((char *)arg1 + *(short *)(vt + 0x20));
+    if (*(int *)(arg0 + 0x14) < v[0])
+        return;
+    int cnt = (int)((f32)v[1] * *(f32 *)(*(char **)(arg0 + 0x4) + 0xAC));
+    while (cnt >= 0)
+    {
+        void *node = *(void **)(arg0 + 0x10);
+        *(void **)(arg0 + 0x10) = func_001F5D88(arg0, node);
+        if (node == 0)
+            return;
+        if (func_001F4448(node) == 0)
+        {
+            char *vt2 = *(char **)arg1;
+            typedef void (*DoFn)(void *, void *);
+            ((DoFn)(*(void **)(vt2 + 0x14)))((char *)arg1 + *(short *)(vt2 + 0x10), node);
+            if (*(int *)(arg0 + 0x14) < v[0])
+                return;
+        }
+        cnt--;
+    }
+    if (*(int *)(arg0 + 0x14) >= v[2])
+    {
+        int cnt2 = (int)((f32)v[3] * *(f32 *)(*(char **)(arg0 + 0x4) + 0xAC));
+        while (cnt2 >= 0)
+        {
+            void *node = *(void **)(arg0 + 0x10);
+            if (node == 0)
+                return;
+            *(void **)(arg0 + 0x10) = func_001F5D88(arg0, node);
+            if (func_001F4448(node) == 1)
+            {
+                char *vt2 = *(char **)arg1;
+                typedef void (*DoFn)(void *, void *);
+                ((DoFn)(*(void **)(vt2 + 0x14)))((char *)arg1 + *(short *)(vt2 + 0x10), node);
+                if (*(int *)(arg0 + 0x14) < v[2])
+                    return;
+            }
+            cnt2--;
+        }
+    }
+}
+#endif

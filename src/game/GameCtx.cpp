@@ -1047,3 +1047,45 @@ void QueueCharacterAssets1565F0(u32 arg0)
         break;
     }
 }
+
+struct UnkUnlockEntry153810
+{
+    int mA;
+    int mB;
+};
+
+extern UnkUnlockEntry153810 data_00261CD0[8][8];
+extern UnkUnlockEntry153810 data_00261ED0[8][8];
+
+#ifdef NON_MATCHING
+// 0x00153810: 40/84 diffs — register assignment around data_00261CD0/data_00261ED0 and thresh.
+void func_00153810(int arg0, int arg1)
+{
+    if (gGameCtx262250->mField18 == 0)
+    {
+        int m = gGameCtx262250->mMode00;
+        int ok = (m != 1 && m != 4 && m != 5) ? 1 : 0;
+        if (ok != 0 && gGameCtx262250->mMode00 != 2)
+        {
+            int thresh = arg1 * 2;
+            for (int i = 0; i < 8; i++)
+            {
+                if (arg0 >= thresh)
+                {
+                    if (data_00261CD0[gGameCtx262250->mLevel14][i].mA >= 0)
+                    {
+                        func_00153CE8(data_00261CD0[gGameCtx262250->mLevel14][i].mA,
+                                      data_00261CD0[gGameCtx262250->mLevel14][i].mB, i + 2);
+                    }
+                    if (data_00261ED0[gGameCtx262250->mLevel14][i].mA >= 0)
+                    {
+                        func_00153D80(data_00261ED0[gGameCtx262250->mLevel14][i].mA,
+                                      data_00261ED0[gGameCtx262250->mLevel14][i].mB, i + 2);
+                    }
+                }
+                thresh += arg1;
+            }
+        }
+    }
+}
+#endif

@@ -65,8 +65,11 @@ struct UnkObj139720
 };
 
 struct UnkNode;
+struct UnkObj168338;
 
 void func_00194F90(UnkNode *); // 0x00194F90
+void func_00193100(UnkNode *); // 0x00193100
+void func_00168338(UnkObj168338 *); // 0x00168338
 
 struct UnkSub13B270
 {
@@ -82,6 +85,7 @@ struct UnkObj13B270
     UnkSub13B270 *mSub3C;  // 0x3C
     char pad40[0x8];
     UnkNode **mNodes48;    // 0x48
+    UnkObj168338 *mField4C; // 0x4C
 };
 
 void func_00118B50(int); // 0x00118B50
@@ -163,7 +167,7 @@ struct UnkElem139640
 // Functions of 0x00138000..0x0013BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_0013B300(); // 0x0013B300
+void func_0013B300(UnkObj13B270 *); // 0x0013B300
 
 void Nop138918()
 {
@@ -393,9 +397,9 @@ void func_0013B270(void *arg0, int arg1)
     obj->mField18 = obj->mField18 - 0.2f;
 }
 
-void Action13B300()
+void Action13B300(UnkObj13B270 *arg0)
 {
-    func_0013B300();
+    func_0013B300(arg0);
 }
 
 void func_0013B400(AI_Vehicle *arg0, UnkObj13B400 *arg1)
@@ -474,4 +478,13 @@ void func_0013B480(UnkObj13AF38 *arg0)
     {
         arg0->mArr44[i] = 0;
     }
+}
+
+void func_0013B300(UnkObj13B270 *arg0)
+{
+    for (u8 i = 0; i < arg0->mSub3C->mCount3C && arg0->mNodes48[i] != 0; i++)
+    {
+        func_00193100(arg0->mNodes48[i]);
+    }
+    func_00168338(arg0->mField4C);
 }

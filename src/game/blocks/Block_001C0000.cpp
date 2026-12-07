@@ -831,3 +831,45 @@ void func_001C2B30(UnkObj1C3A00 *arg0, int arg1, int arg2, f32 arg3)
     arg0->mField2030 = 0;
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001C0158: 4/82 diffs — daddu $a1, $sp, $zero hoisted before 0xA / 1 / arg2 - 1.
+char *func_001C0158(int arg0, char *arg1, int arg2)
+{
+    u8 buf[0x100];
+    int done = 0;
+    while (1)
+    {
+        FlushCache(0);
+        int pos = func_0023CE78(arg0 - 1, 0, 1);
+        FlushCache(0);
+        FlushCache(0);
+        int n = func_0023D0B0(arg0 - 1, (int)buf, 0x100);
+        FlushCache(0);
+        if (n == 0)
+            return 0;
+        int eof = 0;
+        int i = 0;
+        u8 *p = buf;
+        do
+        {
+            u8 c = *p++;
+            s8 sc = (s8)c;
+            arg1[i++] = c;
+            if (sc == 0 || sc == '\n')
+                done = 1;
+            if (i >= n)
+                eof = 1;
+            if (i >= arg2 - 1)
+                done = 1;
+        } while (!done && !eof);
+        if (!eof)
+        {
+            func_001C02A0(arg0, pos + i, 0);
+        }
+        arg1[i] = 0;
+        if (done)
+            return arg1;
+    }
+}
+#endif

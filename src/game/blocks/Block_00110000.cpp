@@ -286,8 +286,6 @@ void Action1BCAC0At1121A0(int, UnkObj1121A0 *arg1)
         func_001BCAC0(arg1->mField70);
 }
 
-#ifdef NON_MATCHING
-// 0x00113338: 4 of 282 words differ — $v0/$a0 register swap on mFlag00 = 1 in case 10.
 void ParseScreenItem113338(UnkObj113338 *arg0, UnkParser *parser, const char *name)
 {
     char sp0[0x80];
@@ -350,9 +348,8 @@ void ParseScreenItem113338(UnkObj113338 *arg0, UnkParser *parser, const char *na
                     item->mCmds118[item->mNumCmds114].mNameCRC04 = HashStringCRC32(sp0);
                     item->mCmds118[item->mNumCmds114].mCmd02 = ParseScreenItemCommand113238(sp80);
                     parser->ReadFloat1C3270("data", &item->mCmds118[item->mNumCmds114].mData08);
-                    int flag = 1;
-                    item->mCmds118[item->mNumCmds114].mFlag00 = flag;
-                    goto inc_cmd;
+                    item->mCmds118[item->mNumCmds114].mFlag00 = 1;
+                    item->mNumCmds114++;
                 }
                 break;
             case 11:
@@ -364,7 +361,6 @@ void ParseScreenItem113338(UnkObj113338 *arg0, UnkParser *parser, const char *na
                     item->mCmds118[item->mNumCmds114].mCmd02 = ParseScreenItemCommand113238(sp80);
                     parser->ReadFloat1C3270("data", &item->mCmds118[item->mNumCmds114].mData08);
                     item->mCmds118[item->mNumCmds114].mFlag00 = 0;
-inc_cmd:
                     item->mNumCmds114++;
                 }
                 break;
@@ -379,7 +375,6 @@ inc_cmd:
         arg0->mCount124++;
     }
 }
-#endif
 
 void func_001139C0(FEScreenTable *table)
 {
@@ -402,4 +397,36 @@ void *FindScreenDef113B48(void *arg0, const char *name)
         }
     }
     return found;
+}
+
+#include "game/FEScreen.h"
+void CreateScreen1101A8(void *, int); // 0x001101A8
+
+struct UnkObj111FA8
+{
+    char pad00[0x4];
+    int mField04;         // 0x04
+    int mStack08[20];     // 0x08
+    int mCount58;         // 0x58
+    FEScreen *mScreen5C;  // 0x5C
+    int mNext60;          // 0x60
+};
+
+void func_00111FA8(UnkObj111FA8 *arg0, int arg1, int arg2)
+{
+    if (arg1 != 0x16 && arg2 != 0)
+    {
+        arg0->mStack08[arg0->mCount58] = arg0->mField04;
+        arg0->mCount58++;
+    }
+    FEScreen *s = arg0->mScreen5C;
+    if (s != 0 && arg0->mCount58 > 0)
+    {
+        arg0->mNext60 = arg1;
+        arg0->mField04 = 0x17;
+        s->SetField3C_1();
+        return;
+    }
+    arg0->mNext60 = arg1;
+    ((void (*)(void *))CreateScreen1101A8)(arg0);
 }

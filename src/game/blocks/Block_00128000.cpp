@@ -485,18 +485,19 @@ int func_001C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
 extern UnkKeyword data_0025DE30[];
 
 #ifdef NON_MATCHING
-// 0x0012A3A0: still differs from the game.
+// 0x0012A3A0: 140/494 diffs — stack alignment around 12-byte Vec3f locals (-0x100 vs -0xF0).
 void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
 {
-    f32 sp0, sp4, sp8, spC;
-    f32 sp10, sp14, sp18;
-    f32 sp1C;
-    f32 sp20, sp24, sp28, sp2C;
-    f32 sp30, sp34;
-    f32 sp38, sp3C, sp40;
-    f32 sp44, sp48;
+    f32 v30[3];
+    f32 sp5C, sp60, sp64, sp68;
     f32 sp4C;
-    f32 sp50, sp54, sp58, sp5C, sp60, sp64, sp68;
+    f32 sp44, sp48;
+    f32 sp38, sp3C, sp40;
+    f32 sp30, sp34;
+    f32 sp20, sp24, sp28, sp2C;
+    f32 sp1C;
+    f32 v2F[3];
+    f32 sp0, sp4, sp8, spC;
 
     int mode = 0;
     int done = 0;
@@ -508,24 +509,29 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
         arg0->NextKeyword1C1D28(data_0025DE30);
         switch (arg0->mToken14)
         {
+        case 0x2E:
+            break;
         case 0x2F:
-            if (func_001C34C8(arg0, "force", &sp10, &sp14, &sp18) != 0)
+            if (func_001C34C8(arg0, "force", &v2F[0], &v2F[1], &v2F[2]) != 0)
             {
-                *(f32 *)(arg1 + 0x80) = sp10;
-                *(f32 *)(arg1 + 0x88) = sp18;
-                *(f32 *)(arg1 + 0x84) = sp14;
+                f32 *p = (f32 *)(arg1 + 0x80);
+                p[0] = v2F[0];
+                p[1] = v2F[1];
+                p[2] = v2F[2];
             }
-            if (func_001C34C8(arg0, "max", &sp10, &sp14, &sp18) != 0)
+            if (func_001C34C8(arg0, "max", &v2F[0], &v2F[1], &v2F[2]) != 0)
             {
-                *(f32 *)(arg1 + 0x8C) = sp10;
-                *(f32 *)(arg1 + 0x94) = sp18;
-                *(f32 *)(arg1 + 0x90) = sp14;
+                f32 *p = (f32 *)(arg1 + 0x8C);
+                p[0] = v2F[0];
+                p[1] = v2F[1];
+                p[2] = v2F[2];
             }
-            if (func_001C34C8(arg0, "damp", &sp10, &sp14, &sp18) != 0)
+            if (func_001C34C8(arg0, "damp", &v2F[0], &v2F[1], &v2F[2]) != 0)
             {
-                *(f32 *)(arg1 + 0x98) = sp10;
-                *(f32 *)(arg1 + 0xA0) = sp18;
-                *(f32 *)(arg1 + 0x9C) = sp14;
+                f32 *p = (f32 *)(arg1 + 0x98);
+                p[0] = v2F[0];
+                p[1] = v2F[1];
+                p[2] = v2F[2];
             }
             break;
         case 0x31:
@@ -679,7 +685,7 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
             }
             break;
         case 0x30:
-            func_001C34C8(arg0, "offset", &sp50, &sp54, &sp58);
+            func_001C34C8(arg0, "offset", &v30[0], &v30[1], &v30[2]);
             arg0->ReadFloat1C3270("speed", &sp5C);
             arg0->ReadFloat1C3270("factor", &sp60);
             arg0->ReadFloat1C3270("lookfactor", &sp64);
@@ -687,32 +693,44 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
             switch (mode)
             {
             case 0:
-                *(f32 *)(arg1 + 0xB0) = sp50;
-                *(f32 *)(arg1 + 0xB8) = sp58;
-                *(f32 *)(arg1 + 0xB4) = sp54;
+                {
+                    f32 *p = (f32 *)(arg1 + 0xB0);
+                    p[0] = v30[0];
+                    p[1] = v30[1];
+                    p[2] = v30[2];
+                }
                 *(f32 *)(arg1 + 0xBC) = sp5C;
                 *(f32 *)(arg1 + 0xC0) = sp60;
                 *(f32 *)(arg1 + 0x104) = sp64;
                 *(f32 *)(arg1 + 0x108) = sp68;
                 break;
             case 1:
-                *(f32 *)(arg1 + 0x10C) = sp50;
-                *(f32 *)(arg1 + 0x114) = sp58;
-                *(f32 *)(arg1 + 0x110) = sp54;
+                {
+                    f32 *p = (f32 *)(arg1 + 0x10C);
+                    p[0] = v30[0];
+                    p[1] = v30[1];
+                    p[2] = v30[2];
+                }
                 *(f32 *)(arg1 + 0x118) = sp5C;
                 *(f32 *)(arg1 + 0x11C) = sp60;
                 break;
             case 2:
-                *(f32 *)(arg1 + 0xB0) = sp50;
-                *(f32 *)(arg1 + 0xB8) = sp58;
-                *(f32 *)(arg1 + 0xB4) = sp54;
+                {
+                    f32 *p = (f32 *)(arg1 + 0xB0);
+                    p[0] = v30[0];
+                    p[1] = v30[1];
+                    p[2] = v30[2];
+                }
                 *(f32 *)(arg1 + 0x168) = sp5C;
                 *(f32 *)(arg1 + 0x16C) = sp60;
                 break;
             case 3:
-                *(f32 *)(arg1 + 0x19C) = sp50;
-                *(f32 *)(arg1 + 0x1A4) = sp58;
-                *(f32 *)(arg1 + 0x1A0) = sp54;
+                {
+                    f32 *p = (f32 *)(arg1 + 0x19C);
+                    p[0] = v30[0];
+                    p[1] = v30[1];
+                    p[2] = v30[2];
+                }
                 *(f32 *)(arg1 + 0x1A8) = sp5C;
                 *(f32 *)(arg1 + 0x1AC) = sp60;
                 break;
@@ -755,5 +773,75 @@ void func_001285B0(char *arg0, int *arg1)
         SetStr27B538__FPCc("host0:");
     QueueAssetLoad125FA8__FiPCcii(0, "data/scripts/system.ddf", (void *)Action127848, arg1);
     *(void **)(arg0 + 8) = (void *)func_00127460;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00128AF8: 61/98 diffs — float constant order and WorldSpawn loop indexing.
+void func_00128AF8(WorldDef *arg0, const char *arg1, const char *arg2, int arg3)
+{
+    f32 c03 = 0.3f;
+    arg0->mAmbient189C[2] = c03;
+    arg0->mFogStart18B8 = 20.0f;
+    arg0->mFogEnd18BC = 1000.0f;
+    arg0->mField18D8 = arg3;
+    arg0->mMapRatio187C = 0.5f;
+    arg0->mViewFar18CC = 300.0f;
+    arg0->mNameCrc00 = 0;
+    arg0->mBgColor1890[0] = 0.0f;
+    arg0->mBgColor1890[1] = 0.0f;
+    arg0->mBgColor1890[2] = 0.0f;
+    arg0->mAmbient189C[0] = c03;
+    arg0->mAmbient189C[1] = c03;
+    arg0->mFogEnabled18B4 = 0;
+    arg0->mFogColor18C0[0] = 0.0f;
+    arg0->mFogColor18C0[1] = 0.0f;
+    arg0->mFogColor18C0[2] = 0.0f;
+    arg0->mSkyboxCount18A8 = 0;
+    arg0->mField18D0 = 0;
+    arg0->mField18D4 = 0;
+    arg0->mField18DC = 0;
+    arg0->mField18E0 = 0;
+    arg0->mDatasetCount148 = 0;
+    arg0->mObjectsCountC4 = 0;
+    arg0->mLevelName0A4[0] = 0;
+    arg0->mDdfCount94C = 0;
+    arg0->mMapNameCrc1880 = 0;
+    arg0->mMapOffset1874[0] = 0.0f;
+    arg0->mMapOffset1874[1] = 0.0f;
+    arg0->mShadowWidth1884 = 0.0f;
+    arg0->mShadowHeight1888 = 0.0f;
+    arg0->mShadowTexCrc188C = 0;
+    arg0->mLevelTypeD50 = 0;
+    arg0->mStartPosD54[0][0] = 0.0f;
+    arg0->mStartPosD54[0][1] = 0.0f;
+    arg0->mStartPosD54[0][2] = 0.0f;
+    arg0->mStartPosD54[0][3] = 0.0f;
+    arg0->mStartPosD54[1][0] = 0.0f;
+    arg0->mStartPosD54[1][1] = 0.0f;
+    arg0->mStartPosD54[1][2] = 0.0f;
+    arg0->mStartPosD54[1][3] = 0.0f;
+    u32 i = 0;
+    WorldSpawn *s = arg0->mSpawnsD74;
+    do
+    {
+        s->mPos48[0] = 0.0f;
+        s->mPos48[1] = 0.0f;
+        s->mPos48[2] = 0.0f;
+        s->mHeading54 = 0.0f;
+        s->mFlags44 = 0;
+        s->mKey46 = 0;
+        s->mPathCrc40 = 0;
+        s->mName00[0] = 0;
+        s->mSettings20[0] = 0;
+        i++;
+        s++;
+    } while (i < 32U);
+    strcpy(arg0->mName04, arg1);
+    arg0->mNameCrc00 = HashStringCRC32(arg1);
+    if (strlen(arg2) != 0)
+    {
+        strcpy(arg0->mDatasets14C[arg0->mDatasetCount148++], arg2);
+    }
 }
 #endif

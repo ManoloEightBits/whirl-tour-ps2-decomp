@@ -1167,3 +1167,80 @@ void func_00196568(UnkObj195AD0 *arg0, int arg1, int arg2, int arg3, int arg4)
     arg0->mPtr28 = 0;
     func_00195AD0(arg0);
 }
+
+struct UnkMat195E20
+{
+    int mTex00;   // 0x00
+    f32 mAlpha04; // 0x04
+    f32 mBias08;  // 0x08
+    u32 mFlags0C; // 0x0C
+};
+
+void func_00195E20(UnkMat195E20 *arg0, int arg1)
+{
+    if (arg0->mTex00 != 0)
+    {
+        glEnable(GL_TEXTURE_2D);
+        glBindTexture(GL_TEXTURE_2D, arg0->mTex00);
+    }
+    else
+    {
+        glDisable(GL_TEXTURE_2D);
+    }
+    if (arg0->mBias08 != 0.0f)
+    {
+        glEnable(0x8037);
+        glPolygonOffset(arg0->mBias08 * -10.0f, 1.0f);
+    }
+    else
+    {
+        glDisable(0x8037);
+    }
+    if (arg0->mFlags0C & 2)
+    {
+        glDisable(GL_CULL_FACE);
+    }
+    else
+    {
+        glEnable(GL_CULL_FACE);
+    }
+    f32 alpha = arg0->mAlpha04;
+    if (alpha == 1.0f)
+    {
+        glDisable(GL_BLEND);
+        glDepthMask(1);
+        glEnable(GL_ALPHA_TEST);
+        if (arg1 != 0)
+        {
+            glEnable(GL_FOG);
+        }
+    }
+    else
+    {
+        if (alpha > 0.988f)
+        {
+            alpha = 1.0f;
+        }
+        glEnable(GL_BLEND);
+        glDepthMask(0);
+        glDisable(GL_ALPHA_TEST);
+        switch (arg0->mFlags0C & 0xC)
+        {
+        case 0:
+        default:
+            glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+            break;
+        case 8:
+            glBlendFunc(0, 0x301);
+            break;
+        case 4:
+            glBlendFunc(1, 1);
+            if (arg1 != 0)
+            {
+                glDisable(GL_FOG);
+            }
+            break;
+        }
+    }
+    glColor4f(1.0f, 1.0f, 1.0f, alpha);
+}

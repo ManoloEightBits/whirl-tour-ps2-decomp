@@ -611,3 +611,123 @@ void func_001E2060(UnkObj1E2060 *arg0)
         func_001E20F8((UnkObj1E20F8 *)v->mData04[i]);
 }
 #endif
+
+struct UnkMat1E2B88
+{
+    char pad00[0x4];
+    int mDim04;     // 0x04
+    int mStride08;  // 0x08
+    f32 *mMat0C;    // 0x0C
+    f32 *mVec10;    // 0x10
+    char pad14[0x4];
+    f32 mScale18;   // 0x18
+};
+
+// 0x001E2B88: 2/112 diffs — addu $v1, $v1, $v0; nop vs addu $v0, $v1, $v0; daddu $v1, $v0, $zero at +0x148.
+void func_001E2B88(UnkMat1E2B88 *arg0)
+{
+    f32 maxDiag = 0.0f;
+    int i;
+    int j;
+    for (i = arg0->mDim04 - 1; i >= 0; i--)
+    {
+        f32 v = arg0->mMat0C[i * arg0->mStride08 + i];
+        if (maxDiag < v)
+            maxDiag = v;
+    }
+    f32 invDiag;
+    if (maxDiag > 1e-10f)
+    {
+        invDiag = 1.0f / maxDiag;
+    }
+    else
+    {
+        invDiag = 1.0f;
+    }
+    arg0->mScale18 = invDiag;
+
+    f32 maxVec = 0.0f;
+    for (i = arg0->mDim04 - 1; i >= 0; i--)
+    {
+        f32 v = __builtin_fabsf(arg0->mVec10[i]);
+        if (maxVec < v)
+            maxVec = v;
+    }
+    f32 invVec;
+    if (maxVec > 1e-10f)
+    {
+        invVec = 1.0f / maxVec;
+    }
+    else
+    {
+        invVec = 1.0f;
+        maxVec = 1.0f;
+    }
+    arg0->mScale18 *= maxVec;
+
+    for (i = 0; i < arg0->mDim04; i++)
+    {
+        f32 *p = &arg0->mMat0C[i * arg0->mStride08];
+        for (j = 0; j < arg0->mStride08; j++)
+        {
+            p[j] *= invDiag;
+        }
+    }
+    for (i = arg0->mDim04 - 1; i >= 0; i--)
+    {
+        arg0->mVec10[i] *= invVec;
+    }
+}
+
+struct UnkElem1E20B8
+{
+    char pad00[0x2C];
+    int mField2C; // 0x2C
+    int mField30; // 0x30
+    int mField34; // 0x34
+};
+
+struct UnkVec1E20B8
+{
+    u16 mCap00;           // 0x00
+    u16 mCount02;         // 0x02
+    UnkElem1E20B8 **mData04; // 0x04
+
+    inline void Clear2C()
+    {
+        for (int i = mCount02 - 1; i >= 0; i--)
+        {
+            mData04[i]->mField2C = 0;
+        }
+    }
+
+    inline int Contains(int arg1)
+    {
+        for (int i = mCount02 - 1; i >= 0; i--)
+        {
+            UnkElem1E20B8 *e = mData04[i];
+            if (e->mField30 == arg1 || e->mField34 == arg1)
+                return 1;
+        }
+        return 0;
+    }
+};
+
+struct UnkObj1E20B8
+{
+    char pad00[0x34];
+    UnkVec1E20B8 mVec34;  // 0x34
+};
+
+#ifdef NON_MATCHING
+// 0x001E20B8: 3/15 diffs — $a0 vs $a2 on &arg0->mVec34.
+void func_001E20B8(UnkObj1E20B8 *arg0)
+{
+    arg0->mVec34.Clear2C();
+}
+#endif
+
+int func_001E2588(UnkObj1E20B8 *arg0, int arg1)
+{
+    return arg0->mVec34.Contains(arg1);
+}

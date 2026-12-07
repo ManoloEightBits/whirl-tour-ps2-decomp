@@ -173,6 +173,7 @@ public:
     void Method15EF08();                // 0x0015EF08
     int Method15E9C0();                 // 0x0015E9C0
     int Method15E9F8();                 // 0x0015E9F8
+    void Method15F318();                // 0x0015F318
 
     void *mFieldA0;           // 0xA0
     char field_0xA4[0xC];

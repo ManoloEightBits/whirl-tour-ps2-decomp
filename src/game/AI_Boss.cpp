@@ -453,3 +453,14 @@ void AI_Boss::Method15AD10()
     mField190 = (idx >= (u32)(path->mCount0C - 1)) ? 0 : idx + 1;
 }
 #endif
+
+struct UnkNode;
+void func_00193100(UnkNode *); // 0x00193100
+
+void AI_Boss::Method15F318()
+{
+    for (u8 i = 0; i < mAttack1D8->mCount1FC && mArr208[i] != 0; i++)
+    {
+        func_00193100((UnkNode *)mArr208[i]);
+    }
+}

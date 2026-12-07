@@ -76,3 +76,71 @@ LunActCL::LunActCL(LunAct *owner) : IVP_Listener_Collision(1)
 {
     mOwner08 = owner;
 }
+
+void *MemAllocAligned1BD558(int, int);                  // 0x001BD558
+void *FindFont1264A8(const char *);                    // 0x001264A8
+int CreateTextObj198E48(void *, const char *, f32, f32, f32); // 0x00198E48
+int FindPickupDef(const char *);                       // 0x00126518
+int func_00194DE0(int);                                // 0x00194DE0
+struct IVP_Real_Object_Fields;
+void func_001F3620(IVP_Real_Object_Fields *, int);     // 0x001F3620
+
+struct UnkArg1461E0
+{
+    char pad00[0x18];
+    Vec3f mPos18;
+    f32 mField24;
+    f32 mField28;
+    f32 mField2C;
+    f32 mField30;
+};
+
+#ifdef NON_MATCHING
+// 0x001461E0: 33/113 diffs — $s2/$s3 swap on arg2/arg3 and Vec3f copy scheduling.
+LunAct *func_001461E0(int arg0, int arg1, ActBody *arg2, UnkArg1461E0 *arg3, int arg4)
+{
+    LunAct *obj = (LunAct *)MemAllocAligned1BD558(0xF0, 4);
+    if (obj != 0)
+    {
+        obj->field_0x00 = arg0;
+        obj->mBody08 = arg2;
+        obj->mFlags04 = 0;
+        int txt = CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
+        *(int *)((char *)obj + 0x10) = arg1;
+        *(f32 *)((char *)obj + 0x14) = 0.0f;
+        obj->mField18 = 0;
+        obj->mField1C = 0;
+        *(int *)((char *)obj + 0x0C) = txt;
+        *(int *)((char *)obj + 0x28) = func_00194DE0(FindPickupDef("mark | psys | steam"));
+        *(int *)((char *)obj + 0x2C) = func_00194DE0(FindPickupDef("mark | psys | steam1"));
+        int steam1 = func_00194DE0(FindPickupDef("mark | psys | steam1"));
+        obj->field_0x20 = 0.0f;
+        *(f32 *)((char *)obj + 0x24) = 1.0f;
+        *(int *)((char *)obj + 0x30) = steam1;
+        IVP_Real_Object_Stub *phys = obj->mBody08->GetPhysObj14CB80();
+        *(LunActCL **)((char *)obj + 0x34) = new LunActCL(obj);
+        func_001F3620((IVP_Real_Object_Fields *)phys, *(int *)((char *)obj + 0x34));
+        *(int *)((char *)obj + 0x38) = arg4;
+        obj->mField44 = 1;
+        obj->mField40 = 0;
+        u8 *p = (u8 *)obj + 0x48;
+        for (u32 i = 0; i < 0x80U; i++)
+        {
+            p[i] = 0;
+        }
+        *(int *)((char *)obj + 0xD0) = 0;
+        *(int *)((char *)obj + 0xC8) = 0;
+        obj->field_0xCC = 0.0f;
+        Vec3f *dst = (Vec3f *)((char *)obj + 0xD4);
+        Vec3f *src = &arg3->mPos18;
+        dst->x = src->x;
+        dst->y = src->y;
+        dst->z = src->z;
+        *(f32 *)((char *)obj + 0xE0) = arg3->mField24;
+        *(f32 *)((char *)obj + 0xE4) = arg3->mField28;
+        *(f32 *)((char *)obj + 0xE8) = arg3->mField2C;
+        *(f32 *)((char *)obj + 0xEC) = arg3->mField30;
+    }
+    return obj;
+}
+#endif

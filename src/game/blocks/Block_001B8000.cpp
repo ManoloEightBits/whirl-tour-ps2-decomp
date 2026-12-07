@@ -1010,3 +1010,104 @@ void *func_001BAF30()
     return arr;
 }
 #endif
+
+struct AssetTable1BEC48 { void Destroy1BEC48(); }; // 0x001BEC48
+void func_001BD360(void *); // 0x001BD360
+
+struct AssetBundle1B93D0
+{
+    int mField00;                // 0x00
+    int mField04;                // 0x04
+    AssetTable1BEC48 *mField08;  // 0x08
+    AssetTable1BEC48 *mTables0C[0x11]; // 0x0C
+};
+
+void AssetBundleDestroy1B93D0(void *arg0)
+{
+    AssetBundle1B93D0 *bundle = (AssetBundle1B93D0 *)arg0;
+    if (bundle->mField00 != 0 || bundle->mField04 != 0)
+        func_001BD360(bundle);
+    for (int i = 0; i < 0x11; i++)
+    {
+        if (bundle->mTables0C[i] != 0)
+        {
+            bundle->mTables0C[i]->Destroy1BEC48();
+            bundle->mTables0C[i] = 0;
+        }
+    }
+    if (bundle->mField08 != 0)
+        bundle->mField08->Destroy1BEC48();
+    MemFree1BD978(bundle);
+}
+
+struct Pose1B6830;
+struct Skeleton1B7058;
+struct Mat4x4f;
+UnkObj1B6F00 *func_001B6728(int, int); // 0x001B6728
+int RingCreate1BDB20(int, int); // 0x001BDC30
+int SkelGetCount02_1B6958(void *, int); // 0x001B6958
+void func_001B6830(Pose1B6830 *, Mat4x4f *); // 0x001B6830
+int SkelGetCount05_1B6970(void *); // 0x001B6970
+void func_001B6D30(Skeleton1B7058 *, Mat4x4f *, Mat4x4f *); // 0x001B6D30
+
+#ifdef NON_MATCHING
+// 0x001B81F8: 2/132 diffs — addiu $a0, -5 scheduled before `and $v0, $v0, $v1` in mField00 bitmask.
+void *func_001B81F8(int arg0, int arg1, f32 arg2)
+{
+    UnkObj1B8F40 *obj = (UnkObj1B8F40 *)MemAlloc1BD958(0x54);
+    if (obj != 0)
+    {
+        UnkObj1B6F00 *s1 = func_001B6728(arg0, 1);
+        UnkObj1B6F00 *s0 = func_001B6728(arg0, 1);
+        UnkObj1B6F00 *s2 = func_001B6728(arg0, 1);
+        obj->mField3C = (int)s2;
+        obj->mSub0C = s1;
+        obj->mField04 = arg2;
+        obj->mField38 = (int)s0;
+        obj->mField00 = 0;
+        obj->mField34 = 0;
+        obj->mField40 = 0;
+        obj->mField44 = 0;
+        obj->mField48 = 0;
+        obj->mField4C = 0;
+        obj->mField50 = 0;
+        struct Sub { UnkObj1B6F00 *s0; int s4; int s8; int sC; f32 s10; f32 s14; int s18; int s1C; f32 s20; int s24; };
+        Sub *sub = (Sub *)&obj->mSub0C;
+        sub->s4 = arg1;
+        sub->s8 = 0;
+        sub->sC = 0;
+        sub->s10 = 1.0f;
+        sub->s14 = 8.0f;
+        sub->s18 = 0;
+        sub->s1C = 0;
+        sub->s20 = 0.00001f;
+        sub->s24 = 0;
+        obj->mSub0C->Method1B6F00();
+        obj->mField34 = RingCreate1BDB20(0xA, 0x28);
+        int buf40 = (int)func_001BD558(((int (*)(void *))SkelGetCount02_1B6958)((void *)arg0) << 6, 4);
+        obj->mField40 = buf40;
+        func_001B6830((Pose1B6830 *)arg0, (Mat4x4f *)buf40);
+        obj->mField44 = (int)func_001BD558(((int (*)(void *))SkelGetCount02_1B6958)((void *)arg0) << 6, 4);
+        if (SkelGetCount05_1B6970((void *)arg0) != 0)
+            obj->mField48 = (int)func_001BD558(SkelGetCount05_1B6970((void *)arg0) << 6, 4);
+        func_001B6BE0((UnkObj1B6F58 *)obj->mField38, (UnkObj1B6F58 *)obj->mField3C);
+        ActionMemcpy1B6F30((UnkObj1B6F58 *)obj->mField38, (UnkObj1B6F58 *)obj->mField3C);
+        do {
+            sub->s4 = arg1;
+            sub->s10 = 1.0f;
+            sub->s14 = 8.0f;
+            sub->s20 = 0.00001f;
+            sub->s24 = 0;
+        } while (0);
+        sub->s8 = 0;
+        sub->sC = 0;
+        sub->s18 = 0;
+        do { sub->s1C = 0; } while (0);
+        obj->mSub0C->Method1B6F00();
+        do { *(int *)((char *)obj + 8) = 0; } while (0);
+        do { int f = obj->mField00 & ~0xB; obj->mField00 = f & ~4; } while (0);
+        func_001B6D30((Skeleton1B7058 *)obj->mSub0C, (Mat4x4f *)obj->mField44, (Mat4x4f *)obj->mField48);
+    }
+    return obj;
+}
+#endif

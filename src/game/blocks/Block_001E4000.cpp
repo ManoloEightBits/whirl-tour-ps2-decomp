@@ -351,3 +351,74 @@ void func_001E7C08(UnkObj1E7C08 *arg0)
     }
 }
 #endif
+
+struct UnkSub1E7188
+{
+    char pad00[0x4];
+    int mDim04;     // 0x04
+    int mStride08;  // 0x08
+    f32 *mMat0C;    // 0x0C
+    f32 *mVec10;    // 0x10
+    f32 *mVec14;    // 0x14
+};
+
+struct UnkObj1E7188
+{
+    char pad00[0x14];
+    f32 *mVec14;    // 0x14
+    char pad18[0x4];
+    f32 *mVec1C;    // 0x1C
+    f32 *mVec20;    // 0x20
+    f32 *mVec24;    // 0x24
+    f32 *mVec28;    // 0x28
+    f32 *mVec2C;    // 0x2C
+    f32 *mVec30;    // 0x30
+    int *mIdx34;    // 0x34
+    char pad38[0x4];
+    int mCount3C;   // 0x3C
+    char pad40[0x4];
+    int mCount44;   // 0x44
+    char pad48[0x68];
+    UnkSub1E7188 mSubB0; // 0xB0
+};
+
+#ifdef NON_MATCHING
+// 0x001E7188: 9/97 diffs — $a1/$a2 register swap on loop 2/4 counter.
+void func_001E7188(UnkObj1E7188 *arg0)
+{
+    arg0->mSubB0.mVec14 = arg0->mVec30;
+    arg0->mSubB0.mVec10 = arg0->mVec2C;
+    UnkSub1E7188 *s = &arg0->mSubB0;
+    for (int i = 0; i < s->mDim04; i++)
+    {
+        f32 sum = 0.0f;
+        f32 *row = s->mMat0C + i * s->mStride08;
+        if (s->mDim04 > 0)
+        {
+            f32 *v = s->mVec10;
+            int j = s->mDim04;
+            do
+            {
+                sum += *row++ * *v++;
+                j--;
+            } while (j != 0);
+        }
+        s->mVec14[i] = sum;
+    }
+    arg0->mSubB0.mVec14 = arg0->mVec28;
+    arg0->mSubB0.mVec10 = arg0->mVec20;
+    for (int i = 0; i < arg0->mCount3C; i++)
+    {
+        arg0->mVec30[i] -= arg0->mVec14[i];
+    }
+    for (int i = 0; i < arg0->mCount44; i++)
+    {
+        arg0->mVec30[arg0->mIdx34[i]] = 0.0f;
+    }
+    for (int i = arg0->mCount3C - 1; i >= 0; i--)
+    {
+        arg0->mVec24[i] = arg0->mVec30[i];
+        arg0->mVec1C[i] = arg0->mVec2C[i];
+    }
+}
+#endif
