@@ -482,6 +482,12 @@ void ParseBoss15DD70(UnkParser *arg0, char *arg1, char *arg2)
         case 14:
             done = 1;
             break;
+        case 4:
+        case 6:
+        case 7:
+        case 12:
+        case 13:
+            break;
         default:
             arg0->SkipKeyword1C2C10();
             break;

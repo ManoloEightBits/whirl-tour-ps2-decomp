@@ -5,7 +5,7 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-07)
 
-- **`.text` matched:** 261,112 / 1,401,448 B (**18.632%**, relink SHA-1 match, 3,505 linked; `ParseBoss15DD70` kept as asm by `rebuild.py` due to `""` `.rodata` heuristic).
+- **`.text` matched:** 261,112 / 1,401,448 B (**18.632%**, relink SHA-1 match, 3,506 linked).
   - Without runtime (`0x100000..0x228F2F`): 255,832 / 1,216,304 B (**21.034%**).
   - Game (`0x100000..0x1C62CF`): 173,712 / 811,728 B (**21.400%**).
   - Physics (`0x1C62D0..0x228F2F`): 82,120 / 404,576 B (**20.298%**).
