@@ -794,3 +794,46 @@ void *func_001DC718(char *arg0, int arg1, int arg2, int arg3, int arg4)
     void *s0 = __builtin_new(0xB0);
     return func_001F7D00(s0, func_001F73F8__FPi(*(int *)(arg0 + 0xC)), arg1, arg2, arg3, arg4);
 }
+
+struct UnkItem1DCCD0
+{
+    int mFlags00;
+    virtual void Virt0();
+    virtual void Virt1();
+    virtual void Virt2(int);
+    virtual void Virt3(int);
+};
+struct UnkVec1DCCD0
+{
+    u16 mCap;
+    u16 mCount;
+    UnkItem1DCCD0 **mData;
+};
+struct UnkObj1DCCD0
+{
+    char pad00[0xD4];
+    UnkVec1DCCD0 mVecD4;
+};
+#ifdef NON_MATCHING
+// 0x001DCCD0 & 0x001DCD58: 7 of 33 diffs (v = arg0 + 0xD4 in $a0 before bltz, copied to $s1 after).
+void func_001DCCD0(UnkObj1DCCD0 *arg0, int arg1)
+{
+    UnkVec1DCCD0 *v = &arg0->mVecD4;
+    for (int i = v->mCount - 1; i >= 0; i--)
+    {
+        UnkItem1DCCD0 *item = v->mData[i];
+        if (item->mFlags00 & 4)
+            item->Virt2(arg1);
+    }
+}
+void func_001DCD58(UnkObj1DCCD0 *arg0, int arg1)
+{
+    UnkVec1DCCD0 *v = &arg0->mVecD4;
+    for (int i = v->mCount - 1; i >= 0; i--)
+    {
+        UnkItem1DCCD0 *item = v->mData[i];
+        if (item->mFlags00 & 4)
+            item->Virt3(arg1);
+    }
+}
+#endif

@@ -928,3 +928,61 @@ restart:
     return arg1;
 }
 #endif
+
+UnkNode2106D8 *func_00211098(UnkArg2106D8_0 *arg0, UnkNode2106D8 *arg1)
+{
+    if (arg1->mVec20.mCount != 0)
+        return 0;
+    if (arg1->mField1A != 0)
+        return 0;
+    if (arg1->mParent14 == 0)
+        arg0->mField178 = 0;
+    int tbl = arg0->mField170;
+    func_0020D328(tbl, (int)arg1, func_002113D0(tbl, arg1));
+    UnkNode2106D8 *p = arg1->mParent14;
+    if (arg1 != 0)
+        func_0020F308(arg1, 3);
+    return p;
+}
+
+struct UnkBase211800
+{
+    int pad00;
+};
+struct UnkItem211800 : UnkBase211800
+{
+    virtual void Virt0();
+    virtual void Virt1();
+    virtual void Virt2();
+    virtual void Virt3(int);
+};
+struct UnkVec211800
+{
+    u16 mCap;
+    u16 mCount;
+    UnkItem211800 **mData;
+};
+struct UnkSub211800
+{
+    char pad00[0x28];
+    UnkVec211800 mVec28;
+};
+struct UnkObj211800
+{
+    char pad00[0x94];
+    UnkSub211800 *mSub94;
+};
+static inline void Call211800(UnkVec211800 *v, int arg0)
+{
+    for (int i = v->mCount - 1; i >= 0; i--)
+    {
+        v->mData[i]->Virt3(arg0);
+    }
+}
+#ifdef NON_MATCHING
+// 0x00211800: v ($s1) is copied from $v1 after bltz in game; body matches.
+void func_00211800(int arg0, UnkObj211800 *arg1)
+{
+    Call211800(&arg1->mSub94->mVec28, arg0);
+}
+#endif

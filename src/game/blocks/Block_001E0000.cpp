@@ -596,3 +596,18 @@ void func_001E19D8(char *arg0)
     }
 }
 #endif
+
+struct UnkObj1E2060
+{
+    char pad00[0x34];
+    UnkPtrVec mVec34;
+};
+#ifdef NON_MATCHING
+// 0x001E2060: 6 of 22 diffs (PtrVec $a0 -> $s1 after bltz pattern).
+void func_001E2060(UnkObj1E2060 *arg0)
+{
+    UnkPtrVec *v = &arg0->mVec34;
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+        func_001E20F8((UnkObj1E20F8 *)v->mData04[i]);
+}
+#endif

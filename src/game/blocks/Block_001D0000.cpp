@@ -322,3 +322,24 @@ f32 IVP_Range_Manager_Slot2_001D2178(UnkObj1D2178 *arg0, UnkObj1D2058_A *arg1)
     if (v < lo) v = lo;
     return v;
 }
+
+struct UnkVtbl1D17F8
+{
+    virtual void Virt0();
+    virtual void Virt1();
+    virtual void Virt2();
+    virtual int Virt3();
+};
+struct UnkObj1D17F8
+{
+    char pad00[0x08];
+    UnkVtbl1D17F8 *mSub08;
+    char pad0C[0x90];
+    int mField9C;
+};
+int func_001D17F8(UnkObj1D17F8 *arg0)
+{
+    if (arg0->mSub08->Virt3() > 0)
+        return arg0->mSub08->Virt3();
+    return arg0->mField9C;
+}

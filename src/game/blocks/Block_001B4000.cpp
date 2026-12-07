@@ -72,7 +72,9 @@ struct StrBuf1B6548
 
 struct UnkObj1B6F58
 {
-    char pad00[0x06];
+    char pad00[0x02];
+    u16 mField02; // 0x02
+    char pad04[0x02];
     u16 mField06; // 0x06
     void *mField08; // 0x08
 };
@@ -948,3 +950,19 @@ void func_001B6AD8(UnkArr1B6AD8 *dst, UnkArr1B6AD8 *a, UnkArr1B6AD8 *b, f32 t)
     }
 }
 #endif
+
+void *MemAlloc1BD958(int);
+void func_001B6F98(UnkObj1B6F58 *arg0)
+{
+    arg0->mField06 = 0;
+    if (arg0->mField08 != 0)
+    {
+        MemFree1BD978(arg0->mField08);
+        arg0->mField08 = 0;
+    }
+    arg0->mField06 = (arg0->mField02 * 4) | 2;
+    arg0->mField08 = MemAlloc1BD958(arg0->mField06);
+    if (arg0->mField08 != 0)
+        memset((char *)arg0->mField08 + 2, 0, arg0->mField06 - 2);
+    *(s16 *)arg0->mField08 = 0;
+}

@@ -1135,3 +1135,35 @@ void func_00195C78(UnkObj195C78 *arg0, char *arg1, const void *arg2, const void 
     }
 }
 #endif
+
+void Mat4x4Copy1B3900(void *, const void *); // 0x001B3900
+void *func_00194E40(int arg0Int, const void *arg1)
+{
+    UnkArg194DE0 *arg0 = (UnkArg194DE0 *)arg0Int;
+    UnkRes194DE0 *res = (UnkRes194DE0 *)MemAllocAligned1BD558(arg0->mCount04 * 0x28 + 0xA0, 4);
+    if (res != 0)
+    {
+        res->mArg10 = arg0;
+        func_00192478(res, arg0->mFieldC8, (u8 *)res + 0xA0);
+    }
+    asm("");
+    if (res != 0)
+        Mat4x4Copy1B3900((u8 *)res + 0x30, arg1);
+    return res;
+}
+
+void func_00196568(UnkObj195AD0 *arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    arg0->mFlags00 = arg1;
+    arg0->mCount04 = arg2;
+    arg0->mCount18 = arg3;
+    arg0->mCount1C = arg4;
+    arg0->mPtr08 = 0;
+    arg0->mPtr0C = 0;
+    arg0->mPtr10 = 0;
+    arg0->mPtr14 = 0;
+    arg0->mPtr20 = 0;
+    arg0->mPtr24 = 0;
+    arg0->mPtr28 = 0;
+    func_00195AD0(arg0);
+}

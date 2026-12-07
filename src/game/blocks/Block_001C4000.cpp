@@ -607,3 +607,14 @@ void func_001C4A78(const UnkPts1C4A78 *arg0, const UnkPts1C4A78 *arg1, Vec3f_1C4
     arg2->z = c0 * arg0->z0 + c2 * arg0->z2 + c1 * arg1->z1 + t * (arg1->z0 * 6.0f);
 }
 #endif
+
+extern unsigned int data_0027B890[256];
+int func_001C6600(void *, const u8 *arg1)
+{
+    u32 crc = 0xFFFFFFFF;
+    for (int i = 3; i >= 0; i--)
+    {
+        crc = data_0027B890[(crc ^ *arg1++) & 0xFF] ^ (crc >> 8);
+    }
+    return crc | 0x80000000;
+}

@@ -537,3 +537,62 @@ int func_001D9CF0(char *arg0, int arg1)
         v->mData[j] = v->mData[j + 1];
     return (int)arg0;
 }
+
+struct UnkNode1DA1E0
+{
+    UnkNode1DA1E0 *mNext00;
+};
+struct UnkItem1DA1E0
+{
+    char pad00[0x28];
+    UnkNode1DA1E0 *mHead28;
+};
+struct UnkVec1DA1E0
+{
+    u16 mCap;
+    u16 mCount;
+    UnkItem1DA1E0 **mData;
+};
+struct UnkObj1DA1E0
+{
+    char pad00[0x5C];
+    UnkVec1DA1E0 mVec5C;
+};
+void func_001DA1E0(UnkObj1DA1E0 *arg0)
+{
+    UnkVec1DA1E0 *v = &arg0->mVec5C;
+    for (int i = v->mCount - 1; i >= 0; i--)
+    {
+        UnkNode1DA1E0 *n = v->mData[i]->mHead28;
+        if (n != 0)
+        {
+            do
+            {
+                n = n->mNext00;
+            } while (n != 0);
+        }
+    }
+}
+
+struct UnkObj1F37A0;
+void func_001F3570(UnkObj1F37A0 *); // 0x001F3570
+struct UnkVec1DA3B8
+{
+    u16 mCap;
+    u16 mCount;
+    UnkObj1F37A0 **mData;
+};
+struct UnkObj1DA3B8
+{
+    char pad00[0x5C];
+    UnkVec1DA3B8 mVec5C;
+};
+#ifdef NON_MATCHING
+// 0x001DA3B8: 6 of 22 diffs (PtrVec $a0 -> $s1 after bltz pattern).
+void func_001DA3B8(UnkObj1DA3B8 *arg0)
+{
+    UnkVec1DA3B8 *v = &arg0->mVec5C;
+    for (int i = v->mCount - 1; i >= 0; i--)
+        func_001F3570(v->mData[i]);
+}
+#endif

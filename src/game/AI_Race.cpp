@@ -289,10 +289,10 @@ void AI_Race::VirtSlot4()
 
 void AI_Race::Action10BE90()
 {
-    func_0010BE90(mStateC8);
+    GetListEntry10BE90(mStateC8);
 }
 
-void *AI_Race::func_0010BE90(int i)
+void *AI_Race::GetListEntry10BE90(int i)
 {
     if (i >= ArrayGetCount1BB0D0(mListC4))
         return 0;
@@ -301,15 +301,15 @@ void *AI_Race::func_0010BE90(int i)
 
 void AI_Race::Action10BF08()
 {
-    func_0010BF08(mStateCA);
+    GetSubEntry10BF08(mStateCA);
 }
 
-void *AI_Race::func_0010BF08(int i)
+void *AI_Race::GetSubEntry10BF08(int i)
 {
-    return func_0010BF50(i, (void **)func_0010BE90(mStateC8));
+    return GetSubListEntry10BF50(i, (void **)GetListEntry10BE90(mStateC8));
 }
 
-void *AI_Race::func_0010BF50(int i, void **list)
+void *AI_Race::GetSubListEntry10BF50(int i, void **list)
 {
     if (i >= ArrayGetCount1BB0D0(*list))
         return 0;

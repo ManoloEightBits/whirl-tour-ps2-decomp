@@ -1383,8 +1383,7 @@ int RingPush1BDB20(RingQueue1BDB20 *arg0, void *arg1)
     return ret;
 }
 
-#ifdef NON_MATCHING
-// 4/28 diffs at 0x001BDC30: mStart14 = buf hoisted before mCount00 = 0
+// 0x001BDC30
 RingQueue1BDB20 *RingCreate1BDB20(int arg0, int arg1)
 {
     int size = arg1 * arg0;
@@ -1398,11 +1397,13 @@ RingQueue1BDB20 *RingCreate1BDB20(int arg0, int arg1)
         q->mCount00 = 0;
         q->mReadPtr04 = buf;
         q->mWritePtr08 = buf;
+        asm("");
         q->mStart14 = buf;
     }
     return q;
 }
 
+#ifdef NON_MATCHING
 struct ListHead1BD308
 {
     ListNode1BD228 *mHead00;

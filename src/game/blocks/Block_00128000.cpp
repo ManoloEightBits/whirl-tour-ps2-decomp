@@ -174,7 +174,7 @@ void Nop1285A8()
 {
 }
 
-void func_00128678(int unused, UnkObj128678 *arg1)
+void CleanupWorldDb128678(int unused, UnkObj128678 *arg1)
 {
     arg1->mField0C->Method129CD8();
     arg1->mField10->Destroy();
@@ -203,7 +203,7 @@ void AddWorld128700(int *arg0)
 
 void func_001BDEB0(int, int, int *, int); // 0x001BDEB0
 
-void func_00128730(const char *arg0, int arg1)
+void RegisterWorld128730(const char *arg0, int arg1)
 {
     int sp0 = arg1;
     if (gWorldDb25DD40 != 0)
@@ -420,7 +420,7 @@ void Nop129138()
 {
 }
 
-int *func_00129BB0(UnkObj129BB0 *arg0, int arg1)
+int *FindById129BB0(UnkObj129BB0 *arg0, int arg1)
 {
     int *r = 0;
     int i = 0;
@@ -451,20 +451,20 @@ int func_00198090(int);                // 0x00198090
 void func_001983F0(int, void *, int);  // 0x001983F0
 extern "C" void DrawUniverseDebugMenu129658();       // 0x00129658
 
-void func_00129CF8(int arg0)
+void CreateUniverseDebugMenu129CF8(int arg0)
 {
     int p = func_00198090(0);
     data_0025DE20 = p;
     func_001983F0(p, (void *)DrawUniverseDebugMenu129658, arg0);
 }
 
-void func_00129D40()
+void DestroyUniverseDebugMenu129D40()
 {
     SceneRootDestroy198210(data_0025DE20);
     data_0025DE20 = 0;
 }
 
-int func_00129D70(int arg0, const void *arg1, int arg2)
+int Vu1Copy129D70(int arg0, const void *arg1, int arg2)
 {
     memcpy((void *) (arg0 + 0x11000000), arg1, arg2);
     return arg0 + arg2;

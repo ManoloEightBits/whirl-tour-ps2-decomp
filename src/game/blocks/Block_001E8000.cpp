@@ -322,3 +322,23 @@ void func_001E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2)
     arg0->mVec10[arg2] = t;
 }
 #endif
+
+void func_001E9A78(UnkObj1E9CF0 *arg0)
+{
+    for (int i = 0; i < arg0->mCols04; i++)
+    {
+        for (int j = 0; j < arg0->mStride08; j++)
+        {
+            arg0->mMat0C[i * arg0->mStride08 + j] = 0.0f;
+        }
+    }
+}
+
+void func_001E9BD0(UnkObj1E9CF0 *arg0, f32 *arg1, f32 *arg2)
+{
+    int n = arg0->mCols04;
+    for (int i = n * n - 1; i >= 0; i--)
+        arg1[i] = arg0->mMat0C[i];
+    for (int j = 0; j < arg0->mCols04; j++)
+        arg2[j] = arg0->mVec10[j];
+}

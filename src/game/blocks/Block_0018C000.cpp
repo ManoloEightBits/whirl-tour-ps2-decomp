@@ -846,3 +846,41 @@ char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, ch
     return arg0;
 }
 #endif
+
+void func_00194F90(UnkNode *);
+void func_0018D918(UnkObj18CC70 *arg0)
+{
+    arg0->mFlags18 |= 0xB00;
+    for (u8 i = 0; i < arg0->mSub2C->mCount02; i++)
+    {
+        func_00194F90(arg0->mNodes58[i]);
+    }
+}
+
+struct UnkBase18C888
+{
+    char pad00[0x54];
+};
+struct UnkSub18C888 : UnkBase18C888
+{
+    virtual void Virt0();
+    virtual void Virt1();
+    virtual void Virt2();
+    virtual void Virt3();
+};
+struct UnkObj18C888
+{
+    char pad00[0x18];
+    int mFlags18;         // 0x18
+    char pad1C[0x18];
+    u32 mCount34;         // 0x34
+    UnkSub18C888 **mArr38;// 0x38
+};
+void func_0018C888(UnkObj18C888 *arg0)
+{
+    arg0->mFlags18 |= 0x100;
+    for (u32 i = 0; i < arg0->mCount34; i++)
+    {
+        arg0->mArr38[i]->Virt3();
+    }
+}

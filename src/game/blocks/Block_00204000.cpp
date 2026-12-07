@@ -586,3 +586,41 @@ int func_00205078(HashTable205078 *arg0, const char *arg1)
     }
     return arg0->mDefault04;
 }
+
+struct Mat4_207FF8 { f32 m[16]; };
+void func_00207FF8(Mat4_207FF8 *arg0, Mat4_207FF8 *arg1)
+{
+    arg1->m[0] = arg0->m[0];
+    arg1->m[1] = arg0->m[4];
+    arg1->m[2] = arg0->m[8];
+    arg1->m[3] = 0.0f;
+    arg1->m[4] = arg0->m[1];
+    arg1->m[5] = arg0->m[5];
+    arg1->m[6] = arg0->m[9];
+    arg1->m[7] = 0.0f;
+    arg1->m[8] = arg0->m[2];
+    arg1->m[9] = arg0->m[6];
+    arg1->m[10] = arg0->m[10];
+    arg1->m[11] = 0.0f;
+    arg1->m[12] = arg0->m[12];
+    arg1->m[13] = arg0->m[13];
+    arg1->m[14] = arg0->m[14];
+    arg1->m[15] = 1.0f;
+}
+
+#ifdef NON_MATCHING
+// 0x00207938 & 0x00207978: 8 of 14 diffs (FP register assignment $f0/$f1/$f2).
+f32 func_00207938(f32 x)
+{
+    f32 x2 = x * x;
+    f32 x3 = x * x2;
+    return x + x3 * (1.0f / 6.0f) + (x3 * x2) * 0.075f;
+}
+
+f32 func_00207978(f32 x)
+{
+    f32 x2 = x * x;
+    f32 x3 = x * x2;
+    return (x - x3 * (1.0f / 6.0f)) + (x3 * x2) * (1.0f / 120.0f);
+}
+#endif

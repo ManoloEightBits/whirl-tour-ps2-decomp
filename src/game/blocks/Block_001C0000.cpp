@@ -465,10 +465,10 @@ void func_001C0F40(UnkObj1C0F40 *arg0, int arg1, int arg2, int arg3, int arg4, i
 struct UnkObj1C3A00
 {
     int mField00;       // 0x00
-    char pad04[0x4];
+    f32 mField04;       // 0x04
     int mField08;       // 0x08
     int mField0C;       // 0x0C
-    char pad10[0x4];
+    int mField10;       // 0x10
     int mField14;       // 0x14
     int mField18;       // 0x18
     char mField1C;      // 0x1C
@@ -805,5 +805,29 @@ UnkObj1C0A10 *func_001C0A10(const char *arg0)
         obj->mField20 = func_001C0840(obj);
     }
     return obj;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001C2B30: 9 of 20 diffs (0x8001DEAD vs 1 register/schedule order)
+void func_001C2B30(UnkObj1C3A00 *arg0, int arg1, int arg2, f32 arg3)
+{
+    arg0->mField00 = 1;
+    arg0->mField04 = arg3;
+    arg0->mField0C = arg1;
+    arg0->mField10 = arg2;
+    arg0->mField14 = 0x8001DEAD;
+    arg0->mField3030 = 0;
+    arg0->mField08 = arg1;
+    arg0->mField18 = 0;
+    arg0->mField1C = 0;
+    arg0->mField101C = 0;
+    arg0->mField1020 = 0;
+    arg0->mField1024 = 0;
+    arg0->mField1028 = 0;
+    arg0->mField102C = 0;
+    arg0->mField1030 = 0;
+    asm("");
+    arg0->mField2030 = 0;
 }
 #endif

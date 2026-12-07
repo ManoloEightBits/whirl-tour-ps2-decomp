@@ -568,3 +568,28 @@ void func_001A5478(Mat3x4_1A5478 *arg0, f32 rx, f32 ry, f32 rz)
     arg0->m[2][2] = cx * cy;
     arg0->m[2][3] = 0.0f;
 }
+
+struct Vec3_1A5258 { f32 x, y, z; };
+struct Mat4_1A5258 { f32 m[16]; };
+#ifdef NON_MATCHING
+// 0x001A5258: 2 of 31 diffs ($f0 vs $f1 on arg0->m[0] = arg1->x).
+void func_001A5258(Mat4_1A5258 *arg0, Vec3_1A5258 *arg1, Vec3_1A5258 *arg2, Vec3_1A5258 *arg3, Vec3_1A5258 *arg4)
+{
+    arg0->m[0] = arg1->x;
+    arg0->m[1] = arg1->y;
+    arg0->m[2] = arg1->z;
+    arg0->m[3] = 1.0f;
+    arg0->m[4] = arg2->x;
+    arg0->m[5] = arg2->y;
+    arg0->m[6] = arg2->z;
+    arg0->m[7] = 1.0f;
+    arg0->m[8] = arg3->x;
+    arg0->m[9] = arg3->y;
+    arg0->m[10] = arg3->z;
+    arg0->m[11] = 1.0f;
+    arg0->m[12] = arg4->x;
+    arg0->m[13] = arg4->y;
+    arg0->m[14] = arg4->z;
+    arg0->m[15] = 0.0f;
+}
+#endif

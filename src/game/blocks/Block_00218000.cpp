@@ -630,3 +630,24 @@ void func_0021A1D8(UnkObj21A1D8 *arg0, UnkObj1FDA70 *arg1, f32 x, f32 y, f32 z)
     }
     func_001FDF58(arg1->mCache40, (int)sp, arg0->mData10);
 }
+
+struct UnkSub21B298
+{
+    virtual void Virt0();
+    virtual void Virt1();
+    virtual void Virt2();
+    virtual void Virt3();
+    virtual void Virt4();
+    virtual void Virt5();
+    virtual void Virt6();
+    virtual void Virt7(void *);
+};
+struct UnkObj21B298
+{
+    char pad00[0x30];
+    UnkSub21B298 *mSub30;
+};
+void func_0021B298(UnkObj21B298 *arg0)
+{
+    arg0->mSub30->Virt7(arg0);
+}

@@ -676,3 +676,15 @@ char *func_0020F148(char *arg0, char *arg1)
     return arg0;
 }
 #endif
+
+void func_0020D890(UnkHash20D9E0 *arg0, int arg1)
+{
+    if (arg1 >= (int)arg0->mSize04)
+    {
+        int target = arg1 * 2 + 1;
+        int newCap = arg0->mCapM1_00 + 1;
+        while (target < newCap)
+            newCap /= 2;
+        func_0020D9E0(arg0, newCap);
+    }
+}

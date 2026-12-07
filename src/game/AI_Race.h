@@ -95,9 +95,9 @@ public:
     void Action10BE90();              // 0x0010BE70
     void Action10BF08();              // 0x0010BEE8
     void func_0010BC20();             // 0x0010BC20
-    void *func_0010BE90(int i);       // 0x0010BE90: element i of mListC4, or 0 (passed mStateC8)
-    void *func_0010BF08(int i);       // 0x0010BF08: element i of the mStateC8 list (passed mStateCA)
-    void *func_0010BF50(int i, void **list); // 0x0010BF50: element i of *list, or 0
+    void *GetListEntry10BE90(int i);       // 0x0010BE90: element i of mListC4, or 0 (passed mStateC8)
+    void *GetSubEntry10BF08(int i);       // 0x0010BF08: element i of the mStateC8 list (passed mStateCA)
+    void *GetSubListEntry10BF50(int i, void **list); // 0x0010BF50: element i of *list, or 0
     int mFieldA0;              // 0xA0
     f32 mFieldA4;              // 0xA4
     f32 mFieldA8;              // 0xA8

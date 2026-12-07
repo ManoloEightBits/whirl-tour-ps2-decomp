@@ -475,3 +475,31 @@ int func_00203888(UnkObj203888 *arg0)
     return 0;
 }
 #endif
+
+#include "game/PtrVec.h"
+struct UnkObj203228_Base
+{
+    int mField00;      // 0x00
+    int mRef04;        // 0x04
+    virtual ~UnkObj203228_Base();
+};
+struct UnkObj203228 : UnkObj203228_Base
+{
+    UnkPtrVec mVec0C;  // 0x0C
+};
+void func_00203228(UnkObj203228 *arg0, int arg1)
+{
+    UnkPtrVec *v = &arg0->mVec0C;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg1)
+        i--;
+    int j = i;
+    v->mCount02--;
+    while (j < (int)v->mCount02)
+    {
+        v->mData04[j] = v->mData04[j + 1];
+        j++;
+    }
+    if (--arg0->mRef04 == 0)
+        delete arg0;
+}
