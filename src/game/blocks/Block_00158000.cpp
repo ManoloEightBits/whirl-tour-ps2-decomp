@@ -1,4 +1,8 @@
 #include "common/types.h"
+#include "common/libc.h"
+#include "game/Parser.h"
+#include "game/SoundEffect.h"
+#include "game/FEScreen.h"
 
 // Functions of 0x00158000..0x0015BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -276,3 +280,255 @@ void AI_Boss_Slot1_00159B48(char *arg0, int arg1)
         func_0012FE80(p160, 3);
     _$_8AI_Agent((AI_Agent *)arg0, arg1);
 }
+
+#ifdef NON_MATCHING
+// ParseAttack158FD0 (0x00158FD0, 1160 B): 274/279 diffs; stack frame -0x2B0 vs -0x2C0
+// (sp200..sp228 layout + lbu ""[0] + memset across cases 2/4/5/7).
+extern UnkKeyword data_00262340[];
+u32 HashStringCRC32(const char *); // 0x001B1CD0
+extern "C" int func_001262B0__Fi(u32); // 0x001262B0
+extern "C" int func_001262E0__Fi(u32); // 0x001262E0
+extern "C" void func_001594C8(void *); // 0x001594C8
+extern "C" int func_001C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
+
+void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
+{
+    char sp0[0x100];
+    char sp100[0x100];
+    f32 sp200, sp204, sp208, sp20C, sp210, sp214, sp218, sp21C, sp220, sp224;
+    u8 sp228;
+    int var_s7 = 0;
+    s8 var_s5 = 0;
+    s8 var_s4 = 0;
+
+    arg0->ReadString1C2C78("name", arg2);
+    func_001594C8(arg1);
+    while (arg0->mEof102C == 0 && var_s7 == 0)
+    {
+        arg0->NextKeyword1C1D28(data_00262340);
+        switch (arg0->mToken14)
+        {
+        case 1:
+        case 6:
+            break;
+        case 0:
+            arg0->ReadString1C2C78("type", sp0);
+            arg0->ReadFloat1C3270("speed", &sp200);
+            arg0->ReadFloat1C3270("damage", &sp204);
+            arg0->ReadFloat1C3270("accuracy", &sp208);
+            arg0->ReadFloat1C3270("maxoffset", &sp20C);
+            arg0->ReadFloat1C3270("intervaltime", &sp210);
+            arg0->ReadFloat1C3270("savetime", &sp214);
+            arg0->ReadFloat1C3270("boomtime", &sp218);
+            arg0->ReadFloat1C3270("size", &sp21C);
+            arg0->ReadFloat1C3270("quakewidth", &sp220);
+            arg0->ReadFloat1C3270("weight", &sp224);
+            if (strcmp(sp0, "throw") == 0)
+            {
+                arg1[0] = 1;
+            }
+            else if (strcmp(sp0, "spray") == 0)
+            {
+                arg1[0] = 2;
+            }
+            else if (strcmp(sp0, "quake") == 0)
+            {
+                arg1[0] = 3;
+            }
+            else
+            {
+                arg1[0] = 1;
+            }
+            *(f32 *)(arg1 + 0x10) = sp200;
+            *(f32 *)(arg1 + 0x18) = sp204;
+            *(f32 *)(arg1 + 0x1C) = sp208;
+            *(f32 *)(arg1 + 0x20) = sp20C;
+            *(f32 *)(arg1 + 4) = sp210;
+            *(f32 *)(arg1 + 0xC) = sp214;
+            *(f32 *)(arg1 + 8) = sp218;
+            *(f32 *)(arg1 + 0x24) = sp21C;
+            *(f32 *)(arg1 + 0x28) = sp220;
+            *(f32 *)(arg1 + 0x14) = sp224;
+            break;
+        case 2:
+            {
+                sp0[0] = 0;
+                memset(sp0 + 1, 0, 0xFF);
+                sp100[0] = 0;
+                memset(sp100 + 1, 0, 0xFF);
+                arg0->ReadString1C2C78("name", sp100);
+                arg0->ReadString1C2C78("collision", sp0);
+                int *p2C = (int *)(arg1 + var_s5 * 4 + 0x2C);
+                *p2C = func_001262E0__Fi(HashStringCRC32(sp100));
+                int *p38 = (int *)(arg1 + var_s5 * 4 + 0x38);
+                *p38 = func_001262B0__Fi(HashStringCRC32(sp0));
+                if (*p2C == 0)
+                {
+                    arg1[0] = 0;
+                }
+                if (*p38 == 0)
+                {
+                    arg1[0] = 0;
+                }
+                var_s5 = (var_s5 + 1) & 0xFF;
+            }
+            break;
+        case 3:
+            arg1[1] = var_s5;
+            break;
+        case 4:
+            {
+                sp0[0] = 0;
+                memset(sp0 + 1, 0, 0xFF);
+                arg0->ReadString1C2C78("collision", sp0);
+                int v = func_001262B0__Fi(HashStringCRC32(sp0));
+                *(int *)(arg1 + 0x38) = v;
+                if (v == 0)
+                {
+                    arg1[0] = 0;
+                }
+            }
+            break;
+        case 7:
+            {
+                sp0[0] = 0;
+                memset(sp0 + 1, 0, 0x7F);
+                arg0->ReadString1C2C78("name", sp0);
+                int idx = var_s4;
+                var_s4 = (var_s4 + 1) & 0xFF;
+                *(u32 *)(arg1 + idx * 4 + 0x44) = HashStringCRC32(sp0);
+            }
+            break;
+        case 8:
+            arg1[2] = var_s4;
+            break;
+        case 5:
+            {
+                sp0[0] = 0;
+                memset(sp0 + 1, 0, 0xFF);
+                sp100[0] = 0;
+                memset(sp100 + 1, 0, 0xFF);
+                arg0->ReadString1C2C78("collision", sp0);
+                arg0->ReadString1C2C78("name", sp100);
+                func_001C2D90__9UnkParserPCcPUc(arg0, "numofparticles", &sp228);
+                *(int *)(arg1 + 0x38) = func_001262B0__Fi(HashStringCRC32(sp0));
+                int v = func_001262E0__Fi(HashStringCRC32(sp100));
+                *(int *)(arg1 + 0x2C) = v;
+                arg1[1] = 1;
+                if (v == 0)
+                {
+                    arg1[0] = 0;
+                }
+                if (*(int *)(arg1 + 0x38) == 0)
+                {
+                    arg1[0] = 0;
+                }
+            }
+            break;
+        case 9:
+            var_s7 = 1;
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// func_00158E30 (0x00158E30, 240 B): 38/57 diffs; -0x90 frame and sllv match,
+// remaining $s1/$s2 swap (arg1 vs i) and addu $a0 hoisting.
+void func_00158E30(int arg0, char *arg1)
+{
+    int var_s0 = sprintf(arg1, "[");
+    int i = 0x1F;
+    do
+    {
+        u32 mask = 1U << i;
+        const char *s;
+        if ((arg0 & mask) == 0)
+            s = "0";
+        else
+            s = "1";
+        var_s0 += sprintf(arg1 + var_s0, s);
+        if ((i & 3) == 0 && i != 0)
+            var_s0 += sprintf(arg1 + var_s0, "|");
+        i--;
+    } while (i >= 0);
+    sprintf(arg1 + var_s0, "]");
+}
+#endif
+
+extern s8 data_00262338; // 0x00262338
+
+void func_0015A8D8(char *arg0)
+{
+    if (*(u8 *)(*(char **)(arg0 + 0x1DC) + 0xF) != 0 && data_00262338 == -1)
+    {
+        SoundEffect *se = *(SoundEffect **)(arg0 + 0x1F0);
+        if (se->mFlags2C & 0x20)
+        {
+            se->Release141A18();
+        }
+        char *p1DC = *(char **)(arg0 + 0x1DC);
+        p1DC += (rand() % *(u8 *)(*(char **)(arg0 + 0x1DC) + 0xF)) * 4;
+        (*(SoundEffect **)(arg0 + 0x1F0))->SetSoundId(*(int *)(p1DC + 0x58));
+        f32 pitch = 1.0f - (f32)(rand() % 10001) * 0.000030000001f;
+        Vec3f *pE0 = (Vec3f *)(arg0 + 0xE0);
+        (*(SoundEffect **)(arg0 + 0x1F0))->field_0x1C = pitch;
+        SoundEffect *se2 = *(SoundEffect **)(arg0 + 0x1F0);
+        se2->mPos00.x = pE0->x;
+        se2->mPos00.y = pE0->y;
+        se2->mPos00.z = pE0->z;
+        (*(SoundEffect **)(arg0 + 0x1F0))->Start1419A0(0);
+        data_00262338 = *(s8 *)(arg0 + 0x1D);
+    }
+}
+
+const char *func_00151D40(u16 id);
+void DrawText19B758(TextObj *text);
+
+#ifdef NON_MATCHING
+// 78/122 diffs: $s3/$s5 register allocation and loop branch scheduling
+void func_00158140(void *arg0, void *arg1, int arg2, int arg3, f32 fparg0, f32 fparg1)
+{
+    char buf[0x200];
+    TextObj *t = (TextObj *)arg1;
+    f32 y = fparg1;
+    TEXT_SET_SCALE(t, 0.52f, 0.7f, 1.0f);
+    if (*(int *)arg0 != 0)
+    {
+        TEXT_SET_POS(t, fparg0, y, 0.0f);
+        t->mColor28 = 0x80808080;
+        t->mString30 = buf;
+        sprintf(buf, func_00151D40((u16)*(int *)arg0), arg2);
+        DrawText19B758(t);
+        y -= t->mHeight38 + 50.0f;
+    }
+    if (*(int *)((char *)arg0 + 4) != 0)
+    {
+        TEXT_SET_POS(t, fparg0, y, 0.0f);
+        t->mColor28 = 0x80808080;
+        t->mString30 = buf;
+        sprintf(buf, func_00151D40((u16)*(int *)((char *)arg0 + 4)), arg3);
+        DrawText19B758(t);
+        y -= t->mHeight38 + 50.0f;
+    }
+    for (int i = 0; i < *(int *)((char *)arg0 + 0xC); i++)
+    {
+        if (i == *(int *)((char *)arg0 + 8))
+        {
+            t->mColor28 = 0x80808080;
+        }
+        else
+        {
+            t->mColor28 = 0x40404040;
+        }
+        TEXT_SET_POS(t, fparg0, y, 0.0f);
+        t->mString30 = func_00151D40(*(u16 *)(*(char **)((char *)arg0 + 0x10) + i * 0x10 + 4));
+        DrawText19B758(t);
+        y -= 50.0f;
+    }
+}
+#endif

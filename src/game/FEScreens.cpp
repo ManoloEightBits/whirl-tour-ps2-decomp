@@ -52,6 +52,7 @@ void func_00192248(void *);
 const int *GetLevelMenuIds155228();
 const char *func_00151D40(u16 id);
 char *StrCat151D70(char *dst, const char *src);
+void func_00152770(const char *);
 void *func_001262E0(int);
 void *func_00126280(int id);
 void DrawAnimModel119560(void *actor, int, int);
@@ -1208,6 +1209,147 @@ void FEMenu::SetTexts(const char **strings)
 }
 
 // 8. FENameSelectScreen
+void FENameSelectScreen::VirtSlot2(f32 dt)
+{
+    FEScreen::VirtSlot2(dt);
+    mField180 -= dt;
+    if (mField180 <= 0.0f)
+    {
+        mField180 = 0.5f;
+        mField184 = 1 - mField184;
+    }
+
+    switch (mField390)
+    {
+    case 0:
+    {
+        int btns = gFEPad2659B0->mPressed20;
+        if (btns & 0x40000000)
+        {
+            PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+            mField16C--;
+            if (mField16C < 0)
+            {
+                mField16C = mField174 / mField178;
+                mField168 = mField16C * mField178 + mField170;
+                if (mField168 >= mField174)
+                {
+                    mField16C--;
+                }
+            }
+            mField168 = mField16C * mField178 + mField170;
+        }
+        else if (btns & 0x10000000)
+        {
+            PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+            mField16C++;
+            if (mField16C >= mField174 / mField178)
+            {
+                mField168 = mField16C * mField178 + mField170;
+                if (mField168 >= mField174)
+                {
+                    mField16C = 0;
+                }
+            }
+            mField168 = mField16C * mField178 + mField170;
+        }
+        else if (btns & 0x80000000)
+        {
+            PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+            mField170--;
+            if (mField170 < 0)
+            {
+                mField170 = mField178 - 1;
+                mField168 = mField16C * mField178 + mField170;
+                if (mField168 >= mField174)
+                {
+                    mField170 = (mField174 % mField178) - 1;
+                }
+            }
+            mField168 = mField16C * mField178 + mField170;
+        }
+        else if (btns & 0x20000000)
+        {
+            PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+            mField170++;
+            if (mField170 >= mField178)
+            {
+                mField170 = 0;
+            }
+            mField168 = mField16C * mField178 + mField170;
+            if (mField168 >= mField174)
+            {
+                mField168 = mField16C * mField178;
+                mField170 = 0;
+            }
+        }
+        else
+        {
+            u32 cur = gFEPad2659B0->mButtons1C;
+            if (cur & 0x80000)
+            {
+                if (mField168 == mField174 - 1)
+                {
+                    if (strlen(&mField188) != 0)
+                    {
+                        PlaySoundCRC141520(HashStringCRC32("mnu_selectitem"));
+                        func_00152770(&mField188);
+                        mField390 = 1;
+                    }
+                }
+                else if (mField168 == mField174 - 2)
+                {
+                    char *name = &mField188;
+                    if (strlen(name) != 0)
+                    {
+                        PlaySoundCRC141520(HashStringCRC32("mnu_p2select"));
+                        name[strlen(name) - 1] = 0;
+                    }
+                }
+                else if (strlen(&mField188) < 0xB)
+                {
+                    PlaySoundCRC141520(HashStringCRC32("mnu_p2select"));
+                    char buf[2];
+                    buf[1] = 0;
+                    buf[0] = mCharset288[mField168];
+                    StrCat151D70(&mField188, buf);
+                }
+            }
+            else if (cur & 0x200000)
+            {
+                char *name = &mField188;
+                if (strlen(name) != 0)
+                {
+                    name[strlen(name) - 1] = 0;
+                }
+            }
+            else if ((cur & 0x100000) && mField38C == 0)
+            {
+                mField38C = 1;
+                PlaySoundCRC141520(HashStringCRC32("mnu_cancel"));
+            }
+        }
+        return;
+    }
+    case 1:
+        mField390 = 2;
+        break;
+    case 2:
+        if (func_00158860((void *)mField39C) != 0 &&
+            func_00158790((void *)mField39C, gGameCtx262250->mSlot04, gGameCtx262250->mField08, 1, 1) != 0)
+        {
+            mField390 = 6;
+        }
+        break;
+    case 6:
+        if (func_00158860((void *)mField39C) != 0)
+        {
+            mField388 = 1;
+        }
+        break;
+    }
+}
+
 #ifdef NON_MATCHING
 // 52 of 257 instructions differ: mText164->mScale1C store scheduling and loop div/charset addressing.
 void FENameSelectScreen::VirtSlot3()

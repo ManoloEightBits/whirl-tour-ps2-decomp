@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "common/libc.h"
+#include "game/Parser.h"
 
 struct UnkEntry121A88
 {
@@ -21,3 +22,330 @@ void func_00121A88(UnkObj121A88 *arg0, int arg1, char arg2)
     arg0->mEntries188[arg0->mCount184].mValue04 = arg1;
     arg0->mCount184 = arg0->mCount184 + 1;
 }
+
+#ifdef NON_MATCHING
+// ParseScooter1206F8 (0x001206F8, 3372 B): 845 insns vs 843 in GAME.
+// Switch cases 2..31 (with case 2, 20, 22, 24: break;) and body opcodes match
+// from +0x160 to +0x9C8. Remaining diffs:
+//  - 6x Cos1B19E8__Ff(0.0f) hoists 0.0f into $f20 (+1 insn) and shifts loop
+//    alignment causing a .align 3 nop at +0x14C (+1 insn); GAME emits mtc1 $zero, $f12 per call.
+//  - $s6/$s7 swap ("name" vs sp80), $s3/$s4 swap in cases 23..27, lbu vs lw for sp114 in case 21.
+extern UnkKeyword data_0025A288[];
+extern "C" int func_00231D50(const char *, const char *, int); // 0x00231D50
+void func_0011FAA0(void *, u32); // 0x0011FAA0
+void func_001C2860(UnkParser *, const char *, void *); // 0x001C2860
+extern "C" int func_001C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
+extern "C" const char **func_00127038__Fv(); // 0x00127038
+u32 HashStringCRC32(const char *); // 0x001B1CD0
+extern "C" f32 Cos1B19E8__Ff(f32); // 0x001B19E8
+extern "C" f32 Sin1B1910__Ff(f32); // 0x001B1910
+
+void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
+{
+    char sp0[0x80];
+    char sp80[0x80];
+    f32 sp100, sp104, sp108, sp10C, sp110;
+    int sp114;
+
+    arg0->ReadString1C2C78("name", arg2);
+    if (func_00231D50(arg2, "scooter_model_", 0xE) == 0 ||
+        func_00231D50(arg2, "scooter_diff_", 0xD) == 0 ||
+        func_00231D50(arg2, "scooter_imp_", 0xC) == 0 ||
+        strcmp(arg2, "scooter_sick") == 0)
+    {
+        u32 crc = HashStringCRC32(arg2);
+        memset(arg1, 0, 0x518);
+        *(u32 *)(arg1 + 0x40) = crc;
+        *(f32 *)(arg1 + 0x9C) = Cos1B19E8__Ff(0.0f);
+        *(f32 *)(arg1 + 0x98) = Cos1B19E8__Ff(0.0f);
+        *(f32 *)(arg1 + 0xA4) = Cos1B19E8__Ff(0.0f);
+        *(f32 *)(arg1 + 0xA8) = Cos1B19E8__Ff(0.0f);
+        *(f32 *)(arg1 + 0xC4) = Cos1B19E8__Ff(0.0f);
+        *(f32 *)(arg1 + 0xCC) = Cos1B19E8__Ff(0.0f);
+    }
+    else
+    {
+        func_0011FAA0(arg1, HashStringCRC32(arg2));
+    }
+    strcpy(arg1, arg2);
+    int done = 0;
+    char *var_s3;
+    char *var_s5;
+    int var_s4;
+    const char **names;
+    while (arg0->mEof102C == 0 && done == 0)
+    {
+        arg0->NextKeyword1C1D28(data_0025A288);
+        switch (arg0->mToken14)
+        {
+        case 2:
+        case 20:
+        case 22:
+        case 24:
+            break;
+        case 7:
+            arg0->ReadFloat1C3270("speed", (f32 *)(arg1 + 0xB0));
+            break;
+        case 8:
+            arg0->ReadFloat1C3270("speed", (f32 *)(arg1 + 0x94));
+            break;
+        case 9:
+            arg0->ReadFloat1C3270("acc", (f32 *)(arg1 + 0x90));
+            arg0->ReadFloat1C3270("minspeed", (f32 *)(arg1 + 0x64));
+            break;
+        case 10:
+            arg0->ReadFloat1C3270("mad", (f32 *)(arg1 + 0x154));
+            arg0->ReadFloat1C3270("adrenaline", (f32 *)(arg1 + 0x158));
+            break;
+        case 14:
+            arg0->ReadFloat1C3270("acc", (f32 *)(arg1 + 0x108));
+            arg0->ReadFloat1C3270("accmax", (f32 *)(arg1 + 0x10C));
+            arg0->ReadFloat1C3270("speedmax", (f32 *)(arg1 + 0x110));
+            arg0->ReadFloat1C3270("deceleration", (f32 *)(arg1 + 0x104));
+            arg0->ReadFloat1C3270("difficulty", (f32 *)(arg1 + 0x114));
+            arg0->ReadFloat1C3270("speedmin", (f32 *)(arg1 + 0x118));
+            arg0->ReadFloat1C3270("sidevel", (f32 *)(arg1 + 0x11C));
+            arg0->ReadFloat1C3270("switchdelay", (f32 *)(arg1 + 0x120));
+            arg0->ReadFloat1C3270("startacc", (f32 *)(arg1 + 0x124));
+            break;
+        case 6:
+            arg0->ReadFloat1C3270("threshold", (f32 *)(arg1 + 0xE4));
+            *(f32 *)(arg1 + 0xE4) = Sin1B1910__Ff(*(f32 *)(arg1 + 0xE4) * 0.017453294f);
+            break;
+        case 11:
+            arg0->ReadFloat1C3270("maxspeed", (f32 *)(arg1 + 0xA0));
+            arg0->ReadFloat1C3270("fwd", (f32 *)(arg1 + 0x98));
+            arg0->ReadFloat1C3270("bwd", (f32 *)(arg1 + 0x9C));
+            arg0->ReadFloat1C3270("align", (f32 *)(arg1 + 0xA4));
+            arg0->ReadFloat1C3270("wall", (f32 *)(arg1 + 0xA8));
+            arg0->ReadFloat1C3270("safetime", (f32 *)(arg1 + 0xAC));
+            *(f32 *)(arg1 + 0x98) = Cos1B19E8__Ff(*(f32 *)(arg1 + 0x98) * 0.017453294f);
+            *(f32 *)(arg1 + 0x9C) = Cos1B19E8__Ff(*(f32 *)(arg1 + 0x9C) * 0.017453294f);
+            *(f32 *)(arg1 + 0xA4) = Cos1B19E8__Ff(*(f32 *)(arg1 + 0xA4) * 0.017453294f);
+            *(f32 *)(arg1 + 0xA8) = Cos1B19E8__Ff(*(f32 *)(arg1 + 0xA8) * 0.017453294f);
+            break;
+        case 15:
+            arg0->ReadFloat1C3270("acc", (f32 *)(arg1 + 0x128));
+            arg0->ReadFloat1C3270("accmax", (f32 *)(arg1 + 0x12C));
+            arg0->ReadFloat1C3270("speedmax", (f32 *)(arg1 + 0x130));
+            arg0->ReadFloat1C3270("difficulty", (f32 *)(arg1 + 0x134));
+            arg0->ReadFloat1C3270("switchdelay", (f32 *)(arg1 + 0x138));
+            arg0->ReadFloat1C3270("startacc", (f32 *)(arg1 + 0x13C));
+            arg0->ReadFloat1C3270("approachangle", (f32 *)(arg1 + 0x140));
+            *(f32 *)(arg1 + 0x140) = Sin1B1910__Ff(*(f32 *)(arg1 + 0x140) * 0.017453294f);
+            break;
+        case 12:
+            arg0->ReadFloat1C3270("acc", (f32 *)(arg1 + 0xEC));
+            arg0->ReadFloat1C3270("accmax", (f32 *)(arg1 + 0xF0));
+            arg0->ReadFloat1C3270("speedmax", (f32 *)(arg1 + 0xF4));
+            arg0->ReadFloat1C3270("deceleration", (f32 *)(arg1 + 0xE8));
+            arg0->ReadFloat1C3270("difficulty", (f32 *)(arg1 + 0xF8));
+            arg0->ReadFloat1C3270("switchdelay", (f32 *)(arg1 + 0xFC));
+            arg0->ReadFloat1C3270("startacc", (f32 *)(arg1 + 0x100));
+            break;
+        case 13:
+            arg0->ReadString1C2C78("type", sp0);
+            arg0->ReadFloat1C3270("speed", &sp100);
+            arg0->ReadFloat1C3270("acc", &sp104);
+            arg0->ReadFloat1C3270("jump", &sp108);
+            arg0->ReadFloat1C3270("jump2", &sp10C);
+            arg0->ReadFloat1C3270("jump3", &sp110);
+            if (strcmp(sp0, "standing") == 0)
+            {
+                *(f32 *)(arg1 + 0x68) = sp100;
+                *(f32 *)(arg1 + 0x6C) = sp104;
+                *(f32 *)(arg1 + 0x70) = sp108;
+                *(f32 *)(arg1 + 0x74) = sp10C;
+                *(f32 *)(arg1 + 0x78) = sp110;
+            }
+            else if (strcmp(sp0, "crouching") == 0)
+            {
+                *(f32 *)(arg1 + 0x7C) = sp100;
+                *(f32 *)(arg1 + 0x80) = sp104;
+                *(f32 *)(arg1 + 0x84) = sp108;
+                *(f32 *)(arg1 + 0x88) = sp10C;
+                *(f32 *)(arg1 + 0x8C) = sp110;
+            }
+            break;
+        case 16:
+            arg0->ReadFloat1C3270("ramplaunch", (f32 *)(arg1 + 0x15C));
+            arg0->ReadFloat1C3270("wedgelaunch", (f32 *)(arg1 + 0x160));
+            break;
+        case 4:
+            arg0->ReadFloat1C3270("threshold", (f32 *)(arg1 + 0xB4));
+            arg0->ReadFloat1C3270("launchspeed", (f32 *)(arg1 + 0xB8));
+            arg0->ReadFloat1C3270("launchspeed2", (f32 *)(arg1 + 0xBC));
+            arg0->ReadFloat1C3270("launchspeed3", (f32 *)(arg1 + 0xC0));
+            arg0->ReadFloat1C3270("launchangle", (f32 *)(arg1 + 0xC4));
+            arg0->ReadFloat1C3270("upspeed", (f32 *)(arg1 + 0xC8));
+            arg0->ReadFloat1C3270("upangle", (f32 *)(arg1 + 0xCC));
+            arg0->ReadFloat1C3270("uptime", (f32 *)(arg1 + 0xD4));
+            *(f32 *)(arg1 + 0xB4) = Sin1B1910__Ff(*(f32 *)(arg1 + 0xB4) * 0.017453294f);
+            *(f32 *)(arg1 + 0xC4) = Cos1B19E8__Ff(*(f32 *)(arg1 + 0xC4) * 0.017453294f);
+            *(f32 *)(arg1 + 0xCC) = Cos1B19E8__Ff(*(f32 *)(arg1 + 0xCC) * 0.017453294f);
+            break;
+        case 17:
+            arg0->ReadFloat1C3270("decreaserate", (f32 *)(arg1 + 0x170));
+            arg0->ReadFloat1C3270("increase", (f32 *)(arg1 + 0x174));
+            arg0->ReadFloat1C3270("increaserate", (f32 *)(arg1 + 0x178));
+            arg0->ReadFloat1C3270("turnangle", (f32 *)(arg1 + 0x17C));
+            func_001C2860(arg0, "wheels", arg1 + 0x180);
+            *(f32 *)(arg1 + 0x17C) *= 0.017453294f;
+            break;
+        case 18:
+            arg0->ReadFloat1C3270("animspeed", (f32 *)(arg1 + 0x164));
+            arg0->ReadFloat1C3270("inputwindow", (f32 *)(arg1 + 0x168));
+            arg0->ReadFloat1C3270("landtime", (f32 *)(arg1 + 0x16C));
+            break;
+        case 5:
+            arg0->ReadFloat1C3270("launchspeed", (f32 *)(arg1 + 0xD8));
+            arg0->ReadFloat1C3270("launchspeed2", (f32 *)(arg1 + 0xDC));
+            arg0->ReadFloat1C3270("launchspeed3", (f32 *)(arg1 + 0xE0));
+            break;
+        case 3:
+            arg0->ReadFloat1C3270("groundacc", (f32 *)(arg1 + 0x4C));
+            arg0->ReadFloat1C3270("airacc", (f32 *)(arg1 + 0x50));
+            arg0->ReadFloat1C3270("ground", (f32 *)(arg1 + 0x44));
+            arg0->ReadFloat1C3270("air", (f32 *)(arg1 + 0x48));
+            arg0->ReadFloat1C3270("grounddec", (f32 *)(arg1 + 0x54));
+            arg0->ReadFloat1C3270("airdec", (f32 *)(arg1 + 0x58));
+            arg0->ReadFloat1C3270("radius", (f32 *)(arg1 + 0x5C));
+            arg0->ReadFloat1C3270("delay", (f32 *)(arg1 + 0x60));
+            *(f32 *)(arg1 + 0x50) *= 0.017453294f;
+            *(f32 *)(arg1 + 0x4C) *= 0.017453294f;
+            *(f32 *)(arg1 + 0x48) *= 0.017453294f;
+            *(f32 *)(arg1 + 0x44) *= 0.017453294f;
+            *(f32 *)(arg1 + 0x58) *= 0.017453294f;
+            *(f32 *)(arg1 + 0x54) *= 0.017453294f;
+            break;
+        case 19:
+            arg0->ReadFloat1C3270("deceleration", (f32 *)(arg1 + 0x144));
+            arg0->ReadFloat1C3270("gravity", (f32 *)(arg1 + 0x148));
+            arg0->ReadFloat1C3270("deflectang", (f32 *)(arg1 + 0x14C));
+            arg0->ReadFloat1C3270("deflectdec", (f32 *)(arg1 + 0x150));
+            *(f32 *)(arg1 + 0x14C) *= 0.017453294f;
+            break;
+        case 21:
+            {
+                arg0->ReadString1C2C78("name", sp0);
+                func_001C2D90__9UnkParserPCcPUc(arg0, "bone", (u8 *)&sp114);
+                u32 crc = HashStringCRC32(sp0);
+                UnkObj121A88 *o = (UnkObj121A88 *)arg1;
+                o->mEntries188[o->mCount184].mType00 = (s8)sp114;
+                o->mEntries188[o->mCount184].mValue04 = crc;
+                o->mCount184 = o->mCount184 + 1;
+            }
+            break;
+        case 23:
+            {
+                arg0->ReadString1C2C78("type", sp0);
+                var_s4 = 1;
+                arg0->ReadString1C2C78("name", sp80);
+                names = func_00127038__Fv();
+                var_s3 = arg1 + 0x204;
+                var_s5 = arg1 + 0x264;
+                while (*names != 0)
+                {
+                    if (strcmp(sp0, *names) == 0)
+                        goto block_49;
+                    names++;
+                    var_s4 = (var_s4 + 1) & 0xFF;
+                }
+            }
+            break;
+        case 25:
+            {
+                arg0->ReadString1C2C78("type", sp0);
+                var_s4 = 1;
+                arg0->ReadString1C2C78("name", sp80);
+                names = func_00127038__Fv();
+                var_s3 = arg1 + 0x2C4;
+                var_s5 = arg1 + 0x324;
+                while (*names != 0)
+                {
+                    if (strcmp(sp0, *names) == 0)
+                        goto block_49;
+                    names++;
+                    var_s4 = (var_s4 + 1) & 0xFF;
+                }
+            }
+            break;
+        case 26:
+            {
+                arg0->ReadString1C2C78("type", sp0);
+                var_s4 = 1;
+                arg0->ReadString1C2C78("name", sp80);
+                names = func_00127038__Fv();
+                var_s3 = arg1 + 0x384;
+                var_s5 = arg1 + 0x3E4;
+                while (*names != 0)
+                {
+                    if (strcmp(sp0, *names) == 0)
+                        goto block_49;
+                    names++;
+                    var_s4 = (var_s4 + 1) & 0xFF;
+                }
+            }
+            break;
+        case 27:
+            {
+                arg0->ReadString1C2C78("type", sp0);
+                var_s4 = 1;
+                arg0->ReadString1C2C78("name", sp80);
+                names = func_00127038__Fv();
+                var_s3 = arg1 + 0x444;
+                var_s5 = arg1 + 0x4A4;
+                while (*names != 0)
+                {
+                    if (strcmp(sp0, *names) == 0)
+                        goto block_49;
+                    names++;
+                    var_s4 = (var_s4 + 1) & 0xFF;
+                }
+                break;
+            block_49:
+                {
+                    int *cnt = (int *)(var_s3 + var_s4 * 4);
+                    if (*cnt <= 0)
+                    {
+                        *(u32 *)(var_s5 + (*cnt + var_s4) * 4) = HashStringCRC32(sp80);
+                        *cnt += 1;
+                    }
+                }
+            }
+            break;
+        case 28:
+            arg0->ReadString1C2C78("name", sp0);
+            if (*(int *)(arg1 + 0x504) <= 0)
+            {
+                *(u32 *)(arg1 + *(int *)(arg1 + 0x504) * 4 + 0x508) = HashStringCRC32(sp0);
+                *(int *)(arg1 + 0x504) += 1;
+            }
+            break;
+        case 29:
+            arg0->ReadString1C2C78("name", sp0);
+            if (*(int *)(arg1 + 0x50C) <= 0)
+            {
+                *(u32 *)(arg1 + *(int *)(arg1 + 0x50C) * 4 + 0x510) = HashStringCRC32(sp0);
+                *(int *)(arg1 + 0x50C) += 1;
+            }
+            break;
+        case 30:
+            if (*(u32 *)(arg1 + 0x1D8) < 0xAU)
+            {
+                arg0->ReadString1C2C78("name", sp0);
+                struct UnkScooter30 { char pad00[0x1D8]; u32 mCount1D8; u32 mArr1DC[10]; };
+                UnkScooter30 *s = (UnkScooter30 *)arg1;
+                s->mArr1DC[s->mCount1D8++] = HashStringCRC32(sp0);
+            }
+            break;
+        case 31:
+            done = 1;
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+#endif

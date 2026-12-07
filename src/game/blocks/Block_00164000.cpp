@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/libc.h"
 #include "game/FEScreen.h"
 #include "game/GL.h"
 
@@ -522,3 +523,119 @@ void func_00167640(UnkObj167640 *arg0, int arg1)
     ((u8 *)arg0->mArr14)[off2 + 2] = 0;
     ((u8 *)arg0->mArr14)[off2 + 3] = 0;
 }
+
+extern "C" f32 Cos1B19E8__Ff(f32); // 0x001B19E8
+extern "C" f32 Sin1B1910__Ff(f32); // 0x001B1910
+extern "C" f32 func_001B1850__Fv(); // 0x001B1850
+extern "C" void func_001B42D8__FPvP5Vec4fT0(void *, Vec4f *, Vec4f *); // 0x001B42D8
+extern "C" void func_001B4820(void *, void *, void *); // 0x001B4820
+
+#ifdef NON_MATCHING
+// 195/297 diffs: inline Vec3f/quat/random scheduling
+void func_00166588(char *arg0, int arg1)
+{
+    Vec4f sp0;
+    Vec4f sp10;
+    Vec4f sp20;
+
+    u32 idx = arg1 & 0xFF;
+    f32 f4 = *(f32 *)(*(char **)(arg0 + 0x58) + 4);
+    *(f32 *)(*(char **)(arg0 + 0x24) + idx * 0x38) = f4 * 0.0001f * (f32)(rand() % 10001) + *(f32 *)(*(char **)(arg0 + 0x58) + 8);
+    f32 f10 = *(f32 *)(*(char **)(arg0 + 0x58) + 0x10);
+    int r = rand() % 10001;
+    char *p58 = *(char **)(arg0 + 0x58);
+    *(f32 *)(*(char **)(arg0 + 0x24) + idx * 0x38 + 4) = f10 + (f32)r * (*(f32 *)(p58 + 0x10) * 0.0001f) * *(f32 *)(p58 + 0x14);
+    f32 ratio = *(f32 *)(*(char **)(arg0 + 0x58) + 0x10) / *(f32 *)(*(char **)(arg0 + 0x24) + idx * 0x38 + 4);
+    f32 clamped = -1.0f;
+    if (ratio >= -1.0f)
+    {
+        clamped = 1.0f;
+        if (ratio <= 1.0f)
+        {
+            clamped = ratio;
+        }
+    }
+    f32 ang = ((f32 (*)(f32))func_001B1850__Fv)(clamped);
+    p58 = *(char **)(arg0 + 0x58);
+    f32 f2C = *(f32 *)(p58 + 0x2C);
+    f32 a1 = ang * f2C;
+    f32 a2 = ang * (1.0f - f2C);
+    if (*(u16 *)arg0 & 0x20)
+    {
+        if ((u32)(*(u8 *)(p58 + 0x32) >> 1) < idx)
+        {
+            a1 = -a1;
+            a2 = -a2;
+        }
+    }
+    else
+    {
+        if ((f32)((rand() % 101) - 0x32) * 0.02f < 0.0f)
+        {
+            a1 = -a1;
+        }
+        if ((f32)((rand() % 101) - 0x32) * 0.02f < 0.0f)
+        {
+            a2 = -a2;
+        }
+    }
+    f32 h1 = a1 * 0.5f;
+    f32 s1 = Sin1B1910__Ff(h1);
+    Vec3f *v40 = (Vec3f *)(arg0 + 0x40);
+    sp0.x = v40->x * s1;
+    sp0.y = v40->y * s1;
+    sp0.z = v40->z * s1;
+    sp0.w = Cos1B19E8__Ff(h1);
+
+    f32 h2 = a2 * 0.5f;
+    f32 s2 = Sin1B1910__Ff(h2);
+    Vec3f *v4C = (Vec3f *)(arg0 + 0x4C);
+    sp10.x = v4C->x * s2;
+    sp10.y = v4C->y * s2;
+    sp10.z = v4C->z * s2;
+    sp10.w = Cos1B19E8__Ff(h2);
+
+    func_001B42D8__FPvP5Vec4fT0(&sp20, &sp0, &sp10);
+    int off = idx * 0x38;
+    func_001B4820(&sp20, arg0 + 0x28, *(char **)(arg0 + 0x24) + off + 0x14);
+
+    char *e = *(char **)(arg0 + 0x24) + off;
+    Vec3f *v14 = (Vec3f *)(e + 0x14);
+    *(f32 *)(e + 0x24) = v14->z * v40->x - v14->x * v40->z;
+    *(f32 *)(e + 0x28) = v14->x * v40->y - v14->y * v40->x;
+    *(f32 *)(e + 0x20) = v14->y * v40->z - v14->z * v40->y;
+
+    e = *(char **)(arg0 + 0x24) + off;
+    v14 = (Vec3f *)(e + 0x14);
+    *(f32 *)(e + 0x34) = v14->x * v4C->y - v14->y * v4C->x;
+    *(f32 *)(e + 0x30) = v14->z * v4C->x - v14->x * v4C->z;
+    *(f32 *)(e + 0x2C) = v14->y * v4C->z - v14->z * v4C->y;
+
+    Vec3f *v34 = (Vec3f *)(arg0 + 0x34);
+    e = *(char **)(arg0 + 0x24) + off;
+    *(f32 *)(e + 8) = v34->x;
+    *(f32 *)(e + 0xC) = v34->y;
+    *(f32 *)(e + 0x10) = v34->z;
+
+    if (idx != 0)
+    {
+        char *prev = *(char **)(arg0 + 0x24) + off - 0x38;
+        char *cur = *(char **)(arg0 + 0x24) + off;
+        f32 x = *(f32 *)(cur + 0x20);
+        f32 y = *(f32 *)(cur + 0x24);
+        f32 z = *(f32 *)(cur + 0x28);
+        *(f32 *)(cur + 0x20) = x + (*(f32 *)(prev + 0x20) - x) * 0.5f;
+        *(f32 *)(cur + 0x24) = y + (*(f32 *)(prev + 0x24) - y) * 0.5f;
+        *(f32 *)(cur + 0x28) = z + (*(f32 *)(prev + 0x28) - z) * 0.5f;
+
+        prev = *(char **)(arg0 + 0x24) + off - 0x38;
+        cur = *(char **)(arg0 + 0x24) + off;
+        x = *(f32 *)(cur + 0x2C);
+        y = *(f32 *)(cur + 0x30);
+        z = *(f32 *)(cur + 0x34);
+        *(f32 *)(cur + 0x2C) = x + (*(f32 *)(prev + 0x2C) - x) * 0.5f;
+        *(f32 *)(cur + 0x30) = y + (*(f32 *)(prev + 0x30) - y) * 0.5f;
+        *(f32 *)(cur + 0x34) = z + (*(f32 *)(prev + 0x34) - z) * 0.5f;
+    }
+}
+#endif

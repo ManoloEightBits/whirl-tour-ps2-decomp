@@ -494,3 +494,118 @@ void ParseBoss15DD70(UnkParser *arg0, char *arg1, char *arg2)
         }
     }
 }
+
+extern "C" void Action1B88F0__9AnimModel(int); // 0x0011A4D0
+extern "C" void Action1B8908__9AnimModel(int); // 0x0011A4F0
+extern "C" int Action1B8980__9AnimModel(int); // 0x0011A510
+extern "C" int GetField98__12UnkObj12F188(int); // 0x0012F188
+extern "C" void SetField54__9AnimModelf(int, f32); // 0x0011A310
+extern "C" void SetField7C_1__9AnimModel(int); // 0x0011A1F0
+extern "C" void func_0011A3E0__FPvi(int, int); // 0x0011A3E0
+extern "C" void func_0011A590__FPv(int); // 0x0011A590
+extern "C" void func_0015A8D8(void *); // 0x0015A8D8
+extern "C" void func_001617F8(int, f32); // 0x001617F8
+extern "C" void func_0018C888(int, int); // 0x0018C888
+
+void func_0015D188(char *arg0)
+{
+    func_001617F8(*(int *)(arg0 + 0x1E0), 0.0f);
+    if ((*(int *)(arg0 + 0x20) & 0x100) == 0)
+    {
+        SetField7C_1__9AnimModel(*(int *)(arg0 + 0x15C));
+        *(f32 *)(arg0 + 0x19C) = 0.0f;
+        *(int *)(arg0 + 0x20) |= 0x100;
+        SetField54__9AnimModelf(*(int *)(arg0 + 0x15C), 1.0f);
+        func_0011A590__FPv(*(int *)(arg0 + 0x15C));
+        func_0011A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x19007);
+        func_0011A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10001);
+        int a1 = *(int *)(arg0 + 0x134);
+        *(s8 *)(arg0 + 0x13D) = 7;
+        if (a1 & 0x7000)
+        {
+            *(int *)(arg0 + 0x134) = a1 & ~0x7000;
+            func_0018C888(*(int *)(arg0 + 0xA0), a1);
+        }
+        func_0015A8D8(arg0);
+        if (GetField98__12UnkObj12F188(*(int *)(arg0 + 0x98)) >= 2)
+        {
+            if (*(u8 *)(arg0 + 0x13C) != 0xFF)
+            {
+                *(u8 *)(arg0 + 0x13C) = 0xFF;
+            }
+        }
+    }
+    else if (Action1B8980__9AnimModel(*(int *)(arg0 + 0x15C)) != 0)
+    {
+        Action1B88F0__9AnimModel(*(int *)(arg0 + 0x15C));
+        Action1B8908__9AnimModel(*(int *)(arg0 + 0x15C));
+        char *vt = *(char **)(arg0 + 0x9C);
+        f32 (*fn)(void *) = *(f32 (**)(void *))(vt + 0x44);
+        if (fn(arg0 + *(s16 *)(vt + 0x40)) <= 0.0f)
+        {
+            *(int *)(arg0 + 0x134) |= 0x80000;
+            *(int *)(arg0 + 0x20) |= 0x200;
+        }
+        *(int *)(arg0 + 0x134) &= ~0x40000;
+    }
+}
+
+extern "C" void func_0015F158(void *); // 0x0015F158
+
+void func_0015C0D8(char *arg0)
+{
+    *(int *)(arg0 + 0x134) &= ~0x1000;
+    int v1 = **(u8 **)(*(char **)(arg0 + 0xA0) + 0x1C);
+    if (v1 >= 3)
+        goto set_flag;
+    if (v1 == 0)
+        goto set_flag;
+    func_0015F158(arg0);
+    {
+        u8 idx = *(u8 *)(arg0 + 0x13C);
+        f32 d = (idx < 4) ? *(f32 *)(arg0 + idx * 0x1C + 0x34) : 1e7f;
+        char *p1D8 = *(char **)(arg0 + 0x1D8);
+        if (d <= *(f32 *)(p1D8 + 0x34) * *(f32 *)(p1D8 + 0x3C) || (*(int *)(arg0 + 0x20) & 2) != 0)
+        {
+            *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x2000) | 0x10800;
+            return;
+        }
+        *(int *)(arg0 + 0x134) |= 0x2000;
+        return;
+    }
+set_flag:
+    *(int *)(arg0 + 0x134) |= 0x10800;
+}
+
+struct UnkNode;
+void func_00194F90(UnkNode *);
+void func_00126708(void *, int);
+
+#ifdef NON_MATCHING
+// 61/74 diffs: $s0/$s1/$s2 register allocation swap
+void func_0015D4D8(void *arg0, f32 fparg0)
+{
+    char *p = (char *)arg0;
+    f32 *s0 = (f32 *)(p + 0xF0);
+    if (*(f32 *)(p + 0x104) > 0.1f)
+    {
+        ((void (*)())func_0015F200)();
+        s0[5] -= fparg0 * 0.3f;
+        return;
+    }
+    u32 i = 0;
+    if (*(u8 *)(*(char **)(p + 0x1D8) + 0x1FC) != 0 && **(UnkNode ***)(p + 0x208) != 0)
+    {
+        do
+        {
+            func_00194F90((*(UnkNode ***)(p + 0x208))[i]);
+            i = (i + 1) & 0xFF;
+        } while (i < *(u8 *)(*(char **)(p + 0x1D8) + 0x1FC) && (*(UnkNode ***)(p + 0x208))[i] != 0);
+    }
+    *(f32 *)(p + 0xF0) = 1.0f;
+    s0[10] = 1.0f;
+    s0[5] = 0.1f;
+    *(int *)(p + 0x20) |= 0x20000001;
+    func_00126708((void *)0xCF167BED, 0);
+}
+#endif

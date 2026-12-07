@@ -488,3 +488,39 @@ void func_0013B300(UnkObj13B270 *arg0)
     }
     func_00168338(arg0->mField4C);
 }
+
+extern "C" void Method194EC0__12UnkObj194EC0(int); // 0x00194EC0
+extern "C" void func_00141950__FPvi(int, int); // 0x00141950
+extern "C" void func_00168270(int, int); // 0x00168270
+
+void func_00139FB8(void *arg0Void, int arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    if ((*(u8 *)arg0 & 0x40) == 0)
+    {
+        UnkObj1190B8 *p40 = *(UnkObj1190B8 **)(arg0 + 0x40);
+        if (p40 != 0)
+            func_001190B8(p40, 3);
+        void *p20 = *(void **)(arg0 + 0x20);
+        if (p20 != 0)
+            Release198F38(p20);
+        for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x3C) + 0x3C) && (*(int **)(arg0 + 0x48))[i] != 0; i++)
+        {
+            Method194EC0__12UnkObj194EC0((*(int **)(arg0 + 0x48))[i]);
+            (*(int **)(arg0 + 0x48))[i] = 0;
+        }
+        MemFree1BD978(*(void **)(arg0 + 0x48));
+        int p4C = *(int *)(arg0 + 0x4C);
+        if (p4C != 0) func_00168270(p4C, 3);
+        int p50 = *(int *)(arg0 + 0x50);
+        if (p50 != 0) func_00141950__FPvi(p50, 3);
+        int p54 = *(int *)(arg0 + 0x54);
+        if (p54 != 0) func_00141950__FPvi(p54, 3);
+        int p58 = *(int *)(arg0 + 0x58);
+        if (p58 != 0) func_00141950__FPvi(p58, 3);
+        int p5C = *(int *)(arg0 + 0x5C);
+        if (p5C != 0) func_00141950__FPvi(p5C, 3);
+    }
+    if (arg1 & 1)
+        delete arg0;
+}

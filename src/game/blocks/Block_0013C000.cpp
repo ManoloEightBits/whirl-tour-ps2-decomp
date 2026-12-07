@@ -1,6 +1,8 @@
 #include "common/types.h"
 #include "common/libc.h"
 #include "game/GL.h"
+#include "game/Parser.h"
+#include "game/FEScreen.h"
 
 // Functions of 0x0013C000..0x0013FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -402,3 +404,135 @@ void func_0013FEB8(UnkObj13FEB8 *arg0, UnkSub13FEB8 *arg1)
     }
 }
 #endif
+
+extern "C" void Method140028__12UnkObj140028(void *); // 0x00140028
+u32 HashStringCRC32(const char *); // 0x001B1CD0
+
+void ParseAnimCam13FF80(UnkParser *arg0, char *arg1, char *arg2)
+{
+    char sp0[0x40];
+    char sp40[0x40];
+    Method140028__12UnkObj140028(arg1);
+    arg0->ReadString1C2C78("name", arg2);
+    if (arg0->ReadString1C2C78("animcamera", sp0) != 0)
+    {
+        *(u32 *)(arg1 + 4) = HashStringCRC32(sp0);
+    }
+    if (arg0->ReadString1C2C78("action", sp40) != 0)
+    {
+        *(u32 *)(arg1 + 0) = HashStringCRC32(sp40);
+    }
+}
+
+extern "C" void Draw188930__13FETrickSub164(int); // 0x00188930
+void DrawBegin19A640(); // 0x0019A640
+void DrawEnd19A6B0(); // 0x0019A6B0
+int *GetPlayerPad155F98(int); // 0x00155F98
+extern "C" void func_0013D8F0(void *); // 0x0013D8F0
+extern "C" void func_0013E068(void *); // 0x0013E068
+extern "C" void func_0013E420(void *, int, void *, f32, f32); // 0x0013E420
+extern "C" void func_0013E638(void *, int, void *, f32, f32); // 0x0013E638
+extern "C" void func_0013E9A8(void *); // 0x0013E9A8
+extern "C" void func_0013EBD0(void *); // 0x0013EBD0
+extern "C" void func_0013F938(void *); // 0x0013F938
+extern "C" void func_00140038(int); // 0x00140038
+extern "C" void func_00140B98(int); // 0x00140B98
+const char *func_00151D40(u16); // 0x00151D40
+extern "C" void func_00158330__FPvi(int, int); // 0x00158330
+extern "C" void func_0019AB00(int); // 0x0019AB00
+
+void func_0013DCE8(char *arg0, f32 fparg0, f32 fparg1)
+{
+    char sp0[0x80];
+    func_0019AB00(*(int *)(arg0 + 0x120));
+    DrawBegin19A640();
+    func_0013D8F0(arg0);
+    DrawEnd19A6B0();
+    switch (*(u32 *)arg0)
+    {
+    default:
+        func_00140038(*(int *)(arg0 + 0x1A8));
+        break;
+    case 11:
+        func_00140B98(*(int *)(arg0 + 0x1AC));
+        break;
+    case 10:
+        func_00158330__FPvi(*(int *)(arg0 + 0x1D4), 0);
+        break;
+    case 0:
+        if (*(int *)(arg0 + 8) == -1)
+        {
+            func_0013E420(arg0, *(int *)(arg0 + 0x10), *(void **)(arg0 + 0x1C8), fparg0, fparg1);
+            if (*(int *)((char *)gGameCtx262250 + 0x1C) >= 2)
+            {
+                DrawBegin19A640();
+                glDisable(0xB71);
+                glDepthMask(0);
+                sprintf(sp0, func_00151D40(0x10E), *(int *)(arg0 + 0x28) + 1);
+                TEXT_ADD_ALIGN(*(TextObj **)(arg0 + 0x1C8), 0x22);
+                TEXT_SET_RGBA(*(TextObj **)(arg0 + 0x1C8), 0x80808080);
+                TEXT_SET_POS(*(TextObj **)(arg0 + 0x1C8), 500.0f, 800.0f, 0.0f);
+                f32 s_ = 1.0f;
+                (*(TextObj **)(arg0 + 0x1C8))->mScale1C.Set(s_, s_, s_);
+                TEXT_SET_STRING(*(TextObj **)(arg0 + 0x1C8), sp0);
+                DrawText19B758(*(TextObj **)(arg0 + 0x1C8));
+                glEnable(0xB71);
+                glDepthMask(1);
+                DrawEnd19A6B0();
+            }
+        }
+        break;
+    case 1:
+        if (*(int *)(arg0 + 8) == -1)
+            func_0013E420(arg0, *(int *)(arg0 + 0x18), *(void **)(arg0 + 0x1C8), fparg0, fparg1);
+        break;
+    case 9:
+        if (*(int *)(arg0 + 8) == -1)
+        {
+            func_0013F938(arg0);
+            func_0013E420(arg0, *(int *)(arg0 + 0x1C), *(void **)(arg0 + 0x1C8), fparg0, fparg1);
+        }
+        break;
+    case 3:
+        func_0013E068(arg0);
+        break;
+    case 4:
+        func_0013E9A8(arg0);
+        break;
+    case 5:
+        func_0013EBD0(arg0);
+        break;
+    case 6:
+        if (*(int *)(arg0 + 8) == -1)
+            func_0013E638(arg0, *(int *)(arg0 + 0x14), *(void **)(arg0 + 0x1C8), fparg0, fparg1);
+        break;
+    case 7:
+        Draw188930__13FETrickSub164(*(int *)(arg0 + 0x1A4));
+        break;
+    }
+
+    u32 var_s1 = 0;
+    u32 var_s2 = 0;
+    if (*(u32 *)(arg0 + 0x74) != 0)
+    {
+        do
+        {
+            if (*GetPlayerPad155F98(var_s1) == 0)
+                var_s2 = var_s1 + 1;
+            var_s1++;
+        } while (var_s1 < *(u32 *)(arg0 + 0x74));
+    }
+    if (var_s2 != 0)
+    {
+        DrawBegin19A640();
+        TEXT_SET_RGBA(*(TextObj **)(arg0 + 0x1C8), 0x66005973);
+        (*(TextObj **)(arg0 + 0x1C8))->mScale1C.Set(0.65f, 0.65f, 1.0f);
+        sprintf(sp0, func_00151D40(0x11E), var_s2);
+        TEXT_ADD_ALIGN(*(TextObj **)(arg0 + 0x1C8), 2);
+        do { (*(TextObj **)(arg0 + 0x1C8))->mAlign00 &= ~0x20; } while (0);
+        TEXT_SET_POS(*(TextObj **)(arg0 + 0x1C8), 500.0f, 750.0f, 0.0f);
+        TEXT_SET_STRING(*(TextObj **)(arg0 + 0x1C8), sp0);
+        DrawText19B758(*(TextObj **)(arg0 + 0x1C8));
+        DrawEnd19A6B0();
+    }
+}

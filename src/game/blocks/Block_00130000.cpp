@@ -374,3 +374,62 @@ void func_001325D0(UnkObj1325D0 *arg0)
     arg0->mField00 = v0;
 }
 #endif
+
+#ifdef NON_MATCHING
+// UpdateDialog130760 (0x00130760, 472 B): 116 vs 117 insns; matches except 1 missing nop
+// at +0x0D4 before beql $a1, $zero in the second % n loop (shifts branch offsets).
+void PlaySoundCRC141520(u32); // 0x00141520
+
+int UpdateDialog130760(void *arg0Void, FEPad *arg1Void, int arg2)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    int var_v0 = -1;
+    if (*(int *)(arg1 + 0x20) & 0x50000000)
+    {
+        int snd = *(int *)(arg0 + 0x18);
+        if (snd != 0)
+            PlaySoundCRC141520(snd);
+        if (*(int *)(arg1 + 0x20) & 0x40000000)
+        {
+            int n = *(int *)(arg0 + 0xC);
+            int i = 0;
+            char *arr = *(char **)(arg0 + 0x10);
+        loop1:
+            int idx = (*(int *)(arg0 + 8) + n - 1) % n;
+            *(int *)(arg0 + 8) = idx;
+            i++;
+            if ((*(int *)(arr + idx * 0x10) & 6) != 0 && i < n)
+                goto loop1;
+        }
+        if (*(int *)(arg1 + 0x20) & 0x10000000)
+        {
+            int n = *(int *)(arg0 + 0xC);
+            int i = 0;
+            char *arr = *(char **)(arg0 + 0x10);
+        loop2:
+            int idx = (*(int *)(arg0 + 8) + 1) % n;
+            *(int *)(arg0 + 8) = idx;
+            i++;
+            if ((*(int *)(arr + idx * 0x10) & 6) != 0 && i < n)
+                goto loop2;
+        }
+    }
+    int buttons = *(int *)(arg1 + 0x20);
+    if (buttons & 0xA0000000)
+    {
+        if (buttons < 0)
+            *(int *)(*(char **)(arg0 + 0x10) + *(int *)(arg0 + 8) * 0x10 + 0xC) -= 1;
+        if (*(int *)(arg1 + 0x20) & 0x20000000)
+            *(int *)(*(char **)(arg0 + 0x10) + *(int *)(arg0 + 8) * 0x10 + 0xC) += 1;
+    }
+    if (*(int *)(arg1 + 0x1C) & arg2)
+    {
+        int snd = *(int *)(arg0 + 0x1C);
+        if (snd != 0)
+            PlaySoundCRC141520(snd);
+        var_v0 = *(int *)(*(char **)(arg0 + 0x10) + *(int *)(arg0 + 8) * 0x10 + 8);
+    }
+    return var_v0;
+}
+#endif

@@ -7,7 +7,7 @@
 void UnlockScooterGlobal(int scooterId);  // 0x00153C10
 void SubComponentAction1(Scooter *, Vec3f *pos, f32 amount); // 0x001722B0
 void SubComponentAction2(Scooter *);      // 0x001723F0
-void func_0017F328(Scooter *);            // 0x0017F328
+void LoadTrickState17F328(Scooter *) __asm__("LoadTrickState17F328__FP7ScooterP13UnkTrickState"); // 0x0017F328
 void func_0017F500(Scooter *);            // 0x0017F500
 void func_00174198(Scooter *, void *);    // 0x00174198
 void func_0011F8F8(void *obj, Vec3f *out);           // 0x0011F8F8
@@ -19,7 +19,7 @@ void func_00172060(Scooter *s);                      // 0x00172060
 void func_0017F288(Scooter *s, void *a, void *b);    // 0x0017F288
 f32 func_0017F728(Scooter *s);                       // 0x0017F728
 void Release198F38(void *);                          // 0x00198F38
-void func_00171DE0(Scooter *);                       // 0x00171DE0
+void DestroyScooter171DE0(Scooter *);                       // 0x00171DE0
 struct UnkSub11F_08
 {
     char field_0x00[0x3C];
@@ -413,7 +413,7 @@ void Player::Destroy123258()
 {
     if (mFieldDC != 0)
         Release198F38(mFieldDC);
-    func_00171DE0(mScooter);
+    DestroyScooter171DE0(mScooter);
     if (mField28 != 0)
         ((ObjCamera *)mField28)->Destroy11FA48();
     EnvObjCleanup14FB70((EnvObj *)this);
@@ -423,7 +423,7 @@ void Player::Destroy123258()
 
 void Player::Action17F328()
 {
-    func_0017F328(mScooter);
+    LoadTrickState17F328(mScooter);
 }
 
 void Player::Action17F500()

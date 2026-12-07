@@ -10,6 +10,13 @@ void PhysicsClear1F34B0(void *, int);       // 0x001F34B0
 void PhysicsRelease1F3A70(void *);          // 0x001F3A70
 void func_00141950(void *, int);            // 0x00141950
 void ActionMemFree151608(void *);                 // 0x00151608
+void func_00158970(void *, Vec3f *, void *);
+int func_001B5A68(void *, void *);
+extern "C" void func_00150FD0(int, void *, void *, Vec3f *);
+extern "C" void Action10D1A0__10AI_Vehicle();
+extern "C" void Action10E468__10AI_Vehicle();
+extern int data_00265798;
+extern int data_00265880;
 void Method194EC0(UnkObj194EC0 *);          // 0x00194EC0 (wait: Method194EC0__12UnkObj194EC0)
 
 struct UnkObj194EC0
@@ -201,6 +208,29 @@ f32 AI_Vehicle::func_0010E508(f32 v)
     mFlags20 = (mFlags20 & ~0x20000) | 0x10000;
     mFieldF8 = 0.0f;
     return 0.0f;
+}
+
+void AI_Vehicle::VirtSlot4()
+{
+    if ((int)mFlags20 < 0)
+    {
+        return;
+    }
+    func_00158970(this, GetPosition(), &data_00265798);
+    int r = func_001B5A68(&data_00265880, field_0x128);
+    if (r == 0)
+    {
+        return;
+    }
+    if (r < 0)
+    {
+        return;
+    }
+    if (r < 3)
+    {
+        func_00150FD0(8, (void *)Action10D1A0__10AI_Vehicle, this, GetPosition());
+        func_00150FD0(1, (void *)Action10E468__10AI_Vehicle, this, GetPosition());
+    }
 }
 
 void AI_Vehicle::func_0010E558(UnkObj58 *obj)

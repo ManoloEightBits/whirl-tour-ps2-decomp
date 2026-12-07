@@ -9,6 +9,7 @@
 #include "game/GameCtx.h"
 
 #include "game/SoundEffect.h"
+#include "game/GL.h"
 
 int func_0011A940(void *obj); // 0x0011A940
 
@@ -40,7 +41,7 @@ extern "C" void func_00150FD0(int, void *, void *, void *);
 
 extern void func_00172D10();
 
-extern void func_0017F050();
+extern void DrawScooter17F050(Scooter *);
 
 extern void func_0017F1B0();
 
@@ -601,13 +602,51 @@ void Scooter::func_0017EF30()
     }
 }
 
+void func_00198BE8(void *);
+void Method198C78__12UnkObj198C78(void *) __asm__("Method198C78__12UnkObj198C78");
+void func_00119560(void *, u8, int);
+
+void DrawScooter17F050(Scooter *arg0)
+{
+    char *p = (char *)arg0;
+    func_00198BE8(*(void **)(p + 0x10));
+    glPushMatrix();
+    glMultMatrixf((f32 *)(p + 0x130));
+    glTranslatef(0.0f, *(f32 *)(p + 0x180) + -0.4f, 0.0f);
+    if (*(int *)(p + 0x170) != 0)
+    {
+        glScalef(*(f32 *)(p + 0x174), *(f32 *)(p + 0x178), *(f32 *)(p + 0x17C));
+    }
+    func_00119560(*(void **)(p + 0x1A0), 0, 0);
+    glPopMatrix();
+    Method198C78__12UnkObj198C78(*(void **)(p + 0x10));
+}
+
+void LoadTrickState17F328(Scooter *arg0, UnkTrickState *arg1)
+{
+    char *p = (char *)arg0;
+    char *q = p + 0x4AC;
+    for (int i = 0; i < 0x4E; i++)
+    {
+        q[i - 0x138] = *((u8 *)arg1->GetPtr00() + i);
+        q[i - 0xEA] = *((u8 *)arg1->GetPtr4E() + i);
+        q[i - 0x9C] = *((u8 *)arg1->GetPtr9C() + i);
+        u8 v = *((u8 *)arg1->GetPtrEA() + i);
+        q[i] = -1;
+        q[i - 0x4E] = v;
+    }
+    *(s8 *)(p + 0x4F7) = 2;
+    *(s8 *)(p + 0x4F5) = 1;
+    *(s8 *)(p + 0x4E8) = 0;
+}
+
 void func_0017F288(Scooter *arg0, void *arg1, void *arg2)
 {
     void *pos = (char *)arg0 + 0x78;
     func_00150FD0(8, (void *)func_00172D10, arg0, pos);
     if (data_002659D4 == 0)
     {
-        func_00150FD0(0x100, (void *)func_0017F050, arg0, pos);
+        func_00150FD0(0x100, (void *)DrawScooter17F050, arg0, pos);
     }
     func_00150FD0(1, (void *)func_0018F980, *(void **)((char *)arg0 + 0x1F0), pos);
     func_00150FD0(1, (void *)func_0017F1B0, arg0, pos);

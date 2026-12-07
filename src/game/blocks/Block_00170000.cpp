@@ -404,3 +404,124 @@ extern "C" void func_00172D10__Fv(UnkObj172D10 *arg0)
     glPopMatrix();
     SetDiffuseLights151768();
 }
+
+#ifdef NON_MATCHING
+// 6/49 diffs: regalloc ($v0/$v1) and 0x2C($v0) vs 0x0($v1) on Vec3f array store
+void func_00170B30(char *arg0, f32 fparg0)
+{
+    Vec3f sp0;
+    if (fparg0 == 0.0f)
+    {
+        *(f32 *)(arg0 + 0x28) = 0.0f;
+        return;
+    }
+    f32 temp_f0 = *(f32 *)(arg0 + 0x28) + fparg0;
+    *(f32 *)(arg0 + 0x28) = temp_f0;
+    if (temp_f0 >= 0.1f)
+    {
+        *(f32 *)(arg0 + 0x28) = 1.0f;
+        if (*(int *)(arg0 + 0xC) & 2)
+        {
+            func_001B3928(data_00265840, (f32 *)arg0, (int)&sp0);
+            Vec3f *p = (Vec3f *)(arg0 + *(int *)(arg0 + 0x8C) * 0xC + 0x2C);
+            p->y = sp0.y;
+            p->x = sp0.x;
+            p->z = sp0.z;
+            *(int *)(arg0 + 0x8C) = (*(int *)(arg0 + 0x8C) + 1) & 7;
+        }
+    }
+}
+#endif
+
+struct Scooter;
+extern "C" void func_00198B30(void *);
+extern "C" void func_00151608__FPv(void *);
+extern "C" void func_0012FE80__FP12UnkObj12FE80i(void *, int);
+extern "C" void func_0018F8D8__FPPvi(void *, int);
+extern "C" void func_00185DC0(void *, int);
+extern "C" void Release198F38__FPv(void *);
+extern "C" void func_0018FA18__FPv(void *);
+extern "C" void Method185760__12UnkObj185760(void *);
+extern "C" void func_0011A820__FPv(void *);
+extern "C" void PhysicsRelease1F3A70__FPv(void *);
+extern "C" void Destroy__12UnkObj1804E8(void *);
+extern "C" void Method194EC0__12UnkObj194EC0(void *);
+extern "C" void func_00141A18__9UnkEffect(void *);
+extern "C" void func_00141950__FPvi(void *, int);
+extern "C" void func_001F39D0__FPv(void *);
+
+void DestroyScooter171DE0(Scooter *arg0)
+{
+    char *p = (char *)arg0;
+    func_00198B30(*(void **)(p + 0x10));
+    func_00151608__FPv(*(void **)(p + 0x14));
+    if (*(void **)(p + 0x1A4) != 0)
+    {
+        func_0012FE80__FP12UnkObj12FE80i(*(void **)(p + 0x1A4), 3);
+    }
+    if (*(void **)(p + 0x1F0) != 0)
+    {
+        func_0018F8D8__FPPvi(*(void **)(p + 0x1F0), 3);
+    }
+    if (*(void **)(p + 0x500) != 0)
+    {
+        func_00185DC0(*(void **)(p + 0x500), 3);
+    }
+    Release198F38__FPv(*(void **)(p + 0x528));
+    func_0018FA18__FPv(*(void **)(p + 0x208));
+    Method185760__12UnkObj185760(*(void **)(p + 0x20C));
+    func_0011A820__FPv(*(void **)(p + 0x1A0));
+    PhysicsRelease1F3A70__FPv(*(void **)(p + 0x1D8));
+    MemFree1BD978(*(void **)(p + 0x1C4));
+    MemFree1BD978(*(void **)(p + 0x1C8));
+    if (*(void **)(p + 0x1FC) != 0)
+    {
+        Destroy__12UnkObj1804E8(*(void **)(p + 0x1FC));
+    }
+
+    struct {
+        char pad0[0x284];
+        int cnt[0x18];
+        void *arr[0x18][1];
+        void *e0[1];
+        void *e1[1];
+        void *e2[1];
+        void *e3[1];
+        void *e4[1];
+    } *s = (typeof(s))p;
+
+    for (int i = 0; i < 0x18; i++)
+    {
+        for (int j = 0; j < s->cnt[i]; j++)
+        {
+            Method194EC0__12UnkObj194EC0(s->arr[i][j]);
+        }
+    }
+
+    for (int i = 0; i < 1; i++)
+    {
+        func_00141A18__9UnkEffect(s->e0[i]);
+        func_00141A18__9UnkEffect(s->e1[i]);
+        func_00141A18__9UnkEffect(s->e2[i]);
+        func_00141A18__9UnkEffect(s->e3[i]);
+        func_00141A18__9UnkEffect(s->e4[i]);
+        if (s->e0[i] != 0) func_00141950__FPvi(s->e0[i], 3);
+        if (s->e1[i] != 0) func_00141950__FPvi(s->e1[i], 3);
+        if (s->e2[i] != 0) func_00141950__FPvi(s->e2[i], 3);
+        if (s->e3[i] != 0) func_00141950__FPvi(s->e3[i], 3);
+        if (s->e4[i] != 0) func_00141950__FPvi(s->e4[i], 3);
+    }
+
+    func_00141A18__9UnkEffect(*(void **)(p + 0x358));
+    if (*(void **)(p + 0x358) != 0)
+    {
+        func_00141950__FPvi(*(void **)(p + 0x358), 3);
+    }
+    func_00141A18__9UnkEffect(*(void **)(p + 0x370));
+    if (*(void **)(p + 0x370) != 0)
+    {
+        func_00141950__FPvi(*(void **)(p + 0x370), 3);
+    }
+    func_001F39D0__FPv(*(void **)(p + 0x1D0));
+    MemFree1BD978(p);
+}

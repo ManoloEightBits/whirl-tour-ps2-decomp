@@ -81,7 +81,8 @@ struct GameCtx
                              // tests {0, 2}; collectibles, which only Story has, {0, 3}); 4 uses the
                              // Versus degradation option
     int mSlot04;             // 0x004
-    char pad08[0x0C];
+    int mField08;            // 0x008
+    char pad0C[0x08];
     int mLevel14;            // 0x014: the level being played (0 Castle .. 7 Tibet)
     int mField18;            // 0x018
     int mCount1C;            // 0x01C

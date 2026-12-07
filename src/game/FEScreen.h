@@ -531,7 +531,7 @@ public:
     int mField174;      // 0x174
     int mField178;      // 0x178
     int mField17C;      // 0x17C
-    int mField180;      // 0x180
+    f32 mField180;      // 0x180
     int mField184;      // 0x184
     char mField188;     // 0x188
     char pad189[0xFF];  // 0x189..0x287

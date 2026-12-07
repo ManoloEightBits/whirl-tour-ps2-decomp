@@ -392,3 +392,69 @@ void func_00168428(UnkObj168428 *arg0, const Vec3f_168428 *arg1, const Vec3f_168
     }
 }
 #endif
+
+extern "C" int GetCount__14UnkArray1BB0D0(int); // 0x001BB0D0
+extern "C" void **ArrayGetElement1BB098__FPvi(int, int); // 0x001BB098
+
+void DrawQuadArray168E60(int *arg0)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*arg0); i++)
+    {
+        char *elem = (char *)*ArrayGetElement1BB098__FPvi(*arg0, i);
+        if (*(int *)(elem + 0xC) >= 2)
+        {
+            ((void (*)(void *))func_00168B38)(elem);
+            glEnable(0xBE2);
+            glEnable(0xDE1);
+            glBindTexture(0xDE1, 0xCDEE3B39);
+            glDepthMask(0);
+            glVertexPointer(3, 0x1406, 0, *(const void **)(elem + 0x20));
+            glColorPointer(4, 0x1401, 0, *(const void **)(elem + 0x24));
+            glTexCoordPointer(2, 0x1406, 0, *(const void **)(elem + 0x28));
+            glEnableClientState(0x8074);
+            glEnableClientState(0x8076);
+            glEnableClientState(0x8078);
+            glDrawArrays(5, 0, *(int *)(elem + 0xC) * 2);
+            glDisableClientState(0x8074);
+            glDisableClientState(0x8078);
+            glDisableClientState(0x8076);
+            glDepthMask(1);
+            glDisable(0xDE1);
+            glDisable(0xBE2);
+        }
+    }
+}
+
+extern "C" void *MemAlloc1BD958__Fi(int); // 0x001BD958
+extern "C" void *func_00165E78__FP12UnkObj165E78P12UnkSub165E78(void *, void *); // 0x00165E78
+extern "C" void func_001B38D0__FPv(void *); // 0x001B38D0
+
+void *func_00168170(void *arg0, int arg1)
+{
+    *((s8 *)arg0 + 0) = 0;
+    *((s8 *)arg0 + 2) = 0;
+    *(s32 *)((char *)arg0 + 8) = 0;
+    void *temp_v0 = *(void **)((char *)arg1 + 0xC);
+    *(f32 *)((char *)arg0 + 4) = *(f32 *)((char *)temp_v0 + 0x10) * (f32)*((u8 *)temp_v0 + 0x32);
+    func_001B38D0__FPv((char *)arg0 + 0x10);
+    *(int *)((char *)arg0 + 0xC) = arg1;
+    *((u8 *)arg0 + 1) = *(u8 *)arg1;
+    s32 sz = (*((u8 *)arg0 + 1) & 0xFF) * 4;
+    void *mem = MemAlloc1BD958__Fi(sz);
+    *(void **)((char *)arg0 + 0x50) = mem;
+    memset(mem, 0, sz);
+    if (*(s32 *)(*(char **)((char *)arg0 + 0xC) + 0xC) == 0)
+    {
+        *((u8 *)arg0 + 1) = 0;
+    }
+    for (u8 i = 0; i < *((u8 *)arg0 + 1); i++)
+    {
+        u32 off = (u32)i * 4;
+        void **slot = (void **)(off + *(u32 *)((char *)arg0 + 0x50));
+        *slot = ((void *(*)(void *, void *, int))func_00165E78__FP12UnkObj165E78P12UnkSub165E78)(
+            __builtin_new(0x5C),
+            *(void **)(*(char **)((char *)arg0 + 0xC) + 0xC),
+            0);
+    }
+    return arg0;
+}
