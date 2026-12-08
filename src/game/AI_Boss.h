@@ -87,14 +87,19 @@ struct UnkBossParams
     f32 mMinPercentage3C;   // 0x3C "minpercentage"
     f32 mMaxRandChange40;   // 0x40 "maxrandchange"
     f32 mTurnThreshold44;   // 0x44 "turnthreshold"
-    f32 mRadius48;          // 0x48 "radius" (distancereach or distancesearch section, unchecked)
-    f32 mRadius4C;          // 0x4C "radius" (the other one)
-    char field_0x50[0x8];
-    f32 mInvTime58;         // 0x58 "invtime"
-    char field_0x5C[0x18C];
-    f32 mProbability1E8;    // 0x1E8 "probability"
-    f32 mInterval1EC;       // 0x1EC "interval"
-    char field_0x1F0[0x1C];
+    f32 mReachRadiusSq48;     // 0x48 "radius" in distancereach (squared)
+    f32 mSearchRadiusSq4C;    // 0x4C "radius" in distancesearch (squared)
+    f32 mArray50[1];          // 0x50
+    char field_0x54[0x4];
+    f32 mInvTime58;           // 0x58 "invtime"
+    char field_0x5C[0x38];
+    f32 mArray94[1][5];       // 0x94 per-state probabilities
+    char field_0xA8[0x140];
+    f32 mProbability1E8;      // 0x1E8 "probability"
+    f32 mInterval1EC;         // 0x1EC "interval"
+    char field_0x1F0[0xC];
+    u8 mCount1FC;             // 0x1FC
+    char field_0x1FD[0xF];
 };
 STATIC_ASSERT(sizeof(UnkBossParams) == 0x20C, UnkBossParams_size);
 
@@ -120,7 +125,7 @@ public:
     int TestFlags20_200();          // 0x0015EDF8
     void func_0015EFB8(f32 amount); // 0x0015EFB8: player_hit_boss passes Player::GetStatFactor()
     UnkBossObj1E0 *GetObj1E0();       // 0x0015E9B8
-    UnkAttackActor *GetField1D8();                  // 0x0015EAF0
+    UnkBossParams *GetField1D8();                  // 0x0015EAF0
     int GetField1DC();                  // 0x0015EAF8
     int GetField188();                  // 0x0015EB88
     int GetField18C();                  // 0x0015EB90
@@ -207,7 +212,7 @@ public:
     int mField18C;            // 0x18C
     int mField190;            // 0x190
     f32 mArray194[0x11];      // 0x194
-    UnkAttackActor *mAttack1D8; // 0x1D8: its +0x10 goes to Player::Action1722B0 (probably the current attack)
+    UnkBossParams *mAttack1D8; // 0x1D8: boss params / attack settings
     UnkBossSound1DC *mSound1DC; // 0x1DC
     UnkBossObj1E0 *mObj1E0;   // 0x1E0
     int mField1E4;            // 0x1E4

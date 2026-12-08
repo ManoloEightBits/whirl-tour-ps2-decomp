@@ -96,20 +96,20 @@ struct UnkObj106A20
 
 struct UnkObj106DF8
 {
-    int mField0;
-    f32 mField4;
-    f32 mField8;
-    f32 mFieldC;
-    f32 mField10;
-    f32 mField14;
-    f32 mField18;
-    f32 mField1C;
-    f32 mField20;
-    f32 mField24;
-    f32 mField28;
-    f32 mField2C;
-    f32 mField30;
-    int mField34;
+    int mPedSoundCRC00;    // 0x00 "pedsound" CRC32
+    f32 mSpeed04;          // 0x04 "speed"
+    f32 mAcceleration08;   // 0x08 "acceleration"
+    f32 mInterval0C;       // 0x0C "interval"
+    f32 mProbability10;    // 0x10 "probability"
+    f32 mProbability14;    // 0x14 "probability"
+    f32 mTimeIn18;         // 0x18 "timein"
+    f32 mTimeOut1C;        // 0x1C "timeout"
+    f32 mProbability20;    // 0x20 "probability"
+    f32 mStopRangeSq24;    // 0x24 "stoprange" (squared)
+    f32 mTime28;           // 0x28 "time"
+    f32 mSpeed2C;          // 0x2C "speed"
+    f32 mLookAtRangeSq30;  // 0x30 "lookatrange" (squared)
+    int mNameCRC34;        // 0x34 "name" CRC32
 };
 
 struct SoundEffect
@@ -236,22 +236,22 @@ f32 func_00106C68(UnkObj106C68 *arg0, f32 arg1)
     return limit;
 }
 
-void func_00106DF8(UnkObj106DF8 *arg0)
+void ResetPedParams106DF8(UnkObj106DF8 *arg0)
 {
-    arg0->mField0 = 0;
-    arg0->mField4 = 1.0f;
-    arg0->mField8 = 1.0f;
-    arg0->mFieldC = 5.0f;
-    arg0->mField10 = 0.5f;
-    arg0->mField14 = 0.5f;
-    arg0->mField18 = 1.0f;
-    arg0->mField1C = 2.0f;
-    arg0->mField20 = 1.0f;
-    arg0->mField24 = 9.0f;
-    arg0->mField28 = 1.0f;
-    arg0->mField2C = 5.0f;
-    arg0->mField30 = 100.0f;
-    arg0->mField34 = 0;
+    arg0->mPedSoundCRC00 = 0;
+    arg0->mSpeed04 = 1.0f;
+    arg0->mAcceleration08 = 1.0f;
+    arg0->mInterval0C = 5.0f;
+    arg0->mProbability10 = 0.5f;
+    arg0->mProbability14 = 0.5f;
+    arg0->mTimeIn18 = 1.0f;
+    arg0->mTimeOut1C = 2.0f;
+    arg0->mProbability20 = 1.0f;
+    arg0->mStopRangeSq24 = 9.0f;
+    arg0->mTime28 = 1.0f;
+    arg0->mSpeed2C = 5.0f;
+    arg0->mLookAtRangeSq30 = 100.0f;
+    arg0->mNameCRC34 = 0;
 }
 
 void UnkObj106E68::ClearFlag400000_106E68()
@@ -267,20 +267,20 @@ void func_00106E80(UnkObj106E80 *arg0)
 u32 HashStringCRC32(const char *); // 0x001B1CD0
 extern UnkKeyword data_00259548[];
 
-void func_001062A8(UnkParser *arg0, UnkObj106DF8 *arg1, char *arg2)
+void ParsePed1062A8(UnkParser *arg0, UnkObj106DF8 *arg1, char *arg2)
 {
     char buf0[0x40];
     char buf1[0x100];
     f32 v140, v144, v148, v14C, v150, v154, v158, v15C, v160, v164, v168, v16C;
 
     arg0->ReadString1C2C78("name", arg2);
-    func_00106DF8(arg1);
+    ResetPedParams106DF8(arg1);
     if (arg0->ReadFloat1C3270("speed", &v140) != 0)
-        arg1->mField4 = v140;
+        arg1->mSpeed04 = v140;
     if (arg0->ReadFloat1C3270("acceleration", &v144) != 0)
-        arg1->mField8 = v144;
+        arg1->mAcceleration08 = v144;
     if (arg0->ReadString1C2C78("pedsound", buf0) != 0)
-        arg1->mField0 = HashStringCRC32(buf0);
+        arg1->mPedSoundCRC00 = HashStringCRC32(buf0);
     int done = 0;
     while (arg0->mEof102C == 0 && done == 0)
     {
@@ -289,35 +289,35 @@ void func_001062A8(UnkParser *arg0, UnkObj106DF8 *arg1, char *arg2)
         {
         case 0:
             if (arg0->ReadFloat1C3270("interval", &v148) != 0)
-                arg1->mFieldC = v148;
+                arg1->mInterval0C = v148;
             if (arg0->ReadFloat1C3270("probability", &v14C) != 0)
-                arg1->mField10 = v14C;
+                arg1->mProbability10 = v14C;
             break;
         case 1:
             if (arg0->ReadFloat1C3270("probability", &v150) != 0)
-                arg1->mField14 = v150;
+                arg1->mProbability14 = v150;
             if (arg0->ReadFloat1C3270("timein", &v154) != 0)
-                arg1->mField18 = v154;
+                arg1->mTimeIn18 = v154;
             if (arg0->ReadFloat1C3270("timeout", &v158) != 0)
-                arg1->mField1C = v158;
+                arg1->mTimeOut1C = v158;
             break;
         case 2:
             if (arg0->ReadFloat1C3270("probability", &v15C) != 0)
-                arg1->mField20 = v15C;
+                arg1->mProbability20 = v15C;
             if (arg0->ReadFloat1C3270("stoprange", &v160) != 0)
-                arg1->mField24 = v160 * v160;
+                arg1->mStopRangeSq24 = v160 * v160;
             if (arg0->ReadFloat1C3270("time", &v164) != 0)
-                arg1->mField28 = v164;
+                arg1->mTime28 = v164;
             if (arg0->ReadFloat1C3270("speed", &v168) != 0)
-                arg1->mField2C = v168;
+                arg1->mSpeed2C = v168;
             break;
         case 3:
             if (arg0->ReadFloat1C3270("lookatrange", &v16C) != 0)
-                arg1->mField30 = v16C * v16C;
+                arg1->mLookAtRangeSq30 = v16C * v16C;
             break;
         case 4:
             if (arg0->ReadString1C2C78("name", buf1) != 0)
-                arg1->mField34 = HashStringCRC32(buf1);
+                arg1->mNameCRC34 = HashStringCRC32(buf1);
             break;
         case 8:
             done = 1;

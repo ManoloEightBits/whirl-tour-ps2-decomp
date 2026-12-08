@@ -788,6 +788,6 @@ void func_00123AE8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
     }
     else
     {
-        player->Action1722B0(boss->GetPosition(), boss->mAttack1D8->mField10);
+        player->Action1722B0(boss->GetPosition(), boss->mAttack1D8->mCollisionDamage10);
     }
 }

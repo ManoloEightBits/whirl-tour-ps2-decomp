@@ -28,7 +28,7 @@ UnkBossObj1E0 *AI_Boss::GetObj1E0()
     return mObj1E0;
 }
 
-UnkAttackActor *AI_Boss::GetField1D8()
+UnkBossParams *AI_Boss::GetField1D8()
 {
     return mAttack1D8;
 }
@@ -40,7 +40,7 @@ int AI_Boss::GetField1DC()
 
 f32 AI_Boss::GetAttackField10()
 {
-    return mAttack1D8->mField10;
+    return mAttack1D8->mCollisionDamage10;
 }
 
 int AI_Boss::GetField188()
