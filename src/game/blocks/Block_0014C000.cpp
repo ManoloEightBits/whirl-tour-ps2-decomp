@@ -1323,3 +1323,37 @@ Unk128_14ED48 *func_0014ED48(void *arg0Void, Unk128_14ED48 *arg1)
     return a3;
 }
 #endif
+
+extern "C" int GetCount__14UnkArray1BB0D0(void *);
+extern "C" void Destroy__14DynArray1BB0D0(void *);
+void MemFree1BD978(void *);
+void func_001521C8(void *);
+void func_00170A78(void *);
+
+struct UnkObj14ECA0
+{
+    char pad00[0x9C];
+    int mCount9C;
+    char *mPtrA0;
+    void *mArrA4;
+};
+
+void func_0014ECA0(UnkObj14ECA0 *arg0)
+{
+    int i = 0;
+    char *p = arg0->mPtrA0;
+    while (i < arg0->mCount9C)
+    {
+        i++;
+        func_001521C8(p);
+        p += 0x80;
+    }
+    arg0->mCount9C = 0;
+    for (int j = 0; j < GetCount__14UnkArray1BB0D0(arg0->mArrA4); j++)
+    {
+        func_00170A78((void *)ArrayGetElement1BB098(arg0->mArrA4, j));
+    }
+    Destroy__14DynArray1BB0D0(arg0->mArrA4);
+    MemFree1BD978(arg0->mPtrA0);
+    MemFree1BD978(arg0);
+}

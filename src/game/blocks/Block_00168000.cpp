@@ -458,3 +458,25 @@ void *func_00168170(void *arg0, int arg1)
     }
     return arg0;
 }
+
+extern int *data_002624B0;
+extern "C" void Destroy__14DynArray1BB0D0(int);
+
+void func_00168C10(int *arg0, int arg1)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*data_002624B0); i++)
+    {
+        UnkObj1689C0 *elem = *(UnkObj1689C0 **)ArrayGetElement1BB098__FPvi(*data_002624B0, i);
+        if (elem != 0)
+        {
+            MemFree1BD978(elem->mField20);
+            MemFree1BD978(elem->mField24);
+            MemFree1BD978(elem->mField28);
+            MemFree1BD978(elem->mField1C);
+            __builtin_delete(elem);
+        }
+    }
+    Destroy__14DynArray1BB0D0(*arg0);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

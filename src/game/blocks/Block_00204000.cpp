@@ -674,3 +674,73 @@ f32 func_00207A38(f32 fparg0)
     return res + fparg0 * 0.29f;
 }
 #endif
+
+extern "C" int printf(const char *, ...);
+
+struct UnkSub204748
+{
+    int mField00;
+    int mField04;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+};
+
+struct UnkObj204748
+{
+    char pad00[0x24];
+    UnkSub204748 *mSub24;
+    f32 mMin28;
+    f32 mMax2C;
+};
+
+#ifdef NON_MATCHING
+// 4/33 diffs: $v0/$v1 swap in Slot2 virtual call.
+int func_00204748(UnkObj204748 *arg0)
+{
+    printf("Limit[%g, %g](", (double)arg0->mMin28, (double)arg0->mMax2C);
+    arg0->mSub24->Slot2();
+    printf(")");
+    return 0;
+}
+#endif
+
+struct UnkMat207B68
+{
+    f32 m[3][4];
+};
+
+struct UnkVec207B68
+{
+    f32 x, y, z;
+};
+
+#ifdef NON_MATCHING
+// 4/11 diffs each: matrix column addu CSE order.
+void func_00207B68(UnkMat207B68 *arg0, int col, UnkVec207B68 *out)
+{
+    out->x = arg0->m[0][col];
+    out->y = arg0->m[1][col];
+    out->z = arg0->m[2][col];
+}
+
+void func_00207B98(UnkMat207B68 *arg0, int col, UnkVec207B68 *out)
+{
+    out->x = arg0->m[0][col];
+    out->y = arg0->m[1][col];
+    out->z = arg0->m[2][col];
+}
+
+void func_00207BF8(UnkMat207B68 *arg0, int col, UnkVec207B68 *in)
+{
+    arg0->m[0][col] = in->x;
+    arg0->m[1][col] = in->y;
+    arg0->m[2][col] = in->z;
+}
+
+void func_00207C28(UnkMat207B68 *arg0, int col, UnkVec207B68 *in)
+{
+    arg0->m[0][col] = in->x;
+    arg0->m[1][col] = in->y;
+    arg0->m[2][col] = in->z;
+}
+#endif

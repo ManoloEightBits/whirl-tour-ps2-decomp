@@ -157,7 +157,7 @@ struct Tbl139640 { Sub139640 r[3]; };
 
 extern Tbl139640 data_0025E1A8[];
 
-void func_00151D40(u16); // 0x00151D40
+int func_00151D40(u16); // 0x00151D40
 
 struct UnkElem139640
 {
@@ -686,5 +686,68 @@ void func_0013B398(void *arg0Void)
     char *arg0 = (char *)arg0Void;
     void *res = (*(UnkSub13B398 **)(arg0 + 0x44))->GetPtr();
     func_00150FD0__FiPvN21(1, (void *)Action13B300, arg0, res);
+}
+#endif
+
+void DrawBegin19A640();
+void DrawEnd19A6B0();
+void func_0013ACC0(void *);
+
+struct UnkText13ABD8
+{
+    int mFlags00;
+    f32 mX04;
+    f32 mY08;
+    int mZ0C;
+    char pad10[0x0C];
+    f32 mScaleX1C;
+    f32 mScaleY20;
+    f32 mScaleZ24;
+    char pad28[0x08];
+    int mText30;
+};
+
+struct UnkObj13ABD8
+{
+    u8 mFlags00;
+    u8 mType01;
+    char pad02[0x1E];
+    UnkText13ABD8 *mText20;
+};
+
+#ifdef NON_MATCHING
+// 5/58 diffs: lui 3F80 / lw $v0 order in TEXT_SET_SCALE.
+void func_0013ABD8(UnkObj13ABD8 *arg0)
+{
+    struct Txt {
+        int mFlags00;
+        Vec3f mPos04;
+        char pad10[0x0C];
+        Vec3f mScale1C;
+        char pad28[0x08];
+        int mText30;
+    };
+    u8 flags = arg0->mFlags00;
+    if (!(flags & 0x20))
+    {
+        switch (arg0->mType01)
+        {
+        case 3:
+            if (flags & 1)
+            {
+                DrawBegin19A640();
+                do { ((Txt *)arg0->mText20)->mFlags00 |= 2; } while (0);
+                do { ((Txt *)arg0->mText20)->mPos04.Set(500.0f, 200.0f, 0.0f); } while (0);
+                do { ((Txt *)arg0->mText20)->mScale1C.Set(1.0f, 1.0f, 1.0f); } while (0);
+                do { ((Txt *)arg0->mText20)->mText30 = func_00151D40(0x10B); } while (0);
+                DrawText19B758((TextObj *)arg0->mText20);
+                DrawEnd19A6B0();
+            }
+            break;
+        case 5:
+            func_0013ACC0(arg0);
+            break;
+        }
+    }
 }
 #endif

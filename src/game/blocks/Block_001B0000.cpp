@@ -757,3 +757,28 @@ int CRC32Update1B1C78(int arg0, u8 *arg1, int arg2)
     return ~v1;
 }
 #endif
+
+extern "C" void *memcpy(void *, const void *, unsigned int);
+
+struct UnkCmd1B05C8
+{
+    char pad00[0x5C];
+    int mCount5C;
+    int mBuf60[1];
+};
+
+static inline void AppendCmd1B05C8(UnkCmd1B05C8 *arg0, int tag, const void *src, u32 size)
+{
+    u32 words = size >> 2;
+    int *p = &arg0->mBuf60[arg0->mCount5C];
+    *p++ = tag;
+    *p++ = words + 2;
+    memcpy(p, src, size);
+    p += words;
+    arg0->mCount5C = p - arg0->mBuf60;
+}
+
+void func_001B05C8(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 4, src, size); }
+void func_001B0648(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 5, src, size); }
+void func_001B06C8(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 6, src, size); }
+void func_001B0748(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 7, src, size); }

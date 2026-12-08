@@ -950,3 +950,20 @@ SceneEntry1986D8 *func_001986D8(UnkList1986D8 *arg0, int arg1, int arg2, int arg
     return entry;
 }
 #endif
+
+struct UnkNode1BD3F0;
+SceneEntry1986D8 **func_001BD3F0(UnkNode1BD3F0 *);
+
+void SceneEntryReinsert198640(SceneEntry1986D8 *arg0)
+{
+    SceneEntry1986D8 **head = func_001BD3F0((UnkNode1BD3F0 *)arg0);
+    ListRemove1BD360(arg0);
+    SceneEntry1986D8 *cur = *head;
+    SceneEntry1986D8 *next;
+    for (; (next = cur->mNext00) != 0 && cur->mKey08 <= arg0->mKey08; cur = next)
+        ;
+    *cur->mPrev04 = arg0;
+    arg0->mPrev04 = cur->mPrev04;
+    cur->mPrev04 = &arg0->mNext00;
+    arg0->mNext00 = cur;
+}

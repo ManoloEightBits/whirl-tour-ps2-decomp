@@ -463,3 +463,22 @@ void func_001EAE50(void *arg0Void, int arg1, int arg2)
     }
 }
 #endif
+
+struct UnkMat1EAED0
+{
+    char pad00[0x08];
+    f32 *mData08;
+    char pad0C[0x18];
+    int mStride24;
+    int mRows28;
+};
+
+void MatSwapCols1EAED0(UnkMat1EAED0 *arg0, int arg1, int arg2)
+{
+    for (int i = 0; i < arg0->mRows28; i++)
+    {
+        f32 tmp = arg0->mData08[i * arg0->mStride24 + arg1];
+        arg0->mData08[i * arg0->mStride24 + arg1] = arg0->mData08[i * arg0->mStride24 + arg2];
+        arg0->mData08[i * arg0->mStride24 + arg2] = tmp;
+    }
+}

@@ -910,3 +910,23 @@ int func_001911F0(UnkObj1911F0 *arg0, const char *arg1, int arg2, int arg3)
     return ok;
 }
 #endif
+
+struct UnkObj191788
+{
+    char pad00[0x80];
+    Vec4f mArr80[4];
+};
+
+void func_00191788(UnkObj191788 *arg0, int arg1, f32 x, f32 y, f32 z)
+{
+    if (arg1 == 0)
+    {
+        arg0->mArr80[3].x = x;
+        arg0->mArr80[3].y = y;
+        arg0->mArr80[3].z = z;
+        return;
+    }
+    arg0->mArr80[arg1 - 1].x = x;
+    arg0->mArr80[arg1 - 1].y = y;
+    arg0->mArr80[arg1 - 1].z = z;
+}

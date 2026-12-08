@@ -652,3 +652,46 @@ void func_001F9AA0(void *arg0Void, int arg1)
     v->mElems04[v->mCount02++] = el;
 }
 #endif
+
+void func_001D9AD8(void *);
+
+#ifdef NON_MATCHING
+// 6/22 diffs: addiu $a0 vs $s1 in IVP_U_Vector reverse loop.
+void func_001FA648(int arg0)
+{
+    int vec = arg0 + 0xC;
+    for (int i = *(unsigned short *)(vec + 2) - 1; i >= 0; i--)
+    {
+        func_001D9AD8(*(void **)(*(int *)(vec + 4) + i * 4));
+    }
+}
+#endif
+
+struct UnkVec1F9EE8 { u16 mCap00; u16 mCount02; int *mData04; };
+struct UnkObj1F9EE8
+{
+    char pad00[0x0C];
+    UnkVec1F9EE8 mVec0C;
+};
+
+void func_001F9EE8(UnkObj1F9EE8 *arg0, int arg1)
+{
+    UnkVec1F9EE8 *v = &arg0->mVec0C;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg1)
+        i--;
+    int j = i;
+    v->mCount02 = v->mCount02 - 1;
+    for (; j < v->mCount02; j++)
+        v->mData04[j] = v->mData04[j + 1];
+}
+
+void func_001F9870(UnkSub1FA0D0_A0 *arg0)
+{
+    if (arg0->mField00 >= 8)
+    {
+        func_001FA430((int)arg0, (*arg0->mSub10)->mField0C);
+        return;
+    }
+    func_001FA538((UnkObj1F9E80 *)arg0);
+}

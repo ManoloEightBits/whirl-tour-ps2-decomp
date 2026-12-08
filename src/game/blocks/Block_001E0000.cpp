@@ -731,3 +731,14 @@ int func_001E2588(UnkObj1E20B8 *arg0, int arg1)
 {
     return arg0->mVec34.Contains(arg1);
 }
+
+void func_001E1AF8(UnkPtrVec *v, int arg1)
+{
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg1)
+        i--;
+    int j = i;
+    v->mCount02 = v->mCount02 - 1;
+    for (; j < v->mCount02; j++)
+        v->mData04[j] = v->mData04[j + 1];
+}

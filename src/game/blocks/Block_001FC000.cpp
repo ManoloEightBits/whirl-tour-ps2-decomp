@@ -1027,3 +1027,56 @@ void func_001FC3D0(void *arg0Void, int arg1)
         __builtin_delete(arg0);
     }
 }
+
+extern float data_0027B880;
+struct UnkObj1FD470
+{
+    char pad00[0x14];
+    float mField14;
+    int mField18;
+    float mField1C;
+};
+
+void func_001FD470(UnkObj1FD470 *arg0, float fparg0)
+{
+    arg0->mField14 = fparg0;
+    if ((fparg0 - data_0027B880) < arg0->mField1C)
+    {
+        arg0->mField18 = 1;
+        return;
+    }
+    data_0027B880 = fparg0;
+    arg0->mField18 = 0;
+}
+
+struct UnkObj1FD170
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    void *mPtr0C;
+};
+
+void func_001FD170(UnkObj1FD170 *arg0, int arg1)
+{
+    if (arg0->mField04 == 3)
+        goto do_alloc;
+    if (arg0->mField04 == 4)
+    {
+    do_alloc:
+        if (arg0->mPtr0C != 0)
+        {
+            ActionFree20A0E8(arg0->mPtr0C);
+            arg0->mPtr0C = 0;
+        }
+        arg0->mPtr0C = func_0020A080(arg1 + 1, 4);
+        arg0->mField08 = arg1;
+    }
+}
+
+int *func_001FE9D8(int *arg0)
+{
+    memset(arg0, 0, 4);
+    *arg0 = 0;
+    return arg0;
+}

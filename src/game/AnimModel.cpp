@@ -1260,6 +1260,16 @@ Font1BAB90 *FontCreate1BAAB0(const char *arg0, int arg1, int arg2, int arg3, int
     return obj;
 }
 
+void FontSetPage1BABF8(Font1BAB90 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7)
+{
+    FontPage1BA **pages = arg0->mPages0C;
+    int idx = arg1 - 0x80;
+    FontPage1BA **slot = &pages[idx];
+    if (*slot != 0)
+        (*slot)->Destroy1BAA50();
+    *slot = FontPageCreate1BA7A8(idx, arg2, arg3, arg4, arg5, arg6, arg7);
+}
+
 f32 FontGetCharWidth1BACA8(Font1BAB90 *arg0, int arg1)
 {
     FontPage1BA *tex = arg0->mBasePage08;

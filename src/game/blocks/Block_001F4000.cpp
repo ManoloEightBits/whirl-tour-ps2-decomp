@@ -824,3 +824,74 @@ void func_001F7708(void *arg0Void)
            (double)*(f32 *)(arg0 + 0xB0), (double)*(f32 *)(arg0 + 0xB4), (double)*(f32 *)(arg0 + 0xB8),
            (double)*(f32 *)(arg0 + 0xA0), (double)*(f32 *)(arg0 + 0xA4), (double)*(f32 *)(arg0 + 0xA8));
 }
+
+int *func_001F5340(int *arg0)
+{
+    memset(arg0, 0, 0x30);
+    *arg0 = 0x100;
+    return arg0;
+}
+
+int func_001F5310(int arg0)
+{
+    memset((void *)arg0, 0, 0x54);
+    return arg0;
+}
+
+extern char data_002AA668;
+extern char data_002AA6B0;
+
+struct UnkObj1F6A68
+{
+    void *mVptr00;          // 0x00
+    int mField04;           // 0x04
+    void *mVptr08;          // 0x08
+    void *mSelf0C;          // 0x0C
+    void *mVptr10;          // 0x10
+    void *mSelf14;          // 0x14
+    char pad18[0x08];
+    int mField20;           // 0x20
+    UnkSub1F7540 mSub24;    // 0x24
+    UnkSub1F7540 mSub2C;    // 0x2C
+    UnkSub1F7540 mSub34;    // 0x34
+    s16 mField3C;           // 0x3C
+    s16 mField3E;           // 0x3E
+    s16 mField40;           // 0x40
+    s8 mField42;            // 0x42
+};
+
+// 14/30 diffs: GAME allocates 0x10 stack frame (likely UnkSub1F7540 ctor) and interleaves stores.
+#ifdef NON_MATCHING
+UnkObj1F6A68 *func_001F6A68(UnkObj1F6A68 *arg0, int arg1)
+{
+    arg0->mVptr00 = data_002AB8B8;
+    arg0->mVptr08 = &data_002AA668;
+    arg0->mVptr10 = &data_002AA6B0;
+    {
+        UnkSub1F7540 *sub = &arg0->mSub24;
+        sub->mField00 = 0;
+        sub->mPtr04 = 0;
+        sub->mField02 = 0;
+    }
+    {
+        UnkSub1F7540 *sub = &arg0->mSub2C;
+        sub->mField00 = 0;
+        sub->mPtr04 = 0;
+        sub->mField02 = 0;
+    }
+    {
+        UnkSub1F7540 *sub = &arg0->mSub34;
+        sub->mField00 = 0;
+        sub->mPtr04 = 0;
+        sub->mField02 = 0;
+    }
+    arg0->mField04 = arg1;
+    arg0->mField42 = 0;
+    arg0->mField20 = 0;
+    arg0->mField3C = 0;
+    arg0->mField3E = 0;
+    arg0->mSelf0C = arg0;
+    arg0->mSelf14 = arg0;
+    return arg0;
+}
+#endif

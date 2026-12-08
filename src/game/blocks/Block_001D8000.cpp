@@ -646,3 +646,78 @@ void func_001D9FC8(void *arg0Void)
     }
 }
 #endif
+
+void func_001F48A0(int);
+
+#ifdef NON_MATCHING
+// 6/22 diffs: addiu $a0 vs $s1 in IVP_U_Vector reverse loop.
+void func_001DA360(int arg0)
+{
+    int vec = arg0 + 0x5C;
+    for (int i = *(unsigned short *)(vec + 2) - 1; i >= 0; i--)
+    {
+        func_001F48A0(*(int *)(*(int *)(vec + 4) + i * 4));
+    }
+}
+#endif
+
+void func_001DA0C0(void *, IVP_U_Float_Point *arg1)
+{
+    arg1->Length208178();
+}
+
+struct VHashStore20DD48;
+struct UnkObj1DDA90
+{
+    char pad00[0x04];
+    int mSub04;
+};
+
+struct UnkVirt1DDA90
+{
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void Slot3() = 0;
+    virtual void Slot4() = 0;
+    virtual void Slot5() = 0;
+    virtual void Slot6(int) = 0;
+};
+
+UnkVirt1DDA90 *func_0020E1E8(VHashStore20DD48 *, int);
+
+void func_001DDA90(UnkObj1DDA90 *arg0, int, int arg2)
+{
+    UnkVirt1DDA90 *obj = func_0020E1E8((VHashStore20DD48 *)&arg0->mSub04, arg2);
+    if (obj != 0)
+        obj->Slot6(3);
+}
+
+struct UnkObj1D8A80
+{
+    char pad00[0x40];
+    Vec3f mInertia40;   // 0x40
+    f32 mMass4C;        // 0x4C
+};
+
+f32 InvInertiaMax1D8A80(UnkObj1D8A80 *arg0, Vec3f *arg1)
+{
+    f32 y2 = arg1->y * arg1->y;
+    f32 z2 = arg1->z * arg1->z;
+    f32 x2 = arg1->x * arg1->x;
+    f32 vals[3];
+    Vec3f *inertia = &arg0->mInertia40;
+    vals[0] = (y2 + z2) * inertia->x;
+    vals[1] = (x2 + z2) * inertia->y;
+    vals[2] = (x2 + y2) * inertia->z;
+    f32 maxv = vals[0];
+    if (maxv < vals[1])
+    {
+        maxv = vals[1];
+    }
+    if (maxv < vals[2])
+    {
+        maxv = vals[2];
+    }
+    return 1.0f / (arg0->mMass4C + maxv);
+}

@@ -10,6 +10,7 @@
 
 #include "game/SoundEffect.h"
 #include "game/GL.h"
+#include "game/Controllers.h"
 
 int func_0011A940(void *obj); // 0x0011A940
 
@@ -42,6 +43,36 @@ extern "C" void func_00150FD0(int, void *, void *, void *);
 extern void func_00172D10();
 
 extern void DrawScooter17F050(Scooter *);
+
+struct UnkObjDef;
+UnkObjDef *FindPickupDef(const char *name);                              // 0x00126518
+int func_001262B0(int id);                                               // 0x001262B0
+int HashStringCRC32(const char *s);                                     // 0x001E56C8
+void MatToQuat1B2DF0(Vec4f *out, void *arg);                             // 0x001B2DF0
+struct IVP_Real_Object_Stub *func_00116560(UnkObjDef *, const Vec3f *, const Vec4f *, int); // 0x00116560
+extern "C" void func_001F48E0(int, struct IVP_Real_Object_Stub *, f32);             // 0x001F48E0
+
+void Scooter::CreatePlayerCollision(int arg1, Vec3f *arg2)
+{
+    char buf[0x100];
+    Vec4f quat;
+    Vec3f pos;
+    int col;
+
+    sprintf(buf, "ics|convex|%s", arg1);
+    col = func_001262B0(HashStringCRC32(buf));
+    if (col == 0)
+    {
+        col = func_001262B0(HashStringCRC32("ics|convex|defaultenemy"));
+    }
+    MatToQuat1B2DF0(&quat, GetPtr130());
+    pos.z = arg2->z;
+    pos.x = arg2->x;
+    pos.y = arg2->y - 0.4f;
+    mPhysObj1D8 = func_00116560(FindPickupDef("objplayercollision"), &pos, &quat, col);
+    mField1DC = new IP_RotCtrl((UnkCtrlObj *)mField1D0, 0.8f);
+    func_001F48E0(mField1D0, mPhysObj1D8, -1.0f);
+}
 
 extern void func_0017F1B0();
 

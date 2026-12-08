@@ -138,6 +138,7 @@ struct HashTable1B9CA0
 struct AnimClip1B7
 {
     f32 GetStartTime40(); // 0x001B7D20
+    f32 GetDuration44_40(); // 0x001B7D30
 };
 
 struct UnkObj1B8CC0
@@ -1434,4 +1435,59 @@ void *func_001B91F8(int arg0)
         *(s16 *)((char *)v0 + 2) = 0;
     }
     return v0;
+}
+
+extern "C" f32 func_002475A8(f32, f32);
+
+struct UnkObj1B8D38
+{
+    UnkObj1B6F00 *mObj00;
+    AnimClip1B7 *mClip04;
+    int mDone08;
+    f32 mMaxLoops0C;
+    f32 mRate10;
+    char pad14[0x08];
+    f32 mLoops1C;
+    f32 mTime20;
+};
+
+#ifdef NON_MATCHING
+// 6/65 diffs: -ffast-math reassociates mRate10 * (dt * 4800.0f) to (mRate10 * 4800.0f) * dt.
+int func_001B8D38(UnkObj1B8D38 *arg0, f32 dt)
+{
+    int done = 0;
+    if ((arg0->mDone08 & 1) == 0)
+    {
+        f32 dur = arg0->mClip04->GetDuration44_40();
+        f32 t = arg0->mTime20 + arg0->mRate10 * (dt * 4800.0f);
+        arg0->mTime20 = t;
+        if (dur <= t)
+        {
+            arg0->mTime20 = 0.0f;
+            arg0->mLoops1C += 1.0f;
+            arg0->mObj00->Method1B6F00();
+        }
+        f32 maxLoops = arg0->mMaxLoops0C;
+        if (maxLoops == 0.0f)
+        {
+            done = 1;
+            arg0->mTime20 = (dur != 0.0f) ? func_002475A8(arg0->mTime20, dur) : 0.0f;
+        }
+        else if (maxLoops <= arg0->mLoops1C)
+        {
+            done = 1;
+            arg0->mTime20 = dur;
+            arg0->mDone08 = 1;
+        }
+    }
+    return done;
+}
+#endif
+
+typedef int s128 __attribute__((mode(TI)));
+
+void func_001B92C8(s128 *arg0, s128 *arg1)
+{
+    struct S80 { s128 d[5]; };
+    *(S80 *)arg0 = *(S80 *)arg1;
 }

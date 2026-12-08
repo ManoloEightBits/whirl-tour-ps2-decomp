@@ -688,7 +688,7 @@ struct V3_1C5F
     inline void Set(f32 a, f32 b, f32 c) { x = a; z = c; y = b; }
 };
 
-void func_001C5FB8(f32 *arg0, f32 fparg0)
+void Mat3SetRotateZ1C5FB8(f32 *arg0, f32 fparg0)
 {
     V3_1C5F *m = (V3_1C5F *)arg0;
     m[0].Set(Cos1B19E8(fparg0), Sin1B1910(fparg0), 0.0f);
@@ -696,7 +696,7 @@ void func_001C5FB8(f32 *arg0, f32 fparg0)
     m[2].Set(0.0f, 0.0f, 1.0f);
 }
 
-void func_001C5F28(f32 *arg0, f32 fparg0)
+void Mat3SetRotateY1C5F28(f32 *arg0, f32 fparg0)
 {
     V3_1C5F *m = (V3_1C5F *)arg0;
     m[0].Set(Cos1B19E8(fparg0), 0.0f, Sin1B1910(fparg0));
@@ -786,3 +786,87 @@ void func_001C4130(void *arg0Void, u32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
     }
 }
 #endif
+
+struct UnkPair1C68B0
+{
+    unsigned int mMin00;
+    unsigned int mMax04;
+};
+
+void func_001C68B0(void *, unsigned int a, unsigned int b, UnkPair1C68B0 *out)
+{
+    if (a < b)
+    {
+        out->mMin00 = a;
+        out->mMax04 = b;
+        return;
+    }
+    out->mMin00 = b;
+    out->mMax04 = a;
+}
+
+void Mat3SetRotateX1C6048(f32 *arg0, f32 fparg0)
+{
+    V3_1C5F *m = (V3_1C5F *)arg0;
+    m[0].x = 1.0f;
+    m[0].y = 0.0f;
+    m[0].z = 0.0f;
+    m[1].Set(0.0f, Cos1B19E8(fparg0), Sin1B1910(fparg0));
+    m[2].Set(0.0f, -Sin1B1910(fparg0), Cos1B19E8(fparg0));
+}
+
+struct UnkKey1C4C58
+{
+    f32 t0;
+    f32 inSlope04;
+    f32 outSlope08;
+    f32 v0C;
+};
+
+#ifdef NON_MATCHING
+// 25/35 diffs: Horner/Bernstein FP scheduling order.
+void func_001C4C58(UnkKey1C4C58 *arg0, UnkKey1C4C58 *arg1, f32 *arg2, f32 t)
+{
+    f32 dt = (arg1->t0 - arg0->t0) * (1.0f / 3.0f);
+    f32 t2 = t * t;
+    f32 u = 1.0f - t;
+    f32 p0 = arg0->v0C;
+    f32 p1 = dt * arg0->outSlope08 + p0;
+    f32 p3 = arg1->v0C;
+    f32 p2 = dt * arg1->inSlope04 + p3;
+    *arg2 = ((u * p0 + (t * 3.0f) * p1) * u + (t2 * 3.0f) * p2) * u + (t2 * t) * p3;
+}
+#endif
+
+extern u32 data_0027B890[];
+void func_0020D160(int, int, int);
+void func_0020D328(int, int, int);
+int func_0020DB00(int, int, int);
+
+static inline u32 Crc4_1C6650(const u8 *p)
+{
+    u32 crc = 0xFFFFFFFFU;
+    for (int i = 3; i >= 0; i--)
+    {
+        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+    }
+    return crc;
+}
+
+void VHashInsertStr1C6650(int arg0, const u8 *arg1)
+{
+    u32 crc = Crc4_1C6650(arg1);
+    func_0020D160(arg0, (int)arg1, crc | 0x80000000U);
+}
+
+void VHashRemoveStr1C66C0(int arg0, const u8 *arg1)
+{
+    u32 crc = Crc4_1C6650(arg1);
+    func_0020D328(arg0, (int)arg1, crc | 0x80000000U);
+}
+
+int VHashFindStr1C6730(int arg0, const u8 *arg1)
+{
+    u32 crc = Crc4_1C6650(arg1);
+    return func_0020DB00(arg0, (int)arg1, crc | 0x80000000U);
+}

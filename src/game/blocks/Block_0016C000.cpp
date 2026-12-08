@@ -98,3 +98,19 @@ int func_0016EFC8(const char *arg0)
     }
     return 1 << i;
 }
+
+void StrCat151D70(char *, const char *);
+
+void func_0016F088(int arg0, char *arg1)
+{
+    const char *empty = "";
+    *arg1 = *empty;
+    for (int i = 0; i < 0x20; i++)
+    {
+        if ((arg0 >> i) & 1)
+        {
+            StrCat151D70(arg1, data_00262838[i]);
+            StrCat151D70(arg1, " ");
+        }
+    }
+}

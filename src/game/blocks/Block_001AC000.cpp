@@ -956,3 +956,97 @@ void *func_001AF1D8(int arg0, int arg1)
     }
     return v0;
 }
+
+void func_001B42D8(void *, Vec4f *, void *);
+void func_001B48C8(float *, float *);
+
+void func_001AF740(char *arg0)
+{
+    struct F4 { float x, y, z, w; };
+    for (unsigned int i = 0; i < *(unsigned short *)(arg0 + 0xC); i++)
+    {
+        char *elem = arg0 + ((i * *(unsigned char *)(arg0 + 1)) * 4 + 0x10);
+        F4 *p = (F4 *)(elem + 0x18);
+        F4 sp0;
+        do {
+            sp0.x = p->x;
+            sp0.y = p->y;
+            sp0.z = p->z;
+        } while (0);
+        sp0.w = p->w;
+        func_001B48C8((float *)p, &sp0.x);
+        if (i != 0)
+        {
+            unsigned int off = ((i - 1) * *(unsigned char *)(arg0 + 1)) * 4;
+            Vec4f *prev = (Vec4f *)(off + (unsigned int)arg0 + 0x28);
+            func_001B42D8(p, prev, p);
+        }
+    }
+}
+
+struct UnkObj1ACCC0
+{
+    int mState00;
+    char pad04[0x28];
+    u32 mPos2C;
+    char pad30[0x04];
+    int mField34;
+    int mField38;
+    int mField3C;
+    int mField40;
+};
+
+void func_001ACCC0(UnkObj1ACCC0 *arg0, u32 arg1)
+{
+    if (arg0->mState00 == 0)
+    {
+        u32 rem = 0x28 - arg0->mPos2C;
+        u32 n = (arg1 < rem) ? arg1 : rem;
+        arg0->mPos2C += n;
+        if (arg0->mPos2C >= 0x28U)
+        {
+            arg0->mState00 = 1;
+        }
+        arg1 -= n;
+    }
+    int r = (int)(arg0->mField34 + arg1) % arg0->mField3C;
+    arg0->mField38 += arg1;
+    arg0->mField40 += arg1;
+    arg0->mField34 = r;
+}
+
+extern "C" void *memcpy(void *, const void *, unsigned int);
+
+static inline char *Alloc1AF250(u8 type, u16 cap)
+{
+    u32 stride = func_001C4058__Fi(type);
+    char *v0 = (char *)MemAlloc1BD958__Fi(cap * stride + 0x10);
+    if (v0 != 0)
+    {
+        *(s8 *)(v0 + 0) = (s8)type;
+        *(s8 *)(v0 + 1) = (s8)(stride >> 2);
+        *(s16 *)(v0 + 0xE) = (s16)cap;
+        *(s16 *)(v0 + 2) = 0;
+        *(int *)(v0 + 4) = 0;
+        *(int *)(v0 + 8) = 0;
+        *(s16 *)(v0 + 0xC) = 0;
+    }
+    return v0;
+}
+
+char *func_001AF250(char *arg0)
+{
+    char *dst = Alloc1AF250(*(u8 *)(arg0 + 0), *(u16 *)(arg0 + 0xC));
+    if (dst != 0)
+    {
+        *(u16 *)(dst + 2) = *(u16 *)(arg0 + 2);
+        *(f32 *)(dst + 4) = *(f32 *)(arg0 + 4);
+        *(f32 *)(dst + 8) = *(f32 *)(arg0 + 8);
+        *(u16 *)(dst + 0xC) = *(u16 *)(arg0 + 0xC);
+        if (*(u16 *)(arg0 + 0xC) != 0)
+        {
+            memcpy(dst + 0x10, arg0 + 0x10, (*(u8 *)(arg0 + 1) * 4) * *(u16 *)(arg0 + 0xC));
+        }
+    }
+    return dst;
+}

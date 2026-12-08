@@ -107,6 +107,7 @@ struct UnkObj182B80
 struct AssetBundle1B9
 {
     int FindInTable0(int);                             // 0x001B97C0
+    int FindInTable3(int);                             // 0x001B9888
     int FindInTable(int idx, int a);               // 0x001B9748
     int FindInTableEx(int idx, int a, int b, int c); // 0x001B9780
 };
@@ -1261,3 +1262,62 @@ int func_001835D8(void *arg0Void)
     return v0;
 }
 #endif
+
+struct UnkObj182918
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    short mField0C;
+    short mField0E;
+    int mField10;
+    char mName14[0x80];
+    int mField94;
+};
+
+UnkObj182918 *func_00182918(int arg0, int arg1, int arg2, const char *arg3)
+{
+    UnkObj182918 *obj = (UnkObj182918 *)MemAlloc1BD958(0x98);
+    if (obj != 0)
+    {
+        do {
+            obj->mField04 = 0;
+            obj->mField00 = 0;
+        } while (0);
+        obj->mField08 = arg0;
+        obj->mField0C = 0;
+        obj->mField10 = arg1;
+        obj->mField0E = 1;
+        strncpy(obj->mName14, arg3, 0x7F);
+        if (arg1 == 0)
+            obj->mField94 = arg2;
+        else if (arg1 == 1)
+            obj->mField94 = arg2;
+    }
+    return obj;
+}
+
+struct UnkObj1B91D8
+{
+    u16 GetField2(); // 0x001B91D8
+};
+
+struct UnkElem1B9260
+{
+    char pad00[0x40];
+    int mField40; // 0x40
+};
+
+UnkElem1B9260 *func_001B9260(int, int); // 0x001B9260
+
+int ResolveTable3Refs183CD8(UnkObj1B91D8 *arg0, int unused1, int unused2, AssetBundle1B9 *arg3)
+{
+    int i = 0;
+    while (i < arg0->GetField2())
+    {
+        UnkElem1B9260 *elem = func_001B9260((int)arg0, i);
+        i++;
+        elem->mField40 = arg3->FindInTable3(elem->mField40);
+    }
+    return 1;
+}

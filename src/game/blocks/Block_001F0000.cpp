@@ -971,3 +971,25 @@ void *func_001F0590(char *arg0, int arg1, int arg2, int arg3)
     *(void **)(arg0 + 0x1C) = arg0;
     return arg0;
 }
+
+void *func_001DDCE8(void *, UnkObj1F1B28 *);
+
+#ifdef NON_MATCHING
+// 2/21 diffs: sq $s1 / daddu $s0, $a0 prologue order.
+void func_001F1DE8(UnkObj1F1B28 *arg0, int *arg1)
+{
+    if (func_001F1B28(arg0) == 0)
+    {
+        func_001DDCE8(__builtin_new(0x70), arg0);
+        *arg1 = 1;
+        return;
+    }
+    *arg1 = 0;
+}
+#endif
+
+int func_001F0560(int arg0)
+{
+    memset((void *)arg0, 0, 0x2C);
+    return arg0;
+}

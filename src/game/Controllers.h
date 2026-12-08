@@ -115,6 +115,7 @@ public:
     int field_0x0C;
     Vec4f mQuat10;    // 0x10
     f32 mField20;     // 0x20
+    char field_0x24[0x0C];
 };
 
 class IP_AnimCtrl : public IVP_Controller_Independent

@@ -586,3 +586,32 @@ void Unk1D42D8_0::Method1D42D8(Unk1D42D8_1 *arg1)
         fn((char *)a3 + off, this, arg1);
     }
 }
+
+struct UnkObj1D5368
+{
+    char pad00[0xF0];
+    int mFieldF0;
+};
+
+#ifdef NON_MATCHING
+// 4/4 diffs: compiler folds (arg1 + 3)*4 + 0xF0 into 0xFC; game keeps addiu $a1, 3 + sw 0xF0.
+void func_001D5368(UnkObj1D5368 *arg0, int arg1)
+{
+    ((UnkObj1D5368 *)((int *)arg0 + arg1 + 3))->mFieldF0 = 0;
+}
+#endif
+
+struct UnkObj1D6500
+{
+    char pad00[0xC];
+    float mField0C;
+    float mField10;
+};
+
+UnkObj1D6500 *func_001D6500(UnkObj1D6500 *arg0)
+{
+    memset(arg0, 0, 0x14);
+    arg0->mField0C = 0.5f;
+    arg0->mField10 = 0.5f;
+    return arg0;
+}

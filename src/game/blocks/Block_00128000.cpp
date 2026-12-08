@@ -1030,3 +1030,29 @@ void func_0012B9C8(char *arg0, UnkParser *arg1)
         }
     }
 }
+
+extern "C" int GetCount__14UnkArray1BB0D0(void *);
+void *ArrayGetElement1BB098(void *, int);
+int HashStringCRC32(const char *);
+
+struct UnkObj129C30
+{
+    char pad00[0x10];
+    void *mArr10;
+};
+
+int *func_00129C30(UnkObj129C30 *arg0, const char *arg1)
+{
+    int *ret = 0;
+    int crc = HashStringCRC32(arg1);
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mArr10); i++)
+    {
+        int *elem = (int *)ArrayGetElement1BB098(arg0->mArr10, i);
+        if (*elem == crc)
+        {
+            ret = elem;
+            break;
+        }
+    }
+    return ret;
+}

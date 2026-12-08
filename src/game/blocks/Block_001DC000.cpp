@@ -869,3 +869,17 @@ void *func_001DC1E0(int arg0, int arg1)
 {
     return func_0021B9D0(new UnkE0_1DC1E0, arg0, arg1);
 }
+
+extern "C" void *memset(void *, int, unsigned int);
+
+void func_001DC620(void *arg0)
+{
+    memset(arg0, 0, 0x58);
+    *(int *)((char *)arg0 + 0x48) = 0;
+}
+
+int func_001DC568(int arg0)
+{
+    memset((void *)arg0, 0, 0x40);
+    return arg0;
+}

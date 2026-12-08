@@ -112,3 +112,26 @@ int func_00224D50(UnkObj224D50 *arg0, int arg1, int arg2, UnkObj1FDA70 *arg3)
     return 0;
 }
 #endif
+
+struct UnkSub1F7540 { short mField00; short mField02; void *mPtr04; UnkSub1F7540() { mField00 = 0; mField02 = 0; mPtr04 = 0; } };
+struct UnkObj1F7540 { int mField00; UnkSub1F7540 mSub04; char mInline0C; };
+int func_0020D328(int, UnkObj1F7540 *, int);
+int func_0020DB00(int, UnkObj1F7540 *, int);
+
+int VHashAdd224A08(int arg0, int arg1)
+{
+    UnkObj1F7540 tmp;
+    tmp.mField00 = arg1;
+    int res = func_0020D328(arg0, &tmp, func_00224B88(arg0, arg1));
+    func_001F74D0(&tmp, 2);
+    return res;
+}
+
+int VHashFind224A68(int arg0, int arg1)
+{
+    UnkObj1F7540 tmp;
+    tmp.mField00 = arg1;
+    int res = func_0020DB00(arg0, &tmp, func_00224B88(arg0, arg1));
+    func_001F74D0(&tmp, 2);
+    return res;
+}

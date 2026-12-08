@@ -1013,3 +1013,50 @@ void func_001B65B0(void *arg0Void)
     **(char **)(a3 + 8) = 0;
     *(char **)(arg0 + 0x10) = a3;
 }
+
+extern "C" char *strcpy(char *, const char *);
+
+static inline UnkObj1B7E28 *Alloc1B7E28(int arg0)
+{
+    UnkObj1B7E28 *obj = (UnkObj1B7E28 *)MemAlloc1BD958(arg0 * 8 + 0x54);
+    if (obj != 0)
+    {
+        obj->mField4C = arg0;
+        obj->mField00 = 0;
+        obj->mField40 = 0;
+        obj->mField44 = 0;
+        obj->mField50 = 0;
+        obj->mField48 = 0;
+    }
+    return obj;
+}
+
+UnkObj1B7E28 *func_001B7E70(UnkObj1B7E28 *arg0)
+{
+    UnkObj1B7E28 *obj = Alloc1B7E28(arg0->mField4C);
+    if (obj != 0)
+    {
+        int n = arg0->mField48;
+        int cap = obj->mField4C;
+        if (cap < n)
+            n = cap;
+        strcpy(&obj->mField00, &arg0->mField00);
+        obj->mField48 = n;
+        *(f32 *)&obj->mField40 = *(f32 *)&arg0->mField40;
+        *(f32 *)&obj->mField44 = *(f32 *)&arg0->mField44;
+        obj->mField50 = arg0->mField50;
+        memcpy((char *)obj + 0x54, (char *)arg0 + 0x54, n * 8);
+    }
+    return obj;
+}
+
+// 6/9 diffs: GAME moves addu result into $a0 before sw 0x58($a0).
+#ifdef NON_MATCHING
+void func_001B7F68(UnkObj1B7E28 *arg0, int arg1, int arg2)
+{
+    int idx = arg0->mField48++;
+    int *pair = (int *)((char *)arg0 + idx * 8);
+    pair[0x54 / 4] = arg1;
+    pair[0x58 / 4] = arg2;
+}
+#endif

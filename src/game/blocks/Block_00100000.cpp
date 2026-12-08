@@ -619,3 +619,15 @@ void func_00102048(UnkObj102EE8 *arg0, f32 *arg1, UnkEntry102048 *arg2, UnkEntry
     qsort(arg3, arg4, sizeof(UnkEntry102048), (int (*)(const void *, const void *))func_00102D18);
 }
 #endif
+
+void func_001BBBE8(void);
+void func_001BB570(const char *, const char *);
+void func_001AD650(int, int, const char *, const char **);
+extern const char *data_00258F08[];
+
+void InitModulesPath100938(int arg0, int arg1)
+{
+    func_001BBBE8();
+    func_001BB570("MODULES:", arg0 != 0 ? "/modules/" : "modules/");
+    func_001AD650(arg0, arg1, "MODULES:", data_00258F08);
+}

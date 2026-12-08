@@ -710,3 +710,65 @@ void func_00151BF0(void *arg0Void)
         p++;
     }
 }
+
+struct UnkBucketDesc1513F8
+{
+    int mIndex00;
+    int mCap04;
+    int mFlags08;
+    int mField0C;
+    int mField10;
+};
+
+extern UnkBucketDesc1513F8 data_00289868[13];
+void *func_001BD558(int, int);
+void func_001973A0(void *, f32, f32, f32);
+
+#ifdef NON_MATCHING
+// 1/95 diffs: addu $v0, $s7, $v0 vs $v0, $v0, $s7 at +0x134.
+void *func_001513F8()
+{
+    char *obj = (char *)func_001BD558(0xE0, 4);
+    if (obj != 0)
+    {
+        func_001973A0(obj, 0.0f, 0.0f, 0.0f);
+        do { *(void (**)(void))(obj + 0x18) = (void (*)(void))func_00151C28; } while (0);
+        do { *(void (**)(UnkObj151290 *))(obj + 0x20) = func_00151290; } while (0);
+        do { *(void (**)(UnkObj151290 *))(obj + 0x1C) = func_00151C30; } while (0);
+        do { *(u16 *)(obj + 0x14) |= 0x40; } while (0);
+        *(int *)(obj + 0xCC) = 0;
+        *(int *)(obj + 0xC8) = 1;
+        *(int *)(obj + 0xD0) = 0;
+        for (u32 i = 0; i < 13U; i++)
+        {
+            *(void **)(obj + 0x94 + i * 4) = 0;
+        }
+        void **buckets = (void **)(obj + 0x94);
+        UnkBucketDesc1513F8 *d = data_00289868;
+        do
+        {
+            int cap = d->mCap04;
+            int flags = d->mFlags08;
+            int f0c = d->mField0C;
+            int f10 = d->mField10;
+            char *b = (char *)MemAlloc1BD958(0x30);
+            if (b != 0)
+            {
+                *(s16 *)(b + 4) = (s16)cap;
+                *(s16 *)(b + 6) = 0;
+                *(int *)(b + 0) = flags | 4;
+                void *buf = func_001BD558(cap * 0x50, 4);
+                *(void **)(b + 0xC) = 0;
+                *(void **)(b + 8) = buf;
+                *(void **)(b + 0xC) = MemAlloc1BD958(cap * 4);
+                *(int *)(b + 0x10) = f0c;
+                *(int *)(b + 0x14) = f10;
+            }
+            buckets[d->mIndex00] = b;
+            d++;
+        } while ((u32)d < (u32)&data_00289868[13]);
+    }
+    data_0025E73C = (UnkObj25E73C *)obj;
+    return obj;
+}
+#endif

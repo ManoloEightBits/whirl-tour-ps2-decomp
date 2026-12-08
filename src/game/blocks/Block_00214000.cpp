@@ -73,3 +73,37 @@ void func_00214408(u16 *arg0, void *arg1Void)
     char *arg1 = (char *)arg1Void;
     func_001FDF58__FP14UnkCache1FDA70iPv(*(void **)(arg1 + 8), *(char **)(arg1 + 0) + (*arg0 * 0x10));
 }
+
+struct UnkSub1F7540 { short mField00; short mField02; void *mPtr04; UnkSub1F7540() { mField00 = 0; mField02 = 0; mPtr04 = 0; } };
+struct UnkObj1F7540 { int mField00; UnkSub1F7540 mSub04; char mInline0C; };
+void func_001F7540(UnkObj1F7540 *, int);
+int func_0020D328(int, UnkObj1F7540 *, int);
+int func_0020DB00(int, UnkObj1F7540 *, int);
+int func_00214658(int, int);
+
+int VHashAdd2144D8(int arg0, int arg1)
+{
+    UnkObj1F7540 tmp;
+    tmp.mField00 = arg1;
+    int res = func_0020D328(arg0, &tmp, func_00214658(arg0, arg1));
+    func_001F7540(&tmp, 2);
+    return res;
+}
+
+int VHashFind214538(int arg0, int arg1)
+{
+    UnkObj1F7540 tmp;
+    tmp.mField00 = arg1;
+    int res = func_0020DB00(arg0, &tmp, func_00214658(arg0, arg1));
+    func_001F7540(&tmp, 2);
+    return res;
+}
+
+f32 func_002143B8(int *arg0, u16 *arg1, Vec3f *arg2)
+{
+    Vec3f *v = (Vec3f *)((char *)arg0 + *arg0 + (*arg1 * 0x10));
+    f32 dx = arg2->x - v->x;
+    f32 dy = arg2->y - v->y;
+    f32 dz = arg2->z - v->z;
+    return dx * dx + dy * dy + dz * dz;
+}

@@ -422,3 +422,27 @@ void func_001E7188(UnkObj1E7188 *arg0)
     }
 }
 #endif
+
+void func_001D9708(int);
+void func_001D8E28(int);
+
+#ifdef NON_MATCHING
+// 6/22 diffs each: addiu $a0 vs $s1 in IVP_U_Vector reverse loop (also 0x001DA360, 0x001FA648).
+void func_001E4C58(int arg0)
+{
+    int vec = arg0 + 0x2C;
+    for (int i = *(unsigned short *)(vec + 2) - 1; i >= 0; i--)
+    {
+        func_001D9708(*(int *)(*(int *)(vec + 4) + i * 4));
+    }
+}
+
+void func_001E4CB0(int arg0)
+{
+    int vec = arg0 + 0x2C;
+    for (int i = *(unsigned short *)(vec + 2) - 1; i >= 0; i--)
+    {
+        func_001D8E28(*(int *)(*(int *)(vec + 4) + i * 4));
+    }
+}
+#endif

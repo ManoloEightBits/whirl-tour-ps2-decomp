@@ -389,3 +389,41 @@ void func_001CB188(void *arg0Void)
         func_001CA068(arg0, a1);
     }
 }
+
+struct UnkParent1CA8C8
+{
+    char pad00[0x20];
+    struct UnkNode1CA8C8 *mHead20;
+    struct UnkNode1CA8C8 *mHead24;
+};
+
+struct UnkNode1CA8C8
+{
+    char pad00[0x08];
+    UnkNode1CA8C8 *mNext08;
+    UnkNode1CA8C8 *mPrev0C;
+    UnkParent1CA8C8 *mParent10;
+};
+
+#ifdef NON_MATCHING
+// 3/14 diffs each: $v0/$v1 swap in else branch.
+void func_001CA8C8(UnkNode1CA8C8 *arg0)
+{
+    if (arg0->mNext08 != 0)
+        arg0->mNext08->mPrev0C = arg0->mPrev0C;
+    if (arg0->mPrev0C != 0)
+        arg0->mPrev0C->mNext08 = arg0->mNext08;
+    else
+        arg0->mParent10->mHead20 = arg0->mNext08;
+}
+
+void func_001CA928(UnkNode1CA8C8 *arg0)
+{
+    if (arg0->mNext08 != 0)
+        arg0->mNext08->mPrev0C = arg0->mPrev0C;
+    if (arg0->mPrev0C != 0)
+        arg0->mPrev0C->mNext08 = arg0->mNext08;
+    else
+        arg0->mParent10->mHead24 = arg0->mNext08;
+}
+#endif

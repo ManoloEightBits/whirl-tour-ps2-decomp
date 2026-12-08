@@ -135,6 +135,7 @@ struct UnkScooterArgC
 class Scooter
 {
 public:
+    void CreatePlayerCollision(int arg1, Vec3f *arg2); // 0x0017E170
     void Method17E298();                     // 0x0017E298
     int GetField18();                        // 0x0017E438
     f32 GetField70();                        // 0x0017E440
@@ -255,7 +256,8 @@ public:
     int mField1D0;             // 0x1D0
     int mField1D4;             // 0x1D4
     struct IVP_Real_Object_Stub *mPhysObj1D8; // 0x1D8
-    char field_0x1DC[0x2C];
+    void *mField1DC;           // 0x1DC: IP_RotCtrl *
+    char field_0x1E0[0x28];
     UnkScooterState *mState208; // 0x208
     void *mField20C;           // 0x20C: Action1850D0 hands it a trick sequence
     int mField210;             // 0x210: GetStatFactor passes it to func_00125968 (3 or 4 gives 1.0)

@@ -441,3 +441,30 @@ char *func_002222A8(char *arg0)
     return arg0;
 }
 #endif
+
+struct VHashStore20DD48;
+struct UnkObj2214E0
+{
+    char pad00[0x04];
+    int mSub04;
+};
+
+struct UnkVirt2214E0
+{
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void Slot3() = 0;
+    virtual void Slot4() = 0;
+    virtual void Slot5() = 0;
+    virtual void Slot6(int) = 0;
+};
+
+UnkVirt2214E0 *func_0020E1E8(VHashStore20DD48 *, int);
+
+void func_002214E0(UnkObj2214E0 *arg0, int, int arg2)
+{
+    UnkVirt2214E0 *obj = func_0020E1E8((VHashStore20DD48 *)&arg0->mSub04, arg2);
+    if (obj != 0)
+        obj->Slot6(3);
+}
