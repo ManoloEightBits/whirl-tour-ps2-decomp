@@ -380,6 +380,18 @@ def cmd_report(args):
     sweep = Sweep(args)
     wanted = set(sweep.selected())
     rows = [r for a, r in load_results().items() if a in wanted]
+    if args.unwritten or args.only_non_matching:
+        src_text = '\n'.join(
+            p.read_text(errors='ignore')
+            for p in (verify.ROOT / 'src').rglob('*')
+            if p.is_file() and p.suffix in ('.cpp', '.c', '.h')
+        ).upper()
+        if args.unwritten:
+            rows = [r for r in rows if r['addr'][2:].upper() not in src_text]
+        else:
+            rows = [r for r in rows if r['addr'][2:].upper() in src_text]
+    if args.min_size:
+        rows = [r for r in rows if int(r['size']) >= args.min_size]
     if not rows:
         print('no results for this selection in %s (run "m2c_sweep.py run" first)' % (OUT / 'results.tsv'))
         return 1
@@ -429,6 +441,10 @@ def main():
         else:
             p.add_argument('--status', choices=STATUS_ORDER)
             p.add_argument('--top', type=int, default=25)
+            p.add_argument('--min-size', type=int, default=0, help='only functions at least this many bytes')
+            g = p.add_mutually_exclusive_group()
+            g.add_argument('--unwritten', action='store_true', help='exclude functions whose address already appears in src/')
+            g.add_argument('--only-non-matching', action='store_true', help='only functions whose address already appears in src/')
     p = sub.add_parser('show')
     p.add_argument('addr')
     args = ap.parse_args()

@@ -574,8 +574,6 @@ IVP_U_Active_Float *InitActiveSwitch200C40(
     return arg0;
 }
 
-#ifdef NON_MATCHING
-// 2/36 diffs at 0x002032F8 and 0x00203388: 0x1C and 0x24 store order
 IVP_U_Active_Float *func_002032F8(IVP_U_Active_Float *arg0, const char *name, f32 val)
 {
     VptrAt(arg0, 8) = data_002AC6D8;
@@ -586,8 +584,8 @@ IVP_U_Active_Float *func_002032F8(IVP_U_Active_Float *arg0, const char *name, f3
     arg0->mVec0C.mCap = 0;
     v->mCount = 0;
     v->mData = 0;
-    *(f32 *)((char *)arg0 + 0x24) = val;
     *(f32 *)((char *)arg0 + 0x1C) = val;
+    *(f32 *)((char *)arg0 + 0x24) = val;
     VptrAt(arg0, 0x20) = data_002AC658;
     VptrAt(arg0, 8) = (void *)&_vt$28IVP_U_Active_Terminal_Double;
     arg0->mInline14[1] = 0;
@@ -605,15 +603,14 @@ IVP_U_Active_Int *func_00203388(IVP_U_Active_Int *arg0, const char *name, int va
     arg0->mVec0C.mCap = 0;
     v->mCount = 0;
     v->mData = 0;
-    *(int *)((char *)arg0 + 0x24) = val;
     arg0->mInline14[2] = val;
+    *(int *)((char *)arg0 + 0x24) = val;
     VptrAt(arg0, 0x20) = data_002AC618;
     VptrAt(arg0, 8) = (void *)&_vt$25IVP_U_Active_Terminal_Int;
     arg0->mInline14[1] = 0;
     arg0->mInline14[0] = 0;
     return arg0;
 }
-#endif
 
 extern "C" void *__18IVP_U_Active_ValuePCc(void *, const char *); // 0x00202CB8
 extern "C" void *func_0020D790(void *, int); // 0x0020D790

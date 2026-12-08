@@ -1,10 +1,8 @@
 #include "common/types.h"
-
 #include "common/libc.h"
+#include "../UnkCommon.h"
 
 extern "C" void __builtin_delete(void *);
-
-void ActionFree20A0E8(void *); // 0x0020A0E8
 
 
 struct UnkObj20DDB0
@@ -99,7 +97,6 @@ struct UnkObj20BB58 { float mField00; float mField04; float mField08; };
 
 extern "C" void __builtin_delete(void *);
 
-void ActionFree20A0E8(void *);
 
 extern char data_002ACCC0;
 
@@ -936,7 +933,6 @@ char *func_0020CBA0(char *arg0, char *arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
 void func_0020F0D8(void *arg0Void, void *arg1Void)
 {
     char *arg0 = (char *)arg0Void;
@@ -944,7 +940,8 @@ void func_0020F0D8(void *arg0Void, void *arg1Void)
     char *v0 = *(char **)(arg1 + 8);
     *(char **)(arg0 + 0) = v0;
     *(int *)(arg0 + 4) = *(int *)(v0 + 0x9C);
-    if (*(int *)(v0 + 0x78) >= 8)
+    int c = *(u8 *)(v0 + 0x78);
+    if (c >= 8)
     {
         for (int i = 0x14; i >= 0; i--)
         {
@@ -961,7 +958,6 @@ void func_0020F0D8(void *arg0Void, void *arg1Void)
     }
     *(int *)(arg0 + 0x10) = *(int *)(arg1 + 0);
 }
-#endif
 
 extern char data_002ACC90[];
 extern char data_002ACC98[];

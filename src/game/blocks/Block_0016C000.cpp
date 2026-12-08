@@ -43,7 +43,6 @@ void func_0016F8D0(void *arg0)
     func_0016F630__Fi(arg0, 9, &sp0);
 }
 
-#ifdef NON_MATCHING
 UnkObj16FC78 *func_0016FC78(UnkObj16FC78 *arg0)
 {
     arg0->mField00 = 0;
@@ -51,14 +50,13 @@ UnkObj16FC78 *func_0016FC78(UnkObj16FC78 *arg0)
     arg0->mField01 = 0;
     arg0->mField02 = 0;
     arg0->mField04 = 0;
-    p[2] = 0;
     p[1] = 0;
+    p[2] = 0;
     arg0->mField10 = 0;
     for (u16 i = 0; i < 10; i++)
         arg0->mArr14[i] = 0;
     return arg0;
 }
-#endif
 
 void func_0016FCC8(void *arg0, int arg1)
 {
