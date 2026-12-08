@@ -743,3 +743,241 @@ void func_0020D890(UnkHash20D9E0 *arg0, int arg1)
         func_0020D9E0(arg0, newCap);
     }
 }
+
+struct UnkVec20F308
+{
+    u16 mSize00;
+    u16 mCount02;
+    void **mElems04;
+};
+
+struct UnkNode20F308
+{
+    char pad00[0x14];
+    UnkNode20F308 *mParent14; // 0x14
+    UnkVec20F308 mVec18;      // 0x18
+    UnkVec20F308 mVec20;      // 0x20
+    void *mInline28[2];       // 0x28
+};
+
+#ifdef NON_MATCHING
+// 0x0020F308: 73/87 diffs; recursive destructor register allocation.
+void func_0020F308(void *arg0Void, int arg1)
+{
+    UnkNode20F308 *arg0 = (UnkNode20F308 *)arg0Void;
+    UnkNode20F308 *p = arg0->mParent14;
+    if (p != 0)
+    {
+        UnkVec20F308 *v = &p->mVec18;
+        int idx = v->mCount02 - 1;
+        while (idx >= 0 && v->mElems04[idx] != arg0)
+        {
+            idx--;
+        }
+        v->mCount02--;
+        for (; idx < (int)v->mCount02; idx++)
+        {
+            v->mElems04[idx] = v->mElems04[idx + 1];
+        }
+    }
+    while (arg0->mVec18.mCount02 != 0)
+    {
+        void *c = arg0->mVec18.mElems04[0];
+        if (c != 0)
+        {
+            func_0020F308(c, 3);
+        }
+    }
+    if (arg0->mVec20.mElems04 != arg0->mInline28)
+    {
+        if (arg0->mVec20.mElems04 != 0)
+        {
+            ActionFree20A0E8(arg0->mVec20.mElems04);
+        }
+        arg0->mVec20.mElems04 = 0;
+        arg0->mVec20.mSize00 = 0;
+    }
+    arg0->mVec20.mCount02 = 0;
+    if (arg0->mVec18.mElems04 != (void **)&arg0->mVec20)
+    {
+        if (arg0->mVec18.mElems04 != 0)
+        {
+            ActionFree20A0E8(arg0->mVec18.mElems04);
+        }
+        arg0->mVec18.mElems04 = 0;
+        arg0->mVec18.mSize00 = 0;
+    }
+    arg0->mVec18.mCount02 = 0;
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+#endif
+
+void func_0020DF80(VHash20DF80 *, int, int, int);
+extern u32 data_0027B890[];
+
+void func_0020DE58(VHash20DF80 *arg0, int arg1)
+{
+    VHashElem20DF80 *old = arg0->mElems0C;
+    int oldSize = arg0->mSize00;
+    arg0->mMask04 = arg1 - 1;
+    arg0->mSize00 = arg1;
+    arg0->mElems0C = (VHashElem20DF80 *)func_0020A080(arg1, 0xC);
+    int cnt = arg0->mCount08;
+    VHashElem20DF80 *p = old;
+    for (int i = oldSize - 1; i >= 0; i--, p++)
+    {
+        if (p->mVal != 0)
+        {
+            func_0020DF80(arg0, p->mKey, p->mVal, p->mHash);
+        }
+    }
+    arg0->mCount08 = cnt;
+    if (old != arg0->mDontFree10 && old != 0)
+    {
+        ActionFree20A0E8(old);
+    }
+}
+
+#ifdef NON_MATCHING
+// 0x0020E2E8: 6/57 diffs; $t2/$t3 register swap on hash vs mSize00.
+void func_0020E2E8(VHash20DF80 *arg0, int arg1, int arg2)
+{
+    int sp0 = arg1;
+    u8 *p = (u8 *)&sp0;
+    u32 crc = 0xFFFFFFFF;
+    for (int i = 3; i >= 0; i--)
+    {
+        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+    }
+    u32 hash = crc | 0x80000000;
+    int mask = arg0->mMask04;
+    int idx = hash & mask;
+    if (arg0->mSize00 > 0)
+    {
+        VHashElem20DF80 *el = &arg0->mElems0C[idx];
+        int step = 1;
+        if (el->mVal != 0)
+        {
+            do
+            {
+                if ((el->mHash | 0x80000000) == hash && el->mKey == arg1)
+                {
+                    el->mVal = arg2;
+                    return;
+                }
+                idx = (idx + 1) & mask;
+                if (step >= arg0->mSize00)
+                {
+                    break;
+                }
+                el = &arg0->mElems0C[idx];
+                step++;
+            } while (el->mVal != 0);
+        }
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0020C0D0: 14/57 diffs; float register allocation.
+void func_0020C0D0(f32 *arg0)
+{
+    f32 x = arg0[0];
+    f32 y = arg0[1];
+    f32 z = arg0[2];
+    f32 w = arg0[3];
+    f32 len2 = x * x + y * y + z * z + w * w;
+    if (__builtin_fabsf(1.0f - len2) > 0.000001f)
+    {
+        f32 s = 1.5f - len2 * 0.5f;
+        do
+        {
+            s += (1.0f - (s * s * len2)) * 0.5f;
+        } while (__builtin_fabsf(1.0f - (s * s * len2)) > 0.000001f);
+        arg0[0] = x * s;
+        arg0[1] *= s;
+        arg0[2] *= s;
+        arg0[3] *= s;
+    }
+}
+#endif
+
+extern "C" unsigned int strlen(const char *);
+
+#ifdef NON_MATCHING
+char *func_0020CBA0(char *arg0, char *arg1)
+{
+    if (arg1 == 0 || arg0 == 0)
+        return 0;
+    if (*arg1 == '/')
+        return arg1;
+    int s1 = 0;
+    int len0 = (int)strlen(arg0);
+    for (int i = 0; i < len0; i++)
+    {
+        if (arg0[i] == '/')
+            s1 = i + 1;
+    }
+    int s0 = s1 + (int)strlen(arg1);
+    char *a3 = (char *)func_0020A080(1, s0 + 1);
+    for (int i = 0; i < s1; i++)
+    {
+        a3[i] = arg0[i];
+    }
+    char *a1 = arg1;
+    for (int i = s1; i < s0; i++)
+    {
+        a3[i] = *a1++;
+    }
+    return a3;
+}
+#endif
+
+#ifdef NON_MATCHING
+void func_0020F0D8(void *arg0Void, void *arg1Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    char *v0 = *(char **)(arg1 + 8);
+    *(char **)(arg0 + 0) = v0;
+    *(int *)(arg0 + 4) = *(int *)(v0 + 0x9C);
+    if (*(int *)(v0 + 0x78) >= 8)
+    {
+        for (int i = 0x14; i >= 0; i--)
+        {
+            ((void **)(arg0 + 0x14))[i] = arg1 + 0x20;
+        }
+    }
+    else
+    {
+        for (int i = 0x14; i > 0; i--)
+        {
+            ((int *)(arg0 + 0x14))[i] = 0;
+        }
+        *(void **)(arg0 + 0x14) = arg1 + 0x20;
+    }
+    *(int *)(arg0 + 0x10) = *(int *)(arg1 + 0);
+}
+#endif
+
+extern char data_002ACC90[];
+extern char data_002ACC98[];
+extern char data_002ACCA8[];
+
+#ifdef NON_MATCHING
+void func_0020DCB0(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    printf(data_002ACC90, *(int *)(arg0 + 0) + 1);
+    for (int i = 0; i <= *(int *)(arg0 + 0); i++)
+    {
+        int *p = (int *)(*(char **)(arg0 + 8) + i * 8);
+        int a3 = p[0];
+        printf(data_002ACC98, a3 & *(int *)(arg0 + 0), p[1], a3);
+    }
+    printf(data_002ACCA8);
+}
+#endif

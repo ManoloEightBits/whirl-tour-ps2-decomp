@@ -593,3 +593,41 @@ void func_001A5258(Mat4_1A5258 *arg0, Vec3_1A5258 *arg1, Vec3_1A5258 *arg2, Vec3
     arg0->m[15] = 0.0f;
 }
 #endif
+
+extern "C" void func_001A0298();
+
+void func_001A4CC8(u32 arg0, int arg1)
+{
+    switch (arg0)
+    {
+    case 0xB65:
+        data_00267140.mField11FEC = arg1;
+        break;
+    case 0xB63:
+        data_00267140.mField11FF0 = (f32)arg1;
+        func_001A0298();
+        break;
+    case 0xB64:
+        data_00267140.mField11FF4 = (f32)arg1;
+        func_001A0298();
+        break;
+    }
+}
+
+void func_001A4C28(u32 arg0, f32 fparg0)
+{
+    switch (arg0)
+    {
+    case 0xB65:
+        data_00267140.mField11FEC = (s32)fparg0;
+        break;
+    case 0xB63:
+        data_00267140.mField11FF0 = fparg0;
+        func_001A0298();
+        break;
+    case 0xB64:
+        data_00267140.mField11FF4 = fparg0;
+        func_001A0298();
+        break;
+    }
+}

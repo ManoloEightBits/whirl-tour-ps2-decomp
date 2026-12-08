@@ -814,3 +814,13 @@ void func_001F5E48(char *arg0, char **arg1)
     }
 }
 #endif
+
+extern char data_002AB778[];
+
+void func_001F7708(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    printf(data_002AB778, (int)arg0 & 0xFFFF,
+           (double)*(f32 *)(arg0 + 0xB0), (double)*(f32 *)(arg0 + 0xB4), (double)*(f32 *)(arg0 + 0xB8),
+           (double)*(f32 *)(arg0 + 0xA0), (double)*(f32 *)(arg0 + 0xA4), (double)*(f32 *)(arg0 + 0xA8));
+}

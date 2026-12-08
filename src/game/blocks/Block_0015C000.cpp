@@ -609,3 +609,25 @@ void func_0015D4D8(void *arg0, f32 fparg0)
     func_00126708((void *)0xCF167BED, 0);
 }
 #endif
+
+extern "C" void *GetField50__9AnimModel(void *);
+extern "C" void *GetField3C__13AnimPlayer1B8(void *);
+extern "C" void *SkelGetEntryA1B6960__FPvi(void *, int);
+extern "C" void RotateZ1B49F8__FP5Vec4ff(Vec4f *, f32);
+extern "C" void QuatFromAngleY1B49A0__FP5Vec4ff(Vec4f *, f32);
+extern "C" void func_001B42D8__FPvP5Vec4fT0(void *, Vec4f *, void *);
+
+#ifdef NON_MATCHING
+void func_0015F078(void *arg1Void)
+{
+    char *arg1 = (char *)arg1Void;
+    void *s2 = SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(*(void **)(arg1 + 0x15C))), *(int *)(arg1 + 0x158));
+    Vec4f sp10;
+    RotateZ1B49F8__FP5Vec4ff(&sp10, (*(u8 *)(arg1 + 0x13C) < 4U) ? *(f32 *)(arg1 + *(u8 *)(arg1 + 0x13C) * 0x1C + 0x38) : 0.0f);
+    Vec4f sp20;
+    QuatFromAngleY1B49A0__FP5Vec4ff(&sp20, (*(u8 *)(arg1 + 0x13C) < 4U) ? *(f32 *)(arg1 + *(u8 *)(arg1 + 0x13C) * 0x1C + 0x3C) : 0.0f);
+    Vec4f sp0;
+    func_001B42D8__FPvP5Vec4fT0(&sp0, &sp20, &sp10);
+    func_001B42D8__FPvP5Vec4fT0(s2, &sp0, s2);
+}
+#endif

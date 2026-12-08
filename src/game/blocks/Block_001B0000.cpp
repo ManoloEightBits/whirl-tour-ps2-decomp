@@ -521,3 +521,239 @@ void func_001B0370(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
     *(int *)(arg0 + 0x5C) = 0;
 }
 #endif
+
+extern "C" int printf(const char *, ...);
+
+#ifdef NON_MATCHING
+// 0x001B0960: 33/43 diffs; switch vs range check on chunk type.
+void *func_001B0960(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    u32 *s0 = (u32 *)(arg0 + 0x60);
+    u32 *s2 = (u32 *)(arg0 + *(int *)(arg0 + 0x5C) * 4 + 0x60);
+    void *s1 = 0;
+    while (s0 < s2 && s1 == 0)
+    {
+        u32 a1 = s0[0];
+        switch (a1)
+        {
+        case 0xD:
+            s1 = s0 + 2;
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+            break;
+        default:
+            printf("Unknown chunk %d\n", a1);
+            break;
+        }
+        s0 += s0[1];
+    }
+    return s1;
+}
+#endif
+
+extern char data_002A83B8[];
+
+void *FindStreamEntry6_1B0A10(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *s0 = arg0 + 0x60;
+    char *s2 = arg0 + (*(int *)(arg0 + 0x5C) * 4 + 0x60);
+    void *s1 = 0;
+    while (s0 < s2 && s1 == 0)
+    {
+        u32 a1 = *(u32 *)(s0 + 0);
+        if (a1 == 6)
+        {
+            s1 = s0 + 8;
+        }
+        switch (a1)
+        {
+        case 0:
+        case 1:
+        case 2:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            break;
+        default:
+            printf(data_002A83B8, a1);
+            break;
+        }
+        s0 += *(int *)(s0 + 4) * 4;
+    }
+    return s1;
+}
+
+void *FindStreamEntry10_1B0AC0(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *s0 = arg0 + 0x60;
+    char *s2 = arg0 + (*(int *)(arg0 + 0x5C) * 4 + 0x60);
+    void *s1 = 0;
+    while (s0 < s2 && s1 == 0)
+    {
+        u32 a1 = *(u32 *)(s0 + 0);
+        if (a1 == 0xA)
+        {
+            s1 = s0 + 8;
+        }
+        switch (a1)
+        {
+        case 0:
+        case 1:
+        case 2:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            break;
+        default:
+            printf(data_002A83B8, a1);
+            break;
+        }
+        s0 += *(int *)(s0 + 4) * 4;
+    }
+    return s1;
+}
+
+int FindStreamEntry9_1B0C48(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *s0 = arg0 + 0x60;
+    char *s1 = arg0 + (*(int *)(arg0 + 0x5C) * 4 + 0x60);
+    int s2 = 0;
+    while (s0 < s1 && s2 == 0)
+    {
+        u32 a1 = *(u32 *)(s0 + 0);
+        if (a1 == 9)
+        {
+            s2 = *(int *)(s0 + 8);
+        }
+        switch (a1)
+        {
+        case 0:
+        case 1:
+        case 2:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            break;
+        default:
+            printf(data_002A83B8, a1);
+            break;
+        }
+        s0 += *(int *)(s0 + 4) * 4;
+    }
+    return s2;
+}
+
+#ifdef NON_MATCHING
+int func_001B29B0(u32 *arg0, u32 arg1, f32 *arg2)
+{
+    for (u32 i = 0; i < arg1; i++)
+    {
+        u32 n = *arg0;
+        f32 *v1 = (f32 *)(arg0 + 1);
+        for (u32 j = 0; j < n; j++)
+        {
+            if (v1[0] * arg2[0] + v1[1] * arg2[1] + v1[2] * arg2[2] + v1[3] >= 0.0f)
+            {
+                return 0;
+            }
+            v1 += 4;
+        }
+        arg2 += 3;
+    }
+    return 1;
+}
+#endif
+
+extern "C" void *memcpy(void *, const void *, unsigned int);
+
+void AppendStreamEntry1B0460(void *arg0Void, int arg1, void *arg2, u32 arg3)
+{
+    char *arg0 = (char *)arg0Void;
+    u32 s1 = arg3 >> 2;
+    int *s0 = (int *)(arg0 + (*(int *)(arg0 + 0x5C) * 4 + 0x60));
+    *s0++ = arg1;
+    *s0++ = s1 + 2;
+    memcpy(s0, arg2, arg3);
+    s0 += s1;
+    *(int *)(arg0 + 0x5C) = s0 - (int *)(arg0 + 0x60);
+}
+
+void *SkipStreamEntry1B0310(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    u32 a1 = *(u32 *)(arg0 + 0);
+    switch (a1)
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+        break;
+    default:
+        printf(data_002A83B8, a1);
+        break;
+    }
+    return arg0 + *(int *)(arg0 + 4) * 4;
+}
+
+extern u32 data_002A83E8[];
+
+#ifdef NON_MATCHING
+int CRC32Update1B1C78(int arg0, u8 *arg1, int arg2)
+{
+    if (arg1 == 0)
+        return 0;
+    u32 v1 = (u32)~arg0;
+    while (arg2 != 0)
+    {
+        v1 = data_002A83E8[(v1 ^ *arg1++) & 0xFF] ^ (v1 >> 8);
+        arg2--;
+    }
+    return ~v1;
+}
+#endif

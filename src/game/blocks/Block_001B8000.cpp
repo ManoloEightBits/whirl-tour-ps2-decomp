@@ -1111,3 +1111,327 @@ void *func_001B81F8(int arg0, int arg1, f32 arg2)
     return obj;
 }
 #endif
+
+struct Axis1BBF28
+{
+    f32 prev;
+    f32 cur;
+    f32 delta;
+};
+
+struct Pad1BBF28
+{
+    int mField00;           // 0x00
+    int mFlags04;           // 0x04
+    int mField08;           // 0x08
+    f32 mRepeatDelay0C;     // 0x0C
+    f32 mRepeatTimer10;     // 0x10
+    int mPrevButtons14;     // 0x14
+    int mButtons18;         // 0x18
+    int mPressed1C;         // 0x1C
+    int mRepeat20;          // 0x20
+    int mHistOr24;          // 0x24
+    int mReleased28;        // 0x28
+    f32 mArr2C[12];         // 0x2C
+    Axis1BBF28 mAxes5C[2][2]; // 0x5C
+    u8 mBytes8C[2][2];      // 0x8C
+    u32 mHistIdx90;         // 0x90
+    int mHist94[6];         // 0x94
+    f32 mTimerAC;           // 0xAC
+};
+
+void func_001BBF28(Pad1BBF28 *arg0, int arg1, f32 *arg2, u8 *arg3, int arg4, f32 *arg5, f32 fparg0)
+{
+    if (arg0->mFlags04 & 1)
+    {
+        return;
+    }
+    arg0->mField00 = arg1;
+    if (arg2 != 0)
+    {
+        int k = 0;
+        for (int i = 0; i < 2; i++)
+        {
+            for (int j = 0; j < 2; j++)
+            {
+                arg0->mAxes5C[i][j].prev = arg0->mAxes5C[i][j].cur;
+                arg0->mAxes5C[i][j].cur = arg2[k++];
+                arg0->mAxes5C[i][j].delta = arg0->mAxes5C[i][j].cur - arg0->mAxes5C[i][j].prev;
+            }
+        }
+    }
+    if (arg3 != 0)
+    {
+        int k = 0;
+        for (int i = 0; i < 2; i++)
+        {
+            for (int j = 0; j < 2; j++)
+            {
+                arg0->mBytes8C[i][j] = arg3[k++];
+            }
+        }
+    }
+    if (arg0->mAxes5C[0][0].cur > 0.5f)
+    {
+        arg4 |= 0x20000000;
+    }
+    if (arg0->mAxes5C[0][0].cur < -0.5f)
+    {
+        arg4 |= 0x80000000;
+    }
+    if (arg0->mAxes5C[0][1].cur < -0.5f)
+    {
+        arg4 |= 0x40000000;
+    }
+    if (arg0->mAxes5C[0][1].cur > 0.5f)
+    {
+        arg4 |= 0x10000000;
+    }
+    int prev = arg0->mButtons18;
+    int pressed = arg4 & ~prev;
+    arg0->mReleased28 = prev & ~arg4;
+    arg0->mPrevButtons14 = prev;
+    arg0->mPressed1C = pressed;
+    arg0->mRepeat20 = pressed;
+    arg0->mButtons18 = arg4;
+    arg0->mHist94[arg0->mHistIdx90] = pressed;
+    arg0->mHistIdx90 = (arg0->mHistIdx90 + 1) % 6U;
+    int hist = 0;
+    for (u32 i = 0; i < 6; i++)
+    {
+        hist |= arg0->mHist94[i];
+    }
+    arg0->mHistOr24 = hist;
+    if (arg5 != 0)
+    {
+        for (int i = 0; i < 12; i++)
+        {
+            arg0->mArr2C[i] = arg5[i];
+        }
+    }
+    if (arg0->mPrevButtons14 == arg4)
+    {
+        arg0->mRepeatTimer10 -= fparg0;
+        if (arg0->mRepeatTimer10 < 0.0f)
+        {
+            arg0->mRepeat20 = arg0->mButtons18;
+            arg0->mRepeatTimer10 = arg0->mRepeatDelay0C;
+        }
+    }
+    else
+    {
+        arg0->mRepeatTimer10 = 2.0f * arg0->mRepeatDelay0C;
+    }
+    arg0->mTimerAC -= fparg0;
+    if (arg0->mTimerAC < 0.0f)
+    {
+        arg0->mTimerAC = 0.0f;
+    }
+}
+
+#ifdef NON_MATCHING
+// 38/59 diffs: loop pointer hoisting (mAxes5C base) and float regalloc
+void func_001BC1C0(Pad1BBF28 *arg0)
+{
+    arg0->mRepeatDelay0C = 4.0f / 30.0f;
+    arg0->mRepeatTimer10 = 8.0f / 30.0f;
+    arg0->mFlags04 = 0;
+    arg0->mPrevButtons14 = 0;
+    arg0->mButtons18 = 0;
+    arg0->mPressed1C = 0;
+    arg0->mRepeat20 = 0;
+    arg0->mHistOr24 = 0;
+    *(int *)((char *)arg0 + 0xB4) = 0;
+    arg0->mHistIdx90 = 0;
+    for (u32 i = 0; i < 6; i++)
+    {
+        arg0->mHist94[i] = 0;
+    }
+    for (int i = 0xB; i >= 0; i--)
+    {
+        arg0->mArr2C[i] = 0.0f;
+    }
+    for (int i = 0; i < 2; i++)
+    {
+        for (int j = 0; j < 2; j++)
+        {
+            f32 *p = &arg0->mAxes5C[i][j].prev;
+            for (int k = 2; k >= 0; k--)
+            {
+                p[k] = 0.0f;
+            }
+        }
+    }
+    *(int *)((char *)arg0 + 0xB0) = 0;
+    arg0->mTimerAC = 0.0f;
+}
+#endif
+
+int func_001BEB60(int);
+void *func_001BE268(int, int *);
+void func_001BF288(u32 *);
+void func_001BDEB0(int, int, void *, int);
+void MemFree1BD978(void *);
+void func_001BE460(int, int);
+void func_001BF0C0(int, int);
+
+#ifdef NON_MATCHING
+// 0x001B9468: 49/70 diffs; &sp400 hoisted before func_001BE268 and nop after lw $a3.
+void func_001B9468(int arg0, int arg1, const char *arg2, const char *arg3)
+{
+    char sp0[0x400];
+    int sp400;
+    int temp_v0 = func_001BEB60(8);
+    if (temp_v0 != 0)
+    {
+        int **var_s1 = (int **)(arg0 + 0xC);
+        int var_s2 = 0;
+        do
+        {
+            if (*var_s1 != 0)
+            {
+                **var_s1 = var_s2;
+                void *v0_3 = func_001BE268((int)*var_s1, &sp400);
+                if (v0_3 != 0)
+                {
+                    if (arg1 != 0)
+                    {
+                        func_001BF288((u32 *)v0_3);
+                    }
+                    func_001BDEB0(temp_v0, var_s2, v0_3, sp400);
+                    MemFree1BD978(v0_3);
+                }
+            }
+            var_s2++;
+            var_s1++;
+        } while (var_s2 < 0x11);
+        strcpy(sp0, arg2);
+        StrCat151D70(sp0, arg3);
+        if (arg1 != 0)
+        {
+            func_001BE460(temp_v0, (int)sp0);
+        }
+        else
+        {
+            func_001BF0C0(temp_v0, (int)sp0);
+        }
+        ((AssetTable1BEC48 *)temp_v0)->Destroy1BEC48();
+    }
+}
+#endif
+
+struct SjisRange1BAE08
+{
+    u16 base;
+    u16 offset;
+};
+
+extern SjisRange1BAE08 data_0027B4D0[];
+extern u16 data_0027B4E0[];
+
+#ifdef NON_MATCHING
+void func_001BAE08(u8 *arg0, s8 *arg1)
+{
+    int a5 = 0x30;
+    while (*arg0 != 0)
+    {
+        int v1 = 0;
+        u8 a2 = *arg0++;
+        if ((u32)(a2 - 0x20) < 0x10U)
+        {
+            v1 = 1;
+        }
+        else if ((u32)(a2 - 0x30) < 0xAU)
+        {
+            a5 = 0;
+        }
+        else if ((u32)(a2 - 0x3A) < 7U)
+        {
+            v1 = 0xB;
+        }
+        else if ((u32)(a2 - 0x41) < 0x1AU)
+        {
+            a5 = 1;
+        }
+        else if ((u32)(a2 - 0x5B) < 6U)
+        {
+            v1 = 0x25;
+        }
+        else if ((u32)(a2 - 0x61) < 0x1AU)
+        {
+            a5 = 2;
+        }
+        else
+        {
+            v1 = 0x3F;
+            if ((u32)(a2 - 0x7B) >= 4U)
+            {
+                v1 = 1;
+                a2 = 0x20;
+            }
+        }
+        int sjis;
+        if (v1 != 0)
+        {
+            sjis = data_0027B4E0[a2 - (v1 + 0x1F)];
+        }
+        else
+        {
+            sjis = data_0027B4D0[a5].base + a2 - data_0027B4D0[a5].offset;
+        }
+        *arg1++ = (s8)((u32)sjis >> 8);
+        *arg1++ = (s8)sjis;
+    }
+    arg1[0] = 0;
+    arg1[1] = 0;
+}
+#endif
+
+int func_001BBEB0(s8 *arg0, u8 *arg1)
+{
+    int a3 = 0;
+    s8 *v1 = arg0;
+    while (*v1 != 0 && *v1 != ':')
+    {
+        v1++;
+    }
+    if (*v1 == ':')
+    {
+        do
+        {
+            *arg1++ = (u8)*arg0++;
+        } while (*arg0 != ':');
+        arg1[0] = (u8)*arg0;
+        a3 = 1;
+        arg1[1] = 0;
+    }
+    return a3;
+}
+
+struct UnkEntry1B9278
+{
+    Mat4x4f m0;
+    Vec4f m40;
+};
+
+#ifdef NON_MATCHING
+void func_001B9278(void *arg0Void, UnkEntry1B9278 *arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    u16 v1 = *(u16 *)(arg0 + 2);
+    *(u16 *)(arg0 + 2) = v1 + 1;
+    UnkEntry1B9278 *v0 = (UnkEntry1B9278 *)(arg0 + v1 * 0x50 + 0x10);
+    *v0 = *arg1;
+}
+#endif
+
+void *func_001B91F8(int arg0)
+{
+    void *v0 = func_001BD558((arg0 - 1) * 0x50 + 0x60, 4);
+    if (v0 != 0)
+    {
+        *(s16 *)((char *)v0 + 0) = (s16)arg0;
+        *(s16 *)((char *)v0 + 2) = 0;
+    }
+    return v0;
+}

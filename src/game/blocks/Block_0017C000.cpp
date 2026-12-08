@@ -76,3 +76,154 @@ void func_0017FDD0(char *arg0, char *arg1)
     func_00185918__FPv(*(void **)(arg1 + 0x500));
 }
 #endif
+
+extern "C" {
+void Action1B88F0__9AnimModel(void *);
+void Action1B8908__9AnimModel(void *);
+void SetField54__9AnimModelf(void *, f32);
+}
+
+#ifdef NON_MATCHING
+// 0x0017FBF8, 0x0017FA90: same fabsf(target - angle) loop as 0x0017F578; float reg/sched diffs.
+void func_0017FBF8(void *arg0Void, void *arg1Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    Action1B88F0__9AnimModel(*(void **)(arg1 + 0x1A0));
+    Action1B8908__9AnimModel(*(void **)(arg1 + 0x1A0));
+    SetField54__9AnimModelf(*(void **)(arg1 + 0x1A0), 1.0f);
+    *(int *)(arg0 + 4) &= 0xC7FFFFFF;
+    *(int *)(arg1 + 0x18) &= ~0x180;
+    *(int *)(arg1 + 0x5E0) = 0;
+    *(int *)(*(char **)(arg1 + 0x1CC) + 4) &= ~7;
+    if (*(int *)(arg1 + 0x518) != 0)
+    {
+        f32 target = *(f32 *)(arg1 + 0x98);
+        f32 f1 = *(f32 *)(arg1 + 0x510);
+        int s0 = 0;
+        while (__builtin_fabsf(target - f1) >= 2.6179938f)
+        {
+            s0 = -1;
+            if (f1 < target)
+            {
+                s0 = 1;
+            }
+            (*(int *)(*(char **)(arg1 + 0x500) + 0x298))++;
+            if (target - *(f32 *)(arg1 + 0x510) >= 0.0f)
+            {
+                f1 = *(f32 *)(arg1 + 0x510) + 3.1415927f;
+            }
+            else
+            {
+                f1 = *(f32 *)(arg1 + 0x510) + -3.1415927f;
+            }
+            *(f32 *)(arg1 + 0x510) = f1;
+        }
+        if (s0 != 0)
+        {
+            int v0 = *(int *)(arg1 + 0x514);
+            if (v0 != 0 && v0 != s0)
+            {
+                ((UnkObj186040 *)*(void **)(arg1 + 0x500))->Method186040();
+            }
+            *(int *)(arg1 + 0x514) = s0;
+        }
+    }
+}
+
+void func_0017FA90(void *arg0Void, void *arg1Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    *(int *)(arg0 + 4) &= 0xC7FFFFFF;
+    *(int *)(arg0 + 4) &= ~0x800000;
+    Action1B88F0__9AnimModel(*(void **)(arg1 + 0x1A0));
+    Action1B8908__9AnimModel(*(void **)(arg1 + 0x1A0));
+    *(int *)(arg1 + 0x620) = 0;
+    *(f32 *)(arg1 + 0x624) = 1.0f;
+    SetField54__9AnimModelf(*(void **)(arg1 + 0x1A0), 1.0f);
+    if (*(int *)(arg1 + 0x518) != 0)
+    {
+        f32 f1 = *(f32 *)(arg1 + 0x510);
+        int s1 = 0;
+        if (__builtin_fabsf(*(f32 *)(arg1 + 0x98) - f1) >= 2.6179938f)
+        {
+            do
+            {
+                s1 = -1;
+                if (f1 < *(f32 *)(arg1 + 0x98))
+                {
+                    s1 = 1;
+                }
+                (*(int *)(*(char **)(arg1 + 0x500) + 0x298))++;
+                f32 t = *(f32 *)(arg1 + 0x510);
+                if (!((*(f32 *)(arg1 + 0x98) - t) >= 0.0f))
+                {
+                    f1 = t + -3.1415927f;
+                }
+                else
+                {
+                    f1 = t + 3.1415927f;
+                }
+                *(f32 *)(arg1 + 0x510) = f1;
+            } while (__builtin_fabsf(*(f32 *)(arg1 + 0x98) - f1) >= 2.6179938f);
+        }
+        if (s1 != 0)
+        {
+            int v0 = *(int *)(arg1 + 0x514);
+            if (v0 != 0 && v0 != s1)
+            {
+                ((UnkObj186040 *)*(void **)(arg1 + 0x500))->Method186040();
+            }
+            *(int *)(arg1 + 0x514) = s1;
+        }
+    }
+}
+#endif
+
+extern "C" {
+int GetTrickScore1259C8__Fi(int);
+void *GetTrickSeq1258F8__Fi(int);
+int func_001850D0__FPvP11UnkTrickSeq(void *, void *);
+int GetTrickSequenceLastStep125910__Fi(int);
+}
+
+s8 func_0017F3F0(void *arg0Void, s8 *arg1, int *arg2)
+{
+    char *arg0 = (char *)arg0Void;
+    s8 var_s4 = -1;
+    int var_s1 = 0;
+    s8 *var_s0 = arg1;
+    do
+    {
+        s8 t = *var_s0;
+        if (t >= 0)
+        {
+            if (GetTrickScore1259C8__Fi(t) != 0)
+            {
+                int v1 = 0;
+                if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
+                {
+                    v1 = 1;
+                }
+                if (v1 == 0)
+                {
+                    goto next;
+                }
+            }
+            if (func_001850D0__FPvP11UnkTrickSeq(*(void **)(arg0 + 0x20C), GetTrickSeq1258F8__Fi(var_s1)) != 0)
+            {
+                var_s4 = *var_s0;
+                if (arg2 != 0)
+                {
+                    *arg2 = GetTrickSequenceLastStep125910__Fi(var_s1);
+                }
+                break;
+            }
+        }
+    next:
+        var_s1++;
+        var_s0++;
+    } while (var_s1 < 0x4E);
+    return var_s4;
+}

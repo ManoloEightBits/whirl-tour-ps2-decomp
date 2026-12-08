@@ -433,3 +433,127 @@ int UpdateDialog130760(void *arg0Void, FEPad *arg1Void, int arg2)
     return var_v0;
 }
 #endif
+
+struct UnkObj12F2A8;
+struct Player
+{
+    int func_00123208(); // 0x00123208
+};
+
+const char *GetCharacterName155EF0(int); // 0x00155EF0
+int GetPlayerPad155F98(int);            // 0x00155F98
+int Action182F88(int);                   // 0x001264F0
+int func_00184F38(void *, void *, void *, int); // 0x00184F38
+Player *func_00122790(int, void *, void *, void *, int, int, int, int, int, int, UnkObj125CD8 *, int); // 0x00122790
+void func_0012F2A8(UnkObj12F2A8 *, int, int); // 0x0012F2A8
+void func_00122EC8(Player *);          // 0x00122EC8
+void func_001982D0(int, int);            // 0x001982D0
+
+void func_001311B0(char *arg0, int arg1)
+{
+    char sp20[0x520];
+    char sp540[0x520];
+
+    char *p8 = *(char **)(arg0 + 8);
+    int *def = FindPickupDef(GetCharacterName155EF0(arg1));
+    if (def != 0)
+    {
+        int r = Action182F88(def[0x48 / 4]);
+        if (r != 0 && func_00184F38(sp20, sp540, def, arg1) != 0)
+        {
+            int pos;
+            if (gGameCtx262250->mMode00 == 5)
+            {
+                pos = *(int *)p8 + 0xD54;
+            }
+            else
+            {
+                pos = *(int *)p8 + ((arg1 != 0) ? 0xD64 : 0xD54);
+            }
+            int pad = GetPlayerPad155F98(arg1);
+            int v2b0 = gGameCtx262250->mArr2B0[arg1];
+            int v2e4 = gGameCtx262250->mArr2E4[arg1];
+            UnkObj125CD8 *v334 = gGameCtx262250->mObjs334[arg1];
+            Player *pl = func_00122790(
+                arg1, sp20, sp540, def, r, pos,
+                pad, *(int *)(arg0 + 0x10),
+                v2b0, v2e4, v334, 0);
+            if (pl != 0)
+            {
+                func_0012F2A8(*(UnkObj12F2A8 **)(arg0 + 0x14), (int)pl, 0);
+                func_00122EC8(pl);
+                func_001982D0(*(int *)(p8 + 0x1C), pl->func_00123208());
+            }
+        }
+    }
+}
+
+int func_00155BB8();
+int func_00155768();
+void func_00155690();
+void func_001532C8();
+extern "C" {
+int GetField98__12UnkObj12F188(void *);
+int Method12F1E0__12UnkObj12F1E0i(void *, int);
+void *Method12F248__12UnkObj12F248i(void *, int);
+f32 Action17F728__6Player(void *);
+int GetScooterField6C__6Player(void *);
+int GetScooterField500__6Player(void *);
+void func_00185C78__FP12UnkObj185C78T0(int, int);
+f32 Method1BDCE8__12UnkObj1BDCE8(void *);
+void func_001534B0(int, f32);
+void func_00186228(int);
+}
+
+void func_001326E0(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    if (func_00155BB8() != 0)
+    {
+        int s3 = 0;
+        int s4 = 0;
+        for (int i = 0; i < GetField98__12UnkObj12F188(*(void **)(arg0 + 0x14)); i++)
+        {
+            if (Method12F1E0__12UnkObj12F1E0i(*(void **)(arg0 + 0x14), i) == 0)
+            {
+                void *v0 = Method12F248__12UnkObj12F248i(*(void **)(arg0 + 0x14), i);
+                Action17F728__6Player(v0);
+                s3 = (GetScooterField6C__6Player(v0) >= s3) ? GetScooterField6C__6Player(v0) : s3;
+                if (s4 != 0)
+                {
+                    func_00185C78__FP12UnkObj185C78T0(s4, GetScooterField500__6Player(v0));
+                }
+                else
+                {
+                    s4 = GetScooterField500__6Player(v0);
+                }
+            }
+        }
+        if ((gGameCtx262250->mField18 == 2 && func_00155768() != 0) || gGameCtx262250->mField18 == 0)
+        {
+            func_001534B0(s3, Method1BDCE8__12UnkObj1BDCE8(arg0 + 0x20));
+            if (gGameCtx262250->mField18 == 2)
+            {
+                char *p28 = *(char **)(arg0 + 0x28);
+                if (p28 != 0 && *(int *)(p28 + 4) < s3)
+                {
+                    func_00155690();
+                    *(int *)(arg0 + 0x118) = 1;
+                }
+            }
+        }
+        if (gGameCtx262250->mLevel14 == 7 && gGameCtx262250->mField18 == 0 &&
+            (gGameCtx262250->mMode00 == 0 || gGameCtx262250->mMode00 == 3))
+        {
+            char *p28 = *(char **)(arg0 + 0x28);
+            if (p28 != 0 && *(int *)p28 < s3)
+            {
+                func_001532C8();
+            }
+        }
+        if (s4 != 0)
+        {
+            func_00186228(s4);
+        }
+    }
+}

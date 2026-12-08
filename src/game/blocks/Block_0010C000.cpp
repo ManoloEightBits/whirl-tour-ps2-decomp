@@ -174,3 +174,113 @@ void Nop10E240()
 void Nop10E440()
 {
 }
+
+void func_0010E120(char *arg0)
+{
+    struct Obj10E120
+    {
+        int m00;
+        int m04[2];
+        int m0C;
+        f32 m10;
+        f32 m14;
+        f32 m18;
+        f32 m1C;
+        f32 m20;
+        int m24[3];
+        int m30[3];
+        int m3C;
+        int m40[2];
+        int m48;
+        int m4C[3];
+        int m58;
+        f32 m5C;
+        f32 m60;
+        f32 m64;
+        f32 m68;
+        f32 m6C;
+    };
+    Obj10E120 *o = (Obj10E120 *)arg0;
+    o->m00 = 0;
+    for (u8 i = 0; i < 2; i++)
+    {
+        o->m04[i] = 0;
+    }
+    o->m10 = 20.0f;
+    o->m18 = 5.0f;
+    o->m0C = 0;
+    o->m14 = 1.0f;
+    o->m1C = 1.0f;
+    o->m20 = 1.0f;
+    for (u8 i = 0; i < 3; i++)
+    {
+        o->m24[i] = 0;
+        o->m30[i] = 0;
+    }
+    for (u8 i = 0; i < 2; i++)
+    {
+        o->m40[i] = 0;
+    }
+    int *p4C = o->m4C;
+    o->m3C = 0;
+    o->m48 = -1;
+    o->m58 = 0;
+    p4C[0] = 0;
+    p4C[1] = 0;
+    p4C[2] = 0;
+    o->m5C = 1.0f;
+    o->m60 = 1.0f;
+    o->m64 = 1.5f;
+    o->m68 = 1.5f;
+    o->m6C = 0.5f;
+}
+
+extern "C" char *strcpy(char *, const char *);
+int atoi(int);
+extern "C" int sprintf(char *, const char *, ...);
+extern "C" void func_001B5F18(int, const char *);
+extern char data_00281930[];
+extern char data_00281948[];
+
+#ifdef NON_MATCHING
+void func_0010C108(int arg0, const char *arg1, void *arg2Void)
+{
+    char *arg2 = (char *)arg2Void;
+    char sp0[256];
+    char sp100[256];
+    char *s0 = strcpy(sp100, arg1);
+    while (*s0 != 0 && atoi((int)s0) == 0)
+    {
+        s0++;
+    }
+    int v0 = atoi((int)s0);
+    u32 s0u = (u32)(v0 - 1);
+    if (s0u < 0x20U)
+    {
+        sprintf(sp0, data_00281930, v0);
+        *(u32 *)(arg2 + 0x20) |= 0x02000000;
+        *(int *)(arg2 + 0xCC) = 1 << s0u;
+    }
+    else
+    {
+        sprintf(sp0, data_00281948, v0);
+        *(int *)(arg2 + 0xCC) = 0;
+        *(u32 *)(arg2 + 0x20) &= 0xFDFFFFFF;
+    }
+    func_001B5F18(arg0, sp0);
+}
+#endif
+
+extern "C" void func_0014FB08__FP6EnvObjP9UnkObjDefi(void *, int, int);
+extern "C" void func_0010E618(void *, void *, int, int, int, int, f32);
+
+void *func_0010FED0(void *arg0Void, int arg1, int arg2, int arg3)
+{
+    char *arg0 = (char *)arg0Void;
+    func_0014FB08__FP6EnvObjP9UnkObjDefi(arg0, 0, 0);
+    *(int *)(arg0 + 0xE4) = 0;
+    char sp0[0x40];
+    func_001B38D0(sp0);
+    func_0010E618(arg0, sp0, arg1, arg2, arg3, 0x07DEE97C, 0.0f);
+    return arg0;
+}

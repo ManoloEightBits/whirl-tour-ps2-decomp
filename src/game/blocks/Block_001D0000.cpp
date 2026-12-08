@@ -343,3 +343,92 @@ int func_001D17F8(UnkObj1D17F8 *arg0)
         return arg0->mSub08->Virt3();
     return arg0->mField9C;
 }
+
+extern "C" void (*data_002BCAB0[4][4])();
+extern "C" void data_001CFF08();
+extern "C" void data_001D01E8();
+extern "C" void data_001D0408();
+extern "C" void data_001D0A48();
+extern "C" void data_001D0AA0();
+extern "C" void data_001D0AF8();
+extern "C" void data_001D0B50();
+extern "C" void data_001D0BA0();
+
+void func_001D0808()
+{
+    for (int i = 0; i < 4; i++)
+    {
+        for (int j = 0; j < 4; j++)
+        {
+            data_002BCAB0[i][j] = data_001D0BA0;
+        }
+    }
+    data_002BCAB0[0][0] = data_001CFF08;
+    data_002BCAB0[0][1] = data_001CFF08;
+    data_002BCAB0[0][2] = data_001CFF08;
+    data_002BCAB0[0][3] = data_001D0A48;
+    data_002BCAB0[1][0] = data_001D0B50;
+    data_002BCAB0[1][1] = data_001CFF08;
+    data_002BCAB0[1][2] = data_001D0BA0;
+    data_002BCAB0[1][3] = data_001D0AA0;
+    data_002BCAB0[2][0] = data_001D0B50;
+    data_002BCAB0[2][1] = data_001D0BA0;
+    data_002BCAB0[2][2] = data_001CFF08;
+    data_002BCAB0[2][3] = data_001D0AF8;
+    data_002BCAB0[3][0] = data_001D01E8;
+    data_002BCAB0[3][1] = data_001D01E8;
+    data_002BCAB0[3][2] = data_001D01E8;
+    data_002BCAB0[3][3] = data_001D0408;
+}
+
+extern "C" void func_001CB310__FPvP12UnkObj1CB310(void *, void *);
+extern "C" void func_001C8020(void *, void *);
+
+struct UnkChild1D12D0
+{
+    int pad00;
+    virtual void D0();
+    virtual void D1();
+    virtual void D2();
+    virtual void D3();
+    virtual void D4();
+    virtual void Notify(int);
+};
+
+struct UnkBase1D12D0
+{
+    virtual void D0();
+    virtual void D1();
+    virtual void D2();
+    virtual void UpdateCount(int);
+};
+
+#ifdef NON_MATCHING
+void func_001D12D0(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    u16 s3 = *(u16 *)(arg0 + 0x96);
+    for (int i = (int)s3 - 1; i >= 0; i--)
+    {
+        UnkChild1D12D0 *a2 = (*(UnkChild1D12D0 ***)(arg0 + 0x98))[i];
+        if (a2 != 0)
+            a2->Notify(3);
+    }
+    ((UnkBase1D12D0 *)(arg0 + 0x80))->UpdateCount(-(int)s3);
+    void *a0 = *(void **)(arg0 + 0x98);
+    if (a0 != (void *)(arg0 + 0x9C))
+    {
+        if (a0 != 0)
+        {
+            ActionFree20A0E8(a0);
+            *(void **)(arg0 + 0x98) = 0;
+        }
+        *(u16 *)(arg0 + 0x94) = 0;
+    }
+    *(u16 *)(arg0 + 0x96) = 0;
+    void *s0_2 = *(void **)(*(char **)(*(char **)(arg0 + 0x28) + 0x14) + 0x10);
+    func_001CB310__FPvP12UnkObj1CB310(s0_2, arg0);
+    func_001C8020(s0_2, arg0);
+    *(u64 *)(arg0 + 0x10) &= ~((u64)0x3000 << 32);
+}
+#endif

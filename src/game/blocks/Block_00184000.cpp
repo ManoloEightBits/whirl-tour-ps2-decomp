@@ -761,3 +761,137 @@ void func_00187650(UnkObj187650 *arg0, int arg1)
     arg0->mHead10 = (arg0->mHead10 + 1) % 20;
 }
 #endif
+
+void *func_00185650(int arg0, int arg1, f32 fparg0)
+{
+    char *p = (char *)MemAlloc1BD958(0x54);
+    if (p != 0)
+    {
+        *(int *)(p + 0) = arg0;
+        *(f32 *)(p + 4) = fparg0;
+        *(int *)(p + 8) = arg1;
+        *(int *)(p + 0xC) = 0;
+        *(int *)(p + 0x10) = 0;
+        *(int **)(p + 0x14) = (int *)MemAlloc1BD958(arg1 * 4);
+        *(f32 **)(p + 0x18) = (f32 *)MemAlloc1BD958(*(int *)(p + 8) * 4);
+        *(int **)(p + 0x1C) = (int *)MemAlloc1BD958(*(int *)(p + 8) * 4);
+        *(f32 **)(p + 0x20) = (f32 *)MemAlloc1BD958(*(int *)(p + 8) * 4);
+        *(int *)(p + 0x24) = 0;
+        *(int *)(p + 0xC) = 0;
+        *(int *)(p + 0x10) = 0;
+        for (int i = 0; i < *(int *)(p + 8); i++)
+        {
+            (*(int **)(p + 0x14))[i] = 0;
+            (*(f32 **)(p + 0x18))[i] = 1.0f;
+            (*(int **)(p + 0x1C))[i] = 0;
+            (*(f32 **)(p + 0x20))[i] = 1.0f;
+        }
+        *(int *)(p + 0x28) = 0;
+    }
+    return p;
+}
+
+void func_00187888(char *arg0, f32 dt)
+{
+    switch (*(int *)arg0)
+    {
+    case 0:
+        break;
+    case 1:
+        *(f32 *)(arg0 + 0x20) += dt * 5.0f;
+        if (*(f32 *)(arg0 + 0x20) >= 1.0f)
+        {
+            *(f32 *)(arg0 + 0x20) = 1.0f;
+            if (*(int *)(arg0 + 0xC) != 0)
+            {
+                *(f32 *)(arg0 + 0x24) = 0.0f;
+                *(int *)arg0 = 3;
+            }
+            else
+            {
+                *(int *)arg0 = 2;
+                *(f32 *)(arg0 + 0x24) = 2.0f;
+            }
+        }
+        break;
+    case 2:
+        *(f32 *)(arg0 + 0x24) -= dt;
+        if (*(f32 *)(arg0 + 0x24) <= 0.0f)
+        {
+            *(f32 *)(arg0 + 0x24) = 0.0f;
+            *(int *)arg0 = 4;
+        }
+        break;
+    case 3:
+        *(f32 *)(arg0 + 0x24) += dt * 10.0f;
+        if (*(f32 *)(arg0 + 0x24) >= 1.0f)
+        {
+            *(f32 *)(arg0 + 0x24) = 0.0f;
+            *(int *)(arg0 + 0xC) -= 1;
+        }
+        *(int *)(arg0 + 8) = *(int *)(arg0 + 0xC);
+        if (*(int *)(arg0 + 8) == 0)
+        {
+            *(int *)arg0 = 4;
+        }
+        break;
+    case 4:
+        *(f32 *)(arg0 + 0x20) -= dt * 5.0f;
+        if (*(f32 *)(arg0 + 0x20) <= 0.0f)
+        {
+            *(f32 *)(arg0 + 0x20) = 0.0f;
+            *(int *)arg0 = 0;
+        }
+        break;
+    }
+}
+
+struct Entry2635E8
+{
+    char mKey00[0x40]; // 0x00
+    u16 mId40;         // 0x40
+    u16 mPad42;        // 0x42
+};
+
+extern Entry2635E8 data_002635E8[];
+const char *func_00151D40(u16); // 0x00151D40
+
+#ifdef NON_MATCHING
+// 47/50 diffs: GCC strength-reduces i into p pointer (-0x80 vs -0x50 stack)
+void func_001842E0(char *arg0, int arg1, int arg2, int arg3, const char *arg4, int arg5, int arg6)
+{
+    *(int *)(arg0 + 0) = arg1;
+    *(int *)(arg0 + 4) = arg2;
+    *(int *)(arg0 + 0xC) = arg3;
+    *(int *)(arg0 + 0x110) = arg5;
+    *(int *)(arg0 + 0x114) = arg6;
+    *(int *)(arg0 + 8) = 0;
+
+    Entry2635E8 *p = data_002635E8;
+    for (u32 i = 0; i < 0x75U; i++, p++)
+    {
+        if (strcmp(arg4, p->mKey00) == 0)
+        {
+            strncpy(arg0 + 0x10, func_00151D40(data_002635E8[i].mId40), 0x100);
+            goto done;
+        }
+    }
+    strncpy(arg0 + 0x10, arg4, 0x100);
+done:
+    arg0[0x10F] = 0;
+}
+#endif
+
+extern "C" int printf(const char *, ...);
+extern char data_002A5070[];
+extern char data_002A5078[];
+
+void func_001857A8(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    for (int i = 0; i < *(int *)(arg0 + 8); i++)
+    {
+        printf(data_002A5070, (*(int **)(arg0 + 0x14))[i]);
+    }
+    printf(data_002A5078);
+}

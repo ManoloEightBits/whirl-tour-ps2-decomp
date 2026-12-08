@@ -252,12 +252,11 @@ struct UnkObj1EA488
 };
 
 #ifdef NON_MATCHING
-// 0x001EA488: still differs from the game.
+// 0x001EA488: 6/77 diffs ($v0/$v1 in loop bound checks).
 void func_001EA488(UnkObj1EA488 *arg0)
 {
-    int i;
-    int j;
     printf("b_vals ");
+    int i;
     for (i = 0; i < arg0->mCount3C; i++)
     {
         printf("%.4f ", arg0->mB14[i]);
@@ -266,7 +265,7 @@ void func_001EA488(UnkObj1EA488 *arg0)
     printf("matrix:\n");
     for (i = 0; i < arg0->mCount3C; i++)
     {
-        for (j = 0; j < arg0->mCount3C; j++)
+        for (int j = 0; j < arg0->mCount3C; j++)
         {
             printf("%.4f ", arg0->mA10[i * arg0->mStride40 + j]);
         }
@@ -342,3 +341,125 @@ void func_001E9BD0(UnkObj1E9CF0 *arg0, f32 *arg1, f32 *arg2)
     for (int j = 0; j < arg0->mCols04; j++)
         arg2[j] = arg0->mVec10[j];
 }
+
+extern "C" {
+void func_001EA3E0__FP12UnkObj1EA3E0ii(void *, int, int);
+int func_001E8B50(void *, int);
+}
+
+void func_001EA2E0(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    for (int i = 0; i < *(int *)(arg0 + 0x44); i++)
+    {
+        int idx = (*(int **)(arg0 + 0x34))[i];
+        f32 *arr = *(f32 **)(arg0 + 0x1C);
+        if (arr[idx] < *(f32 *)arg0)
+        {
+            arr[idx] = 0.0f;
+            func_001EA3E0__FP12UnkObj1EA3E0ii(arg0, i, *(int *)(arg0 + 0x44) - 1);
+            (*(int *)(arg0 + 0x44))--;
+            if (*(int *)(arg0 + 0x68) == 0)
+            {
+                if (func_001E8B50(arg0 + 0x6C, i) != 1)
+                {
+                    *(int *)(arg0 + 0x68) = 2;
+                }
+            }
+            else
+            {
+                (*(int *)(arg0 + 0x94))--;
+            }
+            i--;
+        }
+    }
+}
+
+extern char data_002AB110[];
+extern char data_002AA988[];
+extern char data_002AB140[];
+extern char data_002AAA48[];
+
+#ifdef NON_MATCHING
+void func_001EB118(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    printf(data_002AB110);
+    for (int i = 0; i < *(int *)(arg0 + 0x28); i++)
+    {
+        for (int j = 0; j < *(int *)(arg0 + 0x28); j++)
+        {
+            printf(data_002AA988, (double)((f32 *)*(void **)(arg0 + 4))[i * *(int *)(arg0 + 0x24) + j]);
+        }
+        printf(data_002AB140);
+        for (int j = 0; j < *(int *)(arg0 + 0x28); j++)
+        {
+            printf(data_002AA988, (double)((f32 *)*(void **)(arg0 + 8))[i * *(int *)(arg0 + 0x24) + j]);
+        }
+        printf(data_002AAA48);
+    }
+}
+#endif
+
+int func_001E98D8(void *arg0Void, int arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    f32 f2 = 0.0f;
+    f32 *v1 = (f32 *)(*(char **)(arg0 + 0xC) + *(int *)(arg0 + 8) * arg1 * 4);
+    int a3 = *(int *)(arg0 + 4);
+    if (a3 > 0)
+    {
+        f32 *a2 = *(f32 **)(arg0 + 0x14);
+        int v0 = a3;
+        do
+        {
+            f2 += (*a2++) * (*v1++);
+            v0--;
+        } while (v0 != 0);
+    }
+    f32 f1 = ((f32 *)*(void **)(arg0 + 0x10))[arg1];
+    if (f1 <= f2 + fabsf(f1 * 0.00001f))
+        return 1;
+    return 0;
+}
+
+struct UnkElem1EB340
+{
+    char pad00[0xC];
+    void *obj; // 0x0C
+};
+
+struct UnkSub1EB340
+{
+    int pad00;
+    virtual void D0();
+    virtual void D1();
+    virtual void Notify(void *);
+};
+
+#ifdef NON_MATCHING
+void func_001EB340(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    while (*(u16 *)(arg0 + 0x30) != 0)
+    {
+        UnkElem1EB340 *arr = *(UnkElem1EB340 **)(arg0 + 0x24);
+        UnkSub1EB340 *a3 = (UnkSub1EB340 *)arr[*(s16 *)(arg0 + 0x2E)].obj;
+        a3->Notify(arg0);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+void func_001EAE50(void *arg0Void, int arg1, int arg2)
+{
+    char *arg0 = (char *)arg0Void;
+    for (int i = 0; i < *(int *)(arg0 + 0x28); i++)
+    {
+        f32 *a = (f32 *)(*(char **)(arg0 + 4) + (i * *(int *)(arg0 + 0x24) + arg1) * 4);
+        f32 tmp = *a;
+        *a = *(f32 *)(*(char **)(arg0 + 4) + (i * *(int *)(arg0 + 0x24) + arg2) * 4);
+        *(f32 *)(*(char **)(arg0 + 4) + (i * *(int *)(arg0 + 0x24) + arg2) * 4) = tmp;
+    }
+}
+#endif

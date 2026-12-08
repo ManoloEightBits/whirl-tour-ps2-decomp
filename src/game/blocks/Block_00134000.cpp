@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/libc.h"
 
 struct UnkObj136FD8
 {
@@ -889,3 +890,242 @@ void func_00135C50(UnkObj135C50 *arg0)
     func_0014FD78(arg0->mObj08->mField38);
     func_00150278(arg0->mObj08->mField34);
 }
+
+int func_00126068();
+int func_001260A0();
+void func_001360F8(void *);
+void func_00136A68(void *);
+extern "C" void *func_001BC9D0__FPvi(int, int);
+
+#ifdef NON_MATCHING
+// 60/182 diffs: case 1 s3->f8 scheduling, case 3->5 branch/nop, case 5 bitfield temp & nop scheduling
+void func_00136628(char *arg0, char *arg1)
+{
+    switch (*(u32 *)(arg1 + 8))
+    {
+    case 0:
+        *(u32 *)(arg1 + 8) = 1;
+        break;
+    case 1:
+    {
+        if (strlen(*(char **)arg1 + 0xA4) != 0)
+        {
+            QueueAssetLoad125FA8(0, *(char **)arg1 + 0xA4, 0, 0);
+        }
+        u32 i;
+        for (i = 0; i < *(u32 *)(*(char **)arg1 + 0xC4); i++)
+        {
+            QueueAssetLoad125FA8(0, *(char **)arg1 + 0xC8 + i * 0x20, 0, 0);
+        }
+        for (i = 0; i < (u32)*(int *)(*(char **)arg1 + 0x148); i++)
+        {
+            QueueAssetLoad125FA8(0, *(char **)arg1 + 0x14C + i * 0x20, 0, 0);
+        }
+        void (*cb)(int, char *) = *(void (**)(int, char *))(*(char **)arg1 + 0x18D0);
+        if (cb != 0)
+        {
+            cb(*(int *)(arg1 + 0x6C), arg1);
+        }
+        for (i = 0; i < *(u32 *)(*(char **)arg1 + 0x94C); i++)
+        {
+            QueueAssetLoad125FA8(0, *(char **)arg1 + 0x950 + i * 0x20, 0, 0);
+        }
+        struct Sub40 { f32 f0; int f4; f32 f8; f32 fC; int f10; f32 f14; } *s3 = (Sub40 *)(arg1 + 0x40);
+        s3->f0 = 1.5f;
+        s3->f4 = 0;
+        s3->f10 = 0;
+        s3->fC = -1.0f;
+        s3->f14 = 1.5f;
+        s3->f8 = 1.5f;
+        *(int *)(arg1 + 0x5C) = func_00126068();
+        *(int *)(arg1 + 0x60) = func_001260A0();
+        *(u32 *)(arg1 + 8) = 2;
+        break;
+    }
+    case 2:
+        func_00136C20((int)arg1, *(f32 *)(arg0 + 0x1C));
+        func_001360F8(arg1);
+        if (func_00126068() == 0)
+        {
+            *(u32 *)(arg1 + 8) = 3;
+        }
+        break;
+    case 3:
+    {
+        func_00136A68(arg1);
+        int a0 = *(int *)(*(char **)arg1 + 0x18D8);
+        if (a0 != 0)
+        {
+            *(char **)((char *)func_001BC9D0__FPvi(a0, 0) + 0x14) = arg1;
+        }
+        *(u32 *)(arg1 + 8) = 5;
+        break;
+    }
+    case 5:
+        if (*(int *)(arg1 + 4) & 0x40000000)
+        {
+            *(int *)(arg1 + 4) = (*(int *)(arg1 + 4) & 0xFFFFFF) | 0x10000000;
+            func_00136DC0((UnkObj136EC0 *)arg1);
+            *(u32 *)(arg1 + 8) = 3;
+        }
+        if (*(int *)(arg1 + 4) & 0x20000000)
+        {
+            *(int *)(arg0 + 0x24) |= 1;
+        }
+        if (*(int *)(arg0 + 0x24) & 1)
+        {
+            char *p10 = *(char **)(arg0 + 0x10);
+            if (*(int *)(arg0 + 0x24) & 2)
+            {
+                if (p10 != 0)
+                {
+                    *(int *)(p10 + 0x24) |= *(int *)(arg0 + 0x24);
+                    *(int *)(*(char **)(arg0 + 0x10) + 0x28) = *(int *)(arg0 + 0x28);
+                }
+            }
+            else if (p10 != 0)
+            {
+                *(int *)(p10 + 0x24) |= *(int *)(arg0 + 0x24);
+            }
+            func_001BCAC0((int)arg0);
+        }
+        break;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00137000: 113/134 diffs; 1.0f hoisted early and s0/v1 register allocation differs.
+int func_00126400(int);
+extern "C" void func_00195A30(void *, int);
+extern "C" void func_00197F60(void *);
+
+void func_00137000(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    if (*(char **)(arg0 + 0x1C) != 0)
+    {
+        func_001515B8(func_00126400(*(int *)(*(char **)arg0 + 0x188C)),
+                      *(f32 *)(*(char **)arg0 + 0x1884),
+                      *(f32 *)(*(char **)arg0 + 0x1888));
+        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xB4) = *(f32 *)(*(char **)arg0 + 0x1890);
+        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xB8) = *(f32 *)(*(char **)arg0 + 0x1894);
+        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xBC) = *(f32 *)(*(char **)arg0 + 0x1898);
+        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC0) = *(f32 *)(*(char **)arg0 + 0x189C);
+        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC4) = *(f32 *)(*(char **)arg0 + 0x18A0);
+        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC8) = *(f32 *)(*(char **)arg0 + 0x18A4);
+        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xCC) = 1.0f;
+        if (*(u32 *)(arg0 + 0x24) != 0)
+        {
+            u32 i = 0;
+            if (*(u32 *)(arg0 + 0x24) != 0)
+            {
+                int *s3 = (int *)(arg0 + 0x28);
+                int s4 = 0xD0;
+                do
+                {
+                    char *s0 = *(char **)(arg0 + 0x1C) + s4;
+                    func_00195A30(s0, *s3);
+                    *(f32 *)(s0 + 0x4) = -*(f32 *)(s0 + 0x4);
+                    *(f32 *)(s0 + 0x8) = -*(f32 *)(s0 + 0x8);
+                    *(f32 *)(s0 + 0xC) = -*(f32 *)(s0 + 0xC);
+                    *(int *)(s0 + 0x14) = 0;
+                    *(int *)(s0 + 0x18) = 0;
+                    *(int *)(s0 + 0x1C) = 0;
+                    *(int *)(s0 + 0x34) = 0;
+                    *(int *)(s0 + 0x38) = 0;
+                    *(int *)(s0 + 0x3C) = 0;
+                    i++;
+                    *(int *)(s0 + 0x0) |= 1;
+                    s3++;
+                    s4 += 0x44;
+                } while (i < *(u32 *)(arg0 + 0x24));
+            }
+            if (i < 8)
+            {
+                int a1 = i * 0x44 + 0xD0;
+                do
+                {
+                    i++;
+                    *(int *)(*(char **)(arg0 + 0x1C) + a1) &= ~1;
+                    a1 += 0x44;
+                } while (i < 8);
+            }
+        }
+        else
+        {
+            func_00197F60(*(char **)(arg0 + 0x1C));
+        }
+        char *a0 = *(char **)arg0;
+        if (*(int *)(a0 + 0x18B4) != 0)
+        {
+            *(f32 *)(*(char **)(arg0 + 0x1C) + 0x300) = *(f32 *)(a0 + 0x18B8);
+            *(f32 *)(*(char **)(arg0 + 0x1C) + 0x304) = *(f32 *)(a0 + 0x18BC);
+            char *v0 = *(char **)(arg0 + 0x1C);
+            *(f32 *)(v0 + 0x2F0) = *(f32 *)(a0 + 0x18C0);
+            *(f32 *)(v0 + 0x2F4) = *(f32 *)(a0 + 0x18C4);
+            *(f32 *)(v0 + 0x2FC) = 1.0f;
+            *(f32 *)(v0 + 0x2F8) = *(f32 *)(a0 + 0x18C8);
+            *(int *)(*(char **)(arg0 + 0x1C) + 0x28) |= 2;
+        }
+    }
+}
+#endif
+
+extern "C" {
+void func_001BCD80(void *, int);
+void func_00136628__FPcT0(char *, char *);
+}
+u32 HashStringCRC32(const char *);
+int func_001262E0(int);
+int func_00198090(int);
+f32 func_00150AB8();
+int func_00115908(f32);
+
+#ifdef NON_MATCHING
+// 0x00136910: 57/82 diffs; zero-init scheduling & lui hoisting of func_00136EC0.
+void *func_00136910(int arg0)
+{
+    char *v0 = (char *)func_001BC9D0__FPvi((int)&func_00136628__FPcT0, 0x74);
+    char *s0 = 0;
+    if (v0 != 0)
+    {
+        func_001BCD80(v0, 0xBB8);
+        s0 = *(char **)(v0 + 0x14);
+        *(int *)(s0 + 0x0) = arg0;
+        *(int *)(s0 + 0x4) = 0;
+        *(int *)(s0 + 0x8) = 0;
+        func_001BDE60__Fi(s0 + 0xC, 0.0f);
+        *(f32 *)(s0 + 0x14) = 0.016666668f;
+        *(int *)(s0 + 0x24) = 0;
+        for (u32 i = 0; i < 3; i++)
+        {
+            *(int *)(s0 + 0x28 + i * 4) = 0;
+        }
+        *(int *)(s0 + 0x18) = 0;
+        *(f32 *)(s0 + 0x40) = 0.0f;
+        *(int *)(s0 + 0x1C) = 0;
+        *(int *)(s0 + 0x34) = 0;
+        *(int *)(s0 + 0x38) = 0;
+        *(int *)(s0 + 0x20) = 0;
+        *(f32 *)(s0 + 0x54) = 0.0f;
+        *(f32 *)(s0 + 0x44) = 0.0f;
+        *(f32 *)(s0 + 0x48) = 0.0f;
+        *(f32 *)(s0 + 0x50) = 0.0f;
+        *(f32 *)(s0 + 0x4C) = 0.0f;
+        *(int *)(s0 + 0x3C) = 0;
+        *(int *)(s0 + 0x5C) = 0;
+        *(int *)(s0 + 0x60) = 0;
+        *(f32 *)(s0 + 0x58) = 0.0f;
+        *(int *)(s0 + 0x64) = func_001262E0(HashStringCRC32("mesh | data | ls_globe"));
+        *(int *)(s0 + 0x68) = func_001262E0(HashStringCRC32("mesh | data | ls_ring"));
+        *(void **)(s0 + 0x6C) = 0;
+        *(int *)(s0 + 0x70) = 0;
+        *(int *)(s0 + 0x1C) = func_00198090(0);
+        *(int *)(s0 + 0x18) = func_00115908(func_00150AB8());
+        *(char **)(s0 + 0x6C) = v0;
+        *(void **)(v0 + 0xC) = (void *)&func_00136EC0__FP12UnkObj136EC0;
+    }
+    return s0;
+}
+#endif

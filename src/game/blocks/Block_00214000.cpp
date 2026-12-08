@@ -65,3 +65,11 @@ void func_00217368(int arg0, int arg1, int arg2, int arg3, UnkArg217368 *arg4)
     }
     func_002175A0(arg0, arg1, bestIdx, arg3, arg4);
 }
+
+extern "C" void func_001FDF58__FP14UnkCache1FDA70iPv(void *, void *);
+
+void func_00214408(u16 *arg0, void *arg1Void)
+{
+    char *arg1 = (char *)arg1Void;
+    func_001FDF58__FP14UnkCache1FDA70iPv(*(void **)(arg1 + 8), *(char **)(arg1 + 0) + (*arg0 * 0x10));
+}

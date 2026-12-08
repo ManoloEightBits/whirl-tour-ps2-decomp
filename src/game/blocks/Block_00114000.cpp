@@ -113,3 +113,80 @@ UnkObj116150 *func_00116150(int arg0)
     data_00259F28.mCount02++;
     return obj;
 }
+
+struct IVP_Real_Object_Fields;
+void PhysicsRelease1F3A70(void *);                 // 0x001F3A70
+int func_00116050(f32, f32);                       // 0x00116050
+extern "C" void func_001F1E40(int, int);           // 0x001F1E40
+void func_001F3470(IVP_Real_Object_Fields *);      // 0x001F3470
+void func_001F4B80(int, void *);                   // 0x001F4B80
+void func_001FEAB8(void *);                        // 0x001FEAB8
+void func_001FEB50(void **, int);                  // 0x001FEB50
+
+struct Tpl115700
+{
+    char pad00[0xC];
+    int mC;           // 0x0C
+    int m10;          // 0x10
+    int m14;          // 0x14
+    f32 m18;          // 0x18
+    int m1C;          // 0x1C
+    f32 m20[3];       // 0x20
+    char pad2C[0x8];
+    f32 m34;          // 0x34
+    char pad38[0x8];
+    f32 m40[3];       // 0x40
+    char pad4C[0x14];
+};
+
+void func_00115700()
+{
+    int i;
+    for (i = 0; i < data_0025A050; i++)
+    {
+        int obj = data_0025A058[i];
+        Tpl115700 tpl;
+        func_001FEAB8(&tpl);
+        tpl.mC = 0;
+        tpl.m18 = 0.1f;
+        tpl.m34 = 0.1f;
+        f32 *p40 = tpl.m40;
+        p40[0] = 0.1f;
+        p40[1] = 0.1f;
+        p40[2] = 0.1f;
+        f32 *p20 = tpl.m20;
+        p20[0] = 1.0f;
+        p20[1] = 1.0f;
+        p20[2] = 1.0f;
+        tpl.m1C = 1;
+        tpl.m14 = func_00116050(1.0f, 0.3f);
+        func_001F4B80(obj, &tpl);
+        func_001FEB50((void **)&tpl, 2);
+    }
+    data_0025A050 = 0;
+
+    for (i = 0; i < data_00259F44; i++)
+    {
+        PhysicsRelease1F3A70((void *)data_00259F48[i]);
+    }
+    data_00259F44 = 0;
+
+    for (i = 0; i < data_0025A158; i++)
+    {
+        char *obj = (char *)data_0025A160[i];
+        if (obj != 0)
+        {
+            char *vt = *(char **)(obj + 4);
+            (*(void (**)(void *, int))(vt + 0x2C))(obj + *(s16 *)(vt + 0x28), 3);
+        }
+    }
+    data_0025A158 = 0;
+
+    for (i = 0; i < data_00259FC8; i++)
+    {
+        int obj = data_00259FD0[i];
+        func_001F1E40(obj, 0);
+        func_001F3470((IVP_Real_Object_Fields *)obj);
+    }
+    data_00259FC8 = 0;
+}

@@ -561,3 +561,94 @@ void func_001F84D8(char *arg0, int arg1)
         __builtin_delete(arg0);
 }
 #endif
+
+extern "C" {
+void func_001F9AA0(void *, int);
+void func_001F99F0(void *, int, void *);
+void func_001F8D40(void *);
+}
+
+#ifdef NON_MATCHING
+// 0x001F8138: 116/119 diffs; IntVec1F9C60 clear/loop register allocation.
+void func_001F8138(void *arg0Void, char *arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    IntVec1F9C60 *v1C = (IntVec1F9C60 *)(arg0 + 0x1C);
+    for (int i = v1C->mCount02 - 1; i >= 0; i--)
+    {
+        Elem1F9C60 *el = (Elem1F9C60 *)v1C->mElems04[i];
+        if (el != 0)
+        {
+            if (el->mVec04.mElems04 != (void **)((char *)el + 0xC))
+            {
+                if (el->mVec04.mElems04 != 0)
+                {
+                    ActionFree20A0E8(el->mVec04.mElems04);
+                }
+                el->mVec04.mElems04 = 0;
+                el->mVec04.mCap00 = 0;
+            }
+            el->mVec04.mCount02 = 0;
+            __builtin_delete(el);
+        }
+    }
+    if (v1C->mElems04 != (void **)(arg0 + 0x24))
+    {
+        if (v1C->mElems04 != 0)
+        {
+            ActionFree20A0E8(v1C->mElems04);
+        }
+        v1C->mElems04 = 0;
+        v1C->mCap00 = 0;
+    }
+    v1C->mCount02 = 0;
+    IntVec1F9C60 *vArg = (IntVec1F9C60 *)(arg1 + 0xC);
+    char *v1 = 0;
+    for (int i = 0; i < (int)vArg->mCount02; i++)
+    {
+        char *s0 = (char *)vArg->mElems04[i];
+        func_001F9E80((UnkObj1F9E80 *)arg0, (int)s0);
+        *(void **)(s0 + 0x16C) = arg0;
+        v1 = *(char **)(s0 + 0xC);
+    }
+    func_001FA3F0(*(int *)(v1 + 8), (int)arg1);
+    IntVec1F9C60 *vC = (IntVec1F9C60 *)(arg0 + 0xC);
+    for (int i = vC->mCount02 - 1; i >= 0; i--)
+    {
+        char *s2 = (char *)vC->mElems04[i];
+        IntVec1F9C60 *v160 = (IntVec1F9C60 *)(s2 + 0x160);
+        for (int j = v160->mCount02 - 1; j >= 0; j--)
+        {
+            int s0 = (int)v160->mElems04[j];
+            if (func_001F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
+            {
+                func_001F9AA0(arg0, s0);
+            }
+            func_001F99F0(arg0, s0, s2);
+        }
+    }
+    func_001F8D40(arg0);
+}
+#endif
+
+void *__builtin_new(u32);
+void func_0020D0B0(void *);
+
+#ifdef NON_MATCHING
+// 0x001F9AA0: 29/39 diffs; Elem1F9C60 init & vector push scheduling.
+void func_001F9AA0(void *arg0Void, int arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    IntVec1F9C60 *v = (IntVec1F9C60 *)(arg0 + 0x1C);
+    Elem1F9C60 *el = (Elem1F9C60 *)__builtin_new(0x14);
+    el->mVec04.mElems04 = (void **)((char *)el + 0xC);
+    el->mVec04.mCap00 = 2;
+    el->mVec04.mCount02 = 0;
+    el->mField00 = arg1;
+    if ((u16)v->mCount02 >= (u16)v->mCap00)
+    {
+        func_0020D0B0(v);
+    }
+    v->mElems04[v->mCount02++] = el;
+}
+#endif

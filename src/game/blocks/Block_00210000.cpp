@@ -986,3 +986,103 @@ void func_00211800(int arg0, UnkObj211800 *arg1)
     Call211800(&arg1->mSub94->mVec28, arg0);
 }
 #endif
+
+extern "C" void func_00204AE8__FP12UnkVec204AE8(void *);
+
+struct UnkVec211BB0
+{
+    int mCap00;
+    int mCount04;
+    void **mElems08;
+};
+
+#ifdef NON_MATCHING
+// 0x00211BB0: 222/233 diffs; register allocation around inlined addVert211BB0.
+inline void addVert211BB0(UnkVec211BB0 *arg1, int *v)
+{
+    if (arg1 != 0)
+    {
+        int n = arg1->mCount04;
+        int i = 0;
+        if (n > 0)
+        {
+            void **elems = arg1->mElems08;
+            if (*elems != v)
+            {
+                i = 1;
+                while (i < n && elems[i] != v)
+                {
+                    i++;
+                }
+            }
+        }
+        if (i == n)
+        {
+            if (n >= arg1->mCap00)
+            {
+                func_00204AE8__FP12UnkVec204AE8(arg1);
+            }
+            arg1->mElems08[arg1->mCount04++] = v;
+            func_00209FD8(v + 3);
+            func_00209FD8(v);
+            func_00209FD8(v + 1);
+            func_00209FD8(v + 2);
+            func_00209FD8(v + 3);
+        }
+    }
+    else
+    {
+        func_00209FD8(v + 3);
+        func_00209FD8(v);
+        func_00209FD8(v + 1);
+        func_00209FD8(v + 2);
+        func_00209FD8(v + 3);
+    }
+}
+
+void func_00211BB0(void *arg0Void, UnkVec211BB0 *arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    char *base = arg0 + *(int *)arg0;
+    for (int i = 0; i < *(int *)(arg0 + 0xC); i++)
+    {
+        u16 *tri = (u16 *)(arg0 + 0x10 + i * 0x10);
+        int *v0 = (int *)(base + tri[2] * 0x10);
+        int *v1 = (int *)(base + tri[4] * 0x10);
+        int *v2 = (int *)(base + tri[6] * 0x10);
+        addVert211BB0(arg1, v0);
+        addVert211BB0(arg1, v1);
+        addVert211BB0(arg1, v2);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+void func_00211120(f32 *arg0, void *arg1Void, f32 *arg2, f32 *arg3)
+{
+    char *arg1 = (char *)arg1Void;
+    int idxC = *(int *)(arg1 + 0xC) + 0x28;
+    arg2[0] = arg0[idxC] * *(f32 *)(arg1 + 0);
+    arg2[1] = arg0[idxC] * *(f32 *)(arg1 + 4);
+    arg2[2] = arg0[idxC] * *(f32 *)(arg1 + 8);
+    *arg3 = arg0[*(int *)(arg1 + 0x10) + 0x28];
+}
+#endif
+
+extern "C" void func_00210BD8(void *, void *);
+
+struct UnkSub2118B8
+{
+    int pad00;
+    virtual void D0();
+    virtual void GetPair(void *);
+};
+
+void IVP_Collision_Delegator_Root_Mindist_Slot1_002118B8(void *unused, UnkSub2118B8 *arg1)
+{
+    char *sp[2];
+    arg1->GetPair(sp);
+    void *s0 = *(void **)(sp[1] + 0x94);
+    func_00210BD8(*(void **)(sp[0] + 0x94), arg1);
+    func_00210BD8(s0, arg1);
+}

@@ -596,3 +596,53 @@ void func_001DA3B8(UnkObj1DA3B8 *arg0)
         func_001F3570(v->mData[i]);
 }
 #endif
+
+extern "C" void *memset(void *, int, u32);
+void *__builtin_new(u32);
+extern "C" {
+void *func_001F9E20(void *);
+void func_001F9E80__FP12UnkObj1F9E80i(void *, void *);
+void func_001FA248__FP12UnkObj1FA248i(void *, int);
+}
+
+#ifdef NON_MATCHING
+// 0x001D9C18: 46/49 diffs; s1/s2 register swap on arg0 vs arg1.
+void func_001D9C18(void *arg0Void, void *arg1Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    memset(arg0, 0, 0x1D0);
+    *(void **)(arg0 + 0x60) = arg0 + 0x64;
+    *(u16 *)(arg0 + 0x5C) = 1;
+    if (*(u16 *)(arg0 + 0x5E) != 0)
+    {
+        func_0020D0B0(arg0 + 0x5C);
+    }
+    (*(void ***)(arg0 + 0x60))[(*(u16 *)(arg0 + 0x5E))++] = arg1;
+    int *p14 = *(int **)(arg1 + 0x14);
+    *(int **)(arg0 + 0xC) = p14;
+    int *v0 = (int *)func_001F9E20(__builtin_new(0x24));
+    *(int **)(arg0 + 0x16C) = v0;
+    func_001F9E80__FP12UnkObj1F9E80i(v0, arg0);
+    *(*(int **)(arg0 + 0x16C)) = 8;
+    func_001FA248__FP12UnkObj1FA248i(arg0, *p14);
+    *(int *)(arg0 + 0x70) = 8;
+}
+#endif
+
+#include "game/PtrVec.h"
+
+extern "C" void func_001F3708(int);
+
+#ifdef NON_MATCHING
+void func_001D9FC8(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    *(int *)(arg0 + 0x1C8) = *(int *)(*(char **)(arg0 + 0xC) + 0x120);
+    UnkPtrVec *v = (UnkPtrVec *)(arg0 + 0x5C);
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+    {
+        func_001F3708(v->mData04[i]);
+    }
+}
+#endif

@@ -941,3 +941,168 @@ void func_0018C440(char *arg0, int arg1, f32 fparg0, f32 fparg1)
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x0018EC88: uses Vec3f operators (Vec3f(0,-9.8f,0)*dt, etc.) and hoists arg0+0x24/0x30/0x3C;
+// stack frame and register/temp layout differ (227/230 diffs).
+struct Vec3f_18EC88
+{
+    f32 x, y, z;
+    Vec3f_18EC88() {}
+    Vec3f_18EC88(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
+    Vec3f_18EC88 operator*(f32 s) const
+    {
+        return Vec3f_18EC88(x * s, y * s, z * s);
+    }
+    Vec3f_18EC88 &operator+=(const Vec3f_18EC88 &o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+};
+
+struct Particle18EC88
+{
+    Vec3f_18EC88 mPos00;  // 0x00
+    Vec3f_18EC88 mVel0C;  // 0x0C
+    f32 mLife18;   // 0x18
+    f32 mAge1C;    // 0x1C
+};
+
+struct Emitter18EC88
+{
+    Particle18EC88 *mParticles00; // 0x00
+    int mCount04;                 // 0x04
+    f32 mTime08;                  // 0x08
+    f32 mRate0C;                  // 0x0C
+    f32 mLifeMin10;               // 0x10
+    f32 mLifeRange14;             // 0x14
+    f32 mAccum18;                 // 0x18
+    int mActive1C;                // 0x1C
+    int mDone20;                  // 0x20
+    Vec3f_18EC88 mPos24;          // 0x24
+    Vec3f_18EC88 mAccel30;        // 0x30
+    Vec3f_18EC88 mVel3C;          // 0x3C
+};
+
+void func_0018EC88(Emitter18EC88 *arg0, f32 dt)
+{
+    arg0->mTime08 += dt;
+    if (arg0->mActive1C != 0)
+    {
+        arg0->mAccum18 += arg0->mRate0C * dt;
+    }
+    if (arg0->mAccum18 < 1.0f && arg0->mDone20 != 0)
+    {
+        return;
+    }
+    arg0->mDone20 = 1;
+    for (int i = 0; i < arg0->mCount04; i++)
+    {
+        Particle18EC88 *p = &arg0->mParticles00[i];
+        if (p->mAge1C < 1.0f)
+        {
+            arg0->mDone20 = 0;
+            p->mVel0C += Vec3f_18EC88(0.0f, -9.8f, 0.0f) * dt;
+            p->mPos00 += p->mVel0C * dt;
+            p->mPos00 += arg0->mAccel30 * dt;
+            p->mAge1C += dt / p->mLife18;
+        }
+        else if (arg0->mAccum18 >= 1.0f)
+        {
+            arg0->mDone20 = 0;
+            arg0->mAccum18 -= 1.0f;
+            p->mPos00 = arg0->mPos24;
+            p->mVel0C.x = arg0->mVel3C.x * 0.5f + 2.0f * ((f32)((rand() % 101) - 50) * 0.02f);
+            p->mVel0C.y = arg0->mVel3C.y * 0.5f + 2.0f * ((f32)((rand() % 101) - 50) * 0.02f);
+            p->mVel0C.z = arg0->mVel3C.z * 0.5f + 2.0f * ((f32)((rand() % 101) - 50) * 0.02f);
+            p->mAge1C = 0.0f;
+            p->mLife18 = arg0->mLifeMin10 + (f32)(rand() % 10001) * (arg0->mLifeRange14 * 0.0001f);
+        }
+    }
+}
+#endif
+
+typedef void (*StateCb18FA38)(void *, int);
+
+struct StateEntry18FA38
+{
+    int mField00;
+    int mField04;
+    StateCb18FA38 mCb08;
+    void *mNext0C;
+    u32 mMask10;
+    u32 mVal14;
+};
+
+void func_0018FA38(void *arg0Void, f32 fparg0)
+{
+    char *arg0 = (char *)arg0Void;
+    StateEntry18FA38 *s1 = *(StateEntry18FA38 **)(arg0 + 0x14);
+    *(f32 *)(arg0 + 8) = fparg0;
+    *(f32 *)(arg0 + 0xC) += fparg0;
+    for (; s1->mCb08 != 0; s1++)
+    {
+        if ((*(u32 *)(arg0 + 4) & s1->mMask10) == s1->mVal14)
+        {
+            StateCb18FA38 exitCb = *(StateCb18FA38 *)(arg0 + 0x1C);
+            if (exitCb != 0)
+            {
+                exitCb(arg0, *(int *)(arg0 + 0x20));
+            }
+            *(int *)(arg0 + 0x0) = s1->mField04;
+            *(int *)(arg0 + 0x10) = 0;
+            *(f32 *)(arg0 + 0xC) = 0.0f;
+            *(StateCb18FA38 *)(arg0 + 0x18) = s1->mCb08;
+            *(StateCb18FA38 *)(arg0 + 0x1C) = 0;
+            *(void **)(arg0 + 0x14) = s1->mNext0C;
+            break;
+        }
+    }
+    (*(StateCb18FA38 *)(arg0 + 0x18))(arg0, *(int *)(arg0 + 0x20));
+    (*(int *)(arg0 + 0x10))++;
+}
+
+#ifdef NON_MATCHING
+void func_0018E6E0(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    int v1 = *(int *)(arg0 + 0x18);
+    if (v1 & 0x20)
+    {
+        if ((v1 ^ 1) & 1)
+        {
+            int v0 = func_001B5A68(&data_00265880, arg0 + 0x44);
+            if (v0 != 0)
+            {
+                if (v0 >= 0 && v0 < 3)
+                {
+                    func_00150FD0(8, (void *)func_0018E658, arg0, arg0 + 0xA0);
+                }
+            }
+        }
+    }
+}
+#endif
+
+struct UnkItem18C900
+{
+    char pad00[0x54];
+    virtual void D0();
+    virtual void D1();
+    virtual void D2();
+    virtual void D3();
+    virtual void Call();
+};
+
+void func_0018C900(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    for (u32 s0 = 0; s0 < *(u32 *)(arg0 + 0x34); s0++)
+    {
+        UnkItem18C900 *a2 = (*(UnkItem18C900 ***)(arg0 + 0x38))[s0];
+        a2->Call();
+    }
+}

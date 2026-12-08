@@ -1144,3 +1144,39 @@ void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
     func_001A7018(0);
 }
 #endif
+
+#ifdef NON_MATCHING
+void func_001417B0(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    *(int *)(arg0 + 4) = 1;
+    switch (**(int **)(arg0 + 0))
+    {
+    case 1:
+        ((void (*)(void *))Action1A6368)(*(void **)(arg0 + 8));
+        break;
+    case 2:
+    case 3:
+    case 4:
+        func_00143398(*(void **)(arg0 + 8));
+        break;
+    }
+}
+
+void func_00141808(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    *(int *)(arg0 + 4) = 0;
+    switch (**(int **)(arg0 + 0))
+    {
+    case 1:
+        ((void (*)(void *))Action1A6458)(*(void **)(arg0 + 8));
+        break;
+    case 2:
+    case 3:
+    case 4:
+        func_001433C8(*(void **)(arg0 + 8));
+        break;
+    }
+}
+#endif

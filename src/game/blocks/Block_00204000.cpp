@@ -624,3 +624,53 @@ f32 func_00207978(f32 x)
     return (x - x3 * (1.0f / 6.0f)) + (x3 * x2) * (1.0f / 120.0f);
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x00204D68: 38/57 diffs; CRC loop and bucket insertion register scheduling.
+void func_00204D68(void *arg0Void, u8 *arg1, int arg2)
+{
+    char *arg0 = (char *)arg0Void;
+    u32 crc = 0xFFFFFFFF;
+    u8 *p = arg1;
+    for (int i = *(int *)arg0 - 1; i >= 0; i--)
+    {
+        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+    }
+    u32 idx = crc % *(u32 *)(arg0 + 4);
+    char *node = (char *)ActionMalloc20A060(*(int *)arg0 + 0xC);
+    memcpy(node + 8, arg1, *(int *)arg0);
+    char **bucket = (char **)(*(char **)(arg0 + 0xC) + idx * 4);
+    *(char **)node = *bucket;
+    *bucket = node;
+    *(int *)(node + 4) = arg2;
+}
+#endif
+
+f32 func_00207A78(f32 fparg0)
+{
+    f32 x2 = fparg0 * fparg0;
+    f32 res = fparg0 * 1.1f;
+    fparg0 *= x2;
+    res -= fparg0 * 0.419f;
+    fparg0 *= x2;
+    return res + fparg0 * 0.76f;
+}
+
+#ifdef NON_MATCHING
+f32 func_002079F8(f32 fparg0)
+{
+    f32 x2 = fparg0 * fparg0;
+    f32 x3 = fparg0 * x2;
+    return fparg0 + x3 * 0.16666667f + x3 * x2 * 0.40414f;
+}
+
+f32 func_00207A38(f32 fparg0)
+{
+    f32 x2 = fparg0 * fparg0;
+    f32 res = fparg0;
+    fparg0 *= x2;
+    res += fparg0 * 0.12f;
+    fparg0 *= x2;
+    return res + fparg0 * 0.29f;
+}
+#endif

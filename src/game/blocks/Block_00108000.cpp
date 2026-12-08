@@ -179,3 +179,68 @@ void func_00109638(char *arg0, f32 dt)
     }
 }
 #endif
+
+extern "C" void SetScooterField5BC__6Playerf(void *, f32);
+
+void func_00109EB8(char *arg0, f32 dt)
+{
+    char *sub = arg0 + 0xF8;
+    void *pF8 = *(void **)(arg0 + 0xF8);
+    *(int *)(arg0 + 0x20) &= ~0x4000;
+    if (pF8 != 0)
+    {
+        Action17F500__6Player(*(void **)(arg0 + 0x110), pF8, *(int *)((char *)pF8 + 0x14));
+        *(void **)(arg0 + 0xF8) = 0;
+    }
+    else
+    {
+        *(f32 *)(arg0 + 0xAC) += dt;
+    }
+    if (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 0xB)
+    {
+        if (*(int *)(arg0 + 0x20) & 0x10000)
+        {
+            f32 t = *(f32 *)(sub + 0x10) - dt;
+            *(f32 *)(sub + 0x10) = t;
+            if (t < 0.0f)
+            {
+                *(f32 *)(arg0 + 0xAC) = 0.0f;
+                *(int *)(arg0 + 0x20) = ((*(int *)(arg0 + 0x20) & ~0x10000) | 0x4000) & ~0x40;
+            }
+        }
+        else
+        {
+            *(f32 *)(arg0 + 0xAC) = 0.0f;
+            *(int *)(arg0 + 0x20) = ((*(int *)(arg0 + 0x20) & ~0x10000) | 0x4000) & ~0x40;
+        }
+        f32 f0 = *(f32 *)(arg0 + 0xF0);
+        if (f0 > 0.3f)
+        {
+            *(int *)(arg0 + 0x20) &= ~0x04000000;
+        }
+        else if (f0 < -0.3f)
+        {
+            *(int *)(arg0 + 0x20) |= 0x04000000;
+        }
+        if (*(int *)(arg0 + 0x20) & 0x04000000)
+        {
+            *(f32 *)(arg0 + 0xF0) += (f32)(rand() % 10001) * 0.0001f * dt;
+        }
+        else
+        {
+            *(f32 *)(arg0 + 0xF0) += -((f32)(rand() % 10001) * 0.0001f) * dt;
+        }
+        SetScooterField5BC__6Playerf(*(void **)(arg0 + 0x110), *(f32 *)(arg0 + 0xF0));
+    }
+    else if ((Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 6 || *(f32 *)(arg0 + 0xAC) > 0.75f) && Action17E4B8__6Player(*(void **)(arg0 + 0x110)) != 0xB)
+    {
+        *(f32 *)(arg0 + 0xAC) = 0.0f;
+        *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x10000) | 0x4000;
+        func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
+        *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) | 0x20) & ~0x40;
+    }
+    else
+    {
+        *(int *)(sub + 4) |= 0x100000;
+    }
+}

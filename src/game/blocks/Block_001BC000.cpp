@@ -1845,3 +1845,429 @@ void func_001BF530(int arg0)
     data_0027B6D0->mField08 += sz;
 }
 #endif
+
+int func_001BECE0(char *arg0, int arg1, int arg2)
+{
+    int ok = 0;
+    int inc1 = (arg1 != 0) ? arg1 : 5;
+    int newCap = *(int *)(arg0 + 0xC) + inc1;
+    void *p1 = MemAlloc1BD958(newCap * 0xC);
+    if (p1 != 0)
+    {
+        if (*(void **)(arg0 + 0x1C) != 0)
+        {
+            memcpy(p1, *(void **)(arg0 + 0x1C), *(int *)(arg0 + 8) * 0xC);
+            MemFree1BD978(*(void **)(arg0 + 0x1C));
+        }
+        *(void **)(arg0 + 0x1C) = p1;
+        ok = 1;
+        *(int *)(arg0 + 0xC) = newCap;
+    }
+
+    int inc2 = (arg2 != 0) ? arg2 : 0x400;
+    int newSize = *(int *)(arg0 + 0x10) + inc2;
+    int ok2 = 0;
+    char *p2 = (char *)MemAllocAligned1BD558(newSize, *(int *)(arg0 + 0x18));
+    if (p2 != 0)
+    {
+        if (*(void **)(arg0 + 0x20) != 0)
+        {
+            memcpy(p2, *(void **)(arg0 + 0x20), *(int *)(arg0 + 0x10));
+            MemFree1BD978(*(void **)(arg0 + 0x20));
+        }
+        *(int *)(arg0 + 0x14) = newSize;
+        *(char **)(arg0 + 0x20) = p2;
+        *(char **)(arg0 + 0x24) = p2 + *(int *)(arg0 + 0x10);
+        ok2 = 1;
+    }
+    return ok & ok2;
+}
+
+int func_001BFF40();
+int func_001C0088(int, int, int);
+void *func_001BD558(int, int);
+
+struct Chunk1BE758
+{
+    int size;
+    void *ptr;
+};
+
+#ifdef NON_MATCHING
+// 0x001BE758: 209/215 diffs; stack frame -0x51D0 vs -0x5200 and register allocation.
+void *func_001BE758()
+{
+    char spFF[0x50FF];
+    Chunk1BE758 chunks[3];
+    void *var_s7 = 0;
+    int fd = func_001BFF40();
+    if (fd != 0)
+    {
+        char *s4 = (char *)(((u32)spFF + 0xFF) & 0xFFFFFF00);
+        int readLen = func_001C0088(fd, (int)s4, 0x5000);
+        if (readLen >= 0x15)
+        {
+            int fp = *(int *)(s4 + 4);
+            char *a1 = s4 + 0x14;
+            int s2 = *(int *)(s4 + 8);
+            int sp5154 = *(int *)(s4 + 0xC);
+            int s1 = 0;
+            int s6 = *(int *)(s4 + 0x10);
+            int sp5158 = 5;
+            if (fp > 0x10001)
+            {
+                s1 = *(int *)(s4 + 0x14);
+                sp5158 = 6;
+                a1 = s4 + 0x18;
+            }
+            int s3 = readLen - (a1 - s4);
+            char *s5 = a1;
+            if (*(int *)(s4 + 0) == 0x76617073 && fp <= 0x10002 && s2 != 0 && s6 != 0)
+            {
+                char *v0_3 = (char *)MemAlloc1BD958(0x28);
+                var_s7 = v0_3;
+                if (v0_3 != 0)
+                {
+                    *(int *)(v0_3 + 0x00) = 0;
+                    *(int *)(v0_3 + 0x04) = 0;
+                    *(int *)(v0_3 + 0x08) = 0;
+                    *(int *)(v0_3 + 0x0C) = 0;
+                    *(int *)(v0_3 + 0x10) = 0;
+                    *(int *)(v0_3 + 0x14) = 0;
+                    *(void **)(v0_3 + 0x1C) = 0;
+                    *(int *)(v0_3 + 0x18) = sp5154;
+                    *(void **)(v0_3 + 0x20) = 0;
+                    *(void **)(v0_3 + 0x24) = 0;
+                }
+                if (var_s7 != 0)
+                {
+                    *(int *)(v0_3 + 0x00) = s1;
+                    int s1b = s2 * 0xC;
+                    *(int *)(v0_3 + 0x08) = s2;
+                    *(int *)(v0_3 + 0x0C) = s2;
+                    void *v0_4 = MemAlloc1BD958(s1b);
+                    *(int *)(v0_3 + 0x10) = s6;
+                    *(int *)(v0_3 + 0x14) = s6;
+                    *(void **)(v0_3 + 0x1C) = v0_4;
+                    char *v0_5 = (char *)func_001BD558(s6, sp5154);
+                    *(void **)(v0_3 + 0x20) = v0_5;
+                    *(void **)(v0_3 + 0x24) = v0_5 + s6;
+                    if (*(void **)(v0_3 + 0x1C) != 0 && v0_5 != 0)
+                    {
+                        chunks[0].size = s1b;
+                        int var_fp = 1;
+                        chunks[0].ptr = *(void **)(v0_3 + 0x1C);
+                        if (fp > 0x10000)
+                        {
+                            int ta1 = s1b + sp5158 * 4;
+                            int tv1 = 1 << sp5154;
+                            int tv0_6 = (ta1 - 1 + tv1) & -tv1;
+                            if (ta1 < tv0_6)
+                            {
+                                var_fp = 2;
+                                chunks[1].size = tv0_6 - ta1;
+                                chunks[1].ptr = *(void **)(v0_3 + 0x20);
+                            }
+                        }
+                        chunks[var_fp].size = s6;
+                        chunks[var_fp].ptr = *(void **)(v0_3 + 0x20);
+                        u32 n = var_fp + 1;
+                        for (u32 i = 0; i < n; i++)
+                        {
+                            int cs = chunks[i].size;
+                            char *cp = (char *)chunks[i].ptr;
+                            while (cs != 0)
+                            {
+                                int take = (s3 < cs) ? s3 : cs;
+                                memcpy(cp, s5, take);
+                                cs -= take;
+                                s5 += take;
+                                s3 -= take;
+                                cp += take;
+                                if (s3 == 0 && cs != 0)
+                                {
+                                    s5 = s4;
+                                    s3 = func_001C0088(fd, (int)s4, 0x5000);
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        int flags = *(int *)(v0_3 + 0x04);
+                        if (flags & 1)
+                        {
+                            if (flags & 2)
+                            {
+                                MemFree1BD978(*(void **)(v0_3 + 0x24));
+                            }
+                        }
+                        else
+                        {
+                            if (*(void **)(v0_3 + 0x20) != 0)
+                            {
+                                MemFree1BD978(*(void **)(v0_3 + 0x20));
+                            }
+                            if (*(void **)(v0_3 + 0x1C) != 0)
+                            {
+                                MemFree1BD978(*(void **)(v0_3 + 0x1C));
+                            }
+                        }
+                        *(void **)(v0_3 + 0x20) = 0;
+                        *(void **)(v0_3 + 0x24) = 0;
+                        var_s7 = 0;
+                        *(int *)(v0_3 + 0x08) = 0;
+                        *(int *)(v0_3 + 0x0C) = 0;
+                        *(int *)(v0_3 + 0x10) = 0;
+                        *(int *)(v0_3 + 0x14) = 0;
+                        *(void **)(v0_3 + 0x1C) = 0;
+                        MemFree1BD978(v0_3);
+                    }
+                }
+            }
+        }
+        func_001BFFA0(fd);
+    }
+    return var_s7;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001BF3A0: 19/41 diffs; s0/s1/s2/s3 register swap around MemAlloc1BD958.
+int func_001BF3A0(void *arg0Void, int arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    int ret = 0;
+    if (arg1 == 0)
+    {
+        arg1 = 5;
+    }
+    int s2 = *(int *)(arg0 + 0xC) + arg1;
+    void *v0 = MemAlloc1BD958(s2 * 0xC);
+    if (v0 != 0)
+    {
+        void *a1 = *(void **)(arg0 + 0x1C);
+        if (a1 != 0)
+        {
+            memcpy(v0, a1, *(int *)(arg0 + 8) * 0xC);
+            MemFree1BD978(*(void **)(arg0 + 0x1C));
+        }
+        *(int *)(arg0 + 0xC) = s2;
+        *(void **)(arg0 + 0x1C) = v0;
+        ret = 1;
+    }
+    return ret;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001BE588: 64/101 diffs; s3/s4/s5 register allocation & UnkObj1BEB60 inline.
+void *func_001BE588(u32 *arg0, int arg1)
+{
+    u32 *s4 = arg0 + 5;
+    int s1 = 5;
+    int sp0 = 0;
+    ByteSwap32_1C13A8(arg0[0]);
+    int s0 = ByteSwap32_1C13A8(arg0[1]);
+    int s3 = ByteSwap32_1C13A8(arg0[2]);
+    int s5 = ByteSwap32_1C13A8(arg0[3]);
+    int s7 = ByteSwap32_1C13A8(arg0[4]);
+    if (s0 > 0x10001)
+    {
+        s1 = 6;
+        s4 = arg0 + 6;
+        sp0 = ByteSwap32_1C13A8(arg0[5]);
+    }
+    int v1 = s3 * 0xC + s1 * 4;
+    if (s0 > 0x10000)
+    {
+        int t = 1 << s5;
+        v1 = (v1 - 1 + t) & -t;
+    }
+    u32 *p = s4;
+    if (s3 > 0)
+    {
+        int cnt = s3;
+        do
+        {
+            cnt--;
+            p[0] = ByteSwap32_1C13A8(p[0]);
+            p[2] = ByteSwap32_1C13A8(p[2]);
+            p[1] = ByteSwap32_1C13A8(p[1]);
+            p += 3;
+        } while (cnt != 0);
+    }
+    char *v0 = (char *)MemAlloc1BD958(0x28);
+    if (v0 != 0)
+    {
+        *(int *)(v0 + 0x18) = s5;
+        *(int *)(v0 + 0x00) = 0;
+        *(int *)(v0 + 0x04) = 0;
+        *(int *)(v0 + 0x08) = 0;
+        *(int *)(v0 + 0x0C) = 0;
+        *(int *)(v0 + 0x10) = 0;
+        *(int *)(v0 + 0x14) = 0;
+        *(void **)(v0 + 0x1C) = 0;
+        *(void **)(v0 + 0x20) = 0;
+        *(void **)(v0 + 0x24) = 0;
+        if (v0 != 0)
+        {
+            *(int *)(v0 + 0x0C) = s3;
+            *(int *)(v0 + 0x00) = sp0;
+            *(void **)(v0 + 0x1C) = s4;
+            *(int *)(v0 + 0x14) = s7;
+            *(void **)(v0 + 0x20) = (char *)arg0 + v1;
+            *(void **)(v0 + 0x24) = arg0;
+            *(int *)(v0 + 0x08) = s3;
+            *(int *)(v0 + 0x10) = s7;
+            *(int *)(v0 + 0x04) |= 1;
+            if (arg1 != 0)
+            {
+                *(int *)(v0 + 0x04) |= 2;
+            }
+        }
+    }
+    return v0;
+}
+#endif
+
+int func_001BF448(void *arg0Void, int arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    if (arg1 == 0)
+        arg1 = 0x400;
+    int s3 = 0;
+    int s2 = *(int *)(arg0 + 0x10) + arg1;
+    char *v0 = (char *)func_001BD558(s2, *(int *)(arg0 + 0x18));
+    if (v0 != 0)
+    {
+        char *a1 = *(char **)(arg0 + 0x20);
+        if (a1 != 0)
+        {
+            memcpy(v0, a1, *(int *)(arg0 + 0x10));
+            MemFree1BD978(*(void **)(arg0 + 0x20));
+        }
+        s3 = 1;
+        *(int *)(arg0 + 0x14) = s2;
+        *(char **)(arg0 + 0x20) = v0;
+        *(char **)(arg0 + 0x24) = v0 + *(int *)(arg0 + 0x10);
+    }
+    return s3;
+}
+
+#ifdef NON_MATCHING
+int func_001BEDF8(void *arg0Void, int *arg1, int arg2, int *arg3)
+{
+    char *arg0 = (char *)arg0Void;
+    int v1 = *(int *)(arg0 + 8);
+    int a0 = *arg1;
+    int t0 = 0;
+    if (a0 < v1)
+    {
+        int a5 = a0;
+        while (a5 < v1)
+        {
+            int *a4 = (int *)(*(char **)(arg0 + 0x1C) + a5 * 0xC);
+            if (a4[0] == arg2)
+            {
+                t0 = *(int *)(arg0 + 0x20) + a4[2];
+                if (arg3 != 0)
+                    *arg3 = a4[1];
+                a5++;
+                break;
+            }
+            a5++;
+        }
+        *arg1 = a5;
+    }
+    return t0;
+}
+#endif
+
+struct UnkNode1BCCE8
+{
+    UnkNode1BCCE8 *next; // 0x00
+    UnkNode1BCCE8 **prev; // 0x04
+    int pad08;           // 0x08
+    int pad0C;           // 0x0C
+    UnkNode1BCCE8 *self; // 0x10
+    int pad14;           // 0x14
+    int key;             // 0x18
+};
+
+#ifdef NON_MATCHING
+void func_001BCCE8(UnkNode1BCCE8 *arg0, void *arg1Void)
+{
+    char *arg1 = (char *)arg1Void;
+    func_001BD360(arg0);
+    arg0->self = 0;
+    UnkNode1BCCE8 *a0 = *(UnkNode1BCCE8 **)(arg1 + 0x2C);
+    UnkNode1BCCE8 *v1 = a0->next;
+    while (v1 != 0 && a0->key < arg0->key)
+    {
+        a0 = v1;
+        v1 = a0->next;
+    }
+    *a0->prev = arg0;
+    arg0->prev = a0->prev;
+    a0->prev = &arg0->next;
+    arg0->next = a0;
+    arg0->self = arg0;
+}
+#endif
+
+#ifdef NON_MATCHING
+int func_001BFFF0(const char *arg0)
+{
+    int s0 = 0;
+    if (*arg0 != 0)
+    {
+        char sp0[256];
+        func_001BB8B8(arg0, sp0);
+        FlushCache(0);
+        int tmp = func_0023CA70(sp0, 1);
+        FlushCache(0);
+        s0 = (tmp < 0) ? 0 : (tmp + 1);
+    }
+    if (s0 != 0)
+    {
+        FlushCache(0);
+        func_0023CCF8(s0 - 1);
+        FlushCache(0);
+        return 1;
+    }
+    return 0;
+}
+#endif
+
+extern int data_0027B6DC;
+extern "C" void func_001C0F90__FP12UnkObj1C0F90(int);
+
+void func_001BFA60()
+{
+    if (data_0027B6DC != 0)
+    {
+        func_001C0F90__FP12UnkObj1C0F90(data_0027B6DC);
+        data_0027B6DC = 0;
+    }
+    data_0027B6D4 = -1;
+}
+
+u32 func_001BDA38(void *arg0Void, int arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    u32 v1 = 0;
+    if (*(int *)(arg0 + 0) != 0)
+    {
+        v1 = *(u32 *)(arg0 + 4);
+        while (arg1-- != 0)
+        {
+            v1 += *(int *)(arg0 + 0xC);
+            if (v1 >= *(u32 *)(arg0 + 0x18))
+            {
+                v1 = *(u32 *)(arg0 + 0x14);
+            }
+        }
+    }
+    return v1;
+}

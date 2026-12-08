@@ -503,3 +503,175 @@ void func_00203228(UnkObj203228 *arg0, int arg1)
     if (--arg0->mRef04 == 0)
         delete arg0;
 }
+
+extern int data_0027B888;
+extern char data_002AC308[];
+extern char data_002AC300[];
+
+struct UnkSub203A60
+{
+    virtual void Dummy0();
+    virtual void Notify(void *);
+};
+
+struct UnkSub203B38
+{
+    char pad00[0x08];
+    virtual void Dummy0();
+    virtual void Print();
+};
+
+#ifdef NON_MATCHING
+void func_00203A60(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    if (*(int *)(arg0 + 0x18) != data_0027B888)
+    {
+        *(int *)(arg0 + 0x18) = data_0027B888;
+        char *sub24 = *(char **)(arg0 + 0x24);
+        f32 f1 = (((int)(*(f32 *)(sub24 + 0x1C) * *(f32 *)(arg0 + 0x28)) & 1) == 0) ? *(f32 *)(arg0 + 0x2C) : *(f32 *)(arg0 + 0x30);
+        if (f1 != *(f32 *)(arg0 + 0x1C))
+        {
+            *(f32 *)(arg0 + 0x1C) = f1;
+            int cnt = *(s16 *)(arg0 + 0xE);
+            UnkSub203A60 **arr = *(UnkSub203A60 ***)(arg0 + 0x10);
+            for (int i = cnt - 1; i >= 0; i--)
+            {
+                arr[i]->Notify(arg0);
+            }
+        }
+    }
+}
+
+int func_00203B38(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    printf("Square[F %g, L %g, H %g](", (double)*(f32 *)(arg0 + 0x28), (double)*(f32 *)(arg0 + 0x2C), (double)*(f32 *)(arg0 + 0x30));
+    UnkSub203B38 *a1 = *(UnkSub203B38 **)(arg0 + 0x24);
+    a1->Print();
+    printf(")");
+    return 0;
+}
+#endif
+
+extern "C" int func_0020CF80__FPCc(const char *);
+extern "C" int func_0020DB00__Fiii(int, void *, int);
+extern "C" int func_002020F8__FiPv(int, void *);
+extern "C" f32 func_0020D048__Fi(int);
+extern "C" void *func_002032F8__FP18IVP_U_Active_FloatPCcf(void *, const char *, f32);
+extern char data_002AC208[];
+extern char data_002AC1C0[];
+
+struct Unk2032F8 { char pad[0x28]; };
+
+struct UnkObj2027A8
+{
+    char pad00[0x24];
+    virtual void Dummy0();
+    virtual void Dummy1();
+    virtual void Add(void *);
+};
+
+void IVP_U_Active_Value_Manager_Slot3_00202310(void *arg0Void, void *arg1Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    char *s3 = *(char **)(arg1 + 0);
+    if (func_0020CF80__FPCc(s3) == 0)
+    {
+        printf(data_002AC1C0);
+        return;
+    }
+    int s0 = *(int *)(arg0 + 4);
+    if (func_0020DB00__Fiii(s0, arg1, ((int (*)(int, void *))func_002020F8)(s0, arg1)) != 0)
+    {
+        printf(data_002AC208, s3);
+        return;
+    }
+    int s0_2 = *(int *)(arg0 + 4);
+    func_0020D160(s0_2, (int)arg1, ((int (*)(int, void *))func_002020F8)(s0_2, arg1));
+    *(char **)(arg1 + 0x14) = arg0;
+    (*(int *)(arg1 + 4))++;
+}
+
+#ifdef NON_MATCHING
+void *func_002027A8(void *arg0Void, char *arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    if (arg1 == 0)
+        return 0;
+    **(char ***)(arg0 + 0x20) = arg1;
+    int s0 = *(int *)(arg0 + 4);
+    char **s1 = *(char ***)(arg0 + 0x20);
+    void *var_v0 = (void *)func_0020DB00__Fiii(s0, s1, ((int (*)(int, void *))func_002020F8)(s0, s1));
+    **(char ***)(arg0 + 0x20) = 0;
+    if (var_v0 == 0)
+    {
+        int pos = (*arg1 == '-');
+        if (arg1[pos] == '.')
+            pos++;
+        if ((u32)((u8)arg1[pos] - '0') < 10U)
+        {
+            void *s0_2 = new Unk2032F8;
+            void *v0_2 = func_002032F8__FP18IVP_U_Active_FloatPCcf(s0_2, arg1, func_0020D048__Fi((int)arg1));
+            ((UnkObj2027A8 *)arg0)->Add(v0_2);
+            var_v0 = v0_2;
+        }
+    }
+    return var_v0;
+}
+#endif
+
+extern char data_002AC288[];
+extern char data_002AC248[];
+
+void IVP_U_Active_Value_Manager_Slot5_002023E0(void *arg0Void, void *arg1Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    char *s3 = *(char **)(arg1 + 0);
+    if (func_0020CF80__FPCc(s3) == 0)
+    {
+        printf(data_002AC248);
+        return;
+    }
+    int s0 = *(int *)(arg0 + 8);
+    if (func_0020DB00__Fiii(s0, arg1, ((int (*)(int, void *))func_002020F8)(s0, arg1)) != 0)
+    {
+        printf(data_002AC288, s3);
+        return;
+    }
+    int s0_2 = *(int *)(arg0 + 8);
+    func_0020D160(s0_2, (int)arg1, ((int (*)(int, void *))func_002020F8)(s0_2, arg1));
+    *(char **)(arg1 + 0x14) = arg0;
+    *(int *)(arg1 + 4) += 2;
+}
+
+struct UnkListener202F68
+{
+    virtual void Notify(void *);
+};
+
+#ifdef NON_MATCHING
+void func_00202F68(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    UnkPtrVec *v = (UnkPtrVec *)(arg0 + 0xC);
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+    {
+        ((UnkListener202F68 *)v->mData04[i])->Notify(arg0);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+void func_00202FE0(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    UnkPtrVec *v = (UnkPtrVec *)(arg0 + 0xC);
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+    {
+        ((UnkListener202F68 *)v->mData04[i])->Notify(arg0);
+    }
+}
+#endif

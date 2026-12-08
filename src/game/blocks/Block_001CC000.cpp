@@ -57,3 +57,35 @@ void func_001CE900(UnkObj1CE900 *arg0)
     c0->mRef04--;
     c1->mRef04--;
 }
+
+extern "C" void (*data_002BC9F0[4][4])();
+extern "C" void data_001CE6E0();
+extern "C" void data_001CEA38();
+extern "C" void data_001CF4B0();
+
+void func_001CED08()
+{
+    for (int i = 0; i < 4; i++)
+    {
+        for (int j = 0; j < 4; j++)
+        {
+            data_002BC9F0[i][j] = data_001CF4B0;
+        }
+    }
+    data_002BC9F0[0][0] = data_001CEA38;
+    data_002BC9F0[0][1] = data_001CEA38;
+    data_002BC9F0[0][2] = data_001CEA38;
+    data_002BC9F0[0][3] = data_001CF4B0;
+    data_002BC9F0[1][0] = data_001CF4B0;
+    data_002BC9F0[1][1] = data_001CEA38;
+    data_002BC9F0[1][2] = data_001CF4B0;
+    data_002BC9F0[1][3] = data_001CF4B0;
+    data_002BC9F0[2][0] = data_001CF4B0;
+    data_002BC9F0[2][1] = data_001CF4B0;
+    data_002BC9F0[2][2] = data_001CF4B0;
+    data_002BC9F0[2][3] = data_001CF4B0;
+    data_002BC9F0[3][0] = data_001CE6E0;
+    data_002BC9F0[3][1] = data_001CE6E0;
+    data_002BC9F0[3][2] = data_001CE6E0;
+    data_002BC9F0[3][3] = (void (*)())func_001CE900;
+}

@@ -1244,3 +1244,33 @@ void func_00195E20(UnkMat195E20 *arg0, int arg1)
     }
     glColor4f(1.0f, 1.0f, 1.0f, alpha);
 }
+
+u32 func_00196D88(void *arg0Void, u32 arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    char *v1 = *(char **)(arg0 + 8);
+    u32 a3 = *(u32 *)(arg0 + 4);
+    u32 a2 = 0;
+    f32 *a0 = (f32 *)(v1 + arg1 * 0xC);
+    if (a3 != 0)
+    {
+        f32 eps = 0.01f;
+        f32 f3 = a0[0];
+        do
+        {
+            f32 *p = (f32 *)v1;
+            int v0 = 0;
+            if (fabsf(f3 - p[0]) < eps && fabsf(a0[1] - p[1]) < eps && fabsf(a0[2] - p[2]) < eps)
+            {
+                v0 = 1;
+            }
+            if (v0 != 0)
+            {
+                return a2;
+            }
+            a2++;
+            v1 += 0xC;
+        } while (a2 < a3);
+    }
+    return arg1;
+}

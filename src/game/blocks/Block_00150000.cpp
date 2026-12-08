@@ -593,3 +593,120 @@ int func_001524D8(Obj1524D8 *arg0)
         return arg0->mField6C->TestFlag04_1() | (arg0->mField04 & 0x10);
     return arg0->mField04 & 0x10;
 }
+
+void func_00150668(char *arg0, int arg1)
+{
+    int a0 = *(int *)(arg0 + 0x68);
+    int b = (int)(arg0 + 0x20);
+    int sp0;
+    glGetIntegerv(GL_FOG, &sp0);
+    if (sp0 != 0)
+        glDisable(GL_FOG);
+    glEnable(GL_BLEND);
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, ((UnkObj198D20 *)arg1)->GetField14C());
+    glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
+    glBlendFunc(0, 0x301);
+    func_001961B8(a0, func_00198D10(arg1), b);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glDisable(GL_TEXTURE_2D);
+    glDisable(GL_BLEND);
+    if (sp0 != 0)
+        glEnable(GL_FOG);
+}
+
+void func_001507D8(char *arg0, int arg1)
+{
+    int a0 = *(int *)(arg0 + 0x70);
+    int b = (int)(arg0 + 0x20);
+    int sp0;
+    glGetIntegerv(GL_FOG, &sp0);
+    if (sp0 != 0)
+        glDisable(GL_FOG);
+    glEnable(GL_BLEND);
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, ((UnkObj198D20 *)arg1)->GetField14C());
+    glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
+    glBlendFunc(0, 0x301);
+    func_001961B8(a0, func_00198D10(arg1), b);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glDisable(GL_TEXTURE_2D);
+    glDisable(GL_BLEND);
+    if (sp0 != 0)
+        glEnable(GL_FOG);
+}
+
+extern "C" void PhysicsRelease1F3A70__FPv(void *);
+extern "C" void Method194EC0__12UnkObj194EC0(void *);
+extern "C" void EnvObjCleanup14FB70__FP6EnvObj(void *);
+
+#ifdef NON_MATCHING
+void func_001521C8(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    *(u32 *)(arg0 + 4) |= 0x40;
+    char *v0 = *(char **)(arg0 + 0x74);
+    while (v0 != 0)
+    {
+        char *s0 = *(char **)(v0 + 0x74);
+        *(char **)(v0 + 0x74) = 0;
+        func_001521C8(v0);
+        v0 = s0;
+    }
+    void *a0 = *(void **)(arg0 + 0x68);
+    if (a0 != 0)
+    {
+        PhysicsRelease1F3A70__FPv(a0);
+        *(int *)(arg0 + 0x68) = 0;
+    }
+    void *a0_2 = *(void **)(arg0 + 0x7C);
+    if (a0_2 != 0)
+    {
+        Method194EC0__12UnkObj194EC0(a0_2);
+    }
+    EnvObjCleanup14FB70__FP6EnvObj(arg0);
+    if (*(int *)(arg0 + 4) < 0)
+    {
+        MemFree1BD978(arg0);
+    }
+}
+#endif
+
+extern f32 data_0025E724;
+extern f32 data_0025E728;
+extern f32 data_0025E72C;
+extern int data_0025E734;
+
+#ifdef NON_MATCHING
+void func_001508C8(int arg0)
+{
+    data_0025E724 = 512.0f;
+    switch (arg0)
+    {
+    case 2:
+        data_0025E728 = 512.0f;
+        break;
+    case 0:
+    case 1:
+    default:
+        data_0025E728 = 448.0f;
+        break;
+    }
+    data_0025E72C = 60.0f;
+    data_0025E734 = 0x80000000;
+}
+#endif
+
+void func_00151BF0(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char **p = (char **)(arg0 + 0x94);
+    for (u32 i = 0; i < 0xDU; i++)
+    {
+        if (*p != 0)
+        {
+            *(u16 *)(*p + 6) = 0;
+        }
+        p++;
+    }
+}

@@ -1003,3 +1003,115 @@ void *func_0012CBD8(UnkObj12CBD8 *arg0, int arg1, int arg2, const void *arg3, in
     return sp0;
 }
 #endif
+
+void *func_00142320();
+int func_0012F1B8(void *, int);
+extern "C" {
+void func_00121B88(void *, f32);
+char *func_00123208__6Player(void *);
+void func_00191F80__FPvP7Mat4x4fT1(void *, void *, void *);
+void *GetField28__6Player(void *);
+int GetField7C__9ObjCamera(void *);
+void func_00141FD8__FPviiP5Vec3fT3ii(void *, int, void *, void *, void *, int, int);
+int func_00122BC0(void *, void *);
+void SetFieldD4__6Playeri(void *, int);
+}
+
+#ifdef NON_MATCHING
+// 0x0012EF78: 96/102 diffs; stack frame -0x160 vs -0x150 and sp84/sp90 register/spill layout.
+void func_0012EF78(void *arg0Void, f32 fparg0)
+{
+    char *arg0 = (char *)arg0Void;
+    Mat4x4f sp0;
+    Vec3f sp40;
+    char pad4C[0x14];
+    Vec3f sp60;
+    char pad6C[0x14];
+    int fp = 0;
+    char *sp80 = (char *)func_00142320();
+    for (int i = 0; i < *(int *)(arg0 + 0x98); i++)
+    {
+        void **arr = (void **)(arg0 + 0x9C);
+        func_00121B88(arr[i], fparg0);
+        if (func_0012F1B8(arg0, i) != 0)
+        {
+            fp++;
+            char *p = func_00123208__6Player(arr[i]);
+            func_00191F80__FPvP7Mat4x4fT1(p, &sp0, &sp40);
+            func_00141FD8__FPviiP5Vec3fT3ii(sp80, i, p + 4, &sp60, &sp40, GetField7C__9ObjCamera(GetField28__6Player(arr[i])), 0);
+        }
+        int s1 = 0;
+        for (int j = 0; j < *(int *)(arg0 + 0x98); j++)
+        {
+            if (j != i)
+            {
+                if (func_00122BC0(arr[j], arr[i]) != 0)
+                {
+                    s1++;
+                }
+            }
+        }
+        SetFieldD4__6Playeri(arr[i], s1);
+    }
+    if (fp > 0)
+    {
+        *(int *)(sp80 + 0x204) = fp;
+    }
+}
+#endif
+
+void *func_001BC9D0(void *, int);
+void ArrayGrow1BB1B0(void *, int);
+void func_001983F0(int, void *, void *);
+void func_00126198(int, void *, void *);
+void *ArrayGetElement1BB098(void *, int);
+extern "C" int GetCount__14UnkArray1BB0D0(void *);
+extern "C" void func_0012D618();
+extern "C" void func_0012DA38(void *, void *);
+
+#ifdef NON_MATCHING
+void *func_0012E0E0(int arg0, int arg1, int arg2, f32 fparg0)
+{
+    char *temp_v0 = (char *)func_001BC9D0((void *)func_0012E7B8, 0x20);
+    char *var_s1 = 0;
+    if (temp_v0 != 0)
+    {
+        var_s1 = *(char **)(temp_v0 + 0x14);
+        void *arr = ArrayCreate1BB0E0(0xE0);
+        *(void **)(var_s1 + 0) = arr;
+        ArrayGrow1BB1B0(arr, 0x12C);
+        *(int *)(var_s1 + 0xC) = arg0;
+        *(int *)(var_s1 + 0x10) = arg1;
+        *(f32 *)(var_s1 + 0x1C) = fparg0;
+        *(int *)(var_s1 + 4) = 0;
+        *(int *)(var_s1 + 8) = 0;
+        *(int *)(var_s1 + 0x18) = arg2;
+        func_001983F0(arg2, (void *)Nop12E5F8, var_s1);
+        *(char **)(var_s1 + 0x14) = temp_v0;
+        func_00126198(0xD, (void *)func_0012D618, var_s1);
+        int temp_a0 = *(int *)(var_s1 + 4);
+        if (temp_a0 != 0)
+        {
+            int var_s2 = 0;
+            int var_s0 = 0;
+            *(void **)(var_s1 + 8) = MemAlloc1BD958(temp_a0 * 4);
+            while (var_s0 < GetCount__14UnkArray1BB0D0(*(void **)(var_s1 + 0)))
+            {
+                char *elem = (char *)ArrayGetElement1BB098(*(void **)(var_s1 + 0), var_s0);
+                if (*(int *)(elem + 0xC4) != 0 || *(int *)(elem + 0xC8) != 0 || *(int *)(elem + 0x80) != 0)
+                {
+                    ((void **)(*(void **)(var_s1 + 8)))[var_s2++] = elem;
+                }
+                var_s0++;
+            }
+        }
+        *(void **)(temp_v0 + 0xC) = (void *)func_0012E7F8;
+    }
+    int var_s0_2 = 0;
+    while (var_s0_2 < GetCount__14UnkArray1BB0D0(*(void **)(var_s1 + 0)))
+    {
+        func_0012DA38(var_s1, ArrayGetElement1BB098(*(void **)(var_s1 + 0), var_s0_2++));
+    }
+    return var_s1;
+}
+#endif

@@ -525,3 +525,146 @@ void DestroyScooter171DE0(Scooter *arg0)
     func_001F39D0__FPv(*(void **)(p + 0x1D0));
     MemFree1BD978(p);
 }
+
+extern "C" {
+int GetTrickScore1259C8__Fi(int);
+void *GetTrickSeq1258F8__Fi(int);
+int func_001850D0__FPvP11UnkTrickSeq(void *, void *);
+int GetTrickSequenceLastStep125910__Fi(int);
+int func_00125968__Fi(int);
+int *GetTrickReverseFs125AE8__Fi(int);
+void func_0011A590__FPv(void *);
+int func_001860F0__Fi(void *);
+void func_00185E20__Fii(void *, int);
+}
+void func_001733A0(void *, s8);
+
+#ifdef NON_MATCHING
+// 0x00173E60: 119/205 diffs; inlined trick search + queue shift register layout differs.
+inline s8 findTrick173E60(char *arg0, s8 *arg1, int *arg2)
+{
+    s8 var_s4 = -1;
+    int var_s1 = 0;
+    s8 *var_s0 = arg1;
+    do
+    {
+        s8 t = *var_s0;
+        if (t >= 0)
+        {
+            if (GetTrickScore1259C8__Fi(t) != 0)
+            {
+                int v1 = 0;
+                if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
+                {
+                    v1 = 1;
+                }
+                if (v1 == 0)
+                {
+                    goto next;
+                }
+            }
+            if (func_001850D0__FPvP11UnkTrickSeq(*(void **)(arg0 + 0x20C), GetTrickSeq1258F8__Fi(var_s1)) != 0)
+            {
+                var_s4 = *var_s0;
+                if (arg2 != 0)
+                {
+                    *arg2 = GetTrickSequenceLastStep125910__Fi(var_s1);
+                }
+                break;
+            }
+        }
+    next:
+        var_s1++;
+        var_s0++;
+    } while (var_s1 < 0x4E);
+    return var_s4;
+}
+
+void func_00173E60(void *arg0Void, void *arg1Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    int sp0;
+    int var_s5 = 0;
+    *(int *)(arg1 + 4) &= ~0x800000;
+    s8 var_s4 = findTrick173E60(arg0, (s8 *)(arg0 + 0x3C2), &sp0);
+    if (var_s4 >= 0 && (func_00125968__Fi(var_s4) == 3 || func_00125968__Fi(var_s4) == 4))
+    {
+        if (GetTrickScore1259C8__Fi(var_s4) != 0)
+        {
+            if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
+            {
+                var_s5 = 1;
+            }
+        }
+        else
+        {
+            var_s5 = 1;
+        }
+    }
+    int var_a1 = 0;
+    if (var_s5 != 0)
+    {
+        if (*(int *)(arg0 + 0x210) != -1)
+        {
+            int n = *(int *)(arg0 + 0x224);
+            if (n < 0xA)
+            {
+                *(int *)(arg0 + n * 4 + 0x250) = sp0;
+                int n2 = *(int *)(arg0 + 0x224);
+                *(int *)(arg0 + n2 * 4 + 0x228) = var_s4;
+                *(int *)(arg0 + 0x224) = n2 + 1;
+            }
+        }
+        else
+        {
+            func_001733A0(arg0, var_s4);
+            var_a1 = 1;
+            *(int *)(arg0 + 0x210) = var_s4;
+            *(int *)(arg0 + 0x4FC) = sp0;
+        }
+    }
+    if (*(int *)(arg0 + 0x210) == -1 && *(int *)(arg0 + 0x224) > 0)
+    {
+        int t = *(int *)(arg0 + 0x228);
+        *(int *)(arg0 + 0x210) = t;
+        *(int *)(arg0 + 0x4FC) = *(int *)(arg0 + 0x250);
+        func_001733A0(arg0, (s8)t);
+        for (int i = 0; i < *(int *)(arg0 + 0x224) - 1; i++)
+        {
+            *(int *)(arg0 + i * 4 + 0x250) = *(int *)(arg0 + i * 4 + 0x254);
+            *(int *)(arg0 + i * 4 + 0x228) = *(int *)(arg0 + i * 4 + 0x22C);
+        }
+        var_a1 = 1;
+        *(int *)(arg0 + 0x224) -= 1;
+    }
+    if (var_a1 != 0 && GetTrickReverseFs125AE8__Fi(*(int *)(arg0 + 0x210)) != 0)
+    {
+        if (*(int *)(arg0 + 0x18) & 0x200)
+        {
+            ((AnimModel *)*(void **)(arg0 + 0x1A0))->SetField54(*(f32 *)(*(char **)(arg0 + 0x1C0) + 0x154));
+        }
+        else
+        {
+            ((AnimModel *)*(void **)(arg0 + 0x1A0))->SetField54(1.0f);
+        }
+        func_0011A590__FPv(*(void **)(arg0 + 0x1A0));
+        int *p = GetTrickReverseFs125AE8__Fi(*(int *)(arg0 + 0x210));
+        while (*p != 0)
+        {
+            func_0011A3E0(*(void **)(arg0 + 0x1A0), *p);
+            p++;
+        }
+        void *f500 = *(void **)(arg0 + 0x500);
+        int s2 = *(int *)(arg0 + 0x210);
+        int s0 = 0;
+        if (*(int *)((char *)f500 + 4) != 0)
+        {
+            s0 = func_001860F0__Fi(f500);
+        }
+        func_00185E20__Fii(*(void **)(arg0 + 0x500), s2);
+        *(f32 *)(arg0 + 0x74) += (f32)(func_001860F0__Fi(*(void **)(arg0 + 0x500)) - s0);
+        *(int *)(arg0 + 0x518) = 1;
+    }
+}
+#endif

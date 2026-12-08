@@ -651,3 +651,109 @@ void func_0021B298(UnkObj21B298 *arg0)
 {
     arg0->mSub30->Virt7(arg0);
 }
+
+#ifdef NON_MATCHING
+// 0x0021A350: 8/68 diffs; same sp40/$s3 scheduling as sibling 0x0021A270.
+struct El21A350 { f32 x; El21A350() {} };
+
+void func_0021A350(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    UnkMat21A270 sp0;
+    arg0->mObj00 = arg1;
+    El21A350 sp40[3];
+    func_001F3E90((int)arg1, &sp0);
+    f32 sp50[3];
+    sp50[0] = fparg0;
+    sp50[1] = fparg1;
+    sp50[2] = fparg2;
+    func_00209AA8(&sp0, (int)sp50, sp40);
+    arg0->mObj00 = arg1;
+    if (arg1->mCache40 == 0)
+    {
+        arg1->mCache40 = func_001FDD40(arg1->mSub14->mField94, arg1);
+    }
+    if (arg1->mFlags78 < 8)
+    {
+        UnkCache1FDA70 *c = arg1->mCache40;
+        if (c->mField00 < arg1->mSub14->mField11C)
+        {
+            func_001FD848(c, c);
+        }
+    }
+    func_001FDF58(arg1->mCache40, (int)sp40, arg0->mData10);
+}
+#endif
+
+extern "C" void func_00208288(Vec3f *);
+extern "C" void func_00208410(Vec3f *, Vec3f *, Vec3f *);
+extern "C" void func_002096A0(int, Vec3f *, Vec3f *, Vec3f *, void *);
+
+#ifdef NON_MATCHING
+void func_0021B310(void *arg0Void, int arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    Vec3f sp0, sp10, sp20, sp30;
+    f32 *v1 = (f32 *)(arg0 + 0x100);
+    f32 *s2 = (f32 *)(arg0 + 0xF0);
+    sp0.z = v1[2] - s2[2];
+    sp0.y = v1[1] - s2[1];
+    sp0.x = v1[0] - s2[0];
+    func_00208288(&sp0);
+    sp30.x = 0.05f;
+    sp30.y = -1.0f;
+    sp30.z = 0.05f;
+    func_00208410(&sp10, &sp0, &sp30);
+    func_00208288(&sp10);
+    func_00208410(&sp20, &sp0, &sp10);
+    func_00208288(&sp20);
+    func_002096A0(arg1, &sp10, &sp20, &sp0, s2);
+}
+#endif
+
+#include "game/PtrVec.h"
+
+struct UnkListener21A9C0
+{
+    virtual void Dummy0();
+    virtual void Notify(void *);
+};
+
+struct UnkListener21BF70
+{
+    virtual void Notify(void *);
+};
+
+#ifdef NON_MATCHING
+void func_0021A9C0(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    UnkPtrVec *v = (UnkPtrVec *)(arg0 + 0x44);
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+    {
+        ((UnkListener21A9C0 *)v->mData04[i])->Notify(arg0);
+    }
+}
+
+void func_0021BF70(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    UnkPtrVec *v = (UnkPtrVec *)(arg0 + 0xC0);
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+    {
+        ((UnkListener21BF70 *)v->mData04[i])->Notify(arg0);
+    }
+}
+#endif
+
+extern "C" void func_002179C0(void *, void *, void *, int);
+extern int data_002AD1B8[];
+
+void *func_0021B400(void *arg0Void, void *arg1, void *arg2Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg2 = (char *)arg2Void;
+    func_002179C0(arg0, arg1, arg2, 6);
+    *(int **)(arg0 + 0) = data_002AD1B8;
+    *(f32 *)(arg0 + 0x124) = *(f32 *)(arg2 + 0x14);
+    return arg0;
+}

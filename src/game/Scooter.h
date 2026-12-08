@@ -207,6 +207,7 @@ public:
     void func_0017EDD0();                     // 0x0017EDD0
     void func_0017EDF0(int flag);             // 0x0017EDF0
     void func_0017EE28(int flag);             // 0x0017EE28
+    void func_0017EE60();                     // 0x0017EE60
     void func_0017EF30();                     // 0x0017EF30
     void Action1850D0(int seq);              // 0x0017F4C8: hands trick sequence seq to mField20C
     void func_0017F500(int a, int b);        // 0x0017F500
@@ -261,14 +262,16 @@ public:
     char field_0x214[0x68];
     int mField27C;             // 0x27C
     int mField280;             // 0x280
-    char field_0x284[0xC0];
+    int mCounts284[0x18];              // 0x284
+    struct UnkNode *mNodes2E4[0x18];   // 0x2E4
     struct SoundEffect *mField344[1]; // 0x344
     struct SoundEffect *mField348[1]; // 0x348
     struct SoundEffect *mField34C[1]; // 0x34C
     struct SoundEffect *mField350[1]; // 0x350
     struct SoundEffect *mField354[1]; // 0x354
     struct SoundEffect *mField358;    // 0x358
-    char field_0x35C[0x8];
+    int mField35C;                    // 0x35C
+    char field_0x360[0x4];
     int mField364;                    // 0x364
     void *mField368;           // 0x368
     int mField36C;             // 0x36C: set to 1 by TakeDamage

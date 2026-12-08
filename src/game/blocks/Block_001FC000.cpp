@@ -971,3 +971,59 @@ void func_001FF2D0(char *arg0)
     v2->clear();
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001FDC60: 8/46 diffs; mObj0C/mCache08 scheduling around beql delay slots.
+struct UnkObj1FDC60
+{
+    void *mPtr00;
+    int *mPtr04;
+    UnkCache1FDA70 *mCache08;
+    UnkObj1FDA70 *mObj0C;
+};
+
+UnkObj1FDC60 *func_001FDC60(UnkObj1FDC60 *arg0, UnkObj1FDA70 *arg1, int *arg2)
+{
+    arg0->mPtr04 = arg2;
+    if (arg1->mCache40 == 0)
+    {
+        arg1->mCache40 = func_001FDD40(arg1->mSub14->mField94, arg1);
+    }
+    (*(int *)((char *)arg1->mCache40 + 4))++;
+    if (arg1->mFlags78 < 8)
+    {
+        if (arg1->mSub14->mField11C > *(int *)arg1->mCache40)
+        {
+            UnkCache1FDA70 *c = arg1->mCache40;
+            func_001FD848(c, c);
+        }
+    }
+    arg0->mObj0C = arg1;
+    arg0->mCache08 = arg1->mCache40;
+    arg0->mPtr00 = (char *)arg2 + *arg2;
+    return arg0;
+}
+#endif
+
+extern "C" void func_0020B240__FP12UnkObj20B240i(void *, int);
+
+void func_001FC3D0(void *arg0Void, int arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    while (*(u16 *)(*(char **)(arg0 + 8) + 0x10) != 0)
+    {
+        __builtin_delete(func_001FC530((UnkObj1FC588 *)arg0));
+    }
+    __builtin_delete(*(void **)(arg0 + 4));
+    void *a0 = *(void **)(arg0 + 8);
+    *(void **)(arg0 + 4) = 0;
+    if (a0 != 0)
+    {
+        func_0020B240__FP12UnkObj20B240i(a0, 3);
+    }
+    *(void **)(arg0 + 8) = 0;
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}

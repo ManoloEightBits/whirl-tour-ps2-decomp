@@ -1076,3 +1076,188 @@ int func_00182C00(UnkObj182C00 *arg0, int arg1, const char *arg2, int arg3, int 
     return 1;
 }
 #endif
+
+struct UnkObj12CBA0;
+void func_0012CBA0(UnkObj12CBA0 *); // 0x0012CBA0
+void func_001BDCA0(void *);         // 0x001BDCA0
+
+#ifdef NON_MATCHING
+// 29/89 diffs: sub store order at +0x040 and p10/a/b register allocation at +0x0F4
+void func_00182398(void *arg0, char *arg1)
+{
+    if (*(int *)arg1 == 3)
+    {
+        char *sub = arg1 + 0x14;
+        func_001BFB00(*(int *)(sub + 8));
+        *(int *)(sub + 8) = 0;
+        *(int *)(sub + 0x18) = 0;
+        *(int *)(sub + 0x1C) = 0;
+    }
+
+    Resource1829B8 *res = *(Resource1829B8 **)(arg1 + 0x434);
+    for (Resource1829B8 *next = (Resource1829B8 *)res->mNext00; next != 0; res = next, next = (Resource1829B8 *)next->mNext00)
+    {
+        if (*(int *)((char *)res + 8) != 0x2710)
+        {
+            void (*cb)(void *, int) = *(void (**)(void *, int))(arg1 + 0x44C);
+            res->mRefCount0E--;
+            if (res->mNext00 != 0 || res->mPrev04 != 0)
+            {
+                ListRemove1BD360(res);
+            }
+            if (res->mKind10 == 0)
+            {
+                if (cb != 0)
+                {
+                    cb(res->mData94, 0);
+                }
+                AssetBundleDestroy1B93D0(res->mData94);
+            }
+            if (res->mKind10 == 1)
+            {
+                FontDestroy1BAB90((Font1BAB90 *)res->mData94);
+            }
+            MemFree1BD978(res);
+        }
+    }
+
+    u32 *p10 = *(u32 **)(arg1 + 0x10);
+    u32 n = *p10;
+    *(int *)(arg1 + 0xC) = 0;
+    if (*(u32 *)(arg1 + 8) < n)
+    {
+        n = *(u32 *)(arg1 + 8);
+    }
+    *(u32 *)(arg1 + 8) -= n;
+    func_001BDC18((UnkObj1BDC18 *)p10, *(u32 *)(arg1 + 8));
+    func_0012CB58(*(UnkObj12CAD0 **)(arg1 + 0x440));
+    func_001BDCA0(*(void **)(arg1 + 0x10));
+    func_0012CBA0(*(UnkObj12CBA0 **)(arg1 + 0x440));
+    func_0012CBA0(*(UnkObj12CBA0 **)(arg1 + 0x444));
+    MemFree1BD978(arg1);
+}
+#endif
+
+struct AnimClip1B7
+{
+    int GetCount48();                      // 0x001B7D50
+    int GetEntry54(int idx);               // 0x001B7D58
+    int GetEntry58(int idx);               // 0x001B7D68
+    int GetField50();                      // 0x001B7D78
+    void SetEntry54(int idx, int val);     // 0x001B7F48
+    void SetEntry58(int idx, int val);     // 0x001B7F58
+    void SetField50(int v);                // 0x001B7F90
+};
+struct AssetTable1BEAD8;
+int AssetTableGetData1BEAD8(AssetTable1BEAD8 *, int, int *, int *); // 0x001BEAD8
+void func_001B7F98(AnimClip1B7 *); // 0x001B7F98
+
+int func_00183D60(AnimClip1B7 *arg0, int arg1, int arg2, char *arg3)
+{
+    if (*(AssetTable1BEAD8 **)(arg3 + 0x2C) != 0)
+    {
+        int id = 0;
+        int f50 = arg0->GetField50();
+        if (f50 != -1)
+        {
+            id = AssetTableGetData1BEAD8(*(AssetTable1BEAD8 **)(arg3 + 0x2C), f50, 0, 0);
+        }
+        arg0->SetField50(id);
+        for (int i = 0; i < arg0->GetCount48(); i++)
+        {
+            int e54 = arg0->GetEntry54(i);
+            id = 0;
+            if (e54 != -1)
+            {
+                id = AssetTableGetData1BEAD8(*(AssetTable1BEAD8 **)(arg3 + 0x2C), e54, 0, 0);
+            }
+            arg0->SetEntry54(i, id);
+            int e58 = arg0->GetEntry58(i);
+            id = 0;
+            if (e58 != -1)
+            {
+                id = AssetTableGetData1BEAD8(*(AssetTable1BEAD8 **)(arg3 + 0x2C), e58, 0, 0);
+            }
+            arg0->SetEntry58(i, id);
+        }
+    }
+    func_001B7F98(arg0);
+    return 1;
+}
+
+void func_001B3928(void *, f32 *, int);
+
+#ifdef NON_MATCHING
+// 0x00180880: 32/54 diffs; byte-store loop scheduling.
+void func_00180880(void *arg0Void, void *arg1Void, int arg2)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    ((void (*)(void *, void *, f32 *))func_001B3928)((void *)arg2, arg1Void, (f32 *)arg0);
+    Vec3f *v = (Vec3f *)(arg0 + 0xC);
+    v->x = 0.0f;
+    v->z = 0.0f;
+    v->y = 0.0f;
+    *(f32 *)(arg0 + 0x1C) = *(f32 *)(arg1 + 0x14) * 0.5f;
+    *(f32 *)(arg0 + 0x18) = *(f32 *)(arg1 + 0x10) * 0.5f;
+    u8 *v1 = (u8 *)(arg0 + 0x20);
+    f32 *a0 = (f32 *)(arg1 + 0x18);
+    for (u32 i = 0; i < 4; i++)
+    {
+        v1[i * 4 + 0] = (s8)(int)(a0[0] * 128.0f);
+        v1[i * 4 + 1] = (s8)(int)(a0[1] * 128.0f);
+        v1[i * 4 + 2] = (s8)(int)(a0[2] * 128.0f);
+        v1[i * 4 + 3] = 0x80;
+        a0 += 3;
+    }
+}
+#endif
+
+struct LNode1BD260;
+void ListAddTail1BD240(int, LNode1BD260 *);
+
+#ifdef NON_MATCHING
+// 0x00183158: 21/38 diffs; struct field init order & ListAddTail1BD240 check.
+void func_00183158(int arg0, int arg1, int arg2, const char *arg3)
+{
+    char *v0 = (char *)MemAlloc1BD958(0x98);
+    if (v0 != 0)
+    {
+        *(int *)(v0 + 4) = 0;
+        *(int *)(v0 + 0) = 0;
+        *(int *)(v0 + 8) = arg1;
+        *(int *)(v0 + 0xC) = 0;
+        *(int *)(v0 + 0x10) = 0;
+        *(u16 *)(v0 + 0xE) = 1;
+        strncpy(v0 + 0x14, arg3, 0x7F);
+        *(int *)(v0 + 0x94) = arg2;
+        if (v0 != 0)
+        {
+            ListAddTail1BD240(arg0 + 0x434, (LNode1BD260 *)v0);
+        }
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+int func_001835D8(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    int s2 = 0;
+    AssetTable1BEAD0 **s0 = (AssetTable1BEAD0 **)(arg0 + 0xC);
+    for (u32 s1 = 0; s1 < 0x11U; s1++)
+    {
+        AssetTable1BEAD0 *a0 = *s0++;
+        if (a0 != 0)
+        {
+            s2 += (a0->GetCount08() > 0);
+        }
+    }
+    int v0 = 0;
+    if (s2 == 1)
+    {
+        v0 = (*(int *)(arg0 + 0x44) == 0) ? 0 : s2;
+    }
+    return v0;
+}
+#endif

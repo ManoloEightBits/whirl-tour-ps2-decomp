@@ -3,6 +3,7 @@
 #include "common/libc.h"
 
 #include "game/UnkCommon.h"
+#include "game/GL.h"
 
 // Functions of 0x00118000..0x0011BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -417,5 +418,82 @@ void func_0011AA28(char *arg0, int arg1, int arg2, int arg3, const char *arg4)
     *(int *)(arg0 + 0x94) = 0;
     *(int *)(arg0 + 0xC8) = 0;
     arg0[0x11C] = 0;
+}
+#endif
+
+struct UnkObj198D20
+{
+    int GetField14C(); // 0x00198D20
+};
+int func_00198D10(int); // 0x00198D10
+extern "C" void func_001962C8__Fv(int, int, int, int); // 0x001962C8
+
+void func_0011A6E0(char *arg0, UnkObj198D20 *arg1, int arg2)
+{
+    struct Obj
+    {
+        int m00;
+        int m04;
+        char pad[0x38];
+        int m40;
+        int m44[16];
+    };
+    Obj *o = (Obj *)arg0;
+    int fog;
+    glGetIntegerv(0xB60, &fog);
+    if (fog != 0)
+    {
+        glDisable(0xB60);
+    }
+    glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
+    glEnable(0xBE2);
+    glBlendFunc(0, 0x301);
+    glEnable(0xDE1);
+    glBindTexture(0xDE1, arg1->GetField14C());
+    glEnable(0x8037);
+    glPolygonOffset(-0.5f, 1.0f);
+    int a = o->m04;
+    int *p = o->m44;
+    int off = o->m40 * 4;
+    func_001962C8__Fv(a, *(int *)((char *)p + off), func_00198D10((int)arg1), arg2);
+    glDisable(0x8037);
+    glDisable(0xDE1);
+    glDisable(0xBE2);
+    glBlendFunc(0x302, 0x303);
+    if (fog != 0)
+    {
+        glEnable(0xB60);
+    }
+}
+
+extern "C" void func_001AF368__FPUcPUsii(int, void *, void *, Vec3f *);
+
+#ifdef NON_MATCHING
+void func_00118E40(void *arg0Void, int arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    int a0 = *(int *)(arg0 + *(u8 *)(arg0 + 0x48) * 8 + 0x38);
+    if (a0 != 0)
+    {
+        Vec3f sp0;
+        func_001AF368__FPUcPUsii(a0, arg0 + 0x4E, arg0 + 0x50, &sp0);
+        *(Vec3f *)(*(char **)(arg0 + 0x18) + 4) = sp0;
+    }
+    else
+    {
+        Vec3f *a0_2 = *(Vec3f **)(arg0 + 0x24);
+        if (a0_2 != 0 && (arg1 == 0 || (*(u16 *)(arg0 + 0x4A) & 0x100)))
+        {
+            *(Vec3f *)(*(char **)(arg0 + 0x18) + 4) = *a0_2;
+        }
+    }
+    if (*(u16 *)(arg0 + 0x4A) & 0x400)
+    {
+        f32 *v1 = (f32 *)(*(char **)(arg0 + 0x18) + 4);
+        f32 *a0_3 = (f32 *)(arg0 + 0x28);
+        v1[0] += a0_3[0];
+        v1[1] += a0_3[1];
+        v1[2] += a0_3[2];
+    }
 }
 #endif

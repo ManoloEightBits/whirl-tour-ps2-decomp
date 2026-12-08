@@ -591,6 +591,24 @@ void Scooter::func_0017EE28(int flag)
     func_0011A3E0(mField1A0, !flag ? 0x110AD : 0x100AD);
 }
 
+void func_00194F90(UnkNode *); // 0x00194F90
+
+void Scooter::func_0017EE60()
+{
+    mField35C = -1;
+    for (int i = 0; i < 1; i++)
+    {
+        mField344[i]->Release141A18();
+    }
+    for (int i = 0; i < 0x18; i++)
+    {
+        for (int j = 0; j < mCounts284[i]; j++)
+        {
+            func_00194F90(mNodes2E4[i + j]);
+        }
+    }
+}
+
 void Scooter::func_0017EF30()
 {
     int v = func_0011A940(mField368);

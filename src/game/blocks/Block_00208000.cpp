@@ -547,3 +547,52 @@ void func_0020BE90(f32 *q, f32 *m)
     m[6] = yz - wx;
 }
 #endif
+
+extern "C" void func_0020A4C8(void *, void *);
+
+struct UnkNode20AC30
+{
+    UnkNode20AC30 *next;
+    int pad04;
+    int pad08;
+    int key;
+};
+
+#ifdef NON_MATCHING
+void func_0020AC30(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *v0 = *(char **)(*(char **)(arg0 + 4) + 4);
+    int a5 = 0;
+    if (v0 != 0)
+    {
+        a5 = *(int *)(v0 + 0xC);
+    }
+    if (a5 != 0)
+    {
+        int a2 = ((((u32)(a5 * 0x65) >> 8) + a5 * 0x3E9) & (*(int *)(arg0 + 0) - 1));
+        UnkNode20AC30 **v1 = *(UnkNode20AC30 ***)(arg0 + 0xC) + a2;
+        UnkNode20AC30 *s0 = *v1;
+        UnkNode20AC30 *a3 = 0;
+        while (s0 != 0)
+        {
+            if (s0->key == a5)
+            {
+                if (a3 != 0)
+                    a3->next = s0->next;
+                else
+                    *v1 = s0->next;
+                if (s0 == (*(UnkNode20AC30 ***)(arg0 + 8))[a2])
+                {
+                    func_0020A4C8(arg0, s0);
+                }
+                delete s0;
+                (*(int *)(arg0 + 0x10))--;
+                break;
+            }
+            a3 = s0;
+            s0 = s0->next;
+        }
+    }
+}
+#endif

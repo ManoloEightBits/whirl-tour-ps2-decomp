@@ -149,7 +149,10 @@ struct GLState
     int mScissorHeight;  // 0x11FDC: scissor h
     f32 mPolygonOffsetFactor;  // 0x11FE0: polygon offset factor
     f32 mPolygonOffsetUnits;  // 0x11FE4: polygon offset units
-    char field_0x11FE8[0x10];
+    int mField11FE8; // 0x11FE8
+    int mField11FEC; // 0x11FEC
+    f32 mField11FF0; // 0x11FF0
+    f32 mField11FF4; // 0x11FF4
     const void *mDefaultTexturePixels; // 0x11FF8
     char field_0x11FFC[0x4];
     int mTexGenS;  // 0x12000

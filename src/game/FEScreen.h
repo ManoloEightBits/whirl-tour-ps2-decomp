@@ -489,7 +489,8 @@ public:
 struct FELoadSlot
 {
     int mState00;
-    char pad04[0x44];
+    int mField04;
+    char mName08[0x40];
 };
 
 class FELoadStateScreen : public FEScreen
@@ -512,6 +513,7 @@ public:
     FELoadSlot mSlots17C[8];// 0x17C..0x3BB
     void *mMc3BC;           // 0x3BC
     void *mDialog3C0;       // 0x3C0
+    const char *mTexts3C4[8]; // 0x3C4..0x3E3
 };
 
 class FENameSelectScreen : public FEScreen

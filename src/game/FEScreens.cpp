@@ -53,6 +53,13 @@ const int *GetLevelMenuIds155228();
 const char *func_00151D40(u16 id);
 char *StrCat151D70(char *dst, const char *src);
 void func_00152770(const char *);
+void *CreateDialog130960(int, int, int, void *, int);
+int UpdateDialog130760(void *, FEPad *, int);
+extern "C" void SetField18__12UnkObj130AC0i(void *, int);
+extern "C" void SetField1C__12UnkObj130AC0i(void *, int);
+int func_00158710(void *, FELoadSlot *, int);
+extern "C" int func_00158810__FP12UnkObj158860i(void *, int);
+extern int data_00262788;
 void *func_001262E0(int);
 void *func_00126280(int id);
 void DrawAnimModel119560(void *actor, int, int);
@@ -766,6 +773,162 @@ int FELoadStateScreen::VirtSlot8()
 
 void FELoadStateScreen::VirtSlot4()
 {
+}
+
+void FELoadStateScreen::VirtSlot2(f32 dt)
+{
+    FEScreen::VirtSlot2(dt);
+    mTimer16C += dt;
+    for (int i = 0; i < 8; i++)
+    {
+        if (mSlots17C[i].mState00 != 0)
+        {
+            mTexts3C4[i] = mSlots17C[i].mName08;
+        }
+        else
+        {
+            mTexts3C4[i] = func_00151D40(0x1A8);
+        }
+        if (mMode164 == 1 && mMenu0C != 0)
+        {
+            if (mSlots17C[i].mState00 != 0)
+            {
+                mMenu0C->EnableItem(i);
+            }
+            else
+            {
+                mMenu0C->DisableItem(i);
+            }
+        }
+    }
+
+    switch (mState178)
+    {
+    case 0:
+        if (mMenu0C == 0)
+        {
+            CreateMenuB(mTexts3C4, 8);
+        }
+        mMenu0C->SetTexts(mTexts3C4);
+        if (mMenu0C->mState1C != 0)
+        {
+            mMenu0C->mState1C = 0;
+            int sel = mMenu0C->mSelected0C;
+            int slotState = mSlots17C[sel].mState00;
+            gGameCtx262250->mSlot04 = sel;
+            gGameCtx262250->mField08 = slotState;
+            if (mMode164 == 1)
+            {
+                mState178 = 3;
+            }
+            else
+            {
+                if (mSlots17C[mMenu0C->mSelected0C].mState00 != 0)
+                {
+                    mDialog3C0 = CreateDialog130960(0x1A7, 0, 2, &data_00262788, 0);
+                    SetField18__12UnkObj130AC0i(mDialog3C0, HashStringCRC32("mnu_p1select"));
+                    SetField1C__12UnkObj130AC0i(mDialog3C0, HashStringCRC32("mnu_selectitem"));
+                    *(int *)((char *)mDialog3C0 + 8) = 1;
+                    mState178 = 6;
+                }
+                else
+                {
+                    mState178 = 5;
+                }
+            }
+        }
+        else if (mMenu0C->mAlt24 != 0)
+        {
+            mField170 = 1;
+        }
+        break;
+    case 1:
+        if (mMenu0C != 0)
+        {
+            DestroyMenu();
+        }
+        if (func_00158710(mMc3BC, mSlots17C, mMode164 == 0) != 0)
+        {
+            mState178 = 2;
+        }
+        break;
+    case 2:
+        if (func_00158860(mMc3BC) != 0)
+        {
+            if (mMode164 != 1)
+            {
+                mState178 = 0;
+            }
+            else
+            {
+                int empty = 1;
+                for (int i = 0; i < 8; i++)
+                {
+                    if (mSlots17C[i].mState00 != 0)
+                    {
+                        empty = 0;
+                    }
+                }
+                if (empty != 0)
+                {
+                    mField170 = 1;
+                }
+                else
+                {
+                    mState178 = 0;
+                }
+            }
+        }
+        break;
+    case 3:
+        if (func_00158810__FP12UnkObj158860i(mMc3BC, mMenu0C->mSelected0C) != 0)
+        {
+            if (mMenu0C != 0)
+            {
+                DestroyMenu();
+            }
+            mState178 = 4;
+        }
+        break;
+    case 4:
+        if (func_00158860(mMc3BC) != 0)
+        {
+            int r = *(int *)((char *)mMc3BC + 0x10);
+            if (r == 0)
+            {
+                mField174 = 1;
+            }
+            else if (r == 1)
+            {
+                mState178 = 0;
+            }
+        }
+        break;
+    case 5:
+        mField174 = 1;
+        break;
+    case 6:
+        if (mMenu0C != 0)
+        {
+            DestroyMenu();
+        }
+        switch (UpdateDialog130760(mDialog3C0, gFEPad2659B0, 0x80000))
+        {
+        case -1:
+            break;
+        case 0:
+            mState178 = 0;
+            CleanupDialog1309E0(mDialog3C0);
+            mDialog3C0 = 0;
+            break;
+        case 1:
+            mState178 = 5;
+            CleanupDialog1309E0(mDialog3C0);
+            mDialog3C0 = 0;
+            break;
+        }
+        break;
+    }
 }
 
 // 7. FELevelScreen

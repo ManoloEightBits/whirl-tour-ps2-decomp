@@ -845,3 +845,188 @@ void func_00128AF8(WorldDef *arg0, const char *arg1, const char *arg2, int arg3)
     }
 }
 #endif
+
+struct UnkTable8;
+struct AnimModelDef
+{
+    void SetField78(f32 v);              // 0x0011AB78
+    void SetField7C(UnkTable8 *v);       // 0x0011AB80
+    void AddEntry98(int id);             // 0x0011ABC8
+    void AddEntry50(int val);            // 0x0011AC20
+};
+
+void StrCat151D70(char *, const char *);                  // 0x00151D70
+void func_0011AA28(char *, int, int, int, const char *);  // 0x0011AA28
+void func_0011AB00(void *, u32, int, int, int);           // 0x0011AB00
+UnkTable8 *FindPickupDef(const char *);                   // 0x00126518
+
+int func_00129FD0(UnkParser *arg0, AnimModelDef *arg1, char *arg2)
+{
+    char mesh[0x80] = "";
+    char limbs[0x80] = "";
+    char sp100[0x80] = "";
+    char skeleton[0x80] = "";
+    char cls[0x80] = "";
+    char buf1[0x80];
+    char buf2[0x80];
+    f32 speed;
+    int ret = 0;
+
+    arg0->ReadString1C2C78("class", cls);
+    if (strlen(cls) != 0)
+    {
+        StrCat151D70(cls, "_");
+    }
+    arg0->ReadString1C2C78("name", arg2);
+    arg0->ReadString1C2C78("mesh", mesh);
+    arg0->ReadString1C2C78("limbs", limbs);
+    arg0->ReadString1C2C78("skeleton", skeleton);
+    strcpy(sp100, mesh);
+    func_0011AA28((char *)arg1, (int)mesh, (int)sp100, (int)limbs, skeleton);
+    strcpy((char *)arg1, arg2);
+    for (int i = 1; i < 3; i++)
+    {
+        sprintf(buf1, "%s_lod%d", mesh, i);
+        sprintf(buf2, "%s_lod%d", limbs, i);
+        func_0011AB00(arg1, i, (int)buf1, (int)buf1, (int)buf2);
+    }
+
+    int done = 0;
+    while (arg0->mEof102C == 0 && done == 0)
+    {
+        arg0->NextKeyword1C1D28(data_0025DE30);
+        switch (arg0->mToken14)
+        {
+        case 45:
+            arg0->ReadString1C2C78("name", buf1);
+            *(int *)((char *)arg1 + 0x48) = HashStringCRC32(buf1);
+            break;
+        case 28:
+            arg0->ReadString1C2C78("name", buf1);
+            arg1->AddEntry50(HashStringCRC32(buf1));
+            break;
+        case 35:
+        {
+            arg0->ReadString1C2C78("name", buf1);
+            if (arg0->ReadFloat1C3270("speed", &speed) == 0)
+            {
+                speed = 1.0f;
+            }
+            UnkTable8 *def = FindPickupDef(buf1);
+            if (def != 0)
+            {
+                arg1->SetField78(speed);
+                arg1->SetField7C(def);
+            }
+            else
+            {
+                printf("** Could not find animation set '%s' for character '%s'\n", buf1, arg2);
+            }
+            break;
+        }
+        case 36:
+        {
+            arg0->ReadString1C2C78("name", buf1);
+            UnkTable8 *def = FindPickupDef(buf1);
+            if (def != 0)
+            {
+                *(UnkTable8 **)((char *)arg1 + 0x51C) = def;
+            }
+            break;
+        }
+        case 39:
+        case 40:
+            break;
+        case 41:
+            arg0->ReadString1C2C78("name", buf1);
+            arg1->AddEntry98(HashStringCRC32(buf1));
+            break;
+        case 42:
+            arg0->ReadString1C2C78("text", (char *)arg1 + 0x11C);
+            break;
+        case 43:
+            ret = 1;
+            done = 1;
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+    return ret;
+}
+
+struct ActionDesc;
+int ActionDesc_ParseXML(ActionDesc *, const char *, UnkParser *); // 0x00181D50
+void func_00126760(void *, char *, UnkParser *); // 0x00126760
+void *MemAllocAligned1BD558(int, int);             // 0x001BD558
+void func_001BD9A8(int);                           // 0x001BD9A8
+void func_001BDEB0(int, int, void *, int);         // 0x001BDEB0
+int func_001BEB60(int);                            // 0x001BEB60
+
+void func_0012B9C8(char *arg0, UnkParser *arg1)
+{
+    char name[0x80];
+    char sp80[0x118];
+    char sp1A0[0x314];
+    void *sp4C0;
+    void *sp4C4;
+
+    int done = 0;
+    while (arg1->mEof102C == 0 && done == 0)
+    {
+        arg1->NextKeyword1C1D28(data_0025DE30);
+        switch (arg1->mToken14)
+        {
+        case 18:
+        case 24:
+            break;
+        case 26:
+            done = 1;
+            break;
+        case 25:
+        {
+            func_00126760(sp80, name, arg1);
+            int crc = HashStringCRC32(name);
+            func_001BD9A8(*(int *)(arg0 + 0x94));
+            *(int *)(arg0 + 0) += 1;
+            *(int *)(arg0 + 4) += 0x118;
+            sp4C0 = MemAllocAligned1BD558(0x118, 6);
+            if (sp4C0 != 0)
+            {
+                memcpy(sp4C0, sp80, 0x118);
+                if (*(int *)(arg0 + 8) == 0)
+                {
+                    *(int *)(arg0 + 8) = func_001BEB60(3);
+                }
+                func_001BDEB0(*(int *)(arg0 + 8), crc, &sp4C0, 4);
+            }
+            func_001BD9A8(0);
+            break;
+        }
+        case 19:
+            if (ActionDesc_ParseXML((ActionDesc *)sp1A0, name, arg1) != 0)
+            {
+                int crc = HashStringCRC32(name);
+                func_001BD9A8(*(int *)(arg0 + 0x94));
+                *(int *)(arg0 + 0) += 1;
+                *(int *)(arg0 + 4) += 0x314;
+                sp4C4 = MemAllocAligned1BD558(0x314, 6);
+                if (sp4C4 != 0)
+                {
+                    memcpy(sp4C4, sp1A0, 0x314);
+                    if (*(int *)(arg0 + 0x68) == 0)
+                    {
+                        *(int *)(arg0 + 0x68) = func_001BEB60(3);
+                    }
+                    func_001BDEB0(*(int *)(arg0 + 0x68), crc, &sp4C4, 4);
+                }
+                func_001BD9A8(0);
+            }
+            break;
+        default:
+            arg1->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}

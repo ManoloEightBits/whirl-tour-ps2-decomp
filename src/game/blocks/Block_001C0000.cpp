@@ -873,3 +873,97 @@ char *func_001C0158(int arg0, char *arg1, int arg2)
     }
 }
 #endif
+
+void func_001BB8B8(const char *, char *);
+int func_0023CA70(char *, int);
+int func_0023CCF8(int);
+
+int func_001C03C0(const char *arg0, void *arg1, int arg2, int arg3)
+{
+    char sp0[0x400];
+    int s2 = 1;
+    if (arg3 == 0)
+    {
+        int s3 = 0;
+        int s0;
+        if (*arg0 != 0)
+        {
+            func_001BB8B8(arg0, sp0);
+            FlushCache(0);
+            int t = func_0023CA70(sp0, 1);
+            FlushCache(0);
+            s0 = (t < 0) ? 0 : (t + 1);
+        }
+        else
+        {
+            s0 = 0;
+        }
+        if (s0 != 0)
+        {
+            s3 = 1;
+            FlushCache(0);
+            func_0023CCF8(s0 - 1);
+            FlushCache(0);
+        }
+        if (s3 != 0)
+        {
+            s2 = 0;
+        }
+    }
+    if (s2 != 0)
+    {
+        int s0;
+        s2 = 0;
+        if (*arg0 != 0)
+        {
+            func_001BB8B8(arg0, sp0);
+            FlushCache(0);
+            int t = func_0023CA70(sp0, 0x602);
+            FlushCache(0);
+            s0 = (t < 0) ? 0 : (t + 1);
+        }
+        else
+        {
+            s0 = 0;
+        }
+        if (s0 != 0)
+        {
+            FlushCache(0);
+            int fd = s0 - 1;
+            func_0023D320(fd, arg1, arg2);
+            FlushCache(0);
+            FlushCache(0);
+            func_0023CCF8(fd);
+            FlushCache(0);
+            s2 = 1;
+        }
+    }
+    return s2;
+}
+
+extern "C" void func_001B2FC0(Vec3f *, void *);
+
+#ifdef NON_MATCHING
+int func_001C3EF8(void *arg0Void, void *arg1Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    Vec3f sp0, sp10, sp20;
+    func_001B2FC0(&sp0, arg0 + 4);
+    func_001B2FC0(&sp10, arg1 + 4);
+    do {
+        sp20.x = sp0.x - sp10.x;
+        sp20.y = sp0.y - sp10.y;
+        sp20.z = sp0.z - sp10.z;
+    } while (0);
+    if (fabsf(*(f32 *)(arg0 + 4) - *(f32 *)(arg1 + 4)) >= 0.0001f)
+        return 0;
+    if (fabsf(*(f32 *)(arg0 + 8) - *(f32 *)(arg1 + 8)) >= 0.0001f)
+        return 0;
+    if (fabsf(*(f32 *)(arg0 + 0xC) - *(f32 *)(arg1 + 0xC)) >= 0.0001f)
+        return 0;
+    if (fabsf(*(f32 *)(arg0 + 0x10) - *(f32 *)(arg1 + 0x10)) >= 0.0001f)
+        return 0;
+    return 1;
+}
+#endif

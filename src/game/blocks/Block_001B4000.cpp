@@ -966,3 +966,50 @@ void func_001B6F98(UnkObj1B6F58 *arg0)
         memset((char *)arg0->mField08 + 2, 0, arg0->mField06 - 2);
     *(s16 *)arg0->mField08 = 0;
 }
+
+void func_001B4268(f32 *arg0, f32 *arg1)
+{
+    arg0[0] = 0.0f;
+    arg0[1] = -arg1[2];
+    arg0[2] = arg1[1];
+    arg0[3] = 0.0f;
+    arg0[4] = arg1[2];
+    arg0[5] = 0.0f;
+    arg0[6] = -arg1[0];
+    arg0[7] = 0.0f;
+    arg0[8] = -arg1[1];
+    arg0[9] = arg1[0];
+    arg0[10] = 0.0f;
+    arg0[11] = 0.0f;
+    arg0[12] = 0.0f;
+    arg0[13] = 0.0f;
+    arg0[14] = 0.0f;
+    arg0[15] = 1.0f;
+}
+
+#ifdef NON_MATCHING
+void func_001B48C8(f32 *arg0, f32 *arg1)
+{
+    f32 f20 = arg1[3] * 0.5f;
+    f32 f0 = Sin1B1910(f20);
+    arg0[0] = arg1[0] * f0;
+    arg0[1] = arg1[1] * f0;
+    arg0[2] = arg1[2] * f0;
+    arg0[3] = Cos1B19E8(f20);
+}
+#endif
+
+void func_001B65B0(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *a3 = (*(char ***)(arg0 + 0xC))[0];
+    int i;
+    for (i = 1; i < *(int *)(arg0 + 4); i++)
+    {
+        (*(char ***)(arg0 + 0xC))[i - 1] = (*(char ***)(arg0 + 0xC))[i];
+    }
+    (*(char ***)(arg0 + 0xC))[i - 1] = a3;
+    *(int *)(a3 + 4) = 0;
+    **(char **)(a3 + 8) = 0;
+    *(char **)(arg0 + 0x10) = a3;
+}

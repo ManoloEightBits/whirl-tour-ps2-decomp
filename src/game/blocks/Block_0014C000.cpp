@@ -1215,3 +1215,111 @@ int func_0014C720(char *arg0, char *arg1)
     return ret;
 }
 #endif
+
+struct UnkObjDef;
+extern "C" {
+void func_0014D950(void *);
+int func_001B08A0(void *);
+void *func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(int, void *, void *, int);
+}
+
+#ifdef NON_MATCHING
+// 0x0014F3D0: 59/59 diffs; arg2/dst $s0-$s3 register allocation differs.
+struct UnkEntry14F3D0
+{
+    u64 data[26];
+} __attribute__((aligned(16)));
+
+UnkEntry14F3D0 *func_0014F3D0(void *arg0Void, char *arg1, int arg2)
+{
+    char *arg0 = (char *)arg0Void;
+    UnkEntry14F3D0 sp0;
+    func_0014D950(&sp0);
+    int idx = (*(int *)(arg0 + 0x98))++;
+    UnkEntry14F3D0 *dst = (UnkEntry14F3D0 *)(*(char **)(arg0 + 0x9C) + idx * 0xD0);
+    *dst = sp0;
+    if (func_001B0D08(arg1) != 0)
+    {
+        *(int *)((char *)dst + 0x70) = func_001B0D08(arg1);
+    }
+    else
+    {
+        *(int *)((char *)dst + 0x70) = 0x80000000;
+    }
+    char *p = (char *)func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(arg2, arg1 + 0x18, arg1 + 0x24, func_001B08A0(arg1));
+    *(void **)((char *)dst + 0x64) = p;
+    *(UnkEntry14F3D0 **)(p + 0xA8) = dst;
+    return dst;
+}
+#endif
+
+extern int Method14F5D8__12UnkObj14F5D8[];
+
+#ifdef NON_MATCHING
+void *func_0014F618(int *arg0, UnkObjDef *arg1, int arg2)
+{
+    char *temp_v0 = (char *)MemAlloc1BD958(0x20);
+    if (temp_v0 != 0)
+    {
+        func_0014FB08((EnvObj *)temp_v0, arg1, 0);
+        *(int *)(temp_v0 + 0) = *arg0;
+        *(int *)(temp_v0 + 0x18) = arg2;
+        int var_s2 = 0;
+        int sp[3];
+        memset(sp, 0, 0xC);
+        if (func_00184E28(*arg0, 3, sp) != 0)
+        {
+            var_s2 = func_0016F768(__builtin_new(0x58), arg2, sp[0], sp[1], sp[2]);
+            func_0016F8D0__FPv(var_s2, 0);
+            func_001F48A0(arg2);
+            func_001F1E40(arg2, 0);
+            func_001F3470__FP22IVP_Real_Object_Fields(arg2);
+        }
+        *(int *)(temp_v0 + 0x1C) = var_s2;
+        if (var_s2 != 0)
+        {
+            func_00126620(*arg0, (int)temp_v0, (int)CallIfSet14F128__17UnkCallback14F128iii, 0);
+            *(int *)(temp_v0 + 0x14) = (int)Method14F5D8__12UnkObj14F5D8;
+        }
+    }
+    return temp_v0;
+}
+#endif
+
+#ifdef NON_MATCHING
+int func_0014CAF8(void *arg0Void, u32 arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    char *a3 = arg0 + 0xC;
+    arg0[0xC] = 'A';
+    *(u32 *)(arg0 + 4) = arg1;
+    *(int *)(arg0 + 8) = 0;
+    u32 i;
+    for (i = 1; i < 5U; i++)
+    {
+        a3[i] = '.';
+    }
+    a3[i] = 0;
+    return *(u32 *)(arg0 + 0x80) < arg1;
+}
+#endif
+
+struct Unk128_14ED48
+{
+    char pad[0x80];
+};
+
+#ifdef NON_MATCHING
+Unk128_14ED48 *func_0014ED48(void *arg0Void, Unk128_14ED48 *arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    int v0 = *(int *)(arg0 + 0x9C);
+    Unk128_14ED48 *a3 = (Unk128_14ED48 *)(*(char **)(arg0 + 0xA0) + (v0 << 7));
+    *(int *)(arg0 + 0x9C) = v0 + 1;
+    if (arg1 != 0)
+    {
+        *a3 = *arg1;
+    }
+    return a3;
+}
+#endif

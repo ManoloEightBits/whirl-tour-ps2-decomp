@@ -220,3 +220,172 @@ void func_001CB310(void *, UnkObj1CB310 *arg1)
     func_0020B298(arg1->mSub28 + 0x64, arg1->mField18);
     func_0020B298(s1->mSub10 + 0x64, s1->mField00);
 }
+
+extern "C" void func_001FC4A0__FP12UnkObj1FC4A0Pi(void *);
+
+#ifdef NON_MATCHING
+// 0x001C9B90: 41/89 diffs; linked-list & vector swap-remove scheduling.
+void func_001C9B90(void *arg0Void, void *arg1Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    if (*(u16 *)arg1 != 0xFFFF)
+    {
+        func_001FC4A0__FP12UnkObj1FC4A0Pi(*(void **)(*(char **)(arg0 + 4) + 4));
+        *(u16 *)arg1 = 0xFFFF;
+    }
+    char *p74 = *(char **)(arg1 + 0x74);
+    if (p74 != 0)
+    {
+        *(void **)(p74 + 0x78) = *(void **)(arg1 + 0x78);
+    }
+    char *p78 = *(char **)(arg1 + 0x78);
+    if (p78 != 0)
+    {
+        *(void **)(p78 + 0x74) = *(void **)(arg1 + 0x74);
+    }
+    else
+    {
+        *(void **)(arg0 + 8) = *(void **)(arg1 + 0x74);
+    }
+    char *a0 = arg1 + 0x18;
+    char *v1 = *(char **)(a0 + 8);
+    if (v1 != 0)
+    {
+        *(void **)(v1 + 0xC) = *(void **)(a0 + 0xC);
+    }
+    char *v1_4 = *(char **)(a0 + 0xC);
+    if (v1_4 == 0)
+    {
+        *(void **)(*(char **)(a0 + 0x10) + 0x20) = *(void **)(a0 + 8);
+    }
+    else
+    {
+        *(void **)(v1_4 + 8) = *(void **)(a0 + 8);
+    }
+    char *a0_2 = arg1 + 0x34;
+    char *v1_5 = *(char **)(a0_2 + 8);
+    if (v1_5 != 0)
+    {
+        *(void **)(v1_5 + 0xC) = *(void **)(a0_2 + 0xC);
+    }
+    char *v1_6 = *(char **)(a0_2 + 0xC);
+    if (v1_6 == 0)
+    {
+        *(void **)(*(char **)(a0_2 + 0x10) + 0x20) = *(void **)(a0_2 + 8);
+    }
+    else
+    {
+        *(void **)(v1_6 + 8) = *(void **)(a0_2 + 8);
+    }
+    char *vec = arg0 + 0xC;
+    int idx = *(u16 *)(vec + 2) - 1;
+    void **elems = *(void ***)(vec + 4);
+    while (idx >= 0 && elems[idx] != arg1)
+    {
+        idx--;
+    }
+    if (idx >= 0)
+    {
+        u16 n = *(u16 *)(vec + 2) - 1;
+        *(u16 *)(vec + 2) = n;
+        elems[idx] = elems[n];
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001CB270: 6/40 diffs; lw 0x10($a0) vs 0x8($a0) scheduling on else branch.
+void func_001CB270(void *arg0Void, void *arg1Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    char *p74 = *(char **)(arg1 + 0x74);
+    if (p74 != 0)
+    {
+        *(void **)(p74 + 0x78) = *(void **)(arg1 + 0x78);
+    }
+    char *p78 = *(char **)(arg1 + 0x78);
+    if (p78 != 0)
+    {
+        *(void **)(p78 + 0x74) = *(void **)(arg1 + 0x74);
+    }
+    else
+    {
+        *(void **)(arg0 + 0x14) = *(void **)(arg1 + 0x74);
+    }
+    char *a0 = arg1 + 0x18;
+    char *v1 = *(char **)(a0 + 8);
+    if (v1 != 0)
+    {
+        *(void **)(v1 + 0xC) = *(void **)(a0 + 0xC);
+    }
+    char *v1_4 = *(char **)(a0 + 0xC);
+    if (v1_4 != 0)
+    {
+        *(void **)(v1_4 + 8) = *(void **)(a0 + 8);
+    }
+    else
+    {
+        *(void **)(*(char **)(a0 + 0x10) + 0x24) = *(void **)(a0 + 8);
+    }
+    char *a1 = arg1 + 0x34;
+    char *v1_5 = *(char **)(a1 + 8);
+    if (v1_5 != 0)
+    {
+        *(void **)(v1_5 + 0xC) = *(void **)(a1 + 0xC);
+    }
+    char *v1_6 = *(char **)(a1 + 0xC);
+    if (v1_6 != 0)
+    {
+        *(void **)(v1_6 + 8) = *(void **)(a1 + 8);
+    }
+    else
+    {
+        *(void **)(*(char **)(a1 + 0x10) + 0x24) = *(void **)(a1 + 8);
+    }
+}
+#endif
+
+extern "C" void func_001C9CF8(void *, f32, f32);
+
+#ifdef NON_MATCHING
+void func_001CB360(void *arg0Void, f32 fparg0)
+{
+    char *arg0 = (char *)arg0Void;
+    char *v1 = *(char **)(arg0 + 0x28);
+    char *a1 = *(char **)(arg0 + 0x44);
+    if ((*(int *)(v1 + 0x78) & 7) == 0)
+    {
+        func_001C9CF8(a1, 0.0f, fparg0);
+        return;
+    }
+    if ((*(int *)(a1 + 0x78) & 7) != 0)
+    {
+        char *v1_2 = *(char **)(v1 + 0x9C);
+        char *v0 = *(char **)(a1 + 0x9C);
+        f32 f12 = *(f32 *)(v1_2 + 0x158) + *(f32 *)(v1_2 + 0x150) + 1e-10f;
+        f32 f13 = *(f32 *)(v0 + 0x158) + *(f32 *)(v0 + 0x150) + 1e-10f;
+        f32 f13_2 = f13 + (f12 * 0.1f);
+        f32 f12_2 = f12 + (f13 * 0.1f);
+        f32 f0 = fparg0 / (f12_2 + f13_2);
+        func_001C9CF8(a1, f0 * f12_2, f0 * f13_2);
+        return;
+    }
+    func_001C9CF8(a1, fparg0, 0.0f);
+}
+#endif
+
+extern "C" void func_001CA068(void *, void *);
+
+void func_001CB188(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *s0 = *(char **)(arg0 + 8);
+    while (s0 != 0)
+    {
+        char *a1 = s0;
+        s0 = *(char **)(s0 + 0x74);
+        func_001CA068(arg0, a1);
+    }
+}

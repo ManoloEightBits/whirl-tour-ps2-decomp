@@ -371,3 +371,17 @@ void func_00105C90(char *arg0, f32 dt)
     sp0.z = vz * dot + g * vz;
     SetPos0C__10IP_PosCtrlPC5Vec3f(*(void **)(arg0 + 0x158), &sp0);
 }
+
+f32 func_00106CC0(void *arg0Void, f32 fparg0)
+{
+    char *arg0 = (char *)arg0Void;
+    f32 f0 = *(f32 *)(arg0 + 0x130) - fparg0;
+    if (f0 > 0.0f)
+    {
+        *(f32 *)(arg0 + 0x130) = f0;
+        return f0;
+    }
+    *(u32 *)(arg0 + 0x20) = (*(u32 *)(arg0 + 0x20) & 0xFFFDFFFF) | 0x10000;
+    *(f32 *)(arg0 + 0x130) = 0.0f;
+    return 0.0f;
+}

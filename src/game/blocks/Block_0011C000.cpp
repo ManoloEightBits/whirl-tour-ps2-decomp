@@ -238,3 +238,193 @@ void func_0011F408(UnkObj11F408 *arg0, int arg1, const Mat4x4f *arg2, const Vec3
     func_0011EBC8(arg0, arg1, arg5);
 }
 #endif
+
+extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
+extern "C" f32 func_001B1850__Fv(f32); // 0x001B1850
+f32 func_001B18B8(f32);                // 0x001B18B8
+f32 Cos1B19E8(f32);                    // 0x001B19E8
+f32 Sin1B1910(f32);                    // 0x001B1910
+
+#ifdef NON_MATCHING
+// 533/536 diffs: 0x18 loop needs struct/pointer hoisting matching GAME's -0xC0 stack
+void func_0011FE08(char *arg0, char *arg1)
+{
+    *(f32 *)(arg0 + 0x48) += *(f32 *)(arg1 + 0x48);
+    *(f32 *)(arg0 + 0x44) += *(f32 *)(arg1 + 0x44);
+    *(f32 *)(arg0 + 0x50) += *(f32 *)(arg1 + 0x50);
+    *(f32 *)(arg0 + 0x4C) += *(f32 *)(arg1 + 0x4C);
+    *(f32 *)(arg0 + 0x58) += *(f32 *)(arg1 + 0x50);
+    *(f32 *)(arg0 + 0x54) += *(f32 *)(arg1 + 0x54);
+    *(f32 *)(arg0 + 0x5C) += *(f32 *)(arg1 + 0x5C);
+    *(f32 *)(arg0 + 0x60) += *(f32 *)(arg1 + 0x60);
+    *(f32 *)(arg0 + 0x64) += *(f32 *)(arg1 + 0x64);
+    *(f32 *)(arg0 + 0x68) += *(f32 *)(arg1 + 0x68);
+    *(f32 *)(arg0 + 0x6C) += *(f32 *)(arg1 + 0x6C);
+    *(f32 *)(arg0 + 0x70) += *(f32 *)(arg1 + 0x70);
+    *(f32 *)(arg0 + 0x74) += *(f32 *)(arg1 + 0x74);
+    *(f32 *)(arg0 + 0x78) += *(f32 *)(arg1 + 0x78);
+    *(f32 *)(arg0 + 0x7C) += *(f32 *)(arg1 + 0x7C);
+    *(f32 *)(arg0 + 0x80) += *(f32 *)(arg1 + 0x80);
+    *(f32 *)(arg0 + 0x84) += *(f32 *)(arg1 + 0x84);
+    *(f32 *)(arg0 + 0x88) += *(f32 *)(arg1 + 0x88);
+    *(f32 *)(arg0 + 0x8C) += *(f32 *)(arg1 + 0x8C);
+    *(f32 *)(arg0 + 0x90) += *(f32 *)(arg1 + 0x90);
+    *(f32 *)(arg0 + 0x94) += *(f32 *)(arg1 + 0x94);
+    *(f32 *)(arg0 + 0x98) = Cos1B19E8(func_001B1850__Fv(*(f32 *)(arg1 + 0x98)) + func_001B1850__Fv(*(f32 *)(arg0 + 0x98)));
+    *(f32 *)(arg0 + 0x9C) = Cos1B19E8(func_001B1850__Fv(*(f32 *)(arg1 + 0x9C)) + func_001B1850__Fv(*(f32 *)(arg0 + 0x9C)));
+    *(f32 *)(arg0 + 0xA0) += *(f32 *)(arg1 + 0xA0);
+    *(f32 *)(arg0 + 0xA4) = Cos1B19E8(func_001B1850__Fv(*(f32 *)(arg1 + 0xA4)) + func_001B1850__Fv(*(f32 *)(arg0 + 0xA4)));
+    *(f32 *)(arg0 + 0xA8) = Cos1B19E8(func_001B1850__Fv(*(f32 *)(arg1 + 0xA8)) + func_001B1850__Fv(*(f32 *)(arg0 + 0xA8)));
+    *(f32 *)(arg0 + 0xAC) += *(f32 *)(arg1 + 0xAC);
+    *(f32 *)(arg0 + 0xB0) += *(f32 *)(arg1 + 0xB0);
+    *(f32 *)(arg0 + 0xB4) = Sin1B1910(func_001B18B8(*(f32 *)(arg1 + 0xB4)) + func_001B18B8(*(f32 *)(arg0 + 0xB4)));
+    *(f32 *)(arg0 + 0xC8) += *(f32 *)(arg1 + 0xC8);
+    *(f32 *)(arg0 + 0xCC) = Cos1B19E8(func_001B1850__Fv(*(f32 *)(arg1 + 0xCC)) + func_001B1850__Fv(*(f32 *)(arg0 + 0xCC)));
+    *(f32 *)(arg0 + 0xB8) += *(f32 *)(arg1 + 0xB8);
+    *(f32 *)(arg0 + 0xBC) += *(f32 *)(arg1 + 0xBC);
+    *(f32 *)(arg0 + 0xC0) += *(f32 *)(arg1 + 0xC0);
+    *(f32 *)(arg0 + 0xC4) = Cos1B19E8(func_001B1850__Fv(*(f32 *)(arg1 + 0xC4)) + func_001B1850__Fv(*(f32 *)(arg0 + 0xC4)));
+    *(f32 *)(arg0 + 0xD0) += *(f32 *)(arg1 + 0xD0);
+    *(f32 *)(arg0 + 0xD4) += *(f32 *)(arg1 + 0xD4);
+    *(f32 *)(arg0 + 0xD8) += *(f32 *)(arg1 + 0xD8);
+    *(f32 *)(arg0 + 0xDC) += *(f32 *)(arg1 + 0xDC);
+    *(f32 *)(arg0 + 0xE0) += *(f32 *)(arg1 + 0xE0);
+    *(f32 *)(arg0 + 0xE4) = Sin1B1910(func_001B18B8(*(f32 *)(arg1 + 0xE4)) + func_001B18B8(*(f32 *)(arg0 + 0xE4)));
+    *(f32 *)(arg0 + 0xE8) += *(f32 *)(arg1 + 0xE8);
+    *(f32 *)(arg0 + 0xEC) += *(f32 *)(arg1 + 0xEC);
+    *(f32 *)(arg0 + 0xF0) += *(f32 *)(arg1 + 0xF0);
+    *(f32 *)(arg0 + 0xF4) += *(f32 *)(arg1 + 0xF4);
+    *(f32 *)(arg0 + 0xF8) += *(f32 *)(arg1 + 0xF8);
+    *(f32 *)(arg0 + 0xFC) += *(f32 *)(arg1 + 0xFC);
+    *(f32 *)(arg0 + 0x100) += *(f32 *)(arg1 + 0x100);
+    *(f32 *)(arg0 + 0x104) += *(f32 *)(arg1 + 0x104);
+    *(f32 *)(arg0 + 0x108) += *(f32 *)(arg1 + 0x108);
+    *(f32 *)(arg0 + 0x10C) += *(f32 *)(arg1 + 0x10C);
+    *(f32 *)(arg0 + 0x110) += *(f32 *)(arg1 + 0x110);
+    *(f32 *)(arg0 + 0x114) += *(f32 *)(arg1 + 0x114);
+    *(f32 *)(arg0 + 0x11C) += *(f32 *)(arg1 + 0x11C);
+    *(f32 *)(arg0 + 0x120) += *(f32 *)(arg1 + 0x120);
+    *(f32 *)(arg0 + 0x124) += *(f32 *)(arg1 + 0x124);
+    *(f32 *)(arg0 + 0x118) += *(f32 *)(arg1 + 0x118);
+    *(f32 *)(arg0 + 0x128) += *(f32 *)(arg1 + 0x128);
+    *(f32 *)(arg0 + 0x12C) += *(f32 *)(arg1 + 0x12C);
+    *(f32 *)(arg0 + 0x130) += *(f32 *)(arg1 + 0x130);
+    *(f32 *)(arg0 + 0x134) += *(f32 *)(arg1 + 0x134);
+    *(f32 *)(arg0 + 0x138) += *(f32 *)(arg1 + 0x138);
+    *(f32 *)(arg0 + 0x13C) += *(f32 *)(arg1 + 0x13C);
+    *(f32 *)(arg0 + 0x140) = Sin1B1910(func_001B18B8(*(f32 *)(arg1 + 0x140)) + func_001B18B8(*(f32 *)(arg0 + 0x140)));
+    *(f32 *)(arg0 + 0x144) += *(f32 *)(arg1 + 0x144);
+    *(f32 *)(arg0 + 0x148) += *(f32 *)(arg1 + 0x148);
+    *(f32 *)(arg0 + 0x14C) += *(f32 *)(arg1 + 0x14C);
+    *(f32 *)(arg0 + 0x150) += *(f32 *)(arg1 + 0x150);
+    *(f32 *)(arg0 + 0x154) += *(f32 *)(arg1 + 0x154);
+    *(f32 *)(arg0 + 0x158) += *(f32 *)(arg1 + 0x158);
+    *(f32 *)(arg0 + 0x15C) += *(f32 *)(arg1 + 0x15C);
+    *(f32 *)(arg0 + 0x160) += *(f32 *)(arg1 + 0x160);
+    *(f32 *)(arg0 + 0x164) += *(f32 *)(arg1 + 0x164);
+    *(f32 *)(arg0 + 0x168) += *(f32 *)(arg1 + 0x168);
+    *(f32 *)(arg0 + 0x16C) += *(f32 *)(arg1 + 0x16C);
+    *(f32 *)(arg0 + 0x170) += *(f32 *)(arg1 + 0x170);
+    *(f32 *)(arg0 + 0x174) += *(f32 *)(arg1 + 0x174);
+    *(f32 *)(arg0 + 0x178) += *(f32 *)(arg1 + 0x178);
+    *(f32 *)(arg0 + 0x17C) += *(f32 *)(arg1 + 0x17C);
+    *(int *)(arg0 + 0x180) |= *(int *)(arg1 + 0x180);
+    *(f32 *)(arg0 + 0x514) += *(f32 *)(arg1 + 0x514);
+
+    if (*(int *)(arg0 + 0x184) == 0 && *(int *)(arg1 + 0x184) != 0)
+    {
+        int n = *(int *)(arg1 + 0x184);
+        *(int *)(arg0 + 0x184) = n;
+        memcpy(arg0 + 0x188, arg1 + 0x188, n * 8);
+    }
+    if (*(int *)(arg0 + 0x1D8) == 0 && *(int *)(arg1 + 0x1D8) != 0)
+    {
+        int n = *(int *)(arg1 + 0x1D8);
+        *(int *)(arg0 + 0x1D8) = n;
+        memcpy(arg0 + 0x1DC, arg1 + 0x1DC, n * 4);
+    }
+
+    for (int i = 0; i < 0x18; i++)
+    {
+        int n0 = *(int *)(arg1 + 0x204 + i * 4);
+        if (n0 != 0 && *(int *)(arg0 + 0x204 + i * 4) == 0)
+        {
+            *(int *)(arg0 + 0x204 + i * 4) = n0;
+            for (int j = 0; j < *(int *)(arg1 + 0x204 + i * 4); j++)
+            {
+                *(int *)(arg0 + 0x264 + i * 4 + j * 4) = *(int *)(arg1 + 0x264 + i * 4 + j * 4);
+            }
+        }
+        int n1 = *(int *)(arg1 + 0x2C4 + i * 4);
+        if (n1 != 0 && *(int *)(arg0 + 0x2C4 + i * 4) == 0)
+        {
+            *(int *)(arg0 + 0x2C4 + i * 4) = n1;
+            for (int j = 0; j < *(int *)(arg1 + 0x2C4 + i * 4); j++)
+            {
+                *(int *)(arg0 + 0x324 + i * 4 + j * 4) = *(int *)(arg1 + 0x324 + i * 4 + j * 4);
+            }
+        }
+        int n2 = *(int *)(arg1 + 0x384 + i * 4);
+        if (n2 != 0 && *(int *)(arg0 + 0x384 + i * 4) == 0)
+        {
+            *(int *)(arg0 + 0x384 + i * 4) = n2;
+            for (int j = 0; j < *(int *)(arg1 + 0x384 + i * 4); j++)
+            {
+                *(int *)(arg0 + 0x3E4 + i * 4 + j * 4) = *(int *)(arg1 + 0x3E4 + i * 4 + j * 4);
+            }
+        }
+        int n3 = *(int *)(arg1 + 0x444 + i * 4);
+        if (n3 != 0 && *(int *)(arg0 + 0x444 + i * 4) == 0)
+        {
+            *(int *)(arg0 + 0x444 + i * 4) = n3;
+            for (int j = 0; j < *(int *)(arg1 + 0x444 + i * 4); j++)
+            {
+                *(int *)(arg0 + 0x4A4 + i * 4 + j * 4) = *(int *)(arg1 + 0x4A4 + i * 4 + j * 4);
+            }
+        }
+    }
+
+    if (*(int *)(arg1 + 0x504) != 0 && *(int *)(arg0 + 0x504) == 0)
+    {
+        *(int *)(arg0 + 0x504) = *(int *)(arg1 + 0x504);
+        for (int j = 0; j < *(int *)(arg1 + 0x504); j++)
+        {
+            *(int *)(arg0 + 0x508 + j * 4) = *(int *)(arg1 + 0x508 + j * 4);
+        }
+    }
+    if (*(int *)(arg1 + 0x50C) != 0 && *(int *)(arg0 + 0x50C) == 0)
+    {
+        *(int *)(arg0 + 0x50C) = *(int *)(arg1 + 0x50C);
+        for (int j = 0; j < *(int *)(arg1 + 0x50C); j++)
+        {
+            *(int *)(arg0 + 0x510 + j * 4) = *(int *)(arg1 + 0x510 + j * 4);
+        }
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+void func_0011F7A8(void *arg0Void, f32 fparg0)
+{
+    char *arg0 = (char *)arg0Void;
+    f32 f0 = fparg0 * *(f32 *)(arg0 + 0x5C);
+    if (f0 <= 0.0f) f0 = 0.0001f;
+    *(f32 *)(*(char **)(arg0 + 0x50) + 0x38) = f0;
+
+    f32 f0_2 = fparg0 * *(f32 *)(arg0 + 0x64);
+    if (f0_2 <= 0.0f) f0_2 = 0.0001f;
+    *(f32 *)(*(char **)(arg0 + 0x54) + 0x38) = f0_2;
+
+    f32 f0_3 = fparg0 * *(f32 *)(arg0 + 0x68);
+    if (f0_3 <= 0.0f) f0_3 = 0.0001f;
+    *(f32 *)(*(char **)(arg0 + 0x58) + 0x38) = f0_3;
+
+    f32 f0_4 = fparg0 * *(f32 *)(arg0 + 0x64);
+    if (f0_4 <= 0.0f) f0_4 = 0.0001f;
+    *(f32 *)(*(char **)(arg0 + 0x54) + 0x38) = f0_4;
+
+    f32 f12 = fparg0 * *(f32 *)(arg0 + 0x60);
+    if (f12 <= 0.0f) f12 = 0.0001f;
+    *(f32 *)(*(char **)(arg0 + 0x4C) + 0x38) = f12;
+}
+#endif

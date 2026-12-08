@@ -681,3 +681,108 @@ void func_001C45B8(UnkObj1C43F0 *arg0, UnkObj1C43F0 *arg1, Vec3f *arg2, f32 fpar
     arg2->y = y + fparg0 * dy;
     arg2->z = z + fparg0 * dz;
 }
+
+struct V3_1C5F
+{
+    f32 x, y, z;
+    inline void Set(f32 a, f32 b, f32 c) { x = a; z = c; y = b; }
+};
+
+void func_001C5FB8(f32 *arg0, f32 fparg0)
+{
+    V3_1C5F *m = (V3_1C5F *)arg0;
+    m[0].Set(Cos1B19E8(fparg0), Sin1B1910(fparg0), 0.0f);
+    m[1].Set(-Sin1B1910(fparg0), Cos1B19E8(fparg0), 0.0f);
+    m[2].Set(0.0f, 0.0f, 1.0f);
+}
+
+void func_001C5F28(f32 *arg0, f32 fparg0)
+{
+    V3_1C5F *m = (V3_1C5F *)arg0;
+    m[0].Set(Cos1B19E8(fparg0), 0.0f, Sin1B1910(fparg0));
+    m[1].Set(0.0f, 1.0f, 0.0f);
+    m[2].Set(-Sin1B1910(fparg0), 0.0f, Cos1B19E8(fparg0));
+}
+
+static inline int Fill1C50A0(UnkObj1C50A0 *arg0, u8 **arg1, u32 *arg2, u32 arg3)
+{
+    u32 pos = arg0->mPos10;
+    if (pos >= arg3)
+    {
+        return 1;
+    }
+    u32 rem = arg3 - pos;
+    u32 n = (*arg2 < rem) ? *arg2 : rem;
+    memcpy(arg0->mBuf0C + pos, *arg1, n);
+    arg0->mPos10 += n;
+    *arg2 -= n;
+    *arg1 += n;
+    return arg0->mPos10 == arg3;
+}
+
+#ifdef NON_MATCHING
+int func_001C4D20(void *arg0Void, u8 *arg1, u32 arg2)
+{
+    char *arg0 = (char *)arg0Void;
+    switch (*(int *)(arg0 + 0))
+    {
+    case 0:
+        arg2 -= 0xC;
+        *(int *)(arg0 + 0x18) = *(int *)(arg1 + 4);
+        *(int *)(arg0 + 0x14) = *(int *)(arg1 + 8) + 0x400;
+        arg1 += 0xC;
+        *(void **)(arg0 + 4) = MemAlloc1BD958(0x4010);
+        *(void **)(arg0 + 0xC) = MemAlloc1BD958(*(int *)(arg0 + 0x14));
+        *(int *)(arg0 + 0) = 1;
+        *(u32 *)(arg0 + 0x10) = 0;
+    case 1:
+        while (Fill1C50A0((UnkObj1C50A0 *)arg0, &arg1, &arg2, 4) != 0)
+        {
+            int s3 = *(int *)*(void **)(arg0 + 0xC);
+            if (s3 == 0)
+            {
+                *(int *)(arg0 + 0) = 2;
+                break;
+            }
+            if (Fill1C50A0((UnkObj1C50A0 *)arg0, &arg1, &arg2, s3 + 4) == 0)
+                break;
+            int sp0;
+            func_001C55E0(*(void **)(arg0 + 4), *(char **)(arg0 + 0xC) + 4, s3, *(void **)(arg0 + 8), &sp0);
+            *(u32 *)(arg0 + 0x10) = 0;
+            *(int *)(arg0 + 8) += sp0;
+        }
+        break;
+    case 2:
+        break;
+    }
+    return *(int *)(arg0 + 0) == 2;
+}
+#endif
+
+#ifdef NON_MATCHING
+void func_001C4130(void *arg0Void, u32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    char *arg0 = (char *)arg0Void;
+    switch (arg1)
+    {
+    case 3:
+        *(f32 *)(arg0 + 0x14) = fparg0;
+        *(f32 *)(arg0 + 0x18) = fparg1;
+        *(f32 *)(arg0 + 0x1C) = fparg2;
+        break;
+    case 5:
+    case 13:
+        *(f32 *)(arg0 + 0x1C) = fparg0;
+        *(f32 *)(arg0 + 0x20) = fparg1;
+        *(f32 *)(arg0 + 0x24) = fparg2;
+        break;
+    case 1:
+    case 9:
+    case 12:
+        *(f32 *)(arg0 + 4) = fparg0;
+        *(f32 *)(arg0 + 8) = fparg1;
+        *(f32 *)(arg0 + 0xC) = fparg2;
+        break;
+    }
+}
+#endif

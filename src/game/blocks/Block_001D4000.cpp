@@ -520,3 +520,69 @@ void IVP_SurfaceManager_Ball_Slot5_001D56C8(UnkObj1D56C8 *arg0, Vec3f *arg1, int
     arg5->mData08[arg5->mCount04] = val;
     arg5->mCount04++;
 }
+
+extern "C" void func_001D2F48(void *, void *);
+
+struct Unk1D42D8_1
+{
+    int mType00;
+    char pad04[0x18];
+    int mField1C;
+    char pad20[0x58];
+    u8 mFlags78;
+    char pad79[0x0B];
+    char **mObj84;
+};
+
+struct Unk1D42D8_0
+{
+    char pad00[0x54];
+    int mFlags54;
+
+    void Method1D42D8(Unk1D42D8_1 *arg1);
+};
+
+void Unk1D42D8_0::Method1D42D8(Unk1D42D8_1 *arg1)
+{
+    if (arg1 != 0)
+    {
+        int v1 = mFlags54;
+        if (v1 & 1)
+        {
+            if (arg1->mField1C != 0)
+            {
+                return;
+            }
+        }
+        if (v1 & 2)
+        {
+            if ((arg1->mFlags78 & 0x10) == 0)
+            {
+                return;
+            }
+        }
+        if (v1 & 4)
+        {
+            if (arg1->mFlags78 & 0x10)
+            {
+                return;
+            }
+        }
+    }
+    if (arg1->mType00 != 2)
+    {
+        if (arg1->mType00 == 3)
+        {
+            func_001D2F48(this, arg1);
+        }
+    }
+    else
+    {
+        char **a3 = arg1->mObj84;
+        char *vtable = *a3;
+        int off = *(short *)(vtable + 0x38);
+        typedef void (*Fn)(void *, void *, void *);
+        Fn fn = *(Fn *)(vtable + 0x3C);
+        fn((char *)a3 + off, this, arg1);
+    }
+}

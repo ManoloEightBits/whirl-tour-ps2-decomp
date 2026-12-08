@@ -873,3 +873,86 @@ void func_001ADC38(Obj1AF5E0 *arg0, f32 arg1)
     }
 }
 #endif
+
+extern "C" f32 func_002475A8(f32, f32);
+
+#ifdef NON_MATCHING
+int func_001AFD38(void *arg0Void, f32 fparg0)
+{
+    char *arg0 = (char *)arg0Void;
+    int s1 = 0;
+    f32 f2 = *(f32 *)(arg0 + 4);
+    int v1 = *(int *)(arg0 + 0);
+    *(f32 *)(arg0 + 8) = f2;
+    if ((v1 & 1) == 0)
+    {
+        f32 f1 = fparg0 * 4800.0f;
+        f32 nf;
+        if (v1 & 2)
+        {
+            nf = f2 - f1;
+            if (nf <= *(f32 *)(arg0 + 0x18))
+            {
+                s1 = 1;
+            }
+        }
+        else
+        {
+            nf = f2 + f1;
+            if (*(f32 *)(arg0 + 0x18) <= nf)
+            {
+                s1 = 1;
+            }
+        }
+        *(f32 *)(arg0 + 4) = nf;
+        if (s1 != 0)
+        {
+            f32 cnt = *(f32 *)(arg0 + 0x1C);
+            if (cnt == 0.0f)
+            {
+                *(f32 *)(arg0 + 4) = func_002475A8(*(f32 *)(arg0 + 4), *(f32 *)(arg0 + 0x14));
+            }
+            else
+            {
+                f32 ncnt = cnt - 1.0f;
+                *(f32 *)(arg0 + 0x1C) = ncnt;
+                if (ncnt <= 0.0f)
+                {
+                    *(f32 *)(arg0 + 0x1C) = 0.0f;
+                    *(int *)(arg0 + 0) |= 1;
+                    *(f32 *)(arg0 + 4) = *(f32 *)(arg0 + 0x18);
+                }
+            }
+        }
+    }
+    return s1;
+}
+#endif
+
+void func_001ACE68(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    *(int *)(arg0 + 0) = 3;
+    func_001ACF28(arg0, 1, 0.0f);
+    *(int *)(arg0 + 0x50) = (func_00253E88(1, 0x80E0, 0, 2, 0, 0) & 0xFFFFFF) - *(int *)(arg0 + 0x44);
+    func_00253E88(1, 0x80D0, 0, 0, *(int *)(arg0 + 0x58), 0x4000, *(int *)(arg0 + 0x5C));
+}
+
+extern "C" u32 func_001C4058__Fi(int);
+
+void *func_001AF1D8(int arg0, int arg1)
+{
+    u32 v0_2 = func_001C4058__Fi(arg0);
+    char *v0 = (char *)MemAlloc1BD958__Fi(arg1 * v0_2 + 0x10);
+    if (v0 != 0)
+    {
+        *(s8 *)(v0 + 0) = (s8)arg0;
+        *(s8 *)(v0 + 1) = (s8)(v0_2 >> 2);
+        *(s16 *)(v0 + 0xE) = (s16)arg1;
+        *(s16 *)(v0 + 2) = 0;
+        *(int *)(v0 + 4) = 0;
+        *(int *)(v0 + 8) = 0;
+        *(s16 *)(v0 + 0xC) = 0;
+    }
+    return v0;
+}

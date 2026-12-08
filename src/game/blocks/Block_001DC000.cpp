@@ -837,3 +837,35 @@ void func_001DCD58(UnkObj1DCCD0 *arg0, int arg1)
     }
 }
 #endif
+
+extern "C" void *func_00217C00(void *, int, int);
+extern "C" void *func_00222320(void *, int, int);
+
+struct Unk60_1DC270 { char pad[0x60]; };
+struct Unk70_1DC090 { char pad[0x70]; };
+
+void *func_001DC270(int arg0, int arg1)
+{
+    return func_00217C00(new Unk60_1DC270, arg0, arg1);
+}
+
+void *func_001DC090(void *unused, int arg1, int arg2)
+{
+    return func_00222320(new Unk70_1DC090, arg1, arg2);
+}
+
+extern "C" void *func_0021B400__FPvN20(void *, int, int);
+extern "C" void *func_0021B9D0(void *, int, int);
+
+struct Unk130_1DC228 { char pad[0x130]; };
+struct UnkE0_1DC1E0 { char pad[0xE0]; };
+
+void *func_001DC228(int arg0, int arg1)
+{
+    return func_0021B400__FPvN20(new Unk130_1DC228, arg0, arg1);
+}
+
+void *func_001DC1E0(int arg0, int arg1)
+{
+    return func_0021B9D0(new UnkE0_1DC1E0, arg0, arg1);
+}

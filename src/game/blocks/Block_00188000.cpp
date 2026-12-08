@@ -4,7 +4,7 @@
 
 #include "game/FEScreen.h"
 
-void func_001911B0(int, int); // 0x001911B0
+u32 func_001911B0(int, int); // 0x001911B0
 
 // UnkObj18B748 (0x0018B748..0x0018B750): no RTTI; its layout is the fields these methods use.
 struct UnkObj18B748
@@ -464,3 +464,84 @@ UnkObj18B200 *func_0018B200()
     }
     return obj;
 }
+
+extern "C" {
+int func_00190D90__Fv(int);
+void func_00190EE8__FP12UnkObj191350i(int, int);
+int func_00190EB8__Fii(int, int);
+int func_001911C8__Fv(int, int);
+int func_00190F78(int, int);
+}
+
+#ifdef NON_MATCHING
+// 0x0018AEA8: 32/82 diffs; GCC emits movz vs GAME bne in case 2.
+void func_0018AEA8(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    {
+        switch (*(int *)(arg0 + 0x56C))
+        {
+        case 0x64:
+            func_00190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            *(int *)(arg0 + 0x56C) += 1;
+            break;
+        case 0x65:
+        {
+            int v0 = func_00190EB8__Fii(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            switch (v0)
+            {
+            case 0:
+                *(int *)(arg0 + 0x560) = 0;
+                break;
+            case 1:
+            case 3:
+                *(int *)(arg0 + 0x560) = 1;
+                break;
+            case 2:
+                if (func_001911C8__Fv(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) != 0)
+                {
+                    int val;
+                    if (func_00190F78(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) != 0)
+                    {
+                        val = 5;
+                        if (*(int *)(arg0 + 0x55C) == (*(int *)(arg0 + 0xA0) + *(int *)(arg0 + 0x144)))
+                        {
+                            val = 6;
+                        }
+                    }
+                    else
+                    {
+                        val = 3;
+                        if (func_001911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
+                        {
+                            val = 4;
+                        }
+                    }
+                    *(int *)(arg0 + 0x560) = val;
+                }
+                else
+                {
+                    *(int *)(arg0 + 0x560) = v0;
+                }
+                break;
+            }
+            *(void **)(arg0 + 0x18) = (void *)&func_0018B968;
+            break;
+        }
+        }
+    }
+}
+#endif
+
+extern "C" int GetField44__12UnkObj190D70(void *);
+extern "C" int GetField40__12UnkObj190D70(void *);
+
+#ifdef NON_MATCHING
+f32 func_0018B760(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    f32 num = (f32)GetField44__12UnkObj190D70(*(void **)(arg0 + 0x94));
+    return num / (f32)GetField40__12UnkObj190D70(*(void **)(arg0 + 0x94));
+}
+#endif

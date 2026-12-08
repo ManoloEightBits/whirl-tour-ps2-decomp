@@ -625,3 +625,19 @@ unsigned int func_001A04B8(int w, int h, unsigned int fmt)
     return (((unsigned int)(h + 0x1F) >> 5) * ((unsigned int)(w + 0x3F) >> 6)) << 5;
 }
 #endif
+
+#ifdef NON_MATCHING
+void func_001A0720()
+{
+    data_00266088 = 0x100;
+    data_00266080 = 0;
+    data_00266084 = 0;
+    for (u32 i = 0; i < 0x100U; i++)
+    {
+        data_00266090[i].mField00 = 0;
+        data_00266090[i].mField08 = -1;
+        data_00266090[i].mField0C = 0;
+        data_00266090[i].mField0E = 0;
+    }
+}
+#endif

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/libc.h"
 
 #include "game/Parser.h"
 
@@ -524,3 +525,166 @@ void func_00139FB8(void *arg0Void, int arg1)
     if (arg1 & 1)
         delete arg0;
 }
+
+extern "C" void *__builtin_new(u32);               // 0x00100BE8
+int Action1830A0(int);                             // 0x00126578
+void func_00126540(int, int, int);                 // 0x00126540
+int Action182F88(int);                             // 0x001264F0
+UnkObj1190B8 *func_00118478(void *, int, int, int); // 0x00118478
+s8 GetGoalDone155070(int, int);                    // 0x00155070
+s8 func_001553C0();                                // 0x001553C0
+void *FindFont1264A8(const char *);                // 0x001264A8
+int *CreateTextObj198E48(void *, const char *, f32, f32, f32); // 0x00198E48
+
+struct Entry138B30
+{
+    void *mPtr00;          // 0x00
+    UnkObj1190B8 *mObj04;  // 0x04
+};
+
+#ifdef NON_MATCHING
+// 138/142 diffs: register shift ($s0..$s6 vs $s1..$s7) and arr08 pointer hoisting
+void *func_00138B30(char *arg0, int arg1)
+{
+    arg0[0] = 0;
+    arg0[3] = 0;
+    *(int *)(arg0 + 0x18) = 0;
+    arg0[4] = 0;
+    *(int *)(arg0 + 0x14) = arg1;
+    arg0[1] = -1;
+    u8 cnt = Action1830A0(8);
+    *(u8 *)(arg0 + 2) = cnt;
+    int sz1 = cnt * 4;
+    void **arr = (void **)MemAlloc1BD958(sz1);
+    memset(arr, 0, sz1);
+    func_00126540(8, (int)arr, *(u8 *)(arg0 + 2));
+    int sz2 = *(u8 *)(arg0 + 2) * 8;
+    Entry138B30 *entries = (Entry138B30 *)MemAlloc1BD958(sz2);
+    *(Entry138B30 **)(arg0 + 0x1C) = entries;
+    memset(entries, 0, sz2);
+
+    for (int i = 0; i < *(u8 *)(arg0 + 2); i++)
+    {
+        int r = Action182F88(*(int *)((char *)arr[i] + 4));
+        if (r != 0)
+        {
+            UnkObj1190B8 *obj = func_00118478(__builtin_new(0x60), r, 0, 0);
+            (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = obj;
+            if (!(*(u16 *)((char *)obj + 0x4A) & 0x40))
+            {
+                (*(Entry138B30 **)(arg0 + 0x1C))[i].mPtr00 = arr[i];
+            }
+            else
+            {
+                if (obj != 0)
+                {
+                    func_001190B8(obj, 3);
+                }
+                (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = 0;
+                (*(Entry138B30 **)(arg0 + 0x1C))[i].mPtr00 = 0;
+            }
+        }
+        else
+        {
+            (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = 0;
+            (*(Entry138B30 **)(arg0 + 0x1C))[i].mPtr00 = 0;
+        }
+    }
+
+    MemFree1BD978(arr);
+    for (u8 i = 0; i < 7; i++)
+    {
+        arg0[8 + i] = GetGoalDone155070(i, gGameCtx262250->mField14);
+    }
+    arg0[0xF] = GetGoalDone155070(4, gGameCtx262250->mField14);
+    arg0[0x10] = GetGoalDone155070(4, gGameCtx262250->mField14);
+    arg0[0x11] = func_001553C0();
+    arg0[0x12] = 0;
+    int *txt = CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
+    *(int **)(arg0 + 0x20) = txt;
+    *txt |= 2;
+    return arg0;
+}
+#endif
+
+struct TextObj;
+void DrawText19B758(TextObj *);
+extern "C" {
+void glDisable(int);
+void glEnable(int);
+void glDepthMask(int);
+int sprintf(char *, const char *, ...);
+}
+
+#ifdef NON_MATCHING
+// 0x00138820: 25/59 diffs; bitfield/flag nop scheduling on TextObj->mFlags00.
+void func_00138820(int arg0, int arg1, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    char sp0[0x20];
+    sprintf(sp0, "%d", arg1);
+    int *v0 = CreateTextObj198E48(FindFont1264A8("font_body"), sp0, fparg0, fparg1, 0.0f);
+    *(f32 *)((char *)v0 + 0x1C) = fparg2;
+    Vec3f *v0_2 = (Vec3f *)((char *)v0 + 0x1C);
+    v0_2->y = 1.0f;
+    v0_2->z = 1.0f;
+    if (v0 != 0)
+    {
+        if (arg0 != 0)
+        {
+            *v0 |= 0x20;
+        }
+        else
+        {
+            *v0 |= 0x21;
+        }
+        glDisable(0xB71);
+        glDepthMask(0);
+        DrawText19B758((TextObj *)v0);
+        glEnable(0xB71);
+        glDepthMask(1);
+        Release198F38(v0);
+    }
+}
+#endif
+
+int func_00139910(u8 *arg0)
+{
+    int s4 = 0;
+    u8 *p = arg0 + 8;
+    for (u8 i = 0; i < 7; i++)
+    {
+        if (p[i] != GetGoalDone155070(i, gGameCtx262250->mField14))
+        {
+            s4 = 1;
+        }
+    }
+    if (arg0[0xF] != GetGoalDone155070(4, gGameCtx262250->mField14) ||
+        arg0[0x10] != GetGoalDone155070(4, gGameCtx262250->mField14) ||
+        arg0[0x11] != func_001553C0())
+    {
+        s4 = 1;
+    }
+    return s4;
+}
+
+extern "C" void func_00150FD0__FiPvN21(int, void *, void *, void *);
+
+struct UnkSub13B398
+{
+    char pad00[0x9C];
+    virtual void D0();
+    virtual void D1();
+    virtual void D2();
+    virtual void D3();
+    virtual void D4();
+    virtual void *GetPtr();
+};
+
+#ifdef NON_MATCHING
+void func_0013B398(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    void *res = (*(UnkSub13B398 **)(arg0 + 0x44))->GetPtr();
+    func_00150FD0__FiPvN21(1, (void *)Action13B300, arg0, res);
+}
+#endif

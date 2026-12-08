@@ -405,3 +405,217 @@ void ClearFields10BFF8(UnkObj10BFF8 *arg0)
     arg0->mField12 = 0;
     arg0->mField13 = 0;
 }
+
+extern "C" int rand(); // 0x00230700
+void func_001F3F30(void *, void *, void *); // 0x001F3F30
+void Mat4x4Copy1B3900(void *, const void *); // 0x001B3900
+void func_00192820(UnkNode *, f32); // 0x00192820
+
+struct SoundEffect
+{
+    f32 mPos00[3]; // 0x00
+    char pad0C[0x10];
+    f32 mField1C;  // 0x1C
+    f32 mField20;  // 0x20
+    void Start1419A0(int); // 0x001419A0
+    void SetSoundId(int);  // 0x00141AD0
+};
+
+struct Vec3_100E40
+{
+    f32 x, y, z;
+};
+
+#ifdef NON_MATCHING
+// 74/260 diffs: hoist of i=0 and arg0+0x80 across PhysicsDestroy, & ~2 / & ~4 scheduling
+void func_00100E40(char *arg0, f32 fparg0)
+{
+    f32 sp0[3];
+    f32 sp10[3];
+    f32 sp20[3];
+
+    char *p68 = *(char **)(arg0 + 0x68);
+    f32 *v = (f32 *)(*(char **)(p68 + 0x9C) + 0xB0);
+    if (v[0] * v[0] + v[1] * v[1] + v[2] * v[2] < 2.0f)
+    {
+        *(int *)(arg0 + 0x18) |= 0x200;
+    }
+
+    if (*(int *)(arg0 + 0x18) & 1)
+    {
+        if (*(int *)(arg0 + 0x18) & 0x200)
+        {
+            f32 t = *(f32 *)(arg0 + 0x74) - fparg0;
+            *(f32 *)(arg0 + 0x74) = t;
+            if (t <= 0.0f)
+            {
+                *(int *)(arg0 + 0x18) = (*(int *)(arg0 + 0x18) | 0x900) & ~1;
+                PhysicsDestroy1F21A8(*(void **)(arg0 + 0x68));
+                PhysicsClear1F34B0(*(void **)(arg0 + 0x68), 0);
+                func_001F3F30(*(void **)(arg0 + 0x68), sp10, sp0);
+                sp20[0] = sp0[0];
+                sp20[1] = sp0[1];
+                sp20[2] = sp0[2];
+                f32 *m = (f32 *)(arg0 + 0x80);
+                f32 *p = sp20;
+                m[12] = p[0];
+                m[13] = p[1];
+                m[14] = p[2];
+                m[15] = 1.0f;
+                for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x60) + 2); i++)
+                {
+                    Mat4x4Copy1B3900((*(char ***)(arg0 + 0x6C))[i] + 0x30, arg0 + 0x80);
+                    char *node = (*(char ***)(arg0 + 0x6C))[i];
+                    *(f32 *)(node + 0x70) = *(f32 *)(*(char **)(node + 0x10) + 0x4C);
+                }
+            }
+            goto after_6;
+        }
+    }
+    if (*(int *)(arg0 + 0x18) & 6)
+    {
+        *(int *)(arg0 + 0x18) = (*(int *)(arg0 + 0x18) | 0x900) & ~2 & ~4;
+        PhysicsDestroy1F21A8(*(void **)(arg0 + 0x68));
+        PhysicsClear1F34B0(*(void **)(arg0 + 0x68), 0);
+        for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x60) + 2); i++)
+        {
+            Mat4x4Copy1B3900((*(char ***)(arg0 + 0x6C))[i] + 0x30, arg0 + 0x80);
+            char *node = (*(char ***)(arg0 + 0x6C))[i];
+            *(f32 *)(node + 0x70) = *(f32 *)(*(char **)(node + 0x10) + 0x4C);
+        }
+    }
+after_6:
+
+    if (*(int *)(arg0 + 0x18) & 0x100)
+    {
+        char *p64 = *(char **)(arg0 + 0x64);
+        if (*(u8 *)(p64 + 0x16) != 0 && (*(int *)(arg0 + 0x18) & 0x800))
+        {
+            char *sndEntry = p64 + (rand() % (int)*(u8 *)(*(char **)(arg0 + 0x64) + 0x16)) * 4;
+            (*(SoundEffect **)(arg0 + 0x70))->SetSoundId(*(int *)(sndEntry + 0xA4));
+            (*(SoundEffect **)(arg0 + 0x70))->mField20 =
+                ((f32)((rand() % 101) - 50) * 0.02f >= 0.0f) ? 1.25f : 0.75f;
+            (*(SoundEffect **)(arg0 + 0x70))->mField1C = 1.0f - (f32)(rand() % 10001) * 0.00002f;
+            SoundEffect *sfx2 = *(SoundEffect **)(arg0 + 0x70);
+            f32 *pos = (f32 *)(arg0 + 0xB0);
+            sfx2->mPos00[0] = pos[0];
+            sfx2->mPos00[1] = pos[1];
+            sfx2->mPos00[2] = pos[2];
+            (*(SoundEffect **)(arg0 + 0x70))->Start1419A0(0);
+            *(int *)(arg0 + 0x18) &= ~0x800;
+        }
+        for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x60) + 2); i++)
+        {
+            func_00192820((*(UnkNode ***)(arg0 + 0x6C))[i], fparg0);
+        }
+        f32 t = *(f32 *)(arg0 + 0x78) - fparg0;
+        *(f32 *)(arg0 + 0x78) = t;
+        if (t <= 0.0f)
+        {
+            *(int *)(arg0 + 0x18) |= 0x80000000;
+        }
+    }
+    *(int *)(arg0 + 0x18) &= ~0x400;
+}
+#endif
+
+extern "C" void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *)); // 0x0022FCC8
+
+struct UnkEntry102048
+{
+    int mId00;     // 0x00
+    f32 mPos04[3]; // 0x04
+    f32 mDist10;   // 0x10
+    f32 mVal14;    // 0x14
+};
+
+#ifdef NON_MATCHING
+// 175/189 diffs: needs Vec3f operator- / LenSq stack layout + register allocation
+void func_00102048(UnkObj102EE8 *arg0, f32 *arg1, UnkEntry102048 *arg2, UnkEntry102048 *arg3, int arg4)
+{
+    int count = 0;
+    int rem = arg4;
+    arg3->mId00 = -1;
+    f32 maxDist = 0.0f;
+    int found = 0;
+
+    for (int i = 0; i < arg0->mArr04->GetCount(); i++)
+    {
+        char *elem = *(char **)ArrayGetElement1BB098(arg0->mArr04, i);
+        if (*(u8 *)(elem + 0x1E) == 1 && !(*(int *)(elem + 0x20) & 0x20000000))
+        {
+            char *vt = *(char **)(elem + 0x9C);
+            f32 *pos = (*(f32 *(**)(void *))(vt + 0x2C))(elem + *(s16 *)(vt + 0x28));
+            f32 dx = arg1[0] - pos[0];
+            f32 dy = arg1[1] - pos[1];
+            f32 dz = arg1[2] - pos[2];
+            f32 dist = dx * dx + dy * dy + dz * dz;
+            int id = *(s8 *)(elem + 0x1D);
+
+            if (arg2->mId00 == id)
+            {
+                arg2->mDist10 = dist;
+                found = 1;
+                char *vt2 = *(char **)(elem + 0x9C);
+                arg2->mVal14 = (*(f32 (**)(void *))(vt2 + 0x44))(elem + *(s16 *)(vt2 + 0x40));
+                char *vt3 = *(char **)(elem + 0x9C);
+                f32 *p = (*(f32 *(**)(void *))(vt3 + 0x2C))(elem + *(s16 *)(vt3 + 0x28));
+                arg2->mPos04[0] = p[0];
+                arg2->mPos04[1] = p[1];
+                arg2->mPos04[2] = p[2];
+            }
+            else
+            {
+                UnkEntry102048 *dst = 0;
+                if (rem > 0)
+                {
+                    if (maxDist < dist)
+                    {
+                        maxDist = dist;
+                    }
+                    rem--;
+                    dst = &arg3[count++];
+                    dst->mId00 = id;
+                }
+                else if (dist < maxDist)
+                {
+                    int worst = 0;
+                    f32 worstDist = arg3[0].mDist10;
+                    for (int j = 1; j < arg4; j++)
+                    {
+                        if (worstDist < arg3[j].mDist10)
+                        {
+                            worstDist = arg3[j].mDist10;
+                            worst = j;
+                        }
+                    }
+                    maxDist = dist;
+                    dst = &arg3[worst];
+                    dst->mId00 = *(s8 *)(elem + 0x1D);
+                }
+                if (dst != 0)
+                {
+                    dst->mDist10 = dist;
+                    char *vt2 = *(char **)(elem + 0x9C);
+                    dst->mVal14 = (*(f32 (**)(void *))(vt2 + 0x44))(elem + *(s16 *)(vt2 + 0x40));
+                    char *vt3 = *(char **)(elem + 0x9C);
+                    f32 *p = (*(f32 *(**)(void *))(vt3 + 0x2C))(elem + *(s16 *)(vt3 + 0x28));
+                    dst->mPos04[0] = p[0];
+                    dst->mPos04[1] = p[1];
+                    dst->mPos04[2] = p[2];
+                }
+            }
+        }
+    }
+
+    if (found == 0)
+    {
+        arg2->mId00 = -1;
+    }
+    while (count < arg4)
+    {
+        arg3[count++].mId00 = -1;
+    }
+    qsort(arg3, arg4, sizeof(UnkEntry102048), (int (*)(const void *, const void *))func_00102D18);
+}
+#endif
