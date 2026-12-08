@@ -21,6 +21,9 @@ public:
     u32 IsUsed20D6F8(int i);                  // 0x0020D6F8: top bit of the key of entry i
     void Free20D840();                        // 0x0020D840: frees an owned table and sets the mask to -1
     void ClearUsedBits20D9A0();               // 0x0020D9A0: clears the top bit of every key
+    void AllocTable20D7F0(int size);          // 0x0020D7F0: allocates an owned table of size entries
+    int Find20DB00(int *key, u32 hash);       // 0x0020DB00: finds key without marking used bit
+    int Touch20DBD0(int *key, u32 hash);      // 0x0020DBD0: finds key and sets its used bit
     IVP_VHash(int size = 0);                  // 0x0020D790: constructor (NON_MATCHING in Block_0020C000.cpp)
     IVP_VHash *Init20D790(int size);          // 0x0020D790: the same constructor as a plain method
     void Dtor20D930(int flags);               // 0x0020D930: the deleting destructor

@@ -67,3 +67,133 @@ void IVP_VHash::ClearUsedBits20D9A0()
         ((UnkEntry20D6E0 *)mTable08)[i].mKey00 &= 0x7FFFFFFF;
     }
 }
+
+void *func_0020A080(int, int); // 0x0020A080
+
+#ifdef NON_MATCHING
+// 11/19 diffs: prologue sq $s0 / lui 0xFF00 scheduling
+void IVP_VHash::AllocTable20D7F0(int size)
+{
+    mMask00 = size - 1;
+    mField04 &= 0xFF000000;
+    ((unsigned char *)this)[7] = 0;
+    mTable08 = func_0020A080(size, 8);
+}
+#endif
+
+int IVP_VHash::Touch20DBD0(int *key, u32 hash)
+{
+    int idx = hash & mMask00;
+    UnkEntry20D6E0 *e = &((UnkEntry20D6E0 *)mTable08)[idx];
+    while (e->mVal04 != 0)
+    {
+        if ((e->mKey00 | 0x80000000) == hash && KeysEqual((int *)e->mVal04, key) != 0)
+        {
+            e->mKey00 |= 0x80000000;
+            return e->mVal04;
+        }
+        idx = (idx + 1) & mMask00;
+        e = &((UnkEntry20D6E0 *)mTable08)[idx];
+    }
+    return 0;
+}
+
+int IVP_VHash::Find20DB00(int *key, u32 hash)
+{
+    int idx = hash & mMask00;
+    UnkEntry20D6E0 *e = &((UnkEntry20D6E0 *)mTable08)[idx];
+    while (e->mVal04 != 0)
+    {
+        if ((e->mKey00 | 0x80000000) == hash && KeysEqual((int *)e->mVal04, key) != 0)
+        {
+            return e->mVal04;
+        }
+        idx = (idx + 1) & mMask00;
+        e = &((UnkEntry20D6E0 *)mTable08)[idx];
+    }
+    return 0;
+}
+
+struct VHashElem20DD48
+{
+    u32 mHash00; // 0x00
+    int mKey04;  // 0x04
+    int mVal08;  // 0x08
+};
+
+struct VHashStore20DD48
+{
+    int mSize00;              // 0x00
+    int mMask04;              // 0x04
+    int mCount08;             // 0x08
+    VHashElem20DD48 *mElems0C; // 0x0C
+    int mField10;             // 0x10
+};
+
+extern u32 data_0027B890[];
+int func_0020E258(VHashStore20DD48 *arg0, int arg1, u32 arg2);
+
+#ifdef NON_MATCHING
+// 18/19 diffs: prologue $a1->$a0 copy before mSize00/mMask04 stores
+VHashStore20DD48 *func_0020DD48(VHashStore20DD48 *arg0, int size)
+{
+    arg0->mSize00 = size;
+    arg0->mCount08 = 0;
+    arg0->mField10 = 0;
+    arg0->mMask04 = size - 1;
+    arg0->mElems0C = (VHashElem20DD48 *)func_0020A080(size, 0xC);
+    return arg0;
+}
+
+// 20/36 diffs: step < size loop exit vs early return
+int func_0020E258(VHashStore20DD48 *arg0, int arg1, u32 arg2)
+{
+    int idx = arg2 & arg0->mMask04;
+    int size = arg0->mSize00;
+    if (size > 0)
+    {
+        VHashElem20DD48 *elems = arg0->mElems0C;
+        VHashElem20DD48 *e = &elems[idx];
+        int step = 1;
+        while (e->mVal08 != 0)
+        {
+            if ((e->mHash00 | 0x80000000) == arg2 && e->mKey04 == arg1)
+            {
+                return e->mVal08;
+            }
+            idx = (idx + 1) & arg0->mMask04;
+            if (step >= size)
+                return 0;
+            e = &elems[idx];
+            step++;
+        }
+    }
+    return 0;
+}
+#endif
+
+int func_0020E1E8(VHashStore20DD48 *arg0, int arg1)
+{
+    int key = arg1;
+    u8 *p = (u8 *)&key;
+    u32 hash = 0xFFFFFFFF;
+    for (int i = 3; i >= 0; i--)
+    {
+        hash = data_0027B890[(hash ^ *p++) & 0xFF] ^ (hash >> 8);
+    }
+    return func_0020E258(arg0, arg1, hash | 0x80000000);
+}
+
+int func_0020D500(VHashStore20DD48 *arg0, int arg1, u32 arg2); // 0x0020D500
+
+int func_0020E130(VHashStore20DD48 *arg0, int arg1)
+{
+    int key = arg1;
+    u8 *p = (u8 *)&key;
+    u32 hash = 0xFFFFFFFF;
+    for (int i = 3; i >= 0; i--)
+    {
+        hash = data_0027B890[(hash ^ *p++) & 0xFF] ^ (hash >> 8);
+    }
+    return func_0020D500(arg0, arg1, hash | 0x80000000);
+}

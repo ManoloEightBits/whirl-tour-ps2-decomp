@@ -977,3 +977,20 @@ void func_0020DCB0(void *arg0Void)
     printf(data_002ACCA8);
 }
 #endif
+
+int atoi(int);
+int atof(int);
+f32 __truncdfsf2(int);
+
+int func_0020CF08()
+{
+    return atoi((int)NextToken20CFF0(0, " \t,;\n"));
+}
+
+f32 func_0020CF38()
+{
+    char *s = NextToken20CFF0(0, " \t,;\n");
+    if (s == 0)
+        return 0.0f;
+    return __truncdfsf2(atof((int)s));
+}
