@@ -1065,8 +1065,7 @@ void func_0018FA38(void *arg0Void, f32 fparg0)
     (*(int *)(arg0 + 0x10))++;
 }
 
-#ifdef NON_MATCHING
-void func_0018E6E0(void *arg0Void)
+void AI_AttackThrow_Slot5_0018E6E0(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     int v1 = *(int *)(arg0 + 0x18);
@@ -1075,17 +1074,17 @@ void func_0018E6E0(void *arg0Void)
         if ((v1 ^ 1) & 1)
         {
             int v0 = func_001B5A68(&data_00265880, arg0 + 0x44);
-            if (v0 != 0)
+            if (v0 == 0)
+                return;
+            if (v0 < 0)
+                return;
+            if (v0 < 3)
             {
-                if (v0 >= 0 && v0 < 3)
-                {
-                    func_00150FD0(8, (void *)func_0018E658, arg0, arg0 + 0xA0);
-                }
+                func_00150FD0(8, (void *)func_0018E658, arg0, arg0 + 0xA0);
             }
         }
     }
 }
-#endif
 
 struct UnkItem18C900
 {
@@ -1106,3 +1105,107 @@ void func_0018C900(void *arg0Void)
         a2->Call();
     }
 }
+
+struct UnkNode;
+void func_00194F40(UnkNode *); // 0x00194F40
+
+struct AI_AttackFlags18
+{
+    u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1;
+    u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1;
+    u32 b8 : 1; u32 b9 : 1; u32 b10 : 1; u32 b11 : 1; u32 b12 : 1;
+};
+
+void AI_AttackQuake_Slot2_0018D128(char *arg0)
+{
+    AI_AttackFlags18 *f = (AI_AttackFlags18 *)(arg0 + 0x18);
+    f->b11 = 1;
+    f->b4 = 0;
+    f->b5 = 0;
+    f->b8 = 0;
+    f->b9 = 0;
+    f->b10 = 0;
+    f->b12 = 0;
+    for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x2C) + 2); i++)
+    {
+        func_00194F40((*(UnkNode ***)(arg0 + 0x58))[i]);
+    }
+    *(int *)(arg0 + 0x24) = 0;
+}
+
+void AI_AttackSpray_Slot2_0018D870(char *arg0)
+{
+    AI_AttackFlags18 *f = (AI_AttackFlags18 *)(arg0 + 0x18);
+    f->b11 = 1;
+    f->b4 = 0;
+    f->b5 = 0;
+    f->b8 = 0;
+    f->b9 = 0;
+    f->b12 = 0;
+    for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x2C) + 2); i++)
+    {
+        func_00194F40((*(UnkNode ***)(arg0 + 0x58))[i]);
+    }
+    *(int *)(arg0 + 0x24) = 0;
+}
+
+void AI_AttackThrow_Slot2_0018E5F8(char *arg0)
+{
+    AI_AttackFlags18 *f = (AI_AttackFlags18 *)(arg0 + 0x18);
+    *(int *)(arg0 + 0x24) = 0;
+    f->b11 = 1;
+    f->b4 = 0;
+    f->b5 = 0;
+    f->b0 = 0;
+}
+
+extern "C" int strcmp(const char *, const char *);
+
+struct UnkSub18FAF0
+{
+    int pad00;
+    int mField04;
+    int mField08;
+    int mField0C;
+    int pad10;
+    int mCount14;
+    char pad18[0x48];
+    char mNames60[0x62][0x40];
+    char pad18E0[0x20];
+    char mStr1900[0x100];
+};
+
+int func_00190D88(void *);
+
+#ifdef NON_MATCHING
+// 80/83 diffs at 0x0018FAF0: stack 0x120 ($s7/$fp saved) vs 0x100
+void func_0018FAF0(char *arg0, int arg1)
+{
+    UnkSub18FAF0 *s2 = &((UnkSub18FAF0 *)(arg0 + 0x80))[arg1];
+    if (s2->mField04 == 2 && s2->mField0C != 0 && strcmp(s2->mStr1900, "/") == 0 && func_00190D88(arg0) == 0)
+    {
+        char buf[128];
+        int found = -1;
+        int a = func_001509F0();
+        sprintf(buf, "%s%05d%s", a, func_001509C8(), arg0 + 4);
+        if (s2->mField0C != 0 && s2->mField04 == 2)
+        {
+            for (int i = 0; i < s2->mCount14; i++)
+            {
+                if (strcmp(s2->mNames60[i], buf) == 0)
+                {
+                    found = i;
+                    break;
+                }
+            }
+        }
+        if (found < 0 && s2->mField08 > 2)
+        {
+            *(int *)(arg0 + 0x48) = arg1;
+            *(int *)(arg0 + 0x30) = 5;
+            *(int *)(arg0 + 0x34) = 0;
+            *(int *)(arg0 + 0x3C) = 0;
+        }
+    }
+}
+#endif
