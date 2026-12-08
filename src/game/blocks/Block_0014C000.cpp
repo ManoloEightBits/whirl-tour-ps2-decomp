@@ -1357,3 +1357,10 @@ void func_0014ECA0(UnkObj14ECA0 *arg0)
     MemFree1BD978(arg0->mPtrA0);
     MemFree1BD978(arg0);
 }
+
+extern int Method14F3A8__12UnkObj14F3A8[];
+struct UnkEntry14F4B0
+{
+    u64 data[26];
+} __attribute__((aligned(16)));
+

@@ -244,3 +244,202 @@ void func_00109EB8(char *arg0, f32 dt)
         *(int *)(sub + 4) |= 0x100000;
     }
 }
+
+extern "C" f32 GetScooterField98__6Player(void *);
+extern "C" void RingPeek1BDAE0__FP15RingQueue1BDAE0Pv(void *, void *);
+
+void func_00109BC8(char *arg0, f32 fparg0)
+{
+    int sp[8];
+    char *s1 = arg0 + 0xF8;
+    void *pF8 = *(void **)(arg0 + 0xF8);
+    *(int *)(arg0 + 0x20) &= ~0x4000;
+    if (pF8 != NULL)
+    {
+        Action17F500__6Player(*(void **)(arg0 + 0x110), pF8, *(int *)((char *)pF8 + 0x14));
+        *(void **)(arg0 + 0xF8) = NULL;
+    }
+    else if (*(int *)(arg0 + 0x20) & 0x10000)
+    {
+    }
+    else if (!(*(int *)(arg0 + 0x20) & 0x40000))
+    {
+        sp[3] = 0;
+        RingPeek1BDAE0__FP15RingQueue1BDAE0Pv(*(void **)(arg0 + 0xF4), sp);
+        if (sp[3] & 0x100)
+        {
+            *(int *)(arg0 + 0x20) |= 0x4000;
+        }
+        else if (sp[3] & 0x640)
+        {
+            *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x100) | 0x4000;
+        }
+        else
+        {
+            *(int *)(s1 + 4) = 0;
+        }
+    }
+
+    if (*(int *)(arg0 + 0x20) & 0x40000)
+    {
+        if (*(int *)(arg0 + 0x20) & 0x80000)
+        {
+            f32 t = *(f32 *)(arg0 + 0xB8) + *(f32 *)(arg0 + 0xB4) + *(f32 *)(s1 + 0x14);
+            if (GetScooterField98__6Player(*(void **)(arg0 + 0x110)) < t)
+            {
+                *(int *)(s1 + 4) |= 0x4000;
+            }
+            else
+            {
+                *(int *)(s1 + 4) &= ~0x4000;
+                *(int *)(arg0 + 0x20) &= ~0x40000;
+            }
+        }
+        else
+        {
+            f32 t = (*(f32 *)(arg0 + 0xB8) + *(f32 *)(arg0 + 0xB4)) - *(f32 *)(s1 + 0x14);
+            if (t < GetScooterField98__6Player(*(void **)(arg0 + 0x110)))
+            {
+                *(int *)(s1 + 4) |= 0x20000;
+            }
+            else
+            {
+                *(int *)(s1 + 4) &= ~0x20000;
+                *(int *)(arg0 + 0x20) &= ~0x40000;
+            }
+        }
+    }
+
+    if (*(int *)(arg0 + 0x20) & 0x10000)
+    {
+        f32 t = *(f32 *)(s1 + 0x10) - fparg0;
+        *(f32 *)(s1 + 0x10) = t;
+        if (t < 0.0f)
+        {
+            if (!(*(int *)(arg0 + 0x20) & 0x40000))
+            {
+                *(int *)(arg0 + 0x20) &= ~0x10000;
+                *(int *)(arg0 + 0x20) &= ~0x100;
+                *(int *)(arg0 + 0x20) |= 0x4000;
+            }
+        }
+    }
+
+    if (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 8 ||
+        Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 5)
+    {
+        *(int *)(arg0 + 0x20) &= ~0x100;
+        *(int *)(arg0 + 0x20) &= ~0x10000;
+        *(int *)(arg0 + 0x20) &= ~0x40000;
+        *(int *)(arg0 + 0x20) |= 0x4000;
+        *(int *)(s1 + 4) &= ~0x4000;
+        *(int *)(s1 + 4) &= ~0x20000;
+    }
+    else if (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 6)
+    {
+        *(int *)(arg0 + 0x20) &= ~0x100;
+        *(int *)(arg0 + 0x20) |= 0x20;
+        *(int *)(arg0 + 0x20) &= ~0x10000;
+        *(int *)(arg0 + 0x20) &= ~0x40000;
+        *(int *)(arg0 + 0x20) |= 0x4000;
+        func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
+        *(int *)(s1 + 4) &= ~0x4000;
+        *(int *)(s1 + 4) &= ~0x20000;
+    }
+}
+
+extern "C" void *GetScooterPtr130__6Player(void *);
+extern "C" f32 func_001B1850__Fv(f32);
+extern "C" int rand();
+
+void func_001098E8(char *arg0, f32 fparg0)
+{
+    *(int *)(arg0 + 0x20) &= ~0x4000;
+    if (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 8)
+    {
+        *(int *)(arg0 + 0x20) &= ~0x80;
+    }
+    else if (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 6)
+    {
+        *(int *)(arg0 + 0x20) &= ~0x80;
+        *(int *)(arg0 + 0x20) |= 0x20;
+        *(int *)(arg0 + 0x20) |= 0x4000;
+        func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
+        *(f32 *)(arg0 + 0xAC) = 0.0f;
+    }
+
+    struct Path { int pts[5]; int count; } *pF8 = *(struct Path **)(arg0 + 0xF8);
+    char *s1 = arg0 + 0xF8;
+    if (pF8 != NULL)
+    {
+        int idx = *(int *)(s1 + 8);
+        if (idx < pF8->count)
+        {
+            *(int *)(s1 + 4) = pF8->pts[idx];
+            *(int *)(s1 + 8) = idx + 1;
+        }
+        else if (!(*(int *)(arg0 + 0x20) & 0x08000000))
+        {
+            *(int *)(s1 + 4) = 0;
+            *(f32 *)(arg0 + 0xAC) += fparg0;
+        }
+    }
+
+    if (*(int *)(arg0 + 0x20) & 0x10000)
+    {
+        f32 t = *(f32 *)(s1 + 0x10) - fparg0;
+        *(f32 *)(s1 + 0x10) = t;
+        if (t < 0.0f)
+        {
+            *(int *)(arg0 + 0x20) &= ~0x10000;
+        }
+    }
+    else if (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 1 ||
+             Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 3)
+    {
+        *(f32 *)(arg0 + 0xAC) = 0.0f;
+        *(int *)(arg0 + 0x20) |= 0x4000;
+        *(int *)(arg0 + 0x20) &= ~0x80;
+        if (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 3)
+        {
+            f32 *v0 = (f32 *)GetScooterPtr130__6Player(*(void **)(arg0 + 0x110));
+            f32 sign = 1.0f;
+            if (v0[1] >= 0.0f)
+            {
+                sign = -1.0f;
+            }
+            f32 t = sign * (3.141593f - 2.0f * func_001B1850__Fv(v0[0x24 / 4]));
+            *(f32 *)(arg0 + 0xB4) = t;
+            if (t > 0.0f)
+            {
+                *(int *)(arg0 + 0x20) |= 0x80000;
+            }
+            else
+            {
+                *(int *)(arg0 + 0x20) &= ~0x80000;
+            }
+        }
+        else
+        {
+            *(f32 *)(arg0 + 0xB4) = 0.0f;
+            if ((f32)(rand() % 10001) * 0.0001f > 0.5f)
+            {
+                *(int *)(arg0 + 0x20) |= 0x80000;
+            }
+            else
+            {
+                *(int *)(arg0 + 0x20) &= ~0x80000;
+            }
+        }
+        *(f32 *)(arg0 + 0xB8) = GetScooterField98__6Player(*(void **)(arg0 + 0x110));
+    }
+    else if (*(f32 *)(arg0 + 0xAC) > 0.5f)
+    {
+        *(f32 *)(arg0 + 0xAC) = 0.0f;
+        *(int *)(arg0 + 0x20) &= ~0x10000;
+        *(int *)(arg0 + 0x20) |= 0x4000;
+        func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
+        *(int *)(arg0 + 0x20) |= 0x20;
+        *(int *)(arg0 + 0x20) &= ~0x80;
+    }
+}

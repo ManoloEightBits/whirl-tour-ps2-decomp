@@ -11,7 +11,7 @@ struct CollGroup
     unsigned int test;   // 0x04
 };
 
-int CollGroupsCollide(const CollGroup *a, const CollGroup *b);  // 0x16F058, not yet decompiled
+int CollGroupsCollide(const CollGroup *a, const CollGroup *b);  // 0x16F058
 
 class IVP_Collision_Filter
 {

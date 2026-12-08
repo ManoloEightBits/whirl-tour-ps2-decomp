@@ -695,3 +695,26 @@ void func_001F9870(UnkSub1FA0D0_A0 *arg0)
     }
     func_001FA538((UnkObj1F9E80 *)arg0);
 }
+
+#ifdef NON_MATCHING
+// 0x001F98B8: 13/59 diffs ($s3/$s4 and vC/v160 regalloc around IntVec1F9C60)
+void func_001F98B8(char *arg0)
+{
+    IntVec1F9C60 *vC = (IntVec1F9C60 *)(arg0 + 0x0C);
+    for (int i = vC->mCount02 - 1; i >= 0; i--)
+    {
+        char *s3 = (char *)vC->mElems04[i];
+        IntVec1F9C60 *v160 = (IntVec1F9C60 *)(s3 + 0x160);
+        for (int j = v160->mCount02 - 1; j >= 0; j--)
+        {
+            int s0 = (int)v160->mElems04[j];
+            if (func_001F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
+            {
+                func_001F9AA0(arg0, s0);
+            }
+            func_001F99F0(arg0, s0, s3);
+        }
+    }
+    func_001F8D40(arg0);
+}
+#endif

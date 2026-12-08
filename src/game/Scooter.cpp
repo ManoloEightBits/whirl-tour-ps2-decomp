@@ -777,6 +777,47 @@ int Scooter::Method17F8F0(f32 v)
     return trick;
 }
 
+extern "C" int GetEntry7C_8__9AnimModeli(void *, int);
+extern "C" int Action1B89A0__9AnimModel(void *);
+extern "C" void *GetField50__9AnimModel(void *);
+extern "C" f32 GetDuration44_40__11AnimClip1B7(int);
+extern "C" f32 GetField30__13AnimPlayer1B8(void *);
+
+int Scooter::IsWithinLandTime()
+{
+    int ret = 0;
+    if (mField210 != -1)
+    {
+        f32 durs[4];
+        int count = 0;
+        int *list = (int *)GetTrickReverseFs125AE8(mField210);
+        if (*list != 0)
+        {
+            int *p = list;
+            f32 *dst = durs;
+            do
+            {
+                int v = *p;
+                count++;
+                p++;
+                *dst++ = GetDuration44_40__11AnimClip1B7(GetEntry7C_8__9AnimModeli(mField1A0, v & 0xFFF));
+            } while (*p != 0);
+        }
+        if (Action1B89A0__9AnimModel(mField1A0) == (list[count - 1] & 0xFFF))
+        {
+            if (((durs[count - 1] - GetField30__13AnimPlayer1B8(GetField50__9AnimModel(mField1A0))) * 0.00020833334f) < mParams1C0->mLandTime16C)
+            {
+                ret = 1;
+            }
+        }
+    }
+    else
+    {
+        ret = 1;
+    }
+    return ret;
+}
+
 struct UnkScooterSub368_173950
 {
     char mPad00[0x30];

@@ -631,3 +631,4 @@ void InitModulesPath100938(int arg0, int arg1)
     func_001BB570("MODULES:", arg0 != 0 ? "/modules/" : "modules/");
     func_001AD650(arg0, arg1, "MODULES:", data_00258F08);
 }
+

@@ -1209,3 +1209,16 @@ void func_0018FAF0(char *arg0, int arg1)
     }
 }
 #endif
+
+extern "C" void func_001B38D0__FPv(void *);
+
+void func_0018DAB8(char *arg0)
+{
+    Mat4x4f sp0;
+    void *vt = *(void **)(arg0 + 0x54);
+    typedef void (*Fn)(void *);
+    Fn fn = *(Fn *)((char *)vt + 0x24);
+    s16 adj = *(s16 *)((char *)vt + 0x20);
+    fn(arg0 + adj);
+    func_001B38D0__FPv(&sp0);
+}

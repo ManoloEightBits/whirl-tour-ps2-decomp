@@ -4,6 +4,8 @@
 
 #include "game/FEScreen.h"
 
+#include "game/SoundEffect.h"
+
 u32 func_001911B0(int, int); // 0x001911B0
 
 // UnkObj18B748 (0x0018B748..0x0018B750): no RTTI; its layout is the fields these methods use.
@@ -543,5 +545,109 @@ f32 func_0018B760(void *arg0Void)
     char *arg0 = (char *)arg0Void;
     f32 num = (f32)GetField44__12UnkObj190D70(*(void **)(arg0 + 0x94));
     return num / (f32)GetField40__12UnkObj190D70(*(void **)(arg0 + 0x94));
+}
+#endif
+
+int func_001AFD38(void *, f32);
+void func_001AF368(u8 *, u16 *, int, int);
+void func_001AFA08(int, u16 *, int *, f32, f32);
+void func_00126708(void *, int);
+void func_001B3BE8(void *, int, int);
+
+struct UnkObj18BAB8
+{
+    u32 mFlags00;       // 0x00
+    f32 mTime04;        // 0x04
+    f32 mPrevTime08;    // 0x08
+    char pad0C[0x14];
+    Vec3f mPos20;       // 0x20
+    Vec4f mRot2C;       // 0x2C
+    u16 mFlags3C;       // 0x3C
+    u16 mKeyPos3E;      // 0x3E
+    u16 mKeyRot40;      // 0x40
+    u16 mKeyEv42;       // 0x42
+    u8 *mTrackPos44;    // 0x44
+    u8 *mTrackRot48;    // 0x48
+    u8 *mTrackEv4C;     // 0x4C
+};
+
+// 37/183 diffs: $s2/$s3/$s4 allocation and oldPos/t scheduling.
+#ifdef NON_MATCHING
+void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
+{
+    int flags = arg0->mFlags00 & 1;
+    func_001AFD38(arg0, arg2);
+    arg0->mFlags3C &= ~1;
+    if (flags == 0)
+    {
+        Vec3f oldPos;
+        Vec4f oldRot;
+        oldPos.x = arg0->mPos20.x;
+        oldPos.y = arg0->mPos20.y;
+        oldPos.z = arg0->mPos20.z;
+        oldRot.x = arg0->mRot2C.x;
+        oldRot.y = arg0->mRot2C.y;
+        oldRot.z = arg0->mRot2C.z;
+        oldRot.w = arg0->mRot2C.w;
+        f32 t = arg0->mTime04;
+        if (arg0->mTrackPos44 != 0)
+        {
+            func_001AF368(arg0->mTrackPos44, &arg0->mKeyPos3E, (int)&t, (int)&arg0->mPos20);
+        }
+        else
+        {
+            Vec3f *src = (Vec3f *)(arg1 + 0x30);
+            arg0->mPos20.x = src->x;
+            arg0->mPos20.y = src->y;
+            arg0->mPos20.z = src->z;
+        }
+        if (arg0->mTrackRot48 != 0)
+        {
+            func_001AF368(arg0->mTrackRot48, &arg0->mKeyRot40, (int)&t, (int)&arg0->mRot2C);
+        }
+        int samePos = 0;
+        if (fabsf(oldPos.x - arg0->mPos20.x) < 0.001f &&
+            fabsf(oldPos.y - arg0->mPos20.y) < 0.001f &&
+            fabsf(oldPos.z - arg0->mPos20.z) < 0.001f)
+        {
+            samePos = 1;
+        }
+        if (samePos == 0 ||
+            fabsf(oldRot.x - arg0->mRot2C.x) >= 0.001f ||
+            fabsf(oldRot.y - arg0->mRot2C.y) >= 0.001f ||
+            fabsf(oldRot.z - arg0->mRot2C.z) >= 0.001f ||
+            fabsf(oldRot.w - arg0->mRot2C.w) >= 0.001f)
+        {
+            arg0->mFlags3C |= 1;
+        }
+        if (arg0->mTrackEv4C != 0)
+        {
+            int evFlags;
+            func_001AFA08((int)arg0->mTrackEv4C, &arg0->mKeyEv42, &evFlags, arg0->mTime04, arg0->mPrevTime08);
+            if (evFlags & 0x100)
+            {
+                u8 *trk = arg0->mTrackEv4C;
+                u8 *ev = trk + (arg0->mKeyEv42 * trk[1] * 4 + 0x10);
+                (new SoundEffect(*(int *)(ev + 8), &oldPos, 0, *(f32 *)(ev + 0x10), 1.0f, 1.0f))->Start1419A0(1);
+            }
+            if (evFlags & 0x80)
+            {
+                u8 *trk = arg0->mTrackEv4C;
+                u8 *ev = (u8 *)(arg0->mKeyEv42 * trk[1] * 4 + (u32)trk);
+                func_00126708(*(void **)(ev + 0x1C), 0);
+            }
+        }
+        func_001B3BE8(arg1, (int)&arg0->mRot2C, (int)&arg0->mPos20);
+        if (flags != 0)
+        {
+            arg0->mKeyPos3E = 0;
+            arg0->mKeyRot40 = 0;
+        }
+    }
+    else
+    {
+        arg0->mKeyPos3E = 0;
+        arg0->mKeyRot40 = 0;
+    }
 }
 #endif

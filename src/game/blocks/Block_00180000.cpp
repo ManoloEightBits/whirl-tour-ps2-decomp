@@ -108,6 +108,8 @@ struct AssetBundle1B9
 {
     int FindInTable0(int);                             // 0x001B97C0
     int FindInTable3(int);                             // 0x001B9888
+    int FindInTable5(int);                             // 0x001B9838
+    int FindInTable8(int);                             // 0x001B9810
     int FindInTable(int idx, int a);               // 0x001B9748
     int FindInTableEx(int idx, int a, int b, int c); // 0x001B9780
 };
@@ -1318,6 +1320,90 @@ int ResolveTable3Refs183CD8(UnkObj1B91D8 *arg0, int unused1, int unused2, AssetB
         UnkElem1B9260 *elem = func_001B9260((int)arg0, i);
         i++;
         elem->mField40 = arg3->FindInTable3(elem->mField40);
+    }
+    return 1;
+}
+
+int Action182F88(int);                         // 0x001264F0
+void *SkipStreamEntry1B0310(void *);           // 0x001B0310
+void func_001B3BE8(void *, void *, void *);    // 0x001B3BE8
+void func_001B39A8(u8 *, Vec4f *, int);        // 0x001B39A8
+
+struct UnkElem183670
+{
+    int mField00;
+    Vec3f mPos04;
+    Vec3f mPos10;
+    Vec3f mPos1C;
+    Vec3f mPos28;
+};
+
+int func_00183670(char *arg0, int unused1, int unused2, AssetBundle1B9 *arg3)
+{
+    *(int *)(arg0 + 0x14) = Action182F88(*(int *)(arg0 + 0x14));
+    u32 end = (u32)(arg0 + (*(int *)(arg0 + 0x5C) * 4 + 0x60));
+    u32 cur = (u32)(arg0 + 0x60);
+    if (cur < end)
+    {
+        do
+        {
+            switch (*(u32 *)cur)
+            {
+            case 0:
+            case 1:
+                *(int *)(cur + 8) = arg3->FindInTable3(*(int *)(cur + 8));
+                break;
+            case 2:
+                *(int *)(cur + 8) = arg3->FindInTable5(*(int *)(cur + 8));
+                break;
+            case 7:
+            {
+                int *p = (int *)(cur + 8);
+                p[2] = arg3->FindInTable5(p[2]);
+                p[1] = arg3->FindInTable3(p[1]);
+                break;
+            }
+            }
+            cur = (u32)SkipStreamEntry1B0310((void *)cur);
+        } while (cur < end);
+    }
+    if (*(int *)(arg0 + 4) == 3)
+    {
+        int t = func_0012E848(*(int *)(arg0 + 8));
+        if (t == 0xC || t == 0xA || t == 0xB)
+        {
+            u8 *trk = (u8 *)arg3->FindInTable8(*(int *)(arg0 + 0));
+            if (trk != 0)
+            {
+                Mat4x4f sp0;
+                func_001B3BE8(&sp0, arg0 + 0x24, arg0 + 0x18);
+                for (u32 i = 0; i < *(u16 *)(trk + 0xC); i++)
+                {
+                    UnkElem183670 *e = (UnkElem183670 *)(trk + (i * trk[1] * 4 + 0x10));
+                    Vec3f tmp;
+                    Vec3f *p1 = &e->mPos04;
+                    Vec3f *p2 = &e->mPos10;
+                    Vec3f *p3 = &e->mPos1C;
+                    Vec3f *p4 = &e->mPos28;
+                    ((void (*)(void *, void *, Vec3f *))func_001B3928)(&sp0, p1, &tmp);
+                    p1->x = tmp.x;
+                    p1->y = tmp.y;
+                    p1->z = tmp.z;
+                    ((void (*)(void *, void *, Vec3f *))func_001B3928)(&sp0, p2, &tmp);
+                    p2->x = tmp.x;
+                    p2->y = tmp.y;
+                    p2->z = tmp.z;
+                    ((void (*)(void *, void *, Vec3f *))func_001B3928)(&sp0, p3, &tmp);
+                    p3->x = tmp.x;
+                    p3->y = tmp.y;
+                    p3->z = tmp.z;
+                    ((void (*)(void *, void *, Vec3f *))func_001B39A8)(&sp0, p4, &tmp);
+                    p4->x = tmp.x;
+                    p4->y = tmp.y;
+                    p4->z = tmp.z;
+                }
+            }
+        }
     }
     return 1;
 }

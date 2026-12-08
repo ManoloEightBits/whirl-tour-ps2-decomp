@@ -536,3 +536,25 @@ void func_0013DCE8(char *arg0, f32 fparg0, f32 fparg1)
         DrawEnd19A6B0();
     }
 }
+
+void func_0013F848(char *arg0)
+{
+    char sp0[128];
+    if (*(int *)((char *)gGameCtx262250 + 0x1C) >= 2)
+    {
+        DrawBegin19A640();
+        glDisable(0xB71);
+        glDepthMask(0);
+        sprintf(sp0, func_00151D40(0x10E), *(int *)(arg0 + 0x28) + 1);
+        TEXT_ADD_ALIGN(*(TextObj **)(arg0 + 0x1C8), 0x22);
+        TEXT_SET_RGBA(*(TextObj **)(arg0 + 0x1C8), 0x80808080);
+        TEXT_SET_POS(*(TextObj **)(arg0 + 0x1C8), 500.0f, 800.0f, 0.0f);
+        f32 s_ = 1.0f;
+        (*(TextObj **)(arg0 + 0x1C8))->mScale1C.Set(s_, s_, s_);
+        TEXT_SET_STRING(*(TextObj **)(arg0 + 0x1C8), sp0);
+        DrawText19B758(*(TextObj **)(arg0 + 0x1C8));
+        glEnable(0xB71);
+        glDepthMask(1);
+        DrawEnd19A6B0();
+    }
+}

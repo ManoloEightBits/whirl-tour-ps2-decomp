@@ -1115,3 +1115,26 @@ void *func_0012E0E0(int arg0, int arg1, int arg2, f32 fparg0)
     return var_s1;
 }
 #endif
+
+extern "C" void Destroy__14UnkArray1BB0D0(void *);
+extern "C" void __builtin_delete(void *);
+
+struct UnkElem12EA00
+{
+    char pad00[0x7C];
+    virtual ~UnkElem12EA00();
+};
+
+void func_0012EA00(void **arg0, int arg1)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*arg0); i++)
+    {
+        UnkElem12EA00 *elem = *(UnkElem12EA00 **)ArrayGetElement1BB098(*arg0, i);
+        delete elem;
+    }
+    Destroy__14UnkArray1BB0D0(*arg0);
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}

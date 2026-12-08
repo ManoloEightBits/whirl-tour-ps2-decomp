@@ -1050,3 +1050,7 @@ char *func_001AF250(char *arg0)
     }
     return dst;
 }
+
+extern "C" int func_001C3EF8__FPvT0(void *, void *);
+extern "C" void ActionQuatSlerp1C4788__FPfT0P5Vec4ff(f32 *, f32 *, Vec4f *, f32);
+

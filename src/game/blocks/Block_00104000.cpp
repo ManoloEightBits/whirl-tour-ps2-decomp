@@ -385,3 +385,66 @@ f32 func_00106CC0(void *arg0Void, f32 fparg0)
     *(f32 *)(arg0 + 0x130) = 0.0f;
     return 0.0f;
 }
+
+extern "C" void **Action10BE90__7AI_Race(void *);
+extern "C" int Action10BF08__7AI_Race(void *);
+extern "C" void *GetSubEntry10BF08__7AI_Racei(void *, int);
+extern "C" int GetCount__14UnkArray1BB0D0(void *);
+extern "C" void func_0010A160(void *, int, int);
+extern "C" void func_00158E30__FiPc(int, char *);
+
+void func_00107898(char *arg0)
+{
+    int sp[32];
+    char sp80[64];
+    arg0[0xC9] = arg0[0xC8];
+    arg0[0xC8] = arg0[0xC8] + 1;
+    *(int *)(arg0 + 0x20) &= ~8;
+    void **v0 = Action10BE90__7AI_Race(arg0);
+    if (v0 == NULL)
+    {
+        *(int *)(arg0 + 0x20) |= 0x1000;
+        return;
+    }
+    if (*(int *)(arg0 + 0x20) & 0x02000000)
+    {
+        u8 count = 0;
+        for (u8 i = 0; (int)i < GetCount__14UnkArray1BB0D0(*v0); i++)
+        {
+            int f = *(int *)((char *)GetSubEntry10BF08__7AI_Racei(arg0, i) + 0x4C);
+            if (f & *(int *)(arg0 + 0xCC))
+            {
+                func_00158E30__FiPc(f, sp80);
+                sp[count] = i;
+                count++;
+            }
+        }
+        if (count == 0)
+        {
+            func_00158E30__FiPc(*(int *)(arg0 + 0xCC), sp80);
+            goto pick_any;
+        }
+        u8 idx = rand() % count;
+        arg0[0xCB] = arg0[0xCA];
+        arg0[0xCA] = (u8)sp[idx];
+    }
+    else
+    {
+    pick_any:
+        int n = GetCount__14UnkArray1BB0D0(*v0);
+        int r = rand() % n;
+        arg0[0xCB] = arg0[0xCA];
+        arg0[0xCA] = (u8)r;
+    }
+    int a1 = Action10BF08__7AI_Race(arg0);
+    *(int *)(arg0 + 0x20) |= 0x100000;
+    func_0010A160(arg0, a1, 0x100000);
+    *(int *)(arg0 + 0x20) |= 0x4000;
+}
+
+extern "C" void Action1B88F0__9AnimModel(void *);
+extern "C" void Action1B8908__9AnimModel(void *);
+extern "C" int Action1B8980__9AnimModel(void *);
+extern "C" int Action1B89A0__9AnimModel(void *);
+extern "C" void SetPos0C__10IP_PosCtrlPC5Vec3f(void *, Vec3f *);
+

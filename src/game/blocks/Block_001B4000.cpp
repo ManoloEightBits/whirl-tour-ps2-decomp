@@ -1060,3 +1060,28 @@ void func_001B7F68(UnkObj1B7E28 *arg0, int arg1, int arg2)
     pair[0x58 / 4] = arg2;
 }
 #endif
+
+// 40/59 diffs: float callee-saved register allocation around Cos/Sin calls.
+#ifdef NON_MATCHING
+void func_001B4A50(Vec4f *arg0, f32 arg1, f32 arg2, f32 arg3)
+{
+    f32 hx = arg1 * 0.5f;
+    f32 hz = arg3 * 0.5f;
+    f32 hy = arg2 * 0.5f;
+    f32 cx = Cos1B19E8(hx);
+    f32 sx = Sin1B1910(hx);
+    f32 cy = Cos1B19E8(hy);
+    f32 sy = Sin1B1910(hy);
+    f32 cz = Cos1B19E8(hz);
+    f32 sz = Sin1B1910(hz);
+    f32 cycx = cy * cx;
+    f32 sysx = sy * sx;
+    f32 cysx = cy * sx;
+    f32 sz_cycx = sz * cycx;
+    f32 cz_cycx = cz * cycx;
+    arg0->z = cz * cysx - sz_cycx;
+    arg0->w = cz_cycx + sz * sysx;
+    arg0->x = sz_cycx - cz * sysx;
+    arg0->y = cz_cycx + sz * cysx;
+}
+#endif

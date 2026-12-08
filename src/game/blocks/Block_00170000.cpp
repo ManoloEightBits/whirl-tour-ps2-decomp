@@ -668,3 +668,17 @@ void func_00173E60(void *arg0Void, void *arg1Void)
     }
 }
 #endif
+
+struct CollGroup;
+extern "C" int CollGroupsCollide__FPC9CollGroupT0(const void *, const void *);
+extern "C" void func_001D3CF8__FPv(void *, void *);
+extern "C" void Run1D4388__14UnkOwner1D4388P12UnkObj1D43B0(void *, int);
+extern "C" void func_001FD848__FP14UnkCache1FDA70T0(void *, void *);
+extern "C" void *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" void func_001FE030(void *, void *, Vec3f *);
+extern "C" void func_0020A910__FPvi(void *, int);
+extern "C" void func_0020A9A0__FPvi(void *, int);
+extern "C" void func_0020AC30__FPv(void *);
+extern int data_002A9E78[];
+extern int data_002A9EB8[];
+

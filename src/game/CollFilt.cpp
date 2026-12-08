@@ -19,3 +19,12 @@ void CollFilt::environment_will_be_deleted(IVP_Environment *)
 {
     delete this;
 }
+
+int CollGroupsCollide(const CollGroup *a, const CollGroup *b)
+{
+    if (a->test & b->mask)
+    {
+        return 1;
+    }
+    return (a->mask & b->test) != 0;
+}

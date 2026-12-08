@@ -724,9 +724,7 @@ extern UnkBucketDesc1513F8 data_00289868[13];
 void *func_001BD558(int, int);
 void func_001973A0(void *, f32, f32, f32);
 
-#ifdef NON_MATCHING
-// 1/95 diffs: addu $v0, $s7, $v0 vs $v0, $v0, $s7 at +0x134.
-void *func_001513F8()
+void *InitObj25E73C_1513F8()
 {
     char *obj = (char *)func_001BD558(0xE0, 4);
     if (obj != 0)
@@ -743,7 +741,8 @@ void *func_001513F8()
         {
             *(void **)(obj + 0x94 + i * 4) = 0;
         }
-        void **buckets = (void **)(obj + 0x94);
+        struct Buckets { void *arr[13]; };
+        Buckets *buckets = (Buckets *)(obj + 0x94);
         UnkBucketDesc1513F8 *d = data_00289868;
         do
         {
@@ -764,11 +763,11 @@ void *func_001513F8()
                 *(int *)(b + 0x10) = f0c;
                 *(int *)(b + 0x14) = f10;
             }
-            buckets[d->mIndex00] = b;
+            buckets->arr[d->mIndex00] = b;
             d++;
         } while ((u32)d < (u32)&data_00289868[13]);
     }
     data_0025E73C = (UnkObj25E73C *)obj;
     return obj;
 }
-#endif
+

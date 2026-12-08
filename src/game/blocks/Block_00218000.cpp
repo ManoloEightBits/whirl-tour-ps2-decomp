@@ -757,3 +757,4 @@ void *func_0021B400(void *arg0Void, void *arg1, void *arg2Void)
     *(f32 *)(arg0 + 0x124) = *(f32 *)(arg2 + 0x14);
     return arg0;
 }
+

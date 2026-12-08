@@ -190,3 +190,92 @@ void func_00115700()
     }
     data_00259FC8 = 0;
 }
+
+struct UnkObj1D5430
+{
+    char pad00[0xE4];
+    f32 mFieldE4;   // 0xE4
+    f32 mFieldE8;   // 0xE8
+    f32 mFieldEC;   // 0xEC
+    char padF0[0x80];
+};
+struct Mat4x4f;
+extern void *data_00259F30;
+void CreateConstraintLocal1D5430(void *, UnkObj1D5430 *);
+void func_001B3BE8(Mat4x4f *, int, Vec3f *);
+void func_001B39A8(u8 *, Vec4f *, int);
+extern "C" {
+void SetFieldEC__12UnkObj1D5238f(UnkObj1D5430 *, f32);
+void func_001D4410(UnkObj1D5430 *);
+void func_001D4560(UnkObj1D5430 *, int, Vec3f *, Vec3f *, int, int, int, int);
+void func_001D5118(UnkObj1D5430 *, int, Vec3f *, int, int, int, int, int);
+}
+
+struct UnkSub116300
+{
+    int mType00;    // 0x00
+    f32 mVal04;     // 0x04
+    Vec3f mVec08;   // 0x08 (0x08, 0x0C, 0x10)
+};
+
+void func_00116300(int arg0, Vec3f *arg1, int arg2, char *arg3)
+{
+    if (*(u8 *)(arg3 + 0x6C) != 0)
+    {
+        for (u32 i = 0; i < *(u8 *)(arg3 + 0x6C); i++)
+        {
+            UnkSub116300 *s = (UnkSub116300 *)(arg3 + (i * 0x14 + 0x74));
+            switch (s->mType00)
+            {
+            case 0:
+            {
+                Mat4x4f sp0;
+                Vec3f sp40;
+                UnkObj1D5430 sp50;
+                Vec3f sp1C0;
+                Vec3f sp1D0;
+                func_001D4410(&sp50);
+                func_001B3BE8(&sp0, arg2, arg1);
+                ((void (*)(Mat4x4f *, Vec3f *, Vec3f *))func_001B39A8)(&sp0, &s->mVec08, &sp40);
+                sp1C0.x = arg1->x;
+                sp1C0.y = arg1->y;
+                sp1C0.z = arg1->z;
+                sp1D0.x = sp40.x;
+                sp1D0.y = sp40.y;
+                sp1D0.z = sp40.z;
+                func_001D4560(&sp50, 0, &sp1C0, &sp1D0, 3, 2, arg0, 0);
+                SetFieldEC__12UnkObj1D5238f(&sp50, 1.0f - s->mVal04);
+                CreateConstraintLocal1D5430(data_00259F30, &sp50);
+                break;
+            }
+            case 1:
+            {
+                UnkObj1D5430 sp0;
+                Vec3f sp170;
+                func_001D4410(&sp0);
+                sp170.x = arg1->x;
+                sp170.y = arg1->y;
+                sp170.z = arg1->z;
+                func_001D5118(&sp0, 0, &sp170, 0, 3, 0, arg0, 0);
+                sp0.mFieldE4 = s->mVal04 * 1.5f;
+                CreateConstraintLocal1D5430(data_00259F30, &sp0);
+                break;
+            }
+            case 2:
+            {
+                UnkObj1D5430 sp0;
+                Vec3f sp170;
+                func_001D4410(&sp0);
+                sp170.x = arg1->x;
+                sp170.y = arg1->y;
+                sp170.z = arg1->z;
+                func_001D5118(&sp0, 0, &sp170, 0, 3, 0, arg0, 0);
+                sp0.mFieldE4 = s->mVal04 * 1.5f;
+                sp0.mFieldE8 = s->mVec08.x * 1.5f;
+                CreateConstraintLocal1D5430(data_00259F30, &sp0);
+                break;
+            }
+            }
+        }
+    }
+}

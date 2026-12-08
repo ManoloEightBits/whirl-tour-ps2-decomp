@@ -2271,3 +2271,94 @@ u32 func_001BDA38(void *arg0Void, int arg1)
     }
     return v1;
 }
+
+struct UnkObj1BF138
+{
+    int mField00;   // 0x00
+    int mField04;   // 0x04
+    int mField08;   // 0x08
+    int mField0C;   // 0x0C
+    int mField10;   // 0x10
+    int mField14;   // 0x14
+    int mField18;   // 0x18
+    void *mPtr1C;   // 0x1C
+    void *mPtr20;   // 0x20
+    void *mPtr24;   // 0x24
+};
+
+// 7/83 diffs: obj->mField04 |= 1 hoisted above mField08/mField10 stores at +0x0E4.
+#ifdef NON_MATCHING
+UnkObj1BF138 *func_001BF138(int *arg0, int arg1)
+{
+    struct CtorObj
+    {
+        int mField00;
+        int mField04;
+        int mField08;
+        int mField0C;
+        int mField10;
+        int mField14;
+        int mField18;
+        void *mPtr1C;
+        void *mPtr20;
+        void *mPtr24;
+        static inline CtorObj *alloc(int f0c)
+        {
+            CtorObj *p = (CtorObj *)MemAlloc1BD958(0x28);
+            if (p != 0)
+            {
+                p->mField18 = f0c;
+                p->mField00 = 0;
+                p->mField04 = 0;
+                p->mField08 = 0;
+                p->mField0C = 0;
+                p->mField10 = 0;
+                p->mField14 = 0;
+                p->mPtr1C = 0;
+                p->mPtr20 = 0;
+                p->mPtr24 = 0;
+            }
+            return p;
+        }
+    };
+    int f00 = 0;
+    void *ptr1c = arg0 + 5;
+    int cnt = 5;
+    int f08 = arg0[2];
+    int f04 = arg0[1];
+    int f0c = arg0[3];
+    int f10 = arg0[4];
+    if (f04 > 0x10001)
+    {
+        f00 = arg0[5];
+        cnt = 6;
+        ptr1c = arg0 + 6;
+    }
+    int off = f08 * 0xC + cnt * 4;
+    if (f04 > 0x10000)
+    {
+        off = off - 1;
+        int align = 1 << f0c;
+        off = (off + align) & -align;
+    }
+    void *ptr20 = (char *)arg0 + off;
+    CtorObj *obj = CtorObj::alloc(f0c);
+    if (obj != 0)
+    {
+        obj->mField00 = f00;
+        obj->mField0C = f08;
+        obj->mPtr1C = ptr1c;
+        obj->mField14 = f10;
+        obj->mPtr20 = ptr20;
+        obj->mPtr24 = arg0;
+        obj->mField08 = f08;
+        obj->mField10 = f10;
+        obj->mField04 |= 1;
+        if (arg1 != 0)
+        {
+            obj->mField04 |= 2;
+        }
+    }
+    return (UnkObj1BF138 *)obj;
+}
+#endif

@@ -169,3 +169,18 @@ int func_00149000(UnkObj149000 *arg0)
     }
     return r;
 }
+
+extern int gFEPads2659A0[];
+extern "C" void *CreateTextObj198E48__FPvPCcfff(void *, const char *, f32, f32, f32);
+extern "C" void *FindFont1264A8__FPCc(const char *);
+extern "C" int GetCount__14UnkArray1BB0D0(int);
+extern "C" int HashStringCRC32__FPCc(const char *);
+extern "C" void *__8MarActCLP6MarAct(void *, void *);
+extern "C" void *__builtin_new(u32);
+extern "C" int func_001262E0__Fi(int);
+extern "C" int GetPhysObj14CB80__7ActBody(void *);
+extern "C" void *func_0014CB88__FPcP9UnkObjDef(void *, int);
+extern "C" void func_001BB250__FiPi(int, void **);
+extern "C" void *func_001BD558__Fii(int, int);
+extern "C" void func_001F3620__FP22IVP_Real_Object_Fieldsi(int, void *);
+

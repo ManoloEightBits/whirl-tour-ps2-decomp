@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "common/libc.h"
+#include "game/FEScreen.h"
 
 struct UnkObj136FD8
 {
@@ -1127,5 +1128,42 @@ void *func_00136910(int arg0)
         *(void **)(v0 + 0xC) = (void *)&func_00136EC0__FP12UnkObj136EC0;
     }
     return s0;
+}
+#endif
+
+struct UnkObj134EB0
+{
+    char pad00[0x6C];
+    TextObj *mText6C;       // 0x6C
+    char pad70[0x0C];
+    f32 mTimer7C;           // 0x7C
+    char pad80[0x4A4];
+    char mText524[0x100];   // 0x524
+    char mText624[0x100];   // 0x624
+    char mText724[0x100];   // 0x724
+};
+
+// 5/83 diffs: 0.6f lui/ori/mtc1 scheduled before swc1 0x8($v0)/0x4($v0) at +0x0F4.
+#ifdef NON_MATCHING
+void func_00134EB0(UnkObj134EB0 *arg0)
+{
+    if (arg0->mTimer7C > 0.0f)
+    {
+        arg0->mText6C->mAlign00 &= ~0x22;
+        TEXT_SET_POS(arg0->mText6C, 50.0f, 190.0f, 0.0f);
+        f32 s = 0.7f;
+        TEXT_SET_SCALE(arg0->mText6C, s, s, s);
+        arg0->mText6C->mString30 = arg0->mText524;
+        DrawText19B758(arg0->mText6C);
+        TEXT_SET_POS(arg0->mText6C, 50.0f, 140.0f, 0.0f);
+        TEXT_SET_SCALE(arg0->mText6C, s, s, s);
+        arg0->mText6C->mString30 = arg0->mText624;
+        DrawText19B758(arg0->mText6C);
+        TEXT_SET_POS(arg0->mText6C, 50.0f, 90.0f, 0.0f);
+        f32 s2 = 0.6f;
+        TEXT_SET_SCALE(arg0->mText6C, s2, s2, s2);
+        arg0->mText6C->mString30 = arg0->mText724;
+        DrawText19B758(arg0->mText6C);
+    }
 }
 #endif

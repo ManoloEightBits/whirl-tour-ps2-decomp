@@ -883,3 +883,10 @@ int func_001DC568(int arg0)
     memset((void *)arg0, 0, 0x40);
     return arg0;
 }
+
+void *func_001DC650(void *arg0)
+{
+    memset(arg0, 0, 0x58);
+    *(int *)((char *)arg0 + 0x48) = 0;
+    return arg0;
+}

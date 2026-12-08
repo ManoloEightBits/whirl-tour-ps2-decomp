@@ -532,3 +532,15 @@ void func_00158140(void *arg0, void *arg1, int arg2, int arg3, f32 fparg0, f32 f
     }
 }
 #endif
+
+extern "C" void __builtin_delete(void *);
+
+extern "C" void _$_8AI_Agent(AI_Agent *arg0, int arg1)
+{
+    *(void **)((char *)arg0 + 0x9C) = &data_002A3098;
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+

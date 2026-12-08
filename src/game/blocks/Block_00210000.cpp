@@ -1086,3 +1086,12 @@ void IVP_Collision_Delegator_Root_Mindist_Slot1_002118B8(void *unused, UnkSub211
     func_00210BD8(*(void **)(sp[0] + 0x94), arg1);
     func_00210BD8(s0, arg1);
 }
+
+int func_00210DC0(void *self, int *arg1, int *arg2, int arg3)
+{
+    if (arg2[0] + 2 <= (arg1[0] << arg3)) return 0;
+    if (arg2[1] + 2 <= (arg1[1] << arg3)) return 0;
+    if (arg2[2] + 2 <= (arg1[2] << arg3)) return 0;
+    if (arg2[0] >= ((arg1[0] + 2) << arg3)) return 0;
+    return (arg2[1] < ((arg1[1] + 2) << arg3)) ? (arg2[2] < ((arg1[2] + 2) << arg3)) : 0;
+}

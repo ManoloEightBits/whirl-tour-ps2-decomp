@@ -1056,3 +1056,8 @@ int *func_00129C30(UnkObj129C30 *arg0, const char *arg1)
     }
     return ret;
 }
+
+extern UnkKeyword data_0025DD48[];
+extern "C" void func_001C2B30(UnkParser *, f32);
+extern "C" void func_001BB570__FPCcT0(const char *, const char *);
+

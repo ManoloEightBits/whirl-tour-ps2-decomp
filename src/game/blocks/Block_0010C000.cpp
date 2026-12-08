@@ -284,3 +284,39 @@ void *func_0010FED0(void *arg0Void, int arg1, int arg2, int arg3)
     func_0010E618(arg0, sp0, arg1, arg2, arg3, 0x07DEE97C, 0.0f);
     return arg0;
 }
+
+struct EnvObj;
+void EnvObjCleanup14FB70(EnvObj *);
+void PhysicsRelease1F3A70(void *);
+extern "C" void __builtin_vec_delete(void *);
+extern "C" void __builtin_delete(void *);
+
+void func_0010FF58(EnvObj *arg0, int arg1)
+{
+    char *p = (char *)arg0;
+    if (*(void **)(p + 0xFC) != 0)
+    {
+        __builtin_vec_delete(*(void **)(p + 0xFC));
+    }
+    if (*(void **)(p + 0x180) != 0)
+    {
+        __builtin_vec_delete(*(void **)(p + 0x180));
+    }
+    if (*(void **)(p + 0x184) != 0)
+    {
+        __builtin_vec_delete(*(void **)(p + 0x184));
+    }
+    if (*(void **)(p + 0x188) != 0)
+    {
+        __builtin_vec_delete(*(void **)(p + 0x188));
+    }
+    EnvObjCleanup14FB70(arg0);
+    if (*(void **)(p + 0xE4) != 0)
+    {
+        PhysicsRelease1F3A70(*(void **)(p + 0xE4));
+    }
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}

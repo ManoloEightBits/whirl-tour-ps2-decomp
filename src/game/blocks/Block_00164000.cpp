@@ -639,3 +639,149 @@ void func_00166588(char *arg0, int arg1)
     }
 }
 #endif
+
+void func_00166588(char *, int);
+void func_00166C18(char *, int);
+void func_00167640(UnkObj167640 *, int);
+extern "C" {
+void func_00166A28(void *, void *, int);
+void func_00166CC8(void *, f32);
+void func_001676B0(void *);
+void func_00167728(void *, int, f32);
+}
+
+struct UnkDef165FC8
+{
+    char pad00[0x0C];
+    f32 mRate0C;    // 0x0C
+    char pad10[0x08];
+    f32 mRate18;    // 0x18
+    char pad1C[0x16];
+    u8 mMax32;      // 0x32
+};
+
+struct UnkObj165FC8
+{
+    u16 mFlags00;       // 0x00
+    u16 mField02;       // 0x02
+    u16 mField04;       // 0x04
+    char pad06[0x02];
+    u8 mCount08;        // 0x08
+    u8 pad09;
+    u8 mField0A;        // 0x0A
+    u8 pad0B;
+    char pad0C[0x08];
+    u8 *mArr14;         // 0x14
+    f32 mField18;       // 0x18
+    f32 mAccum1C;       // 0x1C
+    f32 mAccum20;       // 0x20
+    char pad24[0x10];
+    char mPos34[0x24];  // 0x34
+    UnkDef165FC8 *mDef58; // 0x58
+};
+
+// 215/224 diffs: $s0..$s3 register allocation and mField18 <= 0.0f branch order.
+#ifdef NON_MATCHING
+void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
+{
+    if (arg0->mFlags00 & 0x80)
+    {
+        arg0->mAccum1C += arg0->mDef58->mRate0C * arg1;
+        while (arg0->mAccum1C > 1.0f)
+        {
+            if (arg0->mCount08 == 0)
+            {
+                func_00166588((char *)arg0, 0);
+                func_00166A28(arg0, arg0->mPos34, arg0->mCount08);
+                func_00167640((UnkObj167640 *)arg0, arg0->mCount08);
+                if (arg0->mCount08 >= 2)
+                {
+                    func_00166C18((char *)arg0, arg0->mCount08 - 1);
+                }
+                arg0->mCount08++;
+            }
+            if (arg0->mCount08 >= arg0->mDef58->mMax32)
+            {
+                if (arg0->mFlags00 & 4)
+                {
+                    u16 next = (u16)((arg0->mField04 + 2) % arg0->mField02);
+                    u8 half = next >> 1;
+                    arg0->mField04 = next;
+                    u8 prev;
+                    if (half != 0)
+                    {
+                        prev = half - 1;
+                        func_00166588((char *)arg0, prev);
+                        func_00166A28(arg0, arg0->mPos34, prev);
+                    }
+                    else
+                    {
+                        func_00166588((char *)arg0, (u8)(arg0->mCount08 - 1));
+                        prev = (u8)-1;
+                        func_00166A28(arg0, arg0->mPos34, arg0->mCount08 - 1);
+                    }
+                    func_00167640((UnkObj167640 *)arg0, half);
+                    func_00167640((UnkObj167640 *)arg0, prev);
+                    if (half != 0)
+                    {
+                        func_00166C18((char *)arg0, half - 2);
+                        func_00166C18((char *)arg0, arg0->mCount08 - 1);
+                    }
+                    else
+                    {
+                        func_00166C18((char *)arg0, -1);
+                        func_00166C18((char *)arg0, arg0->mCount08 - 2);
+                    }
+                    if (half == arg0->mCount08 - 1)
+                    {
+                        func_00167640((UnkObj167640 *)arg0, -1);
+                        func_00167640((UnkObj167640 *)arg0, arg0->mCount08 - 1);
+                    }
+                    if (arg0->mField04 == 2)
+                    {
+                        func_001676B0(arg0);
+                    }
+                }
+            }
+            else
+            {
+                func_00166588((char *)arg0, arg0->mCount08);
+                func_00166A28(arg0, arg0->mPos34, arg0->mCount08);
+                func_00167640((UnkObj167640 *)arg0, arg0->mCount08);
+                if (arg0->mCount08 >= 2)
+                {
+                    func_00166C18((char *)arg0, arg0->mCount08 - 1);
+                }
+                arg0->mCount08++;
+            }
+            arg0->mAccum1C -= 1.0f;
+        }
+        if (arg0->mField18 > 0.0f)
+        {
+            arg0->mField18 -= arg1;
+        }
+        else
+        {
+            arg0->mAccum20 += arg0->mDef58->mRate18 * arg1;
+            while (arg0->mAccum20 > 1.0f)
+            {
+                if (arg0->mFlags00 & 0x10)
+                {
+                    func_00167728(arg0, arg0->mField0A, arg1);
+                    u8 cnt = arg0->mCount08;
+                    arg0->mField0A = (u8)((arg0->mField0A + 1) % cnt);
+                    if (arg0->mArr14[cnt * 8 - 8] == 0)
+                    {
+                        arg0->mFlags00 &= ~0x80;
+                    }
+                }
+                arg0->mAccum20 -= 1.0f;
+            }
+        }
+        if (arg0->mFlags00 & 1)
+        {
+            func_00166CC8(arg0, arg1);
+        }
+    }
+}
+#endif

@@ -36,6 +36,37 @@ void Nop1416B8()
 {
 }
 
+// 2/28 diffs: sw $zero, 0x8($v0) / 0x4($v0) store order in else branch.
+#ifdef NON_MATCHING
+SoundEffect::SoundEffect(int id, const Vec3f *pos, int vel, f32 rad, f32 f1c, f32 f20)
+{
+    mPos00.x = pos->x;
+    mPos00.y = pos->y;
+    mPos00.z = pos->z;
+    if (vel != 0)
+    {
+        Vec3f *dst = &mVel0C;
+        const Vec3f *v = (const Vec3f *)vel;
+        dst->x = v->x;
+        dst->y = v->y;
+        dst->z = v->z;
+    }
+    else
+    {
+        Vec3f *dst = &mVel0C;
+        dst->x = 0.0f;
+        dst->z = 0.0f;
+        dst->y = 0.0f;
+    }
+    field_0x1C = f1c;
+    mField20 = f20;
+    mSoundId28 = id;
+    mRadiusSq18 = rad * rad;
+    mBuffer24 = 0;
+    mFlags2C = 0;
+}
+#endif
+
 void SoundEffect::Release141A18()
 {
     Action142428();

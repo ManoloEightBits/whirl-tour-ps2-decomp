@@ -15,7 +15,8 @@ public:
     void SetSoundId(int v);                                  // 0x00141AD0
 
     Vec3f mPos00;   // 0x00
-    char pad_0x0C[0x10];
+    Vec3f mVel0C;   // 0x0C
+    f32 mRadiusSq18;// 0x18
     f32 field_0x1C; // func_00116B00 sets it to min(0.1 * (sum of both objects' field_0x150), 1)
     f32 mField20;   // 0x20
     int mBuffer24;   // 0x24

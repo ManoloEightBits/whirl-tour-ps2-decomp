@@ -686,7 +686,7 @@ struct UnkVirt1DDA90
 
 UnkVirt1DDA90 *func_0020E1E8(VHashStore20DD48 *, int);
 
-void func_001DDA90(UnkObj1DDA90 *arg0, int, int arg2)
+void IVP_Attacher_To_Cores_IVP_Controller_Buoyancy_Slot2_001DDA90(UnkObj1DDA90 *arg0, int, int arg2)
 {
     UnkVirt1DDA90 *obj = func_0020E1E8((VHashStore20DD48 *)&arg0->mSub04, arg2);
     if (obj != 0)

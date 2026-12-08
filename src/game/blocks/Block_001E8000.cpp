@@ -482,3 +482,49 @@ void MatSwapCols1EAED0(UnkMat1EAED0 *arg0, int arg1, int arg2)
         arg0->mData08[i * arg0->mStride24 + arg2] = tmp;
     }
 }
+
+// 61/122 diffs: 0.0f hoisting and $t4/$t5 register shift in LU back-substitution.
+#ifdef NON_MATCHING
+int func_001E8090(UnkObj1E9E78 *arg0, int *arg1)
+{
+    int n = arg0->mField04;
+    int ii = -1;
+    int i;
+    for (i = 0; i < n; i++)
+    {
+        if (fabsf(((f32 *)arg0->mData0C)[i * n + i]) < arg0->mEps00)
+        {
+            return 0;
+        }
+    }
+    for (i = 0; i < n; i++)
+    {
+        int ip = arg1[i];
+        f32 sum = ((f32 *)arg0->mData10)[ip];
+        ((f32 *)arg0->mData10)[ip] = ((f32 *)arg0->mData10)[i];
+        if (ii >= 0)
+        {
+            for (int j = ii - 1; j < i; j++)
+            {
+                sum -= ((f32 *)arg0->mData0C)[i * n + j] * ((f32 *)arg0->mData10)[j];
+            }
+        }
+        else if (sum != 0.0f)
+        {
+            ii = i + 1;
+        }
+        ((f32 *)arg0->mData10)[i] = sum;
+    }
+    for (i = n - 1; i >= 0; i--)
+    {
+        f32 sum = ((f32 *)arg0->mData10)[i];
+        for (int j = i + 1; j < n; j++)
+        {
+            sum -= ((f32 *)arg0->mData0C)[i * n + j] * ((f32 *)arg0->mData10)[j];
+        }
+        ((f32 *)arg0->mData10)[i] = sum / ((f32 *)arg0->mData0C)[i * n + i];
+        ((f32 *)arg0->mData14)[i] = ((f32 *)arg0->mData10)[i];
+    }
+    return 1;
+}
+#endif

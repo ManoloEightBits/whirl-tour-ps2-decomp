@@ -744,3 +744,41 @@ void func_00207C28(UnkMat207B68 *arg0, int col, UnkVec207B68 *in)
     arg0->m[2][col] = in->z;
 }
 #endif
+
+void func_00204E58(UnkHash204C98 *arg0, const u8 *arg1)
+{
+    u32 crc = 0xFFFFFFFF;
+    int i = arg0->mKeyLen00 - 1;
+    const u8 *p = arg1;
+    while (i >= 0)
+    {
+        u8 b = *p++;
+        i--;
+        crc = data_0027B890[(crc ^ b) & 0xFF] ^ (crc >> 8);
+    }
+    UnkBucket204C98 *prev = NULL;
+    u32 idx = crc % arg0->mNumBuckets04;
+    UnkBucket204C98 *cur = arg0->mBuckets0C[idx];
+    while (cur != NULL)
+    {
+        if (func_0022F3C8(cur->mKey, arg1, arg0->mKeyLen00) == 0)
+        {
+            if (prev != NULL)
+            {
+                prev->mNext = cur->mNext;
+            }
+            else
+            {
+                arg0->mBuckets0C[idx] = cur->mNext;
+            }
+            cur->mNext = NULL;
+            if (cur != NULL)
+            {
+                ActionFree20A0E8(cur);
+            }
+            return;
+        }
+        prev = cur;
+        cur = cur->mNext;
+    }
+}

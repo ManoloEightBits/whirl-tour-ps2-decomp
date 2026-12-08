@@ -557,3 +557,59 @@ void func_001326E0(void *arg0Void)
         }
     }
 }
+
+extern "C" void *__builtin_new(unsigned int);
+extern "C" UnkElem102D68 *func_00159570(void *, int *, char *, char *, int *, const char *, const char *, const char *, f32, int, int);
+
+// 105/143 diffs: switch/sprintf and $s-register allocation in ped difficulty spawner.
+#ifdef NON_MATCHING
+void func_00130B70(char *arg0, int arg1)
+{
+    char sp10[0x80];
+    char sp90[0x80];
+    int off = arg1 * 0x58 + 0xD74;
+    if (strcmp(**(char ***)(arg0 + 8) + off, "") != 0)
+    {
+        strcpy(sp10, **(char ***)(arg0 + 8) + off);
+        switch (gGameCtx262250->mField360)
+        {
+        case 0:
+            sprintf(sp90, "%s_easy", **(char ***)(arg0 + 8) + off + 0x20);
+            break;
+        case 2:
+            sprintf(sp90, "%s_hard", **(char ***)(arg0 + 8) + off + 0x20);
+            break;
+        case 1:
+        default:
+            sprintf(sp90, "%s", **(char ***)(arg0 + 8) + arg1 * 0x58 + 0xD94);
+            break;
+        }
+        UnkElem102D68 *obj = 0;
+        int *def1 = FindPickupDef(sp90);
+        int off2 = arg1 * 0x58;
+        int off3 = off2 + 0xD74;
+        int *def2 = FindPickupDef(**(char ***)(arg0 + 8) + off3);
+        const char *s8 = (const char *)Action182F88(def1[2]);
+        const char *s0 = (const char *)Action182F88(def1[0]);
+        const char *s4 = (const char *)Action182F88(def1[1]);
+        if (def2 != 0 && s0 != 0 && *s0 != 0 && s8 != 0 && s4 != 0)
+        {
+            char *b = **(char ***)(arg0 + 8);
+            obj = func_00159570(__builtin_new(0x220), def1, b + off3 + 0x48, sp10, def2, s8, s0, s4, *(f32 *)(b + off2 + 0xDC8), *(int *)(*(char **)(arg0 + 0xC) + 0x10), *(int *)(arg0 + 0x14));
+        }
+        if (obj != 0)
+        {
+            func_00102D68(*(UnkObj102D68 **)(arg0 + 0xC), obj, 1);
+        }
+    }
+}
+#endif
+
+extern "C" int GetField98__12UnkObj12F188(void *);
+extern "C" int GetScooterField6C__6Player(void *);
+extern "C" void *Method12F248__12UnkObj12F248i(void *, int);
+extern "C" void func_00122EC8__FP6Player(void *);
+extern "C" void func_0012F2D8__FP13UnkList12F2D8P6Player(void *, void *);
+extern "C" int ActionStrlen155A28__Fv();
+extern "C" void func_001BDE60__FP12UnkObj1BDCF8f(void *, f32);
+

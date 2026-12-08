@@ -446,3 +446,112 @@ void func_001E4CB0(int arg0)
     }
 }
 #endif
+
+extern "C" void printf(const char *, ...);
+
+struct UnkSub1E6C38
+{
+    int mField00;   // 0x00
+    int mSize04;    // 0x04
+    int mStride08;  // 0x08
+    f32 *mMat0C;    // 0x0C
+    f32 *mVec10;    // 0x10
+    f32 *mOut14;    // 0x14
+};
+
+struct UnkObj1E6C38
+{
+    char pad00[0x14];
+    f32 *mField14;      // 0x14
+    char pad18[0x04];
+    f32 *mField1C;      // 0x1C
+    f32 *mField20;      // 0x20
+    f32 *mField24;      // 0x24
+    char pad28[0x0C];
+    int *mField34;      // 0x34
+    int *mField38;      // 0x38
+    int mCount3C;       // 0x3C
+    char pad40[0x04];
+    int mActives44;     // 0x44
+    char pad48[0x04];
+    int mIgnored4C;     // 0x4C
+    char pad50[0x60];
+    UnkSub1E6C38 mMatB0;// 0xB0 (mVec10 at 0xC0, mOut14 at 0xC4)
+};
+
+// 44/262 diffs: $v0/$v1 in loop bound and mat*vec out/vec load order.
+#ifdef NON_MATCHING
+void func_001E6C38(UnkObj1E6C38 *arg0)
+{
+    printf("r_actives %d  ignored_nr %d\n", arg0->mActives44, arg0->mIgnored4C);
+    if (arg0->mCount3C < arg0->mIgnored4C)
+    {
+        arg0->mIgnored4C = arg0->mCount3C;
+    }
+    printf("actives_inactives  ");
+    int i;
+    for (i = 0; i < arg0->mActives44; i++)
+    {
+        printf("%d ", arg0->mField34[i]);
+    }
+    printf("  ");
+    for (i = arg0->mActives44; i < arg0->mIgnored4C; i++)
+    {
+        printf("%d ", arg0->mField34[i]);
+    }
+    printf("  ");
+    for (i = arg0->mIgnored4C; i < arg0->mCount3C; i++)
+    {
+        printf("%d ", arg0->mField34[i]);
+    }
+    printf("\n");
+    printf("variable_is_found  ");
+    for (i = 0; i < arg0->mActives44; i++)
+    {
+        printf("%d ", arg0->mField38[i]);
+    }
+    printf("  ");
+    for (i = arg0->mActives44; i < arg0->mIgnored4C; i++)
+    {
+        printf("%d ", arg0->mField38[i]);
+    }
+    printf("  ");
+    for (i = arg0->mIgnored4C; i < arg0->mCount3C; i++)
+    {
+        printf("%d ", arg0->mField38[i]);
+    }
+    printf("\n");
+    printf("x-vals ");
+    for (i = 0; i < arg0->mCount3C; i++)
+    {
+        printf("%.4f ", (double)arg0->mField1C[i]);
+    }
+    printf("\n");
+    arg0->mMatB0.mVec10 = arg0->mField1C;
+    UnkSub1E6C38 *mat = &arg0->mMatB0;
+    for (int r = 0; r < mat->mSize04; r++)
+    {
+        f32 sum = 0.0f;
+        f32 *row = mat->mMat0C + r * mat->mStride08;
+        f32 *vec = mat->mVec10;
+        for (int c = 0; c < mat->mSize04; c++)
+        {
+            sum += row[c] * vec[c];
+        }
+        mat->mOut14[r] = sum;
+    }
+    arg0->mMatB0.mVec10 = arg0->mField20;
+    printf("accel1 ");
+    for (i = 0; i < arg0->mCount3C; i++)
+    {
+        printf("%.4f ", (double)(arg0->mMatB0.mOut14[i] - arg0->mField14[i]));
+    }
+    printf("\n");
+    printf("incr_accel ");
+    for (i = 0; i < arg0->mCount3C; i++)
+    {
+        printf("%.4f ", (double)arg0->mField24[i]);
+    }
+    printf("\n\n");
+}
+#endif

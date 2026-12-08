@@ -219,6 +219,7 @@ public:
     f32 func_0017F820();                     // 0x0017F820
     void func_0017F898(f32 x, f32 y, f32 z); // 0x0017F898
     int Method17F8F0(f32 v);                 // 0x0017F8F0: 0x4F or 0x50 when v < mField90 and mField20C accepts trick sequence 0x27 or 0x26, else -1
+    int IsWithinLandTime();                  // 0x0017F970: true if current trick anim is within mLandTime16C of end
 
     char field_0x000[0x18];
     u32 mFlags18;              // 0x018
