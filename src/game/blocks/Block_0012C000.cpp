@@ -1138,3 +1138,20 @@ void func_0012EA00(void **arg0, int arg1)
         __builtin_delete(arg0);
     }
 }
+
+extern "C" int IsState4__6Pickup(void *);
+void func_001BB348(void *, int);
+
+void func_0012EEE0(void **arg0)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*arg0); i++)
+    {
+        UnkElem12EA00 *elem = *(UnkElem12EA00 **)ArrayGetElement1BB098(*arg0, i);
+        if (IsState4__6Pickup(elem) != 0)
+        {
+            func_001BB348(*arg0, i);
+            i = -1;
+            delete elem;
+        }
+    }
+}

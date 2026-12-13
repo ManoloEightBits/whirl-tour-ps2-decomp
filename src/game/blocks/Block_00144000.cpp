@@ -359,3 +359,68 @@ void Action1974D8At1461C0()
 {
     func_001974D8();
 }
+
+extern "C" {
+int HashStringCRC32__FPCc(const char *);
+int func_0014CB88__FPcP9UnkObjDef(void *, int);
+void func_001BB250__FiPi(int, int *);
+int GetCount__14UnkArray1BB0D0(int);
+int func_001461E0__FiiP7ActBodyP12UnkArg1461E0i(int, int, int, void *, int);
+int sprintf(char *, const char *, ...);
+extern int gFEPads2659A0[];
+}
+
+int func_00146FD8(char *arg0, int arg1, int arg2, char *arg3)
+{
+    if (*(int *)(arg0 + 0xC) == *(int *)(arg3 + 0xA8))
+    {
+        switch (*(int *)(arg0 + 4))
+        {
+        case 0:
+        {
+            int def = 0;
+            int isLander = (*(u32 *)(arg0 + 8) == (u32)HashStringCRC32__FPCc("lander"));
+            if (isLander)
+            {
+                char buf[0x100];
+                sprintf(buf, "objlander_%02d", *(int *)(arg3 + 0xB8));
+                def = FindPickupDef(buf);
+            }
+            if (def == 0)
+            {
+                def = *(int *)(arg0 + 0x14);
+            }
+            if (def != 0)
+            {
+                int v = func_0014CB88__FPcP9UnkObjDef(arg0, def);
+                if (v != 0)
+                {
+                    func_001BB250__FiPi(*(int *)(arg3 + 0xCC), &v);
+                    if (isLander)
+                    {
+                        int c = GetCount__14UnkArray1BB0D0(*(int *)(arg3 + 0xC4));
+                        int r = func_001461E0__FiiP7ActBodyP12UnkArg1461E0i(c, gFEPads2659A0[c], v, arg0, *(int *)(arg3 + 0xBC));
+                        func_001BB250__FiPi(*(int *)(arg3 + 0xC4), &r);
+                    }
+                    if (*(u32 *)(arg0 + 8) == (u32)HashStringCRC32__FPCc("landingpad"))
+                    {
+                        func_001BB250__FiPi(*(int *)(arg3 + 0xC8), &v);
+                    }
+                }
+            }
+            break;
+        }
+        case 2:
+            if (*(int *)(arg0 + 0x14) != 0)
+            {
+                int v = func_0014CB88__FPcP9UnkObjDef(arg0, *(int *)(arg0 + 0x14));
+                if (v != 0)
+                {
+                    func_001BB250__FiPi(*(int *)(arg3 + 0xCC), &v);
+                }
+            }
+            break;
+        }
+    }
+    return 1;
+}

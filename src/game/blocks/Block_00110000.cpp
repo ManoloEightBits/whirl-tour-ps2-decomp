@@ -430,3 +430,58 @@ void func_00111FA8(UnkObj111FA8 *arg0, int arg1, int arg2)
     arg0->mNext60 = arg1;
     ((void (*)(void *))CreateScreen1101A8)(arg0);
 }
+
+extern "C" void func_00130638__FiiP12UnkArg130638(int, int, void *, void *);
+
+void func_00110040(char *arg0)
+{
+    struct Arr64 { int pad[2]; int count; int arr[1]; };
+    for (int i = 0; i < (*(FEScreen **)(arg0 + 0x5C))->GetCount44(); i++)
+    {
+        char *item = (char *)(*(FEScreen **)(arg0 + 0x5C))->GetItem48(i);
+        for (int j = 0; j < (*(Arr64 **)(arg0 + 0x64))->count; j++)
+        {
+            if ((*(Arr64 **)(arg0 + 0x64))->arr[j] == *(int *)(item + 4))
+            {
+                int val = -1;
+                switch (*(s16 *)(item + 2))
+                {
+                default:
+                    val = 8;
+                    break;
+                case 5:
+                    val = 9;
+                    break;
+                case 0:
+                    val = 0xB;
+                    break;
+                case 2:
+                    val = 0xC;
+                    break;
+                case 3:
+                    val = 0xD;
+                    break;
+                case 1:
+                    val = 0xA;
+                    break;
+                case 6:
+                    *(int *)(*(char **)(arg0 + 0x78) + j * 0xC + 8) = 0;
+                    break;
+                case 7:
+                    *(int *)(*(char **)(arg0 + 0x78) + j * 0xC + 8) = 1;
+                    break;
+                }
+                if (val >= 0)
+                {
+                    struct { int a; int b; float c; } tmp;
+                    tmp.b = val;
+                    tmp.a = 0;
+                    tmp.c = *(float *)(item + 8);
+                    func_00130638__FiiP12UnkArg130638(*(int *)(*(char **)(arg0 + 0x78) + j * 0xC + 4), val, &tmp, item);
+                }
+                break;
+            }
+        }
+    }
+    (*(FEScreen **)(arg0 + 0x5C))->ClearCount44();
+}

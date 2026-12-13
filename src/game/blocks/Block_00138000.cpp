@@ -751,3 +751,54 @@ void func_0013ABD8(UnkObj13ABD8 *arg0)
     }
 }
 #endif
+
+extern "C" {
+void glBegin(unsigned int);
+void glEnd(void);
+void glBindTexture(unsigned int, unsigned int);
+void glColor4f(float, float, float, float);
+void glPushMatrix(void);
+void glPopMatrix(void);
+void glTranslatef(float, float, float);
+void glTexCoord2f(float, float);
+void glVertex3f(float, float, float);
+}
+
+void func_00138210(float x, float y, float w, float h, float t, float r, float g, float b)
+{
+    glDisable(0xB71);
+    glDepthMask(0);
+    glEnable(0xBE2);
+    glEnable(0xDE1);
+    glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+    glPushMatrix();
+    glTranslatef(x, y, 0.0f);
+    glBindTexture(0xDE1, 0x99FA879C);
+    glBegin(5);
+    glTexCoord2f(1.0f, 0.0f);
+    glVertex3f(0.0f, 0.0f, 0.0f);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex3f(w, 0.0f, 0.0f);
+    glTexCoord2f(0.0f, 0.0f);
+    glVertex3f(0.0f, h, 0.0f);
+    glTexCoord2f(0.0f, 1.0f);
+    glVertex3f(w, h, 0.0f);
+    glEnd();
+    glColor4f(r, g, b, 1.0f);
+    glBindTexture(0xDE1, 0x09F7EC67);
+    glBegin(5);
+    glTexCoord2f(1.0f, 0.0f);
+    glVertex3f(0.0f, 0.0f, 0.0f);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex3f(w, 0.0f, 0.0f);
+    glTexCoord2f(1.0f - t, 0.0f);
+    glVertex3f(0.0f, h * t, 0.0f);
+    glTexCoord2f(1.0f - t, 1.0f);
+    glVertex3f(w, h * t, 0.0f);
+    glEnd();
+    glPopMatrix();
+    glEnable(0xB71);
+    glDepthMask(1);
+    glDisable(0xBE2);
+    glDisable(0xDE1);
+}

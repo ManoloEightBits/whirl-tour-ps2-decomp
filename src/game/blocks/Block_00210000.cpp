@@ -1095,3 +1095,63 @@ int func_00210DC0(void *self, int *arg1, int *arg2, int arg3)
     if (arg2[0] >= ((arg1[0] + 2) << arg3)) return 0;
     return (arg2[1] < ((arg1[1] + 2) << arg3)) ? (arg2[2] < ((arg1[2] + 2) << arg3)) : 0;
 }
+
+struct UnkElem2123C0
+{
+    s16 a;
+    u16 b : 15;
+    u16 c : 1;
+};
+
+struct UnkObj2123C0
+{
+    int mField00;
+    UnkElem2123C0 mArr04[3];
+};
+
+UnkObj2123C0 *func_002123C0(UnkObj2123C0 *arg0)
+{
+    u32 *p = (u32 *)((char *)arg0 + 4);
+    for (int i = 2; i != -1; i--)
+    {
+        *(s16 *)p = 0;
+        *p &= 0x8000FFFF;
+        p++;
+    }
+    memset(arg0, 0, 0x10);
+    return arg0;
+}
+
+void func_00213DC0(char *arg0, char *arg1)
+{
+    int off = *(int *)(arg0 + 0);
+    if (off == 0)
+    {
+        char *s0 = arg0 + *(int *)(arg0 + 4);
+        if (*(int *)(arg1 + 4) >= *(int *)(arg1 + 0))
+        {
+            func_00204AE8__FP12UnkVec204AE8(arg1);
+        }
+        *(char **)(*(int *)(arg1 + 8) + *(int *)(arg1 + 4) * 4) = s0;
+        *(int *)(arg1 + 4) += 1;
+        return;
+    }
+    char *next = arg0 + off;
+    func_00213DC0(arg0 + 0x1C, arg1);
+    func_00213DC0(next, arg1);
+}
+
+int func_00210D38(void *arg0, int *arg1, int *arg2, int arg3)
+{
+    int x = arg1[0] << arg3;
+    int y = arg1[1] << arg3;
+    int z = arg1[2] << arg3;
+    int size = (2 << arg3) - 2;
+    if (arg2[0] < x) return 0;
+    if (arg2[1] < y) return 0;
+    if (arg2[2] < z) return 0;
+    if (arg2[0] > x + size) return 0;
+    if (arg2[1] > y + size) return 0;
+    if (arg2[2] > z + size) return 0;
+    return 1;
+}

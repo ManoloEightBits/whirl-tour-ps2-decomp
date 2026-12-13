@@ -468,3 +468,32 @@ void func_002214E0(UnkObj2214E0 *arg0, int, int arg2)
     if (obj != 0)
         obj->Slot6(3);
 }
+
+struct VTable221520
+{
+    char pad0[0x10];
+    short off10;
+    short pad12;
+    void (*fn14)(void *, int, int);
+    short off18;
+    short pad1A;
+    void (*fn1C)(void *);
+    short off20;
+    short pad22;
+    void (*fn24)(void *, int, int);
+};
+
+static inline int Next221520(char *arg1, int *idx)
+{
+    while (*idx >= 0)
+    {
+        int i = (*idx)--;
+        int v = *(int *)(*(char **)(arg1 + 8) + i * 8 + 4);
+        if (v != 0)
+        {
+            return v;
+        }
+    }
+    return 0;
+}
+

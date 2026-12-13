@@ -528,3 +528,27 @@ int func_001E8090(UnkObj1E9E78 *arg0, int *arg1)
     return 1;
 }
 #endif
+
+extern "C" void func_001E83E8__FP12UnkMat1EAED0ii(UnkMat1EAED0 *, int, int);
+
+void func_001EAA70(UnkMat1EAED0 *arg0, int arg1)
+{
+    int stride = arg0->mStride24;
+    f32 *data = arg0->mData08;
+    int row = arg0->mRows28 - 1;
+    f32 maxVal = __builtin_fabsf(data[arg1 * stride + arg1]);
+    int best = arg1;
+    for (; arg1 < row; row--)
+    {
+        f32 v = __builtin_fabsf(data[row * stride + arg1]);
+        if (maxVal < v)
+        {
+            maxVal = v;
+            best = row;
+        }
+    }
+    if (best != arg1)
+    {
+        func_001E83E8__FP12UnkMat1EAED0ii(arg0, arg1, best);
+    }
+}

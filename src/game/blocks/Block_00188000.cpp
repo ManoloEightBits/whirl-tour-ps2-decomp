@@ -651,3 +651,113 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
     }
 }
 #endif
+
+extern "C" {
+void func_0018FC48__FP12UnkObj18FC48PCcii(int, void *, int, int);
+void func_00191380__FP12UnkObj191350i(int, int);
+void func_00191410__FP12UnkObj191350i(int, int);
+}
+
+void func_0018B878(char *arg0)
+{
+    int v0 = func_00190EB8__Fii(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+    switch (v0)
+    {
+    case 0:
+        *(int *)(arg0 + 0x560) = 0;
+        break;
+    case 1:
+    case 3:
+        *(int *)(arg0 + 0x560) = 1;
+        break;
+    case 2:
+        if (func_001911C8__Fv(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) == 0)
+        {
+            *(int *)(arg0 + 0x560) = 2;
+        }
+        else if (func_00190F78(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) != 0)
+        {
+            if (*(int *)(arg0 + 0x55C) == (*(int *)(arg0 + 0xA0) + *(int *)(arg0 + 0x144)))
+            {
+                *(int *)(arg0 + 0x560) = 6;
+            }
+            else
+            {
+                *(int *)(arg0 + 0x560) = 5;
+            }
+        }
+        else if (func_001911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
+        {
+            *(int *)(arg0 + 0x560) = 4;
+        }
+        else
+        {
+            *(int *)(arg0 + 0x560) = 3;
+        }
+        break;
+    }
+}
+
+static inline void Update18B878(char *arg0)
+{
+    int v0 = func_00190EB8__Fii(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+    switch (v0)
+    {
+    case 0:
+        *(int *)(arg0 + 0x560) = 0;
+        break;
+    case 1:
+    case 3:
+        *(int *)(arg0 + 0x560) = 1;
+        break;
+    case 2:
+        if (func_001911C8__Fv(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) == 0)
+        {
+            *(int *)(arg0 + 0x560) = 2;
+        }
+        else if (func_00190F78(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) != 0)
+        {
+            if (*(int *)(arg0 + 0x55C) == (*(int *)(arg0 + 0xA0) + *(int *)(arg0 + 0x144)))
+            {
+                *(int *)(arg0 + 0x560) = 6;
+            }
+            else
+            {
+                *(int *)(arg0 + 0x560) = 5;
+            }
+        }
+        else if (func_001911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
+        {
+            *(int *)(arg0 + 0x560) = 4;
+        }
+        else
+        {
+            *(int *)(arg0 + 0x560) = 3;
+        }
+        break;
+    }
+}
+
+static inline int Check560(char *arg0)
+{
+    int res;
+    switch (*(int *)(arg0 + 0x560))
+    {
+    case 0:
+    case 1:
+    case 2:
+        res = 0;
+        break;
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+        res = 1;
+        break;
+    default:
+        res = 0;
+        break;
+    }
+    return res;
+}
+

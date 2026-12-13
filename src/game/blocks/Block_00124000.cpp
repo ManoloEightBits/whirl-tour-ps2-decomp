@@ -645,3 +645,23 @@ void func_001244D0(s8 *arg0, int arg1)
     }
 }
 #endif
+
+extern void *gWorldDb25DD40;
+extern "C" int ArrayCreate1BB0E0__Fi(int);
+extern "C" void func_00125F38__Fv(void *, void *);
+extern "C" void QueueAssetLoad125FA8__FiPCcii(int, const char *, int, void *);
+extern "C" void RegisterWorld128730__FPCci(int, int);
+extern "C" void func_00198F58__Fi(int);
+extern "C" void func_001BB1B0__FPvi(int, int);
+extern "C" void SetStr27B538__FPCc(const char *);
+extern "C" void SetStr27B5B8__FPCc(const char *);
+extern "C" void SetStr27B638__FPCc(const char *);
+extern "C" void *func_001BC9D0__FPvi(void *, int);
+extern "C" int func_001BEB60__Fi(int);
+extern "C" void func_001BECE0(int, int, int);
+extern "C" void func_00127460();
+extern "C" void func_001285B0__FPcPi();
+extern "C" void Action127848__Fiiii();
+extern "C" void func_00183A70__FPc();
+extern "C" void func_00183AF8__FPc();
+extern "C" void CleanupWorldDb128678__FiP12UnkObj128678();

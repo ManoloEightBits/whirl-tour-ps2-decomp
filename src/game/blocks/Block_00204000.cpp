@@ -782,3 +782,38 @@ void func_00204E58(UnkHash204C98 *arg0, const u8 *arg1)
         cur = cur->mNext;
     }
 }
+
+void func_00205258(char *arg0, const char *arg1)
+{
+    const u8 *p = (const u8 *)arg1;
+    u32 crc = 0xFFFFFFFF;
+    for (int i = strlen(arg1) - 1; i >= 0; i--)
+    {
+        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+    }
+    u32 bucket = crc % *(u32 *)(arg0 + 0);
+    void **prev = 0;
+    void **cur = *(void ***)(*(char **)(arg0 + 8) + bucket * 4);
+    while (cur != 0)
+    {
+        if (strcmp((const char *)cur + 8, arg1) == 0)
+        {
+            if (prev != 0)
+            {
+                *prev = *cur;
+            }
+            else
+            {
+                *(void **)(*(char **)(arg0 + 8) + bucket * 4) = *cur;
+            }
+            *cur = 0;
+            if (cur != 0)
+            {
+                ActionFree20A0E8(cur);
+            }
+            return;
+        }
+        prev = cur;
+        cur = (void **)*cur;
+    }
+}

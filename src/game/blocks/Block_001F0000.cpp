@@ -993,3 +993,17 @@ int func_001F0560(int arg0)
     memset((void *)arg0, 0, 0x2C);
     return arg0;
 }
+
+extern "C" void func_001CA068(int, void *);
+
+void func_001F3B48(char *arg0)
+{
+    char *v1 = *(char **)(arg0 + 0x20);
+    int s1 = *(int *)(*(char **)(arg0 + 0x14) + 0x10);
+    while (v1 != NULL)
+    {
+        char *s0 = *(char **)(v1 + 8);
+        func_001CA068(s1, v1 + *(s16 *)(v1 + 0x18));
+        v1 = s0;
+    }
+}

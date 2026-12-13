@@ -1407,3 +1407,19 @@ int func_00183670(char *arg0, int unused1, int unused2, AssetBundle1B9 *arg3)
     }
     return 1;
 }
+
+struct Entry2635E8
+{
+    char name[0x40];
+    u16 id;
+    u16 pad;
+};
+
+extern "C" {
+char *GetTrickName125940__Fi(int);
+char *func_00151D40__FUs(u16);
+void ReadString1C2C78__9UnkParserPCcPc(void *, const char *, char *);
+void func_001C2D90__9UnkParserPCcPUc(void *, const char *, int *);
+extern Entry2635E8 data_002635E8[];
+}
+

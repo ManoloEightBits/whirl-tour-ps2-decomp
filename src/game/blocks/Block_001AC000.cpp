@@ -1054,3 +1054,48 @@ char *func_001AF250(char *arg0)
 extern "C" int func_001C3EF8__FPvT0(void *, void *);
 extern "C" void ActionQuatSlerp1C4788__FPfT0P5Vec4ff(f32 *, f32 *, Vec4f *, f32);
 
+int func_001AC610(void *arg0, int arg1, char *arg2)
+{
+    *(u32 *)(arg2 + 0x110) = *(u32 *)(arg2 + 0x114);
+    int avail = *(int *)(arg2 + 0x10C) - *(u32 *)(arg2 + 0x114);
+    if (avail < 0)
+    {
+        avail += *(int *)(arg2 + 0x108);
+    }
+    while (avail < 0x1000)
+    {
+        if (func_001AC7F8((UnkObj1AC7F8 *)arg2, arg0, 1) == 0)
+        {
+            avail += 0xF;
+            break;
+        }
+        avail = *(int *)(arg2 + 0x10C) - *(u32 *)(arg2 + 0x114);
+        if (avail < 0)
+        {
+            avail += *(int *)(arg2 + 0x108);
+        }
+    }
+    u32 ptr = *(u32 *)(arg2 + 0x110);
+    int n = avail & ~0xF;
+    if (n > 0x1000)
+    {
+        n = 0x1000;
+    }
+    u32 end = *(int *)(arg2 + 0x104) + *(int *)(arg2 + 0x108);
+    if (ptr + n > end)
+    {
+        n = end - ptr;
+    }
+    *(volatile int *)0x1000B420 = n / 16;
+    *(volatile u32 *)0x1000B410 = *(u32 *)(arg2 + 0x110);
+    *(volatile int *)0x1000B400 = 0x101;
+    u32 next = *(u32 *)(arg2 + 0x110) + n;
+    *(u32 *)(arg2 + 0x114) = next;
+    int size = *(int *)(arg2 + 0x108);
+    if (next >= (u32)(*(int *)(arg2 + 0x104) + size))
+    {
+        *(u32 *)(arg2 + 0x114) = next - size;
+    }
+    return 1;
+}
+

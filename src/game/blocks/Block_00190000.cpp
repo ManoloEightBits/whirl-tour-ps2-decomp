@@ -930,3 +930,20 @@ void func_00191788(UnkObj191788 *arg0, int arg1, f32 x, f32 y, f32 z)
     arg0->mArr80[arg1 - 1].y = y;
     arg0->mArr80[arg1 - 1].z = z;
 }
+
+int func_00190BE8(char *arg0, const char *arg1)
+{
+    int res = -1;
+    if (*(int *)(arg0 + 0xC) != 0 && *(int *)(arg0 + 4) == 2)
+    {
+        for (int i = 0; i < *(int *)(arg0 + 0x14); i++)
+        {
+            if (strcmp(arg0 + (i * 0x40 + 0x60), arg1) == 0)
+            {
+                res = i;
+                break;
+            }
+        }
+    }
+    return res;
+}

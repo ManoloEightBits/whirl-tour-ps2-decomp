@@ -870,3 +870,16 @@ int VHashFindStr1C6730(int arg0, const u8 *arg1)
     u32 crc = Crc4_1C6650(arg1);
     return func_0020DB00(arg0, (int)arg1, crc | 0x80000000U);
 }
+
+extern int data_002A92B0[];
+
+void *func_001C6DD0(char *arg0, int arg1)
+{
+    *(int **)(arg0 + 0) = data_002A92B0;
+    struct V { s16 cap; s16 count; int *data; } *v = (struct V *)(arg0 + 8);
+    v->cap = 0;
+    v->count = 0;
+    v->data = 0;
+    *(int *)(arg0 + 4) = arg1;
+    return arg0;
+}

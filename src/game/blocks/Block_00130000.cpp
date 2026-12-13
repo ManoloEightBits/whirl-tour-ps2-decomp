@@ -613,3 +613,74 @@ extern "C" void func_0012F2D8__FP13UnkList12F2D8P6Player(void *, void *);
 extern "C" int ActionStrlen155A28__Fv();
 extern "C" void func_001BDE60__FP12UnkObj1BDCF8f(void *, f32);
 
+void func_001323D8(char *arg0)
+{
+    struct Obj1323D8 {
+        int m0;
+        int m4;
+        char pad8[0xC];
+        void *m14;
+        char pad18[0x8];
+        char m20[0x60];
+        int m80;
+        int m84;
+        int mArr88[10];
+        int mB0;
+    };
+    Obj1323D8 *obj = (Obj1323D8 *)arg0;
+    for (int i = 0; i < GetField98__12UnkObj12F188(obj->m14); i++)
+    {
+        func_00122EC8__FP6Player(Method12F248__12UnkObj12F248i(obj->m14, i));
+    }
+    if (gGameCtx262250->mMode00 == 5)
+    {
+        void *p = Method12F248__12UnkObj12F248i(obj->m14, 0);
+        if (obj->m84 >= GetScooterField6C__6Player(p))
+        {
+            obj->mArr88[obj->m80] += 1;
+            obj->m84 = 0;
+        }
+        else
+        {
+            obj->m84 = GetScooterField6C__6Player(p);
+        }
+        do
+        {
+            obj->m80 += 1;
+            if (obj->m80 >= *(int *)((char *)gGameCtx262250 + 0x1C))
+            {
+                obj->m80 = 0;
+            }
+        } while (obj->mArr88[obj->m80] >= ActionStrlen155A28__Fv());
+        int last = -1;
+        int alive = 0;
+        for (int i = 0; i < *(int *)((char *)gGameCtx262250 + 0x1C); i++)
+        {
+            if (obj->mArr88[i] < ActionStrlen155A28__Fv())
+            {
+                alive++;
+                last = i;
+            }
+        }
+        if (alive >= 2)
+        {
+            do {
+                obj->m4 = 0;
+                obj->m0 = 1;
+            } while (0);
+            func_0012F2D8__FP13UnkList12F2D8P6Player(obj->m14, Method12F248__12UnkObj12F248i(obj->m14, 0));
+        }
+        else
+        {
+            obj->mB0 = last;
+            do {
+                obj->m0 = 9;
+                obj->m4 = 0;
+            } while (0);
+        }
+        func_001BDE60__FP12UnkObj1BDCF8f(obj->m20, 0.0f);
+        return;
+    }
+    obj->m4 = 0;
+    obj->m0 = 9;
+}

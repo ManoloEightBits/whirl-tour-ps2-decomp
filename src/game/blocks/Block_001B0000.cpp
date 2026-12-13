@@ -809,3 +809,21 @@ int func_001B2A48(u32 *arg0, Vec4f *arg1)
 }
 #endif
 
+void func_001B2368(Vec3f *arg0, Vec3f *arg1)
+{
+    f32 minX, minY, minZ;
+    if (arg0->x < arg1->x) minX = arg0->x; else minX = arg1->x;
+    if (arg0->y < arg1->y) minY = arg0->y; else minY = arg1->y;
+    if (arg0->z < arg1->z) minZ = arg0->z; else minZ = arg1->z;
+    arg0->x = minX;
+    Vec3f *p1 = arg0 + 1;
+    arg0->y = minY;
+    arg0->z = minZ;
+    f32 maxX, maxY, maxZ;
+    if (arg1->x < arg0[1].x) maxX = arg0[1].x; else maxX = arg1->x;
+    if (arg1->y < p1->y) maxY = p1->y; else maxY = arg1->y;
+    if (arg1->z < p1->z) maxZ = p1->z; else maxZ = arg1->z;
+    arg0[1].x = maxX;
+    p1->y = maxY;
+    p1->z = maxZ;
+}

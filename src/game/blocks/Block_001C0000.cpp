@@ -967,3 +967,13 @@ int func_001C3EF8(void *arg0Void, void *arg1Void)
     return 1;
 }
 #endif
+
+extern "C" {
+void StrCat151D70__FPcPCc(char *, const char *);
+void func_001BB250__FiPi(int, void *);
+void func_00231B48__FPc(char *);
+void func_00231BA0(char *, const char *, int);
+int func_00243D88(int);
+int func_002445A8(int, int, void *, void *);
+}
+

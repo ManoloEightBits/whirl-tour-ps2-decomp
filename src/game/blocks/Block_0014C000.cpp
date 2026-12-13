@@ -1364,3 +1364,28 @@ struct UnkEntry14F4B0
     u64 data[26];
 } __attribute__((aligned(16)));
 
+extern "C" {
+void func_001F3F30__FPvN20(void *, Vec3f *, Vec3f *);
+void func_00208218(Vec3f *);
+void func_001F47D0(void *, Vec3f *, Vec3f *);
+}
+
+void func_0014F1B0(char *arg0, void *arg1)
+{
+    Vec3f sp0;
+    Vec3f sp10;
+    Vec3f sp20;
+    Vec3f sp30;
+    func_001F3F30__FPvN20(arg0, &sp0, &sp10);
+    func_001F3F30__FPvN20(arg1, &sp20, &sp30);
+    sp10.x -= sp30.x;
+    sp10.y -= sp30.y;
+    sp10.z -= sp30.z;
+    func_00208218(&sp10);
+    char *p9C = *(char **)(arg0 + 0x9C);
+    f32 s = (*(f32 *)(*(char **)((char *)arg1 + 0x9C) + 0x150) - *(f32 *)(p9C + 0x150)) * *(f32 *)(p9C + 0x2C);
+    sp10.x *= s;
+    sp10.y *= s;
+    sp10.z *= s;
+    func_001F47D0(arg0, &sp30, &sp10);
+}

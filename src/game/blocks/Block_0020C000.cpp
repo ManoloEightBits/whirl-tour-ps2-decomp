@@ -991,3 +991,21 @@ f32 func_0020CF38()
         return 0.0f;
     return __truncdfsf2(atof((int)s));
 }
+
+int func_0020E3D0(char *arg0, int arg1, int arg2)
+{
+    int idx = arg2 & *(int *)(arg0 + 4);
+    char *entry = *(char **)(arg0 + 0xC) + idx * 0xC;
+    while (*(int *)(entry + 4) != 0)
+    {
+        int key = *(int *)(entry + 0) | 0x80000000;
+        if (key == arg2 && *(int *)(entry + 4) == arg1)
+        {
+            *(int *)(entry + 0) = key;
+            return *(int *)(entry + 8);
+        }
+        idx = (idx + 1) & *(int *)(arg0 + 4);
+        entry = *(char **)(arg0 + 0xC) + idx * 0xC;
+    }
+    return 0;
+}

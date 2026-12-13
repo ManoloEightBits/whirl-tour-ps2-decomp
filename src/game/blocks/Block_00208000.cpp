@@ -596,3 +596,30 @@ void func_0020AC30(void *arg0Void)
     }
 }
 #endif
+
+extern char data_002ACA78[];
+extern char data_002ACA80[];
+extern char data_002ACA98[];
+extern "C" int NextToken20CFF0__FPcPCc(char *, const char *);
+extern "C" void func_0020D048__Fi(int);
+extern "C" int printf(const char *, ...);
+
+void func_00208780(Vec3f *arg0, const char *arg1)
+{
+    if (arg1 != NULL)
+    {
+        printf(data_002ACA80, arg1, (double)arg0->x, (double)arg0->y, (double)arg0->z);
+        return;
+    }
+    printf(data_002ACA98, (double)arg0->x, (double)arg0->y, (double)arg0->z);
+}
+
+void func_002086B8(Vec3f *arg0, const char *arg1)
+{
+    if (arg1 != NULL)
+    {
+        printf(data_002ACA80, arg1, (double)arg0->x, (double)arg0->y, (double)arg0->z);
+        return;
+    }
+    printf(data_002ACA98, (double)arg0->x, (double)arg0->y, (double)arg0->z);
+}

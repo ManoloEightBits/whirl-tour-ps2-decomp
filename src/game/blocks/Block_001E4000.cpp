@@ -555,3 +555,15 @@ void func_001E6C38(UnkObj1E6C38 *arg0)
     printf("\n\n");
 }
 #endif
+
+extern "C" {
+void func_001E4D80__Fv(void *);
+int func_001E4F98__Fi(void *);
+void func_001E5EE0__FP12UnkObj1E5EE0(void *);
+void func_001E7050(void *);
+void func_001E7188__FP12UnkObj1E7188(void *);
+int func_001E7998__FP12UnkObj1E5BE0(void *);
+int func_001E8558(void *);
+void func_001E8FB0(void *);
+}
+

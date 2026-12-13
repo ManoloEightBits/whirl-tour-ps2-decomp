@@ -1491,3 +1491,20 @@ void func_001B92C8(s128 *arg0, s128 *arg1)
     struct S80 { s128 d[5]; };
     *(S80 *)arg0 = *(S80 *)arg1;
 }
+
+void func_001BB410(UnkObj1BB3E0 *arg0, int (*arg1)(void *, void *), void *arg2)
+{
+    for (int i = 0; i < arg0->mField8; i++)
+    {
+        void *item = ({
+            void *r;
+            if (i < 0 || i >= arg0->mField8) r = 0;
+            else r = (void *)(arg0->mFieldC + i * arg0->mField0);
+            r;
+        });
+        if (item != 0 && arg1(item, arg2) == 0)
+        {
+            break;
+        }
+    }
+}

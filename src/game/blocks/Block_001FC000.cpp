@@ -1080,3 +1080,21 @@ int *func_001FE9D8(int *arg0)
     *arg0 = 0;
     return arg0;
 }
+
+void *func_001FD768(char *arg0)
+{
+    struct V { s16 cap; s16 count; int *data; };
+    V *v1 = (V *)(arg0 + 4);
+    v1->cap = 0;
+    v1->count = 0;
+    v1->data = 0;
+    V *v2 = (V *)(arg0 + 0xC);
+    v2->cap = 0;
+    v2->count = 0;
+    v2->data = 0;
+    *(f32 *)(arg0 + 0x1C) = 1.0f;
+    *(int *)(arg0 + 0) = 1;
+    *(int *)(arg0 + 0x18) = 1;
+    return arg0;
+}
+

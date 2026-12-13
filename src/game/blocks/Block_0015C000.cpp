@@ -631,3 +631,64 @@ void func_0015F078(void *arg1Void)
     func_001B42D8__FPvP5Vec4fT0(s2, &sp0, s2);
 }
 #endif
+
+extern "C" {
+int GetField1C__12UnkObj1618D0(int);
+void Action1B88F0__9AnimModel(int);
+void Action1B8908__9AnimModel(int);
+void func_0015D938(void *, void *, void *, float *, void *, float);
+}
+
+void func_0015CA30(char *arg0)
+{
+    func_001617F8(*(int *)(arg0 + 0x1E0), 0.0f);
+    if (GetField1C__12UnkObj1618D0(*(int *)(arg0 + 0x1E0)) & 0x200)
+    {
+        if (*(u8 *)(arg0 + 0x13D) != 1)
+        {
+            Action1B88F0__9AnimModel(*(int *)(arg0 + 0x15C));
+            Action1B8908__9AnimModel(*(int *)(arg0 + 0x15C));
+            func_0011A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10001);
+            *(u8 *)(arg0 + 0x13D) = 1;
+        }
+        int flags = *(int *)(arg0 + 0x134);
+        *(int *)(arg0 + 0x134) = flags & ~0x10000;
+        if (flags & 0x800)
+        {
+            *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x800) | 0x4000;
+            return;
+        }
+        char sp0[16];
+        Mat4x4f mat;
+        float sp50 = 0.0f;
+        if (*(int *)(arg0 + 0x130) != 0)
+        {
+            Mat4x4Mul1B3EC8(&mat, *(const Mat4x4f **)(arg0 + 0x130), (const Mat4x4f *)(arg0 + 0xB0));
+            func_0015D938(arg0, (char *)&mat + 0x30, (char *)&mat + 0x20, &sp50, sp0, *(float *)(*(char **)(arg0 + 0x1D8) + 0x20));
+        }
+        else
+        {
+            func_0015D938(arg0, arg0 + 0xE0, arg0 + 0xD0, &sp50, sp0, *(float *)(*(char **)(arg0 + 0x1D8) + 0x20));
+        }
+        if (sp50 > 0.0f)
+        {
+            float r = (float)(rand() % 10001) * 0.0001f;
+            char *p1D8 = *(char **)(arg0 + 0x1D8);
+            if (r < *(float *)(p1D8 + 0x184))
+            {
+                *(int *)(arg0 + 0x134) |= 0x100;
+            }
+            else if (r < *(float *)(p1D8 + 0x188))
+            {
+                if ((*(int *)(arg0 + 0x20) & 0x400) == 0)
+                {
+                    *(int *)(arg0 + 0x134) |= 0x20;
+                }
+            }
+        }
+        else
+        {
+            *(int *)(arg0 + 0x134) |= 0x20000;
+        }
+    }
+}

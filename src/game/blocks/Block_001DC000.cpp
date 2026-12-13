@@ -890,3 +890,40 @@ void *func_001DC650(void *arg0)
     *(int *)((char *)arg0 + 0x48) = 0;
     return arg0;
 }
+
+struct VTable1DDBB0
+{
+    char pad0[0x10];
+    short off10;
+    short pad12;
+    void (*fn14)(void *, int, int);
+    short off18;
+    short pad1A;
+    void (*fn1C)(void *);
+    short off20;
+    short pad22;
+    void (*fn24)(void *, int, int);
+};
+
+static inline int Next1DDBB0(char *arg1, int *idx)
+{
+    while (*idx >= 0)
+    {
+        int i = (*idx)--;
+        int v = *(int *)(*(char **)(arg1 + 8) + i * 8 + 4);
+        if (v != 0)
+        {
+            return v;
+        }
+    }
+    return 0;
+}
+
+extern "C" void *InitBuoyancyController221158__FP12UnkObj221158iP14UnkSub221158_8(void *, void *, int);
+extern "C" void func_0020DF10__FPvN20i(void *, int, void *);
+
+extern "C" void Slot1__t23IVP_Listener_Set_Active1Z8IVP_Core(char *arg0, int arg1, int arg2)
+{
+    void *p = InitBuoyancyController221158__FP12UnkObj221158iP14UnkSub221158_8(__builtin_new(0x40), arg0, arg2);
+    func_0020DF10__FPvN20i(arg0 + 4, arg2, p);
+}

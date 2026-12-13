@@ -544,3 +544,54 @@ extern "C" void _$_8AI_Agent(AI_Agent *arg0, int arg1)
     }
 }
 
+void func_0015A728(char *arg0)
+{
+    struct Obj1DC {
+        f32 f0;
+        f32 f4;
+        f32 f8;
+        u8 padC;
+        u8 cD;
+        u8 cE;
+        u8 padF[2];
+        u8 c11;
+        char pad12[0x1E];
+        int arr30[5];
+        int arr44[10];
+        int arr6C[4];
+    };
+    f32 r = (f32)(rand() % 10001) * 0.0001f;
+    int var_a1 = 0;
+    if (*(f32 *)(arg0 + 0x1EC) <= 0.0f)
+    {
+        Obj1DC *s1 = *(Obj1DC **)(arg0 + 0x1DC);
+        *(f32 *)(arg0 + 0x1EC) = *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x1EC);
+        if (r < s1->f8 && s1->c11 != 0)
+        {
+            var_a1 = s1->arr6C[rand() % (*(Obj1DC **)(arg0 + 0x1DC))->c11];
+        }
+        else if (r < *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x1E8))
+        {
+            Obj1DC *s1_2 = *(Obj1DC **)(arg0 + 0x1DC);
+            if ((*(int *)(arg0 + 0x134) & 1) && s1_2->cD != 0)
+            {
+                var_a1 = s1_2->arr30[rand() % (*(Obj1DC **)(arg0 + 0x1DC))->cD];
+            }
+            else if (s1_2->cE != 0)
+            {
+                var_a1 = s1_2->arr44[rand() % (*(Obj1DC **)(arg0 + 0x1DC))->cE];
+            }
+        }
+    }
+    if (var_a1 != 0)
+    {
+        data_00262338 = *(s8 *)(arg0 + 0x1D);
+        (*(SoundEffect **)(arg0 + 0x1F0))->SetSoundId(var_a1);
+        Vec3f *pE0 = (Vec3f *)(arg0 + 0xE0);
+        SoundEffect *se = *(SoundEffect **)(arg0 + 0x1F0);
+        se->mPos00.x = pE0->x;
+        se->mPos00.y = pE0->y;
+        se->mPos00.z = pE0->z;
+        (*(SoundEffect **)(arg0 + 0x1F0))->Start1419A0(0);
+    }
+}

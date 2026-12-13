@@ -632,3 +632,25 @@ void InitModulesPath100938(int arg0, int arg1)
     func_001AD650(arg0, arg1, "MODULES:", data_00258F08);
 }
 
+extern char *gGameCtx262250;
+extern s8 data_00262338;
+extern "C" int ArrayCreate1BB0E0__Fi(int);
+extern "C" void Destroy__14DynArray1BB0D0(int);
+extern "C" int GetCount__14UnkArray1BB0D0(int);
+extern "C" void func_0010B1A8(void *);
+extern "C" void func_0010BE20__Fv();
+extern "C" void func_00126198__FiPvT1(int, void *, int);
+extern "C" void func_0010BD68__FP12UnkMsg10BD68();
+extern "C" void func_0015F580__FP12UnkObj15F580iii();
+
+extern "C" {
+void func_00100140(f32 *, f32, f32, f32);
+void func_001005D0(void);
+void func_001990C8__Ff(f32);
+void func_001BC800__Ff(f32);
+void func_001BC8B0__Ff(f32);
+extern f32 data_00258F00;
+extern f32 data_0025E724;
+extern f32 data_0025E728;
+}
+

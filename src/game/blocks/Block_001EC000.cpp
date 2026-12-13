@@ -315,3 +315,27 @@ void func_001EE7B0(char *arg0)
     }
     *(f32 *)(s0 + 0x5C) = *(f32 *)(arg0 + 0x58) - (f8 + f0 * 0.5f) * *(f32 *)(s2 + 0xAC);
 }
+
+int func_001EF158(int arg0, int arg1)
+{
+    char *vec = (char *)arg0 + 0x5C;
+    for (int i = *(u16 *)(vec + 2) - 1; i >= 0; i--)
+    {
+        char *a2 = *(char **)(*(char **)(*(int *)(vec + 4) + i * 4) + 0x20);
+        while (a2 != 0)
+        {
+            char **v1 = (char **)(a2 + *(s16 *)(a2 + 0x18) + 0x28);
+            for (int j = 0; j < 2; j++)
+            {
+                int v0 = *(int *)(*v1 + 0x9C);
+                if (v0 != arg0 && v0 != arg1)
+                {
+                    return v0;
+                }
+                v1 += 7;
+            }
+            a2 = *(char **)(a2 + 8);
+        }
+    }
+    return 0;
+}

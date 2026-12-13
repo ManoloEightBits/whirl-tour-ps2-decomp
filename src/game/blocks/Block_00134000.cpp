@@ -1,6 +1,7 @@
 #include "common/types.h"
 #include "common/libc.h"
 #include "game/FEScreen.h"
+#include "game/GL.h"
 
 struct UnkObj136FD8
 {
@@ -1167,3 +1168,43 @@ void func_00134EB0(UnkObj134EB0 *arg0)
     }
 }
 #endif
+
+void func_00137FF0(float x, float y, float w, float h, float t)
+{
+    glDisable(0xB44);
+    glDisable(0xB71);
+    glDepthMask(0);
+    glEnable(0xBE2);
+    glEnable(0xDE1);
+    glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+    glPushMatrix();
+    glTranslatef(x, y, 0.0f);
+    glBindTexture(0xDE1, 0x3457ECF0);
+    glBegin(5);
+    glTexCoord2f(0.0f, 1.0f);
+    glVertex3f(0.0f, 0.0f, 0.0f);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex3f(w, 0.0f, 0.0f);
+    glTexCoord2f(0.0f, 0.0f);
+    glVertex3f(0.0f, h, 0.0f);
+    glTexCoord2f(1.0f, 0.0f);
+    glVertex3f(w, h, 0.0f);
+    glEnd();
+    glBindTexture(0xDE1, 0x5E5F18FF);
+    glBegin(5);
+    glTexCoord2f(0.0f, 1.0f);
+    glVertex3f(0.0f, 0.0f, 0.0f);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex3f(w, 0.0f, 0.0f);
+    glTexCoord2f(0.0f, 1.0f - t);
+    glVertex3f(0.0f, h * t, 0.0f);
+    glTexCoord2f(1.0f, 1.0f - t);
+    glVertex3f(w, h * t, 0.0f);
+    glEnd();
+    glPopMatrix();
+    glEnable(0xB71);
+    glDepthMask(1);
+    glDisable(0xBE2);
+    glDisable(0xDE1);
+    glEnable(0xB44);
+}

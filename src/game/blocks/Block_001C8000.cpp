@@ -180,7 +180,6 @@ void func_001CB258(void *); // 0x001CB258
 void func_001C93E8(void *); // 0x001C93E8
 void func_001CA270(int, int); // 0x001CA270
 
-
 void func_001CB6C0()
 {
     func_001CA270(1, 0xFFFF);
@@ -427,3 +426,46 @@ void func_001CA928(UnkNode1CA8C8 *arg0)
         arg0->mParent10->mHead24 = arg0->mNext08;
 }
 #endif
+
+extern "C" void *memset(void *, int, u32);
+
+void *func_001CA3C8(char *arg0, int arg1)
+{
+    return arg0 + (arg1 * 0x1C + 0x18);
+}
+
+void *func_001CA3E0(char *arg0, int arg1)
+{
+    return arg0 + (arg1 * 0x1C + 0x18);
+}
+
+void *func_001CA798(char *arg0, int arg1)
+{
+    return arg0 + (arg1 * 0x1C + 0x18);
+}
+
+extern "C" void func_001C9EA8(void *, float, float);
+
+void func_001C9F90(char *arg0, float fparg0)
+{
+    char *v1 = *(char **)(arg0 + 0x28);
+    char *a1 = *(char **)(arg0 + 0x44);
+    if ((*(u8 *)(v1 + 0x78) & 7) == 0)
+    {
+        func_001C9EA8(arg0, 1e-10f, fparg0);
+        return;
+    }
+    if ((*(u8 *)(a1 + 0x78) & 7) == 0)
+    {
+        func_001C9EA8(arg0, fparg0, 1e-10f);
+        return;
+    }
+    char *p1 = *(char **)(v1 + 0x9C);
+    char *p2 = *(char **)(a1 + 0x9C);
+    float m1 = *(float *)(p1 + 0x158) + *(float *)(p1 + 0x150) + 1e-10f;
+    float m2 = *(float *)(p2 + 0x158) + *(float *)(p2 + 0x150) + 1e-10f;
+    float b = m2 + m1 * 0.1f;
+    float a = m1 + m2 * 0.1f;
+    float s = fparg0 / (a + b);
+    func_001C9EA8(arg0, s * a, s * b);
+}

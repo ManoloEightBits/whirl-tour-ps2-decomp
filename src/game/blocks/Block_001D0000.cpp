@@ -432,3 +432,54 @@ void func_001D12D0(void *arg0Void)
     *(u64 *)(arg0 + 0x10) &= ~((u64)0x3000 << 32);
 }
 #endif
+
+extern "C" void func_001D2F48(void *, void *);
+
+void func_001D3190(char *arg0, char *arg1)
+{
+    if (arg1 != NULL)
+    {
+        int flags = *(int *)(**(char ***)(arg0 + 0x18) + 0x54);
+        if ((flags & 1) && *(int *)(arg1 + 0x1C) != 0)
+        {
+            return;
+        }
+        if ((flags & 2) && !(*(u8 *)(arg1 + 0x78) & 0x10))
+        {
+            return;
+        }
+        if ((flags & 4) && (*(u8 *)(arg1 + 0x78) & 0x10))
+        {
+            return;
+        }
+    }
+    int type = *(int *)(arg1 + 0);
+    if (type != 2)
+    {
+        if (type == 3)
+        {
+            for (int i = *(int *)(arg0 + 0x14) - 1; i >= 0; i--)
+            {
+                func_001D2F48((*(void ***)(arg0 + 0x18))[i], arg1);
+            }
+        }
+    }
+    else
+    {
+        char *s1 = *(char **)(arg1 + 0x84);
+        for (int i = *(int *)(arg0 + 0x14) - 1; i >= 0; i--)
+        {
+            char *vt = *(char **)s1;
+            typedef void (*Fn)(void *, void *, void *);
+            Fn fn = *(Fn *)(vt + 0x3C);
+            s16 adj = *(s16 *)(vt + 0x38);
+            fn(s1 + adj, (*(void ***)(arg0 + 0x18))[i], arg1);
+        }
+    }
+}
+
+extern int data_002A9810[];
+extern int data_002A9840[];
+extern int data_002ACED8[];
+extern int data_002ACF58[];
+

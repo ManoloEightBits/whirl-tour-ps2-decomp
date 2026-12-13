@@ -135,3 +135,6 @@ int VHashFind224A68(int arg0, int arg1)
     func_001F74D0(&tmp, 2);
     return res;
 }
+
+extern "C" void func_001EB3B8(void *);
+
