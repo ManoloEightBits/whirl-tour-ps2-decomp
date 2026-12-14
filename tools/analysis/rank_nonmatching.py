@@ -69,7 +69,9 @@ def scan_file(src_path, compilers, game, game_base, addresses):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--top', type=int, default=40, help='rows to print (0 = all)')
+    ap.add_argument('--min-diffs', type=int, default=0, help='only functions with >= N diffs')
     ap.add_argument('--max-diffs', type=int, default=None, help='only functions with <= N diffs')
+    ap.add_argument('--include-rtti', action='store_true', help='include __tf* RTTI functions')
     ap.add_argument('--file', default='', help='only files whose path contains this substring')
     ap.add_argument('-j', '--jobs', type=int, default=min(4, os.cpu_count() or 4))
     ap.add_argument('--compilers', default=str(COMPILERS))
@@ -107,14 +109,26 @@ def main():
             all_results.extend(res)
             all_errors.extend(errs)
 
+    skipped_rtti = 0
+    if not args.include_rtti:
+        kept = [r for r in all_results if not r['sym'].startswith('__tf')]
+        skipped_rtti = len(all_results) - len(kept)
+        all_results = kept
+    if args.min_diffs:
+        all_results = [r for r in all_results if r['ndiffs'] >= args.min_diffs]
     if args.max_diffs is not None:
         all_results = [r for r in all_results if r['ndiffs'] <= args.max_diffs]
 
     all_results.sort(key=lambda r: (r['ndiffs'], r['nwords'], r['addr']))
     total_bytes = sum(r['bytes'] for r in all_results)
+    extra = []
+    if skipped_rtti:
+        extra.append('%d RTTI skipped' % skipped_rtti)
+    if all_errors:
+        extra.append('%d errors' % len(all_errors))
     print('%d NON_MATCHING functions across %d files (%d B total)%s' % (
         len(all_results), len(files), total_bytes,
-        ', %d errors' % len(all_errors) if all_errors else ''))
+        (', ' + ', '.join(extra)) if extra else ''))
 
     shown = all_results if args.top == 0 else all_results[:args.top]
     for r in shown:

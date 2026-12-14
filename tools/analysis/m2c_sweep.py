@@ -376,10 +376,29 @@ def cmd_run(args):
     return 0
 
 
+def load_skip_list():
+    skip_path = verify.ROOT / 'config' / 'sweep_skip.txt'
+    if not skip_path.is_file():
+        return set()
+    addrs = set()
+    for line in skip_path.read_text().splitlines():
+        tok = line.split('#', 1)[0].strip().split()
+        if tok:
+            addrs.add(int(tok[0], 16))
+    return addrs
+
+
 def cmd_report(args):
     sweep = Sweep(args)
     wanted = set(sweep.selected())
     rows = [r for a, r in load_results().items() if a in wanted]
+    skipped = 0
+    if not args.include_skipped:
+        skip = load_skip_list()
+        if skip:
+            kept = [r for r in rows if int(r['addr'], 16) not in skip]
+            skipped = len(rows) - len(kept)
+            rows = kept
     if args.unwritten or args.only_non_matching:
         src_text = '\n'.join(
             p.read_text(errors='ignore')
@@ -399,7 +418,9 @@ def cmd_report(args):
     bytes_ = collections.Counter()
     for r in rows:
         bytes_[r['status']] += int(r['size'])
-    print('%d unmatched functions with results (%d not swept yet)' % (len(rows), len(wanted) - len(rows)))
+    print('%d unmatched functions with results (%d not swept yet%s)' % (
+        len(rows), len(wanted) - len(rows) - skipped,
+        ', %d skipped' % skipped if skipped else ''))
     print('  ' + '  '.join('%s %d (%d B)' % (s, counts[s], bytes_[s]) for s in STATUS_ORDER if counts[s]))
     for lo, hi in ((0.9, 1.01), (0.75, 0.9), (0.5, 0.75)):
         n = sum(1 for r in rows if r['status'] == 'diff' and lo <= float(r['score']) < hi)
@@ -442,6 +463,7 @@ def main():
             p.add_argument('--status', choices=STATUS_ORDER)
             p.add_argument('--top', type=int, default=25)
             p.add_argument('--min-size', type=int, default=0, help='only functions at least this many bytes')
+            p.add_argument('--include-skipped', action='store_true', help='include addresses listed in config/sweep_skip.txt')
             g = p.add_mutually_exclusive_group()
             g.add_argument('--unwritten', action='store_true', help='exclude functions whose address already appears in src/')
             g.add_argument('--only-non-matching', action='store_true', help='only functions whose address already appears in src/')

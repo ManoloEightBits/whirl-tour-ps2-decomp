@@ -2,7 +2,7 @@
 """Side-by-side decoded MIPS R5900 diff & batch C++ variant tester for Whirl Tour.
 
 Usage:
-  diff_func.py <source.cpp> <mangled_symbol> [--all] [-D DEFINE]
+  diff_func.py <source.cpp> <mangled_symbol> [--all] [-D DEFINE] [--addr HEX]
   diff_func.py <source.cpp> <mangled_symbol> --variants <variants.json> [--apply]
   diff_func.py <source.cpp> <mangled_symbol> --bodies <bodies.txt | -> [--apply] [-j N]
 
@@ -280,6 +280,7 @@ def main():
     ap.add_argument('--compilers', default=str(COMPILERS))
     ap.add_argument('--slus', default=str(SLUS))
     ap.add_argument('-D', dest='defines', action='append', default=[])
+    ap.add_argument('--addr', help='hex address (e.g. 0x0020C888) when symbol is not yet in config/symbols.txt')
     ap.add_argument('--all', action='store_true', help='show all instructions, not just differing lines')
     ap.add_argument('--variants', type=Path, help='JSON file with {"target": "...", "candidates": ["..."]}')
     ap.add_argument('--bodies', help='file (or - for stdin) with function bodies separated by --- lines')
@@ -295,6 +296,8 @@ def main():
     _, text = slus.section('.text')
     game, game_base = slus.contents(text), text['addr']
     addresses = verify.load_symbols()
+    if args.addr:
+        addresses[args.symbol] = int(args.addr, 16)
     src_path = args.source.resolve()
 
     if args.variants or args.bodies:

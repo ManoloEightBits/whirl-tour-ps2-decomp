@@ -27,8 +27,9 @@ python3 -m venv ../whirl-tour-work/venv
 source ../whirl-tour-work/venv/bin/activate     # then: python3 tools/analysis/<tool>.py ...
 ```
 
-Call the venv's Python through the activated venv or an absolute path. With a path like `../...`,
-Python prints a `sys.prefix` warning. Every tool finds the game files through `WHIRL_COMPILERS`,
+Call the venv's Python through the activated venv, an absolute path, or the `tools/py` wrapper
+(`tools/py tools/analysis/<tool>.py ...`, which resolves the venv to an absolute path so Python does
+not emit a `sys.prefix` warning). Every tool finds the game files through `WHIRL_COMPILERS`,
 `WHIRL_SLUS` and `WHIRL_SPLIT`, which default to `../whirl-tour-work/{compilers,SLUS_204.89,split}`
 (the same defaults as `check_all.py`, set in `tools/analysis/whirl_paths.py`).
 
@@ -137,6 +138,7 @@ the other tools directly.
 | `tools/analysis/rename_funcs.py [--dry] [--force] <<'PAIRS'` | Renames functions in one pass: lines `OLD NEW` (base names without the `__F...` suffix) are replaced in `src/`, `include/`, `config/*.txt` and `docs/*.md` (not `docs/MAP.md`/`docs/MATCHING.md`; `--skip` adds files), so `func_0022B258__FPPv` becomes `bad_exception_ctor__FPPv` in `symbols.txt` as well. Refuses a NEW that is already an identifier (`--force` overrides, for names that only appear in comments) and notes OLD names missing from `symbols.txt`. Follow with `check_all.py --no-rebuild`. |
 | `sort_funcs.py [--dry] [FILE ...]` | Sorts top-level function definitions by address inside C++ files (keeping declarations, `struct`s and `#ifdef NON_MATCHING` blocks intact) and verifies each modified file with `tools/verify.py`, restoring the original on failure. |
 | `rank_nonmatching.py [--top N] [--max-diffs N] [--file SUBSTR] [-j N]` | Compiles each `src/game/` file containing `#ifdef NON_MATCHING` with and without `-DNON_MATCHING`, diffs every parked function against `SLUS_204.89`, and ranks them by fewest differing words so low-diff `NON_MATCHING` functions can be targeted first. |
+| `finish_batch.py [--no-rebuild]` | Runs `check_all.py`, `progress.py --write`, and `coverage.py --map docs/MAP.md`, then prints the symbol and file delta against `HEAD`. |
 
 The sweep's `regs` status means the same mnemonics with different registers *or immediates*: a wrong
 field offset or a constant counts as `regs` too. To try a change to `m2c_sweep.py` or `m2c_ee.py` on a few

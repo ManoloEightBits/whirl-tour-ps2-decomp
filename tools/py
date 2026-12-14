@@ -1,0 +1,18 @@
+#!/bin/sh
+# Run Python from the external whirl-tour-work venv using an absolute path so
+# Python does not emit sys.prefix RuntimeWarnings on relative invocations.
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+WORK_DIR=$(dirname -- "$ROOT")/whirl-tour-work
+if [ ! -d "$WORK_DIR/venv" ] && [ -f "$ROOT/.git" ]; then
+    # Git worktree: resolve main checkout's sibling whirl-tour-work if present.
+    GIT_COMMON=$(git -C "$ROOT" rev-parse --git-common-dir 2>/dev/null || true)
+    if [ -n "$GIT_COMMON" ]; then
+        WORK_DIR=$(CDPATH= cd -- "$GIT_COMMON/../.." 2>/dev/null && pwd -P)/whirl-tour-work
+    fi
+fi
+PY=${WHIRL_VENV:-$WORK_DIR/venv}/bin/python
+if [ ! -x "$PY" ]; then
+    PY=python3
+fi
+exec "$PY" "$@"

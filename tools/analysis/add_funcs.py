@@ -71,8 +71,8 @@ def run_verify(paths, flags=()):
 
 
 def compile_errors(out):
-    """The lines that say why cc1plus failed (empty when it compiled)."""
-    if 'cc1plus' not in out and 'error' not in out:
+    """The lines that say why build failed (empty when it compiled)."""
+    if 'cc1plus' not in out and 'error' not in out and 'VerifyError' not in out and 'failed (exit' not in out:
         return []
     return [l for l in out.splitlines() if l.strip() and 'wine:' not in l][:12]
 

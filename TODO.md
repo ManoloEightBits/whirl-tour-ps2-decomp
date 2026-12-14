@@ -3,19 +3,17 @@
 What to do next. Current progress lives in `README.md` (`tools/progress.py --write`), per-block
 coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and `git log`.
 
-## Snapshot (2026-12-07)
+## Snapshot (2026-12-14)
 
-- **`.text` matched:** 261,112 / 1,401,448 B (**18.632%**, relink SHA-1 match, 3,506 linked).
-  - Without runtime (`0x100000..0x228F2F`): 255,832 / 1,216,304 B (**21.034%**).
-  - Game (`0x100000..0x1C62CF`): 173,712 / 811,728 B (**21.400%**).
-  - Physics (`0x1C62D0..0x228F2F`): 82,120 / 404,576 B (**20.298%**).
+- **`.text` matched:** 312,796 / 1,401,448 B (**22.319%**, relink SHA-1 match, 3,764 linked).
+  - Without runtime (`0x100000..0x228F2F`): 307,516 / 1,216,304 B (**25.283%**).
+  - Game (`0x100000..0x1C62CF`): 213,464 / 811,728 B (**26.297%**).
+  - Physics (`0x1C62D0..0x228F2F`): 94,052 / 404,576 B (**23.247%**).
   - Runtime (`0x228F30..0x256267`): 5,280 / 185,144 B (**2.852%**).
-- **Functions (`verify.py`):** **3,625 / ~7,125 (50.877%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **535 / ~889**.
-- **Codebase layout:** 54 named files + 83 `Block_*.cpp` files in `src/game/`; **349** `#ifdef NON_MATCHING` blocks.
-- **Current `m2c_sweep.py` leftovers (3,236 unmatched functions):**
-  - **Game (1,357):** `match` 23 (mostly `__tf` copies, `__builtin_*`, `AI_Agent` vtable slots), `regs` 12, `diff` 956 (186 @ 0.90–1.00, 425 @ 0.75–0.90, 299 @ 0.50–0.75), `cc-error` 129, `m2c-error` 8, `asm` 229.
-  - **Physics (1,074):** `match` 1 (`0x00220B10`), `regs` 6, `diff` 519 (127 @ 0.90–1.00, 285 @ 0.75–0.90, 96 @ 0.50–0.75), `cc-error` 160, `m2c-error` 1, `asm` 387.
-  - **Runtime (805):** `diff` 258 (2 @ 0.90–1.00, 32 @ 0.75–0.90, 185 @ 0.50–0.75), `cc-error` 285, `m2c-error` 43, `asm` 219.
+- **Functions (`verify.py`):** **3,883 / ~7,125 (54.498%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 83 `Block_*.cpp` files in `src/game/`; **474** `#ifdef NON_MATCHING` occurrences.
+- **Current `m2c_sweep.py` leftovers (2,963 unmatched functions):**
+  - `match` 24 (1,384 B), `regs` 18 (2,088 B), `diff` 1,462 (271 @ 0.90–1.00, 548 @ 0.75–0.90, 548 @ 0.50–0.75), `cc-error` 573, `m2c-error` 52, `asm` 834.
 
 ## Open decisions
 
