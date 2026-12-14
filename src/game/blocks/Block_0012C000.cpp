@@ -1155,3 +1155,37 @@ void func_0012EEE0(void **arg0)
         }
     }
 }
+
+int func_0012F628(f32 *arg0, f32 *arg1)
+{
+    Vec3f sp0;
+    Vec3f sp10;
+    int ret = 0;
+    sp0.x = arg0[0] - arg1[0];
+    sp0.y = arg0[1] - arg1[1];
+    sp0.z = arg0[2] - arg1[2];
+    f32 r = arg0[3];
+    f32 sum = arg1[6] * 0.5f + r;
+    if (sum * sum < sp0.x * sp0.x + sp0.y * sp0.y + sp0.z * sp0.z)
+    {
+    }
+    else
+    {
+        f32 *d = arg1 + 3;
+        sp10.x = d[1] * sp0.z - d[2] * sp0.y;
+        sp10.y = d[2] * sp0.x - d[0] * sp0.z;
+        sp10.z = d[0] * sp0.y - d[1] * sp0.x;
+        if (sp10.x * sp10.x + sp10.y * sp10.y + sp10.z * sp10.z < r * r)
+        {
+            ret = 1;
+        }
+    }
+    return ret;
+}
+
+extern "C" void *GetField50__9AnimModel(void *);
+extern "C" char *GetField3C__13AnimPlayer1B8(void *);
+extern "C" char *GetField44__13AnimPlayer1B8(void *);
+extern "C" char *SkelGetEntryA1B6960__FPvi(void *, int);
+extern "C" int Action1B6958__13AnimPlayer1B8i(void *);
+

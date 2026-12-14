@@ -827,3 +827,43 @@ void func_001B2368(Vec3f *arg0, Vec3f *arg1)
     p1->y = maxY;
     p1->z = maxZ;
 }
+
+void *FindStreamEntry7_1B0B70(void *arg0Void, int arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    char *s0 = arg0 + 0x60;
+    char *s2 = arg0 + (*(int *)(arg0 + 0x5C) * 4 + 0x60);
+    void *s1 = 0;
+    while (s0 < s2 && s1 == 0)
+    {
+        u32 a1 = *(u32 *)(s0 + 0);
+        if (a1 == 7 && --arg1 == -1)
+        {
+            s1 = s0 + 8;
+        }
+        switch (a1)
+        {
+        case 0:
+        case 1:
+        case 2:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            break;
+        default:
+            printf(data_002A83B8, a1);
+            break;
+        }
+        s0 += *(int *)(s0 + 4) * 4;
+    }
+    return s1;
+}
+
+void func_001B04E0(UnkCmd1B05C8 *arg0, int arg1) { AppendCmd1B05C8(arg0, 0, &arg1, 4); }

@@ -256,3 +256,175 @@ void *func_0014B820(int arg0)
     }
     return v0;
 }
+
+struct UnkVtbl14BE88
+{
+    int mPad00;
+    virtual void v0() = 0;
+    virtual void v1() = 0;
+    virtual void v2() = 0;
+    virtual void v3() = 0;
+    virtual ~UnkVtbl14BE88() = 0;
+};
+
+void Destroy14CC78(void *);               // 0x0014CC78
+void Release198F38(void *);               // 0x00198F38
+void MemFree1BD978(void *);               // 0x001BD978
+void *func_00115F58(void *);              // 0x00115F58
+void func_00136C70(void *, f32);          // 0x00136C70
+void func_001BB348(int, int);             // 0x001BB348
+
+int func_0014BE10(char *arg0)
+{
+    int count = 0;
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
+    {
+        char *elem = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xBC), i);
+        if (*(int *)(elem + 4) & 0x100)
+        {
+            count++;
+        }
+    }
+    return count;
+}
+
+void func_0014BE88(char *arg0)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
+    {
+        Destroy14CC78(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC0), i));
+        func_001BB348(*(int *)(arg0 + 0xC0), i);
+        i--;
+    }
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
+    {
+        char *elem = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xBC), i);
+        UnkVtbl14BE88 *obj = *(UnkVtbl14BE88 **)(elem + 0x20);
+        if (obj != 0)
+        {
+            delete obj;
+        }
+        Release198F38(*(void **)(elem + 0xC));
+        MemFree1BD978(elem);
+        func_001BB348(*(int *)(arg0 + 0xBC), i);
+        i--;
+    }
+    *(void **)(*(char **)(arg0 + 0x98) + 0x18) = func_00115F58(*(void **)(*(char **)(arg0 + 0x98) + 0x18));
+    func_00136C70(*(void **)(arg0 + 0x98), 0.0f);
+}
+
+void func_0014CCF0(void *); // 0x0014CCF0
+
+void func_00149088(char *arg0)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
+    {
+        func_0014CCF0(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xCC), i));
+    }
+}
+
+void func_001490E8(char *arg0)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC4)); i++)
+    {
+        UnkObj148F58 *elem = *(UnkObj148F58 **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC4), i);
+        func_00150FD0(0x8000, (void *)UpdateLunAct146CA8, elem, elem->mField08->GetPtr50());
+        func_00150FD0(1, (void *)func_00193100, elem->mField28, elem->mField08->GetPtr50());
+        func_00150FD0(1, (void *)func_00193100, elem->mField2C, elem->mField08->GetPtr50());
+        func_00150FD0(1, (void *)func_00193100, elem->mField30, elem->mField08->GetPtr50());
+    }
+}
+
+void func_0014BF78(char *arg0)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
+    {
+        func_0014CCF0(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC0), i));
+    }
+}
+
+void func_0014BFD8(char *arg0)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
+    {
+        UnkObj148F58 *elem = *(UnkObj148F58 **)ArrayGetElement1BB098(*(void **)(arg0 + 0xBC), i);
+        func_00150FD0(0x8000, (void *)func_00149478, elem, elem->mField08->GetPtr50());
+    }
+}
+
+// 2/140 scheduling diffs at +0x19C..+0x1A0 (lwc1 $f2 vs swc1 $f1 in Vec3 copy).
+#ifdef NON_MATCHING
+int func_001495D0(char *arg0, int arg1, int arg2, char *arg3)
+{
+    if (*(int *)(arg0 + 0xC) == *(int *)(arg3 + 0xA4))
+    {
+        switch (*(int *)(arg0 + 4))
+        {
+        case 0:
+        {
+            int isMarble = (*(int *)(arg0 + 8) == HashStringCRC32__FPCc("marble"));
+            if (!isMarble || GetCount__14UnkArray1BB0D0(*(int *)(arg3 + 0xBC)) < *(int *)(arg3 + 0xA8))
+            {
+                if (*(int *)(arg0 + 0x14) != 0)
+                {
+                    void *sp0 = func_0014CB88__FPcP9UnkObjDef(arg0, *(int *)(arg0 + 0x14));
+                    if (sp0 != 0)
+                    {
+                        func_001BB250__FiPi(*(int *)(arg3 + 0xC0), &sp0);
+                        if (isMarble)
+                        {
+                            int s3 = GetCount__14UnkArray1BB0D0(*(int *)(arg3 + 0xBC));
+                            void *s4 = sp0;
+                            int s6 = *(int *)(arg3 + 0xAC);
+                            int s5 = gFEPads2659A0[s3];
+                            char *v0 = (char *)func_001BD558__Fii(0x48, 4);
+                            if (v0 != 0)
+                            {
+                                *(int *)(v0 + 0) = s3;
+                                *(void **)(v0 + 8) = s4;
+                                *(int *)(v0 + 4) = 0;
+                                void *txt = CreateTextObj198E48__FPvPCcfff(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
+                                *(int *)(v0 + 0x10) = s5;
+                                *(int *)(v0 + 0x14) = 0;
+                                *(int *)(v0 + 0x18) = 0;
+                                *(int *)(v0 + 0x1C) = 0;
+                                *(void **)(v0 + 0xC) = txt;
+                                *(void **)(v0 + 0x20) = __8MarActCLP6MarAct(__builtin_new(0xC), v0);
+                                func_001F3620__FP22IVP_Real_Object_Fieldsi(GetPhysObj14CB80__7ActBody(*(void **)(v0 + 8)), *(void **)(v0 + 0x20));
+                                *(int *)(v0 + 0x24) = s6;
+                                *(int *)(v0 + 0x28) = func_001262E0__Fi(HashStringCRC32__FPCc("mesh | data | specular 01"));
+                                f32 *dst = (f32 *)(v0 + 0x2C);
+                                f32 *src = (f32 *)(arg0 + 0x18);
+                                *(f32 *)(v0 + 0x2C) = *(f32 *)(arg0 + 0x18);
+                                f32 z = src[2];
+                                f32 y = src[1];
+                                dst[1] = y;
+                                dst[2] = z;
+                                *(f32 *)(v0 + 0x38) = *(f32 *)(arg0 + 0x24);
+                                *(f32 *)(v0 + 0x3C) = *(f32 *)(arg0 + 0x28);
+                                *(f32 *)(v0 + 0x40) = *(f32 *)(arg0 + 0x2C);
+                                *(f32 *)(v0 + 0x44) = *(f32 *)(arg0 + 0x30);
+                            }
+                            void *sp4 = v0;
+                            func_001BB250__FiPi(*(int *)(arg3 + 0xBC), &sp4);
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case 2:
+            if (*(int *)(arg0 + 0x14) != 0)
+            {
+                void *sp8 = func_0014CB88__FPcP9UnkObjDef(arg0, *(int *)(arg0 + 0x14));
+                if (sp8 != 0)
+                {
+                    func_001BB250__FiPi(*(int *)(arg3 + 0xC0), &sp8);
+                }
+            }
+            break;
+        }
+    }
+    return 1;
+}
+#endif

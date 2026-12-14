@@ -787,3 +787,240 @@ void func_00151A50()
 {
     glViewport(data_002B24E8[0], data_002B24E8[1], data_002B24E8[2], data_002B24E8[3]);
 }
+
+int func_00150A90();                // 0x00150A90
+
+extern void *gGameCtx262250;
+extern void *data_002644A0;
+extern f32 data_002620D0[];
+extern f32 data_00262130[];
+extern f32 data_00262190[];
+extern f32 data_002621F0[];
+
+int func_001B5A68(void *, void *); // 0x001B5A68
+int GetTotalGoals1550F8();         // 0x001550F8
+extern int gUnlockGoals261CB8[];
+
+int func_00150758(char *arg0, void *arg1)
+{
+    struct Vec3 { f32 x, y, z; };
+    f32 sp[4];
+    do {
+        Vec3 *v = (Vec3 *)(arg0 + 0x50);
+        sp[1] = v->y;
+        sp[0] = *(f32 *)(arg0 + 0x50);
+        sp[2] = v->z;
+    } while (0);
+    do {
+        sp[3] = *(f32 *)(arg0 + 0x64);
+    } while (0);
+    switch (func_001B5A68(arg1, sp))
+    {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    }
+    return 0;
+}
+
+void func_00152C28(int arg0)
+{
+    struct LevelData { int mCount; char mGoals[8]; };
+    struct GameCtx152C28
+    {
+        int mMode00;
+        char pad04[0x10];
+        int mLevel14;
+        int mField18;
+        char pad1C[0xEC];
+        int mField108;
+        int mField10C;
+        char pad110[0x118];
+        LevelData mLevels228[8];
+        char pad288[0x114];
+        int mField39C;
+        char pad3A0[0x114];
+        int mArr4B4[8];
+        char pad4D4[0x58];
+        int mArr52C[8];
+    };
+    if (*(int *)((char *)gGameCtx262250 + 0x18) == 0 && *(int *)((char *)gGameCtx262250 + 0x14) != 7)
+    {
+        int mode = *(int *)gGameCtx262250;
+        if (mode == 0 || mode == 3 || mode == 6 || mode == 7)
+        {
+            LevelData *entry;
+            do {
+                entry = (LevelData *)((char *)gGameCtx262250 + 0x228) + *(int *)((char *)gGameCtx262250 + 0x14);
+            } while (0);
+            if (entry->mGoals[arg0] == 0)
+            {
+                entry->mGoals[arg0] = 1;
+                entry->mCount++;
+                if (entry->mCount >= 7)
+                {
+                    GameCtx152C28 *ctx2 = (GameCtx152C28 *)gGameCtx262250;
+                    ctx2->mArr4B4[ctx2->mLevel14] = 1;
+                    ctx2->mField10C = 1;
+                }
+                int total = GetTotalGoals1550F8();
+                for (int i = 0; i < 6; i++)
+                {
+                    if (total >= gUnlockGoals261CB8[i])
+                    {
+                        char *ctx3 = (char *)gGameCtx262250;
+                        if (i >= *(int *)(ctx3 + 0x39C))
+                        {
+                            *(int *)(ctx3 + 0x39C) = i + 1;
+                            *(int *)(ctx3 + 0x104) = 1;
+                        }
+                    }
+                }
+                if (entry->mGoals[4] != 0 && entry->mGoals[5] != 0)
+                {
+                    char *ctx4 = (char *)gGameCtx262250;
+                    int *arr = (int *)(ctx4 + 0x52C);
+                    int idx = *(int *)(ctx4 + 0x14);
+                    int *p = (int *)((char *)arr + idx * 4);
+                    if (*p == 0)
+                    {
+                        *p = 1;
+                        *(int *)(ctx4 + 0x108) = 1;
+                    }
+                }
+            }
+        }
+    }
+}
+
+int func_00254340(int); // 0x00254340
+
+int func_00150948()
+{
+    if (data_0025E720 == 2)
+    {
+        switch (func_00254340(2))
+        {
+        case 0:
+            return 1;
+        case 2:
+            return 4;
+        case 3:
+            return 3;
+        case 4:
+            return 2;
+        case 6:
+            return 6;
+        case 7:
+            break;
+        }
+    }
+    return 0;
+}
+
+void func_001517C0(f32 arg0)
+{
+    for (u32 i = 0; i < 3U; i++)
+    {
+        f32 sp[4];
+        sp[0] = data_002656F0[i][0] * arg0;
+        sp[1] = data_002656F0[i][1] * arg0;
+        sp[2] = data_002656F0[i][2] * arg0;
+        sp[3] = 1.0f;
+        glLightfv(0x4000 + i, 0x1201, sp);
+    }
+}
+
+char *StrCat151D70(char *arg0, const char *arg1)
+{
+    char *ret = arg0;
+    while (*arg0 != 0)
+    {
+        arg0++;
+    }
+    while (*arg1 != 0)
+    {
+        *arg0++ = *arg1++;
+    }
+    *arg0 = *arg1;
+    return ret;
+}
+
+extern "C" void Action124A28__13UnkTrickState(void *, int); // 0x00125DC0
+void func_00153CE8(int, int, int);              // 0x00153CE8
+void func_00153D80(int, int, int);              // 0x00153D80
+extern int data_002A2C98[];
+extern int data_00261CD0[8][8][2];
+extern int data_00261ED0[8][8][2];
+
+void func_00155FF0(int);                                   // 0x00155FF0
+extern int data_002A2C98[];
+extern int data_002A2CB8[];
+extern f32 data_00265798[];
+
+void func_00153170()
+{
+    struct GameCtx153170
+    {
+        char pad00[0x14];
+        int mLevel14;
+        char pad18[0xEC];
+        int mField104;
+        int mField108;
+        int mField10C;
+        char pad110[0xC4];
+        int mField1D4;
+        char pad1D8[0x15C];
+        void *mArr334[10];
+        char pad35C[0x40];
+        int mField39C;
+        char pad3A0[0x130];
+        int mField4D0;
+        char pad4D4[0x30];
+        int mField504;
+        char pad508[0x8];
+        int mArr510[7];
+        char pad52C[0x20];
+        int mField54C;
+    };
+    int idx = data_002A2CB8[*(int *)((char *)gGameCtx262250 + 0x14)];
+    if (idx >= 0 && ((GameCtx153170 *)gGameCtx262250)->mArr510[idx] == 0)
+    {
+        func_00155FF0(idx);
+        if (data_002A2C98[*(int *)((char *)gGameCtx262250 + 0x14)] >= 0)
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                GameCtx153170 *ctx1 = (GameCtx153170 *)gGameCtx262250;
+                Action124A28__13UnkTrickState(ctx1->mArr334[i], data_002A2C98[ctx1->mLevel14]);
+            }
+        }
+    }
+    GameCtx153170 *ctx2 = (GameCtx153170 *)gGameCtx262250;
+    if (ctx2->mLevel14 == 6 && ctx2->mField54C == 0)
+    {
+        ctx2->mField54C = 1;
+        ctx2->mField504 = 1;
+        ctx2->mField1D4 = 1;
+    }
+    int all = 1;
+    for (int i = 0; i < 7; i++)
+    {
+        if (((int *)((char *)gGameCtx262250 + 0x510))[i] == 0)
+        {
+            all = 0;
+        }
+    }
+    GameCtx153170 *ctx3 = (GameCtx153170 *)gGameCtx262250;
+    if (all != 0 && ctx3->mField54C != 0)
+    {
+        ctx3->mField104 = 1;
+        ctx3->mField4D0 = 1;
+        ctx3->mField39C = 7;
+        ctx3->mField10C = 1;
+    }
+}
+

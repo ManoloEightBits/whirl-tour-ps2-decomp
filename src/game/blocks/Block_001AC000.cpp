@@ -1099,3 +1099,13 @@ int func_001AC610(void *arg0, int arg1, char *arg2)
     return 1;
 }
 
+int func_001AC738(void *arg0, int arg1, char *arg2)
+{
+    u32 end = *(volatile u32 *)0x10000000 + *(u32 *)(arg2 + 0x44);
+    while (*(volatile u32 *)0x10000000 < end)
+    {
+        func_001AC7F8((UnkObj1AC7F8 *)arg2, arg0, 0);
+    }
+    return 1;
+}
+

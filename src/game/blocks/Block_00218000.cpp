@@ -761,7 +761,7 @@ void *func_0021B400(void *arg0Void, void *arg1, void *arg2Void)
 void func_00219078(void *, f32);
 void func_00219198(void *, f32);
 
-void func_0021B2D0(char *arg0, f32 *arg1)
+void IVP_Actuator_Extra_Slot5_0021B2D0(char *arg0, f32 *arg1)
 {
     if (*(int *)(arg0 + 0xD8) != 0)
     {

@@ -654,3 +654,32 @@ extern f32 data_0025E724;
 extern f32 data_0025E728;
 }
 
+extern "C" int ArrayCreate1BB0E0__Fii(int, int);    // 0x001BB0E0
+
+extern "C" void *func_001BD558__Fii(int, int);
+extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
+extern "C" void SceneNodeSetName197468__Fii(void *, const char *);
+extern "C" void func_001032C0();
+
+extern "C" void func_00150FD0__FiPvN21(int, void *, void *, void *);
+
+void func_00101810(char *arg0)
+{
+    f32 sp0[4];
+    char sp10[0x10];
+    Vec3f sp20;
+    func_001F3F30(*(void **)(arg0 + 0x68), sp10, sp0);
+    do {
+        sp20.x = sp0[0];
+        sp20.y = sp0[1];
+        sp20.z = sp0[2];
+    } while (0);
+    if (*(int *)(arg0 + 0x18) & 0x100)
+    {
+        func_00150FD0__FiPvN21(1, (void *)Action1017A8, arg0, &sp20);
+    }
+    else
+    {
+        func_00150FD0__FiPvN21(8, (void *)Action101250, arg0, &sp20);
+    }
+}

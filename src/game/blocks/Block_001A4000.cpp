@@ -48,7 +48,6 @@ void func_001A4D78(int arg0, int arg1, int arg2)
     func_001A4DA8();
 }
 
-
 void glDepthMask(int flag)
 {
     data_00267140.mDepthMask = flag & 0xFF;
@@ -631,3 +630,28 @@ void func_001A4C28(u32 arg0, f32 fparg0)
         break;
     }
 }
+
+void func_001A51C0(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3)
+{
+    do {
+        arg0[0] = -arg1[0];
+        arg0[1] = -arg2[0];
+        arg0[2] = -arg3[0];
+        arg0[3] = 0.0f;
+        arg0[4] = -arg1[1];
+        arg0[5] = -arg2[1];
+        arg0[6] = -arg3[1];
+        arg0[7] = 0.0f;
+        arg0[8] = -arg1[2];
+        arg0[9] = -arg2[2];
+        arg0[10] = -arg3[2];
+        arg0[11] = 0.0f;
+    } while (0);
+    arg0[12] = 0.0f;
+    arg0[13] = 0.0f;
+    arg0[14] = 0.0f;
+    arg0[15] = 1.0f;
+}
+
+extern "C" void func_001A0210__Fii(int, int);
+

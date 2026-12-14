@@ -1423,3 +1423,21 @@ void func_001C2D90__9UnkParserPCcPUc(void *, const char *, int *);
 extern Entry2635E8 data_002635E8[];
 }
 
+int func_001833F8(char *arg0, char *arg1)
+{
+    int ret = 0;
+    char *s0 = *(char **)(arg0 + 0x434);
+    while (1)
+    {
+        char *s1 = *(char **)s0;
+        if (s1 == 0)
+            break;
+        if (*(int *)(s0 + 8) == *(int *)(arg1 + 4) && strcmp(s0 + 0x14, arg1 + 0x20) == 0)
+        {
+            ret = ++(*(u16 *)(s0 + 0xE));
+            break;
+        }
+        s0 = s1;
+    }
+    return ret;
+}

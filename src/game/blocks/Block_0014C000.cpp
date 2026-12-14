@@ -1218,12 +1218,12 @@ int func_0014C720(char *arg0, char *arg1)
 
 struct UnkObjDef;
 extern "C" {
-void func_0014D950(void *);
 int func_001B08A0(void *);
 void *func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(int, void *, void *, int);
 }
 
 #ifdef NON_MATCHING
+extern "C" void func_0014D950(void *);
 // 0x0014F3D0: 59/59 diffs; arg2/dst $s0-$s3 register allocation differs.
 struct UnkEntry14F3D0
 {
@@ -1408,4 +1408,217 @@ void *func_0014C230(int arg0)
         *(int *)(v0 + 0x98) = arg0;
     }
     return v0;
+}
+
+void func_0014C970(void *arg0, int arg1, void *arg2)
+{
+    struct Unk5 { char c[5]; };
+    *(int *)((char *)arg0 + 0x8C) = arg1;
+    *(Unk5 *)((char *)arg0 + 0x90) = *(Unk5 *)arg2;
+    *((char *)arg0 + 0x95) = 0;
+    qsort((char *)arg0 + 0x14, 0xB, 0xC, (int (*)(const void *, const void *))func_0014C910);
+}
+
+int func_001B5980(void *, void *); // 0x001B5980
+int func_001B5A68(void *, void *); // 0x001B5A68
+extern char data_00265880[];
+extern char data_00265910[];
+
+int func_0014FB78(char *arg0)
+{
+    struct Vec3 { f32 x, y, z; };
+    f32 sp[4];
+    char sp10[0x40];
+    do {
+        Vec3 *v = (Vec3 *)(arg0 + 0x50);
+        sp[0] = *(f32 *)(arg0 + 0x50);
+        sp[1] = v->y;
+        sp[2] = v->z;
+    } while (0);
+    do {
+        sp[3] = *(f32 *)(arg0 + 0x60);
+    } while (0);
+    switch (func_001B5A68(data_00265880, sp))
+    {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        func_001B28B0(sp10, arg0 + 0x8C, arg0 + 0x20);
+        switch (func_001B5980(data_00265880, sp10))
+        {
+        case 0:
+            return 0;
+        case 1:
+            return 1;
+        case 2:
+            switch (func_001B5980(data_00265910, sp10))
+            {
+            case 0:
+                return 0;
+            case 1:
+                return 1;
+            case 2:
+                return 2;
+            }
+        }
+    }
+    return 0;
+}
+
+void func_0014C8D8(void *arg0, int arg1, void *arg2)
+{
+    struct Unk5 { char c[5]; };
+    *(int *)arg0 = arg1;
+    *(Unk5 *)((char *)arg0 + 4) = *(Unk5 *)arg2;
+    *((char *)arg0 + 9) = 0;
+}
+
+void func_0014EE98(UnkObj14EE98 *);  // 0x0014EE98
+int func_001524D8(void *);           // 0x001524D8
+
+void SceneNodeSetName197468(void *, const char *); // 0x00197468
+extern "C" void func_0014CF08();                    // 0x0014CF08
+extern "C" void func_0014D440();                    // 0x0014D440
+extern "C" void func_0014D788__FPc();               // 0x0014D788
+extern "C" void func_0014FD78__Fi();                // 0x0014FD78
+extern "C" void func_00150278__Fi();                // 0x00150278
+
+void func_0014E9D0(void *arg0, int arg1, int arg2)
+{
+    func_001973A0__Fifff(arg0, 0.0f, 0.0f, 0.0f);
+    SceneNodeSetName197468(arg0, "static env");
+    do { *(void **)((char *)arg0 + 0x20) = (void *)&func_0014FD78__Fi; } while (0);
+    do { *(void **)((char *)arg0 + 0x18) = (void *)&func_0014D440; } while (0);
+    do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0014CF08; } while (0);
+    do { *(u16 *)((char *)arg0 + 0x14) |= 0x40; } while (0);
+    *(int *)((char *)arg0 + 0x94) = arg1;
+    *(int *)((char *)arg0 + 0x9C) = arg2;
+    *(f32 *)((char *)arg0 + 0xD0) = 0.0f;
+    *(int *)((char *)arg0 + 0xE4) = 0;
+    *(int *)((char *)arg0 + 0x98) = 0;
+    *(int *)((char *)arg0 + 0xA0) = 0;
+    *(int *)((char *)arg0 + 0xA4) = 0;
+    *(int *)((char *)arg0 + 0xA8) = 0;
+    *(int *)((char *)arg0 + 0xB0) = 0;
+    *(int *)((char *)arg0 + 0xB4) = 0;
+    *(int *)((char *)arg0 + 0xB8) = 0;
+    *(int *)((char *)arg0 + 0xBC) = 0;
+    *(int *)((char *)arg0 + 0xC8) = 0;
+    *(int *)((char *)arg0 + 0xCC) = 0;
+    *(int *)((char *)arg0 + 0xC0) = 0;
+    do { *(int *)((char *)arg0 + 0xD4) = 0; } while (0);
+    *(int *)((char *)arg0 + 0xD8) = 0;
+}
+
+void func_0014EBE0(UnkObj14EB68 *arg0, int arg1, void *arg2)
+{
+    func_001973A0__Fifff(arg0, 0.0f, 0.0f, 0.0f);
+    SceneNodeSetName197468(arg0, "dynamic env");
+    do { *(void **)((char *)arg0 + 0x20) = (void *)&func_00150278__Fi; } while (0);
+    do { *(void **)((char *)arg0 + 0x18) = (void *)&func_0014D788__FPc; } while (0);
+    do { *(u16 *)((char *)arg0 + 0x14) |= 0x40; } while (0);
+    do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0014ECA0; } while (0);
+    *(int *)((char *)arg0 + 0x94) = 0;
+    *(int *)((char *)arg0 + 0x98) = arg1;
+    *(void **)((char *)arg0 + 0xA0) = arg2;
+    do { *(int *)((char *)arg0 + 0xA4) = 0; } while (0);
+    *(int *)((char *)arg0 + 0x9C) = 0;
+}
+
+int func_0014F010(int arg0, int *arg1)
+{
+    int sp[3];
+    memset(sp, 0, 0xC);
+    int res = 0;
+    if (func_00184E28(*arg1, 3, sp) != 0)
+    {
+        res = func_0016F768(__builtin_new(0x58), arg0, sp[0], sp[1], sp[2]);
+        func_0016F8D0__FPv(res, 0);
+        func_001F48A0(arg0);
+        func_001F1E40(arg0, 0);
+        func_001F3470__FP22IVP_Real_Object_Fields(arg0);
+    }
+    return res;
+}
+
+void func_0014CA00(void *arg0, void *arg1)
+{
+    struct Unk98 { char data[0x98]; };
+    *(Unk98 *)arg0 = *(Unk98 *)arg1;
+}
+
+// 4/48 diffs at +0x090..+0x0A0 (lwc1/swc1 scheduling of y/z in second Vec3 copy).
+#ifdef NON_MATCHING
+extern "C" void func_0014FB08__FP6EnvObjP9UnkObjDefi(void *, int, int); // 0x0014FB08
+void func_001B2640(void *, void *);                          // 0x001B2640
+
+void func_0014D950(char *arg0, char *arg1, int arg2)
+{
+    func_0014FB08__FP6EnvObjP9UnkObjDefi(arg0, arg2, 0);
+    do { *(int *)(arg0 + 0) = *(int *)(arg1 + 0); } while (0);
+    func_001B3BE8(arg0 + 0x20, (int)(arg1 + 0x24), (int)(arg1 + 0x18));
+    *(int *)(arg0 + 0x64) = 0;
+    *(f32 *)(arg0 + 0x60) = *(f32 *)(arg1 + 0x40);
+    *(int *)(arg0 + 0x68) = func_001B07C8((int *)arg1, 0);
+    *(int *)(arg0 + 0x70) = 0x80000000;
+    do { *(int *)(arg0 + 0x6C) = 0; } while (0);
+    do {
+        f32 *src1 = (f32 *)(arg1 + 0x44);
+        f32 *dst1 = (f32 *)(arg0 + 0x74);
+        f32 y = src1[1];
+        f32 x = *(f32 *)(arg1 + 0x44);
+        f32 z = src1[2];
+        *(f32 *)(arg0 + 0x74) = x;
+        dst1[1] = y;
+        dst1[2] = z;
+    } while (0);
+    do {
+        f32 *src2 = (f32 *)(arg1 + 0x50);
+        f32 *dst2 = (f32 *)(arg0 + 0x80);
+        f32 z = src2[2];
+        f32 y = src2[1];
+        f32 x = *(f32 *)(arg1 + 0x50);
+        *(f32 *)(arg0 + 0x80) = x;
+        dst2[2] = z;
+        dst2[1] = y;
+    } while (0);
+    func_001B2640(arg0 + 0x8C, arg0 + 0x74);
+}
+#endif
+
+int func_0014FC90(char *arg0, void *arg1)
+{
+    struct Vec3 { f32 x, y, z; };
+    f32 sp[4];
+    char sp10[0x40];
+    do {
+        Vec3 *v = (Vec3 *)(arg0 + 0x50);
+        sp[0] = *(f32 *)(arg0 + 0x50);
+        sp[1] = v->y;
+        sp[2] = v->z;
+    } while (0);
+    do {
+        sp[3] = *(f32 *)(arg0 + 0x60);
+    } while (0);
+    switch (func_001B5A68(arg1, sp))
+    {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        func_001B28B0(sp10, arg0 + 0x8C, arg0 + 0x20);
+        switch (func_001B5980(arg1, sp10))
+        {
+        case 0:
+            return 0;
+        case 1:
+            return 1;
+        case 2:
+            return 2;
+        }
+    }
+    return 0;
 }

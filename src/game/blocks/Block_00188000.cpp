@@ -748,16 +748,127 @@ static inline int Check560(char *arg0)
     case 2:
         res = 0;
         break;
+    default:
+        res = 0;
+        break;
     case 3:
     case 4:
     case 5:
     case 6:
         res = 1;
         break;
+    }
+    return res;
+}
+
+void func_0018A450(char *arg0)
+{
+    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    {
+        switch (*(int *)(arg0 + 0x56C))
+        {
+        case 0x1F4:
+            func_00190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            *(int *)(arg0 + 0x56C) += 1;
+            break;
+        case 0x1F5:
+            Update18B878(arg0);
+            if (Check560(arg0))
+            {
+                func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + *(int *)(arg0 + 0x548) * 0x28 + 0x150, *(int *)(arg0 + 0x550), *(int *)(arg0 + 0x54C));
+                func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + 0x290, *(int *)(arg0 + 0x558), *(int *)(arg0 + 0x554));
+                func_00191380__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            }
+            *(int *)(arg0 + 0x56C) = 0x1FD;
+            break;
+        case 0x1FD:
+            Update18B878(arg0);
+            *(void **)(arg0 + 0x18) = (void *)&func_0018B968;
+            break;
+        }
+    }
+}
+
+void func_0018A6E8(char *arg0)
+{
+    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    {
+        switch (*(int *)(arg0 + 0x56C))
+        {
+        case 0x258:
+            func_00190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            *(int *)(arg0 + 0x56C) += 1;
+            break;
+        case 0x259:
+            Update18B878(arg0);
+            if (Check560(arg0))
+            {
+                func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + *(int *)(arg0 + 0x548) * 0x28 + 0x150, *(int *)(arg0 + 0x550), *(int *)(arg0 + 0x54C));
+                func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + 0x290, *(int *)(arg0 + 0x558), *(int *)(arg0 + 0x554));
+                func_00191410__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            }
+            *(int *)(arg0 + 0x56C) = 0x261;
+            break;
+        case 0x261:
+            Update18B878(arg0);
+            *(void **)(arg0 + 0x18) = (void *)&func_0018B968;
+            break;
+        }
+    }
+}
+
+extern "C" void Request191090__12UnkObj191050i(int, int);
+extern "C" void Request191050__12UnkObj191050i(int, int);
+
+static inline int Check560_ge2(char *arg0)
+{
+    int res;
+    switch (*(int *)(arg0 + 0x560))
+    {
+    case 0:
+    case 1:
+        res = 0;
+        break;
     default:
         res = 0;
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+        res = 1;
         break;
     }
     return res;
 }
 
+void func_00189348(char *arg0)
+{
+    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    {
+        switch (*(int *)(arg0 + 0x56C))
+        {
+        case 0xC8:
+            func_00190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            *(int *)(arg0 + 0x56C) += 1;
+            break;
+        case 0xC9:
+            Update18B878(arg0);
+            if (Check560_ge2(arg0))
+            {
+                Request191050__12UnkObj191050i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            }
+            *(int *)(arg0 + 0x56C) += 1;
+            break;
+        case 0xCA:
+            func_00190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            *(int *)(arg0 + 0x56C) = 0xD1;
+            break;
+        case 0xD1:
+            Update18B878(arg0);
+            *(void **)(arg0 + 0x18) = (void *)&func_0018B968;
+            break;
+        }
+    }
+}

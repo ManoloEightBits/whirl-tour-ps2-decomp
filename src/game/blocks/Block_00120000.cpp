@@ -349,3 +349,22 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
     }
 }
 #endif
+
+extern "C" void glColor3f(f32, f32, f32);
+extern "C" void glBegin(int);
+extern "C" void glVertex3f(f32, f32, f32);
+extern "C" void glEnd(void);
+
+void func_00121AB8(f32 x, f32 y, f32 w)
+{
+    f32 w100 = w * 100.0f;
+    glColor3f(1.0f, 0.5f, 0.0f);
+    f32 x2 = x + w100;
+    glBegin(5);
+    glVertex3f(x, y, 0.0f);
+    f32 y2 = y - 30.0f;
+    glVertex3f(x, y2, 0.0f);
+    glVertex3f(x2, y, 0.0f);
+    glVertex3f(x2, y2, 0.0f);
+    glEnd();
+}

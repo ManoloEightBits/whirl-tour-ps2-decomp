@@ -676,3 +676,48 @@ void func_00202FE0(void *arg0Void)
 }
 #endif
 
+void IVP_U_Active_Value_Manager_Slot7_002025A0(char *arg0, int arg1)
+{
+    UnkVec20D0B0 *v1 = (UnkVec20D0B0 *)(arg0 + 0xC);
+    int i;
+    for (i = v1->mCount - 1; i >= 0; i--)
+    {
+        if (v1->mData[i] == arg1)
+        {
+            break;
+        }
+    }
+    if (i == -1)
+    {
+        UnkVec20D0B0 *v2 = (UnkVec20D0B0 *)(arg0 + 0xC);
+        if (v2->mCount >= *(u16 *)(arg0 + 0xC))
+        {
+            func_0020D0B0(v2);
+        }
+        v2->mData[v2->mCount] = arg1;
+        v2->mCount++;
+    }
+}
+
+void IVP_U_Active_Value_Manager_Slot8_00202668(char *arg0, int arg1)
+{
+    UnkVec20D0B0 *v1 = (UnkVec20D0B0 *)(arg0 + 0x14);
+    int i;
+    for (i = v1->mCount - 1; i >= 0; i--)
+    {
+        if (v1->mData[i] == arg1)
+        {
+            break;
+        }
+    }
+    if (i == -1)
+    {
+        UnkVec20D0B0 *v2 = (UnkVec20D0B0 *)(arg0 + 0x14);
+        if (v2->mCount >= *(u16 *)(arg0 + 0x14))
+        {
+            func_0020D0B0(v2);
+        }
+        v2->mData[v2->mCount] = arg1;
+        v2->mCount++;
+    }
+}
