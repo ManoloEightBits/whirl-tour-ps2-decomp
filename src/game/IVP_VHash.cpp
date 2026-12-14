@@ -197,3 +197,17 @@ int func_0020E130(VHashStore20DD48 *arg0, int arg1)
     }
     return func_0020D500(arg0, arg1, hash | 0x80000000);
 }
+
+struct VHash20DF80;
+int func_0020DF80(VHash20DF80 *, int, int, int);
+int func_0020DF10(void *arg0, void *arg1, void *arg2, int arg3)
+{
+    int key = (int)arg1;
+    u8 *p = (u8 *)&key;
+    u32 hash = 0xFFFFFFFF;
+    for (int i = 3; i >= 0; i--)
+    {
+        hash = data_0027B890[(hash ^ *p++) & 0xFF] ^ (hash >> 8);
+    }
+    return func_0020DF80((VHash20DF80 *)arg0, (int)arg1, (int)arg2, hash | 0x80000000);
+}

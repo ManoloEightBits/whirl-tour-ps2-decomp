@@ -907,3 +907,16 @@ void func_001F4700(UnkIVPObj1F48A0 *arg0, Vec3f *arg1)
     v->y = y;
     v->z = z;
 }
+
+void func_001F4768(int arg0Int, f32 *arg1)
+{
+    UnkIVPObj1F48A0 *arg0 = (UnkIVPObj1F48A0 *)arg0Int;
+    func_001F48A0((int)arg0);
+    Vec3f *v = (Vec3f *)((char *)arg0->mCore9C + 0x80);
+    f32 x = v->x + arg1[0];
+    f32 y = v->y + arg1[1];
+    f32 z = v->z + arg1[2];
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}

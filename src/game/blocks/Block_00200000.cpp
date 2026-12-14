@@ -721,3 +721,31 @@ void IVP_U_Active_Value_Manager_Slot8_00202668(char *arg0, int arg1)
         v2->mCount++;
     }
 }
+
+struct UnkObj2030D8_Base
+{
+    int mPad00;
+    int mRef04;
+    virtual ~UnkObj2030D8_Base();
+};
+struct UnkObj2030D8 : UnkObj2030D8_Base
+{
+    UnkPtrVec mVec0C;
+};
+void func_002030D8(void *arg0Void, void *arg1)
+{
+    UnkObj2030D8 *arg0 = (UnkObj2030D8 *)arg0Void;
+    UnkPtrVec *v = &arg0->mVec0C;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != (int)arg1)
+        i--;
+    int j = i;
+    v->mCount02--;
+    while (j < (int)v->mCount02)
+    {
+        v->mData04[j] = v->mData04[j + 1];
+        j++;
+    }
+    if (--arg0->mRef04 == 0)
+        delete arg0;
+}

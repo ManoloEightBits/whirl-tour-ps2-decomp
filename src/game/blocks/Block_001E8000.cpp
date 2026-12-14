@@ -598,3 +598,21 @@ void func_001E9B10(char *arg0, char *arg1)
 
 int func_001E8090(UnkObj1E9E78 *, int *);
 
+struct UnkMat1EAE50
+{
+    int mPad00;
+    f32 *mData04;
+    char pad08[0x1C];
+    int mStride24;
+    int mRows28;
+};
+void func_001EAE50(void *arg0Void, int arg1, int arg2)
+{
+    UnkMat1EAE50 *arg0 = (UnkMat1EAE50 *)arg0Void;
+    for (int i = 0; i < arg0->mRows28; i++)
+    {
+        f32 tmp = arg0->mData04[i * arg0->mStride24 + arg1];
+        arg0->mData04[i * arg0->mStride24 + arg1] = arg0->mData04[i * arg0->mStride24 + arg2];
+        arg0->mData04[i * arg0->mStride24 + arg2] = tmp;
+    }
+}

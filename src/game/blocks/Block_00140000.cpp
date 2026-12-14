@@ -1220,3 +1220,19 @@ void func_00142B60(char *arg0, int arg1, int arg2, int arg3)
     do { *(s16 *)(arg0 + 0) = 0; *(s16 *)(arg0 + 2) = 0; } while (0);
     *(int *)(arg0 + 8) = 0;
 }
+
+void func_00143758(void *);
+void func_00143170(void *);
+
+void func_00141860(int arg0Int)
+{
+    UnkObj1415B0 *arg0 = (UnkObj1415B0 *)arg0Int;
+    int t = *arg0->mField00;
+    if (t == 1)
+        func_00143758(arg0->mField08);
+    else if (t > 1)
+    {
+        if (t < 5)
+            func_00143170(arg0->mField08);
+    }
+}

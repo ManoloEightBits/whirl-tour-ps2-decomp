@@ -665,3 +665,9 @@ extern "C" void Action127848__Fiiii();
 extern "C" void func_00183A70__FPc();
 extern "C" void func_00183AF8__FPc();
 extern "C" void CleanupWorldDb128678__FiP12UnkObj128678();
+
+void CopyStruct98_1271A8(void *arg0, void *arg1)
+{
+    struct Unk118 { char data[0x118]; };
+    *(Unk118 *)arg0 = *(Unk118 *)arg1;
+}

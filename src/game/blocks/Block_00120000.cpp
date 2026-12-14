@@ -368,3 +368,9 @@ void func_00121AB8(f32 x, f32 y, f32 w)
     glVertex3f(x2, y2, 0.0f);
     glEnd();
 }
+
+void CopyStruct98_1219C0(void *arg0, void *arg1)
+{
+    struct Unk518 { char data[0x518]; };
+    *(Unk518 *)arg0 = *(Unk518 *)arg1;
+}

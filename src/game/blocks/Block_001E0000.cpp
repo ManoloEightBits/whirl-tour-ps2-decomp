@@ -742,3 +742,15 @@ void func_001E1AF8(UnkPtrVec *v, int arg1)
     for (; j < v->mCount02; j++)
         v->mData04[j] = v->mData04[j + 1];
 }
+
+void func_001E1CA8(int *vInt, char *arg1)
+{
+    UnkPtrVec *v = (UnkPtrVec *)vInt;
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != (int)arg1)
+        i--;
+    int j = i;
+    v->mCount02 = v->mCount02 - 1;
+    for (; j < v->mCount02; j++)
+        v->mData04[j] = v->mData04[j + 1];
+}
