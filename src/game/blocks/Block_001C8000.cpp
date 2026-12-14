@@ -469,3 +469,14 @@ void func_001C9F90(char *arg0, float fparg0)
     float s = fparg0 / (a + b);
     func_001C9EA8(arg0, s * a, s * b);
 }
+
+void *func_001CB580(char *arg0, int arg1)
+{
+    char *v0 = arg0 + 0xC;
+    *(s16 *)(arg0 + 0xC) = 0;
+    *(s16 *)(v0 + 2) = 0;
+    *(int *)(v0 + 4) = 0;
+    memset(arg0, 0, 0x18);
+    *(int *)(arg0 + 4) = arg1;
+    return arg0;
+}

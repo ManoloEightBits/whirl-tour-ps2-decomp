@@ -883,3 +883,19 @@ void *func_001C6DD0(char *arg0, int arg1)
     *(int *)(arg0 + 4) = arg1;
     return arg0;
 }
+
+void func_001C5928(Vec3f *arg0, f32 *arg1)
+{
+    for (int i = 0; i < 3; i++)
+    {
+        f32 x = arg0[i].x;
+        f32 y = arg0[i].y;
+        f32 z = arg0[i].z;
+        f32 nx = x * arg1[0] + y * arg1[3] + z * arg1[6];
+        f32 ny = x * arg1[1] + y * arg1[4] + z * arg1[7];
+        f32 nz = x * arg1[2] + y * arg1[5] + z * arg1[8];
+        arg0[i].x = nx;
+        arg0[i].y = ny;
+        arg0[i].z = nz;
+    }
+}

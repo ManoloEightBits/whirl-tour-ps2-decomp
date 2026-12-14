@@ -480,3 +480,34 @@ void func_00168C10(int *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+void func_001BB348(int, int);
+
+void func_001687C8(f32 dt)
+{
+    int i;
+    for (i = 0; i < GetCount__14UnkArray1BB0D0(*data_002624B0); i++)
+    {
+        char *e = (char *)*ArrayGetElement1BB098__FPvi(*data_002624B0, i);
+        *(f32 *)(e + 4) += dt;
+        *(f32 *)(e + 0x10) += dt;
+    }
+    for (i = 0; i < GetCount__14UnkArray1BB0D0(*data_002624B0); i++)
+    {
+        UnkObj1689C0 *e = *(UnkObj1689C0 **)ArrayGetElement1BB098__FPvi(*data_002624B0, i);
+        int expired = (*(f32 *)((char *)e + 4) > *(f32 *)((char *)e + 0));
+        if (expired)
+        {
+            func_001BB348(*data_002624B0, i);
+            if (e != 0)
+            {
+                MemFree1BD978(e->mField20);
+                MemFree1BD978(e->mField24);
+                MemFree1BD978(e->mField28);
+                MemFree1BD978(e->mField1C);
+                __builtin_delete(e);
+            }
+            break;
+        }
+    }
+}

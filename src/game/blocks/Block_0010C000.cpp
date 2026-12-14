@@ -320,3 +320,35 @@ void func_0010FF58(EnvObj *arg0, int arg1)
         __builtin_delete(arg0);
     }
 }
+
+extern "C" {
+int func_001B08A0(int);
+char *func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(int, int, int, int);
+}
+
+void *func_0010FDD8(char *arg0, char *arg1, int arg2, f32 *arg3)
+{
+    Mat4x4f sp0;
+    Vec3f sp40;
+    Vec3f sp50;
+    Vec3f sp60;
+    int s4 = (int)(arg1 + 0x24);
+    func_0014FB08__FP6EnvObjP9UnkObjDefi(arg0, arg2, 0);
+    int s3 = (int)(arg1 + 0x18);
+    func_001B3BE8(&sp0, s4, s3);
+    f32 f3 = arg3[3];
+    sp40.z = arg3[0];
+    sp50.y = arg3[1];
+    sp60.z = arg3[2];
+    *(int *)&sp40.x = 0;
+    *(int *)&sp40.y = 0;
+    *(int *)&sp50.x = 0;
+    *(int *)&sp50.z = 0;
+    *(int *)&sp60.x = 0;
+    sp60.y = f3;
+    func_0010E618(arg0, &sp0, (int)&sp60, (int)&sp40, (int)&sp50, *(int *)(arg3 + 4), -f3);
+    char *v0 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(arg2, s3, s4, func_001B08A0((int)arg1));
+    *(char **)(arg0 + 0xE4) = v0;
+    *(char **)(v0 + 0xA8) = arg0;
+    return arg0;
+}

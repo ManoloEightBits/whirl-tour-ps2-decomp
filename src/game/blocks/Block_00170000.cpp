@@ -681,3 +681,83 @@ extern "C" void func_0020A9A0__FPvi(void *, int);
 extern "C" void func_0020AC30__FPv(void *);
 extern int data_002A9E78[];
 extern int data_002A9EB8[];
+
+extern "C" void func_0018BAB8__FP12UnkObj18BAB8Pcf(void *, void *, f32);
+
+void func_00171210(f32 dt)
+{
+    if (data_00262CB8 == 0)
+    {
+        void **g = (void **)__builtin_new(8);
+        g[0] = ArrayCreate1BB0E0(0x1C);
+        g[1] = ArrayCreate1BB0E0(0x80);
+        data_00262CB8 = g;
+    }
+    for (int i = 0; i < ((DynArray1BB0D0 *)((void **)data_00262CB8)[1])->GetCount(); i++)
+    {
+        char *elem = (char *)ArrayGetElement1BB098(((void **)data_00262CB8)[1], i);
+        if (*(void **)(elem + 0x3C) != 0)
+        {
+            func_0018BAB8__FP12UnkObj18BAB8Pcf(*(void **)(elem + 0x3C), elem + 0x40, dt);
+        }
+    }
+}
+
+void ActionMemFree18BF80(void *);
+
+void func_001712D0(void)
+{
+    if (data_00262CB8 == 0)
+    {
+        void **g = (void **)__builtin_new(8);
+        g[0] = ArrayCreate1BB0E0(0x1C);
+        g[1] = ArrayCreate1BB0E0(0x80);
+        data_00262CB8 = g;
+    }
+    for (int i = 0; i < ((DynArray1BB0D0 *)((void **)data_00262CB8)[1])->GetCount(); i++)
+    {
+        char *elem = (char *)ArrayGetElement1BB098(((void **)data_00262CB8)[1], i);
+        if (*(void **)(elem + 0x3C) != 0)
+        {
+            ActionMemFree18BF80(*(void **)(elem + 0x3C));
+        }
+    }
+    ((DynArray1BB0D0 *)((void **)data_00262CB8)[0])->Clear();
+    ((DynArray1BB0D0 *)((void **)data_00262CB8)[1])->Clear();
+}
+
+void func_001B28B0(void *, void *, void *);
+int func_001B21D0(void *, void *);
+
+int func_00170F50(f32 *arg0)
+{
+    Vec4f sp0;
+    char sp10[0x40];
+    if (data_00262CB8 == 0)
+    {
+        void **g = (void **)__builtin_new(8);
+        g[0] = ArrayCreate1BB0E0(0x1C);
+        g[1] = ArrayCreate1BB0E0(0x80);
+        data_00262CB8 = g;
+    }
+    int ret = 0;
+    do {
+        sp0.x = arg0[0];
+        sp0.y = arg0[1];
+        sp0.z = arg0[2];
+    } while (0);
+    do {
+        sp0.w = 0.4f;
+    } while (0);
+    for (int i = 0; i < ((DynArray1BB0D0 *)((void **)data_00262CB8)[1])->GetCount(); i++)
+    {
+        char *elem = (char *)ArrayGetElement1BB098(((void **)data_00262CB8)[1], i);
+        func_001B28B0(sp10, elem, elem + 0x40);
+        if (func_001B21D0(sp10, &sp0) != 0)
+        {
+            ret = 1;
+            break;
+        }
+    }
+    return ret;
+}

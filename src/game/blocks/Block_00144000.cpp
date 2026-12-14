@@ -424,3 +424,28 @@ int func_00146FD8(char *arg0, int arg1, int arg2, char *arg3)
     }
     return 1;
 }
+
+extern const char *data_0025E660[];
+void func_00145708();
+void *FindFont1264A8(const char *);
+void *CreateTextObj198E48(void *, const char *, f32, f32, f32);
+
+void *func_00145A30()
+{
+    char *obj = (char *)MemAllocAligned1BD558(0xB0, 4);
+    if (obj != 0)
+    {
+        func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);
+        do { *(void **)(obj + 0x18) = (void *)UpdateSelectionState145930; } while (0);
+        do { *(void **)(obj + 0x20) = (void *)func_00145708; } while (0);
+        do { *(void **)(obj + 0x1C) = (void *)DestroyWithRelease145A00; } while (0);
+        *(int *)(obj + 0xA8) = 0x100;
+        *(int *)(obj + 0x94) = 0;
+        for (u32 i = 0; i < 3; i++)
+        {
+            *(void **)(obj + 0x98 + i * 4) = FindFont1264A8(data_0025E660[i]);
+        }
+        *(void **)(obj + 0xA4) = CreateTextObj198E48(*(void **)(obj + 0x98), "", 500.0f, 500.0f, 0.0f);
+    }
+    return obj;
+}
