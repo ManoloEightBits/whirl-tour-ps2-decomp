@@ -567,3 +567,34 @@ int func_001E8558(void *);
 void func_001E8FB0(void *);
 }
 
+void func_0020CAD0(const char *, ...);
+
+int func_001E5290(char *arg0, const char *arg1)
+{
+    int i;
+    int j;
+    func_0020CAD0("Matrix: %s\n", arg1);
+    for (i = 0; i < *(int *)(arg0 + 4); i++)
+    {
+        for (j = 0; j < *(int *)(arg0 + 4); j++)
+        {
+            f32 v = (*(f32 **)(arg0 + 0xC) + j)[*(int *)(arg0 + 8) * i];
+            if (__builtin_fabsf(v) < 1e-20f)
+            {
+                func_0020CAD0("    0  ");
+            }
+            else
+            {
+                func_0020CAD0("%2.6g  ", (double)v);
+            }
+        }
+        func_0020CAD0("\n");
+    }
+    func_0020CAD0("desired ");
+    for (i = 0; i < *(int *)(arg0 + 4); i++)
+    {
+        func_0020CAD0("%.6f ", (double)(*(f32 **)(arg0 + 0x10))[i]);
+    }
+    func_0020CAD0("\n");
+    return 0;
+}

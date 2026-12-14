@@ -552,3 +552,19 @@ void func_001EAA70(UnkMat1EAED0 *arg0, int arg1)
         func_001E83E8__FP12UnkMat1EAED0ii(arg0, arg1, best);
     }
 }
+
+void func_001EAF50(char *arg0)
+{
+    for (int i = *(int *)(arg0 + 0x28) - 1; i >= 0; i--)
+    {
+        f32 *row = (f32 *)((i * *(int *)(arg0 + 0x24)) * 4 + (int)*(f32 **)(arg0 + 4));
+        f32 *x = *(f32 **)(arg0 + 0x20);
+        f32 sum = 0.0f;
+        f32 *y = *(f32 **)(arg0 + 0x1C);
+        for (int j = *(int *)(arg0 + 0x28) - 1; j >= 0; j--)
+        {
+            sum += row[j] * x[j];
+        }
+        y[i] = sum;
+    }
+}

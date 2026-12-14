@@ -623,3 +623,54 @@ void func_002086B8(Vec3f *arg0, const char *arg1)
     }
     printf(data_002ACA98, (double)arg0->x, (double)arg0->y, (double)arg0->z);
 }
+
+void func_00208F78(Mat4x4f *arg0, Mat4x4f *arg1, Mat4x4f *arg2, f32 t)
+{
+    Vec4f *b = arg2->row;
+    Vec4f *a = arg1->row;
+    f32 s = 1.0f - t;
+    Vec4f *out = arg0->row;
+    for (int i = 0; i < 3; i++)
+    {
+        f32 x = a->x * s + b->x * t;
+        f32 y = a->y * s + b->y * t;
+        f32 z = a->z * s + b->z * t;
+        out->x = x;
+        out->y = y;
+        out->z = z;
+        b++;
+        a++;
+        out++;
+    }
+    f32 s2 = 1.0f - t;
+    Vec4f *v0 = &arg1->row[3];
+    Vec4f *v1 = &arg2->row[3];
+    Vec4f *a0 = &arg0->row[3];
+    f32 x = arg1->row[3].x * s2 + arg2->row[3].x * t;
+    f32 y = v0->y * s2 + v1->y * t;
+    f32 z = v0->z * s2 + v1->z * t;
+    arg0->row[3].x = x;
+    a0->y = y;
+    a0->z = z;
+}
+
+void func_00209B20(void *, void *, void *);
+
+void func_002099A0(Mat4x4f *arg0)
+{
+    Vec4f sp0;
+    Vec4f *s1 = &arg0->row[3];
+    for (int i = 1; i < 3; i++)
+    {
+        for (int j = 0; j < i; j++)
+        {
+            f32 tmp = ((f32 *)arg0)[i * 4 + j];
+            ((f32 *)arg0)[i * 4 + j] = ((f32 *)arg0)[j * 4 + i];
+            ((f32 *)arg0)[j * 4 + i] = tmp;
+        }
+    }
+    func_00209B20(arg0, s1, &sp0);
+    arg0->row[3].x = -sp0.x;
+    s1->y = -sp0.y;
+    s1->z = -sp0.z;
+}
