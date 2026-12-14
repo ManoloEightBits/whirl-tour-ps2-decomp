@@ -374,3 +374,16 @@ void CopyStruct98_1219C0(void *arg0, void *arg1)
     struct Unk518 { char data[0x518]; };
     *(Unk518 *)arg0 = *(Unk518 *)arg1;
 }
+
+f32 Cos1B19E8(f32);
+void func_00121930(char *arg0, int arg1)
+{
+    memset(arg0, 0, 0x518);
+    *(int *)(arg0 + 0x40) = arg1;
+    *(f32 *)(arg0 + 0x9C) = Cos1B19E8(0.0f);
+    *(f32 *)(arg0 + 0x98) = Cos1B19E8(0.0f);
+    *(f32 *)(arg0 + 0xA4) = Cos1B19E8(0.0f);
+    *(f32 *)(arg0 + 0xA8) = Cos1B19E8(0.0f);
+    *(f32 *)(arg0 + 0xC4) = Cos1B19E8(0.0f);
+    *(f32 *)(arg0 + 0xCC) = Cos1B19E8(0.0f);
+}

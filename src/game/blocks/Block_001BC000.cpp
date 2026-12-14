@@ -2362,3 +2362,6 @@ UnkObj1BF138 *func_001BF138(int *arg0, int arg1)
     return (UnkObj1BF138 *)obj;
 }
 #endif
+
+struct UnkNode1BD8E0 { UnkNode1BD8E0 *mNext00; u32 mVal04; };
+struct UnkObj1BD8E0 { char pad00[0xC]; u32 mField0C; u32 mField10; char pad14[4]; UnkNode1BD8E0 **mHead18; };

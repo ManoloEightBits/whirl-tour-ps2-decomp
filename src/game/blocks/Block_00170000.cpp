@@ -761,3 +761,27 @@ int func_00170F50(f32 *arg0)
     }
     return ret;
 }
+
+extern "C" void __builtin_delete(void *);
+struct UnkObj171090
+{
+    DynArray1BB0D0 *mArr00;
+    DynArray1BB0D0 *mArr04;
+};
+void func_00171090(UnkObj171090 *arg0, int flags)
+{
+    arg0->mArr00->Destroy();
+    for (int i = 0; i < arg0->mArr04->GetCount(); i++)
+    {
+        char *elem = (char *)ArrayGetElement1BB098(arg0->mArr04, i);
+        if (*(void **)(elem + 0x3C) != 0)
+        {
+            ActionMemFree18BF80(*(void **)(elem + 0x3C));
+        }
+    }
+    arg0->mArr04->Destroy();
+    if (flags & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}

@@ -1274,3 +1274,14 @@ u32 func_00196D88(void *arg0Void, u32 arg1)
     }
     return arg1;
 }
+
+#include "game/GL.h"
+extern "C" void func_0019CBC8__Fii(int, int);
+
+void Action19CBC8WithTex2D_196168(int arg0, int arg1)
+{
+    int prev = data_00267140.mTexture2DEnabled;
+    data_00267140.mTexture2DEnabled = 1;
+    func_0019CBC8__Fii(arg0, arg1);
+    data_00267140.mTexture2DEnabled = prev;
+}

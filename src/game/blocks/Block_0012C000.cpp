@@ -1230,3 +1230,14 @@ void *func_0012E578(void **arg0)
     }
     return ret;
 }
+
+void *func_0012E680(void **arg0, int arg1)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*arg0); i++)
+    {
+        char *elem = (char *)ArrayGetElement1BB098(*arg0, i);
+        if (*(int *)(elem + 0xD4) == arg1)
+            return elem;
+    }
+    return 0;
+}

@@ -987,3 +987,5 @@ int func_001B0EF8(void *arg0, u32 arg1)
     int a = (arg1 << 3) + 0x38;
     return (int)arg0 + a;
 }
+
+struct AABB1B2810 { Vec3f min; Vec3f max; };

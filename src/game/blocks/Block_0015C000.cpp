@@ -710,3 +710,35 @@ void func_0015F4D0(char *arg0)
     sp0[1] = sp10[1] + 3000.0f;
     func_001988E0(*(int *)(arg0 + 0x20C), sp0, sp10, sp30 + 0.8f);
 }
+
+void *func_0015EA30(char *arg0)
+{
+    u8 idx = *(u8 *)(arg0 + 0x13C);
+    if (idx >= 4)
+        return 0;
+    return arg0 + (idx * 0x1C + 0x28);
+}
+f32 func_0015EA58(char *arg0)
+{
+    u8 idx = *(u8 *)(arg0 + 0x13C);
+    if (idx >= 4)
+        return 1e7f;
+    return *(f32 *)(arg0 + (idx * 0x1C + 0x34));
+}
+f32 func_0015EA90(char *arg0)
+{
+    u8 idx = *(u8 *)(arg0 + 0x13C);
+    if (idx >= 4)
+        return 0.0f;
+    return *(f32 *)(arg0 + (idx * 0x1C + 0x38));
+}
+f32 func_0015EAC0(char *arg0)
+{
+    u8 idx = *(u8 *)(arg0 + 0x13C);
+    if (idx >= 4)
+        return 0.0f;
+    return *(f32 *)(arg0 + (idx * 0x1C + 0x3C));
+}
+
+void func_00184858(void *, void *, void *);
+void Mat4x4Copy1B3900(void *, const void *);

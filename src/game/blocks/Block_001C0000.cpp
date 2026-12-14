@@ -977,3 +977,48 @@ int func_00243D88(int);
 int func_002445A8(int, int, void *, void *);
 }
 
+extern u8 data_002AE741[];
+
+void func_001C1100(char *arg0, int arg1, int arg2, const char *arg3)
+{
+    struct {
+        int a1;
+        int a2;
+        char buf[0x38];
+    } sp;
+    sp.a1 = arg1;
+    sp.a2 = arg2;
+    strcpy(sp.buf, arg3);
+    func_00231B48__FPc(sp.buf);
+    func_001BB250__FiPi(*(int *)(arg0 + 0x70), &sp);
+}
+
+void func_001C11A8(char *arg0, const char *arg1)
+{
+    *arg0 = data_002A8C40;
+    if (arg1 != 0)
+        strcpy(arg0, arg1);
+}
+
+static inline f32 BSwap32F_1C12C0(u32 x)
+{
+    union { u32 i; f32 f; } u;
+    u.i = (x >> 24) | ((x & 0xFF0000) >> 8) | ((x & 0xFF00) << 8) | (x << 24);
+    return u.f;
+}
+
+void ByteSwapVec4f1C12C0(u32 *arg0)
+{
+    u32 a = arg0[0];
+    u32 b = arg0[1];
+    u32 c = arg0[2];
+    u32 d = arg0[3];
+    f32 fa = BSwap32F_1C12C0(a);
+    f32 fb = BSwap32F_1C12C0(b);
+    f32 fc = BSwap32F_1C12C0(c);
+    f32 fd = BSwap32F_1C12C0(d);
+    *(f32 *)&arg0[0] = fa;
+    *(f32 *)&arg0[1] = fb;
+    *(f32 *)&arg0[2] = fc;
+    *(f32 *)&arg0[3] = fd;
+}

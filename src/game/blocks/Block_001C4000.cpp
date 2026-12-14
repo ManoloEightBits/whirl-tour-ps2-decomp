@@ -912,3 +912,19 @@ void *func_001C6520(void *arg0, int arg1)
     *(void **)arg0 = _vt$37IVP_Collision_Filter_Coll_Group_Ident;
     return arg0;
 }
+
+extern "C" void QuatSlerp1B4390_t(int, int, int, f32) __asm__("QuatSlerp1B4390__Fiii");
+
+void QuatPosLerp1C4B90(char *arg0, char *arg1, char *arg2, f32 t)
+{
+    QuatSlerp1B4390_t((int)arg2, (int)(arg0 + 4), (int)(arg1 + 4), t);
+    Vec3f *dst = (Vec3f *)(arg2 + 0x10);
+    const Vec3f *a = (const Vec3f *)(arg0 + 0x14);
+    const Vec3f *b = (const Vec3f *)(arg1 + 0x14);
+    f32 x = a->x + t * (b->x - a->x);
+    f32 y = a->y + t * (b->y - a->y);
+    f32 z = a->z + t * (b->z - a->z);
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+}

@@ -671,3 +671,37 @@ void CopyStruct98_1271A8(void *arg0, void *arg1)
     struct Unk118 { char data[0x118]; };
     *(Unk118 *)arg0 = *(Unk118 *)arg1;
 }
+
+extern int data_0025DC60;
+int func_001835A8(int);
+int func_001835D0(int);
+int func_001260D8()
+{
+    if (data_0025DC60 != 0)
+        return func_001835A8(data_0025DC60);
+    return 0;
+}
+int func_00126108()
+{
+    if (data_0025DC60 != 0)
+        return func_001835D0(data_0025DC60);
+    return 0;
+}
+
+void func_001BB250(int, void *);
+void func_0012D248(int arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    int sp[4];
+    sp[0] = arg1;
+    sp[1] = arg2;
+    sp[2] = arg3;
+    sp[3] = arg4;
+    func_001BB250(*(int *)arg0, sp);
+}
+
+struct UnkObj127058
+{
+    int mMode00;
+    f32 mVal04;
+    Vec3f mVec08;
+};

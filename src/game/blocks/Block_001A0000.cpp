@@ -68,7 +68,6 @@ void glLoadIdentity(void)
 
 void Mat4x4Mul1B3EC8(Mat4x4f *dst, const Mat4x4f *a, const Mat4x4f *b); // 0x001B3EC8
 
-
 struct GLVertex
 {
     f32 x, y, z;   // 0x00
@@ -648,3 +647,16 @@ void func_001A0618(int arg0Int, int arg1)
     if (arg0 != 0 && arg0->mField08 == (unsigned int)arg1)
         arg0->mField08 = 0xFFFFFFFF;
 }
+
+void func_001A0B78(int arg0)
+{
+    arg0 &= 0x0FFFFFFF;
+    FlushCache(0);
+    *(volatile int *)0x1000E010 = 2;
+    asm("sync");
+    *(volatile int *)0x10009030 = arg0;
+    *(volatile int *)0x10009020 = 0;
+    *(volatile int *)0x10009000 = 0x145;
+    asm("sync");
+}
+

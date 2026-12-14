@@ -655,3 +655,9 @@ void func_001A51C0(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3)
 
 extern "C" void func_001A0210__Fii(int, int);
 
+void func_001A57D8()
+{
+    *(volatile int *)0x10000010 = 0x83;
+    *(volatile int *)0x10000810 = 0x83;
+}
+

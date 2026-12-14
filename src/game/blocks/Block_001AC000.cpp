@@ -1109,3 +1109,15 @@ int func_001AC738(void *arg0, int arg1, char *arg2)
     return 1;
 }
 
+void func_001AFB60(char *arg0, f32 a, f32 b)
+{
+    *(int *)(arg0 + 0) = 1;
+    *(int *)(arg0 + 4) = 0;
+    *(int *)(arg0 + 8) = 0;
+    *(f32 *)(arg0 + 0xC) = a;
+    *(f32 *)(arg0 + 0x10) = b;
+    *(f32 *)(arg0 + 0x14) = b - a;
+    *(f32 *)(arg0 + 0x18) = b;
+    *(int *)(arg0 + 0x1C) = 0;
+}
+

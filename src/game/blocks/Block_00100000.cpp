@@ -683,3 +683,48 @@ void func_00101810(char *arg0)
         func_00150FD0__FiPvN21(8, (void *)Action101250, arg0, &sp20);
     }
 }
+
+void func_001B5158(Vec3f *, Vec3f *, f32);
+void func_001014C8(void *, Vec3f *, Vec3f *);
+
+struct UnkObj102DF8
+{
+    int mField00;
+    DynArray1BB0D0 *mArr04;
+    int mField08;
+    char *mPtr0C;
+};
+void *func_00102DF8(UnkObj102DF8 *arg0)
+{
+    if (arg0->mPtr0C == 0)
+    {
+        for (int i = 0; i < arg0->mArr04->GetCount(); i++)
+        {
+            char *elem = *(char **)ArrayGetElement1BB098(arg0->mArr04, i);
+            if (*(u8 *)(elem + 0x1E) == 2)
+                arg0->mPtr0C = elem;
+        }
+    }
+    return arg0->mPtr0C;
+}
+void func_00102F58(UnkObj102EE8 *arg0)
+{
+    for (int i = 0; i < arg0->mArr04->GetCount(); i++)
+    {
+        char *elem = *(char **)ArrayGetElement1BB098(arg0->mArr04, i);
+        *(int *)(elem + 0x20) &= 0xBFFFFFFF;
+    }
+}
+void func_0010D868(void *);
+void func_00102FC8(UnkObj102EE8 *arg0)
+{
+    for (int i = 0; i < arg0->mArr04->GetCount(); i++)
+    {
+        char *elem = *(char **)ArrayGetElement1BB098(arg0->mArr04, i);
+        if (*(u8 *)(elem + 0x1E) == 4)
+            func_0010D868(elem);
+    }
+}
+
+extern "C" void func_001990C8__Fv(f32);
+

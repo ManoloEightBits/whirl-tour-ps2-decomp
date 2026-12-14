@@ -449,3 +449,32 @@ void *func_00145A30()
     }
     return obj;
 }
+
+void *func_00191DD8(f32, f32, f32);
+void func_00145B80();
+extern char data_0025E690[];
+
+void *CreateState146050()
+{
+    UnkObj146148 *obj = (UnkObj146148 *)MemAllocAligned1BD558(0xE0, 4);
+    if (obj != 0)
+    {
+        func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);
+        do { *(void **)((char *)obj + 0x18) = (void *)QueueAssetsForState145DC8; } while (0);
+        do { *(void **)((char *)obj + 0x20) = (void *)func_00145B80; } while (0);
+        do { *(void **)((char *)obj + 0x1C) = (void *)func_00146148; } while (0);
+        obj->mStateD8 = 0x100;
+        obj->mFieldD4 = CreateDialog130960(0, 0, 1, data_0025E690, 0);
+        obj->mField94 = func_00191DD8(0.0f, 0.0f, 0.0f);
+        *(f32 *)((char *)obj + 0x98) = 0.62831855f;
+        u32 i = 0;
+        void **q = obj->mArrB8;
+        int *p = obj->mPickupDefs9C;
+        for (; i < 7; i++)
+        {
+            *p++ = 0;
+            *q++ = 0;
+        }
+    }
+    return obj;
+}

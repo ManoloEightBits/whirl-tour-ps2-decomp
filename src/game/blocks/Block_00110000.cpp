@@ -485,3 +485,6 @@ void func_00110040(char *arg0)
     }
     (*(FEScreen **)(arg0 + 0x5C))->ClearCount44();
 }
+
+extern "C" int func_00153050__FPv(void *);
+

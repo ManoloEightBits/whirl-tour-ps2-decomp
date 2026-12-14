@@ -94,7 +94,7 @@ struct StrHistory1B60C8
     StrBuf1B60C8 *mBuf10; // 0x10
     char pad14[0x0C];
     int mIndex20;         // 0x20
-    char pad24[0x04];
+    int mCount24;         // 0x24
     const char **mEntries28;  // 0x28
 };
 
@@ -1085,3 +1085,23 @@ void func_001B4A50(Vec4f *arg0, f32 arg1, f32 arg2, f32 arg3)
     arg0->y = cz_cycx + sz * cysx;
 }
 #endif
+
+void *func_001BD558(int, int);
+void *func_001B6E98(int arg0, int arg1)
+{
+    int b = (arg0 - 1) * 0x20;
+    int a = arg1 * 0x20 + 0x30;
+    char *v0 = (char *)func_001BD558(b + a, 4);
+    if (v0 != 0)
+    {
+        *(s16 *)(v0 + 0) = arg0;
+        *(s8 *)(v0 + 4) = arg1;
+        *(s16 *)(v0 + 2) = 0;
+        *(s8 *)(v0 + 5) = 0;
+        *(int *)(v0 + 0xC) = 0;
+        *(s16 *)(v0 + 6) = 0;
+        *(int *)(v0 + 8) = 0;
+    }
+    return v0;
+}
+

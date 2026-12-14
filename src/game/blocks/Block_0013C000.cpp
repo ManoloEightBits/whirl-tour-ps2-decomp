@@ -558,3 +558,13 @@ void func_0013F848(char *arg0)
         DrawEnd19A6B0();
     }
 }
+
+int func_0013FDD0(UnkObj13FEB8 *arg0)
+{
+    if (arg0->mField04 != 0)
+        return arg0->mField04->mField18;
+    return 0;
+}
+
+extern int data_00265880;
+int func_001B5A68(int, void *);

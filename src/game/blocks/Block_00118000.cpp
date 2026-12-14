@@ -497,3 +497,16 @@ void func_00118E40(void *arg0Void, int arg1)
     }
 }
 #endif
+
+void func_001191D0(s8 *arg0)
+{
+    struct Sub1191D0 { int a; int b; };
+    struct Obj1191D0 { s8 m00; char pad01[3]; Sub1191D0 mArr04[2]; };
+    Obj1191D0 *p = (Obj1191D0 *)arg0;
+    p->m00 = 0;
+    for (u8 i = 0; i < 2; i++)
+    {
+        p->mArr04[i].a = 0;
+        p->mArr04[i].b = 0;
+    }
+}
