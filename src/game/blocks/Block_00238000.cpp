@@ -340,3 +340,22 @@ void func_0023A2A8()
     func_00239700();
     asm("sync");
 }
+
+void func_00239710();
+void func_00239720();
+void func_00239730();
+void func_0023A2C8()
+{
+    func_00239710();
+    asm("sync");
+}
+void func_0023A2E8()
+{
+    func_00239720();
+    asm("sync");
+}
+void func_0023A308()
+{
+    func_00239730();
+    asm("sync");
+}

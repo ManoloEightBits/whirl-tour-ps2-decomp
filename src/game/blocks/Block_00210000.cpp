@@ -1174,3 +1174,14 @@ void func_00212348(BitStruct212348 *arg0)
     arg0->b = p->b;
     arg0->c = p->c;
 }
+
+extern unsigned int data_0027B890[256];
+int func2113D0(void *, const u8 *arg1)
+{
+    u32 crc = 0xFFFFFFFF;
+    for (int i = 19; i >= 0; i--)
+    {
+        crc = data_0027B890[(crc ^ *arg1++) & 0xFF] ^ (crc >> 8);
+    }
+    return crc | 0x80000000;
+}

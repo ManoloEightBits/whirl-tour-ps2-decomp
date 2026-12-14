@@ -947,3 +947,9 @@ int func_00190BE8(char *arg0, const char *arg1)
     }
     return res;
 }
+
+int func190E80(int a, int b)
+{
+    int c = b * 0x1A00 + 0x80;
+    return a + c;
+}

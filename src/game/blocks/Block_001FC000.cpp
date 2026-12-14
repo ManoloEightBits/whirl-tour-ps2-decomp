@@ -1098,3 +1098,24 @@ void *func_001FD768(char *arg0)
     return arg0;
 }
 
+extern char _vt$19IVP_Anomaly_Manager[];
+void *func_001FCED0(void *arg0, int arg1)
+{
+    *(int *)arg0 = arg1;
+    *(void **)((char *)arg0 + 4) = _vt$19IVP_Anomaly_Manager;
+    return arg0;
+}
+extern char _vt$20IVP_Material_Manager[];
+void *func_001FE318(void *arg0, int arg1)
+{
+    *(int *)arg0 = arg1;
+    *(void **)((char *)arg0 + 4) = _vt$20IVP_Material_Manager;
+    return arg0;
+}
+extern char _vt$26IVP_SurfaceManager_Polygon[];
+void *func_001FEEB8(void *arg0, int arg1)
+{
+    *(int *)((char *)arg0 + 4) = arg1;
+    *(void **)arg0 = _vt$26IVP_SurfaceManager_Polygon;
+    return arg0;
+}

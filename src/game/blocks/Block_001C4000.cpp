@@ -899,3 +899,16 @@ void func_001C5928(Vec3f *arg0, f32 *arg1)
         arg0[i].z = nz;
     }
 }
+
+int func_001C47B8(int arg0)
+{
+    return data_002A8E30[arg0].mField00;
+}
+
+extern char _vt$37IVP_Collision_Filter_Coll_Group_Ident[];
+void *func_001C6520(void *arg0, int arg1)
+{
+    *(int *)((char *)arg0 + 4) = arg1;
+    *(void **)arg0 = _vt$37IVP_Collision_Filter_Coll_Group_Ident;
+    return arg0;
+}

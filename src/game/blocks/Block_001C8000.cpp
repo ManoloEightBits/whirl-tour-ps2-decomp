@@ -480,3 +480,9 @@ void *func_001CB580(char *arg0, int arg1)
     *(int *)(arg0 + 4) = arg1;
     return arg0;
 }
+
+int func_001CA5C8(int arg0, int arg1)
+{
+    int a = (arg1 << 4) + 0x18;
+    return arg0 + a;
+}

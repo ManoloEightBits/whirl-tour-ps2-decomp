@@ -1089,3 +1089,12 @@ void func_00153810(int arg0, int arg1)
     }
 }
 #endif
+
+int func_001558F0()
+{
+    int result = 0;
+    if (gGameCtx262250->mMode00 == 0 || gGameCtx262250->mMode00 == 3 || gGameCtx262250->mMode00 == 6 ||
+        gGameCtx262250->mMode00 == 7)
+        result = gGameCtx262250->mField18 == 0;
+    return result;
+}

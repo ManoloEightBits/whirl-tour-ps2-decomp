@@ -981,3 +981,9 @@ void *FindStreamEntry13_1B0960(void *arg0Void)
     }
     return s1;
 }
+
+int func_001B0EF8(void *arg0, u32 arg1)
+{
+    int a = (arg1 << 3) + 0x38;
+    return (int)arg0 + a;
+}

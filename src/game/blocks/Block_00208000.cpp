@@ -733,3 +733,8 @@ int func_0020A7F8(char *arg0)
 found:
     return (int)(*(void ***)(a1 + 4))[3];
 }
+
+f32 Vec3Len208690(Vec3f *v)
+{
+    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+}

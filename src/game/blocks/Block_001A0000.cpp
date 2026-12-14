@@ -641,3 +641,10 @@ void func_001A0720()
     }
 }
 #endif
+
+void func_001A0618(int arg0Int, int arg1)
+{
+    Obj1A05C0 *arg0 = (Obj1A05C0 *)arg0Int;
+    if (arg0 != 0 && arg0->mField08 == (unsigned int)arg1)
+        arg0->mField08 = 0xFFFFFFFF;
+}

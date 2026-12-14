@@ -171,3 +171,9 @@ void func_00246EA8()
 {
     func_00239C80();
 }
+
+int func_00245AF8();
+int func_00245A88()
+{
+    if (func_00245AF8() == 1) { volatile int *p = (volatile int *)0x10003C10; *p = 8; return 1; } return 0;
+}

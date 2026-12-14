@@ -163,3 +163,13 @@ void func_002448E8(int a) { func_00244BF8(a, 0, 0, 9, (int)data_002B8ED8); }
 void func_00244918(int a) { func_00244BF8(a, 0, 0, 4, (int)data_002B8ED8); }
 
 char *func_00246A40() { return data_0027FE40; }
+
+void func_00241050(int arg0, s8 arg1)
+{
+    int sp[2]; sp[0] = arg0; sp[1] = (int)arg1; Deci2Call(-7, sp);
+}
+extern int data_002B8BC0[];
+int func_00241128(int idx)
+{
+    return data_002B8BC0[idx];
+}

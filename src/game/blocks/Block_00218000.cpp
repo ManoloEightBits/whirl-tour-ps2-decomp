@@ -772,3 +772,14 @@ void IVP_Actuator_Extra_Slot5_0021B2D0(char *arg0, f32 *arg1)
         func_00219198(arg0, *arg1);
     }
 }
+
+int func_0021A080(int arg0)
+{
+    memset((void *)arg0, 0, 0xC);
+    return arg0;
+}
+int func_0021A0B0(int arg0)
+{
+    memset((void *)arg0, 0, 0x14);
+    return arg0;
+}
