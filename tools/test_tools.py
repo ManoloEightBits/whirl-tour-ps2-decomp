@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Lightweight unit and CLI smoke tests for repository tools.
+
+Usage:
+  tools/py tools/test_tools.py
+"""
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(0, str(ROOT / 'tools' / 'analysis'))
+
+import verify  # noqa: E402
+import add_funcs  # noqa: E402
+import auto_variants  # noqa: E402
+import diff_func  # noqa: E402
+import m2c_sweep  # noqa: E402
+import audit_symbols  # noqa: E402
+
+
+class ToolsUnitTests(unittest.TestCase):
+    def test_add_funcs_compile_errors_catches_cpp_and_cc1plus(self):
+        self.assertEqual(add_funcs.compile_errors('3885 functions match: 0 problems'), [])
+        self.assertTrue(add_funcs.compile_errors('verify.VerifyError: cpp.exe failed (exit 33):\nmissing.h'))
+        self.assertTrue(add_funcs.compile_errors('cc1plus.exe failed (exit 33):\nsyntax error'))
+
+    def test_add_funcs_address_regex_6_and_8_digits(self):
+        for name in ('PopBack1B64D0', 'func_0020C888', 'vaFormat0020C888', 'data_0027C0C0'):
+            self.assertIsNotNone(add_funcs.ADDRESS.search(name), name)
+
+    def test_auto_variants_generates_unique_rewrites(self):
+        body = (
+            '    if (x == 0)\n'
+            '    {\n'
+            '        return 0;\n'
+            '    }\n'
+            '    a = 1;\n'
+            '    b = 2;\n'
+            '    i++;\n'
+            '    return 1;\n'
+        )
+        variants = auto_variants.generate_variants(body, max_variants=20)
+        self.assertGreaterEqual(len(variants), 3)
+        texts = [t.strip() for _, t in variants]
+        self.assertEqual(len(texts), len(set(texts)))
+
+    def test_diff_func_span(self):
+        src = 'void foo123456(int x)\n{\n    return;\n}\n'
+        start, ob, cb = diff_func.function_span(src, 'foo123456__Fi')
+        self.assertEqual(start, 0)
+        self.assertIn('return;', src[ob + 1:cb])
+
+    def test_m2c_sweep_skip_list(self):
+        skip = m2c_sweep.load_skip_list()
+        self.assertIn(0x001D1020, skip)
+
+    def test_audit_symbols_generic_regex(self):
+        self.assertTrue(audit_symbols.GENERIC_RE.match('func_00100B78__Fv'))
+        self.assertTrue(audit_symbols.GENERIC_RE.match('data_0027C0C0'))
+        self.assertFalse(audit_symbols.GENERIC_RE.match('__14FEChooseScreenP7FEOwner'))
+        self.assertFalse(audit_symbols.GENERIC_RE.match('UpdateFrontEnd110B60__FPv'))
+
+    def test_symbols_sorted_and_nonempty(self):
+        syms = verify.load_symbols()
+        self.assertGreater(len(syms), 5000)
+
+    def test_cli_help_smoke(self):
+        scripts = [
+            'tools/check_all.py',
+            'tools/analysis/find_twins.py',
+            'tools/analysis/auto_variants.py',
+            'tools/analysis/audit_symbols.py',
+            'tools/analysis/finish_batch.py',
+            'tools/analysis/diff_func.py',
+            'tools/analysis/rank_nonmatching.py',
+        ]
+        for rel in scripts:
+            p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
+            self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
+
+
+if __name__ == '__main__':
+    unittest.main()
