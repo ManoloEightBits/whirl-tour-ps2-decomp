@@ -177,3 +177,17 @@ int func_00245A88()
 {
     if (func_00245AF8() == 1) { volatile int *p = (volatile int *)0x10003C10; *p = 8; return 1; } return 0;
 }
+
+extern int data_0027E310;
+extern char data_002AFB58[];
+extern char data_002B8ED8[];
+void func_0023B2A0(void *);
+int func_00244BF8(int, int, int, int, void *);
+int func_00244BB0()
+{
+    if (data_0027E310 > 0)
+    {
+        func_0023B2A0(data_002AFB58);
+    }
+    return func_00244BF8(0, 0, 0, 6, data_002B8ED8);
+}

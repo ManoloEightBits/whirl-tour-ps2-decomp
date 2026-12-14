@@ -359,3 +359,18 @@ void func_0023A308()
     func_00239730();
     asm("sync");
 }
+
+int func_0023B590(char *arg0)
+{
+    int rem = *(int *)(arg0 + 0x24) % *(int *)(arg0 + 0x18);
+    int res = *(int *)(arg0 + 0x14) + (rem << 6);
+    *(int *)(arg0 + 0x24) = rem + 1;
+    return res;
+}
+int func_0023A070(int, int arg1Int)
+{
+    char *arg1 = (char *)arg1Int;
+    *(s64 *)(arg1 + 0x48) = 0;
+    *(int *)(arg1 + 4) = 0x2000;
+    return 0;
+}

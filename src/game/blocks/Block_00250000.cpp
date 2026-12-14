@@ -191,3 +191,19 @@ int func_00253E78(int arg0)
     data_002809B8 = arg0;
     return old;
 }
+
+struct UnkObj251B40 { char pad00[0x40]; char *mSub40; };
+extern UnkObj251B40 *data_0027FF54;
+extern int data_00280084;
+extern int data_00280800;
+void func_00251B40()
+{
+    char *s = data_0027FF54->mSub40;
+    if (*(int *)(s + 8) != 2)
+    {
+        int tmp = data_00280084;
+        *(int *)(s + 8) = 2;
+        *(int *)(s + 0xAC) = tmp;
+    }
+    data_00280800 = 1;
+}

@@ -298,3 +298,15 @@ extern "C" void __builtin_delete(void *);
 void bad_exception_dtor(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
 
 void exception_dtor(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
+
+void func_00228F60();
+extern char _vt$17__class_type_info[];
+void *func_0022D2D0(void *arg0, int arg1, int arg2, int arg3)
+{
+    *(int *)arg0 = arg1;
+    *(void **)((char *)arg0 + 4) = _vt$17__class_type_info;
+    *(int *)((char *)arg0 + 8) = arg2;
+    *(int *)((char *)arg0 + 0xC) = arg3;
+    return arg0;
+}
+
