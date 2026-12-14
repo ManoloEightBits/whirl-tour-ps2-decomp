@@ -817,3 +817,18 @@ void func_00205258(char *arg0, const char *arg1)
         cur = (void **)*cur;
     }
 }
+
+int func_00207AC8(f32 *r0, f32 *r1, f32 *r2, f32 *r3, f32 a, f32 b, f32 c, f32 d)
+{
+    f32 det = a * d - b * c;
+    if (det * det < 1e-10f * 1e-10f)
+    {
+        return 0;
+    }
+    f32 inv = 1.0f / det;
+    *r0 = d * inv;
+    *r1 = -c * inv;
+    *r2 = -b * inv;
+    *r3 = a * inv;
+    return 1;
+}

@@ -568,3 +568,33 @@ void func_001EAF50(char *arg0)
         y[i] = sum;
     }
 }
+
+void func_001EA1F0(char *arg0)
+{
+    for (int i = 0; i < *(int *)(arg0 + 0x3C); i++)
+    {
+        f32 *row = (f32 *)((int)*(f32 **)(arg0 + 0x10) + (i * *(int *)(arg0 + 0x40)) * 4);
+        f32 *x = *(f32 **)(arg0 + 0x1C);
+        f32 sum = 0.0f;
+        for (int j = *(int *)(arg0 + 0x3C) - 1; j >= 0; j--)
+        {
+            sum += row[j] * x[j];
+        }
+        (*(f32 **)(arg0 + 0x18))[i] = sum - (*(f32 **)(arg0 + 0x14))[i];
+    }
+}
+
+void func_001E9B10(char *arg0, char *arg1)
+{
+    for (int i = 0; i < *(int *)(arg0 + 4); i++)
+    {
+        for (int j = 0; j < *(int *)(arg0 + 4); j++)
+        {
+            (*(f32 **)(arg0 + 0xC))[i * *(int *)(arg0 + 4) + j] = (*(f32 **)(arg1 + 0xC))[i * *(int *)(arg0 + 4) + j];
+        }
+        (*(f32 **)(arg0 + 0x10))[i] = (*(f32 **)(arg1 + 0x10))[i];
+    }
+}
+
+int func_001E8090(UnkObj1E9E78 *, int *);
+
