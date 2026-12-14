@@ -182,7 +182,7 @@ void func_00126620(int, void *, void (*)(void), int);
 
 #include "game/Parser.h"
 
-extern "C" int func_001C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *);
+extern "C" int ReadInt1C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *);
 
 extern "C" int strcmp(const char *, const char *);
 
@@ -301,7 +301,7 @@ void func_00161F38(UnkParser *arg0, UnkObj163840 *arg1, const char *arg2)
     arg1->mMaxYVelF8 = 20.0f;
     arg1->mMaxVelF4 = 20.0f;
     arg0->ReadString1C2C78("name", buf);
-    func_001C2D90__9UnkParserPCcPUc(arg0, "number", (u8 *)&arg1->mNumberD8);
+    ReadInt1C2D90__9UnkParserPCcPUc(arg0, "number", (u8 *)&arg1->mNumberD8);
     arg0->ReadFloat1C3270("animdelta", &arg1->mAnimDeltaD4);
     arg0->ReadString1C2C78("type", buf);
     if (strcmp(buf, "avoid") == 0)

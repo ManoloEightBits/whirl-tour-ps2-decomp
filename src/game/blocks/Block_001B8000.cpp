@@ -1508,3 +1508,28 @@ void func_001BB410(UnkObj1BB3E0 *arg0, int (*arg1)(void *, void *), void *arg2)
         }
     }
 }
+
+int IsSpavHeader1B9588(const char *arg0)
+{
+    if (arg0[0] == 's')
+    {
+        if (arg0[1] == 'p')
+        {
+            if (arg0[2] == 'a')
+            {
+                if (arg0[3] == 'v')
+                    return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+struct Quat1B90D0 { f32 x, y, z, w; };
+
+extern "C" {
+void *func_001BF138__FPii(void *, int);
+void *AssetTableGetData1BEAD8__FP16AssetTable1BEAD8iPiT2(void *, int, int, int);
+int GetCount08__16AssetTable1BEAD0(void *);
+}
+

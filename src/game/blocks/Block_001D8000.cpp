@@ -721,3 +721,6 @@ f32 InvInertiaMax1D8A80(UnkObj1D8A80 *arg0, Vec3f *arg1)
     }
     return 1.0f / (arg0->mMass4C + maxv);
 }
+
+extern "C" f32 RandomFloat20B3D8__Fv();
+

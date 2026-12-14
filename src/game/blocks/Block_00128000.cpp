@@ -481,7 +481,7 @@ void func_00129DB0(void)
 }
 
 void func_0011D640(void *); // 0x0011D640
-int func_001C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
+int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
 extern UnkKeyword data_0025DE30[];
 
 #ifdef NON_MATCHING
@@ -512,21 +512,21 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
         case 0x2E:
             break;
         case 0x2F:
-            if (func_001C34C8(arg0, "force", &v2F[0], &v2F[1], &v2F[2]) != 0)
+            if (ReadFloat3_1C34C8(arg0, "force", &v2F[0], &v2F[1], &v2F[2]) != 0)
             {
                 f32 *p = (f32 *)(arg1 + 0x80);
                 p[0] = v2F[0];
                 p[1] = v2F[1];
                 p[2] = v2F[2];
             }
-            if (func_001C34C8(arg0, "max", &v2F[0], &v2F[1], &v2F[2]) != 0)
+            if (ReadFloat3_1C34C8(arg0, "max", &v2F[0], &v2F[1], &v2F[2]) != 0)
             {
                 f32 *p = (f32 *)(arg1 + 0x8C);
                 p[0] = v2F[0];
                 p[1] = v2F[1];
                 p[2] = v2F[2];
             }
-            if (func_001C34C8(arg0, "damp", &v2F[0], &v2F[1], &v2F[2]) != 0)
+            if (ReadFloat3_1C34C8(arg0, "damp", &v2F[0], &v2F[1], &v2F[2]) != 0)
             {
                 f32 *p = (f32 *)(arg1 + 0x98);
                 p[0] = v2F[0];
@@ -685,7 +685,7 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
             }
             break;
         case 0x30:
-            func_001C34C8(arg0, "offset", &v30[0], &v30[1], &v30[2]);
+            ReadFloat3_1C34C8(arg0, "offset", &v30[0], &v30[1], &v30[2]);
             arg0->ReadFloat1C3270("speed", &sp5C);
             arg0->ReadFloat1C3270("factor", &sp60);
             arg0->ReadFloat1C3270("lookfactor", &sp64);

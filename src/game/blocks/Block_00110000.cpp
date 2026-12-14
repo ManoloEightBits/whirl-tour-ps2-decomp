@@ -73,7 +73,7 @@ struct UnkObj111ED8
 };
 
 s16 ParseScreenItemCommand113238(const char *); // 0x00113238
-void func_001C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
+void ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
 extern UnkKeyword data_00259E78[]; // 0x00259E78
 
 struct UnkMeshEntry113338
@@ -311,7 +311,7 @@ void ParseScreenItem113338(UnkObj113338 *arg0, UnkParser *parser, const char *na
             case 6:
                 parser->ReadFloat1C3270("scalewidth", &item->mScaleWidth28);
                 parser->ReadFloat1C3270("scaleheight", &item->mScaleHeight2C);
-                func_001C34C8(parser, "colour", &item->mColour30[0], &item->mColour30[1], &item->mColour30[2]);
+                ReadFloat3_1C34C8(parser, "colour", &item->mColour30[0], &item->mColour30[1], &item->mColour30[2]);
                 break;
             case 7:
                 parser->ReadString1C2C78("mesh", sp0);
@@ -322,9 +322,9 @@ void ParseScreenItem113338(UnkObj113338 *arg0, UnkParser *parser, const char *na
             case 8:
                 parser->ReadFloat1C3270("scalewidth", &item->mScaleWidthE8);
                 parser->ReadFloat1C3270("scaleheight", &item->mScaleHeightEC);
-                func_001C34C8(parser, "colour", &item->mColourF0[0], &item->mColourF0[1], &item->mColourF0[2]);
-                func_001C34C8(parser, "hilight", &item->mHilightFC[0], &item->mHilightFC[1], &item->mHilightFC[2]);
-                func_001C34C8(parser, "disable", &item->mDisable108[0], &item->mDisable108[1], &item->mDisable108[2]);
+                ReadFloat3_1C34C8(parser, "colour", &item->mColourF0[0], &item->mColourF0[1], &item->mColourF0[2]);
+                ReadFloat3_1C34C8(parser, "hilight", &item->mHilightFC[0], &item->mHilightFC[1], &item->mHilightFC[2]);
+                ReadFloat3_1C34C8(parser, "disable", &item->mDisable108[0], &item->mDisable108[1], &item->mDisable108[2]);
                 break;
             case 9:
                 if (item->mNumMeshes44 < 10)

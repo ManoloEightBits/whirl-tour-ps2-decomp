@@ -1022,3 +1022,167 @@ void ByteSwapVec4f1C12C0(u32 *arg0)
     *(f32 *)&arg0[2] = fc;
     *(f32 *)&arg0[3] = fd;
 }
+
+static inline int FindKeyVal1C2EB0(char *arg0, char *arg1, char *out)
+{
+    char sp0[0x400];
+    char sp400[0x400];
+    int found = 0;
+    char *p = arg0 + 0x2030;
+    while ((p = func_001C25B8(p, sp0, sp400)) != 0)
+    {
+        if (strcmp(arg1, sp0) == 0)
+        {
+            strcpy(out, sp400);
+            found = 1;
+            break;
+        }
+    }
+    if (found == 0)
+    {
+        if (strcmp(arg1, arg0 + 0x1030) == 0)
+        {
+            strcpy(out, arg0 + 0x3030);
+            found = 1;
+        }
+        if (found == 0)
+        {
+            p = arg0 + 0x3030;
+            while ((p = func_001C25B8(p, sp0, sp400)) != 0)
+            {
+                if (strcmp(arg1, sp0) == 0)
+                {
+                    strcpy(out, sp400);
+                    found = 1;
+                    break;
+                }
+            }
+        }
+    }
+    return found;
+}
+
+int ReadInt2_1C2EB0(char *arg0, char *arg1, int *arg2, int *arg3)
+{
+    char sp0[0x400];
+    *arg2 = 0;
+    int found = FindKeyVal1C2EB0(arg0, arg1, sp0);
+    if (found != 0)
+    {
+        sscanf(sp0, "%d %d", arg2, arg3);
+    }
+    return found;
+}
+
+int ReadInt3_1C2FE0(char *arg0, char *arg1, int *arg2, int *arg3, int *arg4)
+{
+    char sp0[0x400];
+    *arg2 = 0;
+    int found = FindKeyVal1C2EB0(arg0, arg1, sp0);
+    if (found != 0)
+    {
+        sscanf(sp0, "%d %d %d", arg2, arg3, arg4);
+    }
+    return found;
+}
+
+int ReadInt4_1C3120(char *arg0, char *arg1, int *arg2, int *arg3, int *arg4, int *arg5)
+{
+    char sp0[0x400];
+    *arg2 = 0;
+    int found = FindKeyVal1C2EB0(arg0, arg1, sp0);
+    if (found != 0)
+    {
+        sscanf(sp0, "%d %d %d %d", arg2, arg3, arg4, arg5);
+    }
+    return found;
+}
+
+int ReadFloat2_1C3390(char *arg0, char *arg1, f32 *arg2, f32 *arg3)
+{
+    char sp0[0x400];
+    *arg2 = 0.0f;
+    *arg3 = 0.0f;
+    int found = FindKeyVal1C2EB0(arg0, arg1, sp0);
+    if (found != 0)
+    {
+        sscanf(sp0, "%f %f", arg2, arg3);
+    }
+    return found;
+}
+
+int ReadFloat4_1C3610(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5)
+{
+    char sp0[0x400];
+    *arg2 = 0.0f;
+    *arg3 = 0.0f;
+    *arg4 = 0.0f;
+    *arg5 = 0.0f;
+    int found = FindKeyVal1C2EB0(arg0, arg1, sp0);
+    if (found != 0)
+    {
+        sscanf(sp0, "%f %f %f %f", arg2, arg3, arg4, arg5);
+    }
+    return found;
+}
+
+int UnkParser::ReadString1C2C78(const char *key, char *out)
+{
+    char sp0[0x400];
+    *out = 0;
+    int found = FindKeyVal1C2EB0((char *)this, (char *)key, sp0);
+    if (found != 0)
+    {
+        strcpy(out, sp0);
+    }
+    return found;
+}
+
+int UnkParser::ReadInt1C2D90(const char *key, u8 *out)
+{
+    char sp0[0x400];
+    *(int *)out = 0;
+    int found = FindKeyVal1C2EB0((char *)this, (char *)key, sp0);
+    if (found != 0)
+    {
+        sscanf(sp0, "%d", out);
+    }
+    return found;
+}
+
+int UnkParser::ReadFloat1C3270(const char *key, f32 *out)
+{
+    char sp0[0x400];
+    *out = 0.0f;
+    int found = FindKeyVal1C2EB0((char *)this, (char *)key, sp0);
+    if (found != 0)
+    {
+        sscanf(sp0, "%f", out);
+    }
+    return found;
+}
+
+int ReadFloat3_1C34C8(UnkParser *arg0, const char *arg1, f32 *arg2, f32 *arg3, f32 *arg4)
+{
+    char sp0[0x400];
+    *arg2 = 0.0f;
+    *arg3 = 0.0f;
+    *arg4 = 0.0f;
+    int found = FindKeyVal1C2EB0((char *)arg0, (char *)arg1, sp0);
+    if (found != 0)
+    {
+        sscanf(sp0, "%f %f %f", arg2, arg3, arg4);
+    }
+    return found;
+}
+
+void UnkParser::SkipKeyword1C2C10()
+{
+    int depth = *(int *)(field_0x0018 + 0x101C - 0x18) - *(int *)(field_0x0018 + 0x1020 - 0x18);
+    while (depth > 0 && !mEof102C)
+    {
+        NextKeyword1C1D28(0);
+        depth += *(int *)(field_0x0018 + 0x101C - 0x18) - *(int *)(field_0x0018 + 0x1020 - 0x18);
+    }
+}
+

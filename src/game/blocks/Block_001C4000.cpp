@@ -928,3 +928,9 @@ void QuatPosLerp1C4B90(char *arg0, char *arg1, char *arg2, f32 t)
     dst->y = y;
     dst->z = z;
 }
+
+extern "C" {
+void *VHashRemovePtr1C61C8(int, int, int) __asm__("func_0020D328__Fiii");
+void __builtin_delete(void *);
+}
+

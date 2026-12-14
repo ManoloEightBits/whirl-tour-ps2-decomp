@@ -705,3 +705,4 @@ struct UnkObj127058
     f32 mVal04;
     Vec3f mVec08;
 };
+

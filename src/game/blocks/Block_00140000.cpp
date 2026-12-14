@@ -1236,3 +1236,19 @@ void func_00141860(int arg0Int)
             func_00143170(arg0->mField08);
     }
 }
+
+#include "game/GL.h"
+
+void DrawTexturedQuad140A90(f32 x0, f32 y0, f32 x1, f32 y1)
+{
+    glBegin(GL_TRIANGLE_STRIP);
+    glTexCoord2f(0.0f, 1.0f);
+    glVertex3f(x0, y0, 0.0f);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex3f(x1, y0, 0.0f);
+    glTexCoord2f(0.0f, 0.0f);
+    glVertex3f(x0, y1, 0.0f);
+    glTexCoord2f(1.0f, 0.0f);
+    glVertex3f(x1, y1, 0.0f);
+    glEnd();
+}

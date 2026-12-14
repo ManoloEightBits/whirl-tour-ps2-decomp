@@ -1222,3 +1222,36 @@ void AI_AttackSpray_Slot7_0018DAB8(char *arg0)
     fn(arg0 + adj);
     func_001B38D0__FPv(&sp0);
 }
+
+extern "C" {
+int GetCount__14UnkArray1BB0D0(void *);
+void **ArrayGetElement1BB098__FPvi(void *, int);
+}
+extern char *data_00259540;
+
+void AI_AttackThrow_Slot2_0018E508(char *arg0, f32 fparg0, f32 fparg1)
+{
+    if (*(u32 *)(arg0 + 0x18) & 0x10)
+    {
+        f32 t28 = *(f32 *)(*(char **)(arg0 + 0x2C) + 0x10) + fparg0;
+        *(f32 *)(arg0 + 0x24) += fparg1;
+        *(f32 *)(arg0 + 0x28) = t28;
+        Mat4x4Mul1B3EC8((Mat4x4f *)(arg0 + 0x70), *(const Mat4x4f **)(arg0 + 0x34), *(const Mat4x4f **)(arg0 + 0x38));
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(void **)(data_00259540 + 0x1C)); i++)
+        {
+            char *e = (char *)*ArrayGetElement1BB098__FPvi(*(void **)(data_00259540 + 0x1C), i);
+            if (*(u32 *)(e + 0x18) & 4)
+            {
+                *(u32 *)(arg0 + 0x18) |= 0x1000;
+            }
+        }
+        Vec3f *src = (Vec3f *)(arg0 + 0xA0);
+        Vec3f *dst = (Vec3f *)(arg0 + 0x44);
+        f32 x = src->x;
+        f32 y = src->y;
+        f32 z = src->z;
+        dst->x = x;
+        dst->y = y;
+        dst->z = z;
+    }
+}

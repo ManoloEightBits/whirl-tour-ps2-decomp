@@ -139,7 +139,7 @@ struct UnkObj13AF38
 };
 
 void func_0013B480(UnkObj13AF38 *); // 0x0013B480
-int func_001C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
+int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
 extern UnkKeyword data_0025E3B8[]; // 0x0025E3B8
 
 struct UnkCtx262250
@@ -329,19 +329,19 @@ void ParseAftermatch13AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
                 arg1->mInvFadeToTime10 = 1.0f / sp144;
             if (parser->ReadFloat1C3270("fadefromtime", &sp148))
                 arg1->mInvFadeFromTime14 = 1.0f / sp148;
-            if (func_001C34C8(parser, "fadecolor", &sp14C, &sp150, &sp154))
+            if (ReadFloat3_1C34C8(parser, "fadecolor", &sp14C, &sp150, &sp154))
             {
                 arg1->mFadeColor30.x = sp14C;
                 arg1->mFadeColor30.y = sp150;
                 arg1->mFadeColor30.z = sp154;
             }
-            if (func_001C34C8(parser, "fountainoffset", &sp158, &sp15C, &sp160))
+            if (ReadFloat3_1C34C8(parser, "fountainoffset", &sp158, &sp15C, &sp160))
             {
                 arg1->mFountainOffset18.x = sp158;
                 arg1->mFountainOffset18.y = sp15C;
                 arg1->mFountainOffset18.z = sp160;
             }
-            if (func_001C34C8(parser, "lightningoffset", &sp164, &sp168, &sp16C))
+            if (ReadFloat3_1C34C8(parser, "lightningoffset", &sp164, &sp168, &sp16C))
             {
                 arg1->mLightningOffset24.x = sp164;
                 arg1->mLightningOffset24.y = sp168;

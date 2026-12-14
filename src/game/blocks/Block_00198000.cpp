@@ -595,7 +595,6 @@ int SceneRootHasOwner198538(void *arg0, int arg1)
     return 0;
 }
 
-
 void SceneEntryDestroy1985E0(SceneEntry198628 *arg0)
 {
     if (arg0->mNext00 != 0 || arg0->mPrev04 != 0)
@@ -985,4 +984,37 @@ int func_0019A518(int arg0)
     default:
         return 0x1907;
     }
+}
+
+#include "common/stdarg.h"
+extern "C" {
+void func_00235950(char *, const char *, va_list);
+void func_001990E8(const char *, f32, f32, f32);
+}
+
+void func_00199358(f32 x, f32 y, const char *fmt, ...)
+{
+    char buf[0x400];
+    va_list ap;
+    va_start(ap, fmt);
+    func_00235950(buf, fmt, ap);
+    func_001990E8(buf, x, y, 0.0f);
+}
+
+int func_0019A598(int arg0)
+{
+    int ret = 0x1401;
+    switch ((u32)arg0 & 0x0FFFFFFF)
+    {
+    case 0x01044444:
+        ret = 0x8033;
+        break;
+    case 0x01045551:
+        ret = 0x8034;
+        break;
+    case 0x01035650:
+        ret = 0xDEADBEEF;
+        break;
+    }
+    return ret;
 }

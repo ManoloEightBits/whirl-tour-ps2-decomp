@@ -1419,7 +1419,7 @@ extern "C" {
 char *GetTrickName125940__Fi(int);
 char *func_00151D40__FUs(u16);
 void ReadString1C2C78__9UnkParserPCcPc(void *, const char *, char *);
-void func_001C2D90__9UnkParserPCcPUc(void *, const char *, int *);
+void ReadInt1C2D90__9UnkParserPCcPUc(void *, const char *, int *);
 extern Entry2635E8 data_002635E8[];
 }
 

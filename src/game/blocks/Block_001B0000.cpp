@@ -989,3 +989,17 @@ int func_001B0EF8(void *arg0, u32 arg1)
 }
 
 struct AABB1B2810 { Vec3f min; Vec3f max; };
+
+void Mat3x3MulVec1B30D8(Vec3f *arg0, const f32 *arg1, const Vec3f *arg2)
+{
+    f32 x = arg2->x;
+    f32 y = arg2->y;
+    f32 z = arg2->z;
+    f32 ox = arg1[0] * x + arg1[1] * y + arg1[2] * z;
+    f32 oy = arg1[3] * x + arg1[4] * y + arg1[5] * z;
+    f32 oz = arg1[6] * x + arg1[7] * y + arg1[8] * z;
+    arg0->z = oz;
+    arg0->x = ox;
+    arg0->y = oy;
+}
+

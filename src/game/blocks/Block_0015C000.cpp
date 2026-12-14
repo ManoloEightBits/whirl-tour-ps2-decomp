@@ -263,7 +263,7 @@ extern UnkKeyword data_00262398[];
 extern "C" int strcmp(const char *, const char *);
 extern "C" void *memset(void *, int, unsigned int);
 void func_0015E7E0(void *); // 0x0015E7E0
-int func_001C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
+int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
 u32 HashStringCRC32(const char *); // 0x001B1CD0
 f32 Cos1B19E8(f32); // 0x001B19E8
 extern "C" f32 Cos1B19E8__Ff(f32);
@@ -323,7 +323,7 @@ void ParseBoss15DD70(UnkParser *arg0, char *arg1, char *arg2)
                 *(f32 *)(arg1 + 0x10) = sp224;
             if (arg0->ReadFloat1C3270("invtime", &sp228) != 0)
                 *(f32 *)(arg1 + 0x58) = sp228;
-            if (func_001C34C8(arg0, "invcolor", &sp22C, &sp230, &sp234) != 0)
+            if (ReadFloat3_1C34C8(arg0, "invcolor", &sp22C, &sp230, &sp234) != 0)
             {
                 f32 *v = (f32 *)(arg1 + 0x1F0);
                 v[0] = sp22C;

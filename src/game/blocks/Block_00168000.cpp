@@ -200,7 +200,7 @@ void func_00168338(UnkObj168338 *arg0)
     }
 }
 
-extern "C" int func_001C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
+extern "C" int ReadInt1C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
 extern "C" int ReadFloat1C3270__9UnkParserPCcPf(UnkParser *, const char *, f32 *); // 0x001C3270
 int HashStringCRC32(const char *); // 0x001B1CD0
 extern const char data_002A3D20[]; // "name"
@@ -248,7 +248,7 @@ void func_00167FB8(UnkParser *arg0, UnkObj1683F8 *arg1, char *arg2)
     }
     if (arg0->ReadString1C2C78(data_002A3D80, sp40) != 0)
         arg1->mLightningDesc0C = HashStringCRC32(sp40);
-    if (func_001C2D90__9UnkParserPCcPUc(arg0, data_002A3D90, &sp60) != 0)
+    if (ReadInt1C2D90__9UnkParserPCcPUc(arg0, data_002A3D90, &sp60) != 0)
         arg1->mNumberOfLightnings00 = sp60;
     if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A3DA8, &sp64) != 0)
         arg1->mFireRate04 = sp64;

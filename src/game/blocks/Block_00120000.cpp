@@ -34,7 +34,7 @@ extern UnkKeyword data_0025A288[];
 extern "C" int func_00231D50(const char *, const char *, int); // 0x00231D50
 void func_0011FAA0(void *, u32); // 0x0011FAA0
 void func_001C2860(UnkParser *, const char *, void *); // 0x001C2860
-extern "C" int func_001C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
+extern "C" int ReadInt1C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
 extern "C" const char **func_00127038__Fv(); // 0x00127038
 u32 HashStringCRC32(const char *); // 0x001B1CD0
 extern "C" f32 Cos1B19E8__Ff(f32); // 0x001B19E8
@@ -228,7 +228,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
         case 21:
             {
                 arg0->ReadString1C2C78("name", sp0);
-                func_001C2D90__9UnkParserPCcPUc(arg0, "bone", (u8 *)&sp114);
+                ReadInt1C2D90__9UnkParserPCcPUc(arg0, "bone", (u8 *)&sp114);
                 u32 crc = HashStringCRC32(sp0);
                 UnkObj121A88 *o = (UnkObj121A88 *)arg1;
                 o->mEntries188[o->mCount184].mType00 = (s8)sp114;

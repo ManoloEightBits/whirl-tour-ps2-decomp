@@ -1241,3 +1241,29 @@ void *func_0012E680(void **arg0, int arg1)
     }
     return 0;
 }
+
+void func_0012F7F8(f32 *m, const Vec3f *arg1, const Vec3f *arg2)
+{
+    do {
+        m[0] = 1.0f - arg1->x * arg1->x;
+        m[1] = -arg1->x * arg1->y;
+        m[2] = -arg1->x * arg1->z;
+        m[3] = 0.0f;
+    } while (0);
+    do {
+        m[4] = -arg1->y * arg1->x;
+        m[5] = 1.0f - arg1->y * arg1->y;
+        m[6] = -arg1->y * arg1->z;
+        m[7] = 0.0f;
+    } while (0);
+    do {
+        m[8] = -arg1->z * arg1->x;
+        m[9] = -arg1->z * arg1->y;
+        m[10] = 1.0f - arg1->z * arg1->z;
+        m[11] = 0.0f;
+    } while (0);
+    m[12] = arg2->x;
+    m[13] = arg2->y;
+    m[14] = arg2->z;
+    m[15] = 1.0f;
+}

@@ -289,7 +289,7 @@ u32 HashStringCRC32(const char *); // 0x001B1CD0
 extern "C" int func_001262B0__Fi(u32); // 0x001262B0
 extern "C" int func_001262E0__Fi(u32); // 0x001262E0
 extern "C" void func_001594C8(void *); // 0x001594C8
-extern "C" int func_001C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
+extern "C" int ReadInt1C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
 
 void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
 {
@@ -410,7 +410,7 @@ void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
                 memset(sp100 + 1, 0, 0xFF);
                 arg0->ReadString1C2C78("collision", sp0);
                 arg0->ReadString1C2C78("name", sp100);
-                func_001C2D90__9UnkParserPCcPUc(arg0, "numofparticles", &sp228);
+                ReadInt1C2D90__9UnkParserPCcPUc(arg0, "numofparticles", &sp228);
                 *(int *)(arg1 + 0x38) = func_001262B0__Fi(HashStringCRC32(sp0));
                 int v = func_001262E0__Fi(HashStringCRC32(sp100));
                 *(int *)(arg1 + 0x2C) = v;
