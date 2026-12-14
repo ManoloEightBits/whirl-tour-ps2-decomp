@@ -1026,3 +1026,30 @@ void func_001F3908(UnkObj1F2338 *arg0, f32 fparg0)
         }
     }
 }
+
+void func_001EFCF0(void *);
+extern "C" void __builtin_delete(void *);
+
+void func_001F0828(int arg0, int arg1, int arg2)
+{
+    struct {
+        int f0;
+        int f4;
+        char pad8[0x10];
+        int f18;
+        void *f1C;
+        char buf20[8];
+        int f28;
+    } sp0;
+    memset(&sp0, 0, 0x2C);
+    sp0.f28 = arg0;
+    sp0.f18 = 2;
+    sp0.f0 = arg1;
+    sp0.f4 = arg2;
+    sp0.f1C = &sp0;
+    func_001EFCF0(&sp0);
+    if (sp0.f1C != &sp0)
+    {
+        __builtin_delete(sp0.f1C);
+    }
+}

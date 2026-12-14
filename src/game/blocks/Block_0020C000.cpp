@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "common/libc.h"
+#include "common/stdarg.h"
 #include "../UnkCommon.h"
 
 extern "C" void __builtin_delete(void *);
@@ -1006,6 +1007,44 @@ int func_0020E3D0(char *arg0, int arg1, int arg2)
         }
         idx = (idx + 1) & *(int *)(arg0 + 4);
         entry = *(char **)(arg0 + 0xC) + idx * 0xC;
+    }
+    return 0;
+}
+
+extern "C" void func_00235950(char *, const char *, va_list);
+
+char *vaFormat20C888(const char *fmt, ...)
+{
+    char buf[10000];
+    if (fmt != 0)
+    {
+        memset(buf, 0, 1000);
+        va_list ap;
+        va_start(ap, fmt);
+        func_00235950(buf, fmt, ap);
+        va_end(ap);
+        int len = strlen(buf) + 1;
+        char *out = (char *)ActionMalloc20A060(len);
+        memcpy(out, buf, len);
+        return out;
+    }
+    return 0;
+}
+
+char *vaFormat20C938(const char *fmt, ...)
+{
+    char buf[10000];
+    if (fmt != 0)
+    {
+        memset(buf, 0, 1000);
+        va_list ap;
+        va_start(ap, fmt);
+        func_00235950(buf, fmt, ap);
+        va_end(ap);
+        int len = strlen(buf) + 1;
+        char *out = (char *)ActionMalloc20A060(len);
+        memcpy(out, buf, len);
+        return out;
     }
     return 0;
 }

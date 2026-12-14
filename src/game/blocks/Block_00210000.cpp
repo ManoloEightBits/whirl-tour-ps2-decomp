@@ -1155,3 +1155,22 @@ int func_00210D38(void *arg0, int *arg1, int *arg2, int arg3)
     if (arg2[2] > z + size) return 0;
     return 1;
 }
+
+extern "C" void func_00209FD8__FPi(void *);
+
+struct BitStruct212348
+{
+    u16 a;
+    u32 b : 15;
+    u32 c : 1;
+};
+
+void func_00212348(BitStruct212348 *arg0)
+{
+    u32 sp0 = *(u32 *)arg0;
+    func_00209FD8__FPi(&sp0);
+    BitStruct212348 *p = (BitStruct212348 *)&sp0;
+    arg0->a = p->a;
+    arg0->b = p->b;
+    arg0->c = p->c;
+}
