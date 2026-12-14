@@ -497,3 +497,11 @@ static inline int Next221520(char *arg1, int *idx)
     return 0;
 }
 
+void func_00223210(char *arg0)
+{
+    for (int i = 0; i < *(int *)(arg0 + 0); i++)
+    {
+        printf("v[%d]=%1.3e ", i, (double)*(f32 *)(arg0 + 0x10 + i * 4));
+    }
+    printf("\n");
+}

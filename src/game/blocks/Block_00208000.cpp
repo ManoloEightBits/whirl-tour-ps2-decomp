@@ -674,3 +674,62 @@ void func_002099A0(Mat4x4f *arg0)
     s1->y = -sp0.y;
     s1->z = -sp0.z;
 }
+
+void func_0020BF50(Vec4f *arg0, Vec4f *arg1, Vec4f *arg2, f32 t)
+{
+    Vec4f q;
+    f32 x = arg2->x;
+    f32 y = arg2->y;
+    f32 z = arg2->z;
+    f32 w = arg2->w;
+    if (arg1->x * x + arg1->y * y + arg1->z * z + arg1->w * w < 0.0f)
+    {
+        q.x = -x;
+        q.y = -y;
+        q.z = -z;
+        q.w = -w;
+    }
+    else
+    {
+        q.x = x;
+        q.y = y;
+        q.z = z;
+        q.w = w;
+    }
+    f32 s = 1.0f - t;
+    arg0->x = s * arg1->x + t * q.x;
+    arg0->y = s * arg1->y + t * q.y;
+    arg0->z = s * arg1->z + t * q.z;
+    arg0->w = s * arg1->w + t * q.w;
+}
+
+int func_0020A7F8(char *arg0)
+{
+    char *a1 = arg0;
+    void **v0 = *(void ***)(a1 + 4);
+    if (v0 != 0)
+    {
+        v0 = (void **)*v0;
+        *(void ***)(a1 + 4) = v0;
+        if (v0 != 0)
+        {
+            goto found;
+        }
+    }
+    {
+        int *tbl = *(int **)(a1 + 0);
+        while (1)
+        {
+            int i = *(int *)(a1 + 8) + 1;
+            *(int *)(a1 + 8) = i;
+            if (i >= tbl[0])
+                return 0;
+            void **node = ((void ***)tbl[3])[i];
+            *(void ***)(a1 + 4) = node;
+            if (node != 0)
+                break;
+        }
+    }
+found:
+    return (int)(*(void ***)(a1 + 4))[3];
+}
