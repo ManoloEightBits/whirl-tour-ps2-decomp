@@ -692,3 +692,21 @@ void func_0015CA30(char *arg0)
         }
     }
 }
+
+void func_00119350(int, f32 *, f32 *, int);
+void func_001B3928(void *, f32 *, f32 *);
+void func_001988E0(int, f32 *, f32 *, f32);
+
+void func_0015F4D0(char *arg0)
+{
+    f32 sp0[4];
+    f32 sp10[4];
+    f32 sp20[4];
+    f32 sp30;
+    func_00119350(*(int *)(arg0 + 0x15C), sp20, &sp30, 0);
+    func_001B3928(arg0 + 0xB0, sp20, sp10);
+    sp0[0] = sp10[0];
+    sp0[2] = sp10[2];
+    sp0[1] = sp10[1] + 3000.0f;
+    func_001988E0(*(int *)(arg0 + 0x20C), sp0, sp10, sp30 + 0.8f);
+}

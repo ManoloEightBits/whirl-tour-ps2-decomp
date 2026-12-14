@@ -967,3 +967,22 @@ void SceneEntryReinsert198640(SceneEntry1986D8 *arg0)
     cur->mPrev04 = &arg0->mNext00;
     arg0->mNext00 = cur;
 }
+
+int func_0019A518(int arg0)
+{
+    switch ((u32)arg0 & 0xF0000000)
+    {
+    case 0x10000000:
+        return 0x1909;
+    case 0x20000000:
+        return 0x190A;
+    case 0x30000000:
+        return 0x1900;
+    case 0x40000000:
+        return 0x1907;
+    case 0x50000000:
+        return 0x1908;
+    default:
+        return 0x1907;
+    }
+}

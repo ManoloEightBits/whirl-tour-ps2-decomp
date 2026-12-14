@@ -757,3 +757,18 @@ void *func_0021B400(void *arg0Void, void *arg1, void *arg2Void)
     *(f32 *)(arg0 + 0x124) = *(f32 *)(arg2 + 0x14);
     return arg0;
 }
+
+void func_00219078(void *, f32);
+void func_00219198(void *, f32);
+
+void func_0021B2D0(char *arg0, f32 *arg1)
+{
+    if (*(int *)(arg0 + 0xD8) != 0)
+    {
+        func_00219078(arg0, *arg1);
+    }
+    else if (*(int *)(arg0 + 0xB4) != 0)
+    {
+        func_00219198(arg0, *arg1);
+    }
+}

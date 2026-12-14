@@ -771,3 +771,19 @@ void *InitObj25E73C_1513F8()
     return obj;
 }
 
+void func_00151B78(char *arg0)
+{
+    for (u32 i = 0; i < 0xD; i++)
+    {
+        char *v1 = *(char **)(arg0 + 0x94 + i * 4);
+        if (v1 != 0 && (*(int *)v1 & 1))
+        {
+            qsort(*(void **)(v1 + 0xC), *(u16 *)(v1 + 6), 4, func_00151578);
+        }
+    }
+}
+
+void func_00151A50()
+{
+    glViewport(data_002B24E8[0], data_002B24E8[1], data_002B24E8[2], data_002B24E8[3]);
+}

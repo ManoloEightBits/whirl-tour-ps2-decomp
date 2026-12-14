@@ -595,3 +595,22 @@ void func_0015A728(char *arg0)
         (*(SoundEffect **)(arg0 + 0x1F0))->Start1419A0(0);
     }
 }
+
+extern "C" int FindFont1264A8__FPCc(const char *);
+extern "C" int CreateTextObj198E48__FPvPCcfff(int, const char *, f32, f32, f32);
+extern "C" int func_0018B200__Fv();
+
+UnkObj158860 *func_001585F8(UnkObj158860 *arg0)
+{
+    char *p = (char *)arg0;
+    *(int *)(p + 0) = CreateTextObj198E48__FPvPCcfff(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
+    int v = func_0018B200__Fv();
+    *(f32 *)(p + 0x38) = 0.0f;
+    *(int *)(p + 8) = 0;
+    *(int *)(p + 0x10) = 0;
+    *(int *)(p + 0xC) = 0;
+    *(int *)(p + 0x18) = 0;
+    *(int *)(p + 4) = v;
+    arg0->Method158870(0);
+    return arg0;
+}

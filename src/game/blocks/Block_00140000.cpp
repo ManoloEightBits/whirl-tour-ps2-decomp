@@ -1211,3 +1211,12 @@ void func_00141808(void *arg0Void)
     }
 }
 #endif
+
+void func_00142B60(char *arg0, int arg1, int arg2, int arg3)
+{
+    *(int *)(arg0 + 0x10) = arg3;
+    *(int *)(arg0 + 4) = arg1;
+    *(int *)(arg0 + 0xC) = arg2;
+    do { *(s16 *)(arg0 + 0) = 0; *(s16 *)(arg0 + 2) = 0; } while (0);
+    *(int *)(arg0 + 8) = 0;
+}

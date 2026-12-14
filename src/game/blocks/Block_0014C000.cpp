@@ -1389,3 +1389,23 @@ void func_0014F1B0(char *arg0, void *arg1)
     sp10.z *= s;
     func_001F47D0(arg0, &sp30, &sp10);
 }
+
+void func_001B28B0(void *, void *, void *);
+
+extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
+extern "C" char Method14C1B8__12UnkObj14C1B8[];
+
+void *func_0014C230(int arg0)
+{
+    char *v0 = (char *)MemAllocAligned1BD558(0xA0, 4);
+    if (v0 != 0)
+    {
+        func_001973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
+        do { *(void **)(v0 + 0x18) = Method14C1B8__12UnkObj14C1B8; } while (0);
+        do { *(void **)(v0 + 0x20) = (void *)&Nop14C200; } while (0);
+        do { *(void **)(v0 + 0x1C) = (void *)&func_0014C208; } while (0);
+        *(int *)(v0 + 0x94) = 0x100;
+        *(int *)(v0 + 0x98) = arg0;
+    }
+    return v0;
+}

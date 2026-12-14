@@ -615,3 +615,18 @@ UnkObj1D6500 *func_001D6500(UnkObj1D6500 *arg0)
     arg0->mField10 = 0.5f;
     return arg0;
 }
+
+void func_001D5380(char *arg0, int arg1, f32 fparg0, f32 fparg1)
+{
+    struct Obj1D5380 {
+        char pad00[0xF0];
+        int a[6];
+        f32 b[6];
+        f32 c[6];
+    };
+    Obj1D5380 *o = (Obj1D5380 *)arg0;
+    int idx = arg1 + 3;
+    o->a[idx] = 2;
+    o->b[idx] = fparg0;
+    o->c[idx] = fparg1;
+}

@@ -718,3 +718,23 @@ void func_001F98B8(char *arg0)
     func_001F8D40(arg0);
 }
 #endif
+
+extern "C" void *memset(void *, int, u32);
+void func_001FADF0(void *, int, void *, void *, f32);
+
+void func_001FB4A8(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+{
+    *(int *)(arg0 + 0) = arg3;
+    *(int *)(arg0 + 4) = arg4;
+    *(int *)(arg0 + 8) = arg5;
+    memset(arg0 + 0xE0, 0, 0x30);
+    memset(arg0 + 0x110, 0, 0x10);
+    if (arg1 != 0)
+    {
+        func_001FADF0(arg0, arg1, arg0 + 0x10, arg0 + 0x80, 1.0f);
+    }
+    if (arg2 != 0)
+    {
+        func_001FADF0(arg0, arg2, arg0 + 0x40, arg0 + 0xB0, -1.0f);
+    }
+}

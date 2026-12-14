@@ -895,3 +895,15 @@ UnkObj1F6A68 *func_001F6A68(UnkObj1F6A68 *arg0, int arg1)
     return arg0;
 }
 #endif
+
+void func_001F4700(UnkIVPObj1F48A0 *arg0, Vec3f *arg1)
+{
+    func_001F48A0((int)arg0);
+    Vec3f *v = (Vec3f *)((char *)arg0->mCore9C + 0x90);
+    f32 x = v->x + arg1->x;
+    f32 y = v->y + arg1->y;
+    f32 z = v->z + arg1->z;
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}

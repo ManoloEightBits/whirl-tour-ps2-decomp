@@ -1007,3 +1007,22 @@ void func_001F3B48(char *arg0)
         v1 = s0;
     }
 }
+
+void func_001F3908(UnkObj1F2338 *arg0, f32 fparg0)
+{
+    if (arg0->mOff98 < fparg0)
+    {
+        arg0->mOff98 = fparg0;
+        func_001F2520(arg0);
+    }
+    else
+    {
+        arg0->mOff98 = fparg0;
+        *(int *)((char *)arg0->mSub9C + 4) = 0;
+        *(int *)((char *)arg0->mSub9C + 8) = 0;
+        for (int i = *(u16 *)((char *)arg0->mSub9C + 0x5E) - 1; i >= 0; i--)
+        {
+            func_001F2520(*(UnkObj1F2338 **)(*(char **)((char *)arg0->mSub9C + 0x60) + i * 4));
+        }
+    }
+}
