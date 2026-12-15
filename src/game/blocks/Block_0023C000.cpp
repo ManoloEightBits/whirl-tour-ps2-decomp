@@ -177,3 +177,19 @@ int func_0023E250(int arg0)
     return v;
 }
 #endif
+
+int func_00239960(void *);        // 0x00239960
+void func_00239970(int);          // 0x00239970
+int func_0023BB40(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
+int func_0023C348(u32);           // 0x0023C348
+int func_0023C7C8();              // 0x0023C7C8
+void func_0023C7F8();             // 0x0023C7F8
+void func_0023C808();             // 0x0023C808
+void func_00241790(void *, int);  // 0x00241790
+extern "C" void *memcpy(void *, const void *, unsigned int); // 0x002307E0
+extern u8 data_002B69C0[];
+extern int data_002B7600;
+extern u8 data_002B7C80[];
+
+int func_0023C7C8_2(int); // 0x0023C7C8
+

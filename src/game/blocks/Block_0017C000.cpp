@@ -284,3 +284,14 @@ void func_0017F0E8(char *arg0, int arg1)
     func_0011A6E0__FPcP12UnkObj198D20i(*(void **)(arg0 + 0x1A0), arg1, &sp0);
 }
 #endif
+
+void func_00141A18__9UnkEffect(void *); // 0x00141A18
+
+void Action1B88F0__11UnkActor11A(void *);         // 0x001B88F0
+void func_0011A3E0(void *, int);                   // 0x0011A3E0
+void func_0011A590__FPv(void *);                   // 0x0011A590
+void func_001734C0(void *, void *, void *, void *, void *); // 0x001734C0
+void func_00185B78(void *, int);                   // 0x00185B78
+void func_00194F90(void *);                        // 0x00194F90
+void func_00180198(int, void *);                   // 0x00180198
+

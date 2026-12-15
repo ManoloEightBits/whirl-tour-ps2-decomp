@@ -1099,3 +1099,6 @@ struct UnkMgr20F7D0
     int mTbl170;
 };
 
+int func_0020C4F8(const char *, const char *, int); // 0x0020C4F8
+extern const u8 data_002AE741[];
+

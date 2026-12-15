@@ -214,3 +214,37 @@ int func_00233420(int arg0, int *arg1)
     arg1[1] = 0;
     return v;
 }
+
+void func_0022E760(UnkReent *); // 0x0022E760
+int func_00233598(UnkReent *, void *, int, int); // 0x00233598
+
+extern "C" int vfprintf(void *fp, int fmt, int ap)
+{
+    u8 *p = (u8 *)fp;
+    do {
+        if (*(UnkReent **)(p + 0x54) == 0)
+            *(UnkReent **)(p + 0x54) = _impure_ptr;
+        if (*(int *)((u8 *)*(UnkReent **)(p + 0x54) + 0x38) == 0)
+            func_0022E760(*(UnkReent **)(p + 0x54));
+    } while (0);
+    return func_00233598(*(UnkReent **)(p + 0x54), fp, fmt, ap);
+}
+
+int func_00237B58(int, s16, int, int); // 0x00237B58
+
+s64 func_00237B58_s64(int, s16, int, int); // 0x00237B58
+
+s64 func_002314E8(u8 *fp, int buf, int n)
+{
+    s64 r = ((s64 (*)(int, s16, int, int))func_00237B58)(*(int *)(fp + 0x54), *(s16 *)(fp + 0xE), buf, n);
+    if (r == -1)
+    {
+        *(u16 *)(fp + 0xC) &= ~0x1000;
+    }
+    else
+    {
+        *(int *)(fp + 0x50) = (int)r;
+        *(u16 *)(fp + 0xC) |= 0x1000;
+    }
+    return r;
+}

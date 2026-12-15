@@ -737,3 +737,16 @@ struct UnkObj1DBF00
     UnkVec1DBF00 mVec04;
 };
 
+struct UnkVec1DBAE0
+{
+    int mField00;
+    s16 mMemsize04;
+    s16 mN_elems06;
+    void **mElems08;
+};
+
+extern UnkVec1DBAE0 data_0027B860;
+void func_0020A0E8(void *); // 0x0020A0E8
+
+f32 func_0020B3D8(); // 0x0020B3D8
+

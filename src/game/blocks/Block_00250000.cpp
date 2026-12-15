@@ -933,3 +933,6 @@ int func_00253648(int arg0, int arg1, char *arg2, int)
     return 0;
 }
 #endif
+
+extern "C" s64 func_0022E3A8(s64, s64); // 0x0022E3A8
+

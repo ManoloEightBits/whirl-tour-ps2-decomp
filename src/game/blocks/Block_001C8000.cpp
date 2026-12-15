@@ -496,3 +496,9 @@ void IVP_Synapse_Real_Slot5_001CA660(void **arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+void func_001CA690(u8 *arg0, int arg1, s16 arg2)
+{
+    do { *(s16 *)(arg0 + 0x1A) = arg2; } while (0);
+    *(int *)(arg0 + 0x14) = arg1;
+}

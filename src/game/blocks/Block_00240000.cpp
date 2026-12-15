@@ -381,3 +381,13 @@ int func_00243E28(int arg0)
     }
     return IsHandleValid23BD30(&data_0027FD48);
 }
+
+extern "C" s64 func_00241F90(double); // 0x00241F90
+
+s64 func_00241F30(double x)
+{
+    if (x < 0.0)
+        return -func_00241F90(0.0 - x);
+    return func_00241F90(x);
+}
+

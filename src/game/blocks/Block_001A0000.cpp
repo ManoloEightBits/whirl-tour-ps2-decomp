@@ -660,3 +660,10 @@ void func_001A0B78(int arg0)
     asm("sync");
 }
 
+void func_001A0700(u8 *arg0)
+{
+    *(s16 *)(arg0 + 0xE) = 0;
+    *(s64 *)arg0 = 0;
+    *(u32 *)(arg0 + 8) = 0xFFFFFFFFU;
+    do { *(s16 *)(arg0 + 0xC) = 0; } while (0);
+}

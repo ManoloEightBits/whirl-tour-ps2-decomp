@@ -2422,3 +2422,11 @@ void *func_001BD280(ListHead1BD308 *arg0)
     return 0;
 }
 #endif
+
+int *func_001BD3C8(int **arg0)
+{
+    int *p = *arg0;
+    if (p == 0)
+        return 0;
+    return (*p != 0) ? p : 0;
+}

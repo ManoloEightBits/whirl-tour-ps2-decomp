@@ -659,3 +659,17 @@ f32 func_001EB958(char *arg0)
     return v + func_001D8CA0(*(int *)(arg0 + 0x104), arg0 + 0x60, arg0 + 0x40);
 }
 #endif
+
+void func_001EA290(u8 *arg0, int arg1)
+{
+    if (*(int *)(arg0 + 0x68) == 0)
+    {
+        if (func_001E8B50(arg0 + 0x6C, arg1) != 1)
+            *(int *)(arg0 + 0x68) = 2;
+    }
+    else
+    {
+        *(int *)(arg0 + 0x94) -= 1;
+    }
+}
+

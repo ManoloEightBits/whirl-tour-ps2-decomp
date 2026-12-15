@@ -452,6 +452,11 @@ void func_0021AF40(UnkObj218740 *arg0, f32 arg1)
 }
 
 #ifdef NON_MATCHING
+// 0x0021B008: 2 of 40 words differ (vbase vtable ptr reg swap $v0/$v1).
+struct UnkObj218740;
+void func_0021B0A8(UnkObj218740 *, f32);
+void func_0021B0E8(UnkObj218740 *, f32);
+
 UnkObj21B008 *func_0021B008(UnkObj21B008 *self, int a, UnkSrc21B008 *src)
 {
     int sub = (int)self + 0xD0;

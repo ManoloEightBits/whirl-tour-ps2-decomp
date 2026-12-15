@@ -1453,3 +1453,59 @@ void func_00182100(void *arg0, int arg1, int arg2, int arg3, f32 fparg0)
     e->c = fparg0;
 }
 #endif
+
+int func_0012CAD0(int);              // 0x0012CAD0
+void *func_001BC9D0(void *, int);    // 0x001BC9D0
+void func_001BD228(void *);          // 0x001BD228
+int func_001BDC30(int, int);         // 0x001BDC30
+void func_00182398(void *, char *);  // 0x00182398
+void func_001824F8(void);            // 0x001824F8
+extern "C" int GetSize08__15StreamReq1BFAF0(void *); // 0x001BFAF8
+extern char data_002A4C80[];
+
+void *func_00182258(int arg0, int arg1)
+{
+    u8 *p = (u8 *)MemAlloc1BD958(0x450);
+    if (p != 0)
+    {
+        *(int *)p = 0;
+        *(int *)(p + 8) = 0;
+        *(int *)(p + 0xC) = 0;
+        u8 *s3 = p + 0x14;
+        u8 *s1 = p + 0x34;
+        *(int *)(p + 0x10) = func_001BDC30(0x64, 0x420);
+        *(int *)(p + 0x14) = 0;
+        *(int *)(s3 + 0xC) = 0;
+        *(int *)(s3 + 0x10) = 0;
+        *(int *)(s3 + 4) = 0;
+        *(int *)(s3 + 8) = 0;
+        *(int *)(s3 + 0x14) = 0;
+        *(int *)(s3 + 0x18) = 0;
+        *(int *)(s3 + 0x1C) = 0;
+        strcpy((char *)s1, data_002A4C80);
+        func_00231B48((char *)s1);
+        void *req = (void *)func_001BF6E8(data_002A4C80);
+        if (req != 0)
+        {
+            *(int *)(s3 + 0xC) = GetSize08__15StreamReq1BFAF0(req);
+            func_001BFB00((int)req);
+        }
+        func_001BD228(p + 0x434);
+        *(void **)(p + 4) = func_001BC9D0((void *)func_001824F8, 0);
+        *(int *)(p + 0x440) = func_0012CAD0(0x64000);
+        do { *(int *)(p + 0x444) = func_0012CAD0(0xC800); } while (0);
+        do {
+            *(int *)(p + 0x448) = arg0;
+            *(int *)(p + 0x44C) = arg1;
+        } while (0);
+        *(void **)(*(u8 **)(p + 4) + 0xC) = (void *)func_00182398;
+        *(u8 **)(*(u8 **)(p + 4) + 0x14) = p;
+    }
+    return p;
+}
+
+void func_0011A3E0(void *, int);     // 0x0011A3E0
+f32 func_00174448(void *, void *);   // 0x00174448
+void func_00184858(void *, void *, void *); // 0x00184858
+extern "C" f32 func_002475A8(f32, f32); // 0x002475A8
+

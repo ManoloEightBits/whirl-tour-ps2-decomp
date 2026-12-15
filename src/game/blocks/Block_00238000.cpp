@@ -711,3 +711,148 @@ long func_0023AAA8(long arg0)
     return (int)res;
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x00238D38: 2 of 48 words differ (lui $a0, 0xFFFF vs addiu $a0, -1 for 0xFFFFFFFF mask).
+extern "C" double func_00238A38(void *, int *); // 0x00238A38
+
+double func_00238D38(u8 *a, u8 *b)
+{
+    union { double d; u32 L[2]; } da, db;
+    int ka, kb;
+    da.d = func_00238A38(a, &ka);
+    db.d = func_00238A38(b, &kb);
+    int k = ka - kb + 32 * (*(int *)(a + 0x10) - *(int *)(b + 0x10));
+    if (k > 0)
+        da.L[1] += k << 20;
+    else
+        db.L[1] -= k << 20;
+    return da.d / db.d;
+}
+#endif
+
+int *func_0023B870(int arg0, u8 *arg1)
+{
+    for (u8 *a1 = *(u8 **)(arg1 + 0x28); a1 != 0; a1 = *(u8 **)(a1 + 0x14))
+    {
+        for (int *v1 = *(int **)(a1 + 8); v1 != 0; v1 = *(int **)((u8 *)v1 + 0x38))
+        {
+            if (*v1 == arg0)
+                return v1;
+        }
+    }
+    return 0;
+}
+
+void func_0022E760(int);  // 0x0022E760
+int func_00236FD8(void *); // 0x00236FD8
+int func_002391A0(void *); // 0x002391A0
+
+int func_00239290(int c, u8 *fp)
+{
+    if (c == -1)
+        return -1;
+    do {
+        if (*(int *)(fp + 0x54) == 0)
+            *(int *)(fp + 0x54) = _impure_ptr;
+        if (*(int *)(*(u8 **)(fp + 0x54) + 0x38) == 0)
+            func_0022E760(*(int *)(fp + 0x54));
+    } while (0);
+    *(u16 *)(fp + 0xC) &= ~0x20;
+    if ((*(u16 *)(fp + 0xC) & 4) == 0)
+    {
+        if ((*(u16 *)(fp + 0xC) & 0x10) == 0)
+            return -1;
+        if (*(u16 *)(fp + 0xC) & 8)
+        {
+            if (func_00236FD8(fp) != 0)
+                return -1;
+            *(int *)(fp + 8) = 0;
+            *(int *)(fp + 0x18) = 0;
+            *(u16 *)(fp + 0xC) &= ~8;
+        }
+        *(u16 *)(fp + 0xC) |= 4;
+    }
+    c = (u8)c;
+    if (*(void **)(fp + 0x30) != 0)
+    {
+        if (*(int *)(fp + 4) >= *(int *)(fp + 0x34) && func_002391A0(fp) != 0)
+            return -1;
+        *--(*(u8 **)fp) = (u8)c;
+        *(int *)(fp + 4) += 1;
+        return c;
+    }
+    if (*(u8 **)(fp + 0x10) != 0 && *(u8 **)fp > *(u8 **)(fp + 0x10) && (*(u8 **)fp)[-1] == c)
+    {
+        *(u8 **)fp -= 1;
+        *(int *)(fp + 4) += 1;
+        return c;
+    }
+    *(int *)(fp + 0x3C) = *(int *)(fp + 4);
+    *(u8 **)(fp + 0x38) = *(u8 **)fp;
+    *(u8 **)(fp + 0x30) = fp + 0x40;
+    *(int *)(fp + 0x34) = 3;
+    *(u8 **)fp = fp + 0x42;
+    fp[0x42] = (u8)c;
+    *(int *)(fp + 4) = 1;
+    return c;
+}
+
+#ifdef NON_MATCHING
+// 0x00238BB8: 1 of 95 words differ (lui $a0, 0xFFFF vs addiu $a0, -1 for 0xFFFFFFFF mask).
+struct Bigint238BB8
+{
+    void *next;
+    int k;
+    int maxwds;
+    int sign;
+    int wds;
+    u32 x[2];
+};
+
+Bigint238BB8 *func_00238BB8(int ptr, double _d, int *e, int *bits)
+{
+    union { double d; u32 L[2]; } d;
+    d.d = _d;
+    Bigint238BB8 *b = (Bigint238BB8 *)func_00237E48(ptr, 1);
+    u32 *x = b->x;
+    u32 z = d.L[1] & 0xFFFFF;
+    d.L[1] &= 0x7FFFFFFF;
+    int de = (int)(d.L[1] >> 20);
+    if (de != 0)
+        z |= 0x100000;
+    u32 y = d.L[0];
+    int k, i;
+    if (y != 0)
+    {
+        k = CountTrailingZeros238208(&y);
+        if (k != 0)
+        {
+            x[0] = y | (z << (32 - k));
+            z >>= k;
+        }
+        else
+        {
+            x[0] = y;
+        }
+        i = b->wds = (x[1] = z) != 0 ? 2 : 1;
+    }
+    else
+    {
+        k = CountTrailingZeros238208(&z) + 32;
+        x[0] = z;
+        i = b->wds = 1;
+    }
+    if (de != 0)
+    {
+        *e = de - 1023 - 52 + k;
+        *bits = 53 - k;
+    }
+    else
+    {
+        *e = de - 1023 - 52 + 1 + k;
+        *bits = 32 * i - __clzsi2(x[i - 1]);
+    }
+    return b;
+}
+#endif

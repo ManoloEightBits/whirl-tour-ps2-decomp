@@ -809,3 +809,8 @@ extern "C" void __builtin_vec_delete(void *p)
     if (p != 0)
         free_ptr(p);
 }
+
+void Destroy__14UnkArray1BB0D0(int); // 0x001BB0D0
+void func_0010BD68();               // 0x0010BD68
+void func_0015F580();               // 0x0015F580
+

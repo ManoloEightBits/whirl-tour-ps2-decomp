@@ -114,3 +114,6 @@ struct UnkObj228B98
     s128_228B98 mField10;
 };
 
+typedef void (*CtorFn228E28)();
+extern CtorFn228E28 *data_0027C104;
+

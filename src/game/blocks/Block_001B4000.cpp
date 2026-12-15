@@ -1126,3 +1126,13 @@ void Mat4x4RotX1B40A0(Mat4x4f *m, f32 angle)
     m->row[3].z = 0.0f;
     m->row[3].w = 1.0f;
 }
+
+extern "C" char *strncpy(char *, const char *, unsigned int); // 0x00232C58
+extern "C" unsigned int strlen(const char *);                 // 0x00231C50
+
+void *ArrayGetElement1BB098__FPvi(void *, int); // 0x001BB098
+int GetCount__14UnkArray1BB0D0(void *);         // 0x001BB0D0
+extern "C" char *func_002320C8(const char *, const char *); // 0x002320C8
+extern "C" char *strncpy(char *, const char *, unsigned int); // 0x00232C58
+extern u8 data_002AE741[];
+

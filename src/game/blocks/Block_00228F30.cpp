@@ -415,3 +415,21 @@ void func_0022AD88(int arg0, int arg1, int arg2)
     p[6] = *head;
     *head = (int)p;
 }
+
+s64 *func_00229628(u16, int *, int); // 0x00229628
+void *func_0022CC08(int);            // 0x0022CC08
+
+void func_0022A028(double *, UnkFloatInfo22B458 *); // 0x0022A028
+void UnpackFloat22B458_ext(u32 *, UnkFloatInfo22B458 *); // 0x0022B458
+int func_0022B348(UnkFloatInfo22B458 *);              // 0x0022B348
+
+double func_0022AB30(double x)
+{
+    struct { UnkFloatInfo22B458 a; int pad[2]; } sp0;
+    func_0022A028(&x, &sp0.a);
+    sp0.a.mSign04 = (sp0.a.mSign04 == 0);
+    return ((double (*)(int *))PackDouble229EF8)((int *)&sp0.a);
+}
+
+typedef int (*UnkCmp2294E0)(void *, int, int);
+

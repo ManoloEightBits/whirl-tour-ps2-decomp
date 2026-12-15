@@ -987,3 +987,23 @@ void func_001DCE58(char *arg0, int arg1)
         v->mElems04[i]->Slot1(arg1);
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001DCDE0: 6 of 29 words differ (prologue $s1/$v1 scheduling).
+struct UnkSub1DCDE0
+{
+    virtual void Slot0(int *p) {}
+};
+
+void func_001DCDE0(u8 *arg0)
+{
+    int sp0 = (int)arg0;
+    u8 *v = arg0 + 0xDC;
+    int i = *(u16 *)(v + 2) - 1;
+    for (; i >= 0; i--)
+    {
+        UnkSub1DCDE0 *o = (*(UnkSub1DCDE0 ***)(v + 4))[i];
+        o->Slot0(&sp0);
+    }
+}
+#endif

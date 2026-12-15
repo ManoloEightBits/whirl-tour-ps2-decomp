@@ -199,3 +199,4 @@ void func_0022C370(UnkNode22C370 *arg0, UnkArr22C370 *arg1, u32 *arg2, u32 *arg3
     *arg2 = minAddr;
     *arg3 = maxAddr;
 }
+

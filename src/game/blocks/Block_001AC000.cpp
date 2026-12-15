@@ -1177,3 +1177,18 @@ void func_001ACC10(UnkObj1ACC10 *arg0, char **arg1, int *arg2, char **arg3, int 
         }
     }
 }
+
+UnkCurveFn func_001C47D8(int); // 0x001C47D8
+UnkCurveFn func_001C47F8(int); // 0x001C47F8
+void func_001B4F38(int, int, int, f32); // 0x001B4F38
+
+f32 func_001AF508(u8 *arg0, u16 *arg1, int arg2, f32 arg3)
+{
+    f32 sp4;
+    int sp8;
+    int spC;
+    *arg1 = func_001AD8E8(arg0, *arg1, (int)&arg3, &sp4, &sp8, &spC);
+    func_001B4F38(arg2, sp8 + 0x28, spC + 0x28, sp4);
+    return sp4;
+}
+

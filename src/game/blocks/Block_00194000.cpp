@@ -1320,3 +1320,33 @@ struct UnkObj195810
     int mField17C;
 };
 
+struct UnkSub197200
+{
+    int mField00;
+    int mCount04;
+};
+
+struct UnkObj197200
+{
+    int mField00;
+    int mField04;
+    UnkSub197200 *mSub08;
+};
+
+void func_001AC2F8(void *); // 0x001AC2F8
+
+void func_00197200(UnkObj197200 *arg0)
+{
+    if (arg0->mSub08 != 0)
+    {
+        for (int i = 0; i < arg0->mSub08->mCount04; i++)
+        {
+            int tex = (i << 8) | 0xFACC0000;
+            glDeleteTextures(1, &tex);
+        }
+        glTexParameteri(0xDE1, 0x2802, 0x2901);
+        glTexParameteri(0xDE1, 0x2803, 0x2901);
+        func_001AC2F8(arg0->mSub08);
+    }
+    MemFree1BD978(arg0);
+}

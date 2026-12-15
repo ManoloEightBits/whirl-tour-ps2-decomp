@@ -1015,3 +1015,13 @@ void func_001B3158(Vec3f *arg0, Vec3f *arg1, f32 *arg2)
     arg0->z = z;
     arg0->y = y;
 }
+
+void func_001B0550(UnkCmd1B05C8 *arg0, int arg1)
+{
+    AppendCmd1B05C8(arg0, 2, &arg1, 4);
+}
+
+void func_001B0DE0(UnkCmd1B05C8 *arg0, int arg1)
+{
+    AppendCmd1B05C8(arg0, 1, &arg1, 4);
+}

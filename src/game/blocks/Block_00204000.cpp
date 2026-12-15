@@ -495,15 +495,14 @@ f32 func_00207620(const f32 *arg0, const f32 *arg1)
     return arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3] * arg1[3];
 }
 
-#ifdef NON_MATCHING
-// 0x002076D0: 2 of 57 words differ (+0x03c add.s/mul.s reg order).
 void func_002076D0(IVP_U_Quat_2076D0 *q, int its)
 {
     f32 x = q->x;
     f32 y = q->y;
     f32 z = q->z;
     f32 w = q->w;
-    f32 h = (x * x + y * y + z * z + w * w) * 0.5f;
+    f32 h = x * x + y * y + z * z + w * w;
+    h *= 0.5f;
     f32 r = 1.5f - h;
     if (its >= 2)
         r += 0.5f - r * r * h;
@@ -520,7 +519,6 @@ void func_002076D0(IVP_U_Quat_2076D0 *q, int its)
     q->z = z * r;
     q->w = w * r;
 }
-#endif
 
 void func_002077B8(IVP_U_Quat_2077B8 *dst, IVP_U_Quat_2077B8 *src)
 {
@@ -879,3 +877,71 @@ f32 func_002078D8(f32 arg0)
     return 0.0f;
 }
 
+struct Mat16_207140 { f32 m[16]; };
+
+void func_002072A8(Vec3f *dst, Vec3f *a, Vec3f *b)
+{
+    f32 x = a->x * b->x;
+    f32 y = a->y * b->y;
+    f32 z = a->z * b->z;
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+}
+
+int func_00207918(int arg0)
+{
+    if (arg0 < 0)
+        return -((-arg0) >> 1);
+    return arg0 >> 1;
+}
+
+void func_002072E0(Vec3f *dst, Vec3f *a, Vec3f *b)
+{
+    f32 x = a->x + b->x;
+    f32 y = a->y + b->y;
+    f32 z = a->z + b->z;
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+}
+
+void func_00207318(Vec3f *dst, Vec3f *a, Vec3f *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+}
+
+void func_00207830(Vec3f *dst, Vec3f *b)
+{
+    f32 x = dst->x - b->x;
+    f32 y = dst->y - b->y;
+    f32 z = dst->z - b->z;
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+}
+
+void func_00207868(Vec3f *dst, Vec3f *b)
+{
+    f32 x = dst->x + b->x;
+    f32 y = dst->y + b->y;
+    f32 z = dst->z + b->z;
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+}
+
+void func_00207258(Vec3f *dst, Vec3f *a)
+{
+    f32 x = -a->x;
+    f32 y = -a->y;
+    f32 z = -a->z;
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+}

@@ -264,3 +264,4 @@ void func_00244B58()
         func_0023B2A0(&data_002AFB40);
     func_00244BF8(0, 0, 0, 8, data_002B8ED8);
 }
+

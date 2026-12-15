@@ -513,8 +513,7 @@ struct UnkObj14EE98
     UnkNode14EE98 *mArrA0;  // 0xA0
 };
 
-#ifdef NON_MATCHING
-// 0x0014EE98: 1/62 diffs — beqz offset on mPhys68 (+4 vs +3).
+// 0x0014EE98
 void func_0014EE98(UnkObj14EE98 *arg0)
 {
     int count = 1;
@@ -531,10 +530,10 @@ void func_0014EE98(UnkObj14EE98 *arg0)
                     if (!(n->mFlags04 & 0x40) && n->mField54 < -100.0f)
                     {
                         if (n->mPhys68 != 0)
-                        {
                             PhysicsRelease1F3A70(n->mPhys68);
+                        do {
                             n->mPhys68 = 0;
-                        }
+                        } while (0);
                         n->mFlags04 |= 0x40;
                     }
                     n = n->mNext74;
@@ -547,7 +546,6 @@ void func_0014EE98(UnkObj14EE98 *arg0)
         count--;
     } while (count != -1);
 }
-#endif
 
 void func_00170508(void *, f32, f32, f32, f32);  // 0x00170508
 void ArrayPushBack1BB250(int, int *);                  // 0x001BB250

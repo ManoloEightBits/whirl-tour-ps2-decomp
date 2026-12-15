@@ -257,3 +257,9 @@ void func_00254D90(UnkFile254D90 *arg0, int arg1, int arg2)
     func_00254E08(arg0->mReent54, arg0, arg1, arg2);
 }
 #endif
+
+extern u8 data_002809F6;
+extern char data_002B0B40[];
+extern u8 data_002809F3;
+extern char data_002B0B28[];
+
