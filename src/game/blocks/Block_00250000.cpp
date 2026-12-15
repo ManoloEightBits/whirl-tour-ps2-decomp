@@ -671,3 +671,54 @@ void func_00250270()
         }
     }
 }
+
+int func_00253890(int port, int slot, int mode)
+{
+    data_002BB280[3] = mode;
+    data_002BB280[0] = 0xA;
+    data_002BB280[1] = port;
+    data_002BB280[2] = slot;
+    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+        return 0;
+    if (data_002BB280[4] == 1)
+        func_00253128(port, slot, 2);
+    return data_002BB280[4];
+}
+
+#ifdef NON_MATCHING
+// 0x002537D8: 27 of 46 words differ
+int func_002537D8(int port, int slot)
+{
+    if (data_002BAF90[port][slot].mField10 != 0)
+    {
+        UnkPadData253218 *p = func_00252F48(port, slot);
+        if (p->mField72 == 1)
+        {
+            if (p->mField64 >= 2 && *((u8 *)p + 0x66) >= 2)
+            {
+                u8 *b = (u8 *)p;
+                return (s64)b[0x79] + ((s64)b[0x7C] << 24) + (((s64)b[0x7B] << 16) + ((s64)b[0x7A] << 8));
+            }
+            return 0;
+        }
+        return 0;
+    }
+    return 0;
+}
+#endif
+
+int func_00250580(int); // 0x00250580
+
+void func_00250938()
+{
+    func_00250270();
+    int bits = -(*(volatile int *)0x10002020 & 7) & 7;
+    if (bits != 0)
+    {
+        func_002506B8(bits);
+    }
+    while (func_00250580(0x18) != 1)
+    {
+        func_002506B8(8);
+    }
+}

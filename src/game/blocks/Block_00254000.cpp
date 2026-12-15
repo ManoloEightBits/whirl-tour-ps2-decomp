@@ -136,3 +136,23 @@ char *func_00254260()
     }
     return data_002809F8;
 }
+
+void func_00255CC0(int); // 0x00255CC0
+void func_00255C58(int); // 0x00255C58
+
+void func_00255D28(int *arg0)
+{
+    func_00255CC0(1);
+    arg0[0] = *(volatile int *)0x1000B410;
+    arg0[1] = *(volatile int *)0x1000B430;
+    arg0[2] = *(volatile int *)0x1000B420;
+    arg0[3] = *(volatile int *)0x1000B400;
+    while (*(volatile int *)0x10002010 & 0xF0)
+        ;
+    func_00255C58(0);
+    arg0[4] = *(volatile int *)0x1000B010;
+    arg0[5] = *(volatile int *)0x1000B020;
+    arg0[6] = *(volatile int *)0x1000B000;
+    arg0[7] = *(volatile int *)0x10002020;
+    arg0[8] = *(volatile int *)0x10002010;
+}
