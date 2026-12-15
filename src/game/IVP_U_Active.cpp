@@ -694,6 +694,33 @@ struct ActivePrintPulse
     int mField38;
 };
 
+struct ActivePrintSine
+{
+    char pad_00[0x24];
+    ActivePrintNode *mChild24;
+    f32 mFreq28;
+    f32 mAmp2C;
+    f32 mNull30;
+    f32 mTs34;
+};
+
+struct ActivePrintSquare
+{
+    char pad_00[0x24];
+    ActivePrintNode *mChild24;
+    f32 mFreq28;
+    f32 mLow2C;
+    f32 mHigh30;
+};
+
+struct ActivePrintLimit
+{
+    char pad_00[0x24];
+    ActivePrintNode *mChild24;
+    f32 mMin28;
+    f32 mMax2C;
+};
+
 struct ActivePrintAddMult
 {
     char pad_00[0x24];
@@ -714,6 +741,30 @@ struct ActivePrint3Op
 int PrintActivePulse203E28(ActivePrintPulse *arg0)
 {
     printf("Pulse[F %g, L %g, H %g, %d:%d](", (double)arg0->mFreq28, (double)arg0->mLow2C, (double)arg0->mHigh30, arg0->mField34, arg0->mField38);
+    arg0->mChild24->Print();
+    printf(")");
+    return 0;
+}
+
+int PrintActiveSine203888(ActivePrintSine *arg0)
+{
+    printf("Sine[F %g, A %g, N %g, ts %g](", (double)arg0->mFreq28, (double)arg0->mAmp2C, (double)arg0->mNull30, (double)arg0->mTs34);
+    arg0->mChild24->Print();
+    printf(")");
+    return 0;
+}
+
+int PrintActiveSquare203B38(ActivePrintSquare *arg0)
+{
+    printf("Square[F %g, L %g, H %g](", (double)arg0->mFreq28, (double)arg0->mLow2C, (double)arg0->mHigh30);
+    arg0->mChild24->Print();
+    printf(")");
+    return 0;
+}
+
+int PrintActiveLimit204748(ActivePrintLimit *arg0)
+{
+    printf("Limit[%g, %g](", (double)arg0->mMin28, (double)arg0->mMax2C);
     arg0->mChild24->Print();
     printf(")");
     return 0;
@@ -997,3 +1048,71 @@ IVP_U_Active_Int *IVP_U_Active_Value_Manager_Slot10_002028A8(char *arg0, const c
 }
 #endif
 
+struct UnkMgr203540
+{
+    char pad00[0x24];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7(void *);
+    virtual void Slot8(void *);
+};
+
+struct UnkDelayed203540
+{
+    virtual void Slot1();
+};
+
+void IVP_U_Active_Terminal_Double::Slot3_00203540(f32 val, int delayed)
+{
+    int t = data_0027B888 + 1;
+    *(f32 *)&mInline14[2] = val;
+    data_0027B888 = t;
+    if (delayed != 0 && mInline14[0] != 0)
+    {
+        ((UnkMgr203540 *)mInline14[0])->Slot7((IVP_U_Active_Float_Delayed *)this);
+    }
+    else
+    {
+        ((UnkDelayed203540 *)(IVP_U_Active_Float_Delayed *)this)->Slot1();
+    }
+}
+
+void IVP_U_Active_Terminal_Int::Slot3_002035D8(int val, int delayed)
+{
+    int t = data_0027B888 + 1;
+    mInline14[2] = val;
+    data_0027B888 = t;
+    if (delayed != 0 && mInline14[0] != 0)
+    {
+        ((UnkMgr203540 *)mInline14[0])->Slot8((IVP_U_Active_Int_Delayed *)this);
+    }
+    else
+    {
+        ((UnkDelayed203540 *)(IVP_U_Active_Int_Delayed *)this)->Slot1();
+    }
+}
+
+struct IVP_U_Float_Time202730
+{
+    f32 hi;
+    f32 lo;
+};
+
+static inline f32 GetTime202730(char *env)
+{
+    IVP_U_Float_Time202730 t = *(IVP_U_Float_Time202730 *)(env + 0x104);
+    return t.hi + t.lo;
+}
+
+void IVP_U_Active_Value_Manager::Slot11(char *env)
+{
+    if (mSub1C != 0)
+    {
+        ((IVP_U_Active_Terminal_Double *)mSub1C)->Slot3_00203540(GetTime202730(env), 0);
+    }
+    Slot9();
+}

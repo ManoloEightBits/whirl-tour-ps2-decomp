@@ -35,9 +35,9 @@ public:
     virtual void ChangeMaxForce(int, f32);       // slot 15: 0x00228468
     virtual void ChangeRotationAxes_Slot16();    // 0x00228488
     virtual void ChangeRotationAxes_Slot17();    // 0x002284A8
-    virtual void FixRotationAxis();              // slot 18: 0x002284C8
-    virtual void FreeRotationAxis();             // slot 19: 0x002284E8
-    virtual void LimitRotationAxis();            // slot 20: 0x00228508
+    virtual void FixRotationAxis(int);           // slot 18: 0x002284C8
+    virtual void FreeRotationAxis(int);          // slot 19: 0x002284E8
+    virtual void LimitRotationAxis(int, f32, f32); // slot 20: 0x00228508
     virtual void ChangeMaxTorque(int, f32);      // slot 21: 0x00228528
     virtual void Reposition_Slot22();            // 0x00228548
     virtual void Reposition_Slot23();            // 0x00228568
@@ -56,7 +56,7 @@ class IVP_Constraint_Local : public IVP_Constraint
 public:
     char mPad14[0x10];          // 0x14
     int mFlags24[3];            // 0x24: one flag per translation axis (set by FixTranslationAxis)
-    char mPad30[0x0C];          // 0x30
+    int mRotFlags30[3];         // 0x30: one flag per rotation axis (set by FixRotationAxis)
     f32 mTransMin3C[3];         // 0x3C
     char mPad48[0x0C];          // 0x48
     f32 mTransMax54[3];         // 0x54
@@ -85,9 +85,9 @@ public:
     virtual void ChangeMaxForce(int, f32);           // slot 15: 0x0021F260
     virtual void ChangeRotationAxes_Slot16();        // 0x0021EAE8 (not matched)
     virtual void ChangeRotationAxes_Slot17();        // 0x0021ECA8 (not matched)
-    virtual void FixRotationAxis();                  // slot 18: 0x0021F300 (not matched)
-    virtual void FreeRotationAxis();                 // slot 19: 0x0021F368 (not matched)
-    virtual void LimitRotationAxis();                // slot 20: 0x0021F3D0 (not matched)
+    virtual void FixRotationAxis(int);               // slot 18: 0x0021F300
+    virtual void FreeRotationAxis(int);              // slot 19: 0x0021F368
+    virtual void LimitRotationAxis(int, f32, f32);   // slot 20: 0x0021F3D0
     virtual void ChangeMaxTorque(int, f32);          // slot 21: 0x0021F460
     virtual void Reposition_Slot22();                // 0x0021F500 (not matched)
     virtual void Reposition_Slot23();                // 0x0021F5C0 (not matched)

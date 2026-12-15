@@ -195,3 +195,92 @@ void IVP_Friction_System::do_simulation_controller(void *event, void *cores)
     }
 }
 #endif
+
+struct UnkPair1E28F8
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mArr04;
+    char pad08[0x28];
+    void *mCore30;
+    void *mCore34;
+};
+
+struct UnkSys1E28F8_Base
+{
+    virtual void Slot1();
+    virtual f32 Slot2();
+    virtual void *Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual int Slot6();
+    virtual ~UnkSys1E28F8_Base();
+};
+
+struct UnkSys1E28F8_Vt : UnkSys1E28F8_Base
+{
+    char pad04[0x30];
+    u16 mCap34;
+    u16 mCount36;
+    UnkPair1E28F8 **mArr38;
+    s16 mField3C;
+    s16 mField3E;
+};
+
+extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(void *, void *);
+
+void IVP_Friction_Sys_Static::core_is_going_to_be_deleted_event(void *core)
+{
+    for (int i = (*(UnkSys1E28F8_Vt **)((char *)this + 4))->mCount36 - 1; i >= 0; i--)
+    {
+        UnkPair1E28F8 *p = (*(UnkSys1E28F8_Vt **)((char *)this + 4))->mArr38[i];
+        if (p->mCore30 == core || p->mCore34 == core)
+        {
+            for (int j = p->mCount02 - 1; j >= 0; j--)
+            {
+                func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(*(void **)((char *)this + 4), p->mArr04[j]);
+            }
+        }
+    }
+    UnkSys1E28F8_Vt *sys2 = *(UnkSys1E28F8_Vt **)((char *)this + 4);
+    if (sys2->mField3E == 0 && sys2 != 0)
+    {
+        delete sys2;
+    }
+}
+
+struct UnkVec1E1EE8
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkPair1E28F8 **mArr04;
+};
+
+extern "C" void func_001F1CD0(void *, IVP_U_Float_Time222738);
+
+#ifdef NON_MATCHING
+// 13/45 diffs in prologue: addiu $a0, $a0, 0x34 hoisted before sq $s3 in game
+void IVP_Friction_System::reset_time(IVP_U_Float_Time222738 dt)
+{
+    int i = ((UnkVec1E1EE8 *)((char *)this + 0x34))->mCount02 - 1;
+    if (i >= 0)
+    {
+        UnkVec1E1EE8 *v = (UnkVec1E1EE8 *)((char *)this + 0x34);
+        do
+        {
+            UnkPair1E28F8 *p = v->mArr04[i];
+            int j = p->mCount02 - 1;
+            if (j >= 0)
+            {
+                do
+                {
+                    void *obj = p->mArr04[j];
+                    func_001F1CD0(obj, dt);
+                    j--;
+                } while (j >= 0);
+            }
+            i--;
+        } while (i >= 0);
+    }
+}
+#endif

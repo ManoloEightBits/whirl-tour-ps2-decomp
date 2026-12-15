@@ -222,22 +222,6 @@ void Nop21EF28()
 
 }
 
-#ifdef NON_MATCHING
-// NON_MATCHING 7/36: the slot pointer is copied into $v1/$a1/$v0 for the three stores and the constant 2 shares $a2 with the call argument; a typed slot struct and a mode local did not reproduce it.
-void func_0021F3D0(UnkObj21F3D0 *a, int i, float x, float y)
-{
-    if (a->mFieldC0 != 0)
-        func_001F48A0(a->mFieldC0);
-    else
-        func_001F48A0(a->mField110);
-    char *v = (char *)a + (i + 3) * 4;
-    *(int *)(v + 0x24) = 2;
-    *(float *)(v + 0x3C) = x;
-    *(float *)(v + 0x54) = y;
-    func_0021C7D0(a, v, 2);
-}
-#endif
-
 struct UnkObj21C170
 {
     char pad00[0xA8];

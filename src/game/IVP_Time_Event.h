@@ -60,6 +60,7 @@ public:
 class IVP_Time_Event_D : public IVP_Time_Event
 {
 public:
+    int mField08; // 0x08
     virtual void Slot1_001FBBC8(IVP_Time_Event_Env *env); // slot 1: 0x001DD7C8
 };
 

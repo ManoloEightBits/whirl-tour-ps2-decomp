@@ -78,3 +78,21 @@ void IVP_Anomaly_Limits::SetField08(int v)
 {
     mField08 = v;
 }
+
+extern "C" f32 sqrtf(f32);
+
+void IVP_Anomaly_Manager::Slot1_001FCF58(IVP_Anomaly_Limits *limits, IVP_Anomaly_Object *obj, IVP_U_Float_Point *v)
+{
+    f32 scale = (limits->mField04 * 0.99f) / sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    v->x *= scale;
+    v->y *= scale;
+    v->z *= scale;
+}
+
+void IVP_Anomaly_Manager::Slot2_001FCFB0(IVP_Anomaly_Limits *limits, IVP_Anomaly_Object *obj, IVP_U_Float_Point *v)
+{
+    f32 scale = (limits->mField0C * obj->mSub0C->mFieldB0 * 0.9f) / sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    v->x *= scale;
+    v->y *= scale;
+    v->z *= scale;
+}

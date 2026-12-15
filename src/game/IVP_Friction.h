@@ -19,7 +19,7 @@ public:
     virtual void core_is_going_to_be_deleted_event(void *core);            // slot 1: 0x001E27F8
     virtual f32 get_minimum_simulation_frequency();                        // slot 2: 0x001E2650
     virtual void *get_associated_controlled_cores();                       // slot 3: 0x001E2660
-    virtual void reset_time();                                             // slot 4: 0x001E1EE8
+    virtual void reset_time(IVP_U_Float_Time222738 dt);                // slot 4: 0x001E1EE8
     virtual void do_simulation_controller(void *event, void *cores);       // slot 5: 0x001E13F8
     virtual int get_controller_priority();                                 // slot 6: 0x001F7378
     virtual ~IVP_Friction_System();                                        // slot 7: 0x001F6AE8

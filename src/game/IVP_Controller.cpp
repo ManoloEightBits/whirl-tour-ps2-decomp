@@ -12,7 +12,7 @@ f32 IVP_Controller::get_minimum_simulation_frequency()
     return 1.0f;
 }
 
-void IVP_Controller::reset_time()
+void IVP_Controller::reset_time(IVP_U_Float_Time222738)
 {
 }
 

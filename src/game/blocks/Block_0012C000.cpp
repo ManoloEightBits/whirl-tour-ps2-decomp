@@ -1267,3 +1267,25 @@ void func_0012F7F8(f32 *m, const Vec3f *arg1, const Vec3f *arg2)
     m[14] = arg2->z;
     m[15] = 1.0f;
 }
+
+struct UnkObj12CCB0
+{
+    char pad00[8];
+    int mArr08[0x23];
+};
+
+extern "C" int func_0012CCB0__10AI_VehiclePv(UnkObj12CCB0 *arg0, int arg1)
+{
+    for (int i = 0; i < 0x23; i++)
+    {
+        if (arg0->mArr08[i] != 0)
+        {
+            int *res = func_001BEE68(arg0->mArr08[i], arg1, 0);
+            if (res != 0)
+            {
+                return *res;
+            }
+        }
+    }
+    return 0;
+}

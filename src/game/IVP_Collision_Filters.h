@@ -17,7 +17,7 @@ struct IVP_Small_Vec
 };
 
 // Hash of the object pairs an IVP_Collision_Filter_Exclusive_Pair excludes (0x10 bytes).
-class IVP_CFEP_Hash : public IVP_VHash
+class IVP_CFEP_Hash : protected IVP_VHash
 {
 public:
     // inline here: the exclusive pair's constructor expands it (the out-of-line copy at 0x001C67A0 is the

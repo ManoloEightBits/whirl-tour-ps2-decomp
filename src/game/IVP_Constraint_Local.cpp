@@ -6,6 +6,7 @@
 extern "C" void *__builtin_new(u32);
 void func_001F48A0(int); // 0x001F48A0
 void func_0021C640(void *); // 0x0021C640
+extern "C" void func_0021C7D0__FPvT0i(void *); // 0x0021C7D0
 void func_001F3E90(int, void *); // 0x001F3E90
 void func_002090B0(void *); // 0x002090B0
 void func_00209800(void *, int, void *); // 0x00209800
@@ -201,4 +202,39 @@ void IVP_Constraint_Local::ChangeMaxTorque(int arg1, f32 val)
     b->mField24[2] = arg1;
     b->mField24[1] = arg1;
     b->mField24[0] = arg1;
+}
+
+void IVP_Constraint_Local::FixRotationAxis(int idx)
+{
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    mFlags24[idx + 3] = 1;
+    func_0021C7D0__FPvT0i(this);
+}
+
+void IVP_Constraint_Local::FreeRotationAxis(int idx)
+{
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    mFlags24[idx + 3] = 0;
+    func_0021C7D0__FPvT0i(this);
+}
+
+void IVP_Constraint_Local::LimitRotationAxis(int idx, f32 minVal, f32 maxVal)
+{
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    mFlags24[idx + 3] = 2;
+    mTransMin3C[idx + 3] = minVal;
+    mTransMax54[idx + 3] = maxVal;
+    func_0021C7D0__FPvT0i(this);
 }

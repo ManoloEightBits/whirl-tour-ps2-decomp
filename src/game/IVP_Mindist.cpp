@@ -13,8 +13,8 @@ struct UnkIn1D0988 { char pad00[0x20]; UnkVirt1D0988 *mField20; };
 
 void IVP_Mindist::Slot6()
 {
-    UnkMid1D0988 *m = (UnkMid1D0988 *)mField28;
-    m->mField14->mField20->Slot2(this, m, mField44);
+    UnkMid1D0988 *m = (UnkMid1D0988 *)mSynapses[0].mOwner10;
+    m->mField14->mField20->Slot2(this, m, mSynapses[1].mOwner10);
 }
 
 struct UnkObj209EB8;
@@ -79,3 +79,56 @@ void IVP_Mindist::Slot8()
     a4->mField10--;
     func_0020A250((UnkObj209EB8 *)a4);
 }
+
+struct UnkSyn1CAF08
+{
+    char pad00[0x08];
+    UnkSyn1CAF08 *mNext08; // 0x08
+    UnkSyn1CAF08 *mPrev0C; // 0x0C
+    struct { char pad00[0x24]; UnkSyn1CAF08 *mHead24; } *mOwner10; // 0x10
+};
+
+struct UnkArg1CAF08
+{
+    char pad00[0x14];
+    IVP_Mindist *mHead14; // 0x14
+};
+
+extern "C" void func_001C9B90__FPvT0(void *, void *);
+
+#ifdef NON_MATCHING
+// 41/51 diffs (1 real diff at +0x028: lui vs ori for 64-bit bitfield mask 0xFFC3FFFFFFFFFFFF)
+void IVP_Mindist::Slot7(void *arg1)
+{
+    func_001C9B90__FPvT0(arg1, this);
+    *(u64 *)((char *)this + 0x10) = (*(u64 *)((char *)this + 0x10) & 0xFFC3FFFFFFFFFFFFULL) | (0x8000ULL << 36);
+    IVP_Mindist *head = ((UnkArg1CAF08 *)arg1)->mHead14;
+    *(IVP_Mindist **)((char *)this + 0x78) = 0;
+    *(IVP_Mindist **)((char *)this + 0x74) = head;
+    if (head != 0)
+    {
+        *(IVP_Mindist **)((char *)head + 0x78) = this;
+    }
+    ((UnkArg1CAF08 *)arg1)->mHead14 = this;
+
+    UnkSyn1CAF08 *s0 = (UnkSyn1CAF08 *)((char *)this + 0x18);
+    UnkSyn1CAF08 *h0 = s0->mOwner10->mHead24;
+    s0->mNext08 = h0;
+    if (h0 != 0)
+    {
+        h0->mPrev0C = s0;
+    }
+    s0->mPrev0C = 0;
+    s0->mOwner10->mHead24 = s0;
+
+    UnkSyn1CAF08 *s1 = (UnkSyn1CAF08 *)((char *)this + 0x34);
+    UnkSyn1CAF08 *h1 = s1->mOwner10->mHead24;
+    s1->mNext08 = h1;
+    if (h1 != 0)
+    {
+        h1->mPrev0C = s1;
+    }
+    s1->mPrev0C = 0;
+    s1->mOwner10->mHead24 = s1;
+}
+#endif

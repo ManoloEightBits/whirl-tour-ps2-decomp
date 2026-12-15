@@ -71,7 +71,7 @@ public:
     void Dtor201D58(int flags);             // 0x00201D58
     virtual ~IVP_U_Active_Terminal_Double(); // slot 1: 0x00201D58
     virtual int PrintTypeName();            // slot 2: 0x002035B0
-    virtual void Slot3_00203540();          // slot 3
+    virtual void Slot3_00203540(f32 val, int delayed); // slot 3
 };
 
 class IVP_U_Active_Terminal_Int : public IVP_U_Active_Int, public IVP_U_Active_Int_Delayed
@@ -81,7 +81,7 @@ public:
     void Dtor201E08(int flags);             // 0x00201E08
     virtual ~IVP_U_Active_Terminal_Int();   // slot 1: 0x00201E08
     virtual int PrintTypeName();            // slot 2: 0x00203648
-    virtual void Slot3_002035D8();          // slot 3
+    virtual void Slot3_002035D8(int val, int delayed); // slot 3
 };
 
 // Hash table from an active value's name to the value (vtable 0x002AC3B0, an IVP_VHash with string keys).
@@ -93,15 +93,25 @@ public:
     virtual ~IVP_Active_Value_Hash();            // slot 2: 0x00202050 (not matched)
 };
 
-// Owner of the active values (vtable 0x002AC750, 15 slots: only the first two are declared).
+// Owner of the active values (vtable 0x002AC750, 15 slots).
 class IVP_U_Active_Value_Manager
 {
 public:
     int mField00;       // 0x00
-    char mPad04[0x20];
+    char mPad04[0x18];
+    IVP_U_Active_Float *mSub1C; // 0x1C
+    char mPad20[0x4];
     virtual ~IVP_U_Active_Value_Manager(); // slot 1: 0x001FF1B0 (not matched)
     virtual void Slot2();                  // slot 2: 0x00201A70, deletes the manager when mField00 is set
     virtual void Slot3(IVP_U_Active_Float *); // slot 3
+    virtual void Slot4() = 0;              // slot 4
+    virtual void Slot5() = 0;              // slot 5
+    virtual void Slot6() = 0;              // slot 6
+    virtual void Slot7() = 0;              // slot 7
+    virtual void Slot8() = 0;              // slot 8
+    virtual void Slot9() = 0;              // slot 9
+    virtual void Slot10() = 0;             // slot 10
+    virtual void Slot11(char *env);        // slot 11: 0x00202730
 };
 
 #endif

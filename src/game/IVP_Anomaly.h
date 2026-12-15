@@ -12,22 +12,27 @@ struct IVP_Anomaly_Core
 {
     char pad00[0xAC];
     f32 mFieldAC;         // 0xAC
-    char padB0[0x10];
+    f32 mFieldB0;         // 0xB0
+    char padB4[0xC];
     IVP_U_Float_Point mVecC0; // 0xC0
 };
 
 struct IVP_Anomaly_Object
 {
-    char pad00[0x14];
+    char pad00[0xC];
+    IVP_Anomaly_Core *mSub0C;  // 0x0C
+    char pad10[0x4];
     IVP_Anomaly_Core *mCore14; // 0x14
 };
+
+class IVP_Anomaly_Limits;
 
 class IVP_Anomaly_Manager
 {
 public:
     int mField00; // 0x00
-    virtual void Slot1_001FCF58();                       // slot 1: 0x001FCF58
-    virtual void Slot2_001FCFB0();                       // slot 2: 0x001FCFB0
+    virtual void Slot1_001FCF58(IVP_Anomaly_Limits *limits, IVP_Anomaly_Object *obj, IVP_U_Float_Point *v); // slot 1: 0x001FCF58
+    virtual void Slot2_001FCFB0(IVP_Anomaly_Limits *limits, IVP_Anomaly_Object *obj, IVP_U_Float_Point *v); // slot 2: 0x001FCFB0
     virtual void Slot3_001FC9F8();                       // slot 3: 0x001FC9F8
     virtual int Slot4_001FD048();                        // slot 4: 0x001FD048
     virtual void Slot5_001FCF18();                       // slot 5: 0x001FCF18

@@ -61,7 +61,7 @@ public:
     void Dtor222658(int flags);                                        // 0x00222658: the deleting destructor
 
     virtual ~IVP_Controller_Golem();                                   // slot 7: 0x00222658
-    virtual void reset_time();                                         // slot 4: 0x00222738 (not matched yet)
+    virtual void reset_time(IVP_U_Float_Time222738 dt);                // slot 4: 0x00222738
     virtual void do_simulation_controller(void *event, void *cores);   // slot 5: 0x00221C30 (not matched yet)
     virtual void Slot8() = 0;                                          // slot 8
 };

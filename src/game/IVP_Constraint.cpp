@@ -126,17 +126,17 @@ void IVP_Constraint::ChangeRotationAxes_Slot17()
     printf("You are changing the rotation axes of a constraint which does not exist.\n");
 }
 
-void IVP_Constraint::FixRotationAxis()
+void IVP_Constraint::FixRotationAxis(int)
 {
     printf("You are fixing a rotation axis of a constraint which does not exist.\n");
 }
 
-void IVP_Constraint::FreeRotationAxis()
+void IVP_Constraint::FreeRotationAxis(int)
 {
     printf("You are freeing a rotation axis of a constraint which does not exist.\n");
 }
 
-void IVP_Constraint::LimitRotationAxis()
+void IVP_Constraint::LimitRotationAxis(int, f32, f32)
 {
     printf("You are limiting a rotation axis of a constraint which does not exist.\n");
 }

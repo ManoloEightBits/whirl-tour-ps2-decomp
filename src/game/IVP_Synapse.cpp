@@ -118,3 +118,21 @@ IVP_Synapse_OO::~IVP_Synapse_OO()
 {
     func_0020B298(mField08 + 0x64, mField00);
 }
+
+extern "C" int printf(const char *, ...);
+
+void IVP_Synapse_Real::Slot6()
+{
+    printf("(syn) ");
+    switch (mField1A)
+    {
+    case 0:
+    case 2:
+        break;
+    case 1:
+        return;
+    default:
+        *(int *)0 = 0;
+        break;
+    }
+}

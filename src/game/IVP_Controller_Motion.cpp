@@ -103,3 +103,21 @@ void IVP_Controller_Motion::Method2226B8()
 {
     func_001F45C0(mField64, mVec20, mVec10, 1);
 }
+
+void IVP_Controller_Golem::reset_time(IVP_U_Float_Time222738 dt)
+{
+    IVP_U_Float_Time222738 d(dt);
+    IVP_U_Float_Time222738 *t = (IVP_U_Float_Time222738 *)((char *)this + 0x74);
+    t->hi -= d.hi;
+    t->lo -= d.lo;
+    while (t->lo > 1.0f)
+    {
+        t->hi += 1.0f;
+        t->lo -= 1.0f;
+    }
+    while (t->lo < 0.0f)
+    {
+        t->hi -= 1.0f;
+        t->lo += 1.0f;
+    }
+}

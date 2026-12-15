@@ -6,13 +6,20 @@
 // IVP controller interface and the game's controllers (all RTTI class names recovered from
 // SLUS_204.89). The IVP method names are from memory of the IVP API and unverified (see TODO.md);
 // the slot order is confirmed by verify_vtables.py.
+struct IVP_U_Float_Time222738
+{
+    f32 hi;
+    f32 lo;
+    IVP_U_Float_Time222738(const IVP_U_Float_Time222738 &o) { *this = o; }
+};
+
 class IVP_Controller
 {
 public:
     virtual void core_is_going_to_be_deleted_event(void *core);       // slot 1: 0x001F7008
     virtual f32 get_minimum_simulation_frequency();                    // slot 2: 0x001F7010
     virtual void *get_associated_controlled_cores() = 0;               // slot 3
-    virtual void reset_time();                                         // slot 4: 0x001F7020
+    virtual void reset_time(IVP_U_Float_Time222738 dt);                // slot 4: 0x001F7020
     virtual void do_simulation_controller(void *event, void *cores) = 0; // slot 5
     virtual int get_controller_priority() = 0;                         // slot 6
     inline virtual ~IVP_Controller() {}                                // slot 7: 0x001F7028

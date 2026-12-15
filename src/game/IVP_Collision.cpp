@@ -46,6 +46,17 @@ IVP_ov_tree_hash *IVP_ov_tree_hash::Init211370(int size)
     return this;
 }
 
+int IVP_ov_tree_hash::KeysEqual(int *a, int *b)
+{
+    if (a[3] != b[3])
+        return 0;
+    if (a[0] != b[0])
+        return 0;
+    if (a[1] != b[1])
+        return 0;
+    return a[2] == b[2];
+}
+
 void IVP_Collision_Delegator::Slot3()
 {
 }
@@ -76,3 +87,43 @@ IVP_Collision *IVP_Collision::Init2117D8(int b)
     mField0C = -1;
     return this;
 }
+
+IVP_Collision_Delegator::~IVP_Collision_Delegator()
+{
+}
+
+#ifdef NON_MATCHING
+// 10/10 diffs: base ~IVP_Collision_Delegator is inlined in game
+IVP_Collision_Delegator_Root::~IVP_Collision_Delegator_Root()
+{
+}
+
+// 25/31 diffs: vector ptr + virtual call register allocation
+void func_00211800(int arg0, UnkObj211800 *arg1)
+{
+    struct Elem {
+        int m0;
+        virtual void Slot1() = 0;
+        virtual void Slot2() = 0;
+        virtual void Slot3() = 0;
+        virtual void Slot4() = 0;
+        virtual void Slot5(int, Elem *) = 0;
+    };
+    struct Vec {
+        u16 mCap00;
+        u16 mCount02;
+        Elem **mArr04;
+    };
+    int i = ((Vec *)((char *)arg1->mSub94 + 0x28))->mCount02 - 1;
+    if (i >= 0)
+    {
+        Vec *v = (Vec *)((char *)arg1->mSub94 + 0x28);
+        do
+        {
+            Elem *e = v->mArr04[i];
+            e->Slot5(arg0, e);
+            i--;
+        } while (i >= 0);
+    }
+}
+#endif

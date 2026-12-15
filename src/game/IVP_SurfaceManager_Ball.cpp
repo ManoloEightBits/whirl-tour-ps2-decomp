@@ -10,3 +10,17 @@ int IVP_SurfaceManager_Ball::Slot11()
 {
     return 1;
 }
+
+extern "C" void func_00204AE8__FP12UnkVec204AE8(UnkVec1D5760 *);
+
+void IVP_SurfaceManager_Ball::Slot6(UnkVec1D5760 *v)
+{
+    *(int *)0 = 0;
+    int item = mField04;
+    if (v->mCount04 >= v->mCap00)
+    {
+        func_00204AE8__FP12UnkVec204AE8(v);
+    }
+    v->mData08[v->mCount04] = item;
+    v->mCount04++;
+}

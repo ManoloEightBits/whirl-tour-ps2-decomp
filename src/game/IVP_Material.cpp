@@ -84,3 +84,32 @@ char *IVP_Material_Simple::Slot5()
 {
     return data_002ABE28;
 }
+
+extern "C" void *__builtin_new(unsigned int);
+extern int data_0027B884;
+extern IVP_Material_Simple *data_002B48A0;
+
+IVP_Material_Simple *IVP_Material_Manager::Slot1_001FE360()
+{
+    if (data_0027B884 == 0)
+    {
+        data_002B48A0 = IVP_Material_Simple_Init1FE3D8((IVP_Material_Simple *)__builtin_new(0x1C), 0.5f, 0.5f);
+        data_0027B884 = 1;
+    }
+    return data_002B48A0;
+}
+
+f32 IVP_Material_Manager::Slot2_001FE1F8(UnkMatPair *p)
+{
+    return p->mMat40->Slot1() * p->mMat44->Slot1();
+}
+
+f32 IVP_Material_Manager::Slot3_001FE258(UnkMatPair *p)
+{
+    return p->mMat40->Slot3() * p->mMat44->Slot3();
+}
+
+f32 IVP_Material_Manager::Slot4_001FE2B8(UnkMatPair *p)
+{
+    return p->mMat40->Slot4() + p->mMat44->Slot4();
+}

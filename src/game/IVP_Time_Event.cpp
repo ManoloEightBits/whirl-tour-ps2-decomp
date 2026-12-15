@@ -14,3 +14,32 @@ void IVP_Time_Event_N::Slot1_001FBBC8(IVP_Time_Event_Env *env)
     env->mBlock04->mManager04->mField00 = 0;
     delete this;
 }
+
+struct IVP_Time1DD7C8
+{
+    int a;
+    int b;
+    IVP_Time1DD7C8(const IVP_Time1DD7C8 &o) { *this = o; }
+};
+
+extern "C" void *__builtin_new(unsigned int);
+extern "C" IVP_Time_Event_D *func_001DD970__FP9UnkVptr04(void *, IVP_Time1DD7C8);
+extern "C" void func_001FC458__FPvPiT0(void *, void *, IVP_Time1DD7C8);
+
+void IVP_Time_Event_D::Slot1_001FBBC8(IVP_Time_Event_Env *env)
+{
+    int n = mField08;
+    if (n >= 0)
+    {
+        int next = n - 1;
+        int i = n + 1;
+        do
+        {
+            IVP_Time_Event_D *ev = func_001DD970__FP9UnkVptr04(__builtin_new(0xC), *(IVP_Time1DD7C8 *)((char *)env + 0x104));
+            i--;
+            ev->mField08 = next;
+            func_001FC458__FPvPiT0(env->mBlock04, ev, *(IVP_Time1DD7C8 *)((char *)env + 0x104));
+        } while (i != 0);
+    }
+    __builtin_delete(this);
+}
