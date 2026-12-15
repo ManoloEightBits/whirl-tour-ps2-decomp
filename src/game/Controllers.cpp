@@ -4,6 +4,9 @@
 extern "C" float sqrtf(float);
 extern "C" float fabsf(float);
 extern "C" void func_001F9FC8(void *, void *); // 0x001F9FC8
+extern "C" void func_0020C228__FP17IVP_U_Quat_20C228T0(void *, void *);
+extern "C" void func_0020C3E0(void *, void *, void *);
+extern "C" void func_0020BB58__FP12UnkObj20BB58T0(void *, void *);
 void MatToQuat1B2DF0(Vec4f *out, void *arg); // 0x001B2DF0
 
 struct Vec4f16
@@ -115,6 +118,130 @@ MotionCtrl::~MotionCtrl()
     func_001FA170(this, mCore80);
 }
 
+#ifdef NON_MATCHING
+// 108/258 diffs: $fp hoisted for &sp60.z and field_0x48 offset
+void MotionCtrl::do_simulation_controller(void *event, void *)
+{
+    if (mFlags04 & 1)
+    {
+        return;
+    }
+    Vec4f16 sp0;
+    IVP_U_Float_Time222738 sp10 = *(IVP_U_Float_Time222738 *)(*(char **)((char *)event + 8) + 0x104);
+    Vec4f16 sp20;
+    Vec4f16 sp30;
+    Vec4f16 sp40;
+    Vec4f16 sp50;
+    Vec4f16 sp60;
+
+    UnkCore *c = (UnkCore *)mCore80;
+    f32 tdiff = (sp10.hi - c->field_0x74) + (sp10.lo - c->field_0x78);
+    asm volatile (
+        "lqc2 $vf4, 0(%0)\n\t"
+        "mfc1 $t0, %3\n\t"
+        "qmtc2.ni $t0, $vf5\n\t"
+        "vmulx.xyz $vf6, $vf4, $vf5x\n\t"
+        "lqc2 $vf4, 0(%1)\n\t"
+        "vadd.xyz $vf6, $vf4, $vf6\n\t"
+        "sqc2 $vf6, 0(%2)"
+        :
+        : "r"(&c->field_0xD0), "r"(&c->field_0xC0), "r"(&sp0), "f"(tdiff)
+        : "$8", "memory"
+    );
+
+    f32 dt = *(f32 *)((char *)event + 4);
+    f32 negEvt0 = -*(f32 *)event;
+    sp20.x = (mVec10.x - sp0.x) * mVec50.x;
+    sp20.y = (mVec10.y - sp0.y) * mVec50.y;
+    sp20.z = (mVec10.z - sp0.z) * mVec50.z;
+    sp20.x += c->field_0xB0.x * negEvt0 * mVec60.x;
+    sp20.y += c->field_0xB0.y * negEvt0 * mVec60.y;
+    sp20.z += c->field_0xB0.z * negEvt0 * mVec60.z;
+
+    f32 *lim = &mVec30.z;
+    f32 *vel = &sp20.z;
+    for (int i = 2; i >= 0; i--, lim--, vel--)
+    {
+        f32 v = *vel;
+        f32 l = *lim;
+        if (!(fabsf(v * c->field_0x28[1] * (dt * dt)) < l))
+        {
+            *vel = (v < 0.0f) ? (-l * c->field_0x48[1] * *(f32 *)event * *(f32 *)event) : (l * c->field_0x48[1] * *(f32 *)event * *(f32 *)event);
+        }
+    }
+
+    asm volatile (
+        "lqc2 $vf4, 0(%0)\n\t"
+        "mfc1 $t0, %2\n\t"
+        "qmtc2.ni $t0, $vf5\n\t"
+        "vmulx.xyz $vf6, $vf4, $vf5x\n\t"
+        "lqc2 $vf4, 0(%1)\n\t"
+        "vadd.xyz $vf6, $vf4, $vf6\n\t"
+        "sqc2 $vf6, 0(%1)"
+        :
+        : "r"(&sp20), "r"(&((UnkCore *)mCore80)->field_0xB0), "f"(dt)
+        : "$8", "memory"
+    );
+
+    func_0020C228__FP17IVP_U_Quat_20C228T0(&sp30, &mVec20);
+    func_0020C3E0(&sp40, &sp30, &((UnkCore *)mCore80)->field_0xF0);
+    func_0020BB58__FP12UnkObj20BB58T0(&sp40, &sp50);
+    Vec4f *q0 = &mVec20;
+    Vec4f *q1 = &((UnkCore *)mCore80)->field_0xF0;
+    f32 dot = q0->x * q1->x + q0->y * q1->y + q0->z * q1->z + q0->w * q1->w;
+    if (dot < 0.0f)
+    {
+        f32 s = mField70 * dt;
+        sp50.x *= s;
+        sp50.y *= s;
+        sp50.z *= s;
+    }
+    else
+    {
+        f32 s = -mField70 * dt;
+        sp50.x *= s;
+        sp50.y *= s;
+        sp50.z *= s;
+    }
+
+    f32 neg60 = -mVec60.x;
+    asm volatile (
+        "lqc2 $vf4, 0(%0)\n\t"
+        "mfc1 $t0, %3\n\t"
+        "qmtc2.ni $t0, $vf5\n\t"
+        "vmulx.xyz $vf6, $vf4, $vf5x\n\t"
+        "lqc2 $vf4, 0(%1)\n\t"
+        "vadd.xyz $vf6, $vf4, $vf6\n\t"
+        "sqc2 $vf6, 0(%2)"
+        :
+        : "r"(&((UnkCore *)mCore80)->field_0xA0), "r"(&sp50), "r"(&sp60), "f"(neg60)
+        : "$8", "memory"
+    );
+
+    f32 *lim2 = &mVec40.z;
+    f32 *rot = &sp60.z;
+    f32 *inv = &((UnkCore *)mCore80)->field_0x48[2];
+    for (int i = 2; i >= 0; i--, inv--, lim2--, rot--)
+    {
+        f32 l = *lim2;
+        f32 v = *rot * dt * *(inv - 8);
+        if (!(fabsf(v) < l))
+        {
+            *rot = (v < 0.0f) ? (-l * *inv * *(f32 *)event) : (l * *inv * *(f32 *)event);
+        }
+    }
+
+    UnkCore *c2 = (UnkCore *)mCore80;
+    Vec3f *a0 = &c2->field_0xA0;
+    f32 ax = c2->field_0xA0.x + sp60.x;
+    f32 ay = a0->y + sp60.y;
+    f32 az = a0->z + sp60.z;
+    c2->field_0xA0.x = ax;
+    a0->y = ay;
+    a0->z = az;
+}
+#endif
+
 void IP_RotCtrl::func_00118300(void *arg)
 {
     Vec4f q;
@@ -159,6 +286,59 @@ int IP_RotCtrl::get_controller_priority()
 IP_RotCtrl::~IP_RotCtrl()
 {
     func_001FA170(this, mCore08);
+}
+
+void IP_RotCtrl::do_simulation_controller(void *event, void *)
+{
+    Vec4f16 sp0;
+    Vec4f16 sp10;
+    Vec4f16 sp20;
+    Vec4f16 sp30;
+
+    func_0020C228__FP17IVP_U_Quat_20C228T0(&sp0, &mQuat10);
+    func_0020C3E0(&sp10, &sp0, &((UnkCore *)mCore08)->field_0xF0);
+    sp10.x = (sp10.x >= -1.0f) ? (sp10.x <? 1.0f) : -1.0f;
+    sp10.y = (sp10.y >= -1.0f) ? (sp10.y <? 1.0f) : -1.0f;
+    sp10.z = (sp10.z >= -1.0f) ? (sp10.z <? 1.0f) : -1.0f;
+    func_0020BB58__FP12UnkObj20BB58T0(&sp10, &sp20);
+    Vec4f *q0 = (Vec4f *)&mQuat10;
+    Vec4f *q1 = &((UnkCore *)mCore08)->field_0xF0;
+    f32 dot = q0->x * q1->x + q0->y * q1->y + q0->z * q1->z + q0->w * q1->w;
+    if (dot < 0.0f)
+    {
+        f32 s = mField20 * *(f32 *)((char *)event + 4);
+        sp20.x *= s;
+        sp20.y *= s;
+        sp20.z *= s;
+    }
+    else
+    {
+        f32 s = -mField20 * *(f32 *)((char *)event + 4);
+        sp20.x *= s;
+        sp20.y *= s;
+        sp20.z *= s;
+    }
+    f32 neg1 = -1.0f;
+    asm volatile (
+        "lqc2 $vf4, 0(%0)\n\t"
+        "mfc1 $t0, %3\n\t"
+        "qmtc2.ni $t0, $vf5\n\t"
+        "vmulx.xyz $vf6, $vf4, $vf5x\n\t"
+        "lqc2 $vf4, 0(%1)\n\t"
+        "vadd.xyz $vf6, $vf4, $vf6\n\t"
+        "sqc2 $vf6, 0(%2)"
+        :
+        : "r"(&((UnkCore *)mCore08)->field_0xA0), "r"(&sp20), "r"(&sp30), "f"(neg1)
+        : "$8", "memory"
+    );
+    UnkCore *c = (UnkCore *)mCore08;
+    Vec3f *a0 = &c->field_0xA0;
+    f32 x = c->field_0xA0.x + sp30.x;
+    f32 y = a0->y + sp30.y;
+    f32 z = a0->z + sp30.z;
+    c->field_0xA0.x = x;
+    a0->y = y;
+    a0->z = z;
 }
 
 int IP_AnimCtrl::TestFlag04_1()

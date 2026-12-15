@@ -326,3 +326,28 @@ void AI_Pedestrian::VirtSlot4()
         }
     }
 }
+
+extern "C" void func_001F3F30__FiPvT1(void *, void *, void *);
+
+#ifdef NON_MATCHING
+// 38/40 diffs: Vec3f inline operator+/operator* stack layout (-0x60 vs -0x50)
+void AI_Pedestrian::VirtSlot3()
+{
+    Vec3f sp10;
+    Vec4f sp20;
+    Vec3f sp30;
+
+    func_001F3F30__FiPvT1(mField154, &sp20, &sp10);
+    sp30.x = 0.0f;
+    sp30.y = 0.0f;
+    sp30.z = 0.0f;
+    f32 s = -*(f32 *)(*(char **)((char *)this + 8) + 0x3C);
+    sp30.x = s * mMatrixD0.row[1].x;
+    sp30.y = s * mMatrixD0.row[1].y;
+    sp30.z = s * mMatrixD0.row[1].z;
+    mMatrixD0.row[3].x = sp10.x + sp30.x;
+    mMatrixD0.row[3].w = 1.0f;
+    mMatrixD0.row[3].y = sp10.y + sp30.y;
+    mMatrixD0.row[3].z = sp10.z + sp30.z;
+}
+#endif

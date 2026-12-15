@@ -1255,3 +1255,125 @@ void AI_AttackThrow_Slot2_0018E508(char *arg0, f32 fparg0, f32 fparg1)
         dst->z = z;
     }
 }
+
+void func_001B3928(void *, f32 *, int);
+void Mat4x4Copy1B3900(void *, const void *);
+void MatToQuat1B2DF0(Vec4f *, void *);
+void func_001F45C0(int, Vec4f *, Vec3f *, int);
+void Mat4x4RotX1B40A0(Mat4x4f *, f32);
+
+#ifdef NON_MATCHING
+// 55/109 diffs: prologue / Vec3f stack copy scheduling before MatToQuat1B2DF0
+void AI_AttackQuake_Slot6_0018CD68(char *arg0)
+{
+    Vec3f sp0;
+    Vec3f sp10;
+    Vec4f sp20;
+    Vec4f sp30;
+    Mat4x4f sp40;
+    Mat4x4f sp80;
+
+    *(u32 *)(arg0 + 0x18) |= 0x30;
+    char *mat = arg0 + 0x60;
+    func_001B3928(*(void **)(arg0 + 0x38), (f32 *)(*(char **)(arg0 + 0x34) + 0x30), (int)&sp0);
+    Mat4x4Copy1B3900(mat, *(void **)(arg0 + 0x38));
+    *(f32 *)(mat + 0x3C) = 1.0f;
+    *(f32 *)(mat + 0x30) = sp0.x;
+    *(f32 *)(mat + 0x34) = sp0.y;
+    *(f32 *)(mat + 0x38) = sp0.z;
+    sp10.x = sp0.x;
+    sp10.y = sp0.y;
+    sp10.z = sp0.z;
+    MatToQuat1B2DF0(&sp30, mat);
+    sp20.x = sp30.x;
+    sp20.y = sp30.y;
+    sp20.z = sp30.z;
+    sp20.w = -sp30.w;
+    func_001F45C0(*(int *)(arg0 + 0x30), &sp20, &sp10, 0);
+    func_001F48A0(*(int *)(arg0 + 0x30));
+    PhysicsClear1F34B0(*(void **)(arg0 + 0x30), 1);
+    Mat4x4RotX1B40A0(&sp40, -1.5707964f);
+    Mat4x4Mul1B3EC8(&sp80, &sp40, (const Mat4x4f *)mat);
+    for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x2C) + 2); i++)
+    {
+        Mat4x4Copy1B3900((char *)(*(UnkElem18DA18 ***)(arg0 + 0x58))[i] + 0x30, &sp80);
+        *(int *)((char *)(*(UnkElem18DA18 ***)(arg0 + 0x58))[i] + 0x14) = 0;
+        (*(UnkElem18DA18 ***)(arg0 + 0x58))[i]->mField70 = (*(UnkElem18DA18 ***)(arg0 + 0x58))[i]->mSub10->mField4C;
+    }
+    *(Vec3f *)(arg0 + 0x44) = *(Vec3f *)(arg0 + 0x90);
+}
+#endif
+
+extern "C" f32 sqrtf(f32);
+extern "C" void func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P19IVP_Event_Collision(void *, void *, void *);
+void func_00192820(void *, f32);
+void PhysicsDestroy1F21A8(void *);
+
+#ifdef NON_MATCHING
+// 94/159 diffs: inner tbl loop register/max.s scheduling
+void AI_AttackQuake_Slot2_0018C9E0(char *arg0, f32, f32 dt)
+{
+    if (*(int *)(arg0 + 0x18) & 0x10)
+    {
+        f32 t = *(f32 *)(arg0 + 0x24) + dt;
+        *(f32 *)(arg0 + 0x24) = t;
+        f32 r = t * *(f32 *)(*(char **)(arg0 + 0x2C) + 0x10);
+        f32 r2 = r * r;
+        if (!(*(int *)(arg0 + 0x18) & 0x200))
+        {
+            char *tbl = *(char **)(*(char **)(*(char **)(arg0 + 0x30) + 0x1C) + 0x28);
+            if (tbl != 0 && *(int *)tbl + 1 != 0)
+            {
+                u32 i = 0;
+                Vec3f *p90 = (Vec3f *)(arg0 + 0x90);
+                do
+                {
+                    char *obj = *(char **)(*(char **)(tbl + 8) + i * 8 + 4);
+                    if (obj != 0 && obj != *(char **)(arg0 + 0x30))
+                    {
+                        Vec3f *c = *(Vec3f **)(arg0 + 0x3C);
+                        Vec3f d;
+                        d.x = c->x - *(f32 *)(arg0 + 0x90);
+                        d.y = c->y - p90->y;
+                        d.z = c->z - p90->z;
+                        *(int *)(arg0 + 0x18) &= ~0x1000;
+                        f32 d2 = d.x * d.x + d.y * d.y + d.z * d.z;
+                        f32 inner = *(f32 *)(*(char **)(arg0 + 0x2C) + 0x28);
+                        if (d2 <= r2 && ((r2 - inner * inner) >? 0.0f) < d2)
+                        {
+                            if (*(int *)(obj + 0x88) & 0x10)
+                            {
+                                *(int *)(arg0 + 0x18) |= 0x1000;
+                            }
+                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P19IVP_Event_Collision(*(void **)(arg0 + 0x30), obj, 0);
+                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P19IVP_Event_Collision(obj, *(void **)(arg0 + 0x30), 0);
+                        }
+                    }
+                    i++;
+                } while (i < (u32)(*(int *)tbl + 1));
+            }
+        }
+        f32 sr = sqrtf(r2);
+        f32 cur = *(f32 *)(arg0 + 0x50);
+        *(f32 *)(arg0 + 0x50) = (cur < sr) ? sr : cur;
+        for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x2C) + 2); i++)
+        {
+            func_00192820((*(char ***)(arg0 + 0x58))[i], dt);
+            *(f32 *)(arg0 + 0x50) >?= *(f32 *)((*(char ***)(arg0 + 0x58))[i] + 0xC);
+        }
+        if (!(*(int *)(arg0 + 0x18) & 0x400))
+        {
+            f32 maxr = *(f32 *)(*(char **)(arg0 + 0x2C) + 0x24);
+            if (maxr * maxr < r2)
+            {
+                *(int *)(arg0 + 0x18) |= 0xE00;
+            }
+        }
+    }
+    if (*(int *)(arg0 + 0x18) & 0x800)
+    {
+        *(int *)(arg0 + 0x18) &= ~0x800;
+        PhysicsDestroy1F21A8(*(void **)(arg0 + 0x30));
+    }
+}
+#endif

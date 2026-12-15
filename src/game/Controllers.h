@@ -42,10 +42,25 @@ public:
 // Core data written by the controllers (an IVP core; layout from IP_PosCtrl).
 struct UnkCore
 {
-    char pad_0x00[0x90];
+    char pad_0x00[0x28];
+    f32 field_0x28[3]; // 0x28..0x33 (0x2C is field_0x28[1])
+    char pad_0x34[0x14];
+    f32 field_0x48[3]; // 0x48..0x53 (0x4C is field_0x48[1])
+    char pad_0x54[0x20];
+    f32 field_0x74;
+    f32 field_0x78;
+    char pad_0x7C[0x14];
     Vec3f field_0x90; // zeroed by IP_PosCtrl
-    char pad_0x9C[0x14];
+    char pad_0x9C[0x4];
+    Vec3f field_0xA0; // 0xA0
+    char pad_0xAC[0x4];
     Vec3f field_0xB0; // set to IP_PosCtrl::mPos0C
+    char pad_0xBC[0x4];
+    Vec3f field_0xC0; // 0xC0
+    char pad_0xCC[0x4];
+    Vec3f field_0xD0; // 0xD0
+    char pad_0xDC[0x14];
+    Vec4f field_0xF0; // 0xF0
 };
 
 void func_001F3F30(void *obj, void *a, void *b); // 0x001F3F30 (IVP code)
@@ -104,7 +119,10 @@ public:
     Vec4f mVec20;     // 0x20
     Vec4f mVec30;     // 0x30
     Vec4f mVec40;     // 0x40
-    char field_0x50[0x28];
+    Vec4f mVec50;     // 0x50
+    Vec4f mVec60;     // 0x60
+    f32 mField70;     // 0x70
+    f32 mField74;     // 0x74
     UnkCtrlSub78 *mField78; // 0x78
     int mField7C;     // 0x7C
     void *mCore80;    // 0x80

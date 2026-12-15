@@ -237,3 +237,46 @@ void AI_Vehicle::func_0010E558(UnkObj58 *obj)
 {
     obj->mField58 = func_0012CCB0(obj->mField58);
 }
+
+extern "C" void func_001F3F30__FiPvT1(int, void *, void *);
+extern "C" void func_001B3BE8__FPvii(void *, void *, void *);
+void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
+
+#ifdef NON_MATCHING
+// 36/69 diffs: $s1/$s2 swap and sp20/sp30 scheduling before func_001B3BE8
+void AI_Vehicle::VirtSlot3()
+{
+    Vec3f sp0;
+    Vec4f sp10;
+    Vec3f sp20;
+    Vec4f sp30;
+
+    Vec3f *e0 = &mFieldE0;
+    Vec3f *pos = (Vec3f *)GetMatrix();
+    mFieldE0.x = pos->x;
+    e0->y = pos->y;
+    e0->z = pos->z;
+    func_001F3F30__FiPvT1(mFieldF0, &sp10, &sp0);
+    sp20.x = sp0.x;
+    sp20.y = sp0.y;
+    sp20.z = sp0.z;
+    sp30.x = sp10.x;
+    sp30.y = sp10.y;
+    sp30.z = sp10.z;
+    sp30.w = -sp10.w;
+    func_001B3BE8__FPvii(&mMatrixA0, &sp30, &sp20);
+    if (*(int *)((char *)mParams11C + 0x40) != 0)
+    {
+        u32 i = 0;
+        do
+        {
+            Mat4x4f *m = *(Mat4x4f **)((char *)this + 0x114 + i * 4);
+            if (m != 0)
+            {
+                Mat4x4Mul1B3EC8(m + 1, m, &mMatrixA0);
+            }
+            i++;
+        } while (i < 2 && *(int *)((char *)mParams11C + 0x40 + i * 4) != 0);
+    }
+}
+#endif
