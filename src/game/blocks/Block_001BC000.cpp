@@ -1310,20 +1310,20 @@ struct UnkObj1BD7D8
     int mField20;
 };
 #ifdef NON_MATCHING
-// 8/14 diffs: store order (mField18 stored last in delay slot)
+// 5/14 diffs: store order
 void *func_001BD7D8(void *arg0, int arg1)
 {
     UnkObj1BD7D8 *o = (UnkObj1BD7D8 *)arg0;
     void *p = &o->mField1C;
     o->mField14 = 3;
-    o->mField1C = p;
     o->mField20 = arg1 - 0x24;
-    o->mField00 = 0;
     o->mField04 = 0;
     o->mField08 = arg0;
     o->mField0C = arg1;
     o->mField10 = 0;
+    o->mField00 = 0;
     o->mField18 = p;
+    o->mField1C = p;
     return arg0;
 }
 #endif
@@ -1434,23 +1434,21 @@ void func_001BD2B0(ListHead1BD308 *arg0, ListHead1BD308 *arg1)
     arg1->mTail08 = (ListNode1BD228 **)arg1;
 }
 
-#ifdef NON_MATCHING
-
-// 4/22 diffs at 0x001BD308: arg0/arg1 register move and sentinel scheduling
 void func_001BD308(ListHead1BD308 *arg0, ListHead1BD308 *arg1)
 {
-    if (arg1->mHead00 != (ListNode1BD228 *)&arg1->mNull04)
-    {
-        arg1->mHead00->mPrev04 = arg0->mHead00->mPrev04;
-        arg0->mHead00->mPrev04 = (ListNode1BD228 *)arg1->mTail08;
-        *arg1->mTail08 = arg0->mHead00;
-        arg0->mHead00 = arg1->mHead00;
-        arg1->mHead00 = (ListNode1BD228 *)&arg1->mNull04;
-        do { arg1->mNull04 = 0; } while (0);
-        arg1->mTail08 = (ListNode1BD228 **)arg1;
-    }
+    do {
+        if (arg1->mHead00 != (ListNode1BD228 *)&arg1->mNull04)
+        {
+            arg1->mHead00->mPrev04 = arg0->mHead00->mPrev04;
+            arg0->mHead00->mPrev04 = (ListNode1BD228 *)arg1->mTail08;
+            *arg1->mTail08 = arg0->mHead00;
+            arg0->mHead00 = arg1->mHead00;
+            arg1->mHead00 = (ListNode1BD228 *)&arg1->mNull04;
+            do { arg1->mNull04 = 0; } while (0);
+            arg1->mTail08 = (ListNode1BD228 **)arg1;
+        }
+    } while (0);
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x001BCBB8: same 2 extra nops before lw/jal in child loop as func_001BCAC0
@@ -2397,3 +2395,19 @@ struct UnkObj1BD700
     UnkNode1BD700 *mHead18;
 };
 
+#ifdef NON_MATCHING
+void *func_001BD280(ListHead1BD308 *arg0)
+{
+    ListNode1BD228 *n = arg0->mHead00;
+    if (n != (ListNode1BD228 *)&arg0->mNull04)
+    {
+        ListNode1BD228 *next = n->mNext00;
+        arg0->mHead00 = next;
+        next->mPrev04 = (ListNode1BD228 *)arg0;
+        n->mPrev04 = 0;
+        n->mNext00 = 0;
+        return n;
+    }
+    return 0;
+}
+#endif

@@ -723,7 +723,11 @@ struct UnkObj1E20B8
 // 0x001E20B8: 3/15 diffs — $a0 vs $a2 on &arg0->mVec34.
 void func_001E20B8(UnkObj1E20B8 *arg0)
 {
-    arg0->mVec34.Clear2C();
+    UnkVec1E20B8 *v = &arg0->mVec34;
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+    {
+        v->mData04[i]->mField2C = 0;
+    }
 }
 #endif
 

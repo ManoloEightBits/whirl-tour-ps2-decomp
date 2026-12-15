@@ -1442,3 +1442,14 @@ int func_001833F8(char *arg0, char *arg1)
     return ret;
 }
 
+#ifdef NON_MATCHING
+void func_00182100(void *arg0, int arg1, int arg2, int arg3, f32 fparg0)
+{
+    struct Elem { int a; int b; f32 c; int d; };
+    Elem *e = &((Elem *)((char *)arg0 + 0x2C))[(*(u16 *)((char *)arg0 + 0x28))++];
+    e->d = arg1;
+    e->a = arg2;
+    e->b = arg3;
+    e->c = fparg0;
+}
+#endif

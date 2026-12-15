@@ -308,31 +308,25 @@ struct UnkObj2225A8
     f32 mField40;
 };
 
-#ifdef NON_MATCHING
-// 28/44 diffs (store scheduling of Vec3f and float constants)
 UnkObj2225A8 *func_002225A8(UnkObj2225A8 *arg0)
 {
     memset(arg0, 0, 0x30);
     Vec3f *v = &arg0->mVec10;
     arg0->mVec10.x = 1000000.0f;
-    v->z = 1000000.0f;
     v->y = 1000000.0f;
+    v->z = 1000000.0f;
     arg0->mField20 = 1000000.0f;
+    arg0->mField00 = 0.8f;
+    arg0->mField04 = 1.0f;
+    arg0->mField30 = 10.0f;
     arg0->mField08 = 0.8f;
     arg0->mField0C = 1.0f;
     arg0->mField34 = 1.5707964f;
     arg0->mField38 = 10.0f;
     arg0->mField3C = 1e20f;
     arg0->mField40 = 5.0f;
-    do
-    {
-        arg0->mField00 = 0.8f;
-        arg0->mField04 = 1.0f;
-        arg0->mField30 = 10.0f;
-    } while (0);
     return arg0;
 }
-#endif
 
 struct UnkObj220938
 {

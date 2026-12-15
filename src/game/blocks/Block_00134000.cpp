@@ -480,8 +480,6 @@ void func_00135E48(UnkObj135E48 *arg0, int arg1)
     do { arg0->mField08->mField04 |= 0x80000000; } while (0);
 }
 
-#ifdef NON_MATCHING
-// 7/40 diffs at 0x00135ED8: $v0/$a0 register swap on final mSub08->mFlag04 = 0
 void func_00135ED8(UnkObj135ED8 *arg0, int arg1)
 {
     if (arg1 != 0)
@@ -500,9 +498,8 @@ void func_00135ED8(UnkObj135ED8 *arg0, int arg1)
         arg0->mField38 = 0;
     }
     Action142568();
-    arg0->mSub08->mFlag04 = 0;
+    do { arg0->mSub08->mFlag04 = 0; } while (0);
 }
-#endif
 
 void func_00135F78(UnkObj135F78 *arg0, int arg1, int arg2)
 {

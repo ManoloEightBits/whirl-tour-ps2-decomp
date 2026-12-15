@@ -137,19 +137,20 @@ struct VHashStore20DD48
 extern u32 data_0027B890[];
 int func_0020E258(VHashStore20DD48 *arg0, int arg1, u32 arg2);
 
-#ifdef NON_MATCHING
-// 18/19 diffs: prologue $a1->$a0 copy before mSize00/mMask04 stores
 VHashStore20DD48 *func_0020DD48(VHashStore20DD48 *arg0, int size)
 {
-    arg0->mSize00 = size;
-    arg0->mCount08 = 0;
-    arg0->mField10 = 0;
-    arg0->mMask04 = size - 1;
-    arg0->mElems0C = (VHashElem20DD48 *)func_0020A080(size, 0xC);
+    do {
+        arg0->mSize00 = size;
+        arg0->mCount08 = 0;
+        arg0->mField10 = 0;
+        arg0->mMask04 = size - 1;
+        arg0->mElems0C = (VHashElem20DD48 *)func_0020A080(size, 0xC);
+    } while (0);
     return arg0;
 }
 
 // 20/36 diffs: step < size loop exit vs early return
+#ifdef NON_MATCHING
 int func_0020E258(VHashStore20DD48 *arg0, int arg1, u32 arg2)
 {
     int idx = arg2 & arg0->mMask04;

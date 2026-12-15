@@ -457,8 +457,6 @@ struct UnkTable1A9A58
     unsigned int mCount08;
     int mData0C[1];
 };
-#ifdef NON_MATCHING
-// NON_MATCHING 8/31: the game reuses $a1 for `arg1 + 0xC` (the pointer printed and indexed); ours keeps it in another register.
 int SOUND_GetMIHFileID(unsigned int arg0, UnkTable1A9A58 *arg1)
 {
     unsigned int n = arg1->mCount08;
@@ -470,9 +468,9 @@ int SOUND_GetMIHFileID(unsigned int arg0, UnkTable1A9A58 *arg1)
         printf(data_002A7968, arg0);
         return -1;
     }
-    return *(int *)(p + (arg0 * 4 + 0xC));
+    p = p + (arg0 * 4 + 0xC);
+    return *(int *)p;
 }
-#endif
 
 int func_001A9C08(unsigned int arg0)
 {

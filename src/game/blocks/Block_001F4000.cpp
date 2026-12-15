@@ -591,12 +591,12 @@ UnkObj1F7400 *func_001F7400(UnkObj1F7400 *arg0, int arg1)
     arg0->mField00 = func_001F3FE8(__builtin_new(0x20), arg1);
     UnkHash1F7400 *h1 = (UnkHash1F7400 *)__builtin_new(0x10);
     func_0020D790(h1, 0x10);
-    arg0->mHash08 = h1;
     h1->mVptr0C = data_002ADE38;
+    arg0->mHash08 = h1;
     UnkHash1F7400 *h2 = (UnkHash1F7400 *)__builtin_new(0x10);
     func_0020D790(h2, 0x10);
-    arg0->mHash0C = h2;
     h2->mVptr0C = data_002AD038;
+    arg0->mHash0C = h2;
     return arg0;
 }
 #endif

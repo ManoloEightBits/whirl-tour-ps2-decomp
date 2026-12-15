@@ -514,11 +514,10 @@ struct UnkObj14EE98
 };
 
 #ifdef NON_MATCHING
-// 0x0014EE98: 2 diffs — loop counter init (1 vs 0) and beqz offset on mPhys68.
+// 0x0014EE98: 1/62 diffs — beqz offset on mPhys68 (+4 vs +3).
 void func_0014EE98(UnkObj14EE98 *arg0)
 {
     int count = 1;
-    int i = count - 1;
     do
     {
         int idx = arg0->mIdx94;
@@ -545,8 +544,8 @@ void func_0014EE98(UnkObj14EE98 *arg0)
         arg0->mIdx94++;
         if (arg0->mIdx94 >= arg0->mCount9C)
             arg0->mIdx94 = 0;
-        i--;
-    } while (i != -1);
+        count--;
+    } while (count != -1);
 }
 #endif
 

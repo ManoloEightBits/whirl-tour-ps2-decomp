@@ -371,12 +371,14 @@ void UnkObj151900::Method151938()
 }
 
 #ifdef NON_MATCHING
-// 9 of 13 instructions differ (m2c draft: regs only); best variant (u16 local, product + base) leaves 5: the game adds base + product in the other operand order. 12 variants tried.
+// 8 of 13 instructions differ
 void func_00151940(UnkObj151940 *arg0)
 {
-    unsigned short temp_v1 = arg0->mField06;
-    arg0->mField0C[temp_v1] = arg0->mField08 + (temp_v1 * 0x50);
-    arg0->mField06 = arg0->mField06 + 1;
+    unsigned short idx = arg0->mField06;
+    int base = arg0->mField08;
+    int *arr = arg0->mField0C;
+    arr[idx] = base + idx * 0x50;
+    arg0->mField06++;
 }
 #endif
 
@@ -677,7 +679,6 @@ extern f32 data_0025E728;
 extern f32 data_0025E72C;
 extern int data_0025E734;
 
-#ifdef NON_MATCHING
 void func_001508C8(int arg0)
 {
     data_0025E724 = 512.0f;
@@ -693,9 +694,8 @@ void func_001508C8(int arg0)
         break;
     }
     data_0025E72C = 60.0f;
-    data_0025E734 = 0x80000000;
+    *(volatile int *)&data_0025E734 = 0x80000000;
 }
-#endif
 
 void func_00151BF0(void *arg0Void)
 {

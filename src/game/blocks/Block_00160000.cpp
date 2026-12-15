@@ -244,8 +244,6 @@ void UnkObj1618D0::Method1618E8(int arg1)
     mField1C &= ~arg1;
 }
 
-#ifdef NON_MATCHING
-// 9/23 diffs: first at +0x024 (store scheduling/order)
 void func_00161A88(UnkObj161A88 *arg0)
 {
     arg0->mField30 = 0.17453295f;
@@ -257,14 +255,15 @@ void func_00161A88(UnkObj161A88 *arg0)
     arg0->mField0C = 1.0f;
     arg0->mField10 = 1.0f;
     arg0->mField18 = 1.0f;
-    arg0->mField1C = 1.0f;
-    arg0->mField20 = 1.0f;
-    arg0->mField24 = 0;
-    arg0->mField28 = 0;
+    do {
+        arg0->mField1C = 1.0f;
+        arg0->mField20 = 1.0f;
+        arg0->mField24 = 0;
+        arg0->mField28 = 0;
+    } while (0);
     arg0->mField2C = 0;
-    do { arg0->mField34 = 0; } while (0);
+    arg0->mField34 = 0;
 }
-#endif
 
 void func_00161EE8(UnkObj161EE8 *arg0)
 {

@@ -321,16 +321,16 @@ UnkObj1FBBB0 *func_001FBC50(UnkObj1FBBB0 *arg0)
     return arg0;
 }
 
-#ifdef NON_MATCHING
-// 2/37 diffs at 0x001FC338: scheduler swaps sw $v0, 0x4($s0) and sw $zero, 0x0($v0)
+void func_001FC458(void *arg0, int *arg1, void *arg2);
+
 void *func_001FC338(char *arg0)
 {
     int sp0[2];
     memset(arg0, 0, 0x1C);
     char *v0 = (char *)__builtin_new(8);
-    *(int *)(v0 + 0) = 0;
     *(void **)(v0 + 4) = _vt$26IVP_Event_Manager_Standard;
     *(void **)(arg0 + 4) = v0;
+    *(int *)(v0 + 0) = 0;
     *(int *)(arg0 + 8) = func_0020B198(__builtin_new(0x14), 0x10);
     int *v1 = (int *)__builtin_new(8);
     *(void **)(v1 + 1) = data_002ABC40;
@@ -340,7 +340,6 @@ void *func_001FC338(char *arg0)
     func_001FC458(arg0, v1, sp0);
     return arg0;
 }
-#endif
 
 void func_001FC458(void *arg0, int *arg1, void *arg2)
 {

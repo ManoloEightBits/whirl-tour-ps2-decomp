@@ -771,3 +771,10 @@ void func_001276B8(int arg0, int *arg1)
     obj->mFn0C = (void *)CleanupWorldDb128678__FiP12UnkObj128678;
 }
 #endif
+
+#ifdef NON_MATCHING
+void func_00127438(void *arg0, int arg1)
+{
+    ((int *)((char *)arg0 + 0xE8))[(*(u8 *)((char *)arg0 + 0x6E))++] = arg1;
+}
+#endif

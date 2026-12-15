@@ -772,26 +772,20 @@ struct UnkObj142DB0
     unsigned short mField02; // 0x02
 };
 
-#ifdef NON_MATCHING
-// 5 of 12 instructions differ (m2c draft: regs only); store_perms.py found nothing better.
 int func_00142DB0(UnkObj142DB0 *arg0)
 {
-    int var_a1 = 0;
-    unsigned short temp_v0 = arg0->mField02;
-    if (temp_v0 != 0)
+    int ret = 0;
+    if (arg0->mField02 != 0)
     {
-        unsigned short temp_v0_2 = temp_v0 - 1;
-        arg0->mField02 = temp_v0_2;
-        if (!(temp_v0_2 & 0xFFFF))
+        if (--arg0->mField02 == 0)
         {
-            var_a1 = 1;
             arg0->mField00 = 0;
+            ret = 1;
             arg0->mField02 = 0;
         }
     }
-    return var_a1;
+    return ret;
 }
-#endif
 
 void *LoadVagSound142EB8(const char *, int, int, int, f32, f32); // 0x00142EB8
 
@@ -1255,3 +1249,26 @@ void DrawTexturedQuad140A90(f32 x0, f32 y0, f32 x1, f32 y1)
 extern "C" int func_001262E0__Fi(int);
 extern "C" int *func_00191DD8__Ffff(f32, f32, f32);
 extern "C" void func_001918A0__FPvP7Mat4x4fT1(void *);
+
+void func_00143A98(void *arg0)
+{
+    *(int *)arg0 = 1;
+    *(int *)((char *)arg0 + 4) = 0;
+    *(f32 *)((char *)arg0 + 8) = 10.0f;
+}
+
+extern void *gFEPad2659B0;
+
+int func_00140B78()
+{
+    if (((u32 *)gFEPad2659B0)[0x1C / 4] & 0x80000)
+        return 1;
+    return 0;
+}
+
+int func_00141008()
+{
+    if (((u32 *)gFEPad2659B0)[0x1C / 4] & 0x80000)
+        return 1;
+    return 0;
+}

@@ -849,24 +849,28 @@ void func_00154CF8(GameCtxSub5AC *p, int arg1)
 }
 
 #ifdef NON_MATCHING
-// 18/31 diffs: loop scheduling (addiu $a1, -1; addiu $a0, 4 before vs after lw/ori/sw) and 1 nop at +0x044.
+// 16/31 diffs: loop scheduling (addiu $a1, -1; addiu $a0, 4 before vs after lw/ori/sw) and 1 nop at +0x044.
 void func_00154E00(int arg0)
 {
     gGameCtx262250->mField368 = arg0;
     if (arg0 != 0)
     {
-        for (int i = 0; i < 4; i++)
-        {
-            FEPad *pad = gFEPads2659A0[i];
-            pad->mFlags04 |= 2;
-        }
+        int i = 3;
+        FEPad **p = gFEPads2659A0;
+        do {
+            (*p)->mFlags04 |= 2;
+            p++;
+            i--;
+        } while (i >= 0);
         return;
     }
-    for (int i = 0; i < 4; i++)
-    {
-        FEPad *pad = gFEPads2659A0[i];
-        pad->mFlags04 &= ~2;
-    }
+    int i = 3;
+    FEPad **p = gFEPads2659A0;
+    do {
+        (*p)->mFlags04 &= ~2;
+        p++;
+        i--;
+    } while (i >= 0);
 }
 #endif
 
