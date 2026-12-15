@@ -783,3 +783,22 @@ int func_0021A0B0(int arg0)
     memset((void *)arg0, 0, 0x14);
     return arg0;
 }
+
+struct UnkVec21A938
+{
+    u16 mCap;
+    u16 mCount;
+    void **mData;
+};
+
+struct UnkListener21A938
+{
+    virtual void Slot0(void *, int);
+};
+
+struct UnkObj21A938
+{
+    char pad00[0x44];
+    UnkVec21A938 mVec44;
+};
+

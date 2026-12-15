@@ -1185,3 +1185,15 @@ int func2113D0(void *, const u8 *arg1)
     }
     return crc | 0x80000000;
 }
+
+extern char data_002ACF58[];
+
+void IVP_Collision_Delegator_Root_Mindist_Slot2_00211920(void **arg0, int arg1)
+{
+    *arg0 = data_002ACF58;
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+

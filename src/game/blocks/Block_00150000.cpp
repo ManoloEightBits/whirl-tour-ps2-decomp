@@ -1024,3 +1024,18 @@ void func_00153170()
     }
 }
 
+struct UnkTrackEntry153408
+{
+    int mTrack00;
+    int mEnabled04;
+};
+
+struct GameCtx153408
+{
+    char pad00[0x4C];
+    int mTrack4C;
+    int mNumTracks50;
+    char pad54[0x330];
+    UnkTrackEntry153408 *mTracks384;
+};
+

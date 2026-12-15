@@ -1003,3 +1003,15 @@ void Mat3x3MulVec1B30D8(Vec3f *arg0, const f32 *arg1, const Vec3f *arg2)
     arg0->y = oy;
 }
 
+void func_001B3158(Vec3f *arg0, Vec3f *arg1, f32 *arg2)
+{
+    f32 vx = arg1->x;
+    f32 vy = arg1->y;
+    f32 vz = arg1->z;
+    f32 x = vx * arg2[0] + vy * arg2[3] + vz * arg2[6];
+    f32 y = vx * arg2[1] + vy * arg2[4] + vz * arg2[7];
+    f32 z = vx * arg2[2] + vy * arg2[5] + vz * arg2[8];
+    arg0->x = x;
+    arg0->z = z;
+    arg0->y = y;
+}

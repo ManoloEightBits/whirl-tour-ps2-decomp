@@ -105,3 +105,12 @@ UnkObj228B58 *func_00228B58(UnkObj228B58 *arg0, UnkVec228B58 *arg1, UnkVec228B58
     return arg0;
 }
 #endif
+
+typedef int s128_228B98 __attribute__((mode(TI)));
+
+struct UnkObj228B98
+{
+    s128_228B98 mField00;
+    s128_228B98 mField10;
+};
+

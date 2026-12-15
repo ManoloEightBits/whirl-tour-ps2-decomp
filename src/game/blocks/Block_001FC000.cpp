@@ -1119,3 +1119,27 @@ void *func_001FEEB8(void *arg0, int arg1)
     *(void **)arg0 = _vt$26IVP_SurfaceManager_Polygon;
     return arg0;
 }
+
+struct UnkObj1FD050
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    void *mField0C;
+    union {
+        int i;
+        f32 f;
+    } mField10;
+    int mField14;
+    int mField18;
+    int mField1C;
+    int mField20;
+    int mField24;
+    int mField28;
+    int mField2C;
+    void *mField30;
+    int mField34;
+    int mField38;
+    int mField3C;
+};
+

@@ -1186,3 +1186,30 @@ void UnkParser::SkipKeyword1C2C10()
     }
 }
 
+extern "C" char *func_002320C8__FPScT0(const char *, const char *);
+extern "C" int GetCount__14UnkArray1BB0D0(int);
+extern "C" char *ArrayGetElement1BB098__FPvi(int, int);
+
+char *func_001C0E88(char *arg0, const char *arg1)
+{
+    char sp0[0x40];
+    func_001BB8B8(arg1, sp0);
+    char *name = func_002320C8__FPScT0(sp0, "cdrom0:");
+    if (name != 0)
+    {
+        name += 7;
+    }
+    else
+    {
+        name = sp0;
+    }
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0x70)); i++)
+    {
+        char *elem = ArrayGetElement1BB098__FPvi(*(int *)(arg0 + 0x70), i);
+        if (strcmp(name, elem + 8) == 0)
+        {
+            return elem;
+        }
+    }
+    return 0;
+}

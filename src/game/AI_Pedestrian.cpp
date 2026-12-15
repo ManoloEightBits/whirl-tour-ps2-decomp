@@ -299,3 +299,30 @@ void AI_Pedestrian::VirtSlot10()
     core->field_0x90.y = 0;
     core->field_0x90.z = 0;
 }
+
+extern "C" void func_00150FD0(int, void *, void *, Vec3f *);
+extern "C" void func_00158970__FPvP5Vec3fT0(void *, Vec3f *, void *);
+extern "C" int func_001B5A68__FPvT0(void *, void *);
+extern "C" void Action105F18__Fv();
+extern char data_00265798[];
+extern char data_00265880[];
+
+void AI_Pedestrian::VirtSlot4()
+{
+    if (*(int *)&mFlags20 >= 0)
+    {
+        Vec3f *pos = GetPosition();
+        func_00158970__FPvP5Vec3fT0(this, pos, data_00265798);
+        int v = func_001B5A68__FPvT0(data_00265880, field_0x18C);
+        if (v != 0)
+        {
+            if (v >= 0)
+            {
+                if (v < 3)
+                {
+                    func_00150FD0(8, (void *)Action105F18__Fv, this, GetPosition());
+                }
+            }
+        }
+    }
+}

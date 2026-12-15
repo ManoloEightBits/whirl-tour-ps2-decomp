@@ -138,3 +138,41 @@ int VHashFind224A68(int arg0, int arg1)
 
 extern "C" void func_001EB3B8(void *);
 
+struct UnkListener224860
+{
+    void *mPad00;
+    virtual void Slot0();
+    virtual void Slot1(void *, f32);
+};
+
+struct UnkEntry224860
+{
+    char pad00[0x0C];
+    UnkListener224860 *mListener0C;
+};
+
+struct UnkSub224860
+{
+    int pad00;
+    UnkEntry224860 *mEntries04;
+    f32 mVal08;
+    u16 pad0C;
+    u16 mIdx0E;
+};
+
+struct UnkObj224860
+{
+    f32 mTime00;
+    char pad04[0x14];
+    f32 mTime18;
+    int mNext1C;
+    UnkSub224860 mSub20;
+};
+
+struct UnkVec224860
+{
+    u16 mCap;
+    u16 mCount;
+    UnkObj224860 **mData;
+};
+

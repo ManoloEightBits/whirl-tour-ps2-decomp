@@ -114,3 +114,39 @@ void func_0016F088(int arg0, char *arg1)
         }
     }
 }
+
+extern "C" void *MemAlloc1BD958__Fi(int);
+extern "C" void func_0014FB08__FPvii(void *, int, int);
+extern "C" void func_001F3F30__FiPvT1(void *, void *, void *);
+
+void *func_0016FCF0(int arg0, int arg1, char *arg2)
+{
+    f32 sp0[4];
+    char sp10[0x10];
+    char *obj = (char *)MemAlloc1BD958__Fi(0x4C);
+    if (obj != 0)
+    {
+        func_0014FB08__FPvii(obj, arg1, 0);
+        *(int *)(obj + 0x18) = arg0;
+        func_001F3F30__FiPvT1(arg2, sp10, sp0);
+        *(f32 *)(obj + 0x1C) = sp0[0];
+        *(f32 *)(obj + 0x20) = sp0[1];
+        *(f32 *)(obj + 0x24) = sp0[2];
+        do {
+            Vec3f *v0 = (Vec3f *)(obj + 0x34);
+            do { v0->x = 0.0f; } while (0);
+            Vec3f *v1 = (Vec3f *)(obj + 0x40);
+            do { v0->z = 0.0f; } while (0);
+            Vec3f *v2 = (Vec3f *)(obj + 0x28);
+            v0->y = 0.0f;
+            v1->x = 0.0f;
+            do { v1->z = 0.0f; } while (0);
+            v1->y = 0.0f;
+            v2->x = 0.0f;
+            do { v2->z = 0.0f; } while (0);
+            v2->y = 0.0f;
+        } while (0);
+        *(void **)(arg2 + 0xA8) = obj;
+    }
+    return obj;
+}

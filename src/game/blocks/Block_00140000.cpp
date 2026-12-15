@@ -658,7 +658,6 @@ void func_00142B80(int unused, UnkObj142B80 *arg1)
     func_00142908(arg1);
 }
 
-
 int func_001425E8();                                                 // 0x001425E8
 int func_00141750(u32);                                              // 0x00141750
 void func_00141D38(void *, void *, int *, f32 *, f32 *, f32 *, f32 *); // 0x00141D38
@@ -1252,3 +1251,7 @@ void DrawTexturedQuad140A90(f32 x0, f32 y0, f32 x1, f32 y1)
     glVertex3f(x1, y1, 0.0f);
     glEnd();
 }
+
+extern "C" int func_001262E0__Fi(int);
+extern "C" int *func_00191DD8__Ffff(f32, f32, f32);
+extern "C" void func_001918A0__FPvP7Mat4x4fT1(void *);

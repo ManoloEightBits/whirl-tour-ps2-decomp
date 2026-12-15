@@ -1285,3 +1285,38 @@ void Action19CBC8WithTex2D_196168(int arg0, int arg1)
     func_0019CBC8__Fii(arg0, arg1);
     data_00267140.mTexture2DEnabled = prev;
 }
+
+struct UnkObj195810
+{
+    u8 mField00;
+    char pad01[0xFF];
+    int mField100;
+    char pad104[0x14];
+    int mField118;
+    int mField11C;
+    int mField120;
+    f32 mField124;
+    f32 mField128;
+    int mField12C;
+    f32 mField130;
+    f32 mField134;
+    int mField138;
+    f32 mField13C;
+    int mField140;
+    f32 mField144;
+    f32 mField148;
+    int mField14C;
+    f32 mField150;
+    f32 mField154;
+    int mField158;
+    int mField15C;
+    int mField160;
+    int mField164;
+    int mField168;
+    f32 mField16C;
+    f32 mField170;
+    f32 mField174;
+    int mField178;
+    int mField17C;
+};
+

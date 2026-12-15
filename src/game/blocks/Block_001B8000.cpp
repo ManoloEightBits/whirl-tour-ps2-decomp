@@ -1533,3 +1533,42 @@ void *AssetTableGetData1BEAD8__FP16AssetTable1BEAD8iPiT2(void *, int, int, int);
 int GetCount08__16AssetTable1BEAD0(void *);
 }
 
+struct RingQueue1BDB20;
+extern "C" int RingPop1BDB20__FP15RingQueue1BDB20Pv(RingQueue1BDB20 *, void *);
+
+struct UnkMsg1B8FD0
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+};
+
+struct UnkSub1B8FD0
+{
+    int s0;
+    int s4;
+    int s8;
+    int sC;
+    f32 s10;
+    f32 s14;
+    f32 s18;
+    int s1C;
+    f32 s20;
+    int s24;
+};
+
+struct UnkObj1B8FD0
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    UnkSub1B8FD0 mSub0C;
+    RingQueue1BDB20 *mField34;
+    UnkObj1B6F58 *mField38;
+    UnkObj1B6F58 *mField3C;
+};
+

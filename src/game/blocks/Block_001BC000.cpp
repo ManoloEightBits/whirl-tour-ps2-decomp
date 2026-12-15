@@ -2365,3 +2365,28 @@ UnkObj1BF138 *func_001BF138(int *arg0, int arg1)
 
 struct UnkNode1BD8E0 { UnkNode1BD8E0 *mNext00; u32 mVal04; };
 struct UnkObj1BD8E0 { char pad00[0xC]; u32 mField0C; u32 mField10; char pad14[4]; UnkNode1BD8E0 **mHead18; };
+
+extern "C" int printf(const char *, ...);
+extern char data_002A8B68[];
+extern char data_002A8B98[];
+extern char data_002A8BD8[];
+extern char data_002A8BF8[];
+extern char data_002A8C10[];
+
+struct UnkNode1BD700
+{
+    UnkNode1BD700 *mNext00;
+    int mSize04;
+};
+
+struct UnkObj1BD700
+{
+    int pad00;
+    int pad04;
+    int mField08;
+    int mField0C;
+    int mField10;
+    int pad14;
+    UnkNode1BD700 *mHead18;
+};
+

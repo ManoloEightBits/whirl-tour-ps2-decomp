@@ -1121,3 +1121,59 @@ void func_001AFB60(char *arg0, f32 a, f32 b)
     *(int *)(arg0 + 0x1C) = 0;
 }
 
+extern "C" int func_00244BB0__Fv();
+void FlushCache(int);
+extern "C" int func_00244980(int, int, int, u32 *);
+extern "C" void func_0023D0B0__Fiii(int, int, int);
+extern "C" void func_0023D5E0(int, int, int *);
+
+struct UnkObj1AD4B8
+{
+    u32 mField00;
+    int mField04;
+    int pad08;
+    int pad0C;
+    int pad10;
+    int mField14;
+    int mField18;
+};
+
+struct UnkObj1ACC10
+{
+    int mFlag00;
+    char pad04[0x28];
+    int mField2C;
+    char *mBuf30;
+    int mRead34;
+    int mWrite38;
+    int mCap3C;
+};
+
+void func_001ACC10(UnkObj1ACC10 *arg0, char **arg1, int *arg2, char **arg3, int *arg4)
+{
+    if (arg0->mFlag00 == 0)
+    {
+        *arg1 = (char *)arg0 + (arg0->mField2C + 4);
+        *arg2 = 0x28 - arg0->mField2C;
+        *arg3 = arg0->mBuf30;
+        *arg4 = arg0->mCap3C;
+    }
+    else
+    {
+        int avail = arg0->mCap3C - arg0->mWrite38;
+        if (arg0->mCap3C - arg0->mRead34 >= avail)
+        {
+            *arg1 = arg0->mBuf30 + arg0->mRead34;
+            *arg2 = avail;
+            *arg3 = 0;
+            *arg4 = 0;
+        }
+        else
+        {
+            *arg1 = arg0->mBuf30 + arg0->mRead34;
+            *arg2 = arg0->mCap3C - arg0->mRead34;
+            *arg3 = arg0->mBuf30;
+            *arg4 = avail - (arg0->mCap3C - arg0->mRead34);
+        }
+    }
+}

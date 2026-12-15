@@ -247,3 +247,15 @@ void func_0017EF90(char *arg0)
     sp0[1] = sp10[1] + 3000.0f;
     func_001988E0(*(int *)(arg0 + 0x10), sp0, sp10, sp30 + 0.6f);
 }
+
+extern "C" void func_001B38D0__FPv(void *);
+void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
+struct UnkObj198D20;
+void func_0011A6E0(char *, UnkObj198D20 *, int);
+
+extern "C" void func_00141A18__9UnkEffect(int);
+extern "C" void func_00194F90__FP7UnkNode(int);
+
+extern "C" f32 func_002475A8(f32, f32);
+void func_00184858(void *, void *, void *);
+

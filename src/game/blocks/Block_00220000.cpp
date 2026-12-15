@@ -505,3 +505,19 @@ void func_00223210(char *arg0)
     }
     printf("\n");
 }
+
+extern int __tit21IVP_Attacher_To_Cores1Z23IVP_Controller_Buoyancy;
+extern "C" int *__tft23IVP_Listener_Set_Active1Z8IVP_Core();
+extern "C" void func_0022CFC8__FPiiii(int *, char *, int *, int);
+extern char data_002ADC90[];
+extern int data_002ADCC8[];
+
+int *func_00220B10()
+{
+    if (__tit21IVP_Attacher_To_Cores1Z23IVP_Controller_Buoyancy == 0)
+    {
+        __tft23IVP_Listener_Set_Active1Z8IVP_Core();
+        func_0022CFC8__FPiiii(&__tit21IVP_Attacher_To_Cores1Z23IVP_Controller_Buoyancy, data_002ADC90, data_002ADCC8, 1);
+    }
+    return &__tit21IVP_Attacher_To_Cores1Z23IVP_Controller_Buoyancy;
+}

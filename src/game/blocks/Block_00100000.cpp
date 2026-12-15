@@ -728,3 +728,8 @@ void func_00102FC8(UnkObj102EE8 *arg0)
 
 extern "C" void func_001990C8__Fv(f32);
 
+extern "C" int ArrayCreate1BB0E0__Fi(int);
+extern "C" void func_00126198__Fiii(int, void *, int);
+extern "C" int GetCount__14UnkArray1BB0D0(int);
+extern "C" void Destroy__14UnkArray1BB0D0(int);
+

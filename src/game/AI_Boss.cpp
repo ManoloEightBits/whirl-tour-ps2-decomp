@@ -464,3 +464,44 @@ void AI_Boss::Method15F318()
         func_00193100((UnkNode *)mArr208[i]);
     }
 }
+
+extern "C" void func_00150FD0(int, void *, void *, Vec3f *);
+extern "C" void func_00158970__FPvP5Vec3fT0(void *, Vec3f *, void *);
+extern "C" int func_001B5A68__FPvT0(void *, void *);
+extern "C" void func_0018C900__FPv(void *);
+extern "C" void func_0015F438__Fv();
+extern "C" void func_0015F3A8__FPv();
+extern "C" void func_0015F2F8__FP7AI_Boss();
+extern char data_00265798[];
+extern char data_00265880[];
+extern int data_002659D4;
+
+void AI_Boss::VirtSlot4()
+{
+    if (*(int *)&mFlags20 >= 0)
+    {
+        Vec3f *pos = &mPosE0;
+        func_00158970__FPvP5Vec3fT0(this, pos, data_00265798);
+        if (data_002659D4 == 0)
+        {
+            func_00150FD0(0x100, (void *)func_0015F438__Fv, this, pos);
+        }
+        int v = func_001B5A68__FPvT0(data_00265880, field_0x1F4 + 4);
+        if (v != 0)
+        {
+            if (v >= 0)
+            {
+                if (v < 3)
+                {
+                    func_00150FD0(8, (void *)func_0015F3A8__FPv, this, pos);
+                    func_00150FD0(1, (void *)func_0015F2F8__FP7AI_Boss, this, pos);
+                }
+            }
+        }
+    }
+    void *a0 = mFieldA0;
+    if (*(int *)((char *)a0 + 0x18) & 0x80)
+    {
+        func_0018C900__FPv(a0);
+    }
+}

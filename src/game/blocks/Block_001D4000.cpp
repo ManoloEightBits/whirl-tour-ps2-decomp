@@ -630,3 +630,71 @@ void func_001D5380(char *arg0, int arg1, f32 fparg0, f32 fparg1)
     o->b[idx] = fparg0;
     o->c[idx] = fparg1;
 }
+
+struct UnkObj1D52C0
+{
+    char pad00[0xF0];
+    int mArrF0[6];
+    f32 mArr108[6];
+    f32 mArr120[6];
+    int mArr138[3];
+    int mArr144[3];
+    f32 mArr150[3];
+    f32 mArr15C[3];
+};
+
+void func_001D52C0(UnkObj1D52C0 *arg0, int arg1, f32 arg2, f32 arg3)
+{
+    arg0->mArrF0[arg1] = 2;
+    arg0->mArr108[arg1] = arg2;
+    arg0->mArr120[arg1] = arg3;
+}
+
+void func_001D5350(UnkObj1D52C0 *arg0, int arg1)
+{
+    arg0->mArrF0[arg1 + 3] = 1;
+}
+
+void func_001D52E8(UnkObj1D52C0 *arg0, int arg1, f32 arg2)
+{
+    do { arg0->mArr138[0] = arg1; arg0->mArr150[0] = arg2; } while (0);
+    do { arg0->mArr150[2] = arg2; arg0->mArr150[1] = arg2; } while (0);
+    do { arg0->mArr138[2] = arg1; arg0->mArr138[1] = arg1; } while (0);
+}
+
+void func_001D53A8(UnkObj1D52C0 *arg0, int arg1, f32 arg2)
+{
+    do { arg0->mArr144[0] = arg1; arg0->mArr15C[0] = arg2; } while (0);
+    do { arg0->mArr15C[2] = arg2; arg0->mArr15C[1] = arg2; } while (0);
+    do { arg0->mArr144[2] = arg1; arg0->mArr144[1] = arg1; } while (0);
+}
+
+struct UnkObj1D40C0
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+    f32 mRadius10;
+};
+
+struct Vec3f_1D40C0
+{
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
+int func_001D40C0(UnkObj1D40C0 *arg0, Vec3f_1D40C0 *arg1, f32 arg2)
+{
+    f32 d[3];
+    d[0] = fabsf(arg1->x - arg0->x);
+    d[1] = fabsf(arg1->y - arg0->y);
+    d[2] = fabsf(arg1->z - arg0->z);
+    f32 r = arg2 * 0.5f + arg0->mRadius10;
+    if (d[0] > r) return 0;
+    if (d[1] > r) return 0;
+    if (d[2] > r) return 0;
+    if (d[0] * d[0] + d[1] * d[1] + d[2] * d[2] >= r * r * 3.0f) return 0;
+    return 1;
+}

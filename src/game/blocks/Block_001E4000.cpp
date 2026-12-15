@@ -598,3 +598,69 @@ int func_001E5290(char *arg0, const char *arg1)
     func_0020CAD0("\n");
     return 0;
 }
+
+struct UnkNode1E4A28
+{
+    UnkNode1E4A28 *mNext00;
+    char pad04[0x5C];
+    int mField60;
+};
+
+struct UnkObj1E4A28
+{
+    char pad00[0x20];
+    UnkNode1E4A28 *mHead20;
+};
+
+int func_001E4A28(UnkObj1E4A28 *arg0)
+{
+    int n = 0;
+    UnkNode1E4A28 *p = arg0->mHead20;
+    while (p != 0)
+    {
+        if (p->mField60 >= 0)
+            return n;
+        p = p->mNext00;
+        n++;
+    }
+    return n;
+}
+
+struct UnkObj1E6830
+{
+    char pad00[0x1C];
+    f32 *mPtr1C;
+    f32 *mPtr20;
+    f32 *mPtr24;
+    f32 *mPtr28;
+    char pad2C[0x08];
+    int *mIdx34;
+    int pad38;
+    int mCount3C;
+    int pad40;
+    int mCount44;
+    int pad48;
+    int mCount4C;
+};
+
+void func_001E6830(UnkObj1E6830 *arg0, f32 arg1)
+{
+    int i;
+    for (i = 0; i < arg0->mCount3C; i++)
+    {
+        arg0->mPtr24[i] += arg1 * arg0->mPtr28[i];
+        arg0->mPtr1C[i] += arg1 * arg0->mPtr20[i];
+    }
+    for (i = arg0->mCount44; i < arg0->mCount4C; i++)
+    {
+        f32 *p = (f32 *)((arg0->mIdx34[i] * 4) + (int)arg0->mPtr24);
+        if (*p < 0.0f)
+            *p = 0.0f;
+    }
+    for (i = 0; i < arg0->mCount44; i++)
+    {
+        f32 *p = (f32 *)((arg0->mIdx34[i] * 4) + (int)arg0->mPtr1C);
+        if (*p < 0.0f)
+            *p = 0.0f;
+    }
+}

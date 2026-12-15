@@ -237,3 +237,12 @@ void func_0021F3D0(UnkObj21F3D0 *a, int i, float x, float y)
     func_0021C7D0(a, v, 2);
 }
 #endif
+
+struct UnkObj21C170
+{
+    char pad00[0xA8];
+    f32 mFieldA8;
+    int padAC;
+    f32 mFieldB0;
+    f32 mFieldB4;
+};

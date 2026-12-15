@@ -724,3 +724,16 @@ f32 InvInertiaMax1D8A80(UnkObj1D8A80 *arg0, Vec3f *arg1)
 
 extern "C" f32 RandomFloat20B3D8__Fv();
 
+struct UnkVec1DBF00
+{
+    u16 mCap;
+    u16 mCount;
+    void *mData;
+};
+
+struct UnkObj1DBF00
+{
+    int mField00;
+    UnkVec1DBF00 mVec04;
+};
+

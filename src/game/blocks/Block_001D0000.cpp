@@ -483,3 +483,41 @@ extern int data_002A9840[];
 extern int data_002ACED8[];
 extern int data_002ACF58[];
 
+void IVP_Ray_Hit_Listener_Slot2_001D3960(void **arg0, int arg1)
+{
+    *arg0 = data_002A9EB8;
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+
+void IVP_Ray_Solver_Slot2_001D3A08(void **arg0, int arg1)
+{
+    *arg0 = data_002A9EB8;
+    if (arg1 & 1)
+    {
+        __builtin_delete(arg0);
+    }
+}
+
+struct UnkItem1D1718
+{
+    char pad00[0x0C];
+    int mIdxC;
+    int mIdx10;
+};
+
+struct UnkVec1D1718
+{
+    u16 mCap;
+    u16 mCount;
+    UnkItem1D1718 **mData;
+};
+
+struct UnkObj1D1718
+{
+    char pad00[0x94];
+    UnkVec1D1718 mVec94;
+};
+

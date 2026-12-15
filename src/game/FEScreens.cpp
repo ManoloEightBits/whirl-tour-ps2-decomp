@@ -1951,6 +1951,25 @@ void FECharacterScreen::VirtSlot4()
     }
 }
 
+extern FEOwnerRec data_002624B8[][7];
+extern FEOwnerRec data_00262560[][7];
+
+void FECharacterScreen::Helper169EF8(int idx)
+{
+    int row = 0;
+    if (mCount164 >= 2)
+        row = (idx == 0);
+    AddItem48(&data_002624B8[row][mArr2C4[idx]]);
+}
+
+void FECharacterScreen::Helper169F50(int idx)
+{
+    int row = 0;
+    if (mCount164 >= 2)
+        row = (idx == 0);
+    AddItem48(&data_00262560[row][mArr2C4[idx]]);
+}
+
 int FECharacterScreen::Helper16A030()
 {
     int ok = 1;

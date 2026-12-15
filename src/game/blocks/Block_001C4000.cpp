@@ -934,3 +934,9 @@ void *VHashRemovePtr1C61C8(int, int, int) __asm__("func_0020D328__Fiii");
 void __builtin_delete(void *);
 }
 
+struct UnkObj1C4B50
+{
+    int pad00;
+    Vec3f mPos04;
+};
+

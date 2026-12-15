@@ -739,3 +739,121 @@ f32 Vec3Len208690(Vec3f *v)
     return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
 }
 
+struct UnkEntry20B148
+{
+    int pad00;
+    u16 mNext04;
+    u16 pad06;
+    f32 mTime08;
+    int mVal0C;
+};
+
+struct UnkList20B148
+{
+    int pad00;
+    UnkEntry20B148 *mEntries04;
+};
+
+struct UnkObj20B148
+{
+    UnkList20B148 *mList00;
+    u16 mIdx04;
+};
+
+int func_0020B148(UnkObj20B148 *arg0, f32 arg1)
+{
+    int idx = *(int *)&arg0->mIdx04;
+    if (idx != 0xFFFF)
+    {
+        UnkEntry20B148 *e = &arg0->mList00->mEntries04[idx];
+        if (arg1 <= e->mTime08)
+        {
+            return 0;
+        }
+        *(int *)&arg0->mIdx04 = e->mNext04;
+        return e->mVal0C;
+    }
+    return 0;
+}
+
+struct UnkNode20A860
+{
+    UnkNode20A860 *mNext00;
+    f32 mVal04;
+    int pad08;
+    int mRes0C;
+};
+
+struct UnkTable20A860
+{
+    int mSize00;
+    int pad04;
+    int pad08;
+    UnkNode20A860 **mBuckets0C;
+};
+
+struct UnkIter20A860
+{
+    UnkTable20A860 *mTable00;
+    UnkNode20A860 *mNode04;
+    int mBucket08;
+};
+
+int func_0020A860(UnkIter20A860 *arg0, f32 arg1)
+{
+    while (1)
+    {
+        UnkNode20A860 *cur = arg0->mNode04;
+        if (cur != 0)
+        {
+            cur = cur->mNext00;
+            arg0->mNode04 = cur;
+        }
+        if (cur == 0)
+        {
+            UnkTable20A860 *t = arg0->mTable00;
+            while (1)
+            {
+                int bucket = arg0->mBucket08 + 1;
+                arg0->mBucket08 = bucket;
+                if (bucket >= t->mSize00)
+                    return 0;
+                UnkNode20A860 *head = t->mBuckets0C[bucket];
+                arg0->mNode04 = head;
+                if (head != 0)
+                    break;
+            }
+        }
+        if (arg0->mNode04->mVal04 < arg1)
+            return arg0->mNode04->mRes0C;
+    }
+}
+
+struct UnkElem20AA78
+{
+    int pad00;
+    f32 mKey04;
+};
+
+struct UnkTree20AA78
+{
+    int mSize00;
+    UnkElem20AA78 **mNodes04;
+};
+
+void func_0020AA78(UnkTree20AA78 *arg0, UnkElem20AA78 *arg1, int arg2)
+{
+    int idx = arg2 + arg0->mSize00;
+    f32 key = arg1->mKey04;
+    arg0->mNodes04[idx] = arg1;
+    u32 step = (u32)arg0->mSize00 >> 1;
+    while (step != 0)
+    {
+        idx >>= 1;
+        UnkElem20AA78 *cur = arg0->mNodes04[idx];
+        if (cur != 0 && cur->mKey04 <= key)
+            break;
+        step >>= 1;
+        arg0->mNodes04[idx] = arg1;
+    }
+}

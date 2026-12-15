@@ -920,3 +920,71 @@ void func_001F4768(int arg0Int, f32 *arg1)
     v->y = y;
     v->z = z;
 }
+
+extern "C" void func_001F54B8(void *, void *);
+struct UnkObjV130;
+void func_001DCB50(UnkObjV130 *, int);
+
+struct UnkPair1F7668
+{
+    void *a;
+    int b;
+};
+
+struct UnkObj1F7668
+{
+    char pad00[0x0C];
+    void *mObj0C;
+    char pad10[0x4C];
+    UnkVec1F6AE8 mVec5C;
+};
+
+int *func_001F72A0(int *arg0, int arg1)
+{
+    *arg0 = arg1;
+    return arg0;
+}
+
+int func_00214658(int, int);
+extern "C" void *func_0020DB00__Fiii(int, void *, int);
+extern "C" void func_0020D328__Fiii(int, void *, int);
+extern "C" void func_001F74D0__FP12UnkObj1F7540i(void *, int);
+extern "C" void func_001F7540__FP12UnkObj1F7540i(void *, int);
+extern "C" void __builtin_delete(void *);
+
+struct UnkTmp1F6610
+{
+    int mKey00;
+    UnkVec1F6AE8 mVec04;
+};
+
+struct UnkEntry1F6610
+{
+    int mKey00;
+    UnkVec1F6AE8 mVec04;
+    void *mInline0C[1];
+};
+
+struct UnkListener1F6610
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2(int);
+};
+
+struct UnkSub1F6610
+{
+    char pad00[0x2C];
+    UnkListener1F6610 *mListener2C;
+};
+
+struct UnkObj1F6610
+{
+    int pad00;
+    UnkSub1F6610 *mSub04;
+    int mTbl08;
+    int mTbl0C;
+    int mField10;
+    int mField14;
+};
+

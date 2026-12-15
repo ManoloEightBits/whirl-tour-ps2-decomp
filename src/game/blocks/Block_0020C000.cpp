@@ -5,7 +5,6 @@
 
 extern "C" void __builtin_delete(void *);
 
-
 struct UnkObj20DDB0
 {
     char pad00[0x0C];
@@ -97,7 +96,6 @@ float func_001B18B8(float);
 struct UnkObj20BB58 { float mField00; float mField04; float mField08; };
 
 extern "C" void __builtin_delete(void *);
-
 
 extern char data_002ACCC0;
 
@@ -1048,3 +1046,56 @@ char *vaFormat20C938(const char *fmt, ...)
     }
     return 0;
 }
+
+extern "C" int sprintf(char *, const char *, ...);
+void ActionFree20A0E8(void *);
+
+extern "C" int func_0022E470(char *, int, int);
+extern char data_002B48A8[];
+extern char data_002ACC80[];
+
+char *func_0020CDF0(int arg0)
+{
+    while (func_0022E470(data_002B48A8, 1000, arg0) != 0)
+    {
+        if (data_002B48A8[0] != '#')
+        {
+            char *tok = NextToken20CFF0(data_002B48A8, data_002ACC80);
+            if (tok != 0)
+            {
+                return tok;
+            }
+        }
+    }
+    return 0;
+}
+
+extern "C" int func_002113D0__Fv(int, void *);
+extern "C" int printf(const char *, ...);
+extern char data_002ACD98[];
+
+struct UnkVec20F7D0
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+};
+
+struct UnkNode20F7D0
+{
+    int mX00;
+    int mY04;
+    int mZ08;
+    int mField0C;
+    int mLevel10;
+    UnkNode20F7D0 *mParent14;
+    UnkVec20F7D0 mVec18;
+    UnkVec20F7D0 mVec20;
+};
+
+struct UnkMgr20F7D0
+{
+    char pad00[0x170];
+    int mTbl170;
+};
+

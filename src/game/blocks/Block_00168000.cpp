@@ -511,3 +511,44 @@ void func_001687C8(f32 dt)
         }
     }
 }
+
+extern "C" {
+void func_00150FD0__FiPvN21(int, void *, void *, void *);
+void __builtin_delete(void *);
+void Destroy__14UnkArray1BB0D0(int);
+void func_001B50D8__FP5Vec3f(Vec3f *);
+}
+void func_00168428(UnkObj168428 *, const Vec3f_168428 *, const Vec3f_168428 *, f32, f32);
+
+void func_00168E20()
+{
+    Vec3f sp0;
+    sp0.x = 0.0f;
+    sp0.y = 0.0f;
+    sp0.z = 0.0f;
+    func_00150FD0__FiPvN21(8, (void *)DrawQuadArray168E60, data_002624B0, &sp0);
+}
+
+void func_00168D28()
+{
+    int *p = data_002624B0;
+    if (p != 0)
+    {
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*data_002624B0); i++)
+        {
+            char *e = *(char **)ArrayGetElement1BB098__FPvi(*data_002624B0, i);
+            if (e != 0)
+            {
+                MemFree1BD978(*(void **)(e + 0x20));
+                MemFree1BD978(*(void **)(e + 0x24));
+                MemFree1BD978(*(void **)(e + 0x28));
+                MemFree1BD978(*(void **)(e + 0x1C));
+                __builtin_delete(e);
+            }
+        }
+        Destroy__14UnkArray1BB0D0(*p);
+        __builtin_delete(p);
+    }
+    data_002624B0 = 0;
+}
+

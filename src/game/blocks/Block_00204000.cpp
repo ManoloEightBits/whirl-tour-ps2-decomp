@@ -832,3 +832,50 @@ int func_00207AC8(f32 *r0, f32 *r1, f32 *r2, f32 *r3, f32 a, f32 b, f32 c, f32 d
     *r3 = a * inv;
     return 1;
 }
+
+struct UnkVirt204A18
+{
+    virtual void Slot0(int);
+};
+
+struct UnkObj204A18
+{
+    char pad00[0x20];
+    UnkVirt204A18 mObj20;
+};
+
+void func_00204A18(UnkObj204A18 *arg0)
+{
+    UnkVirt204A18 *p = &arg0->mObj20;
+    p->Slot0(0);
+}
+
+extern "C" void func_0020BBB8(f32);
+
+int func_00207180(int arg0)
+{
+    func_0020BBB8(1.0f);
+    return arg0;
+}
+
+f32 func_002070F0(f32 (*arg0)[4], int arg1, int arg2)
+{
+    int off = arg2 * 4 + arg1 * 16;
+    return *(f32 *)((int)arg0 + off);
+}
+
+void func_00207108(f32 (*arg0)[4], int arg1, int arg2, f32 arg3)
+{
+    int off = arg2 * 4 + arg1 * 16;
+    *(f32 *)((int)arg0 + off) = arg3;
+}
+
+f32 func_002078D8(f32 arg0)
+{
+    if (arg0 < 1.0f)
+    {
+        return ((f32 (*)(f32))func_001B1850)(arg0);
+    }
+    return 0.0f;
+}
+

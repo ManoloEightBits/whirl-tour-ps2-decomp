@@ -616,3 +616,35 @@ void func_001EAE50(void *arg0Void, int arg1, int arg2)
         arg0->mData04[i * arg0->mStride24 + arg2] = tmp;
     }
 }
+
+extern "C" f32 fabsf(f32);
+void func_001E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2);
+
+void func_001E9C48(UnkObj1E9CF0 *arg0, int arg1)
+{
+    int best = -1;
+    f32 maxVal = fabsf(arg0->mMat0C[arg1 * arg0->mStride08 + arg1]);
+    for (int i = arg0->mCols04 - 1; i > arg1; i--)
+    {
+        f32 v = fabsf(arg0->mMat0C[i * arg0->mStride08 + arg1]);
+        if (v > maxVal)
+        {
+            maxVal = v;
+            best = i;
+        }
+    }
+    if (best >= 0)
+    {
+        func_001E9CF0(arg0, arg1, best);
+    }
+}
+
+f32 func_001E9FE8(UnkObj1E9CF0 *arg0, int arg1, int arg2)
+{
+    return ((f32 *)((arg1 * 4) + (int)arg0->mMat0C))[arg0->mStride08 * arg2];
+}
+
+void func_001E9FC0(UnkObj1E9CF0 *arg0, int arg1, int arg2, f32 arg3)
+{
+    ((f32 *)((arg1 * 4) + (int)arg0->mMat0C))[arg0->mCols04 * arg2] = arg3;
+}

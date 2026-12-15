@@ -339,3 +339,45 @@ int func_001EF158(int arg0, int arg1)
     }
     return 0;
 }
+
+int func_001EEBB8(int arg0)
+{
+    int i = 2; while (i-- != 0) {}
+    i = 2; while (i-- != 0) {}
+    i = 2; while (i-- != 0) {}
+    i = 2; while (i-- != 0) {}
+    return arg0;
+}
+
+struct UnkObj1DA148;
+extern "C" void *func_001DA148__FP12UnkObj1DA148();
+struct UnkObj1E1700
+{
+    int mField00;
+    char pad04[0x2C];
+    int mArr30[2];
+    int GetField2b();
+};
+
+struct UnkVec1EF1E8
+{
+    u16 mCap;
+    u16 mCount;
+    UnkObj1E1700 **mData;
+};
+
+struct UnkSub1EF1E8
+{
+    char pad00[0x34];
+    UnkVec1EF1E8 mVec34;
+};
+
+struct UnkTop1EF1E8
+{
+    char pad00[0x08];
+    UnkSub1EF1E8 *mSub08;
+};
+
+extern "C" void func_00209B60(int, void *);
+extern "C" void func_001D9490(int, int, void *, int, char *, char *);
+

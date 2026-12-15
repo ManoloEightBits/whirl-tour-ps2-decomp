@@ -754,3 +754,17 @@ void func_001E1CA8(int *vInt, char *arg1)
     for (; j < v->mCount02; j++)
         v->mData04[j] = v->mData04[j + 1];
 }
+
+struct UnkObj1E1EA8
+{
+    char pad00[0x26];
+    u16 mCount26;
+};
+
+void func_001E1EA8(UnkObj1E1EA8 *arg0)
+{
+    for (int i = arg0->mCount26 - 1; i >= 0; i--)
+    {
+    }
+}
+
