@@ -53,7 +53,7 @@ void ActionStrcpy1C38D0(char *arg0, char *arg1)
 void ArrayClear1BB128(int);         // 0x001BB128
 int func_001C0840(void *);       // 0x001C0840
 int ByteSwap32_1C13A8(unsigned int); // 0x001C13A8
-void ByteSwap16_1C13D0(int);         // 0x001C13D0
+int ByteSwap16_1C13D0(int);          // 0x001C13D0
 
 // ByteBuffer1C0E80 (0x001C0E80..0x001C10D0): no RTTI; its layout is the fields these methods use.
 struct ByteBuffer1C0E80
@@ -1212,4 +1212,29 @@ char *func_001C0E88(char *arg0, const char *arg1)
         }
     }
     return 0;
+}
+
+#ifdef NON_MATCHING
+// 0x001C1450: 20 of 35 words differ (mtc1 float store)
+void ByteSwap3Words1C1450(int arg0)
+{
+    union U { u32 u; f32 f; };
+    U *p = (U *)arg0;
+    u32 a = p[0].u;
+    u32 b = p[1].u;
+    u32 c = p[2].u;
+    U ua, ub, uc;
+    ua.u = (a >> 0x18) | ((a & 0xFF0000) >> 8) | ((a & 0xFF00) << 8) | (a << 0x18);
+    ub.u = (b >> 0x18) | ((b & 0xFF0000) >> 8) | ((b & 0xFF00) << 8) | (b << 0x18);
+    uc.u = (c >> 0x18) | ((c & 0xFF0000) >> 8) | ((c & 0xFF00) << 8) | (c << 0x18);
+    p[0].f = ua.f;
+    p[1].f = ub.f;
+    p[2].f = uc.f;
+}
+#endif
+
+int ByteSwap16_1C13D0(int arg0)
+{
+    u16 x = arg0;
+    return (x >> 8) | ((x & 0xFF) << 8);
 }

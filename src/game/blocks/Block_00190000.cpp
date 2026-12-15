@@ -509,8 +509,6 @@ int UnkObj191050::Begin191128(int idx, const char *name)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 2/34 diffs: mField34/mField3C store order at +0x05C
 int func_00191128(void *arg0, int arg1, const char *arg2)
 {
     int ret = 0;
@@ -520,14 +518,13 @@ int func_00191128(void *arg0, int arg1, const char *arg2)
         o->mField48 = arg1;
         char *p = (char *)arg0 + (arg1 * 0x1A00 + 0x80);
         strcpy(p + 0x1900, arg2);
-        o->mField34 = 0;
-        o->mField30 = 3;
         o->mField3C = 0;
+        o->mField30 = 3;
+        o->mField34 = 0;
         ret = 1;
     }
     return ret;
 }
-#endif
 
 int func_001911B0(int arg0, int arg1)
 {

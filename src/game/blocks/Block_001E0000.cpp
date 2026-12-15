@@ -772,3 +772,59 @@ void func_001E1EA8(UnkObj1E1EA8 *arg0)
     }
 }
 
+void func_001F1220(void *); // 0x001F1220
+void func_001F77D8(void *); // 0x001F77D8
+void func_001E20F8(void *); // 0x001E20F8
+
+struct UnkSub1E2668
+{
+    char pad00[0x20];
+    void *mField20; // 0x20
+    char pad24[0x8];
+    int mField2C; // 0x2C
+    char pad30[0x4];
+    char pad34[0x2];
+    s16 mCount36; // 0x36
+    void **mArr38; // 0x38
+    char pad3C[0x2];
+    s16 mField3E; // 0x3E
+};
+
+struct UnkObj1E2668
+{
+    void *mField00;
+    UnkSub1E2668 *mSub04;
+};
+
+struct UnkArg1E2668
+{
+    char pad00[0xC];
+    u32 *mPtr0C;
+};
+
+#ifdef NON_MATCHING
+// 0x001E2668: 37 of 60 words differ
+void func_001E2668(UnkObj1E2668 *arg0, UnkArg1E2668 *arg1)
+{
+    struct Vec { u16 pad00; u16 mCount02; void **mArr04; };
+    UnkSub1E2668 *sub = arg0->mSub04;
+    if (sub->mField3E < 2)
+    {
+        func_001F1220(sub->mField20);
+        return;
+    }
+    func_001F77D8(sub);
+    if ((*arg1->mPtr0C >> 0xC) & 3)
+    {
+        Vec *v = (Vec *)((char *)arg0->mSub04 + 0x34);
+        for (int i = v->mCount02 - 1; i >= 0; i--)
+            ((UnkSub1E2668 *)v->mArr04[i])->mField2C = 0;
+    }
+    if (!((*arg1->mPtr0C >> 0xA) & 3))
+    {
+        Vec *v = (Vec *)((char *)arg0->mSub04 + 0x34);
+        for (int i = v->mCount02 - 1; i >= 0; i--)
+            func_001E20F8(v->mArr04[i]);
+    }
+}
+#endif

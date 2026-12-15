@@ -486,3 +486,13 @@ int func_001CA5C8(int arg0, int arg1)
     int a = (arg1 << 4) + 0x18;
     return arg0 + a;
 }
+
+extern void *data_002A9930;
+extern "C" void __builtin_delete(void *);
+
+void IVP_Synapse_Real_Slot5_001CA660(void **arg0, int arg1)
+{
+    arg0[1] = &data_002A9930;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

@@ -163,3 +163,39 @@ void func_0022E598(UnkFile22E598 *arg0, short arg1, short arg2, int arg3)
     } while (0);
     arg0->mField1C = arg0;
 }
+
+struct UnkNode22C370
+{
+    int mSize00;
+    int mField04;
+    u32 mAddr08;
+    u32 mLen0C;
+};
+
+struct UnkArr22C370
+{
+    UnkNode22C370 **mData00;
+    int mCount04;
+};
+
+void func_0022C370(UnkNode22C370 *arg0, UnkArr22C370 *arg1, u32 *arg2, u32 *arg3)
+{
+    u32 minAddr = *arg2;
+    u32 maxAddr = *arg3;
+    while (arg0->mSize00 != 0)
+    {
+        if (arg0->mField04 != 0 && arg0->mAddr08 != 0)
+        {
+            arg1->mData00[arg1->mCount04++] = arg0;
+            u32 addr = arg0->mAddr08;
+            u32 end = addr + arg0->mLen0C;
+            if (addr < minAddr)
+                minAddr = addr;
+            if (maxAddr < end)
+                maxAddr = end;
+        }
+        arg0 = (UnkNode22C370 *)((char *)arg0 + arg0->mSize00 + 4);
+    }
+    *arg2 = minAddr;
+    *arg3 = maxAddr;
+}

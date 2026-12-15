@@ -1272,3 +1272,39 @@ int func_00141008()
         return 1;
     return 0;
 }
+
+struct UnkParser143AB8
+{
+    int ReadString1C2C78(const char *, char *); // 0x001C2C78
+    int ReadFloat1C3270(const char *, f32 *);   // 0x001C3270
+};
+
+int HashStringCRC32(const char *); // 0x001B1CD0
+int func_001C2860(UnkParser143AB8 *, const char *, void *); // 0x001C2860
+
+struct UnkSound143AB8
+{
+    int mRetrigger00;
+    int mSound04;
+    f32 mRadius08;
+};
+
+#ifdef NON_MATCHING
+// 0x00143AB8: 35 of 47 words differ (ReadString("name") 3rd arg)
+void func_00143AB8(UnkParser143AB8 *arg0, UnkSound143AB8 *arg1)
+{
+    char sp0[0x40];
+    f32 sp40;
+    int sp44;
+    arg1->mSound04 = 0;
+    arg1->mRetrigger00 = 1;
+    arg1->mRadius08 = 10.0f;
+    arg0->ReadString1C2C78("name", sp0);
+    if (arg0->ReadString1C2C78("sound", sp0) != 0)
+        arg1->mSound04 = HashStringCRC32(sp0);
+    if (arg0->ReadFloat1C3270("radius", &sp40) != 0)
+        arg1->mRadius08 = sp40;
+    if (func_001C2860(arg0, "retrigger", &sp44) != 0)
+        arg1->mRetrigger00 = sp44;
+}
+#endif

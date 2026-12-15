@@ -122,9 +122,15 @@ def mnemonic(word):
 
 def run_quiet(tool_dir, exe, args):
     """verify.run_tool without printing warnings: returns (ok, stderr)."""
-    env = dict(os.environ, WINEPREFIX=str(Path.home() / '.wine-ps2'), WINEDEBUG='-all', WINEARCH='win32')
+    exe_path = tool_dir / exe
+    if not exe_path.is_file() and exe.endswith('.exe') and (tool_dir / exe[:-4]).is_file():
+        cmd = [str(tool_dir / exe[:-4]), *args]
+        env = dict(os.environ)
+    else:
+        env = dict(os.environ, WINEPREFIX=str(Path.home() / '.wine-ps2'), WINEDEBUG='-all', WINEARCH='win32')
+        cmd = ['wine', str(exe_path), *args]
     try:
-        p = subprocess.run(['wine', str(tool_dir / exe), *args], cwd=verify.ROOT, env=env,
+        p = subprocess.run(cmd, cwd=verify.ROOT, env=env,
                            capture_output=True, text=True, errors='replace', timeout=verify.TOOL_TIMEOUT)
     except subprocess.TimeoutExpired:
         return False, '%s timed out' % exe
@@ -219,7 +225,9 @@ class Sweep:
     def compile(self, addr, draft):
         """Returns (words, relocs {index: (kind, symbol)}, None, '') or (None, None, error, stderr)."""
         comp = Path(self.args.compilers).resolve()
-        tool_dir = comp / verify.compiler_for_addr(addr) / verify.TOOL_DIR
+        comp_name = verify.compiler_for_addr(addr)
+        tool_dir = comp / comp_name / verify.tool_dir_for(comp_name)
+        cflags = [f for f in verify.CFLAGS if f != '-fno-exceptions'] if comp_name == verify.RUNTIME_COMPILER else verify.CFLAGS
         stem = TMP / ('%08X' % addr)
         c, i, s, o = (stem.with_suffix(x) for x in ('.c', '.i', '.s', '.o'))
         files = [c, i, s, o, s.with_name(s.stem + '.as.s')]
@@ -227,7 +235,7 @@ class Sweep:
         try:
             c.write_text(PRELUDE + draft)
             for exe, args in (('cpp.exe', ['-nostdinc', r(c), r(i)]),
-                              ('cc1.exe', verify.CFLAGS + [r(i), '-o', r(s)])):
+                              ('cc1.exe', cflags + [r(i), '-o', r(s)])):
                 ok, err = run_quiet(tool_dir, exe, args)
                 if not ok:
                     return None, None, first_error(err), err

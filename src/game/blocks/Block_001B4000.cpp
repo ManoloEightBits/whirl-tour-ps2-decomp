@@ -1105,3 +1105,24 @@ void *func_001B6E98(int arg0, int arg1)
     return v0;
 }
 
+void Mat4x4RotX1B40A0(Mat4x4f *m, f32 angle)
+{
+    f32 c = Cos1B19E8(angle);
+    f32 s = Sin1B1910(angle);
+    m->row[0].x = 1.0f;
+    m->row[0].y = 0.0f;
+    m->row[0].z = 0.0f;
+    m->row[0].w = 0.0f;
+    m->row[1].x = 0.0f;
+    m->row[1].y = c;
+    m->row[1].z = s;
+    m->row[1].w = 0.0f;
+    m->row[2].x = 0.0f;
+    m->row[2].y = -s;
+    m->row[2].z = c;
+    m->row[2].w = 0.0f;
+    m->row[3].x = 0.0f;
+    m->row[3].y = 0.0f;
+    m->row[3].z = 0.0f;
+    m->row[3].w = 1.0f;
+}

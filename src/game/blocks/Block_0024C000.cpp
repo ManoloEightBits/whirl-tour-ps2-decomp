@@ -327,3 +327,12 @@ int func_0024F900(int *arg0, int *arg1, int *arg2, int *arg3)
     *arg3 &= ~1;
     return ret;
 }
+
+extern "C" int sprintf(char *, const char *, ...); // 0x00231300
+
+void MpegErrorFmt24C850(const char *fmt, int arg)
+{
+    char buf[0x100];
+    sprintf(buf, fmt, arg);
+    MpegError24C880(buf);
+}

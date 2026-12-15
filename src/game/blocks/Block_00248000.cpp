@@ -206,3 +206,423 @@ int func_0024C0E0(UnkObj24BED8 *arg0, int arg1)
     sub->mFieldE8 = arg1;
     return old;
 }
+
+void func_0022A8F0(long, long); // 0x0022A8F0
+
+int func_00249308(long *arg0)
+{
+    long v = arg0[1];
+    func_0022A8F0(v, v);
+    return 0;
+}
+
+extern int data_002BA4C0[];
+extern int data_0027FE80;
+extern int data_0027FE84;
+extern int data_002B8F00[];
+
+void *func_002496E8(void **arg0, void **arg1)
+{
+    *arg0 = data_002BA4C0;
+    *arg1 = &data_0027FE80;
+    data_002BA4C0[0x3C / 4] = data_0027FE84;
+    return data_002B8F00;
+}
+
+void func_00249B90(u32 arg0)
+{
+    struct S { int n0; int n1; u8 *dst0; u8 *dst1; u8 buf0[0x40]; u8 buf1[0x40]; };
+    S *s = (S *)(arg0 | 0x20000000);
+    if (s->n0 != 0)
+    {
+        u8 *dst = s->dst0;
+        for (int i = 0; i < s->n0; i++)
+            *dst++ = s->buf0[i];
+    }
+    if (s->n1 != 0)
+    {
+        u8 *dst = s->dst1;
+        for (int i = 0; i < s->n1; i++)
+            *dst++ = s->buf1[i];
+    }
+}
+
+u32 func_002527F8(int, int); // 0x002527F8
+void func_00252848(int); // 0x00252848
+int func_00252740(int, int); // 0x00252740
+void func_0024B4C8(int, int *); // 0x0024B4C8
+
+int func_0024B378(int arg0, int *arg1)
+{
+    func_002527F8(arg0, 0x22);
+    u32 a = func_002527F8(arg0, 3);
+    func_00252848(arg0);
+    u32 b = func_002527F8(arg0, 0xF);
+    func_00252848(arg0);
+    u32 c = func_002527F8(arg0, 0xF);
+    func_00252848(arg0);
+    arg1[0] = func_002527F8(arg0, 9);
+    func_002527F8(arg0, 0x1E);
+    u32 n = func_002527F8(arg0, 3);
+    arg1[2] = (a >> 2) & 1;
+    arg1[1] = (a << 0x1E) | (b << 0xF) | c;
+    for (u32 i = 0; i < n; i++)
+        func_002527F8(arg0, 8);
+    if (func_00252740(arg0, 0x20) == 0x1BB)
+    {
+        arg1[3] = 1;
+        func_0024B4C8(arg0, arg1);
+    }
+    else
+    {
+        arg1[3] = 0;
+    }
+    return 1;
+}
+
+extern "C" u32 strlen(const char *);
+extern "C" void *memcpy(void *, const void *, u32);
+extern char data_002B94C0[];
+
+void func_0024A348(char *arg0)
+{
+    if (arg0 != 0)
+    {
+        const char *src = (const char *)((u32)data_002B94C0 | 0x20000000);
+        u32 len = (strlen(src) >= 0x400U) ? 0x3FF : strlen(src);
+        memcpy(arg0, (const char *)((u32)data_002B94C0 | 0x20000000), len);
+        arg0[len] = 0;
+    }
+}
+
+int IsHandleValid23BD30(void *); // 0x0023BD30
+void func_00249EE8(int); // 0x00249EE8
+void SignalSema(int); // 0x00239980
+
+#ifdef NON_MATCHING
+// 0x00249F30: 35 of 57 words differ
+int func_00249F30(int arg0, int *arg1, int *arg2)
+{
+    if (data_0027FE80 == 0)
+        return -1;
+    int busy = IsHandleValid23BD30(data_002B8F00);
+    if (arg0 == 0)
+    {
+        while (busy != 0)
+        {
+            busy = IsHandleValid23BD30(data_002B8F00);
+            if (busy == 0)
+                break;
+            func_00249EE8(0x3C);
+        }
+    }
+    int ok = (busy == 0);
+    if (arg1 != 0)
+        *arg1 = data_0027FE80;
+    if (ok != 0)
+    {
+        data_0027FE80 = 0;
+        if (arg2 != 0)
+            *arg2 = data_002BA4C0[0];
+        SignalSema(data_0027FE84);
+    }
+    return ok;
+}
+#endif
+
+int func_002399B0(int); // 0x002399B0
+int func_0023BB40(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
+extern int data_002B8F80[];
+
+int func_00249718(int arg0)
+{
+    if (func_002399B0(data_0027FE84) < 0)
+        return -0xC8;
+    if (data_002B8F00[9] == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    data_002B8F80[5] = arg0;
+    int r = func_0023BB40(data_002B8F00, 0x14, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    if (r == 0)
+        data_0027FE80 = 0x14;
+    else
+        SignalSema(data_0027FE84);
+    return r;
+}
+
+int func_00249A00(int arg0)
+{
+    if (func_002399B0(data_0027FE84) < 0)
+        return -0xC8;
+    if (data_002B8F00[9] == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    data_002B8F80[0] = arg0;
+    int r = func_0023BB40(data_002B8F00, 3, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    if (r == 0)
+        data_0027FE80 = 3;
+    else
+        SignalSema(data_0027FE84);
+    return r;
+}
+
+int func_0024A710(int arg0)
+{
+    if (func_002399B0(data_0027FE84) < 0)
+        return -0xC8;
+    if (data_002B8F00[9] == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    data_002B8F80[0] = arg0;
+    int r = func_0023BB40(data_002B8F00, 0xA, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    if (r == 0)
+        data_0027FE80 = 0xA;
+    else
+        SignalSema(data_0027FE84);
+    return r;
+}
+
+extern int data_002B9400[];
+void func_00241790(void *, int); // 0x00241790
+void func_0024A010(int); // 0x0024A010
+
+#ifdef NON_MATCHING
+// 0x0024A068: 82 of 82 words differ (-0xB0 vs -0xA0 stack frame)
+int func_0024A068(int arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    if (func_002399B0(data_0027FE84) < 0)
+        return -0xC8;
+    if (data_002B8F00[9] == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    data_002B8F80[1] = arg0;
+    data_002B8F80[2] = arg1;
+    data_002B8F80[7] = (int)data_002B9400;
+    data_002B8F80[5] = (arg2 != 0);
+    data_002B8F80[4] = (arg3 != 0);
+    data_002B8F80[3] = (arg4 != 0);
+    data_002B8F00[10] = arg2;
+    data_002B8F00[11] = arg3;
+    data_002B8F00[12] = arg4;
+    func_00241790(data_002B9400, 0xC0);
+    int r = func_0023BB40(data_002B8F00, 1, 1, data_002B8F80, 0x30, data_002BA4C0, 4, (void (*)())func_0024A010, (int)data_002B9400);
+    if (r == 0)
+        data_0027FE80 = 1;
+    else
+        SignalSema(data_0027FE84);
+    return r;
+}
+#endif
+
+int func_002497D0(int arg0)
+{
+    if (func_002399B0(data_0027FE84) < 0)
+        return -0xC8;
+    if (data_002B8F00[9] == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    data_002B8F80[1] = arg0;
+    int r = func_0023BB40(data_002B8F00, 0x15, 0, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    if (r != 0)
+    {
+        SignalSema(data_0027FE84);
+        return r;
+    }
+    SignalSema(data_0027FE84);
+    return data_002BA4C0[0];
+}
+
+int func_00249AB8(int arg0, int arg1, int arg2)
+{
+    if (func_002399B0(data_0027FE84) < 0)
+        return -0xC8;
+    if (data_002B8F00[9] == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    data_002B8F80[0] = arg0;
+    data_002B8F80[4] = arg1;
+    data_002B8F80[5] = arg2;
+    int r = func_0023BB40(data_002B8F00, 4, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    if (r == 0)
+        data_0027FE80 = 4;
+    else
+        SignalSema(data_0027FE84);
+    return r;
+}
+
+long func_0024ACE8(int, int); // 0x0024ACE8
+extern long data_0027FE88[];
+
+struct UnkEntry24B280
+{
+    long mKey00;
+    long mVal08;
+    int mField10;
+    int mField14;
+};
+
+struct UnkSub24B280
+{
+    char pad00[0x44];
+    UnkEntry24B280 *mEntries44;
+    int mCount48;
+};
+
+struct UnkObj24B280
+{
+    char pad00[0x40];
+    UnkSub24B280 *mSub40;
+};
+
+#ifdef NON_MATCHING
+// 0x0024B280: 21 of 61 words differ ($a0/$a2/$a3 reg rotation)
+int func_0024B280(UnkObj24B280 *arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    struct S { long a; long b; };
+    int ret = 0;
+    UnkSub24B280 *sub = arg0->mSub40;
+    UnkEntry24B280 *entries = sub->mEntries44;
+    long key = func_0024ACE8(arg1, arg2);
+    int count = sub->mCount48;
+    int i;
+    for (i = 0; i < count; i++)
+    {
+        if (key == entries[i].mKey00)
+        {
+            ret = entries[i].mField10;
+            break;
+        }
+    }
+    if (i < 0x40)
+    {
+        sub->mCount48 = count + 1;
+        entries[i].mKey00 = key;
+        entries[i].mField14 = arg4;
+        entries[i].mField10 = arg3;
+        entries[i].mVal08 = ((S *)data_0027FE88)[arg1].b;
+    }
+    return ret;
+}
+#endif
+
+extern "C" char *strncpy(char *, const char *, u32);
+extern char data_002B8FB0[];
+
+int func_0024A3D0(int arg0, int arg1, const char *arg2, int arg3)
+{
+    if (func_002399B0(data_0027FE84) < 0)
+        return -0xC8;
+    if (data_002B8F00[9] == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    if (arg2 == 0 || *arg2 == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0xD2;
+    }
+    *(int *)(data_002B8FB0 + 0) = arg0;
+    *(char **)(data_002B8FB0 + 0x10) = data_002B94C0;
+    *(int *)(data_002B8FB0 + 4) = arg1;
+    strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
+    data_002B8FB0[0x413] = 0;
+    func_00241790(data_002B94C0, 0x400);
+    int r = func_0023BB40(data_002B8F00, 0xC, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, (void (*)())func_0024A348, arg3);
+    if (r == 0)
+        data_0027FE80 = 0xC;
+    else
+        SignalSema(data_0027FE84);
+    return r;
+}
+
+int func_0024A520(int arg0, int arg1)
+{
+    if (func_002399B0(data_0027FE84) < 0)
+        return -0xC8;
+    if (data_002B8F00[9] == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    data_002B8F80[2] = arg1;
+    data_002B8F80[1] = arg0;
+    int r = func_0023BB40(data_002B8F00, 0x10, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    if (r == 0)
+        data_0027FE80 = 0x10;
+    else
+        SignalSema(data_0027FE84);
+    return r;
+}
+
+int func_00249C20(int arg0, void *arg1, int arg2)
+{
+    if (func_002399B0(data_0027FE84) < 0)
+        return -0xC8;
+    if (data_002B8F00[9] == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    data_002B8F80[0] = arg0;
+    data_002B8F80[7] = (int)data_002B9400;
+    data_002B8F80[6] = (int)arg1;
+    data_002B8F80[3] = arg2;
+    func_00241790(arg1, arg2);
+    func_00241790(data_002B9400, 0xC0);
+    int r = func_0023BB40(data_002B8F00, 5, 1, data_002B8F80, 0x30, data_002BA4C0, 4, (void (*)())func_00249B90, (int)data_002B9400);
+    if (r == 0)
+        data_0027FE80 = 5;
+    else
+        SignalSema(data_0027FE84);
+    return r;
+}
+
+void FlushCache(int); // 0x00239BE0
+
+#ifdef NON_MATCHING
+// 0x0024A9A0: 71 of 88 words differ
+int func_0024A9A0(int arg0, int arg1, const char *arg2, const char *arg3)
+{
+    if (func_002399B0(data_0027FE84) < 0)
+        return -0xC8;
+    if (data_002B8F00[9] == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    if (arg2 == 0 || *arg2 == 0 || arg3 == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0xD2;
+    }
+    *(int *)(data_002B8FB0 + 0) = arg0;
+    *(int *)(data_002B8FB0 + 4) = arg1;
+    *(int *)(data_002B8FB0 + 8) = 0x10;
+    strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
+    data_002B8FB0[0x413] = 0;
+    char *s0 = (char *)data_002B8F00 + 0x40;
+    strncpy(s0 + 0x20, arg3, 0x20);
+    *(char **)(data_002B8FB0 + 0x10) = s0;
+    s0[0x3F] = 0;
+    FlushCache(0);
+    int r = func_0023BB40(data_002B8F00, 0xE, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
+    if (r == 0)
+        data_0027FE80 = 0x13;
+    else
+        SignalSema(data_0027FE84);
+    return r;
+}
+#endif

@@ -949,3 +949,41 @@ int func_001DD9B0(int arg0)
     }
     return res * sign;
 }
+
+struct UnkListener1DCAD8_2
+{
+    virtual void Slot1(int);
+    virtual void Slot2(int);
+    virtual void Slot3(int);
+};
+
+struct UnkVec1DCAD8_2
+{
+    u16 mMemSize00;
+    u16 mCount02;
+    UnkListener1DCAD8_2 **mElems04;
+};
+
+#ifdef NON_MATCHING
+// 0x001DCAD8, 0x001DCBC8, 0x001DCE58: 7 of 30 words differ (prologue addiu $a0 before sq $s2)
+void func_001DCAD8(char *arg0, int arg1)
+{
+    UnkVec1DCAD8_2 *v = (UnkVec1DCAD8_2 *)(arg0 + 0x130);
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+        v->mElems04[i]->Slot1(arg1);
+}
+
+void func_001DCBC8(char *arg0, int arg1)
+{
+    UnkVec1DCAD8_2 *v = (UnkVec1DCAD8_2 *)(arg0 + 0x130);
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+        v->mElems04[i]->Slot3(arg1);
+}
+
+void func_001DCE58(char *arg0, int arg1)
+{
+    UnkVec1DCAD8_2 *v = (UnkVec1DCAD8_2 *)(arg0 + 0xEC);
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+        v->mElems04[i]->Slot1(arg1);
+}
+#endif

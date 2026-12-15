@@ -1117,3 +1117,47 @@ f32 func_00152B58()
     return *p;
 }
 #endif
+
+struct GameCtx153C10
+{
+    char pad00[0x14];
+    int mLevel14;       // 0x14
+    char pad18[0x100];
+    int mField118;      // 0x118
+    char pad11C[0x2CC];
+    u8 mUnlocked3E8[8][0x14]; // 0x3E8
+    int mTotal488;      // 0x488
+    int mRewards48C[8]; // 0x48C
+};
+
+#ifdef NON_MATCHING
+// 0x00153C10: 19 of 53 words differ (gGameCtx262250 reload scheduling)
+void UnlockScooterGlobal(int arg0)
+{
+    ((GameCtx153C10 *)gGameCtx262250)->mUnlocked3E8[((GameCtx153C10 *)gGameCtx262250)->mLevel14][arg0] = 1;
+    GameCtx153C10 *ctx = (GameCtx153C10 *)gGameCtx262250;
+    ctx->mTotal488 = 0;
+    s8 *base = (s8 *)ctx->mUnlocked3E8;
+    for (int i = 0; i < 8; i++)
+    {
+        s8 *p = base + i * 0x14;
+        int j = 0x13;
+        do
+        {
+            if (*p != 0)
+                ctx->mTotal488++;
+            p++;
+            j--;
+        } while (j >= 0);
+    }
+    int n = ((GameCtx153C10 *)gGameCtx262250)->mTotal488 / 20;
+    for (int k = 0; k <= n; k++)
+    {
+        if (((GameCtx153C10 *)gGameCtx262250)->mRewards48C[k] == 0)
+        {
+            ((GameCtx153C10 *)gGameCtx262250)->mRewards48C[k] = 1;
+            ((GameCtx153C10 *)gGameCtx262250)->mField118 = 1;
+        }
+    }
+}
+#endif

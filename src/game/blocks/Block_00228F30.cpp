@@ -210,10 +210,12 @@ void PackDoubleParts22AB68(int arg0, int arg1, int arg2, s64 arg3)
 void func_0022ABF0() __attribute__((noreturn));
 void *malloc(unsigned int);
 
-void MallocOrTerminate22ACD0(unsigned int arg0)
+void *MallocOrTerminate22ACD0(unsigned int arg0)
 {
-    if (malloc(arg0) == 0)
+    void *p = malloc(arg0);
+    if (p == 0)
         func_0022ABF0();
+    return p;
 }
 
 #ifdef NON_MATCHING
@@ -336,4 +338,80 @@ int func_0022AD18(int *arg0, int (*arg1)(), int *arg2)
     if (v != 0)
         arg0[2] = v;
     return v;
+}
+
+extern int data_002B4CC0;
+extern int data_002B4CB0[4];
+extern int data_002B4CC8;
+
+void *func_00229090()
+{
+    if (data_002B4CC0 == 0)
+    {
+        data_002B4CC0 = 1;
+        memset(data_002B4CB0, 0, 0x10);
+        data_002B4CB0[1] = (int)&data_002B4CC8;
+    }
+    return data_002B4CB0;
+}
+
+void *func_0022AC98()
+{
+    int *p = (int *)*func_00229040();
+    p[5] = 1;
+    *(long *)(p + 8) = *(long *)(p + 8) + 1;
+    return p;
+}
+
+int *func_0022B308(); // 0x0022B308
+void func_0022CFF0(int *, int *, void *); // 0x0022CFF0
+extern int data_002BCF90;
+extern int data_002AE388;
+extern char data_002B1008[];
+
+int *func_0022B270()
+{
+    if (data_002BCF90 == 0)
+    {
+        func_0022B308();
+        func_0022CFF0(&data_002BCF90, &data_002AE388, data_002B1008);
+    }
+    return &data_002BCF90;
+}
+
+void func_0022D010(int *, void *); // 0x0022D010
+extern int data_002AE398;
+
+int *func_0022B308()
+{
+    if (*(int *)data_002B1008 == 0)
+    {
+        func_0022D010((int *)data_002B1008, &data_002AE398);
+    }
+    return (int *)data_002B1008;
+}
+
+void func_0022AEE0()
+{
+    int *p = (int *)*func_00229040();
+    if (p == 0)
+        func_0022ABF0();
+    p[5] = 0;
+}
+
+void func_0022AD88(int arg0, int arg1, int arg2)
+{
+    int *p = (int *)MallocOrTerminate22ACD0(0x30);
+    p[3] = arg1;
+    p[4] = arg2;
+    p[2] = arg0;
+    p[10] = arg0;
+    ((long *)p)[4] = 0;
+    p[5] = 0;
+    p[0] = (int)func_0022AD18;
+    ((u16 *)p)[2] = 4;
+    ((u16 *)p)[3] = 1;
+    int *head = func_00229040();
+    p[6] = *head;
+    *head = (int)p;
 }

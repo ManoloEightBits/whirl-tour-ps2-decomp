@@ -895,3 +895,74 @@ void func_001857A8(void *arg0Void)
     }
     printf(data_002A5078);
 }
+
+struct UnkKeyword;
+struct UnkParser1844B0
+{
+    char pad00[0x14];
+    int mKeyword14;
+    char pad18[0x1014];
+    int mDone102C;
+
+    int ReadString1C2C78(const char *, char *); // 0x001C2C78
+    void NextKeyword1C1D28(const UnkKeyword *); // 0x001C1D28
+    int ReadFloat1C3270(const char *, f32 *);   // 0x001C3270
+    int ReadInt1C2D90(const char *, u8 *);      // 0x001C2D90
+    void SkipKeyword1C2C10();                   // 0x001C2C10
+};
+
+struct UnkGoal1844B0
+{
+    int mScore00;
+    int mTime04;
+    f32 mField08;
+    f32 mRadius0C;
+    char mFile10[0x80];
+};
+
+extern const UnkKeyword data_00265500[];
+extern "C" char *strcpy(char *, const char *);
+
+int ParseGoal1844B0(UnkGoal1844B0 *arg0, char *arg1, UnkParser1844B0 *arg2)
+{
+    char sp0[0x80];
+    int sp80;
+    f32 sp84;
+    arg0->mTime04 = 0;
+    arg0->mField08 = 0;
+    arg0->mFile10[0] = 0;
+    arg0->mScore00 = 0x186A0;
+    arg0->mRadius0C = 0.75f;
+    int done = 0;
+    arg2->ReadString1C2C78("name", arg1);
+    while (arg2->mDone102C == 0 && !done)
+    {
+        arg2->NextKeyword1C1D28(data_00265500);
+        switch (arg2->mKeyword14)
+        {
+        case 1:
+            arg2->ReadFloat1C3270("pathradius", &arg0->mRadius0C);
+            break;
+        case 2:
+            arg2->ReadInt1C2D90("objective", (u8 *)&arg0->mScore00);
+            break;
+        case 3:
+            if (arg2->ReadInt1C2D90("score", (u8 *)&sp80) != 0)
+                arg0->mTime04 = sp80;
+            if (arg2->ReadFloat1C3270("time", &sp84) != 0)
+                arg0->mField08 = sp84;
+            break;
+        case 4:
+            if (arg2->ReadString1C2C78("file", sp0) != 0)
+                strcpy(arg0->mFile10, sp0);
+            break;
+        case 5:
+            done = 1;
+            break;
+        default:
+            arg2->SkipKeyword1C2C10();
+            break;
+        }
+    }
+    return 1;
+}

@@ -722,3 +722,214 @@ void func_00250938()
         func_002506B8(8);
     }
 }
+
+int func_002527F8(int arg0, int arg1)
+{
+    int temp_s2;
+
+    temp_s2 = func_00252740();
+    func_00252760(arg0, arg1);
+    return temp_s2;
+}
+
+extern int data_002800C8;
+extern int data_00280140;
+extern int data_00280130;
+extern int data_00280168[];
+extern int data_00280178[];
+
+void func_00251198()
+{
+    int count;
+    if (data_002800C8 != 0)
+    {
+        if (data_00280140 != 0)
+            count = (data_00280130 != 0) ? 3 : 2;
+        else
+            count = 1;
+    }
+    else if (data_0028012C != 3)
+    {
+        count = 1;
+    }
+    else
+    {
+        count = (data_00280140 != 0) ? data_0028012C : 2;
+    }
+    for (int i = 0; i < count; i++)
+    {
+        data_00280168[i] = func_002507D0(0x10);
+        func_002507D0(1);
+        data_00280178[i] = func_002507D0(0x10);
+        func_002507D0(1);
+    }
+}
+
+int func_00253B20()
+{
+    data_002BB280[0] = 0xC;
+    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+        return 0;
+    return data_002BB280[3];
+}
+
+int func_00253BF0()
+{
+    data_002BB280[0] = 0x12;
+    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+        return 0;
+    return data_002BB280[3];
+}
+
+int func_00253700(int arg0, int arg1, const u8 *arg2)
+{
+    int *p = data_002BB280;
+    p[0] = 8;
+    p[1] = arg0;
+    p[2] = arg1;
+    u8 *dst = (u8 *)(p + 3);
+    for (int i = 0; i < 6; i++)
+        dst[i] = arg2[i];
+    if (func_0023BB40(&data_002BAF40, 1, 0, p, 0x80, p, 0x80, 0, 0) < 0)
+        return 0;
+    if (p[5] == 1)
+        func_00253128(arg0, arg1, 2);
+    return p[5];
+}
+
+int func_00253B88(int arg0)
+{
+    data_002BB280[1] = arg0;
+    data_002BB280[0] = 0xD;
+    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+        return 0;
+    return data_002BB280[3];
+}
+
+int func_00253C58(int arg0)
+{
+    data_002BB280[1] = arg0;
+    data_002BB280[0] = 0x14;
+    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+        return 0;
+    return data_002BB280[2];
+}
+
+struct UnkPacked253A50
+{
+    long a;
+    int b;
+} __attribute__((packed));
+
+int func_00253A50(int arg0, int arg1, const UnkPacked253A50 *arg2)
+{
+    int *p = data_002BB280;
+    p[1] = arg0;
+    p[0] = 0xB;
+    p[2] = arg1;
+    *(UnkPacked253A50 *)(p + 3) = *arg2;
+    if (func_0023BB40(&data_002BAF40, 1, 0, p, 0x80, p, 0x80, 0, 0) < 0)
+        return 0;
+    if (p[7] == 1)
+        func_00253128(arg0, arg1, 2);
+    return p[7];
+}
+
+#ifdef NON_MATCHING
+// 0x00252E90: 38 of 46 words differ
+int func_00252E90(int arg0, int arg1)
+{
+    int *p = &data_002BAF90[arg0][arg1].mField10;
+    if (*p != 0)
+    {
+        data_002BB280[0] = 0xE;
+        data_002BB280[1] = arg0;
+        data_002BB280[2] = arg1;
+        data_002BB280[4] = 1;
+        if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) >= 0)
+        {
+            *p = 0;
+            return data_002BB280[3];
+        }
+    }
+    return 0;
+}
+#endif
+
+void func_00255A80(void *, void *); // 0x00255A80
+
+UnkPadData253218 *func_00252F48(int arg0, int arg1)
+{
+    char *p = *(char **)((char *)data_002BAF90 + arg1 * 0x1C + arg0 * 0x70);
+    func_00255A80(p, p + 0x100);
+    int idx = (*(int *)(p + 0x58) < *(int *)(p + 0xD8));
+    return (UnkPadData253218 *)(p + idx * 0x80);
+}
+
+struct UnkBit252760
+{
+    u64 mBits00;
+    int mBase08;
+    u8 *mCur0C;
+    u32 mLeft10;
+    int pad14;
+    long mTotal18;
+    u8 *mStart20;
+    u8 *mEnd24;
+    int mSize28;
+};
+
+void func_00252760(int arg0Int, int arg1)
+{
+    UnkBit252760 *arg0 = (UnkBit252760 *)arg0Int;
+    arg0->mBits00 <<= arg1;
+    u32 left = arg0->mLeft10 - arg1;
+    arg0->mLeft10 = left;
+    while (arg0->mLeft10 < 0x39U)
+    {
+        u8 *p = arg0->mCur0C;
+        u32 curLeft = arg0->mLeft10;
+        arg0->mBits00 |= (u64)(*p++) << (0x38 - curLeft);
+        arg0->mCur0C = p;
+        if (p >= arg0->mEnd24)
+            arg0->mCur0C = arg0->mStart20;
+        arg0->mLeft10 = curLeft + 8;
+    }
+    arg0->mTotal18 += arg1;
+}
+
+#ifdef NON_MATCHING
+// 0x00252708: 16 of 17 words differ (tail call j func_252760)
+void func_00252708(UnkBit252760 *arg0, int arg1, int arg2, int arg3)
+{
+    arg0->mCur0C = (u8 *)arg1;
+    arg0->mEnd24 = (u8 *)(arg2 + arg3);
+    arg0->mSize28 = arg3;
+    arg0->mBase08 = arg1;
+    arg0->mBits00 = 0;
+    arg0->mLeft10 = 0;
+    arg0->mTotal18 = 0;
+    func_00252760((int)arg0, 0);
+}
+#endif
+
+int func_00252918(int, int, void *); // 0x00252918
+
+#ifdef NON_MATCHING
+// 0x00253648: 8 of 46 words differ
+int func_00253648(int arg0, int arg1, char *arg2, int)
+{
+    if (func_00252F48(arg0, arg1)->mField72 == 1)
+    {
+        int *p = ((int **)((char *)data_002BAF90 + arg1 * 0x1C + arg0 * 0x70))[1];
+        u8 *dst = (u8 *)(p + 3);
+        for (int i = 0; i < 6; i++)
+            dst[i] = arg2[i];
+        p[1] = 1;
+        p[2] = 6;
+        func_00252918(arg0, arg1, p);
+        return 1;
+    }
+    return 0;
+}
+#endif

@@ -101,7 +101,7 @@ struct Obj18B968
     int mField56C;
 };
 
-extern char data_0018AFF0[];
+void data_0018AFF0(char *) __asm__("data_0018AFF0"); // 0x0018AFF0
 
 void Release198F38(void *); // 0x00198F38
 
@@ -281,7 +281,7 @@ void func_0018B968(Obj18B968 *arg0)
     arg0->mField568 = 0x32;
     arg0->mField56C = t;
     asm("");
-    arg0->mField18 = data_0018AFF0;
+    arg0->mField18 = (void *)data_0018AFF0;
 }
 
 void func_0018B988(int arg0, int arg1, int arg2, UnkObj18B988 *arg3)
@@ -402,7 +402,7 @@ UnkObj18B200 *func_0018B200()
     if (obj != 0)
     {
         func_001973A0(obj, 0.0f, 0.0f, 0.0f);
-        do { obj->mField18 = data_0018AFF0; } while (0);
+        do { obj->mField18 = (void *)data_0018AFF0; } while (0);
         do { obj->mField20 = func_0018B528; } while (0);
         do { obj->mField1C = func_0018B9C0; } while (0);
         obj->mField94 = (UnkSub190C88 *)func_00190C88();
@@ -872,3 +872,106 @@ void func_00189348(char *arg0)
         }
     }
 }
+
+struct TextObj;
+void DrawBegin19A640(); // 0x0019A640
+int func_00151D40(u16); // 0x00151D40
+void DrawText19B758(TextObj *); // 0x0019B758
+void DrawEnd19A6B0(); // 0x0019A6B0
+
+#ifdef NON_MATCHING
+// 0x00188000: 8 of 33 words differ ($s0/$s1 swap between arg0 and arg1)
+void func_00188000(int *arg0, char *arg1, f32 x, f32 y)
+{
+    DrawBegin19A640();
+    *(f32 *)(arg1 + 4) = x;
+    f32 *v = (f32 *)(arg1 + 4);
+    v[1] = y;
+    *(int *)(v + 2) = 0;
+    *(int *)(arg1 + 0x30) = func_00151D40((u16)((int *)arg0[2])[arg0[0]]);
+    DrawText19B758((TextObj *)arg1);
+    DrawEnd19A6B0();
+}
+#endif
+
+void func_0018AEA8(void *); // 0x0018AEA8
+void func_001890E0(char *); // 0x001890E0
+void func_001895C8(char *); // 0x001895C8
+void func_00189A08(char *); // 0x00189A08
+void func_0018A188(char *); // 0x0018A188
+void func_0018A980(char *); // 0x0018A980
+void func_0018ABF8(char *); // 0x0018ABF8
+int func_00126068();        // 0x00126068
+
+#ifdef NON_MATCHING
+// 0x0018AFF0: 111 of 125 words differ (switch pivot 0x1F4 vs 0x190)
+void data_0018AFF0(char *arg0)
+{
+    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) == 0)
+        return;
+    switch (*(int *)(arg0 + 0x56C))
+    {
+    case 0:
+        if (func_00126068() == 0)
+        {
+            u32 n0 = *(u32 *)(arg0 + 0xA0);
+            u32 n1 = *(u32 *)(arg0 + 0x144);
+            int total = 0;
+            int cnt = 0;
+            if (n0 != 0)
+            {
+                int *p = (int *)(arg0 + 0xA4);
+                for (u32 i = 0; i < n0; i++)
+                {
+                    total++;
+                    cnt += (u32)(*p + 0x3FF) >> 0xA;
+                    p += 10;
+                }
+            }
+            if (n1 != 0)
+            {
+                int *p = (int *)(arg0 + 0x148);
+                for (u32 i = 0; i < n1; i++)
+                {
+                    total++;
+                    cnt += (u32)(*p + 0x3FF) >> 0xA;
+                    p += 10;
+                }
+            }
+            *(int *)(arg0 + 0x56C) = 0x32;
+            *(int *)(arg0 + 0x9C) = cnt + ((u32)(total + 1) >> 1) + 2;
+        }
+        break;
+    case 0x64:
+        *(void **)(arg0 + 0x18) = (void *)func_0018AEA8;
+        break;
+    case 0xC8:
+        *(void **)(arg0 + 0x18) = (void *)func_00189348;
+        break;
+    case 0x12C:
+        *(void **)(arg0 + 0x18) = (void *)func_001890E0;
+        break;
+    case 0x190:
+        *(void **)(arg0 + 0x18) = (void *)func_0018A188;
+        break;
+    case 0x1F4:
+        *(void **)(arg0 + 0x18) = (void *)func_0018A450;
+        break;
+    case 0x258:
+        *(void **)(arg0 + 0x18) = (void *)func_0018A6E8;
+        break;
+    case 0x2BC:
+        *(void **)(arg0 + 0x18) = (void *)func_0018A980;
+        break;
+    case 0x320:
+        *(void **)(arg0 + 0x18) = (void *)func_0018ABF8;
+        break;
+    case 0x384:
+        *(void **)(arg0 + 0x18) = (void *)func_001895C8;
+        break;
+    case 0x3E8:
+        *(void **)(arg0 + 0x18) = (void *)func_00189A08;
+        break;
+    }
+}
+#endif

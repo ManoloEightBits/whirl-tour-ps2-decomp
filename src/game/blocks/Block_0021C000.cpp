@@ -221,12 +221,3 @@ void Nop21EF28()
 {
 
 }
-
-struct UnkObj21C170
-{
-    char pad00[0xA8];
-    f32 mFieldA8;
-    int padAC;
-    f32 mFieldB0;
-    f32 mFieldB4;
-};

@@ -784,3 +784,28 @@ void *func_00103220(int arg0)
     return obj;
 }
 #endif
+
+extern "C" void *malloc(u32);
+void free_ptr(void *) __asm__("free__Fv");
+
+extern "C" void *__builtin_new(u32 size)
+{
+    return malloc(size);
+}
+
+extern "C" void __builtin_delete(void *p)
+{
+    if (p != 0)
+        free_ptr(p);
+}
+
+extern "C" void *__builtin_vec_new(u32 size)
+{
+    return malloc(size);
+}
+
+extern "C" void __builtin_vec_delete(void *p)
+{
+    if (p != 0)
+        free_ptr(p);
+}

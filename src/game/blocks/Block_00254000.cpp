@@ -156,3 +156,104 @@ void func_00255D28(int *arg0)
     arg0[7] = *(volatile int *)0x10002020;
     arg0[8] = *(volatile int *)0x10002010;
 }
+
+extern s16 data_002809F0;
+extern u8 data_002809F2;
+
+u8 func_002543C0()
+{
+    u32 sp0;
+
+    if (func_00254300() != 0)
+    {
+        return data_002809F2;
+    }
+    func_00239A10(&sp0);
+    return (sp0 >> 1) & 3;
+}
+
+int func_00254440()
+{
+    u32 sp0;
+    s16 var_s0;
+
+    if (func_00254300() != 0)
+    {
+        var_s0 = data_002809F0;
+    }
+    else
+    {
+        var_s0 = 0x21C;
+        func_00239A10(&sp0);
+        if ((sp0 >> 0xD) & 7)
+        {
+            var_s0 = (s16) ((int) sp0 >> 0x15);
+            printf("Timezone=%d\n", (int) var_s0);
+        }
+    }
+    return (int) var_s0;
+}
+
+int func_00254300()
+{
+    if (data_002809F8[0] == 0)
+        func_00254260();
+    return data_002809F8[4] == 0x54;
+}
+
+int func_00237690(int, int *); // 0x00237690
+
+int func_00254C90(int arg0, int *arg1)
+{
+    if (arg1[2] == 0)
+    {
+        arg1[1] = 0;
+        return 0;
+    }
+    int v = func_00237690(arg0, arg1);
+    arg1[2] = 0;
+    arg1[1] = 0;
+    return v;
+}
+
+extern u8 data_002809F5;
+
+int func_00254400()
+{
+    u32 sp0;
+    if (func_00254300() != 0)
+        return data_002809F5;
+    func_00239A10(&sp0);
+    return sp0 & 1;
+}
+
+struct UnkReent254D90
+{
+    char pad00[0x38];
+    int mField38;
+};
+
+struct UnkFile254D90
+{
+    char pad00[0x54];
+    UnkReent254D90 *mReent54;
+};
+
+void func_0022E760(UnkReent254D90 *); // 0x0022E760
+void func_00254E08(UnkReent254D90 *, UnkFile254D90 *, int, int); // 0x00254E08
+
+#ifdef NON_MATCHING
+// 0x00254D90: 22 of 29 words differ
+void func_00254D90(UnkFile254D90 *arg0, int arg1, int arg2)
+{
+    UnkReent254D90 *r = arg0->mReent54;
+    if (r == 0)
+    {
+        r = (UnkReent254D90 *)_impure_ptr;
+        arg0->mReent54 = r;
+    }
+    if (r->mField38 == 0)
+        func_0022E760(r);
+    func_00254E08(arg0->mReent54, arg0, arg1, arg2);
+}
+#endif

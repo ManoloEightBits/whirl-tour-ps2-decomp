@@ -1309,22 +1309,36 @@ struct UnkObj1BD7D8
     void *mField1C;
     int mField20;
 };
-#ifdef NON_MATCHING
-// 5/14 diffs: store order
 void *func_001BD7D8(void *arg0, int arg1)
 {
     UnkObj1BD7D8 *o = (UnkObj1BD7D8 *)arg0;
     void *p = &o->mField1C;
-    o->mField14 = 3;
-    o->mField20 = arg1 - 0x24;
+    o->mField00 = 0;
     o->mField04 = 0;
     o->mField08 = arg0;
     o->mField0C = arg1;
     o->mField10 = 0;
-    o->mField00 = 0;
+    o->mField14 = 3;
     o->mField18 = p;
     o->mField1C = p;
+    o->mField20 = arg1 - 0x24;
     return arg0;
+}
+
+#ifdef NON_MATCHING
+// 0x001BD818: 5 of 13 words differ ($v0/$a1/$a2 reg swap)
+void HeapReset1BD818(Heap1BD870 *arg0)
+{
+    UnkObj1BD7D8 *o = (UnkObj1BD7D8 *)arg0;
+    void *p = &o->mField1C;
+    o->mField00 = 0;
+    o->mField04 = 0;
+    o->mField08 = o;
+    o->mField10 = 0;
+    o->mField14 = 3;
+    o->mField18 = p;
+    o->mField1C = p;
+    o->mField20 = o->mField0C - 0x24;
 }
 #endif
 
@@ -1341,8 +1355,6 @@ struct UnkObj1BEBB8
     void *mField20;
     void *mField24;
 };
-#ifdef NON_MATCHING
-// 10/35 diffs: store scheduling of zeroed fields (0x1C hoisted into delay slots)
 void func_001BEBB8(UnkObj1BEBB8 *arg0)
 {
     if (arg0->mField04 & 1)
@@ -1357,15 +1369,14 @@ void func_001BEBB8(UnkObj1BEBB8 *arg0)
         if (arg0->mField1C != 0)
             MemFree1BD978(arg0->mField1C);
     }
-    arg0->mField1C = 0;
     arg0->mField20 = 0;
     arg0->mField24 = 0;
     arg0->mField08 = 0;
     arg0->mField0C = 0;
     arg0->mField10 = 0;
     arg0->mField14 = 0;
+    arg0->mField1C = 0;
 }
-#endif
 
 int RingPush1BDB20(RingQueue1BDB20 *arg0, void *arg1)
 {

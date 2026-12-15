@@ -251,3 +251,133 @@ int func_00240140(int arg0)
     return data_002B7EC0;
 }
 #endif
+
+extern int data_0027E324;
+extern int data_0027E33C;
+void func_00241458(int, int, int); // 0x00241458
+void func_002437D8();              // 0x002437D8
+
+#ifdef NON_MATCHING
+// 0x00243818: 4 of 25 words differ (store/return order on data_0027E33C)
+int func_00243818()
+{
+    data_0027E324 = 1;
+    func_00240AE8();
+    func_00241458(0x80000012, (int)func_002437D8, 0);
+    func_00240B30();
+    data_0027E324 = 0;
+    data_0027E33C = 1;
+    return 1;
+}
+#endif
+
+void func_002404D8(char *arg0, int arg1, int arg2)
+{
+    int buf[4];
+    func_002402B0((int)arg0, arg1, arg2, (int)buf, 0);
+}
+
+void func_002410F8(int *arg0, int *arg1)
+{
+    ((int *)arg1[0x1C / 4])[arg0[0x10 / 4]] = arg0[0x14 / 4];
+}
+
+void func_0023A1D8(int); // 0x0023A1D8
+void func_00239690(int, int); // 0x00239690
+extern int data_002B8A94;
+extern int data_0027E2FC;
+
+#ifdef NON_MATCHING
+// 0x002413F0: 4 of 13 words differ ($v0/$v1 lui reg)
+void func_002413F0()
+{
+    func_0023A1D8(5);
+    func_00239690(5, data_002B8A94);
+    data_0027E2FC = 0;
+}
+#endif
+
+int func_00243818(); // 0x00243818
+extern int data_002B8C44;
+extern int data_002B8C48;
+
+#ifdef NON_MATCHING
+// 0x00243768: 5 of 27 words differ ($v0/$v1 global addr reg swap)
+int func_00243768(int arg0, int arg1)
+{
+    if (data_0027E33C < 0)
+        func_00243818();
+    func_00240AE8();
+    int prev = data_002B8C44;
+    data_002B8C48 = arg1;
+    data_002B8C44 = arg0;
+    func_00240B30();
+    return prev;
+}
+#endif
+
+extern int data_002B8BC0[];
+
+int func_00241140(int arg0, int arg1)
+{
+    data_002B8BC0[arg0] = arg1;
+    return arg1;
+}
+
+int func_00243B80(int); // 0x00243B80
+void SignalSema(int); // 0x00239980
+extern int data_0027F4D0;
+extern int data_0027E380;
+extern int data_0027E328;
+
+int func_00243CF0()
+{
+    if (func_00243B80(2) == 0)
+        return 0;
+    if (func_0023BB40(&data_0027F4D0, 0xE, 0, 0, 0, &data_0027E380, 4, 0, 0) < 0)
+    {
+        SignalSema(data_0027E328);
+        return 0;
+    }
+    int ret = *(int *)((u32)&data_0027E380 | 0x20000000);
+    SignalSema(data_0027E328);
+    return ret;
+}
+
+int func_00239960(void *); // 0x00239960
+void func_002396E0(u16, void (*)(void), int); // 0x002396E0
+void func_00243290(); // 0x00243290
+void WaitSema(int); // 0x002399A0
+void func_00239970(int); // 0x00239970
+
+void func_002432B8(int arg0)
+{
+    int sp[6];
+    u16 a = arg0;
+    sp[1] = 1;
+    sp[2] = 0;
+    sp[5] = 0;
+    int s = func_00239960(sp);
+    func_002396E0(a, func_00243290, s);
+    WaitSema(s);
+    func_00239970(s);
+}
+
+void func_0023B2A0(void *); // 0x0023B2A0
+int IsHandleValid23BD30(void *); // 0x0023BD30
+extern int data_0027E310;
+extern int data_002AF960;
+extern int data_0027FD48;
+
+int func_00243E28(int arg0)
+{
+    if (arg0 == 0)
+    {
+        if (data_0027E310 > 0)
+            func_0023B2A0(&data_002AF960);
+        while (IsHandleValid23BD30(&data_0027FD48) != 0)
+            func_002432B8(0x3C);
+        return 0;
+    }
+    return IsHandleValid23BD30(&data_0027FD48);
+}

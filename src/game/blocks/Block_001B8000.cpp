@@ -1572,3 +1572,76 @@ struct UnkObj1B8FD0
     UnkObj1B6F58 *mField3C;
 };
 
+struct UnkTex1BA7A8
+{
+    char pad00[6];
+    u16 mW06;
+    u16 mH08;
+};
+
+struct FontPageUV1BA7A8
+{
+    f32 u0, v0;
+    f32 u1, v1;
+    f32 u2, v2;
+    f32 u3, v3;
+    f32 u4, v4;
+    f32 u5, v5;
+};
+
+struct FontPage1BA7A8
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+    int mField10;
+    int mField14;
+    int mField18;
+    f32 mUw1C;
+    f32 mVh20;
+    FontPageUV1BA7A8 *mUV24;
+    char pad28[8];
+    FontPageUV1BA7A8 mEntries30[256];
+};
+
+void *func_001BD558(int, int); // 0x001BD558
+
+FontPage1BA7A8 *FontPageCreate1BA7A8(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
+{
+    FontPage1BA7A8 *page = (FontPage1BA7A8 *)func_001BD558(0x3030, 4);
+    if (page != 0)
+    {
+        UnkTex1BA7A8 *tex = (UnkTex1BA7A8 *)arg1;
+        page->mField00 = arg0;
+        page->mField04 = arg2;
+        page->mField0C = arg5;
+        page->mField08 = arg1;
+        page->mField10 = arg6;
+        page->mField14 = arg3;
+        page->mField18 = arg4;
+        page->mUw1C = (f32)(u32)arg3 / (f32)tex->mW06;
+        page->mVh20 = (f32)(u32)arg4 / (f32)tex->mH08;
+        page->mUV24 = page->mEntries30;
+        int cols = (u32)tex->mW06 / (u32)arg3;
+        for (int i = 0; i < 0x100; i++)
+        {
+            u8 ch = ((u8 *)arg6)[i];
+            int col = ch % cols;
+            int row = ch / cols;
+            page->mUV24[i].u0 = page->mUw1C * (f32)col;
+            page->mUV24[i].v0 = page->mVh20 * (f32)row;
+            page->mUV24[i].u1 = page->mUV24[i].u0;
+            page->mUV24[i].v1 = page->mUV24[i].v0 + page->mVh20;
+            page->mUV24[i].u2 = page->mUV24[i].u0 + page->mUw1C;
+            page->mUV24[i].v2 = page->mUV24[i].v0;
+            page->mUV24[i].u3 = page->mUV24[i].u0;
+            page->mUV24[i].v3 = page->mUV24[i].v0 + page->mVh20;
+            page->mUV24[i].u4 = page->mUV24[i].u0 + page->mUw1C;
+            page->mUV24[i].v4 = page->mUV24[i].v0 + page->mVh20;
+            page->mUV24[i].u5 = page->mUV24[i].u0 + page->mUw1C;
+            page->mUV24[i].v5 = page->mUV24[i].v0;
+        }
+    }
+    return page;
+}

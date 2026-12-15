@@ -648,3 +648,14 @@ void func_001E9FC0(UnkObj1E9CF0 *arg0, int arg1, int arg2, f32 arg3)
 {
     ((f32 *)((arg1 * 4) + (int)arg0->mMat0C))[arg0->mCols04 * arg2] = arg3;
 }
+
+f32 func_001D8CA0(int, void *, void *); // 0x001D8CA0
+
+#ifdef NON_MATCHING
+// 0x001EB958: 8 of 20 words differ (-0x40 vs -0x30 stack frame)
+f32 func_001EB958(char *arg0)
+{
+    f32 v = func_001D8CA0(*(int *)(arg0 + 0x100), arg0 + 0x50, arg0 + 0x30);
+    return v + func_001D8CA0(*(int *)(arg0 + 0x104), arg0 + 0x60, arg0 + 0x40);
+}
+#endif

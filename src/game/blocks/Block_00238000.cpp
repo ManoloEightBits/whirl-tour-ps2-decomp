@@ -132,8 +132,6 @@ int __clzsi2(unsigned int a)
     return n;
 }
 
-#ifdef NON_MATCHING
-// 0x0023A348: 5 of 13 words differ
 int CopyWords23A348(int *arg0, int *arg1, unsigned int arg2)
 {
     unsigned int n = arg2 >> 2;
@@ -151,7 +149,6 @@ int CopyWords23A348(int *arg0, int *arg1, unsigned int arg2)
     }
     return 0;
 }
-#endif
 
 void Exit(int);  // 0x00239580
 int *__errno();     // 0x00254C48
@@ -588,5 +585,129 @@ int func_0023A7F8(char *buf, int maxLen)
             return i + 1;
     }
     return i;
+}
+#endif
+
+extern int data_002B4D00[];
+
+void *func_0023A468(int arg0)
+{
+    int *p = data_002B4D00;
+    int a = (int)(p + 4);
+    p[0] = arg0;
+    p[1] = 0;
+    p[3] = a;
+    p[2] = a;
+    return p;
+}
+
+struct UnkObj23B570;
+struct UnkPool23B4C8;
+struct UnkSlot23B718
+{
+    char pad00[0x14];
+    UnkSlot23B718 *mSelf14;
+    int mField18;
+    void *mArg1C;
+    int mArg20;
+    int mArg24;
+    int mArg28;
+};
+
+UnkSlot23B718 *func_0023B4C8(UnkPool23B4C8 *); // 0x0023B4C8
+int func_00239960(void *); // 0x00239960
+void InvalidateHandle23B570(UnkObj23B570 *); // 0x0023B570
+int func_002415E8(int, UnkSlot23B718 *, int, int, int, int); // 0x002415E8
+void func_00239970(int); // 0x00239970
+void WaitSema(int); // 0x002399A0
+
+#ifdef NON_MATCHING
+// 0x0023B718: 76 of 87 words differ (-0x80 vs -0x90 stack frame)
+int func_0023B718(int *arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    UnkSlot23B718 *slot = func_0023B4C8((UnkPool23B4C8 *)&data_002B6940);
+    if (slot != 0)
+    {
+        arg0[0] = (int)slot;
+        arg0[1] = slot->mField18;
+        slot->mArg20 = arg1;
+        slot->mArg24 = arg2;
+        slot->mArg28 = arg3;
+        slot->mSelf14 = slot;
+        slot->mArg1C = arg0;
+        if ((arg4 & 1) == 0)
+        {
+            int sp[4];
+            sp[2] = 0;
+            sp[1] = 1;
+            int sema = func_00239960(sp);
+            arg0[2] = sema;
+            if (sema < 0)
+            {
+                InvalidateHandle23B570((UnkObj23B570 *)slot);
+                return -3;
+            }
+            if (func_002415E8(0x8000000C, slot, 0x40, 0, 0, 0) == 0)
+            {
+                InvalidateHandle23B570((UnkObj23B570 *)slot);
+                func_00239970(arg0[2]);
+                return -2;
+            }
+            WaitSema(arg0[2]);
+            func_00239970(arg0[2]);
+            return 0;
+        }
+        arg0[2] = -1;
+        if (func_002415E8(0x8000000C, slot, 0x40, 0, 0, 0) == 0)
+        {
+            InvalidateHandle23B570((UnkObj23B570 *)slot);
+            return -2;
+        }
+        return 0;
+    }
+    return -1;
+}
+#endif
+
+void func_00239CD0(volatile int *, long *); // 0x00239CD0
+
+long func_00239E20()
+{
+    volatile int sp0 = 0;
+    volatile long sp8;
+    func_00239CD0(&sp0, (long *)&sp8);
+    volatile int *reg = (volatile int *)0x1000F000;
+    *reg = 4;
+    while (!(*reg & 4) && sp0 == 0)
+    {
+    }
+    *reg = 4;
+    return sp8;
+}
+
+#ifdef NON_MATCHING
+// 0x0023AAA8: 35 of 35 words differ
+long func_0023AAA8(long arg0)
+{
+    long exp = ((u64)(arg0 * 2) >> 0x35) - 0x433;
+    if (exp < -0x35)
+        return 0;
+    if (exp >= 0xD)
+        return 0x270F;
+    u64 mant = ((u64)(arg0 << 0xC) >> 0xC) | (1ULL << 0x34);
+    u64 res;
+    if (exp < 0)
+    {
+        u64 t = mant >> (int)(-exp - 2);
+        if ((t & 3) == 3)
+            res = (t >> 2) + 1;
+        else
+            res = t >> 2;
+    }
+    else
+    {
+        res = mant << (int)exp;
+    }
+    return (int)res;
 }
 #endif

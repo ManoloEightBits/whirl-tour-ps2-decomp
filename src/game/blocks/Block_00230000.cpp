@@ -38,7 +38,7 @@ void raise_r(UnkReent *, int);
 
 void DispatchSignal_r(UnkReent *, int);
 
-void init_signal_r(UnkReent *);
+int init_signal_r(UnkReent *);
 
 int strtod_r(UnkReent *, int, int);
 
@@ -109,6 +109,22 @@ int kill_r(int *arg0, int arg1, int arg2)
 
 void getpid_r() { getpid(); }
 
+void *malloc_r(UnkReent *, int); // 0x0022EB70
+
+int init_signal_r(UnkReent *arg0)
+{
+    if (arg0->mSignalHandlers1D4 == 0)
+    {
+        void **p = (void **)malloc_r(arg0, 0x80);
+        arg0->mSignalHandlers1D4 = p;
+        if (p == 0)
+            return -1;
+        for (int i = 0x1F; i >= 0; i--)
+            p[i] = 0;
+    }
+    return 0;
+}
+
 // Functions of 0x00230000..0x00233FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
@@ -151,3 +167,50 @@ int strtod(int a, int b) { return strtod_r(_impure_ptr, a, b); }
 void strtof(int a, int b) { __truncdfsf2(strtod(a, b)); }
 
 void func_00233090(int a, int b) { strtok_r(a, b, (int)_impure_ptr + 0x5C); }
+
+int sbrk_r(int * arg0, int arg1)
+{
+    int temp_v0;
+
+    data_002B1018 = 0;
+    temp_v0 = sbrk(arg1);
+    if (temp_v0 == 0xFFFFFFFF)
+    {
+        if (data_002B1018 != 0)
+        {
+            *arg0 = data_002B1018;
+        }
+    }
+    return temp_v0;
+}
+
+int kill_r(int * arg0, int arg1, int arg2)
+{
+    int temp_v0;
+
+    data_002B1018 = 0;
+    temp_v0 = kill_self(arg1, arg2);
+    if (temp_v0 == -1)
+    {
+        if (data_002B1018 != 0)
+        {
+            *arg0 = data_002B1018;
+        }
+    }
+    return temp_v0;
+}
+
+int func_00237690(int, int *); // 0x00237690
+
+int func_00233420(int arg0, int *arg1)
+{
+    if (arg1[2] == 0)
+    {
+        arg1[1] = 0;
+        return 0;
+    }
+    int v = func_00237690(arg0, arg1);
+    arg1[2] = 0;
+    arg1[1] = 0;
+    return v;
+}

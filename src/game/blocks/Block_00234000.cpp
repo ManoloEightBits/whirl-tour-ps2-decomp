@@ -98,3 +98,156 @@ int func_00237D08(int *arg1, u8 *arg2, int arg3)
     return 0;
 }
 #endif
+
+int func_002359A8(int * arg0, int arg1, int arg2, int arg3)
+{
+    int temp_v0;
+
+    data_002B1018 = 0;
+    temp_v0 = func_00239E80(arg1, arg2, arg3);
+    if (temp_v0 == -1)
+    {
+        if (data_002B1018 != 0)
+        {
+            *arg0 = data_002B1018;
+        }
+    }
+    return temp_v0;
+}
+
+extern int data_002B1018;
+int ReturnNeg1_239FB0(); // 0x00239FB0
+int ReturnNeg1_239FA0(); // 0x00239FA0
+
+int func_00237B58(int *arg0, int arg1, int arg2, int arg3)
+{
+    data_002B1018 = 0;
+    int v = ((int (*)(int, int, int))ReturnNeg1_239FB0)(arg1, arg2, arg3);
+    if (v == -1 && data_002B1018 != 0)
+        *arg0 = data_002B1018;
+    return v;
+}
+
+int func_00235B18(int arg0, int arg1)
+{
+    data_002B1018 = 0;
+    int v = ((int (*)(int))ReturnNeg1_239FA0)(arg1);
+    if (v == -1 && data_002B1018 != 0)
+        *(int *)arg0 = data_002B1018;
+    return v;
+}
+
+struct UnkReent235A08
+{
+    char pad00[0x38];
+    int mField38;
+};
+
+struct UnkFile235A08
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    u16 mFlags0C;
+    u16 pad0E;
+    int mField10;
+    int mField14;
+    int mField18;
+    char pad1C[0x14];
+    char *mBuf30;
+    char pad34[0xC];
+    char mInlineBuf40[0x14];
+    UnkReent235A08 *mReent54;
+};
+
+void func_0022E760(UnkReent235A08 *); // 0x0022E760
+#ifdef NON_MATCHING
+// 0x00235A08: 57 of 64 words differ
+void free_r(int, void *); // 0x00237200
+void func_00237BB8(UnkFile235A08 *); // 0x00237BB8
+
+int func_00235A08(UnkFile235A08 *f)
+{
+    UnkReent235A08 *reent = f->mReent54;
+    if (reent == 0)
+    {
+        reent = (UnkReent235A08 *)_impure_ptr;
+        f->mReent54 = reent;
+    }
+    if (reent->mField38 == 0)
+        func_0022E760(reent);
+    u16 flags = f->mFlags0C;
+    if (!(flags & 8))
+    {
+        if (!(flags & 0x10))
+            return -1;
+        if (flags & 4)
+        {
+            if (f->mBuf30 != 0)
+            {
+                if (f->mBuf30 != f->mInlineBuf40)
+                    free_r((int)f->mReent54, f->mBuf30);
+                f->mBuf30 = 0;
+            }
+            flags = f->mFlags0C & ~0x24;
+            f->mField04 = 0;
+            f->mFlags0C = flags;
+            f->mField00 = f->mField10;
+        }
+        f->mFlags0C = flags | 8;
+    }
+    if (f->mField10 == 0)
+        func_00237BB8(f);
+    if (f->mFlags0C & 1)
+    {
+        f->mField08 = 0;
+        f->mField18 = -f->mField14;
+    }
+    else
+    {
+        f->mField08 = (f->mFlags0C & 2) ? 0 : f->mField14;
+    }
+    return 0;
+}
+#endif
+
+struct UnkFile2370E0
+{
+    char *mPtr00;
+    int mLeft04;
+};
+
+extern "C" void *memcpy(void *, const void *, u32);
+int func_00230CF0(UnkFile2370E0 *); // 0x00230CF0
+
+#ifdef NON_MATCHING
+// 0x002370E0: 52 of 69 words differ
+u32 func_002370E0(char *arg0, u32 arg1, u32 arg2, UnkFile2370E0 *arg3)
+{
+    u32 total = arg2 * arg1;
+    if (total == 0)
+        return 0;
+    int left = arg3->mLeft04;
+    if (left < 0)
+    {
+        arg3->mLeft04 = 0;
+        left = 0;
+    }
+    char *dst = arg0;
+    u32 rem = total;
+    while ((u32)left < rem)
+    {
+        rem -= left;
+        memcpy(dst, arg3->mPtr00, left);
+        dst += left;
+        arg3->mPtr00 += left;
+        if (func_00230CF0(arg3) != 0)
+            return (total - rem) / arg1;
+        left = arg3->mLeft04;
+    }
+    memcpy(dst, arg3->mPtr00, rem);
+    arg3->mLeft04 -= rem;
+    arg3->mPtr00 += rem;
+    return arg2;
+}
+#endif

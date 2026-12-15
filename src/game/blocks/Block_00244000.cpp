@@ -191,3 +191,76 @@ int func_00244BB0()
     }
     return func_00244BF8(0, 0, 0, 6, data_002B8ED8);
 }
+
+struct UnkBlock2453F0
+{
+    u16 v;
+    char pad[14];
+};
+
+struct UnkOut2453F0
+{
+    UnkBlock2453F0 a[0x20];
+    int b[7];
+    u16 c[0x10];
+};
+
+int func_00245170(); // 0x00245170
+
+#ifdef NON_MATCHING
+// 0x002453F0: 90 of 105 words differ
+int func_002453F0(UnkOut2453F0 *arg0)
+{
+    if (func_00245170() != 0)
+        return 0;
+    for (u32 i = 0; i < 0x20; i++)
+    {
+        UnkBlock2453F0 tmp;
+        func_002451E0(&tmp.v, (i + 0x400) & 0xFFFF);
+        arg0->a[i] = tmp;
+    }
+    UnkBlock2453F0 t0, t1, t2, t3, t4, t5, t6;
+    func_002451E0(&t0.v, 0x430);
+    arg0->b[0] = *(int *)&t0;
+    func_002451E0(&t1.v, 0x431);
+    arg0->b[1] = *(int *)&t1;
+    func_002451E0(&t2.v, 0x432);
+    arg0->b[2] = *(int *)&t2;
+    func_002451E0(&t3.v, 0x434);
+    arg0->b[3] = *(int *)&t3;
+    func_002451E0(&t4.v, 0x435);
+    arg0->b[4] = *(int *)&t4;
+    func_002451E0(&t5.v, 0x436);
+    arg0->b[5] = *(int *)&t5;
+    func_002451E0(&t6.v, 0x437);
+    arg0->b[6] = *(int *)&t6;
+    for (u32 i = 0; i < 0x10; i++)
+    {
+        UnkBlock2453F0 tmp;
+        func_002451E0(&tmp.v, (i + 0x420) & 0xFFFF);
+        arg0->c[i] = tmp.v;
+    }
+    return 1;
+}
+#endif
+
+extern int data_0027FD70;
+extern int data_0027E310;
+extern int data_002AFB28;
+extern int data_002AFB40;
+
+void func_00244B08()
+{
+    data_0027FD70 = 0;
+    if (data_0027E310 > 0)
+        func_0023B2A0(&data_002AFB28);
+    func_00244BF8(0, 0, 0, 7, data_002B8ED8);
+}
+
+void func_00244B58()
+{
+    data_0027FD70 = 1;
+    if (data_0027E310 > 0)
+        func_0023B2A0(&data_002AFB40);
+    func_00244BF8(0, 0, 0, 8, data_002B8ED8);
+}

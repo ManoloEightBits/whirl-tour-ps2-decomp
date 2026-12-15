@@ -7,7 +7,7 @@ int func_0023C000(int);   // 0x0023C000
 void func_0023C058(int);  // 0x0023C058
 void func_0023C260();     // 0x0023C260
 void func_0023C778();     // 0x0023C778
-void func_0023DB08(int, int);  // 0x0023DB08
+int func_0023DB08(int, int);  // 0x0023DB08
 extern int data_0027E2D4;
 
 extern int data_0027E2D8;
@@ -106,16 +106,74 @@ int func_0022F3C8(void *, void *, int); // 0x0022F3C8
 extern int data_0027DA8C;
 extern void *data_0027E2EC;
 
-#ifdef NON_MATCHING
-// 0x0023FBD8: 2 of 35 words differ ($s1/$s3 global addr order)
 int func_0023FBD8()
 {
+    void *b = &data_0027DA8C;
+    void *a = &data_002B80E8;
     int ret = 0;
-    if (func_0022F3C8(&data_002B80E8, &data_0027DA8C, 4) != 0 &&
-        func_0022F3C8(&data_002B80E8, data_0027E2EC, 4) != 0)
+    if (func_0022F3C8(a, b, 4) != 0 &&
+        func_0022F3C8(a, data_0027E2EC, 4) != 0)
     {
-        ret = func_0022F3C8(&data_0027DA8C, data_0027E2EC, 4) != 0;
+        ret = func_0022F3C8(b, data_0027E2EC, 4) != 0;
     }
     return ret;
+}
+
+extern int data_0027E2D0;
+extern int data_002B7CA8;
+
+int func_0023CA38()
+{
+    data_0027E2D0 = 0;
+    memset(&data_002B7CA8, 0, 4);
+    return 0;
+}
+
+extern void *data_0027E2E0;
+
+int func_0023C9A8()
+{
+    void *b = &data_0027DA8C;
+    void *a = &data_002B7CA8;
+    int ret = 0;
+    if (func_0022F3C8(a, b, 4) != 0 &&
+        func_0022F3C8(a, data_0027E2E0, 4) != 0)
+    {
+        ret = func_0022F3C8(b, data_0027E2E0, 4) != 0;
+    }
+    return ret;
+}
+
+struct UnkNode23E250
+{
+    int mField00;
+    int mField04;
+    int pad08[2];
+};
+
+UnkNode23E250 *func_0023C2C0(); // 0x0023C2C0
+extern UnkNode23E250 data_002B7A80[];
+
+#ifdef NON_MATCHING
+// 0x0023E250: 27 of 37 words differ ($s0/$s1/$s2 reg + WaitSema scheduling)
+int func_0023E250(int arg0)
+{
+    UnkNode23E250 *n = func_0023C2C0();
+    if (n == 0)
+        return -0x13;
+    int v = func_0023DB08(arg0, 9);
+    if (v < 0)
+    {
+        WaitSema(data_0027E2D8);
+        n->mField04 = 0;
+    }
+    else
+    {
+        WaitSema(data_0027E2D8);
+        n->mField00 = v;
+        v = n - data_002B7A80;
+    }
+    SignalSema(data_0027E2D8);
+    return v;
 }
 #endif

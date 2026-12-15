@@ -99,10 +99,15 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
      `AI_AttackType` x3, `IVP_U_Set<...>` / `IVP_U_Set_Active<...>` x2). Virtual bases (`+0x20000000`) are
      not generated.
 
-10. **Runtime (`0x00228F30..0x00256267`, `ee-gcc2.95.3-136`).**
+10. **Runtime (`0x00228F30..0x00256267`, `ee-gcc2.9-991111-01` + `ee-gcc2.95.3-136`).**
     - Attack `plain` and `ldsd` `diff` drafts >= 0.75 (`0x0022B458` 0.917, `0x00238180` 0.97, etc.) with
       `diff_func.py --bodies`, then bulk-fix pointer/`&sp0` `cc-error`s.
-    - ~25 runtime functions need an `sd` prologue in 16-byte slots (`docs/MATCHING.md`).
+    - **Per-TU compiler split (`-136` vs `991111-01`):** `Block_0022C000` and `Block_00244000` are currently
+      on `ee-gcc2.95.3-136` (`RUNTIME_136_BLOCKS` in `tools/verify.py`) while the other 10 runtime blocks use
+      `ee-gcc2.9-991111-01` without `-fno-exceptions`. Because a 16 KB `Block_*` can span multiple original `.o`
+      files built with different compilers (e.g. `Block_0022C000` mixes `-136` C++ EH/RTTI with `991111-01`
+      `ldsd` libc functions starting around `0x0022E408`), split functions into a separate TU/file and route
+      it to the right compiler in `tools/verify.py` (`tool_dir_for`) when advancing deeper into those blocks.
     - Runtime origin boundaries (approx.): libgcc/C++ EH/RTTI `0x00228F30..0x0022E3A8`; libc core
       `0x0022E408..0x00238000`; libc/syscalls `0x00238000..0x0023A500`; Sony SDK (TTY, DECI2, CD,
       threads) `0x0023A510..0x00244F30`; libm `0x00244F30..0x0024B000`; libmpeg `0x0024B000..0x00256267`.
