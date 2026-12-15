@@ -1039,3 +1039,81 @@ struct GameCtx153408
     UnkTrackEntry153408 *mTracks384;
 };
 
+extern "C" void PhysicsRelease1F3A70__FPv(void *);
+extern "C" void Method194EC0__12UnkObj194EC0(void *);
+extern "C" void EnvObjCleanup14FB70__FP6EnvObj(void *);
+
+#ifdef NON_MATCHING
+// 20/43 diffs: $v0/$v1 register swap and u32 flag mask
+void func_00152278(char *arg0)
+{
+    struct UnkObj152278 {
+        int m00;
+        u32 mFlags04;
+        char pad08[0x60];
+        void *mField68;
+        char pad6C[0x8];
+        UnkObj152278 *mNext74;
+        UnkObj152278 *mHead78;
+        void *mField7C;
+    };
+    UnkObj152278 *obj = (UnkObj152278 *)arg0;
+    obj->mFlags04 |= 0x40;
+    UnkObj152278 *cur = obj->mHead78;
+    UnkObj152278 *prev = 0;
+    if (cur != 0 && cur != obj)
+    {
+        prev = cur;
+        while (prev->mNext74 != 0 && prev->mNext74 != obj)
+        {
+            prev = prev->mNext74;
+        }
+    }
+    prev->mNext74 = obj->mNext74;
+    if (obj->mField68 != 0)
+    {
+        PhysicsRelease1F3A70__FPv(obj->mField68);
+        obj->mField68 = 0;
+    }
+    if (obj->mField7C != 0)
+    {
+        Method194EC0__12UnkObj194EC0(obj->mField7C);
+    }
+    EnvObjCleanup14FB70__FP6EnvObj(obj);
+    if ((int)obj->mFlags04 < 0)
+    {
+        MemFree1BD978(obj);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 34/48 diffs: 2D array return in each branch vs shared return
+f32 func_00152B58()
+{
+    f32 *p;
+    if (func_00150A90() == 0)
+    {
+        if ((u32)(*(int *)((char *)gGameCtx262250 + 0) - 3) < 2U)
+        {
+            p = &((f32 (*)[3])data_00262130)[*(int *)((char *)gGameCtx262250 + 0x14)][*(int *)((char *)gGameCtx262250 + 0x18)];
+        }
+        else
+        {
+            p = &((f32 (*)[3])data_002620D0)[*(int *)((char *)gGameCtx262250 + 0x14)][*(int *)((char *)gGameCtx262250 + 0x18)];
+        }
+    }
+    else
+    {
+        if ((u32)(*(int *)((char *)gGameCtx262250 + 0) - 3) < 2U)
+        {
+            p = &((f32 (*)[3])data_002621F0)[*(int *)((char *)gGameCtx262250 + 0x14)][*(int *)((char *)gGameCtx262250 + 0x18)];
+        }
+        else
+        {
+            p = &((f32 (*)[3])data_00262190)[*(int *)((char *)gGameCtx262250 + 0x14)][*(int *)((char *)gGameCtx262250 + 0x18)];
+        }
+    }
+    return *p;
+}
+#endif

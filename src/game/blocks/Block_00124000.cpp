@@ -706,3 +706,68 @@ struct UnkObj127058
     Vec3f mVec08;
 };
 
+#ifdef NON_MATCHING
+// 46/99 diffs: WorldDb init + RegisterWorld loop scheduling
+void func_001276B8(int arg0, int *arg1)
+{
+    struct WorldDb {
+        int mFlags00;
+        int mField04;
+        int mField08;
+        int mField0C;
+        int mField10;
+        int mField14;
+        void *mObj18;
+    };
+    struct WorldObj {
+        int m00;
+        int m04;
+        void *mFn08;
+        void *mFn0C;
+        int m10;
+        WorldDb *mDb14;
+    };
+    if (gWorldDb25DD40 != 0)
+        return;
+    WorldObj *obj = (WorldObj *)func_001BC9D0__FPvi((void *)func_001285B0__FPcPi, 0x1C);
+    if (obj == 0)
+        return;
+    WorldDb *db = obj->mDb14;
+    gWorldDb25DD40 = db;
+    db->mFlags00 = 0;
+    db->mField04 = 0;
+    db->mField08 = 0;
+    int arr = ArrayCreate1BB0E0__Fi(0x18E4);
+    db->mField10 = arr;
+    func_001BB1B0__FPvi(arr, 0x32);
+    int h = func_001BEB60__Fi(3);
+    db->mField14 = h;
+    func_001BECE0(h, 0x28, 0xA0);
+    db->mObj18 = obj;
+    db->mFlags00 |= (arg0 != 0);
+    while (*arg1 != 0)
+    {
+        RegisterWorld128730__FPCci(arg1[0], arg1[1]);
+        arg1 += 2;
+    }
+    func_00198F58__Fi(0x40000);
+    func_00125F38__Fv((void *)func_00183A70__FPc, (void *)func_00183AF8__FPc);
+    SetStr27B538__FPCc("");
+    SetStr27B5B8__FPCc("");
+    SetStr27B638__FPCc("");
+    const char *script;
+    if (db->mFlags00 & 1)
+    {
+        SetStr27B538__FPCc("cdrom0:");
+        script = "data/scripts/system.ddf";
+    }
+    else
+    {
+        SetStr27B538__FPCc("host0:");
+        script = "data/scripts/system.ddf";
+    }
+    QueueAssetLoad125FA8__FiPCcii(0, script, (int)Action127848__Fiiii, db);
+    obj->mFn08 = (void *)func_00127460;
+    obj->mFn0C = (void *)CleanupWorldDb128678__FiP12UnkObj128678;
+}
+#endif

@@ -733,3 +733,54 @@ extern "C" void func_00126198__Fiii(int, void *, int);
 extern "C" int GetCount__14UnkArray1BB0D0(int);
 extern "C" void Destroy__14UnkArray1BB0D0(int);
 
+extern "C" void func_001005D0(void);
+extern "C" void func_001990C8__Fv(f32);
+extern "C" void func_001BC800__Ff(f32);
+extern "C" void func_001BC8B0__Ff(f32);
+extern f32 data_00258F00;
+
+#ifdef NON_MATCHING
+// 17/26 diffs (24/29 with mfc0): mfc0 Count timer + data_00258F00 scheduling
+void func_00100B78(void)
+{
+    func_001005D0();
+    f32 dt = data_00258F00;
+    func_00100140(&data_0025E724, data_0025E724, data_0025E728, dt);
+    func_001990C8__Fv(dt);
+    func_001BC800__Ff(dt);
+    func_001BC8B0__Ff(0.0f);
+    func_001A4DA8();
+}
+#endif
+
+extern "C" void *func_001BD558__Fii(int, int);
+extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
+extern "C" void SceneNodeSetName197468__Fii(void *, const char *);
+extern "C" void func_001032C0();
+
+#ifdef NON_MATCHING
+// 26/36 diffs: null-check branch and delay slot scheduling
+void *func_00103220(int arg0)
+{
+    struct UnkObj103220 {
+        char pad00[0x14];
+        u16 mFlags14;
+        char pad16[0x6];
+        void *mFn1C;
+        void *mFn20;
+        char pad24[0x70];
+        int mField94;
+    };
+    UnkObj103220 *obj = (UnkObj103220 *)func_001BD558__Fii(0xA0, 4);
+    if (obj != 0)
+    {
+        func_001973A0__Fifff(obj, 0.0f, 0.0f, 0.0f);
+        SceneNodeSetName197468__Fii(obj, "aimgrsceneobj");
+        obj->mFn20 = (void *)func_001032C0;
+        obj->mFn1C = (void *)FreeMem1033C0;
+        obj->mFlags14 |= 0x40;
+        obj->mField94 = arg0;
+    }
+    return obj;
+}
+#endif

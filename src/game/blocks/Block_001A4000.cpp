@@ -661,3 +661,20 @@ void func_001A57D8()
     *(volatile int *)0x10000810 = 0x83;
 }
 
+#ifdef NON_MATCHING
+// 39/42 diffs: GLContext mClearR offset (0x11FE8 in game vs 0x604 in GL.h)
+void func_001A4B68(int pname, f32 *params)
+{
+    if (pname == 0xB66)
+    {
+        s32 r = (s32)(params[0] * 255.99f);
+        data_00267140.mClearR = (s8)r;
+        s32 g = (s32)(params[1] * 255.99f);
+        data_00267140.mClearG = (s8)g;
+        s32 b = (s32)(params[2] * 255.99f);
+        data_00267140.mClearB = (s8)b;
+        data_00267140.mClearA = (s8)(s32)(params[3] * 255.99f);
+        func_001A0210__Fii(0x3D, (r & 0xFF) | ((g & 0xFF) << 8) | ((b & 0xFF) << 16));
+    }
+}
+#endif

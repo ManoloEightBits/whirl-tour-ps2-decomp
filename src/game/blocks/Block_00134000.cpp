@@ -1209,3 +1209,41 @@ void func_00137FF0(float x, float y, float w, float h, float t)
     glEnable(0xB44);
 }
 
+#ifdef NON_MATCHING
+// 14/58 diffs: Sub40 zero-init store order + 0x6C/0x70 order
+void func_00136C90(char *arg0, int arg1)
+{
+    struct Sub40 { f32 a, b, c, d, e, f; };
+    *(int *)(arg0 + 4) = 0;
+    *(int *)(arg0 + 8) = 0;
+    *(int *)(arg0 + 0) = arg1;
+    func_001BDE60__Fi(arg0 + 0xC, 0.0f);
+    *(f32 *)(arg0 + 0x14) = 0.016666668f;
+    *(int *)(arg0 + 0x24) = 0;
+    for (u32 i = 0; i < 3; i++)
+    {
+        *(int *)(arg0 + 0x28 + i * 4) = 0;
+    }
+    Sub40 *s = (Sub40 *)(arg0 + 0x40);
+    f32 z = 0.0f;
+    *(int *)(arg0 + 0x18) = 0;
+    s->a = z;
+    *(int *)(arg0 + 0x1C) = 0;
+    *(int *)(arg0 + 0x34) = 0;
+    *(int *)(arg0 + 0x38) = 0;
+    *(int *)(arg0 + 0x20) = 0;
+    s->f = z;
+    s->b = z;
+    s->c = z;
+    s->e = z;
+    s->d = z;
+    *(int *)(arg0 + 0x3C) = 0;
+    *(int *)(arg0 + 0x5C) = 0;
+    *(int *)(arg0 + 0x60) = 0;
+    *(f32 *)(arg0 + 0x58) = z;
+    *(int *)(arg0 + 0x64) = func_001262E0(HashStringCRC32("mesh | data | ls_globe"));
+    *(int *)(arg0 + 0x68) = func_001262E0(HashStringCRC32("mesh | data | ls_ring"));
+    *(int *)(arg0 + 0x70) = 0;
+    *(int *)(arg0 + 0x6C) = 0;
+}
+#endif

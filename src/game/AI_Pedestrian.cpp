@@ -351,3 +351,73 @@ void AI_Pedestrian::VirtSlot3()
     mMatrixD0.row[3].z = sp10.z + sp30.z;
 }
 #endif
+
+extern "C" int Action1B89A0__9AnimModel(void *);
+extern "C" void func_0011A590__FPv(void *);
+extern "C" void func_0011A3E0__FPvi(void *, int);
+extern "C" int Action1B8980__9AnimModel(void *);
+extern "C" void Action1B88F0__9AnimModel(void *);
+extern "C" void Action1B8908__9AnimModel(void *);
+extern "C" void func_00106178__FPc(void *);
+
+#ifdef NON_MATCHING
+// 36/73 diffs: $v0/$v1 and Vec3f *v / core scheduling
+void AI_Pedestrian::func_00104CC8(f32 dt)
+{
+    if (Action1B89A0__9AnimModel((void *)mField13C) != 7)
+    {
+        func_0011A590__FPv((void *)mField13C);
+        func_0011A3E0__FPvi((void *)mField13C, 0x9007);
+    }
+    else if (Action1B8980__9AnimModel((void *)mField13C) != 0)
+    {
+        Action1B88F0__9AnimModel((void *)mField13C);
+        Action1B8908__9AnimModel((void *)mField13C);
+        *(int *)&mFlags20 = (*(int *)&mFlags20 & ~0x400) | 0x40020;
+    }
+    UnkCore *core = ((UnkCtrlObj *)mField154)->mCore9C;
+    Vec3f sp0;
+    sp0.x = core->field_0xB0.x;
+    sp0.y = core->field_0xB0.y;
+    f32 bz = core->field_0xB0.z;
+    Vec3f *v = &mField110;
+    f32 g = dt * -9.81f;
+    f32 dot = v->x * sp0.x + v->y * sp0.y + v->z * bz;
+    sp0.z = (v->z * dot) + (g * v->z);
+    sp0.x = (v->x * dot) + (g * v->x);
+    sp0.y = (v->y * dot) + (g * v->y);
+    ((IP_PosCtrl *)mField158)->SetPos0C(&sp0);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 36/73 diffs: $v0/$v1 and Vec3f *v / core scheduling
+void AI_Pedestrian::func_00105DF0(f32 dt)
+{
+    if (Action1B89A0__9AnimModel((void *)mField13C) != 1)
+    {
+        func_0011A590__FPv((void *)mField13C);
+        func_0011A3E0__FPvi((void *)mField13C, 0x9001);
+        func_00106178__FPc(this);
+    }
+    else if (Action1B8980__9AnimModel((void *)mField13C) != 0)
+    {
+        Action1B88F0__9AnimModel((void *)mField13C);
+        Action1B8908__9AnimModel((void *)mField13C);
+        mField128 = 0.0f;
+        *(int *)&mFlags20 &= ~0x100;
+    }
+    UnkCore *core = ((UnkCtrlObj *)mField154)->mCore9C;
+    Vec3f sp0;
+    sp0.x = core->field_0xB0.x;
+    sp0.y = core->field_0xB0.y;
+    f32 bz = core->field_0xB0.z;
+    Vec3f *v = &mField110;
+    f32 g = dt * -9.81f;
+    f32 dot = v->x * sp0.x + v->y * sp0.y + v->z * bz;
+    sp0.z = (v->z * dot) + (g * v->z);
+    sp0.x = (v->x * dot) + (g * v->x);
+    sp0.y = (v->y * dot) + (g * v->y);
+    ((IP_PosCtrl *)mField158)->SetPos0C(&sp0);
+}
+#endif

@@ -80,6 +80,8 @@ public:
     f32 GetSpeed2C();                 // 0x00106778
     f32 GetLookAtRange30();           // 0x00106788
     int GetField184();                // 0x00106798
+    void func_00104CC8(f32 dt);       // 0x00104CC8
+    void func_00105DF0(f32 dt);       // 0x00105DF0
     char field_0xA0[0x30];
     Mat4x4f mMatrixD0;         // 0xD0: the agent's matrix (vtable slots 5-7)
     Vec3f mField110;           // 0x110
