@@ -212,3 +212,118 @@ block_6:
     *arg0 = (arg4 == 0) ? var_a0 : var_v0;
 }
 #endif
+
+struct UnkWork24C140
+{
+    unsigned int mBase00;
+    unsigned int mSize04;
+    unsigned int mCur08;
+};
+void MpegError24C880(const char *); // 0x0024C880
+
+unsigned int func_0024C140(UnkWork24C140 *arg0, int size, unsigned int align)
+{
+    unsigned int p = ((arg0->mCur08 + align - 1) / align) * align;
+    unsigned int next = p + size;
+    if (next <= arg0->mBase00 + arg0->mSize04)
+    {
+        arg0->mCur08 = next;
+        return p;
+    }
+    MpegError24C880("work area size is too small");
+    return 0;
+}
+
+struct UnkBlock24C728
+{
+    int mField00[0x140 / 4];
+};
+struct UnkState24C728
+{
+    UnkBlock24C728 mBlocks[2];
+    int mIdx280;
+};
+extern UnkState24C728 data_00280578;
+extern char *data_0027FF48;
+void func_0024EFE8(int); // 0x0024EFE8
+
+#ifdef NON_MATCHING
+// 0x0024C728: 8 of 19 words differ (global store scheduling on data_00280578)
+void func_0024C728()
+{
+    func_0024EFE8(1);
+    data_00280578.mBlocks[0].mField00[0] = (int)data_0027FF48;
+    data_00280578.mBlocks[0].mField00[1] = (int)(data_0027FF48 + 0x1800);
+    data_00280578.mBlocks[1].mField00[0] = (int)(data_0027FF48 + 0x1B00);
+    data_00280578.mBlocks[1].mField00[1] = (int)(data_0027FF48 + 0x3300);
+    data_00280578.mIdx280 = 0;
+}
+#endif
+
+struct UnkSub24C620
+{
+    char pad00[0x04];
+    int mField04;
+    int mField08;
+    char pad0C[0xA0];
+    int mFieldAC;
+};
+struct UnkObj24C620
+{
+    char pad00[0x08];
+    int mField08;
+    char pad0C[0x34];
+    UnkSub24C620 *mSub40;
+};
+extern int data_00280084;
+void func_0024C6A0(int); // 0x0024C6A0
+
+int func_0024C620(UnkObj24C620 *arg0)
+{
+    UnkSub24C620 *s = arg0->mSub40;
+    int ret = 0;
+    if (s->mField04 != 0 && s->mField08 != 0)
+    {
+        func_0024C6A0(data_00280084);
+        ret = 1;
+        arg0->mField08 = data_00280084 - s->mFieldAC;
+        s->mField04 = 0;
+    }
+    return ret;
+}
+
+extern int data_002801BC;
+extern int data_002800FC;
+extern int data_0028012C;
+
+int func_0024F900(int *arg0, int *arg1, int *arg2, int *arg3)
+{
+    int ret = 1;
+    data_002801BC = 1;
+    data_00280578.mBlocks[data_00280578.mIdx280].mField00[0x13C / 4] = 1;
+    if (data_002800FC == 2)
+    {
+        do {
+            arg0[0] = 0;
+            arg0[5] = 0;
+            arg0[4] = 0;
+        } while (0);
+        arg0[1] = 0;
+    }
+    if (data_0028012C == 3)
+    {
+        *arg1 = 2;
+    }
+    else
+    {
+        *arg1 = 1;
+        arg2[0] = arg2[1] = (data_0028012C == 2);
+    }
+    if (data_002800FC == 1)
+    {
+        MpegError24C880("skiped macroblock in I picure is not allowed");
+        ret = 0;
+    }
+    *arg3 &= ~1;
+    return ret;
+}

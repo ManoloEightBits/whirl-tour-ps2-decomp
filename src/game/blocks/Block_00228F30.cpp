@@ -310,3 +310,30 @@ void *func_0022D2D0(void *arg0, int arg1, int arg2, int arg3)
     return arg0;
 }
 
+extern "C" void *malloc(unsigned int);            // 0x0022E8E0
+extern "C" void *memset(void *, int, unsigned int); // 0x0022F50C
+void func_00228F60();                             // 0x00228F60
+
+void *func_00228FC0()
+{
+    void *p = malloc(0x18);
+    if (p == 0)
+        func_00228F60();
+    memset(p, 0, 0x18);
+    *((void **)p + 1) = (char *)p + 0x10;
+    return p;
+}
+
+int func_0022D650(int, int, int); // 0x0022D650
+
+int func_0022AD18(int *arg0, int (*arg1)(), int *arg2)
+{
+    if (arg2 != 0 && *(short *)((char *)arg2 + 4) != 4)
+        return 0;
+    if (arg1 == (int (*)())-1)
+        return arg0[2];
+    int v = func_0022D650(arg1(), arg0[3], arg0[10]);
+    if (v != 0)
+        arg0[2] = v;
+    return v;
+}

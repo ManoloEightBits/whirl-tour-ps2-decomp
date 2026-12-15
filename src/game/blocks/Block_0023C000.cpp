@@ -90,3 +90,32 @@ void func_0023F9C8()
 {
     func_0023F950();
 }
+
+extern "C" void *memset(void *, int, unsigned int); // 0x0022F50C
+extern int data_0027E2E8;
+extern int data_002B80E8;
+
+int func_0023FC68()
+{
+    data_0027E2E8 = -1;
+    memset(&data_002B80E8, 0, 4);
+    return 0;
+}
+
+int func_0022F3C8(void *, void *, int); // 0x0022F3C8
+extern int data_0027DA8C;
+extern void *data_0027E2EC;
+
+#ifdef NON_MATCHING
+// 0x0023FBD8: 2 of 35 words differ ($s1/$s3 global addr order)
+int func_0023FBD8()
+{
+    int ret = 0;
+    if (func_0022F3C8(&data_002B80E8, &data_0027DA8C, 4) != 0 &&
+        func_0022F3C8(&data_002B80E8, data_0027E2EC, 4) != 0)
+    {
+        ret = func_0022F3C8(&data_0027DA8C, data_0027E2EC, 4) != 0;
+    }
+    return ret;
+}
+#endif

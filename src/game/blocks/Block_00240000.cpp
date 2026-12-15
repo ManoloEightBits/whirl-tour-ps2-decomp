@@ -56,7 +56,7 @@ void func_00240290()
 }
 
 void func_002402B0(int, int, int, int, int);              // 0x002402B0
-void func_00240518(int, int, int, int);              // 0x00240518
+int func_00240518(int, int, int, int);              // 0x00240518
 
 void func_002404F8(int arg0, int arg1, int arg2, int arg3)
 {
@@ -173,3 +173,81 @@ int func_00241128(int idx)
 {
     return data_002B8BC0[idx];
 }
+
+int func_00243D88(int); // 0x00243D88
+void func_00240AE8();   // 0x00240AE8
+void func_00240B30();   // 0x00240B30
+extern int data_002B8C40;
+
+#ifdef NON_MATCHING
+// 0x00243320: 3 of 21 words differ (register $v0 vs $v1 on data_002B8C40)
+int func_00243320(int arg0)
+{
+    if (func_00243D88(1) != 0)
+        return 0;
+    func_00240AE8();
+    int old = data_002B8C40;
+    data_002B8C40 = arg0;
+    func_00240B30();
+    return old;
+}
+#endif
+
+int func_0023FAD8(); // 0x0023FAD8
+int func_0023FBD8(); // 0x0023FBD8
+int func_0023BB40(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
+extern int data_002B7EC0;
+extern int data_002B80C0;
+
+int func_002400B0(int arg0)
+{
+    if (func_0023FAD8() < 0)
+        return (int)0xFFFF0000;
+    if (func_0023FBD8() != 0)
+        return (int)0xFFFEFFFC;
+    data_002B7EC0 = arg0;
+    if (func_0023BB40(&data_002B80C0, 8, 0, &data_002B7EC0, 4, &data_002B7EC0, 4, 0, 0) < 0)
+        return (int)0xFFFEFFFF;
+    return data_002B7EC0;
+}
+
+int func_002401E0(int arg0)
+{
+    if (func_0023FAD8() < 0)
+        return (int)0xFFFF0000;
+    if (func_0023FBD8() != 0)
+        return (int)0xFFFEFFFC;
+    data_002B7EC0 = arg0;
+    if (func_0023BB40(&data_002B80C0, 0xA, 0, &data_002B7EC0, 4, &data_002B7EC0, 4, 0, 0) < 0)
+        return (int)0xFFFEFFFF;
+    return data_002B7EC0;
+}
+
+extern "C" char *strncpy(char *, const char *, unsigned int); // 0x00231F08
+
+struct UnkMcCmd2B7EC0
+{
+    int mRet00;
+    int mField04;
+    char mStr08[0xFC];
+    char mStr104[0xFC];
+};
+
+extern char data_002B7EC8[0xFC];
+extern char data_002B7FC4[0xFC];
+
+#ifdef NON_MATCHING
+// 0x00240140: 13 of 40 words differ
+int func_00240140(int arg0)
+{
+    if (func_0023FAD8() < 0)
+        return (int)0xFFFF0000;
+    if (func_0023FBD8() != 0)
+        return (int)0xFFFEFFFC;
+    strncpy(data_002B7EC8, (const char *)arg0, 0xFC);
+    ((char *)&data_002B7EC0)[0x103] = 0;
+    if (func_0023BB40(&data_002B80C0, 9, 0, &data_002B7EC0, 0x200, &data_002B7EC0, 4, 0, 0) < 0)
+        return (int)0xFFFEFFFF;
+    return data_002B7EC0;
+}
+#endif
