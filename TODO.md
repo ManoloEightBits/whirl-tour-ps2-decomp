@@ -140,9 +140,10 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
 
 ## Tooling & `NON_MATCHING` notes
 
-- **decomp-permuter (`tools/analysis/permute_func.py prepare/run`):** does not compare `.rodata`, so only
-  use it on integer functions that differ in registers (`UnkHolder1D9900::Push1D9900`, `func_001D3AE8`,
-  `UnkObj191050::Begin191128`, `DrawQuad19B0A8`). Pass plain C with `__asm__("name")` labels.
+- **decomp-permuter (`tools/analysis/permute_func.py prepare/run`):** does not compare `.rodata`, so use it on
+  C89-clean functions (`UnkHolder1D9900::Push1D9900`, `func_001D3AE8`, `UnkObj191050::Begin191128`,
+  `DrawQuad19B0A8`, `func_00163840`, `func_001DA360`, `AllocTable20D7F0`, `func_001BD2B0`). Put function
+  signatures on one line and declarations at block start; rotate after ~5,000 iterations without improvement.
 - **Selected `NON_MATCHING` notes (see source files for full list of 349):**
   - `Block_001DC000` `new`+ctor family (`0x001DC1E0`, `0x001DC228`, `0x001DC270`, `0x001DC7A0`, `0x001DC718`,
     `0x001DC2D8`): `sq $ra` vs `$s1 = $a1` order (permuter 5k–18k iters could not fix cleanly).

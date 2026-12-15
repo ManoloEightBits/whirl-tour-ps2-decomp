@@ -402,22 +402,19 @@ UnkObj1621F8 *func_001622F8(UnkObj1621F8 *arg0, UnkArg1622F8 *arg1, UnkObj163840
 }
 #endif
 
-#ifdef NON_MATCHING
-// 3/26 diffs: store order around +0x058 (mNumModels80/mMaxVelF4/mRandomFC)
 void func_00163840(UnkObj163840 *arg0)
 {
     arg0->mNumberD8 = 1;
     arg0->mAttractE4 = 0.05f;
     arg0->mVelAttractE8 = 0.01f;
+    arg0->mNumModels80 = 0;
     arg0->mMinDistSqEC = 25.0f;
     arg0->mRepelF0 = 5.0f;
     arg0->mBoxPushE0 = 4.0f;
     arg0->mMaxVelF4 = 20.0f;
     arg0->mMaxYVelF8 = 20.0f;
     arg0->mRandomFC = 0;
-    arg0->mNumModels80 = 0;
 }
-#endif
 
 void func_001638A8(UnkObj163918 *arg0, int arg1)
 {

@@ -453,3 +453,23 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **Merging two declarations of a class.** Two agents declared the minimal bases they needed
   (`IVP_Listener_Hull`, `IVP_SurfaceManager`, `IVP_VHash`) differently; keep the richer one (with the fields and
   typed slots the matched code needs) and make the other branch's headers include it.
+
+## Permuter sweep patterns (2026-12-15)
+
+- **Workflow for `permute_func.py`:** keep `base.c` in strict C89 (declarations at top of block, single-line
+  function signatures so `pycparser`/extractors find them, unmangled callee declarations unless the symbol is
+  mangled in `config/symbols.txt`). On a 16-core host, 6 parallel runs with `-j 2 --stop-on-zero` saturate
+  CPU cleanly; rotation at ~5,000 iterations (if no improvement in the last 1,000) avoids burning hours on
+  structural diffs (`func_00163840` matched at 654 iters, `AllocTable20D7F0` at 197, `func_001DA360` at 1,515,
+  `func_001BD2B0` at 5,323).
+- **Prologue / mask scheduling via `do { ... } while (0)` + `static inline`:** `IVP_VHash::AllocTable20D7F0`
+  (`0x0020D7F0`) fixed its `sq $s0` / `lui 0xFF00` prologue order with `do { self = this; mMask00 = 1; } while (0);
+  mMask00 = size - mMask00;` plus a `static inline` wrapper around `func_0020A080(size, 8)`.
+- **List-head splice scheduling (`func_001BD2B0`):** wrapping the non-empty branch in `do { ... } while (0)` and
+  accessing `arg0->mTail08` through a `static inline` helper (`GetTail1BD2B0`) fixed `$a3`/`$v0` and the
+  epilogue `nop`.
+- **Reverse `IVP_U_Vector` loop register (`$a0` vs `$s1`):** in `func_001DA360`, initializing a local
+  `new_var = *(u16 *)(vec + 2) - 1; for (int i = new_var; i >= 0; i--)` and re-binding `new_var = vec` inside
+  the loop body fixed the register allocation.
+- **Unwrapped store reordering:** `func_00163840` only needed `arg0->mNumModels80 = 0;` moved earlier in the
+  constructor store sequence (no `new_var` needed in the clean C++ source).

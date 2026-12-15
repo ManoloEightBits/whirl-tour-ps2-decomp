@@ -70,16 +70,20 @@ void IVP_VHash::ClearUsedBits20D9A0()
 
 void *func_0020A080(int, int); // 0x0020A080
 
-#ifdef NON_MATCHING
-// 11/19 diffs: prologue sq $s0 / lui 0xFF00 scheduling
+static inline void *AllocTableBuf20D7F0(int size)
+{
+    return func_0020A080(size, 8);
+}
+
 void IVP_VHash::AllocTable20D7F0(int size)
 {
-    mMask00 = size - 1;
-    mField04 &= 0xFF000000;
+    IVP_VHash *self;
+    do { self = this; this->mMask00 = 1; } while (0);
+    this->mMask00 = size - this->mMask00;
+    self->mField04 &= 0xFF000000;
     ((unsigned char *)this)[7] = 0;
-    mTable08 = func_0020A080(size, 8);
+    this->mTable08 = AllocTableBuf20D7F0(size);
 }
-#endif
 
 int IVP_VHash::Touch20DBD0(int *key, u32 hash)
 {

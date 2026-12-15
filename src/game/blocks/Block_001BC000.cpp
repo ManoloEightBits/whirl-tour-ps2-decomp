@@ -1410,22 +1410,29 @@ struct ListHead1BD308
     ListNode1BD228 **mTail08;
 };
 
-#ifdef NON_MATCHING
-// 0x001BD2B0: 5/22 diffs — addiu $a3 vs lw $v0 and epilogue nop.
+static inline ListNode1BD228 **GetTail1BD2B0(ListHead1BD308 *arg0)
+{
+    return arg0->mTail08;
+}
+
 void func_001BD2B0(ListHead1BD308 *arg0, ListHead1BD308 *arg1)
 {
     ListNode1BD228 *end = (ListNode1BD228 *)&arg1->mNull04;
-    if (arg1->mHead00 == end)
-        return;
-    *arg1->mTail08 = *arg0->mTail08;
-    *arg0->mTail08 = arg1->mHead00;
-    arg1->mHead00->mPrev04 = (ListNode1BD228 *)arg0->mTail08;
-    arg0->mTail08 = arg1->mTail08;
-    arg1->mHead00 = end;
+    ListNode1BD228 *new_var;
+    do
+    {
+        new_var = end;
+        if (arg1->mHead00 == new_var)
+            return;
+        *arg1->mTail08 = *arg0->mTail08;
+        *GetTail1BD2B0(arg0) = arg1->mHead00;
+        arg1->mHead00->mPrev04 = (ListNode1BD228 *)GetTail1BD2B0(arg0);
+        arg0->mTail08 = arg1->mTail08;
+        arg1->mHead00 = new_var;
+    } while (0);
     do { arg1->mNull04 = 0; } while (0);
     arg1->mTail08 = (ListNode1BD228 **)arg1;
 }
-#endif
 
 #ifdef NON_MATCHING
 

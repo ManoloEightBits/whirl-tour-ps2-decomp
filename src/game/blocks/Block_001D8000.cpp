@@ -649,17 +649,17 @@ void func_001D9FC8(void *arg0Void)
 
 void func_001F48A0(int);
 
-#ifdef NON_MATCHING
-// 6/22 diffs: addiu $a0 vs $s1 in IVP_U_Vector reverse loop.
 void func_001DA360(int arg0)
 {
+    int new_var;
     int vec = arg0 + 0x5C;
-    for (int i = *(unsigned short *)(vec + 2) - 1; i >= 0; i--)
+    new_var = *(unsigned short *)(vec + 2) - 1;
+    for (int i = new_var; i >= 0; i--)
     {
-        func_001F48A0(*(int *)(*(int *)(vec + 4) + i * 4));
+        new_var = vec;
+        func_001F48A0(*(int *)(*(int *)(new_var + 4) + i * 4));
     }
 }
-#endif
 
 void func_001DA0C0(void *, IVP_U_Float_Point *arg1)
 {
