@@ -390,9 +390,10 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   matched `0x0023BD30`.
 - **64-bit stores.** A 64-bit store next to a `sw` needs the source order reversed; `s64` is `long`, not
   `long long` (which gets 16-byte alignment and `sq`). `(x << 32) >> 32` is folded away by the compiler.
-- **Blocker, runtime prologues.** The runtime saves s-registers with `sd` in 16-byte slots (`s0` at 0, `ra` on
-  top). -136 emits `sq` with `ra` at the bottom, -114 uses `sq`, and `-fopt-stack` gives `sd` in 8-byte slots:
-  no flag reproduces it, so about 25 runtime functions that save s-registers cannot match yet (`0x0022D030`).
+- **Runtime `ldsd` prologues (`sd $s0, 0($sp)` / `sd $ra, 16($sp)`):** `ee-gcc2.95.3-136` emits `sq` for `$s0` and
+  puts `$ra` at the bottom, `-114` uses `sq`, and `-fopt-stack` gives `sd` in 8-byte slots. **`ee-gcc2.9-991111-01`**
+  (native Linux binary from `decompme/compilers`) matches this exact 16-byte `sd`/`ld` prologue/epilogue and is
+  wired in `tools/verify.py` (`RUNTIME_991111_BLOCKS`) for `Block_00238000`, `Block_00250000`, and `Block_00254000`.
 - **Symbols.** When a function's declaration differs from its symbol (a `__FPv` placeholder against the real
   signature), keep both names in `config/symbols.txt`; a caller declared with the old one is otherwise kept as
   assembly by `rebuild.py` ("has no address in config/symbols.txt").

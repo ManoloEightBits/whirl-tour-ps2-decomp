@@ -195,74 +195,53 @@ int func_0023A070(int, int);                 // 0x0023A070
 extern int _impure_ptr;
 extern int data_002B1018;
 
-#ifdef NON_MATCHING
-// 0x00238208: 17 of 48 words differ
 int CountTrailingZeros238208(u32 * arg0)
 {
-    int var_a1;
-    int var_v0;
-    int var_v0_2;
-    int var_v0_3;
-    u32 var_v1;
-
-    var_v1 = *arg0;
-    if (var_v1 & 7)
+    unsigned int v = *arg0;
+    if ((v & 7) != 0)
     {
-        if (var_v1 & 1)
-        {
+        if ((v & 1) != 0)
             return 0;
-        }
-        if (!(var_v1 & 2))
+        if ((v & 2) != 0)
         {
-            *arg0 = var_v1 >> 2;
-            return 2;
+            *arg0 = v >> 1;
+            return 1;
         }
-        *arg0 = var_v1 >> 1;
-        return 1;
+        *arg0 = v >> 2;
+        return 2;
     }
-    var_a1 = 0;
-    if (!(var_v1 & 0xFFFF))
+    int n = 0;
+    if ((v & 0xFFFF) == 0)
     {
-        var_a1 = 0x10;
-        var_v1 = var_v1 >> 0x10;
+        n = 16;
+        v >>= 16;
     }
-    var_v0 = var_v1 & 0xF;
-    if (!(var_v1 & 0xFF))
+    if ((v & 0xFF) == 0)
     {
-        var_a1 += 8;
-        var_v1 = var_v1 >> 8;
-        var_v0 = var_v1 & 0xF;
+        n += 8;
+        v >>= 8;
     }
-    var_v0_2 = var_v1 & 3;
-    if (var_v0 == 0)
+    if ((v & 0xF) == 0)
     {
-        var_a1 += 4;
-        var_v1 = var_v1 >> 4;
-        var_v0_2 = var_v1 & 3;
+        n += 4;
+        v >>= 4;
     }
-    var_v0_3 = var_v1 & 1;
-    if (var_v0_2 == 0)
+    if ((v & 3) == 0)
     {
-        var_a1 += 2;
-        var_v1 = var_v1 >> 2;
-        var_v0_3 = var_v1 & 1;
+        n += 2;
+        v >>= 2;
     }
-    if (var_v0_3 == 0)
+    if ((v & 1) == 0)
     {
-        var_v1 = var_v1 >> 1;
-        var_a1 += 1;
-        if (var_v1 == 0)
-        {
-            return 0x20;
-        }
+        v >>= 1;
+        n += 1;
+        if (v == 0)
+            return 32;
     }
-    *arg0 = var_v1;
-    return var_a1;
+    *arg0 = v;
+    return n;
 }
-#endif
 
-#ifdef NON_MATCHING
-// 0x00238E68: 9 of 24 words differ
 int func_00238E68(int *arg0, int arg1, int arg2, int arg3)
 {
     int temp_v0;
@@ -278,7 +257,6 @@ int func_00238E68(int *arg0, int arg1, int arg2, int arg3)
     }
     return temp_v0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00239168: 4 of 13 words differ
@@ -288,8 +266,6 @@ void func_00239168(int arg0, int arg1, int arg2)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x002394D8: 9 of 23 words differ
 int func_002394D8(int *arg0, int arg1, int arg2)
 {
     int temp_v0;
@@ -305,7 +281,6 @@ int func_002394D8(int *arg0, int arg1, int arg2)
     }
     return temp_v0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00238F10: 13 of 14 words differ
@@ -374,3 +349,244 @@ int func_0023A070(int, int arg1Int)
     *(int *)(arg1 + 4) = 0x2000;
     return 0;
 }
+
+struct UnkBigint238038
+{
+    char pad00[0x10];
+    int mSign10;
+    int mWds14;
+};
+
+UnkBigint238038 *func_00237E48(int, int);                  // 0x00237E48
+UnkBigint238038 *func_00237F20(int, UnkBigint238038 *, int, int); // 0x00237F20
+
+#ifdef NON_MATCHING
+// 0x00238038: 22 of 82 words differ ($s0..$s5 register assignment)
+UnkBigint238038 *func_00238038(int reent, const char *s, int nd0, int nd, int y9)
+{
+    int k = 0;
+    int i = (nd + 8) / 9;
+    int y = 1;
+    while (y < i)
+    {
+        y <<= 1;
+        k++;
+    }
+    UnkBigint238038 *b = func_00237E48(reent, k);
+    b->mWds14 = y9;
+    b->mSign10 = 1;
+    i = 9;
+    const char *p;
+    if (9 < nd0)
+    {
+        p = s + 9;
+        do
+        {
+            b = func_00237F20(reent, b, 10, *p++ - '0');
+            i++;
+        } while (i < nd0);
+        p++;
+    }
+    else
+    {
+        p = s + 10;
+    }
+    while (i < nd)
+    {
+        b = func_00237F20(reent, b, 10, *p++ - '0');
+        i++;
+    }
+    return b;
+}
+#endif
+
+void func_00240AE8(); // 0x00240AE8
+void func_00240B30(); // 0x00240B30
+
+struct UnkNode23BED8
+{
+    char pad00[0x08];
+    UnkNode23BED8 *mHead08;
+    char pad0C[0x08];
+    UnkNode23BED8 *mNext14;
+    char pad18[0x20];
+    UnkNode23BED8 *mNext38;
+};
+
+UnkNode23BED8 *func_0023BED8(UnkNode23BED8 *arg0, UnkNode23BED8 *arg1)
+{
+    func_00240AE8();
+    UnkNode23BED8 *s0 = arg1->mHead08;
+    if (s0 == arg0)
+    {
+        arg1->mHead08 = s0->mNext38;
+    }
+    else if (s0 != 0)
+    {
+        while (s0->mNext38 != arg0)
+        {
+            s0 = s0->mNext38;
+            if (s0 == 0)
+                goto done;
+        }
+        s0->mNext38 = arg0->mNext38;
+    }
+done:
+    func_00240B30();
+    return s0;
+}
+
+struct UnkList23BF70
+{
+    char pad00[0x28];
+    UnkNode23BED8 *mHead28;
+};
+extern UnkList23BF70 data_002B6940;
+
+#ifdef NON_MATCHING
+// 0x0023BF70: 2 of 36 words differ (lui/addiu $v0/$v1 on data_002B6940)
+UnkNode23BED8 *func_0023BF70(UnkNode23BED8 *arg0)
+{
+    func_00240AE8();
+    UnkNode23BED8 *s0 = data_002B6940.mHead28;
+    if (s0 == arg0)
+    {
+        data_002B6940.mHead28 = s0->mNext14;
+    }
+    else if (s0 != 0)
+    {
+        while (s0->mNext14 != arg0)
+        {
+            s0 = s0->mNext14;
+            if (s0 == 0)
+                goto done;
+        }
+        s0->mNext14 = arg0->mNext14;
+    }
+done:
+    func_00240B30();
+    return s0;
+}
+#endif
+
+struct UnkSlot23B4C8
+{
+    char pad00[0x10];
+    int mFlags10;
+    UnkSlot23B4C8 *mSelf14;
+    int mId18;
+    char pad1C[0x24];
+};
+
+struct UnkPool23B4C8
+{
+    int mNextId00;
+    UnkSlot23B4C8 *mSlots04;
+    int mCount08;
+};
+
+#ifdef NON_MATCHING
+// 0x0023B4C8: 11 of 42 words differ
+UnkSlot23B4C8 *func_0023B4C8(UnkPool23B4C8 *arg0)
+{
+    func_00240AE8();
+    UnkSlot23B4C8 *s0 = arg0->mSlots04;
+    int n = arg0->mCount08;
+    for (int i = 0; i < n; i++, s0++)
+    {
+        if (!(s0->mFlags10 & 1))
+        {
+            s0->mFlags10 = (i << 16) | 5;
+            int id = ++arg0->mNextId00;
+            if (id == 1)
+            {
+                id = 1;
+                arg0->mNextId00 = id + 1;
+            }
+            s0->mSelf14 = s0;
+            s0->mId18 = id;
+            func_00240B30();
+            return s0;
+        }
+    }
+    func_00240B30();
+    return 0;
+}
+#endif
+
+int func_0023A8C8(int);      // 0x0023A8C8
+int func_0023A6A8(int, int); // 0x0023A6A8
+
+#ifdef NON_MATCHING
+// 0x00239E80: 9 of 31 words differ ($s0/$s1 register swap)
+int func_00239E80(int arg0, int arg1, int arg2)
+{
+    if ((unsigned int)(arg0 - 1) < 2U)
+    {
+        if (data_0027DA90 == 0)
+        {
+            if (func_0023A8C8(arg1) == 0)
+                return -1;
+            data_0027DA90 = 1;
+        }
+        return func_0023A6A8(arg1, arg2);
+    }
+    return -1;
+}
+#endif
+
+struct UnkEntry23A390
+{
+    int mDst00;
+    int mSrc04;
+};
+extern UnkEntry23A390 data_0027E200[8];
+extern int data_0027DA98;
+extern int data_0027E1D8;
+void func_0023A328(int, int);         // 0x0023A328
+void func_0023A338(int, void *, int); // 0x0023A338
+void FlushCache(int);                 // 0x00239BE0
+int func_0023A380(int);               // 0x0023A380
+
+void func_0023A390()
+{
+    if (!(*(volatile int *)0x10001810 & 0x100))
+    {
+        func_0023A328(data_0027E200[0].mDst00, data_0027E200[0].mSrc04);
+        func_0023A338(0x80076000, &data_0027DA98, 0x740);
+        func_0023A338(0x82000, &data_0027E1D8, 0x28);
+        FlushCache(0);
+        FlushCache(2);
+        func_0023A328(data_0027E200[1].mDst00, data_0027E200[1].mSrc04);
+        for (unsigned int i = 2; i < 8U; i++)
+        {
+            func_0023A328(data_0027E200[i].mDst00, func_0023A380(data_0027E200[i].mDst00));
+        }
+    }
+}
+
+struct UnkTty23A7F8
+{
+    char pad00[0x18];
+    UnkRing23A490 *mRing18;
+};
+extern UnkTty23A7F8 data_002B4E10;
+
+#ifdef NON_MATCHING
+// 0x0023A7F8: 23 of 51 words differ (reload buf[i] instead of c)
+int func_0023A7F8(char *buf, int maxLen)
+{
+    int i;
+    for (i = 0; i < maxLen; i++)
+    {
+        while (*(volatile int *)&data_002B4E10.mRing18->mCount04 == 0)
+            ;
+        char c = *data_002B4E10.mRing18->mHead08;
+        buf[i] = c;
+        RingAdvanceHead23A4D0(data_002B4E10.mRing18);
+        if (c == '\n' || c == '\r')
+            return i + 1;
+    }
+    return i;
+}
+#endif

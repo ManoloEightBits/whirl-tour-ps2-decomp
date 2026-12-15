@@ -48,3 +48,91 @@ u8 PrintTimeNotation2545A8()
     return var_s0;
 }
 #endif
+
+struct UnkRtc2546E8
+{
+    u8 mField00;
+    u8 mField01;
+    u8 mField02;
+    u8 mField03;
+    u8 mField04;
+    u8 mField05;
+    u8 mField06;
+    u8 mField07;
+};
+
+void func_00254C10(const char *, int, const char *); // 0x00254C10
+
+int func_00254690(int);                              // 0x00254690
+
+int func_00254628(int c)
+{
+    unsigned int v = (unsigned int)c & 0xFF;
+    if (v >= 0x64)
+    {
+        func_00254C10("libscf.c", 0x119, "c <=99");
+    }
+    return ((v / 10) * 6 + v) & 0xFF;
+}
+
+#ifdef NON_MATCHING
+// 0x00254690: 6 of 21 words differ (mult $v0, $v0, $v1 vs mult $zero, $v0, $v1 + mflo)
+int func_00254690(int c)
+{
+    unsigned int v = (unsigned int)c & 0xFF;
+    if (v >= 0x9A)
+    {
+        func_00254C10("libscf.c", 0x126, "c <= 0x99");
+    }
+    return (v - ((v >> 4) * 6)) & 0xFF;
+}
+#endif
+
+void func_002546E8(UnkRtc2546E8 *prtc)
+{
+    if (prtc == 0)
+    {
+        func_00254C10("libscf.c", 0x132, "prtc != NULL");
+    }
+    prtc->mField07 = func_00254690(prtc->mField07);
+    prtc->mField06 = func_00254690(prtc->mField06);
+    prtc->mField05 = func_00254690(prtc->mField05);
+    prtc->mField03 = func_00254690(prtc->mField03);
+    prtc->mField02 = func_00254690(prtc->mField02);
+    prtc->mField01 = func_00254690(prtc->mField01);
+}
+
+void func_00254770(UnkRtc2546E8 *prtc)
+{
+    if (prtc == 0)
+    {
+        func_00254C10("libscf.c", 0x141, "prtc != NULL");
+    }
+    prtc->mField07 = func_00254628(prtc->mField07);
+    prtc->mField06 = func_00254628(prtc->mField06);
+    prtc->mField05 = func_00254628(prtc->mField05);
+    prtc->mField03 = func_00254628(prtc->mField03);
+    prtc->mField02 = func_00254628(prtc->mField02);
+    prtc->mField01 = func_00254628(prtc->mField01);
+}
+
+int func_0023CA70(const char *, int); // 0x0023CA70
+int func_0023D0B0(int, char *, int);  // 0x0023D0B0
+void func_0023CCF8(int);              // 0x0023CCF8
+extern char data_002809F8[];
+extern char data_002B0AE8[];
+extern char data_002B0B00[];
+
+char *func_00254260()
+{
+    if (data_002809F8[0] == 0)
+    {
+        int fd = func_0023CA70("rom0:ROMVER", 1);
+        if (fd == -1)
+            printf(data_002B0AE8);
+        if (func_0023D0B0(fd, data_002809F8, 0xE) == -1)
+            printf(data_002B0B00);
+        func_0023CCF8(fd);
+    }
+    return data_002809F8;
+}

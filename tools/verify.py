@@ -46,6 +46,9 @@ TOOL_DIR = 'lib/gcc-lib/ee/2.95.3'
 # (the file name carries its first address; Block_00228F30.cpp holds the runtime part of the first block)
 # whose address lies in that region are compiled with it.
 RUNTIME_COMPILER = 'ee-gcc2.95.3-136'
+RUNTIME_991111_COMPILER = 'ee-gcc2.9-991111-01'
+RUNTIME_991111_TOOL_DIR = 'lib/gcc-lib/ee/2.9-ee-991111-01'
+RUNTIME_991111_BLOCKS = {'Block_00238000', 'Block_00250000', 'Block_00254000'}
 RUNTIME_RANGE = (0x00228F30, 0x00256268)
 ASSEMBLER_COMPILER = 'ee-gcc2.95.2-273a'
 ASSEMBLER_TOOL_DIR = 'lib/gcc-lib/ee/2.95.2'
@@ -217,8 +220,13 @@ def resolve_assembler(compilers_dir):
 
 
 def run_tool(tool_dir, exe, args, cwd=ROOT):
-    env = dict(os.environ, WINEPREFIX=str(Path.home() / '.wine-ps2'), WINEDEBUG='-all', WINEARCH='win32')
-    cmd = ['wine', str(tool_dir / exe), *args]
+    exe_path = tool_dir / exe
+    if not exe_path.is_file() and exe.endswith('.exe') and (tool_dir / exe[:-4]).is_file():
+        cmd = [str(tool_dir / exe[:-4]), *args]
+        env = dict(os.environ)
+    else:
+        env = dict(os.environ, WINEPREFIX=str(Path.home() / '.wine-ps2'), WINEDEBUG='-all', WINEARCH='win32')
+        cmd = ['wine', str(exe_path), *args]
     try:
         p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True,
                            errors='replace', timeout=TOOL_TIMEOUT)
@@ -235,9 +243,16 @@ def compiler_for_addr(addr):
     return RUNTIME_COMPILER if RUNTIME_RANGE[0] <= addr < RUNTIME_RANGE[1] else COMPILER
 
 
+def tool_dir_for(compiler_name):
+    return RUNTIME_991111_TOOL_DIR if compiler_name == RUNTIME_991111_COMPILER else TOOL_DIR
+
+
 def compiler_for(source):
     """Name of the compiler directory that builds this source file."""
-    m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})', Path(source).stem)
+    stem = Path(source).stem
+    if stem in RUNTIME_991111_BLOCKS:
+        return RUNTIME_991111_COMPILER
+    m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})', stem)
     if m and RUNTIME_RANGE[0] <= int(m.group(1), 16) < RUNTIME_RANGE[1]:
         return RUNTIME_COMPILER
     return COMPILER
@@ -365,7 +380,8 @@ def assemble(compilers_dir, asm, obj, root=ROOT):
 
 def build(compilers_dir, source, defines):
     """Preprocess, compile and assemble one source file. Returns the object path."""
-    tool_dir = Path(compilers_dir).resolve() / compiler_for(source) / TOOL_DIR
+    comp = compiler_for(source)
+    tool_dir = Path(compilers_dir).resolve() / comp / tool_dir_for(comp)
     rel = source.relative_to(ROOT)
     out = BUILD / rel.relative_to('src')
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -408,7 +424,8 @@ def build_text(compilers_dir, source, text, defines, work, times=None):
     """Compile `text` as if it were the contents of `source`, in the private workspace `work`
     (see make_workspace). Does not touch the repository's source or build folder. Returns the object path.
     If `times` is a dict, the seconds spent in cpp, cc1plus and the assembler are added to it."""
-    tool_dir = Path(compilers_dir).resolve() / compiler_for(source) / TOOL_DIR
+    comp = compiler_for(source)
+    tool_dir = Path(compilers_dir).resolve() / comp / tool_dir_for(comp)
     cand = make_workspace(work, source)
     cand.write_text(text)
     rel = source.relative_to(ROOT)

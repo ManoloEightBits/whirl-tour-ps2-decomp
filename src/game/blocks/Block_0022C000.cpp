@@ -119,3 +119,47 @@ void bad_cast_dtor(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builti
 void type_info_dtor(int *a, int f) { a[1] = (int)data_002AE508; if (f & 1) __builtin_delete(a); }
 void func_0022D010(int *a, int b) { if (a != 0) { a[0] = b; a[1] = (int)data_002AE4C0; } }
 int exception_what(int *a) { int *p = (int *)(*(int (**)(int *))((char *)*(int **)a + 4))(a); return *p; }
+
+struct UnkObj231550;
+void func_00231400();                   // 0x00231400
+void func_00231468();                   // 0x00231468
+void func_002314E8();                   // 0x002314E8
+void func_00231550(UnkObj231550 *);     // 0x00231550
+
+struct UnkFile22E598
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    short mField0C;
+    short mField0E;
+    int mField10;
+    int mField14;
+    int mField18;
+    UnkFile22E598 *mField1C;
+    void (*mRead20)();
+    void (*mWrite24)();
+    void (*mSeek28)();
+    void (*mClose2C)(UnkObj231550 *);
+    char pad30[0x24];
+    int mField54;
+};
+
+void func_0022E598(UnkFile22E598 *arg0, short arg1, short arg2, int arg3)
+{
+    arg0->mField54 = arg3;
+    arg0->mField0C = arg1;
+    arg0->mField0E = arg2;
+    arg0->mRead20 = func_00231400;
+    arg0->mWrite24 = func_00231468;
+    arg0->mSeek28 = func_002314E8;
+    arg0->mClose2C = func_00231550;
+    do {
+        arg0->mField00 = 0;
+        arg0->mField04 = 0;
+        arg0->mField08 = 0;
+        arg0->mField10 = 0;
+        arg0->mField18 = 0;
+    } while (0);
+    arg0->mField1C = arg0;
+}

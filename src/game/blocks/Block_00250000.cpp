@@ -207,3 +207,467 @@ void func_00251B40()
     }
     data_00280800 = 1;
 }
+
+struct UnkPadPort253218
+{
+    char pad00[0x10];
+    int mField10;
+    char pad14[0x08];
+};
+extern UnkPadPort253218 data_002BAF90[2][4];
+
+struct UnkPadData253218
+{
+    char pad00[0x30];
+    u8 mAct30[8][4];
+    char pad50[0x14];
+    u8 mField64;
+    char pad65[0x05];
+    u8 mField6A;
+    char pad6B[0x07];
+    u8 mField72;
+};
+
+UnkPadData253218 *func_00252F48(int, int); // 0x00252F48
+
+u8 func_00253218(int port, int slot, int actno, int term)
+{
+    if (data_002BAF90[port][slot].mField10 != 0)
+    {
+        UnkPadData253218 *p = func_00252F48(port, slot);
+        if (p->mField72 == 1 && p->mField64 >= 2)
+        {
+            if (actno < p->mField6A)
+            {
+                if (actno == -1)
+                    return p->mField6A;
+                switch (term)
+                {
+                case 1: return p->mAct30[actno][0];
+                case 2: return p->mAct30[actno][1];
+                case 3: return p->mAct30[actno][2];
+                case 4: return p->mAct30[actno][3];
+                default: return 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+int func_00252FA8(int port, int slot)
+{
+    if (data_002BAF90[port][slot].mField10 == 0)
+        return 0;
+    UnkPadData253218 *p = func_00252F48(port, slot);
+    return *(int *)((char *)p + 0x58);
+}
+
+u8 func_00253190(int port, int slot)
+{
+    if (data_002BAF90[port][slot].mField10 == 0)
+        return 0;
+    UnkPadData253218 *p = func_00252F48(port, slot);
+    return *((u8 *)p + 0x71);
+}
+
+int func_002503C8(int);                   // 0x002503C8
+void func_0024FEF8(int *, int, int, int, int); // 0x0024FEF8
+int func_0024F1F8();                      // 0x0024F1F8
+
+void func_00250100(int *arg0, int *arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
+{
+    int s1 = func_002503C8(2);
+    int a3;
+    if (arg2 != 0)
+    {
+        a3 = 0;
+        if (s1 != 0)
+            a3 = func_002507D0(arg2);
+    }
+    else
+    {
+        a3 = 0;
+    }
+    func_0024FEF8(&arg0[0], arg2, s1, a3, arg6);
+    if (arg4 != 0)
+        arg1[0] = func_0024F1F8();
+    s1 = func_002503C8(2);
+    if (arg3 != 0)
+    {
+        a3 = 0;
+        if (s1 != 0)
+            a3 = func_002507D0(arg3);
+    }
+    else
+    {
+        a3 = 0;
+    }
+    if (arg5 != 0)
+        arg0[1] >>= 1;
+    func_0024FEF8(&arg0[1], arg3, s1, a3, arg6);
+    if (arg5 != 0)
+        arg0[1] *= 2;
+    if (arg4 != 0)
+        arg1[1] = func_0024F1F8();
+}
+
+extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
+int func_002537D8(int, int);                                 // 0x002537D8
+
+int func_00252FF8(int port, int slot, void *rdata)
+{
+    if (data_002BAF90[port][slot].mField10 == 0)
+        return 0;
+    UnkPadData253218 *p = func_00252F48(port, slot);
+    memcpy(rdata, p, *(int *)((char *)p + 0x60));
+    return *(int *)((char *)p + 0x60);
+}
+
+u8 func_00253078(int port, int slot)
+{
+    if (data_002BAF90[port][slot].mField10 == 0)
+        return 0x63;
+    UnkPadData253218 *p = func_00252F48(port, slot);
+    if (*((u8 *)p + 0x70) == 6)
+    {
+        if (*((u8 *)p + 0x71) == 2)
+            return 5;
+        return *((u8 *)p + 0x70);
+    }
+    return *((u8 *)p + 0x70);
+}
+
+int func_00253128(int port, int slot, int mode)
+{
+    if (data_002BAF90[port][slot].mField10 == 0)
+        return 0;
+    UnkPadData253218 *p = func_00252F48(port, slot);
+    *((s8 *)p + 0x71) = mode;
+    return 1;
+}
+
+int func_00253940(int port, int slot)
+{
+    if (data_002BAF90[port][slot].mField10 == 0)
+        return 0;
+    return func_002537D8(port, slot) == 0x3FFFF;
+}
+
+int func_00253890(int, int, int); // 0x00253890
+
+#ifdef NON_MATCHING
+// 0x00253338: 11 of 71 words differ (register assignment on p: $a2 vs $a0)
+u8 func_00253338(int port, int slot, int mode, int sub)
+{
+    if (data_002BAF90[port][slot].mField10 == 0)
+        return 0;
+    UnkPadData253218 *p = func_00252F48(port, slot);
+    if (p->mField72 != 1 || p->mField64 < 2)
+        return 0;
+    if (mode == -1)
+        return *((u8 *)p + 0x6B);
+    if (mode >= *((u8 *)p + 0x6B))
+        return 0;
+    switch (sub)
+    {
+    case -1: return *((u8 *)p + mode * 4 + 0x40);
+    case 0: return *((u8 *)p + mode * 4 + 0x41);
+    case 1: return *((u8 *)p + mode * 4 + 0x42);
+    case 2: return *((u8 *)p + mode * 4 + 0x43);
+    default: return 0;
+    }
+}
+
+u32 func_00253458(int port, int slot, int infoMode, int index)
+{
+    if (data_002BAF90[port][slot].mField10 != 0)
+    {
+        UnkPadData253218 *p = func_00252F48(port, slot);
+        if (p->mField72 == 1 && *((u8 *)p + 0x71) != 2)
+        {
+            switch (infoMode)
+            {
+            case 1:
+                if (*((u8 *)p + 0x65) != 0xF3)
+                    return *((u8 *)p + 0x65) >> 4;
+                return 0;
+            case 2:
+                if (p->mField64 != 1)
+                    return *((u16 *)((u8 *)p + *((u8 *)p + 0x69) * 2 + 0x50));
+                return 0;
+            case 3:
+                if (p->mField64 != 1)
+                    return *((u8 *)p + 0x69);
+                return 0;
+            case 4:
+                if (p->mField64 != 1)
+                {
+                    u8 n = *((u8 *)p + 0x68);
+                    if (index == -1)
+                        return n;
+                    if (index < n)
+                        return *((u16 *)((u8 *)p + index * 2 + 0x50));
+                }
+                return 0;
+            default:
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+int func_002539A0(int port, int slot)
+{
+    if (data_002BAF90[port][slot].mField10 == 0)
+        return 0;
+    return func_00253890(port, slot, 0xFFF);
+}
+
+int func_002539F8(int port, int slot)
+{
+    if (data_002BAF90[port][slot].mField10 == 0)
+        return 0;
+    return func_00253890(port, slot, 0);
+}
+
+extern int data_0028012C;
+extern int data_0027FF88;
+extern int data_0027FF94;
+extern int data_0027FF98;
+extern int data_0027FFA0;
+extern int data_0027FF80;
+extern int data_0027FF8C;
+void func_00251D10(int, int);      // 0x00251D10
+void func_00251E28(int, int, int); // 0x00251E28
+
+void func_00251418(int arg0, int arg1)
+{
+    char *s = data_0027FF54->mSub40;
+    if (arg1 != 0)
+    {
+        if (data_0028012C == 3)
+        {
+            int a0 = (data_002800FC == 3) ? data_0027FF88 : data_0027FF80;
+            func_00251D10(a0, arg0 - 1);
+        }
+        else
+        {
+            int a0, a1;
+            if (data_002800FC == 3)
+            {
+                a0 = data_0027FF94;
+                a1 = data_0027FFA0;
+            }
+            else
+            {
+                a0 = data_0027FF8C;
+                a1 = data_0027FF98;
+            }
+            func_00251E28(a0, a1, arg0 - 1);
+        }
+    }
+    if (*(int *)(s + 0xF8) == 1)
+    {
+        *(int *)(s + 0xF8) = 2;
+    }
+}
+
+struct UnkDma253DF0
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+};
+extern UnkDma253DF0 data_002BB300;
+int func_00239D20(int *, int); // 0x00239D20
+int func_00239D00(int);        // 0x00239D00
+
+int func_00253DF0(int arg0, int arg1, int arg2, int arg3)
+{
+    if (arg3 == 0)
+        return -1;
+    data_002BB300.mField00 = arg0;
+    data_002BB300.mField04 = arg1;
+    data_002BB300.mField08 = arg2;
+    data_002BB300.mField0C = 0;
+    int v = func_00239D20((int *)&data_002BB300, 1);
+    if (v == 0)
+        return -1;
+    if (arg3 == 1)
+    {
+        while (func_00239D00(v) >= 0)
+            ;
+    }
+    return 0;
+}
+
+extern int data_0028009C;
+struct UnkPic251338
+{
+    char pad00[0x28];
+    int mField28;
+};
+extern UnkPic251338 *data_002801C4;
+extern UnkPic251338 *data_002801C8;
+extern UnkPic251338 *data_002801CC;
+void MpegError24C880(const char *); // 0x0024C880
+int func_0024F4B0(int);            // 0x0024F4B0
+
+#ifdef NON_MATCHING
+// 0x00251338: 29 of 59 words differ (switch/case layout)
+int func_00251338(int arg0)
+{
+    if (data_0028012C == 3 && data_0028009C != 0)
+    {
+        MpegError24C880("odd number of field pictures");
+        data_0028009C = 0;
+    }
+    UnkPic251338 *s0;
+    switch (data_0028012C)
+    {
+    case 1:
+        s0 = data_002801C8;
+        break;
+    case 2:
+        s0 = data_002801CC;
+        break;
+    case 3:
+        s0 = data_002801C4;
+        break;
+    default:
+        MpegError24C880("unknown picture sutructure");
+        s0 = *(UnkPic251338 **)&data_00280000;
+        break;
+    }
+    int v = func_0024F4B0(arg0);
+    if (v != 0)
+        s0->mField28 = 1;
+    return v;
+}
+#endif
+
+extern int data_002BAF40;
+extern int data_002BB280[8];
+int func_0023BB40(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
+
+int func_00252B88()
+{
+    for (int i = 0; i < 4; i++)
+    {
+        data_002BAF90[0][i].mField10 = 0;
+        *(int *)((char *)&data_002BAF90[0][i] + 0x18) = 0;
+        *(int *)((char *)&data_002BAF90[0][i] + 0x14) = 0;
+        data_002BAF90[1][i].mField10 = 0;
+        *(int *)((char *)&data_002BAF90[1][i] + 0x18) = 0;
+        *(int *)((char *)&data_002BAF90[1][i] + 0x14) = 0;
+    }
+    data_002BB280[0] = 0x10;
+    data_002BB280[4] = 0;
+    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+        return 0;
+    return data_002BB280[3];
+}
+
+extern int data_00280960;
+
+int func_00252C28()
+{
+    data_002BB280[0] = 0xF;
+    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+        return 0;
+    if (data_002BB280[3] == 1)
+        data_00280960 = 0;
+    return data_002BB280[3];
+}
+
+int func_00253128(int, int, int);
+
+int func_00253590(int port, int slot, int mode, int lock)
+{
+    data_002BB280[3] = mode;
+    data_002BB280[4] = lock;
+    data_002BB280[0] = 6;
+    data_002BB280[1] = port;
+    data_002BB280[2] = slot;
+    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+        return 0;
+    if (data_002BB280[5] == 1)
+        func_00253128(port, slot, 2);
+    return data_002BB280[5];
+}
+
+void func_0023B300(int);          // 0x0023B300
+int func_0023B970(void *, int, int); // 0x0023B970
+void FlushCache(int);             // 0x00239BE0
+extern int data_002BB480[10];
+extern char data_002B0A48[];
+
+int func_00253D48()
+{
+    func_0023B300(0);
+    for (;;)
+    {
+        if (func_0023B970(data_002BB480, 0x80000701, 0) < 0)
+        {
+            printf(data_002B0A48);
+            return -1;
+        }
+        int i = 0x2710;
+        do
+        {
+            i--;
+        } while (i != -1);
+        if (data_002BB480[9] != 0)
+        {
+            FlushCache(0);
+            return 0;
+        }
+    }
+}
+
+extern int data_002BAF1C;
+extern unsigned int data_002BAF20;
+extern int data_002BAF24;
+
+int func_002523D8()
+{
+    *(volatile int *)0x1000E010 = 0x10;
+    data_002BAF1C += 1;
+    if (data_002BAF20 == 0)
+        return 1;
+    if (data_002BAF20 > 0xFFFFU)
+    {
+        *(volatile int *)0x1000B410 = data_002BAF24;
+        *(volatile unsigned int *)0x1000B420 = 0xFFFF;
+        *(volatile int *)0x1000B400 = 0x101;
+        data_002BAF24 = (data_002BAF24 + 0xFFFF0) & 0x0FFFFFFF;
+        data_002BAF20 -= 0xFFFF;
+    }
+    else
+    {
+        *(volatile int *)0x1000B410 = data_002BAF24;
+        *(volatile unsigned int *)0x1000B420 = data_002BAF20;
+        *(volatile int *)0x1000B400 = 0x101;
+        data_002BAF20 = 0;
+    }
+    return 0;
+}
+
+void func_0024C038(UnkObj251B40 *); // 0x0024C038
+
+void func_00250270()
+{
+    int i = 0;
+    while ((*(volatile unsigned int *)0x10002010 & 0x80004000) == 0x80000000)
+    {
+        if (i++ >= 0x1389)
+        {
+            func_0024C038(data_0027FF54);
+            i = 0;
+        }
+    }
+}

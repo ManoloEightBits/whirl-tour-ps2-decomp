@@ -122,50 +122,29 @@ int Return0_231370()
 
 void func_00231550(UnkObj231550 *o) { func_00235B18(o->mField54, o->mField0E); }
 
-#ifdef NON_MATCHING
-// 0x002320C8: still differs from the game.
 s8 *func_002320C8(s8 *arg0, s8 *arg1)
 {
-    int var_a3;
-    s8 *var_a0;
-    s8 temp_a2;
-
-    var_a0 = arg0;
-    if (*var_a0 == 0)
+    if (*arg0 == 0)
     {
-        return (*arg1 == 0) ? var_a0 : NULL;
+        if (*arg1 == 0)
+            return arg0;
+        return 0;
     }
-loop_3:
-    var_a3 = 0;
-    if (*arg1 != 0)
+    while (*arg0 != 0)
     {
-        if (*arg1 == *var_a0)
+        int i = 0;
+        for (;;)
         {
-loop_5:
-            var_a3 += 1;
-            temp_a2 = *(arg1 + var_a3);
-            if (temp_a2 != 0)
-            {
-                if (temp_a2 != *(var_a0 + var_a3))
-                {
-                    goto block_7;
-                }
-                goto loop_5;
-            }
-            /* Duplicate return node #2. Try simplifying control flow for better match */
-            return var_a0;
+            if (arg1[i] == 0)
+                return arg0;
+            if (arg1[i] != arg0[i])
+                break;
+            i++;
         }
-block_7:
-        var_a0 += 1;
-        if (*var_a0 != 0)
-        {
-            goto loop_3;
-        }
-        return NULL;
+        arg0++;
     }
-    return var_a0;
+    return 0;
 }
-#endif
 
 int strtod(int a, int b) { return strtod_r(_impure_ptr, a, b); }
 
