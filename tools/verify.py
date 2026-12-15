@@ -45,10 +45,10 @@ TOOL_DIR = 'lib/gcc-lib/ee/2.95.3'
 # compiler: it saves $ra with `sd` where -114 uses `sq`. Source files named Block_<16 KB block>.cpp
 # (the file name carries its first address; Block_00228F30.cpp holds the runtime part of the first block)
 # whose address lies in that region are compiled with it.
-RUNTIME_COMPILER = 'ee-gcc2.95.3-136'
-RUNTIME_991111_COMPILER = 'ee-gcc2.9-991111-01'
+RUNTIME_COMPILER = 'ee-gcc2.9-991111-01'
+RUNTIME_136_COMPILER = 'ee-gcc2.95.3-136'
+RUNTIME_136_BLOCKS = {'Block_0022C000', 'Block_00244000'}
 RUNTIME_991111_TOOL_DIR = 'lib/gcc-lib/ee/2.9-ee-991111-01'
-RUNTIME_991111_BLOCKS = {'Block_00238000', 'Block_00250000', 'Block_00254000'}
 RUNTIME_RANGE = (0x00228F30, 0x00256268)
 ASSEMBLER_COMPILER = 'ee-gcc2.95.2-273a'
 ASSEMBLER_TOOL_DIR = 'lib/gcc-lib/ee/2.95.2'
@@ -244,14 +244,20 @@ def compiler_for_addr(addr):
 
 
 def tool_dir_for(compiler_name):
-    return RUNTIME_991111_TOOL_DIR if compiler_name == RUNTIME_991111_COMPILER else TOOL_DIR
+    return RUNTIME_991111_TOOL_DIR if compiler_name == RUNTIME_COMPILER else TOOL_DIR
+
+
+def cflags_for(source):
+    if compiler_for(source) == RUNTIME_COMPILER:
+        return [f for f in CFLAGS if f != '-fno-exceptions']
+    return CFLAGS
 
 
 def compiler_for(source):
     """Name of the compiler directory that builds this source file."""
     stem = Path(source).stem
-    if stem in RUNTIME_991111_BLOCKS:
-        return RUNTIME_991111_COMPILER
+    if stem in RUNTIME_136_BLOCKS:
+        return RUNTIME_136_COMPILER
     m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})', stem)
     if m and RUNTIME_RANGE[0] <= int(m.group(1), 16) < RUNTIME_RANGE[1]:
         return RUNTIME_COMPILER
@@ -386,13 +392,13 @@ def build(compilers_dir, source, defines):
     out = BUILD / rel.relative_to('src')
     out.parent.mkdir(parents=True, exist_ok=True)
     ii, asm, obj, stamp = (out.with_suffix(e) for e in ('.ii', '.s', '.o', '.key'))
-    key = source_key(source, BUILD_KEY + defines)
+    key = source_key(source, BUILD_KEY + cflags_for(source) + defines)
     if obj.is_file() and stamp.is_file() and stamp.read_text() == key:
         return obj
     stamp.unlink(missing_ok=True)
     r = lambda p: p.relative_to(ROOT).as_posix()
     run_tool(tool_dir, 'cpp.exe', CPPFLAGS + ['-D' + d for d in defines] + [rel.as_posix(), r(ii)])
-    run_tool(tool_dir, 'cc1plus.exe', CFLAGS + [r(ii), '-o', r(asm)])
+    run_tool(tool_dir, 'cc1plus.exe', cflags_for(source) + [r(ii), '-o', r(asm)])
     assemble(compilers_dir, asm, obj)
     stamp.write_text(key)
     return obj
@@ -436,7 +442,7 @@ def build_text(compilers_dir, source, text, defines, work, times=None):
     t0 = time.perf_counter()
     run_tool(tool_dir, 'cpp.exe', CPPFLAGS + ['-D' + d for d in defines] + [rel.as_posix(), r(ii)], cwd=work)
     t1 = time.perf_counter()
-    run_tool(tool_dir, 'cc1plus.exe', CFLAGS + [r(ii), '-o', r(asm)], cwd=work)
+    run_tool(tool_dir, 'cc1plus.exe', cflags_for(source) + [r(ii), '-o', r(asm)], cwd=work)
     t2 = time.perf_counter()
     assemble(compilers_dir, asm, obj, root=work)
     t3 = time.perf_counter()

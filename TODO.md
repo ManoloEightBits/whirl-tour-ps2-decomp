@@ -24,7 +24,8 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
   source is consulted or copied, so everything in the repo is our own code. `runtime_classify.py`
   breakdown (966 functions, 185 KB): `plain` 329 (18.6 KB), `ldsd` 532 (124 KB), `ldlr` 17 (8 KB),
   `mmi` 66 (32 KB: `memcpy`, `memset`, `strcpy`, `strlen`, `strcmp`, `strncpy`, `qsort`; needs inline
-  `asm`), `vu0` 22 (2 KB). Start with `plain`, then `ldsd`, small to large.
+  `asm`), `vu0` 22 (2 KB). `ee-gcc2.9-991111-01` without `-fno-exceptions` unlocks `ldsd` across 10/12
+  runtime blocks (`Block_0022C000` and `Block_00244000` stay on `-136`). Start with `plain` and `ldsd`.
 - **Sound library (`0x001A5998..~0x001AC000`):** linked into the game region (`SOUND_StartCommand`,
   "Set SOUND_DTS_ENABLE to 1 (in Sound.C)", DTS licensing messages; IOP modules `sdrdrv`/`libsd`
   loaded at `0x001AD650`). Most of its ~128 functions are already matched in `Block_001A8000.cpp`.

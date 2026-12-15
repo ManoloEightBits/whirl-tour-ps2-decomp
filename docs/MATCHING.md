@@ -392,8 +392,10 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   `long long` (which gets 16-byte alignment and `sq`). `(x << 32) >> 32` is folded away by the compiler.
 - **Runtime `ldsd` prologues (`sd $s0, 0($sp)` / `sd $ra, 16($sp)`):** `ee-gcc2.95.3-136` emits `sq` for `$s0` and
   puts `$ra` at the bottom, `-114` uses `sq`, and `-fopt-stack` gives `sd` in 8-byte slots. **`ee-gcc2.9-991111-01`**
-  (native Linux binary from `decompme/compilers`) matches this exact 16-byte `sd`/`ld` prologue/epilogue and is
-  wired in `tools/verify.py` (`RUNTIME_991111_BLOCKS`) for `Block_00238000`, `Block_00250000`, and `Block_00254000`.
+  (native Linux binary from `decompme/compilers`) **without `-fno-exceptions`** matches both this exact
+  16-byte `sd`/`ld` prologue/epilogue and `jal` single-call wrappers (with `-fno-exceptions` it turns
+  single-call wrappers into `j` tail-calls). Wired in `tools/verify.py` for 10 of 12 runtime blocks
+  (`Block_0022C000` and `Block_00244000` remain on `-136` via `RUNTIME_136_BLOCKS`).
 - **Symbols.** When a function's declaration differs from its symbol (a `__FPv` placeholder against the real
   signature), keep both names in `config/symbols.txt`; a caller declared with the old one is otherwise kept as
   assembly by `rebuild.py` ("has no address in config/symbols.txt").

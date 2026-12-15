@@ -155,7 +155,7 @@ void func_00241488(int arg0)
 
 void func_002415E8(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
-func_002414B0(arg0, 0, arg1, arg2, arg3, arg4, arg5); asm("");
+    func_002414B0(arg0, 0, arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_002448E8(int a) { func_00244BF8(a, 0, 0, 9, (int)data_002B8ED8); }

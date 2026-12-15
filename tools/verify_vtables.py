@@ -56,7 +56,7 @@ def table_compiler(slus, address, override=None):
 def build_probe(compilers_dir, name, header, compiler=verify.COMPILER):
     """Compile a class derived from `name` and return the object holding its vtable."""
     WORK.mkdir(parents=True, exist_ok=True)
-    tool_dir = Path(compilers_dir).resolve() / compiler / verify.TOOL_DIR
+    tool_dir = Path(compilers_dir).resolve() / compiler / verify.tool_dir_for(compiler)
     safe = name.replace('::', '_')
     src, ii, asm, obj, stamp = (WORK / (safe + e) for e in ('.cpp', '.ii', '.s', '.o', '.key'))
     src.write_text('#include "%s"\n\nstruct Probe : public %s {\n    Probe();\n    virtual void probe_();\n};\n\n'

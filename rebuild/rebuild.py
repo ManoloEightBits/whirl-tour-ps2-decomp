@@ -225,7 +225,7 @@ def compile_functions(compilers_dir, source, addresses, slus):
     if not (raw.is_file() and stamp.is_file() and stamp.read_text() == key):
         stamp.unlink(missing_ok=True)
         verify.run_tool(tool_dir, 'cpp.exe', verify.CPPFLAGS + [rel(source), rel(ii)])
-        verify.run_tool(tool_dir, 'cc1plus.exe', verify.CFLAGS + ['-ffunction-sections', rel(ii), '-o', rel(asm)])
+        verify.run_tool(tool_dir, 'cc1plus.exe', verify.cflags_for(source) + ['-ffunction-sections', rel(ii), '-o', rel(asm)])
         assemble(asm, raw)
         stamp.write_text(key)
     resolve_local_data(raw, settled, addresses, slus)
