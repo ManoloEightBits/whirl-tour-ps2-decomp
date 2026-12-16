@@ -12,8 +12,11 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
   - Runtime (`0x228F30..0x256267`): 34,060 / 185,144 B (**18.396%**).
 - **Functions (`verify.py`):** **4,328 / ~7,125 (60.744%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **482** `#ifdef NON_MATCHING` occurrences.
-- **Current `m2c_sweep.py` leftovers (2,595 unmatched functions):**
-  - `match` 29 (1,968 B), `regs` 34 (2,688 B), `diff` 1,505 (316 @ 0.90–1.00, 612 @ 0.75–0.90, 474 @ 0.50–0.75), `cc-error` 173, `m2c-error` 27, `asm` 827.
+- **Current `m2c_sweep.py` leftovers (2,540 unmatched functions, sweep of 2026-12-16):**
+  - `match` 43 (2,144 B), `regs` 26 (2,752 B), `diff` 1,722 (354 @ 0.90–1.00, 728 @ 0.75–0.90, 537 @ 0.50–0.75), `cc-error` 190, `m2c-error` 30, `asm` 529.
+  - `m2c_ee.py` reads `sqrt.s`, `rsqrt.s`, `max.s`/`min.s` and structure copies since that day: 298 functions left `asm`, 78 of
+    them (15,536 B) as `match`, `regs` or `diff` >= 0.90. The rest of `asm` is VU0, MMI, the kernel calls and the FPU accumulator
+    (`madd.s`/`madda.s`/`mula.s`, 7 game functions).
 
 ## Open decisions
 
@@ -33,7 +36,7 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 ## Next, in priority order
 
 1. **Quick wins from `m2c_sweep.py` (`regs` and `0.90–1.00` `diff` drafts).**
-   - Game has **12 `regs`** and **186 `diff` (0.90–1.00)**; Physics has **6 `regs`** and **127 `diff` (0.90–1.00)**.
+   - Game has **26 `match`**, **10 `regs`** and **174 `diff` (0.90–1.00)**; Physics has **16**, **15** and **150**.
    - The 16 copies of `__tf6EnvObj`, `__tf8AI_Agent` and `__tf13AI_AttackType` that other source files emitted are
      written (2026-12-16) as `__tf<class>_<address>` in the block files. `match` leftovers: the `AI_Agent` vtable
      slots (`0x00106568`, `0x0010B910`, `0x0010B918`).

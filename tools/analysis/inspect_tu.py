@@ -27,6 +27,7 @@ import whirl_paths  # noqa: E402
 SPLIT_TEXT = SPLIT / 'asm' / 'text.s'
 
 import extract_rtti as e  # noqa: E402
+import m2c_ee  # noqa: E402
 import verify  # noqa: E402
 
 RODATA_END = e.RODATA_BASE + e.RODATA_SIZE
@@ -445,15 +446,28 @@ def _m2c_asm(addr, words, addr_to_sym, fn_name):
             if addr <= t < addr + len(words) * 4:
                 targets.add(t)
         insns.append((pc, w, ins))
+    insns, rewritten = m2c_ee.idioms(insns, targets | {t for entries in jump_tables(addr, insns, {}).values() for t in entries},
+                                     lambda w, pc: rabbitizer.Instruction(w, vram=pc, category=rabbitizer.InstrCategory.R5900))
     symbols = symbolize(insns, addr_to_sym)
     tables = jump_tables(addr, insns, symbols)
     for entries in tables.values():
         targets.update(entries)
+
+    def operand(i):
+        return insns[i][2].disassemble(immOverride=symbols.get(i)).split(', ', 1)[1]
     asm_lines = ['.section .text', 'glabel %s' % fn_name]
     for idx, (pc, w, ins) in enumerate(insns):
         if pc in targets:
             asm_lines.append('.L%08X:' % pc)
-        if ins.isBranch() or ins.isUnconditionalBranch():
+        if isinstance(rewritten.get(idx), tuple):
+            name, size, dst, src = rewritten[idx]
+            dis = '%s %s, %s, %d' % (name, operand(dst), operand(src), size) if size else \
+                '%s %s' % (name, ins.disassemble(immOverride=symbols.get(idx)).split(None, 1)[1])
+        elif idx in rewritten:
+            if rewritten[idx] is None:
+                continue
+            dis = rewritten[idx]
+        elif ins.isBranch() or ins.isUnconditionalBranch():
             t = ins.getBranchVramGeneric()
             dis = ins.disassemble(immOverride='.L%08X' % t)
         elif ins.isJumpWithAddress():
@@ -478,7 +492,6 @@ def decompile_m2c(addr, words, addr_to_sym):
         import io
         import tempfile
         from contextlib import redirect_stdout
-        import m2c_ee
         m2c_ee.patch()
     except ImportError:
         return None

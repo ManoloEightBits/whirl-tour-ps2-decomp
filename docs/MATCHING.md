@@ -533,3 +533,8 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   the loop body fixed the register allocation.
 - **Unwrapped store reordering:** `func_00163840` only needed `arg0->mNumModels80 = 0;` moved earlier in the
   constructor store sequence (no `new_var` needed in the clean C++ source).
+- **`ldl`/`ldr` + `sdl`/`sdr` is a structure assignment.** `*(Vec3f *)d = *(Vec3f *)s;` (any structure of 32-bit fields) gives
+  one block of up to 32 bytes: the `ldl`/`ldr` pairs, an `lw` for the last 4 bytes, then the stores in the same order.
+  From 68 bytes it is a loop of 32-byte blocks, once with `ldl`/`sdl` and once with `ld`/`sd`, chosen by `(src | dst) & 7`.
+  Drafts show it as `M2C_COPY<bytes>(dst, src)`.
+- **`rsqrt.s $fd, $fs, $ft`** is `a / sqrtf(b)` with `-ffast-math`. `sqrtf` must be declared `extern "C"` (a C++ declaration is a call).

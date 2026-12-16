@@ -2,9 +2,10 @@
 """Compile m2c's draft of every unmatched function with the game's compiler and rank how close it gets.
 
 Usage:
-  m2c_sweep.py run    [--region game|physics|runtime|all] [--range A B] [--max-size N] [-j N] [--redo]
+  m2c_sweep.py run    [--region game|physics|runtime|all] [--range A B] [--max-size N] [-j N] [--redo] [--matched]
   m2c_sweep.py report [--region ...] [--range A B] [--max-size N] [--status S] [--top N]
   m2c_sweep.py show ADDR
+  m2c_sweep.py compare OLD.tsv [--top N]
 
 `run` is meant to be left alone for a while (the whole binary takes tens of minutes). For each
 unmatched function it runs m2c (`--valid-syntax`, target mipsee-gcc-c) in a subprocess, writes the
@@ -26,6 +27,11 @@ Status of a function:
 `report` reads the results, drops functions that have matched since (build/matched.txt), and prints
 the counts per status and the best candidates (match, then regs by size, then diff by score).
 `show ADDR` prints one function's result line and its draft.
+
+To measure a change to this tool or to m2c_ee.py: copy results.tsv, `run --redo`, then `compare COPY`. It
+counts the functions that moved between statuses (`diff` split by score), lists the ones that got worse and
+the ones that are now close (`match`, `regs`, score >= 0.90). `run --matched` sweeps the functions that already
+match instead, as a control with a known answer; use a scratch WHIRL_SWEEP for it.
 
 The draft is C with m2c's macros, not code for the repository: names, types and the C++ form still
 come from evidence and from diff_func.py. A good score says the control flow and operations are
@@ -84,11 +90,18 @@ typedef float f32; typedef double f64; typedef s64 s128; typedef u64 u128;
 #define M2C_UNK64 s64
 #define M2C_UNALIGNED32(x) (x)
 #define M2C_SYNC() __asm__ __volatile__("sync")
+extern float sqrtf(float);
+#define M2C_MAX(a, b) ((a) >= (b) ? (a) : (b))
+#define M2C_MIN(a, b) ((a) <= (b) ? (a) : (b))
 '''
+# M2C_COPY<bytes>(dst, src): m2c_ee.py's name for the copy of a structure of 32-bit fields.
+COPY = re.compile(r'\bM2C_COPY(\d+)\(')
+COPY_DEF = ('typedef struct { s32 w[%d]; } M2CBytes%d;\n'
+            '#define M2C_COPY%d(dst, src) (*(M2CBytes%d *)(dst) = *(M2CBytes%d *)(src))\n')
 # GCC emits the division-by-zero "break 7" itself, so M2C_BREAK/M2C_TRAP_IF compile to nothing.
 # M2C_UNK<bits> is a value of that size m2c could not call int or float: as an int it compiles.
 UNSUPPORTED = re.compile(r'\bM2C_(?!UNK(?:8|16|32|64)?\b|FIELD\b|BITWISE\b|STRUCT_COPY\b|ERROR\b|BREAK\b'
-                         r'|TRAP_IF\b|UNALIGNED32\b|SYNC\b)\w+')
+                         r'|TRAP_IF\b|UNALIGNED32\b|SYNC\b|MAX\b|MIN\b|COPY\d+\b)\w+')
 VOID_PTR = re.compile(r'\bvoid \*')
 # m2c's own copy of the check GCC already emits around a div: drop it so the draft does not get two.
 DIV_CHECK = re.compile(r'\n\s*if \(\w+ == 0\)\s*\{\s*M2C_BREAK\(\w*\);\s*\}')
@@ -97,6 +110,12 @@ UNK_GLOBAL = re.compile(r'^extern M2C_UNK (\w+);', re.M)
 # A callee m2c gave a prototype but that is called with other argument counts (printf and the like).
 ARG_COUNT = re.compile(r"too (?:few|many) arguments to function `(\w+)'")
 FUNC_NAME = re.compile(r'^func_([0-9A-Fa-f]{8})$')
+
+
+def prelude(draft):
+    """PRELUDE plus the structure copies the draft uses."""
+    sizes = sorted({int(n) for n in COPY.findall(draft)})
+    return PRELUDE + ''.join(COPY_DEF % ((n // 4,) + (n,) * 4) for n in sizes)
 
 
 def region_of(addr):
@@ -164,7 +183,7 @@ def fix_draft(draft, err, stderr):
         # the declaration only (column 0); the calls are indented
         new = re.sub(r'(?m)^(\w[^\n]*?\b%s)\([^\n]*\);' % re.escape(m.group(1)), r'\1();', draft)
         return (new, 'unprototyped ' + m.group(1)) if new != draft else (None, None)
-    lines = {int(n) - PRELUDE.count('\n') for n in re.findall(
+    lines = {int(n) - prelude(draft).count('\n') for n in re.findall(
         r'^\S+?:(\d+): (?:invalid type argument of `unary \*\'|void value not ignored)', stderr, re.M)}
     if lines:
         text = draft.split('\n')
@@ -214,7 +233,7 @@ class Sweep:
         a = self.args
         lo, hi = (int(a.range[0], 16), int(a.range[1], 16)) if a.range else \
             (REGIONS[a.region] if a.region != 'all' else (e.TEXT_BASE, e.TEXT_BASE + e.TEXT_SIZE))
-        return [s for s in sorted(self.sizes) if lo <= s < hi and s not in self.matched
+        return [s for s in sorted(self.sizes) if lo <= s < hi and (s in self.matched) == getattr(a, 'matched', False)
                 and (not a.max_size or self.sizes[s] <= a.max_size)]
 
     def game_words(self, addr):
@@ -253,7 +272,7 @@ class Sweep:
         files = [c, i, s, o, s.with_name(s.stem + '.as.s')]
         r = lambda p: p.relative_to(verify.ROOT).as_posix()
         try:
-            c.write_text(PRELUDE + draft)
+            c.write_text(prelude(draft) + draft)
             for exe, args in (('cpp.exe', ['-nostdinc', r(c), r(i)]),
                               ('cc1.exe', cflags + [r(i), '-o', r(s)])):
                 ok, err = run_quiet(tool_dir, exe, args)
@@ -371,8 +390,8 @@ class Sweep:
         return row
 
 
-def load_results():
-    path = OUT / 'results.tsv'
+def load_results(path=None):
+    path = path or OUT / 'results.tsv'
     rows = {}
     if path.is_file():
         lines = path.read_text().splitlines()
@@ -493,6 +512,46 @@ def cmd_show(args):
     return 0
 
 
+GRADES = ['match', 'regs', 'diff >=0.90', 'diff >=0.75', 'diff <0.75', 'cc-error', 'm2c-error', 'asm']
+
+
+def grade(row):
+    """Position in GRADES of a result line."""
+    if row['status'] != 'diff':
+        return GRADES.index(row['status'])
+    score = float(row['score'])
+    return GRADES.index('diff >=0.90' if score >= 0.9 else 'diff >=0.75' if score >= 0.75 else 'diff <0.75')
+
+
+def cmd_compare(args):
+    new = load_results()
+    old = load_results(Path(args.old))
+    both = [a for a in sorted(new) if a in old]
+    if not both:
+        print('no function in common between %s and %s' % (args.old, OUT / 'results.tsv'))
+        return 1
+    moves = collections.defaultdict(list)
+    for a in both:
+        if grade(old[a]) != grade(new[a]):
+            moves[grade(old[a]), grade(new[a])].append(a)
+    better = [a for (o, n), l in moves.items() if n < o for a in l]
+    worse = [a for (o, n), l in moves.items() if n > o for a in l]
+    lower = [a for a in both if old[a]['status'] == new[a]['status'] == 'diff'
+             and float(new[a]['score']) < float(old[a]['score'])]
+    print('%d functions in both: %d better, %d worse, %d with the same status and a lower score' % (
+        len(both), len(better), len(worse), len([a for a in lower if a not in worse])))
+    for (o, n), l in sorted(moves.items()):
+        print('  %-11s -> %-11s %4d  %7d B' % (GRADES[o], GRADES[n], len(l), sum(int(new[a]['size']) for a in l)))
+    near = sorted((a for a in better if grade(new[a]) <= 2 < grade(old[a])),
+                  key=lambda a: (grade(new[a]), -float(new[a]['score'] or 0), int(new[a]['size'])))
+    for title, l in (('worse', sorted(worse)), ('now close', near)):
+        print('%s: %d (%d B)' % (title, len(l), sum(int(new[a]['size']) for a in l)))
+        for a in l[:args.top]:
+            print('  %08X %5s B  %s -> %s  %s %s' % (a, new[a]['size'], GRADES[grade(old[a])], GRADES[grade(new[a])],
+                                                     new[a]['score'], new[a]['name']))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -505,6 +564,7 @@ def main():
         if name == 'run':
             p.add_argument('-j', '--jobs', type=int, default=os.cpu_count() or 4)
             p.add_argument('--redo', action='store_true', help='redo functions already in results.tsv')
+            p.add_argument('--matched', action='store_true', help='sweep the functions that already match (control)')
             p.add_argument('--keep', action='store_true', help='keep the build files in build/sweep')
             p.add_argument('--every', type=int, default=100, help='progress line every N functions')
         else:
@@ -517,9 +577,12 @@ def main():
             g.add_argument('--only-non-matching', action='store_true', help='only functions whose address already appears in src/')
     p = sub.add_parser('show')
     p.add_argument('addr')
+    p = sub.add_parser('compare')
+    p.add_argument('old', help='earlier copy of results.tsv')
+    p.add_argument('--top', type=int, default=25)
     args = ap.parse_args()
     try:
-        return {'run': cmd_run, 'report': cmd_report, 'show': cmd_show}[args.cmd](args)
+        return {'run': cmd_run, 'report': cmd_report, 'show': cmd_show, 'compare': cmd_compare}[args.cmd](args)
     except verify.VerifyError as exc:
         print('error: %s' % exc, file=sys.stderr)
         return 1
