@@ -98,6 +98,12 @@ IVP_Collision_Delegator_Root::~IVP_Collision_Delegator_Root()
 {
 }
 
+struct UnkObj211800
+{
+    char pad00[0x94];
+    void *mSub94; // 0x94
+};
+
 // 25/31 diffs: vector ptr + virtual call register allocation
 void func_00211800(int arg0, UnkObj211800 *arg1)
 {

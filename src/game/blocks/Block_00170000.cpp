@@ -578,6 +578,9 @@ inline s8 findTrick173E60(char *arg0, s8 *arg1, int *arg2)
     return var_s4;
 }
 
+struct TrickCombo;
+void AddComboTrick185E20(TrickCombo *, int); // 0x00185E20
+int GetComboScore1860F0(TrickCombo *);       // 0x001860F0
 void func_00173E60(void *arg0Void, void *arg1Void)
 {
     char *arg0 = (char *)arg0Void;

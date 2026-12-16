@@ -120,6 +120,7 @@ void Grow20D0B0(void *);              // 0x0020D0B0
 
 #ifdef NON_MATCHING
 // 56/61 diffs (constructor base-to-derived vtable / IntVec init scheduling)
+void func_00204670(char *); // 0x00204670
 char *func_00204550(char *arg0, const char *arg1, char *arg2, f32 arg3, f32 arg4)
 {
     *(char **)(arg0 + 8) = data_002AC6D8;

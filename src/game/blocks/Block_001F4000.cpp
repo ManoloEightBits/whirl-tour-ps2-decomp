@@ -144,12 +144,12 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
         // Advances arg1's position/orientation by dt using VU0 vector math.
         arg1 = (UnkIVPObj1F48A0 *)&sp30;
     }
-    if ((s8)arg0->mField78 < 8)
+    if ((s8)arg0->mType78 < 8)
     {
-        if ((s8)arg1->mField78 >= 8)
+        if ((s8)arg1->mType78 >= 8)
             func_001F37A0(arg1, arg1, arg2, arg4);
     }
-    else if ((s8)arg1->mField78 < 8)
+    else if ((s8)arg1->mType78 < 8)
     {
         func_001F37A0(arg0, arg1, arg2, arg4);
     }
@@ -159,7 +159,7 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
         *(void **)((u8 *)arg1 + 0x40) = func_001FDD40(*(void **)((u8 *)arg1->mEnv14 + 0x94), arg1);
     }
     void *cache = *(void **)((u8 *)arg1 + 0x40);
-    if (arg1->mField78 < 8)
+    if (arg1->mType78 < 8)
     {
         if (*(f32 *)cache < *(f32 *)((u8 *)arg1->mEnv14 + 0x11C))
             func_001FD848(cache, cache);
@@ -176,7 +176,7 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
     *(void **)((u8 *)arg1 + 0xA0) = core0;
     *(void **)((u8 *)arg1 + 0xA4) = core0;
     func_001D9900(core0, arg1);
-    arg1->mField78 = arg0->mField78;
+    arg1->mFlags78 = arg0->mFlags78;
     func_001F4EB0(0, arg1, sp0, sp10, 0);
     func_001D6C90(core0);
 }

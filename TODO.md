@@ -64,12 +64,12 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
      (13,392 B), among them vtable slot 2 of `AI_Race`, `AI_Vehicle`, `AI_Boss` and `AI_Pedestrian`.
    - **The `andi` of `arr[n++] = x`: closed (2026-12-16).** Cause and solution in `docs/MATCHING.md`, "The retail compiler". The 13 functions that
      had it match, and so do `0x00127270`, `0x00127350`, `0x00127058`, `0x00161758` and `0x00161F38`.
-   - **Parsers with strings moved out of the loop:** try `UnkString80` and `NextKeyword` (`game/Parser.h`) on the ones left, such as `0x0013AF38`.
+   - **Parsers with strings moved out of the loop:** try `UnkString80` and `NextKeyword` (`game/Parser.h`) on the ones left, such as `0x0013AF38` (tried 2026-12-16: `UnkString80` for the buffers and `NextKeyword`, alone and together, gave 119-137 of 191 differences, no better than the plain body; the game keeps `arg1` in `$s2`, ours in `$s1`).
    - **`FindPickupDef` (`0x00126518`) finds any definition by name** (objects, "psys", "tracklist", "tricklist_default"), not only pickups: rename it
      and give it one prototype (each file declares its own).
-   - **19 files do not compile with `-D NON_MATCHING`** (redefinitions and missing declarations in parked functions), so the batch tools skip
-     them: `FEScreens`, `IVP_Collision`, `TextObj`, blocks `0x00120000`, `0x00134000`, `0x0014C000`, `0x00170000`, `0x001B4000`, `0x001E8000`,
-     `0x001F4000`, `0x001F8000`, `0x00204000`, `0x00218000`, `0x00230000`, `0x00234000`, `0x00238000`, `0x00244000`, `0x00250000`, `0x00254000`.
+   - **All files compile with `-D NON_MATCHING` (2026-12-16).** The 19 that did not were fixed (duplicate fallback definitions now under
+     `#ifndef NON_MATCHING`, forward declarations, return types, a doubled `{`); `check_nonmatching_build.py` lists any that break again,
+     so the batch tools (`try_wraps.py`, `rank_nonmatching.py`) can now see every parked function.
    - **Parked functions that came close (2026-12-16):** `0x00174348` (2), `0x00130AD0` (3: GCC keeps the zero of the division check in a
      register outside the loop), `0x001AFC18` (3: the `nop` that aligns the end of the function), `0x002106D8` (6), `0x001461E0` (7),
      `glRotatef` (7). The last three need `try_wraps.py --each 2 --keep --only NAME` to get the body.

@@ -42,6 +42,7 @@ int func_00244DF0()
 
 #ifdef NON_MATCHING
 // 0x002452A0: 19 of 19 words differ
+u16 func_002453C8(); // 0x002453C8
 int func_002452A0()
 {
     int temp_v0;

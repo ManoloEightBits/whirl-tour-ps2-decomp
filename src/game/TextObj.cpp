@@ -77,7 +77,7 @@ void DrawTextEx19B2C0(TextObj *text, f32 maxWidth)
     if (str != 0 && font != 0 && strlen((const char *)str) != 0)
     {
         MeasureText19B138(text);
-        f32 lineH = font->mLineScale04 * (f32)((Font1BAB90 *)text->mFont2C)->mBasePage08->GetField18() * data_00265D04 * text->mScale1C.y;
+        f32 lineH = font->mLineScale04 * (f32)((Font1BAB90 *)text->mFont2C)->mBasePage08->GetCellHeight18() * data_00265D04 * text->mScale1C.y;
         f32 z = text->mPos04.z - text->mOffset10.z;
         f32 startX = text->mPos04.x - text->mOffset10.x;
         f32 y = text->mPos04.y - text->mOffset10.y;

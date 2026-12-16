@@ -237,6 +237,7 @@ void func_001F9C60(char *arg0)
 
 #ifdef NON_MATCHING
 // 30/38 diffs at 0x001F9D48: arr = arg1 + 0xC passed via $a0 before $s2
+void func_001F9E80(UnkObj1F9E80 *, int); // 0x001F9E80
 void func_001F9D48(int arg0, char *arg1)
 {
     char *v1 = 0;

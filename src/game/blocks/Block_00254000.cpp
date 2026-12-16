@@ -391,7 +391,9 @@ void RtcNextHour2549B8(UnkRtc2546E8 *prtc)
     }
 }
 
+#ifndef NON_MATCHING
 int func_00254528(); // 0x00254528
+#endif
 
 void RtcJstToLocal254BA8(UnkRtc2546E8 *prtc)
 {

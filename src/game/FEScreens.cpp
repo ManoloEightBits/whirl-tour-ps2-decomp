@@ -333,7 +333,6 @@ void FEPlaylistScreen::VirtSlot2(f32 dt)
 // 245 of 250 instructions differ: register allocation ($s4/$s5/$f28) and loop/const hoisting.
 void FEPlaylistScreen::VirtSlot3()
 {
-{
     FEScreen::VirtSlot3();
     DrawBegin19A640();
     mText184->mAlign00 &= ~0x22;
@@ -1516,7 +1515,6 @@ void FENameSelectScreen::VirtSlot2(f32 dt)
 #ifdef NON_MATCHING
 // 52 of 257 instructions differ: mText164->mScale1C store scheduling and loop div/charset addressing.
 void FENameSelectScreen::VirtSlot3()
-{
 {
     FEScreen::VirtSlot3();
     mField394 = 100.0f;

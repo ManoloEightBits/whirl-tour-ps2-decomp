@@ -606,6 +606,7 @@ struct UnkMat1EAE50
     int mStride24;
     int mRows28;
 };
+#ifndef NON_MATCHING
 void func_001EAE50(void *arg0Void, int arg1, int arg2)
 {
     UnkMat1EAE50 *arg0 = (UnkMat1EAE50 *)arg0Void;
@@ -616,6 +617,7 @@ void func_001EAE50(void *arg0Void, int arg1, int arg2)
         arg0->mData04[i * arg0->mStride24 + arg2] = tmp;
     }
 }
+#endif
 
 extern "C" f32 fabsf(f32);
 void func_001E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2);

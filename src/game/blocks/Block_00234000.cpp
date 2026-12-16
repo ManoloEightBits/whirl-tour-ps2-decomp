@@ -99,6 +99,7 @@ int func_00237D08(int *arg1, u8 *arg2, int arg3)
 }
 #endif
 
+#ifndef NON_MATCHING
 int func_002359A8(int * arg0, int arg1, int arg2, int arg3)
 {
     int temp_v0;
@@ -114,6 +115,7 @@ int func_002359A8(int * arg0, int arg1, int arg2, int arg3)
     }
     return temp_v0;
 }
+#endif
 
 extern int data_002B1018;
 int ReturnNeg1_239FB0(); // 0x00239FB0

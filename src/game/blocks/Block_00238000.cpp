@@ -620,7 +620,9 @@ struct UnkSlot23B718
     int mArg28;
 };
 
+#ifndef NON_MATCHING
 UnkSlot23B718 *AllocRpcPacket23B4C8(UnkPool23B4C8 *); // 0x0023B4C8
+#endif
 int CreateSema(void *); // 0x00239960
 void InvalidateHandle23B570(UnkObj23B570 *); // 0x0023B570
 int sceSifSendCmd(int, UnkSlot23B718 *, int, int, int, int); // 0x002415E8
@@ -631,7 +633,7 @@ void WaitSema(int); // 0x002399A0
 // 0x0023B718: 76 of 87 words differ (-0x80 vs -0x90 stack frame)
 int func_0023B718(int *arg0, int arg1, int arg2, int arg3, int arg4)
 {
-    UnkSlot23B718 *slot = AllocRpcPacket23B4C8((UnkPool23B4C8 *)&data_002B6940);
+    UnkSlot23B718 *slot = (UnkSlot23B718 *)AllocRpcPacket23B4C8((UnkPool23B4C8 *)&data_002B6940);
     if (slot != 0)
     {
         arg0[0] = (int)slot;

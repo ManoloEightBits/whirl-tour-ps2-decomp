@@ -831,7 +831,7 @@ void func_0014E860(UnkObj14E860 *arg0)
 #endif
 
 void func_0014FB08(EnvObj *, UnkObjDef *, int);                                     // 0x0014FB08
-extern "C" void *func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef(UnkObj14EFB8 *, UnkObjDef *);
+extern "C" void *func_0014EFB8Ret(UnkObj14EFB8 *, UnkObjDef *) __asm__("func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef");
 int func_001B0D08(void *);                                                          // 0x001B0D08
 
 struct UnkObj14E798
@@ -860,7 +860,7 @@ UnkObj14E798 *func_0014E798(UnkOwner14E798 *arg0, UnkObj14EFB8 *arg1, UnkObjDef 
     if (obj != 0)
     {
         func_0014FB08((EnvObj *)obj, arg2, 0);
-        UnkSub14E798 *t = (UnkSub14E798 *)func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef(arg1, arg2);
+        UnkSub14E798 *t = (UnkSub14E798 *)func_0014EFB8Ret(arg1, arg2);
         obj->mField18 = t;
         t->mFieldA8 = obj;
         obj->mField1C = func_001B0D08(arg1);
@@ -1104,7 +1104,7 @@ char *func_0014CB88(char *arg0, UnkObjDef *arg1)
         *(f32 *)(obj + 0x64) = *(f32 *)(arg0 + 0x28);
         *(f32 *)(obj + 0x68) = *(f32 *)(arg0 + 0x2C);
         *(f32 *)(obj + 0x6C) = *(f32 *)(arg0 + 0x30);
-        char *sub = (char *)func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef((UnkObj14EFB8 *)arg0, arg1);
+        char *sub = (char *)func_0014EFB8Ret((UnkObj14EFB8 *)arg0, arg1);
         *(char **)(obj + 0x70) = sub;
         *(char **)(sub + 0xA8) = obj;
         *(char **)(obj + 0xC) = arg0;

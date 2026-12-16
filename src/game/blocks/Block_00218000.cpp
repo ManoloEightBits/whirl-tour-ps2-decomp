@@ -213,6 +213,7 @@ void func_001F9FE8(void *, int); // 0x001F9FE8
 
 #ifdef NON_MATCHING
 // 60/69 diffs (extra $s7 saved reg in destructor prologue shifts stack frame)
+void func_0021B248(UnkObj21B248 *, int); // 0x0021B248
 void func_00218180(char *arg0, int arg1)
 {
     *(char **)(arg0 + 0xB0) = &data_002AD438;

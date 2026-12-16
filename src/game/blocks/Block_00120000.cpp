@@ -27,7 +27,7 @@ void func_00121A88(UnkObj121A88 *arg0, int arg1, char arg2)
 // ParseScooter1206F8 (0x001206F8, 3372 B): 845 insns vs 843 in GAME.
 // Switch cases 2..31 (with case 2, 20, 22, 24: break;) and body opcodes match
 // from +0x160 to +0x9C8. Remaining diffs:
-//  - 6x Cos1B19E8__Ff(0.0f) hoists 0.0f into $f20 (+1 insn) and shifts loop
+//  - 6x Cos1B19E8(0.0f) hoists 0.0f into $f20 (+1 insn) and shifts loop
 //    alignment causing a .align 3 nop at +0x14C (+1 insn); GAME emits mtc1 $zero, $f12 per call.
 //  - $s6/$s7 swap ("name" vs sp80), $s3/$s4 swap in cases 23..27, lbu vs lw for sp114 in case 21.
 extern UnkKeyword data_0025A288[];
@@ -37,8 +37,8 @@ void ReadBool1C2860(UnkParser *, const char *, void *); // 0x001C2860
 extern "C" int ReadInt1C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
 extern "C" const char **func_00127038__Fv(); // 0x00127038
 u32 HashStringCRC32(const char *); // 0x001B1CD0
-extern "C" f32 Cos1B19E8__Ff(f32); // 0x001B19E8
-extern "C" f32 Sin1B1910__Ff(f32); // 0x001B1910
+f32 Cos1B19E8(f32); // 0x001B19E8
+f32 Sin1B1910(f32); // 0x001B1910
 
 void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
 {
@@ -56,12 +56,12 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
         u32 crc = HashStringCRC32(arg2);
         memset(arg1, 0, 0x518);
         *(u32 *)(arg1 + 0x40) = crc;
-        *(f32 *)(arg1 + 0x9C) = Cos1B19E8__Ff(0.0f);
-        *(f32 *)(arg1 + 0x98) = Cos1B19E8__Ff(0.0f);
-        *(f32 *)(arg1 + 0xA4) = Cos1B19E8__Ff(0.0f);
-        *(f32 *)(arg1 + 0xA8) = Cos1B19E8__Ff(0.0f);
-        *(f32 *)(arg1 + 0xC4) = Cos1B19E8__Ff(0.0f);
-        *(f32 *)(arg1 + 0xCC) = Cos1B19E8__Ff(0.0f);
+        *(f32 *)(arg1 + 0x9C) = Cos1B19E8(0.0f);
+        *(f32 *)(arg1 + 0x98) = Cos1B19E8(0.0f);
+        *(f32 *)(arg1 + 0xA4) = Cos1B19E8(0.0f);
+        *(f32 *)(arg1 + 0xA8) = Cos1B19E8(0.0f);
+        *(f32 *)(arg1 + 0xC4) = Cos1B19E8(0.0f);
+        *(f32 *)(arg1 + 0xCC) = Cos1B19E8(0.0f);
     }
     else
     {
@@ -110,7 +110,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
             break;
         case 6:
             arg0->ReadFloat1C3270("threshold", (f32 *)(arg1 + 0xE4));
-            *(f32 *)(arg1 + 0xE4) = Sin1B1910__Ff(*(f32 *)(arg1 + 0xE4) * 0.017453294f);
+            *(f32 *)(arg1 + 0xE4) = Sin1B1910(*(f32 *)(arg1 + 0xE4) * 0.017453294f);
             break;
         case 11:
             arg0->ReadFloat1C3270("maxspeed", (f32 *)(arg1 + 0xA0));
@@ -119,10 +119,10 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
             arg0->ReadFloat1C3270("align", (f32 *)(arg1 + 0xA4));
             arg0->ReadFloat1C3270("wall", (f32 *)(arg1 + 0xA8));
             arg0->ReadFloat1C3270("safetime", (f32 *)(arg1 + 0xAC));
-            *(f32 *)(arg1 + 0x98) = Cos1B19E8__Ff(*(f32 *)(arg1 + 0x98) * 0.017453294f);
-            *(f32 *)(arg1 + 0x9C) = Cos1B19E8__Ff(*(f32 *)(arg1 + 0x9C) * 0.017453294f);
-            *(f32 *)(arg1 + 0xA4) = Cos1B19E8__Ff(*(f32 *)(arg1 + 0xA4) * 0.017453294f);
-            *(f32 *)(arg1 + 0xA8) = Cos1B19E8__Ff(*(f32 *)(arg1 + 0xA8) * 0.017453294f);
+            *(f32 *)(arg1 + 0x98) = Cos1B19E8(*(f32 *)(arg1 + 0x98) * 0.017453294f);
+            *(f32 *)(arg1 + 0x9C) = Cos1B19E8(*(f32 *)(arg1 + 0x9C) * 0.017453294f);
+            *(f32 *)(arg1 + 0xA4) = Cos1B19E8(*(f32 *)(arg1 + 0xA4) * 0.017453294f);
+            *(f32 *)(arg1 + 0xA8) = Cos1B19E8(*(f32 *)(arg1 + 0xA8) * 0.017453294f);
             break;
         case 15:
             arg0->ReadFloat1C3270("acc", (f32 *)(arg1 + 0x128));
@@ -132,7 +132,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
             arg0->ReadFloat1C3270("switchdelay", (f32 *)(arg1 + 0x138));
             arg0->ReadFloat1C3270("startacc", (f32 *)(arg1 + 0x13C));
             arg0->ReadFloat1C3270("approachangle", (f32 *)(arg1 + 0x140));
-            *(f32 *)(arg1 + 0x140) = Sin1B1910__Ff(*(f32 *)(arg1 + 0x140) * 0.017453294f);
+            *(f32 *)(arg1 + 0x140) = Sin1B1910(*(f32 *)(arg1 + 0x140) * 0.017453294f);
             break;
         case 12:
             arg0->ReadFloat1C3270("acc", (f32 *)(arg1 + 0xEC));
@@ -180,9 +180,9 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
             arg0->ReadFloat1C3270("upspeed", (f32 *)(arg1 + 0xC8));
             arg0->ReadFloat1C3270("upangle", (f32 *)(arg1 + 0xCC));
             arg0->ReadFloat1C3270("uptime", (f32 *)(arg1 + 0xD4));
-            *(f32 *)(arg1 + 0xB4) = Sin1B1910__Ff(*(f32 *)(arg1 + 0xB4) * 0.017453294f);
-            *(f32 *)(arg1 + 0xC4) = Cos1B19E8__Ff(*(f32 *)(arg1 + 0xC4) * 0.017453294f);
-            *(f32 *)(arg1 + 0xCC) = Cos1B19E8__Ff(*(f32 *)(arg1 + 0xCC) * 0.017453294f);
+            *(f32 *)(arg1 + 0xB4) = Sin1B1910(*(f32 *)(arg1 + 0xB4) * 0.017453294f);
+            *(f32 *)(arg1 + 0xC4) = Cos1B19E8(*(f32 *)(arg1 + 0xC4) * 0.017453294f);
+            *(f32 *)(arg1 + 0xCC) = Cos1B19E8(*(f32 *)(arg1 + 0xCC) * 0.017453294f);
             break;
         case 17:
             arg0->ReadFloat1C3270("decreaserate", (f32 *)(arg1 + 0x170));

@@ -392,6 +392,8 @@ void UnkObj135A50::SetFlagCC()
 }
 
 #ifdef NON_MATCHING
+void func_001BDCF8(void *, f32); // 0x001BDCF8
+void func_001BDE60(int); // 0x001BDE60
 void func_00135AE8(int arg0, int, int, f32 *arg3)
 {
     UnkObj1BDCE8 *o = (UnkObj1BDCE8 *) (arg0 + 0x20);
@@ -1073,8 +1075,8 @@ void func_00137000(void *arg0Void)
 
 extern "C" {
 void func_001BCD80(void *, int);
-void func_00136628__FPcT0(char *, char *);
 }
+void func_00136628(char *, char *);
 u32 HashStringCRC32(const char *);
 int func_001262E0(int);
 int func_00198090(int);
@@ -1085,7 +1087,7 @@ int func_00115908(f32);
 // 0x00136910: 57/82 diffs; zero-init scheduling & lui hoisting of func_00136EC0.
 void *func_00136910(int arg0)
 {
-    char *v0 = (char *)func_001BC9D0__FPvi((int)&func_00136628__FPcT0, 0x74);
+    char *v0 = (char *)func_001BC9D0__FPvi((int)&func_00136628, 0x74);
     char *s0 = 0;
     if (v0 != 0)
     {

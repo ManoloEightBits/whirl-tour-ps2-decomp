@@ -168,6 +168,7 @@ int strtof(int a, int b) { return __truncdfsf2(strtod(a, b)); }
 
 int func_00233090(int a, int b) { return strtok_r(a, b, (int)_impure_ptr + 0x5C); }
 
+#ifndef NON_MATCHING
 int sbrk_r(int * arg0, int arg1)
 {
     int temp_v0;
@@ -199,6 +200,7 @@ int kill_r(int * arg0, int arg1, int arg2)
     }
     return temp_v0;
 }
+#endif
 
 int func_00237690(int, int *); // 0x00237690
 

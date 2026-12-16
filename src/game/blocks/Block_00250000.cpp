@@ -21,6 +21,7 @@ u32 MpegGetBits2507D0(int);            // 0x002507D0
 void func_00250EE8();              // 0x00250EE8
 int func_00252740();               // 0x00252740
 void func_00252760(int, int);      // 0x00252760
+extern int data_00280000;
 extern int data_002800F8;
 
 extern int data_002800FC;
@@ -733,6 +734,7 @@ void func_00250938()
     }
 }
 
+#ifndef NON_MATCHING
 int func_002527F8(int arg0, int arg1)
 {
     int temp_s2;
@@ -741,6 +743,7 @@ int func_002527F8(int arg0, int arg1)
     func_00252760(arg0, arg1);
     return temp_s2;
 }
+#endif
 
 extern int data_002800C8;
 extern int data_00280140;
@@ -982,7 +985,7 @@ void func_00251FE8(int arg0, int arg1) {
 }
 
 int func_00252848(int arg0) {
-    int r = ((int (*)(int, int))func_00252740)(arg0, 1);
+    int r = ((int (*)(int, int))(int (*)())func_00252740)(arg0, 1);
     func_00252760(arg0, 1);
     return r;
 }

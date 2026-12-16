@@ -760,6 +760,7 @@ void func_001BD9A8(int arg0)
     }
 }
 
+#ifndef NON_MATCHING
 void SkeletonByteSwap1B7058(Skeleton1B7058 *arg0)
 {
     for (int i = 0; i < arg0->mCount02; i++)
@@ -775,6 +776,7 @@ void SkeletonByteSwap1B7058(Skeleton1B7058 *arg0)
     arg0->mField0C = ByteSwap32_1C13A8(arg0->mField0C);
     arg0->mField06 = ByteSwap16_1C13D0(arg0->mField06);
 }
+#endif
 
 struct UnkMat1B4130
 {
