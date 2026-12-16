@@ -27,7 +27,7 @@ extern UnkEntry241458 *data_002B8AA4;
 
 extern UnkEntry241458 *data_002B8AAC;
 
-void func_002414B0(int, int, int, int, int, int, int);
+int func_002414B0(int, int, int, int, int, int, int);
 
 // touch
 
@@ -43,32 +43,32 @@ void func_002413F0();
 
 extern int data_0027E248;
 
-void func_00244BF8(int, int, int, int, int);
+int func_00244BF8(int, int, int, int, int);
 
 void func_0023B4A0() { func_002413F0(); data_0027E248 = 0; }
 
 void Deci2Call(int, int *); // 0x00239D90
-void func_0023FCA0();           // 0x0023FCA0
+int func_0023FCA0();           // 0x0023FCA0
 
-void func_00240290()
+int func_00240290()
 {
-    func_0023FCA0();
+    return func_0023FCA0();
 }
 
-void func_002402B0(int, int, int, int, int);              // 0x002402B0
+int func_002402B0(int, int, int, int, int);              // 0x002402B0
 int func_00240518(int, int, int, int);              // 0x00240518
 
-void func_002404F8(int arg0, int arg1, int arg2, int arg3)
+int func_002404F8(int arg0, int arg1, int arg2, int arg3)
 {
-    func_002402B0(arg0, arg1, arg2, arg3, 0);
+    return func_002402B0(arg0, arg1, arg2, arg3, 0);
 }
 
-void func_00240620(int arg0, int arg1, int arg2)
+int func_00240620(int arg0, int arg1, int arg2)
 {
-    func_00240518(arg0, arg1, arg2, 1);
+    return func_00240518(arg0, arg1, arg2, 1);
 }
 
-void func_00240640(int a, int b) { func_00240518(a, (int)"all", b, 1); }
+int func_00240640(int a, int b) { return func_00240518(a, (int)"all", b, 1); }
 
 void func_00240F60(int arg0)
 {
@@ -153,14 +153,14 @@ void func_00241488(int arg0)
     ((UnkEntry241458 *)off)->mField00 = 0;
 }
 
-void func_002415E8(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+int func_002415E8(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
-    func_002414B0(arg0, 0, arg1, arg2, arg3, arg4, arg5);
+    return func_002414B0(arg0, 0, arg1, arg2, arg3, arg4, arg5);
 }
 
-void func_002448E8(int a) { func_00244BF8(a, 0, 0, 9, (int)data_002B8ED8); }
+int func_002448E8(int a) { return func_00244BF8(a, 0, 0, 9, (int)data_002B8ED8); }
 
-void func_00244918(int a) { func_00244BF8(a, 0, 0, 4, (int)data_002B8ED8); }
+int func_00244918(int a) { return func_00244BF8(a, 0, 0, 4, (int)data_002B8ED8); }
 
 char *func_00246A40() { return data_0027FE40; }
 
@@ -175,12 +175,10 @@ int func_00241128(int idx)
 }
 
 int func_00243D88(int); // 0x00243D88
-void func_00240AE8();   // 0x00240AE8
-void func_00240B30();   // 0x00240B30
+int func_00240AE8();   // 0x00240AE8
+int func_00240B30();   // 0x00240B30
 extern int data_002B8C40;
 
-#ifdef NON_MATCHING
-// 0x00243320: 3 of 21 words differ (register $v0 vs $v1 on data_002B8C40)
 int func_00243320(int arg0)
 {
     if (func_00243D88(1) != 0)
@@ -191,7 +189,6 @@ int func_00243320(int arg0)
     func_00240B30();
     return old;
 }
-#endif
 
 int func_0023FAD8(); // 0x0023FAD8
 int func_0023FBD8(); // 0x0023FBD8
@@ -257,8 +254,6 @@ extern int data_0027E33C;
 void func_00241458(int, int, int); // 0x00241458
 void func_002437D8();              // 0x002437D8
 
-#ifdef NON_MATCHING
-// 0x00243818: 4 of 25 words differ (store/return order on data_0027E33C)
 int func_00243818()
 {
     data_0027E324 = 1;
@@ -269,7 +264,6 @@ int func_00243818()
     data_0027E33C = 1;
     return 1;
 }
-#endif
 
 void func_002404D8(char *arg0, int arg1, int arg2)
 {
@@ -282,27 +276,22 @@ void func_002410F8(int *arg0, int *arg1)
     ((int *)arg1[0x1C / 4])[arg0[0x10 / 4]] = arg0[0x14 / 4];
 }
 
-void func_0023A1D8(int); // 0x0023A1D8
-void func_00239690(int, int); // 0x00239690
+int func_0023A1D8(int); // 0x0023A1D8
+int func_00239690(int, int); // 0x00239690
 extern int data_002B8A94;
 extern int data_0027E2FC;
 
-#ifdef NON_MATCHING
-// 0x002413F0: 4 of 13 words differ ($v0/$v1 lui reg)
 void func_002413F0()
 {
     func_0023A1D8(5);
     func_00239690(5, data_002B8A94);
     data_0027E2FC = 0;
 }
-#endif
 
 int func_00243818(); // 0x00243818
 extern int data_002B8C44;
 extern int data_002B8C48;
 
-#ifdef NON_MATCHING
-// 0x00243768: 5 of 27 words differ ($v0/$v1 global addr reg swap)
 int func_00243768(int arg0, int arg1)
 {
     if (data_0027E33C < 0)
@@ -314,7 +303,6 @@ int func_00243768(int arg0, int arg1)
     func_00240B30();
     return prev;
 }
-#endif
 
 extern int data_002B8BC0[];
 
@@ -417,6 +405,12 @@ void func_00240B48() {
     data_0027E2F4 = func_00239960(&sp[8]);
 }
 
-extern "C" void func_00240C90();
-void func_0023A390();
+extern "C" void func_00240C90(); // 0x00240C90
+void func_0023A390();            // 0x0023A390
 
+void func_00240B90()
+{
+    func_00240B48();
+    func_0023A390();
+    func_00240C90();
+}

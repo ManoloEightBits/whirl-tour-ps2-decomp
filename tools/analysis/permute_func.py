@@ -18,7 +18,7 @@ prepare  creates the directory the permuter expects: `base.c` (your C version of
          function list), `compile.sh` (runs `compile` below) and `settings.toml` (R5900 objdump).
 run      starts the permuter. A candidate that scores 0 is written to `<dir>/output-0-*/source.c`; rewrite
          it as readable C++ for src/ (the permuter's output is a hint, not code to commit as is).
-compile  builds a C file as verify.py builds src/ (with the compiler of the function's address: ee-gcc2.95.3-136 in
+compile  builds a C file as verify.py builds src/ (with the compiler of the function's address: ee-gcc2.9-991111-01 in
          the runtime region 0x00228F30..0x00256267, -114 elsewhere; `prepare` writes it into compile.sh, and
          --compiler game|runtime|<directory> overrides it) (cpp -Iinclude -Isrc, cc1plus -O2 -G0 -fno-exceptions
          -ffast-math, SN's ps2eeas with the mtc1 pair nops) and copies the object to the output path.
@@ -69,7 +69,7 @@ def link_at(obj, out, addr):
         raise SystemExit('ld failed:\n' + r.stderr[:800])
 
 
-def compile_c(source, out, compiler=None):
+def compile_c(source, out, compiler=None, addr=None):
     """Compile `source` (a C file anywhere) to the object `out`, like verify.py does for src/."""
     scratch = verify.BUILD / 'scratch'
     scratch.mkdir(parents=True, exist_ok=True)
@@ -78,7 +78,7 @@ def compile_c(source, out, compiler=None):
     shutil.copyfile(source, src)
     name = verify.pick_compiler(compiler)
     tool_dir = Path(COMPILERS).resolve() / name / verify.tool_dir_for(name)  # the 991111-01 runtime build is native
-    cflags = [f for f in verify.CFLAGS if f != '-fno-exceptions'] if name == verify.RUNTIME_COMPILER else verify.CFLAGS
+    cflags = verify.CFLAGS if addr is None else verify.cflags_for_addr(addr)
     r = lambda p: p.relative_to(verify.ROOT).as_posix()
     verify.enter_sandbox()
     verify.run_tool(tool_dir, 'cpp.exe', verify.CPPFLAGS + [r(src), r(ii)])
@@ -113,7 +113,7 @@ def prepare(args):
     if args.source:
         shutil.copyfile(args.source, d / 'base.c')
     compiler = verify.pick_compiler(args.compiler, addr)
-    (d / 'compile.sh').write_text('#!/bin/bash\n# usage: compile.sh input.c -o output.o. verify.py\'s sandbox limits memory, which GNU ld cannot live\n# with, so the link is a second process. Compiler: %s\nset -e\n%s %s compile --compiler %s "$@"\nexec %s %s link "$3" --addr 0x%X\n' % (compiler, sys.executable, Path(__file__).resolve(), compiler, sys.executable, Path(__file__).resolve(), addr))
+    (d / 'compile.sh').write_text('#!/bin/bash\n# usage: compile.sh input.c -o output.o. verify.py\'s sandbox limits memory, which GNU ld cannot live\n# with, so the link is a second process. Compiler: %s\nset -e\n%s %s compile --compiler %s --flags-of 0x%X "$@"\nexec %s %s link "$3" --addr 0x%X\n' % (compiler, sys.executable, Path(__file__).resolve(), compiler, addr, sys.executable, Path(__file__).resolve(), addr))
     (d / 'compile.sh').chmod(0o755)
     (d / 'settings.toml').write_text(SETTINGS)
     print('prepared %s (%d bytes at 0x%08X)%s' % (d, size, addr, '' if args.source else '; put your C in base.c'))
@@ -133,7 +133,7 @@ def main():
     p.add_argument('addr')
     p.add_argument('--source')
     p.add_argument('--size', type=int)
-    p.add_argument('--compiler', help='game (-114), runtime (-136) or a directory; default: from ADDR')
+    p.add_argument('--compiler', help='game (-114), runtime (991111-01) or a directory; default: from ADDR')
     p = sub.add_parser('run')
     p.add_argument('name')
     p.add_argument('rest', nargs=argparse.REMAINDER)
@@ -143,10 +143,11 @@ def main():
     p = sub.add_parser('compile')
     p.add_argument('source')
     p.add_argument('-o', required=True)
-    p.add_argument('--compiler', help='game (-114), runtime (-136) or a directory; default -114')
+    p.add_argument('--compiler', help='game (-114), runtime (991111-01) or a directory; default -114')
+    p.add_argument('--flags-of', type=lambda x: int(x, 0), metavar='ADDR', help='use the cc1plus flags of the code at this address')
     args = ap.parse_args()
     if args.cmd == 'compile':
-        compile_c(args.source, args.o, args.compiler)
+        compile_c(args.source, args.o, args.compiler, args.flags_of)
         return 0
     if args.cmd == 'link':
         tmp = Path(args.obj + '.raw')

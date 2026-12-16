@@ -41,13 +41,15 @@ COMPILER = 'ee-gcc2.95.3-114'
 TOOL_DIR = 'lib/gcc-lib/ee/2.95.3'
 # SN's early ps2eeas.exe (from ee-gcc2.95.2-273a) inserts the nop after mtc1 without
 # over-padding short loops, matching SLUS_204.89's retail assembler behaviour.
-# The runtime region (libc and support code, 0x00228F30..0x00256267) was built with a newer SN
-# compiler: it saves $ra with `sd` where -114 uses `sq`. Source files named Block_<16 KB block>.cpp
-# (the file name carries its first address; Block_00228F30.cpp holds the runtime part of the first block)
-# whose address lies in that region are compiled with it.
+# The runtime region (libc and support code, 0x00228F30..0x00256267) was built with another SN compiler:
+# it saves $ra with `sd` where -114 uses `sq`. Source files named Block_<address>.cpp (the file name
+# carries its first address; Block_00228F30.cpp holds the runtime part of the first block) whose address
+# lies in that region are compiled with it, at the same CFLAGS as the game.
 RUNTIME_COMPILER = 'ee-gcc2.9-991111-01'
-RUNTIME_136_COMPILER = 'ee-gcc2.95.3-136'
-RUNTIME_136_BLOCKS = {'Block_00244000'}
+# Except the C++ support library (the exception and type_info classes), built with exceptions on: there a
+# void function that ends in a call keeps `jal` (without exceptions it becomes `j`), and the unwind label
+# after `sd $ra` stops the assembler from moving it into the delay slot of the next `jal`.
+RUNTIME_EH_RANGES = ((0x0022ABF0, 0x0022B348), (0x0022CF58, 0x0022E3A8))
 RUNTIME_991111_TOOL_DIR = 'lib/gcc-lib/ee/2.9-ee-991111-01'
 RUNTIME_RANGE = (0x00228F30, 0x00256268)
 ASSEMBLER_COMPILER = 'ee-gcc2.95.2-273a'
@@ -247,21 +249,38 @@ def tool_dir_for(compiler_name):
     return RUNTIME_991111_TOOL_DIR if compiler_name == RUNTIME_COMPILER else TOOL_DIR
 
 
-def cflags_for(source):
-    if compiler_for(source) == RUNTIME_COMPILER:
+def cflags_for_addr(addr):
+    """cc1plus flags for code at this address of the game."""
+    if any(lo <= addr < hi for lo, hi in RUNTIME_EH_RANGES):
         return [f for f in CFLAGS if f != '-fno-exceptions']
     return CFLAGS
 
 
+def block_addr(source):
+    """Address in the name of a Block_<address>.cpp file, else None."""
+    m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})', Path(source).stem)
+    return int(m.group(1), 16) if m else None
+
+
+def block_start(addr):
+    """Address in the name of the Block_<address>.cpp file where a function at `addr` goes: its 16 KB block,
+    except for the runtime part of block 0x228000 and the ranges with flags of their own."""
+    for lo, hi in RUNTIME_EH_RANGES:
+        if lo <= addr < hi:
+            return lo
+    blk = addr & ~0x3FFF
+    return RUNTIME_RANGE[0] if blk < RUNTIME_RANGE[0] <= addr else blk
+
+
+def cflags_for(source):
+    addr = block_addr(source)
+    return CFLAGS if addr is None else cflags_for_addr(addr)
+
+
 def compiler_for(source):
     """Name of the compiler directory that builds this source file."""
-    stem = Path(source).stem
-    if stem in RUNTIME_136_BLOCKS:
-        return RUNTIME_136_COMPILER
-    m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})', stem)
-    if m and RUNTIME_RANGE[0] <= int(m.group(1), 16) < RUNTIME_RANGE[1]:
-        return RUNTIME_COMPILER
-    return COMPILER
+    addr = block_addr(source)
+    return COMPILER if addr is None else compiler_for_addr(addr)
 
 
 def main_checkout():
@@ -293,13 +312,13 @@ def sweep_dir():
 
 
 def compiler_name(spec):
-    """Compiler directory for a user's choice: `game` or `114`, `runtime` or `136`, or a full directory name."""
-    names = {'game': COMPILER, '114': COMPILER, 'runtime': RUNTIME_COMPILER, '136': RUNTIME_COMPILER}
+    """Compiler directory for a user's choice: `game` or `114`, `runtime` or `991111`, or a full directory name."""
+    names = {'game': COMPILER, '114': COMPILER, 'runtime': RUNTIME_COMPILER, '991111': RUNTIME_COMPILER}
     if spec in names:
         return names[spec]
     if spec.startswith('ee-gcc'):
         return spec
-    raise VerifyError('unknown compiler %r: use game (114), runtime (136) or a directory name' % spec)
+    raise VerifyError('unknown compiler %r: use game (114), runtime (991111) or a directory name' % spec)
 
 
 def pick_compiler(override=None, addr=None, source=None):

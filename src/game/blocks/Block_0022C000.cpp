@@ -7,11 +7,6 @@
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.
 
-int type_info_name(int *arg0)
-{
-    return *arg0;
-}
-
 void __malloc_lock()
 {
 
@@ -34,18 +29,12 @@ void abort()
     }
 }
 
-int type_info_equal();  // 0x0022CF88
 
-int type_info_not_equal()
+int strtod(int, int); // 0x00233038
+
+int atof(int arg0)
 {
-    return type_info_equal() ^ 1;
-}
-
-void strtod(int, int); // 0x00233038
-
-void atof(int arg0)
-{
-    strtod(arg0, 0);
+    return strtod(arg0, 0);
 }
 
 s64 strtol(int, int, int);
@@ -54,31 +43,10 @@ int atoi(int arg0)
     return (int)strtol(arg0, 0, 10);
 }
 
-// touch
+int func_00231624();
+int func_0022E8C0() { return func_00231624(); }
 
-extern char data_002AE4C0[];
-extern char data_002AE508[];
-void type_info_dtor();
-void func_00231624();
-void class_type_info_dtor() { type_info_dtor(); }
-void si_type_info_dtor() { type_info_dtor(); }
-void user_type_info_dtor() { type_info_dtor(); }
-void array_type_info_dtor() { type_info_dtor(); }
-void ptmd_type_info_dtor() { type_info_dtor(); }
-void ptmf_type_info_dtor() { type_info_dtor(); }
-void func_type_info_dtor() { type_info_dtor(); }
-void builtin_type_info_dtor() { type_info_dtor(); }
-void attr_type_info_dtor() { type_info_dtor(); }
-void pointer_type_info_dtor() { type_info_dtor(); }
-void func_0022E8C0() { func_00231624(); }
-void *user_type_info_ctor(int *a, int b) { a[0] = b; a[1] = (int)data_002AE4C0; return a; }
-void *type_info_ctor(int *a, int b) { a[0] = b; a[1] = (int)data_002AE508; return a; }
-
-extern char data_002AE490[];
-extern char data_002AE4A8[];
 extern int *data_002B4CF8;
-int type_info_equal(int, int);
-int strcmp(const char *, const char *);
 void func_0022CAC0(int a0, int *n)
 {
 int *h = data_002B4CF8; n[2] = a0; n[5] = (int)h; data_002B4CF8 = n; n[0]=0; n[3]=0; n[4]=0; n[1]=0;
@@ -95,36 +63,10 @@ void func_0022CB18(int a0, int *n)
     n[1] = 0;
 }
 
-void func_0022CFC8(int *a, int b, int c, int d)
-{
-    if (a != 0)
-    {
-        a[3] = d;
-        a[0] = b;
-        a[2] = c;
-        a[1] = (int)data_002AE490;
-    }
-}
-
-void func_0022CFF0(int *a, int b, int c) { if (a != 0) { a[2] = c; a[0] = b; a[1] = (int)data_002AE4A8; } }
-#ifdef NON_MATCHING
-// 0x0022D030: matches except the prologue: the game saves s0 with sd at 0x0 and ra at 0x10; the runtime compiler saves s0 with sq at 0x10 (no cc1 flag found that changes it)
-int func_0022D030(int a, int b, int c, int d) { return type_info_equal(a, b) == 0 ? 0 : d; }
-#endif
-int type_info_before(char **a, char **b) { return strcmp(*a, *b) < 0; }
-
 struct UnkReent;
 extern UnkReent *_impure_ptr;
 void *malloc_r(UnkReent *, int);
 extern "C" void *malloc(unsigned int n) { return malloc_r(_impure_ptr, n); }
-
-extern char data_002AE370[];
-extern "C" void __builtin_delete(void *);
-void bad_typeid_dtor(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
-void bad_cast_dtor(int *a, int f) { *a = (int)data_002AE370; if (f & 1) __builtin_delete(a); }
-void type_info_dtor(int *a, int f) { a[1] = (int)data_002AE508; if (f & 1) __builtin_delete(a); }
-void func_0022D010(int *a, int b) { if (a != 0) { a[0] = b; a[1] = (int)data_002AE4C0; } }
-int exception_what(int *a) { int *p = (int *)(*(int (**)(int *))((char *)*(int **)a + 4))(a); return *p; }
 
 struct UnkObj231550;
 void func_00231400();                   // 0x00231400
@@ -242,80 +184,7 @@ int func_0022E828(u8 *arg0, int (*arg1)(void *))
     return ret;
 }
 
-struct UnkVirt22DC30
-{
-    int pad00;
-    virtual void Slot0();
-    virtual void Slot1(int, int, int, int, int);
-};
-
-void func_0022DC30(UnkVirt22DC30 *(*arg0)(), int (*arg1)(), int arg2, int arg3, int (*arg4)(), int arg5)
-{
-    arg0()->Slot1(arg1(), arg2, arg3, arg4(), arg5);
-}
-
-struct UnkVirt22D060
-{
-    int pad00;
-    virtual void Slot0();
-    virtual int Slot1(int, int, int, int, int, void *);
-};
-
-struct UnkTi22DD18 { void *m0; void *m4; };
-extern UnkTi22DD18 data_0027CE28;
-extern char data_002AE5A8[];
 extern char data_002AE668[];
-
-void func_0022B308(); // 0x0022B308
-extern char data_002AE560[];
-extern char data_002AE570[];
-extern char data_002AE580[];
-extern int data_002B1008;
-extern int data_002B1010;
-extern int data_002BCFA0;
-extern int data_002BCFB0;
-extern "C" void free(void *); // 0x0022E908
-
-int *func_0022D4C0()
-{
-    if (data_002BCFA0 == 0)
-    {
-        func_0022B308();
-        func_0022CFF0(&data_002BCFA0, (int)data_002AE560, (int)&data_002B1008);
-    }
-    return &data_002BCFA0;
-}
-
-int *func_0022D558()
-{
-    if (data_002BCFB0 == 0)
-    {
-        func_0022B308();
-        func_0022CFF0(&data_002BCFB0, (int)data_002AE570, (int)&data_002B1008);
-    }
-    return &data_002BCFB0;
-}
-
-int *func_0022D5E8()
-{
-    if (data_002B1010 == 0)
-        func_0022D010(&data_002B1010, (int)data_002AE580);
-    return &data_002B1010;
-}
-
-extern char __tf19__pointer_type_info[];
-
-int func_0022DB18(u8 *arg0)
-{
-    int v0 = 0;
-    if (arg0 != 0)
-    {
-        u8 *vt = *(u8 **)(arg0 + 4);
-        typedef int (*DynFn)(int, void *, int, void *, int *(*)(), void *);
-        v0 = ((DynFn)func_0022DC30)(*(int *)(vt + 4), __tf19__pointer_type_info, 1, arg0 + *(s16 *)vt, func_0022D5E8, arg0);
-    }
-    return v0 != 0;
-}
 
 #ifdef NON_MATCHING
 // 0x0022F9A0: 11 of 162 words differ (initial tim/days load scheduling).
@@ -355,22 +224,13 @@ s64 func_0022F9A0(int *tim_p)
 }
 #endif
 
-int func_0022CF88(const char **arg0, const char **arg1)
-{
-    return arg1 == arg0 || strcmp(*arg0, *arg1) == 0;
-}
-
-u8 *read_sleb128(u8 *, int *);     // 0x0022BF70
-u8 *read_uleb128(u8 *, int *);     // 0x0022BF28
 extern "C" unsigned int strlen(const char *); // 0x00231A0C
 
-void func_0022C3F8(void *); // 0x0022C3F8
-
-extern char data_0022E740[];
+void func_0022E740(u8 *); // 0x0022E740
 
 void func_0022E760(char *arg0) {
     UnkFile22E598 *temp_s1 = (UnkFile22E598 *)(arg0 + 0x1E4);
-    *(char **)(arg0 + 0x3C) = data_0022E740;
+    *(char **)(arg0 + 0x3C) = (char *)func_0022E740;
     *(int *)(arg0 + 0x38) = 1;
     func_0022E598(temp_s1, 4, 0, (int)arg0);
     func_0022E598((UnkFile22E598 *)(arg0 + 0x23C), 9, 1, (int)arg0);
@@ -380,7 +240,34 @@ void func_0022E760(char *arg0) {
     *(int *)(arg0 + 0x1D8) = 0;
 }
 
-extern void *data_0027CE20[];
-extern char data_002AE5A0[];
 extern char data_002AE668[];
 
+void func_0022CAE8(int arg0)
+{
+    func_0022CAC0(arg0, (int *)malloc(0x18));
+}
+
+void func_0022CB40(int arg0)
+{
+    func_0022CB18(arg0, (int *)malloc(0x18));
+}
+
+void *func_0022CB70(int);   // 0x0022CB70
+extern "C" void free(void *); // 0x0022E908
+
+void func_0022CBE8(int arg0)
+{
+    free(func_0022CB70(arg0));
+}
+
+int func_00236FD8(void *); // 0x00236FD8
+
+void func_0022E740(u8 *arg0)
+{
+    func_0022E828(arg0, func_00236FD8);
+}
+
+extern "C" void func_0022E750()
+{
+    func_0022E740((u8 *)_impure_ptr);
+}

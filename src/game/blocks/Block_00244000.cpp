@@ -4,7 +4,7 @@
 
 extern int data_0027FDA0;
 
-void func_00244BF8(int, int, int, int, int); // 0x00244BF8
+int func_00244BF8(int, int, int, int, int); // 0x00244BF8
 int func_00244EC0();                    // 0x00244EC0
 void func_00244F00(int);                // 0x00244F00
 int func_00244F10();                    // 0x00244F10
@@ -13,10 +13,10 @@ void func_002453B8(int);                // 0x002453B8
 int func_002457C8();                    // 0x002457C8
 extern int data_0027FD70;
 
-void func_002448B0(int arg0, int arg1)
+int func_002448B0(int arg0, int arg1)
 {
     data_0027FD70 = 1;
-    func_00244BF8(arg0, 0, 0, 1, arg1);
+    return func_00244BF8(arg0, 0, 0, 1, arg1);
 }
 
 #ifdef NON_MATCHING
@@ -61,7 +61,7 @@ int func_002452A0()
 }
 #endif
 
-void func_00239C80();           // 0x00239C80
+int func_00239C80();           // 0x00239C80
 void func_002451E0(u16 *, int); // 0x002451E0
 
 u16 func_002453C8()
@@ -73,7 +73,7 @@ u16 func_002453C8()
 }
 
 #ifdef NON_MATCHING
-// 0x002456C8: 8 of 8 words differ
+// 0x002456C8: 2 of 10 words differ (the game has the last sw in the delay slot of jr)
 void func_002456C8()
 {
 volatile int *a = (volatile int *)0x10003810; *a = 1; volatile int *b = (volatile int *)0x10003820; *b = 6;
@@ -109,11 +109,14 @@ block_7:
 
 int func_00245758()
 {
-if (func_002457C8() == 1) { volatile int *p = (volatile int *)0x10003810; *p = 8; return 1; } return 0;
+    if (func_002457C8() != 1)
+        return 0;
+    *(volatile int *)0x10003810 = 8;
+    return 1;
 }
 
 #ifdef NON_MATCHING
-// 0x00245798: 5 of 8 words differ
+// 0x00245798: 5 of 8 words differ (lui/ori address; with volatile, the sw stays out of the delay slot of jr)
 void func_00245798(int arg0, int arg1, int arg2)
 {
     *(int *)0x10003820 = arg0 | (arg1 * 2) | (arg2 * 4);
@@ -121,7 +124,7 @@ void func_00245798(int arg0, int arg1, int arg2)
 #endif
 
 #ifdef NON_MATCHING
-// 0x002457B8: 3 of 4 words differ
+// 0x002457B8: 3 of 4 words differ (lui/ori address; with volatile, the lw stays out of the delay slot of jr)
 int func_002457B8()
 {
     return *(int *)0x10003820;
@@ -167,15 +170,18 @@ int func_00246898(u32 *arg0, u32 arg1)
     return (temp_v0 >> 8) & 1;
 }
 
-void func_00246EA8()
+int func_00246EA8()
 {
-    func_00239C80();
+    return func_00239C80();
 }
 
 int func_00245AF8();
 int func_00245A88()
 {
-    if (func_00245AF8() == 1) { volatile int *p = (volatile int *)0x10003C10; *p = 8; return 1; } return 0;
+    if (func_00245AF8() != 1)
+        return 0;
+    *(volatile int *)0x10003C10 = 8;
+    return 1;
 }
 
 extern int data_0027E310;
@@ -249,19 +255,33 @@ extern int data_0027E310;
 extern int data_002AFB28;
 extern int data_002AFB40;
 
-void func_00244B08()
+int func_00244B08()
 {
     data_0027FD70 = 0;
     if (data_0027E310 > 0)
         func_0023B2A0(&data_002AFB28);
-    func_00244BF8(0, 0, 0, 7, data_002B8ED8);
+    return func_00244BF8(0, 0, 0, 7, data_002B8ED8);
 }
 
-void func_00244B58()
+int func_00244B58()
 {
     data_0027FD70 = 1;
     if (data_0027E310 > 0)
         func_0023B2A0(&data_002AFB40);
-    func_00244BF8(0, 0, 0, 8, data_002B8ED8);
+    return func_00244BF8(0, 0, 0, 8, data_002B8ED8);
 }
 
+void func_00245DE0(s8 *arg0, int arg1)
+{
+    while (arg1-- != 0)
+        *arg0++ = 0;
+}
+
+extern "C" int func_00239CA0(int); // 0x00239CA0
+
+int func_00246E68(int arg0)
+{
+    int old = func_00239C80();
+    func_00239CA0(arg0);
+    return old;
+}

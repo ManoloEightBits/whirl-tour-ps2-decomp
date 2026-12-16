@@ -859,3 +859,13 @@ Bigint238BB8 *func_00238BB8(int ptr, double _d, int *e, int *bits)
 
 extern "C" void func_0023A988(int);
 
+void func_0023AA70(int arg0)
+{
+    if (arg0 == 0xA)
+    {
+        func_0023A988(0xD);
+        func_0023A988(0xA);
+        return;
+    }
+    func_0023A988(arg0);
+}

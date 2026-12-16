@@ -24,31 +24,31 @@ int sbrk(int);                      // 0x00239FB8
 int kill_self(int, int);                 // 0x0023A090
 extern int data_002B1018;
 
-void func_00236FD8();
+int func_00236FD8();
 
-void getpid();
+int getpid();
 
 extern "C" int rand() { UnkReent *r = _impure_ptr; int v = r->mRandSeed58 * 0x41C64E6D + 0x3039; r->mRandSeed58 = v; return v & 0x7FFFFFFF; }
 
-void realloc_r(UnkReent *, int, int);
+int realloc_r(UnkReent *, int, int);
 
-void signal_r(UnkReent *, int, int);
+int signal_r(UnkReent *, int, int);
 
-void raise_r(UnkReent *, int);
+int raise_r(UnkReent *, int);
 
-void DispatchSignal_r(UnkReent *, int);
+int DispatchSignal_r(UnkReent *, int);
 
 int init_signal_r(UnkReent *);
 
 int strtod_r(UnkReent *, int, int);
 
-void strtok_r(int, int, int);
+int strtok_r(int, int, int);
 
-void __truncdfsf2(int);
+int __truncdfsf2(int);
 
 int strtod(int, int);
 
-void func_00235B18(int, int);
+int func_00235B18(int, int);
 
 struct UnkObj231550 { char pad00[0x0E]; short mField0E; char pad10[0x44]; int mField54; };
 
@@ -57,9 +57,9 @@ void srand(int arg0)
     _impure_ptr->mRandSeed58 = arg0;
 }
 
-void realloc(int a, int b) { realloc_r(_impure_ptr, a, b); }
+int realloc(int a, int b) { return realloc_r(_impure_ptr, a, b); }
 
-void func_00230CD0() { func_00236FD8(); }
+int func_00230CD0() { return func_00236FD8(); }
 
 #ifdef NON_MATCHING
 // 0x00230E68: 11 of 23 words differ
@@ -80,13 +80,13 @@ int sbrk_r(int *arg0, int arg1)
 }
 #endif
 
-void raise(int a) { raise_r(_impure_ptr, a); }
+int raise(int a) { return raise_r(_impure_ptr, a); }
 
-void signal(int a, int b) { signal_r(_impure_ptr, a, b); }
+int signal(int a, int b) { return signal_r(_impure_ptr, a, b); }
 
-void init_signal() { init_signal_r(_impure_ptr); }
+int init_signal() { return init_signal_r(_impure_ptr); }
 
-void func_002311F0(int a) { DispatchSignal_r(_impure_ptr, a); }
+int func_002311F0(int a) { return DispatchSignal_r(_impure_ptr, a); }
 
 #ifdef NON_MATCHING
 // 0x00231218: 9 of 23 words differ
@@ -107,7 +107,7 @@ int kill_r(int *arg0, int arg1, int arg2)
 }
 #endif
 
-void getpid_r() { getpid(); }
+int getpid_r() { return getpid(); }
 
 void *malloc_r(UnkReent *, int); // 0x0022EB70
 
@@ -136,7 +136,7 @@ int Return0_231370()
     return 0;
 }
 
-void func_00231550(UnkObj231550 *o) { func_00235B18(o->mField54, o->mField0E); }
+int func_00231550(UnkObj231550 *o) { return func_00235B18(o->mField54, o->mField0E); }
 
 s8 *func_002320C8(s8 *arg0, s8 *arg1)
 {
@@ -164,9 +164,9 @@ s8 *func_002320C8(s8 *arg0, s8 *arg1)
 
 int strtod(int a, int b) { return strtod_r(_impure_ptr, a, b); }
 
-void strtof(int a, int b) { __truncdfsf2(strtod(a, b)); }
+int strtof(int a, int b) { return __truncdfsf2(strtod(a, b)); }
 
-void func_00233090(int a, int b) { strtok_r(a, b, (int)_impure_ptr + 0x5C); }
+int func_00233090(int a, int b) { return strtok_r(a, b, (int)_impure_ptr + 0x5C); }
 
 int sbrk_r(int * arg0, int arg1)
 {

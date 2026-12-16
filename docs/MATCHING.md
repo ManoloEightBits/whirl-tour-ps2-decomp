@@ -335,11 +335,9 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 
 ## Patterns from the first fan-out (2026-11-30)
 
-- **Two compilers.** The runtime region (`0x00228F30..0x00256267`) was built with `ee-gcc2.95.3-136`: it saves
-  `$ra` with `sd` where -114 uses `sq`. `verify.compiler_for(source)` picks it from the file name
-  (`Block_<first address>.cpp`; the runtime part of block 0x228000 is `Block_00228F30.cpp`). `permute_func`,
-  `scratch_cc`, `synth_struct_batch` and `verify_vtables` still use -114: give `scratch_cc` a -136 directory
-  with `--compilers`. With -136 the m2c sweep of the runtime went from 33 to 69 exact drafts.
+- **Two compilers.** The runtime region (`0x00228F30..0x00256267`) was built with `ee-gcc2.9-991111-01`: it saves
+  `$ra` with `sd` where -114 uses `sq`. `verify.compiler_for(source)` and `verify.cflags_for(source)` go by the file
+  name (`Block_<first address>.cpp`; the runtime part of block 0x228000 is `Block_00228F30.cpp`).
 - **Store order.** The scheduler reorders stores; `store_perms.py` tries every order of a run (up to 6; wrap
   other lines in `{ }` to shorten a longer run). Ascending field order gave the game's order for `0x0010BC90`
   and `0x00106A20`. `asm("");` between two stores keeps their source order (`0x001BB128`).
@@ -361,9 +359,9 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **m2c arguments.** m2c drops pass-through argument registers: `callee(K)` with K in `$a1`/`$a3`/`$t0` means
   the function takes the earlier arguments and forwards them (15+ runtime wrappers). Do not trust its
   argument counts for wrappers. A `__Fi` placeholder symbol can be defined as `(int arg0)` with a cast.
-- **Cannot be written.** Tail-call wrappers ending in `j callee` (2.95 has no sibling-call optimization:
-  `0x0022E740`, `0x0024D220..0x0024D270`, `0x00228F30`) and accesses to the `0x1000xxxx` hardware registers
-  (`lui`/`ori`/`lw`: `0x002457B8`, `0x00245798`, `0x002456C8`) stay unmatched until a form is found.
+- **No form found yet.** Accesses to the `0x1000xxxx` hardware registers with the address in `lui`/`ori` and the
+  `lw`/`sw` in the delay slot of `jr` (`0x002457B8`, `0x00245798`, `0x002456C8`): without `volatile` the address is
+  folded, with it the access stays out of the delay slot.
 - **Tool pitfalls.** `diff_func --bodies` takes only the text between the braces. `add_funcs.py` adds an alias
   symbol when a declaration differs from an existing one.
 
@@ -392,14 +390,21 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   `long long` (which gets 16-byte alignment and `sq`). `(x << 32) >> 32` is folded away by the compiler.
 - **Runtime `ldsd` prologues (`sd $s0, 0($sp)` / `sd $ra, 16($sp)`):** `ee-gcc2.95.3-136` emits `sq` for `$s0` and
   puts `$ra` at the bottom, `-114` uses `sq`, and `-fopt-stack` gives `sd` in 8-byte slots. **`ee-gcc2.9-991111-01`**
-  (native Linux binary from `decompme/compilers`) **without `-fno-exceptions`** matches both this exact
-  16-byte `sd`/`ld` prologue/epilogue and `jal` single-call wrappers (with `-fno-exceptions` it turns
-  single-call wrappers into `j` tail-calls). Wired in `tools/verify.py` for 11 of 12 runtime blocks
-  (only `Block_00244000` remains on `-136` via `RUNTIME_136_BLOCKS`). Note that a 16 KB
-  `Block_*` can mix `.o` files built with different compilers or flags (for instance `Block_0022C000`
-  has `991111-01` `-fno-exceptions` `frame.c` at `0x0022BFE8..0x0022CF57` followed by `991111-01`
-  without `-fno-exceptions`), so when a block mixes both, split the
-  functions into a separate TU/file and assign its compiler in `tools/verify.py` (`tool_dir_for`).
+  (native Linux binary from `decompme/compilers`) gives the game's 16-byte `sd`/`ld` layout, in all 12 blocks.
+- **`jal` or `j` at the end of a runtime function.** With `-fno-exceptions`, `991111-01` turns a call at the end of a
+  `void` function into `j`, and keeps `jal` + `ld $ra` when the value is returned: `int f() { return g(3); }`. So a
+  one-call wrapper with `jal` returns something (`realloc`, `signal`, `atof`, `0x0024F1F8`) and one with `j` is
+  `void` (`0x00229EF0`, `0x0024C840`). `return_call.py` makes the change in a batch.
+- **The C++ support library has exceptions on.** The destructors of the `exception` and `type_info` classes are
+  `void` and still have `jal`: they are in `Block_0022ABF0.cpp` and `Block_0022CF58.cpp`, which `RUNTIME_EH_RANGES`
+  (`tools/verify.py`) builds without `-fno-exceptions`. Do not use that mode elsewhere: it puts an unwind label
+  after `sd $ra`, so the assembler cannot move it into the delay slot of the next `jal`, and no function with that
+  layout ever matched with it (`runtime_classify.py --exceptions` lists them).
+- **Swapped `$v0`/`$v1` around a global after a call (runtime).** Declare the called functions as `int` even when the
+  result is ignored: `0x00243818`, `0x00243768` and `0x002413F0` differed in 4-5 words only because of `void`
+  callees. m2c declares unknown callees as `int`, so its draft matching when the C++ does not is the hint.
+- **`return 0` first.** `if (f() != 1) return 0; *(volatile int *)REG = 8; return 1;` matched `0x00245758` and
+  `0x00245A88`; with `if (f() == 1) { ...; return 1; } return 0;` `991111-01` adds a second epilogue.
 - **PS2 hardware registers & `libmpeg` callbacks (`991111-01`).** MMIO registers (`0x10002010`, `0x1000B000`,
   etc.) need `volatile`: polling bit 8 in `func_00251FE8` emits `srl` + `andi 1` with
   `while ((*(volatile unsigned int *)0x1000B000 >> 8) & 1) {}`. Callback data passed to `func_0024BFE8`

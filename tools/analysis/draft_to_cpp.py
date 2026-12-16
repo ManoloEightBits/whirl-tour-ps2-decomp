@@ -440,9 +440,7 @@ def emit(addrs):
             continue
         for w in res['warnings']:
             print('%08X trap %s' % (a, w))
-        blk = a & ~0x3FFF
-        if blk == 0x228000 and a >= verify.RUNTIME_RANGE[0]:
-            blk = verify.RUNTIME_RANGE[0]  # the runtime part of the block has its own file and compiler
+        blk = verify.block_start(a)
         by_block.setdefault(blk, []).append((a, res))
     for blk, items in sorted(by_block.items()):
         path = BLOCKS / ('Block_%08X.cpp' % blk)

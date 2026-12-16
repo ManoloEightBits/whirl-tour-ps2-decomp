@@ -251,10 +251,9 @@ class Sweep:
         comp = Path(self.args.compilers).resolve()
         comp_name = verify.compiler_for_addr(addr)
         tool_dir = comp / comp_name / verify.tool_dir_for(comp_name)
-        # frame.c (0x0022BFE8..0x0022CF57) uses 991111-01 WITH -fno-exceptions;
-        # the rest of the 991111-01 runtime omits -fno-exceptions so single-call wrappers emit jal.
-        keep_fno_ex = comp_name != verify.RUNTIME_COMPILER or (0x0022BFE8 <= addr < 0x0022CF58)
-        cflags = verify.CFLAGS if keep_fno_ex else [f for f in verify.CFLAGS if f != '-fno-exceptions']
+        cflags = verify.cflags_for_addr(addr)
+        if '-fno-exceptions' not in cflags:
+            cflags = cflags + ['-fexceptions']  # on by default in cc1plus, off in cc1
         stem = TMP / ('%08X' % addr)
         c, i, s, o = (stem.with_suffix(x) for x in ('.c', '.i', '.s', '.o'))
         files = [c, i, s, o, s.with_name(s.stem + '.as.s')]

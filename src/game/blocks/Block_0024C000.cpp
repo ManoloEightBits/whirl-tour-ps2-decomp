@@ -66,7 +66,7 @@ struct UnkSub24BDE0 { char pad00[0xB0]; int mFieldB0; char padB4[0x24]; int mFie
 
 struct UnkObj24BDE0 { char pad00[0x40]; UnkSub24BDE0 *mSub40; };
 
-void func_0024C1C0(UnkObj24BDE0 *);
+int func_0024C1C0(UnkObj24BDE0 *);
 
 struct UnkEnt24BFC0 { int mField00; int mField04; };
 
@@ -74,14 +74,14 @@ struct UnkSub24BFC0 { char pad00[0x0C]; UnkEnt24BFC0 mEnt0C[1]; };
 
 struct UnkObj24BFC0 { char pad00[0x40]; UnkSub24BFC0 *mSub40; };
 
-void func_0024BDE0(UnkObj24BDE0 *a, int b, int c)
+int func_0024BDE0(UnkObj24BDE0 *a, int b, int c)
 {
-UnkSub24BDE0 *s = a->mSub40; int v = (b & 0x0FFFFFFF) | 0x20000000; s->mFieldB0 = 1; s->mFieldD8 = v; s->mFieldE4 = c; s->mFieldE0 = 0; s->mFieldDC = 0; func_0024C1C0(a);
+UnkSub24BDE0 *s = a->mSub40; int v = (b & 0x0FFFFFFF) | 0x20000000; s->mFieldB0 = 1; s->mFieldD8 = v; s->mFieldE4 = c; s->mFieldE0 = 0; s->mFieldDC = 0; return func_0024C1C0(a);
 }
 
-void func_0024BE28(UnkObj24BDE0 *a, int b, int c)
+int func_0024BE28(UnkObj24BDE0 *a, int b, int c)
 {
-UnkSub24BDE0 *s = a->mSub40; int v = (b & 0x0FFFFFFF) | 0x20000000; s->mFieldE4 = c; s->mFieldD8 = v; s->mFieldB0 = 0; s->mFieldE0 = 0; s->mFieldDC = 0; func_0024C1C0(a);
+UnkSub24BDE0 *s = a->mSub40; int v = (b & 0x0FFFFFFF) | 0x20000000; s->mFieldE4 = c; s->mFieldD8 = v; s->mFieldB0 = 0; s->mFieldE0 = 0; s->mFieldDC = 0; return func_0024C1C0(a);
 }
 
 #ifdef NON_MATCHING
@@ -166,11 +166,11 @@ void func_0024EFE8(int arg0)
     *(int *)0x10002010 = (*(int *)0x10002010 & 0xFF7FFFFF) | (arg0 << 0x17);
 }
 
-void func_002503C8(int); // 0x002503C8
+int func_002503C8(int); // 0x002503C8
 
-void func_0024F1F8()
+int func_0024F1F8()
 {
-    func_002503C8(3);
+    return func_002503C8(3);
 }
 
 #ifdef NON_MATCHING
@@ -337,7 +337,12 @@ void MpegErrorFmt24C850(const char *fmt, int arg)
     MpegError24C880(buf);
 }
 
-extern "C" void func_0024C840(const char *, int *);
+extern "C" int printf(const char *, ...); // 0x0022FC78
+
+extern "C" void func_0024C840(const char *msg, int *)
+{
+    printf("[MPEG ERROR]%s\n", msg);
+}
 
 void MpegError24C880(const char *arg0, int *arg1) {
     int sp0[2];
@@ -405,4 +410,37 @@ int func_0024C1C0(UnkObj24C620 *arg0) {
         }
     } while (data_00280800 == 0);
     return 1;
+}
+
+void ErrSequenceScalableExtension24D220()
+{
+    MpegError24C880("_sequenceScalableExtension() is not implemented");
+}
+
+void ErrUnknownExtension24D230()
+{
+    MpegError24C880("Unknown Extension");
+}
+
+void ErrPictureSpatialScalable24D240()
+{
+    MpegError24C880("_pictureSpatialScalableExtension is not supported");
+}
+
+void ErrPictureTemporalScalable24D250()
+{
+    MpegError24C880("_pictureTemporalScalableExtension is not supported");
+}
+
+void func_00255D28(void *); // 0x00255D28
+void func_00255E10(void *); // 0x00255E10
+
+void func_0024D260(UnkObj24C620 *arg0)
+{
+    func_00255D28((char *)arg0->mSub40 + 0x4C);
+}
+
+void func_0024D270(UnkObj24C620 *arg0)
+{
+    func_00255E10((char *)arg0->mSub40 + 0x4C);
 }

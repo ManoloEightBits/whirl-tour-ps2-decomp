@@ -40,7 +40,8 @@ def load_tables():
 
 def table_compiler(slus, address, override=None):
     """Compiler for a class: the override, else the one that built its first virtual function (the first
-    code pointer in its vtable in the game: -136 in the runtime region 0x00228F30..0x00256267, else -114)."""
+    code pointer in its vtable in the game: 991111-01 in the runtime region
+    0x00228F30..0x00256267, else -114)."""
     if override:
         return verify.compiler_name(override)
     for slot in range(1, 64):
@@ -136,7 +137,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--compilers', default=os.environ.get('WHIRL_COMPILERS'))
     ap.add_argument('--slus', default=os.environ.get('WHIRL_SLUS'))
-    ap.add_argument('--compiler', help='game (-114), runtime (-136) or a directory for every class; '
+    ap.add_argument('--compiler', help='game (-114), runtime (991111-01) or a directory for every class; '
                     'default: from the address of the first virtual function in the game')
     ap.add_argument('-v', '--verbose', action='store_true', help='list slots that could not be checked')
     ap.add_argument('-q', '--quiet', action='store_true', help='only print classes with failures and the final summary')

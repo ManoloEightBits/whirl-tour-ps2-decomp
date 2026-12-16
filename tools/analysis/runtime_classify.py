@@ -3,6 +3,7 @@
 
 Usage:
   runtime_classify.py [--range A B] [--list CLASS] [--max-size N] [--sweep]
+  runtime_classify.py --exceptions [--range A B]
 
 Reads SLUS_204.89 at run time (stores none of it). For each function in the region (default
 0x00228F30..0x00256267) it looks at the opcodes and puts it in one class:
@@ -19,6 +20,12 @@ status table (match / regs / diff / cc-error / m2c-error / asm) with the main co
 Prints counts and bytes per class. --list CLASS prints that class's functions (address, size,
 symbol name when config/symbols.txt has one), smallest first. Used to decide whether building
 the runtime from its GPL/BSD sources is worth the search (TODO.md, Open decisions).
+
+--exceptions prints instead the runs of functions that show which way they were compiled:
+  off   `sd $ra` in the delay slot of a `jal`, or a final `j` to another function: only -fno-exceptions gives it
+  on?   `sd $ra`, `jal`, `nop`: what the unwind labels of a build with exceptions leave, but code without
+        them can have it too, so it only counts when the function matches with exceptions and not without
+It is how RUNTIME_EH_RANGES in tools/verify.py was drawn.
 """
 import argparse
 import os
@@ -58,12 +65,43 @@ def classify(words):
     return 'plain'
 
 
+def exceptions_mark(start, end, words):
+    """'off', 'on?' or None: see --exceptions in the module's help."""
+    saves_ra = lambda w: w & 0xFFFF0000 == 0xFFBF0000  # sd $ra, N($sp)
+    mark = None
+    for i, w in enumerate(words[:-1]):
+        op = w >> 26
+        if op == 3 and saves_ra(words[i + 1]):
+            return 'off'
+        if op == 2 and not start <= (w & 0x3FFFFFF) << 2 < end:
+            return 'off'
+        in_delay_slot = i > 1 and words[i - 2] >> 26 in (1, 2, 3, 4, 5, 6, 7, 0x14, 0x15, 0x16, 0x17)
+        if op == 3 and i and saves_ra(words[i - 1]) and words[i + 1] == 0 and not in_delay_slot:
+            mark = 'on?'
+    return mark
+
+
+def print_exceptions(text, starts, ends):
+    runs = []
+    for s, en in zip(starts, ends):
+        mark = exceptions_mark(s, en, struct.unpack_from('<%dI' % ((en - s) // 4), text, s - e.TEXT_BASE))
+        if mark is None:
+            continue
+        if runs and runs[-1][0] == mark:
+            runs[-1][2:] = [s, runs[-1][3] + 1]
+        else:
+            runs.append([mark, s, s, 1])
+    for mark, first, last, n in runs:
+        print('%-4s 0x%08X..0x%08X  %d functions' % (mark, first, last, n))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--range', nargs=2, metavar=('A', 'B'), default=None)
     ap.add_argument('--list', metavar='CLASS', default=None)
     ap.add_argument('--max-size', type=int, default=None)
     ap.add_argument('--sweep', action='store_true', help='join the m2c sweep results')
+    ap.add_argument('--exceptions', action='store_true', help='show which functions were built with exceptions off')
     args = ap.parse_args()
     lo, hi = RT_START, RT_END
     if args.range:
@@ -72,6 +110,8 @@ def main():
     _, text, _ = it.load_binary()
     starts = [s for s in it.parse_func_boundaries(text) if lo <= s < hi]
     ends = starts[1:] + [hi]
+    if args.exceptions:
+        return print_exceptions(text, starts, ends)
     names = {a: n for n, a in verify.load_symbols().items()}
     stats = defaultdict(lambda: [0, 0])
     rows = defaultdict(list)

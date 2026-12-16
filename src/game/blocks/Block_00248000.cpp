@@ -46,7 +46,7 @@ extern int *data_002B8F2C;
 extern int *data_002B8F30;
 
 int func_00249890(int, int, int, int);       // 0x00249890
-void func_0024AF70(int, int, int, int, int); // 0x0024AF70
+int func_0024AF70(int, int, int, int, int); // 0x0024AF70
 extern int data_0027FE80;
 
 union UnkFloatBits249330 { float f; unsigned u; };
@@ -105,9 +105,9 @@ void func_0024A010(int arg0)
         *data_002B8F30 = p[0x90 / 4];
 }
 
-void func_0024B260(int arg0, int arg1, int arg2)
+int func_0024B260(int arg0, int arg1, int arg2)
 {
-    func_0024AF70(arg0, arg1, arg2, 0, -1);
+    return func_0024AF70(arg0, arg1, arg2, 0, -1);
 }
 
 // Functions of 0x00248000..0x0024BFFF whose class and translation unit are not known yet.
@@ -763,3 +763,13 @@ extern "C" void func_0024C690();
 extern "C" void func_0024C778();
 extern int data_00280084;
 
+void func_002396E0(u16, void (*)(), int); // 0x002396E0
+void func_00239880();                     // 0x00239880
+extern "C" int func_00239850();           // 0x00239850
+void func_00249EC0();                     // 0x00249EC0
+
+void func_00249EE8(int arg0)
+{
+    func_002396E0(arg0, func_00249EC0, func_00239850());
+    func_00239880();
+}

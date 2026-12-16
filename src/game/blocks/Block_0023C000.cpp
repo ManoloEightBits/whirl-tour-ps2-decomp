@@ -53,29 +53,29 @@ int func_0023C7C8()
     return 0;
 }
 
-void func_0023DCB0(int arg0)
+int func_0023DCB0(int arg0)
 {
-    func_0023DB08(arg0, 6);
+    return func_0023DB08(arg0, 6);
 }
 
-void func_0023DE80(int arg0)
+int func_0023DE80(int arg0)
 {
-    func_0023DB08(arg0, 8);
+    return func_0023DB08(arg0, 8);
 }
 
-void func_0023E230(int arg0)
+int func_0023E230(int arg0)
 {
-    func_0023DB08(arg0, 0x10);
+    return func_0023DB08(arg0, 0x10);
 }
 
-void func_0023EB80(int arg0)
+int func_0023EB80(int arg0)
 {
-    func_0023DB08(arg0, 0x12);
+    return func_0023DB08(arg0, 0x12);
 }
 
-void func_0023EFA8(int arg0)
+int func_0023EFA8(int arg0)
 {
-    func_0023DB08(arg0, 0x15);
+    return func_0023DB08(arg0, 0x15);
 }
 
 // Functions of 0x0023C000..0x0023FFFF whose class and translation unit are not known yet.
@@ -84,11 +84,11 @@ void func_0023EFA8(int arg0)
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.
 
-void func_0023F950(); // 0x0023F950
+int func_0023F950(); // 0x0023F950
 
-void func_0023F9C8()
+int func_0023F9C8()
 {
-    func_0023F950();
+    return func_0023F950();
 }
 
 extern "C" void *memset(void *, int, unsigned int); // 0x0022F50C

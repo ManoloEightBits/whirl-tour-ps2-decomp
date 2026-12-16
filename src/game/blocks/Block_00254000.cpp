@@ -326,3 +326,31 @@ void abort();
 extern "C" void func_00254C58(int, const char *, const char *, int, const char *);
 extern char data_002B0BD0[];
 
+void func_002548E0(UnkRtc2546E8 *); // 0x002548E0
+
+// Goes back one hour, and to the day before at midnight.
+void func_00254A28(UnkRtc2546E8 *prtc)
+{
+    if (prtc == 0)
+    {
+        func_00254C10("libscf.c", 0x18E, "prtc != NULL");
+    }
+    if (prtc->mField03 == 0)
+    {
+        prtc->mField03 = 0x17;
+        func_002548E0(prtc);
+        return;
+    }
+    prtc->mField03--;
+}
+
+void func_00254A90(UnkRtc2546E8 *, int); // 0x00254A90
+
+void func_00254B60(UnkRtc2546E8 *prtc)
+{
+    if (prtc == 0)
+    {
+        func_00254C10("libscf.c", 0x1BC, "prtc != NULL");
+    }
+    func_00254A90(prtc, -0x21C);
+}

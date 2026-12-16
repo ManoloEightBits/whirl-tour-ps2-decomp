@@ -41,9 +41,7 @@ BLOCKS = REPO / 'src' / 'game' / 'blocks'
 
 
 def block_file(addr):
-    blk = addr & ~0x3FFF
-    if blk == 0x228000 and addr >= verify.RUNTIME_RANGE[0]:
-        blk = verify.RUNTIME_RANGE[0]
+    blk = verify.block_start(addr)
     return 'Block_%08X.cpp' % blk
 
 

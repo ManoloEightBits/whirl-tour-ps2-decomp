@@ -6,8 +6,8 @@
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.
 
-void func_00237A68(int, int, int); // 0x00237A68
-void func_00237AF0(int);           // 0x00237AF0
+int func_00237A68(int, int, int); // 0x00237A68
+int func_00237AF0(int);           // 0x00237AF0
 extern int _impure_ptr;
 
 int func_00239E80(int, int, int); // 0x00239E80
@@ -70,14 +70,14 @@ block_5:
 }
 #endif
 
-void func_00237B00(int arg0, int arg1)
+int func_00237B00(int arg0, int arg1)
 {
-    func_00237A68(_impure_ptr, arg0, arg1);
+    return func_00237A68(_impure_ptr, arg0, arg1);
 }
 
-void func_00237B30()
+int func_00237B30()
 {
-    func_00237AF0(_impure_ptr);
+    return func_00237AF0(_impure_ptr);
 }
 
 #ifdef NON_MATCHING

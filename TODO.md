@@ -3,17 +3,17 @@
 What to do next. Current progress lives in `README.md` (`tools/progress.py --write`), per-block
 coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and `git log`.
 
-## Snapshot (2026-12-15)
+## Snapshot (2026-12-16)
 
-- **`.text` matched:** 350,452 / 1,401,448 B (**25.006%**, relink SHA-1 match, 4,077 linked).
-  - Without runtime (`0x100000..0x228F2F`): 329,592 / 1,216,304 B (**27.098%**).
+- **`.text` matched:** 353,296 / 1,401,448 B (**25.209%**, relink SHA-1 match, 4,116 linked).
+  - Without runtime (`0x100000..0x228F2F`): 329,652 / 1,216,304 B (**27.103%**).
   - Game (`0x100000..0x1C62CF`): 227,188 / 811,728 B (**27.988%**).
-  - Physics (`0x1C62D0..0x228F2F`): 102,404 / 404,576 B (**25.311%**).
-  - Runtime (`0x228F30..0x256267`): 20,860 / 185,144 B (**11.267%**).
-- **Functions (`verify.py`):** **4,199 / ~7,125 (58.933%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 83 `Block_*.cpp` files in `src/game/`; **487** `#ifdef NON_MATCHING` occurrences.
-- **Current `m2c_sweep.py` leftovers (2,633 unmatched functions):**
-  - `match` 34 (2,360 B), `regs` 33 (2,648 B), `diff` 1,324 (285 @ 0.90–1.00, 546 @ 0.75–0.90, 411 @ 0.50–0.75), `cc-error` 388, `m2c-error` 27, `asm` 827.
+  - Physics (`0x1C62D0..0x228F2F`): 102,464 / 404,576 B (**25.326%**).
+  - Runtime (`0x228F30..0x256267`): 23,644 / 185,144 B (**12.771%**).
+- **Functions (`verify.py`):** **4,238 / ~7,125 (59.481%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **484** `#ifdef NON_MATCHING` occurrences.
+- **Current `m2c_sweep.py` leftovers (2,595 unmatched functions):**
+  - `match` 29 (1,968 B), `regs` 34 (2,688 B), `diff` 1,505 (316 @ 0.90–1.00, 612 @ 0.75–0.90, 474 @ 0.50–0.75), `cc-error` 173, `m2c-error` 27, `asm` 827.
 
 ## Open decisions
 
@@ -24,8 +24,8 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
   source is consulted or copied, so everything in the repo is our own code. `runtime_classify.py`
   breakdown (966 functions, 185 KB): `plain` 329 (18.6 KB), `ldsd` 532 (124 KB), `ldlr` 17 (8 KB),
   `mmi` 66 (32 KB: `memcpy`, `memset`, `strcpy`, `strlen`, `strcmp`, `strncpy`, `qsort`; needs inline
-  `asm`), `vu0` 22 (2 KB). `ee-gcc2.9-991111-01` without `-fno-exceptions` unlocks `ldsd` across 10/12
-  runtime blocks (`Block_00244000` stays on `-136`). Start with `plain` and `ldsd`.
+  `asm`), `vu0` 22 (2 KB). All of it is `ee-gcc2.9-991111-01`.
+  Start with `plain` and `ldsd`.
 - **Sound library (`0x001A5998..~0x001AC000`):** linked into the game region (`SOUND_StartCommand`,
   "Set SOUND_DTS_ENABLE to 1 (in Sound.C)", DTS licensing messages; IOP modules `sdrdrv`/`libsd`
   loaded at `0x001AD650`). Most of its ~128 functions are already matched in `Block_001A8000.cpp`.
@@ -99,16 +99,17 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
      `AI_AttackType` x3, `IVP_U_Set<...>` / `IVP_U_Set_Active<...>` x2). Virtual bases (`+0x20000000`) are
      not generated.
 
-10. **Runtime (`0x00228F30..0x00256267`, `ee-gcc2.9-991111-01` + `ee-gcc2.95.3-136`).**
+10. **Runtime (`0x00228F30..0x00256267`, `ee-gcc2.9-991111-01`).**
     - Attack `plain` and `ldsd` `diff` drafts >= 0.75 (`0x0022B458` 0.917, `0x00238180` 0.97, etc.) with
       `diff_func.py --bodies`, then bulk-fix pointer/`&sp0` `cc-error`s.
-    - **Per-TU compiler split (`-136` vs `991111-01`):** `Block_00244000` is currently
-      on `ee-gcc2.95.3-136` (`RUNTIME_136_BLOCKS` in `tools/verify.py`) while the other 11 runtime blocks use
-      `ee-gcc2.9-991111-01` without `-fno-exceptions` (`Block_0022C000` was moved to `991111-01` after
-      re-matching `func_0022CB18`). Because a 16 KB `Block_*` can span multiple original `.o`
-      files built with different compilers (e.g. `Block_00244000` mixes `-136` functions with `991111-01`
-      `ldsd` functions), split functions into a separate TU/file and route
-      it to the right compiler in `tools/verify.py` (`tool_dir_for`) when advancing deeper into `Block_00244000`.
+    - **Functions that were out of reach until 2026-12-16:** 47 (10,080 B) with `sd $ra` in a `jal` delay slot or a
+      final `j` (`runtime_classify.py --exceptions`, `off` runs), 31 of them in libmpeg `0x0024BAC0..0x00255FC8`. They could not
+      match while the blocks were built with exceptions on; retry the ones parked in `NON_MATCHING` too.
+    - The C++ support library (`Block_0022ABF0.cpp`, `Block_0022CF58.cpp`) is the only part with exceptions on. Left
+      there: 10 `__tf` functions whose draft matches and 17 functions of 56 B at `0x0022DCE0..0x0022E060`, all
+      `regs` with 4 diffs, so one form should solve them.
+    - Five blocks (`0x00230000`, `0x00234000`, `0x00238000`, `0x00244000`, `0x00250000`) do not compile with
+      `-D NON_MATCHING`: stale duplicates of functions that match further down, and missing declarations.
     - Runtime origin boundaries (approx.): libgcc/C++ EH/RTTI `0x00228F30..0x0022E3A8`; libc core
       `0x0022E408..0x00238000`; libc/syscalls `0x00238000..0x0023A500`; Sony SDK (TTY, DECI2, CD,
       threads) `0x0023A510..0x00244F30`; libm `0x00244F30..0x0024B000`; libmpeg `0x0024B000..0x00256267`.
