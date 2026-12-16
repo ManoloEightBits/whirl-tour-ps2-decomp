@@ -3,12 +3,17 @@
 
 Usage:
   diff_func.py <source.cpp> <mangled_symbol> [--all] [-D DEFINE] [--addr HEX]
+  diff_func.py <source.cpp> <mangled_symbol> --align [--ignore-saved] [-D DEFINE] [--addr HEX]
   diff_func.py <source.cpp> <mangled_symbol> --variants <variants.json> [--apply]
   diff_func.py <source.cpp> <mangled_symbol> --bodies <bodies.txt | -> [--apply] [-j N]
 
 1. Side-by-side mode: compiles <source.cpp> and compares <mangled_symbol> against SLUS_204.89,
    decoding both instruction streams with rabbitizer (R5900) and showing relocations.
    By default only prints differing lines (+/- 2 lines of context); pass --all for full listing.
+   --align lines both streams up first, for a function whose length or order differs from the game's: one
+   missing instruction no longer marks everything after it. It prints `~` for the same instruction with
+   other operands, `!` for one that only one side has, `= N` for N equal ones. --ignore-saved takes
+   $s0-$s7 and $fp as equal, to see the differences of structure under a change of registers.
 2. Batch variant mode (`--variants file.json`): given `{"target": "old C++ snippet", "candidates": ["new1", "new2", ...]}`,
    tests all candidates in one sandboxed run and reports the exact diff count for each.
 3. Body variant mode (`--bodies file`, or `-` for stdin): finds the definition of <mangled_symbol>
@@ -24,6 +29,7 @@ With --apply, the best candidate (fewest differences, first on ties) is written 
 when it has fewer differences than the body the file has now.
 """
 import argparse
+import difflib
 import json
 import os
 import re
@@ -120,6 +126,78 @@ def print_side_by_side(address, sym_name, ours_words, game_words, reloc_notes, d
         rnote = (' [' + reloc_notes[i] + ']') if i in reloc_notes else ''
         print('  +0x%03X (%08X) %s  OURS: %08X %-30s | GAME: %08X %-30s%s'
               % (i * 4, pc, mark, ow, odis, gw, gdis, rnote))
+
+
+def game_function_length(address, game, game_base):
+    """Number of instructions of the game's function at `address`, without the padding after it."""
+    from inspect_tu import parse_func_boundaries
+    starts = parse_func_boundaries(game)
+    end = min((a for a in starts if a > address), default=game_base + len(game))
+    words = struct.unpack_from('<%dI' % ((end - address) // 4), game, address - game_base)
+    n = len(words)
+    while n > 2 and words[n - 1] == 0 and words[n - 2] != 0x03E00008:  # keep the delay slot of the last return
+        n -= 1
+    return n
+
+
+def print_aligned(address, sym_name, ours_words, reloc_notes, game, game_base, ignore_saved):
+    """Print the differences after lining both instruction streams up; return how many there are."""
+    count = game_function_length(address, game, game_base)
+    theirs = struct.unpack_from('<%dI' % count, game, address - game_base)
+
+    def text(word, index):
+        # Branch targets are distances, so an instruction more or less inside a loop must not mark its branch.
+        line = ' '.join(dis_word(word, address + index * 4).split())
+        op = line.split(' ', 1)[0]
+        return re.sub(r'[^ ,]+$', 'L', line) if op.startswith('b') and op != 'break' else line
+
+    ours = [text(w, i) for i, w in enumerate(ours_words)]
+    game_lines = [text(w, i) for i, w in enumerate(theirs)]
+
+    def shape(line):  # what two instructions need in common to be put side by side
+        return re.sub(r'\$\w+|func_\w+|-?0x[0-9A-Fa-f]+', 'x', line)
+
+    def same(i, j):
+        a, b = ours[i], game_lines[j]
+        if i in reloc_notes:  # the value of a relocation is not known here: compare the registers
+            a, b = (re.sub(r'(func_\w+|-?0x[0-9A-Fa-f]+|\([^$]*\))(?=$|\()', 'R', t) for t in (a, b))
+            if a.startswith('lui ') or a.startswith('addiu '):
+                a, b = (t.rsplit(', ', 1)[0] for t in (a, b))
+        if ignore_saved:
+            a, b = (re.sub(r'\$(s[0-7]|fp)\b', 'S', t) for t in (a, b))
+        return a == b
+
+    changed = extra = run = 0
+    lines = []
+
+    def flush():
+        nonlocal run
+        if run:
+            lines.append('    = %d' % run)
+        run = 0
+
+    matcher = difflib.SequenceMatcher(None, [shape(t) for t in ours], [shape(t) for t in game_lines], autojunk=False)
+    for tag, a, b, c, d in matcher.get_opcodes():
+        for k in range(max(b - a, d - c)):
+            i, j = a + k, c + k
+            if tag == 'equal' and same(i, j):
+                run += 1
+                continue
+            flush()
+            note = ' [' + reloc_notes[i] + ']' if i < b and i in reloc_notes else ''
+            left = '+0x%03X %s' % (i * 4, ours[i]) if i < b else ''
+            right = '+0x%03X %s' % (j * 4, game_lines[j]) if j < d else ''
+            lines.append('  %s %-44s | %s%s' % ('~' if tag == 'equal' else '!', left, right, note))
+            if tag == 'equal':
+                changed += 1
+            else:
+                extra += 1
+    flush()
+    print('ALIGNED: %s at 0x%08X: ours %d instructions, game %d; %d with other operands, %d of one side only'
+          % (sym_name, address, len(ours), count, changed, extra))
+    if changed or extra:
+        print('\n'.join(lines))
+    return changed + extra
 
 
 def _skip_literal(text, i):
@@ -282,6 +360,8 @@ def main():
     ap.add_argument('-D', dest='defines', action='append', default=[])
     ap.add_argument('--addr', help='hex address (e.g. 0x0020C888) when symbol is not yet in config/symbols.txt')
     ap.add_argument('--all', action='store_true', help='show all instructions, not just differing lines')
+    ap.add_argument('--align', action='store_true', help='line both streams up before comparing (length or order differs)')
+    ap.add_argument('--ignore-saved', action='store_true', help='with --align, take $s0-$s7 and $fp as equal')
     ap.add_argument('--variants', type=Path, help='JSON file with {"target": "...", "candidates": ["..."]}')
     ap.add_argument('--bodies', help='file (or - for stdin) with function bodies separated by --- lines')
     ap.add_argument('--apply', action='store_true', help='write the best candidate into the source')
@@ -318,6 +398,8 @@ def main():
 
     obj = verify.build(args.compilers, src_path, args.defines)
     addr, ow, gw, rn, diffs = eval_function(obj, args.symbol, game, game_base, addresses)
+    if args.align:
+        return 1 if print_aligned(addr, args.symbol, ow, rn, game, game_base, args.ignore_saved) else 0
     print_side_by_side(addr, args.symbol, ow, gw, rn, diffs, args.all)
     return 1 if diffs else 0
 

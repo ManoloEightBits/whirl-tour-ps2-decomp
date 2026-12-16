@@ -5,13 +5,13 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-16)
 
-- **`.text` matched:** 387,368 / 1,401,448 B (**27.641%**, relink SHA-1 match, 4,307 linked).
-  - Without runtime (`0x100000..0x228F2F`): 353,216 / 1,216,304 B (**29.040%**).
-  - Game (`0x100000..0x1C62CF`): 248,388 / 811,728 B (**30.600%**).
+- **`.text` matched:** 394,360 / 1,401,448 B (**28.139%**, relink SHA-1 match, 4,325 linked).
+  - Without runtime (`0x100000..0x228F2F`): 360,208 / 1,216,304 B (**29.615%**).
+  - Game (`0x100000..0x1C62CF`): 255,380 / 811,728 B (**31.461%**).
   - Physics (`0x1C62D0..0x228F2F`): 104,828 / 404,576 B (**25.911%**).
   - Runtime (`0x228F30..0x256267`): 34,152 / 185,144 B (**18.446%**).
-- **Functions (`verify.py`):** **4,429 / ~7,125 (62.161%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **454** `#ifdef NON_MATCHING` occurrences.
+- **Functions (`verify.py`):** **4,447 / ~7,125 (62.414%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **446** `#ifdef NON_MATCHING` occurrences.
 - **Current `m2c_sweep.py` leftovers (2,404 unmatched functions, `report` of 2026-12-16, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 23 (2,448 B), `diff` 1,640 (336 @ 0.90–1.00, 684 @ 0.75–0.90, 519 @ 0.50–0.75), `cc-error` 192, `m2c-error` 20, `asm` 529.
   - `m2c_ee.py` reads `sqrt.s`, `rsqrt.s`, `max.s`/`min.s` and structure copies since that day: 298 functions left `asm`, 78 of
@@ -62,9 +62,14 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
    - **Functions with the game's own macros.** `FloatToInt()` (`common/ftoi.h`): the small ones are done, 23 are left (34,160 B; nearest
      drafts `0x0013EED8` 0.940, `0x001145F8` 0.927, `0x001006C0` 0.884, start-up and the endless main loop). `GetCpuCount()` (`common/cpu_count.h`): 9 left
      (13,392 B), among them vtable slot 2 of `AI_Race`, `AI_Vehicle`, `AI_Boss` and `AI_Pedestrian`.
-   - **The `andi` of `arr[n++] = x` on a `u8`/`u16` counter:** no build tried gives it together with the rest. It is the only difference left in
-     `ActionDesc_ParseXML` (880 B), `0x001273D8`, `0x00182100` and `0x00127438`, and is also in `0x00126760` (2,264 B), `0x00160308`,
-     `0x00161AE8`, `0x00127408`, `0x001B6C60`, `0x001B6CC0`, `0x001B7720`, `0x001B77B0` and `0x001B77E0`.
+   - **The `andi` of `arr[n++] = x`: closed (2026-12-16).** Cause and solution in `docs/MATCHING.md`, "The retail compiler". The 13 functions that
+     had it match, and so do `0x00127270`, `0x00127350`, `0x00127058`, `0x00161758` and `0x00161F38`.
+   - **Parsers with strings moved out of the loop:** try `UnkString80` and `NextKeyword` (`game/Parser.h`) on the ones left, such as `0x0013AF38`.
+   - **`FindPickupDef` (`0x00126518`) finds any definition by name** (objects, "psys", "tracklist", "tricklist_default"), not only pickups: rename it
+     and give it one prototype (each file declares its own).
+   - **19 files do not compile with `-D NON_MATCHING`** (redefinitions and missing declarations in parked functions), so the batch tools skip
+     them: `FEScreens`, `IVP_Collision`, `TextObj`, blocks `0x00120000`, `0x00134000`, `0x0014C000`, `0x00170000`, `0x001B4000`, `0x001E8000`,
+     `0x001F4000`, `0x001F8000`, `0x00204000`, `0x00218000`, `0x00230000`, `0x00234000`, `0x00238000`, `0x00244000`, `0x00250000`, `0x00254000`.
    - **Parked functions that came close (2026-12-16):** `0x00174348` (2), `0x00130AD0` (3: GCC keeps the zero of the division check in a
      register outside the loop), `0x001AFC18` (3: the `nop` that aligns the end of the function), `0x002106D8` (6), `0x001461E0` (7),
      `glRotatef` (7). The last three need `try_wraps.py --each 2 --keep --only NAME` to get the body.
@@ -176,7 +181,7 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
     `FEMenu::Draw` `0x0016B4A8` (7/175), `FEScreen::FEScreen` `0x0016E458` (7/85),
     `FENameSelectScreen::FENameSelectScreen` `0x0016C530` (25/82),
     `glScissor` `0x001A3B18` (2/17), `glRotatef` `0x001A3858` (9/61), `glFrustum` `0x001A3CA0` (52/64),
-    `glClear` `0x001A42F8` (2/30), `ActionDesc_ParseXML` `0x00181D50` (2/219).
+    `glClear` `0x001A42F8` (2/30).
   - IVP VU0 / scheduling: `0x001F1E40`, `0x001F21A8`, `0x001F45C0`, `0x001F48E0`, `NextToken20CFF0` (20/22),
     `AlignPos1BF370` (10/12), `Matrix3TransposeCopy206868` (6/32), `func_0021B008` (2/40), `func_00201F10` (8/19),
     `func_001EB958`, `func_001D1FA0`, `func_002076D0` (2/57), `func_00224D50` (5/91).

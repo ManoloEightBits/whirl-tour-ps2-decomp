@@ -17,13 +17,17 @@ come inside `ps2_compilers.tar.xz`. What each stock build does:
 
 - The 4,426 functions that match with -114 also match with -107, with no exception, and so do three methods of `MotionCtrl`
   (`Method117EA0`, `Method117F68`, `Method117FE8`) that -114 cannot give. No parked function gets worse.
-- **Still open: the `andi`.** 13 unmatched functions have it right after the load and no function of the game has the `move`. GCC merges the
-  load and the extension in `regmove`; with only that step disabled in a local copy of -114 all the functions still matched, so none
-  needs it. Of the stock builds only -273a leaves the `andi`. Not an option: every option named in the compiler was tried alone, and in
-  pairs those that change the code; only `-fno-expensive-optimizations` gives it, and it breaks 161 functions with -107 (180 with -114).
-  Some 30 ways to write the increment do not give it either. The retail build may be one more revision near -107.
-- A `volatile` field also gives the `andi`. Do not use it: the counters are ordinary ones. `0x001273D8`, `0x00182100`, `0x00127438` and
-  `ActionDesc_ParseXML` match with -273a as they are written.
+- **The `andi` (closed 2026-12-16): the retail compiler has no `leasi`.** In `arr[n++]` with a `u8` or `u16` counter the game keeps the
+  zero extension after the load; every 2.95.3 build turns it into a `move`. The pass `regmove` removes the extension when it finds the
+  increment of the same register, and it only recognizes that increment through `leasi`, an instruction pattern that SN added in
+  2.95.2-274. Proof: with only that pattern disabled in a local copy of -107 (never in the repository) all 4,429 functions still matched,
+  and of 325 parked functions measured exactly the four with the `andi` changed, three of them to a match. So the retail build is a
+  2.95.3 without `leasi`, and none of the public ones is.
+- **What we do about it:** the 16 KB blocks that hold such code (`0x00124000`, `0x00160000`, `0x00180000`, `0x001B4000`; `NO_LEASI_BLOCKS` in
+  `tools/verify.py`) are built with `ee-gcc2.95.2-273a -frtti`, which has no `leasi` and gives the same code for everything else in them.
+  It is a substitute for a build we do not have, not a sign that the game used two compilers. If a new function shows the `andi`, add
+  its block to the list and run `check_all.py`.
+- A `volatile` field also gives the `andi`. Do not use it: the counters are ordinary ones.
 - To test a snippet: `scratch_cc.py w.cpp --compiler ee-gcc2.95.3-107 --vs ADDR` (`--cflag=-frtti` for classes with -273a).
 
 ## Assembler
@@ -588,6 +592,44 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   (`SetPadFlags154E00`).
 - **`memcpy(dst, src, sizeof(array))` with the real array types** gives the `ldl`/`ldr` blocks with their `lwl` and `lb` tails, and
   from 64 bytes the loop with the alignment test (the saved game functions of `GameCtx` and `Tricks`).
+
+## Addresses moved out of a loop (2026-12-16)
+
+A parser loop calls `f(parser, "key", buf)` many times. GCC moves the high half (`lui`) of some strings in front of the loop, and
+which ones depends on the source. `loop.c` moves an address while
+
+    threshold * savings * life >= instructions in the loop
+
+and the threshold drops by 3 with each one moved. `life` counts the instructions between the first and the last use of the register,
+also those that later passes delete, and the notes. So:
+
+- **A string that goes through an inline function lives longer** (4 or 5 instead of 3), and more of them are moved. If the game has more
+  `lui` in front of the loop than ours, pass the buffer through a small string class (`UnkString80` in `game/Parser.h`, with
+  `operator char *()` and `operator==`) and the call through a `static inline` (`NextKeyword`). `ParseAISound161AE8`, `func_00161F38` and
+  `ParseObjDef126760` need both.
+- When the saved registers run out, the first addresses moved are spilled and come back as a `lui $v0` before each use. That looks like
+  an address that never left the loop, but the order of the others shows it.
+- `scratch_cc.py FILE --cflag=-dL` leaves the decisions in `build/scratch/<name>.ii.loop`.
+
+## Patterns from the object, sound and suspension code (2026-12-16)
+
+- **`do { } while (0)` is a barrier for the scheduler.** It leaves a loop note at its end, and the next instruction waits for everything
+  before it. It is the right form only when the game has that barrier: in `UnkObjDef::Init` it moved the copies at the end of the block,
+  and the stores in plain order match. Before adding one, try the plain orders of the stores (`store_perms.py`).
+- **Small methods have a copy of their own in the binary and are inlined in the parser.** `ParseObjDef126760` is the inline methods of
+  `UnkObjDef`; their separate copies (`0x00127058..0x00127458`) show the exact order of the stores. Solve the copies first.
+- **Float maximum.** `max.s` is `>?` or a ternary; a compare with branches that evaluates the larger side twice is the macro
+  `#define MAX(a, b) ((a) > (b) ? (a) : (b))` on expressions. GCC spreads the compare over the branches of an inner ternary
+  only when the expression has no calls nor inline functions (`RAY_LENGTH` in `func_00160308`).
+- **Absolute value.** `c.le.s`, `bc1t`, `mov.s`, `neg.s` is `if (x >= 0.0f) r = x; else r = -x;` with a new variable. The ternary gives `abs.s`.
+- **A vector on the stack written through a register that holds its address:** the pointer came out of an inline function
+  (`AddressOf(&v)` in `Block_00160000.cpp`).
+- **`case 0:` and `case 1:` with equal bodies written twice** give another compare tree than `case 0: case 1:`
+  (`UnkConstraintDef::Set`).
+- **"Add an element" functions return the index:** `int i = n++; Elem *e = &arr[i]; ...; return i;` (`0x001B6C60`, `0x001B7720`).
+- **A missing `case` can hide behind identical code.** `ActionDesc_ParseXML` matched 100% without `case 3: break;`: only an entry of the
+  jump table changes, and that is data. `rebuild.py` reports it as "uses data from its own object file that the game's copy doesn't
+  confirm". Compare the table with `dump_data.py` and the keyword table of the parser.
 
 ## Permuter sweep patterns (2026-12-15)
 

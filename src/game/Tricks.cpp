@@ -715,22 +715,6 @@ void func_00125F70()
     }
 }
 
-#ifdef NON_MATCHING
-// Stack frame is 0x170 vs 0x160 because GCC CSEs ".ddf" and ".ps2" into $s registers.
-// 0x00125FA8
-void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3)
-{
-    if (data_0025DC60 == 0)
-        return;
-    char buf[256];
-    if (strstr(arg1, ".ddf") != 0)
-        StrCat3_1B92F8(buf, arg1, ".ps2", ".ps2");
-    else
-        StrCat3_1B92F8(buf, arg1, ".ps2", ".ddf");
-    func_001834A0(data_0025DC60, arg0, buf, arg2, arg3);
-}
-#endif
-
 // 0x00125FA8
 void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3)
 {

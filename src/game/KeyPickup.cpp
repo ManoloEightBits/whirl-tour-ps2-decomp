@@ -354,7 +354,7 @@ Pickup::Pickup(const Vec3f *pos, UnkObjDef *objDef, PickupDef *def)
     {
         CopyVec3(&mPos50, pos);
     } while (0);
-    mField5C = objDef->field_0x3C;
+    mField5C = objDef->mRadius3C;
     mCallback68 = 0;
     mCallbackArg6C = 0;
     mDef70 = def;

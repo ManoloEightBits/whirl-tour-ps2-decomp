@@ -3,6 +3,7 @@
 
 #include "common/types.h"
 #include "game/EnvObj.h"
+#include "game/ObjDef.h"
 #include "game/Parser.h"
 #include "game/Player.h"
 #include "game/SoundEffect.h"
@@ -10,12 +11,8 @@
 // Whirl Tour: EnvObj, Pickup and its 10 subclasses (all RTTI class names).
 // Note: in EnvObj, the vtable pointer is at offset +0x7C (after 0x7C bytes of non-polymorphic
 // base data), as proven by every Pickup constructor and destructor storing the vtable at 0x7C($this).
-// Object definition passed to Pickup's constructor (a pickup type's own one, or FindPickupDef("objkey")).
-struct UnkObjDef
-{
-    char pad_0x00[0x3C];
-    f32 field_0x3C; // copied to EnvObj::mField5C
-};
+// UnkObjDef (game/ObjDef.h) is the object definition passed to Pickup's constructor (a pickup type's own one, or
+// FindPickupDef("objkey")).
 
 struct PickupSpawnInfo
 {

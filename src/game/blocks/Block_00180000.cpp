@@ -546,8 +546,6 @@ void func_00181800(f32 x, f32 y, f32 z, f32 r, f32 segs)
     glEnd();
 }
 
-#ifdef NON_MATCHING
-// 0x00181D50: 2 of 219 words differ — daddu $a0, $v1, $zero vs andi $a0, $v1, 0xFFFF on u16++.
 int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
 {
     char typeStr[0x100];
@@ -583,8 +581,10 @@ int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
         parser->NextKeyword1C1D28(data_002635B0);
         switch (parser->mToken14)
         {
-        case 2:
+        case 2: // "stage"
             hasStages = 1;
+            break;
+        case 3: // "objects"
             break;
         case 6:
             stage++;
@@ -602,7 +602,7 @@ int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
                     dataVal = (f32)func_0012E848(HashStringCRC32(dataStr));
                 }
                 u32 crc = HashStringCRC32(objName);
-                ActionObjEntry *e = &desc->mObjs2C[desc->mNumObjs28++ & 0xFFFF];
+                ActionObjEntry *e = &desc->mObjs2C[desc->mNumObjs28++];
                 e->mNameCRC00 = crc;
                 e->mCmd04 = cmd;
                 e->mData08 = dataVal;
@@ -622,7 +622,7 @@ int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
             {
                 desc->mCalls2EC[desc->mNumCalls2A].mStage04 = stage;
                 u32 crc = HashStringCRC32(objName);
-                desc->mCalls2EC[desc->mNumCalls2A++ & 0xFFFF].mNameCRC00 = crc;
+                desc->mCalls2EC[desc->mNumCalls2A++].mNameCRC00 = crc;
             }
             else
             {
@@ -654,7 +654,6 @@ int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
     }
     return ok;
 }
-#endif
 
 void UnkObj1820C0::Init1820C0(const char *name, int v)
 {
@@ -1437,9 +1436,6 @@ int func_001833F8(char *arg0, char *arg1)
     return ret;
 }
 
-#ifdef NON_MATCHING
-// 1 of 12 instructions: the index is zero-extended again (andi) after the load. ee-gcc2.95.2-273a does that with this
-// source and -107 and -114 do not (docs/MATCHING.md, "The retail compiler").
 void func_00182100(void *arg0, int arg1, int arg2, int arg3, f32 fparg0)
 {
     struct Elem { int a; int b; f32 c; int d; };
@@ -1449,7 +1445,6 @@ void func_00182100(void *arg0, int arg1, int arg2, int arg3, f32 fparg0)
     e->b = arg3;
     e->c = fparg0;
 }
-#endif
 
 int func_0012CAD0(int);              // 0x0012CAD0
 void *func_001BC9D0(void *, int);    // 0x001BC9D0

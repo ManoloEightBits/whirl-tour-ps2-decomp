@@ -2,6 +2,7 @@
 #define GAME_PARSER_H
 
 #include "common/types.h"
+#include "common/libc.h"
 
 // A keyword of UnkParser::NextKeyword1C1D28's table; the parser sets mToken14 to the matching mId00.
 struct UnkKeyword
@@ -40,5 +41,20 @@ struct UnkParser
     void ParseBool1C38F8(int *out);                  // 0x001C38F8
     int IsValueTrue1C3988();                         // 0x001C3988
 };
+
+// The text buffers of some parsers. The name and the operators are a guess: the functions that use it only show that a buffer goes
+// through an inline function on the way to the calls (docs/MATCHING.md, "Addresses moved out of a loop").
+struct UnkString80
+{
+    char mChars[0x80];
+
+    operator char *() { return mChars; }
+    bool operator==(const char *other) { return strcmp(mChars, other) == 0; }
+};
+
+static inline void NextKeyword(UnkParser *parser, const UnkKeyword *keywords)
+{
+    parser->NextKeyword1C1D28(keywords);
+}
 
 #endif

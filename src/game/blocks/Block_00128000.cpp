@@ -959,7 +959,8 @@ int ParseAnimModel129FD0(UnkParser *arg0, AnimModelDef *arg1, char *arg2)
 
 struct ActionDesc;
 int ActionDesc_ParseXML(ActionDesc *, const char *, UnkParser *); // 0x00181D50
-void func_00126760(void *, char *, UnkParser *); // 0x00126760
+struct UnkObjDef;
+void ParseObjDef126760(UnkObjDef *, char *, UnkParser *); // 0x00126760
 void *MemAllocAligned1BD558(int, int);             // 0x001BD558
 void func_001BD9A8(int);                           // 0x001BD9A8
 void func_001BDEB0(int, int, void *, int);         // 0x001BDEB0
@@ -987,7 +988,7 @@ void func_0012B9C8(char *arg0, UnkParser *arg1)
             break;
         case 25:
         {
-            func_00126760(sp80, name, arg1);
+            ParseObjDef126760((UnkObjDef *)sp80, name, arg1);
             int crc = HashStringCRC32(name);
             func_001BD9A8(*(int *)(arg0 + 0x94));
             *(int *)(arg0 + 0) += 1;

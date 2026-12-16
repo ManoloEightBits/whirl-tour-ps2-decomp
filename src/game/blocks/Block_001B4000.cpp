@@ -1152,3 +1152,79 @@ void QuatExp1B4D60(Vec4f *q, Vec3f *v)
     q->z = scale * v->z;
     q->w = Cos1B19E8(len);
 }
+
+struct UnkBone1B6C60
+{
+    f32 mFields00[8];
+};
+
+// Adds a bone to the first list of the skeleton, which follows the header, and returns its index.
+int SkelAddBone1B6C60(Skeleton1B7058 *arg0, const UnkBone1B6C60 *arg1)
+{
+    int i = arg0->mCount02++;
+    UnkBone1B6C60 *e = &((UnkBone1B6C60 *)(arg0 + 1))[i];
+    *e = *arg1;
+    return i;
+}
+
+// Adds an element to the second list, which starts after the room for mCount00 elements of the first one.
+int SkelAddElem1B6CC0(Skeleton1B7058 *arg0, const UnkBone1B6C60 *arg1)
+{
+    UnkBone1B6C60 *list = &((UnkBone1B6C60 *)(arg0 + 1))[arg0->mCount00];
+    int i = arg0->mCount05++;
+    UnkBone1B6C60 *e = &list[i];
+    *e = *arg1;
+    return i;
+}
+
+struct UnkVert1B7720
+{
+    f32 mFields00[4];
+};
+
+struct UnkBytes1B77B0
+{
+    u8 mFields00[4];
+};
+
+// The lists of ModelData1B7 (AnimModel.cpp): the room, the number of elements and the elements.
+struct UnkModel1B7720
+{
+    char pad00[0x40];
+    u16 mMax40;                // 0x40
+    u16 mCount42;              // 0x42
+    UnkVert1B7720 *mElems44;   // 0x44
+    u16 mMax48;                // 0x48
+    u16 mCount4A;              // 0x4A
+    void *mElems4C;            // 0x4C
+    u16 mMax50;                // 0x50
+    u16 mCount52;              // 0x52
+    UnkBytes1B77B0 *mElems54;  // 0x54
+    u16 mMax58;                // 0x58
+    u16 mCount5A;              // 0x5A
+    UnkVert1B7720 *mElems5C;   // 0x5C
+};
+
+int ModelAddElem1B7720(UnkModel1B7720 *arg0, const UnkVert1B7720 *arg1)
+{
+    int i = arg0->mCount42++;
+    UnkVert1B7720 *e = &arg0->mElems44[i];
+    *e = *arg1;
+    return i;
+}
+
+int ModelAddElem1B77B0(UnkModel1B7720 *arg0, const UnkBytes1B77B0 *arg1)
+{
+    int i = arg0->mCount52++;
+    UnkBytes1B77B0 *e = &arg0->mElems54[i];
+    *e = *arg1;
+    return i;
+}
+
+int ModelAddElem1B77E0(UnkModel1B7720 *arg0, const UnkVert1B7720 *arg1)
+{
+    int i = arg0->mCount5A++;
+    UnkVert1B7720 *e = &arg0->mElems5C[i];
+    *e = *arg1;
+    return i;
+}

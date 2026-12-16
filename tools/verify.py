@@ -53,6 +53,12 @@ RUNTIME_COMPILER = 'ee-gcc2.9-991111-01'
 # void function that ends in a call keeps `jal` (without exceptions it becomes `j`), and the unwind label
 # after `sd $ra` stops the assembler from moving it into the delay slot of the next `jal`.
 RUNTIME_EH_RANGES = ((0x0022ABF0, 0x0022B348), (0x0022CF58, 0x0022E3A8))
+# The retail compiler is a 2.95.3 build without `leasi`, an instruction pattern that SN added in 2.95.2-274 and that only shows in
+# `arr[n++]` with a u8 or u16 counter: with it the zero extension (andi) after the load becomes a move. No public 2.95.3 build lacks it, so
+# the 16 KB blocks that hold such code are built with 2.95.2-273a, which gives the same code as -107 for everything else in
+# them (docs/MATCHING.md, "The retail compiler").
+NO_LEASI_COMPILER = 'ee-gcc2.95.2-273a'
+NO_LEASI_BLOCKS = (0x00124000, 0x00160000, 0x00180000, 0x001B4000)
 RUNTIME_991111_TOOL_DIR = 'lib/gcc-lib/ee/2.9-ee-991111-01'
 RUNTIME_RANGE = (0x00228F30, 0x00256268)
 ASSEMBLER_COMPILER = 'ee-gcc2.95.2-273a'
@@ -256,7 +262,9 @@ def run_tool(tool_dir, exe, args, cwd=ROOT):
 
 def compiler_for_addr(addr):
     """Compiler directory for code at this address of the game."""
-    return RUNTIME_COMPILER if RUNTIME_RANGE[0] <= addr < RUNTIME_RANGE[1] else COMPILER
+    if RUNTIME_RANGE[0] <= addr < RUNTIME_RANGE[1]:
+        return RUNTIME_COMPILER
+    return NO_LEASI_COMPILER if addr & ~0x3FFF in NO_LEASI_BLOCKS else COMPILER
 
 
 def tool_dir_for(compiler_name):
@@ -276,7 +284,9 @@ def cflags_for_addr(addr):
 
 def cflags_for_compiler(compiler):
     """cc1plus flags that go with a compiler directory, when no address says more."""
-    return RUNTIME_CFLAGS if compiler == RUNTIME_COMPILER else CFLAGS
+    if compiler == RUNTIME_COMPILER:
+        return RUNTIME_CFLAGS
+    return CFLAGS + ['-frtti'] if compiler.startswith('ee-gcc2.95.2') else CFLAGS  # off by default before 2.95.3
 
 
 def block_addr(source):

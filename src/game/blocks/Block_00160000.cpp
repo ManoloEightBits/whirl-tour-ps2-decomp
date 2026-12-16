@@ -21,12 +21,73 @@ void func_0016FCC8(void *, int);   // 0x0016FCC8
 void EnvObjCleanup14FB70(EnvObj *); // 0x0014FB70
 void MemFree1BD978(void *);        // 0x001BD978
 
+// The result of func_0016F9A0: the normal at the point the ray hits and the distance to it.
+struct UnkRes161758
+{
+    int mField00;
+    Vec3f mNormal04;
+    f32 mDist10;
+};
+
+struct UnkParams160308
+{
+    char pad00[0x18];
+    f32 mLength18[3];              // 0x18: length of each ray at full speed
+    f32 mOffset24[3];              // 0x24: distance from the center, along mForward50
+    int mField30;
+    f32 mHeight34;                 // 0x34
+    f32 mField38;                  // 0x38
+};
+
+struct UnkModel160308
+{
+    char pad00[0x3C];
+    f32 mHeight3C;                 // 0x3C
+};
+
+struct UnkCore160308
+{
+    char pad00[0xB0];
+    Vec3f mSpeedB0;                // 0xB0
+};
+
+struct UnkPhysics160308
+{
+    char pad00[0x24];
+    UnkCore160308 *mCore24;        // 0x24
+};
+
+// The object at +0x1E0 of AI_Boss, the same one as UnkObj1618D0: it stands on three rays (func_00160308).
 struct UnkObj161708
 {
-    char field_0x0[0xF4];
-    void *mFieldF4;                // 0xF4
+    char pad00[8];
+    UnkModel160308 *mModel08;      // 0x08
+    char pad0C[0xC];
+    UnkParams160308 *mParams18;    // 0x18
+    int mFlags1C;                  // 0x1C: bits 0 to 2, the rays that touch the ground
+    char pad20[6];
+    u8 mCount26;                   // 0x26: chooses the ray of this update
+    char pad27[5];
+    f32 mField2C;                  // 0x2C: the speed that gives the full length
+    f32 mForce30[3];               // 0x30
+    char pad3C[0x14];
+    Vec3f mForward50;              // 0x50
+    char pad5C[0x14];
+    Vec3f mField70;                // 0x70
+    char pad7C[4];
+    Vec3f mPos80;                  // 0x80
+    char pad8C[0x28];
+    Vec3f mDirB4[3];               // 0xB4
+    f32 mRatioD8[3];               // 0xD8
+    f32 mLengthE4[3];              // 0xE4
+    f32 mScaleF0;                  // 0xF0
+    void *mFieldF4;                // 0xF4: the ray and its result (UnkRes161758)
     void *mPhysicsF8;              // 0xF8
+    int mFieldFC;
+    UnkPhysics160308 *mField100;   // 0x100
 
+    UnkRes161758 *Result() { return (UnkRes161758 *)mFieldF4; }
+    f32 Height() { return mModel08->mHeight3C; }
     void Destroy161708();          // 0x00161708
 };
 
@@ -61,28 +122,41 @@ struct UnkObj161A88
     f32 mField38;
 };
 
+// The sounds of a character. mField0C to mField16 count the elements of the lists (see ParseAISound161AE8).
 struct UnkObj161EE8
 {
-    f32 mField00;
-    f32 mField04;
-    int mField08;
-    u8 mField0C;
-    u8 mField0D;
-    u8 mField0E;
-    u8 mField0F;
-    u8 mField10;
-    u8 mField11;
-    u8 mField12;
-    u8 mField13;
-    u8 mField14;
-    u8 mField15;
-    u8 mField16;
+    f32 mField00;            // 0x00: "radiusvoice"
+    f32 mField04;            // 0x04: "radiuseffect"
+    f32 mField08;            // 0x08: "funprobability"
+    u8 mField0C;             // 0x0C: praise
+    u8 mField0D;             // 0x0D: taunt
+    u8 mField0E;             // 0x0E: idle
+    u8 mField0F;             // 0x0F: hit
+    u8 mField10;             // 0x10: die
+    u8 mField11;             // 0x11: fun
+    u8 mField12;             // 0x12: walk
+    u8 mField13;             // 0x13: run
+    u8 mField14;             // 0x14: attackspeech
+    u8 mField15;             // 0x15: attackeffect
+    u8 mField16;             // 0x16: attackexp
+    char pad17[5];
+    u32 mPraise1C[5];        // 0x1C
+    u32 mTaunt30[5];         // 0x30
+    u32 mIdle44[5];          // 0x44
+    u32 mHit58[5];           // 0x58
+    u32 mFun6C[2];           // 0x6C
+    u32 mDie74[5];           // 0x74
+    u32 mAttackSpeech88[5];  // 0x88
+    u32 mAttackEffect9C[2];  // 0x9C
+    u32 mAttackExpA4[2];     // 0xA4
+    u32 mWalkAC[3];          // 0xAC
+    u32 mRunB8[1];           // 0xB8
 };
 
 struct UnkObj163840
 {
     char mName00[0x80];
-    unsigned int mNumModels80;
+    int mNumModels80;
     int mModelCRCs84[0x14];
     f32 mAnimDeltaD4;
     int mNumberD8;
@@ -94,7 +168,7 @@ struct UnkObj163840
     f32 mRepelF0;
     f32 mMaxVelF4;
     f32 mMaxYVelF8;
-    int mRandomFC;
+    f32 mRandomFC;
 };
 
 struct UnkObj163918
@@ -125,16 +199,7 @@ void func_00162400(UnkObj163918 *);
 
 void func_001625C8(UnkObj163918 *);
 
-struct UnkRes161758
-{
-    int mField00;
-    f32 mField04;
-    f32 mField08;
-    f32 mField0C;
-    f32 mField10;
-};
-
-int func_0016F9A0(void *, Vec3f *, f32);
+int func_0016F9A0(void *ray, Vec3f *start, Vec3f *dir, f32 length);
 
 struct UnkObj1621F8
 {
@@ -184,10 +249,6 @@ void func_00126620(int, void *, void (*)(void), int);
 
 extern "C" int ReadInt1C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *);
 
-extern "C" int strcmp(const char *, const char *);
-
-extern "C" char *strcpy(char *, const char *);
-
 u32 HashStringCRC32(const char *);
 
 extern UnkKeyword data_00262450[];
@@ -203,26 +264,123 @@ void UnkObj161708::Destroy161708()
     MemFree1BD978(this);
 }
 
-#ifdef NON_MATCHING
-// 19/38 diffs: stack layout / float arg handling
-f32 func_00161758(UnkObj161708 *arg0, Vec3f *arg1, Vec3f *arg2, f32 arg3, f32 arg4)
+static inline void CopyVec3(Vec3f *dst, const Vec3f *src)
 {
-    Vec3f tmp;
-    tmp.x = arg2->x;
-    tmp.y = arg2->y + arg3;
-    tmp.z = arg2->z;
-    f32 ret = -1.0f;
-    if (func_0016F9A0(arg0->mFieldF4, &tmp, arg4) != 0)
-    {
-        UnkRes161758 *r = (UnkRes161758 *)arg0->mFieldF4;
-        arg1->x = r->mField04;
-        arg1->y = r->mField08;
-        arg1->z = r->mField0C;
-        ret = ((UnkRes161758 *)arg0->mFieldF4)->mField10;
-    }
-    return ret;
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
 }
-#endif
+
+// The address of a vector, through a function: the compiler then keeps it in a register.
+static inline Vec3f *AddressOf(Vec3f *v)
+{
+    return v;
+}
+// Casts a ray from dy above `start`. Returns the distance to the hit and its normal, or -1.
+static inline f32 CastRay(UnkObj161708 *arg0, Vec3f *normal, Vec3f *dir, const Vec3f *start, f32 dy, f32 length)
+{
+    Vec3f from;
+    CopyVec3(AddressOf(&from), start);
+    from.y += dy;
+    f32 dist = -1.0f;
+    if (func_0016F9A0(arg0->mFieldF4, &from, dir, length))
+    {
+        CopyVec3(normal, &arg0->Result()->mNormal04);
+        dist = arg0->Result()->mDist10;
+    }
+    return dist;
+}
+
+static inline void AddScaled(Vec3f *dst, const Vec3f *a, const Vec3f *b, f32 s)
+{
+    f32 x = a->x + s * b->x;
+    f32 y = a->y + s * b->y;
+    f32 z = a->z + s * b->z;
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+}
+
+extern "C" f32 sqrtf(f32);
+
+// Macros and not inline functions: the game evaluates the speed and the length of the ray twice.
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define SPEED_XZ(v) sqrtf((v).x * (v).x + (v).z * (v).z)
+#define SPEED_RATIO(o) (SPEED_XZ((o)->mField100->mCore24->mSpeedB0) / (o)->mField2C)
+#define RAY_LENGTH(o, i) (SPEED_RATIO(o) > 0.25f ? (o)->mParams18->mLength18[i] * SPEED_RATIO(o) : (o)->mParams18->mLength18[i] * 0.25f)
+
+// Tests one of the three rays of the object on each call. Its length grows with the speed; the part that is under the ground
+// gives the ratio and, with the side the ground faces, the force of that ray.
+void func_00160308(UnkObj161708 *arg0)
+{
+    Vec3f normal;
+    Vec3f start;
+    int i = 2 - arg0->mCount26++ % 3;
+    AddScaled(&start, &arg0->mPos80, &arg0->mForward50, arg0->mParams18->mOffset24[i]);
+    arg0->mLengthE4[i] = MAX(RAY_LENGTH(arg0, i), arg0->mModel08->mHeight3C + 0.25f);
+    arg0->mLengthE4[i] *= arg0->mScaleF0;
+    f32 dist = CastRay(arg0, &normal, &arg0->mDirB4[i], &start, arg0->mParams18->mHeight34 - arg0->Height(), arg0->mLengthE4[i]);
+    if (dist != -1.0f)
+    {
+        if (normal.y > 0.1f)
+        {
+            arg0->mFlags1C &= ~(1 << i);
+            arg0->mFlags1C |= 0x10;
+        }
+        else
+        {
+            normal.y = 0.0f;
+            arg0->mFlags1C |= 1 << i;
+            arg0->mRatioD8[i] = arg0->mForce30[i] =
+                (arg0->mLengthE4[i] - (dist - arg0->mLengthE4[i] * arg0->mParams18->mField38 >? 0.0f)) / arg0->mLengthE4[i];
+            switch (i)
+            {
+            case 0:
+            {
+                f32 side = normal.x * arg0->mField70.x + normal.z * arg0->mField70.z;
+                f32 force;
+                if (side >= 0.0f)
+                    force = side;
+                else
+                    force = -side;
+                if (arg0->mForward50.x * normal.x + arg0->mForward50.z * normal.z < 0.0f)
+                {
+                    if (!(arg0->mFlags1C & 0x40))
+                        arg0->mForce30[0] *= -force;
+                    else
+                        arg0->mForce30[0] *= force;
+                }
+                else
+                {
+                    if (!(arg0->mFlags1C & 0x80))
+                        arg0->mForce30[0] *= force;
+                    else
+                        arg0->mForce30[0] *= -force;
+                }
+                break;
+            }
+            case 1:
+                arg0->mForce30[1] *= normal.x * arg0->mField70.x + normal.z * arg0->mField70.z;
+                break;
+            case 2:
+                arg0->mForce30[2] *= -(normal.x * arg0->mField70.x + normal.z * arg0->mField70.z);
+                break;
+            }
+        }
+    }
+    else
+    {
+        arg0->mFlags1C &= ~(1 << i);
+        arg0->mForce30[i] = 0.0f;
+        arg0->mRatioD8[i] = 1.0f;
+    }
+}
+
+// The ray test of func_00160308 as a function of its own.
+f32 func_00161758(UnkObj161708 *arg0, Vec3f *normal, Vec3f *dir, const Vec3f *start, f32 dy, f32 length)
+{
+    return CastRay(arg0, normal, dir, start, dy, length);
+}
 
 void UnkObj1618D0::SetField2C(f32 v)
 {
@@ -283,29 +441,27 @@ void func_00161EE8(UnkObj161EE8 *arg0)
     do { arg0->mField12 = 0; } while (0);
 }
 
-#ifdef NON_MATCHING
-// 159/178 diffs: stack frame / switch / loop layout
-void func_00161F38(UnkParser *arg0, UnkObj163840 *arg1, const char *arg2)
+void func_00161F38(UnkParser *arg0, UnkObj163840 *arg1, char *arg2)
 {
-    char buf[0x80];
+    UnkString80 buf;
     f32 mindist;
     arg1->mNumberD8 = 1;
     arg1->mNumModels80 = 0;
-    arg1->mRandomFC = 0;
+    arg1->mRandomFC = 0.0f;
     arg1->mAttractE4 = 0.05f;
     arg1->mVelAttractE8 = 0.01f;
     arg1->mMinDistSqEC = 25.0f;
     arg1->mRepelF0 = 5.0f;
     arg1->mBoxPushE0 = 4.0f;
-    arg1->mMaxYVelF8 = 20.0f;
     arg1->mMaxVelF4 = 20.0f;
-    arg0->ReadString1C2C78("name", buf);
+    arg1->mMaxYVelF8 = 20.0f;
+    arg0->ReadString1C2C78("name", arg2);
     ReadInt1C2D90__9UnkParserPCcPUc(arg0, "number", (u8 *)&arg1->mNumberD8);
     arg0->ReadFloat1C3270("animdelta", &arg1->mAnimDeltaD4);
     arg0->ReadString1C2C78("type", buf);
-    if (strcmp(buf, "avoid") == 0)
+    if (buf == "avoid")
         arg1->mTypeDC = 0;
-    else if (strcmp(buf, "random") == 0)
+    else if (buf == "random")
         arg1->mTypeDC = 1;
     else
         arg1->mTypeDC = 1;
@@ -313,19 +469,13 @@ void func_00161F38(UnkParser *arg0, UnkObj163840 *arg1, const char *arg2)
     int done = 0;
     while (arg0->mEof102C == 0 && done == 0)
     {
-        arg0->NextKeyword1C1D28(data_00262450);
-        switch (arg0->mToken14)
+        NextKeyword(arg0, data_00262450);
+        switch ((u32)arg0->mToken14)
         {
-        case 4:
-            done = 1;
-            break;
         case 2:
             arg0->ReadString1C2C78("name", buf);
             if (arg1->mNumModels80 < 0x14)
-            {
-                arg1->mModelCRCs84[arg1->mNumModels80] = HashStringCRC32(buf);
-                arg1->mNumModels80++;
-            }
+                arg1->mModelCRCs84[arg1->mNumModels80++] = HashStringCRC32(buf);
             break;
         case 3:
             arg0->ReadFloat1C3270("attract", &arg1->mAttractE4);
@@ -336,7 +486,10 @@ void func_00161F38(UnkParser *arg0, UnkObj163840 *arg1, const char *arg2)
             arg0->ReadFloat1C3270("maxvel", &arg1->mMaxVelF4);
             arg0->ReadFloat1C3270("boxpush", &arg1->mBoxPushE0);
             arg0->ReadFloat1C3270("maxyvel", &arg1->mMaxYVelF8);
-            arg0->ReadFloat1C3270("random", (f32 *)&arg1->mRandomFC);
+            arg0->ReadFloat1C3270("random", &arg1->mRandomFC);
+            break;
+        case 4:
+            done = 1;
             break;
         default:
             arg0->SkipKeyword1C2C10();
@@ -344,7 +497,8 @@ void func_00161F38(UnkParser *arg0, UnkObj163840 *arg1, const char *arg2)
         }
     }
 }
-#endif
+
+void func_00163918(UnkObj163918 *arg0, UnkObj163840 *arg1);
 
 #ifdef NON_MATCHING
 // 51/54 diffs: Vec3f lwc1/swc1 copy and register allocation
@@ -412,7 +566,7 @@ void func_00163840(UnkObj163840 *arg0)
     arg0->mBoxPushE0 = 4.0f;
     arg0->mMaxVelF4 = 20.0f;
     arg0->mMaxYVelF8 = 20.0f;
-    arg0->mRandomFC = 0;
+    arg0->mRandomFC = 0.0f;
 }
 
 void func_001638A8(UnkObj163918 *arg0, int arg1)
@@ -463,4 +617,67 @@ void func_00163698(); // 0x00163698
 void func_00163A30()
 {
     func_00163698();
+}
+
+extern UnkKeyword data_00262438[]; // "sound", "/aisound"
+
+// Reads a float into *out if the key is there.
+static inline void ReadFloatTo161AE8(UnkParser *parser, const char *key, f32 *out)
+{
+    f32 v;
+    if (parser->ReadFloat1C3270(key, &v))
+        *out = v;
+}
+
+// Reads the sounds of a character: the radius of its voice and effects, and the sounds of each situation.
+void ParseAISound161AE8(UnkParser *parser, UnkObj161EE8 *arg1, char *name)
+{
+    UnkString80 sfx;
+    UnkString80 type;
+    parser->ReadString1C2C78("name", name);
+    func_00161EE8(arg1);
+    ReadFloatTo161AE8(parser, "radiusvoice", &arg1->mField00);
+    ReadFloatTo161AE8(parser, "radiuseffect", &arg1->mField04);
+    ReadFloatTo161AE8(parser, "funprobability", &arg1->mField08);
+    int done = 0;
+    while (parser->mEof102C == 0 && !done)
+    {
+        NextKeyword(parser, data_00262438);
+        switch (parser->mToken14)
+        {
+        case 0:
+            if (parser->ReadString1C2C78("type", type) && parser->ReadString1C2C78("sfx", sfx))
+            {
+                if (type == "praise")
+                    arg1->mPraise1C[arg1->mField0C++] = HashStringCRC32(sfx);
+                else if (type == "taunt")
+                    arg1->mTaunt30[arg1->mField0D++] = HashStringCRC32(sfx);
+                else if (type == "idle")
+                    arg1->mIdle44[arg1->mField0E++] = HashStringCRC32(sfx);
+                else if (type == "hit")
+                    arg1->mHit58[arg1->mField0F++] = HashStringCRC32(sfx);
+                else if (type == "die")
+                    arg1->mDie74[arg1->mField10++] = HashStringCRC32(sfx);
+                else if (type == "fun")
+                    arg1->mFun6C[arg1->mField11++] = HashStringCRC32(sfx);
+                else if (type == "attackspeech")
+                    arg1->mAttackSpeech88[arg1->mField14++] = HashStringCRC32(sfx);
+                else if (type == "attackeffect")
+                    arg1->mAttackEffect9C[arg1->mField15++] = HashStringCRC32(sfx);
+                else if (type == "attackexp")
+                    arg1->mAttackExpA4[arg1->mField16++] = HashStringCRC32(sfx);
+                else if (type == "walk")
+                    arg1->mWalkAC[arg1->mField12++] = HashStringCRC32(sfx);
+                else if (type == "run")
+                    arg1->mRunB8[arg1->mField13++] = HashStringCRC32(sfx);
+            }
+            break;
+        case 1:
+            done = 1;
+            break;
+        default:
+            parser->SkipKeyword1C2C10();
+            break;
+        }
+    }
 }

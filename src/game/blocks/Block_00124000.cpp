@@ -1,35 +1,13 @@
 #include "common/types.h"
 
 #include "common/libc.h"
+#include "game/ObjDef.h"
+#include "game/Parser.h"
 
 struct PickupDef;
 
 // Functions of 0x00124000..0x00127FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
-
-// UnkObj1272A0 (0x001272A0..0x00127328): no RTTI; its layout is the fields these methods use.
-struct UnkObj1272A0
-{
-    char field_0x0[0x28];
-    int mFlags28;                  // 0x28
-    f32 mField2C;                  // 0x2C
-    char field_0x30[0xC];
-    f32 mField3C;                  // 0x3C
-
-    void AddFlags1272A0(int arg1);   // 0x001272A0
-    void RemoveFlags1272B0(int arg1);   // 0x001272B0
-    void SetField2C(f32 fparg0);   // 0x00127320
-    void SetField3CMin005_127328(f32 fparg0); // 0x00127328
-};
-
-// UnkObj127458 (0x00127458): no RTTI; its layout is the fields these methods use.
-struct UnkObj127458
-{
-    char field_0x0[0x6F];
-    s8 mField6F;              // 0x6F
-
-    void SetField6F(s8 v); // 0x00127458
-};
 
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
@@ -51,15 +29,7 @@ void func_0012D2F0(int, u32, int, void *);         // 0x0012D2F0
 void func_0012D398(int);                  // 0x0012D398
 struct UnkObj182F88;
 
-extern int data_0025DC68;
-
-struct UnkObj127048
-{
-    int mField0; // 0x00
-    int mField4; // 0x04
-
-    void SetFields4_0(int a, int b); // 0x00127048
-};
+extern const char *data_0025DC68[]; // names of the kinds of ground: "stone", "conc", "concg", "metalh", ...
 
 struct UnkObj12D0F0
 {
@@ -74,25 +44,6 @@ struct UnkObj183480
     int GetField8(); // 0x00183578
 };
 
-// Synthesized from m2c (0x00127310)
-struct UnkObj127310
-{
-    char pad00[0x30];
-    f32 mField30; // 0x30
-    f32 mField34; // 0x34
-    void SetFields30And34_127310(f32 fparg0, f32 fparg1);
-};
-
-struct UnkObj1272C8
-{
-    char pad00[0x38];
-    f32 mField38; // 0x38
-    char pad3C[0x4];
-    Vec3f mVec40; // 0x40
-    Vec3f mVec4C; // 0x4C
-    Vec3f mVec58; // 0x58
-};
-
 int func_00183018(int, int, int, int, int); // 0x00183018
 
 // NON_MATCHING 8/13: the game copies `a` into $t0 (the fifth argument) first, before the other moves; ours does it
@@ -101,30 +52,6 @@ int func_00183018(int, int, int, int, int); // 0x00183018
 extern int data_0025DC60;
 
 int func_00182E98(int, int, int, int, int);
-
-struct UnkObj127270
-{
-    char pad00[0xF4];
-    u8 mFieldF4;
-    char padF5[3];
-    char mBufF8[1];
-};
-
-struct UnkEntry1273D8
-{
-    int mField0;
-    int mField4;
-    int mField8;
-    int mFieldC;
-};
-
-struct UnkObj1273D8
-{
-    char pad00[0x6D];
-    u8 mField6D;
-    char pad6E[0x1A];
-    UnkEntry1273D8 mEntries88[1];
-};
 
 int func_00126068()
 {
@@ -435,137 +362,296 @@ void Action12D398()
     }
 }
 
+char *StrCat151D70(char *, const char *);                              // 0x00151D70
+int func_001AFE38(const char *);                                       // 0x001AFE38
+int func_0016EFC8(const char *);                                       // 0x0016EFC8
+int func_00128780(const char *);                                       // 0x00128780
+int strstr(const char *, const char *);
+int ReadBool1C2860(UnkParser *, const char *, void *);                 // 0x001C2860
+int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
+int ReadFloat4_1C3610(char *, char *, f32 *, f32 *, f32 *, f32 *);     // 0x001C3610
+extern UnkKeyword data_0025DCC8[]; // 0: "objects", 1: "object", 2: "physical", ...
+
+// Reads an "object" block into `def`. `name` gets its name, the class followed by the type.
+void ParseObjDef126760(UnkObjDef *def, char *name, UnkParser *parser)
+{
+    UnkString80 cls;
+    UnkString80 type;
+    UnkString80 text;
+    UnkString80 text2;
+    parser->ReadString1C2C78("class", cls);
+    int done = 0;
+    parser->ReadString1C2C78("type", type);
+    strcpy(name, cls);
+    StrCat151D70(name, type);
+    int classId = func_001AFE38(cls);
+    u32 typeCrc = HashStringCRC32(type);
+    def->Init(name, classId, typeCrc);
+    while (parser->mEof102C == 0 && !done)
+    {
+        NextKeyword(parser, data_0025DCC8);
+        switch (parser->mToken14)
+        {
+        case 2: // "physical"
+        {
+            int isStatic, phantom, ball, manageIntruders, ramp;
+            f32 mass, friction, restitution, velDamp, radius;
+            f32 rotX, rotY, rotZ;
+            f32 inertiaX, inertiaY, inertiaZ, inertiaW;
+            f32 centerX, centerY, centerZ;
+            ReadBool1C2860(parser, "static", &isStatic);
+            ReadBool1C2860(parser, "phantom", &phantom);
+            parser->ReadFloat1C3270("mass", &mass);
+            parser->ReadFloat1C3270("friction", &friction);
+            parser->ReadFloat1C3270("restitution", &restitution);
+            parser->ReadFloat1C3270("veldamp", &velDamp);
+            ReadFloat3_1C34C8(parser, "rotdamp", &rotX, &rotY, &rotZ);
+            ReadFloat4_1C3610((char *)parser, "inertia", &inertiaX, &inertiaY, &inertiaZ, &inertiaW);
+            ReadBool1C2860(parser, "ball", &ball);
+            parser->ReadFloat1C3270("radius", &radius);
+            ReadBool1C2860(parser, "manageintruders", &manageIntruders);
+            ReadBool1C2860(parser, "ramp", &ramp);
+            int hasCenter = ReadFloat3_1C34C8(parser, "masscenter", &centerX, &centerY, &centerZ);
+            int flags = ball ? UnkObjDef::ACTIVE | UnkObjDef::BALL : UnkObjDef::ACTIVE;
+            flags |= isStatic != 0;
+            if (phantom)
+                flags |= UnkObjDef::PHANTOM;
+            if (inertiaW != 0.0f)
+                flags |= UnkObjDef::INERTIA_FLAG;
+            if (manageIntruders)
+                flags |= UnkObjDef::MANAGE_INTRUDERS;
+            if (hasCenter)
+                flags |= UnkObjDef::MASS_CENTER;
+            if (ramp)
+                flags |= UnkObjDef::RAMP;
+            def->mFlags28 = flags;
+            def->SetDamping(velDamp, rotX, rotY, rotZ);
+            def->SetInertia(inertiaX, inertiaY, inertiaZ);
+            def->SetMassCenter(centerX, centerY, centerZ);
+            def->SetFriction(friction, restitution);
+            def->SetMass(mass);
+            def->SetRadius(radius);
+            break;
+        }
+        case 4: // "constraint"
+        {
+            f32 stiffness;
+            parser->ReadString1C2C78("type", text);
+            parser->ReadFloat1C3270("stiffness", &stiffness);
+            if (strstr(text, "hinge") == (int)text.mChars)
+            {
+                f32 x, y, z;
+                ReadFloat3_1C34C8(parser, "axis", &x, &y, &z);
+                Vec3f axis;
+                axis.x = x;
+                axis.y = y;
+                axis.z = z;
+                def->AddConstraint(UnkConstraintDef::HINGE, stiffness, &axis);
+            }
+            else if (strstr(text, "socket") == (int)text.mChars)
+            {
+                Vec3f axis;
+                axis.x = 0.0f;
+                axis.y = 0.0f;
+                axis.z = 0.0f;
+                def->AddConstraint(UnkConstraintDef::SOCKET, stiffness, &axis);
+            }
+            else if (strstr(text, "spring") == (int)text.mChars)
+            {
+                f32 damping;
+                parser->ReadFloat1C3270("damping", &damping);
+                Vec3f axis;
+                axis.x = damping;
+                axis.y = 0.0f;
+                axis.z = 0.0f;
+                def->AddConstraint(UnkConstraintDef::SPRING, stiffness, &axis);
+            }
+            break;
+        }
+        case 5: // "ground"
+        {
+            const char **names = data_0025DC68;
+            u8 ground = 1;
+            parser->ReadString1C2C78("type", text);
+            while (*names)
+            {
+                if (strcmp(text, *names) == 0)
+                {
+                    def->SetGround(ground);
+                    break;
+                }
+                ground++;
+                names++;
+            }
+            break;
+        }
+        case 3: // "visual"
+            parser->ReadString1C2C78("visible", text);
+            def->AddFlags(strcmp(text, "always") ? 0 : UnkObjDef::ALWAYS_VISIBLE);
+            break;
+        case 6: // "collision"
+        {
+            int active;
+            if (ReadBool1C2860(parser, "active", &active))
+            {
+                if (active)
+                    def->AddFlags(UnkObjDef::ACTIVE);
+                else
+                    def->RemoveFlags(UnkObjDef::ACTIVE);
+            }
+            break;
+        }
+        case 7: // "friend"
+            parser->ReadString1C2C78("class", text);
+            def->mFriends64 |= func_0016EFC8(text);
+            break;
+        case 8: // "enemy"
+        {
+            UnkString80 eventOut;
+            UnkString80 action;
+            parser->ReadString1C2C78("class", text);
+            parser->ReadString1C2C78("event", text2);
+            parser->ReadString1C2C78("eventout", eventOut);
+            parser->ReadString1C2C78("action", action);
+            int enemyClass = func_0016EFC8(text);
+            def->mEnemies68 |= enemyClass;
+            if (strlen(text2) || strlen(eventOut) || strlen(action))
+            {
+                int in = strlen(text2) ? func_00128780(text2) : 0;
+                int out = strlen(eventOut) ? func_00128780(eventOut) : 0;
+                def->AddEnemy(enemyClass, in, out, HashStringCRC32(action));
+            }
+            break;
+        }
+        case 9: // "sounds"
+            parser->ReadFloat1C3270("radius", &def->mSoundRadiusF0);
+            def->mSoundRadiusF0 = def->mSoundRadiusF0 >? 1.0f;
+            break;
+        case 10: // "sound"
+        {
+            parser->ReadString1C2C78("class", text);
+            parser->ReadString1C2C78("sfx", text2);
+            int sfxClass = func_0016EFC8(text);
+            UnkSfxDef sfx;
+            sfx.mSfx00 = HashStringCRC32(text2);
+            sfx.mClass04 = sfxClass;
+            def->AddSfx(&sfx);
+            break;
+        }
+        case 11: // "psys"
+        {
+            parser->ReadString1C2C78("name", text);
+            void *psys = FindPickupDef(text);
+            if (psys)
+                def->AddPsys(psys);
+            break;
+        }
+        case 12: // "siblingdesc"
+            parser->ReadString1C2C78("name", text);
+            def->mSiblingCrc70 = HashStringCRC32(text);
+            break;
+        case 13: // "/object"
+            done = 1;
+            break;
+        default:
+            parser->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+
+// The names of the kinds of ground.
 void *func_00127038()
 {
-    return &data_0025DC68;
+    return data_0025DC68;
 }
 
-void UnkObj127048::SetFields4_0(int a, int b)
+void UnkSfxDef::Set127048(int cls, u32 sfx)
 {
-    mField0 = b;
-    mField4 = a;
+    mSfx00 = sfx;
+    mClass04 = cls;
 }
 
-void func_001270C0(char *arg0, const char *arg1, int arg2, int arg3)
+void UnkConstraintDef::Set127058(int type, f32 stiffness, const Vec3f *axis)
 {
-    strncpy(arg0, arg1, 0x1F);
-    *(int *)(arg0 + 0x20) = arg2;
-    *(int *)(arg0 + 0x24) = arg3;
-    *(int *)(arg0 + 0x28) = 5;
-    *(f32 *)(arg0 + 0x2C) = 1.0f;
-    *(f32 *)(arg0 + 0x30) = 0.2f;
-    *(f32 *)(arg0 + 0x34) = 0.2f;
-    *(f32 *)(arg0 + 0x38) = 0.1f;
-    *(f32 *)(arg0 + 0x3C) = 0.05f;
-    *(f32 *)(arg0 + 0xF0) = 1.0f;
-    f32 *p40 = (f32 *)(arg0 + 0x40);
-    *(f32 *)(arg0 + 0x40) = 0.1f;
-    p40[1] = 0.1f;
-    p40[2] = 0.1f;
-    f32 *p4C = (f32 *)(arg0 + 0x4C);
-    *(f32 *)(arg0 + 0x4C) = 1.0f;
-    p4C[1] = 1.0f;
-    p4C[2] = 1.0f;
-    int *p58 = (int *)(arg0 + 0x58);
-    *(int *)(arg0 + 0x58) = 0;
-    p58[1] = 0;
-    p58[2] = 0;
-    do {
-        *(int *)(arg0 + 0x70) = 0;
-        *(int *)(arg0 + 0x64) = 0;
-        *(int *)(arg0 + 0x68) = 0;
-        arg0[0x6C] = 0;
-        arg0[0x6D] = 0;
-        arg0[0x6E] = 0;
-        arg0[0x6F] = 0;
-    } while (0);
-    arg0[0xF4] = 0;
+    Set(type, stiffness, axis);
 }
 
-#ifdef NON_MATCHING
-// 0x00127270: 5/12: the game keeps arg0 in $v0 and loads the count into $v1; ours uses $v1/$v2 (local copies, store order tried).
-void func_00127270(UnkObj127270 *arg0, UnkObj127270 *arg1)
+void UnkObjDef::Init1270C0(const char *name, int cls, u32 type)
 {
-    u8 n = arg1->mFieldF4;
-    arg0->mFieldF4 = n;
-    memcpy(arg0->mBufF8, arg1->mBufF8, n);
-}
-#endif
-
-void UnkObj1272A0::AddFlags1272A0(int arg1)
-{
-    mFlags28 |= arg1;
+    Init(name, cls, type);
 }
 
-void UnkObj1272A0::RemoveFlags1272B0(int arg1)
+// Copies mNumSfxF4 bytes and not that many sounds: a mistake of the game.
+void UnkObjDef::CopySfx127270(const UnkObjDef *other)
 {
-    mFlags28 &= ~arg1;
+    mNumSfxF4 = other->mNumSfxF4;
+    memcpy(mSfxF8, other->mSfxF8, mNumSfxF4);
 }
 
-void func_001272C8(UnkObj1272C8 *arg0, f32 a, f32 x, f32 y, f32 z)
+void UnkObjDef::AddFlags1272A0(int flags)
 {
-    Vec3f *v = &arg0->mVec40;
-    arg0->mField38 = a;
-    arg0->mVec40.x = x;
-    v->y = y;
-    v->z = z;
+    AddFlags(flags);
 }
 
-void func_001272E0(UnkObj1272C8 *arg0, f32 x, f32 y, f32 z)
+void UnkObjDef::RemoveFlags1272B0(int flags)
 {
-    Vec3f *v = &arg0->mVec4C;
-    arg0->mVec4C.x = x;
-    v->y = y;
-    v->z = z;
+    RemoveFlags(flags);
 }
 
-void func_001272F8(UnkObj1272C8 *arg0, f32 x, f32 y, f32 z)
+void UnkObjDef::SetDamping1272C8(f32 vel, f32 x, f32 y, f32 z)
 {
-    Vec3f *v = &arg0->mVec58;
-    arg0->mVec58.x = x;
-    v->y = y;
-    v->z = z;
+    SetDamping(vel, x, y, z);
 }
 
-void UnkObj127310::SetFields30And34_127310(f32 fparg0, f32 fparg1)
+void UnkObjDef::SetInertia1272E0(f32 x, f32 y, f32 z)
 {
-    this->mField30 = fparg0;
-    this->mField34 = fparg1;
+    SetInertia(x, y, z);
 }
 
-void UnkObj1272A0::SetField2C(f32 fparg0)
+void UnkObjDef::SetMassCenter1272F8(f32 x, f32 y, f32 z)
 {
-    mField2C = fparg0;
+    SetMassCenter(x, y, z);
 }
 
-void UnkObj1272A0::SetField3CMin005_127328(f32 fparg0)
+void UnkObjDef::SetFriction127310(f32 friction, f32 restitution)
 {
-    f32 tmp;
-
-    tmp = fparg0;
-    if (tmp < 0.05f)
-    {
-        tmp = 0.05f;
-    }
-    mField3C = tmp;
+    SetFriction(friction, restitution);
 }
 
-#ifdef NON_MATCHING
-// 1 of 12 instructions: the index is zero-extended again (andi) after the load. ee-gcc2.95.2-273a does that with this
-// source and -107 and -114 do not (docs/MATCHING.md, "The retail compiler").
-void func_001273D8(UnkObj1273D8 *arg0, int arg1, int arg2, int arg3, int arg4)
+void UnkObjDef::SetMass127320(f32 mass)
 {
-    UnkEntry1273D8 *e = &arg0->mEntries88[arg0->mField6D++];
-    e->mFieldC = arg4;
-    do { e->mField4 = arg2; } while (0);
-    e->mField8 = arg3;
-    e->mField0 = arg1;
+    SetMass(mass);
 }
-#endif
 
-void UnkObj127458::SetField6F(s8 v)
+void UnkObjDef::SetRadius127328(f32 radius)
 {
-    mField6F = v;
+    SetRadius(radius);
+}
+
+void UnkObjDef::AddConstraint127350(int type, f32 stiffness, const Vec3f *axis)
+{
+    AddConstraint(type, stiffness, axis);
+}
+
+void UnkObjDef::AddEnemy1273D8(int cls, int event, int eventOut, int action)
+{
+    AddEnemy(cls, event, eventOut, action);
+}
+
+void UnkObjDef::AddSfx127408(const UnkSfxDef *sfx)
+{
+    AddSfx(sfx);
+}
+
+void UnkObjDef::AddPsys127438(void *psys)
+{
+    AddPsys(psys);
+}
+
+void UnkObjDef::SetGround127458(s8 ground)
+{
+    SetGround(ground);
 }
 
 extern void *gWorldDb25DD40;
@@ -588,10 +674,9 @@ extern "C" void func_00183A70__FPc();
 extern "C" void func_00183AF8__FPc();
 extern "C" void CleanupWorldDb128678__FiP12UnkObj128678();
 
-void CopyStruct98_1271A8(void *arg0, void *arg1)
+void CopyObjDef1271A8(UnkObjDef *dst, const UnkObjDef *src)
 {
-    struct Unk118 { char data[0x118]; };
-    *(Unk118 *)arg0 = *(Unk118 *)arg1;
+    *dst = *src;
 }
 
 extern int data_0025DC60;
@@ -620,13 +705,6 @@ void func_0012D248(int arg0, int arg1, int arg2, int arg3, int arg4)
     sp[3] = arg4;
     func_001BB250(*(int *)arg0, sp);
 }
-
-struct UnkObj127058
-{
-    int mMode00;
-    f32 mVal04;
-    Vec3f mVec08;
-};
 
 #ifdef NON_MATCHING
 // 46/99 diffs: WorldDb init + RegisterWorld loop scheduling
@@ -694,9 +772,4 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
-void func_00127438(void *arg0, int arg1)
-{
-    ((int *)((char *)arg0 + 0xE8))[(*(u8 *)((char *)arg0 + 0x6E))++] = arg1;
-}
-#endif
+

@@ -11,13 +11,13 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 <!-- progress:begin -->
 | Metric | Matched / Confirmed | Total in `.text` | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **Total `.text` bytes** | **387,368 B** | 1,401,448 B | **27.641%** | `██████░░░░░░░░░░░░░░` |
-| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **353,216 B** | 1,216,304 B | **29.040%** | `██████░░░░░░░░░░░░░░` |
-| **Game logic bytes** (`0x100000..0x1C62CF`) | **248,388 B** | 811,728 B | **30.600%** | `███████░░░░░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **4429** | ~7,125 | **62.161%** | `█████████████░░░░░░░` |
+| **Total `.text` bytes** | **394,360 B** | 1,401,448 B | **28.139%** | `██████░░░░░░░░░░░░░░` |
+| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **360,208 B** | 1,216,304 B | **29.615%** | `██████░░░░░░░░░░░░░░` |
+| **Game logic bytes** (`0x100000..0x1C62CF`) | **255,380 B** | 811,728 B | **31.461%** | `███████░░░░░░░░░░░░░` |
+| **Matched functions (`verify.py`)** | **4447** | ~7,125 | **62.414%** | `█████████████░░░░░░░` |
 | **Confirmed vtable slots (`verify_vtables.py`)** | **533** | ~889 | **59.955%** | `████████████░░░░░░░░` |
 | **Confirmed RTTI classes (`vtables.txt`)** | **138** | 193 | **71.503%** | `███████████████░░░░░` |
-| **Full binary relink (`rebuild.py`)** | **4307 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
+| **Full binary relink (`rebuild.py`)** | **4325 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ### Binary `.text` Map (`0x00100000..0x00256268`)
@@ -39,6 +39,7 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 | **Text objects (`TextObj`)** | `TextObj` (no RTTI) | 28 / 52 | — | `█████░░░░░` **54%** (`0x00198E48..0x0019B800`: create, init, release and draw in `TextObj.cpp`, the rest still in `blocks/Block_00198000.cpp`) |
 | **Player & Scooter (`Player`, `Scooter`)** | `Player`, `Scooter`, `ObjCamera` (no RTTI; names are ours) | 184 / 185 | — | `█████████░` **99%** (Player `0x00122D08..0x00123CCF`, 94 functions including 49 wrappers/getters and the 13 `player_*` collision callbacks, `ObjCamera` `0x0011F8E8..0x0011FA40`, 13 functions, and Scooter `0x0017E0E0..0x0017F8E8`, 74 functions; only `Scooter::ConsumeAdrenaline` is left, in `NON_MATCHING`) |
 | **Animated Model & Clip Helpers (`AnimModel`)** | `AnimModel`, `UnkTable11A8`, `AnimModelDef`, `Skeleton1B6`, `AnimKey1B76`, `ModelData1B7`, `AnimClip1B7`, `AnimPlayer1B8`, `AssetBundle1B9`, `FontPage1BA` (no RTTI) | 142 / ~165 | — | `████████░░` **85%** (`0x0011A198..0x0011AC98`, `0x001B6950..0x001BAA90`) |
+| **Object definitions (`UnkObjDef`)** | `UnkObjDef`, `UnkConstraintDef`, `UnkEnemyDef`, `UnkSfxDef` (no RTTI; `ObjDef.h`) | 20 / 20 | — | `██████████` **100%** (`0x00126760..0x0012745F`: the parser of the "object" blocks of the world scripts and the methods it uses) |
 | **Tricks System (`Tricks`)** | `UnkTrickScores`, `UnkTrickDef`, `UnkTrickSeq`, `UnkTrickState`, `UnkObj125F` (no RTTI) | 58 / 59 | — | `██████████` **98%** (`0x00123CD0..0x00125FF0`: script parsers, score tables, trick lookup and definitions, sequences, the tricks of each character and their saved copy; `ParseTrickList1240F8` in `NON_MATCHING`) |
 | **Motion & Interpolation Controllers** | `MotionCtrl`, `IP_PosCtrl`, `IP_RotCtrl`, `IP_AnimCtrl`, `MBCtrl`, `ScootCtrl` (+ IVP bases `IVP_Controller`, `IVP_Controller_Independent`) | 55 / ~65 | 36 / 42 | `████████░░` **85%** (all vtables confirmed; `IP_PosCtrl`, `MBCtrl` and `ScootCtrl` 100% including constructors and accessors; the simulation step of `MotionCtrl`, `IP_RotCtrl` and `IP_AnimCtrl` left) |
 | **Collision & Event Listeners** | `DD_Event_Listener`, `DD_Collision_Listener`, `Global_Phantom_Listener`, `ScootCL`, `MBCL`, `LunActCL`, `MarActCL`, `AI_PedestrianCL` | 57 / ~67 | 31 / 40 | `█████████░` **85%** (all 8 listeners 100%, `LunActCL`/`MarActCL` constructors and `LunAct`/`MarAct`/`ActBody` accessors matched, and the whole `DD_Event_Listener` TU `0x00116B00..0x00117727`; IVP base classes `IVP_Listener_Object`, `IVP_Listener_Collision` & `IVP_Listener_Phantom` also 100%) |
@@ -67,7 +68,7 @@ unmatched bytes, so getters and wrappers barely move the total.
 ## Technical Findings
 
 - **Target binary:** ELF32 MIPS R5900 (`SLUS_204.89`, entry `0x00100008`), stripped of symbol tables, but compiled **with C++ RTTI enabled**: 212 `__tf*` RTTI functions and 193 virtual function tables (8-byte slots: `{s16 delta, s16 index, void *func}`) are present in `.text` and `.rodata` (`tools/extract_rtti.py`).
-- **Compiler & flags:** SN Systems ProDG `ee-gcc 2.95.3 build 1.07` (`ee-gcc2.95.3-107`) with `-O2 -G0 -fno-exceptions -ffast-math` (RTTI enabled; `-ffast-math` because the game has bare `sqrt.s` and `min.s` where plain `sqrtf()` and `a < b ? a : b` compile to them only with it, and every earlier match is unchanged by it), assembled with `ps2eeas.exe` from the `ee-gcc 2.95.2-273a` package (which inserts a `nop` after `mtc1` before a dependent FP instruction and does not pad short backward loops). The retail assembler, which none of the available packages reproduces, also inserts that `nop` when the next instruction reads the *partner* register of the even/odd FP pair. `tools/verify.py` adds those nops to GCC's output before assembling (see `docs/MATCHING.md`).
+- **Compiler & flags:** SN Systems ProDG `ee-gcc 2.95.3 build 1.07` (`ee-gcc2.95.3-107`; four 16 KB blocks use `ee-gcc2.95.2-273a` in place of the exact retail build, which is not public: see "The retail compiler" in [docs/MATCHING.md](docs/MATCHING.md)) with `-O2 -G0 -fno-exceptions -ffast-math` (RTTI enabled; `-ffast-math` because the game has bare `sqrt.s` and `min.s` where plain `sqrtf()` and `a < b ? a : b` compile to them only with it, and every earlier match is unchanged by it), assembled with `ps2eeas.exe` from the `ee-gcc 2.95.2-273a` package (which inserts a `nop` after `mtc1` before a dependent FP instruction and does not pad short backward loops). The retail assembler, which none of the available packages reproduces, also inserts that `nop` when the next instruction reads the *partner* register of the even/odd FP pair. `tools/verify.py` adds those nops to GCC's output before assembling (see `docs/MATCHING.md`).
 - **Runtime libraries:** the runtime region comes from libraries built with the SDK compiler, `ee-gcc 2.9-ee-991111-01`: `-O2 -G0 -fno-exceptions` without `-ffast-math` (`0x0023AB38` divides by `10.0`), its C++ support library with exceptions on, and all of it assembled with that compiler's GNU `as` (the same function loads its `double` constants from `.rodata`, as GNU `as` expands `li.d`; `ps2eeas` builds them in place).
 - **Register saving convention:** Game and physics code (`0x00100000..0x00228F2F`) saves 128-bit registers (`sq`/`lq`) in function prologues; static runtime libraries (`0x00228F30..0x00256268`) save 64-bit registers (`sd`/`ld`).
 

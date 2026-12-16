@@ -538,7 +538,6 @@ struct Obj1C1CC0
     char mField148;
     char mField149;
 };
-// 0x001C1CC0: 0x001C1CC0: game passes arg2 in $a3 straight from $a2 and stores it in the jal delay slot; ours goes through $t0; char/int/unsigned char param and casts tried
 void func_001C1CC0(Obj1C1CC0 *arg0, int arg1, int arg2)
 {
     if (arg0->mField124 >= 2)
