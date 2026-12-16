@@ -527,12 +527,12 @@ void DestroyScooter171DE0(Scooter *arg0)
 }
 
 extern "C" {
-int GetTrickScore1259C8__Fi(int);
+int func_001259C8__Fi(int);
 void *GetTrickSeq1258F8__Fi(int);
 int func_001850D0__FPvP11UnkTrickSeq(void *, void *);
 int GetTrickSequenceLastStep125910__Fi(int);
 int func_00125968__Fi(int);
-int *GetTrickReverseFs125AE8__Fi(int);
+int *func_00125AE8__Fi(int);
 void func_0011A590__FPv(void *);
 int func_001860F0__Fi(void *);
 void func_00185E20__Fii(void *, int);
@@ -551,7 +551,7 @@ inline s8 findTrick173E60(char *arg0, s8 *arg1, int *arg2)
         s8 t = *var_s0;
         if (t >= 0)
         {
-            if (GetTrickScore1259C8__Fi(t) != 0)
+            if (func_001259C8__Fi(t) != 0)
             {
                 int v1 = 0;
                 if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
@@ -590,7 +590,7 @@ void func_00173E60(void *arg0Void, void *arg1Void)
     s8 var_s4 = findTrick173E60(arg0, (s8 *)(arg0 + 0x3C2), &sp0);
     if (var_s4 >= 0 && (func_00125968__Fi(var_s4) == 3 || func_00125968__Fi(var_s4) == 4))
     {
-        if (GetTrickScore1259C8__Fi(var_s4) != 0)
+        if (func_001259C8__Fi(var_s4) != 0)
         {
             if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
             {
@@ -638,7 +638,7 @@ void func_00173E60(void *arg0Void, void *arg1Void)
         var_a1 = 1;
         *(int *)(arg0 + 0x224) -= 1;
     }
-    if (var_a1 != 0 && GetTrickReverseFs125AE8__Fi(*(int *)(arg0 + 0x210)) != 0)
+    if (var_a1 != 0 && func_00125AE8__Fi(*(int *)(arg0 + 0x210)) != 0)
     {
         if (*(int *)(arg0 + 0x18) & 0x200)
         {
@@ -649,7 +649,7 @@ void func_00173E60(void *arg0Void, void *arg1Void)
             ((AnimModel *)*(void **)(arg0 + 0x1A0))->SetField54(1.0f);
         }
         func_0011A590__FPv(*(void **)(arg0 + 0x1A0));
-        int *p = GetTrickReverseFs125AE8__Fi(*(int *)(arg0 + 0x210));
+        int *p = func_00125AE8__Fi(*(int *)(arg0 + 0x210));
         while (*p != 0)
         {
             func_0011A3E0(*(void **)(arg0 + 0x1A0), *p);

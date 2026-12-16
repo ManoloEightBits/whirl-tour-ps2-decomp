@@ -67,7 +67,7 @@ RUNTIME_ASSEMBLER_DIR = 'ee/bin'
 RUNTIME_ASSEMBLER = 'as'
 RUNTIME_ASFLAGS = ['-G0', '-O2', '-mcpu=5900', '-mabi=eabi', '-EL']  # what its gcc driver passes
 
-BUILD_KEY = (CPPFLAGS + CFLAGS + [ASSEMBLER_COMPILER, ASSEMBLER] + ASFLAGS + ['mtc1-pair-nops']
+BUILD_KEY = (CPPFLAGS + CFLAGS + [ASSEMBLER_COMPILER, ASSEMBLER] + ASFLAGS + ['mtc1-pair-nops', 'mfc1-nops']
              + [RUNTIME_ASSEMBLER] + RUNTIME_ASFLAGS)
 TOOL_TIMEOUT = 120
 JOBS = min(8, os.cpu_count() or 1)
@@ -415,9 +415,42 @@ def mtc1_pair_nops(text):
     return ''.join(out)
 
 
+# After "mfc1 rt,$fN" the retail assembler puts a nop before an instruction that reads rt (GCC leaves the
+# comment "#nop" there); ps2eeas does not. The game and physics code has some 200 of these nops and no mfc1 followed
+# by a reader of its register, except the COP2 moves (qmtc2) of hand-written code. A jump or branch between
+# the two, with the reader in its delay slot, gets none. The runtime's assembler (GNU as) adds none either.
+MFC1_TARGET = re.compile(r'mfc1\s+(\$\w+)\s*,')
+GPR_READS_ALL = re.compile(r'(?:s[bhwdq]|s[wd][lr]|b\w+|mult\w*|div\w*|mt\w+|t\w+)$')
+
+
+def gpr_sources(line):
+    """General registers an assembly instruction reads, as written (destination first in all other forms)."""
+    mnemonic, operands = (line.split('#')[0].split(None, 1) + [''])[:2]
+    regs = re.findall(r'\$(?!f\d)\w+', operands)
+    three = mnemonic.startswith(('mult', 'div')) and len(regs) == 3  # the EE's "mult rd,rs,rt"
+    return set(regs if GPR_READS_ALL.match(mnemonic) and not three else regs[1:])
+
+
+def mfc1_nops(text):
+    """Add the nops the retail assembler puts between mfc1 and a reader of its register."""
+    out, pending = [], None
+    for line in text.splitlines(keepends=True):
+        s = line.strip()
+        if s and not s.startswith('#'):
+            if s.endswith(':'):
+                pending = None
+            elif not s.startswith('.'):
+                if pending is not None and not s.startswith('qmtc2') and pending in gpr_sources(s):
+                    out.append('\tnop\t\t\t# mfc1 delay (verify.mfc1_nops)\n')
+                m = MFC1_TARGET.match(s)
+                pending = m.group(1) if m else None
+        out.append(line)
+    return ''.join(out)
+
+
 def assembler_input(text, compiler):
-    """Compiler output as its assembler must get it: ps2eeas needs mtc1_pair_nops(), GNU as nothing."""
-    return text if compiler == RUNTIME_COMPILER else mtc1_pair_nops(text)
+    """Compiler output as its assembler must get it: ps2eeas needs the nops of mtc1 and mfc1, GNU as nothing."""
+    return text if compiler == RUNTIME_COMPILER else mfc1_nops(mtc1_pair_nops(text))
 
 
 def assemble(compilers_dir, asm, obj, root=ROOT, compiler=COMPILER):

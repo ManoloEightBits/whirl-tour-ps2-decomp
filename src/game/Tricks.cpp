@@ -1,10 +1,12 @@
 #include "common/libc.h"
+#include "common/ftoi.h"
 
 #include "game/Tricks.h"
+#include "game/TrickSave.h"
 
 extern UnkKeyword data_0025DC28[]; // "trickscores", "scoring", "trick", "/trickscores", "tricklist", "/tricklist"
 int ParseTrickSequence124280(const char *sequence);  // 0x00124280: parses a "sequence" string
-extern "C" void func_00124A28(void *, ...);
+void UnlockTrick124A28(UnkTrickState *state, int trick); // 0x00124A28
 
 void *FindPickupDef(const char *);
 
@@ -36,34 +38,40 @@ extern int data_0025D9C8[];
 
 extern int data_0025D9F0[];
 
-extern int data_0025DBD8[];
+extern int *data_0025DBD8[]; // sequences to try for each group of tricks
 
-extern int data_0025DC00[];
+extern int data_0025DC00[];  // and how many
 
 extern void *data_0025DC60;
 
-struct UnkObj125CD8
+void StrCat151D70(char *, const char *);               // 0x00151D70
+int ReadBool1C2860(UnkParser *, const char *, void *); // 0x001C2860
+
+// StrCat151D70 through an inline function: GetTrickSequenceText1244D0 only matches with one. Each argument then takes one
+// instruction less while GCC optimizes the loop, and it moves all twelve string addresses out of it instead of ten.
+static inline void AddText(char *text, const char *more)
 {
-    s8 mSub00[0x4E];            // 0x000
-    s8 mSub4E[0x4E];            // 0x04E
-    s8 mSub9C[0x4E];            // 0x09C
-    s8 mSubEA[0x4E];            // 0x0EA
-    int mField138;              // 0x138
-    int mField13C;              // 0x13C
-    int mField140;              // 0x140
-    int mField144;              // 0x144
-    int mField148;              // 0x148
-    u8 mUnlocked14C[NUM_TRICKS]; // 0x14C
-    char pad19D[3];             // 0x19D
-    UnkTrickList *mList1A0;     // 0x1A0
+    StrCat151D70(text, more);
+}
 
-    ~UnkObj125CD8();            // 0x00125CD8
-};
+// FindTrickByName125880, which the game also has expanded in place in the functions before it.
+static inline int FindTrick(const char *name)
+{
+    int found = -1;
+    int i = 0;
+    do
+    {
+        if (strcmp(GetTrickName125940(i), name) == 0)
+            found = i;
+        i++;
+    } while (found == -1 && i < NUM_TRICKS);
+    return found;
+}
 
-void func_00125D00(UnkObj125CD8 *obj);
+void func_00125D00(UnkTrickState *obj);
 
 // 0x00125CD8
-UnkObj125CD8::~UnkObj125CD8()
+UnkTrickState::~UnkTrickState()
 {
 }
 
@@ -192,6 +200,8 @@ void ParseTrickScores123CD0(UnkParser *parser)
 // and the sequence buffer ($s4), but GCC ties the pointer to $s0 (idx * 4 dies there) instead of
 // $v0. A plain if/else gets the pointer into $v1 and swaps $s4/$s5 (39 differences); a ternary or
 // a value variable compiles to sltu without branches (94 instructions). Case 2 must come first.
+// An inline setter called in each branch leaves only $s4/$s5 swapped (9 differences): `list` then has one reference too
+// many for its priority. Inline wrappers of the readers and of the clearing loop change nothing.
 void ParseTrickList1240F8(UnkParser *p, UnkTrickList *list, char *name)
 {
     for (int i = 0; i < NUM_TRICKS; i++)
@@ -272,16 +282,13 @@ f32 GetSpinMultiplier125608(u32 idx)
     return data_0025A398.mSpinMultipliers14[maxIdx];
 }
 
-#ifdef NON_MATCHING
-// Return-value sign extension (dsll32; dsra32 after mfc1) is emitted in the game for these
-// float-to-int getters/loop, whereas int return omits it and s64 changes caller Scooter.cpp.
 // 0x00125630
 int GetSpinSwitchBonus125630(int idx)
 {
     u32 maxIdx = data_0025A398.mSpinSwitchCount8C - 1;
     if ((u32)idx < maxIdx)
         maxIdx = idx;
-    return (int)data_0025A398.mSpinSwitchBonus90[maxIdx];
+    return FloatToInt(data_0025A398.mSpinSwitchBonus90[maxIdx]);
 }
 
 // 0x00125670
@@ -290,7 +297,7 @@ int GetTrickVariationBonus125670(int idx)
     u32 maxIdx = data_0025A398.mTrickVarCount108 - 1;
     if ((u32)idx < maxIdx)
         maxIdx = idx;
-    return (int)data_0025A398.mTrickVarBonus10C[maxIdx];
+    return FloatToInt(data_0025A398.mTrickVarBonus10C[maxIdx]);
 }
 
 // 0x001256B0
@@ -299,9 +306,8 @@ int GetSickVariationBonus1256B0(int idx)
     u32 maxIdx = data_0025A398.mSickVarCount184 - 1;
     if ((u32)idx < maxIdx)
         maxIdx = idx;
-    return (int)data_0025A398.mSickVarBonus188[maxIdx];
+    return FloatToInt(data_0025A398.mSickVarBonus188[maxIdx]);
 }
-#endif
 
 // 0x001256F0
 f32 GetTrickDegradationMultiplier1256F0(u32 idx)
@@ -314,58 +320,65 @@ f32 GetTrickDegradationMultiplier1256F0(u32 idx)
 
 #ifdef NON_MATCHING
 // 0x00125718
+// Same 40 instructions; 8 are in another order, all in the block before the loop. The game sets the zero that the loop
+// compares with ($f6) before `timer` ($f2) and the score, and loads `mult` in the branch delay slot. Without
+// the barrier (do { } while (0)) the address of data_0025A398 moves up to the start and 36 differ. Tried: the five initial
+// assignments in every useful order with the barrier around each group, an explicit zero, a pointer to the table,
+// while / do-while / for loops.
 int CalcHoldBonus125718(int arg0, f32 arg1)
 {
     f32 total = 0.0f;
-    f32 mult = data_0025A398.mHoldMultiplier280;
-    if (arg1 > 0.0f)
+    f32 timer;
+    do
     {
-        f32 timer = 1.0f;
-        do
+        timer = 0.0f;
+    } while (0);
+    f32 score = arg0;
+    f32 mult = data_0025A398.mHoldMultiplier280;
+    while (arg1 > 0.0f)
+    {
+        arg1 -= data_0025A398.mHoldInterval27C;
+        timer += 1.0f;
+        total += score * mult;
+        if (timer >= data_0025A398.mHoldIncreaseInterval284)
         {
-            arg1 -= data_0025A398.mHoldInterval27C;
-            total += (f32)arg0 * mult;
-            if (timer >= data_0025A398.mHoldIncreaseInterval284)
-            {
-                timer = 0.0f;
-                mult += data_0025A398.mHoldIncreaseMultiplier288;
-            }
-            timer += 1.0f;
-        } while (arg1 > 0.0f);
+            timer = 0.0f;
+            mult += data_0025A398.mHoldIncreaseMultiplier288;
+        }
     }
-    return (int)total;
+    return FloatToInt(total);
 }
+#endif
 
 // 0x001257B8
 int GetHealthBonus1257B8()
 {
-    return (int)data_0025A624;
+    return FloatToInt(data_0025A624);
 }
 
 // 0x001257E0
 int GetAttackScore1257E0()
 {
-    return (int)data_0025A628;
+    return FloatToInt(data_0025A628);
 }
 
 // 0x00125808
 int GetAttackKill125808()
 {
-    return (int)data_0025A62C;
+    return FloatToInt(data_0025A62C);
 }
 
 // 0x00125830
 int GetComboScore125830()
 {
-    return (int)data_0025A630;
+    return FloatToInt(data_0025A630);
 }
 
 // 0x00125858
 int GetComboKill125858()
 {
-    return (int)data_0025A634;
+    return FloatToInt(data_0025A634);
 }
-#endif
 
 // 0x00125880
 int FindTrickByName125880(const char *name)
@@ -410,94 +423,94 @@ int func_00125968(int idx)
 }
 
 // 0x00125998
-int func_00125998(int idx)
+int GetTrickScore125998(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
-        return data_0025ABC0[idx].mField24;
+        return data_0025ABC0[idx].mScore24;
     return 0;
 }
 
 // 0x001259C8
-int GetTrickScore1259C8(int idx)
+int func_001259C8(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
-        return data_0025ABC0[idx].mScore28;
+        return data_0025ABC0[idx].mField28;
     return 0;
 }
 
 // 0x001259F8
-int GetTrickPrev1259F8(int idx)
+int func_001259F8(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
-        return data_0025ABC0[idx].mPrev44;
+        return data_0025ABC0[idx].mField44;
     return 0;
 }
 
 // 0x00125A28
-f32 GetTrickAngleFs125A28(int idx)
+f32 GetTrickAngleBs125A28(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
-        return data_0025ABC0[idx].mAngleFs2C;
+        return data_0025ABC0[idx].mAngleBs2C;
     return 0.0f;
 }
 
 // 0x00125A58
-f32 GetTrickAngleBs125A58(int idx)
+f32 GetTrickAngleFs125A58(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
-        return data_0025ABC0[idx].mAngleBs30;
+        return data_0025ABC0[idx].mAngleFs30;
     return 0.0f;
 }
 
 // 0x00125A88
-int func_00125A88(int idx)
+int GetTrickPrev125A88(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
-        return data_0025ABC0[idx].mField38;
+        return data_0025ABC0[idx].mPrev38;
     return -1;
 }
 
 // 0x00125AB8
-int func_00125AB8(int idx)
+int GetTrickNext125AB8(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
-        return data_0025ABC0[idx].mField34;
+        return data_0025ABC0[idx].mNext34;
     return -1;
 }
 
 // 0x00125AE8
-int GetTrickReverseFs125AE8(int idx)
+int func_00125AE8(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
-        return data_0025ABC0[idx].mReverseFs48;
+        return data_0025ABC0[idx].mField48;
     return 0;
 }
 
 // 0x00125B18
-int GetTrickReverse125B18(int idx)
+int func_00125B18(int idx)
 {
     if ((u32)idx < NUM_TRICKS)
     {
-        if (data_0025ABC0[idx].mReverseBs4C != 0)
-            return data_0025ABC0[idx].mReverseBs4C;
-        return data_0025ABC0[idx].mReverseFs48;
+        if (data_0025ABC0[idx].mField4C != 0)
+            return data_0025ABC0[idx].mField4C;
+        return data_0025ABC0[idx].mField48;
     }
     return 0;
 }
 
 // 0x00125B58
-int func_00125B58(int idx)
+int GetTrickReverseBs125B58(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
-        return data_0025ABC0[idx].mField3C;
+        return data_0025ABC0[idx].mReverseBs3C;
     return 0;
 }
 
 // 0x00125B88
-int GetTrickNext125B88(int idx)
+int GetTrickReverseFs125B88(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
-        return data_0025ABC0[idx].mNext40;
+        return data_0025ABC0[idx].mReverseFs40;
     return 0;
 }
 
@@ -514,7 +527,7 @@ int func_00125BD0(int idx)
 }
 
 // 0x00125BE8
-int func_00125BE8(int idx)
+int *func_00125BE8(int idx)
 {
     return data_0025DBD8[idx];
 }
@@ -525,40 +538,32 @@ int func_00125C00(int idx)
     return data_0025DC00[idx];
 }
 
-#ifdef NON_MATCHING
-// 14 of 47 instructions differ: scheduling of mField138..148 stores and loop address setup.
 // 0x00125C18
-UnkObj125CD8 *InitTrickList125C18(UnkObj125CD8 *obj, const char *name)
+UnkTrickState::UnkTrickState(const char *name)
 {
     if (name == 0)
-        name = "tricklist_default";
-    obj->mList1A0 = (UnkTrickList *)FindPickupDef(name);
-    obj->mField138 = 0;
-    obj->mField13C = 0;
-    obj->mField140 = 0;
-    obj->mField144 = 0;
-    obj->mField148 = 0;
+        mList1A0 = (UnkTrickList *)FindPickupDef("tricklist_default");
+    else
+        mList1A0 = (UnkTrickList *)FindPickupDef(name);
+    mField138 = 0;
+    mField13C = 0;
+    mField140 = 0;
+    mField144 = 0;
+    mField148 = 0;
     for (int i = 0; i < 0x4E; i++)
     {
-        obj->mSub00[i] = -1;
-        obj->mSub4E[i] = -1;
-        obj->mSub9C[i] = -1;
-        obj->mSubEA[i] = -1;
+        mSub00[i] = -1;
+        mSub4E[i] = -1;
+        mSub9C[i] = -1;
+        mSubEA[i] = -1;
     }
-    int i = NUM_TRICKS - 1;
-    u8 *p = &obj->mUnlocked14C[i];
-    do
-    {
-        *p-- = 0;
-        i--;
-    } while (i >= 0);
-    func_00125D00(obj);
-    return obj;
+    for (int i = 0; i < NUM_TRICKS; i++)
+        mUnlocked14C[i] = 0;
+    func_00125D00(this);
 }
-#endif
 
 // 0x00125D00
-void func_00125D00(UnkObj125CD8 *obj)
+void func_00125D00(UnkTrickState *obj)
 {
 {
     obj->mField138 = 0;
@@ -585,16 +590,16 @@ void func_00125D00(UnkObj125CD8 *obj)
         for (i = 0; i < NUM_TRICKS; i++)
         {
             if (obj->mList1A0->mUnlocked000[i] != 0)
-                func_00124A28(obj, i);
+                UnlockTrick124A28(obj, i);
         }
     }
 }
 }
 
 // 0x00125DC0
-void UnkTrickState::Action124A28()
+void UnkTrickState::Action124A28(int trick)
 {
-    func_00124A28(this);
+    UnlockTrick124A28(this, trick);
 }
 
 // 0x00125DE0
@@ -748,5 +753,320 @@ void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3)
         else
             StrCat3_1B92F8(sp0, arg1, "", ".ps2");
         func_001834A0(data_0025DC60, arg0, sp0, arg2, arg3);
+    }
+}
+
+// Copies a character's tricks to a saved game.
+void SaveTricks124D18(UnkTrickState *obj, TrickSave *save)
+{
+    memcpy(save->mSub00, obj->mSub00, sizeof(save->mSub00));
+    memcpy(save->mSub4E, obj->mSub4E, sizeof(save->mSub4E));
+    memcpy(save->mSub9C, obj->mSub9C, sizeof(save->mSub9C));
+    memcpy(save->mSubEA, obj->mSubEA, sizeof(save->mSubEA));
+    memcpy(save->mTricks138, obj->mUnlocked14C, sizeof(save->mTricks138));
+}
+
+// And back.
+void LoadTricks125170(UnkTrickState *obj, TrickSave *save)
+{
+    memcpy(obj->mSub00, save->mSub00, sizeof(save->mSub00));
+    memcpy(obj->mSub4E, save->mSub4E, sizeof(save->mSub4E));
+    memcpy(obj->mSub9C, save->mSub9C, sizeof(save->mSub9C));
+    memcpy(obj->mSubEA, save->mSubEA, sizeof(save->mSubEA));
+    memcpy(obj->mUnlocked14C, save->mTricks138, sizeof(save->mTricks138));
+}
+
+// 0x00124280: the number of the sequence that `text` describes ("ul, s": steps separated by spaces or commas), or -1
+int ParseTrickSequence124280(const char *text)
+{
+    int steps[10];
+    if (text[0] == 0)
+        return -1;
+    for (int i = 0; i < 10; i++)
+        steps[i] = 0;
+    int count = 0;
+    u32 i = 0;
+    int pressed = 0;
+    for (; i <= strlen(text); i++)
+    {
+        switch (text[i])
+        {
+        case 'u':
+            steps[count] |= STEP_UP;
+            pressed = 1;
+            break;
+        case 'd':
+            steps[count] |= STEP_DOWN;
+            pressed = 1;
+            break;
+        case 'l':
+            steps[count] |= STEP_LEFT;
+            pressed = 1;
+            break;
+        case 'r':
+            steps[count] |= STEP_RIGHT;
+            pressed = 1;
+            break;
+        case 'x':
+            steps[count] |= STEP_CROSS;
+            pressed = 1;
+            break;
+        case 'c':
+            steps[count] |= STEP_CIRCLE;
+            pressed = 1;
+            break;
+        case 't':
+            steps[count] |= STEP_TRIANGLE;
+            pressed = 1;
+            break;
+        case 's':
+            steps[count] |= STEP_SQUARE;
+            pressed = 1;
+            break;
+        case ' ':
+        case ',':
+        case 0:
+            if (pressed && count < 10)
+            {
+                count++;
+                pressed = 0;
+            }
+            break;
+        }
+    }
+    if (count == 0)
+        return -1;
+    int found = -1;
+    int seq = 0;
+    do
+    {
+        int same = 1;
+        int *s = GetTrickSeq1258F8(seq)->mSteps00;
+        int n = s[1];
+        for (int i = 0; i < n; i++)
+        {
+            if (s[i + 2] != steps[i])
+            {
+                same = 0;
+                break;
+            }
+        }
+        if (same)
+            found = seq;
+        seq++;
+    } while (found == -1 && seq < NUM_TRICK_SEQUENCES);
+    return found;
+}
+
+// 0x001244D0: the steps of a sequence as text, one button of the font (0x80 and a number) per step
+void GetTrickSequenceText1244D0(char *text, int seq)
+{
+    int count = data_0025C510[seq].mSteps00[1];
+    text[0] = 0;
+    for (int i = 2; i < count + 2; i++)
+    {
+        switch (data_0025C510[seq].mSteps00[i])
+        {
+        case STEP_UP:
+            AddText(text, "\x80\x03");
+            break;
+        case STEP_DOWN:
+            AddText(text, "\x80\x07");
+            break;
+        case STEP_LEFT:
+            AddText(text, "\x80\x01");
+            break;
+        case STEP_RIGHT:
+            AddText(text, "\x80\x05");
+            break;
+        case STEP_UP | STEP_LEFT:
+            AddText(text, "\x80\x02");
+            break;
+        case STEP_UP | STEP_RIGHT:
+            AddText(text, "\x80\x04");
+            break;
+        case STEP_DOWN | STEP_LEFT:
+            AddText(text, "\x80\x08");
+            break;
+        case STEP_DOWN | STEP_RIGHT:
+            AddText(text, "\x80\x06");
+            break;
+        case STEP_SQUARE:
+            AddText(text, "\x80\x0A");
+            break;
+        case STEP_CIRCLE:
+            AddText(text, "\x80\x0C");
+            break;
+        case STEP_TRIANGLE:
+            AddText(text, "\x80\x0B");
+            break;
+        case STEP_CROSS:
+            AddText(text, "\x80\x09");
+            break;
+        }
+    }
+}
+
+// 0x00124750: the tricks script: "trickscores" and "trick" blocks, up to "/trickscores"
+void ParseTricks124750(UnkParser *p)
+{
+    int done = 0;
+    while (p->mEof102C == 0 && !done)
+    {
+        p->NextKeyword1C1D28(data_0025DC28);
+        switch ((u32)p->mToken14)
+        {
+        case 1: // scoring
+            ParseTrickScores123CD0(p);
+            break;
+        case 2: // trick
+        {
+            char name[64];
+            char next[64];
+            char prev[64];
+            int score;
+            f32 angleFs;
+            f32 angleBs;
+            int reverseFs;
+            int reverseBs;
+            p->ReadString1C2C78("name", name);
+            p->ReadInt1C2D90("score", (u8 *)&score);
+            p->ReadFloat1C3270("anglefs", &angleFs);
+            p->ReadFloat1C3270("anglebs", &angleBs);
+            p->ReadString1C2C78("next", next);
+            p->ReadString1C2C78("prev", prev);
+            ReadBool1C2860(p, "reversefs", &reverseFs);
+            ReadBool1C2860(p, "reversebs", &reverseBs);
+            int idx = FindTrick(name);
+            if (idx >= 0)
+            {
+                data_0025ABC0[idx].mScore24 = score;
+                data_0025ABC0[idx].mAngleBs2C = angleBs * 0.017453294f;
+                data_0025ABC0[idx].mAngleFs30 = angleFs * 0.017453294f;
+                data_0025ABC0[idx].mNext34 = FindTrick(next);
+                data_0025ABC0[idx].mPrev38 = FindTrick(prev);
+                data_0025ABC0[idx].mReverseFs40 = reverseFs;
+                data_0025ABC0[idx].mReverseBs3C = reverseBs;
+            }
+            break;
+        }
+        case 0: // trickscores
+            break;
+        case 3: // /trickscores
+            done = 1;
+            break;
+        default:
+            p->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+
+// func_00125968 and func_001259C8, which UnlockTrick124A28 has expanded in place.
+static inline int TrickKind(int idx)
+{
+    if (idx >= 0 && idx < NUM_TRICKS)
+        return data_0025ABC0[idx].mField20;
+    return -1;
+}
+
+static inline int TrickField28(int idx)
+{
+    if (idx >= 0 && idx < NUM_TRICKS)
+        return data_0025ABC0[idx].mField28;
+    return 0;
+}
+
+// The inline call matters: with the access written in place GCC keeps the exit block of the search inside the loop.
+static inline int GroupSequence(int group, int i)
+{
+    return data_0025DBD8[group][i];
+}
+
+// 0x00124A28: gives the character a trick: puts it in the table of its kind, at the sequence that the trick list says
+// (or, if that one is taken, at the first free one of its group), and counts it
+void UnlockTrick124A28(UnkTrickState *state, int trick)
+{
+    if (state->mList1A0 == 0)
+        return;
+    int seq = state->mList1A0->mSequence144[trick];
+    if (seq >= 0)
+    {
+        s8 *table = 0;
+        int group = -1;
+        switch ((u32)TrickKind(trick))
+        {
+        case 0:
+        case 1:
+        case 2:
+            group = TrickField28(trick) ? 7 : 2;
+            table = state->mSub00;
+            break;
+        case 3:
+            group = TrickField28(trick) ? 5 : 0;
+            table = state->mSub4E;
+            break;
+        case 4:
+            group = TrickField28(trick) ? 6 : 1;
+            table = state->mSub4E;
+            break;
+        case 5:
+            group = TrickField28(trick) ? 8 : 3;
+            table = state->mSub9C;
+            break;
+        case 6:
+            group = TrickField28(trick) ? 9 : 4;
+            table = state->mSubEA;
+            break;
+        case 7:
+            break;
+        }
+        if (table != 0)
+        {
+            s8 *slot = &table[seq];
+            if (*slot == -1)
+            {
+                *slot = trick;
+            }
+            else
+            {
+                int placed = 0;
+                for (int i = 0; i < data_0025DC00[group]; i++)
+                {
+                    s8 *other = &table[GroupSequence(group, i)];
+                    if (*other == -1)
+                    {
+                        *other = trick;
+                        placed = 1;
+                        break;
+                    }
+                }
+                if (!placed)
+                    table[seq] = trick;
+            }
+        }
+    }
+    state->mUnlocked14C[trick] = 1;
+    if (TrickField28(trick))
+    {
+        switch (TrickKind(trick))
+        {
+        case 0:
+        case 1:
+            state->mField138++;
+            break;
+        case 5:
+            state->mField13C++;
+            break;
+        case 3:
+            state->mField140++;
+            break;
+        case 4:
+            state->mField144++;
+            break;
+        case 6:
+            state->mField148++;
+            break;
+        }
     }
 }

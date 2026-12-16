@@ -349,7 +349,8 @@ void func_00190DC8(UnkSub190C88 *, const char *, const char *, int); // 0x00190D
 int func_00191578(UnkSub190C88 *, const char *, const char *, const char *); // 0x00191578
 int func_00156300(); // 0x00156300
 int func_00156308(); // 0x00156308
-void func_00156310(void *); // 0x00156310
+struct RecordsSave;
+void SaveRecords156310(RecordsSave *); // 0x00156310
 void ActionSprintf190E18(char *, char *); // 0x00190E18
 void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
 void func_0018B9C0(); // 0x0018B9C0
@@ -422,7 +423,7 @@ UnkObj18B200 *func_0018B200()
         obj->mField540 = s2;
         void *p2 = func_001BD558(s2, 5);
         obj->mField544 = p2;
-        func_00156310(p2);
+        SaveRecords156310((RecordsSave *)p2);
         memset(obj->mField53C, 0, obj->mField538);
         ActionSprintf190E18((char *)obj->mField94, sp0);
         obj->mFieldA0 = 1;

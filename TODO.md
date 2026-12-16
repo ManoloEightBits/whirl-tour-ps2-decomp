@@ -5,15 +5,15 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-16)
 
-- **`.text` matched:** 366,744 / 1,401,448 B (**26.169%**, relink SHA-1 match, 4,233 linked).
-  - Without runtime (`0x100000..0x228F2F`): 332,628 / 1,216,304 B (**27.347%**).
-  - Game (`0x100000..0x1C62CF`): 229,024 / 811,728 B (**28.214%**).
+- **`.text` matched:** 376,748 / 1,401,448 B (**26.883%**, relink SHA-1 match, 4,255 linked).
+  - Without runtime (`0x100000..0x228F2F`): 342,632 / 1,216,304 B (**28.170%**).
+  - Game (`0x100000..0x1C62CF`): 239,028 / 811,728 B (**29.447%**).
   - Physics (`0x1C62D0..0x228F2F`): 103,604 / 404,576 B (**25.608%**).
   - Runtime (`0x228F30..0x256267`): 34,116 / 185,144 B (**18.427%**).
-- **Functions (`verify.py`):** **4,355 / ~7,125 (61.123%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **482** `#ifdef NON_MATCHING` occurrences.
-- **Current `m2c_sweep.py` leftovers (2,478 unmatched functions, `report` of 2026-12-16, without the 19 of `config/sweep_skip.txt`):**
-  - `match` 0, `regs` 26 (2,752 B), `diff` 1,703 (353 @ 0.90–1.00, 713 @ 0.75–0.90, 534 @ 0.50–0.75), `cc-error` 190, `m2c-error` 30, `asm` 529.
+- **Functions (`verify.py`):** **4,377 / ~7,125 (61.432%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **477** `#ifdef NON_MATCHING` occurrences.
+- **Current `m2c_sweep.py` leftovers (2,456 unmatched functions, `report` of 2026-12-16, without the 19 of `config/sweep_skip.txt`):**
+  - `match` 0, `regs` 26 (2,752 B), `diff` 1,683 (353 @ 0.90–1.00, 704 @ 0.75–0.90, 523 @ 0.50–0.75), `cc-error` 188, `m2c-error` 30, `asm` 529.
   - `m2c_ee.py` reads `sqrt.s`, `rsqrt.s`, `max.s`/`min.s` and structure copies since that day: 298 functions left `asm`, 78 of
     them (15,536 B) as `match`, `regs` or `diff` >= 0.90. The rest of `asm` is VU0, MMI, the kernel calls and the FPU accumulator
     (`madd.s`/`madda.s`/`mula.s`, 7 game functions).
@@ -57,11 +57,11 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
    - **0% blocks:** `0x00174000` (17,464 B) and `0x00178000` (17,296 B), between `IP_AnimCtrl` and `Scooter`.
    - **Under 10%:** `0x0013C000` (3%), `0x00138000` (4%), `0x00158000` (5%), `0x00160000` (`MBCL`, 5%),
      `0x00170000` (5%), `0x0010C000` (`AI_Vehicle`, 6%), `0x00100000` (`AI_AttackType`, 8%), `0x00130000` (7%).
-   - **Tricks (`0x00123CD0..0x00125FF0`, `src/game/Tricks.cpp`):** 35/59 matched; `ParseTrickList1240F8` is
-     in `NON_MATCHING` (93/97), plus larger evaluators and 9 `cvt.w.s` + `dsll32`/`dsra32` functions.
-   - **GameCtx (`0x00153C10..0x001566F8`, `GameCtx.cpp`):** ~33 functions left (`GameCtx::GameCtx`,
-     `func_00152610`, `0x00153E10`/`0x00154400` `ldl`/`sdl`, `func_00154E00`, `func_00155DA0`,
-     `0x00156310`/`0x00156478`).
+   - **Done: GameCtx (`0x00153C10..0x001566F8`)**, 115 of 115 functions, and **Tricks (`0x00123CD0..0x00125FF0`)**, 57 of 59:
+     `ParseTrickList1240F8` (93/97) and `CalcHoldBonus125718` (32/40) are in `NON_MATCHING`.
+   - **Functions that convert with `FloatToInt()` (`common/ftoi.h`):** 45 unmatched functions (38,264 B) extend the result of
+     `cvt.w.s` to 64 bits, 20 of them up to 304 bytes (`0x00180E70`, `0x00151578`, `0x00143610`, `0x00143658`,
+     `0x0017F728`, ...). Their drafts have `(s32)` there; `m2c_ee.py` could write `FloatToInt()` instead.
 
 5. **AI vtables (`AI_Agent` and subclasses).**
    - Confirmed by `verify_vtables.py`. `AI_Agent` has `__pure_virtual` in slots 1–7 and its own
@@ -168,9 +168,9 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
   - `Pickup::Pickup` `0x0011B060` (123/144), `Scooter::ConsumeAdrenaline` `0x0017ED28` (5/12),
     `FEMonsterScreen::VirtSlot3` `0x001153B8` (117/131), `FEOptionsScreen::VirtSlot3` `0x0016CED0` (166/186),
     `FEMenu::Draw` `0x0016B4A8` (7/175), `FEScreen::FEScreen` `0x0016E458` (7/85),
-    `FENameSelectScreen::FENameSelectScreen` `0x0016C530` (25/82), `UnlockScooterGlobal` `0x00153C10` (38/55),
+    `FENameSelectScreen::FENameSelectScreen` `0x0016C530` (25/82),
     `glScissor` `0x001A3B18` (2/17), `glRotatef` `0x001A3858` (9/61), `glFrustum` `0x001A3CA0` (52/64),
-    `glClear` `0x001A42F8` (2/30), `glAlphaFunc` `0x001A4950` (7/65), `ActionDesc_ParseXML` `0x00181D50` (2/219).
+    `glClear` `0x001A42F8` (2/30), `glAlphaFunc` `0x001A4950` (3/67), `ActionDesc_ParseXML` `0x00181D50` (2/219).
   - IVP VU0 / scheduling: `0x001F1E40`, `0x001F21A8`, `0x001F45C0`, `0x001F48E0`, `NextToken20CFF0` (20/22),
     `AlignPos1BF370` (10/12), `Matrix3TransposeCopy206868` (6/32), `func_0021B008` (2/40), `func_00201F10` (8/19),
     `func_001EB958`, `func_001D1FA0`, `func_002076D0` (2/57), `func_00224D50` (5/91).

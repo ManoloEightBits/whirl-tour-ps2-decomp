@@ -182,7 +182,7 @@ void func_0017FA90(void *arg0Void, void *arg1Void)
 #endif
 
 extern "C" {
-int GetTrickScore1259C8__Fi(int);
+int func_001259C8__Fi(int);
 void *GetTrickSeq1258F8__Fi(int);
 int func_001850D0__FPvP11UnkTrickSeq(void *, void *);
 int GetTrickSequenceLastStep125910__Fi(int);
@@ -199,7 +199,7 @@ s8 func_0017F3F0(void *arg0Void, s8 *arg1, int *arg2)
         s8 t = *var_s0;
         if (t >= 0)
         {
-            if (GetTrickScore1259C8__Fi(t) != 0)
+            if (func_001259C8__Fi(t) != 0)
             {
                 int v1 = 0;
                 if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)

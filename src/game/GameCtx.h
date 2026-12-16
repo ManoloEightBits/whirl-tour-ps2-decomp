@@ -7,6 +7,8 @@
 #pragma interface
 
 #include "common/types.h"
+#include "game/Tricks.h"
+#include "game/TrickSave.h"
 
 // The game's state that outlives a level (gGameCtx262250): the mode, the options, each level's
 // progress and the playlist. Field names come from the menus that show them (TODO.md, item 7).
@@ -26,12 +28,6 @@ struct LevelProgress
     int mGoals00;       // 0x00: goals done, of 7
     s8 mGoalDone04[7];  // 0x04: each goal
     s8 pad0B;
-};
-
-// What GameCtx::mObjs334 point to (deleted with the context).
-struct UnkObj125CD8
-{
-    ~UnkObj125CD8(); // 0x00125CD8
 };
 
 struct GameCtxSub1C
@@ -65,6 +61,77 @@ struct GameCtxSub5AC
     GameCtxSub74 mSub340;    // 0x340
     GameCtxSub14 mArr3B4[8]; // 0x3B4
     u8 mPad454[0x18];         // 0x454
+};
+
+// What GameCtx::mSub5B0 holds, only known to be copied as a whole.
+struct GameCtxSub5B0
+{
+    int mWords[0x4C]; // 0x130 bytes
+};
+
+// The records of the 8 levels, as one block.
+struct GameCtxRecords
+{
+    GameCtxSub5AC mLevels[8];
+};
+
+// The records file of the memory card (0x2490 bytes).
+struct RecordsSave
+{
+    GameCtxRecords mRecords0000; // 0x0000: GameCtx::mSub5AC
+    GameCtxSub5B0 mSub2360;      // 0x2360: GameCtx::mSub5B0
+};
+
+struct BGMSave
+{
+    s8 mFlag00;     // BGMInfo::mFlag04
+    s8 mUnlocked01; // BGMInfo::mUnlocked05
+};
+
+// A saved game (0x134C bytes): SaveGame153E10 fills it from the GameCtx, LoadGame154400 reads it back.
+struct GameSave
+{
+    int mField0000;               // 0x0000: 1
+    int mCrc0004;                 // 0x0004: CRC32 of the whole block with this field at 0
+    char mName0008[0x40];         // 0x0008
+    LevelProgress mLevels0048[8]; // 0x0048
+    int mCharacter00A8[10];       // 0x00A8
+    int mArr00D0[10];             // 0x00D0
+    s8 mScooterModel00F8[10];     // 0x00F8
+    char pad0102[2];
+    int mArr0104[10];             // 0x0104
+    int mArr012C[10];             // 0x012C
+    TrickSave mTricks0154[10];    // 0x0154
+    char pad10AE[2];
+    int mField10B0;               // 0x10B0: GameCtx::mField35C and the options after it
+    int mField10B4;
+    int mField10B8;
+    int mField10BC;
+    int mField10C0;
+    int mVersusTime10C4;
+    int mVersusDegradation10C8;
+    f32 mFxVolume10CC;
+    f32 mMusicVolume10D0;
+    int mInGameMusic10D4;
+    BGMSave mBGM10D8[40];         // 0x10D8
+    int mFlags1128[5];            // 0x1128
+    int mMaxLevel113C;            // 0x113C
+    int mLevelFlags1140[8];       // 0x1140
+    s8 mLevelBits1160[8][5];      // 0x1160
+    s8 mScooterParts1188[8][20];  // 0x1188
+    int mScooterPartsTotal1228;   // 0x1228
+    int mScootersUnlocked122C[10]; // 0x122C
+    int mArr1254[8];              // 0x1254
+    int mRaceOpen1274[8];         // 0x1274
+    int mArr1294[6];              // 0x1294
+    int mCount12AC;               // 0x12AC
+    int mArr12B0[7];              // 0x12B0
+    int mArr12CC[8];              // 0x12CC
+    int mField12EC;               // 0x12EC
+    s8 mArr12F0[7][5];            // 0x12F0
+    s8 mScooterBits1313[10][5];   // 0x1313
+    char pad1345[3];
+    int mField1348;               // 0x1348
 };
 
 struct GameCtxEvent124
@@ -105,8 +172,7 @@ struct GameCtx
     int mField1DC;           // 0x1DC
     int mField1E0;           // 0x1E0
     int mField1E4;           // 0x1E4
-    char mName1E8[0x10];     // 0x1E8
-    char pad1F8[0x30];
+    char mName1E8[0x40];     // 0x1E8: the player's name, saved with the game and with each record
     LevelProgress mLevels228[8]; // 0x228: Castle, Theme park, Suburbia, City in the sky, Subway,
                                  // Deep water rig, Movie set, Tibet
     // Per player (FECharacterScreen and FEScooterScreen store the choices)
@@ -116,7 +182,7 @@ struct GameCtx
     char pad2E2[2];
     int mArr2E4[10];         // 0x2E4: set with the scooter (a texture of FEScooterScreen)
     int mArr30C[10];         // 0x30C
-    UnkObj125CD8 *mObjs334[10]; // 0x334
+    UnkTrickState *mObjs334[10]; // 0x334
     int mField35C;           // 0x35C
     int mField360;           // 0x360
     int mField364;           // 0x364
@@ -147,7 +213,7 @@ struct GameCtx
     char pad5A5[3];
     int mField5A8;           // 0x5A8: CreateScreen1101A8 adds a main-menu item when set
     GameCtxSub5AC *mSub5AC;  // 0x5AC
-    char pad5B0[0x130];
+    GameCtxSub5B0 mSub5B0;   // 0x5B0: saved with the records
 
     GameCtx();               // 0x00152528
     ~GameCtx()               // 0x00154B68 (also expanded in DestroyGameCtx154C58)

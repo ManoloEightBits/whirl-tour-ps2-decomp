@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/ftoi.h"
 #include "game/GL.h"
 
 // Functions of 0x001A4000..0x001A7FFF whose class and translation unit are not known yet.
@@ -402,7 +403,8 @@ void glGetFloatv(unsigned int pname, f32 *params)
 }
 
 #ifdef NON_MATCHING
-// 7 of 65 instructions differ at the end: cvt.w.s + mfc1 + dsll32/dsra32 vs andi 0xFF.
+// 3 of 67 instructions differ: the product by 128 goes before the second half of the address of mAlphaRef, in the game
+// after it. Tried: a local for the result or the product, the operands swapped, a pointer, a barrier.
 void glAlphaFunc(unsigned int func, f32 ref)
 {
     switch (func)
@@ -416,7 +418,7 @@ void glAlphaFunc(unsigned int func, f32 ref)
     case 0x204: data_00267140.mAlphaFunc = 6; break;
     case 0x205: data_00267140.mAlphaFunc = 7; break;
     }
-    data_00267140.mAlphaRef = (u8)(int)(ref * 128.0f);
+    data_00267140.mAlphaRef = FloatToInt(ref * 128.0f);
 }
 #endif
 

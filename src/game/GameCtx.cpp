@@ -8,7 +8,7 @@
 // (0x00153C10..0x001566F8, after the constructor at 0x00152528). Functions not understood yet keep
 // address names.
 
-void func_00125D00(UnkObj125CD8 *); // 0x00125D00
+void func_00125D00(UnkTrickState *); // 0x00125D00
 void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
 void func_00126138(int);        // 0x00126138
 const char *GetText151D40(u16); // 0x00151D40
@@ -33,7 +33,6 @@ extern FEPad *gFEPads2659A0[4];
 
 extern "C" void *__builtin_new(u32);
 int *FindPickupDef(const char *); // 0x00126518
-UnkObj125CD8 *InitTrickList125C18(UnkObj125CD8 *, const char *); // 0x00125C18
 
 GameCtx::GameCtx()
 {
@@ -49,33 +48,30 @@ GameCtx::GameCtx()
     }
     for (int i = 0; i < 10; i++)
     {
-        mObjs334[i] = InitTrickList125C18((UnkObj125CD8 *)__builtin_new(0x1A4), 0);
+        mObjs334[i] = new UnkTrickState(0);
     }
     mSub5AC = new GameCtxSub5AC[8];
 }
 
 
 // Creates the context once (at start-up) and fills it (func_00152610).
-#ifdef NON_MATCHING
-// 38 of 55 instructions differ: our build puts a nop after the mult of the outer loop and before the
-// first load of the inner one, and lays out the second loop's divide differently. Tried: a pointer to
-// each level's row, a local context pointer, the count in a local.
 // Marks collectible n of the level being played as found, counts all of them again and unlocks one more
 // scooter per 20 (mNewScooter118 tells the front end).
 void UnlockScooterGlobal(int n)
 {
+    int i;
     gGameCtx262250->mScooterParts3E8[gGameCtx262250->mLevel14][n] = 1;
     gGameCtx262250->mScooterPartsTotal488 = 0;
     for (int level = 0; level < 8; level++)
     {
-        for (int i = 0; i < 20; i++)
+        for (i = 0; i < 20; i++)
         {
             if (gGameCtx262250->mScooterParts3E8[level][i])
-                gGameCtx262250->mScooterPartsTotal488 += 1;
+                gGameCtx262250->mScooterPartsTotal488++;
         }
     }
     int count = gGameCtx262250->mScooterPartsTotal488 / 20;
-    for (int i = 0; i <= count; i++)
+    for (i = 0; i <= count; i++)
     {
         if (!gGameCtx262250->mScootersUnlocked48C[i])
         {
@@ -84,7 +80,6 @@ void UnlockScooterGlobal(int n)
         }
     }
 }
-#endif
 
 void CreateGameCtx154C10()
 {
@@ -848,31 +843,20 @@ void func_00154CF8(GameCtxSub5AC *p, int arg1)
 }
 }
 
-#ifdef NON_MATCHING
-// 16/31 diffs: loop scheduling (addiu $a1, -1; addiu $a0, 4 before vs after lw/ori/sw) and 1 nop at +0x044.
-void func_00154E00(int arg0)
+void SetPadFlags154E00(int arg0)
 {
     gGameCtx262250->mField368 = arg0;
     if (arg0 != 0)
     {
-        int i = 3;
-        FEPad **p = gFEPads2659A0;
-        do {
-            (*p)->mFlags04 |= 2;
-            p++;
-            i--;
-        } while (i >= 0);
-        return;
+        for (int i = 0; i < 4; i++)
+            do { gFEPads2659A0[i]->mFlags04 |= 2; } while (0);
     }
-    int i = 3;
-    FEPad **p = gFEPads2659A0;
-    do {
-        (*p)->mFlags04 &= ~2;
-        p++;
-        i--;
-    } while (i >= 0);
+    else
+    {
+        for (int i = 0; i < 4; i++)
+            do { gFEPads2659A0[i]->mFlags04 &= ~2; } while (0);
+    }
 }
-#endif
 
 void func_00154FD8()
 {
@@ -1101,4 +1085,173 @@ int func_001558F0()
         gGameCtx262250->mMode00 == 7)
         result = gGameCtx262250->mField18 == 0;
     return result;
+}
+
+// The records of every level, for the memory card.
+void SaveRecords156310(RecordsSave *save)
+{
+    save->mRecords0000 = *(GameCtxRecords *)gGameCtx262250->mSub5AC;
+    save->mSub2360 = gGameCtx262250->mSub5B0;
+}
+
+int LoadRecords156478(RecordsSave *save)
+{
+    *(GameCtxRecords *)gGameCtx262250->mSub5AC = save->mRecords0000;
+    gGameCtx262250->mSub5B0 = save->mSub2360;
+    return 1;
+}
+
+const char *GetTrickName125940(int idx); // 0x00125940
+
+// The texts of entry `index` of one of the level's trick records: name, number, trick and score.
+void GetRecordTexts155DA0(int arg0, int index, char *name, char *number, char *trick, char *score)
+{
+    GameCtxSub74 *sub;
+    if (gGameCtx262250->mField18 == 0)
+        sub = &gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mSubB8[arg0];
+    else if (gGameCtx262250->mField18 == 2)
+        return;
+    else if (arg0 == 0)
+        sub = &gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mSub340;
+    else
+        return;
+    strcpy(name, sub->mArr04[index].mName0C);
+    sprintf(number, "%d", sub->mArr04[index].mField08);
+    strcpy(trick, GetTrickName125940(sub->mArr04[index].mField04));
+    sprintf(score, "%.2f", sub->mArr04[index].mField00);
+}
+
+int CRC32Update1B1C78(int crc, u8 *data, int size); // 0x001B1C78
+void SaveTricks124D18(UnkTrickState *, TrickSave *); // 0x00124D18
+void LoadTricks125170(UnkTrickState *, TrickSave *); // 0x00125170
+
+// Fills a saved game from the context.
+void SaveGame153E10(GameSave *save)
+{
+    save->mCrc0004 = 0;
+    save->mField0000 = 1;
+    strcpy(save->mName0008, gGameCtx262250->mName1E8);
+    memcpy(save->mLevels0048, gGameCtx262250->mLevels228, sizeof(save->mLevels0048));
+    for (int i = 0; i < 10; i++)
+    {
+        save->mCharacter00A8[i] = gGameCtx262250->mCharacter288[i];
+        save->mArr00D0[i] = gGameCtx262250->mArr2B0[i];
+        save->mScooterModel00F8[i] = gGameCtx262250->mScooterModel2D8[i];
+        save->mArr0104[i] = gGameCtx262250->mArr2E4[i];
+        save->mArr012C[i] = gGameCtx262250->mArr30C[i];
+        SaveTricks124D18(gGameCtx262250->mObjs334[i], &save->mTricks0154[i]);
+    }
+    save->mField10B0 = gGameCtx262250->mField35C;
+    save->mField10B4 = gGameCtx262250->mField360;
+    save->mField10B8 = gGameCtx262250->mField364;
+    save->mField10BC = gGameCtx262250->mField368;
+    save->mField10C0 = gGameCtx262250->mField36C;
+    save->mVersusTime10C4 = gGameCtx262250->mVersusTime;
+    save->mVersusDegradation10C8 = gGameCtx262250->mVersusDegradation;
+    save->mFxVolume10CC = gGameCtx262250->mFxVolume;
+    save->mMusicVolume10D0 = gGameCtx262250->mMusicVolume;
+    save->mInGameMusic10D4 = gGameCtx262250->mInGameMusic;
+    for (int i = 0; i < gGameCtx262250->mNumTracks50; i++)
+    {
+        save->mBGM10D8[i].mFlag00 = gGameCtx262250->mBGMTable384[i].mFlag04;
+        save->mBGM10D8[i].mUnlocked01 = gGameCtx262250->mBGMTable384[i].mUnlocked05;
+    }
+    memcpy(save->mFlags1128, gGameCtx262250->mFlags388, sizeof(save->mFlags1128));
+    save->mMaxLevel113C = gGameCtx262250->mMaxLevel39C;
+    memcpy(save->mScootersUnlocked122C, gGameCtx262250->mScootersUnlocked48C, sizeof(save->mScootersUnlocked122C));
+    for (int i = 0; i < 8; i++)
+    {
+        save->mLevelFlags1140[i] = gGameCtx262250->mLevelFlags3A0[i];
+        for (int j = 0; j < 5; j++)
+            save->mLevelBits1160[i][j] = gGameCtx262250->mLevelBits3C0[i][j];
+        for (int j = 0; j < 20; j++)
+            save->mScooterParts1188[i][j] = gGameCtx262250->mScooterParts3E8[i][j];
+        save->mArr1254[i] = gGameCtx262250->mArr4B4[i];
+        save->mRaceOpen1274[i] = gGameCtx262250->mRaceOpen4D4[i];
+        save->mArr12CC[i] = gGameCtx262250->mArr52C[i];
+    }
+    save->mScooterPartsTotal1228 = gGameCtx262250->mScooterPartsTotal488;
+    save->mField12EC = gGameCtx262250->mField54C;
+    memcpy(save->mArr1294, gGameCtx262250->mArr4F4, sizeof(save->mArr1294));
+    save->mCount12AC = gGameCtx262250->mCount50C;
+    for (int i = 0; i < 7; i++)
+        save->mArr12B0[i] = gGameCtx262250->mArr510[i];
+    memcpy(save->mArr12F0, gGameCtx262250->mArr550, sizeof(save->mArr12F0));
+    memcpy(save->mScooterBits1313, gGameCtx262250->mScooterBits573, sizeof(save->mScooterBits1313));
+    save->mField1348 = gGameCtx262250->mField5A8;
+    save->mCrc0004 = CRC32Update1B1C78(0, (u8 *)save, sizeof(GameSave));
+}
+
+// Reads a saved game into the context; returns 0 when its CRC is wrong.
+int LoadGame154400(GameSave *save)
+{
+    int crc = save->mCrc0004;
+    save->mCrc0004 = 0;
+    if (CRC32Update1B1C78(0, (u8 *)save, sizeof(GameSave)) != crc)
+        return 0;
+    strcpy(gGameCtx262250->mName1E8, save->mName0008);
+    memcpy(gGameCtx262250->mLevels228, save->mLevels0048, sizeof(save->mLevels0048));
+    for (int i = 0; i < 10; i++)
+    {
+        gGameCtx262250->mCharacter288[i] = save->mCharacter00A8[i];
+        gGameCtx262250->mArr2B0[i] = save->mArr00D0[i];
+        gGameCtx262250->mScooterModel2D8[i] = save->mScooterModel00F8[i];
+        gGameCtx262250->mArr2E4[i] = save->mArr0104[i];
+        gGameCtx262250->mArr30C[i] = save->mArr012C[i];
+        LoadTricks125170(gGameCtx262250->mObjs334[i], &save->mTricks0154[i]);
+    }
+    {
+        int value = save->mField10B0;
+        gGameCtx262250->mField35C = value;
+        func_00151D20(value);
+    }
+    gGameCtx262250->mField360 = save->mField10B4;
+    gGameCtx262250->mField364 = save->mField10B8;
+    int value = save->mField10BC;
+    gGameCtx262250->mField368 = value;
+    if (value != 0)
+    {
+        for (int i = 0; i < 4; i++)
+            do { gFEPads2659A0[i]->mFlags04 |= 2; } while (0);
+    }
+    else
+    {
+        for (int i = 0; i < 4; i++)
+            do { gFEPads2659A0[i]->mFlags04 &= ~2; } while (0);
+    }
+    gGameCtx262250->mField36C = save->mField10C0;
+    gGameCtx262250->mVersusTime = save->mVersusTime10C4;
+    gGameCtx262250->mVersusDegradation = save->mVersusDegradation10C8;
+    gGameCtx262250->mFxVolume = save->mFxVolume10CC;
+    gGameCtx262250->mMusicVolume = save->mMusicVolume10D0;
+    gGameCtx262250->mInGameMusic = save->mInGameMusic10D4;
+    for (int i = 0; i < gGameCtx262250->mNumTracks50; i++)
+    {
+        gGameCtx262250->mBGMTable384[i].mFlag04 = save->mBGM10D8[i].mFlag00;
+        gGameCtx262250->mBGMTable384[i].mUnlocked05 = save->mBGM10D8[i].mUnlocked01;
+    }
+    memcpy(gGameCtx262250->mFlags388, save->mFlags1128, sizeof(save->mFlags1128));
+    gGameCtx262250->mMaxLevel39C = save->mMaxLevel113C;
+    memcpy(gGameCtx262250->mScootersUnlocked48C, save->mScootersUnlocked122C, sizeof(save->mScootersUnlocked122C));
+    for (int i = 0; i < 8; i++)
+    {
+        gGameCtx262250->mLevelFlags3A0[i] = save->mLevelFlags1140[i];
+        for (int j = 0; j < 5; j++)
+            gGameCtx262250->mLevelBits3C0[i][j] = save->mLevelBits1160[i][j];
+        for (int j = 0; j < 20; j++)
+            gGameCtx262250->mScooterParts3E8[i][j] = save->mScooterParts1188[i][j];
+        gGameCtx262250->mArr4B4[i] = save->mArr1254[i];
+        gGameCtx262250->mRaceOpen4D4[i] = save->mRaceOpen1274[i];
+        gGameCtx262250->mArr52C[i] = save->mArr12CC[i];
+    }
+    gGameCtx262250->mScooterPartsTotal488 = save->mScooterPartsTotal1228;
+    gGameCtx262250->mField54C = save->mField12EC;
+    memcpy(gGameCtx262250->mArr4F4, save->mArr1294, sizeof(save->mArr1294));
+    gGameCtx262250->mCount50C = save->mCount12AC;
+    for (int i = 0; i < 7; i++)
+        gGameCtx262250->mArr510[i] = save->mArr12B0[i];
+    memcpy(gGameCtx262250->mArr550, save->mArr12F0, sizeof(save->mArr12F0));
+    memcpy(gGameCtx262250->mScooterBits573, save->mScooterBits1313, sizeof(save->mScooterBits1313));
+    gGameCtx262250->mField5A8 = save->mField1348;
+    return 1;
 }

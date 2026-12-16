@@ -39,22 +39,38 @@ struct UnkTrickScores
     f32 mHoldIncreaseMultiplier288;  // 0x288: "hold_bonus" -> "increase_multiplier"
 };
 
-// Trick entry (0x50 bytes) in the 81-entry table at 0x0025ABC0 (filled by func_00124750).
+// Trick entry (0x50 bytes) in the 81-entry table at 0x0025ABC0 (filled by ParseTricks124750).
 struct UnkTrickDef
 {
     char mName00[32];      // 0x00: "name"
     int mField20;          // 0x20
-    int mField24;          // 0x24
-    int mScore28;          // 0x28: "score"
-    f32 mAngleFs2C;        // 0x2C: "anglefs"
-    f32 mAngleBs30;        // 0x30: "anglebs"
-    int mField34;          // 0x34
-    int mField38;          // 0x38
-    int mField3C;          // 0x3C
-    int mNext40;           // 0x40: "next"
-    int mPrev44;           // 0x44: "prev"
-    int mReverseFs48;      // 0x48: "reversefs"
-    int mReverseBs4C;      // 0x4C: "reversebs"
+    int mScore24;          // 0x24: "score"
+    int mField28;          // 0x28: nonzero for the tricks that UnkTrickState counts
+    f32 mAngleBs2C;        // 0x2C: "anglebs", in radians
+    f32 mAngleFs30;        // 0x30: "anglefs", in radians
+    int mNext34;           // 0x34: "next", a trick number or -1
+    int mPrev38;           // 0x38: "prev", a trick number or -1
+    int mReverseBs3C;      // 0x3C: "reversebs"
+    int mReverseFs40;      // 0x40: "reversefs"
+    int mField44;          // 0x44
+    int mField48;          // 0x48: list of ints
+    int mField4C;          // 0x4C: list of ints
+};
+
+#define NUM_TRICK_SEQUENCES 78
+
+// Steps of a trick sequence: bits of the pad (two directions can be pressed together). The comment gives the letter that
+// ParseTrickSequence124280 reads.
+enum
+{
+    STEP_CIRCLE = 0x00040000,   // c
+    STEP_CROSS = 0x00080000,    // x
+    STEP_TRIANGLE = 0x00100000, // t
+    STEP_SQUARE = 0x00200000,   // s
+    STEP_DOWN = 0x10000000,     // d
+    STEP_RIGHT = 0x20000000,    // r
+    STEP_UP = 0x40000000,       // u
+    STEP_LEFT = (int)0x80000000 // l
 };
 
 // 0x40-byte entry in the table at 0x0025C510 (accessed by GetTrickSeq1258F8, GetTrickSequenceLastStep125910).
@@ -63,19 +79,30 @@ struct UnkTrickSeq
     int mSteps00[16];      // 0x00 (mSteps00[1] is the step count)
 };
 
-// Trick state struct passed to 0x00125DC0..0x00125DF8.
+// The tricks one character has (GameCtx::mObjs334 holds one of each). The four tables give the trick of each input
+// sequence, one per kind of trick.
 struct UnkTrickState
 {
-    u8 mSub00[0x4E];       // 0x00
-    u8 mSub4E[0x4E];       // 0x4E
-    u8 mSub9C[0x4E];       // 0x9C
-    u8 mSubEA[0x4E];       // 0xEA
+    s8 mSub00[0x4E];             // 0x000
+    s8 mSub4E[0x4E];             // 0x04E
+    s8 mSub9C[0x4E];             // 0x09C
+    s8 mSubEA[0x4E];             // 0x0EA
+    int mField138;               // 0x138
+    int mField13C;               // 0x13C
+    int mField140;               // 0x140
+    int mField144;               // 0x144
+    int mField148;               // 0x148
+    u8 mUnlocked14C[NUM_TRICKS]; // 0x14C
+    char pad19D[3];              // 0x19D
+    UnkTrickList *mList1A0;      // 0x1A0
 
-    void Action124A28();   // 0x00125DC0
-    void *GetPtr00();      // 0x00125DE0
-    void *GetPtr4E();      // 0x00125DE8
-    void *GetPtr9C();      // 0x00125DF0
-    void *GetPtrEA();      // 0x00125DF8
+    UnkTrickState(const char *name); // 0x00125C18: the name of a "tricklist", or 0 for the default one
+    ~UnkTrickState();                // 0x00125CD8
+    void Action124A28(int trick);          // 0x00125DC0
+    void *GetPtr00();                // 0x00125DE0
+    void *GetPtr4E();                // 0x00125DE8
+    void *GetPtr9C();                // 0x00125DF0
+    void *GetPtrEA();                // 0x00125DF8
 };
 
 // Wrapper object at 0x00125F08..0x00125F18.
@@ -108,20 +135,20 @@ UnkTrickSeq *GetTrickSeq1258F8(int idx); // 0x001258F8
 int GetTrickSequenceLastStep125910(int idx);          // 0x00125910
 const char *GetTrickName125940(int idx);  // 0x00125940
 int func_00125968(int idx);          // 0x00125968
-int func_00125998(int idx);          // 0x00125998
-int GetTrickScore1259C8(int idx);          // 0x001259C8
-int GetTrickPrev1259F8(int idx);          // 0x001259F8
-f32 GetTrickAngleFs125A28(int idx);          // 0x00125A28
-f32 GetTrickAngleBs125A58(int idx);          // 0x00125A58
-int func_00125A88(int idx);          // 0x00125A88
-int func_00125AB8(int idx);          // 0x00125AB8
-int GetTrickReverseFs125AE8(int idx);          // 0x00125AE8
-int GetTrickReverse125B18(int idx);          // 0x00125B18
-int func_00125B58(int idx);          // 0x00125B58
-int GetTrickNext125B88(int idx);          // 0x00125B88
+int GetTrickScore125998(int idx);          // 0x00125998
+int func_001259C8(int idx);          // 0x001259C8
+int func_001259F8(int idx);          // 0x001259F8
+f32 GetTrickAngleBs125A28(int idx);          // 0x00125A28
+f32 GetTrickAngleFs125A58(int idx);          // 0x00125A58
+int GetTrickPrev125A88(int idx);          // 0x00125A88
+int GetTrickNext125AB8(int idx);          // 0x00125AB8
+int func_00125AE8(int idx);          // 0x00125AE8
+int func_00125B18(int idx);          // 0x00125B18
+int GetTrickReverseBs125B58(int idx);          // 0x00125B58
+int GetTrickReverseFs125B88(int idx);          // 0x00125B88
 int func_00125BB8(int idx);          // 0x00125BB8
 int func_00125BD0(int idx);          // 0x00125BD0
-int func_00125BE8(int idx);          // 0x00125BE8
+int *func_00125BE8(int idx);          // 0x00125BE8
 int func_00125C00(int idx);          // 0x00125C00
 void func_00125E00(u8 *arg0, int arg1, u32 arg2, int arg3); // 0x00125E00
 int func_00125E50(s8 *arg0, u32 arg1); // 0x00125E50

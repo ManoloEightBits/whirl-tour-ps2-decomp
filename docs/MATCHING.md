@@ -18,6 +18,12 @@ before an instruction that does not read the written register.
 regions, and assembles that. This is what moved `KeyPickup::Update` out of `NON_MATCHING`. If a
 function differs from the game only by a `nop` right after an `mtc1`, look here first.
 
+There is a second difference (2026-12-16): after `mfc1 $2,$f0` the retail assembler puts a `nop` before an instruction
+that reads `$2`. GCC leaves the comment `#nop` in that place and ps2eeas ignores it. In game and physics code no `mfc1` is
+followed directly by a reader of its register, except the `qmtc2` of hand-written code. `mfc1_nops()` writes these
+`nop`s. A jump or branch right after the `mfc1`, with the reader in its delay slot, gets none, and neither does the
+runtime (GNU as).
+
 ## Register allocation
 
 When the instructions are right but the register numbers differ, the cause is usually the order in
@@ -513,6 +519,32 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **Merging two declarations of a class.** Two agents declared the minimal bases they needed
   (`IVP_Listener_Hull`, `IVP_SurfaceManager`, `IVP_VHash`) differently; keep the richer one (with the fields and
   typed slots the matched code needs) and make the other branch's headers include it.
+
+## Patterns from GameCtx and the tricks (2026-12-16)
+
+- **`cvt.w.s`, `mfc1`, `dsll32`, `dsra32`: use `FloatToInt()` (`common/ftoi.h`).** Some 50 functions of the game extend the
+  converted value from 32 to 64 bits although it is used as an `int`. `(int)f` never does that. A helper that keeps the result
+  in a `long` does, and only with inline assembly does the value stay in one register (`mfc1 $v0`, `dsll32 $v0, $v0`).
+- **Linear tests where GCC should make a tree: the `switch` is on an unsigned value.** For the cases 0 to 3 an `int` gives
+  `== 1`, `< 2`...; with `switch ((u32)token)` the case 0 is already bounded below and the tests are `== 1`, `== 0`, `== 2`,
+  `== 3` (`ParseTricks124750`).
+- **Which addresses leave the loop depends on how many instructions the loop has.** GCC moves invariants out while
+  `threshold * life >= instructions`, and the threshold drops by 3 with each one. In a loop with twelve calls `f(text, "...")`
+  a direct call moved ten strings and the same call through a `static inline` function moved all twelve, as the game does
+  (`GetTrickSequenceText1244D0`). `scratch_cc.py FILE --cflag=-dL` leaves the decisions in `build/scratch/<name>.ii.loop`.
+- **An inline accessor can also decide whether the exit block of a search stays in the loop.** With
+  `static inline int GroupSequence(group, i)` GCC moves `{ *p = x; placed = 1; break; }` in front of the loop and then
+  takes the loads out of it; with the access written in place it does neither (`UnlockTrick124A28`).
+- **`p[i + 2]` with a pointer folds the 2 into the offset (`lw 8($v0)`); `s->array[i + 2]` computes `i + 2`**
+  (`ParseTrickSequence124280`).
+- **`if (name == 0) list = Find("default"); else list = Find(name);`** gives one call and the string loaded in `$a0`; a ternary
+  or a changed parameter loads it through `$v0` (`UnkTrickState::UnkTrickState`).
+- **Loop variables.** `for (int i ...)` in each loop and one shared `int i;` are not the same code: `SaveGame153E10` needs
+  one variable per loop and `UnlockScooterGlobal` one shared by two of them.
+- **`do { pad->flags |= 2; } while (0);` as the body of a counted loop** keeps the store before the decrement of the counter
+  (`SetPadFlags154E00`).
+- **`memcpy(dst, src, sizeof(array))` with the real array types** gives the `ldl`/`ldr` blocks with their `lwl` and `lb` tails, and
+  from 64 bytes the loop with the alignment test (the saved game functions of `GameCtx` and `Tricks`).
 
 ## Permuter sweep patterns (2026-12-15)
 

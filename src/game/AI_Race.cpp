@@ -1,9 +1,5 @@
 #include "game/AI_Race.h"
-
-struct UnkObj125CD8
-{
-    ~UnkObj125CD8();                        // 0x00125CD8
-};
+#include "game/Tricks.h"
 
 void ActionMemFree1BC318(void *);                 // 0x001BC318
 void func_001BDCA0(void *);                 // 0x001BDCA0
@@ -13,7 +9,7 @@ void func_00141950(void *, int);            // 0x00141950
 AI_Race::~AI_Race()
 {
     if (mField148 != 0)
-        delete (UnkObj125CD8 *)mField148;
+        delete (UnkTrickState *)mField148;
     ActionMemFree1BC318((void *)mFieldDC);
     func_001BDCA0((void *)mFieldF4);
     func_001BDCA0((void *)mFieldB0);

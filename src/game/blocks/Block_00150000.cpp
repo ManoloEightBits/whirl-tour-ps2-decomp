@@ -949,7 +949,7 @@ char *StrCat151D70(char *arg0, const char *arg1)
     return ret;
 }
 
-extern "C" void Action124A28__13UnkTrickState(void *, int); // 0x00125DC0
+extern "C" void Action124A28__13UnkTrickStatei(void *, int); // 0x00125DC0
 void func_00153CE8(int, int, int);              // 0x00153CE8
 void func_00153D80(int, int, int);              // 0x00153D80
 extern int data_002A2C98[];
@@ -995,7 +995,7 @@ void func_00153170()
             for (int i = 0; i < 10; i++)
             {
                 GameCtx153170 *ctx1 = (GameCtx153170 *)gGameCtx262250;
-                Action124A28__13UnkTrickState(ctx1->mArr334[i], data_002A2C98[ctx1->mLevel14]);
+                Action124A28__13UnkTrickStatei(ctx1->mArr334[i], data_002A2C98[ctx1->mLevel14]);
             }
         }
     }

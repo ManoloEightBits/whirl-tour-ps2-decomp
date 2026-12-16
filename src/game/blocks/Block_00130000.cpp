@@ -444,7 +444,7 @@ const char *GetCharacterName155EF0(int); // 0x00155EF0
 int GetPlayerPad155F98(int);            // 0x00155F98
 int Action182F88(int);                   // 0x001264F0
 int func_00184F38(void *, void *, void *, int); // 0x00184F38
-Player *func_00122790(int, void *, void *, void *, int, int, int, int, int, int, UnkObj125CD8 *, int); // 0x00122790
+Player *func_00122790(int, void *, void *, void *, int, int, int, int, int, int, UnkTrickState *, int); // 0x00122790
 void func_0012F2A8(UnkObj12F2A8 *, int, int); // 0x0012F2A8
 void func_00122EC8(Player *);          // 0x00122EC8
 void func_001982D0(int, int);            // 0x001982D0
@@ -473,7 +473,7 @@ void func_001311B0(char *arg0, int arg1)
             int pad = GetPlayerPad155F98(arg1);
             int v2b0 = gGameCtx262250->mArr2B0[arg1];
             int v2e4 = gGameCtx262250->mArr2E4[arg1];
-            UnkObj125CD8 *v334 = gGameCtx262250->mObjs334[arg1];
+            UnkTrickState *v334 = gGameCtx262250->mObjs334[arg1];
             Player *pl = func_00122790(
                 arg1, sp20, sp540, def, r, pos,
                 pad, *(int *)(arg0 + 0x10),

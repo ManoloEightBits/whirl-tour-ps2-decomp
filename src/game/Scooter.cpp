@@ -790,7 +790,7 @@ int Scooter::IsWithinLandTime()
     {
         f32 durs[4];
         int count = 0;
-        int *list = (int *)GetTrickReverseFs125AE8(mField210);
+        int *list = (int *)func_00125AE8(mField210);
         if (*list != 0)
         {
             int *p = list;
@@ -1096,7 +1096,7 @@ int func_001756B8(char *arg0)
                         {
                             if (*p >= 0)
                             {
-                                if (GetTrickScore1259C8(*p) != 0)
+                                if (func_001259C8(*p) != 0)
                                 {
                                     int ok = 0;
                                     if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
@@ -1131,7 +1131,7 @@ int func_001756B8(char *arg0)
                         {
                             if (*p >= 0)
                             {
-                                if (GetTrickScore1259C8(*p) != 0)
+                                if (func_001259C8(*p) != 0)
                                 {
                                     int ok = 0;
                                     if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
