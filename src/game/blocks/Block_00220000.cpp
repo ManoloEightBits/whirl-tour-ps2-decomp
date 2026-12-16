@@ -515,3 +515,14 @@ int *func_00220B10()
     }
     return &__tit21IVP_Attacher_To_Cores1Z23IVP_Controller_Buoyancy;
 }
+
+struct UnkPair223658
+{
+    int a;
+    int b;
+};
+
+void func_00223658(char *arg0, UnkPair223658 *arg1)
+{
+    *(UnkPair223658 *)(arg0 + 8) = *arg1;
+}

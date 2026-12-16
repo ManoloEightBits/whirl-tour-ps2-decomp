@@ -829,3 +829,11 @@ void func_001E2668(UnkObj1E2668 *arg0, UnkArg1E2668 *arg1)
 }
 #endif
 
+extern "C" f32 sqrtf(f32);
+
+// (a - sqrt(|a * a - 2 * (b + c) * d|)) / (b + c): the first root of (b + c) / 2 * x * x - a * x + d = 0.
+f32 func_001E2188(f32 a, f32 b, f32 c, f32 d)
+{
+    f32 sum = b + c;
+    return (a - sqrtf(fabsf(a * a - sum * (2.0f * d)))) * (1.0f / sum);
+}

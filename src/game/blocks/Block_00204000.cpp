@@ -848,11 +848,11 @@ void func_00204A18(UnkObj204A18 *arg0)
     p->Slot0(0);
 }
 
-extern "C" void func_0020BBB8(f32);
+extern "C" void QuatFromRotation20BBB8(f32);
 
 int func_00207180(int arg0)
 {
-    func_0020BBB8(1.0f);
+    QuatFromRotation20BBB8(1.0f);
     return arg0;
 }
 
@@ -944,4 +944,16 @@ void func_00207258(Vec3f *dst, Vec3f *a)
     dst->x = x;
     dst->y = y;
     dst->z = z;
+}
+
+extern "C" f32 sqrtf(f32);
+
+f32 ActionSqrtf206EF0(f32 x)
+{
+    return sqrtf(x);
+}
+
+f32 ActionSqrtf206EF8(f32 x)
+{
+    return sqrtf(x);
 }

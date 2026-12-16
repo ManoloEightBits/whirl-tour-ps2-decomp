@@ -15,13 +15,6 @@ void IVP_Time_Event_N::Slot1_001FBBC8(IVP_Time_Event_Env *env)
     delete this;
 }
 
-struct IVP_Time1DD7C8
-{
-    int a;
-    int b;
-    IVP_Time1DD7C8(const IVP_Time1DD7C8 &o) { *this = o; }
-};
-
 extern "C" void *__builtin_new(unsigned int);
 extern "C" IVP_Time_Event_D *func_001DD970__FP9UnkVptr04(void *, IVP_Time1DD7C8);
 extern "C" void func_001FC458__FPvPiT0(void *, void *, IVP_Time1DD7C8);
@@ -42,4 +35,16 @@ void IVP_Time_Event_D::Slot1_001FBBC8(IVP_Time_Event_Env *env)
         } while (i != 0);
     }
     __builtin_delete(this);
+}
+
+// Starts 20 time events at the environment's current time, each with mField08 = 7 (the event above starts
+// mField08 + 1 new ones, each with mField08 - 1, and deletes itself).
+void StartEvents1DD8E8(IVP_Time_Event_Env *env)
+{
+    for (int i = 0; i < 20; i++)
+    {
+        IVP_Time_Event_D *ev = func_001DD970__FP9UnkVptr04(__builtin_new(0xC), *(IVP_Time1DD7C8 *)((char *)env + 0x104));
+        ev->mField08 = 7;
+        func_001FC458__FPvPiT0(env->mBlock04, ev, *(IVP_Time1DD7C8 *)((char *)env + 0x104));
+    }
 }

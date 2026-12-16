@@ -1136,3 +1136,19 @@ extern "C" char *strstr(const char *, const char *); // 0x002320C8
 extern "C" char *strncpy(char *, const char *, unsigned int); // 0x00232C58
 extern u8 data_002AE741[];
 
+extern "C" f32 sqrtf(f32);
+
+// Quaternion of a rotation vector: v * sin(|v|) / |v| and cos(|v|) (the exponential of v).
+void QuatExp1B4D60(Vec4f *q, Vec3f *v)
+{
+    f32 scale = 1.0f;
+    f32 len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    if (len > 0.0001f)
+    {
+        scale = Sin1B1910(len) / len;
+    }
+    q->x = scale * v->x;
+    q->y = scale * v->y;
+    q->z = scale * v->z;
+    q->w = Cos1B19E8(len);
+}

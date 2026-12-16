@@ -147,7 +147,7 @@ struct UnkVec102D18
     f32 mField10;
 };
 
-extern "C" void func_0015EFB8__7AI_Bossf(void *, f32);
+extern "C" void TakeDamage__7AI_Bossf(void *, f32);
 
 struct UnkObj103198
 {
@@ -378,7 +378,7 @@ void func_00103198(UnkObj103198 *arg0)
         {
             UnkElem102EE8 *e = *(UnkElem102EE8 **)ArrayGetElement1BB098(arg0->mArr04, i);
             if (e->mField1E == 1)
-                func_0015EFB8__7AI_Bossf(e, 10.0f);
+                TakeDamage__7AI_Bossf(e, 10.0f);
             i++;
         } while (i < n);
     }

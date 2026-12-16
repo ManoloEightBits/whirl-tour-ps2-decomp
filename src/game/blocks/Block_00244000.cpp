@@ -336,3 +336,14 @@ void func_002468B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
         break;
     }
 }
+
+struct UnkObj246108
+{
+    int mWords[5]; // 0x14 bytes
+};
+extern UnkObj246108 data_0027FE10;
+
+UnkObj246108 func_00246108()
+{
+    return data_0027FE10;
+}

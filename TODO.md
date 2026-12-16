@@ -5,15 +5,15 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-16)
 
-- **`.text` matched:** 364,848 / 1,401,448 B (**26.034%**, relink SHA-1 match, 4,206 linked).
-  - Without runtime (`0x100000..0x228F2F`): 330,788 / 1,216,304 B (**27.196%**).
-  - Game (`0x100000..0x1C62CF`): 228,324 / 811,728 B (**28.128%**).
-  - Physics (`0x1C62D0..0x228F2F`): 102,464 / 404,576 B (**25.326%**).
-  - Runtime (`0x228F30..0x256267`): 34,060 / 185,144 B (**18.396%**).
-- **Functions (`verify.py`):** **4,328 / ~7,125 (60.744%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **`.text` matched:** 366,744 / 1,401,448 B (**26.169%**, relink SHA-1 match, 4,233 linked).
+  - Without runtime (`0x100000..0x228F2F`): 332,628 / 1,216,304 B (**27.347%**).
+  - Game (`0x100000..0x1C62CF`): 229,024 / 811,728 B (**28.214%**).
+  - Physics (`0x1C62D0..0x228F2F`): 103,604 / 404,576 B (**25.608%**).
+  - Runtime (`0x228F30..0x256267`): 34,116 / 185,144 B (**18.427%**).
+- **Functions (`verify.py`):** **4,355 / ~7,125 (61.123%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **482** `#ifdef NON_MATCHING` occurrences.
-- **Current `m2c_sweep.py` leftovers (2,540 unmatched functions, sweep of 2026-12-16):**
-  - `match` 43 (2,144 B), `regs` 26 (2,752 B), `diff` 1,722 (354 @ 0.90–1.00, 728 @ 0.75–0.90, 537 @ 0.50–0.75), `cc-error` 190, `m2c-error` 30, `asm` 529.
+- **Current `m2c_sweep.py` leftovers (2,478 unmatched functions, `report` of 2026-12-16, without the 19 of `config/sweep_skip.txt`):**
+  - `match` 0, `regs` 26 (2,752 B), `diff` 1,703 (353 @ 0.90–1.00, 713 @ 0.75–0.90, 534 @ 0.50–0.75), `cc-error` 190, `m2c-error` 30, `asm` 529.
   - `m2c_ee.py` reads `sqrt.s`, `rsqrt.s`, `max.s`/`min.s` and structure copies since that day: 298 functions left `asm`, 78 of
     them (15,536 B) as `match`, `regs` or `diff` >= 0.90. The rest of `asm` is VU0, MMI, the kernel calls and the FPU accumulator
     (`madd.s`/`madda.s`/`mula.s`, 7 game functions).
@@ -36,10 +36,9 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 ## Next, in priority order
 
 1. **Quick wins from `m2c_sweep.py` (`regs` and `0.90–1.00` `diff` drafts).**
-   - Game has **26 `match`**, **10 `regs`** and **174 `diff` (0.90–1.00)**; Physics has **16**, **15** and **150**.
+   - The `match` drafts are all written (2026-12-16). Game has **10 `regs`** and **174 `diff` (0.90–1.00)**; Physics has **15** and **149**.
    - The 16 copies of `__tf6EnvObj`, `__tf8AI_Agent` and `__tf13AI_AttackType` that other source files emitted are
-     written (2026-12-16) as `__tf<class>_<address>` in the block files. `match` leftovers: the `AI_Agent` vtable
-     slots (`0x00106568`, `0x0010B910`, `0x0010B918`).
+     written (2026-12-16) as `__tf<class>_<address>` in the block files.
    - Run `m2c_sweep.py report --region game --status regs` / `--status diff --top 40` and iterate with
      `diff_func.py --bodies` / `body_variants.py`.
 
@@ -65,8 +64,8 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
      `0x00156310`/`0x00156478`).
 
 5. **AI vtables (`AI_Agent` and subclasses).**
-   - Confirmed by `verify_vtables.py`. `AI_Agent` has `__pure_virtual` in slots 1–7 and inline defaults
-     in 8–10 (`0x00106568`, `0x0010B910`, `0x0010B918`).
+   - Confirmed by `verify_vtables.py`. `AI_Agent` has `__pure_virtual` in slots 1–7 and its own
+     defaults in 8–10 (matched: slot 8 in `AI_Pedestrian.cpp`, 9 and 10 in `AI_Race.cpp`).
    - Left: slot 1 destructors (`AI_Pedestrian::~AI_Pedestrian`, `AI_Race::~AI_Race`, `AI_Vehicle::~AI_Vehicle`
      already match in body, gated until `AI_Agent : EnvObj` is wired so `__tf8AI_Agent` matches), big
      slot 2 updates (1.3–3.6 KB), `AI_Vehicle`/`AI_Pedestrian`/`AI_Boss` slots 3–4, `AI_Pedestrian` slots

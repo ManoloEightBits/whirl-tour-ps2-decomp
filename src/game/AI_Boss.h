@@ -120,10 +120,12 @@ public:
     f32 GetAttackField10();         // 0x0015EB78
     void Action161978();            // 0x0015EBC0
     Vec4f *GetObj1E0Row1();         // 0x0015EBE0
+    void SetPos174(const Vec3f &pos); // 0x0015EC40
+    void ReduceField138(f32 amount); // 0x0015ED00: mField138 -= weakness * amount, not below 0
     void SetBits134(int bits);      // 0x0015EDD0
     void ClearBits134(int bits);    // 0x0015EDE0
     int TestFlags20_200();          // 0x0015EDF8
-    void func_0015EFB8(f32 amount); // 0x0015EFB8: player_hit_boss passes Player::GetStatFactor()
+    void TakeDamage(f32 amount);     // 0x0015EFB8: player_hit_boss passes Player::GetStatFactor()
     UnkBossObj1E0 *GetObj1E0();       // 0x0015E9B8
     UnkBossParams *GetField1D8();                  // 0x0015EAF0
     int GetField1DC();                  // 0x0015EAF8

@@ -950,3 +950,13 @@ int func190E80(int a, int b)
     int c = b * 0x1A00 + 0x80;
     return a + c;
 }
+
+struct UnkObj191F00
+{
+    int mWords[15]; // 0x3C bytes
+};
+
+void func_00191F00(UnkObj191F00 *dst, UnkObj191F00 *src)
+{
+    *dst = *src;
+}

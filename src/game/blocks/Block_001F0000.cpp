@@ -1058,3 +1058,16 @@ void func_001F3430(char *arg0, int arg1) {
     long *temp_a2 = *(long **)(arg0 + 0xA0);
     *temp_a2 = (*temp_a2 & ~3) | (arg1 & 3);
 }
+
+struct UnkTime1F39A0
+{
+    int a;
+    int b;
+    UnkTime1F39A0(const UnkTime1F39A0 &o) { *this = o; }
+};
+void func_001EB498(void *, UnkTime1F39A0);
+
+void func_001F39A0(char *arg0, const UnkTime1F39A0 &time)
+{
+    func_001EB498(arg0 + 0x44, time);
+}

@@ -1645,3 +1645,12 @@ FontPage1BA7A8 *FontPageCreate1BA7A8(int arg0, int arg1, int arg2, int arg3, int
     }
     return page;
 }
+
+// Copies everything but the buffer pointer, then the contents of the buffer.
+void func_001B8C48(UnkObj1B8BF0 *dst, UnkObj1B8BF0 *src)
+{
+    UnkObj1B6F00 *buf = dst->mSub00;
+    *dst = *src;
+    dst->mSub00 = buf;
+    ActionMemcpy1B6F30((UnkObj1B6F58 *)buf, (UnkObj1B6F58 *)src->mSub00);
+}

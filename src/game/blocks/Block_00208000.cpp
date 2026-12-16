@@ -857,3 +857,13 @@ void func_0020AA78(UnkTree20AA78 *arg0, UnkElem20AA78 *arg1, int arg2)
         arg0->mNodes04[idx] = arg1;
     }
 }
+
+extern "C" f32 InvSqrt208100(f32 x)
+{
+    return 1.0f / sqrtf(x);
+}
+
+f32 InvSqrt208110(f32 x)
+{
+    return 1.0f / sqrtf(x);
+}

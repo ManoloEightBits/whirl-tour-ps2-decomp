@@ -326,3 +326,12 @@ void UnkPtrList10C058::Destroy()
     mArray00->Destroy();
     mArray00 = NULL;
 }
+
+// 0x0010B910 and 0x0010B918: the defaults of AI_Agent, next to AI_Race's code (see AI_Agent.h).
+void AI_Agent::VirtSlot9()
+{
+}
+
+void AI_Agent::VirtSlot10()
+{
+}

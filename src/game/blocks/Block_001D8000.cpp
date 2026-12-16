@@ -1,8 +1,12 @@
 #include "common/types.h"
 
+#include "game/IVP_Time_Event.h"
+
 struct UnkObj1DBC18
 {
     f32 GetField12C();                  // 0x001DBC18
+    IVP_Time1DD7C8 GetTime10C();        // 0x001DBC20
+    IVP_Time1DD7C8 GetTime114();        // 0x001DBC38
     f32 GetFieldAC();                   // 0x001DBC50
     f32 GetFieldB0();                   // 0x001DBC58
     int GetField11C();                  // 0x001DBC60
@@ -28,6 +32,8 @@ struct UnkObj1DBC18
     int GetField20();                   // 0x001DBD08
     int GetField24();                   // 0x001DBD10
     int GetField30();                   // 0x001DBD18
+    IVP_Time1DD7C8 GetTime104();        // 0x001DBD28
+    void SetTime104(const IVP_Time1DD7C8 &time); // 0x001DC540: counts the changes in mField11C
 
     char field_0x0[0x4];
     int mField4;              // 0x4
@@ -53,7 +59,10 @@ struct UnkObj1DBC18
     char field_0xA8[0x4];
     f32 mFieldAC;             // 0xAC
     f32 mFieldB0;             // 0xB0
-    char field_0xB4[0x68];
+    char field_0xB4[0x50];
+    IVP_Time1DD7C8 mTime104;  // 0x104 current time (the events start at it)
+    IVP_Time1DD7C8 mTime10C;  // 0x10C
+    IVP_Time1DD7C8 mTime114;  // 0x114
     int mField11C;            // 0x11C
     char field_0x120[0x8];
     int mField128;            // 0x128
@@ -391,6 +400,10 @@ int func_001DBB68(int arg0)
 }
 
 f32 UnkObj1DBC18::GetField12C() { return mField12C; }
+
+IVP_Time1DD7C8 UnkObj1DBC18::GetTime10C() { return mTime10C; }
+
+IVP_Time1DD7C8 UnkObj1DBC18::GetTime114() { return mTime114; }
 
 f32 UnkObj1DBC18::GetFieldAC() { return mFieldAC; }
 
@@ -752,4 +765,12 @@ f32 func_0020B3D8(); // 0x0020B3D8
 
 void func_001D82D0(long *arg0, int arg1) {
     *arg0 = (*arg0 & ~3) | (arg1 & 3);
+}
+
+IVP_Time1DD7C8 UnkObj1DBC18::GetTime104() { return mTime104; }
+
+void UnkObj1DBC18::SetTime104(const IVP_Time1DD7C8 &time)
+{
+    mField11C++;
+    mTime104 = time;
 }

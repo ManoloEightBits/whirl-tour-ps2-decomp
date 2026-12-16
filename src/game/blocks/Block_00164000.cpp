@@ -785,3 +785,33 @@ void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
     }
 }
 #endif
+
+struct UnkElem1676B0
+{
+    int a;
+    int b;
+};
+struct UnkVecPair1676B0
+{
+    Vec3f v[2];
+};
+struct UnkElemPair1676B0
+{
+    UnkElem1676B0 e[2];
+};
+struct UnkObj1676B0
+{
+    char pad00[0x02];
+    u16 mField02;           // 0x02
+    char pad04[0x08];
+    Vec3f *mArr0C;          // 0x0C
+    UnkElem1676B0 *mArr10;  // 0x10
+};
+
+// Copies elements mField02 and mField02 + 1 of both arrays over elements 0 and 1.
+extern "C" void func_001676B0(void *arg0)
+{
+    UnkObj1676B0 *obj = (UnkObj1676B0 *)arg0;
+    *(UnkVecPair1676B0 *)obj->mArr0C = *(UnkVecPair1676B0 *)&obj->mArr0C[obj->mField02];
+    *(UnkElemPair1676B0 *)obj->mArr10 = *(UnkElemPair1676B0 *)&obj->mArr10[obj->mField02];
+}

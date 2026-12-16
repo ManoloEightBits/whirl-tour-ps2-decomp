@@ -98,6 +98,11 @@ int * AI_Boss::GetPtr174()
     return (int *)&mPos174;
 }
 
+void AI_Boss::SetPos174(const Vec3f &pos)
+{
+    mPos174 = pos;
+}
+
 f32 AI_Boss::GetField180()
 {
     return mField180;
@@ -191,6 +196,11 @@ f32 AI_Boss::VirtSlot8()
 void AI_Boss::SetField138(f32 v)
 {
     mField138 = v;
+}
+
+void AI_Boss::ReduceField138(f32 amount)
+{
+    mField138 = mField138 - mAttack1D8->mWeakness0C * amount >? 0.0f;
 }
 
 f32 AI_Boss::GetField164()
@@ -326,6 +336,16 @@ void AI_Boss::Method15EF08()
         else
             mField134 |= 0x20;
         mField13D = 1;
+    }
+}
+
+// 0x0015EFB8: sets flag 4 and takes weakness * amount from mField138, unless flag 0x100 is set.
+void AI_Boss::TakeDamage(f32 amount)
+{
+    if (!(mFlags20 & 0x100))
+    {
+        mFlags20 |= 4;
+        mField138 = mField138 - mAttack1D8->mWeakness0C * amount >? 0.0f;
     }
 }
 

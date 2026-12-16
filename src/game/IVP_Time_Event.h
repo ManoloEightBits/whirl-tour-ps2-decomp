@@ -7,6 +7,15 @@
 // compiled (interface pragma).
 #pragma interface
 
+// A time of the physics: 8 bytes of 32-bit alignment, copied as one block. Its copy constructor makes GCC pass it
+// by address and return it in memory.
+struct IVP_Time1DD7C8
+{
+    int a;
+    int b;
+    IVP_Time1DD7C8(const IVP_Time1DD7C8 &o) { *this = o; }
+};
+
 // Event managers: two virtual slots, slot 1 pure (the subclasses override it, slot 2 is shared).
 class IVP_Event_Manager
 {

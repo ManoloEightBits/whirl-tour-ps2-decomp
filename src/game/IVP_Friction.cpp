@@ -145,7 +145,7 @@ struct UnkSys1E13F8
 };
 
 extern "C" {
-f32 func_00208100(f32);
+f32 InvSqrt208100(f32);
 void func_001DE498(UnkPair1E13F8 *, void *);
 void func_001DEC80(UnkPair1E13F8 *, void *);
 void func_001DF0C8(void *, void *);
@@ -167,7 +167,7 @@ void IVP_Friction_System::do_simulation_controller(void *event, void *cores)
         f32 f21 = s0->mField54 * s0->mField44 * s0->mField30 * dt * dt;
         if (f21 * f21 + 1e-6f < f20)
         {
-            f32 inv = func_00208100(f20);
+            f32 inv = InvSqrt208100(f20);
             f32 scale = f21 * inv;
             f32 diff = f20 * inv - f21;
             s0->mField48 += diff * s0->mField44 * s0->mField54;

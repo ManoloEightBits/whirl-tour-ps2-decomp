@@ -783,7 +783,7 @@ void func_00123AE8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
     if (player->GetStatFactor() > 0.0f &&
         ((player->IsBoostInactive() && dot >= 0.0f) || (player->IsBoostUnavailable() && dot <= 0.0f)))
     {
-        boss->func_0015EFB8(player->GetStatFactor());
+        boss->TakeDamage(player->GetStatFactor());
         player->ApplySpecialAction(boss->VirtSlot8() <= 0.0f);
     }
     else

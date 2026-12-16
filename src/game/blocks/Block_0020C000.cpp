@@ -1102,3 +1102,59 @@ struct UnkMgr20F7D0
 int func_0020C4F8(const char *, const char *, int); // 0x0020C4F8
 extern const u8 data_002AE741[];
 
+extern "C" f32 sqrtf(f32);
+extern "C" f32 func_00247170__Fv(f32); // 0x00247170: the sine
+
+// Quaternion of the rotation of angular velocity v during t: the sine of each half angle, clamped so that the square
+// root of w stays real.
+extern "C" void QuatFromRotation20BBB8(UnkQuat20C1B8 *q, UnkObj20BB58 *v, f32 t)
+{
+    t *= 0.5f;
+    q->mX00 = func_00247170__Fv(v->mField00 * t);
+    q->mY04 = func_00247170__Fv(v->mField04 * t);
+    q->mZ08 = func_00247170__Fv(v->mField08 * t);
+    q->mW0C = sqrtf(1.0f - (q->mX00 * q->mX00 + q->mY04 * q->mY04 + q->mZ08 * q->mZ08 <? 1.0f));
+}
+
+// The same with the first two terms of the sine's series, for small angles.
+void QuatFromSmallRotation20BC60(UnkQuat20C1B8 *q, UnkObj20BB58 *v, f32 t)
+{
+    t *= 0.5f;
+    f32 x = v->mField00 * t;
+    x = x - x * x * x * 0.16666667f;
+    q->mX00 = x;
+    f32 y = v->mField04 * t;
+    y = y - y * y * y * 0.16666667f;
+    q->mY04 = y;
+    f32 z = v->mField08 * t;
+    z = z - z * z * z * 0.16666667f;
+    q->mZ08 = z;
+    q->mW0C = sqrtf(1.0f - (x * x + y * y + z * z));
+}
+
+// The same, but a rotation too large for a unit quaternion is scaled down to length 0.997.
+void QuatFromRotationScaled20BCF8(UnkQuat20C1B8 *q, UnkObj20BB58 *v, f32 t)
+{
+    t *= 0.5f;
+    q->mX00 = func_00247170__Fv(v->mField00 * t);
+    q->mY04 = func_00247170__Fv(v->mField04 * t);
+    q->mZ08 = func_00247170__Fv(v->mField08 * t);
+    f32 len = q->mX00 * q->mX00 + q->mY04 * q->mY04 + q->mZ08 * q->mZ08;
+    if (len > 1.0f)
+    {
+        f32 scale = 0.997f / sqrtf(len);
+        q->mX00 *= scale;
+        q->mY04 *= scale;
+        q->mZ08 *= scale;
+        len = q->mX00 * q->mX00 + q->mY04 * q->mY04 + q->mZ08 * q->mZ08;
+    }
+    q->mW0C = sqrtf(1.0f - len);
+}
+
+void QuatFromAngles20BDF0(UnkQuat20C1B8 *q, f32 x, f32 y, f32 z)
+{
+    q->mX00 = func_00247170__Fv(x * 0.5f);
+    q->mY04 = func_00247170__Fv(y * 0.5f);
+    q->mZ08 = func_00247170__Fv(z * 0.5f);
+    q->mW0C = sqrtf(1.0f - (q->mX00 * q->mX00 + q->mY04 * q->mY04 + q->mZ08 * q->mZ08));
+}

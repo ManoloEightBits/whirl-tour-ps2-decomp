@@ -421,3 +421,9 @@ void AI_Pedestrian::func_00105DF0(f32 dt)
     ((IP_PosCtrl *)mField158)->SetPos0C(&sp0);
 }
 #endif
+
+// 0x00106568: the default of AI_Agent, next to AI_Pedestrian's code (see AI_Agent.h).
+f32 AI_Agent::VirtSlot8()
+{
+    return 0.0f;
+}

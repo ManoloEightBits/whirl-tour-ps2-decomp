@@ -538,3 +538,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   From 68 bytes it is a loop of 32-byte blocks, once with `ldl`/`sdl` and once with `ld`/`sd`, chosen by `(src | dst) & 7`.
   Drafts show it as `M2C_COPY<bytes>(dst, src)`.
 - **`rsqrt.s $fd, $fs, $ft`** is `a / sqrtf(b)` with `-ffast-math`. `sqrtf` must be declared `extern "C"` (a C++ declaration is a call).
+- **An 8-byte structure copied through memory instead of a register is a class with a copy constructor.** `C(const C &o) { *this = o; }`
+  makes GCC return it through a hidden pointer (`$a0`, with `this` in `$a1`, and the pointer returned in `$v0`) and pass it by the
+  address of a copy on the stack. The physics time (`IVP_Time1DD7C8`) is one: `0x001DBC20`, `0x001F39A0`, `0x001DD8E8`.
+- **`a >? 0.0f` gives `max.s $f1, $f1, $f2`** with the first operand as destination (`AI_Boss::TakeDamage`).
