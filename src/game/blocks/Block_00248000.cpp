@@ -627,3 +627,80 @@ int func_0024A9A0(int arg0, int arg1, const char *arg2, const char *arg3)
 }
 #endif
 
+int func_0024AB08(int arg0, int arg1) {
+    int temp_v0;
+    if (func_002399B0(data_0027FE84) < 0) {
+        return -0xC8;
+    }
+    if (data_002B8F00[9] == 0) {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    data_002B8F80[2] = arg1;
+    data_002B8F80[1] = arg0;
+    temp_v0 = func_0023BB40(data_002B8F00, 0x11, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    if (temp_v0 == 0) {
+        data_0027FE80 = 0x11;
+    } else {
+        SignalSema(data_0027FE84);
+    }
+    return temp_v0;
+}
+
+int func_0024A1F0(int arg0, int arg1, const char *arg2, int arg3, int arg4, int arg5) {
+    int r;
+    if (func_002399B0(data_0027FE84) < 0) {
+        return -0xC8;
+    }
+    if (data_002B8F00[9] == 0) {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    if (arg2 == 0 || *arg2 == 0) {
+        SignalSema(data_0027FE84);
+        return -0xD2;
+    }
+    *(int *)(data_002B8FB0 + 0) = arg0;
+    *(int *)(data_002B8FB0 + 4) = arg1;
+    *(int *)(data_002B8FB0 + 8) = arg3;
+    *(int *)(data_002B8FB0 + 0xC) = arg4;
+    *(int *)(data_002B8FB0 + 0x10) = arg5;
+    strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
+    data_002B8FB0[0x413] = 0;
+    if (arg4 >= 0) {
+        func_00241790((void *)arg5, arg4 << 6);
+    }
+    r = func_0023BB40(data_002B8F00, 0xD, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
+    if (r == 0) {
+        data_0027FE80 = 0xD;
+    } else {
+        SignalSema(data_0027FE84);
+    }
+    return r;
+}
+
+int func_0024ABD0(int arg0, int arg1, const char *arg2) {
+    int r;
+    if (func_002399B0(data_0027FE84) < 0) {
+        return -0xC8;
+    }
+    if (data_002B8F00[9] == 0) {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    if (arg2 == 0 || *arg2 == 0) {
+        SignalSema(data_0027FE84);
+        return -0xD2;
+    }
+    *(int *)(data_002B8FB0 + 0) = arg0;
+    *(int *)(data_002B8FB0 + 4) = arg1;
+    strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
+    data_002B8FB0[0x413] = 0;
+    r = func_0023BB40(data_002B8F00, 0x12, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
+    if (r == 0) {
+        data_0027FE80 = 0x12;
+    } else {
+        SignalSema(data_0027FE84);
+    }
+    return r;
+}

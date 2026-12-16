@@ -193,3 +193,13 @@ extern u8 data_002B7C80[];
 
 int func_0023C7C8_2(int); // 0x0023C7C8
 
+struct SemaParam23E110
+{
+    int currentCount;
+    int maxCount;
+    int initCount;
+    int numWaitThreads;
+    u32 attr;
+    void *option;
+};
+

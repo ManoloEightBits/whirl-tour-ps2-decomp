@@ -394,10 +394,11 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   puts `$ra` at the bottom, `-114` uses `sq`, and `-fopt-stack` gives `sd` in 8-byte slots. **`ee-gcc2.9-991111-01`**
   (native Linux binary from `decompme/compilers`) **without `-fno-exceptions`** matches both this exact
   16-byte `sd`/`ld` prologue/epilogue and `jal` single-call wrappers (with `-fno-exceptions` it turns
-  single-call wrappers into `j` tail-calls). Wired in `tools/verify.py` for 10 of 12 runtime blocks
-  (`Block_0022C000` and `Block_00244000` remain on `-136` via `RUNTIME_136_BLOCKS`). Note that a 16 KB
-  `Block_*` can mix `.o` files built with different compilers (for instance `Block_0022C000` has `-136`
-  C++ EH/RTTI followed by `991111-01` `ldsd` libc code), so when a block mixes both, split the
+  single-call wrappers into `j` tail-calls). Wired in `tools/verify.py` for 11 of 12 runtime blocks
+  (only `Block_00244000` remains on `-136` via `RUNTIME_136_BLOCKS`). Note that a 16 KB
+  `Block_*` can mix `.o` files built with different compilers or flags (for instance `Block_0022C000`
+  has `991111-01` `-fno-exceptions` `frame.c` at `0x0022BFE8..0x0022CF57` followed by `991111-01`
+  without `-fno-exceptions`), so when a block mixes both, split the
   functions into a separate TU/file and assign its compiler in `tools/verify.py` (`tool_dir_for`).
 - **Symbols.** When a function's declaration differs from its symbol (a `__FPv` placeholder against the real
   signature), keep both names in `config/symbols.txt`; a caller declared with the old one is otherwise kept as

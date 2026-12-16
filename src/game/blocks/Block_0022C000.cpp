@@ -86,7 +86,13 @@ int *h = data_002B4CF8; n[2] = a0; n[5] = (int)h; data_002B4CF8 = n; n[0]=0; n[3
 
 void func_0022CB18(int a0, int *n)
 {
-int *h = data_002B4CF8; n[3] = a0; n[5] = (int)h; data_002B4CF8 = n; n[2] = a0; n[0]=0; n[4]=0; n[1]=0;
+    int *h = data_002B4CF8;
+    do { n[3] = a0; n[5] = (int)h; } while (0);
+    data_002B4CF8 = n;
+    n[2] = a0;
+    n[0] = 0;
+    n[4] = 0;
+    n[1] = 0;
 }
 
 void func_0022CFC8(int *a, int b, int c, int d)
@@ -199,4 +205,164 @@ void func_0022C370(UnkNode22C370 *arg0, UnkArr22C370 *arg1, u32 *arg2, u32 *arg3
     *arg2 = minAddr;
     *arg3 = maxAddr;
 }
+
+void *func_0022E5F0(UnkReent *r, int n)
+{
+    int sz = n * 0x58;
+    u8 *p = (u8 *)malloc_r(r, sz + 0xC);
+    void *ret = 0;
+    if (p != 0)
+    {
+        u8 *arr = p + 0xC;
+        *(int *)(p + 4) = n;
+        *(int *)p = 0;
+        *(u8 **)(p + 8) = arr;
+        memset(arr, 0, sz);
+        ret = p;
+    }
+    return ret;
+}
+
+int func_0022E828(u8 *arg0, int (*arg1)(void *))
+{
+    int ret = 0;
+    u8 *g = arg0 + 0x1D8;
+    while (g != 0)
+    {
+        int i = *(int *)(g + 4);
+        u8 *fp = *(u8 **)(g + 8);
+        while (--i >= 0)
+        {
+            if (*(s16 *)(fp + 0xC) != 0)
+                ret |= arg1(fp);
+            fp += 0x58;
+        }
+        g = *(u8 **)g;
+    }
+    return ret;
+}
+
+struct UnkVirt22DC30
+{
+    int pad00;
+    virtual void Slot0();
+    virtual void Slot1(int, int, int, int, int);
+};
+
+void func_0022DC30(UnkVirt22DC30 *(*arg0)(), int (*arg1)(), int arg2, int arg3, int (*arg4)(), int arg5)
+{
+    arg0()->Slot1(arg1(), arg2, arg3, arg4(), arg5);
+}
+
+struct UnkVirt22D060
+{
+    int pad00;
+    virtual void Slot0();
+    virtual int Slot1(int, int, int, int, int, void *);
+};
+
+struct UnkTi22DD18 { void *m0; void *m4; };
+extern UnkTi22DD18 data_0027CE28;
+extern char data_002AE5A8[];
+extern char data_002AE668[];
+
+void func_0022B308(); // 0x0022B308
+extern char data_002AE560[];
+extern char data_002AE570[];
+extern char data_002AE580[];
+extern int data_002B1008;
+extern int data_002B1010;
+extern int data_002BCFA0;
+extern int data_002BCFB0;
+extern "C" void free(void *); // 0x0022E908
+
+int *func_0022D4C0()
+{
+    if (data_002BCFA0 == 0)
+    {
+        func_0022B308();
+        func_0022CFF0(&data_002BCFA0, (int)data_002AE560, (int)&data_002B1008);
+    }
+    return &data_002BCFA0;
+}
+
+int *func_0022D558()
+{
+    if (data_002BCFB0 == 0)
+    {
+        func_0022B308();
+        func_0022CFF0(&data_002BCFB0, (int)data_002AE570, (int)&data_002B1008);
+    }
+    return &data_002BCFB0;
+}
+
+int *func_0022D5E8()
+{
+    if (data_002B1010 == 0)
+        func_0022D010(&data_002B1010, (int)data_002AE580);
+    return &data_002B1010;
+}
+
+extern char __tf19__pointer_type_info[];
+
+int func_0022DB18(u8 *arg0)
+{
+    int v0 = 0;
+    if (arg0 != 0)
+    {
+        u8 *vt = *(u8 **)(arg0 + 4);
+        typedef int (*DynFn)(int, void *, int, void *, int *(*)(), void *);
+        v0 = ((DynFn)func_0022DC30)(*(int *)(vt + 4), __tf19__pointer_type_info, 1, arg0 + *(s16 *)vt, func_0022D5E8, arg0);
+    }
+    return v0 != 0;
+}
+
+#ifdef NON_MATCHING
+// 0x0022F9A0: 11 of 162 words differ (initial tim/days load scheduling).
+void func_0022F5D0(void *); // 0x0022F5D0
+extern const int data_002AE880[];
+
+#define ISLEAP_22F9A0(y) (((y) % 4) == 0 && (((y) % 100) != 0 || (((y) + 1900) % 400) == 0))
+
+s64 func_0022F9A0(int *tim_p)
+{
+    func_0022F5D0(tim_p);
+    s64 tim = tim_p[0] + tim_p[1] * 60 + tim_p[2] * 3600;
+    s64 days = 0;
+    days += tim_p[3] - 1;
+    days += data_002AE880[tim_p[4]];
+    if (tim_p[4] > 1 && ISLEAP_22F9A0(tim_p[5]))
+        days++;
+    tim_p[7] = (int)days;
+    if (tim_p[5] > 10000 || tim_p[5] < -10000)
+        return -1;
+    if (tim_p[5] > 70)
+    {
+        for (int year = 70; year < tim_p[5]; year++)
+            days += ISLEAP_22F9A0(year) ? 366 : 365;
+    }
+    else if (tim_p[5] < 70)
+    {
+        int year;
+        for (year = 69; year > tim_p[5]; year--)
+            days -= ISLEAP_22F9A0(year) ? 366 : 365;
+        days -= ISLEAP_22F9A0(year) ? 366 : 365;
+    }
+    tim_p[6] = (int)((days + 4) % 7);
+    if (tim_p[6] < 0)
+        tim_p[6] += 7;
+    return tim + days * 86400;
+}
+#endif
+
+int func_0022CF88(const char **arg0, const char **arg1)
+{
+    return arg1 == arg0 || strcmp(*arg0, *arg1) == 0;
+}
+
+u8 *read_sleb128(u8 *, int *);     // 0x0022BF70
+u8 *read_uleb128(u8 *, int *);     // 0x0022BF28
+extern "C" unsigned int strlen(const char *); // 0x00231A0C
+
+void func_0022C3F8(void *); // 0x0022C3F8
 

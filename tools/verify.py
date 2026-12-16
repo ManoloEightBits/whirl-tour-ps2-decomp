@@ -47,7 +47,7 @@ TOOL_DIR = 'lib/gcc-lib/ee/2.95.3'
 # whose address lies in that region are compiled with it.
 RUNTIME_COMPILER = 'ee-gcc2.9-991111-01'
 RUNTIME_136_COMPILER = 'ee-gcc2.95.3-136'
-RUNTIME_136_BLOCKS = {'Block_0022C000', 'Block_00244000'}
+RUNTIME_136_BLOCKS = {'Block_00244000'}
 RUNTIME_991111_TOOL_DIR = 'lib/gcc-lib/ee/2.9-ee-991111-01'
 RUNTIME_RANGE = (0x00228F30, 0x00256268)
 ASSEMBLER_COMPILER = 'ee-gcc2.95.2-273a'

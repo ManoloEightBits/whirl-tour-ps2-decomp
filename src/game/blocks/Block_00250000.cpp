@@ -936,3 +936,39 @@ int func_00253648(int arg0, int arg1, char *arg2, int)
 
 extern "C" s64 func_0022E3A8(s64, s64); // 0x0022E3A8
 
+extern "C" int sprintf(char *, const char *, ...);
+extern char data_002B08A8[];
+
+int func_002518B0(int *arg0) {
+    char sp0[256];
+    int *temp_v0 = (int *)data_0027FF54->mSub40;
+    int temp_a0 = temp_v0[0xE0 / 4];
+    int var_s0;
+    if (temp_a0 != 0) {
+        var_s0 = (temp_v0[0xDC / 4] >= arg0[1] && temp_a0 >= arg0[2]);
+    } else {
+        var_s0 = temp_v0[0xE4 / 4] >= arg0[3] * arg0[4];
+    }
+    if (!var_s0) {
+        sprintf(sp0, data_002B08A8, arg0[1], arg0[2]);
+        MpegError24C880(sp0);
+    }
+    return var_s0;
+}
+
+extern "C" void func_0024BFE8(int, int *);
+extern "C" void func_00250240(int);
+
+void func_00251FE8(int arg0, int arg1) {
+    int sp0[6];
+    int temp_a3 = arg1 << 6;
+    while (*(volatile int *)0x10002010 < 0) {}
+    *(volatile int *)0x1000B010 = arg0 & 0x0FFFFFFF;
+    *(volatile int *)0x1000B020 = temp_a3;
+    *(volatile int *)0x1000B000 = 0x100;
+    func_00250240(arg1 | 0x70000000);
+    sp0[0] = 4;
+    func_0024BFE8((int)data_0027FF54, sp0);
+    while ((*(volatile unsigned int *)0x1000B000 >> 8) & 1) {}
+    while (*(volatile int *)0x10002010 < 0) {}
+}
