@@ -283,7 +283,7 @@ struct UnkObj14EB68
 };
 
 void *MemAllocAligned1BD558(int, int);                  // 0x001BD558
-void func_0014EBE0(UnkObj14EB68 *, int, void *); // 0x0014EBE0
+void InitDynamicEnvNode14EBE0(UnkObj14EB68 *, int, void *); // 0x0014EBE0
 void ArrayGrow1BB1B0(void *, int);                // 0x001BB1B0
 
 UnkObj14EB68 *func_0014EB68(int arg0)
@@ -291,7 +291,7 @@ UnkObj14EB68 *func_0014EB68(int arg0)
     UnkObj14EB68 *obj = (UnkObj14EB68 *)MemAllocAligned1BD558(0xB0, 4);
     if (obj != 0)
     {
-        func_0014EBE0(obj, arg0, MemAllocAligned1BD558(arg0 << 7, 4));
+        InitDynamicEnvNode14EBE0(obj, arg0, MemAllocAligned1BD558(arg0 << 7, 4));
         void *arr = ArrayCreate1BB0E0(0x94);
         obj->mFieldA4 = arr;
         ArrayGrow1BB1B0(arr, 0x64);
@@ -554,7 +554,7 @@ void func_00126620(int, int, int, int);          // 0x00126620
 int Action182F88(int);                          // 0x001264F0
 extern "C" void *__builtin_new(unsigned int);
 int func_00168170(void *, int);                  // 0x00168170
-void func_001B3BE8(void *, int, int);            // 0x001B3BE8
+void Mat4x4FromQuat1B3BE8(void *, int, int);            // 0x001B3BE8
 void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *);// 0x001B3900
 extern int data_0014ED98;
 extern int data_0014F820;
@@ -597,7 +597,7 @@ void func_0014F858(UnkObj14EDD8 *arg0, int arg1, int arg2, int arg3)
         sp40 = func_00168170(__builtin_new(0x60), info);
         if (sp40 != 0)
         {
-            func_001B3BE8(&sp0, arg1, arg2);
+            Mat4x4FromQuat1B3BE8(&sp0, arg1, arg2);
             Mat4x4Copy1B3900((Mat4x4f *)(sp40 + 0x10), &sp0);
             ArrayPushBack1BB250((int)arg0->mArrB4, &sp40);
             func_00126620(arg3, sp40, (int)&data_0014F820, 0);
@@ -964,7 +964,7 @@ void func_0014F778(char *arg0, int arg1, int arg2, int arg3)
         sp40 = func_00194DE0(v);
         if (sp40 != 0)
         {
-            func_001B3BE8(&sp0, arg1, arg2);
+            Mat4x4FromQuat1B3BE8(&sp0, arg1, arg2);
             Mat4x4Copy1B3900((Mat4x4f *)(sp40 + 0x30), &sp0);
             ArrayPushBack1BB250(*(int *)(arg0 + 0xB0), &sp40);
             func_00126620(arg3, sp40, (int)func_0014F730, 0);
@@ -973,14 +973,14 @@ void func_0014F778(char *arg0, int arg1, int arg2, int arg3)
 }
 
 void func_00126198(int, int, int);
-void func_0014E9D0(void *, int, void *);
+void InitStaticEnvNode14E9D0(void *, int, void *);
 
 void *func_0014CDC0(int arg0)
 {
     char *p = (char *)MemAllocAligned1BD558(0xF0, 4);
     if (p != 0)
     {
-        func_0014E9D0(p, arg0, MemAllocAligned1BD558(arg0 * 0xD0, 4));
+        InitStaticEnvNode14E9D0(p, arg0, MemAllocAligned1BD558(arg0 * 0xD0, 4));
         *(void **)(p + 0xA0) = ArrayCreate1BB0E0(4);
         *(void **)(p + 0xA4) = ArrayCreate1BB0E0(4);
         *(void **)(p + 0xA8) = ArrayCreate1BB0E0(4);
@@ -1096,7 +1096,7 @@ char *func_0014CB88(char *arg0, UnkObjDef *arg1)
     if (obj != 0)
     {
         func_0014FB08((EnvObj *)obj, arg1, 0);
-        func_001B3BE8(obj + 0x20, (int)(arg0 + 0x24), (int)(arg0 + 0x18));
+        Mat4x4FromQuat1B3BE8(obj + 0x20, (int)(arg0 + 0x24), (int)(arg0 + 0x18));
         *(f32 *)(obj + 0x60) = *(f32 *)(arg0 + 0x24);
         *(f32 *)(obj + 0x64) = *(f32 *)(arg0 + 0x28);
         *(f32 *)(obj + 0x68) = *(f32 *)(arg0 + 0x2C);
@@ -1482,7 +1482,7 @@ extern "C" void func_0014D788__FPc();               // 0x0014D788
 extern "C" void func_0014FD78__Fi();                // 0x0014FD78
 extern "C" void func_00150278__Fi();                // 0x00150278
 
-void func_0014E9D0(void *arg0, int arg1, int arg2)
+void InitStaticEnvNode14E9D0(void *arg0, int arg1, int arg2)
 {
     func_001973A0__Fifff(arg0, 0.0f, 0.0f, 0.0f);
     SceneNodeSetName197468(arg0, "static env");
@@ -1509,7 +1509,7 @@ void func_0014E9D0(void *arg0, int arg1, int arg2)
     *(int *)((char *)arg0 + 0xD8) = 0;
 }
 
-void func_0014EBE0(UnkObj14EB68 *arg0, int arg1, void *arg2)
+void InitDynamicEnvNode14EBE0(UnkObj14EB68 *arg0, int arg1, void *arg2)
 {
     func_001973A0__Fifff(arg0, 0.0f, 0.0f, 0.0f);
     SceneNodeSetName197468(arg0, "dynamic env");
@@ -1555,7 +1555,7 @@ void func_0014D950(char *arg0, char *arg1, int arg2)
 {
     func_0014FB08__FP6EnvObjP9UnkObjDefi(arg0, arg2, 0);
     do { *(int *)(arg0 + 0) = *(int *)(arg1 + 0); } while (0);
-    func_001B3BE8(arg0 + 0x20, (int)(arg1 + 0x24), (int)(arg1 + 0x18));
+    Mat4x4FromQuat1B3BE8(arg0 + 0x20, (int)(arg1 + 0x24), (int)(arg1 + 0x18));
     *(int *)(arg0 + 0x64) = 0;
     *(f32 *)(arg0 + 0x60) = *(f32 *)(arg1 + 0x40);
     *(int *)(arg0 + 0x68) = func_001B07C8((int *)arg1, 0);

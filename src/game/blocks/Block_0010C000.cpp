@@ -1,6 +1,6 @@
 #include "common/types.h"
 
-void func_001B38D0(void *); // 0x001B38D0
+void Mat4x4Identity1B38D0(void *); // 0x001B38D0
 
 struct UnkObj10C020
 {
@@ -59,7 +59,7 @@ struct UnkObj10BE20
     int mField50;
 };
 
-void func_001B3BE8(void *, int, int); // 0x001B3BE8
+void Mat4x4FromQuat1B3BE8(void *, int, int); // 0x001B3BE8
 
 struct UnkMsg10BD68
 {
@@ -110,7 +110,7 @@ int func_0010BD68(UnkMsg10BD68 *arg0)
             {
                 UnkTgt10BD68 *o = buf[i];
                 if (id == o->mField44)
-                    func_001B3BE8(o, (int) arg0 + 0x24, (int) arg0 + 0x18);
+                    Mat4x4FromQuat1B3BE8(o, (int) arg0 + 0x24, (int) arg0 + 0x18);
             }
         }
     }
@@ -144,7 +144,7 @@ void func_0010BFA0(UnkObj10BFA0 *arg0)
 
 void UnkObj10C020::Init10C020()
 {
-    func_001B38D0(this);
+    Mat4x4Identity1B38D0(this);
     mField50 = 0;
     do
     {
@@ -280,7 +280,7 @@ void *func_0010FED0(void *arg0Void, int arg1, int arg2, int arg3)
     func_0014FB08__FP6EnvObjP9UnkObjDefi(arg0, 0, 0);
     *(int *)(arg0 + 0xE4) = 0;
     char sp0[0x40];
-    func_001B38D0(sp0);
+    Mat4x4Identity1B38D0(sp0);
     func_0010E618(arg0, sp0, arg1, arg2, arg3, 0x07DEE97C, 0.0f);
     return arg0;
 }
@@ -335,7 +335,7 @@ void *func_0010FDD8(char *arg0, char *arg1, int arg2, f32 *arg3)
     int s4 = (int)(arg1 + 0x24);
     func_0014FB08__FP6EnvObjP9UnkObjDefi(arg0, arg2, 0);
     int s3 = (int)(arg1 + 0x18);
-    func_001B3BE8(&sp0, s4, s3);
+    Mat4x4FromQuat1B3BE8(&sp0, s4, s3);
     f32 f3 = arg3[3];
     sp40.z = arg3[0];
     sp50.y = arg3[1];

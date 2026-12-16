@@ -14,9 +14,9 @@ int __errno()
     return _impure_ptr;
 }
 
-void func_00239A10(u32 *);             // 0x00239A10
-void func_00239C70(u8 *, int, int);    // 0x00239C70
-int func_00254300();                   // 0x00254300
+void GetOsdConfigParam(u32 *);             // 0x00239A10
+void GetOsdConfigParam2(u8 *, int, int);    // 0x00239C70
+int IsRomRegionT254300();                   // 0x00254300
 extern u8 data_002809F7;
 
 #ifdef NON_MATCHING
@@ -27,20 +27,20 @@ u8 PrintTimeNotation2545A8()
     u8 sp4;
     u8 var_s0;
 
-    if (func_00254300() != 0)
+    if (IsRomRegionT254300() != 0)
     {
         var_s0 = data_002809F7;
     }
     else
     {
-        func_00239A10(&sp0);
+        GetOsdConfigParam(&sp0);
         if (!((sp0 >> 0xD) & 7))
         {
             var_s0 = 0;
         }
         else
         {
-            func_00239C70(&sp4, 1, 1);
+            GetOsdConfigParam2(&sp4, 1, 1);
             var_s0 = (sp4 >> 5) & 1;
             printf("TimeNotation=%d\n", var_s0);
         }
@@ -61,78 +61,78 @@ struct UnkRtc2546E8
     u8 mField07;
 };
 
-void func_00254C10(const char *, int, const char *); // 0x00254C10
+void __assert(const char *, int, const char *); // 0x00254C10
 
-int func_00254690(int);                              // 0x00254690
+int BcdToInt254690(int);                              // 0x00254690
 
-int func_00254628(int c)
+int IntToBcd254628(int c)
 {
     unsigned int v = (unsigned int)c & 0xFF;
     if (v >= 0x64)
     {
-        func_00254C10("libscf.c", 0x119, "c <=99");
+        __assert("libscf.c", 0x119, "c <=99");
     }
     return ((v / 10) * 6 + v) & 0xFF;
 }
 
 #ifdef NON_MATCHING
 // 0x00254690: 6 of 21 words differ (mult $v0, $v0, $v1 vs mult $zero, $v0, $v1 + mflo)
-int func_00254690(int c)
+int BcdToInt254690(int c)
 {
     unsigned int v = (unsigned int)c & 0xFF;
     if (v >= 0x9A)
     {
-        func_00254C10("libscf.c", 0x126, "c <= 0x99");
+        __assert("libscf.c", 0x126, "c <= 0x99");
     }
     return (v - ((v >> 4) * 6)) & 0xFF;
 }
 #endif
 
-void func_002546E8(UnkRtc2546E8 *prtc)
+void RtcBcdToInt2546E8(UnkRtc2546E8 *prtc)
 {
     if (prtc == 0)
     {
-        func_00254C10("libscf.c", 0x132, "prtc != NULL");
+        __assert("libscf.c", 0x132, "prtc != NULL");
     }
-    prtc->mField07 = func_00254690(prtc->mField07);
-    prtc->mField06 = func_00254690(prtc->mField06);
-    prtc->mField05 = func_00254690(prtc->mField05);
-    prtc->mField03 = func_00254690(prtc->mField03);
-    prtc->mField02 = func_00254690(prtc->mField02);
-    prtc->mField01 = func_00254690(prtc->mField01);
+    prtc->mField07 = BcdToInt254690(prtc->mField07);
+    prtc->mField06 = BcdToInt254690(prtc->mField06);
+    prtc->mField05 = BcdToInt254690(prtc->mField05);
+    prtc->mField03 = BcdToInt254690(prtc->mField03);
+    prtc->mField02 = BcdToInt254690(prtc->mField02);
+    prtc->mField01 = BcdToInt254690(prtc->mField01);
 }
 
-void func_00254770(UnkRtc2546E8 *prtc)
+void RtcIntToBcd254770(UnkRtc2546E8 *prtc)
 {
     if (prtc == 0)
     {
-        func_00254C10("libscf.c", 0x141, "prtc != NULL");
+        __assert("libscf.c", 0x141, "prtc != NULL");
     }
-    prtc->mField07 = func_00254628(prtc->mField07);
-    prtc->mField06 = func_00254628(prtc->mField06);
-    prtc->mField05 = func_00254628(prtc->mField05);
-    prtc->mField03 = func_00254628(prtc->mField03);
-    prtc->mField02 = func_00254628(prtc->mField02);
-    prtc->mField01 = func_00254628(prtc->mField01);
+    prtc->mField07 = IntToBcd254628(prtc->mField07);
+    prtc->mField06 = IntToBcd254628(prtc->mField06);
+    prtc->mField05 = IntToBcd254628(prtc->mField05);
+    prtc->mField03 = IntToBcd254628(prtc->mField03);
+    prtc->mField02 = IntToBcd254628(prtc->mField02);
+    prtc->mField01 = IntToBcd254628(prtc->mField01);
 }
 
-int func_0023CA70(const char *, int); // 0x0023CA70
-int func_0023D0B0(int, char *, int);  // 0x0023D0B0
-void func_0023CCF8(int);              // 0x0023CCF8
+int sceOpen(const char *, int); // 0x0023CA70
+int sceRead(int, char *, int);  // 0x0023D0B0
+void sceClose(int);              // 0x0023CCF8
 extern char data_002809F8[];
 extern char data_002B0AE8[];
 extern char data_002B0B00[];
 
-char *func_00254260()
+char *GetRomVersion254260()
 {
     if (data_002809F8[0] == 0)
     {
-        int fd = func_0023CA70("rom0:ROMVER", 1);
+        int fd = sceOpen("rom0:ROMVER", 1);
         if (fd == -1)
             printf(data_002B0AE8);
-        if (func_0023D0B0(fd, data_002809F8, 0xE) == -1)
+        if (sceRead(fd, data_002809F8, 0xE) == -1)
             printf(data_002B0B00);
-        func_0023CCF8(fd);
+        sceClose(fd);
     }
     return data_002809F8;
 }
@@ -164,27 +164,27 @@ u8 func_002543C0()
 {
     u32 sp0;
 
-    if (func_00254300() != 0)
+    if (IsRomRegionT254300() != 0)
     {
         return data_002809F2;
     }
-    func_00239A10(&sp0);
+    GetOsdConfigParam(&sp0);
     return (sp0 >> 1) & 3;
 }
 
-int func_00254440()
+int GetTimezoneMinutes254440()
 {
     u32 sp0;
     s16 var_s0;
 
-    if (func_00254300() != 0)
+    if (IsRomRegionT254300() != 0)
     {
         var_s0 = data_002809F0;
     }
     else
     {
         var_s0 = 0x21C;
-        func_00239A10(&sp0);
+        GetOsdConfigParam(&sp0);
         if ((sp0 >> 0xD) & 7)
         {
             var_s0 = (s16) ((int) sp0 >> 0x15);
@@ -194,10 +194,10 @@ int func_00254440()
     return (int) var_s0;
 }
 
-int func_00254300()
+int IsRomRegionT254300()
 {
     if (data_002809F8[0] == 0)
-        func_00254260();
+        GetRomVersion254260();
     return data_002809F8[4] == 0x54;
 }
 
@@ -221,9 +221,9 @@ extern u8 data_002809F5;
 int func_00254400()
 {
     u32 sp0;
-    if (func_00254300() != 0)
+    if (IsRomRegionT254300() != 0)
         return data_002809F5;
-    func_00239A10(&sp0);
+    GetOsdConfigParam(&sp0);
     return sp0 & 1;
 }
 
@@ -239,7 +239,7 @@ struct UnkFile254D90
     UnkReent254D90 *mReent54;
 };
 
-void func_0022E760(UnkReent254D90 *); // 0x0022E760
+void InitStdio22E760(UnkReent254D90 *); // 0x0022E760
 void func_00254E08(UnkReent254D90 *, UnkFile254D90 *, int, int); // 0x00254E08
 
 #ifdef NON_MATCHING
@@ -253,7 +253,7 @@ void func_00254D90(UnkFile254D90 *arg0, int arg1, int arg2)
         arg0->mReent54 = r;
     }
     if (r->mField38 == 0)
-        func_0022E760(r);
+        InitStdio22E760(r);
     func_00254E08(arg0->mReent54, arg0, arg1, arg2);
 }
 #endif
@@ -268,14 +268,14 @@ extern char data_002B0B28[];
 u8 func_00254528() {
     struct { u32 a; u8 b; } s;
     u8 var_s0;
-    if (func_00254300() != 0) {
+    if (IsRomRegionT254300() != 0) {
         var_s0 = data_002809F6;
     } else {
-        func_00239A10(&s.a);
+        GetOsdConfigParam(&s.a);
         if (!((s.a >> 0xD) & 7)) {
             var_s0 = 0;
         } else {
-            func_00239C70(&s.b, 1, 1);
+            GetOsdConfigParam2(&s.b, 1, 1);
             var_s0 = (s.b >> 4) & 1;
             printf(data_002B0B40, var_s0);
         }
@@ -289,14 +289,14 @@ u8 func_00254528() {
 u32 func_002544A8() {
     struct { u32 a; u8 b; } s;
     u8 var_s0;
-    if (func_00254300() != 0) {
+    if (IsRomRegionT254300() != 0) {
         var_s0 = data_002809F3;
     } else {
-        func_00239A10(&s.a);
+        GetOsdConfigParam(&s.a);
         if (!((s.a >> 0xD) & 7)) {
             var_s0 = 0;
         } else {
-            func_00239C70(&s.b, 1, 1);
+            GetOsdConfigParam2(&s.b, 1, 1);
             var_s0 = (u8)(s.b >> 6);
             printf(data_002B0B28, (u32)var_s0);
         }
@@ -305,10 +305,10 @@ u32 func_002544A8() {
 }
 #endif
 
-extern "C" int func_00239850();
-void func_0023B300(int);
-extern "C" void func_0023BD70(void *, int);
-extern "C" void func_0023BE08(void *, int, void *, void *, int, int, void *);
+extern "C" int GetThreadId();
+void sceSifInitRpc(int);
+extern "C" void sceSifSetRpcQueue(void *, int);
+extern "C" void sceSifRegisterRpc(void *, int, void *, void *, int, int, void *);
 void func_0023C220(void *);
 extern char data_00254180[];
 extern char data_002BC5C0[];
@@ -316,46 +316,46 @@ extern char data_002BC5C0[];
 void func_00254118() {
     int sp0[8];
     int sp20[20];
-    func_0023B300(0);
-    func_0023BD70(sp0, func_00239850());
-    func_0023BE08(sp20, 0x80000704, data_00254180, data_002BC5C0, 0, 0, sp0);
+    sceSifInitRpc(0);
+    sceSifSetRpcQueue(sp0, GetThreadId());
+    sceSifRegisterRpc(sp20, 0x80000704, data_00254180, data_002BC5C0, 0, 0, sp0);
     func_0023C220(sp0);
 }
 
 
-void func_002548E0(UnkRtc2546E8 *); // 0x002548E0
+void RtcPrevDay2548E0(UnkRtc2546E8 *); // 0x002548E0
 
 // Goes back one hour, and to the day before at midnight.
-void func_00254A28(UnkRtc2546E8 *prtc)
+void RtcPrevHour254A28(UnkRtc2546E8 *prtc)
 {
     if (prtc == 0)
     {
-        func_00254C10("libscf.c", 0x18E, "prtc != NULL");
+        __assert("libscf.c", 0x18E, "prtc != NULL");
     }
     if (prtc->mField03 == 0)
     {
         prtc->mField03 = 0x17;
-        func_002548E0(prtc);
+        RtcPrevDay2548E0(prtc);
         return;
     }
     prtc->mField03--;
 }
 
-void func_00254A90(UnkRtc2546E8 *, int); // 0x00254A90
+void RtcAddMinutes254A90(UnkRtc2546E8 *, int); // 0x00254A90
 
-void func_00254B60(UnkRtc2546E8 *prtc)
+void RtcJstToGmt254B60(UnkRtc2546E8 *prtc)
 {
     if (prtc == 0)
     {
-        func_00254C10("libscf.c", 0x1BC, "prtc != NULL");
+        __assert("libscf.c", 0x1BC, "prtc != NULL");
     }
-    func_00254A90(prtc, -0x21C);
+    RtcAddMinutes254A90(prtc, -0x21C);
 }
 
 void abort();                                                                    // 0x0022E408
 extern "C" int func_00254C58(int, const char *, const char *, const char *, int); // 0x00254C58
 
-void func_00254C10(const char *file, int line, const char *expr)
+void __assert(const char *file, int line, const char *expr)
 {
     func_00254C58(((int *)_impure_ptr)[3], "assertion \"%s\" failed: file \"%s\", line %d\n", expr, file, line);
     abort();
@@ -374,79 +374,79 @@ void func_00255C40(u32 arg0, u32 arg1)
     func_00255B18(arg0 & 0xFFFFFFC0, arg1 & 0xFFFFFFC0);
 }
 
-void func_002547F8(UnkRtc2546E8 *); // 0x002547F8
+void RtcNextDay2547F8(UnkRtc2546E8 *); // 0x002547F8
 
 // Goes on one hour, and to the next day after 23.
-void func_002549B8(UnkRtc2546E8 *prtc)
+void RtcNextHour2549B8(UnkRtc2546E8 *prtc)
 {
     if (prtc == 0)
     {
-        func_00254C10("libscf.c", 0x181, "prtc != NULL");
+        __assert("libscf.c", 0x181, "prtc != NULL");
     }
     prtc->mField03++;
     if (prtc->mField03 == 0x18)
     {
         prtc->mField03 = 0;
-        func_002547F8(prtc);
+        RtcNextDay2547F8(prtc);
     }
 }
 
 int func_00254528(); // 0x00254528
 
-void func_00254BA8(UnkRtc2546E8 *prtc)
+void RtcJstToLocal254BA8(UnkRtc2546E8 *prtc)
 {
-    int minutes = func_00254440();
+    int minutes = GetTimezoneMinutes254440();
     int zone = func_00254528() * 60 - 0x21C;
     minutes = minutes + zone;
     if (prtc == 0)
-        func_00254C10("libscf.c", 0x1C7, "prtc != NULL");
-    func_00254A90(prtc, minutes);
+        __assert("libscf.c", 0x1C7, "prtc != NULL");
+    RtcAddMinutes254A90(prtc, minutes);
 }
 
-int func_00240AE8(); // 0x00240AE8
-void func_00240B30(); // 0x00240B30
+int DIntr(); // 0x00240AE8
+void EIntr(); // 0x00240B30
 
 void func_00255C58(int arg0)
 {
-    func_00240AE8();
+    DIntr();
     *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 | 0x10000;
     *(volatile int *)0x1000B000 = arg0;
     *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 & ~0x10000;
-    func_00240B30();
+    EIntr();
 }
 
 void func_00255CC0(int arg0)
 {
-    func_00240AE8();
+    DIntr();
     *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 | 0x10000;
     *(volatile int *)0x1000B400 = arg0;
     *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 & ~0x10000;
-    func_00240B30();
+    EIntr();
 }
 
 void func_00255FC8(int arg0)
 {
-    func_00240AE8();
+    DIntr();
     *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 | 0x10000;
     *(volatile int *)0x1000B400 = arg0;
     *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 & ~0x10000;
-    func_00240B30();
+    EIntr();
 }
 
-void func_00254A90(UnkRtc2546E8 *prtc, int diff)
+void RtcAddMinutes254A90(UnkRtc2546E8 *prtc, int diff)
 {
     if (prtc == 0)
-        func_00254C10("libscf.c", 0x1A0, "prtc != NULL");
+        __assert("libscf.c", 0x1A0, "prtc != NULL");
     if (diff < -60 * 24 || diff > 60 * 24)
-        func_00254C10("libscf.c", 0x1A1, "-60*24<=diff && diff <= 60*24");
-    func_002546E8(prtc);
+        __assert("libscf.c", 0x1A1, "-60*24<=diff && diff <= 60*24");
+    RtcBcdToInt2546E8(prtc);
     int minutes = prtc->mField02 + diff;
     if (minutes >= 0)
     {
         while (minutes > 60)
         {
             minutes -= 60;
-            func_002549B8(prtc);
+            RtcNextHour2549B8(prtc);
         }
     }
     else
@@ -454,11 +454,11 @@ void func_00254A90(UnkRtc2546E8 *prtc, int diff)
         while (minutes < 0)
         {
             minutes += 60;
-            func_00254A28(prtc);
+            RtcPrevHour254A28(prtc);
         }
     }
     prtc->mField02 = minutes;
-    func_00254770(prtc);
+    RtcIntToBcd254770(prtc);
 }
 
 void func_00255A80(void *arg0, void *arg1)
@@ -467,10 +467,10 @@ void func_00255A80(void *arg0, void *arg1)
     __asm__ __volatile__("mfc0 %0, $12" : "=r"(status));
     status &= 0x10000;
     if (status != 0)
-        func_00240AE8();
+        DIntr();
     func_002559D8((u32)arg0 & 0xFFFFFFC0, (u32)arg1 & 0xFFFFFFC0);
     if (status != 0)
-        func_00240B30();
+        EIntr();
 }
 
 void func_00255BC0(void *arg0, void *arg1)
@@ -479,10 +479,10 @@ void func_00255BC0(void *arg0, void *arg1)
     __asm__ __volatile__("mfc0 %0, $12" : "=r"(status));
     status &= 0x10000;
     if (status != 0)
-        func_00240AE8();
+        DIntr();
     func_00255B18((u32)arg0 & 0xFFFFFFC0, (u32)arg1 & 0xFFFFFFC0);
     if (status != 0)
-        func_00240B30();
+        EIntr();
 }
 
 struct UnkDmaState255E10

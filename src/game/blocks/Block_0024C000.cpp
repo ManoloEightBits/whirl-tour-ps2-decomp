@@ -46,7 +46,7 @@ struct UnkObj24C9B0
     int mField10; // 0x10
 };
 
-void func_0024BFE8(int, int *);         // 0x0024BFE8
+void MpegRunCallback24BFE8(int, int *);         // 0x0024BFE8
 struct UnkObj24C620;
 int func_0024C348(UnkObj24C620 *, int, int); // 0x0024C348
 int func_0024C4B0(UnkObj24C620 *, int, int); // 0x0024C4B0
@@ -68,7 +68,7 @@ struct UnkSub24BDE0 { char pad00[0xB0]; int mFieldB0; char padB4[0x24]; int mFie
 
 struct UnkObj24BDE0 { char pad00[0x40]; UnkSub24BDE0 *mSub40; };
 
-int func_0024C1C0(UnkObj24BDE0 *);
+int MpegDecodePicture24C1C0(UnkObj24BDE0 *);
 
 struct UnkEnt24BFC0 { int mField00; int mField04; };
 
@@ -78,17 +78,17 @@ struct UnkObj24BFC0 { char pad00[0x40]; UnkSub24BFC0 *mSub40; };
 
 int func_0024BDE0(UnkObj24BDE0 *a, int b, int c)
 {
-UnkSub24BDE0 *s = a->mSub40; int v = (b & 0x0FFFFFFF) | 0x20000000; s->mFieldB0 = 1; s->mFieldD8 = v; s->mFieldE4 = c; s->mFieldE0 = 0; s->mFieldDC = 0; return func_0024C1C0(a);
+UnkSub24BDE0 *s = a->mSub40; int v = (b & 0x0FFFFFFF) | 0x20000000; s->mFieldB0 = 1; s->mFieldD8 = v; s->mFieldE4 = c; s->mFieldE0 = 0; s->mFieldDC = 0; return MpegDecodePicture24C1C0(a);
 }
 
 int func_0024BE28(UnkObj24BDE0 *a, int b, int c)
 {
-UnkSub24BDE0 *s = a->mSub40; int v = (b & 0x0FFFFFFF) | 0x20000000; s->mFieldE4 = c; s->mFieldD8 = v; s->mFieldB0 = 0; s->mFieldE0 = 0; s->mFieldDC = 0; return func_0024C1C0(a);
+UnkSub24BDE0 *s = a->mSub40; int v = (b & 0x0FFFFFFF) | 0x20000000; s->mFieldE4 = c; s->mFieldD8 = v; s->mFieldB0 = 0; s->mFieldE0 = 0; s->mFieldDC = 0; return MpegDecodePicture24C1C0(a);
 }
 
 #ifdef NON_MATCHING
 // 0x0024BFC0: 5 of 9 words differ: the game forms s+0xC and s+i*8 from the sub pointer in two registers (v1/v0); every address form tried folds to one base
-int func_0024BFC0(UnkObj24BFC0 *a, int i, int c, int d)
+int MpegSetCallback24BFC0(UnkObj24BFC0 *a, int i, int c, int d)
 {
 char *s = (char *)a->mSub40; int off = i * 8; int *p = (int *)(s + 0xC + off); ((int *)(s + off))[4] = d; int old = *p; *p = c; return old;
 }
@@ -98,7 +98,7 @@ void func_0024C038(int arg0)
 {
     UnkArgs24C038 sp;
     sp.mField00 = 1;
-    func_0024BFE8(arg0, (int *)&sp);
+    MpegRunCallback24BFE8(arg0, (int *)&sp);
 }
 
 void func_0024C060(UnkObj24C0F0 *a, s64 b) {
@@ -118,17 +118,17 @@ void func_0024C0F0(UnkObj24C0F0 *a, s64 b) {
 UnkSub24C0F0 *s = a->mSub40; s->mFieldF0 = b; s->mFieldF8 = 1;
 }
 
-void func_0024C108(UnkObj24C108 *arg0, int arg1, int arg2)
+void MpegWorkInit24C108(UnkObj24C108 *arg0, int arg1, int arg2)
 {
     arg0->mField04 = arg2; arg0->mField00 = arg1; arg0->mField08 = arg1; arg0->mField0C = arg1;
 }
 
-void func_0024C120(UnkObj24C120 *arg0)
+void MpegWorkMark24C120(UnkObj24C120 *arg0)
 {
     arg0->mField0C = arg0->mField08;
 }
 
-void func_0024C130(UnkObj24C120 *arg0)
+void MpegWorkRewind24C130(UnkObj24C120 *arg0)
 {
     arg0->mField08 = arg0->mField0C;
 }
@@ -217,7 +217,7 @@ struct UnkWork24C140
 };
 void MpegError24C880(const char *); // 0x0024C880
 
-unsigned int func_0024C140(UnkWork24C140 *arg0, int size, unsigned int align)
+unsigned int MpegWorkAlloc24C140(UnkWork24C140 *arg0, int size, unsigned int align)
 {
     unsigned int p = ((arg0->mCur08 + align - 1) / align) * align;
     unsigned int next = p + size;
@@ -311,7 +311,7 @@ extern int data_002801BC;
 extern int data_002800FC;
 extern int data_0028012C;
 
-int func_0024F900(int *arg0, int *arg1, int *arg2, int *arg3)
+int MpegSkippedMacroblock24F900(int *arg0, int *arg1, int *arg2, int *arg3)
 {
     int ret = 1;
     data_002801BC = 1;
@@ -369,7 +369,7 @@ void MpegError24C880(const char *arg0, int *arg1) {
             if (temp_v0[0xC / 4] != 0) {
                 sp0[1] = (int)arg0;
                 sp0[0] = 0;
-                func_0024BFE8((int)data_0027FF54, var_a1);
+                MpegRunCallback24BFE8((int)data_0027FF54, var_a1);
                 return;
             }
         }
@@ -383,7 +383,7 @@ extern int data_00280830;
 extern int data_00280800;
 extern char data_002B0498[];
 
-int func_0024C1C0(UnkObj24C620 *arg0) {
+int MpegDecodePicture24C1C0(UnkObj24C620 *arg0) {
     u32 var_s5 = 1;
     int var_s4 = 0;
     int *temp_s0 = (int *)arg0->mSub40;
@@ -468,8 +468,8 @@ extern "C" void func_0024C690()
     func_0024EFE8(1);
 }
 
-int func_00240AE8(); // 0x00240AE8
-int func_00240B30(); // 0x00240B30
+int DIntr(); // 0x00240AE8
+int EIntr(); // 0x00240B30
 void func_00255F60(int, int); // 0x00255F60
 extern int data_0027FFA4;
 
@@ -478,13 +478,13 @@ extern "C" void func_0024C778()
 {
     data_002801BC = 0;
     data_0027FFA4 = 1;
-    func_00240AE8();
+    DIntr();
     *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 | 0x10000;
     *(volatile u32 *)0x1000B000 = 0;
     *(volatile u32 *)0x1000B400 = 0;
     *(volatile u32 *)0x1000D400 = 0;
     *(u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 & ~0x10000;
-    func_00240B30();
+    EIntr();
     *(volatile u32 *)0x1000B020 = 0;
     *(volatile u32 *)0x1000B420 = 0;
     *(volatile u32 *)0x1000D420 = 0;
@@ -492,13 +492,13 @@ extern "C" void func_0024C778()
     func_00255F60(0, 0);
 }
 
-u32 func_002507D0(int);           // 0x002507D0
+u32 MpegGetBits2507D0(int);           // 0x002507D0
 void func_00250270();             // 0x00250270
 extern "C" void func_00250240(int); // 0x00250240
 extern "C" void func_00250C08();  // 0x00250C08
 void func_0024CF58(int, int);     // 0x0024CF58
 struct UnkMpeg24BB60;
-void func_0024CB28(UnkMpeg24BB60 *); // 0x0024CB28
+void MpegUpdateSize24CB28(UnkMpeg24BB60 *); // 0x0024CB28
 extern int data_002800A0;
 extern int data_002800A4;
 extern int data_002800B0;
@@ -511,21 +511,21 @@ extern int data_00280824;
 extern char data_00280000;
 extern char data_00280040;
 
-void func_0024C9D0()
+void MpegSequenceHeader24C9D0()
 {
     data_0027FF54->mSub40->mFieldD4 = 0;
-    u32 bits = func_002507D0(32);
+    u32 bits = MpegGetBits2507D0(32);
     data_002800B4 = bits & 0xF;
     data_002800B0 = (bits >> 4) & 0xF;
     data_002800A4 = (bits >> 8) & 0xFFF;
     data_002800A0 = bits >> 20;
     if (data_002800A4 > 2800)
         MpegError24C880("vertical size > 2800");
-    bits = func_002507D0(30);
+    bits = MpegGetBits2507D0(30);
     data_002800C0 = bits & 1;
     data_002800BC = (bits >> 1) & 0x3FF;
     data_002800B8 = bits >> 12;
-    if ((data_00280820 = func_002507D0(1)) != 0)
+    if ((data_00280820 = MpegGetBits2507D0(1)) != 0)
     {
         func_00250270();
         func_00250240(0x50000000);
@@ -535,7 +535,7 @@ void func_0024C9D0()
     {
         func_0024CF58(0x50000000, (int)&data_00280000);
     }
-    if ((data_00280824 = func_002507D0(1)) != 0)
+    if ((data_00280824 = MpegGetBits2507D0(1)) != 0)
     {
         func_00250270();
         func_00250240(0x58000000);
@@ -546,14 +546,14 @@ void func_0024C9D0()
         func_0024CF58(0x58000000, (int)&data_00280040);
     }
     func_00250C08();
-    func_0024CB28((UnkMpeg24BB60 *)data_0027FF54);
+    MpegUpdateSize24CB28((UnkMpeg24BB60 *)data_0027FF54);
 }
 
 extern int data_0027FF50;
 extern "C" void func_0024EF28(int, int, int); // 0x0024EF28
 extern "C" void func_0024EF88(int, int); // 0x0024EF88
 
-void func_0024E088(int arg0)
+void MpegRunMacroblock24E088(int arg0)
 {
     if (data_00280578.mBlocks[arg0].mField138 != 0)
     {
@@ -668,7 +668,7 @@ extern UnkObj24BF58 data_00280440;
 extern UnkObj24BF58 data_002804A8;
 extern UnkObj24BF58 data_00280510;
 
-int func_0024BB60(UnkMpeg24BB60 *arg0, u32 arg1, u32 arg2)
+int MpegCreate24BB60(UnkMpeg24BB60 *arg0, u32 arg1, u32 arg2)
 {
     u32 base = (arg1 + 3) / 4 * 4;
     arg2 -= base - arg1;
@@ -679,7 +679,7 @@ int func_0024BB60(UnkMpeg24BB60 *arg0, u32 arg1, u32 arg2)
     }
     UnkWork24BB60 *sub = (UnkWork24BB60 *)base;
     arg0->mSub40 = sub;
-    func_0024C108(&sub->mWork108, (int)sub->mData118, arg2 - 0x118);
+    MpegWorkInit24C108(&sub->mWork108, (int)sub->mData118, arg2 - 0x118);
     arg0->mField00 = 0;
     arg0->mField04 = 0;
     arg0->mField08 = 0;
@@ -712,7 +712,7 @@ int func_0024BB60(UnkMpeg24BB60 *arg0, u32 arg1, u32 arg2)
     sub->mField2C = 0;
     sub->mField34 = 0;
     sub->mField3C = 0;
-    sub->mField44 = func_0024C140((UnkWork24C140 *)&sub->mWork108, 0x600, 8);
+    sub->mField44 = MpegWorkAlloc24C140((UnkWork24C140 *)&sub->mWork108, 0x600, 8);
     sub->mField48 = 0;
     sub->mFieldFC = 0;
     sub->mField100 = 0;
@@ -740,7 +740,7 @@ int func_0024BB60(UnkMpeg24BB60 *arg0, u32 arg1, u32 arg2)
     data_0027FF98 = &data_00280440;
     data_0027FF9C = &data_002804A8;
     data_0027FFA0 = &data_00280510;
-    func_0024C120((UnkObj24C120 *)&sub->mWork108);
+    MpegWorkMark24C120((UnkObj24C120 *)&sub->mWork108);
 }
 
 extern int data_00280134;
@@ -756,7 +756,7 @@ extern int data_00280094;
 extern int data_00280098;
 void func_0024CE70(UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, int, int, int); // 0x0024CE70
 
-void func_0024CB28(UnkMpeg24BB60 *arg0)
+void MpegUpdateSize24CB28(UnkMpeg24BB60 *arg0)
 {
     UnkWork24BB60 *sub = arg0->mSub40;
     if (data_00280830 == 0)
@@ -779,10 +779,10 @@ void func_0024CB28(UnkMpeg24BB60 *arg0)
         data_00280094 = data_0028008C >> 1;
         data_00280098 = data_00280090 >> 1;
         u32 size = (u32)(data_0028008C * 0x180 * data_00280090) >> 8;
-        func_0024C130((UnkObj24C120 *)&sub->mWork108);
-        sub->mFieldFC = func_0024C140((UnkWork24C140 *)&sub->mWork108, size, 0x40);
-        sub->mField100 = func_0024C140((UnkWork24C140 *)&sub->mWork108, size, 0x40);
-        sub->mField104 = func_0024C140((UnkWork24C140 *)&sub->mWork108, size, 0x40);
+        MpegWorkRewind24C130((UnkObj24C120 *)&sub->mWork108);
+        sub->mFieldFC = MpegWorkAlloc24C140((UnkWork24C140 *)&sub->mWork108, size, 0x40);
+        sub->mField100 = MpegWorkAlloc24C140((UnkWork24C140 *)&sub->mWork108, size, 0x40);
+        sub->mField104 = MpegWorkAlloc24C140((UnkWork24C140 *)&sub->mWork108, size, 0x40);
         func_0024CE70(&data_002801D0, &data_00280238, &data_002802A0, &data_00280308, &data_00280370, &data_002803D8, &data_00280440, &data_002804A8, &data_00280510, sub->mFieldFC, sub->mField100, sub->mField104);
         func_0024C9B0((UnkObj24C9B0 *)&data_002801D0, data_0028008C, data_00280090);
         func_0024C9B0((UnkObj24C9B0 *)&data_00280238, data_0028008C, data_00280090);

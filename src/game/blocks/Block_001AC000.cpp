@@ -1,7 +1,7 @@
 #include "common/types.h"
 
 void func_001BFB00(int); // 0x001BFB00
-void func_0023CCF8(int); // 0x0023CCF8
+void sceClose(int); // 0x0023CCF8
 void func_00244948();    // 0x00244948
 
 // UnkObj1ACD40 (0x001ACD40): no RTTI; its layout is the fields these methods use.
@@ -311,7 +311,7 @@ void UnkObj1AD5F8::Method1AD5F8()
     }
     else
     {
-        func_0023CCF8(mField14);
+        sceClose(mField14);
     }
     MemFree1BD978(this);
 }
@@ -694,15 +694,15 @@ extern "C" char *strcpy(char *, const char *);
 void StrCat151D70(char *, const char *); // 0x00151D70
 void SetStr27B538(const char *); // 0x001BBB58
 void func_001BB8B8(const char *, char *); // 0x001BB8B8
-void func_0023B300(int);
-void func_00244008(int);
-void func_002444E0(int);
+void sceSifInitRpc(int);
+void sceCdInit(int);
+void sceCdMmode(int);
 void func_002333C8(char *);
-int func_002409D8(char *);
-int func_002409A0();
-void func_0023CA38();
-void func_00231B48(char *);
-int func_002320C8(const char *, const char *);
+int sceSifRebootIop(char *);
+int sceSifSyncIop();
+void sceFsReset();
+void strlwr(char *);
+int strstr(const char *, const char *);
 int func_002404D8(char *, int, int);
 void func_002456C8();
 void func_002459F8();
@@ -718,7 +718,7 @@ void func_001BF9D0(int);
 
 #ifdef NON_MATCHING
 // 0x001AD650: still differs from the game.
-void func_001AD650(int arg0, int arg1, const char *arg2, const char **arg3)
+void LoadIopModules1AD650(int arg0, int arg1, const char *arg2, const char **arg3)
 {
     char sp0[6];
     char sp6[0x7A];
@@ -737,26 +737,26 @@ void func_001AD650(int arg0, int arg1, const char *arg2, const char **arg3)
         int s1 = (arg1 != 0) ? 2 : 1;
         SetStr27B538("cdrom0:");
         func_001BB8B8(sp80, sp0);
-        func_0023B300(0);
-        func_00244008(0);
-        func_002444E0(s1);
+        sceSifInitRpc(0);
+        sceCdInit(0);
+        sceCdMmode(s1);
         func_002333C8(sp6);
-        while (func_002409D8(sp0) == 0) {}
-        while (func_002409A0() == 0) {}
-        func_0023B300(0);
-        func_00244008(0);
-        func_002444E0(s1);
-        func_0023CA38();
+        while (sceSifRebootIop(sp0) == 0) {}
+        while (sceSifSyncIop() == 0) {}
+        sceSifInitRpc(0);
+        sceCdInit(0);
+        sceCdMmode(s1);
+        sceFsReset();
     }
     else
     {
         SetStr27B538("host0:");
         func_001BB8B8(sp80, sp0);
-        func_0023B300(0);
-        while (func_002409D8(sp0) == 0) {}
-        while (func_002409A0() == 0) {}
-        func_0023B300(0);
-        func_0023CA38();
+        sceSifInitRpc(0);
+        while (sceSifRebootIop(sp0) == 0) {}
+        while (sceSifSyncIop() == 0) {}
+        sceSifInitRpc(0);
+        sceFsReset();
     }
     if (arg3 != 0 && *arg3 != 0)
     {
@@ -764,10 +764,10 @@ void func_001AD650(int arg0, int arg1, const char *arg2, const char **arg3)
         {
             strcpy(sp100, arg2);
             StrCat151D70(sp100, *arg3);
-            func_00231B48(sp100);
+            strlwr(sp100);
             func_001BB8B8(sp100, sp180);
-            s7 = (func_002320C8(sp100, "sdrdrv") != 0) ? 1 : s7;
-            s6 = (func_002320C8(sp100, "libsd") != 0) ? 1 : s6;
+            s7 = (strstr(sp100, "sdrdrv") != 0) ? 1 : s7;
+            s6 = (strstr(sp100, "libsd") != 0) ? 1 : s6;
             func_002333C8(sp186);
             arg3++;
             while (func_002404D8(sp180, 0, 0) < 0) {}
@@ -874,7 +874,7 @@ void func_001ADC38(Obj1AF5E0 *arg0, f32 arg1)
 }
 #endif
 
-extern "C" f32 func_002475A8(f32, f32);
+extern "C" f32 fmodf(f32, f32);
 
 #ifdef NON_MATCHING
 int func_001AFD38(void *arg0Void, f32 fparg0)
@@ -910,7 +910,7 @@ int func_001AFD38(void *arg0Void, f32 fparg0)
             f32 cnt = *(f32 *)(arg0 + 0x1C);
             if (cnt == 0.0f)
             {
-                *(f32 *)(arg0 + 4) = func_002475A8(*(f32 *)(arg0 + 4), *(f32 *)(arg0 + 0x14));
+                *(f32 *)(arg0 + 4) = fmodf(*(f32 *)(arg0 + 4), *(f32 *)(arg0 + 0x14));
             }
             else
             {
@@ -1124,7 +1124,7 @@ void func_001AFB60(char *arg0, f32 a, f32 b)
 extern "C" int func_00244BB0__Fv();
 void FlushCache(int);
 extern "C" int func_00244980(int, int, int, u32 *);
-extern "C" void func_0023D0B0__Fiii(int, int, int);
+extern "C" void sceRead__Fiii(int, int, int);
 extern "C" void func_0023D5E0(int, int, int *);
 
 struct UnkObj1AD4B8

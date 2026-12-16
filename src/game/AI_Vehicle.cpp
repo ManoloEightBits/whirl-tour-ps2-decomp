@@ -239,11 +239,11 @@ void AI_Vehicle::func_0010E558(UnkObj58 *obj)
 }
 
 extern "C" void func_001F3F30__FiPvT1(int, void *, void *);
-extern "C" void func_001B3BE8__FPvii(void *, void *, void *);
+extern "C" void Mat4x4FromQuat1B3BE8__FPvii(void *, void *, void *);
 void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
 
 #ifdef NON_MATCHING
-// 36/69 diffs: $s1/$s2 swap and sp20/sp30 scheduling before func_001B3BE8
+// 36/69 diffs: $s1/$s2 swap and sp20/sp30 scheduling before Mat4x4FromQuat1B3BE8
 void AI_Vehicle::VirtSlot3()
 {
     Vec3f sp0;
@@ -264,7 +264,7 @@ void AI_Vehicle::VirtSlot3()
     sp30.y = sp10.y;
     sp30.z = sp10.z;
     sp30.w = -sp10.w;
-    func_001B3BE8__FPvii(&mMatrixA0, &sp30, &sp20);
+    Mat4x4FromQuat1B3BE8__FPvii(&mMatrixA0, &sp30, &sp20);
     if (*(int *)((char *)mParams11C + 0x40) != 0)
     {
         u32 i = 0;

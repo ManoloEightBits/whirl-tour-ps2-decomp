@@ -241,7 +241,7 @@ struct Obj1B9350
     int mField50;
 };
 
-void func_001B3BE8(void *, int, int); // 0x001B3BE8
+void Mat4x4FromQuat1B3BE8(void *, int, int); // 0x001B3BE8
 struct Obj1B9190
 {
     int mField00;
@@ -304,7 +304,7 @@ struct UnkTable1B9C50
     UnkNode1B9C50 **mBuckets04;
 };
 
-void func_00231B48(char *); // 0x00231B48
+void strlwr(char *); // 0x00231B48
 
 struct Entry27B530
 {
@@ -530,7 +530,7 @@ void func_001B9160(int arg0)
 
 void func_001B9190(Obj1B9190 *arg0, int arg1, int arg2, unsigned short arg3, int arg4)
 {
-    func_001B3BE8(arg0, arg1, arg2);
+    Mat4x4FromQuat1B3BE8(arg0, arg1, arg2);
     arg0->mField40 = arg4;
     arg0->mField44 = arg3;
     arg0->mField46 = 0;
@@ -824,8 +824,8 @@ int func_001BB570(const char *arg0, const char *arg1)
             {
                 strcpy(s0, arg0);
                 strcpy(s1, arg1);
-                func_00231B48(s0);
-                func_00231B48(s1);
+                strlwr(s0);
+                strlwr(s1);
                 if (arg0[len0 - 1] != ':')
                     StrCat151D70(s0, ":");
                 char last = arg1[len1 - 1];
@@ -1437,7 +1437,7 @@ void *func_001B91F8(int arg0)
     return v0;
 }
 
-extern "C" f32 func_002475A8(f32, f32);
+extern "C" f32 fmodf(f32, f32);
 
 struct UnkObj1B8D38
 {
@@ -1471,7 +1471,7 @@ int func_001B8D38(UnkObj1B8D38 *arg0, f32 dt)
         if (maxLoops == 0.0f)
         {
             done = 1;
-            arg0->mTime20 = (dur != 0.0f) ? func_002475A8(arg0->mTime20, dur) : 0.0f;
+            arg0->mTime20 = (dur != 0.0f) ? fmodf(arg0->mTime20, dur) : 0.0f;
         }
         else if (maxLoops <= arg0->mLoops1C)
         {

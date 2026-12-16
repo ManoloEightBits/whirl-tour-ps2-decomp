@@ -157,7 +157,7 @@ struct UnkObj1621F8
     unsigned int mField90;
 };
 
-void func_001B38D0(void *);
+void Mat4x4Identity1B38D0(void *);
 
 struct UnkArg1622F8
 {
@@ -170,7 +170,7 @@ struct UnkArg1622F8
     Vec3f mField50;
 };
 
-void func_001B3BE8(void *, Vec3f *, Vec3f *);
+void Mat4x4FromQuat1B3BE8(void *, Vec3f *, Vec3f *);
 
 unsigned int func_001B0D08(UnkArg1622F8 *);
 
@@ -360,7 +360,7 @@ UnkObj1621F8 *func_001621F8(UnkObj1621F8 *arg0, Vec3f *arg1, Vec3f *arg2, UnkObj
     center.x = (arg0->mField08.x + arg0->mField14.x) * 0.5f;
     center.y = (arg0->mField08.y + arg0->mField14.y) * 0.5f;
     center.z = (arg0->mField08.z + arg0->mField14.z) * 0.5f;
-    func_001B38D0(arg0->mSub20);
+    Mat4x4Identity1B38D0(arg0->mSub20);
     arg0->mField5C = 1.0f;
     arg0->mPos50.x = center.x;
     arg0->mPos50.y = center.y;
@@ -387,7 +387,7 @@ UnkObj1621F8 *func_001622F8(UnkObj1621F8 *arg0, UnkArg1622F8 *arg1, UnkObj163840
     d1->x = s1->x;
     d1->y = s1->y;
     d1->z = s1->z;
-    func_001B3BE8(arg0->mSub20, &arg1->mField24, &arg1->mField18);
+    Mat4x4FromQuat1B3BE8(arg0->mSub20, &arg1->mField24, &arg1->mField18);
     func_00163918((UnkObj163918 *)arg0, arg2);
     arg0->mField8C = 1;
     if (func_001B0D08(arg1) != 0)

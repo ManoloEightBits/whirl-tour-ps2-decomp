@@ -284,7 +284,7 @@ struct UnkElem170660
 
 extern f32 data_00265840[];
 void *ArrayGetElement1BB098(void *, int);
-void func_001B3928(void *, f32 *, int);
+void Mat4x4TransformPoint1B3928(void *, f32 *, int);
 int func_00155940();
 extern "C" void func_0016FDE8(char *, int, int, char *, char *);
 
@@ -309,7 +309,7 @@ void func_00170660(DynArray1BB0D0 *arg0)
             UnkElem170660 *e = (UnkElem170660 *)ArrayGetElement1BB098(arg0, i);
             if (e->mFlags0C & 2)
             {
-                func_001B3928(data_00265840, (f32 *)e, (int)sp0);
+                Mat4x4TransformPoint1B3928(data_00265840, (f32 *)e, (int)sp0);
                 glPushMatrix();
                 glTranslatef(sp0[0], sp0[1], sp0[2]);
                 UnkMesh170660 *m = e->mMesh90;
@@ -422,7 +422,7 @@ void func_00170B30(char *arg0, f32 fparg0)
         *(f32 *)(arg0 + 0x28) = 1.0f;
         if (*(int *)(arg0 + 0xC) & 2)
         {
-            func_001B3928(data_00265840, (f32 *)arg0, (int)&sp0);
+            Mat4x4TransformPoint1B3928(data_00265840, (f32 *)arg0, (int)&sp0);
             Vec3f *p = (Vec3f *)(arg0 + *(int *)(arg0 + 0x8C) * 0xC + 0x2C);
             p->y = sp0.y;
             p->x = sp0.x;

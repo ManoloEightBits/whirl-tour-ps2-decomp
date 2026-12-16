@@ -1210,7 +1210,7 @@ void func_0018FAF0(char *arg0, int arg1)
 }
 #endif
 
-extern "C" void func_001B38D0__FPv(void *);
+extern "C" void Mat4x4Identity1B38D0__FPv(void *);
 
 void AI_AttackSpray_Slot7_0018DAB8(char *arg0)
 {
@@ -1220,7 +1220,7 @@ void AI_AttackSpray_Slot7_0018DAB8(char *arg0)
     Fn fn = *(Fn *)((char *)vt + 0x24);
     s16 adj = *(s16 *)((char *)vt + 0x20);
     fn(arg0 + adj);
-    func_001B38D0__FPv(&sp0);
+    Mat4x4Identity1B38D0__FPv(&sp0);
 }
 
 extern "C" {
@@ -1256,7 +1256,7 @@ void AI_AttackThrow_Slot2_0018E508(char *arg0, f32 fparg0, f32 fparg1)
     }
 }
 
-void func_001B3928(void *, f32 *, int);
+void Mat4x4TransformPoint1B3928(void *, f32 *, int);
 void Mat4x4Copy1B3900(void *, const void *);
 void MatToQuat1B2DF0(Vec4f *, void *);
 void func_001F45C0(int, Vec4f *, Vec3f *, int);
@@ -1275,7 +1275,7 @@ void AI_AttackQuake_Slot6_0018CD68(char *arg0)
 
     *(u32 *)(arg0 + 0x18) |= 0x30;
     char *mat = arg0 + 0x60;
-    func_001B3928(*(void **)(arg0 + 0x38), (f32 *)(*(char **)(arg0 + 0x34) + 0x30), (int)&sp0);
+    Mat4x4TransformPoint1B3928(*(void **)(arg0 + 0x38), (f32 *)(*(char **)(arg0 + 0x34) + 0x30), (int)&sp0);
     Mat4x4Copy1B3900(mat, *(void **)(arg0 + 0x38));
     *(f32 *)(mat + 0x3C) = 1.0f;
     *(f32 *)(mat + 0x30) = sp0.x;

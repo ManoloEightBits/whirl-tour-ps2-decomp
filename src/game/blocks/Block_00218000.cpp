@@ -689,8 +689,8 @@ void func_0021A350(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, f32 fparg0, f32 fparg
 }
 #endif
 
-extern "C" void func_00208288(Vec3f *);
-extern "C" void func_00208410(Vec3f *, Vec3f *, Vec3f *);
+extern "C" void VecNormalize208288(Vec3f *);
+extern "C" void VecCross208410(Vec3f *, Vec3f *, Vec3f *);
 extern "C" void func_002096A0(int, Vec3f *, Vec3f *, Vec3f *, void *);
 
 #ifdef NON_MATCHING
@@ -703,14 +703,14 @@ void func_0021B310(void *arg0Void, int arg1)
     sp0.z = v1[2] - s2[2];
     sp0.y = v1[1] - s2[1];
     sp0.x = v1[0] - s2[0];
-    func_00208288(&sp0);
+    VecNormalize208288(&sp0);
     sp30.x = 0.05f;
     sp30.y = -1.0f;
     sp30.z = 0.05f;
-    func_00208410(&sp10, &sp0, &sp30);
-    func_00208288(&sp10);
-    func_00208410(&sp20, &sp0, &sp10);
-    func_00208288(&sp20);
+    VecCross208410(&sp10, &sp0, &sp30);
+    VecNormalize208288(&sp10);
+    VecCross208410(&sp20, &sp0, &sp10);
+    VecNormalize208288(&sp20);
     func_002096A0(arg1, &sp10, &sp20, &sp0, s2);
 }
 #endif

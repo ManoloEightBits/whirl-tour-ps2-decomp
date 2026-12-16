@@ -5,7 +5,7 @@
 
 void DrawBegin19A640();            // 0x0019A640
 void DrawEnd19A6B0();              // 0x0019A6B0
-const char *func_00151D40(u16 id); // 0x00151D40
+const char *GetText151D40(u16 id); // 0x00151D40
 
 // The title screen: the background picture (texture 0x2B165FC1, a CRC of its name) over the whole
 // screen, string 3 at (500, 150), and the black fade while mField34 == 3.
@@ -37,7 +37,7 @@ void FEStartScreen::VirtSlot3()
     DrawBegin19A640();
     TEXT_ADD_ALIGN(mText14, 2);
     TEXT_SET_POS(mText14, 500.0f, 150.0f, 0.0f);
-    TEXT_SET_STRING(mText14, func_00151D40(3));
+    TEXT_SET_STRING(mText14, GetText151D40(3));
     mText14->mScale1C.Set(0.5f, 0.5f, 1.0f);
     TEXT_SET_RGBA(mText14, 0x80808080);
     DrawText19B758(mText14);

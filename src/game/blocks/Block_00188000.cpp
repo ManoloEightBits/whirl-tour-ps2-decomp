@@ -552,7 +552,7 @@ int func_001AFD38(void *, f32);
 void func_001AF368(u8 *, u16 *, int, int);
 void func_001AFA08(int, u16 *, int *, f32, f32);
 void func_00126708(void *, int);
-void func_001B3BE8(void *, int, int);
+void Mat4x4FromQuat1B3BE8(void *, int, int);
 
 struct UnkObj18BAB8
 {
@@ -637,7 +637,7 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
                 func_00126708(*(void **)(ev + 0x1C), 0);
             }
         }
-        func_001B3BE8(arg1, (int)&arg0->mRot2C, (int)&arg0->mPos20);
+        Mat4x4FromQuat1B3BE8(arg1, (int)&arg0->mRot2C, (int)&arg0->mPos20);
         if (flags != 0)
         {
             arg0->mKeyPos3E = 0;
@@ -875,7 +875,7 @@ void func_00189348(char *arg0)
 
 struct TextObj;
 void DrawBegin19A640(); // 0x0019A640
-int func_00151D40(u16); // 0x00151D40
+int GetText151D40(u16); // 0x00151D40
 void DrawText19B758(TextObj *); // 0x0019B758
 void DrawEnd19A6B0(); // 0x0019A6B0
 
@@ -888,7 +888,7 @@ void func_00188000(int *arg0, char *arg1, f32 x, f32 y)
     f32 *v = (f32 *)(arg1 + 4);
     v[1] = y;
     *(int *)(v + 2) = 0;
-    *(int *)(arg1 + 0x30) = func_00151D40((u16)((int *)arg0[2])[arg0[0]]);
+    *(int *)(arg1 + 0x30) = GetText151D40((u16)((int *)arg0[2])[arg0[0]]);
     DrawText19B758((TextObj *)arg1);
     DrawEnd19A6B0();
 }

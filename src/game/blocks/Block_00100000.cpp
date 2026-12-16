@@ -622,14 +622,14 @@ void func_00102048(UnkObj102EE8 *arg0, f32 *arg1, UnkEntry102048 *arg2, UnkEntry
 
 void func_001BBBE8(void);
 void func_001BB570(const char *, const char *);
-void func_001AD650(int, int, const char *, const char **);
+void LoadIopModules1AD650(int, int, const char *, const char **);
 extern const char *data_00258F08[];
 
 void InitModulesPath100938(int arg0, int arg1)
 {
     func_001BBBE8();
     func_001BB570("MODULES:", arg0 != 0 ? "/modules/" : "modules/");
-    func_001AD650(arg0, arg1, "MODULES:", data_00258F08);
+    LoadIopModules1AD650(arg0, arg1, "MODULES:", data_00258F08);
 }
 
 extern char *gGameCtx262250;
@@ -684,7 +684,7 @@ void func_00101810(char *arg0)
     }
 }
 
-void func_001B5158(Vec3f *, Vec3f *, f32);
+void Vec3NormalizeScaled1B5158(Vec3f *, Vec3f *, f32);
 void func_001014C8(void *, Vec3f *, Vec3f *);
 
 struct UnkObj102DF8

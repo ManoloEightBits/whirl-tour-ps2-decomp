@@ -189,7 +189,7 @@ f32 Cos1B19E8__Ff(f32);
 int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(void *, int, void *, int);
 void *__builtin_new(unsigned int);
 void func_001F3620__FP22IVP_Real_Object_Fieldsi(int, void *, int);
-void func_001B3BE8__FPvii(void *, void *, int);
+void Mat4x4FromQuat1B3BE8__FPvii(void *, void *, int);
 int func_0016FC78__FP12UnkObj16FC78(void *);
 void func_00161900(void *, int);
 void *__6MBCtrlP10UnkCtrlObj(void *, int);
@@ -222,7 +222,7 @@ char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
         mbcl[6] = 0;
         *(int **)(obj + 0xFC) = mbcl;
         func_001F3620__FP22IVP_Real_Object_Fieldsi(*(int *)(obj + 0xF8), mbcl, ivp2);
-        func_001B3BE8__FPvii(obj + 0x50, &q, arg0);
+        Mat4x4FromQuat1B3BE8__FPvii(obj + 0x50, &q, arg0);
         *(int **)(obj + 0x18) = arg1;
         int s2 = func_0016FC78__FP12UnkObj16FC78(__builtin_new(0x3C));
         *(int *)(obj + 0x1C) = 0;
@@ -694,7 +694,7 @@ void func_0015CA30(char *arg0)
 }
 
 void func_00119350(int, f32 *, f32 *, int);
-void func_001B3928(void *, f32 *, f32 *);
+void Mat4x4TransformPoint1B3928(void *, f32 *, f32 *);
 void func_001988E0(int, f32 *, f32 *, f32);
 
 void func_0015F4D0(char *arg0)
@@ -704,7 +704,7 @@ void func_0015F4D0(char *arg0)
     f32 sp20[4];
     f32 sp30;
     func_00119350(*(int *)(arg0 + 0x15C), sp20, &sp30, 0);
-    func_001B3928(arg0 + 0xB0, sp20, sp10);
+    Mat4x4TransformPoint1B3928(arg0 + 0xB0, sp20, sp10);
     sp0[0] = sp10[0];
     sp0[2] = sp10[2];
     sp0[1] = sp10[1] + 3000.0f;

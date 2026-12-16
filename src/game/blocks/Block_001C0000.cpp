@@ -7,7 +7,7 @@
 
 void MemFree1BD978(void *);       // 0x001BD978
 void FlushCache(int);          // 0x00239BE0
-int func_0023CE78(int, int, int); // 0x0023CE78
+int sceLseek(int, int, int); // 0x0023CE78
 int func_0023D320(int, void *, int); // 0x0023D320
 
 int func_001C00F8(int arg0, void *arg1, int arg2)
@@ -25,7 +25,7 @@ int func_001C02A0(int arg0, int arg1, int arg2)
     int result;
 
     FlushCache(0);
-    result = func_0023CE78(arg0 - 1, arg1, arg2);
+    result = sceLseek(arg0 - 1, arg1, arg2);
     FlushCache(0);
     return result;
 }
@@ -551,13 +551,13 @@ void func_001C1CC0(Obj1C1CC0 *arg0, int arg1, int arg2)
 }
 #endif
 
-int func_0023D0B0(int, int, int);
+int sceRead(int, int, int);
 int func_001C0088(int arg0, int arg1, int arg2)
 {
     if (arg2 == 0)
         return 0;
     FlushCache(0);
-    int r = func_0023D0B0(arg0 - 1, arg1, arg2);
+    int r = sceRead(arg0 - 1, arg1, arg2);
     FlushCache(0);
     return r;
 }
@@ -608,13 +608,13 @@ int func_001C0300(int arg0)
 {
     FlushCache(0);
     int fd = arg0 - 1;
-    int pos = func_0023CE78(fd, 0, 1);
+    int pos = sceLseek(fd, 0, 1);
     FlushCache(0);
     FlushCache(0);
-    int size = func_0023CE78(fd, 0, 2);
+    int size = sceLseek(fd, 0, 2);
     FlushCache(0);
     FlushCache(0);
-    func_0023CE78(fd, pos, 0);
+    sceLseek(fd, pos, 0);
     FlushCache(0);
     return size;
 }
@@ -841,10 +841,10 @@ char *func_001C0158(int arg0, char *arg1, int arg2)
     while (1)
     {
         FlushCache(0);
-        int pos = func_0023CE78(arg0 - 1, 0, 1);
+        int pos = sceLseek(arg0 - 1, 0, 1);
         FlushCache(0);
         FlushCache(0);
-        int n = func_0023D0B0(arg0 - 1, (int)buf, 0x100);
+        int n = sceRead(arg0 - 1, (int)buf, 0x100);
         FlushCache(0);
         if (n == 0)
             return 0;
@@ -875,8 +875,8 @@ char *func_001C0158(int arg0, char *arg1, int arg2)
 #endif
 
 void func_001BB8B8(const char *, char *);
-int func_0023CA70(char *, int);
-int func_0023CCF8(int);
+int sceOpen(char *, int);
+int sceClose(int);
 
 int func_001C03C0(const char *arg0, void *arg1, int arg2, int arg3)
 {
@@ -890,7 +890,7 @@ int func_001C03C0(const char *arg0, void *arg1, int arg2, int arg3)
         {
             func_001BB8B8(arg0, sp0);
             FlushCache(0);
-            int t = func_0023CA70(sp0, 1);
+            int t = sceOpen(sp0, 1);
             FlushCache(0);
             s0 = (t < 0) ? 0 : (t + 1);
         }
@@ -902,7 +902,7 @@ int func_001C03C0(const char *arg0, void *arg1, int arg2, int arg3)
         {
             s3 = 1;
             FlushCache(0);
-            func_0023CCF8(s0 - 1);
+            sceClose(s0 - 1);
             FlushCache(0);
         }
         if (s3 != 0)
@@ -918,7 +918,7 @@ int func_001C03C0(const char *arg0, void *arg1, int arg2, int arg3)
         {
             func_001BB8B8(arg0, sp0);
             FlushCache(0);
-            int t = func_0023CA70(sp0, 0x602);
+            int t = sceOpen(sp0, 0x602);
             FlushCache(0);
             s0 = (t < 0) ? 0 : (t + 1);
         }
@@ -933,7 +933,7 @@ int func_001C03C0(const char *arg0, void *arg1, int arg2, int arg3)
             func_0023D320(fd, arg1, arg2);
             FlushCache(0);
             FlushCache(0);
-            func_0023CCF8(fd);
+            sceClose(fd);
             FlushCache(0);
             s2 = 1;
         }
@@ -971,7 +971,7 @@ int func_001C3EF8(void *arg0Void, void *arg1Void)
 extern "C" {
 void StrCat151D70__FPcPCc(char *, const char *);
 void func_001BB250__FiPi(int, void *);
-void func_00231B48__FPc(char *);
+void strlwr__FPc(char *);
 void func_00231BA0(char *, const char *, int);
 int func_00243D88(int);
 int func_002445A8(int, int, void *, void *);
@@ -989,7 +989,7 @@ void func_001C1100(char *arg0, int arg1, int arg2, const char *arg3)
     sp.a1 = arg1;
     sp.a2 = arg2;
     strcpy(sp.buf, arg3);
-    func_00231B48__FPc(sp.buf);
+    strlwr__FPc(sp.buf);
     func_001BB250__FiPi(*(int *)(arg0 + 0x70), &sp);
 }
 
@@ -1186,15 +1186,15 @@ void UnkParser::SkipKeyword1C2C10()
     }
 }
 
-extern "C" char *func_002320C8__FPScT0(const char *, const char *);
+extern "C" char *strstr__FPScT0(const char *, const char *);
 extern "C" int GetCount__14UnkArray1BB0D0(int);
 extern "C" char *ArrayGetElement1BB098__FPvi(int, int);
 
-char *func_001C0E88(char *arg0, const char *arg1)
+char *FindCdFile1C0E88(char *arg0, const char *arg1)
 {
     char sp0[0x40];
     func_001BB8B8(arg1, sp0);
-    char *name = func_002320C8__FPScT0(sp0, "cdrom0:");
+    char *name = strstr__FPScT0(sp0, "cdrom0:");
     if (name != 0)
     {
         name += 7;

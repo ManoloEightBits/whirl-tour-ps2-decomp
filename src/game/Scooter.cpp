@@ -918,7 +918,7 @@ void func_00174348(Scooter *arg0)
 }
 #endif
 
-void func_001B50D8(Vec3f *);
+void Vec3Normalize1B50D8(Vec3f *);
 extern "C" f32 func_001B1850__Fv(f32);
 f32 FastAtan2_1B1048(f32, f32);
 
@@ -934,18 +934,18 @@ f32 func_00174448(Scooter *arg0, Vec3f *arg1)
     sp10.y = 0.0f;
     sp10.z = d4->x;
     sp10.x = -d4->z;
-    func_001B50D8(&sp10);
+    Vec3Normalize1B50D8(&sp10);
 
     sp0.x = sp10.y * d4->z - sp10.z * d4->y;
     sp0.z = sp10.x * d4->y - sp10.y * d4->x;
     sp0.y = sp10.z * d4->x - sp10.x * d4->z;
-    func_001B50D8(&sp0);
+    Vec3Normalize1B50D8(&sp0);
 
     f32 dot = arg1->x * d4->x + arg1->y * d4->y + arg1->z * d4->z;
     sp20.z = arg1->z - dot * d4->z;
     sp20.x = arg1->x - dot * d4->x;
     sp20.y = arg1->y - dot * d4->y;
-    func_001B50D8(&sp20);
+    Vec3Normalize1B50D8(&sp20);
 
     f32 c = sp20.x * sp0.x + sp20.y * sp0.y + sp20.z * sp0.z;
     if (c > 1.0f)
@@ -958,7 +958,7 @@ f32 func_00174448(Scooter *arg0, Vec3f *arg1)
     sp30.y = 0.0f;
     sp30.z = sp10.x;
     sp30.x = -sp10.z;
-    func_001B50D8(&sp30);
+    Vec3Normalize1B50D8(&sp30);
     return ang + FastAtan2_1B1048(sp30.x, sp30.z);
 }
 #endif
@@ -1012,11 +1012,11 @@ void func_00177050(char *arg0, char *arg1)
 
 extern "C" {
 void Mat4x4RotX1B40A0__FP7Mat4x4ff(Mat4x4f *, f32);
-void func_001B38D0__FPv(void *);
+void Mat4x4Identity1B38D0__FPv(void *);
 void func_001B3F80__FP14Mat4x4f_1B3490f(void *, f32);
 void MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(Mat4x4f *, Vec3f *, Vec3f *);
-void func_001B39A8__FPUcP5Vec4fi(u8 *, Vec4f *, int);
-f32 func_002475A8(f32, f32);
+void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(u8 *, Vec4f *, int);
+f32 fmodf(f32, f32);
 void func_00184858(void *, void *, void *);
 void func_001733A0(void *, int);
 }
@@ -1035,12 +1035,12 @@ void func_00174630(char *arg0, f32 fparg0)
     *(f32 *)(arg0 + 0x120) += t * (*(f32 *)(arg0 + 0xD4) - *(f32 *)(arg0 + 0x120));
     *(f32 *)(arg0 + 0x124) += t * (*(f32 *)(arg0 + 0xD8) - *(f32 *)(arg0 + 0x124));
     *(f32 *)(arg0 + 0x128) += t * (*(f32 *)(arg0 + 0xDC) - *(f32 *)(arg0 + 0x128));
-    func_001B50D8((Vec3f *)(arg0 + 0x120));
+    Vec3Normalize1B50D8((Vec3f *)(arg0 + 0x120));
     int mode = **(int **)(arg0 + 0x208);
     if (mode == 7 || mode == 11)
         Mat4x4RotX1B40A0__FP7Mat4x4ff(&sp40, 0.0f);
     else
-        func_001B38D0__FPv(&sp40);
+        Mat4x4Identity1B38D0__FPv(&sp40);
     f32 tilt = 0.0f;
     f32 yaw = *(f32 *)(arg0 + 0x98);
     int mode2 = **(int **)(arg0 + 0x208);
@@ -1063,13 +1063,13 @@ void func_00174630(char *arg0, f32 fparg0)
     Mat4x4f *mE0 = (Mat4x4f *)(arg0 + 0xE0);
     func_001B3F80__FP14Mat4x4f_1B3490f(&sp80, tilt);
     MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(mE0, (Vec3f *)(arg0 + 0x120), &sp20);
-    func_001B39A8__FPUcP5Vec4fi((u8 *)&sp40, (Vec4f *)&sp20, (int)&sp30);
-    func_001B39A8__FPUcP5Vec4fi((u8 *)&sp80, (Vec4f *)&sp30, (int)&sp20);
-    func_001B39A8__FPUcP5Vec4fi((u8 *)mE0, (Vec4f *)&sp20, (int)&sp10);
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)&sp40, (Vec4f *)&sp20, (int)&sp30);
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)&sp80, (Vec4f *)&sp30, (int)&sp20);
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)mE0, (Vec4f *)&sp20, (int)&sp10);
     sp0.x = sp10.x;
     sp0.y = sp10.y;
     sp0.z = sp10.z;
-    sp0.w = func_002475A8(yaw, 6.2831855f);
+    sp0.w = fmodf(yaw, 6.2831855f);
     func_00184858(arg0 + 0x130, &sp0, arg0 + 0x78);
 }
 

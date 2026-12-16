@@ -15,10 +15,10 @@ extern "C" void func_001F7B18(void *, void *); // 0x001F7B18
 extern "C" void func_001D9AD8(void *);         // 0x001D9AD8
 extern "C" void func_001D8D40(void *, void *, void *); // 0x001D8D40
 extern "C" void func_00209AA8(void *, void *, void *); // 0x00209AA8
-extern "C" void func_00209B60(void *, void *, void *); // 0x00209B60
+extern "C" void MatTransposeMulVec209B60(void *, void *, void *); // 0x00209B60
 extern "C" void func_001D8FF0(void *, void *, void *, void *); // 0x001D8FF0
 extern "C" void func_0020B428(const void *, void *); // 0x0020B428
-extern "C" void func_00209AD8(void *, void *, void *); // 0x00209AD8
+extern "C" void MatTransformPoint209AD8(void *, void *, void *); // 0x00209AD8
 extern "C" void func_0020C418(void *, const void *, void *); // 0x0020C418
 extern "C" void func_00223DC8(void *, void *, void *, int); // 0x00223DC8
 
@@ -88,7 +88,7 @@ extern "C" void func_001F47D0(UnkIVPObj1F48A0 *obj, void *arg1, void *arg2)
     UnkIVPPoint1F4 sp50;
     UnkIVPPoint1F4 sp60;
     func_00209AA8(&m, arg1, &sp60);
-    func_00209B60(&m, arg2, &sp50);
+    MatTransposeMulVec209B60(&m, arg2, &sp50);
     func_001D8FF0(core, &sp60, &sp50, arg2);
 }
 
@@ -113,7 +113,7 @@ extern "C" void func_001F45C0(UnkIVPObj1F48A0 *obj, const UnkIVPPoint16 *arg1, c
         neg.x = -obj->mField30;
         neg.y = -obj->mField34;
         neg.z = -obj->mField38;
-        func_00209AD8(&m, &neg, &sp10);
+        MatTransformPoint209AD8(&m, &neg, &sp10);
     }
     if (obj->mField2C != 0)
     {

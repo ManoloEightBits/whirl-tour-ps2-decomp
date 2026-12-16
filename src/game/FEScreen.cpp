@@ -5,7 +5,7 @@ void Release198F38(void *);           // 0x00198F38
 void *FindFont1264A8(const char *name); // 0x001264A8
 void *func_001262E0(int);               // 0x001262E0
 UnkRes126250 *func_00126250(int);       // 0x00126250
-const char *func_00151D40(u16 id);      // 0x00151D40
+const char *GetText151D40(u16 id);      // 0x00151D40
 void DrawBegin19A640();                 // 0x0019A640
 void DrawEnd19A6B0();                   // 0x0019A6B0
 void DrawModel196110(void *model);      // 0x00196110
@@ -31,7 +31,7 @@ void FEScreen::VirtSlot3()
         pos.z = p->z;
         glTranslatef(pos.x, pos.y, pos.z);
         glRotatef(-90.0f, 0.0f, 1.0f, 0.0f);
-        mText14->mString30 = func_00151D40(mTitleId28);
+        mText14->mString30 = GetText151D40(mTitleId28);
         TEXT_SET_POS(mText14, 0.0f, 0.0f, 0.0f);
         TEXT_SET_SCALE(mText14, mOwner00->mTitleScale28, mOwner00->mTitleScale2C, 1.0f);
         TEXT_SET_COLOR(mText14, mOwner00->mTitleColour30.x, mOwner00->mTitleColour30.y, mOwner00->mTitleColour30.z);

@@ -117,11 +117,11 @@ struct UnkObj1D8278
     int GetFieldC();          // 0x001D8388
 };
 
-extern "C" void func_00209B60(int, int, int); // 0x00209B60
+extern "C" void MatTransposeMulVec209B60(int, int, int); // 0x00209B60
 
 int func_001D9B80(int arg0, int arg1, int arg2)
 {
-    func_00209B60(arg1 + 0x100, arg2, arg0);
+    MatTransposeMulVec209B60(arg1 + 0x100, arg2, arg0);
     return arg0;
 }
 

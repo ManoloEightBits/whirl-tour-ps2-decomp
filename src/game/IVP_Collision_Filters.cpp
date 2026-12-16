@@ -75,7 +75,7 @@ IVP_Meta_Collision_Filter::~IVP_Meta_Collision_Filter()
     v->mCount = 0;
 }
 
-extern "C" int func_00231D50(const char *, const char *, int);
+extern "C" int strncmp(const char *, const char *, int);
 extern "C" int func_0020DB00__Fiii(IVP_CFEP_Hash *, u32 *, u32);
 extern u32 data_0027B890[];
 
@@ -87,7 +87,7 @@ int IVP_Collision_Filter_Coll_Group_Ident::check_objects_for_collision_detection
     {
         return 1;
     }
-    return func_00231D50(ga, gb, 8) != 0;
+    return strncmp(ga, gb, 8) != 0;
 }
 
 int IVP_Collision_Filter_Exclusive_Pair::check_objects_for_collision_detection(IVP_Real_Object *a, IVP_Real_Object *b)

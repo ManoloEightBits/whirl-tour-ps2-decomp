@@ -7,7 +7,7 @@
 void MemFreeBlock1BD4A0();           // 0x001BD4A0
 void MemFree1BD978(void *arg0); // 0x001BD978
 void FlushCache(int);        // 0x00239BE0
-void func_0023CCF8(int);        // 0x0023CCF8
+void sceClose(int);        // 0x0023CCF8
 
 void ActionMemFree1BC318(void *arg0)
 {
@@ -76,7 +76,7 @@ void ActionMemFree1BF668(void *arg0)
 void func_001BFFA0(int arg0)
 {
     FlushCache(0);
-    func_0023CCF8(arg0 - 1);
+    sceClose(arg0 - 1);
     FlushCache(0);
 }
 
@@ -1529,10 +1529,10 @@ void func_001BDD78(void *arg0, f32 dt)
 }
 
 void func_001BB8B8(const char *, char *); // 0x001BB8B8
-int func_0023CA70(char *, int);           // 0x0023CA70
-int func_0023CE78(int, int, int);         // 0x0023CE78
+int sceOpen(char *, int);           // 0x0023CA70
+int sceLseek(int, int, int);         // 0x0023CE78
 void *MemAllocAligned1BD558(int, int);    // 0x001BD558
-int func_0023D0B0(int, void *, int);      // 0x0023D0B0
+int sceRead(int, void *, int);      // 0x0023D0B0
 
 static inline int FileOpen1BFB98(const char *arg0)
 {
@@ -1541,7 +1541,7 @@ static inline int FileOpen1BFB98(const char *arg0)
     {
         func_001BB8B8(arg0, buf);
         FlushCache(0);
-        int fd = func_0023CA70(buf, 1);
+        int fd = sceOpen(buf, 1);
         FlushCache(0);
         return (fd < 0) ? 0 : (fd + 1);
     }
@@ -1552,13 +1552,13 @@ static inline int FileSize1BFB98(int h)
 {
     FlushCache(0);
     int fd = h - 1;
-    int pos = func_0023CE78(fd, 0, 1);
+    int pos = sceLseek(fd, 0, 1);
     FlushCache(0);
     FlushCache(0);
-    int size = func_0023CE78(fd, 0, 2);
+    int size = sceLseek(fd, 0, 2);
     FlushCache(0);
     FlushCache(0);
-    func_0023CE78(fd, pos, 0);
+    sceLseek(fd, pos, 0);
     FlushCache(0);
     return size;
 }
@@ -1570,7 +1570,7 @@ static inline int FileRead1BFB98(int h, void *buf, int size)
     if (size != 0)
     {
         FlushCache(0);
-        n = func_0023D0B0(fd, buf, size);
+        n = sceRead(fd, buf, size);
         FlushCache(0);
     }
     else
@@ -1583,7 +1583,7 @@ static inline int FileRead1BFB98(int h, void *buf, int size)
 static inline void FileClose1BFB98(int h)
 {
     FlushCache(0);
-    func_0023CCF8(h - 1);
+    sceClose(h - 1);
     FlushCache(0);
 }
 
@@ -2241,14 +2241,14 @@ int func_001BFFF0(const char *arg0)
         char sp0[256];
         func_001BB8B8(arg0, sp0);
         FlushCache(0);
-        int tmp = func_0023CA70(sp0, 1);
+        int tmp = sceOpen(sp0, 1);
         FlushCache(0);
         s0 = (tmp < 0) ? 0 : (tmp + 1);
     }
     if (s0 != 0)
     {
         FlushCache(0);
-        func_0023CCF8(s0 - 1);
+        sceClose(s0 - 1);
         FlushCache(0);
         return 1;
     }

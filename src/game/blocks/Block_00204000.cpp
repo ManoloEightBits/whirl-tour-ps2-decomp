@@ -81,7 +81,7 @@ struct UnkObj204BD8
 
 extern u32 data_0027B890[];
 
-extern "C" int func_0022F3C8(const void *, const void *, int); // 0x0022F3C8
+extern "C" int memcmp(const void *, const void *, int); // 0x0022F3C8
 
 struct UnkBucket204C98
 {
@@ -240,7 +240,7 @@ int func_00204C98(UnkHash204C98 *arg0, const u8 *arg1)
         crc = data_0027B890[(crc ^ b) & 0xFF] ^ (crc >> 8);
     }
     UnkBucket204C98 *cur = arg0->mBuckets0C[crc % arg0->mNumBuckets04];
-    while (cur != 0 && func_0022F3C8(cur->mKey, arg1, arg0->mKeyLen00) != 0)
+    while (cur != 0 && memcmp(cur->mKey, arg1, arg0->mKeyLen00) != 0)
         cur = cur->mNext;
     return (cur != 0) ? cur->mVal : arg0->mDefault08;
 }
@@ -301,9 +301,9 @@ void func_002073C0(void *, void *); // 0x002073C0
 
 void func_00206E20(int *arg0)
 {
-    func_00209FD8(arg0);
-    func_00209FD8(arg0 + 1);
-    func_00209FD8(arg0 + 2);
+    ByteSwap32_209FD8(arg0);
+    ByteSwap32_209FD8(arg0 + 1);
+    ByteSwap32_209FD8(arg0 + 2);
 }
 
 int func_00206E58(int arg0)
@@ -321,10 +321,10 @@ UnkObj206E60 *func_00206E60(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3)
 
 void func_00206E78(int *arg0)
 {
-    func_00209FD8(arg0);
-    func_00209FD8(arg0 + 1);
-    func_00209FD8(arg0 + 2);
-    func_00209FD8(arg0 + 3);
+    ByteSwap32_209FD8(arg0);
+    ByteSwap32_209FD8(arg0 + 1);
+    ByteSwap32_209FD8(arg0 + 2);
+    ByteSwap32_209FD8(arg0 + 3);
 }
 
 // Functions of 0x00204000..0x00207FFF whose class and translation unit are not known yet.
@@ -404,16 +404,16 @@ UnkObj206E60 *func_00207080(UnkObj206E60 *arg0, f32 arg1, f32 arg2, f32 arg3, f3
     return arg0;
 }
 
-void func_00209FD8(int *); // 0x00209FD8
+void ByteSwap32_209FD8(int *); // 0x00209FD8
 
 void func_00207098(int *arg0)
 {
     int *p = arg0 + 3;
-    func_00209FD8(p);
-    func_00209FD8(arg0);
-    func_00209FD8(arg0 + 1);
-    func_00209FD8(arg0 + 2);
-    func_00209FD8(p);
+    ByteSwap32_209FD8(p);
+    ByteSwap32_209FD8(arg0);
+    ByteSwap32_209FD8(arg0 + 1);
+    ByteSwap32_209FD8(arg0 + 2);
+    ByteSwap32_209FD8(p);
 }
 
 int func_00207130(int arg0)
@@ -441,18 +441,18 @@ int func_002071B0(int arg0)
 
 void func_002071D8(int *arg0)
 {
-    func_00209FD8(arg0);
-    func_00209FD8(arg0 + 1);
-    func_00209FD8(arg0 + 2);
-    func_00209FD8(arg0 + 3);
+    ByteSwap32_209FD8(arg0);
+    ByteSwap32_209FD8(arg0 + 1);
+    ByteSwap32_209FD8(arg0 + 2);
+    ByteSwap32_209FD8(arg0 + 3);
 }
 
 void func_00207218(int *arg0)
 {
-    func_00209FD8(arg0);
-    func_00209FD8(arg0 + 1);
-    func_00209FD8(arg0 + 2);
-    func_00209FD8(arg0 + 3);
+    ByteSwap32_209FD8(arg0);
+    ByteSwap32_209FD8(arg0 + 1);
+    ByteSwap32_209FD8(arg0 + 2);
+    ByteSwap32_209FD8(arg0 + 3);
 }
 
 void func_00207280(IVP_U_Float_Point *p, f32 s)
@@ -759,7 +759,7 @@ void func_00204E58(UnkHash204C98 *arg0, const u8 *arg1)
     UnkBucket204C98 *cur = arg0->mBuckets0C[idx];
     while (cur != NULL)
     {
-        if (func_0022F3C8(cur->mKey, arg1, arg0->mKeyLen00) == 0)
+        if (memcmp(cur->mKey, arg1, arg0->mKeyLen00) == 0)
         {
             if (prev != NULL)
             {

@@ -486,7 +486,7 @@ void func_0015A8D8(char *arg0)
     }
 }
 
-const char *func_00151D40(u16 id);
+const char *GetText151D40(u16 id);
 void DrawText19B758(TextObj *text);
 
 #ifdef NON_MATCHING
@@ -502,7 +502,7 @@ void func_00158140(void *arg0, void *arg1, int arg2, int arg3, f32 fparg0, f32 f
         TEXT_SET_POS(t, fparg0, y, 0.0f);
         t->mColor28 = 0x80808080;
         t->mString30 = buf;
-        sprintf(buf, func_00151D40((u16)*(int *)arg0), arg2);
+        sprintf(buf, GetText151D40((u16)*(int *)arg0), arg2);
         DrawText19B758(t);
         y -= t->mHeight38 + 50.0f;
     }
@@ -511,7 +511,7 @@ void func_00158140(void *arg0, void *arg1, int arg2, int arg3, f32 fparg0, f32 f
         TEXT_SET_POS(t, fparg0, y, 0.0f);
         t->mColor28 = 0x80808080;
         t->mString30 = buf;
-        sprintf(buf, func_00151D40((u16)*(int *)((char *)arg0 + 4)), arg3);
+        sprintf(buf, GetText151D40((u16)*(int *)((char *)arg0 + 4)), arg3);
         DrawText19B758(t);
         y -= t->mHeight38 + 50.0f;
     }
@@ -526,7 +526,7 @@ void func_00158140(void *arg0, void *arg1, int arg2, int arg3, f32 fparg0, f32 f
             t->mColor28 = 0x40404040;
         }
         TEXT_SET_POS(t, fparg0, y, 0.0f);
-        t->mString30 = func_00151D40(*(u16 *)(*(char **)((char *)arg0 + 0x10) + i * 0x10 + 4));
+        t->mString30 = GetText151D40(*(u16 *)(*(char **)((char *)arg0 + 0x10) + i * 0x10 + 4));
         DrawText19B758(t);
         y -= 50.0f;
     }

@@ -760,7 +760,7 @@ void func_00127460();
 }
 
 #ifdef NON_MATCHING
-void func_001285B0(char *arg0, int *arg1)
+void InitWorldDb1285B0(char *arg0, int *arg1)
 {
     func_00198F58__Fi(0x40000);
     func_00125F38__Fv((void *)func_00183A70__FPc, (void *)func_00183AF8__FPc);
@@ -860,7 +860,7 @@ void func_0011AA28(char *, int, int, int, const char *);  // 0x0011AA28
 void func_0011AB00(void *, u32, int, int, int);           // 0x0011AB00
 UnkTable8 *FindPickupDef(const char *);                   // 0x00126518
 
-int func_00129FD0(UnkParser *arg0, AnimModelDef *arg1, char *arg2)
+int ParseAnimModel129FD0(UnkParser *arg0, AnimModelDef *arg1, char *arg2)
 {
     char mesh[0x80] = "";
     char limbs[0x80] = "";

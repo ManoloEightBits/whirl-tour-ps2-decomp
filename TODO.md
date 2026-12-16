@@ -128,10 +128,15 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
      `glVertex3f`, `glMatrixMode`, `glDepthMask`, `glTexParameteri`, `glPolygonOffset`, `glTexGen*`,
      `glDeleteTextures`, `glCopyTexImage2D`, `glClear`, etc.), `MemAlloc1BD958`/`MemFree1BD978`,
      `UnkArray1BB0D0`.
+   - Sweep of 2026-12-16 (127 functions): kernel calls by syscall number, the SIF command, RPC and file API (RPC command
+     numbers `0x80000009`/`0x8000000A`, file codes 0/1/2/4), `DIntr`/`EIntr`, `strncmp`, `memcmp`, `strstr`, `strlwr`,
+     `fmodf`, the `libscf.c` clock helpers, libmpeg helpers and the vector and matrix functions of both maths libraries.
+     The binary carries the marks of the SDK 2.3 libraries (`PsIIlibkernl2300`, `libcdvd`, `libmpeg`, `libpad`, `libmc`...), so SDK
+     names are the right ones for that code when a function can be told apart. List what is left with `name_evidence.py`.
    - Next: `0x0020A0E8` (171 callers in physics, thin `free()` wrapper), remaining helpers in
      `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers, block
      `0x00244000`, ~900 address-named wrappers/accessors, trick-score functions (`0x001255C8..0x001258F8`),
-     level-loader parsers (`0x00127848..0x0012BBB0`), `func_00167FB8`, `func_00141A18`, `func_001425E0`,
+     level-loader parsers (`0x00127848..0x0012BBB0`), `ParseLightningEmitter167FB8`, `func_00141A18`, `func_001425E0`,
      `func_001B92F8`, `func_00151D70`, `Method1BD8B8`, `func_001CA900`/`0x001CA960`.
 2. **Keyword parsers (`tools/analysis/keyword_fields.py`):**
    - Applied: `UnkVehicleParams`, `UnkPedParams`, `UnkScooterParams1C0` (66 fields), `UnkTrickScores`,

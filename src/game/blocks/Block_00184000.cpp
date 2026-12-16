@@ -854,7 +854,7 @@ struct Entry2635E8
 };
 
 extern Entry2635E8 data_002635E8[];
-const char *func_00151D40(u16); // 0x00151D40
+const char *GetText151D40(u16); // 0x00151D40
 
 #ifdef NON_MATCHING
 // 47/50 diffs: GCC strength-reduces i into p pointer (-0x80 vs -0x50 stack)
@@ -872,7 +872,7 @@ void func_001842E0(char *arg0, int arg1, int arg2, int arg3, const char *arg4, i
     {
         if (strcmp(arg4, p->mKey00) == 0)
         {
-            strncpy(arg0 + 0x10, func_00151D40(data_002635E8[i].mId40), 0x100);
+            strncpy(arg0 + 0x10, GetText151D40(data_002635E8[i].mId40), 0x100);
             goto done;
         }
     }

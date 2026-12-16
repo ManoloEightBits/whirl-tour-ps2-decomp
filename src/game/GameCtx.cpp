@@ -11,7 +11,7 @@
 void func_00125D00(UnkObj125CD8 *); // 0x00125D00
 void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
 void func_00126138(int);        // 0x00126138
-const char *func_00151D40(u16); // 0x00151D40
+const char *GetText151D40(u16); // 0x00151D40
 void func_00153AD8();           // 0x00153AD8
 void UnlockAllLevels155238();   // 0x00155238
 void func_00155250();           // 0x00155250
@@ -157,7 +157,7 @@ void func_00155030()
 
 void ActionStrlen155A28()
 {
-    strlen(func_00151D40(0x82));
+    strlen(GetText151D40(0x82));
 }
 
 int func_00156300()
@@ -882,7 +882,7 @@ void func_00154FD8()
 
 const char *func_00155090(int arg0)
 {
-    return func_00151D40(data_002A2CD8[gGameCtx262250->mLevel14][arg0]);
+    return GetText151D40(data_002A2CD8[gGameCtx262250->mLevel14][arg0]);
 }
 
 int GetGoalsToUnlock155130()

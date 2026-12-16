@@ -378,6 +378,6 @@ struct UnkTop1EF1E8
     UnkSub1EF1E8 *mSub08;
 };
 
-extern "C" void func_00209B60(int, void *);
+extern "C" void MatTransposeMulVec209B60(int, void *);
 extern "C" void func_001D9490(int, int, void *, int, char *, char *);
 

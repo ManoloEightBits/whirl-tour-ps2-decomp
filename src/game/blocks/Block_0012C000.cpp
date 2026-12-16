@@ -159,7 +159,7 @@ struct UnkObj12EAA0
 };
 
 void *__builtin_new(u32); // 0x00100BE8
-void func_001B38D0(void *); // 0x001B38D0
+void Mat4x4Identity1B38D0(void *); // 0x001B38D0
 
 void func_0012EAA0()
 {
@@ -167,7 +167,7 @@ void func_0012EAA0()
     {
         UnkObj12EAA0 *p = (UnkObj12EAA0 *)__builtin_new(0x60);
         p->mField00 = ArrayCreate1BB0E0(4);
-        func_001B38D0(p->mSub10);
+        Mat4x4Identity1B38D0(p->mSub10);
         data_0025E19C = (int)p;
         p->mField50 = 0;
     }
@@ -181,13 +181,13 @@ struct UnkObj12E280
 };
 
 f32 func_001AF368(u8 *, u16 *, int, int); // 0x001AF368
-void func_001B3928(void *, f32 *, int);   // 0x001B3928
+void Mat4x4TransformPoint1B3928(void *, f32 *, int);   // 0x001B3928
 
 void func_0012E280(UnkObj12E280 *arg0, int arg1, u16 *arg2, int arg3)
 {
     f32 sp0;
     func_001AF368(arg0->mFieldC0, arg2, arg1, (int)&sp0);
-    func_001B3928(arg0->mSub40, &sp0, arg3);
+    Mat4x4TransformPoint1B3928(arg0->mSub40, &sp0, arg3);
 }
 
 struct UnkObj12FE80
@@ -367,7 +367,7 @@ UnkObj12CAD0 *func_0012CAD0(int arg0)
 }
 
 extern "C" void *__builtin_new(unsigned int);
-void func_001B38D0(void *);     // 0x001B38D0
+void Mat4x4Identity1B38D0(void *);     // 0x001B38D0
 void func_0012EBF8(void *);     // 0x0012EBF8
 void func_0012ED40(void *, f32); // 0x0012ED40
 void func_0012EEB8(int *, int); // 0x0012EEB8
@@ -387,7 +387,7 @@ static inline UnkMgr12EB98 *GetMgr12EB98()
     {
         UnkMgr12EB98 *p = (UnkMgr12EB98 *)__builtin_new(0x60);
         p->mArr00 = ArrayCreate1BB0E0(4);
-        func_001B38D0(p->mSub10);
+        Mat4x4Identity1B38D0(p->mSub10);
         p->mField50 = 0;
         data_0025E19C = (int)p;
     }
@@ -414,27 +414,27 @@ void func_0012EE48(Pickup *arg0)
 void func_001AF3F8(u8 *, int, Vec4f *); // 0x001AF3F8
 void func_001AF480(u8 *, int, Vec4f *); // 0x001AF480
 void func_001AF508(u8 *, int, Vec4f *); // 0x001AF508
-void func_001B39A8(u8 *, Vec4f *, int); // 0x001B39A8
+void Mat4x4RotateVec1B39A8(u8 *, Vec4f *, int); // 0x001B39A8
 
 void func_0012E2D8(UnkObj12E280 *arg0, int arg1, int arg2)
 {
     Vec4f sp0;
     func_001AF3F8(arg0->mFieldC0, arg1, &sp0);
-    func_001B39A8(arg0->mSub40, &sp0, arg2);
+    Mat4x4RotateVec1B39A8(arg0->mSub40, &sp0, arg2);
 }
 
 void func_0012E320(UnkObj12E280 *arg0, int arg1, int arg2)
 {
     Vec4f sp0;
     func_001AF480(arg0->mFieldC0, arg1, &sp0);
-    func_001B39A8(arg0->mSub40, &sp0, arg2);
+    Mat4x4RotateVec1B39A8(arg0->mSub40, &sp0, arg2);
 }
 
 void func_0012E368(UnkObj12E280 *arg0, int arg1, int arg2)
 {
     Vec4f sp0;
     func_001AF508(arg0->mFieldC0, arg1, &sp0);
-    func_001B39A8(arg0->mSub40, &sp0, arg2);
+    Mat4x4RotateVec1B39A8(arg0->mSub40, &sp0, arg2);
 }
 
 void HeapReset1BD818(Heap1BD870 *); // 0x001BD818
@@ -711,7 +711,7 @@ int func_0012CE68(int arg0, int arg1, int arg2)
 UnkMgr12EB98 *func_0012E9C0(UnkMgr12EB98 *arg0)
 {
     arg0->mArr00 = ArrayCreate1BB0E0(4);
-    func_001B38D0(arg0->mSub10);
+    Mat4x4Identity1B38D0(arg0->mSub10);
     arg0->mField50 = 0;
     return arg0;
 }
@@ -861,7 +861,7 @@ int func_0012E3B0(UnkObj12E3B0 *arg0, f32 t)
     return r;
 }
 
-f32 func_001B50D8(Vec3f *); // 0x001B50D8
+f32 Vec3Normalize1B50D8(Vec3f *); // 0x001B50D8
 
 struct UnkRay12F8D8
 {
@@ -878,7 +878,7 @@ void func_0012F8D8(UnkRay12F8D8 *arg0, Vec3f *arg1, Vec3f *arg2)
     d.x = arg2->x - arg1->x;
     d.y = arg2->y - arg1->y;
     d.z = arg2->z - arg1->z;
-    f32 len = func_001B50D8(&d);
+    f32 len = Vec3Normalize1B50D8(&d);
     Vec3f *p = &arg0->mDir0C;
     do
     {

@@ -202,8 +202,8 @@ struct UnkObj1D5430
 struct Mat4x4f;
 extern void *data_00259F30;
 void CreateConstraintLocal1D5430(void *, UnkObj1D5430 *);
-void func_001B3BE8(Mat4x4f *, int, Vec3f *);
-void func_001B39A8(u8 *, Vec4f *, int);
+void Mat4x4FromQuat1B3BE8(Mat4x4f *, int, Vec3f *);
+void Mat4x4RotateVec1B39A8(u8 *, Vec4f *, int);
 extern "C" {
 void SetFieldEC__12UnkObj1D5238f(UnkObj1D5430 *, f32);
 void func_001D4410(UnkObj1D5430 *);
@@ -235,8 +235,8 @@ void func_00116300(int arg0, Vec3f *arg1, int arg2, char *arg3)
                 Vec3f sp1C0;
                 Vec3f sp1D0;
                 func_001D4410(&sp50);
-                func_001B3BE8(&sp0, arg2, arg1);
-                ((void (*)(Mat4x4f *, Vec3f *, Vec3f *))func_001B39A8)(&sp0, &s->mVec08, &sp40);
+                Mat4x4FromQuat1B3BE8(&sp0, arg2, arg1);
+                ((void (*)(Mat4x4f *, Vec3f *, Vec3f *))Mat4x4RotateVec1B39A8)(&sp0, &s->mVec08, &sp40);
                 sp1C0.x = arg1->x;
                 sp1C0.y = arg1->y;
                 sp1C0.z = arg1->z;

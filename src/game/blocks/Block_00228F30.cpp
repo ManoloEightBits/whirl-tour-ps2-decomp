@@ -195,12 +195,12 @@ void *func_00229090()
     return data_002B4CB0;
 }
 
-void func_0022A028(double *, UnkFloatInfo22B458 *); // 0x0022A028
+void UnpackDouble22A028(double *, UnkFloatInfo22B458 *); // 0x0022A028
 
 double func_0022AB30(double x)
 {
     struct { UnkFloatInfo22B458 a; int pad[2]; } sp0;
-    func_0022A028(&x, &sp0.a);
+    UnpackDouble22A028(&x, &sp0.a);
     sp0.a.mSign04 = (sp0.a.mSign04 == 0);
     return ((double (*)(int *))PackDouble229EF8)((int *)&sp0.a);
 }

@@ -1,12 +1,12 @@
 #include "common/types.h"
 
-void func_00239880(int);  // 0x00239880
+void SleepThread(int);  // 0x00239880
 void SignalSema(int);  // 0x00239980
 void WaitSema(int);  // 0x002399A0
 int func_0023C000(int);   // 0x0023C000
 void func_0023C058(int);  // 0x0023C058
-void func_0023C260();     // 0x0023C260
-void func_0023C778();     // 0x0023C778
+void InitFileSlotSemas23C260();     // 0x0023C260
+void InitFileSema23C778();     // 0x0023C778
 int func_0023DB08(int, int);  // 0x0023DB08
 extern int data_0027E2D4;
 
@@ -25,16 +25,16 @@ loop_3:
         func_0023C058(temp_v0);
         goto loop_3;
     }
-    func_00239880(temp_v0);
+    SleepThread(temp_v0);
     goto loop_3;
 }
 #endif
 
 #ifdef NON_MATCHING
 // 0x0023C348: 20 of 27 words differ
-int func_0023C348(u32 arg0)
+int GetFileSlot23C348(u32 arg0)
 {
-    func_0023C260();
+    InitFileSlotSemas23C260();
     WaitSema(data_0027E2D8);
     if (arg0 >= 0x20U)
     {
@@ -46,9 +46,9 @@ int func_0023C348(u32 arg0)
 }
 #endif
 
-int func_0023C7C8()
+int WaitFileSema23C7C8()
 {
-    func_0023C778();
+    InitFileSema23C778();
     WaitSema(data_0027E2D4);
     return 0;
 }
@@ -102,7 +102,7 @@ int func_0023FC68()
     return 0;
 }
 
-int func_0022F3C8(void *, void *, int); // 0x0022F3C8
+int memcmp(void *, void *, int); // 0x0022F3C8
 extern int data_0027DA8C;
 extern void *data_0027E2EC;
 
@@ -111,10 +111,10 @@ int func_0023FBD8()
     void *b = &data_0027DA8C;
     void *a = &data_002B80E8;
     int ret = 0;
-    if (func_0022F3C8(a, b, 4) != 0 &&
-        func_0022F3C8(a, data_0027E2EC, 4) != 0)
+    if (memcmp(a, b, 4) != 0 &&
+        memcmp(a, data_0027E2EC, 4) != 0)
     {
-        ret = func_0022F3C8(b, data_0027E2EC, 4) != 0;
+        ret = memcmp(b, data_0027E2EC, 4) != 0;
     }
     return ret;
 }
@@ -122,7 +122,7 @@ int func_0023FBD8()
 extern int data_0027E2D0;
 extern int data_002B7CA8;
 
-int func_0023CA38()
+int sceFsReset()
 {
     data_0027E2D0 = 0;
     memset(&data_002B7CA8, 0, 4);
@@ -136,10 +136,10 @@ int func_0023C9A8()
     void *b = &data_0027DA8C;
     void *a = &data_002B7CA8;
     int ret = 0;
-    if (func_0022F3C8(a, b, 4) != 0 &&
-        func_0022F3C8(a, data_0027E2E0, 4) != 0)
+    if (memcmp(a, b, 4) != 0 &&
+        memcmp(a, data_0027E2E0, 4) != 0)
     {
-        ret = func_0022F3C8(b, data_0027E2E0, 4) != 0;
+        ret = memcmp(b, data_0027E2E0, 4) != 0;
     }
     return ret;
 }
@@ -178,20 +178,20 @@ int func_0023E250(int arg0)
 }
 #endif
 
-int func_00239960(void *);        // 0x00239960
-void func_00239970(int);          // 0x00239970
-int func_0023BB40(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
-int func_0023C348(u32);           // 0x0023C348
-int func_0023C7C8();              // 0x0023C7C8
-void func_0023C7F8();             // 0x0023C7F8
-void func_0023C808();             // 0x0023C808
-void func_00241790(void *, int);  // 0x00241790
+int CreateSema(void *);        // 0x00239960
+void DeleteSema(int);          // 0x00239970
+int sceSifCallRpc(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
+int GetFileSlot23C348(u32);           // 0x0023C348
+int WaitFileSema23C7C8();              // 0x0023C7C8
+void SignalFileSema23C7F8();             // 0x0023C7F8
+void InitFileRpc23C808();             // 0x0023C808
+void sceSifWriteBackDCache(void *, int);  // 0x00241790
 extern "C" void *memcpy(void *, const void *, unsigned int); // 0x002307E0
 extern u8 data_002B69C0[];
 extern int data_002B7600;
 extern u8 data_002B7C80[];
 
-int func_0023C7C8_2(int); // 0x0023C7C8
+int WaitFileSema23C7C8_2(int); // 0x0023C7C8
 
 struct SemaParam23E110
 {
@@ -205,28 +205,28 @@ struct SemaParam23E110
 
 extern int data_0027E2DC;
 
-void func_0023C778() {
+void InitFileSema23C778() {
     int sp[6];
     if (data_0027E2D4 == -1) {
         sp[5] = 0;
         sp[2] = 1;
         sp[1] = 1;
-        data_0027E2D4 = func_00239960(&sp[0]);
+        data_0027E2D4 = CreateSema(&sp[0]);
     }
 }
 
-void func_0023C260() {
+void InitFileSlotSemas23C260() {
     int sp[6];
     if (data_0027E2D8 == -1) {
         sp[5] = 0;
         sp[2] = 1;
         sp[1] = 1;
-        data_0027E2D8 = func_00239960(&sp[0]);
-        data_0027E2DC = func_00239960(&sp[0]);
+        data_0027E2D8 = CreateSema(&sp[0]);
+        data_0027E2DC = CreateSema(&sp[0]);
     }
 }
 
-void func_0023C7F8()
+void SignalFileSema23C7F8()
 {
     SignalSema(data_0027E2D4);
 }

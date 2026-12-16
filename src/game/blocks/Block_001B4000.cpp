@@ -214,7 +214,7 @@ u32 ByteSwap32_1C1428(u32);
 
 void func_001C14F0(int);
 
-void func_001B3BE8(Mat4x4f *, Vec3f *, Vec3f *);               // 0x001B3BE8
+void Mat4x4FromQuat1B3BE8(Mat4x4f *, Vec3f *, Vec3f *);               // 0x001B3BE8
 void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *); // 0x001B3EC8
 void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *);             // 0x001B3900
 void func_001B3218(Mat4x4f *, const Mat4x4f *);                // 0x001B3218
@@ -514,7 +514,7 @@ void func_001B6830(Pose1B6830 *arg0, Mat4x4f *arg1)
     for (int i = 0; i < (int)arg0->mCount02; i++)
     {
         Mat4x4f sp0;
-        func_001B3BE8(&sp0, &arg0->mBones10[i].mPos00, &arg0->mBones10[i].mRot10);
+        Mat4x4FromQuat1B3BE8(&sp0, &arg0->mBones10[i].mPos00, &arg0->mBones10[i].mRot10);
         u8 parent = arg0->mBones10[i].mParent1C;
         if (parent == 0xFF)
             Mat4x4Copy1B3900(&arg1[i], &sp0);
@@ -812,7 +812,7 @@ void func_001B4130(UnkMat1B4130 *arg0, f32 f0, f32 f1, f32 f2)
 #endif
 
 struct Mat4x4f;
-void func_001B3BE8(void *, void *, void *);
+void Mat4x4FromQuat1B3BE8(void *, void *, void *);
 void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
 void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *);
 
@@ -844,7 +844,7 @@ void func_001B6D30(Skeleton1B7058 *arg0, Mat4x4f *arg1, Mat4x4f *arg2)
         SkelJoint1B6D30 *j = (SkelJoint1B6D30 *)((u8 *)arg0 + 0x10);
         do
         {
-            func_001B3BE8(&sp0, j, pos);
+            Mat4x4FromQuat1B3BE8(&sp0, j, pos);
             u8 p = j->mParent1C;
             if (p != 0xFF)
             {
@@ -870,7 +870,7 @@ void func_001B6D30(Skeleton1B7058 *arg0, Mat4x4f *arg1, Mat4x4f *arg2)
             do
             {
                 SkelJoint1B6D30 *j2 = (SkelJoint1B6D30 *)((u8 *)arg0 + ((arg0->mCount00 << 5) + 0x10) + (k << 5));
-                func_001B3BE8(&sp40, j2, j2->mPos10);
+                Mat4x4FromQuat1B3BE8(&sp40, j2, j2->mPos10);
                 k++;
                 Mat4x4Mul1B3EC8(dst2, (Mat4x4f *)&sp40, (Mat4x4f *)((u8 *)arg1 + (j2->mParent1C << 6)));
                 dst2 = (Mat4x4f *)((u8 *)dst2 + 0x40);
@@ -1132,7 +1132,7 @@ extern "C" unsigned int strlen(const char *);                 // 0x00231C50
 
 void *ArrayGetElement1BB098__FPvi(void *, int); // 0x001BB098
 int GetCount__14UnkArray1BB0D0(void *);         // 0x001BB0D0
-extern "C" char *func_002320C8(const char *, const char *); // 0x002320C8
+extern "C" char *strstr(const char *, const char *); // 0x002320C8
 extern "C" char *strncpy(char *, const char *, unsigned int); // 0x00232C58
 extern u8 data_002AE741[];
 

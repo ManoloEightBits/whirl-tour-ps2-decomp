@@ -1280,7 +1280,7 @@ struct UnkParser143AB8
 };
 
 int HashStringCRC32(const char *); // 0x001B1CD0
-int func_001C2860(UnkParser143AB8 *, const char *, void *); // 0x001C2860
+int ReadBool1C2860(UnkParser143AB8 *, const char *, void *); // 0x001C2860
 
 struct UnkSound143AB8
 {
@@ -1291,7 +1291,7 @@ struct UnkSound143AB8
 
 #ifdef NON_MATCHING
 // 0x00143AB8: 35 of 47 words differ (ReadString("name") 3rd arg)
-void func_00143AB8(UnkParser143AB8 *arg0, UnkSound143AB8 *arg1)
+void ParseSound143AB8(UnkParser143AB8 *arg0, UnkSound143AB8 *arg1)
 {
     char sp0[0x40];
     f32 sp40;
@@ -1304,7 +1304,7 @@ void func_00143AB8(UnkParser143AB8 *arg0, UnkSound143AB8 *arg1)
         arg1->mSound04 = HashStringCRC32(sp0);
     if (arg0->ReadFloat1C3270("radius", &sp40) != 0)
         arg1->mRadius08 = sp40;
-    if (func_001C2860(arg0, "retrigger", &sp44) != 0)
+    if (ReadBool1C2860(arg0, "retrigger", &sp44) != 0)
         arg1->mRetrigger00 = sp44;
 }
 #endif

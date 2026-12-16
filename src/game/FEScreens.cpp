@@ -50,7 +50,7 @@ void *CreateObjStat113FA0();
 void func_00197200(void *);
 void func_00192248(void *);
 const int *GetLevelMenuIds155228();
-const char *func_00151D40(u16 id);
+const char *GetText151D40(u16 id);
 char *StrCat151D70(char *dst, const char *src);
 void func_00152770(const char *);
 void *CreateDialog130960(int, int, int, void *, int);
@@ -201,8 +201,8 @@ void FEMonsterScreen::VirtSlot3()
     int n = gGameCtx262250->mCount1C - 6;
     for (int i = n >= 0 ? n : 0; i < gGameCtx262250->mCount1C; i++)
     {
-        sprintf(number, func_00151D40(0x6B), i + 1);
-        sprintf(score, func_00151D40(0x6C), GetPlayerPadIndex155FC8(i) + 1);
+        sprintf(number, GetText151D40(0x6B), i + 1);
+        sprintf(score, GetText151D40(0x6C), GetPlayerPadIndex155FC8(i) + 1);
         mText164->mPos04.Set(150.0f, y, 0.0f);
         mText164->mString30 = number;
         DrawText19B758(mText164);
@@ -210,7 +210,7 @@ void FEMonsterScreen::VirtSlot3()
         mText164->mString30 = score;
         DrawText19B758(mText164);
         mText164->mPos04.Set(750.0f, y, 0.0f);
-        mText164->mString30 = func_00151D40(GetCharacterTextIds155F30()[gGameCtx262250->mCharacter288[i]]);
+        mText164->mString30 = GetText151D40(GetCharacterTextIds155F30()[gGameCtx262250->mCharacter288[i]]);
         DrawText19B758(mText164);
         y -= 50.0f;
         }
@@ -658,7 +658,7 @@ void FEMovScreen::VirtSlot3()
             DrawBegin19A640();
             TEXT_ADD_ALIGN(mText14, 2);
             TEXT_SET_POS(mText14, 500.0f, 100.0f, 0.0f);
-            TEXT_SET_STRING(mText14, func_00151D40(3));
+            TEXT_SET_STRING(mText14, GetText151D40(3));
             mText14->mScale1C.Set(0.5f, 0.5f, 1.0f);
             TEXT_SET_RGBA(mText14, 0x80808080);
             DrawText19B758(mText14);
@@ -787,7 +787,7 @@ void FELoadStateScreen::VirtSlot2(f32 dt)
         }
         else
         {
-            mTexts3C4[i] = func_00151D40(0x1A8);
+            mTexts3C4[i] = GetText151D40(0x1A8);
         }
         if (mMode164 == 1 && mMenu0C != 0)
         {
@@ -1022,7 +1022,7 @@ void FELevelScreen::VirtSlot3()
     DrawBegin19A640();
     if (mMenu0C->mSelected0C != 7)
     {
-        sprintf(line, func_00151D40(0x42), GetLevelGoals1550D8(mMenu0C->mSelected0C));
+        sprintf(line, GetText151D40(0x42), GetLevelGoals1550D8(mMenu0C->mSelected0C));
         mText164->mPos04.Set(570.0f, 710.0f, 0.0f);
         mText164->mScale1C.Set(0.6f, 0.6f, 1.0f);
         TEXT_SET_RGBA(mText164, 0x80808080);
@@ -1031,13 +1031,13 @@ void FELevelScreen::VirtSlot3()
         int count = GetGoalsToUnlock155130();
         if (count > 0)
         {
-            sprintf(line, func_00151D40(0x43), count);
+            sprintf(line, GetText151D40(0x43), count);
             mText164->mPos04.Set(570.0f, 290.0f, 0.0f);
             TEXT_SET_STRING(mText164, line);
             DrawText19B758(mText164);
         }
     }
-    sprintf(line2, func_00151D40(0x44), GetLevelScooters156118(mMenu0C->mSelected0C));
+    sprintf(line2, GetText151D40(0x44), GetLevelScooters156118(mMenu0C->mSelected0C));
     mText164->mPos04.Set(570.0f, 660.0f, 0.0f);
     mText164->mScale1C.Set(0.6f, 0.6f, 1.0f);
     TEXT_SET_RGBA(mText164, 0x80808080);
@@ -1271,7 +1271,7 @@ FEMenu::FEMenu(const int *ids, int count, FEOwner *owner)
     mCount04 = count;
     mItems08 = new FEMenuItem[count];
     for (int i = 0; i < mCount04; i++)
-        strcpy(mItems08[i].mText00, func_00151D40(ids[i]));
+        strcpy(mItems08[i].mText00, GetText151D40(ids[i]));
     mOwner00 = owner;
     Init();
 }
@@ -1362,7 +1362,7 @@ f32 FEMenu::GetItemTextWidth(int idx)
 void FEMenu::SetTextIds(const int *ids)
 {
     for (int i = 0; i < mCount04; i++)
-        strcpy(mItems08[i].mText00, func_00151D40(ids[i]));
+        strcpy(mItems08[i].mText00, GetText151D40(ids[i]));
 }
 
 void FEMenu::SetTexts(const char **strings)
@@ -1643,7 +1643,7 @@ void FEOptionsScreen::VirtSlot3()
         switch (mKinds170[i])
         {
         case 1:
-            sprintf(value, "%s", func_00151D40(mValues1C0[i] == 0 ? 0x28 : 0x27));
+            sprintf(value, "%s", GetText151D40(mValues1C0[i] == 0 ? 0x28 : 0x27));
             mText168->mString30 = value;
             DrawText19B758(mText168);
             break;
@@ -1656,7 +1656,7 @@ void FEOptionsScreen::VirtSlot3()
             break;
         }
         case 4:
-            sprintf(value, "%s", func_00151D40(1));
+            sprintf(value, "%s", GetText151D40(1));
             mText168->mString30 = value;
             DrawText19B758(mText168);
             break;
@@ -1810,7 +1810,7 @@ void FEScooterScreen::VirtSlot3()
         int sel = mArr260[i];
         mText2B4->mPos04.Set(0.0f, -0.2f, 0.0f);
         mText2B4->mScale1C.Set(0.003f, 0.003f, 1.0f);
-        TEXT_SET_STRING(mText2B4, func_00151D40(GetScooterTextIds1561C8()[sel]));
+        TEXT_SET_STRING(mText2B4, GetText151D40(GetScooterTextIds1561C8()[sel]));
         TEXT_ADD_ALIGN(mText2B4, 2);
         DrawText19B758(mText2B4);
         f32 angle = side * 40.0f;
@@ -1911,11 +1911,11 @@ void FECharacterScreen::VirtSlot3()
             DrawAnimModel119560(mModels1D4[i], 0, 1);
         mText320->mPos04.Set(0.0f, 0.0f, 0.0f);
         mText320->mScale1C.Set(0.003f, 0.003f, 1.0f);
-        TEXT_SET_STRING(mText320, func_00151D40(GetCharacterTextIds155F30()[mArr2C4[i]]));
+        TEXT_SET_STRING(mText320, GetText151D40(GetCharacterTextIds155F30()[mArr2C4[i]]));
         TEXT_ADD_ALIGN(mText320, 2);
         DrawText19B758(mText320);
         glPopMatrix();
-        sprintf(line, func_00151D40(0x4F), mArr29C[i] + 1);
+        sprintf(line, GetText151D40(0x4F), mArr29C[i] + 1);
         func_00121428(mStats1FC[mArr29C[i]], mText320, line, panelX + side * 340.0f, 550.0f, -12.0f, 3.0f, -5.0f,
                       7.0f, 4.5f, 2.0f, -7.0f, 5.0f, 0.55f, 0.4f);
     }

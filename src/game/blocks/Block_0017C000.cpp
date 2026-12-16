@@ -229,7 +229,7 @@ s8 func_0017F3F0(void *arg0Void, s8 *arg1, int *arg2)
 }
 
 void func_00119350(int, f32 *, f32 *, int);
-void func_001B3928(void *, f32 *, f32 *);
+void Mat4x4TransformPoint1B3928(void *, f32 *, f32 *);
 void func_001988E0(int, f32 *, f32 *, f32);
 
 void func_0017EF90(char *arg0)
@@ -241,14 +241,14 @@ void func_0017EF90(char *arg0)
     int v = **(int **)(arg0 + 0x208);
     int a3 = (v != 6 && v != 0xE);
     func_00119350(*(int *)(arg0 + 0x1A0), sp20, &sp30, a3);
-    func_001B3928(arg0 + 0x130, sp20, sp10);
+    Mat4x4TransformPoint1B3928(arg0 + 0x130, sp20, sp10);
     sp0[0] = sp10[0];
     sp0[2] = sp10[2];
     sp0[1] = sp10[1] + 3000.0f;
     func_001988E0(*(int *)(arg0 + 0x10), sp0, sp10, sp30 + 0.6f);
 }
 
-extern "C" void func_001B38D0__FPv(void *);
+extern "C" void Mat4x4Identity1B38D0__FPv(void *);
 void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
 struct UnkObj198D20;
 void func_0011A6E0(char *, UnkObj198D20 *, int);
@@ -256,10 +256,10 @@ void func_0011A6E0(char *, UnkObj198D20 *, int);
 extern "C" void func_00141A18__9UnkEffect(int);
 extern "C" void func_00194F90__FP7UnkNode(int);
 
-extern "C" f32 func_002475A8(f32, f32);
+extern "C" f32 fmodf(f32, f32);
 void func_00184858(void *, void *, void *);
 
-extern "C" void func_001B38D0__FPv(void *);
+extern "C" void Mat4x4Identity1B38D0__FPv(void *);
 extern "C" void func_0011A6E0__FPcP12UnkObj198D20i(void *, int, Mat4x4f *);
 
 #ifdef NON_MATCHING
@@ -268,7 +268,7 @@ void func_0017F0E8(char *arg0, int arg1)
 {
     Mat4x4f sp0;
     Mat4x4f sp40;
-    func_001B38D0__FPv(&sp40);
+    Mat4x4Identity1B38D0__FPv(&sp40);
     Mat4x4f *m = &sp40;
     m->row[3].x = 0.0f;
     m->row[3].y = *(f32 *)(arg0 + 0x180) - 0.4f;

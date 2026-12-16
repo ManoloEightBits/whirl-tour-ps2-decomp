@@ -226,12 +226,12 @@ void func_001AA158(unsigned int arg0)
 }
 extern int data_002795BC;
 extern int data_0027B440;
-int func_00239D00(int);
+int sceSifDmaStat(int);
 int func_001AB928()
 {
     if (data_002795BC != 0)
     {
-        if (func_00239D00(data_0027B440) < 0)
+        if (sceSifDmaStat(data_0027B440) < 0)
         {
             data_002795BC = 0;
             return 0;
@@ -244,10 +244,10 @@ int func_001AB928()
 extern int data_0027B410;
 extern int data_0027AA40;
 void func_001ABD60(); // 0x001ABD60
-int func_0023BB40(void *, int, int, int, int, void *, int, void (*)(), int);
+int sceSifCallRpc(void *, int, int, int, int, void *, int, void (*)(), int);
 int func_001A8798(int arg0, int arg1, int arg2)
 {
-    func_0023BB40(&data_0027B410, arg0, arg2, arg1, 0x800, &data_0027AA40, 0x800, func_001ABD60, 0);
+    sceSifCallRpc(&data_0027B410, arg0, arg2, arg1, 0x800, &data_0027AA40, 0x800, func_001ABD60, 0);
     return 0;
 }
 
@@ -1159,8 +1159,8 @@ unsigned int SOUND_PatchMSH(unsigned int arg0, int arg1, UnkObj1A9770A *arg2, in
 #endif
 
 void FlushCache(int);
-int func_00239D00(int);
-int func_00239D20(int *, int);
+int sceSifDmaStat(int);
+int sceSifSetDma(int *, int);
 extern int data_002795BC;
 extern int data_0027B440;
 extern const char data_002A79B0[];
@@ -1180,7 +1180,7 @@ int SOUND_TransferDataToIOP(int arg0, int arg1, int arg2, unsigned int arg3)
     FlushCache(0);
     if (data_002795BC != 0)
     {
-        while (func_00239D00(data_0027B440) >= 0)
+        while (sceSifDmaStat(data_0027B440) >= 0)
             ;
     }
     data_002795BC = 1;
@@ -1190,7 +1190,7 @@ int SOUND_TransferDataToIOP(int arg0, int arg1, int arg2, unsigned int arg3)
     buf[1] = arg1;
     buf[2] = arg2;
     buf[3] = 0;
-    data_0027B440 = func_00239D20(buf, 1);
+    data_0027B440 = sceSifSetDma(buf, 1);
     if (data_0027B440 == 0)
     {
         printf(data_002A79B0);
@@ -1200,7 +1200,7 @@ int SOUND_TransferDataToIOP(int arg0, int arg1, int arg2, unsigned int arg3)
     }
     if (arg3 == 1)
     {
-        while (func_00239D00(data_0027B440) >= 0)
+        while (sceSifDmaStat(data_0027B440) >= 0)
             ;
     }
     return 0;
@@ -1386,7 +1386,7 @@ void func_001A8458(unsigned int arg0)
 
 struct UnkObj23BD30;
 int IsHandleValid23BD30(UnkObj23BD30 *);
-void func_0023BB40(UnkObj23BD30 *, int, int, void *, int, void *, int, void (*)(void), int);
+void sceSifCallRpc(UnkObj23BD30 *, int, int, void *, int, void *, int, void (*)(void), int);
 
 #ifdef NON_MATCHING
 // 0x001A7018: 3/83 diffs — $v0/$v1 register swap in StartCmdInl(9).
@@ -1404,7 +1404,7 @@ int func_001A7018(int arg0)
         }
         data_00279218 = 0;
         data_00279A40[0] = data_002795B8;
-        func_0023BB40((UnkObj23BD30 *)&data_0027B410, 0, arg0, data_00279A40, 0x800, &data_0027AA40, 0x800, func_001ABD60, 0);
+        sceSifCallRpc((UnkObj23BD30 *)&data_0027B410, 0, arg0, data_00279A40, 0x800, &data_0027AA40, 0x800, func_001ABD60, 0);
         data_002795B8 = 0;
         int ret = data_002791C0;
         data_002791C0 = 0;

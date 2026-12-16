@@ -660,7 +660,7 @@ extern "C" void *func_001BC9D0__FPvi(void *, int);
 extern "C" int func_001BEB60__Fi(int);
 extern "C" void func_001BECE0(int, int, int);
 extern "C" void func_00127460();
-extern "C" void func_001285B0__FPcPi();
+extern "C" void InitWorldDb1285B0__FPcPi();
 extern "C" void Action127848__Fiiii();
 extern "C" void func_00183A70__FPc();
 extern "C" void func_00183AF8__FPc();
@@ -708,7 +708,7 @@ struct UnkObj127058
 
 #ifdef NON_MATCHING
 // 46/99 diffs: WorldDb init + RegisterWorld loop scheduling
-void func_001276B8(int arg0, int *arg1)
+void CreateWorldDb1276B8(int arg0, int *arg1)
 {
     struct WorldDb {
         int mFlags00;
@@ -729,7 +729,7 @@ void func_001276B8(int arg0, int *arg1)
     };
     if (gWorldDb25DD40 != 0)
         return;
-    WorldObj *obj = (WorldObj *)func_001BC9D0__FPvi((void *)func_001285B0__FPcPi, 0x1C);
+    WorldObj *obj = (WorldObj *)func_001BC9D0__FPvi((void *)InitWorldDb1285B0__FPcPi, 0x1C);
     if (obj == 0)
         return;
     WorldDb *db = obj->mDb14;

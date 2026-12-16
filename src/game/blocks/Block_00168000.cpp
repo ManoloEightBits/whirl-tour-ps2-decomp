@@ -168,7 +168,7 @@ struct UnkObj1683F8
     int mLightningDesc0C;     // 0x0C ("lightningdesc")
 };
 
-void func_001683F8(UnkObj1683F8 *arg0)
+void SetLightningEmitterDefaults1683F8(UnkObj1683F8 *arg0)
 {
     arg0->mNumberOfLightnings00 = 5;
     arg0->mType01 = 4;
@@ -217,7 +217,7 @@ extern const char data_002A3D90[]; // "numberoflightnings"
 extern const char data_002A3DA8[]; // "firerate"
 extern const char data_002A3DB8[]; // "radius"
 
-void func_00167FB8(UnkParser *arg0, UnkObj1683F8 *arg1, char *arg2)
+void ParseLightningEmitter167FB8(UnkParser *arg0, UnkObj1683F8 *arg1, char *arg2)
 {
     char sp0[0x20];
     char sp20[0x20];
@@ -227,7 +227,7 @@ void func_00167FB8(UnkParser *arg0, UnkObj1683F8 *arg1, char *arg2)
     f32 sp68;
 
     arg0->ReadString1C2C78(data_002A3D20, arg2);
-    func_001683F8(arg1);
+    SetLightningEmitterDefaults1683F8(arg1);
     if (arg0->ReadString1C2C78(data_002A3D28, sp0) != 0)
     {
         if (strcmp(data_002A3D30, sp0) == 0)
@@ -427,7 +427,7 @@ void DrawQuadArray168E60(int *arg0)
 
 extern "C" void *MemAlloc1BD958__Fi(int); // 0x001BD958
 extern "C" void *func_00165E78__FP12UnkObj165E78P12UnkSub165E78(void *, void *); // 0x00165E78
-extern "C" void func_001B38D0__FPv(void *); // 0x001B38D0
+extern "C" void Mat4x4Identity1B38D0__FPv(void *); // 0x001B38D0
 
 void *func_00168170(void *arg0, int arg1)
 {
@@ -436,7 +436,7 @@ void *func_00168170(void *arg0, int arg1)
     *(s32 *)((char *)arg0 + 8) = 0;
     void *temp_v0 = *(void **)((char *)arg1 + 0xC);
     *(f32 *)((char *)arg0 + 4) = *(f32 *)((char *)temp_v0 + 0x10) * (f32)*((u8 *)temp_v0 + 0x32);
-    func_001B38D0__FPv((char *)arg0 + 0x10);
+    Mat4x4Identity1B38D0__FPv((char *)arg0 + 0x10);
     *(int *)((char *)arg0 + 0xC) = arg1;
     *((u8 *)arg0 + 1) = *(u8 *)arg1;
     s32 sz = (*((u8 *)arg0 + 1) & 0xFF) * 4;
@@ -516,7 +516,7 @@ extern "C" {
 void func_00150FD0__FiPvN21(int, void *, void *, void *);
 void __builtin_delete(void *);
 void Destroy__14UnkArray1BB0D0(int);
-void func_001B50D8__FP5Vec3f(Vec3f *);
+void Vec3Normalize1B50D8__FP5Vec3f(Vec3f *);
 }
 void func_00168428(UnkObj168428 *, const Vec3f_168428 *, const Vec3f_168428 *, f32, f32);
 

@@ -31,9 +31,9 @@ void func_00121A88(UnkObj121A88 *arg0, int arg1, char arg2)
 //    alignment causing a .align 3 nop at +0x14C (+1 insn); GAME emits mtc1 $zero, $f12 per call.
 //  - $s6/$s7 swap ("name" vs sp80), $s3/$s4 swap in cases 23..27, lbu vs lw for sp114 in case 21.
 extern UnkKeyword data_0025A288[];
-extern "C" int func_00231D50(const char *, const char *, int); // 0x00231D50
+extern "C" int strncmp(const char *, const char *, int); // 0x00231D50
 void func_0011FAA0(void *, u32); // 0x0011FAA0
-void func_001C2860(UnkParser *, const char *, void *); // 0x001C2860
+void ReadBool1C2860(UnkParser *, const char *, void *); // 0x001C2860
 extern "C" int ReadInt1C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
 extern "C" const char **func_00127038__Fv(); // 0x00127038
 u32 HashStringCRC32(const char *); // 0x001B1CD0
@@ -48,9 +48,9 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
     int sp114;
 
     arg0->ReadString1C2C78("name", arg2);
-    if (func_00231D50(arg2, "scooter_model_", 0xE) == 0 ||
-        func_00231D50(arg2, "scooter_diff_", 0xD) == 0 ||
-        func_00231D50(arg2, "scooter_imp_", 0xC) == 0 ||
+    if (strncmp(arg2, "scooter_model_", 0xE) == 0 ||
+        strncmp(arg2, "scooter_diff_", 0xD) == 0 ||
+        strncmp(arg2, "scooter_imp_", 0xC) == 0 ||
         strcmp(arg2, "scooter_sick") == 0)
     {
         u32 crc = HashStringCRC32(arg2);
@@ -189,7 +189,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
             arg0->ReadFloat1C3270("increase", (f32 *)(arg1 + 0x174));
             arg0->ReadFloat1C3270("increaserate", (f32 *)(arg1 + 0x178));
             arg0->ReadFloat1C3270("turnangle", (f32 *)(arg1 + 0x17C));
-            func_001C2860(arg0, "wheels", arg1 + 0x180);
+            ReadBool1C2860(arg0, "wheels", arg1 + 0x180);
             *(f32 *)(arg1 + 0x17C) *= 0.017453294f;
             break;
         case 18:

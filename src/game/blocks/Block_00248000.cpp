@@ -330,13 +330,13 @@ int func_00249F30(int arg0, int *arg1, int *arg2)
 }
 #endif
 
-int func_002399B0(int); // 0x002399B0
-int func_0023BB40(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
+int PollSema(int); // 0x002399B0
+int sceSifCallRpc(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
 extern int data_002B8F80[];
 
 int func_00249718(int arg0)
 {
-    if (func_002399B0(data_0027FE84) < 0)
+    if (PollSema(data_0027FE84) < 0)
         return -0xC8;
     if (data_002B8F00[9] == 0)
     {
@@ -344,7 +344,7 @@ int func_00249718(int arg0)
         return -0x64;
     }
     data_002B8F80[5] = arg0;
-    int r = func_0023BB40(data_002B8F00, 0x14, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    int r = sceSifCallRpc(data_002B8F00, 0x14, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
     if (r == 0)
         data_0027FE80 = 0x14;
     else
@@ -354,7 +354,7 @@ int func_00249718(int arg0)
 
 int func_00249A00(int arg0)
 {
-    if (func_002399B0(data_0027FE84) < 0)
+    if (PollSema(data_0027FE84) < 0)
         return -0xC8;
     if (data_002B8F00[9] == 0)
     {
@@ -362,7 +362,7 @@ int func_00249A00(int arg0)
         return -0x64;
     }
     data_002B8F80[0] = arg0;
-    int r = func_0023BB40(data_002B8F00, 3, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    int r = sceSifCallRpc(data_002B8F00, 3, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
     if (r == 0)
         data_0027FE80 = 3;
     else
@@ -372,7 +372,7 @@ int func_00249A00(int arg0)
 
 int func_0024A710(int arg0)
 {
-    if (func_002399B0(data_0027FE84) < 0)
+    if (PollSema(data_0027FE84) < 0)
         return -0xC8;
     if (data_002B8F00[9] == 0)
     {
@@ -380,7 +380,7 @@ int func_0024A710(int arg0)
         return -0x64;
     }
     data_002B8F80[0] = arg0;
-    int r = func_0023BB40(data_002B8F00, 0xA, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    int r = sceSifCallRpc(data_002B8F00, 0xA, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
     if (r == 0)
         data_0027FE80 = 0xA;
     else
@@ -389,14 +389,14 @@ int func_0024A710(int arg0)
 }
 
 extern int data_002B9400[];
-void func_00241790(void *, int); // 0x00241790
+void sceSifWriteBackDCache(void *, int); // 0x00241790
 void func_0024A010(int); // 0x0024A010
 
 #ifdef NON_MATCHING
 // 0x0024A068: 82 of 82 words differ (-0xB0 vs -0xA0 stack frame)
 int func_0024A068(int arg0, int arg1, int arg2, int arg3, int arg4)
 {
-    if (func_002399B0(data_0027FE84) < 0)
+    if (PollSema(data_0027FE84) < 0)
         return -0xC8;
     if (data_002B8F00[9] == 0)
     {
@@ -412,8 +412,8 @@ int func_0024A068(int arg0, int arg1, int arg2, int arg3, int arg4)
     data_002B8F00[10] = arg2;
     data_002B8F00[11] = arg3;
     data_002B8F00[12] = arg4;
-    func_00241790(data_002B9400, 0xC0);
-    int r = func_0023BB40(data_002B8F00, 1, 1, data_002B8F80, 0x30, data_002BA4C0, 4, (void (*)())func_0024A010, (int)data_002B9400);
+    sceSifWriteBackDCache(data_002B9400, 0xC0);
+    int r = sceSifCallRpc(data_002B8F00, 1, 1, data_002B8F80, 0x30, data_002BA4C0, 4, (void (*)())func_0024A010, (int)data_002B9400);
     if (r == 0)
         data_0027FE80 = 1;
     else
@@ -424,7 +424,7 @@ int func_0024A068(int arg0, int arg1, int arg2, int arg3, int arg4)
 
 int func_002497D0(int arg0)
 {
-    if (func_002399B0(data_0027FE84) < 0)
+    if (PollSema(data_0027FE84) < 0)
         return -0xC8;
     if (data_002B8F00[9] == 0)
     {
@@ -432,7 +432,7 @@ int func_002497D0(int arg0)
         return -0x64;
     }
     data_002B8F80[1] = arg0;
-    int r = func_0023BB40(data_002B8F00, 0x15, 0, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    int r = sceSifCallRpc(data_002B8F00, 0x15, 0, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
     if (r != 0)
     {
         SignalSema(data_0027FE84);
@@ -444,7 +444,7 @@ int func_002497D0(int arg0)
 
 int func_00249AB8(int arg0, int arg1, int arg2)
 {
-    if (func_002399B0(data_0027FE84) < 0)
+    if (PollSema(data_0027FE84) < 0)
         return -0xC8;
     if (data_002B8F00[9] == 0)
     {
@@ -454,7 +454,7 @@ int func_00249AB8(int arg0, int arg1, int arg2)
     data_002B8F80[0] = arg0;
     data_002B8F80[4] = arg1;
     data_002B8F80[5] = arg2;
-    int r = func_0023BB40(data_002B8F00, 4, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    int r = sceSifCallRpc(data_002B8F00, 4, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
     if (r == 0)
         data_0027FE80 = 4;
     else
@@ -522,7 +522,7 @@ extern char data_002B8FB0[];
 
 int func_0024A3D0(int arg0, int arg1, const char *arg2, int arg3)
 {
-    if (func_002399B0(data_0027FE84) < 0)
+    if (PollSema(data_0027FE84) < 0)
         return -0xC8;
     if (data_002B8F00[9] == 0)
     {
@@ -539,8 +539,8 @@ int func_0024A3D0(int arg0, int arg1, const char *arg2, int arg3)
     *(int *)(data_002B8FB0 + 4) = arg1;
     strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
     data_002B8FB0[0x413] = 0;
-    func_00241790(data_002B94C0, 0x400);
-    int r = func_0023BB40(data_002B8F00, 0xC, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, (void (*)())func_0024A348, arg3);
+    sceSifWriteBackDCache(data_002B94C0, 0x400);
+    int r = sceSifCallRpc(data_002B8F00, 0xC, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, (void (*)())func_0024A348, arg3);
     if (r == 0)
         data_0027FE80 = 0xC;
     else
@@ -550,7 +550,7 @@ int func_0024A3D0(int arg0, int arg1, const char *arg2, int arg3)
 
 int func_0024A520(int arg0, int arg1)
 {
-    if (func_002399B0(data_0027FE84) < 0)
+    if (PollSema(data_0027FE84) < 0)
         return -0xC8;
     if (data_002B8F00[9] == 0)
     {
@@ -559,7 +559,7 @@ int func_0024A520(int arg0, int arg1)
     }
     data_002B8F80[2] = arg1;
     data_002B8F80[1] = arg0;
-    int r = func_0023BB40(data_002B8F00, 0x10, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    int r = sceSifCallRpc(data_002B8F00, 0x10, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
     if (r == 0)
         data_0027FE80 = 0x10;
     else
@@ -569,7 +569,7 @@ int func_0024A520(int arg0, int arg1)
 
 int func_00249C20(int arg0, void *arg1, int arg2)
 {
-    if (func_002399B0(data_0027FE84) < 0)
+    if (PollSema(data_0027FE84) < 0)
         return -0xC8;
     if (data_002B8F00[9] == 0)
     {
@@ -580,9 +580,9 @@ int func_00249C20(int arg0, void *arg1, int arg2)
     data_002B8F80[7] = (int)data_002B9400;
     data_002B8F80[6] = (int)arg1;
     data_002B8F80[3] = arg2;
-    func_00241790(arg1, arg2);
-    func_00241790(data_002B9400, 0xC0);
-    int r = func_0023BB40(data_002B8F00, 5, 1, data_002B8F80, 0x30, data_002BA4C0, 4, (void (*)())func_00249B90, (int)data_002B9400);
+    sceSifWriteBackDCache(arg1, arg2);
+    sceSifWriteBackDCache(data_002B9400, 0xC0);
+    int r = sceSifCallRpc(data_002B8F00, 5, 1, data_002B8F80, 0x30, data_002BA4C0, 4, (void (*)())func_00249B90, (int)data_002B9400);
     if (r == 0)
         data_0027FE80 = 5;
     else
@@ -596,7 +596,7 @@ void FlushCache(int); // 0x00239BE0
 // 0x0024A9A0: 71 of 88 words differ
 int func_0024A9A0(int arg0, int arg1, const char *arg2, const char *arg3)
 {
-    if (func_002399B0(data_0027FE84) < 0)
+    if (PollSema(data_0027FE84) < 0)
         return -0xC8;
     if (data_002B8F00[9] == 0)
     {
@@ -618,7 +618,7 @@ int func_0024A9A0(int arg0, int arg1, const char *arg2, const char *arg3)
     *(char **)(data_002B8FB0 + 0x10) = s0;
     s0[0x3F] = 0;
     FlushCache(0);
-    int r = func_0023BB40(data_002B8F00, 0xE, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
+    int r = sceSifCallRpc(data_002B8F00, 0xE, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
     if (r == 0)
         data_0027FE80 = 0x13;
     else
@@ -629,7 +629,7 @@ int func_0024A9A0(int arg0, int arg1, const char *arg2, const char *arg3)
 
 int func_0024AB08(int arg0, int arg1) {
     int temp_v0;
-    if (func_002399B0(data_0027FE84) < 0) {
+    if (PollSema(data_0027FE84) < 0) {
         return -0xC8;
     }
     if (data_002B8F00[9] == 0) {
@@ -638,7 +638,7 @@ int func_0024AB08(int arg0, int arg1) {
     }
     data_002B8F80[2] = arg1;
     data_002B8F80[1] = arg0;
-    temp_v0 = func_0023BB40(data_002B8F00, 0x11, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    temp_v0 = sceSifCallRpc(data_002B8F00, 0x11, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
     if (temp_v0 == 0) {
         data_0027FE80 = 0x11;
     } else {
@@ -649,7 +649,7 @@ int func_0024AB08(int arg0, int arg1) {
 
 int func_0024A1F0(int arg0, int arg1, const char *arg2, int arg3, int arg4, int arg5) {
     int r;
-    if (func_002399B0(data_0027FE84) < 0) {
+    if (PollSema(data_0027FE84) < 0) {
         return -0xC8;
     }
     if (data_002B8F00[9] == 0) {
@@ -668,9 +668,9 @@ int func_0024A1F0(int arg0, int arg1, const char *arg2, int arg3, int arg4, int 
     strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
     data_002B8FB0[0x413] = 0;
     if (arg4 >= 0) {
-        func_00241790((void *)arg5, arg4 << 6);
+        sceSifWriteBackDCache((void *)arg5, arg4 << 6);
     }
-    r = func_0023BB40(data_002B8F00, 0xD, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
+    r = sceSifCallRpc(data_002B8F00, 0xD, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
     if (r == 0) {
         data_0027FE80 = 0xD;
     } else {
@@ -681,7 +681,7 @@ int func_0024A1F0(int arg0, int arg1, const char *arg2, int arg3, int arg4, int 
 
 int func_0024ABD0(int arg0, int arg1, const char *arg2) {
     int r;
-    if (func_002399B0(data_0027FE84) < 0) {
+    if (PollSema(data_0027FE84) < 0) {
         return -0xC8;
     }
     if (data_002B8F00[9] == 0) {
@@ -696,7 +696,7 @@ int func_0024ABD0(int arg0, int arg1, const char *arg2) {
     *(int *)(data_002B8FB0 + 4) = arg1;
     strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
     data_002B8FB0[0x413] = 0;
-    r = func_0023BB40(data_002B8F00, 0x12, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
+    r = sceSifCallRpc(data_002B8F00, 0x12, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
     if (r == 0) {
         data_0027FE80 = 0x12;
     } else {
@@ -707,7 +707,7 @@ int func_0024ABD0(int arg0, int arg1, const char *arg2) {
 
 int func_00249890(int arg0, int arg1, const char *arg2, int arg3) {
     int r;
-    if (func_002399B0(data_0027FE84) < 0) {
+    if (PollSema(data_0027FE84) < 0) {
         return -0xC8;
     }
     if (data_002B8F00[9] == 0) {
@@ -723,7 +723,7 @@ int func_00249890(int arg0, int arg1, const char *arg2, int arg3) {
     *(int *)(data_002B8FB0 + 8) = arg3;
     *(int *)(data_002B8FB0 + 4) = arg1;
     data_002B8FB0[0x413] = 0;
-    r = func_0023BB40(data_002B8F00, 2, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
+    r = sceSifCallRpc(data_002B8F00, 2, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
     if (r == 0) {
         data_0027FE80 = 2;
     } else {
@@ -734,7 +734,7 @@ int func_00249890(int arg0, int arg1, const char *arg2, int arg3) {
 
 int func_0024A5E8(int arg0, int arg1, const char *arg2) {
     int r;
-    if (func_002399B0(data_0027FE84) < 0) {
+    if (PollSema(data_0027FE84) < 0) {
         return -0xC8;
     }
     if (data_002B8F00[9] == 0) {
@@ -750,7 +750,7 @@ int func_0024A5E8(int arg0, int arg1, const char *arg2) {
     *(int *)(data_002B8FB0 + 4) = arg1;
     data_002B8FB0[0x413] = 0;
     *(int *)(data_002B8FB0 + 8) = 0;
-    r = func_0023BB40(data_002B8F00, 0xF, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
+    r = sceSifCallRpc(data_002B8F00, 0xF, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
     if (r == 0) {
         data_0027FE80 = 0xF;
     } else {
@@ -759,15 +759,15 @@ int func_0024A5E8(int arg0, int arg1, const char *arg2) {
     return r;
 }
 
-void func_002396E0(u16, void (*)(), int); // 0x002396E0
-void func_00239880();                     // 0x00239880
-extern "C" int func_00239850();           // 0x00239850
+void SetAlarm(u16, void (*)(), int); // 0x002396E0
+void SleepThread();                     // 0x00239880
+extern "C" int GetThreadId();           // 0x00239850
 void func_00249EC0();                     // 0x00249EC0
 
 void func_00249EE8(int arg0)
 {
-    func_002396E0(arg0, func_00249EC0, func_00239850());
-    func_00239880();
+    SetAlarm(arg0, func_00249EC0, GetThreadId());
+    SleepThread();
 }
 
 struct UnkSub24BF18
@@ -818,19 +818,19 @@ void func_0024BF18(UnkObj24BF18 *arg0)
     func_0024C690();
 }
 
-int func_00240AE8(); // 0x00240AE8
-int func_00240B30(); // 0x00240B30
+int DIntr(); // 0x00240AE8
+int EIntr(); // 0x00240B30
 extern "C" void func_00256030(); // 0x00256030
 
 // Stops both IPU DMA channels. The last D_ENABLEW write is not volatile: it goes in the delay slot.
 void func_0024BAC0()
 {
-    func_00240AE8();
+    DIntr();
     *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 | 0x10000;
     *(volatile u32 *)0x1000B000 &= ~0x100;
     *(volatile u32 *)0x1000B400 &= ~0x100;
     *(u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 & ~0x10000;
-    func_00240B30();
+    EIntr();
     *(volatile u32 *)0x1000B020 = 0;
     *(volatile u32 *)0x1000B420 = 0;
     func_00256030();

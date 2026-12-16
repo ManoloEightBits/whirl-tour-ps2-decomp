@@ -545,16 +545,16 @@ void Clear16Bytes212428(void *p)
     memset(p, 0, 0x10);
 }
 
-void func_00209FD8(int *); // 0x00209FD8
+void ByteSwap32_209FD8(int *); // 0x00209FD8
 
 void func_00212448(int *arg0)
 {
-    func_00209FD8(arg0);
-    func_00209FD8(arg0 + 1);
-    func_00209FD8(arg0 + 2);
-    func_00209FD8(arg0 + 3);
-    func_00209FD8(arg0 + 4);
-    func_00209FD8(arg0 + 5);
+    ByteSwap32_209FD8(arg0);
+    ByteSwap32_209FD8(arg0 + 1);
+    ByteSwap32_209FD8(arg0 + 2);
+    ByteSwap32_209FD8(arg0 + 3);
+    ByteSwap32_209FD8(arg0 + 4);
+    ByteSwap32_209FD8(arg0 + 5);
 }
 
 struct UnkVec210938
@@ -792,33 +792,33 @@ struct UnkObj211990
     UnkBit211990_4 w[3];
 };
 
-void func_00209FD8(int *);
+void ByteSwap32_209FD8(int *);
 
 #ifdef NON_MATCHING
 // 0x00211990: still differs from the game.
 void func_00211990(UnkObj211990 *arg0)
 {
     UnkBit211990_0 t0 = arg0->w0;
-    func_00209FD8((int *)&t0);
+    ByteSwap32_209FD8((int *)&t0);
     arg0->w0.a = t0.a;
     arg0->w0.b = t0.b;
     arg0->w0.c = t0.c;
     arg0->w0.d = t0.d;
 
     UnkBit211990_4 t1 = arg0->w[0];
-    func_00209FD8((int *)&t1);
+    ByteSwap32_209FD8((int *)&t1);
     arg0->w[0].x = t1.x;
     arg0->w[0].y = t1.y;
     arg0->w[0].z = t1.z;
 
     UnkBit211990_4 t2 = arg0->w[1];
-    func_00209FD8((int *)&t2);
+    ByteSwap32_209FD8((int *)&t2);
     arg0->w[1].x = t2.x;
     arg0->w[1].y = t2.y;
     arg0->w[1].z = t2.z;
 
     UnkBit211990_4 t3 = arg0->w[2];
-    func_00209FD8((int *)&t3);
+    ByteSwap32_209FD8((int *)&t3);
     arg0->w[2].x = t3.x;
     arg0->w[2].y = t3.y;
     arg0->w[2].z = t3.z;
@@ -1023,20 +1023,20 @@ inline void addVert211BB0(UnkVec211BB0 *arg1, int *v)
                 func_00204AE8__FP12UnkVec204AE8(arg1);
             }
             arg1->mElems08[arg1->mCount04++] = v;
-            func_00209FD8(v + 3);
-            func_00209FD8(v);
-            func_00209FD8(v + 1);
-            func_00209FD8(v + 2);
-            func_00209FD8(v + 3);
+            ByteSwap32_209FD8(v + 3);
+            ByteSwap32_209FD8(v);
+            ByteSwap32_209FD8(v + 1);
+            ByteSwap32_209FD8(v + 2);
+            ByteSwap32_209FD8(v + 3);
         }
     }
     else
     {
-        func_00209FD8(v + 3);
-        func_00209FD8(v);
-        func_00209FD8(v + 1);
-        func_00209FD8(v + 2);
-        func_00209FD8(v + 3);
+        ByteSwap32_209FD8(v + 3);
+        ByteSwap32_209FD8(v);
+        ByteSwap32_209FD8(v + 1);
+        ByteSwap32_209FD8(v + 2);
+        ByteSwap32_209FD8(v + 3);
     }
 }
 
@@ -1156,7 +1156,7 @@ int func_00210D38(void *arg0, int *arg1, int *arg2, int arg3)
     return 1;
 }
 
-extern "C" void func_00209FD8__FPi(void *);
+extern "C" void ByteSwap32_209FD8__FPi(void *);
 
 struct BitStruct212348
 {
@@ -1168,7 +1168,7 @@ struct BitStruct212348
 void func_00212348(BitStruct212348 *arg0)
 {
     u32 sp0 = *(u32 *)arg0;
-    func_00209FD8__FPi(&sp0);
+    ByteSwap32_209FD8__FPi(&sp0);
     BitStruct212348 *p = (BitStruct212348 *)&sp0;
     arg0->a = p->a;
     arg0->b = p->b;

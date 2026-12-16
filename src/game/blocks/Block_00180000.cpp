@@ -1039,7 +1039,7 @@ UnkObj1803C8 *func_001803C8(UnkObjDef *arg0, const Vec3f *arg1, const Vec4f *arg
 }
 #endif
 
-void func_00231B48(char *); // 0x00231B48
+void strlwr(char *); // 0x00231B48
 int func_001BF6E8(const char *); // 0x001BF6E8
 void func_001BFB00(int); // 0x001BFB00
 
@@ -1069,7 +1069,7 @@ int func_00182C00(UnkObj182C00 *arg0, int arg1, const char *arg2, int arg3, int 
     arg0->mField18 = arg3;
     arg0->mField1C = arg4;
     strcpy(arg0->mName20, arg2);
-    func_00231B48(arg0->mName20);
+    strlwr(arg0->mName20);
     StreamReq1BFAF0 *req = (StreamReq1BFAF0 *)func_001BF6E8(arg2);
     if (req != 0)
     {
@@ -1188,7 +1188,7 @@ int func_00183D60(AnimClip1B7 *arg0, int arg1, int arg2, char *arg3)
     return 1;
 }
 
-void func_001B3928(void *, f32 *, int);
+void Mat4x4TransformPoint1B3928(void *, f32 *, int);
 
 #ifdef NON_MATCHING
 // 0x00180880: 32/54 diffs; byte-store loop scheduling.
@@ -1196,7 +1196,7 @@ void func_00180880(void *arg0Void, void *arg1Void, int arg2)
 {
     char *arg0 = (char *)arg0Void;
     char *arg1 = (char *)arg1Void;
-    ((void (*)(void *, void *, f32 *))func_001B3928)((void *)arg2, arg1Void, (f32 *)arg0);
+    ((void (*)(void *, void *, f32 *))Mat4x4TransformPoint1B3928)((void *)arg2, arg1Void, (f32 *)arg0);
     Vec3f *v = (Vec3f *)(arg0 + 0xC);
     v->x = 0.0f;
     v->z = 0.0f;
@@ -1326,8 +1326,8 @@ int ResolveTable3Refs183CD8(UnkObj1B91D8 *arg0, int unused1, int unused2, AssetB
 
 int Action182F88(int);                         // 0x001264F0
 void *SkipStreamEntry1B0310(void *);           // 0x001B0310
-void func_001B3BE8(void *, void *, void *);    // 0x001B3BE8
-void func_001B39A8(u8 *, Vec4f *, int);        // 0x001B39A8
+void Mat4x4FromQuat1B3BE8(void *, void *, void *);    // 0x001B3BE8
+void Mat4x4RotateVec1B39A8(u8 *, Vec4f *, int);        // 0x001B39A8
 
 struct UnkElem183670
 {
@@ -1376,7 +1376,7 @@ int func_00183670(char *arg0, int unused1, int unused2, AssetBundle1B9 *arg3)
             if (trk != 0)
             {
                 Mat4x4f sp0;
-                func_001B3BE8(&sp0, arg0 + 0x24, arg0 + 0x18);
+                Mat4x4FromQuat1B3BE8(&sp0, arg0 + 0x24, arg0 + 0x18);
                 for (u32 i = 0; i < *(u16 *)(trk + 0xC); i++)
                 {
                     UnkElem183670 *e = (UnkElem183670 *)(trk + (i * trk[1] * 4 + 0x10));
@@ -1385,19 +1385,19 @@ int func_00183670(char *arg0, int unused1, int unused2, AssetBundle1B9 *arg3)
                     Vec3f *p2 = &e->mPos10;
                     Vec3f *p3 = &e->mPos1C;
                     Vec3f *p4 = &e->mPos28;
-                    ((void (*)(void *, void *, Vec3f *))func_001B3928)(&sp0, p1, &tmp);
+                    ((void (*)(void *, void *, Vec3f *))Mat4x4TransformPoint1B3928)(&sp0, p1, &tmp);
                     p1->x = tmp.x;
                     p1->y = tmp.y;
                     p1->z = tmp.z;
-                    ((void (*)(void *, void *, Vec3f *))func_001B3928)(&sp0, p2, &tmp);
+                    ((void (*)(void *, void *, Vec3f *))Mat4x4TransformPoint1B3928)(&sp0, p2, &tmp);
                     p2->x = tmp.x;
                     p2->y = tmp.y;
                     p2->z = tmp.z;
-                    ((void (*)(void *, void *, Vec3f *))func_001B3928)(&sp0, p3, &tmp);
+                    ((void (*)(void *, void *, Vec3f *))Mat4x4TransformPoint1B3928)(&sp0, p3, &tmp);
                     p3->x = tmp.x;
                     p3->y = tmp.y;
                     p3->z = tmp.z;
-                    ((void (*)(void *, void *, Vec3f *))func_001B39A8)(&sp0, p4, &tmp);
+                    ((void (*)(void *, void *, Vec3f *))Mat4x4RotateVec1B39A8)(&sp0, p4, &tmp);
                     p4->x = tmp.x;
                     p4->y = tmp.y;
                     p4->z = tmp.z;
@@ -1417,7 +1417,7 @@ struct Entry2635E8
 
 extern "C" {
 char *GetTrickName125940__Fi(int);
-char *func_00151D40__FUs(u16);
+char *GetText151D40__FUs(u16);
 void ReadString1C2C78__9UnkParserPCcPc(void *, const char *, char *);
 void ReadInt1C2D90__9UnkParserPCcPUc(void *, const char *, int *);
 extern Entry2635E8 data_002635E8[];
@@ -1483,7 +1483,7 @@ void *func_00182258(int arg0, int arg1)
         *(int *)(s3 + 0x18) = 0;
         *(int *)(s3 + 0x1C) = 0;
         strcpy((char *)s1, data_002A4C80);
-        func_00231B48((char *)s1);
+        strlwr((char *)s1);
         void *req = (void *)func_001BF6E8(data_002A4C80);
         if (req != 0)
         {
@@ -1507,5 +1507,5 @@ void *func_00182258(int arg0, int arg1)
 void func_0011A3E0(void *, int);     // 0x0011A3E0
 f32 func_00174448(void *, void *);   // 0x00174448
 void func_00184858(void *, void *, void *); // 0x00184858
-extern "C" f32 func_002475A8(f32, f32); // 0x002475A8
+extern "C" f32 fmodf(f32, f32); // 0x002475A8
 

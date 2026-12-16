@@ -157,7 +157,7 @@ struct Tbl139640 { Sub139640 r[3]; };
 
 extern Tbl139640 data_0025E1A8[];
 
-int func_00151D40(u16); // 0x00151D40
+int GetText151D40(u16); // 0x00151D40
 
 struct UnkElem139640
 {
@@ -182,7 +182,7 @@ void Nop138928()
 {
 }
 
-void func_00138930(UnkParser *parser, UnkObj139720 *arg1, char *arg2)
+void ParseObjective138930(UnkParser *parser, UnkObj139720 *arg1, char *arg2)
 {
     char sp0[64];
     char sp40[64];
@@ -239,7 +239,7 @@ void func_00139640(char *arg0)
     case 9: idx = 8; break;
     case 10: idx = 9; break;
     }
-    func_00151D40(data_0025E1A8[gGameCtx262250->mField14].r[gGameCtx262250->mField18].v[idx]);
+    GetText151D40(data_0025E1A8[gGameCtx262250->mField14].r[gGameCtx262250->mField18].v[idx]);
 }
 
 void UnkObj139720::ClearFields0_4_8_139720()
@@ -739,7 +739,7 @@ void func_0013ABD8(UnkObj13ABD8 *arg0)
                 do { ((Txt *)arg0->mText20)->mFlags00 |= 2; } while (0);
                 do { ((Txt *)arg0->mText20)->mPos04.Set(500.0f, 200.0f, 0.0f); } while (0);
                 do { ((Txt *)arg0->mText20)->mScale1C.Set(1.0f, 1.0f, 1.0f); } while (0);
-                do { ((Txt *)arg0->mText20)->mText30 = func_00151D40(0x10B); } while (0);
+                do { ((Txt *)arg0->mText20)->mText30 = GetText151D40(0x10B); } while (0);
                 DrawText19B758((TextObj *)arg0->mText20);
                 DrawEnd19A6B0();
             }

@@ -138,7 +138,7 @@ int Return0_231370()
 
 int func_00231550(UnkObj231550 *o) { return func_00235B18(o->mField54, o->mField0E); }
 
-s8 *func_002320C8(s8 *arg0, s8 *arg1)
+s8 *strstr(s8 *arg0, s8 *arg1)
 {
     if (*arg0 == 0)
     {
@@ -215,7 +215,7 @@ int func_00233420(int arg0, int *arg1)
     return v;
 }
 
-void func_0022E760(UnkReent *); // 0x0022E760
+void InitStdio22E760(UnkReent *); // 0x0022E760
 int func_00233598(UnkReent *, void *, int, int); // 0x00233598
 
 extern "C" int vfprintf(void *fp, int fmt, int ap)
@@ -225,7 +225,7 @@ extern "C" int vfprintf(void *fp, int fmt, int ap)
         if (*(UnkReent **)(p + 0x54) == 0)
             *(UnkReent **)(p + 0x54) = _impure_ptr;
         if (*(int *)((u8 *)*(UnkReent **)(p + 0x54) + 0x38) == 0)
-            func_0022E760(*(UnkReent **)(p + 0x54));
+            InitStdio22E760(*(UnkReent **)(p + 0x54));
     } while (0);
     return func_00233598(*(UnkReent **)(p + 0x54), fp, fmt, ap);
 }

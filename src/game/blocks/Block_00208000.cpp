@@ -654,7 +654,7 @@ void func_00208F78(Mat4x4f *arg0, Mat4x4f *arg1, Mat4x4f *arg2, f32 t)
     a0->z = z;
 }
 
-void func_00209B20(void *, void *, void *);
+void MatMulVec209B20(void *, void *, void *);
 
 void func_002099A0(Mat4x4f *arg0)
 {
@@ -669,7 +669,7 @@ void func_002099A0(Mat4x4f *arg0)
             ((f32 *)arg0)[j * 4 + i] = tmp;
         }
     }
-    func_00209B20(arg0, s1, &sp0);
+    MatMulVec209B20(arg0, s1, &sp0);
     arg0->row[3].x = -sp0.x;
     s1->y = -sp0.y;
     s1->z = -sp0.z;

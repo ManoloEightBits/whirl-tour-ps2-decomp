@@ -160,7 +160,7 @@ struct UnkFile235A08
     UnkReent235A08 *mReent54;
 };
 
-void func_0022E760(UnkReent235A08 *); // 0x0022E760
+void InitStdio22E760(UnkReent235A08 *); // 0x0022E760
 #ifdef NON_MATCHING
 // 0x00235A08: 57 of 64 words differ
 void free_r(int, void *); // 0x00237200
@@ -175,7 +175,7 @@ int func_00235A08(UnkFile235A08 *f)
         f->mReent54 = reent;
     }
     if (reent->mField38 == 0)
-        func_0022E760(reent);
+        InitStdio22E760(reent);
     u16 flags = f->mFlags0C;
     if (!(flags & 8))
     {

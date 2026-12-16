@@ -64,7 +64,7 @@ void *func_00116560(UnkObjDef *, const Vec3f *, const Vec4f *, int); // 0x001165
 void func_0014FB08(EnvObj *, UnkObjDef *, int);          // 0x0014FB08
 extern "C" int func_001B07C8(void *, int);               // 0x001B07C8
 extern "C" int func_001B08A0(void *);                    // 0x001B08A0
-extern "C" void func_001B3BE8(void *, void *, void *);   // 0x001B3BE8
+extern "C" void Mat4x4FromQuat1B3BE8(void *, void *, void *);   // 0x001B3BE8
 void *MemAllocAligned1BD558(int, int);                // 0x001BD558
 
 struct UnkObj1520D8
@@ -494,7 +494,7 @@ int func_00151D30()
     return data_00261C4C;
 }
 
-const char *func_00151D40(u16 id)
+const char *GetText151D40(u16 id)
 {
     return data_00261C30[data_00261C4C][id];
 }
@@ -502,7 +502,7 @@ const char *func_00151D40(u16 id)
 void func_00152010(char *arg0, Vec4f *arg1, Vec3f *arg2, int arg3, int arg4, UnkObjDef *arg5, f32 fparg0)
 {
     func_0014FB08((EnvObj *)arg0, arg5, 0);
-    func_001B3BE8(arg0 + 0x20, arg1, arg2);
+    Mat4x4FromQuat1B3BE8(arg0 + 0x20, arg1, arg2);
     *(f32 *)(arg0 + 0x64) = fparg0;
     *(int *)(arg0 + 0x70) = arg3;
     *(int *)(arg0 + 0x60) = 0;
@@ -525,7 +525,7 @@ void func_001520D8(UnkObj1520D8 *arg0, UnkSrc1520D8 *arg1, UnkObjDef *arg2)
     int s4 = func_001B08A0(arg1);
     f32 f20 = arg1->mField40;
     func_0014FB08((EnvObj *)arg0, arg2, 0);
-    func_001B3BE8(arg0->mField20, v24, v18);
+    Mat4x4FromQuat1B3BE8(arg0->mField20, v24, v18);
     arg0->mField64 = f20;
     arg0->mField70 = s3;
     arg0->mField60 = 0;
@@ -547,7 +547,7 @@ UnkObj1520D8 *func_00152330(Vec4f *arg0, Vec3f *arg1, int arg2, int arg3, UnkObj
     if (obj != 0)
     {
         func_0014FB08((EnvObj *)obj, arg4, 0);
-        func_001B3BE8(obj->mField20, arg0, arg1);
+        Mat4x4FromQuat1B3BE8(obj->mField20, arg0, arg1);
         obj->mField64 = fparg0;
         obj->mField70 = arg2;
         obj->mField60 = 0;

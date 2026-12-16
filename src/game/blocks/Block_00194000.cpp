@@ -665,7 +665,7 @@ UnkObj197038 *func_00197038(int arg0, int arg1, int arg2, f32 f0, f32 f1, f32 f2
     return obj;
 }
 
-extern "C" int func_002320C8(const char *, const char *); // 0x002320C8
+extern "C" int strstr(const char *, const char *); // 0x002320C8
 
 SceneNode1974D8 *SceneNodeFindByName197710(SceneNode1974D8 *arg0, const char *arg1)
 {
@@ -690,7 +690,7 @@ SceneNode1974D8 *SceneNodeFindByName197710(SceneNode1974D8 *arg0, const char *ar
 int SceneNodeCollectByName197798(SceneNode1974D8 *arg0, const char *arg1, SceneNode1974D8 **arg2)
 {
     int count = 0;
-    if (arg0->mName90 != 0 && func_002320C8(arg0->mName90, arg1) != 0)
+    if (arg0->mName90 != 0 && strstr(arg0->mName90, arg1) != 0)
     {
         *arg2++ = arg0;
         count = 1;
@@ -903,7 +903,7 @@ void func_001965B8(int arg0)
 
 void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *);
 void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
-void func_001B3BE8(Mat4x4f *, Vec3f *, Vec3f *);
+void Mat4x4FromQuat1B3BE8(Mat4x4f *, Vec3f *, Vec3f *);
 struct UnkNode197908
 {
     char pad00[0x8];
@@ -917,10 +917,10 @@ void func_00197908(UnkNode197908 *arg0, Mat4x4f *arg1)
     Mat4x4f sp0;
     Mat4x4f sp40;
     UnkNode197908 *cur = arg0->mParent08;
-    func_001B3BE8(arg1, &arg0->mPos30, &arg0->mRot24);
+    Mat4x4FromQuat1B3BE8(arg1, &arg0->mPos30, &arg0->mRot24);
     while (cur != 0)
     {
-        func_001B3BE8(&sp0, &cur->mPos30, &cur->mRot24);
+        Mat4x4FromQuat1B3BE8(&sp0, &cur->mPos30, &cur->mRot24);
         Mat4x4Mul1B3EC8(&sp40, &sp0, arg1);
         Mat4x4Copy1B3900(arg1, &sp40);
         cur = cur->mParent08;

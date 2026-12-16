@@ -437,7 +437,7 @@ extern "C" void func_0013EBD0(void *); // 0x0013EBD0
 extern "C" void func_0013F938(void *); // 0x0013F938
 extern "C" void func_00140038(int); // 0x00140038
 extern "C" void func_00140B98(int); // 0x00140B98
-const char *func_00151D40(u16); // 0x00151D40
+const char *GetText151D40(u16); // 0x00151D40
 extern "C" void func_00158330__FPvi(int, int); // 0x00158330
 extern "C" void func_0019AB00(int); // 0x0019AB00
 
@@ -468,7 +468,7 @@ void func_0013DCE8(char *arg0, f32 fparg0, f32 fparg1)
                 DrawBegin19A640();
                 glDisable(0xB71);
                 glDepthMask(0);
-                sprintf(sp0, func_00151D40(0x10E), *(int *)(arg0 + 0x28) + 1);
+                sprintf(sp0, GetText151D40(0x10E), *(int *)(arg0 + 0x28) + 1);
                 TEXT_ADD_ALIGN(*(TextObj **)(arg0 + 0x1C8), 0x22);
                 TEXT_SET_RGBA(*(TextObj **)(arg0 + 0x1C8), 0x80808080);
                 TEXT_SET_POS(*(TextObj **)(arg0 + 0x1C8), 500.0f, 800.0f, 0.0f);
@@ -527,7 +527,7 @@ void func_0013DCE8(char *arg0, f32 fparg0, f32 fparg1)
         DrawBegin19A640();
         TEXT_SET_RGBA(*(TextObj **)(arg0 + 0x1C8), 0x66005973);
         (*(TextObj **)(arg0 + 0x1C8))->mScale1C.Set(0.65f, 0.65f, 1.0f);
-        sprintf(sp0, func_00151D40(0x11E), var_s2);
+        sprintf(sp0, GetText151D40(0x11E), var_s2);
         TEXT_ADD_ALIGN(*(TextObj **)(arg0 + 0x1C8), 2);
         do { (*(TextObj **)(arg0 + 0x1C8))->mAlign00 &= ~0x20; } while (0);
         TEXT_SET_POS(*(TextObj **)(arg0 + 0x1C8), 500.0f, 750.0f, 0.0f);
@@ -545,7 +545,7 @@ void func_0013F848(char *arg0)
         DrawBegin19A640();
         glDisable(0xB71);
         glDepthMask(0);
-        sprintf(sp0, func_00151D40(0x10E), *(int *)(arg0 + 0x28) + 1);
+        sprintf(sp0, GetText151D40(0x10E), *(int *)(arg0 + 0x28) + 1);
         TEXT_ADD_ALIGN(*(TextObj **)(arg0 + 0x1C8), 0x22);
         TEXT_SET_RGBA(*(TextObj **)(arg0 + 0x1C8), 0x80808080);
         TEXT_SET_POS(*(TextObj **)(arg0 + 0x1C8), 500.0f, 800.0f, 0.0f);

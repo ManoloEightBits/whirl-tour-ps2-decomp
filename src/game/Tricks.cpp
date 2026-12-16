@@ -17,7 +17,7 @@ extern "C" void func_001834A0(void *, int, const char *, int, int);
 
 void StrCat3_1B92F8(char *dst, const char *a, const char *b, const char *c);
 
-extern "C" int func_002320C8(const char *, const char *);
+extern "C" int strstr(const char *, const char *);
 
 extern UnkTrickScores data_0025A398;
 
@@ -729,7 +729,7 @@ void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3)
     if (data_0025DC60 == 0)
         return;
     char buf[256];
-    if (func_002320C8(arg1, ".ddf") != 0)
+    if (strstr(arg1, ".ddf") != 0)
         StrCat3_1B92F8(buf, arg1, ".ps2", ".ps2");
     else
         StrCat3_1B92F8(buf, arg1, ".ps2", ".ddf");
@@ -743,7 +743,7 @@ void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3)
     char sp0[0x100];
     if (data_0025DC60 != 0)
     {
-        if (func_002320C8(arg1, ".ddf") != 0)
+        if (strstr(arg1, ".ddf") != 0)
             StrCat3_1B92F8(sp0, arg1, "", "");
         else
             StrCat3_1B92F8(sp0, arg1, "", ".ps2");

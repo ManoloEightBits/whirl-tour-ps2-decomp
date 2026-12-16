@@ -456,7 +456,7 @@ void func_001677E8(char *arg0)
 }
 
 struct Vec3f;
-void func_001B50D8(Vec3f *); // 0x001B50D8
+void Vec3Normalize1B50D8(Vec3f *); // 0x001B50D8
 
 struct Vec3f_164F90
 {
@@ -485,7 +485,7 @@ void func_00164F90(UnkObj164F90 *arg0)
             n->y = 1.0f;
             n->x = arg0->mHeightsF4[idx - 1] - arg0->mHeightsF4[idx + 1];
             n->z = arg0->mHeightsF4[idx - arg0->mWidthDC] - arg0->mHeightsF4[idx + arg0->mWidthDC];
-            func_001B50D8((Vec3f *)n);
+            Vec3Normalize1B50D8((Vec3f *)n);
             idx++;
         }
         idx += 2;

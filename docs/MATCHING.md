@@ -404,10 +404,10 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   result is ignored: `0x00243818`, `0x00243768` and `0x002413F0` differed in 4-5 words only because of `void`
   callees. m2c declares unknown callees as `int`, so its draft matching when the C++ does not is the hint.
 - **The opposite also happens.** `0x0024BF18` needs `void func_0024C778()`, and `0x0023BF70` matched when
-  `func_00240AE8`/`func_00240B30` became `int`. Try both on the callees before looking at anything else.
+  `DIntr`/`EIntr` became `int`. Try both on the callees before looking at anything else.
 - **`lui $sN, %hi(global)` before the `jal` whose result goes to that global.** The address of the target is computed
   first when the right side is a conversion, not a plain call: declare the callee with the other signedness. The bit
-  reader `func_002507D0` returns `u32` and the globals are `int`; declared
+  reader `MpegGetBits2507D0` returns `u32` and the globals are `int`; declared
   `int`, the `lui` comes after the call and the function saves one register less (`0x00250B38` and `0x002510E8`
   differed in almost every word, and matched with only that change).
 - **The assembler of the runtime is GNU `as`.** Signs of it in the game: `lui $at` + `ld $aN, %lo($at)` for a `double`
@@ -432,7 +432,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   `0x00245A88`; with `if (f() == 1) { ...; return 1; } return 0;` `991111-01` adds a second epilogue.
 - **PS2 hardware registers & `libmpeg` callbacks (`991111-01`).** MMIO registers (`0x10002010`, `0x1000B000`,
   etc.) need `volatile`: polling bit 8 in `func_00251FE8` emits `srl` + `andi 1` with
-  `while ((*(volatile unsigned int *)0x1000B000 >> 8) & 1) {}`. Callback data passed to `func_0024BFE8`
+  `while ((*(volatile unsigned int *)0x1000B000 >> 8) & 1) {}`. Callback data passed to `MpegRunCallback24BFE8`
   is a 24-byte (`int[6]`) stack struct, which yields a `-0x30` frame instead of `-0x20`.
 - **Stack structs passed by address (semaphore params and the like).** Write the slots as one `int sp[N]` and pass
   `&sp[0]`; the frame is `N` rounded up with the saved registers (`int sp[6]` -> `-0x40` with `$s0`, `int sp[16]` ->
@@ -450,7 +450,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   `%lo(global)` again in each part of the function, index the global (`data_X.mBlocks[i].f`) with a structure that has
   real fields; a cast of the global or a local pointer gives another layout (`0x0024E088`: 81 of 93 words to 0).
 - **`lui $a0, 0x8000` + `jal` + `nop`.** The parameter is `u32`: `0x80000000` converted to `int` is one instruction that
-  fits the delay slot, as unsigned the compiler counts it as two (`func_00239D70`, seen in `0x00241170`).
+  fits the delay slot, as unsigned the compiler counts it as two (`sceSifGetReg`, seen in `0x00241170`).
 - **Address of a global ready before a branch, stored after it.** `g = cond ? a : b;`, not an `if`/`else` with two stores
   (`0x0024CB28`).
 - **`diff_func.py` and `scratch_cc.py` do not check which symbol a relocation names.** Stores of the same value to

@@ -17,7 +17,7 @@ struct UnkObj2528E8
 extern int data_002809B8;
 
 void func_002506B8(int);           // 0x002506B8
-u32 func_002507D0(int);            // 0x002507D0
+u32 MpegGetBits2507D0(int);            // 0x002507D0
 void func_00250EE8();              // 0x00250EE8
 int func_00252740();               // 0x00252740
 void func_00252760(int, int);      // 0x00252760
@@ -59,10 +59,10 @@ extern int data_002808F0;
 // 0x002509A0: 22 of 25 words differ
 int func_002509A0()
 {
-    data_002801C0 = func_002507D0(5);
-    if (func_002507D0(1) != 0)
+    data_002801C0 = MpegGetBits2507D0(5);
+    if (MpegGetBits2507D0(1) != 0)
     {
-        data_00280840 = func_002507D0(1);
+        data_00280840 = MpegGetBits2507D0(1);
         func_002506B8(7);
         func_00250EE8();
     }
@@ -76,7 +76,7 @@ int func_002509A0()
 
 void func_00250EE8()
 {
-while (func_002507D0(1) != 0) { func_002506B8(8); }
+while (MpegGetBits2507D0(1) != 0) { func_002506B8(8); }
 }
 
 #ifdef NON_MATCHING
@@ -142,16 +142,16 @@ block_16:
 // 0x00251288: 35 of 37 words differ
 void func_00251288()
 {
-    data_00280184 = func_002507D0(1);
-    data_00280188 = func_002507D0(8);
-    data_0028018C = func_002507D0(1);
-    func_002507D0(7);
-    func_002507D0(1);
-    data_00280190 = func_002507D0(0x14);
-    func_002507D0(1);
-    data_00280194 = func_002507D0(0x16);
-    func_002507D0(1);
-    data_00280198 = func_002507D0(0x16);
+    data_00280184 = MpegGetBits2507D0(1);
+    data_00280188 = MpegGetBits2507D0(8);
+    data_0028018C = MpegGetBits2507D0(1);
+    MpegGetBits2507D0(7);
+    MpegGetBits2507D0(1);
+    data_00280190 = MpegGetBits2507D0(0x14);
+    MpegGetBits2507D0(1);
+    data_00280194 = MpegGetBits2507D0(0x16);
+    MpegGetBits2507D0(1);
+    data_00280198 = MpegGetBits2507D0(0x16);
 }
 #endif
 
@@ -293,7 +293,7 @@ void func_00250100(int *arg0, int *arg1, int arg2, int arg3, int arg4, int arg5,
     {
         a3 = 0;
         if (s1 != 0)
-            a3 = func_002507D0(arg2);
+            a3 = MpegGetBits2507D0(arg2);
     }
     else
     {
@@ -307,7 +307,7 @@ void func_00250100(int *arg0, int *arg1, int arg2, int arg3, int arg4, int arg5,
     {
         a3 = 0;
         if (s1 != 0)
-            a3 = func_002507D0(arg3);
+            a3 = MpegGetBits2507D0(arg3);
     }
     else
     {
@@ -493,8 +493,8 @@ struct UnkDma253DF0
     int mField0C;
 };
 extern UnkDma253DF0 data_002BB300;
-int func_00239D20(int *, int); // 0x00239D20
-int func_00239D00(int);        // 0x00239D00
+int sceSifSetDma(int *, int); // 0x00239D20
+int sceSifDmaStat(int);        // 0x00239D00
 
 int func_00253DF0(int arg0, int arg1, int arg2, int arg3)
 {
@@ -504,12 +504,12 @@ int func_00253DF0(int arg0, int arg1, int arg2, int arg3)
     data_002BB300.mField04 = arg1;
     data_002BB300.mField08 = arg2;
     data_002BB300.mField0C = 0;
-    int v = func_00239D20((int *)&data_002BB300, 1);
+    int v = sceSifSetDma((int *)&data_002BB300, 1);
     if (v == 0)
         return -1;
     if (arg3 == 1)
     {
-        while (func_00239D00(v) >= 0)
+        while (sceSifDmaStat(v) >= 0)
             ;
     }
     return 0;
@@ -562,7 +562,7 @@ int func_00251338(int arg0)
 
 extern int data_002BAF40;
 extern int data_002BB280[8];
-int func_0023BB40(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
+int sceSifCallRpc(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
 
 int func_00252B88()
 {
@@ -577,7 +577,7 @@ int func_00252B88()
     }
     data_002BB280[0] = 0x10;
     data_002BB280[4] = 0;
-    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     return data_002BB280[3];
 }
@@ -587,7 +587,7 @@ extern int data_00280960;
 int func_00252C28()
 {
     data_002BB280[0] = 0xF;
-    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     if (data_002BB280[3] == 1)
         data_00280960 = 0;
@@ -603,25 +603,25 @@ int func_00253590(int port, int slot, int mode, int lock)
     data_002BB280[0] = 6;
     data_002BB280[1] = port;
     data_002BB280[2] = slot;
-    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     if (data_002BB280[5] == 1)
         func_00253128(port, slot, 2);
     return data_002BB280[5];
 }
 
-void func_0023B300(int);          // 0x0023B300
-int func_0023B970(void *, int, int); // 0x0023B970
+void sceSifInitRpc(int);          // 0x0023B300
+int sceSifBindRpc(void *, int, int); // 0x0023B970
 void FlushCache(int);             // 0x00239BE0
 extern int data_002BB480[10];
 extern char data_002B0A48[];
 
 int func_00253D48()
 {
-    func_0023B300(0);
+    sceSifInitRpc(0);
     for (;;)
     {
-        if (func_0023B970(data_002BB480, 0x80000701, 0) < 0)
+        if (sceSifBindRpc(data_002BB480, 0x80000701, 0) < 0)
         {
             printf(data_002B0A48);
             return -1;
@@ -688,7 +688,7 @@ int func_00253890(int port, int slot, int mode)
     data_002BB280[0] = 0xA;
     data_002BB280[1] = port;
     data_002BB280[2] = slot;
-    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     if (data_002BB280[4] == 1)
         func_00253128(port, slot, 2);
@@ -768,17 +768,17 @@ void func_00251198()
     }
     for (int i = 0; i < count; i++)
     {
-        data_00280168[i] = func_002507D0(0x10);
-        func_002507D0(1);
-        data_00280178[i] = func_002507D0(0x10);
-        func_002507D0(1);
+        data_00280168[i] = MpegGetBits2507D0(0x10);
+        MpegGetBits2507D0(1);
+        data_00280178[i] = MpegGetBits2507D0(0x10);
+        MpegGetBits2507D0(1);
     }
 }
 
 int func_00253B20()
 {
     data_002BB280[0] = 0xC;
-    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     return data_002BB280[3];
 }
@@ -786,7 +786,7 @@ int func_00253B20()
 int func_00253BF0()
 {
     data_002BB280[0] = 0x12;
-    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     return data_002BB280[3];
 }
@@ -800,7 +800,7 @@ int func_00253700(int arg0, int arg1, const u8 *arg2)
     u8 *dst = (u8 *)(p + 3);
     for (int i = 0; i < 6; i++)
         dst[i] = arg2[i];
-    if (func_0023BB40(&data_002BAF40, 1, 0, p, 0x80, p, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(&data_002BAF40, 1, 0, p, 0x80, p, 0x80, 0, 0) < 0)
         return 0;
     if (p[5] == 1)
         func_00253128(arg0, arg1, 2);
@@ -811,7 +811,7 @@ int func_00253B88(int arg0)
 {
     data_002BB280[1] = arg0;
     data_002BB280[0] = 0xD;
-    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     return data_002BB280[3];
 }
@@ -820,7 +820,7 @@ int func_00253C58(int arg0)
 {
     data_002BB280[1] = arg0;
     data_002BB280[0] = 0x14;
-    if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     return data_002BB280[2];
 }
@@ -838,7 +838,7 @@ int func_00253A50(int arg0, int arg1, const UnkPacked253A50 *arg2)
     p[0] = 0xB;
     p[2] = arg1;
     *(UnkPacked253A50 *)(p + 3) = *arg2;
-    if (func_0023BB40(&data_002BAF40, 1, 0, p, 0x80, p, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(&data_002BAF40, 1, 0, p, 0x80, p, 0x80, 0, 0) < 0)
         return 0;
     if (p[7] == 1)
         func_00253128(arg0, arg1, 2);
@@ -856,7 +856,7 @@ int func_00252E90(int arg0, int arg1)
         data_002BB280[1] = arg0;
         data_002BB280[2] = arg1;
         data_002BB280[4] = 1;
-        if (func_0023BB40(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) >= 0)
+        if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) >= 0)
         {
             *p = 0;
             return data_002BB280[3];
@@ -964,7 +964,7 @@ int func_002518B0(int *arg0) {
     return var_s0;
 }
 
-extern "C" void func_0024BFE8(int, int *);
+extern "C" void MpegRunCallback24BFE8(int, int *);
 extern "C" void func_00250240(int);
 
 void func_00251FE8(int arg0, int arg1) {
@@ -976,7 +976,7 @@ void func_00251FE8(int arg0, int arg1) {
     *(volatile int *)0x1000B000 = 0x100;
     func_00250240(arg1 | 0x70000000);
     sp0[0] = 4;
-    func_0024BFE8((int)data_0027FF54, sp0);
+    MpegRunCallback24BFE8((int)data_0027FF54, sp0);
     while ((*(volatile unsigned int *)0x1000B000 >> 8) & 1) {}
     while (*(volatile int *)0x10002010 < 0) {}
 }
@@ -1027,23 +1027,23 @@ void func_00252890(UnkBit252760 *arg0, int arg1)
 extern int data_00280820;
 extern int data_00280824;
 
-void func_002510E8()
+void MpegQuantMatrixExtension2510E8()
 {
-    if ((data_00280820 = func_002507D0(1)) != 0)
+    if ((data_00280820 = MpegGetBits2507D0(1)) != 0)
     {
         func_00250270();
         func_00250240(0x50000000);
         func_00250270();
     }
-    if ((data_00280824 = func_002507D0(1)) != 0)
+    if ((data_00280824 = MpegGetBits2507D0(1)) != 0)
     {
         func_00250270();
         func_00250240(0x58000000);
         func_00250270();
     }
-    if (func_002507D0(1) != 0)
+    if (MpegGetBits2507D0(1) != 0)
         MpegError24C880("load_chroma_intra_quantizer_matrix == 1");
-    if (func_002507D0(1) != 0)
+    if (MpegGetBits2507D0(1) != 0)
         MpegError24C880("load_chroma_non_intra_quantizer_matrix == 1");
 }
 
@@ -1057,18 +1057,18 @@ void func_00250F20();            // 0x00250F20
 
 void func_00250B38()
 {
-    data_002800F8 = func_002507D0(10);
-    data_002800FC = func_002507D0(3);
-    data_00280100 = func_002507D0(16);
+    data_002800F8 = MpegGetBits2507D0(10);
+    data_002800FC = MpegGetBits2507D0(3);
+    data_00280100 = MpegGetBits2507D0(16);
     if (data_002800FC == 2 || data_002800FC == 3)
     {
-        data_00280104 = func_002507D0(1);
-        data_00280108 = func_002507D0(3);
+        data_00280104 = MpegGetBits2507D0(1);
+        data_00280108 = MpegGetBits2507D0(3);
     }
     if (data_002800FC == 3)
     {
-        data_0028010C = func_002507D0(1);
-        data_00280110 = func_002507D0(3);
+        data_0028010C = MpegGetBits2507D0(1);
+        data_00280110 = MpegGetBits2507D0(3);
     }
     func_00250EE8();
     func_00250C08();
@@ -1090,14 +1090,14 @@ void func_00251000()
     *(int *)(obj->mSub40 + 0xE8) = 0;
     data_002808B0 = n + 1;
     data_002808B8 = 1;
-    data_0028019C = func_002507D0(1);
-    data_002801A0 = func_002507D0(5);
-    data_002801A4 = func_002507D0(6);
-    func_002507D0(1);
-    data_002801A8 = func_002507D0(6);
-    data_002801AC = func_002507D0(6);
-    data_002801B0 = func_002507D0(1);
-    data_002801B4 = func_002507D0(1);
+    data_0028019C = MpegGetBits2507D0(1);
+    data_002801A0 = MpegGetBits2507D0(5);
+    data_002801A4 = MpegGetBits2507D0(6);
+    MpegGetBits2507D0(1);
+    data_002801A8 = MpegGetBits2507D0(6);
+    data_002801AC = MpegGetBits2507D0(6);
+    data_002801B0 = MpegGetBits2507D0(1);
+    data_002801B4 = MpegGetBits2507D0(1);
     func_00250C08();
 }
 
@@ -1106,16 +1106,16 @@ void func_0024FF80(int *arg0, int *arg1, int *arg2, int arg3, int arg4, int arg5
     if (arg4 == 1)
     {
         if (arg5 == 0 && arg8 == 0)
-            arg2[arg3 + 2] = arg2[arg3] = func_002507D0(1);
+            arg2[arg3 + 2] = arg2[arg3] = MpegGetBits2507D0(1);
         func_00250100(&arg0[arg3 * 2], arg1, arg6, arg7, arg8, arg9, 0);
         arg0[arg3 * 2 + 4] = arg0[arg3 * 2];
         arg0[arg3 * 2 + 5] = arg0[arg3 * 2 + 1];
     }
     else
     {
-        arg2[arg3] = func_002507D0(1);
+        arg2[arg3] = MpegGetBits2507D0(1);
         func_00250100(&arg0[arg3 * 2], arg1, arg6, arg7, arg8, arg9, 0);
-        arg2[arg3 + 2] = func_002507D0(1);
+        arg2[arg3 + 2] = MpegGetBits2507D0(1);
         func_00250100(&arg0[arg3 * 2 + 4], arg1, arg6, arg7, arg8, arg9, 0);
     }
 }

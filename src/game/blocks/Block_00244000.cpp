@@ -61,7 +61,7 @@ int func_002452A0()
 }
 #endif
 
-int func_00239C80();           // 0x00239C80
+int GsGetIMR();           // 0x00239C80
 void func_002451E0(u16 *, int); // 0x002451E0
 
 u16 func_002453C8()
@@ -172,7 +172,7 @@ int func_00246898(u32 *arg0, u32 arg1)
 
 int func_00246EA8()
 {
-    return func_00239C80();
+    return GsGetIMR();
 }
 
 int func_00245AF8();
@@ -277,12 +277,12 @@ void func_00245DE0(s8 *arg0, int arg1)
         *arg0++ = 0;
 }
 
-extern "C" int func_00239CA0(int); // 0x00239CA0
+extern "C" int GsPutIMR(int); // 0x00239CA0
 
 int func_00246E68(int arg0)
 {
-    int old = func_00239C80();
-    func_00239CA0(arg0);
+    int old = GsGetIMR();
+    GsPutIMR(arg0);
     return old;
 }
 
@@ -297,8 +297,8 @@ struct UnkGs2468B0
 };
 
 char *func_00246A40(); // 0x00246A40
-extern "C" void func_00239560(int, int, int); // 0x00239560
-extern "C" void func_00239660(int, int); // 0x00239660
+extern "C" void SetGsCrt(int, int, int); // 0x00239560
+extern "C" void RemoveIntcHandler(int, int); // 0x00239660
 extern "C" int func_0023A108(int); // 0x0023A108
 
 void func_002468B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
@@ -312,16 +312,16 @@ void func_002468B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
         gs->mInterlace00 = arg1;
         gs->mMode02 = arg2;
         gs->mVersion06 = (*(volatile u64 *)0x12001000 >> 16) & 0xFF;
-        func_00239CA0(0xFF00);
+        GsPutIMR(0xFF00);
         gs->mField04 = arg3 != 0;
         if (gs->mHandler08 != 0)
         {
             func_0023A108(2);
-            func_00239660(2, gs->mHandler0C);
+            RemoveIntcHandler(2, gs->mHandler0C);
             gs->mHandler08 = 0;
             gs->mHandler0C = 0;
         }
-        func_00239560(arg1 & 1, arg2 & 0xFF, arg3 & 1);
+        SetGsCrt(arg1 & 1, arg2 & 0xFF, arg3 & 1);
         break;
     case 1:
         *(volatile u64 *)0x12001000 = 0x100;
@@ -332,7 +332,7 @@ void func_002468B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
         gs->mMode02 = arg2;
         gs->mField04 = arg3 != 0;
         gs->mVersion06 = (*(volatile u64 *)0x12001000 >> 16) & 0xFF;
-        func_00239560(arg1 & 1, arg2 & 0xFF, arg3 & 1);
+        SetGsCrt(arg1 & 1, arg2 & 0xFF, arg3 & 1);
         break;
     }
 }

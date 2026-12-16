@@ -306,29 +306,29 @@ void *func_00237AF0(int)
     return data_002AF058;
 }
 
-void func_00239700();
+void _iEnableIntc();
 void func_0023A2A8()
 {
-    func_00239700();
+    _iEnableIntc();
     asm("sync");
 }
 
-void func_00239710();
-void func_00239720();
-void func_00239730();
+void _iDisableIntc();
+void _iEnableDmac();
+void _iDisableDmac();
 void func_0023A2C8()
 {
-    func_00239710();
+    _iDisableIntc();
     asm("sync");
 }
 void func_0023A2E8()
 {
-    func_00239720();
+    _iEnableDmac();
     asm("sync");
 }
 void func_0023A308()
 {
-    func_00239730();
+    _iDisableDmac();
     asm("sync");
 }
 
@@ -397,8 +397,8 @@ UnkBigint238038 *func_00238038(int reent, const char *s, int nd0, int nd, int y9
 }
 #endif
 
-int func_00240AE8(); // 0x00240AE8
-int func_00240B30(); // 0x00240B30
+int DIntr(); // 0x00240AE8
+int EIntr(); // 0x00240B30
 
 struct UnkNode23BED8
 {
@@ -410,9 +410,9 @@ struct UnkNode23BED8
     UnkNode23BED8 *mNext38;
 };
 
-UnkNode23BED8 *func_0023BED8(UnkNode23BED8 *arg0, UnkNode23BED8 *arg1)
+UnkNode23BED8 *sceSifRemoveRpc(UnkNode23BED8 *arg0, UnkNode23BED8 *arg1)
 {
-    func_00240AE8();
+    DIntr();
     UnkNode23BED8 *s0 = arg1->mHead08;
     if (s0 == arg0)
     {
@@ -429,7 +429,7 @@ UnkNode23BED8 *func_0023BED8(UnkNode23BED8 *arg0, UnkNode23BED8 *arg1)
         s0->mNext38 = arg0->mNext38;
     }
 done:
-    func_00240B30();
+    EIntr();
     return s0;
 }
 
@@ -449,9 +449,9 @@ struct UnkList23BF70
 };
 extern UnkList23BF70 data_002B6940;
 
-UnkNode23BED8 *func_0023BF70(UnkNode23BED8 *arg0)
+UnkNode23BED8 *sceSifRemoveRpcQueue(UnkNode23BED8 *arg0)
 {
-    func_00240AE8();
+    DIntr();
     UnkNode23BED8 *s0 = data_002B6940.mHead28;
     if (s0 == arg0)
     {
@@ -468,7 +468,7 @@ UnkNode23BED8 *func_0023BF70(UnkNode23BED8 *arg0)
         s0->mNext14 = arg0->mNext14;
     }
 done:
-    func_00240B30();
+    EIntr();
     return s0;
 }
 
@@ -490,9 +490,9 @@ struct UnkPool23B4C8
 
 #ifdef NON_MATCHING
 // 0x0023B4C8: 11 of 42 words differ
-UnkSlot23B4C8 *func_0023B4C8(UnkPool23B4C8 *arg0)
+UnkSlot23B4C8 *AllocRpcPacket23B4C8(UnkPool23B4C8 *arg0)
 {
-    func_00240AE8();
+    DIntr();
     UnkSlot23B4C8 *s0 = arg0->mSlots04;
     int n = arg0->mCount08;
     for (int i = 0; i < n; i++, s0++)
@@ -508,11 +508,11 @@ UnkSlot23B4C8 *func_0023B4C8(UnkPool23B4C8 *arg0)
             }
             s0->mSelf14 = s0;
             s0->mId18 = id;
-            func_00240B30();
+            EIntr();
             return s0;
         }
     }
-    func_00240B30();
+    EIntr();
     return 0;
 }
 #endif
@@ -620,18 +620,18 @@ struct UnkSlot23B718
     int mArg28;
 };
 
-UnkSlot23B718 *func_0023B4C8(UnkPool23B4C8 *); // 0x0023B4C8
-int func_00239960(void *); // 0x00239960
+UnkSlot23B718 *AllocRpcPacket23B4C8(UnkPool23B4C8 *); // 0x0023B4C8
+int CreateSema(void *); // 0x00239960
 void InvalidateHandle23B570(UnkObj23B570 *); // 0x0023B570
-int func_002415E8(int, UnkSlot23B718 *, int, int, int, int); // 0x002415E8
-void func_00239970(int); // 0x00239970
+int sceSifSendCmd(int, UnkSlot23B718 *, int, int, int, int); // 0x002415E8
+void DeleteSema(int); // 0x00239970
 void WaitSema(int); // 0x002399A0
 
 #ifdef NON_MATCHING
 // 0x0023B718: 76 of 87 words differ (-0x80 vs -0x90 stack frame)
 int func_0023B718(int *arg0, int arg1, int arg2, int arg3, int arg4)
 {
-    UnkSlot23B718 *slot = func_0023B4C8((UnkPool23B4C8 *)&data_002B6940);
+    UnkSlot23B718 *slot = AllocRpcPacket23B4C8((UnkPool23B4C8 *)&data_002B6940);
     if (slot != 0)
     {
         arg0[0] = (int)slot;
@@ -646,25 +646,25 @@ int func_0023B718(int *arg0, int arg1, int arg2, int arg3, int arg4)
             int sp[4];
             sp[2] = 0;
             sp[1] = 1;
-            int sema = func_00239960(sp);
+            int sema = CreateSema(sp);
             arg0[2] = sema;
             if (sema < 0)
             {
                 InvalidateHandle23B570((UnkObj23B570 *)slot);
                 return -3;
             }
-            if (func_002415E8(0x8000000C, slot, 0x40, 0, 0, 0) == 0)
+            if (sceSifSendCmd(0x8000000C, slot, 0x40, 0, 0, 0) == 0)
             {
                 InvalidateHandle23B570((UnkObj23B570 *)slot);
-                func_00239970(arg0[2]);
+                DeleteSema(arg0[2]);
                 return -2;
             }
             WaitSema(arg0[2]);
-            func_00239970(arg0[2]);
+            DeleteSema(arg0[2]);
             return 0;
         }
         arg0[2] = -1;
-        if (func_002415E8(0x8000000C, slot, 0x40, 0, 0, 0) == 0)
+        if (sceSifSendCmd(0x8000000C, slot, 0x40, 0, 0, 0) == 0)
         {
             InvalidateHandle23B570((UnkObj23B570 *)slot);
             return -2;
@@ -675,13 +675,13 @@ int func_0023B718(int *arg0, int arg1, int arg2, int arg3, int arg4)
 }
 #endif
 
-void func_00239CD0(volatile int *, long *); // 0x00239CD0
+void SetVSyncFlag(volatile int *, long *); // 0x00239CD0
 
 long func_00239E20()
 {
     volatile int sp0 = 0;
     volatile long sp8;
-    func_00239CD0(&sp0, (long *)&sp8);
+    SetVSyncFlag(&sp0, (long *)&sp8);
     volatile int *reg = (volatile int *)0x1000F000;
     *reg = 4;
     while (!(*reg & 4) && sp0 == 0)
@@ -750,7 +750,7 @@ int *func_0023B870(int arg0, u8 *arg1)
     return 0;
 }
 
-void func_0022E760(int);  // 0x0022E760
+void InitStdio22E760(int);  // 0x0022E760
 int func_00236FD8(void *); // 0x00236FD8
 int func_002391A0(void *); // 0x002391A0
 
@@ -762,7 +762,7 @@ int func_00239290(int c, u8 *fp)
         if (*(int *)(fp + 0x54) == 0)
             *(int *)(fp + 0x54) = _impure_ptr;
         if (*(int *)(*(u8 **)(fp + 0x54) + 0x38) == 0)
-            func_0022E760(*(int *)(fp + 0x54));
+            InitStdio22E760(*(int *)(fp + 0x54));
     } while (0);
     *(u16 *)(fp + 0xC) &= ~0x20;
     if ((*(u16 *)(fp + 0xC) & 4) == 0)
@@ -969,9 +969,9 @@ void func_0023BAB0(UnkPacket23BAB0 *arg0)
         func_00240D68(queue->mThread00);
 }
 
-extern "C" void func_0023BD70(UnkQueue23BD70 *arg0, int arg1)
+extern "C" void sceSifSetRpcQueue(UnkQueue23BD70 *arg0, int arg1)
 {
-    func_00240AE8();
+    DIntr();
     UnkList23BF70 *list = &data_002B6940;
     arg0->mThread00 = arg1;
     arg0->mBusy04 = 0;
@@ -990,7 +990,7 @@ extern "C" void func_0023BD70(UnkQueue23BD70 *arg0, int arg1)
             q = q->mNext14;
         q->mNext14 = arg0;
     }
-    func_00240B30();
+    EIntr();
 }
 
 void func_0023B8C0(int *arg0, char *arg1)
@@ -1017,9 +1017,9 @@ void func_0023B8C0(int *arg0, char *arg1)
     func_00241628(0x80000008, p, 0x40, 0, 0, 0);
 }
 
-extern "C" void func_0023BE08(UnkServer23BAB0 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, UnkQueue23BD70 *arg6)
+extern "C" void sceSifRegisterRpc(UnkServer23BAB0 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, UnkQueue23BD70 *arg6)
 {
-    func_00240AE8();
+    DIntr();
     arg0->mNext3C = 0;
     arg0->mNext38 = 0;
     arg0->mField00 = arg1;
@@ -1039,7 +1039,7 @@ extern "C" void func_0023BE08(UnkServer23BAB0 *arg0, int arg1, int arg2, int arg
             s = s->mNext38;
         s->mNext38 = arg0;
     }
-    func_00240B30();
+    EIntr();
 }
 
 extern int data_0027E240;
@@ -1108,26 +1108,26 @@ extern int data_0027E248;
 extern char data_002B5140[];
 extern char data_002B5940[];
 extern char data_002B6140[];
-extern "C" void func_00241170(); // 0x00241170
-void func_00241458(int, int, int); // 0x00241458
-extern "C" int func_00239D70(u32); // 0x00239D70
-extern "C" void func_00239D60(u32, int); // 0x00239D60
-int func_00241128(int); // 0x00241128
+extern "C" void sceSifInitCmd(); // 0x00241170
+void sceSifAddCmdHandler(int, int, int); // 0x00241458
+extern "C" int sceSifGetReg(u32); // 0x00239D70
+extern "C" void sceSifSetReg(u32, int); // 0x00239D60
+int sceSifGetSreg(int); // 0x00241128
 struct UnkReq23B600;
 void func_0023B600(UnkReq23B600 *); // 0x0023B600
 
-void func_0023B300(int)
+void sceSifInitRpc(int)
 {
-    func_00240AE8();
+    DIntr();
     if (data_0027E248 != 0)
     {
-        func_00240B30();
+        EIntr();
         return;
     }
     data_0027E248 = 1;
-    func_00240B30();
-    func_00241170();
-    func_00240AE8();
+    EIntr();
+    sceSifInitCmd();
+    DIntr();
     data_002B6940.mSend04 = (void *)((u32)data_002B5140 | 0x20000000);
     data_002B6940.mSendCount08 = 0x20;
     data_002B6940.mField0C = 0;
@@ -1138,17 +1138,17 @@ void func_0023B300(int)
     data_002B6940.mReceiveCount20 = 0x20;
     data_002B6940.mField24 = 0;
     data_002B6940.mField00 = 1;
-    func_00241458(0x80000008, (int)func_0023B600, (int)&data_002B6940);
-    func_00241458(0x80000009, (int)func_0023B8C0, (int)&data_002B6940);
-    func_00241458(0x8000000A, (int)func_0023BAB0, (int)&data_002B6940);
-    func_00241458(0x8000000C, (int)func_0023B6B8, (int)&data_002B6940);
-    func_00240B30();
-    if (func_00239D70(0x80000002) != 0)
+    sceSifAddCmdHandler(0x80000008, (int)func_0023B600, (int)&data_002B6940);
+    sceSifAddCmdHandler(0x80000009, (int)func_0023B8C0, (int)&data_002B6940);
+    sceSifAddCmdHandler(0x8000000A, (int)func_0023BAB0, (int)&data_002B6940);
+    sceSifAddCmdHandler(0x8000000C, (int)func_0023B6B8, (int)&data_002B6940);
+    EIntr();
+    if (sceSifGetReg(0x80000002) != 0)
         return;
     int *packet = (int *)&data_002B5140[0x40];
     packet[0xC / 4] = 1;
-    func_002415E8(0x80000002, (UnkSlot23B718 *)packet, 0x10, 0, 0, 0);
-    while (func_00241128(0) == 0)
+    sceSifSendCmd(0x80000002, (UnkSlot23B718 *)packet, 0x10, 0, 0, 0);
+    while (sceSifGetSreg(0) == 0)
         ;
-    func_00239D60(0x80000002, 1);
+    sceSifSetReg(0x80000002, 1);
 }
