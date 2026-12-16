@@ -750,3 +750,6 @@ void func_0020A0E8(void *); // 0x0020A0E8
 
 f32 func_0020B3D8(); // 0x0020B3D8
 
+void func_001D82D0(long *arg0, int arg1) {
+    *arg0 = (*arg0 & ~3) | (arg1 & 3);
+}

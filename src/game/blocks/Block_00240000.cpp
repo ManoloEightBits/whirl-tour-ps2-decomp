@@ -416,3 +416,7 @@ void func_00240B48() {
     data_0027E2F0 = func_00239960(&sp[0]);
     data_0027E2F4 = func_00239960(&sp[8]);
 }
+
+extern "C" void func_00240C90();
+void func_0023A390();
+

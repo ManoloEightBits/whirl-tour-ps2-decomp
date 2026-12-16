@@ -65,8 +65,10 @@ STATUS_ORDER = ['match', 'regs', 'diff', 'cc-error', 'm2c-error', 'asm']
 M2C_TIMEOUT = 120
 
 # Our own minimal versions of the macros m2c's --valid-syntax output uses.
+# s64/u64 are `long`: on ee-gcc `long long` is 128 bits (`lq`/`sq`) and most 64-bit operations on it fail with
+# "unsupported wide integer operation".
 PRELUDE = r'''typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
+typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64; typedef s64 s128; typedef u64 u128;
 #define M2C_UNK int
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
@@ -322,6 +324,8 @@ class Sweep:
             row.update(status='m2c-error', note=err)
             return row
         draft = UNK_GLOBAL.sub(r'extern char \1;', DIV_CHECK.sub('', draft))
+        draft = re.sub(r'\.L([0-9A-Fa-f]{8})\b',
+                       lambda m: self.addr_to_sym.get(int(m.group(1), 16), 'func_' + m.group(1)), draft)
         (OUT / 'drafts' / ('%08X.c' % addr)).write_text(draft)
         if 'unknown instruction' in draft:
             insns = sorted(set(re.findall(r'unknown instruction: (\S+)', draft)))

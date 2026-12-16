@@ -857,3 +857,5 @@ Bigint238BB8 *func_00238BB8(int ptr, double _d, int *e, int *bits)
 }
 #endif
 
+extern "C" void func_0023A988(int);
+

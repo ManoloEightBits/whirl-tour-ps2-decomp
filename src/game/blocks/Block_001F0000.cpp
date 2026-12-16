@@ -1053,3 +1053,8 @@ void func_001F0828(int arg0, int arg1, int arg2)
         __builtin_delete(sp0.f1C);
     }
 }
+
+void func_001F3430(char *arg0, int arg1) {
+    long *temp_a2 = *(long **)(arg0 + 0xA0);
+    *temp_a2 = (*temp_a2 & ~3) | (arg1 & 3);
+}

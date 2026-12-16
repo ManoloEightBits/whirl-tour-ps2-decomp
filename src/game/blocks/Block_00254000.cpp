@@ -321,3 +321,8 @@ void func_00254118() {
     func_0023BE08(sp20, 0x80000704, data_00254180, data_002BC5C0, 0, 0, sp0);
     func_0023C220(sp0);
 }
+
+void abort();
+extern "C" void func_00254C58(int, const char *, const char *, int, const char *);
+extern char data_002B0BD0[];
+

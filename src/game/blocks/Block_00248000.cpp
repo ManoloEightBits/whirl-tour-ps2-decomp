@@ -758,3 +758,8 @@ int func_0024A5E8(int arg0, int arg1, const char *arg2) {
     }
     return r;
 }
+
+extern "C" void func_0024C690();
+extern "C" void func_0024C778();
+extern int data_00280084;
+

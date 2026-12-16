@@ -117,3 +117,7 @@ struct UnkObj228B98
 typedef void (*CtorFn228E28)();
 extern CtorFn228E28 *data_0027C104;
 
+extern "C" void func_00228E28();
+extern "C" void func_0022E750();
+void func_001000B8(int);
+

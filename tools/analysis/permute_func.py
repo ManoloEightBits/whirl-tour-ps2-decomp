@@ -76,11 +76,13 @@ def compile_c(source, out, compiler=None):
     stem = 'permute_%d' % os.getpid()
     src, ii, asm, obj = (scratch / (stem + e) for e in ('.cpp', '.ii', '.s', '.o'))
     shutil.copyfile(source, src)
-    tool_dir = Path(COMPILERS).resolve() / verify.pick_compiler(compiler) / verify.TOOL_DIR
+    name = verify.pick_compiler(compiler)
+    tool_dir = Path(COMPILERS).resolve() / name / verify.tool_dir_for(name)  # the 991111-01 runtime build is native
+    cflags = [f for f in verify.CFLAGS if f != '-fno-exceptions'] if name == verify.RUNTIME_COMPILER else verify.CFLAGS
     r = lambda p: p.relative_to(verify.ROOT).as_posix()
     verify.enter_sandbox()
     verify.run_tool(tool_dir, 'cpp.exe', verify.CPPFLAGS + [r(src), r(ii)])
-    verify.run_tool(tool_dir, 'cc1plus.exe', verify.CFLAGS + [r(ii), '-o', r(asm)])
+    verify.run_tool(tool_dir, 'cc1plus.exe', cflags + [r(ii), '-o', r(asm)])
     verify.assemble(COMPILERS, asm, obj)
     shutil.copyfile(obj, out)
     for p in (src, ii, asm, obj, asm.with_name(asm.stem + '.as.s')):
