@@ -742,3 +742,30 @@ f32 func_0015EAC0(char *arg0)
 
 void func_00184858(void *, void *, void *);
 void Mat4x4Copy1B3900(void *, const void *);
+
+// Type descriptor functions that the compiler emitted again in other source files. The names without an address
+// (__tf6EnvObj and the others) are the copies that the classes in src/rtti match.
+extern int __ti6EnvObj;
+extern int __ti8AI_Agent;
+extern "C" void __rtti_user(int *, const char *); // 0x0022D010
+extern "C" void __rtti_si(int *, const char *, int *); // 0x0022CFF0
+extern "C" int *__tf6EnvObj(); // 0x00101CC8
+
+extern "C" int *__tf8AI_Agent_0015F660()
+{
+    if (__ti8AI_Agent == 0)
+    {
+        __tf6EnvObj();
+        __rtti_si(&__ti8AI_Agent, "8AI_Agent", &__ti6EnvObj);
+    }
+    return &__ti8AI_Agent;
+}
+
+extern "C" int *__tf6EnvObj_0015F6B0()
+{
+    if (__ti6EnvObj == 0)
+    {
+        __rtti_user(&__ti6EnvObj, "6EnvObj");
+    }
+    return &__ti6EnvObj;
+}

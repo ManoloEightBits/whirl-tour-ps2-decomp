@@ -448,3 +448,16 @@ extern "C" int Action1B8980__9AnimModel(void *);
 extern "C" int Action1B89A0__9AnimModel(void *);
 extern "C" void SetPos0C__10IP_PosCtrlPC5Vec3f(void *, Vec3f *);
 
+// Type descriptor functions that the compiler emitted again in other source files. The names without an address
+// (__tf6EnvObj and the others) are the copies that the classes in src/rtti match.
+extern int __ti6EnvObj;
+extern "C" void __rtti_user(int *, const char *); // 0x0022D010
+
+extern "C" int *__tf6EnvObj_00106EE8()
+{
+    if (__ti6EnvObj == 0)
+    {
+        __rtti_user(&__ti6EnvObj, "6EnvObj");
+    }
+    return &__ti6EnvObj;
+}

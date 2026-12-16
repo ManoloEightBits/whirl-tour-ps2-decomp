@@ -1377,3 +1377,68 @@ void AI_AttackQuake_Slot2_0018C9E0(char *arg0, f32, f32 dt)
     }
 }
 #endif
+
+// Type descriptor functions that the compiler emitted again in other source files. The names without an address
+// (__tf6EnvObj and the others) are the copies that the classes in src/rtti match.
+extern int __ti6EnvObj;
+extern int __ti13AI_AttackType;
+extern "C" void __rtti_user(int *, const char *); // 0x0022D010
+extern "C" void __rtti_si(int *, const char *, int *); // 0x0022CFF0
+extern "C" int *__tf6EnvObj(); // 0x00101CC8
+
+extern "C" int *__tf13AI_AttackType_0018D278()
+{
+    if (__ti13AI_AttackType == 0)
+    {
+        __tf6EnvObj();
+        __rtti_si(&__ti13AI_AttackType, "13AI_AttackType", &__ti6EnvObj);
+    }
+    return &__ti13AI_AttackType;
+}
+
+extern "C" int *__tf6EnvObj_0018D2C8()
+{
+    if (__ti6EnvObj == 0)
+    {
+        __rtti_user(&__ti6EnvObj, "6EnvObj");
+    }
+    return &__ti6EnvObj;
+}
+
+extern "C" int *__tf13AI_AttackType_0018DAE8()
+{
+    if (__ti13AI_AttackType == 0)
+    {
+        __tf6EnvObj();
+        __rtti_si(&__ti13AI_AttackType, "13AI_AttackType", &__ti6EnvObj);
+    }
+    return &__ti13AI_AttackType;
+}
+
+extern "C" int *__tf6EnvObj_0018DB38()
+{
+    if (__ti6EnvObj == 0)
+    {
+        __rtti_user(&__ti6EnvObj, "6EnvObj");
+    }
+    return &__ti6EnvObj;
+}
+
+extern "C" int *__tf13AI_AttackType_0018E7B0()
+{
+    if (__ti13AI_AttackType == 0)
+    {
+        __tf6EnvObj();
+        __rtti_si(&__ti13AI_AttackType, "13AI_AttackType", &__ti6EnvObj);
+    }
+    return &__ti13AI_AttackType;
+}
+
+extern "C" int *__tf6EnvObj_0018E800()
+{
+    if (__ti6EnvObj == 0)
+    {
+        __rtti_user(&__ti6EnvObj, "6EnvObj");
+    }
+    return &__ti6EnvObj;
+}

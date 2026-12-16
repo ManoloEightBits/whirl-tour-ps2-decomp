@@ -352,3 +352,49 @@ void *func_0010FDD8(char *arg0, char *arg1, int arg2, f32 *arg3)
     *(char **)(v0 + 0xA8) = arg0;
     return arg0;
 }
+
+// Type descriptor functions that the compiler emitted again in other source files. The names without an address
+// (__tf6EnvObj and the others) are the copies that the classes in src/rtti match.
+extern int __ti6EnvObj;
+extern int __ti8AI_Agent;
+extern "C" void __rtti_user(int *, const char *); // 0x0022D010
+extern "C" void __rtti_si(int *, const char *, int *); // 0x0022CFF0
+extern "C" int *__tf6EnvObj(); // 0x00101CC8
+
+extern "C" int *__tf8AI_Agent_0010C1E8()
+{
+    if (__ti8AI_Agent == 0)
+    {
+        __tf6EnvObj();
+        __rtti_si(&__ti8AI_Agent, "8AI_Agent", &__ti6EnvObj);
+    }
+    return &__ti8AI_Agent;
+}
+
+extern "C" int *__tf6EnvObj_0010C238()
+{
+    if (__ti6EnvObj == 0)
+    {
+        __rtti_user(&__ti6EnvObj, "6EnvObj");
+    }
+    return &__ti6EnvObj;
+}
+
+extern "C" int *__tf8AI_Agent_0010E588()
+{
+    if (__ti8AI_Agent == 0)
+    {
+        __tf6EnvObj();
+        __rtti_si(&__ti8AI_Agent, "8AI_Agent", &__ti6EnvObj);
+    }
+    return &__ti8AI_Agent;
+}
+
+extern "C" int *__tf6EnvObj_0010E5D8()
+{
+    if (__ti6EnvObj == 0)
+    {
+        __rtti_user(&__ti6EnvObj, "6EnvObj");
+    }
+    return &__ti6EnvObj;
+}

@@ -428,3 +428,17 @@ void func_0011F7A8(void *arg0Void, f32 fparg0)
     *(f32 *)(*(char **)(arg0 + 0x4C) + 0x38) = f12;
 }
 #endif
+
+// Type descriptor functions that the compiler emitted again in other source files. The names without an address
+// (__tf6EnvObj and the others) are the copies that the classes in src/rtti match.
+extern int __ti6EnvObj;
+extern "C" void __rtti_user(int *, const char *); // 0x0022D010
+
+extern "C" int *__tf6EnvObj_0011D600()
+{
+    if (__ti6EnvObj == 0)
+    {
+        __rtti_user(&__ti6EnvObj, "6EnvObj");
+    }
+    return &__ti6EnvObj;
+}
