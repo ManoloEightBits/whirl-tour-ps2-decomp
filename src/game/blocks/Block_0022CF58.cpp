@@ -9,11 +9,24 @@ void type_info_dtor();                              // 0x0022CF58
 int type_info_equal();                              // 0x0022CF88
 int type_info_equal(int, int);                      // 0x0022CF88
 void func_0022B308();                               // 0x0022B308
+int *func_0022D5E8();                               // 0x0022D5E8
+extern "C" int *__tf16__user_type_info();            // 0x0022D408
+extern "C" int *__tf19__pointer_type_info();         // 0x0022E338
 int strcmp(const char *, const char *);             // 0x002317B4
 extern "C" void __builtin_delete(void *);
 
 extern char _vt$17__class_type_info[];
-extern char __tf19__pointer_type_info[];
+extern char _vt$19__builtin_type_info[];
+extern int __ti17__class_type_info;
+extern int __ti14__si_type_info;
+extern int __ti16__user_type_info;
+extern int __ti17__array_type_info;
+extern int __ti16__ptmd_type_info;
+extern int __ti16__ptmf_type_info;
+extern int __ti16__func_type_info;
+extern int __ti19__builtin_type_info;
+extern int __ti16__attr_type_info;
+extern int __ti19__pointer_type_info;
 extern char data_002AE370[];
 extern char data_002AE490[];
 extern char data_002AE4A8[];
@@ -85,11 +98,41 @@ void *func_0022D2D0(void *arg0, int arg1, int arg2, int arg3)
     return arg0;
 }
 
+extern "C" int *__tf17__class_type_info()
+{
+    if (__ti17__class_type_info == 0)
+    {
+        __tf16__user_type_info();
+        func_0022CFF0(&__ti17__class_type_info, (int)"17__class_type_info", (int)&__ti16__user_type_info);
+    }
+    return &__ti17__class_type_info;
+}
+
 void class_type_info_dtor() { type_info_dtor(); }
+
+extern "C" int *__tf14__si_type_info()
+{
+    if (__ti14__si_type_info == 0)
+    {
+        __tf16__user_type_info();
+        func_0022CFF0(&__ti14__si_type_info, (int)"14__si_type_info", (int)&__ti16__user_type_info);
+    }
+    return &__ti14__si_type_info;
+}
 
 void si_type_info_dtor() { type_info_dtor(); }
 
 void *user_type_info_ctor(int *a, int b) { a[0] = b; a[1] = (int)data_002AE4C0; return a; }
+
+extern "C" int *__tf16__user_type_info()
+{
+    if (__ti16__user_type_info == 0)
+    {
+        func_0022D5E8();
+        func_0022CFF0(&__ti16__user_type_info, (int)"16__user_type_info", (int)&data_002B1010);
+    }
+    return &__ti16__user_type_info;
+}
 
 void user_type_info_dtor() { type_info_dtor(); }
 
@@ -156,7 +199,7 @@ int func_0022DB18(u8 *arg0)
     if (arg0 != 0)
     {
         u8 *vt = *(u8 **)(arg0 + 4);
-        typedef int (*DynFn)(int, void *, int, void *, int *(*)(), void *);
+        typedef int (*DynFn)(int, int *(*)(), int, void *, int *(*)(), void *);
         v0 = ((DynFn)func_0022DC30)(*(int *)(vt + 4), __tf19__pointer_type_info, 1, arg0 + *(s16 *)vt, func_0022D5E8, arg0);
     }
     return v0 != 0;
@@ -224,16 +267,125 @@ void func_0022DC30(UnkVirt22DC30 *(*arg0)(), int (*arg1)(), int arg2, int arg3, 
     arg0()->Slot1(arg1(), arg2, arg3, arg4(), arg5);
 }
 
+// Type descriptors of the built-in types, made the first time they are asked for. `throw()` on the
+// placement new is what makes the compiler test the address before it runs the constructor.
+inline void *operator new(unsigned int, void *p) throw() { return p; }
+
+struct UnkBuiltinTypeInfo22DCE0
+{
+    const char *mName00;
+    void *mVtbl04;
+
+    UnkBuiltinTypeInfo22DCE0(const char *name) : mName00(name) { mVtbl04 = _vt$19__builtin_type_info; }
+};
+
+#define BUILTIN_TYPE_INFO(code)                                 \
+    extern UnkBuiltinTypeInfo22DCE0 __ti##code;                 \
+    extern "C" void *__tf##code()                               \
+    {                                                           \
+        if (__ti##code.mName00 == 0)                            \
+            new (&__ti##code) UnkBuiltinTypeInfo22DCE0(#code);  \
+        return &__ti##code;                                     \
+    }
+
+BUILTIN_TYPE_INFO(v)   // 0x0022DCE0 void
+BUILTIN_TYPE_INFO(x)   // 0x0022DD18 long long
+BUILTIN_TYPE_INFO(l)   // 0x0022DD50 long
+BUILTIN_TYPE_INFO(i)   // 0x0022DD88 int
+BUILTIN_TYPE_INFO(s)   // 0x0022DDC0 short
+BUILTIN_TYPE_INFO(b)   // 0x0022DDF8 bool
+BUILTIN_TYPE_INFO(c)   // 0x0022DE30 char
+BUILTIN_TYPE_INFO(w)   // 0x0022DE68 wchar_t
+BUILTIN_TYPE_INFO(r)   // 0x0022DEA0 long double
+BUILTIN_TYPE_INFO(d)   // 0x0022DED8 double
+BUILTIN_TYPE_INFO(f)   // 0x0022DF10 float
+BUILTIN_TYPE_INFO(Ui)  // 0x0022DF48 unsigned int
+BUILTIN_TYPE_INFO(Ul)  // 0x0022DF80 unsigned long
+BUILTIN_TYPE_INFO(Ux)  // 0x0022DFB8 unsigned long long
+BUILTIN_TYPE_INFO(Us)  // 0x0022DFF0 unsigned short
+BUILTIN_TYPE_INFO(Uc)  // 0x0022E028 unsigned char
+BUILTIN_TYPE_INFO(Sc)  // 0x0022E060 signed char
+
+extern "C" int *__tf17__array_type_info()
+{
+    if (__ti17__array_type_info == 0)
+    {
+        func_0022D5E8();
+        func_0022CFF0(&__ti17__array_type_info, (int)"17__array_type_info", (int)&data_002B1010);
+    }
+    return &__ti17__array_type_info;
+}
+
 void array_type_info_dtor() { type_info_dtor(); }
+
+extern "C" int *__tf16__ptmd_type_info()
+{
+    if (__ti16__ptmd_type_info == 0)
+    {
+        func_0022D5E8();
+        func_0022CFF0(&__ti16__ptmd_type_info, (int)"16__ptmd_type_info", (int)&data_002B1010);
+    }
+    return &__ti16__ptmd_type_info;
+}
 
 void ptmd_type_info_dtor() { type_info_dtor(); }
 
+extern "C" int *__tf16__ptmf_type_info()
+{
+    if (__ti16__ptmf_type_info == 0)
+    {
+        func_0022D5E8();
+        func_0022CFF0(&__ti16__ptmf_type_info, (int)"16__ptmf_type_info", (int)&data_002B1010);
+    }
+    return &__ti16__ptmf_type_info;
+}
+
 void ptmf_type_info_dtor() { type_info_dtor(); }
+
+extern "C" int *__tf16__func_type_info()
+{
+    if (__ti16__func_type_info == 0)
+    {
+        func_0022D5E8();
+        func_0022CFF0(&__ti16__func_type_info, (int)"16__func_type_info", (int)&data_002B1010);
+    }
+    return &__ti16__func_type_info;
+}
 
 void func_type_info_dtor() { type_info_dtor(); }
 
+extern "C" int *__tf19__builtin_type_info()
+{
+    if (__ti19__builtin_type_info == 0)
+    {
+        func_0022D5E8();
+        func_0022CFF0(&__ti19__builtin_type_info, (int)"19__builtin_type_info", (int)&data_002B1010);
+    }
+    return &__ti19__builtin_type_info;
+}
+
 void builtin_type_info_dtor() { type_info_dtor(); }
 
+extern "C" int *__tf16__attr_type_info()
+{
+    if (__ti16__attr_type_info == 0)
+    {
+        func_0022D5E8();
+        func_0022CFF0(&__ti16__attr_type_info, (int)"16__attr_type_info", (int)&data_002B1010);
+    }
+    return &__ti16__attr_type_info;
+}
+
 void attr_type_info_dtor() { type_info_dtor(); }
+
+extern "C" int *__tf19__pointer_type_info()
+{
+    if (__ti19__pointer_type_info == 0)
+    {
+        func_0022D5E8();
+        func_0022CFF0(&__ti19__pointer_type_info, (int)"19__pointer_type_info", (int)&data_002B1010);
+    }
+    return &__ti19__pointer_type_info;
+}
 
 void pointer_type_info_dtor() { type_info_dtor(); }
