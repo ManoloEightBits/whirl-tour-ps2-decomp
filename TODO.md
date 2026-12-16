@@ -124,8 +124,6 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
       `0x0022B458` (5 of 36 words), `0x0024BFC0` (5 of 9), `0x0024C728` (7 of 19), `0x002544A8` and `0x00254528`.
     - The C++ support library (`Block_0022ABF0.cpp`, `Block_0022CF58.cpp`) is the only part with exceptions on. Left
       there: `0x0022D060`, `0x0022D0F8`, `0x0022D360`, `0x0022D650`.
-    - Five blocks (`0x00230000`, `0x00234000`, `0x00238000`, `0x00244000`, `0x00250000`) do not compile with
-      `-D NON_MATCHING`: stale duplicates of functions that match further down, and missing declarations.
     - Runtime origin boundaries (approx.): libgcc/C++ EH/RTTI `0x00228F30..0x0022E3A8`; libc core
       `0x0022E408..0x00238000`; libc/syscalls `0x00238000..0x0023A500`; Sony SDK (TTY, DECI2, CD,
       threads) `0x0023A510..0x00244F30`; libm `0x00244F30..0x0024B000`; libmpeg `0x0024B000..0x00256267`.
