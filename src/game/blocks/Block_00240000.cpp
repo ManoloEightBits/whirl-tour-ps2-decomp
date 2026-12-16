@@ -391,3 +391,16 @@ s64 func_00241F30(double x)
     return func_00241F90(x);
 }
 
+extern "C" void func_00243650();
+extern "C" int func_002399B0(int);
+extern "C" void func_00239860(int, void *);
+void func_0023B300(int);
+int func_0023B970(void *, int, int);
+extern int data_0027E318;
+extern int data_0027E32C;
+extern int data_0027E348;
+extern int data_002B8C50;
+extern char data_002B8C58[];
+extern char data_002AF970[];
+extern char data_002AF998[];
+

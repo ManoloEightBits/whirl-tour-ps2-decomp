@@ -856,3 +856,4 @@ Bigint238BB8 *func_00238BB8(int ptr, double _d, int *e, int *bits)
     return b;
 }
 #endif
+

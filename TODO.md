@@ -3,17 +3,17 @@
 What to do next. Current progress lives in `README.md` (`tools/progress.py --write`), per-block
 coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and `git log`.
 
-## Snapshot (2026-12-14)
+## Snapshot (2026-12-15)
 
-- **`.text` matched:** 312,796 / 1,401,448 B (**22.319%**, relink SHA-1 match, 3,764 linked).
-  - Without runtime (`0x100000..0x228F2F`): 307,516 / 1,216,304 B (**25.283%**).
-  - Game (`0x100000..0x1C62CF`): 213,464 / 811,728 B (**26.297%**).
-  - Physics (`0x1C62D0..0x228F2F`): 94,052 / 404,576 B (**23.247%**).
-  - Runtime (`0x228F30..0x256267`): 5,280 / 185,144 B (**2.852%**).
-- **Functions (`verify.py`):** **3,883 / ~7,125 (54.498%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 83 `Block_*.cpp` files in `src/game/`; **474** `#ifdef NON_MATCHING` occurrences.
-- **Current `m2c_sweep.py` leftovers (2,963 unmatched functions):**
-  - `match` 24 (1,384 B), `regs` 18 (2,088 B), `diff` 1,462 (271 @ 0.90–1.00, 548 @ 0.75–0.90, 548 @ 0.50–0.75), `cc-error` 573, `m2c-error` 52, `asm` 834.
+- **`.text` matched:** 350,452 / 1,401,448 B (**25.006%**, relink SHA-1 match, 4,077 linked).
+  - Without runtime (`0x100000..0x228F2F`): 329,592 / 1,216,304 B (**27.098%**).
+  - Game (`0x100000..0x1C62CF`): 227,188 / 811,728 B (**27.988%**).
+  - Physics (`0x1C62D0..0x228F2F`): 102,404 / 404,576 B (**25.311%**).
+  - Runtime (`0x228F30..0x256267`): 20,860 / 185,144 B (**11.267%**).
+- **Functions (`verify.py`):** **4,199 / ~7,125 (58.933%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 83 `Block_*.cpp` files in `src/game/`; **487** `#ifdef NON_MATCHING` occurrences.
+- **Current `m2c_sweep.py` leftovers (2,633 unmatched functions):**
+  - `match` 34 (2,360 B), `regs` 33 (2,648 B), `diff` 1,324 (285 @ 0.90–1.00, 546 @ 0.75–0.90, 411 @ 0.50–0.75), `cc-error` 388, `m2c-error` 27, `asm` 827.
 
 ## Open decisions
 

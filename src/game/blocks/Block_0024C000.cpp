@@ -336,3 +336,73 @@ void MpegErrorFmt24C850(const char *fmt, int arg)
     sprintf(buf, fmt, arg);
     MpegError24C880(buf);
 }
+
+extern "C" void func_0024C840(const char *, int *);
+
+void MpegError24C880(const char *arg0, int *arg1) {
+    int sp0[2];
+    int *var_a1 = arg1;
+    if (data_0027FF54 != 0) {
+        int *temp_v0 = (int *)((int *)data_0027FF54)[0x40 / 4];
+        if (temp_v0 != 0) {
+            var_a1 = sp0;
+            if (temp_v0[0xC / 4] != 0) {
+                sp0[1] = (int)arg0;
+                sp0[0] = 0;
+                func_0024BFE8((int)data_0027FF54, var_a1);
+                return;
+            }
+        }
+    }
+    func_0024C840(arg0, var_a1);
+}
+
+int func_0024C470(UnkObj24C620 *, int, int);
+extern "C" void func_0024C850(const char *, int);
+extern "C" u32 func_00250A10();
+extern int data_00280830;
+extern int data_00280800;
+extern char data_002B0498[];
+
+int func_0024C1C0(UnkObj24C620 *arg0) {
+    u32 var_s5 = 1;
+    int var_s4 = 0;
+    int *temp_s0 = (int *)arg0->mSub40;
+    int temp_a1 = temp_s0[0xD8 / 4];
+    temp_s0[0] = 0;
+    if (temp_a1 & 0x3F) {
+        func_0024C850(data_002B0498, temp_a1);
+        return -1;
+    }
+    data_00280800 = 0;
+    do {
+        if (var_s4 != -1) {
+            do {
+                var_s5 = func_00250A10();
+            } while (var_s5 != 0 && data_0028012C != temp_s0[0xD4 / 4] && data_00280830 != 0);
+        }
+        switch (var_s5) {
+        case 0:
+            func_0024C620(arg0);
+            temp_s0[0] = 1;
+            break;
+        case 1:
+            temp_s0[0xA8 / 4] = 0;
+            temp_s0[0xA4 / 4] = 0;
+            temp_s0[0xA0 / 4] = 0;
+            var_s4 = func_0024C470(arg0, 0, temp_s0[0x94 / 4]);
+            temp_s0[0xA0 / 4] += 1;
+            break;
+        case 2:
+            var_s4 = func_0024C470(arg0, temp_s0[0xA4 / 4], temp_s0[0x98 / 4]);
+            temp_s0[0xA4 / 4] += 1;
+            break;
+        case 3:
+        case 4:
+            var_s4 = func_0024C470(arg0, temp_s0[0xA8 / 4], temp_s0[0x9C / 4]);
+            temp_s0[0xA8 / 4] += 1;
+            break;
+        }
+    } while (data_00280800 == 0);
+    return 1;
+}

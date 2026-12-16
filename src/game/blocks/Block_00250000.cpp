@@ -836,7 +836,7 @@ int func_00253A50(int arg0, int arg1, const UnkPacked253A50 *arg2)
 }
 
 #ifdef NON_MATCHING
-// 0x00252E90: 38 of 46 words differ
+// 0x00252E90: still differs from the game.
 int func_00252E90(int arg0, int arg1)
 {
     int *p = &data_002BAF90[arg0][arg1].mField10;
@@ -972,3 +972,16 @@ void func_00251FE8(int arg0, int arg1) {
     while ((*(volatile unsigned int *)0x1000B000 >> 8) & 1) {}
     while (*(volatile int *)0x10002010 < 0) {}
 }
+
+int func_00252848(int arg0) {
+    int r = ((int (*)(int, int))func_00252740)(arg0, 1);
+    func_00252760(arg0, 1);
+    return r;
+}
+
+extern "C" void *memset(void *, int, u32);
+extern int data_00280964;
+extern char data_002B0988[];
+extern char data_002B09B8[];
+extern char data_002BB080[];
+

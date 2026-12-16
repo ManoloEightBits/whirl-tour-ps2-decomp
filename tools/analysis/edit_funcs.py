@@ -30,15 +30,17 @@ import sys
 
 
 def find_func(src, name, path):
-    m = re.search(r'(?m)^[A-Za-z_][^\n;]*?(?<![\w:])%s\(([^;{]*)\)[^\n;{]*\n\{\n' % re.escape(name), src)
+    m = re.search(r'(?m)^[A-Za-z_][^\n;]*?(?<![\w:])%s\(([^;{]*)\)[^\n;{]*[ \t]*\n?\{\n' % re.escape(name), src)
     if not m:
         # a definition written on one line: `void f(T *p) { delete p; }`
-        one = re.search(r'(?m)^[A-Za-z_][^\n;]*?(?<![\w:])%s\([^;{\n]*\)[^\n;{]*\{[^\n]*\}[ \t]*\n' % re.escape(name), src)
+        one = re.search(r'(?m)^[A-Za-z_][^\n;]*?(?<![\w:])%s\([^;{\n]*\)[^\n;{]*\{[^\n]*\}[ \t]*(?:\n|\Z)' % re.escape(name), src)
         if one:
             return one.start(), one.end()
         raise SystemExit('%s: no definition of %s' % (path, name))
-    end = src.index('\n}\n', m.end() - 2) + 3
-    return m.start(), end
+    end_m = re.search(r'(?m)^\}[ \t]*(?:\n|\Z)', src[m.end():])
+    if not end_m:
+        raise SystemExit('%s: unterminated definition of %s' % (path, name))
+    return m.start(), m.end() + end_m.end()
 
 
 def apply(src, spec, path):

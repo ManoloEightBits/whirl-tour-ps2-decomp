@@ -366,3 +366,21 @@ extern "C" unsigned int strlen(const char *); // 0x00231A0C
 
 void func_0022C3F8(void *); // 0x0022C3F8
 
+extern char data_0022E740[];
+
+void func_0022E760(char *arg0) {
+    UnkFile22E598 *temp_s1 = (UnkFile22E598 *)(arg0 + 0x1E4);
+    *(char **)(arg0 + 0x3C) = data_0022E740;
+    *(int *)(arg0 + 0x38) = 1;
+    func_0022E598(temp_s1, 4, 0, (int)arg0);
+    func_0022E598((UnkFile22E598 *)(arg0 + 0x23C), 9, 1, (int)arg0);
+    func_0022E598((UnkFile22E598 *)(arg0 + 0x294), 0xA, 2, (int)arg0);
+    *(UnkFile22E598 **)(arg0 + 0x1E0) = temp_s1;
+    *(int *)(arg0 + 0x1DC) = 3;
+    *(int *)(arg0 + 0x1D8) = 0;
+}
+
+extern void *data_0027CE20[];
+extern char data_002AE5A0[];
+extern char data_002AE668[];
+

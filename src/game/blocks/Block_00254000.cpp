@@ -263,3 +263,61 @@ extern char data_002B0B40[];
 extern u8 data_002809F3;
 extern char data_002B0B28[];
 
+#ifdef NON_MATCHING
+// 0x00254528: still differs from the game.
+u8 func_00254528() {
+    struct { u32 a; u8 b; } s;
+    u8 var_s0;
+    if (func_00254300() != 0) {
+        var_s0 = data_002809F6;
+    } else {
+        func_00239A10(&s.a);
+        if (!((s.a >> 0xD) & 7)) {
+            var_s0 = 0;
+        } else {
+            func_00239C70(&s.b, 1, 1);
+            var_s0 = (s.b >> 4) & 1;
+            printf(data_002B0B40, var_s0);
+        }
+    }
+    return var_s0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x002544A8: still differs from the game.
+u32 func_002544A8() {
+    struct { u32 a; u8 b; } s;
+    u8 var_s0;
+    if (func_00254300() != 0) {
+        var_s0 = data_002809F3;
+    } else {
+        func_00239A10(&s.a);
+        if (!((s.a >> 0xD) & 7)) {
+            var_s0 = 0;
+        } else {
+            func_00239C70(&s.b, 1, 1);
+            var_s0 = (u8)(s.b >> 6);
+            printf(data_002B0B28, (u32)var_s0);
+        }
+    }
+    return (u32)var_s0;
+}
+#endif
+
+extern "C" int func_00239850();
+void func_0023B300(int);
+extern "C" void func_0023BD70(void *, int);
+extern "C" void func_0023BE08(void *, int, void *, void *, int, int, void *);
+void func_0023C220(void *);
+extern char data_00254180[];
+extern char data_002BC5C0[];
+
+void func_00254118() {
+    int sp0[8];
+    int sp20[20];
+    func_0023B300(0);
+    func_0023BD70(sp0, func_00239850());
+    func_0023BE08(sp20, 0x80000704, data_00254180, data_002BC5C0, 0, 0, sp0);
+    func_0023C220(sp0);
+}

@@ -400,6 +400,10 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   has `991111-01` `-fno-exceptions` `frame.c` at `0x0022BFE8..0x0022CF57` followed by `991111-01`
   without `-fno-exceptions`), so when a block mixes both, split the
   functions into a separate TU/file and assign its compiler in `tools/verify.py` (`tool_dir_for`).
+- **PS2 hardware registers & `libmpeg` callbacks (`991111-01`).** MMIO registers (`0x10002010`, `0x1000B000`,
+  etc.) need `volatile`: polling bit 8 in `func_00251FE8` emits `srl` + `andi 1` with
+  `while ((*(volatile unsigned int *)0x1000B000 >> 8) & 1) {}`. Callback data passed to `func_0024BFE8`
+  is a 24-byte (`int[6]`) stack struct, which yields a `-0x30` frame instead of `-0x20`.
 - **Symbols.** When a function's declaration differs from its symbol (a `__FPv` placeholder against the real
   signature), keep both names in `config/symbols.txt`; a caller declared with the old one is otherwise kept as
   assembly by `rebuild.py` ("has no address in config/symbols.txt").

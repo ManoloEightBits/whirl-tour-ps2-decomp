@@ -704,3 +704,57 @@ int func_0024ABD0(int arg0, int arg1, const char *arg2) {
     }
     return r;
 }
+
+int func_00249890(int arg0, int arg1, const char *arg2, int arg3) {
+    int r;
+    if (func_002399B0(data_0027FE84) < 0) {
+        return -0xC8;
+    }
+    if (data_002B8F00[9] == 0) {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    if (arg2 == 0 || *arg2 == 0) {
+        SignalSema(data_0027FE84);
+        return -0xD2;
+    }
+    strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
+    *(int *)(data_002B8FB0 + 0) = arg0;
+    *(int *)(data_002B8FB0 + 8) = arg3;
+    *(int *)(data_002B8FB0 + 4) = arg1;
+    data_002B8FB0[0x413] = 0;
+    r = func_0023BB40(data_002B8F00, 2, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
+    if (r == 0) {
+        data_0027FE80 = 2;
+    } else {
+        SignalSema(data_0027FE84);
+    }
+    return r;
+}
+
+int func_0024A5E8(int arg0, int arg1, const char *arg2) {
+    int r;
+    if (func_002399B0(data_0027FE84) < 0) {
+        return -0xC8;
+    }
+    if (data_002B8F00[9] == 0) {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    if (arg2 == 0 || *arg2 == 0) {
+        SignalSema(data_0027FE84);
+        return -0xD2;
+    }
+    strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
+    *(int *)(data_002B8FB0 + 0) = arg0;
+    *(int *)(data_002B8FB0 + 4) = arg1;
+    data_002B8FB0[0x413] = 0;
+    *(int *)(data_002B8FB0 + 8) = 0;
+    r = func_0023BB40(data_002B8F00, 0xF, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
+    if (r == 0) {
+        data_0027FE80 = 0xF;
+    } else {
+        SignalSema(data_0027FE84);
+    }
+    return r;
+}
