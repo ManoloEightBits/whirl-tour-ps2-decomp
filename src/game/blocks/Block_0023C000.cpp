@@ -203,3 +203,25 @@ struct SemaParam23E110
     void *option;
 };
 
+extern int data_0027E2DC;
+
+void func_0023C778() {
+    int sp[6];
+    if (data_0027E2D4 == -1) {
+        sp[5] = 0;
+        sp[2] = 1;
+        sp[1] = 1;
+        data_0027E2D4 = func_00239960(&sp[0]);
+    }
+}
+
+void func_0023C260() {
+    int sp[6];
+    if (data_0027E2D8 == -1) {
+        sp[5] = 0;
+        sp[2] = 1;
+        sp[1] = 1;
+        data_0027E2D8 = func_00239960(&sp[0]);
+        data_0027E2DC = func_00239960(&sp[0]);
+    }
+}

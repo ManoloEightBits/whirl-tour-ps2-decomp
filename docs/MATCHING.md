@@ -404,6 +404,12 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   etc.) need `volatile`: polling bit 8 in `func_00251FE8` emits `srl` + `andi 1` with
   `while ((*(volatile unsigned int *)0x1000B000 >> 8) & 1) {}`. Callback data passed to `func_0024BFE8`
   is a 24-byte (`int[6]`) stack struct, which yields a `-0x30` frame instead of `-0x20`.
+- **Stack structs passed by address (semaphore params and the like).** Write the slots as one `int sp[N]` and pass
+  `&sp[0]`; the frame is `N` rounded up with the saved registers (`int sp[6]` -> `-0x40` with `$s0`, `int sp[16]` ->
+  `-0x50`), where six separate scalars give a bigger one. The order of the stores in the source can be the reverse of
+  m2c's: `sp[5] = 0; sp[2] = 1; sp[1] = 1;` matched `0x0023C778` / `0x0023C260`, and `sp[1]; sp[2]; sp[9]; sp[10]`
+  matched `0x00240B48`, where m2c's order did not. `m2c_sweep.py` retries the array form on its own (note
+  `stack as s32 sp[N]`); vary N and the store order by hand from there.
 - **Symbols.** When a function's declaration differs from its symbol (a `__FPv` placeholder against the real
   signature), keep both names in `config/symbols.txt`; a caller declared with the old one is otherwise kept as
   assembly by `rebuild.py` ("has no address in config/symbols.txt").

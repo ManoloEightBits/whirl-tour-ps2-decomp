@@ -404,3 +404,15 @@ extern char data_002B8C58[];
 extern char data_002AF970[];
 extern char data_002AF998[];
 
+extern int data_0027E2F0;
+extern int data_0027E2F4;
+
+void func_00240B48() {
+    int sp[16];
+    sp[1] = 1;
+    sp[2] = 1;
+    sp[9] = 1;
+    sp[10] = 1;
+    data_0027E2F0 = func_00239960(&sp[0]);
+    data_0027E2F4 = func_00239960(&sp[8]);
+}

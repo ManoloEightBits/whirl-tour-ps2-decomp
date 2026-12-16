@@ -181,6 +181,28 @@ def fix_draft(draft, err, stderr):
     return None, None
 
 
+SP_DECL = re.compile(r'(?m)^[ \t]+(?:M2C_UNK|s32|u32|s16|u16|s8|u8) sp[0-9A-F]+;\n')
+SP_NAME = re.compile(r'\bsp([0-9A-F]+)\b')
+
+
+def frame_size(words):
+    """Stack frame of a function whose first instruction is `addiu $sp, $sp, -N`, else None."""
+    if words and (words[0] >> 16) == 0x27BD and words[0] & 0x8000:
+        return 0x10000 - (words[0] & 0xFFFF)
+    return None
+
+
+def stack_array(draft, k):
+    """The draft with m2c's separate stack slots (`sp0`, `sp4`, `spC`...) as one `s32 sp[k]` array.
+
+    Several scalars and one array give different frame sizes in GCC 2.95; the original often had a
+    struct or array, so this is the first thing to try when only the frame size differs."""
+    if not SP_NAME.search(draft) or re.search(r'\bsp\[', draft):
+        return None
+    body = SP_NAME.sub(lambda m: 'sp[%d]' % (int(m.group(1), 16) // 4), SP_DECL.sub('', draft))
+    return re.sub(r'(?m)^\{\n', lambda m: '{\n    s32 sp[%d];\n' % k, body, count=1)
+
+
 class Sweep:
     def __init__(self, args):
         _, self.text, _ = itu.load_binary()
@@ -330,6 +352,24 @@ class Sweep:
             row.update(status='cc-error', note=err)
             return row
         status, score, ndiff = self.compare(addr, ours, relocs, game)
+        want, have = frame_size(game), frame_size(ours)
+        if status == 'diff' and want and have and want != have and SP_NAME.search(draft):
+            # only the frame differs at the first instruction: retry with the slots as one array
+            base = max(int(h, 16) // 4 for h in SP_NAME.findall(draft)) + 1
+            for k in dict.fromkeys([base + (want - have) // 4, base + (want - have) // 4 + 1,
+                                    base + (want - have) // 4 - 1]):
+                alt = stack_array(draft, max(k, base))
+                if alt is None:
+                    break
+                o2, r2, _, _ = self.compile(addr, alt)
+                if o2 is None:
+                    continue
+                s2, sc2, nd2 = self.compare(addr, o2, r2, game)
+                if (STATUS_ORDER.index(s2), -sc2) < (STATUS_ORDER.index(status), -score):
+                    (OUT / 'drafts' / ('%08X.c' % addr)).write_text(alt)
+                    status, score, ndiff, ours = s2, sc2, nd2, o2
+                    row['note'] = '; '.join(filter(None, [row['note'], 'stack as s32 sp[%d]' % max(k, base)]))
+                    break
         row.update(status=status, score='%.3f' % score, ndiff=ndiff, ours=len(ours))
         return row
 
