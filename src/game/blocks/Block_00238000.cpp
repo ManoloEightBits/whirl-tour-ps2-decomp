@@ -435,7 +435,16 @@ done:
 
 struct UnkList23BF70
 {
-    char pad00[0x28];
+    int mField00;
+    void *mSend04;
+    int mSendCount08;
+    int mField0C;
+    int mField10;
+    void *mReceive14;
+    int mReceiveCount18;
+    void *mReceive1C;
+    int mReceiveCount20;
+    int mField24;
     UnkNode23BED8 *mHead28;
 };
 extern UnkList23BF70 data_002B6940;
@@ -1093,4 +1102,53 @@ void func_0023AB38(double value)
         func_0023B268("e+%d", exponent);
     else
         func_0023B268("e%d", exponent);
+}
+
+extern int data_0027E248;
+extern char data_002B5140[];
+extern char data_002B5940[];
+extern char data_002B6140[];
+extern "C" void func_00241170(); // 0x00241170
+void func_00241458(int, int, int); // 0x00241458
+extern "C" int func_00239D70(u32); // 0x00239D70
+extern "C" void func_00239D60(u32, int); // 0x00239D60
+int func_00241128(int); // 0x00241128
+struct UnkReq23B600;
+void func_0023B600(UnkReq23B600 *); // 0x0023B600
+
+void func_0023B300(int)
+{
+    func_00240AE8();
+    if (data_0027E248 != 0)
+    {
+        func_00240B30();
+        return;
+    }
+    data_0027E248 = 1;
+    func_00240B30();
+    func_00241170();
+    func_00240AE8();
+    data_002B6940.mSend04 = (void *)((u32)data_002B5140 | 0x20000000);
+    data_002B6940.mSendCount08 = 0x20;
+    data_002B6940.mField0C = 0;
+    data_002B6940.mField10 = 0;
+    data_002B6940.mReceive14 = (void *)((u32)data_002B5940 | 0x20000000);
+    data_002B6940.mReceiveCount18 = 0x20;
+    data_002B6940.mReceive1C = (void *)((u32)data_002B6140 | 0x20000000);
+    data_002B6940.mReceiveCount20 = 0x20;
+    data_002B6940.mField24 = 0;
+    data_002B6940.mField00 = 1;
+    func_00241458(0x80000008, (int)func_0023B600, (int)&data_002B6940);
+    func_00241458(0x80000009, (int)func_0023B8C0, (int)&data_002B6940);
+    func_00241458(0x8000000A, (int)func_0023BAB0, (int)&data_002B6940);
+    func_00241458(0x8000000C, (int)func_0023B6B8, (int)&data_002B6940);
+    func_00240B30();
+    if (func_00239D70(0x80000002) != 0)
+        return;
+    int *packet = (int *)&data_002B5140[0x40];
+    packet[0xC / 4] = 1;
+    func_002415E8(0x80000002, (UnkSlot23B718 *)packet, 0x10, 0, 0, 0);
+    while (func_00241128(0) == 0)
+        ;
+    func_00239D60(0x80000002, 1);
 }

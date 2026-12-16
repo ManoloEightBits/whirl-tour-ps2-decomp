@@ -144,7 +144,7 @@ int func_0024BF08(UnkObj24BED8 *arg0)
     return arg0->mSub40->mField04 == 0;
 }
 
-int func_0024BF58()
+int func_0024BF58(void *)
 {
     UnkObj24BF58 *a = data_0027FF80;
     if (a != 0)

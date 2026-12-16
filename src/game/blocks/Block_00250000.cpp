@@ -192,7 +192,17 @@ int func_00253E78(int arg0)
     return old;
 }
 
-struct UnkObj251B40 { char pad00[0x40]; char *mSub40; };
+struct UnkObj251B40
+{
+    char pad00[0x10];
+    s64 mField10;
+    s64 mField18;
+    s64 mField20;
+    s64 mField28;
+    s64 mField30;
+    s64 mField38;
+    char *mSub40;
+};
 extern UnkObj251B40 *data_0027FF54;
 extern int data_00280084;
 extern int data_00280800;
@@ -1107,5 +1117,115 @@ void func_0024FF80(int *arg0, int *arg1, int *arg2, int arg3, int arg4, int arg5
         func_00250100(&arg0[arg3 * 2], arg1, arg6, arg7, arg8, arg9, 0);
         arg2[arg3 + 2] = func_002507D0(1);
         func_00250100(&arg0[arg3 * 2 + 4], arg1, arg6, arg7, arg8, arg9, 0);
+    }
+}
+
+struct UnkImg251950
+{
+    char pad00[0x10];
+    int mField10;
+    char pad14[0x14];
+    int mField28;
+    char pad2C[0x18];
+    int mField44;
+    int mField48;
+    int mField4C;
+    int mField50;
+    int mField54;
+    int mField58;
+    int mField5C;
+    int mField60;
+};
+
+struct UnkSub251D10
+{
+    char pad00[0x80];
+    int mField80;
+    char pad84[0x04];
+    s64 mField88;
+    char pad90[0x20];
+    int mFieldB0;
+    int mFieldB4;
+    int mFieldB8;
+    int mFieldBC;
+    int mFieldC0;
+    int mFieldC4;
+    int mFieldC8;
+    int mFieldCC;
+    int mFieldD0;
+};
+
+extern u32 data_002808F8[16];
+extern "C" void func_00251B78(UnkImg251950 *, s64 *, s64 *, s64 *); // 0x00251B78
+void func_00251950(UnkImg251950 *); // 0x00251950
+extern "C" void func_002524B0(UnkImg251950 *); // 0x002524B0
+
+void func_00251D10(int arg0, int)
+{
+    UnkImg251950 *img = (UnkImg251950 *)arg0;
+    UnkSub251D10 *sub = (UnkSub251D10 *)data_0027FF54->mSub40;
+    func_00251B78(img, &data_0027FF54->mField10, &data_0027FF54->mField18, &data_0027FF54->mField20);
+    sub->mField80 = data_0027FF54->mField10;
+    sub->mField88 = data_002808F8[(int)(data_0027FF54->mField20 >> 5) & 0xF];
+    sub->mFieldCC = img->mField5C;
+    sub->mFieldD0 = img->mField60;
+    sub->mFieldB4 = img->mField44;
+    sub->mFieldB8 = img->mField48;
+    sub->mFieldBC = img->mField4C;
+    sub->mFieldC0 = img->mField50;
+    sub->mFieldC4 = img->mField54;
+    sub->mFieldC8 = img->mField58;
+    if (func_002518B0((int *)img) != 0 && img->mField28 == 1)
+    {
+        if (sub->mFieldB0 != 0)
+            func_002524B0(img);
+        else
+            func_00251950(img);
+        func_00251B40();
+    }
+}
+
+void func_00251E28(int arg0, int arg1, int)
+{
+    UnkImg251950 *img = (UnkImg251950 *)arg0;
+    UnkImg251950 *other = (UnkImg251950 *)arg1;
+    UnkSub251D10 *sub = (UnkSub251D10 *)data_0027FF54->mSub40;
+    UnkImg251950 *first;
+    UnkImg251950 *second;
+    int flag = 0;
+    if (data_0028012C == 2)
+    {
+        first = img;
+        second = other;
+        flag = 0x40;
+    }
+    else
+    {
+        first = other;
+        second = img;
+    }
+    func_00251B78(first, &data_0027FF54->mField10, &data_0027FF54->mField18, &data_0027FF54->mField20);
+    sub->mField80 = data_0027FF54->mField10;
+    sub->mField88 = 1;
+    func_00251B78(second, &data_0027FF54->mField28, &data_0027FF54->mField30, &data_0027FF54->mField38);
+    sub->mField80 = data_0027FF54->mField28;
+    sub->mField88 = 1;
+    data_0027FF54->mField20 |= flag;
+    data_0027FF54->mField38 |= flag;
+    sub->mFieldCC = first->mField5C;
+    sub->mFieldD0 = first->mField60;
+    sub->mFieldB4 = first->mField44;
+    sub->mFieldB8 = second->mField48;
+    sub->mFieldC0 = first->mField50;
+    sub->mFieldC4 = second->mField54;
+    if (func_002518B0((int *)img) != 0 && img->mField28 == 1 && other->mField28 == 1)
+    {
+        img->mField10 *= 2;
+        if (sub->mFieldB0 != 0)
+            func_002524B0(img);
+        else
+            func_00251950(img);
+        img->mField10 >>= 1;
+        func_00251B40();
     }
 }

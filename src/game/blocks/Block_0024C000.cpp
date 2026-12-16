@@ -47,8 +47,9 @@ struct UnkObj24C9B0
 };
 
 void func_0024BFE8(int, int *);         // 0x0024BFE8
-void func_0024C348();              // 0x0024C348
-void func_0024C4B0();              // 0x0024C4B0
+struct UnkObj24C620;
+int func_0024C348(UnkObj24C620 *, int, int); // 0x0024C348
+int func_0024C4B0(UnkObj24C620 *, int, int); // 0x0024C4B0
 extern int data_0028012C;
 
 struct UnkArgs24C038
@@ -137,18 +138,12 @@ int func_0024C1A8(UnkObj24C1A8 *arg0)
     return (arg0->mField00 + arg0->mField04) - arg0->mField08;
 }
 
-#ifdef NON_MATCHING
-// 0x0024C470: 2 of 15 words differ
-void func_0024C470()
+int func_0024C470(UnkObj24C620 *arg0, int arg1, int arg2)
 {
     if (data_0028012C != 3)
-    {
-        func_0024C4B0();
-        return;
-    }
-    func_0024C348();
+        return func_0024C4B0(arg0, arg1, arg2);
+    return func_0024C348(arg0, arg1, arg2);
 }
-#endif
 
 int func_0024C9B0(UnkObj24C9B0 *arg0, int arg1, int arg2)
 {
@@ -235,10 +230,28 @@ unsigned int func_0024C140(UnkWork24C140 *arg0, int size, unsigned int align)
     return 0;
 }
 
+struct UnkPred24E088
+{
+    char pad00[0x1C];
+};
+
 struct UnkBlock24C728
 {
-    int mField00[0x140 / 4];
+    int mField00;
+    int mField04;
+    char pad08[0x20];
+    void (*mForward28[4])(UnkPred24E088 *);
+    void (*mBackward38[4])(UnkPred24E088 *);
+    UnkPred24E088 mForwardArgs48[4];
+    UnkPred24E088 mBackwardArgsB8[4];
+    int mField128;
+    int mCount12C;
+    int mIntra130;
+    int pad134;
+    int mField138;
+    int mSkip13C;
 };
+
 struct UnkState24C728
 {
     UnkBlock24C728 mBlocks[2];
@@ -249,14 +262,15 @@ extern char *data_0027FF48;
 void func_0024EFE8(int); // 0x0024EFE8
 
 #ifdef NON_MATCHING
-// 0x0024C728: 8 of 19 words differ (global store scheduling on data_00280578)
+// 0x0024C728: 7 of 19 words differ (the first two stores come before the three sums); all 120 orders tried
 void func_0024C728()
 {
     func_0024EFE8(1);
-    data_00280578.mBlocks[0].mField00[0] = (int)data_0027FF48;
-    data_00280578.mBlocks[0].mField00[1] = (int)(data_0027FF48 + 0x1800);
-    data_00280578.mBlocks[1].mField00[0] = (int)(data_0027FF48 + 0x1B00);
-    data_00280578.mBlocks[1].mField00[1] = (int)(data_0027FF48 + 0x3300);
+    char *p = data_0027FF48;
+    data_00280578.mBlocks[0].mField04 = (int)(p + 0x1800);
+    data_00280578.mBlocks[0].mField00 = (int)p;
+    data_00280578.mBlocks[1].mField00 = (int)(p + 0x1B00);
+    data_00280578.mBlocks[1].mField04 = (int)(p + 0x3300);
     data_00280578.mIdx280 = 0;
 }
 #endif
@@ -301,7 +315,7 @@ int func_0024F900(int *arg0, int *arg1, int *arg2, int *arg3)
 {
     int ret = 1;
     data_002801BC = 1;
-    data_00280578.mBlocks[data_00280578.mIdx280].mField00[0x13C / 4] = 1;
+    data_00280578.mBlocks[data_00280578.mIdx280].mSkip13C = 1;
     if (data_002800FC == 2)
     {
         do {
@@ -363,7 +377,6 @@ void MpegError24C880(const char *arg0, int *arg1) {
     func_0024C840(arg0, var_a1);
 }
 
-int func_0024C470(UnkObj24C620 *, int, int);
 extern "C" void func_0024C850(const char *, int);
 extern "C" u32 func_00250A10();
 extern int data_00280830;
@@ -484,7 +497,8 @@ void func_00250270();             // 0x00250270
 extern "C" void func_00250240(int); // 0x00250240
 extern "C" void func_00250C08();  // 0x00250C08
 void func_0024CF58(int, int);     // 0x0024CF58
-extern "C" void func_0024CB28(UnkObj24C088 *); // 0x0024CB28
+struct UnkMpeg24BB60;
+void func_0024CB28(UnkMpeg24BB60 *); // 0x0024CB28
 extern int data_002800A0;
 extern int data_002800A4;
 extern int data_002800B0;
@@ -532,5 +546,252 @@ void func_0024C9D0()
         func_0024CF58(0x58000000, (int)&data_00280040);
     }
     func_00250C08();
-    func_0024CB28(data_0027FF54);
+    func_0024CB28((UnkMpeg24BB60 *)data_0027FF54);
+}
+
+extern int data_0027FF50;
+extern "C" void func_0024EF28(int, int, int); // 0x0024EF28
+extern "C" void func_0024EF88(int, int); // 0x0024EF88
+
+void func_0024E088(int arg0)
+{
+    if (data_00280578.mBlocks[arg0].mField138 != 0)
+    {
+        for (int i = 0; i < data_00280578.mBlocks[arg0].mCount12C; i++)
+        {
+            data_00280578.mBlocks[arg0].mForward28[i](&data_00280578.mBlocks[arg0].mForwardArgs48[i]);
+            data_00280578.mBlocks[arg0].mBackward38[i](&data_00280578.mBlocks[arg0].mBackwardArgsB8[i]);
+        }
+    }
+    if (data_00280578.mBlocks[arg0].mIntra130 != 0 && data_00280578.mBlocks[arg0].mSkip13C != 0)
+        MpegError24C880("intra && skip MB");
+    if (data_00280578.mBlocks[arg0].mIntra130 != 0)
+        func_0024EF88(data_00280578.mBlocks[arg0].mField128, data_00280578.mBlocks[arg0].mField04);
+    else if (data_00280578.mBlocks[arg0].mSkip13C != 0)
+        func_0024EF88(data_00280578.mBlocks[arg0].mField128, data_0027FF50);
+    else
+        func_0024EF28(data_00280578.mBlocks[arg0].mField128, data_0027FF50, data_00280578.mBlocks[arg0].mField04);
+}
+
+struct UnkWork24BB60
+{
+    char pad00[0x0C];
+    int mField0C;
+    char pad10[0x04];
+    int mField14;
+    char pad18[0x04];
+    void (*mCallback1C)(UnkObj24C620 *);
+    char pad20[0x04];
+    void (*mCallback24)(UnkObj24C620 *);
+    char pad28[0x04];
+    int mField2C;
+    char pad30[0x04];
+    int mField34;
+    char pad38[0x04];
+    int mField3C;
+    char pad40[0x04];
+    int mField44;
+    int mField48;
+    char pad4C[0x24];
+    int mField70;
+    char pad74[0x04];
+    s64 mField78;
+    int mField80;
+    char pad84[0x04];
+    s64 mField88;
+    int mField90;
+    int mField94;
+    int mField98;
+    int mField9C;
+    char padA0[0x0C];
+    int mFieldAC;
+    int mFieldB0;
+    int mFieldB4;
+    int mFieldB8;
+    int mFieldBC;
+    int mFieldC0;
+    int mFieldC4;
+    int mFieldC8;
+    int mFieldCC;
+    int mFieldD0;
+    int mFieldD4;
+    int mFieldD8;
+    int mFieldDC;
+    int mFieldE0;
+    int mFieldE4;
+    int mFieldE8;
+    char padEC[0x04];
+    s64 mFieldF0;
+    int mFieldF8;
+    int mFieldFC;
+    int mField100;
+    int mField104;
+    UnkObj24C108 mWork108;
+    char mData118[1];
+};
+
+struct UnkMpeg24BB60
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    s64 mField10;
+    s64 mField18;
+    s64 mField20;
+    s64 mField28;
+    s64 mField30;
+    s64 mField38;
+    UnkWork24BB60 *mSub40;
+};
+
+struct UnkObj24BF18;
+struct UnkObj24BF58;
+void func_0024C728(); // 0x0024C728
+void func_0024BF18(UnkObj24BF18 *); // 0x0024BF18
+int func_0024BF58(void *); // 0x0024BF58
+extern UnkObj24BF58 *data_0027FF80;
+extern UnkObj24BF58 *data_0027FF84;
+extern UnkObj24BF58 *data_0027FF88;
+extern UnkObj24BF58 *data_0027FF8C;
+extern UnkObj24BF58 *data_0027FF90;
+extern UnkObj24BF58 *data_0027FF94;
+extern UnkObj24BF58 *data_0027FF98;
+extern UnkObj24BF58 *data_0027FF9C;
+extern UnkObj24BF58 *data_0027FFA0;
+extern UnkObj24BF58 data_002801D0;
+extern UnkObj24BF58 data_00280238;
+extern UnkObj24BF58 data_002802A0;
+extern UnkObj24BF58 data_00280308;
+extern UnkObj24BF58 data_00280370;
+extern UnkObj24BF58 data_002803D8;
+extern UnkObj24BF58 data_00280440;
+extern UnkObj24BF58 data_002804A8;
+extern UnkObj24BF58 data_00280510;
+
+int func_0024BB60(UnkMpeg24BB60 *arg0, u32 arg1, u32 arg2)
+{
+    u32 base = (arg1 + 3) / 4 * 4;
+    arg2 -= base - arg1;
+    if (arg2 < 0x118)
+    {
+        MpegError24C880("The size of work area is too small");
+        return 0;
+    }
+    UnkWork24BB60 *sub = (UnkWork24BB60 *)base;
+    arg0->mSub40 = sub;
+    func_0024C108(&sub->mWork108, (int)sub->mData118, arg2 - 0x118);
+    arg0->mField00 = 0;
+    arg0->mField04 = 0;
+    arg0->mField08 = 0;
+    arg0->mField10 = -1;
+    arg0->mField18 = -1;
+    arg0->mField20 = 0;
+    arg0->mField28 = -1;
+    arg0->mField30 = -1;
+    arg0->mField38 = 0;
+    sub->mFieldB4 = 0;
+    sub->mFieldB8 = 0;
+    sub->mFieldBC = 0;
+    sub->mFieldC0 = 0;
+    sub->mFieldC4 = 0;
+    sub->mFieldC8 = 0;
+    sub->mFieldCC = 0;
+    sub->mFieldD0 = 0;
+    sub->mFieldD4 = 0;
+    sub->mFieldD8 = 0;
+    sub->mFieldDC = 0;
+    sub->mFieldE0 = 0;
+    sub->mFieldE4 = 0;
+    sub->mFieldE8 = 0;
+    sub->mFieldF0 = -1;
+    sub->mFieldF8 = 0;
+    sub->mField0C = 0;
+    sub->mField14 = 0;
+    sub->mCallback1C = func_0024D260;
+    sub->mCallback24 = func_0024D270;
+    sub->mField2C = 0;
+    sub->mField34 = 0;
+    sub->mField3C = 0;
+    sub->mField44 = func_0024C140((UnkWork24C140 *)&sub->mWork108, 0x600, 8);
+    sub->mField48 = 0;
+    sub->mFieldFC = 0;
+    sub->mField100 = 0;
+    sub->mField104 = 0;
+    sub->mField70 = 0;
+    sub->mField78 = 0;
+    sub->mField80 = -1;
+    sub->mField88 = 0;
+    sub->mField90 = 0;
+    sub->mField94 = -1;
+    sub->mField98 = -1;
+    sub->mFieldB0 = 1;
+    data_0027FF54 = (UnkObj24C088 *)arg0;
+    sub->mFieldAC = 0;
+    sub->mField9C = -1;
+    func_0024C728();
+    func_0024BF18((UnkObj24BF18 *)arg0);
+    func_0024BF58(arg0);
+    data_0027FF80 = &data_002801D0;
+    data_0027FF84 = &data_00280238;
+    data_0027FF88 = &data_002802A0;
+    data_0027FF8C = &data_00280308;
+    data_0027FF90 = &data_00280370;
+    data_0027FF94 = &data_002803D8;
+    data_0027FF98 = &data_00280440;
+    data_0027FF9C = &data_002804A8;
+    data_0027FFA0 = &data_00280510;
+    func_0024C120((UnkObj24C120 *)&sub->mWork108);
+}
+
+extern int data_00280134;
+extern int data_002800EC;
+extern int data_002800C8;
+extern int data_002800CC;
+extern int data_00280148;
+extern int data_002800A8;
+extern int data_002800AC;
+extern int data_0028008C;
+extern int data_00280090;
+extern int data_00280094;
+extern int data_00280098;
+void func_0024CE70(UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, int, int, int); // 0x0024CE70
+
+void func_0024CB28(UnkMpeg24BB60 *arg0)
+{
+    UnkWork24BB60 *sub = arg0->mSub40;
+    if (data_00280830 == 0)
+    {
+        data_002800C8 = 1;
+        data_002800CC = 1;
+        data_00280148 = 1;
+        data_0028012C = 3;
+        data_00280134 = 1;
+        data_002800EC = 5;
+    }
+    data_002800A8 = (data_002800A0 + 0xF) >> 4;
+    data_002800AC = (data_00280830 != 0 && data_002800C8 == 0) ? ((data_002800A4 + 0x1F) >> 5) * 2 : (data_002800A4 + 0xF) >> 4;
+    data_0028008C = data_002800A8 * 16;
+    data_00280090 = data_002800AC * 16;
+    if (data_0028008C != arg0->mField00 || data_00280090 != arg0->mField04)
+    {
+        arg0->mField00 = data_0028008C;
+        arg0->mField04 = data_00280090;
+        data_00280094 = data_0028008C >> 1;
+        data_00280098 = data_00280090 >> 1;
+        u32 size = (u32)(data_0028008C * 0x180 * data_00280090) >> 8;
+        func_0024C130((UnkObj24C120 *)&sub->mWork108);
+        sub->mFieldFC = func_0024C140((UnkWork24C140 *)&sub->mWork108, size, 0x40);
+        sub->mField100 = func_0024C140((UnkWork24C140 *)&sub->mWork108, size, 0x40);
+        sub->mField104 = func_0024C140((UnkWork24C140 *)&sub->mWork108, size, 0x40);
+        func_0024CE70(&data_002801D0, &data_00280238, &data_002802A0, &data_00280308, &data_00280370, &data_002803D8, &data_00280440, &data_002804A8, &data_00280510, sub->mFieldFC, sub->mField100, sub->mField104);
+        func_0024C9B0((UnkObj24C9B0 *)&data_002801D0, data_0028008C, data_00280090);
+        func_0024C9B0((UnkObj24C9B0 *)&data_00280238, data_0028008C, data_00280090);
+        func_0024C9B0((UnkObj24C9B0 *)&data_002802A0, data_0028008C, data_00280090);
+        func_0024C9B0((UnkObj24C9B0 *)&data_00280308, data_0028008C, data_00280090 / 2);
+        func_0024C9B0((UnkObj24C9B0 *)&data_00280370, data_0028008C, data_00280090 / 2);
+        func_0024C9B0((UnkObj24C9B0 *)&data_002803D8, data_0028008C, data_00280090 / 2);
+        func_0024C9B0((UnkObj24C9B0 *)&data_00280440, data_0028008C, data_00280090 / 2);
+        func_0024C9B0((UnkObj24C9B0 *)&data_002804A8, data_0028008C, data_00280090 / 2);
+        func_0024C9B0((UnkObj24C9B0 *)&data_00280510, data_0028008C, data_00280090 / 2);
+    }
 }

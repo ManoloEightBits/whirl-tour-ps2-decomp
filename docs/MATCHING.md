@@ -443,6 +443,19 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **Symbols.** When a function's declaration differs from its symbol (a `__FPv` placeholder against the real
   signature), keep both names in `config/symbols.txt`; a caller declared with the old one is otherwise kept as
   assembly by `rebuild.py` ("has no address in config/symbols.txt").
+- **`s64` fields show up as misplaced `sd`.** `0x00251E28` stayed at 28 of 112 words through 20 store orders; two fields
+  of the same structure are written with `sd` in `0x0024BB60`, and making them `s64` was the whole fix. Look at every function
+  that writes the structure before sweeping orders.
+- **An array of structures indexed in each section.** When the game computes `i * size` once and adds
+  `%lo(global)` again in each part of the function, index the global (`data_X.mBlocks[i].f`) with a structure that has
+  real fields; a cast of the global or a local pointer gives another layout (`0x0024E088`: 81 of 93 words to 0).
+- **`lui $a0, 0x8000` + `jal` + `nop`.** The parameter is `u32`: `0x80000000` converted to `int` is one instruction that
+  fits the delay slot, as unsigned the compiler counts it as two (`func_00239D70`, seen in `0x00241170`).
+- **Address of a global ready before a branch, stored after it.** `g = cond ? a : b;`, not an `if`/`else` with two stores
+  (`0x0024CB28`).
+- **`diff_func.py` and `scratch_cc.py` do not check which symbol a relocation names.** Stores of the same value to
+  several globals can be reported as a match in the wrong order (`0x0024CB28`: 0 differences there, 4 in `verify.py`).
+  Only `verify.py` (and the relink for local symbols) settles it.
 
 ## Patterns from the third round (2026-11-30)
 

@@ -5,12 +5,12 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-16)
 
-- **`.text` matched:** 360,708 / 1,401,448 B (**25.738%**, relink SHA-1 match, 4,183 linked).
+- **`.text` matched:** 363,712 / 1,401,448 B (**25.953%**, relink SHA-1 match, 4,190 linked).
   - Without runtime (`0x100000..0x228F2F`): 329,652 / 1,216,304 B (**27.103%**).
   - Game (`0x100000..0x1C62CF`): 227,188 / 811,728 B (**27.988%**).
   - Physics (`0x1C62D0..0x228F2F`): 102,464 / 404,576 B (**25.326%**).
-  - Runtime (`0x228F30..0x256267`): 31,056 / 185,144 B (**16.774%**).
-- **Functions (`verify.py`):** **4,305 / ~7,125 (60.421%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+  - Runtime (`0x228F30..0x256267`): 34,060 / 185,144 B (**18.396%**).
+- **Functions (`verify.py`):** **4,312 / ~7,125 (60.519%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **482** `#ifdef NON_MATCHING` occurrences.
 - **Current `m2c_sweep.py` leftovers (2,595 unmatched functions):**
   - `match` 29 (1,968 B), `regs` 34 (2,688 B), `diff` 1,505 (316 @ 0.90–1.00, 612 @ 0.75–0.90, 474 @ 0.50–0.75), `cc-error` 173, `m2c-error` 27, `asm` 827.
@@ -103,12 +103,13 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
     - Attack `plain` and `ldsd` `diff` drafts >= 0.75 (`0x0022B458` 0.917, `0x00238180` 0.97, etc.) with
       `diff_func.py --bodies`, then bulk-fix pointer/`&sp0` `cc-error`s.
     - **Functions that were out of reach while the blocks were built with exceptions on** (`sd $ra` in a `jal` delay
-      slot or a final `j`: `runtime_classify.py --exceptions`, `off` runs): 39 of the 47 match. Left (4,400 B):
-      `0x00251D10`, `0x0024E088`, `0x0023B300`, `0x00251E28`, `0x0024BB60`, `0x00241170`, `0x00237200` (`free_r`),
-      `0x0024CB28`.
+      slot or a final `j`: `runtime_classify.py --exceptions`, `off` runs): 45 of the 47 match. Left:
+      `0x00241170` (640 B, SIF command setup, in `NON_MATCHING` with 14 of 160 words: store scheduling at +0x84 and
+      `$v0`/`$v1` in the last packet; next step `permute_func.py`) and `0x00237200` (796 B, `free_r`, not written yet; raw
+      draft 0.712).
     - The runtime was assembled with the SDK's GNU `as` and built without `-ffast-math` (since 2026-12-16 in
       `tools/verify.py`). The functions parked before that still differ with the right tools; the closest are
-      `0x0022B458` (5 of 36 words), `0x0024BFC0` (5 of 9), `0x0024C728` (8 of 19), `0x002544A8` and `0x00254528`.
+      `0x0022B458` (5 of 36 words), `0x0024BFC0` (5 of 9), `0x0024C728` (7 of 19), `0x002544A8` and `0x00254528`.
     - The C++ support library (`Block_0022ABF0.cpp`, `Block_0022CF58.cpp`) is the only part with exceptions on. Left
       there: `0x0022D060`, `0x0022D0F8`, `0x0022D360`, `0x0022D650`.
     - Five blocks (`0x00230000`, `0x00234000`, `0x00238000`, `0x00244000`, `0x00250000`) do not compile with
