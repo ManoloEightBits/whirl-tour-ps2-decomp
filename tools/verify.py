@@ -356,7 +356,7 @@ def pick_compiler(override=None, addr=None, source=None):
 
 
 def source_key(source, flags):
-    """Hash of everything that decides a source's object: itself, its headers and the flags."""
+    """Hash of everything that decides a source's object: itself, its headers, the flags and the rules of this file."""
     seen, todo = {}, [source]
     while todo:
         path = todo.pop()
@@ -369,6 +369,7 @@ def source_key(source, flags):
                 if candidate.is_file():
                     todo.append(candidate)
     digest = hashlib.sha1(repr((compiler_for(source), flags)).encode())
+    digest.update(Path(__file__).read_bytes())
     for path in sorted(seen):
         digest.update(path.as_posix().encode())
         digest.update(seen[path])
@@ -419,7 +420,8 @@ def mtc1_pair_nops(text):
 # comment "#nop" there); ps2eeas does not. The game and physics code has some 200 of these nops and no mfc1 followed
 # by a reader of its register, except the COP2 moves (qmtc2) of hand-written code. A jump or branch between
 # the two, with the reader in its delay slot, gets none. The runtime's assembler (GNU as) adds none either.
-MFC1_TARGET = re.compile(r'mfc1\s+(\$\w+)\s*,')
+# The same holds for "mfc0 rt,$9", the cycle counter: 12 with the nop and none followed by a reader.
+MFC_TARGET = re.compile(r'mfc[01]\s+(\$\w+)\s*,')
 GPR_READS_ALL = re.compile(r'(?:s[bhwdq]|s[wd][lr]|b\w+|mult\w*|div\w*|mt\w+|t\w+)$')
 
 
@@ -431,8 +433,8 @@ def gpr_sources(line):
     return set(regs if GPR_READS_ALL.match(mnemonic) and not three else regs[1:])
 
 
-def mfc1_nops(text):
-    """Add the nops the retail assembler puts between mfc1 and a reader of its register."""
+def mfc_nops(text):
+    """Add the nops the retail assembler puts between mfc0 or mfc1 and a reader of its register."""
     out, pending = [], None
     for line in text.splitlines(keepends=True):
         s = line.strip()
@@ -441,16 +443,16 @@ def mfc1_nops(text):
                 pending = None
             elif not s.startswith('.'):
                 if pending is not None and not s.startswith('qmtc2') and pending in gpr_sources(s):
-                    out.append('\tnop\t\t\t# mfc1 delay (verify.mfc1_nops)\n')
-                m = MFC1_TARGET.match(s)
+                    out.append('\tnop\t\t\t# mfc delay (verify.mfc_nops)\n')
+                m = MFC_TARGET.match(s)
                 pending = m.group(1) if m else None
         out.append(line)
     return ''.join(out)
 
 
 def assembler_input(text, compiler):
-    """Compiler output as its assembler must get it: ps2eeas needs the nops of mtc1 and mfc1, GNU as nothing."""
-    return text if compiler == RUNTIME_COMPILER else mfc1_nops(mtc1_pair_nops(text))
+    """Compiler output as its assembler must get it: ps2eeas needs the nops of mtc1, mfc1 and mfc0, GNU as nothing."""
+    return text if compiler == RUNTIME_COMPILER else mfc_nops(mtc1_pair_nops(text))
 
 
 def assemble(compilers_dir, asm, obj, root=ROOT, compiler=COMPILER):

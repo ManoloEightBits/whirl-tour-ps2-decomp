@@ -551,12 +551,13 @@ void UnkObj1272A0::SetField3CMin005_127328(f32 fparg0)
 }
 
 #ifdef NON_MATCHING
-// 0x001273D8: 5/12: the game masks the index with andi 0xFF after lbu and stores field C, 4, 8, 0 in that order; ours moves instead of andi and stores field 0 first (u8, int, & 0xFF forms tried).
+// 1 of 12 instructions: the game zero-extends the index again (andi 0xFF) after reading it; here it is a move. Tried: a local
+// index of each type, the increment before and after, the pointer sum.
 void func_001273D8(UnkObj1273D8 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
     UnkEntry1273D8 *e = &arg0->mEntries88[arg0->mField6D++];
     e->mFieldC = arg4;
-    e->mField4 = arg2;
+    do { e->mField4 = arg2; } while (0);
     e->mField8 = arg3;
     e->mField0 = arg1;
 }

@@ -20,9 +20,9 @@ function differs from the game only by a `nop` right after an `mtc1`, look here 
 
 There is a second difference (2026-12-16): after `mfc1 $2,$f0` the retail assembler puts a `nop` before an instruction
 that reads `$2`. GCC leaves the comment `#nop` in that place and ps2eeas ignores it. In game and physics code no `mfc1` is
-followed directly by a reader of its register, except the `qmtc2` of hand-written code. `mfc1_nops()` writes these
+followed directly by a reader of its register, except the `qmtc2` of hand-written code. `mfc_nops()` writes these
 `nop`s. A jump or branch right after the `mfc1`, with the reader in its delay slot, gets none, and neither does the
-runtime (GNU as).
+runtime (GNU as). `mfc0 $2,$9` (the cycle counter) follows the same rule: 12 with the `nop`, none without.
 
 ## Register allocation
 
@@ -249,13 +249,15 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   (e.g. `Action1B6958__10UnkAnim1B8i` called with 0 args in `func_0015F200`, or `func_00141028__FUiff` /
   `Method141A38__9UnkEffecti` in `Block_00140000.cpp`), declaring `extern "C" <mangled_name>(...)`
   in the caller's TU lets that call site emit the exact argument registers without breaking the other TU.
-- **Unreproducible `nop` after a branch delay slot (`0018D600`, `0018CC70`, `00197AB8`, `00197510`, `001BCAC0`).**
-  Five `NON_MATCHING` functions match in every instruction except one extra `nop` at `4 mod 8` (`...4` or
-  `...C`) immediately after a branch + delay slot (`bnel`+`lw`, `b`+`sh`, `beqz`+`nop`) and right before
-  an 8-byte-aligned (`0 mod 8`) branch-target label (`lq $ra` in `0018D600`/`0018CC70`, `jal` in
-  `00197AB8`/`00197510`/`001BCAC0`). Neither `ee-gcc2.95.2-273a/ps2eeas.exe`, `ee-gcc2.95.3-114/ps2eeas.exe`,
-  nor `ee-gcc2.95.3-114/as.exe` emits this `nop` from `cc1plus` output. Leave these under `#ifdef NON_MATCHING`
-  rather than spending turns on C++ rewrites unless a retail assembler/linker flag explains it.
+- **Padding before a branch target: a `nop` at `...4` or `...C` right before a label at `...0` or `...8`.** GCC writes
+  `.p2align 3` before the first label of a loop, also of a loop that runs once. Two cases (2026-12-16):
+  - After an unconditional branch (`b` + delay slot, the start of an `else`): a `do { } while (0)` around the statement of the
+    `if` branch gives it. `0x001BCAC0`, `0x001BCBB8`, `0x00197AB8` and `0x00197510` match that way; `try_wraps.py --each` tries
+    it on every statement.
+  - In a path that falls through: only a loop whose condition GCC drops after its first pass does it, for example
+    `do { x(); } while (Never())` with `static inline int Never() { return 0; }`, or an `int again = 0` as the condition.
+    `while (0)` is dropped by the parser and leaves nothing. It works in small tests, but `0x0018D600`, `0x0018CC70` (the
+    label is the end of the function) and `0x001BC508` (before a `mfc0`) still differ.
 - **Reverse-index assignment (`[2]`, `[1]`, `[0]`) for `0, 2, 1` store scheduling.** In IVP 3-float/3-int
   setters (`IVP_Constraint_Local_Slot15_0021F260`, `IVP_Constraint_Local_Slot21_0021F460`), writing `arr[2] = v; arr[1] = v; arr[0] = v;` emits stores
   in `0, 2, 1` offset order (`0x0, 0x8, 0x4`), whereas `0, 1, 2` or `0, 2, 1` in source schedules `1, 0, 2`.
@@ -321,6 +323,9 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   decomp-permuter on `UnkHolder1D9900::Push1D9900`: the game stores `$ra` before `$s0`, and ours stored `$s0`
   first until the body was wrapped. Try it when only the order of `sq` saves differs.
 - **`do { } while (0)` around a setter whose stores differ in a `c - 1` temporary.** `func_0020DD90` (stores `[0]`, then `$a2` decremented in place) only matched with the wrap; `try_wraps.py -j 4` over the 147 `NON_MATCHING` blocks (about 10 min) found this one and no other.
+- **`do { } while (0)` around one statement anywhere in the body (`try_wraps.py --each`, 2026-12-16).** A sweep of the 481 parked functions matched
+  9 at once: the wrapped statement was the branch of an `if`, one assignment (`0x00197998`, `0x001BCCE8`, `0x0018E470`) or a call
+  (`glPopMatrix()` in `0x00193100`). Pairs of statements on the 35 nearest ones matched none. Run it on every new parked function.
 - **How far `do { } while (0)` around the whole body goes.** `tools/analysis/try_wraps.py` tried it (and around
   the first, last and all-but-last statement) on the 43 `NON_MATCHING` functions that have one function per
   block: none became exact, `glRotatef` went from 57 to 9 differing words and `func_001BB4A0` from 22 to 14, and
@@ -523,8 +528,18 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 ## Patterns from GameCtx and the tricks (2026-12-16)
 
 - **`cvt.w.s`, `mfc1`, `dsll32`, `dsra32`: use `FloatToInt()` (`common/ftoi.h`).** Some 50 functions of the game extend the
-  converted value from 32 to 64 bits although it is used as an `int`. `(int)f` never does that. A helper that keeps the result
-  in a `long` does, and only with inline assembly does the value stay in one register (`mfc1 $v0`, `dsll32 $v0, $v0`).
+  converted value from 32 to 64 bits although it is used as an `int`. `(int)f` never does that; the game has a macro with inline
+  assembly that keeps the result in a `long`. It is `volatile`: nothing moves across it, and two equal conversions stay two
+  (`0x001432A0`). It is a macro and not a function: in `a.b = FloatToInt(x)` the address is computed first (`glAlphaFunc`).
+- **`IntToFloat()` is the same in the other direction (`mtc1`, `cvt.s.w` on one register).** A cast gives the same
+  instructions, so only the order tells them apart: the value comes from a plain `lw` followed by `mtc1` (a cast loads it with
+  `lwc1`), and the conversions are in the order of the source (`CalcHoldBonus125718`, `GetComboScore1860F0`, `0x00151628`).
+- **`mfc0 $v0, $9` (with `dsll32`, `dsra32` when the value is used): `GetCpuCount()` (`common/cpu_count.h`)**, the cycle counter. The
+  game also reads it and drops the value (`0x00100B78`), probably timing code that was compiled out.
+- **`li $a1, 13` before `move $a0, $v0` in `f(g(), 13)`:** `f` returns an `int` that is not used. With a `void` prototype the two
+  are swapped (`ChangeThreadPriority` in `0x001009B8`, `ArrayGrow1BB1B0` in `0x0012E0E0`).
+- **`dt * 8.0f` multiplied on its own:** with `-ffast-math` GCC regroups `(a - b) * (dt * 8.0f)`; a local
+  `f32 k = dt * 8.0f;` keeps the product (`0x00151628`).
 - **Linear tests where GCC should make a tree: the `switch` is on an unsigned value.** For the cases 0 to 3 an `int` gives
   `== 1`, `< 2`...; with `switch ((u32)token)` the case 0 is already bounded below and the tests are `== 1`, `== 0`, `== 2`,
   `== 3` (`ParseTricks124750`).

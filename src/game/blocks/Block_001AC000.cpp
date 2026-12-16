@@ -1,3 +1,4 @@
+#include "common/ftoi.h"
 #include "common/types.h"
 
 void func_001BFB00(int); // 0x001BFB00
@@ -574,14 +575,13 @@ struct UnkObj1ACDC0
 };
 
 extern "C" {
-void func_001ACF28__FPvif(int, int, f32);
 int func_00253E88(...);
 }
 
 void func_001ACDC0(UnkObj1ACDC0 *arg0)
 {
     arg0->mField00 = 3;
-    func_001ACF28__FPvif((int)arg0, 1, 0.0f);
+    func_001ACF28(arg0, 1, 0.0f);
     arg0->mField50 = (func_00253E88(1, 0x80E0, 0, 2, 0, 0) & 0xFFFFFF) - arg0->mField44;
     func_00253E88(1, 0x80D0, 0, 0, arg0->mField58, 0x4000, arg0->mField5C);
     do {
@@ -1192,3 +1192,22 @@ f32 func_001AF508(u8 *arg0, u16 *arg1, int arg2, f32 arg3)
     return sp4;
 }
 
+struct UnkObj1ACF28
+{
+    char pad00[0x60];
+    f32 mVolume60; // 0x60: 0 to 1
+    f32 mVolume64; // 0x64: the last one sent to the IOP
+};
+
+void func_001ACF28(void *arg0, int arg1, f32 arg2)
+{
+    UnkObj1ACF28 *obj = (UnkObj1ACF28 *)arg0;
+    obj->mVolume60 = arg2;
+    if (arg1 != 0)
+    {
+        obj->mVolume64 = arg2;
+        int volume = FloatToInt(arg2 * 32767.0f) & 0xFFFF;
+        func_00253E88(1, 0x8010, 0xF80, volume);
+        func_00253E88(1, 0x8010, 0x1080, volume);
+    }
+}

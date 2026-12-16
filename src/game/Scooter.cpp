@@ -1,3 +1,4 @@
+#include "common/ftoi.h"
 #include "common/libc.h"
 
 #include "game/Scooter.h"
@@ -23,10 +24,7 @@ void func_0011A590(void *obj);                // 0x0011A590
 void func_001BC438(void *obj, f32 a, f32 b);  // 0x001BC438
 f32 GetSickMeterMax1255C8();                          // 0x001255C8: the adrenaline cap
 int func_00125968(int id);                    // 0x00125968
-void func_00186080(int value);                // 0x00186080
-int func_001860F0(int obj);                   // 0x001860F0
-void func_00185E20(int obj, int arg);         // 0x00185E20
-void func_00185F50(int obj);                  // 0x00185F50
+void func_00185F50(TrickCombo *, UnkScooterArgC *); // 0x00185F50
 
 struct UnkScooterTimer
 {
@@ -370,7 +368,7 @@ void Scooter::SetVec194(Vec3f *v)
 
 int Scooter::GetField500()
 {
-    return mField500;
+    return (int)mCombo500;
 }
 
 void Scooter::SetActorAndClear1D8(void *actor)
@@ -421,7 +419,7 @@ void Scooter::ApplySpecialAction(int mode)
             mField6C += GetAttackScore1257E0();
         return;
     }
-    func_00186080(mField500);
+    AddComboHit186080(mCombo500, mode);
 }
 
 void Scooter::TakeDamage(f32 amount)
@@ -721,25 +719,25 @@ void Scooter::func_0017F568()
 void Scooter::func_0017F690(int arg)
 {
     int prev;
-    if (((UnkScooterSub500 *)mField500)->mField04 != 0)
-        prev = func_001860F0(mField500);
+    if (mCombo500->mCount04 != 0)
+        prev = GetComboScore1860F0(mCombo500);
     else
         prev = 0;
-    func_00185E20(mField500, arg);
-    f32 diff = func_001860F0(mField500) - prev;
+    AddComboTrick185E20(mCombo500, arg);
+    f32 diff = GetComboScore1860F0(mCombo500) - prev;
     asm("");
     mAdrenaline += diff;
 }
 
 int Scooter::func_0017F718()
 {
-    return ((UnkScooterSub500 *)mField500)->mField04 == 0;
+    return mCombo500->mCount04 == 0;
 }
 
 void Scooter::func_0017F790(UnkScooterArgC *arg)
 {
     if (arg->mField0C > 0)
-        func_00185F50(mField500);
+        func_00185F50(mCombo500, arg);
 }
 
 f32 Scooter::func_0017F820()
@@ -824,24 +822,23 @@ struct UnkScooterSub368_173950
     int mField30;
 };
 
-void func_00185B78(int, int);
 int func_0011A940(void *, int);
 
 void func_00173950(Scooter *arg0, int arg1)
 {
-    if (((UnkScooterSub500 *)arg0->mField500)->mField04 != 0)
+    if (arg0->mCombo500->mCount04 != 0)
     {
-        int prev = func_001860F0(arg0->mField500);
-        func_00185B78(arg0->mField500, arg1);
+        int prev = GetComboScore1860F0(arg0->mCombo500);
+        EndCombo185B78(arg0->mCombo500, arg1);
         if (arg1 != 0)
         {
-            f32 diff = (f32)(func_001860F0(arg0->mField500) - prev);
+            f32 diff = (f32)(GetComboScore1860F0(arg0->mCombo500) - prev);
             asm("");
             arg0->mAdrenaline += diff;
-            int cur = func_001860F0(arg0->mField500);
+            int cur = GetComboScore1860F0(arg0->mCombo500);
             arg0->mField6C += cur;
             arg0->mField508 = 1;
-            if (arg0->mField368 != 0 && func_001860F0(arg0->mField500) >= ((UnkScooterSub368_173950 *)arg0->mField368)->mField30)
+            if (arg0->mField368 != 0 && GetComboScore1860F0(arg0->mCombo500) >= ((UnkScooterSub368_173950 *)arg0->mField368)->mField30)
             {
                 int snd = func_0011A940(arg0->mField368, 2);
                 if (snd != 0)
@@ -856,7 +853,7 @@ void func_00173950(Scooter *arg0, int arg1)
         {
             arg0->mField50C = 1;
         }
-        arg0->mField504 = func_001860F0(arg0->mField500);
+        arg0->mField504 = GetComboScore1860F0(arg0->mCombo500);
         *(int *)&arg0->mField638 = -1;
     }
     arg0->mField510 = 0;
@@ -1248,7 +1245,7 @@ void func_00174198(Scooter *arg0, void *arg1Void)
             arg1->mFlags24 |= 1;
             if (sub->mField0C > 0)
             {
-                func_00185F50(arg0->mField500);
+                func_00185F50(arg0->mCombo500, (UnkScooterArgC *)sub);
             }
             if (arg1->mSub1C->mObj114 != 0)
             {
@@ -1262,3 +1259,11 @@ void func_00174198(Scooter *arg0, void *arg1Void)
     }
 }
 #endif
+
+int GetHealthBonus1257B8(); // 0x001257B8
+
+// 0x0017F728: the health a combo gives is a percentage of what is left
+void func_0017F728(Scooter *arg0)
+{
+    arg0->mField6C += FloatToInt(GetHealthBonus1257B8() * arg0->mHealth * 0.01f);
+}

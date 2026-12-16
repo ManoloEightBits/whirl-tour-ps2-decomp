@@ -318,22 +318,12 @@ f32 GetTrickDegradationMultiplier1256F0(u32 idx)
     return data_0025A398.mTrickDegradMult204[maxIdx];
 }
 
-#ifdef NON_MATCHING
 // 0x00125718
-// Same 40 instructions; 8 are in another order, all in the block before the loop. The game sets the zero that the loop
-// compares with ($f6) before `timer` ($f2) and the score, and loads `mult` in the branch delay slot. Without
-// the barrier (do { } while (0)) the address of data_0025A398 moves up to the start and 36 differ. Tried: the five initial
-// assignments in every useful order with the barrier around each group, an explicit zero, a pointer to the table,
-// while / do-while / for loops.
 int CalcHoldBonus125718(int arg0, f32 arg1)
 {
     f32 total = 0.0f;
-    f32 timer;
-    do
-    {
-        timer = 0.0f;
-    } while (0);
-    f32 score = arg0;
+    f32 timer = 0.0f;
+    f32 score = IntToFloat(arg0);
     f32 mult = data_0025A398.mHoldMultiplier280;
     while (arg1 > 0.0f)
     {
@@ -348,7 +338,6 @@ int CalcHoldBonus125718(int arg0, f32 arg1)
     }
     return FloatToInt(total);
 }
-#endif
 
 // 0x001257B8
 int GetHealthBonus1257B8()

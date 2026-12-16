@@ -65,17 +65,15 @@ void Action1B8908__9AnimModel(void *);
 void func_00185918__FPv(void *);
 }
 
-#ifdef NON_MATCHING
 void func_0017FDD0(char *arg0, char *arg1)
 {
-    *(int *)(arg0 + 4) &= ~0x01000000;
+    do { *(int *)(arg0 + 4) &= ~0x01000000; } while (0);
     if (func_0011A570__FPv(*(void **)(arg1 + 0x1A0)) >= 2)
         func_0011A590__FPv(*(void **)(arg1 + 0x1A0));
     Action1B88F0__9AnimModel(*(void **)(arg1 + 0x1A0));
     Action1B8908__9AnimModel(*(void **)(arg1 + 0x1A0));
     func_00185918__FPv(*(void **)(arg1 + 0x500));
 }
-#endif
 
 extern "C" {
 void Action1B88F0__9AnimModel(void *);
@@ -291,7 +289,8 @@ void Action1B88F0__11UnkActor11A(void *);         // 0x001B88F0
 void func_0011A3E0(void *, int);                   // 0x0011A3E0
 void func_0011A590__FPv(void *);                   // 0x0011A590
 void func_001734C0(void *, void *, void *, void *, void *); // 0x001734C0
-void func_00185B78(void *, int);                   // 0x00185B78
+struct TrickCombo;
+void EndCombo185B78(TrickCombo *, int);            // 0x00185B78
 void func_00194F90(void *);                        // 0x00194F90
 void func_00180198(int, void *);                   // 0x00180198
 

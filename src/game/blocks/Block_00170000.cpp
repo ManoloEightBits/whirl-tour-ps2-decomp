@@ -534,8 +534,6 @@ int GetTrickSequenceLastStep125910__Fi(int);
 int func_00125968__Fi(int);
 int *func_00125AE8__Fi(int);
 void func_0011A590__FPv(void *);
-int func_001860F0__Fi(void *);
-void func_00185E20__Fii(void *, int);
 }
 void func_001733A0(void *, s8);
 
@@ -660,10 +658,10 @@ void func_00173E60(void *arg0Void, void *arg1Void)
         int s0 = 0;
         if (*(int *)((char *)f500 + 4) != 0)
         {
-            s0 = func_001860F0__Fi(f500);
+            s0 = GetComboScore1860F0((TrickCombo *)f500);
         }
-        func_00185E20__Fii(*(void **)(arg0 + 0x500), s2);
-        *(f32 *)(arg0 + 0x74) += (f32)(func_001860F0__Fi(*(void **)(arg0 + 0x500)) - s0);
+        AddComboTrick185E20(*(TrickCombo **)(arg0 + 0x500), s2);
+        *(f32 *)(arg0 + 0x74) += (f32)(GetComboScore1860F0(*(TrickCombo **)(arg0 + 0x500)) - s0);
         *(int *)(arg0 + 0x518) = 1;
     }
 }

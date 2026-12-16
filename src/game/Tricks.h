@@ -156,4 +156,36 @@ void func_00125F38();                // 0x00125F38
 void func_00125F70();                // 0x00125F70
 void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3); // 0x00125FA8
 
+struct TrickComboEntry
+{
+    int mTrick00; // 0x00
+    int mField04; // 0x04
+};
+
+// The combo being made: its tricks and what they are worth.
+struct TrickCombo
+{
+    struct UnkObj1875A0 *mField00; // 0x00: the text of the combo on the screen
+    int mCount04;                  // 0x04: up to 40
+    TrickComboEntry *mTricks08;    // 0x08
+    int mTimesUsed0C[NUM_TRICKS];   // 0x0C: by trick
+    int mMade150[NUM_TRICKS];      // 0x150: by trick, when func_00155840 allows it
+    int mMultiplier294;            // 0x294: one more per trick
+    int mSpin298;                  // 0x298
+    int mScore29C;                 // 0x29C
+    int mLastScore2A0;             // 0x2A0
+    int mField2A4;                 // 0x2A4
+    int mField2A8;                 // 0x2A8
+    int mHoldScore2AC;             // 0x2AC
+    int mLastTrick2B0;             // 0x2B0
+    int mField2B4;                 // 0x2B4
+    int mVariations2B8;            // 0x2B8: how many different tricks, for the variation bonus
+    int mSick2BC;                  // 0x2BC: the bonus is the one of the sick meter
+};
+
+void AddComboTrick185E20(TrickCombo *combo, int trick); // 0x00185E20
+int GetComboScore1860F0(TrickCombo *combo);             // 0x001860F0
+void AddComboHit186080(TrickCombo *combo, int kill);    // 0x00186080
+void EndCombo185B78(TrickCombo *combo, int landed);     // 0x00185B78
+
 #endif

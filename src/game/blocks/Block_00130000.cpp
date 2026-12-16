@@ -496,7 +496,7 @@ extern "C" {
 int GetField98__12UnkObj12F188(void *);
 int Method12F1E0__12UnkObj12F1E0i(void *, int);
 void *Method12F248__12UnkObj12F248i(void *, int);
-f32 Action17F728__6Player(void *);
+void Action17F728__6Player(void *);
 int GetScooterField6C__6Player(void *);
 int GetScooterField500__6Player(void *);
 void func_00185C78__FP12UnkObj185C78T0(int, int);

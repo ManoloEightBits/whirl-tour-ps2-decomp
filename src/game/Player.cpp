@@ -17,7 +17,7 @@ void func_0011EE30(void *obj, void *p);              // 0x0011EE30
 void func_0017E2A0(Scooter *s, f32 val);             // 0x0017E2A0
 void func_00172060(Scooter *s);                      // 0x00172060
 void func_0017F288(Scooter *s, void *a, void *b);    // 0x0017F288
-f32 func_0017F728(Scooter *s);                       // 0x0017F728
+void func_0017F728(Scooter *s);                      // 0x0017F728
 void Release198F38(void *);                          // 0x00198F38
 void DestroyScooter171DE0(Scooter *);                       // 0x00171DE0
 struct UnkSub11F_08
@@ -232,9 +232,9 @@ int Player::GetScooterField6C()
     return mScooter->GetField6C();
 }
 
-f32 Player::Action17F728()
+void Player::Action17F728()
 {
-    return func_0017F728(mScooter);
+    func_0017F728(mScooter);
 }
 
 void Player::Action17E468()

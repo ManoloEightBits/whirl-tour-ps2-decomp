@@ -91,6 +91,9 @@ typedef float f32; typedef double f64; typedef s64 s128; typedef u64 u128;
 #define M2C_UNALIGNED32(x) (x)
 #define M2C_SYNC() __asm__ __volatile__("sync")
 extern float sqrtf(float);
+#define FloatToInt(x) ({ float in_ = (x), word_; long out_; \
+    __asm__ __volatile__("cvt.w.s %1,%2\n\tmfc1 %0,%1" : "=r"(out_), "=f"(word_) : "f"(in_)); (int)out_; })
+#define GetCpuCount() ({ long out_; __asm__ __volatile__("mfc0 %0,$9" : "=r"(out_)); (int)out_; })
 #define M2C_MAX(a, b) ((a) >= (b) ? (a) : (b))
 #define M2C_MIN(a, b) ((a) <= (b) ? (a) : (b))
 '''

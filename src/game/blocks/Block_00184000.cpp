@@ -1,11 +1,12 @@
 #include "common/types.h"
 #include "common/libc.h"
+#include "common/ftoi.h"
 #include "game/FEScreen.h"
+#include "game/Tricks.h"
 
 // Functions of 0x00184000..0x00187FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-int GetSpinSwitchBonus125630(int);     // 0x00125630
 void func_00187750(int);    // 0x00187750
 void MemFree1BD978(void *); // 0x001BD978
 
@@ -315,39 +316,24 @@ void func_00185458(UnkObj185458 *arg0, int arg1, f32 arg2)
     }
 }
 
-struct UnkEntry185F50
-{
-    int mField00;
-    void *mField04;
-};
-
-struct UnkSub185F50
+struct UnkScooterArgC
 {
     char pad00[0x0C];
     int mField0C; // 0x0C
 };
 
-struct UnkObj185F50
-{
-    int mField00;            // 0x00
-    int mCount04;            // 0x04
-    UnkEntry185F50 *mArr08;  // 0x08
-    char pad0C[0x290];
-    int mField29C;           // 0x29C
-};
-
 void func_00187650(int); // 0x00187650
 
-void func_00185F50(UnkObj185F50 *arg0, UnkSub185F50 *arg1)
+void func_00185F50(TrickCombo *combo, UnkScooterArgC *arg1)
 {
-    func_00187650(arg0->mField00);
-    if (arg0->mCount04 < 0x28)
+    func_00187650((int)combo->mField00);
+    if (combo->mCount04 < 40)
     {
-        arg0->mArr08[arg0->mCount04].mField00 = -1;
-        arg0->mArr08[arg0->mCount04].mField04 = arg1;
-        arg0->mCount04 += 1;
+        combo->mTricks08[combo->mCount04].mTrick00 = -1;
+        combo->mTricks08[combo->mCount04].mField04 = (int)arg1;
+        combo->mCount04 += 1;
     }
-    arg0->mField29C += arg1->mField0C;
+    combo->mScore29C += arg1->mField0C;
 }
 
 struct UnkObj187E78
@@ -965,4 +951,96 @@ int ParseGoal1844B0(UnkGoal1844B0 *arg0, char *arg1, UnkParser1844B0 *arg2)
         }
     }
     return 1;
+}
+
+void func_001875A0(UnkObj1875A0 *, int);          // 0x001875A0
+extern "C" void func_00185A38(TrickCombo *, int); // 0x00185A38
+int func_00155840();                              // 0x00155840
+
+// Adds a trick to the combo. Its score goes down each time it is used.
+void AddComboTrick185E20(TrickCombo *combo, int trick)
+{
+    func_001875A0(combo->mField00, trick);
+    if (combo->mCount04 < 40)
+    {
+        combo->mTricks08[combo->mCount04].mTrick00 = trick;
+        combo->mTricks08[combo->mCount04].mField04 = 0;
+        combo->mCount04++;
+    }
+    combo->mMultiplier294++;
+    f32 scale = GetTrickDegradationMultiplier1256F0(combo->mTimesUsed0C[trick]);
+    int score = FloatToInt(GetTrickScore125998(trick) * scale);
+    combo->mField2A4 = 0;
+    combo->mField2A8 = 0;
+    combo->mScore29C += score;
+    combo->mLastTrick2B0 = trick;
+    if (func_001259F8(trick))
+        combo->mHoldScore2AC = score;
+    else
+        combo->mHoldScore2AC = 0;
+    func_00185A38(combo, trick);
+    if (func_00155840())
+        combo->mMade150[trick]++;
+}
+
+// What the combo is worth now; once it is over, what it was worth.
+int GetComboScore1860F0(TrickCombo *combo)
+{
+    int ret;
+    if (combo->mCount04 == 0)
+        ret = combo->mLastScore2A0;
+    else
+    {
+        f32 spin = GetSpinMultiplier125608(combo->mSpin298);
+        f32 score = IntToFloat(combo->mScore29C);
+        score *= spin + IntToFloat(combo->mMultiplier294 > 0 ? combo->mMultiplier294 : 1);
+        ret = FloatToInt(score);
+    }
+    return ret;
+}
+
+extern "C" void func_00187790(UnkObj1875A0 *, int, int); // 0x00187790
+
+// The points for knocking someone down during a combo.
+void AddComboHit186080(TrickCombo *combo, int kill)
+{
+    if (combo->mCount04 != 0)
+    {
+        if (kill != 0)
+            combo->mScore29C += GetComboKill125858();
+        else
+            combo->mScore29C += GetComboScore125830();
+        ((UnkObj187700 *)combo->mField00)->Method187768(kill);
+    }
+}
+
+// Ends the combo: works out its score, counts the tricks used when it was landed, and clears it.
+void EndCombo185B78(TrickCombo *combo, int landed)
+{
+    if (combo->mCount04 > 0)
+    {
+        if (combo->mSick2BC != 0)
+            combo->mScore29C += GetSickVariationBonus1256B0(combo->mVariations2B8);
+        else
+            combo->mScore29C += GetTrickVariationBonus125670(combo->mVariations2B8);
+        combo->mLastScore2A0 = GetComboScore1860F0(combo);
+        if (landed != 0 && func_00155840() != 0)
+        {
+            for (int i = 0; i < NUM_TRICKS; i++)
+                combo->mTimesUsed0C[i] += combo->mMade150[i];
+        }
+        func_00187790(combo->mField00, landed, combo->mLastScore2A0);
+    }
+    combo->mCount04 = 0;
+    combo->mMultiplier294 = 0;
+    combo->mScore29C = 0;
+    combo->mSpin298 = 0;
+    combo->mField2A4 = 0;
+    combo->mField2A8 = 0;
+    combo->mHoldScore2AC = 0;
+    combo->mField2B4 = 0;
+    combo->mVariations2B8 = 0;
+    combo->mSick2BC = 0;
+    for (int i = 0; i < NUM_TRICKS; i++)
+        combo->mMade150[i] = 0;
 }

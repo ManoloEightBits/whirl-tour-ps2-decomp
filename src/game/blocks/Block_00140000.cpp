@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/ftoi.h"
 #include "common/libc.h"
 #include "game/SoundEffect.h"
 #include "game/Parser.h"
@@ -12,7 +13,7 @@ void func_001A6458();         // 0x001A6458
 int func_001A87E8();          // 0x001A87E8
 void func_001A8950();         // 0x001A8950
 void func_001A89F0();         // 0x001A89F0
-void func_001A8C10(int, int); // 0x001A8C10
+int func_001A8C10(int, int); // 0x001A8C10
 void func_001A8D50();         // 0x001A8D50
 void MemFree1BD978(void *);   // 0x001BD978
 
@@ -76,14 +77,14 @@ void SetFxVolume1425E0(int, f32)
 {
 }
 
-void Action1A8C10At142D70()
+int Action1A8C10At142D70()
 {
-    func_001A8C10(1, 5);
+    return func_001A8C10(1, 5);
 }
 
-void Action1A8C10At142D90()
+int Action1A8C10At142D90()
 {
-    func_001A8C10(0x18, 0x2F);
+    return func_001A8C10(0x18, 0x2F);
 }
 
 void FreeMem1430E0(void *arg0)
@@ -400,12 +401,12 @@ void *func_001439F8(int arg0, UnkObjDef *arg1, UnkObj1437D0 *arg2)
 }
 
 int *func_001B9978(int, int);         // 0x001B9978
-void func_00143568(int *, f32, f32);  // 0x00143568
+int func_00143568(UnkRes143438 *, f32, f32);  // 0x00143568
 
 void func_00141548(int arg0, f32 arg1, f32 arg2)
 {
-    int *p = func_001B9978(data_0025E5E0[3], arg0);
-    if (p != 0 && *p == 1)
+    UnkRes143438 *p = (UnkRes143438 *)func_001B9978(data_0025E5E0[3], arg0);
+    if (p != 0 && p->mField00 == 1)
         func_00143568(p, arg1, arg2);
 }
 
@@ -787,12 +788,13 @@ int func_00142DB0(UnkObj142DB0 *arg0)
     return ret;
 }
 
-void *LoadVagSound142EB8(const char *, int, int, int, f32, f32); // 0x00142EB8
+int PlayVagStream142EB8(const char *, int, f32, f32); // 0x00142EB8
+void func_001BB8B8(const char *, char *);              // 0x001BB8B8
 
-void *func_00143138(const char *arg0, int arg1, int arg2, int arg3)
+int func_00143138(const char *arg0, int arg1, int arg2, int arg3)
 {
     f32 v = gGameCtx262250->mField37C * 0.5f;
-    return LoadVagSound142EB8(arg0, arg1, arg2, arg3, v, v);
+    return PlayVagStream142EB8(arg0, arg1, v, v);
 }
 
 extern "C" void func_001A6150(int, int, int); // 0x001A6150
@@ -921,8 +923,8 @@ int func_001433F8(void *arg0)
     return sp[0x11] == 0;
 }
 
-void func_00143610(void *, void *); // 0x00143610
-void func_001432A0(void *, f32);    // 0x001432A0
+void func_00143610(int, UnkRes143438 *, f32); // 0x00143610
+void func_001432A0(void *, f32);              // 0x001432A0
 
 struct UnkObj1415B0
 {
@@ -931,21 +933,21 @@ struct UnkObj1415B0
     void *mField08; // 0x08
 };
 
-void func_001415B0(UnkObj1415B0 *arg0)
+void func_001415B0(UnkObj1415B0 *arg0, f32 arg1)
 {
     int *p = arg0->mField00;
     int t = *p;
     if (t == 1)
-        func_00143610(arg0->mField08, p);
+        func_00143610((int)arg0->mField08, (UnkRes143438 *)p, arg1);
     else if (t > 1)
     {
         if (t < 5)
-            ((void (*)(void *, int *))func_001432A0)(arg0->mField08, p);
+            func_001432A0(arg0->mField08, arg1);
     }
 }
 
-void func_00143658(void *, void *);          // 0x00143658
-void func_00143318(void *, void *, f32, f32); // 0x00143318
+void func_00143658(int, UnkRes143438 *, f32, f32); // 0x00143658
+void func_00143318(void *, f32, f32);              // 0x00143318
 extern "C" int Action1A87E8__Fv(void *);
 
 struct UnkEntry141608
@@ -960,13 +962,13 @@ void func_00141608(UnkObj1415B0 *arg0, f32 a, f32 b)
     UnkEntry141608 *e = (UnkEntry141608 *)arg0->mField00;
     int t = e->mField00;
     if (t == 1)
-        func_00143658(arg0->mField08, e);
+        func_00143658((int)arg0->mField08, (UnkRes143438 *)e, a, b);
     else if (t > 1)
     {
         if (t < 5)
         {
             f32 s = e->mField04;
-            func_00143318(arg0->mField08, e, s * a, s * b);
+            func_00143318(arg0->mField08, s * a, s * b);
         }
     }
 }
@@ -1055,16 +1057,14 @@ void func_00141470(void)
 }
 #endif
 
-int func_00142EB8(const char *, int, f32, f32);
 int func_00143100(const char *arg0, int arg1)
 {
     f32 v = gGameCtx262250->mField37C * 0.5f;
-    return func_00142EB8(arg0, arg1, v, v);
+    return PlayVagStream142EB8(arg0, arg1, v, v);
 }
 
 extern "C" {
 void *HashTableCreate1B9B60__Fi(int);
-void func_001BB8B8__FPCcPc(const char *, char *);
 void func_002333C8__FPc(char *);
 int func_002404D8__FPcii(char *, int, int);
 void func_001A5818();
@@ -1154,7 +1154,7 @@ void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
         k += 1;
         p3 += 0x14;
     } while (k < 2U);
-    func_001BB8B8__FPCcPc("MODULES:multistr.irx", sp0);
+    func_001BB8B8("MODULES:multistr.irx", sp0);
     func_002333C8__FPc(sp0 + 6);
     while (func_002404D8__FPcii(sp0, 0, 0) < 0)
         ;
@@ -1308,3 +1308,124 @@ void ParseSound143AB8(UnkParser143AB8 *arg0, UnkSound143AB8 *arg1)
         arg1->mRetrigger00 = sp44;
 }
 #endif
+
+int SOUND_PlayStream(int, int, int, int, int, int, int, int, int);     // 0x001A5AC8
+int func_001A5D88(int, unsigned int, int, int, int, int, int);         // 0x001A5D88
+
+// Plays the stream arg0 at the volume of the options.
+void func_001431D8(void *arg0)
+{
+    int volume = FloatToInt(gGameCtx262250->mField37C * 8191.5f);
+    UnkObj143170 *obj = func_00142E58(data_0025E5E0, arg0);
+    SOUND_PlayStream(obj->mField0C, obj->mField04, obj->mField08, volume, volume, HzToPitch1A9370(48000), 1, 0, 0);
+}
+
+// Sets the volume (0 to 1) of the stream arg0.
+void func_001432A0(void *arg0, f32 arg1)
+{
+    UnkObj143170 *obj = func_00142E58(data_0025E5E0, arg0);
+    func_001A6150(obj->mField08, FloatToInt(arg1 * 8191.5f), FloatToInt(arg1 * 8191.5f));
+}
+
+// The same with a volume for each side.
+void func_00143318(void *arg0, f32 arg1, f32 arg2)
+{
+    UnkObj143170 *obj = func_00142E58(data_0025E5E0, arg0);
+    func_001A6150(obj->mField08, FloatToInt(arg1 * 8191.5f), FloatToInt(arg2 * 8191.5f));
+}
+
+// Plays a loaded sound with a volume for each side. Returns its voice, or -1.
+int func_00143568(UnkRes143438 *arg0, f32 arg1, f32 arg2)
+{
+    int voice = Action1A8C10At142D90();
+    if (voice != -1)
+    {
+        f32 volume = (u16)arg0->mField0E;
+        func_001A5D88(arg0->mField04, voice, FloatToInt(volume * arg1), FloatToInt(volume * arg2), (u16)arg0->mField0C, 0, 0);
+    }
+    return voice;
+}
+
+// Sets the volume of the voice arg0, which plays arg1.
+void func_00143610(int arg0, UnkRes143438 *arg1, f32 arg2)
+{
+    int volume = FloatToInt((u16)arg1->mField0E * arg2);
+    func_001A6150(arg0, volume, volume);
+}
+
+// The same with a volume for each side.
+void func_00143658(int arg0, UnkRes143438 *arg1, f32 arg2, f32 arg3)
+{
+    f32 volume = (u16)arg1->mField0E;
+    func_001A6150(arg0, FloatToInt(volume * arg2), FloatToInt(volume * arg3));
+}
+
+struct StreamReq1BFAD0
+{
+    int GetField10(); // 0x001BFAE8
+};
+
+struct StreamReq1BFAF0
+{
+    int GetSize08(); // 0x001BFAF8
+};
+
+struct UnkMusic142EB8
+{
+    char pad00[0x4];
+    int mVoice04;   // 0x04
+    int mAddress08; // 0x08: -1 when the sound memory is full
+    int mStream0C;  // 0x0C
+    int mSize10;    // 0x10
+};
+
+extern "C" int func_00142A00(int *);                             // 0x00142A00
+void *func_001BF6E8(void *);                                     // 0x001BF6E8
+void func_001BFB00(int);                                         // 0x001BFB00
+void func_001A7488(int, unsigned int, unsigned int, int, unsigned int); // 0x001A7488
+void func_001A75F0(int, const char *, unsigned int);             // 0x001A75F0
+void func_001A6670(int, unsigned int, unsigned int);             // 0x001A6670
+void StrCat151D70(char *, const char *);                         // 0x00151D70
+int SOUND_PlayStream(int, int, int, int, int, int, int, int, int); // 0x001A5AC8
+
+// Plays the file name + ".vag" as a stream, from memory when the files are packed, and returns its handle.
+int PlayVagStream142EB8(const char *name, int, f32 left, f32 right)
+{
+    char path[0x400];
+    int handle = func_00142A00(data_0025E5E0);
+    if (handle != 0)
+    {
+        strcpy(path, name);
+        StrCat151D70(path, ".vag");
+        UnkMusic142EB8 *music = (UnkMusic142EB8 *)func_00142E58(data_0025E5E0, (void *)handle);
+        music->mAddress08 = Action1A8C10At142D70();
+        if (music->mAddress08 != -1)
+        {
+            int volumeL = FloatToInt(left * 16383.0f);
+            int volumeR = FloatToInt(right * 16383.0f);
+            if (data_0025E5E0[2] != 0)
+            {
+                void *req = func_001BF6E8(path);
+                if (req != 0)
+                {
+                    int data = ((StreamReq1BFAD0 *)req)->GetField10();
+                    func_001A7488(music->mStream0C, data, ((StreamReq1BFAF0 *)req)->GetSize08(), 1, 0x30);
+                    func_001BFB00((int)req);
+                }
+            }
+            else
+            {
+                func_001BB8B8(path, path);
+                func_001A75F0(music->mStream0C, path, 0x30);
+            }
+            func_001A6670(music->mVoice04, music->mSize10, 0x10000);
+            SOUND_PlayStream(music->mStream0C, music->mVoice04, music->mAddress08, volumeL, volumeR, HzToPitch1A9370(48000), 1, 0, 0);
+        }
+        else
+        {
+            func_00142DE0(data_0025E5E0, (void *)handle);
+            handle = 0;
+        }
+    }
+    return handle;
+}

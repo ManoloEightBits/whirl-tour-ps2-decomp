@@ -1,3 +1,4 @@
+#include "common/ftoi.h"
 #include "common/types.h"
 #include "common/libc.h"
 #include "game/GL.h"
@@ -14,23 +15,23 @@ void func_00168318()
     ((void (*)())func_00168338)();
 }
 
-void func_00168B38();                   // 0x00168B38
-
 // UnkObj168A20 (0x00168A20..0x00168A40): no RTTI; its layout is the fields these methods use.
 struct UnkObj168A20
 {
-    char field_0x0[0x4];
-    f32 mField4;                   // 0x4
+    f32 mField0;                   // 0x0: how long it lasts
+    f32 mField4;                   // 0x4: its age
     char field_0x8[0x4];
     int mFieldC;                   // 0xC
     f32 mField10;                  // 0x10
-    char field_0x14[0xC];
+    char field_0x14[0x8];
+    f32 *mField1C;                 // 0x1C
     f32 *mField20;                 // 0x20
     u8 *mField24;                  // 0x24
     f32 *mField28;                 // 0x28
 
     void Method168A20(f32 fparg0); // 0x00168A20
     void Method168A40();           // 0x00168A40
+    void Method168B38();           // 0x00168B38
 };
 
 void UnkObj168A20::Method168A20(f32 fparg0)
@@ -43,7 +44,7 @@ void UnkObj168A20::Method168A40()
 {
     if (mFieldC >= 2)
     {
-        func_00168B38();
+        Method168B38();
         glEnable(GL_BLEND);
         glEnable(GL_TEXTURE_2D);
         glBindTexture(GL_TEXTURE_2D, 0xCDEE3B39);
@@ -403,7 +404,7 @@ void DrawQuadArray168E60(int *arg0)
         char *elem = (char *)*ArrayGetElement1BB098__FPvi(*arg0, i);
         if (*(int *)(elem + 0xC) >= 2)
         {
-            ((void (*)(void *))func_00168B38)(elem);
+            ((UnkObj168A20 *)elem)->Method168B38();
             glEnable(0xBE2);
             glEnable(0xDE1);
             glBindTexture(0xDE1, 0xCDEE3B39);
@@ -552,3 +553,17 @@ void func_00168D28()
     data_002624B0 = 0;
 }
 
+// Writes the alpha of the two vertices of each step of a trail, faded by its age.
+void UnkObj168A20::Method168B38()
+{
+    u8 *color = mField24;
+    f32 *fade = mField1C;
+    f32 left = 1.0f - mField4 / mField0 >? 0.0f;
+    for (int i = 0; i < mFieldC; i++)
+    {
+        color[3] = FloatToInt(fade[0] * left * 255.0f);
+        color[7] = FloatToInt(fade[1] * left * 255.0f);
+        fade += 2;
+        color += 8;
+    }
+}

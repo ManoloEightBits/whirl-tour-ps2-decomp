@@ -757,8 +757,6 @@ SceneNode1974D8 *SceneNodeListFindByName197B18(SceneNode1974D8 **arg0, const cha
     return ret;
 }
 
-#ifdef NON_MATCHING
-// 0x00197AB8, 0x00197510: game has an extra nop before jal Destroy1975D0.
 void SceneNodeListRequestDestroy197AB8(int arg0)
 {
     SceneNode1974D8 *cur = *(SceneNode1974D8 **)arg0;
@@ -768,7 +766,7 @@ void SceneNodeListRequestDestroy197AB8(int arg0)
         do
         {
             if (cur->mFlags14 & 0x10)
-                cur->mFlags14 |= 0x20;
+                do { cur->mFlags14 |= 0x20; } while (0);
             else
                 cur->Destroy1975D0();
             cur = next;
@@ -791,7 +789,7 @@ void SceneNodeUpdate197510(SceneNode1974D8 *arg0, f32 arg1)
     if (arg0->mFlags14 & 0x20)
     {
         if (arg0->mFlags14 & 0x10)
-            arg0->mFlags14 |= 0x20;
+            do { arg0->mFlags14 |= 0x20; } while (0);
         else
             arg0->Destroy1975D0();
     }
@@ -811,7 +809,6 @@ void SceneNodeUpdate197510(SceneNode1974D8 *arg0, f32 arg1)
         }
     }
 }
-#endif
 
 UnkObj195AD0 *func_001962D8(int arg0, int arg1, u32 arg2, int arg3)
 {
@@ -970,8 +967,6 @@ int func_00196038(int *arg0)
 void func_00197680(SceneNode1974D8 *); // 0x00197680
 extern "C" void SceneNodeUpdate197510__Fv(SceneNode1974D8 *, f32);
 
-#ifdef NON_MATCHING
-// 0x00197998: still differs from the game.
 void func_00197998(SceneNode1974D8 **arg0, f32 arg1)
 {
     SceneNode1974D8 *cur = *arg0;
@@ -984,7 +979,7 @@ void func_00197998(SceneNode1974D8 **arg0, f32 arg1)
             cur->mDeltaTime10 = arg1;
             if (cb != 0)
             {
-                cur->mFlags14 |= 0x10;
+                do { cur->mFlags14 |= 0x10; } while (0);
                 cb(cur);
                 cur->mFlags14 &= ~0x10;
             }
@@ -1020,7 +1015,6 @@ void func_00197998(SceneNode1974D8 **arg0, f32 arg1)
         } while (next != 0);
     }
 }
-#endif
 
 int func_00196648(int); // 0x00196648
 

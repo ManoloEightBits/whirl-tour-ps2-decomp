@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "common/ftoi.h"
+#include "common/cpu_count.h"
 
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
@@ -644,7 +646,7 @@ extern "C" void func_0010BD68__FP12UnkMsg10BD68();
 extern "C" void func_0015F580__FP12UnkObj15F580iii();
 
 extern "C" {
-void func_00100140(f32 *, f32, f32, f32);
+void func_00100140(f32, f32, f32);
 void func_001005D0(void);
 void func_001990C8__Ff(f32);
 void func_001BC800__Ff(f32);
@@ -739,19 +741,19 @@ extern "C" void func_001BC800__Ff(f32);
 extern "C" void func_001BC8B0__Ff(f32);
 extern f32 data_00258F00;
 
-#ifdef NON_MATCHING
-// 17/26 diffs (24/29 with mfc0): mfc0 Count timer + data_00258F00 scheduling
+// One turn of the main loop.
 void func_00100B78(void)
 {
     func_001005D0();
     f32 dt = data_00258F00;
-    func_00100140(&data_0025E724, data_0025E724, data_0025E728, dt);
+    func_00100140(data_0025E724, data_0025E728, dt);
     func_001990C8__Fv(dt);
+    GetCpuCount();
     func_001BC800__Ff(dt);
+    GetCpuCount();
     func_001BC8B0__Ff(0.0f);
     func_001A4DA8();
 }
-#endif
 
 extern "C" void *func_001BD558__Fii(int, int);
 extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
@@ -814,3 +816,59 @@ void Destroy__14UnkArray1BB0D0(int); // 0x001BB0D0
 void func_0010BD68();               // 0x0010BD68
 void func_0015F580();               // 0x0015F580
 
+struct UnkObj1C1B50
+{
+    char pad00[0x180];
+};
+
+extern "C" int GetThreadId();                          // 0x00239850
+extern "C" int ChangeThreadPriority(int, int);         // 0x002397F0
+int func_001C1B50(UnkObj1C1B50 *, int, int, int);      // 0x001C1B50: opens a controller port
+int func_00150A90();                                   // 0x00150A90
+void func_001A4D78(int, int, int);                     // 0x001A4D78
+void *func_00142C78(int, int, int);                    // 0x00142C78
+void func_00129DB0();                                  // 0x00129DB0
+extern int data_00258F2C;                              // 0x00258F2C
+extern long data_00258F30;                             // 0x00258F30
+extern UnkObj1C1B50 data_00258F40[4];                  // 0x00258F40
+
+// Starts the IOP modules, the controllers, the graphics (width x height) and the sound.
+void InitSystem1009B8(int arg0, int arg1, f32 width, f32 height)
+{
+    func_00129DB0();
+    ChangeThreadPriority(GetThreadId(), 13);
+    func_001BBBE8();
+    func_001BB570("MODULES:", "/modules/");
+    LoadIopModules1AD650(1, 1, "MODULES:", data_00258F08);
+    data_00258F30 = 0x11940000;
+    for (int i = 0; i < 4; i++)
+        func_001C1B50(&data_00258F40[i], i, 0, 0x20);
+    func_001A4D78(func_00150A90(), FloatToInt(width), FloatToInt(height));
+    func_00142C78(arg0, arg1, data_00258F2C);
+}
+
+extern int gFrameStart258F24;    // 0x00258F24
+extern int gFrameEnd258F28;      // 0x00258F28
+extern f32 gMaxFrameRate25E72C;  // 0x0025E72C
+extern "C" int func_00246AB8(int); // 0x00246AB8
+
+// Works out how long the last frame took (data_00258F00, in seconds). When it was too short it waits for the next
+// vertical blank and takes the length of a frame at the highest rate.
+extern "C" void func_001005D0(void)
+{
+    int now = GetCpuCount();
+    gFrameEnd258F28 = now;
+    int cycles = now - gFrameStart258F24;
+    int rate = (u32)CPU_CLOCK / cycles;
+    rate = rate / 10 * 10;
+    if (FloatToInt(gMaxFrameRate25E72C) < rate)
+    {
+        func_00246AB8(0);
+        data_00258F00 = 1.0f / gMaxFrameRate25E72C;
+    }
+    else
+    {
+        data_00258F00 = IntToFloat(cycles) / IntToFloat(CPU_CLOCK);
+    }
+    gFrameStart258F24 = GetCpuCount();
+}

@@ -1,5 +1,8 @@
 #include "common/types.h"
 #include "game/Parser.h"
+#include "common/ftoi.h"
+#include "game/FEScreen.h"
+#include "game/GameCtx.h"
 
 #include "common/libc.h"
 
@@ -759,7 +762,6 @@ void func_00183AF8__FPc();
 void func_00127460();
 }
 
-#ifdef NON_MATCHING
 void InitWorldDb1285B0(char *arg0, int *arg1)
 {
     func_00198F58__Fi(0x40000);
@@ -771,10 +773,9 @@ void InitWorldDb1285B0(char *arg0, int *arg1)
         SetStr27B538__FPCc("cdrom0:");
     else
         SetStr27B538__FPCc("host0:");
-    QueueAssetLoad125FA8__FiPCcii(0, "data/scripts/system.ddf", (void *)Action127848, arg1);
+    do { QueueAssetLoad125FA8__FiPCcii(0, "data/scripts/system.ddf", (void *)Action127848, arg1); } while (0);
     *(void **)(arg0 + 8) = (void *)func_00127460;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00128AF8: 61/98 diffs — float constant order and WorldSpawn loop indexing.
@@ -1061,3 +1062,38 @@ extern UnkKeyword data_0025DD48[];
 extern "C" void func_001C2B30(UnkParser *, f32);
 extern "C" void func_001BB570__FPCcT0(const char *, const char *);
 
+extern int gUniverseDebugMenuIndex25DE24; // 0x0025DE24
+extern f32 data_0025E724;
+extern f32 data_0025E728;
+extern "C" void func_0019AB00(int);              // 0x0019AB00
+void SetViewport19AE48(int, int, int, int, int); // 0x0019AE48
+
+struct UniverseDebugMenu129938
+{
+    char pad00[0x4];
+    WorldDef *mWorld04; // 0x04: the one chosen
+    char pad08[0x8];
+    void *mWorlds10;    // 0x10
+};
+
+// The menu that lists every world: two buttons move the cursor and a third one chooses.
+int UpdateUniverseDebugMenu129938(UniverseDebugMenu129938 *arg0)
+{
+    int ret = 0;
+    SetViewport19AE48(data_0025DE20, 0, 0, FloatToInt(data_0025E724), FloatToInt(data_0025E728));
+    func_0019AB00(data_0025DE20);
+    int count = GetCount__14UnkArray1BB0D0(arg0->mWorlds10);
+    int buttons = gFEPad2659B0->mButtons1C;
+    if (buttons & 0x40000000)
+        gUniverseDebugMenuIndex25DE24--;
+    if (buttons & 0x10000000)
+        gUniverseDebugMenuIndex25DE24++;
+    gUniverseDebugMenuIndex25DE24 = (gUniverseDebugMenuIndex25DE24 + count) % count;
+    if (buttons & 0x80000)
+    {
+        arg0->mWorld04 = (WorldDef *)ArrayGetElement1BB098(arg0->mWorlds10, gUniverseDebugMenuIndex25DE24);
+        gGameCtx262250->mField18 = arg0->mWorld04->mLevelTypeD50;
+        ret = arg0->mWorld04->mField18D8 != 0;
+    }
+    return ret;
+}

@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "common/libc.h"
+#include "common/cpu_count.h"
 
 // Functions of 0x001BC000..0x001BFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -918,16 +919,21 @@ struct UnkObj1BCAC0
 {
     void *mField00;                    // 0x00
     int mField04;                      // 0x04
-    int mField08;                      // 0x08
+    void (*mRun08)(void *, int);       // 0x08
     void (*mCallback0C)(void *, int);  // 0x0C
     int mField10;                      // 0x10
     int mField14;                      // 0x14
-    char pad18[0x14];
+    int mField18;                      // 0x18
+    f32 mTime1C;                       // 0x1C: the last time step
+    f32 mDelay20;                      // 0x20
+    int mFlags24;                      // 0x24
+    int mField28;                      // 0x28
     UnkObj1BCAC0 *mChildren2C;         // 0x2C
+    char pad30[0x8];
+    int mCycles38;                     // 0x38: what it and its children took
 };
 
-#ifdef NON_MATCHING
-// 0x001BCAC0: game has extra nops before lw/jal in child loop and MemFree.
+// Ends a task and its children.
 void func_001BCAC0(int arg0Int)
 {
     UnkObj1BCAC0 *arg0 = (UnkObj1BCAC0 *)arg0Int;
@@ -939,7 +945,7 @@ void func_001BCAC0(int arg0Int)
         arg0->mField10 = 0;
     }
     if (arg0->mCallback0C != 0)
-        arg0->mCallback0C(arg0, arg0->mField14);
+        do { arg0->mCallback0C(arg0, arg0->mField14); } while (0);
     UnkObj1BCAC0 *c = arg0->mChildren2C;
     UnkObj1BCAC0 *next = (UnkObj1BCAC0 *)c->mField00;
     if (next != 0)
@@ -953,7 +959,6 @@ void func_001BCAC0(int arg0Int)
     }
     MemFree1BD978(arg0);
 }
-#endif
 
 // A ring buffer of fixed-size elements: RingInit1BDCC0 sets count 0, read and write pointers at the start,
 // capacity and element size; RingPop1BDB20 copies out the element at the read pointer and wraps it at the end;
@@ -1461,8 +1466,7 @@ void func_001BD308(ListHead1BD308 *arg0, ListHead1BD308 *arg1)
     } while (0);
 }
 
-#ifdef NON_MATCHING
-// 0x001BCBB8: same 2 extra nops before lw/jal in child loop as func_001BCAC0
+// Ends the children of a task.
 void func_001BCBB8(UnkObj1BCAC0 *arg0)
 {
     UnkObj1BCAC0 *c = arg0->mChildren2C;
@@ -1477,7 +1481,7 @@ void func_001BCBB8(UnkObj1BCAC0 *arg0)
             c->mField10 = 0;
         }
         if (c->mCallback0C != 0)
-            c->mCallback0C(c, c->mField14);
+            do { c->mCallback0C(c, c->mField14); } while (0);
         UnkObj1BCAC0 *sub = c->mChildren2C;
         UnkObj1BCAC0 *subNext = (UnkObj1BCAC0 *)sub->mField00;
         if (subNext != 0)
@@ -1494,7 +1498,6 @@ void func_001BCBB8(UnkObj1BCAC0 *arg0)
         next = (UnkObj1BCAC0 *)next->mField00;
     }
 }
-#endif
 
 void func_001BDD78(void *arg0, f32 dt)
 {
@@ -2048,8 +2051,6 @@ void *func_001BE758()
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x001BF3A0: 19/41 diffs; s0/s1/s2/s3 register swap around MemAlloc1BD958.
 int func_001BF3A0(void *arg0Void, int arg1)
 {
     char *arg0 = (char *)arg0Void;
@@ -2068,13 +2069,12 @@ int func_001BF3A0(void *arg0Void, int arg1)
             memcpy(v0, a1, *(int *)(arg0 + 8) * 0xC);
             MemFree1BD978(*(void **)(arg0 + 0x1C));
         }
-        *(int *)(arg0 + 0xC) = s2;
-        *(void **)(arg0 + 0x1C) = v0;
+        do { *(int *)(arg0 + 0xC) = s2; } while (0);
         ret = 1;
+        *(void **)(arg0 + 0x1C) = v0;
     }
     return ret;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x001BE588: 64/101 diffs; s3/s4/s5 register allocation & UnkObj1BEB60 inline.
@@ -2211,7 +2211,6 @@ struct UnkNode1BCCE8
     int key;             // 0x18
 };
 
-#ifdef NON_MATCHING
 void func_001BCCE8(UnkNode1BCCE8 *arg0, void *arg1Void)
 {
     char *arg1 = (char *)arg1Void;
@@ -2224,13 +2223,12 @@ void func_001BCCE8(UnkNode1BCCE8 *arg0, void *arg1Void)
         a0 = v1;
         v1 = a0->next;
     }
-    *a0->prev = arg0;
+    do { *a0->prev = arg0; } while (0);
     arg0->prev = a0->prev;
     a0->prev = &arg0->next;
     arg0->next = a0;
     arg0->self = arg0;
 }
-#endif
 
 #ifdef NON_MATCHING
 int func_001BFFF0(const char *arg0)
@@ -2430,3 +2428,57 @@ int *func_001BD3C8(int **arg0)
         return 0;
     return (*p != 0) ? p : 0;
 }
+
+#ifdef NON_MATCHING
+// Runs a task and then its children. With a delay it waits for mDelay20 seconds first.
+// 54 of 103 words differ: task is in $s1 and the address of data_0027B6B8 in $s2 (here they are swapped), and a nop aligns the
+// first GetCpuCount() to 8 bytes. "Padding before a branch target" in docs/MATCHING.md says what makes that nop.
+void func_001BC508(void *arg0, f32 arg1)
+{
+    UnkObj1BCAC0 *task = (UnkObj1BCAC0 *)arg0;
+    func_001BCF08((int *)data_0027B6B8, (int)task);
+    task->mDelay20 -= arg1;
+    task->mTime1C = arg1;
+    if (task->mDelay20 <= 0.0f)
+    {
+        do { task->mDelay20 = 0.0f; } while (0);
+        task->mFlags24 = (task->mFlags24 | 0x20000) & ~0x10000;
+    }
+    else
+    {
+        task->mFlags24 &= ~0x20000;
+    }
+    int start;
+    do { start = GetCpuCount(); } while (0);
+    if (task->mFlags24 & 0x10000)
+    {
+        if (task->mFlags24 & 0x20000)
+        {
+            if (task->mRun08 != 0)
+                task->mRun08(task, task->mField14);
+        }
+    }
+    else
+    {
+        if (task->mRun08 != 0)
+            task->mRun08(task, task->mField14);
+    }
+    task->mCycles38 = GetCpuCount() - start;
+    if (func_001BCF00((int *)data_0027B6B8) != 0)
+    {
+        func_001BCF08((int *)data_0027B6B8, 0);
+        if (!(task->mFlags24 & 0x40000))
+        {
+            UnkObj1BCAC0 *child = task->mChildren2C;
+            UnkObj1BCAC0 *next = (UnkObj1BCAC0 *)child->mField00;
+            while (next != 0)
+            {
+                func_001BC508(child, arg1);
+                task->mCycles38 += child->mCycles38;
+                child = next;
+                next = (UnkObj1BCAC0 *)next->mField00;
+            }
+        }
+    }
+}
+#endif

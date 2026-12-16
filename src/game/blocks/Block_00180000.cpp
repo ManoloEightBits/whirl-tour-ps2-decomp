@@ -1,3 +1,4 @@
+#include "common/ftoi.h"
 #include "common/types.h"
 
 #include "common/libc.h"
@@ -1443,12 +1444,13 @@ int func_001833F8(char *arg0, char *arg1)
 }
 
 #ifdef NON_MATCHING
+// 1 of 12 instructions, the same as in func_001273D8: an andi 0xFFFF of the index that was just read.
 void func_00182100(void *arg0, int arg1, int arg2, int arg3, f32 fparg0)
 {
     struct Elem { int a; int b; f32 c; int d; };
     Elem *e = &((Elem *)((char *)arg0 + 0x2C))[(*(u16 *)((char *)arg0 + 0x28))++];
     e->d = arg1;
-    e->a = arg2;
+    do { e->a = arg2; } while (0);
     e->b = arg3;
     e->c = fparg0;
 }
@@ -1509,3 +1511,14 @@ f32 func_00174448(void *, void *);   // 0x00174448
 void func_00184858(void *, void *, void *); // 0x00184858
 extern "C" f32 fmodf(f32, f32); // 0x002475A8
 
+struct UnkItem180E70
+{
+    char pad00[0x8];
+    f32 mField08; // 0x08
+};
+
+// Order for qsort: by mField08, from the lowest.
+int func_00180E70(const UnkItem180E70 *arg0, const UnkItem180E70 *arg1)
+{
+    return FloatToInt((arg0->mField08 - arg1->mField08) * 1000.0f);
+}

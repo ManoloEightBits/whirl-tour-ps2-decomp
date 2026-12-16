@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "game/GL.h"
+#include "common/ftoi.h"
 #include "game/UnkArray.h"
 
 // Functions of 0x0014C000..0x0014FFFF whose class and translation unit are not known yet.
@@ -892,7 +893,9 @@ void func_0014E8F0(UnkObj14E860 *arg0)
 }
 #endif
 
-void func_0014C2D8();                          // 0x0014C2D8
+struct UnkArg14C2D8;
+struct UnkSub14C2D8;
+void func_0014C2D8(UnkArg14C2D8 *, UnkSub14C2D8 *); // 0x0014C2D8
 void Action197AB8At14C3C0(int, int);           // 0x0014C3C0
 void ListInit1BD228(void *);                    // 0x001BD228
 extern "C" void func_001BD240__FiP11LNode1BD260(void *, int);
@@ -933,7 +936,7 @@ struct UnkObj14C3E0
 // 0x0014C3E0: left unfinished when the round was stopped; not compared further
 void func_0014C3E0(int unused, UnkObj14C3E0 *arg1)
 {
-    UnkLink14C3E0 *p = (UnkLink14C3E0 *)func_001BC6A8(func_0014C2D8, 0x1C);
+    UnkLink14C3E0 *p = (UnkLink14C3E0 *)func_001BC6A8((void (*)())func_0014C2D8, 0x1C);
     arg1->mField70 = p;
     if (p != 0)
     {
@@ -1618,4 +1621,50 @@ int func_0014FC90(char *arg0, void *arg1)
         }
     }
     return 0;
+}
+
+struct UnkArg14C2D8
+{
+    char pad00[0x1C];
+    f32 mField1C; // 0x1C
+};
+
+struct UnkObj14C2D8
+{
+    char pad00[0xC];
+    char mSub0C[0x8]; // 0x0C
+    f32 mField14;     // 0x14
+    int mField18;     // 0x18
+    int mField1C;     // 0x1C: a scene root
+};
+
+struct UnkSub14C2D8
+{
+    UnkObj14C2D8 *mField00; // 0x00
+    void *mHead04;          // 0x04: list of scene nodes
+    void *mEnd08;           // 0x08
+};
+
+void func_00136C20(int, f32);                    // 0x00136C20
+extern "C" void func_00115F80(int, void *);      // 0x00115F80
+void func_001980E8(void *, f32);                 // 0x001980E8
+void func_00197998(void *, f32);                 // 0x00197998
+extern "C" void func_0019AB00(int);              // 0x0019AB00
+void SceneNodeListDraw197A70(void **);           // 0x00197A70
+extern f32 data_0025E724;
+extern f32 data_0025E728;
+
+void func_0014C2D8(UnkArg14C2D8 *arg0, UnkSub14C2D8 *arg1)
+{
+    void **list = &arg1->mHead04;
+    UnkObj14C2D8 *obj = arg1->mField00;
+    func_00136C20((int)obj, arg0->mField1C);
+    func_00115F80(obj->mField18, obj->mSub0C);
+    func_001980E8((void *)obj->mField1C, obj->mField14);
+    func_00197998(list, obj->mField14);
+    glViewport(0, 0, FloatToInt(data_0025E724), FloatToInt(data_0025E728));
+    func_0019AB00(obj->mField1C);
+    SceneNodeListDraw197A70(list);
+    if (arg1->mHead04 == &arg1->mEnd08)
+        func_0014C488((int)arg0, (UnkObj14C488 *)arg1->mField00);
 }

@@ -1276,8 +1276,6 @@ void MemFree1BD978(void *);
 void func_001BE460(int, int);
 void func_001BF0C0(int, int);
 
-#ifdef NON_MATCHING
-// 0x001B9468: 49/70 diffs; &sp400 hoisted before func_001BE268 and nop after lw $a3.
 void func_001B9468(int arg0, int arg1, const char *arg2, const char *arg3)
 {
     char sp0[0x400];
@@ -1291,7 +1289,7 @@ void func_001B9468(int arg0, int arg1, const char *arg2, const char *arg3)
         {
             if (*var_s1 != 0)
             {
-                **var_s1 = var_s2;
+                do { **var_s1 = var_s2; } while (0);
                 void *v0_3 = func_001BE268((int)*var_s1, &sp400);
                 if (v0_3 != 0)
                 {
@@ -1319,7 +1317,6 @@ void func_001B9468(int arg0, int arg1, const char *arg2, const char *arg3)
         ((AssetTable1BEC48 *)temp_v0)->Destroy1BEC48();
     }
 }
-#endif
 
 struct SjisRange1BAE08
 {

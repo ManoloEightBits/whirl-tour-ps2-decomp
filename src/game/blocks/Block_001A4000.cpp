@@ -402,9 +402,6 @@ void glGetFloatv(unsigned int pname, f32 *params)
     }
 }
 
-#ifdef NON_MATCHING
-// 3 of 67 instructions differ: the product by 128 goes before the second half of the address of mAlphaRef, in the game
-// after it. Tried: a local for the result or the product, the operands swapped, a pointer, a barrier.
 void glAlphaFunc(unsigned int func, f32 ref)
 {
     switch (func)
@@ -420,7 +417,6 @@ void glAlphaFunc(unsigned int func, f32 ref)
     }
     data_00267140.mAlphaRef = FloatToInt(ref * 128.0f);
 }
-#endif
 
 void MulMat4x4Vec4_1A4F80(Mat4x4f *m, Vec4f *v, Mat4x4f *out)
 {

@@ -39,7 +39,7 @@ public:
     void ClearAmbientStateD2(u8 mask);           // 0x00122E30
     f32 GetScooterField70();                     // 0x00122E48
     int GetScooterField6C();                     // 0x00122E68
-    f32 Action17F728();                          // 0x00122E88
+    void Action17F728();                         // 0x00122E88
     void Action17E468();                         // 0x00122EA8
     void Action17E450();                         // 0x00122EC8
     int Action17E478();                          // 0x00122EE8

@@ -1,3 +1,4 @@
+#include "common/ftoi.h"
 #include "common/types.h"
 
 // Functions of 0x0012C000..0x0012FFFF whose class and translation unit are not known yet.
@@ -1061,7 +1062,7 @@ void func_0012EF78(void *arg0Void, f32 fparg0)
 #endif
 
 void *func_001BC9D0(void *, int);
-void ArrayGrow1BB1B0(void *, int);
+int ArrayGrow1BB1B0(void *, int);
 void func_001983F0(int, void *, void *);
 void func_00126198(int, void *, void *);
 void *ArrayGetElement1BB098(void *, int);
@@ -1069,7 +1070,6 @@ extern "C" int GetCount__14UnkArray1BB0D0(void *);
 extern "C" void func_0012D618();
 extern "C" void func_0012DA38(void *, void *);
 
-#ifdef NON_MATCHING
 void *func_0012E0E0(int arg0, int arg1, int arg2, f32 fparg0)
 {
     char *temp_v0 = (char *)func_001BC9D0((void *)func_0012E7B8, 0x20);
@@ -1105,7 +1105,7 @@ void *func_0012E0E0(int arg0, int arg1, int arg2, f32 fparg0)
                 var_s0++;
             }
         }
-        *(void **)(temp_v0 + 0xC) = (void *)func_0012E7F8;
+        do { *(void **)(temp_v0 + 0xC) = (void *)func_0012E7F8; } while (0);
     }
     int var_s0_2 = 0;
     while (var_s0_2 < GetCount__14UnkArray1BB0D0(*(void **)(var_s1 + 0)))
@@ -1114,7 +1114,6 @@ void *func_0012E0E0(int arg0, int arg1, int arg2, f32 fparg0)
     }
     return var_s1;
 }
-#endif
 
 extern "C" void Destroy__14UnkArray1BB0D0(void *);
 extern "C" void __builtin_delete(void *);
@@ -1288,4 +1287,49 @@ extern "C" int func_0012CCB0__10AI_VehiclePv(UnkObj12CCB0 *arg0, int arg1)
         }
     }
     return 0;
+}
+
+struct UnkObj12E6F8
+{
+    char pad00[0xBC];
+    s16 mFieldBC;         // 0xBC
+    char padBE[0x12];
+    int mFlagsD0;         // 0xD0
+    char padD4[0x4];
+    UnkObj12E6F8 *mPrevD8; // 0xD8
+    UnkObj12E6F8 *mNextDC; // 0xDC
+};
+
+struct UnkEvent12E6F8
+{
+    char pad00[0x8];
+    f32 mField08; // 0x08
+};
+
+// Event handler of the objects that func_0012E0E0 makes.
+void func_0012E6F8(UnkObj12E6F8 *arg0, void *arg1, unsigned int arg2, UnkEvent12E6F8 *arg3)
+{
+    switch (arg2)
+    {
+    case 19:
+        arg0->mFieldBC = FloatToInt(arg3->mField08);
+        break;
+    case 4:
+        arg0->mFlagsD0 |= 4;
+        func_0012DA38(arg1, arg0);
+        break;
+    case 5:
+        arg0->mFlagsD0 &= ~4;
+        if (arg0->mNextDC != 0)
+        {
+            arg0->mNextDC->mPrevD8 = 0;
+            arg0->mNextDC = 0;
+        }
+        if (arg0->mPrevD8 != 0)
+        {
+            arg0->mPrevD8->mNextDC = 0;
+            arg0->mPrevD8 = 0;
+        }
+        break;
+    }
 }

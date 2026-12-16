@@ -759,7 +759,6 @@ void func_0018E260(char *arg0, Vec3f *arg1)
     arg1->z += v.z;
 }
 
-#ifdef NON_MATCHING
 char *AI_AttackThrow_Ctor_0018E470(char *arg0, void *arg1, void *arg2, int arg3, int arg4, void *arg5, int arg6)
 {
     func_00101AA0(arg0, (int)arg1, (int)arg2, arg3, arg4, arg5, 0);
@@ -769,11 +768,12 @@ char *AI_AttackThrow_Ctor_0018E470(char *arg0, void *arg1, void *arg2, int arg3,
     Vec3f *v = (Vec3f *)(arg0 + 0x44);
     v->x = 0.0f;
     v->z = 0.0f;
-    v->y = 0.0f;
+    do { v->y = 0.0f; } while (0);
     *(f32 *)(arg0 + 0x50) = 3.0f;
     return arg0;
 }
 
+#ifdef NON_MATCHING
 extern "C" {
 void *__11SoundEffectiPC5Vec3fifff(void *, int, Vec3f *, int, f32, f32, f32);
 void *func_0018CF78__FPciiiiT0(void *, char *, void *, int, int, void *);

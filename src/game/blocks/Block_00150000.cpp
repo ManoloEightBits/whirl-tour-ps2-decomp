@@ -1,3 +1,5 @@
+#include "common/ftoi.h"
+#include "common/cpu_count.h"
 #include "common/types.h"
 
 #include "common/libc.h"
@@ -124,7 +126,9 @@ struct UnkObj151978
     u16 mCount06;   // 0x06
     void *mField08; // 0x08
     void *mArr0C;   // 0x0C
-    char pad10[0x0C];
+    void (*mBefore10)(UnkObj151978 *); // 0x10
+    void (*mAfter14)(UnkObj151978 *);  // 0x14
+    int mCycles18;  // 0x18
     int mField1C;   // 0x1C
     int mField20;   // 0x20
     int mField24;   // 0x24
@@ -132,7 +136,13 @@ struct UnkObj151978
     int mField2C;   // 0x2C
 };
 
-extern "C" int func_00151578(const void *, const void *);
+struct UnkItem151578
+{
+    int mField00;
+    f32 mField04; // 0x04
+};
+
+extern "C" int func_00151578(const void *, const void *); // order for qsort: by mField04, from the highest
 
 extern int data_002B24E8[];
 
@@ -1159,5 +1169,122 @@ void UnlockScooterGlobal(int arg0)
             ((GameCtx153C10 *)gGameCtx262250)->mField118 = 1;
         }
     }
+}
+#endif
+
+extern "C" int func_00151578(const void *arg0, const void *arg1)
+{
+    return FloatToInt(((*(UnkItem151578 **)arg1)->mField04 - (*(UnkItem151578 **)arg0)->mField04) * 100.0f);
+}
+
+// The light of the shadow map (256 x 256, one byte per cell) at pos, approached by *light in an eighth of a second.
+void ApproachShadowMapLight151628(f32 *light, const f32 *pos, f32 dt)
+{
+    f32 target = 0.0f;
+    if (data_0025E738 != 0)
+    {
+        f32 u = (pos[0] + data_002B24FC * 0.5f) / data_002B24FC;
+        f32 v = (pos[2] + data_002B24F8 * 0.5f) / data_002B24F8;
+        if (u < 0.0f || u >= 1.0f || v < 0.0f || v >= 1.0f)
+            ;
+        else
+        {
+            u8 *p = (u8 *)data_0025E738 + 0x10;
+            int col = FloatToInt(v * 256.0f);
+            int row = FloatToInt((1.0f - u) * 256.0f);
+            p += (row << 8) + col;
+            target = IntToFloat(*p) * (1.0f / 255.0f);
+        }
+    }
+    else
+    {
+        target = 1.0f;
+    }
+    f32 k = dt * 8.0f;
+    *light += (target - *light) * k;
+}
+
+struct UnkModel196000
+{
+    int GetField4(); // 0x00196028
+};
+
+// One thing to draw: a model with its matrix, or a function with one or two arguments.
+struct DrawItem150AE0
+{
+    u16 mKind00;  // 0x00: 0 model, 1 and 2 function
+    u16 mFlags02; // 0x02: 4 drawn with func_001A4DD8(0x9001)
+    int pad04;
+    void *mModel08; // 0x08: or the function
+    int mArg0C;     // 0x0C
+    union
+    {
+        int mArg10;         // 0x10
+        f32 mMatrix10[16];  // 0x10
+    };
+};
+
+void func_001A4DD8(int);        // 0x001A4DD8
+void DrawModel196110(void *);   // 0x00196110
+
+#ifdef NON_MATCHING
+// Draws a list, and keeps the count of each kind and the cycles it took.
+// 123 of 127 instructions: the game keeps the 1 and the 2 of the switch in $s4 and $s3 during the whole loop, which moves
+// every other instruction. Tried: the constants as locals, both orders of the flag test, the two function kinds sharing
+// their end, the counter read without the 64-bit variable.
+void func_00150AE0(UnkObj151978 *arg0)
+{
+    arg0->mCycles18 = GetCpuCount();
+    arg0->mField1C = 0;
+    arg0->mField20 = 0;
+    arg0->mField28 = 0;
+    arg0->mField2C = 0;
+    arg0->mField24 = 0;
+    if ((arg0->mFlags00 & 4) && (arg0->mCount06 != 0 || (arg0->mFlags00 & 2)))
+    {
+        func_001A4DD8(0x9002);
+        if (arg0->mBefore10 != 0)
+            arg0->mBefore10(arg0);
+        for (int i = 0; i < arg0->mCount06; i++)
+        {
+            DrawItem150AE0 *item = ((DrawItem150AE0 **)arg0->mArr0C)[i];
+            arg0->mField20++;
+            if (item->mFlags02 & 4)
+            {
+                func_001A4DD8(0x9001);
+            }
+            else
+            {
+                arg0->mField1C++;
+                func_001A4DD8(0x9002);
+            }
+            switch (item->mKind00)
+            {
+            case 0:
+                glPushMatrix();
+                glMultMatrixf(item->mMatrix10);
+                DrawModel196110(item->mModel08);
+                glPopMatrix();
+                arg0->mField2C += ((UnkModel196000 *)item->mModel08)->GetField4();
+                arg0->mField28++;
+                break;
+            case 1:
+                GetCpuCount();
+                ((void (*)(int))item->mModel08)(item->mArg0C);
+                GetCpuCount();
+                arg0->mField24++;
+                break;
+            case 2:
+                GetCpuCount();
+                ((void (*)(int, int))item->mModel08)(item->mArg0C, item->mArg10);
+                GetCpuCount();
+                arg0->mField24++;
+                break;
+            }
+        }
+        if (arg0->mAfter14 != 0)
+            arg0->mAfter14(arg0);
+    }
+    arg0->mCycles18 = GetCpuCount() - arg0->mCycles18;
 }
 #endif

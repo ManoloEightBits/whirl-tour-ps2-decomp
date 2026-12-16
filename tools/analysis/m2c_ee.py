@@ -19,6 +19,9 @@ Usage:
 3. Instructions that m2c or the disassembler do not know but that GCC makes from plain C (idioms()
    rewrites the input and patch() teaches m2c the result):
    - `sqrt.s` in the R5900 encoding (operand in ft), which rabbitizer prints as `c1 0x...`: `sqrtf(x)`;
+   - `cvt.w.s`, `mfc1`, `dsll32`, `dsra32`: `FloatToInt(x)`, the game's own conversion (include/common/ftoi.h);
+     without the two shifts it is a plain cast;
+   - `mfc0 $r, Count`: `GetCpuCount()` (include/common/cpu_count.h). A read whose value is not used is not in the draft;
    - `max.s`/`min.s`: `M2C_MAX(a, b)`/`M2C_MIN(a, b)`; `rsqrt.s`: `a / sqrtf(b)`;
    - the copy of a structure of 32-bit fields, which the compiler writes as one block of `ldl`/`ldr` (+ `lw`) loads
      and `sdl`/`sdr` (+ `sw`) stores, up to 32 bytes each: `M2C_COPY<bytes>(dst, src)`, an assignment
@@ -30,6 +33,8 @@ Usage:
 import sys
 
 COPY = 'structcopy.fictive'
+FTOI = 'ftoi.fictive'
+CPU_COUNT = 'cpucount.fictive'
 LOADS = {'ldr': 8, 'lw': 4}
 STORES = {'sdr': 8, 'sw': 4}
 
@@ -71,6 +76,40 @@ def join_copy_loop(insns, text, i, make):
     text[copy] = (COPY, size) + text[copy][2:]
 
 
+def drop_narrowing(insns, text, i):
+    """Remove the `dsll32 Y, X, 0; dsra32 Y, Y, 0` that narrows to int the value that insns[i] leaves in X (a move stays when
+    Y is another register). Other instructions can stand between, but none that jumps or uses X. Returns whether
+    it found them."""
+    x = insns[i][1] >> 16 & 31
+    for k in range(i + 1, min(i + 11, len(insns) - 1)):
+        w, ins = insns[k][1:]
+        if w & 0xFFFF07FF == x << 16 | 0x3C:  # dsll32 Y, X, 0
+            y = w >> 11 & 31
+            if insns[k + 1][1] != y << 16 | y << 11 | 0x3F:
+                return False
+            text[k + 1] = 'nop'
+            text[k] = 'nop' if x == y else 'move $%s, $%s' % (ins.rd.name.strip('$'), ins.rt.name.strip('$'))
+            return True
+        if ins.hasDelaySlot() or any(
+                getattr(ins, side)() and getattr(ins, reg).value == x
+                for side, reg in (('readsRs', 'rs'), ('readsRt', 'rt'), ('modifiesRt', 'rt'), ('modifiesRd', 'rd'))):
+            return False
+    return False
+
+
+def float_to_int(insns, text, i):
+    """Make one FloatToInt() of `cvt.w.s $fA, $fB; mfc1 X, $fA` and the narrowing of X, when insns[i] is the cvt.w.s."""
+    word = insns[i][1]
+    if word >> 21 != 0x230 or word & 0x3F != 0x24 or i + 1 >= len(insns):
+        return
+    move = insns[i + 1][1]
+    if move >> 21 != 0x220 or move & 0x7FF or move >> 11 & 31 != word >> 6 & 31:
+        return
+    if drop_narrowing(insns, text, i + 1):
+        text[i] = 'nop'
+        text[i + 1] = '%s $%s, $f%d' % (FTOI, insns[i + 1][2].rt.name.strip('$'), word >> 11 & 31)
+
+
 def idioms(insns, targets, make):
     """Rewrite the instructions of fix 3. `insns` is [(pc, word, rabbitizer instruction)], `targets` the branch
     targets and `make(word, pc)` decodes a word. Returns (insns, {index: text}): the list has each ldl/sdl as
@@ -82,6 +121,11 @@ def idioms(insns, targets, make):
     for i, (pc, w, _) in enumerate(insns):
         if w >> 26 == 0x11 and w >> 21 & 31 == 0x10 and w & 0x3F == 4:
             text[i] = 'sqrt.s $f%d, $f%d' % (w >> 6 & 31, w >> 16 & 31)
+        elif w >> 21 == 0x230:
+            float_to_int(insns, text, i)
+        elif w & 0xFFE0FFFF == 0x40004800:  # mfc0 X, Count
+            text[i] = '%s $%s' % (CPU_COUNT, insns[i][2].rt.name.strip('$'))
+            drop_narrowing(insns, text, i)
         elif w >> 26 in (0x1A, 0x2C):  # ldl, sdl: offset + 7
             halves.add(i)
             w = (w & 0xFFFF0000 | (w - 7) & 0xFFFF) + 0x04000000
@@ -235,6 +279,8 @@ def teach_idioms(arch):
 
     arch.instrs_destination_first = dict(arch.instrs_destination_first)
     arch.instrs_destination_first.update({
+        FTOI: lambda a: evaluate.fn_op('FloatToInt', [as_f32(a.reg(1))], Type.s32()),
+        CPU_COUNT: lambda a: evaluate.fn_op('GetCpuCount', [], Type.s32()),
         'max.s': pair('M2C_MAX'), 'min.s': pair('M2C_MIN'),
         'rsqrt.s': lambda a: BinaryOp.f32(a.reg(1), '/', evaluate.fn_op('sqrtf', [as_f32(a.reg(2))], Type.f32())),
     })

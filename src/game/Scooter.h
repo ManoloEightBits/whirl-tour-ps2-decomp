@@ -118,13 +118,7 @@ struct UnkScooterSub1CC
     UnkScooterSub1CC_24 *mSub24; // 0x24
 };
 
-struct UnkScooterSub500
-{
-    char field_0x000[4];
-    int mField04;  // 0x004
-    char field_0x008[0x290];
-    int mField298; // 0x298
-};
+struct TrickCombo; // Tricks.h
 
 struct UnkScooterArgC
 {
@@ -280,7 +274,7 @@ public:
     int mField36C;             // 0x36C: set to 1 by TakeDamage
     struct SoundEffect *mField370; // 0x370
     char field_0x374[0x18C];
-    int mField500;             // 0x500
+    TrickCombo *mCombo500;     // 0x500: the combo being made
     int mField504;             // 0x504
     int mField508;             // 0x508
     int mField50C;             // 0x50C

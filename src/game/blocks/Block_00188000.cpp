@@ -880,8 +880,6 @@ int GetText151D40(u16); // 0x00151D40
 void DrawText19B758(TextObj *); // 0x0019B758
 void DrawEnd19A6B0(); // 0x0019A6B0
 
-#ifdef NON_MATCHING
-// 0x00188000: 8 of 33 words differ ($s0/$s1 swap between arg0 and arg1)
 void func_00188000(int *arg0, char *arg1, f32 x, f32 y)
 {
     DrawBegin19A640();
@@ -889,11 +887,10 @@ void func_00188000(int *arg0, char *arg1, f32 x, f32 y)
     f32 *v = (f32 *)(arg1 + 4);
     v[1] = y;
     *(int *)(v + 2) = 0;
-    *(int *)(arg1 + 0x30) = GetText151D40((u16)((int *)arg0[2])[arg0[0]]);
+    do { *(int *)(arg1 + 0x30) = GetText151D40((u16)((int *)arg0[2])[arg0[0]]); } while (0);
     DrawText19B758((TextObj *)arg1);
     DrawEnd19A6B0();
 }
-#endif
 
 void func_0018AEA8(void *); // 0x0018AEA8
 void func_001890E0(char *); // 0x001890E0

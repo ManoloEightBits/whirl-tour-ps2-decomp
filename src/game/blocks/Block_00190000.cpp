@@ -752,7 +752,6 @@ void func_00194330(UnkNode193100 *, int *);
 void EmptyStub1A4E98__Fv(int, u8 *);
 }
 
-#ifdef NON_MATCHING
 // 5/190 diffs at 0x00193100: extra nop before lq $s0 in epilogue.
 void func_00193100(UnkNode193100 *arg0)
 {
@@ -855,10 +854,9 @@ void func_00193100(UnkNode193100 *arg0)
         {
             glEnable(0xB50);
         }
-        glPopMatrix();
+        do { glPopMatrix(); } while (0);
     }
 }
-#endif
 
 int func_00190D88(void *); // 0x00190D88
 int func_001509F0(); // 0x001509F0
