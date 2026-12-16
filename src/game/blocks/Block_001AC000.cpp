@@ -30,6 +30,7 @@ struct UnkObj1AD5F8
 
 void MemFree1BD978(void *); // 0x001BD978
 extern "C" void func_001ACDC0(void *); // 0x001ACDC0
+// These two return an int where they are defined, but 0x001AC2F8 only matches when its file declares both void.
 extern "C" void func_0023F9C8(int);    // 0x0023F9C8
 extern "C" void Return1_24BDA0(void *); // 0x0024BDA0
 extern "C" void func_0024BF18(void *); // 0x0024BF18
@@ -511,10 +512,10 @@ struct UnkObj1AFC18
 };
 
 #ifdef NON_MATCHING
-// 23/70 diffs at 0x001AFC18: bitfield mask scheduling and tail float compare nop.
+// 3/71 at 0x001AFC18: only the nop that aligns the end of the function is missing.
 void func_001AFC18(UnkObj1AFC18 *arg0, u32 arg1, f32 f0)
 {
-    arg0->mFlags00 &= ~3;
+    do { arg0->mFlags00 &= ~3; } while (0);
     switch (arg1)
     {
     case 0:
@@ -538,12 +539,12 @@ void func_001AFC18(UnkObj1AFC18 *arg0, u32 arg1, f32 f0)
         f32 v = arg0->mField14 * f0;
         arg0->mField1C = 1.0f;
         arg0->mField18 = v;
-        arg0->mField08 = v;
         arg0->mField04 = v;
+    do { arg0->mField08 = v; } while (0);
         break;
     }
     case 5:
-        arg0->mFlags00 |= 1;
+        do { arg0->mFlags00 |= 1; } while (0);
         break;
     default:
         break;
@@ -612,8 +613,6 @@ struct UnkElem1AEB00
     int mFlags04;
 };
 
-#ifdef NON_MATCHING
-// 0x001AEB00: still differs from the game.
 void func_001AEB00(UnkObj1AEB00 *arg0)
 {
     if (arg0->mCount0C >= 2)
@@ -630,9 +629,10 @@ void func_001AEB00(UnkObj1AEB00 *arg0)
                 int rem = arg0->mCount0C - next;
                 if (rem != 0)
                 {
-                    memcpy(&arg0->mData10[next * arg0->mStride01],
+                    // Called as a function that returns nothing: with the result of memcpy the arguments are loaded in another order.
+                    ((void (*)(void *, const void *, unsigned int))memcpy)(&arg0->mData10[next * arg0->mStride01],
                            &arg0->mData10[(i + 2) * arg0->mStride01],
-                           rem * 4 * arg0->mStride01);
+                           rem * (arg0->mStride01 * 4));
                 }
                 i--;
             }
@@ -647,7 +647,6 @@ void func_001AEB00(UnkObj1AEB00 *arg0)
             *p -= 1.0f;
     }
 }
-#endif
 
 struct UnkRing1ACFA0
 {
@@ -691,7 +690,7 @@ void func_001ACFA0(int *arg0, int *arg1, int *arg2, int *arg3, UnkRing1ACFA0 *ar
 
 void func_001BBBE8();
 extern "C" char *strcpy(char *, const char *);
-void StrCat151D70(char *, const char *); // 0x00151D70
+char *StrCat151D70(char *, const char *); // 0x00151D70
 void SetStr27B538(const char *); // 0x001BBB58
 void func_001BB8B8(const char *, char *); // 0x001BB8B8
 void sceSifInitRpc(int);
@@ -700,7 +699,7 @@ void sceCdMmode(int);
 void func_002333C8(char *);
 int sceSifRebootIop(char *);
 int sceSifSyncIop();
-void sceFsReset();
+int sceFsReset();
 void strlwr(char *);
 int strstr(const char *, const char *);
 int func_002404D8(char *, int, int);
@@ -711,7 +710,7 @@ void func_00245228();
 void func_00246A50();
 void func_00245E40(int);
 void func_0023F7D8();
-void func_00253D48();
+int func_00253D48();
 void func_00253E88(int, int, int);
 void func_001B4F10();
 void func_001BF9D0(int);

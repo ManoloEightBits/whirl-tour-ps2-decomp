@@ -478,7 +478,7 @@ extern "C" {
 int sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
 }
-void StrCat151D70(char *, const char *);
+char *StrCat151D70(char *, const char *);
 
 #ifdef NON_MATCHING
 // 59/71 diffs at 0x0018FC48: register allocation and return variable around sprintf/func_00190D88.
@@ -1307,7 +1307,7 @@ void AI_AttackQuake_Slot6_0018CD68(char *arg0)
 extern "C" f32 sqrtf(f32);
 extern "C" void func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P19IVP_Event_Collision(void *, void *, void *);
 void func_00192820(void *, f32);
-void PhysicsDestroy1F21A8(void *);
+int PhysicsDestroy1F21A8(void *);
 
 #ifdef NON_MATCHING
 // 94/159 diffs: inner tbl loop register/max.s scheduling

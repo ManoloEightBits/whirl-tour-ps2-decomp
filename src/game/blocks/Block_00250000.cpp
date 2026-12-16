@@ -925,7 +925,7 @@ int func_00252918(int, int, void *); // 0x00252918
 
 #ifdef NON_MATCHING
 // 0x00253648: 8 of 46 words differ
-int func_00253648(int arg0, int arg1, char *arg2, int)
+int func_00253648(int arg0, int arg1, char *arg2)
 {
     if (func_00252F48(arg0, arg1)->mField72 == 1)
     {

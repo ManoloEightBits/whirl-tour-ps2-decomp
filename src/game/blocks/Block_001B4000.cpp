@@ -531,7 +531,7 @@ void func_001B6830(Pose1B6830 *arg0, Mat4x4f *arg1)
 #endif
 
 void func_001AFA08(int, u16 *, int *, f32, f32); // 0x001AFA08
-void func_001AF368(u8 *, u16 *, int, int);      // 0x001AF368
+f32 func_001AF368(u8 *, u16 *, int, int);      // 0x001AF368
 
 int func_001B69B8(Pose1B6830 *arg0, AnimClip1B7 *arg1, f32 arg2, f32 arg3)
 {

@@ -6,7 +6,7 @@
 
 extern "C" void *memset(void *, int, unsigned int);
 
-void func_0021A080(); // 0x0021A080
+int func_0021A080(); // 0x0021A080
 
 struct UnkObj21BF08
 {
@@ -318,7 +318,7 @@ float func_00219C58(UnkObj219C58 *a) { return a->mFieldA4; }
 
 float func_00219D18(UnkObj219D18 *a) { return a->mFieldA4; }
 
-void func_0021A0B0();     // 0x0021A0B0
+int func_0021A0B0();     // 0x0021A0B0
 void func_001F48A0(int);  // 0x001F48A0
 
 void *func_00219F40(void *arg0)

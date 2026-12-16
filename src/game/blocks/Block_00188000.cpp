@@ -550,7 +550,7 @@ f32 func_0018B760(void *arg0Void)
 #endif
 
 int func_001AFD38(void *, f32);
-void func_001AF368(u8 *, u16 *, int, int);
+f32 func_001AF368(u8 *, u16 *, int, int);
 void func_001AFA08(int, u16 *, int *, f32, f32);
 void func_00126708(void *, int);
 void Mat4x4FromQuat1B3BE8(void *, int, int);
@@ -654,7 +654,7 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
 #endif
 
 extern "C" {
-void func_0018FC48__FP12UnkObj18FC48PCcii(int, void *, int, int);
+int func_0018FC48__FP12UnkObj18FC48PCcii(int, void *, int, int);
 void func_00191380__FP12UnkObj191350i(int, int);
 void func_00191410__FP12UnkObj191350i(int, int);
 }

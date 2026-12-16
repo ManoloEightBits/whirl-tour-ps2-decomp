@@ -6,7 +6,7 @@ Usage: verify.py --compilers <dir> --slus <SLUS_204.89> [-D NAME] [-v] [source.c
 Every function compiled from src/ must be listed in config/symbols.txt and must be
 byte-identical to the game at its listed address. Exit status is 0 only when that holds.
 
-Whirl Tour (SLUS_204.89) was compiled with SN Systems ProDG ee-gcc 2.95.3 build 1.14
+Whirl Tour (SLUS_204.89) was compiled with SN Systems ProDG ee-gcc 2.95.3 build 1.07
 at `-O2 -G0 -fno-exceptions -ffast-math` (with C++ RTTI enabled) and assembled with SN's `ps2eeas.exe`
 (ProDG 2.0 build without short-loop padding). The libraries of its runtime region came from the SDK
 compiler, ee-gcc 2.9-ee-991111-01, without `-ffast-math` and with that compiler's GNU `as`.
@@ -38,12 +38,12 @@ SYMBOLS = ROOT / 'config' / 'symbols.txt'
 PROBES = ROOT / 'config' / 'probes.txt'
 TARGET_SHA1 = ROOT / 'pkg' / 'target.sha1'
 
-COMPILER = 'ee-gcc2.95.3-114'
+COMPILER = 'ee-gcc2.95.3-107'
 TOOL_DIR = 'lib/gcc-lib/ee/2.95.3'
 # SN's early ps2eeas.exe (from ee-gcc2.95.2-273a) inserts the nop after mtc1 without
 # over-padding short loops, matching SLUS_204.89's retail assembler behaviour.
 # The runtime region (libc and support code, 0x00228F30..0x00256267) was built with another compiler, the
-# SDK's: it saves $ra with `sd` where -114 uses `sq`. Source files named Block_<address>.cpp (the file name
+# SDK's: it saves $ra with `sd` where -107 uses `sq`. Source files named Block_<address>.cpp (the file name
 # carries its first address; Block_00228F30.cpp holds the runtime part of the first block) whose address
 # lies in that region are compiled with it, at RUNTIME_CFLAGS, and assembled with its own GNU `as`.
 # 0x0023AB38 shows both: it divides by 10.0 (-ffast-math turns that into a product by 0.1) and loads the
@@ -227,10 +227,7 @@ def resolve_assembler(compilers_dir, compiler=COMPILER):
     if compiler == RUNTIME_COMPILER:
         return Path(compilers_dir).resolve() / compiler / RUNTIME_ASSEMBLER_DIR, RUNTIME_ASSEMBLER, RUNTIME_ASFLAGS
     asm_dir = Path(compilers_dir).resolve() / ASSEMBLER_COMPILER / ASSEMBLER_TOOL_DIR
-    if (asm_dir / ASSEMBLER).is_file():
-        return asm_dir, ASSEMBLER, ASFLAGS
-    fallback_dir = Path(compilers_dir).resolve() / COMPILER / TOOL_DIR
-    return fallback_dir, ASSEMBLER, ASFLAGS
+    return asm_dir, ASSEMBLER, ASFLAGS
 
 
 def tool_command(tool_dir, exe, args):
@@ -263,7 +260,11 @@ def compiler_for_addr(addr):
 
 
 def tool_dir_for(compiler_name):
-    return RUNTIME_991111_TOOL_DIR if compiler_name == RUNTIME_COMPILER else TOOL_DIR
+    """The folder of cc1plus.exe in a compiler directory: its version is in the name (ee-gcc2.95.2-273a)."""
+    if compiler_name == RUNTIME_COMPILER:
+        return RUNTIME_991111_TOOL_DIR
+    version = re.match(r'ee-gcc(\d+\.\d+\.\d+)-', compiler_name)
+    return 'lib/gcc-lib/ee/' + version.group(1) if version else TOOL_DIR
 
 
 def cflags_for_addr(addr):
@@ -335,12 +336,12 @@ def sweep_dir():
 
 def compiler_name(spec):
     """Compiler directory for a user's choice: `game` or `114`, `runtime` or `991111`, or a full directory name."""
-    names = {'game': COMPILER, '114': COMPILER, 'runtime': RUNTIME_COMPILER, '991111': RUNTIME_COMPILER}
+    names = {'game': COMPILER, '107': COMPILER, '114': 'ee-gcc2.95.3-114', 'runtime': RUNTIME_COMPILER, '991111': RUNTIME_COMPILER}
     if spec in names:
         return names[spec]
     if spec.startswith('ee-gcc'):
         return spec
-    raise VerifyError('unknown compiler %r: use game (114), runtime (991111) or a directory name' % spec)
+    raise VerifyError('unknown compiler %r: use game (107), 114, runtime (991111) or a directory name' % spec)
 
 
 def pick_compiler(override=None, addr=None, source=None):

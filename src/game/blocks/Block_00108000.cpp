@@ -246,7 +246,7 @@ void func_00109EB8(char *arg0, f32 dt)
 }
 
 extern "C" f32 GetScooterField98__6Player(void *);
-extern "C" void RingPeek1BDAE0__FP15RingQueue1BDAE0Pv(void *, void *);
+extern "C" int RingPeek1BDAE0__FP15RingQueue1BDAE0Pv(void *, void *);
 
 void func_00109BC8(char *arg0, f32 fparg0)
 {

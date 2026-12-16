@@ -561,7 +561,7 @@ void func_001F5378(UnkObj1F5378A *arg0, UnkObj1F5378B *arg1)
 #include "common/libc.h"
 extern "C" void *__builtin_new(unsigned int);
 void *func_001F3FE8(void *, int); // 0x001F3FE8
-void func_0020D790(void *, int); // 0x0020D790
+void *func_0020D790(void *, int); // 0x0020D790
 extern char data_002AD038[];
 extern char data_002ADE38[];
 

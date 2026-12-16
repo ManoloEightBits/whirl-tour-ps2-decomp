@@ -73,7 +73,7 @@ struct UnkObj111ED8
 };
 
 s16 ParseScreenItemCommand113238(const char *); // 0x00113238
-void ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
+int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
 extern UnkKeyword data_00259E78[]; // 0x00259E78
 
 struct UnkMeshEntry113338

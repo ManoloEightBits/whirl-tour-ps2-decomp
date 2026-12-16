@@ -232,7 +232,7 @@ extern "C" void _$_8AI_Agent(AI_Agent *, int);
 void EnvObjCleanup14FB70(EnvObj *);
 void MemFree1BD978(void *);
 void PhysicsClear1F34B0(void *, int);
-void PhysicsDestroy1F21A8(void *);
+int PhysicsDestroy1F21A8(void *);
 void PhysicsRelease1F3A70(void *);
 void func_0011A820(void *);
 void func_0012FE80(UnkObj12FE80 *, int);

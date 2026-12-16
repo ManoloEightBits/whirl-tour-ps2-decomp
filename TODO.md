@@ -5,15 +5,15 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-16)
 
-- **`.text` matched:** 384,552 / 1,401,448 B (**27.440%**, relink SHA-1 match, 4,295 linked).
-  - Without runtime (`0x100000..0x228F2F`): 350,400 / 1,216,304 B (**28.809%**).
-  - Game (`0x100000..0x1C62CF`): 246,796 / 811,728 B (**30.404%**).
-  - Physics (`0x1C62D0..0x228F2F`): 103,604 / 404,576 B (**25.608%**).
+- **`.text` matched:** 387,368 / 1,401,448 B (**27.641%**, relink SHA-1 match, 4,307 linked).
+  - Without runtime (`0x100000..0x228F2F`): 353,216 / 1,216,304 B (**29.040%**).
+  - Game (`0x100000..0x1C62CF`): 248,388 / 811,728 B (**30.600%**).
+  - Physics (`0x1C62D0..0x228F2F`): 104,828 / 404,576 B (**25.911%**).
   - Runtime (`0x228F30..0x256267`): 34,152 / 185,144 B (**18.446%**).
-- **Functions (`verify.py`):** **4,417 / ~7,125 (61.993%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **463** `#ifdef NON_MATCHING` occurrences.
-- **Current `m2c_sweep.py` leftovers (2,416 unmatched functions, `report` of 2026-12-16, without the 19 of `config/sweep_skip.txt`):**
-  - `match` 0, `regs` 26 (2,752 B), `diff` 1,649 (340 @ 0.90–1.00, 688 @ 0.75–0.90, 519 @ 0.50–0.75), `cc-error` 192, `m2c-error` 20, `asm` 529.
+- **Functions (`verify.py`):** **4,429 / ~7,125 (62.161%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **454** `#ifdef NON_MATCHING` occurrences.
+- **Current `m2c_sweep.py` leftovers (2,404 unmatched functions, `report` of 2026-12-16, without the 19 of `config/sweep_skip.txt`):**
+  - `match` 0, `regs` 23 (2,448 B), `diff` 1,640 (336 @ 0.90–1.00, 684 @ 0.75–0.90, 519 @ 0.50–0.75), `cc-error` 192, `m2c-error` 20, `asm` 529.
   - `m2c_ee.py` reads `sqrt.s`, `rsqrt.s`, `max.s`/`min.s` and structure copies since that day: 298 functions left `asm`, 78 of
     them (15,536 B) as `match`, `regs` or `diff` >= 0.90. The rest of `asm` is VU0, MMI, the kernel calls and the FPU accumulator
     (`madd.s`/`madda.s`/`mula.s`, 7 game functions).
@@ -62,11 +62,12 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
    - **Functions with the game's own macros.** `FloatToInt()` (`common/ftoi.h`): the small ones are done, 23 are left (34,160 B; nearest
      drafts `0x0013EED8` 0.940, `0x001145F8` 0.927, `0x001006C0` 0.884, start-up and the endless main loop). `GetCpuCount()` (`common/cpu_count.h`): 9 left
      (13,392 B), among them vtable slot 2 of `AI_Race`, `AI_Vehicle`, `AI_Boss` and `AI_Pedestrian`.
-   - **Parked functions that came close in `try_wraps.py --each 2` (2026-12-16; run it with `--keep --only NAME` to get the body):**
-     `0x001273D8` and `0x00182100` (1/12, the same `andi` of an index), `0x00182398` (3), `0x00130AD0` (3), `0x00174348` (4 of 51 before),
-     `0x001AFC18` (5), `0x001C1CC0` (5), `0x002106D8` (6), `0x001461E0` (7), `glRotatef` (7).
-   - **Callees declared `void` that return an `int`.** The difference is two swapped argument loads (`docs/MATCHING.md`). It closed
-     `0x001009B8` and `0x0012E0E0`; nobody has looked for it in the rest of the parked functions.
+   - **The `andi` of `arr[n++] = x` on a `u8`/`u16` counter:** no build tried gives it together with the rest. It is the only difference left in
+     `ActionDesc_ParseXML` (880 B), `0x001273D8`, `0x00182100` and `0x00127438`, and is also in `0x00126760` (2,264 B), `0x00160308`,
+     `0x00161AE8`, `0x00127408`, `0x001B6C60`, `0x001B6CC0`, `0x001B7720`, `0x001B77B0` and `0x001B77E0`.
+   - **Parked functions that came close (2026-12-16):** `0x00174348` (2), `0x00130AD0` (3: GCC keeps the zero of the division check in a
+     register outside the loop), `0x001AFC18` (3: the `nop` that aligns the end of the function), `0x002106D8` (6), `0x001461E0` (7),
+     `glRotatef` (7). The last three need `try_wraps.py --each 2 --keep --only NAME` to get the body.
 
 5. **AI vtables (`AI_Agent` and subclasses).**
    - Confirmed by `verify_vtables.py`. `AI_Agent` has `__pure_virtual` in slots 1–7 and its own

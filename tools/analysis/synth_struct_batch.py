@@ -3,7 +3,7 @@
 because they access fields on arg0 (->unkXX), then emit and verify matching ones.
 
 The probe for each address is built with the compiler of that address (verify.compiler_for_addr: 991111-01 in the
-runtime region 0x00228F30..0x00256267, -114 elsewhere), like verify.py does for the block file it ends up in.
+runtime region 0x00228F30..0x00256267, -107 elsewhere), like verify.py does for the block file it ends up in.
 
 Usage:
   synth_struct_batch.py scan [--region game|physics|all] [--range A B] [--min-size N] [--max-size N]
@@ -231,7 +231,7 @@ def probe_compile(cpp_text, addr, game, game_base):
     obj = work / '_synth_probe.o'
     fixed = work / '_synth_probe.fixed.s'
     src.write_text('#include "common/types.h"\n\n' + cpp_text + '\n')
-    # The compiler that builds code at this address (991111-01 in the runtime region, else -114).
+    # The compiler that builds code at this address (991111-01 in the runtime region, else -107).
     compiler = verify.compiler_for_addr(addr)
     tool_dir = COMPILERS.resolve() / compiler / verify.tool_dir_for(compiler)
     rel = lambda p: p.relative_to(REPO).as_posix()

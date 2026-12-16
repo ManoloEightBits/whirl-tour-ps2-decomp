@@ -447,7 +447,7 @@ void func_001E4CB0(int arg0)
 }
 #endif
 
-extern "C" void printf(const char *, ...);
+extern "C" int printf(const char *, ...);
 
 struct UnkSub1E6C38
 {
@@ -480,7 +480,6 @@ struct UnkObj1E6C38
 };
 
 // 44/262 diffs: $v0/$v1 in loop bound and mat*vec out/vec load order.
-#ifdef NON_MATCHING
 void func_001E6C38(UnkObj1E6C38 *arg0)
 {
     printf("r_actives %d  ignored_nr %d\n", arg0->mActives44, arg0->mIgnored4C);
@@ -533,10 +532,9 @@ void func_001E6C38(UnkObj1E6C38 *arg0)
     {
         f32 sum = 0.0f;
         f32 *row = mat->mMat0C + r * mat->mStride08;
-        f32 *vec = mat->mVec10;
         for (int c = 0; c < mat->mSize04; c++)
         {
-            sum += row[c] * vec[c];
+            sum += row[c] * mat->mVec10[c];
         }
         mat->mOut14[r] = sum;
     }
@@ -554,7 +552,6 @@ void func_001E6C38(UnkObj1E6C38 *arg0)
     }
     printf("\n\n");
 }
-#endif
 
 extern "C" {
 void func_001E4D80__Fv(void *);

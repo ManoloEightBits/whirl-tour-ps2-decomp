@@ -3,7 +3,7 @@
 
 Usage: extract_rtti.py --slus <SLUS_204.89> [--json <out.json>] [--summary]
 
-Whirl Tour (SLUS_204.89) was compiled with SN Systems ee-gcc 2.95.3 build 1.14 with RTTI
+Whirl Tour (SLUS_204.89) was compiled with SN Systems ee-gcc 2.95.3 build 1.07 with RTTI
 enabled. Each polymorphic class has an 8-byte-per-slot vtable in .rodata whose slot 0 points
 to the class's `__tf<MangledName>` RTTI function in .text. This script scans .rodata and .text
 to recover every RTTI class name, inheritance link, `__tf` function address, `__ti` BSS node,

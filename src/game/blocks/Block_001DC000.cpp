@@ -4,7 +4,7 @@
 
 extern "C" void *__builtin_new(unsigned int);
 
-void func_0021B008(void *, int, void *);      // 0x0021B008
+void *func_0021B008(void *, int, void *);      // 0x0021B008
 void func_00218B58(void *, int, void *);      // 0x00218B58
 void func_0021B570(void *, int, void *);      // 0x0021B570
 void func_0021BFE8(void *, int, void *, int); // 0x0021BFE8
@@ -45,7 +45,7 @@ struct UnkObj1DC688
     UnkNode1DC688 *mHead148; // 0x148
 };
 
-void func_001F73F8(int *); // 0x001F73F8
+int func_001F73F8(int *); // 0x001F73F8
 
 struct UnkObj1DC2B8
 {
@@ -920,7 +920,7 @@ static inline int Next1DDBB0(char *arg1, int *idx)
 }
 
 extern "C" void *InitBuoyancyController221158__FP12UnkObj221158iP14UnkSub221158_8(void *, void *, int);
-extern "C" void func_0020DF10__FPvN20i(void *, int, void *);
+extern "C" int func_0020DF10__FPvN20i(void *, int, void *);
 
 extern "C" void Slot1__t23IVP_Listener_Set_Active1Z8IVP_Core(char *arg0, int arg1, int arg2)
 {

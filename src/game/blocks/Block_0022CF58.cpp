@@ -8,7 +8,7 @@
 void type_info_dtor();                              // 0x0022CF58
 int type_info_equal();                              // 0x0022CF88
 int type_info_equal(int, int);                      // 0x0022CF88
-void func_0022B308();                               // 0x0022B308
+int *func_0022B308();                               // 0x0022B308
 int *func_0022D5E8();                               // 0x0022D5E8
 extern "C" int *__tf16__user_type_info();            // 0x0022D408
 extern "C" int *__tf19__pointer_type_info();         // 0x0022E338

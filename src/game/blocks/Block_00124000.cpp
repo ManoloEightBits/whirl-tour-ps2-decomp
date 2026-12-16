@@ -93,7 +93,7 @@ struct UnkObj1272C8
     Vec3f mVec58; // 0x58
 };
 
-void func_00183018(int, int, int, int, int); // 0x00183018
+int func_00183018(int, int, int, int, int); // 0x00183018
 
 // NON_MATCHING 8/13: the game copies `a` into $t0 (the fifth argument) first, before the other moves; ours does it
 // last (a local copy, `a + 0` and the order of the temporaries did not change it).
@@ -328,7 +328,7 @@ int func_00126430(int arg0, int arg1, int arg2)
 
 void func_00182F88(UnkObj182F88 *, int);             // 0x00182F88
 PickupDef *func_00182FD0(UnkObj182F88 *, const char *); // 0x00182FD0
-void func_001830A0(UnkObj182F88 *, int);             // 0x001830A0
+int func_001830A0(UnkObj182F88 *, int);             // 0x001830A0
 void func_001830F0(int, int, int);        // 0x001830F0
 void func_001831F8(int, int, int, const char *);   // 0x001831F8
 
@@ -551,8 +551,8 @@ void UnkObj1272A0::SetField3CMin005_127328(f32 fparg0)
 }
 
 #ifdef NON_MATCHING
-// 1 of 12 instructions: the game zero-extends the index again (andi 0xFF) after reading it; here it is a move. Tried: a local
-// index of each type, the increment before and after, the pointer sum.
+// 1 of 12 instructions: the index is zero-extended again (andi) after the load. ee-gcc2.95.2-273a does that with this
+// source and -107 and -114 do not (docs/MATCHING.md, "The retail compiler").
 void func_001273D8(UnkObj1273D8 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
     UnkEntry1273D8 *e = &arg0->mEntries88[arg0->mField6D++];
@@ -580,7 +580,7 @@ extern "C" void SetStr27B5B8__FPCc(const char *);
 extern "C" void SetStr27B638__FPCc(const char *);
 extern "C" void *func_001BC9D0__FPvi(void *, int);
 extern "C" int func_001BEB60__Fi(int);
-extern "C" void func_001BECE0(int, int, int);
+extern "C" int func_001BECE0(int, int, int);
 extern "C" void func_00127460();
 extern "C" void InitWorldDb1285B0__FPcPi();
 extern "C" void Action127848__Fiiii();

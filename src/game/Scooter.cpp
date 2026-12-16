@@ -892,15 +892,15 @@ void func_00174348(Scooter *arg0)
     func_001F3F30(arg0->mField1D0, sp10, &sp0);
     Vec3f *p78 = (Vec3f *)((char *)arg0 + 0x78);
     p78->x = sp0.x;
-    p78->z = sp0.z;
     p78->y = sp0.y;
+    p78->z = sp0.z;
     char *s = *(char **)(arg0->mField1CC + 0x24);
     f32 vx = *(f32 *)(s + 0xB0);
     *(f32 *)((char *)arg0 + 0x84) = vx;
     f32 vy = *(f32 *)(s + 0xB4);
-    *(f32 *)((char *)arg0 + 0x88) = vy;
+    do { *(f32 *)((char *)arg0 + 0x88) = vy; } while (0);
     f32 vz = *(f32 *)(s + 0xB8);
-    *(f32 *)((char *)arg0 + 0x8C) = vz;
+    do { *(f32 *)((char *)arg0 + 0x8C) = vz; } while (0);
     Vec3f *v84 = (Vec3f *)((char *)arg0 + 0x84);
     Vec3f *vD4 = (Vec3f *)((char *)arg0 + 0xD4);
     arg0->mField90 = sqrtf(vx * vx + v84->y * v84->y + v84->z * v84->z);

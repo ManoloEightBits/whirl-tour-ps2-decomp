@@ -199,7 +199,7 @@ struct UnkObj1B8BF0
 };
 
 int func_001BFEE0(int);             // 0x001BFEE0
-void func_001C00F8(int, void *, int);// 0x001C00F8
+int func_001C00F8(int, void *, int);// 0x001C00F8
 void func_001BFFA0(int);            // 0x001BFFA0
 
 struct UnkObj1BB4A0
@@ -1273,8 +1273,8 @@ void *func_001BE268(int, int *);
 void func_001BF288(u32 *);
 void func_001BDEB0(int, int, void *, int);
 void MemFree1BD978(void *);
-void func_001BE460(int, int);
-void func_001BF0C0(int, int);
+int func_001BE460(int, int);
+int func_001BF0C0(int, int);
 
 void func_001B9468(int arg0, int arg1, const char *arg2, const char *arg3)
 {

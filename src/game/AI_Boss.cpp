@@ -14,7 +14,7 @@ f32 FastAtan2_1B1048(f32, f32);   // 0x001B1048
 int func_0012F258(void *, int); // 0x0012F258
 int func_0012F280(void *, int); // 0x0012F280
 void func_0011A3E0(void *, int); // 0x0011A3E0
-void PhysicsDestroy1F21A8(void *); // 0x001F21A8
+int PhysicsDestroy1F21A8(void *); // 0x001F21A8
 void PhysicsClear1F34B0(void *, int); // 0x001F34B0
 void func_0015F200(void *, int); // 0x0015F200
 int func_00155460();           // 0x00155460

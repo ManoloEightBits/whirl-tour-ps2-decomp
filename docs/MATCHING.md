@@ -3,6 +3,29 @@
 Source patterns that ee-gcc 2.95.3 (`-O2 -G0 -fno-exceptions -ffast-math`) needs before the output matches the game.
 Each one is used by a function that matches in `src/`.
 
+## The retail compiler
+
+The game's code is built with `ee-gcc2.95.3-107` (since 2026-12-16; -114 before). Both are in `decompme/compilers`; -107 and 2.95.2-274
+come inside `ps2_compilers.tar.xz`. What each stock build does:
+
+| Construct | Game | -273a (`-frtti`) | -274 | -107 | -114 |
+|---|---|---|---|---|---|
+| Copy of a 16-byte structure aligned to 16 (`0x00117EA0`) | `lq`, `sq` together | same | same | same | split, `sq` moves |
+| Global read in a loop that stores through a pointer (`0x00112A78`) | read again | read once | read once | same | same |
+| `0x00151A50` | | differs | differs | same | same |
+| `arr[n++] = x`, `n` a `u8`/`u16` field (`0x00127438`) | `lbu`, `andi` | same | `move` | `move` | `move` |
+
+- The 4,426 functions that match with -114 also match with -107, with no exception, and so do three methods of `MotionCtrl`
+  (`Method117EA0`, `Method117F68`, `Method117FE8`) that -114 cannot give. No parked function gets worse.
+- **Still open: the `andi`.** 13 unmatched functions have it right after the load and no function of the game has the `move`. GCC merges the
+  load and the extension in `regmove`; with only that step disabled in a local copy of -114 all the functions still matched, so none
+  needs it. Of the stock builds only -273a leaves the `andi`. Not an option: every option named in the compiler was tried alone, and in
+  pairs those that change the code; only `-fno-expensive-optimizations` gives it, and it breaks 161 functions with -107 (180 with -114).
+  Some 30 ways to write the increment do not give it either. The retail build may be one more revision near -107.
+- A `volatile` field also gives the `andi`. Do not use it: the counters are ordinary ones. `0x001273D8`, `0x00182100`, `0x00127438` and
+  `ActionDesc_ParseXML` match with -273a as they are written.
+- To test a snippet: `scratch_cc.py w.cpp --compiler ee-gcc2.95.3-107 --vs ADDR` (`--cflag=-frtti` for classes with -273a).
+
 ## Assembler
 
 The retail assembler is not among the available packages. All three `ps2eeas.exe` builds (2.95.2-273a,
@@ -347,7 +370,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 ## Patterns from the first fan-out (2026-11-30)
 
 - **Two compilers.** The runtime region (`0x00228F30..0x00256267`) was built with `ee-gcc2.9-991111-01`: it saves
-  `$ra` with `sd` where -114 uses `sq`. `verify.compiler_for(source)` and `verify.cflags_for(source)` go by the file
+  `$ra` with `sd` where -107 uses `sq`. `verify.compiler_for(source)` and `verify.cflags_for(source)` go by the file
   name (`Block_<first address>.cpp`; the runtime part of block 0x228000 is `Block_00228F30.cpp`).
 - **Store order.** The scheduler reorders stores; `store_perms.py` tries every order of a run (up to 6; wrap
   other lines in `{ }` to shorten a longer run). Ascending field order gave the game's order for `0x0010BC90`
@@ -400,7 +423,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **64-bit stores.** A 64-bit store next to a `sw` needs the source order reversed; `s64` is `long`, not
   `long long` (which gets 16-byte alignment and `sq`). `(x << 32) >> 32` is folded away by the compiler.
 - **Runtime `ldsd` prologues (`sd $s0, 0($sp)` / `sd $ra, 16($sp)`):** `ee-gcc2.95.3-136` emits `sq` for `$s0` and
-  puts `$ra` at the bottom, `-114` uses `sq`, and `-fopt-stack` gives `sd` in 8-byte slots. **`ee-gcc2.9-991111-01`**
+  puts `$ra` at the bottom, `-107` and `-114` use `sq`, and `-fopt-stack` gives `sd` in 8-byte slots. **`ee-gcc2.9-991111-01`**
   (native Linux binary from `decompme/compilers`) gives the game's 16-byte `sd`/`ld` layout, in all 12 blocks.
 - **`jal` or `j` at the end of a runtime function.** With `-fno-exceptions`, `991111-01` turns a call at the end of a
   `void` function into `j`, and keeps `jal` + `ld $ra` when the value is returned: `int f() { return g(3); }`. So a
@@ -505,8 +528,8 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   not an early `return arg0`; an inverted early `if (p == 0) return 0;` gives the game's `beqz`/`bnez`.
 - **Loops and stores.** An empty `for (i = 1; i >= 0; i--)` reproduces a game loop that does nothing;
   `store_perms.py --wraps` solves sets of zero stores.
-- **Left open.** Functions whose prologue swaps `sq $ra` with a register move (`0x001DC2D8`, `0x001DC7A0`),
-  two vtable addresses loaded into `$v1`/`$v0` in the opposite order (`0x001D16B8`), and an unexplained
+- **Left open.** Functions whose prologue swaps `sq $ra` with a register move (`0x001DC2D8`, `0x001DC7A0`)
+  and an unexplained
   `$a0`-to-`$v0` copy at entry shared by `0x0021C148` and `0x0021C3E0`.
 
 ## Physics classes (2026-11-30)
@@ -537,7 +560,12 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **`mfc0 $v0, $9` (with `dsll32`, `dsra32` when the value is used): `GetCpuCount()` (`common/cpu_count.h`)**, the cycle counter. The
   game also reads it and drops the value (`0x00100B78`), probably timing code that was compiled out.
 - **`li $a1, 13` before `move $a0, $v0` in `f(g(), 13)`:** `f` returns an `int` that is not used. With a `void` prototype the two
-  are swapped (`ChangeThreadPriority` in `0x001009B8`, `ArrayGrow1BB1B0` in `0x0012E0E0`).
+  are swapped (`ChangeThreadPriority` in `0x001009B8`, `ArrayGrow1BB1B0` in `0x0012E0E0`). The same wrong prototype also changes which
+  register the arguments or a later loop test use: `printf` in `0x001E6C38`, the constructors called in `0x001803C8`, `0x001D3AE8` and
+  `0x001D16B8`, `0x001A7018` in `0x00141420`. `try_wraps.py --returns` looks for it and `--mismatches` lists the declarations that
+  disagree with their definition. The other way round, `0x001AC2F8` needs two functions that return an `int` declared `void`.
+- **An argument too many.** `0x001C1CC0` passed `$a3` along only because `0x00253648` was declared with four parameters and has three.
+  If a stored value stays in an argument register and the callee does not read it, drop the parameter.
 - **`dt * 8.0f` multiplied on its own:** with `-ffast-math` GCC regroups `(a - b) * (dt * 8.0f)`; a local
   `f32 k = dt * 8.0f;` keeps the product (`0x00151628`).
 - **Linear tests where GCC should make a tree: the `switch` is on an unsigned value.** For the cases 0 to 3 an `int` gives

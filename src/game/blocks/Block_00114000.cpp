@@ -201,12 +201,12 @@ struct UnkObj1D5430
 };
 struct Mat4x4f;
 extern void *data_00259F30;
-void CreateConstraintLocal1D5430(void *, UnkObj1D5430 *);
+void *CreateConstraintLocal1D5430(void *, UnkObj1D5430 *);
 void Mat4x4FromQuat1B3BE8(Mat4x4f *, int, Vec3f *);
 void Mat4x4RotateVec1B39A8(u8 *, Vec4f *, int);
 extern "C" {
 void SetFieldEC__12UnkObj1D5238f(UnkObj1D5430 *, f32);
-void func_001D4410(UnkObj1D5430 *);
+int func_001D4410(UnkObj1D5430 *);
 void func_001D4560(UnkObj1D5430 *, int, Vec3f *, Vec3f *, int, int, int, int);
 void func_001D5118(UnkObj1D5430 *, int, Vec3f *, int, int, int, int, int);
 }

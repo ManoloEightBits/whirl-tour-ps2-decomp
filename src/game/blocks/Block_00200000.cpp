@@ -40,7 +40,7 @@ extern char data_002AC3B0[];
 extern "C" void __builtin_delete(void *);
 
 void ActionFree20A0E8(void *); // 0x0020A0E8
-void func_0020D790(void *); // 0x0020D790
+void *func_0020D790(void *); // 0x0020D790
 void *func_0020CD70(int); // 0x0020CD70
 
 struct UnkVec20D0B0

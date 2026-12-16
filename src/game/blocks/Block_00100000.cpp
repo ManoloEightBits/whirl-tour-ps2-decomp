@@ -140,7 +140,7 @@ struct UnkObj10BFF8
     u8 mField13;
 };
 
-void func_00252E90(int, int);
+int func_00252E90(int, int);
 
 struct UnkVec102D18
 {
@@ -623,7 +623,7 @@ void func_00102048(UnkObj102EE8 *arg0, f32 *arg1, UnkEntry102048 *arg2, UnkEntry
 #endif
 
 void func_001BBBE8(void);
-void func_001BB570(const char *, const char *);
+int func_001BB570(const char *, const char *);
 void LoadIopModules1AD650(int, int, const char *, const char **);
 extern const char *data_00258F08[];
 
@@ -642,8 +642,8 @@ extern "C" int GetCount__14UnkArray1BB0D0(int);
 extern "C" void func_0010B1A8(void *);
 extern "C" void func_0010BE20__Fv();
 extern "C" void func_00126198__FiPvT1(int, void *, int);
-extern "C" void func_0010BD68__FP12UnkMsg10BD68();
-extern "C" void func_0015F580__FP12UnkObj15F580iii();
+extern "C" int func_0010BD68__FP12UnkMsg10BD68();
+extern "C" int func_0015F580__FP12UnkObj15F580iii();
 
 extern "C" {
 void func_00100140(f32, f32, f32);
@@ -813,8 +813,8 @@ extern "C" void __builtin_vec_delete(void *p)
 }
 
 void Destroy__14UnkArray1BB0D0(int); // 0x001BB0D0
-void func_0010BD68();               // 0x0010BD68
-void func_0015F580();               // 0x0015F580
+int func_0010BD68();               // 0x0010BD68
+int func_0015F580();               // 0x0015F580
 
 struct UnkObj1C1B50
 {

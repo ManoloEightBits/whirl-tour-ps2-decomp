@@ -97,7 +97,7 @@ extern "C" void __builtin_delete(void *);
 void ActionFree20A0E8(void *); // 0x0020A0E8
 struct IVP_Controller;
 void func_001FA148(IVP_Controller *, void *); // 0x001FA148
-void func_0020DF10(void *, void *, void *, int); // 0x0020DF10
+int func_0020DF10(void *, void *, void *, int); // 0x0020DF10
 extern char _vt$23IVP_Controller_Buoyancy[];
 
 struct UnkSub221158_28
@@ -259,7 +259,7 @@ void DtorBuoyancy221400(UnkObj221400 *arg0, int flags)
     }
 }
 
-void func_0020E130(int, void *);
+int func_0020E130(int, void *);
 void func_001FA170(IVP_Controller *, void *);
 extern char _vt$14IVP_Controller[];
 

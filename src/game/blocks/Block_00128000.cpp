@@ -856,7 +856,7 @@ struct AnimModelDef
     void AddEntry50(int val);            // 0x0011AC20
 };
 
-void StrCat151D70(char *, const char *);                  // 0x00151D70
+char *StrCat151D70(char *, const char *);                  // 0x00151D70
 void func_0011AA28(char *, int, int, int, const char *);  // 0x0011AA28
 void func_0011AB00(void *, u32, int, int, int);           // 0x0011AB00
 UnkTable8 *FindPickupDef(const char *);                   // 0x00126518
@@ -1060,7 +1060,7 @@ int *func_00129C30(UnkObj129C30 *arg0, const char *arg1)
 
 extern UnkKeyword data_0025DD48[];
 extern "C" void func_001C2B30(UnkParser *, f32);
-extern "C" void func_001BB570__FPCcT0(const char *, const char *);
+extern "C" int func_001BB570__FPCcT0(const char *, const char *);
 
 extern int gUniverseDebugMenuIndex25DE24; // 0x0025DE24
 extern f32 data_0025E724;

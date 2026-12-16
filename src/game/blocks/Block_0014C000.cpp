@@ -285,7 +285,7 @@ struct UnkObj14EB68
 
 void *MemAllocAligned1BD558(int, int);                  // 0x001BD558
 void InitDynamicEnvNode14EBE0(UnkObj14EB68 *, int, void *); // 0x0014EBE0
-void ArrayGrow1BB1B0(void *, int);                // 0x001BB1B0
+int ArrayGrow1BB1B0(void *, int);                // 0x001BB1B0
 
 UnkObj14EB68 *func_0014EB68(int arg0)
 {

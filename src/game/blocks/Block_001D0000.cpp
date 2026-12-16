@@ -66,7 +66,7 @@ extern char data_002A9EB8[];
 
 void func_0020A9A0(void *, int); // 0x0020A9A0
 void func_0020A910(void *, int); // 0x0020A910
-void func_001D3CF8(); // 0x001D3CF8
+int func_001D3CF8(); // 0x001D3CF8
 
 // NON_MATCHING 18/21: the vtable pointer is in $v1 in the game (stored in the call's delay slot) and in $v0 in ours.
 
@@ -80,7 +80,7 @@ struct UnkDtor1D1E60
     virtual ~UnkDtor1D1E60();
 };
 
-extern "C" void func_001C7010();
+extern "C" int func_001C7010();
 
 extern char data_002A9700[];
 
@@ -188,7 +188,6 @@ void func_001D15E0(char *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
 // 0x001D16B8: game loads the two vtable addresses into $v1/$v0 in the opposite order and keeps -1 in $v1; local pointers, store order, asm barrier tried
 UnkObj1D16B8 *func_001D16B8(UnkObj1D16B8 *arg0)
 {
@@ -197,13 +196,12 @@ UnkObj1D16B8 *func_001D16B8(UnkObj1D16B8 *arg0)
     UnkSmall1D16B8 *v = &arg0->mVec94;
     arg0->mVptr04 = data_002A9730;
     v->mCap = 0;
-    v->mData = 0;
     v->mCount = 0;
+    v->mData = 0;
     arg0->mField90 = -1;
     arg0->mField9C = 0;
     return arg0;
 }
-#endif
 
 void func_001D17B8(UnkObj1D17B8 *arg0, int arg1)
 {
@@ -280,7 +278,6 @@ int func_001D3AE0(int arg0)
     return arg0 + 0x60;
 }
 
-#ifdef NON_MATCHING
 void **func_001D3AE8(void **self)
 {
     func_001D3CF8();
@@ -293,7 +290,6 @@ void **func_001D3AE8(void **self)
     } while (i != -1);
     return self;
 }
-#endif
 
 struct UnkObj1D2178
 {

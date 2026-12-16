@@ -19,7 +19,7 @@ prepare  creates the directory the permuter expects: `base.c` (your C version of
 run      starts the permuter. A candidate that scores 0 is written to `<dir>/output-0-*/source.c`; rewrite
          it as readable C++ for src/ (the permuter's output is a hint, not code to commit as is).
 compile  builds a C file as verify.py builds src/ (with the compiler of the function's address: ee-gcc2.9-991111-01 in
-         the runtime region 0x00228F30..0x00256267, -114 elsewhere; `prepare` writes it into compile.sh, and
+         the runtime region 0x00228F30..0x00256267, -107 elsewhere; `prepare` writes it into compile.sh, and
          --compiler game|runtime|<directory> overrides it) (cpp -Iinclude -Isrc, then cc1plus and the assembler
          with the flags that go with it) and copies the object to the output path.
 
@@ -133,7 +133,7 @@ def main():
     p.add_argument('addr')
     p.add_argument('--source')
     p.add_argument('--size', type=int)
-    p.add_argument('--compiler', help='game (-114), runtime (991111-01) or a directory; default: from ADDR')
+    p.add_argument('--compiler', help='game (-107), runtime (991111-01) or a directory; default: from ADDR')
     p = sub.add_parser('run')
     p.add_argument('name')
     p.add_argument('rest', nargs=argparse.REMAINDER)
@@ -143,7 +143,7 @@ def main():
     p = sub.add_parser('compile')
     p.add_argument('source')
     p.add_argument('-o', required=True)
-    p.add_argument('--compiler', help='game (-114), runtime (991111-01) or a directory; default -114')
+    p.add_argument('--compiler', help='game (-107), runtime (991111-01) or a directory; default -107')
     p.add_argument('--flags-of', type=lambda x: int(x, 0), metavar='ADDR', help='use the cc1plus flags of the code at this address')
     args = ap.parse_args()
     if args.cmd == 'compile':

@@ -9,7 +9,7 @@ u32 HashStringCRC32(const char *str);                    // 0x001B1CD0
 void SendScriptEvent(u32 eventCrc, int arg1, void *arg2); // 0x001266D0
 PickupDef *FindPickupDef(const char *name);              // 0x00126518
 void PickupHelper11B2A0(Pickup *);                       // 0x0011B2A0
-void PhysicsDestroy1F21A8(void *);                       // 0x001F21A8
+int PhysicsDestroy1F21A8(void *);                       // 0x001F21A8
 void PhysicsClear1F34B0(void *, int);                    // 0x001F34B0
 void PhysicsRelease1F3A70(void *);                       // 0x001F3A70
 void CleanupNode194EC0(void *);                          // 0x00194EC0

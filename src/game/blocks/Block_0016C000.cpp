@@ -99,7 +99,7 @@ int func_0016EFC8(const char *arg0)
     return 1 << i;
 }
 
-void StrCat151D70(char *, const char *);
+char *StrCat151D70(char *, const char *);
 
 void func_0016F088(int arg0, char *arg1)
 {

@@ -6,7 +6,7 @@
 
 void func_0020D0B0(void *);
 
-extern "C" void func_0020D790(...);
+extern "C" void *func_0020D790(...);
 extern char data_002A9290[];
 
 IVP_Collision_Filter_Exclusive_Pair::IVP_Collision_Filter_Exclusive_Pair()

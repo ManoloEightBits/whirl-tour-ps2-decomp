@@ -239,7 +239,7 @@ f32 func_001EB958(void *arg0)
 }
 #endif
 
-extern "C" void printf(const char *, ...);
+extern "C" int printf(const char *, ...);
 
 struct UnkObj1EA488
 {

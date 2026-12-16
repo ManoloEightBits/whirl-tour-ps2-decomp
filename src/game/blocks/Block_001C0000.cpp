@@ -351,7 +351,7 @@ struct UnkObj1C0F90
     int mField70;           // 0x70
 };
 
-void func_0023F9C8(void *);   // 0x0023F9C8
+int func_0023F9C8(void *);   // 0x0023F9C8
 void func_001BCAC0(int);      // 0x001BCAC0
 void ArrayDestroy1BB168(int); // 0x001BB168
 
@@ -526,7 +526,7 @@ void UnkParser::ParseFloat4_1C3770(f32 *x, f32 *y, f32 *z, f32 *w)
     sscanf(mValue3030, "%f %f %f %f", x, y, z, w);
 }
 
-void func_00253648(int, int, char *, int);
+int func_00253648(int, int, char *);
 struct Obj1C1CC0
 {
     char pad00[0x110];
@@ -538,7 +538,6 @@ struct Obj1C1CC0
     char mField148;
     char mField149;
 };
-#ifdef NON_MATCHING
 // 0x001C1CC0: 0x001C1CC0: game passes arg2 in $a3 straight from $a2 and stores it in the jal delay slot; ours goes through $t0; char/int/unsigned char param and casts tried
 void func_001C1CC0(Obj1C1CC0 *arg0, int arg1, int arg2)
 {
@@ -546,10 +545,9 @@ void func_001C1CC0(Obj1C1CC0 *arg0, int arg1, int arg2)
     {
         arg0->mField148 = arg1 > 0;
         arg0->mField149 = arg2;
-        func_00253648(arg0->mField110, arg0->mField114, &arg0->mField148, arg2);
+        func_00253648(arg0->mField110, arg0->mField114, &arg0->mField148);
     }
 }
-#endif
 
 int sceRead(int, int, int);
 int func_001C0088(int arg0, int arg1, int arg2)
@@ -969,7 +967,7 @@ int func_001C3EF8(void *arg0Void, void *arg1Void)
 #endif
 
 extern "C" {
-void StrCat151D70__FPcPCc(char *, const char *);
+char *StrCat151D70__FPcPCc(char *, const char *);
 void func_001BB250__FiPi(int, void *);
 void strlwr__FPc(char *);
 void func_00231BA0(char *, const char *, int);

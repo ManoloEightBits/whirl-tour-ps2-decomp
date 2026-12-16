@@ -5,7 +5,7 @@ struct EnvObj;
 struct UnkObj194EC0;
 
 void EnvObjCleanup14FB70(EnvObj *);         // 0x0014FB70
-void PhysicsDestroy1F21A8(void *);          // 0x001F21A8
+int PhysicsDestroy1F21A8(void *);          // 0x001F21A8
 void PhysicsClear1F34B0(void *, int);       // 0x001F34B0
 void PhysicsRelease1F3A70(void *);          // 0x001F3A70
 void func_00141950(void *, int);            // 0x00141950

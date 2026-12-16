@@ -651,7 +651,7 @@ UnkLink1F3D58 *func_001F3DC0(UnkLink1F3D58 *arg0, int arg1)
 }
 
 extern char data_002AB548[];
-void func_0020D790(void *, void *); // 0x0020D790
+void *func_0020D790(void *, void *); // 0x0020D790
 
 struct UnkObj1F3388
 {

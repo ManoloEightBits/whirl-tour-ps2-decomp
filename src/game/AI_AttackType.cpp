@@ -1,4 +1,4 @@
-// Whirl Tour: AI_AttackType RTTI function (__tf), proves compiler/flags (SN ee-gcc 2.95.3 b1.14, -O2 -G0).
+// Whirl Tour: AI_AttackType RTTI function (__tf), proves compiler/flags (SN ee-gcc 2.95.3, -O2 -G0).
 class EnvObj
 {
 public:

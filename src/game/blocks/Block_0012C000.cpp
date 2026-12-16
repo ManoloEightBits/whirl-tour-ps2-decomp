@@ -414,7 +414,7 @@ void func_0012EE48(Pickup *arg0)
 
 void func_001AF3F8(u8 *, int, Vec4f *); // 0x001AF3F8
 void func_001AF480(u8 *, int, Vec4f *); // 0x001AF480
-void func_001AF508(u8 *, int, Vec4f *); // 0x001AF508
+f32 func_001AF508(u8 *, int, Vec4f *); // 0x001AF508
 void Mat4x4RotateVec1B39A8(u8 *, Vec4f *, int); // 0x001B39A8
 
 void func_0012E2D8(UnkObj12E280 *arg0, int arg1, int arg2)
@@ -588,11 +588,11 @@ int func_0012F1F0(UnkObj12F248 *arg0, int arg1)
     return r;
 }
 
-// NON_MATCHING 5/31: load order of the entries pointer and the divide-by-zero check register ($t1 copy of zero) differ; hoisted n, locals, if/else forms tried.
+// 3/31: GCC keeps the zero that the division check compares with in $t1, outside the loop; the game uses $zero. Loop forms, hoisted n and locals tried.
 #ifdef NON_MATCHING
 void func_00130AD0(UnkRing130A00 *arg0, int arg1)
 {
-    arg0->mEntries10[arg1].mFlags0 |= 2;
+    do { arg0->mEntries10[arg1].mFlags0 |= 2; } while (0);
     if (arg0->mIndex8 == arg1)
     {
         int i = 0;

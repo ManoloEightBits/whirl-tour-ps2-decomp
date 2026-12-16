@@ -14,9 +14,9 @@ It can therefore #include "game/....h". Nothing needs to be listed in config/sym
                  global-alloc priority floor_log2(refs)*refs/live, allocation order, hard register
   --vs ADDR      compare the selected function (exactly one) with the game at ADDR, side by side
   -D NAME        preprocessor define (repeatable)
-  --compiler C   game (ee-gcc2.95.3-114), runtime (ee-gcc2.9-991111-01) or a directory name. Default: the compiler of the
+  --compiler C   game (ee-gcc2.95.3-107), runtime (ee-gcc2.9-991111-01) or a directory name. Default: the compiler of the
                  --vs address (the runtime region 0x00228F30..0x00256267 uses 991111-01), of the file name when
-                 it is a Block_<address>.cpp, else -114.
+                 it is a Block_<address>.cpp, else -107.
 
 Run it with the analysis venv (tools/analysis/requirements.txt), e.g. ../whirl-tour-work/venv/bin/python3.
 """
@@ -179,7 +179,7 @@ def main():
     ap.add_argument('-D', dest='defines', action='append', default=[])
     ap.add_argument('--cflag', action='append', default=[],
                     help='extra cc1plus flag, for experiments only (verify.py never uses it)')
-    ap.add_argument('--compiler', help='game (-114), runtime (991111-01) or a directory; default: from --vs or the file name')
+    ap.add_argument('--compiler', help='game (-107), runtime (991111-01) or a directory; default: from --vs or the file name')
     ap.add_argument('--compilers', default=str(COMPILERS))
     ap.add_argument('--slus', default=str(SLUS))
     ARGS = ap.parse_args()

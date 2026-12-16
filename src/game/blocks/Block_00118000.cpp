@@ -466,7 +466,7 @@ void func_0011A6E0(char *arg0, UnkObj198D20 *arg1, int arg2)
     }
 }
 
-extern "C" void func_001AF368__FPUcPUsii(int, void *, void *, Vec3f *);
+extern "C" f32 func_001AF368__FPUcPUsii(int, void *, void *, Vec3f *);
 
 #ifdef NON_MATCHING
 void func_00118E40(void *arg0Void, int arg1)

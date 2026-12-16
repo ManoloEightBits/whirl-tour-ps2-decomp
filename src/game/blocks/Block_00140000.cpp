@@ -8,13 +8,13 @@
 // Names are address based; move each function to its file once its TU is identified.
 
 void Action142428();         // 0x00142400
-void func_001A6368();         // 0x001A6368
-void func_001A6458();         // 0x001A6458
+int func_001A6368();         // 0x001A6368
+int func_001A6458();         // 0x001A6458
 int func_001A87E8();          // 0x001A87E8
 void func_001A8950();         // 0x001A8950
 void func_001A89F0();         // 0x001A89F0
 int func_001A8C10(int, int); // 0x001A8C10
-void func_001A8D50();         // 0x001A8D50
+int func_001A8D50();         // 0x001A8D50
 void MemFree1BD978(void *);   // 0x001BD978
 
 void Nop140A88()
@@ -281,13 +281,13 @@ struct UnkObj1C3BA8
     s16 Method1C3BA8(); // 0x001C3BA8
     int Method1C3BC8(); // 0x001C3BC8
 };
-extern "C" void func_001A7018(int);                 // 0x001A7018
+extern "C" int func_001A7018(int);                 // 0x001A7018
 extern "C" void func_001A7E88(int, int, int);       // 0x001A7E88
 extern "C" void func_001A9298(int, int);            // 0x001A9298
 s16 HzToPitch1A9370(int);                             // 0x001A9370
-extern "C" void SOUND_TransferDataToIOP(void *, int, int, int); // 0x001A9AD8
+extern "C" int SOUND_TransferDataToIOP(void *, int, int, int); // 0x001A9AD8
 extern "C" int func_0023F860(int);                  // 0x0023F860
-extern "C" void func_0023F9C8(int);                 // 0x0023F9C8
+extern "C" int func_0023F9C8(int);                 // 0x0023F9C8
 
 struct UnkRes143438
 {
@@ -514,7 +514,7 @@ void func_00143170(void *arg0, int arg1)
     func_00142DE0(data_0025E5E0, arg0);
 }
 
-void func_001A6558(int); // 0x001A6558
+int func_001A6558(int); // 0x001A6558
 
 void func_00143270(void *arg0)
 {
@@ -630,8 +630,8 @@ void ReleaseBuffer141A50(SoundEffect *arg0)
 
 int func_00126068();             // 0x00126068
 void func_001A8E18(int, int);    // 0x001A8E18
-extern "C" void func_001A7018(int); // 0x001A7018
-void func_001A7FB0();            // 0x001A7FB0
+extern "C" int func_001A7018(int); // 0x001A7018
+int func_001A7FB0();            // 0x001A7FB0
 void func_00142908(void *);      // 0x00142908
 extern int data_002791E4;
 extern int data_002791EC;
@@ -797,7 +797,7 @@ int func_00143138(const char *arg0, int arg1, int arg2, int arg3)
     return PlayVagStream142EB8(arg0, arg1, v, v);
 }
 
-extern "C" void func_001A6150(int, int, int); // 0x001A6150
+extern "C" int func_001A6150(int, int, int); // 0x001A6150
 
 extern "C" void func_001ABCE8();     // 0x001ABCE8
 extern "C" void func_001ABC70();     // 0x001ABC70
@@ -1026,14 +1026,12 @@ void func_00142DE0(void *arg0, void *arg1)
     }
 }
 
-void func_001A8D50(int);
-void func_001A6150(int, int, int);
-void func_001A7018(int);
-#ifdef NON_MATCHING
-// 2/20 diffs: loop test in $v0 vs $v1
+int func_001A8D50(int);
+int func_001A6150(int, int, int);
+int func_001A7018(int);
 void func_00141420(void)
 {
-    for (int i = 0; i < 0x30; i++)
+    for (u32 i = 0; i < 0x30; i++)
     {
         func_001A8D50(i);
         func_001A6150(i, 0, 0);
@@ -1042,10 +1040,9 @@ void func_00141420(void)
 }
 
 void func_00141370(int, int);
-// 2/34 diffs: same 0x30 loop test in $v0 vs $v1
 void func_00141470(void)
 {
-    for (int i = 0; i < 0x30; i++)
+    for (u32 i = 0; i < 0x30; i++)
     {
         func_001A8D50(i);
         func_001A6150(i, 0, 0);
@@ -1055,7 +1052,6 @@ void func_00141470(void)
     data_0025E5E0[0x2C / 4] = 0x45010;
     func_001A7018(0);
 }
-#endif
 
 int func_00143100(const char *arg0, int arg1)
 {
@@ -1072,7 +1068,7 @@ void func_001A90D0__Fv();
 void func_001A9698__Fi(int);
 void func_001A8FF0__Fiii(int, int, int);
 void func_001A8C80__FUi(u32);
-void SOUND_SetMaxStreamLimit__FUi(u32);
+int SOUND_SetMaxStreamLimit__FUi(u32);
 void func_001AB390__Fi(int);
 }
 
@@ -1385,7 +1381,7 @@ void func_001BFB00(int);                                         // 0x001BFB00
 void func_001A7488(int, unsigned int, unsigned int, int, unsigned int); // 0x001A7488
 void func_001A75F0(int, const char *, unsigned int);             // 0x001A75F0
 void func_001A6670(int, unsigned int, unsigned int);             // 0x001A6670
-void StrCat151D70(char *, const char *);                         // 0x00151D70
+char *StrCat151D70(char *, const char *);                         // 0x00151D70
 int SOUND_PlayStream(int, int, int, int, int, int, int, int, int); // 0x001A5AC8
 
 // Plays the file name + ".vag" as a stream, from memory when the files are packed, and returns its handle.

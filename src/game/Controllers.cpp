@@ -573,12 +573,9 @@ UnkMotionParams117D30 *func_00117D30(UnkMotionParams117D30 *arg0)
 }
 }
 
-#ifdef NON_MATCHING
-// 2/3, 28/31, 35/38 match: GCC schedules sq into jr $ra delay slot in Method117EA0, and
-// hoists lw $v1, 0x78($a0) before sq in Method117F68/Method117FE8.
 void MotionCtrl::Method117EA0(const Vec4f *v)
 {
-    do { *(Vec4f16 *)&mVec40 = *(const Vec4f16 *)v; } while (0);
+    *(Vec4f16 *)&mVec40 = *(const Vec4f16 *)v;
 }
 
 void MotionCtrl::Method117F68(const Vec4f *v)
@@ -603,4 +600,3 @@ void MotionCtrl::Method117FE8(const Vec4f *v)
     *(Vec4f16 *)&mVec20 = *(const Vec4f16 *)v;
     func_001F9FC8(mField78->mField90, mCore80);
 }
-#endif

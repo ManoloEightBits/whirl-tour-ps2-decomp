@@ -11,7 +11,7 @@
 
 void func_001BCAC0(int);    // 0x001BCAC0
 void MemFree1BD978(void *); // 0x001BD978
-void func_001BFAC0(int);    // 0x001BFAC0
+int func_001BFAC0(int);    // 0x001BFAC0
 
 void PhysicsRelease1F3A70(void *); // 0x001F3A70
 
@@ -1006,14 +1006,12 @@ struct UnkObjDef;
 struct UnkObj1D5430 { char pad[0x170]; };
 extern void *data_00259F30;
 int func_00116560(UnkObjDef *, const Vec3f *, const Vec4f *, int);
-void CreateConstraintLocal1D5430(void *, UnkObj1D5430 *);
+void *CreateConstraintLocal1D5430(void *, UnkObj1D5430 *);
 extern "C" {
-void func_001D4410(UnkObj1D5430 *);
+int func_001D4410(UnkObj1D5430 *);
 void func_001D4560(UnkObj1D5430 *, int, Vec3f *, Vec3f *, int, int, int, int);
 }
 
-#ifdef NON_MATCHING
-// 2/72 diffs at 0x001803C8: obj->mField08 delay-slot store + sp180.z pointer.
 UnkObj1803C8 *func_001803C8(UnkObjDef *arg0, const Vec3f *arg1, const Vec4f *arg2, const Vec3f *arg3, const Vec4f *arg4, int arg5, int arg6)
 {
     UnkObj1803C8 *obj = (UnkObj1803C8 *)MemAlloc1BD958(0xC);
@@ -1038,7 +1036,6 @@ UnkObj1803C8 *func_001803C8(UnkObjDef *arg0, const Vec3f *arg1, const Vec4f *arg
     }
     return obj;
 }
-#endif
 
 void strlwr(char *); // 0x00231B48
 int func_001BF6E8(const char *); // 0x001BF6E8
@@ -1085,8 +1082,6 @@ struct UnkObj12CBA0;
 void func_0012CBA0(UnkObj12CBA0 *); // 0x0012CBA0
 void func_001BDCA0(void *);         // 0x001BDCA0
 
-#ifdef NON_MATCHING
-// 29/89 diffs: sub store order at +0x040 and p10/a/b register allocation at +0x0F4
 void func_00182398(void *arg0, char *arg1)
 {
     if (*(int *)arg1 == 3)
@@ -1095,7 +1090,7 @@ void func_00182398(void *arg0, char *arg1)
         func_001BFB00(*(int *)(sub + 8));
         *(int *)(sub + 8) = 0;
         *(int *)(sub + 0x18) = 0;
-        *(int *)(sub + 0x1C) = 0;
+    do { *(int *)(sub + 0x1C) = 0; } while (0);
     }
 
     Resource1829B8 *res = *(Resource1829B8 **)(arg1 + 0x434);
@@ -1133,14 +1128,13 @@ void func_00182398(void *arg0, char *arg1)
         n = *(u32 *)(arg1 + 8);
     }
     *(u32 *)(arg1 + 8) -= n;
-    func_001BDC18((UnkObj1BDC18 *)p10, *(u32 *)(arg1 + 8));
+    do { func_001BDC18((UnkObj1BDC18 *)p10, *(u32 *)(arg1 + 8)); } while (0);
     func_0012CB58(*(UnkObj12CAD0 **)(arg1 + 0x440));
     func_001BDCA0(*(void **)(arg1 + 0x10));
     func_0012CBA0(*(UnkObj12CBA0 **)(arg1 + 0x440));
     func_0012CBA0(*(UnkObj12CBA0 **)(arg1 + 0x444));
     MemFree1BD978(arg1);
 }
-#endif
 
 struct AnimClip1B7
 {
@@ -1444,7 +1438,8 @@ int func_001833F8(char *arg0, char *arg1)
 }
 
 #ifdef NON_MATCHING
-// 1 of 12 instructions, the same as in func_001273D8: an andi 0xFFFF of the index that was just read.
+// 1 of 12 instructions: the index is zero-extended again (andi) after the load. ee-gcc2.95.2-273a does that with this
+// source and -107 and -114 do not (docs/MATCHING.md, "The retail compiler").
 void func_00182100(void *arg0, int arg1, int arg2, int arg3, f32 fparg0)
 {
     struct Elem { int a; int b; f32 c; int d; };

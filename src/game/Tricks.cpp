@@ -44,7 +44,7 @@ extern int data_0025DC00[];  // and how many
 
 extern void *data_0025DC60;
 
-void StrCat151D70(char *, const char *);               // 0x00151D70
+char *StrCat151D70(char *, const char *);               // 0x00151D70
 int ReadBool1C2860(UnkParser *, const char *, void *); // 0x001C2860
 
 // StrCat151D70 through an inline function: GetTrickSequenceText1244D0 only matches with one. Each argument then takes one

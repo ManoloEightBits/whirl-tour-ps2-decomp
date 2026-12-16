@@ -438,7 +438,7 @@ void ListHolderDestroy1BD0C0(int);           // 0x001BD0C0
 void ListInit1BD228(void *);        // 0x001BD228
 void *func_001BE268(int, int *);   // 0x001BE268
 int func_001BFEE0(int);            // 0x001BFEE0
-void func_001C00F8(int, void *, int); // 0x001C00F8
+int func_001C00F8(int, void *, int); // 0x001C00F8
 extern int data_0027B6C0;
 
 // For entries 1..256 of a byte table: bit 0 is copied to bit 1, and bit 2 is set when bit 0 is set and
@@ -529,7 +529,7 @@ struct UnkHdr1BE460
 };
 
 int func_001BFEE0(int);              // 0x001BFEE0
-void func_001C00F8(int, void *, int); // 0x001C00F8
+int func_001C00F8(int, void *, int); // 0x001C00F8
 void func_001BFFA0(int);             // 0x001BFFA0
 
 int func_001BE460(int arg0, int arg1)
