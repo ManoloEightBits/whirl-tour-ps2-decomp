@@ -322,9 +322,6 @@ void func_00254118() {
     func_0023C220(sp0);
 }
 
-void abort();
-extern "C" void func_00254C58(int, const char *, const char *, int, const char *);
-extern char data_002B0BD0[];
 
 void func_002548E0(UnkRtc2546E8 *); // 0x002548E0
 
@@ -353,4 +350,176 @@ void func_00254B60(UnkRtc2546E8 *prtc)
         func_00254C10("libscf.c", 0x1BC, "prtc != NULL");
     }
     func_00254A90(prtc, -0x21C);
+}
+
+void abort();                                                                    // 0x0022E408
+extern "C" int func_00254C58(int, const char *, const char *, const char *, int); // 0x00254C58
+
+void func_00254C10(const char *file, int line, const char *expr)
+{
+    func_00254C58(((int *)_impure_ptr)[3], "assertion \"%s\" failed: file \"%s\", line %d\n", expr, file, line);
+    abort();
+}
+
+void func_002559D8(u32, u32); // 0x002559D8
+void func_00255B18(u32, u32); // 0x00255B18
+
+void func_00255B00(u32 arg0, u32 arg1)
+{
+    func_002559D8(arg0 & 0xFFFFFFC0, arg1 & 0xFFFFFFC0);
+}
+
+void func_00255C40(u32 arg0, u32 arg1)
+{
+    func_00255B18(arg0 & 0xFFFFFFC0, arg1 & 0xFFFFFFC0);
+}
+
+void func_002547F8(UnkRtc2546E8 *); // 0x002547F8
+
+// Goes on one hour, and to the next day after 23.
+void func_002549B8(UnkRtc2546E8 *prtc)
+{
+    if (prtc == 0)
+    {
+        func_00254C10("libscf.c", 0x181, "prtc != NULL");
+    }
+    prtc->mField03++;
+    if (prtc->mField03 == 0x18)
+    {
+        prtc->mField03 = 0;
+        func_002547F8(prtc);
+    }
+}
+
+int func_00254528(); // 0x00254528
+
+void func_00254BA8(UnkRtc2546E8 *prtc)
+{
+    int minutes = func_00254440();
+    int zone = func_00254528() * 60 - 0x21C;
+    minutes = minutes + zone;
+    if (prtc == 0)
+        func_00254C10("libscf.c", 0x1C7, "prtc != NULL");
+    func_00254A90(prtc, minutes);
+}
+
+int func_00240AE8(); // 0x00240AE8
+void func_00240B30(); // 0x00240B30
+
+void func_00255C58(int arg0)
+{
+    func_00240AE8();
+    *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 | 0x10000;
+    *(volatile int *)0x1000B000 = arg0;
+    *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 & ~0x10000;
+    func_00240B30();
+}
+
+void func_00255CC0(int arg0)
+{
+    func_00240AE8();
+    *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 | 0x10000;
+    *(volatile int *)0x1000B400 = arg0;
+    *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 & ~0x10000;
+    func_00240B30();
+}
+
+void func_00255FC8(int arg0)
+{
+    func_00240AE8();
+    *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 | 0x10000;
+    *(volatile int *)0x1000B400 = arg0;
+    *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 & ~0x10000;
+    func_00240B30();
+}
+
+void func_00254A90(UnkRtc2546E8 *prtc, int diff)
+{
+    if (prtc == 0)
+        func_00254C10("libscf.c", 0x1A0, "prtc != NULL");
+    if (diff < -60 * 24 || diff > 60 * 24)
+        func_00254C10("libscf.c", 0x1A1, "-60*24<=diff && diff <= 60*24");
+    func_002546E8(prtc);
+    int minutes = prtc->mField02 + diff;
+    if (minutes >= 0)
+    {
+        while (minutes > 60)
+        {
+            minutes -= 60;
+            func_002549B8(prtc);
+        }
+    }
+    else
+    {
+        while (minutes < 0)
+        {
+            minutes += 60;
+            func_00254A28(prtc);
+        }
+    }
+    prtc->mField02 = minutes;
+    func_00254770(prtc);
+}
+
+void func_00255A80(void *arg0, void *arg1)
+{
+    u32 status;
+    __asm__ __volatile__("mfc0 %0, $12" : "=r"(status));
+    status &= 0x10000;
+    if (status != 0)
+        func_00240AE8();
+    func_002559D8((u32)arg0 & 0xFFFFFFC0, (u32)arg1 & 0xFFFFFFC0);
+    if (status != 0)
+        func_00240B30();
+}
+
+void func_00255BC0(void *arg0, void *arg1)
+{
+    u32 status;
+    __asm__ __volatile__("mfc0 %0, $12" : "=r"(status));
+    status &= 0x10000;
+    if (status != 0)
+        func_00240AE8();
+    func_00255B18((u32)arg0 & 0xFFFFFFC0, (u32)arg1 & 0xFFFFFFC0);
+    if (status != 0)
+        func_00240B30();
+}
+
+struct UnkDmaState255E10
+{
+    int mIpuFrom00;
+    int mIpuFrom04;
+    int mIpuFrom08;
+    int mIpuFrom0C;
+    int mIpuTo10;
+    int mIpuTo14;
+    int mIpuTo18;
+    u32 mBp1C;
+};
+
+void func_00255E10(void *arg0)
+{
+    UnkDmaState255E10 *s = (UnkDmaState255E10 *)arg0;
+    int bp = s->mBp1C & 0x7F;
+    int n = ((s->mBp1C >> 16) & 3) + ((s->mBp1C >> 8) & 0xF);
+    int madr = s->mIpuFrom00 - n * 16;
+    int qwc = s->mIpuFrom08 + n;
+    if (s->mIpuTo10 != 0 && s->mIpuTo14 != 0)
+    {
+        *(volatile int *)0x1000B010 = s->mIpuTo10;
+        *(volatile int *)0x1000B020 = s->mIpuTo14;
+        func_00255C58(s->mIpuTo18 | 0x100);
+    }
+    while (*(volatile int *)0x10002010 < 0)
+        ;
+    *(volatile int *)0x10002000 = bp;
+    while (*(volatile int *)0x10002010 < 0)
+        ;
+    if (madr != 0 && qwc != 0)
+    {
+        *(volatile int *)0x1000B410 = madr;
+        *(volatile int *)0x1000B430 = s->mIpuFrom04;
+        *(volatile int *)0x1000B420 = qwc;
+        func_00255CC0(s->mIpuFrom0C | 0x100);
+    }
 }

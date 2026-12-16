@@ -403,6 +403,31 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **Swapped `$v0`/`$v1` around a global after a call (runtime).** Declare the called functions as `int` even when the
   result is ignored: `0x00243818`, `0x00243768` and `0x002413F0` differed in 4-5 words only because of `void`
   callees. m2c declares unknown callees as `int`, so its draft matching when the C++ does not is the hint.
+- **The opposite also happens.** `0x0024BF18` needs `void func_0024C778()`, and `0x0023BF70` matched when
+  `func_00240AE8`/`func_00240B30` became `int`. Try both on the callees before looking at anything else.
+- **`lui $sN, %hi(global)` before the `jal` whose result goes to that global.** The address of the target is computed
+  first when the right side is a conversion, not a plain call: declare the callee with the other signedness. The bit
+  reader `func_002507D0` returns `u32` and the globals are `int`; declared
+  `int`, the `lui` comes after the call and the function saves one register less (`0x00250B38` and `0x002510E8`
+  differed in almost every word, and matched with only that change).
+- **The assembler of the runtime is GNU `as`.** Signs of it in the game: `lui $at` + `ld $aN, %lo($at)` for a `double`
+  constant (`li.d`), where ps2eeas emits `ori`/`dsll` chains. A division by a constant (`dpdiv` with `10.0`) says
+  there is no `-ffast-math`, which would multiply by the inverse (`0x0023AB38`).
+- **A `volatile` store is never moved into a delay slot.** When the game has the last register write of a group in
+  the slot of the next `jal`, write that one store without `volatile` and keep the others
+  (`0x0024BAC0`, `0x0024C778`).
+- **Two loads, then two stores.** Copies `p->a = q->x; p->b = q->y;` whose loads come together in the game need both
+  values in locals first (`0x0023B6B8`, `0x0023B8C0`, `0x0023BAB0`); the order of the locals gives the registers, so try it
+  reversed too.
+- **`printf(fmt, f(x))` with `fmt` loaded after the inner call.** Put the result of `f` in a local (`0x0023AB38`).
+- **Loops under an `if`.** `if (n >= 0) { while (n > 60) ... } else { while (n < 0) ... }` (the case that the game has
+  last goes in the `else`) matched `0x00254A90`. A test that the game makes twice is written twice:
+  `if (x < 0.1) { while (x < 0.1) ... }` (`0x0023AB38`). Walk a list with `while (q->next != 0) q = q->next;`, without a
+  second variable for the next node (`0x0023BD70`, `0x0023BE08`).
+- **C++ support library.** Placement `new` declared `throw()` adds the null check of the address that the game has in
+  its type descriptor functions; `strcpy(p, "")` is a `lbu`/`sb` pair that reads the `""` literal.
+- **Many independent stores.** With eight stores or fewer, try every order in the background instead of guessing:
+  `0x00252708` matched with 6 of 20,160 orders, all of them starting with the base pointer.
 - **`return 0` first.** `if (f() != 1) return 0; *(volatile int *)REG = 8; return 1;` matched `0x00245758` and
   `0x00245A88`; with `if (f() == 1) { ...; return 1; } return 0;` `991111-01` adds a second epilogue.
 - **PS2 hardware registers & `libmpeg` callbacks (`991111-01`).** MMIO registers (`0x10002010`, `0x1000B000`,

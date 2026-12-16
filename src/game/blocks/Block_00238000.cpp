@@ -397,8 +397,8 @@ UnkBigint238038 *func_00238038(int reent, const char *s, int nd0, int nd, int y9
 }
 #endif
 
-void func_00240AE8(); // 0x00240AE8
-void func_00240B30(); // 0x00240B30
+int func_00240AE8(); // 0x00240AE8
+int func_00240B30(); // 0x00240B30
 
 struct UnkNode23BED8
 {
@@ -440,8 +440,6 @@ struct UnkList23BF70
 };
 extern UnkList23BF70 data_002B6940;
 
-#ifdef NON_MATCHING
-// 0x0023BF70: 2 of 36 words differ (lui/addiu $v0/$v1 on data_002B6940)
 UnkNode23BED8 *func_0023BF70(UnkNode23BED8 *arg0)
 {
     func_00240AE8();
@@ -464,7 +462,6 @@ done:
     func_00240B30();
     return s0;
 }
-#endif
 
 struct UnkSlot23B4C8
 {
@@ -868,4 +865,232 @@ void func_0023AA70(int arg0)
         return;
     }
     func_0023A988(arg0);
+}
+
+extern "C" void func_00241628(int, void *, int, int, int, int); // 0x00241628
+
+void func_0023B6B8(int *arg0, char *arg1)
+{
+    int *p = (int *)func_0023B590(arg1);
+    int a = arg0[0x14 / 4];
+    int b = arg0[0x1C / 4];
+    p[0x14 / 4] = a;
+    p[0x1C / 4] = b;
+    p[0x20 / 4] = 0x8000000C;
+    func_00241628(0x80000008, p, 0x40, arg0[0x20 / 4], arg0[0x24 / 4], arg0[0x28 / 4]);
+}
+
+struct UnkQueue23BD70;
+
+struct UnkServer23BAB0
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+    int mField10;
+    int mField14;
+    char pad18[0x04];
+    int mField1C;
+    int mField20;
+    int mField24;
+    int mField28;
+    int mField2C;
+    int mField30;
+    int mField34;
+    UnkServer23BAB0 *mNext38;
+    UnkServer23BAB0 *mNext3C;
+    UnkQueue23BD70 *mQueue40;
+};
+
+struct UnkQueue23BD70
+{
+    int mThread00;
+    int mBusy04;
+    UnkServer23BAB0 *mServers08;
+    UnkServer23BAB0 *mFirst0C;
+    UnkServer23BAB0 *mLast10;
+    UnkQueue23BD70 *mNext14;
+};
+
+struct UnkPacket23BAB0
+{
+    char pad00[0x10];
+    int mField10;
+    int mField14;
+    char pad18[0x04];
+    int mField1C;
+    int mField20;
+    int mField24;
+    int mField28;
+    int mField2C;
+    int mField30;
+    UnkServer23BAB0 *mServer34;
+};
+
+void func_00240D68(int); // 0x00240D68
+
+void func_0023BAB0(UnkPacket23BAB0 *arg0)
+{
+    UnkServer23BAB0 *server = arg0->mServer34;
+    UnkQueue23BD70 *queue = server->mQueue40;
+    if (queue->mFirst0C == 0)
+    {
+        queue->mFirst0C = server;
+        queue->mLast10 = server;
+    }
+    else
+    {
+        queue->mLast10->mNext3C = server;
+        queue->mLast10 = server;
+    }
+    {
+        int x = arg0->mField14;
+        int y = arg0->mField1C;
+        server->mField20 = x;
+        server->mField1C = y;
+    }
+    server->mField24 = arg0->mField20;
+    server->mField0C = arg0->mField24;
+    server->mField28 = arg0->mField28;
+    server->mField2C = arg0->mField2C;
+    server->mField30 = arg0->mField30;
+    server->mField34 = arg0->mField10;
+    if (queue->mThread00 >= 0 && queue->mBusy04 == 0)
+        func_00240D68(queue->mThread00);
+}
+
+extern "C" void func_0023BD70(UnkQueue23BD70 *arg0, int arg1)
+{
+    func_00240AE8();
+    UnkList23BF70 *list = &data_002B6940;
+    arg0->mThread00 = arg1;
+    arg0->mBusy04 = 0;
+    arg0->mServers08 = 0;
+    arg0->mFirst0C = 0;
+    arg0->mLast10 = 0;
+    arg0->mNext14 = 0;
+    if (list->mHead28 == 0)
+    {
+        list->mHead28 = (UnkNode23BED8 *)arg0;
+    }
+    else
+    {
+        UnkQueue23BD70 *q = (UnkQueue23BD70 *)list->mHead28;
+        while (q->mNext14 != 0)
+            q = q->mNext14;
+        q->mNext14 = arg0;
+    }
+    func_00240B30();
+}
+
+void func_0023B8C0(int *arg0, char *arg1)
+{
+    int *p = (int *)func_0023B590(arg1);
+    int b = arg0[0x14 / 4];
+    int a = arg0[0x1C / 4];
+    p[0x1C / 4] = a;
+    p[0x14 / 4] = b;
+    p[0x20 / 4] = 0x80000009;
+    int *server = func_0023B870(arg0[0x20 / 4], (u8 *)arg1);
+    if (server == 0)
+    {
+        p[0x24 / 4] = 0;
+        p[0x28 / 4] = 0;
+        p[0x2C / 4] = 0;
+    }
+    else
+    {
+        p[0x24 / 4] = (int)server;
+        p[0x28 / 4] = server[0x8 / 4];
+        p[0x2C / 4] = server[0x14 / 4];
+    }
+    func_00241628(0x80000008, p, 0x40, 0, 0, 0);
+}
+
+extern "C" void func_0023BE08(UnkServer23BAB0 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, UnkQueue23BD70 *arg6)
+{
+    func_00240AE8();
+    arg0->mNext3C = 0;
+    arg0->mNext38 = 0;
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+    arg0->mField10 = arg4;
+    arg0->mField14 = arg5;
+    arg0->mQueue40 = arg6;
+    if (arg6->mServers08 == 0)
+    {
+        arg6->mServers08 = arg0;
+    }
+    else
+    {
+        UnkServer23BAB0 *s = arg6->mServers08;
+        while (s->mNext38 != 0)
+            s = s->mNext38;
+        s->mNext38 = arg0;
+    }
+    func_00240B30();
+}
+
+extern int data_0027E240;
+extern char data_002B50C0[];
+void func_002410D0(int); // 0x002410D0
+
+void func_0023A9C0(int arg0)
+{
+    if (data_0027E240 >= 0x7E)
+    {
+        data_0027E240 = 0;
+        data_002B50C0[0x7F] = 0;
+        func_002410D0((int)data_002B50C0);
+    }
+    if (arg0 == '\n')
+    {
+        int n = data_0027E240;
+        data_0027E240 = 0;
+        data_002B50C0[n] = arg0;
+        data_002B50C0[n + 1] = 0;
+        func_002410D0((int)data_002B50C0);
+    }
+    else
+    {
+        data_002B50C0[data_0027E240++] = arg0;
+    }
+}
+
+extern void (*data_0027E244)(int);
+extern "C" void func_0023B268(const char *, ...); // 0x0023B268
+long func_0023AAA8(long); // 0x0023AAA8
+
+void func_0023AB38(double value)
+{
+    int exponent = 0;
+    if (value < 0.0)
+    {
+        value = -value;
+        data_0027E244('-');
+    }
+    if (value < 0.1)
+    {
+        while (value < 0.1)
+        {
+            value *= 10.0;
+            exponent--;
+        }
+    }
+    else if (value >= 1.0)
+    {
+        while (value >= 1.0)
+        {
+            value /= 10.0;
+            exponent++;
+        }
+    }
+    long digits = func_0023AAA8((u64)(value * 1000000.0));
+    func_0023B268("0.%d", digits);
+    if (exponent >= 0)
+        func_0023B268("e+%d", exponent);
+    else
+        func_0023B268("e%d", exponent);
 }

@@ -67,8 +67,8 @@ def build_probe(compilers_dir, name, header, compiler=verify.COMPILER):
         stamp.unlink(missing_ok=True)
         r = lambda p: p.relative_to(verify.ROOT).as_posix()
         verify.run_tool(tool_dir, 'cpp.exe', verify.CPPFLAGS + [r(src), r(ii)])
-        verify.run_tool(tool_dir, 'cc1plus.exe', verify.CFLAGS + [r(ii), '-o', r(asm)])
-        verify.assemble(compilers_dir, asm, obj)
+        verify.run_tool(tool_dir, 'cc1plus.exe', verify.cflags_for_compiler(compiler) + [r(ii), '-o', r(asm)])
+        verify.assemble(compilers_dir, asm, obj, compiler=compiler)
         stamp.write_text(key)
     return obj
 

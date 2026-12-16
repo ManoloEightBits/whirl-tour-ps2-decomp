@@ -17,7 +17,7 @@ struct UnkObj2528E8
 extern int data_002809B8;
 
 void func_002506B8(int);           // 0x002506B8
-int func_002507D0(int);            // 0x002507D0
+u32 func_002507D0(int);            // 0x002507D0
 void func_00250EE8();              // 0x00250EE8
 int func_00252740();               // 0x00252740
 void func_00252760(int, int);      // 0x00252760
@@ -898,20 +898,18 @@ void func_00252760(int arg0Int, int arg1)
     arg0->mTotal18 += arg1;
 }
 
-#ifdef NON_MATCHING
-// 0x00252708: 16 of 17 words differ (tail call j func_252760)
 void func_00252708(UnkBit252760 *arg0, int arg1, int arg2, int arg3)
 {
-    arg0->mCur0C = (u8 *)arg1;
-    arg0->mEnd24 = (u8 *)(arg2 + arg3);
-    arg0->mSize28 = arg3;
     arg0->mBase08 = arg1;
+    arg0->mCur0C = (u8 *)arg1;
     arg0->mBits00 = 0;
     arg0->mLeft10 = 0;
     arg0->mTotal18 = 0;
+    arg0->mStart20 = (u8 *)arg2;
+    arg0->mEnd24 = (u8 *)(arg2 + arg3);
+    arg0->mSize28 = arg3;
     func_00252760((int)arg0, 0);
 }
-#endif
 
 int func_00252918(int, int, void *); // 0x00252918
 
@@ -985,3 +983,129 @@ extern char data_002B0988[];
 extern char data_002B09B8[];
 extern char data_002BB080[];
 
+extern const char *data_00280968[];
+extern const char *data_00280988[];
+
+void func_002530F0(u32 arg0, char *arg1)
+{
+    if (arg0 < 8)
+        strcpy(arg1, data_00280968[arg0]);
+    else
+        strcpy(arg1, "");
+}
+
+void func_002531E0(u32 arg0, char *arg1)
+{
+    if (arg0 < 4)
+        strcpy(arg1, data_00280988[arg0]);
+    else
+        strcpy(arg1, "");
+}
+
+void func_00252890(UnkBit252760 *arg0, int arg1)
+{
+    long total = arg1 * 8 + arg0->mTotal18;
+    arg0->mBits00 = 0;
+    arg0->mLeft10 = 0;
+    arg0->mTotal18 = total;
+    arg0->mCur0C = (u8 *)(arg0->mBase08 + (int)(total >> 3));
+    if (arg0->mCur0C >= arg0->mEnd24)
+        arg0->mCur0C -= arg0->mSize28;
+    func_00252760((int)arg0, 0);
+}
+
+extern int data_00280820;
+extern int data_00280824;
+
+void func_002510E8()
+{
+    if ((data_00280820 = func_002507D0(1)) != 0)
+    {
+        func_00250270();
+        func_00250240(0x50000000);
+        func_00250270();
+    }
+    if ((data_00280824 = func_002507D0(1)) != 0)
+    {
+        func_00250270();
+        func_00250240(0x58000000);
+        func_00250270();
+    }
+    if (func_002507D0(1) != 0)
+        MpegError24C880("load_chroma_intra_quantizer_matrix == 1");
+    if (func_002507D0(1) != 0)
+        MpegError24C880("load_chroma_non_intra_quantizer_matrix == 1");
+}
+
+extern int data_00280100;
+extern int data_00280104;
+extern int data_00280108;
+extern int data_0028010C;
+extern int data_00280110;
+extern "C" void func_00250C08(); // 0x00250C08
+void func_00250F20();            // 0x00250F20
+
+void func_00250B38()
+{
+    data_002800F8 = func_002507D0(10);
+    data_002800FC = func_002507D0(3);
+    data_00280100 = func_002507D0(16);
+    if (data_002800FC == 2 || data_002800FC == 3)
+    {
+        data_00280104 = func_002507D0(1);
+        data_00280108 = func_002507D0(3);
+    }
+    if (data_002800FC == 3)
+    {
+        data_0028010C = func_002507D0(1);
+        data_00280110 = func_002507D0(3);
+    }
+    func_00250EE8();
+    func_00250C08();
+    func_00250F20();
+}
+
+extern int data_0028019C;
+extern int data_002801A0;
+extern int data_002801A4;
+extern int data_002801A8;
+extern int data_002801AC;
+extern int data_002801B0;
+extern int data_002801B4;
+
+void func_00251000()
+{
+    UnkObj251B40 *obj = data_0027FF54;
+    int n = data_002808B4;
+    *(int *)(obj->mSub40 + 0xE8) = 0;
+    data_002808B0 = n + 1;
+    data_002808B8 = 1;
+    data_0028019C = func_002507D0(1);
+    data_002801A0 = func_002507D0(5);
+    data_002801A4 = func_002507D0(6);
+    func_002507D0(1);
+    data_002801A8 = func_002507D0(6);
+    data_002801AC = func_002507D0(6);
+    data_002801B0 = func_002507D0(1);
+    data_002801B4 = func_002507D0(1);
+    func_00250C08();
+}
+
+void func_0024FF80(int *arg0, int *arg1, int *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9)
+{
+    if (arg4 == 1)
+    {
+        if (arg5 == 0 && arg8 == 0)
+            arg2[arg3 + 2] = arg2[arg3] = func_002507D0(1);
+        func_00250100(&arg0[arg3 * 2], arg1, arg6, arg7, arg8, arg9, 0);
+        arg0[arg3 * 2 + 4] = arg0[arg3 * 2];
+        arg0[arg3 * 2 + 5] = arg0[arg3 * 2 + 1];
+    }
+    else
+    {
+        arg2[arg3] = func_002507D0(1);
+        func_00250100(&arg0[arg3 * 2], arg1, arg6, arg7, arg8, arg9, 0);
+        arg2[arg3 + 2] = func_002507D0(1);
+        func_00250100(&arg0[arg3 * 2 + 4], arg1, arg6, arg7, arg8, arg9, 0);
+    }
+}

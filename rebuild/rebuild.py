@@ -220,7 +220,7 @@ def compile_functions(compilers_dir, source, addresses, slus):
     base.parent.mkdir(parents=True, exist_ok=True)
     ii, asm, raw, renamed, relinked, settled, obj, stamp = (
         base.with_suffix(e) for e in ('.ii', '.s', '.raw.o', '.link.s', '.link.o', '.data.o', '.o', '.key'))
-    assemble = lambda src, dst: verify.assemble(compilers_dir, src, dst)
+    assemble = lambda src, dst: verify.assemble(compilers_dir, src, dst, compiler=comp)
     key = verify.source_key(source, verify.BUILD_KEY + ['-ffunction-sections'])
     if not (raw.is_file() and stamp.is_file() and stamp.read_text() == key):
         stamp.unlink(missing_ok=True)

@@ -5,7 +5,7 @@ Usage:
   scratch_cc.py <file.cpp|-> [--func SUBSTR] [--asm] [--regs] [--vs ADDR] [-D NAME] [--compiler game|runtime|DIR]
 
 The snippet ("-" reads it from stdin) is copied to <repo>/build/scratch/ and built the way
-verify.py builds src/: cpp -Iinclude -Isrc, cc1plus -O2 -G0 -fno-exceptions -ffast-math, SN's ps2eeas.
+verify.py builds src/: cpp -Iinclude -Isrc, then cc1plus and the assembler with the flags of the address.
 It can therefore #include "game/....h". Nothing needs to be listed in config/symbols.txt.
 
   --func SUBSTR  only show functions whose mangled or demangled name contains SUBSTR
@@ -65,7 +65,7 @@ def build(src_text, stem, defines, regs):
     r = lambda p: p.relative_to(verify.ROOT).as_posix()
     verify.run_tool(tool_dir, 'cpp.exe', verify.CPPFLAGS + ['-D' + d for d in defines] + [r(src), r(ii)])
     verify.run_tool(tool_dir, 'cc1plus.exe', CFLAGS + ARGS.cflag + (['-dl', '-dg'] if regs else []) + [r(ii), '-o', r(asm)])
-    verify.assemble(comp, asm, obj)
+    verify.assemble(comp, asm, obj, compiler=COMPILER_DIR)
     return ii, asm, obj
 
 
@@ -188,7 +188,9 @@ def main():
                                         None if ARGS.source == '-' else Path(ARGS.source).resolve())
     if ARGS.vs is not None:
         CFLAGS = verify.cflags_for_addr(ARGS.vs)
-    elif ARGS.source != '-':
+    elif ARGS.compiler or ARGS.source == '-':
+        CFLAGS = verify.cflags_for_compiler(COMPILER_DIR)
+    else:
         CFLAGS = verify.cflags_for(ARGS.source)
     verify.enter_sandbox()  # before reading stdin: it re-executes the script inside the namespace
     if ARGS.source == '-':

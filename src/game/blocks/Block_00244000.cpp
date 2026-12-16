@@ -285,3 +285,54 @@ int func_00246E68(int arg0)
     func_00239CA0(arg0);
     return old;
 }
+
+struct UnkGs2468B0
+{
+    s16 mInterlace00;
+    s16 mMode02;
+    s16 mField04;
+    s16 mVersion06;
+    int mHandler08;
+    int mHandler0C;
+};
+
+char *func_00246A40(); // 0x00246A40
+extern "C" void func_00239560(int, int, int); // 0x00239560
+extern "C" void func_00239660(int, int); // 0x00239660
+extern "C" int func_0023A108(int); // 0x0023A108
+
+void func_002468B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
+{
+    UnkGs2468B0 *gs;
+    switch (arg0)
+    {
+    case 0:
+        gs = (UnkGs2468B0 *)func_00246A40();
+        *(volatile u64 *)0x12001000 = 0x200;
+        gs->mInterlace00 = arg1;
+        gs->mMode02 = arg2;
+        gs->mVersion06 = (*(volatile u64 *)0x12001000 >> 16) & 0xFF;
+        func_00239CA0(0xFF00);
+        gs->mField04 = arg3 != 0;
+        if (gs->mHandler08 != 0)
+        {
+            func_0023A108(2);
+            func_00239660(2, gs->mHandler0C);
+            gs->mHandler08 = 0;
+            gs->mHandler0C = 0;
+        }
+        func_00239560(arg1 & 1, arg2 & 0xFF, arg3 & 1);
+        break;
+    case 1:
+        *(volatile u64 *)0x12001000 = 0x100;
+        break;
+    case 5:
+        gs = (UnkGs2468B0 *)func_00246A40();
+        gs->mInterlace00 = arg1;
+        gs->mMode02 = arg2;
+        gs->mField04 = arg3 != 0;
+        gs->mVersion06 = (*(volatile u64 *)0x12001000 >> 16) & 0xFF;
+        func_00239560(arg1 & 1, arg2 & 0xFF, arg3 & 1);
+        break;
+    }
+}

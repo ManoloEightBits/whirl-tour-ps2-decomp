@@ -225,3 +225,8 @@ void func_0023C260() {
         data_0027E2DC = func_00239960(&sp[0]);
     }
 }
+
+void func_0023C7F8()
+{
+    SignalSema(data_0027E2D4);
+}

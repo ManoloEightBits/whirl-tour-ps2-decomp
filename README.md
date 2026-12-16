@@ -11,13 +11,13 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 <!-- progress:begin -->
 | Metric | Matched / Confirmed | Total in `.text` | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **Total `.text` bytes** | **353,296 B** | 1,401,448 B | **25.209%** | `██████░░░░░░░░░░░░░░` |
+| **Total `.text` bytes** | **360,708 B** | 1,401,448 B | **25.738%** | `██████░░░░░░░░░░░░░░` |
 | **`.text` without the runtime region** (`0x100000..0x228F2F`) | **329,652 B** | 1,216,304 B | **27.103%** | `██████░░░░░░░░░░░░░░` |
 | **Game logic bytes** (`0x100000..0x1C62CF`) | **227,188 B** | 811,728 B | **27.988%** | `██████░░░░░░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **4238** | ~7,125 | **59.481%** | `████████████░░░░░░░░` |
+| **Matched functions (`verify.py`)** | **4305** | ~7,125 | **60.421%** | `█████████████░░░░░░░` |
 | **Confirmed vtable slots (`verify_vtables.py`)** | **533** | ~889 | **59.955%** | `████████████░░░░░░░░` |
 | **Confirmed RTTI classes (`vtables.txt`)** | **138** | 193 | **71.503%** | `███████████████░░░░░` |
-| **Full binary relink (`rebuild.py`)** | **4116 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
+| **Full binary relink (`rebuild.py`)** | **4183 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ### Binary `.text` Map (`0x00100000..0x00256268`)
@@ -68,6 +68,7 @@ unmatched bytes, so getters and wrappers barely move the total.
 
 - **Target binary:** ELF32 MIPS R5900 (`SLUS_204.89`, entry `0x00100008`), stripped of symbol tables, but compiled **with C++ RTTI enabled**: 212 `__tf*` RTTI functions and 193 virtual function tables (8-byte slots: `{s16 delta, s16 index, void *func}`) are present in `.text` and `.rodata` (`tools/extract_rtti.py`).
 - **Compiler & flags:** SN Systems ProDG `ee-gcc 2.95.3 build 1.14` (`ee-gcc2.95.3-114`) with `-O2 -G0 -fno-exceptions -ffast-math` (RTTI enabled; `-ffast-math` because the game has bare `sqrt.s` and `min.s` where plain `sqrtf()` and `a < b ? a : b` compile to them only with it, and every earlier match is unchanged by it), assembled with `ps2eeas.exe` from the `ee-gcc 2.95.2-273a` package (which inserts a `nop` after `mtc1` before a dependent FP instruction and does not pad short backward loops). The retail assembler, which none of the available packages reproduces, also inserts that `nop` when the next instruction reads the *partner* register of the even/odd FP pair. `tools/verify.py` adds those nops to GCC's output before assembling (see `docs/MATCHING.md`).
+- **Runtime libraries:** the runtime region comes from libraries built with the SDK compiler, `ee-gcc 2.9-ee-991111-01`: `-O2 -G0 -fno-exceptions` without `-ffast-math` (`0x0023AB38` divides by `10.0`), its C++ support library with exceptions on, and all of it assembled with that compiler's GNU `as` (the same function loads its `double` constants from `.rodata`, as GNU `as` expands `li.d`; `ps2eeas` builds them in place).
 - **Register saving convention:** Game and physics code (`0x00100000..0x00228F2F`) saves 128-bit registers (`sq`/`lq`) in function prologues; static runtime libraries (`0x00228F30..0x00256268`) save 64-bit registers (`sd`/`ld`).
 
 ---

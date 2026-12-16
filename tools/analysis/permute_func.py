@@ -20,8 +20,8 @@ run      starts the permuter. A candidate that scores 0 is written to `<dir>/out
          it as readable C++ for src/ (the permuter's output is a hint, not code to commit as is).
 compile  builds a C file as verify.py builds src/ (with the compiler of the function's address: ee-gcc2.9-991111-01 in
          the runtime region 0x00228F30..0x00256267, -114 elsewhere; `prepare` writes it into compile.sh, and
-         --compiler game|runtime|<directory> overrides it) (cpp -Iinclude -Isrc, cc1plus -O2 -G0 -fno-exceptions
-         -ffast-math, SN's ps2eeas with the mtc1 pair nops) and copies the object to the output path.
+         --compiler game|runtime|<directory> overrides it) (cpp -Iinclude -Isrc, then cc1plus and the assembler
+         with the flags that go with it) and copies the object to the output path.
 
 Both objects are linked at the function's address (`ld -Ttext=ADDR`, every symbol the object refers to
 defined from config/symbols.txt), so calls, `lui`/`addiu` pairs of globals and jumps compare as the game's
@@ -78,12 +78,12 @@ def compile_c(source, out, compiler=None, addr=None):
     shutil.copyfile(source, src)
     name = verify.pick_compiler(compiler)
     tool_dir = Path(COMPILERS).resolve() / name / verify.tool_dir_for(name)  # the 991111-01 runtime build is native
-    cflags = verify.CFLAGS if addr is None else verify.cflags_for_addr(addr)
+    cflags = verify.cflags_for_compiler(name) if addr is None else verify.cflags_for_addr(addr)
     r = lambda p: p.relative_to(verify.ROOT).as_posix()
     verify.enter_sandbox()
     verify.run_tool(tool_dir, 'cpp.exe', verify.CPPFLAGS + [r(src), r(ii)])
     verify.run_tool(tool_dir, 'cc1plus.exe', cflags + [r(ii), '-o', r(asm)])
-    verify.assemble(COMPILERS, asm, obj)
+    verify.assemble(COMPILERS, asm, obj, compiler=name)
     shutil.copyfile(obj, out)
     for p in (src, ii, asm, obj, asm.with_name(asm.stem + '.as.s')):
         p.unlink(missing_ok=True)

@@ -8,7 +8,8 @@ byte-identical to the game at its listed address. Exit status is 0 only when tha
 
 Whirl Tour (SLUS_204.89) was compiled with SN Systems ProDG ee-gcc 2.95.3 build 1.14
 at `-O2 -G0 -fno-exceptions -ffast-math` (with C++ RTTI enabled) and assembled with SN's `ps2eeas.exe`
-(ProDG 2.0 build without short-loop padding).
+(ProDG 2.0 build without short-loop padding). The libraries of its runtime region came from the SDK
+compiler, ee-gcc 2.9-ee-991111-01, without `-ffast-math` and with that compiler's GNU `as`.
 
 Run it in Linux/WSL. The compiler is an old proprietary Windows binary, so it runs under
 Wine inside a network namespace with no interfaces; the script re-executes itself under
@@ -41,10 +42,12 @@ COMPILER = 'ee-gcc2.95.3-114'
 TOOL_DIR = 'lib/gcc-lib/ee/2.95.3'
 # SN's early ps2eeas.exe (from ee-gcc2.95.2-273a) inserts the nop after mtc1 without
 # over-padding short loops, matching SLUS_204.89's retail assembler behaviour.
-# The runtime region (libc and support code, 0x00228F30..0x00256267) was built with another SN compiler:
-# it saves $ra with `sd` where -114 uses `sq`. Source files named Block_<address>.cpp (the file name
+# The runtime region (libc and support code, 0x00228F30..0x00256267) was built with another compiler, the
+# SDK's: it saves $ra with `sd` where -114 uses `sq`. Source files named Block_<address>.cpp (the file name
 # carries its first address; Block_00228F30.cpp holds the runtime part of the first block) whose address
-# lies in that region are compiled with it, at the same CFLAGS as the game.
+# lies in that region are compiled with it, at RUNTIME_CFLAGS, and assembled with its own GNU `as`.
+# 0x0023AB38 shows both: it divides by 10.0 (-ffast-math turns that into a product by 0.1) and loads the
+# doubles that do not fit a short `li` from .rodata, as GNU as expands `li.d` (ps2eeas builds them in place).
 RUNTIME_COMPILER = 'ee-gcc2.9-991111-01'
 # Except the C++ support library (the exception and type_info classes), built with exceptions on: there a
 # void function that ends in a call keeps `jal` (without exceptions it becomes `j`), and the unwind label
@@ -58,9 +61,14 @@ ASSEMBLER = 'ps2eeas.exe'
 
 CPPFLAGS = ['-lang-c++', '-nostdinc', '-Iinclude', '-Isrc']
 CFLAGS = ['-quiet', '-O2', '-G0', '-fno-exceptions', '-ffast-math']
+RUNTIME_CFLAGS = [f for f in CFLAGS if f != '-ffast-math']
 ASFLAGS = ['-G0']
+RUNTIME_ASSEMBLER_DIR = 'ee/bin'
+RUNTIME_ASSEMBLER = 'as'
+RUNTIME_ASFLAGS = ['-G0', '-O2', '-mcpu=5900', '-mabi=eabi', '-EL']  # what its gcc driver passes
 
-BUILD_KEY = CPPFLAGS + CFLAGS + [ASSEMBLER_COMPILER, ASSEMBLER] + ASFLAGS + ['mtc1-pair-nops']
+BUILD_KEY = (CPPFLAGS + CFLAGS + [ASSEMBLER_COMPILER, ASSEMBLER] + ASFLAGS + ['mtc1-pair-nops']
+             + [RUNTIME_ASSEMBLER] + RUNTIME_ASFLAGS)
 TOOL_TIMEOUT = 120
 JOBS = min(8, os.cpu_count() or 1)
 INCLUDE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
@@ -213,22 +221,31 @@ def load_probes():
     return out
 
 
-def resolve_assembler(compilers_dir):
+def resolve_assembler(compilers_dir, compiler=COMPILER):
+    """(directory, program, flags) of the assembler that goes with a compiler: the SDK's GNU as for the
+    runtime's, SN's ps2eeas for the others."""
+    if compiler == RUNTIME_COMPILER:
+        return Path(compilers_dir).resolve() / compiler / RUNTIME_ASSEMBLER_DIR, RUNTIME_ASSEMBLER, RUNTIME_ASFLAGS
     asm_dir = Path(compilers_dir).resolve() / ASSEMBLER_COMPILER / ASSEMBLER_TOOL_DIR
     if (asm_dir / ASSEMBLER).is_file():
-        return asm_dir, ASSEMBLER
+        return asm_dir, ASSEMBLER, ASFLAGS
     fallback_dir = Path(compilers_dir).resolve() / COMPILER / TOOL_DIR
-    return fallback_dir, ASSEMBLER
+    return fallback_dir, ASSEMBLER, ASFLAGS
+
+
+def tool_command(tool_dir, exe, args):
+    """(command, environment) that runs a compiler program: through Wine if `exe` is a Windows file, directly
+    if the directory has a native program with that name (without `.exe`)."""
+    exe_path = tool_dir / exe
+    native = tool_dir / exe.removesuffix('.exe')
+    if native.is_file() and not (exe.endswith('.exe') and exe_path.is_file()):
+        return [str(native), *args], dict(os.environ, LC_ALL='C')
+    env = dict(os.environ, WINEPREFIX=str(Path.home() / '.wine-ps2'), WINEDEBUG='-all', WINEARCH='win32')
+    return ['wine', str(exe_path), *args], env
 
 
 def run_tool(tool_dir, exe, args, cwd=ROOT):
-    exe_path = tool_dir / exe
-    if not exe_path.is_file() and exe.endswith('.exe') and (tool_dir / exe[:-4]).is_file():
-        cmd = [str(tool_dir / exe[:-4]), *args]
-        env = dict(os.environ)
-    else:
-        env = dict(os.environ, WINEPREFIX=str(Path.home() / '.wine-ps2'), WINEDEBUG='-all', WINEARCH='win32')
-        cmd = ['wine', str(exe_path), *args]
+    cmd, env = tool_command(tool_dir, exe, args)
     try:
         p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True,
                            errors='replace', timeout=TOOL_TIMEOUT)
@@ -252,8 +269,13 @@ def tool_dir_for(compiler_name):
 def cflags_for_addr(addr):
     """cc1plus flags for code at this address of the game."""
     if any(lo <= addr < hi for lo, hi in RUNTIME_EH_RANGES):
-        return [f for f in CFLAGS if f != '-fno-exceptions']
-    return CFLAGS
+        return [f for f in RUNTIME_CFLAGS if f != '-fno-exceptions']
+    return cflags_for_compiler(compiler_for_addr(addr))
+
+
+def cflags_for_compiler(compiler):
+    """cc1plus flags that go with a compiler directory, when no address says more."""
+    return RUNTIME_CFLAGS if compiler == RUNTIME_COMPILER else CFLAGS
 
 
 def block_addr(source):
@@ -393,14 +415,19 @@ def mtc1_pair_nops(text):
     return ''.join(out)
 
 
-def assemble(compilers_dir, asm, obj, root=ROOT):
-    """Assemble compiler output with SN's ps2eeas.exe, after mtc1_pair_nops().
+def assembler_input(text, compiler):
+    """Compiler output as its assembler must get it: ps2eeas needs mtc1_pair_nops(), GNU as nothing."""
+    return text if compiler == RUNTIME_COMPILER else mtc1_pair_nops(text)
+
+
+def assemble(compilers_dir, asm, obj, root=ROOT, compiler=COMPILER):
+    """Assemble the output of `compiler` with the assembler that goes with it (resolve_assembler).
     `root` is the working directory of the tool (the repository, or a private workspace)."""
-    asm_dir, asm_exe = resolve_assembler(compilers_dir)
+    asm_dir, asm_exe, flags = resolve_assembler(compilers_dir, compiler)
     r = lambda p: p.relative_to(root).as_posix()
     fixed = asm.with_name(asm.stem + '.as.s')
-    fixed.write_text(mtc1_pair_nops(asm.read_text(encoding='latin-1')), encoding='latin-1')
-    run_tool(asm_dir, asm_exe, ASFLAGS + ['-o', r(obj), r(fixed)], cwd=root)
+    fixed.write_text(assembler_input(asm.read_text(encoding='latin-1'), compiler), encoding='latin-1')
+    run_tool(asm_dir, asm_exe, flags + ['-o', r(obj), r(fixed)], cwd=root)
 
 
 def build(compilers_dir, source, defines):
@@ -418,7 +445,7 @@ def build(compilers_dir, source, defines):
     r = lambda p: p.relative_to(ROOT).as_posix()
     run_tool(tool_dir, 'cpp.exe', CPPFLAGS + ['-D' + d for d in defines] + [rel.as_posix(), r(ii)])
     run_tool(tool_dir, 'cc1plus.exe', cflags_for(source) + [r(ii), '-o', r(asm)])
-    assemble(compilers_dir, asm, obj)
+    assemble(compilers_dir, asm, obj, compiler=comp)
     stamp.write_text(key)
     return obj
 
@@ -463,7 +490,7 @@ def build_text(compilers_dir, source, text, defines, work, times=None):
     t1 = time.perf_counter()
     run_tool(tool_dir, 'cc1plus.exe', cflags_for(source) + [r(ii), '-o', r(asm)], cwd=work)
     t2 = time.perf_counter()
-    assemble(compilers_dir, asm, obj, root=work)
+    assemble(compilers_dir, asm, obj, root=work, compiler=comp)
     t3 = time.perf_counter()
     if times is not None:
         for key, dt in (('cpp', t1 - t0), ('cc1plus', t2 - t1), ('assembler', t3 - t2)):

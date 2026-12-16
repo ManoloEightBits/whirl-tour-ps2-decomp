@@ -232,12 +232,13 @@ def probe_compile(cpp_text, addr, game, game_base):
     fixed = work / '_synth_probe.fixed.s'
     src.write_text('#include "common/types.h"\n\n' + cpp_text + '\n')
     # The compiler that builds code at this address (991111-01 in the runtime region, else -114).
-    tool_dir = COMPILERS.resolve() / verify.compiler_for_addr(addr) / verify.tool_dir_for(verify.compiler_for_addr(addr))
+    compiler = verify.compiler_for_addr(addr)
+    tool_dir = COMPILERS.resolve() / compiler / verify.tool_dir_for(compiler)
     rel = lambda p: p.relative_to(REPO).as_posix()
     try:
         verify.run_tool(tool_dir, 'cpp.exe', verify.CPPFLAGS + [rel(src), rel(ii)])
         verify.run_tool(tool_dir, 'cc1plus.exe', verify.cflags_for_addr(addr) + [rel(ii), '-o', rel(asm)])
-        verify.assemble(COMPILERS, asm, obj)
+        verify.assemble(COMPILERS, asm, obj, compiler=compiler)
         eobj = verify.Elf32(obj)
         ti, _ = eobj.section('.text')
         syms = [n for n, _, _, k, sh in eobj.symbols() if sh == ti and k == verify.STT_FUNC]

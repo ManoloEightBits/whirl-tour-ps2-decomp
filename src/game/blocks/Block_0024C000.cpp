@@ -16,7 +16,8 @@ struct UnkObj24C1A8
 
 struct UnkSub24C088
 {
-    char padD8[0xD8];
+    char pad00[0xD4];
+    int mFieldD4; // 0xD4
     int mFieldD8; // 0xD8
 };
 
@@ -443,4 +444,93 @@ void func_0024D260(UnkObj24C620 *arg0)
 void func_0024D270(UnkObj24C620 *arg0)
 {
     func_00255E10((char *)arg0->mSub40 + 0x4C);
+}
+
+extern "C" void func_0024C778();// 0x0024C778
+extern int data_00280830;
+
+extern "C" void func_0024C690()
+{
+    data_00280830 = 0;
+    func_0024EFE8(1);
+}
+
+int func_00240AE8(); // 0x00240AE8
+int func_00240B30(); // 0x00240B30
+void func_00255F60(int, int); // 0x00255F60
+extern int data_0027FFA4;
+
+// Resets the IPU and stops its DMA channels. The last D_ENABLEW write is not volatile: it goes in the delay slot.
+extern "C" void func_0024C778()
+{
+    data_002801BC = 0;
+    data_0027FFA4 = 1;
+    func_00240AE8();
+    *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 | 0x10000;
+    *(volatile u32 *)0x1000B000 = 0;
+    *(volatile u32 *)0x1000B400 = 0;
+    *(volatile u32 *)0x1000D400 = 0;
+    *(u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 & ~0x10000;
+    func_00240B30();
+    *(volatile u32 *)0x1000B020 = 0;
+    *(volatile u32 *)0x1000B420 = 0;
+    *(volatile u32 *)0x1000D420 = 0;
+    *(volatile u32 *)0x10002010 = 0x40000000;
+    func_00255F60(0, 0);
+}
+
+u32 func_002507D0(int);           // 0x002507D0
+void func_00250270();             // 0x00250270
+extern "C" void func_00250240(int); // 0x00250240
+extern "C" void func_00250C08();  // 0x00250C08
+void func_0024CF58(int, int);     // 0x0024CF58
+extern "C" void func_0024CB28(UnkObj24C088 *); // 0x0024CB28
+extern int data_002800A0;
+extern int data_002800A4;
+extern int data_002800B0;
+extern int data_002800B4;
+extern int data_002800B8;
+extern int data_002800BC;
+extern int data_002800C0;
+extern int data_00280820;
+extern int data_00280824;
+extern char data_00280000;
+extern char data_00280040;
+
+void func_0024C9D0()
+{
+    data_0027FF54->mSub40->mFieldD4 = 0;
+    u32 bits = func_002507D0(32);
+    data_002800B4 = bits & 0xF;
+    data_002800B0 = (bits >> 4) & 0xF;
+    data_002800A4 = (bits >> 8) & 0xFFF;
+    data_002800A0 = bits >> 20;
+    if (data_002800A4 > 2800)
+        MpegError24C880("vertical size > 2800");
+    bits = func_002507D0(30);
+    data_002800C0 = bits & 1;
+    data_002800BC = (bits >> 1) & 0x3FF;
+    data_002800B8 = bits >> 12;
+    if ((data_00280820 = func_002507D0(1)) != 0)
+    {
+        func_00250270();
+        func_00250240(0x50000000);
+        func_00250270();
+    }
+    else
+    {
+        func_0024CF58(0x50000000, (int)&data_00280000);
+    }
+    if ((data_00280824 = func_002507D0(1)) != 0)
+    {
+        func_00250270();
+        func_00250240(0x58000000);
+        func_00250270();
+    }
+    else
+    {
+        func_0024CF58(0x58000000, (int)&data_00280040);
+    }
+    func_00250C08();
+    func_0024CB28(data_0027FF54);
 }

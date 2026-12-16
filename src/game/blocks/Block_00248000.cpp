@@ -759,10 +759,6 @@ int func_0024A5E8(int arg0, int arg1, const char *arg2) {
     return r;
 }
 
-extern "C" void func_0024C690();
-extern "C" void func_0024C778();
-extern int data_00280084;
-
 void func_002396E0(u16, void (*)(), int); // 0x002396E0
 void func_00239880();                     // 0x00239880
 extern "C" int func_00239850();           // 0x00239850
@@ -772,4 +768,70 @@ void func_00249EE8(int arg0)
 {
     func_002396E0(arg0, func_00249EC0, func_00239850());
     func_00239880();
+}
+
+struct UnkSub24BF18
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    char pad0C[0x74];
+    int mField80;
+    char pad84[0x28];
+    int mFieldAC;
+};
+
+struct UnkObj24BF18
+{
+    char pad00[0x08];
+    int mField08;
+    char pad0C[0x34];
+    UnkSub24BF18 *mSub40;
+};
+
+extern "C" void func_0024C690(); // 0x0024C690
+extern "C" void func_0024C778(); // 0x0024C778
+extern int data_00280084;
+void func_0024C8D8(int, int);    // 0x0024C8D8
+extern int data_0027FF58;
+extern int data_00280080;
+
+void func_0024BDA8(int arg0, int arg1, int arg2)
+{
+    int size = (arg2 + 0x13) / 16 * 16;
+    data_0027FF58 = arg1;
+    data_00280080 = size;
+    func_0024C8D8(arg1, size);
+}
+
+void func_0024BF18(UnkObj24BF18 *arg0)
+{
+    UnkSub24BF18 *s = arg0->mSub40;
+    s->mField00 = 0;
+    s->mField04 = 0;
+    s->mField08 = 0;
+    arg0->mField08 = 0;
+    s->mField80 = -1;
+    s->mFieldAC = 0;
+    func_0024C778();
+    data_00280084 = 0;
+    func_0024C690();
+}
+
+int func_00240AE8(); // 0x00240AE8
+int func_00240B30(); // 0x00240B30
+extern "C" void func_00256030(); // 0x00256030
+
+// Stops both IPU DMA channels. The last D_ENABLEW write is not volatile: it goes in the delay slot.
+void func_0024BAC0()
+{
+    func_00240AE8();
+    *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 | 0x10000;
+    *(volatile u32 *)0x1000B000 &= ~0x100;
+    *(volatile u32 *)0x1000B400 &= ~0x100;
+    *(u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 & ~0x10000;
+    func_00240B30();
+    *(volatile u32 *)0x1000B020 = 0;
+    *(volatile u32 *)0x1000B420 = 0;
+    func_00256030();
 }

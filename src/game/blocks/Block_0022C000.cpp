@@ -271,3 +271,30 @@ extern "C" void func_0022E750()
 {
     func_0022E740((u8 *)_impure_ptr);
 }
+
+void free_r(int, void *); // 0x00237200
+
+extern "C" void free(void *p)
+{
+    free_r((int)_impure_ptr, p);
+}
+
+void abort(); // 0x0022E408
+
+void *func_0022CB70(int arg0)
+{
+    int **p = &data_002B4CF8;
+    while (*p != 0)
+    {
+        int *node = *p;
+        if (node[0x8 / 4] == arg0)
+        {
+            *p = (int *)node[0x14 / 4];
+            if (node[0] != 0)
+                free((void *)node[0xC / 4]);
+            return node;
+        }
+        p = (int **)&node[0x14 / 4];
+    }
+    abort();
+}

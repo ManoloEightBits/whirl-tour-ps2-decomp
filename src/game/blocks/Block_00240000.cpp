@@ -313,7 +313,7 @@ int func_00241140(int arg0, int arg1)
 }
 
 int func_00243B80(int); // 0x00243B80
-void SignalSema(int); // 0x00239980
+int SignalSema(int); // 0x00239980
 extern int data_0027F4D0;
 extern int data_0027E380;
 extern int data_0027E328;
@@ -336,7 +336,7 @@ int func_00239960(void *); // 0x00239960
 void func_002396E0(u16, void (*)(void), int); // 0x002396E0
 void func_00243290(); // 0x00243290
 void WaitSema(int); // 0x002399A0
-void func_00239970(int); // 0x00239970
+int func_00239970(int); // 0x00239970
 
 void func_002432B8(int arg0)
 {
@@ -413,4 +413,59 @@ void func_00240B90()
     func_00240B48();
     func_0023A390();
     func_00240C90();
+}
+
+extern int data_0027E314;
+extern int data_0027E320;
+extern int data_0027E354;
+void func_00241488(int); // 0x00241488
+
+void func_002436E8()
+{
+    if (data_0027E314 != 0)
+    {
+        do
+        {
+            data_0027E354 = -1;
+        }
+        while (0);
+        SignalSema(data_0027E320);
+    }
+    func_00239970(data_0027E328);
+    func_00239970(data_0027E32C);
+    func_00239970(data_0027E320);
+    func_00240AE8();
+    func_00241488(0x80000012);
+    func_00240B30();
+}
+
+struct UnkEnds2435B0
+{
+    int mSize00;
+    int mSize04;
+    u8 *mDst08;
+    u8 *mDst0C;
+    u8 mData10[0x40];
+    u8 mData50[0x40];
+};
+
+void func_00243378(int *); // 0x00243378
+
+void func_002435B0(u32 arg0)
+{
+    UnkEnds2435B0 *p = (UnkEnds2435B0 *)(arg0 | 0x20000000);
+    int i;
+    if (p->mSize00 > 0)
+    {
+        u8 *dst = p->mDst08;
+        for (i = 0; i < p->mSize00; i++)
+            dst[i] = p->mData10[i];
+    }
+    if (p->mSize04 > 0)
+    {
+        u8 *dst = p->mDst0C;
+        for (i = 0; i < p->mSize04; i++)
+            dst[i] = p->mData50[i];
+    }
+    func_00243378(&data_0027E354);
 }
