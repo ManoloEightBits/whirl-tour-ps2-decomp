@@ -129,3 +129,12 @@ int *func_0022B308()
     }
     return (int *)data_002B1008;
 }
+
+#ifdef NON_MATCHING
+// 0x0022AC38: 7 of 13 diffs
+int func_0022AC38()
+{
+    ((void (*)())data_0027C700)();
+    return *func_00229040() + 8;
+}
+#endif

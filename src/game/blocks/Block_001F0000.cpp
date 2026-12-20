@@ -1147,3 +1147,87 @@ void func_001F3C28(UnkObj1F3C28 *arg0)
     func_001DA308(sub);
 }
 #endif
+
+struct UnkTime1F0650 { f32 a, b; };
+extern "C" void func_001D7520__FPv(void *);
+void func_001F0650(char *arg0)
+{
+    char *t = *(char **)(arg0 + 0x28);
+    UnkTime1F0650 a = *(UnkTime1F0650 *)(*(char **)(t + 0xC) + 0x104);
+    UnkTime1F0650 b = *(UnkTime1F0650 *)(*(char **)(t + 0xC) + 0x114);
+    if (((a.a - b.a) + a.b) - b.b > 0.0f)
+    {
+        for (int i = 0; i < *(int *)(arg0 + 0x18); i++)
+        {
+            u8 *elem = *(u8 **)(*(char **)(arg0 + 0x1C) + i * 4);
+            if (elem[0x70] < 8)
+                func_001D7520__FPv(elem);
+        }
+    }
+}
+
+void func_001C8020(int, void *); // 0x001C8020
+extern "C" void func_001CB270__FPvT0(int, void *);
+void func_001CF4C0(void *); // 0x001CF4C0
+struct UnkElem1F3AA8
+{
+    char pad00[0x10];
+    u64 mPad10_0 : 46;
+    u64 mBits10 : 2;
+    u64 mPad10_1 : 16;
+};
+#ifdef NON_MATCHING
+// 0x001F3AA8: 44 of 46 diffs
+void func_001F3AA8(char *arg0)
+{
+    char *cur = *(char **)(arg0 + 0x24);
+    while (cur != 0)
+    {
+        char *next = *(char **)(cur + 8);
+        UnkElem1F3AA8 *s1 = (UnkElem1F3AA8 *)(cur + *(s16 *)(cur + 0x18));
+        func_001CF4C0(s1);
+        if (s1->mBits10 != 1)
+        {
+            int s0 = *(int *)(*(char **)(arg0 + 0x14) + 0x10);
+            func_001CB270__FPvT0(s0, s1);
+            func_001C8020(s0, s1);
+        }
+        cur = next;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001F1CD0: 18 of 50 diffs
+void func_001F1CD0(char *arg0, UnkTime1F0650 *arg1)
+{
+    UnkTime1F0650 t = *arg1;
+    f32 *p = (f32 *)(arg0 + 0x64);
+    p[0] -= t.a;
+    p[1] -= t.b;
+    if (p[1] > 1.0f)
+    {
+        f32 f0 = p[1];
+        f32 f1 = p[0];
+        do
+        {
+            f0 -= 1.0f;
+            f1 += 1.0f;
+        } while (f0 > 1.0f);
+        p[1] = f0;
+        p[0] = f1;
+    }
+    if (p[1] < 0.0f)
+    {
+        f32 f2 = p[1];
+        f32 f1 = p[0];
+        do
+        {
+            f2 += 1.0f;
+            f1 -= 1.0f;
+        } while (f2 < 0.0f);
+        p[0] = f1;
+        p[1] = f2;
+    }
+}
+#endif

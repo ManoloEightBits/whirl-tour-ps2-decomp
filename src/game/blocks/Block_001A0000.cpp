@@ -667,3 +667,45 @@ void func_001A0700(u8 *arg0)
     *(u32 *)(arg0 + 8) = 0xFFFFFFFFU;
     do { *(s16 *)(arg0 + 0xC) = 0; } while (0);
 }
+
+#ifdef NON_MATCHING
+// 0x001A24D0: 94 of 97 diffs
+struct UnkTex1A24D0
+{
+    int mId00;
+    char mPad04[0x34];
+    int mField38;
+    char mPad3C[0x08];
+    int mField44;
+};
+void func_001A0618(int, int); // 0x001A0618
+extern "C" void glDeleteTextures(int n, const int *textures)
+{
+    int id = *textures;
+    char *gl = (char *)&data_00267140;
+    int found = 0;
+    int i = 0;
+    int count = *(int *)(gl + 0x62C);
+    for (; i < count; i++)
+    {
+        if (*(int *)(gl + 0x630 + i * 0x48) == id)
+        {
+            found = 1;
+            break;
+        }
+    }
+    if (found)
+    {
+        UnkTex1A24D0 *arr = (UnkTex1A24D0 *)(gl + 0x630);
+        func_001A0618(arr[i].mField44, arr[i].mId00);
+        if (arr[i].mField38 != 0)
+        {
+            arr[i].mField38 = 0;
+            *(int *)((char *)&data_002B2530 + 0x10CC) = 0x3400;
+            *(int *)((char *)&data_002B2530 + 0x10D4) = 0;
+        }
+        int last = --*(int *)(gl + 0x62C);
+        arr[i] = arr[last];
+    }
+}
+#endif

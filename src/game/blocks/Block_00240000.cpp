@@ -564,3 +564,26 @@ extern "C" void sceSifInitCmd()
     sceSifSendCmd(0x80000002, (int)&data_002B8A80, 0x14, 0, 0, 0);
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x00243650: 5 of 37 diffs
+extern int data_0027E320;
+extern int data_0027E328;
+extern int data_0027E32C;
+extern int data_0027E330;
+extern "C" void func_00243650()
+{
+    int sp[6];
+    if (data_0027E328 == -1 || data_0027E32C == -1)
+    {
+        sp[5] = 0;
+        sp[2] = 1;
+        sp[1] = 1;
+        data_0027E328 = CreateSema(sp);
+        data_0027E32C = CreateSema(sp);
+        sp[2] = 0;
+        data_0027E320 = CreateSema(sp);
+        data_0027E330 = 0;
+    }
+}
+#endif

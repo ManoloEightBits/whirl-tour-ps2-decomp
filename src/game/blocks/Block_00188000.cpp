@@ -974,3 +974,40 @@ void data_0018AFF0(char *arg0)
 }
 #endif
 
+#ifdef NON_MATCHING
+// 0x0018BD98: 18 of 52 diffs
+void func_001AFB60(char *, f32, f32); // 0x001AFB60
+void func_0018BD98(char *arg0, char *arg1, char *arg2, int arg3)
+{
+    char *v1 = arg0 + 0x20;
+    *(s16 *)(arg0 + 0x3C) = 1;
+    *(char **)(arg0 + 0x44) = arg1;
+    *(char **)(arg0 + 0x48) = arg2;
+    *(int *)(arg0 + 0x4C) = arg3;
+    *(s16 *)(arg0 + 0x3E) = 0;
+    *(s16 *)(arg0 + 0x40) = 0;
+    *(s16 *)(arg0 + 0x42) = 0;
+    *(int *)(v1 + 0) = 0;
+    *(int *)(v1 + 8) = 0;
+    *(int *)(v1 + 4) = 0;
+    *(f32 *)(arg0 + 0x2C) = 0.0f;
+    *(int *)(arg0 + 0x30) = 0;
+    *(f32 *)(arg0 + 0x38) = 1.0f;
+    *(int *)(arg0 + 0x34) = 0;
+    f32 f13 = *(f32 *)(arg0 + 0x2C);
+    f32 f12 = f13;
+    if (*(char **)(arg0 + 0x44) != 0)
+    {
+        char *p1 = *(char **)(arg0 + 0x44);
+        f12 = *(f32 *)(p1 + 0x10) <? f13;
+        f13 = *(f32 *)(p1 + (*(u16 *)(p1 + 0xC) - 1) * *(u8 *)(p1 + 1) * 4 + 0x10) >? f13;
+    }
+    if (*(char **)(arg0 + 0x48) != 0)
+    {
+        char *p2 = *(char **)(arg0 + 0x48);
+        f12 = *(f32 *)(p2 + 0x10) <? f12;
+        f13 = *(f32 *)(p2 + (*(u16 *)(p2 + 0xC) - 1) * *(u8 *)(p2 + 1) * 4 + 0x10) >? f13;
+    }
+    func_001AFB60(v1, f12, f13);
+}
+#endif

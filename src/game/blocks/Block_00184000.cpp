@@ -1071,3 +1071,21 @@ void func_00187790(char *arg0, int arg1, int arg2)
         *(int *)(arg0 + 0x18) = 3;
     *(int *)(arg0 + 0x1C) = 0;
 }
+
+#ifdef NON_MATCHING
+// 0x00187DF8: 10 of 33 diffs
+void func_00187DF8(void *arg0, void *arg1, f32 fparg0)
+{
+    int flags = *(int *)((char *)arg1 + 0x18);
+    if (flags < 0)
+        *(f32 *)((char *)arg0 + 0x10) -= fparg0 * 0.5f;
+    else if (flags & 0x20000000)
+        *(f32 *)((char *)arg0 + 0x10) += fparg0 * 0.5f;
+    f32 v = *(f32 *)((char *)arg0 + 0x10);
+    if (v < 0.0f)
+        v = 0.0f;
+    else
+        v = v <? 1.0f;
+    *(f32 *)((char *)arg0 + 0x10) = v;
+}
+#endif

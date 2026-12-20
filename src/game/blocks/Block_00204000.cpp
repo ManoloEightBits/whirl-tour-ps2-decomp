@@ -976,3 +976,10 @@ void func_00206B40(f32 *arg0, char *arg1)
     printf(data_002ACBC8, (double)arg0[12], (double)arg0[13], (double)arg0[14]);
 }
 #endif
+
+void ByteSwap32_209FD8(int *); // 0x00209FD8
+void func_00207020(int arg0)
+{
+    ByteSwap32_209FD8((int *)(arg0 + 0xC));
+    *(int *)0 = 0;
+}

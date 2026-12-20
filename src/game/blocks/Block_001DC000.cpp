@@ -1041,3 +1041,15 @@ void func_001DC4A8(char *arg0, f32 fparg0)
     func_001FC638(*(int *)(arg0 + 4), arg0, &sp10);
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001DDA10: 5 of 9 diffs (stack size 0x40 vs 0x20)
+void func_001DB588(void *); // 0x001DB588
+extern "C" int func_0022F9A0__FPi(void *);
+int func_001DDA10()
+{
+    int sp0[4];
+    func_001DB588(sp0);
+    return func_0022F9A0__FPi(sp0);
+}
+#endif

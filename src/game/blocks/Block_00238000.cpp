@@ -1154,3 +1154,11 @@ void sceSifInitRpc(int)
         ;
     sceSifSetReg(0x80000002, 1);
 }
+
+int *func_002382C8(int arg0, int arg1)
+{
+    int *v0 = (int *)func_00237E48(arg0, 1);
+    v0[5] = arg1;
+    v0[4] = 1;
+    return v0;
+}

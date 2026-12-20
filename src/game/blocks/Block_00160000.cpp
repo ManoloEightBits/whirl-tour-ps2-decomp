@@ -681,3 +681,21 @@ void ParseAISound161AE8(UnkParser *parser, UnkObj161EE8 *arg1, char *name)
         }
     }
 }
+
+extern "C" void MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(void *, void *, void *);
+extern "C" void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(u8 *, void *, int);
+void func_001619E8(int arg0, Vec3f *arg1)
+{
+    Vec3f sp0;
+    u8 *s0 = (u8 *)(arg0 + 0x50);
+    MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(s0, arg1, &sp0);
+    f32 len = sqrtf(sp0.x * sp0.x + sp0.z * sp0.z);
+    sp0.y = 0.0f;
+    if (len > 0.00001f)
+    {
+        f32 inv = 1.0f / len;
+        sp0.x *= inv;
+        sp0.z *= inv;
+    }
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(s0, &sp0, arg0 + 0x40);
+}

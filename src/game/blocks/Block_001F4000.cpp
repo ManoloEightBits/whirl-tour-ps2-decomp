@@ -982,3 +982,40 @@ struct UnkObj1F6610
     int mField14;
 };
 
+void ActionFree20A0E8(void *); // 0x0020A0E8
+void func_001DA308(void *); // 0x001DA308
+struct UnkVec1F7BB0
+{
+    s16 mCap00;
+    u16 mCount02;
+    u64 **mElems04;
+};
+#ifdef NON_MATCHING
+// 0x001F7BB0: 41 of 44 diffs
+void func_001F7BB0(char *arg0)
+{
+    UnkVec1F7BB0 *v = (UnkVec1F7BB0 *)(arg0 + 0xE4);
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+    {
+        u64 *s0 = v->mElems04[i];
+        func_001DA308(s0);
+        *s0 &= ~0x30ULL;
+    }
+    if (v->mElems04 != (u64 **)(arg0 + 0xEC))
+    {
+        if (v->mElems04 != 0)
+            ActionFree20A0E8(v->mElems04);
+        v->mElems04 = 0;
+        v->mCap00 = 0;
+    }
+    v->mCount02 = 0;
+}
+#endif
+
+extern char data_002AB9D8[];
+void IVP_Controller_Dtor_001F7110(void **arg0, int arg1)
+{
+    *arg0 = data_002AB9D8;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

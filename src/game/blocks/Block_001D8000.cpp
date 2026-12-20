@@ -816,3 +816,30 @@ void func_001DA280(UnkObj1DA280 *arg0, UnkSub1DA280 *arg1)
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001D9968: 43 of 52 diffs
+void func_001D71F8(void *); // 0x001D71F8
+void func_001D7B90(void *, int); // 0x001D7B90
+void func_001D9968(char *arg0, int arg1)
+{
+    int *arr = *(int **)(arg0 + 0x60);
+    int i = *(u16 *)(arg0 + 0x5E) - 1;
+    while (i >= 0 && arr[i] != arg1)
+        i--;
+    int count = *(u16 *)(arg0 + 0x5E) - 1;
+    *(u16 *)(arg0 + 0x5E) = count;
+    while (i < count)
+    {
+        arr[i] = arr[i + 1];
+        i++;
+    }
+    if (*(u16 *)(arg0 + 0x5E) == 0)
+    {
+        if (*(u8 *)(arg0 + 0x70) < 8)
+            func_001D71F8(arg0);
+        if (arg0 != 0)
+            func_001D7B90(arg0, 3);
+    }
+}
+#endif

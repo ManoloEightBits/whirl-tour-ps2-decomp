@@ -815,3 +815,34 @@ extern "C" void func_001676B0(void *arg0)
     *(UnkVecPair1676B0 *)obj->mArr0C = *(UnkVecPair1676B0 *)&obj->mArr0C[obj->mField02];
     *(UnkElemPair1676B0 *)obj->mArr10 = *(UnkElemPair1676B0 *)&obj->mArr10[obj->mField02];
 }
+
+struct UnkElem165D70
+{
+    f32 mF00;
+    f32 mF04;
+    f32 mF08;
+    f32 mF0C;
+    f32 mF10;
+    f32 mF14;
+    f32 mF18;
+};
+struct UnkObj165D70
+{
+    char pad00[0x1C];
+    int mCount1C;
+    UnkElem165D70 mArr20[1];
+};
+void func_00165D70(UnkObj165D70 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
+{
+    f32 f1 = 6.2831855f / fparg2;
+    f32 f0 = sqrtf(fparg0 * fparg0 + fparg1 * fparg1);
+    f32 f2 = sqrtf(f1 * 19.6f);
+    arg0->mArr20[arg0->mCount1C].mF08 = fparg0 / f0;
+    arg0->mArr20[arg0->mCount1C].mF0C = fparg1 / f0;
+    arg0->mArr20[arg0->mCount1C].mF00 = arg0->mArr20[arg0->mCount1C].mF08 * f1;
+    arg0->mArr20[arg0->mCount1C].mF04 = arg0->mArr20[arg0->mCount1C].mF0C * f1;
+    arg0->mArr20[arg0->mCount1C].mF14 = f2;
+    arg0->mArr20[arg0->mCount1C].mF10 = fparg3;
+    arg0->mArr20[arg0->mCount1C].mF18 = fparg4;
+    arg0->mCount1C++;
+}

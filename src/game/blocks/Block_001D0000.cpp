@@ -544,3 +544,24 @@ void func_001D09C8(UnkObj1D09C8 **arg0)
     *(s16 *)(v1 + 0x1A) = 2;
 }
 #endif
+
+struct UnkTime1D1DC8 { f32 a, b; };
+int func_0020AD18(void *, void *, f32); // 0x0020AD18
+void func_001D1DC8(void **arg0, void *arg1, char *arg2)
+{
+    f32 *v0 = (f32 *)(arg2 + 0x44);
+    arg0[2] = arg2;
+    f32 f3 = *(f32 *)(arg2 + 0x44);
+    UnkTime1D1DC8 t = *(UnkTime1D1DC8 *)(*(char **)(arg2 + 0x14) + 0x104);
+    arg0[0] = (void *)func_0020AD18(arg2 + 0x64, arg0, v0[4] + v0[2] * (((t.a - f3) + t.b) - v0[1]) + 1e20f);
+    arg0[3] = arg1;
+}
+
+extern char data_002A9EB8[];
+extern "C" void __builtin_delete(void *);
+void IVP_Ray_Hit_Listener_Dtor_001D3CC8(void **arg0, int arg1)
+{
+    *arg0 = data_002A9EB8;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

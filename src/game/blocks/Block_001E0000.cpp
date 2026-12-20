@@ -837,3 +837,35 @@ f32 func_001E2188(f32 a, f32 b, f32 c, f32 d)
     f32 sum = b + c;
     return (a - sqrtf(fabsf(a * a - sum * (2.0f * d)))) * (1.0f / sum);
 }
+
+#ifdef NON_MATCHING
+// 0x001E2760: 32 of 39 diffs
+void func_001DE230(void *, f32, f32); // 0x001DE230
+extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(void *, void *);
+extern char data_0027B728[];
+struct UnkSub1E2760
+{
+    char pad00[0x50];
+    u64 mPad50_0 : 40;
+    u64 mBits50 : 2;
+    u64 mPad50_1 : 22;
+};
+void func_001E2760(char *arg0)
+{
+    char *s1 = *(char **)(*(char **)(arg0 + 4) + 0x20);
+    func_001DE230(s1, *(f32 *)(data_0027B728 + 0x10C), 1.0f);
+    if (*(f32 *)(data_0027B728 + 0x11C) <= *(f32 *)(s1 + 0x58) || (*(UnkSub1E2760 **)(s1 + 0x40))->mBits50 == 1)
+    {
+        func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(*(void **)(arg0 + 4), s1);
+    }
+}
+#endif
+
+extern char data_002AB9D8[];
+extern "C" void __builtin_delete(void *);
+void IVP_Controller_Dtor_001E1710(void **arg0, int arg1)
+{
+    *arg0 = data_002AB9D8;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

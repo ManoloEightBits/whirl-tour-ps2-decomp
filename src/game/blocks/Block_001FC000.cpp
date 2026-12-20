@@ -1158,3 +1158,11 @@ void func_001FC610(void *arg0, int arg1, int arg2, Unk8_1FC610 *arg3)
     z.b = 0;
     *arg3 = z;
 }
+
+extern char data_002AC008[];
+void IVP_PerformanceCounter_Dtor_001FE6E0(void **arg0, int arg1)
+{
+    *arg0 = data_002AC008;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

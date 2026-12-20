@@ -963,3 +963,12 @@ int func_001C6CA8(char *arg0, int arg1, int arg2)
     return ret;
 }
 #endif
+
+extern char data_002A9328[];
+extern "C" void __builtin_delete(void *);
+void IVP_Collision_Filter_Dtor_001C64F0(void **arg0, int arg1)
+{
+    *arg0 = data_002A9328;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

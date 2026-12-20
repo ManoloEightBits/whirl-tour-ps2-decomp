@@ -833,3 +833,20 @@ void func_0024BAC0()
     *(volatile u32 *)0x1000B420 = 0;
     func_00256030();
 }
+
+#ifdef NON_MATCHING
+// 0x00248F68: 64 of 64 diffs
+f32 func_00248F68(int arg0, f32 x, f32 y)
+{
+    union { f32 f; int i; } u;
+    u.f = x;
+    if ((u.i & 0x7FFFFFFF) <= 0x31FFFFFF && (int)x == 0)
+        return x;
+    f32 z = x * x;
+    f32 v = z * x;
+    f32 r = (z * ((z * ((z * ((z * 1.589691e-10f) + -2.505076e-8f)) + 0.0000027557314f)) + -0.0001984127f)) + 0.008333334f;
+    if (arg0 == 0)
+        return x + v * (z * r + -0.16666667f);
+    return x - ((z * (y * 0.5f - v * r) - y) - v * -0.16666667f);
+}
+#endif

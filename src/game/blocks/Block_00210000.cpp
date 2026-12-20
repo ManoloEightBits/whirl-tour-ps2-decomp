@@ -1197,3 +1197,40 @@ void IVP_Collision_Delegator_Root_Mindist_Slot2_00211920(void **arg0, int arg1)
     }
 }
 
+#ifdef NON_MATCHING
+// 0x002109F0: 24 of 63 diffs
+struct UnkTime2109F0 { f32 a, b; };
+int func_0020AD18(void *, void *, f32); // 0x0020AD18
+void func_0020B298(void *, int, void *); // 0x0020B298
+void func_002109F0(char *arg0, char *arg1, f32 fparg0)
+{
+    char *s1 = *(char **)(arg0 + 0xC);
+    UnkTime2109F0 t = *(UnkTime2109F0 *)(*(char **)(*(char **)(arg0 + 0x24) + 0x14) + 0x104);
+    f32 f12, f1, f2, f0;
+    char *a0;
+    if (s1 != 0)
+    {
+        int a1 = *(int *)arg0;
+        char *s0 = s1 + 0x20;
+        UnkTime2109F0 sp10 = t;
+        func_0020B298(s0, a1, arg1);
+        a0 = s0;
+        f0 = sp10.a - *(f32 *)(s1 + 0);
+        f2 = *(f32 *)(s1 + 4);
+        f1 = *(f32 *)(s1 + 8);
+        f12 = *(f32 *)(s1 + 0x10);
+        *(int *)arg0 = func_0020AD18(a0, arg0, f12 + f1 * ((f0 + sp10.b) - f2) + fparg0);
+    }
+    else
+    {
+        *(char **)(arg0 + 0xC) = arg1;
+        a0 = arg1 + 0x20;
+        UnkTime2109F0 sp10 = t;
+        f0 = sp10.a - *(f32 *)(arg1 + 0);
+        f2 = *(f32 *)(arg1 + 4);
+        f1 = *(f32 *)(arg1 + 8);
+        f12 = *(f32 *)(arg1 + 0x10);
+        *(int *)arg0 = func_0020AD18(a0, arg0, f12 + f1 * ((f0 + sp10.b) - f2) + fparg0);
+    }
+}
+#endif
