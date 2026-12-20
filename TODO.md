@@ -5,13 +5,13 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-20)
 
-- **`.text` matched:** 401,296 / 1,401,448 B (**28.634%**, relink SHA-1 match, 4,372 linked).
-  - Without runtime (`0x100000..0x228F2F`): 366,780 / 1,216,304 B (**30.155%**).
-  - Game (`0x100000..0x1C62CF`): 258,536 / 811,728 B (**31.850%**).
-  - Physics (`0x1C62D0..0x228F2F`): 108,244 / 404,576 B (**26.755%**).
+- **`.text` matched:** 403,036 / 1,401,448 B (**28.759%**, relink SHA-1 match, 4,385 linked).
+  - Without runtime (`0x100000..0x228F2F`): 368,520 / 1,216,304 B (**30.298%**).
+  - Game (`0x100000..0x1C62CF`): 259,728 / 811,728 B (**31.997%**).
+  - Physics (`0x1C62D0..0x228F2F`): 108,792 / 404,576 B (**26.890%**).
   - Runtime (`0x228F30..0x256267`): 34,516 / 185,144 B (**18.643%**).
-- **Functions (`verify.py`):** **4,494 / ~7,125 (63.074%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **451** `#ifdef NON_MATCHING` occurrences.
+- **Functions (`verify.py`):** **4,507 / ~7,125 (63.256%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **437** `#ifdef NON_MATCHING` occurrences.
 - **Current `m2c_sweep.py` leftovers (2,339 unmatched functions, `report` of 2026-12-20, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 6 (680 B), `diff` 1,593 (319 @ 0.90–1.00, 665 @ 0.75–0.90, 508 @ 0.50–0.75), `cc-error` 191, `m2c-error` 20, `asm` 529.
   - `m2c_ee.py` reads `sqrt.s`, `rsqrt.s`, `max.s`/`min.s` and structure copies since that day: 298 functions left `asm`, 78 of
@@ -56,6 +56,13 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
      `0x001A7018` 3 diffs), `Block_001BC000.cpp` (14), `Block_0020C000.cpp` (13), `Block_0014C000.cpp` (11),
      `Block_0018C000.cpp` (10), `FEScreens.cpp` (9).
    - Integer register-only diffs can be tested with `permute_func.py` (see decomp-permuter notes below).
+   - Pass of 2026-12-20 over the 40 blocks with 4 or fewer differing words (`rank_nonmatching.py --max-diffs 4`): the first
+     21 in rank order were worked; 13 matched, `ScratchpadArenaAlloc1BF688` was a duplicate of a matched function, and
+     `0x00239E80`, `0x002456C8`, `0x001F1DE8`, `glClear`, `GetDateNotation2544A8`, `GetSummerTime254528` and
+     `AlignPos1BF370` stay parked with new notes. Continue from `0x0014D950` (2/48): `0x001A6258`, `0x001BAE08`,
+     `0x00203BD8`, `0x001B81F8`, `0x001495D0`, `0x002457B8`, `0x00252740`, `0x001CA8C8`, `0x001CA928`, `0x001E20B8`,
+     `0x001C3A00`, `0x00130AD0`, `0x0020DCB0`, `0x00199858`, `0x001C4EE0`, `0x001E7C08`, `0x001A7018`, `0x001D5368`.
+     Check the callee's signature first (docs/MATCHING.md, 2026-12-20 section).
 
 4. **Low-coverage and 0% game blocks (TU by TU in address order).**
    - **0% blocks:** `0x00174000` (17,464 B) and `0x00178000` (17,296 B), between `IP_AnimCtrl` and `Scooter`.
@@ -183,16 +190,14 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
   `DrawQuad19B0A8`, `func_00163840`, `func_001DA360`, `AllocTable20D7F0`, `func_001BD2B0`). Put function
   signatures on one line and declarations at block start; rotate after ~5,000 iterations without improvement.
 - **Selected `NON_MATCHING` notes (see source files for full list of 349):**
-  - `Block_001DC000` `new`+ctor family (`0x001DC1E0`, `0x001DC228`, `0x001DC270`, `0x001DC7A0`, `0x001DC718`,
-    `0x001DC2D8`): `sq $ra` vs `$s1 = $a1` order (permuter 5k–18k iters could not fix cleanly).
   - `Pickup::Pickup` `0x0011B060` (123/144), `Scooter::ConsumeAdrenaline` `0x0017ED28` (5/12),
     `FEMonsterScreen::VirtSlot3` `0x001153B8` (117/131), `FEOptionsScreen::VirtSlot3` `0x0016CED0` (166/186),
     `FEMenu::Draw` `0x0016B4A8` (7/175), `FEScreen::FEScreen` `0x0016E458` (7/85),
     `FENameSelectScreen::FENameSelectScreen` `0x0016C530` (25/82),
     `glScissor` `0x001A3B18` (2/17), `glRotatef` `0x001A3858` (9/61), `glFrustum` `0x001A3CA0` (52/64),
     `glClear` `0x001A42F8` (2/30).
-  - IVP VU0 / scheduling: `0x001F1E40`, `0x001F21A8`, `0x001F45C0`, `0x001F48E0`, `NextToken20CFF0` (20/22),
-    `AlignPos1BF370` (10/12), `Matrix3TransposeCopy206868` (6/32), `func_0021B008` (2/40), `func_00201F10` (8/19),
+  - IVP VU0 / scheduling: `0x001F1E40`, `0x001F21A8`, `0x001F45C0`, `0x001F48E0`,
+    `AlignPos1BF370` (2/12), `Matrix3TransposeCopy206868` (6/32), `func_0021B008` (2/40), `func_00201F10` (8/19),
     `func_001EB958`, `func_001D1FA0`, `func_002076D0` (2/57), `func_00224D50` (5/91).
 
 ## Unverified names

@@ -655,14 +655,15 @@ UnkObj1FDE10 *func_001FDE10(UnkObj1FDE10 *arg0, int arg1)
     return arg0;
 }
 
-#ifdef NON_MATCHING
-// 1/41 diffs at 0x001FDE50: addu $v0, $a1, $v0 vs $v0, $a1 operand order
-void func_001FDE50(UnkObj1FDE50 *arg0, int flags)
+// 0x001FDE50: deleting destructor: clears the back pointer of each element's sub-object, frees the array and deletes
+// the object when bit 0 of flags is set. The pointer to the element (e) gives the game's base + offset order.
+void Destroy1FDE50(UnkObj1FDE50 *arg0, int flags)
 {
     int i;
     for (i = 0; i < arg0->mCount00; i++)
     {
-        UnkSub1FDE50_8 *p = arg0->mArr08[i].mSub08;
+        UnkElem1FDE50 *e = &arg0->mArr08[i];
+        UnkSub1FDE50_8 *p = e->mSub08;
         if (p != 0 && p->mSub40 != 0)
         {
             p->mSub40->mField08 = 0;
@@ -679,7 +680,6 @@ void func_001FDE50(UnkObj1FDE50 *arg0, int flags)
         __builtin_delete(arg0);
     }
 }
-#endif
 
 UnkObj1FE0B0 *func_001FE0B0(UnkObj1FE0B0 *arg0)
 {

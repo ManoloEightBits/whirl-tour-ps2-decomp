@@ -20,28 +20,21 @@ int IsRomRegionT254300();                   // 0x00254300
 extern u8 data_002809F7;
 
 #ifdef NON_MATCHING
-// 0x002545A8: 32 of 33 words differ
-u8 PrintTimeNotation2545A8()
+// 0x002545A8: TimeNotation (bit 5). The u32 must sit at 0($sp) and the byte at 4($sp) (the struct of 0x00254528):
+// with it, 3/32 like 0x00254528, from 32/33.
+u8 GetTimeNotation2545A8()
 {
-    u32 sp0;
-    u8 sp4;
+    struct { u32 a; u8 b; } s;
     u8 var_s0;
-
-    if (IsRomRegionT254300() != 0)
-    {
+    if (IsRomRegionT254300() != 0) {
         var_s0 = data_002809F7;
-    }
-    else
-    {
-        GetOsdConfigParam(&sp0);
-        if (!((sp0 >> 0xD) & 7))
-        {
+    } else {
+        GetOsdConfigParam(&s.a);
+        if (!((s.a >> 0xD) & 7)) {
             var_s0 = 0;
-        }
-        else
-        {
-            GetOsdConfigParam2(&sp4, 1, 1);
-            var_s0 = (sp4 >> 5) & 1;
+        } else {
+            GetOsdConfigParam2(&s.b, 1, 1);
+            var_s0 = (s.b >> 5) & 1;
             printf("TimeNotation=%d\n", var_s0);
         }
     }
@@ -264,8 +257,10 @@ extern u8 data_002809F3;
 extern char data_002B0B28[];
 
 #ifdef NON_MATCHING
-// 0x00254528: still differs from the game.
-u8 func_00254528() {
+// 0x00254528: libscf-style SummerTime (bit 4 of the OSD config byte, printf "SummerTime=%d"). 3/32: the game loads
+// the byte into $v1, ours into $v0 (same in DateNotation and TimeNotation). Tried u8/u32 result, a byte local and
+// SDK-style bitfield structs for both config words (12+ diffs).
+u8 GetSummerTime254528() {
     struct { u32 a; u8 b; } s;
     u8 var_s0;
     if (IsRomRegionT254300() != 0) {
@@ -285,8 +280,9 @@ u8 func_00254528() {
 #endif
 
 #ifdef NON_MATCHING
-// 0x002544A8: still differs from the game.
-u32 func_002544A8() {
+// 0x002544A8: DateNotation (bits 6-7 of the OSD config byte). 2/31: the loaded byte goes to $v1 in the game, $v0
+// here; see 0x00254528.
+u32 GetDateNotation2544A8() {
     struct { u32 a; u8 b; } s;
     u8 var_s0;
     if (IsRomRegionT254300() != 0) {
@@ -392,13 +388,13 @@ void RtcNextHour2549B8(UnkRtc2546E8 *prtc)
 }
 
 #ifndef NON_MATCHING
-int func_00254528(); // 0x00254528
+int GetSummerTime254528(); // 0x00254528
 #endif
 
 void RtcJstToLocal254BA8(UnkRtc2546E8 *prtc)
 {
     int minutes = GetTimezoneMinutes254440();
-    int zone = func_00254528() * 60 - 0x21C;
+    int zone = GetSummerTime254528() * 60 - 0x21C;
     minutes = minutes + zone;
     if (prtc == 0)
         __assert("libscf.c", 0x1C7, "prtc != NULL");

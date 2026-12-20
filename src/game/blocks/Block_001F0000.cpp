@@ -975,7 +975,8 @@ void *func_001F0590(char *arg0, int arg1, int arg2, int arg3)
 void *func_001DDCE8(void *, UnkObj1F1B28 *);
 
 #ifdef NON_MATCHING
-// 2/21 diffs: sq $s1 / daddu $s0, $a0 prologue order.
+// 2/21 diffs: sq $s1 / daddu $s0, $a0 prologue order. Tried if/else, early return on != 0, a pointer local, a
+// method of UnkObj1F1B28, `new` of a 0x70-byte class and try_wraps --each 2 --returns.
 void func_001F1DE8(UnkObj1F1B28 *arg0, int *arg1)
 {
     if (func_001F1B28(arg0) == 0)

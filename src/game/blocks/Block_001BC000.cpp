@@ -1025,8 +1025,9 @@ struct UnkAlign1BF370
     void AlignPos1BF370(); // 0x001BF370
 };
 
-// NON_MATCHING 10/12: the game keeps the shift count in $v0 and ours in $a2 (the same instructions otherwise);
-// loading the position first, naming the mask and the pad did not change it.
+// NON_MATCHING 2/12: rounds mPos24 up to a multiple of 1 << mShift18. The game loads the shift count into $v0 and ours
+// into $a2 (the same instructions otherwise). Loading the position first, naming the shift, mask or pad, unsigned
+// types and if/ternary/xor forms of the test did not change it.
 #ifdef NON_MATCHING
 void UnkAlign1BF370::AlignPos1BF370()
 {
@@ -1082,9 +1083,9 @@ struct ScratchpadArena1BF688
     int mLastSize0C; // 0x0C
 };
 
-#ifdef NON_MATCHING
-// 2 of 16 instructions differ: the final addu goes to $v1 in the game, $v0 in ours (m2c draft: regs only). Tried shift vs multiply, +=, and store order.
-void ScratchpadArenaAlloc1BF688(ScratchpadArena1BF688 *arg0, int arg1)
+// 0x001BF688: takes arg1 bytes (rounded up to 16) from the arena, going back to its start when they do not fit, and
+// returns them: the old mCur08 stays in $v0, which moves the sum to $v1 as in the game.
+int ScratchpadArenaAlloc1BF688(ScratchpadArena1BF688 *arg0, int arg1)
 {
     int temp_a2 = arg0->mBase00;
     int temp_a1 = ((unsigned)(arg1 + 0xF) >> 4) * 0x10;
@@ -1092,10 +1093,11 @@ void ScratchpadArenaAlloc1BF688(ScratchpadArena1BF688 *arg0, int arg1)
     {
         arg0->mCur08 = temp_a2;
     }
+    int p = arg0->mCur08;
     arg0->mLastSize0C = temp_a1;
-    arg0->mCur08 = arg0->mCur08 + temp_a1;
+    arg0->mCur08 = p + temp_a1;
+    return p;
 }
-#endif
 
 struct DynArray1BB128
 {
@@ -1273,18 +1275,6 @@ void func_001BCE30()
         data_0027B6C0 = (int)ListHolderNew1BD038();
     if (data_0027B6B8 == 0)
         data_0027B6B8 = data_0027B6BC;
-}
-
-void *func_001BF688(void *arg0, int arg1)
-{
-    unsigned int sz = ((unsigned int)(arg1 + 0xF) >> 4) * 0x10;
-    unsigned int base = *(unsigned int *)arg0;
-    if (*(unsigned int *)((char *)arg0 + 8) + sz >= base + *(unsigned int *)((char *)arg0 + 4))
-        *(unsigned int *)((char *)arg0 + 8) = base;
-    void *ret = *(void **)((char *)arg0 + 8);
-    *(int *)((char *)arg0 + 0xC) = sz;
-    *(unsigned int *)((char *)arg0 + 8) += sz;
-    return ret;
 }
 
 struct UnkNode1BD360

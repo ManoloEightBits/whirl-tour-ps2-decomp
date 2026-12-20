@@ -93,18 +93,13 @@ struct UnkVec228B58 { float x, y, z, w; } __attribute__((aligned(16)));
 struct UnkObj228B58 { UnkVec228B58 mField00; UnkVec228B58 mField10; };
 extern "C" void VecNormalize208288(void *);
 
-#ifdef NON_MATCHING
-// 10/14 diffs: 15 vs 14 insns (daddu $a0, $s0, $zero before jal vs sq in delay slot).
 UnkObj228B58 *func_00228B58(UnkObj228B58 *arg0, UnkVec228B58 *arg1, UnkVec228B58 *arg2)
 {
-    do {
-        arg0->mField10 = *arg1;
-        arg0->mField00 = *arg2;
-    } while (0);
+    arg0->mField10 = *arg1;
+    arg0->mField00 = *arg2;
     VecNormalize208288(arg0);
     return arg0;
 }
-#endif
 
 typedef int s128_228B98 __attribute__((mode(TI)));
 

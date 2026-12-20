@@ -251,25 +251,19 @@ void SkipToken20CEE0()
     NextToken20CFF0(0, " \t,;\n");
 }
 
-#ifdef NON_MATCHING
 char *NextToken20CFF0(char *s, const char *delim)
 {
     char *t = strtok(s, delim);
     if (t == 0)
         return 0;
-    if (*t != 0)
+    int i;
+    for (i = 0; t[i] != 0; i++)
     {
-        char *p = t;
-        do
-        {
-            if (*p == 0xD)
-                *p = 0;
-            p++;
-        } while (*p != 0);
+        if (t[i] == '\r')
+            t[i] = 0;
     }
     return t;
 }
-#endif
 
 #ifdef NON_MATCHING
 // NON_MATCHING 7/23: constructor of the hash base; the game stores the vtable and moves the size argument ($a1 to $a0) before computing size-1, ours schedules the mask and the decrement earlier (an asm barrier gets it to 7 words).

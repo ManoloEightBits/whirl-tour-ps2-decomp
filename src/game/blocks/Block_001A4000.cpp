@@ -305,7 +305,8 @@ extern Unk2B2530 data_002B2530;
 extern u64 data_002B3578;
 
 #ifdef NON_MATCHING
-// 2 of 30 instructions differ: addu/ld uses $v0 instead of $v1 for mArr1038[idx].
+// 2 of 30 instructions differ: addu/ld uses $v0 instead of $v1 for mArr1038[idx] (the game adds idx*8 + base).
+// Tried byte offsets both ways, pointer arithmetic, a local array pointer, an unsigned index, a u64 local and a switch.
 void glClear(unsigned int mask)
 {
     if (mask != GL_DEPTH_BUFFER_BIT)
@@ -568,10 +569,11 @@ void func_001A5478(Mat3x4_1A5478 *arg0, f32 rx, f32 ry, f32 rz)
 
 struct Vec3_1A5258 { f32 x, y, z; };
 struct Mat4_1A5258 { f32 m[16]; };
-#ifdef NON_MATCHING
-// 0x001A5258: 2 of 31 diffs ($f0 vs $f1 on arg0->m[0] = arg1->x).
-void func_001A5258(Mat4_1A5258 *arg0, Vec3_1A5258 *arg1, Vec3_1A5258 *arg2, Vec3_1A5258 *arg3, Vec3_1A5258 *arg4)
+// 0x001A5258: a 4x4 matrix from four rows (w = 1, 1, 1, 0); the whole body in do { } while (0) gives the game's
+// registers for the first row.
+void MatrixFromRows1A5258(Mat4_1A5258 *arg0, Vec3_1A5258 *arg1, Vec3_1A5258 *arg2, Vec3_1A5258 *arg3, Vec3_1A5258 *arg4)
 {
+    do {
     arg0->m[0] = arg1->x;
     arg0->m[1] = arg1->y;
     arg0->m[2] = arg1->z;
@@ -588,8 +590,8 @@ void func_001A5258(Mat4_1A5258 *arg0, Vec3_1A5258 *arg1, Vec3_1A5258 *arg2, Vec3
     arg0->m[13] = arg4->y;
     arg0->m[14] = arg4->z;
     arg0->m[15] = 0.0f;
+    } while (0);
 }
-#endif
 
 extern "C" void func_001A0298();
 

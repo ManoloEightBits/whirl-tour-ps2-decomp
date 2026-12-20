@@ -318,8 +318,8 @@ f32 GetTrickDegradationMultiplier1256F0(u32 idx)
     return data_0025A398.mTrickDegradMult204[maxIdx];
 }
 
-// 0x00125718
-int CalcHoldBonus125718(int arg0, f32 arg1)
+// 0x00125718: the float comes first (the callers load it first; the code is the same either way)
+int CalcHoldBonus125718(f32 arg1, int arg0)
 {
     f32 total = 0.0f;
     f32 timer = 0.0f;

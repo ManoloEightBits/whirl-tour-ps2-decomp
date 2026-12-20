@@ -151,8 +151,6 @@ struct UnkObj1BDCE8
     f32 Method1BDCE8(); // 0x001BDCE8
 };
 
-// NON_MATCHING 2/24: the zero for the compare is in $f12 in the game, $f1 here (temporary, swapped compare, wrapper tried).
-
 #include "game/GameCtx.h"
 
 int func_001560C0();   // 0x001560C0
@@ -391,17 +389,18 @@ void UnkObj135A50::SetFlagCC()
     mFlagCC = 1;
 }
 
-#ifdef NON_MATCHING
 void func_001BDCF8(void *, f32); // 0x001BDCF8
 void func_001BDE60(int); // 0x001BDE60
+extern "C" void func_001BDE60__Fi(void *, f32); // 0x001BDE60: sets the value to 0 and its rate to the float
+// 0x00135AE8: resets the value at arg0+0x20 when it went below zero, then advances it by *arg3. The reset passes
+// 0.0f, which is why the game keeps the zero of the compare in $f12.
 void func_00135AE8(int arg0, int, int, f32 *arg3)
 {
     UnkObj1BDCE8 *o = (UnkObj1BDCE8 *) (arg0 + 0x20);
     if (o->Method1BDCE8() < 0.0f)
-        func_001BDE60((int) o);
+        func_001BDE60__Fi(o, 0.0f);
     func_001BDCF8(o, *arg3);
 }
-#endif
 
 void UnkObj135A50::SetFlag114()
 {
@@ -414,7 +413,6 @@ void UnkObj135A50::SetFlag114()
 void func_001562E8();    // 0x001562E8
 void Nop136FB8();    // 0x00136FB8
 void func_001BDCF8(void *, f32); // 0x001BDCF8
-void func_001BDE60(int); // 0x001BDE60
 
 void Action1562E8()
 {

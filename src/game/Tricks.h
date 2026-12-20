@@ -124,7 +124,7 @@ int GetSpinSwitchBonus125630(int idx);          // 0x00125630
 int GetTrickVariationBonus125670(int idx);          // 0x00125670
 int GetSickVariationBonus1256B0(int idx);          // 0x001256B0
 f32 GetTrickDegradationMultiplier1256F0(u32 idx);          // 0x001256F0
-int CalcHoldBonus125718(int arg0, f32 arg1); // 0x00125718
+int CalcHoldBonus125718(f32 arg1, int arg0); // 0x00125718
 int GetHealthBonus1257B8();                 // 0x001257B8
 int GetAttackScore1257E0();                 // 0x001257E0
 int GetAttackKill125808();                 // 0x00125808

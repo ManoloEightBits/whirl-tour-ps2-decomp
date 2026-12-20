@@ -539,9 +539,8 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   not an early `return arg0`; an inverted early `if (p == 0) return 0;` gives the game's `beqz`/`bnez`.
 - **Loops and stores.** An empty `for (i = 1; i >= 0; i--)` reproduces a game loop that does nothing;
   `store_perms.py --wraps` solves sets of zero stores.
-- **Left open.** Functions whose prologue swaps `sq $ra` with a register move (`0x001DC2D8`, `0x001DC7A0`)
-  and an unexplained
-  `$a0`-to-`$v0` copy at entry shared by `0x0021C148` and `0x0021C3E0`.
+- **Left open.** An unexplained `$a0`-to-`$v0` copy at entry shared by `0x0021C148` and `0x0021C3E0`. (The prologue swap of
+  `sq $ra` with a register move in `0x001DC2D8` and `0x001DC7A0` was a missing return value; see the 2026-12-20 section below.)
 
 ## Physics classes (2026-11-30)
 
@@ -686,3 +685,30 @@ also those that later passes delete, and the notes. So:
 - **A wrapper that sets only `$a3` forwards three arguments.** `0x00240270` is `daddu $a3, $sp, $zero; jal`: it passes its own
   three arguments through and the address of a local as the fourth, so the callee (`func_0023FCA0`) takes four parameters. Check
   the callee's draft for the parameter count before declaring it `()`.
+
+## Patterns from the near-match parked functions (2026-12-20)
+
+- **The callee's signature decides the caller's code.** Three parked functions matched by fixing the declaration of what they
+  call, not their body:
+  - *Parameter order.* `CalcHoldBonus125718` matched as `(int, f32)`, but its callers load the float first; declared
+    `(f32 time, int points)` (the callee's code is the same, `$a0` and `$f12` either way) `UpdateBestHold185FD8` matches and
+    `func_00186178` still does.
+  - *A float argument that is a constant.* `0x00135AE8` keeps the `0.0f` of a compare in `$f12` because the call after it
+    passes `0.0f` (`func_001BDE60(o, 0.0f)`); declaring the callee `(int)` puts the zero in `$f1`.
+  - *A missing pointer argument.* `func_00187160` reads `$a0` fields; declared `()`, its callers move `this` to `$s1` after the
+    first save, declared `(void *)` and called with the object they match (`0x001875A0`, `0x00187650`).
+  Before trying variants on a prologue or argument-register difference, check the callee's draft (`inspect_tu.py --func` shows
+  the `$a0` fields and floats it reads).
+- **`return f(new-object, ...)` for a factory.** A function that only allocates and constructs saves `$ra` before the last
+  argument copy when it returns the constructor's result (`void *f(...) { return ctor(__builtin_new(N), ...); }`); as `void`
+  the copy comes first (`0x001DC2D8`, `0x001DC7A0`, like `0x001DC1E0`..`0x001DC718`).
+- **The function's own result.** `ScratchpadArenaAlloc1BF688` was parked as `void` with the sum in the wrong register: it returns
+  the old cursor, which keeps `$v0` busy. An unexplained `$v0`/`$v1` swap at the end of a function can be a missing return value.
+- **Indexing forms.** `t[i]` with an `int i` (`NextToken20CFF0`) and `arg0->mArr[i]` read again in each statement
+  (`0x0012CBD8`, `RemovePlayer12F2D8`) matched where a moving `char *p` or a `base` local did not; a pointer to the element
+  (`UnkElem *e = &arr[i]`) gave `base + offset` in `Destroy1FDE50`. Try both directions before parking.
+- **Store order inside one branch.** The constructor of `SoundEffect` matched with the zero stores in source order x, y, z through
+  a `dst` pointer, after the parked x, z, y; generate the six orders with a small loop and `diff_func.py --bodies`.
+- **`do { } while (0)` around a whole body of stores** changes the first registers (`MatrixFromRows1A5258`).
+- **Parked as `do { } while (0)` but now plain.** `0x00228B58` matched without the wrapper it had been parked with: retry the
+  plain body of an old parked function, since the compiler or the headers may have changed since.

@@ -74,7 +74,9 @@ u16 func_002453C8()
 }
 
 #ifdef NON_MATCHING
-// 0x002456C8: 2 of 10 words differ (the game has the last sw in the delay slot of jr)
+// 0x002456C8: 2 of 10 words differ (the game has the last sw in the delay slot of jr). GCC leaves `j $31` in reorder
+// mode after a volatile store and ps2eeas does not fill the slot, with or without the `#.set volatile` comments;
+// plain stores use $at addressing (8 diffs). ee-gcc2.96 cannot run here to test.
 void func_002456C8()
 {
 volatile int *a = (volatile int *)0x10003810; *a = 1; volatile int *b = (volatile int *)0x10003820; *b = 6;

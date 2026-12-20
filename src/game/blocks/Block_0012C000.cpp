@@ -755,33 +755,25 @@ struct UnkList12F2D8
     int mArrC4[10];
 };
 
-#ifdef NON_MATCHING
-// 0x0012F2D8: 2/48: loop base and cursor swap registers (the game keeps arg0+0x9C in $s4 and copies it to $s0); base/cursor declaration order, s[n] forms tried.
-void func_0012F2D8(UnkList12F2D8 *arg0, Player *arg1)
+// 0x0012F2D8: drops arg1 from the player list (Player::Destroy123258 on it, then the last entry and its value at
+// +0xC4 move into its slot). The plain indexed loop is what keeps the array base in $s4 as in the game.
+void RemovePlayer12F2D8(UnkList12F2D8 *arg0, Player *arg1)
 {
-    int i = 0;
-    if (arg0->mCount98 > 0)
+    int i;
+    for (i = 0; i < arg0->mCount98; i++)
     {
-        Player **p = arg0->mArr9C;
-        do
+        if (arg1 == arg0->mArr9C[i])
         {
-            if (arg1 == *p)
+            arg1->Destroy123258();
+            arg0->mCount98--;
+            if (arg0->mCount98 != i)
             {
-                arg1->Destroy123258();
-                int n = arg0->mCount98 - 1;
-                arg0->mCount98 = n;
-                if (n != i)
-                {
-                    *p = arg0->mArr9C[n];
-                    *(int *)(p + 10) = arg0->mArrC4[arg0->mCount98];
-                }
+                arg0->mArr9C[i] = arg0->mArr9C[arg0->mCount98];
+                arg0->mArrC4[i] = arg0->mArrC4[arg0->mCount98];
             }
-            i++;
-            p++;
-        } while (i < arg0->mCount98);
+        }
     }
 }
-#endif
 
 extern int data_0025E168[];
 int func_0012E9A8(int i)
@@ -981,8 +973,6 @@ struct UnkObj12CBD8
     int mField94;      // 0x94
 };
 
-#ifdef NON_MATCHING
-// 0x0012CBD8: still differs from the game.
 void *func_0012CBD8(UnkObj12CBD8 *arg0, int arg1, int arg2, const void *arg3, int arg4)
 {
     void *sp0;
@@ -993,17 +983,13 @@ void *func_0012CBD8(UnkObj12CBD8 *arg0, int arg1, int arg2, const void *arg3, in
     if (sp0 != 0)
     {
         memcpy(sp0, arg3, arg4);
-        int *base = arg0->mArr08;
-        if (base[arg1] == 0)
-        {
-            base[arg1] = func_001BEB60(3);
-        }
-        func_001BDEB0(base[arg1], arg2, &sp0, 4);
+        if (arg0->mArr08[arg1] == 0)
+            arg0->mArr08[arg1] = func_001BEB60(3);
+        func_001BDEB0(arg0->mArr08[arg1], arg2, &sp0, 4);
     }
     SelectHeap1BD9A8(0);
     return sp0;
 }
-#endif
 
 void *func_00142320();
 int func_0012F1B8(void *, int);

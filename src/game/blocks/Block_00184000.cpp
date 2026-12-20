@@ -394,7 +394,7 @@ void func_00187A00(void *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-int CalcHoldBonus125718(int, f32); // 0x00125718
+int CalcHoldBonus125718(f32, int); // 0x00125718
 
 void func_00186430(UnkObj187700 *, f32); // 0x00186430
 
@@ -417,7 +417,7 @@ void func_00186178(UnkObj186178 *arg0, f32 dt)
 {
     if (arg0->mField2AC > 0)
     {
-        arg0->mField2A8 = CalcHoldBonus125718(arg0->mField2AC, arg0->mField2A4);
+        arg0->mField2A8 = CalcHoldBonus125718(arg0->mField2A4, arg0->mField2AC);
         arg0->mField2A4 += dt;
     }
     arg0->mSub00->Method187700(arg0->mField298);
@@ -548,7 +548,7 @@ void func_001862A8(int unused, UnkObj1862A8 *arg1, const UnkObj1862A8 *arg2)
     }
 }
 
-void func_00187160(); // 0x00187160
+void func_00187160(void *); // 0x00187160: reads the object it is given
 
 struct UnkEntry1875A0
 {
@@ -568,11 +568,9 @@ struct UnkObj1875A0
     int mField10;           // 0x10
 };
 
-#ifdef NON_MATCHING
-// 0x001875A0: 2 diffs — prologue sq $s0 vs move $s1, $a0 order.
 void func_001875A0(UnkObj1875A0 *arg0, int arg1)
 {
-    func_00187160();
+    func_00187160(arg0);
     UnkEntry1875A0 *e = arg0->mArr00 + ((arg0->mField10 + arg0->mField08) % 20);
     e->mField20 = 100.0f;
     e->mField00 = arg1;
@@ -582,7 +580,6 @@ void func_001875A0(UnkObj1875A0 *arg0, int arg1)
     else
         arg0->mField10 = (arg0->mField10 + 1) % 20;
 }
-#endif
 
 struct UnkEntry185C78
 {
@@ -730,11 +727,9 @@ struct UnkObj187650
     int mHead10; // 0x10
 };
 
-#ifdef NON_MATCHING
-// 2/44 diffs at 0x00187650: sq $s0 / daddu $s1, $a0 prologue order.
 void func_00187650(UnkObj187650 *arg0, int arg1)
 {
-    func_00187160();
+    func_00187160(arg0);
     UnkElem187650 *e = &arg0->mArr00[(arg0->mHead10 + arg0->mCount08) % 20];
     e->mField00 = -1;
     e->mField04 = arg1;
@@ -746,7 +741,6 @@ void func_00187650(UnkObj187650 *arg0, int arg1)
     }
     arg0->mHead10 = (arg0->mHead10 + 1) % 20;
 }
-#endif
 
 void *func_00185650(int arg0, int arg1, f32 fparg0)
 {
@@ -1046,12 +1040,12 @@ void EndCombo185B78(TrickCombo *combo, int landed)
 }
 
 struct Unk48_187790 { int a[12]; };
-void func_00187160(); // 0x00187160
+void func_00187160(void *); // 0x00187160: reads the object it is given
 void func_00187790(char *arg0, int arg1, int arg2)
 {
     *(int *)(arg0 + 0x2C) = arg2;
     *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x28) >= 2);
-    func_00187160();
+    func_00187160(arg0);
     int tmp = *(int *)(arg0 + 4);
     *(int *)(arg0 + 4) = *(int *)(arg0 + 0);
     *(int *)(arg0 + 0) = tmp;

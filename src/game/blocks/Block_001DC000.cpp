@@ -125,13 +125,13 @@ struct UnkObjVDC { char pad00[0xDC]; UnkVec mVec; };
 
 struct UnkObjVEC { char pad00[0xEC]; UnkVec mVec; };
 
-extern "C" void func_001D5570(void *, int, int, int, int, int);
+extern "C" void *func_001D5570(void *, int, int, int, int, int);
 
 extern "C" int func_001F73F8__FPi(int);
 
 struct UnkObj1DC7A0 { char pad00[0xC]; int mField0C; };
 
-extern "C" void func_001DA410(void *, int, int, int, int);
+extern "C" void *func_001DA410(void *, int, int, int, int);
 
 extern "C" void IVP_VHash_Slot2_0020D930(void *);
 
@@ -249,13 +249,12 @@ void func_001DC2B8(UnkObj1DC2B8 *arg0)
     func_001F73F8(arg0->mPtr0C);
 }
 
-#ifdef NON_MATCHING
-// 0x001DC2D8: game saves $ra before copying the second argument (2 words swapped in the prologue); do/while, local pointer, asm barrier tried
-void func_001DC2D8(int arg0, int arg1, int arg2, int arg3)
+// 0x001DC2D8: allocates a 0x160-byte object and constructs it with func_001DA410, returning it. Returning the
+// constructor's result (instead of a void function) is what saves $ra before the last argument copy.
+void *func_001DC2D8(int arg0, int arg1, int arg2, int arg3)
 {
-    func_001DA410(__builtin_new(0x160), arg0, arg1, arg2, arg3);
+    return func_001DA410(__builtin_new(0x160), arg0, arg1, arg2, arg3);
 }
-#endif
 
 void func_001DC598(UnkObj1DC598 *arg0, int arg1)
 {
@@ -311,14 +310,13 @@ void func_001DC688(UnkObj1DC688 *arg0)
     arg0->mHead148 = 0;
 }
 
-#ifdef NON_MATCHING
-// 0x001DC7A0: game saves $ra before copying the second argument (2 words swapped in the prologue); do/while, local pointer, asm barrier tried
-void func_001DC7A0(UnkObj1DC7A0 *arg0, int arg1, int arg2, int arg3, int arg4)
+// 0x001DC7A0: allocates a 0xB0-byte IVP_Ball (its constructor func_001D5570 stores _vt$8IVP_Ball) on the object
+// that func_001F73F8 finds from mField0C and returns it (same return-value form as func_001DC2D8).
+void *CreateBall1DC7A0(UnkObj1DC7A0 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
     void *t = __builtin_new(0xB0);
-    func_001D5570(t, func_001F73F8__FPi(arg0->mField0C), arg1, arg2, arg3, arg4);
+    return func_001D5570(t, func_001F73F8__FPi(arg0->mField0C), arg1, arg2, arg3, arg4);
 }
-#endif
 
 void func_001DC828(UnkObj1DC828 *arg0, UnkObj1F3648 *arg1, int arg2)
 {

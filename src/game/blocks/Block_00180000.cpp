@@ -296,7 +296,7 @@ struct AssetBundle182AF8
     AssetTable1BEAD0 *mArr0C[1]; // 0x0C
 };
 
-int CalcHoldBonus125718(int, f32); // 0x00125718
+int CalcHoldBonus125718(f32, int); // 0x00125718
 
 struct UnkObj185FD8Out
 {
@@ -982,17 +982,17 @@ int Return1_183E88()
     return 1;
 }
 
-#ifdef NON_MATCHING
-void func_00185FD8(UnkObj185FD8 *arg0, UnkObj185FD8Out *arg1)
+// 0x00185FD8: keeps the longest hold: when the hold time at +0x2A4 beats the stored one, it stores it, the value at
+// +0x2B0 and the points at +0x2AC plus CalcHoldBonus125718 of them (which takes the float first).
+void UpdateBestHold185FD8(UnkObj185FD8 *arg0, UnkObj185FD8Out *arg1)
 {
     if (arg1->mField00 < arg0->mField2A4)
     {
         arg1->mField00 = arg0->mField2A4;
         arg1->mField04 = arg0->mField2B0;
-        arg1->mField08 = arg0->mField2AC + CalcHoldBonus125718(arg0->mField2AC, arg0->mField2A4);
+        arg1->mField08 = arg0->mField2AC + CalcHoldBonus125718(arg0->mField2A4, arg0->mField2AC);
     }
 }
-#endif
 
 struct UnkObj1803C8
 {

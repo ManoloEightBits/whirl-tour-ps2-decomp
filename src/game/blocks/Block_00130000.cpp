@@ -609,7 +609,7 @@ extern "C" int GetField98__12UnkObj12F188(void *);
 extern "C" int GetScooterField6C__6Player(void *);
 extern "C" void *Method12F248__12UnkObj12F248i(void *, int);
 extern "C" void func_00122EC8__FP6Player(void *);
-extern "C" void func_0012F2D8__FP13UnkList12F2D8P6Player(void *, void *);
+extern "C" void RemovePlayer12F2D8__FP13UnkList12F2D8P6Player(void *, void *);
 extern "C" int ActionStrlen155A28__Fv();
 extern "C" void func_001BDE60__FP12UnkObj1BDCF8f(void *, f32);
 
@@ -668,7 +668,7 @@ void func_001323D8(char *arg0)
                 obj->m4 = 0;
                 obj->m0 = 1;
             } while (0);
-            func_0012F2D8__FP13UnkList12F2D8P6Player(obj->m14, Method12F248__12UnkObj12F248i(obj->m14, 0));
+            RemovePlayer12F2D8__FP13UnkList12F2D8P6Player(obj->m14, Method12F248__12UnkObj12F248i(obj->m14, 0));
         }
         else
         {

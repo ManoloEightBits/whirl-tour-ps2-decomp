@@ -521,7 +521,9 @@ int func_0023A8C8(int);      // 0x0023A8C8
 int func_0023A6A8(int, int); // 0x0023A6A8
 
 #ifdef NON_MATCHING
-// 0x00239E80: 9 of 31 words differ ($s0/$s1 register swap)
+// 0x00239E80: 1/31: ours leaves a redundant `daddu $a0,$s1` in the delay slot of `jal func_0023A8C8` (the game has a
+// nop; the bnez slot already set $a0). GCC emits the move twice; tried &&, goto, an `ok` local, if/else, switch,
+// early returns, a pointer to the flag and do-while wraps (1 to 24 diffs).
 int func_00239E80(int arg0, int arg1, int arg2)
 {
     if ((unsigned int)(arg0 - 1) < 2U)
