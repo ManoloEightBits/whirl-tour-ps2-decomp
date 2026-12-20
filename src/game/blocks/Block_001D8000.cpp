@@ -774,3 +774,45 @@ void UnkObj1DBC18::SetTime104(const IVP_Time1DD7C8 &time)
     mField11C++;
     mTime104 = time;
 }
+
+void ActionFree20A0E8(void *); // 0x0020A0E8
+void func_0020E130(int, void *); // 0x0020E130
+struct UnkSub1DA280
+{
+    s16 mField00;
+    s16 mField02;
+    void *mField04;
+    void *mField08;
+};
+struct UnkObj1DA280
+{
+    u64 mPad00 : 31;
+    u64 mPad00b : 1;
+    s64 mBits00 : 2;
+    u64 mPad00_2 : 30;
+    char mPad08[0x60];
+    int mField68;
+};
+#ifdef NON_MATCHING
+// 0x001DA280: lwu 0x4($a0) vs ld 0x0($a0) + dsll 30 + dsra32 0 on bit 32..33 bitfield
+void func_001DA280(UnkObj1DA280 *arg0, UnkSub1DA280 *arg1)
+{
+    if ((arg0->mBits00 & 3) == 1)
+        func_0020E130(arg0->mField68, arg1->mField08);
+    else
+        arg0->mField68 = 0;
+    if (arg1 != 0)
+    {
+        void *p = arg1->mField04;
+        if (p != &arg1->mField08)
+        {
+            if (p != 0)
+                ActionFree20A0E8(p);
+            arg1->mField04 = 0;
+            arg1->mField00 = 0;
+        }
+        arg1->mField02 = 0;
+        __builtin_delete(arg1);
+    }
+}
+#endif

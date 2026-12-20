@@ -1109,3 +1109,41 @@ void func_001F3EF8(void *arg0, void *arg1)
     Unk8_1F3EF8 sp0 = *(Unk8_1F3EF8 *)(*(char **)((char *)arg0 + 0x14) + 0x104);
     func_001F4148(arg0, &sp0, arg1);
 }
+
+struct UnkSub1F3C28
+{
+    int mField00;
+    s64 mBits00 : 2;
+    u64 mPad00_2 : 30;
+    void *mField08;
+    char *mField0C;
+    char mPad10[0x60];
+    u8 mField70;
+};
+struct UnkObj1F3C28
+{
+    char mPad00[0x9C];
+    UnkSub1F3C28 *mSub9C;
+};
+void func_001C82E0(int, void *); // 0x001C82E0
+void func_001D6AC8(void *); // 0x001D6AC8
+void func_001DA308(void *); // 0x001DA308
+void func_001E10D8(void *); // 0x001E10D8
+#ifdef NON_MATCHING
+// 0x001F3C28: lwu 0x4($a0) vs ld 0x0($a0) + dsll 30 + dsra32 0 on bit 32..33 bitfield
+void func_001F3C28(UnkObj1F3C28 *arg0)
+{
+    UnkSub1F3C28 *sub = arg0->mSub9C;
+    if (sub->mBits00 & 3)
+    {
+        u8 old = sub->mField70;
+        sub->mField70 = 0x21;
+        func_001C82E0(*(int *)(arg0->mSub9C->mField0C + 0x10), arg0);
+        arg0->mSub9C->mField70 = old;
+        func_001E10D8(arg0->mSub9C);
+        func_001D6AC8(arg0->mSub9C);
+        return;
+    }
+    func_001DA308(sub);
+}
+#endif

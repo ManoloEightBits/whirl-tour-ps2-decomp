@@ -1239,3 +1239,16 @@ void func_001B7760(void *arg0, Unk20_1B7760 *arg1)
     (*(Unk20_1B7760 **)((char *)arg0 + 0x4C))[(*(u16 *)((char *)arg0 + 0x4A))++] = *arg1;
 }
 #endif
+
+f32 FastAtan2_1B1048(f32, f32); // 0x001B1048
+void func_001B4BE0(f32 *arg0, f32 *arg1)
+{
+    f32 len = sqrtf(arg1[0] * arg1[0] + arg1[1] * arg1[1] + arg1[2] * arg1[2]);
+    f32 angle = FastAtan2_1B1048(len, arg1[3]);
+    if (len > 0.0f)
+        len = angle / len;
+    arg0[0] = len * arg1[0];
+    arg0[1] = len * arg1[1];
+    arg0[2] = len * arg1[2];
+    arg0[3] = 0.0f;
+}

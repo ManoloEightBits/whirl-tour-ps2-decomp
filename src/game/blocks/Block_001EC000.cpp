@@ -424,3 +424,32 @@ f32 func_001EF680(void *arg0)
     return total;
 }
 #endif
+
+extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(int, void *);
+void func_001ED8F0(void *, void *); // 0x001ED8F0
+void func_001F1220(void *); // 0x001F1220
+struct UnkSub1EF2F8
+{
+    char pad00[0x50];
+    u64 mPad50_0 : 40;
+    u64 mBits50 : 2;
+    u64 mPad50_1 : 22;
+};
+#ifdef NON_MATCHING
+// 0x001EF2F8: 48 of 54 diffs
+void func_001EF2F8(char *arg0, char *arg1, void *arg2)
+{
+    for (int i = *(u16 *)(arg1 + 2) - 1; i >= 0; i--)
+    {
+        char *s1 = *(char **)(*(char **)(arg1 + 4) + i * 4);
+        if (arg2 != s1)
+        {
+            func_001F1220(s1);
+            UnkSub1EF2F8 *s0 = *(UnkSub1EF2F8 **)(s1 + 0x40);
+            func_001ED8F0(s1, s0);
+            if (s0->mBits50 == 1)
+                func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(*(int *)(arg0 + 0x20), s1);
+        }
+    }
+}
+#endif

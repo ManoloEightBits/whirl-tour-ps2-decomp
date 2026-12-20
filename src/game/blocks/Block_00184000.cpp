@@ -1044,3 +1044,30 @@ void EndCombo185B78(TrickCombo *combo, int landed)
     for (int i = 0; i < NUM_TRICKS; i++)
         combo->mMade150[i] = 0;
 }
+
+struct Unk48_187790 { int a[12]; };
+void func_00187160(); // 0x00187160
+void func_00187790(char *arg0, int arg1, int arg2)
+{
+    *(int *)(arg0 + 0x2C) = arg2;
+    *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x28) >= 2);
+    func_00187160();
+    int tmp = *(int *)(arg0 + 4);
+    *(int *)(arg0 + 4) = *(int *)(arg0 + 0);
+    *(int *)(arg0 + 0) = tmp;
+    *(int *)(arg0 + 0xC) = *(int *)(arg0 + 8);
+    *(int *)(arg0 + 0x14) = *(int *)(arg0 + 0x10);
+    *(int *)(arg0 + 8) = 0;
+    *(int *)(arg0 + 0x10) = 0;
+    *(Unk48_187790 *)(arg0 + 0x58) = *(Unk48_187790 *)(arg0 + 0x28);
+    *(int *)(arg0 + 0x3C) = 0;
+    *(int *)(arg0 + 0x34) = 0;
+    *(int *)(arg0 + 0x44) = 0;
+    *(int *)(arg0 + 0x4C) = 0;
+    *(int *)(arg0 + 0x50) = 0;
+    if (arg1 != 0)
+        *(int *)(arg0 + 0x18) = 2;
+    else
+        *(int *)(arg0 + 0x18) = 3;
+    *(int *)(arg0 + 0x1C) = 0;
+}

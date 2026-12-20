@@ -387,3 +387,31 @@ void func_00121930(char *arg0, int arg1)
     *(f32 *)(arg0 + 0xC4) = Cos1B19E8(0.0f);
     *(f32 *)(arg0 + 0xCC) = Cos1B19E8(0.0f);
 }
+
+struct UnkCopy1232C0 { int a[0x520 / 4]; };
+void *func_001BD558(int, int); // 0x001BD558
+int func_001262E0(int); // 0x001262E0
+extern "C" void ClearCounts80_C8__12AnimModelDef(void *);
+extern "C" void AddEntry84__12AnimModelDefiSc(void *, int, int);
+extern "C" void AddEntryCC__12AnimModelDefi(void *, int);
+void *AnimModelDefClone1232C0(UnkCopy1232C0 *arg0, char *arg1)
+{
+    UnkCopy1232C0 *def = (UnkCopy1232C0 *)func_001BD558(0x520, 4);
+    if (def != 0)
+    {
+        *def = *arg0;
+        ClearCounts80_C8__12AnimModelDef(def);
+        for (u32 i = 0; i < *(u32 *)(arg1 + 0x184); i++)
+        {
+            char *entry = arg1 + 0x188 + i * 8;
+            int id = func_001262E0(*(int *)(entry + 4));
+            if (id != 0)
+                AddEntry84__12AnimModelDefiSc(def, id, *(u8 *)entry);
+        }
+        for (u32 i = 0; i < *(u32 *)(arg1 + 0x1D8); i++)
+        {
+            AddEntryCC__12AnimModelDefi(def, *(int *)(arg1 + 0x1DC + i * 4));
+        }
+    }
+    return def;
+}

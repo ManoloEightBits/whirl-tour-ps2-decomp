@@ -502,3 +502,45 @@ void func_001CA690(u8 *arg0, int arg1, s16 arg2)
     do { *(s16 *)(arg0 + 0x1A) = arg2; } while (0);
     *(int *)(arg0 + 0x14) = arg1;
 }
+
+#ifdef NON_MATCHING
+// 0x001CA988 (33/43 diffs), 0x001CAAB8 (43/71 diffs)
+struct UnkTime1CA988 { f32 a, b; };
+int func_0020AD18(void *, void *, f32); // 0x0020AD18
+f32 func_001CA988(void *arg0, f32 fparg0)
+{
+    char *v0 = *(char **)((char *)arg0 + 0x10);
+    f32 *s0 = (f32 *)(v0 + 0x44);
+    UnkTime1CA988 t = *(UnkTime1CA988 *)(*(char **)(v0 + 0x14) + 0x104);
+    f32 dt = (t.a - s0[0]) + (t.b - s0[1]);
+    *(int *)arg0 = func_0020AD18(v0 + 0x64, arg0, s0[4] + s0[2] * dt + fparg0);
+    return (s0[4] - s0[5]) + (s0[2] - s0[3]) * dt;
+}
+
+void func_001CAAB8(f32 *arg0, f32 fparg0)
+{
+    f32 a = fparg0 * 0.1f;
+    arg0[0] = a;
+    f32 b = a + fparg0 * 0.9f;
+    arg0[1] = b;
+    arg0[0x108 / 4] = b;
+    f32 *p = arg0 + 0x104 / 4;
+    int i = 0x3F;
+    do
+    {
+        *p-- = arg0[1] + (f32)i * ((arg0[0x108 / 4] - arg0[1]) * 0.015625f);
+        i--;
+    } while (i >= 0);
+    f32 c = arg0[0x108 / 4] + fparg0;
+    f32 d = arg0[1];
+    f32 e = c + fparg0 * 0.3f;
+    arg0[0x10C / 4] = c;
+    arg0[0x128 / 4] = 2.0f * fparg0;
+    arg0[0x110 / 4] = e;
+    arg0[0x120 / 4] = c + fparg0 * 20.0f;
+    arg0[0x124 / 4] = d * 0.1f;
+    arg0[0x118 / 4] = fparg0 * 0.01f;
+    arg0[0x11C / 4] = c + fparg0 * 2.5f;
+    arg0[0x114 / 4] = sqrtf(2.0f * (e - d) * 9.81f);
+}
+#endif

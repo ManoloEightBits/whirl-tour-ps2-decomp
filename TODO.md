@@ -5,12 +5,12 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-20)
 
-- **`.text` matched:** 397,884 / 1,401,448 B (**28.391%**, relink SHA-1 match, 4,347 linked).
-  - Without runtime (`0x100000..0x228F2F`): 363,452 / 1,216,304 B (**29.882%**).
-  - Game (`0x100000..0x1C62CF`): 256,560 / 811,728 B (**31.607%**).
-  - Physics (`0x1C62D0..0x228F2F`): 106,892 / 404,576 B (**26.421%**).
+- **`.text` matched:** 398,804 / 1,401,448 B (**28.457%**, relink SHA-1 match, 4,352 linked).
+  - Without runtime (`0x100000..0x228F2F`): 364,372 / 1,216,304 B (**29.957%**).
+  - Game (`0x100000..0x1C62CF`): 257,344 / 811,728 B (**31.703%**).
+  - Physics (`0x1C62D0..0x228F2F`): 107,028 / 404,576 B (**26.454%**).
   - Runtime (`0x228F30..0x256267`): 34,432 / 185,144 B (**18.597%**).
-- **Functions (`verify.py`):** **4,469 / ~7,125 (62.723%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Functions (`verify.py`):** **4,474 / ~7,125 (62.793%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **446** `#ifdef NON_MATCHING` occurrences.
 - **Current `m2c_sweep.py` leftovers (2,404 unmatched functions, `report` of 2026-12-16, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 23 (2,448 B), `diff` 1,640 (336 @ 0.90–1.00, 684 @ 0.75–0.90, 519 @ 0.50–0.75), `cc-error` 192, `m2c-error` 20, `asm` 529.

@@ -1007,3 +1007,37 @@ void func_001DCDE0(u8 *arg0)
     }
 }
 #endif
+
+extern "C" void func_001FC6D8__FP14UnkArg0_1FC6D8P14UnkArg1_1FC6D8f(int, void *, f32);
+extern "C" void func_001FD470__FP12UnkObj1FD470f(int, f32);
+struct UnkTime1DC3B0 { f32 a, b; };
+void func_001DC3B0(char *arg0, f32 fparg0)
+{
+    UnkTime1DC3B0 t = *(UnkTime1DC3B0 *)(arg0 + 0x104);
+    func_001FD470__FP12UnkObj1FD470f(*(int *)(arg0 + 0x8C), t.a + t.b + fparg0);
+    func_001FC6D8__FP14UnkArg0_1FC6D8P14UnkArg1_1FC6D8f(*(int *)(arg0 + 4), arg0, fparg0);
+}
+
+#ifdef NON_MATCHING
+// 0x001DC4A8: 15 of 37 diffs
+void func_001FC638(int, void *, UnkTime1DC3B0 *); // 0x001FC638
+void func_001DC4A8(char *arg0, f32 fparg0)
+{
+    UnkTime1DC3B0 t = *(UnkTime1DC3B0 *)(arg0 + 0x114);
+    f32 f0 = t.b + *(f32 *)(arg0 + 0xAC) * fparg0;
+    t.b = f0;
+    if (f0 > 1.0f)
+    {
+        f32 f1 = t.a;
+        do
+        {
+            f0 -= 1.0f;
+            f1 += 1.0f;
+        } while (f0 > 1.0f);
+        t.a = f1;
+        t.b = f0;
+    }
+    UnkTime1DC3B0 sp10 = t;
+    func_001FC638(*(int *)(arg0 + 4), arg0, &sp10);
+}
+#endif

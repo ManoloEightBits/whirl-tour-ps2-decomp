@@ -1,8 +1,10 @@
 #include "common/types.h"
 #include "common/libc.h"
+#include "common/ftoi.h"
 #include "game/GL.h"
 #include "game/Parser.h"
 #include "game/FEScreen.h"
+#include "game/UnkArray.h"
 
 // Functions of 0x0013C000..0x0013FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -568,3 +570,116 @@ int func_0013FDD0(UnkObj13FEB8 *arg0)
 
 extern int data_00265880;
 int func_001B5A68(int, void *);
+
+#ifdef NON_MATCHING
+// 0x0013EED8: 201 of 242 diffs (static global base $s1)
+void HashTableForEachGlobal1418B8(void (*cb)(int, int)); // 0x001418B8
+void Action1BB250(int, int); // 0x001BB250
+extern "C" void Method1BB3E0__12UnkObj1BB3E0i(void *, int);
+extern "C" void *ArrayGetElement1BB098__FPvi(void *, int);
+extern "C" int func_00143568__FP12UnkRes143438ff(void *, f32, f32);
+void func_00143758(int); // 0x00143758
+extern int data_0025E5C0;
+extern int data_0025E5C4;
+extern int data_0025E5C8;
+extern int data_0025E5CC;
+extern int data_0025E5D0;
+extern int data_0025E5D4;
+extern f32 data_0025E5D8;
+int func_0013EED8(void *arg0, f32 fparg0)
+{
+    int ret = 0;
+    switch (data_0025E5C0)
+    {
+    case 0:
+        data_0025E5C8 = -1;
+        data_0025E5CC = 0;
+        data_0025E5D0 = 0;
+        data_0025E5D4 = 0;
+        data_0025E5D8 = 0.0f;
+        data_0025E5C4 = (int)ArrayCreate1BB0E0(4);
+        HashTableForEachGlobal1418B8(Action1BB250);
+        Method1BB3E0__12UnkObj1BB3E0i((void *)data_0025E5C4, (int)ActionStrcmp13FA30);
+        data_0025E5C0++;
+        return ret;
+    case 1:
+        {
+            char *v0 = *(char **)((char *)arg0 + 0xC);
+            int s2 = *(int *)(v0 + 0x20);
+            int s3 = *(int *)(v0 + 0x1C);
+            if (*(int *)(v0 + 0x18) & 0x50000000)
+                data_0025E5D8 += fparg0;
+            else
+                data_0025E5D8 = 0.0f;
+            if (s3 & 0x100000)
+            {
+                ret = 1;
+                s3 |= 0x200000;
+            }
+            if (data_0025E5D0 != 0)
+            {
+                if (s3 & 0x80000)
+                    data_0025E5D0 = 0;
+                if (s3 < 0)
+                {
+                    int t = data_0025E5D4 - 1;
+                    data_0025E5D4 = (t <= -1) ? 0 : t;
+                }
+                if (s3 & 0x20000000)
+                {
+                    int t = data_0025E5D4 + 1;
+                    data_0025E5D4 = (t < 2) ? t : 1;
+                }
+                int dir = (s2 & 0x40000000) ? 1 : (!(s2 & 0x10000000) ? 0 : -1);
+                if (dir != 0)
+                {
+                    char *elem = *(char **)ArrayGetElement1BB098__FPvi((void *)data_0025E5C4, data_0025E5CC);
+                    switch (data_0025E5D4)
+                    {
+                    case 0:
+                        *(u16 *)(elem + 0xC) += FloatToInt(data_0025E5D8 * 40.0f + 0.5f) * dir;
+                        break;
+                    case 1:
+                        *(u16 *)(elem + 0xE) += FloatToInt(data_0025E5D8 * 10.0f + 1.0f) * dir;
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                int step = FloatToInt(data_0025E5D8 * 5.0f + 1.0f);
+                if (s2 & 0x10000000)
+                    data_0025E5CC = (data_0025E5CC + step) % ((DynArray1BB0D0 *)data_0025E5C4)->GetCount();
+                if (s2 & 0x40000000)
+                {
+                    int cnt = ((DynArray1BB0D0 *)data_0025E5C4)->GetCount();
+                    data_0025E5CC = (data_0025E5CC + cnt - step) % ((DynArray1BB0D0 *)data_0025E5C4)->GetCount();
+                }
+                if (s3 & 0x80000)
+                    data_0025E5D0 = 1;
+            }
+            if (s3 & 0x200000)
+            {
+                if (data_0025E5C8 != -1)
+                {
+                    func_00143758(data_0025E5C8);
+                    data_0025E5C8 = -1;
+                }
+            }
+            if (s3 & 0x40000)
+            {
+                void *elem = *(void **)ArrayGetElement1BB098__FPvi((void *)data_0025E5C4, data_0025E5CC);
+                if (data_0025E5C8 != -1)
+                {
+                    func_00143758(data_0025E5C8);
+                    data_0025E5C8 = -1;
+                }
+                data_0025E5C8 = func_00143568__FP12UnkRes143438ff(elem, 1.0f, 1.0f);
+            }
+            return ret;
+        }
+    default:
+        return 0;
+    }
+}
+#endif

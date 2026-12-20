@@ -958,3 +958,21 @@ f32 ActionSqrtf206EF8(f32 x)
 {
     return sqrtf(x);
 }
+
+#ifdef NON_MATCHING
+// 0x00206B40: 36 of 81 diffs (string literal hoisting)
+extern "C" int printf(const char *, ...);
+extern char data_002ACB98[];
+extern char data_002ACBA0[];
+extern char data_002ACBC8[];
+void func_00206B40(f32 *arg0, char *arg1)
+{
+    if (arg1 != 0)
+        printf(data_002ACB98, arg1);
+    printf(data_002ACBA0,
+        (double)arg0[0], (double)arg0[1], (double)arg0[2],
+        (double)arg0[4], (double)arg0[5], (double)arg0[6],
+        (double)arg0[8], (double)arg0[9], (double)arg0[10]);
+    printf(data_002ACBC8, (double)arg0[12], (double)arg0[13], (double)arg0[14]);
+}
+#endif

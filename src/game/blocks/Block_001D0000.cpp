@@ -517,3 +517,30 @@ struct UnkObj1D1718
     UnkVec1D1718 mVec94;
 };
 
+struct UnkSub1D09C8
+{
+    char pad00[0x1A];
+    s16 mField1A;
+};
+struct UnkObj1D09C8
+{
+    char pad00[0x10];
+    u64 mPad10_0 : 40;
+    u64 mBits10 : 2;
+    u64 mPad10_1 : 22;
+    char pad18[0x38];
+};
+#ifdef NON_MATCHING
+// 0x001D09C8: 24 of 32 diffs
+int func_001D0678(int, void *, void *, int, int); // 0x001D0678
+void func_001D09C8(UnkObj1D09C8 **arg0)
+{
+    UnkObj1D09C8 *a2 = *arg0;
+    int a3 = a2->mBits10;
+    char *v1 = (char *)a2 + a3 * 0x1C + 0x18;
+    if (*(s16 *)(v1 + 0x1A) != 5)
+        v1 = (char *)a2 + (a3 ^ 1) * 0x1C + 0x18;
+    *(int *)(v1 + 0x14) = func_001D0678(*(int *)(v1 + 0x14), arg0 + 4, a2, a3, 0x1C);
+    *(s16 *)(v1 + 0x1A) = 2;
+}
+#endif
