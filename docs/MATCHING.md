@@ -45,6 +45,13 @@ before an instruction that does not read the written register.
 regions, and assembles that. This is what moved `KeyPickup::Update` out of `NON_MATCHING`. If a
 function differs from the game only by a `nop` right after an `mtc1`, look here first.
 
+A third difference (2026-12-20): when a label sits between the `mtc1` and the instruction that reads its register,
+as at the join of a clamp (`li.s $f2,1.0` / `$L6:` / `c.lt.s $f2,$f4`), the retail assembler puts the `nop` *before*
+the label, so the branch to `$L6` skips it; ps2eeas puts it after the label. `mtc1_pair_nops()` writes that `nop`
+too, but only when the instruction after the label reads the register or its partner (a `nop` before every label
+that follows an `mtc1` breaks 11 matched functions). It moved `func_0019A2E8` and `FEScreen::VirtSlot2` out of
+`NON_MATCHING`. Symptom: a `bc1f`/`bc1t` whose target is one word short of the game's.
+
 There is a second difference (2026-12-16): after `mfc1 $2,$f0` the retail assembler puts a `nop` before an instruction
 that reads `$2`. GCC leaves the comment `#nop` in that place and ps2eeas ignores it. In game and physics code no `mfc1` is
 followed directly by a reader of its register, except the `qmtc2` of hand-written code. `mfc_nops()` writes these
@@ -659,3 +666,23 @@ also those that later passes delete, and the notes. So:
   makes GCC return it through a hidden pointer (`$a0`, with `this` in `$a1`, and the pointer returned in `$v0`) and pass it by the
   address of a copy on the stack. The physics time (`IVP_Time1DD7C8`) is one: `0x001DBC20`, `0x001F39A0`, `0x001DD8E8`.
 - **`a >? 0.0f` gives `max.s $f1, $f1, $f2`** with the first operand as destination (`AI_Boss::TakeDamage`).
+
+## Patterns from the `regs` drafts (2026-12-20)
+
+- **A member array gives `base + index`; a byte offset gives `index + base`.** When the game adds the scaled index to the base
+  (`addu $v0, $v0(base), $v1(index)`, the sum in the base's register), declare the array as a member and index it:
+  `arg0->mSlots14[i]` (`0x0020F068`) or `(*(Tbl **)(p + 0x40))->mObjs70[i]` (`0x001EF680`). `*(T *)((char *)p + 0x14 + i * 4)`,
+  a local for the table and `((T **)(p + 0x14))[i]` all give the index first. Read the member again each time (`if (a[i] == 0)
+  { a[i] = ...; f(a[i]); } return a[i];`): a local pointer to the slot gives other registers.
+- **A local pointer to the element gives the same order for a structure copy.** `T *e = &base[idx]; *e = *src;` matches
+  `0x0010C0B8`, where `base[idx] = *src` swaps `$v0`/`$v1`.
+- **Frame bigger than the code needs: an unused local array, not an `asm`.** `f32 unused[4];` gives the 16 bytes of locals the
+  game reserves in `UnkObj1EB958::Sum1EB958` (`0x001EB958`); an `asm("" : "=m"(sp))` that uses the array also gives the frame but
+  moves a load out of the delay slot of the first call.
+- **An inline member with an uncalled out-of-line copy (`0x00114C88`).** `FEMovSub198::Destroy114C88` is expanded in
+  `~FEMovScreen` and also stands alone at `0x00114C88`, with no caller and no pointer to it in the data. Compiled out of line it
+  matches at once; the class went to its own header with `#pragma interface` (`FEMovSub198.h`) and `FEScreens.cpp` starts with
+  `#pragma implementation "FEMovSub198.h"`, as for `GameCtx`.
+- **A wrapper that sets only `$a3` forwards three arguments.** `0x00240270` is `daddu $a3, $sp, $zero; jal`: it passes its own
+  three arguments through and the address of a local as the fourth, so the callee (`func_0023FCA0`) takes four parameters. Check
+  the callee's draft for the parameter count before declaring it `()`.

@@ -1,3 +1,4 @@
+#pragma implementation "FEMovSub198.h"
 #include "common/libc.h"
 #include "game/GL.h"
 #include "game/FEScreen.h"
@@ -607,17 +608,6 @@ int FEChooseScreen::VirtSlot5()
 }
 
 // 5. FEMovScreen
-inline void FEMovSub198::Destroy114C88()
-{
-    ActionMemFree191E40(mCam54);
-    PhysicsRelease1F3A70(mPhys5C);
-    for (int i = 0; i < 10; i++)
-    {
-        if (mArr64[i] != 0)
-            PhysicsRelease1F3A70(mArr64[i]);
-    }
-    MemFree1BD978(this);
-}
 
 FEMovScreen::FEMovScreen(FEOwner *owner, int a2, int a3, int a4)
     : FEScreen(0, 3, owner)

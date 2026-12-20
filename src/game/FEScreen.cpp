@@ -237,9 +237,8 @@ void FEScreen::Method16E930()
     }
 }
 
-#ifdef NON_MATCHING
-// 120 of 121 instructions match; at +0x0A0 GCC branches to the mtc1 delay nop (+0x0B0)
-// instead of directly to swc1 (+0x0B4).
+// The retail assembler puts the mtc1 delay nop before the label of the clamp's join, so the branch at +0x0A0 skips it
+// (verify.mtc1_pair_nops).
 void FEScreen::VirtSlot2(f32 dt)
 {
     f32 t = *(f32 *)&mField30 + dt;
@@ -293,4 +292,3 @@ void FEScreen::VirtSlot2(f32 dt)
         mMenu0C->Update(mField40, active, dt);
     }
 }
-#endif

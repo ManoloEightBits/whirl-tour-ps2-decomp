@@ -1180,3 +1180,28 @@ void QuatNormalize20C048(f32 *arg0)
         arg0[3] *= inv;
     }
 }
+
+struct Unk8_20F068 { int a, b; };
+struct UnkBlock20F068 { char pad00[0x40]; };
+// The table at +0x14 has room for 23 pointers before +0x70; the number of blocks is not known.
+struct UnkObj20F068
+{
+    void *mField00;                   // 0x00
+    char pad04[0x10];
+    UnkBlock20F068 *mSlots14[23];     // 0x14
+    UnkBlock20F068 mBlocks70[23];     // 0x70
+};
+void func_001F4148(void *, void *, void *); // 0x001F4148
+
+// 0x0020F068: returns block arg2 (0x40 bytes each from +0x70), recording it in the table at +0x14 and setting it up
+// with func_001F4148 the first time. The member arrays, read again each time, give the game's (this + 0x14) + i * 4.
+UnkBlock20F068 *func_0020F068(UnkObj20F068 *arg0, Unk8_20F068 *arg1, int arg2)
+{
+    if (arg0->mSlots14[arg2] == 0)
+    {
+        arg0->mSlots14[arg2] = &arg0->mBlocks70[arg2];
+        Unk8_20F068 copy = *arg1;
+        func_001F4148(arg0->mField00, &copy, arg0->mSlots14[arg2]);
+    }
+    return arg0->mSlots14[arg2];
+}

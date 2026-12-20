@@ -223,7 +223,9 @@ void IVP_OO_Watcher_Slot3_001D1F50(void *self, int *o)
 }
 
 #ifdef NON_MATCHING
-// 12/36 diffs: float constant register/store scheduling
+// 12/36 diffs: float constant register/store scheduling. The game stores in source order after loading every constant;
+// ours moves the 0x08 and 0x18 stores (the constants used twice) to the end. Tried (2026-12-20): 155 positions of those
+// two stores (best 9/36) and do { } while (0) around one or two stores (try_wraps.py --each 2).
 UnkObj1D1FA0 *func_001D1FA0(UnkObj1D1FA0 *arg0, int arg1, int arg2)
 {
     arg0->mVptr30 = data_002A9D28;

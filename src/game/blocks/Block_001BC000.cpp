@@ -1331,7 +1331,9 @@ void *func_001BD7D8(void *arg0, int arg1)
 }
 
 #ifdef NON_MATCHING
-// 0x001BD818: 5 of 13 words differ ($v0/$a1/$a2 reg swap)
+// 0x001BD818: 5 of 13 words differ: the game loads mField0C into $a1 and puts p in $a2 (as if they were the arguments of
+// func_001BD7D8); ours uses $v0 and $a1. Tried (2026-12-20): all 56 orders of the 0x14 and 0x20 stores, a size local,
+// an inline helper with the size as parameter, an int return value, and 7,700 permuter iterations.
 void HeapReset1BD818(Heap1BD870 *arg0)
 {
     UnkObj1BD7D8 *o = (UnkObj1BD7D8 *)arg0;

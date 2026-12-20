@@ -801,8 +801,8 @@ struct UnkVec19A2E8
     f32 x, y, z;
 };
 
-#ifdef NON_MATCHING
-// 0x0019A2E8: 1 of 34 words differ (+0x040 bc1f +3 vs +4).
+// 0x0019A2E8: out[i] = scale[i] * ((v[i].x + add) * v[i].y + v[i].z), clamped to 0..1. The bc1f at +0x040 skips the
+// mtc1 delay nop because the retail assembler puts it before the label (verify.mtc1_pair_nops).
 void func_0019A2E8(int count, UnkVec19A2E8 *v, f32 *scale, f32 *out, f32 add)
 {
     while (count-- != 0)
@@ -817,7 +817,6 @@ void func_0019A2E8(int count, UnkVec19A2E8 *v, f32 *scale, f32 *out, f32 add)
         v++;
     }
 }
-#endif
 
 extern f32 data_002A7158[];
 extern f32 data_002A7038[];
@@ -825,7 +824,8 @@ extern f32 data_002A7038[];
 void glBindTextureTarget(unsigned int target) __asm__("glBindTexture");
 
 // Draws the quad number `idx` of two tables of four vertices and texture coordinates each (0x30 bytes per quad).
-// NON_MATCHING 30/36: the registers that walk the two vertex tables differ ($s1/$s2 swapped); the table order, the
+// NON_MATCHING 6/36: the two table addresses get $v0/$v1 the other way round (the game puts data_002A7158 in $v1);
+// tried (2026-12-20): pointer arithmetic, 0x30-byte element types, both declaration orders, a shared index local. The table order, the
 // pointer increments and a one-argument glBindTexture (an asm-label view of it, since the game leaves $a1 alone) are right.
 #ifdef NON_MATCHING
 void DrawQuad19B0A8(int idx)

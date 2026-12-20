@@ -5,15 +5,15 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-20)
 
-- **`.text` matched:** 399,876 / 1,401,448 B (**28.533%**, relink SHA-1 match, 4,363 linked).
-  - Without runtime (`0x100000..0x228F2F`): 365,388 / 1,216,304 B (**30.041%**).
-  - Game (`0x100000..0x1C62CF`): 257,732 / 811,728 B (**31.751%**).
-  - Physics (`0x1C62D0..0x228F2F`): 107,656 / 404,576 B (**26.610%**).
-  - Runtime (`0x228F30..0x256267`): 34,488 / 185,144 B (**18.628%**).
-- **Functions (`verify.py`):** **4,485 / ~7,125 (62.947%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **446** `#ifdef NON_MATCHING` occurrences.
-- **Current `m2c_sweep.py` leftovers (2,404 unmatched functions, `report` of 2026-12-16, without the 19 of `config/sweep_skip.txt`):**
-  - `match` 0, `regs` 23 (2,448 B), `diff` 1,640 (336 @ 0.90–1.00, 684 @ 0.75–0.90, 519 @ 0.50–0.75), `cc-error` 192, `m2c-error` 20, `asm` 529.
+- **`.text` matched:** 401,296 / 1,401,448 B (**28.634%**, relink SHA-1 match, 4,372 linked).
+  - Without runtime (`0x100000..0x228F2F`): 366,780 / 1,216,304 B (**30.155%**).
+  - Game (`0x100000..0x1C62CF`): 258,536 / 811,728 B (**31.850%**).
+  - Physics (`0x1C62D0..0x228F2F`): 108,244 / 404,576 B (**26.755%**).
+  - Runtime (`0x228F30..0x256267`): 34,516 / 185,144 B (**18.643%**).
+- **Functions (`verify.py`):** **4,494 / ~7,125 (63.074%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **451** `#ifdef NON_MATCHING` occurrences.
+- **Current `m2c_sweep.py` leftovers (2,339 unmatched functions, `report` of 2026-12-20, without the 19 of `config/sweep_skip.txt`):**
+  - `match` 0, `regs` 6 (680 B), `diff` 1,593 (319 @ 0.90–1.00, 665 @ 0.75–0.90, 508 @ 0.50–0.75), `cc-error` 191, `m2c-error` 20, `asm` 529.
   - `m2c_ee.py` reads `sqrt.s`, `rsqrt.s`, `max.s`/`min.s` and structure copies since that day: 298 functions left `asm`, 78 of
     them (15,536 B) as `match`, `regs` or `diff` >= 0.90. The rest of `asm` is VU0, MMI, the kernel calls and the FPU accumulator
     (`madd.s`/`madda.s`/`mula.s`, 7 game functions).
@@ -36,7 +36,11 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 ## Next, in priority order
 
 1. **Quick wins from `m2c_sweep.py` (`regs` and `0.90–1.00` `diff` drafts).**
-   - The `match` drafts are all written (2026-12-16). Game has **10 `regs`** and **174 `diff` (0.90–1.00)**; Physics has **15** and **149**.
+   - The `match` drafts are all written (2026-12-16). Of the 14 `regs` of the 2026-12-16 report, 8 match since 2026-12-20; the
+     6 left are parked with notes of what was tried: `HeapReset1BD818` and `func_00151940` (5 register words each, 7,700 and
+     9,500 permuter iterations without a clean candidate), `DrawQuad19B0A8` (6), `func_001D1FA0` (store order, best 9/36),
+     `func_001C5CB8` (FP registers of three dot products) and `Matrix3TransposeCopy206868` (registers of a double loop).
+   - Game and Physics together have **319 `diff` (0.90–1.00)** left.
    - The 16 copies of `__tf6EnvObj`, `__tf8AI_Agent` and `__tf13AI_AttackType` that other source files emitted are
      written (2026-12-16) as `__tf<class>_<address>` in the block files.
    - Run `m2c_sweep.py report --region game --status regs` / `--status diff --top 40` and iterate with

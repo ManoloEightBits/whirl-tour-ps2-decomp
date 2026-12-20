@@ -393,8 +393,13 @@ void func_001EF0C0(void *arg0, f32 *arg1, f32 *arg2, f32 fparg0, f32 fparg1)
     *arg2 = c * x;
 }
 
-#ifdef NON_MATCHING
-// 0x001EF680: 2 of 74 diffs ($v0/$v1 swap at +0x060)
+// 0x001EF680: the two objects come from an array member at +0x70 of the object at +0x40; written as a member array,
+// GCC adds the index to the base (base first), as the game does.
+struct UnkTable1EF680
+{
+    char pad00[0x70];
+    char *mObjs70[2]; // 0x70
+};
 f32 func_00246FA0(f32); // 0x00246FA0
 f32 func_001EF680(void *arg0)
 {
@@ -403,7 +408,7 @@ f32 func_001EF680(void *arg0)
     f32 total = 0.0f;
     do
     {
-        char *obj = ((char **)(*(char **)((char *)arg0 + 0x40) + 0x70))[i];
+        char *obj = (*(UnkTable1EF680 **)((char *)arg0 + 0x40))->mObjs70[i];
         if (obj != 0)
         {
             if (*(signed char *)(s1 + 0xE) != 3)
@@ -423,7 +428,6 @@ f32 func_001EF680(void *arg0)
     } while (i < 2);
     return total;
 }
-#endif
 
 extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(int, void *);
 void func_001ED8F0(void *, void *); // 0x001ED8F0

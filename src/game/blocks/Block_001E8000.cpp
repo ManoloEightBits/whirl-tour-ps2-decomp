@@ -219,25 +219,14 @@ void func_001EB2F0(u8 *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-#ifdef NON_MATCHING
-// 0x001EB958: matches except the order of the lw/addiu pair before the first call; frame 0x40 needs a 16-byte local (asm placeholder)
+// 0x001EB958: the game's frame (0x40) has 16 bytes of locals that the code never touches: an unused local array
+// gives them. An asm("") that uses the array instead moves the lw of mField100 out of the delay slot.
 f32 UnkObj1EB958::Sum1EB958()
 {
-    char sp[0x10];
-    asm("" : "=m"(sp));
+    f32 unused[4];
     f32 a = func_001D8CA0(mField100, (char *)this + 0x50, (char *)this + 0x30);
     return a + func_001D8CA0(mField104, (char *)this + 0x60, (char *)this + 0x40);
 }
-#endif
-
-#ifdef NON_MATCHING
-// 8/20 diffs: stack frame 0x30 vs 0x40 (all logic instructions match)
-f32 func_001EB958(void *arg0)
-{
-    return func_001D8CA0(*(int *)((char *)arg0 + 0x100), (char *)arg0 + 0x50, (char *)arg0 + 0x30)
-         + func_001D8CA0(*(int *)((char *)arg0 + 0x104), (char *)arg0 + 0x60, (char *)arg0 + 0x40);
-}
-#endif
 
 extern "C" int printf(const char *, ...);
 
@@ -647,15 +636,6 @@ void func_001E9FC0(UnkObj1E9CF0 *arg0, int arg1, int arg2, f32 arg3)
 }
 
 f32 func_001D8CA0(int, void *, void *); // 0x001D8CA0
-
-#ifdef NON_MATCHING
-// 0x001EB958: 8 of 20 words differ (-0x40 vs -0x30 stack frame)
-f32 func_001EB958(char *arg0)
-{
-    f32 v = func_001D8CA0(*(int *)(arg0 + 0x100), arg0 + 0x50, arg0 + 0x30);
-    return v + func_001D8CA0(*(int *)(arg0 + 0x104), arg0 + 0x60, arg0 + 0x40);
-}
-#endif
 
 void func_001EA290(u8 *arg0, int arg1)
 {

@@ -48,11 +48,18 @@ int func_00244BF8(int, int, int, int, int);
 void func_0023B4A0() { sceSifExitCmd(); data_0027E248 = 0; }
 
 void Deci2Call(int, int *); // 0x00239D90
-int func_0023FCA0();           // 0x0023FCA0
+int func_0023FCA0(int, int, void *, int *); // 0x0023FCA0
 
-int func_00240290()
+int func_00240270(int arg0, int arg1, void *arg2)
 {
-    return func_0023FCA0();
+    int sp0;
+
+    return func_0023FCA0(arg0, arg1, arg2, &sp0);
+}
+
+int func_00240290(int arg0, int arg1, void *arg2, int *arg3)
+{
+    return func_0023FCA0(arg0, arg1, arg2, arg3);
 }
 
 int func_002402B0(int, int, int, int, int);              // 0x002402B0

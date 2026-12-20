@@ -503,10 +503,11 @@ void func_001CA690(u8 *arg0, int arg1, s16 arg2)
     *(int *)(arg0 + 0x14) = arg1;
 }
 
-#ifdef NON_MATCHING
-// 0x001CA988 (33/43 diffs), 0x001CAAB8 (43/71 diffs)
 struct UnkTime1CA988 { f32 a, b; };
 int func_0020AD18(void *, void *, f32); // 0x0020AD18
+
+#ifdef NON_MATCHING
+// 0x001CA988 (33/43 diffs)
 f32 func_001CA988(void *arg0, f32 fparg0)
 {
     char *v0 = *(char **)((char *)arg0 + 0x10);
@@ -516,7 +517,21 @@ f32 func_001CA988(void *arg0, f32 fparg0)
     *(int *)arg0 = func_0020AD18(v0 + 0x64, arg0, s0[4] + s0[2] * dt + fparg0);
     return (s0[4] - s0[5]) + (s0[2] - s0[3]) * dt;
 }
+#endif
 
+// 0x001CAA48: like func_001CA988 without the time terms; the game still copies the time at +0x104 twice to the stack
+// and never reads the copies.
+f32 func_001CAA48(void *arg0, f32 fparg0)
+{
+    char *v0 = *(char **)((char *)arg0 + 0x10);
+    f32 *s0 = (f32 *)(v0 + 0x44);
+    UnkTime1CA988 t = *(UnkTime1CA988 *)(*(char **)(v0 + 0x14) + 0x104);
+    UnkTime1CA988 t2 = t;
+    *(int *)arg0 = func_0020AD18(v0 + 0x64, arg0, s0[6] + fparg0);
+    return s0[5];
+}
+
+#ifdef NON_MATCHING
 void func_001CAAB8(f32 *arg0, f32 fparg0)
 {
     f32 a = fparg0 * 0.1f;

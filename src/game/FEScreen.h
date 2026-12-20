@@ -2,6 +2,7 @@
 #define GAME_FESCREEN_H
 
 #include "common/types.h"
+#include "game/FEMovSub198.h"
 
 // A line of text on screen (0x3C bytes): CreateTextObj198E48(font, ...) allocates one, the screens set
 // where it goes, its scale, colour and string, and draw it with DrawText19B758 between DrawBegin19A640
@@ -382,18 +383,6 @@ public:
     int mMode170;  // 0x170
 };
 
-struct FEMovSub198
-{
-    char pad00[0x54];
-    void *mCam54;      // 0x54
-    int pad58;         // 0x58
-    void *mPhys5C;     // 0x5C
-    int pad60;         // 0x60
-    void *mArr64[10];  // 0x64..0x8B
-
-    void Draw114178();           // 0x00114178
-    inline void Destroy114C88(); // 0x00114C88
-};
 
 class FEMovScreen : public FEScreen
 {

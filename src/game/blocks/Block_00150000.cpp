@@ -381,13 +381,12 @@ void UnkObj151900::Method151938()
 }
 
 #ifdef NON_MATCHING
-// 8 of 13 instructions differ
+// 5 of 13 words differ: the game adds base + idx * 0x50 into the base's register ($v0) and reloads mField06 into $v1;
+// ours puts the sum in the product's register. Tried (2026-12-20): 31 orders of idx/base/arr locals, base + off and
+// off + base, a 0x50-byte element type, element pointers, a local for the value, and 9,500 permuter iterations.
 void func_00151940(UnkObj151940 *arg0)
 {
-    unsigned short idx = arg0->mField06;
-    int base = arg0->mField08;
-    int *arr = arg0->mField0C;
-    arr[idx] = base + idx * 0x50;
+    arg0->mField0C[arg0->mField06] = arg0->mField06 * 0x50 + arg0->mField08;
     arg0->mField06++;
 }
 #endif

@@ -392,6 +392,9 @@ def source_key(source, flags):
 # reads $fN or its partner $fN^1. ps2eeas only checks $fN itself, so mtc1_pair_nops() writes the
 # nop for the partner case. In SLUS_204.89 this rule explains 246 of the 247 nops after mtc1 that
 # precede an instruction not reading $fN (the exceptions are in the runtime libraries).
+# When a label comes between the mtc1 and the reader (the join of a clamp: "li.s $f2,1.0 / $L6: / c.lt.s $f2,$f4"),
+# the retail assembler puts the nop before the label, so a branch to it skips the nop; ps2eeas puts it after.
+# Only when the instruction after the label reads $fN or its partner: an unconditional nop breaks 11 functions.
 MTC1_TARGET = re.compile(r'(?:mtc1\s+\$\w+,\s*|li\.s\s+)\$f(\d+)\b')
 FP_READS_ALL = re.compile(r'(?:c\.\w+\.s|s\.s|swc1|mfc1|(?:add|sub|mul|madd|msub)a\.s)$')
 
@@ -403,10 +406,21 @@ def fp_sources(line):
     return set(regs if FP_READS_ALL.match(mnemonic) else regs[1:])
 
 
+def pending_reader(lines, start, reg):
+    """Whether the first instruction from lines[start] on (past labels and directives) reads $f<reg> or its partner."""
+    for line in lines[start:]:
+        s = line.strip()
+        if not s or s.startswith('#') or s.endswith(':') or s.startswith('.'):
+            continue
+        return bool(fp_sources(s) & {reg, reg ^ 1})
+    return False
+
+
 def mtc1_pair_nops(text):
     """Add the nops the retail assembler puts between mtc1 and a reader of the partner register."""
     out, pending, noreorder = [], None, False
-    for line in text.splitlines(keepends=True):
+    lines = text.splitlines(keepends=True)
+    for i, line in enumerate(lines):
         s = line.strip()
         if not s or s.startswith('#'):
             out.append(line)
@@ -414,6 +428,8 @@ def mtc1_pair_nops(text):
         if s.startswith('.') or s.endswith(':'):
             if s.startswith('.set'):
                 noreorder = 'noreorder' in s or (noreorder and 'reorder' not in s)
+            elif s.endswith(':') and pending is not None and pending_reader(lines, i + 1, pending):
+                out.append('\tnop\t\t\t# mtc1 delay before a label (verify.mtc1_pair_nops)\n')
             pending = None
         elif pending is not None:
             reads = fp_sources(s)
