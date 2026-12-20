@@ -872,7 +872,7 @@ extern "C" int printf(const char *, ...);
 extern char data_002A5070[];
 extern char data_002A5078[];
 
-void func_001857A8(void *arg0Void)
+void PrintHexWords1857A8(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     for (int i = 0; i < *(int *)(arg0 + 8); i++)

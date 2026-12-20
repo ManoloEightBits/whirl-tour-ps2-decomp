@@ -153,7 +153,7 @@ struct UnkObj161EE8
     u32 mRunB8[1];           // 0xB8
 };
 
-struct UnkObj163840
+struct FlockDef161F38
 {
     char mName00[0x80];
     int mNumModels80;
@@ -181,7 +181,7 @@ struct UnkObj163918
     int *mField68;
     int mField6C;
     f32 mField70;
-    UnkObj163840 *mField74;
+    FlockDef161F38 *mField74;
     FESub08 *mField78;
 };
 
@@ -215,7 +215,7 @@ struct UnkObj1621F8
     int *mField68;
     int mField6C;
     f32 mField70;
-    UnkObj163840 *mField74;
+    FlockDef161F38 *mField74;
     FESub08 *mField78;
     char pad7C[0x10];
     int mField8C;
@@ -441,7 +441,9 @@ void func_00161EE8(UnkObj161EE8 *arg0)
     do { arg0->mField12 = 0; } while (0);
 }
 
-void func_00161F38(UnkParser *arg0, UnkObj163840 *arg1, char *arg2)
+// 0x00161F38: the parser of a "flock" block of the level scripts (token 2 of the loader's table at 0x0025DE30); the
+// fields of FlockDef161F38 are named after its keys.
+void ParseFlock161F38(UnkParser *arg0, FlockDef161F38 *arg1, char *arg2)
 {
     UnkString80 buf;
     f32 mindist;
@@ -498,11 +500,11 @@ void func_00161F38(UnkParser *arg0, UnkObj163840 *arg1, char *arg2)
     }
 }
 
-void func_00163918(UnkObj163918 *arg0, UnkObj163840 *arg1);
+void func_00163918(UnkObj163918 *arg0, FlockDef161F38 *arg1);
 
 #ifdef NON_MATCHING
 // 51/54 diffs: Vec3f lwc1/swc1 copy and register allocation
-UnkObj1621F8 *func_001621F8(UnkObj1621F8 *arg0, Vec3f *arg1, Vec3f *arg2, UnkObj163840 *arg3)
+UnkObj1621F8 *func_001621F8(UnkObj1621F8 *arg0, Vec3f *arg1, Vec3f *arg2, FlockDef161F38 *arg3)
 {
     arg0->mField08.x = arg1->x;
     arg0->mField08.y = arg1->y;
@@ -529,7 +531,7 @@ UnkObj1621F8 *func_001621F8(UnkObj1621F8 *arg0, Vec3f *arg1, Vec3f *arg2, UnkObj
 
 #ifdef NON_MATCHING
 // 44/66 diffs: Vec3f copy and new FESub08/register allocation
-UnkObj1621F8 *func_001622F8(UnkObj1621F8 *arg0, UnkArg1622F8 *arg1, UnkObj163840 *arg2)
+UnkObj1621F8 *func_001622F8(UnkObj1621F8 *arg0, UnkArg1622F8 *arg1, FlockDef161F38 *arg2)
 {
     Vec3f *d0 = &arg0->mField08;
     Vec3f *s0 = &arg1->mField44;
@@ -555,7 +557,7 @@ UnkObj1621F8 *func_001622F8(UnkObj1621F8 *arg0, UnkArg1622F8 *arg1, UnkObj163840
 }
 #endif
 
-void func_00163840(UnkObj163840 *arg0)
+void func_00163840(FlockDef161F38 *arg0)
 {
     arg0->mNumberD8 = 1;
     arg0->mAttractE4 = 0.05f;
@@ -582,7 +584,7 @@ void func_001638A8(UnkObj163918 *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-void func_00163918(UnkObj163918 *arg0, UnkObj163840 *arg1)
+void func_00163918(UnkObj163918 *arg0, FlockDef161F38 *arg1)
 {
     int n = arg1->mNumberD8;
     arg0->mField00 = n;

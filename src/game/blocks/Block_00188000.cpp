@@ -395,8 +395,9 @@ struct UnkObj18B200
     int mField56C;        // 0x56C
 };
 
-// 0x0018B200: still differs from the game.
-UnkObj18B200 *func_0018B200()
+// 0x0018B200: creates the memory card object: the "list.ico" icon, "icon.sys", eight saves "save00.dat".."save07.dat"
+// and the records file, with the icon data queued from "DATA:icons/list".
+UnkObj18B200 *CreateMemCard18B200()
 {
     char sp0[0x80];
     UnkObj18B200 *obj = (UnkObj18B200 *)func_001BD558(0x570, 4);

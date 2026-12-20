@@ -240,7 +240,7 @@ struct UnkObj1EA488
     int mStride40;   // 0x40
 };
 
-void func_001EA488(UnkObj1EA488 *arg0)
+void PrintBValsAndMatrix1EA488(UnkObj1EA488 *arg0)
 {
     printf("b_vals ");
     int i;
@@ -366,7 +366,7 @@ extern char data_002AA988[];
 extern char data_002AB140[];
 extern char data_002AAA48[];
 
-void func_001EB118(void *arg0Void)
+void PrintMatrixPair1EB118(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     printf(data_002AB110);

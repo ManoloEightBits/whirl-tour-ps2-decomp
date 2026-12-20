@@ -74,14 +74,14 @@ UnkObj220A08 *func_00220A08(UnkObj220A08 *self)
 
 // Allocates a float array of `n` entries (count at +0, data from +0x10) and clears it.
 
-void func_0022D010(int *, int);                       // 0x0022D010
+extern "C" void __rtti_user(int *, const char *);    // 0x0022D010
 extern int __tit23IVP_Listener_Set_Active1Z8IVP_Core;
 
-int *func_002215D8()
+extern "C" int *__tft23IVP_Listener_Set_Active1Z8IVP_Core_002215D8()
 {
     if (__tit23IVP_Listener_Set_Active1Z8IVP_Core == 0)
     {
-        func_0022D010(&__tit23IVP_Listener_Set_Active1Z8IVP_Core, (int)"t23IVP_Listener_Set_Active1Z8IVP_Core");
+        __rtti_user(&__tit23IVP_Listener_Set_Active1Z8IVP_Core, "t23IVP_Listener_Set_Active1Z8IVP_Core");
     }
     return &__tit23IVP_Listener_Set_Active1Z8IVP_Core;
 }
@@ -402,7 +402,7 @@ void IVP_Attacher_To_Cores_Buoyancy_Slot4_00220B68(UnkObj221400 *arg0, int arg1)
 
 extern "C" int printf(const char *, ...);
 
-void func_00223568(int cols, int rows, f32 **mat)
+void PrintMatrix223568(int cols, int rows, f32 **mat)
 {
     struct Col223568 { f32 pad[4]; f32 m[1]; };
     for (int r = 0; r < rows; r++)
@@ -491,7 +491,7 @@ static inline int Next221520(char *arg1, int *idx)
     return 0;
 }
 
-void func_00223210(char *arg0)
+void PrintVector223210(char *arg0)
 {
     for (int i = 0; i < *(int *)(arg0 + 0); i++)
     {
@@ -502,16 +502,16 @@ void func_00223210(char *arg0)
 
 extern int __tit21IVP_Attacher_To_Cores1Z23IVP_Controller_Buoyancy;
 extern "C" int *__tft23IVP_Listener_Set_Active1Z8IVP_Core();
-extern "C" void func_0022CFC8__FPiiii(int *, char *, int *, int);
+extern "C" void __rtti_class(int *, const char *, int *, int); // 0x0022CFC8
 extern char data_002ADC90[];
 extern int data_002ADCC8[];
 
-int *func_00220B10()
+extern "C" int *__tft21IVP_Attacher_To_Cores1Z23IVP_Controller_Buoyancy_00220B10()
 {
     if (__tit21IVP_Attacher_To_Cores1Z23IVP_Controller_Buoyancy == 0)
     {
         __tft23IVP_Listener_Set_Active1Z8IVP_Core();
-        func_0022CFC8__FPiiii(&__tit21IVP_Attacher_To_Cores1Z23IVP_Controller_Buoyancy, data_002ADC90, data_002ADCC8, 1);
+        __rtti_class(&__tit21IVP_Attacher_To_Cores1Z23IVP_Controller_Buoyancy, data_002ADC90, data_002ADCC8, 1);
     }
     return &__tit21IVP_Attacher_To_Cores1Z23IVP_Controller_Buoyancy;
 }

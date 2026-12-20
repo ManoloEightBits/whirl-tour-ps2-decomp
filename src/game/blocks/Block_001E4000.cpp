@@ -480,7 +480,7 @@ struct UnkObj1E6C38
 };
 
 // 44/262 diffs: $v0/$v1 in loop bound and mat*vec out/vec load order.
-void func_001E6C38(UnkObj1E6C38 *arg0)
+void PrintSolverState1E6C38(UnkObj1E6C38 *arg0)
 {
     printf("r_actives %d  ignored_nr %d\n", arg0->mActives44, arg0->mIgnored4C);
     if (arg0->mCount3C < arg0->mIgnored4C)
@@ -566,7 +566,7 @@ void func_001E8FB0(void *);
 
 void func_0020CAD0(const char *, ...);
 
-int func_001E5290(char *arg0, const char *arg1)
+int PrintMatrixAndDesired1E5290(char *arg0, const char *arg1)
 {
     int i;
     int j;

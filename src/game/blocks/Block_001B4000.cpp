@@ -741,7 +741,9 @@ void AssetBundleNew1B9380()
     }
 }
 
-void func_001BD9A8(int arg0)
+// 0x001BD9A8: makes arg0 the heap list MemAllocAligned1BD558 allocates from (data_0027B6CC), keeping the previous one in
+// data_0027B6C8 the first time; SelectHeap1BD9A8(0) puts the kept list back.
+void SelectHeap1BD9A8(int arg0)
 {
     if (arg0 == 0)
     {

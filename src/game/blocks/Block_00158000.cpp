@@ -598,13 +598,13 @@ void func_0015A728(char *arg0)
 
 extern "C" int FindFont1264A8__FPCc(const char *);
 extern "C" int CreateTextObj198E48__FPvPCcfff(int, const char *, f32, f32, f32);
-extern "C" int func_0018B200__Fv();
+extern "C" int CreateMemCard18B200__Fv();
 
 UnkObj158860 *func_001585F8(UnkObj158860 *arg0)
 {
     char *p = (char *)arg0;
     *(int *)(p + 0) = CreateTextObj198E48__FPvPCcfff(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
-    int v = func_0018B200__Fv();
+    int v = CreateMemCard18B200__Fv();
     *(f32 *)(p + 0x38) = 0.0f;
     *(int *)(p + 8) = 0;
     *(int *)(p + 0x10) = 0;

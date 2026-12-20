@@ -640,7 +640,7 @@ struct UnkObj20E458
     UnkElem20E458 *mArr0C; // 0x0C
 };
 
-void func_0020E458(UnkObj20E458 *arg0)
+void PrintHashTable20E458(UnkObj20E458 *arg0)
 {
     printf("%i:", arg0->mCount00);
     for (int i = 0; i < arg0->mCount00; i++)

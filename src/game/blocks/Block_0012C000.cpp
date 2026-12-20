@@ -968,7 +968,7 @@ int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
 }
 #endif
 
-void func_001BD9A8(int); // 0x001BD9A8
+void SelectHeap1BD9A8(int); // 0x001BD9A8
 void *func_001BD558(int, int); // 0x001BD558
 int func_001BEB60(int); // 0x001BEB60
 void func_001BDEB0(int, int, void *, int); // 0x001BDEB0
@@ -986,7 +986,7 @@ struct UnkObj12CBD8
 void *func_0012CBD8(UnkObj12CBD8 *arg0, int arg1, int arg2, const void *arg3, int arg4)
 {
     void *sp0;
-    func_001BD9A8(arg0->mField94);
+    SelectHeap1BD9A8(arg0->mField94);
     arg0->mCount00++;
     arg0->mSize04 += arg4;
     sp0 = func_001BD558(arg4, 6);
@@ -1000,7 +1000,7 @@ void *func_0012CBD8(UnkObj12CBD8 *arg0, int arg1, int arg2, const void *arg3, in
         }
         func_001BDEB0(base[arg1], arg2, &sp0, 4);
     }
-    func_001BD9A8(0);
+    SelectHeap1BD9A8(0);
     return sp0;
 }
 #endif

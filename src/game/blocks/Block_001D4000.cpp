@@ -84,7 +84,7 @@ struct UnkVptr04 { int pad00; void *mVptr; };
 
 extern "C" void __tf9IVP_VHash();
 
-extern "C" void func_0022CFF0__FPiii(int *, char *, void *);
+extern "C" void __rtti_si(int *, const char *, void *); // 0x0022CFF0
 
 extern char __ti9IVP_VHash;
 
@@ -117,7 +117,7 @@ extern "C" int *__tft9IVP_U_Set1Z16IVP_Mindist_Base()
     if (__tit9IVP_U_Set1Z16IVP_Mindist_Base == 0)
     {
         __tf9IVP_VHash();
-        func_0022CFF0__FPiii(&__tit9IVP_U_Set1Z16IVP_Mindist_Base, data_002AA0C0, &__ti9IVP_VHash);
+        __rtti_si(&__tit9IVP_U_Set1Z16IVP_Mindist_Base, data_002AA0C0, &__ti9IVP_VHash);
     }
     return &__tit9IVP_U_Set1Z16IVP_Mindist_Base;
 }
@@ -129,9 +129,9 @@ extern "C" int *__tft16IVP_U_Set_Active1Z16IVP_Mindist_Base()
         if (__tit9IVP_U_Set1Z16IVP_Mindist_Base == 0)
         {
             __tf9IVP_VHash();
-            func_0022CFF0__FPiii(&__tit9IVP_U_Set1Z16IVP_Mindist_Base, data_002AA0C0, &__ti9IVP_VHash);
+            __rtti_si(&__tit9IVP_U_Set1Z16IVP_Mindist_Base, data_002AA0C0, &__ti9IVP_VHash);
         }
-        func_0022CFF0__FPiii(&__tit16IVP_U_Set_Active1Z16IVP_Mindist_Base, data_002AA0E0, &__tit9IVP_U_Set1Z16IVP_Mindist_Base);
+        __rtti_si(&__tit16IVP_U_Set_Active1Z16IVP_Mindist_Base, data_002AA0E0, &__tit9IVP_U_Set1Z16IVP_Mindist_Base);
     }
     return &__tit16IVP_U_Set_Active1Z16IVP_Mindist_Base;
 }
@@ -141,7 +141,7 @@ extern "C" int *__tft9IVP_U_Set1Z15IVP_Real_Object()
     if (__tit9IVP_U_Set1Z15IVP_Real_Object == 0)
     {
         __tf9IVP_VHash();
-        func_0022CFF0__FPiii(&__tit9IVP_U_Set1Z15IVP_Real_Object, data_002AA190, &__ti9IVP_VHash);
+        __rtti_si(&__tit9IVP_U_Set1Z15IVP_Real_Object, data_002AA190, &__ti9IVP_VHash);
     }
     return &__tit9IVP_U_Set1Z15IVP_Real_Object;
 }
@@ -151,7 +151,7 @@ extern "C" int *__tft16IVP_U_Set_Active1Z15IVP_Real_Object()
     if (__tit16IVP_U_Set_Active1Z15IVP_Real_Object == 0)
     {
         __tft9IVP_U_Set1Z15IVP_Real_Object();
-        func_0022CFF0__FPiii(&__tit16IVP_U_Set_Active1Z15IVP_Real_Object, data_002AA108, &__tit9IVP_U_Set1Z15IVP_Real_Object);
+        __rtti_si(&__tit16IVP_U_Set_Active1Z15IVP_Real_Object, data_002AA108, &__tit9IVP_U_Set1Z15IVP_Real_Object);
     }
     return &__tit16IVP_U_Set_Active1Z15IVP_Real_Object;
 }
@@ -161,7 +161,7 @@ extern "C" int *__tft9IVP_U_Set1Z8IVP_Core()
     if (__tit9IVP_U_Set1Z8IVP_Core == 0)
     {
         __tf9IVP_VHash();
-        func_0022CFF0__FPiii(&__tit9IVP_U_Set1Z8IVP_Core, data_002AA1B0, &__ti9IVP_VHash);
+        __rtti_si(&__tit9IVP_U_Set1Z8IVP_Core, data_002AA1B0, &__ti9IVP_VHash);
     }
     return &__tit9IVP_U_Set1Z8IVP_Core;
 }
@@ -171,7 +171,7 @@ extern "C" int *__tft16IVP_U_Set_Active1Z8IVP_Core()
     if (__tit16IVP_U_Set_Active1Z8IVP_Core == 0)
     {
         __tft9IVP_U_Set1Z8IVP_Core();
-        func_0022CFF0__FPiii(&__tit16IVP_U_Set_Active1Z8IVP_Core, data_002AA130, &__tit9IVP_U_Set1Z8IVP_Core);
+        __rtti_si(&__tit16IVP_U_Set_Active1Z8IVP_Core, data_002AA130, &__tit9IVP_U_Set1Z8IVP_Core);
     }
     return &__tit16IVP_U_Set_Active1Z8IVP_Core;
 }

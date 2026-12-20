@@ -19,7 +19,7 @@ IVP_Mindist_Base::~IVP_Mindist_Base()
 #include "game/IVP_Synapse.h"
 extern "C" int printf(const char *, ...);
 
-void func_001CAD08(IVP_Mindist_Base *arg0)
+void PrintSynapses1CAD08(IVP_Mindist_Base *arg0)
 {
     printf("syn0: ");
     IVP_Synapse_Real *syn = (IVP_Synapse_Real *)((char *)arg0 + 0x18);

@@ -26,7 +26,7 @@
 //   0x0015DD70  ParseBoss15DD70         "/boss"         UnkBossParams    (AI_Boss.h)
 //   0x001613C0  ParseBossMovement1613C0 "/bossmovement" (movement, rays)
 //   0x00161AE8  ParseAiSound161AE8      "/aisound"
-//   0x00161F38  ParseFlock161F38        "/flock"
+//   0x00161F38  ParseFlock161F38        "/flock"        FlockDef161F38   (matched, blocks/Block_00160000.cpp)
 //   0x00167188  ParseLightning167188    "/lightning"
 //   0x001844B0  ParseLevelSettings1844B0 "/levelsettings" (a method: its object is arg0)
 //   0x00184668  ParseTrackList184668    "/tracklist"
@@ -52,22 +52,6 @@ struct UnkAiSoundDef161AE8
     f32 mRadiusVoice00;   // 0x00 "radiusvoice"
     f32 mRadiusEffect04;  // 0x04 "radiuseffect"
     f32 mFunProbability08; // 0x08 "funprobability"
-};
-
-// "flock" block, "behaviour" values read by 0x00161F38 (the offsets are those of the flock object).
-struct UnkFlockDef161F38
-{
-    char field_0x00[0xD4];
-    f32 mAnimDelta0D4;    // 0x0D4 "animdelta"
-    char field_0x0D8[0x8];
-    f32 mBoxPushE0;       // 0x0E0 "boxpush"
-    f32 mAttractE4;       // 0x0E4 "attract"
-    f32 mVelAttractE8;    // 0x0E8 "velattract"
-    char field_0x0EC[0x4];
-    f32 mRepelF0;         // 0x0F0 "repel"
-    f32 mMaxVelF4;        // 0x0F4 "maxvel"
-    f32 mMaxYVelF8;       // 0x0F8 "maxyvel"
-    f32 mRandomFC;        // 0x0FC "random"
 };
 
 // "lightning" block, "properties" read by 0x00167188.
@@ -118,7 +102,6 @@ void ParseEffects143898(UnkParser *p, UnkEffectDef143898 *out, char *name);     
 void ParseSoundDef143AB8(UnkParser *p, UnkSoundDef143AB8 *out, char *name);     // 0x00143AB8
 void ParseBoss15DD70(UnkParser *p, UnkBossParams *out, char *name);             // 0x0015DD70
 void ParseAiSound161AE8(UnkParser *p, UnkAiSoundDef161AE8 *out, char *name);    // 0x00161AE8
-void ParseFlock161F38(UnkParser *p, UnkFlockDef161F38 *out, char *name);        // 0x00161F38
 void ParseLightning167188(UnkParser *p, UnkLightningDef167188 *out, char *name); // 0x00167188
 void ParseAreaFountain1945A8(UnkParser *p, UnkAreaFountainDef1945A8 *out, char *name); // 0x001945A8
 

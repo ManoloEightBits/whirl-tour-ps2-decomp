@@ -147,11 +147,18 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
      `fmodf`, the `libscf.c` clock helpers, libmpeg helpers and the vector and matrix functions of both maths libraries.
      The binary carries the marks of the SDK 2.3 libraries (`PsIIlibkernl2300`, `libcdvd`, `libmpeg`, `libpad`, `libmc`...), so SDK
      names are the right ones for that code when a function can be told apart. List what is left with `name_evidence.py`.
-   - Next: `0x0020A0E8` (171 callers in physics, thin `free()` wrapper), remaining helpers in
-     `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers, block
-     `0x00244000`, ~900 address-named wrappers/accessors, trick-score functions (`0x001255C8..0x001258F8`),
-     level-loader parsers (`0x00127848..0x0012BBB0`), `ParseLightningEmitter167FB8`, `func_00141A18`, `func_001425E0`,
-     `func_001B92F8`, `func_00151D70`, `Method1BD8B8`, `func_001CA900`/`0x001CA960`.
+   - Sweep of 2026-12-20: the 8 TU copies of the `__tf` of IVP templates (`IVP_U_Set<...>`, `IVP_U_Set_Active<...>`,
+     `IVP_Listener_Set_Active<IVP_Core>`, `IVP_Attacher_To_Cores<IVP_Controller_Buoyancy>`) as `__tf<type>_<address>`, calling
+     `__rtti_si`/`__rtti_class`/`__rtti_user` by name; the debug printers named after their formats (`PrintVector223210`,
+     `PrintMatrix223568`, `PrintHashTable20E458`, `PrintHexWords1857A8`, `PrintSynapses1CAD08`, `PrintMatrixAndDesired1E5290`,
+     `PrintSolverState1E6C38`, `PrintBValsAndMatrix1EA488`, `PrintMatrixPair1EB118`); `ParseFlock161F38` and `FlockDef161F38`
+     (token 2 = "flock" of the loader's table at `0x0025DE30`); `CreateMemCard18B200` (`icon.sys`, `save00.dat`..);
+     `SelectHeap1BD9A8` (45 callers).
+   - Next: remaining helpers in `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers,
+     block `0x00244000`, the 8 address-named functions left among the level-loader parsers (`0x00127848..0x0012BBB0`), the
+     most-called helpers without a name (`name_evidence.py callers`: `func_001BEB60` 43 callers, `func_001262E0` 34,
+     `func_001F3F30` 30, `func_00126620` 29), ~900 address-named wrappers/accessors. `name_evidence.py strings` also lists
+     pointers into the middle of another string ("catapulted away (d)", "fer (d)"): those are not evidence.
 2. **Keyword parsers (`tools/analysis/keyword_fields.py`):**
    - Applied: `UnkVehicleParams`, `UnkPedParams`, `UnkScooterParams1C0` (66 fields), `UnkTrickScores`,
      `UnkTrickDef`, `ScriptParams.h`, `ParseAftermatch13AF38`.

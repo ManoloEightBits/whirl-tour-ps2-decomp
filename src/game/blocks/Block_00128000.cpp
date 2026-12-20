@@ -962,7 +962,7 @@ int ActionDesc_ParseXML(ActionDesc *, const char *, UnkParser *); // 0x00181D50
 struct UnkObjDef;
 void ParseObjDef126760(UnkObjDef *, char *, UnkParser *); // 0x00126760
 void *MemAllocAligned1BD558(int, int);             // 0x001BD558
-void func_001BD9A8(int);                           // 0x001BD9A8
+void SelectHeap1BD9A8(int);                           // 0x001BD9A8
 void func_001BDEB0(int, int, void *, int);         // 0x001BDEB0
 int func_001BEB60(int);                            // 0x001BEB60
 
@@ -990,7 +990,7 @@ void func_0012B9C8(char *arg0, UnkParser *arg1)
         {
             ParseObjDef126760((UnkObjDef *)sp80, name, arg1);
             int crc = HashStringCRC32(name);
-            func_001BD9A8(*(int *)(arg0 + 0x94));
+            SelectHeap1BD9A8(*(int *)(arg0 + 0x94));
             *(int *)(arg0 + 0) += 1;
             *(int *)(arg0 + 4) += 0x118;
             sp4C0 = MemAllocAligned1BD558(0x118, 6);
@@ -1003,14 +1003,14 @@ void func_0012B9C8(char *arg0, UnkParser *arg1)
                 }
                 func_001BDEB0(*(int *)(arg0 + 8), crc, &sp4C0, 4);
             }
-            func_001BD9A8(0);
+            SelectHeap1BD9A8(0);
             break;
         }
         case 19:
             if (ActionDesc_ParseXML((ActionDesc *)sp1A0, name, arg1) != 0)
             {
                 int crc = HashStringCRC32(name);
-                func_001BD9A8(*(int *)(arg0 + 0x94));
+                SelectHeap1BD9A8(*(int *)(arg0 + 0x94));
                 *(int *)(arg0 + 0) += 1;
                 *(int *)(arg0 + 4) += 0x314;
                 sp4C4 = MemAllocAligned1BD558(0x314, 6);
@@ -1023,7 +1023,7 @@ void func_0012B9C8(char *arg0, UnkParser *arg1)
                     }
                     func_001BDEB0(*(int *)(arg0 + 0x68), crc, &sp4C4, 4);
                 }
-                func_001BD9A8(0);
+                SelectHeap1BD9A8(0);
             }
             break;
         default:
