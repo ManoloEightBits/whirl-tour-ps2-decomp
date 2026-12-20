@@ -61,8 +61,6 @@ int realloc(int a, int b) { return realloc_r(_impure_ptr, a, b); }
 
 int func_00230CD0() { return func_00236FD8(); }
 
-#ifdef NON_MATCHING
-// 0x00230E68: 11 of 23 words differ
 int sbrk_r(int *arg0, int arg1)
 {
     int temp_v0;
@@ -78,7 +76,6 @@ int sbrk_r(int *arg0, int arg1)
     }
     return temp_v0;
 }
-#endif
 
 int raise(int a) { return raise_r(_impure_ptr, a); }
 
@@ -88,8 +85,6 @@ int init_signal() { return init_signal_r(_impure_ptr); }
 
 int func_002311F0(int a) { return DispatchSignal_r(_impure_ptr, a); }
 
-#ifdef NON_MATCHING
-// 0x00231218: 9 of 23 words differ
 int kill_r(int *arg0, int arg1, int arg2)
 {
     int temp_v0;
@@ -105,7 +100,6 @@ int kill_r(int *arg0, int arg1, int arg2)
     }
     return temp_v0;
 }
-#endif
 
 int getpid_r() { return getpid(); }
 
@@ -167,40 +161,6 @@ int strtod(int a, int b) { return strtod_r(_impure_ptr, a, b); }
 int strtof(int a, int b) { return __truncdfsf2(strtod(a, b)); }
 
 int func_00233090(int a, int b) { return strtok_r(a, b, (int)_impure_ptr + 0x5C); }
-
-#ifndef NON_MATCHING
-int sbrk_r(int * arg0, int arg1)
-{
-    int temp_v0;
-
-    data_002B1018 = 0;
-    temp_v0 = sbrk(arg1);
-    if (temp_v0 == 0xFFFFFFFF)
-    {
-        if (data_002B1018 != 0)
-        {
-            *arg0 = data_002B1018;
-        }
-    }
-    return temp_v0;
-}
-
-int kill_r(int * arg0, int arg1, int arg2)
-{
-    int temp_v0;
-
-    data_002B1018 = 0;
-    temp_v0 = kill_self(arg1, arg2);
-    if (temp_v0 == -1)
-    {
-        if (data_002B1018 != 0)
-        {
-            *arg0 = data_002B1018;
-        }
-    }
-    return temp_v0;
-}
-#endif
 
 int func_00237690(int, int *); // 0x00237690
 

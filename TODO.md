@@ -3,14 +3,14 @@
 What to do next. Current progress lives in `README.md` (`tools/progress.py --write`), per-block
 coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and `git log`.
 
-## Snapshot (2026-12-16)
+## Snapshot (2026-12-20)
 
-- **`.text` matched:** 394,360 / 1,401,448 B (**28.139%**, relink SHA-1 match, 4,325 linked).
-  - Without runtime (`0x100000..0x228F2F`): 360,208 / 1,216,304 B (**29.615%**).
-  - Game (`0x100000..0x1C62CF`): 255,380 / 811,728 B (**31.461%**).
-  - Physics (`0x1C62D0..0x228F2F`): 104,828 / 404,576 B (**25.911%**).
-  - Runtime (`0x228F30..0x256267`): 34,152 / 185,144 B (**18.446%**).
-- **Functions (`verify.py`):** **4,447 / ~7,125 (62.414%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **`.text` matched:** 397,068 / 1,401,448 B (**28.333%**, relink SHA-1 match, 4,336 linked).
+  - Without runtime (`0x100000..0x228F2F`): 362,636 / 1,216,304 B (**29.815%**).
+  - Game (`0x100000..0x1C62CF`): 256,444 / 811,728 B (**31.592%**).
+  - Physics (`0x1C62D0..0x228F2F`): 106,192 / 404,576 B (**26.248%**).
+  - Runtime (`0x228F30..0x256267`): 34,432 / 185,144 B (**18.597%**).
+- **Functions (`verify.py`):** **4,458 / ~7,125 (62.568%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*.cpp` files in `src/game/`; **446** `#ifdef NON_MATCHING` occurrences.
 - **Current `m2c_sweep.py` leftovers (2,404 unmatched functions, `report` of 2026-12-16, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 23 (2,448 B), `diff` 1,640 (336 @ 0.90–1.00, 684 @ 0.75–0.90, 519 @ 0.50–0.75), `cc-error` 192, `m2c-error` 20, `asm` 529.
@@ -70,8 +70,8 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
    - **All files compile with `-D NON_MATCHING` (2026-12-16).** The 19 that did not were fixed (duplicate fallback definitions now under
      `#ifndef NON_MATCHING`, forward declarations, return types, a doubled `{`); `check_nonmatching_build.py` lists any that break again,
      so the batch tools (`try_wraps.py`, `rank_nonmatching.py`) can now see every parked function.
-   - **Parked functions that came close (2026-12-16):** `0x00174348` (2), `0x00130AD0` (3: GCC keeps the zero of the division check in a
-     register outside the loop), `0x001AFC18` (3: the `nop` that aligns the end of the function), `0x002106D8` (6), `0x001461E0` (7),
+   - **Parked functions that came close (2026-12-16):** `0x00130AD0` (3: GCC keeps the zero of the division check in a
+     register outside the loop), `0x002106D8` (6), `0x001461E0` (7),
      `glRotatef` (7). The last three need `try_wraps.py --each 2 --keep --only NAME` to get the body.
 
 5. **AI vtables (`AI_Agent` and subclasses).**

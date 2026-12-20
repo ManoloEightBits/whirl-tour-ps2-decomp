@@ -883,7 +883,6 @@ void func_00173950(Scooter *arg0, int arg1)
 void func_001F3F30(int, void *, void *);
 extern "C" float sqrtf(float);
 
-#ifdef NON_MATCHING
 void func_00174348(Scooter *arg0)
 {
     Vec3f sp0;
@@ -896,7 +895,7 @@ void func_00174348(Scooter *arg0)
     p78->z = sp0.z;
     char *s = *(char **)(arg0->mField1CC + 0x24);
     f32 vx = *(f32 *)(s + 0xB0);
-    *(f32 *)((char *)arg0 + 0x84) = vx;
+    do { *(f32 *)((char *)arg0 + 0x84) = vx; } while (0);
     f32 vy = *(f32 *)(s + 0xB4);
     do { *(f32 *)((char *)arg0 + 0x88) = vy; } while (0);
     f32 vz = *(f32 *)(s + 0xB8);
@@ -913,7 +912,6 @@ void func_00174348(Scooter *arg0)
     sp20.z = dz;
     arg0->mField94 = sqrtf(dx * dx + dy * dy + dz * dz);
 }
-#endif
 
 void Vec3Normalize1B50D8(Vec3f *);
 extern "C" f32 func_001B1850__Fv(f32);
@@ -976,7 +974,7 @@ void func_00177050(char *arg0, char *arg1)
     *(int *)(arg0 + 0x4) &= ~0x38000000;
     do {
         *(int *)(*(char **)(arg1 + 0x1CC) + 0x4) &= ~7;
-        *(int *)(arg0 + 0x4) = 0;
+        do { *(int *)(arg0 + 0x4) = 0; } while (0);
         *(int *)(arg1 + 0x18) &= ~0x100;
     } while (0);
     func_0011A3E0(*(void **)(arg1 + 0x1A0), 0x11101);
@@ -989,7 +987,7 @@ void func_00177050(char *arg0, char *arg1)
         {
             do
             {
-                dir = (f510 < target) ? 1 : -1;
+                do { dir = (f510 < target) ? 1 : -1; } while (0);
                 *(int *)(*(char **)(arg1 + 0x500) + 0x298) += 1;
                 f32 cur = *(f32 *)(arg1 + 0x510);
                 f510 = cur + (((target - cur) >= 0.0f) ? 3.1415927f : -3.1415927f);
@@ -1032,7 +1030,7 @@ void func_00174630(char *arg0, f32 fparg0)
     *(f32 *)(arg0 + 0x120) += t * (*(f32 *)(arg0 + 0xD4) - *(f32 *)(arg0 + 0x120));
     *(f32 *)(arg0 + 0x124) += t * (*(f32 *)(arg0 + 0xD8) - *(f32 *)(arg0 + 0x124));
     *(f32 *)(arg0 + 0x128) += t * (*(f32 *)(arg0 + 0xDC) - *(f32 *)(arg0 + 0x128));
-    Vec3Normalize1B50D8((Vec3f *)(arg0 + 0x120));
+    do { Vec3Normalize1B50D8((Vec3f *)(arg0 + 0x120)); } while (0);
     int mode = **(int **)(arg0 + 0x208);
     if (mode == 7 || mode == 11)
         Mat4x4RotX1B40A0__FP7Mat4x4ff(&sp40, 0.0f);
@@ -1097,13 +1095,13 @@ int func_001756B8(char *arg0)
                                 {
                                     int ok = 0;
                                     if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
-                                        ok = 1;
+                                        do { ok = 1; } while (0);
                                     if (!ok)
                                         continue;
                                 }
                                 if (func_001850D0(*(void **)(arg0 + 0x20C), GetTrickSeq1258F8(i)) != 0)
                                 {
-                                    found = *p;
+                                    do { found = *p; } while (0);
                                     if (p4fc != 0)
                                         *p4fc = GetTrickSequenceLastStep125910(i);
                                     break;
@@ -1196,7 +1194,7 @@ void func_00174198(Scooter *arg0, void *arg1Void)
         match = 1;
         break;
     case 1:
-        match = (arg0->mState208->mState00 == 0xA);
+        do { match = (arg0->mState208->mState00 == 0xA); } while (0);
         break;
     case 2:
         match = (arg0->mState208->mState00 == 7);

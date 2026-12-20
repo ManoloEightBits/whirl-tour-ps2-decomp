@@ -198,7 +198,7 @@ void func_0013C000(void *arg0Void)
     if (arg0->mField44 != 0)
         func_00187EE8(arg0->mField44, 3);
     if (arg0->mSlider48 != 0)
-        _$_8FESlider(arg0->mSlider48, 3);
+        do { _$_8FESlider(arg0->mSlider48, 3); } while (0);
     if (arg0->mSlider4C != 0)
         _$_8FESlider(arg0->mSlider4C, 3);
     if (arg0->mCount74 != 0)
@@ -291,13 +291,13 @@ void *func_0013FA80(char *arg0)
             {
                 int cb = *(int *)item;
                 if (cb != 0)
-                    func_00126620(cb, (int)arg0, (int)&data_0013FEB8, (int)cur);
+                    do { func_00126620(cb, (int)arg0, (int)&data_0013FEB8, (int)cur); } while (0);
             }
             else
             {
                 if (cur != 0)
                     func_001190B8((UnkObj1190B8 *)cur, 3);
-                (*(void ***)(arg0 + 8))[i] = 0;
+                do { (*(void ***)(arg0 + 8))[i] = 0; } while (0);
             }
         }
         else

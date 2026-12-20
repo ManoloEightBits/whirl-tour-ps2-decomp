@@ -164,12 +164,12 @@ int func_0023E250(int arg0)
     int v = func_0023DB08(arg0, 9);
     if (v < 0)
     {
-        WaitSema(data_0027E2D8);
+        do { WaitSema(data_0027E2D8); } while (0);
         n->mField04 = 0;
     }
     else
     {
-        WaitSema(data_0027E2D8);
+        do { WaitSema(data_0027E2D8); } while (0);
         n->mField00 = v;
         v = n - data_002B7A80;
     }

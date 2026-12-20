@@ -87,7 +87,7 @@ void IVP_SurfaceManager_Polygon::Slot3(IVP_Surface_Vec *v, f32 *out0, f32 *out1)
     f32 dz = poly->mVec00.z - v->z;
     f32 dist = sqrtf(dx * dx + dy * dy + dz * dz);
     *out0 = poly->mField18 + dist;
-    *out1 = ((f32)mPoly04->mField1C * (mPoly04->mField18 * 0.004f)) + dist;
+    do { *out1 = ((f32)mPoly04->mField1C * (mPoly04->mField18 * 0.004f)) + dist; } while (0);
 }
 
 // 49/53 diffs: extra arg before arg3 / f20 float arg passed to func_001FEC08
@@ -98,7 +98,7 @@ void IVP_SurfaceManager_Polygon::Slot5(IVP_Surface_Vec *v, void *arg2, int arg3,
     f32 vy = v->y;
     f32 vz = v->z;
     sp.z0 = 0;
-    sp.z1 = 0;
+    do { sp.z1 = 0; } while (0);
     sp.minx = vx - r;
     sp.miny = vy - r;
     sp.minz = vz - r;

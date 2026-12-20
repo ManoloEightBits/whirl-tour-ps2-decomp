@@ -77,7 +77,7 @@ void func_0010B048(char *arg0)
     *(int *)(arg0 + 0xAC) = 0;
     *(u8 *)(arg0 + 0xC8) = 0xFF;
     *(int *)(arg0 + 0xA0) = 0xA;
-    *(int *)(arg0 + 0x20) = 0x2000;
+    do { *(int *)(arg0 + 0x20) = 0x2000; } while (0);
     func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4), 0xFF);
     u8 c8 = *(u8 *)(arg0 + 0xC8);
     arg0[0xC9] = c8;

@@ -519,7 +519,7 @@ void func_001B6830(Pose1B6830 *arg0, Mat4x4f *arg1)
         if (parent == 0xFF)
             Mat4x4Copy1B3900(&arg1[i], &sp0);
         else
-            Mat4x4Mul1B3EC8(&arg1[i], &sp0, &arg1[parent]);
+            do { Mat4x4Mul1B3EC8(&arg1[i], &sp0, &arg1[parent]); } while (0);
     }
     for (int i = 0; i < (int)arg0->mCount02; i++)
     {
@@ -846,7 +846,7 @@ void func_001B6D30(Skeleton1B7058 *arg0, Mat4x4f *arg1, Mat4x4f *arg2)
         SkelJoint1B6D30 *j = (SkelJoint1B6D30 *)((u8 *)arg0 + 0x10);
         do
         {
-            Mat4x4FromQuat1B3BE8(&sp0, j, pos);
+            do { Mat4x4FromQuat1B3BE8(&sp0, j, pos); } while (0);
             u8 p = j->mParent1C;
             if (p != 0xFF)
             {
@@ -941,7 +941,7 @@ extern "C" void QuatSlerp1B4390__Fiii(f32 *, f32 *, f32 *, f32);
 // 0x001B6AD8: still differs from the game.
 void func_001B6AD8(UnkArr1B6AD8 *dst, UnkArr1B6AD8 *a, UnkArr1B6AD8 *b, f32 t)
 {
-    dst->mField0C = b->mField0C;
+    do { dst->mField0C = b->mField0C; } while (0);
     for (int i = 0; i < a->mCount; i++)
     {
         QuatAlignHemisphere1B4E18(b->mElems[i].q, a->mElems[i].q);
@@ -1081,7 +1081,7 @@ void func_001B4A50(Vec4f *arg0, f32 arg1, f32 arg2, f32 arg3)
     f32 cysx = cy * sx;
     f32 sz_cycx = sz * cycx;
     f32 cz_cycx = cz * cycx;
-    arg0->z = cz * cysx - sz_cycx;
+    do { arg0->z = cz * cysx - sz_cycx; } while (0);
     arg0->w = cz_cycx + sz * sysx;
     arg0->x = sz_cycx - cz * sysx;
     arg0->y = cz_cycx + sz * cysx;

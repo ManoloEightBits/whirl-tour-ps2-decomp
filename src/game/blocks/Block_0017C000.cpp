@@ -30,10 +30,10 @@ void func_0017F578(UnkObj17F578 *arg0)
         int s1 = 0;
         while (__builtin_fabsf(target - arg0->mField510) >= 2.6179938f)
         {
-            s1 = -1;
+            do { s1 = -1; } while (0);
             if (arg0->mField510 < target)
             {
-                s1 = 1;
+                do { s1 = 1; } while (0);
             }
             arg0->mField500->mField298++;
             if (target - arg0->mField510 >= 0.0f)
@@ -91,7 +91,7 @@ void func_0017FBF8(void *arg0Void, void *arg1Void)
     Action1B8908__9AnimModel(*(void **)(arg1 + 0x1A0));
     SetField54__9AnimModelf(*(void **)(arg1 + 0x1A0), 1.0f);
     *(int *)(arg0 + 4) &= 0xC7FFFFFF;
-    *(int *)(arg1 + 0x18) &= ~0x180;
+    do { *(int *)(arg1 + 0x18) &= ~0x180; } while (0);
     *(int *)(arg1 + 0x5E0) = 0;
     *(int *)(*(char **)(arg1 + 0x1CC) + 4) &= ~7;
     if (*(int *)(arg1 + 0x518) != 0)
@@ -101,7 +101,7 @@ void func_0017FBF8(void *arg0Void, void *arg1Void)
         int s0 = 0;
         while (__builtin_fabsf(target - f1) >= 2.6179938f)
         {
-            s0 = -1;
+            do { s0 = -1; } while (0);
             if (f1 < target)
             {
                 s0 = 1;
@@ -133,7 +133,7 @@ void func_0017FA90(void *arg0Void, void *arg1Void)
 {
     char *arg0 = (char *)arg0Void;
     char *arg1 = (char *)arg1Void;
-    *(int *)(arg0 + 4) &= 0xC7FFFFFF;
+    do { *(int *)(arg0 + 4) &= 0xC7FFFFFF; } while (0);
     *(int *)(arg0 + 4) &= ~0x800000;
     Action1B88F0__9AnimModel(*(void **)(arg1 + 0x1A0));
     Action1B8908__9AnimModel(*(void **)(arg1 + 0x1A0));
@@ -268,7 +268,7 @@ void func_0017F0E8(char *arg0, int arg1)
     Mat4x4f sp40;
     Mat4x4Identity1B38D0__FPv(&sp40);
     Mat4x4f *m = &sp40;
-    m->row[3].x = 0.0f;
+    do { m->row[3].x = 0.0f; } while (0);
     m->row[3].y = *(f32 *)(arg0 + 0x180) - 0.4f;
     m->row[3].z = 0.0f;
     m->row[3].w = 1.0f;

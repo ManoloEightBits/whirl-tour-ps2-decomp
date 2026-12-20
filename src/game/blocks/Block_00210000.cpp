@@ -676,7 +676,7 @@ int func_00211470(int arg0, UnkArg211470 *arg1, UnkArg211470 *arg2)
         int f14 = arg1->mField14;
         if ((s1->mFlags08 & 3) || (s2->mFlags08 & 3))
         {
-            res = func_001D16B8((UnkObj1D16B8 *)__builtin_new(0xA0), f14, arg0);
+            do { res = func_001D16B8((UnkObj1D16B8 *)__builtin_new(0xA0), f14, arg0); } while (0);
         }
         else
         {
@@ -749,7 +749,7 @@ void func_002106D8(UnkArg2106D8_0 *arg0, UnkArg2106D8_1 *arg1)
         {
             if (*(u16 *)((char *)n + 0x22) != 0)
             {
-                n = 0;
+                do { n = 0; } while (0);
             }
             else if (n->mField1A == 0)
             {
@@ -819,7 +819,7 @@ void func_00211990(UnkObj211990 *arg0)
 
     UnkBit211990_4 t3 = arg0->w[2];
     ByteSwap32_209FD8((int *)&t3);
-    arg0->w[2].x = t3.x;
+    do { arg0->w[2].x = t3.x; } while (0);
     arg0->w[2].y = t3.y;
     arg0->w[2].z = t3.z;
 }
@@ -1051,7 +1051,7 @@ void func_00211BB0(void *arg0Void, UnkVec211BB0 *arg1)
         int *v1 = (int *)(base + tri[4] * 0x10);
         int *v2 = (int *)(base + tri[6] * 0x10);
         addVert211BB0(arg1, v0);
-        addVert211BB0(arg1, v1);
+        do { addVert211BB0(arg1, v1); } while (0);
         addVert211BB0(arg1, v2);
     }
 }

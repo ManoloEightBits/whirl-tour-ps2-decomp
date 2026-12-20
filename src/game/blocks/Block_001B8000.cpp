@@ -769,7 +769,7 @@ int func_001BB4A0(UnkObj1BB4A0 *arg0, int arg1)
                 func_001C00F8(fd, &hdr, 4);
                 func_001C00F8(fd, &ver, 4);
                 func_001C00F8(fd, &arg0->mCount08, 4);
-                func_001C00F8(fd, &arg0->mField00, 4);
+                do { func_001C00F8(fd, &arg0->mField00, 4); } while (0);
                 func_001C00F8(fd, arg0->mCount08 > 0 ? arg0->mData0C : 0, arg0->mField00 * arg0->mCount08);
                 func_001BFFA0(fd);
                 return 0;
@@ -786,7 +786,7 @@ int func_001BB570(const char *arg0, const char *arg1)
 {
     if (data_0027B530 == 0)
     {
-        data_0027B528 = 0;
+        do { data_0027B528 = 0; } while (0);
         data_0027B530 = MemAlloc1BD958(0x50);
         if (data_0027B530 != 0)
         {
@@ -952,7 +952,7 @@ void func_001BBD10(const char *arg0, const char *arg1)
             data_0027B638[0] = 0;
         }
     }
-    func_001BB778(arg0);
+    do { func_001BB778(arg0); } while (0);
     func_001BB570(arg0, arg1);
 }
 #endif
@@ -978,7 +978,7 @@ void *func_001BAF30()
         func_001C0088(fd, &sp4, 4);
         if (sp0 == 0x64617073 && sp4 <= 0x10000)
         {
-            func_001C0088(fd, &sp8, 4);
+            do { func_001C0088(fd, &sp8, 4); } while (0);
             func_001C0088(fd, &spC, 4);
             arr = (DynArray1BB0D0 *)MemAlloc1BD958(0x10);
             if (arr != 0)
@@ -1000,7 +1000,7 @@ void *func_001BAF30()
                         MemFree1BD978(arr->mData0C);
                     }
                     arr->mData0C = newData;
-                    arr->mCapacity04 = newCap;
+                    do { arr->mCapacity04 = newCap; } while (0);
                 }
                 arr->mCount08 = sp8;
                 func_001C0088(fd, arr->mData0C, sp8 * spC);
@@ -1235,14 +1235,14 @@ void func_001BBF28(Pad1BBF28 *arg0, int arg1, f32 *arg2, u8 *arg3, int arg4, f32
 void func_001BC1C0(Pad1BBF28 *arg0)
 {
     arg0->mRepeatDelay0C = 4.0f / 30.0f;
-    arg0->mRepeatTimer10 = 8.0f / 30.0f;
+    do { arg0->mRepeatTimer10 = 8.0f / 30.0f; } while (0);
     arg0->mFlags04 = 0;
     arg0->mPrevButtons14 = 0;
     arg0->mButtons18 = 0;
     arg0->mPressed1C = 0;
     arg0->mRepeat20 = 0;
     arg0->mHistOr24 = 0;
-    *(int *)((char *)arg0 + 0xB4) = 0;
+    do { *(int *)((char *)arg0 + 0xB4) = 0; } while (0);
     arg0->mHistIdx90 = 0;
     for (u32 i = 0; i < 6; i++)
     {

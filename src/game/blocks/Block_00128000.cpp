@@ -702,7 +702,7 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
                     p[1] = v30[1];
                     p[2] = v30[2];
                 }
-                *(f32 *)(arg1 + 0xBC) = sp5C;
+                do { *(f32 *)(arg1 + 0xBC) = sp5C; } while (0);
                 *(f32 *)(arg1 + 0xC0) = sp60;
                 *(f32 *)(arg1 + 0x104) = sp64;
                 *(f32 *)(arg1 + 0x108) = sp68;
@@ -820,7 +820,7 @@ void func_00128AF8(WorldDef *arg0, const char *arg1, const char *arg2, int arg3)
     arg0->mStartPosD54[0][3] = 0.0f;
     arg0->mStartPosD54[1][0] = 0.0f;
     arg0->mStartPosD54[1][1] = 0.0f;
-    arg0->mStartPosD54[1][2] = 0.0f;
+    do { arg0->mStartPosD54[1][2] = 0.0f; } while (0);
     arg0->mStartPosD54[1][3] = 0.0f;
     u32 i = 0;
     WorldSpawn *s = arg0->mSpawnsD74;

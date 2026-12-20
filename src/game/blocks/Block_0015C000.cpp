@@ -208,7 +208,7 @@ char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
         f32 half = arg2 * 0.5f;
         Vec4f q;
         f32 s = Sin1B1910__Ff(half);
-        q.x = 0.0f;
+        do { q.x = 0.0f; } while (0);
         q.y = s;
         q.z = 0.0f;
         q.w = Cos1B19E8__Ff(half);
@@ -589,7 +589,7 @@ void func_0015D4D8(void *arg0, f32 fparg0)
     f32 *s0 = (f32 *)(p + 0xF0);
     if (*(f32 *)(p + 0x104) > 0.1f)
     {
-        ((void (*)())func_0015F200)();
+        do { ((void (*)())func_0015F200)(); } while (0);
         s0[5] -= fparg0 * 0.3f;
         return;
     }
@@ -604,7 +604,7 @@ void func_0015D4D8(void *arg0, f32 fparg0)
     }
     *(f32 *)(p + 0xF0) = 1.0f;
     s0[10] = 1.0f;
-    s0[5] = 0.1f;
+    do { s0[5] = 0.1f; } while (0);
     *(int *)(p + 0x20) |= 0x20000001;
     func_00126708((void *)0xCF167BED, 0);
 }
@@ -623,7 +623,7 @@ void func_0015F078(void *arg1Void)
     char *arg1 = (char *)arg1Void;
     void *s2 = SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(*(void **)(arg1 + 0x15C))), *(int *)(arg1 + 0x158));
     Vec4f sp10;
-    RotateZ1B49F8__FP5Vec4ff(&sp10, (*(u8 *)(arg1 + 0x13C) < 4U) ? *(f32 *)(arg1 + *(u8 *)(arg1 + 0x13C) * 0x1C + 0x38) : 0.0f);
+    do { RotateZ1B49F8__FP5Vec4ff(&sp10, (*(u8 *)(arg1 + 0x13C) < 4U) ? *(f32 *)(arg1 + *(u8 *)(arg1 + 0x13C) * 0x1C + 0x38) : 0.0f); } while (0);
     Vec4f sp20;
     QuatFromAngleY1B49A0__FP5Vec4ff(&sp20, (*(u8 *)(arg1 + 0x13C) < 4U) ? *(f32 *)(arg1 + *(u8 *)(arg1 + 0x13C) * 0x1C + 0x3C) : 0.0f);
     Vec4f sp0;

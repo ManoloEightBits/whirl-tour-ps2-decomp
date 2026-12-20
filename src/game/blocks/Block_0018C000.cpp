@@ -343,7 +343,7 @@ void Walk18D600(Obj18D600 *arg0)
         do
         {
             func_00193100(arg0->mNodes58[i]);
-            i = (i + 1) & 0xFF;
+            do { i = (i + 1) & 0xFF; } while (0);
         } while (i < arg0->mSub2C->mCount);
     }
 }
@@ -491,7 +491,7 @@ int func_0018FC48(UnkObj18FC48 *arg0, const char *arg1, int arg2, int arg3)
         int ok = 0;
         int a = func_001509F0();
         sprintf(buf, "%s%05d%s", a, func_001509C8(), arg0->mName04);
-        StrCat151D70(buf, "/");
+        do { StrCat151D70(buf, "/"); } while (0);
         StrCat151D70(buf, arg1);
         arg0->mField44 = 0;
         if (func_00190D88() == 0)
@@ -653,7 +653,7 @@ void func_0018DB78(char *arg0)
     f32 dy = sp50.y - sp30.y;
     f32 dz = sp50.z - sp30.z;
     sp60.x = dx;
-    sp60.y = dy;
+    do { sp60.y = dy; } while (0);
     f32 len = sqrtf(dx * dx + dy * dy + dz * dz);
     sp60.z = dz;
     if (len > 0.00001f)
@@ -815,7 +815,7 @@ char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, ch
             switch ((u8)entry[0x1D])
             {
             case 36:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x08000000, 0x01000000, arg1, (int)arg2);
+                do { ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x08000000, 0x01000000, arg1, (int)arg2); } while (0);
                 break;
             case 38:
                 ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x02000000, 0x00400000, arg1, (int)arg2);
@@ -905,12 +905,12 @@ void func_0018C440(char *arg0, int arg1, f32 fparg0, f32 fparg1)
             else if (*(int *)(elem + 0x20) & arg1)
             {
                 typedef void (*Fn)(void *);
-                ((Fn)(*(void **)(vt + 0x3C)))(elem + *(short *)(vt + 0x38));
+                do { ((Fn)(*(void **)(vt + 0x3C)))(elem + *(short *)(vt + 0x38)); } while (0);
             }
             char *elem2 = *(char **)(*(char **)(arg0 + 0x38) + i * 4);
             char *vt2 = *(char **)(elem2 + 0x54);
             typedef void (*UpdateFn)(void *, f32, f32);
-            ((UpdateFn)(*(void **)(vt2 + 0x14)))(elem2 + *(short *)(vt2 + 0x10), fparg0, fparg1);
+            do { ((UpdateFn)(*(void **)(vt2 + 0x14)))(elem2 + *(short *)(vt2 + 0x10), fparg0, fparg1); } while (0);
             char *elem3 = *(char **)(*(char **)(arg0 + 0x38) + i * 4);
             if ((*(int *)(elem3 + 0x18) & 0x1000) && !(*(int *)(arg0 + 0x18) & 0x400))
             {
@@ -989,7 +989,7 @@ struct Emitter18EC88
 
 void func_0018EC88(Emitter18EC88 *arg0, f32 dt)
 {
-    arg0->mTime08 += dt;
+    do { arg0->mTime08 += dt; } while (0);
     if (arg0->mActive1C != 0)
     {
         arg0->mAccum18 += arg0->mRate0C * dt;
@@ -998,7 +998,7 @@ void func_0018EC88(Emitter18EC88 *arg0, f32 dt)
     {
         return;
     }
-    arg0->mDone20 = 1;
+    do { arg0->mDone20 = 1; } while (0);
     for (int i = 0; i < arg0->mCount04; i++)
     {
         Particle18EC88 *p = &arg0->mParticles00[i];
@@ -1201,7 +1201,7 @@ void func_0018FAF0(char *arg0, int arg1)
         }
         if (found < 0 && s2->mField08 > 2)
         {
-            *(int *)(arg0 + 0x48) = arg1;
+            do { *(int *)(arg0 + 0x48) = arg1; } while (0);
             *(int *)(arg0 + 0x30) = 5;
             *(int *)(arg0 + 0x34) = 0;
             *(int *)(arg0 + 0x3C) = 0;
@@ -1284,7 +1284,7 @@ void AI_AttackQuake_Slot6_0018CD68(char *arg0)
     sp10.x = sp0.x;
     sp10.y = sp0.y;
     sp10.z = sp0.z;
-    MatToQuat1B2DF0(&sp30, mat);
+    do { MatToQuat1B2DF0(&sp30, mat); } while (0);
     sp20.x = sp30.x;
     sp20.y = sp30.y;
     sp20.z = sp30.z;
@@ -1334,9 +1334,9 @@ void AI_AttackQuake_Slot2_0018C9E0(char *arg0, f32, f32 dt)
                         Vec3f *c = *(Vec3f **)(arg0 + 0x3C);
                         Vec3f d;
                         d.x = c->x - *(f32 *)(arg0 + 0x90);
-                        d.y = c->y - p90->y;
+                        do { d.y = c->y - p90->y; } while (0);
                         d.z = c->z - p90->z;
-                        *(int *)(arg0 + 0x18) &= ~0x1000;
+                        do { *(int *)(arg0 + 0x18) &= ~0x1000; } while (0);
                         f32 d2 = d.x * d.x + d.y * d.y + d.z * d.z;
                         f32 inner = *(f32 *)(*(char **)(arg0 + 0x2C) + 0x28);
                         if (d2 <= r2 && ((r2 - inner * inner) >? 0.0f) < d2)

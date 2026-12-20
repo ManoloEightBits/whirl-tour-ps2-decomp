@@ -1057,7 +1057,7 @@ struct UnkObj182C00
 // 0x00182C00: still differs from the game.
 int func_00182C00(UnkObj182C00 *arg0, int arg1, const char *arg2, int arg3, int arg4)
 {
-    arg0->mField04 = arg1;
+    do { arg0->mField04 = arg1; } while (0);
     arg0->mField00 = 0;
     arg0->mField0C = 0;
     arg0->mField10 = 0;
@@ -1204,7 +1204,7 @@ void func_00180880(void *arg0Void, void *arg1Void, int arg2)
         v1[i * 4 + 0] = (s8)(int)(a0[0] * 128.0f);
         v1[i * 4 + 1] = (s8)(int)(a0[1] * 128.0f);
         v1[i * 4 + 2] = (s8)(int)(a0[2] * 128.0f);
-        v1[i * 4 + 3] = 0x80;
+        do { v1[i * 4 + 3] = 0x80; } while (0);
         a0 += 3;
     }
 }
@@ -1221,7 +1221,7 @@ void func_00183158(int arg0, int arg1, int arg2, const char *arg3)
     if (v0 != 0)
     {
         *(int *)(v0 + 4) = 0;
-        *(int *)(v0 + 0) = 0;
+        do { *(int *)(v0 + 0) = 0; } while (0);
         *(int *)(v0 + 8) = arg1;
         *(int *)(v0 + 0xC) = 0;
         *(int *)(v0 + 0x10) = 0;

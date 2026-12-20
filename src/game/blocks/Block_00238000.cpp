@@ -376,7 +376,7 @@ UnkBigint238038 *func_00238038(int reent, const char *s, int nd0, int nd, int y9
     const char *p;
     if (9 < nd0)
     {
-        p = s + 9;
+        do { p = s + 9; } while (0);
         do
         {
             b = func_00237F20(reent, b, 10, *p++ - '0');
@@ -530,7 +530,7 @@ int func_00239E80(int arg0, int arg1, int arg2)
         {
             if (func_0023A8C8(arg1) == 0)
                 return -1;
-            data_0027DA90 = 1;
+            do { data_0027DA90 = 1; } while (0);
         }
         return func_0023A6A8(arg1, arg2);
     }
@@ -585,7 +585,7 @@ int func_0023A7F8(char *buf, int maxLen)
         while (*(volatile int *)&data_002B4E10.mRing18->mCount04 == 0)
             ;
         char c = *data_002B4E10.mRing18->mHead08;
-        buf[i] = c;
+        do { buf[i] = c; } while (0);
         RingAdvanceHead23A4D0(data_002B4E10.mRing18);
         if (c == '\n' || c == '\r')
             return i + 1;
@@ -637,7 +637,7 @@ int func_0023B718(int *arg0, int arg1, int arg2, int arg3, int arg4)
     if (slot != 0)
     {
         arg0[0] = (int)slot;
-        arg0[1] = slot->mField18;
+        do { arg0[1] = slot->mField18; } while (0);
         slot->mArg20 = arg1;
         slot->mArg24 = arg2;
         slot->mArg28 = arg3;

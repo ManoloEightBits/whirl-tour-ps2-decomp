@@ -249,12 +249,12 @@ void func_00254D90(UnkFile254D90 *arg0, int arg1, int arg2)
     UnkReent254D90 *r = arg0->mReent54;
     if (r == 0)
     {
-        r = (UnkReent254D90 *)_impure_ptr;
+        do { r = (UnkReent254D90 *)_impure_ptr; } while (0);
         arg0->mReent54 = r;
     }
     if (r->mField38 == 0)
         InitStdio22E760(r);
-    func_00254E08(arg0->mReent54, arg0, arg1, arg2);
+    do { func_00254E08(arg0->mReent54, arg0, arg1, arg2); } while (0);
 }
 #endif
 

@@ -128,7 +128,7 @@ void IVP_Mindist::Slot7(void *arg1)
     {
         h1->mPrev0C = s1;
     }
-    s1->mPrev0C = 0;
+    do { s1->mPrev0C = 0; } while (0);
     s1->mOwner10->mHead24 = s1;
 }
 #endif

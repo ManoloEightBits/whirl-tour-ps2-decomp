@@ -542,7 +542,7 @@ void func_0020BE90(f32 *q, f32 *m)
     m[0] = 1.0f - (yy + zz);
     m[5] = 1.0f - (xx + zz);
     m[10] = 1.0f - (xx + yy);
-    m[1] = xy - wz;
+    do { m[1] = xy - wz; } while (0);
     m[2] = xz + wy;
     m[6] = yz - wx;
 }
@@ -581,10 +581,10 @@ void func_0020AC30(void *arg0Void)
                 if (a3 != 0)
                     a3->next = s0->next;
                 else
-                    *v1 = s0->next;
+                    do { *v1 = s0->next; } while (0);
                 if (s0 == (*(UnkNode20AC30 ***)(arg0 + 8))[a2])
                 {
-                    func_0020A4C8(arg0, s0);
+                    do { func_0020A4C8(arg0, s0); } while (0);
                 }
                 delete s0;
                 (*(int *)(arg0 + 0x10))--;

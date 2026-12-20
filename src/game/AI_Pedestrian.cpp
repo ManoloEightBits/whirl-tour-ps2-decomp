@@ -338,7 +338,7 @@ void AI_Pedestrian::VirtSlot3()
     Vec3f sp30;
 
     func_001F3F30__FiPvT1(mField154, &sp20, &sp10);
-    sp30.x = 0.0f;
+    do { sp30.x = 0.0f; } while (0);
     sp30.y = 0.0f;
     sp30.z = 0.0f;
     f32 s = -*(f32 *)(*(char **)((char *)this + 8) + 0x3C);
@@ -378,7 +378,7 @@ void AI_Pedestrian::func_00104CC8(f32 dt)
     UnkCore *core = ((UnkCtrlObj *)mField154)->mCore9C;
     Vec3f sp0;
     sp0.x = core->field_0xB0.x;
-    sp0.y = core->field_0xB0.y;
+    do { sp0.y = core->field_0xB0.y; } while (0);
     f32 bz = core->field_0xB0.z;
     Vec3f *v = &mField110;
     f32 g = dt * -9.81f;
@@ -386,7 +386,7 @@ void AI_Pedestrian::func_00104CC8(f32 dt)
     sp0.z = (v->z * dot) + (g * v->z);
     sp0.x = (v->x * dot) + (g * v->x);
     sp0.y = (v->y * dot) + (g * v->y);
-    ((IP_PosCtrl *)mField158)->SetPos0C(&sp0);
+    do { ((IP_PosCtrl *)mField158)->SetPos0C(&sp0); } while (0);
 }
 #endif
 
@@ -410,7 +410,7 @@ void AI_Pedestrian::func_00105DF0(f32 dt)
     UnkCore *core = ((UnkCtrlObj *)mField154)->mCore9C;
     Vec3f sp0;
     sp0.x = core->field_0xB0.x;
-    sp0.y = core->field_0xB0.y;
+    do { sp0.y = core->field_0xB0.y; } while (0);
     f32 bz = core->field_0xB0.z;
     Vec3f *v = &mField110;
     f32 g = dt * -9.81f;
@@ -418,7 +418,7 @@ void AI_Pedestrian::func_00105DF0(f32 dt)
     sp0.z = (v->z * dot) + (g * v->z);
     sp0.x = (v->x * dot) + (g * v->x);
     sp0.y = (v->y * dot) + (g * v->y);
-    ((IP_PosCtrl *)mField158)->SetPos0C(&sp0);
+    do { ((IP_PosCtrl *)mField158)->SetPos0C(&sp0); } while (0);
 }
 #endif
 

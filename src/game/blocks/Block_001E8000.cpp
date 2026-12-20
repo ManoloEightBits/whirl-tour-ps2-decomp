@@ -251,8 +251,6 @@ struct UnkObj1EA488
     int mStride40;   // 0x40
 };
 
-#ifdef NON_MATCHING
-// 0x001EA488: 6/77 diffs ($v0/$v1 in loop bound checks).
 void func_001EA488(UnkObj1EA488 *arg0)
 {
     printf("b_vals ");
@@ -273,7 +271,6 @@ void func_001EA488(UnkObj1EA488 *arg0)
     }
     printf("\n");
 }
-#endif
 
 struct UnkObj1E9CF0
 {
@@ -380,7 +377,6 @@ extern char data_002AA988[];
 extern char data_002AB140[];
 extern char data_002AAA48[];
 
-#ifdef NON_MATCHING
 void func_001EB118(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
@@ -399,7 +395,6 @@ void func_001EB118(void *arg0Void)
         printf(data_002AAA48);
     }
 }
-#endif
 
 int func_001E98D8(void *arg0Void, int arg1)
 {
@@ -511,7 +506,7 @@ int func_001E8090(UnkObj1E9E78 *arg0, int *arg1)
         }
         else if (sum != 0.0f)
         {
-            ii = i + 1;
+            do { ii = i + 1; } while (0);
         }
         ((f32 *)arg0->mData10)[i] = sum;
     }
@@ -522,7 +517,7 @@ int func_001E8090(UnkObj1E9E78 *arg0, int *arg1)
         {
             sum -= ((f32 *)arg0->mData0C)[i * n + j] * ((f32 *)arg0->mData10)[j];
         }
-        ((f32 *)arg0->mData10)[i] = sum / ((f32 *)arg0->mData0C)[i * n + i];
+        do { ((f32 *)arg0->mData10)[i] = sum / ((f32 *)arg0->mData0C)[i * n + i]; } while (0);
         ((f32 *)arg0->mData14)[i] = ((f32 *)arg0->mData10)[i];
     }
     return 1;

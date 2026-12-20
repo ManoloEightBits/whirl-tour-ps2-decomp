@@ -461,7 +461,7 @@ void func_00100E40(char *arg0, f32 fparg0)
                 f32 *m = (f32 *)(arg0 + 0x80);
                 f32 *p = sp20;
                 m[12] = p[0];
-                m[13] = p[1];
+                do { m[13] = p[1]; } while (0);
                 m[14] = p[2];
                 m[15] = 1.0f;
                 for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x60) + 2); i++)

@@ -763,7 +763,7 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
     }
     else
     {
-        SetStr27B538__FPCc("host0:");
+        do { SetStr27B538__FPCc("host0:"); } while (0);
         script = "data/scripts/system.ddf";
     }
     QueueAssetLoad125FA8__FiPCcii(0, script, (int)Action127848__Fiiii, db);

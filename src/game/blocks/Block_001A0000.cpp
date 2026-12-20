@@ -358,7 +358,7 @@ void glRotatef(f32 angle, f32 x, f32 y, f32 z)
         q[0] = x * s;
         q[1] = y * s;
         q[2] = z * s;
-        q[3] = Cos1B19E8(half);
+        do { q[3] = Cos1B19E8(half); } while (0);
         QuatToMat1B3B48(&m, q);
         if (data_00267140.mMatrixMode != GL_MODELVIEW)
         {
@@ -417,7 +417,7 @@ void glFrustum(f32 left, f32 right, f32 bottom, f32 top, f32 zNear, f32 zFar)
     m.row[1].w = 0.0f;
     m.row[2].x = 0.0f;
     m.row[2].y = 0.0f;
-    m.row[2].z = -(zFar + zNear) * invDz;
+    do { m.row[2].z = -(zFar + zNear) * invDz; } while (0);
     m.row[2].w = twoNear * -(zFar + zNear) * invDz;
     m.row[3].x = 0.0f;
     m.row[3].y = 0.0f;

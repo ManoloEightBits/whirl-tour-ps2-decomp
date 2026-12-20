@@ -656,7 +656,7 @@ extern "C" void EnvObjCleanup14FB70__FP6EnvObj(void *);
 void func_001521C8(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
-    *(u32 *)(arg0 + 4) |= 0x40;
+    do { *(u32 *)(arg0 + 4) |= 0x40; } while (0);
     char *v0 = *(char **)(arg0 + 0x74);
     while (v0 != 0)
     {
@@ -1068,7 +1068,7 @@ void func_00152278(char *arg0)
         void *mField7C;
     };
     UnkObj152278 *obj = (UnkObj152278 *)arg0;
-    obj->mFlags04 |= 0x40;
+    do { obj->mFlags04 |= 0x40; } while (0);
     UnkObj152278 *cur = obj->mHead78;
     UnkObj152278 *prev = 0;
     if (cur != 0 && cur != obj)
@@ -1238,7 +1238,7 @@ void func_00150AE0(UnkObj151978 *arg0)
     arg0->mField1C = 0;
     arg0->mField20 = 0;
     arg0->mField28 = 0;
-    arg0->mField2C = 0;
+    do { arg0->mField2C = 0; } while (0);
     arg0->mField24 = 0;
     if ((arg0->mFlags00 & 4) && (arg0->mCount06 != 0 || (arg0->mFlags00 & 2)))
     {

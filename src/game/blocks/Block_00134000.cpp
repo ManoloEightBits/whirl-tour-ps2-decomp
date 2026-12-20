@@ -449,7 +449,7 @@ void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
     if (arg0->mField2C != 0)
     {
         func_00143170(arg0->mField2C, 4);
-        arg0->mField2C = 0;
+        do { arg0->mField2C = 0; } while (0);
     }
     char *buf = arg0->mBuf3C;
     char *name;
@@ -458,7 +458,7 @@ void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
     else
         name = strcpy(buf, arg0->mField28->mName10);
     void *snd = func_00143138(name, 4, rand(), 1);
-    arg0->mField2C = snd;
+    do { arg0->mField2C = snd; } while (0);
     if (snd != 0)
         func_001432A0(snd, gGameCtx262250->mMusicVolume);
 }
@@ -753,10 +753,10 @@ struct UnkObj137730
 void func_00137730(UnkObj137730 *arg0)
 {
     UnkSub137730_00 *s2 = arg0->mSub00;
-    arg0->mSub1C->mFieldB4 = s2->mField1890;
+    do { arg0->mSub1C->mFieldB4 = s2->mField1890; } while (0);
     arg0->mSub1C->mFieldB8 = s2->mField1894;
     arg0->mSub1C->mFieldBC = s2->mField1898;
-    arg0->mSub1C->mFlags28 &= ~1;
+    do { arg0->mSub1C->mFlags28 &= ~1; } while (0);
     for (u32 i = 0; i < s2->mCount18A8; i++)
     {
         UnkSub137730_1C *s0 = arg0->mSub1C;
@@ -953,7 +953,7 @@ void func_00136628(char *arg0, char *arg1)
         break;
     case 3:
     {
-        func_00136A68(arg1);
+        do { func_00136A68(arg1); } while (0);
         int a0 = *(int *)(*(char **)arg1 + 0x18D8);
         if (a0 != 0)
         {
@@ -1015,7 +1015,7 @@ void func_00137000(void *arg0Void)
         *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC0) = *(f32 *)(*(char **)arg0 + 0x189C);
         *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC4) = *(f32 *)(*(char **)arg0 + 0x18A0);
         *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC8) = *(f32 *)(*(char **)arg0 + 0x18A4);
-        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xCC) = 1.0f;
+        do { *(f32 *)(*(char **)(arg0 + 0x1C) + 0xCC) = 1.0f; } while (0);
         if (*(u32 *)(arg0 + 0x24) != 0)
         {
             u32 i = 0;
@@ -1097,7 +1097,7 @@ void *func_00136910(int arg0)
         *(int *)(s0 + 0x4) = 0;
         *(int *)(s0 + 0x8) = 0;
         func_001BDE60__Fi(s0 + 0xC, 0.0f);
-        *(f32 *)(s0 + 0x14) = 0.016666668f;
+        do { *(f32 *)(s0 + 0x14) = 0.016666668f; } while (0);
         *(int *)(s0 + 0x24) = 0;
         for (u32 i = 0; i < 3; i++)
         {
@@ -1217,7 +1217,7 @@ void func_00136C90(char *arg0, int arg1)
     *(int *)(arg0 + 8) = 0;
     *(int *)(arg0 + 0) = arg1;
     func_001BDE60__Fi(arg0 + 0xC, 0.0f);
-    *(f32 *)(arg0 + 0x14) = 0.016666668f;
+    do { *(f32 *)(arg0 + 0x14) = 0.016666668f; } while (0);
     *(int *)(arg0 + 0x24) = 0;
     for (u32 i = 0; i < 3; i++)
     {

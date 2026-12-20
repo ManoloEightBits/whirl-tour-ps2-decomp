@@ -587,7 +587,7 @@ void func_00173E60(void *arg0Void, void *arg1Void)
     char *arg1 = (char *)arg1Void;
     int sp0;
     int var_s5 = 0;
-    *(int *)(arg1 + 4) &= ~0x800000;
+    do { *(int *)(arg1 + 4) &= ~0x800000; } while (0);
     s8 var_s4 = findTrick173E60(arg0, (s8 *)(arg0 + 0x3C2), &sp0);
     if (var_s4 >= 0 && (func_00125968__Fi(var_s4) == 3 || func_00125968__Fi(var_s4) == 4))
     {

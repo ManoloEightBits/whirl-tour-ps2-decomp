@@ -433,7 +433,7 @@ UnkObj203670 *func_00203670(UnkObj203670 *arg0, int arg1, UnkArg203670 *arg2, f3
     UnkVec203670 *v = &arg2->mVec0C;
     if (v->mCount02 >= v->mCap00)
     {
-        func_0020D0B0(v);
+        do { func_0020D0B0(v); } while (0);
     }
     v->mData04[v->mCount02] = sub;
     v->mCount02++;
@@ -527,7 +527,7 @@ void func_00203A60(void *arg0Void)
     char *arg0 = (char *)arg0Void;
     if (*(int *)(arg0 + 0x18) != data_0027B888)
     {
-        *(int *)(arg0 + 0x18) = data_0027B888;
+        do { *(int *)(arg0 + 0x18) = data_0027B888; } while (0);
         char *sub24 = *(char **)(arg0 + 0x24);
         f32 f1 = (((int)(*(f32 *)(sub24 + 0x1C) * *(f32 *)(arg0 + 0x28)) & 1) == 0) ? *(f32 *)(arg0 + 0x2C) : *(f32 *)(arg0 + 0x30);
         if (f1 != *(f32 *)(arg0 + 0x1C))
@@ -609,7 +609,7 @@ void *func_002027A8(void *arg0Void, char *arg1)
     {
         int pos = (*arg1 == '-');
         if (arg1[pos] == '.')
-            pos++;
+            do { pos++; } while (0);
         if ((u32)((u8)arg1[pos] - '0') < 10U)
         {
             void *s0_2 = new Unk2032F8;

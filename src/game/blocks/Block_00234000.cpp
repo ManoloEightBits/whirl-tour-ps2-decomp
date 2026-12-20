@@ -13,8 +13,6 @@ extern int _impure_ptr;
 int func_00239E80(int, int, int); // 0x00239E80
 extern int data_002B1018;
 
-#ifdef NON_MATCHING
-// 0x002359A8: 9 of 24 words differ
 int func_002359A8(int *arg0, int arg1, int arg2, int arg3)
 {
     int temp_v0;
@@ -30,7 +28,6 @@ int func_002359A8(int *arg0, int arg1, int arg2, int arg3)
     }
     return temp_v0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00235B70: 16 of 17 words differ
@@ -99,24 +96,6 @@ int func_00237D08(int *arg1, u8 *arg2, int arg3)
 }
 #endif
 
-#ifndef NON_MATCHING
-int func_002359A8(int * arg0, int arg1, int arg2, int arg3)
-{
-    int temp_v0;
-
-    data_002B1018 = 0;
-    temp_v0 = func_00239E80(arg1, arg2, arg3);
-    if (temp_v0 == -1)
-    {
-        if (data_002B1018 != 0)
-        {
-            *arg0 = data_002B1018;
-        }
-    }
-    return temp_v0;
-}
-#endif
-
 extern int data_002B1018;
 int ReturnNeg1_239FB0(); // 0x00239FB0
 int ReturnNeg1_239FA0(); // 0x00239FA0
@@ -173,7 +152,7 @@ int func_00235A08(UnkFile235A08 *f)
     UnkReent235A08 *reent = f->mReent54;
     if (reent == 0)
     {
-        reent = (UnkReent235A08 *)_impure_ptr;
+        do { reent = (UnkReent235A08 *)_impure_ptr; } while (0);
         f->mReent54 = reent;
     }
     if (reent->mField38 == 0)
@@ -188,7 +167,7 @@ int func_00235A08(UnkFile235A08 *f)
             if (f->mBuf30 != 0)
             {
                 if (f->mBuf30 != f->mInlineBuf40)
-                    free_r((int)f->mReent54, f->mBuf30);
+                    do { free_r((int)f->mReent54, f->mBuf30); } while (0);
                 f->mBuf30 = 0;
             }
             flags = f->mFlags0C & ~0x24;
@@ -240,7 +219,7 @@ u32 func_002370E0(char *arg0, u32 arg1, u32 arg2, UnkFile2370E0 *arg3)
     while ((u32)left < rem)
     {
         rem -= left;
-        memcpy(dst, arg3->mPtr00, left);
+        do { memcpy(dst, arg3->mPtr00, left); } while (0);
         dst += left;
         arg3->mPtr00 += left;
         if (func_00230CF0(arg3) != 0)

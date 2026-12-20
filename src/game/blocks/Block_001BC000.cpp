@@ -1731,7 +1731,7 @@ UnkObj1BE0C8 *func_001BE0C8(UnkObj1BE0C8 *arg0)
         dst->mUsed10 = 0;
         dst->mBufCap14 = 0;
         dst->mArr1C = 0;
-        dst->mBuf20 = 0;
+        do { dst->mBuf20 = 0; } while (0);
         dst->mCur24 = 0;
         if (dst != 0)
         {
@@ -2035,7 +2035,7 @@ void *func_001BE758()
                         *(void **)(v0_3 + 0x20) = 0;
                         *(void **)(v0_3 + 0x24) = 0;
                         var_s7 = 0;
-                        *(int *)(v0_3 + 0x08) = 0;
+                        do { *(int *)(v0_3 + 0x08) = 0; } while (0);
                         *(int *)(v0_3 + 0x0C) = 0;
                         *(int *)(v0_3 + 0x10) = 0;
                         *(int *)(v0_3 + 0x14) = 0;
@@ -2098,7 +2098,7 @@ void *func_001BE588(u32 *arg0, int arg1)
     if (s0 > 0x10000)
     {
         int t = 1 << s5;
-        v1 = (v1 - 1 + t) & -t;
+        do { v1 = (v1 - 1 + t) & -t; } while (0);
     }
     u32 *p = s4;
     if (s3 > 0)
@@ -2186,7 +2186,7 @@ int func_001BEDF8(void *arg0Void, int *arg1, int arg2, int *arg3)
             int *a4 = (int *)(*(char **)(arg0 + 0x1C) + a5 * 0xC);
             if (a4[0] == arg2)
             {
-                t0 = *(int *)(arg0 + 0x20) + a4[2];
+                do { t0 = *(int *)(arg0 + 0x20) + a4[2]; } while (0);
                 if (arg3 != 0)
                     *arg3 = a4[1];
                 a5++;
@@ -2446,7 +2446,7 @@ void func_001BC508(void *arg0, f32 arg1)
     }
     else
     {
-        task->mFlags24 &= ~0x20000;
+        do { task->mFlags24 &= ~0x20000; } while (0);
     }
     int start;
     do { start = GetCpuCount(); } while (0);

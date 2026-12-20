@@ -229,7 +229,7 @@ void func_001F9C60(char *arg0)
         if (v2->mElems04 != 0)
             ActionFree20A0E8(v2->mElems04);
         v2->mElems04 = 0;
-        v2->mCap00 = 0;
+        do { v2->mCap00 = 0; } while (0);
     }
     v2->mCount02 = 0;
 }
@@ -602,7 +602,7 @@ void func_001F8138(void *arg0Void, char *arg1)
         v1C->mElems04 = 0;
         v1C->mCap00 = 0;
     }
-    v1C->mCount02 = 0;
+    do { v1C->mCount02 = 0; } while (0);
     IntVec1F9C60 *vArg = (IntVec1F9C60 *)(arg1 + 0xC);
     char *v1 = 0;
     for (int i = 0; i < (int)vArg->mCount02; i++)
@@ -713,7 +713,7 @@ void func_001F98B8(char *arg0)
             {
                 func_001F9AA0(arg0, s0);
             }
-            func_001F99F0(arg0, s0, s3);
+            do { func_001F99F0(arg0, s0, s3); } while (0);
         }
     }
     func_001F8D40(arg0);

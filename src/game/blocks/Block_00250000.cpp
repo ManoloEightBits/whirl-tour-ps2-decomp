@@ -56,8 +56,6 @@ extern int data_002808EC;
 
 extern int data_002808F0;
 
-#ifdef NON_MATCHING
-// 0x002509A0: 22 of 25 words differ
 int func_002509A0()
 {
     data_002801C0 = MpegGetBits2507D0(5);
@@ -73,7 +71,6 @@ int func_002509A0()
     }
     return 0;
 }
-#endif
 
 void func_00250EE8()
 {
@@ -105,7 +102,7 @@ void func_00250F20()
         {
             if (data_002808B8 == 0)
             {
-                data_002808EC = 1;
+                do { data_002808EC = 1; } while (0);
             }
         }
         data_002808B8 = 0;
@@ -139,8 +136,6 @@ block_16:
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x00251288: 35 of 37 words differ
 void func_00251288()
 {
     data_00280184 = MpegGetBits2507D0(1);
@@ -154,7 +149,6 @@ void func_00251288()
     MpegGetBits2507D0(1);
     data_00280198 = MpegGetBits2507D0(0x16);
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00252740: 3 of 8 words differ: the game returns with dsra32 in the jr delay slot.
@@ -164,8 +158,6 @@ s64 func_00252740(u64 *arg0, int arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x002527F8: 10 of 19 words differ
 int func_002527F8(int arg0, int arg1)
 {
     int temp_s2;
@@ -174,7 +166,6 @@ int func_002527F8(int arg0, int arg1)
     func_00252760(arg0, arg1);
     return temp_s2;
 }
-#endif
 
 unsigned func_002528E8(UnkObj2528E8 *arg0, int arg1)
 {
@@ -734,17 +725,6 @@ void func_00250938()
     }
 }
 
-#ifndef NON_MATCHING
-int func_002527F8(int arg0, int arg1)
-{
-    int temp_s2;
-
-    temp_s2 = func_00252740();
-    func_00252760(arg0, arg1);
-    return temp_s2;
-}
-#endif
-
 extern int data_002800C8;
 extern int data_00280140;
 extern int data_00280130;
@@ -856,7 +836,7 @@ int func_00252E90(int arg0, int arg1)
     if (*p != 0)
     {
         data_002BB280[0] = 0xE;
-        data_002BB280[1] = arg0;
+        do { data_002BB280[1] = arg0; } while (0);
         data_002BB280[2] = arg1;
         data_002BB280[4] = 1;
         if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) >= 0)

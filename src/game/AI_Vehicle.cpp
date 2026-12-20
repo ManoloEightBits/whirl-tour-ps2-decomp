@@ -253,7 +253,7 @@ void AI_Vehicle::VirtSlot3()
 
     Vec3f *e0 = &mFieldE0;
     Vec3f *pos = (Vec3f *)GetMatrix();
-    mFieldE0.x = pos->x;
+    do { mFieldE0.x = pos->x; } while (0);
     e0->y = pos->y;
     e0->z = pos->z;
     func_001F3F30__FiPvT1(mFieldF0, &sp10, &sp0);
@@ -264,7 +264,7 @@ void AI_Vehicle::VirtSlot3()
     sp30.y = sp10.y;
     sp30.z = sp10.z;
     sp30.w = -sp10.w;
-    Mat4x4FromQuat1B3BE8__FPvii(&mMatrixA0, &sp30, &sp20);
+    do { Mat4x4FromQuat1B3BE8__FPvii(&mMatrixA0, &sp30, &sp20); } while (0);
     if (*(int *)((char *)mParams11C + 0x40) != 0)
     {
         u32 i = 0;

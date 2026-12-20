@@ -183,7 +183,7 @@ void func_0024FEF8(int *arg0, int arg1, int arg2, int arg3, int arg4)
     var_a0 = (arg4 != 0) ? (temp_a0 >> 1) : temp_a0;
     if (arg2 > 0)
     {
-        var_a0 = var_a0 + 1 + (((arg2 - 1) << arg1) + arg3);
+        do { var_a0 = var_a0 + 1 + (((arg2 - 1) << arg1) + arg3); } while (0);
         var_v0 = var_a0 * 2;
         if (var_a0 >= temp_a5)
         {
@@ -271,7 +271,7 @@ void func_0024C728()
     data_00280578.mBlocks[0].mField00 = (int)p;
     data_00280578.mBlocks[1].mField00 = (int)(p + 0x1B00);
     data_00280578.mBlocks[1].mField04 = (int)(p + 0x3300);
-    data_00280578.mIdx280 = 0;
+    do { data_00280578.mIdx280 = 0; } while (0);
 }
 #endif
 

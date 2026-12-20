@@ -366,7 +366,7 @@ UnkObj165E78 *func_00165E78(UnkObj165E78 *arg0, UnkSub165E78 *arg1)
     memset(arg0->mArr24, 0, s3_2);
     arg0->mVec34.x = 0.0f;
     arg0->mVec34.z = 0.0f;
-    arg0->mVec34.y = 0.0f;
+    do { arg0->mVec34.y = 0.0f; } while (0);
     arg0->mVec40.x = 1.0f;
     arg0->mVec40.z = 0.0f;
     arg0->mVec40.y = 0.0f;
@@ -585,7 +585,7 @@ void func_00166588(char *arg0, int arg1)
     sp0.x = v40->x * s1;
     sp0.y = v40->y * s1;
     sp0.z = v40->z * s1;
-    sp0.w = Cos1B19E8__Ff(h1);
+    do { sp0.w = Cos1B19E8__Ff(h1); } while (0);
 
     f32 h2 = a2 * 0.5f;
     f32 s2 = Sin1B1910__Ff(h2);
@@ -686,7 +686,7 @@ void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
 {
     if (arg0->mFlags00 & 0x80)
     {
-        arg0->mAccum1C += arg0->mDef58->mRate0C * arg1;
+        do { arg0->mAccum1C += arg0->mDef58->mRate0C * arg1; } while (0);
         while (arg0->mAccum1C > 1.0f)
         {
             if (arg0->mCount08 == 0)

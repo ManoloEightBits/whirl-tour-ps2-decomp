@@ -309,7 +309,7 @@ struct UnkRef218C68
 // 0x00218C68 & 0x00218820: 46/77 diffs — $s-register assignment and one nop after inlining Dtor21A680.
 void IVP_Actuator_Torque::Dtor218C68(int flags)
 {
-    VptrAt(this, 0) = data_002AD330;
+    do { VptrAt(this, 0) = data_002AD330; } while (0);
     UnkRef218C68 *r = *(UnkRef218C68 **)((char *)this + 0xC4);
     if (r != 0)
     {
@@ -317,7 +317,7 @@ void IVP_Actuator_Torque::Dtor218C68(int flags)
             delete r;
     }
     VptrAt(this, 0) = data_002AD540;
-    func_001F9FE8(this, 1);
+    do { func_001F9FE8(this, 1); } while (0);
     ((AnchorArr2 *)mPad10)->~AnchorArr2();
     SmallVec *v = &mVec04;
     VptrAt(this, 0) = data_002AD590;
@@ -337,7 +337,7 @@ void IVP_Actuator_Torque::Dtor218C68(int flags)
 
 void IVP_Actuator_Rot_Mot::Dtor218820(int flags)
 {
-    VptrAt(this, 0) = data_002AD3E8;
+    do { VptrAt(this, 0) = data_002AD3E8; } while (0);
     UnkRef218C68 *r = *(UnkRef218C68 **)((char *)this + 0xC4);
     if (r != 0)
     {
@@ -345,7 +345,7 @@ void IVP_Actuator_Rot_Mot::Dtor218820(int flags)
             delete r;
     }
     VptrAt(this, 0) = data_002AD540;
-    func_001F9FE8(this, 1);
+    do { func_001F9FE8(this, 1); } while (0);
     ((AnchorArr2 *)mPad10)->~AnchorArr2();
     SmallVec *v = &mVec04;
     VptrAt(this, 0) = data_002AD590;
@@ -390,7 +390,7 @@ void IVP_Actuator_Extra_Dtor_00218430(IVP_Actuator_Two_Point *arg0, int arg1)
     if (p != 0)
         func_002030D8(p, (char *)arg0 + 0xA0);
     VptrAt(arg0, 0) = data_002AD540;
-    func_001F9FE8(arg0, 1);
+    do { func_001F9FE8(arg0, 1); } while (0);
     ((AnchorArr2 *)arg0->mPad10)->~AnchorArr2();
     SmallVec *v = &arg0->mVec04;
     VptrAt(arg0, 0) = data_002AD590;

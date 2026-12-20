@@ -822,7 +822,7 @@ void func_0014E860(UnkObj14E860 *arg0)
         while (i < a->GetCount())
         {
             int *p = (int *)ArrayGetElement1BB098(a, i);
-            i++;
+            do { i++; } while (0);
             if (p[0] & e->mField1C)
                 do { p[1] += 1; } while (0);
         }
@@ -882,7 +882,7 @@ void func_0014E8F0(UnkObj14E860 *arg0)
         while (i < a->GetCount())
         {
             int *p = (int *)ArrayGetElement1BB098(a, i);
-            i++;
+            do { i++; } while (0);
             if (p[0] & e->mField1C)
             {
                 int v = p[1] - 1;
@@ -942,7 +942,7 @@ void func_0014C3E0(int unused, UnkObj14C3E0 *arg1)
     {
         UnkSub14C3E0 *s = p->mField14;
         asm("");
-        p->mField0C = (void *)Action197AB8At14C3C0;
+        do { p->mField0C = (void *)Action197AB8At14C3C0; } while (0);
         s->mField00 = arg1;
         char *t = s->mField04;
         ListInit1BD228(t);
@@ -1102,7 +1102,7 @@ char *func_0014CB88(char *arg0, UnkObjDef *arg1)
         Mat4x4FromQuat1B3BE8(obj + 0x20, (int)(arg0 + 0x24), (int)(arg0 + 0x18));
         *(f32 *)(obj + 0x60) = *(f32 *)(arg0 + 0x24);
         *(f32 *)(obj + 0x64) = *(f32 *)(arg0 + 0x28);
-        *(f32 *)(obj + 0x68) = *(f32 *)(arg0 + 0x2C);
+        do { *(f32 *)(obj + 0x68) = *(f32 *)(arg0 + 0x2C); } while (0);
         *(f32 *)(obj + 0x6C) = *(f32 *)(arg0 + 0x30);
         char *sub = (char *)func_0014EFB8Ret((UnkObj14EFB8 *)arg0, arg1);
         *(char **)(obj + 0x70) = sub;
@@ -1147,7 +1147,7 @@ UnkObj14F298 *func_0014DCF0(UnkMgr14F298 *arg0, int *arg1, int arg2)
             func_001F1E40(field68, 0);
             func_001F3470__FP22IVP_Real_Object_Fields(field68);
         }
-        obj->mField6C = phys;
+        do { obj->mField6C = phys; } while (0);
         if (phys != 0)
         {
             func_00126620__Fiiii(*arg1, obj, CallIfSet14F128__17UnkCallback14F128iii, 0);
@@ -1156,7 +1156,7 @@ UnkObj14F298 *func_0014DCF0(UnkMgr14F298 *arg0, int *arg1, int arg2)
     }
     *(int **)((char *)obj + 0xC) = arg1;
     *(UnkObj14F298 **)((char *)obj + 0x78) = obj;
-    *(int *)((char *)obj + 0x4) |= 0x100;
+    do { *(int *)((char *)obj + 0x4) |= 0x100; } while (0);
     return obj;
 }
 #endif
@@ -1185,7 +1185,7 @@ int func_0014C720(char *arg0, char *arg1)
             do
             {
                 buf[i] = '.';
-                i++;
+                do { i++; } while (0);
             } while (i < 5U);
             ret = 1;
             buf[i] = 0;
@@ -1234,10 +1234,10 @@ UnkEntry14F3D0 *func_0014F3D0(void *arg0Void, char *arg1, int arg2)
 {
     char *arg0 = (char *)arg0Void;
     UnkEntry14F3D0 sp0;
-    func_0014D950(&sp0);
+    do { func_0014D950(&sp0); } while (0);
     int idx = (*(int *)(arg0 + 0x98))++;
     UnkEntry14F3D0 *dst = (UnkEntry14F3D0 *)(*(char **)(arg0 + 0x9C) + idx * 0xD0);
-    *dst = sp0;
+    do { *dst = sp0; } while (0);
     if (func_001B0D08(arg1) != 0)
     {
         *(int *)((char *)dst + 0x70) = func_001B0D08(arg1);
@@ -1255,14 +1255,13 @@ UnkEntry14F3D0 *func_0014F3D0(void *arg0Void, char *arg1, int arg2)
 
 extern int Method14F5D8__12UnkObj14F5D8[];
 
-#ifdef NON_MATCHING
 void *func_0014F618(int *arg0, UnkObjDef *arg1, int arg2)
 {
     char *temp_v0 = (char *)MemAlloc1BD958(0x20);
     if (temp_v0 != 0)
     {
         func_0014FB08((EnvObj *)temp_v0, arg1, 0);
-        *(int *)(temp_v0 + 0) = *arg0;
+        do { *(int *)(temp_v0 + 0) = *arg0; } while (0);
         *(int *)(temp_v0 + 0x18) = arg2;
         int var_s2 = 0;
         int sp[3];
@@ -1284,7 +1283,6 @@ void *func_0014F618(int *arg0, UnkObjDef *arg1, int arg2)
     }
     return temp_v0;
 }
-#endif
 
 #ifdef NON_MATCHING
 int func_0014CAF8(void *arg0Void, u32 arg1)
@@ -1292,7 +1290,7 @@ int func_0014CAF8(void *arg0Void, u32 arg1)
     char *arg0 = (char *)arg0Void;
     char *a3 = arg0 + 0xC;
     arg0[0xC] = 'A';
-    *(u32 *)(arg0 + 4) = arg1;
+    do { *(u32 *)(arg0 + 4) = arg1; } while (0);
     *(int *)(arg0 + 8) = 0;
     u32 i;
     for (i = 1; i < 5U; i++)
@@ -1315,10 +1313,10 @@ Unk128_14ED48 *func_0014ED48(void *arg0Void, Unk128_14ED48 *arg1)
     char *arg0 = (char *)arg0Void;
     int v0 = *(int *)(arg0 + 0x9C);
     Unk128_14ED48 *a3 = (Unk128_14ED48 *)(*(char **)(arg0 + 0xA0) + (v0 << 7));
-    *(int *)(arg0 + 0x9C) = v0 + 1;
+    do { *(int *)(arg0 + 0x9C) = v0 + 1; } while (0);
     if (arg1 != 0)
     {
-        *a3 = *arg1;
+        do { *a3 = *arg1; } while (0);
     }
     return a3;
 }
@@ -1582,7 +1580,7 @@ void func_0014D950(char *arg0, char *arg1, int arg2)
         f32 x = *(f32 *)(arg1 + 0x50);
         *(f32 *)(arg0 + 0x80) = x;
         dst2[2] = z;
-        dst2[1] = y;
+        do { dst2[1] = y; } while (0);
     } while (0);
     func_001B2640(arg0 + 0x8C, arg0 + 0x74);
 }

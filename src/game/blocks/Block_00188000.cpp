@@ -600,7 +600,7 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
             Vec3f *src = (Vec3f *)(arg1 + 0x30);
             arg0->mPos20.x = src->x;
             arg0->mPos20.y = src->y;
-            arg0->mPos20.z = src->z;
+            do { arg0->mPos20.z = src->z; } while (0);
         }
         if (arg0->mTrackRot48 != 0)
         {
@@ -937,7 +937,7 @@ void data_0018AFF0(char *arg0)
                 }
             }
             *(int *)(arg0 + 0x56C) = 0x32;
-            *(int *)(arg0 + 0x9C) = cnt + ((u32)(total + 1) >> 1) + 2;
+            do { *(int *)(arg0 + 0x9C) = cnt + ((u32)(total + 1) >> 1) + 2; } while (0);
         }
         break;
     case 0x64:

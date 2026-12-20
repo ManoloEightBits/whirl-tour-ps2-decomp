@@ -590,7 +590,7 @@ void func_001E19D8(char *arg0)
         *(int *)(s0 + 0x20) = v;
         if (v == 0)
         {
-            func_001DF588(s0, *(int *)(*(char **)(arg0 + 4) + 0xA0));
+            do { func_001DF588(s0, *(int *)(*(char **)(arg0 + 4) + 0xA0)); } while (0);
             *(int *)(s0 + 0x20) = 5;
         }
     }
@@ -818,7 +818,7 @@ void func_001E2668(UnkObj1E2668 *arg0, UnkArg1E2668 *arg1)
     {
         Vec *v = (Vec *)((char *)arg0->mSub04 + 0x34);
         for (int i = v->mCount02 - 1; i >= 0; i--)
-            ((UnkSub1E2668 *)v->mArr04[i])->mField2C = 0;
+            do { ((UnkSub1E2668 *)v->mArr04[i])->mField2C = 0; } while (0);
     }
     if (!((*arg1->mPtr0C >> 0xA) & 3))
     {

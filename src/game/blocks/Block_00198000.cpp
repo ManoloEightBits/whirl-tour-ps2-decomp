@@ -266,12 +266,12 @@ u32 func_001997D0(int size)
     UnkObj199C88 *p = &data_00265CE8;
     u32 rem = p->mField8 & 0xF;
     if (rem != 0)
-        p->mField8 += 0x10 - rem;
+        do { p->mField8 += 0x10 - rem; } while (0);
     if (p->mField8 + size >= p->mField0 + p->mField4)
     {
         if (p->mFieldC < p->mField8)
             p->mFieldC = p->mField8;
-        p->mField8 = p->mField0;
+        do { p->mField8 = p->mField0; } while (0);
         u32 rem0 = p->mField0 & 0xF;
         if (rem0 != 0)
             p->mField8 = p->mField0 + (0x10 - rem0);
@@ -932,7 +932,7 @@ SceneEntry1986D8 *func_001986D8(UnkList1986D8 *arg0, int arg1, int arg2, int arg
     SceneEntry1986D8 *entry = (SceneEntry1986D8 *)MemAlloc1BD958(0x14);
     if (entry != 0)
     {
-        SceneEntryInit198628((int)entry, arg1, arg2, arg3);
+        do { SceneEntryInit198628((int)entry, arg1, arg2, arg3); } while (0);
     }
     if (entry != 0)
     {

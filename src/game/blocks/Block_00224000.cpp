@@ -99,7 +99,7 @@ int func_00224D50(UnkObj224D50 *arg0, int arg1, int arg2, UnkObj1FDA70 *arg3)
     }
     else
     {
-        func_00226E88(arg0, arg3, arg2);
+        do { func_00226E88(arg0, arg3, arg2); } while (0);
     }
 
     if (arg0->mField90 > arg0->mField00)

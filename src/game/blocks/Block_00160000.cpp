@@ -550,7 +550,7 @@ UnkObj1621F8 *func_001622F8(UnkObj1621F8 *arg0, UnkArg1622F8 *arg1, UnkObj163840
         arg0->mField90 = 0x80000000U;
     arg0->mField78 = new FESub08(arg1->mField00, 0, 0);
     func_001306E8(arg0->mField78);
-    func_00126620(arg1->mField00, arg0, func_00163A08, 0);
+    do { func_00126620(arg1->mField00, arg0, func_00163A08, 0); } while (0);
     return arg0;
 }
 #endif

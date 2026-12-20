@@ -227,7 +227,7 @@ int func_002453F0(UnkOut2453F0 *arg0)
         arg0->a[i] = tmp;
     }
     UnkBlock2453F0 t0, t1, t2, t3, t4, t5, t6;
-    func_002451E0(&t0.v, 0x430);
+    do { func_002451E0(&t0.v, 0x430); } while (0);
     arg0->b[0] = *(int *)&t0;
     func_002451E0(&t1.v, 0x431);
     arg0->b[1] = *(int *)&t1;

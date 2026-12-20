@@ -128,7 +128,7 @@ void func_0011D640(void *arg0)
     *(f32 *)(base + 0x1E0) = 60.0f;
     *(f32 *)(base + 0x1AC) = 2.5f;
     *(f32 *)(base + 0x1C0) = 1.0f;
-    *(f32 *)(base + 0x1C8) = 1.0f;
+    do { *(f32 *)(base + 0x1C8) = 1.0f; } while (0);
     *(s32 *)(base + 0x1CC) = 0;
     *(f32 *)(base + 0x1D4) = 60.0f;
     *(f32 *)(base + 0x1DC) = 60.0f;
@@ -263,7 +263,7 @@ void func_0011FE08(char *arg0, char *arg1)
     *(f32 *)(arg0 + 0x70) += *(f32 *)(arg1 + 0x70);
     *(f32 *)(arg0 + 0x74) += *(f32 *)(arg1 + 0x74);
     *(f32 *)(arg0 + 0x78) += *(f32 *)(arg1 + 0x78);
-    *(f32 *)(arg0 + 0x7C) += *(f32 *)(arg1 + 0x7C);
+    do { *(f32 *)(arg0 + 0x7C) += *(f32 *)(arg1 + 0x7C); } while (0);
     *(f32 *)(arg0 + 0x80) += *(f32 *)(arg1 + 0x80);
     *(f32 *)(arg0 + 0x84) += *(f32 *)(arg1 + 0x84);
     *(f32 *)(arg0 + 0x88) += *(f32 *)(arg1 + 0x88);
@@ -416,7 +416,7 @@ void func_0011F7A8(void *arg0Void, f32 fparg0)
     *(f32 *)(*(char **)(arg0 + 0x54) + 0x38) = f0_2;
 
     f32 f0_3 = fparg0 * *(f32 *)(arg0 + 0x68);
-    if (f0_3 <= 0.0f) f0_3 = 0.0001f;
+    do { if (f0_3 <= 0.0f) f0_3 = 0.0001f; } while (0);
     *(f32 *)(*(char **)(arg0 + 0x58) + 0x38) = f0_3;
 
     f32 f0_4 = fparg0 * *(f32 *)(arg0 + 0x64);

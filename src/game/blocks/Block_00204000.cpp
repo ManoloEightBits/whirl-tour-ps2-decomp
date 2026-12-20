@@ -126,7 +126,7 @@ char *func_00204550(char *arg0, const char *arg1, char *arg2, f32 arg3, f32 arg4
     *(char **)(arg0 + 8) = data_002AC6D8;
     *(char **)arg0 = CopyString20CD70(arg1);
     *(int *)(arg0 + 4) = 0;
-    *(char **)(arg0 + 8) = data_002AC6B8;
+    do { *(char **)(arg0 + 8) = data_002AC6B8; } while (0);
     *(u16 *)(arg0 + 0xC) = 0;
     *(u16 *)(arg0 + 0xE) = 0;
     *(int *)(arg0 + 0x10) = 0;
@@ -637,9 +637,9 @@ void func_00204D68(void *arg0Void, u8 *arg1, int arg2)
     }
     u32 idx = crc % *(u32 *)(arg0 + 4);
     char *node = (char *)ActionMalloc20A060(*(int *)arg0 + 0xC);
-    memcpy(node + 8, arg1, *(int *)arg0);
+    do { memcpy(node + 8, arg1, *(int *)arg0); } while (0);
     char **bucket = (char **)(*(char **)(arg0 + 0xC) + idx * 4);
-    *(char **)node = *bucket;
+    do { *(char **)node = *bucket; } while (0);
     *bucket = node;
     *(int *)(node + 4) = arg2;
 }
@@ -667,7 +667,7 @@ f32 func_00207A38(f32 fparg0)
 {
     f32 x2 = fparg0 * fparg0;
     f32 res = fparg0;
-    fparg0 *= x2;
+    do { fparg0 *= x2; } while (0);
     res += fparg0 * 0.12f;
     fparg0 *= x2;
     return res + fparg0 * 0.29f;

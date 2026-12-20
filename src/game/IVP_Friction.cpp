@@ -88,7 +88,7 @@ void IVP_Friction_Sys_Energy::do_simulation_controller(void *event, void *cores)
         UnkVec1E2668 *v = &(*(UnkSys1E2668 **)((char *)this + 4))->mVec34;
         for (int i = v->mCount02 - 1; i >= 0; i--)
         {
-            v->mData04[i]->mField2C = 0;
+            do { v->mData04[i]->mField2C = 0; } while (0);
         }
     }
     if (!((*ev->mFlags0C >> 0xA) & 3))
@@ -178,7 +178,7 @@ void IVP_Friction_System::do_simulation_controller(void *event, void *cores)
         if (s0->mField34 != 1)
             func_001DE498(s0, event);
         else
-            func_001DEC80(s0, event);
+            do { func_001DEC80(s0, event); } while (0);
         return;
     }
     func_001DF0C8(this, event);

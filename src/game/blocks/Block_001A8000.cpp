@@ -124,7 +124,7 @@ struct UnkObj1ABC10
 int func_001ABC10(UnkObj1ABC10 *arg0)
 {
     int ret;
-    func_001A7DC0();
+    do { func_001A7DC0(); } while (0);
     ret = -1;
     if (data_002791E4 == data_0027B3C0)
     {
@@ -440,7 +440,7 @@ int func_001AAE08(int arg0, int arg1)
     int mirrored = 0;
     if (v >= 0x4000)
     {
-        mirrored = 1;
+        do { mirrored = 1; } while (0);
         v = 0x7FFF - v;
     }
     int t = v * arg0;
@@ -637,7 +637,7 @@ void func_001AA0D8(const char *arg0)
     char *dst = (char *)&data_0027A240[data_002795B0];
     strcpy(dst, arg0);
     int len = strlen(arg0);
-    dst[len] = 0;
+    do { dst[len] = 0; } while (0);
     data_002795B0 += (len + 2) / 2;
 }
 #endif
@@ -699,7 +699,7 @@ int SOUND_GetGroupMasterVolume(unsigned int arg0)
         printf(data_002A7CB8, arg0);
         return -1;
     }
-    idx--;
+    do { idx--; } while (0);
     return (data_002795A0[idx] << 16) | data_002795A8[idx];
 }
 #endif
@@ -1112,7 +1112,7 @@ int func_001A86D0()
     UnkObj1ABC10 tmp;
     if (data_002791E4 == -1)
     {
-        data_0027B3C0 = -1;
+        do { data_0027B3C0 = -1; } while (0);
         return -1;
     }
     func_001A7DC0(&tmp);
@@ -1442,7 +1442,7 @@ int func_001A5D88(int arg0, unsigned int arg1, int arg2, int arg3, int arg4, int
     if (idx >= 0x30U)
         return -1;
     int val = arg5 + (arg6 << 8);
-    data_00279270[idx] = 3;
+    do { data_00279270[idx] = 3; } while (0);
     func_001AAC90(idx, arg1 & 0xFFFF0000);
     func_001AAD38(idx, arg2, arg3);
     StartCmdInl(0);
@@ -1451,7 +1451,7 @@ int func_001A5D88(int arg0, unsigned int arg1, int arg2, int arg3, int arg4, int
     SOUND_PUSH(data_0027B438);
     SOUND_PUSH(data_0027B43C);
     SOUND_PUSH(arg4);
-    SOUND_PUSH(val);
+    do { SOUND_PUSH(val); } while (0);
     SOUND_EndCommand();
     data_00279360[idx] = 0;
     data_002792A0[idx] = arg4;
@@ -1472,7 +1472,7 @@ int func_001A5F50(int arg0, unsigned int arg1, int arg2, int arg3, int arg4, int
     func_001AAD38(idx, arg2, arg3);
     StartCmdInl(0x39);
     SOUND_PUSH(arg0);
-    SOUND_PUSH(idx);
+    do { SOUND_PUSH(idx); } while (0);
     SOUND_PUSH(data_0027B438);
     SOUND_PUSH(data_0027B43C);
     SOUND_PUSH(arg4);
@@ -1523,7 +1523,7 @@ int SOUND_ChainStreams(unsigned int arg0, unsigned int arg1, UnkObj1A72A8 *arg2)
         SOUND_PUSH(arg2[i].mField8 >> 16);
         SOUND_PUSH(arg2[i].mField8);
         SOUND_PUSH(arg2[i].mField4 >> 16);
-        SOUND_PUSH(arg2[i].mField4);
+        do { SOUND_PUSH(arg2[i].mField4); } while (0);
     }
     SOUND_EndCommand();
     return 0;
@@ -1548,7 +1548,7 @@ void SOUND_SetStreamChild_Int(unsigned int arg0, unsigned int arg1, unsigned int
     }
     if (arg1 >= 0x30U)
     {
-        printf(data_002A78B0);
+        do { printf(data_002A78B0); } while (0);
         printf(data_002A78D8, arg1);
         return;
     }
@@ -1729,7 +1729,7 @@ int SOUND_PlayStream(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
     unsigned int hi = arg2 & 0xFFFF0000;
     unsigned int idx = arg2 & 0xFFFF;
     data_002795C8[ch] = 2;
-    data_00279658[ch] = 0;
+    do { data_00279658[ch] = 0; } while (0);
     if (idx >= 0x30U)
         return -1;
     data_00279360[idx] = 0;

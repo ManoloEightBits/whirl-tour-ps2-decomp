@@ -384,7 +384,7 @@ void func_00168428(UnkObj168428 *arg0, const Vec3f_168428 *arg1, const Vec3f_168
             uv->u = fp0;
             uv->v = fp1;
             UnkCol168428 *c = &arg0->mPtr28[arg0->mCount0C];
-            c->r = (f32)arg0->mCount0C;
+            do { c->r = (f32)arg0->mCount0C; } while (0);
             c->g = 0.0f;
             c->b = (f32)arg0->mCount0C;
             c->a = 1.0f;

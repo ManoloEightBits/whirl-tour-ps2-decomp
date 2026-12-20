@@ -220,7 +220,7 @@ void func_00218180(char *arg0, int arg1)
     void *p = *(void **)(arg0 + 0xC0);
     *(char **)arg0 = &data_002AD450;
     if (p != 0)
-        func_002030D8(p, arg0 + 0xB0);
+        do { func_002030D8(p, arg0 + 0xB0); } while (0);
     *(char **)arg0 = &data_002AD540;
     func_001F9FE8(arg0, 1);
     char *begin = arg0 + 0x10;
@@ -229,7 +229,7 @@ void func_00218180(char *arg0, int arg1)
         char *cur = arg0 + 0x90;
         while (cur != begin)
         {
-            cur -= 0x40;
+            do { cur -= 0x40; } while (0);
             func_0021B248((UnkObj21B248 *)cur, 0);
         }
     }
@@ -452,8 +452,6 @@ void func_0021AF40(UnkObj218740 *arg0, f32 arg1)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x0021B008: 2 of 40 words differ (vbase vtable ptr reg swap $v0/$v1).
 struct UnkObj218740;
 void func_0021B0A8(UnkObj218740 *, f32);
 void func_0021B0E8(UnkObj218740 *, f32);
@@ -464,7 +462,7 @@ UnkObj21B008 *func_0021B008(UnkObj21B008 *self, int a, UnkSrc21B008 *src)
     func_00218B58(self, a, src);
     void *v0 = data_002AD2E0;
     self->mVtblD0 = data_002AD2C8;
-    self->mVtbl00 = v0;
+    do { self->mVtbl00 = v0; } while (0);
     UnkRef21B008 *r = src->mRef18;
     self->mRefE0 = r;
     if (r != 0)
@@ -481,7 +479,6 @@ UnkObj21B008 *func_0021B008(UnkObj21B008 *self, int a, UnkSrc21B008 *src)
     }
     return self;
 }
-#endif
 
 void func_0021B0A8(UnkObj218740 *arg0, f32 arg1)
 {
@@ -605,7 +602,7 @@ void func_0021A270(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, int arg2)
             func_001FD848(c, c);
         }
     }
-    func_001FDF58(arg1->mCache40, (int)sp40, arg0->mData10);
+    do { func_001FDF58(arg1->mCache40, (int)sp40, arg0->mData10); } while (0);
 }
 #endif
 
@@ -705,7 +702,7 @@ void func_0021B310(void *arg0Void, int arg1)
     sp0.y = v1[1] - s2[1];
     sp0.x = v1[0] - s2[0];
     VecNormalize208288(&sp0);
-    sp30.x = 0.05f;
+    do { sp30.x = 0.05f; } while (0);
     sp30.y = -1.0f;
     sp30.z = 0.05f;
     VecCross208410(&sp10, &sp0, &sp30);

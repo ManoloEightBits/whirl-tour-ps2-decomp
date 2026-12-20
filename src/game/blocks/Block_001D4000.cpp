@@ -265,7 +265,7 @@ void func_001D68C8(Obj1D68C8 *arg0, int arg1)
     }
     PtrVecFree1D68C8(&arg0->mVec10, arg0->mInline18);
     arg0->mVptr0C = data_002AA060;
-    BaseDtor20D930(arg0, arg1);
+    do { BaseDtor20D930(arg0, arg1); } while (0);
 }
 #endif
 

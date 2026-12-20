@@ -241,7 +241,7 @@ int func_00240140(int arg0)
         return (int)0xFFFF0000;
     if (func_0023FBD8() != 0)
         return (int)0xFFFEFFFC;
-    strncpy(data_002B7EC8, (const char *)arg0, 0xFC);
+    do { strncpy(data_002B7EC8, (const char *)arg0, 0xFC); } while (0);
     ((char *)&data_002B7EC0)[0x103] = 0;
     if (sceSifCallRpc(&data_002B80C0, 9, 0, &data_002B7EC0, 0x200, &data_002B7EC0, 4, 0, 0) < 0)
         return (int)0xFFFEFFFF;

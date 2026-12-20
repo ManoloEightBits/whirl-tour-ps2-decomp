@@ -331,7 +331,7 @@ void ParseAftermatch13AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
                 arg1->mInvFadeFromTime14 = 1.0f / sp148;
             if (ReadFloat3_1C34C8(parser, "fadecolor", &sp14C, &sp150, &sp154))
             {
-                arg1->mFadeColor30.x = sp14C;
+                do { arg1->mFadeColor30.x = sp14C; } while (0);
                 arg1->mFadeColor30.y = sp150;
                 arg1->mFadeColor30.z = sp154;
             }
@@ -578,7 +578,7 @@ void *func_00138B30(char *arg0, int arg1)
             {
                 if (obj != 0)
                 {
-                    func_001190B8(obj, 3);
+                    do { func_001190B8(obj, 3); } while (0);
                 }
                 (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = 0;
                 (*(Entry138B30 **)(arg0 + 0x1C))[i].mPtr00 = 0;
@@ -616,8 +616,6 @@ void glDepthMask(int);
 int sprintf(char *, const char *, ...);
 }
 
-#ifdef NON_MATCHING
-// 0x00138820: 25/59 diffs; bitfield/flag nop scheduling on TextObj->mFlags00.
 void func_00138820(int arg0, int arg1, f32 fparg0, f32 fparg1, f32 fparg2)
 {
     char sp0[0x20];
@@ -631,11 +629,11 @@ void func_00138820(int arg0, int arg1, f32 fparg0, f32 fparg1, f32 fparg2)
     {
         if (arg0 != 0)
         {
-            *v0 |= 0x20;
+            do { *v0 |= 0x20; } while (0);
         }
         else
         {
-            *v0 |= 0x21;
+            do { *v0 |= 0x21; } while (0);
         }
         glDisable(0xB71);
         glDepthMask(0);
@@ -645,7 +643,6 @@ void func_00138820(int arg0, int arg1, f32 fparg0, f32 fparg1, f32 fparg2)
         Release198F38(v0);
     }
 }
-#endif
 
 int func_00139910(u8 *arg0)
 {

@@ -884,7 +884,7 @@ void func_0012F8D8(UnkRay12F8D8 *arg0, Vec3f *arg1, Vec3f *arg2)
     do
     {
         arg0->mOrigin00.x = arg1->x;
-        arg0->mOrigin00.y = arg1->y;
+        do { arg0->mOrigin00.y = arg1->y; } while (0);
         arg0->mOrigin00.z = arg1->z;
     } while (0);
     arg0->mDir0C.x = d.x;
@@ -1038,7 +1038,7 @@ void func_0012EF78(void *arg0Void, f32 fparg0)
         {
             fp++;
             char *p = func_00123208__6Player(arr[i]);
-            func_00191F80__FPvP7Mat4x4fT1(p, &sp0, &sp40);
+            do { func_00191F80__FPvP7Mat4x4fT1(p, &sp0, &sp40); } while (0);
             func_00141FD8__FPviiP5Vec3fT3ii(sp80, i, p + 4, &sp60, &sp40, GetField7C__9ObjCamera(GetField28__6Player(arr[i])), 0);
         }
         int s1 = 0;

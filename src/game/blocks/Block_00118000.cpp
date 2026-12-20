@@ -259,7 +259,7 @@ void func_00119210(UnkObj119210 *arg0, f32 dt)
         if (arg0->mField1C != 0)
             func_001BA680(arg0->mField1C, f44, arg0->mArr44[arg0->mField40], GetFieldC__12UnkObj196000(f4));
         else
-            func_001B7128(arg0->mField10, f44, arg0->mArr44[arg0->mField40], GetFieldC__12UnkObj196000(f4));
+            do { func_001B7128(arg0->mField10, f44, arg0->mArr44[arg0->mField40], GetFieldC__12UnkObj196000(f4)); } while (0);
         arg0->mField40 = (arg0->mField40 + arg0->mField3C) & 1;
     }
 }
@@ -296,7 +296,7 @@ AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
                 if (obj->mArr10[i] != 0)
                     obj->mArr1C[i] = func_001BA658__Fi(obj->mArr10[i], obj->mAnim50);
                 if (obj->mModels04[i] != 0)
-                    obj->mModels04[i]->mFlags00 |= 0x40;
+                    do { obj->mModels04[i]->mFlags00 |= 0x40; } while (0);
             }
             if (obj->mArr28[i] == 0 && i != 0)
                 obj->mArr28[i] = obj->mArr28[i - 1];
@@ -492,7 +492,7 @@ void func_00118E40(void *arg0Void, int arg1)
         f32 *v1 = (f32 *)(*(char **)(arg0 + 0x18) + 4);
         f32 *a0_3 = (f32 *)(arg0 + 0x28);
         v1[0] += a0_3[0];
-        v1[1] += a0_3[1];
+        do { v1[1] += a0_3[1]; } while (0);
         v1[2] += a0_3[2];
     }
 }

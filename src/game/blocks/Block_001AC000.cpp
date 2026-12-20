@@ -344,7 +344,7 @@ void func_001AE198(char *arg0)
                 if (rem != 0)
                 {
                     u8 s2 = *(u8 *)(arg0 + 1);
-                    memcpy(arg0 + (i + 1) * s2 * 4 + 0x10, arg0 + (i + 2) * s2 * 4 + 0x10, rem * 4 * s2);
+                    do { memcpy(arg0 + (i + 1) * s2 * 4 + 0x10, arg0 + (i + 2) * s2 * 4 + 0x10, rem * 4 * s2); } while (0);
                 }
                 i--;
             }
@@ -511,7 +511,6 @@ struct UnkObj1AFC18
     f32 mField1C; // 0x1C
 };
 
-#ifdef NON_MATCHING
 // 3/71 at 0x001AFC18: only the nop that aligns the end of the function is missing.
 void func_001AFC18(UnkObj1AFC18 *arg0, u32 arg1, f32 f0)
 {
@@ -551,10 +550,9 @@ void func_001AFC18(UnkObj1AFC18 *arg0, u32 arg1, f32 f0)
     }
     if (arg0->mField04 > arg0->mField18)
     {
-        arg0->mFlags00 |= 2;
+        do { arg0->mFlags00 |= 2; } while (0);
     }
 }
-#endif
 
 struct UnkObj1ACDC0
 {
@@ -665,7 +663,7 @@ void func_001ACFA0(int *arg0, int *arg1, int *arg2, int *arg3, UnkRing1ACFA0 *ar
     int avail = ((arg5 + size - readPos) - 0x400) % size;
     if ((u32)(arg5 - readPos) < 0x400U)
     {
-        *arg0 = arg4->mBuf44;
+        do { *arg0 = arg4->mBuf44; } while (0);
         *arg1 = 0;
         *arg2 = arg4->mBuf44;
         *arg3 = 0;
@@ -681,7 +679,7 @@ void func_001ACFA0(int *arg0, int *arg1, int *arg2, int *arg3, UnkRing1ACFA0 *ar
         *arg3 = 0;
         return;
     }
-    *arg0 = buf + readPos;
+    do { *arg0 = buf + readPos; } while (0);
     *arg1 = arg4->mSize48 - arg4->mReadPos4C;
     *arg2 = arg4->mBuf44;
     *arg3 = aligned - (arg4->mSize48 - arg4->mReadPos4C);
@@ -761,7 +759,7 @@ void LoadIopModules1AD650(int arg0, int arg1, const char *arg2, const char **arg
     {
         do
         {
-            strcpy(sp100, arg2);
+            do { strcpy(sp100, arg2); } while (0);
             StrCat151D70(sp100, *arg3);
             strlwr(sp100);
             func_001BB8B8(sp100, sp180);
@@ -851,7 +849,7 @@ void func_001ADC38(Obj1AF5E0 *arg0, f32 arg1)
             f32 *a = (f32 *)((u8 *)arg0 + i * s * 4 + 0x10);
             f32 *b = (f32 *)((u8 *)arg0 + next2 * s * 4 + 0x10);
             Vec3f sp0;
-            func_001C45B8((UnkObj1C43F0 *)a, (UnkObj1C43F0 *)b, &sp0, (mid[0] - a[0]) / (b[0] - a[0]));
+            do { func_001C45B8((UnkObj1C43F0 *)a, (UnkObj1C43F0 *)b, &sp0, (mid[0] - a[0]) / (b[0] - a[0])); } while (0);
             if (fabsf(mid[1] - sp0.x) < arg1 &&
                 fabsf(mid[2] - sp0.y) < arg1 &&
                 fabsf(mid[3] - sp0.z) < arg1)

@@ -403,14 +403,14 @@ int func_0024A068(int arg0, int arg1, int arg2, int arg3, int arg4)
     }
     data_002B8F80[1] = arg0;
     data_002B8F80[2] = arg1;
-    data_002B8F80[7] = (int)data_002B9400;
+    do { data_002B8F80[7] = (int)data_002B9400; } while (0);
     data_002B8F80[5] = (arg2 != 0);
     data_002B8F80[4] = (arg3 != 0);
     data_002B8F80[3] = (arg4 != 0);
     data_002B8F00[10] = arg2;
     data_002B8F00[11] = arg3;
     data_002B8F00[12] = arg4;
-    sceSifWriteBackDCache(data_002B9400, 0xC0);
+    do { sceSifWriteBackDCache(data_002B9400, 0xC0); } while (0);
     int r = sceSifCallRpc(data_002B8F00, 1, 1, data_002B8F80, 0x30, data_002BA4C0, 4, (void (*)())func_0024A010, (int)data_002B9400);
     if (r == 0)
         data_0027FE80 = 1;
@@ -603,7 +603,7 @@ int func_0024A9A0(int arg0, int arg1, const char *arg2, const char *arg3)
     }
     if (arg2 == 0 || *arg2 == 0 || arg3 == 0)
     {
-        SignalSema(data_0027FE84);
+        do { SignalSema(data_0027FE84); } while (0);
         return -0xD2;
     }
     *(int *)(data_002B8FB0 + 0) = arg0;
@@ -612,7 +612,7 @@ int func_0024A9A0(int arg0, int arg1, const char *arg2, const char *arg3)
     strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
     data_002B8FB0[0x413] = 0;
     char *s0 = (char *)data_002B8F00 + 0x40;
-    strncpy(s0 + 0x20, arg3, 0x20);
+    do { strncpy(s0 + 0x20, arg3, 0x20); } while (0);
     *(char **)(data_002B8FB0 + 0x10) = s0;
     s0[0x3F] = 0;
     FlushCache(0);

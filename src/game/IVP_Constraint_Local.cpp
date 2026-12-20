@@ -51,7 +51,7 @@ void IVP_Constraint_Local::ChangeTranslationAxes_Slot10()
     if (a != 0)
         func_001F48A0(a);
     else
-        func_001F48A0(mField110);
+        do { func_001F48A0(mField110); } while (0);
     int b = mFieldC0;
     int i = 2;
     do

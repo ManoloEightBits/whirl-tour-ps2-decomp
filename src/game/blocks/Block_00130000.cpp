@@ -252,7 +252,7 @@ void func_00131018(char *arg0, int arg1)
                         else
                         {
                             char *base = **(char ***)(arg0 + 8) + off;
-                            obj = func_00106918(__builtin_new(0x1A0), def20, a2, def0, *(int *)(arg0 + 0x14), a5, (int)(base + 0x48), *(f32 *)(base + 0x54));
+                            do { obj = func_00106918(__builtin_new(0x1A0), def20, a2, def0, *(int *)(arg0 + 0x14), a5, (int)(base + 0x48), *(f32 *)(base + 0x54)); } while (0);
                         }
                         if (obj != 0)
                             func_00102D68(*(UnkObj102D68 **)(arg0 + 0xC), (UnkElem102D68 *)obj, 3);
@@ -356,7 +356,7 @@ void func_001325D0(UnkObj1325D0 *arg0)
     if (ok != 0)
     {
         func_00153170();
-        arg0->mObj14->RemoveFlags12F1A0(1);
+        do { arg0->mObj14->RemoveFlags12F1A0(1); } while (0);
         arg0->mField00 = 6;
         arg0->mField04 = 0;
         return;
@@ -419,7 +419,7 @@ int UpdateDialog130760(void *arg0Void, FEPad *arg1Void, int arg2)
     if (buttons & 0xA0000000)
     {
         if (buttons < 0)
-            *(int *)(*(char **)(arg0 + 0x10) + *(int *)(arg0 + 8) * 0x10 + 0xC) -= 1;
+            do { *(int *)(*(char **)(arg0 + 0x10) + *(int *)(arg0 + 8) * 0x10 + 0xC) -= 1; } while (0);
         if (*(int *)(arg1 + 0x20) & 0x20000000)
             *(int *)(*(char **)(arg0 + 0x10) + *(int *)(arg0 + 8) * 0x10 + 0xC) += 1;
     }

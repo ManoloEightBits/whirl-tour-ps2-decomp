@@ -384,7 +384,7 @@ void FEPlaylistScreen::VirtSlot3()
             glTexCoord2f(0.0f, 0.0f);
             glVertex3f(x, y0, 0.0f);
             glTexCoord2f(1.0f, 0.0f);
-            glVertex3f(800.0f, y0, 0.0f);
+            do { glVertex3f(800.0f, y0, 0.0f); } while (0);
             glTexCoord2f(0.0f, 1.0f);
             glVertex3f(x, y1, 0.0f);
             glTexCoord2f(1.0f, 1.0f);
@@ -979,7 +979,7 @@ void FELevelScreen::VirtSlot2(f32 dt)
             if (mArr174[i] != 0)
                 AddItem48(&data_002626C8[i]);
         }
-        mField16C = mMenu0C->mSelected0C;
+        do { mField16C = mMenu0C->mSelected0C; } while (0);
     }
     int f10 = mMenu0C->mField10;
     if (f10 != 0 || mMenu0C->mField14 != 0)
@@ -1530,7 +1530,7 @@ void FENameSelectScreen::VirtSlot3()
     TEXT_SET_RGBA(mText164, 0x80808080);
     TEXT_SET_STRING(mText164, buf);
     DrawText19B758(mText164);
-    mText164->mAlign00 |= 0x22;
+    do { mText164->mAlign00 |= 0x22; } while (0);
     for (int i = 0; i < mField174; i++)
     {
         TEXT_SET_POS(mText164, 255.0f + (i % mField178) * mField394, 590.0f - (i / mField178) * mField398, 0.0f);
@@ -1637,7 +1637,7 @@ void FEOptionsScreen::VirtSlot3()
             mText168->SetColor(mOwner00->mColourFC.x, mOwner00->mColourFC.y, mOwner00->mColourFC.z);
         else
             mText168->SetColor(mOwner00->mColourF0.x, mOwner00->mColourF0.y, mOwner00->mColourF0.z);
-        mText168->mPos04.Set(mMenu0C->GetItemTextWidth(i) + 0.1f, 0.0f, 0.0f);
+        do { mText168->mPos04.Set(mMenu0C->GetItemTextWidth(i) + 0.1f, 0.0f, 0.0f); } while (0);
         switch (mKinds170[i])
         {
         case 1:

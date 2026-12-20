@@ -455,14 +455,14 @@ void glBindTexture(unsigned int target, unsigned int texture)
         }
         else
         {
-            data_00267140.mTextureCount = i + 1;
+            do { data_00267140.mTextureCount = i + 1; } while (0);
             data_00267140.mTextures[i].mName = texture;
             data_00267140.mCurrentTexture->mField38 = 0;
             data_00267140.mCurrentTexture->mField44 = 0;
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+            do { glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT); } while (0);
             glTexImage2D(GL_TEXTURE_2D, 0, 4, 64, 64, 0, 0x1908, 0x1401, data_00267140.mDefaultTexturePixels);
         }
     }
@@ -666,11 +666,11 @@ void func_001A4B68(int pname, f32 *params)
     if (pname == 0xB66)
     {
         s32 r = (s32)(params[0] * 255.99f);
-        data_00267140.mClearR = (s8)r;
+        do { data_00267140.mClearR = (s8)r; } while (0);
         s32 g = (s32)(params[1] * 255.99f);
         data_00267140.mClearG = (s8)g;
         s32 b = (s32)(params[2] * 255.99f);
-        data_00267140.mClearB = (s8)b;
+        do { data_00267140.mClearB = (s8)b; } while (0);
         data_00267140.mClearA = (s8)(s32)(params[3] * 255.99f);
         func_001A0210__Fii(0x3D, (r & 0xFF) | ((g & 0xFF) << 8) | ((b & 0xFF) << 16));
     }

@@ -850,7 +850,7 @@ void func_001842E0(char *arg0, int arg1, int arg2, int arg3, const char *arg4, i
     *(int *)(arg0 + 4) = arg2;
     *(int *)(arg0 + 0xC) = arg3;
     *(int *)(arg0 + 0x110) = arg5;
-    *(int *)(arg0 + 0x114) = arg6;
+    do { *(int *)(arg0 + 0x114) = arg6; } while (0);
     *(int *)(arg0 + 8) = 0;
 
     Entry2635E8 *p = data_002635E8;

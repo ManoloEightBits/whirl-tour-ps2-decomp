@@ -509,7 +509,7 @@ void func_001B0370(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
     *(f32 *)(arg0 + 0x34) = arg9->x;
     *(f32 *)(arg0 + 0x38) = arg9->y;
     *(f32 *)(arg0 + 0x3C) = arg9->z;
-    *(f32 *)(arg0 + 0x40) = arg9->w;
+    do { *(f32 *)(arg0 + 0x40) = arg9->w; } while (0);
     Vec3f *v44 = (Vec3f *)(arg0 + 0x44);
     v44->x = arg10->x;
     v44->y = arg10->y;
@@ -801,7 +801,7 @@ int func_001B2A48(u32 *arg0, Vec4f *arg1)
             }
             if (-arg1->w <= d)
             {
-                res |= 2;
+                do { res |= 2; } while (0);
             }
         }
     }

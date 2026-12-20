@@ -586,7 +586,7 @@ void func_0020D160(int arg0Void, int arg1, int arg2)
         if (probe < home)
         {
             int tmpVal = entry->mField04;
-            probe = home;
+            do { probe = home; } while (0);
             entry->mField00 = arg2;
             entry->mField04 = arg1;
             arg2 = existingKey;
@@ -888,7 +888,7 @@ void func_0020C0D0(f32 *arg0)
         f32 s = 1.5f - len2 * 0.5f;
         do
         {
-            s += (1.0f - (s * s * len2)) * 0.5f;
+            do { s += (1.0f - (s * s * len2)) * 0.5f; } while (0);
         } while (__builtin_fabsf(1.0f - (s * s * len2)) > 0.000001f);
         arg0[0] = x * s;
         arg0[1] *= s;

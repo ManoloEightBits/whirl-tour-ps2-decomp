@@ -108,7 +108,7 @@ extern "C" void func_001F45C0(UnkIVPObj1F48A0 *obj, const UnkIVPPoint16 *arg1, c
     {
         UnkIVPMat1F4 m;
         func_0020B428(arg1, &m);
-        *(UnkIVPPoint16 *)&m.vv = *arg2;
+        do { *(UnkIVPPoint16 *)&m.vv = *arg2; } while (0);
         UnkIVPPoint1F4 neg;
         neg.x = -obj->mField30;
         neg.y = -obj->mField34;
@@ -167,7 +167,7 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
     void *core0 = arg0->mCore9C;
     f32 t0 = dt + *(f32 *)((u8 *)core1 + 0x4);
     if (*(f32 *)((u8 *)core0 + 0x4) < t0)
-        *(f32 *)((u8 *)core0 + 0x4) = t0;
+        do { *(f32 *)((u8 *)core0 + 0x4) = t0; } while (0);
     f32 t1 = dt + *(f32 *)((u8 *)core1 + 0x8);
     if (*(f32 *)((u8 *)core0 + 0x8) < t1)
         *(f32 *)((u8 *)core0 + 0x8) = t1;
@@ -178,7 +178,7 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
     func_001D9900(core0, arg1);
     arg1->mFlags78 = arg0->mFlags78;
     func_001F4EB0(0, arg1, sp0, sp10, 0);
-    func_001D6C90(core0);
+    do { func_001D6C90(core0); } while (0);
 }
 #endif
 
@@ -535,7 +535,7 @@ void func_001F5378(UnkObj1F5378A *arg0, UnkObj1F5378B *arg1)
     sub->mPtr04 = 0;
     tmp.mField00 = key;
     UnkObj1F7540 *entry = (UnkObj1F7540 *)func_0020DB00(arg0->mField08, &tmp, func_00224B88(arg0->mField08, key));
-    func_001F74D0(&tmp, 2);
+    do { func_001F74D0(&tmp, 2); } while (0);
     if (entry != 0)
     {
         for (int i = (u16)entry->mSub04.mField02 - 1; i >= 0; i--)
@@ -582,8 +582,6 @@ struct UnkObj1F7400
     int mField14;
 };
 
-#ifdef NON_MATCHING
-// 3/42 diffs at 0x001F7400: $v0/$v1 register swap on data_002ADE38
 UnkObj1F7400 *func_001F7400(UnkObj1F7400 *arg0, int arg1)
 {
     memset(arg0, 0, 0x18);
@@ -599,7 +597,6 @@ UnkObj1F7400 *func_001F7400(UnkObj1F7400 *arg0, int arg1)
     arg0->mHash0C = h2;
     return arg0;
 }
-#endif
 
 extern char data_002AB5C0[];
 extern char data_002AB5D8[];
@@ -766,8 +763,6 @@ void func_001F6AE8(UnkObj1F6AE8 *arg0, int arg1)
 extern "C" void *func_001F5D88(void *, void *); // 0x001F5D88
 extern "C" int func_001F4448(void *); // 0x001F4448
 
-#ifdef NON_MATCHING
-// 8/102 diffs at 0x001F5E48: mfc1 nop placement before bltzl/bltz
 void func_001F5E48(char *arg0, char **arg1)
 {
     char *vt = *(char **)arg1;
@@ -813,7 +808,6 @@ void func_001F5E48(char *arg0, char **arg1)
         }
     }
 }
-#endif
 
 extern char data_002AB778[];
 

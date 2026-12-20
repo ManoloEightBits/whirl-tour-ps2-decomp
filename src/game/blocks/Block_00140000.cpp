@@ -705,7 +705,7 @@ int func_001420E0(UnkObj1420E0 *arg0, SoundEffect *arg1)
                 int id = func_00141028(sp14->mSoundId28, sp4 * sp8, sp4 * spC);
                 if (id != 0)
                 {
-                    SetOwnedBuffer141A38__11SoundEffecti(sp14, id);
+                    do { SetOwnedBuffer141A38__11SoundEffecti(sp14, id); } while (0);
                     if (sp14->mFlags2C & 1)
                         func_00141670((UnkObj141670 *)sp14->mBuffer24);
                     if (sp0 != 0)
@@ -1123,7 +1123,7 @@ void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
         *(int *)(p2 + 0x10) = a3;
         if (j != 0)
         {
-            a3 += 0x10000;
+            do { a3 += 0x10000; } while (0);
             a4 += 1;
             a5 += 1;
         }

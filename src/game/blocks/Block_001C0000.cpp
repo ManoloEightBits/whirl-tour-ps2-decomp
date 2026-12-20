@@ -763,7 +763,7 @@ UnkObj1C0A10 *func_001C0A10(const char *arg0)
         obj->mField34 = 0;
         obj->mField38 = 0;
         obj->mField3C = 0;
-        obj->mField5C = 0;
+        do { obj->mField5C = 0; } while (0);
         obj->mField58 = 0xA000;
         obj->mSub2C = s2c;
         UnkSub1C0A10_60 *s60 = (UnkSub1C0A10_60 *)MemAlloc1BD958(0x10);

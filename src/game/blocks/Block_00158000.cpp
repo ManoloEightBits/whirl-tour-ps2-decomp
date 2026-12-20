@@ -357,7 +357,7 @@ void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
                 sp100[0] = 0;
                 memset(sp100 + 1, 0, 0xFF);
                 arg0->ReadString1C2C78("name", sp100);
-                arg0->ReadString1C2C78("collision", sp0);
+                do { arg0->ReadString1C2C78("collision", sp0); } while (0);
                 int *p2C = (int *)(arg1 + var_s5 * 4 + 0x2C);
                 *p2C = func_001262E0__Fi(HashStringCRC32(sp100));
                 int *p38 = (int *)(arg1 + var_s5 * 4 + 0x38);
@@ -451,10 +451,10 @@ void func_00158E30(int arg0, char *arg1)
             s = "0";
         else
             s = "1";
-        var_s0 += sprintf(arg1 + var_s0, s);
+        do { var_s0 += sprintf(arg1 + var_s0, s); } while (0);
         if ((i & 3) == 0 && i != 0)
             var_s0 += sprintf(arg1 + var_s0, "|");
-        i--;
+        do { i--; } while (0);
     } while (i >= 0);
     sprintf(arg1 + var_s0, "]");
 }
@@ -519,7 +519,7 @@ void func_00158140(void *arg0, void *arg1, int arg2, int arg3, f32 fparg0, f32 f
     {
         if (i == *(int *)((char *)arg0 + 8))
         {
-            t->mColor28 = 0x80808080;
+            do { t->mColor28 = 0x80808080; } while (0);
         }
         else
         {

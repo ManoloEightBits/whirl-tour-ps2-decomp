@@ -923,7 +923,7 @@ void func_001FDB90(UnkObj1FDB90_Arg0 *arg0, UnkObj1FDA70 *arg1, int *arg2)
             func_001FD848(c, c);
         }
     }
-    arg0->mArg1_0C = arg1;
+    do { arg0->mArg1_0C = arg1; } while (0);
     arg0->mCache08 = arg1->mCache40;
     arg0->mEnd00 = (char *)arg2 + *arg2;
 }
@@ -958,7 +958,7 @@ void func_001FF2D0(char *arg0)
         typedef void (*Fn)(void *);
         ((Fn)*(void **)(vt + 0xC))(elem + *(short *)(vt + 8));
     }
-    ((UnkVec1FF2D0 *)(arg0 + 0xC))->clear();
+    do { ((UnkVec1FF2D0 *)(arg0 + 0xC))->clear(); } while (0);
     UnkVec1FF2D0 *v2 = (UnkVec1FF2D0 *)(arg0 + 0x14);
     for (int i = 0; i < v2->n_elems; i++)
     {
@@ -997,7 +997,7 @@ UnkObj1FDC60 *func_001FDC60(UnkObj1FDC60 *arg0, UnkObj1FDA70 *arg1, int *arg2)
             func_001FD848(c, c);
         }
     }
-    arg0->mObj0C = arg1;
+    do { arg0->mObj0C = arg1; } while (0);
     arg0->mCache08 = arg1->mCache40;
     arg0->mPtr00 = (char *)arg2 + *arg2;
     return arg0;

@@ -216,7 +216,7 @@ extern "C" void func_001F1E40(IVP_Real_Object_Fields *obj, int arg1)
             if (core->mField68 != 0)
                 func_001EF7A8(core->mField68, 3);
         }
-        core->mField68 = 0;
+        do { core->mField68 = 0; } while (0);
         if (core->mField70 < 8)
             func_001F69B8(core);
         core->mBits00.mMovable00 = arg1;
@@ -227,7 +227,7 @@ extern "C" void func_001F1E40(IVP_Real_Object_Fields *obj, int arg1)
             core->mField16C = p;
             func_001F9E80(p, core);
             UnkIVPVec *vec = &core->mVec160;
-            *core->mField16C = 8;
+            do { *core->mField16C = 8; } while (0);
             for (int i = vec->mCount - 1; i >= 0; i--)
             {
                 for (int j = i; j < vec->mCount - 1; j++)
@@ -267,7 +267,7 @@ int PhysicsDestroy1F21A8(void *arg0)
             UnkIVPTime t = core->mEnv0C->mTime104;
             struct { f32 hi; f32 lo; } d;
             d.hi = 20.0f;
-            d.lo = 0.0f;
+            do { d.lo = 0.0f; } while (0);
             f32 *tp = (f32 *)&t;
             f32 sum = (tp[0] - d.hi) + tp[1];
             s32 intPart = (s32)sum;
@@ -276,7 +276,7 @@ int PhysicsDestroy1F21A8(void *arg0)
             res.a = fInt;
             res.b = sum - fInt;
             core->mTime170 = *(UnkIVPTime *)&res;
-            func_001F8E98(core->mField16C);
+            do { func_001F8E98(core->mField16C); } while (0);
             return ((int (*)(void *, void *))func_001F9100)(core->mField16C, core->mEnv0C);
         }
     }
@@ -825,7 +825,7 @@ void func_001F2338(UnkObj1F2338 *arg0, UnkVtbl1F2338_Arg1 *arg1)
     {
         if (arg0->mSub94 != 0)
             delete arg0->mSub94;
-        arg0->mSub94 = 0;
+        do { arg0->mSub94 = 0; } while (0);
         arg0->mBits78 = 0;
         func_001F2768(arg0, 1);
     }
@@ -939,11 +939,11 @@ void func_001F0720(UnkObj1F0720 *arg0)
             arg0->mSub28->mBits00_0 = 0;
         if (e->mBits00_2 == 1)
         {
-            arg0->mBest20 = e;
+            do { arg0->mBest20 = e; } while (0);
         }
         else if (e->mField70 < 8)
         {
-            arg0->mField24 = e->mField70;
+            do { arg0->mField24 = e->mField70; } while (0);
         }
     }
     arg0->mSub28->mField70 = 8;

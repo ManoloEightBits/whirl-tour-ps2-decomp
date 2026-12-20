@@ -626,7 +626,7 @@ void func_001D9C18(void *arg0Void, void *arg1Void)
     char *arg1 = (char *)arg1Void;
     memset(arg0, 0, 0x1D0);
     *(void **)(arg0 + 0x60) = arg0 + 0x64;
-    *(u16 *)(arg0 + 0x5C) = 1;
+    do { *(u16 *)(arg0 + 0x5C) = 1; } while (0);
     if (*(u16 *)(arg0 + 0x5E) != 0)
     {
         func_0020D0B0(arg0 + 0x5C);
@@ -636,7 +636,7 @@ void func_001D9C18(void *arg0Void, void *arg1Void)
     *(int **)(arg0 + 0xC) = p14;
     int *v0 = (int *)func_001F9E20(__builtin_new(0x24));
     *(int **)(arg0 + 0x16C) = v0;
-    func_001F9E80__FP12UnkObj1F9E80i(v0, arg0);
+    do { func_001F9E80__FP12UnkObj1F9E80i(v0, arg0); } while (0);
     *(*(int **)(arg0 + 0x16C)) = 8;
     func_001FA248__FP12UnkObj1FA248i(arg0, *p14);
     *(int *)(arg0 + 0x70) = 8;

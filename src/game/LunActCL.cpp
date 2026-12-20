@@ -136,7 +136,7 @@ LunAct *func_001461E0(int arg0, int arg1, ActBody *arg2, UnkArg1461E0 *arg3, int
         dst->x = src->x;
         dst->y = src->y;
         dst->z = src->z;
-        *(f32 *)((char *)obj + 0xE0) = arg3->mField24;
+        do { *(f32 *)((char *)obj + 0xE0) = arg3->mField24; } while (0);
         *(f32 *)((char *)obj + 0xE4) = arg3->mField28;
         *(f32 *)((char *)obj + 0xE8) = arg3->mField2C;
         *(f32 *)((char *)obj + 0xEC) = arg3->mField30;
