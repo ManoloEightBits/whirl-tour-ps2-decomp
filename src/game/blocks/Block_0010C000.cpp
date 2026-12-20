@@ -398,3 +398,13 @@ extern "C" int *__tf6EnvObj_0010E5D8()
     }
     return &__ti6EnvObj;
 }
+
+#ifdef NON_MATCHING
+// 0x0010C0B8: 3 of 19 diffs ($v0/$v1 swap)
+struct Unk20_10C0B8 { int a, b, c, d, e; };
+void func_0010C0B8(void *arg0, Unk20_10C0B8 *arg1)
+{
+    (*(Unk20_10C0B8 **)((char *)arg0 + 0x50))[*(u8 *)((char *)arg0 + 0x4A)] = *arg1;
+    (*(u8 *)((char *)arg0 + 0x4A))++;
+}
+#endif

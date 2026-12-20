@@ -867,3 +867,28 @@ f32 InvSqrt208110(f32 x)
 {
     return 1.0f / sqrtf(x);
 }
+
+void Vec3Sqrt2082F8(f32 *arg0)
+{
+    arg0[0] = sqrtf(arg0[0]);
+    arg0[1] = sqrtf(arg0[1]);
+    arg0[2] = sqrtf(arg0[2]);
+}
+
+void func_00208D58(f32 *arg0)
+{
+    f32 inv = 1.0f / sqrtf(arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2]);
+    arg0[0] *= inv;
+    arg0[1] *= inv;
+    arg0[2] *= inv;
+    arg0[3] *= inv;
+}
+
+void func_00208F20(f32 *arg0)
+{
+    f32 inv = 1.0f / sqrtf(arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2]);
+    arg0[0] *= inv;
+    arg0[1] *= inv;
+    arg0[2] *= inv;
+    arg0[3] *= inv;
+}

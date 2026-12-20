@@ -1158,3 +1158,25 @@ void QuatFromAngles20BDF0(UnkQuat20C1B8 *q, f32 x, f32 y, f32 z)
     q->mZ08 = func_00247170__Fv(z * 0.5f);
     q->mW0C = sqrtf(1.0f - (q->mX00 * q->mX00 + q->mY04 * q->mY04 + q->mZ08 * q->mZ08));
 }
+
+struct Unk8_20F2C8 { int a, b; };
+void func_0020E7F8(void *, void *, void *); // 0x0020E7F8
+void func_0020F2C8(void *arg0, Unk8_20F2C8 *arg1, Unk8_20F2C8 *arg2)
+{
+    Unk8_20F2C8 a = *arg1;
+    Unk8_20F2C8 b = *arg2;
+    func_0020E7F8(arg0, &a, &b);
+}
+
+void QuatNormalize20C048(f32 *arg0)
+{
+    f32 len2 = arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2] + arg0[3] * arg0[3];
+    if (len2 > 1e-10f)
+    {
+        f32 inv = 1.0f / sqrtf(len2);
+        arg0[0] *= inv;
+        arg0[1] *= inv;
+        arg0[2] *= inv;
+        arg0[3] *= inv;
+    }
+}

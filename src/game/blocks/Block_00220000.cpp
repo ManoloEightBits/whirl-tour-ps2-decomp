@@ -526,3 +526,20 @@ void func_00223658(char *arg0, UnkPair223658 *arg1)
 {
     *(UnkPair223658 *)(arg0 + 8) = *arg1;
 }
+
+f32 func_00223538(int *arg0)
+{
+    int n = *arg0;
+    f32 sum = 0.0f;
+    f32 *p = (f32 *)((char *)arg0 + 0x10);
+    if (n > 0)
+    {
+        do
+        {
+            f32 v = *p++;
+            n--;
+            sum += v * v;
+        } while (n != 0);
+    }
+    return sqrtf(sum);
+}

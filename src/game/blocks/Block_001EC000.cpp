@@ -381,3 +381,46 @@ struct UnkTop1EF1E8
 extern "C" void MatTransposeMulVec209B60(int, void *);
 extern "C" void func_001D9490(int, int, void *, int, char *, char *);
 
+f32 func_001B1750(f32, f32); // 0x001B1750
+void func_001EF0C0(void *arg0, f32 *arg1, f32 *arg2, f32 fparg0, f32 fparg1)
+{
+    f32 t = sqrtf(fparg1) + 1.0f;
+    f32 x = fparg0 * t;
+    f32 r = func_001B1750(x, t);
+    f32 r2 = r * r;
+    f32 c = (1.0f - r2 * 0.5f) + (r2 * 0.041666668f) * r2;
+    *arg1 = c;
+    *arg2 = c * x;
+}
+
+#ifdef NON_MATCHING
+// 0x001EF680: 2 of 74 diffs ($v0/$v1 swap at +0x060)
+f32 func_00246FA0(f32); // 0x00246FA0
+f32 func_001EF680(void *arg0)
+{
+    int i = 0;
+    char *s1 = (char *)arg0 + 8;
+    f32 total = 0.0f;
+    do
+    {
+        char *obj = ((char **)(*(char **)((char *)arg0 + 0x40) + 0x70))[i];
+        if (obj != 0)
+        {
+            if (*(signed char *)(s1 + 0xE) != 3)
+            {
+                f32 *p = (f32 *)(obj + 0xA0);
+                f32 x = *(f32 *)(obj + 0xA0);
+                f32 y = p[1];
+                f32 z = p[2];
+                f32 v = (x * x + y * y + z * z) * 0.000025f;
+                if (v > 0.25f)
+                    v = 0.25f;
+                total += (1.0f - func_00246FA0(sqrtf(v))) * *(f32 *)(obj + 4) * *(f32 *)(*(char **)(obj + 0xC) + 0xB0);
+            }
+        }
+        i++;
+        s1 += 0x14;
+    } while (i < 2);
+    return total;
+}
+#endif

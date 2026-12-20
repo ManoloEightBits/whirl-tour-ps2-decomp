@@ -1246,3 +1246,15 @@ void func_00136C90(char *arg0, int arg1)
     *(int *)(arg0 + 0x6C) = 0;
 }
 #endif
+
+void func_00136BD0(f32 *arg0, f32 dt)
+{
+    f32 rate = arg0[3];
+    arg0[4] += dt;
+    f32 v = arg0[5] + rate * dt;
+    arg0[5] = v;
+    if (rate > 0.0f)
+        arg0[5] = arg0[1] <? v;
+    else
+        arg0[5] = arg0[1] >? v;
+}

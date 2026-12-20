@@ -1071,3 +1071,41 @@ void func_001F39A0(char *arg0, const UnkTime1F39A0 &time)
 {
     func_001EB498(arg0 + 0x44, time);
 }
+
+#ifdef NON_MATCHING
+// 0x001F04C8: 13 of 38 diffs (reg/scheduling)
+void func_001F04C8(void *arg0)
+{
+    f32 maxDist = 0.0f;
+    int n = *(int *)((char *)arg0 + 0x18);
+    if (n > 0)
+    {
+        char *base = *(char **)((char *)arg0 + 0x28);
+        char **arr = *(char ***)((char *)arg0 + 0x1C);
+        f32 *bpos = (f32 *)(base + 0x130);
+        do
+        {
+            char *o = *arr;
+            f32 *opos = (f32 *)(o + 0x130);
+            f32 dx = *(f32 *)(o + 0x130) - *(f32 *)(base + 0x130);
+            f32 dy = opos[1] - bpos[1];
+            f32 dz = opos[2] - bpos[2];
+            f32 d = sqrtf(dx * dx + dy * dy + dz * dz) + *(f32 *)(o + 4);
+            if (maxDist < d)
+                maxDist = d;
+            n--;
+            arr++;
+        } while (n != 0);
+    }
+    *(f32 *)(*(char **)((char *)arg0 + 0x28) + 4) = maxDist;
+    *(f32 *)(*(char **)((char *)arg0 + 0x28) + 8) = maxDist;
+}
+#endif
+
+struct Unk8_1F3EF8 { int a, b; };
+void func_001F4148(void *, void *, void *); // 0x001F4148
+void func_001F3EF8(void *arg0, void *arg1)
+{
+    Unk8_1F3EF8 sp0 = *(Unk8_1F3EF8 *)(*(char **)((char *)arg0 + 0x14) + 0x104);
+    func_001F4148(arg0, &sp0, arg1);
+}

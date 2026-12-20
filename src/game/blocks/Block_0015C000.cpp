@@ -769,3 +769,11 @@ extern "C" int *__tf6EnvObj_0015F6B0()
     }
     return &__ti6EnvObj;
 }
+
+f32 func_0015EC10(void *arg0)
+{
+    char *p = *(char **)(*(char **)(*(char **)((char *)arg0 + 0x1E0) + 0x100) + 0x24);
+    f32 x = *(f32 *)(p + 0xB0);
+    f32 z = *(f32 *)(p + 0xB8);
+    return sqrtf(x * x + z * z);
+}

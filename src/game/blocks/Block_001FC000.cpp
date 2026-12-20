@@ -1142,3 +1142,10 @@ struct UnkObj1FD050
     int mField3C;
 };
 
+struct Unk8_1FC7A0 { int a, b; };
+void func_001DC540(void *, void *); // 0x001DC540
+void func_001FC7A0(void *arg0, void *arg1, Unk8_1FC7A0 *arg2)
+{
+    Unk8_1FC7A0 sp0 = *arg2;
+    func_001DC540(arg1, &sp0);
+}

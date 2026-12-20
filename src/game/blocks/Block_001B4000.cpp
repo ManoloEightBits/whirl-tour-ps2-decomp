@@ -1230,3 +1230,12 @@ int ModelAddElem1B77E0(UnkModel1B7720 *arg0, const UnkVert1B7720 *arg1)
     *e = *arg1;
     return i;
 }
+
+#ifdef NON_MATCHING
+// 0x001B7760: 10 of 19 diffs ($a2/$a3/$v0 reg swap)
+struct Unk20_1B7760 { int a, b, c, d, e; };
+void func_001B7760(void *arg0, Unk20_1B7760 *arg1)
+{
+    (*(Unk20_1B7760 **)((char *)arg0 + 0x4C))[(*(u16 *)((char *)arg0 + 0x4A))++] = *arg1;
+}
+#endif
