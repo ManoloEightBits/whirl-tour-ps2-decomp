@@ -652,6 +652,7 @@ extern "C" void Method194EC0__12UnkObj194EC0(void *);
 extern "C" void EnvObjCleanup14FB70__FP6EnvObj(void *);
 
 #ifdef NON_MATCHING
+// 0x001521C8: 10/41 diffs — `*(u32 *)(arg0 + 4) & 0x80000000U` folds to `lw; bgez` instead of `lwu; lui 0x8000; and; beqz`.
 void func_001521C8(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
@@ -676,7 +677,7 @@ void func_001521C8(void *arg0Void)
         Method194EC0__12UnkObj194EC0(a0_2);
     }
     EnvObjCleanup14FB70__FP6EnvObj(arg0);
-    if (*(int *)(arg0 + 4) < 0)
+    if (*(u32 *)(arg0 + 4) & 0x80000000)
     {
         MemFree1BD978(arg0);
     }

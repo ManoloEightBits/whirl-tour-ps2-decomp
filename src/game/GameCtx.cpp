@@ -18,6 +18,13 @@ void func_00155250();           // 0x00155250
 void func_00155280();           // 0x00155280
 void UnlockAllScooters156158();           // 0x00156158
 void func_00152610();           // 0x00152610
+void func_00152770(const char *); // 0x00152770
+int func_00150948();            // 0x00150948
+void func_0014C4E8(int);        // 0x0014C4E8
+void func_0014C970(void *, int, void *); // 0x0014C970
+void func_00154E80(int);        // 0x00154E80
+int func_001557C8(u32);         // 0x001557C8
+void func_00154CF8(GameCtxSub5AC *, int); // 0x00154CF8
 int func_00155B48(f32 *, f32 *); // 0x00155B48
 extern const char *const gLevelNames261C70[];      // "castle", "themepark", ... "tibet"
 extern const int gLevelMenuIds2A2C50[];
@@ -102,6 +109,35 @@ void DestroyGameCtx154C58()
 void ActionMemset154DE0(void *p)
 {
     memset(p, 0, 0x74);
+}
+
+// 0x00152610
+void func_00152610()
+{
+    gGameCtx262250->mField10 = 180.0f;
+    gGameCtx262250->mMode00 = 6;
+    gGameCtx262250->mCount1C = 1;
+    gGameCtx262250->mLevel14 = 0;
+    gGameCtx262250->mField18 = 0;
+    gGameCtx262250->mCount50C = 0;
+    gGameCtx262250->mField0C = 0;
+    func_00152770("NONAME");
+    func_00154E80(func_00150948());
+    for (u32 i = 0; i < 8U; i++)
+    {
+        func_00154CF8(&gGameCtx262250->mSub5AC[i], func_001557C8(i));
+    }
+    for (u32 i = 0; i < 2U; i++)
+    {
+        func_0014C4E8((int)((char *)&gGameCtx262250->mSub5B0 + i * 0x98));
+    }
+    func_0014C970(&gGameCtx262250->mSub5B0, 0xA411, (void *)"roar");
+    func_0014C970(&gGameCtx262250->mSub5B0, 0xA33C, (void *)"niall");
+    func_0014C970(&gGameCtx262250->mSub5B0, 0x9DC1, (void *)"ryan");
+    func_0014C970(&gGameCtx262250->mSub5B0, 0x87C8, (void *)"ty");
+    gGameCtx262250->mField1DC = 1;
+    gGameCtx262250->mField1E0 = 1;
+    gGameCtx262250->mField1E4 = 1;
 }
 
 // The seconds of the "Versus time" option (2 player options); out of range gives 10.
@@ -1045,8 +1081,7 @@ struct UnkUnlockEntry153810
 extern UnkUnlockEntry153810 data_00261CD0[8][8];
 extern UnkUnlockEntry153810 data_00261ED0[8][8];
 
-#ifdef NON_MATCHING
-// 0x00153810: 40/84 diffs — register assignment around data_00261CD0/data_00261ED0 and thresh.
+// 0x00153810
 void func_00153810(int arg0, int arg1)
 {
     if (gGameCtx262250->mField18 == 0)
@@ -1055,28 +1090,30 @@ void func_00153810(int arg0, int arg1)
         int ok = (m != 1 && m != 4 && m != 5) ? 1 : 0;
         if (ok != 0 && gGameCtx262250->mMode00 != 2)
         {
+            int i = 0;
             int thresh = arg1 * 2;
-            for (int i = 0; i < 8; i++)
+            do
             {
+                int val = i + 2;
                 if (arg0 >= thresh)
                 {
                     if (data_00261CD0[gGameCtx262250->mLevel14][i].mA >= 0)
                     {
                         func_00153CE8(data_00261CD0[gGameCtx262250->mLevel14][i].mA,
-                                      data_00261CD0[gGameCtx262250->mLevel14][i].mB, i + 2);
+                                      data_00261CD0[gGameCtx262250->mLevel14][i].mB, val);
                     }
                     if (data_00261ED0[gGameCtx262250->mLevel14][i].mA >= 0)
                     {
                         func_00153D80(data_00261ED0[gGameCtx262250->mLevel14][i].mA,
-                                      data_00261ED0[gGameCtx262250->mLevel14][i].mB, i + 2);
+                                      data_00261ED0[gGameCtx262250->mLevel14][i].mB, val);
                     }
                 }
+                i++;
                 thresh += arg1;
-            }
+            } while (i < 8);
         }
     }
 }
-#endif
 
 int func_001558F0()
 {

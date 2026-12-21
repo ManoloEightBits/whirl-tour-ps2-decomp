@@ -149,7 +149,8 @@ struct GameCtx
                              // Versus degradation option
     int mSlot04;             // 0x004
     int mField08;            // 0x008
-    char pad0C[0x08];
+    int mField0C;            // 0x00C
+    f32 mField10;            // 0x010
     int mLevel14;            // 0x014: the level being played (0 Castle .. 7 Tibet)
     int mField18;            // 0x018
     int mCount1C;            // 0x01C
@@ -201,15 +202,15 @@ struct GameCtx
     s8 mScooterParts3E8[8][20]; // 0x3E8: the 20 "Scooters" collectibles of each level
     int mScooterPartsTotal488;   // 0x488: collectibles found in all levels
     int mScootersUnlocked48C[10]; // 0x48C: one more per 20 collectibles
-    int mArr4B4[8];          // 0x4B4: one per level (func_00155250 sets them all)
-    int mRaceOpen4D4[8];     // 0x4D4: the level can be played as a race (checkered flag on its icon)
+    int mArr4B4[8];          // 0x4B4: one per level (Red Package / 7 goals completed; func_00155250 sets them all)
+    int mRaceOpen4D4[8];     // 0x4D4: the level can be played as a race (checkered flag on its icon; Red Package Gold Cup in cheats)
     int mArr4F4[6];          // 0x4F4
     int mCount50C;           // 0x50C: how many of mArr510 are set
-    int mArr510[7];          // 0x510
-    int mArr52C[8];          // 0x52C: one per level (func_00155280 sets them all)
+    int mArr510[7];          // 0x510: unlockable characters (e.g. +0x514 Roxie, +0x520 Stig, +0x528 Ice-Mocha)
+    int mArr52C[8];          // 0x52C: one per level (goals 4 & 5 completed; func_00155280 sets them all)
     int mField54C;           // 0x54C
-    s8 mArr550[7][5];        // 0x550
-    s8 mScooterBits573[10][5]; // 0x573: five per scooter
+    s8 mArr550[7][5];        // 0x550: character costumes unlocked (7 characters x 5)
+    s8 mScooterBits573[10][5]; // 0x573: five per scooter (colors unlocked)
     char pad5A5[3];
     int mField5A8;           // 0x5A8: CreateScreen1101A8 adds a main-menu item when set
     GameCtxSub5AC *mSub5AC;  // 0x5AC
