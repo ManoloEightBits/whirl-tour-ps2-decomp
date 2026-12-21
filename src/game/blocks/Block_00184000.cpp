@@ -2,6 +2,7 @@
 #include "common/libc.h"
 #include "common/ftoi.h"
 #include "game/FEScreen.h"
+#include "game/GameCtx.h"
 #include "game/Tricks.h"
 
 // Functions of 0x00184000..0x00187FFF whose class and translation unit are not known yet.
@@ -1081,5 +1082,142 @@ void func_00187DF8(void *arg0, void *arg1, f32 fparg0)
     else
         v = v <? 1.0f;
     *(f32 *)((char *)arg0 + 0x10) = v;
+}
+#endif
+
+void func_00185578(int arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    *(int *)(arg0 + 0xC) = 0;
+    *(int *)(arg0 + 0x10) = 0;
+    for (int i = 0; i < *(int *)(arg0 + 8); i++)
+    {
+        *(int *)(*(int *)(arg0 + 0x14) + i * 4) = 0;
+        *(f32 *)(*(int *)(arg0 + 0x18) + i * 4) = 1.0f;
+        *(int *)(*(int *)(arg0 + 0x1C) + i * 4) = 0;
+        *(f32 *)(*(int *)(arg0 + 0x20) + i * 4) = 1.0f;
+    }
+    *(int *)(arg0 + 0x28) = 0;
+}
+
+void func_00186430(UnkObj187700 *arg0Void, f32 fparg0)
+{
+    char *arg0 = (char *)arg0Void;
+    int k = 0;
+    do
+    {
+        int start;
+        char *sub;
+        int base;
+        int count;
+        if (k == 0)
+        {
+            sub = arg0 + 0x28;
+            start = *(int *)(arg0 + 0x10);
+            count = *(int *)(arg0 + 8) - 1;
+            base = *(int *)(arg0 + 0);
+        }
+        else
+        {
+            start = *(int *)(arg0 + 0x14);
+            sub = arg0 + 0x58;
+            base = *(int *)(arg0 + 4);
+            count = *(int *)(arg0 + 0xC);
+        }
+        for (int i = 0; i < count; i++)
+        {
+            char *item = (char *)(((start + i) % 20) * 0x28 + base);
+            f32 f8 = *(f32 *)(item + 8);
+            f32 fC = *(f32 *)(item + 0xC);
+            f32 f1C = *(f32 *)(item + 0x1C);
+            *(f32 *)(item + 8) = f8 + 2.0f * ((*(f32 *)(item + 0x10) - f8) * fparg0);
+            *(f32 *)(item + 0xC) = fC + 2.0f * ((*(f32 *)(item + 0x14) - fC) * fparg0);
+            *(f32 *)(item + 0x1C) = f1C + 2.0f * ((*(f32 *)(*(char **)(arg0 + 0x90) + 0xC) - f1C) * fparg0);
+            if (*(int *)(item + 0x24) == 1)
+            {
+                f32 f18 = *(f32 *)(item + 0x18) - fparg0 * 1.5f;
+                *(f32 *)(item + 0x18) = f18;
+                if (f18 < 0.0f)
+                {
+                    *(int *)(item + 0x24) = 0;
+                }
+            }
+            else
+            {
+                f32 f18 = *(f32 *)(item + 0x18);
+                *(f32 *)(item + 0x18) = f18 + 2.0f * ((0.7f - f18) * fparg0);
+            }
+        }
+        f32 s10 = *(f32 *)(sub + 0x10);
+        f32 s18 = *(f32 *)(sub + 0x18);
+        f32 s20 = *(f32 *)(sub + 0x20);
+        f32 s2C = *(f32 *)(sub + 0x2C);
+        *(f32 *)(sub + 0x10) = s10 + (*(f32 *)(*(char **)(arg0 + 0x90) + 0x34) - s10) * fparg0 * 7.0f;
+        *(f32 *)(sub + 0x18) = s18 + (*(f32 *)(*(char **)(arg0 + 0x90) + 0x40) - s18) * fparg0 * 7.0f;
+        *(f32 *)(sub + 0x20) = s20 + (*(f32 *)(*(char **)(arg0 + 0x90) + 0x4C) - s20) * fparg0 * 7.0f;
+        *(f32 *)(sub + 0x2C) = s2C + (*(f32 *)(*(char **)(arg0 + 0x90) + 0x58) - s2C) * fparg0 * 7.0f;
+        k++;
+    } while (k < 2);
+    *(f32 *)(arg0 + 0x24) += (*(f32 *)(*(char **)(arg0 + 0x90) + 0x18) - *(f32 *)(arg0 + 0x24)) * fparg0 * 7.0f;
+    *(f32 *)(arg0 + 0x1C) += fparg0;
+    int st = *(int *)(arg0 + 0x18);
+    if (st == 2)
+    {
+        if (*(f32 *)(arg0 + 0x1C) > 2.25f)
+        {
+            *(int *)(arg0 + 0x18) = 0;
+        }
+    }
+    else if (st == 3)
+    {
+        if (*(f32 *)(arg0 + 0x1C) > 2.5f)
+        {
+            *(int *)(arg0 + 0x18) = 0;
+        }
+    }
+}
+
+int Action182F88(int);                          // 0x001264F0
+void CopyStruct98_1219C0(void *, void *);       // 0x001219C0
+void *FindPickupDef(const char *);              // 0x00126518
+const char *GetScooterModel1561D8(int);         // 0x001561D8
+void func_0011FE08(char *, char *);             // 0x0011FE08
+
+#ifdef NON_MATCHING
+// 0x00184F38: 92/101 diffs — sp0 stack size and switch block layout.
+int func_00184F38(char *arg0, char *arg1, int arg2, int arg3)
+{
+    char sp0[64];
+    int *temp_a2 = (int *)(arg2 + gGameCtx262250->mArr30C[arg3] * 4);
+    int s5 = Action182F88(temp_a2[0x50 / 4]);
+    void *s4 = FindPickupDef(GetScooterModel1561D8(arg3));
+    const char *diffName;
+    switch (gGameCtx262250->mField360)
+    {
+    case 1:
+        diffName = "scooter_diff_normal";
+        break;
+    case 2:
+        diffName = "scooter_diff_hard";
+        break;
+    default:
+        diffName = "scooter_diff_easy";
+        break;
+    }
+    void *s0 = FindPickupDef(diffName);
+    sprintf(sp0, "scooter_imp_%d", gGameCtx262250->mArr30C[arg3]);
+    void *s1 = FindPickupDef(sp0);
+    void *s3 = FindPickupDef("scooter_sick");
+    if (s5 != 0 && s4 != 0 && s0 != 0 && s1 != 0 && s3 != 0)
+    {
+        CopyStruct98_1219C0(arg0, (void *)s5);
+        func_0011FE08(arg0, (char *)s4);
+        func_0011FE08(arg0, (char *)s0);
+        func_0011FE08(arg0, (char *)s1);
+        CopyStruct98_1219C0(arg1, arg0);
+        func_0011FE08(arg1, (char *)s3);
+        return 1;
+    }
+    return 0;
 }
 #endif

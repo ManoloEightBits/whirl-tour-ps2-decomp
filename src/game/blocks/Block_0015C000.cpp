@@ -780,3 +780,20 @@ f32 func_0015EC10(void *arg0)
     f32 z = *(f32 *)(p + 0xB8);
     return sqrtf(x * x + z * z);
 }
+
+#ifdef NON_MATCHING
+// 0x0015F158: 25/44 diffs — u8 index CSE into Sub28 array.
+void func_0015F158(char *arg0)
+{
+    Vec3f sp0;
+    Mat4x4f mat;
+    Vec3f sp50;
+
+    *(int *)(arg0 + 0x20) &= ~2;
+    Mat4x4Mul1B3EC8(&mat, *(const Mat4x4f **)(arg0 + 0x130), (const Mat4x4f *)(arg0 + 0xB0));
+    u8 idx = *(u8 *)(arg0 + 0x13C);
+    void *a2 = (idx < 4U) ? (void *)(arg0 + idx * 0x1C + 0x28) : 0;
+    f32 d = (*(u8 *)(arg0 + 0x13C) < 4U) ? *(f32 *)(arg0 + *(u8 *)(arg0 + 0x13C) * 0x1C + 0x34) : 1e7f;
+    func_0015D938(arg0, (char *)&mat + 0x30, a2, (f32 *)&sp50, &sp0, sqrtf(d));
+}
+#endif

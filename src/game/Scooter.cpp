@@ -72,7 +72,7 @@ void Scooter::CreatePlayerCollision(int arg1, Vec3f *arg2)
     func_001F48E0(mField1D0, mPhysObj1D8, -1.0f);
 }
 
-extern void func_0017F1B0();
+void func_0017F1B0(Scooter *);
 
 extern void func_0018F980();
 
@@ -1265,3 +1265,477 @@ void func_0017F728(Scooter *arg0)
 {
     arg0->mField6C += FloatToInt(GetHealthBonus1257B8() * arg0->mHealth * 0.01f);
 }
+
+struct UnkObj1855F0;
+struct UnkObj185458;
+struct Mat4x4f_1B3490;
+struct UnkObj119210;
+struct UnkObj18F920;
+struct Emitter18EC88;
+struct UnkObj186178;
+struct UnkObj180520;
+struct UnkObj1804E8
+{
+    f32 GetField00();         // 0x00180558
+    void SubField00(f32);     // 0x00180548
+    void Destroy();           // 0x001804E8
+};
+
+void func_00174630(char *, f32);                       // 0x00174630
+void func_001855F0(UnkObj1855F0 *, int, f32);          // 0x001855F0
+void func_00185458(UnkObj185458 *, int, f32);          // 0x00185458
+void func_001B3490(Mat4x4f_1B3490 *, const Mat4x4f_1B3490 *); // 0x001B3490
+void Mat4x4TransformPoint1B3928(void *, f32 *, int);   // 0x001B3928
+void func_0018FA38(void *, f32);                       // 0x0018FA38
+void func_00119210(UnkObj119210 *, f32);               // 0x00119210
+void func_001F48A0(int);                               // 0x001F48A0
+f32 GetSickMeterDec1255D8();                           // 0x001255D8
+f32 GetAdrenalineMeterDec1255F8();                     // 0x001255F8
+void func_0018F920(UnkObj18F920 *, const Vec3f *);     // 0x0018F920
+void func_0018F940(UnkObj18F920 *, const Vec3f *);     // 0x0018F940
+void func_0018F960(UnkObj18F920 *, const Vec3f *);     // 0x0018F960
+f32 Sin1B1910(f32);                                    // 0x001B1910
+f32 Cos1B19E8(f32);                                    // 0x001B19E8
+void func_0018EC88(Emitter18EC88 *, f32);              // 0x0018EC88
+void func_00192820(UnkNode *, f32);                    // 0x00192820
+void func_00186178(UnkObj186178 *, f32);               // 0x00186178
+void func_00180520(UnkObj180520 *, Vec3f *);           // 0x00180520
+void func_00119350(int, f32 *, f32 *, int);            // 0x00119350
+void func_001988E0(int, f32 *, f32 *, f32);            // 0x001988E0
+void ApproachShadowMapLight151628(f32 *, const f32 *, f32); // 0x00151628
+
+#ifdef NON_MATCHING
+// 0x0017D6D0: 447/540 diffs — stack frame size (-0x120) matches with block-scoped locals;
+// register allocation ($s0..$s7, $fp, $f24 = 3.0f) and Vec3f member copies differ.
+void func_0017D6D0(Scooter *arg0, f32 fparg0)
+{
+    f32 *sp44;
+
+    *(f32 *)((char *)arg0 + 0xC) = fparg0;
+    void *temp_a1 = *(void **)((char *)arg0 + 0x1A8);
+    *(f32 *)((char *)arg0 + 0x5A8) += fparg0;
+    *(int *)((char *)arg0 + 0x1B0) = *(int *)((char *)temp_a1 + 0x1C);
+    *(int *)((char *)arg0 + 0x1AC) = *(int *)((char *)temp_a1 + 0x18);
+    *(int *)((char *)arg0 + 0x1B4) = *(int *)((char *)temp_a1 + 0x28);
+    *(f32 *)((char *)arg0 + 0x1B8) = *(f32 *)((char *)temp_a1 + 0x60);
+    *(f32 *)((char *)arg0 + 0x1BC) = *(f32 *)((char *)temp_a1 + 0x6C);
+    func_001855F0(*(UnkObj1855F0 **)((char *)arg0 + 0x20C), (int)temp_a1, fparg0);
+    if (arg0->mField27C > 0 && arg0->mField280 != 0)
+    {
+        for (int i = 0; i < arg0->mField27C; i++)
+        {
+            int flags = *(int *)((char *)arg0 + 0x1AC);
+            func_00185458(*(UnkObj185458 **)((char *)arg0 + 0x20C), ((int *)arg0->mField280)[i] | flags, 0.00016666667f);
+        }
+        arg0->mField280 = 0;
+        arg0->mField27C = 0;
+    }
+    if (arg0->mField210 >= 0)
+    {
+        *(int *)((char *)arg0 + 0x214) = arg0->mField210;
+    }
+    char *d4 = *(char **)((char *)arg0 + 0x1D4);
+    Vec3f *var_s7;
+    Vec3f *var_s1;
+    if (*(int *)(d4 + 0xC) & 1)
+    {
+        *(int *)((char *)arg0 + 0x1C) = 1;
+        *(Vec3f *)((char *)arg0 + 0x20) = *(Vec3f *)(d4 + 0x28);
+        *(Vec3f *)((char *)arg0 + 0x2C) = *(Vec3f *)(d4 + 0x10);
+        *(Vec3f *)((char *)arg0 + 0x44) = *(Vec3f *)(d4 + 0x1C);
+        *(Vec3f *)((char *)arg0 + 0x38) = arg0->mPos78;
+        ((Vec3f *)((char *)arg0 + 0x50))->x = *(f32 *)(d4 + 0x1C) - arg0->mPos78.x;
+        ((Vec3f *)((char *)arg0 + 0x50))->y = *(f32 *)(d4 + 0x20) - arg0->mPos78.y;
+        ((Vec3f *)((char *)arg0 + 0x50))->z = *(f32 *)(d4 + 0x24) - arg0->mPos78.z;
+        Mat4x4f m;
+        func_001B3490((Mat4x4f_1B3490 *)&m, (const Mat4x4f_1B3490 *)((char *)arg0 + 0xE0));
+        Mat4x4TransformPoint1B3928(&m, (f32 *)((char *)arg0 + 0x44), (int)((char *)arg0 + 0x5C));
+        arg0->mFlags18 |= 0x40;
+        *(int *)(*(char **)((char *)arg0 + 0x1D4) + 0xC) &= ~1;
+        *(Vec3f *)((char *)arg0 + 0x608) = *(Vec3f *)((char *)arg0 + 0x84);
+        var_s7 = &arg0->mPos78;
+        var_s1 = (Vec3f *)((char *)arg0 + 0x84);
+    }
+    else
+    {
+        var_s7 = &arg0->mPos78;
+        var_s1 = (Vec3f *)((char *)arg0 + 0x84);
+        arg0->mFlags18 &= ~0x40;
+    }
+    func_00174348(arg0);
+    sp44 = (f32 *)arg0->GetPtr130();
+    func_0018FA38(arg0->mState208, fparg0);
+    func_00174630((char *)arg0, fparg0);
+    func_00119210(*(UnkObj119210 **)((char *)arg0 + 0x1A0), *(f32 *)((char *)arg0 + 0x51C) * fparg0);
+    func_001F48A0(arg0->mField1D0);
+    ((IP_RotCtrl *)arg0->mField1DC)->func_00118300(sp44);
+    arg0->mAdrenaline -= GetSickMeterDec1255D8() * fparg0;
+    if (arg0->mAdrenaline > GetSickMeterMax1255C8())
+    {
+        arg0->mAdrenaline = GetSickMeterMax1255C8();
+        arg0->mFlags18 |= 4;
+        arg0->mParams1C0 = *(UnkScooterParams1C0 **)((char *)arg0 + 0x1C8);
+    }
+    else if (arg0->mAdrenaline <= 0.0f)
+    {
+        arg0->mAdrenaline = 0.0f;
+        arg0->mFlags18 &= ~4;
+        arg0->mParams1C0 = *(UnkScooterParams1C0 **)((char *)arg0 + 0x1C4);
+    }
+    if ((*(int *)((char *)arg0 + 0x1AC) & 0x2000) && arg0->mAdrenaline > 0.1f)
+    {
+        arg0->mAdrenaline -= GetAdrenalineMeterDec1255F8() * fparg0;
+        arg0->mFlags18 |= 0x400;
+    }
+    else
+    {
+        arg0->mFlags18 &= ~0x400;
+    }
+    if (arg0->mHealth < 0.0f)
+    {
+        arg0->mHealth = 0.0f;
+    }
+    {
+        Vec3f sp0;
+        Vec3f sp10;
+        f32 sp20[8];
+        f32 sp40;
+        sp0.x = arg0->mPos78.x;
+        sp0.z = var_s7->z;
+        sp0.y = (var_s7->y - 0.4f) + 0.15f;
+        func_0018F920(*(UnkObj18F920 **)((char *)arg0 + 0x1F0), &sp0);
+        char *e4 = *(char **)((char *)arg0 + 0x1E4);
+        if (e4 != 0)
+        {
+            f32 f534 = *(f32 *)((char *)arg0 + 0x534);
+            f32 ang;
+            if (*(u16 *)(e4 + 0xBC) < 2U)
+            {
+                f32 off = (f534 * *(f32 *)((char *)arg0 + 0x538) >= 0.0f) ? 2.3561945f : -2.3561945f;
+                ang = arg0->mField98 + off;
+            }
+            else
+            {
+                f32 off = (f534 >= 0.0f) ? 2.3561945f : -2.3561945f;
+                ang = arg0->mField98 - off;
+            }
+            sp10.x = ((0.1f * var_s1->x) + Sin1B1910(ang)) * 3.0f;
+            sp10.y = ((0.1f * var_s1->y) + 0.5f) * 3.0f;
+            sp10.z = ((0.1f * var_s1->z) + Cos1B19E8(ang)) * 3.0f;
+            func_0018F960(*(UnkObj18F920 **)((char *)arg0 + 0x1F0), &sp10);
+        }
+        sp10.z = var_s1->z * 0.8f;
+        sp10.x = var_s1->x * 0.8f;
+        sp10.y = var_s1->y * 0.8f;
+        func_0018F940(*(UnkObj18F920 **)((char *)arg0 + 0x1F0), &sp10);
+        func_0018EC88(*(Emitter18EC88 **)((char *)arg0 + 0x1F0), fparg0);
+        for (int i = 0; i < 0x18; i++)
+        {
+            if (arg0->mCounts284[i] > 0)
+            {
+                for (int j = 0; j < arg0->mCounts284[i]; j++)
+                {
+                    func_00192820(arg0->mNodes2E4[i + j], fparg0);
+                }
+            }
+        }
+        func_00172A18(arg0);
+        if (arg0->mSpeedBoostAmount > 0.0f)
+        {
+            arg0->mSpeedBoostAmount -= fparg0;
+        }
+        if (arg0->mSpinBoostAmount > 0.0f)
+        {
+            arg0->mSpinBoostAmount -= fparg0;
+        }
+        if (arg0->mJumpBoostAmount > 0.0f)
+        {
+            arg0->mJumpBoostAmount -= fparg0;
+        }
+        if (arg0->mBalanceBoostAmount > 0.0f)
+        {
+            arg0->mBalanceBoostAmount -= fparg0;
+        }
+        if (!(*(int *)((char *)arg0 + 0x1AC) & 0x40000000))
+        {
+            *(f32 *)((char *)arg0 + 0x5F0) = 0.0f;
+        }
+        else
+        {
+            *(f32 *)((char *)arg0 + 0x5F0) += fparg0;
+        }
+        func_00186178(*(UnkObj186178 **)((char *)arg0 + 0x500), fparg0);
+        UnkObj1804E8 *fc = *(UnkObj1804E8 **)((char *)arg0 + 0x1FC);
+        if (fc != 0)
+        {
+            fc->SubField00(fparg0);
+            if ((*(UnkObj1804E8 **)((char *)arg0 + 0x1FC))->GetField00() <= 0.0f)
+            {
+                func_00180520(*(UnkObj180520 **)((char *)arg0 + 0x1FC), &sp0);
+                if (((sp0.x * sp0.x) + (sp0.y * sp0.y) + (sp0.z * sp0.z)) < 0.0001f && arg0->mHealth > 0.0f)
+                {
+                    (*(UnkObj1804E8 **)((char *)arg0 + 0x1FC))->Destroy();
+                    *(int *)((char *)arg0 + 0x1FC) = 0;
+                }
+            }
+        }
+        int st = arg0->mState208->mState00;
+        int a3 = 0;
+        if (st != 6)
+        {
+            a3 = (st != 0xE);
+        }
+        func_00119350((int)arg0->mField1A0, sp20, &sp40, a3);
+        Mat4x4TransformPoint1B3928(sp44, sp20, (int)&sp10);
+        sp0.x = sp10.x;
+        sp0.z = sp10.z;
+        sp0.y = sp10.y + 3000.0f;
+        func_001988E0(*(int *)((char *)arg0 + 0x10), &sp0.x, &sp10.x, sp40 + 0.6f);
+        ApproachShadowMapLight151628((f32 *)((char *)arg0 + 0x14), (const f32 *)var_s7, fparg0);
+    }
+    if (*(int *)((char *)arg0 + 0x1F4) != 0)
+    {
+        PhysicsClear1F34B0(arg0->mPhysObj1D8, 1);
+        if (arg0->mField364 != 0)
+        {
+            for (int i = 0; i < arg0->mParams1C0->mField504; i++)
+            {
+                arg0->mField350[i]->Release141A18();
+                arg0->mField350[i]->Start1419A0(0);
+            }
+        }
+        else
+        {
+            for (int i = 0; i < arg0->mParams1C0->mField504; i++)
+            {
+                arg0->mField354[i]->Release141A18();
+                arg0->mField354[i]->Start1419A0(0);
+            }
+        }
+        *(int *)((char *)arg0 + 0x1F4) = 0;
+    }
+}
+#endif
+
+void func_001734C0(void *, void *, void *, void *, void *); // 0x001734C0
+struct UnkObj180198;
+void func_00180198(int, UnkObj180198 *);                     // 0x00180198
+
+#ifdef NON_MATCHING
+// 0x0017D310: 2/115 diffs — scheduling swap at +0x07C/+0x090 between $s6 (mCounts284) and $s7 (+0x84).
+void func_0017D310(void *arg0, Scooter *arg1)
+{
+    Vec3f sp0;
+    Vec3f sp10;
+
+    if (*(int *)((char *)arg0 + 0x10) == 0)
+    {
+        int snd = ((int (*)(void *, int))func_0011A940)(arg1->mField368, 3);
+        if (snd != 0)
+        {
+            arg1->mField370->Release141A18();
+            arg1->mField370->SetSoundId(snd);
+            arg1->mField370->Start1419A0(0);
+        }
+    }
+    arg1->mField35C = -1;
+    Vec3f *vel = (Vec3f *)((char *)arg1 + 0x84);
+    Vec3f *pos = &arg1->mPos78;
+    void *s18c = (char *)arg1 + 0x18C;
+    void *d4 = (char *)arg1 + 0xD4;
+    for (int i = 0; i < 1; i++)
+    {
+        arg1->mField344[i]->Release141A18();
+    }
+    for (int i = 0; i < 0x18; i++)
+    {
+        for (int j = 0; j < arg1->mCounts284[i]; j++)
+        {
+            func_00194F90(arg1->mNodes2E4[i + j]);
+        }
+    }
+    const Vec3f sp20 = { -0.95f, 0.0f, -0.95f };
+    sp0.y = -1.0f;
+    sp0.x = 0.0f;
+    sp0.z = 0.0f;
+    func_001734C0(arg1, pos, &sp0, s18c, d4);
+    f32 x = *(f32 *)((char *)arg1 + 0x84) * sp20.x;
+    f32 y = vel->y * sp20.y;
+    f32 z = vel->z * sp20.z;
+    sp10.x = x;
+    sp10.y = y;
+    sp10.z = z;
+    f32 *p14 = (f32 *)((char *)arg1->mField1CC + 0x14);
+    *(f32 *)((char *)arg1->mField1CC + 0x14) = x;
+    p14[1] = y;
+    p14[2] = z;
+}
+#endif
+
+void func_0017D4E0(void *arg0, Scooter *arg1)
+{
+    Vec3f sp0;
+    Vec3f sp10;
+
+    if (*(int *)((char *)arg0 + 0x10) == 0)
+    {
+        *(void **)((char *)arg1->mState208 + 0x1C) = (void *)&func_00180198;
+        Action1B88F0__9AnimModel(arg1->mField1A0);
+        func_0011A590(arg1->mField1A0);
+        if (arg1->mHealth > 0.0f)
+        {
+            func_0011A3E0(arg1->mField1A0, 0x100FA);
+        }
+        EndCombo185B78(arg1->mCombo500, 1);
+    }
+    arg1->mField35C = -1;
+    for (int i = 0; i < 1; i++)
+    {
+        arg1->mField344[i]->Release141A18();
+    }
+    for (int i = 0; i < 0x18; i++)
+    {
+        for (int j = 0; j < arg1->mCounts284[i]; j++)
+        {
+            func_00194F90(arg1->mNodes2E4[i + j]);
+        }
+    }
+    sp0.y = -1.0f;
+    sp0.x = 0.0f;
+    sp0.z = 0.0f;
+    func_001734C0(arg1, &arg1->mPos78, &sp0, (char *)arg1 + 0x18C, (char *)arg1 + 0xD4);
+    Vec3f *p10 = &sp10;
+    sp10.x = 0.0f;
+    p10->y = -9.8f;
+    sp10.z = 0.0f;
+    f32 x = sp10.x;
+    f32 y = sp10.y;
+    f32 z = sp10.z;
+    f32 *p14 = (f32 *)((char *)arg1->mField1CC + 0x14);
+    *(f32 *)((char *)arg1->mField1CC + 0x14) = x;
+    p14[1] = y;
+    p14[2] = z;
+    void *cc1 = (void *)arg1->mField1CC;
+    *(f32 *)((char *)cc1 + 0x8) = z;
+    *(int *)((char *)cc1 + 0x4) |= 1;
+    void *cc2 = (void *)arg1->mField1CC;
+    *(f32 *)((char *)cc2 + 0x10) = z;
+    *(int *)((char *)cc2 + 0x4) |= 4;
+}
+
+struct AnimModel
+{
+    void SetVec60(const Vec3f *); // 0x0011A7F8
+    void Nop11A818();             // 0x0011A818
+};
+
+void func_00172E10(Scooter *arg0)
+{
+    Vec3f sp0;
+    Vec3f sp10;
+
+    Mat4x4f *m130 = (Mat4x4f *)arg0->mBlock130;
+    f32 c = Cos1B19E8(-0.7853982f);
+    f32 s = Sin1B1910(-0.7853982f);
+    sp0.x = c;
+    sp0.y = -2.0f;
+    sp0.z = s;
+    Vec3Normalize1B50D8(&sp0);
+    MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(m130, &sp0, &sp10);
+    ((AnimModel *)arg0->mField1A0)->SetVec60(&sp10);
+    glPushMatrix();
+    glMultMatrixf((const f32 *)m130);
+    glTranslatef(0.0f, -0.4f, 0.0f);
+    ((AnimModel *)arg0->mField1A0)->Nop11A818();
+    glPopMatrix();
+}
+
+void func_00193100(UnkNode *); // 0x00193100
+
+void func_0017F1B0(Scooter *arg0)
+{
+    glPushMatrix();
+    glTranslatef(0.0f, arg0->mField180 + -0.4f, 0.0f);
+    for (int i = 0; i < 0x18; i++)
+    {
+        for (int j = 0; j < arg0->mCounts284[i]; j++)
+        {
+            func_00193100(arg0->mNodes2E4[i + j]);
+        }
+    }
+    glPopMatrix();
+}
+
+#ifdef NON_MATCHING
+// 0x0017FA90 / 0x0017FBF8: spin-combo loop header nop & mov.s scheduling.
+void func_0017FA90(void *arg0, Scooter *arg1)
+{
+    *(int *)((char *)arg0 + 4) &= ~0x38800000;
+    Action1B88F0__9AnimModel(arg1->mField1A0);
+    Action1B8908__9AnimModel(arg1->mField1A0);
+    *(int *)((char *)arg1 + 0x620) = 0;
+    *(f32 *)((char *)arg1 + 0x624) = 1.0f;
+    SetField54__9AnimModelf(arg1->mField1A0, 1.0f);
+    if (arg1->mField518 != 0)
+    {
+        int dir = 0;
+        while (fabsf(arg1->mField98 - arg1->mField510) >= 2.6179938f)
+        {
+            dir = (arg1->mField510 < arg1->mField98) ? 1 : -1;
+            *(int *)((char *)arg1->mCombo500 + 0x298) += 1;
+            if ((arg1->mField98 - arg1->mField510) >= 0.0f)
+            {
+                arg1->mField510 += 3.1415927f;
+            }
+            else
+            {
+                arg1->mField510 += -3.1415927f;
+            }
+        }
+        if (dir != 0)
+        {
+            if (arg1->mField514 != 0 && arg1->mField514 != dir)
+            {
+                Method186040__12UnkObj186040(arg1->mCombo500);
+            }
+            arg1->mField514 = dir;
+        }
+    }
+}
+
+void func_0017FBF8(void *arg0, Scooter *arg1)
+{
+    Action1B88F0__9AnimModel(arg1->mField1A0);
+    Action1B8908__9AnimModel(arg1->mField1A0);
+    SetField54__9AnimModelf(arg1->mField1A0, 1.0f);
+    *(int *)((char *)arg0 + 4) &= ~0x38000000;
+    *(int *)&arg1->mFlags18 &= ~0x180;
+    *(int *)((char *)arg1 + 0x5E0) = 0;
+    *(int *)((char *)arg1->mField1CC + 4) &= ~7;
+    if (arg1->mField518 != 0)
+    {
+        int dir = 0;
+        while (fabsf(arg1->mField98 - arg1->mField510) >= 2.6179938f)
+        {
+            dir = (arg1->mField510 < arg1->mField98) ? 1 : -1;
+            *(int *)((char *)arg1->mCombo500 + 0x298) += 1;
+            if ((arg1->mField98 - arg1->mField510) >= 0.0f)
+            {
+                arg1->mField510 += 3.1415927f;
+            }
+            else
+            {
+                arg1->mField510 += -3.1415927f;
+            }
+        }
+        if (dir != 0)
+        {
+            if (arg1->mField514 != 0 && arg1->mField514 != dir)
+            {
+                Method186040__12UnkObj186040(arg1->mCombo500);
+            }
+            arg1->mField514 = dir;
+        }
+    }
+}
+#endif

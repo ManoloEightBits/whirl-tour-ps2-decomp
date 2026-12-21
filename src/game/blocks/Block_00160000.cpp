@@ -701,3 +701,32 @@ void func_001619E8(int arg0, Vec3f *arg1)
     }
     Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(s0, &sp0, arg0 + 0x40);
 }
+
+extern "C" f32 sqrtf(f32);
+extern "C" void func_001617F8(UnkObj1618D0 *arg0, f32 fparg0)
+{
+    if (fparg0 != *(f32 *)((char *)arg0 + 0x28))
+    {
+        char *v0;
+        if (!(arg0->GetField1C() & 0x2000) || (v0 = *(char **)(*(char **)((char *)arg0 + 0x100) + 0x24), sqrtf(*(f32 *)(v0 + 0xB0) * *(f32 *)(v0 + 0xB0) + *(f32 *)(v0 + 0xB8) * *(f32 *)(v0 + 0xB8)) < 0.75f))
+        {
+            f32 maxVal = *(f32 *)((char *)arg0 + 0x2C);
+            *(u32 *)&arg0->mField1C &= ~0x200;
+            if (fparg0 <= maxVal)
+            {
+                if (fparg0 < 0.0f)
+                {
+                    *(f32 *)((char *)arg0 + 0x28) = 0.0f;
+                }
+                else
+                {
+                    *(f32 *)((char *)arg0 + 0x28) = fparg0;
+                }
+            }
+            else
+            {
+                *(f32 *)((char *)arg0 + 0x28) = maxVal;
+            }
+        }
+    }
+}

@@ -831,7 +831,7 @@ int UnkObj1832A0::GetField444()
 }
 
 #ifdef NON_MATCHING
-// 48/48 diffs (stack frame / saved reg allocation around ResourceRelease1829B8)
+// 0x001832A8: 20/84 diffs — unsigned min (val - (limit <? val)) scheduling at end.
 void func_001832A8(int arg0, int arg1)
 {
     Resource1829B8 *cur = *(Resource1829B8 **)(arg0 + 0x434);
@@ -841,7 +841,28 @@ void func_001832A8(int arg0, int arg1)
         int tag = *(int *)((char *)cur + 8);
         if ((arg1 == 0 && tag != 0x2710) || tag == arg1)
         {
-            ResourceRelease1829B8(cur, *(void (**)(void *, int))(arg0 + 0x44C), arg1 == 0);
+            void (*cb)(void *, int) = *(void (**)(void *, int))(arg0 + 0x44C);
+            int force = (arg1 == 0);
+            if (--cur->mRefCount0E == 0 || force != 0)
+            {
+                if (cur->mNext00 != 0 || cur->mPrev04 != 0)
+                {
+                    ListRemove1BD360(cur);
+                }
+                if (cur->mKind10 == 0)
+                {
+                    if (cb != 0)
+                    {
+                        cb(cur->mData94, 0);
+                    }
+                    AssetBundleDestroy1B93D0(cur->mData94);
+                }
+                if (cur->mKind10 == 1)
+                {
+                    FontDestroy1BAB90((Font1BAB90 *)cur->mData94);
+                }
+                MemFree1BD978(cur);
+            }
         }
         cur = next;
         next = (Resource1829B8 *)next->mNext00;
@@ -852,12 +873,9 @@ void func_001832A8(int arg0, int arg1)
         u32 val = *(u32 *)(arg0 + 8);
         u32 limit = *obj;
         *(int *)(arg0 + 0xC) = 0;
-        if (val < limit)
-            val = 0;
-        else
-            val -= limit;
-        *(u32 *)(arg0 + 8) = val;
-        func_001BDC18((UnkObj1BDC18 *)obj, val);
+        u32 rem = val - (val <? limit);
+        *(u32 *)(arg0 + 8) = rem;
+        func_001BDC18((UnkObj1BDC18 *)obj, rem);
         func_0012CB58(*(UnkObj12CAD0 **)(arg0 + 0x440));
     }
 }
@@ -1054,9 +1072,10 @@ struct UnkObj182C00
 };
 
 #ifdef NON_MATCHING
-// 0x00182C00: still differs from the game.
+// 0x00182C00: 34/38 diffs — hoisting return value 1 into $s3.
 int func_00182C00(UnkObj182C00 *arg0, int arg1, const char *arg2, int arg3, int arg4)
 {
+    int ret = 1;
     do { arg0->mField04 = arg1; } while (0);
     arg0->mField00 = 0;
     arg0->mField0C = 0;
@@ -1073,7 +1092,7 @@ int func_00182C00(UnkObj182C00 *arg0, int arg1, const char *arg2, int arg3, int 
         arg0->mField0C = req->GetSize08();
         func_001BFB00((int)req);
     }
-    return 1;
+    return ret;
 }
 #endif
 
@@ -1185,7 +1204,7 @@ int func_00183D60(AnimClip1B7 *arg0, int arg1, int arg2, char *arg3)
 void Mat4x4TransformPoint1B3928(void *, f32 *, int);
 
 #ifdef NON_MATCHING
-// 0x00180880: 32/54 diffs; byte-store loop scheduling.
+// 0x00180880: 42/58 diffs — byte-store loop scheduling.
 void func_00180880(void *arg0Void, void *arg1Void, int arg2)
 {
     char *arg0 = (char *)arg0Void;
@@ -1195,17 +1214,16 @@ void func_00180880(void *arg0Void, void *arg1Void, int arg2)
     v->x = 0.0f;
     v->z = 0.0f;
     v->y = 0.0f;
+    s8 *dst = (s8 *)(arg0 + 0x23);
+    f32 *src = (f32 *)(arg1 + 0x18);
     *(f32 *)(arg0 + 0x1C) = *(f32 *)(arg1 + 0x14) * 0.5f;
     *(f32 *)(arg0 + 0x18) = *(f32 *)(arg1 + 0x10) * 0.5f;
-    u8 *v1 = (u8 *)(arg0 + 0x20);
-    f32 *a0 = (f32 *)(arg1 + 0x18);
-    for (u32 i = 0; i < 4; i++)
+    for (u32 i = 0; i < 4U; i++, dst += 4, src += 3)
     {
-        v1[i * 4 + 0] = (s8)(int)(a0[0] * 128.0f);
-        v1[i * 4 + 1] = (s8)(int)(a0[1] * 128.0f);
-        v1[i * 4 + 2] = (s8)(int)(a0[2] * 128.0f);
-        do { v1[i * 4 + 3] = 0x80; } while (0);
-        a0 += 3;
+        dst[-3] = (s8)(int)(src[0] * 128.0f);
+        dst[-2] = (s8)(int)(src[1] * 128.0f);
+        dst[-1] = (s8)(int)(src[2] * 128.0f);
+        dst[0] = (s8)0x80;
     }
 }
 #endif
@@ -1213,25 +1231,72 @@ void func_00180880(void *arg0Void, void *arg1Void, int arg2)
 struct LNode1BD260;
 void ListAddTail1BD240(int, LNode1BD260 *);
 
-#ifdef NON_MATCHING
-// 0x00183158: 21/38 diffs; struct field init order & ListAddTail1BD240 check.
+struct Node183158
+{
+    int m0;
+    int m4;
+    int m8;
+    s16 mC;
+    u16 mE;
+    int m10;
+    char m14[0x80];
+    int m94;
+    void *operator new(u32 sz) throw() { return (void *)MemAlloc1BD958(sz); }
+    Node183158(int a1, int a2, const char *a3)
+    {
+        m4 = 0;
+        do { m0 = 0; } while (0);
+        m8 = a1;
+        mC = 0;
+        m10 = 0;
+        mE = 1;
+        strncpy(m14, a3, 0x7F);
+        m94 = a2;
+    }
+};
+
+// 0x00183158
 void func_00183158(int arg0, int arg1, int arg2, const char *arg3)
 {
-    char *v0 = (char *)MemAlloc1BD958(0x98);
+    Node183158 *v0 = new Node183158(arg1, arg2, arg3);
     if (v0 != 0)
     {
-        *(int *)(v0 + 4) = 0;
-        do { *(int *)(v0 + 0) = 0; } while (0);
-        *(int *)(v0 + 8) = arg1;
-        *(int *)(v0 + 0xC) = 0;
-        *(int *)(v0 + 0x10) = 0;
-        *(u16 *)(v0 + 0xE) = 1;
-        strncpy(v0 + 0x14, arg3, 0x7F);
-        *(int *)(v0 + 0x94) = arg2;
-        if (v0 != 0)
-        {
-            ListAddTail1BD240(arg0 + 0x434, (LNode1BD260 *)v0);
-        }
+        ListAddTail1BD240(arg0 + 0x434, (LNode1BD260 *)v0);
+    }
+}
+
+struct Node1831F8
+{
+    int m0;
+    int m4;
+    int m8;
+    s16 mC;
+    u16 mE;
+    int m10;
+    char m14[0x80];
+    int m94;
+    void *operator new(u32 sz) throw() { return (void *)MemAlloc1BD958(sz); }
+    Node1831F8(int a1, int a2, const char *a3)
+    {
+        m4 = 0;
+        do { m0 = 0; } while (0);
+        m8 = a1;
+        m10 = 1;
+        mC = 0;
+        strncpy(m14, a3, 0x7F);
+        mE = 1;
+        m94 = a2;
+    }
+};
+
+#ifdef NON_MATCHING
+// 0x001831F8: 36/40 diffs — hoisting 1 into $s3 across MemAlloc1BD958.
+void func_001831F8(int arg0, int arg1, int arg2, const char *arg3)
+{
+    Node1831F8 *v0 = new Node1831F8(arg1, arg2, arg3);
+    if (v0 != 0)
+    {
+        ListAddTail1BD240(arg0 + 0x434, (LNode1BD260 *)v0);
     }
 }
 #endif
@@ -1511,4 +1576,71 @@ struct UnkItem180E70
 int func_00180E70(const UnkItem180E70 *arg0, const UnkItem180E70 *arg1)
 {
     return FloatToInt((arg0->mField08 - arg1->mField08) * 1000.0f);
+}
+
+void func_0012CB58(int);                        // 0x0012CB58
+void func_001BDC18(u32 *, u32);                 // 0x001BDC18
+
+#ifdef NON_MATCHING
+// 0x00182E98: 21/36 diffs — inline FindInTableEx vs helper call.
+int func_00182E98(void *arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    Resource182A68 *cur = *(Resource182A68 **)((char *)arg0 + 0x434);
+    Resource182A68 *next = *(Resource182A68 **)cur;
+    int total = 0;
+    while (next != 0)
+    {
+        total += ResourceFindInTableEx182A98(cur, arg1, arg2, arg3, arg4 + total * 4);
+        cur = next;
+        next = *(Resource182A68 **)cur;
+    }
+    return total;
+}
+#endif
+
+int *func_00182F38(void *arg0, u32 arg1)
+{
+    Resource182AC8 *cur = *(Resource182AC8 **)((char *)arg0 + 0x434);
+    int *ret = 0;
+    for (; *(void **)cur != 0; cur = *(Resource182AC8 **)cur)
+    {
+        int *found = 0;
+        if (cur->mField10 == 1)
+        {
+            int *f = cur->mField94;
+            found = ((arg1 ^ (u32)*f) == 0) ? f : 0;
+        }
+        ret = found;
+        if (ret != 0)
+        {
+            break;
+        }
+    }
+    return ret;
+}
+
+int func_00182E20(void *arg0, int arg1, int arg2)
+{
+    Resource182A68 *cur = *(Resource182A68 **)((char *)arg0 + 0x434);
+    int ret = 0;
+    while (1)
+    {
+        Resource182A68 *next = *(Resource182A68 **)cur;
+        if (next == 0)
+        {
+            break;
+        }
+        int found = 0;
+        if (cur->mField10 == 0)
+        {
+            found = cur->mScene94->FindInTable(arg1, arg2);
+        }
+        ret = found;
+        if (ret != 0)
+        {
+            break;
+        }
+        cur = next;
+    }
+    return ret;
 }

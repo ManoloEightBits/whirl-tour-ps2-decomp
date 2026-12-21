@@ -219,7 +219,7 @@ public:
     u32 mFlags18;              // 0x018
     char field_0x01C[0x4C];
     void *mGround68;           // 0x068: non-null while touching the ground (IsGrounded)
-    int mField6C;              // 0x06C
+    int mField6C;              // 0x06C: score (combo score added here in func_00173950)
     f32 mHealth;               // 0x070 (capped at 100.0f in AddHealth)
     f32 mAdrenaline;           // 0x074
     Vec3f mPos78;              // 0x078: a position (Player::func_00123488 subtracts it)
@@ -284,11 +284,11 @@ public:
     char field_0x51C[0x10];
     int mField52C;             // 0x52C
     char field_0x530[0x14];
-    f32 mField544;             // 0x544
+    f32 mField544;             // 0x544: vertical balance (manual; func_0017A0A0)
     char field_0x548[0x10];
-    f32 mField558;             // 0x558
+    f32 mField558;             // 0x558: horizontal balance (grind; func_0017A910)
     char field_0x55C[0x60];
-    f32 mField5BC;             // 0x5BC
+    f32 mField5BC;             // 0x5BC: vertical balance (lip; func_0017BC88)
     char field_0x5C0[0x68];
     int mBoostState;           // 0x628
     f32 mField62C;             // 0x62C

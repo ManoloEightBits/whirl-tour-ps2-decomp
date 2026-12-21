@@ -799,3 +799,51 @@ void func_00138210(float x, float y, float w, float h, float t, float r, float g
     glDisable(0xBE2);
     glDisable(0xDE1);
 }
+
+extern "C" {
+void glDepthMask(int);
+void glColor4f(f32, f32, f32, f32);
+void glPushMatrix();
+void glTranslatef(f32, f32, f32);
+void glTexCoord2f(f32, f32);
+void glVertex3f(f32, f32, f32);
+void glEnd();
+void glPopMatrix();
+}
+
+void DrawNumber138458(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, int arg0, int arg1)
+{
+    char sp0[16];
+
+    glDisable(0xB71);
+    glDepthMask(0);
+    glEnable(0xBE2);
+    glEnable(0xDE1);
+    glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+    glPushMatrix();
+    glTranslatef(fparg0, fparg1, 0.0f);
+    glBindTexture(0xDE1, arg0);
+    glBegin(5);
+    glTexCoord2f(0.0f, 1.0f);
+    glVertex3f(0.0f, 0.0f, 0.0f);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex3f(fparg2, 0.0f, 0.0f);
+    glTexCoord2f(0.0f, 0.0f);
+    glVertex3f(0.0f, fparg3, 0.0f);
+    glTexCoord2f(1.0f, 0.0f);
+    glVertex3f(fparg2, fparg3, 0.0f);
+    glEnd();
+    glDisable(0xDE1);
+    glDisable(0xBE2);
+    sprintf(sp0, "%d", arg1);
+    int *txt = CreateTextObj198E48(FindFont1264A8("font_body"), sp0, fparg2 + 5.0f, fparg3 * 0.5f, 0.0f);
+    if (txt != 0)
+    {
+        do { *txt |= 0x20; } while (0);
+        DrawText19B758((TextObj *)txt);
+        Release198F38(txt);
+    }
+    glPopMatrix();
+    glEnable(0xB71);
+    glDepthMask(1);
+}

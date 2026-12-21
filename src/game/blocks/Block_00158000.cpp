@@ -3,6 +3,7 @@
 #include "game/Parser.h"
 #include "game/SoundEffect.h"
 #include "game/FEScreen.h"
+#include "game/GL.h"
 
 // Functions of 0x00158000..0x0015BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -641,3 +642,65 @@ extern "C" int *__tf6EnvObj_00158F90()
     }
     return &__ti6EnvObj;
 }
+
+void func_00158140(void *, void *, int, int, f32, f32); // 0x00158140
+void DrawBegin19A640();                                  // 0x0019A640
+void DrawEnd19A6B0();                                    // 0x0019A6B0
+struct UnkObj18B7C0
+{
+    int GetField9C();                                    // 0x0018B7C0
+};
+f32 func_0018B760(void *);                               // 0x0018B760
+
+#ifdef NON_MATCHING
+// 0x00158330: 147/174 diffs — $f29 register allocation for right = frac * 200.0f + 105.0f.
+void func_00158330(void *arg0Void, int arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    DrawBegin19A640();
+    glDisable(0xB44);
+    glDisable(0xB71);
+    if ((*(int *)(arg0 + 8) != 0 || *(int *)(arg0 + 0xC) != 0) && arg1 != 0)
+    {
+        glColor4f(0.0f, 0.0f, 0.0f, 0.75f);
+        glEnable(0xBE2);
+        glBegin(5);
+        glVertex3f(0.0f, 0.0f, 0.0f);
+        glVertex3f(1000.0f, 0.0f, 0.0f);
+        glVertex3f(0.0f, 1000.0f, 0.0f);
+        glVertex3f(1000.0f, 1000.0f, 0.0f);
+        glEnd();
+        glDisable(0xBE2);
+    }
+    if (*(int *)(arg0 + 8) != 0)
+    {
+        func_00158140(*(void **)(arg0 + 8), *(void **)arg0, 1, (*(UnkObj18B7C0 **)(arg0 + 4))->GetField9C(), 100.0f, 900.0f);
+    }
+    if (*(int *)(arg0 + 0xC) != 0)
+    {
+        f32 top = (*(f32 *)(*(char **)arg0 + 8) - 25.0f) - 25.0f;
+        f32 frac = func_0018B760(*(void **)(arg0 + 4));
+        f32 bot = top + 25.0f;
+        f32 t2 = top - 2.5f;
+        f32 b2 = bot + 2.5f;
+        f32 right = frac * 200.0f + 105.0f;
+        glColor3f(0.0f, 0.0f, 0.0f);
+        glBegin(5);
+        glVertex3f(103.25f, t2, 0.0f);
+        glVertex3f(306.75f, t2, 0.0f);
+        glVertex3f(103.25f, b2, 0.0f);
+        glVertex3f(306.75f, b2, 0.0f);
+        glEnd();
+        glColor3f(1.0f, 1.0f, 1.0f);
+        glBegin(5);
+        glVertex3f(105.0f, top, 0.0f);
+        glVertex3f(right, top, 0.0f);
+        glVertex3f(105.0f, bot, 0.0f);
+        glVertex3f(right, bot, 0.0f);
+        glEnd();
+    }
+    glEnable(0xB71);
+    glEnable(0xB44);
+    DrawEnd19A6B0();
+}
+#endif
