@@ -3,6 +3,7 @@
 
 Usage:
   m2c_sweep.py run    [--region game|physics|runtime|all] [--range A B] [--max-size N] [-j N] [--redo] [--matched]
+                      [--only ADDR ... | --only -]
   m2c_sweep.py report [--region ...] [--range A B] [--max-size N] [--status S] [--top N]
   m2c_sweep.py show ADDR
   m2c_sweep.py compare OLD.tsv [--top N]
@@ -38,8 +39,9 @@ come from evidence and from diff_func.py. A good score says the control flow and
 right, so the function is a cheap target.
 
 m2c's input comes from inspect_tu.m2c_asm (globals named through %hi/%lo, switch jump tables) and
-m2c runs through m2c_ee.py. A draft that does not compile gets the mechanical fixes of fix_draft()
-and is compiled again; the note lists the fixes used.
+m2c runs through m2c_ee.py. Parameters m2c drops because the body does not read them are declared again
+(fill_params(): `f(void *arg1)` becomes `f(s32 arg0, void *arg1)`). A draft that does not compile gets the
+mechanical fixes of fix_draft() and is compiled again; the note lists the fixes used.
 """
 import argparse
 import collections
@@ -113,6 +115,49 @@ UNK_GLOBAL = re.compile(r'^extern M2C_UNK (\w+);', re.M)
 # A callee m2c gave a prototype but that is called with other argument counts (printf and the like).
 ARG_COUNT = re.compile(r"too (?:few|many) arguments to function `(\w+)'")
 FUNC_NAME = re.compile(r'^func_([0-9A-Fa-f]{8})$')
+
+
+# The callee prototypes m2c writes at the top of a draft: `M2C_UNK func_X(s32, f32); /* extern */`.
+EXTERN_PROTO = re.compile(r'^(.*?)\b(\w+)\(([^()]*)\);\s*/\* extern \*/', re.M)
+# m2c's placeholder types written as C for a context file (M2C_UNK is int in PRELUDE too).
+CTX_TYPE = {'M2C_UNK': 's32', 'M2C_UNK *': 'void *', 'M2C_UNK32': 's32', 'M2C_UNK64': 's64',
+            'M2C_UNK16': 's16', 'M2C_UNK8': 's8'}
+CONTEXT_TYPES = ('typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;\n'
+                 'typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;\n'
+                 'typedef float f32; typedef double f64;\n')
+SIGS_LOCK = threading.Lock()
+PARAM_INT = re.compile(r'\barg(\d+)$')
+PARAM_FLT = re.compile(r'\bfparg(\d+)$')
+
+
+def fill_params(draft, addr):
+    """The draft with the parameters m2c left out because the body never reads them.
+
+    m2c names an integer parameter after its register (`arg1` is $a1) and a float one after its float
+    register (`fparg1` is $f13), and with --valid-syntax it declares only those the body uses: a function
+    whose first argument is unused comes out as `f(void *arg1)`, which compiles with arg1 in $a0. Each
+    missing one is declared again (`s32 argN`, `f32 fpargN`). Returns (draft, note or None)."""
+    m = re.search(r'^([^\n;]*\bfunc_%08X)\(([^)]*)\)\n\{' % addr, draft, re.M)
+    if not m:
+        return draft, None
+    params = [p.strip() for p in m.group(2).split(',') if p.strip() and p.strip() != 'void']
+    ints, flts = {}, {}
+    for p in params:
+        mi, mf = PARAM_INT.search(p), PARAM_FLT.search(p)
+        if mi:
+            ints[int(mi.group(1))] = p
+        elif mf:
+            flts[int(mf.group(1))] = p
+        else:
+            return draft, None  # a name m2c did not give: leave it alone
+    want_i = list(range(max(ints) + 1)) if ints else []
+    want_f = list(range(max(flts) + 1)) if flts else []
+    if sorted(ints) == want_i and sorted(flts) == want_f:
+        return draft, None
+    new = [ints.get(k, 's32 arg%d' % k) for k in want_i] + [flts.get(k, 'f32 fparg%d' % k) for k in want_f]
+    added = len(new) - len(params)
+    head = '%s(%s)\n{' % (m.group(1), ', '.join(new))
+    return draft[:m.start()] + head + draft[m.end():], 'unused parameters declared (%d)' % added
 
 
 def prelude(draft):
@@ -236,8 +281,11 @@ class Sweep:
         a = self.args
         lo, hi = (int(a.range[0], 16), int(a.range[1], 16)) if a.range else \
             (REGIONS[a.region] if a.region != 'all' else (e.TEXT_BASE, e.TEXT_BASE + e.TEXT_SIZE))
+        only = None
+        if getattr(a, 'only', None):
+            only = {int(x, 16) for x in (sys.stdin.read().split() if a.only == ['-'] else a.only)}
         return [s for s in sorted(self.sizes) if lo <= s < hi and (s in self.matched) == getattr(a, 'matched', False)
-                and (not a.max_size or self.sizes[s] <= a.max_size)]
+                and (not a.max_size or self.sizes[s] <= a.max_size) and (only is None or s in only)]
 
     def game_words(self, addr):
         off = addr - e.TEXT_BASE
@@ -247,17 +295,23 @@ class Sweep:
         m = FUNC_NAME.match(name)
         return int(m.group(1), 16) if m else self.sym_to_addr.get(name)
 
-    def m2c(self, addr, words):
+    def m2c(self, addr, words, context=None):
         asm = TMP / ('%08X.m2c.s' % addr)
+        ctx = TMP / ('%08X.ctx.c' % addr)
         asm.write_text(itu.m2c_asm(addr, words, self.addr_to_sym, 'func_%08X' % addr))
         cmd = [sys.executable, str(Path(__file__).with_name('m2c_ee.py')), '-t', 'mipsee-gcc-c',
-               '--valid-syntax', '--allman', '--pointer-style', 'right', '--globals', 'used', str(asm)]
+               '--valid-syntax', '--allman', '--pointer-style', 'right', '--globals', 'used']
+        if context:
+            ctx.write_text(CONTEXT_TYPES + context)
+            cmd += ['--context', str(ctx), '--no-cache']  # no <ctx>.m2c cache file left behind
+        cmd.append(str(asm))
         try:
             p = subprocess.run(cmd, capture_output=True, text=True, errors='replace', timeout=M2C_TIMEOUT)
         except subprocess.TimeoutExpired:
             return None, 'm2c timed out'
         finally:
             asm.unlink(missing_ok=True)
+            ctx.unlink(missing_ok=True)
         if p.returncode != 0 or not p.stdout.strip():
             return None, (p.stderr.strip().splitlines() or ['m2c failed'])[-1][:120]
         return p.stdout, None
@@ -330,6 +384,40 @@ class Sweep:
             return 'regs', 1.0, ndiff
         return 'diff', score, (ndiff if len(ours) == len(game) else '')
 
+    def callee_context(self, draft):
+        """Prototypes for the callees m2c declared with fewer arguments than their code reads in the game.
+
+        m2c guesses a callee's parameters from the registers the caller sets before the call, so an
+        argument the caller only passes on (its own $a1 handed to the callee untouched) is missing, and
+        so is the caller's parameter. callee_sigs.py reads what the callee itself reads; given those
+        prototypes as context, m2c passes the register on. Returns the prototype text or ''."""
+        import callee_sigs
+        with SIGS_LOCK:
+            if not hasattr(self, 'sigs'):
+                self.sigs = callee_sigs.Context()
+        out = []
+        for ret, name, params in EXTERN_PROTO.findall(draft):
+            target = self.target_of(name)
+            if target is None:
+                continue
+            with SIGS_LOCK:
+                prof = self.sigs.profile(target)
+            if not prof or prof['varargs']:
+                continue
+            ps = [x.strip() for x in params.split(',') if x.strip() and x.strip() != 'void']
+            if '...' in ps:
+                continue
+            ps = [CTX_TYPE.get(x, x) for x in ps]
+            ints = [x for x in ps if not x.startswith(('f32', 'f64'))]
+            flts = [x for x in ps if x.startswith(('f32', 'f64'))]
+            if prof['ints'] <= len(ints) and prof['floats'] <= len(flts):
+                continue
+            # exactly what the callee reads: m2c also counts registers the caller set for later use
+            ints = ints[:prof['ints']] + ['s32'] * (prof['ints'] - len(ints))
+            flts = flts[:prof['floats']] + ['f32'] * (prof['floats'] - len(flts))
+            out.append('%s %s(%s);\n' % (CTX_TYPE.get(ret.strip(), ret.strip()), name, ', '.join(ints + flts) or 'void'))
+        return ''.join(out)
+
     def one(self, addr):
         game = self.game_words(addr)
         row = {'addr': '%08X' % addr, 'size': self.sizes[addr], 'game': len(game), 'ours': '',
@@ -338,20 +426,40 @@ class Sweep:
         if draft is None:
             row.update(status='m2c-error', note=err)
             return row
+        best_row, best_draft = self.finish(addr, draft, dict(row), game)
+        context = self.callee_context(draft) if best_row['status'] in ('diff', 'regs', 'cc-error') else ''
+        if context:
+            draft2, err = self.m2c(addr, game, context)
+            if draft2 is not None:
+                # m2c does not declare the functions it knows from the context
+                declared = {name for _, name, _ in EXTERN_PROTO.findall(draft2)}
+                draft2 = ''.join(line for line in context.splitlines(True)
+                                 if line.split('(')[0].split()[-1].lstrip('*') not in declared) + draft2
+                row2, draft2 = self.finish(addr, draft2, dict(row), game)
+                if (STATUS_ORDER.index(row2['status']), -float(row2['score'] or 0)) < \
+                        (STATUS_ORDER.index(best_row['status']), -float(best_row['score'] or 0)):
+                    row2['note'] = '; '.join(filter(None, ['callee prototypes from the game (%d)' % len(
+                        context.splitlines()), row2['note']]))
+                    best_row, best_draft = row2, draft2
+        (OUT / 'drafts' / ('%08X.c' % addr)).write_text(best_draft)
+        return best_row
+
+    def finish(self, addr, draft, row, game):
+        """Compile one m2c draft and compare it with the game: (result row, draft as compiled)."""
         draft = UNK_GLOBAL.sub(r'extern char \1;', DIV_CHECK.sub('', draft))
         draft = re.sub(r'\.L([0-9A-Fa-f]{8})\b',
                        lambda m: self.addr_to_sym.get(int(m.group(1), 16), 'func_' + m.group(1)), draft)
-        (OUT / 'drafts' / ('%08X.c' % addr)).write_text(draft)
+        draft, filled = fill_params(draft, addr)
         if 'unknown instruction' in draft:
             insns = sorted(set(re.findall(r'unknown instruction: (\S+)', draft)))
             row.update(status='asm', note=' '.join(insns)[:120])
-            return row
+            return row, draft
         if 'M2C_ERROR' in draft or UNSUPPORTED.search(draft):
             m = re.search(r'M2C_ERROR\(/\* (.*?) \*/\)', draft) or UNSUPPORTED.search(draft)
             row.update(status='m2c-error', note=(m.group(1) if m.groups() else m.group(0))[:120])
-            return row
+            return row, draft
         ours, relocs, err, stderr = self.compile(addr, draft)
-        notes = []
+        notes = [filled] if filled else []
         for _ in range(6):
             if ours is not None:
                 break
@@ -369,7 +477,7 @@ class Sweep:
         row['note'] = '; '.join(dict.fromkeys(notes))
         if ours is None:
             row.update(status='cc-error', note=err)
-            return row
+            return row, draft
         status, score, ndiff = self.compare(addr, ours, relocs, game)
         want, have = frame_size(game), frame_size(ours)
         if status == 'diff' and want and have and want != have and SP_NAME.search(draft):
@@ -385,12 +493,12 @@ class Sweep:
                     continue
                 s2, sc2, nd2 = self.compare(addr, o2, r2, game)
                 if (STATUS_ORDER.index(s2), -sc2) < (STATUS_ORDER.index(status), -score):
-                    (OUT / 'drafts' / ('%08X.c' % addr)).write_text(alt)
+                    draft = alt
                     status, score, ndiff, ours = s2, sc2, nd2, o2
                     row['note'] = '; '.join(filter(None, [row['note'], 'stack as s32 sp[%d]' % max(k, base)]))
                     break
         row.update(status=status, score='%.3f' % score, ndiff=ndiff, ours=len(ours))
-        return row
+        return row, draft
 
 
 def load_results(path=None):
@@ -570,6 +678,8 @@ def main():
             p.add_argument('--matched', action='store_true', help='sweep the functions that already match (control)')
             p.add_argument('--keep', action='store_true', help='keep the build files in build/sweep')
             p.add_argument('--every', type=int, default=100, help='progress line every N functions')
+            p.add_argument('--only', nargs='+', metavar='ADDR',
+                           help="only these addresses (hex; '-' reads them from stdin); with --redo, to measure a change")
         else:
             p.add_argument('--status', choices=STATUS_ORDER)
             p.add_argument('--top', type=int, default=25)

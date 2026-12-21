@@ -81,6 +81,10 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
      returns a value. Not yet looked at: the `self` hints on `IVP_Constraint_Local::ChangeTranslationAxes_Slot10` and
      `IVP_SurfaceManager_Polygon::Slot5`, the 17 `own` hints (parked functions declared `void` that leave a value in `$v0`)
      and the `returns` hints that `--signatures` did not settle. `func_00211990` is a false positive (a byte-filled local).
+   - **Sweep with game signatures** (2026-12-20, `m2c_sweep.py` declares skipped parameters and gives m2c the callees'
+     prototypes): 8 more functions written from raw-match drafts. Next in the report: `0x00170508` (regs, 344 B; its
+     callers in `Block_0014C000.cpp` pass one argument too few), then the `diff` drafts at 0.95 and above
+     (`0x00137838` 0.987, `0x00113BD0` 0.984, `DrawNumber138458` 0.975, `0x00158330` 0.974, `0x00137BD8` 0.971, ...).
 
 4. **Low-coverage and 0% game blocks (TU by TU in address order).**
    - **0% blocks:** `0x00174000` (17,464 B) and `0x00178000` (17,296 B), between `IP_AnimCtrl` and `Scooter`.

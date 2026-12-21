@@ -741,5 +741,15 @@ Not from signatures, found on the way:
 - **A 2-bit field read as `((*(u64 *)(p + 0x50) >> 40) & 3) == 1`** shifts then masks, as the game does; a bit-field member
   compares under a mask instead (`func_001E2760`), and a `char *g = data_...` base kept the table address in `$s0`.
 
+In the sweep (`m2c_sweep.py`, same day): m2c names parameters after their registers but declares only those the
+body reads (`f(void *arg1)` compiles with `arg1` in `$a0`), and guesses a callee's parameters from the registers the
+caller set before the call (it misses an argument passed on, and counts registers set for later use). The sweep now
+declares the skipped parameters and, when a callee's code reads other arguments, reruns m2c with the callee's exact
+prototype as `--context` and keeps the better draft. Against the sweep before: 63 drafts better, none worse, 7 new raw
+matches (`strcmp`/`strcpy` had been guessed with one argument). Found this way: `0x00228F88`, `0x001B7DB0`,
+`PushViewMatrices198BE8`, `DrawTexturedQuad13F720`, `func_00105F18` (it takes the object its one-call wrapper `Action105F18` passes on; that
+wrapper is a callback in `AI_Pedestrian::VirtSlot4`), and `func_002222A8`, whose stores match when written in ascending
+offset order (the scheduler then emits them in the game's order; `do { } while (0)` barriers made it worse).
+
 False positives: a register read before it is written inside the callee, such as a fresh local filled byte by byte
 (`ByteSwap32_209FD8` reads `$t0`), looks like an argument; the scan is linear, so a read on a path the branches skip counts too.

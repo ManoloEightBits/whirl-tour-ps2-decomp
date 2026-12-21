@@ -56,6 +56,24 @@ int func_00198578(int arg0, int arg1, int arg2)
     return result;
 }
 
+void func_001A3410(int); // 0x001A3410
+int func_00198D00(int);  // 0x00198D00
+int func_00198D08(int);  // 0x00198D08
+
+void PushViewMatrices198BE8(void *arg0)
+{
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadMatrixf((const f32 *)func_00198D08((int)arg0));
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadMatrixf((const f32 *)func_00198D00((int)arg0));
+    glClear(GL_COLOR_BUFFER_BIT);
+    func_001A3410(1);
+    glEnable(GL_POLYGON_OFFSET_FILL);
+    glPolygonOffset(1.0f, 4.0f);
+}
+
 int func_00198D00(int arg0)
 {
     return arg0;

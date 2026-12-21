@@ -303,7 +303,7 @@ void AI_Pedestrian::VirtSlot10()
 extern "C" void func_00150FD0(int, void *, void *, Vec3f *);
 extern "C" void func_00158970__FPvP5Vec3fT0(void *, Vec3f *, void *);
 extern "C" int func_001B5A68__FPvT0(void *, void *);
-extern "C" void Action105F18__Fv();
+extern "C" void Action105F18__FP12UnkObj105F18();
 extern char data_00265798[];
 extern char data_00265880[];
 
@@ -320,7 +320,7 @@ void AI_Pedestrian::VirtSlot4()
             {
                 if (v < 3)
                 {
-                    func_00150FD0(8, (void *)Action105F18__Fv, this, GetPosition());
+                    func_00150FD0(8, (void *)Action105F18__FP12UnkObj105F18, this, GetPosition());
                 }
             }
         }

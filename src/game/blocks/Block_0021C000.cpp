@@ -141,6 +141,18 @@ void func_0021C148(UnkObj21C148 *a, float f)
     func_0021A910((UnkObj218740 *)a);
 }
 
+void func_0021C170(UnkObj21C148 *a, float f)
+{
+    a->mFieldB0 = f * a->mFieldA8;
+    func_0021A910((UnkObj218740 *)a);
+}
+
+void func_0021C198(UnkObj21C148 *a, float f)
+{
+    a->mFieldB4 = f * a->mFieldA8;
+    func_0021A910((UnkObj218740 *)a);
+}
+
 void IVP_Actuator_Spring_Active_Slot7_0021C300(UnkObj21C300 *arg0, int flags)
 {
     arg0->mVptrD0 = data_002AD7F8;

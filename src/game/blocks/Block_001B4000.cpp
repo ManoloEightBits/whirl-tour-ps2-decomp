@@ -1020,6 +1020,20 @@ void func_001B65B0(void *arg0Void)
 
 extern "C" char *strcpy(char *, const char *);
 
+void func_001B7DB0(UnkObj1B7E28 *arg0, UnkObj1B7E28 *arg1)
+{
+    int n = arg1->mField48;
+    int cap = arg0->mField4C;
+    if (cap < n)
+        n = cap;
+    strcpy(&arg0->mField00, &arg1->mField00);
+    arg0->mField48 = n;
+    *(f32 *)&arg0->mField40 = *(f32 *)&arg1->mField40;
+    *(f32 *)&arg0->mField44 = *(f32 *)&arg1->mField44;
+    arg0->mField50 = arg1->mField50;
+    memcpy((char *)arg0 + 0x54, (char *)arg1 + 0x54, n * 8);
+}
+
 static inline UnkObj1B7E28 *Alloc1B7E28(int arg0)
 {
     UnkObj1B7E28 *obj = (UnkObj1B7E28 *)MemAlloc1BD958(arg0 * 8 + 0x54);

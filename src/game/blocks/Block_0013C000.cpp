@@ -67,6 +67,32 @@ int func_0013F6C0(int *arg0)
     return *arg0 == 0;
 }
 
+struct UnkObj13F720
+{
+    char pad00[0x1CC];
+    unsigned int mTexture1CC; // 0x1CC
+};
+
+void DrawTexturedQuad13F720(UnkObj13F720 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
+{
+    glColor4f(arg3, arg3, arg3, arg2);
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, arg0->mTexture1CC);
+    glBegin(GL_TRIANGLE_STRIP);
+    f32 lo = arg1 + 0.001953125f;
+    f32 hi = (1.0f - arg1) + 0.001953125f;
+    glTexCoord2f(lo, hi);
+    glVertex3f(0.0f, 0.0f, arg4);
+    glTexCoord2f(hi, hi);
+    glVertex3f(1000.0f, 0.0f, arg4);
+    glTexCoord2f(lo, lo);
+    glVertex3f(0.0f, 1000.0f, arg4);
+    glTexCoord2f(hi, lo);
+    glVertex3f(1000.0f, 1000.0f, arg4);
+    glEnd();
+    glDisable(GL_TEXTURE_2D);
+}
+
 void ArrayPushBack1BB250(int, int *); // 0x001BB250
 extern int data_0025E5C4;
 

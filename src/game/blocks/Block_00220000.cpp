@@ -417,24 +417,20 @@ void PrintMatrix223568(int cols, int rows, f32 **mat)
     printf("\n");
 }
 
-#ifdef NON_MATCHING
 char *func_002222A8(char *arg0)
 {
     memset(arg0, 0, 0x30);
     Vec3f *v10 = (Vec3f *)(arg0 + 0x10);
     v10->x = 1000000.0f;
-    do { v10->z = 1000000.0f; } while (0);
-    do { v10->y = 1000000.0f; } while (0);
+    v10->y = 1000000.0f;
+    v10->z = 1000000.0f;
     *(f32 *)(arg0 + 0x20) = 1000000.0f;
-    do {
-        *(f32 *)(arg0 + 8) = 0.8f;
-        *(f32 *)(arg0 + 0xC) = 1.0f;
-    } while (0);
     *(f32 *)(arg0 + 0) = 0.8f;
     *(f32 *)(arg0 + 4) = 1.0f;
+    *(f32 *)(arg0 + 8) = 0.8f;
+    *(f32 *)(arg0 + 0xC) = 1.0f;
     return arg0;
 }
-#endif
 
 struct VHashStore20DD48;
 struct UnkObj2214E0

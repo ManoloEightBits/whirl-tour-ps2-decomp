@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "game/Parser.h"
+#include "game/GL.h"
 
 // UnkObj106E68 (0x00106E68): no RTTI; its layout is the fields these methods use.
 struct UnkObj106E68
@@ -198,7 +199,61 @@ void func_00106BB0(int unused, UnkObj106BB0 *arg1)
 // Functions of 0x00104000..0x00107FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_00105F18(); // 0x00105F18
+struct UnkObj105F18
+{
+    char pad00[0x18];
+    u8 mField18;           // 0x18
+    char pad19[0xD0 - 0x19];
+    f32 mMatrixD0[16];     // 0xD0
+    char pad110[0x28];
+    f32 mSize138;          // 0x138
+    void *mModel13C;       // 0x13C
+    char pad140[0x5C];
+    f32 *mField19C;        // 0x19C
+};
+
+f32 func_00151758(f32 *);                      // 0x00151758
+void func_00151760();                          // 0x00151760
+void SetDiffuseLights151768();                 // 0x00151768
+void func_001517C0(f32);                       // 0x001517C0
+void DrawAnimModel119560(void *, int, int);    // 0x00119560
+
+// Draws a blended, textured square of side mSize138 under the object's matrix, then its model.
+void func_00105F18(UnkObj105F18 *arg0)
+{
+    glPushMatrix();
+    glMultMatrixf(arg0->mMatrixD0);
+    glEnable(GL_BLEND);
+    glDepthMask(0);
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, 0xF0E7CEC5);
+    glEnable(GL_POLYGON_OFFSET_FILL);
+    glPolygonOffset(-0.1f, 1.0f);
+    f32 size = arg0->mSize138;
+    f32 half = size * 0.5f;
+    glColor4f(0.1f, 0.1f, 0.6f, size);
+    f32 neg = -half;
+    glBegin(GL_TRIANGLE_STRIP);
+    glTexCoord2f(0.0f, 1.0f);
+    glVertex3f(neg, 0.0f, neg);
+    glTexCoord2f(0.0f, 0.0f);
+    glVertex3f(neg, 0.0f, half);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex3f(half, 0.0f, neg);
+    glTexCoord2f(1.0f, 0.0f);
+    glVertex3f(half, 0.0f, half);
+    glEnd();
+    glDisable(GL_POLYGON_OFFSET_FILL);
+    glDisable(GL_TEXTURE_2D);
+    glDepthMask(1);
+    glDisable(GL_BLEND);
+    func_00151760();
+    func_001517C0(func_00151758(arg0->mField19C));
+    DrawAnimModel119560(arg0->mModel13C, arg0->mField18, 1);
+    SetDiffuseLights151768();
+    glPopMatrix();
+}
+
 void Nop106C38(); // 0x00106C38
 
 void Action106C38()
@@ -210,9 +265,9 @@ void Nop106C38()
 {
 }
 
-void Action105F18()
+void Action105F18(UnkObj105F18 *arg0)
 {
-    func_00105F18();
+    func_00105F18(arg0);
 }
 
 void Nop106C60()

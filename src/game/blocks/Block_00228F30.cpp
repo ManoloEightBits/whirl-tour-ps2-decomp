@@ -42,6 +42,11 @@ u8 *read_sleb128(u8 *arg0, s32 *arg1)
     return p;
 }
 
+int func_00228F88(const char *arg0, const char *arg1, int arg2)
+{
+    return (strcmp(arg0, arg1) != 0) ? 0 : arg2;
+}
+
 void Nop228FB8()
 {
 

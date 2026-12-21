@@ -649,14 +649,14 @@ void Scooter::func_0017EF30()
     }
 }
 
-void func_00198BE8(void *);
+void PushViewMatrices198BE8(void *);
 void Method198C78__12UnkObj198C78(void *) __asm__("Method198C78__12UnkObj198C78");
 void func_00119560(void *, u8, int);
 
 void DrawScooter17F050(Scooter *arg0)
 {
     char *p = (char *)arg0;
-    func_00198BE8(*(void **)(p + 0x10));
+    PushViewMatrices198BE8(*(void **)(p + 0x10));
     glPushMatrix();
     glMultMatrixf((f32 *)(p + 0x130));
     glTranslatef(0.0f, *(f32 *)(p + 0x180) + -0.4f, 0.0f);
