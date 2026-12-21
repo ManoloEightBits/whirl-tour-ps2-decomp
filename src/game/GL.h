@@ -8,6 +8,8 @@
    state at 0x00277140 (glEnable(GL_SCISSOR_TEST) also reloads the scissor box). The enum values are
    OpenGL's. */
 
+#define GL_LINE_STRIP          0x0003
+#define GL_TRIANGLES           0x0004
 #define GL_TRIANGLE_STRIP      0x0005
 #define GL_DEPTH_BUFFER_BIT    0x0100
 #define GL_COLOR_BUFFER_BIT    0x4000

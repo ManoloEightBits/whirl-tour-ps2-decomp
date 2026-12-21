@@ -640,6 +640,77 @@ void func_00137818(UnkObj137818 *arg0)
     arg0->mField1C->mField28 &= 0xFFFFFFFE;
 }
 
+void func_00199358(f32, f32, const char *, ...); // 0x00199358
+void func_00199458(f32, f32);                    // 0x00199458
+void func_001994D0(f32, f32, f32, f32);          // 0x001994D0
+
+// A w x h box at (x, y) filled to `fill` (across, or upwards when flags & 1) with a gradient from (r0, g0, b0)
+// to (r1, g1, b1), a black outline, and `label` printed at (tx, ty) when there is one.
+void DrawFillBox137838(const char *label, int flags, f32 x, f32 y, f32 w, f32 h, f32 fill, f32 r0, f32 g0, f32 b0,
+                   f32 r1, f32 g1, f32 b1, f32 tx, f32 ty)
+{
+    glDisable(GL_DEPTH_TEST);
+    glDepthMask(0);
+    glPushMatrix();
+    glTranslatef(x, y, 0.0f);
+    glBegin(GL_TRIANGLES);
+    if (flags & 1)
+    {
+        f32 top = fill * h;
+        glColor3f(r0, g0, b0);
+        glVertex3f(0.0f, 0.0f, 0.0f);
+        glColor3f(r1, g1, b1);
+        glVertex3f(w, 0.0f, 0.0f);
+        glColor3f(r0, g0, b0);
+        glVertex3f(0.0f, top, 0.0f);
+        glColor3f(r1, g1, b1);
+        glVertex3f(w, 0.0f, 0.0f);
+        glColor3f(r1, g1, b1);
+        glVertex3f(w, top, 0.0f);
+        glColor3f(r0, g0, b0);
+        glVertex3f(0.0f, top, 0.0f);
+    }
+    else
+    {
+        f32 right = fill * w;
+        glColor3f(r0, g0, b0);
+        glVertex3f(0.0f, 0.0f, 0.0f);
+        glColor3f(r1, g1, b1);
+        glVertex3f(right, 0.0f, 0.0f);
+        glColor3f(r0, g0, b0);
+        glVertex3f(0.0f, h, 0.0f);
+        glColor3f(r1, g1, b1);
+        glVertex3f(right, 0.0f, 0.0f);
+        glColor3f(r1, g1, b1);
+        glVertex3f(right, h, 0.0f);
+        glColor3f(r0, g0, b0);
+        glVertex3f(0.0f, h, 0.0f);
+    }
+    glEnd();
+    glBegin(GL_LINE_STRIP);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glVertex3f(0.0f, 0.0f, 0.0f);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glVertex3f(0.0f, h, 0.0f);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glVertex3f(w, h, 0.0f);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glVertex3f(w, 0.0f, 0.0f);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glVertex3f(0.0f, 0.0f, 0.0f);
+    glEnd();
+    if (label != 0)
+    {
+        glTranslatef(tx, ty, 0.0f);
+        func_00199458(10.0f, 10.0f);
+        func_001994D0(0.0f, 0.0f, 0.0f, 1.0f);
+        func_00199358(0.0f, 0.0f, label);
+    }
+    glPopMatrix();
+    glEnable(GL_DEPTH_TEST);
+    glDepthMask(1);
+}
+
 struct UnkObj1BCAC0;
 struct SceneRoot198158;
 void func_001BCBB8(UnkObj1BCAC0 *); // 0x001BCBB8

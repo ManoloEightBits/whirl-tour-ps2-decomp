@@ -84,7 +84,9 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
    - **Sweep with game signatures** (2026-12-20, `m2c_sweep.py` declares skipped parameters and gives m2c the callees'
      prototypes): 8 more functions written from raw-match drafts. Next in the report: `0x00170508` (regs, 344 B; its
      callers in `Block_0014C000.cpp` pass one argument too few), then the `diff` drafts at 0.95 and above
-     (`0x00137838` 0.987, `0x00113BD0` 0.984, `DrawNumber138458` 0.975, `0x00158330` 0.974, `0x00137BD8` 0.971, ...).
+     (`DrawNumber138458` 0.975, `0x00158330` 0.974, `0x00137BD8` 0.971, ...; `DrawFillBox137838` and
+     `DrawMcBackground113BD0` matched from them). Local arrays with initializers (`f32 c[3] = {0.4f, 0.6f, 1.0f}`)
+     are fine: rebuild.py resolves their `.rodata` copy to the game's address.
 
 4. **Low-coverage and 0% game blocks (TU by TU in address order).**
    - **0% blocks:** `0x00174000` (17,464 B) and `0x00178000` (17,296 B), between `IP_AnimCtrl` and `Scooter`.

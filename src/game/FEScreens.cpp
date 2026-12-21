@@ -28,7 +28,6 @@ u32 HashStringCRC32(const char *str);
 void PlaySoundCRC141520(u32 crc);
 void DrawBegin19A640();
 void DrawEnd19A6B0();
-void func_00113BD0();
 void func_00158330(void *, int);
 int func_001586D0(void *);
 int func_00158790(void *, int, int, int, int);
@@ -89,6 +88,29 @@ void SetPlayerScooter155F40(int, int, int);
 void func_00141950(void *, int);
 void SetPlayerCharacter155ED0(int, int, int);
 
+// The background of the memory card screen: two triangles in four colours.
+void DrawMcBackground113BD0()
+{
+    f32 c0[3] = {0.4f, 0.6f, 1.0f};
+    f32 c1[3] = {0.2f, 0.4f, 1.0f};
+    f32 c2[3] = {0.4f, 0.6f, 1.0f};
+    f32 c3[3] = {0.6f, 0.8f, 1.0f};
+    glBegin(GL_TRIANGLE_STRIP);
+    glColor3fv(c0);
+    glVertex3f(0.0f, 0.0f, 0.0f);
+    glColor3fv(c1);
+    glVertex3f(1000.0f, 0.0f, 0.0f);
+    glColor3fv(c3);
+    glVertex3f(0.0f, 1000.0f, 0.0f);
+    glColor3fv(c1);
+    glVertex3f(1000.0f, 0.0f, 0.0f);
+    glColor3fv(c2);
+    glVertex3f(1000.0f, 1000.0f, 0.0f);
+    glColor3fv(c3);
+    glVertex3f(0.0f, 1000.0f, 0.0f);
+    glEnd();
+}
+
 // 1. FEMcScreen
 FEMcScreen::FEMcScreen(FEOwner *owner, int mode, void *mc)
     : FEScreen(0, 3, owner)
@@ -135,7 +157,7 @@ void FEMcScreen::VirtSlot3()
     glDisable(GL_CULL_FACE);
     glDisable(GL_DEPTH_TEST);
     if (mMode170 != 200)
-        func_00113BD0();
+        DrawMcBackground113BD0();
     func_00158330(mMc16C, 1);
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
