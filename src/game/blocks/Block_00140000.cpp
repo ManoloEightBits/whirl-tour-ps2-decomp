@@ -1282,9 +1282,8 @@ struct UnkSound143AB8
     f32 mRadius08;
 };
 
-#ifdef NON_MATCHING
-// 0x00143AB8: 35 of 47 words differ (ReadString("name") 3rd arg)
-void ParseSound143AB8(UnkParser143AB8 *arg0, UnkSound143AB8 *arg1)
+// Reads a sound entry; "name" goes into the caller's buffer (the third argument, passed on).
+void ParseSound143AB8(UnkParser143AB8 *arg0, UnkSound143AB8 *arg1, char *name)
 {
     char sp0[0x40];
     f32 sp40;
@@ -1292,7 +1291,7 @@ void ParseSound143AB8(UnkParser143AB8 *arg0, UnkSound143AB8 *arg1)
     arg1->mSound04 = 0;
     arg1->mRetrigger00 = 1;
     arg1->mRadius08 = 10.0f;
-    arg0->ReadString1C2C78("name", sp0);
+    arg0->ReadString1C2C78("name", name);
     if (arg0->ReadString1C2C78("sound", sp0) != 0)
         arg1->mSound04 = HashStringCRC32(sp0);
     if (arg0->ReadFloat1C3270("radius", &sp40) != 0)
@@ -1300,7 +1299,6 @@ void ParseSound143AB8(UnkParser143AB8 *arg0, UnkSound143AB8 *arg1)
     if (ReadBool1C2860(arg0, "retrigger", &sp44) != 0)
         arg1->mRetrigger00 = sp44;
 }
-#endif
 
 int SOUND_PlayStream(int, int, int, int, int, int, int, int, int);     // 0x001A5AC8
 int func_001A5D88(int, unsigned int, int, int, int, int, int);         // 0x001A5D88

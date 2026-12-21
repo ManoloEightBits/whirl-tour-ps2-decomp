@@ -712,3 +712,34 @@ also those that later passes delete, and the notes. So:
 - **`do { } while (0)` around a whole body of stores** changes the first registers (`MatrixFromRows1A5258`).
 - **Parked as `do { } while (0)` but now plain.** `0x00228B58` matched without the wrapper it had been parked with: retry the
   plain body of an old parked function, since the compiler or the headers may have changed since.
+
+## Signatures read from the game's code (`callee_sigs.py`, 2026-12-20)
+
+`tools/py tools/analysis/callee_sigs.py` compares every parked function and each call in it with the argument registers the
+code reads in the game. These were its findings that held:
+
+- **A parameter passed on.** When the game does not set `$aN` before a call and the callee reads it, the caller has that
+  parameter and hands it over unchanged: `func_0014F298(mgr, src, def)` passes `def` to `func_001520D8`,
+  `ParseSound143AB8(parser, sound, name)` reads `"name"` into the caller's buffer, `func_001E2760(arg0, arg1)` and
+  `func_001E1B98(arg0, arg1)` pass `arg1` on, `DrawQuad19B0A8(idx, texture)` binds the caller's texture (it had been written
+  with an asm-label one-argument `glBindTexture`), `LoadSpadFile1BAF30(path)` and `func_001BE758(path)` give the path to the file
+  opener `FileOpen1BFF40`. The analysis follows the calls (two levels), so a register only passed through still counts.
+- **An unused first parameter.** A body that reads `$a1` and never `$a0` has an unused first argument: with it missing, every
+  argument is one register off (`func_0015F078`, `func_00237D08`, whose parameters were already named `arg1..`).
+- **`$a0` copied to `$v0` at entry, then a call with `$a0` untouched.** The callee takes the object: `func_0021A910` was
+  declared `()` (with an `extern "C" __Fv` definition that took a pointer); passed the object, `func_0021C148` and
+  `func_0021C3E0` match and so do its other callers.
+- **Float parameters first.** `DrawNumber138458(f32, f32, f32, f32, int, int)`: with the ints first, the caller evaluated the
+  arguments in the other order (`func_00187A28`).
+
+Not from signatures, found on the way:
+
+- **`x != 0 && x < 5` on an unsigned field** becomes `x - 1 < 4`; nested `if (x != 0) { if (x < 5) ... }` keeps two tests
+  (`func_00187A28`).
+- **A whole-struct copy** `*dst = *src` of four `u128` rows schedules the four `lq` before the `sq`; four row copies through
+  locals interleave them (`func_00209130`).
+- **A 2-bit field read as `((*(u64 *)(p + 0x50) >> 40) & 3) == 1`** shifts then masks, as the game does; a bit-field member
+  compares under a mask instead (`func_001E2760`), and a `char *g = data_...` base kept the table address in `$s0`.
+
+False positives: a register read before it is written inside the callee, such as a fresh local filled byte by byte
+(`ByteSwap32_209FD8` reads `$t0`), looks like an argument; the scan is linear, so a read on a path the branches skip counts too.

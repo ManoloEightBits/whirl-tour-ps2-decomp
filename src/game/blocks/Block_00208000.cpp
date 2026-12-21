@@ -314,21 +314,11 @@ void func_002090F0(UnkObj2090F0 *a)
     a->m28 = 1.0f;
 }
 
-#ifdef NON_MATCHING
-// 5/15 diffs at 0x00209130: register scheduling of lq/sq before func_00205C00
 void func_00209130(UnkMat209130 *arg0, UnkMat209130 *arg1)
 {
-    u128_t r0 = arg1->mRow0;
-    u128_t r1 = arg1->mRow1;
-    u128_t r2 = arg1->mRow2;
-    u128_t r3 = arg1->mRow3;
-    arg0->mRow0 = r0;
-    arg0->mRow1 = r1;
-    arg0->mRow2 = r2;
-    arg0->mRow3 = r3;
+    *arg0 = *arg1;
     func_00205C00(arg0);
 }
-#endif
 
 void func_00209650(f32 *arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3)
 {

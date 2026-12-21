@@ -78,21 +78,21 @@ int func_00237B30()
 }
 
 #ifdef NON_MATCHING
-// 0x00237D08: 12 of 15 words differ
-int func_00237D08(int *arg1, u8 *arg2, int arg3)
+// 0x00237D08: 10/14 (from 12/15). The first argument is unused (the game never reads $a0; found by callee_sigs.py).
+// The game picks the store target (arg1 or a stack slot, with movn) before the tests and lays out the -1 and 0
+// returns before the store. Tried: nested ifs, early returns, a result variable.
+int func_00237D08(void *arg0, int *arg1, u8 *arg2, int arg3)
 {
     int sp0;
-
-    if (arg2 != NULL)
+    int *p = (arg1 != NULL) ? arg1 : &sp0;
+    if (arg2 == NULL)
+        return 0;
+    if (arg3 != 0)
     {
-        if (arg3 != 0)
-        {
-            *((arg1 != NULL) ? arg1 : &sp0) = (int) *arg2;
-            return *arg2 != 0;
-        }
-        return -1;
+        *p = *arg2;
+        return *arg2 != 0;
     }
-    return 0;
+    return -1;
 }
 #endif
 

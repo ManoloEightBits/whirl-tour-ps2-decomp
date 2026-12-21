@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Try `do { } while (0)` wrappers on every function under `#ifdef NON_MATCHING`.
 
-Usage: try_wraps.py [--only NAME ...] [--each [N]] [--returns] [--list] [--keep] [-j N]
+Usage: try_wraps.py [--only NAME ...] [--each [N]] [--returns] [--signatures] [--list] [--keep] [-j N]
        try_wraps.py --measure [-j N]
        try_wraps.py --mismatches [--fix]
 
@@ -26,6 +26,11 @@ and take the cast away. --mismatches only lists the functions that a file declar
 (void or not) than the one their definition has; with --fix
 it writes the type of the definition over the `void` ones (a pointer to a class becomes `void *`). Compare the output of --measure,
 which only counts the differences of every parked function and releases those that have none, before and after.
+
+With --signatures (run it with tools/py: it reads the binary) the candidates come from callee_sigs.py: each call whose
+declaration disagrees with what the callee's code reads (a missing integer or float argument, a void that returns a
+value, integer and float parameters in the other order) goes through a cast to the corrected signature. When one
+wins, correct the declaration and take the cast away, as for --returns.
 
 Each candidate is compiled with -DNON_MATCHING and compared with the game through diff_func.py, which keeps a
 candidate only when it has fewer differences than the current body. A function that reaches 0 differences
@@ -151,10 +156,7 @@ def with_headers(path):
 
 def return_candidates(body, text):
     """The body with calls whose result is not used going through a cast to the other kind of return type."""
-    decls = {}
-    for ret, name, params in DECL.findall(text) + DEFN.findall(text):
-        if ret.strip() not in ('return', 'else', 'new', 'delete', 'typedef', 'goto'):
-            decls.setdefault(name, (ret.strip(), ' '.join(params.split())))
+    decls = declarations(text)
     calls = [(m.group(1), m.start(1)) for m in re.finditer(r'^\s*(?:else\s+|do\s*\{\s*)?(\w+)\(', body, re.M) if m.group(1) in decls]
     names = sorted({n for n, _ in calls})
 
@@ -172,6 +174,45 @@ def return_candidates(body, text):
         out['all void'] = cast(voids)
     if len(names) <= 12:
         out.update({'%s+%s' % pair: cast(set(pair)) for pair in itertools.combinations(names, 2)})
+    return out
+
+
+def parked(only=None):
+    """(path, name, symbols, HEAD match) of every function under #ifdef NON_MATCHING (only those named)."""
+    symbols = load_symbols()
+    for path in sorted(SRC.rglob('*.cpp')):
+        text = path.read_text()
+        for m in BLOCK.finditer(text):
+            for func in HEAD.finditer(m.group(1)):
+                name = func.group(1)
+                syms = symbols.get(name.split('::')[-1], [])
+                if '::' in name:  # the method of this class, not the one that another class of the file has
+                    owner, method = name.split('::')
+                    syms = [x for x in syms if re.match(r'%s__C?%d%s' % (re.escape(method), len(owner), owner), x)]
+                if syms and (not only or name in only):
+                    yield path, name, syms, func
+
+
+def declarations(text):
+    """name -> (return type, parameters) of the functions declared or defined in text (the first one wins)."""
+    decls = {}
+    for ret, name, params in DECL.findall(text) + DEFN.findall(text):
+        if ret.strip() not in ('return', 'else', 'new', 'delete', 'typedef', 'goto'):
+            decls.setdefault(name, (ret.strip(), ' '.join(params.split())))
+    return decls
+
+
+def signature_candidates(ctx, path, name, syms, func):
+    """Bodies that call through a cast to the signature the callee's code shows (callee_sigs.py)."""
+    import callee_sigs
+    addr = next((ctx.sym_to_addr[s] for s in syms if s in ctx.sym_to_addr), None)
+    if addr is None:
+        return {}
+    body = func.group(3)
+    out = {}
+    params = callee_sigs.head_params(func)
+    for f in callee_sigs.analyze(ctx, addr, params, body, declarations(with_headers(path)), '::' in name):
+        out.update(callee_sigs.candidates(body, f))
     return out
 
 
@@ -223,6 +264,8 @@ def main():
     ap.add_argument('--each', type=int, nargs='?', const=1, default=0, metavar='N',
                     help='wrap each simple statement, up to N at the same time (default 1)')
     ap.add_argument('--returns', action='store_true', help='try the other return type of the functions it calls')
+    ap.add_argument('--signatures', action='store_true',
+                    help="call through the signature the callee's code shows (callee_sigs.py; run with tools/py)")
     ap.add_argument('--mismatches', action='store_true', help='list the declarations that disagree with their definition')
     ap.add_argument('--fix', action='store_true', help='with --mismatches: correct the declarations that say void')
     ap.add_argument('--measure', action='store_true', help='only count the differences of each function')
@@ -234,20 +277,11 @@ def main():
     if args.mismatches:
         mismatches(args.fix)
         return 0
-    symbols = load_symbols()
-    todo = []
-    for path in sorted(SRC.rglob('*.cpp')):
-        text = path.read_text()
-        for m in BLOCK.finditer(text):
-            funcs = list(HEAD.finditer(m.group(1)))
-            for func in funcs:
-                name = func.group(1)
-                syms = symbols.get(name.split('::')[-1], [])
-                if '::' in name:  # the method of this class, not the one that another class of the file has
-                    owner, method = name.split('::')
-                    syms = [x for x in syms if re.match(r'%s__C?%d%s' % (re.escape(method), len(owner), owner), x)]
-                if syms and (not args.only or name in args.only):
-                    todo.append((path, name, syms))
+    todo = [(path, name, syms) for path, name, syms, _ in parked(args.only)]
+    ctx = None
+    if args.signatures:
+        import callee_sigs  # needs rabbitizer: run with tools/py
+        ctx = callee_sigs.Context()
     print('%d functions' % len(todo))
     if args.list:
         for path, name, _ in todo:
@@ -296,7 +330,9 @@ def main():
             if args.measure:
                 lines.append('%-40s %d' % (name, before))
                 continue
-            if args.returns:
+            if args.signatures:
+                cands = signature_candidates(ctx, path, name, syms, func)
+            elif args.returns:
                 cands = return_candidates(func.group(3), with_headers(path))
             else:
                 cands = each_candidates(func.group(3), args.each) if args.each else candidates(func.group(3))

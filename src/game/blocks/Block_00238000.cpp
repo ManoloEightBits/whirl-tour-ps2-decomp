@@ -186,7 +186,7 @@ int StubFailEio23A0E0()
     return -1;
 }
 
-void func_00238F48(int, int, int, int, int); // 0x00238F48
+int func_00238F48(int, int, int, int, int); // 0x00238F48
 int func_00239F00(int, int, int);            // 0x00239F00
 int func_0023A070(int, int);                 // 0x0023A070
 extern int _impure_ptr;
@@ -256,10 +256,12 @@ int func_00238E68(int *arg0, int arg1, int arg2, int arg3)
 }
 
 #ifdef NON_MATCHING
-// 0x00239168: 4 of 13 words differ
-void func_00239168(int arg0, int arg1, int arg2)
+// 0x00239168: 4/13: the game copies arg0 to $t0 first and sets $a1 from it; ours sets $a1 first and copies it
+// to $t0. The callee returns a value (a void callee made GCC 991111 tail-call it). Local copies, casts and a
+// stored result were tried.
+int func_00239168(int arg0, int arg1, int arg2)
 {
-    func_00238F48(_impure_ptr, arg0, arg1, arg2, arg0);
+    return func_00238F48(_impure_ptr, arg0, arg1, arg2, arg0);
 }
 #endif
 

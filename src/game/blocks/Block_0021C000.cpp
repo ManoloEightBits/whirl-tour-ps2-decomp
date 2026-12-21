@@ -1,6 +1,7 @@
 #include "common/types.h"
 
-void func_0021A910(); // 0x0021A910
+struct UnkObj218740;
+void func_0021A910(UnkObj218740 *); // 0x0021A910
 
 struct UnkObj21C0E8
 {
@@ -69,7 +70,6 @@ struct UnkObj21C148
     float mFieldAC;
     float mFieldB0;
     float mFieldB4;
-    void Method21A910(float);
 };
 
 struct UnkObj21C3E0 { char pad00[0xA8]; float mFieldA8; char padAC[0x24]; float mFieldD0; };
@@ -121,7 +121,7 @@ void func_0021C0E8(UnkObj21C0E8 *arg0, f32 val)
     if (arg0->mFieldA4 != val)
     {
         arg0->mFieldA4 = val;
-        func_0021A910();
+        func_0021A910((UnkObj218740 *)arg0);
     }
 }
 
@@ -130,19 +130,16 @@ void func_0021C118(UnkObj21C0E8 *arg0, f32 val)
     if (arg0->mFieldB8 != val)
     {
         arg0->mFieldB8 = val;
-        func_0021A910();
+        func_0021A910((UnkObj218740 *)arg0);
     }
 }
 
-#ifdef NON_MATCHING
-// NON_MATCHING 8/11: the game copies $a0 into $v0 at entry and calls a callee that takes no explicit argument; ours keeps $a0 (method callee, float local and `f *=` forms tried).
+// The callee takes the object: passing it makes GCC copy $a0 to a pseudo ($v0) at entry.
 void func_0021C148(UnkObj21C148 *a, float f)
 {
-    float t = f * a->mFieldA8;
-    a->mFieldAC = t;
-    a->Method21A910(t);
+    a->mFieldAC = f * a->mFieldA8;
+    func_0021A910((UnkObj218740 *)a);
 }
-#endif
 
 void IVP_Actuator_Spring_Active_Slot7_0021C300(UnkObj21C300 *arg0, int flags)
 {
@@ -169,24 +166,21 @@ void IVP_Actuator_Spring_Active_Slot7_0021C300(UnkObj21C300 *arg0, int flags)
     IVP_Actuator_Two_Point_Slot7_0021A680(arg0, flags);
 }
 
-#ifdef NON_MATCHING
-// NON_MATCHING 13/14: same $a0 to $v0 entry copy as 0x0021C148.
 void func_0021C3E0(UnkObj21C3E0 *a, float v)
 {
     if (a->mFieldD0 != v)
     {
         a->mFieldD0 = v * a->mFieldA8;
-        func_0021A910();
+        func_0021A910((UnkObj218740 *)a);
     }
 }
-#endif
 
 void func_0021C420(UnkObj21C0E8 *arg0, f32 val)
 {
     if (arg0->mFieldD4 != val)
     {
         arg0->mFieldD4 = val;
-        func_0021A910();
+        func_0021A910((UnkObj218740 *)arg0);
     }
 }
 

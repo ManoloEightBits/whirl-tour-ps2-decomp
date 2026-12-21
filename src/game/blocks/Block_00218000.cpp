@@ -64,7 +64,7 @@ struct UnkObj21A140
     int mField10;         // 0x10
 };
 
-extern "C" void func_0021A910__Fv(UnkObj218740 *arg0)
+void func_0021A910(UnkObj218740 *arg0)
 {
     func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
 }

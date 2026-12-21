@@ -493,11 +493,15 @@ def assemble(compilers_dir, asm, obj, root=ROOT, compiler=COMPILER):
 
 
 def build(compilers_dir, source, defines):
-    """Preprocess, compile and assemble one source file. Returns the object path."""
+    """Preprocess, compile and assemble one source file. Returns the object path.
+
+    With defines the object goes to build/<DEFINES>/ (build/NON_MATCHING/game/...), so the normal objects in
+    build/game/ stay as they are and each mode keeps its own cache: a NON_MATCHING build does not make the next
+    check_all.py compile everything again, and the two can run at the same time."""
     comp = compiler_for(source)
     tool_dir = Path(compilers_dir).resolve() / comp / tool_dir_for(comp)
     rel = source.relative_to(ROOT)
-    out = BUILD / rel.relative_to('src')
+    out = (BUILD / '-'.join(sorted(defines)) if defines else BUILD) / rel.relative_to('src')
     out.parent.mkdir(parents=True, exist_ok=True)
     ii, asm, obj, stamp = (out.with_suffix(e) for e in ('.ii', '.s', '.o', '.key'))
     key = source_key(source, BUILD_KEY + cflags_for(source) + defines)

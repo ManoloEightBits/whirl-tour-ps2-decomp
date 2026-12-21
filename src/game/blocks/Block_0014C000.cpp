@@ -1045,7 +1045,7 @@ extern int Method152498__12UnkObj152498[];
 extern "C" {
 void *memset(void *, int, unsigned int);
 void *__builtin_new(unsigned int);
-void func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(UnkObj14F298 *, int *);
+void func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(UnkObj14F298 *, int *, int);
 int func_0016F768(void *, int, int, int, int);
 void func_0016F8D0__FPv(int, int);
 void func_001F1E40(int, int);
@@ -1055,15 +1055,13 @@ void func_00126620__Fiiii(int, UnkObj14F298 *, int *, int);
 int func_00184E28(int, int, int *);
 void func_001F48A0(int);
 
-#ifdef NON_MATCHING
-// 5/67 diffs: $v0/$v1 register swap on arg0->mCount9C++ in pool indexing.
-UnkObj14F298 *func_0014F298(UnkMgr14F298 *arg0, int *arg1)
+UnkObj14F298 *func_0014F298(UnkMgr14F298 *arg0, int *arg1, int arg2)
 {
     int sp[3];
     UnkObj14F298 *obj = &arg0->mPoolA0[arg0->mCount9C++];
     if (obj != 0)
     {
-        func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(obj, arg1);
+        func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(obj, arg1, arg2);
         int phys = 0;
         int field68 = obj->mField68;
         memset(sp, 0, 0xC);
@@ -1084,7 +1082,6 @@ UnkObj14F298 *func_0014F298(UnkMgr14F298 *arg0, int *arg1)
     }
     return obj;
 }
-#endif
 
 extern "C" void *func_001BD558__Fii(int, int);
 extern "C" int func_001B07C8(int *, int);
@@ -1136,7 +1133,7 @@ UnkObj14F298 *func_0014DCF0(UnkMgr14F298 *arg0, int *arg1, int arg2)
     if (obj != 0)
     {
         int phys = 0;
-        ((void (*)(UnkObj14F298 *, int *, int))func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef)(obj, arg1, arg2);
+        func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(obj, arg1, arg2);
         int field68 = obj->mField68;
         memset(sp, 0, 0xC);
         if (func_00184E28(*arg1, 3, sp) != 0)

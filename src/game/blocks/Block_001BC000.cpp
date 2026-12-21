@@ -74,7 +74,7 @@ void ActionMemFree1BF668(void *arg0)
     MemFree1BD978(arg0);
 }
 
-void func_001BFFA0(int arg0)
+void FileClose1BFFA0(int arg0)
 {
     FlushCache(0);
     sceClose(arg0 - 1);
@@ -500,7 +500,7 @@ int func_001BF0C0(int arg0, int arg1)
             func_001C00F8(obj, data, size);
             MemFree1BD978(data);
         }
-        func_001BFFA0(obj);
+        FileClose1BFFA0(obj);
     }
     return 0;
 }
@@ -530,7 +530,7 @@ struct UnkHdr1BE460
 
 int func_001BFEE0(int);              // 0x001BFEE0
 int func_001C00F8(int, void *, int); // 0x001C00F8
-void func_001BFFA0(int);             // 0x001BFFA0
+void FileClose1BFFA0(int);             // 0x001BFFA0
 
 int func_001BE460(int arg0, int arg1)
 {
@@ -569,7 +569,7 @@ int func_001BE460(int arg0, int arg1)
             func_001C00F8(obj, hdr, size);
             MemFree1BD978(hdr);
         }
-        func_001BFFA0(obj);
+        FileClose1BFFA0(obj);
     }
     return 0;
 }
@@ -1122,7 +1122,7 @@ void ArrayClear1BB128(int arg0)
 
 extern int data_0027B6D4;
 extern int data_0027B6D8;
-void func_001BFFA0(int); // 0x001BFFA0
+void FileClose1BFFA0(int); // 0x001BFFA0
 
 struct UnkObj1BFB00
 {
@@ -1139,7 +1139,7 @@ void func_001BFB00(int arg0)
 {
     UnkObj1BFB00 *obj = (UnkObj1BFB00 *)arg0;
     if (data_0027B6D8 == 0)
-        func_001BFFA0(obj->mField04);
+        FileClose1BFFA0(obj->mField04);
     data_0027B6D4 -= 1;
     obj->mField00 = 0;
     obj->mField04 = 0;
@@ -1894,8 +1894,8 @@ int func_001BECE0(char *arg0, int arg1, int arg2)
     return ok & ok2;
 }
 
-int func_001BFF40();
-int func_001C0088(int, int, int);
+int FileOpen1BFF40(const char *);
+int FileRead1C0088(int, int, int);
 void *func_001BD558(int, int);
 
 struct Chunk1BE758
@@ -1905,17 +1905,18 @@ struct Chunk1BE758
 };
 
 #ifdef NON_MATCHING
-// 0x001BE758: 209/215 diffs; stack frame -0x51D0 vs -0x5200 and register allocation.
-void *func_001BE758()
+// 0x001BE758: 154/213 diffs; stack frame -0x51D0 vs -0x5200 and register allocation. The path parameter is
+// passed on to FileOpen1BFF40 (found by callee_sigs.py).
+void *func_001BE758(const char *path)
 {
     char spFF[0x50FF];
     Chunk1BE758 chunks[3];
     void *var_s7 = 0;
-    int fd = func_001BFF40();
+    int fd = FileOpen1BFF40(path);
     if (fd != 0)
     {
         char *s4 = (char *)(((u32)spFF + 0xFF) & 0xFFFFFF00);
-        int readLen = func_001C0088(fd, (int)s4, 0x5000);
+        int readLen = FileRead1C0088(fd, (int)s4, 0x5000);
         if (readLen >= 0x15)
         {
             int fp = *(int *)(s4 + 4);
@@ -1998,7 +1999,7 @@ void *func_001BE758()
                                 if (s3 == 0 && cs != 0)
                                 {
                                     s5 = s4;
-                                    s3 = func_001C0088(fd, (int)s4, 0x5000);
+                                    s3 = FileRead1C0088(fd, (int)s4, 0x5000);
                                 }
                             }
                         }
@@ -2037,7 +2038,7 @@ void *func_001BE758()
                 }
             }
         }
-        func_001BFFA0(fd);
+        FileClose1BFFA0(fd);
     }
     return var_s7;
 }

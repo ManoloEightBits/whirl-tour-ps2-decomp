@@ -549,7 +549,7 @@ void func_001C1CC0(Obj1C1CC0 *arg0, int arg1, int arg2)
 }
 
 int sceRead(int, int, int);
-int func_001C0088(int arg0, int arg1, int arg2)
+int FileRead1C0088(int arg0, int arg1, int arg2)
 {
     if (arg2 == 0)
         return 0;

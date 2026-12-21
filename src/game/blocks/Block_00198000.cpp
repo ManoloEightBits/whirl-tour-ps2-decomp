@@ -820,18 +820,16 @@ void func_0019A2E8(int count, UnkVec19A2E8 *v, f32 *scale, f32 *out, f32 add)
 
 extern f32 data_002A7158[];
 extern f32 data_002A7038[];
-// The game calls glBindTexture with the target only, leaving $a1 as it was: a one-argument view of it.
-void glBindTextureTarget(unsigned int target) __asm__("glBindTexture");
-
-// Draws the quad number `idx` of two tables of four vertices and texture coordinates each (0x30 bytes per quad).
+// Draws the quad number `idx` of two tables of four vertices and texture coordinates each (0x30 bytes per quad),
+// with `texture` bound: the game leaves $a1 alone, so the texture is the caller's second argument passed on.
 // NON_MATCHING 6/36: the two table addresses get $v0/$v1 the other way round (the game puts data_002A7158 in $v1);
-// tried (2026-12-20): pointer arithmetic, 0x30-byte element types, both declaration orders, a shared index local. The table order, the
-// pointer increments and a one-argument glBindTexture (an asm-label view of it, since the game leaves $a1 alone) are right.
+// tried (2026-12-20): pointer arithmetic, 0x30-byte element types, both declaration orders, a shared index local,
+// a for loop. The table order and the pointer increments are right.
 #ifdef NON_MATCHING
-void DrawQuad19B0A8(int idx)
+void DrawQuad19B0A8(int idx, unsigned int texture)
 {
     int i = 3;
-    glBindTextureTarget(0xDE1);
+    glBindTexture(0xDE1, texture);
     glBegin(5);
     int off = idx * 0x30;
     f32 *xyz = (f32 *)((char *)data_002A7038 + off);

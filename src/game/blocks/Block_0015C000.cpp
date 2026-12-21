@@ -618,16 +618,19 @@ extern "C" void QuatFromAngleY1B49A0__FP5Vec4ff(Vec4f *, f32);
 extern "C" void func_001B42D8__FPvP5Vec4fT0(void *, Vec4f *, void *);
 
 #ifdef NON_MATCHING
-void func_0015F078(void *arg1Void)
+// 0x0015F078: 28/56. The object is the second argument (the game reads $a1; found by callee_sigs.py), and the
+// game keeps &sp10 and &sp20 in $s3/$s1 across the calls. It reads the u8 at 0x13C once per angle (ours twice).
+// Tried: an index local per angle, a block per angle, if/else, an inline helper.
+void func_0015F078(void *arg0, void *arg1Void)
 {
     char *arg1 = (char *)arg1Void;
     void *s2 = SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(*(void **)(arg1 + 0x15C))), *(int *)(arg1 + 0x158));
-    Vec4f sp10;
-    do { RotateZ1B49F8__FP5Vec4ff(&sp10, (*(u8 *)(arg1 + 0x13C) < 4U) ? *(f32 *)(arg1 + *(u8 *)(arg1 + 0x13C) * 0x1C + 0x38) : 0.0f); } while (0);
-    Vec4f sp20;
-    QuatFromAngleY1B49A0__FP5Vec4ff(&sp20, (*(u8 *)(arg1 + 0x13C) < 4U) ? *(f32 *)(arg1 + *(u8 *)(arg1 + 0x13C) * 0x1C + 0x3C) : 0.0f);
-    Vec4f sp0;
-    func_001B42D8__FPvP5Vec4fT0(&sp0, &sp20, &sp10);
+    Vec4f sp0, sp10, sp20;
+    Vec4f *p10 = &sp10;
+    Vec4f *p20 = &sp20;
+    RotateZ1B49F8__FP5Vec4ff(p10, (*(u8 *)(arg1 + 0x13C) < 4U) ? *(f32 *)(arg1 + *(u8 *)(arg1 + 0x13C) * 0x1C + 0x38) : 0.0f);
+    QuatFromAngleY1B49A0__FP5Vec4ff(p20, (*(u8 *)(arg1 + 0x13C) < 4U) ? *(f32 *)(arg1 + *(u8 *)(arg1 + 0x13C) * 0x1C + 0x3C) : 0.0f);
+    func_001B42D8__FPvP5Vec4fT0(&sp0, p20, p10);
     func_001B42D8__FPvP5Vec4fT0(s2, &sp0, s2);
 }
 #endif

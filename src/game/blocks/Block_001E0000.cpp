@@ -478,7 +478,7 @@ void ClearListMarks1E4A68(void *self, UnkList1E4A68 *l)
 }
 
 extern "C" {
-void func_001DF0C8(void *);
+void func_001DF0C8(void *, void *);
 void func_001DF588(void *, int);
 }
 
@@ -504,10 +504,12 @@ struct UnkObj1E1B98
 };
 
 #ifdef NON_MATCHING
-// 0x001E1B98: still differs from the game.
-void func_001E1B98(UnkObj1E1B98 *arg0)
+// 0x001E1B98: 7/39: the game takes &mVec34 into a register first and reads the count through it; ours reads
+// 0x36($s2) and takes the address after the test. The second argument goes on to func_001DF0C8 (callee_sigs.py).
+// Tried: the pointer first, for and do-while loops, a reference-like comma init.
+void func_001E1B98(UnkObj1E1B98 *arg0, void *arg1)
 {
-    func_001DF0C8(arg0);
+    func_001DF0C8(arg0, arg1);
     int i = arg0->mVec34.mCount02 - 1;
     if (i >= 0)
     {
@@ -838,28 +840,19 @@ f32 func_001E2188(f32 a, f32 b, f32 c, f32 d)
     return (a - sqrtf(fabsf(a * a - sum * (2.0f * d)))) * (1.0f / sum);
 }
 
-#ifdef NON_MATCHING
-// 0x001E2760: 32 of 39 diffs
-void func_001DE230(void *, f32, f32); // 0x001DE230
+void func_001DE230(void *, void *, f32, f32); // 0x001DE230
 extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(void *, void *);
 extern char data_0027B728[];
-struct UnkSub1E2760
+void func_001E2760(char *arg0, void *arg1)
 {
-    char pad00[0x50];
-    u64 mPad50_0 : 40;
-    u64 mBits50 : 2;
-    u64 mPad50_1 : 22;
-};
-void func_001E2760(char *arg0)
-{
+    char *g = data_0027B728;
     char *s1 = *(char **)(*(char **)(arg0 + 4) + 0x20);
-    func_001DE230(s1, *(f32 *)(data_0027B728 + 0x10C), 1.0f);
-    if (*(f32 *)(data_0027B728 + 0x11C) <= *(f32 *)(s1 + 0x58) || (*(UnkSub1E2760 **)(s1 + 0x40))->mBits50 == 1)
+    func_001DE230(s1, arg1, *(f32 *)(g + 0x10C), 1.0f);
+    if (*(f32 *)(g + 0x11C) <= *(f32 *)(s1 + 0x58) || ((*(u64 *)(*(char **)(s1 + 0x40) + 0x50) >> 40) & 3) == 1)
     {
         func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(*(void **)(arg0 + 4), s1);
     }
 }
-#endif
 
 extern char data_002AB9D8[];
 extern "C" void __builtin_delete(void *);

@@ -60,7 +60,7 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
      (`docs/MAP.md`), name fields from evidence, and leave vtable slots for step 5.
 
 3. **Close near-match `NON_MATCHING` functions (1–5 diffs).**
-   - **349** `#ifdef NON_MATCHING` blocks exist across `src/`. Highest concentrations:
+   - **430** `#ifdef NON_MATCHING` blocks exist across `src/` (2026-12-20). Highest concentrations (older count):
      `Block_001A8000.cpp` (20, mostly sound lib: `0x001A6258` 2 diffs,
      `0x001A7018` 3 diffs), `Block_001BC000.cpp` (14), `Block_0020C000.cpp` (13), `Block_0014C000.cpp` (11),
      `Block_0018C000.cpp` (10), `FEScreens.cpp` (9).
@@ -72,6 +72,15 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
      `0x00203BD8`, `0x001B81F8`, `0x001495D0`, `0x002457B8`, `0x00252740`, `0x001CA8C8`, `0x001CA928`, `0x001E20B8`,
      `0x001C3A00`, `0x00130AD0`, `0x0020DCB0`, `0x00199858`, `0x001C4EE0`, `0x001E7C08`, `0x001A7018`, `0x001D5368`.
      Check the callee's signature first (docs/MATCHING.md, 2026-12-20 section).
+   - **Signatures from the game's code** (`callee_sigs.py`, `try_wraps.py --signatures`; docs/MATCHING.md "Signatures read
+     from the game's code"). First pass over all parked functions, 2026-12-20: 9 matched (`func_00187A28`, `func_0021C148`,
+     `func_0021C3E0`, `func_0014F298`, `func_00209130`, `func_001E2760`, `ParseSound143AB8`; `func_0021A910` got its real
+     signature). Signatures corrected but still parked: `LoadSpadFile1BAF30` (80/82) and `func_001BE758` (154/213) take the path
+     they open, `func_0015F078` (28/56, was 46) and `func_00237D08` (10/14) have an unused first argument, `func_001E1B98`
+     (7/39) and `DrawQuad19B0A8` (6/36) pass their second argument on, `func_00239168` (4/13) calls a function that
+     returns a value. Not yet looked at: the `self` hints on `IVP_Constraint_Local::ChangeTranslationAxes_Slot10` and
+     `IVP_SurfaceManager_Polygon::Slot5`, the 17 `own` hints (parked functions declared `void` that leave a value in `$v0`)
+     and the `returns` hints that `--signatures` did not settle. `func_00211990` is a false positive (a byte-filled local).
 
 4. **Low-coverage and 0% game blocks (TU by TU in address order).**
    - **0% blocks:** `0x00174000` (17,464 B) and `0x00178000` (17,296 B), between `IP_AnimCtrl` and `Scooter`.

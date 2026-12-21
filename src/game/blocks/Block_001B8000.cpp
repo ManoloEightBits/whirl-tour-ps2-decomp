@@ -200,7 +200,7 @@ struct UnkObj1B8BF0
 
 int func_001BFEE0(int);             // 0x001BFEE0
 int func_001C00F8(int, void *, int);// 0x001C00F8
-void func_001BFFA0(int);            // 0x001BFFA0
+void FileClose1BFFA0(int);            // 0x001BFFA0
 
 struct UnkObj1BB4A0
 {
@@ -771,7 +771,7 @@ int func_001BB4A0(UnkObj1BB4A0 *arg0, int arg1)
                 func_001C00F8(fd, &arg0->mCount08, 4);
                 do { func_001C00F8(fd, &arg0->mField00, 4); } while (0);
                 func_001C00F8(fd, arg0->mCount08 > 0 ? arg0->mData0C : 0, arg0->mField00 * arg0->mCount08);
-                func_001BFFA0(fd);
+                FileClose1BFFA0(fd);
                 return 0;
             }
         }
@@ -957,29 +957,31 @@ void func_001BBD10(const char *arg0, const char *arg1)
 }
 #endif
 
-int func_001BFF40(); // 0x001BFF40
-int func_001C0088(int, void *, int); // 0x001C0088
+int FileOpen1BFF40(const char *); // 0x001BFF40: sceOpen(path, SCE_RDONLY), returns the descriptor + 1 or 0
+int FileRead1C0088(int, void *, int); // 0x001C0088
 void *func_001BD558(int, int); // 0x001BD558
 void MemFree1BD978(void *); // 0x001BD978
 
 #ifdef NON_MATCHING
-// 0x001BAF30: still differs from the game.
-void *func_001BAF30()
+// Loads a file whose first word is the tag "spad" (0x64617073) into a DynArray1BB0D0.
+// 0x001BAF30: 80/82: the game saves one more register ($s4, frame 0x70) and has 5 more instructions. The path
+// parameter is passed on to FileOpen1BFF40 (found by callee_sigs.py).
+void *LoadSpadFile1BAF30(const char *path)
 {
     int sp0;
     int sp4;
     int sp8;
     int spC;
     DynArray1BB0D0 *arr = 0;
-    int fd = func_001BFF40();
+    int fd = FileOpen1BFF40(path);
     if (fd != 0)
     {
-        func_001C0088(fd, &sp0, 4);
-        func_001C0088(fd, &sp4, 4);
+        FileRead1C0088(fd, &sp0, 4);
+        FileRead1C0088(fd, &sp4, 4);
         if (sp0 == 0x64617073 && sp4 <= 0x10000)
         {
-            do { func_001C0088(fd, &sp8, 4); } while (0);
-            func_001C0088(fd, &spC, 4);
+            do { FileRead1C0088(fd, &sp8, 4); } while (0);
+            FileRead1C0088(fd, &spC, 4);
             arr = (DynArray1BB0D0 *)MemAlloc1BD958(0x10);
             if (arr != 0)
             {
@@ -1003,10 +1005,10 @@ void *func_001BAF30()
                     do { arr->mCapacity04 = newCap; } while (0);
                 }
                 arr->mCount08 = sp8;
-                func_001C0088(fd, arr->mData0C, sp8 * spC);
+                FileRead1C0088(fd, arr->mData0C, sp8 * spC);
             }
         }
-        func_001BFFA0(fd);
+        FileClose1BFFA0(fd);
     }
     return arr;
 }
