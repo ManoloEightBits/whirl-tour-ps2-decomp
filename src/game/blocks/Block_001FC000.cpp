@@ -95,7 +95,7 @@ struct UnkCore1FD010
     char pad00[0xAC];
     f32 mFieldAC;
     char padB0[0x10];
-    IVP_U_Float_Point mVecC0;
+    PhysVec3 mVecC0;
 };
 
 void func_001D41A8(void *); // 0x001D41A8
@@ -932,37 +932,37 @@ void func_001FDB90(UnkObj1FDB90_Arg0 *arg0, UnkObj1FDA70 *arg1, int *arg2)
 #ifdef NON_MATCHING
 struct UnkVec1FF2D0
 {
-    u16 memsize;
-    u16 n_elems;
-    void **elems;
+    u16 mCapacity00;
+    u16 mCount02;
+    void **mData04;
     inline void clear()
     {
-        if (elems != (void **)(this + 1))
+        if (mData04 != (void **)(this + 1))
         {
-            if (elems != 0)
-                ActionFree20A0E8(elems);
-            elems = 0;
-            memsize = 0;
+            if (mData04 != 0)
+                ActionFree20A0E8(mData04);
+            mData04 = 0;
+            mCapacity00 = 0;
         }
-        n_elems = 0;
+        mCount02 = 0;
     }
 };
 
 void func_001FF2D0(char *arg0)
 {
     UnkVec1FF2D0 *v1 = (UnkVec1FF2D0 *)(arg0 + 0xC);
-    for (int i = 0; i < v1->n_elems; i++)
+    for (int i = 0; i < v1->mCount02; i++)
     {
-        char *elem = (char *)v1->elems[i];
+        char *elem = (char *)v1->mData04[i];
         char *vt = *(char **)elem;
         typedef void (*Fn)(void *);
         ((Fn)*(void **)(vt + 0xC))(elem + *(short *)(vt + 8));
     }
     do { ((UnkVec1FF2D0 *)(arg0 + 0xC))->clear(); } while (0);
     UnkVec1FF2D0 *v2 = (UnkVec1FF2D0 *)(arg0 + 0x14);
-    for (int i = 0; i < v2->n_elems; i++)
+    for (int i = 0; i < v2->mCount02; i++)
     {
-        char *elem = (char *)v2->elems[i];
+        char *elem = (char *)v2->mData04[i];
         char *vt = *(char **)elem;
         typedef void (*Fn)(void *);
         ((Fn)*(void **)(vt + 0xC))(elem + *(short *)(vt + 8));

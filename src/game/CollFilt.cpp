@@ -10,12 +10,12 @@ CollFilt::CollFilt()
 {
 }
 
-int CollFilt::check_objects_for_collision_detection(IVP_Real_Object *a, IVP_Real_Object *b)
+int CollFilt::Slot1(IVP_Real_Object *a, IVP_Real_Object *b)
 {
     return CollGroupsCollide(&((IVP_Real_Object_Layout *)a)->group, &((IVP_Real_Object_Layout *)b)->group);
 }
 
-void CollFilt::environment_will_be_deleted(IVP_Environment *)
+void CollFilt::Slot2(IVP_Collision_Filter_Arg2 *)
 {
     delete this;
 }

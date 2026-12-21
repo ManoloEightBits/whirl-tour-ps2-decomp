@@ -3,7 +3,7 @@
 
 Usage: method_syms.py [--dry] [--alias] < SPEC
 
-SPEC lines: `OLD NEW` (full mangled symbols, e.g. `func_001E17D8__Fv get_minimum_simulation_frequency__23IVP_Friction_Sys_Static`).
+SPEC lines: `OLD NEW` (full mangled symbols, e.g. `func_001E17D8__Fv Slot2__23IVP_Friction_Sys_Static`).
 The line of OLD in config/symbols.txt gets the name NEW (same address). With --alias the OLD line is kept as an
 extra name for the address (needed while a still-unconverted caller declares the old function: rebuild.py keeps a
 caller as assembly when a callee symbol it uses is missing). Lines of OLD not found are reported; nothing else is

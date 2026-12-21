@@ -2,12 +2,12 @@
 
 #include "game/IVP_Universe.h"
 
-int IVP_Standard_Gravity_Controller::get_controller_priority()
+int IVP_Standard_Gravity_Controller::Slot6()
 {
     return 0x3E8;
 }
 
-void IVP_Standard_Gravity_Controller::core_is_going_to_be_deleted_event(void *)
+void IVP_Standard_Gravity_Controller::Slot1(void *)
 {
 }
 

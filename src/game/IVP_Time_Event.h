@@ -9,11 +9,11 @@
 
 // A time of the physics: 8 bytes of 32-bit alignment, copied as one block. Its copy constructor makes GCC pass it
 // by address and return it in memory.
-struct IVP_Time1DD7C8
+struct PhysTime1DD7C8
 {
     int a;
     int b;
-    IVP_Time1DD7C8(const IVP_Time1DD7C8 &o) { *this = o; }
+    PhysTime1DD7C8(const PhysTime1DD7C8 &o) { *this = o; }
 };
 
 // Event managers: two virtual slots, slot 1 pure (the subclasses override it, slot 2 is shared).
@@ -38,8 +38,8 @@ public:
     virtual void Slot1();               // slot 1: 0x001FC058
 };
 
-// What the slot of IVP_Time_Event_N reaches: the environment holds a block whose pointer at +4 is the
-// event manager in use.
+// What the slot of IVP_Time_Event_N reaches: the object it is given holds a block whose pointer at +4 is
+// the event manager in use.
 struct IVP_Time_Event_Block
 {
     char pad00[0x04];
@@ -73,7 +73,7 @@ public:
     virtual void Slot1_001FBBC8(IVP_Time_Event_Env *env); // slot 1: 0x001DD7C8
 };
 
-// Fires once: replaces the environment's event manager by a fresh IVP_Event_Manager_Standard and deletes itself.
+// Fires once: replaces the event manager it reaches by a fresh IVP_Event_Manager_Standard and deletes itself.
 class IVP_Time_Event_N : public IVP_Time_Event
 {
 public:

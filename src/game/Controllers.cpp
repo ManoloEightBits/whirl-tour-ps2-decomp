@@ -4,7 +4,7 @@
 extern "C" float sqrtf(float);
 extern "C" float fabsf(float);
 extern "C" void func_001F9FC8(void *, void *); // 0x001F9FC8
-extern "C" void func_0020C228__FP17IVP_U_Quat_20C228T0(void *, void *);
+extern "C" void func_0020C228__FP11Vec4_20C228T0(void *, void *);
 extern "C" void func_0020C3E0(void *, void *, void *);
 extern "C" void func_0020BB58__FP12UnkObj20BB58T0(void *, void *);
 void MatToQuat1B2DF0(Vec4f *out, void *arg); // 0x001B2DF0
@@ -61,12 +61,12 @@ IP_PosCtrl::IP_PosCtrl(UnkCtrlObj *obj)
     func_001FA148(this, mCore08);
 }
 
-void IP_PosCtrl::core_is_going_to_be_deleted_event(void *)
+void IP_PosCtrl::Slot1(void *)
 {
     delete this;
 }
 
-void IP_PosCtrl::do_simulation_controller(void *, void *)
+void IP_PosCtrl::Slot5(void *, void *)
 {
     Vec4f a;
     Vec4f b;
@@ -83,7 +83,7 @@ void IP_PosCtrl::do_simulation_controller(void *, void *)
     mCore08->field_0x90.z = 0.0f;
 }
 
-int IP_PosCtrl::get_controller_priority()
+int IP_PosCtrl::Slot6()
 {
     return 500;
 }
@@ -103,12 +103,12 @@ void MotionCtrl::SetFlag04_1()
     mFlags04 |= 1;
 }
 
-void MotionCtrl::core_is_going_to_be_deleted_event(void *)
+void MotionCtrl::Slot1(void *)
 {
     delete this;
 }
 
-int MotionCtrl::get_controller_priority()
+int MotionCtrl::Slot6()
 {
     return 500;
 }
@@ -120,14 +120,14 @@ MotionCtrl::~MotionCtrl()
 
 #ifdef NON_MATCHING
 // 108/258 diffs: $fp hoisted for &sp60.z and field_0x48 offset
-void MotionCtrl::do_simulation_controller(void *event, void *)
+void MotionCtrl::Slot5(void *arg0, void *)
 {
     if (mFlags04 & 1)
     {
         return;
     }
     Vec4f16 sp0;
-    IVP_U_Float_Time222738 sp10 = *(IVP_U_Float_Time222738 *)(*(char **)((char *)event + 8) + 0x104);
+    PhysTime222738 sp10 = *(PhysTime222738 *)(*(char **)((char *)arg0 + 8) + 0x104);
     Vec4f16 sp20;
     Vec4f16 sp30;
     Vec4f16 sp40;
@@ -149,8 +149,8 @@ void MotionCtrl::do_simulation_controller(void *event, void *)
         : "$8", "memory"
     );
 
-    f32 dt = *(f32 *)((char *)event + 4);
-    f32 negEvt0 = -*(f32 *)event;
+    f32 dt = *(f32 *)((char *)arg0 + 4);
+    f32 negEvt0 = -*(f32 *)arg0;
     sp20.x = (mVec10.x - sp0.x) * mVec50.x;
     sp20.y = (mVec10.y - sp0.y) * mVec50.y;
     sp20.z = (mVec10.z - sp0.z) * mVec50.z;
@@ -166,7 +166,7 @@ void MotionCtrl::do_simulation_controller(void *event, void *)
         f32 l = *lim;
         if (!(fabsf(v * c->field_0x28[1] * (dt * dt)) < l))
         {
-            *vel = (v < 0.0f) ? (-l * c->field_0x48[1] * *(f32 *)event * *(f32 *)event) : (l * c->field_0x48[1] * *(f32 *)event * *(f32 *)event);
+            *vel = (v < 0.0f) ? (-l * c->field_0x48[1] * *(f32 *)arg0 * *(f32 *)arg0) : (l * c->field_0x48[1] * *(f32 *)arg0 * *(f32 *)arg0);
         }
     }
 
@@ -183,7 +183,7 @@ void MotionCtrl::do_simulation_controller(void *event, void *)
         : "$8", "memory"
     );
 
-    func_0020C228__FP17IVP_U_Quat_20C228T0(&sp30, &mVec20);
+    func_0020C228__FP11Vec4_20C228T0(&sp30, &mVec20);
     func_0020C3E0(&sp40, &sp30, &((UnkCore *)mCore80)->field_0xF0);
     func_0020BB58__FP12UnkObj20BB58T0(&sp40, &sp50);
     Vec4f *q0 = &mVec20;
@@ -227,7 +227,7 @@ void MotionCtrl::do_simulation_controller(void *event, void *)
         f32 v = *rot * dt * *(inv - 8);
         if (!(fabsf(v) < l))
         {
-            *rot = (v < 0.0f) ? (-l * *inv * *(f32 *)event) : (l * *inv * *(f32 *)event);
+            *rot = (v < 0.0f) ? (-l * *inv * *(f32 *)arg0) : (l * *inv * *(f32 *)arg0);
         }
     }
 
@@ -273,12 +273,12 @@ IP_RotCtrl::IP_RotCtrl(UnkCtrlObj *obj, f32 val)
     func_001FA148(this, mCore08);
 }
 
-void IP_RotCtrl::core_is_going_to_be_deleted_event(void *)
+void IP_RotCtrl::Slot1(void *)
 {
     delete this;
 }
 
-int IP_RotCtrl::get_controller_priority()
+int IP_RotCtrl::Slot6()
 {
     return 500;
 }
@@ -288,14 +288,14 @@ IP_RotCtrl::~IP_RotCtrl()
     func_001FA170(this, mCore08);
 }
 
-void IP_RotCtrl::do_simulation_controller(void *event, void *)
+void IP_RotCtrl::Slot5(void *arg0, void *)
 {
     Vec4f16 sp0;
     Vec4f16 sp10;
     Vec4f16 sp20;
     Vec4f16 sp30;
 
-    func_0020C228__FP17IVP_U_Quat_20C228T0(&sp0, &mQuat10);
+    func_0020C228__FP11Vec4_20C228T0(&sp0, &mQuat10);
     func_0020C3E0(&sp10, &sp0, &((UnkCore *)mCore08)->field_0xF0);
     sp10.x = (sp10.x >= -1.0f) ? (sp10.x <? 1.0f) : -1.0f;
     sp10.y = (sp10.y >= -1.0f) ? (sp10.y <? 1.0f) : -1.0f;
@@ -306,14 +306,14 @@ void IP_RotCtrl::do_simulation_controller(void *event, void *)
     f32 dot = q0->x * q1->x + q0->y * q1->y + q0->z * q1->z + q0->w * q1->w;
     if (dot < 0.0f)
     {
-        f32 s = mField20 * *(f32 *)((char *)event + 4);
+        f32 s = mField20 * *(f32 *)((char *)arg0 + 4);
         sp20.x *= s;
         sp20.y *= s;
         sp20.z *= s;
     }
     else
     {
-        f32 s = -mField20 * *(f32 *)((char *)event + 4);
+        f32 s = -mField20 * *(f32 *)((char *)arg0 + 4);
         sp20.x *= s;
         sp20.y *= s;
         sp20.z *= s;
@@ -346,12 +346,12 @@ int IP_AnimCtrl::TestFlag04_1()
     return mFlags04 & 1;
 }
 
-void IP_AnimCtrl::core_is_going_to_be_deleted_event(void *)
+void IP_AnimCtrl::Slot1(void *)
 {
     delete this;
 }
 
-int IP_AnimCtrl::get_controller_priority()
+int IP_AnimCtrl::Slot6()
 {
     return 500;
 }
@@ -417,12 +417,12 @@ MBCtrl::MBCtrl(UnkCtrlObj *obj)
     func_001FA148(this, mCore24);
 }
 
-void MBCtrl::core_is_going_to_be_deleted_event(void *)
+void MBCtrl::Slot1(void *)
 {
     delete this;
 }
 
-void MBCtrl::do_simulation_controller(void *event, void *)
+void MBCtrl::Slot5(void *arg0, void *)
 {
     if (mFlags04 & 1)
     {
@@ -430,12 +430,12 @@ void MBCtrl::do_simulation_controller(void *event, void *)
         VecZero(&mCore24->field_0x90);
         VecSet(&mCore24->field_0xB0, &mPos14);
     }
-    f32 dt = *(f32 *)event;
+    f32 dt = *(f32 *)arg0;
     VecAddScaled(&mCore24->field_0xB0, &mVel08, dt);
     VecSetElems(&mPos14, mCore24->field_0xB0.x, mCore24->field_0xB0.y, mCore24->field_0xB0.z);
 }
 
-int MBCtrl::get_controller_priority()
+int MBCtrl::Slot6()
 {
     return 500;
 }
@@ -496,12 +496,12 @@ ScootCtrl::ScootCtrl(UnkCtrlObj *obj)
     func_001FA148(this, mCore24);
 }
 
-void ScootCtrl::core_is_going_to_be_deleted_event(void *)
+void ScootCtrl::Slot1(void *)
 {
     delete this;
 }
 
-int ScootCtrl::get_controller_priority()
+int ScootCtrl::Slot6()
 {
     return 500;
 }
@@ -511,7 +511,7 @@ ScootCtrl::~ScootCtrl()
     func_001FA170(this, mCore24);
 }
 
-void ScootCtrl::do_simulation_controller(void *event, void *)
+void ScootCtrl::Slot5(void *arg0, void *)
 {
     if (mFlags04 & 7)
         VecZero(&mCore24->field_0x90);
@@ -533,7 +533,7 @@ void ScootCtrl::do_simulation_controller(void *event, void *)
         mFlags04 &= ~4;
         mCore24->field_0xB0.z = v;
     }
-    f32 dt = *(f32 *)event;
+    f32 dt = *(f32 *)arg0;
     VecAddScaled(&mCore24->field_0xB0, &mVel14, dt);
 }
 

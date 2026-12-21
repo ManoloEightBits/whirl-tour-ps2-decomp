@@ -21,9 +21,9 @@ public:
 class IVP_Standard_Gravity_Controller : public IVP_Controller_Independent
 {
 public:
-    virtual void core_is_going_to_be_deleted_event(void *core);        // slot 1: 0x001F7298
-    virtual void do_simulation_controller(void *event, void *cores);   // slot 5: 0x001FA5A0
-    virtual int get_controller_priority();                             // slot 6: 0x001F7260
+    virtual void Slot1(void *arg);        // slot 1: 0x001F7298
+    virtual void Slot5(void *arg0, void *arg1);   // slot 5: 0x001FA5A0
+    virtual int Slot6();                             // slot 6: 0x001F7260
     virtual ~IVP_Standard_Gravity_Controller();                        // slot 7: 0x001F7268
 };
 

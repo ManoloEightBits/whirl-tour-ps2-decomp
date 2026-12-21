@@ -2,40 +2,40 @@
 
 #include "game/IVP_Friction.h"
 
-int IVP_Friction_Sys_Energy::get_controller_priority()
+int IVP_Friction_Sys_Energy::Slot6()
 {
     return 2000;
 }
 
-int IVP_Friction_Sys_Static::get_controller_priority()
+int IVP_Friction_Sys_Static::Slot6()
 {
     return 0;
 }
 
-f32 IVP_Friction_Sys_Static::get_minimum_simulation_frequency()
+f32 IVP_Friction_Sys_Static::Slot2()
 {
     return 1.0f;
 }
 
-f32 IVP_Friction_System::get_minimum_simulation_frequency()
+f32 IVP_Friction_System::Slot2()
 {
     return 1.0f;
 }
 
-void *IVP_Friction_System::get_associated_controlled_cores()
+void *IVP_Friction_System::Slot3()
 {
     return &mCores2C;
 }
 
-void IVP_Friction_System::core_is_going_to_be_deleted_event(void *)
+void IVP_Friction_System::Slot1(void *)
 {
 }
 
-void IVP_Friction_Sys_Energy::core_is_going_to_be_deleted_event(void *)
+void IVP_Friction_Sys_Energy::Slot1(void *)
 {
 }
 
-int IVP_Friction_System::get_controller_priority()
+int IVP_Friction_System::Slot6()
 {
     return 0x258;
 }
@@ -74,7 +74,7 @@ void func_001E20F8(void *);
 
 #ifdef NON_MATCHING
 // 37/60 diffs at 0x001E2668: branch/reg scheduling around this->mSys04.
-void IVP_Friction_Sys_Energy::do_simulation_controller(void *event, void *cores)
+void IVP_Friction_Sys_Energy::Slot5(void *arg0, void *arg1)
 {
     if ((*(UnkSys1E2668 **)((char *)this + 4))->mCount3E < 2)
     {
@@ -82,7 +82,7 @@ void IVP_Friction_Sys_Energy::do_simulation_controller(void *event, void *cores)
         return;
     }
     func_001F77D8(*(UnkSys1E2668 **)((char *)this + 4));
-    UnkEvent1E2668 *ev = (UnkEvent1E2668 *)event;
+    UnkEvent1E2668 *ev = (UnkEvent1E2668 *)arg0;
     if ((*ev->mFlags0C >> 0xC) & 3)
     {
         UnkVec1E2668 *v = &(*(UnkSys1E2668 **)((char *)this + 4))->mVec34;
@@ -154,13 +154,13 @@ void func_001DF588(UnkCore1E13F8 *, int);
 
 #ifdef NON_MATCHING
 // 32/103 diffs at 0x001E13F8: second branch (count >= 2) mVec34 loop scheduling.
-void IVP_Friction_System::do_simulation_controller(void *event, void *cores)
+void IVP_Friction_System::Slot5(void *arg0, void *arg1)
 {
     UnkSys1E13F8 *sys = (UnkSys1E13F8 *)this;
     if (sys->mCount3E < 2)
     {
         UnkPair1E13F8 *s0 = sys->mPair20;
-        f32 dt = *(f32 *)event;
+        f32 dt = *(f32 *)arg0;
         f32 x = s0->mField38;
         f32 y = s0->mField3C;
         f32 f20 = x * x + y * y;
@@ -176,12 +176,12 @@ void IVP_Friction_System::do_simulation_controller(void *event, void *cores)
             s0->mField3C *= scale;
         }
         if (s0->mField34 != 1)
-            func_001DE498(s0, event);
+            func_001DE498(s0, arg0);
         else
-            do { func_001DEC80(s0, event); } while (0);
+            do { func_001DEC80(s0, arg0); } while (0);
         return;
     }
-    func_001DF0C8(this, event);
+    func_001DF0C8(this, arg0);
     UnkVec1E13F8 *v = &sys->mVec34;
     for (int i = v->mCount02 - 1; i >= 0; i--)
     {
@@ -229,12 +229,12 @@ struct UnkSys1E28F8_Vt : UnkSys1E28F8_Base
 
 extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(void *, void *);
 
-void IVP_Friction_Sys_Static::core_is_going_to_be_deleted_event(void *core)
+void IVP_Friction_Sys_Static::Slot1(void *arg)
 {
     for (int i = (*(UnkSys1E28F8_Vt **)((char *)this + 4))->mCount36 - 1; i >= 0; i--)
     {
         UnkPair1E28F8 *p = (*(UnkSys1E28F8_Vt **)((char *)this + 4))->mArr38[i];
-        if (p->mCore30 == core || p->mCore34 == core)
+        if (p->mCore30 == arg || p->mCore34 == arg)
         {
             for (int j = p->mCount02 - 1; j >= 0; j--)
             {
@@ -256,11 +256,11 @@ struct UnkVec1E1EE8
     UnkPair1E28F8 **mArr04;
 };
 
-extern "C" void func_001F1CD0(void *, IVP_U_Float_Time222738);
+extern "C" void func_001F1CD0(void *, PhysTime222738);
 
 #ifdef NON_MATCHING
 // 13/45 diffs in prologue: addiu $a0, $a0, 0x34 hoisted before sq $s3 in game
-void IVP_Friction_System::reset_time(IVP_U_Float_Time222738 dt)
+void IVP_Friction_System::Slot4(PhysTime222738 dt)
 {
     int i = ((UnkVec1E1EE8 *)((char *)this + 0x34))->mCount02 - 1;
     if (i >= 0)

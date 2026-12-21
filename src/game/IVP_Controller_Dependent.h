@@ -8,7 +8,7 @@
 class IVP_Controller_Dependent
 {
 public:
-    virtual void Slot1(void *core);  // slot 1: the constraints and actuators delete themselves here
+    virtual void Slot1(void *arg);  // slot 1: the constraints and actuators delete themselves here
     virtual f32 Slot2();             // slot 2: 0x001F7010, returns 1.0f
     virtual void *Slot3() = 0;       // slot 3: the constraints and actuators return the address of their vector
     virtual void Slot4();            // slot 4: 0x001F7020, empty

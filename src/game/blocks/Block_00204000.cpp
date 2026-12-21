@@ -2,12 +2,12 @@
 
 #include "game/IVP_Common.h"
 
-struct IVP_U_Quat_2076D0
+struct Vec4_2076D0
 {
     f32 x, y, z, w;
 };
 
-struct IVP_U_Quat_2077B8
+struct Vec4_2077B8
 {
     f32 x, y, z, w;
 };
@@ -456,14 +456,14 @@ void func_00207218(int *arg0)
     ByteSwap32_209FD8(arg0 + 3);
 }
 
-void func_00207280(IVP_U_Float_Point *p, f32 s)
+void func_00207280(PhysVec3 *p, f32 s)
 {
     p->x *= s;
     p->y *= s;
     p->z *= s;
 }
 
-f32 func_00207350(IVP_U_Float_Point *p)
+f32 func_00207350(PhysVec3 *p)
 {
     return p->x * p->x + p->y * p->y + p->z * p->z;
 }
@@ -476,7 +476,7 @@ f32 func_00207378(const f32 *arg0, const f32 *arg1)
     return dx * dx + dy * dy + dz * dz;
 }
 
-f32 func_002073F0(IVP_U_Float_Point *a, IVP_U_Float_Point *b)
+f32 func_002073F0(PhysVec3 *a, PhysVec3 *b)
 {
     return a->x * b->x + a->y * b->y + a->z * b->z;
 }
@@ -496,7 +496,7 @@ f32 func_00207620(const f32 *arg0, const f32 *arg1)
     return arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3] * arg1[3];
 }
 
-void func_002076D0(IVP_U_Quat_2076D0 *q, int its)
+void func_002076D0(Vec4_2076D0 *q, int its)
 {
     f32 x = q->x;
     f32 y = q->y;
@@ -521,7 +521,7 @@ void func_002076D0(IVP_U_Quat_2076D0 *q, int its)
     q->w = w * r;
 }
 
-void func_002077B8(IVP_U_Quat_2077B8 *dst, IVP_U_Quat_2077B8 *src)
+void func_002077B8(Vec4_2077B8 *dst, Vec4_2077B8 *src)
 {
     dst->x = src->x;
     dst->y = src->y;

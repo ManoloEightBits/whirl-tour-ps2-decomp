@@ -8,10 +8,10 @@
 // IVP_Mindist_Base (all RTTI class names recovered from SLUS_204.89).
 
 struct IVP_Real_Object_Stub;
-struct IVP_Event_Collision;
+struct IVP_Listener_Collision_Arg;
 
 typedef void (*DD_CollisionCallback)(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32 mask,
-                                     IVP_Event_Collision *ev);
+                                     IVP_Listener_Collision_Arg *ev);
 
 // One collision reaction of an actor (0x10 bytes), run by DD_Collision_Listener.
 struct DD_CollisionEntry
@@ -57,7 +57,7 @@ struct DD_ActorInfo
 
     // The do { } while (0) wrapper (probably a macro in the original source) is required:
     // without it GCC keeps the actor in $v1 instead of $a0 and drops the nop before the
-    // return in event_object_revived.
+    // return in Slot3.
     inline void OnRevived()
     {
         do
@@ -97,95 +97,95 @@ struct IVP_Real_Object_Stub
     DD_ActorInfo *mActorA8; // 0xA8
 };
 
-struct IVP_Event_Object
+struct IVP_Listener_Object_Arg
 {
-    void *mEnvironment00;           // 0x00
+    void *mField00;           // 0x00
     IVP_Real_Object_Stub *mObj04;   // 0x04
 };
 
 class IVP_Listener_Object
 {
 public:
-    virtual void event_object_deleted(IVP_Event_Object *) = 0;  // slot 1
-    virtual void event_object_created(IVP_Event_Object *) = 0;  // slot 2
-    virtual void event_object_revived(IVP_Event_Object *) = 0;  // slot 3
-    virtual void event_object_frozen(IVP_Event_Object *) = 0;   // slot 4
+    virtual void Slot1(IVP_Listener_Object_Arg *) = 0;  // slot 1
+    virtual void Slot2(IVP_Listener_Object_Arg *) = 0;  // slot 2
+    virtual void Slot3(IVP_Listener_Object_Arg *) = 0;  // slot 3
+    virtual void Slot4(IVP_Listener_Object_Arg *) = 0;   // slot 4
     inline virtual ~IVP_Listener_Object() {}                    // slot 5: 0x001F6E98
 };
 
 class DD_Event_Listener : public IVP_Listener_Object
 {
 public:
-    virtual void event_object_deleted(IVP_Event_Object *);      // slot 1: 0x001173A8
-    virtual void event_object_created(IVP_Event_Object *);      // slot 2: 0x001173B0
-    virtual void event_object_revived(IVP_Event_Object *);      // slot 3: 0x00117340
-    virtual void event_object_frozen(IVP_Event_Object *);       // slot 4: 0x00117370
+    virtual void Slot1(IVP_Listener_Object_Arg *);      // slot 1: 0x001173A8
+    virtual void Slot2(IVP_Listener_Object_Arg *);      // slot 2: 0x001173B0
+    virtual void Slot3(IVP_Listener_Object_Arg *);      // slot 3: 0x00117340
+    virtual void Slot4(IVP_Listener_Object_Arg *);       // slot 4: 0x00117370
 };
 
-struct IVP_U_Float_Point
+struct PhysVec3
 {
-    f32 k[3];
+    f32 v[3];
 
-    f32 Length208178(); // 0x00208178 (IVP_U_Float_Point Euclidean length)
+    f32 Length208178(); // 0x00208178 (PhysVec3 Euclidean length)
 
-    inline void set_negative(const IVP_U_Float_Point *p)
+    inline void SetNegated(const PhysVec3 *p)
     {
-        k[0] = -p->k[0];
-        k[1] = -p->k[1];
-        k[2] = -p->k[2];
+        v[0] = -p->v[0];
+        v[1] = -p->v[1];
+        v[2] = -p->v[2];
     }
 
-    inline void set_elems(f32 a, f32 b, f32 c)
+    inline void Set(f32 a, f32 b, f32 c)
     {
-        k[0] = a;
-        k[1] = b;
-        k[2] = c;
+        v[0] = a;
+        v[1] = b;
+        v[2] = c;
     }
 };
 
-struct IVP_Contact_Situation
+struct IVP_Listener_Collision_Sub
 {
-    IVP_U_Float_Point mNormal00; // 0x00
+    PhysVec3 mVec00; // 0x00
     char field_0x0C[4];
-    IVP_U_Float_Point mPoint10;  // 0x10
+    PhysVec3 mVec10;  // 0x10
     char field_0x1C[4];
-    IVP_U_Float_Point msurf20;   // 0x20
+    PhysVec3 mVec20;   // 0x20
     char field_0x2C[4];
     IVP_Real_Object_Stub *mObjects30[2]; // 0x30: the two colliding objects
 };
 
-struct IVP_Friction_Info
+struct IVP_Listener_Collision_Arg4
 {
     int mField00;
-    IVP_Contact_Situation *mContact04; // 0x04
+    IVP_Listener_Collision_Sub *mSub04; // 0x04
 };
 
-struct IVP_Event_Collision
+struct IVP_Listener_Collision_Arg
 {
     f32 mField00;  // 0x00: func_00116B00 spawns hit effects only above 0.75 (1 without an event)
     int mField04;
-    IVP_Contact_Situation *mContact08; // 0x08
+    IVP_Listener_Collision_Sub *mSub08; // 0x08
 };
 
 class IVP_Listener_Collision
 {
 public:
-    int mEnableBits00; // 0x00 (before _vptr at +0x04!)
+    int mFlags00; // 0x00 (before _vptr at +0x04!)
 
-    int get_enabled_callbacks(); // 0x001F6F08
+    int GetFlags1F6F08(); // 0x001F6F08
 #ifdef IVP_LISTENER_COLLISION_OUT_OF_LINE
     // The IVP library has an out-of-line copy of the constructor (0x001F6F10, emitted by
     // IVP_Listener_Collision.cpp), while game code inlines it (MBCL passes 3, ScootCL 7, MarActCL and
     // DD_Collision_Listener the default 1).
-    IVP_Listener_Collision(int enable_bits = 1);
+    IVP_Listener_Collision(int flags = 1);
 #else
-    IVP_Listener_Collision(int enable_bits = 1) { mEnableBits00 = enable_bits; }
+    IVP_Listener_Collision(int flags = 1) { mFlags00 = flags; }
 #endif
 
-    virtual void event_pre_collision(IVP_Event_Collision *);              // slot 1: 0x001F73D8
-    virtual void event_post_collision(IVP_Event_Collision *);             // slot 2: 0x001F73E0
-    virtual void event_collision_object_deleted(void *);                  // slot 3: 0x001F73E8
-    virtual void event_friction_created(IVP_Friction_Info *);             // slot 4: 0x001F73F0
+    virtual void Slot1(IVP_Listener_Collision_Arg *);              // slot 1: 0x001F73D8
+    virtual void Slot2(IVP_Listener_Collision_Arg *);             // slot 2: 0x001F73E0
+    virtual void Slot3(void *);                  // slot 3: 0x001F73E8
+    virtual void Slot4(IVP_Listener_Collision_Arg4 *);             // slot 4: 0x001F73F0
     inline virtual ~IVP_Listener_Collision() {}                           // slot 5: 0x001F6F28
 };
 
@@ -194,28 +194,28 @@ class DD_Collision_Listener : public IVP_Listener_Collision
 public:
     // No constructor of its own: the implicit one is inlined at 0x00115AB0. An explicit inline one
     // would be emitted in this class's key-function TU, and the game has no such copy.
-    virtual void event_pre_collision(IVP_Event_Collision *);  // slot 1: 0x00116C80
-    virtual void event_post_collision(IVP_Event_Collision *); // slot 2: 0x00117718
+    virtual void Slot1(IVP_Listener_Collision_Arg *);  // slot 1: 0x00116C80
+    virtual void Slot2(IVP_Listener_Collision_Arg *); // slot 2: 0x00117718
 
     // Run the DD_CollisionEntry reactions of a's actor against b: mCallback04 (and func_00126708) on
     // contact, mCallback08 on leaving a phantom. Defined inline in DD_Event_Listener.cpp, which inlines
     // them and also emits out-of-line copies (this class's key-function TU); other TUs call the copies
     // (func_00117550 from 0x0018CB38 and 0x0018D4D4).
-    static void func_001173B8(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, u32 mask, IVP_Event_Collision *ev);
-    static void func_00117498(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, u32 mask, IVP_Event_Collision *ev);
-    static void func_00117550(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Event_Collision *ev);
-    static void func_00117648(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Event_Collision *ev);
+    static void func_001173B8(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, u32 mask, IVP_Listener_Collision_Arg *ev);
+    static void func_00117498(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, u32 mask, IVP_Listener_Collision_Arg *ev);
+    static void func_00117550(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Listener_Collision_Arg *ev);
+    static void func_00117648(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Listener_Collision_Arg *ev);
 };
 
 class AI_PedestrianCL : public IVP_Listener_Collision
 {
 public:
     AI_PedestrianCL(IVP_Real_Object_Stub *obj); // inlined at 0x00103930 (enable bits 3); not decompiled yet
-    virtual void event_pre_collision(IVP_Event_Collision *);  // slot 1: 0x00106820
-    virtual void event_post_collision(IVP_Event_Collision *); // slot 2: 0x001068E0
+    virtual void Slot1(IVP_Listener_Collision_Arg *);  // slot 1: 0x00106820
+    virtual void Slot2(IVP_Listener_Collision_Arg *); // slot 2: 0x001068E0
 
     IVP_Real_Object_Stub *mObj08; // 0x08: the pedestrian's own object
-    IVP_U_Float_Point mNormal0C;  // 0x0C: contact normal pointing away from the other object
+    PhysVec3 mNormal0C;  // 0x0C: contact normal pointing away from the other object
     DD_ActorData *mData18;        // 0x18: actor data of the object it touched
 };
 
@@ -226,11 +226,11 @@ class IVP_Mindist_Base
 public:
     int field_0x00;
     virtual void func_001FBBC8() = 0;                             // slot 1
-    virtual void get_objects(IVP_Real_Object_Stub *objects[2]) = 0; // slot 2: 0x001CAD78
+    virtual void Slot2(IVP_Real_Object_Stub *objects[2]) = 0; // slot 2: 0x001CAD78
 };
 
 // No RTTI in the game; name from the IVP API.
-struct IVP_Controller_Phantom
+struct IVP_Listener_Phantom_Arg
 {
     IVP_Real_Object_Stub *mObject00; // 0x00: the phantom's own object
 };
@@ -240,28 +240,28 @@ class IVP_Listener_Phantom
 {
 public:
     IVP_Listener_Phantom(); // 0x001D63F0: only stores the vptr (defined in IVP_Listener_Phantom.cpp)
-    virtual void mindist_entered_volume(IVP_Controller_Phantom *, IVP_Mindist_Base *) = 0; // slot 1
-    virtual void mindist_left_volume(IVP_Controller_Phantom *, IVP_Mindist_Base *) = 0;    // slot 2
-    virtual void phantom_is_going_to_be_deleted_event(IVP_Controller_Phantom *) = 0;       // slot 3
+    virtual void Slot1(IVP_Listener_Phantom_Arg *, IVP_Mindist_Base *) = 0; // slot 1
+    virtual void Slot2(IVP_Listener_Phantom_Arg *, IVP_Mindist_Base *) = 0;    // slot 2
+    virtual void Slot3(IVP_Listener_Phantom_Arg *) = 0;       // slot 3
 };
 
 class Global_Phantom_Listener : public IVP_Listener_Phantom
 {
 public:
-    virtual void mindist_entered_volume(IVP_Controller_Phantom *, IVP_Mindist_Base *); // slot 1: 0x00116E50
-    virtual void mindist_left_volume(IVP_Controller_Phantom *, IVP_Mindist_Base *);    // slot 2: 0x00117060
-    virtual void phantom_is_going_to_be_deleted_event(IVP_Controller_Phantom *);       // slot 3: 0x00117720
+    virtual void Slot1(IVP_Listener_Phantom_Arg *, IVP_Mindist_Base *); // slot 1: 0x00116E50
+    virtual void Slot2(IVP_Listener_Phantom_Arg *, IVP_Mindist_Base *);    // slot 2: 0x00117060
+    virtual void Slot3(IVP_Listener_Phantom_Arg *);       // slot 3: 0x00117720
 };
 
 class MBCL : public IVP_Listener_Collision
 {
 public:
     MBCL(void *owner); // inlined at 0x0015F7AC (enable bits 3); not decompiled yet
-    virtual void event_pre_collision(IVP_Event_Collision *);  // slot 1: 0x001616A0
-    virtual void event_post_collision(IVP_Event_Collision *); // slot 2: 0x001616D0
+    virtual void Slot1(IVP_Listener_Collision_Arg *);  // slot 1: 0x001616A0
+    virtual void Slot2(IVP_Listener_Collision_Arg *); // slot 2: 0x001616D0
 
     void *mOwner08;              // 0x08
-    IVP_U_Float_Point mNormal0C; // 0x0C
+    PhysVec3 mNormal0C; // 0x0C
     u32 mFlags18;                // 0x18
 };
 
@@ -269,18 +269,18 @@ class ScootCL : public IVP_Listener_Collision
 {
 public:
     ScootCL(void *obj); // inlined at 0x00171534 (enable bits 7); not decompiled yet
-    virtual void event_pre_collision(IVP_Event_Collision *);     // slot 1: 0x0017DFC8
-    virtual void event_post_collision(IVP_Event_Collision *);    // slot 2: 0x0017E0A8
-    virtual void event_collision_object_deleted(void *);         // slot 3: 0x0017E028
-    virtual void event_friction_created(IVP_Friction_Info *);    // slot 4: 0x0017E0A0
+    virtual void Slot1(IVP_Listener_Collision_Arg *);     // slot 1: 0x0017DFC8
+    virtual void Slot2(IVP_Listener_Collision_Arg *);    // slot 2: 0x0017E0A8
+    virtual void Slot3(void *);         // slot 3: 0x0017E028
+    virtual void Slot4(IVP_Listener_Collision_Arg4 *);    // slot 4: 0x0017E0A0
 
     void *mObj08;                 // 0x08
     u32 mFlags0C;                 // 0x0C
-    IVP_U_Float_Point mPoint10;   // 0x10
-    IVP_U_Float_Point mSurf1C;    // 0x1C
-    IVP_U_Float_Point mNormal28;  // 0x28
-    IVP_U_Float_Point mFricPos34; // 0x34
-    IVP_U_Float_Point mFricDir40; // 0x40
+    PhysVec3 mVec10;   // 0x10
+    PhysVec3 mSurf1C;    // 0x1C
+    PhysVec3 mNormal28;  // 0x28
+    PhysVec3 mFricPos34; // 0x34
+    PhysVec3 mFricDir40; // 0x40
 };
 
 // Class of the getters at 0x0014CAE8..0x0014CB80; no RTTI, name unknown.
@@ -358,7 +358,7 @@ class LunActCL : public IVP_Listener_Collision
 {
 public:
     LunActCL(LunAct *owner);                                 // 0x00148F38
-    virtual void event_pre_collision(IVP_Event_Collision *); // slot 1: 0x001463A8
+    virtual void Slot1(IVP_Listener_Collision_Arg *); // slot 1: 0x001463A8
 
     LunAct *mOwner08; // 0x08
 };
@@ -367,7 +367,7 @@ class MarActCL : public IVP_Listener_Collision
 {
 public:
     MarActCL(MarAct *owner);                                 // 0x0014BC00
-    virtual void event_pre_collision(IVP_Event_Collision *); // slot 1: 0x0014BC20
+    virtual void Slot1(IVP_Listener_Collision_Arg *); // slot 1: 0x0014BC20
 
     MarAct *mOwner08; // 0x08
 };

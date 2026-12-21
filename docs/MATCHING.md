@@ -88,7 +88,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 ## Patterns
 
 - **`do { } while (0)` around a body.** Refs inside a loop count double, which reorders priorities. In
-  `DD_Event_Listener::event_object_revived` the flags value goes from 3 refs over 4 insns (priority 0.75)
+  `DD_Event_Listener::Slot3` the flags value goes from 3 refs over 4 insns (priority 0.75)
   to 6 refs over 4 insns (3.0). The actor pointer goes from 4 refs over 7 insns (1.143) to 6 refs over
   7 insns (1.714). The flags now win, so they get `$v1` and the actor gets `$a0`, as in the game. The loop
   also emits a lone `nop` before `jr $ra`. This is probably a macro in the original.
@@ -100,16 +100,16 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   function's delay slot, followed by an alignment `nop`.
 - **Splitting `p->x |= k` into `u32 f = p->x; ... f |= k; p->x = f;`** raises the priority of `f`, but the
   `ori` then writes back into the same register as `f`. Use this only when the game's code does the same.
-- **IVP `IVP_U_Float_Point` inlines are element-wise.** For example, `k[0] = -p->k[0]; k[1] = -p->k[1]; ...`,
-  with no temporaries. Called on itself (`v.set_negative(&v)`), this gives the game's load/neg/store order
-  for `k[0]`, then loads `k[1]`/`k[2]` together, because GCC cannot prove that the two base registers do not
-  alias. The member address (`this + off`) is folded into the `k[0]` access only. `k[1]` and `k[2]` go through
-  a register that holds the address. See `ScootCL::event_collision_object_deleted`.
+- **Physics vector inlines are element-wise.** For example, `v[0] = -p->v[0]; v[1] = -p->v[1]; ...` (`SetNegated` of the
+  vector in `CollisionListeners.h`), with no temporaries. Called on itself (`n.SetNegated(&n)`), this gives the game's
+  load/neg/store order for `v[0]`, then loads `v[1]`/`v[2]` together, because GCC cannot prove that the two base registers do
+  not alias. The member address (`this + off`) is folded into the `v[0]` access only. `v[1]` and `v[2]` go through
+  a register that holds the address. See `ScootCL::Slot3`.
 - **Loads that the game does early.** If the game loads a value before some stores, and our code loads it
   after them, read it into a local at the point where the game loads it. GCC will not move a load above a
-  store it cannot prove is independent. See `mine`/`other` in `ScootCL::event_collision_object_deleted`.
+  store it cannot prove is independent. See `mine`/`other` in `ScootCL::Slot3`.
 - **`asm("");` as a scheduling barrier.** It stops GCC from mixing a flag update into a block of float
-  copies (`MBCL::event_pre_collision`, `ScootCL::event_pre_collision`). It emits no instruction.
+  copies (`MBCL::Slot1`, `ScootCL::Slot1`). It emits no instruction.
 - **An inline function that also exists out of line.** Game code inlines `IVP_Listener_Collision(int)`
   (`MBCL` passes 3, `ScootCL` 7, `MarActCL` 1), but the IVP library also has an out-of-line copy at
   `0x001F6F10`. The header defines the constructor inline, except when `IVP_LISTENER_COLLISION_OUT_OF_LINE`
@@ -118,11 +118,11 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   `a < b ? a : b` on floats into MIN (IEEE rules forbid it), so a clamp that compiles to `min.s`/`max.s`
   was written as `(x + t <? 1.0f) >? 0.0f`. A `?:` macro around a function call instead compiles to a
   branch that calls the function twice: `LunActCL` has `MIN(len(), 1.0f)` as `((a) <= (b) ? (a) : (b))`
-  (`c.le.s`; with `<` it would be `c.lt.s`). See `LunActCL::event_pre_collision`.
+  (`c.le.s`; with `<` it would be `c.lt.s`). See `LunActCL::Slot1`.
 - **Inline members are emitted in the key-function TU.** The TU that defines a class's first non-inline
   virtual function (and so emits its vtable) also emits out-of-line copies of the class's inline member
   functions. If the game has no such copy, the original did not have the inline member: for example,
-  `DD_Collision_Listener` uses its implicit constructor, which needs the base's `int enable_bits = 1` default.
+  `DD_Collision_Listener` uses its implicit constructor, which needs the base's `int flags = 1` default.
   If two classes' key functions share our file but not the game's TU, GCC may also inline one class's
   `__tf` into the other's: keep separate game TUs in separate files (`IVP_Listener_Collision.cpp`).
 - **A function that is both inlined and present out of line is an inline member.** `Pickup::func_0011B7B8`
@@ -134,7 +134,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   code in a `static inline` function taking the pickup matches (`SpawnCollectEffect`). A `static inline`
   free function leaves no out-of-line copy, unlike an inline member.
 - **A value that the game reloads, but ours keeps in a register, means GCC knew less.** In
-  `AI_PedestrianCL::event_pre_collision` the game reloads `n->k[1]` after the stores to a local `up`
+  `AI_PedestrianCL::Slot1` the game reloads `n->v[1]` after the stores to a local `up`
   vector, because CSE could not rule out that they alias. Written in place, CSE keeps the value; moved
   into a `static inline` helper that receives `n` as a parameter (`FixNormal`), the reload appears.
 - **Which FP register a temporary gets depends on what is live at the time.** In the same function,
@@ -651,7 +651,7 @@ also those that later passes delete, and the notes. So:
 - **List-head splice scheduling (`func_001BD2B0`):** wrapping the non-empty branch in `do { ... } while (0)` and
   accessing `arg0->mTail08` through a `static inline` helper (`GetTail1BD2B0`) fixed `$a3`/`$v0` and the
   epilogue `nop`.
-- **Reverse `IVP_U_Vector` loop register (`$a0` vs `$s1`):** in `func_001DA360`, initializing a local
+- **Reverse pointer-array loop register (`$a0` vs `$s1`):** in `func_001DA360`, initializing a local
   `new_var = *(u16 *)(vec + 2) - 1; for (int i = new_var; i >= 0; i--)` and re-binding `new_var = vec` inside
   the loop body fixed the register allocation.
 - **Unwrapped store reordering:** `func_00163840` only needed `arg0->mNumModels80 = 0;` moved earlier in the
@@ -663,7 +663,7 @@ also those that later passes delete, and the notes. So:
 - **`rsqrt.s $fd, $fs, $ft`** is `a / sqrtf(b)` with `-ffast-math`. `sqrtf` must be declared `extern "C"` (a C++ declaration is a call).
 - **An 8-byte structure copied through memory instead of a register is a class with a copy constructor.** `C(const C &o) { *this = o; }`
   makes GCC return it through a hidden pointer (`$a0`, with `this` in `$a1`, and the pointer returned in `$v0`) and pass it by the
-  address of a copy on the stack. The physics time (`IVP_Time1DD7C8`) is one: `0x001DBC20`, `0x001F39A0`, `0x001DD8E8`.
+  address of a copy on the stack. The physics time (`PhysTime1DD7C8`) is one: `0x001DBC20`, `0x001F39A0`, `0x001DD8E8`.
 - **`a >? 0.0f` gives `max.s $f1, $f1, $f2`** with the first operand as destination (`AI_Boss::TakeDamage`).
 
 ## Patterns from the `regs` drafts (2026-12-20)

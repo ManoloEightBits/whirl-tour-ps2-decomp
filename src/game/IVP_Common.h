@@ -14,7 +14,7 @@ void func_0020D328(int, int, int); // 0x0020D328
 void func_0020DB00(int, int, int); // 0x0020DB00
 void func_001FA0D0(int, void *);   // 0x001FA0D0
 
-struct IVP_U_Float_Point
+struct PhysVec3
 {
     f32 x;
     f32 y;

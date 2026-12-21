@@ -8,21 +8,21 @@
 #pragma interface
 
 // What IVP_Anomaly_Manager's slot 6 reads: an object whose core (at +0x14) holds a float at +0xAC and a vector at +0xC0.
-struct IVP_Anomaly_Core
+struct IVP_Anomaly_Manager_Sub
 {
     char pad00[0xAC];
     f32 mFieldAC;         // 0xAC
     f32 mFieldB0;         // 0xB0
     char padB4[0xC];
-    IVP_U_Float_Point mVecC0; // 0xC0
+    PhysVec3 mVecC0; // 0xC0
 };
 
-struct IVP_Anomaly_Object
+struct IVP_Anomaly_Manager_Arg
 {
     char pad00[0xC];
-    IVP_Anomaly_Core *mSub0C;  // 0x0C
+    IVP_Anomaly_Manager_Sub *mSub0C;  // 0x0C
     char pad10[0x4];
-    IVP_Anomaly_Core *mCore14; // 0x14
+    IVP_Anomaly_Manager_Sub *mSub14; // 0x14
 };
 
 class IVP_Anomaly_Limits;
@@ -31,12 +31,12 @@ class IVP_Anomaly_Manager
 {
 public:
     int mField00; // 0x00
-    virtual void Slot1_001FCF58(IVP_Anomaly_Limits *limits, IVP_Anomaly_Object *obj, IVP_U_Float_Point *v); // slot 1: 0x001FCF58
-    virtual void Slot2_001FCFB0(IVP_Anomaly_Limits *limits, IVP_Anomaly_Object *obj, IVP_U_Float_Point *v); // slot 2: 0x001FCFB0
+    virtual void Slot1_001FCF58(IVP_Anomaly_Limits *limits, IVP_Anomaly_Manager_Arg *obj, PhysVec3 *v); // slot 1: 0x001FCF58
+    virtual void Slot2_001FCFB0(IVP_Anomaly_Limits *limits, IVP_Anomaly_Manager_Arg *obj, PhysVec3 *v); // slot 2: 0x001FCFB0
     virtual void Slot3_001FC9F8();                       // slot 3: 0x001FC9F8
     virtual int Slot4_001FD048();                        // slot 4: 0x001FD048
     virtual void Slot5_001FCF18();                       // slot 5: 0x001FCF18
-    virtual f32 Slot6_001FD010(IVP_Anomaly_Object *obj); // slot 6: 0x001FD010
+    virtual f32 Slot6_001FD010(IVP_Anomaly_Manager_Arg *obj); // slot 6: 0x001FD010
     virtual ~IVP_Anomaly_Manager();                      // slot 7: 0x001FCEE8 (the deleting form is DeletingDtor_001FCEE8)
     void DeletingDtor_001FCEE8(int flags);               // 0x001FCEE8
 };

@@ -575,17 +575,17 @@ void func_001E2208(UnkObj1E2208 *arg0)
 #ifdef NON_MATCHING
 struct UnkVec1E19D8
 {
-    u16 memsize;
-    u16 n_elems;
-    void **elems;
+    u16 mCapacity00;
+    u16 mCount02;
+    void **mData04;
 };
 
 void func_001E19D8(char *arg0)
 {
     UnkVec1E19D8 *vec = (UnkVec1E19D8 *)(arg0 + 0x34);
-    for (int i = vec->n_elems - 1; i >= 0; i--)
+    for (int i = vec->mCount02 - 1; i >= 0; i--)
     {
-        char *s0 = (char *)vec->elems[i];
+        char *s0 = (char *)vec->mData04[i];
         int v = *(int *)(s0 + 0x20) - 1;
         *(int *)(s0 + 0x20) = v;
         if (v == 0)

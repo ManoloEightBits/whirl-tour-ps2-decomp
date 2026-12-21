@@ -21,16 +21,16 @@ public:
 };
 
 // A sub-object with an out-of-line destructor (0x0020A9A0) that the hashing solver holds at +0x60.
-struct IVP_Ray_Hash60
+struct IVP_Ray_Solver_Hash60
 {
-    ~IVP_Ray_Hash60();             // 0x0020A9A0
+    ~IVP_Ray_Solver_Hash60();             // 0x0020A9A0
 };
 
 class IVP_Ray_Solver_Min_Hash : public IVP_Ray_Solver
 {
 public:
     char pad04[0x5C];
-    IVP_Ray_Hash60 mHash60;        // 0x60
+    IVP_Ray_Solver_Hash60 mHash60;        // 0x60
     virtual void Slot1();          // 0x001D3D98
     virtual ~IVP_Ray_Solver_Min_Hash(); // 0x001D3B40
 };

@@ -61,7 +61,10 @@ and can trip output filters.
   what each function does and which source form was needed.
 - Never commit game data, disassembly listings or build output (`tools/check_repo.py` and the pre-commit
   hook enforce it). Names come from evidence (RTTI, strings, keyword tables, callers) or are offset or
-  address based (`func_<addr>`, `mField<off>`, `Action<callee>` for one-call wrappers).
+  address based (`func_<addr>`, `mField<off>`, `Action<callee>` for one-call wrappers). Never name anything
+  (class, method, field, parameter, comment) from what you remember of a third-party library's source,
+  IVP above all: a library method is `SlotN` of its RTTI class, a type without RTTI is named after the class
+  that uses it. `name_provenance.py` lists names with no evidence in the binary; it must print `class 0, method 0`.
 - Every script you use for the work (batch conversions, file editors, variant generators, classifiers)
   becomes a documented tool in `tools/analysis/` before the work is committed (it reads the game at run
   time and stores none of it; paths from `whirl_paths.py`), with a row in `docs/TOOLS.md`. A script in a

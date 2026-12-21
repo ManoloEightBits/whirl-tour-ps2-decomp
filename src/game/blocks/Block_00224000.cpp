@@ -52,7 +52,7 @@ struct UnkObj224B00 { int mCount; int mField04; UnkElem224B00 *mTable08; void *m
 
 f32 func_002246E8(UnkObj2246E8 **a)
 {
-    return 1.5707964f / (((IVP_U_Float_Point *)((char *)*a + 0xA0))->Length208178() + 1e-10f);
+    return 1.5707964f / (((PhysVec3 *)((char *)*a + 0xA0))->Length208178() + 1e-10f);
 }
 
 int func_00224B88(int, int); // 0x00224B88

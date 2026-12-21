@@ -42,7 +42,7 @@ struct UnkIVPPoint1F4
 struct UnkIVPMat1F4
 {
     UnkIVPPoint1F4 rows[3];
-    UnkIVPPoint1F4 vv;
+    UnkIVPPoint1F4 mVec30;
 };
 
 struct UnkIVPObj1F48A0
@@ -98,7 +98,7 @@ struct UnkIVPPoint16
 } __attribute__((aligned(16)));
 
 #ifdef NON_MATCHING
-// 70 of 75 instructions differ: m.vv = *arg2 uses VU0 lqc2/sqc2 and register pressure spills core/arg3.
+// 70 of 75 instructions differ: m.mVec30 = *arg2 uses VU0 lqc2/sqc2 and register pressure spills core/arg3.
 extern "C" void func_001F45C0(UnkIVPObj1F48A0 *obj, const UnkIVPPoint16 *arg1, const UnkIVPPoint16 *arg2, int arg3)
 {
     void *core = obj->mCore9C;
@@ -108,7 +108,7 @@ extern "C" void func_001F45C0(UnkIVPObj1F48A0 *obj, const UnkIVPPoint16 *arg1, c
     {
         UnkIVPMat1F4 m;
         func_0020B428(arg1, &m);
-        do { *(UnkIVPPoint16 *)&m.vv = *arg2; } while (0);
+        do { *(UnkIVPPoint16 *)&m.mVec30 = *arg2; } while (0);
         UnkIVPPoint1F4 neg;
         neg.x = -obj->mField30;
         neg.y = -obj->mField34;
@@ -270,7 +270,7 @@ void func_001F4110(UnkObj1F4110 *arg0, UnkNode1F4110 *arg1)
         arg1->mNext04->mPrev08 = arg1->mPrev08;
 }
 
-struct IVP_U_Float_Point
+struct PhysVec3
 {
     f32 x, y, z;
     f32 Length208178(); // 0x00208178
@@ -279,7 +279,7 @@ struct IVP_U_Float_Point
 struct UnkSub1F4490
 {
     char pad00[0xB0];
-    IVP_U_Float_Point mVecB0; // 0xB0
+    PhysVec3 mVecB0; // 0xB0
 };
 
 struct UnkObj1F4490

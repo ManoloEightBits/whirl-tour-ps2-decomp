@@ -8,7 +8,7 @@
 
 extern "C" f32 sqrtf(f32);
 
-struct IVP_U_Float_Point
+struct PhysVec3
 {
     f32 x;
     f32 y;
@@ -29,27 +29,27 @@ extern "C" void *malloc(unsigned int);
 
 extern "C" void *memset(void *, int, unsigned int);
 
-struct IVP_U_Float_Point_209D00
+struct PhysVec4_209D00
 {
-    f32 k[3];
+    f32 v[3];
     f32 pad;
 
-    inline f32 quad_distance_to(const IVP_U_Float_Point_209D00 *p) const
+    inline f32 DistSq(const PhysVec4_209D00 *p) const
     {
-        f32 dx = k[0] - p->k[0];
-        f32 dy = k[1] - p->k[1];
-        f32 dz = k[2] - p->k[2];
+        f32 dx = v[0] - p->v[0];
+        f32 dy = v[1] - p->v[1];
+        f32 dz = v[2] - p->v[2];
         return dx * dx + dy * dy + dz * dz;
     }
 };
 
-struct IVP_U_Matrix_209D00
+struct Mat3x4_209D00
 {
-    IVP_U_Float_Point_209D00 rows[3];
-    IVP_U_Float_Point_209D00 vv;
+    PhysVec4_209D00 rows[3];
+    PhysVec4_209D00 mVec30;
 };
 
-struct IVP_U_Float_Hesse_208C38
+struct Vec4_208C38
 {
     f32 x;
     f32 y;
@@ -162,7 +162,7 @@ f32 func_00208078(const f32 *arg0, const f32 *arg1)
     return 2.0f * (1.0f - d * d);
 }
 
-f32 IVP_U_Float_Point::Length208178()
+f32 PhysVec3::Length208178()
 {
     return sqrtf(x * x + y * y + z * z);
 }
@@ -225,7 +225,7 @@ void func_00208C00(f32 *arg0, f32 arg1)
     arg0[3] *= arg1;
 }
 
-void func_00208C38(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, const IVP_U_Float_Point *p2, const IVP_U_Float_Point *p3)
+void func_00208C38(Vec4_208C38 *out, const PhysVec3 *p1, const PhysVec3 *p2, const PhysVec3 *p3)
 {
     f32 x1 = p1->x;
     f32 y1 = p1->y;
@@ -245,7 +245,7 @@ void func_00208C38(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, c
     out->d = -(nx * x1 + ny * y1 + nz * z1);
 }
 
-void func_00208CC8(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, const IVP_U_Float_Point *p2, const IVP_U_Float_Point *p3)
+void func_00208CC8(Vec4_208C38 *out, const PhysVec3 *p1, const PhysVec3 *p2, const PhysVec3 *p3)
 {
     f32 x1 = p1->x;
     f32 y1 = p1->y;
@@ -273,7 +273,7 @@ void func_00208DB0(f32 *arg0, f32 arg1)
     arg0[3] *= arg1;
 }
 
-void func_00208E58(IVP_U_Float_Hesse_208C38 *out, const IVP_U_Float_Point *p1, const IVP_U_Float_Point *p2, const IVP_U_Float_Point *p3)
+void func_00208E58(Vec4_208C38 *out, const PhysVec3 *p1, const PhysVec3 *p2, const PhysVec3 *p3)
 {
     f32 x1 = p1->x;
     f32 y1 = p1->y;
@@ -380,12 +380,12 @@ f32 func_00209C38(UnkMat209C38 *arg0, UnkMat209C38 *arg1)
          + DistSq209C38(&arg0->rows[2], &arg1->rows[2]);
 }
 
-f32 func_00209D00(const IVP_U_Matrix_209D00 *a, const IVP_U_Matrix_209D00 *b)
+f32 func_00209D00(const Mat3x4_209D00 *a, const Mat3x4_209D00 *b)
 {
-    return a->rows[0].quad_distance_to(&b->rows[0])
-         + a->rows[1].quad_distance_to(&b->rows[1])
-         + a->rows[2].quad_distance_to(&b->rows[2])
-         + a->vv.quad_distance_to(&b->vv);
+    return a->rows[0].DistSq(&b->rows[0])
+         + a->rows[1].DistSq(&b->rows[1])
+         + a->rows[2].DistSq(&b->rows[2])
+         + a->mVec30.DistSq(&b->mVec30);
 }
 
 void UnkObj209EA8::Method209EA8()

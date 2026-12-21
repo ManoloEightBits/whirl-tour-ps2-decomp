@@ -11,13 +11,13 @@ extern char data_002ABE78[]; // IVP_Material_Simple's vtable
 extern char data_002ABE38[]; // IVP_Material_Manager's vtable
 extern char data_002ABE28[]; // "Simple material"
 
-struct IVP_Vptr04
+struct VptrAt04
 {
     int pad00;
     void *mVtbl04; // 0x04
 };
 
-struct IVP_Vptr08
+struct VptrAt08
 {
     char pad00[0x08];
     void *mVtbl08; // 0x08
@@ -30,7 +30,7 @@ f32 IVP_Material_Simple::Slot2()
 
 void IVP_Material_Manager::DeletingDtor_001FE188(int flags)
 {
-    ((IVP_Vptr04 *)this)->mVtbl04 = data_002ABE38;
+    ((VptrAt04 *)this)->mVtbl04 = data_002ABE38;
     if (flags & 1)
         __builtin_delete(this);
 }
@@ -43,7 +43,7 @@ void IVP_Material_Manager::Slot6_001FE1B8()
 
 void IVP_Material::DeletingDtor_001FE330(int flags)
 {
-    ((IVP_Vptr08 *)this)->mVtbl08 = data_002ABEB8;
+    ((VptrAt08 *)this)->mVtbl08 = data_002ABEB8;
     if (flags & 1)
         __builtin_delete(this);
 }
@@ -66,7 +66,7 @@ f32 IVP_Material_Simple::Slot4()
 IVP_Material_Simple *IVP_Material_Simple_Init1FE3D8(IVP_Material_Simple *arg0, f32 fparg0, f32 fparg1)
 {
     arg0->mField0C = fparg0;
-    ((IVP_Vptr08 *)arg0)->mVtbl08 = data_002ABE78;
+    ((VptrAt08 *)arg0)->mVtbl08 = data_002ABE78;
     arg0->mField14 = fparg1;
     arg0->mField04 = 0;
     arg0->mField18 = 0;
@@ -75,7 +75,7 @@ IVP_Material_Simple *IVP_Material_Simple_Init1FE3D8(IVP_Material_Simple *arg0, f
 
 void IVP_Material_Simple::DeletingDtor_001FE400(int flags)
 {
-    ((IVP_Vptr08 *)this)->mVtbl08 = data_002ABEB8;
+    ((VptrAt08 *)this)->mVtbl08 = data_002ABEB8;
     if (flags & 1)
         __builtin_delete(this);
 }

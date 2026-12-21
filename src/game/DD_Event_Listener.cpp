@@ -6,7 +6,7 @@ void func_00126708(void *obj, int);           // 0x00126708
 void func_001F3F30(void *obj, void *a, void *b); // 0x001F3F30 (IVP code; fills b with the object's position)
 
 // Spawns a's hit effects that react to b, when the hit is strong enough.
-void func_00116B00(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Event_Collision *ev)
+void func_00116B00(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Listener_Collision_Arg *ev)
 {
     f32 strength = 1.0f;
     if (ev != 0)
@@ -44,7 +44,7 @@ void func_00116B00(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Event_C
 }
 
 inline void DD_Collision_Listener::func_001173B8(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, u32 mask,
-                                                IVP_Event_Collision *ev)
+                                                IVP_Listener_Collision_Arg *ev)
 {
     DD_ActorInfo *actor = a->mActorA8;
     if (actor->mData08 == 0)
@@ -60,7 +60,7 @@ inline void DD_Collision_Listener::func_001173B8(IVP_Real_Object_Stub *a, IVP_Re
 }
 
 inline void DD_Collision_Listener::func_00117498(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, u32 mask,
-                                                IVP_Event_Collision *ev)
+                                                IVP_Listener_Collision_Arg *ev)
 {
     DD_ActorInfo *actor = a->mActorA8;
     if (actor->mData08 == 0)
@@ -74,7 +74,7 @@ inline void DD_Collision_Listener::func_00117498(IVP_Real_Object_Stub *a, IVP_Re
 }
 
 inline void DD_Collision_Listener::func_00117550(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b,
-                                                IVP_Event_Collision *ev)
+                                                IVP_Listener_Collision_Arg *ev)
 {
     u32 mask = a->mMask8C & b->mFlags88;
     if (mask == 0)
@@ -85,7 +85,7 @@ inline void DD_Collision_Listener::func_00117550(IVP_Real_Object_Stub *a, IVP_Re
 }
 
 inline void DD_Collision_Listener::func_00117648(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b,
-                                                IVP_Event_Collision *ev)
+                                                IVP_Listener_Collision_Arg *ev)
 {
     u32 mask = a->mMask8C & b->mFlags88;
     if (mask == 0)
@@ -95,19 +95,19 @@ inline void DD_Collision_Listener::func_00117648(IVP_Real_Object_Stub *a, IVP_Re
     func_00117498(a, b, mask, ev);
 }
 
-void DD_Collision_Listener::event_pre_collision(IVP_Event_Collision *ev)
+void DD_Collision_Listener::Slot1(IVP_Listener_Collision_Arg *ev)
 {
-    IVP_Contact_Situation *c = ev->mContact08;
+    IVP_Listener_Collision_Sub *c = ev->mSub08;
     func_00117550(c->mObjects30[0], c->mObjects30[1], ev);
     func_00117550(c->mObjects30[1], c->mObjects30[0], ev);
     func_00116B00(c->mObjects30[0], c->mObjects30[1], ev);
     func_00116B00(c->mObjects30[1], c->mObjects30[0], ev);
 }
 
-void Global_Phantom_Listener::mindist_entered_volume(IVP_Controller_Phantom *ph, IVP_Mindist_Base *md)
+void Global_Phantom_Listener::Slot1(IVP_Listener_Phantom_Arg *ph, IVP_Mindist_Base *md)
 {
     IVP_Real_Object_Stub *objs[2];
-    md->get_objects(objs);
+    md->Slot2(objs);
     // Put the phantom's own object first.
     if (objs[0] != ph->mObject00)
     {
@@ -128,10 +128,10 @@ void Global_Phantom_Listener::mindist_entered_volume(IVP_Controller_Phantom *ph,
     }
 }
 
-void Global_Phantom_Listener::mindist_left_volume(IVP_Controller_Phantom *ph, IVP_Mindist_Base *md)
+void Global_Phantom_Listener::Slot2(IVP_Listener_Phantom_Arg *ph, IVP_Mindist_Base *md)
 {
     IVP_Real_Object_Stub *objs[2];
-    md->get_objects(objs);
+    md->Slot2(objs);
     if (objs[0] != ph->mObject00)
     {
         objs[1] = objs[0];
@@ -142,32 +142,32 @@ void Global_Phantom_Listener::mindist_left_volume(IVP_Controller_Phantom *ph, IV
         DD_Collision_Listener::func_00117648(objs[1], objs[0], 0);
 }
 
-void DD_Collision_Listener::event_post_collision(IVP_Event_Collision *)
+void DD_Collision_Listener::Slot2(IVP_Listener_Collision_Arg *)
 {
 }
 
-void DD_Event_Listener::event_object_revived(IVP_Event_Object *ev)
+void DD_Event_Listener::Slot3(IVP_Listener_Object_Arg *ev)
 {
     DD_ActorInfo *actor = ev->mObj04->mActorA8;
     if (actor != 0)
         actor->OnRevived();
 }
 
-void DD_Event_Listener::event_object_frozen(IVP_Event_Object *ev)
+void DD_Event_Listener::Slot4(IVP_Listener_Object_Arg *ev)
 {
     DD_ActorInfo *actor = ev->mObj04->mActorA8;
     if (actor != 0)
         actor->OnFrozen();
 }
 
-void DD_Event_Listener::event_object_deleted(IVP_Event_Object *)
+void DD_Event_Listener::Slot1(IVP_Listener_Object_Arg *)
 {
 }
 
-void DD_Event_Listener::event_object_created(IVP_Event_Object *)
+void DD_Event_Listener::Slot2(IVP_Listener_Object_Arg *)
 {
 }
 
-void Global_Phantom_Listener::phantom_is_going_to_be_deleted_event(IVP_Controller_Phantom *)
+void Global_Phantom_Listener::Slot3(IVP_Listener_Phantom_Arg *)
 {
 }

@@ -9,7 +9,7 @@
 #include "game/IVP_VHash.h"
 
 // A vector with a capacity, a count and a pointer to the items (the game's small-vector helper).
-struct IVP_Small_Vec
+struct IVP_Collision_Filter_Vec
 {
     u16 mCapacity; // 0x00
     u16 mCount;    // 0x02
@@ -31,8 +31,8 @@ class IVP_Collision_Filter_Coll_Group_Ident : public IVP_Collision_Filter
 {
 public:
     int mField04; // 0x04
-    virtual int check_objects_for_collision_detection(IVP_Real_Object *a, IVP_Real_Object *b); // 0x001C64A8
-    virtual void environment_will_be_deleted(IVP_Environment *env);                            // 0x001C6538
+    virtual int Slot1(IVP_Real_Object *a, IVP_Real_Object *b); // 0x001C64A8
+    virtual void Slot2(IVP_Collision_Filter_Arg2 *arg);                            // 0x001C6538
     virtual ~IVP_Collision_Filter_Coll_Group_Ident();                                          // 0x001C64F0
 };
 
@@ -41,8 +41,8 @@ class IVP_Collision_Filter_Exclusive_Pair : public IVP_Collision_Filter
 public:
     IVP_CFEP_Hash *mHash04; // 0x04
     IVP_Collision_Filter_Exclusive_Pair(); // 0x001C6AD0
-    virtual int check_objects_for_collision_detection(IVP_Real_Object *a, IVP_Real_Object *b); // 0x001C6A00
-    virtual void environment_will_be_deleted(IVP_Environment *env);                            // 0x001C6A98
+    virtual int Slot1(IVP_Real_Object *a, IVP_Real_Object *b); // 0x001C6A00
+    virtual void Slot2(IVP_Collision_Filter_Arg2 *arg);                            // 0x001C6A98
     virtual ~IVP_Collision_Filter_Exclusive_Pair();                                            // 0x001C6B30
 };
 
@@ -50,11 +50,11 @@ class IVP_Meta_Collision_Filter : public IVP_Collision_Filter
 {
 public:
     int mField04;            // 0x04
-    IVP_Small_Vec mFilters08; // 0x08: the filters that are asked in turn
+    IVP_Collision_Filter_Vec mFilters08; // 0x08: the filters that are asked in turn
     int mInline10[1];        // 0x10: the vector's first storage
     void AddFilter1C6BA8(int filter); // 0x001C6BA8
-    virtual int check_objects_for_collision_detection(IVP_Real_Object *a, IVP_Real_Object *b); // 0x001C6CA8
-    virtual void environment_will_be_deleted(IVP_Environment *env);                            // 0x001C6DF8
+    virtual int Slot1(IVP_Real_Object *a, IVP_Real_Object *b); // 0x001C6CA8
+    virtual void Slot2(IVP_Collision_Filter_Arg2 *arg);                            // 0x001C6DF8
     virtual ~IVP_Meta_Collision_Filter();                                                      // 0x001C6D48
 };
 

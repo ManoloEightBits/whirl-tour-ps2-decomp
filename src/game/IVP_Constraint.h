@@ -20,7 +20,7 @@ public:
     void Method228260();               // 0x00228260: marks the constraint (state 1) and registers it
     void Dtor2282E8(int flags);        // 0x002282E8: the deleting destructor (not matched yet)
 
-    virtual void Slot1(void *core);          // slot 1: 0x002281C8
+    virtual void Slot1(void *arg);          // slot 1: 0x002281C8
     virtual f32 Slot2();                     // slot 2: 0x00228240
     virtual void *Slot3();                   // slot 3: 0x002281C0
     virtual int Slot6();                     // slot 6: 0x002281B8, returns 405
@@ -72,7 +72,7 @@ public:
 
     void Dtor21EE58(int flags);                      // 0x0021EE58: the deleting destructor
 
-    virtual void Slot1(void *core);                  // slot 1: 0x0021EEE0
+    virtual void Slot1(void *arg);                  // slot 1: 0x0021EEE0
     virtual ~IVP_Constraint_Local();                 // slot 7: 0x0021EE58
     virtual void Slot5();                            // slot 5: 0x0021CEF0 (not matched)
     virtual void ChangeFixingPoint_Slot8();          // 0x0021E858 (not matched)

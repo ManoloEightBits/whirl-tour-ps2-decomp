@@ -5,8 +5,8 @@
 struct UnkObj1DBC18
 {
     f32 GetField12C();                  // 0x001DBC18
-    IVP_Time1DD7C8 GetTime10C();        // 0x001DBC20
-    IVP_Time1DD7C8 GetTime114();        // 0x001DBC38
+    PhysTime1DD7C8 GetTime10C();        // 0x001DBC20
+    PhysTime1DD7C8 GetTime114();        // 0x001DBC38
     f32 GetFieldAC();                   // 0x001DBC50
     f32 GetFieldB0();                   // 0x001DBC58
     int GetField11C();                  // 0x001DBC60
@@ -32,8 +32,8 @@ struct UnkObj1DBC18
     int GetField20();                   // 0x001DBD08
     int GetField24();                   // 0x001DBD10
     int GetField30();                   // 0x001DBD18
-    IVP_Time1DD7C8 GetTime104();        // 0x001DBD28
-    void SetTime104(const IVP_Time1DD7C8 &time); // 0x001DC540: counts the changes in mField11C
+    PhysTime1DD7C8 GetTime104();        // 0x001DBD28
+    void SetTime104(const PhysTime1DD7C8 &time); // 0x001DC540: counts the changes in mField11C
 
     char field_0x0[0x4];
     int mField4;              // 0x4
@@ -60,9 +60,9 @@ struct UnkObj1DBC18
     f32 mFieldAC;             // 0xAC
     f32 mFieldB0;             // 0xB0
     char field_0xB4[0x50];
-    IVP_Time1DD7C8 mTime104;  // 0x104 current time (the events start at it)
-    IVP_Time1DD7C8 mTime10C;  // 0x10C
-    IVP_Time1DD7C8 mTime114;  // 0x114
+    PhysTime1DD7C8 mTime104;  // 0x104 current time (the events start at it)
+    PhysTime1DD7C8 mTime10C;  // 0x10C
+    PhysTime1DD7C8 mTime114;  // 0x114
     int mField11C;            // 0x11C
     char field_0x120[0x8];
     int mField128;            // 0x128
@@ -101,7 +101,7 @@ struct UnkArg1DBF90
     int mField20; // 0x20
 };
 
-struct IVP_U_Float_Point
+struct PhysVec3
 {
     void Length208178(); // 0x00208178
 };
@@ -388,10 +388,10 @@ void Nop1D9EC0()
 
 void func_001DA080(u8 *arg0)
 {
-    ((IVP_U_Float_Point *)(arg0 + 0x80))->Length208178();
-    ((IVP_U_Float_Point *)(arg0 + 0x90))->Length208178();
-    ((IVP_U_Float_Point *)(arg0 + 0xA0))->Length208178();
-    ((IVP_U_Float_Point *)(arg0 + 0xB0))->Length208178();
+    ((PhysVec3 *)(arg0 + 0x80))->Length208178();
+    ((PhysVec3 *)(arg0 + 0x90))->Length208178();
+    ((PhysVec3 *)(arg0 + 0xA0))->Length208178();
+    ((PhysVec3 *)(arg0 + 0xB0))->Length208178();
 }
 
 int func_001DBB68(int arg0)
@@ -401,9 +401,9 @@ int func_001DBB68(int arg0)
 
 f32 UnkObj1DBC18::GetField12C() { return mField12C; }
 
-IVP_Time1DD7C8 UnkObj1DBC18::GetTime10C() { return mTime10C; }
+PhysTime1DD7C8 UnkObj1DBC18::GetTime10C() { return mTime10C; }
 
-IVP_Time1DD7C8 UnkObj1DBC18::GetTime114() { return mTime114; }
+PhysTime1DD7C8 UnkObj1DBC18::GetTime114() { return mTime114; }
 
 f32 UnkObj1DBC18::GetFieldAC() { return mFieldAC; }
 
@@ -674,7 +674,7 @@ void func_001DA360(int arg0)
     }
 }
 
-void func_001DA0C0(void *, IVP_U_Float_Point *arg1)
+void func_001DA0C0(void *, PhysVec3 *arg1)
 {
     arg1->Length208178();
 }
@@ -767,9 +767,9 @@ void func_001D82D0(long *arg0, int arg1) {
     *arg0 = (*arg0 & ~3) | (arg1 & 3);
 }
 
-IVP_Time1DD7C8 UnkObj1DBC18::GetTime104() { return mTime104; }
+PhysTime1DD7C8 UnkObj1DBC18::GetTime104() { return mTime104; }
 
-void UnkObj1DBC18::SetTime104(const IVP_Time1DD7C8 &time)
+void UnkObj1DBC18::SetTime104(const PhysTime1DD7C8 &time)
 {
     mField11C++;
     mTime104 = time;

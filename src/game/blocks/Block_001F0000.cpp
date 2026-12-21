@@ -813,7 +813,7 @@ struct UnkObj1F2338
     UnkSub1F2338_9C *mSub9C;
 };
 
-extern "C" f32 Length208178__17IVP_U_Float_Point(Vec3f *);
+extern "C" f32 Length208178__8PhysVec3(Vec3f *);
 
 #ifdef NON_MATCHING
 // 0x001F2338: still differs from the game.
@@ -890,7 +890,7 @@ void func_001F2520(UnkObj1F2338 *arg0)
         break;
     case 3:
         {
-            f32 len = Length208178__17IVP_U_Float_Point(&arg0->mPos30);
+            f32 len = Length208178__8PhysVec3(&arg0->mPos30);
             sp14 = len;
             sp10 = len;
         }

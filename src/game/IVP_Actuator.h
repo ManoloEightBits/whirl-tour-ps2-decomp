@@ -24,7 +24,7 @@ public:
     IVP_Actuator *Init21A560();            // 0x0021A560: constructor
     void Dtor21A588(int flags);            // 0x0021A588: the deleting destructor
 
-    virtual void Slot1(void *core);        // slot 1: 0x0021A648, deletes the actuator
+    virtual void Slot1(void *arg);        // slot 1: 0x0021A648, deletes the actuator
     virtual void *Slot3();                 // slot 3: 0x002199A8, the address of its core vector
     virtual int Slot6();                   // slot 6: 0x002199B0, priority 1500
     virtual ~IVP_Actuator();               // slot 7: 0x0021A588

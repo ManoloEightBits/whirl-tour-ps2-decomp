@@ -1096,7 +1096,7 @@ void IVP_U_Active_Terminal_Int::Slot3_002035D8(int val, int delayed)
     }
 }
 
-struct IVP_U_Float_Time202730
+struct PhysTime202730
 {
     f32 hi;
     f32 lo;
@@ -1104,7 +1104,7 @@ struct IVP_U_Float_Time202730
 
 static inline f32 GetTime202730(char *env)
 {
-    IVP_U_Float_Time202730 t = *(IVP_U_Float_Time202730 *)(env + 0x104);
+    PhysTime202730 t = *(PhysTime202730 *)(env + 0x104);
     return t.hi + t.lo;
 }
 

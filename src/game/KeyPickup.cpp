@@ -524,7 +524,7 @@ void PickupDef::func_0011CAD0(const char *name)
 }
 
 // Collision callback of pickups (DD_CollisionCallback; its address sits in a data table).
-void func_0011CEB8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Event_Collision *)
+void func_0011CEB8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     Pickup *pickup = (Pickup *)self->mActorA8;
     Player *player = (Player *)other->mActorA8;

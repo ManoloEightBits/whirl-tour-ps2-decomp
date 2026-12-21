@@ -28,17 +28,17 @@ void IVP_SurfaceManager_Polygon::Slot6(UnkVec1D5760 *)
     func_00213F08(mPoly04);
 }
 
-void IVP_SurfaceManager_Polygon::Slot2(IVP_Surface_Vec *out)
+void IVP_SurfaceManager_Polygon::Slot2(IVP_SurfaceManager_Vec3 *out)
 {
-    IVP_Surface_Vec *v = &mPoly04->mVec00;
+    IVP_SurfaceManager_Vec3 *v = &mPoly04->mVec00;
     out->x = v->x;
     out->y = v->y;
     out->z = v->z;
 }
 
-void IVP_SurfaceManager_Polygon::Slot4(IVP_Surface_Vec *out)
+void IVP_SurfaceManager_Polygon::Slot4(IVP_SurfaceManager_Vec3 *out)
 {
-    IVP_Surface_Vec *v = &mPoly04->mVec0C;
+    IVP_SurfaceManager_Vec3 *v = &mPoly04->mVec0C;
     out->x = v->x;
     out->y = v->y;
     out->z = v->z;
@@ -79,9 +79,9 @@ int IVP_SurfaceManager_Polygon::Slot1()
 
 #ifdef NON_MATCHING
 // 31/33 diffs: stack copy of mVec00 and u8->f32 conversion
-void IVP_SurfaceManager_Polygon::Slot3(IVP_Surface_Vec *v, f32 *out0, f32 *out1)
+void IVP_SurfaceManager_Polygon::Slot3(IVP_SurfaceManager_Vec3 *v, f32 *out0, f32 *out1)
 {
-    IVP_Surface_Poly *poly = mPoly04;
+    IVP_SurfaceManager_Face *poly = mPoly04;
     f32 dx = poly->mVec00.x - v->x;
     f32 dy = poly->mVec00.y - v->y;
     f32 dz = poly->mVec00.z - v->z;
@@ -91,7 +91,7 @@ void IVP_SurfaceManager_Polygon::Slot3(IVP_Surface_Vec *v, f32 *out0, f32 *out1)
 }
 
 // 49/53 diffs: extra arg before arg3 / f20 float arg passed to func_001FEC08
-void IVP_SurfaceManager_Polygon::Slot5(IVP_Surface_Vec *v, void *arg2, int arg3, f32 r)
+void IVP_SurfaceManager_Polygon::Slot5(IVP_SurfaceManager_Vec3 *v, void *arg2, int arg3, f32 r)
 {
     struct Box { f32 minx, miny, minz, maxx, maxy, maxz; int z0, z1; } sp;
     f32 vx = v->x;

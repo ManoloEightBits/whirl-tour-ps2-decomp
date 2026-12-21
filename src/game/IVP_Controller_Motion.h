@@ -12,10 +12,10 @@ class IVP_Controller_Buoyancy : protected IVP_Controller_Independent
 {
 public:
     virtual ~IVP_Controller_Buoyancy();                                // slot 7: 0x00221240 (not matched yet)
-    virtual void core_is_going_to_be_deleted_event(void *core);        // slot 1: 0x00220AC0, deletes itself
-    virtual f32 get_minimum_simulation_frequency();                    // slot 2: 0x00220AF8, returns 0
-    virtual void do_simulation_controller(void *event, void *cores);   // slot 5: 0x0021FF18 (not matched yet)
-    virtual int get_controller_priority();                             // slot 6: 0x00220B08, returns 1600
+    virtual void Slot1(void *arg);        // slot 1: 0x00220AC0, deletes itself
+    virtual f32 Slot2();                    // slot 2: 0x00220AF8, returns 0
+    virtual void Slot5(void *arg0, void *arg1);   // slot 5: 0x0021FF18 (not matched yet)
+    virtual int Slot6();                             // slot 6: 0x00220B08, returns 1600
 };
 
 class IVP_Controller_Motion : public IVP_Controller_Independent
@@ -50,9 +50,9 @@ public:
     void Method2226B8();                                               // 0x002226B8
 
     virtual ~IVP_Controller_Motion();                                  // slot 7: 0x00222430
-    virtual void core_is_going_to_be_deleted_event(void *core);        // slot 1: 0x002223F8, deletes itself
-    virtual void do_simulation_controller(void *event, void *cores);   // slot 5: 0x00221618 (not matched yet)
-    virtual int get_controller_priority();                             // slot 6: 0x002221B8, returns 500
+    virtual void Slot1(void *arg);        // slot 1: 0x002223F8, deletes itself
+    virtual void Slot5(void *arg0, void *arg1);   // slot 5: 0x00221618 (not matched yet)
+    virtual int Slot6();                             // slot 6: 0x002221B8, returns 500
 };
 
 class IVP_Controller_Golem : public IVP_Controller_Motion
@@ -61,8 +61,8 @@ public:
     void Dtor222658(int flags);                                        // 0x00222658: the deleting destructor
 
     virtual ~IVP_Controller_Golem();                                   // slot 7: 0x00222658
-    virtual void reset_time(IVP_U_Float_Time222738 dt);                // slot 4: 0x00222738
-    virtual void do_simulation_controller(void *event, void *cores);   // slot 5: 0x00221C30 (not matched yet)
+    virtual void Slot4(PhysTime222738 dt);                // slot 4: 0x00222738
+    virtual void Slot5(void *arg0, void *arg1);   // slot 5: 0x00221C30 (not matched yet)
     virtual void Slot8() = 0;                                          // slot 8
 };
 

@@ -3,28 +3,28 @@
 #define IVP_LISTENER_COLLISION_OUT_OF_LINE
 #include "game/CollisionListeners.h"
 
-int IVP_Listener_Collision::get_enabled_callbacks()
+int IVP_Listener_Collision::GetFlags1F6F08()
 {
-    return mEnableBits00;
+    return mFlags00;
 }
 
-IVP_Listener_Collision::IVP_Listener_Collision(int enable_bits)
+IVP_Listener_Collision::IVP_Listener_Collision(int flags)
 {
-    mEnableBits00 = enable_bits;
+    mFlags00 = flags;
 }
 
-void IVP_Listener_Collision::event_pre_collision(IVP_Event_Collision *)
-{
-}
-
-void IVP_Listener_Collision::event_post_collision(IVP_Event_Collision *)
+void IVP_Listener_Collision::Slot1(IVP_Listener_Collision_Arg *)
 {
 }
 
-void IVP_Listener_Collision::event_collision_object_deleted(void *)
+void IVP_Listener_Collision::Slot2(IVP_Listener_Collision_Arg *)
 {
 }
 
-void IVP_Listener_Collision::event_friction_created(IVP_Friction_Info *)
+void IVP_Listener_Collision::Slot3(void *)
+{
+}
+
+void IVP_Listener_Collision::Slot4(IVP_Listener_Collision_Arg4 *)
 {
 }

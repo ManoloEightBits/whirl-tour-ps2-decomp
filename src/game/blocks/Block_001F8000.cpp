@@ -657,7 +657,7 @@ void func_001F9AA0(void *arg0Void, int arg1)
 void func_001D9AD8(void *);
 
 #ifdef NON_MATCHING
-// 6/22 diffs: addiu $a0 vs $s1 in IVP_U_Vector reverse loop.
+// 6/22 diffs: addiu $a0 vs $s1 in a reverse pointer-array loop.
 void func_001FA648(int arg0)
 {
     int vec = arg0 + 0xC;

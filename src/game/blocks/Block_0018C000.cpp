@@ -1305,7 +1305,7 @@ void AI_AttackQuake_Slot6_0018CD68(char *arg0)
 #endif
 
 extern "C" f32 sqrtf(f32);
-extern "C" void func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P19IVP_Event_Collision(void *, void *, void *);
+extern "C" void func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(void *, void *, void *);
 void func_00192820(void *, f32);
 int PhysicsDestroy1F21A8(void *);
 
@@ -1345,8 +1345,8 @@ void AI_AttackQuake_Slot2_0018C9E0(char *arg0, f32, f32 dt)
                             {
                                 *(int *)(arg0 + 0x18) |= 0x1000;
                             }
-                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P19IVP_Event_Collision(*(void **)(arg0 + 0x30), obj, 0);
-                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P19IVP_Event_Collision(obj, *(void **)(arg0 + 0x30), 0);
+                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(*(void **)(arg0 + 0x30), obj, 0);
+                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(obj, *(void **)(arg0 + 0x30), 0);
                         }
                     }
                     i++;

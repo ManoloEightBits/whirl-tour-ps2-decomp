@@ -20,9 +20,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Open decisions
 
-- **IVP source (29% of `.text`): decided (2026-11-30).** No IVP source is consulted or copied, to avoid
-  any license problem. IVP is reverse-engineered from the binary like game code. Open: its priority
-  against game code.
+- **IVP source (29% of `.text`): decided (2026-11-30), names included (2026-12-20).** No IVP source is consulted
+  or copied, to avoid any license problem; IVP is reverse-engineered from the binary like game code. Strict rule
+  for names too (docs/STANDARDS.md): nothing named from memory of IVP's source, even when certain. The sweep of
+  2026-12-20 renamed what had been: 27 types (`IVP_Event_Collision` -> `IVP_Listener_Collision_Arg`,
+  `IVP_U_Float_Point` -> `PhysVec3`, `IVP_Environment` -> `IVP_Collision_Filter_Arg2`, ...), 20 virtual methods
+  of the listener, filter and controller interfaces (now `SlotN`), and fields and parameters (`k[3]` -> `v[3]`,
+  `vv`, `memsize`/`n_elems`/`elems`, `core`/`event`). `name_provenance.py` checks it (`class 0, method 0`).
+  Open: its priority against game code.
+- **Sony SDK names: decided (2026-12-20): kept.** 28 `sce*` names of the runtime (`sceSifInitRpc`, `sceCdInit`,
+  `sceOpen`, ...) are not strings of the binary (only `sceSifBindRpc` and `sceSifSetDma` are), but they are the
+  public API of the SDK, documented in the open: names from public documentation are allowed (docs/STANDARDS.md),
+  names from a library's source are not. `name_provenance.py --sdk` lists them.
 - **Runtime region (13%): decided (2026-11-30): all by hand.** No newlib, libgcc or other third-party
   source is consulted or copied, so everything in the repo is our own code. `runtime_classify.py`
   breakdown (966 functions, 185 KB): `plain` 329 (18.6 KB), `ldsd` 532 (124 KB), `ldlr` 17 (8 KB),
@@ -202,6 +211,5 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
 
 ## Unverified names
 
-- IVP method names in `src/game/CollFilt.h`, `CollisionListeners.h` and `Controllers.h` were written from
-  memory (the vtable slot order is verified). This includes `IVP_Listener_Phantom` methods,
-  `IVP_Mindist_Base::get_objects` and the class name `IVP_Controller_Phantom` (which has no RTTI).
+- None known. The IVP method and class names written from memory (listener, filter and controller interfaces,
+  `IVP_Controller_Phantom`, `IVP_Mindist_Base::get_objects`) were replaced on 2026-12-20; see Open decisions.
