@@ -51,9 +51,9 @@ extern "C" void func_001F69B8(void *);           // 0x001F69B8
 extern "C" void func_001F8328(void *, void *);   // 0x001F8328
 extern "C" void *__builtin_new(int);             // 0x00100BE8
 extern "C" void *func_001F9E20(void *);          // 0x001F9E20
-extern "C" void func_001F9E80(void *, void *);   // 0x001F9E80
+extern "C" void PushBack1F9E80(void *, void *);   // 0x001F9E80
 extern "C" void func_001FA390(void *, void *); // 0x001FA390
-extern "C" void func_001FA248(void *, void *);   // 0x001FA248
+extern "C" void PushBack1FA248(void *, void *);   // 0x001FA248
 extern "C" void func_001F7A68(void *, void *);   // 0x001F7A68
 extern "C" void func_001F8E98(void *);           // 0x001F8E98
 extern "C" void func_001F9100(void *, void *);   // 0x001F9100
@@ -225,7 +225,7 @@ extern "C" void func_001F1E40(IVP_Real_Object_Fields *obj, int arg1)
             func_001F8328(core->mField16C, core);
             u8 *p = (u8 *)func_001F9E20(__builtin_new(0x24));
             core->mField16C = p;
-            func_001F9E80(p, core);
+            PushBack1F9E80(p, core);
             UnkIVPVec *vec = &core->mVec160;
             do { *core->mField16C = 8; } while (0);
             for (int i = vec->mCount - 1; i >= 0; i--)
@@ -237,7 +237,7 @@ extern "C" void func_001F1E40(IVP_Real_Object_Fields *obj, int arg1)
                 vec->mCount--;
             }
             func_001FA390(core->mEnv0C->mField08, core->mField16C);
-            func_001FA248(core, core->mEnv0C->mField00);
+            PushBack1FA248(core, core->mEnv0C->mField00);
         }
     }
 }
@@ -297,7 +297,7 @@ struct UnkObj1F0600
     void *mPtr1C; // 0x1C
 };
 
-void func_001F0600(UnkObj1F0600 *arg0, int arg1)
+void Destroy1F0600(UnkObj1F0600 *arg0, int arg1)
 {
     if (arg0->mPtr1C != arg0)
         __builtin_delete(arg0->mPtr1C);
@@ -305,28 +305,28 @@ void func_001F0600(UnkObj1F0600 *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-void func_001EB2F0(u8 *, int); // 0x001EB2F0
+void Destroy1EB2F0(u8 *, int); // 0x001EB2F0
 void IVP_Object_Slot1_001F3E18(u8 *, int); // 0x001F3E18
 
-extern "C" int func_001F44F0__Fii(); // 0x001F44F0
-#define func_001F44F0 func_001F44F0__Fii
+extern "C" int HashIntKey1F44F0__Fii(); // 0x001F44F0
+#define HashIntKey1F44F0 HashIntKey1F44F0__Fii
 void HashInsert20D160(int, int, int);  // 0x0020D160
 void func_0020D328(int, int, int);  // 0x0020D328
 void func_0020DB00(int, int, int);  // 0x0020DB00
 
 void func_001F32C8(int arg0, int arg1)
 {
-    HashInsert20D160(arg0, arg1, func_001F44F0());
+    HashInsert20D160(arg0, arg1, HashIntKey1F44F0());
 }
 
 void func_001F3308(int arg0, int arg1)
 {
-    func_0020D328(arg0, arg1, func_001F44F0());
+    func_0020D328(arg0, arg1, HashIntKey1F44F0());
 }
 
 void func_001F3348(int arg0, int arg1)
 {
-    func_0020DB00(arg0, arg1, func_001F44F0());
+    func_0020DB00(arg0, arg1, HashIntKey1F44F0());
 }
 
 void func_001FA430(int, int); // 0x001FA430
@@ -438,7 +438,7 @@ void func_001F3698(UnkObj1F3648 *arg0, int arg1)
     func_001F62B0(arg0->mSub14->mField0C, arg0, arg1);
 }
 
-void func_001F36E0(UnkObj1F3648 *arg0, UnkNode1F36E0 *arg1)
+void UnlinkNode1F36E0(UnkObj1F3648 *arg0, UnkNode1F36E0 *arg1)
 {
     UnkNode1F36E0 **prev = arg1->mPrev04;
     UnkNode1F36E0 *next = arg1->mNext00;
@@ -487,7 +487,7 @@ struct UnkObj1F36C0
     UnkNode1F36C0 *mHead80; // 0x80
 };
 
-void func_001F36C0(UnkObj1F36C0 *arg0, UnkNode1F36C0 *node)
+void LinkNode1F36C0(UnkObj1F36C0 *arg0, UnkNode1F36C0 *node)
 {
     node->mPrev = 0;
     node->mNext = arg0->mHead80;
@@ -500,7 +500,7 @@ void func_001F36C0(UnkObj1F36C0 *arg0, UnkNode1F36C0 *node)
 extern char data_002AB5D8[];
 extern char data_002AB5C0[];
 void func_001F3DF8(void *, int); // 0x001F3DF8
-void func_001F40E8(void *, void *); // 0x001F40E8
+void LinkNode1F40E8(void *, void *); // 0x001F40E8
 int func_0020CD70(int); // 0x0020CD70
 
 struct UnkLink1F3D58
@@ -523,7 +523,7 @@ UnkLink1F3D58 *func_001F3D58(UnkLink1F3D58 *arg0, UnkTarget1F3D58 *arg1, int *ar
 {
     arg0->mVtbl18 = data_002AB5D8;
     func_001F3DF8(arg0, arg1->mField14);
-    func_001F40E8(arg1, arg0);
+    LinkNode1F40E8(arg1, arg0);
     arg0->mField10 = func_0020CD70(*arg2);
     return arg0;
 }
@@ -532,7 +532,7 @@ UnkLink1F3D58 *func_001F3F68(UnkLink1F3D58 *arg0, UnkTarget1F3D58 *arg1, int *ar
 {
     arg0->mVtbl18 = data_002AB5D8;
     func_001F3DF8(arg0, arg1->mField14);
-    func_001F40E8(arg1, arg0);
+    LinkNode1F40E8(arg1, arg0);
     arg0->mField10 = func_0020CD70(*arg2);
     arg0->mVtbl18 = data_002AB5C0;
     arg0->mField00 = 1;
@@ -740,7 +740,7 @@ struct UnkObj1F3E18
     void *mVtbl18;  // 0x18
 };
 
-void func_001F4110(void *, UnkObj1F3E18 *);
+void UnlinkNode1F4110(void *, UnkObj1F3E18 *);
 void ActionFree20A0E8(void *);
 extern "C" void __builtin_delete(void *);
 
@@ -750,7 +750,7 @@ void IVP_Object_Slot1_001F3E18(UnkObj1F3E18 *arg0, int arg1)
     void *p = arg0->mField0C;
     if (p != 0)
     {
-        func_001F4110(p, arg0);
+        UnlinkNode1F4110(p, arg0);
     }
     void *q = arg0->mField10;
     if (q != 0)
@@ -1104,7 +1104,7 @@ void func_001F04C8(void *arg0)
 
 struct Unk8_1F3EF8 { int a, b; };
 void GetObjectMatrixAt1F4148(void *, void *, void *); // 0x001F4148
-void func_001F3EF8(void *arg0, void *arg1)
+void GetObjectMatrixNow1F3EF8(void *arg0, void *arg1)
 {
     Unk8_1F3EF8 sp0 = *(Unk8_1F3EF8 *)(*(char **)((char *)arg0 + 0x14) + 0x104);
     GetObjectMatrixAt1F4148(arg0, &sp0, arg1);
@@ -1615,7 +1615,7 @@ extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(const char *, const void *, v
 extern "C" void CacheDotRows1FDFF0__FPCcPCvPv(const char *, const void *, void *);
 extern "C" void CacheDotRows1FE030__FPCcPCvPv(const char *, const void *, void *);
 extern "C" void func_00212A70(int, u16 *, f32 *, int *);
-extern "C" void func_002141E8__FPCcT0Pv(const void *, const void *, void *);
+extern "C" void TriangleNormal2141E8__FPCcT0Pv(const void *, const void *, void *);
 extern "C" char data_0027C0D8;
 
 struct Flags1F08A8 { u64 low : 40; u64 state : 2; u64 high : 22; };
@@ -1634,7 +1634,7 @@ void FillPointFaceContact1F08A8(char *arg0, const void *arg1, u16 *arg2, char *a
         if ((((int *)&n)[0] | ((int *)&n)[1] | ((int *)&n)[2]) < 0)
             ((Flags1F08A8 *)(arg4 + 0x50))->state = 1;
     }
-    func_002141E8__FPCcT0Pv(arg2, *(void **)(arg3 + 4), &n);
+    TriangleNormal2141E8__FPCcT0Pv(arg2, *(void **)(arg3 + 4), &n);
     f32 k = *(f32 *)(arg0 + 0x4C);
     n.x *= k;
     n.y *= k;

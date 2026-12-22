@@ -121,7 +121,7 @@ extern "C" void func_001F1E40(int, int);           // 0x001F1E40
 void func_001F3470(IVP_Real_Object_Fields *);      // 0x001F3470
 void GiveObjectOwnCore1F4B80(int, void *);                   // 0x001F4B80
 void func_001FEAB8(void *);                        // 0x001FEAB8
-void func_001FEB50(void **, int);                  // 0x001FEB50
+void Destroy1FEB50(void **, int);                  // 0x001FEB50
 
 struct Tpl115700
 {
@@ -161,7 +161,7 @@ void func_00115700()
         tpl.m1C = 1;
         tpl.m14 = func_00116050(1.0f, 0.3f);
         GiveObjectOwnCore1F4B80(obj, &tpl);
-        func_001FEB50((void **)&tpl, 2);
+        Destroy1FEB50((void **)&tpl, 2);
     }
     data_0025A050 = 0;
 

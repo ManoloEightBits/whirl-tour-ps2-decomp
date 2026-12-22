@@ -12,7 +12,7 @@ struct PickupDef;
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-int func_0012D120();                         // 0x0012D120
+int CreateNameTables12D120();                         // 0x0012D120
 void func_0012D248(int, int, int, int, int); // 0x0012D248
 int func_00182CF0(int, int, int);            // 0x00182CF0
 void func_00182D98(int, int, int, int);      // 0x00182D98
@@ -101,7 +101,7 @@ void func_00126198(int arg0, int arg1, int arg2)
     }
 }
 
-int func_001261D0(int arg0, int arg1)
+int FindResource1261D0(int arg0, int arg1)
 {
     int var_v0;
 
@@ -254,8 +254,8 @@ int func_00126430(int arg0, int arg1, int arg2)
 }
 
 void func_00182F88(UnkObj182F88 *, int);             // 0x00182F88
-PickupDef *func_00182FD0(UnkObj182F88 *, const char *); // 0x00182FD0
-int func_001830A0(UnkObj182F88 *, int);             // 0x001830A0
+PickupDef *FindInEitherBundle182FD0(UnkObj182F88 *, const char *); // 0x00182FD0
+int CountInBothBundles1830A0(UnkObj182F88 *, int);             // 0x001830A0
 void func_001830F0(int, int, int);        // 0x001830F0
 void func_001831F8(int, int, int, const char *);   // 0x001831F8
 
@@ -286,12 +286,12 @@ void Action182F88(int arg0)
 // Looks a pickup type's definition up by name in the definition database (data_0025DC60).
 PickupDef *FindPickupDef(const char *name)
 {
-    return func_00182FD0((UnkObj182F88 *)data_0025DC60, name);
+    return FindInEitherBundle182FD0((UnkObj182F88 *)data_0025DC60, name);
 }
 
 void Action1830A0(int arg0)
 {
-    func_001830A0((UnkObj182F88 *)data_0025DC60, arg0);
+    CountInBothBundles1830A0((UnkObj182F88 *)data_0025DC60, arg0);
 }
 
 void func_001265A0(int arg0, int arg1)
@@ -316,7 +316,7 @@ void func_00126620(int arg0, int arg1, int arg2, int arg3)
 {
     if (data_0025DC64 == 0)
     {
-        data_0025DC64 = func_0012D120();
+        data_0025DC64 = CreateNameTables12D120();
     }
     func_0012D248(data_0025DC64, arg0, arg1, arg2, arg3);
 }

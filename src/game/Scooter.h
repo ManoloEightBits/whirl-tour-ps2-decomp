@@ -139,7 +139,7 @@ public:
     int func_0017E478();                     // 0x0017E478
     void func_0017E490();                    // 0x0017E490
     void func_0017E4A0();                    // 0x0017E4A0
-    int func_0017E4B8();                     // 0x0017E4B8
+    int GetScooterState17E4B8();                     // 0x0017E4B8
     void ClearField9C();                     // 0x0017E4C8
     int func_0017E4D0();                     // 0x0017E4D0
     void SetField544(f32 v);                 // 0x0017E4E0
@@ -147,13 +147,13 @@ public:
     void SetField5BC(f32 v);                 // 0x0017E4F0
     void SetFieldCC(int v);                  // 0x0017E4F8
     void SetFieldC8(f32 v);                  // 0x0017E500
-    f32 func_0017E508();                     // 0x0017E508
-    f32 func_0017E558();                     // 0x0017E558
-    f32 func_0017E588();                     // 0x0017E588
-    f32 func_0017E5B8();                     // 0x0017E5B8
+    f32 GetBoostedSpeed17E508();                     // 0x0017E508
+    f32 GetSpinBoost17E558();                     // 0x0017E558
+    f32 GetJumpBoost17E588();                     // 0x0017E588
+    f32 GetBalanceBoost17E5B8();                     // 0x0017E5B8
     f32 func_0017E5E8();                     // 0x0017E5E8
     f32 func_0017E640();                     // 0x0017E640
-    f32 func_0017E698();                     // 0x0017E698
+    f32 GetBoostedMinSpeed17E698();                     // 0x0017E698
     int GetField504();                       // 0x0017E6F0
     int GetField508();                       // 0x0017E6F8
     int GetField50C();                       // 0x0017E700
@@ -203,12 +203,12 @@ public:
     void func_0017EDF0(int flag);             // 0x0017EDF0
     void func_0017EE28(int flag);             // 0x0017EE28
     void func_0017EE60();                     // 0x0017EE60
-    void func_0017EF30();                     // 0x0017EF30
+    void PlayRandomSound17EF30();                     // 0x0017EF30
     void Action1850D0(int seq);              // 0x0017F4C8: hands trick sequence seq to mField20C
     void func_0017F500(int a, int b);        // 0x0017F500
     void func_0017F568();                    // 0x0017F568
-    void func_0017F690(int arg);             // 0x0017F690
-    int func_0017F718();                     // 0x0017F718
+    void AddTrickToCombo17F690(int arg);             // 0x0017F690
+    int IsComboEmpty17F718();                     // 0x0017F718
     void func_0017F790(UnkScooterArgC *arg); // 0x0017F790
     f32 func_0017F820();                     // 0x0017F820
     void func_0017F898(f32 x, f32 y, f32 z); // 0x0017F898

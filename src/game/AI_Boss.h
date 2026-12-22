@@ -171,7 +171,7 @@ public:
     void AddField194(int i, f32 v);     // 0x0015EB20
     f32 GetAttackField50(int i);        // 0x0015EB40
     f32 GetAttackField94(int i, int j); // 0x0015EB58
-    void Method15ED98();                // 0x0015ED98
+    void UpdateHeading15ED98();                // 0x0015ED98
     int GetField208(int i);             // 0x0015EE10
     void Method15AD10();                // 0x0015AD10
     void Method15C890(int a, int b);    // 0x0015C890

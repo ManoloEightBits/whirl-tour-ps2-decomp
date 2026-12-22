@@ -1,7 +1,7 @@
 #include "common/ftoi.h"
 #include "common/types.h"
 
-void func_001BFB00(int); // 0x001BFB00
+void CloseFileRequest1BFB00(int); // 0x001BFB00
 void sceClose(int); // 0x0023CCF8
 void func_00244948();    // 0x00244948
 
@@ -309,7 +309,7 @@ void UnkObj1AD5F8::Method1AD5F8()
     if (mField4 != 0)
     {
         func_00244948();
-        func_001BFB00(mField10);
+        CloseFileRequest1BFB00(mField10);
     }
     else
     {

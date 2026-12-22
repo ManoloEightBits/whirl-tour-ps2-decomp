@@ -24,7 +24,7 @@ void func_0011A590(void *obj);                // 0x0011A590
 void func_001BC438(void *obj, f32 a, f32 b);  // 0x001BC438
 f32 GetSickMeterMax1255C8();                          // 0x001255C8: the adrenaline cap
 int func_00125968(int id);                    // 0x00125968
-void func_00185F50(TrickCombo *, UnkScooterArgC *); // 0x00185F50
+void AddComboTrick185F50(TrickCombo *, UnkScooterArgC *); // 0x00185F50
 
 struct UnkScooterTimer
 {
@@ -193,7 +193,7 @@ void Scooter::func_0017E4A0()
     *(int *)&mFlags18 &= ~8;
 }
 
-int Scooter::func_0017E4B8()
+int Scooter::GetScooterState17E4B8()
 {
     return mState208->mState00;
 }
@@ -233,7 +233,7 @@ void Scooter::SetFieldC8(f32 v)
     mFieldC8 = v;
 }
 
-f32 Scooter::func_0017E508()
+f32 Scooter::GetBoostedSpeed17E508()
 {
     f32 mul = 1.0f;
     if (mFlags18 & 0x400)
@@ -243,21 +243,21 @@ f32 Scooter::func_0017E508()
     return mFieldC8 * mul;
 }
 
-f32 Scooter::func_0017E558()
+f32 Scooter::GetSpinBoost17E558()
 {
     if (mSpinBoostAmount > 0.0f)
         return mSpinBoostDuration;
     return 1.0f;
 }
 
-f32 Scooter::func_0017E588()
+f32 Scooter::GetJumpBoost17E588()
 {
     if (mJumpBoostAmount > 0.0f)
         return mJumpBoostDuration;
     return 1.0f;
 }
 
-f32 Scooter::func_0017E5B8()
+f32 Scooter::GetBalanceBoost17E5B8()
 {
     if (mBalanceBoostAmount > 0.0f)
         return mBalanceBoostDuration;
@@ -284,7 +284,7 @@ f32 Scooter::func_0017E640()
     return mFieldC8 * mul * mParams1C0->mField68;
 }
 
-f32 Scooter::func_0017E698()
+f32 Scooter::GetBoostedMinSpeed17E698()
 {
     f32 mul = 1.0f;
     if (mFlags18 & 0x400)
@@ -638,7 +638,7 @@ void Scooter::func_0017EE60()
     }
 }
 
-void Scooter::func_0017EF30()
+void Scooter::PlayRandomSound17EF30()
 {
     int v = func_0011A940(mField368);
     if (v != 0)
@@ -716,7 +716,7 @@ void Scooter::func_0017F568()
     mField510 = mField98;
 }
 
-void Scooter::func_0017F690(int arg)
+void Scooter::AddTrickToCombo17F690(int arg)
 {
     int prev;
     if (mCombo500->mCount04 != 0)
@@ -729,7 +729,7 @@ void Scooter::func_0017F690(int arg)
     mAdrenaline += diff;
 }
 
-int Scooter::func_0017F718()
+int Scooter::IsComboEmpty17F718()
 {
     return mCombo500->mCount04 == 0;
 }
@@ -737,7 +737,7 @@ int Scooter::func_0017F718()
 void Scooter::func_0017F790(UnkScooterArgC *arg)
 {
     if (arg->mField0C > 0)
-        func_00185F50(mCombo500, arg);
+        AddComboTrick185F50(mCombo500, arg);
 }
 
 f32 Scooter::func_0017F820()
@@ -1243,7 +1243,7 @@ void func_00174198(Scooter *arg0, void *arg1Void)
             arg1->mFlags24 |= 1;
             if (sub->mField0C > 0)
             {
-                func_00185F50(arg0->mCombo500, (UnkScooterArgC *)sub);
+                AddComboTrick185F50(arg0->mCombo500, (UnkScooterArgC *)sub);
             }
             if (arg1->mSub1C->mObj114 != 0)
             {
@@ -1261,7 +1261,7 @@ void func_00174198(Scooter *arg0, void *arg1Void)
 int GetHealthBonus1257B8(); // 0x001257B8
 
 // 0x0017F728: the health a combo gives is a percentage of what is left
-void func_0017F728(Scooter *arg0)
+void AddComboHealth17F728(Scooter *arg0)
 {
     arg0->mField6C += FloatToInt(GetHealthBonus1257B8() * arg0->mHealth * 0.01f);
 }
@@ -1291,9 +1291,9 @@ void func_00119210(UnkObj119210 *, f32);               // 0x00119210
 void func_001F48A0(int);                               // 0x001F48A0
 f32 GetSickMeterDec1255D8();                           // 0x001255D8
 f32 GetAdrenalineMeterDec1255F8();                     // 0x001255F8
-void func_0018F920(UnkObj18F920 *, const Vec3f *);     // 0x0018F920
-void func_0018F940(UnkObj18F920 *, const Vec3f *);     // 0x0018F940
-void func_0018F960(UnkObj18F920 *, const Vec3f *);     // 0x0018F960
+void SetVec2418F920(UnkObj18F920 *, const Vec3f *);     // 0x0018F920
+void SetVec3018F940(UnkObj18F920 *, const Vec3f *);     // 0x0018F940
+void SetVec3C18F960(UnkObj18F920 *, const Vec3f *);     // 0x0018F960
 f32 Sin1B1910(f32);                                    // 0x001B1910
 f32 Cos1B19E8(f32);                                    // 0x001B19E8
 void func_0018EC88(Emitter18EC88 *, f32);              // 0x0018EC88
@@ -1368,7 +1368,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
     func_00174630((char *)arg0, fparg0);
     func_00119210(*(UnkObj119210 **)((char *)arg0 + 0x1A0), *(f32 *)((char *)arg0 + 0x51C) * fparg0);
     func_001F48A0(arg0->mField1D0);
-    ((IP_RotCtrl *)arg0->mField1DC)->func_00118300(sp44);
+    ((IP_RotCtrl *)arg0->mField1DC)->SetQuatFromMatrix118300(sp44);
     arg0->mAdrenaline -= GetSickMeterDec1255D8() * fparg0;
     if (arg0->mAdrenaline > GetSickMeterMax1255C8())
     {
@@ -1403,7 +1403,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
         sp0.x = arg0->mPos78.x;
         sp0.z = var_s7->z;
         sp0.y = (var_s7->y - 0.4f) + 0.15f;
-        func_0018F920(*(UnkObj18F920 **)((char *)arg0 + 0x1F0), &sp0);
+        SetVec2418F920(*(UnkObj18F920 **)((char *)arg0 + 0x1F0), &sp0);
         char *e4 = *(char **)((char *)arg0 + 0x1E4);
         if (e4 != 0)
         {
@@ -1422,12 +1422,12 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
             sp10.x = ((0.1f * var_s1->x) + Sin1B1910(ang)) * 3.0f;
             sp10.y = ((0.1f * var_s1->y) + 0.5f) * 3.0f;
             sp10.z = ((0.1f * var_s1->z) + Cos1B19E8(ang)) * 3.0f;
-            func_0018F960(*(UnkObj18F920 **)((char *)arg0 + 0x1F0), &sp10);
+            SetVec3C18F960(*(UnkObj18F920 **)((char *)arg0 + 0x1F0), &sp10);
         }
         sp10.z = var_s1->z * 0.8f;
         sp10.x = var_s1->x * 0.8f;
         sp10.y = var_s1->y * 0.8f;
-        func_0018F940(*(UnkObj18F920 **)((char *)arg0 + 0x1F0), &sp10);
+        SetVec3018F940(*(UnkObj18F920 **)((char *)arg0 + 0x1F0), &sp10);
         func_0018EC88(*(Emitter18EC88 **)((char *)arg0 + 0x1F0), fparg0);
         for (int i = 0; i < 0x18; i++)
         {

@@ -34,10 +34,10 @@ int func_00158790(void *, int, int, int, int);
 int func_00158860(void *);
 int func_001433F8(void *);
 void StopStream143170(void *, int);
-void *func_00143100(const char *, int);
+void *PlayVagStream143100(const char *, int);
 void SetStreamVolume1432A0(void *, f32);
-void func_00143270(void *);
-void func_0011A820(void *);
+void StopSoundStream143270(void *);
+void Destroy11A820(void *);
 int func_0011A470(void *);
 int func_0011A570(void *);
 void func_0011A3E0(void *, int);
@@ -65,7 +65,7 @@ void *FindResourceOfType0_126280(int id);
 void DrawAnimModel119560(void *actor, int, int);
 void func_00191F80(void *cam, Mat4x4f *view, Mat4x4f *m);
 void func_00191FD0(void *cam, Mat4x4f *proj);
-void func_00196430(void *model, void *tex);
+void SetAllEntries196430(void *model, void *tex);
 const int *GetCharacterTextIds155F30();
 int GetPlayerPadIndex155FC8(int);
 const int *GetScooterTextIds1561C8();
@@ -85,7 +85,7 @@ int GetLevelScooters156118(int level);
 void func_00158140(void *, void *, int, int, f32, f32);
 void func_00156200();
 void SetPlayerScooter155F40(int, int, int);
-void func_00141950(void *, int);
+void DestroySoundEffect141950(void *, int);
 void SetPlayerCharacter155ED0(int, int, int);
 
 // The background of the memory card screen: two triangles in four colours.
@@ -341,7 +341,7 @@ void FEPlaylistScreen::VirtSlot2(f32 dt)
             mStream194 = 0;
         }
         if (mPlayingIdx188 != mSelected168 &&
-            (mStream194 = func_00143100(gGameCtx262250->mBGMTable384[mTracks174[mSelected168]].mName00 + 0x60, 4)) != 0)
+            (mStream194 = PlayVagStream143100(gGameCtx262250->mBGMTable384[mTracks174[mSelected168]].mName00 + 0x60, 4)) != 0)
         {
             mPlayingIdx188 = mSelected168;
         }
@@ -569,7 +569,7 @@ void FEChooseScreen::VirtSlot3()
         {
             void *tex = FindResourceOfType0_126280(mDefs1E0[i]->mTexIds1DC[gGameCtx262250->mArr2E4[i]]);
             if (tex != 0)
-                func_00196430(mPairs190[i].mModel00, tex);
+                SetAllEntries196430(mPairs190[i].mModel00, tex);
             DrawModel196110(mPairs190[i].mModel00);
         }
         if (mPairs190[i].mModel04 != 0)
@@ -577,7 +577,7 @@ void FEChooseScreen::VirtSlot3()
             void *tex = FindResourceOfType0_126280(mDefs1E0[i]->mTexIds1DC[gGameCtx262250->mArr2E4[i]]);
             glTranslatef(0.0f, 0.46f, 0.3f);
             if (tex != 0)
-                func_00196430(mPairs190[i].mModel04, tex);
+                SetAllEntries196430(mPairs190[i].mModel04, tex);
             DrawModel196110(mPairs190[i].mModel04);
         }
         glPopMatrix();
@@ -593,7 +593,7 @@ FEChooseScreen::~FEChooseScreen()
     for (int i = 0; i < mCount164; i++)
     {
         if (mModels168[i] != 0)
-            func_0011A820(mModels168[i]);
+            Destroy11A820(mModels168[i]);
     }
     ActionMemFree191E40(mCam208);
 }
@@ -651,7 +651,7 @@ FEMovScreen::FEMovScreen(FEOwner *owner, int a2, int a3, int a4)
     {
         mCredits190 = func_00192130(0x19, 0x94, gMovCreditData282F68, FindFont1264A8("font_body"), 100.0f);
         mField170 = 10;
-        mStream194 = func_00143100("BGM:pean_hip", 4);
+        mStream194 = PlayVagStream143100("BGM:pean_hip", 4);
         SetStreamVolume1432A0(mStream194, 1.0f);
         mSub198 = (FEMovSub198 *)CreateObjStat113FA0();
     }
@@ -715,7 +715,7 @@ FEMovScreen::~FEMovScreen()
         mSub198->Destroy114C88();
     if (mStream194 != 0)
     {
-        func_00143270(mStream194);
+        StopSoundStream143270(mStream194);
         StopStream143170(mStream194, 4);
     }
 }
@@ -1829,7 +1829,7 @@ void FEScooterScreen::VirtSlot3()
         {
             void *tex = FindResourceOfType0_126280(mDefs1C0[sel]->mTexIds1DC[mArr238[i]]);
             if (tex != 0)
-                func_00196430(mPairs1E8[sel].mModel00, tex);
+                SetAllEntries196430(mPairs1E8[sel].mModel00, tex);
             DrawModel196110(mPairs1E8[sel].mModel00);
         }
         if (mPairs1E8[sel].mModel04 != 0)
@@ -1837,7 +1837,7 @@ void FEScooterScreen::VirtSlot3()
             void *tex = FindResourceOfType0_126280(mDefs1C0[sel]->mTexIds1DC[mArr238[i]]);
             glTranslatef(0.0f, 0.46f, 0.3f);
             if (tex != 0)
-                func_00196430(mPairs1E8[sel].mModel04, tex);
+                SetAllEntries196430(mPairs1E8[sel].mModel04, tex);
             DrawModel196110(mPairs1E8[sel].mModel04);
         }
         glPopMatrix();
@@ -1941,13 +1941,13 @@ FECharacterScreen::~FECharacterScreen()
     for (i = 0; i < mCount164; i++)
     {
         if (mModels1D4[i] != 0)
-            func_0011A820(mModels1D4[i]);
+            Destroy11A820(mModels1D4[i]);
     }
     ActionMemFree191E40(mCam314);
     for (i = 0; i < 10; i++)
     {
         if (mSounds324[i] != 0)
-            func_00141950(mSounds324[i], 3);
+            DestroySoundEffect141950(mSounds324[i], 3);
     }
     Release198F38(mText320);
 }

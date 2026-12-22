@@ -4,7 +4,7 @@
 void ActionMemFree1BC318(void *);                 // 0x001BC318
 void func_001BDCA0(void *);                 // 0x001BDCA0
 void MemFree1BD978(void *);                 // 0x001BD978
-void func_00141950(void *, int);            // 0x00141950
+void DestroySoundEffect141950(void *, int);            // 0x00141950
 
 AI_Race::~AI_Race()
 {
@@ -16,7 +16,7 @@ AI_Race::~AI_Race()
     MemFree1BD978(mField118);
     MemFree1BD978(mField114);
     if (mField144 != 0)
-        func_00141950(mField144, 3);
+        DestroySoundEffect141950(mField144, 3);
 }
 
 int ArrayGetCount1BB0D0(void *list);          // 0x001BB0D0: number of elements

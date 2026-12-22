@@ -307,7 +307,7 @@ void UnkObj1E17A0::ClearField48() { mField48 = 0; }
 
 f32 UnkObj1E1700::GetField54() { return mField54; }
 
-void func_001E1A90(UnkVec *arg0, int arg1)
+void PushBack1E1A90(UnkVec *arg0, int arg1)
 {
     if (arg0->mCount >= arg0->mCap)
         GrowPtrVec20D0B0(arg0);
@@ -319,7 +319,7 @@ u16 UnkObj1E1700::GetField2() { return mField2; }
 
 u16 UnkObj1E1700::GetField2b() { return mField2; }
 
-void func_001E1C40(UnkVec *arg0, int arg1)
+void PushBack1E1C40(UnkVec *arg0, int arg1)
 {
     if (arg0->mCount >= arg0->mCap)
         GrowPtrVec20D0B0(arg0);
@@ -327,7 +327,7 @@ void func_001E1C40(UnkVec *arg0, int arg1)
     arg0->mCount = arg0->mCount + 1;
 }
 
-void func_001E1D40(UnkObjV34 *arg0, int arg1)
+void PushBack1E1D40(UnkObjV34 *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
     if (v->mCount >= v->mCap)
@@ -336,7 +336,7 @@ void func_001E1D40(UnkObjV34 *arg0, int arg1)
     v->mCount = v->mCount + 1;
 }
 
-void func_001E1DA8(Obj1E1DA8 *arg0, int arg1)
+void RemoveElem1E1DA8(Obj1E1DA8 *arg0, int arg1)
 {
     UnkPtrVec *v = &arg0->mVec34;
     int i = v->mCount02 - 1;
@@ -733,12 +733,12 @@ void func_001E20B8(UnkObj1E20B8 *arg0)
     }
 }
 
-int func_001E2588(UnkObj1E20B8 *arg0, int arg1)
+int ContainsElem1E2588(UnkObj1E20B8 *arg0, int arg1)
 {
     return arg0->mVec34.Contains(arg1);
 }
 
-void func_001E1AF8(UnkPtrVec *v, int arg1)
+void RemoveElem1E1AF8(UnkPtrVec *v, int arg1)
 {
     int i = v->mCount02 - 1;
     while (i >= 0 && v->mData04[i] != arg1)
@@ -749,7 +749,7 @@ void func_001E1AF8(UnkPtrVec *v, int arg1)
         v->mData04[j] = v->mData04[j + 1];
 }
 
-void func_001E1CA8(int *vInt, char *arg1)
+void RemoveElem1E1CA8(int *vInt, char *arg1)
 {
     UnkPtrVec *v = (UnkPtrVec *)vInt;
     int i = v->mCount02 - 1;
@@ -834,7 +834,7 @@ void func_001E2668(UnkObj1E2668 *arg0, UnkArg1E2668 *arg1)
 extern "C" f32 sqrtf(f32);
 
 // (a - sqrt(|a * a - 2 * (b + c) * d|)) / (b + c): the first root of (b + c) / 2 * x * x - a * x + d = 0.
-f32 func_001E2188(f32 a, f32 b, f32 c, f32 d)
+f32 SolveFirstRoot1E2188(f32 a, f32 b, f32 c, f32 d)
 {
     f32 sum = b + c;
     return (a - sqrtf(fabsf(a * a - sum * (2.0f * d)))) * (1.0f / sum);

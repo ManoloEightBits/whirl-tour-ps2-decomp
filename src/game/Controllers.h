@@ -131,7 +131,7 @@ class IP_RotCtrl : public IVP_Controller_Independent
 {
 public:
     WHIRL_CONTROLLER_SLOTS(IP_RotCtrl) // 0x00118350, 0x00118080, 0x001182F8, 0x00118418
-    void func_00118300(void *arg);     // 0x00118300
+    void SetQuatFromMatrix118300(void *arg);     // 0x00118300
     IP_RotCtrl(UnkCtrlObj *obj, f32 val); // 0x00118388
 
     void *mObj04;     // 0x04

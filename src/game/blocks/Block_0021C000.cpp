@@ -28,7 +28,7 @@ struct UnkObj21EE08
 
 void GetLocalMatrix1F3E90(int, void *); // 0x001F3E90
 void MatSetIdentity2090B0(void *); // 0x002090B0
-void func_00209800(void *, int, void *); // 0x00209800
+void MulMatrixRows209800(void *, int, void *); // 0x00209800
 void Matrix3TransposeCopy206868(f32 *, f32 *); // 0x00206868
 
 struct UnkObj21BD88 { char pad[0xA4]; float mFieldA4; float mFieldA8; float mFieldAC; float mFieldB0; };

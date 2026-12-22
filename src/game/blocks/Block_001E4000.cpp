@@ -23,7 +23,7 @@ struct UnkObj1E4AA0
 
 struct UnkObj1E5EE0;
 
-void func_001EA3E0(UnkObj1E5EE0 *, int, int); // 0x001EA3E0
+void SwapIndices1EA3E0(UnkObj1E5EE0 *, int, int); // 0x001EA3E0
 
 struct UnkObj1E5EE0
 {
@@ -97,7 +97,7 @@ struct UnkObj1E5BE0
     int mFieldF4;
 };
 
-void func_001E49E8(UnkObj1E49E8 *arg0)
+void ScaleArray1E49E8(UnkObj1E49E8 *arg0)
 {
     for (int i = arg0->mCount04 - 1; i >= 0; i--)
     {
@@ -210,7 +210,7 @@ void func_001E5EE0(UnkObj1E5EE0 *arg0)
             arg0->mField58 -= arg0->mField44;
         while (arg0->mField5C >= arg0->mField44)
             arg0->mField5C -= arg0->mField44;
-        func_001EA3E0(arg0, arg0->mField58, arg0->mField5C);
+        SwapIndices1EA3E0(arg0, arg0->mField58, arg0->mField5C);
         arg0->mField60++;
         int n3 = (arg0->mField3C - arg0->mField4C) - 1;
         arg0->mField64 += 2;
@@ -221,7 +221,7 @@ void func_001E5EE0(UnkObj1E5EE0 *arg0)
             while (arg0->mField64 >= n3)
                 arg0->mField64 -= n3;
             int f4C = arg0->mField4C;
-            func_001EA3E0(arg0, arg0->mField60 + f4C + 1, arg0->mField64 + f4C + 1);
+            SwapIndices1EA3E0(arg0, arg0->mField60 + f4C + 1, arg0->mField64 + f4C + 1);
         }
     }
 }

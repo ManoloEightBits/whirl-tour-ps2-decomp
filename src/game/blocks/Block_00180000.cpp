@@ -34,7 +34,7 @@ struct UnkObj180EA8
     char field_0x0[0x4C];
     void *mField4C;       // 0x4C
 
-    void Method180EA8();  // 0x00180EA8
+    void Destroy180EA8();  // 0x00180EA8
 };
 
 // Resource182AC8 (0x00182AC8): no RTTI; its layout is the fields these methods use.
@@ -187,7 +187,7 @@ struct AssetBundle182B40
     void *mArr0C[1]; // 0x0C
 };
 
-void func_001BFB00(int); // 0x001BFB00
+void CloseFileRequest1BFB00(int); // 0x001BFB00
 
 struct UnkObj182BC8
 {
@@ -426,7 +426,7 @@ f32 UnkObj1804E8::GetField00()
     return mField00;
 }
 
-void UnkObj180EA8::Method180EA8()
+void UnkObj180EA8::Destroy180EA8()
 {
     MemFree1BD978(mField4C);
     MemFree1BD978(this);
@@ -778,7 +778,7 @@ int func_00182B80(UnkObj182B80 *arg0)
 
 void func_00182BC8(UnkObj182BC8 *arg0)
 {
-    func_001BFB00(arg0->mField08);
+    CloseFileRequest1BFB00(arg0->mField08);
     arg0->mField18 = 0;
     arg0->mField1C = 0;
     arg0->mField08 = 0;
@@ -794,7 +794,7 @@ void UnkObj182CD0::Method182CD0()
     func_001BFAC0(mField8);
 }
 
-void func_00182FD0(UnkObj182F88 *arg0, const char *arg1)
+void FindInEitherBundle182FD0(UnkObj182F88 *arg0, const char *arg1)
 {
     if (func_0012CD20(arg0->mField440, arg1) == 0)
         func_0012CD20(arg0->mField444, arg1);
@@ -811,7 +811,7 @@ int func_00183018(int arg0, int arg1, int arg2, int arg3)
     return n + m;
 }
 
-int func_001830A0(UnkObj182F88 *arg0, int arg1)
+int CountInBothBundles1830A0(UnkObj182F88 *arg0, int arg1)
 {
     int a = func_0012CE38__FP12UnkObj12CE38i(arg0->mField440, arg1);
     return a + func_0012CE38__FP12UnkObj12CE38i(arg0->mField444, arg1);
@@ -1056,7 +1056,7 @@ UnkObj1803C8 *func_001803C8(UnkObjDef *arg0, const Vec3f *arg1, const Vec4f *arg
 
 void strlwr(char *); // 0x00231B48
 int func_001BF6E8(const char *); // 0x001BF6E8
-void func_001BFB00(int); // 0x001BFB00
+void CloseFileRequest1BFB00(int); // 0x001BFB00
 
 struct UnkObj182C00
 {
@@ -1090,7 +1090,7 @@ int func_00182C00(UnkObj182C00 *arg0, int arg1, const char *arg2, int arg3, int 
     if (req != 0)
     {
         arg0->mField0C = req->GetSize08();
-        func_001BFB00((int)req);
+        CloseFileRequest1BFB00((int)req);
     }
     return ret;
 }
@@ -1105,7 +1105,7 @@ void func_00182398(void *arg0, char *arg1)
     if (*(int *)arg1 == 3)
     {
         char *sub = arg1 + 0x14;
-        func_001BFB00(*(int *)(sub + 8));
+        CloseFileRequest1BFB00(*(int *)(sub + 8));
         *(int *)(sub + 8) = 0;
         *(int *)(sub + 0x18) = 0;
     do { *(int *)(sub + 0x1C) = 0; } while (0);
@@ -1545,7 +1545,7 @@ void *func_00182258(int arg0, int arg1)
         if (req != 0)
         {
             *(int *)(s3 + 0xC) = GetSize08__15StreamReq1BFAF0(req);
-            func_001BFB00((int)req);
+            CloseFileRequest1BFB00((int)req);
         }
         func_001BD228(p + 0x434);
         *(void **)(p + 4) = func_001BC9D0((void *)func_001824F8, 0);

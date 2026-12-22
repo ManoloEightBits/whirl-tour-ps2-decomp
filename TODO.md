@@ -16,7 +16,7 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
 - **Functions (`verify.py`):** **4,762 / ~7,125 (66.835%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **556** `#ifdef NON_MATCHING` occurrences.
-  About 2,190 of the 4,762 matched functions still have an address name (`func_`/`Method`).
+  About 1,990 of the 4,762 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 33 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -236,10 +236,14 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
      code does: resource lookups by type (`FindResourceOfType5_1262B0`), streams and voices, tasks (`EndTask1BCAC0`), matrix and vector
      helpers (`MatSetIdentity2090B0`, `QuatToMatrix20B428`), the hash and array containers, and the physics searches and contacts
      (`ClosestPointToEdge216568`, `SolveContact1DE230`). When a kind is only known by its number, the name says the number.
+   - Second sweep of 2026-12-22 (201 functions): the ten player collision callbacks after their key strings in the table at `0x00281070`
+     (`OnPlayerHitGap123938`), `IVP_Actuator_Force_Slot5_00218ED8` from its vtable, the constructors that store an RTTI class's vtable
+     (`InitMaterialManager1FE318`), and helpers named after their code: level flags, scooter boosts, combos, arrays (`PushBack*`,
+     `RemoveElem*`, `ContainsElem*`), linked lists, matrices and deleting destructors (`Destroy*`).
    - Next: remaining helpers in `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers,
      block `0x00244000`, the 8 address-named functions left among the level-loader parsers (`0x00127848..0x0012BBB0`), the
      most-called helpers without a name (`name_evidence.py callers`, 2026-12-22: `func_0011A3E0` 123 callers,
-     `func_00150FD0` 64, `func_001F48A0` 61, `func_001FDD40` 46, `func_001BEB60` 43), about 2,190 matched functions with an address name. `name_evidence.py strings` also lists
+     `func_00150FD0` 64, `func_001F48A0` 61, `func_001FDD40` 46, `func_001BEB60` 43), about 1,990 matched functions with an address name. `name_evidence.py strings` also lists
      pointers into the middle of another string ("catapulted away (d)", "fer (d)"): those are not evidence.
 2. **Keyword parsers (`tools/analysis/keyword_fields.py`):**
    - Applied: `UnkVehicleParams`, `UnkPedParams`, `UnkScooterParams1C0` (66 fields), `UnkTrickScores`,

@@ -95,7 +95,7 @@ int Return0_1E9E70()
     return 0;
 }
 
-UnkObj1E9E78 *func_001E9E78(UnkObj1E9E78 *arg0, int arg1)
+UnkObj1E9E78 *AllocMatrix1E9E78(UnkObj1E9E78 *arg0, int arg1)
 {
     u32 aligned = (arg1 + 3) & 0xFFFFFFFCU;
     arg0->mEps00 = 1e-9f;
@@ -107,7 +107,7 @@ UnkObj1E9E78 *func_001E9E78(UnkObj1E9E78 *arg0, int arg1)
     return arg0;
 }
 
-UnkObj1E9EF8 *func_001E9EF8(UnkObj1E9EF8 *arg0)
+UnkObj1E9EF8 *InitMatrix1E9EF8(UnkObj1E9EF8 *arg0)
 {
     arg0->mField0C = 0;
     arg0->mField00 = 1e-9f;
@@ -138,7 +138,7 @@ void Increment1EA3D0(void *self, int *p)
     *p += 1;
 }
 
-void func_001EA3E0(UnkObj1EA3E0 *arg0, int arg1, int arg2)
+void SwapIndices1EA3E0(UnkObj1EA3E0 *arg0, int arg1, int arg2)
 {
     int *p = arg0->mField34;
     int a = p[arg2];
@@ -183,7 +183,7 @@ void func_001EA6A8(UnkObj1EA3E0 *arg0, int arg1)
     }
 }
 
-void func_001EADF0(UnkObj1EADF0 *arg0, int arg1, int arg2, f32 arg3)
+void SubtractScaledColumn1EADF0(UnkObj1EADF0 *arg0, int arg1, int arg2, f32 arg3)
 {
     int i = arg0->mField28 - 1;
     while (i >= 0)
@@ -212,7 +212,7 @@ void func_001EAFE0(UnkMat1EAFE0 *arg0)
 
 void func_0020B240(UnkObj20B240 *, int); // 0x0020B240
 
-void func_001EB2F0(u8 *arg0, int arg1)
+void Destroy1EB2F0(u8 *arg0, int arg1)
 {
     func_0020B240((UnkObj20B240 *)(arg0 + 0x20), 2);
     if (arg1 & 1)
@@ -308,7 +308,7 @@ void func_001E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2)
 }
 #endif
 
-void func_001E9A78(UnkObj1E9CF0 *arg0)
+void ClearMatrix1E9A78(UnkObj1E9CF0 *arg0)
 {
     for (int i = 0; i < arg0->mCols04; i++)
     {
@@ -329,7 +329,7 @@ void func_001E9BD0(UnkObj1E9CF0 *arg0, f32 *arg1, f32 *arg2)
 }
 
 extern "C" {
-void func_001EA3E0__FP12UnkObj1EA3E0ii(void *, int, int);
+void SwapIndices1EA3E0__FP12UnkObj1EA3E0ii(void *, int, int);
 int func_001E8B50(void *, int);
 }
 
@@ -343,7 +343,7 @@ void func_001EA2E0(void *arg0Void)
         if (arr[idx] < *(f32 *)arg0)
         {
             arr[idx] = 0.0f;
-            func_001EA3E0__FP12UnkObj1EA3E0ii(arg0, i, *(int *)(arg0 + 0x44) - 1);
+            SwapIndices1EA3E0__FP12UnkObj1EA3E0ii(arg0, i, *(int *)(arg0 + 0x44) - 1);
             (*(int *)(arg0 + 0x44))--;
             if (*(int *)(arg0 + 0x68) == 0)
             {
@@ -435,7 +435,7 @@ void func_001EB340(void *arg0Void)
 #endif
 
 #ifdef NON_MATCHING
-void func_001EAE50(void *arg0Void, int arg1, int arg2)
+void SwapMatrixColumns1EAE50(void *arg0Void, int arg1, int arg2)
 {
     char *arg0 = (char *)arg0Void;
     for (int i = 0; i < *(int *)(arg0 + 0x28); i++)
@@ -591,7 +591,7 @@ struct UnkMat1EAE50
     int mRows28;
 };
 #ifndef NON_MATCHING
-void func_001EAE50(void *arg0Void, int arg1, int arg2)
+void SwapMatrixColumns1EAE50(void *arg0Void, int arg1, int arg2)
 {
     UnkMat1EAE50 *arg0 = (UnkMat1EAE50 *)arg0Void;
     for (int i = 0; i < arg0->mRows28; i++)
@@ -625,12 +625,12 @@ void func_001E9C48(UnkObj1E9CF0 *arg0, int arg1)
     }
 }
 
-f32 func_001E9FE8(UnkObj1E9CF0 *arg0, int arg1, int arg2)
+f32 GetMatrixElem1E9FE8(UnkObj1E9CF0 *arg0, int arg1, int arg2)
 {
     return ((f32 *)((arg1 * 4) + (int)arg0->mMat0C))[arg0->mStride08 * arg2];
 }
 
-void func_001E9FC0(UnkObj1E9CF0 *arg0, int arg1, int arg2, f32 arg3)
+void SetMatrixElem1E9FC0(UnkObj1E9CF0 *arg0, int arg1, int arg2, f32 arg3)
 {
     ((f32 *)((arg1 * 4) + (int)arg0->mMat0C))[arg0->mCols04 * arg2] = arg3;
 }

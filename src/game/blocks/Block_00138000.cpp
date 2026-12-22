@@ -429,7 +429,7 @@ struct UnkObj139730
 };
 
 struct UnkObj1190B8;
-void func_001190B8(UnkObj1190B8 *, int);
+void Destroy1190B8(UnkObj1190B8 *, int);
 void MemFree1BD978(void *);
 void Release198F38(void *);
 extern "C" void __builtin_delete(void *);
@@ -441,7 +441,7 @@ void func_00139730(UnkObj139730 *arg0, int arg1)
         void *p = arg0->mArr1C[i].mField04;
         if (p != 0)
         {
-            func_001190B8((UnkObj1190B8 *)p, 3);
+            Destroy1190B8((UnkObj1190B8 *)p, 3);
             arg0->mArr1C[i].mField04 = 0;
         }
     }
@@ -490,8 +490,8 @@ void func_0013B300(UnkObj13B270 *arg0)
     func_00168338(arg0->mField4C);
 }
 
-extern "C" void Method194EC0__12UnkObj194EC0(int); // 0x00194EC0
-extern "C" void func_00141950__FPvi(int, int); // 0x00141950
+extern "C" void Destroy194EC0__12UnkObj194EC0(int); // 0x00194EC0
+extern "C" void DestroySoundEffect141950__FPvi(int, int); // 0x00141950
 extern "C" void func_00168270(int, int); // 0x00168270
 
 void func_00139FB8(void *arg0Void, int arg1)
@@ -501,26 +501,26 @@ void func_00139FB8(void *arg0Void, int arg1)
     {
         UnkObj1190B8 *p40 = *(UnkObj1190B8 **)(arg0 + 0x40);
         if (p40 != 0)
-            func_001190B8(p40, 3);
+            Destroy1190B8(p40, 3);
         void *p20 = *(void **)(arg0 + 0x20);
         if (p20 != 0)
             Release198F38(p20);
         for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x3C) + 0x3C) && (*(int **)(arg0 + 0x48))[i] != 0; i++)
         {
-            Method194EC0__12UnkObj194EC0((*(int **)(arg0 + 0x48))[i]);
+            Destroy194EC0__12UnkObj194EC0((*(int **)(arg0 + 0x48))[i]);
             (*(int **)(arg0 + 0x48))[i] = 0;
         }
         MemFree1BD978(*(void **)(arg0 + 0x48));
         int p4C = *(int *)(arg0 + 0x4C);
         if (p4C != 0) func_00168270(p4C, 3);
         int p50 = *(int *)(arg0 + 0x50);
-        if (p50 != 0) func_00141950__FPvi(p50, 3);
+        if (p50 != 0) DestroySoundEffect141950__FPvi(p50, 3);
         int p54 = *(int *)(arg0 + 0x54);
-        if (p54 != 0) func_00141950__FPvi(p54, 3);
+        if (p54 != 0) DestroySoundEffect141950__FPvi(p54, 3);
         int p58 = *(int *)(arg0 + 0x58);
-        if (p58 != 0) func_00141950__FPvi(p58, 3);
+        if (p58 != 0) DestroySoundEffect141950__FPvi(p58, 3);
         int p5C = *(int *)(arg0 + 0x5C);
-        if (p5C != 0) func_00141950__FPvi(p5C, 3);
+        if (p5C != 0) DestroySoundEffect141950__FPvi(p5C, 3);
     }
     if (arg1 & 1)
         delete arg0;
@@ -532,7 +532,7 @@ void func_00126540(int, int, int);                 // 0x00126540
 int Action182F88(int);                             // 0x001264F0
 UnkObj1190B8 *func_00118478(void *, int, int, int); // 0x00118478
 s8 GetGoalDone155070(int, int);                    // 0x00155070
-s8 func_001553C0();                                // 0x001553C0
+s8 GetLevelFlag1553C0();                                // 0x001553C0
 void *FindFont1264A8(const char *);                // 0x001264A8
 int *CreateTextObj198E48(void *, const char *, f32, f32, f32); // 0x00198E48
 
@@ -578,7 +578,7 @@ void *func_00138B30(char *arg0, int arg1)
             {
                 if (obj != 0)
                 {
-                    do { func_001190B8(obj, 3); } while (0);
+                    do { Destroy1190B8(obj, 3); } while (0);
                 }
                 (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = 0;
                 (*(Entry138B30 **)(arg0 + 0x1C))[i].mPtr00 = 0;
@@ -598,7 +598,7 @@ void *func_00138B30(char *arg0, int arg1)
     }
     arg0[0xF] = GetGoalDone155070(4, gGameCtx262250->mField14);
     arg0[0x10] = GetGoalDone155070(4, gGameCtx262250->mField14);
-    arg0[0x11] = func_001553C0();
+    arg0[0x11] = GetLevelFlag1553C0();
     arg0[0x12] = 0;
     int *txt = CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
     *(int **)(arg0 + 0x20) = txt;
@@ -657,7 +657,7 @@ int func_00139910(u8 *arg0)
     }
     if (arg0[0xF] != GetGoalDone155070(4, gGameCtx262250->mField14) ||
         arg0[0x10] != GetGoalDone155070(4, gGameCtx262250->mField14) ||
-        arg0[0x11] != func_001553C0())
+        arg0[0x11] != GetLevelFlag1553C0())
     {
         s4 = 1;
     }

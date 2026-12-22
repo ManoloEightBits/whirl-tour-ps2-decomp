@@ -197,10 +197,10 @@ struct UnkObj1BDCE8
     f32 mField0;        // 0x0
     f32 mField4;        // 0x4
 
-    f32 Method1BDCE8(); // 0x001BDCE8
+    f32 JoinWholeAndFraction1BDCE8(); // 0x001BDCE8
 };
 
-f32 UnkObj1BDCE8::Method1BDCE8()
+f32 UnkObj1BDCE8::JoinWholeAndFraction1BDCE8()
 {
     return mField0 + mField4;
 }
@@ -282,10 +282,10 @@ struct UnkObj1BF4E8
     int mField4;         // 0x4
     int mField8;         // 0x8
 
-    void Method1BF4E8(); // 0x001BF4E8
+    void SwapHeaderBytes1BF4E8(); // 0x001BF4E8
 };
 
-void UnkObj1BF4E8::Method1BF4E8()
+void UnkObj1BF4E8::SwapHeaderBytes1BF4E8()
 {
     mField0 = ByteSwap32_1C13A8(mField0);
     mField8 = ByteSwap32_1C13A8(mField8);
@@ -405,7 +405,7 @@ void func_001BCF08(int *arg0, int arg1)
     *arg0 = arg1;
 }
 
-void func_001BD998(int arg0)
+void SetHeapSize1BD998(int arg0)
 {
     data_0027B6C4 = arg0;
 }
@@ -438,7 +438,7 @@ void ListHolderDestroy1BD0C0(int);           // 0x001BD0C0
 void ListInit1BD228(void *);        // 0x001BD228
 void *func_001BE268(int, int *);   // 0x001BE268
 int func_001BFEE0(int);            // 0x001BFEE0
-int func_001C00F8(int, void *, int); // 0x001C00F8
+int ReadFileFlushed1C00F8(int, void *, int); // 0x001C00F8
 extern int data_0027B6C0;
 
 // For entries 1..256 of a byte table: bit 0 is copied to bit 1, and bit 2 is set when bit 0 is set and
@@ -497,7 +497,7 @@ int func_001BF0C0(int arg0, int arg1)
         void *data = func_001BE268(arg0, &size);
         if (data != 0)
         {
-            func_001C00F8(obj, data, size);
+            ReadFileFlushed1C00F8(obj, data, size);
             MemFree1BD978(data);
         }
         FileClose1BFFA0(obj);
@@ -529,7 +529,7 @@ struct UnkHdr1BE460
 };
 
 int func_001BFEE0(int);              // 0x001BFEE0
-int func_001C00F8(int, void *, int); // 0x001C00F8
+int ReadFileFlushed1C00F8(int, void *, int); // 0x001C00F8
 void FileClose1BFFA0(int);             // 0x001BFFA0
 
 int func_001BE460(int arg0, int arg1)
@@ -566,7 +566,7 @@ int func_001BE460(int arg0, int arg1)
                     p += 3;
                 } while (count != 0);
             }
-            func_001C00F8(obj, hdr, size);
+            ReadFileFlushed1C00F8(obj, hdr, size);
             MemFree1BD978(hdr);
         }
         FileClose1BFFA0(obj);
@@ -737,7 +737,7 @@ struct UnkNode1BD3F0
     UnkNode1BD3F0 *mField04; // 0x04
 };
 
-UnkNode1BD3F0 *func_001BD3F0(UnkNode1BD3F0 *arg0)
+UnkNode1BD3F0 *FindListEnd1BD3F0(UnkNode1BD3F0 *arg0)
 {
     if (arg0->mField04 != 0)
     {
@@ -763,7 +763,7 @@ void ListInsertBefore1BD388(ListNode1BD388 *arg0, ListNode1BD388 *arg1)
     arg1->mNext00 = arg0;
 }
 
-void func_001BD3A8(ListNode1BD388 **arg0, ListNode1BD388 *arg1)
+void PushFrontNode1BD3A8(ListNode1BD388 **arg0, ListNode1BD388 *arg1)
 {
     (*arg0)->mPrev04 = arg1;
     arg1->mNext00 = *arg0;
@@ -846,7 +846,7 @@ int func_001BDA88(UnkObj1BDA88 *arg0, void *arg1)
     return ret;
 }
 
-void func_001BDE60(UnkObj1BDCF8 *arg0, f32 arg1)
+void SplitWholeAndFraction1BDE60(UnkObj1BDCF8 *arg0, f32 arg1)
 {
     arg0->mField00 = 0.0f;
     arg0->mField04 = arg1;
@@ -1135,7 +1135,7 @@ struct UnkObj1BFB00
     int mField18; // 0x18
 };
 
-void func_001BFB00(int arg0)
+void CloseFileRequest1BFB00(int arg0)
 {
     UnkObj1BFB00 *obj = (UnkObj1BFB00 *)arg0;
     if (data_0027B6D8 == 0)
@@ -1236,7 +1236,7 @@ void func_001BCB80(Obj1BCB80 *arg0, unsigned arg1)
         } while (n != 0);
     }
 }
-void func_001BBDA0(char *arg0)
+void SlashesToBackslashes1BBDA0(char *arg0)
 {
     while (*arg0 != 0) {
         if (*arg0 == 0x2F)
@@ -1245,7 +1245,7 @@ void func_001BBDA0(char *arg0)
     }
 }
 
-void func_001BD360(void *); // 0x001BD360
+void UnlinkNode1BD360(void *); // 0x001BD360
 void func_001BCFD0(int, void *);
 extern int data_0027B6B8;
 struct Obj1BCCA0
@@ -1257,7 +1257,7 @@ void func_001BCCA0(Obj1BCCA0 *arg0)
 {
     if (arg0->mField10 != 0)
     {
-        func_001BD360(arg0);
+        UnlinkNode1BD360(arg0);
         arg0->mField10 = 0;
     }
     func_001BCFD0(data_0027B6B8, arg0);
@@ -1279,7 +1279,7 @@ struct UnkNode1BD360
     UnkNode1BD360 *mNext;
     UnkNode1BD360 **mPrev;
 };
-void func_001BD360(void *arg0)
+void UnlinkNode1BD360(void *arg0)
 {
     UnkNode1BD360 *n = (UnkNode1BD360 *)arg0;
     UnkNode1BD360 **prev = n->mPrev;
@@ -2188,7 +2188,7 @@ struct UnkNode1BCCE8
 void func_001BCCE8(UnkNode1BCCE8 *arg0, void *arg1Void)
 {
     char *arg1 = (char *)arg1Void;
-    func_001BD360(arg0);
+    UnlinkNode1BD360(arg0);
     arg0->self = 0;
     UnkNode1BCCE8 *a0 = *(UnkNode1BCCE8 **)(arg1 + 0x2C);
     UnkNode1BCCE8 *v1 = a0->next;

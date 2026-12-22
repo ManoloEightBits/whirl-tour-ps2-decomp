@@ -474,7 +474,7 @@ void UnkFC320::Set1FD320(int a, int b)
     mField3C = b;
 }
 
-void func_001FD330(UnkObj1FD330 *arg0, int arg1)
+void Destroy1FD330(UnkObj1FD330 *arg0, int arg1)
 {
     if (arg0->mPtr30 != 0)
     {
@@ -511,7 +511,7 @@ void func_001FD388(UnkObj1FD388 *arg0)
 }
 #endif
 
-void func_001FD4A8(UnkObj1FD4A8 *arg0, int arg1)
+void PushBack1FD4A8(UnkObj1FD4A8 *arg0, int arg1)
 {
     UnkVec20D0B0 *v = &arg0->mVecC;
     if (v->mCount >= v->mCap)
@@ -522,7 +522,7 @@ void func_001FD4A8(UnkObj1FD4A8 *arg0, int arg1)
     v->mCount = v->mCount + 1;
 }
 
-void func_001FD5F8(UnkObj1FD5F8 *arg0, int arg1)
+void PushBack1FD5F8(UnkObj1FD5F8 *arg0, int arg1)
 {
     UnkVec20D0B0 *v = &arg0->mVec4;
     if (v->mCount >= v->mCap)
@@ -560,7 +560,7 @@ static inline void FreeVec1FD7A8(UnkVec1FD7A8 *v, void *inlineBuf)
     v->mCount02 = 0;
 }
 
-void func_001FD7A8(UnkObj1FD7A8 *arg0, int flags)
+void Destroy1FD7A8(UnkObj1FD7A8 *arg0, int flags)
 {
     FreeVec1FD7A8(&arg0->mVec0C, arg0->mInline14);
     FreeVec1FD7A8(&arg0->mVec04, &arg0->mVec0C);
@@ -704,7 +704,7 @@ void **func_001FE6C8(void **arg0)
     return arg0;
 }
 
-UnkVec1FE8F8 *func_001FE8F8(UnkVec1FE8F8 *arg0)
+UnkVec1FE8F8 *InitInlineVec1FE8F8(UnkVec1FE8F8 *arg0)
 {
     arg0->mCap = 0x10;
     arg0->mPtr = arg0->mInline;
@@ -712,7 +712,7 @@ UnkVec1FE8F8 *func_001FE8F8(UnkVec1FE8F8 *arg0)
     return arg0;
 }
 
-UnkVec1FE8F8 *func_001FE918(UnkVec1FE8F8 *arg0)
+UnkVec1FE8F8 *InitInlineVec1FE918(UnkVec1FE8F8 *arg0)
 {
     arg0->mCap = 0x100;
     arg0->mPtr = arg0->mInline;
@@ -730,7 +730,7 @@ void func_001FE9B8(UnkObj1FDA48 *arg0, int arg1)
 
 int UnkObj1FE830::GetField4() { return mField4; }
 
-void func_001FEA10(void **arg0, int arg1)
+void Destroy1FEA10(void **arg0, int arg1)
 {
     if (*arg0 != 0)
     {
@@ -751,7 +751,7 @@ void func_001FEA68(void **arg0, int arg1)
     *arg0 = func_0020CD70(arg1);
 }
 
-void func_001FEB50(void **arg0, int arg1)
+void Destroy1FEB50(void **arg0, int arg1)
 {
     if (*arg0 != 0)
     {
@@ -881,7 +881,7 @@ struct UnkObj1FD510
     SmallVec1FD510 mVec0C;
 };
 
-void func_001FD660(UnkObj1FD660 *arg0, int arg1)
+void RemoveElemIfPresent1FD660(UnkObj1FD660 *arg0, int arg1)
 {
     if (arg0->mVec04.IndexOf(arg1) != -1)
     {
@@ -889,7 +889,7 @@ void func_001FD660(UnkObj1FD660 *arg0, int arg1)
     }
 }
 
-void func_001FD510(UnkObj1FD510 *arg0, int arg1)
+void RemoveElemIfPresent1FD510(UnkObj1FD510 *arg0, int arg1)
 {
     if (arg0->mVec0C.IndexOf(arg1) != -1)
     {
@@ -1098,21 +1098,21 @@ void *func_001FD768(char *arg0)
 }
 
 extern char _vt$19IVP_Anomaly_Manager[];
-void *func_001FCED0(void *arg0, int arg1)
+void *InitAnomalyManager1FCED0(void *arg0, int arg1)
 {
     *(int *)arg0 = arg1;
     *(void **)((char *)arg0 + 4) = _vt$19IVP_Anomaly_Manager;
     return arg0;
 }
 extern char _vt$20IVP_Material_Manager[];
-void *func_001FE318(void *arg0, int arg1)
+void *InitMaterialManager1FE318(void *arg0, int arg1)
 {
     *(int *)arg0 = arg1;
     *(void **)((char *)arg0 + 4) = _vt$20IVP_Material_Manager;
     return arg0;
 }
 extern char _vt$26IVP_SurfaceManager_Polygon[];
-void *func_001FEEB8(void *arg0, int arg1)
+void *InitSurfaceManagerPolygon1FEEB8(void *arg0, int arg1)
 {
     *(int *)((char *)arg0 + 4) = arg1;
     *(void **)arg0 = _vt$26IVP_SurfaceManager_Polygon;

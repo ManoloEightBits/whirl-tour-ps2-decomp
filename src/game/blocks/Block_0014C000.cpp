@@ -429,7 +429,7 @@ void func_0014E830(UnkObj14E830 *arg0)
     MemFree1BD978(arg0);
 }
 
-int func_0014E6D8(UnkObj14E830 **arg0, UnkObj14E830 **arg1)
+int CompareByPhysics14E6D8(UnkObj14E830 **arg0, UnkObj14E830 **arg1)
 {
     int a = (int)(*arg0)->mPhysics18;
     int b = (int)(*arg1)->mPhysics18;
@@ -446,7 +446,7 @@ struct UnkObj14EAF8
     int mFieldE4; // 0xE4
 };
 
-void func_0014EAF8(UnkObj14EAF8 *arg0, int arg1)
+void PushEntry14EAF8(UnkObj14EAF8 *arg0, int arg1)
 {
     int sp0 = arg1;
     ArrayPushBack1BB250(arg0->mFieldE4, &sp0);
@@ -1663,14 +1663,14 @@ void func_0014C2D8(UnkArg14C2D8 *arg0, UnkSub14C2D8 *arg1)
 
 struct UnkObj1BB3E0
 {
-    void Method1BB3E0(int); // 0x001BB3E0
+    void SortArray1BB3E0(int); // 0x001BB3E0
 };
 
 #ifdef NON_MATCHING
-// 83/88 diffs: Method1BB3E0 & Vec3f normalize loop
+// 83/88 diffs: SortArray1BB3E0 & Vec3f normalize loop
 void func_0014D2E0(char *arg0)
 {
-    (*(UnkObj1BB3E0 **)(arg0 + 0xAC))->Method1BB3E0((int)func_0014E6D8);
+    (*(UnkObj1BB3E0 **)(arg0 + 0xAC))->SortArray1BB3E0((int)CompareByPhysics14E6D8);
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(void **)(arg0 + 0xAC)); i++)
     {
         char *s1 = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xAC), i);

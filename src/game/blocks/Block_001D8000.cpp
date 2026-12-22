@@ -239,7 +239,7 @@ struct UnkObj1D8438
     UnkVec1D8438 *mSub58;
 };
 
-UnkVec1D8238 *func_001D8238(UnkVec1D8238 *arg0)
+UnkVec1D8238 *InitInlineVec1D8238(UnkVec1D8238 *arg0)
 {
     arg0->mCap = 1;
     arg0->mPtr = arg0->mInline;
@@ -291,7 +291,7 @@ int func_001D82F0(int *arg0)
     return *arg0 & 3;
 }
 
-void func_001D8300(int arg0, UnkVec *arg1)
+void PushBackTo1D8300(int arg0, UnkVec *arg1)
 {
     if (arg1->mCount >= arg1->mCap)
         GrowPtrVec20D0B0(arg1);
@@ -470,7 +470,7 @@ int func_001DBD40(int arg0)
     return arg0 + 0xC0;
 }
 
-UnkVec1D8238 *func_001DBD48(UnkVec1D8238 *arg0)
+UnkVec1D8238 *InitInlineVec1DBD48(UnkVec1D8238 *arg0)
 {
     arg0->mCap = 0x80;
     arg0->mPtr = arg0->mInline;
@@ -478,7 +478,7 @@ UnkVec1D8238 *func_001DBD48(UnkVec1D8238 *arg0)
     return arg0;
 }
 
-UnkVec1D8238 *func_001DBD68(UnkVec1D8238 *arg0)
+UnkVec1D8238 *InitInlineVec1DBD68(UnkVec1D8238 *arg0)
 {
     arg0->mCap = 0x80;
     arg0->mPtr = arg0->mInline;
@@ -616,8 +616,8 @@ extern "C" void *memset(void *, int, u32);
 void *__builtin_new(u32);
 extern "C" {
 void *func_001F9E20(void *);
-void func_001F9E80__FP12UnkObj1F9E80i(void *, void *);
-void func_001FA248__FP12UnkObj1FA248i(void *, int);
+void PushBack1F9E80__FP12UnkObj1F9E80i(void *, void *);
+void PushBack1FA248__FP12UnkObj1FA248i(void *, int);
 }
 
 #ifdef NON_MATCHING
@@ -638,9 +638,9 @@ void func_001D9C18(void *arg0Void, void *arg1Void)
     *(int **)(arg0 + 0xC) = p14;
     int *v0 = (int *)func_001F9E20(__builtin_new(0x24));
     *(int **)(arg0 + 0x16C) = v0;
-    do { func_001F9E80__FP12UnkObj1F9E80i(v0, arg0); } while (0);
+    do { PushBack1F9E80__FP12UnkObj1F9E80i(v0, arg0); } while (0);
     *(*(int **)(arg0 + 0x16C)) = 8;
-    func_001FA248__FP12UnkObj1FA248i(arg0, *p14);
+    PushBack1FA248__FP12UnkObj1FA248i(arg0, *p14);
     *(int *)(arg0 + 0x70) = 8;
 }
 #endif
@@ -847,7 +847,7 @@ void func_001D9968(char *arg0, int arg1)
 #endif
 
 struct VHashStore20DD48;
-void func_0020DD48(VHashStore20DD48 *, int); // 0x0020DD48
+void InitHashStore20DD48(VHashStore20DD48 *, int); // 0x0020DD48
 void func_0020DF10(void *, void *, void *, int); // 0x0020DF10
 extern "C" void *__builtin_new(u32);
 
@@ -870,7 +870,7 @@ void func_001DA150(int arg0Int, void *arg1)
         if (arg0->mField68 == 0)
         {
             VHashStore20DD48 *s = (VHashStore20DD48 *)__builtin_new(0x14);
-            func_0020DD48(s, 2);
+            InitHashStore20DD48(s, 2);
             arg0->mField68 = s;
         }
         func_0020DF10(arg0->mField68, *(void **)((char *)arg1 + 8), arg1, 1);
@@ -973,7 +973,7 @@ struct UnkObj1DBBB0
     u16 mTimer124;
 };
 
-int func_001DBBB0(UnkObj1DBBB0 *arg0)
+int TickTimer1DBBB0(UnkObj1DBBB0 *arg0)
 {
     arg0->mTimer124--;
     if ((s16)arg0->mTimer124 == 0)
@@ -1464,13 +1464,13 @@ void func_001D88F0(const char *arg0, const char *arg1, const void *arg2, const v
 extern "C" void func_001F5310__Fi(void *);
 extern "C" void func_001DBE08__FPf(void *);
 extern "C" void *memset(void *, int, unsigned int);
-extern "C" void *func_001FE318__FPvi(void *, int);
+extern "C" void *InitMaterialManager1FE318__FPvi(void *, int);
 extern "C" void *InitActiveValueManager202198__FP12UnkObj202198i(void *, int);
-extern "C" void *func_001C6520__FPvi(void *, int);
-extern "C" void *func_001FCED0__FPvi(void *, int);
+extern "C" void *InitCollGroupIdentFilter1C6520__FPvi(void *, int);
+extern "C" void *InitAnomalyManager1FCED0__FPvi(void *, int);
 extern "C" void *func_001FCE20__FP12UnkObj1FCE20i(void *, int);
 extern "C" void *InitZeroed211950__FPPv(void *);
-extern "C" void func_001DBE20__FP12UnkObj1DBE20f(void *, f32);
+extern "C" void SetValueAndInverse1DBE20__FP12UnkObj1DBE20f(void *, f32);
 extern "C" void *func_001F7400__FP12UnkObj1F7400i(void *, void *);
 extern "C" void *func_001FA300__FPci(void *, void *);
 extern "C" void *func_001FC338__FPc(void *);
@@ -1489,7 +1489,7 @@ extern "C" void func_001CED08__Fv();
 extern "C" char *CopyString20CD70__FPCc(const char *);
 extern "C" void *func_001FEAB8__FPv(void *);
 extern "C" void func_001FEA68__FPPvi(void *, const char *);
-extern "C" void func_001FEB50__FPPvi(void *, int);
+extern "C" void Destroy1FEB50__FPPvi(void *, int);
 extern "C" void MatSetIdentity2090B0__FPv(void *);
 extern "C" void *CreateBall1DC7A0__FP12UnkObj1DC7A0iiii(void *, void *, void *, int, void *);
 extern char data_002AB900[]; // vtable of IVP_Standard_Gravity_Controller
@@ -1628,13 +1628,13 @@ Env1DA410::Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, i
     mSub88.mField00 = 0.3f;
     mSub34.mOwner00 = (int)this;
     if ((mField9C = arg2->mField0C) == 0)
-        mField9C = func_001FE318__FPvi(__builtin_new(8), 1);
+        mField9C = InitMaterialManager1FE318__FPvi(__builtin_new(8), 1);
     if ((mField98 = arg2->mField28) == 0)
         mField98 = InitActiveValueManager202198__FP12UnkObj202198i(__builtin_new(0x28), 1);
     if ((mField18 = arg2->mField10) == 0)
-        mField18 = func_001C6520__FPvi(__builtin_new(8), 1);
+        mField18 = InitCollGroupIdentFilter1C6520__FPvi(__builtin_new(8), 1);
     if ((mField20 = arg2->mField1C) == 0)
-        mField20 = func_001FCED0__FPvi(__builtin_new(8), 1);
+        mField20 = InitAnomalyManager1FCED0__FPvi(__builtin_new(8), 1);
     if ((mField24 = arg2->mField20) == 0)
         mField24 = func_001FCE20__FP12UnkObj1FCE20i(__builtin_new(0x14), 1);
     if (arg2->mField24 == 0)
@@ -1657,7 +1657,7 @@ Env1DA410::Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, i
     void **back = (void **)__builtin_new(4);
     *back = this;
     mField90 = back;
-    func_001DBE20__FP12UnkObj1DBE20f(this, 1.0f / 66.0f);
+    SetValueAndInverse1DBE20__FP12UnkObj1DBE20f(this, 1.0f / 66.0f);
     mField0C = func_001F7400__FP12UnkObj1F7400i(__builtin_new(0x18), this);
     mField08 = func_001FA300__FPci(__builtin_new(0x1A8), this);
     mField04 = func_001FC338__FPc(__builtin_new(0x1C));
@@ -1715,6 +1715,6 @@ Env1DA410::Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, i
     VuVec quat;
     VuSetZero(&quat);
     mStatic30 = CreateBall1DC7A0__FP12UnkObj1DC7A0iiii(this, &ball, &tpl, 0, &quat);
-    func_001FEB50__FPPvi(&tpl, 2);
+    Destroy1FEB50__FPPvi(&tpl, 2);
     mField150 = 123456;
 }

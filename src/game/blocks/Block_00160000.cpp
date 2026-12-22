@@ -10,8 +10,8 @@ struct UnkObj1618D0
 
     void SetField2C(f32 v);      // 0x001618C8
     int GetField1C();            // 0x001618D0
-    void Method1618D8(int arg1); // 0x001618D8
-    void Method1618E8(int arg1); // 0x001618E8
+    void SetFlags1618D8(int arg1); // 0x001618D8
+    void ClearFlags1618E8(int arg1); // 0x001618E8
 };
 
 struct EnvObj;
@@ -377,7 +377,7 @@ void func_00160308(UnkObj161708 *arg0)
 }
 
 // The ray test of func_00160308 as a function of its own.
-f32 func_00161758(UnkObj161708 *arg0, Vec3f *normal, Vec3f *dir, const Vec3f *start, f32 dy, f32 length)
+f32 CastRayAlong161758(UnkObj161708 *arg0, Vec3f *normal, Vec3f *dir, const Vec3f *start, f32 dy, f32 length)
 {
     return CastRay(arg0, normal, dir, start, dy, length);
 }
@@ -392,12 +392,12 @@ int UnkObj1618D0::GetField1C()
     return mField1C;
 }
 
-void UnkObj1618D0::Method1618D8(int arg1)
+void UnkObj1618D0::SetFlags1618D8(int arg1)
 {
     mField1C |= arg1;
 }
 
-void UnkObj1618D0::Method1618E8(int arg1)
+void UnkObj1618D0::ClearFlags1618E8(int arg1)
 {
     mField1C &= ~arg1;
 }

@@ -800,7 +800,7 @@ void func_0015F158(char *arg0)
 
 struct IP_RotCtrl
 {
-    void func_00118300(void *); // 0x00118300
+    void SetQuatFromMatrix118300(void *); // 0x00118300
 };
 
 #ifdef NON_MATCHING
@@ -859,7 +859,7 @@ void func_0015D618(char *arg0, f32 fparg0)
     *(f32 *)(arg0 + 0xE0) += k * a1->x;
     *(f32 *)(arg0 + 0xE4) += k * a1->y;
     *(f32 *)(arg0 + 0xE8) += k * a1->z;
-    (*(IP_RotCtrl **)(arg0 + 0x1E8))->func_00118300(arg0 + 0xB0);
+    (*(IP_RotCtrl **)(arg0 + 0x1E8))->SetQuatFromMatrix118300(arg0 + 0xB0);
 }
 #endif
 

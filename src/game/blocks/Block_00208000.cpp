@@ -1212,7 +1212,7 @@ void func_00209BC0(f32 *arg0, const void *arg1)
 }
 #endif
 
-void func_00209800(const VuVec *arg0, const void *arg1, char *arg2)
+void MulMatrixRows209800(const VuVec *arg0, const void *arg1, char *arg2)
 {
     VuVec m[3];
     for (int i = 0; i < 3; i++)

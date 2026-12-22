@@ -10,7 +10,7 @@ void FlushCache(int);          // 0x00239BE0
 int sceLseek(int, int, int); // 0x0023CE78
 int func_0023D320(int, void *, int); // 0x0023D320
 
-int func_001C00F8(int arg0, void *arg1, int arg2)
+int ReadFileFlushed1C00F8(int arg0, void *arg1, int arg2)
 {
     int result;
 
@@ -20,7 +20,7 @@ int func_001C00F8(int arg0, void *arg1, int arg2)
     return result;
 }
 
-int func_001C02A0(int arg0, int arg1, int arg2)
+int SeekFileFlushed1C02A0(int arg0, int arg1, int arg2)
 {
     int result;
 
@@ -512,7 +512,7 @@ struct Obj1C10A0
     unsigned mField04;
     unsigned mField08;
 };
-void func_001C10A0(Obj1C10A0 *arg0, int arg1)
+void AdvancePosition1C10A0(Obj1C10A0 *arg0, int arg1)
 {
     unsigned a = arg0->mField04;
     unsigned b = arg0->mField08 + arg1;
@@ -858,7 +858,7 @@ char *func_001C0158(int arg0, char *arg1, int arg2)
         } while (!done && !eof);
         if (!eof)
         {
-            func_001C02A0(arg0, pos + i, 0);
+            SeekFileFlushed1C02A0(arg0, pos + i, 0);
         }
         arg1[i] = 0;
         if (done)
@@ -1246,7 +1246,7 @@ void func_001C1510(u32 *arg0, int arg1)
 
 extern "C" int strncmp(const char *, const char *, unsigned int);
 
-int func_001C1158(const char *arg0, const char *arg1)
+int MatchesPrefix1C1158(const char *arg0, const char *arg1)
 {
     if (strlen(arg0) == 0)
         return 1;

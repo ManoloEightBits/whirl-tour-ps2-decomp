@@ -199,7 +199,7 @@ struct UnkObj1F7540
     char mInline0C;     // 0x0C
 };
 
-void func_001F7540(UnkObj1F7540 *arg0, int arg1)
+void Destroy1F7540(UnkObj1F7540 *arg0, int arg1)
 {
     UnkSub1F7540 *sub = &arg0->mSub04;
     if (sub->mPtr04 != &arg0->mInline0C)
@@ -214,7 +214,7 @@ void func_001F7540(UnkObj1F7540 *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-void func_001F74D0(UnkObj1F7540 *arg0, int arg1)
+void Destroy1F74D0(UnkObj1F7540 *arg0, int arg1)
 {
     UnkSub1F7540 *sub = &arg0->mSub04;
     if (sub->mPtr04 != &arg0->mInline0C)
@@ -260,7 +260,7 @@ struct UnkObj1F4110
     UnkNode1F4110 *mHead1C; // 0x1C
 };
 
-void func_001F4110(UnkObj1F4110 *arg0, UnkNode1F4110 *arg1)
+void UnlinkNode1F4110(UnkObj1F4110 *arg0, UnkNode1F4110 *arg1)
 {
     if (arg1->mPrev08 == 0)
         arg0->mHead1C = arg1->mNext04;
@@ -443,7 +443,7 @@ void **func_001F73C0(void **arg0)
 
 extern "C" int printf(const char *fmt, ...);
 
-void func_001F5260(UnkObj1F52D0 *arg0)
+void PrintStatistics1F5260(UnkObj1F52D0 *arg0)
 {
     printf("nr_impacts %d  hard_resc %d  resc_after %d  delayed %d  sys_strt %d sys_imps %d unmov %d  coll_check %d  mindists %d  gen_mindists %d ov %d\n",
            arg0->mField18, arg0->mField20, arg0->mField24, arg0->mField28, arg0->mField14, arg0->mField1C, arg0->mField30, arg0->mField2C, arg0->mField38, arg0->mField3C, arg0->mField48);
@@ -519,7 +519,7 @@ static inline UnkObj1F7540 *Lookup1F5378(int tbl, int key)
     tmp.mSub04.mField02 = 0;
     tmp.mSub04.mPtr04 = 0;
     UnkObj1F7540 *res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
-    func_001F74D0(&tmp, 2);
+    Destroy1F74D0(&tmp, 2);
     return res;
 }
 
@@ -535,7 +535,7 @@ void func_001F5378(UnkObj1F5378A *arg0, UnkObj1F5378B *arg1)
     sub->mPtr04 = 0;
     tmp.mField00 = key;
     UnkObj1F7540 *entry = (UnkObj1F7540 *)func_0020DB00(arg0->mField08, &tmp, HashKeyCRC32_224B88(arg0->mField08, key));
-    do { func_001F74D0(&tmp, 2); } while (0);
+    do { Destroy1F74D0(&tmp, 2); } while (0);
     if (entry != 0)
     {
         for (int i = (u16)entry->mSub04.mField02 - 1; i >= 0; i--)
@@ -549,7 +549,7 @@ void func_001F5378(UnkObj1F5378A *arg0, UnkObj1F5378B *arg1)
                 sub->mPtr04 = 0;
                 tmp.mField00 = key;
                 UnkObj1F7540 *entry2 = (UnkObj1F7540 *)func_0020DB00(arg0->mField08, &tmp, HashKeyCRC32_224B88(arg0->mField08, key));
-                func_001F74D0(&tmp, 2);
+                Destroy1F74D0(&tmp, 2);
                 if (entry2 == 0)
                     break;
             }
@@ -613,7 +613,7 @@ void IVP_Cluster_Slot1_001F4038(char *arg0, int arg1)
     UnkObj1F4110 *pC = *(UnkObj1F4110 **)(arg0 + 0xC);
     *(void **)(arg0 + 0x18) = data_002AB5D8;
     if (pC != 0)
-        func_001F4110(pC, (UnkNode1F4110 *)arg0);
+        UnlinkNode1F4110(pC, (UnkNode1F4110 *)arg0);
     void *p10 = *(void **)(arg0 + 0x10);
     if (p10 != 0)
     {
@@ -627,8 +627,8 @@ void IVP_Cluster_Slot1_001F4038(char *arg0, int arg1)
 
 struct UnkVec;
 struct UnkObjV34;
-void func_001E1C40(UnkVec *, int);
-void func_001E1D40(UnkObjV34 *, int);
+void PushBack1E1C40(UnkVec *, int);
+void PushBack1E1D40(UnkObjV34 *, int);
 void *func_001E1E40(int, int, int);
 void *func_001E2328(void *);
 
@@ -642,16 +642,16 @@ void func_001F7990(int arg0, char *arg1)
         v = (char *)func_001E2328(__builtin_new(0x40));
         *(int *)(v + 0x30) = s2;
         *(int *)(v + 0x34) = s3;
-        func_001E1D40((UnkObjV34 *)arg0, (int)v);
+        PushBack1E1D40((UnkObjV34 *)arg0, (int)v);
     }
-    func_001E1C40((UnkVec *)v, (int)arg1);
+    PushBack1E1C40((UnkVec *)v, (int)arg1);
 }
 
 struct UnkObj1E1700 { int GetField2b(); };
 struct Obj1E1DA8;
 struct UnkObj1E22C0;
-void func_001E1CA8(int *, char *);
-void func_001E1DA8(Obj1E1DA8 *, int);
+void RemoveElem1E1CA8(int *, char *);
+void RemoveElem1E1DA8(Obj1E1DA8 *, int);
 void func_001E22C0(UnkObj1E22C0 *, int);
 
 int func_001F78C8(int arg0, char *arg1)
@@ -659,10 +659,10 @@ int func_001F78C8(int arg0, char *arg1)
     int *v0 = (int *)func_001E1E40(arg0, *(int *)(*(char **)(arg1 + 0x10) + 0x9C), *(int *)(*(char **)(arg1 + 0x24) + 0x9C));
     if (v0 == 0)
         *v0 = 0;
-    func_001E1CA8(v0, arg1);
+    RemoveElem1E1CA8(v0, arg1);
     if (((UnkObj1E1700 *)v0)->GetField2b() == 0)
     {
-        func_001E1DA8((Obj1E1DA8 *)arg0, (int)v0);
+        RemoveElem1E1DA8((Obj1E1DA8 *)arg0, (int)v0);
         if (v0 != 0)
             func_001E22C0((UnkObj1E22C0 *)v0, 3);
         return 1;
@@ -942,8 +942,8 @@ int *func_001F72A0(int *arg0, int arg1)
 int HashKeyCRC32_214658(int, int);
 extern "C" void *func_0020DB00__Fiii(int, void *, int);
 extern "C" void func_0020D328__Fiii(int, void *, int);
-extern "C" void func_001F74D0__FP12UnkObj1F7540i(void *, int);
-extern "C" void func_001F7540__FP12UnkObj1F7540i(void *, int);
+extern "C" void Destroy1F74D0__FP12UnkObj1F7540i(void *, int);
+extern "C" void Destroy1F7540__FP12UnkObj1F7540i(void *, int);
 extern "C" void __builtin_delete(void *);
 
 struct UnkTmp1F6610
@@ -1022,7 +1022,7 @@ void IVP_Controller_Dtor_001F7110(void **arg0, int arg1)
 
 extern u32 data_0027B890[];
 
-int func_001F44F0(int arg0, int arg1)
+int HashIntKey1F44F0(int arg0, int arg1)
 {
     unsigned char *p = (unsigned char *)&arg1;
     u32 crc = 0xFFFFFFFFU;
@@ -1048,7 +1048,7 @@ struct UnkBits1F7B18
 };
 
 void GrowPtrVec20D0B0(void *); // 0x0020D0B0
-extern "C" void func_001FA248(void *, int); // 0x001FA248
+extern "C" void PushBack1FA248(void *, int); // 0x001FA248
 
 #ifdef NON_MATCHING
 // 0x001F7B18: 36/37 diffs — ld + dsll 28 + dsra32 0 bitfield extraction.
@@ -1091,9 +1091,9 @@ void func_001F6BE0(void *arg0, int arg1Int)
             GrowPtrVec20D0B0(v2);
         v2->elems[v2->len] = arg1;
         v2->len++;
-        func_001FA248(arg1, (int)((char *)arg0 + 8));
-        func_001FA248(arg1, (int)arg0);
-        func_001FA248(arg1, (int)((char *)arg0 + 0x10));
+        PushBack1FA248(arg1, (int)((char *)arg0 + 8));
+        PushBack1FA248(arg1, (int)arg0);
+        PushBack1FA248(arg1, (int)((char *)arg0 + 0x10));
     }
     *(u16 *)((char *)arg0 + 0x3C) = *(u16 *)((char *)arg0 + 0x3C) + 1;
 }
@@ -1113,7 +1113,7 @@ struct UnkList1F40E8
     UnkNode1F40E8 *mHead1C;
 };
 
-void func_001F40E8(void *arg0Void, void *arg1Void)
+void LinkNode1F40E8(void *arg0Void, void *arg1Void)
 {
     UnkList1F40E8 *arg0 = (UnkList1F40E8 *)arg0Void;
     UnkNode1F40E8 *arg1 = (UnkNode1F40E8 *)arg1Void;
@@ -1143,7 +1143,7 @@ static inline UnkObj1F7540 *Lookup1F55F8(int tbl, int key)
     tmp.mSub04.mField02 = 0;
     tmp.mSub04.mPtr04 = 0;
     UnkObj1F7540 *res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
-    func_001F74D0(&tmp, 2);
+    Destroy1F74D0(&tmp, 2);
     return res;
 }
 
@@ -1159,7 +1159,7 @@ void func_001F55F8(char *arg0, int *arg1)
         sub->mField02 = 0;
         sub->mPtr04 = 0;
         res = (UnkObj1F7540 *)func_0020DB00(*(int *)(arg0 + 8), &tmp, HashKeyCRC32_224B88(*(int *)(arg0 + 8), key));
-        func_001F74D0(&tmp, 2);
+        Destroy1F74D0(&tmp, 2);
     }
     if (res != 0)
     {
@@ -1177,7 +1177,7 @@ void func_001F55F8(char *arg0, int *arg1)
                 sub2->mField02 = 0;
                 sub2->mPtr04 = 0;
                 UnkObj1F7540 *res2 = (UnkObj1F7540 *)func_0020DB00(*(int *)(arg0 + 8), &tmp2, HashKeyCRC32_224B88(*(int *)(arg0 + 8), key));
-                func_001F74D0(&tmp2, 2);
+                Destroy1F74D0(&tmp2, 2);
                 if (res2 == 0)
                 {
                     return;

@@ -4,7 +4,7 @@
 // IVP library TU (0x00224968..0x00224Cxx): IVP_Object_Callback_Table_Hash.
 
 extern char data_002ADE38[]; // vtable of IVP_Object_Callback_Table_Hash
-void func_001F74D0(UnkObj1F7540 *, int); // 0x001F74D0: deleting destructor of a stored object
+void Destroy1F74D0(UnkObj1F7540 *, int); // 0x001F74D0: deleting destructor of a stored object
 
 int IVP_Object_Callback_Table_Hash::KeysEqual(int *a, int *b)
 {
@@ -32,7 +32,7 @@ void IVP_Object_Callback_Table_Hash::Dtor224B00(int flags)
     {
         UnkObj1F7540 *v = ((UnkElem224B00 *)mTable08)[i].mVal;
         if (v != 0)
-            func_001F74D0(v, 3);
+            Destroy1F74D0(v, 3);
     }
     Dtor20D930(flags);
 }

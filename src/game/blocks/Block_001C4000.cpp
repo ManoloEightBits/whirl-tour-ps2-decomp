@@ -459,7 +459,7 @@ void func_001C59C0(f32 *out, const f32 *in)
     out[8] *= invDet;
 }
 
-void func_001C5C18(Mat3_1C5C18 *a, Mat3_1C5C18 *b)
+void SetCrossMatrix1C5C18(Mat3_1C5C18 *a, Mat3_1C5C18 *b)
 {
     a->m[0] = 0;
     a->m[1] = -b->m[2];
@@ -544,7 +544,7 @@ void func_001C60D8(f32 *arg0, f32 *arg1)
     r2[2] = omc * z * z + c;
 }
 
-void func_001C6C10(Obj1C6C10 *arg0, int arg1)
+void RemoveElem1C6C10(Obj1C6C10 *arg0, int arg1)
 {
     UnkPtrVec *v = &arg0->mVec08;
     int i = v->mCount02 - 1;
@@ -607,7 +607,7 @@ void func_001C4A78(const UnkPts1C4A78 *arg0, const UnkPts1C4A78 *arg1, Vec3f_1C4
 #endif
 
 extern unsigned int data_0027B890[256];
-int func_001C6600(void *, const u8 *arg1)
+int HashIntKey1C6600(void *, const u8 *arg1)
 {
     u32 crc = 0xFFFFFFFF;
     for (int i = 3; i >= 0; i--)
@@ -791,7 +791,7 @@ struct UnkPair1C68B0
     unsigned int mMax04;
 };
 
-void func_001C68B0(void *, unsigned int a, unsigned int b, UnkPair1C68B0 *out)
+void SetSortedPair1C68B0(void *, unsigned int a, unsigned int b, UnkPair1C68B0 *out)
 {
     if (a < b)
     {
@@ -904,7 +904,7 @@ int func_001C47B8(int arg0)
 }
 
 extern char _vt$37IVP_Collision_Filter_Coll_Group_Ident[];
-void *func_001C6520(void *arg0, int arg1)
+void *InitCollGroupIdentFilter1C6520(void *arg0, int arg1)
 {
     *(int *)((char *)arg0 + 4) = arg1;
     *(void **)arg0 = _vt$37IVP_Collision_Filter_Coll_Group_Ident;

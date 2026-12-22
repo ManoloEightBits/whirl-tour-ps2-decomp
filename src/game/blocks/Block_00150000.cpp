@@ -17,7 +17,7 @@ struct UnkObj151900
     void *mField8;       // 0x8
     void *mFieldC;       // 0xC
 
-    void Method151900(); // 0x00151900
+    void Destroy151900(); // 0x00151900
     void Method151938(); // 0x00151938
 };
 
@@ -368,7 +368,7 @@ void *func_00151860(int arg0, int arg1, int arg2, int arg3)
     return p;
 }
 
-void UnkObj151900::Method151900()
+void UnkObj151900::Destroy151900()
 {
     MemFree1BD978(mFieldC);
     MemFree1BD978(mField8);
@@ -391,7 +391,7 @@ void func_00151940(UnkObj151940 *arg0)
 }
 #endif
 
-void func_00151978(UnkObj151978 *arg0)
+void SortEntries151978(UnkObj151978 *arg0)
 {
     if (arg0->mFlags00 & 1)
         qsort(arg0->mArr0C, arg0->mCount06, 4, func_00151578);
@@ -648,7 +648,7 @@ void func_001507D8(char *arg0, int arg1)
 }
 
 extern "C" void PhysicsRelease1F3A70__FPv(void *);
-extern "C" void Method194EC0__12UnkObj194EC0(void *);
+extern "C" void Destroy194EC0__12UnkObj194EC0(void *);
 extern "C" void EnvObjCleanup14FB70__FP6EnvObj(void *);
 
 #ifdef NON_MATCHING
@@ -674,7 +674,7 @@ void func_001521C8(void *arg0Void)
     void *a0_2 = *(void **)(arg0 + 0x7C);
     if (a0_2 != 0)
     {
-        Method194EC0__12UnkObj194EC0(a0_2);
+        Destroy194EC0__12UnkObj194EC0(a0_2);
     }
     EnvObjCleanup14FB70__FP6EnvObj(arg0);
     if (*(u32 *)(arg0 + 4) & 0x80000000)
@@ -793,7 +793,7 @@ void func_00151B78(char *arg0)
     }
 }
 
-void func_00151A50()
+void ApplyViewport151A50()
 {
     glViewport(data_002B24E8[0], data_002B24E8[1], data_002B24E8[2], data_002B24E8[3]);
 }
@@ -966,7 +966,7 @@ extern int data_002A2C98[];
 extern int data_00261CD0[8][8][2];
 extern int data_00261ED0[8][8][2];
 
-void func_00155FF0(int);                                   // 0x00155FF0
+void MarkEntryOnce155FF0(int);                                   // 0x00155FF0
 extern int data_002A2C98[];
 extern int data_002A2CB8[];
 extern f32 data_00265798[];
@@ -999,7 +999,7 @@ void func_00153170()
     int idx = data_002A2CB8[*(int *)((char *)gGameCtx262250 + 0x14)];
     if (idx >= 0 && ((GameCtx153170 *)gGameCtx262250)->mArr510[idx] == 0)
     {
-        func_00155FF0(idx);
+        MarkEntryOnce155FF0(idx);
         if (data_002A2C98[*(int *)((char *)gGameCtx262250 + 0x14)] >= 0)
         {
             for (int i = 0; i < 10; i++)
@@ -1050,7 +1050,7 @@ struct GameCtx153408
 };
 
 extern "C" void PhysicsRelease1F3A70__FPv(void *);
-extern "C" void Method194EC0__12UnkObj194EC0(void *);
+extern "C" void Destroy194EC0__12UnkObj194EC0(void *);
 extern "C" void EnvObjCleanup14FB70__FP6EnvObj(void *);
 
 #ifdef NON_MATCHING
@@ -1087,7 +1087,7 @@ void func_00152278(char *arg0)
     }
     if (obj->mField7C != 0)
     {
-        Method194EC0__12UnkObj194EC0(obj->mField7C);
+        Destroy194EC0__12UnkObj194EC0(obj->mField7C);
     }
     EnvObjCleanup14FB70__FP6EnvObj(obj);
     if ((int)obj->mFlags04 < 0)

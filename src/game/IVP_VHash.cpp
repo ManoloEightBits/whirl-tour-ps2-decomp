@@ -137,7 +137,7 @@ struct VHashStore20DD48
 extern u32 data_0027B890[];
 int func_0020E258(VHashStore20DD48 *arg0, int arg1, u32 arg2);
 
-VHashStore20DD48 *func_0020DD48(VHashStore20DD48 *arg0, int size)
+VHashStore20DD48 *InitHashStore20DD48(VHashStore20DD48 *arg0, int size)
 {
     do {
         arg0->mSize00 = size;

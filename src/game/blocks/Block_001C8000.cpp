@@ -191,7 +191,7 @@ void func_001D8258(UnkObj1D8258 *arg0)
     arg0->mField04 = (int)arg0 + 8;
 }
 
-void func_001DBE20(UnkObj1DBE20 *arg0, f32 fparg0)
+void SetValueAndInverse1DBE20(UnkObj1DBE20 *arg0, f32 fparg0)
 {
     arg0->mFieldAC = fparg0;
     arg0->mFieldB0 = 1.0f / fparg0;
@@ -718,7 +718,7 @@ void func_001C98C8(int arg0, char *arg1, f32 arg2)
 }
 
 extern "C" char data_002A9B20[];
-extern "C" void func_002141E8__FPCcT0Pv(const void *, const void *, void *);
+extern "C" void TriangleNormal2141E8__FPCcT0Pv(const void *, const void *, void *);
 extern "C" int func_00208218(void *);
 
 struct Limits27B728
@@ -828,7 +828,7 @@ void FindTimeOfPointFace1CBED0(Contact1CBED0 *arg0, const u16 *arg1, const char 
     VuSetZero(&s.mPoint);
     int off = *arg1 * 0x10;
     VuCopy(&s.mCorner, arg3->mPoints + off);
-    func_002141E8__FPCcT0Pv(arg1, arg3->field_0x4, &s.mNormal);
+    TriangleNormal2141E8__FPCcT0Pv(arg1, arg3->field_0x4, &s.mNormal);
     func_00208218(&s.mNormal);
     s.SetSpeed(arg0->mSpeed);
     Pair1CBED0 *pair = arg0->mPair;
@@ -912,7 +912,7 @@ void FindTimeOfPointAndFace1CB910(Contact1CBED0 *arg0, const char *arg1, const u
     Face1CBED0 s;
     VuCopy(&s.mPoint, Point1CB910(arg3, (const u16 *)arg1));
     VuCopy(&s.mCorner, Point1CB910(arg4, arg2));
-    func_002141E8__FPCcT0Pv(arg2, arg4->field_0x4, &s.mNormal);
+    TriangleNormal2141E8__FPCcT0Pv(arg2, arg4->field_0x4, &s.mNormal);
     func_00208218(&s.mNormal);
     s.SetSpeed(arg0->mSpeed);
     f32 most;

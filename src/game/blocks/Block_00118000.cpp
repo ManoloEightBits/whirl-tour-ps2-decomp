@@ -194,7 +194,7 @@ int HashStringCRC32(const char *);
 
 void func_0011AB00(void *, u32, int, int, int);
 
-void func_001190B8(UnkObj1190B8 *arg0, int arg1)
+void Destroy1190B8(UnkObj1190B8 *arg0, int arg1)
 {
     ActionMemFree191E40(arg0->mField18);
     if (arg0->mField5C != 0)
@@ -359,7 +359,7 @@ AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
 }
 #endif
 
-void func_0011A820(void *arg0)
+void Destroy11A820(void *arg0)
 {
     UnkObj11A820 *obj = (UnkObj11A820 *)arg0;
     for (u32 i = 0; i < 2; i++)

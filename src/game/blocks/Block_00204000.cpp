@@ -181,7 +181,7 @@ void func_00204670(char *arg0)
 }
 #endif
 
-void func_00204AE8(UnkVec204AE8 *arg0)
+void GrowVec204AE8(UnkVec204AE8 *arg0)
 {
     int *newData = (int *)ActionMalloc20A060((arg0->mCap00 + 1) * 8);
     arg0->mCap00 = arg0->mCap00 * 2 + 1;

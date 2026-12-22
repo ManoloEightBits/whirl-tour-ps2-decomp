@@ -38,7 +38,7 @@ struct UnkObj145A00
 };
 
 void ActionMemFree191E40(void *);  // 0x00191E40
-void func_0011A820(void *);  // 0x0011A820
+void Destroy11A820(void *);  // 0x0011A820
 void func_00126138(int);     // 0x00126138
 
 struct UnkObj146148
@@ -348,7 +348,7 @@ void func_00146148(UnkObj146148 *arg0)
     for (u32 i = 0; i < 7; i++)
     {
         if (arg0->mArrB8[i] != 0)
-            func_0011A820(arg0->mArrB8[i]);
+            Destroy11A820(arg0->mArrB8[i]);
     }
     CleanupDialog1309E0(arg0->mFieldD4);
     MemFree1BD978(arg0);
@@ -540,7 +540,7 @@ struct UnkVtbl147398
 
 struct UnkObj147398_M
 {
-    void Method194EC0(); // 0x00194EC0
+    void Destroy194EC0(); // 0x00194EC0
 };
 
 void *ArrayGetElement1BB098(void *, int); // 0x001BB098
@@ -567,9 +567,9 @@ void func_00147398(char *arg0)
             delete obj;
         }
         Release198F38(*(void **)(elem + 0xC));
-        (*(UnkObj147398_M **)(elem + 0x28))->Method194EC0();
-        (*(UnkObj147398_M **)(elem + 0x2C))->Method194EC0();
-        (*(UnkObj147398_M **)(elem + 0x30))->Method194EC0();
+        (*(UnkObj147398_M **)(elem + 0x28))->Destroy194EC0();
+        (*(UnkObj147398_M **)(elem + 0x2C))->Destroy194EC0();
+        (*(UnkObj147398_M **)(elem + 0x30))->Destroy194EC0();
         MemFree1BD978(elem);
         func_001BB348(*(int *)(arg0 + 0xC4), i);
         i--;

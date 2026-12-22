@@ -194,7 +194,7 @@ void Nop100B70()
 }
 
 void CleanupNode194EC0(void *);    // 0x00194EC0
-void func_00141950(void *, int);   // 0x00141950
+void DestroySoundEffect141950(void *, int);   // 0x00141950
 
 void func_00101670(char *arg0, int arg1)
 {
@@ -221,7 +221,7 @@ void func_00101670(char *arg0, int arg1)
     }
     void *q = *(void **)(arg0 + 0x70);
     if (q != 0)
-        func_00141950(q, 3);
+        DestroySoundEffect141950(q, 3);
     EnvObjCleanup14FB70((EnvObj *)arg0);
     MemFree1BD978(*(void **)(arg0 + 0x6C));
     if (arg1 & 1)

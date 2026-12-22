@@ -135,7 +135,7 @@ struct UnkObj165D28
     void *mField18; // 0x18
 };
 
-void func_00165D28(UnkObj165D28 *arg0, int arg1)
+void Destroy165D28(UnkObj165D28 *arg0, int arg1)
 {
     __builtin_delete(arg0->mField18);
     if (arg1 & 1)

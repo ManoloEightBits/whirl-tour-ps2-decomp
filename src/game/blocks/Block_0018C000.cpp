@@ -97,7 +97,7 @@ void AI_AttackQuake_Slot7_0018D270()
 
 void __builtin_delete(void *); // 0x00100C08
 
-void func_0018F8D8(void **arg0, int arg1)
+void Destroy18F8D8(void **arg0, int arg1)
 {
     __builtin_delete(*arg0);
     if (arg1 & 1)
@@ -112,7 +112,7 @@ struct UnkObj18F920
     Vec3f mVec3C; // 0x3C
 };
 
-void func_0018F920(UnkObj18F920 *arg0, const Vec3f *arg1)
+void SetVec2418F920(UnkObj18F920 *arg0, const Vec3f *arg1)
 {
     Vec3f *v = &arg0->mVec24;
     arg0->mVec24.x = arg1->x;
@@ -120,7 +120,7 @@ void func_0018F920(UnkObj18F920 *arg0, const Vec3f *arg1)
     v->z = arg1->z;
 }
 
-void func_0018F940(UnkObj18F920 *arg0, const Vec3f *arg1)
+void SetVec3018F940(UnkObj18F920 *arg0, const Vec3f *arg1)
 {
     Vec3f *v = &arg0->mVec30;
     arg0->mVec30.x = arg1->x;
@@ -128,7 +128,7 @@ void func_0018F940(UnkObj18F920 *arg0, const Vec3f *arg1)
     v->z = arg1->z;
 }
 
-void func_0018F960(UnkObj18F920 *arg0, const Vec3f *arg1)
+void SetVec3C18F960(UnkObj18F920 *arg0, const Vec3f *arg1)
 {
     Vec3f *v = &arg0->mVec3C;
     arg0->mVec3C.x = arg1->x;
@@ -365,7 +365,7 @@ void func_0018E678_impl(void *arg0)
 }
 
 struct UnkObj101BE0;
-struct UnkObj194EC0 { void Method194EC0(); };
+struct UnkObj194EC0 { void Destroy194EC0(); };
 void func_00101BE0(UnkObj101BE0 *, int);
 extern void *data_002A5410;
 extern void *data_002A5380;
@@ -379,7 +379,7 @@ void AI_AttackSpray_Slot1_0018D7B8(char *arg0, int arg1)
         UnkObj194EC0 *item = (*(UnkObj194EC0 ***)(arg0 + 0x58))[i];
         if (item != 0)
         {
-            item->Method194EC0();
+            item->Destroy194EC0();
             (*(UnkObj194EC0 ***)(arg0 + 0x58))[i] = 0;
         }
     }
@@ -396,7 +396,7 @@ void AI_AttackQuake_Slot1_0018D070(char *arg0, int arg1)
         UnkObj194EC0 *item = (*(UnkObj194EC0 ***)(arg0 + 0x58))[i];
         if (item != 0)
         {
-            item->Method194EC0();
+            item->Destroy194EC0();
             (*(UnkObj194EC0 ***)(arg0 + 0x58))[i] = 0;
         }
     }
@@ -569,7 +569,7 @@ void func_00101AA0(void *, int, int, int, int, void *, int);
 void *MemAlloc1BD958(int);
 extern "C" void *memset(void *, int, unsigned int);
 void *func_00194DE0(int);
-void func_001D65A8(int, int);
+void RemoveElem1D65A8(int, int);
 extern int data_00259F34;
 extern char _vt$14AI_AttackQuake[];
 extern char _vt$14AI_AttackSpray[];
@@ -590,7 +590,7 @@ static inline void *InitAttackBase(char *arg0, int arg1, int arg2, int arg3, int
     *(int *)(arg0 + 0x4C) = 0;
     *(int *)(arg0 + 0x48) = 0;
     *(f32 *)(arg0 + 0x50) = 5.0f;
-    func_001D65A8(*(int *)(*(char **)(arg0 + 0x30) + 0x1C), data_00259F34);
+    RemoveElem1D65A8(*(int *)(*(char **)(arg0 + 0x30) + 0x1C), data_00259F34);
     return arg0;
 }
 
@@ -692,16 +692,16 @@ void func_0018DB78(char *arg0)
 }
 #endif
 
-extern "C" void func_00141950__FPvi(void *, int);
+extern "C" void DestroySoundEffect141950__FPvi(void *, int);
 
 void func_0018C720(char *arg0, int arg1)
 {
     void *p24 = *(void **)(arg0 + 0x24);
     if (p24 != 0)
-        func_00141950__FPvi(p24, 3);
+        DestroySoundEffect141950__FPvi(p24, 3);
     void *p28 = *(void **)(arg0 + 0x28);
     if (p28 != 0)
-        func_00141950__FPvi(p28, 3);
+        DestroySoundEffect141950__FPvi(p28, 3);
     for (u32 i = 0; i < *(u32 *)(arg0 + 0x34); i++)
     {
         char *elem = *(char **)(*(char **)(arg0 + 0x38) + i * 4);

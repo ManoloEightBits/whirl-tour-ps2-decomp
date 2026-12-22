@@ -156,15 +156,15 @@ void func_0013FDF0(UnkObj13FDF0 *arg0, int arg1)
 void func_00158678(void *, int);                 // 0x00158678
 extern "C" void _$_13FETrickSub164(int, int);     // 0x00188FC0
 struct UnkObj140FA8;
-void func_00140A40(void **, int);                 // 0x00140A40
-void func_00140FA8(UnkObj140FA8 *, int);          // 0x00140FA8
+void Destroy140A40(void **, int);                 // 0x00140A40
+void Destroy140FA8(UnkObj140FA8 *, int);          // 0x00140FA8
 void Release198F38(void *);                       // 0x00198F38
 void CleanupDialog1309E0(void *);                 // 0x001309E0
 struct UnkObj187E78;
-void func_00187EE8(UnkObj187E78 *, int);          // 0x00187EE8
+void Destroy187EE8(UnkObj187E78 *, int);          // 0x00187EE8
 extern "C" void _$_8FESlider(int, int);           // 0x00187DD0
-void func_00141950(void *, int);                 // 0x00141950
-void func_0011A820(void *);                       // 0x0011A820
+void DestroySoundEffect141950(void *, int);                 // 0x00141950
+void Destroy11A820(void *);                       // 0x0011A820
 void ActionMemFree191E40(void *);                       // 0x00191E40
 void SceneRootDestroy198210(int);                          // 0x00198210
 void MemFree1BD978(void *);                       // 0x001BD978
@@ -213,18 +213,18 @@ void func_0013C000(void *arg0Void)
     if (arg0->mTrickSub1A4 != 0)
         _$_13FETrickSub164(arg0->mTrickSub1A4, 3);
     if (arg0->mField1A8 != 0)
-        func_00140A40(arg0->mField1A8, 3);
+        Destroy140A40(arg0->mField1A8, 3);
     if (arg0->mField1AC != 0)
-        func_00140FA8(arg0->mField1AC, 3);
+        Destroy140FA8(arg0->mField1AC, 3);
     Release198F38(arg0->mField1C8);
     CleanupDialog1309E0(arg0->mDialogs10[0]);
     CleanupDialog1309E0(arg0->mDialogs10[1]);
     CleanupDialog1309E0(arg0->mDialogs10[2]);
     CleanupDialog1309E0(arg0->mDialogs10[3]);
     if (arg0->mField40 != 0)
-        func_00187EE8(arg0->mField40, 3);
+        Destroy187EE8(arg0->mField40, 3);
     if (arg0->mField44 != 0)
-        func_00187EE8(arg0->mField44, 3);
+        Destroy187EE8(arg0->mField44, 3);
     if (arg0->mSlider48 != 0)
         do { _$_8FESlider(arg0->mSlider48, 3); } while (0);
     if (arg0->mSlider4C != 0)
@@ -236,7 +236,7 @@ void func_0013C000(void *arg0Void)
         do
         {
             if (*p != 0)
-                func_00141950(*p, 3);
+                DestroySoundEffect141950(*p, 3);
             i++;
             p++;
         } while (i < arg0->mCount74);
@@ -248,7 +248,7 @@ void func_0013C000(void *arg0Void)
         do
         {
             if (p->mField20 != 0)
-                func_0011A820(p->mField20);
+                Destroy11A820(p->mField20);
             if (p->mField00 != 0)
                 ActionMemFree191E40(p->mField00);
             i++;
@@ -282,7 +282,7 @@ struct UnkObj1190B8;
 extern "C" void *__builtin_new(unsigned int);
 void *MemAlloc1BD958(int);
 void *func_00118478(void *, int, int, int);
-void func_001190B8(UnkObj1190B8 *, int);
+void Destroy1190B8(UnkObj1190B8 *, int);
 int Action182F88(int);
 void func_00126540(int, int, int);
 u8 Action1830A0(int);
@@ -324,7 +324,7 @@ void *func_0013FA80(char *arg0)
             else
             {
                 if (cur != 0)
-                    func_001190B8((UnkObj1190B8 *)cur, 3);
+                    Destroy1190B8((UnkObj1190B8 *)cur, 3);
                 do { (*(void ***)(arg0 + 8))[i] = 0; } while (0);
             }
         }
@@ -340,7 +340,7 @@ void *func_0013FA80(char *arg0)
 
 void func_00118730(void *);
 void func_00141FD8(void *, int, int, Vec3f *, Vec3f *, int, int);
-void *func_00142320();
+void *GetSoundEffects142320();
 void func_00191F80(void *, Mat4x4f *, Mat4x4f *);
 
 void func_0013FCC8(char *arg0)
@@ -352,7 +352,7 @@ void func_0013FCC8(char *arg0)
     if (p4 != 0)
     {
         func_00118730(p4);
-        char *s2 = (char *)func_00142320();
+        char *s2 = (char *)GetSoundEffects142320();
         char *s0 = *(char **)(*(char **)(arg0 + 4) + 0x18);
         func_00191F80(s0, &sp0, (Mat4x4f *)sp40);
         func_00141FD8(s2, 0, (int)(s0 + 4), (Vec3f *)sp60, (Vec3f *)sp40, 0, 1);
@@ -381,7 +381,7 @@ void func_0013FC20(UnkObj13FC20 *arg0, int arg1)
         void *p = arg0->mArr08[i];
         if (p != 0)
         {
-            func_001190B8((UnkObj1190B8 *)p, 3);
+            Destroy1190B8((UnkObj1190B8 *)p, 3);
             arg0->mArr08[i] = 0;
         }
     }
@@ -601,7 +601,7 @@ int func_001B5A68(int, void *);
 // 0x0013EED8: 201 of 242 diffs (static global base $s1)
 void HashTableForEachGlobal1418B8(void (*cb)(int, int)); // 0x001418B8
 void Action1BB250(int, int); // 0x001BB250
-extern "C" void Method1BB3E0__12UnkObj1BB3E0i(void *, int);
+extern "C" void SortArray1BB3E0__12UnkObj1BB3E0i(void *, int);
 extern "C" void *ArrayGetElement1BB098__FPvi(void *, int);
 extern "C" int PlaySoundStereo143568__FP12UnkRes143438ff(void *, f32, f32);
 void func_00143758(int); // 0x00143758
@@ -625,7 +625,7 @@ int func_0013EED8(void *arg0, f32 fparg0)
         data_0025E5D8 = 0.0f;
         data_0025E5C4 = (int)ArrayCreate1BB0E0(4);
         HashTableForEachGlobal1418B8(Action1BB250);
-        Method1BB3E0__12UnkObj1BB3E0i((void *)data_0025E5C4, (int)ActionStrcmp13FA30);
+        SortArray1BB3E0__12UnkObj1BB3E0i((void *)data_0025E5C4, (int)ActionStrcmp13FA30);
         data_0025E5C0++;
         return ret;
     case 1:

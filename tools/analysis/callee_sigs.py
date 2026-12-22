@@ -9,7 +9,7 @@ A prologue or argument-register difference often comes from the declaration of a
 declaration disagrees with the callee's code:
 
   missing   the callee reads more integer ($a0..$t3) or float ($f12..$f19) argument registers than the
-            declaration passes (`func_00187160()` that reads `$a0`, `func_001BDE60(int)` that reads `$f12`)
+            declaration passes (`func_00187160()` that reads `$a0`, `SplitWholeAndFraction1BDE60(int)` that reads `$f12`)
   returns   the callee leaves a value in $v0/$f0 that nothing reads before `jr $ra`, but it is declared void
   order     the call passes integer and float arguments: the order of the parameters changes the order the
             caller evaluates them in (`CalcHoldBonus125718(f32, int)`)

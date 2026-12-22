@@ -256,7 +256,7 @@ void *NewEnvironment1DC2D8(int arg0, int arg1, int arg2, int arg3)
     return func_001DA410(__builtin_new(0x160), arg0, arg1, arg2, arg3);
 }
 
-void func_001DC598(UnkObj1DC598 *arg0, int arg1)
+void Destroy1DC598(UnkObj1DC598 *arg0, int arg1)
 {
     if (arg0->mPtr34 != 0)
     {
@@ -338,7 +338,7 @@ void func_001DC888(UnkObj1DC828 *arg0, UnkObj1F3648 *arg1, int arg2)
     func_001F6460(arg0->mField0C, arg1, arg2);
 }
 
-void func_001DC8A8(UnkObjV130 *arg0, int arg1)
+void PushBack1DC8A8(UnkObjV130 *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
     if (v->mCount >= v->mCap)
@@ -366,7 +366,7 @@ void func_001DC910(char *arg0, int arg1)
     }
 }
 
-void func_001DC9C8(Obj1DC9C8 *arg0, int arg1)
+void RemoveElem1DC9C8(Obj1DC9C8 *arg0, int arg1)
 {
     UnkPtrVec *v = &arg0->mVec130;
     int i = v->mCount02 - 1;
@@ -378,7 +378,7 @@ void func_001DC9C8(Obj1DC9C8 *arg0, int arg1)
         v->mData04[j] = v->mData04[j + 1];
 }
 
-void func_001DCED0(UnkObjVD4 *arg0, int arg1)
+void PushBack1DCED0(UnkObjVD4 *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
     if (v->mCount >= v->mCap)
@@ -387,7 +387,7 @@ void func_001DCED0(UnkObjVD4 *arg0, int arg1)
     v->mCount = v->mCount + 1;
 }
 
-void func_001DCF38(Obj1DCF38 *arg0, int arg1)
+void RemoveElem1DCF38(Obj1DCF38 *arg0, int arg1)
 {
     UnkPtrVec *v = &arg0->mVecD4;
     int i = v->mCount02 - 1;
@@ -399,7 +399,7 @@ void func_001DCF38(Obj1DCF38 *arg0, int arg1)
         v->mData04[j] = v->mData04[j + 1];
 }
 
-void func_001DCFD0(UnkObjVDC *arg0, int arg1)
+void PushBack1DCFD0(UnkObjVDC *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
     if (v->mCount >= v->mCap)
@@ -408,7 +408,7 @@ void func_001DCFD0(UnkObjVDC *arg0, int arg1)
     v->mCount = v->mCount + 1;
 }
 
-void func_001DD038(Obj1DD038 *arg0, int arg1)
+void RemoveElem1DD038(Obj1DD038 *arg0, int arg1)
 {
     UnkPtrVec *v = &arg0->mVecDC;
     int i = v->mCount02 - 1;
@@ -420,7 +420,7 @@ void func_001DD038(Obj1DD038 *arg0, int arg1)
         v->mData04[j] = v->mData04[j + 1];
 }
 
-void func_001DD0D0(UnkObjVEC *arg0, int arg1)
+void PushBack1DD0D0(UnkObjVEC *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
     if (v->mCount >= v->mCap)
@@ -429,7 +429,7 @@ void func_001DD0D0(UnkObjVEC *arg0, int arg1)
     v->mCount = v->mCount + 1;
 }
 
-void func_001DD138(Obj1DD138 *arg0, int arg1)
+void RemoveElem1DD138(Obj1DD138 *arg0, int arg1)
 {
     UnkPtrVec *v = &arg0->mVecEC;
     int i = v->mCount02 - 1;

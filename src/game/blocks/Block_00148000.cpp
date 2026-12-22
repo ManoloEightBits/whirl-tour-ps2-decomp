@@ -93,7 +93,7 @@ void func_0014BCC0(UnkObj148F58 *arg0)
 
 struct UnkObj194EC0
 {
-    void Method194EC0(); // 0x00194EC0
+    void Destroy194EC0(); // 0x00194EC0
 };
 
 struct UnkDtor148ED0
@@ -122,9 +122,9 @@ void func_00148ED0(UnkObj148ED0 *arg0)
     if (arg0->mField34 != 0)
         delete arg0->mField34;
     Release198F38(arg0->mFieldC);
-    arg0->mField28->Method194EC0();
-    arg0->mField2C->Method194EC0();
-    arg0->mField30->Method194EC0();
+    arg0->mField28->Destroy194EC0();
+    arg0->mField2C->Destroy194EC0();
+    arg0->mField30->Destroy194EC0();
     MemFree1BD978(arg0);
 }
 

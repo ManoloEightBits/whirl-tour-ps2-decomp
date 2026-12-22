@@ -264,7 +264,7 @@ void func_00131018(char *arg0, int arg1)
 }
 #endif
 
-void *func_00143100(const char *, int); // 0x00143100
+void *PlayVagStream143100(const char *, int); // 0x00143100
 void StopStream143170(void *, int);        // 0x00143170
 void SetStreamVolume1432A0(void *, f32);        // 0x001432A0
 const char *func_00153360();            // 0x00153360
@@ -282,7 +282,7 @@ void func_00131320(UnkObj131320 *arg0, int arg1)
         const char *track = (arg1 != 0) ? func_00153360() : GetCurrentTrackName155AD8();
         if (track != 0)
         {
-            void *snd = func_00143100(track + 0x60, 4);
+            void *snd = PlayVagStream143100(track + 0x60, 4);
             arg0->mField2C = snd;
             if (snd != 0)
                 SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
@@ -305,7 +305,7 @@ void func_00131320(UnkObj131320 *arg0, int arg1)
                 StopStream143170(arg0->mField2C, 4);
                 arg0->mField2C = 0;
             }
-            void *snd = func_00143100(arg0->mField3C, 4);
+            void *snd = PlayVagStream143100(arg0->mField3C, 4);
             arg0->mField2C = snd;
             if (snd != 0)
                 SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
@@ -445,7 +445,7 @@ int GetPlayerPad155F98(int);            // 0x00155F98
 int Action182F88(int);                   // 0x001264F0
 int func_00184F38(void *, void *, void *, int); // 0x00184F38
 Player *func_00122790(int, void *, void *, void *, int, int, int, int, int, int, UnkTrickState *, int); // 0x00122790
-void func_0012F2A8(UnkObj12F2A8 *, int, int); // 0x0012F2A8
+void AddPlayer12F2A8(UnkObj12F2A8 *, int, int); // 0x0012F2A8
 void func_00122EC8(Player *);          // 0x00122EC8
 void func_001982D0(int, int);            // 0x001982D0
 
@@ -480,7 +480,7 @@ void func_001311B0(char *arg0, int arg1)
                 v2b0, v2e4, v334, 0);
             if (pl != 0)
             {
-                func_0012F2A8(*(UnkObj12F2A8 **)(arg0 + 0x14), (int)pl, 0);
+                AddPlayer12F2A8(*(UnkObj12F2A8 **)(arg0 + 0x14), (int)pl, 0);
                 func_00122EC8(pl);
                 func_001982D0(*(int *)(p8 + 0x1C), pl->func_00123208());
             }
@@ -495,12 +495,12 @@ void func_001532C8();
 extern "C" {
 int GetField98__12UnkObj12F188(void *);
 int Method12F1E0__12UnkObj12F1E0i(void *, int);
-void *Method12F248__12UnkObj12F248i(void *, int);
+void *GetPlayer12F248__12UnkObj12F248i(void *, int);
 void Action17F728__6Player(void *);
 int GetScooterField6C__6Player(void *);
 int GetScooterField500__6Player(void *);
 void func_00185C78__FP12UnkObj185C78T0(int, int);
-f32 Method1BDCE8__12UnkObj1BDCE8(void *);
+f32 JoinWholeAndFraction1BDCE8__12UnkObj1BDCE8(void *);
 void func_001534B0(int, f32);
 void func_00186228(int);
 }
@@ -516,7 +516,7 @@ void func_001326E0(void *arg0Void)
         {
             if (Method12F1E0__12UnkObj12F1E0i(*(void **)(arg0 + 0x14), i) == 0)
             {
-                void *v0 = Method12F248__12UnkObj12F248i(*(void **)(arg0 + 0x14), i);
+                void *v0 = GetPlayer12F248__12UnkObj12F248i(*(void **)(arg0 + 0x14), i);
                 Action17F728__6Player(v0);
                 s3 = (GetScooterField6C__6Player(v0) >= s3) ? GetScooterField6C__6Player(v0) : s3;
                 if (s4 != 0)
@@ -531,7 +531,7 @@ void func_001326E0(void *arg0Void)
         }
         if ((gGameCtx262250->mField18 == 2 && func_00155768() != 0) || gGameCtx262250->mField18 == 0)
         {
-            func_001534B0(s3, Method1BDCE8__12UnkObj1BDCE8(arg0 + 0x20));
+            func_001534B0(s3, JoinWholeAndFraction1BDCE8__12UnkObj1BDCE8(arg0 + 0x20));
             if (gGameCtx262250->mField18 == 2)
             {
                 char *p28 = *(char **)(arg0 + 0x28);
@@ -607,11 +607,11 @@ void func_00130B70(char *arg0, int arg1)
 
 extern "C" int GetField98__12UnkObj12F188(void *);
 extern "C" int GetScooterField6C__6Player(void *);
-extern "C" void *Method12F248__12UnkObj12F248i(void *, int);
+extern "C" void *GetPlayer12F248__12UnkObj12F248i(void *, int);
 extern "C" void func_00122EC8__FP6Player(void *);
 extern "C" void RemovePlayer12F2D8__FP13UnkList12F2D8P6Player(void *, void *);
 extern "C" int ActionStrlen155A28__Fv();
-extern "C" void func_001BDE60__FP12UnkObj1BDCF8f(void *, f32);
+extern "C" void SplitWholeAndFraction1BDE60__FP12UnkObj1BDCF8f(void *, f32);
 
 void func_001323D8(char *arg0)
 {
@@ -630,11 +630,11 @@ void func_001323D8(char *arg0)
     Obj1323D8 *obj = (Obj1323D8 *)arg0;
     for (int i = 0; i < GetField98__12UnkObj12F188(obj->m14); i++)
     {
-        func_00122EC8__FP6Player(Method12F248__12UnkObj12F248i(obj->m14, i));
+        func_00122EC8__FP6Player(GetPlayer12F248__12UnkObj12F248i(obj->m14, i));
     }
     if (gGameCtx262250->mMode00 == 5)
     {
-        void *p = Method12F248__12UnkObj12F248i(obj->m14, 0);
+        void *p = GetPlayer12F248__12UnkObj12F248i(obj->m14, 0);
         if (obj->m84 >= GetScooterField6C__6Player(p))
         {
             obj->mArr88[obj->m80] += 1;
@@ -668,7 +668,7 @@ void func_001323D8(char *arg0)
                 obj->m4 = 0;
                 obj->m0 = 1;
             } while (0);
-            RemovePlayer12F2D8__FP13UnkList12F2D8P6Player(obj->m14, Method12F248__12UnkObj12F248i(obj->m14, 0));
+            RemovePlayer12F2D8__FP13UnkList12F2D8P6Player(obj->m14, GetPlayer12F248__12UnkObj12F248i(obj->m14, 0));
         }
         else
         {
@@ -678,7 +678,7 @@ void func_001323D8(char *arg0)
                 obj->m4 = 0;
             } while (0);
         }
-        func_001BDE60__FP12UnkObj1BDCF8f(obj->m20, 0.0f);
+        SplitWholeAndFraction1BDE60__FP12UnkObj1BDCF8f(obj->m20, 0.0f);
         return;
     }
     obj->m4 = 0;

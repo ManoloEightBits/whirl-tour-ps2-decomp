@@ -987,7 +987,7 @@ void func_00211800(int arg0, UnkObj211800 *arg1)
 }
 #endif
 
-extern "C" void func_00204AE8__FP12UnkVec204AE8(void *);
+extern "C" void GrowVec204AE8__FP12UnkVec204AE8(void *);
 
 struct UnkVec211BB0
 {
@@ -1020,7 +1020,7 @@ inline void addVert211BB0(UnkVec211BB0 *arg1, int *v)
         {
             if (n >= arg1->mCap00)
             {
-                func_00204AE8__FP12UnkVec204AE8(arg1);
+                GrowVec204AE8__FP12UnkVec204AE8(arg1);
             }
             arg1->mElems08[arg1->mCount04++] = v;
             ByteSwap32_209FD8(v + 3);
@@ -1130,7 +1130,7 @@ void func_00213DC0(char *arg0, char *arg1)
         char *s0 = arg0 + *(int *)(arg0 + 4);
         if (*(int *)(arg1 + 4) >= *(int *)(arg1 + 0))
         {
-            func_00204AE8__FP12UnkVec204AE8(arg1);
+            GrowVec204AE8__FP12UnkVec204AE8(arg1);
         }
         *(char **)(*(int *)(arg1 + 8) + *(int *)(arg1 + 4) * 4) = s0;
         *(int *)(arg1 + 4) += 1;
@@ -1253,7 +1253,7 @@ struct UnkVec212840 {
         count = 0;
     }
     inline void add(int elem) {
-        if (count >= cap) func_00204AE8__FP12UnkVec204AE8(this);
+        if (count >= cap) GrowVec204AE8__FP12UnkVec204AE8(this);
         data[count] = elem;
         count++;
     }
@@ -1317,7 +1317,7 @@ void func_00214040(const void *arg0, char *arg1, char *arg2, void *arg3)
     VuRowsMulVec(*(char **)(arg2 + 8) + 0x20, &v, arg3);
 }
 
-void func_00213FA8(const u16 *arg0, char *arg1, char *arg2, void *arg3)
+void TransformPointToOther213FA8(const u16 *arg0, char *arg1, char *arg2, void *arg3)
 {
     VuVec v;
     const VuVec *p = *(VuVec **)arg1 + *arg0;
@@ -1407,7 +1407,7 @@ f32 PointEdgeDistanceSq2137E8(const f32 *arg0, int *arg1, u16 *arg2)
     return x * x + y * y + z * z;
 }
 
-extern "C" void func_002141E8__FPCcT0Pv(const void *, const void *, void *);
+extern "C" void TriangleNormal2141E8__FPCcT0Pv(const void *, const void *, void *);
 extern "C" f32 sqrtf(f32);
 
 // Raises *arg2 to the largest distance from arg1 to a corner of the mesh and *arg3 to the largest one to an edge.
@@ -1420,7 +1420,7 @@ void GetMeshRadii212640(char *arg0, const f32 *arg1, f32 *arg2, f32 *arg3)
     {
         VuVec n, d, c;
         u16 *e = (u16 *)(tri + 4);
-        func_002141E8__FPCcT0Pv(e, arg0, &n);
+        TriangleNormal2141E8__FPCcT0Pv(e, arg0, &n);
         f32 inv = 1.0f / (n.x * n.x + n.y * n.y + n.z * n.z);
         for (int k = 2; k >= 0; k--)
         {

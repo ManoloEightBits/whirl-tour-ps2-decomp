@@ -97,7 +97,7 @@ public:
     Vec3f *GetPos50();                // 0x0011CE98
     int IsState4();                   // 0x0011CEA0
     void SetCallback68(void (*callback)(int), int arg); // 0x0011CF08
-    void func_0011B7B8();             // 0x0011B7B8
+    void Collect11B7B8();             // 0x0011B7B8
     inline void func_0011CC90(int enable); // 0x0011CC90: starts or stops the mArray3C nodes (defined in KeyPickup.cpp after the constructor)
     inline void func_0011CD80(int enable); // 0x0011CD80: same for the mArray40 nodes (defined in KeyPickup.cpp after the constructor)
 };

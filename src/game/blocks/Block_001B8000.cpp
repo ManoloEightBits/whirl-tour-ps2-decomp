@@ -31,7 +31,7 @@ struct UnkObj1BB3E0
     int mField8;                 // 0x8
     int mFieldC;                 // 0xC
 
-    void Method1BB3E0(int arg1); // 0x001BB3E0
+    void SortArray1BB3E0(int arg1); // 0x001BB3E0
 };
 
 char *StrCat151D70(char *dst, const char *src); // 0x00151D70: appends src (a strcat)
@@ -60,7 +60,7 @@ struct UnkObj1B8108
 void func_001BDCA0(void *); // 0x001BDCA0
 struct UnkObj1B7010 { void Method1B7010(); };
 
-struct UnkObj1B6F00 { void Method1B6F00(); };
+struct UnkObj1B6F00 { void ClearBuffer1B6F00(); };
 
 struct UnkObj1B8B30
 {
@@ -98,7 +98,7 @@ struct UnkObj1B9B30
     int mField00;  // 0x00
     void *mField04; // 0x04
 
-    void Method1B9B30(int count, void *buf); // 0x001B9B30
+    void InitTable1B9B30(int count, void *buf); // 0x001B9B30
 };
 
 int ByteSwap32_1C13A8(u32);          // 0x001C13A8
@@ -199,7 +199,7 @@ struct UnkObj1B8BF0
 };
 
 int func_001BFEE0(int);             // 0x001BFEE0
-int func_001C00F8(int, void *, int);// 0x001C00F8
+int ReadFileFlushed1C00F8(int, void *, int);// 0x001C00F8
 void FileClose1BFFA0(int);            // 0x001BFFA0
 
 struct UnkObj1BB4A0
@@ -413,7 +413,7 @@ void UnkObj1B8BA0::Method1B8BA0(int a, int b, int c, f32 x, f32 y, f32 z)
     mField20 = 1e-5f;
     mField1C = 0;
     mField24 = 0;
-    mField00->Method1B6F00();
+    mField00->ClearBuffer1B6F00();
 }
 
 void func_001B8BF0(UnkObj1B8BF0 *arg0, UnkObj1B6F00 *arg1, int arg2, int arg3, int arg4, f32 arg5, f32 arg6, f32 arg7)
@@ -428,7 +428,7 @@ void func_001B8BF0(UnkObj1B8BF0 *arg0, UnkObj1B6F00 *arg1, int arg2, int arg3, i
     arg0->mSub00 = arg1;
     arg0->mField1C = 0;
     arg0->mField24 = 0;
-    arg1->Method1B6F00();
+    arg1->ClearBuffer1B6F00();
 }
 
 f32 func_001B8CC0(UnkObj1B8CC0 *arg0)
@@ -479,7 +479,7 @@ void func_001B8E50(UnkObj1B8E50 *arg0, int arg1, int arg2, int arg3, f32 arg4, f
     } while (0);
     s->mField08 = arg2;
     s->mField1C = 0;
-    s->mField00->Method1B6F00();
+    s->mField00->ClearBuffer1B6F00();
     do
     {
         arg0->mField08 = 0;
@@ -515,7 +515,7 @@ void func_001B8F40(UnkObj1B8F40 *arg0, int arg1, UnkObj1B6F00 *arg2, int arg3, i
     sub->s18 = 0;
     sub->s1C = 0;
     sub->s24 = 0;
-    arg0->mSub0C->Method1B6F00();
+    arg0->mSub0C->ClearBuffer1B6F00();
 }
 
 void func_001B9160(int arg0)
@@ -596,7 +596,7 @@ int *func_001B9978(int arg0, int arg1)
     return (int *)res;
 }
 
-void UnkObj1B9B30::Method1B9B30(int count, void *buf)
+void UnkObj1B9B30::InitTable1B9B30(int count, void *buf)
 {
     mField00 = count;
     mField04 = buf;
@@ -738,7 +738,7 @@ void DynArray1BB0D0::Destroy()
     MemFree1BD978(this);
 }
 
-void UnkObj1BB3E0::Method1BB3E0(int arg1)
+void UnkObj1BB3E0::SortArray1BB3E0(int arg1)
 {
     int tmp;
 
@@ -762,11 +762,11 @@ int func_001BB4A0(UnkObj1BB4A0 *arg0, int arg1)
             {
                 int hdr = 0x64617073;
                 int ver = 0x10000;
-                func_001C00F8(fd, &hdr, 4);
-                func_001C00F8(fd, &ver, 4);
-                func_001C00F8(fd, &arg0->mCount08, 4);
-                do { func_001C00F8(fd, &arg0->mField00, 4); } while (0);
-                func_001C00F8(fd, arg0->mCount08 > 0 ? arg0->mData0C : 0, arg0->mField00 * arg0->mCount08);
+                ReadFileFlushed1C00F8(fd, &hdr, 4);
+                ReadFileFlushed1C00F8(fd, &ver, 4);
+                ReadFileFlushed1C00F8(fd, &arg0->mCount08, 4);
+                do { ReadFileFlushed1C00F8(fd, &arg0->mField00, 4); } while (0);
+                ReadFileFlushed1C00F8(fd, arg0->mCount08 > 0 ? arg0->mData0C : 0, arg0->mField00 * arg0->mCount08);
                 FileClose1BFFA0(fd);
                 return 0;
             }
@@ -871,7 +871,7 @@ void SetStr27B638(const char *s)
     }
 }
 
-void func_001BBDE0(char *arg0)
+void BackslashesToSlashes1BBDE0(char *arg0)
 {
     while (*arg0 != 0)
     {
@@ -1011,7 +1011,7 @@ void *LoadSpadFile1BAF30(const char *path)
 #endif
 
 struct AssetTable1BEC48 { void Destroy1BEC48(); }; // 0x001BEC48
-void func_001BD360(void *); // 0x001BD360
+void UnlinkNode1BD360(void *); // 0x001BD360
 
 struct AssetBundle1B93D0
 {
@@ -1025,7 +1025,7 @@ void AssetBundleDestroy1B93D0(void *arg0)
 {
     AssetBundle1B93D0 *bundle = (AssetBundle1B93D0 *)arg0;
     if (bundle->mField00 != 0 || bundle->mField04 != 0)
-        func_001BD360(bundle);
+        UnlinkNode1BD360(bundle);
     for (int i = 0; i < 0x11; i++)
     {
         if (bundle->mTables0C[i] != 0)
@@ -1081,7 +1081,7 @@ void *func_001B81F8(int arg0, int arg1, f32 arg2)
         sub->s1C = 0;
         sub->s20 = 0.00001f;
         sub->s24 = 0;
-        obj->mSub0C->Method1B6F00();
+        obj->mSub0C->ClearBuffer1B6F00();
         obj->mField34 = RingCreate1BDB20(0xA, 0x28);
         int buf40 = (int)func_001BD558(((int (*)(void *))SkelGetCount02_1B6958)((void *)arg0) << 6, 4);
         obj->mField40 = buf40;
@@ -1102,7 +1102,7 @@ void *func_001B81F8(int arg0, int arg1, f32 arg2)
         sub->sC = 0;
         sub->s18 = 0;
         do { sub->s1C = 0; } while (0);
-        obj->mSub0C->Method1B6F00();
+        obj->mSub0C->ClearBuffer1B6F00();
         do { *(int *)((char *)obj + 8) = 0; } while (0);
         do { int f = obj->mField00 & ~0xB; obj->mField00 = f & ~4; } while (0);
         func_001B6D30((Skeleton1B7058 *)obj->mSub0C, (Mat4x4f *)obj->mField44, (Mat4x4f *)obj->mField48);
@@ -1460,7 +1460,7 @@ int func_001B8D38(UnkObj1B8D38 *arg0, f32 dt)
         {
             arg0->mTime20 = 0.0f;
             arg0->mLoops1C += 1.0f;
-            arg0->mObj00->Method1B6F00();
+            arg0->mObj00->ClearBuffer1B6F00();
         }
         f32 maxLoops = arg0->mMaxLoops0C;
         if (maxLoops == 0.0f)

@@ -20,7 +20,7 @@ struct UnkObj1B6530
     int mField4;         // 0x4
     s8 *mField8;         // 0x8
 
-    void Method1B6530(); // 0x001B6530
+    void ClearString1B6530(); // 0x001B6530
 };
 
 // UnkObj1B6540 (0x001B6540): no RTTI; its layout is the fields these methods use.
@@ -39,7 +39,7 @@ struct UnkObj1B6F00
     u16 mField6;         // 0x6
     u8 *mField8;         // 0x8
 
-    void Method1B6F00(); // 0x001B6F00
+    void ClearBuffer1B6F00(); // 0x001B6F00
 };
 
 // UnkObj1B7010 (0x001B7010): no RTTI; its layout is the fields these methods use.
@@ -414,7 +414,7 @@ void func_001B6450(char *arg0, const char *arg1, int arg2, int arg3)
     strncpy(arg0 + 8, arg1, 0x78);
 }
 
-int func_001B6480(StrBuf1B64D0 *arg0, char arg1)
+int AppendChar1B6480(StrBuf1B64D0 *arg0, char arg1)
 {
     int n = arg0->mLen04;
     if (n < arg0->mCap00)
@@ -443,7 +443,7 @@ void StrBufAssign1B64F8(StrBuf1B60C8 *arg0, const char *arg1)
     arg0->mLen04 = strlen(arg0->mChars08);
 }
 
-void UnkObj1B6530::Method1B6530()
+void UnkObj1B6530::ClearString1B6530()
 {
     mField4 = 0;
     *mField8 = 0;
@@ -469,7 +469,7 @@ StrBuf1B6548 *StrBufNew1B6548(int arg0)
     return p;
 }
 
-void func_001B6590(void *arg0)
+void Free1B6590(void *arg0)
 {
     MemFree1BD978(arg0);
 }
@@ -557,7 +557,7 @@ int func_001B69B8(Pose1B6830 *arg0, AnimClip1B7 *arg1, f32 arg2, f32 arg3)
     return arg0->mField0C;
 }
 
-void UnkObj1B6F00::Method1B6F00()
+void UnkObj1B6F00::ClearBuffer1B6F00()
 {
     u8 *buf;
 
@@ -575,7 +575,7 @@ void ActionMemcpy1B6F30(UnkObj1B6F58 *arg0, UnkObj1B6F58 *arg1)
 
 void MemFree1BD978(void *); // 0x001BD978
 
-void func_001B6F58(UnkObj1B6F58 *arg0)
+void FreeBuffer1B6F58(UnkObj1B6F58 *arg0)
 {
     arg0->mField06 = 0;
     if (arg0->mField08 != 0)

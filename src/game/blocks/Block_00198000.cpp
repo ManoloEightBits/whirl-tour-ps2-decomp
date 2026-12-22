@@ -31,7 +31,7 @@ int func_00198090(int arg0)
     return result;
 }
 
-void func_00198330(int arg0, int arg1)
+void AddToList198330(int arg0, int arg1)
 {
     if (arg1 != 0)
     {
@@ -199,10 +199,10 @@ struct UnkObj199C88
 
     void Method199C58(u32 a, u32 b); // 0x00199C58
     void Method199C78(void *a, int b); // 0x00199C78
-    void Method199C88(); // 0x00199C88
-    void Method199CA8(int alignBits); // 0x00199CA8
+    void ResetCursor199C88(); // 0x00199C88
+    void AlignCursor199CA8(int alignBits); // 0x00199CA8
     u32 Method199CD8(int size, int alignBits); // 0x00199CD8
-    void Method199D60(); // 0x00199D60
+    void ResetCursor199D60(); // 0x00199D60
 };
 
 extern UnkObj199C88 data_00265CE8;
@@ -225,7 +225,7 @@ void UnkObj199C88::Method199C78(void *a, int b)
     mField10 = a;
 }
 
-void UnkObj199C88::Method199CA8(int alignBits)
+void UnkObj199C88::AlignCursor199CA8(int alignBits)
 {
     u32 align = 1 << alignBits;
     u32 rem = mField8 & (align - 1);
@@ -354,7 +354,7 @@ void func_00199BA0(int count, int alignBits, u32 *out0, u32 *out1, u32 *out2)
     *out2 = v1 + padded * 8;
 }
 
-void func_00199D80(int alignBits)
+void AlignGlobalCursor199D80(int alignBits)
 {
     u32 align = 1 << alignBits;
     u32 rem = data_00265CE8.mField8 & (align - 1);
@@ -392,7 +392,7 @@ void SetViewport19AE48(UnkObj19AE48 *arg0, int arg1, int arg2, int arg3, int arg
     glViewport(arg1, arg2, arg3, arg4);
 }
 
-void UnkObj199C88::Method199C88()
+void UnkObj199C88::ResetCursor199C88()
 {
     u32 tmp;
 
@@ -404,7 +404,7 @@ void UnkObj199C88::Method199C88()
     mField8 = (u32) mField0;
 }
 
-void UnkObj199C88::Method199D60()
+void UnkObj199C88::ResetCursor199D60()
 {
     u32 tmp;
 
@@ -520,7 +520,7 @@ void func_00199030()
 void ListAddHead1BD260(int);     // 0x001BD260
 extern f32 data_002659E8;
 
-void func_001982F0(int arg0, int enable)
+void AddTailIf1982F0(int arg0, int enable)
 {
     if (enable != 0)
     {
@@ -528,7 +528,7 @@ void func_001982F0(int arg0, int enable)
     }
 }
 
-void func_00198310(int arg0, int enable)
+void AddHeadIf198310(int arg0, int enable)
 {
     if (enable != 0)
     {
@@ -960,11 +960,11 @@ SceneEntry1986D8 *func_001986D8(UnkList1986D8 *arg0, int arg1, int arg2, int arg
 }
 
 struct UnkNode1BD3F0;
-SceneEntry1986D8 **func_001BD3F0(UnkNode1BD3F0 *);
+SceneEntry1986D8 **FindListEnd1BD3F0(UnkNode1BD3F0 *);
 
 void SceneEntryReinsert198640(SceneEntry1986D8 *arg0)
 {
-    SceneEntry1986D8 **head = func_001BD3F0((UnkNode1BD3F0 *)arg0);
+    SceneEntry1986D8 **head = FindListEnd1BD3F0((UnkNode1BD3F0 *)arg0);
     ListRemove1BD360(arg0);
     SceneEntry1986D8 *cur = *head;
     SceneEntry1986D8 *next;
@@ -1001,7 +1001,7 @@ void func_00235950(char *, const char *, va_list);
 void func_001990E8(const char *, f32, f32, f32);
 }
 
-void func_00199358(f32 x, f32 y, const char *fmt, ...)
+void PrintTextAt199358(f32 x, f32 y, const char *fmt, ...)
 {
     char buf[0x400];
     va_list ap;

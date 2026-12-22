@@ -9,7 +9,7 @@ void func_0021C640(void *); // 0x0021C640
 extern "C" void func_0021C7D0__FPvT0i(void *); // 0x0021C7D0
 void GetLocalMatrix1F3E90(int, void *); // 0x001F3E90
 void MatSetIdentity2090B0(void *); // 0x002090B0
-void func_00209800(void *, int, void *); // 0x00209800
+void MulMatrixRows209800(void *, int, void *); // 0x00209800
 void Matrix3TransposeCopy206868(f32 *, f32 *); // 0x00206868
 void func_002067A0(void *, void *, void *); // 0x002067A0
 extern char data_002AD9F0[]; // vtable of IVP_Constraint_Local
@@ -67,13 +67,13 @@ void IVP_Constraint_Local::ChangeTranslationAxes_Slot10()
     {
         i--;
     } while (i != -1);
-    func_00209800(sp0, 0, sp40);
+    MulMatrixRows209800(sp0, 0, sp40);
     i = 2;
     do
     {
         i--;
     } while (i != -1);
-    func_00209800((char *)this + 0x80, (int)sp40, sp70);
+    MulMatrixRows209800((char *)this + 0x80, (int)sp40, sp70);
     Matrix3TransposeCopy206868((f32 *)((char *)this + 0x80), (f32 *)sp40);
     i = 2;
     do
@@ -111,7 +111,7 @@ void IVP_Constraint_Local::ChangeTranslationAxes_Slot11(int arg)
     {
         i--;
     } while (i != -1);
-    func_00209800(sp0, arg, sp40);
+    MulMatrixRows209800(sp0, arg, sp40);
     Matrix3TransposeCopy206868((f32 *)((char *)this + 0x80), (f32 *)sp40);
 }
 

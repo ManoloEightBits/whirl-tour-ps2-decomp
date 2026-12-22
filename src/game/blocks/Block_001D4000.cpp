@@ -394,7 +394,7 @@ int func_001D64F8(int *arg0)
     return *arg0;
 }
 
-void func_001D6540(UnkObjV1D6540 *arg0, int arg1)
+void PushBack1D6540(UnkObjV1D6540 *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
     if (v->mCount >= v->mCap)
@@ -403,7 +403,7 @@ void func_001D6540(UnkObjV1D6540 *arg0, int arg1)
     v->mCount = v->mCount + 1;
 }
 
-void func_001D65A8(Obj1D65A8 *arg0, int arg1)
+void RemoveElem1D65A8(Obj1D65A8 *arg0, int arg1)
 {
     UnkPtrVec *v = &arg0->mVec08;
     int i = v->mCount02 - 1;
@@ -504,7 +504,7 @@ struct UnkVec204AE8
     int *mData08; // 0x08
 };
 
-void func_00204AE8(UnkVec204AE8 *);
+void GrowVec204AE8(UnkVec204AE8 *);
 
 void IVP_SurfaceManager_Ball_Slot5_001D56C8(UnkObj1D56C8 *arg0, Vec3f *arg1, int, int, int, UnkVec204AE8 *arg5, f32 f0)
 {
@@ -515,7 +515,7 @@ void IVP_SurfaceManager_Ball_Slot5_001D56C8(UnkObj1D56C8 *arg0, Vec3f *arg1, int
     int val = arg0->mField04;
     if (arg5->mCount04 >= arg5->mCap00)
     {
-        func_00204AE8(arg5);
+        GrowVec204AE8(arg5);
     }
     arg5->mData08[arg5->mCount04] = val;
     arg5->mCount04++;
@@ -832,7 +832,7 @@ void SetVec1D5410(char *arg0, const void *v)
 
 #include "common/vu0.h"
 
-void func_001F3EF8(void *, void *);
+void GetObjectMatrixNow1F3EF8(void *, void *);
 void MatSetIdentity2090B0(void *);
 extern "C" void MatRowsMulPoint209AA8(const void *m, const void *v, void *d);
 extern "C" void MatTransposeMulVec209B60(const void *m, const void *v, void *d);
@@ -842,7 +842,7 @@ void func_001D5118(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, i
 {
     VuMat m;
     if (arg1 != 0)
-        func_001F3EF8((void *)arg1, &m);
+        GetObjectMatrixNow1F3EF8((void *)arg1, &m);
     else
         MatSetIdentity2090B0(&m);
     VuVec a;
@@ -1197,7 +1197,7 @@ void func_001D8058(char *arg0, char *arg1, Quat1D7520 *arg2)
     MatTransposeMulVec209B60(arg0 + 0x100, &to, arg0 + 0xA0);
 }
 
-extern "C" void func_001F3EF8__FPvT0(char *, void *);
+extern "C" void GetObjectMatrixNow1F3EF8__FPvT0(char *, void *);
 extern "C" void MatFromAxisColumns205EB0__FP9Mat206328PC10Quad206328i(void *, const void *, int);
 extern "C" void func_00206660__FPvN20(const void *, const void *, void *);
 extern "C" void func_002090F0__FP12UnkObj2090F0(void *);
@@ -1212,12 +1212,12 @@ void func_001D4560(char *arg0, char *arg1, char *arg2, char *arg3, int arg4, int
 {
     VuMat from;
     if (arg1 != 0)
-        func_001F3EF8__FPvT0(arg1, &from);
+        GetObjectMatrixNow1F3EF8__FPvT0(arg1, &from);
     else
         MatSetIdentity2090B0(&from);
     VuMat to;
     if (arg6 != 0)
-        func_001F3EF8__FPvT0(arg6, &to);
+        GetObjectMatrixNow1F3EF8__FPvT0(arg6, &to);
     else
         MatSetIdentity2090B0(&to);
     VuMat both;

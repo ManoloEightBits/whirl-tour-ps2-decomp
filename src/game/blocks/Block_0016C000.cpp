@@ -68,7 +68,7 @@ void EnvObjCleanup14FB70(EnvObj *); // 0x0014FB70
 
 void MemFree1BD978(void *);         // 0x001BD978
 
-void func_0016FDB8(EnvObj *obj)
+void FreeEnvObj16FDB8(EnvObj *obj)
 {
     EnvObjCleanup14FB70(obj);
     MemFree1BD978(obj);

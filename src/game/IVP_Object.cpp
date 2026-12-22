@@ -9,7 +9,7 @@ int IVP_Object::GetField14() { return mField14; }
 
 int IVP_Real_Object_Fast_Static::GetField1C() { return mField1C; }
 
-void func_001EB2F0(u8 *, int); // 0x001EB2F0
+void Destroy1EB2F0(u8 *, int); // 0x001EB2F0
 
 void IVP_Real_Object_Fast_Static::DeletingDtor_001F2FE8(int flags)
 {
@@ -18,7 +18,7 @@ void IVP_Real_Object_Fast_Static::DeletingDtor_001F2FE8(int flags)
 
 void IVP_Real_Object_Fast::DeletingDtor_001F30C0(int flags)
 {
-    func_001EB2F0((u8 *)this + 0x44, 2);
+    Destroy1EB2F0((u8 *)this + 0x44, 2);
     IVP_Object::DeletingDtor_001F3E18(flags);
 }
 

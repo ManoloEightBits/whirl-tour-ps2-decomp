@@ -26,7 +26,7 @@ int FindResourceOfType5_1262B0(int id);                               // 0x00126
 void *func_00116560(UnkObjDef *, const Vec3f *pos, const Vec4f *rot, int); // 0x00116560: creates the physics object
 void func_0014FB08(EnvObj *, UnkObjDef *, int);          // 0x0014FB08
 void *FindResourceOfType3_1262E0(int id);                             // 0x001262E0: model by id
-void func_0012EE48(Pickup *);                            // 0x0012EE48
+void AddPickup12EE48(Pickup *);                            // 0x0012EE48
 
 static inline f32 AbsF(f32 x)
 {
@@ -375,12 +375,12 @@ Pickup::Pickup(const Vec3f *pos, UnkObjDef *objDef, PickupDef *def)
             func_0011CD80(0);
         }
     }
-    func_0012EE48(this);
+    AddPickup12EE48(this);
 }
 #endif
 
 // Defined after the constructor: GCC 2.95 cannot inline them there (it calls the out-of-line
-// copies, as the game does) but inlines them in func_0011B7B8 and KeyPickup's constructor.
+// copies, as the game does) but inlines them in Collect11B7B8 and KeyPickup's constructor.
 inline void Pickup::func_0011CC90(int enable)
 {
     for (int i = 0; i < mCount34; i++)
@@ -531,7 +531,7 @@ void func_0011CEB8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
     if ((u32)pickup->mState60 < 2)
     {
         pickup->OnCollected(player);
-        pickup->func_0011B7B8();
+        pickup->Collect11B7B8();
     }
 }
 
@@ -543,7 +543,7 @@ static inline void SpawnCollectEffect(Pickup *p)
         (new SoundEffect(p->mDef70->mSound9C, &p->mPos44, 0, 20.0f, 1.0f, 1.0f))->Start1419A0(1);
 }
 
-void Pickup::func_0011B7B8()
+void Pickup::Collect11B7B8()
 {
     if (mState60 == 4 || mState60 == 2)
         return;

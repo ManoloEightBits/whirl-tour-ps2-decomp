@@ -40,7 +40,7 @@ struct UnkObj2246E8 { char pad[0xA0]; };
 
 struct UnkObj1F7540;
 
-void func_001F74D0(UnkObj1F7540 *, int);
+void Destroy1F74D0(UnkObj1F7540 *, int);
 
 struct UnkObj20D930;
 
@@ -123,7 +123,7 @@ int VHashAdd224A08(int arg0, int arg1)
     UnkObj1F7540 tmp;
     tmp.mField00 = arg1;
     int res = func_0020D328(arg0, &tmp, HashKeyCRC32_224B88(arg0, arg1));
-    func_001F74D0(&tmp, 2);
+    Destroy1F74D0(&tmp, 2);
     return res;
 }
 
@@ -132,7 +132,7 @@ int VHashFind224A68(int arg0, int arg1)
     UnkObj1F7540 tmp;
     tmp.mField00 = arg1;
     int res = func_0020DB00(arg0, &tmp, HashKeyCRC32_224B88(arg0, arg1));
-    func_001F74D0(&tmp, 2);
+    Destroy1F74D0(&tmp, 2);
     return res;
 }
 

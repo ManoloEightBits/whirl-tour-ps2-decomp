@@ -135,7 +135,7 @@ int FETrickSub164::GetStatus189090()
     return 0;
 }
 
-void func_0018B4F8(UnkObj18B4F8 *arg0, int arg1, int arg2, const char *arg3)
+void InitNameEntry18B4F8(UnkObj18B4F8 *arg0, int arg1, int arg2, const char *arg3)
 {
     arg0->mField00 = arg2;
     arg0->mField04 = arg1;

@@ -219,19 +219,19 @@ int AI_Pedestrian::GetField184()
 struct EnvObj;
 struct UnkObj12FE80;
 void EnvObjCleanup14FB70(EnvObj *);         // 0x0014FB70
-void func_0012FE80(UnkObj12FE80 *, int);    // 0x0012FE80
-void func_0011A820(void *);                 // 0x0011A820
+void Destroy12FE80(UnkObj12FE80 *, int);    // 0x0012FE80
+void Destroy11A820(void *);                 // 0x0011A820
 void ActionMemFree151608(void *);                 // 0x00151608
 int PhysicsDestroy1F21A8(void *);          // 0x001F21A8
 void PhysicsClear1F34B0(void *, int);       // 0x001F34B0
 void PhysicsRelease1F3A70(void *);          // 0x001F3A70
-void func_00141950(void *, int);            // 0x00141950
+void DestroySoundEffect141950(void *, int);            // 0x00141950
 
 AI_Pedestrian::~AI_Pedestrian()
 {
     if (mField140 != 0)
-        func_0012FE80((UnkObj12FE80 *)mField140, 3);
-    func_0011A820((void *)mField13C);
+        Destroy12FE80((UnkObj12FE80 *)mField140, 3);
+    Destroy11A820((void *)mField13C);
     ActionMemFree151608(mField19C);
     if (mField150 != 0)
     {
@@ -248,9 +248,9 @@ AI_Pedestrian::~AI_Pedestrian()
         mField154 = 0;
     }
     if (mField184 != 0)
-        func_00141950((void *)mField184, 3);
+        DestroySoundEffect141950((void *)mField184, 3);
     if (mField188 != 0)
-        func_00141950(mField188, 3);
+        DestroySoundEffect141950(mField188, 3);
     EnvObjCleanup14FB70((EnvObj *)this);
 }
 

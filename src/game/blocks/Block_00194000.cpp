@@ -73,10 +73,10 @@ struct UnkObj194EC0
     void *mField80;        // 0x80
     void *mField84;        // 0x84
 
-    void Method194EC0();   // 0x00194EC0
+    void Destroy194EC0();   // 0x00194EC0
 };
 
-void UnkObj194EC0::Method194EC0()
+void UnkObj194EC0::Destroy194EC0()
 {
     MemFree1BD978(mField78);
     MemFree1BD978(mField80);
@@ -357,7 +357,7 @@ struct UnkObj1978E0
     int mField08; // 0x08
 };
 
-void func_001978E0(UnkObj1978E0 *arg0)
+void Unlink1978E0(UnkObj1978E0 *arg0)
 {
     ListRemove1BD360(arg0);
     arg0->mField08 = 0;
@@ -385,14 +385,14 @@ struct UnkObj196430
     void *mArrE0[1]; // 0xE0
 };
 
-void func_00196430(void *arg0Void, void *arg1)
+void SetAllEntries196430(void *arg0Void, void *arg1)
 {
     UnkObj196430 *arg0 = (UnkObj196430 *)arg0Void;
     for (int i = 0; i < arg0->mCountCC; i++)
         arg0->mArrE0[i] = arg1;
 }
 
-void func_00196460(UnkObj196430 *arg0, void *arg1, void *arg2)
+void ReplaceEntry196460(UnkObj196430 *arg0, void *arg1, void *arg2)
 {
     for (int i = 0; i < arg0->mCountCC; i++)
     {

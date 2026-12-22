@@ -528,7 +528,7 @@ int SOUND_SetChannelPitch1A6458(unsigned int arg0)
 #endif
 
 extern int data_00279190[];
-void func_001A5800(void)
+void ClearCounters1A5800(void)
 {
     data_00279190[0] = 0;
     data_00279190[1] = 0;

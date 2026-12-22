@@ -25,7 +25,7 @@ void func_0014C970(void *, int, void *); // 0x0014C970
 void func_00154E80(int);        // 0x00154E80
 int func_001557C8(u32);         // 0x001557C8
 void func_00154CF8(GameCtxSub5AC *, int); // 0x00154CF8
-int func_00155B48(f32 *, f32 *); // 0x00155B48
+int CompareFloatsDescending155B48(f32 *, f32 *); // 0x00155B48
 extern const char *const gLevelNames261C70[];      // "castle", "themepark", ... "tibet"
 extern const int gLevelMenuIds2A2C50[];
 extern const char *const gCharacterNames261C50[];  // "gavin", "niki", ... "marcus"
@@ -177,7 +177,7 @@ int GetVersusTimeCount154F80()
     return 11;
 }
 
-void func_00155030()
+void UnlockAll155030()
 {
     UnlockAllLevels155238();
     func_00155250();
@@ -335,25 +335,25 @@ int func_001560C0()
     return var_a0;
 }
 
-void func_00155368()
+void SetLevelFlag155368()
 {
     if (gGameCtx262250->mField18 == 0 &&
         (gGameCtx262250->mMode00 == 0 || gGameCtx262250->mMode00 == 3 || gGameCtx262250->mMode00 == 7))
         gGameCtx262250->mLevelFlags3A0[gGameCtx262250->mLevel14] = 1;
 }
 
-int func_001553C0()
+int GetLevelFlag1553C0()
 {
     return gGameCtx262250->mLevelFlags3A0[gGameCtx262250->mLevel14];
 }
 
-void func_001553E0(int n)
+void SetLevelBit1553E0(int n)
 {
     if (gGameCtx262250->mMode00 == 0 || gGameCtx262250->mMode00 == 3 || gGameCtx262250->mMode00 == 7)
         gGameCtx262250->mLevelBits3C0[gGameCtx262250->mLevel14][n] = 1;
 }
 
-s8 func_00155438(int n)
+s8 GetLevelBit155438(int n)
 {
     return gGameCtx262250->mLevelBits3C0[gGameCtx262250->mLevel14][n];
 }
@@ -584,13 +584,13 @@ int GetPlayerPadIndex155FC8(int player)
     return gGameCtx262250->mPad20[player];
 }
 
-int func_00155FE0()
+int GetMarkedCount155FE0()
 {
     return gGameCtx262250->mCount50C;
 }
 
 // Sets entry n once; the count of set entries goes into every player's mArr30C.
-void func_00155FF0(int n)
+void MarkEntryOnce155FF0(int n)
 {
     if (gGameCtx262250->mArr510[n] == 0)
     {
@@ -665,7 +665,7 @@ void func_001562E8()
 }
 
 void func_00151D20(int);          // 0x00151D20
-int func_00142320();              // 0x00142320
+int GetSoundEffects142320();              // 0x00142320
 void SetFxVolume1425E0(int, f32);     // 0x001425E0
 extern int data_0025E5DC;
 extern const int data_002A2DB8[];
@@ -677,11 +677,11 @@ void func_00154E80(int arg0)
     func_00151D20(arg0);
 }
 
-void func_00154F88(f32 vol)
+void SetFxVolume154F88(f32 vol)
 {
     gGameCtx262250->mFxVolume = vol;
     if (data_0025E5DC != 0)
-        SetFxVolume1425E0(func_00142320(), vol);
+        SetFxVolume1425E0(GetSoundEffects142320(), vol);
 }
 
 int func_00155198()
@@ -696,7 +696,7 @@ void func_001551C0()
     gGameCtx262250->mField120 = 0;
 }
 
-const char *func_00155200()
+const char *GetLevelName155200()
 {
     return gLevelNames261C70[gGameCtx262250->mLevel14];
 }
@@ -792,7 +792,7 @@ int func_00155940()
 }
 }
 
-int func_00155B48(f32 *arg0, f32 *arg1)
+int CompareFloatsDescending155B48(f32 *arg0, f32 *arg1)
 {
     if (*arg0 < *arg1)
         return 1;
@@ -801,7 +801,7 @@ int func_00155B48(f32 *arg0, f32 *arg1)
     return 0;
 }
 
-int func_00155B80(f32 *arg0, f32 *arg1)
+int CompareFloatsAscending155B80(f32 *arg0, f32 *arg1)
 {
     if (*arg0 < *arg1)
         return -1;
@@ -900,7 +900,7 @@ void func_00154FD8()
         func_00125D00(gGameCtx262250->mObjs334[i]);
 }
 
-const char *func_00155090(int arg0)
+const char *GetLevelText155090(int arg0)
 {
     return GetText151D40(data_002A2CD8[gGameCtx262250->mLevel14][arg0]);
 }
@@ -981,7 +981,7 @@ void func_00155C58(int arg0, int arg1, int arg2, f32 arg3)
     sub->mArr04[3].mField00 = arg3;
     sub->mArr04[3].mField04 = arg1;
     strcpy(sub->mArr04[3].mName0C, gGameCtx262250->mName1E8);
-    qsort(sub->mArr04, 4, sizeof(GameCtxSub1C), (int (*)(const void *, const void *))func_00155B48);
+    qsort(sub->mArr04, 4, sizeof(GameCtxSub1C), (int (*)(const void *, const void *))CompareFloatsDescending155B48);
     int n = sub->mCount00 + 1;
     sub->mCount00 = (n < 4) ? n : 3;
 }

@@ -143,7 +143,7 @@ extern "C" void _$_7FESub08(void *, int);
 
 void Release198F38(void *);
 
-void func_001190B8(UnkObj1190B8 *, int);
+void Destroy1190B8(UnkObj1190B8 *, int);
 
 void func_00158678(void *, int);
 
@@ -186,7 +186,7 @@ int UnkObj111EB8::GetField68()
 
 int func_001433F8(void *);               // 0x001433F8
 void PlayStreamAtOptionVolume1431D8(void *);              // 0x001431D8
-void *func_00143100(const char *, int);  // 0x00143100
+void *PlayVagStream143100(const char *, int);  // 0x00143100
 void SetStreamVolume1432A0(void *, f32);         // 0x001432A0
 
 void UpdateMenuMusic111ED8(UnkObj111ED8 *arg0, int arg1)
@@ -200,7 +200,7 @@ void UpdateMenuMusic111ED8(UnkObj111ED8 *arg0, int arg1)
         }
         else if (arg1 != 0)
         {
-            void *snd = func_00143100("BGM:pean_hip", 4);
+            void *snd = PlayVagStream143100("BGM:pean_hip", 4);
             arg0->mField6C = snd;
             if (snd != 0)
                 SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
@@ -208,14 +208,14 @@ void UpdateMenuMusic111ED8(UnkObj111ED8 *arg0, int arg1)
     }
 }
 
-void func_00143270(void *); // 0x00143270
+void StopSoundStream143270(void *); // 0x00143270
 void StopStream143170(void *, int); // 0x00143170
 
 void func_00111F60(UnkObj111ED8 *arg0)
 {
     if (arg0->mField6C != 0)
     {
-        func_00143270(arg0->mField6C);
+        StopSoundStream143270(arg0->mField6C);
         StopStream143170(arg0->mField6C, 4);
         arg0->mField6C = 0;
     }
@@ -238,7 +238,7 @@ void func_00112028(int, char *arg0)
     }
     UnkObj1190B8 *p7C = *(UnkObj1190B8 **)(arg0 + 0x7C);
     if (p7C != 0)
-        func_001190B8(p7C, 3);
+        Destroy1190B8(p7C, 3);
     void *p6C = *(void **)(arg0 + 0x6C);
     if (p6C != 0)
         StopStream143170(p6C, 4);

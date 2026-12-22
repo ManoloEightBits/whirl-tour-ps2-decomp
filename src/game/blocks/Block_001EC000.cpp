@@ -135,7 +135,7 @@ int func_001EEBB0(int arg0)
     return arg0;
 }
 
-void func_001EF3C0(UnkObj1EF3C0 *arg0, int arg1)
+void PushBack1EF3C0(UnkObj1EF3C0 *arg0, int arg1)
 {
     UnkVec20D0B0 *v = &arg0->mVec18;
     if (v->mCount >= v->mCap)
@@ -533,7 +533,7 @@ void func_001EDD00(char *arg0, char *arg1, int arg2, char *arg3, char *arg4)
         ((Bit64 **)*(int *)(temp_s0_2 + 4))[*(u16 *)(temp_s0_2 + 2)] = temp_s1_2;
         *(u16 *)(temp_s0_2 + 2) = *(u16 *)(temp_s0_2 + 2) + 1;
     }
-    func_001EF3C0((UnkObj1EF3C0 *)arg0, (int)arg3);
+    PushBack1EF3C0((UnkObj1EF3C0 *)arg0, (int)arg3);
     int var_s2 = *(u16 *)(arg3 + 2) - 1;
     int var_s0 = 0;
     if (var_s2 >= 0)

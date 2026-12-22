@@ -148,10 +148,10 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   `DD_Collision_Listener` uses its implicit constructor, which needs the base's `int flags = 1` default.
   If two classes' key functions share our file but not the game's TU, GCC may also inline one class's
   `__tf` into the other's: keep separate game TUs in separate files (`IVP_Listener_Collision.cpp`).
-- **A function that is both inlined and present out of line is an inline member.** `Pickup::func_0011B7B8`
+- **A function that is both inlined and present out of line is an inline member.** `Pickup::Collect11B7B8`
   contains the whole body of `Pickup::func_0011CD80(1)`, which also exists on its own at `0x0011CD80`:
   defining it inline in the class gives both (the out-of-line copy comes from the key-function TU).
-- **An inline helper can change the schedule of a call's arguments.** In `Pickup::func_0011B7B8`,
+- **An inline helper can change the schedule of a call's arguments.** In `Pickup::Collect11B7B8`,
   `new UnkEffect(mDef70->field_0x9C, &mPos44, ...)` written in place lets GCC move the `mDef70` reload
   after the copy of the new object into `$a0`, so it gets `$v0` instead of the game's `$v1`. The same
   code in a `static inline` function taking the pickup matches (`SpawnCollectEffect`). A `static inline`
@@ -717,7 +717,7 @@ also those that later passes delete, and the notes. So:
     `(f32 time, int points)` (the callee's code is the same, `$a0` and `$f12` either way) `UpdateBestHold185FD8` matches and
     `func_00186178` still does.
   - *A float argument that is a constant.* `0x00135AE8` keeps the `0.0f` of a compare in `$f12` because the call after it
-    passes `0.0f` (`func_001BDE60(o, 0.0f)`); declaring the callee `(int)` puts the zero in `$f1`.
+    passes `0.0f` (`SplitWholeAndFraction1BDE60(o, 0.0f)`); declaring the callee `(int)` puts the zero in `$f1`.
   - *A missing pointer argument.* `func_00187160` reads `$a0` fields; declared `()`, its callers move `this` to `$s1` after the
     first save, declared `(void *)` and called with the object they match (`0x001875A0`, `0x00187650`).
   Before trying variants on a prologue or argument-register difference, check the callee's draft (`inspect_tu.py --func` shows

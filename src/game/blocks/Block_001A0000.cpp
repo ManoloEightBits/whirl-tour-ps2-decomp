@@ -586,7 +586,7 @@ void func_001A0520(int n)
 #endif
 
 void FlushCache(int); // 0x00239BE0
-void func_001A0B18(unsigned int arg0)
+void SendGifChain1A0B18(unsigned int arg0)
 {
     FlushCache(0);
     *(volatile unsigned int *)0x1000A030 = arg0 & 0x0FFFFFFF;

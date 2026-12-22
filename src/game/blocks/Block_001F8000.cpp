@@ -6,7 +6,7 @@
 
 extern "C" void func_001F7B18(void *);         // 0x001F7B18
 extern "C" void func_001FA198(void *, void *); // 0x001FA198
-extern "C" void func_001FA248(void *, void *); // 0x001FA248
+extern "C" void PushBack1FA248(void *, void *); // 0x001FA248
 
 struct UnkIVP1F9FC8
 {
@@ -188,7 +188,7 @@ void Nop1F98B0()
 
 }
 
-int func_001F99A8(UnkObj1F99A8 *arg0, int arg1)
+int ContainsElemValue1F99A8(UnkObj1F99A8 *arg0, int arg1)
 {
     UnkPtrVec1F99A8 *v = &arg0->mVec1C;
     int i = v->mCount - 1;
@@ -237,7 +237,7 @@ void func_001F9C60(char *arg0)
 
 #ifdef NON_MATCHING
 // 30/38 diffs at 0x001F9D48: arr = arg1 + 0xC passed via $a0 before $s2
-void func_001F9E80(UnkObj1F9E80 *, int); // 0x001F9E80
+void PushBack1F9E80(UnkObj1F9E80 *, int); // 0x001F9E80
 void func_001F9D48(int arg0, char *arg1)
 {
     char *v1 = 0;
@@ -248,7 +248,7 @@ void func_001F9D48(int arg0, char *arg1)
         do
         {
             char *item = (*(char ***)(arr + 4))[i];
-            func_001F9E80((UnkObj1F9E80 *)arg0, (int)item);
+            PushBack1F9E80((UnkObj1F9E80 *)arg0, (int)item);
             *(int *)(item + 0x16C) = arg0;
             v1 = *(char **)(item + 0xC);
             i++;
@@ -258,7 +258,7 @@ void func_001F9D48(int arg0, char *arg1)
 }
 #endif
 
-void func_001F9E80(UnkObj1F9E80 *arg0, int arg1)
+void PushBack1F9E80(UnkObj1F9E80 *arg0, int arg1)
 {
     UnkVec20D0B0 *v = &arg0->mVecC;
     if (v->mCount >= v->mCap)
@@ -269,7 +269,7 @@ void func_001F9E80(UnkObj1F9E80 *arg0, int arg1)
     v->mCount = v->mCount + 1;
 }
 
-int func_001F9F80(UnkObj1F9E80 *arg0, int arg1)
+int ContainsElem1F9F80(UnkObj1F9E80 *arg0, int arg1)
 {
     UnkVec20D0B0 *v = &arg0->mVecC;
     int i = v->mCount - 1;
@@ -302,7 +302,7 @@ void func_001FA0D0(int unused, UnkObj1FA0D0 *arg1)
 
 void func_001FA148(IVP_Controller *controller, void *core)
 {
-    func_001FA248(core, controller);
+    PushBack1FA248(core, controller);
 }
 
 void func_001FA170(IVP_Controller *controller, void *core)
@@ -312,7 +312,7 @@ void func_001FA170(IVP_Controller *controller, void *core)
 
 void func_001F89E8(int, void *, int); // 0x001F89E8
 
-void func_001FA248(UnkObj1FA248 *arg0, int arg1)
+void PushBack1FA248(UnkObj1FA248 *arg0, int arg1)
 {
     UnkVec20D0B0 *v = &arg0->mVec160;
     if (v->mCount >= v->mCap)
@@ -324,7 +324,7 @@ void func_001FA248(UnkObj1FA248 *arg0, int arg1)
     func_001F89E8(arg0->mField16C, arg0, arg1);
 }
 
-void func_001FA2C8(UnkObj1FA2C8 *arg0, int arg1, int arg2)
+void SwapElems1FA2C8(UnkObj1FA2C8 *arg0, int arg1, int arg2)
 {
     UnkArr1FA2C8 *s = &arg0->mArr1C;
     int *p = s->mData;
@@ -606,7 +606,7 @@ void func_001F8138(void *arg0Void, char *arg1)
     for (int i = 0; i < (int)vArg->mCount02; i++)
     {
         char *s0 = (char *)vArg->mElems04[i];
-        func_001F9E80((UnkObj1F9E80 *)arg0, (int)s0);
+        PushBack1F9E80((UnkObj1F9E80 *)arg0, (int)s0);
         *(void **)(s0 + 0x16C) = arg0;
         v1 = *(char **)(s0 + 0xC);
     }
@@ -619,7 +619,7 @@ void func_001F8138(void *arg0Void, char *arg1)
         for (int j = v160->mCount02 - 1; j >= 0; j--)
         {
             int s0 = (int)v160->mElems04[j];
-            if (func_001F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
+            if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
             {
                 func_001F9AA0(arg0, s0);
             }
@@ -673,7 +673,7 @@ struct UnkObj1F9EE8
     UnkVec1F9EE8 mVec0C;
 };
 
-void func_001F9EE8(UnkObj1F9EE8 *arg0, int arg1)
+void RemoveElem1F9EE8(UnkObj1F9EE8 *arg0, int arg1)
 {
     UnkVec1F9EE8 *v = &arg0->mVec0C;
     int i = v->mCount02 - 1;
@@ -707,7 +707,7 @@ void func_001F98B8(char *arg0)
         for (int j = v160->mCount02 - 1; j >= 0; j--)
         {
             int s0 = (int)v160->mElems04[j];
-            if (func_001F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
+            if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
             {
                 func_001F9AA0(arg0, s0);
             }
@@ -838,7 +838,7 @@ void func_001F9B48(char *arg0)
             for (int s1 = *(u16 *)(v1_2 + 2) - 1; s1 >= 0; s1--)
             {
                 int s0 = ((int *)*(int *)(v1_2 + 4))[s1];
-                if (func_001F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
+                if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
                 {
                     func_001F9AA0(arg0, s0);
                 }

@@ -126,7 +126,7 @@ int func_0012ECC0()
     return data_0025E19C + 0x10;
 }
 
-void func_0012EEB8(int *arg0, int arg1)
+void PushEntry12EEB8(int *arg0, int arg1)
 {
     int sp0;
 
@@ -138,7 +138,7 @@ void *MemAlloc1BD958(int);          // 0x001BD958
 void *ArrayCreate1BB0E0(int);       // 0x001BB0E0
 void func_0012D1C0(UnkObj12D0F0 *); // 0x0012D1C0
 
-UnkObj12D0F0 *func_0012D120()
+UnkObj12D0F0 *CreateNameTables12D120()
 {
     UnkObj12D0F0 *p = (UnkObj12D0F0 *)MemAlloc1BD958(8);
     if (p != 0)
@@ -199,7 +199,7 @@ struct UnkObj12FE80
 
 void __builtin_delete(void *); // 0x00100C08
 
-void func_0012FE80(UnkObj12FE80 *arg0, int arg1)
+void Destroy12FE80(UnkObj12FE80 *arg0, int arg1)
 {
     MemFree1BD978(arg0->mField2C);
     if (arg1 & 1)
@@ -215,7 +215,7 @@ struct UnkObj12D0B8
 
 u32 HashStringCRC32(const char *); // 0x001B1CD0
 
-void func_0012D0B8(UnkObj12D0B8 *arg0, const char *arg1)
+void SetNameAndCrc12D0B8(UnkObj12D0B8 *arg0, const char *arg1)
 {
     arg0->mStr00 = arg1;
     arg0->mCrc04 = HashStringCRC32(arg1);
@@ -278,10 +278,10 @@ struct UnkObj12F248
 {
     char pad00[0x9C];
     int mArr9C[1]; // 0x9C
-    int Method12F248(int arg1);
+    int GetPlayer12F248(int arg1);
 };
 
-int UnkObj12F248::Method12F248(int arg1)
+int UnkObj12F248::GetPlayer12F248(int arg1)
 {
     return this->mArr9C[arg1];
 }
@@ -302,7 +302,7 @@ void func_0012F258(UnkObj12F248 *arg0, int arg1)
     func_00122DC8((Player *)arg0->mArr9C[arg1]);
 }
 
-void func_0012F280(UnkObj12F248 *arg0, int arg1)
+void GetPlayerScooterPtr8412F280(UnkObj12F248 *arg0, int arg1)
 {
     ((Player *)arg0->mArr9C[arg1])->GetScooterPtr84();
 }
@@ -371,7 +371,7 @@ extern "C" void *__builtin_new(unsigned int);
 void Mat4x4Identity1B38D0(void *);     // 0x001B38D0
 void func_0012EBF8(void *);     // 0x0012EBF8
 void func_0012ED40(void *, f32); // 0x0012ED40
-void func_0012EEB8(int *, int); // 0x0012EEB8
+void PushEntry12EEB8(int *, int); // 0x0012EEB8
 
 struct UnkMgr12EB98
 {
@@ -407,9 +407,9 @@ void func_0012ECD0(f32 arg0)
 
 struct Pickup;
 
-void func_0012EE48(Pickup *arg0)
+void AddPickup12EE48(Pickup *arg0)
 {
-    func_0012EEB8((int *)GetMgr12EB98(), (int)arg0);
+    PushEntry12EEB8((int *)GetMgr12EB98(), (int)arg0);
 }
 
 void func_001AF3F8(u8 *, int, Vec4f *); // 0x001AF3F8
@@ -459,7 +459,7 @@ struct UnkObj12F2A8
     int mArrC4[10]; // 0xC4
 };
 
-void func_0012F2A8(UnkObj12F2A8 *arg0, int arg1, int arg2)
+void AddPlayer12F2A8(UnkObj12F2A8 *arg0, int arg1, int arg2)
 {
     arg0->mArrC4[arg0->mCount98] = arg2;
     arg0->mArr9C[arg0->mCount98++] = arg1;
@@ -558,7 +558,7 @@ struct UnkRing130A00
     UnkRing130A00Entry *mEntries10;
 };
 
-void func_00130A00(UnkRing130A00 *arg0)
+void NextEntry130A00(UnkRing130A00 *arg0)
 {
     int i = 0;
     int n = arg0->mCountC;
@@ -569,7 +569,7 @@ void func_00130A00(UnkRing130A00 *arg0)
     } while ((arg0->mEntries10[arg0->mIndex8].mFlags0 & 6) && i < n);
 }
 
-void func_00130A60(UnkRing130A00 *arg0)
+void PrevEntry130A60(UnkRing130A00 *arg0)
 {
     int i = 0;
     int n = arg0->mCountC;
@@ -678,7 +678,7 @@ struct UnkAvg12FEC8
     f32 *mBuf2C;
 };
 
-void func_0012FEC8(UnkAvg12FEC8 *arg0, f32 fparg0)
+void AddToAverage12FEC8(UnkAvg12FEC8 *arg0, f32 fparg0)
 {
     f32 sum = 0.0f;
     u8 i;
@@ -709,7 +709,7 @@ int func_0012CE68(int arg0, int arg1, int arg2)
     return 0;
 }
 
-UnkMgr12EB98 *func_0012E9C0(UnkMgr12EB98 *arg0)
+UnkMgr12EB98 *InitMgr12E9C0(UnkMgr12EB98 *arg0)
 {
     arg0->mArr00 = ArrayCreate1BB0E0(4);
     Mat4x4Identity1B38D0(arg0->mSub10);
@@ -732,14 +732,14 @@ void func_0012F120(UnkList12F120 *arg0)
         func_00123238(arg0->mArr9C[i]);
 }
 
-void func_0012F408(UnkList12F120 *arg0)
+void DestroyPlayers12F408(UnkList12F120 *arg0)
 {
     for (int i = 0; i < arg0->mCount98; i++)
         arg0->mArr9C[i]->Destroy123258();
     arg0->mCount98 = 0;
 }
 
-void func_0012F470(UnkList12F120 *arg0)
+void FreePlayerList12F470(UnkList12F120 *arg0)
 {
     for (int i = 0; i < arg0->mCount98; i++)
         arg0->mArr9C[i]->Destroy123258();
@@ -988,7 +988,7 @@ void *func_0012CBD8(UnkObj12CBD8 *arg0, int arg1, int arg2, const void *arg3, in
     return sp0;
 }
 
-void *func_00142320();
+void *GetSoundEffects142320();
 int func_0012F1B8(void *, int);
 extern "C" {
 void func_00121B88(void *, f32);
@@ -1012,7 +1012,7 @@ void func_0012EF78(void *arg0Void, f32 fparg0)
     Vec3f sp60;
     char pad6C[0x14];
     int fp = 0;
-    char *sp80 = (char *)func_00142320();
+    char *sp80 = (char *)GetSoundEffects142320();
     for (int i = 0; i < *(int *)(arg0 + 0x98); i++)
     {
         void **arr = (void **)(arg0 + 0x9C);

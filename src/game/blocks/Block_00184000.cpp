@@ -20,10 +20,10 @@ struct UnkObj185760
     void *mField1C;       // 0x1C
     void *mField20;       // 0x20
 
-    void Method185760();  // 0x00185760
+    void Destroy185760();  // 0x00185760
 };
 
-void UnkObj185760::Method185760()
+void UnkObj185760::Destroy185760()
 {
     MemFree1BD978(mField14);
     MemFree1BD978(mField18);
@@ -180,7 +180,7 @@ struct EnvObj;
 void EnvObjCleanup14FB70(EnvObj *); // 0x0014FB70
 void func_00186680(int);            // 0x00186680
 
-void func_00184480(EnvObj *obj)
+void FreeEnvObj184480(EnvObj *obj)
 {
     EnvObjCleanup14FB70(obj);
     MemFree1BD978(obj);
@@ -325,7 +325,7 @@ struct UnkScooterArgC
 
 void func_00187650(int); // 0x00187650
 
-void func_00185F50(TrickCombo *combo, UnkScooterArgC *arg1)
+void AddComboTrick185F50(TrickCombo *combo, UnkScooterArgC *arg1)
 {
     func_00187650((int)combo->mField00);
     if (combo->mCount04 < 40)
@@ -361,7 +361,7 @@ UnkObj187E78 *func_00187E78(UnkObj187E78 *arg0, int arg1, int arg2, void *arg3, 
 
 void __builtin_delete(void *); // 0x00100C08
 
-void func_00187EE8(UnkObj187E78 *arg0, int arg1)
+void Destroy187EE8(UnkObj187E78 *arg0, int arg1)
 {
     MemFree1BD978(arg0->mField08);
     if (arg1 & 1)
@@ -507,7 +507,7 @@ struct UnkObj1873B8
     void *mField88; // 0x88
 };
 
-void func_001873B8(UnkObj1873B8 *arg0, int arg1)
+void Destroy1873B8(UnkObj1873B8 *arg0, int arg1)
 {
     if (arg0->mField00 != 0)
         __builtin_vec_delete(arg0->mField00);
@@ -637,12 +637,12 @@ struct Obj185DC0
     int pad04;
     void *mField08;
 };
-void func_00185DC0(Obj185DC0 *arg0, int arg1)
+void Destroy185DC0(Obj185DC0 *arg0, int arg1)
 {
     __builtin_delete(arg0->mField08);
     UnkObj1873B8 *t = arg0->mField00;
     if (t != 0)
-        func_001873B8(t, 3);
+        Destroy1873B8(t, 3);
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
@@ -1222,7 +1222,7 @@ int func_00184F38(char *arg0, char *arg1, int arg2, int arg3)
 }
 #endif
 
-const char *func_00187428(int arg0, void *arg1)
+const char *GetEntryTrickName187428(int arg0, void *arg1)
 {
     if (*(int *)arg1 >= 0)
         return GetTrickName125940(*(int *)arg1);

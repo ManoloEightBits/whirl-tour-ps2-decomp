@@ -12,7 +12,7 @@ struct AnimModel
 void func_00161978(void *);    // 0x00161978
 f32 FastAtan2_1B1048(f32, f32);   // 0x001B1048
 int func_0012F258(void *, int); // 0x0012F258
-int func_0012F280(void *, int); // 0x0012F280
+int GetPlayerScooterPtr8412F280(void *, int); // 0x0012F280
 void func_0011A3E0(void *, int); // 0x0011A3E0
 int PhysicsDestroy1F21A8(void *); // 0x001F21A8
 void PhysicsClear1F34B0(void *, int); // 0x001F34B0
@@ -317,7 +317,7 @@ f32 AI_Boss::GetAttackField94(int i, int j)
     return mAttack1D8->mArray94[i][j];
 }
 
-void AI_Boss::Method15ED98()
+void AI_Boss::UpdateHeading15ED98()
 {
     mField170 = FastAtan2_1B1048(mFieldD0, mFieldD8);
 }
@@ -364,7 +364,7 @@ int AI_Boss::Method15E9F8()
     if (idx >= 4)
         return 0;
     else
-        return func_0012F280(mField98, idx);
+        return GetPlayerScooterPtr8412F280(mField98, idx);
 }
 
 void AI_Boss::Method15EE30()

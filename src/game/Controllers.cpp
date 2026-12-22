@@ -242,7 +242,7 @@ void MotionCtrl::Slot5(void *arg0, void *)
 }
 #endif
 
-void IP_RotCtrl::func_00118300(void *arg)
+void IP_RotCtrl::SetQuatFromMatrix118300(void *arg)
 {
     Vec4f q;
     MatToQuat1B2DF0(&q, arg);

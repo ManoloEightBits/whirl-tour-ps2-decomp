@@ -436,18 +436,18 @@ void func_00170B30(char *arg0, f32 fparg0)
 struct Scooter;
 extern "C" void func_00198B30(void *);
 extern "C" void func_00151608__FPv(void *);
-extern "C" void func_0012FE80__FP12UnkObj12FE80i(void *, int);
-extern "C" void func_0018F8D8__FPPvi(void *, int);
-extern "C" void func_00185DC0(void *, int);
+extern "C" void Destroy12FE80__FP12UnkObj12FE80i(void *, int);
+extern "C" void Destroy18F8D8__FPPvi(void *, int);
+extern "C" void Destroy185DC0(void *, int);
 extern "C" void Release198F38__FPv(void *);
 extern "C" void func_0018FA18__FPv(void *);
-extern "C" void Method185760__12UnkObj185760(void *);
-extern "C" void func_0011A820__FPv(void *);
+extern "C" void Destroy185760__12UnkObj185760(void *);
+extern "C" void Destroy11A820__FPv(void *);
 extern "C" void PhysicsRelease1F3A70__FPv(void *);
 extern "C" void Destroy__12UnkObj1804E8(void *);
-extern "C" void Method194EC0__12UnkObj194EC0(void *);
+extern "C" void Destroy194EC0__12UnkObj194EC0(void *);
 extern "C" void func_00141A18__9UnkEffect(void *);
-extern "C" void func_00141950__FPvi(void *, int);
+extern "C" void DestroySoundEffect141950__FPvi(void *, int);
 extern "C" void func_001F39D0__FPv(void *);
 
 void DestroyScooter171DE0(Scooter *arg0)
@@ -457,20 +457,20 @@ void DestroyScooter171DE0(Scooter *arg0)
     func_00151608__FPv(*(void **)(p + 0x14));
     if (*(void **)(p + 0x1A4) != 0)
     {
-        func_0012FE80__FP12UnkObj12FE80i(*(void **)(p + 0x1A4), 3);
+        Destroy12FE80__FP12UnkObj12FE80i(*(void **)(p + 0x1A4), 3);
     }
     if (*(void **)(p + 0x1F0) != 0)
     {
-        func_0018F8D8__FPPvi(*(void **)(p + 0x1F0), 3);
+        Destroy18F8D8__FPPvi(*(void **)(p + 0x1F0), 3);
     }
     if (*(void **)(p + 0x500) != 0)
     {
-        func_00185DC0(*(void **)(p + 0x500), 3);
+        Destroy185DC0(*(void **)(p + 0x500), 3);
     }
     Release198F38__FPv(*(void **)(p + 0x528));
     func_0018FA18__FPv(*(void **)(p + 0x208));
-    Method185760__12UnkObj185760(*(void **)(p + 0x20C));
-    func_0011A820__FPv(*(void **)(p + 0x1A0));
+    Destroy185760__12UnkObj185760(*(void **)(p + 0x20C));
+    Destroy11A820__FPv(*(void **)(p + 0x1A0));
     PhysicsRelease1F3A70__FPv(*(void **)(p + 0x1D8));
     MemFree1BD978(*(void **)(p + 0x1C4));
     MemFree1BD978(*(void **)(p + 0x1C8));
@@ -494,7 +494,7 @@ void DestroyScooter171DE0(Scooter *arg0)
     {
         for (int j = 0; j < s->cnt[i]; j++)
         {
-            Method194EC0__12UnkObj194EC0(s->arr[i][j]);
+            Destroy194EC0__12UnkObj194EC0(s->arr[i][j]);
         }
     }
 
@@ -505,22 +505,22 @@ void DestroyScooter171DE0(Scooter *arg0)
         func_00141A18__9UnkEffect(s->e2[i]);
         func_00141A18__9UnkEffect(s->e3[i]);
         func_00141A18__9UnkEffect(s->e4[i]);
-        if (s->e0[i] != 0) func_00141950__FPvi(s->e0[i], 3);
-        if (s->e1[i] != 0) func_00141950__FPvi(s->e1[i], 3);
-        if (s->e2[i] != 0) func_00141950__FPvi(s->e2[i], 3);
-        if (s->e3[i] != 0) func_00141950__FPvi(s->e3[i], 3);
-        if (s->e4[i] != 0) func_00141950__FPvi(s->e4[i], 3);
+        if (s->e0[i] != 0) DestroySoundEffect141950__FPvi(s->e0[i], 3);
+        if (s->e1[i] != 0) DestroySoundEffect141950__FPvi(s->e1[i], 3);
+        if (s->e2[i] != 0) DestroySoundEffect141950__FPvi(s->e2[i], 3);
+        if (s->e3[i] != 0) DestroySoundEffect141950__FPvi(s->e3[i], 3);
+        if (s->e4[i] != 0) DestroySoundEffect141950__FPvi(s->e4[i], 3);
     }
 
     func_00141A18__9UnkEffect(*(void **)(p + 0x358));
     if (*(void **)(p + 0x358) != 0)
     {
-        func_00141950__FPvi(*(void **)(p + 0x358), 3);
+        DestroySoundEffect141950__FPvi(*(void **)(p + 0x358), 3);
     }
     func_00141A18__9UnkEffect(*(void **)(p + 0x370));
     if (*(void **)(p + 0x370) != 0)
     {
-        func_00141950__FPvi(*(void **)(p + 0x370), 3);
+        DestroySoundEffect141950__FPvi(*(void **)(p + 0x370), 3);
     }
     func_001F39D0__FPv(*(void **)(p + 0x1D0));
     MemFree1BD978(p);

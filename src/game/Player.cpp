@@ -17,7 +17,7 @@ void func_0011EE30(void *obj, void *p);              // 0x0011EE30
 void func_0017E2A0(Scooter *s, f32 val);             // 0x0017E2A0
 void func_00172060(Scooter *s);                      // 0x00172060
 void func_0017F288(Scooter *s, void *a, void *b);    // 0x0017F288
-void func_0017F728(Scooter *s);                      // 0x0017F728
+void AddComboHealth17F728(Scooter *s);                      // 0x0017F728
 void Release198F38(void *);                          // 0x00198F38
 void DestroyScooter171DE0(Scooter *);                       // 0x00171DE0
 struct UnkSub11F_08
@@ -234,7 +234,7 @@ int Player::GetScooterField6C()
 
 void Player::Action17F728()
 {
-    func_0017F728(mScooter);
+    AddComboHealth17F728(mScooter);
 }
 
 void Player::Action17E468()
@@ -254,7 +254,7 @@ int Player::Action17E478()
 
 int Player::IsScooterState4()
 {
-    return mScooter->func_0017E4B8() == 4;
+    return mScooter->GetScooterState17E4B8() == 4;
 }
 
 void Player::Action17E4A0()
@@ -284,7 +284,7 @@ void Player::Action17ED58_100FA()
 
 int Player::Action17E4B8()
 {
-    return mScooter->func_0017E4B8();
+    return mScooter->GetScooterState17E4B8();
 }
 
 void Player::ClearScooterField9C()
@@ -349,7 +349,7 @@ void Player::SetScooterFieldC8(f32 val)
 
 int Player::Action17F718()
 {
-    return mScooter->func_0017F718();
+    return mScooter->IsComboEmpty17F718();
 }
 
 int Player::GetScooterField504()
@@ -625,7 +625,7 @@ int Player::GetScooterField500()
 // key string: 0x001238C0 is "player_hit_bossattack", 0x001238E8 "player_hit_bossattackthrow". Both
 // pass a float at +0x10 of one actor to the other actor's Scooter; the first takes the Scooter from
 // `other`, the second from `self`.
-void func_001238C0(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void OnPlayerHitBossAttack1238C0(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     UnkAttackActor *attack = (UnkAttackActor *)self->mActorA8;
     Player *player = (Player *)other->mActorA8;
@@ -640,14 +640,14 @@ void func_001238E8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
 }
 
 // "player_enter_vehicle"
-void func_00123910(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void OnPlayerEnterVehicle123910(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     Player *player = (Player *)other->mActorA8;
     player->mVehicle3C = self;
 }
 
 // "player_leave_vehicle"
-void func_00123920(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void OnPlayerLeaveVehicle123920(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     Player *player = (Player *)other->mActorA8;
     player->mVehicle3C = 0;
@@ -659,7 +659,7 @@ void Nop123930(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP
 }
 
 // "player_hit_gap"
-void func_00123938(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void OnPlayerHitGap123938(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     UnkGapActor *gap = (UnkGapActor *)self->mActorA8;
     Player *player = (Player *)other->mActorA8;
@@ -670,7 +670,7 @@ void func_00123938(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
 // "player_hit_checkpoint": the body of Player::func_001237E8 again, or EnableFieldD3 for order 99.
 // Calling those two declared inline matches this function too, but then GCC drops their
 // out-of-line copies at 0x001237E8 and 0x00123890, which the game has.
-void func_00123980(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void OnPlayerHitCheckpoint123980(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     UnkCheckpoint *cp = (UnkCheckpoint *)other->mActorA8;
     Player *player = (Player *)self->mActorA8;
@@ -713,7 +713,7 @@ void Nop123A40(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP
 }
 
 // "player_enter_ambientarea"
-void func_00123A48(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void OnPlayerEnterAmbientArea123A48(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     Player *player = (Player *)other->mActorA8;
     DD_ActorInfo *area = self->mActorA8;
@@ -727,7 +727,7 @@ void func_00123A48(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
 }
 
 // "player_left_ambientarea"
-void func_00123A78(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void OnPlayerLeftAmbientArea123A78(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     Player *player = (Player *)other->mActorA8;
     if (!(player->mAmbientStateD2 & 0x10))
@@ -740,7 +740,7 @@ void func_00123A78(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
 }
 
 // "player_enter_player"
-void func_00123AA8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void OnPlayerEnterPlayer123AA8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     Player *player = (Player *)self->mActorA8;
     Player *otherPlayer = (Player *)other->mActorA8;
@@ -749,7 +749,7 @@ void func_00123AA8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
 }
 
 // "player_leave_player"
-void func_00123AC8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void OnPlayerLeavePlayer123AC8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     Player *player = (Player *)self->mActorA8;
     Player *otherPlayer = (Player *)other->mActorA8;
@@ -759,7 +759,7 @@ void func_00123AC8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32,
 
 // "player_hit_boss": within 5 units, the player hits the boss when its boost state and the side
 // the boss is on agree; otherwise the boss's attack hits the player.
-void func_00123AE8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void OnPlayerHitBoss123AE8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     AI_Boss *boss = (AI_Boss *)other->mActorA8;
     Player *player = (Player *)self->mActorA8;

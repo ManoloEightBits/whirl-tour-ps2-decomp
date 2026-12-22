@@ -16,7 +16,7 @@ struct UnkObj21BF08
 
 extern "C" void __builtin_delete(void *);
 
-void func_001F36E0(int, void *); // 0x001F36E0
+void UnlinkNode1F36E0(int, void *); // 0x001F36E0
 
 struct UnkObj21AC60
 {
@@ -522,7 +522,7 @@ void func_0021B128(UnkObj218740 *arg0, UnkArg218740 *arg1)
 
 void func_0021B248(UnkObj21B248 *arg0, int arg1)
 {
-    func_001F36E0(arg0->mField08, arg0);
+    UnlinkNode1F36E0(arg0->mField08, arg0);
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
@@ -829,7 +829,7 @@ void func_0021A938(char *arg0, int arg1)
 
 #include "common/vu0.h"
 
-void func_001F3EF8(void *, void *);
+void GetObjectMatrixNow1F3EF8(void *, void *);
 
 void SetPointFromLocal21A850(char *arg0, void *arg1, void *arg2, int arg3)
 {
@@ -837,7 +837,7 @@ void SetPointFromLocal21A850(char *arg0, void *arg1, void *arg2, int arg3)
     *(void **)(arg0 + 8) = arg1;
     VuMat m;
     VuVec v;
-    func_001F3EF8(arg1, &m);
+    GetObjectMatrixNow1F3EF8(arg1, &m);
     MatRowsMulPoint209AA8(&m, (int)arg2, &v);
     VuCopy(arg0 + 0x10, &v);
 }
@@ -880,7 +880,7 @@ char *func_002182A8(char *arg0, int arg1, int arg2)
 
 extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(const void *, const void *, void *);
 extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
-extern "C" void func_001F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0(void *, void *);
+extern "C" void LinkNode1F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0(void *, void *);
 extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
 extern "C" void *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
 
@@ -907,7 +907,7 @@ void func_0021A460(char *arg0, int arg1, char *arg2)
     CacheRowsMulPoint1FDEF8__FPCcPCvPv(GetCache21A460(obj), arg2 + 0x10, &v);
     VuCopy(arg0 + 0x10, &v);
     MatTransformPoint209AD8(&m, arg0 + 0x10, arg0 + 0x20);
-    func_001F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0(*(void **)(arg0 + 8), arg0);
+    LinkNode1F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0(*(void **)(arg0 + 8), arg0);
 }
 
 #include "common/vu0.h"
@@ -939,7 +939,7 @@ void func_00219078(char *arg0)
     }
 }
 
-void func_00218ED8(char *arg0, const f32 *arg1)
+void IVP_Actuator_Force_Slot5_00218ED8(char *arg0, const f32 *arg1)
 {
     f32 k = *(f32 *)(arg0 + 0xA0);
     if (k != 0.0f)
