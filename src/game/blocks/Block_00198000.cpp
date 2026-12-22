@@ -549,7 +549,7 @@ struct UnkObj1983C0
 };
 
 // Clears bit 0 of the flags of eight entries of 0x44 bytes.
-void func_001983C0(UnkObj1983C0 *obj)
+void ClearEntryFlags1983C0(UnkObj1983C0 *obj)
 {
     for (int i = 0; i < 8; i++)
         obj->mEntries[i].mFlags00 &= ~1;

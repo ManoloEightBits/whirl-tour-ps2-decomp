@@ -16,7 +16,7 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
 - **Functions (`verify.py`):** **4,749 / ~7,125 (66.653%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **566** `#ifdef NON_MATCHING` occurrences.
-  About 2,300 of the 4,749 matched functions still have an address name (`func_`/`Method`).
+  About 2,190 of the 4,749 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 20 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -71,11 +71,10 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    block is the body of the matched `func_00224728`, once in each branch of `if (arg3)`), `0x001C93E8`, `0x001EBDA8`, `0x001E3F68`,
    `0x001D7950` (constructor loops of arrays inside the object), and those over 1,500 B.
    Better bodies of some are in `cpp_permute.py report`; `apply` writes them.
-2. **Names for the sound library.** The game's command functions push a command number, and `AdpcmSetParam` in `MULTISTR.IRX`
-   dispatches it with a jump table of 81 entries (`.rodata` + 0x990) whose cases call named functions (0 `SOUND_PlaySFX`,
-   5 `SOUND_StopStream`, 10 `SOUND_Pause`, ...). 66 commands of ours without a name reach a `SOUND_*` function. Check: of the 9
-   commands already named from the game's strings, 6 agree exactly, 2 differ a little (`SOUND_PatchMSH` calls `SOUND_PatchSFX`,
-   `PlayBack`/`Playback`) and 1 calls nothing, so the IOP name is a strong hint, not always the game's.
+2. **Names for the sound library: applied (2026-12-22).** `sound_cmds.py names` reads the jump table of `AdpcmSetParam` in
+   `MULTISTR.IRX` (81 commands) and named 45 command functions as `SOUND_<Name><ADDR>`; the address stays because the IOP name is a
+   strong hint and not always the game's (`SOUND_PatchMSH` calls `SOUND_PatchSFX`). Left with an address name: commands 4, 14, 15, 49,
+   50, 62 and 73, whose cases call nothing or several functions, and `func_001A7018` and `func_001A8458`, which do more than send one.
 3. **Level scripts as documentation of the parsers.** The 95 `.DDF` files are XML-like text; on the PS2 disc 94 are packed
    (`PACK`, unpacked size, LZ data) and the GameCube builds hold them as plain text with the same unpacked sizes. 195 of their 196
    element names and 291 of 303 attributes are strings of the PS2 executable. They show types, ranges and allowed values for the
@@ -232,10 +231,14 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
      `PrintSolverState1E6C38`, `PrintBValsAndMatrix1EA488`, `PrintMatrixPair1EB118`); `ParseFlock161F38` and `FlockDef161F38`
      (token 2 = "flock" of the loader's table at `0x0025DE30`); `CreateMemCard18B200` (`icon.sys`, `save00.dat`..);
      `SelectHeap1BD9A8` (45 callers).
+   - Sweep of 2026-12-22: 9 vtable slots (`name_slots.py`), the sound commands above and about 95 functions named after what their
+     code does: resource lookups by type (`FindResourceOfType5_1262B0`), streams and voices, tasks (`EndTask1BCAC0`), matrix and vector
+     helpers (`MatSetIdentity2090B0`, `QuatToMatrix20B428`), the hash and array containers, and the physics searches and contacts
+     (`ClosestPointToEdge216568`, `SolveContact1DE230`). When a kind is only known by its number, the name says the number.
    - Next: remaining helpers in `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers,
      block `0x00244000`, the 8 address-named functions left among the level-loader parsers (`0x00127848..0x0012BBB0`), the
      most-called helpers without a name (`name_evidence.py callers`, 2026-12-22: `func_0011A3E0` 123 callers,
-     `func_00150FD0` 64, `func_001F48A0` 61, `func_001FD848` 47, `func_001FDD40` 46, `func_001BEB60` 43), about 2,150 matched functions with an address name. `name_evidence.py strings` also lists
+     `func_00150FD0` 64, `func_001F48A0` 61, `func_001FDD40` 46, `func_001BEB60` 43), about 2,190 matched functions with an address name. `name_evidence.py strings` also lists
      pointers into the middle of another string ("catapulted away (d)", "fer (d)"): those are not evidence.
 2. **Keyword parsers (`tools/analysis/keyword_fields.py`):**
    - Applied: `UnkVehicleParams`, `UnkPedParams`, `UnkScooterParams1C0` (66 fields), `UnkTrickScores`,

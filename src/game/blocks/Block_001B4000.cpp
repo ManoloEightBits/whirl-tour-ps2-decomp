@@ -531,7 +531,7 @@ void func_001B6830(Pose1B6830 *arg0, Mat4x4f *arg1)
 #endif
 
 void func_001AFA08(int, u16 *, int *, f32, f32); // 0x001AFA08
-f32 func_001AF368(u8 *, u16 *, int, int);      // 0x001AF368
+f32 EvalCurve1AF368(u8 *, u16 *, int, int);      // 0x001AF368
 
 int func_001B69B8(Pose1B6830 *arg0, AnimClip1B7 *arg1, f32 arg2, f32 arg3)
 {
@@ -548,10 +548,10 @@ int func_001B69B8(Pose1B6830 *arg0, AnimClip1B7 *arg1, f32 arg2, f32 arg3)
     {
         int e58 = arg1->GetEntry58(i);
         if (e58 != 0)
-            func_001AF368((u8 *)e58, p, (int)&sp0, (int)&arg0->mBones10[i].mPos00);
+            EvalCurve1AF368((u8 *)e58, p, (int)&sp0, (int)&arg0->mBones10[i].mPos00);
         int e54 = arg1->GetEntry54(i);
         if (e54 != 0)
-            func_001AF368((u8 *)e54, p + 1, (int)&sp0, (int)&arg0->mBones10[i].mRot10);
+            EvalCurve1AF368((u8 *)e54, p + 1, (int)&sp0, (int)&arg0->mBones10[i].mRot10);
         p += 2;
     }
     return arg0->mField0C;

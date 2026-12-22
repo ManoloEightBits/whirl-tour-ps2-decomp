@@ -92,7 +92,7 @@ extern char data_002AD2C8[];
 extern char data_002AD2E0[];
 
 void func_00218B58(void *, int, void *); // 0x00218B58
-void func_00203058(void *, int); // 0x00203058
+void AddListenerAndRetain203058(void *, int); // 0x00203058
 
 struct UnkRef21B008
 {
@@ -170,7 +170,7 @@ struct UnkObj21B1D0
     void *mKeyE8;
 };
 
-void func_002030D8(void *, void *);
+void RemoveListenerAndRelease2030D8(void *, void *);
 
 void func_00218C68(void *, int);
 
@@ -220,7 +220,7 @@ void func_00218180(char *arg0, int arg1)
     void *p = *(void **)(arg0 + 0xC0);
     *(char **)arg0 = &data_002AD450;
     if (p != 0)
-        do { func_002030D8(p, arg0 + 0xB0); } while (0);
+        do { RemoveListenerAndRelease2030D8(p, arg0 + 0xB0); } while (0);
     *(char **)arg0 = &data_002AD540;
     func_001F9FE8(arg0, 1);
     char *begin = arg0 + 0x10;
@@ -387,7 +387,7 @@ void func_0021A140(UnkObj21A140 *arg0, UnkObj1FDA70 *arg1, int arg2)
         int limit = arg1->mSub14->mField11C;
         UnkCache1FDA70 *c = arg1->mCache40;
         if (c->mField00 < limit)
-            func_001FD848(c, c);
+            UpdatePositionCache1FD848(c, c);
     }
     func_001FDF58(arg1->mCache40, arg2, &arg0->mField10);
 }
@@ -467,14 +467,14 @@ UnkObj21B008 *func_0021B008(UnkObj21B008 *self, int a, UnkSrc21B008 *src)
     self->mRefE0 = r;
     if (r != 0)
     {
-        func_00203058(r, sub);
+        AddListenerAndRetain203058(r, sub);
         func_0021B0A8((UnkObj218740 *)self, self->mRefE0->mField1C);
     }
     r = src->mRef10;
     self->mRefE4 = r;
     if (r != 0)
     {
-        func_00203058(r, sub);
+        AddListenerAndRetain203058(r, sub);
         func_0021B0E8((UnkObj218740 *)self, self->mRefE4->mField1C);
     }
     return self;
@@ -559,8 +559,8 @@ UnkObj21BF08 *func_0021BF08(UnkObj21BF08 *arg0)
     return arg0;
 }
 
-void func_001F3E90(int, void *); // 0x001F3E90
-void func_00209AA8(void *, int, void *); // 0x00209AA8
+void GetLocalMatrix1F3E90(int, void *); // 0x001F3E90
+void MatRowsMulPoint209AA8(void *, int, void *); // 0x00209AA8
 
 struct UnkMat21A270
 {
@@ -587,8 +587,8 @@ void func_0021A270(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, int arg2)
     UnkMat21A270 sp0;
     arg0->mObj00 = arg1;
     struct El { f32 x; El() {} } sp40[3];
-    func_001F3E90((int)arg1, &sp0);
-    func_00209AA8(&sp0, arg2, sp40);
+    GetLocalMatrix1F3E90((int)arg1, &sp0);
+    MatRowsMulPoint209AA8(&sp0, arg2, sp40);
     arg0->mObj00 = arg1;
     if (arg1->mCache40 == 0)
     {
@@ -599,7 +599,7 @@ void func_0021A270(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, int arg2)
         UnkCache1FDA70 *c = arg1->mCache40;
         if (c->mField00 < arg1->mSub14->mField11C)
         {
-            func_001FD848(c, c);
+            UpdatePositionCache1FD848(c, c);
         }
     }
     do { func_001FDF58(arg1->mCache40, (int)sp40, arg0->mData10); } while (0);
@@ -628,7 +628,7 @@ void func_0021A1D8(UnkObj21A1D8 *arg0, UnkObj1FDA70 *arg1, f32 x, f32 y, f32 z)
     {
         if (arg1->mSub14->mField11C > arg1->mCache40->mField00)
         {
-            func_001FD848(arg1->mCache40, arg1->mCache40);
+            UpdatePositionCache1FD848(arg1->mCache40, arg1->mCache40);
         }
     }
     func_001FDF58(arg1->mCache40, (int)sp, arg0->mData10);
@@ -664,12 +664,12 @@ void func_0021A350(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, f32 fparg0, f32 fparg
     UnkMat21A270 sp0;
     arg0->mObj00 = arg1;
     El21A350 sp40[3];
-    func_001F3E90((int)arg1, &sp0);
+    GetLocalMatrix1F3E90((int)arg1, &sp0);
     f32 sp50[3];
     sp50[0] = fparg0;
     sp50[1] = fparg1;
     sp50[2] = fparg2;
-    func_00209AA8(&sp0, (int)sp50, sp40);
+    MatRowsMulPoint209AA8(&sp0, (int)sp50, sp40);
     arg0->mObj00 = arg1;
     if (arg1->mCache40 == 0)
     {
@@ -680,7 +680,7 @@ void func_0021A350(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, f32 fparg0, f32 fparg
         UnkCache1FDA70 *c = arg1->mCache40;
         if (c->mField00 < arg1->mSub14->mField11C)
         {
-            func_001FD848(c, c);
+            UpdatePositionCache1FD848(c, c);
         }
     }
     func_001FDF58(arg1->mCache40, (int)sp40, arg0->mData10);
@@ -838,7 +838,7 @@ void SetPointFromLocal21A850(char *arg0, void *arg1, void *arg2, int arg3)
     VuMat m;
     VuVec v;
     func_001F3EF8(arg1, &m);
-    func_00209AA8(&m, (int)arg2, &v);
+    MatRowsMulPoint209AA8(&m, (int)arg2, &v);
     VuCopy(arg0 + 0x10, &v);
 }
 
@@ -857,17 +857,17 @@ char *func_002182A8(char *arg0, int arg1, int arg2)
     *(Params2182A8 *)(arg0 + 0xB0) = *(Params2182A8 *)(arg2 + 0xC);
     int link = (int)(arg0 + 0xA0);
     if (*(void **)(arg0 + 0xD0) != 0)
-        func_00203058(*(void **)(arg0 + 0xD0), link);
+        AddListenerAndRetain203058(*(void **)(arg0 + 0xD0), link);
     if (*(void **)(arg0 + 0xB8) != 0)
-        func_00203058(*(void **)(arg0 + 0xB8), link);
+        AddListenerAndRetain203058(*(void **)(arg0 + 0xB8), link);
     if (*(void **)(arg0 + 0xC0) != 0)
-        func_00203058(*(void **)(arg0 + 0xC0), link);
+        AddListenerAndRetain203058(*(void **)(arg0 + 0xC0), link);
     if (*(void **)(arg0 + 0xC4) != 0)
-        func_00203058(*(void **)(arg0 + 0xC4), link);
+        AddListenerAndRetain203058(*(void **)(arg0 + 0xC4), link);
     if (*(void **)(arg0 + 0xC8) != 0)
-        func_00203058(*(void **)(arg0 + 0xC8), link);
+        AddListenerAndRetain203058(*(void **)(arg0 + 0xC8), link);
     if (*(void **)(arg0 + 0xCC) != 0)
-        func_00203058(*(void **)(arg0 + 0xCC), link);
+        AddListenerAndRetain203058(*(void **)(arg0 + 0xCC), link);
     f32 *p = (f32 *)(arg0 + 0xF0);
     *(int *)(arg0 + 0xF0) = 0;
     p[1] = -100.0f;
@@ -881,7 +881,7 @@ char *func_002182A8(char *arg0, int arg1, int arg2)
 extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(const void *, const void *, void *);
 extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
 extern "C" void func_001F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0(void *, void *);
-extern "C" void func_001FD848__FP14UnkCache1FDA70T0(void *, void *);
+extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
 extern "C" void *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
 
 inline char *GetCache21A460(char *obj)
@@ -891,7 +891,7 @@ inline char *GetCache21A460(char *obj)
     if (*(u8 *)(obj + 0x78) < 8)
     {
         if (*(int *)(*(char **)(obj + 0x14) + 0x11C) > **(int **)(obj + 0x40))
-            func_001FD848__FP14UnkCache1FDA70T0(*(void **)(obj + 0x40), *(void **)(obj + 0x40));
+            UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(*(void **)(obj + 0x40), *(void **)(obj + 0x40));
     }
     return *(char **)(obj + 0x40);
 }
@@ -901,7 +901,7 @@ void func_0021A460(char *arg0, int arg1, char *arg2)
     *(char **)(arg0 + 8) = *(char **)arg2;
     *(int *)(arg0 + 0x30) = arg1;
     VuMat m;
-    func_001F3E90(*(int *)(arg0 + 8), &m);
+    GetLocalMatrix1F3E90(*(int *)(arg0 + 8), &m);
     char *obj = *(char **)arg2;
     VuVec v;
     CacheRowsMulPoint1FDEF8__FPCcPCvPv(GetCache21A460(obj), arg2 + 0x10, &v);
@@ -973,10 +973,10 @@ void func_00218ED8(char *arg0, const f32 *arg1)
 #endif
 
 extern "C" void func_001D8760__FPCcT0PCvT2Pf(const char *, const char *, const void *, const void *, void *);
-extern "C" f32 func_002081A0__FP5Vec3f(void *);
+extern "C" f32 VecNormalize2081A0__FP5Vec3f(void *);
 
 // Spring between two anchors: a force along the line that joins them, with damping and a limit on one side.
-void func_0021BAF0(char *arg0, const f32 *arg1)
+void IVP_Actuator_Suspension_Slot5_0021BAF0(char *arg0, const f32 *arg1)
 {
     char *at0 = arg0 + 0x30;
     char *at1 = arg0 + 0x70;
@@ -989,7 +989,7 @@ void func_0021BAF0(char *arg0, const f32 *arg1)
     dir.x = pa.x - pb.x;
     dir.y = pa.y - pb.y;
     dir.z = pa.z - pb.z;
-    f32 len = func_002081A0__FP5Vec3f(&dir);
+    f32 len = VecNormalize2081A0__FP5Vec3f(&dir);
     if (len < 1e-10f)
         return;
     f32 force = (len - *(f32 *)(arg0 + 0xA4)) * *(f32 *)(arg0 + 0xAC);
@@ -1071,7 +1071,7 @@ struct List21B728
 };
 
 // Spring of two anchors that can break: past its longest length it tells its listeners and deletes itself.
-void func_0021B728(char *arg0, const f32 *arg1)
+void IVP_Actuator_Spring_Slot5_0021B728(char *arg0, const f32 *arg1)
 {
     char *end0 = arg0 + 0x10;
     char *end1 = arg0 + 0x50;
@@ -1083,7 +1083,7 @@ void func_0021B728(char *arg0, const f32 *arg1)
     dir.x = pa.x - pb.x;
     dir.y = pa.y - pb.y;
     dir.z = pa.z - pb.z;
-    f32 len = func_002081A0__FP5Vec3f(&dir);
+    f32 len = VecNormalize2081A0__FP5Vec3f(&dir);
     if (len < 1e-10f)
         return;
     if (len > *(f32 *)(arg0 + 0xB8) && *(int *)(arg0 + 0xBC) == 1)
@@ -1168,7 +1168,7 @@ void func_002193B8(char *arg0, f32 *arg1)
         dir[i].x = x;
         dir[i].y = y;
         dir[i].z = z;
-        len[i] = func_002081A0__FP5Vec3f(&dir[i]);
+        len[i] = VecNormalize2081A0__FP5Vec3f(&dir[i]);
     }
     VuVec push;
     f32 force = (len[1] - len[0]) * ((Bar2193B8 *)arg0)->mForce * arg1[0];

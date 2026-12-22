@@ -50,6 +50,7 @@ def main():
     ap.add_argument('--region', choices=list(REGIONS) + ['all'], default='all')
     ap.add_argument('--top', type=int, default=10, help='rows in the largest-functions and block lists')
     ap.add_argument('--block', type=int, default=16, help='block size in KB for the area list')
+    ap.add_argument('--vu0', action='store_true', help='list every unmatched function with VU0 code')
     ap.add_argument('--map', type=Path, help='write the per-block Markdown map to this file')
     args = ap.parse_args()
 
@@ -92,6 +93,8 @@ def main():
               % (len(vleft), '{:,}'.format(sum(sizes[a] for a in vleft))))
         vu0 = [a for a in left if has_vu0(text, a, sizes[a])]
         print('  unmatched functions with VU0 code: %d (%s bytes)' % (len(vu0), '{:,}'.format(sum(sizes[a] for a in vu0))))
+        for a in vu0 if args.vu0 else ():
+            print('    0x%08X %6s B' % (a, '{:,}'.format(sizes[a])))
         print('  unmatched by function size:')
         left_b = sum(sizes[a] for a in left)
         prev = 0

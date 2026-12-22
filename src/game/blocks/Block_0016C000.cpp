@@ -117,7 +117,7 @@ void func_0016F088(int arg0, char *arg1)
 
 extern "C" void *MemAlloc1BD958__Fi(int);
 extern "C" void func_0014FB08__FPvii(void *, int, int);
-extern "C" void func_001F3F30__FiPvT1(void *, void *, void *);
+extern "C" void GetObjectTransformNow1F3F30__FiPvT1(void *, void *, void *);
 
 void *func_0016FCF0(int arg0, int arg1, char *arg2)
 {
@@ -128,7 +128,7 @@ void *func_0016FCF0(int arg0, int arg1, char *arg2)
     {
         func_0014FB08__FPvii(obj, arg1, 0);
         *(int *)(obj + 0x18) = arg0;
-        func_001F3F30__FiPvT1(arg2, sp10, sp0);
+        GetObjectTransformNow1F3F30__FiPvT1(arg2, sp10, sp0);
         *(f32 *)(obj + 0x1C) = sp0[0];
         *(f32 *)(obj + 0x20) = sp0[1];
         *(f32 *)(obj + 0x24) = sp0[2];

@@ -165,7 +165,7 @@ DEFINE_SOUND_CMD_0(func_001ABB98, 0x4F)
 DEFINE_SOUND_CMD_0(func_001ABC70, 0x26)
 DEFINE_SOUND_CMD_0(func_001ABCE8, 0x27)
 
-void func_001A8810(int arg0)
+void SOUND_AllChannelEffectsOff1A8810(int arg0)
 {
     StartCmdInl(0x17);
     data_0027A240[data_002795B0++] = arg0;
@@ -253,7 +253,7 @@ int func_001A8798(int arg0, int arg1, int arg2)
 
 #include "game/SoundCmd.h"
 
-void func_001A8A90(int arg0, int arg1, int arg2)
+void SOUND_SetEffectMasterVolume1A8A90(int arg0, int arg1, int arg2)
 {
     StartCmdInl(0x15);
     SOUND_PUSH(arg0);
@@ -262,7 +262,7 @@ void func_001A8A90(int arg0, int arg1, int arg2)
     SOUND_EndCommand();
 }
 
-void func_001A8FF0(int arg0, int arg1, int arg2)
+void SOUND_InitStreamData1A8FF0(int arg0, int arg1, int arg2)
 {
     StartCmdInl(0xC);
     SOUND_PUSH(arg0);
@@ -278,14 +278,14 @@ void func_001AA628()
     SOUND_EndCommand();
 }
 
-void func_001AA788()
+void SOUND_SetOutput1AA788()
 {
     StartCmdInl(0x41);
     SOUND_PUSH(1);
     SOUND_EndCommand();
 }
 
-void func_001AA9F0(int arg0, int arg1)
+void SOUND_SetPCMType1AA9F0(int arg0, int arg1)
 {
     StartCmdInl(0x46);
     SOUND_PUSH(arg0);
@@ -293,7 +293,7 @@ void func_001AA9F0(int arg0, int arg1)
     SOUND_EndCommand();
 }
 
-void func_001AB2B0(int arg0, int arg1)
+void SOUND_SetPCMVolume1AB2B0(int arg0, int arg1)
 {
     StartCmdInl(0x48);
     SOUND_PUSH(arg0);
@@ -311,49 +311,49 @@ void func_001AB570()
 
 #include "game/SoundCmd.h"
 
-void func_001A88B0(int arg0)
+void SOUND_AllChannelEffectsOn1A88B0(int arg0)
 {
     StartCmdInl(0x16);
     SOUND_PUSH(arg0);
     SOUND_EndCommand();
 }
 
-void func_001A8950(int arg0)
+void SOUND_SetChannelEffectOff1A8950(int arg0)
 {
     StartCmdInl(0x19);
     SOUND_PUSH(arg0);
     SOUND_EndCommand();
 }
 
-void func_001A89F0(int arg0)
+void SOUND_SetChannelEffectOn1A89F0(int arg0)
 {
     StartCmdInl(0x18);
     SOUND_PUSH(arg0);
     SOUND_EndCommand();
 }
 
-void func_001A8B70(int arg0)
+void SOUND_DisableEffects1A8B70(int arg0)
 {
     StartCmdInl(0x14);
     SOUND_PUSH(arg0);
     SOUND_EndCommand();
 }
 
-void func_001A9500(int arg0)
+void SOUND_FreeFileID1A9500(int arg0)
 {
     StartCmdInl(0x20);
     SOUND_PUSH(arg0);
     SOUND_EndCommand();
 }
 
-void func_001A9698(int arg0)
+void SOUND_InitCD1A9698(int arg0)
 {
     StartCmdInl(0x2A);
     SOUND_PUSH(arg0);
     SOUND_EndCommand();
 }
 
-void func_001A9E00(unsigned short arg0, unsigned short arg1)
+void SOUND_GetFileIDInfo1A9E00(unsigned short arg0, unsigned short arg1)
 {
     StartCmdInl(0x33);
     SOUND_PUSH(arg0);
@@ -375,28 +375,28 @@ void func_001AA590()
     SOUND_EndCommand();
 }
 
-void func_001AA6F0()
+void SOUND_SetOutput1AA6F0()
 {
     StartCmdInl(0x41);
     SOUND_PUSH(0);
     SOUND_EndCommand();
 }
 
-void func_001AB390(int arg0)
+void SOUND_AllocateSpotFXMemory1AB390(int arg0)
 {
     StartCmdInl(0x25);
     SOUND_PUSH(arg0);
     SOUND_EndCommand();
 }
 
-void func_001AB788(int arg0)
+void SOUND_AllocateFileMemory1AB788(int arg0)
 {
     StartCmdInl(0x23);
     SOUND_PUSH(arg0);
     SOUND_EndCommand();
 }
 
-void func_001AB828(unsigned short arg0)
+void SOUND_FreeSpotFXID1AB828(unsigned short arg0)
 {
     StartCmdInl(0x28);
     SOUND_PUSH(arg0);
@@ -472,7 +472,7 @@ int SOUND_GetMIHFileID(unsigned int arg0, UnkTable1A9A58 *arg1)
     return *(int *)p;
 }
 
-int func_001A9C08(unsigned int arg0)
+int SOUND_StreamDisableKeyOn1A9C08(unsigned int arg0)
 {
     if ((unsigned int)arg0 >= (unsigned int)data_00279214)
         return -1;
@@ -482,7 +482,7 @@ int func_001A9C08(unsigned int arg0)
     return 0;
 }
 
-int func_001A9CC8(unsigned int arg0)
+int SOUND_StreamAllowKeyOn1A9CC8(unsigned int arg0)
 {
     if ((unsigned int)arg0 >= (unsigned int)data_00279214)
         return -1;
@@ -492,7 +492,7 @@ int func_001A9CC8(unsigned int arg0)
     return 0;
 }
 
-int func_001AA4D8(unsigned int arg0)
+int SOUND_KeyOnChannel1AA4D8(unsigned int arg0)
 {
     if (arg0 >= 0x30)
         return -1;
@@ -530,7 +530,7 @@ int SOUND_StreamIgnoreVAGPitch(int arg0)
     return 0;
 }
 
-int func_001ABD80(unsigned int arg0, int arg1)
+int SOUND_SetStreamTrack_Int1ABD80(unsigned int arg0, int arg1)
 {
     if (arg0 >= (unsigned int)data_00279214)
         return -1;
@@ -853,7 +853,7 @@ void func_001AB160(unsigned int arg0)
     SOUND_EndCommand();
 }
 
-void func_001A9298(int arg0, unsigned int arg1)
+void SOUND_PatchSFX1A9298(int arg0, unsigned int arg1)
 {
     StartCmdInl(0x1C);
     SOUND_PUSH(arg0);
@@ -862,7 +862,7 @@ void func_001A9298(int arg0, unsigned int arg1)
     SOUND_EndCommand();
 }
 
-void func_001AAEE0(int arg0, unsigned int arg1)
+void SOUND_ResizeStreamBuffer1AAEE0(int arg0, unsigned int arg1)
 {
     StartCmdInl(0x47);
     SOUND_PUSH(arg0);
@@ -871,7 +871,7 @@ void func_001AAEE0(int arg0, unsigned int arg1)
     SOUND_EndCommand();
 }
 
-void func_001A6670(int arg0, unsigned int arg1, unsigned int arg2)
+void SOUND_AllocateStreamBuffer1A6670(int arg0, unsigned int arg1, unsigned int arg2)
 {
     StartCmdInl(0xD);
     SOUND_PUSH(arg0);
@@ -885,7 +885,7 @@ void func_001A6670(int arg0, unsigned int arg1, unsigned int arg2)
 extern int data_002791CC;
 extern char data_00279218;
 
-void func_001A8E18(int arg0, int arg1)
+void SOUND_GetStatus1A8E18(int arg0, int arg1)
 {
     if (arg0 != -1)
     {
@@ -899,7 +899,7 @@ void func_001A8E18(int arg0, int arg1)
     data_00279218 = 1;
 }
 
-void func_001A9390(int arg0, const char *arg1)
+void SOUND_GetFileInfo1A9390(int arg0, const char *arg1)
 {
     StartCmdInl(0x1D);
     SOUND_PUSH(arg0);
@@ -911,7 +911,7 @@ void func_001A9390(int arg0, const char *arg1)
     SOUND_EndCommand();
 }
 
-void func_001A95A0(int arg0, const char *arg1)
+void SOUND_StoreHOST0FileName1A95A0(int arg0, const char *arg1)
 {
     StartCmdInl(0x22);
     SOUND_PUSH(arg0);
@@ -925,7 +925,7 @@ void func_001A95A0(int arg0, const char *arg1)
 
 void func_001AAD38(unsigned int, s16, s16);
 
-int func_001A6150(unsigned short arg0, int arg1, int arg2)
+int SOUND_SetChannelVolume1A6150(unsigned short arg0, int arg1, int arg2)
 {
     if ((unsigned int)arg0 >= 0x30U)
         return -1;
@@ -944,7 +944,7 @@ extern int data_002792A0[];
 
 #ifdef NON_MATCHING
 // 0x001A6258: 2/67 diffs — delay slot on data_00279360[arg0] != 0 branch.
-int func_001A6258(unsigned int arg0, int arg1)
+int SOUND_SetChannelPitch1A6258(unsigned int arg0, int arg1)
 {
     if ((unsigned int)arg0 >= 0x30U)
         return -1;
@@ -960,7 +960,7 @@ int func_001A6258(unsigned int arg0, int arg1)
 }
 #endif
 
-int func_001A6EF0(unsigned int arg0, unsigned int arg1, int arg2)
+int SOUND_InitCheckStereoStatus1A6EF0(unsigned int arg0, unsigned int arg1, int arg2)
 {
     if (arg0 >= 0x30U)
         return -1;
@@ -976,7 +976,7 @@ int func_001A6EF0(unsigned int arg0, unsigned int arg1, int arg2)
     return 0;
 }
 
-void func_001A7168(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+void SOUND_EnableEffects1A7168(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
     StartCmdInl(0x13);
     SOUND_PUSH(arg0);
@@ -988,7 +988,7 @@ void func_001A7168(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
     SOUND_EndCommand();
 }
 
-void func_001A7720(int arg0, unsigned int arg1, unsigned int arg2)
+void SOUND_SetFileOffsetAndPlaySize1A7720(int arg0, unsigned int arg1, unsigned int arg2)
 {
     StartCmdInl(0x29);
     SOUND_PUSH(arg0);
@@ -999,7 +999,7 @@ void func_001A7720(int arg0, unsigned int arg1, unsigned int arg2)
     SOUND_EndCommand();
 }
 
-void func_001A7488(int arg0, unsigned int arg1, unsigned int arg2, int arg3, unsigned int arg4)
+void SOUND_SetFileInfo1A7488(int arg0, unsigned int arg1, unsigned int arg2, int arg3, unsigned int arg4)
 {
     StartCmdInl(0x1E);
     SOUND_PUSH(arg0);
@@ -1013,7 +1013,7 @@ void func_001A7488(int arg0, unsigned int arg1, unsigned int arg2, int arg3, uns
     SOUND_EndCommand();
 }
 
-void func_001A75F0(int arg0, const char *arg1, unsigned int arg2)
+void SOUND_CreateFileInfo1A75F0(int arg0, const char *arg1, unsigned int arg2)
 {
     StartCmdInl(0x1F);
     SOUND_PUSH(arg0);
@@ -1027,7 +1027,7 @@ void func_001A75F0(int arg0, const char *arg1, unsigned int arg2)
     SOUND_EndCommand();
 }
 
-void func_001A7E88(unsigned int arg0, unsigned int arg1, unsigned int arg2)
+void SOUND_TransIOPToSPU1A7E88(unsigned int arg0, unsigned int arg1, unsigned int arg2)
 {
     StartCmdInl(0x34);
     SOUND_PUSH(arg0 >> 16);
@@ -1039,7 +1039,7 @@ void func_001A7E88(unsigned int arg0, unsigned int arg1, unsigned int arg2)
     SOUND_EndCommand();
 }
 
-int func_001A8218(int arg0, unsigned int arg1, int arg2, int arg3)
+int SOUND_StreamAddSPUChannel1A8218(int arg0, unsigned int arg1, int arg2, int arg3)
 {
     if (arg1 >= 0x30U)
         return -1;
@@ -1210,7 +1210,7 @@ extern unsigned char data_00279240[];
 
 #ifdef NON_MATCHING
 // 0x001A6558: 51/62 diffs — branch structure and register allocation.
-int func_001A6558(int arg0)
+int SOUND_StopStream1A6558(int arg0)
 {
     if (arg0 < 0)
         return -1;
@@ -1230,7 +1230,7 @@ int func_001A6558(int arg0)
 }
 #endif
 
-int func_001AA820(int arg0, int arg1)
+int SOUND_AppendStream1AA820(int arg0, int arg1)
 {
     if (arg0 < 0 || arg0 >= data_00279214)
         return -1;
@@ -1241,7 +1241,7 @@ int func_001AA820(int arg0, int arg1)
     return 0;
 }
 
-int func_001AA900(int arg0, unsigned int arg1)
+int SOUND_SetStreamLoadSource1AA900(int arg0, unsigned int arg1)
 {
     if (arg0 < 0 || arg0 >= data_00279214)
         return -1;
@@ -1254,7 +1254,7 @@ int func_001AA900(int arg0, unsigned int arg1)
     return 0;
 }
 
-int func_001AAAB0(int arg0, int arg1, int arg2)
+int SOUND_InitPCMPlayback1AAAB0(int arg0, int arg1, int arg2)
 {
     StartCmdInl(0x45);
     SOUND_PUSH(arg0);
@@ -1297,7 +1297,7 @@ int SOUND_SetGroupMasterVolume(unsigned int arg0, unsigned int arg1, unsigned in
     return 0;
 }
 
-int func_001AB618(int arg0, unsigned int arg1)
+int SOUND_ModifyEETransferAddress1AB618(int arg0, unsigned int arg1)
 {
     if (arg0 < 0 || arg0 >= data_00279214)
         return -1;
@@ -1435,7 +1435,7 @@ void func_001AAC90(int, int);
 
 #ifdef NON_MATCHING
 // 0x001A5D88: 58/114 diffs — arg1 masking and register allocation.
-int func_001A5D88(int arg0, unsigned int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
+int SOUND_PlaySFX1A5D88(int arg0, unsigned int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
 {
     unsigned int idx = arg1 & 0xFFFF;
     if (idx >= 0x30U)
@@ -1458,7 +1458,7 @@ int func_001A5D88(int arg0, unsigned int arg1, int arg2, int arg3, int arg4, int
 }
 
 // 0x001A5F50: 60/127 diffs — arg1 masking and register allocation.
-int func_001A5F50(int arg0, unsigned int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, unsigned int arg7)
+int SOUND_PlaySFX1A5F50(int arg0, unsigned int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, unsigned int arg7)
 {
     unsigned int idx = arg1 & 0xFFFF;
     if (idx >= 0x30U)

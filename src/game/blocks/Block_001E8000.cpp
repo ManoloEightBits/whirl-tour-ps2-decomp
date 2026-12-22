@@ -704,7 +704,7 @@ void func_001EB9A8(char *arg0)
         func_001EBAF0(arg0, dot);
 }
 
-extern "C" f32 func_002081A0__FP5Vec3f(void *);
+extern "C" f32 VecNormalize2081A0__FP5Vec3f(void *);
 extern "C" f32 func_001B18B8__Fv(f32);
 
 inline f32 Cos1EBAF0(f32 x)
@@ -720,7 +720,7 @@ void func_001EBAF0(char *arg0, f32 arg1)
     VuVec side, back;
     VuAddScaled(&side, dir, *(void **)(arg0 + 0x11C), -arg1);
     f32 *ref = (f32 *)(arg0 + 0xF0);
-    f32 len = func_002081A0__FP5Vec3f(&side);
+    f32 len = VecNormalize2081A0__FP5Vec3f(&side);
     f32 s = __builtin_fabsf(side.x * ref[0] + side.y * ref[1] + side.z * ref[2]);
     f32 c = Cos1EBAF0(s);
     f32 kc = *(f32 *)(arg0 + 0x118);

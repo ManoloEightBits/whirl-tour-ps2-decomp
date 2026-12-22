@@ -166,7 +166,7 @@ struct UnkDel2117A8 { int mField00; void *mVptr04; };
 
 void IVP_VHash_Slot2_0020D930(void *);
 
-void func_0020D0B0(void *);
+void GrowPtrVec20D0B0(void *);
 
 extern "C" void __builtin_delete(void *);
 
@@ -218,7 +218,7 @@ void func_00210B58(void *arg0, void *arg1)
 {
     char *sub = (char *)arg0 + 0x28;
     if (*(unsigned short *)(sub + 2) >= *(unsigned short *)sub)
-        func_0020D0B0(sub);
+        GrowPtrVec20D0B0(sub);
     *(void **)(*(char **)(sub + 4) + *(unsigned short *)(sub + 2) * 4) = arg1;
     unsigned short idx = *(unsigned short *)(sub + 2);
     if (*(int *)((char *)arg1 + 0xC) == -1)
@@ -257,13 +257,13 @@ void func_00210CA8(UnkObj210CA8 *arg0, int flags)
 }
 
 int func_002113D0();                // 0x002113D0
-void func_0020D160(int, int, int);  // 0x0020D160
+void HashInsert20D160(int, int, int);  // 0x0020D160
 void func_0020D328(int, int, int);  // 0x0020D328
 void func_0020DB00(int, int, int);  // 0x0020DB00
 
 void func_002112B0(int arg0, int arg1)
 {
-    func_0020D160(arg0, arg1, func_002113D0());
+    HashInsert20D160(arg0, arg1, func_002113D0());
 }
 
 void func_002112F0(int arg0, int arg1)
@@ -846,7 +846,7 @@ struct UnkArg210F28_0
     Vec2106D8 *mVec16C;
 };
 
-void func_0020D0B0(Vec2106D8 *);
+void GrowPtrVec20D0B0(Vec2106D8 *);
 
 #ifdef NON_MATCHING
 // 0x00210F28: still differs from the game.
@@ -864,7 +864,7 @@ void func_00210F28(UnkArg210F28_0 *arg0, UnkSphere210F28 *arg1, UnkTree210F28 *a
         {
             Vec2106D8 *dst = arg0->mVec16C;
             if (dst->mCount >= dst->mCap)
-                func_0020D0B0(dst);
+                GrowPtrVec20D0B0(dst);
             dst->mData[dst->mCount++] = (int)s;
         }
     }
@@ -1236,7 +1236,7 @@ void func_002109F0(char *arg0, char *arg1, f32 fparg0)
 #endif
 
 void *ActionMalloc20A060(int);
-void func_00212640(int, int, int *, int *);
+void GetMeshRadii212640(int, int, int *, int *);
 
 struct UnkVec212840 {
     int cap;
@@ -1278,7 +1278,7 @@ void func_00212840(char *arg0, int arg1, int *arg2, int *arg3)
     }
     for (int var_s0 = sp0.count - 1; var_s0 >= 0; var_s0--)
     {
-        func_00212640(sp0.data[var_s0], arg1, arg2, arg3);
+        GetMeshRadii212640(sp0.data[var_s0], arg1, arg2, arg3);
     }
 }
 
@@ -1376,7 +1376,7 @@ static inline u16 *Next2137E8(u16 *e)
 
 // Squared distance of a point to an edge of the mesh: to the line when the point falls between the two ends, or to
 // the end on whose side it is.
-f32 func_002137E8(const f32 *arg0, int *arg1, u16 *arg2)
+f32 PointEdgeDistanceSq2137E8(const f32 *arg0, int *arg1, u16 *arg2)
 {
     f32 side[2];
     func_00212988(arg1, arg2, arg0, side);
@@ -1411,7 +1411,7 @@ extern "C" void func_002141E8__FPCcT0Pv(const void *, const void *, void *);
 extern "C" f32 sqrtf(f32);
 
 // Raises *arg2 to the largest distance from arg1 to a corner of the mesh and *arg3 to the largest one to an edge.
-void func_00212640(char *arg0, const f32 *arg1, f32 *arg2, f32 *arg3)
+void GetMeshRadii212640(char *arg0, const f32 *arg1, f32 *arg2, f32 *arg3)
 {
     char *tri = arg0 + 0x10;
     f32 edge = 0.0f;
@@ -1475,7 +1475,7 @@ static inline f32 Corner2134C8(int *mesh, u16 *e, const f32 *p)
 }
 
 // Squared distance of a point to a triangle: to its plane when it is over it, or else to the nearest edge or corner.
-f32 func_002134C8(int *arg0, char *arg1, const f32 *arg2)
+f32 PointTriangleDistanceSq2134C8(int *arg0, char *arg1, const f32 *arg2)
 {
     int side[4];
     u16 *first = (u16 *)(arg1 + 4);
@@ -1601,7 +1601,7 @@ EdgePair212C00::EdgePair212C00(u16 *a, u16 *b, Side212C00 *sa, Side212C00 *sb)
     VecCross208410(&mCross, dirA, dirB);
 }
 
-int func_00212FB0(EdgePair212C00 *arg0, f32 *arg1);
+int NearestPointsOfEdges212FB0(EdgePair212C00 *arg0, f32 *arg1);
 f32 func_00212ED8(EdgePair212C00 *arg0);
 
 // Takes a point of one shape into the space of another one.
@@ -1614,17 +1614,17 @@ static inline void Point2139D8(const u16 *e, const Side212C00 *from, const Side2
 }
 
 // Squared distance between two edges of two shapes.
-f32 func_002139D8(u16 *arg0, u16 *arg1, Side212C00 *arg2, Side212C00 *arg3)
+f32 EdgeEdgeDistanceSq2139D8(u16 *arg0, u16 *arg1, Side212C00 *arg2, Side212C00 *arg3)
 {
     EdgePair212C00 pair(arg0, arg1, arg2, arg3);
     f32 side[4];
-    func_00212FB0(&pair, side);
+    NearestPointsOfEdges212FB0(&pair, side);
     if ((((int *)side)[2] | ((int *)side)[3]) >= 0)
     {
         if (side[0] <= 0.0f)
-            return func_002137E8(&pair.mAt[0].x, (int *)arg3->field_0x4, arg1);
+            return PointEdgeDistanceSq2137E8(&pair.mAt[0].x, (int *)arg3->field_0x4, arg1);
         if (side[1] <= 0.0f)
-            return func_002137E8(&pair.mAt[1].x, (int *)arg3->field_0x4, arg1);
+            return PointEdgeDistanceSq2137E8(&pair.mAt[1].x, (int *)arg3->field_0x4, arg1);
         return func_00212ED8(&pair);
     }
     u32 out = (u32)(((int *)side)[0] | ((int *)side)[1]) >> 31;
@@ -1634,13 +1634,13 @@ f32 func_002139D8(u16 *arg0, u16 *arg1, Side212C00 *arg2, Side212C00 *arg3)
         {
             VuVec p;
             Point2139D8(arg1, arg3, arg2, &p);
-            return func_002137E8(&p.x, (int *)arg2->field_0x4, arg0);
+            return PointEdgeDistanceSq2137E8(&p.x, (int *)arg2->field_0x4, arg0);
         }
         if (side[3] <= 0.0f)
         {
             VuVec p;
             Point2139D8(Next2137E8(arg1), arg3, arg2, &p);
-            return func_002137E8(&p.x, (int *)arg2->field_0x4, arg0);
+            return PointEdgeDistanceSq2137E8(&p.x, (int *)arg2->field_0x4, arg0);
         }
         *(int *)out = 0;
     }
@@ -1655,10 +1655,10 @@ f32 func_002139D8(u16 *arg0, u16 *arg1, Side212C00 *arg2, Side212C00 *arg3)
     {
         VuVec p;
         Point2139D8(b[i], arg3, arg2, &p);
-        f32 dist = func_002137E8(&p.x, (int *)arg2->field_0x4, arg0);
+        f32 dist = PointEdgeDistanceSq2137E8(&p.x, (int *)arg2->field_0x4, arg0);
         if (dist < best)
             best = dist;
-        dist = func_002137E8(&pair.mAt[i].x, (int *)arg3->field_0x4, arg1);
+        dist = PointEdgeDistanceSq2137E8(&pair.mAt[i].x, (int *)arg3->field_0x4, arg1);
         if (dist < best)
             best = dist;
     }
@@ -1687,7 +1687,7 @@ static inline void Point212FB0(const f32 *p, const Side212C00 *from, const Side2
 
 // Finds where the nearest points of two edges are along them: two numbers for each edge, negative past an end. Returns 1 when
 // they come from the common perpendicular and 0 when the edges are parallel and the best of some steps is taken.
-int func_00212FB0(EdgePair212C00 *arg0, f32 *arg1)
+int NearestPointsOfEdges212FB0(EdgePair212C00 *arg0, f32 *arg1)
 {
     const VuVec *cross = &arg0->mCross;
     if (cross->x * cross->x + cross->y * cross->y + cross->z * cross->z > 1e-6f)

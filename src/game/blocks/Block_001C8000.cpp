@@ -659,7 +659,7 @@ void func_001CB4E0(void *arg0)
 extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
 
-f32 func_001CB6E0(const char *arg0, const void *arg1, const void *arg2)
+f32 IVP_3D_Solver_PK_KK_Slot1_001CB6E0(const char *arg0, const void *arg1, const void *arg2)
 {
     VuVec p, u, q, v, d, n;
     MatTransformPoint209AD8(arg1, arg0 + 0x20, &p);
@@ -820,7 +820,7 @@ extern "C" int func_0020EBB8(Search1CBED0 *, Time1CBED0 *, Time1CBED0 *, Side1CB
 
 // Finds the time at which the centre of a body comes close enough to a face of another one, and stores 0x20 when
 // there is one.
-void func_001CBED0(Contact1CBED0 *arg0, const u16 *arg1, const char *arg2, const Hull1CBED0 *arg3)
+void FindTimeOfPointFace1CBED0(Contact1CBED0 *arg0, const u16 *arg1, const char *arg2, const Hull1CBED0 *arg3)
 {
     Side1CBED0 a(arg2);
     Side1CBED0 b(arg3->mCache);

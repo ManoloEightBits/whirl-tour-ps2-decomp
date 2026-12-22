@@ -6,7 +6,7 @@
 
 #include "common/libc.h"
 
-void func_001BCAC0(int); // 0x001BCAC0
+void EndTask1BCAC0(int); // 0x001BCAC0
 
 // One "world" of the world script (section "world": name, description, class, leveltype, bgcolor, ambient,
 // view_far, with the sections map, shadowmap, fog, level, objects, dataset, ddf, skybox, startpos and the
@@ -100,7 +100,7 @@ struct WorldDb
 
 extern WorldDb *gWorldDb25DD40;
 
-void func_001BCAC0(int); // 0x001BCAC0
+void EndTask1BCAC0(int); // 0x001BCAC0
 
 struct UnkGlobal1286C8
 {
@@ -191,7 +191,7 @@ void DestroyWorldDb1286C8()
 {
     if (gWorldDb25DD40 != 0)
     {
-        func_001BCAC0(((UnkGlobal1286C8 *)gWorldDb25DD40)->mField18);
+        EndTask1BCAC0(((UnkGlobal1286C8 *)gWorldDb25DD40)->mField18);
         gWorldDb25DD40 = 0;
     }
 }
@@ -447,7 +447,7 @@ void DestroyGameCtxWrap129CB8()
 
 void UnkObj129CD8::Method129CD8()
 {
-    func_001BCAC0(mField18);
+    EndTask1BCAC0(mField18);
 }
 
 int func_00198090(int);                // 0x00198090

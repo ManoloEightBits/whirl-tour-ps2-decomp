@@ -4,7 +4,7 @@
 #define IVP_COLLISION_FILTER_INLINE_DTOR
 #include "game/IVP_Collision_Filters.h"
 
-void func_0020D0B0(void *);
+void GrowPtrVec20D0B0(void *);
 
 extern "C" void *func_0020D790(...);
 extern char data_002A9290[];
@@ -36,7 +36,7 @@ void IVP_Meta_Collision_Filter::AddFilter1C6BA8(int filter)
 {
     IVP_Collision_Filter_Vec *v = &mFilters08;
     if (v->mCount >= v->mCapacity)
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     v->mData[v->mCount] = filter;
     v->mCount = v->mCount + 1;
 }

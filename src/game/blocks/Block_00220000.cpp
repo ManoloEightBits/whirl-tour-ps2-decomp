@@ -712,7 +712,7 @@ int func_00220E10(char *arg0, char *arg1, void *arg2, char *arg3, int arg4, int 
 }
 
 extern "C" void func_001D9248__FPcPCfPCv(void *, void *, void *);
-extern "C" void func_001FD848__FP14UnkCache1FDA70T0(void *, void *);
+extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
 extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void func_001FDF58__FP14UnkCache1FDA70iPv(void *, const void *, void *);
 
@@ -724,7 +724,7 @@ static inline int *GetCache220EF8(char *o)
     if (*(u8 *)(o + 0x78) < 8)
     {
         if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
-            func_001FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
+            UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
     }
     return *(int **)(o + 0x40);
 }
@@ -787,7 +787,7 @@ char *func_00221B18(char *arg0, char *arg1, const char *arg2)
 }
 
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
-extern "C" void func_0020B428__FPCfPf(const void *, void *);
+extern "C" void QuatToMatrix20B428__FPCfPf(const void *, void *);
 struct Quad221970 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 inline void SetTarget221970(char *arg0, const f32 *pos)
@@ -809,7 +809,7 @@ void func_00221970(char *arg0, const char *arg1, const void *arg2, const f32 *ar
     {
         VuMat m;
         VuVec shift, to;
-        func_0020B428__FPCfPf(arg2, &m);
+        QuatToMatrix20B428__FPCfPf(arg2, &m);
         MatMulVec209B20__FPvN20(&m, arg1 + 0x30, &m.pos);
         VuCopy(&shift, &m.pos);
         f32 x = arg3[0] - shift.x;
@@ -900,7 +900,7 @@ struct State221018
 extern "C" void func_002271F0__FPcT0iPfPCv(void *, void *, int, void *, void *);
 
 // Prints the start state of the buoyancy solver.
-void func_00221018(int, int arg1, void *arg2, void *arg3, int, void *arg5)
+void PrintBuoyancyState221018(int, int arg1, void *arg2, void *arg3, int, void *arg5)
 {
     State221018 v;
     Solver220E10 s;

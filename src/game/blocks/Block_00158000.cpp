@@ -287,8 +287,8 @@ void AI_Boss_Slot1_00159B48(char *arg0, int arg1)
 // (sp200..sp228 layout + lbu ""[0] + memset across cases 2/4/5/7).
 extern UnkKeyword data_00262340[];
 u32 HashStringCRC32(const char *); // 0x001B1CD0
-extern "C" int func_001262B0__Fi(u32); // 0x001262B0
-extern "C" int func_001262E0__Fi(u32); // 0x001262E0
+extern "C" int FindResourceOfType5_1262B0__Fi(u32); // 0x001262B0
+extern "C" int FindResourceOfType3_1262E0__Fi(u32); // 0x001262E0
 extern "C" void func_001594C8(void *); // 0x001594C8
 extern "C" int ReadInt1C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
 
@@ -360,9 +360,9 @@ void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
                 arg0->ReadString1C2C78("name", sp100);
                 do { arg0->ReadString1C2C78("collision", sp0); } while (0);
                 int *p2C = (int *)(arg1 + var_s5 * 4 + 0x2C);
-                *p2C = func_001262E0__Fi(HashStringCRC32(sp100));
+                *p2C = FindResourceOfType3_1262E0__Fi(HashStringCRC32(sp100));
                 int *p38 = (int *)(arg1 + var_s5 * 4 + 0x38);
-                *p38 = func_001262B0__Fi(HashStringCRC32(sp0));
+                *p38 = FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0));
                 if (*p2C == 0)
                 {
                     arg1[0] = 0;
@@ -382,7 +382,7 @@ void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
                 sp0[0] = 0;
                 memset(sp0 + 1, 0, 0xFF);
                 arg0->ReadString1C2C78("collision", sp0);
-                int v = func_001262B0__Fi(HashStringCRC32(sp0));
+                int v = FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0));
                 *(int *)(arg1 + 0x38) = v;
                 if (v == 0)
                 {
@@ -412,8 +412,8 @@ void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
                 arg0->ReadString1C2C78("collision", sp0);
                 arg0->ReadString1C2C78("name", sp100);
                 ReadInt1C2D90__9UnkParserPCcPUc(arg0, "numofparticles", &sp228);
-                *(int *)(arg1 + 0x38) = func_001262B0__Fi(HashStringCRC32(sp0));
-                int v = func_001262E0__Fi(HashStringCRC32(sp100));
+                *(int *)(arg1 + 0x38) = FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0));
+                int v = FindResourceOfType3_1262E0__Fi(HashStringCRC32(sp100));
                 *(int *)(arg1 + 0x2C) = v;
                 arg1[1] = 1;
                 if (v == 0)

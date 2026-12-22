@@ -15,7 +15,7 @@ int func_0012ECB8(int arg0)
 
 void ArrayClear1BB128(int);    // 0x001BB128
 void ArrayDestroy1BB168(int);    // 0x001BB168
-void func_001BCAC0(int);    // 0x001BCAC0
+void EndTask1BCAC0(int);    // 0x001BCAC0
 void MemFree1BD978(void *); // 0x001BD978
 
 // UnkObj12D0F0 (0x0012D0F0..0x0012D178): no RTTI; its layout is the fields these methods use.
@@ -85,7 +85,7 @@ struct UnkObj12E7D8
 
 void UnkObj12E7D8::Method12E7D8()
 {
-    func_001BCAC0(mField14);
+    EndTask1BCAC0(mField14);
 }
 
 // UnkObj12F188 (0x0012F188..0x0012F1A0): no RTTI; its layout is the fields these methods use.
@@ -181,13 +181,13 @@ struct UnkObj12E280
     u8 *mFieldC0;    // 0xC0
 };
 
-f32 func_001AF368(u8 *, u16 *, int, int); // 0x001AF368
+f32 EvalCurve1AF368(u8 *, u16 *, int, int); // 0x001AF368
 void Mat4x4TransformPoint1B3928(void *, f32 *, int);   // 0x001B3928
 
 void func_0012E280(UnkObj12E280 *arg0, int arg1, u16 *arg2, int arg3)
 {
     f32 sp0;
-    func_001AF368(arg0->mFieldC0, arg2, arg1, (int)&sp0);
+    EvalCurve1AF368(arg0->mFieldC0, arg2, arg1, (int)&sp0);
     Mat4x4TransformPoint1B3928(arg0->mSub40, &sp0, arg3);
 }
 

@@ -3,7 +3,7 @@
 
 void Release198F38(void *);           // 0x00198F38
 void *FindFont1264A8(const char *name); // 0x001264A8
-void *func_001262E0(int);               // 0x001262E0
+void *FindResourceOfType3_1262E0(int);               // 0x001262E0
 UnkRes126250 *func_00126250(int);       // 0x00126250
 const char *GetText151D40(u16 id);      // 0x00151D40
 void DrawBegin19A640();                 // 0x0019A640
@@ -75,7 +75,7 @@ FEScreen::FEScreen(int titleId, int state, FEOwner *owner)
     mField2C = 1.0f;
     mModel04 = 0;
     mSub08 = 0;
-    mModel04 = func_001262E0(owner->mField3C);
+    mModel04 = FindResourceOfType3_1262E0(owner->mField3C);
     UnkRes126250 *res = func_00126250(owner->mField3C);
     if (res != 0)
         mSub08 = new FESub08(owner->mField40, &res->mVec18, &res->mVec24);

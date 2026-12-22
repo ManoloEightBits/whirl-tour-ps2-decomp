@@ -177,7 +177,7 @@ extern "C" int GetCount__14UnkArray1BB0D0(int);
 extern "C" int HashStringCRC32__FPCc(const char *);
 extern "C" void *__8MarActCLP6MarAct(void *, void *);
 extern "C" void *__builtin_new(u32);
-extern "C" int func_001262E0__Fi(int);
+extern "C" int FindResourceOfType3_1262E0__Fi(int);
 extern "C" int GetPhysObj14CB80__7ActBody(void *);
 extern "C" void *func_0014CB88__FPcP9UnkObjDef(void *, int);
 extern "C" void func_001BB250__FiPi(int, void **);
@@ -225,7 +225,7 @@ extern char data_0014A6A8[];
 extern char data_0025E6F0[];
 extern "C" char func_0014C128__FP12UnkObj14C128[];
 
-void *func_0014B820(int arg0)
+void *CreateMarbleSceneObj14B820(int arg0)
 {
     char *v0 = (char *)func_001BD558__Fii(0xE0, 4);
     if (v0 != 0)
@@ -392,7 +392,7 @@ int func_001495D0(char *arg0, int arg1, int arg2, char *arg3)
                                 *(void **)(v0 + 0x20) = __8MarActCLP6MarAct(__builtin_new(0xC), v0);
                                 func_001F3620__FP22IVP_Real_Object_Fieldsi(GetPhysObj14CB80__7ActBody(*(void **)(v0 + 8)), *(void **)(v0 + 0x20));
                                 *(int *)(v0 + 0x24) = s6;
-                                *(int *)(v0 + 0x28) = func_001262E0__Fi(HashStringCRC32__FPCc("mesh | data | specular 01"));
+                                *(int *)(v0 + 0x28) = FindResourceOfType3_1262E0__Fi(HashStringCRC32__FPCc("mesh | data | specular 01"));
                                 f32 *dst = (f32 *)(v0 + 0x2C);
                                 f32 *src = (f32 *)(arg0 + 0x18);
                                 *(f32 *)(v0 + 0x2C) = *(f32 *)(arg0 + 0x18);
@@ -435,7 +435,7 @@ extern char data_00147BB0[];
 
 #ifdef NON_MATCHING
 // 21/93 diffs: scheduling of gGameCtx262250 and 0x94/0x98 stores
-void *func_00148C68(int arg0)
+void *CreateLunarSceneObj148C68(int arg0)
 {
     char *v0 = (char *)func_001BD558__Fii(0xF0, 4);
     if (v0 != 0)

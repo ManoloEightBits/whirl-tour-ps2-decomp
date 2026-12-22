@@ -62,7 +62,7 @@ struct UnkCore
     Vec4f field_0xF0; // 0xF0
 };
 
-void func_001F3F30(void *obj, void *a, void *b); // 0x001F3F30 (IVP code)
+void GetObjectTransformNow1F3F30(void *obj, void *a, void *b); // 0x001F3F30 (IVP code)
 
 // Removes a controller from a core (IVP code; called by every game controller's destructor).
 void func_001FA170(IVP_Controller *controller, void *core);            // 0x001FA170

@@ -6,12 +6,12 @@
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.
 
-int func_00214658(int, int); // 0x00214658
-void func_0020D160(int, int, int); // 0x0020D160
+int HashKeyCRC32_214658(int, int); // 0x00214658
+void HashInsert20D160(int, int, int); // 0x0020D160
 
 void func_00214490(int a, int *b)
 {
-    func_0020D160(a, (int)b, func_00214658(a, *b));
+    HashInsert20D160(a, (int)b, HashKeyCRC32_214658(a, *b));
 }
 
 struct UnkObj214598 { char pad[0xC]; void *mVptr0C; };
@@ -35,8 +35,8 @@ extern int data_0027C0D8[];
 extern "C" {
 void func_00213FA8(int, int, UnkArg217368 *, f32 *);
 void func_00212A70(int, int, f32 *, int *);
-void func_00214958(int, int, f32 *, int, int, UnkArg217368 *);
-f32 func_002137E8(f32 *, int, int);
+void ClosestPointToTriangle214958(int, int, f32 *, int, int, UnkArg217368 *);
+f32 PointEdgeDistanceSq2137E8(f32 *, int, int);
 void func_002175A0(int, int, int, int, UnkArg217368 *);
 }
 
@@ -48,14 +48,14 @@ void func_00217368(int arg0, int arg1, int arg2, int arg3, UnkArg217368 *arg4)
     func_00212A70(arg4->mField04, arg2, sp0, sp10);
     if ((sp10[0] | sp10[1] | sp10[2]) >= 0)
     {
-        func_00214958(arg0, arg1, sp0, arg2, arg3, arg4);
+        ClosestPointToTriangle214958(arg0, arg1, sp0, arg2, arg3, arg4);
         return;
     }
     f32 best = 1e20f;
     int bestIdx = 0;
     for (int i = 2; i >= 0; i--)
     {
-        f32 d = func_002137E8(sp0, arg4->mField04, arg2);
+        f32 d = PointEdgeDistanceSq2137E8(sp0, arg4->mField04, arg2);
         if (d < best)
         {
             best = d;
@@ -79,13 +79,13 @@ struct UnkObj1F7540 { int mField00; UnkSub1F7540 mSub04; char mInline0C; };
 void func_001F7540(UnkObj1F7540 *, int);
 int func_0020D328(int, UnkObj1F7540 *, int);
 int func_0020DB00(int, UnkObj1F7540 *, int);
-int func_00214658(int, int);
+int HashKeyCRC32_214658(int, int);
 
 int VHashAdd2144D8(int arg0, int arg1)
 {
     UnkObj1F7540 tmp;
     tmp.mField00 = arg1;
-    int res = func_0020D328(arg0, &tmp, func_00214658(arg0, arg1));
+    int res = func_0020D328(arg0, &tmp, HashKeyCRC32_214658(arg0, arg1));
     func_001F7540(&tmp, 2);
     return res;
 }
@@ -94,7 +94,7 @@ int VHashFind214538(int arg0, int arg1)
 {
     UnkObj1F7540 tmp;
     tmp.mField00 = arg1;
-    int res = func_0020DB00(arg0, &tmp, func_00214658(arg0, arg1));
+    int res = func_0020DB00(arg0, &tmp, HashKeyCRC32_214658(arg0, arg1));
     func_001F7540(&tmp, 2);
     return res;
 }
@@ -110,7 +110,7 @@ f32 func_002143B8(int *arg0, u16 *arg1, Vec3f *arg2)
 
 extern u32 data_0027B890[];
 
-int func_00214658(int arg0, int arg1)
+int HashKeyCRC32_214658(int arg0, int arg1)
 {
     unsigned char *p = (unsigned char *)&arg1;
     u32 crc = 0xFFFFFFFFU;
@@ -178,11 +178,11 @@ extern "C" void func_002141E8__FPCcT0Pv(const void *, const void *, void *);
 extern "C" void VecNormalize208288__FP5Vec3f(void *);
 extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(const char *, const void *, void *);
 extern "C" void CacheDotRows1FDFF0__FPCcPCvPv(const char *, const void *, void *);
-extern "C" f32 func_002137E8__FPCfPiPUs(const f32 *, int, u16 *);
+extern "C" f32 PointEdgeDistanceSq2137E8__FPCfPiPUs(const f32 *, int, u16 *);
 extern "C" int func_002174B0(char **, char **, u16 *, char *);
 
 // Closest feature of a face to a point: the face itself when the point is over it, or else its nearest edge.
-int func_002146D0(char **arg0, char **arg1, u16 *arg2, char *arg3)
+int ClosestFaceToPoint2146D0(char **arg0, char **arg1, u16 *arg2, char *arg3)
 {
     VuVec at;
     int side[4];
@@ -227,7 +227,7 @@ int func_002146D0(char **arg0, char **arg1, u16 *arg2, char *arg3)
     u16 *pick = 0;
     for (int i = 2; i >= 0; i--)
     {
-        f32 dist = func_002137E8__FPCfPiPUs(&at.x, *(int *)(arg3 + 4), e);
+        f32 dist = PointEdgeDistanceSq2137E8__FPCfPiPUs(&at.x, *(int *)(arg3 + 4), e);
         if (dist < best)
         {
             best = dist;
@@ -241,13 +241,13 @@ int func_002146D0(char **arg0, char **arg1, u16 *arg2, char *arg3)
 extern "C" char data_002AD590[];
 extern "C" char data_002AD4F0[];
 extern "C" char data_002AD540[];
-extern "C" void func_001F3E90__FiPv(int, void *);
+extern "C" void GetLocalMatrix1F3E90__FiPv(int, void *);
 extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
-extern "C" void func_001FD848__FP14UnkCache1FDA70T0(int *, int *);
+extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(int *, int *);
 extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
 extern "C" void func_001F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0(char *, void *);
 extern "C" void func_001F8720__FiP12UnkObj228260(int, void *);
-void func_0020D0B0(void *);
+void GrowPtrVec20D0B0(void *);
 
 struct Cores2179C0
 {
@@ -274,7 +274,7 @@ struct Cores2179C0
     void Add(char *e)
     {
         if (mCount >= mCapacity)
-            func_0020D0B0(this);
+            GrowPtrVec20D0B0(this);
         mElems[mCount] = e;
         mCount++;
     }
@@ -301,7 +301,7 @@ static inline int *Cache2179C0(char *o)
     if (*(u8 *)(o + 0x78) < 8)
     {
         if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
-            func_001FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
+            UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
     }
     return *(int **)(o + 0x40);
 }
@@ -313,7 +313,7 @@ static inline void Attach2179C0(Anchor2179C0 *a, char *owner, char *from)
     a->mObj = obj;
     VuMat m;
     VuVec p;
-    func_001F3E90__FiPv((int)a->mObj, &m);
+    GetLocalMatrix1F3E90__FiPv((int)a->mObj, &m);
     CacheRowsMulPoint1FDEF8__FPCcPCvPv((const char *)Cache2179C0(*(char **)from), from + 0x10, &p);
     VuCopy(&a->mAt, &p);
     MatTransformPoint209AD8(&m, &a->mAt, &a->mWorld);
@@ -401,7 +401,7 @@ TwoPoint2176A8::TwoPoint2176A8(int env, char **def)
 
 extern "C" char data_002AD270[];
 extern "C" void func_001F3EF8__FPvT0(char *, void *);
-extern "C" void func_00209AA8__FPviT0(const void *, const void *, void *);
+extern "C" void MatRowsMulPoint209AA8__FPviT0(const void *, const void *, void *);
 extern "C" int func_0020AD18__Fif(void *, void *, f32);
 extern "C" void func_00217D90__FPv(void *);
 
@@ -423,7 +423,7 @@ struct Side217C00
         VuMat m;
         VuVec p;
         func_001F3EF8__FPvT0(obj, &m);
-        func_00209AA8__FPviT0(&m, at, &p);
+        MatRowsMulPoint209AA8__FPviT0(&m, at, &p);
         VuCopy(&mAt, &p);
     }
     void Queue(char *obj, char *hull)
@@ -468,7 +468,7 @@ Pair217C00::Pair217C00(int env, char *def)
 extern "C" int func_001D08E0(void *, int, int, int, void *);
 extern "C" void func_00214408__FPUsPv(const void *, void *, void *);
 extern "C" f32 InvSqrt208100__Ff(f32);
-extern "C" f32 func_002081A0__FP5Vec3f(void *);
+extern "C" f32 VecNormalize2081A0__FP5Vec3f(void *);
 extern "C" void func_00212988(int *, u16 *, const f32 *, f32 *);
 
 // The edge before this one in its triangle.
@@ -485,7 +485,7 @@ static inline char *Twin215BF0(char *e)
 
 // Closest feature of two points: walks the edges that leave the point arg2 and goes to the one that leads nearest to the
 // other point, or keeps this point when none does.
-int func_00215BF0(char **arg0, char **arg1, char *arg2, char *arg3)
+int ClosestPointToPoint215BF0(char **arg0, char **arg1, char *arg2, char *arg3)
 {
     if (--*(int *)((char *)arg0 + 4) < 0)
     {
@@ -504,7 +504,7 @@ int func_00215BF0(char **arg0, char **arg1, char *arg2, char *arg3)
     d.y = dy;
     d.z = dz;
     VuVec *dir = &d;
-    f32 len = func_002081A0__FP5Vec3f(dir);
+    f32 len = VecNormalize2081A0__FP5Vec3f(dir);
     VuCopy(*arg0 + 0x60, dir);
     *(f32 *)(*arg0 + 0x54) = len - *(f32 *)(*arg0 + 0x50);
     f32 *b = (f32 *)(*(char **)(arg3 + 8) + 0x60);
@@ -562,13 +562,13 @@ int func_00215BF0(char **arg0, char **arg1, char *arg2, char *arg3)
     if (rel.y <= 0.0f)
         goto none;
     if (rel.x < 0.0f)
-        return func_00215BF0(arg0, arg1, pick, arg3);
+        return ClosestPointToPoint215BF0(arg0, arg1, pick, arg3);
     return func_002174B0(arg0, arg1, (u16 *)pick, arg3);
 }
 
 extern "C" f32 InvSqrt208110__Ff(f32);
 extern "C" void VecCross208410(void *, const void *, const void *);
-extern "C" int func_002146D0__FPPcT0PUsPc(char **, char **, char *, char *);
+extern "C" int ClosestFaceToPoint2146D0__FPPcT0PUsPc(char **, char **, char *, char *);
 
 static inline char *Next216568(char *e)
 {
@@ -597,7 +597,7 @@ static inline f32 Dot216568(const VuVec *a, const VuVec *b)
 
 // Closest feature of a point and an edge: goes on with one of the two triangles of the edge when the point is over it,
 // reports a point inside the mesh, or else stores the distance and the direction to the edge.
-int func_00216568(char **arg0, char **arg1, char *arg2, char *arg3)
+int ClosestPointToEdge216568(char **arg0, char **arg1, char *arg2, char *arg3)
 {
     if (--*(int *)((char *)arg0 + 4) < 0)
     {
@@ -626,11 +626,11 @@ int func_00216568(char **arg0, char **arg1, char *arg2, char *arg3)
     if (s1[0] > 0.0f)
     {
         if (s2[0] > 0.0f && over[1] > 0.0f)
-            return func_002146D0__FPPcT0PUsPc(arg0, arg1, Twin215BF0(arg2), arg3);
-        return func_002146D0__FPPcT0PUsPc(arg0, arg1, arg2, arg3);
+            return ClosestFaceToPoint2146D0__FPPcT0PUsPc(arg0, arg1, Twin215BF0(arg2), arg3);
+        return ClosestFaceToPoint2146D0__FPPcT0PUsPc(arg0, arg1, arg2, arg3);
     }
     if (s2[0] > 0.0f)
-        return func_002146D0__FPPcT0PUsPc(arg0, arg1, Twin215BF0(arg2), arg3);
+        return ClosestFaceToPoint2146D0__FPPcT0PUsPc(arg0, arg1, Twin215BF0(arg2), arg3);
     if (over[0] < -1e-10f && over[1] < -1e-10f)
     {
         VuCopy((char *)arg0 + 0x10, &at);
@@ -660,7 +660,7 @@ int func_00216568(char **arg0, char **arg1, char *arg2, char *arg3)
 extern "C" void func_00208218(void *);
 extern "C" void CacheRowsMulVec1FDFA0__FPCcPCvPv(const char *, const void *, void *);
 extern "C" void func_00213FA8__FPCUsPcT1Pv(const void *, char *, char *, void *);
-extern "C" f32 func_002139D8(char *, char *, char *, char *);
+extern "C" f32 EdgeEdgeDistanceSq2139D8(char *, char *, char *, char *);
 extern "C" int func_00214ED8(char **, char *, char *, char *, char *);
 
 // The mesh that an edge belongs to: the triangle holds its number in the mesh.
@@ -684,7 +684,7 @@ static inline int CountOutside214958(const f32 *s)
 
 // Closest feature of a point over a triangle: stores the distance and the normal, then walks the edges that leave the point
 // arg1 and goes to the one that leads nearest to the plane, or keeps this pair when none does.
-int func_00214958(char **arg0, char *arg1, const f32 *arg2, char *arg3, char *arg4, char *arg5)
+int ClosestPointToTriangle214958(char **arg0, char *arg1, const f32 *arg2, char *arg3, char *arg4, char *arg5)
 {
     if (--*(int *)((char *)arg0 + 4) < 0)
     {
@@ -758,7 +758,7 @@ int func_00214958(char **arg0, char *arg1, const f32 *arg2, char *arg3, char *ar
     func_00213FA8__FPCUsPcT1Pv(pick, arg4, arg5, &world);
     func_00212A70(Mesh214958(arg3), (int)arg3, &world.x, (int *)&n);
     if ((*(int *)&n.x | *(int *)&n.y | *(int *)&n.z) >= 0)
-        return func_00214958(arg0, pick, &world.x, arg3, arg4, arg5);
+        return ClosestPointToTriangle214958(arg0, pick, &world.x, arg3, arg4, arg5);
     f32 *side = &n.x;
     if (CountOutside214958(side) == 1)
     {
@@ -780,7 +780,7 @@ int func_00214958(char **arg0, char *arg1, const f32 *arg2, char *arg3, char *ar
     {
         if (side[i] > 0.0f)
             continue;
-        f32 dist = func_002139D8(pick, t, arg4, arg5);
+        f32 dist = EdgeEdgeDistanceSq2139D8(pick, t, arg4, arg5);
         if (dist < best)
         {
             best = dist;
@@ -816,7 +816,7 @@ struct Pair215F98
 
 // Closest feature of two points: walks the edges that leave each of them and goes on with the one that leads nearest to the
 // other point, or keeps the two points when none does.
-int func_00215F98(char **arg0, char *arg1, char *arg2, char *arg3, char *arg4)
+int ClosestPointPair215F98(char **arg0, char *arg1, char *arg2, char *arg3, char *arg4)
 {
     if (--*(int *)((char *)arg0 + 4) < 0)
     {
@@ -913,7 +913,7 @@ far:
     if (rel.x < 0.0f)
     {
         (*(Pair215F98 **)arg0)->Choose(pickSide);
-        return func_00215F98(arg0, pick, kept, pickSide, keptSide);
+        return ClosestPointPair215F98(arg0, pick, kept, pickSide, keptSide);
     }
     (*(Pair215F98 **)arg0)->Choose(keptSide);
     return func_00216A38(arg0, kept, pick, keptSide, pickSide);

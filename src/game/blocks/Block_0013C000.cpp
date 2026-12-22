@@ -603,7 +603,7 @@ void HashTableForEachGlobal1418B8(void (*cb)(int, int)); // 0x001418B8
 void Action1BB250(int, int); // 0x001BB250
 extern "C" void Method1BB3E0__12UnkObj1BB3E0i(void *, int);
 extern "C" void *ArrayGetElement1BB098__FPvi(void *, int);
-extern "C" int func_00143568__FP12UnkRes143438ff(void *, f32, f32);
+extern "C" int PlaySoundStereo143568__FP12UnkRes143438ff(void *, f32, f32);
 void func_00143758(int); // 0x00143758
 extern int data_0025E5C0;
 extern int data_0025E5C4;
@@ -700,7 +700,7 @@ int func_0013EED8(void *arg0, f32 fparg0)
                     func_00143758(data_0025E5C8);
                     data_0025E5C8 = -1;
                 }
-                data_0025E5C8 = func_00143568__FP12UnkRes143438ff(elem, 1.0f, 1.0f);
+                data_0025E5C8 = PlaySoundStereo143568__FP12UnkRes143438ff(elem, 1.0f, 1.0f);
             }
             return ret;
         }

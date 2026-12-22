@@ -183,7 +183,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   registers, may have the integer as its last parameter: `FESlider(f32 x9, void *)` gets the game's
   order, `FESlider(void *, f32 x9)` sets `$a1` first.
 - **Locals get stack slots in declaration order, from `$sp` upwards.** In `func_00116B00`, the game passes
-  `sp+0x10` and `sp+0x00` to `func_001F3F30(obj, &rot, &pos)`. Declaring `pos` before `rot` gives that.
+  `sp+0x10` and `sp+0x00` to `GetObjectTransformNow1F3F30(obj, &rot, &pos)`. Declaring `pos` before `rot` gives that.
 - **Static helpers with an out-of-line copy that nothing in the TU calls are inline members.**
   `DD_Event_Listener.cpp` has four entry-loop helpers (`0x001173B8`..`0x00117648`) that are inlined into
   the listeners and also exist on their own. Two have no callers at all, and another TU calls the third
@@ -306,7 +306,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **Reverse-index assignment (`[2]`, `[1]`, `[0]`) for `0, 2, 1` store scheduling.** In IVP 3-float/3-int
   setters (`IVP_Constraint_Local_Slot15_0021F260`, `IVP_Constraint_Local_Slot21_0021F460`), writing `arr[2] = v; arr[1] = v; arr[0] = v;` emits stores
   in `0, 2, 1` offset order (`0x0, 0x8, 0x4`), whereas `0, 1, 2` or `0, 2, 1` in source schedules `1, 0, 2`.
-- **`IVP_*` cache-check helper pattern.** Loading `int limit = obj->mSub14->mField11C; UnkCache1FDA70 *c = obj->mCache40; if (c->mField00 < limit) func_001FD848(c, c);`
+- **`IVP_*` cache-check helper pattern.** Loading `int limit = obj->mSub14->mField11C; UnkCache1FDA70 *c = obj->mCache40; if (c->mField00 < limit) UpdatePositionCache1FD848(c, c);`
   keeps `limit` and `c` in the exact registers expected by `IVP_*` cache-checkers (`func_001FDA70`,
   `func_001FDAF8`, `func_00201F60`, `func_0021A140`, `func_00223198`).
 - **A jump-table `switch` that ends with a store and then `nop; jr $ra; nop`.** The game has a lone `nop`
@@ -383,7 +383,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   noted above. A store of a parameter (not a constant) keeps its place, and the rule applies to the group of
   constant stores after it (`func_001F3DF8`).
 - **m2c drops a pass-through `this`.** When the game's call leaves `$a0` as it was, the draft shows the callee
-  with one argument fewer (`func_001D3590(t->mField178, t)` was `(this, t->mField178, t)`). The callee's mangled
+  with one argument fewer (`SphereTreeQuery1D3590(t->mField178, t)` was `(this, t->mField178, t)`). The callee's mangled
   symbol (`__FiPv` against `__FPviT0`) and an `lw $a1`/`$a2` in the diff, where we have `$a0`/`$a1`, give it
   away. The same happens with a local buffer: the frame size in the prologue (`addiu $sp, $sp, -0x70`) minus the
   saved registers is the buffer's size (`char sp0[0x50]`, `char sp40[0x30]`).
@@ -658,7 +658,7 @@ also those that later passes delete, and the notes. So:
   `func_001BD2B0` at 5,323).
 - **Prologue / mask scheduling via `do { ... } while (0)` + `static inline`:** `IVP_VHash::AllocTable20D7F0`
   (`0x0020D7F0`) fixed its `sq $s0` / `lui 0xFF00` prologue order with `do { self = this; mMask00 = 1; } while (0);
-  mMask00 = size - mMask00;` plus a `static inline` wrapper around `func_0020A080(size, 8)`.
+  mMask00 = size - mMask00;` plus a `static inline` wrapper around `AllocZeroed20A080(size, 8)`.
 - **List-head splice scheduling (`func_001BD2B0`):** wrapping the non-empty branch in `do { ... } while (0)` and
   accessing `arg0->mTail08` through a `static inline` helper (`GetTail1BD2B0`) fixed `$a3`/`$v0` and the
   epilogue `nop`.
@@ -758,7 +758,7 @@ caller set before the call (it misses an argument passed on, and counts register
 declares the skipped parameters and, when a callee's code reads other arguments, reruns m2c with the callee's exact
 prototype as `--context` and keeps the better draft. Against the sweep before: 63 drafts better, none worse, 7 new raw
 matches (`strcmp`/`strcpy` had been guessed with one argument). Found this way: `0x00228F88`, `0x001B7DB0`,
-`PushViewMatrices198BE8`, `DrawTexturedQuad13F720`, `func_00105F18` (it takes the object its one-call wrapper `Action105F18` passes on; that
+`PushViewMatrices198BE8`, `DrawTexturedQuad13F720`, `DrawBlendedSquareAndModel105F18` (it takes the object its one-call wrapper `Action105F18` passes on; that
 wrapper is a callback in `AI_Pedestrian::VirtSlot4`), and `func_002222A8`, whose stores match when written in ascending
 offset order (the scheduler then emits them in the game's order; `do { } while (0)` barriers made it worse).
 

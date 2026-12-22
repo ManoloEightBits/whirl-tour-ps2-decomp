@@ -30,7 +30,7 @@ struct UnkObj1D64E0
     int *GetPtr10();          // 0x001D64F0
 };
 
-void func_001D3590(void *, int, void *); // 0x001D3590
+void SphereTreeQuery1D3590(void *, int, void *); // 0x001D3590
 void func_001D32C8(void *, int, void *); // 0x001D32C8
 
 struct UnkTarget1D43B0
@@ -178,7 +178,7 @@ extern "C" int *__tft16IVP_U_Set_Active1Z8IVP_Core()
 
 struct UnkVec { u16 mCap; u16 mCount; int *mData; };
 
-void func_0020D0B0(void *);
+void GrowPtrVec20D0B0(void *);
 
 struct UnkObjV1D6540 { char pad00[0x8]; UnkVec mVec; };
 
@@ -295,11 +295,11 @@ void IVP_OO_Watcher_Slot2_001D1F38(UnkObj1D1F38 *arg0, UnkPair1D1F38 *arg1)
     arg1->mB = arg0->mField30;
 }
 
-void func_001D2DD8(void *, void *); // 0x001D2DD8
+void RayTreeWalk1D2DD8(void *, void *); // 0x001D2DD8
 
 void func_001D4188(void *self, char *o)
 {
-    func_001D2DD8(self, o + *(int *)(o + 0x20));
+    RayTreeWalk1D2DD8(self, o + *(int *)(o + 0x20));
 }
 
 void UnkOwner1D4388::Run1D4388(UnkObj1D43B0 *o)
@@ -313,7 +313,7 @@ void UnkOwner1D4388::Run1D43B0(UnkObj1D43B0 *o)
 {
     UnkTarget1D43B0 *t = o->mTarget14;
     if (t != 0)
-        func_001D3590(this, t->mField178, t);
+        SphereTreeQuery1D3590(this, t->mField178, t);
 }
 
 void UnkObj1D5238::SetFieldEC(f32 v) { mFieldEC = v; }
@@ -398,7 +398,7 @@ void func_001D6540(UnkObjV1D6540 *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
     if (v->mCount >= v->mCap)
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
 }
@@ -833,8 +833,8 @@ void SetVec1D5410(char *arg0, const void *v)
 #include "common/vu0.h"
 
 void func_001F3EF8(void *, void *);
-void func_002090B0(void *);
-extern "C" void func_00209AA8(const void *m, const void *v, void *d);
+void MatSetIdentity2090B0(void *);
+extern "C" void MatRowsMulPoint209AA8(const void *m, const void *v, void *d);
 extern "C" void MatTransposeMulVec209B60(const void *m, const void *v, void *d);
 extern "C" void func_001D4560(int, int, void *, void *, int, int, int, int);
 
@@ -844,10 +844,10 @@ void func_001D5118(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, i
     if (arg1 != 0)
         func_001F3EF8((void *)arg1, &m);
     else
-        func_002090B0(&m);
+        MatSetIdentity2090B0(&m);
     VuVec a;
     if (arg2 != 0)
-        func_00209AA8(&m, (void *)arg2, &a);
+        MatRowsMulPoint209AA8(&m, (void *)arg2, &a);
     else
         VuSetZero(&a);
     VuVec b;
@@ -896,7 +896,7 @@ f32 func_001D6F40(char *arg0, const void *arg1, const void *arg2)
 #include "common/vu0.h"
 
 extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(void *, void *, void *);
-extern "C" void func_001FD848__FP14UnkCache1FDA70T0(void *, void *);
+extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
 extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void func_001FDFC8__FP14UnkCache1FDA70PvT1(void *, void *, void *);
 
@@ -908,7 +908,7 @@ static inline int *GetCache1D41A8(char *o)
     if (*(u8 *)(o + 0x78) < 8)
     {
         if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
-            func_001FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
+            UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
     }
     return *(int **)(o + 0x40);
 }
@@ -974,7 +974,7 @@ void func_001D7070(char *arg0, const void *arg1, f32 arg2, f32 arg3)
 extern "C" void *func_0020A2E8__FPvi(void *, int);
 extern "C" void QuatConjMul20C488__FPvPCfPCv(void *, const f32 *, const void *);
 extern "C" void func_0020B8F0__FiPvT1f(void *, void *, void *, f32);
-void func_0020B428(const f32 *, f32 *);
+void QuatToMatrix20B428(const f32 *, f32 *);
 float func_001B18B8(float);
 
 struct Time1D7520 { f32 whole, part; };
@@ -1008,7 +1008,7 @@ void func_001D7520(char *arg0)
     Quat1D7520 turn;
     QuatConjMul20C488__FPvPCfPCv(&turn, (f32 *)(arg0 + 0xE0), arg0 + 0xF0);
     func_0020B8F0__FiPvT1f(arg0 + 0xF0, arg0 + 0xE0, arg0 + 0xF0, Since1D7520(now, (Time1D7520 *)(arg0 + 0x74)) * *(f32 *)(arg0 + 0x7C));
-    func_0020B428((f32 *)(arg0 + 0xF0), (f32 *)(arg0 + 0x100));
+    QuatToMatrix20B428((f32 *)(arg0 + 0xF0), (f32 *)(arg0 + 0x100));
     VuAddScaled(arg0 + 0x130, arg0 + 0xC0, arg0 + 0xD0, Since1D7520(now, (Time1D7520 *)(arg0 + 0x74)));
     if (((int)(*(s64 *)arg0 << 26 >> 32) & 3) == 0)
     {
@@ -1060,7 +1060,7 @@ static inline f32 SinceP1D7D10(const Time1D7520 *t, const Time1D7520 *from)
 }
 
 // Decides whether a core has rested long enough: 1 it moved, 2 still waiting, 3 it can go to sleep.
-int func_001D7D10(char *arg0, const Time1D7520 *arg1)
+int CheckCoreAtRest1D7D10(char *arg0, const Time1D7520 *arg1)
 {
     do
     {
@@ -1144,7 +1144,7 @@ static inline void Stop1D71F8(char *hull, Time1D7520 now)
 }
 
 // Puts a core and all its objects to sleep.
-void func_001D71F8(char *arg0)
+void PutCoreToSleep1D71F8(char *arg0)
 {
     *(char *)(arg0 + 0x70) = 8;
     Clear1D71F8(arg0);
@@ -1176,7 +1176,7 @@ void func_001D8058(char *arg0, char *arg1, Quat1D7520 *arg2)
     }
     else
     {
-        func_002090B0(&m);
+        MatSetIdentity2090B0(&m);
         for (char *p = *(char **)(arg0 + 0x168); p != 0; p = *(char **)(arg0 + 0x168))
         {
             VuMat step;
@@ -1198,7 +1198,7 @@ void func_001D8058(char *arg0, char *arg1, Quat1D7520 *arg2)
 }
 
 extern "C" void func_001F3EF8__FPvT0(char *, void *);
-extern "C" void func_00205EB0__FP9Mat206328PC10Quad206328i(void *, const void *, int);
+extern "C" void MatFromAxisColumns205EB0__FP9Mat206328PC10Quad206328i(void *, const void *, int);
 extern "C" void func_00206660__FPvN20(const void *, const void *, void *);
 extern "C" void func_002090F0__FP12UnkObj2090F0(void *);
 extern "C" void func_00209708__FPvN20(const void *, const void *, void *);
@@ -1214,12 +1214,12 @@ void func_001D4560(char *arg0, char *arg1, char *arg2, char *arg3, int arg4, int
     if (arg1 != 0)
         func_001F3EF8__FPvT0(arg1, &from);
     else
-        func_002090B0(&from);
+        MatSetIdentity2090B0(&from);
     VuMat to;
     if (arg6 != 0)
         func_001F3EF8__FPvT0(arg6, &to);
     else
-        func_002090B0(&to);
+        MatSetIdentity2090B0(&to);
     VuMat both;
     func_00206660__FPvN20(&to, &from, &both);
     if (arg3 != 0 || arg2 != 0)
@@ -1228,9 +1228,9 @@ void func_001D4560(char *arg0, char *arg1, char *arg2, char *arg3, int arg4, int
         if (arg3 == 0)
             func_002090F0__FP12UnkObj2090F0(*(char **)(arg0 + 0x50));
         else if (arg5 == 2 || arg4 == 2)
-            func_00205EB0__FP9Mat206328PC10Quad206328i(*(char **)(arg0 + 0x50), arg3, 2);
+            MatFromAxisColumns205EB0__FP9Mat206328PC10Quad206328i(*(char **)(arg0 + 0x50), arg3, 2);
         else if (arg5 == 1 || arg4 == 1)
-            func_00205EB0__FP9Mat206328PC10Quad206328i(*(char **)(arg0 + 0x50), arg3, 0);
+            MatFromAxisColumns205EB0__FP9Mat206328PC10Quad206328i(*(char **)(arg0 + 0x50), arg3, 0);
         else
             func_002090F0__FP12UnkObj2090F0(*(char **)(arg0 + 0x50));
         if (arg2 != 0)

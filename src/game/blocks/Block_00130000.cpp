@@ -106,7 +106,7 @@ int func_001033E0(void *, int *, int, int *, int, int, u16);
 
 int func_00106918(void *, int *, int, int *, int, int, int, f32);
 
-int func_001263D0(int);
+int FindResourceOfType8_1263D0(int);
 
 int Action182F88(int);
 
@@ -241,7 +241,7 @@ void func_00131018(char *arg0, int arg1)
                 int *def0 = FindPickupDef(**(char ***)(arg0 + 8) + off);
                 if (def0 != 0)
                 {
-                    int a5 = func_001263D0(*(int *)(**(char ***)(arg0 + 8) + off + 0x40));
+                    int a5 = FindResourceOfType8_1263D0(*(int *)(**(char ***)(arg0 + 8) + off + 0x40));
                     if (a5 != 0)
                     {
                         int obj;
@@ -265,8 +265,8 @@ void func_00131018(char *arg0, int arg1)
 #endif
 
 void *func_00143100(const char *, int); // 0x00143100
-void func_00143170(void *, int);        // 0x00143170
-void func_001432A0(void *, f32);        // 0x001432A0
+void StopStream143170(void *, int);        // 0x00143170
+void SetStreamVolume1432A0(void *, f32);        // 0x001432A0
 const char *func_00153360();            // 0x00153360
 char *GetCurrentTrackName155AD8();      // 0x00155AD8
 
@@ -276,7 +276,7 @@ void func_00131320(UnkObj131320 *arg0, int arg1)
     {
         if (arg0->mField2C != 0)
         {
-            func_00143170(arg0->mField2C, 4);
+            StopStream143170(arg0->mField2C, 4);
             arg0->mField2C = 0;
         }
         const char *track = (arg1 != 0) ? func_00153360() : GetCurrentTrackName155AD8();
@@ -285,7 +285,7 @@ void func_00131320(UnkObj131320 *arg0, int arg1)
             void *snd = func_00143100(track + 0x60, 4);
             arg0->mField2C = snd;
             if (snd != 0)
-                func_001432A0(snd, gGameCtx262250->mMusicVolume);
+                SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
             arg0->mField7C = 2.0f;
             strncpy(arg0->mBuf524, track, 0x100);
             strncpy(arg0->mBuf624, track + 0x20, 0x100);
@@ -302,17 +302,17 @@ void func_00131320(UnkObj131320 *arg0, int arg1)
         {
             if (arg0->mField2C != 0)
             {
-                func_00143170(arg0->mField2C, 4);
+                StopStream143170(arg0->mField2C, 4);
                 arg0->mField2C = 0;
             }
             void *snd = func_00143100(arg0->mField3C, 4);
             arg0->mField2C = snd;
             if (snd != 0)
-                func_001432A0(snd, gGameCtx262250->mMusicVolume);
+                SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
         }
         else if (arg0->mField2C != 0)
         {
-            func_00143170(arg0->mField2C, 4);
+            StopStream143170(arg0->mField2C, 4);
             arg0->mField2C = 0;
         }
     }

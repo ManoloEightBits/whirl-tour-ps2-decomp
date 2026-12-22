@@ -63,7 +63,7 @@ struct UnkIVPTime
     u64 mVal;
 } __attribute__((packed));
 
-extern "C" void func_001F42B8(void *, UnkIVPTime *, void *, void *); // 0x001F42B8
+extern "C" void GetObjectTransformAt1F42B8(void *, UnkIVPTime *, void *, void *); // 0x001F42B8
 
 struct UnkIVPEnv14
 {
@@ -137,10 +137,10 @@ void PhysicsRelease1F3A70(void *obj)
         delete (IVP_Real_Object *)obj;
 }
 
-void func_001F3F30(void *obj, void *rot, void *pos)
+void GetObjectTransformNow1F3F30(void *obj, void *rot, void *pos)
 {
     UnkIVPTime t = ((IVP_Real_Object_Fields *)obj)->mEnv14->mTime104;
-    func_001F42B8(obj, &t, rot, pos);
+    GetObjectTransformAt1F42B8(obj, &t, rot, pos);
 }
 
 struct UnkIVPCoreEnv
@@ -310,13 +310,13 @@ void IVP_Object_Slot1_001F3E18(u8 *, int); // 0x001F3E18
 
 extern "C" int func_001F44F0__Fii(); // 0x001F44F0
 #define func_001F44F0 func_001F44F0__Fii
-void func_0020D160(int, int, int);  // 0x0020D160
+void HashInsert20D160(int, int, int);  // 0x0020D160
 void func_0020D328(int, int, int);  // 0x0020D328
 void func_0020DB00(int, int, int);  // 0x0020DB00
 
 void func_001F32C8(int arg0, int arg1)
 {
-    func_0020D160(arg0, arg1, func_001F44F0());
+    HashInsert20D160(arg0, arg1, func_001F44F0());
 }
 
 void func_001F3308(int arg0, int arg1)
@@ -1103,11 +1103,11 @@ void func_001F04C8(void *arg0)
 }
 
 struct Unk8_1F3EF8 { int a, b; };
-void func_001F4148(void *, void *, void *); // 0x001F4148
+void GetObjectMatrixAt1F4148(void *, void *, void *); // 0x001F4148
 void func_001F3EF8(void *arg0, void *arg1)
 {
     Unk8_1F3EF8 sp0 = *(Unk8_1F3EF8 *)(*(char **)((char *)arg0 + 0x14) + 0x104);
-    func_001F4148(arg0, &sp0, arg1);
+    GetObjectMatrixAt1F4148(arg0, &sp0, arg1);
 }
 
 struct UnkSub1F3C28
@@ -1350,17 +1350,17 @@ void *func_001F3FE8(UnkObj1F3FE8 *arg0, int arg1)
 
 #include "common/vu0.h"
 
-void func_002090B0(void *);
-void func_0020B428(const f32 *, f32 *);
+void MatSetIdentity2090B0(void *);
+void QuatToMatrix20B428(const f32 *, f32 *);
 
-void func_001F3E90(int arg0, void *arg1)
+void GetLocalMatrix1F3E90(int arg0, void *arg1)
 {
-    func_002090B0(arg1);
+    MatSetIdentity2090B0(arg1);
     f32 *q = *(f32 **)(arg0 + 0x2C);
     if (q != 0)
-        func_0020B428(q, (f32 *)arg1);
+        QuatToMatrix20B428(q, (f32 *)arg1);
     else
-        func_002090B0(arg1);
+        MatSetIdentity2090B0(arg1);
     VuCopy((char *)arg1 + 0x30, (char *)arg0 + 0x30);
 }
 
@@ -1416,7 +1416,7 @@ extern "C" void func_0020B4D0__Fv(void *, void *);
 
 struct Node1F2010 { Node1F2010 *next; char pad[0xC]; VuVec local, world; };
 
-void func_001F2010(char *arg0, f32 *arg1)
+void IVP_Real_Object_Slot3_001F2010(char *arg0, f32 *arg1)
 {
     VuMat m;
     func_002068E8(&m, arg1);
@@ -1496,7 +1496,7 @@ void func_001F0218(char *arg0)
     VuScale(*(char **)(arg0 + 0x28) + 0x130, &sum, 1.0f / total);
 }
 
-extern "C" f32 func_002081A0__FP5Vec3f(void *);
+extern "C" f32 VecNormalize2081A0__FP5Vec3f(void *);
 
 void func_001F1BB8(char *arg0, const f32 *arg1, const f32 *arg2, char *arg3)
 {
@@ -1504,7 +1504,7 @@ void func_001F1BB8(char *arg0, const f32 *arg1, const f32 *arg2, char *arg3)
     d.x = arg2[0] - arg1[0];
     d.y = arg2[1] - arg1[1];
     d.z = arg2[2] - arg1[2];
-    *(f32 *)(arg0 + 0x58) = func_002081A0__FP5Vec3f(&d);
+    *(f32 *)(arg0 + 0x58) = VecNormalize2081A0__FP5Vec3f(&d);
     VuCopy(arg3, &d);
     VuVec up;
     if (*(f32 *)arg3 * *(f32 *)arg3 < 0.9f)
@@ -1556,14 +1556,14 @@ void func_001F03C0(char *arg0)
 }
 #endif
 
-extern "C" void func_0020B428__FPCfPf(const void *, void *);
+extern "C" void QuatToMatrix20B428__FPCfPf(const void *, void *);
 
 typedef VuMat Msg1F35A8;
 
-void func_001F35A8(char *arg0, const void *arg1, const void *arg2)
+void IVP_Real_Object_Slot2_001F35A8(char *arg0, const void *arg1, const void *arg2)
 {
     Msg1F35A8 msg;
-    func_0020B428__FPCfPf(arg1, &msg);
+    QuatToMatrix20B428__FPCfPf(arg1, &msg);
     VuCopy(&msg.pos, arg2);
     char *vt = *(char **)(arg0 + 0x18);
     (*(void (**)(void *, void *))(vt + 0x1C))(arg0 + *(short *)(vt + 0x18), &msg);
@@ -1627,7 +1627,7 @@ extern "C" char data_0027C0D8;
 struct Flags1F08A8 { u64 low : 40; u64 state : 2; u64 high : 22; };
 
 // Fills a contact of a point with a face: normal, position, distance and the direction of the edge.
-void func_001F08A8(char *arg0, const void *arg1, u16 *arg2, char *arg3, char *arg4)
+void FillPointFaceContact1F08A8(char *arg0, const void *arg1, u16 *arg2, char *arg3, char *arg4)
 {
     VuVec at, n, out, edge;
     VuCopy(arg4 + 0x20, arg1);
@@ -1664,7 +1664,7 @@ extern "C" void func_00214408__FPUsPv(const void *, int, void *);
 extern "C" f32 InvSqrt208110__Ff(f32);
 
 // Fills a contact of a point with an edge: distance to the line, direction and whether it falls beyond an end.
-void func_001F0AB8(char *arg0, const f32 *arg1, char *arg2, int arg3, char *arg4)
+void FillPointEdgeContact1F0AB8(char *arg0, const f32 *arg1, char *arg2, int arg3, char *arg4)
 {
     VuVec a, b, edge, to, n;
     func_00214408__FPUsPv(arg2, arg3, &a);
@@ -1699,7 +1699,7 @@ void func_001F0AB8(char *arg0, const f32 *arg1, char *arg2, int arg3, char *arg4
     }
 }
 
-extern "C" void func_0020B428__FPCfPf(const void *, void *);
+extern "C" void QuatToMatrix20B428__FPCfPf(const void *, void *);
 extern "C" void Set1D8D30__14UnkVec2_1D8D30ff(void *, f32, f32);
 extern "C" void func_001D7710__FPc(void *);
 extern "C" void func_001D9BB8__FPcPv(void *, void *);
@@ -1748,7 +1748,7 @@ struct Step1F2820
 };
 
 // Sets radius, inertia, mass and damping of the core of arg0 from the template arg2, and places it.
-void func_001F2820(Obj1F2820 *arg0, char *arg1, char *arg2)
+void InitCoreFromTemplate1F2820(Obj1F2820 *arg0, char *arg1, char *arg2)
 {
     VuVec pos;
     VuVec quat;
@@ -1760,7 +1760,7 @@ void func_001F2820(Obj1F2820 *arg0, char *arg1, char *arg2)
         VuCopy(&pos, at + 0x30);
     else
         (*(Shape1F2820 **)((char *)arg0 + 0x84))->Slot1(&pos);
-    func_0020B428__FPCfPf(&quat, &m);
+    QuatToMatrix20B428__FPCfPf(&quat, &m);
     VuCopy(&m.pos, &pos);
     arg0->Slot2(&m);
     char *core = *(char **)((char *)arg0 + 0x9C);

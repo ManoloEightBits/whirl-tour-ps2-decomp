@@ -554,7 +554,7 @@ f32 func_0018B760(void *arg0Void)
 }
 
 int func_001AFD38(void *, f32);
-f32 func_001AF368(u8 *, u16 *, int, int);
+f32 EvalCurve1AF368(u8 *, u16 *, int, int);
 void func_001AFA08(int, u16 *, int *, f32, f32);
 void func_00126708(void *, int);
 void Mat4x4FromQuat1B3BE8(void *, int, int);
@@ -597,7 +597,7 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
         f32 t = arg0->mTime04;
         if (arg0->mTrackPos44 != 0)
         {
-            func_001AF368(arg0->mTrackPos44, &arg0->mKeyPos3E, (int)&t, (int)&arg0->mPos20);
+            EvalCurve1AF368(arg0->mTrackPos44, &arg0->mKeyPos3E, (int)&t, (int)&arg0->mPos20);
         }
         else
         {
@@ -608,7 +608,7 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
         }
         if (arg0->mTrackRot48 != 0)
         {
-            func_001AF368(arg0->mTrackRot48, &arg0->mKeyRot40, (int)&t, (int)&arg0->mRot2C);
+            EvalCurve1AF368(arg0->mTrackRot48, &arg0->mKeyRot40, (int)&t, (int)&arg0->mRot2C);
         }
         int samePos = 0;
         if (fabsf(oldPos.x - arg0->mPos20.x) < 0.001f &&

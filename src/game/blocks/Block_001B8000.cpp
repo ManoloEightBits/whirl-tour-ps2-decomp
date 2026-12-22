@@ -882,7 +882,7 @@ void func_001BBDE0(char *arg0)
 }
 
 // Doubles the capacity of the data_0027B530 array; returns 1 when the allocation worked.
-int func_001BBE20()
+int GrowArray1BBE20()
 {
     int ok = 0;
     void *grown = MemAlloc1BD958(data_0027B52C * 0x10);

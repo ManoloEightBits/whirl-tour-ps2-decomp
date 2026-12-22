@@ -3,7 +3,7 @@
 #include "game/SoundEffect.h"
 
 void func_00126708(void *obj, int);           // 0x00126708
-void func_001F3F30(void *obj, void *a, void *b); // 0x001F3F30 (IVP code; fills b with the object's position)
+void GetObjectTransformNow1F3F30(void *obj, void *a, void *b); // 0x001F3F30 (IVP code; fills b with the object's position)
 
 // Spawns a's hit effects that react to b, when the hit is strong enough.
 void func_00116B00(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Listener_Collision_Arg *ev)
@@ -25,10 +25,10 @@ void func_00116B00(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Listene
             {
                 Vec4f pos;
                 Vec4f rot;
-                func_001F3F30(a, &rot, &pos);
+                GetObjectTransformNow1F3F30(a, &rot, &pos);
                 Vec3f p;
                 // The do/while(0) (probably a copy macro, as in AI_PedestrianCL) gives the game's
-                // three loads before the three stores, and its argument order for func_001F3F30.
+                // three loads before the three stores, and its argument order for GetObjectTransformNow1F3F30.
                 do
                 {
                     p.x = pos.x;

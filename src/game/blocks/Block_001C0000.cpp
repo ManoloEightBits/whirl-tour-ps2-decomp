@@ -240,7 +240,7 @@ void func_001C14F0(int arg0)
 
 // Swaps the bytes of n 16-bit values in place.
 // Swaps the bytes of n 16-bit values in place.
-void func_001C1578(u16 *values, int n)
+void SwapBytes16_1C1578(u16 *values, int n)
 {
     if (n > 0)
     {
@@ -352,7 +352,7 @@ struct UnkObj1C0F90
 };
 
 int func_0023F9C8(void *);   // 0x0023F9C8
-void func_001BCAC0(int);      // 0x001BCAC0
+void EndTask1BCAC0(int);      // 0x001BCAC0
 void ArrayDestroy1BB168(int); // 0x001BB168
 
 void func_001C0F90(UnkObj1C0F90 *arg0)
@@ -361,7 +361,7 @@ void func_001C0F90(UnkObj1C0F90 *arg0)
     MemFree1BD978(sub->mField0C);
     MemFree1BD978(sub);
     func_0023F9C8(arg0->mField6C);
-    func_001BCAC0(arg0->mField2C);
+    EndTask1BCAC0(arg0->mField2C);
     ArrayDestroy1BB168(arg0->mField70);
     MemFree1BD978(arg0);
 }

@@ -133,7 +133,7 @@ struct UnkObj1FDA48
     int *mField0C; // 0x0C
 };
 
-void func_0020D0B0(void *); // 0x0020D0B0
+void GrowPtrVec20D0B0(void *); // 0x0020D0B0
 
 struct UnkVec20D0B0
 {
@@ -206,7 +206,7 @@ struct UnkObj1FE0B0
     int mField18; // 0x18
 };
 
-void *func_0020A080(int, int); // 0x0020A080
+void *AllocZeroed20A080(int, int); // 0x0020A080
 
 struct UnkObj1FDE10
 {
@@ -516,7 +516,7 @@ void func_001FD4A8(UnkObj1FD4A8 *arg0, int arg1)
     UnkVec20D0B0 *v = &arg0->mVecC;
     if (v->mCount >= v->mCap)
     {
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     }
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
@@ -527,7 +527,7 @@ void func_001FD5F8(UnkObj1FD5F8 *arg0, int arg1)
     UnkVec20D0B0 *v = &arg0->mVec4;
     if (v->mCount >= v->mCap)
     {
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     }
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
@@ -592,7 +592,7 @@ UnkCache1FDA70 *func_001FDA70(UnkObj1FDA70 *arg0)
         int limit = arg0->mSub14->mField11C;
         UnkCache1FDA70 *c = arg0->mCache40;
         if (c->mField00 < limit)
-            func_001FD848(c, c);
+            UpdatePositionCache1FD848(c, c);
     }
     return arg0->mCache40;
 }
@@ -606,7 +606,7 @@ UnkCache1FDA70 *func_001FDAF8(UnkObj1FDA70 *arg0)
         int limit = arg0->mSub14->mField11C;
         UnkCache1FDA70 *c = arg0->mCache40;
         if (c->mField00 < limit)
-            func_001FD848(c, c);
+            UpdatePositionCache1FD848(c, c);
     }
     return arg0->mCache40;
 }
@@ -650,7 +650,7 @@ void func_001FDD20(UnkObj1FDD20_B *arg0)
 UnkObj1FDE10 *func_001FDE10(UnkObj1FDE10 *arg0, int arg1)
 {
     arg0->mField00 = arg1;
-    arg0->mField08 = func_0020A080(0x70, arg1);
+    arg0->mField08 = AllocZeroed20A080(0x70, arg1);
     arg0->mField04 = 0;
     return arg0;
 }
@@ -920,7 +920,7 @@ void func_001FDB90(UnkObj1FDB90_Arg0 *arg0, UnkObj1FDA70 *arg1, int *arg2)
         UnkCache1FDA70 *c = arg1->mCache40;
         if (c->mField00 < arg1->mSub14->mField11C)
         {
-            func_001FD848(c, c);
+            UpdatePositionCache1FD848(c, c);
         }
     }
     do { arg0->mArg1_0C = arg1; } while (0);
@@ -994,7 +994,7 @@ UnkObj1FDC60 *func_001FDC60(UnkObj1FDC60 *arg0, UnkObj1FDA70 *arg1, int *arg2)
         if (arg1->mSub14->mField11C > *(int *)arg1->mCache40)
         {
             UnkCache1FDA70 *c = arg1->mCache40;
-            func_001FD848(c, c);
+            UpdatePositionCache1FD848(c, c);
         }
     }
     do { arg0->mObj0C = arg1; } while (0);
@@ -1068,7 +1068,7 @@ void func_001FD170(UnkObj1FD170 *arg0, int arg1)
             ActionFree20A0E8(arg0->mPtr0C);
             arg0->mPtr0C = 0;
         }
-        arg0->mPtr0C = func_0020A080(arg1 + 1, 4);
+        arg0->mPtr0C = AllocZeroed20A080(arg1 + 1, 4);
         arg0->mField08 = arg1;
     }
 }
@@ -1205,7 +1205,7 @@ UnkCache1FDA70 *func_001FDD40(int arg0Int, UnkObj1FDA70 *arg1)
     arg1->mCache40 = (UnkCache1FDA70 *)s0;
     s0->mField00 = 0;
     if (arg1->mFlags78 >= 8)
-        ((void (*)(void *))func_001FD848)(s0);
+        ((void (*)(void *))UpdatePositionCache1FD848)(s0);
     return (UnkCache1FDA70 *)s0;
 }
 
@@ -1249,7 +1249,7 @@ void *func_001FD050(UnkObj1FD050B *arg0, int arg1)
         break;
     case 3:
         arg0->mField08 = 0xA;
-        arg0->mField0C = func_0020A080(0xB, 4);
+        arg0->mField0C = AllocZeroed20A080(0xB, 4);
         arg0->mField20 = 0xA;
         arg0->mField28 = 1;
         arg0->mField2C = 2;
@@ -1261,7 +1261,7 @@ void *func_001FD050(UnkObj1FD050B *arg0, int arg1)
         break;
     case 4:
         arg0->mField08 = 0xA;
-        arg0->mField0C = func_0020A080(0xB, 4);
+        arg0->mField0C = AllocZeroed20A080(0xB, 4);
         *(f32 *)&arg0->mField10 = 10.0f;
         arg0->mField20 = 0xA;
         arg0->mField28 = 1;
@@ -1378,7 +1378,7 @@ void func_001FC880(char *arg0, char *arg1, char *arg2)
 }
 
 extern "C" void MatTransformPoint209AD8(void *, const void *, void *);
-extern "C" void func_0020B428__FPCfPf(const void *, void *);
+extern "C" void QuatToMatrix20B428__FPCfPf(const void *, void *);
 extern "C" void func_0020B8F0__FiPvT1f(void *, void *, void *, f32);
 struct Quad1FD848 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Time1FD848 { f32 base, frac; };
@@ -1389,7 +1389,7 @@ inline f32 Since1FD848(Time1FD848 now, const Time1FD848 *then)
 }
 
 // Brings the position cache of an object to the present: rotation, matrix and position of its core.
-void func_001FD848(char *arg0)
+void UpdatePositionCache1FD848(char *arg0)
 {
     char *obj = *(char **)(arg0 + 8);
     char *env = *(char **)(obj + 0x14);
@@ -1411,7 +1411,7 @@ void func_001FD848(char *arg0)
         VuCopy(arg0 + 0x60, arg0 + 0x50);
     }
     char *mat = arg0 + 0x20;
-    func_0020B428__FPCfPf(arg0 + 0x10, mat);
+    QuatToMatrix20B428__FPCfPf(arg0 + 0x10, mat);
     char *o = *(char **)(arg0 + 8);
     if (!((int)(*(u64 *)(o + 0x78) >> 10) & 3))
         MatTransformPoint209AD8(mat, o + 0x30, arg0 + 0x50);
@@ -1419,13 +1419,13 @@ void func_001FD848(char *arg0)
     if (turn != 0)
     {
         VuQuatMul(arg0 + 0x10, arg0 + 0x10, turn);
-        func_0020B428__FPCfPf(arg0 + 0x10, mat);
+        QuatToMatrix20B428__FPCfPf(arg0 + 0x10, mat);
     }
 }
 
 extern "C" char *func_001FDD40__FiP12UnkObj1FDA70(int, char *);
 extern "C" char *func_001CADE8(void *);
-extern "C" void func_00209AA8__FPviT0(const void *, const void *, void *);
+extern "C" void MatRowsMulPoint209AA8__FPviT0(const void *, const void *, void *);
 extern "C" void func_00208C38__FP11Vec4_208C38PC8PhysVec3N21(void *, const void *, const void *, const void *);
 extern "C" void func_00208D58__FPf(void *);
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
@@ -1466,7 +1466,7 @@ static inline char *Cache1FC9F8(char *hull)
         int now = *(int *)(*(char **)(hull + 0x14) + 0x11C);
         char *c = *(char **)(hull + 0x40);
         if (*(int *)c < now)
-            func_001FD848((UnkCache1FDA70 *)c, (UnkCache1FDA70 *)c);
+            UpdatePositionCache1FD848((UnkCache1FDA70 *)c, (UnkCache1FDA70 *)c);
     }
     return *(char **)(hull + 0x40);
 }
@@ -1479,7 +1479,7 @@ static inline int Flag1FC9F8(char *obj)
 }
 
 // Pushes one of two objects that overlap out of the other, along the face of the other's ledge nearest to its centre.
-void func_001FC9F8(char *arg0, char *arg1, char *arg2, char *arg3)
+void IVP_Anomaly_Manager_Slot3_001FC9F8(char *arg0, char *arg1, char *arg2, char *arg3)
 {
     char *objs[2];
     objs[0] = arg2;
@@ -1500,7 +1500,7 @@ void func_001FC9F8(char *arg0, char *arg1, char *arg2, char *arg3)
     VuCopy(&at, *(char **)(other + 0x9C) + 0x130);
     char *cache = Cache1FC9F8(objs[idx]);
     f32 best = -1e20f;
-    func_00209AA8__FPviT0(cache + 0x20, &at, &local);
+    MatRowsMulPoint209AA8__FPviT0(cache + 0x20, &at, &local);
     Ledge1FC9F8 *ledge = (Ledge1FC9F8 *)func_001CADE8(&((Side1FC9F8 *)(arg1 + 0x18))[idx]);
     pick.x = 1.0f;
     pick.y = 0.0f;

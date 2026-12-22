@@ -60,7 +60,7 @@ int UpdateDialog130760(void *, struct FEPad *, int); // 0x00130760
 void Action1974D8At1461C0();                           // 0x001461C0
 extern const char *data_0025E670[];
 
-void func_001BCAC0(int); // 0x001BCAC0
+void EndTask1BCAC0(int); // 0x001BCAC0
 
 struct UnkObj144FC0
 {
@@ -190,7 +190,7 @@ void func_00144FC0(int, UnkObj144FC0 *arg1)
 {
     if (arg1->mField70 != 0)
     {
-        func_001BCAC0(arg1->mField70);
+        EndTask1BCAC0(arg1->mField70);
         arg1->mField70 = 0;
     }
     do

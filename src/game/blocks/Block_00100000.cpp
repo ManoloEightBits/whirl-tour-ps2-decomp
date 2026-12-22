@@ -409,7 +409,7 @@ void ClearFields10BFF8(UnkObj10BFF8 *arg0)
 }
 
 extern "C" int rand(); // 0x00230700
-void func_001F3F30(void *, void *, void *); // 0x001F3F30
+void GetObjectTransformNow1F3F30(void *, void *, void *); // 0x001F3F30
 void Mat4x4Copy1B3900(void *, const void *); // 0x001B3900
 void func_00192820(UnkNode *, f32); // 0x00192820
 
@@ -454,7 +454,7 @@ void func_00100E40(char *arg0, f32 fparg0)
                 *(int *)(arg0 + 0x18) = (*(int *)(arg0 + 0x18) | 0x900) & ~1;
                 PhysicsDestroy1F21A8(*(void **)(arg0 + 0x68));
                 PhysicsClear1F34B0(*(void **)(arg0 + 0x68), 0);
-                func_001F3F30(*(void **)(arg0 + 0x68), sp10, sp0);
+                GetObjectTransformNow1F3F30(*(void **)(arg0 + 0x68), sp10, sp0);
                 sp20[0] = sp0[0];
                 sp20[1] = sp0[1];
                 sp20[2] = sp0[2];
@@ -670,7 +670,7 @@ void func_00101810(char *arg0)
     f32 sp0[4];
     char sp10[0x10];
     Vec3f sp20;
-    func_001F3F30(*(void **)(arg0 + 0x68), sp10, sp0);
+    GetObjectTransformNow1F3F30(*(void **)(arg0 + 0x68), sp10, sp0);
     do {
         sp20.x = sp0[0];
         sp20.y = sp0[1];
@@ -762,7 +762,7 @@ extern "C" void func_001032C0();
 
 #ifdef NON_MATCHING
 // 26/36 diffs: null-check branch and delay slot scheduling
-void *func_00103220(int arg0)
+void *CreateAimGrSceneObj103220(int arg0)
 {
     struct UnkObj103220 {
         char pad00[0x14];
@@ -1016,7 +1016,7 @@ void func_00101950(char *arg0)
     Vec3f sp20;
     Vec3f sp30;
     char *s1 = *(char **)(arg0 + 0xA8);
-    func_001F3F30(*(void **)(arg0 + 0x68), &sp10, &sp0);
+    GetObjectTransformNow1F3F30(*(void **)(arg0 + 0x68), &sp10, &sp0);
     char *v0 = *(char **)(arg0 + 0x9C);
     sp30.x = *(f32 *)(v0 + 0xB0);
     sp30.y = *(f32 *)(v0 + 0xB4);
@@ -1035,7 +1035,7 @@ void func_001019D8(char *arg0)
     Vec3f sp20;
     Vec3f sp30;
     char *s1 = *(char **)(arg0 + 0xA8);
-    func_001F3F30(*(void **)(arg0 + 0x68), &sp10, &sp0);
+    GetObjectTransformNow1F3F30(*(void **)(arg0 + 0x68), &sp10, &sp0);
     char *v0 = *(char **)(arg0 + 0x9C);
     sp30.x = *(f32 *)(v0 + 0xB0);
     sp30.y = *(f32 *)(v0 + 0xB4);

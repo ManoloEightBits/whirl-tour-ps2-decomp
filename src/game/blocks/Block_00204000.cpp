@@ -38,7 +38,7 @@ struct UnkObj206E60
     f32 mField0C; // 0x0C
 };
 
-void *func_0020A080(int, int); // 0x0020A080
+void *AllocZeroed20A080(int, int); // 0x0020A080
 
 struct UnkObj204B98
 {
@@ -200,7 +200,7 @@ UnkObj204B98 *func_00204B98(UnkObj204B98 *arg0, int arg1, int arg2, int arg3)
     arg0->mField00 = arg2;
     arg0->mField08 = arg3;
     arg0->mField04 = arg1;
-    arg0->mField0C = func_0020A080(4, arg1);
+    arg0->mField0C = AllocZeroed20A080(4, arg1);
     return arg0;
 }
 
@@ -250,7 +250,7 @@ UnkObj204F78 *func_00204F78(UnkObj204F78 *arg0, int arg1, int arg2)
 {
     arg0->mField04 = arg2;
     arg0->mField00 = arg1;
-    arg0->mField08 = func_0020A080(4, arg1);
+    arg0->mField08 = AllocZeroed20A080(4, arg1);
     return arg0;
 }
 
@@ -1249,7 +1249,7 @@ extern "C" f32 func_00246FA0__Ff(f32);
 extern "C" f32 func_00247170__Ff(f32);
 
 // Writes the rotation matrix of three angles scaled by a factor (an angle of zero skips its sine and cosine).
-void func_002064C0(f32 *arg0, const f32 *arg1, f32 arg2)
+void MatFromScaledAngles2064C0(f32 *arg0, const f32 *arg1, f32 arg2)
 {
     f32 sx, cx, sy, cy, sz, cz;
     if (arg1[0] != 0.0f)
@@ -1312,7 +1312,7 @@ static inline int Normalize206110(f32 *v)
 }
 
 // Builds a matrix whose row arg2 is arg1 (normalized); the other two rows are perpendicular to it.
-void func_00206110(char *arg0, const Quad206328 *arg1, int arg2)
+void MatFromAxis206110(char *arg0, const Quad206328 *arg1, int arg2)
 {
     Quad206328 a;
     VuVec b, c;
@@ -1351,8 +1351,8 @@ struct Mat206328
     }
 };
 
-// func_00206110 with the axes as columns.
-void func_00205EB0(Mat206328 *arg0, const Quad206328 *arg1, int arg2)
+// MatFromAxis206110 with the axes as columns.
+void MatFromAxisColumns205EB0(Mat206328 *arg0, const Quad206328 *arg1, int arg2)
 {
     Quad206328 a;
     VuVec b, c;
@@ -1377,7 +1377,7 @@ void func_00205EB0(Mat206328 *arg0, const Quad206328 *arg1, int arg2)
 }
 
 // The same with the last axis perpendicular to arg3.
-void func_00206328(Mat206328 *arg0, const Quad206328 *arg1, int arg2, const void *arg3)
+void MatFromAxisAndDirection206328(Mat206328 *arg0, const Quad206328 *arg1, int arg2, const void *arg3)
 {
     Quad206328 a;
     VuVec b, c;
@@ -1405,7 +1405,7 @@ static inline void TurnRows207DC0(const VuVec *arg0, const void *arg1, char *arg
 }
 
 // Turns the three rows of a matrix with the rows of another one, and adds its turned position to that of the first.
-void func_00207DC0(const VuVec *arg0, const char *arg1, VuVec *arg2)
+void MatMulTransform207DC0(const VuVec *arg0, const char *arg1, VuVec *arg2)
 {
     VuVec v;
     MatMulVec209B20__FPvN20(arg0, arg1 + 0x30, &v);
@@ -1431,7 +1431,7 @@ struct Vec205870 { f32 k[3]; };
 
 // Looks for a vector that a matrix less arg2 times the identity turns to zero, by elimination with the largest elements as
 // pivots; returns how many dimensions the solution has. The copy that is reduced is never filled in.
-int func_00205870(Rows205870 *arg0, Vec205870 *arg1, f32 arg2)
+int SolveNullVector205870(Rows205870 *arg0, Vec205870 *arg1, f32 arg2)
 {
     Row205870 a[3];
     f32 m[3][3];

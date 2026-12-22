@@ -29,7 +29,7 @@ struct UnkVec20D0B0
     int *mData; // 0x04
 };
 
-void func_0020D0B0(void *); // 0x0020D0B0
+void GrowPtrVec20D0B0(void *); // 0x0020D0B0
 
 struct UnkObj1EF3C0
 {
@@ -80,7 +80,7 @@ int func_001E1FA0(void *, void *); // 0x001E1FA0
 struct UnkObj1EF5B0;
 
 int func_001EF5B0(UnkObj1EF5B0 *, int); // 0x001EF5B0
-void func_0020D0B0(void *); // 0x0020D0B0
+void GrowPtrVec20D0B0(void *); // 0x0020D0B0
 
 struct UnkVec1EF458
 {
@@ -140,7 +140,7 @@ void func_001EF3C0(UnkObj1EF3C0 *arg0, int arg1)
     UnkVec20D0B0 *v = &arg0->mVec18;
     if (v->mCount >= v->mCap)
     {
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     }
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
@@ -158,7 +158,7 @@ void func_001EF458(UnkObj1EF458 *arg0, UnkArg1EF458 *arg1, UnkElem1EF458 *arg2)
 {
     UnkVec1EF458 *v0 = &arg0->mVec08;
     if ((u16)v0->mCount02 >= (u16)v0->mCap00)
-        func_0020D0B0(v0);
+        GrowPtrVec20D0B0(v0);
     v0->mData04[v0->mCount02] = arg1;
     v0->mCount02++;
     arg1->mSub1C4->mField20 = 1;
@@ -172,7 +172,7 @@ void func_001EF458(UnkObj1EF458 *arg0, UnkArg1EF458 *arg1, UnkElem1EF458 *arg2)
             {
                 UnkVec1EF458 *v1 = &arg0->mVec18;
                 if ((u16)v1->mCount02 >= (u16)v1->mCap00)
-                    func_0020D0B0(v1);
+                    GrowPtrVec20D0B0(v1);
                 v1->mData04[v1->mCount02] = e;
                 v1->mCount02++;
             }
@@ -240,7 +240,7 @@ struct UnkVtbl1EFB70_Slot3
 };
 
 void func_00206660(void *, void *, void *);
-void func_001F3E90(int, void *);
+void GetLocalMatrix1F3E90(int, void *);
 void func_00209708(void *, void *, void *);
 void func_002068E8(void *, void *);
 
@@ -264,7 +264,7 @@ void func_001EFB70(char *arg0)
             UnkVtbl1EFB70 *s = (UnkVtbl1EFB70 *)v->mData[j];
             int k2 = 2;
             do { k2--; } while (k2 != -1);
-            func_001F3E90((int)s, sp40);
+            GetLocalMatrix1F3E90((int)s, sp40);
             int k3 = 2;
             do { k3--; } while (k3 != -1);
             func_00209708(sp0, sp40, sp80);
@@ -513,7 +513,7 @@ void func_001EDD00(char *arg0, char *arg1, int arg2, char *arg3, char *arg4)
     {
         if (*(u16 *)(temp_s0 + 2) >= *(u16 *)(arg0 + 0x10))
         {
-            func_0020D0B0(temp_s0);
+            GrowPtrVec20D0B0(temp_s0);
         }
         ((Bit64 **)*(int *)(temp_s0 + 4))[*(u16 *)(temp_s0 + 2)] = temp_s2;
         *(u16 *)(temp_s0 + 2) = *(u16 *)(temp_s0 + 2) + 1;
@@ -528,7 +528,7 @@ void func_001EDD00(char *arg0, char *arg1, int arg2, char *arg3, char *arg4)
         char *temp_s0_2 = arg0 + 0x10;
         if (*(u16 *)(temp_s0_2 + 2) >= *(u16 *)(arg0 + 0x10))
         {
-            func_0020D0B0(temp_s0_2);
+            GrowPtrVec20D0B0(temp_s0_2);
         }
         ((Bit64 **)*(int *)(temp_s0_2 + 4))[*(u16 *)(temp_s0_2 + 2)] = temp_s1_2;
         *(u16 *)(temp_s0_2 + 2) = *(u16 *)(temp_s0_2 + 2) + 1;
@@ -672,7 +672,7 @@ static inline void Add1ED000(f32 *a, const f32 *b)
 }
 
 // Pushes the two bodies of a contact by arg1 along its normal, with opposite signs, and adds what each got to its total.
-void func_001ED000(char *arg0, f32 arg1)
+void PushContactBodies1ED000(char *arg0, f32 arg1)
 {
     VuVec local, n;
     VuVec unused;  // only its room in the frame
@@ -704,11 +704,11 @@ void func_001ED000(char *arg0, f32 arg1)
 }
 
 extern "C" void Vec3Sqrt2082F8__FPf(f32 *);
-extern "C" void func_00209AA8__FPviT0(const void *, const void *, void *);
+extern "C" void MatRowsMulPoint209AA8__FPviT0(const void *, const void *, void *);
 
 extern "C" f32 sqrtf(f32);
 // Works out the mass, center and inertia of a group of cores from those of its members.
-void func_001EF7C8(char *arg0)
+void ComputeGroupMass1EF7C8(char *arg0)
 {
     if (*(int *)(arg0 + 0x20) != 0)
     {
@@ -755,7 +755,7 @@ void func_001EF7C8(char *arg0)
         inertia.x += sum.x;
         inertia.y += sum.y;
         inertia.z += sum.z;
-        func_00209AA8__FPviT0(*(char **)(arg0 + 0x28) + 0x100, c + 0x130, &sum);
+        MatRowsMulPoint209AA8__FPviT0(*(char **)(arg0 + 0x28) + 0x100, c + 0x130, &sum);
         ((void (*)(void *, void *, void *))MatTransposeMulVec209B60)(*(char **)(arg0 + 0x28) + 0x100, c + 0xB0, &axis);
         VuCross(&local, &sum, &axis);
         VuAddScaled(turned, turned, &local, *(f32 *)(c + 0x2C));
@@ -824,7 +824,7 @@ static inline void Count1ECCB8(char *core)
 
 // Gives both cores of a pair back the speeds they had. When only one core has to stay as it was and the
 // pair no longer closes, the other one keeps its new speed.
-void func_001ECCB8(char *arg0, char **arg1)
+void RestoreCoreSpeeds1ECCB8(char *arg0, char **arg1)
 {
     Pair1ECCB8 *p = (Pair1ECCB8 *)arg0;
     Count1ECCB8(p->mCores[0]);

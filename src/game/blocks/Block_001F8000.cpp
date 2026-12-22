@@ -35,7 +35,7 @@ struct UnkVec20D0B0
     int *mData; // 0x04
 };
 
-void func_0020D0B0(void *); // 0x0020D0B0
+void GrowPtrVec20D0B0(void *); // 0x0020D0B0
 
 struct UnkObj1F9E80
 {
@@ -263,7 +263,7 @@ void func_001F9E80(UnkObj1F9E80 *arg0, int arg1)
     UnkVec20D0B0 *v = &arg0->mVecC;
     if (v->mCount >= v->mCap)
     {
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     }
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
@@ -317,7 +317,7 @@ void func_001FA248(UnkObj1FA248 *arg0, int arg1)
     UnkVec20D0B0 *v = &arg0->mVec160;
     if (v->mCount >= v->mCap)
     {
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     }
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
@@ -631,7 +631,7 @@ void func_001F8138(void *arg0Void, char *arg1)
 #endif
 
 void *__builtin_new(u32);
-void func_0020D0B0(void *);
+void GrowPtrVec20D0B0(void *);
 
 #ifdef NON_MATCHING
 // 0x001F9AA0: 29/39 diffs; Elem1F9C60 init & vector push scheduling.
@@ -646,7 +646,7 @@ void func_001F9AA0(void *arg0Void, int arg1)
     el->mField00 = arg1;
     if ((u16)v->mCount02 >= (u16)v->mCap00)
     {
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     }
     v->mElems04[v->mCount02++] = el;
 }
@@ -719,7 +719,7 @@ void func_001F98B8(char *arg0)
 #endif
 
 extern "C" void *memset(void *, int, u32);
-void func_001FADF0(void *, int, void *, void *, f32);
+void AddCoreToConstraint1FADF0(void *, int, void *, void *, f32);
 
 void func_001FB4A8(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
@@ -730,11 +730,11 @@ void func_001FB4A8(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
     memset(arg0 + 0x110, 0, 0x10);
     if (arg1 != 0)
     {
-        func_001FADF0(arg0, arg1, arg0 + 0x10, arg0 + 0x80, 1.0f);
+        AddCoreToConstraint1FADF0(arg0, arg1, arg0 + 0x10, arg0 + 0x80, 1.0f);
     }
     if (arg2 != 0)
     {
-        func_001FADF0(arg0, arg2, arg0 + 0x40, arg0 + 0xB0, -1.0f);
+        AddCoreToConstraint1FADF0(arg0, arg2, arg0 + 0x40, arg0 + 0xB0, -1.0f);
     }
 }
 
@@ -859,7 +859,7 @@ void SetVec1FA590(char *arg0, const void *v)
 
 #include "common/vu0.h"
 
-extern "C" void func_001FA958(char *, const f32 *, char *, f32 *, f32 *, f32);
+extern "C" void AddCoreToConstraint1FA958(char *, const f32 *, char *, f32 *, f32 *, f32);
 
 void func_001FB3E8(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
 {
@@ -877,15 +877,15 @@ void func_001FB3E8(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
         *(int *)(arg0 + 0x110) = 0;
     }
     if (arg1 != 0)
-        func_001FA958(arg0, (const f32 *)arg3, (char *)arg1, (f32 *)(arg0 + 0x10), (f32 *)(arg0 + 0x80), 1.0f);
+        AddCoreToConstraint1FA958(arg0, (const f32 *)arg3, (char *)arg1, (f32 *)(arg0 + 0x10), (f32 *)(arg0 + 0x80), 1.0f);
     if (arg2 != 0)
-        func_001FA958(arg0, (const f32 *)arg3, (char *)arg2, (f32 *)(arg0 + 0x40), (f32 *)(arg0 + 0xB0), -1.0f);
+        AddCoreToConstraint1FA958(arg0, (const f32 *)arg3, (char *)arg2, (f32 *)(arg0 + 0x40), (f32 *)(arg0 + 0xB0), -1.0f);
 }
 
 void func_001D8E40(int, f32);
 void func_001D9708(int);
 
-void func_001FA5A0(char *arg0, f32 *arg1, char *arg2)
+void IVP_Standard_Gravity_Controller_Slot5_001FA5A0(char *arg0, f32 *arg1, char *arg2)
 {
     for (int i = *(u16 *)(arg2 + 2) - 1; i >= 0; i--)
     {
@@ -898,12 +898,12 @@ void func_001FA5A0(char *arg0, f32 *arg1, char *arg2)
 
 #include "common/vu0.h"
 
-extern "C" void func_0020B428__FPCfPf(const void *, void *);
+extern "C" void QuatToMatrix20B428__FPCfPf(const void *, void *);
 
 void func_001FA6A0(char *arg0, const f32 *arg1)
 {
     f32 dt = arg1[0] - *(f32 *)(arg0 + 0x74) + arg1[1] - *(f32 *)(arg0 + 0x78);
-    func_0020B428__FPCfPf(arg0 + 0xF0, arg0 + 0x100);
+    QuatToMatrix20B428__FPCfPf(arg0 + 0xF0, arg0 + 0x100);
     VuAddScaled(arg0 + 0x130, arg0 + 0xC0, arg0 + 0xD0, dt);
 }
 
@@ -985,7 +985,7 @@ void func_001FB550(char *arg0, char *arg1, char *arg2, const f32 *arg3)
 }
 
 // Applies the three impulses arg3 of a constraint to its two bodies, with opposite signs.
-void func_001FB190(char *arg0, char *arg1, char *arg2, const f32 *arg3)
+void ApplyConstraintImpulses1FB190(char *arg0, char *arg1, char *arg2, const f32 *arg3)
 {
     if (arg1 != 0)
     {
@@ -1033,7 +1033,7 @@ static inline void Times1FADF0(f32 *d, const f32 *a, const f32 *b)
 }
 
 // Adds what one core brings to the equations of up to three directions: the matrix and the speeds.
-void func_001FADF0(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 arg4)
+void AddCoreToConstraint1FADF0(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 arg4)
 {
     char *m = arg1 + 0x100;
     f32 *inv = (f32 *)(arg1 + 0x40);
@@ -1075,7 +1075,7 @@ static inline f32 Dot4x1FA958(const f32 *a, const f32 *b)
 }
 
 // Adds what one core brings to the equations of up to three directions at a point: the matrix and the speeds.
-extern "C" void func_001FA958(char *arg0, const f32 *arg1, char *arg2, f32 *arg3, f32 *arg4, f32 arg5)
+extern "C" void AddCoreToConstraint1FA958(char *arg0, const f32 *arg1, char *arg2, f32 *arg3, f32 *arg4, f32 arg5)
 {
     char *world = arg2 + 0x100;
     char *m = world;
@@ -1143,7 +1143,7 @@ struct List1F9260
     void add(void *p)
     {
         if (mCount02 >= mCap00)
-            func_0020D0B0(this);
+            GrowPtrVec20D0B0(this);
         mData04[mCount02] = p;
         mCount02++;
     }
@@ -1170,7 +1170,7 @@ struct Vt1F9260 { short delta; short pad; void (*fn)(void *, void *, void *); };
 static inline int Step1F9260(char *core, const Time1F9260 *now)
 {
     f32 dt = now->base - *(f32 *)(core + 0x74) + now->frac - *(f32 *)(core + 0x78);
-    func_0020B428__FPCfPf(core + 0xF0, core + 0x100);
+    QuatToMatrix20B428__FPCfPf(core + 0xF0, core + 0x100);
     VuAddScaled(core + 0x130, core + 0xC0, core + 0xD0, dt);
     func_001D9708((int)core);
     f32 *v = (f32 *)(core + 0xB0);

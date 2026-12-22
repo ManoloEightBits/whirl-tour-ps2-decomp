@@ -93,7 +93,7 @@ int CreateTextObj198E48(void *, const char *, f32, f32, f32); // 0x00198E48
 struct IVP_Real_Object_Fields;
 void func_001F3620(IVP_Real_Object_Fields *, int);     // 0x001F3620
 int HashStringCRC32(const char *);                     // 0x001B1CD0
-int func_001262E0(int);                                // 0x001262E0
+int FindResourceOfType3_1262E0(int);                                // 0x001262E0
 
 struct UnkArg14BA60
 {
@@ -124,7 +124,7 @@ MarAct *func_0014BA60(int arg0, int arg1, ActBody *arg2, UnkArg14BA60 *arg3, int
         obj->mCL20 = new MarActCL(obj);
         func_001F3620((IVP_Real_Object_Fields *)obj->mBody08->GetPhysObj14CB80(), (int)obj->mCL20);
         obj->mField24 = arg4;
-        obj->mField28 = func_001262E0(HashStringCRC32("mesh | data | specular 01"));
+        obj->mField28 = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | specular 01"));
         obj->mPos2C = arg3->mPos18;
         obj->mField38 = arg3->mField24;
         obj->mField3C = arg3->mField28;

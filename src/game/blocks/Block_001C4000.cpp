@@ -128,7 +128,7 @@ void QuatSlerp1B4390(int, int, int); // 0x001B4390
 
 // A size in bytes for each type 0..13 (8 for any other). The function list splits it after each
 // `jr $ra`; 0x001C4084..0x001C40AC are its cases.
-int func_001C4058(int type)
+int GetTypeSize1C4058(int type)
 {
     switch (type)
     {
@@ -619,7 +619,7 @@ int func_001C6600(void *, const u8 *arg1)
 
 extern "C" void *__builtin_new(unsigned int);
 int func_0020DB00(int, int, int); // 0x0020DB00
-void func_0020D160(int, int, int); // 0x0020D160
+void HashInsert20D160(int, int, int); // 0x0020D160
 
 struct UnkPair1C68D0
 {
@@ -661,7 +661,7 @@ void func_001C68D0(UnkObj1C68D0 *arg0, u32 arg1, u32 arg2)
     if (func_0020DB00(h, (int)pair, HashPair1C68D0(pair)) == 0)
     {
         int h2 = arg0->mHash04;
-        func_0020D160(h2, (int)pair, HashPair1C68D0(pair));
+        HashInsert20D160(h2, (int)pair, HashPair1C68D0(pair));
     }
 }
 
@@ -837,7 +837,7 @@ void func_001C4C58(UnkKey1C4C58 *arg0, UnkKey1C4C58 *arg1, f32 *arg2, f32 t)
 #endif
 
 extern u32 data_0027B890[];
-void func_0020D160(int, int, int);
+void HashInsert20D160(int, int, int);
 void func_0020D328(int, int, int);
 int func_0020DB00(int, int, int);
 
@@ -854,7 +854,7 @@ static inline u32 Crc4_1C6650(const u8 *p)
 void VHashInsertStr1C6650(int arg0, const u8 *arg1)
 {
     u32 crc = Crc4_1C6650(arg1);
-    func_0020D160(arg0, (int)arg1, crc | 0x80000000U);
+    HashInsert20D160(arg0, (int)arg1, crc | 0x80000000U);
 }
 
 void VHashRemoveStr1C66C0(int arg0, const u8 *arg1)

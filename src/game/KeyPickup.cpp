@@ -16,16 +16,16 @@ void CleanupNode194EC0(void *);                          // 0x00194EC0
 void EnvObjCleanup14FB70(EnvObj *);                      // 0x0014FB70
 void func_00193100(UnkNode *);                           // 0x00193100
 Mat4x4f *func_0012ECC0();                                // 0x0012ECC0
-void func_001F3F30(void *obj, void *a, void *b);                   // 0x001F3F30
+void GetObjectTransformNow1F3F30(void *obj, void *a, void *b);                   // 0x001F3F30
 void Mat4x4RotX1B40A0(Mat4x4f *m, f32 angle);                         // 0x001B40A0: rotation matrix
 void Mat4x4Mul1B3EC8(Mat4x4f *out, const Mat4x4f *a, const Mat4x4f *b); // 0x001B3EC8: product
 void Mat4x4Copy1B3900(Mat4x4f *dst, const Mat4x4f *src);              // 0x001B3900: copy
 void func_00192820(UnkNode *node, f32 dt);                         // 0x00192820: updates a node
 void DrawModel196110(void *model);                       // 0x00196110
-int func_001262B0(int id);                               // 0x001262B0
+int FindResourceOfType5_1262B0(int id);                               // 0x001262B0
 void *func_00116560(UnkObjDef *, const Vec3f *pos, const Vec4f *rot, int); // 0x00116560: creates the physics object
 void func_0014FB08(EnvObj *, UnkObjDef *, int);          // 0x0014FB08
-void *func_001262E0(int id);                             // 0x001262E0: model by id
+void *FindResourceOfType3_1262E0(int id);                             // 0x001262E0: model by id
 void func_0012EE48(Pickup *);                            // 0x0012EE48
 
 static inline f32 AbsF(f32 x)
@@ -332,13 +332,13 @@ Pickup::Pickup(const Vec3f *pos, UnkObjDef *objDef, PickupDef *def)
     rot.y = 0.0f;
     rot.z = 0.0f;
     rot.w = 1.0f;
-    mPhysicsObj18 = func_00116560(objDef, pos, &rot, func_001262B0(def->mIcs58));
+    mPhysicsObj18 = func_00116560(objDef, pos, &rot, FindResourceOfType5_1262B0(def->mIcs58));
     func_0014FB08(this, objDef, 0);
     ((IVP_Real_Object_Stub *)mPhysicsObj18)->mActorA8 = (DD_ActorInfo *)this;
     mCount1C = 0;
     for (int i = 0; i < def->mNumMeshes40; i++)
     {
-        mArray20[mCount1C] = func_001262E0(def->mMeshes44[i]);
+        mArray20[mCount1C] = FindResourceOfType3_1262E0(def->mMeshes44[i]);
         if (mArray20[mCount1C] != 0)
             mCount1C++;
     }
@@ -429,7 +429,7 @@ void Pickup::Update(f32 dt)
     int i = 0;
     Vec4f pos;
     Vec4f rot;
-    func_001F3F30(mPhysicsObj18, &rot, &pos);
+    GetObjectTransformNow1F3F30(mPhysicsObj18, &rot, &pos);
     Vec3f *p = &mPos44;
     p->x = pos.x;
     p->y = pos.y;

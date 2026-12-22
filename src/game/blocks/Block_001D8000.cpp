@@ -150,7 +150,7 @@ struct UnkObj1D8368
     int mField0C; // 0x0C
 };
 
-void func_0020D0B0(void *); // 0x0020D0B0
+void GrowPtrVec20D0B0(void *); // 0x0020D0B0
 
 // A growable list of ints: a capacity, a count and the data; it grows when the count reaches the capacity.
 struct UnkList1D9900
@@ -198,7 +198,7 @@ struct UnkVec2_1D8D30
 
 struct UnkVec { u16 mCap; u16 mCount; int *mData; };
 
-void func_0020D0B0(void *);
+void GrowPtrVec20D0B0(void *);
 
 struct UnkVt1D8438
 {
@@ -294,7 +294,7 @@ int func_001D82F0(int *arg0)
 void func_001D8300(int arg0, UnkVec *arg1)
 {
     if (arg1->mCount >= arg1->mCap)
-        func_0020D0B0(arg1);
+        GrowPtrVec20D0B0(arg1);
     arg1->mData[arg1->mCount] = arg0;
     arg1->mCount = arg1->mCount + 1;
 }
@@ -375,7 +375,7 @@ void UnkHolder1D9900::Push1D9900(int v)
     {
         UnkList1D9900 *l = &mList5C;
         if (l->mCount02 >= l->mCapacity00)
-            func_0020D0B0(l);
+            GrowPtrVec20D0B0(l);
         l->mData04[l->mCount02] = v;
         l->mCount02 = l->mCount02 + 1;
     } while (0);
@@ -631,7 +631,7 @@ void func_001D9C18(void *arg0Void, void *arg1Void)
     do { *(u16 *)(arg0 + 0x5C) = 1; } while (0);
     if (*(u16 *)(arg0 + 0x5E) != 0)
     {
-        func_0020D0B0(arg0 + 0x5C);
+        GrowPtrVec20D0B0(arg0 + 0x5C);
     }
     (*(void ***)(arg0 + 0x60))[(*(u16 *)(arg0 + 0x5E))++] = arg1;
     int *p14 = *(int **)(arg1 + 0x14);
@@ -821,7 +821,7 @@ void func_001DA280(UnkObj1DA280 *arg0, UnkSub1DA280 *arg1)
 
 #ifdef NON_MATCHING
 // 0x001D9968: 43 of 52 diffs
-void func_001D71F8(void *); // 0x001D71F8
+void PutCoreToSleep1D71F8(void *); // 0x001D71F8
 void func_001D7B90(void *, int); // 0x001D7B90
 void func_001D9968(char *arg0, int arg1)
 {
@@ -839,7 +839,7 @@ void func_001D9968(char *arg0, int arg1)
     if (*(u16 *)(arg0 + 0x5E) == 0)
     {
         if (*(u8 *)(arg0 + 0x70) < 8)
-            func_001D71F8(arg0);
+            PutCoreToSleep1D71F8(arg0);
         if (arg0 != 0)
             func_001D7B90(arg0, 3);
     }
@@ -1070,7 +1070,7 @@ void func_001DBEB0(char *arg0, const void *arg1)
     SetVec1FA590(*(char **)arg0, arg1);
 }
 
-extern "C" void func_0020B428__FPCfPf(const void *, void *);
+extern "C" void QuatToMatrix20B428__FPCfPf(const void *, void *);
 extern "C" void func_0020B8F0__FiPvT1f(void *, const void *, const void *, f32);
 typedef int Quad1D8D40 __attribute__((mode(TI)));
 struct Quat1D9B50 { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -1086,7 +1086,7 @@ void func_001D8D40(char *arg0, const f32 *arg1, char *arg2)
         {
         VuVec q;
         func_0020B8F0__FiPvT1f(&q, arg0 + 0xE0, arg0 + 0xF0, dt * *(f32 *)(arg0 + 0x7C));
-        func_0020B428__FPCfPf(&q, arg2);
+        QuatToMatrix20B428__FPCfPf(&q, arg2);
         VuAddScaled(arg2 + 0x30, arg0 + 0xC0, arg0 + 0xD0, dt);
         return;
         }
@@ -1490,7 +1490,7 @@ extern "C" char *CopyString20CD70__FPCc(const char *);
 extern "C" void func_001FEAB8__FPv(void *);
 extern "C" void func_001FEA68__FPPvi(void *, const char *);
 extern "C" void func_001FEB50__FPPvi(void *, int);
-extern "C" void func_002090B0__FPv(void *);
+extern "C" void MatSetIdentity2090B0__FPv(void *);
 extern "C" void *CreateBall1DC7A0__FP12UnkObj1DC7A0iiii(void *, void *, void *, int, void *);
 extern char data_002AB900[]; // vtable of IVP_Standard_Gravity_Controller
 
@@ -1509,7 +1509,7 @@ struct List1DA410
     void Add(void *e)
     {
         if (mCount02 >= mCap00)
-            func_0020D0B0(this);
+            GrowPtrVec20D0B0(this);
         mElems04[mCount02] = e;
         mCount02++;
     }
@@ -1714,7 +1714,7 @@ Env1DA410::Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, i
     func_001FEA68__FPPvi(&tpl, "static_object");
     tpl.mField0C = 1;
     VuMat m;
-    func_002090B0__FPv(&m);
+    MatSetIdentity2090B0__FPv(&m);
     VuSetZero(&m.pos);
     tpl.mMatrix54 = &m;
     VuVec quat;

@@ -6,6 +6,8 @@ Usage:
   name_evidence.py strings [--range A B]       address-named functions that load strings, with the strings
   name_evidence.py callers [--range A B] [--min N]   address-named functions by number of callers, with what they call
 
+  name_evidence.py comments [--range A B]      address-named matched functions whose comment in src/ says what they do
+
 syscalls  A stub is `li $v1, N; syscall; jr $ra; nop`; N says which EE kernel function it is (the numbers are public
           documentation of the console: SYSCALLS below, negative numbers are the versions for interrupt handlers).
           Numbers whose function is not certain are left out and listed as comments. --all also prints the stubs
@@ -13,7 +15,9 @@ syscalls  A stub is `li $v1, N; syscall; jr $ra; nop`; N says which EE kernel fu
 strings   A hint, not a name: an assertion text or a script key says what the function reads; check it in the source.
 callers   The functions worth naming first. Calls are direct `jal`/`j` targets in the whole `.text`.
 
-It only reads the game (SLUS_204.89) and config/symbols.txt, and writes nothing.
+comments  A name can often be taken from the comment; read the body before using it.
+
+It only reads the game (SLUS_204.89), src/ and config/symbols.txt, and writes nothing.
 """
 import argparse
 import re
@@ -48,7 +52,7 @@ ADDRESS_NAME = re.compile(r'(?:func_|Method|Func|data_)[0-9A-Fa-f]{6,8}$')
 
 def base_name(symbol):
     """Symbol without its signature (`func_00239D60__Fi` -> `func_00239D60`)."""
-    return re.split(r'__(?=[F0-9QC])', symbol, 1)[0]
+    return re.split(r'__(?=[F0-9QC])', symbol, maxsplit=1)[0]
 
 
 def names_by_addr():
@@ -81,16 +85,28 @@ def syscalls(words, start, names, show_all):
             print('%s %s' % (known[0] if known else '# 0x%08X' % addr, new))
 
 
+def comments(low, high):
+    matched = whirl_paths.matched_addresses(names_by_addr())
+    head = re.compile(r'^((?://[^\n]*\n)+)(?!extern)\w[^\n;]*?\b((?:\w+::)?(?:func_|Method)([0-9A-F]{6,8}))\([^\n;]*\)\n\{', re.M)
+    for f in sorted((whirl_paths.REPO / 'src').glob('**/*.cpp')):
+        for m in head.finditer(f.read_text()):
+            text = re.sub(r'^0x[0-9A-F]+:?\s*', '', ' '.join(m.group(1).replace('//', ' ').split()))
+            if low <= int(m.group(3), 16) < high and int(m.group(3), 16) in matched and len(text) > 12:
+                print('%-28s %s' % (m.group(2), text[:140]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = parser.add_subparsers(dest='mode', required=True)
     p = sub.add_parser('syscalls')
     p.add_argument('--all', action='store_true')
-    for mode in ('strings', 'callers'):
+    for mode in ('strings', 'callers', 'comments'):
         p = sub.add_parser(mode)
         p.add_argument('--range', nargs=2, type=lambda s: int(s, 16), default=(0x100000, 0x228F30))
         p.add_argument('--min', type=int, default=10)
     args = parser.parse_args()
+    if args.mode == 'comments':
+        return comments(*args.range)
     _, text, rodata = tu.load_binary()
     words = [int.from_bytes(text[i:i + 4], 'little') for i in range(0, len(text) - 3, 4)]
     base = 0x100000

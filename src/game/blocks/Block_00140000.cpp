@@ -8,11 +8,11 @@
 // Names are address based; move each function to its file once its TU is identified.
 
 void Action142428();         // 0x00142400
-int func_001A6368();         // 0x001A6368
-int func_001A6458();         // 0x001A6458
+int SOUND_SetChannelPitch1A6368();         // 0x001A6368
+int SOUND_SetChannelPitch1A6458();         // 0x001A6458
 int func_001A87E8();          // 0x001A87E8
-void func_001A8950();         // 0x001A8950
-void func_001A89F0();         // 0x001A89F0
+void SOUND_SetChannelEffectOff1A8950();         // 0x001A8950
+void SOUND_SetChannelEffectOn1A89F0();         // 0x001A89F0
 int func_001A8C10(int, int); // 0x001A8C10
 int func_001A8D50();         // 0x001A8D50
 void MemFree1BD978(void *);   // 0x001BD978
@@ -95,12 +95,12 @@ void Nop1436B0()
 
 void Action1A89F0()
 {
-    func_001A89F0();
+    SOUND_SetChannelEffectOn1A89F0();
 }
 
 void Action1A8950()
 {
-    func_001A8950();
+    SOUND_SetChannelEffectOff1A8950();
 }
 
 int Action1A87E8()
@@ -110,12 +110,12 @@ int Action1A87E8()
 
 void Action1A6368()
 {
-    func_001A6368();
+    SOUND_SetChannelPitch1A6368();
 }
 
 void Action1A6458()
 {
-    func_001A6458();
+    SOUND_SetChannelPitch1A6458();
 }
 
 void Action1A8D50()
@@ -123,7 +123,7 @@ void Action1A8D50()
     func_001A8D50();
 }
 
-void func_001AB828(int); // 0x001AB828
+void SOUND_FreeSpotFXID1AB828(int); // 0x001AB828
 
 // UnkObj140FF8 (0x00140FF8): no RTTI; its layout is the fields these methods use.
 struct UnkObj140FF8
@@ -175,7 +175,7 @@ struct UnkObj143538
 
 void UnkObj143538::Method143538()
 {
-    func_001AB828(mField4);
+    SOUND_FreeSpotFXID1AB828(mField4);
     MemFree1BD978(this);
 }
 
@@ -233,7 +233,7 @@ void func_00143778(s8 *arg0)
 }
 
 void EnvObjCleanup14FB70(EnvObj *); // 0x0014FB70
-void func_001BCAC0(int);            // 0x001BCAC0
+void EndTask1BCAC0(int);            // 0x001BCAC0
 extern int * data_0025E5E0;
 
 void func_00142D10(int *arg0)
@@ -245,11 +245,11 @@ void func_00142D10(int *arg0)
     {
         var_a0 = data_0025E5E0;
     }
-    func_001BCAC0(*var_a0);
+    EndTask1BCAC0(*var_a0);
 }
 
 // Cleans an EnvObj up and frees it (a non-virtual deleting destructor).
-void func_00143840(EnvObj *obj)
+void DestroyEnvObj143840(EnvObj *obj)
 {
     EnvObjCleanup14FB70(obj);
     MemFree1BD978(obj);
@@ -279,8 +279,8 @@ struct UnkObj1C3BA8
     int Method1C3BC8(); // 0x001C3BC8
 };
 extern "C" int func_001A7018(int);                 // 0x001A7018
-extern "C" void func_001A7E88(int, int, int);       // 0x001A7E88
-extern "C" void func_001A9298(int, int);            // 0x001A9298
+extern "C" void SOUND_TransIOPToSPU1A7E88(int, int, int);       // 0x001A7E88
+extern "C" void SOUND_PatchSFX1A9298(int, int);            // 0x001A9298
 s16 HzToPitch1A9370(int);                             // 0x001A9370
 extern "C" int SOUND_TransferDataToIOP(void *, int, int, int); // 0x001A9AD8
 extern "C" int func_0023F860(int);                  // 0x0023F860
@@ -320,8 +320,8 @@ UnkRes143438 *func_00143438(UnkSrc143438 *arg0, int arg1, int arg2, int arg3)
         if (h != 0)
         {
             SOUND_TransferDataToIOP(arg0->mField40, h, arg2, 1);
-            func_001A7E88(h, arg3, arg2);
-            func_001A9298(arg1, arg3);
+            SOUND_TransIOPToSPU1A7E88(h, arg3, arg2);
+            SOUND_PatchSFX1A9298(arg1, arg3);
             func_001A7018(0);
             func_0023F9C8(h);
         }
@@ -398,13 +398,13 @@ void *func_001439F8(int arg0, UnkObjDef *arg1, UnkObj1437D0 *arg2)
 }
 
 int *func_001B9978(int, int);         // 0x001B9978
-int func_00143568(UnkRes143438 *, f32, f32);  // 0x00143568
+int PlaySoundStereo143568(UnkRes143438 *, f32, f32);  // 0x00143568
 
 void func_00141548(int arg0, f32 arg1, f32 arg2)
 {
     UnkRes143438 *p = (UnkRes143438 *)func_001B9978(data_0025E5E0[3], arg0);
     if (p != 0 && p->mField00 == 1)
-        func_00143568(p, arg1, arg2);
+        PlaySoundStereo143568(p, arg1, arg2);
 }
 
 struct UnkEntry143078
@@ -499,23 +499,23 @@ struct UnkObj143170
 
 UnkObj143170 *func_00142E58(void *, void *); // 0x00142E58
 void func_00142DE0(void *, void *);          // 0x00142DE0
-void func_001A9500(int);                     // 0x001A9500
+void SOUND_FreeFileID1A9500(int);                     // 0x001A9500
 void func_001AA230(int);                     // 0x001AA230
 
-void func_00143170(void *arg0, int arg1)
+void StopStream143170(void *arg0, int arg1)
 {
     UnkObj143170 *obj = func_00142E58(data_0025E5E0, arg0);
     ((void (*)(int))func_001A8D50)(obj->mField08);
-    func_001A9500(obj->mField0C);
+    SOUND_FreeFileID1A9500(obj->mField0C);
     func_001AA230(obj->mField04);
     func_00142DE0(data_0025E5E0, arg0);
 }
 
-int func_001A6558(int); // 0x001A6558
+int SOUND_StopStream1A6558(int); // 0x001A6558
 
 void func_00143270(void *arg0)
 {
-    func_001A6558(func_00142E58(data_0025E5E0, arg0)->mField04);
+    SOUND_StopStream1A6558(func_00142E58(data_0025E5E0, arg0)->mField04);
 }
 
 struct UnkGameCtx141520
@@ -573,12 +573,12 @@ void HashTableForEachGlobal1418B8(void (*cb)(int, int))
 
 void func_00143398(void *arg0)
 {
-    ((void (*)(int))func_001A6368)(func_00142E58(data_0025E5E0, arg0)->mField08);
+    ((void (*)(int))SOUND_SetChannelPitch1A6368)(func_00142E58(data_0025E5E0, arg0)->mField08);
 }
 
 void func_001433C8(void *arg0)
 {
-    ((void (*)(int))func_001A6458)(func_00142E58(data_0025E5E0, arg0)->mField08);
+    ((void (*)(int))SOUND_SetChannelPitch1A6458)(func_00142E58(data_0025E5E0, arg0)->mField08);
 }
 
 void FreeMem1430E0(void *);                    // 0x001430E0
@@ -626,7 +626,7 @@ void ReleaseBuffer141A50(SoundEffect *arg0)
 }
 
 int func_00126068();             // 0x00126068
-void func_001A8E18(int, int);    // 0x001A8E18
+void SOUND_GetStatus1A8E18(int, int);    // 0x001A8E18
 extern "C" int func_001A7018(int); // 0x001A7018
 int func_001A7FB0();            // 0x001A7FB0
 void func_00142908(void *);      // 0x00142908
@@ -645,9 +645,9 @@ void func_00142B80(int unused, UnkObj142B80 *arg1)
     if (arg1->mField1C != data_002791EC)
     {
         if (func_00126068() == 0)
-            func_001A8E18(data_002791E4, 0);
+            SOUND_GetStatus1A8E18(data_002791E4, 0);
         else
-            func_001A8E18(-1, 0);
+            SOUND_GetStatus1A8E18(-1, 0);
         arg1->mField1C = data_002791EC;
     }
     func_001A7018(0);
@@ -794,7 +794,7 @@ int func_00143138(const char *arg0, int arg1, int arg2, int arg3)
     return PlayVagStream142EB8(arg0, arg1, v, v);
 }
 
-extern "C" int func_001A6150(int, int, int); // 0x001A6150
+extern "C" int SOUND_SetChannelVolume1A6150(int, int, int); // 0x001A6150
 
 extern "C" void func_001ABCE8();     // 0x001ABCE8
 extern "C" void func_001ABC70();     // 0x001ABC70
@@ -920,8 +920,8 @@ int func_001433F8(void *arg0)
     return sp[0x11] == 0;
 }
 
-void func_00143610(int, UnkRes143438 *, f32); // 0x00143610
-void func_001432A0(void *, f32);              // 0x001432A0
+void SetVoiceVolume143610(int, UnkRes143438 *, f32); // 0x00143610
+void SetStreamVolume1432A0(void *, f32);              // 0x001432A0
 
 struct UnkObj1415B0
 {
@@ -935,16 +935,16 @@ void func_001415B0(UnkObj1415B0 *arg0, f32 arg1)
     int *p = arg0->mField00;
     int t = *p;
     if (t == 1)
-        func_00143610((int)arg0->mField08, (UnkRes143438 *)p, arg1);
+        SetVoiceVolume143610((int)arg0->mField08, (UnkRes143438 *)p, arg1);
     else if (t > 1)
     {
         if (t < 5)
-            func_001432A0(arg0->mField08, arg1);
+            SetStreamVolume1432A0(arg0->mField08, arg1);
     }
 }
 
-void func_00143658(int, UnkRes143438 *, f32, f32); // 0x00143658
-void func_00143318(void *, f32, f32);              // 0x00143318
+void SetVoiceVolumes143658(int, UnkRes143438 *, f32, f32); // 0x00143658
+void SetStreamVolumes143318(void *, f32, f32);              // 0x00143318
 extern "C" int Action1A87E8__Fv(void *);
 
 struct UnkEntry141608
@@ -959,13 +959,13 @@ void func_00141608(UnkObj1415B0 *arg0, f32 a, f32 b)
     UnkEntry141608 *e = (UnkEntry141608 *)arg0->mField00;
     int t = e->mField00;
     if (t == 1)
-        func_00143658((int)arg0->mField08, (UnkRes143438 *)e, a, b);
+        SetVoiceVolumes143658((int)arg0->mField08, (UnkRes143438 *)e, a, b);
     else if (t > 1)
     {
         if (t < 5)
         {
             f32 s = e->mField04;
-            func_00143318(arg0->mField08, s * a, s * b);
+            SetStreamVolumes143318(arg0->mField08, s * a, s * b);
         }
     }
 }
@@ -1024,14 +1024,14 @@ void func_00142DE0(void *arg0, void *arg1)
 }
 
 int func_001A8D50(int);
-int func_001A6150(int, int, int);
+int SOUND_SetChannelVolume1A6150(int, int, int);
 int func_001A7018(int);
 void func_00141420(void)
 {
     for (u32 i = 0; i < 0x30; i++)
     {
         func_001A8D50(i);
-        func_001A6150(i, 0, 0);
+        SOUND_SetChannelVolume1A6150(i, 0, 0);
     }
     func_001A7018(0);
 }
@@ -1042,7 +1042,7 @@ void func_00141470(void)
     for (u32 i = 0; i < 0x30; i++)
     {
         func_001A8D50(i);
-        func_001A6150(i, 0, 0);
+        SOUND_SetChannelVolume1A6150(i, 0, 0);
     }
     func_001A7018(0);
     HashTableForEach1B9CA0(((UnkGlobal1418B8 *)data_0025E5E0)->mTable0C, func_00141370);
@@ -1062,11 +1062,11 @@ void func_002333C8__FPc(char *);
 int func_002404D8__FPcii(char *, int, int);
 void func_001A5818();
 void func_001A90D0__Fv();
-void func_001A9698__Fi(int);
-void func_001A8FF0__Fiii(int, int, int);
+void SOUND_InitCD1A9698__Fi(int);
+void SOUND_InitStreamData1A8FF0__Fiii(int, int, int);
 void func_001A8C80__FUi(u32);
 int SOUND_SetMaxStreamLimit__FUi(u32);
-void func_001AB390__Fi(int);
+void SOUND_AllocateSpotFXMemory1AB390__Fi(int);
 }
 
 #ifdef NON_MATCHING
@@ -1153,11 +1153,11 @@ void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
         ;
     func_001A5818();
     func_001A90D0__Fv();
-    func_001A9698__Fi((arg2 != 0) ? 2 : 1);
-    func_001A8FF0__Fiii(0, 7, 0);
+    SOUND_InitCD1A9698__Fi((arg2 != 0) ? 2 : 1);
+    SOUND_InitStreamData1A8FF0__Fiii(0, 7, 0);
     func_001A8C80__FUi(0x45010);
     SOUND_SetMaxStreamLimit__FUi(7);
-    func_001AB390__Fi(*(int *)(arg0 + 0x28));
+    SOUND_AllocateSpotFXMemory1AB390__Fi(*(int *)(arg0 + 0x28));
     func_001A7018(0);
 }
 #endif
@@ -1208,7 +1208,7 @@ void func_00142B60(char *arg0, int arg1, int arg2, int arg3)
 }
 
 void func_00143758(void *);
-void func_00143170(void *);
+void StopStream143170(void *);
 
 void func_00141860(int arg0Int)
 {
@@ -1219,7 +1219,7 @@ void func_00141860(int arg0Int)
     else if (t > 1)
     {
         if (t < 5)
-            func_00143170(arg0->mField08);
+            StopStream143170(arg0->mField08);
     }
 }
 
@@ -1239,7 +1239,7 @@ void DrawTexturedQuad140A90(f32 x0, f32 y0, f32 x1, f32 y1)
     glEnd();
 }
 
-extern "C" int func_001262E0__Fi(int);
+extern "C" int FindResourceOfType3_1262E0__Fi(int);
 extern "C" int *func_00191DD8__Ffff(f32, f32, f32);
 extern "C" void func_001918A0__FPvP7Mat4x4fT1(void *);
 
@@ -1301,10 +1301,10 @@ void ParseSound143AB8(UnkParser143AB8 *arg0, UnkSound143AB8 *arg1, char *name)
 }
 
 int SOUND_PlayStream(int, int, int, int, int, int, int, int, int);     // 0x001A5AC8
-int func_001A5D88(int, unsigned int, int, int, int, int, int);         // 0x001A5D88
+int SOUND_PlaySFX1A5D88(int, unsigned int, int, int, int, int, int);         // 0x001A5D88
 
 // Plays the stream arg0 at the volume of the options.
-void func_001431D8(void *arg0)
+void PlayStreamAtOptionVolume1431D8(void *arg0)
 {
     int volume = FloatToInt(gGameCtx262250->mField37C * 8191.5f);
     UnkObj143170 *obj = func_00142E58(data_0025E5E0, arg0);
@@ -1312,43 +1312,43 @@ void func_001431D8(void *arg0)
 }
 
 // Sets the volume (0 to 1) of the stream arg0.
-void func_001432A0(void *arg0, f32 arg1)
+void SetStreamVolume1432A0(void *arg0, f32 arg1)
 {
     UnkObj143170 *obj = func_00142E58(data_0025E5E0, arg0);
-    func_001A6150(obj->mField08, FloatToInt(arg1 * 8191.5f), FloatToInt(arg1 * 8191.5f));
+    SOUND_SetChannelVolume1A6150(obj->mField08, FloatToInt(arg1 * 8191.5f), FloatToInt(arg1 * 8191.5f));
 }
 
 // The same with a volume for each side.
-void func_00143318(void *arg0, f32 arg1, f32 arg2)
+void SetStreamVolumes143318(void *arg0, f32 arg1, f32 arg2)
 {
     UnkObj143170 *obj = func_00142E58(data_0025E5E0, arg0);
-    func_001A6150(obj->mField08, FloatToInt(arg1 * 8191.5f), FloatToInt(arg2 * 8191.5f));
+    SOUND_SetChannelVolume1A6150(obj->mField08, FloatToInt(arg1 * 8191.5f), FloatToInt(arg2 * 8191.5f));
 }
 
 // Plays a loaded sound with a volume for each side. Returns its voice, or -1.
-int func_00143568(UnkRes143438 *arg0, f32 arg1, f32 arg2)
+int PlaySoundStereo143568(UnkRes143438 *arg0, f32 arg1, f32 arg2)
 {
     int voice = Action1A8C10At142D90();
     if (voice != -1)
     {
         f32 volume = (u16)arg0->mField0E;
-        func_001A5D88(arg0->mField04, voice, FloatToInt(volume * arg1), FloatToInt(volume * arg2), (u16)arg0->mField0C, 0, 0);
+        SOUND_PlaySFX1A5D88(arg0->mField04, voice, FloatToInt(volume * arg1), FloatToInt(volume * arg2), (u16)arg0->mField0C, 0, 0);
     }
     return voice;
 }
 
 // Sets the volume of the voice arg0, which plays arg1.
-void func_00143610(int arg0, UnkRes143438 *arg1, f32 arg2)
+void SetVoiceVolume143610(int arg0, UnkRes143438 *arg1, f32 arg2)
 {
     int volume = FloatToInt((u16)arg1->mField0E * arg2);
-    func_001A6150(arg0, volume, volume);
+    SOUND_SetChannelVolume1A6150(arg0, volume, volume);
 }
 
 // The same with a volume for each side.
-void func_00143658(int arg0, UnkRes143438 *arg1, f32 arg2, f32 arg3)
+void SetVoiceVolumes143658(int arg0, UnkRes143438 *arg1, f32 arg2, f32 arg3)
 {
     f32 volume = (u16)arg1->mField0E;
-    func_001A6150(arg0, FloatToInt(volume * arg2), FloatToInt(volume * arg3));
+    SOUND_SetChannelVolume1A6150(arg0, FloatToInt(volume * arg2), FloatToInt(volume * arg3));
 }
 
 struct StreamReq1BFAD0
@@ -1373,9 +1373,9 @@ struct UnkMusic142EB8
 extern "C" int func_00142A00(int *);                             // 0x00142A00
 void *func_001BF6E8(void *);                                     // 0x001BF6E8
 void func_001BFB00(int);                                         // 0x001BFB00
-void func_001A7488(int, unsigned int, unsigned int, int, unsigned int); // 0x001A7488
-void func_001A75F0(int, const char *, unsigned int);             // 0x001A75F0
-void func_001A6670(int, unsigned int, unsigned int);             // 0x001A6670
+void SOUND_SetFileInfo1A7488(int, unsigned int, unsigned int, int, unsigned int); // 0x001A7488
+void SOUND_CreateFileInfo1A75F0(int, const char *, unsigned int);             // 0x001A75F0
+void SOUND_AllocateStreamBuffer1A6670(int, unsigned int, unsigned int);             // 0x001A6670
 char *StrCat151D70(char *, const char *);                         // 0x00151D70
 int SOUND_PlayStream(int, int, int, int, int, int, int, int, int); // 0x001A5AC8
 
@@ -1400,16 +1400,16 @@ int PlayVagStream142EB8(const char *name, int, f32 left, f32 right)
                 if (req != 0)
                 {
                     int data = ((StreamReq1BFAD0 *)req)->GetField10();
-                    func_001A7488(music->mStream0C, data, ((StreamReq1BFAF0 *)req)->GetSize08(), 1, 0x30);
+                    SOUND_SetFileInfo1A7488(music->mStream0C, data, ((StreamReq1BFAF0 *)req)->GetSize08(), 1, 0x30);
                     func_001BFB00((int)req);
                 }
             }
             else
             {
                 func_001BB8B8(path, path);
-                func_001A75F0(music->mStream0C, path, 0x30);
+                SOUND_CreateFileInfo1A75F0(music->mStream0C, path, 0x30);
             }
-            func_001A6670(music->mVoice04, music->mSize10, 0x10000);
+            SOUND_AllocateStreamBuffer1A6670(music->mVoice04, music->mSize10, 0x10000);
             SOUND_PlayStream(music->mStream0C, music->mVoice04, music->mAddress08, volumeL, volumeR, HzToPitch1A9370(48000), 1, 0, 0);
         }
         else
@@ -1471,8 +1471,8 @@ struct UnkObj140EC8
 void *func_00140EC8(UnkObj140EC8 *arg0, int arg1)
 {
     arg0->mField14 = arg1;
-    arg0->mField08 = func_001262E0__Fi(0xF757E1D6);
-    arg0->mField0C = func_001262E0__Fi(0x204427F4);
+    arg0->mField08 = FindResourceOfType3_1262E0__Fi(0xF757E1D6);
+    arg0->mField0C = FindResourceOfType3_1262E0__Fi(0x204427F4);
     arg0->mField10 = 0.0f;
     f32 z = arg0->mField10;
     UnkSub140EC8 *sub = (UnkSub140EC8 *)func_00191DD8__Ffff(z, z, z);

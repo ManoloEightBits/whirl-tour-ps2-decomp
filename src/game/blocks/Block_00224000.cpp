@@ -55,12 +55,12 @@ f32 func_002246E8(UnkObj2246E8 **a)
     return 1.5707964f / (((PhysVec3 *)((char *)*a + 0xA0))->Length208178() + 1e-10f);
 }
 
-int func_00224B88(int, int); // 0x00224B88
-void func_0020D160(int, int, int); // 0x0020D160
+int HashKeyCRC32_224B88(int, int); // 0x00224B88
+void HashInsert20D160(int, int, int); // 0x0020D160
 
 void func_002249C0(int a, int *b)
 {
-    func_0020D160(a, (int)b, func_00224B88(a, *b));
+    HashInsert20D160(a, (int)b, HashKeyCRC32_224B88(a, *b));
 }
 
 #ifdef NON_MATCHING
@@ -88,7 +88,7 @@ int func_00224D50(UnkObj224D50 *arg0, int arg1, int arg2, UnkObj1FDA70 *arg3)
         int limit = arg3->mSub14->mField11C;
         UnkCache1FDA70 *c = arg3->mCache40;
         if (c->mField00 < limit)
-            func_001FD848(c, c);
+            UpdatePositionCache1FD848(c, c);
     }
     func_001FDFC8(arg3->mCache40, arg0->mField30, arg0->mField40);
 
@@ -122,7 +122,7 @@ int VHashAdd224A08(int arg0, int arg1)
 {
     UnkObj1F7540 tmp;
     tmp.mField00 = arg1;
-    int res = func_0020D328(arg0, &tmp, func_00224B88(arg0, arg1));
+    int res = func_0020D328(arg0, &tmp, HashKeyCRC32_224B88(arg0, arg1));
     func_001F74D0(&tmp, 2);
     return res;
 }
@@ -131,7 +131,7 @@ int VHashFind224A68(int arg0, int arg1)
 {
     UnkObj1F7540 tmp;
     tmp.mField00 = arg1;
-    int res = func_0020DB00(arg0, &tmp, func_00224B88(arg0, arg1));
+    int res = func_0020DB00(arg0, &tmp, HashKeyCRC32_224B88(arg0, arg1));
     func_001F74D0(&tmp, 2);
     return res;
 }
@@ -178,7 +178,7 @@ struct UnkVec224860
 
 extern u32 data_0027B890[];
 
-int func_00224B88(int arg0, int arg1)
+int HashKeyCRC32_224B88(int arg0, int arg1)
 {
     unsigned char *p = (unsigned char *)&arg1;
     u32 crc = 0xFFFFFFFFU;
@@ -293,11 +293,11 @@ void func_00224728(char **arg0, const f32 *arg1)
 }
 
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
-extern "C" void func_001FD848__FP14UnkCache1FDA70T0(void *, void *);
+extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
 extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void func_001FDF58__FP14UnkCache1FDA70iPv(void *, const void *, void *);
 extern "C" void func_001FDFC8__FP14UnkCache1FDA70PvT1(void *, void *, void *);
-extern "C" void func_00209AA8__FPviT0(const void *, const void *, void *);
+extern "C" void MatRowsMulPoint209AA8__FPviT0(const void *, const void *, void *);
 
 // Brings the position cache of an object up to date and returns it.
 static inline int *GetCache224C00(char *o)
@@ -307,7 +307,7 @@ static inline int *GetCache224C00(char *o)
     if (*(u8 *)(o + 0x78) < 8)
     {
         if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
-            func_001FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
+            UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
     }
     return *(int **)(o + 0x40);
 }
@@ -319,7 +319,7 @@ void func_00224C00(char *arg0, char *arg1, const void *arg2, void *arg3)
     int *cache = GetCache224C00(arg1);
     VuVec p, local, c, w, out;
     func_001FDF58__FP14UnkCache1FDA70iPv(cache, arg2, &p);
-    func_00209AA8__FPviT0(*(char **)(arg1 + 0x9C) + 0x100, &p, &local);
+    MatRowsMulPoint209AA8__FPviT0(*(char **)(arg1 + 0x9C) + 0x100, &p, &local);
     VuCross(&c, rot, &local);
     MatMulVec209B20__FPvN20(arg0 + 0x100, &c, &w);
     w.x += vel[0];
@@ -392,7 +392,7 @@ struct Basis226C88 { VuVec a, b, c, d; };
 struct Line226C88 { VuVec dir, at; };
 
 // Intersects the line of two planes with a sphere: writes the two points, or zeroes and returns 0 when there are none.
-int func_00226C88(int arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3, const f32 *arg4, f32 *arg5, f32 *arg6)
+int IntersectPlanesWithSphere226C88(int arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3, const f32 *arg4, f32 *arg5, f32 *arg6)
 {
     VuVec plane;
     Basis226C88 basis;
@@ -441,7 +441,7 @@ extern "C" void func_00224EC0(char *, int *, f32 *, f32 *, f32 *, const f32 *, f
 // Volume of a ball below a plane and the center of that volume, and then the forces on its surface.
 #ifdef NON_MATCHING
 // 0x00226970: 111 of 198 words differ. The game reads center.y and center.z through a pointer it keeps in
-// $s6 and center.x from the stack, and jumps to a common store of the kind after both func_00226C88 calls.
+// $s6 and center.x from the stack, and jumps to a common store of the kind after both IntersectPlanesWithSphere226C88 calls.
 void func_00226970(char *arg0, char *arg1, const f32 *arg2, const f32 *arg3)
 {
     VuVec center, speed, a, b;
@@ -467,12 +467,12 @@ void func_00226970(char *arg0, char *arg1, const f32 *arg2, const f32 *arg3)
     {
         if (r <= __builtin_fabsf(dist))
             return;
-        kind = func_00226C88((int)arg0, arg2, &speed.x, &center.x, &r, &a.x, &b.x) ? 1 : 2;
+        kind = IntersectPlanesWithSphere226C88((int)arg0, arg2, &speed.x, &center.x, &r, &a.x, &b.x) ? 1 : 2;
     }
     else if (r <= dist)
         kind = 0;
     else
-        kind = func_00226C88((int)arg0, arg2, &speed.x, &center.x, &r, &a.x, &b.x) ? 3 : 4;
+        kind = IntersectPlanesWithSphere226C88((int)arg0, arg2, &speed.x, &center.x, &r, &a.x, &b.x) ? 3 : 4;
     *(f32 *)(arg0 + 0x90) = 0.0f;
     VuSetZero(arg0 + 0xA0);
     if (kind == 0)

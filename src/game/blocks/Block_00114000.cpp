@@ -83,7 +83,7 @@ void Action115D70At116200()
 
 extern "C" void *__builtin_new(u32);
 extern char data_002AC118[];
-void func_0020D0B0(void *); // 0x0020D0B0
+void GrowPtrVec20D0B0(void *); // 0x0020D0B0
 
 struct UnkVec116150
 {
@@ -107,7 +107,7 @@ UnkObj116150 *func_00116150(int arg0)
     obj->mVt00 = data_002AC118;
     if (data_00259F28.mCount02 >= data_00259F28.mCap00)
     {
-        func_0020D0B0(&data_00259F28);
+        GrowPtrVec20D0B0(&data_00259F28);
     }
     data_00259F28.mData04[data_00259F28.mCount02] = obj;
     data_00259F28.mCount02++;
@@ -119,7 +119,7 @@ void PhysicsRelease1F3A70(void *);                 // 0x001F3A70
 int func_00116050(f32, f32);                       // 0x00116050
 extern "C" void func_001F1E40(int, int);           // 0x001F1E40
 void func_001F3470(IVP_Real_Object_Fields *);      // 0x001F3470
-void func_001F4B80(int, void *);                   // 0x001F4B80
+void GiveObjectOwnCore1F4B80(int, void *);                   // 0x001F4B80
 void func_001FEAB8(void *);                        // 0x001FEAB8
 void func_001FEB50(void **, int);                  // 0x001FEB50
 
@@ -160,7 +160,7 @@ void func_00115700()
         p20[2] = 1.0f;
         tpl.m1C = 1;
         tpl.m14 = func_00116050(1.0f, 0.3f);
-        func_001F4B80(obj, &tpl);
+        GiveObjectOwnCore1F4B80(obj, &tpl);
         func_001FEB50((void **)&tpl, 2);
     }
     data_0025A050 = 0;
@@ -319,7 +319,7 @@ char *func_00117DC0(char *arg0, char *arg1, const char *arg2)
 
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
 extern "C" void func_001F9FC8__Fii(int, int);
-extern "C" void func_0020B428__FPCfPf(const void *, void *);
+extern "C" void QuatToMatrix20B428__FPCfPf(const void *, void *);
 struct Quad117B30 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 inline void SetTarget117B30(char *arg0, const f32 *pos)
@@ -342,7 +342,7 @@ void func_00117B30(char *arg0, const char *arg1, const void *arg2, const f32 *ar
         VuMat m;
         VuVec turned;
         VuVec shift;
-        func_0020B428__FPCfPf(arg2, &m);
+        QuatToMatrix20B428__FPCfPf(arg2, &m);
         MatMulVec209B20__FPvN20(&m, arg1 + 0x30, &turned);
         VuCopy(&shift, &turned);
         f32 x = arg3[0] - shift.x;

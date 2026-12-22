@@ -415,7 +415,7 @@ void func_00155558(int n)
 }
 
 // The levels' file names.
-const char *const *func_001551F0()
+const char *const *GetLevelNames1551F0()
 {
     return gLevelNames261C70;
 }

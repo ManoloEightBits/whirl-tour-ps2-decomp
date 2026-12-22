@@ -624,7 +624,7 @@ void func_0020A620(int, int, f32);
 
 struct Entry1D3D98 { VuVec pos; int a, b, c; f32 key; };
 
-void func_001D3D98(char *arg0, int arg1, int arg2, int arg3, const void *arg4, f32 arg5)
+void IVP_Ray_Solver_Min_Hash_Slot1_001D3D98(char *arg0, int arg1, int arg2, int arg3, const void *arg4, f32 arg5)
 {
     int n = *(int *)(arg0 + 0x70);
     if (n < 0x100)
@@ -747,7 +747,7 @@ int func_001D3F30(char *arg0, const f32 *arg1, f32 arg2)
 extern "C" int VecNormalize208288__FP5Vec3f(void *);
 extern "C" void func_00208500(f32 *, const f32 *);
 extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
-extern "C" void func_001FD848__FP14UnkCache1FDA70T0(int *, int *);
+extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(int *, int *);
 
 // Tests a ray against the sphere around an object and reports the point and normal of the hit.
 #ifdef NON_MATCHING
@@ -759,7 +759,7 @@ void func_001D2F48(char *arg0, char *arg1)
     if (*(u8 *)(arg1 + 0x78) < 8)
     {
         if (*(int *)(*(char **)(arg1 + 0x14) + 0x11C) > **(int **)(arg1 + 0x40))
-            func_001FD848__FP14UnkCache1FDA70T0(*(int **)(arg1 + 0x40), *(int **)(arg1 + 0x40));
+            UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(*(int **)(arg1 + 0x40), *(int **)(arg1 + 0x40));
     }
     VuVec c;
     f32 eq[3];
@@ -855,7 +855,7 @@ struct List1D3590
 };
 
 // Walks a tree of nodes with a sphere and tests every object near it.
-void func_001D3590(char *arg0, char *arg1, int arg2)
+void SphereTreeQuery1D3590(char *arg0, char *arg1, int arg2)
 {
     VuVec corner, middle, d;
     f32 size;
@@ -874,7 +874,7 @@ void func_001D3590(char *arg0, char *arg1, int arg2)
                 func_001D3190(arg0, *(char **)(o + 0x24));
         }
         for (int k = kids->len() - 1; k >= 0; k--)
-            func_001D3590(arg0, kids->at(k), arg2);
+            SphereTreeQuery1D3590(arg0, kids->at(k), arg2);
     }
 }
 
@@ -1015,7 +1015,7 @@ static inline int Hits1D2DD8(const Ray1D2DD8 *ray, const Ball1D2DD8 *ball)
 }
 
 // Walks a tree of balls with a ray and hands every leaf it reaches on.
-void func_001D2DD8(void *arg0, void *arg1)
+void RayTreeWalk1D2DD8(void *arg0, void *arg1)
 {
     Ball1D2DD8 *ball = (Ball1D2DD8 *)arg1;
     if (Hits1D2DD8((Ray1D2DD8 *)arg0, ball))
@@ -1026,8 +1026,8 @@ void func_001D2DD8(void *arg0, void *arg1)
         }
         else
         {
-            func_001D2DD8(arg0, ball + 1);
-            func_001D2DD8(arg0, (char *)ball + ball->mRight);
+            RayTreeWalk1D2DD8(arg0, ball + 1);
+            RayTreeWalk1D2DD8(arg0, (char *)ball + ball->mRight);
         }
     }
 }

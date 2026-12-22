@@ -238,7 +238,7 @@ void AI_Vehicle::func_0010E558(UnkObj58 *obj)
     obj->mField58 = func_0012CCB0(obj->mField58);
 }
 
-extern "C" void func_001F3F30__FiPvT1(int, void *, void *);
+extern "C" void GetObjectTransformNow1F3F30__FiPvT1(int, void *, void *);
 extern "C" void Mat4x4FromQuat1B3BE8__FPvii(void *, void *, void *);
 void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
 
@@ -256,7 +256,7 @@ void AI_Vehicle::VirtSlot3()
     do { mFieldE0.x = pos->x; } while (0);
     e0->y = pos->y;
     e0->z = pos->z;
-    func_001F3F30__FiPvT1(mFieldF0, &sp10, &sp0);
+    GetObjectTransformNow1F3F30__FiPvT1(mFieldF0, &sp10, &sp0);
     sp20.x = sp0.x;
     sp20.y = sp0.y;
     sp20.z = sp0.z;

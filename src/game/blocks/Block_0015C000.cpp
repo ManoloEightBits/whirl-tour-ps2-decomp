@@ -76,7 +76,7 @@ void func_0015F3C8(void *arg0)
 }
 
 int func_0012E848(int);            // 0x0012E848
-int func_001263D0(int);            // 0x001263D0
+int FindResourceOfType8_1263D0(int);            // 0x001263D0
 void ArrayPushBack1BB250(int, int *);    // 0x001BB250
 
 struct UnkObj15F580
@@ -90,7 +90,7 @@ int func_0015F580(UnkObj15F580 *arg0, int unused1, int unused2, int arg3)
 {
     if (arg0->mField04 == 3 && func_0012E848(arg0->mField08) == 0xA)
     {
-        int sp0 = func_001263D0(arg0->mField00);
+        int sp0 = FindResourceOfType8_1263D0(arg0->mField00);
         if (sp0 != 0)
             ArrayPushBack1BB250(arg3, &sp0);
     }

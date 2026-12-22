@@ -664,7 +664,7 @@ struct UnkObj1BDCF8
     f32 mField04; // 0x04
 };
 
-void func_001BCAC0(int); // 0x001BCAC0
+void EndTask1BCAC0(int); // 0x001BCAC0
 
 struct ListHolder1BD0C0
 {
@@ -681,7 +681,7 @@ void ListHolderDestroyNodes1BD078(void *arg0)
     {
         do
         {
-            func_001BCAC0((int)cur);
+            EndTask1BCAC0((int)cur);
             cur = next;
             next = (void **)*next;
         } while (next != 0);
@@ -697,7 +697,7 @@ void ListHolderDestroy1BD0C0(int arg0Int)
     {
         do
         {
-            func_001BCAC0((int)cur);
+            EndTask1BCAC0((int)cur);
             cur = next;
             next = (void **)*next;
         } while (next != 0);
@@ -934,7 +934,7 @@ struct UnkObj1BCAC0
 };
 
 // Ends a task and its children.
-void func_001BCAC0(int arg0Int)
+void EndTask1BCAC0(int arg0Int)
 {
     UnkObj1BCAC0 *arg0 = (UnkObj1BCAC0 *)arg0Int;
     if (arg0 == (UnkObj1BCAC0 *)func_001BCF00((int *)data_0027B6B8))
@@ -952,7 +952,7 @@ void func_001BCAC0(int arg0Int)
     {
         do
         {
-            func_001BCAC0((int)c);
+            EndTask1BCAC0((int)c);
             c = next;
             next = (UnkObj1BCAC0 *)next->mField00;
         } while (next != 0);
@@ -1440,7 +1440,7 @@ void func_001BD308(ListHead1BD308 *arg0, ListHead1BD308 *arg1)
 }
 
 // Ends the children of a task.
-void func_001BCBB8(UnkObj1BCAC0 *arg0)
+void EndTaskChildren1BCBB8(UnkObj1BCAC0 *arg0)
 {
     UnkObj1BCAC0 *c = arg0->mChildren2C;
     UnkObj1BCAC0 *next = (UnkObj1BCAC0 *)c->mField00;
@@ -1461,7 +1461,7 @@ void func_001BCBB8(UnkObj1BCAC0 *arg0)
         {
             do
             {
-                func_001BCAC0((int)sub);
+                EndTask1BCAC0((int)sub);
                 sub = subNext;
                 subNext = (UnkObj1BCAC0 *)subNext->mField00;
             } while (subNext != 0);

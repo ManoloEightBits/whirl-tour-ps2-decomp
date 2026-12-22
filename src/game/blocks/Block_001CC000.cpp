@@ -39,7 +39,7 @@ struct UnkObj1CE900
     Time1CD5D0 mFound2C;     // 0x2C
 };
 
-void func_001CD5D0(UnkObj1CE900 *, UnkCache1FDA70 *, UnkCache1FDA70 *); // 0x001CD5D0
+void FindTimeOfCenters1CD5D0(UnkObj1CE900 *, UnkCache1FDA70 *, UnkCache1FDA70 *); // 0x001CD5D0
 
 void func_001CE900(UnkObj1CE900 *arg0)
 {
@@ -55,7 +55,7 @@ void func_001CE900(UnkObj1CE900 *arg0)
         int limit = o0->mSub14->mField11C;
         UnkCache1FDA70 *c = o0->mCache40;
         if (c->mField00 < limit)
-            func_001FD848(c, c);
+            UpdatePositionCache1FD848(c, c);
     }
     UnkCache1FDA70 *c0 = o0->mCache40;
 
@@ -67,12 +67,12 @@ void func_001CE900(UnkObj1CE900 *arg0)
         int limit = o1->mSub14->mField11C;
         UnkCache1FDA70 *c = o1->mCache40;
         if (c->mField00 < limit)
-            func_001FD848(c, c);
+            UpdatePositionCache1FD848(c, c);
     }
     UnkCache1FDA70 *c1 = o1->mCache40;
 
     arg0->mField28 = 0;
-    func_001CD5D0(arg0, c0, c1);
+    FindTimeOfCenters1CD5D0(arg0, c0, c1);
     c0->mRef04--;
     c1->mRef04--;
 }
@@ -113,7 +113,7 @@ void func_001CED08()
 
 extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
 
-f32 func_001CEE08(const char *arg0, const void *arg1, const void *arg2)
+f32 IVP_3D_Solver_PF_COLL_Slot1_001CEE08(const char *arg0, const void *arg1, const void *arg2)
 {
     VuVec a, n, b, d;
     MatTransformPoint209AD8(arg1, arg0 + 0x20, &a);
@@ -197,7 +197,7 @@ struct Distance1CD5D0 : Search1CD5D0
 extern "C" int func_0020EBB8(Search1CD5D0 *, Time1CD5D0 *, Time1CD5D0 *, Side1CD5D0 *, Side1CD5D0 *, f32 *, Time1CD5D0 *, f32, f32);
 
 // Finds the time at which the centres of two bodies come close enough, and stores 0x10 when there is one.
-void func_001CD5D0(UnkObj1CE900 *arg0, UnkCache1FDA70 *arg1Cache, UnkCache1FDA70 *arg2Cache)
+void FindTimeOfCenters1CD5D0(UnkObj1CE900 *arg0, UnkCache1FDA70 *arg1Cache, UnkCache1FDA70 *arg2Cache)
 {
     char *arg1 = (char *)arg1Cache;
     char *arg2 = (char *)arg2Cache;

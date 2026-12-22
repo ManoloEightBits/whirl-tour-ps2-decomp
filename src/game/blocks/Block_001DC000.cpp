@@ -115,7 +115,7 @@ extern char data_002AA440[];
 
 struct UnkVec { u16 mCap; u16 mCount; int *mData; };
 
-void func_0020D0B0(void *);
+void GrowPtrVec20D0B0(void *);
 
 struct UnkObjVD4 { char pad00[0xD4]; UnkVec mVec; };
 
@@ -202,7 +202,7 @@ struct UnkObj1DDAD0
     UnkSub1DDAD0_18 *mSub18;
 };
 
-void func_0020D0B0(void *); // 0x0020D0B0
+void GrowPtrVec20D0B0(void *); // 0x0020D0B0
 
 struct IntVec1DC910
 {
@@ -251,7 +251,7 @@ void func_001DC2B8(UnkObj1DC2B8 *arg0)
 
 // 0x001DC2D8: allocates a 0x160-byte object and constructs it with func_001DA410, returning it. Returning the
 // constructor's result (instead of a void function) is what saves $ra before the last argument copy.
-void *func_001DC2D8(int arg0, int arg1, int arg2, int arg3)
+void *NewEnvironment1DC2D8(int arg0, int arg1, int arg2, int arg3)
 {
     return func_001DA410(__builtin_new(0x160), arg0, arg1, arg2, arg3);
 }
@@ -311,7 +311,7 @@ void func_001DC688(UnkObj1DC688 *arg0)
 }
 
 // 0x001DC7A0: allocates a 0xB0-byte IVP_Ball (its constructor func_001D5570 stores _vt$8IVP_Ball) on the object
-// that func_001F73F8 finds from mField0C and returns it (same return-value form as func_001DC2D8).
+// that func_001F73F8 finds from mField0C and returns it (same return-value form as NewEnvironment1DC2D8).
 void *CreateBall1DC7A0(UnkObj1DC7A0 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
     void *t = __builtin_new(0xB0);
@@ -342,7 +342,7 @@ void func_001DC8A8(UnkObjV130 *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
     if (v->mCount >= v->mCap)
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
 }
@@ -360,7 +360,7 @@ void func_001DC910(char *arg0, int arg1)
     if (i == -1)
     {
         if (v->mCount02 >= v->mCap00)
-            func_0020D0B0(v);
+            GrowPtrVec20D0B0(v);
         v->mElems04[v->mCount02] = arg1;
         v->mCount02++;
     }
@@ -382,7 +382,7 @@ void func_001DCED0(UnkObjVD4 *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
     if (v->mCount >= v->mCap)
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
 }
@@ -403,7 +403,7 @@ void func_001DCFD0(UnkObjVDC *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
     if (v->mCount >= v->mCap)
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
 }
@@ -424,7 +424,7 @@ void func_001DD0D0(UnkObjVEC *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
     if (v->mCount >= v->mCap)
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
 }
@@ -728,7 +728,7 @@ struct UnkVtbl1DFE48
 
 void func_001F7A30(void *, void *);
 void func_001F7990(void *, void *);
-void func_0020D0B0(void *);
+void GrowPtrVec20D0B0(void *);
 void func_001DA238(int, void *);
 void func_001DA150(int, void *);
 void func_001F6BE0(void *, int);
@@ -760,7 +760,7 @@ void func_001DFE48(void *arg0, char *arg1)
             {
                 int val = v1b->mData[j];
                 if (v0->mCount >= v0->mCap)
-                    func_0020D0B0(v0);
+                    GrowPtrVec20D0B0(v0);
                 v0->mData[v0->mCount++] = val;
                 int k = v1b->mCount - 1;
                 while (k >= 0 && v1b->mData[k] != val)
@@ -1105,7 +1105,7 @@ static inline void Mul1DE230(VuVec *d, const f32 *b, const f32 *a)
 }
 
 // Solves one contact: from its speed and depth, the push along its axis, applied to both bodies when it is positive.
-void func_001DE230(char *arg0, const f32 *arg1, f32 arg2, f32 arg3)
+void SolveContact1DE230(char *arg0, const f32 *arg1, f32 arg2, f32 arg3)
 {
     char *pair = *(char **)(arg0 + 0x40);
     f32 speed = 0.0f;
@@ -1246,7 +1246,7 @@ void func_001DF588(char *arg0, char *arg1)
 #endif
 
 extern "C" void func_001EF020(char *, char **);
-extern "C" f32 func_002081A0__FP5Vec3f(void *);
+extern "C" f32 VecNormalize2081A0__FP5Vec3f(void *);
 extern "C" void VecSubProjected2083C0__FPvPCfT1(void *, const f32 *, const f32 *);
 extern "C" f32 Length208178__8PhysVec3(const void *);
 extern "C" void VecNormalize208288__FP5Vec3f(void *);
@@ -1262,7 +1262,7 @@ static inline f32 Call1DDE90(char *o, int slot)
 struct __attribute__((aligned(16))) Point1DDE90 { f32 x, y, z, w; };
 
 // Limits the slide of a contact by the grip of both materials. Returns the length of what is left.
-f32 func_001DDE90(char *arg0, Point1DDE90 *arg1)
+f32 LimitContactSlide1DDE90(char *arg0, Point1DDE90 *arg1)
 {
     char *mat[2];
     func_001EF020(arg0, mat);
@@ -1316,5 +1316,5 @@ f32 func_001DDE90(char *arg0, Point1DDE90 *arg1)
     VuScale(&out, pair + 0x80, *(f32 *)(arg0 + 0x38));
     VuAddScaled(&out, &out, pair + 0x90, *(f32 *)(arg0 + 0x3C));
     VuCopy(arg1, &out);
-    return func_002081A0__FP5Vec3f(arg1);
+    return VecNormalize2081A0__FP5Vec3f(arg1);
 }

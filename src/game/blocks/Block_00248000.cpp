@@ -52,7 +52,7 @@ extern int data_0027FE80;
 union UnkFloatBits249330 { float f; unsigned u; };
 
 // |x| through the integer register, as the game does; plain unions and pointer casts add a register copy.
-float func_00249330(float x)
+float FloatAbs249330(float x)
 {
     unsigned u;
     asm volatile("mfc1 %0,%1" : "=r"(u) : "f"(x));
@@ -821,7 +821,7 @@ int EIntr(); // 0x00240B30
 extern "C" void func_00256030(); // 0x00256030
 
 // Stops both IPU DMA channels. The last D_ENABLEW write is not volatile: it goes in the delay slot.
-void func_0024BAC0()
+void StopIpuDma24BAC0()
 {
     DIntr();
     *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 | 0x10000;

@@ -102,7 +102,7 @@ struct UnkList1E4A68
 
 struct UnkVec { u16 mCap; u16 mCount; int *mData; };
 
-void func_0020D0B0(void *);
+void GrowPtrVec20D0B0(void *);
 
 struct UnkObjV34 { char pad00[0x34]; UnkVec mVec; };
 
@@ -246,7 +246,7 @@ struct UnkSelf1E3E50
 
 int func_001DA0E0(int, UnkArg1E3E50 *);
 
-void func_0020D0B0(void *);
+void GrowPtrVec20D0B0(void *);
 
 // Functions of 0x001E0000..0x001E3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -310,7 +310,7 @@ f32 UnkObj1E1700::GetField54() { return mField54; }
 void func_001E1A90(UnkVec *arg0, int arg1)
 {
     if (arg0->mCount >= arg0->mCap)
-        func_0020D0B0(arg0);
+        GrowPtrVec20D0B0(arg0);
     arg0->mData[arg0->mCount] = arg1;
     arg0->mCount = arg0->mCount + 1;
 }
@@ -322,7 +322,7 @@ u16 UnkObj1E1700::GetField2b() { return mField2; }
 void func_001E1C40(UnkVec *arg0, int arg1)
 {
     if (arg0->mCount >= arg0->mCap)
-        func_0020D0B0(arg0);
+        GrowPtrVec20D0B0(arg0);
     arg0->mData[arg0->mCount] = arg1;
     arg0->mCount = arg0->mCount + 1;
 }
@@ -331,7 +331,7 @@ void func_001E1D40(UnkObjV34 *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
     if (v->mCount >= v->mCap)
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
 }
@@ -448,7 +448,7 @@ void func_001E3E50(UnkSelf1E3E50 *arg0, UnkArg1E3E50 *arg1)
             target->mField60 = cur->mField60;
             if (vec->mCount02 >= vec->mCap00)
             {
-                func_0020D0B0(vec);
+                GrowPtrVec20D0B0(vec);
             }
             vec->mData04[vec->mCount02] = target;
             vec->mCount02++;
@@ -840,14 +840,14 @@ f32 func_001E2188(f32 a, f32 b, f32 c, f32 d)
     return (a - sqrtf(fabsf(a * a - sum * (2.0f * d)))) * (1.0f / sum);
 }
 
-void func_001DE230(void *, void *, f32, f32); // 0x001DE230
+void SolveContact1DE230(void *, void *, f32, f32); // 0x001DE230
 extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(void *, void *);
 extern char data_0027B728[];
 void func_001E2760(char *arg0, void *arg1)
 {
     char *g = data_0027B728;
     char *s1 = *(char **)(*(char **)(arg0 + 4) + 0x20);
-    func_001DE230(s1, arg1, *(f32 *)(g + 0x10C), 1.0f);
+    SolveContact1DE230(s1, arg1, *(f32 *)(g + 0x10C), 1.0f);
     if (*(f32 *)(g + 0x11C) <= *(f32 *)(s1 + 0x58) || ((*(u64 *)(*(char **)(s1 + 0x40) + 0x50) >> 40) & 3) == 1)
     {
         func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(*(void **)(arg0 + 4), s1);
@@ -950,17 +950,17 @@ void func_001E2448(char *arg0)
 
 #include "common/vu0.h"
 
-extern "C" void func_002081A0__FP5Vec3f(void *);
-extern "C" void func_001DDE90(void *, void *);
+extern "C" void VecNormalize2081A0__FP5Vec3f(void *);
+extern "C" void LimitContactSlide1DDE90(void *, void *);
 
 void func_001E1868(char *arg0, void *arg1)
 {
     char *base = *(char **)(arg0 + 0x40);
     VuScale(arg1, base + 0x80, *(f32 *)(arg0 + 0x38));
     VuAddScaled(arg1, arg1, base + 0x90, *(f32 *)(arg0 + 0x3C));
-    func_002081A0__FP5Vec3f(arg1);
+    VecNormalize2081A0__FP5Vec3f(arg1);
     if (*(u8 *)(arg0 + 0x34) == 1)
-        func_001DDE90(arg0, arg1);
+        LimitContactSlide1DDE90(arg0, arg1);
 }
 
 #include "common/vu0.h"
@@ -1097,7 +1097,7 @@ static inline void Push1E3C40(char *pair, f32 f)
 }
 
 // Applies the solved push of each contact in a list and keeps how many steps in a row it was zero or not.
-int func_001E3C40(char *arg0, char *arg1)
+int ApplyContactPushes1E3C40(char *arg0, char *arg1)
 {
     int i = 0;
     for (char *c = *(char **)(arg1 + 0x20); c != 0; c = *(char **)c)
@@ -1172,7 +1172,7 @@ static inline void PushBoth1E3050(char *pair, f32 f)
 }
 
 // Pushes the two cores of every new contact apart while it is younger than 20 steps.
-void func_001E3050(char *arg0, char *arg1)
+void SeparateNewContacts1E3050(char *arg0, char *arg1)
 {
     char *c = *(char **)(arg0 + 0x20);
     if (c != 0)
@@ -1258,7 +1258,7 @@ static inline void Solve1E3340(char *pair, int i, f32 *sum, const f32 *error, f3
 
 // Two passes over the contacts of a list, backwards and forwards, adding each one's speed to its error after each pass.
 // Returns the sum of the squared errors of the contacts that push.
-f32 func_001E3340(char *arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4)
+f32 RelaxContacts1E3340(char *arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4)
 {
     for (int i = ((List1E3340 *)(arg0 + 0x24))->len() - 1; i >= 0; i--)
     {

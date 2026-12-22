@@ -298,7 +298,7 @@ void func_00208EE8(f32 *arg0, const f32 *arg1)
     arg0[3] = -(arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2]);
 }
 
-void func_002090B0(UnkObj2090F0 *a)
+void MatSetIdentity2090B0(UnkObj2090F0 *a)
 {
     memset(a, 0, 0x40);
     a->m00 = 1.0f;
@@ -398,7 +398,7 @@ void *ActionMalloc20A060(int size)
     return malloc(size);
 }
 
-void *func_0020A080(int arg0, int arg1)
+void *AllocZeroed20A080(int arg0, int arg1)
 {
     int size = arg0 * arg1;
     void *p = malloc(size);
@@ -914,7 +914,7 @@ void func_00208A60(f32 *arg0, int arg1, f32 angle)
     *p1 = (c * v1) - (s * v2);
 }
 
-void func_0020B428(const f32 *q, f32 *m)
+void QuatToMatrix20B428(const f32 *q, f32 *m)
 {
     f32 x = q[0];
     f32 y = q[1];
@@ -962,8 +962,8 @@ void *func_0020A910(void *arg0Void, int arg1)
         if ((1 << i) == arg1)
             break;
     }
-    arg0->mField0C = func_0020A080(4, arg0->mSize00);
-    int *p = (int *)func_0020A080(4, arg0->mSize00 * 2);
+    arg0->mField0C = AllocZeroed20A080(4, arg0->mSize00);
+    int *p = (int *)AllocZeroed20A080(4, arg0->mSize00 * 2);
     arg0->mField04 = p;
     arg0->mField10 = 0;
     arg0->mField08 = p + arg0->mSize00;
@@ -1000,7 +1000,7 @@ void func_0020A9A0(void *arg0Void, int arg1)
 }
 #endif
 
-f32 func_002081A0(Vec3f *arg0)
+f32 VecNormalize2081A0(Vec3f *arg0)
 {
     f32 len2 = arg0->x * arg0->x + arg0->y * arg0->y + arg0->z * arg0->z;
     if (len2 < 1e-10f)
@@ -1130,7 +1130,7 @@ void MatSetRows209628(char *m, const void *a, const void *b, const void *c)
     VuCopy(m + 0x20, c);
 }
 
-extern "C" void func_00209AA8(const void *m, const void *v, void *d)
+extern "C" void MatRowsMulPoint209AA8(const void *m, const void *v, void *d)
 {
     VuRowsMulPoint(m, v, d);
 }
@@ -1188,7 +1188,7 @@ void func_00208B58(const void *arg0, const void *arg1, void *arg2)
     VuAddScaled(arg2, arg1, arg0, -dist / len);
 }
 
-void func_00208DE8(const f32 *arg0, const f32 *arg1, void *arg2)
+void ProjectPointOnPlane208DE8(const f32 *arg0, const f32 *arg1, void *arg2)
 {
     f32 dist = arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3];
     f32 len = arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2];
@@ -1328,7 +1328,7 @@ static inline int Normalize2094D0(f32 *v)
 }
 
 // Builds a matrix whose row arg2 is arg1 (normalized) and whose last row is perpendicular to it and to arg3.
-void func_002094D0(char *arg0, const Quad2094D0 *arg1, int arg2, const void *arg3)
+void MatFromAxisAndDirection2094D0(char *arg0, const Quad2094D0 *arg1, int arg2, const void *arg3)
 {
     Quad2094D0 a;
     VuVec b, c;

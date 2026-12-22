@@ -217,7 +217,7 @@ public:
     int GetMenuField20();                              // 0x0016E9C8
 
     FEOwner *mOwner00;     // 0x00
-    void *mModel04;        // 0x04: func_001262E0(mOwner00->mField3C)
+    void *mModel04;        // 0x04: FindResourceOfType3_1262E0(mOwner00->mField3C)
     FESub08 *mSub08;       // 0x08
     FEMenu *mMenu0C;       // 0x0C
     FEPad *mPad10;         // 0x10

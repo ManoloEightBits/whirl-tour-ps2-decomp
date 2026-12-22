@@ -17,7 +17,7 @@ struct UnkObj201F60
 };
 
 int func_002020F8(); // 0x002020F8
-void func_0020D160(int, int, int); // 0x0020D160
+void HashInsert20D160(int, int, int); // 0x0020D160
 
 struct UnkCount201F10
 {
@@ -86,7 +86,7 @@ struct UnkObj202018
     void *mVtbl0C; // 0x0C
 };
 
-void func_0020D0B0(void *); // 0x0020D0B0
+void GrowPtrVec20D0B0(void *); // 0x0020D0B0
 
 struct UnkObj203058
 {
@@ -189,7 +189,7 @@ extern char data_002AC5C0[];
 
 void *func_0020CD70(int);
 
-void func_0020D0B0(void *);
+void GrowPtrVec20D0B0(void *);
 
 // Functions of 0x00200000..0x00203FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -204,7 +204,7 @@ int func_00201C48(int *arg0)
 
 void func_00201F10(int arg0, UnkCount201F10 *arg1)
 {
-    do { func_0020D160(arg0, (int)arg1, func_002020F8()); arg1->mCount04 = arg1->mCount04 + 1; } while (0);
+    do { HashInsert20D160(arg0, (int)arg1, func_002020F8()); arg1->mCount04 = arg1->mCount04 + 1; } while (0);
 }
 
 int func_0020D328(int, int, int); // 0x0020D328
@@ -260,12 +260,12 @@ void Release202528(Obj202528 *arg0, char **arg1)
         r->mVt->mFn((char *)r + r->mVt->mDelta, 3);
 }
 
-void func_00203058(UnkObj203058 *arg0, int arg1)
+void AddListenerAndRetain203058(UnkObj203058 *arg0, int arg1)
 {
     UnkVec20D0B0 *v = &arg0->mVecC;
     if (v->mCount >= v->mCap)
     {
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     }
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
@@ -277,7 +277,7 @@ void func_002031A8(UnkObj203058 *arg0, int arg1)
     UnkVec20D0B0 *v = &arg0->mVecC;
     if (v->mCount >= v->mCap)
     {
-        func_0020D0B0(v);
+        GrowPtrVec20D0B0(v);
     }
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
@@ -304,7 +304,7 @@ UnkObj203940 *func_00203940(UnkObj203940 *arg0, int arg1, UnkArg203940 *arg2, f3
     arg0->mOwner24 = arg2;
     if (vec->mCount02 >= vec->mCap00)
     {
-        func_0020D0B0(vec);
+        GrowPtrVec20D0B0(vec);
     }
     vec->mData04[vec->mCount02] = vt20;
     vec->mCount02++;
@@ -359,7 +359,7 @@ UnkObj203BD8 *func_00203BD8(UnkObj203BD8 *arg0, int arg1, UnkArg203940 *arg2, in
     arg0->mOwner24 = arg2;
     if (vec->mCount02 >= vec->mCap00)
     {
-        func_0020D0B0(vec);
+        GrowPtrVec20D0B0(vec);
     }
     vec->mData04[vec->mCount02] = vt20;
     vec->mCount02++;
@@ -433,7 +433,7 @@ UnkObj203670 *func_00203670(UnkObj203670 *arg0, int arg1, UnkArg203670 *arg2, f3
     UnkVec203670 *v = &arg2->mVec0C;
     if (v->mCount02 >= v->mCap00)
     {
-        do { func_0020D0B0(v); } while (0);
+        do { GrowPtrVec20D0B0(v); } while (0);
     }
     v->mData04[v->mCount02] = sub;
     v->mCount02++;
@@ -589,7 +589,7 @@ void IVP_U_Active_Value_Manager_Slot3_00202310(void *arg0Void, void *arg1Void)
         return;
     }
     int s0_2 = *(int *)(arg0 + 4);
-    func_0020D160(s0_2, (int)arg1, ((int (*)(int, void *))func_002020F8)(s0_2, arg1));
+    HashInsert20D160(s0_2, (int)arg1, ((int (*)(int, void *))func_002020F8)(s0_2, arg1));
     *(char **)(arg1 + 0x14) = arg0;
     (*(int *)(arg1 + 4))++;
 }
@@ -642,7 +642,7 @@ void IVP_U_Active_Value_Manager_Slot5_002023E0(void *arg0Void, void *arg1Void)
         return;
     }
     int s0_2 = *(int *)(arg0 + 8);
-    func_0020D160(s0_2, (int)arg1, ((int (*)(int, void *))func_002020F8)(s0_2, arg1));
+    HashInsert20D160(s0_2, (int)arg1, ((int (*)(int, void *))func_002020F8)(s0_2, arg1));
     *(char **)(arg1 + 0x14) = arg0;
     *(int *)(arg1 + 4) += 2;
 }
@@ -692,7 +692,7 @@ void IVP_U_Active_Value_Manager_Slot7_002025A0(char *arg0, int arg1)
         UnkVec20D0B0 *v2 = (UnkVec20D0B0 *)(arg0 + 0xC);
         if (v2->mCount >= *(u16 *)(arg0 + 0xC))
         {
-            func_0020D0B0(v2);
+            GrowPtrVec20D0B0(v2);
         }
         v2->mData[v2->mCount] = arg1;
         v2->mCount++;
@@ -715,7 +715,7 @@ void IVP_U_Active_Value_Manager_Slot8_00202668(char *arg0, int arg1)
         UnkVec20D0B0 *v2 = (UnkVec20D0B0 *)(arg0 + 0x14);
         if (v2->mCount >= *(u16 *)(arg0 + 0x14))
         {
-            func_0020D0B0(v2);
+            GrowPtrVec20D0B0(v2);
         }
         v2->mData[v2->mCount] = arg1;
         v2->mCount++;
@@ -732,7 +732,7 @@ struct UnkObj2030D8 : UnkObj2030D8_Base
 {
     UnkPtrVec mVec0C;
 };
-void func_002030D8(void *arg0Void, void *arg1)
+void RemoveListenerAndRelease2030D8(void *arg0Void, void *arg1)
 {
     UnkObj2030D8 *arg0 = (UnkObj2030D8 *)arg0Void;
     UnkPtrVec *v = &arg0->mVec0C;

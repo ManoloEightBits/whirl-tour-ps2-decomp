@@ -652,7 +652,7 @@ void func_0014F918(SoundEffect *arg0, int arg1, int arg2)
     }
 }
 
-void func_001BCAC0(int); // 0x001BCAC0
+void EndTask1BCAC0(int); // 0x001BCAC0
 
 struct UnkObj14C488
 {
@@ -666,7 +666,7 @@ void func_0014C488(int, UnkObj14C488 *arg1)
 {
     if (arg1->mField70 != 0)
     {
-        func_001BCAC0(arg1->mField70);
+        EndTask1BCAC0(arg1->mField70);
         arg1->mField70 = 0;
     }
     do
@@ -1357,7 +1357,7 @@ struct UnkEntry14F4B0
 } __attribute__((aligned(16)));
 
 extern "C" {
-void func_001F3F30__FPvN20(void *, Vec3f *, Vec3f *);
+void GetObjectTransformNow1F3F30__FPvN20(void *, Vec3f *, Vec3f *);
 void func_00208218(Vec3f *);
 void func_001F47D0(void *, Vec3f *, Vec3f *);
 }
@@ -1368,8 +1368,8 @@ void func_0014F1B0(char *arg0, void *arg1)
     Vec3f sp10;
     Vec3f sp20;
     Vec3f sp30;
-    func_001F3F30__FPvN20(arg0, &sp0, &sp10);
-    func_001F3F30__FPvN20(arg1, &sp20, &sp30);
+    GetObjectTransformNow1F3F30__FPvN20(arg0, &sp0, &sp10);
+    GetObjectTransformNow1F3F30__FPvN20(arg1, &sp20, &sp30);
     sp10.x -= sp30.x;
     sp10.y -= sp30.y;
     sp10.z -= sp30.z;

@@ -14,10 +14,10 @@ int func_001F73F8(int *arg0)
 extern "C" void func_001F7B18(void *, void *); // 0x001F7B18
 extern "C" void func_001D9AD8(void *);         // 0x001D9AD8
 extern "C" void func_001D8D40(void *, void *, void *); // 0x001D8D40
-extern "C" void func_00209AA8(void *, void *, void *); // 0x00209AA8
+extern "C" void MatRowsMulPoint209AA8(void *, void *, void *); // 0x00209AA8
 extern "C" void MatTransposeMulVec209B60(void *, void *, void *); // 0x00209B60
 extern "C" void func_001D8FF0(void *, void *, void *, void *); // 0x001D8FF0
-extern "C" void func_0020B428(const void *, void *); // 0x0020B428
+extern "C" void QuatToMatrix20B428(const void *, void *); // 0x0020B428
 extern "C" void MatTransformPoint209AD8(void *, void *, void *); // 0x00209AD8
 extern "C" void func_0020C418(void *, const void *, void *); // 0x0020C418
 extern "C" void func_00223DC8(void *, void *, void *, int); // 0x00223DC8
@@ -87,7 +87,7 @@ extern "C" void func_001F47D0(UnkIVPObj1F48A0 *obj, void *arg1, void *arg2)
     func_001D8D40(core, &t, &m);
     UnkIVPPoint1F4 sp50;
     UnkIVPPoint1F4 sp60;
-    func_00209AA8(&m, arg1, &sp60);
+    MatRowsMulPoint209AA8(&m, arg1, &sp60);
     MatTransposeMulVec209B60(&m, arg2, &sp50);
     func_001D8FF0(core, &sp60, &sp50, arg2);
 }
@@ -107,7 +107,7 @@ extern "C" void func_001F45C0(UnkIVPObj1F48A0 *obj, const UnkIVPPoint16 *arg1, c
     if (((int)(obj->mFlags78 >> 10) & 3) == 0)
     {
         VuMat m;
-        func_0020B428(arg1, &m);
+        QuatToMatrix20B428(arg1, &m);
         VuCopy(&m.pos, arg2);
         VuVec neg;
         const f32 *shift = &obj->mField30;
@@ -128,7 +128,7 @@ extern "C" void func_001F45C0(UnkIVPObj1F48A0 *obj, const UnkIVPPoint16 *arg1, c
 // Uses VU0 inline asm (lqc2/qmtc2.ni/vmulx.xyz/vadd.xyz/sqc2) and IVP_Time unaligned copy.
 extern "C" void func_001F37A0(void *, void *, int, int);          // 0x001F37A0
 extern "C" void *func_001FDD40(void *, void *);                  // 0x001FDD40
-extern "C" void func_001FD848(void *, void *);                    // 0x001FD848
+extern "C" void UpdatePositionCache1FD848(void *, void *);                    // 0x001FD848
 extern "C" void func_001D9968(void *, void *, f32);               // 0x001D9968
 extern "C" void func_001D9900(void *, void *);                    // 0x001D9900
 extern "C" void func_001F4EB0(int, void *, void *, void *, int);  // 0x001F4EB0
@@ -162,7 +162,7 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
     if (arg1->mType78 < 8)
     {
         if (*(f32 *)cache < *(f32 *)((u8 *)arg1->mEnv14 + 0x11C))
-            func_001FD848(cache, cache);
+            UpdatePositionCache1FD848(cache, cache);
     }
     void *core0 = arg0->mCore9C;
     f32 t0 = dt + *(f32 *)((u8 *)core1 + 0x4);
@@ -487,7 +487,7 @@ UnkObj1F6F58 *func_001F6F58(UnkObj1F6F58 *arg0, int arg1, f32 arg2)
     return arg0;
 }
 
-int func_00224B88(int, int);
+int HashKeyCRC32_224B88(int, int);
 int func_0020DB00(int, UnkObj1F7540 *, int);
 
 struct UnkObj1F5378A
@@ -518,7 +518,7 @@ static inline UnkObj1F7540 *Lookup1F5378(int tbl, int key)
     tmp.mSub04.mField00 = 0;
     tmp.mSub04.mField02 = 0;
     tmp.mSub04.mPtr04 = 0;
-    UnkObj1F7540 *res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, func_00224B88(tbl, key));
+    UnkObj1F7540 *res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
     func_001F74D0(&tmp, 2);
     return res;
 }
@@ -534,7 +534,7 @@ void func_001F5378(UnkObj1F5378A *arg0, UnkObj1F5378B *arg1)
     sub->mField02 = 0;
     sub->mPtr04 = 0;
     tmp.mField00 = key;
-    UnkObj1F7540 *entry = (UnkObj1F7540 *)func_0020DB00(arg0->mField08, &tmp, func_00224B88(arg0->mField08, key));
+    UnkObj1F7540 *entry = (UnkObj1F7540 *)func_0020DB00(arg0->mField08, &tmp, HashKeyCRC32_224B88(arg0->mField08, key));
     do { func_001F74D0(&tmp, 2); } while (0);
     if (entry != 0)
     {
@@ -548,7 +548,7 @@ void func_001F5378(UnkObj1F5378A *arg0, UnkObj1F5378B *arg1)
                 sub->mField02 = 0;
                 sub->mPtr04 = 0;
                 tmp.mField00 = key;
-                UnkObj1F7540 *entry2 = (UnkObj1F7540 *)func_0020DB00(arg0->mField08, &tmp, func_00224B88(arg0->mField08, key));
+                UnkObj1F7540 *entry2 = (UnkObj1F7540 *)func_0020DB00(arg0->mField08, &tmp, HashKeyCRC32_224B88(arg0->mField08, key));
                 func_001F74D0(&tmp, 2);
                 if (entry2 == 0)
                     break;
@@ -939,7 +939,7 @@ int *func_001F72A0(int *arg0, int arg1)
     return arg0;
 }
 
-int func_00214658(int, int);
+int HashKeyCRC32_214658(int, int);
 extern "C" void *func_0020DB00__Fiii(int, void *, int);
 extern "C" void func_0020D328__Fiii(int, void *, int);
 extern "C" void func_001F74D0__FP12UnkObj1F7540i(void *, int);
@@ -1047,7 +1047,7 @@ struct UnkBits1F7B18
     s64 rest : 28;
 };
 
-void func_0020D0B0(void *); // 0x0020D0B0
+void GrowPtrVec20D0B0(void *); // 0x0020D0B0
 extern "C" void func_001FA248(void *, int); // 0x001FA248
 
 #ifdef NON_MATCHING
@@ -1059,7 +1059,7 @@ extern "C" void func_001F7B18(void *arg0, void *arg1Void)
     if (arg1->b34 != 1)
     {
         if (vec->len >= vec->cap)
-            func_0020D0B0(vec);
+            GrowPtrVec20D0B0(vec);
         vec->elems[vec->len] = arg1;
         vec->len++;
         arg1->b34 = 1;
@@ -1081,14 +1081,14 @@ void func_001F6BE0(void *arg0, int arg1Int)
     UnkBits1F6BE0 *arg1 = (UnkBits1F6BE0 *)arg1Int;
     Vec1F7B18 *v1 = (Vec1F7B18 *)((char *)arg0 + 0x24);
     if (v1->len >= v1->cap)
-        func_0020D0B0(v1);
+        GrowPtrVec20D0B0(v1);
     v1->elems[v1->len] = arg1;
     v1->len++;
     if (arg1->b32 == 0)
     {
         Vec1F7B18 *v2 = (Vec1F7B18 *)((char *)arg0 + 0x2C);
         if (v2->len >= v2->cap)
-            func_0020D0B0(v2);
+            GrowPtrVec20D0B0(v2);
         v2->elems[v2->len] = arg1;
         v2->len++;
         func_001FA248(arg1, (int)((char *)arg0 + 8));
@@ -1142,7 +1142,7 @@ static inline UnkObj1F7540 *Lookup1F55F8(int tbl, int key)
     tmp.mSub04.mField00 = 0;
     tmp.mSub04.mField02 = 0;
     tmp.mSub04.mPtr04 = 0;
-    UnkObj1F7540 *res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, func_00224B88(tbl, key));
+    UnkObj1F7540 *res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
     func_001F74D0(&tmp, 2);
     return res;
 }
@@ -1158,7 +1158,7 @@ void func_001F55F8(char *arg0, int *arg1)
         sub->mField00 = 0;
         sub->mField02 = 0;
         sub->mPtr04 = 0;
-        res = (UnkObj1F7540 *)func_0020DB00(*(int *)(arg0 + 8), &tmp, func_00224B88(*(int *)(arg0 + 8), key));
+        res = (UnkObj1F7540 *)func_0020DB00(*(int *)(arg0 + 8), &tmp, HashKeyCRC32_224B88(*(int *)(arg0 + 8), key));
         func_001F74D0(&tmp, 2);
     }
     if (res != 0)
@@ -1176,7 +1176,7 @@ void func_001F55F8(char *arg0, int *arg1)
                 sub2->mField00 = 0;
                 sub2->mField02 = 0;
                 sub2->mPtr04 = 0;
-                UnkObj1F7540 *res2 = (UnkObj1F7540 *)func_0020DB00(*(int *)(arg0 + 8), &tmp2, func_00224B88(*(int *)(arg0 + 8), key));
+                UnkObj1F7540 *res2 = (UnkObj1F7540 *)func_0020DB00(*(int *)(arg0 + 8), &tmp2, HashKeyCRC32_224B88(*(int *)(arg0 + 8), key));
                 func_001F74D0(&tmp2, 2);
                 if (res2 == 0)
                 {
@@ -1220,7 +1220,7 @@ void GetVec1F44B0(const char *arg0, void *d)
 
 #include "common/vu0.h"
 
-extern "C" void func_0020B428__FPCfPf(const void *, void *);
+extern "C" void QuatToMatrix20B428__FPCfPf(const void *, void *);
 extern "C" void func_0020B8F0__FiPvT1f(void *, void *, void *, f32);
 
 struct Time1F4148 { f32 base, frac; };
@@ -1230,23 +1230,23 @@ inline f32 Since1F4148(Time1F4148 now, const Time1F4148 *then)
     return now.base - then->base + now.frac - then->frac;
 }
 
-void func_001F4148(char *arg0, const Time1F4148 *arg1, char *arg2)
+void GetObjectMatrixAt1F4148(char *arg0, const Time1F4148 *arg1, char *arg2)
 {
     char *core = *(char **)(arg0 + 0x9C);
     VuVec q;
     func_0020B8F0__FiPvT1f(&q, core + 0xE0, core + 0xF0, Since1F4148(*arg1, (Time1F4148 *)(core + 0x74)) * *(f32 *)(core + 0x7C));
     VuAddScaled(arg2 + 0x30, core + 0xC0, core + 0xD0, Since1F4148(*arg1, (Time1F4148 *)(core + 0x74)));
-    func_0020B428__FPCfPf(&q, arg2);
+    QuatToMatrix20B428__FPCfPf(&q, arg2);
     if (!((int)(*(u64 *)(arg0 + 0x78) >> 10) & 3))
         MatTransformPoint209AD8(arg2, arg0 + 0x30, arg2 + 0x30);
     if (*(void **)(arg0 + 0x2C) != 0)
     {
         VuQuatMul(&q, &q, *(void **)(arg0 + 0x2C));
-        func_0020B428__FPCfPf(&q, arg2);
+        QuatToMatrix20B428__FPCfPf(&q, arg2);
     }
 }
 
-void func_001F42B8(char *arg0, const Time1F4148 *arg1, void *arg2, void *arg3)
+void GetObjectTransformAt1F42B8(char *arg0, const Time1F4148 *arg1, void *arg2, void *arg3)
 {
     char *core = *(char **)(arg0 + 0x9C);
     func_0020B8F0__FiPvT1f(arg2, core + 0xE0, core + 0xF0, Since1F4148(*arg1, (Time1F4148 *)(core + 0x74)) * *(f32 *)(core + 0x7C));
@@ -1254,7 +1254,7 @@ void func_001F42B8(char *arg0, const Time1F4148 *arg1, void *arg2, void *arg3)
     if (!((int)(*(u64 *)(arg0 + 0x78) >> 10) & 3))
     {
         VuMat m;
-        func_0020B428__FPCfPf(arg2, &m);
+        QuatToMatrix20B428__FPCfPf(arg2, &m);
         VuCopy(&m.pos, arg3);
         MatTransformPoint209AD8(&m, arg0 + 0x30, arg3);
     }
@@ -1263,7 +1263,7 @@ void func_001F42B8(char *arg0, const Time1F4148 *arg1, void *arg2, void *arg3)
 }
 
 extern "C" void *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
-extern "C" void func_001FD848__FPc(void *, void *);
+extern "C" void UpdatePositionCache1FD848__FPc(void *, void *);
 extern "C" void func_001D8690__FPcPCfPf(void *, const void *, void *);
 extern "C" f32 Length208178__8PhysVec3(const void *);
 extern "C" char *strncpy(char *, const char *, unsigned int);
@@ -1271,7 +1271,7 @@ extern "C" void func_001D9968__FPci(void *, void *);
 extern "C" void func_001D6C90(void *);
 extern "C" void func_001F2768(void *, int);
 extern "C" void *func_001D7950(void *, void *, void *, void *, int, int);
-extern "C" void func_001F2820__FP9Obj1F2820PcT1(void *, void *, void *);
+extern "C" void InitCoreFromTemplate1F2820__FP9Obj1F2820PcT1(void *, void *, void *);
 extern "C" void func_001F7668__FP12UnkObj1F7668(void *);
 extern "C" void func_001F3570__FP12UnkObj1F37A0(void *);
 extern "C" void func_00223670(void *, void *, void *);
@@ -1289,7 +1289,7 @@ static inline char *GetCache1F4B80(char *o)
     if (*(u8 *)(o + 0x78) < 8)
     {
         if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
-            func_001FD848__FPc(*(void **)(o + 0x40), *(void **)(o + 0x40));
+            UpdatePositionCache1FD848__FPc(*(void **)(o + 0x40), *(void **)(o + 0x40));
     }
     return *(char **)(o + 0x40);
 }
@@ -1371,7 +1371,7 @@ inline f32 Between1F4B80(const Time1F4148 *now, const Time1F4148 *then)
 }
 
 // Gives an object a new core of its own, built from the template arg1, with the place and speed of the one it leaves.
-void func_001F4B80(int objInt, void *arg1Ptr)
+void GiveObjectOwnCore1F4B80(int objInt, void *arg1Ptr)
 {
     char *arg0 = (char *)objInt;
     char *arg1 = (char *)arg1Ptr;
@@ -1403,7 +1403,7 @@ void func_001F4B80(int objInt, void *arg1Ptr)
     if (*(int *)(arg1 + 0x58) != 0)
         *(int *)(arg0 + 0xA8) = *(int *)(arg1 + 0x58);
     *(f32 *)(arg0 + 0x98) = *(f32 *)(arg1 + 0x50);
-    func_001F2820__FP9Obj1F2820PcT1(arg0, env, arg1);
+    InitCoreFromTemplate1F2820__FP9Obj1F2820PcT1(arg0, env, arg1);
     if (*(u8 *)(core + 0x70) < 8)
     {
         func_001F7668__FP12UnkObj1F7668(*(void **)(arg0 + 0x9C));

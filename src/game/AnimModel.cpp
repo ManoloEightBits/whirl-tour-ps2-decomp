@@ -48,7 +48,7 @@ int func_001B6998(void *);        // 0x001B6998
 void func_001B88B0(void *);       // 0x001B88B0
 void func_001B8840(void *, int, int, int, f32, f32, f32); // 0x001B8840
 void func_001B8A38(void *, void *); // 0x001B8A38
-void *func_00126280(int id);      // 0x00126280
+void *FindResourceOfType0_126280(int id);      // 0x00126280
 int func_001BEE68(int, int, int); // 0x001BEE68
 int func_001BEEE0(int, int, int, int); // 0x001BEEE0
 extern int data_0027B488[];       // 0x0027B488
@@ -744,7 +744,7 @@ void AnimModelDef::ClearCounts80_C8()
 void AnimModelDef::AddEntry98(int id)
 {
     mArr98[mCount94].mId00 = id;
-    mArr98[mCount94].mPtr04 = func_00126280(id);
+    mArr98[mCount94].mPtr04 = FindResourceOfType0_126280(id);
     mCount94++;
 }
 
@@ -756,7 +756,7 @@ void AnimModelDef::AddEntry50(int val)
 void AnimModelDef::AddEntryCC(int id)
 {
     mArrCC[mCountC8].mId00 = id;
-    mArrCC[mCountC8].mPtr04 = func_00126280(id);
+    mArrCC[mCountC8].mPtr04 = FindResourceOfType0_126280(id);
     mCountC8++;
 }
 
@@ -764,9 +764,9 @@ void AnimModelDef::ResolveEntries11AC98()
 {
     u32 i;
     for (i = 0; i < (u32)mCount94; i++)
-        mArr98[i].mPtr04 = func_00126280(mArr98[i].mId00);
+        mArr98[i].mPtr04 = FindResourceOfType0_126280(mArr98[i].mId00);
     for (i = 0; i < (u32)mCountC8; i++)
-        mArrCC[i].mPtr04 = func_00126280(mArrCC[i].mId00);
+        mArrCC[i].mPtr04 = FindResourceOfType0_126280(mArrCC[i].mId00);
 }
 
 // 0x001B6950..0x001B6998: Skeleton header (0x10 bytes + 0x20-byte joints)

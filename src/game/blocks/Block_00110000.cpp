@@ -42,7 +42,7 @@ struct UnkObj112140
     void Method112140(); // 0x00112140
 };
 
-void func_001BCAC0(int); // 0x001BCAC0
+void EndTask1BCAC0(int); // 0x001BCAC0
 
 struct UnkObj1121A0
 {
@@ -185,9 +185,9 @@ int UnkObj111EB8::GetField68()
 }
 
 int func_001433F8(void *);               // 0x001433F8
-void func_001431D8(void *);              // 0x001431D8
+void PlayStreamAtOptionVolume1431D8(void *);              // 0x001431D8
 void *func_00143100(const char *, int);  // 0x00143100
-void func_001432A0(void *, f32);         // 0x001432A0
+void SetStreamVolume1432A0(void *, f32);         // 0x001432A0
 
 void UpdateMenuMusic111ED8(UnkObj111ED8 *arg0, int arg1)
 {
@@ -196,27 +196,27 @@ void UpdateMenuMusic111ED8(UnkObj111ED8 *arg0, int arg1)
         if (arg0->mField6C != 0)
         {
             if (func_001433F8(arg0->mField6C) != 0)
-                func_001431D8(arg0->mField6C);
+                PlayStreamAtOptionVolume1431D8(arg0->mField6C);
         }
         else if (arg1 != 0)
         {
             void *snd = func_00143100("BGM:pean_hip", 4);
             arg0->mField6C = snd;
             if (snd != 0)
-                func_001432A0(snd, gGameCtx262250->mMusicVolume);
+                SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
         }
     }
 }
 
 void func_00143270(void *); // 0x00143270
-void func_00143170(void *, int); // 0x00143170
+void StopStream143170(void *, int); // 0x00143170
 
 void func_00111F60(UnkObj111ED8 *arg0)
 {
     if (arg0->mField6C != 0)
     {
         func_00143270(arg0->mField6C);
-        func_00143170(arg0->mField6C, 4);
+        StopStream143170(arg0->mField6C, 4);
         arg0->mField6C = 0;
     }
 }
@@ -241,7 +241,7 @@ void func_00112028(int, char *arg0)
         func_001190B8(p7C, 3);
     void *p6C = *(void **)(arg0 + 0x6C);
     if (p6C != 0)
-        func_00143170(p6C, 4);
+        StopStream143170(p6C, 4);
     Release198F38(*(void **)(arg0 + 0x84));
     void *p80 = *(void **)(arg0 + 0x80);
     if (p80 != 0)
@@ -283,7 +283,7 @@ void func_00112160(int arg0, UnkObj112160 *arg1)
 void Action1BCAC0At1121A0(int, UnkObj1121A0 *arg1)
 {
     if (arg1->mField70 != 0)
-        func_001BCAC0(arg1->mField70);
+        EndTask1BCAC0(arg1->mField70);
 }
 
 void ParseScreenItem113338(UnkObj113338 *arg0, UnkParser *parser, const char *name)

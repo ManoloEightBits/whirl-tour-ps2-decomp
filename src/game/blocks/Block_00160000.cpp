@@ -193,7 +193,7 @@ void *MemAllocAligned1BD558(int, int);
 
 extern "C" void *__builtin_vec_new(unsigned int);
 
-int func_001262E0(int);
+int FindResourceOfType3_1262E0(int);
 
 void func_00162400(UnkObj163918 *);
 
@@ -594,7 +594,7 @@ void func_00163918(UnkObj163918 *arg0, FlockDef161F38 *arg1)
     arg0->mField60 = 0;
     for (unsigned int i = 0; i < arg0->mField64; i++)
     {
-        arg0->mField68[arg0->mField60] = func_001262E0(arg1->mModelCRCs84[i]);
+        arg0->mField68[arg0->mField60] = FindResourceOfType3_1262E0(arg1->mModelCRCs84[i]);
         if (arg0->mField68[arg0->mField60] != 0)
             arg0->mField60++;
     }

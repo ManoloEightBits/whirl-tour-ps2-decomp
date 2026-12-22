@@ -9,7 +9,7 @@
 
 #include "game/UnkCommon.h"
 
-void func_001BCAC0(int);    // 0x001BCAC0
+void EndTask1BCAC0(int);    // 0x001BCAC0
 void MemFree1BD978(void *); // 0x001BD978
 int func_001BFAC0(int);    // 0x001BFAC0
 
@@ -490,7 +490,7 @@ void DrawDebugBox180EF0(f32 x, f32 y, f32 z)
 }
 
 // Draws a wireframe axis-aligned bounding box (min/max).
-void func_001810C8(UnkBox1810C8 *box)
+void DrawWireBox1810C8(UnkBox1810C8 *box)
 {
     glBegin(3);
     Vec3f *max = &box->mMax;
@@ -520,7 +520,7 @@ void func_001810C8(UnkBox1810C8 *box)
 }
 
 // Draws a wireframe sphere as three orthogonal circles.
-void func_00181800(f32 x, f32 y, f32 z, f32 r, f32 segs)
+void DrawWireSphere181800(f32 x, f32 y, f32 z, f32 r, f32 segs)
 {
     if (segs <= 0.1f)
         segs = 0.1f;
@@ -883,7 +883,7 @@ void func_001832A8(int arg0, int arg1)
 
 void UnkObj183480::Method183480()
 {
-    func_001BCAC0(mField4);
+    EndTask1BCAC0(mField4);
 }
 
 int UnkObj183480::GetField8()
@@ -1573,7 +1573,7 @@ struct UnkItem180E70
 };
 
 // Order for qsort: by mField08, from the lowest.
-int func_00180E70(const UnkItem180E70 *arg0, const UnkItem180E70 *arg1)
+int CompareByField08_180E70(const UnkItem180E70 *arg0, const UnkItem180E70 *arg1)
 {
     return FloatToInt((arg0->mField08 - arg1->mField08) * 1000.0f);
 }
@@ -1619,7 +1619,7 @@ int *func_00182F38(void *arg0, u32 arg1)
     return ret;
 }
 
-int func_00182E20(void *arg0, int arg1, int arg2)
+int FindResource182E20(void *arg0, int arg1, int arg2)
 {
     Resource182A68 *cur = *(Resource182A68 **)((char *)arg0 + 0x434);
     int ret = 0;

@@ -219,7 +219,7 @@ void func_001517C0(f32);                       // 0x001517C0
 void DrawAnimModel119560(void *, int, int);    // 0x00119560
 
 // Draws a blended, textured square of side mSize138 under the object's matrix, then its model.
-void func_00105F18(UnkObj105F18 *arg0)
+void DrawBlendedSquareAndModel105F18(UnkObj105F18 *arg0)
 {
     glPushMatrix();
     glMultMatrixf(arg0->mMatrixD0);
@@ -267,7 +267,7 @@ void Nop106C38()
 
 void Action105F18(UnkObj105F18 *arg0)
 {
-    func_00105F18(arg0);
+    DrawBlendedSquareAndModel105F18(arg0);
 }
 
 void Nop106C60()

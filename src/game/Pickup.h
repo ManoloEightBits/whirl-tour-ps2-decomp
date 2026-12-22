@@ -51,7 +51,7 @@ struct PickupDef
     char mName00[0x40];          // 0x00: at most 63 characters are copied
     int mNumMeshes40;            // 0x40
     u32 mMeshes44[5];            // 0x44: CRC32s of the "mesh" names (models)
-    u32 mIcs58;                  // 0x58: CRC32 of the "ics" name; passed to func_001262B0
+    u32 mIcs58;                  // 0x58: CRC32 of the "ics" name; passed to FindResourceOfType5_1262B0
     int mNumCreation5C;          // 0x5C: number of mCreation64 entries (EnvObj::mArray3C nodes)
     int mNumDestruction60;       // 0x60: number of mDestruction78 entries (EnvObj::mArray40 nodes)
     int mCreation64[5];          // 0x64: "fountain"s of the "fountains type creation" block

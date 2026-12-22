@@ -89,7 +89,7 @@ struct UnkVHash20D790
 
 extern char data_002ACCC0;
 
-void *func_0020A080(int, int);
+void *AllocZeroed20A080(int, int);
 
 float func_001B18B8(float);
 
@@ -272,7 +272,7 @@ UnkVHash20D790 *func_0020D790(UnkVHash20D790 *a, int size)
     a->mField00 = size - 1;
     a->mField04 = a->mField04 & 0xFF000000;
     ((unsigned char *)a)[7] = 0;
-    a->mPtr08 = func_0020A080(size, 8);
+    a->mPtr08 = AllocZeroed20A080(size, 8);
     return a;
 }
 
@@ -332,7 +332,7 @@ void func_0020DF80(VHash20DF80 *arg0, int arg1, int arg2, int arg3)
         VHashElem20DF80 *oldElems = arg0->mElems0C;
         arg0->mMask04 = newSize - 1;
         arg0->mSize00 = newSize;
-        VHashElem20DF80 *newElems = (VHashElem20DF80 *)func_0020A080(newSize, 0xC);
+        VHashElem20DF80 *newElems = (VHashElem20DF80 *)AllocZeroed20A080(newSize, 0xC);
         int savedCount = arg0->mCount08;
         arg0->mElems0C = newElems;
         VHashElem20DF80 *p = oldElems;
@@ -502,7 +502,7 @@ struct UnkVec20D0B0
     int mInline08[1]; // 0x08
 };
 
-void func_0020D0B0(void *p)
+void GrowPtrVec20D0B0(void *p)
 {
     UnkVec20D0B0 *arg0 = (UnkVec20D0B0 *)p;
     int *newBuf = (int *)ActionMalloc20A060((arg0->mCap00 + 1) * 8);
@@ -534,11 +534,11 @@ struct UnkHash20D9E0
     UnkEntry20D9E0 *mEntries08; // 0x08
 };
 
-void func_0020D160(int, int, int);
+void HashInsert20D160(int, int, int);
 
 #ifdef NON_MATCHING
 // 0x0020D160: 10/113 diffs — rehash newCap/i scheduling and swap store order.
-void func_0020D160(int arg0Void, int arg1, int arg2)
+void HashInsert20D160(int arg0Void, int arg1, int arg2)
 {
     UnkHash20D9E0 *arg0 = (UnkHash20D9E0 *)arg0Void;
     if (arg0->mCapM1_00 < (int)(arg0->mSize04 * 2))
@@ -547,7 +547,7 @@ void func_0020D160(int arg0Void, int arg1, int arg2)
         UnkEntry20D9E0 *oldEntries = arg0->mEntries08;
         int newCap = oldCapM1 * 2 + 2;
         arg0->mCapM1_00 = newCap - 1;
-        arg0->mEntries08 = (UnkEntry20D9E0 *)func_0020A080(newCap, 8);
+        arg0->mEntries08 = (UnkEntry20D9E0 *)AllocZeroed20A080(newCap, 8);
         int savedSize = arg0->mSize04;
         UnkEntry20D9E0 *cur = oldEntries;
         for (int i = oldCapM1; i >= 0; i--)
@@ -555,7 +555,7 @@ void func_0020D160(int arg0Void, int arg1, int arg2)
             int v = cur->mField04;
             if (v != 0)
             {
-                func_0020D160((int)arg0, v, cur->mField00);
+                HashInsert20D160((int)arg0, v, cur->mField00);
             }
             cur++;
         }
@@ -596,7 +596,7 @@ void func_0020D9E0(UnkHash20D9E0 *arg0, int arg1)
     int oldCapM1 = arg0->mCapM1_00;
     UnkEntry20D9E0 *oldEntries = arg0->mEntries08;
     arg0->mCapM1_00 = arg1 - 1;
-    arg0->mEntries08 = (UnkEntry20D9E0 *)func_0020A080(arg1, 8);
+    arg0->mEntries08 = (UnkEntry20D9E0 *)AllocZeroed20A080(arg1, 8);
     int savedSize = arg0->mSize04;
     UnkEntry20D9E0 *cur = oldEntries;
     for (int i = oldCapM1; i >= 0; i--)
@@ -604,7 +604,7 @@ void func_0020D9E0(UnkHash20D9E0 *arg0, int arg1)
         int v = cur->mField04;
         if (v != 0)
         {
-            func_0020D160((int)arg0, v, cur->mField00);
+            HashInsert20D160((int)arg0, v, cur->mField00);
         }
         cur++;
     }
@@ -808,7 +808,7 @@ void func_0020DE58(VHash20DF80 *arg0, int arg1)
     int oldSize = arg0->mSize00;
     arg0->mMask04 = arg1 - 1;
     arg0->mSize00 = arg1;
-    arg0->mElems0C = (VHashElem20DF80 *)func_0020A080(arg1, 0xC);
+    arg0->mElems0C = (VHashElem20DF80 *)AllocZeroed20A080(arg1, 0xC);
     int cnt = arg0->mCount08;
     VHashElem20DF80 *p = old;
     for (int i = oldSize - 1; i >= 0; i--, p++)
@@ -903,7 +903,7 @@ char *func_0020CBA0(char *arg0, char *arg1)
             s1 = i + 1;
     }
     int s0 = s1 + (int)strlen(arg1);
-    char *a3 = (char *)func_0020A080(1, s0 + 1);
+    char *a3 = (char *)AllocZeroed20A080(1, s0 + 1);
     for (int i = 0; i < s1; i++)
     {
         a3[i] = arg0[i];
@@ -1175,17 +1175,17 @@ struct UnkObj20F068
     UnkBlock20F068 *mSlots14[23];     // 0x14
     UnkBlock20F068 mBlocks70[23];     // 0x70
 };
-void func_001F4148(void *, void *, void *); // 0x001F4148
+void GetObjectMatrixAt1F4148(void *, void *, void *); // 0x001F4148
 
 // 0x0020F068: returns block arg2 (0x40 bytes each from +0x70), recording it in the table at +0x14 and setting it up
-// with func_001F4148 the first time. The member arrays, read again each time, give the game's (this + 0x14) + i * 4.
+// with GetObjectMatrixAt1F4148 the first time. The member arrays, read again each time, give the game's (this + 0x14) + i * 4.
 UnkBlock20F068 *func_0020F068(UnkObj20F068 *arg0, Unk8_20F068 *arg1, int arg2)
 {
     if (arg0->mSlots14[arg2] == 0)
     {
         arg0->mSlots14[arg2] = &arg0->mBlocks70[arg2];
         Unk8_20F068 copy = *arg1;
-        func_001F4148(arg0->mField00, &copy, arg0->mSlots14[arg2]);
+        GetObjectMatrixAt1F4148(arg0->mField00, &copy, arg0->mSlots14[arg2]);
     }
     return arg0->mSlots14[arg2];
 }

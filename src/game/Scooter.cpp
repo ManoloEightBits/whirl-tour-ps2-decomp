@@ -44,7 +44,7 @@ extern void DrawScooter17F050(Scooter *);
 
 struct UnkObjDef;
 UnkObjDef *FindPickupDef(const char *name);                              // 0x00126518
-int func_001262B0(int id);                                               // 0x001262B0
+int FindResourceOfType5_1262B0(int id);                                               // 0x001262B0
 int HashStringCRC32(const char *s);                                     // 0x001E56C8
 void MatToQuat1B2DF0(Vec4f *out, void *arg);                             // 0x001B2DF0
 struct IVP_Real_Object_Stub *func_00116560(UnkObjDef *, const Vec3f *, const Vec4f *, int); // 0x00116560
@@ -58,10 +58,10 @@ void Scooter::CreatePlayerCollision(int arg1, Vec3f *arg2)
     int col;
 
     sprintf(buf, "ics|convex|%s", arg1);
-    col = func_001262B0(HashStringCRC32(buf));
+    col = FindResourceOfType5_1262B0(HashStringCRC32(buf));
     if (col == 0)
     {
-        col = func_001262B0(HashStringCRC32("ics|convex|defaultenemy"));
+        col = FindResourceOfType5_1262B0(HashStringCRC32("ics|convex|defaultenemy"));
     }
     MatToQuat1B2DF0(&quat, GetPtr130());
     pos.z = arg2->z;
@@ -880,7 +880,7 @@ void func_00173950(Scooter *arg0, int arg1)
     *(int *)((char *)arg0 + 0x570) = 0;
 }
 
-void func_001F3F30(int, void *, void *);
+void GetObjectTransformNow1F3F30(int, void *, void *);
 extern "C" float sqrtf(float);
 
 void func_00174348(Scooter *arg0)
@@ -888,7 +888,7 @@ void func_00174348(Scooter *arg0)
     Vec3f sp0;
     char sp10[0x10];
     Vec3f sp20;
-    func_001F3F30(arg0->mField1D0, sp10, &sp0);
+    GetObjectTransformNow1F3F30(arg0->mField1D0, sp10, &sp0);
     Vec3f *p78 = (Vec3f *)((char *)arg0 + 0x78);
     p78->x = sp0.x;
     p78->y = sp0.y;

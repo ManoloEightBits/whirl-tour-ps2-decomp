@@ -12,12 +12,23 @@ return value, is skipped and named), and prints `add_funcs.py` specs:
   python3 tools/analysis/sound_cmds.py spec > spec.txt     # specs for every convertible draft
   python3 tools/analysis/add_funcs.py < spec.txt           # compile, register symbols, print ok/FAIL
 
+  python3 tools/analysis/sound_cmds.py names               # OLD NEW lines for rename_syms.py, from MULTISTR.IRX
+
+`names` reads the sound module of the retail disc (docs/STANDARDS.md allows it as evidence): `AdpcmSetParam`
+dispatches each command number with a jump table, and a case that calls exactly one named function gives its name
+to the game function that sends the number, with the address added because the game's own spelling is not known.
+Extract the module first, outside the repository: `7z e -o../whirl-tour-work/irx "<iso>" -r MULTISTR.IRX`
+(or point WHIRL_MULTISTR at it).
+
 Parameters are written as `int` (the game does not sign-extend a `s16` argument before the `sh`) and
 `unsigned int` for `u32`. `diff_func.py --bodies` then fixes the FAILs by hand.
 """
 import argparse
+import os
 import re
+import struct
 import sys
+from pathlib import Path
 
 import m2c_sweep
 import verify
@@ -91,10 +102,87 @@ def drafts():
                 yield a, int(r['size']), p.read_text()
 
 
+DISPATCH = 'AdpcmSetParam'
+SENDER = re.compile(r'^\w[^\n;]*?\b(func_([0-9A-F]{8})|\w+)\([^;\n]*\)\n\{\n(.*?)^\}', re.M | re.S)
+
+
+def irx_commands(path):
+    """{command number: [names called]} from the dispatcher's jump table; calls to imports are listed as None."""
+    d = path.read_bytes()
+    shoff, = struct.unpack_from('<I', d, 32)
+    num, strndx = struct.unpack_from('<HH', d, 48)
+    heads = [struct.unpack_from('<10I', d, shoff + 40 * i) for i in range(num)]
+
+    def cstr(off):
+        return d[off:d.index(b'\0', off)].decode()
+
+    sec = {cstr(heads[strndx][4] + h[0]): h for h in heads}
+    text, ro, sym, strs = sec['.text'], sec['.rodata'], sec['.symtab'], sec['.strtab']
+    funcs = {}
+    for i in range(0, sym[5], 16):
+        n, value, _, info = struct.unpack_from('<IIIB', d, sym[4] + i)
+        if info & 15 == 2:
+            funcs[value] = cstr(strs[4] + n)
+
+    def word(a):
+        return struct.unpack_from('<I', d, text[4] + a)[0]
+
+    pc = next(a for a, n in funcs.items() if n == DISPATCH)
+    count = base = None
+    regs = {}
+    while base is None:  # sltiu $r, id, COUNT ... lui $r, HI; addiu $r, $r, LO (or a lw with LO)
+        w = word(pc)
+        if w >> 26 == 0x0B:
+            count = w & 0xFFFF
+        elif w >> 26 == 0x0F and count:
+            regs[w >> 16 & 31] = (w & 0xFFFF) << 16
+        elif w >> 26 in (0x09, 0x23) and w >> 21 & 31 in regs and count:
+            lo = w & 0xFFFF
+            base = regs[w >> 21 & 31] + (lo - 0x10000 if lo & 0x8000 else lo)
+        pc += 4
+    out = {}
+    for i in range(count):
+        a, = struct.unpack_from('<I', d, ro[4] + base - ro[3] + 4 * i)
+        calls = []
+        while True:
+            w = word(a)
+            if w >> 26 == 3:
+                calls.append(funcs.get((w & 0x3FFFFFF) * 4))
+            if w >> 26 == 2 or w >> 16 == 0x1000 or w == 0x03E00008:
+                break
+            a += 4
+        out[i] = calls
+    return out
+
+
+def names():
+    path = Path(os.environ.get('WHIRL_MULTISTR', whirl_paths.WORK / 'irx' / 'MULTISTR.IRX'))
+    if not path.is_file():
+        sys.exit('missing %s: see the help of this tool' % path)
+    cmds = irx_commands(path)
+    for f in sorted((whirl_paths.REPO / 'src').glob('**/*.cpp')):
+        for m in SENDER.finditer(f.read_text()):
+            ids = {int(x, 0) for x in re.findall(r'StartCmdInl\((0x[0-9A-Fa-f]+|\d+)\)', m.group(3))}
+            if len(ids) != 1:
+                continue
+            n = ids.pop()
+            calls = cmds.get(n, [])
+            if not m.group(2):
+                print('# %-34s command %d: %s' % (m.group(1), n, calls))
+            elif len(calls) == 1 and calls[0]:
+                new = calls[0] if calls[0].startswith('SOUND_') else 'SOUND_' + calls[0]
+                print('%s %s%06X' % (m.group(1), new, int(m.group(2), 16)))
+            else:
+                print('# %s command %d has no single name: %s' % (m.group(1), n, calls))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('cmd', choices=['list', 'spec'])
+    ap.add_argument('cmd', choices=['list', 'spec', 'names'])
     args = ap.parse_args()
+    if args.cmd == 'names':
+        return names()
     files, ok, bad = {}, 0, []
     for a, size, text in drafts():
         code, why = convert(a, text)

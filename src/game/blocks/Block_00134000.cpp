@@ -9,7 +9,7 @@ struct UnkObj136FD8
     int mField70; // 0x70
 };
 
-void func_001BCAC0(int); // 0x001BCAC0
+void EndTask1BCAC0(int); // 0x001BCAC0
 
 // UnkObj135A50 (0x00135A50..0x00135B48): no RTTI; its layout is the fields these methods use.
 struct UnkObj135A50
@@ -96,7 +96,7 @@ struct UnkObj136D98
 void func_0012EAF8();             // 0x0012EAF8
 void func_00168D28();             // 0x00168D28
 void Release198F38(void *);       // 0x00198F38
-void func_00143170(void *, int);  // 0x00143170
+void StopStream143170(void *, int);  // 0x00143170
 void func_0012F470(void *);       // 0x0012F470
 struct UnkObj12E7D8 { void Method12E7D8(); }; // 0x0012E7D8
 void func_0013C000(void *);       // 0x0013C000
@@ -166,7 +166,7 @@ struct UnkObj135CE8
 #include "common/libc.h"
 
 void *func_00143138(const char *, int, int, int); // 0x00143138
-void func_001432A0(void *, f32);                  // 0x001432A0
+void SetStreamVolume1432A0(void *, f32);                  // 0x001432A0
 
 struct UnkName135D98
 {
@@ -257,7 +257,7 @@ struct UnkObj131320;
 
 void func_00131320(UnkObj131320 *, int); // 0x00131320
 void Action142568();                     // 0x00142540
-void func_001432A0(void *, f32);         // 0x001432A0
+void SetStreamVolume1432A0(void *, f32);         // 0x001432A0
 void func_001433C8(void *);              // 0x001433C8
 
 struct UnkGameCtx135ED8
@@ -295,7 +295,7 @@ void func_00134530(int unused, UnkObj134530 *arg1)
     if (arg1->mField6C != 0)
         Release198F38(arg1->mField6C);
     if (arg1->mField2C != 0)
-        func_00143170(arg1->mField2C, 4);
+        StopStream143170(arg1->mField2C, 4);
     if (arg1->mField14 != 0)
         func_0012F470(arg1->mField14);
     if (arg1->mField10 != 0)
@@ -446,7 +446,7 @@ void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
 {
     if (arg0->mField2C != 0)
     {
-        func_00143170(arg0->mField2C, 4);
+        StopStream143170(arg0->mField2C, 4);
         do { arg0->mField2C = 0; } while (0);
     }
     char *buf = arg0->mBuf3C;
@@ -458,7 +458,7 @@ void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
     void *snd = func_00143138(name, 4, rand(), 1);
     do { arg0->mField2C = snd; } while (0);
     if (snd != 0)
-        func_001432A0(snd, gGameCtx262250->mMusicVolume);
+        SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
 }
 #endif
 
@@ -488,7 +488,7 @@ void func_00135ED8(UnkObj135ED8 *arg0, int arg1)
             arg0->mField34 == ((UnkGameCtx135ED8 *)gGameCtx262250)->mField380 &&
             arg0->mField36 == ((UnkGameCtx135ED8 *)gGameCtx262250)->mField4C)
         {
-            func_001432A0(arg0->mField2C, ((UnkGameCtx135ED8 *)gGameCtx262250)->mField37C);
+            SetStreamVolume1432A0(arg0->mField2C, ((UnkGameCtx135ED8 *)gGameCtx262250)->mField37C);
             func_001433C8(arg0->mField2C);
         }
         else
@@ -586,7 +586,7 @@ void Action1BDE60(int arg0)
 
 void UnkObj136D78::Method136D78()
 {
-    func_001BCAC0(mField6C);
+    EndTask1BCAC0(mField6C);
 }
 
 void UnkObj136D98::PushBack3_136D98(int arg1)
@@ -626,13 +626,13 @@ void Nop136FD0()
 {
 }
 
-void func_001BCAC0(int); // 0x001BCAC0
+void EndTask1BCAC0(int); // 0x001BCAC0
 
 void Action1BCAC0At136FD8(int unused, UnkObj136FD8 *arg1)
 {
     int p = arg1->mField70;
     if (p != 0)
-        func_001BCAC0(p);
+        EndTask1BCAC0(p);
 }
 
 void func_00137818(UnkObj137818 *arg0)
@@ -713,7 +713,7 @@ void DrawFillBox137838(const char *label, int flags, f32 x, f32 y, f32 w, f32 h,
 
 struct UnkObj1BCAC0;
 struct SceneRoot198158;
-void func_001BCBB8(UnkObj1BCAC0 *); // 0x001BCBB8
+void EndTaskChildren1BCBB8(UnkObj1BCAC0 *); // 0x001BCBB8
 extern "C" void func_001BDE60__Fi(void *, f32); // 0x001BDE60
 void func_001B6358(int); // 0x001B6358
 void Action1974D8At14EC80(int); // 0x0014EC80
@@ -758,7 +758,7 @@ extern "C" void func_00136EC0__FP12UnkObj136EC0(void *, UnkObj136EC0 *arg0)
     {
         arg0->mSub00->mCb18DC(arg0->mObj6C);
     }
-    func_001BCBB8(arg0->mObj6C);
+    EndTaskChildren1BCBB8(arg0->mObj6C);
     func_001BDE60__Fi(arg0->mField0C, 0.0f);
     func_001B6358(arg0->mField20);
     arg0->mField20 = 0;
@@ -784,7 +784,7 @@ extern "C" void func_00136EC0__FP12UnkObj136EC0(void *, UnkObj136EC0 *arg0)
     func_00115BB0__Fv(arg0->mField18);
 }
 
-int func_001262E0(int); // 0x001262E0
+int FindResourceOfType3_1262E0(int); // 0x001262E0
 
 struct UnkSub137730_00
 {
@@ -829,7 +829,7 @@ void func_00137730(UnkObj137730 *arg0)
     for (u32 i = 0; i < s2->mCount18A8; i++)
     {
         UnkSub137730_1C *s0 = arg0->mSub1C;
-        int v = func_001262E0(s2->mArr18AC[i]);
+        int v = FindResourceOfType3_1262E0(s2->mArr18AC[i]);
         if (v != 0)
         {
             s0->mArr58[s0->mCount54] = v;
@@ -846,7 +846,7 @@ void func_00136DC0(UnkObj136EC0 *arg0)
     {
         ((void (*)(UnkObj1BCAC0 *, void *))arg0->mSub00->mCb18DC)(arg0->mObj6C, arg0);
     }
-    func_001BCBB8(arg0->mObj6C);
+    EndTaskChildren1BCBB8(arg0->mObj6C);
     func_001BDE60__Fi(arg0->mField0C, 0.0f);
     func_001B6358(arg0->mField20);
     arg0->mField20 = 0;
@@ -883,7 +883,7 @@ struct UnkObj135B78
 extern "C" int strcmp(const char *, const char *);
 extern "C" void *__builtin_new(unsigned int);
 int *FindPickupDef(const char *);
-int func_001263D0(int);
+int FindResourceOfType8_1263D0(int);
 int func_0010C278(void *, int *, int, u16, int, int, int);
 void func_00102D68(void *, int, int);
 
@@ -894,7 +894,7 @@ void func_00135B78(UnkObj135B78 *arg0, int arg1)
     if (strcmp(arg0->mField08->mBase00 + baseOff, "") != 0)
     {
         int *def = FindPickupDef(arg0->mField08->mBase00 + baseOff + 0x20);
-        int mdl = func_001263D0(def[3]);
+        int mdl = FindResourceOfType8_1263D0(def[3]);
         if (mdl != 0)
         {
             int obj = func_0010C278(__builtin_new(0x140), def, mdl, *(u16 *)(arg0->mField08->mBase00 + off + 0xDBA), arg0->mField14, arg0->mField10, arg0->mField08->mField38);
@@ -1057,7 +1057,7 @@ void func_00136628(char *arg0, char *arg1)
             {
                 *(int *)(p10 + 0x24) |= *(int *)(arg0 + 0x24);
             }
-            func_001BCAC0((int)arg0);
+            EndTask1BCAC0((int)arg0);
         }
         break;
     }
@@ -1066,7 +1066,7 @@ void func_00136628(char *arg0, char *arg1)
 
 #ifdef NON_MATCHING
 // 0x00137000: 113/134 diffs; 1.0f hoisted early and s0/v1 register allocation differs.
-int func_00126400(int);
+int FindResourceOfType15_126400(int);
 extern "C" void func_00195A30(void *, int);
 extern "C" void func_00197F60(void *);
 
@@ -1075,7 +1075,7 @@ void func_00137000(void *arg0Void)
     char *arg0 = (char *)arg0Void;
     if (*(char **)(arg0 + 0x1C) != 0)
     {
-        func_001515B8(func_00126400(*(int *)(*(char **)arg0 + 0x188C)),
+        func_001515B8(FindResourceOfType15_126400(*(int *)(*(char **)arg0 + 0x188C)),
                       *(f32 *)(*(char **)arg0 + 0x1884),
                       *(f32 *)(*(char **)arg0 + 0x1888));
         *(f32 *)(*(char **)(arg0 + 0x1C) + 0xB4) = *(f32 *)(*(char **)arg0 + 0x1890);
@@ -1147,7 +1147,7 @@ void func_001BCD80(void *, int);
 }
 void func_00136628(char *, char *);
 u32 HashStringCRC32(const char *);
-int func_001262E0(int);
+int FindResourceOfType3_1262E0(int);
 int func_00198090(int);
 f32 func_00150AB8();
 int func_00115908(f32);
@@ -1187,8 +1187,8 @@ void *func_00136910(int arg0)
         *(int *)(s0 + 0x5C) = 0;
         *(int *)(s0 + 0x60) = 0;
         *(f32 *)(s0 + 0x58) = 0.0f;
-        *(int *)(s0 + 0x64) = func_001262E0(HashStringCRC32("mesh | data | ls_globe"));
-        *(int *)(s0 + 0x68) = func_001262E0(HashStringCRC32("mesh | data | ls_ring"));
+        *(int *)(s0 + 0x64) = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | ls_globe"));
+        *(int *)(s0 + 0x68) = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | ls_ring"));
         *(void **)(s0 + 0x6C) = 0;
         *(int *)(s0 + 0x70) = 0;
         *(int *)(s0 + 0x1C) = func_00198090(0);
@@ -1309,8 +1309,8 @@ void func_00136C90(char *arg0, int arg1)
     *(int *)(arg0 + 0x5C) = 0;
     *(int *)(arg0 + 0x60) = 0;
     *(f32 *)(arg0 + 0x58) = z;
-    *(int *)(arg0 + 0x64) = func_001262E0(HashStringCRC32("mesh | data | ls_globe"));
-    *(int *)(arg0 + 0x68) = func_001262E0(HashStringCRC32("mesh | data | ls_ring"));
+    *(int *)(arg0 + 0x64) = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | ls_globe"));
+    *(int *)(arg0 + 0x68) = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | ls_ring"));
     *(int *)(arg0 + 0x70) = 0;
     *(int *)(arg0 + 0x6C) = 0;
 }

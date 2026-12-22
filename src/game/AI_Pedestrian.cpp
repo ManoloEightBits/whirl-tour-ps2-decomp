@@ -327,7 +327,7 @@ void AI_Pedestrian::VirtSlot4()
     }
 }
 
-extern "C" void func_001F3F30__FiPvT1(void *, void *, void *);
+extern "C" void GetObjectTransformNow1F3F30__FiPvT1(void *, void *, void *);
 
 #ifdef NON_MATCHING
 // 38/40 diffs: Vec3f inline operator+/operator* stack layout (-0x60 vs -0x50)
@@ -337,7 +337,7 @@ void AI_Pedestrian::VirtSlot3()
     Vec4f sp20;
     Vec3f sp30;
 
-    func_001F3F30__FiPvT1(mField154, &sp20, &sp10);
+    GetObjectTransformNow1F3F30__FiPvT1(mField154, &sp20, &sp10);
     do { sp30.x = 0.0f; } while (0);
     sp30.y = 0.0f;
     sp30.z = 0.0f;

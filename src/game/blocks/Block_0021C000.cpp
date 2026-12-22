@@ -26,8 +26,8 @@ struct UnkObj21EE08
     int mField44;
 };
 
-void func_001F3E90(int, void *); // 0x001F3E90
-void func_002090B0(void *); // 0x002090B0
+void GetLocalMatrix1F3E90(int, void *); // 0x001F3E90
+void MatSetIdentity2090B0(void *); // 0x002090B0
 void func_00209800(void *, int, void *); // 0x00209800
 void Matrix3TransposeCopy206868(f32 *, f32 *); // 0x00206868
 
@@ -82,7 +82,7 @@ void func_0021C7D0(void *, void *, int);
 
 struct UnkSlot21F3D0 { char pad00[0x24]; int mField24; char pad28[0x14]; float mField3C; char pad40[0x14]; float mField54; };
 
-void func_002030D8(void *, void *); // 0x002030D8
+void RemoveListenerAndRelease2030D8(void *, void *); // 0x002030D8
 void ActionFree20A0E8(void *); // 0x0020A0E8
 void IVP_Actuator_Two_Point_Slot7_0021A680(void *, int); // 0x0021A680
 extern char data_002AD7F8[];
@@ -158,13 +158,13 @@ void IVP_Actuator_Spring_Active_Slot7_0021C300(UnkObj21C300 *arg0, int flags)
     arg0->mVptrD0 = data_002AD7F8;
     arg0->mVptr00 = data_002AD810;
     if (arg0->mSubE0 != 0)
-        func_002030D8(arg0->mSubE0, &arg0->mVptrD0);
+        RemoveListenerAndRelease2030D8(arg0->mSubE0, &arg0->mVptrD0);
     if (arg0->mSubE4 != 0)
-        func_002030D8(arg0->mSubE4, &arg0->mVptrD0);
+        RemoveListenerAndRelease2030D8(arg0->mSubE4, &arg0->mVptrD0);
     if (arg0->mSubE8 != 0)
-        func_002030D8(arg0->mSubE8, &arg0->mVptrD0);
+        RemoveListenerAndRelease2030D8(arg0->mSubE8, &arg0->mVptrD0);
     if (arg0->mSubEC != 0)
-        func_002030D8(arg0->mSubEC, &arg0->mVptrD0);
+        RemoveListenerAndRelease2030D8(arg0->mSubEC, &arg0->mVptrD0);
     arg0->mVptr00 = &data_002AD860;
     UnkVec21C300 *v = &arg0->mVecC0;
     if (v->mData04 != arg0->mInlineC8)
@@ -232,7 +232,7 @@ void Nop21EF28()
 
 extern "C" f32 sqrtf(f32);
 extern "C" char *func_001FDD40__FiP12UnkObj1FDA70(int, char *);
-extern "C" void func_001FD848__FPc(char *, char *);
+extern "C" void UpdatePositionCache1FD848__FPc(char *, char *);
 extern "C" void CacheDotRows1FE030__FPCcPCvPv(const char *, const void *, void *);
 extern "C" void func_001D9248__FPcPCfPCv(char *, const void *, const void *);
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
@@ -246,7 +246,7 @@ static inline char *Cache21F680(char *hull)
         int now = *(int *)(*(char **)(hull + 0x14) + 0x11C);
         char *c = *(char **)(hull + 0x40);
         if (*(int *)c < now)
-            func_001FD848__FPc(c, c);
+            UpdatePositionCache1FD848__FPc(c, c);
     }
     return *(char **)(hull + 0x40);
 }
@@ -272,7 +272,7 @@ static inline void Times21F680(VuVec *d, const VuVec *a, const f32 *b)
 }
 
 // Brakes an object that moves through a fluid: pushes its core back, and turns it, with the forces given.
-void func_0021F680(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 speed2, f32 step)
+void ApplyFluidDrag21F680(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 speed2, f32 step)
 {
     f32 f = -*(f32 *)(*(char **)(arg0 + 4) + 0x2C) * sqrtf(speed2) * 0.1f;
     f *= step;
@@ -286,7 +286,7 @@ void func_0021F680(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 
     VuCopy(&at, arg4);
     CacheDotRows1FE030__FPCcPCvPv(c, &at, &local);
     VuMat m;
-    ((void (*)(char *, void *))func_001F3E90)(arg1, &m);
+    ((void (*)(char *, void *))GetLocalMatrix1F3E90)(arg1, &m);
     VuCopy(&at, Cache21F680(arg1) + 0x50);
     VuVec push;
     VuCopy(&push, &local);

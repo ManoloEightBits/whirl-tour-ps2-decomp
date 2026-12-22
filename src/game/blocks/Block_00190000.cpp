@@ -333,7 +333,7 @@ int func_00190BB8(int arg0)
 }
 
 // Whether the path at +0x1900 is the root, "/".
-int func_00190BC0(UnkObj190BC0 *obj)
+int IsRootPath190BC0(UnkObj190BC0 *obj)
 {
     return strcmp(obj->mPath1900, "/") == 0;
 }

@@ -7,8 +7,8 @@ extern "C" void *__builtin_new(u32);
 void func_001F48A0(int); // 0x001F48A0
 void func_0021C640(void *); // 0x0021C640
 extern "C" void func_0021C7D0__FPvT0i(void *); // 0x0021C7D0
-void func_001F3E90(int, void *); // 0x001F3E90
-void func_002090B0(void *); // 0x002090B0
+void GetLocalMatrix1F3E90(int, void *); // 0x001F3E90
+void MatSetIdentity2090B0(void *); // 0x002090B0
 void func_00209800(void *, int, void *); // 0x00209800
 void Matrix3TransposeCopy206868(f32 *, f32 *); // 0x00206868
 void func_002067A0(void *, void *, void *); // 0x002067A0
@@ -59,9 +59,9 @@ void IVP_Constraint_Local::ChangeTranslationAxes_Slot10()
         i--;
     } while (i != -1);
     if (b != 0)
-        func_001F3E90(b, sp0);
+        GetLocalMatrix1F3E90(b, sp0);
     else
-        func_002090B0(sp0);
+        MatSetIdentity2090B0(sp0);
     i = 2;
     do
     {
@@ -103,9 +103,9 @@ void IVP_Constraint_Local::ChangeTranslationAxes_Slot11(int arg)
         i--;
     } while (i != -1);
     if (b != 0)
-        func_001F3E90(b, sp0);
+        GetLocalMatrix1F3E90(b, sp0);
     else
-        func_002090B0(sp0);
+        MatSetIdentity2090B0(sp0);
     i = 2;
     do
     {

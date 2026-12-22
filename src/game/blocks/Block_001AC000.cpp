@@ -367,7 +367,7 @@ int func_001AF350(Obj1AF350 *arg0)
 UnkCurveFn func_001C47B8(int);                               // 0x001C47B8
 u16 func_001AD8E8(u8 *, u16, int, f32 *, int *, int *);      // 0x001AD8E8
 
-f32 func_001AF368(u8 *arg0, u16 *arg1, int arg2, int arg3)
+f32 EvalCurve1AF368(u8 *arg0, u16 *arg1, int arg2, int arg3)
 {
     f32 sp0;
     int sp4;
@@ -935,11 +935,11 @@ void func_001ACE68(void *arg0Void)
     func_00253E88(1, 0x80D0, 0, 0, *(int *)(arg0 + 0x58), 0x4000, *(int *)(arg0 + 0x5C));
 }
 
-extern "C" u32 func_001C4058__Fi(int);
+extern "C" u32 GetTypeSize1C4058__Fi(int);
 
 void *func_001AF1D8(int arg0, int arg1)
 {
-    u32 v0_2 = func_001C4058__Fi(arg0);
+    u32 v0_2 = GetTypeSize1C4058__Fi(arg0);
     char *v0 = (char *)MemAlloc1BD958__Fi(arg1 * v0_2 + 0x10);
     if (v0 != 0)
     {
@@ -1016,7 +1016,7 @@ extern "C" void *memcpy(void *, const void *, unsigned int);
 
 static inline char *Alloc1AF250(u8 type, u16 cap)
 {
-    u32 stride = func_001C4058__Fi(type);
+    u32 stride = GetTypeSize1C4058__Fi(type);
     char *v0 = (char *)MemAlloc1BD958__Fi(cap * stride + 0x10);
     if (v0 != 0)
     {

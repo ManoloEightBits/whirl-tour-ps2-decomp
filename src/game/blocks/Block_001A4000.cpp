@@ -493,7 +493,7 @@ void func_001A4DD8(int arg0)
 extern int data_00279360[];
 extern int data_002792A0[];
 
-int func_001A6368(unsigned int arg0)
+int SOUND_SetChannelPitch1A6368(unsigned int arg0)
 {
     if (arg0 >= 0x30)
         return -1;
@@ -510,8 +510,8 @@ int func_001A6368(unsigned int arg0)
 }
 
 #ifdef NON_MATCHING
-// NON_MATCHING 18/64: the game keeps the counter's address in $a3 and loads data_002792A0[arg0] between the two queue stores (the same body as func_001A6368 matched with SOUND_PUSH); index form, explicit counter and offset locals tried.
-int func_001A6458(unsigned int arg0)
+// NON_MATCHING 18/64: the game keeps the counter's address in $a3 and loads data_002792A0[arg0] between the two queue stores (the same body as SOUND_SetChannelPitch1A6368 matched with SOUND_PUSH); index form, explicit counter and offset locals tried.
+int SOUND_SetChannelPitch1A6458(unsigned int arg0)
 {
     if (arg0 >= 0x30)
         return -1;

@@ -89,10 +89,10 @@ struct AnimPlayer1B8
     void SetFlag00_20(); // 0x001B8A08
 };
 
-UnkObj196000 *func_001262E0(int); // 0x001262E0
-int func_00126310(int);            // 0x00126310
-int func_00126340(int);            // 0x00126340
-int func_001263A0(int);            // 0x001263A0
+UnkObj196000 *FindResourceOfType3_1262E0(int); // 0x001262E0
+int FindResourceOfType10_126310(int);            // 0x00126310
+int FindResourceOfType16_126340(int);            // 0x00126340
+int FindResourceOfType11_1263A0(int);            // 0x001263A0
 AnimPlayer1B8 *func_001B81F8(int, int, f32); // 0x001B81F8
 extern "C" int func_001BA658__Fi(int, AnimPlayer1B8 *); // 0x001BA658
 void *MemAllocAligned1BD558(int, int);     // 0x001BD558
@@ -276,15 +276,15 @@ AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
         obj->mField38 = 1;
         arg0->ResolveEntries11AC98();
         obj->mDef00 = arg0;
-        int f34 = func_001263A0(arg0->mField44);
+        int f34 = FindResourceOfType11_1263A0(arg0->mField44);
         obj->mField34 = f34;
         obj->mAnim50 = func_001B81F8(f34, obj->mDef00->mSub7C->mField08, arg0->mField78);
 
         for (u32 i = 0; i < 3; i++)
         {
-            obj->mModels04[i] = func_001262E0(arg0->mModelIds20[i]);
-            obj->mArr10[i] = func_00126310(arg0->mArr2C[i]);
-            obj->mArr28[i] = func_00126340(arg0->mArr38[i]);
+            obj->mModels04[i] = FindResourceOfType3_1262E0(arg0->mModelIds20[i]);
+            obj->mArr10[i] = FindResourceOfType10_126310(arg0->mArr2C[i]);
+            obj->mArr28[i] = FindResourceOfType16_126340(arg0->mArr38[i]);
             if ((obj->mModels04[i] == 0 || obj->mArr10[i] == 0) && i != 0)
             {
                 obj->mModels04[i] = obj->mModels04[i - 1];
@@ -464,7 +464,7 @@ void func_0011A6E0(char *arg0, UnkObj198D20 *arg1, int arg2)
     }
 }
 
-extern "C" f32 func_001AF368__FPUcPUsii(int, void *, void *, Vec3f *);
+extern "C" f32 EvalCurve1AF368__FPUcPUsii(int, void *, void *, Vec3f *);
 
 #ifdef NON_MATCHING
 void func_00118E40(void *arg0Void, int arg1)
@@ -474,7 +474,7 @@ void func_00118E40(void *arg0Void, int arg1)
     if (a0 != 0)
     {
         Vec3f sp0;
-        func_001AF368__FPUcPUsii(a0, arg0 + 0x4E, arg0 + 0x50, &sp0);
+        EvalCurve1AF368__FPUcPUsii(a0, arg0 + 0x4E, arg0 + 0x50, &sp0);
         *(Vec3f *)(*(char **)(arg0 + 0x18) + 4) = sp0;
     }
     else
@@ -530,12 +530,12 @@ void func_00118B50(char *arg0)
     if (tracks[*(u8 *)(arg0 + 0x48)].first != 0)
     {
         *(int *)(arg0 + 0x50) = *(int *)(*(char **)(arg0 + 0x44) + 0x10);
-        func_001AF368__FPUcPUsii(tracks[*(u8 *)(arg0 + 0x48)].first, arg0 + 0x4C, arg0 + 0x50, &pos);
+        EvalCurve1AF368__FPUcPUsii(tracks[*(u8 *)(arg0 + 0x48)].first, arg0 + 0x4C, arg0 + 0x50, &pos);
     }
     else if (tracks[*(u8 *)(arg0 + 0x48)].second != 0)
     {
         *(int *)(arg0 + 0x50) = *(int *)(*(char **)(arg0 + 0x44) + 0x10);
-        func_001AF368__FPUcPUsii(tracks[*(u8 *)(arg0 + 0x48)].second, arg0 + 0x4E, arg0 + 0x50, &pos);
+        EvalCurve1AF368__FPUcPUsii(tracks[*(u8 *)(arg0 + 0x48)].second, arg0 + 0x4E, arg0 + 0x50, &pos);
     }
     VuVec v;
     VuVec zero;

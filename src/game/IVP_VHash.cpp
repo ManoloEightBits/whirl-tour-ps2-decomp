@@ -68,11 +68,11 @@ void IVP_VHash::ClearUsedBits20D9A0()
     }
 }
 
-void *func_0020A080(int, int); // 0x0020A080
+void *AllocZeroed20A080(int, int); // 0x0020A080
 
 static inline void *AllocTableBuf20D7F0(int size)
 {
-    return func_0020A080(size, 8);
+    return AllocZeroed20A080(size, 8);
 }
 
 void IVP_VHash::AllocTable20D7F0(int size)
@@ -144,7 +144,7 @@ VHashStore20DD48 *func_0020DD48(VHashStore20DD48 *arg0, int size)
         arg0->mCount08 = 0;
         arg0->mField10 = 0;
         arg0->mMask04 = size - 1;
-        arg0->mElems0C = (VHashElem20DD48 *)func_0020A080(size, 0xC);
+        arg0->mElems0C = (VHashElem20DD48 *)AllocZeroed20A080(size, 0xC);
     } while (0);
     return arg0;
 }

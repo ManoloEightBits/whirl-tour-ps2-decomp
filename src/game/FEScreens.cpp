@@ -33,9 +33,9 @@ int func_001586D0(void *);
 int func_00158790(void *, int, int, int, int);
 int func_00158860(void *);
 int func_001433F8(void *);
-void func_00143170(void *, int);
+void StopStream143170(void *, int);
 void *func_00143100(const char *, int);
-void func_001432A0(void *, f32);
+void SetStreamVolume1432A0(void *, f32);
 void func_00143270(void *);
 void func_0011A820(void *);
 int func_0011A470(void *);
@@ -60,8 +60,8 @@ extern "C" void SetField1C__12UnkObj130AC0i(void *, int);
 int func_00158710(void *, FELoadSlot *, int);
 extern "C" int func_00158810__FP12UnkObj158860i(void *, int);
 extern int data_00262788;
-void *func_001262E0(int);
-void *func_00126280(int id);
+void *FindResourceOfType3_1262E0(int);
+void *FindResourceOfType0_126280(int id);
 void DrawAnimModel119560(void *actor, int, int);
 void func_00191F80(void *cam, Mat4x4f *view, Mat4x4f *m);
 void func_00191FD0(void *cam, Mat4x4f *proj);
@@ -269,7 +269,7 @@ FEPlaylistScreen::~FEPlaylistScreen()
 {
     Release198F38(mText184);
     if (mStream194 != 0)
-        func_00143170(mStream194, 4);
+        StopStream143170(mStream194, 4);
     if (mEnabled170 != 0)
         delete[] mEnabled170;
     if (mTracks174 != 0)
@@ -300,7 +300,7 @@ void FEPlaylistScreen::VirtSlot2(f32 dt)
     }
     if (mStream194 != 0 && func_001433F8(mStream194))
     {
-        func_00143170(mStream194, 4);
+        StopStream143170(mStream194, 4);
         mStream194 = 0;
         mPlayingIdx188 = -1;
     }
@@ -337,7 +337,7 @@ void FEPlaylistScreen::VirtSlot2(f32 dt)
     {
         if (mStream194 != 0)
         {
-            func_00143170(mStream194, 4);
+            StopStream143170(mStream194, 4);
             mStream194 = 0;
         }
         if (mPlayingIdx188 != mSelected168 &&
@@ -495,8 +495,8 @@ FEChooseScreen::FEChooseScreen(FEOwner *owner)
         {
             if ((u32)def->mCount184 >= 2)
             {
-                mPairs190[i].mModel00 = func_001262E0(def->mField18C);
-                mPairs190[i].mModel04 = func_001262E0(mDefs1E0[i]->mField194);
+                mPairs190[i].mModel00 = FindResourceOfType3_1262E0(def->mField18C);
+                mPairs190[i].mModel04 = FindResourceOfType3_1262E0(mDefs1E0[i]->mField194);
                 if (mPairs190[i].mModel00 != 0 && mPairs190[i].mModel04 != 0)
                 {
                     *(u32 *)mPairs190[i].mModel00 |= 0x40;
@@ -567,14 +567,14 @@ void FEChooseScreen::VirtSlot3()
         glRotatef(-70.0f, 0.0f, 1.0f, 0.0f);
         if (mPairs190[i].mModel00 != 0)
         {
-            void *tex = func_00126280(mDefs1E0[i]->mTexIds1DC[gGameCtx262250->mArr2E4[i]]);
+            void *tex = FindResourceOfType0_126280(mDefs1E0[i]->mTexIds1DC[gGameCtx262250->mArr2E4[i]]);
             if (tex != 0)
                 func_00196430(mPairs190[i].mModel00, tex);
             DrawModel196110(mPairs190[i].mModel00);
         }
         if (mPairs190[i].mModel04 != 0)
         {
-            void *tex = func_00126280(mDefs1E0[i]->mTexIds1DC[gGameCtx262250->mArr2E4[i]]);
+            void *tex = FindResourceOfType0_126280(mDefs1E0[i]->mTexIds1DC[gGameCtx262250->mArr2E4[i]]);
             glTranslatef(0.0f, 0.46f, 0.3f);
             if (tex != 0)
                 func_00196430(mPairs190[i].mModel04, tex);
@@ -652,7 +652,7 @@ FEMovScreen::FEMovScreen(FEOwner *owner, int a2, int a3, int a4)
         mCredits190 = func_00192130(0x19, 0x94, gMovCreditData282F68, FindFont1264A8("font_body"), 100.0f);
         mField170 = 10;
         mStream194 = func_00143100("BGM:pean_hip", 4);
-        func_001432A0(mStream194, 1.0f);
+        SetStreamVolume1432A0(mStream194, 1.0f);
         mSub198 = (FEMovSub198 *)CreateObjStat113FA0();
     }
 }
@@ -716,7 +716,7 @@ FEMovScreen::~FEMovScreen()
     if (mStream194 != 0)
     {
         func_00143270(mStream194);
-        func_00143170(mStream194, 4);
+        StopStream143170(mStream194, 4);
     }
 }
 
@@ -1128,9 +1128,9 @@ void FEMenu::Init()
         mItems08[i].mTextWidth114 = 100.0f;
         if (i < mOwner00->mCount44)
         {
-            mItems08[i].mModel104 = func_001262E0(mOwner00->mEntries48[i].mField00);
-            mItems08[i].mModel108 = func_001262E0(mOwner00->mEntries48[i].mField04);
-            mItems08[i].mModel10C = func_001262E0(mOwner00->mEntries48[i].mField08);
+            mItems08[i].mModel104 = FindResourceOfType3_1262E0(mOwner00->mEntries48[i].mField00);
+            mItems08[i].mModel108 = FindResourceOfType3_1262E0(mOwner00->mEntries48[i].mField04);
+            mItems08[i].mModel10C = FindResourceOfType3_1262E0(mOwner00->mEntries48[i].mField08);
             UnkRes126250 *res = func_00126250(mOwner00->mEntries48[i].mField0C);
             if (res != 0)
                 mItems08[i].mSub110 = new FESub08(mOwner00->mEntries48[i].mField0C, &res->mVec18, &res->mVec24);
@@ -1827,14 +1827,14 @@ void FEScooterScreen::VirtSlot3()
         glRotatef(-mSpin1BC * angle, 0.0f, 1.0f, 0.0f);
         if (mPairs1E8[sel].mModel00 != 0)
         {
-            void *tex = func_00126280(mDefs1C0[sel]->mTexIds1DC[mArr238[i]]);
+            void *tex = FindResourceOfType0_126280(mDefs1C0[sel]->mTexIds1DC[mArr238[i]]);
             if (tex != 0)
                 func_00196430(mPairs1E8[sel].mModel00, tex);
             DrawModel196110(mPairs1E8[sel].mModel00);
         }
         if (mPairs1E8[sel].mModel04 != 0)
         {
-            void *tex = func_00126280(mDefs1C0[sel]->mTexIds1DC[mArr238[i]]);
+            void *tex = FindResourceOfType0_126280(mDefs1C0[sel]->mTexIds1DC[mArr238[i]]);
             glTranslatef(0.0f, 0.46f, 0.3f);
             if (tex != 0)
                 func_00196430(mPairs1E8[sel].mModel04, tex);

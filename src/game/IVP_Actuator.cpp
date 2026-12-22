@@ -13,7 +13,7 @@ extern char data_002AD860[]; // vtable of IVP_Actuator_Spring
 extern char data_002AB9D8[]; // vtable of IVP_Controller (the base of the whole chain)
 
 void ActionFree20A0E8(void *);                    // 0x0020A0E8
-void func_002030D8(void *, void *);            // 0x002030D8: removes a listener from an active value
+void RemoveListenerAndRelease2030D8(void *, void *);            // 0x002030D8: removes a listener from an active value
 void func_00217D90(void *);                    // 0x00217D90
 void func_00218048(int, int);                  // 0x00218048
 
@@ -98,10 +98,10 @@ void IVP_Actuator_Torque_Active::Dtor21B1D0(int flags)
     a->mVptrD0 = data_002AD2C8;
     a->mVptr00 = data_002AD2E0;
     if (k != 0)
-        func_002030D8(k, &a->mVptrD0);
+        RemoveListenerAndRelease2030D8(k, &a->mVptrD0);
     k = a->mKeyE4;
     if (k != 0)
-        func_002030D8(k, &a->mVptrD0);
+        RemoveListenerAndRelease2030D8(k, &a->mVptrD0);
     Dtor218C68(flags);
 }
 
@@ -112,13 +112,13 @@ void IVP_Actuator_Rot_Mot_Active::Dtor21AF80(int flags)
     a->mVptrD0 = data_002AD380;
     a->mVptr00 = data_002AD398;
     if (k != 0)
-        func_002030D8(k, &a->mVptrD0);
+        RemoveListenerAndRelease2030D8(k, &a->mVptrD0);
     k = a->mKeyE4;
     if (k != 0)
-        func_002030D8(k, &a->mVptrD0);
+        RemoveListenerAndRelease2030D8(k, &a->mVptrD0);
     k = a->mKeyE8;
     if (k != 0)
-        func_002030D8(k, &a->mVptrD0);
+        RemoveListenerAndRelease2030D8(k, &a->mVptrD0);
     Dtor218820(flags);
 }
 
@@ -373,22 +373,22 @@ void IVP_Actuator_Extra_Dtor_00218430(IVP_Actuator_Two_Point *arg0, int arg1)
     void *p;
     p = *(void **)((char *)arg0 + 0xC0);
     if (p != 0)
-        func_002030D8(p, (char *)arg0 + 0xA0);
+        RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     p = *(void **)((char *)arg0 + 0xC4);
     if (p != 0)
-        func_002030D8(p, (char *)arg0 + 0xA0);
+        RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     p = *(void **)((char *)arg0 + 0xC8);
     if (p != 0)
-        func_002030D8(p, (char *)arg0 + 0xA0);
+        RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     p = *(void **)((char *)arg0 + 0xCC);
     if (p != 0)
-        func_002030D8(p, (char *)arg0 + 0xA0);
+        RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     p = *(void **)((char *)arg0 + 0xD0);
     if (p != 0)
-        func_002030D8(p, (char *)arg0 + 0xA0);
+        RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     p = *(void **)((char *)arg0 + 0xB8);
     if (p != 0)
-        func_002030D8(p, (char *)arg0 + 0xA0);
+        RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     VptrAt(arg0, 0) = data_002AD540;
     do { func_001F9FE8(arg0, 1); } while (0);
     ((AnchorArr2 *)arg0->mPad10)->~AnchorArr2();

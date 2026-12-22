@@ -507,12 +507,12 @@ void func_0011EE30(char *arg0, const f32 *arg1)
 extern "C" void PhysicsClear1F34B0__FPvi(int, int);
 extern "C" void func_00117B30(int, int, void *, void *);
 extern "C" void func_001F3570__FP12UnkObj1F37A0(int);
-extern "C" void func_001F3F30__FiPvT1(int, void *, void *);
+extern "C" void GetObjectTransformNow1F3F30__FiPvT1(int, void *, void *);
 
 void func_0011F5C0(char *arg0)
 {
     VuVec pos, rot;
-    func_001F3F30__FiPvT1(*(int *)(arg0 + 0x74), &rot, &pos);
+    GetObjectTransformNow1F3F30__FiPvT1(*(int *)(arg0 + 0x74), &rot, &pos);
     VuSetZero(&rot);
     func_00117B30(*(int *)(arg0 + 0x78), *(int *)(arg0 + 0x70), &rot, &pos);
     func_001F45C0__FiP5Vec4fP5Vec3fi(GetPhysics70__9ObjCamera(arg0), &rot, &pos, 0);

@@ -70,7 +70,7 @@ void IP_PosCtrl::Slot5(void *, void *)
 {
     Vec4f a;
     Vec4f b;
-    func_001F3F30(mObj04, &a, &b); // results unused
+    GetObjectTransformNow1F3F30(mObj04, &a, &b); // results unused
     Vec3f *pos = &mPos0C;
     f32 x = pos->x;
     mCore08->field_0xB0.x = x;
@@ -261,7 +261,7 @@ IP_RotCtrl::IP_RotCtrl(UnkCtrlObj *obj, f32 val)
     mObj04 = obj;
     Vec4f a;
     Vec4f b;
-    func_001F3F30(obj, &a, &b);
+    GetObjectTransformNow1F3F30(obj, &a, &b);
     do
     {
         mQuat10.x = a.x;

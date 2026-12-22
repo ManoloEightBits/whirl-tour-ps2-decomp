@@ -9,7 +9,7 @@ extern "C" void __builtin_delete(void *);
 int ActionMalloc20A060(int size);       // 0x0020A060
 void ActionFree20A0E8(void *ptr);     // 0x0020A0E8
 void ByteSwap32_209FD8(int *ptr);      // 0x00209FD8
-void func_0020D160(int, int, int); // 0x0020D160
+void HashInsert20D160(int, int, int); // 0x0020D160
 void func_0020D328(int, int, int); // 0x0020D328
 void func_0020DB00(int, int, int); // 0x0020DB00
 void func_001FA0D0(int, void *);   // 0x001FA0D0
@@ -77,7 +77,7 @@ struct UnkObj1FDA70
 };
 
 UnkCache1FDA70 *func_001FDD40(int, UnkObj1FDA70 *);          // 0x001FDD40
-void func_001FD848(UnkCache1FDA70 *, UnkCache1FDA70 *);      // 0x001FD848
+void UpdatePositionCache1FD848(UnkCache1FDA70 *, UnkCache1FDA70 *);      // 0x001FD848
 void func_001FDF58(UnkCache1FDA70 *, int, void *);           // 0x001FDF58
 
 #endif
