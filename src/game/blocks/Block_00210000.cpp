@@ -1600,3 +1600,164 @@ EdgePair212C00::EdgePair212C00(u16 *a, u16 *b, Side212C00 *sa, Side212C00 *sb)
     dirB->z = z;
     VecCross208410(&mCross, dirA, dirB);
 }
+
+int func_00212FB0(EdgePair212C00 *arg0, f32 *arg1);
+f32 func_00212ED8(EdgePair212C00 *arg0);
+
+// Takes a point of one shape into the space of another one.
+static inline void Point2139D8(const u16 *e, const Side212C00 *from, const Side212C00 *to, VuVec *d)
+{
+    VuVec world;
+    const VuVec *p = (const VuVec *)from->mPoints + *e;
+    VuDotRowsAdd(from->mCore + 0x20, p, &world);
+    VuRowsMulPoint(to->mCore + 0x20, &world, d);
+}
+
+// Squared distance between two edges of two shapes.
+f32 func_002139D8(u16 *arg0, u16 *arg1, Side212C00 *arg2, Side212C00 *arg3)
+{
+    EdgePair212C00 pair(arg0, arg1, arg2, arg3);
+    f32 side[4];
+    func_00212FB0(&pair, side);
+    if ((((int *)side)[2] | ((int *)side)[3]) >= 0)
+    {
+        if (side[0] <= 0.0f)
+            return func_002137E8(&pair.mAt[0].x, (int *)arg3->field_0x4, arg1);
+        if (side[1] <= 0.0f)
+            return func_002137E8(&pair.mAt[1].x, (int *)arg3->field_0x4, arg1);
+        return func_00212ED8(&pair);
+    }
+    u32 out = (u32)(((int *)side)[0] | ((int *)side)[1]) >> 31;
+    if (out == 0)
+    {
+        if (side[2] <= 0.0f)
+        {
+            VuVec p;
+            Point2139D8(arg1, arg3, arg2, &p);
+            return func_002137E8(&p.x, (int *)arg2->field_0x4, arg0);
+        }
+        if (side[3] <= 0.0f)
+        {
+            VuVec p;
+            Point2139D8(Next2137E8(arg1), arg3, arg2, &p);
+            return func_002137E8(&p.x, (int *)arg2->field_0x4, arg0);
+        }
+        *(int *)out = 0;
+    }
+    u16 *a[2];
+    u16 *b[2];
+    a[0] = arg0;
+    a[1] = Next2137E8(arg0);
+    b[0] = arg1;
+    b[1] = Next2137E8(arg1);
+    f32 best = 1e20f;
+    for (int i = 0; i < 2; i++)
+    {
+        VuVec p;
+        Point2139D8(b[i], arg3, arg2, &p);
+        f32 dist = func_002137E8(&p.x, (int *)arg2->field_0x4, arg0);
+        if (dist < best)
+            best = dist;
+        dist = func_002137E8(&pair.mAt[i].x, (int *)arg3->field_0x4, arg1);
+        if (dist < best)
+            best = dist;
+    }
+    return best;
+}
+
+extern "C" void func_00208120(void *, const void *, const void *, f32);
+extern "C" f32 func_002142E8__FPcT0PCf(int *, u16 *, const void *);
+
+struct Steps212FB0 { f32 k[13]; };
+extern "C" const Steps212FB0 data_002AD000;
+
+static inline f32 Dot212FB0(const VuVec *a, const f32 *b)
+{
+    return a->x * b[0] + a->y * b[1] + a->z * b[2];
+}
+
+static inline void Point212FB0(const f32 *p, const Side212C00 *from, const Side212C00 *to, VuVec *d)
+{
+    VuVec world, at, copy;
+    VuCopy(&copy, p);
+    VuCopy(&at, &copy);
+    VuDotRowsAdd(from->mCore + 0x20, &at, &world);
+    VuRowsMulPoint(to->mCore + 0x20, &world, d);
+}
+
+// Finds where the nearest points of two edges are along them: two numbers for each edge, negative past an end. Returns 1 when
+// they come from the common perpendicular and 0 when the edges are parallel and the best of some steps is taken.
+int func_00212FB0(EdgePair212C00 *arg0, f32 *arg1)
+{
+    const VuVec *cross = &arg0->mCross;
+    if (cross->x * cross->x + cross->y * cross->y + cross->z * cross->z > 1e-6f)
+    {
+        VuVec a, b;
+        VecCross208410(&a, &arg0->mDirA, cross);
+        VecCross208410(&b, &arg0->mDirB, cross);
+        f32 len;
+        {
+            f32 from = Dot212FB0(&a, arg0->mFrom);
+            f32 to = Dot212FB0(&a, arg0->mTo);
+            f32 at = Dot212FB0(&a, &arg0->mAt[0].x);
+            len = from - to;
+            arg1[2] = (from - at) * len;
+            arg1[3] = (at - to) * len;
+        }
+        {
+            f32 from = Dot212FB0(&b, &arg0->mAt[0].x);
+            f32 to = Dot212FB0(&b, &arg0->mAt[1].x);
+            f32 at = Dot212FB0(&b, arg0->mFrom);
+            len = from - to;
+            arg1[0] = (from - at) * len;
+            arg1[1] = (at - to) * len;
+        }
+        return 1;
+    }
+    f32 best = 1e20f;
+    Steps212FB0 steps = data_002AD000;
+    {
+        int *mesh = (int *)arg0->mSideB->field_0x4;
+        for (int i = 0; i < 11; i++)
+        {
+            VuVec p;
+            f32 f = steps.k[i];
+            func_00208120(&p, &arg0->mAt[0], &arg0->mAt[1], f);
+            f32 dist = func_002142E8__FPcT0PCf(mesh, arg0->mEdgeB, &p);
+            if (dist < best)
+            {
+                f32 side[2];
+                best = dist;
+                arg1[0] = f;
+                arg1[1] = 1.0f - f;
+                func_00212988(mesh, arg0->mEdgeB, &p.x, side);
+                arg1[2] = side[0];
+                arg1[3] = side[1];
+            }
+        }
+    }
+    {
+        VuVec ends[2];
+        Point212FB0(arg0->mFrom, arg0->mSideB, arg0->mSideA, &ends[0]);
+        Point212FB0(arg0->mTo, arg0->mSideB, arg0->mSideA, &ends[1]);
+        int *mesh = (int *)arg0->mSideA->field_0x4;
+        for (int i = 0; i < 9; i++)
+        {
+            VuVec p;
+            f32 f = steps.k[i];
+            func_00208120(&p, &ends[0], &ends[1], f);
+            f32 dist = func_002142E8__FPcT0PCf(mesh, arg0->mEdgeA, &p);
+            if (dist < best)
+            {
+                f32 side[2];
+                best = dist;
+                arg1[2] = f;
+                arg1[3] = 1.0f - f;
+                func_00212988(mesh, arg0->mEdgeA, &p.x, side);
+                arg1[0] = side[0];
+                arg1[1] = side[1];
+            }
+        }
+    }
+    return 0;
+}

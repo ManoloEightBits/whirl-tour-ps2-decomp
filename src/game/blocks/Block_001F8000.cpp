@@ -859,7 +859,7 @@ void SetVec1FA590(char *arg0, const void *v)
 
 #include "common/vu0.h"
 
-extern "C" int func_001FA958(char *, int, int, char *, char *, f32);
+extern "C" void func_001FA958(char *, const f32 *, char *, f32 *, f32 *, f32);
 
 void func_001FB3E8(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
 {
@@ -877,9 +877,9 @@ void func_001FB3E8(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
         *(int *)(arg0 + 0x110) = 0;
     }
     if (arg1 != 0)
-        func_001FA958(arg0, arg3, arg1, arg0 + 0x10, arg0 + 0x80, 1.0f);
+        func_001FA958(arg0, (const f32 *)arg3, (char *)arg1, (f32 *)(arg0 + 0x10), (f32 *)(arg0 + 0x80), 1.0f);
     if (arg2 != 0)
-        func_001FA958(arg0, arg3, arg2, arg0 + 0x40, arg0 + 0xB0, -1.0f);
+        func_001FA958(arg0, (const f32 *)arg3, (char *)arg2, (f32 *)(arg0 + 0x40), (f32 *)(arg0 + 0xB0), -1.0f);
 }
 
 void func_001D8E40(int, f32);
@@ -1068,3 +1068,183 @@ void func_001FADF0(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 arg4)
         *(f32 *)(arg0 + 0x118) += Dot1FADF0(spin, v) * arg4;
     }
 }
+
+static inline f32 Dot4x1FA958(const f32 *a, const f32 *b)
+{
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+}
+
+// Adds what one core brings to the equations of up to three directions at a point: the matrix and the speeds.
+extern "C" void func_001FA958(char *arg0, const f32 *arg1, char *arg2, f32 *arg3, f32 *arg4, f32 arg5)
+{
+    char *world = arg2 + 0x100;
+    char *m = world;
+    f32 *inv = (f32 *)(arg2 + 0x40);
+    *(char **)(arg0 + 0x70) = m;
+    f32 *centre = (f32 *)(arg2 + 0x130);
+    VuVec arm, turn;
+    arm.x = arg1[0] - centre[0];
+    arm.y = arg1[1] - centre[1];
+    arm.z = arg1[2] - centre[2];
+    VuCross(&turn, &arm, *(char **)arg0);
+    VuRowsMulVec(m, &turn, arg3);
+    f32 *spin = (f32 *)(arg2 + 0xA0);
+    f32 *vel = (f32 *)(arg2 + 0xB0);
+    arg3[3] = 1.0f;
+    Times1FADF0(arg4, arg3, inv);
+    *(f32 *)(arg0 + 0xE0) += Dot4x1FA958(arg4, arg3);
+    *(f32 *)(arg0 + 0x110) += (Dot1FADF0(spin, arg3) + Dot1FADF0(vel, *(f32 **)arg0)) * arg5;
+    if (*(char **)(arg0 + 4) != 0)
+    {
+        VuCross(&turn, &arm, *(char **)(arg0 + 4));
+        f32 *v = arg3 + 4;
+        VuRowsMulVec(m, &turn, v);
+        arg3[7] = 1.0f;
+        f32 *w = arg4 + 4;
+        Times1FADF0(w, v, inv);
+        *(f32 *)(arg0 + 0xF4) += Dot4x1FA958(w, v);
+        *(f32 *)(arg0 + 0xE4) += Dot1FADF0(w, arg3);
+        *(f32 *)(arg0 + 0x114) += (Dot1FADF0(spin, v) + Dot1FADF0(vel, *(f32 **)(arg0 + 4))) * arg5;
+        if (*(char **)(arg0 + 8) != 0)
+        {
+            VuCross(&turn, &arm, *(char **)(arg0 + 8));
+            f32 *v2 = arg3 + 8;
+            VuRowsMulVec(m, &turn, v2);
+            arg3[11] = 1.0f;
+            f32 *w2 = arg4 + 8;
+            Times1FADF0(w2, v2, inv);
+            *(f32 *)(arg0 + 0x108) += Dot4x1FA958(w2, v2);
+            *(f32 *)(arg0 + 0xE8) += Dot1FADF0(w2, arg3);
+            *(f32 *)(arg0 + 0xF8) += Dot1FADF0(w2, v);
+            *(f32 *)(arg0 + 0x118) += (Dot1FADF0(spin, v2) + Dot1FADF0(vel, *(f32 **)(arg0 + 8))) * arg5;
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// 0x001F9260: 293 instructions against 295; aligned, 18 differ (`i--` before the call in two loops, $v0/$v1 of the bits of a
+// float, a few `nop`). Tried: do-while(0) around the calls, other loop forms and returns of the inline functions.
+extern "C" f32 RandomFloat20B3D8__Fv();
+extern "C" void func_001F3AA8__FPc(void *);
+extern "C" void func_001F8E98(char *);
+extern "C" void func_001F9100(char *, char *);
+extern "C" void func_0020A250__FP12UnkObj209EB8(void *);
+
+struct Time1F9260 { f32 base, frac; };
+
+struct List1F9260
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    int len() { return mCount02; }
+    void *at(int i) { return mData04[i]; }
+    void add(void *p)
+    {
+        if (mCount02 >= mCap00)
+            func_0020D0B0(this);
+        mData04[mCount02] = p;
+        mCount02++;
+    }
+};
+
+struct Core1F9260
+{
+    char pad00[0x5C];
+    List1F9260 mObjects5C;
+};
+
+struct Unit1F9260
+{
+    u32 mFlags00;
+    char pad04[8];
+    List1F9260 mCores0C;
+    char pad14[8];
+    List1F9260 mControllers1C;
+};
+
+struct Vt1F9260 { short delta; short pad; void (*fn)(void *, void *, void *); };
+
+// Moves a core to the time given; returns a number that is negative when it is faster than 1.
+static inline int Step1F9260(char *core, const Time1F9260 *now)
+{
+    f32 dt = now->base - *(f32 *)(core + 0x74) + now->frac - *(f32 *)(core + 0x78);
+    func_0020B428__FPCfPf(core + 0xF0, core + 0x100);
+    VuAddScaled(core + 0x130, core + 0xC0, core + 0xD0, dt);
+    func_001D9708((int)core);
+    f32 *v = (f32 *)(core + 0xB0);
+    union { f32 f; int i; } left;
+    left.f = 1.0f - (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    *(s8 *)(core + 0x71) = 0;
+    *(s16 *)(core + 0x72) = 0;
+    return left.i;
+}
+
+// Counts down to the next check of the world; returns 1 when it is due, and picks a random number of steps until the next.
+static inline int Due1F9260(char *arg1)
+{
+    char *env = *(char **)(arg1 + 8);
+    (*(u16 *)(env + 0x124))--;
+    while (*(s16 *)(env + 0x124) == 0)
+    {
+        *(s16 *)(env + 0x124) = (int)(RandomFloat20B3D8__Fv() * 5.0f) + 0xF;
+        return 1;
+    }
+    return 0;
+}
+
+// Advances a group of cores that move together by one step, runs its controllers and adds its cores to the list arg2.
+extern "C" void func_001F9260(void *arg0, void *arg1, int arg2)
+{
+    Unit1F9260 *unit = (Unit1F9260 *)arg0;
+    char *event = (char *)arg1;
+    *(Unit1F9260 **)(event + 0xC) = unit;
+    (*(u16 *)(*(char **)(*(char **)(event + 8) + 0xA4) + 0x10))++;
+    int count = unit->mControllers1C.len();
+    Time1F9260 now = *(Time1F9260 *)(*(char **)(event + 8) + 0x104);
+    int fast = 0;
+    for (int i = unit->mCores0C.len() - 1; i > 0; i--)
+        fast |= Step1F9260((char *)unit->mCores0C.at(i), &now);
+    fast |= Step1F9260((char *)unit->mCores0C.at(0), &now);
+    int due;
+    if (fast < 0)
+    {
+        unit->mFlags00 = (int)(*(int *)&unit->mFlags00 & ~0xC00) | 0x400;
+        due = Due1F9260(event);
+    }
+    else
+    {
+        unit->mFlags00 = (*(int *)&unit->mFlags00 & ~0x3000) | ((unit->mFlags00 << 2) & 0x3000);
+        if ((unit->mFlags00 >> 12) & 3)
+        {
+            for (int i = unit->mCores0C.len() - 1; i >= 0; i--)
+                func_001D9AD8(unit->mCores0C.at(i));
+        }
+        *(int *)&unit->mFlags00 &= ~0xC00;
+        due = Due1F9260(event);
+    }
+    for (int i = count - 1; i >= 0; i--)
+    {
+        char **entry = (char **)unit->mControllers1C.at(i);
+        char *object = *entry;
+        Vt1F9260 *vt = *(Vt1F9260 **)object;
+        vt[5].fn(object + vt[5].delta, event, entry + 1);
+    }
+    for (int i = unit->mCores0C.len() - 1; i >= 0; i--)
+        ((List1F9260 *)arg2)->add(unit->mCores0C.at(i));
+    if (due == 1)
+        func_001F9100((char *)unit, *(char **)(event + 8));
+    for (int i = unit->mCores0C.len() - 1; i >= 0; i--)
+    {
+        Core1F9260 *core = (Core1F9260 *)unit->mCores0C.at(i);
+        for (int j = core->mObjects5C.len() - 1; j >= 0; j--)
+            func_001F3AA8__FPc(core->mObjects5C.at(j));
+    }
+    if ((unit->mFlags00 >> 8) & 3)
+        func_001F8E98((char *)unit);
+    char *memory = *(char **)(*(char **)(event + 8) + 0xA4);
+    (*(u16 *)(memory + 0x10))--;
+    func_0020A250__FP12UnkObj209EB8(memory);
+}
+#endif

@@ -1261,3 +1261,168 @@ void func_001F42B8(char *arg0, const Time1F4148 *arg1, void *arg2, void *arg3)
     if (*(void **)(arg0 + 0x2C) != 0)
         VuQuatMul(arg2, arg2, *(void **)(arg0 + 0x2C));
 }
+
+extern "C" void *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" void func_001FD848__FPc(void *, void *);
+extern "C" void func_001D8690__FPcPCfPf(void *, const void *, void *);
+extern "C" f32 Length208178__8PhysVec3(const void *);
+extern "C" char *strncpy(char *, const char *, unsigned int);
+extern "C" void func_001D9968__FPci(void *, void *);
+extern "C" void func_001D6C90(void *);
+extern "C" void func_001F2768(void *, int);
+extern "C" void *func_001D7950(void *, void *, void *, void *, int, int);
+extern "C" void func_001F2820__FP9Obj1F2820PcT1(void *, void *, void *);
+extern "C" void func_001F7668__FP12UnkObj1F7668(void *);
+extern "C" void func_001F3570__FP12UnkObj1F37A0(void *);
+extern "C" void func_00223670(void *, void *, void *);
+extern "C" void func_002243F0(void *, void *);
+extern "C" void func_001F3B48__FPc(void *);
+extern "C" void func_001F3708__FPv(void *);
+
+struct Quad1F4B80 { f32 x, y, z, w; } __attribute__((aligned(16)));
+
+// Brings the position cache of an object up to date and returns it.
+static inline char *GetCache1F4B80(char *o)
+{
+    if (*(void **)(o + 0x40) == 0)
+        *(void **)(o + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
+    if (*(u8 *)(o + 0x78) < 8)
+    {
+        if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
+            func_001FD848__FPc(*(void **)(o + 0x40), *(void **)(o + 0x40));
+    }
+    return *(char **)(o + 0x40);
+}
+
+// A time step with its inverse (the constructor out of line is func_001F6F58).
+struct Step1F4B80
+{
+    f32 mDt00;
+    f32 mInv04;
+    void *mEnv08;
+
+    Step1F4B80(void *env, f32 dt)
+    {
+        mEnv08 = env;
+        mDt00 = dt;
+        if (dt > 1e-10f)
+            mInv04 = 1.0f / dt;
+        else
+            mInv04 = 1e10f;
+    }
+};
+
+// A list with room for 128 pointers inside it.
+struct List1F4B80
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mElems04;
+    void *mInline08[0x80];
+
+    List1F4B80()
+    {
+        mElems04 = mInline08;
+        mCap00 = 0x80;
+        mCount02 = 0;
+    }
+    ~List1F4B80()
+    {
+        if (mElems04 != mInline08)
+        {
+            if (mElems04 != 0)
+                ActionFree20A0E8(mElems04);
+            mElems04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct Hull1F4B80
+{
+    char pad00[8];
+    int mField08;
+    int mField0C;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+
+    void Advance(f32 by)
+    {
+        f32 t = mField18 + by;
+        mField0C = 0;
+        mField08 = 0;
+        mField10 = mField18 = t;
+    }
+};
+
+
+
+
+inline f32 Between1F4B80(const Time1F4148 *now, const Time1F4148 *then)
+{
+    Time1F4148 a = *now;
+    Time1F4148 b = *then;
+    f32 aFrac = a.frac;
+    f32 bFrac = b.frac;
+    bFrac = a.base - b.base + aFrac - bFrac;
+    return bFrac;
+}
+
+// Gives an object a new core of its own, built from the template arg1, with the place and speed of the one it leaves.
+void func_001F4B80(int objInt, void *arg1Ptr)
+{
+    char *arg0 = (char *)objInt;
+    char *arg1 = (char *)arg1Ptr;
+    func_001F2768(arg0, 1);
+    char *env = *(char **)(arg0 + 0x14);
+    char *core = *(char **)(arg0 + 0x9C);
+    char *cache = GetCache1F4B80(arg0);
+    Quad1F4B80 quat = *(Quad1F4B80 *)(cache + 0x10);
+    VuVec pos;
+    VuCopy(&pos, cache + 0x50);
+    VuVec speed;
+    func_001D8690__FPcPCfPf(core, &pos, &speed);
+    VuVec spin;
+    VuCopy(&spin, core + 0xA0);
+    f32 len = Length208178__8PhysVec3(arg0 + 0x30);
+    char *name = arg1 + 4;
+    if (*(signed char *)name != 0)
+        strncpy(arg0 + 0x88, name, 8);
+    int count = *(u16 *)(core + 0x5E);
+    func_001D9968__FPci(core, arg0);
+    core = count > 1 ? core : 0;
+    if (core != 0)
+        func_001D6C90(core);
+    *(u8 *)(arg0 + 0x78) = 8;
+    void *made = func_001D7950(__builtin_new(0x1D0), arg0, &quat, &pos, 0, *(int *)(arg1 + 0x10));
+    *(void **)(arg0 + 0xA4) = *(void **)(arg0 + 0xA0) = *(void **)(arg0 + 0x9C) = made;
+    if (*(int *)(arg1 + 0x14) != 0)
+        *(int *)(arg0 + 0x90) = *(int *)(arg1 + 0x14);
+    if (*(int *)(arg1 + 0x58) != 0)
+        *(int *)(arg0 + 0xA8) = *(int *)(arg1 + 0x58);
+    *(f32 *)(arg0 + 0x98) = *(f32 *)(arg1 + 0x50);
+    func_001F2820__FP9Obj1F2820PcT1(arg0, env, arg1);
+    if (*(u8 *)(core + 0x70) < 8)
+    {
+        func_001F7668__FP12UnkObj1F7668(*(void **)(arg0 + 0x9C));
+        func_001F3570__FP12UnkObj1F37A0(arg0);
+        VuCopy(*(char **)(arg0 + 0x9C) + 0xB0, &speed);
+        VuCopy(*(char **)(arg0 + 0x9C) + 0xA0, &spin);
+        char *own = *(char **)(arg0 + 0x9C);
+        f32 dt = Between1F4B80((Time1F4148 *)(env + 0x10C), (Time1F4148 *)(env + 0x104));
+        List1F4B80 list;
+        if (!((int)(*(u64 *)own >> 2) & 3))
+        {
+            ((Hull1F4B80 *)(arg0 + 0x44))->Advance(len);
+            Step1F4B80 step(env, dt);
+            void *cores = own;
+            func_00223670(&cores, &step, &list);
+            *(int *)(own + 0x1C4) = 0;
+            func_002243F0(env, &list);
+            func_001F3B48__FPc(arg0);
+            func_001F3708__FPv(arg0);
+        }
+    }
+}

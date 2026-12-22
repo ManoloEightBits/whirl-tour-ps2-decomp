@@ -823,3 +823,93 @@ void func_00221970(char *arg0, const char *arg1, const void *arg2, const f32 *ar
     else
         SetTarget221970(arg0, arg3);
 }
+
+// Constructor of the 0x70-byte motion controller: copies the settings of arg2 and attaches to the core of the object arg1.
+void *func_00222320(char *arg0, char *arg1, const char *arg2)
+{
+    *(void **)arg0 = &data_002ADD70;
+    VuSetZero(arg0 + 0x10);
+    VuSetZero(arg0 + 0x20);
+    VuCopy(arg0 + 0x30, arg2 + 0x10);
+    f32 *k = (f32 *)(arg0 + 0x40);
+    f32 gain = *(f32 *)(arg2 + 0x20);
+    k[0] = gain;
+    k[1] = gain;
+    k[2] = gain;
+    *(f32 *)(arg0 + 0x50) = *(f32 *)arg2;
+    *(f32 *)(arg0 + 0x54) = *(f32 *)(arg2 + 4);
+    *(f32 *)(arg0 + 0x58) = *(f32 *)(arg2 + 8);
+    *(f32 *)(arg0 + 0x5C) = *(f32 *)(arg2 + 0xC);
+    *(int *)(arg0 + 0x60) = *(int *)(arg1 + 0x14);
+    void *core = *(void **)(arg1 + 0x9C);
+    *(char **)(arg0 + 0x64) = arg1;
+    *(void **)(arg0 + 0x68) = core;
+    func_001FA148__FP14IVP_ControllerPv(arg0, core);
+    return arg0;
+}
+
+// The state vector of the buoyancy solver: 18 floats, that is four vectors and two numbers.
+struct Block221018
+{
+    int x, y, z, w;
+};
+
+struct State221018
+{
+    int mCount;
+    int mField04;
+    int pad08[2];
+    Block221018 mVec10;
+    Block221018 mVec20;
+    Block221018 mVec30;
+    Block221018 mVec40;
+    f32 mField50;
+    f32 mField54;
+
+    State221018()
+    {
+        mField04 = 0;
+        mCount = 18;
+        Block221018 *b1 = &mVec10;
+        mField50 = 0;
+        Block221018 *b2 = &mVec20;
+        mField54 = 0;
+        Block221018 *b3 = &mVec30;
+        b1->x = 0;
+        Block221018 *b4 = &mVec40;
+        b1->y = 0;
+        b1->z = 0;
+        b2->x = 0;
+        b2->y = 0;
+        b2->z = 0;
+        b3->x = 0;
+        b3->y = 0;
+        b3->z = 0;
+        b4->x = 0;
+        b4->y = 0;
+        b4->z = 0;
+    }
+    void Print()
+    {
+        for (int i = 0; i < mCount; i++)
+            printf("v[%d]=%1.3e ", i, (double)((f32 *)&mVec10)[i]);
+        printf("\n");
+    }
+} __attribute__((aligned(16)));
+
+extern "C" void func_002271F0__FPcT0iPfPCv(void *, void *, int, void *, void *);
+
+// Prints the start state of the buoyancy solver.
+void func_00221018(int, int arg1, void *arg2, void *arg3, int, void *arg5)
+{
+    State221018 v;
+    Solver220E10 s;
+    func_002271F0__FPcT0iPfPCv(&s, arg3, arg1, arg2, arg5);
+    v.mField50 = s.time;
+    v.mField54 = s.gap;
+    VuCopy(&v.mVec20, s.point);
+    VuCopy(&v.mVec30, s.normal);
+    VuCopy(&v.mVec40, s.speed);
+    printf("Buoyancy-Solver's results:\n");
+    v.Print();
+}

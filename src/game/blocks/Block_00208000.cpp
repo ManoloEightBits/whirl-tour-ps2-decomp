@@ -1310,3 +1310,35 @@ void func_00209E08(f32 *arg0, const void *arg1)
     v->k[other] = t;
     VuCross(arg0, arg0, arg1);
 }
+
+struct Quad2094D0 { f32 x, y, z, w; } __attribute__((aligned(16)));
+struct Order2094D0 { int axis[5]; };
+extern "C" const Order2094D0 data_002ACAA8;
+
+static inline int Normalize2094D0(f32 *v)
+{
+    f32 len = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    if (len < 1e-10f)
+        return 0;
+    f32 inv = 1.0f / sqrtf(len);
+    v[0] *= inv;
+    v[1] *= inv;
+    v[2] *= inv;
+    return 1;
+}
+
+// Builds a matrix whose row arg2 is arg1 (normalized) and whose last row is perpendicular to it and to arg3.
+void func_002094D0(char *arg0, const Quad2094D0 *arg1, int arg2, const void *arg3)
+{
+    Quad2094D0 a;
+    VuVec b, c;
+    a = *arg1;
+    Normalize2094D0(&a.x);
+    VuCrossNormal(&b, &a, arg3);
+    VuCross(&c, &b, &a);
+    Order2094D0 order = data_002ACAA8;
+    int j = arg2 + 1, k = arg2 + 2;
+    VuCopy(arg0 + order.axis[arg2] * 0x10, &a);
+    VuCopy(arg0 + order.axis[j] * 0x10, &c);
+    VuCopy(arg0 + order.axis[k] * 0x10, &b);
+}

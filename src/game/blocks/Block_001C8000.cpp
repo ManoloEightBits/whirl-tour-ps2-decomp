@@ -716,3 +716,130 @@ void func_001C98C8(int arg0, char *arg1, f32 arg2)
     (*(u16 *)(arena + 0x10))--;
     func_0020A250__FP12UnkObj209EB8(arena);
 }
+
+extern "C" char data_002A9B20[];
+extern "C" void func_002141E8__FPCcT0Pv(const void *, const void *, void *);
+extern "C" int func_00208218(void *);
+
+struct Limits27B728
+{
+    f32 mStep;
+    f32 field_0x4;
+    f32 mGap[256];            // 0x8
+};
+
+struct Time1CBED0 { f32 whole, part; };
+
+struct Pair1CBED0
+{
+    char pad00[0x10];
+    u64 mFlags;               // 0x10
+    char pad18[0x38];
+    f32 mGap;                 // 0x50
+    f32 field_0x54;
+};
+
+struct Contact1CBED0
+{
+    char pad00[0x8];
+    f32 mSpeed;               // 0x08
+    f32 field_0xC;
+    Pair1CBED0 *mPair;        // 0x10
+    char pad14[0x4];
+    Time1CBED0 mFrom;         // 0x18
+    Time1CBED0 mTo;           // 0x20
+    int mFound;               // 0x28
+    Time1CBED0 mAt;           // 0x2C
+};
+
+struct Hull1CBED0
+{
+    char *mPoints;
+    char *field_0x4;
+    char *mCache;             // 0x8
+    char *mObj;               // 0xC
+};
+
+// One of the two bodies of a search: its matrix at up to 21 times.
+struct Side1CBED0
+{
+    char *mObj;
+    char *mCore;
+    int field_0x8;
+    int field_0xC;
+    int mTime10;
+    const char *mAt[21];      // 0x14
+    VuMat mMat[21];           // 0x70
+
+    Side1CBED0(const char *cache)
+    {
+        char *obj = *(char **)(cache + 8);
+        mObj = obj;
+        mCore = *(char **)(obj + 0x9C);
+        int kind = *(u8 *)(obj + 0x78);
+        if (kind >= 8)
+        {
+            for (int i = 20; i >= 0; i--)
+                mAt[i] = cache + 0x20;
+        }
+        else
+        {
+            for (int i = 20; i > 0; i--)
+                mAt[i] = 0;
+            mAt[0] = cache + 0x20;
+        }
+        mTime10 = *(int *)cache;
+    }
+};
+
+struct Search1CBED0
+{
+    f32 mSpeed;
+    f32 mInvSpeed;
+    int field_0x8;
+    int field_0xC;
+    char *mVt;                // 0x10
+
+    void SetSpeed(f32 v)
+    {
+        mSpeed = v;
+        mInvSpeed = 1.0f / v;
+    }
+};
+
+struct Face1CBED0 : Search1CBED0
+{
+    VuVec mPoint;             // 0x20
+    VuVec mNormal;            // 0x30
+    VuVec mCorner;            // 0x40
+
+    Face1CBED0() { mVt = data_002A9B20; }
+};
+
+extern "C" int func_0020EBB8(Search1CBED0 *, Time1CBED0 *, Time1CBED0 *, Side1CBED0 *, Side1CBED0 *, f32 *, Time1CBED0 *, f32, f32);
+
+// Finds the time at which the centre of a body comes close enough to a face of another one, and stores 0x20 when
+// there is one.
+void func_001CBED0(Contact1CBED0 *arg0, const u16 *arg1, const char *arg2, const Hull1CBED0 *arg3)
+{
+    Side1CBED0 a(arg2);
+    Side1CBED0 b(arg3->mCache);
+    Face1CBED0 s;
+    VuSetZero(&s.mPoint);
+    int off = *arg1 * 0x10;
+    VuCopy(&s.mCorner, arg3->mPoints + off);
+    func_002141E8__FPCcT0Pv(arg1, arg3->field_0x4, &s.mNormal);
+    func_00208218(&s.mNormal);
+    s.SetSpeed(arg0->mSpeed);
+    Pair1CBED0 *pair = arg0->mPair;
+    Limits27B728 *data = (Limits27B728 *)data_0027B728;
+    f32 gap = pair->mGap;
+    f32 limit = data->mGap[(u8)(pair->mFlags >> 0x36)];
+    f32 low = data->mStep + gap * 0.5f;
+    f32 most = pair->field_0x54;
+    most += gap;
+    Time1CBED0 from = arg0->mFrom;
+    Time1CBED0 to = arg0->mTo;
+    if (func_0020EBB8(&s, &from, &to, &a, &b, &most, &arg0->mAt, limit + gap, low))
+        arg0->mFound = 0x20;
+}

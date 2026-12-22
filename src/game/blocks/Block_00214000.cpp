@@ -464,3 +464,457 @@ Pair217C00::Pair217C00(int env, char *def)
     other->Queue(b, hull);
     func_00217D90__FPv(this);
 }
+
+extern "C" int func_001D08E0(void *, int, int, int, void *);
+extern "C" void func_00214408__FPUsPv(const void *, void *, void *);
+extern "C" f32 InvSqrt208100__Ff(f32);
+extern "C" f32 func_002081A0__FP5Vec3f(void *);
+extern "C" void func_00212988(int *, u16 *, const f32 *, f32 *);
+
+// The edge before this one in its triangle.
+static inline char *Prev215BF0(char *e)
+{
+    return e + *(int *)(((int)e & 0xC) + (char *)data_0027C0E8);
+}
+
+// The same edge in the triangle on the other side.
+static inline char *Twin215BF0(char *e)
+{
+    return e + (((*(int *)e * 2) >> 0x11) * 4);
+}
+
+// Closest feature of two points: walks the edges that leave the point arg2 and goes to the one that leads nearest to the
+// other point, or keeps this point when none does.
+int func_00215BF0(char **arg0, char **arg1, char *arg2, char *arg3)
+{
+    if (--*(int *)((char *)arg0 + 4) < 0)
+    {
+        if (func_001D08E0(arg0, 3, 0, 0, arg2) != 0)
+            return 2;
+    }
+    VuVec at, corner, d, center, rel;
+    func_00214408__FPUsPv(arg2, arg3, &corner);
+    char *ball = *arg1;
+    f32 *pos = (f32 *)(ball + 0x50);
+    CacheRowsMulPoint1FDEF8__FPCcPCvPv(*(char **)(arg3 + 8), pos, &at);
+    f32 dx = pos[0] - corner.x;
+    f32 dy = pos[1] - corner.y;
+    f32 dz = pos[2] - corner.z;
+    d.x = dx;
+    d.y = dy;
+    d.z = dz;
+    VuVec *dir = &d;
+    f32 len = func_002081A0__FP5Vec3f(dir);
+    VuCopy(*arg0 + 0x60, dir);
+    *(f32 *)(*arg0 + 0x54) = len - *(f32 *)(*arg0 + 0x50);
+    f32 *b = (f32 *)(*(char **)(arg3 + 8) + 0x60);
+    f32 *a = (f32 *)(*arg1 + 0x60);
+    f32 cx = a[0] - b[0];
+    f32 cy = a[1] - b[1];
+    f32 cz = a[2] - b[2];
+    center.x = cx;
+    center.y = cy;
+    center.z = cz;
+    char *o = *arg0;
+    f32 *v = (f32 *)(o + 0x60);
+    *(f32 *)(o + 0x58) = center.x * v[0] + center.y * v[1] + center.z * v[2];
+    const f32 *p = *(f32 **)arg3 + *(u16 *)arg2 * 4;
+    f32 rx = at.x - p[0];
+    f32 ry = at.y - p[1];
+    f32 rz = at.z - p[2];
+    rel.x = rx;
+    rel.y = ry;
+    rel.z = rz;
+    f32 base = rel.x * p[0] + rel.y * p[1] + rel.z * p[2];
+    f32 most = 0.0f;
+    char *pick = 0;
+    char *stop = Prev215BF0(arg2);
+    char *e = Prev215BF0(Twin215BF0(stop));
+    while (1)
+    {
+        const f32 *q = *(f32 **)arg3 + *(u16 *)e * 4;
+        f32 way = rel.x * q[0] + rel.y * q[1] + rel.z * q[2] - base;
+        if (way > 0.0f)
+        {
+            f32 x = q[0] - p[0];
+            f32 y = q[1] - p[1];
+            f32 z = q[2] - p[2];
+            way *= InvSqrt208100__Ff(x * x + y * y + z * z);
+            if (way > most)
+            {
+                most = way;
+                pick = e;
+            }
+        }
+        if (e == stop)
+            break;
+        e = Prev215BF0(Twin215BF0(e));
+    }
+    if (pick == 0)
+    {
+    none:
+        char *res = *(char **)(arg3 + 0x10);
+        *(char **)(res + 0x14) = arg2;
+        *(s16 *)(res + 0x1A) = 0;
+        return 1;
+    }
+    func_00212988(*(int **)(arg3 + 4), (u16 *)pick, &at.x, &rel.x);
+    if (rel.y <= 0.0f)
+        goto none;
+    if (rel.x < 0.0f)
+        return func_00215BF0(arg0, arg1, pick, arg3);
+    return func_002174B0(arg0, arg1, (u16 *)pick, arg3);
+}
+
+extern "C" f32 InvSqrt208110__Ff(f32);
+extern "C" void VecCross208410(void *, const void *, const void *);
+extern "C" int func_002146D0__FPPcT0PUsPc(char **, char **, char *, char *);
+
+static inline char *Next216568(char *e)
+{
+    return e + *(int *)(((int)e & 0xC) + (char *)data_0027C0D8);
+}
+
+static inline const f32 *Point216568(const char *side, const char *e)
+{
+    return *(const f32 **)side + *(const u16 *)e * 4;
+}
+
+static inline void Sub216568(VuVec *d, const f32 *a, const f32 *b)
+{
+    f32 x = a[0] - b[0];
+    f32 y = a[1] - b[1];
+    f32 z = a[2] - b[2];
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+static inline f32 Dot216568(const VuVec *a, const VuVec *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+// Closest feature of a point and an edge: goes on with one of the two triangles of the edge when the point is over it,
+// reports a point inside the mesh, or else stores the distance and the direction to the edge.
+int func_00216568(char **arg0, char **arg1, char *arg2, char *arg3)
+{
+    if (--*(int *)((char *)arg0 + 4) < 0)
+    {
+        if (func_001D08E0(arg0, 3, 0, 1, arg2) != 0)
+            return 2;
+    }
+    VuVec at, dir, rel, first, second, n1, n2;
+    f32 over[4];
+    f32 s1[4], s2[4];
+    VuVec c, center;
+    CacheRowsMulPoint1FDEF8__FPCcPCvPv(*(char **)(arg3 + 8), *arg1 + 0x50, &at);
+    const f32 *p = Point216568(arg3, arg2);
+    const f32 *q = Point216568(arg3, Next216568(arg2));
+    const f32 *a = Point216568(arg3, Prev215BF0(arg2));
+    const f32 *b = Point216568(arg3, Prev215BF0(Twin215BF0(arg2)));
+    Sub216568(&dir, q, p);
+    Sub216568(&rel, &at.x, p);
+    Sub216568(&first, a, p);
+    Sub216568(&second, b, p);
+    VecCross208410(&n1, &dir, &first);
+    VecCross208410(&n2, &second, &dir);
+    over[0] = Dot216568(&rel, &n1);
+    over[1] = Dot216568(&rel, &n2);
+    func_00212A70(*(int *)(arg3 + 4), (int)arg2, &at.x, (int *)s1);
+    func_00212A70(*(int *)(arg3 + 4), (int)Twin215BF0(arg2), &at.x, (int *)s2);
+    if (s1[0] > 0.0f)
+    {
+        if (s2[0] > 0.0f && over[1] > 0.0f)
+            return func_002146D0__FPPcT0PUsPc(arg0, arg1, Twin215BF0(arg2), arg3);
+        return func_002146D0__FPPcT0PUsPc(arg0, arg1, arg2, arg3);
+    }
+    if (s2[0] > 0.0f)
+        return func_002146D0__FPPcT0PUsPc(arg0, arg1, Twin215BF0(arg2), arg3);
+    if (over[0] < -1e-10f && over[1] < -1e-10f)
+    {
+        VuCopy((char *)arg0 + 0x10, &at);
+        char *res = *(char **)(arg3 + 0x10);
+        *(char **)(res + 0x14) = arg2;
+        *(s16 *)(res + 0x1A) = 5;
+        return 3;
+    }
+    VecCross208410(&c, &dir, &rel);
+    f32 inv = 1.0f / (dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+    f32 dist = (c.x * c.x + c.y * c.y + c.z * c.z) * inv;
+    f32 k = InvSqrt208110__Ff(dist);
+    *(f32 *)(*arg0 + 0x54) = dist * k - *(f32 *)(*arg0 + 0x50);
+    VecCross208410(&c, &dir, &c);
+    CacheDotRows1FDFF0__FPCcPCvPv(*(char **)(arg3 + 8), &c, &c);
+    VuScale(*arg0 + 0x60, &c, -k * inv);
+    Sub216568(&center, (f32 *)(*arg1 + 0x60), (f32 *)(*(char **)(arg3 + 8) + 0x60));
+    char *o = *arg0;
+    f32 *v = (f32 *)(o + 0x60);
+    *(f32 *)(o + 0x58) = center.x * v[0] + center.y * v[1] + center.z * v[2];
+    char *res = *(char **)(arg3 + 0x10);
+    *(char **)(res + 0x14) = arg2;
+    *(s16 *)(res + 0x1A) = 1;
+    return 1;
+}
+
+extern "C" void func_00208218(void *);
+extern "C" void CacheRowsMulVec1FDFA0__FPCcPCvPv(const char *, const void *, void *);
+extern "C" void func_00213FA8__FPCUsPcT1Pv(const void *, char *, char *, void *);
+extern "C" f32 func_002139D8(char *, char *, char *, char *);
+extern "C" int func_00214ED8(char **, char *, char *, char *, char *);
+
+// The mesh that an edge belongs to: the triangle holds its number in the mesh.
+static inline int Mesh214958(const char *e)
+{
+    int tri = (int)e & 0xFFFFFFF0;
+    return tri - (*(int *)tri & 0xFFF) * 0x10 - 0x10;
+}
+
+static inline int CountOutside214958(const f32 *s)
+{
+    int n = 0;
+    for (int i = 0; i < 3; i++)
+    {
+        if (s[i] >= 0.0f)
+            continue;
+        n++;
+    }
+    return n;
+}
+
+// Closest feature of a point over a triangle: stores the distance and the normal, then walks the edges that leave the point
+// arg1 and goes to the one that leads nearest to the plane, or keeps this pair when none does.
+int func_00214958(char **arg0, char *arg1, const f32 *arg2, char *arg3, char *arg4, char *arg5)
+{
+    if (--*(int *)((char *)arg0 + 4) < 0)
+    {
+        if (func_001D08E0(arg0, 0, (int)arg1, 2, arg3) != 0)
+            return 2;
+    }
+    VuVec down, n, world, center;
+    func_002141E8__FPCcT0Pv(arg3, *(void **)(arg5 + 4), &n);
+    f32 zero = 0.0f;
+    func_00208218(&n);
+    CacheDotRows1FDFF0__FPCcPCvPv(*(char **)(arg5 + 8), &n, &world);
+    CacheRowsMulVec1FDFA0__FPCcPCvPv(*(char **)(arg4 + 8), &world, &down);
+    const f32 *p = Point216568(arg5, arg3);
+    *(f32 *)(*arg0 + 0x54) = (n.x * arg2[0] + n.y * arg2[1] + n.z * arg2[2]) - (n.x * p[0] + n.y * p[1] + n.z * p[2]);
+    VuCopy(*arg0 + 0x60, &world);
+    if (*(f32 *)(*arg0 + 0x54) < zero)
+    {
+        f32 x = -down.x;
+        f32 y = -down.y;
+        f32 z = -down.z;
+        down.x = x;
+        down.y = y;
+        down.z = z;
+    }
+    *(f32 *)(*arg0 + 0x54) -= *(f32 *)(*arg0 + 0x50);
+    Sub216568(&center, (f32 *)(*(char **)(arg4 + 8) + 0x60), (f32 *)(*(char **)(arg5 + 8) + 0x60));
+    char *o = *arg0;
+    f32 *v = (f32 *)(o + 0x60);
+    *(f32 *)(o + 0x58) = center.x * v[0] + center.y * v[1] + center.z * v[2];
+    f32 most = zero;
+    char *pick = 0;
+    const f32 *from = Point216568(arg4, arg1);
+    char *stop = Prev215BF0(arg1);
+    char *e = Prev215BF0(Twin215BF0(stop));
+    while (1)
+    {
+        const f32 *q = Point216568(arg4, e);
+        Sub216568(&n, q, from);
+        f32 way = down.x * n.x + down.y * n.y + down.z * n.z;
+        if (way < 0.0f)
+        {
+            f32 slope = way * InvSqrt208100__Ff(n.x * n.x + n.y * n.y + n.z * n.z);
+            if (slope < most)
+            {
+                most = slope;
+                pick = e;
+            }
+        }
+        if (e == stop)
+            break;
+        e = Prev215BF0(Twin215BF0(e));
+    }
+    if (pick == 0)
+    {
+        char *res = *(char **)(arg4 + 0x10);
+        *(s16 *)(res + 0x1A) = 0;
+        *(char **)(res + 0x14) = arg1;
+        char *other = *(char **)(arg5 + 0x10);
+        *(s16 *)(other + 0x1A) = 2;
+        *(char **)(other + 0x14) = arg3;
+        if (*(f32 *)(*arg0 + 0x54) + *(f32 *)(*arg0 + 0x50) < zero)
+        {
+            VuCopy((char *)arg0 + 0x10, arg2);
+            char *inside = *(char **)(arg5 + 0x10);
+            *(char **)(inside + 0x14) = arg3;
+            *(s16 *)(inside + 0x1A) = 5;
+            return 3;
+        }
+        return 1;
+    }
+    func_00213FA8__FPCUsPcT1Pv(pick, arg4, arg5, &world);
+    func_00212A70(Mesh214958(arg3), (int)arg3, &world.x, (int *)&n);
+    if ((*(int *)&n.x | *(int *)&n.y | *(int *)&n.z) >= 0)
+        return func_00214958(arg0, pick, &world.x, arg3, arg4, arg5);
+    f32 *side = &n.x;
+    if (CountOutside214958(side) == 1)
+    {
+        char *t = arg3;
+        for (int i = 0; i < 3; i++)
+        {
+            if (side[i] >= 0.0f)
+            {
+                t = Next216568(t);
+                continue;
+            }
+            return func_00214ED8(arg0, pick, t, arg4, arg5);
+        }
+    }
+    f32 best = 1e20f;
+    char *t = arg3;
+    char *near = 0;
+    for (int i = 0; i < 3; i++, t = Next216568(t))
+    {
+        if (side[i] > 0.0f)
+            continue;
+        f32 dist = func_002139D8(pick, t, arg4, arg5);
+        if (dist < best)
+        {
+            best = dist;
+            near = t;
+        }
+    }
+    return func_00214ED8(arg0, pick, near, arg4, arg5);
+}
+
+extern "C" f32 sqrtf(f32);
+extern "C" int func_00216A38(char **, char *, char *, char *, char *);
+
+// The pair of features that a search works on. The two ends are in mEnd; mCurrent is the one that counts as the first.
+struct Pair215F98
+{
+    char field_0x0[0x10];
+    u64 field_0x10 : 40;
+    u64 mCurrent : 2;
+    u64 field_0x10_42 : 22;
+    struct
+    {
+        char field_0x0[0x1C];
+    } mEnd[2];                // 0x18
+
+    // Makes the end of this side the first one.
+    void Choose(const char *side)
+    {
+        int cur = (int)(*(u64 *)(field_0x0 + 0x10) >> 40) & 3;
+        if (*(char **)(side + 0x10) != (char *)&mEnd[cur])
+            mCurrent = cur ^ 1;
+    }
+};
+
+// Closest feature of two points: walks the edges that leave each of them and goes on with the one that leads nearest to the
+// other point, or keeps the two points when none does.
+int func_00215F98(char **arg0, char *arg1, char *arg2, char *arg3, char *arg4)
+{
+    if (--*(int *)((char *)arg0 + 4) < 0)
+    {
+        if (func_001D08E0(arg0, 0, (int)arg1, 0, arg2) != 0)
+            return 2;
+    }
+    char *edge[2];
+    edge[0] = arg1;
+    edge[1] = arg2;
+    VuVec world[2];
+    func_00214408__FPUsPv(arg1, arg3, &world[0]);
+    func_00214408__FPUsPv(arg2, arg4, &world[1]);
+    VuVec local[2];
+    CacheRowsMulPoint1FDEF8__FPCcPCvPv(*(char **)(arg4 + 8), &world[0], &local[0]);
+    CacheRowsMulPoint1FDEF8__FPCcPCvPv(*(char **)(arg3 + 8), &world[1], &local[1]);
+    f32 x = world[0].x - world[1].x;
+    f32 y = world[0].y - world[1].y;
+    f32 z = world[0].z - world[1].z;
+    f32 len = x * x + y * y + z * z;
+    if (len > 1e-06f)
+        goto far;
+    return 2;
+far:
+    f32 inv = 1.0f / sqrtf(len);
+    *(f32 *)(*arg0 + 0x54) = len * inv - *(f32 *)(*arg0 + 0x50);
+    VuSubScale(*arg0 + 0x60, &world[0], &world[1], inv);
+    {
+        VuVec center;
+        Sub216568(&center, (f32 *)(*(char **)(arg3 + 8) + 0x60), (f32 *)(*(char **)(arg4 + 8) + 0x60));
+        char *o = *arg0;
+        f32 *v = (f32 *)(o + 0x60);
+        *(f32 *)(o + 0x58) = center.x * v[0] + center.y * v[1] + center.z * v[2];
+    }
+    f32 most = 0.0f;
+    VuVec *at = 0;
+    char *pick = 0;
+    char *kept = 0;
+    char *pickSide = 0;
+    char *keptSide = 0;
+    char *side[2];
+    side[0] = arg3;
+    side[1] = arg4;
+    VuVec rel;
+    for (int i = 1; i >= 0; i--)
+    {
+        VuVec *to = &local[i];
+        char **near = &edge[i];
+        char *stop = edge[1 - i];
+        char *s = side[1 - i];
+        const f32 *p = Point216568(s, stop);
+        Sub216568(&rel, &to->x, p);
+        f32 base = rel.x * p[0] + rel.y * p[1] + rel.z * p[2];
+        stop = Prev215BF0(stop);
+        char *e = Prev215BF0(Twin215BF0(stop));
+        while (1)
+        {
+            const f32 *q = Point216568(s, e);
+            f32 way = rel.x * q[0] + rel.y * q[1] + rel.z * q[2] - base;
+            if (way > 0.0f)
+            {
+                f32 x = q[0] - p[0];
+                f32 y = q[1] - p[1];
+                f32 z = q[2] - p[2];
+                way *= InvSqrt208100__Ff(x * x + y * y + z * z);
+                if (way > most)
+                {
+                    most = way;
+                    at = to;
+                    pick = e;
+                    kept = *near;
+                    pickSide = s;
+                    keptSide = side[i];
+                }
+            }
+            if (e == stop)
+                break;
+            e = Prev215BF0(Twin215BF0(e));
+        }
+    }
+    if (pick == 0)
+    {
+    none:
+        char *res = *(char **)(arg3 + 0x10);
+        *(char **)(res + 0x14) = arg1;
+        *(s16 *)(res + 0x1A) = 0;
+        char *other = *(char **)(arg4 + 0x10);
+        *(char **)(other + 0x14) = arg2;
+        *(s16 *)(other + 0x1A) = 0;
+        return 1;
+    }
+    func_00212988(*(int **)(pickSide + 4), (u16 *)pick, &at->x, &rel.x);
+    if (rel.y <= 0.0f)
+        goto none;
+    if (rel.x < 0.0f)
+    {
+        (*(Pair215F98 **)arg0)->Choose(pickSide);
+        return func_00215F98(arg0, pick, kept, pickSide, keptSide);
+    }
+    (*(Pair215F98 **)arg0)->Choose(keptSide);
+    return func_00216A38(arg0, kept, pick, keptSide, pickSide);
+}

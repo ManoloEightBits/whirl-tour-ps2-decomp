@@ -841,6 +841,22 @@ False positives: a register read before it is written inside the callee, such as
   assignment of a struct of four aligned vectors (`0x001D8058`).
 - A narrow bit test before arithmetic (`andi 0xFF`, `andi 3`, `addiu -1`, `subu`) is a `u8` local, then an `int` with the `- 1`, then the
   subtraction (`0x001ECCB8`).
+- When the game's loads wait for the stores to a local vector, fill the vector through inline methods that take pointers (`at.Set(p)`,
+  `d.Sub(&at, q)` with three temporaries inside); the same statements written out never matched (`0x001D2DD8`, `0x00221C30`).
+- Loops that walk edges are `while (1) { ...; if (e == stop) break; e = next; }`; `for (;;)` and `do/while` did not match (`0x00215BF0`).
+- Pass the arrays and `i` to an inline helper and index inside it; `&a[i]` as the argument gives another pointer order (`0x001E3340`).
+- Take the addresses of all the points before the first subtraction (`0x00216568`). `f32 *to = at(i); VuCopy(to, at(row[i]));` fixes the
+  order of two pointer steps, and grouped `lq`/`sq` of a matrix are one struct assignment (`0x00205870`).
+- An extra `daddu` copy of an address is a second pointer to it: `char *m = world;` (`0x001FA958`), `void *to = inert;` before an `if`
+  (`0x001F2820`).
+- Two saved registers swapped: `f32 most = a; most += b;` instead of `a + b` (`0x001CBED0`), a pointer declared before the inner loop
+  (`char **near = &edge[i];`, `0x00215F98`), or a variable shared by two blocks and declared outside them (`0x00212FB0`).
+- `movz` with a constant 1 kept in a register is an inline `if (flag) return 1; return 0;` (`0x001FC9F8`).
+- `bc1tl` over a `return`: `if (x > eps) goto far; return 2; far:` (`0x00215F98`). `if (s >= 0.0f) { ...; continue; } return f();` gives
+  `c.le.s`, and `!(s >= 0.0f)` inverts it (`0x00214958`).
+- `(int)(flags >> 40) & 3` avoids the sign extension that reading a 64-bit bitfield adds (`0x00215F98`).
+- A virtual method whose result nobody uses may still return `int`: it changes the registers of the call (`0x00221C30`).
+- 8-byte times copied into locals of the inline helper (pointer arguments) keep their stack slot from being reused (`0x001F4B80`).
 - Locals that nothing uses still take room: a frame bigger than the variables explain needs them (`0x001ED000`, `0x0021BAF0`).
 
 ## Patterns that the C++ permuter found (2026-12-22)

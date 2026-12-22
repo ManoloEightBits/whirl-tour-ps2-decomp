@@ -1391,3 +1391,154 @@ void func_00206328(Mat206328 *arg0, const Quad206328 *arg1, int arg2, const void
     arg0->setColumn(order.axis[j], &c);
     arg0->setColumn(order.axis[k], &b);
 }
+
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+
+static inline void TurnRows207DC0(const VuVec *arg0, const void *arg1, char *arg2)
+{
+    VuVec m[3];
+    for (int i = 0; i < 3; i++)
+        VuRowsMulVec(arg1, &arg0[i], &m[i]);
+    VuCopy(arg2, &m[0]);
+    VuCopy(arg2 + 0x10, &m[1]);
+    VuCopy(arg2 + 0x20, &m[2]);
+}
+
+// Turns the three rows of a matrix with the rows of another one, and adds its turned position to that of the first.
+void func_00207DC0(const VuVec *arg0, const char *arg1, VuVec *arg2)
+{
+    VuVec v;
+    MatMulVec209B20__FPvN20(arg0, arg1 + 0x30, &v);
+    TurnRows207DC0(arg0, arg1, (char *)arg2);
+    VuVec *to = &arg2[3];
+    const VuVec *from = &arg0[3];
+    f32 x = from->x + v.x;
+    f32 y = from->y + v.y;
+    f32 z = from->z + v.z;
+    to->x = x;
+    to->y = y;
+    to->z = z;
+}
+
+struct Row205870 { f32 k[4]; } __attribute__((aligned(16)));
+struct Rows205870
+{
+    Row205870 row[3];
+
+    f32 *at(int i) { return (f32 *)((char *)this + i * 0x10); }
+};
+struct Vec205870 { f32 k[3]; };
+
+// Looks for a vector that a matrix less arg2 times the identity turns to zero, by elimination with the largest elements as
+// pivots; returns how many dimensions the solution has. The copy that is reduced is never filled in.
+int func_00205870(Rows205870 *arg0, Vec205870 *arg1, f32 arg2)
+{
+    Row205870 a[3];
+    f32 m[3][3];
+    int col[3];
+    int row[3];
+    *(Rows205870 *)a = *arg0;
+    a[0].k[0] -= arg2;
+    a[1].k[1] -= arg2;
+    a[2].k[2] -= arg2;
+    col[0] = 0;
+    col[1] = 1;
+    col[2] = 2;
+    row[0] = 0;
+    row[1] = 1;
+    row[2] = 2;
+    f32 best = -1.0f;
+    int r = 0, c = 0;
+    for (int i = 0; i < 3; i++)
+    {
+        for (int j = 0; j < 3; j++)
+        {
+            f32 v = arg0->at(i)[j];
+            v *= v;
+            if (v > best)
+            {
+                best = v;
+                c = j;
+                r = i;
+            }
+        }
+    }
+    row[0] = r;
+    row[r] = 0;
+    col[0] = c;
+    col[c] = 0;
+    if (best < 1e-12f)
+    {
+        arg1->k[0] = 0.0f;
+        arg1->k[1] = 0.0f;
+        arg1->k[2] = 1.0f;
+        return 3;
+    }
+    for (int i = 2; i >= 0; i--)
+    {
+        f32 *to = arg0->at(i);
+        VuCopy(to, arg0->at(row[i]));
+    }
+    for (int i = 1; i < 3; i++)
+    {
+        f32 f = m[i][0] / m[0][0];
+        m[i][1] -= f * m[0][1];
+        m[i][2] -= f * m[0][2];
+    }
+    f32 most = -1.0f;
+    int r1 = 0, c1 = 0;
+    for (int i = 1; i < 3; i++)
+    {
+        for (int j = 1; j < 3; j++)
+        {
+            f32 v = m[i][j];
+            v *= v;
+            if (v > most)
+            {
+                most = v;
+                c1 = j;
+                r1 = i;
+            }
+        }
+    }
+    if (r1 != 1)
+    {
+        f32 t = m[1][1];
+        m[1][1] = m[2][1];
+        m[2][1] = t;
+        t = m[1][2];
+        m[1][2] = m[2][2];
+        m[2][2] = t;
+    }
+    if (c1 != 1)
+    {
+        f32 t = m[0][1];
+        m[0][1] = m[0][2];
+        m[0][2] = t;
+        t = m[1][1];
+        m[1][1] = m[1][2];
+        m[1][2] = t;
+        t = m[2][1];
+        m[2][1] = m[2][2];
+        m[2][2] = t;
+        int n = col[2];
+        col[2] = col[1];
+        col[1] = n;
+    }
+    if (most < 1e-12f)
+    {
+        arg1->k[col[0]] = m[0][1] / m[0][0];
+        arg1->k[col[1]] = 1.0f;
+        arg1->k[col[2]] = 0.0f;
+        return 2;
+    }
+    else
+    {
+        f32 f = m[1][2] / m[1][1];
+        m[2][2] -= f * m[2][1];
+        arg1->k[col[2]] = 1.0f;
+        arg1->k[col[1]] = -f;
+        arg1->k[col[0]] = (f * m[0][1] - m[0][2]) / m[0][0];
+        return 1;
+    }
+}

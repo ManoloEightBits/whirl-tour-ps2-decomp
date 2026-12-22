@@ -6,18 +6,37 @@
 
 struct UnkSub1CE900_10
 {
-    char pad00[0x28];
+    char pad00[0x10];
+    u64 mFlags10;         // 0x10
+    char pad18[0x10];
     UnkObj1FDA70 *mObj28; // 0x28
     char pad2C[0x18];
     UnkObj1FDA70 *mObj44; // 0x44
+    char pad48[0x8];
+    f32 mGap50;           // 0x50
+    f32 mField54;         // 0x54
+    char pad58[0x8];
+    f32 mNormal60[4];     // 0x60
+};
+
+struct Time1CD5D0
+{
+    f32 whole, part;
+
+    f32 Since(const Time1CD5D0 *o) const { return (whole - o->whole) + part - o->part; }
 };
 
 struct UnkObj1CE900
 {
-    char pad00[0x10];
+    char pad00[0x8];
+    f32 mField08;            // 0x08
+    f32 mField0C;            // 0x0C
     UnkSub1CE900_10 *mSub10; // 0x10
-    char pad14[0x14];
+    char pad14[0x4];
+    Time1CD5D0 mFrom18;      // 0x18
+    Time1CD5D0 mTo20;        // 0x20
     int mField28;            // 0x28
+    Time1CD5D0 mFound2C;     // 0x2C
 };
 
 void func_001CD5D0(UnkObj1CE900 *, UnkCache1FDA70 *, UnkCache1FDA70 *); // 0x001CD5D0
@@ -108,3 +127,228 @@ f32 func_001CEE08(const char *arg0, const void *arg1, const void *arg2)
     d.z = z;
     return d.x * n.x + d.y * n.y + d.z * n.z;
 }
+
+extern "C" char data_002A9AF0[];
+struct Limits27B728
+{
+    f32 mStep;
+    f32 field_0x4;
+    f32 mGap[256];            // 0x8
+};
+extern "C" Limits27B728 data_0027B728;
+extern "C" void VecNormalize208288__FP5Vec3f(void *);
+
+// One of the two bodies of a search: its matrix at up to 21 times.
+struct Side1CD5D0
+{
+    char *mObj;
+    char *mCore;
+    int field_0x8;
+    int field_0xC;
+    int mTime10;
+    const char *mAt[21];      // 0x14
+    VuMat mMat[21];           // 0x70
+
+    Side1CD5D0(const char *cache)
+    {
+        char *obj = *(char **)(cache + 8);
+        mObj = obj;
+        mCore = *(char **)(obj + 0x9C);
+        int kind = *(u8 *)(obj + 0x78);
+        if (kind >= 8)
+        {
+            for (int i = 20; i >= 0; i--)
+                mAt[i] = cache + 0x20;
+        }
+        else
+        {
+            for (int i = 20; i > 0; i--)
+                mAt[i] = 0;
+            mAt[0] = cache + 0x20;
+        }
+        mTime10 = *(int *)cache;
+    }
+};
+
+struct Search1CD5D0
+{
+    f32 mSpeed;
+    f32 mInvSpeed;
+    int field_0x8;
+    int field_0xC;
+    char *mVt;                // 0x10
+
+    void SetSpeed(f32 v)
+    {
+        mSpeed = v;
+        mInvSpeed = 1.0f / v;
+    }
+};
+
+struct Distance1CD5D0 : Search1CD5D0
+{
+    VuVec mA;                 // 0x20
+    VuVec mB;                 // 0x30
+    VuVec mDir;               // 0x40
+
+    Distance1CD5D0() { mVt = data_002A9AF0; }
+};
+
+extern "C" int func_0020EBB8(Search1CD5D0 *, Time1CD5D0 *, Time1CD5D0 *, Side1CD5D0 *, Side1CD5D0 *, f32 *, Time1CD5D0 *, f32, f32);
+
+// Finds the time at which the centres of two bodies come close enough, and stores 0x10 when there is one.
+void func_001CD5D0(UnkObj1CE900 *arg0, UnkCache1FDA70 *arg1Cache, UnkCache1FDA70 *arg2Cache)
+{
+    char *arg1 = (char *)arg1Cache;
+    char *arg2 = (char *)arg2Cache;
+    Side1CD5D0 a(arg1);
+    Side1CD5D0 b(arg2);
+    Distance1CD5D0 s;
+    arg0->mFound2C = arg0->mTo20;
+    VuSetZero(&s.mA);
+    VuSetZero(&s.mB);
+    f32 *p = (f32 *)(arg1 + 0x50);
+    f32 *q = (f32 *)(arg2 + 0x50);
+    s.mDir.x = q[0] - p[0];
+    s.mDir.y = q[1] - p[1];
+    s.mDir.z = q[2] - p[2];
+    VecNormalize208288__FP5Vec3f(&s.mDir);
+    s.SetSpeed(arg0->mField08);
+    char *pair = (char *)arg0->mSub10;
+    f32 gap = *(f32 *)(pair + 0x50);
+    Time1CD5D0 from = arg0->mFrom18;
+    Time1CD5D0 to = arg0->mTo20;
+    f32 high = data_0027B728.mGap[(u8)(*(u64 *)(pair + 0x10) >> 0x36)] + gap;
+    f32 low = data_0027B728.mStep + gap * 0.5f;
+    if (func_0020EBB8(&s, &from, &to, &a, &b, 0, &arg0->mFound2C, high, low))
+        arg0->mField28 = 0x10;
+}
+
+#ifdef NON_MATCHING
+extern "C" char data_002A9AD8[];
+extern "C" int data_0027C0D8[];
+extern "C" int data_0027C0E8[];
+extern "C" f32 Vec3Len208690__FP5Vec3f(const void *);
+extern "C" f32 InvSqrt208100(f32);
+extern "C" int func_0020E7F8__FPvT0(Search1CD5D0 *, Time1CD5D0 *, Time1CD5D0 *, f32 *, Side1CD5D0 *, Side1CD5D0 *, f32 *, Time1CD5D0 *, f32);
+
+struct Core1CD0A0
+{
+    char pad00[0x4];
+    f32 field_0x4;
+    char pad08[0x4C];
+    f32 field_0x54;
+    char pad58[0xF8];
+    f32 field_0x150;
+    f32 field_0x154;
+};
+
+struct Obj1CD0A0
+{
+    char pad00[0x9C];
+    Core1CD0A0 *mCore;        // 0x9C
+};
+
+struct Hull1CD0A0
+{
+    VuVec *mPoints;
+    char *field_0x4;
+    char *mCache;             // 0x8
+    Obj1CD0A0 *mObj;          // 0xC
+};
+
+struct Vals1CD0A0 : Search1CD5D0
+{
+    VuVec mA;                 // 0x20
+    VuVec mB;                 // 0x30
+    VuVec mDir;               // 0x40
+
+    Vals1CD0A0() { mVt = data_002A9AD8; }
+};
+
+// The next edge around the start point of an edge.
+static inline const char *NextAround1CD0A0(const char *e)
+{
+    e += data_0027C0E8[((int)e & 0xC) >> 2];
+    e += ((*(int *)e << 1) >> 17) * 4;
+    return e;
+}
+
+static inline void Sub1CD0A0(VuVec *d, const VuVec *a, const VuVec *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+static inline const u16 *EdgeEnd1CD0A0(const char *e)
+{
+    return (const u16 *)(e + data_0027C0D8[((int)e & 0xC) >> 2]);
+}
+
+// 0x001CD0A0: 18 of 332 words: the game spills the whole address of data_0027C0E8 where GCC here spills its upper half;
+// this shifts the scratch registers and the order of two arguments. Tried: table as a local, char and int offsets.
+// Finds the time at which a ball touches a point of a hull (0x10), then the time at which it leaves the region of the
+// point over one of the edges around it (0x11).
+void func_001CD0A0(UnkObj1CE900 *arg0, Obj1CD0A0 *arg1, const char *arg2, const char *arg3, Hull1CD0A0 *arg4)
+{
+    Side1CD5D0 a(arg3);
+    Side1CD5D0 b(arg4->mCache);
+    Core1CD0A0 *core0 = arg1->mCore;
+    Core1CD0A0 *core1 = arg4->mObj->mCore;
+    arg0->mFound2C = arg0->mTo20;
+    VuVec zero;
+    VuSetZero(&zero);
+    VuVec *point = &arg4->mPoints[*(u16 *)arg2];
+    {
+        Distance1CD5D0 s;
+        VuCopy(&s.mA, &zero);
+        VuCopy(&s.mB, point);
+        VuScale(&s.mDir, arg0->mSub10->mNormal60, -1.0f);
+        s.SetSpeed(arg0->mField08);
+        UnkSub1CE900_10 *pair = arg0->mSub10;
+        f32 gap = pair->mGap50;
+        Time1CD5D0 from = arg0->mFrom18;
+        Time1CD5D0 to = arg0->mTo20;
+        f32 high = data_0027B728.mGap[(u8)(pair->mFlags10 >> 0x36)] + gap;
+        f32 low = data_0027B728.mStep + gap * 0.5f;
+        if (func_0020EBB8(&s, &from, &to, &a, &b, 0, &arg0->mFound2C, high, low))
+            arg0->mField28 = 0x10;
+    }
+    f32 way = arg0->mSub10->mField54 + arg0->mField0C * arg0->mFound2C.Since(&arg0->mFrom18);
+    f32 speed = core0->field_0x150;
+    speed += Vec3Len208690__FP5Vec3f(point) * core1->field_0x154 + core1->field_0x150;
+    speed += way * core1->field_0x154;
+    f32 limit = data_0027B728.mGap[(u8)(arg0->mSub10->mFlags10 >> 0x36)];
+    limit *= limit;
+    f32 most = way * way;
+    f32 least = -(most < limit ? most : limit) * arg4->mObj->mCore->field_0x54;
+    {
+        Vals1CD0A0 s;
+        VuCopy(&s.mA, &zero);
+        VuCopy(&s.mB, point);
+        s.SetSpeed(speed);
+        const char *e = NextAround1CD0A0(arg2);
+        while (1)
+        {
+            VuVec *end = &arg4->mPoints[*EdgeEnd1CD0A0(e)];
+            Sub1CD0A0(&s.mDir, end, point);
+            f32 len = s.mDir.x * s.mDir.x + s.mDir.y * s.mDir.y + s.mDir.z * s.mDir.z;
+            f32 inv = InvSqrt208100(len);
+            s.mDir.x *= inv;
+            s.mDir.y *= inv;
+            s.mDir.z *= inv;
+            Time1CD5D0 from = arg0->mFrom18;
+            Time1CD5D0 to = arg0->mFound2C;
+            if (func_0020E7F8__FPvT0(&s, &from, &to, 0, &a, &b, 0, &arg0->mFound2C, least * len * inv))
+                arg0->mField28 = 0x11;
+            if (e == arg2)
+                break;
+            e = NextAround1CD0A0(e);
+        }
+    }
+}
+#endif

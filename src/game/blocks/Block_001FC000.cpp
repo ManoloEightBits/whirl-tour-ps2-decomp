@@ -1422,3 +1422,117 @@ void func_001FD848(char *arg0)
         func_0020B428__FPCfPf(arg0 + 0x10, mat);
     }
 }
+
+extern "C" char *func_001FDD40__FiP12UnkObj1FDA70(int, char *);
+extern "C" char *func_001CADE8(void *);
+extern "C" void func_00209AA8__FPviT0(const void *, const void *, void *);
+extern "C" void func_00208C38__FP11Vec4_208C38PC8PhysVec3N21(void *, const void *, const void *, const void *);
+extern "C" void func_00208D58__FPf(void *);
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+extern "C" void func_001F4700__FP15UnkIVPObj1F48A0P5Vec3f(void *, void *);
+
+struct Side1FC9F8 { char pad00[0x1A]; s16 mCount1A; };
+
+struct Edge1FC9F8 { u16 mPoint00; u16 pad02; };
+
+struct Tri1FC9F8
+{
+    int mField00;
+    Edge1FC9F8 mEdges04[3];
+};
+
+struct Ledge1FC9F8
+{
+    int mPoints00;
+    char pad04[8];
+    s16 mCount0C;
+    s16 pad0E;
+
+    const char *point(const Edge1FC9F8 *edge)
+    {
+        const char *p = (const char *)this;
+        p += mPoints00;
+        p += edge->mPoint00 * 0x10;
+        return p;
+    }
+};
+
+static inline char *Cache1FC9F8(char *hull)
+{
+    if (*(char **)(hull + 0x40) == 0)
+        *(char **)(hull + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(hull + 0x14) + 0x94), hull);
+    if (*(u8 *)(hull + 0x78) < 8)
+    {
+        int now = *(int *)(*(char **)(hull + 0x14) + 0x11C);
+        char *c = *(char **)(hull + 0x40);
+        if (*(int *)c < now)
+            func_001FD848((UnkCache1FDA70 *)c, (UnkCache1FDA70 *)c);
+    }
+    return *(char **)(hull + 0x40);
+}
+
+static inline int Flag1FC9F8(char *obj)
+{
+    if ((int)(*(u64 *)*(char **)(obj + 0x9C) >> 2) & 3)
+        return 1;
+    return 0;
+}
+
+// Pushes one of two objects that overlap out of the other, along the face of the other's ledge nearest to its centre.
+void func_001FC9F8(char *arg0, char *arg1, char *arg2, char *arg3)
+{
+    char *objs[2];
+    objs[0] = arg2;
+    objs[1] = arg3;
+    int idx = Flag1FC9F8(objs[1]);
+    if (!((int)(*(u64 *)*(char **)(objs[idx] + 0x9C) >> 2) & 3))
+    {
+        func_001FC880(arg0, arg2, arg3);
+        return;
+    }
+    if (((Side1FC9F8 *)(arg1 + 0x18))[idx].mCount1A >= 3)
+    {
+        func_001FC880(arg0, arg2, arg3);
+        return;
+    }
+    char *other = objs[1 - idx];
+    VuVec at, local, pick;
+    VuCopy(&at, *(char **)(other + 0x9C) + 0x130);
+    char *cache = Cache1FC9F8(objs[idx]);
+    f32 best = -1e20f;
+    func_00209AA8__FPviT0(cache + 0x20, &at, &local);
+    Ledge1FC9F8 *ledge = (Ledge1FC9F8 *)func_001CADE8(&((Side1FC9F8 *)(arg1 + 0x18))[idx]);
+    pick.x = 1.0f;
+    pick.y = 0.0f;
+    pick.z = 0.0f;
+    Tri1FC9F8 *tri = (Tri1FC9F8 *)(ledge + 1);
+    for (int i = 0; i < ledge->mCount0C; i++, tri++)
+    {
+
+        VuVec p[3];
+        VuVec plane;
+        VuCopy(&p[0], ledge->point(&tri->mEdges04[0]));
+        VuCopy(&p[1], ledge->point(&tri->mEdges04[1]));
+        VuCopy(&p[2], ledge->point(&tri->mEdges04[2]));
+        func_00208C38__FP11Vec4_208C38PC8PhysVec3N21(&plane, &p[0], &p[2], &p[1]);
+        func_00208D58__FPf(&plane);
+        f32 dist = plane.x * local.x + plane.y * local.y + plane.z * local.z + plane.w;
+        if (dist > best)
+        {
+            best = dist;
+            VuCopy(&pick, &plane);
+        }
+    }
+    VuVec world, push;
+    MatMulVec209B20__FPvN20(cache + 0x20, &pick, &world);
+    VuCopy(&push, &world);
+    VtEntry1FC880 *vt = *(VtEntry1FC880 **)(arg0 + 4);
+    f32 f = vt[6].fn(arg0 + vt[6].delta, arg2, arg3);
+    if (*(u8 *)(*(char **)(other + 0x9C) + 0x70) < 8)
+    {
+        push.x *= f;
+        push.y *= f;
+        push.z *= f;
+        func_001F4700__FP15UnkIVPObj1F48A0P5Vec3f(other, &push);
+    }
+}

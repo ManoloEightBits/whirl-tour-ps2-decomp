@@ -965,3 +965,69 @@ void func_001D32C8(char *arg0, char *arg1, int arg2)
     }
 }
 #endif
+
+extern "C" void func_001D28A0(void *, void *);
+
+struct Ball1D2DD8
+{
+    int mRight;               // offset of the second child, 0 in a leaf
+    int mLeaf;                // offset of the leaf
+    f32 mCentre[3];           // 0x8
+    f32 mRadius;              // 0x14
+    int field_0x18;
+};
+
+struct Ray1D2DD8
+{
+    char pad00[0x10];
+    f32 mMid[3];              // 0x10
+    char pad1C[0x14];
+    f32 mDir[4];              // 0x30
+    char pad40[0x8];
+    f32 mLength;              // 0x48
+};
+
+struct Vec1D2DD8 : VuVec
+{
+    void Set(const f32 *p) { x = p[0]; y = p[1]; z = p[2]; }
+    void Sub(const Vec1D2DD8 *a, const f32 *b) { f32 i = a->x - b[0]; f32 j = a->y - b[1]; f32 k = a->z - b[2]; x = i; y = j; z = k; }
+};
+
+static inline int Hits1D2DD8(const Ray1D2DD8 *ray, const Ball1D2DD8 *ball)
+{
+    Vec1D2DD8 at, d, c;
+    at.Set(ball->mCentre);
+    d.Sub(&at, ray->mMid);
+    f32 r = ball->mRadius;
+    f32 reach = ray->mLength * 0.5f + r;
+    f32 rr = r * r;
+    reach *= reach;
+    f32 dist = d.x * d.x + d.y * d.y + d.z * d.z;
+    if (dist >= reach)
+        return 0;
+    if (dist < rr)
+        return 1;
+    VuCross(&c, ray->mDir, &d);
+    f32 left = rr - (c.x * c.x + c.y * c.y + c.z * c.z);
+    if (left >= -0.01f)
+        return 1;
+    return 0;
+}
+
+// Walks a tree of balls with a ray and hands every leaf it reaches on.
+void func_001D2DD8(void *arg0, void *arg1)
+{
+    Ball1D2DD8 *ball = (Ball1D2DD8 *)arg1;
+    if (Hits1D2DD8((Ray1D2DD8 *)arg0, ball))
+    {
+        if (ball->mRight == 0)
+        {
+            func_001D28A0(arg0, (char *)ball + ball->mLeaf);
+        }
+        else
+        {
+            func_001D2DD8(arg0, ball + 1);
+            func_001D2DD8(arg0, (char *)ball + ball->mRight);
+        }
+    }
+}

@@ -954,3 +954,134 @@ void func_001EE408(char *arg0, char *arg1)
     *(int *)(arg0 + 0xE0) = slides;
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001ED398: about 200 of 342 words differ, nearly all in the two inlined energy sums (order of the float loads and products); the
+// `volatile` store in the list constructor gives the game's address registers, its natural form is not known.
+extern "C" char *func_001EB550(int, int *, int *, int, int);
+extern "C" char *func_001E25E0__FP9Obj1E1DA8ii(int, void *, void *);
+extern "C" void func_001EDB18(char *, void *, void *, f32);
+extern "C" void func_001EDD00__FPcT0iT0T0(void *, void *, int, void *, void *);
+extern "C" void ActionFree20A0E8__FPv(void *);
+extern "C" void func_001DCC40__FP12UnkObj1DCC40i(void *, void *);
+extern "C" void func_001F5878(void *, void *, void *);
+
+struct Time1ED398 { f32 whole, part; };
+
+struct List1ED398
+{
+    u16 mCap00;
+    u16 mCount02;
+    void *mData04;
+
+    List1ED398()
+    {
+        mCap00 = 0;
+        mCount02 = 0;
+        *(volatile int *)&mData04 = 0;
+    }
+    ~List1ED398()
+    {
+        if (mData04 != this + 1)
+        {
+            if (mData04 != 0)
+                ActionFree20A0E8__FPv(mData04);
+            mData04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct Solver1ED398
+{
+    int mField00;
+    int mField04;
+    List1ED398 mList08;
+    List1ED398 mList10;
+    List1ED398 mList18;
+    int mField20;
+};
+
+struct Event1ED398
+{
+    f32 mSince00;
+    char *mEnv04;
+    char *mContact08;
+};
+
+// The energy of a core: half of the mass by the square of the speed plus half of the spin with its inertia.
+static inline f32 Energy1ED398(char *core, VuVec &t)
+{
+    const f32 *w = (const f32 *)(core + 0xA0);
+    const f32 *k = (const f32 *)(core + 0x20);
+    const f32 *v = (const f32 *)(core + 0xB0);
+    f32 x = w[0] * k[0];
+    f32 y = w[1] * k[1];
+    f32 z = w[2] * k[2];
+    t.x = x;
+    t.y = y;
+    t.z = z;
+    f32 speed = 0.5f * (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    return *(f32 *)(core + 0x2C) * speed + 0.5f * (t.x * w[0] + t.y * w[1] + t.z * w[2]);
+}
+
+// Solves an impact between two objects: makes the contact, runs the solver, stores the energy each core lost in the
+// contact and tells the listeners.
+void func_001ED398(void *arg0Ptr, void *arg1Ptr, void *arg2Ptr)
+{
+    char *arg0 = (char *)arg0Ptr;
+    char *arg1 = (char *)arg1Ptr;
+    char *arg2 = (char *)arg2Ptr;
+    char *a = *(char **)(arg1 + 0x9C);
+    char *b = *(char **)(arg2 + 0x9C);
+    int near;
+    int type = *(u8 *)(arg1 + 0x78);
+    if (type >= 8)
+        near = *(int *)(a + 0x16C);
+    else
+        near = *(int *)(b + 0x16C);
+    int handle, made;
+    char *next = func_001EB550((int)arg0, &handle, &made, near, 1);
+    char *contact = *(char **)(next + 0x40);
+    char *group = func_001E25E0__FP9Obj1E1DA8ii(handle, a, b);
+    char *side = arg0 + 0x18;
+    Time1ED398 now, last;
+    Time1ED398 start = *(Time1ED398 *)(*(char **)(*(char **)(side + 0x10) + 0x14) + 0x104);
+    now = start;
+    last = *(Time1ED398 *)(group + 0x24);
+    *(Time1ED398 *)(group + 0x24) = now;
+    char *env = *(char **)(*(char **)(side + 0x10) + 0x14);
+    f32 speed = func_001EE648(next, *(void **)(arg1 + 0x14));
+    char *ca = *(char **)(*(char **)(contact + 0x30) + 0x9C);
+    char *cb = *(char **)(*(char **)(contact + 0x34) + 0x9C);
+    VuVec t;
+    f32 beforeA = Energy1ED398(ca, t);
+    f32 beforeB = Energy1ED398(cb, t);
+    func_001EDB18(contact, &start, next, speed);
+    VuVec dir;
+    VuCopy(&dir, contact + 0x10);
+    if ((int)(*(u64 *)b >> 2) & 3)
+    {
+        dir.x = -dir.x;
+        dir.y = -dir.y;
+        dir.z = -dir.z;
+    }
+    {
+        Solver1ED398 solver;
+        func_001EDD00__FPcT0iT0T0(&solver, arg0, handle, group, next);
+    }
+    *(f32 *)(contact + 0x48) = Energy1ED398(ca, t) - beforeA;
+    *(f32 *)(contact + 0x4C) = Energy1ED398(cb, t) - beforeB;
+    Event1ED398 event;
+    event.mContact08 = contact;
+    event.mEnv04 = env;
+    event.mSince00 = now.whole - last.whole + now.part - last.part;
+    VuCopy(contact + 0x10, &dir);
+    func_001DCC40__FP12UnkObj1DCC40i(env, &event);
+    if (*(u64 *)(arg1 + 0x78) & 0x2000)
+        func_001F5878(*(void **)(env + 0xC), arg1, &event);
+    if (*(u64 *)(arg2 + 0x78) & 0x2000)
+        func_001F5878(*(void **)(env + 0xC), arg2, &event);
+}
+#endif

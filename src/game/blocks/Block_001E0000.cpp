@@ -1216,3 +1216,69 @@ void func_001E3050(char *arg0, char *arg1)
         } while (c != 0);
     }
 }
+
+struct List1E3340
+{
+    u16 mCap00;
+    u16 mCount02;
+    char **mElems04;
+
+    int len() const { return mCount02; }
+    char *at(int i) const { return mElems04[i]; }
+};
+
+// How fast the two bodies of a contact come together along its axis.
+static inline f32 Closing1E3340(const char *pair)
+{
+    f32 v = 0.0f;
+    const char *a = *(char **)(pair + 0x70);
+    if (a != 0)
+        v = Along1E3050(a, pair, 0);
+    const char *b = *(char **)(pair + 0x74);
+    if (b != 0)
+        v -= Along1E3050(b, pair, 1);
+    return v;
+}
+
+// One step for one contact: the push that removes its speed and error, with the sum of its pushes kept positive.
+static inline void Solve1E3340(char *pair, int i, f32 *sum, const f32 *error, f32 errorScale, f32 speedScale)
+{
+    f32 f = (Closing1E3340(pair) * speedScale + error[i] * errorScale) * *(f32 *)(pair + 0x68);
+    f32 old = sum[i];
+    f32 zero = 0.0f;
+    f32 now = old + f;
+    if (now < zero)
+    {
+        f = -old;
+        now = 0.0f;
+    }
+    sum[i] = now;
+    PushBoth1E3050(pair, f);
+}
+
+// Two passes over the contacts of a list, backwards and forwards, adding each one's speed to its error after each pass.
+// Returns the sum of the squared errors of the contacts that push.
+f32 func_001E3340(char *arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4)
+{
+    for (int i = ((List1E3340 *)(arg0 + 0x24))->len() - 1; i >= 0; i--)
+    {
+        char *pair = ((List1E3340 *)(arg0 + 0x24))->at(i);
+        Solve1E3340(pair, i, arg1, arg2, arg3, arg4);
+    }
+    for (int i = ((List1E3340 *)(arg0 + 0x24))->len() - 1; i >= 0; i--)
+        arg2[i] += Closing1E3340(((List1E3340 *)(arg0 + 0x24))->at(i));
+    for (int i = 0; i < ((List1E3340 *)(arg0 + 0x24))->len(); i++)
+    {
+        char *pair = ((List1E3340 *)(arg0 + 0x24))->at(i);
+        Solve1E3340(pair, i, arg1, arg2, arg3, arg4);
+    }
+    f32 total = 0.0f;
+    for (int i = ((List1E3340 *)(arg0 + 0x24))->len() - 1; i >= 0; i--)
+    {
+        f32 e = arg2[i] + Closing1E3340(((List1E3340 *)(arg0 + 0x24))->at(i));
+        if (arg1[i] != 0.0f)
+            total += e * e;
+        arg2[i] = e;
+    }
+    return total;
+}

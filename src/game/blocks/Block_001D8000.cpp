@@ -1460,3 +1460,267 @@ void func_001D88F0(const char *arg0, const char *arg1, const void *arg2, const v
     arg8[1] = a.y - b.y;
     arg8[2] = a.z - b.z;
 }
+
+extern "C" void func_001F5310__Fi(void *);
+extern "C" void func_001DBE08__FPf(void *);
+extern "C" void *memset(void *, int, unsigned int);
+extern "C" void *func_001FE318__FPvi(void *, int);
+extern "C" void *InitActiveValueManager202198__FP12UnkObj202198i(void *, int);
+extern "C" void *func_001C6520__FPvi(void *, int);
+extern "C" void *func_001FCED0__FPvi(void *, int);
+extern "C" void *func_001FCE20__FP12UnkObj1FCE20i(void *, int);
+extern "C" void *InitZeroed211950__FPPv(void *);
+extern "C" void func_001DBE20__FP12UnkObj1DBE20f(void *, f32);
+extern "C" void *func_001F7400__FP12UnkObj1F7400i(void *, void *);
+extern "C" void *func_001FA300__FPci(void *, void *);
+extern "C" void *func_001FC338__FPc(void *);
+extern "C" void *func_001CB580__FPci(void *, void *);
+extern "C" void *func_0020F478__FPc(void *);
+extern "C" void *func_001FD768__FPc(void *);
+extern "C" void *func_001D1FA0__FP13UnkTune1D1FA0ii(void *, void *, int);
+extern "C" void *InitZeroed1FE7F0__FPPv(void *);
+extern "C" void *func_001FDE10__FP12UnkObj1FDE10i(void *, int);
+extern "C" void *func_0020A408__Fi(void *);
+extern "C" void func_0020A1C8(void *, int, int);
+extern "C" double func_002472E8__Fd(double);
+extern "C" f32 expf__Fv(f32);
+extern "C" void func_001D0808__Fv();
+extern "C" void func_001CED08__Fv();
+extern "C" char *CopyString20CD70__FPCc(const char *);
+extern "C" void func_001FEAB8__FPv(void *);
+extern "C" void func_001FEA68__FPPvi(void *, const char *);
+extern "C" void func_001FEB50__FPPvi(void *, int);
+extern "C" void func_002090B0__FPv(void *);
+extern "C" void *CreateBall1DC7A0__FP12UnkObj1DC7A0iiii(void *, void *, void *, int, void *);
+extern char data_002AB900[]; // vtable of IVP_Standard_Gravity_Controller
+
+struct List1DA410
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mElems04;
+
+    List1DA410()
+    {
+        mCap00 = 0;
+        mCount02 = 0;
+        mElems04 = 0;
+    }
+    void Add(void *e)
+    {
+        if (mCount02 >= mCap00)
+            func_0020D0B0(this);
+        mElems04[mCount02] = e;
+        mCount02++;
+    }
+};
+
+struct Sub1DA410_34
+{
+    int mOwner00;
+    char pad04[0x50];
+
+    Sub1DA410_34() { func_001F5310__Fi(this); }
+};
+
+struct Sub1DA410_88
+{
+    f32 mField00;
+
+    Sub1DA410_88() { func_001DBE08__FPf(this); }
+};
+
+struct Time1DA410 { f32 base, frac; };
+
+struct Tpl1DA410
+{
+    char pad00[0xC];
+    int mField0C;
+    char pad10[0x44];
+    void *mMatrix54;
+    char pad58[8];
+};
+
+struct Ball1DA410 { f32 mRadius00; };
+
+struct Setup1DA410
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    void *mField0C;
+    void *mField10;
+    int mField14;
+    void *mField18;
+    void *mField1C;
+    void *mField20;
+    void *mField24;
+    void *mField28;
+    void *mField2C;
+};
+
+struct Manager1DA410
+{
+    int mField00;
+    List1DA410 mEnvs04;
+};
+
+// The physics environment: 0x160 bytes, one sub-object per service.
+struct Env1DA410
+{
+    void *mGravity00;
+    void *mField04;
+    void *mField08;
+    void *mField0C;
+    void *mField10;
+    void *mField14;
+    void *mField18;
+    void *mField1C;
+    void *mField20;
+    void *mField24;
+    void *mField28;
+    int mField2C;
+    void *mStatic30;
+    Sub1DA410_34 mSub34;
+    Sub1DA410_88 mSub88;
+    void *mField8C;
+    void *mField90;
+    void *mField94;
+    void *mField98;
+    void *mField9C;
+    void *mFieldA0;
+    void *mFieldA4;
+    char padA8[4];
+    f32 mStepAC;
+    char padB0[0x24];
+    List1DA410 mListD4;
+    List1DA410 mListDC;
+    List1DA410 mListE4;
+    List1DA410 mListEC;
+    char *mNameF4;
+    int mFieldF8;
+    int mFieldFC;
+    Manager1DA410 *mManager100;
+    Time1DA410 mNow104;
+    Time1DA410 mNext10C;
+    char pad114[8];
+    int mField11C;
+    char pad120[4];
+    s16 mField124;
+    s16 pad126;
+    int mField128;
+    f32 mField12C;
+    List1DA410 mList130;
+    List1DA410 mList138;
+    char pad140[0x10];
+    int mField150;
+    char pad154[0xC];
+
+    Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, int arg4);
+};
+
+#ifdef NON_MATCHING
+// 0x001DA410: everything but two places matches. The retail assembler loads the double 0.9f from .rodata (`lui $at`, `ld`: how it
+// expands `li.d`; the only such constant outside the runtime), ps2eeas builds it with 4 instructions. And the stores of mNameF4 and
+// mFieldFC come out swapped (2 words): every order of the four statements, inline setters, other forms of the ball's
+// struct and `do { } while (0)` were tried.
+// Builds the physics environment: the services arg2 does not give are created here, then the gravity, the list of
+// the manager, the clock, the two memory areas and the object "static_object".
+Env1DA410::Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, int arg4)
+{
+    memset(this, 0, 0x160);
+    mField128 = 5;
+    mSub88.mField00 = 0.3f;
+    mSub34.mOwner00 = (int)this;
+    if ((mField9C = arg2->mField0C) == 0)
+        mField9C = func_001FE318__FPvi(__builtin_new(8), 1);
+    if ((mField98 = arg2->mField28) == 0)
+        mField98 = InitActiveValueManager202198__FP12UnkObj202198i(__builtin_new(0x28), 1);
+    if ((mField18 = arg2->mField10) == 0)
+        mField18 = func_001C6520__FPvi(__builtin_new(8), 1);
+    if ((mField20 = arg2->mField1C) == 0)
+        mField20 = func_001FCED0__FPvi(__builtin_new(8), 1);
+    if ((mField24 = arg2->mField20) == 0)
+        mField24 = func_001FCE20__FP12UnkObj1FCE20i(__builtin_new(0x14), 1);
+    if (arg2->mField24 == 0)
+        mList138.Add(InitZeroed211950__FPPv(__builtin_new(4)));
+    else
+        mList138.Add(arg2->mField24);
+    mField2C = arg2->mField14;
+    void **gravity = (void **)__builtin_new(0x20);
+    *gravity = data_002AB900;
+    mGravity00 = gravity;
+    {
+        VuVec g;
+        g.x = 0.0f;
+        g.y = 9.83f;
+        g.z = 0.0f;
+        func_001DBEB0((char *)this, &g);
+        VuCopy((char *)mGravity00 + 0x10, &g);
+    }
+    arg1->mEnvs04.Add(this);
+    void **back = (void **)__builtin_new(4);
+    *back = this;
+    mField90 = back;
+    func_001DBE20__FP12UnkObj1DBE20f(this, 1.0f / 66.0f);
+    mField0C = func_001F7400__FP12UnkObj1F7400i(__builtin_new(0x18), this);
+    mField08 = func_001FA300__FPci(__builtin_new(0x1A8), this);
+    mField04 = func_001FC338__FPc(__builtin_new(0x1C));
+    mField10 = func_001CB580__FPci(__builtin_new(0x18), this);
+    mField14 = func_0020F478__FPc(__builtin_new(0x17C));
+    mField8C = func_001FD768__FPc(__builtin_new(0x20));
+    mField1C = arg2->mField2C;
+    if (arg2->mField2C == 0)
+        mField1C = func_001D1FA0__FP13UnkTune1D1FA0ii(__builtin_new(0x34), this, 1);
+    if (arg2->mField18 == 0)
+        mField28 = InitZeroed1FE7F0__FPPv(__builtin_new(0xA4));
+    else
+        mField28 = arg2->mField18;
+    mField94 = func_001FDE10__FP12UnkObj1FDE10i(__builtin_new(0xC), arg2->mField00);
+    mManager100 = arg1;
+    mField11C = 1;
+    {
+        Time1DA410 t;
+        t.base = 0.0f;
+        t.frac = 0.0f;
+        mNow104 = t;
+    }
+    {
+        Time1DA410 t;
+        f32 step = mStepAC;
+        t.base = (f32)(int)step;
+        t.frac = step - t.base;
+        mNext10C = t;
+    }
+    mFieldA0 = func_0020A408__Fi(__builtin_new(0x14));
+    mFieldA4 = func_0020A408__Fi(__builtin_new(0x14));
+    int half = arg2->mField08 >> 1;
+    func_0020A1C8(mFieldA0, arg2->mField04, half);
+    func_0020A1C8(mFieldA4, arg2->mField04 + half, half);
+    mField124 = 10;
+    double rate = func_002472E8__Fd(0.9f);
+    f32 step = mStepAC;
+    mField12C = expf__Fv((f32)rate * step);
+    func_001D0808__Fv();
+    func_001CED08__Fv();
+    Ball1DA410 ball;
+    char *name = CopyString20CD70__FPCc(arg3);
+    mFieldF8 = arg4;
+    ball.mRadius00 = 1.0f;
+    mFieldFC = 10;
+    mNameF4 = name;
+    Tpl1DA410 tpl;
+    func_001FEAB8__FPv(&tpl);
+    func_001FEA68__FPPvi(&tpl, "static_object");
+    tpl.mField0C = 1;
+    VuMat m;
+    func_002090B0__FPv(&m);
+    VuSetZero(&m.pos);
+    tpl.mMatrix54 = &m;
+    VuVec quat;
+    VuSetZero(&quat);
+    mStatic30 = CreateBall1DC7A0__FP12UnkObj1DC7A0iiii(this, &ball, &tpl, 0, &quat);
+    func_001FEB50__FPPvi(&tpl, 2);
+    mField150 = 123456;
+}
+#endif

@@ -1698,3 +1698,138 @@ void func_001F0AB8(char *arg0, const f32 *arg1, char *arg2, int arg3, char *arg4
             ((Flags1F08A8 *)(arg4 + 0x50))->state = 1;
     }
 }
+
+extern "C" void func_0020B428__FPCfPf(const void *, void *);
+extern "C" void Set1D8D30__14UnkVec2_1D8D30ff(void *, f32, f32);
+extern "C" void func_001D7710__FPc(void *);
+extern "C" void func_001D9BB8__FPcPv(void *, void *);
+extern "C" void func_001D9788__FPcPCf(void *, const void *);
+
+struct Shape1F2820
+{
+    virtual void Slot0() = 0;
+    virtual void Slot1(void *pos) = 0;
+    virtual void Slot2(void *pos, f32 *radius, f32 *extra) = 0;
+    virtual void Slot3(void *inertia) = 0;
+};
+
+struct Obj1F2820
+{
+    int mType00;
+    char pad04[0x14];
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2(void *m) = 0;
+};
+
+struct Time1F2820 { f32 base, frac; };
+
+inline f32 Since1F2820(Time1F2820 now, Time1F2820 then)
+{
+    return now.base - then.base + now.frac - then.frac;
+}
+
+// A time step with its inverse (the constructor out of line is func_001F6F58).
+struct Step1F2820
+{
+    f32 mDt00;
+    f32 mInv04;
+    void *mEnv08;
+
+    Step1F2820(void *env, f32 dt)
+    {
+        mEnv08 = env;
+        mDt00 = dt;
+        if (dt > 1e-10f)
+            mInv04 = 1.0f / dt;
+        else
+            mInv04 = 1e10f;
+    }
+};
+
+// Sets radius, inertia, mass and damping of the core of arg0 from the template arg2, and places it.
+void func_001F2820(Obj1F2820 *arg0, char *arg1, char *arg2)
+{
+    VuVec pos;
+    VuVec quat;
+    VuMat m;
+    VuSetZero(&quat);
+    int type = arg0->mType00;
+    char *at = *(char **)(arg2 + 0x54);
+    if (at != 0)
+        VuCopy(&pos, at + 0x30);
+    else
+        (*(Shape1F2820 **)((char *)arg0 + 0x84))->Slot1(&pos);
+    func_0020B428__FPCfPf(&quat, &m);
+    VuCopy(&m.pos, &pos);
+    arg0->Slot2(&m);
+    char *core = *(char **)((char *)arg0 + 0x9C);
+    f32 radius, extra;
+    switch (type)
+    {
+    case 2:
+        (*(Shape1F2820 **)((char *)arg0 + 0x84))->Slot2(&pos, &radius, &extra);
+        break;
+    case 3:
+        radius = 0.0f;
+        extra = 0.0f;
+        break;
+    default:
+        *(int *)0 = 0;
+        break;
+    }
+    radius += *(f32 *)((char *)arg0 + 0x98);
+    Set1D8D30__14UnkVec2_1D8D30ff(core, radius, extra);
+    f32 mass = *(f32 *)(arg2 + 0x18);
+    if (mass < 0.003f)
+        mass = 1.0f;
+    f32 *inert = (f32 *)(core + 0x20);
+    void *to = inert;
+    if (*(int *)(arg2 + 0x1C) != 0)
+    {
+        VuVec v;
+        switch (type)
+        {
+        case 2:
+            (*(Shape1F2820 **)((char *)arg0 + 0x84))->Slot3(&v);
+            break;
+        case 3:
+            v.z = v.y = v.x = 0.4f * radius * radius;
+            break;
+        default:
+            *(int *)0 = 0;
+            break;
+        }
+        f32 *k = (f32 *)(arg2 + 0x20);
+        f32 x = v.x * k[0] * mass;
+        f32 y = v.y * k[1] * mass;
+        f32 z = v.z * k[2] * mass;
+        inert[0] = x;
+        inert[1] = y;
+        inert[2] = z;
+    }
+    else
+    {
+        VuCopy(to, arg2 + 0x20);
+    }
+    if (*(f32 *)(arg2 + 0x30) != 0.0f)
+    {
+        f32 least = Length208178__8PhysVec3((Vec3f *)inert) * *(f32 *)(arg2 + 0x30);
+        for (int i = 0; i < 3; i++)
+        {
+            if (inert[i] < least)
+                inert[i] = least;
+        }
+    }
+    inert[3] = mass;
+    *(f32 *)(core + 0x50) = *(f32 *)(arg2 + 0x34);
+    VuCopy(core + 0x30, arg2 + 0x40);
+    VuMat inv;
+    func_002068E8(&inv, &m);
+    VuSetZero(core + 0xA0);
+    VuSetZero(core + 0xB0);
+    func_001D7710__FPc(core);
+    func_001D9BB8__FPcPv(core, &m);
+    Step1F2820 step(arg1, Since1F2820(*(Time1F2820 *)(arg1 + 0x10C), *(Time1F2820 *)(arg1 + 0x104)));
+    func_001D9788__FPcPCf(core, &step);
+}

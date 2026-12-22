@@ -62,8 +62,8 @@ public:
 
     virtual ~IVP_Controller_Golem();                                   // slot 7: 0x00222658
     virtual void Slot4(PhysTime222738 dt);                // slot 4: 0x00222738
-    virtual void Slot5(void *arg0, void *arg1);   // slot 5: 0x00221C30 (not matched yet)
-    virtual void Slot8() = 0;                                          // slot 8
+    virtual void Slot5(void *arg0, void *arg1);   // slot 5: 0x00221C30
+    virtual int Slot8(void *arg, int which) = 0;                       // slot 8: too far in place (0) or in turn (1)
 };
 
 // The attacher of IVP_Controller_Buoyancy to cores: a template chain (IVP_Listener_Set_Active<IVP_Core> is a
