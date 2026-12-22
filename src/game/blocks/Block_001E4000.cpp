@@ -762,6 +762,8 @@ void func_001E4580(char *arg0)
 extern "C" f32 func_001D8CA0__FiPvT1(void *, f32 *, f32 *, void *, void *, void *);
 
 #ifdef NON_MATCHING
+// 0x001E4B70: 61 instructions against 58: the game has the three pointers in the argument registers from the start, ours copies them.
+// Tried: every order of the sums, an inline add, the pointers with and without locals, cpp_permute.
 f32 func_001E4B70(char *arg0)
 {
     f32 sp0[3];
@@ -774,12 +776,18 @@ f32 func_001E4B70(char *arg0)
         f32 *p90 = (f32 *)(v1 + 0x90);
         f32 *pA0 = (f32 *)(v1 + 0xA0);
         f32 *pB0 = (f32 *)(v1 + 0xB0);
-        sp0[0] = pB0[0] + p90[0];
-        sp0[1] = pB0[1] + p90[1];
-        sp0[2] = pB0[2] + p90[2];
-        sp10[0] = pA0[0] + p80[0];
-        sp10[1] = pA0[1] + p80[1];
-        sp10[2] = pA0[2] + p80[2];
+        f32 a2 = pB0[2] + p90[2];
+        f32 a0 = pB0[0] + p90[0];
+        f32 a1 = pB0[1] + p90[1];
+        sp0[2] = a2;
+        sp0[0] = a0;
+        sp0[1] = a1;
+        f32 c2 = pA0[2] + p80[2];
+        f32 c0 = pA0[0] + p80[0];
+        f32 c1 = pA0[1] + p80[1];
+        sp10[2] = c2;
+        sp10[0] = c0;
+        sp10[1] = c1;
         sum += func_001D8CA0__FiPvT1(v1, sp0, sp10, pB0, p80, pA0);
     }
     return sum;
@@ -788,8 +796,6 @@ f32 func_001E4B70(char *arg0)
 
 #include "common/vu0.h"
 
-#ifdef NON_MATCHING
-// 0x001E4770: still differs from the game.
 void func_001E4770(char *arg0)
 {
     for (int i = ((UnkPtrVec *)(arg0 + 0x2C))->Count() - 1; i >= 0; i--)
@@ -802,7 +808,9 @@ void func_001E4770(char *arg0)
             char *s = (char *)((UnkPtrVec *)(arg0 + 0x34))->At(j);
             if (*(u64 **)(s + 0x30) == core || *(u64 **)(s + 0x34) == core)
             {
-                if (!(((int)(**(u64 **)(s + 0x30) >> 2) | (int)(**(u64 **)(s + 0x34) >> 2)) & 3))
+                int a = (int)(**(u64 **)(s + 0x30) >> 2) & 3;
+                int c = (int)(**(u64 **)(s + 0x34) >> 2) & 3;
+                if ((a | c) == 0)
                     count++;
             }
         }
@@ -813,4 +821,3 @@ void func_001E4770(char *arg0)
         }
     }
 }
-#endif

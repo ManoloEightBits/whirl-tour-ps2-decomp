@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/vu0.h"
 
 struct UnkNode1EF5F8
 {
@@ -224,6 +225,9 @@ struct Vec1EFB70
     u16 mCap;
     u16 mCount;
     void **mData;
+
+    int len() { return mCount; }
+    void *at(int i) { return (void *)mData[i]; }
 };
 
 struct UnkVtbl1EFB70
@@ -245,7 +249,8 @@ void func_00209708(void *, void *, void *);
 void func_002068E8(void *, void *);
 
 #ifdef NON_MATCHING
-// 0x001EFB70: still differs from the game.
+// 0x001EFB70: 99 instructions against 95: ours needs one register more and spills i. Tried: VuMat locals in each scope, the list through
+// inline methods.
 void func_001EFB70(char *arg0)
 {
     char sp0[0x40];
@@ -258,10 +263,9 @@ void func_001EFB70(char *arg0)
         int k = 2;
         do { k--; } while (k != -1);
         func_00206660(*(char **)(arg0 + 0x28) + 0x100, elem + 0x100, sp0);
-        Vec1EFB70 *v = (Vec1EFB70 *)(elem + 0x5C);
-        for (int j = v->mCount - 1; j >= 0; j--)
+        for (int j = ((Vec1EFB70 *)(elem + 0x5C))->len() - 1; j >= 0; j--)
         {
-            UnkVtbl1EFB70 *s = (UnkVtbl1EFB70 *)v->mData[j];
+            UnkVtbl1EFB70 *s = (UnkVtbl1EFB70 *)((Vec1EFB70 *)(elem + 0x5C))->at(j);
             int k2 = 2;
             do { k2--; } while (k2 != -1);
             GetLocalMatrix1F3E90((int)s, sp40);
@@ -490,71 +494,64 @@ void func_001EDF78(char *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x001EDD00: 135 of 150 words differ
+struct UnkVec1EDD00
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mElems04;
+
+    int len() { return mCount02; }
+    void *at(int i) { return mElems04[i]; }
+    void add(void *x)
+    {
+        if (mCount02 >= mCap00)
+            GrowPtrVec20D0B0(this);
+        mElems04[mCount02] = x;
+        mCount02++;
+    }
+};
+
 int func_001EE070(void *);
 void func_001EE940(void *);
 
 void func_001EDD00(char *arg0, char *arg1, int arg2, char *arg3, char *arg4)
 {
-    struct Bit64 { s64 flags : 2; };
-    Bit64 *temp_a1 = *(Bit64 **)(*(char **)(arg4 + 0x10) + 0x9C);
-    Bit64 *temp_s1 = *(Bit64 **)(*(char **)(arg4 + 0x24) + 0x9C);
+    int unused[2];
+    u64 *temp_a1 = *(u64 **)(*(char **)(arg4 + 0x10) + 0x9C);
+    u64 *temp_s1 = *(u64 **)(*(char **)(arg4 + 0x24) + 0x9C);
     *(int *)(arg0 + 0x20) = arg2;
     *(int *)(arg0 + 4) = 0;
     *(int *)arg0 = *(int *)(*(char **)(arg3 + 0x30) + 0xC);
-    if (temp_a1 != 0 && !temp_a1->flags)
+    if (temp_a1 != 0 && !((int)(*temp_a1 >> 2) & 3))
     {
         func_001EF458((UnkObj1EF458 *)arg0, (UnkArg1EF458 *)temp_a1, (UnkElem1EF458 *)arg3);
     }
-    Bit64 *temp_s2 = *(Bit64 **)(arg3 + 0x30);
-    char *temp_s0 = arg0 + 0x10;
-    if (!temp_s2->flags)
-    {
-        if (*(u16 *)(temp_s0 + 2) >= *(u16 *)(arg0 + 0x10))
-        {
-            GrowPtrVec20D0B0(temp_s0);
-        }
-        ((Bit64 **)*(int *)(temp_s0 + 4))[*(u16 *)(temp_s0 + 2)] = temp_s2;
-        *(u16 *)(temp_s0 + 2) = *(u16 *)(temp_s0 + 2) + 1;
-    }
-    if (temp_s1 != 0 && !temp_s1->flags)
+    u64 *temp_s2 = *(u64 **)(arg3 + 0x30);
+    if (!((int)(*temp_s2 >> 2) & 3))
+        ((UnkVec1EDD00 *)(arg0 + 0x10))->add(temp_s2);
+    if (temp_s1 != 0 && !((int)(*temp_s1 >> 2) & 3))
     {
         func_001EF458((UnkObj1EF458 *)arg0, (UnkArg1EF458 *)temp_s1, (UnkElem1EF458 *)arg3);
     }
-    Bit64 *temp_s1_2 = *(Bit64 **)(arg3 + 0x34);
-    if (!temp_s1_2->flags)
-    {
-        char *temp_s0_2 = arg0 + 0x10;
-        if (*(u16 *)(temp_s0_2 + 2) >= *(u16 *)(arg0 + 0x10))
-        {
-            GrowPtrVec20D0B0(temp_s0_2);
-        }
-        ((Bit64 **)*(int *)(temp_s0_2 + 4))[*(u16 *)(temp_s0_2 + 2)] = temp_s1_2;
-        *(u16 *)(temp_s0_2 + 2) = *(u16 *)(temp_s0_2 + 2) + 1;
-    }
+    u64 *temp_s1_2 = *(u64 **)(arg3 + 0x34);
+    if (!((int)(*temp_s1_2 >> 2) & 3))
+        ((UnkVec1EDD00 *)(arg0 + 0x10))->add(temp_s1_2);
     PushBack1EF3C0((UnkObj1EF3C0 *)arg0, (int)arg3);
-    int var_s2 = *(u16 *)(arg3 + 2) - 1;
-    int var_s0 = 0;
-    if (var_s2 >= 0)
+    for (int i = ((UnkVec1EDD00 *)arg3)->len() - 1; i >= 0; i--)
     {
-        do
+        char *temp_s1_3 = (char *)((UnkVec1EDD00 *)arg3)->at(i);
+        if (arg4 != temp_s1_3)
         {
-            char *temp_s1_3 = ((char **)*(int *)(arg3 + 4))[var_s2];
-            if (arg4 != temp_s1_3)
+            func_001F1220(temp_s1_3);
+            char *temp_s0_3 = *(char **)(temp_s1_3 + 0x40);
+            func_001ED8F0(temp_s1_3, temp_s0_3);
+            if (((*(u64 *)(temp_s0_3 + 0x50) >> 0x28) & 3) == 1)
             {
-                func_001F1220(temp_s1_3);
-                char *temp_s0_3 = *(char **)(temp_s1_3 + 0x40);
-                func_001ED8F0(temp_s1_3, temp_s0_3);
-                if (((*(u64 *)(temp_s0_3 + 0x50) >> 0x28) & 3) == 1)
-                {
-                    func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(*(int *)(arg0 + 0x20), temp_s1_3);
-                }
+                func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(*(int *)(arg0 + 0x20), temp_s1_3);
             }
-            var_s2--;
-        } while (var_s2 >= 0);
-        var_s0 = 0;
+        }
     }
+    int var_s0 = 0;
     while (func_001EE070(arg0) == 1)
     {
         var_s0++;
@@ -571,12 +568,10 @@ void func_001EDD00(char *arg0, char *arg1, int arg2, char *arg3, char *arg4)
         }
     }
     char *temp_v1 = *(char **)arg0 + 0x34;
-    *(int *)(temp_v1 + 0x1C) = *(int *)(temp_v1 + 0x1C) + 1 + var_s0;
+    *(int *)(temp_v1 + 0x1C) += 1;
+    *(int *)(temp_v1 + 0x1C) += var_s0;
     func_001EE940(arg0);
 }
-#endif
-
-#include "common/vu0.h"
 
 void ClearPair1EEED8(char *arg0)
 {
@@ -585,8 +580,6 @@ void ClearPair1EEED8(char *arg0)
     VuSetZero(*(char **)(arg0 + 0x104) + 0x80);
     VuSetZero(*(char **)(arg0 + 0x104) + 0x90);
 }
-
-#include "common/vu0.h"
 
 struct Obj1EECA8 { char pad[0x100]; char *mCores[2]; };
 struct VtEntry1EECA8 { short delta; short pad; char (*fn)(void *, void *, void *); };

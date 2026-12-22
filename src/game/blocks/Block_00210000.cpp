@@ -851,31 +851,31 @@ struct UnkArg210F28_0
 
 void GrowPtrVec20D0B0(Vec2106D8 *);
 
-#ifdef NON_MATCHING
-// 0x00210F28: still differs from the game.
 void func_00210F28(UnkArg210F28_0 *arg0, UnkSphere210F28 *arg1, UnkTree210F28 *arg2)
 {
     for (int i = arg2->mElems20.len() - 1; i >= 0; i--)
     {
         UnkSphere210F28 *s = (UnkSphere210F28 *)arg2->mElems20.at(i);
-        f32 dx = s->mPos10.x - arg1->mPos10.x;
-        f32 dy = s->mPos10.y - arg1->mPos10.y;
-        f32 dz = s->mPos10.z - arg1->mPos10.z;
+        Vec3f *p = &s->mPos10;
+        Vec3f *q = &arg1->mPos10;
+        f32 dx = p->x - q->x;
+        f32 dy = p->y - q->y;
+        f32 dz = p->z - q->z;
         f32 r = arg1->mRad20 + s->mRad20;
-        if (!(r * r < dx * dx + dy * dy + dz * dz))
-        {
-            Vec2106D8 *dst = arg0->mVec16C;
-            if ((arg0->mVec16C)->len() >= dst->mCap)
-                GrowPtrVec20D0B0(dst);
-            dst->mData[dst->mCount++] = (int)s;
-        }
+        f32 d = dx * dx + dy * dy + dz * dz;
+        if (r * r < d)
+            continue;
+        Vec2106D8 *dst = arg0->mVec16C;
+        if ((u32)dst->mCount >= (u32)dst->mCap)
+            GrowPtrVec20D0B0(dst);
+        dst->mData[dst->mCount] = (int)s;
+        dst->mCount++;
     }
     for (int i = arg2->mChildren18.len() - 1; i >= 0; i--)
     {
         func_00210F28(arg0, arg1, (UnkTree210F28 *)arg2->mChildren18.at(i));
     }
 }
-#endif
 
 struct UnkOctNode210E50
 {

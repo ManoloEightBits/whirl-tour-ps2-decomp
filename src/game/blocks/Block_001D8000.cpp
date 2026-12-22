@@ -620,28 +620,43 @@ void PushBack1F9E80__FP12UnkObj1F9E80i(void *, void *);
 void PushBack1FA248__FP12UnkObj1FA248i(void *, int);
 }
 
+struct UnkVec1D9C18
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mElems04;
+
+    void add(void *x)
+    {
+        if (mCount02 >= mCap00)
+            GrowPtrVec20D0B0(this);
+        mElems04[mCount02] = x;
+        mCount02++;
+    }
+};
+
 #ifdef NON_MATCHING
-// 0x001D9C18: 46/49 diffs; s1/s2 register swap on arg0 vs arg1.
+// 0x001D9C18: 5 of 53 instructions on one side: the game loads the constant 8 again after the call, ours keeps it in $s0.
+// Tried: do-while(0) around each store, byte bit-fields, an inline init, cpp_permute.
 void func_001D9C18(void *arg0Void, void *arg1Void)
 {
     char *arg0 = (char *)arg0Void;
     char *arg1 = (char *)arg1Void;
     memset(arg0, 0, 0x1D0);
-    *(void **)(arg0 + 0x60) = arg0 + 0x64;
-    do { *(u16 *)(arg0 + 0x5C) = 1; } while (0);
-    if (*(u16 *)(arg0 + 0x5E) != 0)
+    UnkVec1D9C18 *v = ((UnkVec1D9C18 *)(arg0 + 0x5C));
+    v->mElems04 = (void **)(arg0 + 0x64);
+    v->mCap00 = 1;
+    ((UnkVec1D9C18 *)(arg0 + 0x5C))->add(arg1);
+    *(int **)(arg0 + 0xC) = *(int **)(arg1 + 0x14);
+    void *v0 = (void *)func_001F9E20(__builtin_new(0x24));
+    *(void **)(arg0 + 0x16C) = v0;
+    PushBack1F9E80__FP12UnkObj1F9E80i(v0, arg0);
+    do
     {
-        GrowPtrVec20D0B0(arg0 + 0x5C);
-    }
-    (*(void ***)(arg0 + 0x60))[(*(u16 *)(arg0 + 0x5E))++] = arg1;
-    int *p14 = *(int **)(arg1 + 0x14);
-    *(int **)(arg0 + 0xC) = p14;
-    int *v0 = (int *)func_001F9E20(__builtin_new(0x24));
-    *(int **)(arg0 + 0x16C) = v0;
-    do { PushBack1F9E80__FP12UnkObj1F9E80i(v0, arg0); } while (0);
-    *(*(int **)(arg0 + 0x16C)) = 8;
-    PushBack1FA248__FP12UnkObj1FA248i(arg0, *p14);
-    *(int *)(arg0 + 0x70) = 8;
+        **(char **)(arg0 + 0x16C) = 8;
+        PushBack1FA248__FP12UnkObj1FA248i(arg0, **(int **)(arg0 + 0xC));
+    } while (0);
+    *(char *)(arg0 + 0x70) = 8;
 }
 #endif
 

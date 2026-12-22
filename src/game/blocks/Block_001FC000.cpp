@@ -927,15 +927,20 @@ void func_001FDB90(UnkObj1FDB90_Arg0 *arg0, UnkObj1FDA70 *arg1, int *arg2)
 }
 #endif
 
-#ifdef NON_MATCHING
+struct UnkElem1FF2D0
+{
+    virtual void Slot0();
+};
+
 struct UnkVec1FF2D0
 {
     u16 mCapacity00;
     u16 mCount02;
     void **mData04;
-    inline void clear()
+
+    void release(void **inlineBuf)
     {
-        if (mData04 != (void **)(this + 1))
+        if (mData04 != inlineBuf)
         {
             if (mData04 != 0)
                 ActionFree20A0E8(mData04);
@@ -944,7 +949,6 @@ struct UnkVec1FF2D0
         }
         mCount02 = 0;
     }
-
     int len() { return (u16)mCount02; }
     void * at(int i) { return mData04[i]; }
 };
@@ -952,24 +956,12 @@ struct UnkVec1FF2D0
 void func_001FF2D0(char *arg0)
 {
     for (int i = 0; i < ((UnkVec1FF2D0 *)(arg0 + 0xC))->len(); i++)
-    {
-        char *elem = (char *)((UnkVec1FF2D0 *)(arg0 + 0xC))->at(i);
-        char *vt = *(char **)elem;
-        typedef void (*Fn)(void *);
-        ((Fn)*(void **)(vt + 0xC))(elem + *(short *)(vt + 8));
-    }
-    do { ((UnkVec1FF2D0 *)(arg0 + 0xC))->clear(); } while (0);
-    UnkVec1FF2D0 *v2 = (UnkVec1FF2D0 *)(arg0 + 0x14);
-    for (int i = 0; i < v2->mCount02; i++)
-    {
-        char *elem = (char *)v2->mData04[i];
-        char *vt = *(char **)elem;
-        typedef void (*Fn)(void *);
-        ((Fn)*(void **)(vt + 0xC))(elem + *(short *)(vt + 8));
-    }
-    v2->clear();
+        ((UnkElem1FF2D0 *)((UnkVec1FF2D0 *)(arg0 + 0xC))->at(i))->Slot0();
+    ((UnkVec1FF2D0 *)(arg0 + 0xC))->release((void **)(arg0 + 0x14));
+    for (int i = 0; i < ((UnkVec1FF2D0 *)(arg0 + 0x14))->len(); i++)
+        ((UnkElem1FF2D0 *)((UnkVec1FF2D0 *)(arg0 + 0x14))->at(i))->Slot0();
+    ((UnkVec1FF2D0 *)(arg0 + 0x14))->release((void **)(arg0 + 0x1C));
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x001FDC60: 8/46 diffs; mObj0C/mCache08 scheduling around beql delay slots.

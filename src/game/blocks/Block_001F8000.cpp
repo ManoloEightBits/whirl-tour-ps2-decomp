@@ -542,40 +542,19 @@ void func_001F99F0(void *, int, void *);
 void func_001F8D40(void *);
 }
 
-#ifdef NON_MATCHING
-// 0x001F8138: 116/119 diffs; IntVec1F9C60 clear/loop register allocation.
 void func_001F8138(void *arg0Void, char *arg1)
 {
     char *arg0 = (char *)arg0Void;
-    IntVec1F9C60 *v1C = (IntVec1F9C60 *)(arg0 + 0x1C);
     for (int i = ((IntVec1F9C60 *)(arg0 + 0x1C))->len() - 1; i >= 0; i--)
     {
         Elem1F9C60 *el = (Elem1F9C60 *)((IntVec1F9C60 *)(arg0 + 0x1C))->at(i);
         if (el != 0)
         {
-            if (el->mVec04.mElems04 != (void **)((char *)el + 0xC))
-            {
-                if (el->mVec04.mElems04 != 0)
-                {
-                    ActionFree20A0E8(el->mVec04.mElems04);
-                }
-                el->mVec04.mElems04 = 0;
-                el->mVec04.mCap00 = 0;
-            }
-            el->mVec04.mCount02 = 0;
+            el->mVec04.release((void **)((char *)el + 0xC));
             __builtin_delete(el);
         }
     }
-    if (v1C->mElems04 != (void **)(arg0 + 0x24))
-    {
-        if (v1C->mElems04 != 0)
-        {
-            ActionFree20A0E8(v1C->mElems04);
-        }
-        v1C->mElems04 = 0;
-        v1C->mCap00 = 0;
-    }
-    do { v1C->mCount02 = 0; } while (0);
+    ((IntVec1F9C60 *)(arg0 + 0x1C))->release((void **)(arg0 + 0x24));
     char *v1 = 0;
     for (int i = 0; i < ((IntVec1F9C60 *)(arg1 + 0xC))->len(); i++)
     {
@@ -600,7 +579,6 @@ void func_001F8138(void *arg0Void, char *arg1)
     }
     func_001F8D40(arg0);
 }
-#endif
 
 void *__builtin_new(u32);
 void GrowPtrVec20D0B0(void *);

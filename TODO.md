@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-22)
 
-- **`.text` matched:** 495,868 / 1,401,448 B (**35.383%**, relink SHA-1 match, 4,792 linked).
-  - Without runtime (`0x100000..0x228F2F`): 455,544 / 1,216,304 B (**37.453%**).
+- **`.text` matched:** 499,128 / 1,401,448 B (**35.615%**, relink SHA-1 match, 4,800 linked).
+  - Without runtime (`0x100000..0x228F2F`): 458,804 / 1,216,304 B (**37.721%**).
   - Game (`0x100000..0x1C62CF`): 273,464 / 811,728 B (**33.689%**).
-  - Physics (`0x1C62D0..0x228F2F`): 182,080 / 404,576 B (**45.005%**).
+  - Physics (`0x1C62D0..0x228F2F`): 185,340 / 404,576 B (**45.811%**).
   - Runtime (`0x228F30..0x256267`): 40,324 / 185,144 B (**21.780%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **4,798 / ~7,125 (67.340%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **528** `#ifdef NON_MATCHING` occurrences.
-  About 2,016 of the 4,798 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 69 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+- **Functions (`verify.py`):** **4,806 / ~7,125 (67.453%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **518** `#ifdef NON_MATCHING` occurrences.
+  About 2,023 of the 4,806 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 77 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -54,7 +54,7 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 The small functions are nearly done (51 of 64 B or less left in game code), so the total now moves with functions of 257 B to
 4 KB. Line 1 is under way; the others have not been started:
 
-1. **VU0 inline code in the physics: 68 functions, 73,184 B left** (279 and 144,016 B at the start; 32% of what is left in physics; `coverage.py` counts them).
+1. **VU0 inline code in the physics: 66 functions, 72,544 B left** (279 and 144,016 B at the start; 33% of what is left in physics; `coverage.py` counts them).
    `include/common/vu0.h` has the 13 sequences the engine repeats, `m2c_ee.py` writes them as calls and the assembler step puts a final
    `sqc2` in the delay slot of the jump (`cop2_slots`, see `docs/MATCHING.md`). m2c now drafts all but 10 of them: 160 `diff`, 45
    `cc-error`. Nearly all of those under 400 B are matched or parked; what is left is mostly 400 B and more. Take them from
@@ -113,7 +113,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    in game code, 112 in physics, 193 in the runtime (mostly kernel calls).
 
 3. **Close near-match `NON_MATCHING` functions (1–5 diffs).**
-   - **528** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **518** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Before it, `rank_nonmatching.py` measured 545 (159,072 B):
      28 with 3 differing words or fewer (5,432 B), 37 with 4 or 5 (4,856 B), 75 with 6 to 10 (14,020 B). Most blocks: `Block_00244000.cpp` (19), `Block_0020C000.cpp` (18),
      `Block_001A8000.cpp` (17), `Block_001BC000.cpp` and `Block_00238000.cpp` (16), `Block_001B4000.cpp` (15).
@@ -121,9 +121,10 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer
      `0x0018D600` (4 to 3), `0x00170B30` (6 to 4) and `0x00241170` (14 to 9).
    - **Lists read through inline methods** (`try_lists.py`, 2026-12-22; docs/MATCHING.md "Lists read through inline methods"): with it and the forms next to it, 34 parked
-     functions of the physics matched. Still parked with the same pattern: `0x001C9B90`, `0x001D5D50`, `0x001D9C18` (list built with an inline
-     init and push), `0x001DFE48`, `0x001E4770` (one temporary register off), `0x001E4B70`, `0x001EDD00`, `0x001EFB70`, `0x001F1E40`,
-     `0x001F21A8`, `0x001F8138`, `0x001F9260`, `0x001FF2D0`, `0x0020F308`, `0x00210F28`. `try_lists.py` cannot build `IVP_Friction_System::Slot4`
+     functions of the physics matched. A second round by hand matched 8 more (`0x001E4770`,
+     `0x001EDD00`, `0x001F1E40`, `0x001F21A8`, `0x001F8138`, `0x001FF2D0`, `0x0020F308`, `0x00210F28`). Still parked, each with a note of what was
+     tried: `0x001C9B90` (order of two loads), `0x001D9C18` (5 of 53), `0x001DFE48` (only `$s0..$s3`), `0x001D5D50`, `0x001E4B70`, `0x001EFB70`;
+     and `0x001F9260`, looked at but not reworked. `try_lists.py` cannot build `IVP_Friction_System::Slot4`
      nor `func_002106D8` (their symbol names differ from the declaration): do those by hand.
    - All 259 files compile with `-D NON_MATCHING` (`check_nonmatching_build.py`, 2026-12-22). `rank_nonmatching.py` also lists parked functions missing in
      `config/symbols.txt`.
@@ -247,7 +248,7 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
      `RemoveElem*`, `ContainsElem*`), linked lists, matrices and deleting destructors (`Destroy*`).
    - Next: remaining helpers in `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers,
      block `0x00244000`, the 8 address-named functions left among the level-loader parsers (`0x00127848..0x0012BBB0`), the
-     most-called helpers without a name (`name_evidence.py callers`, 2026-12-22: `func_001F48A0` 61 callers, `func_001FDD40` 46, `func_001BEB60` 43), about 2,016 matched functions with an address name. `QueueAnimById11A3E0`
+     most-called helpers without a name (`name_evidence.py callers`, 2026-12-22: `func_001F48A0` 61 callers, `func_001FDD40` 46, `func_001BEB60` 43), about 2,023 matched functions with an address name. `QueueAnimById11A3E0`
      (123 callers, parked: 19 of 35 instructions differ after some 650 variants) and `AddToDrawList150FD0` (64, matched) have a name now. `name_evidence.py strings` also lists
      pointers into the middle of another string ("catapulted away (d)", "fer (d)"): those are not evidence.
 2. **Keyword parsers (`tools/analysis/keyword_fields.py`):**
@@ -280,7 +281,7 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
     `FENameSelectScreen::FENameSelectScreen` `0x0016C530` (25/82),
     `glRotatef` `0x001A3858` (7/61), `glFrustum` `0x001A3CA0` (48/64),
     `glClear` `0x001A42F8` (2/30).
-  - IVP VU0 / scheduling: `0x001F1E40`, `0x001F21A8`, `0x001F48E0`,
+  - IVP VU0 / scheduling: `0x001F48E0`,
     `AlignPos1BF370` (2/12), `Matrix3TransposeCopy206868` (6/32), `func_001D1FA0`,
     `func_00224D50` (5/91).
 

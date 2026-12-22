@@ -222,16 +222,40 @@ void func_001CB310(void *, UnkObj1CB310 *arg1)
 
 extern "C" void func_001FC4A0__FP12UnkObj1FC4A0Pi(void *);
 
+struct UnkVec1C9B90
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mElems04;
+
+    int find(void *x)
+    {
+        int i;
+        for (i = mCount02 - 1; i >= 0; i--)
+        {
+            if (mElems04[i] == x)
+                break;
+        }
+        return i;
+    }
+    void removeSwap(int i)
+    {
+        mCount02--;
+        mElems04[i] = mElems04[mCount02];
+    }
+};
+
 #ifdef NON_MATCHING
-// 0x001C9B90: 41/89 diffs; linked-list & vector swap-remove scheduling.
+// 0x001C9B90: 5 differ: order of the two loads in the else of the two unlinks ([0x10] before [8] in the game).
+// Tried: a local for the owner, typed structs, an inline unlink, the test inverted, cpp_permute.
 void func_001C9B90(void *arg0Void, void *arg1Void)
 {
     char *arg0 = (char *)arg0Void;
     char *arg1 = (char *)arg1Void;
-    if (*(u16 *)arg1 != 0xFFFF)
+    if (*(int *)arg1 != 0xFFFF)
     {
         func_001FC4A0__FP12UnkObj1FC4A0Pi(*(void **)(*(char **)(arg0 + 4) + 4));
-        *(u16 *)arg1 = 0xFFFF;
+        *(int *)arg1 = 0xFFFF;
     }
     char *p74 = *(char **)(arg1 + 0x74);
     if (p74 != 0)
@@ -254,13 +278,12 @@ void func_001C9B90(void *arg0Void, void *arg1Void)
         *(void **)(v1 + 0xC) = *(void **)(a0 + 0xC);
     }
     char *v1_4 = *(char **)(a0 + 0xC);
-    if (v1_4 == 0)
-    {
-        *(void **)(*(char **)(a0 + 0x10) + 0x20) = *(void **)(a0 + 8);
-    }
+    if (v1_4 != 0)
+        *(void **)(v1_4 + 8) = *(void **)(a0 + 8);
     else
     {
-        *(void **)(v1_4 + 8) = *(void **)(a0 + 8);
+        char *owner = *(char **)(a0 + 0x10);
+        do { *(void **)(owner + 0x20) = *(void **)(a0 + 8); } while (0);
     }
     char *a0_2 = arg1 + 0x34;
     char *v1_5 = *(char **)(a0_2 + 8);
@@ -269,27 +292,16 @@ void func_001C9B90(void *arg0Void, void *arg1Void)
         *(void **)(v1_5 + 0xC) = *(void **)(a0_2 + 0xC);
     }
     char *v1_6 = *(char **)(a0_2 + 0xC);
-    if (v1_6 == 0)
-    {
-        *(void **)(*(char **)(a0_2 + 0x10) + 0x20) = *(void **)(a0_2 + 8);
-    }
+    if (v1_6 != 0)
+        *(void **)(v1_6 + 8) = *(void **)(a0_2 + 8);
     else
     {
-        *(void **)(v1_6 + 8) = *(void **)(a0_2 + 8);
+        char *owner = *(char **)(a0_2 + 0x10);
+        do { *(void **)(owner + 0x20) = *(void **)(a0_2 + 8); } while (0);
     }
-    char *vec = arg0 + 0xC;
-    int idx = *(u16 *)(vec + 2) - 1;
-    void **elems = *(void ***)(vec + 4);
-    while (idx >= 0 && elems[idx] != arg1)
-    {
-        idx--;
-    }
+    int idx = ((UnkVec1C9B90 *)(arg0 + 0xC))->find(arg1);
     if (idx >= 0)
-    {
-        u16 n = *(u16 *)(vec + 2) - 1;
-        *(u16 *)(vec + 2) = n;
-        elems[idx] = elems[n];
-    }
+        ((UnkVec1C9B90 *)(arg0 + 0xC))->removeSwap(idx);
 }
 #endif
 

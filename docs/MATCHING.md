@@ -821,8 +821,12 @@ False positives: a register read before it is written inside the callee, such as
     in a row (`0x001F84D8`, `0x001F7BB0`). An append is an inline `add(x)` of the list (`0x001F7B18`).
   - Call the elements through a class with the right number of virtual functions, not through the vtable by hand: `lh 0x8` is the first one, `0x10`,
     `0x18` and `0x20` the next three. The element left in `$a2` is a temporary, not an argument (`0x00204670`, `0x001D68C8`).
+  - Removal is inline too, in layers: `removeAll()` calls `removeAt(i)`, which shifts the tail down. Each layer copies `this`, so the game shows a
+    chain of copies (`$v1`, `$a2`, `$t0`): write one method per copy (`0x001F1E40`). `v->removeAt(v->find(x))` in `0x0020F308`.
+  - `elems[len] = x; len++;` as two statements reloads the count; `elems[len++] = x` does not. The game has the first form.
   - Methods of a struct declared inside a function get their own symbols and `verify.py` rejects them: declare the struct at file level.
-- A 2-bit field tested as `dsll`, `dsra32`, `andi 3` is `(int)(x >> k) & 3` on the `u64`, not a bit-field member (`0x001F7B18`, `0x001F6BE0`).
+- A 2-bit field tested as `dsll 32-k`, `dsra32 0`, `andi 3` is `(int)(x >> k) & 3` on the `u64`, not a bit-field member (`0x001F7B18`, `0x001F6BE0`). With two of them, each
+  goes to its own `int` local, mask included, before `if ((a | c) == 0)` (`0x001E4770`).
 - `if (!(flags & 1)) continue;` gives `xori` + `bnel` (`0x001DCC40`).
 - The same lookup, with its temporary key, done before a loop and inside it: one inline function gave 73 to 75 of 79 instructions, and the body written
   out twice in its own block matched, two fields set through `tmp.mSub04` and the third through a pointer to it (`0x001F5378`, `0x001F55F8`,

@@ -11,13 +11,13 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 <!-- progress:begin -->
 | Metric | Matched / Confirmed | Total in `.text` | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **Total `.text` bytes** | **495,868 B** | 1,401,448 B | **35.383%** | `████████░░░░░░░░░░░░` |
-| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **455,544 B** | 1,216,304 B | **37.453%** | `████████░░░░░░░░░░░░` |
+| **Total `.text` bytes** | **499,128 B** | 1,401,448 B | **35.615%** | `████████░░░░░░░░░░░░` |
+| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **458,804 B** | 1,216,304 B | **37.721%** | `████████░░░░░░░░░░░░` |
 | **Game logic bytes** (`0x100000..0x1C62CF`) | **273,464 B** | 811,728 B | **33.689%** | `███████░░░░░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **4798** | ~7,125 | **67.340%** | `██████████████░░░░░░` |
+| **Matched functions (`verify.py`)** | **4806** | ~7,125 | **67.453%** | `██████████████░░░░░░` |
 | **Confirmed vtable slots (`verify_vtables.py`)** | **533** | ~889 | **59.955%** | `████████████░░░░░░░░` |
 | **Confirmed RTTI classes (`vtables.txt`)** | **138** | 193 | **71.503%** | `███████████████░░░░░` |
-| **Full binary relink (`rebuild.py`)** | **4792 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
+| **Full binary relink (`rebuild.py`)** | **4800 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ### Binary `.text` Map (`0x00100000..0x00256268`)
@@ -56,7 +56,7 @@ The bars measure those classes, not the binary. `tools/analysis/coverage.py` sho
 | Region | Functions matched | Unmatched | In an RTTI vtable | Where the unmatched bytes are |
 | :--- | ---: | ---: | ---: | :--- |
 | Game code | 2,805 / 3,696 | 521 KB in 891 functions | 24 KB (23 functions) | 85% in functions of 257 B to 4 KB, 6% in six larger ones |
-| Physics engine (`IVP_*`) | 1,557 / 2,089 | 215 KB in 532 functions | 25 KB (66 functions) | 76% in functions of 257 B to 4 KB; 33% in functions with VU0 code |
+| Physics engine (`IVP_*`) | 1,565 / 2,089 | 212 KB in 524 functions | 25 KB (66 functions) | 76% in functions of 257 B to 4 KB; 33% in functions with VU0 code |
 | Runtime & system libraries | 450 / 967 | 140 KB in 517 functions | 0.6 KB (2 functions) | 73% in functions of 257 B to 4 KB |
 
 The small functions are nearly done: in game code only 51 of 64 B or less are left (0.4% of its unmatched

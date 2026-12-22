@@ -32,11 +32,45 @@ struct Vec4_20C228
     f32 x, y, z, w;
 };
 
+void ActionFree20A0E8(void *);
+
 struct PtrArray20F308
 {
     u16 mCapacity00; // 0x00
     u16 mCount02;   // 0x02
     void **mVec;  // 0x04
+
+    int len() { return mCount02; }
+    void *at(int i) { return mVec[i]; }
+    int find(void *x)
+    {
+        int i;
+        for (i = mCount02 - 1; i >= 0; i--)
+        {
+            if (mVec[i] == x)
+                break;
+        }
+        return i;
+    }
+    void removeAt(int i)
+    {
+        mCount02--;
+        for (; i < mCount02; i++)
+        {
+            mVec[i] = mVec[i + 1];
+        }
+    }
+    void release(void **inlineBuf)
+    {
+        if (mVec != inlineBuf)
+        {
+            if (mVec != 0)
+                ActionFree20A0E8(mVec);
+            mVec = 0;
+            mCapacity00 = 0;
+        }
+        mCount02 = 0;
+    }
 };
 
 struct UnkObj20F308
@@ -411,53 +445,25 @@ void UnkObj20F2B0::Method20F2B0(f32 fparg0)
     this->mField04 = (f32) (1.0f / fparg0);
 }
 
-#ifdef NON_MATCHING
-// 0x0020F308: 73 of 87 diffs — pointer-array destructor and element removal inlining.
-void func_0020F308(UnkObj20F308 *arg0, int arg1)
+void func_0020F308(void *arg0Void, int arg1)
 {
+    UnkObj20F308 *arg0 = (UnkObj20F308 *)arg0Void;
     if (arg0->mParent14 != 0)
     {
         PtrArray20F308 *pv = &arg0->mParent14->mVec18;
-        int i = pv->mCount02 - 1;
-        while (i >= 0)
-        {
-            if (pv->mVec[i] == arg0)
-                break;
-            i--;
-        }
-        pv->mCount02--;
-        while (i < pv->mCount02)
-        {
-            pv->mVec[i] = pv->mVec[i + 1];
-            i++;
-        }
+        pv->removeAt(pv->find(arg0));
     }
-    while (arg0->mVec18.mCount02 != 0)
+    while (arg0->mVec18.len() != 0)
     {
-        UnkObj20F308 *child = (UnkObj20F308 *)arg0->mVec18.mVec[0];
+        UnkObj20F308 *child = (UnkObj20F308 *)arg0->mVec18.at(0);
         if (child != 0)
             func_0020F308(child, 3);
     }
-    if (arg0->mVec20.mVec != (void **)&arg0->pad28[0])
-    {
-        if (arg0->mVec20.mVec != 0)
-            ActionFree20A0E8(arg0->mVec20.mVec);
-        arg0->mVec20.mVec = 0;
-        arg0->mVec20.mCapacity00 = 0;
-    }
-    arg0->mVec20.mCount02 = 0;
-    if (arg0->mVec18.mVec != (void **)&arg0->mVec20)
-    {
-        if (arg0->mVec18.mVec != 0)
-            ActionFree20A0E8(arg0->mVec18.mVec);
-        arg0->mVec18.mVec = 0;
-        arg0->mVec18.mCapacity00 = 0;
-    }
-    arg0->mVec18.mCount02 = 0;
+    arg0->mVec20.release((void **)&arg0->pad28[0]);
+    arg0->mVec18.release((void **)&arg0->mVec20);
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
-#endif
 
 void *func_0020F478(char *arg0)
 {
@@ -728,77 +734,6 @@ void func_0020D890(UnkHash20D9E0 *arg0, int arg1)
     }
 }
 
-struct UnkVec20F308
-{
-    u16 mSize00;
-    u16 mCount02;
-    void **mElems04;
-};
-
-struct UnkNode20F308
-{
-    char pad00[0x14];
-    UnkNode20F308 *mParent14; // 0x14
-    UnkVec20F308 mVec18;      // 0x18
-    UnkVec20F308 mVec20;      // 0x20
-    void *mInline28[2];       // 0x28
-};
-
-#ifdef NON_MATCHING
-// 0x0020F308: 73/87 diffs; recursive destructor register allocation.
-void func_0020F308(void *arg0Void, int arg1)
-{
-    UnkNode20F308 *arg0 = (UnkNode20F308 *)arg0Void;
-    UnkNode20F308 *p = arg0->mParent14;
-    if (p != 0)
-    {
-        UnkVec20F308 *v = &p->mVec18;
-        int idx = v->mCount02 - 1;
-        while (idx >= 0 && v->mElems04[idx] != arg0)
-        {
-            idx--;
-        }
-        v->mCount02--;
-        for (; idx < (int)v->mCount02; idx++)
-        {
-            v->mElems04[idx] = v->mElems04[idx + 1];
-        }
-    }
-    while (arg0->mVec18.mCount02 != 0)
-    {
-        void *c = arg0->mVec18.mElems04[0];
-        if (c != 0)
-        {
-            func_0020F308(c, 3);
-        }
-    }
-    if (arg0->mVec20.mElems04 != arg0->mInline28)
-    {
-        if (arg0->mVec20.mElems04 != 0)
-        {
-            ActionFree20A0E8(arg0->mVec20.mElems04);
-        }
-        arg0->mVec20.mElems04 = 0;
-        arg0->mVec20.mSize00 = 0;
-    }
-    arg0->mVec20.mCount02 = 0;
-    if (arg0->mVec18.mElems04 != (void **)&arg0->mVec20)
-    {
-        if (arg0->mVec18.mElems04 != 0)
-        {
-            ActionFree20A0E8(arg0->mVec18.mElems04);
-        }
-        arg0->mVec18.mElems04 = 0;
-        arg0->mVec18.mSize00 = 0;
-    }
-    arg0->mVec18.mCount02 = 0;
-    if (arg1 & 1)
-    {
-        __builtin_delete(arg0);
-    }
-}
-#endif
-
 void func_0020DF80(VHash20DF80 *, int, int, int);
 extern u32 data_0027B890[];
 
@@ -1032,7 +967,6 @@ char *vaFormat20C938(const char *fmt, ...)
 }
 
 extern "C" int sprintf(char *, const char *, ...);
-void ActionFree20A0E8(void *);
 
 extern "C" int func_0022E470(char *, int, int);
 extern char data_002B48A8[];

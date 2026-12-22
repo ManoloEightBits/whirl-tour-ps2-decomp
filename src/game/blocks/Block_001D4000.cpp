@@ -722,85 +722,80 @@ void func_001D7710(char *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x001D5D50: 154 of 180 words differ
-extern "C" void func_0020D328__Fiii(int, int, int);
-extern "C" int func_0020E1E8__FP16VHashStore20DD48i(int, int);
-extern "C" void func_0020E2E8__FP11VHash20DF80ii(int, int, int);
 extern "C" void func_0020E130__FiPv(int, int, int);
+extern "C" void func_0020E2E8__FP11VHash20DF80ii(int, int, int);
+extern "C" int func_0020E1E8__FP16VHashStore20DD48i(int, int);
+extern "C" void func_0020D328__Fiii(int, int, int);
+struct UnkListener1D5D50
+{
+    virtual void Slot0();
+    virtual void Slot1(int, int);
+};
 
+struct UnkVec1D5D50
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mElems04;
+
+    int len() { return mCount02; }
+    void *at(int i) { return mElems04[i]; }
+};
+
+// Adds a key to a table and tells its listeners.
+static inline void AddKey1D5D50(int table, int key)
+{
+    func_0020D328__Fiii(table, key, (((key * 0x3E9) >> 16) + (key * 0x4B)) | 0x80000000);
+    for (int i = ((UnkVec1D5D50 *)(table + 0x10))->len() - 1; i >= 0; i--)
+        ((UnkListener1D5D50 *)((UnkVec1D5D50 *)(table + 0x10))->at(i))->Slot1(table, key);
+}
+
+// The object of a pair that is not `self`.
+static inline int Other1D5D50(int pair, int *self)
+{
+    int first = *(int *)(pair + 0x28);
+    int other = first;
+    if (first == *self)
+        other = *(int *)(pair + 0x44);
+    return other;
+}
+
+#ifdef NON_MATCHING
+// 0x001D5D50: 177 instructions against 181: the test that chooses the object of the pair, and $s6 set twice in the game.
+// Tried: four forms of Other1D5D50, locals for the tables, cpp_permute.
 void func_001D5D50(char *arg0, int arg1)
 {
-    int temp_s1 = (int)(arg0 + 0x10);
-    func_0020D328__Fiii(temp_s1, arg1, (((arg1 * 0x3E9) >> 16) + (arg1 * 0x4B)) | 0x80000000);
-    for (int var_s0 = *(u16 *)(arg0 + 0x22) - 1; var_s0 >= 0; var_s0--)
-    {
-        char *temp_a3 = ((char **)*(int *)(arg0 + 0x24))[var_s0];
-        char *vt = *(char **)temp_a3;
-        ((void (*)(char *, int, int, char *))*(void **)(vt + 0x14))(temp_a3 + *(s16 *)(vt + 0x10), temp_s1, arg1, temp_a3);
-    }
-    char *var_s6 = arg0 + 8;
+    AddKey1D5D50((int)(arg0 + 0x10), arg1);
     if (*(int *)(arg0 + 0x28) != 0)
     {
-        int var_s1 = *(int *)(arg1 + 0x28);
-        if (var_s1 == *(int *)arg0)
+        int key = Other1D5D50(arg1, (int *)arg0);
+        int count = func_0020E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x2C), key);
+        if (count >= 2)
         {
-            var_s1 = *(int *)(arg1 + 0x44);
-        }
-        int temp_v0_2 = func_0020E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x2C), var_s1);
-        int temp_a0 = *(int *)(arg0 + 0x2C);
-        if (temp_v0_2 >= 2)
-        {
-            func_0020E2E8__FP11VHash20DF80ii(temp_a0, var_s1, temp_v0_2 - 1);
+            func_0020E2E8__FP11VHash20DF80ii(*(int *)(arg0 + 0x2C), key, count - 1);
         }
         else
         {
-            func_0020E130__FiPv(temp_a0, var_s1, temp_v0_2);
-            int temp_s3 = *(int *)(arg0 + 0x28);
-            func_0020D328__Fiii(temp_s3, var_s1, (((var_s1 * 0x3E9) >> 16) + (var_s1 * 0x4B)) | 0x80000000);
-            char *temp_v1_2 = (char *)(temp_s3 + 0x10);
-            for (int var_s0_2 = *(u16 *)(temp_v1_2 + 2) - 1; var_s0_2 >= 0; var_s0_2--)
-            {
-                char *temp_a3_2 = ((char **)*(int *)(temp_v1_2 + 4))[var_s0_2];
-                char *vt = *(char **)temp_a3_2;
-                ((void (*)(char *, int, int, char *))*(void **)(vt + 0x14))(temp_a3_2 + *(s16 *)(vt + 0x10), temp_s3, var_s1, temp_a3_2);
-            }
+            func_0020E130__FiPv(*(int *)(arg0 + 0x2C), key, count);
+            AddKey1D5D50(*(int *)(arg0 + 0x28), key);
         }
     }
     if (*(int *)(arg0 + 0x34) != 0)
     {
-        int var_v0 = *(int *)(arg1 + 0x28);
-        if (var_v0 == *(int *)arg0)
+        int key = *(int *)(Other1D5D50(arg1, (int *)arg0) + 0x9C);
+        int count = func_0020E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x30), key);
+        if (count >= 2)
         {
-            var_v0 = *(int *)(arg1 + 0x44);
-        }
-        int temp_s1_2 = *(int *)(var_v0 + 0x9C);
-        int temp_v0_4 = func_0020E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x30), temp_s1_2);
-        int temp_a0_2 = *(int *)(arg0 + 0x30);
-        if (temp_v0_4 >= 2)
-        {
-            func_0020E2E8__FP11VHash20DF80ii(temp_a0_2, temp_s1_2, temp_v0_4 - 1);
+            func_0020E2E8__FP11VHash20DF80ii(*(int *)(arg0 + 0x30), key, count - 1);
         }
         else
         {
-            func_0020E130__FiPv(temp_a0_2, temp_s1_2, temp_v0_4);
-            int temp_s3_2 = *(int *)(arg0 + 0x34);
-            func_0020D328__Fiii(temp_s3_2, temp_s1_2, (((temp_s1_2 * 0x3E9) >> 16) + (temp_s1_2 * 0x4B)) | 0x80000000);
-            char *temp_v1_5 = (char *)(temp_s3_2 + 0x10);
-            for (int var_s0_3 = *(u16 *)(temp_v1_5 + 2) - 1; var_s0_3 >= 0; var_s0_3--)
-            {
-                char *temp_a3_3 = ((char **)*(int *)(temp_v1_5 + 4))[var_s0_3];
-                char *vt = *(char **)temp_a3_3;
-                ((void (*)(char *, int, int, char *))*(void **)(vt + 0x14))(temp_a3_3 + *(s16 *)(vt + 0x10), temp_s3_2, temp_s1_2, temp_a3_3);
-            }
+            func_0020E130__FiPv(*(int *)(arg0 + 0x30), key, count);
+            AddKey1D5D50(*(int *)(arg0 + 0x34), key);
         }
     }
-    for (int var_s0_4 = *(u16 *)(var_s6 + 2) - 1; var_s0_4 >= 0; var_s0_4--)
-    {
-        char *temp_a3_4 = ((char **)*(int *)(var_s6 + 4))[var_s0_4];
-        char *vt = *(char **)temp_a3_4;
-        ((void (*)(char *, char *, int, char *))*(void **)(vt + 0x14))(temp_a3_4 + *(s16 *)(vt + 0x10), arg0, arg1, temp_a3_4);
-    }
+    for (int i = ((UnkVec1D5D50 *)(arg0 + 8))->len() - 1; i >= 0; i--)
+        ((UnkListener1D5D50 *)((UnkVec1D5D50 *)(arg0 + 8))->at(i))->Slot1((int)arg0, arg1);
 }
 #endif
 

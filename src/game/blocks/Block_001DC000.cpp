@@ -711,6 +711,34 @@ struct Vec1DFE48
     u16 mCount;
     int *mData;
     void *mObj08;
+
+    int len() { return mCount; }
+    int at(int i) { return mData[i]; }
+    void add(int x)
+    {
+        if (mCount >= mCap)
+            GrowPtrVec20D0B0(this);
+        mData[mCount] = x;
+        mCount++;
+    }
+    int find(int x)
+    {
+        int i;
+        for (i = mCount - 1; i >= 0; i--)
+        {
+            if (mData[i] == x)
+                break;
+        }
+        return i;
+    }
+    void removeAt(int i)
+    {
+        mCount--;
+        for (; i < mCount; i++)
+        {
+            mData[i] = mData[i + 1];
+        }
+    }
 };
 
 struct UnkVtbl1DFE48
@@ -732,9 +760,11 @@ void func_001DA150(int, void *);
 void func_001F6BE0(void *, int);
 
 #ifdef NON_MATCHING
-// 0x001DFE48: still differs from the game.
+// 0x001DFE48: 152 of 152 instructions; only $s0..$s3 are given to other variables. Tried: the list with and without a local,
+// removal in one or two inline methods, cpp_permute.
 void func_001DFE48(void *arg0, char *arg1)
 {
+    int unused[2];
     void **cur = *(void ***)(arg1 + 0x20);
     Vec1DFE48 *vec = (Vec1DFE48 *)(arg1 + 0x24);
     while (cur != 0)
@@ -746,26 +776,19 @@ void func_001DFE48(void *arg0, char *arg1)
         func_001F7990(arg0, cur);
         cur = next;
     }
-    for (int i = vec->mCount - 1; i >= 0; i--)
+    for (int i = vec->len() - 1; i >= 0; i--)
     {
-        int elem = vec->mData[i];
+        int elem = vec->at(i);
         Vec1DFE48 *v1 = (Vec1DFE48 *)func_001DA0E0((void *)elem, arg1);
         Vec1DFE48 *v0 = (Vec1DFE48 *)func_001DA0E0((void *)elem, arg0);
         if (v0 != 0)
         {
             Vec1DFE48 *v1b = (Vec1DFE48 *)func_001DA0E0((void *)elem, arg1);
-            for (int j = v1b->mCount - 1; j >= 0; j--)
+            for (int j = v1b->len() - 1; j >= 0; j--)
             {
-                int val = v1b->mData[j];
-                if (v0->mCount >= v0->mCap)
-                    GrowPtrVec20D0B0(v0);
-                v0->mData[v0->mCount++] = val;
-                int k = v1b->mCount - 1;
-                while (k >= 0 && v1b->mData[k] != val)
-                    k--;
-                v1b->mCount--;
-                for (int m = k; m < v1b->mCount; m++)
-                    v1b->mData[m] = v1b->mData[m + 1];
+                int val = v1b->at(j);
+                v0->add(val);
+                v1b->removeAt(v1b->find(val));
             }
             func_001DA280((void *)elem, v1b);
         }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/vu0.h"
 #include "game/IVP_Object.h"
 
 // Functions of 0x001F0000..0x001F3FFF whose class and translation unit are not known yet.
@@ -160,7 +161,22 @@ struct UnkIVPVec
     u32 mPad08;
 
     int len() { return (u16)mCount; }
-    void * at(int i) { return mElems[i]; }
+    void *at(int i) { return mElems[i]; }
+    void removeAt(int i)
+    {
+        for (int j = i; j < mCount - 1; j++)
+        {
+            mElems[j] = mElems[j + 1];
+        }
+        mCount--;
+    }
+    void removeAll()
+    {
+        for (int i = len() - 1; i >= 0; i--)
+        {
+            removeAt(i);
+        }
+    }
 };
 
 struct UnkIVPVec4
@@ -201,9 +217,6 @@ struct UnkIVPCore
     UnkIVPVec4 mField1A0; // 0x1A0
 };
 
-#ifdef NON_MATCHING
-// 96 of 111 instructions differ: 64-bit bitfield assignment uses dsll32/dsrl and
-// core->mField68 = 0 is duplicated into beql delay slots in the original binary.
 extern "C" void func_001F1E40(IVP_Real_Object_Fields *obj, int arg1)
 {
     UnkIVPCore *core = (UnkIVPCore *)obj->mCore9C;
@@ -221,70 +234,63 @@ extern "C" void func_001F1E40(IVP_Real_Object_Fields *obj, int arg1)
         do { core->mField68 = 0; } while (0);
         if (core->mField70 < 8)
             func_001F69B8(core);
-        core->mBits00.mMovable00 = arg1;
+        core->mFlags00 = (core->mFlags00 & ~0xCULL) | (((u64)(u32)arg1 << 2) & 0xC);
         if (arg1 == 1 && core->mField16C != 0)
         {
             func_001F8328(core->mField16C, core);
             u8 *p = (u8 *)func_001F9E20(__builtin_new(0x24));
             core->mField16C = p;
             PushBack1F9E80(p, core);
-            UnkIVPVec *vec = &core->mVec160;
-            do { *core->mField16C = 8; } while (0);
-            for (int i = vec->mCount - 1; i >= 0; i--)
+            *core->mField16C = 8;
+            for (int i = core->mVec160.len() - 1; i >= 0; i--)
             {
-                for (int j = i; j < vec->mCount - 1; j++)
-                {
-                    vec->mElems[j] = vec->mElems[j + 1];
-                }
-                vec->mCount--;
+                core->mVec160.removeAt(i);
             }
             func_001FA390(core->mEnv0C->mField08, core->mField16C);
             PushBack1FA248(core, core->mEnv0C->mField00);
         }
     }
 }
-#endif
 
-#ifdef NON_MATCHING
-// 70 of 97 instructions differ: mField1A0 = mFieldC0 uses VU0 lqc2/sqc2 and
-// register/stack layout differs around UnkIVPTime arithmetic.
+struct Time1F21A8
+{
+    f32 base, frac;
+};
+
 int PhysicsDestroy1F21A8(void *arg0)
 {
-    UnkIVPCore *core = (UnkIVPCore *)((IVP_Real_Object_Fields *)arg0)->mCore9C;
-    if (((int)(core->mFlags00 >> 2) & 3) == 0)
+    char *core = *(char **)((char *)arg0 + 0x9C);
+    if (!((int)(*(u64 *)core >> 2) & 3))
     {
-        if (((int)(core->mFlags00 >> 4) & 3) != 0)
+        if ((int)(*(u64 *)core >> 4) & 3)
+            func_001F7A68(*(void **)(core + 0xC), core);
+        if (*(u8 *)(core + 0x70) < 8)
         {
-            func_001F7A68(core->mEnv0C, core);
-        }
-        if (core->mField70 < 8)
-        {
-            UnkIVPVec *objs = &core->mObjects5C;
-            for (int i = objs->mCount - 1; i >= 0; i--)
-            {
-                func_001F2768(objs->mElems[i], 1);
-            }
-            core->mField180 = core->mFieldF0;
-            core->mField1A0 = core->mFieldC0;
-            UnkIVPTime t = core->mEnv0C->mTime104;
-            struct { f32 hi; f32 lo; } d;
-            d.hi = 20.0f;
-            do { d.lo = 0.0f; } while (0);
-            f32 *tp = (f32 *)&t;
-            f32 sum = (tp[0] - d.hi) + tp[1];
-            s32 intPart = (s32)sum;
-            f32 fInt = (f32)intPart;
-            struct { f32 a; f32 b; } res;
-            res.a = fInt;
-            res.b = sum - fInt;
-            core->mTime170 = *(UnkIVPTime *)&res;
-            do { func_001F8E98(core->mField16C); } while (0);
-            return ((int (*)(void *, void *))func_001F9100)(core->mField16C, core->mEnv0C);
+            for (int i = ((UnkIVPVec *)(core + 0x5C))->len() - 1; i >= 0; i--)
+                func_001F2768(((UnkIVPVec *)(core + 0x5C))->at(i), 1);
+            f32 *to = (f32 *)(core + 0x180);
+            f32 *from = (f32 *)(core + 0xF0);
+            to[0] = from[0];
+            to[1] = from[1];
+            to[2] = from[2];
+            to[3] = from[3];
+            VuCopy(core + 0x1A0, core + 0xC0);
+            Time1F21A8 now = *(Time1F21A8 *)(*(char **)(core + 0xC) + 0x104);
+            Time1F21A8 t;
+            Time1F21A8 back;
+            back.base = 20.0f;
+            back.frac = 0.0f;
+            f32 since = now.base - back.base + now.frac - back.frac;
+            f32 whole = (f32)(int)since;
+            t.base = whole;
+            t.frac = since - whole;
+            *(Time1F21A8 *)(core + 0x170) = t;
+            func_001F8E98(*(void **)(core + 0x16C));
+            return ((int (*)(void *, void *))func_001F9100)(*(void **)(core + 0x16C), *(void **)(core + 0xC));
         }
     }
     return 1;
 }
-#endif
 
 int func_001F3208(int arg0)
 {
@@ -1347,8 +1353,6 @@ void *func_001F3FE8(UnkObj1F3FE8 *arg0, int arg1)
     return arg0;
 }
 
-#include "common/vu0.h"
-
 void MatSetIdentity2090B0(void *);
 void QuatToMatrix20B428(const f32 *, f32 *);
 
@@ -1444,8 +1448,6 @@ void IVP_Real_Object_Slot3_001F2010(char *arg0, f32 *arg1)
         func_001FDD20__FP14UnkObj1FDD20_B(arg0);
 }
 
-#include "common/vu0.h"
-
 void func_001F02D8(char *arg0)
 {
     if (*(int *)(arg0 + 0x20) == 0)
@@ -1511,8 +1513,6 @@ void func_001F1BB8(char *arg0, const f32 *arg1, const f32 *arg2, char *arg3)
     VuCopy(arg3 + 0x20, arg1);
 }
 
-#include "common/vu0.h"
-
 struct Quad1F03C0 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Mat1F03C0 { Quad1F03C0 row[4]; };
 
@@ -1566,52 +1566,6 @@ void IVP_Real_Object_Slot2_001F35A8(char *arg0, const void *arg1, const void *ar
 }
 
 extern "C" void func_001F7A68(void *, void *);
-
-struct Vec1F21A8 { u16 cap; u16 len; int *elems; };
-struct Quat1F21A8 { f32 x, y, z, w; };
-struct Time1F21A8
-{
-    f32 base, frac;
-};
-
-#ifdef NON_MATCHING
-// 0x001F21A8: still differs from the game.
-int func_001F21A8(char *arg0)
-{
-    char *core = *(char **)(arg0 + 0x9C);
-    if (!((int)(*(u64 *)core >> 2) & 3))
-    {
-        if ((int)(*(u64 *)core >> 4) & 3)
-            func_001F7A68(*(void **)(core + 0xC), core);
-        if (*(u8 *)(core + 0x70) < 8)
-        {
-            Vec1F21A8 *list = (Vec1F21A8 *)(core + 0x5C);
-            for (int i = list->len - 1; i >= 0; i--)
-                func_001F2768((void *)list->elems[i], 1);
-            f32 *to = (f32 *)(core + 0x180);
-            f32 *from = (f32 *)(core + 0xF0);
-            to[0] = from[0];
-            to[1] = from[1];
-            to[2] = from[2];
-            to[3] = from[3];
-            VuCopy(core + 0x1A0, core + 0xC0);
-            Time1F21A8 now = *(Time1F21A8 *)(*(char **)(core + 0xC) + 0x104);
-            Time1F21A8 t;
-            Time1F21A8 back;
-            back.base = 20.0f;
-            back.frac = 0.0f;
-            f32 since = now.base - back.base + now.frac - back.frac;
-            f32 whole = (f32)(int)since;
-            t.base = whole;
-            t.frac = since - whole;
-            *(Time1F21A8 *)(core + 0x170) = t;
-            func_001F8E98(*(void **)(core + 0x16C));
-            return ((int (*)(void *, void *))func_001F9100)(*(void **)(core + 0x16C), *(void **)(core + 0xC));
-        }
-    }
-    return 1;
-}
-#endif
 
 extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(const char *, const void *, void *);
 extern "C" void CacheDotRows1FDFF0__FPCcPCvPv(const char *, const void *, void *);
