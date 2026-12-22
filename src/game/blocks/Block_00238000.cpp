@@ -1166,3 +1166,217 @@ int *func_002382C8(int arg0, int arg1)
     v0[4] = 1;
     return v0;
 }
+
+#ifdef NON_MATCHING
+// 0x00237F20: 15/69 diffs — $s2 (n) vs $s3 (carry) register swap.
+UnkBigint238038 *func_00237F20(int reent, UnkBigint238038 *b, int m, int a)
+{
+    u32 carry = (u32)a;
+    u32 *x = (u32 *)&b->mWds14;
+    u32 *xb = x;
+    int n = b->mSign10;
+    int i = 0;
+    do
+    {
+        u32 prod_lo = (*x & 0xFFFF) * m + carry;
+        u32 prod_hi = (*x >> 16) * m + (prod_lo >> 16);
+        *x++ = (prod_hi << 16) + (prod_lo & 0xFFFF);
+        carry = prod_hi >> 16;
+        i++;
+    } while (i < n);
+    if (carry != 0)
+    {
+        if (n >= *(int *)((char *)b + 8))
+        {
+            UnkBigint238038 *b1 = func_00237E48(reent, *(int *)((char *)b + 4) + 1);
+            memcpy((char *)b1 + 0xC, (char *)b + 0xC, b->mSign10 * 4 + 8);
+            PushFreeBlock237EF0((UnkPool237EF0 *)reent, (UnkLink237EF0 *)b);
+            b = b1;
+            xb = (u32 *)&b->mWds14;
+        }
+        xb[n] = carry;
+        b->mSign10 = n + 1;
+    }
+    return b;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 77/95 diffs: register allocation ($s7 vs $s6) and shift loop scheduling
+UnkBigint238038 *func_00238630(int reent, UnkBigint238038 *b, int k)
+{
+    int n1 = k >> 5;
+    int n = b->mSign10;
+    int m = n1 + n + 1;
+    int k1 = *(int *)((char *)b + 4);
+    int maxwds = *(int *)((char *)b + 8);
+    if (maxwds < m)
+    {
+        do
+        {
+            maxwds <<= 1;
+            k1++;
+        } while (maxwds < m);
+    }
+    UnkBigint238038 *b1 = func_00237E48(reent, k1);
+    u32 *x1 = (u32 *)&b1->mWds14;
+    for (int i = n1; i > 0; i--)
+    {
+        *x1++ = 0;
+    }
+    u32 *x = (u32 *)&b->mWds14;
+    u32 *xe = x + n;
+    int s = k & 0x1F;
+    if (s != 0)
+    {
+        u32 z = 0;
+        do
+        {
+            *x1++ = (*x << s) | z;
+            z = *x++ >> (32 - s);
+        } while (x < xe);
+        *x1 = z;
+        b1->mSign10 = (z != 0) ? m : m - 1;
+    }
+    else
+    {
+        do
+        {
+            *x1++ = *x++;
+        } while (x < xe);
+        b1->mSign10 = m - 1;
+    }
+    PushFreeBlock237EF0((UnkPool237EF0 *)reent, (UnkLink237EF0 *)b);
+    return b1;
+}
+#endif
+
+extern "C" void *malloc_r__FP8UnkReenti(int, int); // 0x0022EB70
+extern "C" void *memset(void *, int, unsigned int); // 0x0022F50C
+
+#ifdef NON_MATCHING
+// 33/45 diffs: newlib calloc_r branch likely & zero-fill scheduling
+void *func_00239418(int reent, int n, int size)
+{
+    void *p = malloc_r__FP8UnkReenti(reent, n * size);
+    if (p != 0)
+    {
+        u32 sz = (*(u32 *)((char *)p - 4) & ~3U) - 4;
+        if (sz <= 0x24)
+        {
+            u32 *q = (u32 *)p;
+            if (sz >= 0x14)
+            {
+                q[0] = 0;
+                q[1] = 0;
+                q += 2;
+                if (sz >= 0x1C)
+                {
+                    q[0] = 0;
+                    q[1] = 0;
+                    q += 2;
+                    if (sz >= 0x24)
+                    {
+                        q[0] = 0;
+                        q[1] = 0;
+                        q += 2;
+                    }
+                }
+            }
+            q[0] = 0;
+            q[1] = 0;
+            q[2] = 0;
+        }
+        else
+        {
+            memset(p, 0, sz);
+        }
+    }
+    return p;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00238810: 18 of 100 words differ
+int func_002387A8(void *, void *);
+
+void *func_00238810(int arg0, char *arg1, char *arg2)
+{
+    int s0 = func_002387A8(arg1, arg2);
+    char *a7;
+    if (s0 == 0)
+    {
+        a7 = (char *)func_00237E48(arg0, 0);
+        *(int *)(a7 + 0x14) = 0;
+        *(int *)(a7 + 0x10) = 1;
+        return a7;
+    }
+    if (s0 < 0)
+    {
+        char *tmp = arg1;
+        s0 = 1;
+        arg1 = arg2;
+        arg2 = tmp;
+    }
+    else
+    {
+        s0 = 0;
+    }
+    a7 = (char *)func_00237E48(arg0, *(int *)(arg1 + 4));
+    u32 *a4 = (u32 *)(arg1 + 0x14);
+    *(int *)(a7 + 0xC) = s0;
+    u32 *a5 = (u32 *)(arg2 + 0x14);
+    u32 *a3 = (u32 *)(a7 + 0x14);
+    int borrow = 0;
+    int t0 = *(int *)(arg1 + 0x10);
+    u32 *t1 = a4 + t0;
+    u32 *a2 = a5 + *(int *)(arg2 + 0x10);
+    do
+    {
+        u32 w1 = *a4++;
+        u32 w2 = *a5++;
+        int lo = ((w1 & 0xFFFF) - (w2 & 0xFFFF)) + borrow;
+        ((u16 *)a3)[0] = lo;
+        borrow = lo >> 16;
+        int hi = ((w1 >> 16) - (w2 >> 16)) + borrow;
+        ((u16 *)a3)[1] = hi;
+        borrow = hi >> 16;
+        a3++;
+    } while (a5 < a2);
+    while (a4 < t1)
+    {
+        u32 w1 = *a4++;
+        int lo = (w1 & 0xFFFF) + borrow;
+        ((u16 *)a3)[0] = lo;
+        borrow = lo >> 16;
+        int hi = (w1 >> 16) + borrow;
+        ((u16 *)a3)[1] = hi;
+        borrow = hi >> 16;
+        a3++;
+    }
+    while (*--a3 == 0)
+    {
+        t0--;
+    }
+    *(int *)(a7 + 0x10) = t0;
+    return a7;
+}
+#endif
+
+int func_0023B590(char *);
+
+int func_0023B5C0(void *arg0, int arg1)
+{
+    if (arg1 < 0 || arg1 >= *(int *)((char *)arg0 + 0x20))
+        return func_0023B590((char *)arg0);
+    return *(int *)((char *)arg0 + 0x1C) + (arg1 << 6);
+}
+
+#ifdef NON_MATCHING
+void func_00239DE0()
+{
+    *(volatile int *)0x1000F000 = 4;
+    while (!(*(volatile int *)0x1000F000 & 4)) {}
+    *(int *)0x1000F000 = 4;
+}
+#endif

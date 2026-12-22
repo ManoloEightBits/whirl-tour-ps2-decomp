@@ -749,3 +749,37 @@ void func_002030D8(void *arg0Void, void *arg1)
     if (--arg0->mRef04 == 0)
         delete arg0;
 }
+
+struct UnkVtbl202FE0
+{
+    char pad00[8];
+    s16 mOff08;
+    s16 mPad0A;
+    void (*mFn0C)(void *, void *);
+};
+
+struct UnkElem202FE0
+{
+    UnkVtbl202FE0 *mVtbl00;
+};
+
+struct UnkVec202FE0
+{
+    u16 cap;
+    u16 len;
+    UnkElem202FE0 **elems;
+};
+
+#ifdef NON_MATCHING
+// 0x00202FE0: 12/30 diffs — reverse loop scheduling on v->elems[i].
+void func_00202FE0(char *arg0)
+{
+    UnkVec202FE0 *v = (UnkVec202FE0 *)(arg0 + 0xC);
+    for (int i = v->len - 1; i >= 0; i--)
+    {
+        UnkElem202FE0 *e = v->elems[i];
+        UnkVtbl202FE0 *vt = e->mVtbl00;
+        vt->mFn0C((char *)e + vt->mOff08, arg0);
+    }
+}
+#endif

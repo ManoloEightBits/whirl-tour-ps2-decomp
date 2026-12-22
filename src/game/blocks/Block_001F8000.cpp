@@ -739,3 +739,115 @@ void func_001FB4A8(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
         func_001FADF0(arg0, arg2, arg0 + 0x40, arg0 + 0xB0, -1.0f);
     }
 }
+
+struct Pair1FA300 {
+    f32 a;
+    f32 b;
+};
+
+struct UnkP1FA300 {
+    f32 a, b;
+    inline UnkP1FA300(f32 x, f32 y) { a = x; b = y; }
+};
+
+void *func_001FA300(char *arg0, int arg1)
+{
+    *(int *)(arg0 + 0x14) = 0;
+    *(int *)(arg0 + 0x1A4) = 0;
+    *(int *)arg0 = arg1;
+    *(UnkP1FA300 *)(arg0 + 4) = UnkP1FA300(9.0f, 0.72999954f);
+    *(UnkP1FA300 *)(arg0 + 0xC) = UnkP1FA300(0.0f, 0.3f);
+    return arg0;
+}
+
+#ifdef NON_MATCHING
+// 0x001F9DE8: 12 of 15 words differ
+int func_001F9DE8(char *arg0, int arg1)
+{
+    char *v = arg0 + 0x1C;
+    int i = *(u16 *)(v + 2) - 1;
+loop:
+    if (i >= 0)
+    {
+        if (*((int **)*(int *)(v + 4))[i] != arg1)
+        {
+            i--;
+            goto loop;
+        }
+    }
+    return i;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001F8628: 62 of 66 words differ
+void func_001F8628(char *arg0, int arg1)
+{
+    char *v = arg0 + 0x1C;
+    int s0 = *(u16 *)(v + 2) - 1;
+    while (s0 >= 0)
+    {
+        if (*((int **)*(int *)(v + 4))[s0] == arg1)
+        {
+            break;
+        }
+        s0--;
+    }
+    char *s1 = ((char **)*(int *)(v + 4))[s0];
+    if (s1 != 0)
+    {
+        char *s2 = s1 + 4;
+        void *a0 = *(void **)(s2 + 4);
+        if (a0 != s1 + 0xC)
+        {
+            if (a0 != 0)
+            {
+                ActionFree20A0E8(a0);
+            }
+            *(int *)(s2 + 4) = 0;
+            *(int *)(s1 + 4) = 0;
+        }
+        *(u16 *)(s2 + 2) = 0;
+        __builtin_delete(s1);
+    }
+    for (int a1 = s0; a1 < *(u16 *)(v + 2) - 1; a1++)
+    {
+        int *p = (int *)(*(int *)(v + 4) + a1 * 4);
+        p[0] = p[1];
+    }
+    *(u16 *)(v + 2) -= 1;
+}
+#endif
+
+void func_001F9C60(char *);
+int func_001F7FC8();
+void func_001F7D88(char *, int);
+
+#ifdef NON_MATCHING
+// 0x001F9B48: 17 of 69 words differ
+void func_001F9B48(char *arg0)
+{
+    int v0 = func_001F7FC8();
+    if (v0 != 0)
+    {
+        func_001F9C60(arg0);
+        func_001F7D88(arg0, v0);
+        char *v1 = arg0 + 0xC;
+        for (int a0 = *(u16 *)(v1 + 2) - 1; a0 >= 0; a0--)
+        {
+            char *s3 = ((char **)*(int *)(v1 + 4))[a0];
+            char *v1_2 = s3 + 0x160;
+            for (int s1 = *(u16 *)(v1_2 + 2) - 1; s1 >= 0; s1--)
+            {
+                int s0 = ((int *)*(int *)(v1_2 + 4))[s1];
+                if (func_001F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
+                {
+                    func_001F9AA0(arg0, s0);
+                }
+                func_001F99F0(arg0, s0, s3);
+            }
+        }
+        func_001F8D40(arg0);
+    }
+}
+#endif

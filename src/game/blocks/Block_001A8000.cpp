@@ -689,17 +689,16 @@ extern const char data_002A7C90[];
 extern const char data_002A7CB8[];
 
 #ifdef NON_MATCHING
-// 0x001AAE58: 18/33 diffs — bnel vs bnez and unsigned -1 load.
-int SOUND_GetGroupMasterVolume(unsigned int arg0)
+// 0x001AAE58: 8/34 diffs — register choice at sll $a1, $a1, 1 vs $a0.
+unsigned int SOUND_GetGroupMasterVolume(unsigned int arg0)
 {
     unsigned int idx = arg0 >> 16;
-    if (idx >= 5U || arg0 == 0)
+    if (idx >= 5U || (idx--, arg0 == 0))
     {
         printf(data_002A7C90, idx);
         printf(data_002A7CB8, arg0);
-        return -1;
+        return 0xFFFFFFFF;
     }
-    do { idx--; } while (0);
     return (data_002795A0[idx] << 16) | data_002795A8[idx];
 }
 #endif

@@ -1663,3 +1663,39 @@ void func_0014C2D8(UnkArg14C2D8 *arg0, UnkSub14C2D8 *arg1)
     if (arg1->mHead04 == &arg1->mEnd08)
         func_0014C488((int)arg0, (UnkObj14C488 *)arg1->mField00);
 }
+
+struct UnkObj1BB3E0
+{
+    void Method1BB3E0(int); // 0x001BB3E0
+};
+
+#ifdef NON_MATCHING
+// 83/88 diffs: Method1BB3E0 & Vec3f normalize loop
+void func_0014D2E0(char *arg0)
+{
+    (*(UnkObj1BB3E0 **)(arg0 + 0xAC))->Method1BB3E0((int)func_0014E6D8);
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(void **)(arg0 + 0xAC)); i++)
+    {
+        char *s1 = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xAC), i);
+        char **v0 = (char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xAC), i + 1);
+        if (v0 != 0)
+        {
+            char *a2 = *v0;
+            Vec3f *a0 = (Vec3f *)(s1 + 0x34);
+            a0->x = *(f32 *)(a2 + 0x1C) - *(f32 *)(s1 + 0x1C);
+            a0->y = 0.0f;
+            a0->z = *(f32 *)(a2 + 0x24) - *(f32 *)(s1 + 0x24);
+            f32 len = sqrtf(a0->x * a0->x + a0->z * a0->z);
+            if (len > 0.00001f)
+            {
+                f32 inv = 1.0f / len;
+                a0->x *= inv;
+                a0->y *= inv;
+                a0->z *= inv;
+            }
+            *(Vec3f *)(a2 + 0x40) = *a0;
+            *(Vec3f *)(a2 + 0x28) = *(Vec3f *)(s1 + 0x1C);
+        }
+    }
+}
+#endif

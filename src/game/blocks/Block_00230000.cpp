@@ -210,3 +210,135 @@ s64 func_002314E8(u8 *fp, int buf, int n)
     }
     return r;
 }
+
+#ifdef NON_MATCHING
+// 0x00233468: 4 of 45 words differ
+int func_00236FD8(void *);
+
+int func_00233468(char *arg0, int fmt, int ap)
+{
+    struct UnkBuf {
+        u8 *p;
+        int r;
+        int w;
+        u16 flags;
+        u16 file;
+        u8 *bf_base;
+        int bf_size;
+        int lbfsize;
+        void *cookie;
+        int pad20[1];
+        int f24;
+        int pad28[11];
+        int f54;
+        int pad58[2];
+        u8 buf[0x400];
+    } sp;
+    sp.f54 = *(int *)(arg0 + 0x54);
+    sp.flags = *(u16 *)(arg0 + 0xC) & 0xFFFD;
+    sp.file = *(u16 *)(arg0 + 0xE);
+    sp.cookie = *(void **)(arg0 + 0x1C);
+    sp.f24 = *(int *)(arg0 + 0x24);
+    sp.bf_base = sp.buf;
+    sp.bf_size = 0x400;
+    sp.p = sp.buf;
+    sp.w = 0x400;
+    sp.lbfsize = 0;
+    int ret = vfprintf(&sp, fmt, ap);
+    if (ret >= 0 && func_00236FD8(&sp) != 0)
+    {
+        ret = -1;
+    }
+    if (sp.flags & 0x40)
+    {
+        *(u16 *)(arg0 + 0xC) |= 0x40;
+    }
+    return ret;
+}
+#endif
+
+#ifdef NON_MATCHING
+int signal_r(UnkReent *arg0, int arg1, int arg2)
+{
+    if ((u32)arg1 >= 0x20U)
+    {
+        arg0->mErrno00 = 0x16;
+        return 0xFFFFFFFF;
+    }
+    if (arg0->mSignalHandlers1D4 != 0 || init_signal_r(arg0) == 0)
+    {
+        void **p = (void **)((u32)arg1 * 4 + (u32)arg0->mSignalHandlers1D4);
+        int old = (int)*p;
+        *p = (void *)arg2;
+        return old;
+    }
+    return 0xFFFFFFFF;
+}
+#endif
+
+int func_00233158(UnkReent *, int, int, int, int);
+
+int strtol(int arg0, int arg1, int arg2)
+{
+    return ((int (*)(UnkReent *, int, int, int))func_00233158)(_impure_ptr, arg0, arg1, arg2);
+}
+
+int getpid_r();
+int kill_r(int *, int, int);
+
+int raise_r(UnkReent *arg0, int arg1)
+{
+    int ret = 0;
+    if ((u32)arg1 >= 0x20U)
+    {
+        arg0->mErrno00 = 0x16;
+        return -1;
+    }
+    if (arg0->mSignalHandlers1D4 == 0 && init_signal_r(arg0) != 0)
+        return -1;
+    typedef void (*SigFn)(int);
+    switch ((int)arg0->mSignalHandlers1D4[arg1])
+    {
+    case 0:
+        return kill_r((int *)arg0, ((int (*)(UnkReent *))getpid_r)(arg0), arg1);
+    case 1:
+        break;
+    case -1:
+        ret = 1;
+        arg0->mErrno00 = 0x16;
+        break;
+    default:
+    {
+        SigFn fn = (SigFn)arg0->mSignalHandlers1D4[arg1];
+        arg0->mSignalHandlers1D4[arg1] = 0;
+        fn(arg1);
+        break;
+    }
+    }
+    return ret;
+}
+
+int DispatchSignal_r(UnkReent *arg0, int arg1)
+{
+    if ((u32)arg1 >= 0x20U)
+        return -1;
+    if (arg0->mSignalHandlers1D4 == 0 && init_signal_r(arg0) != 0)
+        return -1;
+    typedef void (*SigFn)(int);
+    switch ((int)arg0->mSignalHandlers1D4[arg1])
+    {
+    case 0:
+        return 1;
+    case -1:
+        return 2;
+    case 1:
+        return 3;
+    default:
+    {
+        SigFn fn = (SigFn)arg0->mSignalHandlers1D4[arg1];
+        arg0->mSignalHandlers1D4[arg1] = 0;
+        fn(arg1);
+        return 0;
+    }
+    }
+}

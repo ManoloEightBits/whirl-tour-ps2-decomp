@@ -1019,3 +1019,189 @@ void IVP_Controller_Dtor_001F7110(void **arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+extern u32 data_0027B890[];
+
+int func_001F44F0(int arg0, int arg1)
+{
+    unsigned char *p = (unsigned char *)&arg1;
+    u32 crc = 0xFFFFFFFFU;
+    for (int i = 3; i >= 0; i--)
+    {
+        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+    }
+    return crc | 0x80000000U;
+}
+
+struct Vec1F7B18
+{
+    u16 cap;
+    u16 len;
+    void **elems;
+};
+
+struct UnkBits1F7B18
+{
+    s64 pad00 : 34;
+    s64 b34 : 2;
+    s64 rest : 28;
+};
+
+void func_0020D0B0(void *); // 0x0020D0B0
+extern "C" void func_001FA248(void *, int); // 0x001FA248
+
+#ifdef NON_MATCHING
+// 0x001F7B18: 36/37 diffs — ld + dsll 28 + dsra32 0 bitfield extraction.
+extern "C" void func_001F7B18(void *arg0, void *arg1Void)
+{
+    Vec1F7B18 *vec = (Vec1F7B18 *)((char *)arg0 + 0xE4);
+    UnkBits1F7B18 *arg1 = (UnkBits1F7B18 *)arg1Void;
+    if (arg1->b34 != 1)
+    {
+        if (vec->len >= vec->cap)
+            func_0020D0B0(vec);
+        vec->elems[vec->len] = arg1;
+        vec->len++;
+        arg1->b34 = 1;
+    }
+}
+#endif
+
+struct UnkBits1F6BE0
+{
+    s64 pad00 : 32;
+    s64 b32 : 2;
+    s64 rest : 30;
+};
+
+#ifdef NON_MATCHING
+// 0x001F6BE0: 21/62 diffs — ld + dsll 30 + dsra32 0 + andi 3 bitfield extraction.
+void func_001F6BE0(void *arg0, int arg1Int)
+{
+    UnkBits1F6BE0 *arg1 = (UnkBits1F6BE0 *)arg1Int;
+    Vec1F7B18 *v1 = (Vec1F7B18 *)((char *)arg0 + 0x24);
+    if (v1->len >= v1->cap)
+        func_0020D0B0(v1);
+    v1->elems[v1->len] = arg1;
+    v1->len++;
+    if (arg1->b32 == 0)
+    {
+        Vec1F7B18 *v2 = (Vec1F7B18 *)((char *)arg0 + 0x2C);
+        if (v2->len >= v2->cap)
+            func_0020D0B0(v2);
+        v2->elems[v2->len] = arg1;
+        v2->len++;
+        func_001FA248(arg1, (int)((char *)arg0 + 8));
+        func_001FA248(arg1, (int)arg0);
+        func_001FA248(arg1, (int)((char *)arg0 + 0x10));
+    }
+    *(u16 *)((char *)arg0 + 0x3C) = *(u16 *)((char *)arg0 + 0x3C) + 1;
+}
+#endif
+
+struct UnkNode1F40E8
+{
+    int pad00;
+    UnkNode1F40E8 *mNext04;
+    UnkNode1F40E8 *mPrev08;
+    void *mOwner0C;
+};
+
+struct UnkList1F40E8
+{
+    char pad00[0x1C];
+    UnkNode1F40E8 *mHead1C;
+};
+
+void func_001F40E8(void *arg0Void, void *arg1Void)
+{
+    UnkList1F40E8 *arg0 = (UnkList1F40E8 *)arg0Void;
+    UnkNode1F40E8 *arg1 = (UnkNode1F40E8 *)arg1Void;
+    arg1->mNext04 = arg0->mHead1C;
+    arg1->mPrev08 = NULL;
+    if (arg0->mHead1C != NULL)
+        arg0->mHead1C->mPrev08 = arg1;
+    arg0->mHead1C = arg1;
+    arg1->mOwner0C = arg0;
+}
+
+#ifdef NON_MATCHING
+// 0x001F55F8: 72 of 77 words differ
+struct UnkListener1F55F8
+{
+    virtual void Slot0(void *, void *);
+    virtual void Slot1(void *, void *);
+    virtual void Slot2(void *, void *);
+    virtual void Slot3(void *, void *);
+};
+
+static inline UnkObj1F7540 *Lookup1F55F8(int tbl, int key)
+{
+    UnkObj1F7540 tmp;
+    tmp.mField00 = key;
+    tmp.mSub04.mField00 = 0;
+    tmp.mSub04.mField02 = 0;
+    tmp.mSub04.mPtr04 = 0;
+    UnkObj1F7540 *res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, func_00224B88(tbl, key));
+    func_001F74D0(&tmp, 2);
+    return res;
+}
+
+void func_001F55F8(char *arg0, int *arg1)
+{
+    int key = arg1[1];
+    UnkObj1F7540 *res;
+    {
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mField00 = key;
+        sub->mField00 = 0;
+        sub->mField02 = 0;
+        sub->mPtr04 = 0;
+        res = (UnkObj1F7540 *)func_0020DB00(*(int *)(arg0 + 8), &tmp, func_00224B88(*(int *)(arg0 + 8), key));
+        func_001F74D0(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        UnkSub1F7540 *v1 = &res->mSub04;
+        for (int i = v1->mField02 - 1; i >= 0; i--)
+        {
+            UnkListener1F55F8 *l = ((UnkListener1F55F8 **)v1->mPtr04)[i];
+            l->Slot2(arg1, l);
+            if (i > 0)
+            {
+                UnkObj1F7540 tmp2;
+                UnkSub1F7540 *sub2 = &tmp2.mSub04;
+                tmp2.mField00 = key;
+                sub2->mField00 = 0;
+                sub2->mField02 = 0;
+                sub2->mPtr04 = 0;
+                UnkObj1F7540 *res2 = (UnkObj1F7540 *)func_0020DB00(*(int *)(arg0 + 8), &tmp2, func_00224B88(*(int *)(arg0 + 8), key));
+                func_001F74D0(&tmp2, 2);
+                if (res2 == 0)
+                {
+                    return;
+                }
+            }
+        }
+    }
+}
+
+void func_001F5738(char *arg0, int *arg1)
+{
+    int key = arg1[1];
+    UnkObj1F7540 *res = Lookup1F55F8(*(int *)(arg0 + 8), key);
+    if (res != 0)
+    {
+        for (int i = res->mSub04.mField02 - 1; i >= 0; i--)
+        {
+            UnkListener1F55F8 *l = ((UnkListener1F55F8 **)res->mSub04.mPtr04)[i];
+            l->Slot3(arg1, l);
+            if (i > 0 && Lookup1F55F8(*(int *)(arg0 + 8), key) == 0)
+            {
+                return;
+            }
+        }
+    }
+}
+#endif

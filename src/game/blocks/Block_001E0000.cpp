@@ -862,3 +862,78 @@ void IVP_Controller_Dtor_001E1710(void **arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+void func_001ED8F0(void *, void *); // 0x001ED8F0
+
+int func_001E1FA0(void *arg0, void *arg1)
+{
+    int res = *(u16 *)((char *)arg0 + 2);
+    for (int i = res - 1; i >= 0; i--)
+    {
+        void *s1 = (*(void ***)((char *)arg0 + 4))[i];
+        func_001F1220(s1);
+        void *s0 = *(void **)((char *)s1 + 0x40);
+        func_001ED8F0(s1, s0);
+        if (((*(u64 *)((char *)s0 + 0x50) >> 0x28) & 3) == 1)
+        {
+            res--;
+            func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(arg1, s1);
+        }
+    }
+    return res;
+}
+
+struct UnkTime1E2328
+{
+    f32 mVal00;
+    int mVal04;
+};
+
+struct UnkObj1E2328
+{
+    u16 mCap00;
+    u16 mLen02;
+    void *mElems04;
+    char pad08[0x18];
+    int mField20;
+    UnkTime1E2328 mTime24;
+    int mField2C;
+};
+
+void *func_001E2328(UnkObj1E2328 *arg0)
+{
+    UnkTime1E2328 t;
+    t.mVal00 = -1000.0f;
+    t.mVal04 = 0;
+    arg0->mCap00 = 0;
+    arg0->mLen02 = 0;
+    arg0->mElems04 = 0;
+    arg0->mTime24 = t;
+    arg0->mField20 = 1;
+    arg0->mField2C = 0;
+    return arg0;
+}
+
+#ifdef NON_MATCHING
+// 8/17 diffs: float expression order & temp registers
+f32 func_001E21C0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
+{
+    f32 t = fparg0 / (fparg3 + fparg4);
+    f32 a = fparg0 - t * fparg4;
+    f32 b = t * fparg3;
+    return ((fparg2 * fparg0 * fparg0 - fparg1 * b * b) - fparg2 * a * a) * 0.5f;
+}
+#endif
+
+#ifdef NON_MATCHING
+void *func_001E1EC0(void *arg0)
+{
+    void *v = arg0;
+    if (v != 0)
+    {
+        while (*(void **)((char *)v + 0x1C0) != 0)
+            v = *(void **)((char *)v + 0x1C0);
+    }
+    return v;
+}
+#endif

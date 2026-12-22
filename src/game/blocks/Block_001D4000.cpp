@@ -698,3 +698,120 @@ int func_001D40C0(UnkObj1D40C0 *arg0, Vec3f_1D40C0 *arg1, f32 arg2)
     if (d[0] * d[0] + d[1] * d[1] + d[2] * d[2] >= r * r * 3.0f) return 0;
     return 1;
 }
+
+#ifdef NON_MATCHING
+// 29/60 diffs: float register allocation & Vec3f diff scheduling
+void func_001D7710(char *arg0)
+{
+    Vec3f *v0 = (Vec3f *)(arg0 + 0x20);
+    Vec3f *v1 = (Vec3f *)(arg0 + 0x40);
+    f32 x = 1.0f / v0->x;
+    f32 y = 1.0f / v0->y;
+    f32 z = 1.0f / v0->z;
+    v1->x = x;
+    v1->z = z;
+    v1->y = y;
+    Vec3f diff;
+    diff.x = y - z;
+    *(f32 *)(arg0 + 0x4C) = 1.0f / *(f32 *)(arg0 + 0x2C);
+    f32 x0 = v1->x;
+    diff.y = z - x0;
+    diff.z = x0 - y;
+    if (diff.x * diff.x + diff.y * diff.y + diff.z * diff.z < (x0 * x0 + y * y + z * z) * 0.010000001f)
+        *(s64 *)arg0 = (*(s64 *)arg0 & ~0xC0LL) | 0x40LL;
+    else
+        *(s64 *)arg0 &= ~0xC0LL;
+    *(f32 *)(arg0 + 0x54) = 0.5f / *(f32 *)(arg0 + 4);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001D5D50: 154 of 180 words differ
+extern "C" void func_0020D328__Fiii(int, int, int);
+extern "C" int func_0020E1E8__FP16VHashStore20DD48i(int, int);
+extern "C" void func_0020E2E8__FP11VHash20DF80ii(int, int, int);
+extern "C" void func_0020E130__FiPv(int, int, int);
+
+void func_001D5D50(char *arg0, int arg1)
+{
+    int temp_s1 = (int)(arg0 + 0x10);
+    func_0020D328__Fiii(temp_s1, arg1, (((arg1 * 0x3E9) >> 16) + (arg1 * 0x4B)) | 0x80000000);
+    for (int var_s0 = *(u16 *)(arg0 + 0x22) - 1; var_s0 >= 0; var_s0--)
+    {
+        char *temp_a3 = ((char **)*(int *)(arg0 + 0x24))[var_s0];
+        char *vt = *(char **)temp_a3;
+        ((void (*)(char *, int, int, char *))*(void **)(vt + 0x14))(temp_a3 + *(s16 *)(vt + 0x10), temp_s1, arg1, temp_a3);
+    }
+    char *var_s6 = arg0 + 8;
+    if (*(int *)(arg0 + 0x28) != 0)
+    {
+        int var_s1 = *(int *)(arg1 + 0x28);
+        if (var_s1 == *(int *)arg0)
+        {
+            var_s1 = *(int *)(arg1 + 0x44);
+        }
+        int temp_v0_2 = func_0020E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x2C), var_s1);
+        int temp_a0 = *(int *)(arg0 + 0x2C);
+        if (temp_v0_2 >= 2)
+        {
+            func_0020E2E8__FP11VHash20DF80ii(temp_a0, var_s1, temp_v0_2 - 1);
+        }
+        else
+        {
+            func_0020E130__FiPv(temp_a0, var_s1, temp_v0_2);
+            int temp_s3 = *(int *)(arg0 + 0x28);
+            func_0020D328__Fiii(temp_s3, var_s1, (((var_s1 * 0x3E9) >> 16) + (var_s1 * 0x4B)) | 0x80000000);
+            char *temp_v1_2 = (char *)(temp_s3 + 0x10);
+            for (int var_s0_2 = *(u16 *)(temp_v1_2 + 2) - 1; var_s0_2 >= 0; var_s0_2--)
+            {
+                char *temp_a3_2 = ((char **)*(int *)(temp_v1_2 + 4))[var_s0_2];
+                char *vt = *(char **)temp_a3_2;
+                ((void (*)(char *, int, int, char *))*(void **)(vt + 0x14))(temp_a3_2 + *(s16 *)(vt + 0x10), temp_s3, var_s1, temp_a3_2);
+            }
+        }
+    }
+    if (*(int *)(arg0 + 0x34) != 0)
+    {
+        int var_v0 = *(int *)(arg1 + 0x28);
+        if (var_v0 == *(int *)arg0)
+        {
+            var_v0 = *(int *)(arg1 + 0x44);
+        }
+        int temp_s1_2 = *(int *)(var_v0 + 0x9C);
+        int temp_v0_4 = func_0020E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x30), temp_s1_2);
+        int temp_a0_2 = *(int *)(arg0 + 0x30);
+        if (temp_v0_4 >= 2)
+        {
+            func_0020E2E8__FP11VHash20DF80ii(temp_a0_2, temp_s1_2, temp_v0_4 - 1);
+        }
+        else
+        {
+            func_0020E130__FiPv(temp_a0_2, temp_s1_2, temp_v0_4);
+            int temp_s3_2 = *(int *)(arg0 + 0x34);
+            func_0020D328__Fiii(temp_s3_2, temp_s1_2, (((temp_s1_2 * 0x3E9) >> 16) + (temp_s1_2 * 0x4B)) | 0x80000000);
+            char *temp_v1_5 = (char *)(temp_s3_2 + 0x10);
+            for (int var_s0_3 = *(u16 *)(temp_v1_5 + 2) - 1; var_s0_3 >= 0; var_s0_3--)
+            {
+                char *temp_a3_3 = ((char **)*(int *)(temp_v1_5 + 4))[var_s0_3];
+                char *vt = *(char **)temp_a3_3;
+                ((void (*)(char *, int, int, char *))*(void **)(vt + 0x14))(temp_a3_3 + *(s16 *)(vt + 0x10), temp_s3_2, temp_s1_2, temp_a3_3);
+            }
+        }
+    }
+    for (int var_s0_4 = *(u16 *)(var_s6 + 2) - 1; var_s0_4 >= 0; var_s0_4--)
+    {
+        char *temp_a3_4 = ((char **)*(int *)(var_s6 + 4))[var_s0_4];
+        char *vt = *(char **)temp_a3_4;
+        ((void (*)(char *, char *, int, char *))*(void **)(vt + 0x14))(temp_a3_4 + *(s16 *)(vt + 0x10), arg0, arg1, temp_a3_4);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+void func_001D53C8(char *arg0, int arg1, int arg2, f32 fparg0)
+{
+    char *p = arg0 + (arg1 + 3) * 4;
+    *(f32 *)(p + 0x150) = fparg0;
+    *(int *)(p + 0x138) = arg2;
+}
+#endif

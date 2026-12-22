@@ -1344,3 +1344,65 @@ void func_00197200(UnkObj197200 *arg0)
     }
     MemFree1BD978(arg0);
 }
+
+#ifdef NON_MATCHING
+// 0x00196BC0: 74 of 111 words differ
+int func_00196BC0(char *arg0, f32 *arg1, f32 fparg0)
+{
+    int var_s1 = 0;
+    u16 *var_a2 = (u16 *)func_00196618(*(int *)(arg0 + 0x28), 0);
+    u32 temp_lo = (u32)*(int *)(arg0 + 0x18) / 3U;
+    for (u32 var_a5 = 0; var_a5 < temp_lo; var_a5++, var_a2 += 6)
+    {
+        Vec3f e1, e2, cross;
+        Vec3f *verts = *(Vec3f **)(arg0 + 8);
+        Vec3f *v0 = &verts[var_a2[0]];
+        Vec3f *v1 = &verts[var_a2[1]];
+        e1.x = v1->x - v0->x;
+        e1.y = v1->y - v0->y;
+        e1.z = v1->z - v0->z;
+        Vec3f *v2 = &verts[var_a2[2]];
+        Vec3f *v0b = &verts[var_a2[0]];
+        e2.x = v2->x - v0b->x;
+        e2.y = v2->y - v0b->y;
+        e2.z = v2->z - v0b->z;
+        f32 var_f4 = fparg0;
+        if (var_a2[1] != var_a2[0] && var_a2[2] != var_a2[0] && var_a2[2] != var_a2[1])
+        {
+            cross.x = e1.y * e2.z - e1.z * e2.y;
+            cross.y = e1.z * e2.x - e1.x * e2.z;
+            cross.z = e1.x * e2.y - e1.y * e2.x;
+            var_f4 = cross.x * arg1[0] + cross.y * arg1[1] + cross.z * arg1[2];
+        }
+        if (var_f4 < fparg0)
+        {
+            var_s1++;
+            var_a2[3] |= 0x8000;
+        }
+        else
+        {
+            var_a2[3] &= 0x7FFF;
+        }
+    }
+    return var_s1;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00195900: 4 of 16 words differ
+void func_00195900(char *arg0)
+{
+    int i = 0;
+    if (*(int *)(arg0 + 0xAC) > 0)
+    {
+        int off = 0;
+        do
+        {
+            *(f32 *)(*(char **)(arg0 + 0xB0) + off) = 1.0f;
+            i++;
+            off += 0x34;
+        } while (i < *(int *)(arg0 + 0xAC));
+    }
+    *(int *)(arg0 + 0x94) = 0;
+}
+#endif

@@ -516,3 +516,36 @@ extern "C" int *__tf6EnvObj_00106EE8()
     }
     return &__ti6EnvObj;
 }
+
+#ifdef NON_MATCHING
+// 0x00104DF0: 59 of 74 words differ
+void func_00104DF0(char *arg0, f32 fparg0)
+{
+    if (*(f32 *)(arg0 + 0x128) <= 0.0f)
+    {
+        u16 r = rand() % 8;
+        if (r < 2U)
+        {
+            r = 2;
+        }
+        func_0011A3E0(*(void **)(arg0 + 0x13C), r & 0xFFF);
+        *(f32 *)(arg0 + 0x128) = *(f32 *)(*(char **)(arg0 + 0x17C) + 0x18);
+    }
+    else
+    {
+        Vec3f sp0;
+        char *v1 = *(char **)(*(char **)(arg0 + 0x154) + 0x9C);
+        sp0.x = *(f32 *)(v1 + 0xB0);
+        sp0.y = *(f32 *)(v1 + 0xB4);
+        sp0.z = *(f32 *)(v1 + 0xB8);
+        Vec3f *v0 = (Vec3f *)(arg0 + 0x110);
+        f32 f0 = fparg0 * -9.81f;
+        f32 dot = v0->x * sp0.x + v0->y * sp0.y + v0->z * sp0.z;
+        sp0.z = v0->z * dot + f0 * v0->z;
+        sp0.x = v0->x * dot + f0 * v0->x;
+        sp0.y = v0->y * dot + f0 * v0->y;
+        SetPos0C__10IP_PosCtrlPC5Vec3f(*(void **)(arg0 + 0x158), &sp0);
+        *(f32 *)(arg0 + 0x128) = *(f32 *)(arg0 + 0x128) - fparg0;
+    }
+}
+#endif

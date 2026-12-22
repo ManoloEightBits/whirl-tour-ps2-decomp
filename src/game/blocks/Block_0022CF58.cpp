@@ -389,3 +389,128 @@ extern "C" int *__tf19__pointer_type_info()
 }
 
 void pointer_type_info_dtor() { type_info_dtor(); }
+
+#ifdef NON_MATCHING
+// 0x0022D0F8: 109 of 112 words differ
+int func_0022D0F8(char *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5)
+{
+    int sp0 = arg3;
+    int ret = sp0;
+    if (type_info_equal((int)arg0, (int)arg1) == 0)
+    {
+        int var_s3 = 0;
+        u32 i = 0;
+        if (*(u32 *)(arg0 + 0xC) != 0)
+        {
+            do
+            {
+                char *temp_a6 = *(char **)(arg0 + 8) + i * 8;
+                u32 temp_v1 = *(u32 *)(temp_a6 + 4);
+                if (arg2 == 0 || (temp_v1 >> 0x1E) == 1)
+                {
+                    int var_s0 = sp0 + (temp_v1 & 0x1FFFFFFF);
+                    if ((temp_v1 >> 0x1D) & 1)
+                    {
+                        var_s0 = *(int *)var_s0;
+                    }
+                    char *temp_a6_2 = *(char **)temp_a6;
+                    char *temp_v1_2 = *(char **)(temp_a6_2 + 4);
+                    int temp_v0 = ((int (*)(char *, char *, int, int, int, int, char *))*(void **)(temp_v1_2 + 0x14))(temp_a6_2 + *(s16 *)(temp_v1_2 + 0x10), arg1, arg2, var_s0, arg4, arg5, temp_a6_2);
+                    if (temp_v0 != 0)
+                    {
+                        if (var_s3 == 0)
+                        {
+                            var_s3 = temp_v0;
+                        }
+                        else if (var_s3 != temp_v0)
+                        {
+                            if (arg4 == 0)
+                            {
+                                return 0;
+                            }
+                            char *temp_v1_3 = *(char **)(arg1 + 4);
+                            char *temp_v1_4 = *(char **)(arg1 + 4);
+                            int temp_s1 = ((int (*)(char *, int, int, int, int, int))*(void **)(temp_v1_3 + 0x14))(arg1 + *(s16 *)(temp_v1_3 + 0x10), arg4, 1, var_s3, 0, 0);
+                            int temp_v0_2 = ((int (*)(char *, int, int, int, int, int))*(void **)(temp_v1_4 + 0x14))(arg1 + *(s16 *)(temp_v1_4 + 0x10), arg4, 1, temp_v0, 0, 0);
+                            if (temp_s1 == temp_v0_2)
+                            {
+                                return 0;
+                            }
+                            if (temp_s1 != arg5)
+                            {
+                                var_s3 = temp_v0;
+                                if (temp_v0_2 != arg5)
+                                {
+                                    return 0;
+                                }
+                            }
+                        }
+                    }
+                }
+                i++;
+            } while (i < *(u32 *)(arg0 + 0xC));
+        }
+        ret = var_s3;
+    }
+    return ret;
+}
+#endif
+
+int *func_0022D360(int *a, int b, int c)
+{
+    a[0] = b;
+    a[1] = (int)data_002AE4A8;
+    a[2] = c;
+    return a;
+}
+
+struct UnkReent;
+void InitStdio22E760(UnkReent *);
+void *func_0022E5F0(UnkReent *, int);
+
+void *func_0022E660(void *arg0)
+{
+    if (*(int *)((char *)arg0 + 0x38) == 0)
+        InitStdio22E760((UnkReent *)arg0);
+
+    char *s0 = (char *)arg0 + 0x1D8;
+    char *p;
+    while (1)
+    {
+        p = *(char **)(s0 + 8);
+        int n = *(int *)(s0 + 4);
+        if (--n >= 0)
+        {
+            do
+            {
+                if (*(s16 *)(p + 0xC) == 0)
+                    goto found;
+                p += 0x58;
+            } while (--n >= 0);
+        }
+        if (*(char **)s0 == 0)
+        {
+            *(char **)s0 = (char *)func_0022E5F0((UnkReent *)arg0, 4);
+            if (*(char **)s0 == 0)
+                break;
+        }
+        s0 = *(char **)s0;
+    }
+    *(int *)arg0 = 0xC;
+    return 0;
+found:
+    *(s16 *)(p + 0xC) = 1;
+    *(s16 *)(p + 0xE) = -1;
+    *(void **)(p + 0x54) = arg0;
+    *(int *)(p + 0) = 0;
+    *(int *)(p + 8) = 0;
+    *(int *)(p + 4) = 0;
+    *(int *)(p + 0x10) = 0;
+    *(int *)(p + 0x14) = 0;
+    *(int *)(p + 0x18) = 0;
+    *(int *)(p + 0x30) = 0;
+    *(int *)(p + 0x34) = 0;
+    *(int *)(p + 0x44) = 0;
+    *(int *)(p + 0x48) = 0;
+    return p;
+}

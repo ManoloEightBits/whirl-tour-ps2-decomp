@@ -1234,3 +1234,50 @@ void func_002109F0(char *arg0, char *arg1, f32 fparg0)
     }
 }
 #endif
+
+void *ActionMalloc20A060(int);
+void func_00212640(int, int, int *, int *);
+
+struct UnkVec212840 {
+    int cap;
+    int count;
+    int *data;
+    int buf[1];
+    inline UnkVec212840() { cap = 0x400; count = 0; data = (int *)ActionMalloc20A060(0x1000); }
+    inline ~UnkVec212840() {
+        if (data != buf) {
+            if (data != 0) ActionFree20A0E8(data);
+            data = 0;
+            cap = 0;
+        }
+        count = 0;
+    }
+    inline void add(int elem) {
+        if (count >= cap) func_00204AE8__FP12UnkVec204AE8(this);
+        data[count] = elem;
+        count++;
+    }
+};
+
+void func_00212840(char *arg0, int arg1, int *arg2, int *arg3)
+{
+    *arg2 = 0;
+    *arg3 = 0;
+    UnkVec212840 sp0;
+    char *temp_a0 = arg0 + *(int *)(arg0 + 0x20);
+    int temp_v0 = *(int *)temp_a0;
+    if (temp_v0 == 0)
+    {
+        sp0.add((int)(temp_a0 + *(int *)(temp_a0 + 4)));
+    }
+    else
+    {
+        char *next = temp_a0 + temp_v0;
+        func_00213DC0(temp_a0 + 0x1C, (char *)&sp0);
+        func_00213DC0(next, (char *)&sp0);
+    }
+    for (int var_s0 = sp0.count - 1; var_s0 >= 0; var_s0--)
+    {
+        func_00212640(sp0.data[var_s0], arg1, arg2, arg3);
+    }
+}

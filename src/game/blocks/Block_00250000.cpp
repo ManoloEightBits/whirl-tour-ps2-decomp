@@ -1212,3 +1212,27 @@ void func_00251E28(int arg0, int arg1, int)
         func_00251B40();
     }
 }
+
+extern "C" void func_0024C038__Fi(int);
+
+#ifdef NON_MATCHING
+s64 func_00250318()
+{
+    int count = 0;
+    s64 v = *(volatile s64 *)0x10002000;
+    if (v < 0 && !(*(volatile int *)0x10002010 & 0x4000))
+    {
+        do
+        {
+            if (count >= 0x1389)
+            {
+                func_0024C038__Fi((int)data_0027FF54);
+                count = 0;
+            }
+            count++;
+        } while (*(volatile int *)0x10002000 < 0 && !(*(volatile int *)0x10002010 & 0x4000));
+        return *(volatile int *)0x10002000;
+    }
+    return v;
+}
+#endif

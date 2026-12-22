@@ -843,3 +843,167 @@ void func_001D9968(char *arg0, int arg1)
     }
 }
 #endif
+
+struct VHashStore20DD48;
+void func_0020DD48(VHashStore20DD48 *, int); // 0x0020DD48
+void func_0020DF10(void *, void *, void *, int); // 0x0020DF10
+extern "C" void *__builtin_new(u32);
+
+struct UnkBits1DA150
+{
+    s64 pad00 : 32;
+    s64 b32 : 2;
+    s64 rest : 30;
+    char pad08[0x60];
+    void *mField68;
+};
+
+#ifdef NON_MATCHING
+// 0x001DA150: 35/38 diffs — ld + dsll 30 + dsra32 0 + andi 3 bitfield extraction.
+void func_001DA150(int arg0Int, void *arg1)
+{
+    UnkBits1DA150 *arg0 = (UnkBits1DA150 *)arg0Int;
+    if (arg0->b32 == 1)
+    {
+        if (arg0->mField68 == 0)
+        {
+            VHashStore20DD48 *s = (VHashStore20DD48 *)__builtin_new(0x14);
+            func_0020DD48(s, 2);
+            arg0->mField68 = s;
+        }
+        func_0020DF10(arg0->mField68, *(void **)((char *)arg1 + 8), arg1, 1);
+        return;
+    }
+    arg0->mField68 = arg1;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001DBAE0: 21/34 diffs — data_0027B860 base address and store scheduling.
+void func_001DBAE0(int arg0, int arg1)
+{
+    if (arg1 == 0xFFFF)
+    {
+        if (arg0 != 0)
+        {
+            data_0027B860.mField00 = 0;
+            data_0027B860.mMemsize04 = 0;
+            data_0027B860.mElems08 = 0;
+            data_0027B860.mN_elems06 = 0;
+            return;
+        }
+        if (data_0027B860.mElems08 != (void **)((char *)&data_0027B860 + 0xC))
+        {
+            if (data_0027B860.mElems08 != 0)
+                ActionFree20A0E8(data_0027B860.mElems08);
+            data_0027B860.mMemsize04 = 0;
+            data_0027B860.mElems08 = 0;
+        }
+        data_0027B860.mN_elems06 = 0;
+    }
+}
+#endif
+
+struct UnkTime1F39A0
+{
+    f32 mA;
+    f32 mB;
+    UnkTime1F39A0(const UnkTime1F39A0 &o) { *this = o; }
+};
+
+void func_001F39A0(char *, const UnkTime1F39A0 &); // 0x001F39A0
+
+struct UnkVec1D97D0
+{
+    u16 mCap00;
+    u16 mCount02;
+    char **mData04;
+};
+
+struct UnkObj1D97D0
+{
+    char pad00[0x5C];
+    UnkVec1D97D0 mVec5C;
+    char pad64[0x10];
+    f32 mSec74;
+    f32 mSub78;
+};
+
+#ifdef NON_MATCHING
+// 0x001D97D0: 63/68 diffs — UnkTime1F39A0 value-pass copy and loop scheduling.
+void func_001D97D0(UnkObj1D97D0 *arg0, UnkTime1F39A0 arg1)
+{
+    arg0->mSec74 -= arg1.mA;
+    f32 sub = arg0->mSub78 - arg1.mB;
+    arg0->mSub78 = sub;
+    if (sub > 1.0f)
+    {
+        f32 sec = arg0->mSec74;
+        do
+        {
+            sub -= 1.0f;
+            sec += 1.0f;
+        } while (sub > 1.0f);
+        arg0->mSub78 = sub;
+        arg0->mSec74 = sec;
+    }
+    f32 sub2 = arg0->mSub78;
+    if (sub2 < 0.0f)
+    {
+        f32 sec2 = arg0->mSec74;
+        do
+        {
+            sub2 += 1.0f;
+            sec2 -= 1.0f;
+        } while (sub2 < 0.0f);
+        arg0->mSec74 = sec2;
+        arg0->mSub78 = sub2;
+    }
+    UnkVec1D97D0 *v = &arg0->mVec5C;
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+        func_001F39A0(v->mData04[i], arg1);
+}
+#endif
+
+struct UnkObj1DBBB0
+{
+    char pad00[0x124];
+    u16 mTimer124;
+};
+
+int func_001DBBB0(UnkObj1DBBB0 *arg0)
+{
+    arg0->mTimer124--;
+    if ((s16)arg0->mTimer124 == 0)
+    {
+        arg0->mTimer124 = (int)(RandomFloat20B3D8__Fv() * 5.0f) + 0xF;
+        return 1;
+    }
+    return 0;
+}
+
+#ifdef NON_MATCHING
+// 0x001D96A0: 18 of 26 words differ
+void func_001D96A0(char *arg0, f32 *arg1)
+{
+    Vec3f sp0;
+    f32 *v1 = (f32 *)(arg0 + 0x40);
+    f32 *v0 = (f32 *)(arg0 + 0xA0);
+    sp0.x = arg1[0] * v1[0];
+    sp0.y = arg1[1] * v1[1];
+    sp0.z = arg1[2] * v1[2];
+    v0[0] += sp0.x;
+    v0[1] += sp0.y;
+    v0[2] += sp0.z;
+}
+#endif
+
+void func_001D9558(char *arg0, f32 *arg1)
+{
+    f32 sp0[3];
+    f32 *v0 = (f32 *)(arg0 + 0x20);
+    sp0[0] = arg1[0] * v0[0];
+    sp0[1] = arg1[1] * v0[1];
+    sp0[2] = arg1[2] * v0[2];
+    ((PhysVec3 *)sp0)->Length208178();
+}

@@ -138,3 +138,243 @@ int func_0022AC38()
     return *func_00229040() + 8;
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x0022BFC0: 48 of 48 words differ
+struct UnkElem22BFC0 {
+    int f0;
+    int f4;
+    int f8;
+};
+
+struct UnkArr22BFC0 {
+    UnkElem22BFC0 **data;
+    int count;
+};
+
+void func_0022BFC0(UnkArr22BFC0 *arg0, UnkArr22BFC0 *arg1)
+{
+    int t8 = arg1->count;
+    int t1 = t8;
+    if (t8 != 0)
+    {
+        int s0 = arg0->count;
+        UnkElem22BFC0 **t9 = arg0->data;
+        UnkElem22BFC0 **a1 = arg1->data + t8;
+        int a5 = s0;
+        do
+        {
+            a1--;
+            UnkElem22BFC0 *t2 = *a1;
+            t1--;
+            if (a5 != 0)
+            {
+                int a2 = t2->f8;
+                if (t9[a5 - 1]->f8 - a2 > 0)
+                {
+                    UnkElem22BFC0 **a4 = &t9[a5 + t1];
+                    UnkElem22BFC0 **a3 = &t9[a5 - 1];
+                    do
+                    {
+                        *a4-- = *a3--;
+                        a5--;
+                    } while (a5 != 0 && a3[0]->f8 - a2 > 0);
+                }
+            }
+            t9[a5 + t1] = t2;
+        } while (t1 != 0);
+        arg0->count = s0 + t8;
+    }
+}
+#endif
+
+struct UnkFloatInfo22B458 { int cls; int sign; int exp; int frac; };
+void UnpackFloat22B458(u32 *, UnkFloatInfo22B458 *);
+int func_0022B348(UnkFloatInfo22B458 *);
+int func_0022BB38(UnkFloatInfo22B458 *, UnkFloatInfo22B458 *);
+
+int func_0022BE80(f32 fparg0)
+{
+    UnkFloatInfo22B458 info;
+    f32 x = fparg0;
+    UnpackFloat22B458((u32 *)&x, &info);
+    info.sign = (info.sign == 0);
+    return func_0022B348(&info);
+}
+
+int func_0022BC50(f32 fparg0, f32 fparg1)
+{
+    UnkFloatInfo22B458 a, b;
+    f32 x = fparg0;
+    f32 y = fparg1;
+    UnpackFloat22B458((u32 *)&x, &a);
+    UnpackFloat22B458((u32 *)&y, &b);
+    return func_0022BB38(&a, &b);
+}
+
+int func_0022BEB8(int a0, int a1, int a2, int a3)
+{
+    UnkFloatInfo22B458 info;
+    info.cls = a0;
+    info.sign = a1;
+    info.exp = a2;
+    info.frac = a3;
+    return func_0022B348(&info);
+}
+
+#ifdef NON_MATCHING
+f32 func_0022BCA0(u32 arg0, int arg1, u32 arg2)
+{
+    UnkFloatInfo22B458 info;
+    u32 sign = arg0 >> 31;
+    info.cls = 3;
+    info.sign = sign;
+    if (arg0 == 0)
+    {
+        info.cls = 2;
+    }
+    else
+    {
+        info.exp = 0x1E;
+        u32 val = arg0;
+        if (sign != 0)
+        {
+            if (arg0 == 0x80000000)
+                return -2147483648.0f;
+            val = -(int)arg0;
+        }
+        if (val <= 0x3FFFFFFFU)
+        {
+            do
+            {
+                val *= 2;
+                info.exp--;
+            } while (val <= 0x3FFFFFFFU);
+        }
+        info.frac = val;
+    }
+    return ((f32 (*)(UnkFloatInfo22B458 *))func_0022B348)(&info);
+}
+#endif
+
+UnkFloatInfo22B458 *func_0022B4E8(UnkFloatInfo22B458 *, UnkFloatInfo22B458 *, UnkFloatInfo22B458 *);
+
+f32 func_0022B720(f32 x, f32 y)
+{
+    UnkFloatInfo22B458 a, b, c;
+    f32 fx = x;
+    f32 fy = y;
+    UnpackFloat22B458((u32 *)&fx, &a);
+    UnpackFloat22B458((u32 *)&fy, &b);
+    return ((f32 (*)(UnkFloatInfo22B458 *))func_0022B348)(func_0022B4E8(&a, &b, &c));
+}
+
+f32 func_0022B778(f32 x, f32 y)
+{
+    UnkFloatInfo22B458 a, b, c;
+    f32 fx = x;
+    f32 fy = y;
+    UnpackFloat22B458((u32 *)&fx, &a);
+    UnpackFloat22B458((u32 *)&fy, &b);
+    b.sign ^= 1;
+    return ((f32 (*)(UnkFloatInfo22B458 *))func_0022B348)(func_0022B4E8(&a, &b, &c));
+}
+
+extern UnkFloatInfo22B458 data_002B4CE8;
+
+#ifdef NON_MATCHING
+UnkFloatInfo22B458 *func_0022B4E8(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b, UnkFloatInfo22B458 *res)
+{
+    if ((u32)a->cls < 2U)
+        return a;
+    if ((u32)b->cls < 2U)
+        return b;
+    if ((a->cls ^ 4) == 0)
+    {
+        if ((b->cls ^ 4) == 0 && a->sign != b->sign)
+            return &data_002B4CE8;
+        return a;
+    }
+    if ((b->cls ^ 4) == 0)
+        return b;
+    if ((b->cls ^ 2) == 0)
+    {
+        if ((a->cls ^ 2) == 0)
+        {
+            *res = *a;
+            res->sign = a->sign & b->sign;
+            return res;
+        }
+        return a;
+    }
+    if ((a->cls ^ 2) == 0)
+        return b;
+
+    int expA = a->exp;
+    int expB = b->exp;
+    u32 fracA = a->frac;
+    u32 fracB = b->frac;
+    int diff = expA - expB;
+    if ((diff < 0 ? -diff : diff) < 32)
+    {
+        while (expB < expA)
+        {
+            expB++;
+            fracB = (fracB & 1) | (fracB >> 1);
+        }
+        while (expA < expB)
+        {
+            expA++;
+            fracA = (fracA & 1) | (fracA >> 1);
+        }
+    }
+    else if (expB < expA)
+    {
+        fracB = 0;
+    }
+    else
+    {
+        expA = expB;
+        fracA = 0;
+    }
+
+    int t;
+    if (a->sign != b->sign)
+    {
+        int d = (a->sign == 0) ? (int)(fracA - fracB) : (int)(fracB - fracA);
+        if (d >= 0)
+        {
+            res->exp = expA;
+            res->frac = d;
+            res->sign = 0;
+        }
+        else
+        {
+            res->exp = expA;
+            res->frac = -d;
+            res->sign = 1;
+        }
+        t = res->frac;
+        while ((u32)(t - 1) <= 0x3FFFFFFEU)
+        {
+            t *= 2;
+            res->frac = t;
+            res->exp--;
+        }
+    }
+    else
+    {
+        res->sign = a->sign;
+        res->exp = expA;
+        t = fracA + fracB;
+        res->frac = t;
+    }
+    res->cls = 3;
+    if (t < 0)
+    {
+        res->frac = (t & 1) | ((u32)t >> 1);
+        res->exp++;
+    }
+    return res;
+}
+#endif

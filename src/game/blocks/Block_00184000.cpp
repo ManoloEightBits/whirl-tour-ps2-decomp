@@ -1221,3 +1221,13 @@ int func_00184F38(char *arg0, char *arg1, int arg2, int arg3)
     return 0;
 }
 #endif
+
+const char *func_00187428(int arg0, void *arg1)
+{
+    if (*(int *)arg1 >= 0)
+        return GetTrickName125940(*(int *)arg1);
+    char *p = *(char **)((char *)arg1 + 4);
+    if (p != 0)
+        return p + 0x10;
+    return 0;
+}

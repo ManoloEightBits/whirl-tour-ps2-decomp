@@ -872,3 +872,176 @@ extern "C" void func_001005D0(void)
     }
     gFrameStart258F24 = GetCpuCount();
 }
+
+#ifdef NON_MATCHING
+// 19/83 diffs: gGameCtx262250 & data_00262338 scheduling
+void *func_00101D08(char *arg0, f32 fparg0)
+{
+    *(int *)(arg0 + 0x28) = 0;
+    *(int *)(arg0 + 0x24) = 0;
+    *(u16 *)(arg0 + 0) = 0;
+    *(u16 *)(arg0 + 2) = 0;
+    *(f32 *)(arg0 + 0x20) = fparg0;
+    *(int *)(arg0 + 4) = ArrayCreate1BB0E0__Fi(4);
+    *(int *)(arg0 + 8) = ArrayCreate1BB0E0__Fi(4);
+    *(int *)(arg0 + 0x1C) = ArrayCreate1BB0E0__Fi(4);
+    *(int *)(arg0 + 0xC) = 0;
+    *(int *)(arg0 + 0x10) = 0;
+    *(int *)(arg0 + 0x14) = 0;
+    *(int *)(arg0 + 0x18) = 0;
+    if (*(int *)(gGameCtx262250 + 0x18) != 1)
+    {
+        int arr = ArrayCreate1BB0E0__Fii(4, 1);
+        *(int *)(arg0 + 0x10) = arr;
+        func_00126198__FiPvT1(0xD, (void *)func_0015F580__FP12UnkObj15F580iii, arr);
+        if (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0x10)) == 0)
+        {
+            Destroy__14DynArray1BB0D0(*(int *)(arg0 + 0x10));
+            *(int *)(arg0 + 0x10) = 0;
+            data_00262338 = -1;
+        }
+    }
+    else
+    {
+        *(int *)(arg0 + 0x14) = ArrayCreate1BB0E0__Fii(4, 1);
+        *(int *)(arg0 + 0x18) = ArrayCreate1BB0E0__Fi(4);
+        func_00126198__FiPvT1(0xD, (void *)func_0010BD68__FP12UnkMsg10BD68, 0);
+        func_0010BE20__Fv();
+        func_0010B1A8(arg0 + 0x14);
+        if (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0x14)) == 0)
+        {
+            Destroy__14DynArray1BB0D0(*(int *)(arg0 + 0x14));
+            *(int *)(arg0 + 0x14) = 0;
+        }
+        if (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0x18)) == 0)
+        {
+            Destroy__14DynArray1BB0D0(*(int *)(arg0 + 0x18));
+            *(int *)(arg0 + 0x18) = 0;
+            data_00262338 = -1;
+        }
+    }
+    data_00259540 = (int)arg0;
+    return arg0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 175/210 diffs: register allocation & loop scheduling
+void func_00102858(char *arg0, char *arg1, int arg2)
+{
+    int f5 = 0;
+    int f4 = 0;
+    int count = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 8));
+    for (int i = arg2 + 1; i < count; i++)
+    {
+        if (i != arg2)
+        {
+            char *s2 = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 8), i);
+            if (*(u8 *)(s2 + 0x1E) == 3)
+            {
+                char *vt1 = *(char **)(s2 + 0x9C);
+                char *vt2 = *(char **)(arg1 + 0x9C);
+                f32 *p1 = (*(f32 *(**)(void *))(vt1 + 0x2C))(s2 + *(s16 *)(vt1 + 0x28));
+                f32 *p2 = (*(f32 *(**)(void *))(vt2 + 0x2C))(arg1 + *(s16 *)(vt2 + 0x28));
+                Vec3f d;
+                d.x = p1[0] - p2[0];
+                d.y = p1[1] - p2[1];
+                d.z = p1[2] - p2[2];
+                f32 d2 = d.x * d.x + d.y * d.y + d.z * d.z;
+                f32 len = sqrtf(d2);
+                if (len > 0.00001f)
+                {
+                    f32 inv = 1.0f / len;
+                    d.z *= inv;
+                    d.x *= inv;
+                    d.y *= inv;
+                }
+                if (d2 < 4.0f)
+                {
+                    char *vt3 = *(char **)(arg1 + 0x9C);
+                    f32 *p3 = (*(f32 *(**)(void *))(vt3 + 0x34))(arg1 + *(s16 *)(vt3 + 0x30));
+                    if (p3[0] * d.x + p3[1] * d.y + p3[2] * d.z > 0.9f)
+                    {
+                        f5 = 1;
+                    }
+                    char *vt4 = *(char **)(s2 + 0x9C);
+                    f32 *p4 = (*(f32 *(**)(void *))(vt4 + 0x34))(s2 + *(s16 *)(vt4 + 0x30));
+                    if (p4[0] * d.x + p4[1] * d.y + p4[2] * d.z < -0.9f)
+                    {
+                        f4 = 1;
+                    }
+                    if (d2 < 1.0f)
+                    {
+                        f5 = 1;
+                        f4 = 1;
+                    }
+                }
+                if (f4 != 0)
+                {
+                    *(int *)(s2 + 0x20) |= 0x800000;
+                }
+                if (f5 != 0 && f4 != 0)
+                {
+                    char *vt5 = *(char **)(arg1 + 0x9C);
+                    *(int *)(arg1 + 0x20) |= 0x84;
+                    f32 *p5 = (*(f32 *(**)(void *))(vt5 + 0x3C))(arg1 + *(s16 *)(vt5 + 0x38));
+                    if (p5[0] * d.x + p5[1] * d.y + p5[2] * d.z < 0.0f)
+                    {
+                        *(int *)(arg1 + 0x20) |= 0x80000;
+                    }
+                    else
+                    {
+                        *(int *)(arg1 + 0x20) &= ~0x80000;
+                    }
+                }
+            }
+        }
+    }
+    if (f5 != 0)
+    {
+        *(int *)(arg1 + 0x20) |= 0x800000;
+    }
+    else
+    {
+        *(int *)(arg1 + 0x20) &= ~0x800000;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+void func_00101950(char *arg0)
+{
+    Vec3f sp0;
+    Vec3f sp10;
+    Vec3f sp20;
+    Vec3f sp30;
+    char *s1 = *(char **)(arg0 + 0xA8);
+    func_001F3F30(*(void **)(arg0 + 0x68), &sp10, &sp0);
+    char *v0 = *(char **)(arg0 + 0x9C);
+    sp30.x = *(f32 *)(v0 + 0xB0);
+    sp30.y = *(f32 *)(v0 + 0xB4);
+    sp30.z = *(f32 *)(v0 + 0xB8);
+    Vec3NormalizeScaled1B5158(&sp20, &sp30, -1.0f);
+    func_001014C8(s1, &sp0, &sp20);
+    *(int *)(s1 + 0x18) |= 2;
+}
+#endif
+
+#ifdef NON_MATCHING
+void func_001019D8(char *arg0)
+{
+    Vec3f sp0;
+    Vec3f sp10;
+    Vec3f sp20;
+    Vec3f sp30;
+    char *s1 = *(char **)(arg0 + 0xA8);
+    func_001F3F30(*(void **)(arg0 + 0x68), &sp10, &sp0);
+    char *v0 = *(char **)(arg0 + 0x9C);
+    sp30.x = *(f32 *)(v0 + 0xB0);
+    sp30.y = *(f32 *)(v0 + 0xB4);
+    sp30.z = *(f32 *)(v0 + 0xB8);
+    Vec3NormalizeScaled1B5158(&sp20, &sp30, -1.0f);
+    func_001014C8(s1, &sp0, &sp20);
+    *(int *)(s1 + 0x18) |= 4;
+}
+#endif

@@ -933,7 +933,7 @@ int ArrayGrow1BB1B0(void *p, int arg1)
     return ok;
 }
 
-void func_001BB778(const char *); // 0x001BB778
+int func_001BB778(const char *); // 0x001BB778
 int func_001BB570(const char *, const char *); // 0x001BB570
 
 #ifdef NON_MATCHING
@@ -1652,4 +1652,110 @@ void func_001B8C48(UnkObj1B8BF0 *dst, UnkObj1B8BF0 *src)
     *dst = *src;
     dst->mSub00 = buf;
     ActionMemcpy1B6F30((UnkObj1B6F58 *)buf, (UnkObj1B6F58 *)src->mSub00);
+}
+
+#ifdef NON_MATCHING
+// 0x001BBBE8: 4/26 diffs — lui ordering on data_0027B538/5B8/638/52C.
+void func_001BBBE8()
+{
+    if (data_0027B530 == 0)
+    {
+        data_0027B528 = 0;
+        data_0027B530 = MemAlloc1BD958(0x50);
+        if (data_0027B530 != 0)
+        {
+            data_0027B538[0] = 0;
+            data_0027B5B8[0] = 0;
+            data_0027B638[0] = 0;
+            data_0027B52C = 0xA;
+        }
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001B99C8: 17/51 diffs — double NULL check after MemAlloc1BD958(0xC) (new + caller check).
+void func_001B99C8(int arg0, int arg1, void *arg2)
+{
+    Table1B9978 *t = (Table1B9978 *)arg0;
+    unsigned int idx = (unsigned int)arg1 % t->mSize;
+    Node1B9978 *n = t->mBuckets[idx];
+    while (n != NULL)
+    {
+        if (n->mKey == (unsigned int)arg1)
+        {
+            n->mValue = (int)arg2;
+            return;
+        }
+        n = n->mNext;
+    }
+    Node1B9978 *node = (Node1B9978 *)MemAlloc1BD958(0xC);
+    if (node != NULL)
+    {
+        node->mKey = (unsigned int)arg1;
+        node->mValue = (int)arg2;
+        node->mNext = NULL;
+    }
+    if (node != NULL)
+    {
+        node->mNext = t->mBuckets[idx];
+        t->mBuckets[idx] = node;
+    }
+}
+#endif
+
+int func_001BB778(const char *arg0)
+{
+    int ret = 0;
+    if (data_0027B530 != NULL)
+    {
+        char *buf = (char *)MemAlloc1BD958(strlen(arg0) + 1);
+        if (buf != NULL)
+        {
+            strcpy(buf, arg0);
+            strlwr(buf);
+            for (int i = 0; i < data_0027B528; i++)
+            {
+                if (strcmp(((Entry27B530 *)data_0027B530)[i].mKey, buf) == 0)
+                {
+                    ret = 1;
+                    data_0027B528--;
+                    MemFree1BD978(((Entry27B530 *)data_0027B530)[i].mKey);
+                    MemFree1BD978(((Entry27B530 *)data_0027B530)[i].mVal);
+                    ((Entry27B530 *)data_0027B530)[i] = ((Entry27B530 *)data_0027B530)[data_0027B528];
+                    break;
+                }
+            }
+            MemFree1BD978(buf);
+        }
+    }
+    return ret;
+}
+
+extern "C" int *func_001BE588__FPUii(int, int);
+
+void func_001B95F0(char *arg0, void *arg1)
+{
+    struct Obj { int a; int b; void *table; int *arr[1]; };
+    Obj *o = (Obj *)arg0;
+    o->table = func_001BF138__FPii(arg1, 1);
+    for (int i = 0; i < GetCount08__16AssetTable1BEAD0(o->table); i++)
+    {
+        int *v = (int *)func_001BF138__FPii(AssetTableGetData1BEAD8__FP16AssetTable1BEAD8iPiT2(o->table, i, 0, 0), 0);
+        if (v != 0)
+            o->arr[*v] = v;
+    }
+}
+
+void func_001B9690(char *arg0, int arg1)
+{
+    struct Obj { int a; int b; void *table; int *arr[1]; };
+    Obj *o = (Obj *)arg0;
+    o->table = func_001BE588__FPUii(arg1, 1);
+    for (int i = 0; i < GetCount08__16AssetTable1BEAD0(o->table); i++)
+    {
+        int *v = func_001BE588__FPUii((int)AssetTableGetData1BEAD8__FP16AssetTable1BEAD8iPiT2(o->table, i, 0, 0), 0);
+        if (v != 0)
+            o->arr[*v] = v;
+    }
 }

@@ -958,3 +958,63 @@ void func_00191F00(UnkObj191F00 *dst, UnkObj191F00 *src)
 {
     *dst = *src;
 }
+
+void Release198F38(void *); // 0x00198F38
+
+struct UnkObj192248
+{
+    char pad00[0x14];
+    u32 mCount14;
+    void **mArr18;
+};
+
+void func_00192248(UnkObj192248 *arg0)
+{
+    for (u32 i = 0; i < arg0->mCount14; i++)
+    {
+        Release198F38(arg0->mArr18[i]);
+    }
+    MemFree1BD978(arg0->mArr18);
+    MemFree1BD978(arg0);
+}
+
+int *CreateTextObj198E48(void *, const char *, f32, f32, f32); // 0x00198E48
+
+struct UnkObj192130
+{
+    void *mField00;
+    f32 mField04;
+    int mField08;
+    void *mField0C;
+    int mField10;
+    unsigned int mCount14;
+    int **mItems18;
+    f32 mField1C;
+    int mField20;
+};
+
+#ifdef NON_MATCHING
+// 0x00192130: 22/69 diffs — saved register allocation ($s3..$s5) and loop increment placement.
+void *func_00192130(int arg0, int arg1, void *arg2, void *arg3, f32 fparg0)
+{
+    UnkObj192130 *obj = (UnkObj192130 *)MemAlloc1BD958(0x24);
+    if (obj != NULL)
+    {
+        obj->mField04 = fparg0;
+        obj->mField08 = arg1;
+        obj->mField0C = arg2;
+        obj->mField00 = arg3;
+        obj->mField10 = 0;
+        obj->mField20 = 0;
+        obj->mCount14 = arg0;
+        obj->mField1C = -100.0f;
+        obj->mItems18 = (int **)MemAlloc1BD958(arg0 * 4);
+        for (unsigned int i = 0; i < obj->mCount14; i++)
+        {
+            obj->mItems18[i] = CreateTextObj198E48(arg3, NULL, 0.0f, -100.0f, 0.0f);
+            *obj->mItems18[i] |= 2;
+        }
+    }
+    return obj;
+}
+#endif

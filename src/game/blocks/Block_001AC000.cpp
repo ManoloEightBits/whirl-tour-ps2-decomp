@@ -1208,3 +1208,33 @@ void func_001ACF28(void *arg0, int arg1, f32 arg2)
         func_00253E88(1, 0x8010, 0x1080, volume);
     }
 }
+
+#ifdef NON_MATCHING
+int func_001AFAE0(char *arg0, u16 *arg1, int arg2, f32 *arg3)
+{
+    u16 idx = *arg1;
+    int found = 0;
+    if (idx < *(u16 *)(arg0 + 0xC))
+    {
+        u8 stride = *(u8 *)(arg0 + 1);
+        do
+        {
+            char *p = arg0 + idx * stride * 4 + 0x10;
+            if (*(int *)(p + 4) & arg2)
+            {
+                found = 1;
+                *arg3 = *(f32 *)p;
+                break;
+            }
+            idx++;
+        } while (idx < *(u16 *)(arg0 + 0xC));
+    }
+    if (!found)
+    {
+        *arg1 = idx;
+        return 0;
+    }
+    *arg1 = idx + 1;
+    return 1;
+}
+#endif

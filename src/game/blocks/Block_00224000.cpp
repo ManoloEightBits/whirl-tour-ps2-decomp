@@ -176,3 +176,15 @@ struct UnkVec224860
     UnkObj224860 **mData;
 };
 
+extern u32 data_0027B890[];
+
+int func_00224B88(int arg0, int arg1)
+{
+    unsigned char *p = (unsigned char *)&arg1;
+    u32 crc = 0xFFFFFFFFU;
+    for (int i = 3; i >= 0; i--)
+    {
+        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+    }
+    return crc | 0x80000000U;
+}

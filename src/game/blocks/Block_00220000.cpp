@@ -539,3 +539,126 @@ f32 func_00223538(int *arg0)
     }
     return sqrtf(sum);
 }
+
+void func_00222B80(void *, int, void *, int, void *, void *); // 0x00222B80
+
+#ifdef NON_MATCHING
+// 47/102 diffs: register allocation ($t3/$t1) & slot offset reuse
+void func_00222E28(char *arg0, char *arg1, char *arg2)
+{
+    int slot = ((*(int *)(arg0 + 0x28))-- * 0x65) % *(s8 *)(arg0 + 8);
+    char *dst1 = *(char **)(*(char **)(arg0 + 0) + slot * 4);
+    *(int *)dst1 = *(int *)arg1;
+    *(f32 *)(dst1 + 4) = *(f32 *)(arg1 + 4);
+    for (int i = 0; i < *(int *)dst1; i++)
+    {
+        *(f32 *)(dst1 + 0x10 + i * 4) = *(f32 *)(arg1 + 0x10 + i * 4);
+    }
+    char *dst2 = *(char **)(*(char **)(arg0 + 4) + slot * 4);
+    *(int *)dst2 = *(int *)arg2;
+    *(f32 *)(dst2 + 4) = *(f32 *)(arg2 + 4);
+    for (int i = 0; i < *(int *)dst2; i++)
+    {
+        *(f32 *)(dst2 + 0x10 + i * 4) = *(f32 *)(arg2 + 0x10 + i * 4);
+    }
+    UnkPair223658 sp0 = *(UnkPair223658 *)(arg1 + 8);
+    *(UnkPair223658 *)(*(char **)(*(char **)(arg0 + 0) + slot * 4) + 8) = sp0;
+    sp0 = *(UnkPair223658 *)(arg2 + 8);
+    *(UnkPair223658 *)(*(char **)(*(char **)(arg0 + 4) + slot * 4) + 8) = sp0;
+    *(f32 *)(*(char **)(*(char **)(arg0 + 0) + slot * 4) + 4) = 1.0f / (1.0f - *(f32 *)(arg0 + 0x10));
+    func_00222B80(arg0, *(int *)(arg0 + 0x14), dst2, slot * 4, arg1, arg2);
+    if (*(int *)(arg0 + 0x28) < 0)
+    {
+        *(int *)(arg0 + 0x28) = *(int *)(arg0 + 0x24);
+    }
+}
+
+// 90/90 diffs: register allocation & loop scheduling
+void func_00222C90(char *arg0, char *arg1, char *arg2)
+{
+    int count = *(s8 *)(arg0 + 8);
+    for (int i = count - 2; i >= 0; i--)
+    {
+        *(char **)(*(char **)(arg0 + 0) + (i + 1) * 4) = *(char **)(*(char **)(arg0 + 0) + i * 4);
+        *(char **)(*(char **)(arg0 + 4) + (i + 1) * 4) = *(char **)(*(char **)(arg0 + 4) + i * 4);
+    }
+    *(char **)(*(char **)(arg0 + 0)) = *(char **)(*(char **)(arg0 + 0) + (count - 1) * 4);
+    *(char **)(*(char **)(arg0 + 4)) = *(char **)(*(char **)(arg0 + 4) + (count - 1) * 4);
+    int n1 = *(int *)arg1;
+    char *dst1 = *(char **)(*(char **)(arg0 + 0));
+    *(int *)dst1 = n1;
+    *(f32 *)(dst1 + 4) = *(f32 *)(arg1 + 4);
+    for (int i = 0; i < *(int *)dst1; i++)
+    {
+        *(f32 *)(dst1 + 0x10 + i * 4) = *(f32 *)(arg1 + 0x10 + i * 4);
+    }
+    int n2 = *(int *)arg2;
+    char *dst2 = *(char **)(*(char **)(arg0 + 4));
+    *(int *)dst2 = n2;
+    *(f32 *)(dst2 + 4) = *(f32 *)(arg2 + 4);
+    for (int i = 0; i < *(int *)dst2; i++)
+    {
+        *(f32 *)(dst2 + 0x10 + i * 4) = *(f32 *)(arg2 + 0x10 + i * 4);
+    }
+    *(UnkPair223658 *)(*(char **)(*(char **)(arg0 + 0)) + 8) = *(UnkPair223658 *)(arg1 + 8);
+    *(UnkPair223658 *)(*(char **)(*(char **)(arg0 + 4)) + 8) = *(UnkPair223658 *)(arg2 + 8);
+    *(f32 *)(*(char **)(*(char **)(arg0 + 0)) + 4) = 1.0f / (1.0f - *(f32 *)(arg0 + 0x10));
+    if (*(int *)(arg0 + 0x14) < *(s8 *)(arg0 + 8))
+    {
+        *(int *)(arg0 + 0x14) += 1;
+    }
+}
+#endif
+
+typedef int s128_222800 __attribute__((mode(TI)));
+void func_001F9FC8(int, int); // 0x001F9FC8
+
+#ifdef NON_MATCHING
+// 9/26 diffs: lq/sq scheduling before beqz
+void func_00222800(char *arg0, s128_222800 *arg1, UnkPair223658 *arg2, s128_222800 *arg3, f32 fparg0)
+{
+    *(s128_222800 *)(arg0 + 0x90) = *arg1;
+    if (arg3 != 0)
+    {
+        *(s128_222800 *)(arg0 + 0xA0) = *arg3;
+        *(int *)(arg0 + 0x88) = 1;
+        *(f32 *)(arg0 + 0x84) = 1.0f / fparg0;
+    }
+    else
+    {
+        *(int *)(arg0 + 0x88) = 0;
+    }
+    *(UnkPair223658 *)(arg0 + 0x7C) = *arg2;
+    func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00222490: 3 of 31 words differ (sq/lw scheduling)
+void func_00222490(char *arg0, char *arg1)
+{
+    f32 *v0 = (f32 *)(arg0 + 0x10);
+    f32 dx = *(f32 *)arg1 - v0[0];
+    f32 dy = *(f32 *)(arg1 + 4) - v0[1];
+    f32 dz = *(f32 *)(arg1 + 8) - v0[2];
+    if (dx * dx + dy * dy + dz * dz != 0.0f)
+    {
+        *(s128_222800 *)(arg0 + 0x10) = *(s128_222800 *)arg1;
+        func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
+    }
+}
+
+// 0x00222510: 3 of 38 words differ (sq/lw scheduling)
+extern "C" f32 fabsf(f32);
+void func_00222510(char *arg0, char *arg1)
+{
+    f32 *v0 = (f32 *)(arg0 + 0x20);
+    f32 dot = *(f32 *)arg1 * v0[0] + *(f32 *)(arg1 + 4) * v0[1] + *(f32 *)(arg1 + 8) * v0[2] + *(f32 *)(arg1 + 0xC) * v0[3];
+    if (fabsf(dot - 1.0f) < 1e-10f)
+    {
+        return;
+    }
+    *(s128_222800 *)(arg0 + 0x20) = *(s128_222800 *)arg1;
+    func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
+}
+#endif

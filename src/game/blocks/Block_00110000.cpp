@@ -488,3 +488,179 @@ void func_00110040(char *arg0)
 
 extern "C" int func_00153050__FPv(void *);
 
+#ifdef NON_MATCHING
+// 49/50 diffs: gGameCtx262250 scheduling
+void func_00110A90(char **arg0)
+{
+    *(int *)((char *)gGameCtx262250 + 0x1DC) = 0;
+    char *obj = *(char **)(*arg0 + 0x6C);
+    *(int *)(obj + 0x24) |= 2;
+    int val;
+    if (*(int *)((char *)gGameCtx262250 + 0) == 5)
+        val = HashStringCRC32("monstertrick");
+    else
+        val = func_00153050__FPv(obj);
+    *(int *)(*(char **)(*arg0 + 0x6C) + 0x28) = val;
+    *(int *)(*arg0 + 4) |= 0x20000000;
+    int mode = *(int *)((char *)gGameCtx262250 + 0);
+    if (mode >= 0)
+    {
+        if (mode < 6)
+            *(int *)((char *)gGameCtx262250 + 0xC) = 1;
+        else if (mode == 7)
+            *(int *)((char *)gGameCtx262250 + 0xC) = 0;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 72/90 diffs: parser switch & array scheduling
+void func_001139D8(char *arg0, UnkParser *arg1)
+{
+    char sp0[0x80];
+    char sp80[0x80];
+    int done = 0;
+    while (*(int *)((char *)arg1 + 0x102C) == 0 && done == 0)
+    {
+        arg1->NextKeyword1C1D28(data_00259E78);
+        switch (*(u32 *)((char *)arg1 + 0x14))
+        {
+        case 4:
+            done = 1;
+            break;
+        case 3:
+            if (*(int *)(arg0 + 8) < 0x46)
+            {
+                arg1->ReadString1C2C78("name", sp0);
+                *(int *)(arg0 + 0xC + *(int *)(arg0 + 8) * 4) = HashStringCRC32(sp0);
+                *(int *)(arg0 + 8) += 1;
+            }
+            break;
+        case 2:
+            arg1->ReadString1C2C78("eye", sp0);
+            arg1->ReadString1C2C78("target", sp80);
+            *(int *)(arg0 + 0) = HashStringCRC32(sp0);
+            *(int *)(arg0 + 4) = HashStringCRC32(sp80);
+            break;
+        default:
+            arg1->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+#endif
+
+struct Mat4x4f;
+extern "C" {
+void glMatrixMode(int);
+void glPushMatrix();
+void glPopMatrix();
+void glLoadIdentity();
+void glOrtho(f32, f32, f32, f32, f32, f32);
+void glLoadMatrixf(const void *);
+void glMultMatrixf(const void *);
+void glEnable(int);
+void glDisable(int);
+}
+void DrawBegin19A640();
+void DrawEnd19A6B0();
+void DrawModel196110(void *);
+void DrawText19B758(void *);
+const char *GetText151D40(u16);
+void func_00191F80(void *, Mat4x4f *, Mat4x4f *);
+
+#ifdef NON_MATCHING
+// 0x00111930: 75/177 diffs — TextObj macro scheduling and virtual call slot.
+void func_00111930(int arg0, void *arg1)
+{
+    struct Elem { void *m0; char *m4; int m8; };
+    struct VObj {
+        char pad[0x160];
+        virtual void v0();
+        virtual void v1();
+        virtual void v2();
+        virtual void v3();
+    };
+    f32 m1[16];
+    f32 m2[16];
+    char buf[256];
+
+    if (*(int *)((char *)arg1 + 4) == 0x18)
+        return;
+
+    if (*(Elem **)((char *)arg1 + 0x78) != 0)
+    {
+        glMatrixMode(0x1701);
+        glPushMatrix();
+        glLoadIdentity();
+        glOrtho(-4.9388f, 4.9388f, -3.7302f, 3.7302f, -1000.0f, 100.0f);
+        glMatrixMode(0x1700);
+        glPushMatrix();
+        func_00191F80(*(void **)(*(char **)((char *)arg1 + 0x7C) + 0x18), (Mat4x4f *)m1, (Mat4x4f *)m2);
+        glLoadMatrixf(m1);
+        for (int i = 0; i < *(int *)((char *)arg1 + 0x74); i++)
+        {
+            if ((*(Elem **)((char *)arg1 + 0x78))[i].m8 != 0)
+            {
+                glPushMatrix();
+                glMultMatrixf((*(Elem **)((char *)arg1 + 0x78))[i].m4 + 0x40);
+                DrawModel196110((*(Elem **)((char *)arg1 + 0x78))[i].m0);
+                glPopMatrix();
+            }
+        }
+        (*(VObj **)((char *)arg1 + 0x5C))->v3();
+        glMatrixMode(0x1701);
+        glPopMatrix();
+        glMatrixMode(0x1700);
+        glPopMatrix();
+    }
+
+    if (*(int *)((char *)arg1 + 0x88) != -1)
+    {
+        DrawBegin19A640();
+        glEnable(0xBE2);
+        f32 alpha = *(f32 *)((char *)arg1 + 0x94);
+        if (alpha < 0.0f) alpha = 0.0f;
+        *(int *)(*(char **)((char *)arg1 + 0x84) + 0x28) = ((int)(alpha * 128.0f) << 24) | 0x808080;
+        do {
+            char *t = *(char **)((char *)arg1 + 0x84);
+            *(f32 *)(t + 0x1C) = 0.6f;
+            *(f32 *)(t + 0x20) = 0.6f;
+            *(f32 *)(t + 0x24) = 1.0f;
+        } while (0);
+        do {
+            char *t = *(char **)((char *)arg1 + 0x84);
+            *(f32 *)(t + 0x04) = *(f32 *)((char *)arg1 + 0x90);
+            *(f32 *)(t + 0x0C) = 1.0f;
+            *(f32 *)(t + 0x08) = 187.0f;
+        } while (0);
+
+        if (*(int *)((char *)arg1 + 0x88) == 0x53)
+        {
+            int frame = *(int *)((char *)gGameCtx262250 + 0x488);
+            int rem = 20 - (frame % 20);
+            if (frame >= 0xA0)
+            {
+                *(const char **)(*(char **)((char *)arg1 + 0x84) + 0x30) = GetText151D40(0x53);
+            }
+            else if (rem >= 2)
+            {
+                sprintf(buf, GetText151D40(0x51), rem);
+                *(const char **)(*(char **)((char *)arg1 + 0x84) + 0x30) = buf;
+            }
+            else
+            {
+                *(const char **)(*(char **)((char *)arg1 + 0x84) + 0x30) = GetText151D40(0x52);
+            }
+        }
+        else
+        {
+            *(const char **)(*(char **)((char *)arg1 + 0x84) + 0x30) = GetText151D40((u16)*(int *)((char *)arg1 + 0x88));
+        }
+
+        DrawText19B758(*(void **)((char *)arg1 + 0x84));
+        glDisable(0xBE2);
+        DrawEnd19A6B0();
+    }
+}
+#endif

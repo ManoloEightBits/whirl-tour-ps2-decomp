@@ -1051,3 +1051,46 @@ int func_001DDA10()
     return func_0022F9A0__FPi(sp0);
 }
 #endif
+
+struct UnkBuf1DDA10 { int mWords[12]; };
+void func_001DB588(UnkBuf1DDA10 *); // 0x001DB588
+s64 func_0022F9A0(UnkBuf1DDA10 *);  // 0x0022F9A0
+
+#ifdef NON_MATCHING
+// 0x001DDA10: 3/11 diffs — lq $ra scheduled before dsll32/dsra32.
+s64 func_001DDA10()
+{
+    UnkBuf1DDA10 sp0;
+    func_001DB588(&sp0);
+    return (s64)(int)func_0022F9A0(&sp0);
+}
+#endif
+
+void func_001FC638(int, void *, UnkTime1DC3B0 *); // 0x001FC638
+
+void func_001DC350(char *arg0, UnkTime1DC3B0 *arg1)
+{
+    UnkTime1DC3B0 sp0;
+    func_001FD470__FP12UnkObj1FD470f(*(int *)(arg0 + 0x8C), arg1->a + arg1->b);
+    sp0 = *arg1;
+    func_001FC638(*(int *)(arg0 + 4), arg0, &sp0);
+}
+
+#ifdef NON_MATCHING
+// 10/35 diffs: sp0 struct store scheduling
+void func_001DC418(char *arg0, f32 fparg0)
+{
+    UnkTime1DC3B0 sp0 = *(UnkTime1DC3B0 *)(arg0 + 0x104);
+    sp0.b += fparg0;
+    if (sp0.b > 1.0f)
+    {
+        do
+        {
+            sp0.b -= 1.0f;
+            sp0.a += 1.0f;
+        } while (sp0.b > 1.0f);
+    }
+    UnkTime1DC3B0 sp10 = sp0;
+    func_001FC638(*(int *)(arg0 + 4), arg0, &sp10);
+}
+#endif

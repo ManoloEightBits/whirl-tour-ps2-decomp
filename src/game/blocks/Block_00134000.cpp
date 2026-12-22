@@ -1327,3 +1327,84 @@ void func_00136BD0(f32 *arg0, f32 dt)
     else
         arg0[5] = arg0[1] >? v;
 }
+
+#ifdef NON_MATCHING
+// 199/255 diffs: float constant hoisting & register allocation
+void func_00137BD8(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    glDisable(0xB71);
+    f32 sx = 1.0f;
+    glDepthMask(0);
+    f32 sy = 1.0f;
+    glPushMatrix();
+    glTranslatef(fparg0, fparg1, 0.0f);
+    if (arg0 & 1)
+    {
+        sx = 1.33f;
+        glRotatef(90.0f, 0.0f, 0.0f, 1.0f);
+    }
+    else
+    {
+        sy = 1.33f;
+    }
+    glEnable(0xDE1);
+    glEnable(0xBE2);
+    f32 w = sx * 250.0f;
+    f32 h = sy * 62.5f;
+    f32 y0 = w * 0.625f;
+    f32 hw = sx * 31.25f * 0.5f;
+    glColor4f(1.0f, 1.0f, 1.0f, 0.8f);
+    f32 half_w = w * 0.5f;
+    glBindTexture(0xDE1, 0xAE9A9AA6);
+    glBegin(5);
+    glTexCoord2f(0.01f, 0.99f);
+    f32 neg_half_w = w * -0.5f;
+    glVertex3f(neg_half_w, 0.0f, 0.0f);
+    glTexCoord2f(0.99f, 0.99f);
+    glVertex3f(0.0f, 0.0f, 0.0f);
+    glTexCoord2f(0.01f, 0.01f);
+    glVertex3f(neg_half_w, h, 0.0f);
+    glTexCoord2f(0.99f, 0.01f);
+    glVertex3f(0.0f, h, 0.0f);
+    glEnd();
+    glBegin(5);
+    glTexCoord2f(0.99f, 0.99f);
+    glVertex3f(-0.0f, 0.0f, 0.0f);
+    glTexCoord2f(0.01f, 0.99f);
+    glVertex3f(half_w, 0.0f, 0.0f);
+    glTexCoord2f(0.99f, 0.01f);
+    glVertex3f(-0.0f, h, 0.0f);
+    glTexCoord2f(0.01f, 0.01f);
+    glVertex3f(half_w, h, 0.0f);
+    glEnd();
+    f32 a = fabsf(fparg3);
+    if (a <= 0.5f)
+    {
+        glColor4f(1.0f, 1.0f, 1.0f - 2.0f * a, 0.8f);
+    }
+    else
+    {
+        glColor4f(1.0f, 1.0f - 2.0f * (a - 0.5f), 0.0f, 0.8f);
+    }
+    glBindTexture(0xDE1, 0xE8CC775D);
+    f32 neg_hw = -hw;
+    f32 y1 = h + y0;
+    glTranslatef(0.0f, -y0, 0.0f);
+    glRotatef(-(0.6108653f * 57.295776f) * fparg3, 0.0f, 0.0f, 1.0f);
+    glBegin(5);
+    glTexCoord2f(0.0f, 0.0f);
+    glVertex3f(neg_hw, y0, 0.0f);
+    glTexCoord2f(1.0f, 0.0f);
+    glVertex3f(hw, y0, 0.0f);
+    glTexCoord2f(0.0f, 1.0f);
+    glVertex3f(neg_hw, y1, 0.0f);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex3f(hw, y1, 0.0f);
+    glEnd();
+    glDisable(0xDE1);
+    glDisable(0xBE2);
+    glPopMatrix();
+    glEnable(0xB71);
+    glDepthMask(1);
+}
+#endif

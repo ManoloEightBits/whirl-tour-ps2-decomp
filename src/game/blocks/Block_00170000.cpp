@@ -786,3 +786,147 @@ void func_00171090(UnkObj171090 *arg0, int flags)
         __builtin_delete(arg0);
     }
 }
+
+extern "C" void *func_00170230(f32, f32, f32, f32, f32, f32);
+extern "C" void *func_00170070(f32, f32, f32, f32, f32);
+
+struct UnkObj170508
+{
+    Vec3f mPos00;
+    int mFlags0C;
+    Vec3f mVec10;
+    Vec3f mVec1C;
+    int mField28;
+    char pad2C[0x60];
+    int mField8C;
+    void *mField90;
+};
+
+void func_00170508(void *arg0Void, void *arg1Void, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    UnkObj170508 *arg0 = (UnkObj170508 *)arg0Void;
+    Vec3f *arg1 = (Vec3f *)arg1Void;
+    Vec3f *s2 = &arg0->mVec1C;
+    Vec3f *s1 = &arg0->mVec10;
+    arg0->mFlags0C = 3;
+    arg0->mVec1C.x = 1.0f;
+    arg0->mField28 = 0;
+    s2->y = 0.5019608f;
+    s2->z = 0.0f;
+    arg0->mVec10.x = 0.25f;
+    s1->y = 2.0f;
+    s1->z = 7.0f;
+    arg0->mPos00.x = arg1->x;
+    arg0->mPos00.y = arg1->y;
+    arg0->mPos00.z = arg1->z;
+    if (arg0->mFlags0C & 1)
+    {
+        arg0->mVec10.x = 1.5f;
+        s1->z = 7.0f;
+        s1->y = 0.0f;
+    }
+    arg0->mField8C = 0;
+    arg0->mField90 = NULL;
+    func_00170AE8((UnkObj170AE8 *)arg0, fparg1, fparg2, fparg3);
+    ((UnkObj170B00 *)arg0)->Method170B00(fparg0);
+    switch (arg0->mFlags0C & 1)
+    {
+    case 0:
+        arg0->mField90 = func_00170230(s1->z, arg0->mVec10.x, s1->y, arg0->mVec1C.x, s2->y, s2->z);
+        break;
+    case 1:
+        arg0->mField90 = func_00170070(s1->z, arg0->mVec10.x, arg0->mVec1C.x, s2->y, s2->z);
+        break;
+    }
+}
+
+extern "C" f32 sqrtf(f32);
+
+void *func_00170E28(Vec3f *arg0)
+{
+    if (data_00262CB8 == NULL)
+    {
+        UnkObj171050 *p = (UnkObj171050 *)__builtin_new(8);
+        p->mArray0 = ArrayCreate1BB0E0(0x1C);
+        p->mArray4 = ArrayCreate1BB0E0(0x80);
+        data_00262CB8 = p;
+    }
+    f32 bestDist = 1e14f;
+    void *best = NULL;
+    for (int i = 0; i < ((UnkObj171050 *)data_00262CB8)->mArray0->GetCount(); i++)
+    {
+        Vec3f *elem = (Vec3f *)ArrayGetElement1BB098(((UnkObj171050 *)data_00262CB8)->mArray0, i);
+        f32 dx = elem->x - arg0->x;
+        f32 dy = elem->y - arg0->y;
+        f32 dz = elem->z - arg0->z;
+        Vec3f diff;
+        diff.x = dx;
+        diff.y = dy;
+        diff.z = dz;
+        f32 d = sqrtf(dx * dx + dy * dy + dz * dz);
+        if (d < bestDist)
+        {
+            best = elem;
+            bestDist = d;
+        }
+    }
+    return best;
+}
+
+extern "C" void *memset(void *, int, int);
+extern "C" void Mat4x4FromQuat1B3BE8__FPvii(void *, void *, void *);
+extern "C" void Mat4x4Copy1B3900__FPvT0(void *, void *);
+extern "C" void func_00126620__Fiiii(int, int, void *, int);
+extern "C" void func_001BB250__FiPv(void *, void *);
+
+#ifdef NON_MATCHING
+// 0x00170CB8: 63 of 88 words differ
+struct UnkSp170CB8 {
+    f32 f00[15];
+    int f3C;
+    Mat4x4f f40;
+    Vec3f f80;
+    f32 f8C;
+};
+
+void func_00170CB8(char *arg0, int arg1)
+{
+    if (data_00262CB8 == 0)
+    {
+        void **g = (void **)__builtin_new(8);
+        g[0] = ArrayCreate1BB0E0(0x1C);
+        g[1] = ArrayCreate1BB0E0(0x80);
+        data_00262CB8 = g;
+    }
+    UnkSp170CB8 sp0;
+    Mat4x4f sp90;
+    memset(&sp0, 0, 0x3C);
+    f32 *v1 = (f32 *)(arg0 + 0x44);
+    f32 *v0 = (f32 *)(arg0 + 0x50);
+    f32 f4 = v1[0];
+    f32 f5 = v0[0];
+    f32 diff0 = f5 - f4;
+    sp0.f00[1] = (v1[1] + v0[1]) * 0.5f;
+    sp0.f00[2] = (v1[2] + v0[2]) * 0.5f;
+    sp0.f00[0] = (f4 + f5) * 0.5f;
+    f32 diff2 = v0[2] - v1[2];
+    sp0.f00[6] = diff0 * 0.5f;
+    f32 diff1 = v0[1] - v1[1];
+    sp0.f00[13] = 1.0f;
+    sp0.f80.x = diff0;
+    sp0.f80.z = diff2;
+    sp0.f80.y = diff1;
+    sp0.f00[14] = diff2 * 0.5f;
+    sp0.f00[3] = 1.0f;
+    sp0.f00[10] = diff1 * 0.5f;
+    sp0.f00[8] = 1.0f;
+    Mat4x4FromQuat1B3BE8__FPvii(&sp90, arg0 + 0x24, arg0 + 0x18);
+    Mat4x4Copy1B3900__FPvT0(&sp0.f40, &sp90);
+    sp0.f3C = arg1;
+    if (arg1 != 0)
+    {
+        func_00126620__Fiiii(*(int *)arg0, arg1, (void *)func_00171390, 0);
+    }
+    func_001BB250__FiPv(((void **)data_00262CB8)[1], &sp0);
+}
+#endif

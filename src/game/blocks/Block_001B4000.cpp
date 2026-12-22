@@ -1268,3 +1268,201 @@ void func_001B4BE0(f32 *arg0, f32 *arg1)
     arg0[2] = len * arg1[2];
     arg0[3] = 0.0f;
 }
+
+struct AnimTrack1B7F98
+{
+    u8 pad00;
+    u8 mStride01;
+    u8 pad02[0xA];
+    u16 mCount0C;
+    u16 pad0E;
+    f32 mTimes10[1];
+};
+
+struct AnimClip1B7F98
+{
+    char pad00[0x40];
+    f32 mStart40;
+    f32 mEnd44;
+    int mCount48;
+    char pad4C[0x8];
+    AnimTrack1B7F98 *mTracks54[2];
+};
+
+void func_001B7F98(AnimClip1B7 *arg0Ptr)
+{
+    AnimClip1B7F98 *arg0 = (AnimClip1B7F98 *)arg0Ptr;
+    f32 fmin = 1e7f;
+    f32 fmax = -1e7f;
+    if (arg0->mCount48 > 0)
+    {
+        int n = arg0->mCount48;
+        AnimTrack1B7F98 **p = &arg0->mTracks54[1];
+        do
+        {
+            AnimTrack1B7F98 *t0 = p[-1];
+            if (t0 != 0)
+            {
+                fmin = (fmin < t0->mTimes10[0]) ? fmin : t0->mTimes10[0];
+                f32 end0 = *(f32 *)((char *)t0 + (t0->mCount0C - 1) * t0->mStride01 * 4 + 0x10);
+                fmax = (fmax > end0) ? fmax : end0;
+            }
+            AnimTrack1B7F98 *t1 = p[0];
+            n--;
+            if (t1 != 0)
+            {
+                fmin = (fmin < t1->mTimes10[0]) ? fmin : t1->mTimes10[0];
+                f32 end1 = *(f32 *)((char *)t1 + (t1->mCount0C - 1) * t1->mStride01 * 4 + 0x10);
+                fmax = (fmax > end1) ? fmax : end1;
+            }
+            p += 2;
+        } while (n != 0);
+    }
+    arg0->mStart40 = fmin;
+    arg0->mEnd44 = fmax;
+}
+
+struct UnkElem1B6BE0
+{
+    f32 mF[8];
+};
+
+struct UnkObj1B6BE0
+{
+    u16 pad00;
+    u16 mCount02;
+    char pad04[0x8];
+    int mField0C;
+    UnkElem1B6BE0 mElems10[1];
+};
+
+#ifdef NON_MATCHING
+// 0x001B6BE0: 24/25 diffs — float copy loop scheduling.
+void func_001B6BE0(UnkObj1B6F58 *arg0Ptr, UnkObj1B6F58 *arg1Ptr)
+{
+    UnkObj1B6BE0 *arg0 = (UnkObj1B6BE0 *)arg0Ptr;
+    UnkObj1B6BE0 *arg1 = (UnkObj1B6BE0 *)arg1Ptr;
+    arg0->mField0C = arg1->mField0C;
+    for (int i = 0; i < arg1->mCount02; i++)
+    {
+        for (int j = 0; j < 8; j++)
+            arg0->mElems10[i].mF[j] = arg1->mElems10[i].mF[j];
+    }
+}
+#endif
+
+f32 Vec3NormalizeScaled1B5158(Vec3f *arg0, const Vec3f *arg1, f32 fparg0)
+{
+    f32 len = sqrtf(arg1->x * arg1->x + arg1->y * arg1->y + arg1->z * arg1->z);
+    if (len != 0.0f)
+    {
+        f32 s = fparg0 / len;
+        arg0->x = arg1->x * s;
+        arg0->y = arg1->y * s;
+        arg0->z = arg1->z * s;
+    }
+    else
+    {
+        arg0->x = fparg0;
+        arg0->y = 0.0f;
+        arg0->z = 0.0f;
+    }
+    return len;
+}
+
+#ifdef NON_MATCHING
+// 51/52 diffs: stack-spilled Vec4f before inline log
+void func_001B4C88(f32 *arg0, f32 *arg1, f32 *arg2)
+{
+    f32 x = -arg1[0] * arg2[0];
+    f32 y = -arg1[1] * arg2[1];
+    f32 z = -arg1[2] * arg2[2];
+    f32 w = arg1[3] * arg2[3];
+    f32 len = sqrtf(x * x + y * y + z * z);
+    f32 angle = FastAtan2_1B1048(len, w);
+    if (len > 0.0f)
+        len = angle / len;
+    arg0[3] = 0.0f;
+    arg0[0] = len * x;
+    arg0[1] = len * y;
+    arg0[2] = len * z;
+}
+#endif
+
+typedef void (*CmdCb1B5CE8)(void *, char *, int);
+
+#ifdef NON_MATCHING
+// 120/131 diffs: array rotation & console line scheduling
+void func_001B5CE8(char *arg0, s8 arg1)
+{
+    if (arg1 == '\n' || arg1 == '\r')
+    {
+        char *s3 = *(char **)(arg0 + 0x10);
+        int cap = *(int *)(arg0 + 0x1C);
+        if (*(int *)(arg0 + 0x24) >= cap)
+        {
+            char *first = *(char **)*(char **)(arg0 + 0x28);
+            for (int i = 0; i < cap - 1; i++)
+            {
+                ((char **)*(char **)(arg0 + 0x28))[i] = ((char **)*(char **)(arg0 + 0x28))[i + 1];
+            }
+            ((char **)*(char **)(arg0 + 0x28))[*(int *)(arg0 + 0x1C) - 1] = first;
+            *first = 0;
+            *(int *)(arg0 + 0x24) = *(int *)(arg0 + 0x1C) - 1;
+            *(int *)(arg0 + 0x20) = *(int *)(arg0 + 0x1C) - 1;
+        }
+        strncpy(((char **)*(char **)(arg0 + 0x28))[*(int *)(arg0 + 0x24)], *(char **)(s3 + 8), *(int *)(arg0 + 8));
+        *(int *)(arg0 + 0x24) += 1;
+        *(int *)(arg0 + 0x20) = *(int *)(arg0 + 0x24);
+        char *a2 = *(char **)*(char **)(arg0 + 0xC);
+        int i;
+        for (i = 1; i < *(int *)(arg0 + 4); i++)
+        {
+            ((char **)*(char **)(arg0 + 0xC))[i - 1] = ((char **)*(char **)(arg0 + 0xC))[i];
+        }
+        ((char **)*(char **)(arg0 + 0xC))[i - 1] = a2;
+        *(int *)(a2 + 4) = 0;
+        **(char **)(a2 + 8) = 0;
+        *(char **)(arg0 + 0x10) = a2;
+        for (int j = 0; j < GetCount__14UnkArray1BB0D0(*(void **)(arg0 + 0x14)); j++)
+        {
+            char *entry = (char *)ArrayGetElement1BB098__FPvi(*(void **)(arg0 + 0x14), j);
+            char *hit = strstr(*(char **)(s3 + 8), entry + 8);
+            if (hit == *(char **)(s3 + 8))
+            {
+                (*(CmdCb1B5CE8 *)entry)(arg0, hit, *(int *)(entry + 4));
+            }
+        }
+        return;
+    }
+    char *cur = *(char **)(arg0 + 0x10);
+    int len = *(int *)(cur + 4);
+    if (len < *(int *)cur)
+    {
+        s8 ch = (data_002AE741[arg1] & 1) ? (arg1 + 0x20) : arg1;
+        (*(char **)(cur + 8))[len] = ch;
+        *(int *)(cur + 4) = len + 1;
+        (*(char **)(cur + 8))[len + 1] = 0;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001B6128: 22 of 29 words differ
+void func_001B6128(char *arg0)
+{
+    char sp0 = 0;
+    const char *src;
+    if (*(int *)(arg0 + 0x20) < *(int *)(arg0 + 0x24) && ++(*(int *)(arg0 + 0x20)) < *(int *)(arg0 + 0x24))
+    {
+        src = ((const char **)*(int *)(arg0 + 0x28))[*(int *)(arg0 + 0x20)];
+    }
+    else
+    {
+        src = &sp0;
+    }
+    char *sub = *(char **)(arg0 + 0x10);
+    strncpy(*(char **)(sub + 8), src, *(int *)sub);
+    *(int *)(sub + 4) = strlen(*(char **)(sub + 8));
+}
+#endif

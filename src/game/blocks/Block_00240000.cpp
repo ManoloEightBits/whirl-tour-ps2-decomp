@@ -594,3 +594,126 @@ extern "C" void func_00243650()
     }
 }
 #endif
+
+void func_002437D8()
+{
+    if (data_002B8C44 != 0 && data_0027E324 == 0)
+        ((void (*)(int))data_002B8C44)(data_002B8C48);
+}
+
+#ifdef NON_MATCHING
+// 20/60 diffs: if/else-if return 0 vs beql at arg2 == 2
+int func_00240668(int arg0, void *arg1, u32 arg2)
+{
+    if (func_0023FAD8() < 0)
+        return -0x10000;
+    if (arg2 < 3U)
+    {
+        (&data_002B7EC0)[0] = arg0;
+        (&data_002B7EC0)[1] = arg2;
+        if (sceSifCallRpc(&data_002B80C0, 3, 0, &data_002B7EC0, 0x20, &data_002B7EC0, 0x20, 0, 0) < 0)
+            return -0x10001;
+        if (arg2 == 0)
+            *(u8 *)arg1 = (u8)data_002B7EC0;
+        else if (arg2 == 1)
+            *(u16 *)arg1 = (u16)data_002B7EC0;
+        else if (arg2 == 2)
+            *(int *)arg1 = data_002B7EC0;
+        return 0;
+    }
+    return -0x10002;
+}
+
+int func_00240758(int arg0, void *arg1, int arg2)
+{
+    if (func_0023FAD8() < 0)
+        return -0x10000;
+    (&data_002B7EC0)[0] = arg0;
+    (&data_002B7EC0)[1] = arg2;
+    if (arg2 == 0)
+        (&data_002B7EC0)[2] = *(u8 *)arg1;
+    else if (arg2 == 1)
+        (&data_002B7EC0)[2] = *(u16 *)arg1;
+    else if (arg2 == 2)
+        (&data_002B7EC0)[2] = *(int *)arg1;
+    else
+        return -0x10002;
+    if (sceSifCallRpc(&data_002B80C0, 2, 0, &data_002B7EC0, 0x20, &data_002B7EC0, 0x10, 0, 0) < 0)
+        return -0x10001;
+    return 0;
+}
+#endif
+
+extern "C" int sceSifGetReg(u32);
+extern "C" void func_00239DD0();
+
+int sceSifSyncIop()
+{
+    if (!(sceSifGetReg(4) & 0x40000))
+        return 0;
+    func_00239DD0();
+    return 1;
+}
+
+int func_00240978()
+{
+    int r = sceSifGetReg(4) & 0x10000;
+    return r != 0;
+}
+
+void func_00240FE0(int arg0, int arg1, u16 arg2)
+{
+    int sp[3];
+    sp[0] = arg0;
+    sp[1] = arg1;
+    sp[2] = arg2;
+    Deci2Call(-5, sp);
+}
+
+void func_00241018(int arg0, int arg1, u16 arg2)
+{
+    int sp[3];
+    sp[0] = arg0;
+    sp[1] = arg1;
+    sp[2] = arg2;
+    Deci2Call(-6, sp);
+}
+
+#ifdef NON_MATCHING
+// 0x00240F18: 9 of 17 words differ
+extern char data_002B8980[];
+void func_00240F18(u16 arg0, int arg1, int arg2)
+{
+    int sp[4];
+    sp[1] = arg1;
+    sp[0] = arg0;
+    sp[2] = arg2;
+    sp[3] = (int)&data_002B8980 | 0x20000000;
+    Deci2Call(1, sp);
+}
+#endif
+
+extern int data_0027E2F8;
+extern int data_002B8570;
+extern char data_002B8578[];
+void iSignalSema(int);
+
+int func_00240E00(u32 arg0)
+{
+    if (arg0 >= 0x80U || data_0027E2F8 == 0)
+    {
+        return -1;
+    }
+    struct Unk2B8578 {
+        int f0;
+        int idx;
+        struct { u8 a, b; } arr[512];
+    };
+    Unk2B8578 *v1 = (Unk2B8578 *)data_002B8578;
+    int v0 = v1->idx & 0x1FF;
+    v1->idx = v0 + 1;
+    v1->arr[v0].a = 1;
+    v1->arr[v0].b = arg0;
+    iSignalSema(data_002B8570);
+    return arg0;
+}

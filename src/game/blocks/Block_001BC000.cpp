@@ -2475,3 +2475,94 @@ void func_001BC508(void *arg0, f32 arg1)
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001BFEE0: 4/23 diffs — beql/bltz vs beqz/bgez on *arg0 and fd.
+int func_001BFEE0(const char *arg0)
+{
+    char buf[1024];
+    if (*arg0 == 0)
+        return 0;
+    func_001BB8B8(arg0, buf);
+    FlushCache(0);
+    int fd = sceOpen(buf, 0x602);
+    FlushCache(0);
+    if (fd < 0)
+        return 0;
+    return fd + 1;
+}
+#endif
+
+int FileOpen1BFF40(const char *arg0)
+{
+    char buf[0x400];
+    if (*arg0 != 0)
+    {
+        func_001BB8B8(arg0, buf);
+        FlushCache(0);
+        int fd = sceOpen(buf, 1);
+        FlushCache(0);
+        if (fd < 0)
+            return 0;
+        return fd + 1;
+    }
+    return 0;
+}
+
+void func_001BCF10(int, void *); // 0x001BCF10
+
+struct UnkObj1BC6A8
+{
+    int mField00;
+    int mField04;
+    void (*mFunc08)();
+    int mField0C;
+    int mField10;
+    void *mField14;
+    int mField18;
+    int mField1C;
+    int mField20;
+    int mField24;
+    int mField28;
+    int mField2C[3];
+    char pad38[0x8];
+};
+
+#ifdef NON_MATCHING
+// 0x001BC6A8: 16/85 diffs — $s4/$s5 reg swap and constructor field store scheduling.
+void *func_001BC6A8(void (*arg0)(), int arg1)
+{
+    if (data_0027B6BC == 0)
+        data_0027B6BC = (int)ListHolderNew1BD038();
+    if (data_0027B6C0 == 0)
+        data_0027B6C0 = (int)ListHolderNew1BD038();
+    if (data_0027B6B8 == 0)
+        data_0027B6B8 = data_0027B6BC;
+    int prev = func_001BCF00((int *)data_0027B6B8);
+    func_001BCF08((int *)data_0027B6B8, 0);
+    if (data_0027B6BC == 0)
+        data_0027B6BC = (int)ListHolderNew1BD038();
+    if (data_0027B6C0 == 0)
+        data_0027B6C0 = (int)ListHolderNew1BD038();
+    if (data_0027B6B8 == 0)
+        data_0027B6B8 = data_0027B6BC;
+    UnkObj1BC6A8 *obj = (UnkObj1BC6A8 *)MemAllocAligned1BD558(arg1 + 0x40, 6);
+    if (obj != NULL)
+    {
+        obj->mField04 = 0;
+        obj->mField00 = 0;
+        obj->mField10 = 0;
+        obj->mField1C = 0;
+        obj->mField24 = 0;
+        obj->mField14 = (arg1 == 0) ? NULL : (void *)((char *)obj + 0x40);
+        obj->mField18 = 0x7D0;
+        ListInit1BD228(obj->mField2C);
+        obj->mFunc08 = arg0;
+        obj->mField0C = 0;
+        obj->mField20 = 0;
+        func_001BCF10(data_0027B6B8, obj);
+    }
+    func_001BCF08((int *)data_0027B6B8, prev);
+    return obj;
+}
+#endif

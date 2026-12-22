@@ -294,3 +294,112 @@ void EndCombo185B78(TrickCombo *, int);            // 0x00185B78
 void func_00194F90(void *);                        // 0x00194F90
 void func_00180198(int, void *);                   // 0x00180198
 
+extern "C" f32 fmodf(f32, f32);
+
+#ifdef NON_MATCHING
+// 16/25 diffs: 6.2831855f constant & Vec3f store scheduling
+void func_0017F7B8(char *arg0)
+{
+    struct { Vec3f v; f32 a; } sp;
+    Vec3f *v = (Vec3f *)(arg0 + 0xD4);
+    sp.v = *v;
+    sp.a = fmodf(*(f32 *)(arg0 + 0x98), 6.2831855f);
+    func_00184858(arg0 + 0xE0, &sp, arg0 + 0x78);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 56/56 diffs: fmodf/Vec3f stack scheduling & loop register
+void func_0017FF90(char *arg0, char *arg1)
+{
+    f32 sp[4];
+    *(int *)(arg1 + 0x9C) = 0;
+    *(int *)(arg1 + 0x5A8) = 0;
+    sp[0] = *(f32 *)(arg1 + 0xD4);
+    sp[1] = *(f32 *)(arg1 + 0xD8);
+    sp[2] = *(f32 *)(arg1 + 0xDC);
+    sp[3] = fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f);
+    func_00184858(arg1 + 0xE0, sp, arg1 + 0x78);
+    *(int *)(*(char **)(arg1 + 0x1F0) + 0x1C) = 0;
+    *(int *)(*(char **)(arg1 + 0x1CC) + 4) &= ~7;
+    *(int *)(arg0 + 4) &= ~0x200000;
+    func_00185918__FPv(*(void **)(arg1 + 0x500));
+    int i = 0;
+    int *p = (int *)(arg1 + 0x34C);
+    do
+    {
+        i--;
+        func_00141A18__9UnkEffect(*p++);
+    } while (i >= 0);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 57/57 diffs: UnkEffect loop & 0x2E4 array indexing
+void func_0017FE38(char *arg0, char *arg1)
+{
+    *(int *)(arg0 + 4) &= ~0x40000000;
+    *(int *)(arg1 + 0x628) = 0;
+    *(int *)(arg1 + 0x62C) = 0;
+    *(int *)(arg1 + 0x630) = 0;
+    *(int *)(arg1 + 0x634) = 0;
+    SetField54__9AnimModelf(*(void **)(arg1 + 0x1A0), 1.0f);
+    *(int *)(arg1 + 0x35C) = -1;
+    int i = 0;
+    int *p = (int *)(arg1 + 0x344);
+    do
+    {
+        i--;
+        func_00141A18__9UnkEffect(*p++);
+    } while (i >= 0);
+    for (int j = 0; j < 0x18; j++)
+    {
+        int n = ((int *)(arg1 + 0x284))[j];
+        for (int k = 0; k < n; k++)
+        {
+            func_00194F90__FP7UnkNode(((int *)(arg1 + 0x2E4))[j] + k * 0);
+        }
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0017F510: 16 of 19 words differ
+void func_0017F510(char *arg0)
+{
+    Vec3f sp0;
+    Vec3f *v0 = (Vec3f *)(arg0 + 0xD4);
+    sp0.x = -v0->x;
+    sp0.y = -v0->y;
+    sp0.z = -v0->z;
+    func_001734C0(arg0, arg0 + 0x78, &sp0, arg0 + 0xD0, v0);
+}
+
+// 0x0017E0F8: 17 of 31 words differ
+void func_0017E0F8(char *arg0, int arg1, f32 fparg0)
+{
+    if (*(int *)(arg0 + 4) & arg1)
+    {
+        int v1 = *(int *)arg0;
+        if (v1 & 1)
+        {
+            f32 f0 = *(f32 *)(arg0 + 8) - fparg0;
+            *(f32 *)(arg0 + 8) = f0;
+            if (f0 <= 0.0f)
+            {
+                *(f32 *)(arg0 + 8) = 0.0f;
+                *(int *)arg0 = v1 | 2;
+            }
+        }
+        else
+        {
+            *(f32 *)(arg0 + 8) = *(f32 *)(arg0 + 0xC);
+            *(int *)arg0 = (v1 | 1) & ~2;
+        }
+    }
+    else
+    {
+        *(int *)arg0 &= ~1;
+    }
+}
+#endif

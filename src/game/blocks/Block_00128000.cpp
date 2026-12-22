@@ -1098,3 +1098,37 @@ int UpdateUniverseDebugMenu129938(UniverseDebugMenu129938 *arg0)
     }
     return ret;
 }
+
+extern "C" void func_001C2B30__FP12UnkObj1C3A00iif(void *, int, int, f32);
+
+#ifdef NON_MATCHING
+// 57/79 diffs: UnkParser stack size (0x3430 vs 0x4030)
+void func_00128950(const char *arg0)
+{
+    UnkParser sp0;
+    char sp4030[0x100];
+    char sp4130[0x100];
+    func_001C2B30(&sp0, 1.0f);
+    while (*(int *)((char *)&sp0 + 0x102C) == 0)
+    {
+        sp0.NextKeyword1C1D28(data_0025DD48);
+        switch (*(u32 *)((char *)&sp0 + 0x14))
+        {
+        case 1:
+            break;
+        case 2:
+            sp0.ReadString1C2C78("name", sp4030);
+            break;
+        case 3:
+            if (sp0.ReadString1C2C78("path_ps2", sp4130) != 0 || sp0.ReadString1C2C78("path_all", sp4130) != 0)
+            {
+                func_001BB570__FPCcT0(sp4030, sp4130);
+            }
+            break;
+        default:
+            sp0.SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+#endif

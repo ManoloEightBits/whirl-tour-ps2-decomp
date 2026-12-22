@@ -1199,3 +1199,177 @@ UnkBlock20F068 *func_0020F068(UnkObj20F068 *arg0, Unk8_20F068 *arg1, int arg2)
     }
     return arg0->mSlots14[arg2];
 }
+
+extern "C" int strcmp(const char *, const char *);
+
+int func_0020CFB8(int arg0, int arg1)
+{
+    int res;
+    if (arg0 == 0)
+        res = (arg1 != 0);
+    else if (arg1 != 0)
+        res = strcmp((const char *)arg0, (const char *)arg1);
+    else
+        res = -1;
+    return res;
+}
+
+#ifdef NON_MATCHING
+// 0x0020C258: 92/92 diffs — Vec3->Quat float register allocation and zero-chain stores.
+void func_0020C258(Vec4f *out, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
+{
+    f32 dot = x0 * x1 + y1 * y0 + z0 * z1;
+    if (dot > 0.99999f)
+    {
+        out->x = 0.0f;
+        out->w = 1.0f;
+        out->z = 0.0f;
+        out->y = 0.0f;
+        return;
+    }
+    f32 rx, ry, rz;
+    if (dot < -0.99999f)
+    {
+        f32 ax = x0;
+        f32 az = -y0;
+        f32 ay = 0.0f;
+        if (sqrtf(ax * ax + az * az) < 0.000001f)
+        {
+            ay = -z0;
+            az = x0;
+            ax = 0.0f;
+        }
+        out->w = 0.0f;
+        f32 inv = 1.0f / sqrtf(ay * ay + ax * ax + az * az);
+        rz = az * inv;
+        rx = ay * inv;
+        ry = ax * inv;
+    }
+    else
+    {
+        f32 cy = z0 * x1 - x0 * z1;
+        f32 cx = y0 * z1 - z0 * y1;
+        f32 cz = x0 * y1 - y0 * x1;
+        f32 s = sqrtf((1.0f - dot) * 0.5f);
+        f32 inv = 1.0f / sqrtf(cx * cx + cy * cy + cz * cz);
+        f32 nz = cz * inv;
+        f32 nx = cx * inv;
+        out->w = sqrtf((dot + 1.0f) * 0.5f);
+        rz = nz * s;
+        rx = nx * s;
+        ry = cy * inv * s;
+    }
+    out->z = rz;
+    out->x = rx;
+    out->y = ry;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0020C708: 103 of 113 words differ
+s8 func_0020C708(const char *arg0, const char *arg1, int arg2)
+{
+    char sp0[252];
+    const char *s1 = arg0;
+    if (s1 != 0)
+    {
+        const char *s0 = arg1;
+        while (1)
+        {
+            char a4 = *s0;
+            char a5 = *s1;
+            if (a4 == '*')
+            {
+                int s2 = 0;
+                if (s0[1] == 0)
+                {
+                    return 0;
+                }
+                char *a1 = sp0;
+                s0++;
+                while (*s0 != 0 && *s0 != '*' && s2 < 0xFB)
+                {
+                    *a1++ = *s0++;
+                    s2++;
+                }
+                if (*s0 == '*')
+                {
+                    *a1 = 0;
+                    int v0 = func_0020C4F8(s1, sp0, arg2 + 2);
+                    if (v0 == 0)
+                    {
+                        return -1;
+                    }
+                    s1 = (const char *)(v0 + s2);
+                }
+                else
+                {
+                    s1 = &s1[strlen(s1) - s2];
+                    if ((u32)s1 < (u32)arg0)
+                    {
+                        return -1;
+                    }
+                    s0 -= s2;
+                }
+            }
+            else if (a5 == 0)
+            {
+                return a4;
+            }
+            else if (a4 == 0)
+            {
+                return a5;
+            }
+            else
+            {
+                if (a4 != '?')
+                {
+                    if (arg2 != 0)
+                    {
+                        s1++;
+                        char c1 = !(data_002AE741[(u8)a5] & 2) ? a5 : a5 - 0x20;
+                        char c2 = !(data_002AE741[(u8)a4] & 2) ? a4 : a4 - 0x20;
+                        if (c1 != c2)
+                        {
+                            return 1;
+                        }
+                        s0++;
+                        continue;
+                    }
+                    if (a5 != a4)
+                    {
+                        return 1;
+                    }
+                }
+                s1++;
+                s0++;
+            }
+        }
+    }
+    return -1;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0020C9E8: 17 of 57 words differ
+char *func_0020C9E8(const char *fmt, ...)
+{
+    char buf[10000];
+    memset(buf, 0, 1000);
+    sprintf(buf, "ERROR: ");
+    va_list ap;
+    va_start(ap, fmt);
+    func_00235950(buf + strlen(buf), fmt, ap);
+    va_end(ap);
+    if (data_0027C0C4 != 0)
+    {
+        ActionFree20A0E8((void *)data_0027C0C4);
+        data_0027C0C4 = 0;
+    }
+    int len = strlen(buf) + 1;
+    char *out = (char *)ActionMalloc20A060(len);
+    memcpy(out, buf, len);
+    data_0027C0C4 = (int)out;
+    return out;
+}
+#endif

@@ -797,3 +797,84 @@ void func_0015F158(char *arg0)
     func_0015D938(arg0, (char *)&mat + 0x30, a2, (f32 *)&sp50, &sp0, sqrtf(d));
 }
 #endif
+
+struct IP_RotCtrl
+{
+    void func_00118300(void *); // 0x00118300
+};
+
+#ifdef NON_MATCHING
+// 189/196 diffs: Vec3f normalize & cross-product register allocation
+void func_0015D618(char *arg0, f32 fparg0)
+{
+    Vec3f *a1 = (Vec3f *)(arg0 + 0xC0);
+    if ((*(int *)(arg0 + 0x134) & 0x17F630) != 0x20000)
+    {
+        char *v0 = *(char **)(arg0 + 0x1E0);
+        f32 s = fparg0 * 7.5f;
+        a1->x += s * (*(f32 *)(v0 + 0x60) - a1->x);
+        a1->y += s * (*(f32 *)(v0 + 0x64) - a1->y);
+        a1->z += s * (*(f32 *)(v0 + 0x68) - a1->z);
+        f32 len = sqrtf(a1->x * a1->x + a1->y * a1->y + a1->z * a1->z);
+        if (len > 0.00001f)
+        {
+            f32 inv = 1.0f / len;
+            a1->x *= inv;
+            a1->y *= inv;
+            a1->z *= inv;
+        }
+        Vec3f *a0 = (Vec3f *)(arg0 + 0xD0);
+        Vec3f *up = (Vec3f *)(*(char **)(arg0 + 0x1E0) + 0x50);
+        a0->x = up->y * a1->z - up->z * a1->y;
+        a0->y = up->z * a1->x - up->x * a1->z;
+        a0->z = up->x * a1->y - up->y * a1->x;
+        f32 len2 = sqrtf(a0->x * a0->x + a0->y * a0->y + a0->z * a0->z);
+        if (len2 > 0.00001f)
+        {
+            f32 inv = 1.0f / len2;
+            a0->x *= inv;
+            a0->y *= inv;
+            a0->z *= inv;
+        }
+        Vec3f *v3 = (Vec3f *)(arg0 + 0xB0);
+        v3->x = a1->y * a0->z - a1->z * a0->y;
+        v3->y = a1->z * a0->x - a1->x * a0->z;
+        v3->z = a1->x * a0->y - a1->y * a0->x;
+        f32 len3 = sqrtf(v3->x * v3->x + v3->y * v3->y + v3->z * v3->z);
+        if (len3 > 0.00001f)
+        {
+            f32 inv = 1.0f / len3;
+            v3->x *= inv;
+            v3->y *= inv;
+            v3->z *= inv;
+        }
+    }
+    char *vt = *(char **)(arg0 + 0x9C);
+    f32 *pos = (*(f32 *(**)(void *))(vt + 0x2C))(arg0 + *(s16 *)(vt + 0x28));
+    *(f32 *)(arg0 + 0xE0) = pos[0];
+    *(f32 *)(arg0 + 0xE4) = pos[1];
+    *(f32 *)(arg0 + 0xE8) = pos[2];
+    *(f32 *)(arg0 + 0xEC) = 1.0f;
+    f32 k = -*(f32 *)(*(char **)(*(char **)(arg0 + 0x1E0) + 8) + 0x3C);
+    *(f32 *)(arg0 + 0xE0) += k * a1->x;
+    *(f32 *)(arg0 + 0xE4) += k * a1->y;
+    *(f32 *)(arg0 + 0xE8) += k * a1->z;
+    (*(IP_RotCtrl **)(arg0 + 0x1E8))->func_00118300(arg0 + 0xB0);
+}
+#endif
+
+void Mat4x4Copy1B3900(void *, const void *);
+void func_00184858(void *, f32 *, void *, f32);
+
+#ifdef NON_MATCHING
+void func_0015F010(char *arg0, f32 fparg0)
+{
+    struct Vec4 { Vec3f v; f32 w; };
+    char sp0[0x40];
+    Vec4 sp40;
+    sp40.v = *(Vec3f *)(arg0 + 0xC0);
+    sp40.w = fparg0 + *(f32 *)(arg0 + 0x170);
+    func_00184858(sp0, (f32 *)&sp40, arg0 + 0xE0, sp40.w);
+    Mat4x4Copy1B3900(arg0 + 0xB0, sp0);
+}
+#endif

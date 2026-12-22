@@ -1166,3 +1166,132 @@ void IVP_PerformanceCounter_Dtor_001FE6E0(void **arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+struct UnkCacheEntry1FDD40
+{
+    int mField00;
+    int mRef04;
+    UnkObj1FDA70 *mObj08;
+    char pad0C[0x64];
+};
+
+struct UnkPool1FDD40
+{
+    int mCount00;
+    int mIdx04;
+    UnkCacheEntry1FDD40 *mEntries08;
+};
+
+UnkCache1FDA70 *func_001FDD40(int arg0Int, UnkObj1FDA70 *arg1)
+{
+    UnkPool1FDD40 *arg0 = (UnkPool1FDD40 *)arg0Int;
+    UnkCacheEntry1FDD40 *s0;
+    while ((s0 = &arg0->mEntries08[arg0->mIdx04])->mRef04 != 0)
+    {
+        arg0->mIdx04 = (arg0->mIdx04 + 1) & (arg0->mCount00 - 1);
+    }
+    arg0->mIdx04 = (arg0->mIdx04 + 1) & (arg0->mCount00 - 1);
+    UnkObj1FDA70 *oldObj = s0->mObj08;
+    if (oldObj != NULL)
+    {
+        UnkCacheEntry1FDD40 *c = (UnkCacheEntry1FDD40 *)oldObj->mCache40;
+        if (c != NULL)
+        {
+            c->mObj08 = NULL;
+            oldObj->mCache40 = NULL;
+        }
+    }
+    s0->mObj08 = arg1;
+    arg1->mCache40 = (UnkCache1FDA70 *)s0;
+    s0->mField00 = 0;
+    if (arg1->mFlags78 >= 8)
+        ((void (*)(void *))func_001FD848)(s0);
+    return (UnkCache1FDA70 *)s0;
+}
+
+struct UnkObj1FD050B
+{
+    int mField00;
+    int mType04;
+    int mField08;
+    void *mField0C;
+    int mField10;
+    int mField14;
+    int mField18;
+    int mField1C;
+    int mField20;
+    int mField24;
+    int mField28;
+    int mField2C;
+    void *mField30;
+    int mField34;
+    int mField38;
+    int mField3C;
+};
+
+#ifdef NON_MATCHING
+// 0x001FD050: 40/66 diffs — switch case tail sharing for cases 3 and 4.
+void *func_001FD050(UnkObj1FD050B *arg0, int arg1)
+{
+    arg0->mField00 = 1;
+    arg0->mType04 = arg1;
+    arg0->mField30 = func_0020CD70((int)"Value: ");
+    arg0->mField34 = 0;
+    arg0->mField38 = 0;
+    arg0->mField3C = 0;
+    switch (arg0->mType04)
+    {
+    case 5:
+        break;
+    case 1:
+    case 2:
+        arg0->mField08 = 0;
+        break;
+    case 3:
+        arg0->mField08 = 0xA;
+        arg0->mField0C = func_0020A080(0xB, 4);
+        arg0->mField20 = 0xA;
+        arg0->mField28 = 1;
+        arg0->mField2C = 2;
+        arg0->mField10 = 0xA;
+        arg0->mField1C = 0xA;
+        arg0->mField14 = 0;
+        arg0->mField18 = 0;
+        arg0->mField24 = 0;
+        break;
+    case 4:
+        arg0->mField08 = 0xA;
+        arg0->mField0C = func_0020A080(0xB, 4);
+        *(f32 *)&arg0->mField10 = 10.0f;
+        arg0->mField20 = 0xA;
+        arg0->mField28 = 1;
+        arg0->mField2C = 2;
+        arg0->mField1C = 0xA;
+        arg0->mField14 = 0;
+        arg0->mField18 = 0;
+        arg0->mField24 = 0;
+        break;
+    }
+    return arg0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 28/28 diffs: register allocation & loop form
+void func_001FC7D0(char *arg0, f32 *arg1)
+{
+    char *v1 = *(char **)(arg0 + 8);
+    f32 dt = (arg1[0] - *(f32 *)(arg0 + 0x14)) + (arg1[1] - *(f32 *)(arg0 + 0x18));
+    u16 idx = *(u16 *)(v1 + 0xE);
+    while (idx != 0xFFFF)
+    {
+        char *e = *(char **)(v1 + 4) + idx * 0x10;
+        idx = *(u16 *)(e + 4);
+        *(f32 *)(e + 8) -= dt;
+    }
+    *(f32 *)(*(char **)(arg0 + 8) + 8) -= dt;
+    *(int *)(arg0 + 0x14) = 0;
+    *(int *)(arg0 + 0x18) = 0;
+    *(int *)(arg0 + 0x10) = 0;
+}
+#endif

@@ -730,3 +730,92 @@ extern "C" void func_001617F8(UnkObj1618D0 *arg0, f32 fparg0)
         }
     }
 }
+
+#ifdef NON_MATCHING
+// 92/94 diffs: register allocation & cross-product scheduling
+void func_00160ED8(int arg0, Vec3f *arg1)
+{
+    Vec3f sp0;
+    Vec3f sp10;
+    u8 *s0 = (u8 *)(arg0 + 0x50);
+    MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(s0, arg1, &sp0);
+    sp0.y = 0.0f;
+    f32 len = sqrtf(sp0.x * sp0.x + sp0.z * sp0.z);
+    if (len > 0.00001f)
+    {
+        f32 inv = 1.0f / len;
+        sp0.z *= inv;
+        sp0.x *= inv;
+    }
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(s0, &sp0, arg0 + 0x70);
+    Vec3f *v0 = (Vec3f *)(arg0 + 0x60);
+    Vec3f *s1 = (Vec3f *)(arg0 + 0x70);
+    sp10.x = v0->y * s1->z - v0->z * s1->y;
+    sp10.y = v0->z * s1->x - v0->x * s1->z;
+    sp10.z = v0->x * s1->y - v0->y * s1->x;
+    f32 len2 = sqrtf(sp10.x * sp10.x + sp10.y * sp10.y + sp10.z * sp10.z);
+    if (len2 > 0.00001f)
+    {
+        f32 inv = 1.0f / len2;
+        sp10.z *= inv;
+        sp10.x *= inv;
+        sp10.y *= inv;
+    }
+    *(Vec3f *)s0 = sp10;
+    *(f32 *)(s0 + 0xC) = sp0.y;
+}
+#endif
+
+extern "C" void func_001B48C8__FPfT0(void *, void *);
+extern "C" void func_001B4820(void *, void *, void *);
+
+#ifdef NON_MATCHING
+// 0x00160138: 86 of 115 words differ
+void func_00160138(char *arg0)
+{
+    f32 sp0[4];
+    f32 sp10[4];
+    Vec3f *v0 = (Vec3f *)(arg0 + 0x70);
+    Vec3f *s4 = (Vec3f *)(arg0 + 0xB4);
+    s4->x = v0->x;
+    s4->y = v0->y;
+    s4->z = v0->z;
+    Vec3f *s2 = (Vec3f *)(arg0 + 0x60);
+    sp0[1] = s2->y;
+    sp0[0] = s2->x;
+    sp0[2] = s2->z;
+    sp0[3] = *(f32 *)(*(char **)(arg0 + 0x18) + 0x30);
+    func_001B48C8__FPfT0(sp10, sp0);
+    Vec3f *s1 = (Vec3f *)(arg0 + 0xC0);
+    func_001B4820(sp10, s4, s1);
+    f32 x = s1->x;
+    f32 y = s1->y;
+    f32 z = s1->z;
+    f32 len = sqrtf(x * x + y * y + z * z);
+    if (len > 0.00001f)
+    {
+        f32 inv = 1.0f / len;
+        s1->x = x * inv;
+        s1->y = s1->y * inv;
+        s1->z = s1->z * inv;
+    }
+    sp0[1] = s2->y;
+    sp0[0] = s2->x;
+    sp0[2] = s2->z;
+    sp0[3] = -*(f32 *)(*(char **)(arg0 + 0x18) + 0x30);
+    Vec3f *s1_2 = (Vec3f *)(arg0 + 0xCC);
+    func_001B48C8__FPfT0(sp10, sp0);
+    func_001B4820(sp10, s4, s1_2);
+    f32 x2 = s1_2->x;
+    f32 y2 = s1_2->y;
+    f32 z2 = s1_2->z;
+    f32 len2 = sqrtf(x2 * x2 + y2 * y2 + z2 * z2);
+    if (len2 > 0.00001f)
+    {
+        f32 inv2 = 1.0f / len2;
+        s1_2->x = x2 * inv2;
+        s1_2->y = s1_2->y * inv2;
+        s1_2->z = s1_2->z * inv2;
+    }
+}
+#endif

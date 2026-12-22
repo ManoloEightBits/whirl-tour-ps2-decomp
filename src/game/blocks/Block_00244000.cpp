@@ -383,3 +383,239 @@ int func_00244788(Unk8_244788 *arg0)
     return 0;
 }
 #endif
+
+extern int data_0027FD78[];
+
+int func_00245E18(int arg0)
+{
+    if ((u32)arg0 < 0xAU)
+        return data_0027FD78[(u32)arg0];
+    return 0;
+}
+
+extern char data_002AFBE8[];
+
+#ifdef NON_MATCHING
+// 39/47 diffs: C bitfield (b8 = 0) & register allocation
+void func_00246240(volatile u32 *arg0, int arg1, int arg2)
+{
+    struct Reg246240 {
+        u32 b0 : 1;
+        u32 b1 : 1;
+        u32 b2 : 2;
+        u32 b4 : 4;
+        u32 b8 : 1;
+        u32 rest : 23;
+    };
+    volatile Reg246240 *r = (volatile Reg246240 *)arg0;
+    if (arg0[0] & 0x100)
+    {
+        int t = 0x1000000;
+        do
+        {
+            if (--t < 0)
+            {
+                printf(data_002AFBE8);
+                r->b8 = 0;
+            }
+        } while (arg0[0] & 0x100);
+    }
+    if (arg0[4] != 0xFFFFFFFF)
+        arg0[4] = arg1;
+    arg0[8] = arg2;
+    arg0[0] = (arg0[0] & ~0xC) | 0x101;
+}
+
+void func_00246328(volatile u32 *arg0, int arg1, int arg2)
+{
+    if (arg0[0] & 0x100)
+    {
+        int t = 0xFFFFFF;
+        do
+        {
+            if (t < 0)
+            {
+                printf(data_002AFBE8);
+                arg0[0] &= ~0x100;
+            }
+            t--;
+        } while (arg0[0] & 0x100);
+    }
+    if (arg0[4] != 0xFFFFFFFF)
+        arg0[4] = arg1;
+    arg0[8] = arg2;
+    arg0[0] = (arg0[0] & ~0xC) | 0x109;
+}
+
+void func_002464D8(volatile u32 *arg0, int arg1, int arg2)
+{
+    if (arg0[0] & 0x100)
+    {
+        int t = 0xFFFFFF;
+        do
+        {
+            if (t < 0)
+            {
+                printf(data_002AFBE8);
+                arg0[0] &= ~0x100;
+            }
+            t--;
+        } while (arg0[0] & 0x100);
+    }
+    if (arg0[4] != 0xFFFFFFFF)
+        arg0[4] = arg1;
+    arg0[8] = arg2;
+    arg0[0] = (arg0[0] & ~0xD) | 0x100;
+}
+#endif
+
+int func_00245A20(int arg0)
+{
+    int v0 = func_00245AF8();
+    if (v0 == 0)
+    {
+        return 0;
+    }
+    if (v0 == 1)
+    {
+        return 0;
+    }
+    if (arg0 == 0)
+    {
+        *(volatile int *)0x10003C10 = 2;
+    }
+    else if (arg0 == 1)
+    {
+        *(volatile int *)0x10003C10 = 4;
+    }
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 0x00246780: 34 of 45 words differ
+int func_00246780(volatile u32 *arg0, u32 arg1, int arg2, int arg3)
+{
+    struct Reg246780 {
+        u32 b0 : 8;
+        u32 b8 : 1;
+        u32 rest : 23;
+    };
+    volatile Reg246780 *r = (volatile Reg246780 *)arg0;
+    if (arg2 == 1)
+    {
+        return arg0[4] < arg1;
+    }
+    if (arg0[4] < arg1)
+    {
+        int t = (arg3 == 0 ? 0x01000000 : arg3) - 1;
+        do
+        {
+            if (t < 0)
+            {
+                printf(data_002AFBE8);
+                if (r->b8)
+                {
+                    r->b8 = 0;
+                }
+            }
+            t--;
+        } while (arg0[4] < arg1);
+    }
+    return 0;
+}
+#endif
+
+int func_00243E98(int);
+void sceSifWriteBackDCache(void *, int);
+int sceSifCallRpc(void *, int, int, void *, int, void *, int, void (*)(void), int);
+void SignalSema(int);
+extern char data_0027F500[];
+extern int data_0027E32C;
+extern char data_0027FD48[];
+extern int data_0027F940;
+
+#ifdef NON_MATCHING
+int sceCdMmode(int arg0)
+{
+    if (func_00243E98(0x22) != 0)
+    {
+        data_0027F940 = arg0;
+        sceSifWriteBackDCache(&data_0027F940, 4);
+        if (sceSifCallRpc(data_0027FD48, 0x22, 0, &data_0027F940, 4, data_0027F500, 4, 0, 0) < 0)
+        {
+            SignalSema(data_0027E32C);
+            return 0;
+        }
+        int res = *(int *)((u32)data_0027F500 | 0x20000000);
+        SignalSema(data_0027E32C);
+        return res;
+    }
+    return 0;
+}
+#endif
+
+#ifdef NON_MATCHING
+void func_002465C8(volatile u32 *arg0, int arg1, int arg2)
+{
+    struct Reg246240 {
+        u32 b0 : 1;
+        u32 b1 : 1;
+        u32 b2 : 2;
+        u32 b4 : 4;
+        u32 b8 : 1;
+        u32 rest : 23;
+    };
+    volatile Reg246240 *r = (volatile Reg246240 *)arg0;
+    if (arg0[0] & 0x100)
+    {
+        int t = 0x1000000;
+        do
+        {
+            if (--t < 0)
+            {
+                printf(data_002AFBE8);
+                r->b8 = 0;
+            }
+        } while (arg0[0] & 0x100);
+    }
+    if (arg0[4] != 0xFFFFFFFF)
+        arg0[4] = arg1;
+    arg0[8] = arg2;
+    r->b2 = 2;
+    r->b0 = 0;
+    r->b8 = 1;
+}
+#endif
+
+typedef int s128 __attribute__((mode(TI)));
+
+#ifdef NON_MATCHING
+int func_00246140(int arg0)
+{
+    if (arg0 != -1)
+        *(volatile int *)0x1000E060 = arg0;
+    return *(volatile int *)0x1000E060;
+}
+#endif
+
+#ifdef NON_MATCHING
+void func_00245AC8(int arg0, int arg1, int arg2)
+{
+    *(int *)0x10003C20 = arg0 | (arg1 << 1) | (arg2 << 2);
+}
+#endif
+
+#ifdef NON_MATCHING
+int func_00245D80(s128 *arg0, int arg1)
+{
+    int count = 0;
+    for (int i = arg1 - 1; i != -1; i--)
+    {
+        if (!(*(volatile int *)0x10003C00 & 0x1F000000))
+            break;
+        count++;
+        *arg0++ = *(volatile s128 *)0x10005000;
+    }
+    return count;
+}
+#endif

@@ -1025,3 +1025,57 @@ void func_001B0DE0(UnkCmd1B05C8 *arg0, int arg1)
 {
     AppendCmd1B05C8(arg0, 1, &arg1, 4);
 }
+
+#ifdef NON_MATCHING
+// 0x001B3218: 46/158 diffs — $f8/$f9/$f11/$f12 register assignment and w=0.0f scheduling.
+void func_001B3218(Mat4x4f *dst, const Mat4x4f *src)
+{
+    f32 c00 = src->row[1].y * src->row[2].z - src->row[1].z * src->row[2].y;
+    dst->row[0].x = c00;
+    dst->row[1].x = src->row[1].z * src->row[2].x - src->row[1].x * src->row[2].z;
+    dst->row[2].x = src->row[1].x * src->row[2].y - src->row[1].y * src->row[2].x;
+
+    f32 c01 = src->row[2].y * src->row[0].z - src->row[2].z * src->row[0].y;
+    dst->row[0].y = c01;
+    dst->row[1].y = src->row[2].z * src->row[0].x - src->row[2].x * src->row[0].z;
+    dst->row[2].y = src->row[2].x * src->row[0].y - src->row[2].y * src->row[0].x;
+
+    f32 c02 = src->row[0].y * src->row[1].z - src->row[0].z * src->row[1].y;
+    dst->row[0].z = c02;
+    dst->row[1].z = src->row[0].z * src->row[1].x - src->row[0].x * src->row[1].z;
+    dst->row[2].z = src->row[0].x * src->row[1].y - src->row[0].y * src->row[1].x;
+
+    f32 det = src->row[0].x * c00 + src->row[1].x * c01 + src->row[2].x * c02;
+    f32 invDet;
+    if (det != 0.0f)
+        invDet = 1.0f / det;
+    else
+        invDet = 1e7f;
+
+    f32 d00 = dst->row[0].x * invDet;
+    f32 d01 = dst->row[0].y * invDet;
+    f32 d02 = dst->row[0].z * invDet;
+    f32 d10 = dst->row[1].x * invDet;
+    f32 d11 = dst->row[1].y * invDet;
+    f32 d12 = dst->row[1].z * invDet;
+    f32 d20 = dst->row[2].x * invDet;
+    f32 d21 = dst->row[2].y * invDet;
+    f32 d22 = dst->row[2].z * invDet;
+
+    dst->row[0].x = d00;
+    dst->row[0].y = d01;
+    dst->row[0].z = d02;
+    dst->row[1].x = d10;
+    dst->row[1].y = d11;
+    dst->row[1].z = d12;
+    dst->row[2].x = d20;
+    dst->row[2].y = d21;
+    dst->row[2].z = d22;
+
+    dst->row[3].x = -(src->row[3].x * d00 + src->row[3].y * d10 + src->row[3].z * d20);
+    dst->row[3].y = -(src->row[3].x * d01 + src->row[3].y * d11 + src->row[3].z * d21);
+    dst->row[0].w = dst->row[2].w = dst->row[1].w = 0.0f;
+    dst->row[3].z = -(src->row[3].x * d02 + src->row[3].y * d12 + src->row[3].z * d22);
+    dst->row[3].w = 1.0f;
+}
+#endif

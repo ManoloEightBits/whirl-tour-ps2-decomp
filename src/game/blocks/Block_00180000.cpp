@@ -1644,3 +1644,209 @@ int func_00182E20(void *arg0, int arg1, int arg2)
     }
     return ret;
 }
+
+void func_00181248(char *arg0)
+{
+    Mat4x4f sp0;
+    Vec3f *v0 = (Vec3f *)(arg0 + 0xC);
+    Vec3f *v1 = (Vec3f *)(arg0 + 0x1C);
+    Vec3f *v2 = (Vec3f *)(arg0 + 0x2C);
+    f32 s0 = *(f32 *)(arg0 + 0x18) + *(f32 *)(arg0 + 0x18);
+    f32 s1 = *(f32 *)(arg0 + 0x28) + *(f32 *)(arg0 + 0x28);
+    f32 s2 = *(f32 *)(arg0 + 0x38) + *(f32 *)(arg0 + 0x38);
+    do {
+        sp0.row[0].x = s0 * v0->x;
+        sp0.row[0].y = s0 * v0->y;
+        sp0.row[0].z = s0 * v0->z;
+        sp0.row[0].w = 0.0f;
+    } while (0);
+    do {
+        sp0.row[1].x = s1 * v1->x;
+        sp0.row[1].y = s1 * v1->y;
+        sp0.row[1].z = s1 * v1->z;
+        sp0.row[1].w = 0.0f;
+    } while (0);
+    do {
+        sp0.row[2].x = s2 * v2->x;
+        sp0.row[2].y = s2 * v2->y;
+        sp0.row[2].z = s2 * v2->z;
+        sp0.row[2].w = 0.0f;
+    } while (0);
+    do {
+        sp0.row[3].x = *(f32 *)(arg0 + 0);
+        sp0.row[3].y = *(f32 *)(arg0 + 4);
+        sp0.row[3].z = *(f32 *)(arg0 + 8);
+        sp0.row[3].w = 1.0f;
+    } while (0);
+    glPushMatrix();
+    glMultMatrixf((const f32 *)&sp0);
+    glBegin(3);
+    glVertex3f(-0.5f, -0.5f, -0.5f);
+    glVertex3f(0.5f, -0.5f, -0.5f);
+    glVertex3f(0.5f, -0.5f, 0.5f);
+    glVertex3f(-0.5f, -0.5f, 0.5f);
+    glVertex3f(-0.5f, -0.5f, -0.5f);
+    glEnd();
+    glBegin(3);
+    glVertex3f(-0.5f, 0.5f, -0.5f);
+    glVertex3f(0.5f, 0.5f, -0.5f);
+    glVertex3f(0.5f, 0.5f, 0.5f);
+    glVertex3f(-0.5f, 0.5f, 0.5f);
+    glVertex3f(-0.5f, 0.5f, -0.5f);
+    glEnd();
+    glBegin(1);
+    glVertex3f(-0.5f, -0.5f, -0.5f);
+    glVertex3f(-0.5f, 0.5f, -0.5f);
+    glVertex3f(0.5f, -0.5f, -0.5f);
+    glVertex3f(0.5f, 0.5f, -0.5f);
+    glVertex3f(0.5f, -0.5f, 0.5f);
+    glVertex3f(0.5f, 0.5f, 0.5f);
+    glVertex3f(-0.5f, -0.5f, 0.5f);
+    glVertex3f(-0.5f, 0.5f, 0.5f);
+    glEnd();
+    glPopMatrix();
+}
+
+#ifdef NON_MATCHING
+// 0x00180060: 47 of 55 words differ
+void func_00180060(int arg0, char *arg1)
+{
+    Vec3f sp0;
+    Vec3f sp10;
+    sp0.x = 0.0f;
+    sp0.y = -1.0f;
+    sp0.z = 0.0f;
+    *(f32 *)(arg1 + 0x98) = func_00174448(arg1, &sp0);
+    func_0011A3E0(*(void **)(arg1 + 0x1A0), 0x67);
+    *(int *)(arg1 + 0x18) &= ~0x800;
+    char *a0 = *(char **)(arg1 + 0x1CC);
+    *(int *)(a0 + 4) &= ~7;
+    Vec3f *v0 = (Vec3f *)(arg1 + 0xD4);
+    sp10.x = v0->x;
+    sp10.y = v0->y;
+    sp10.z = v0->z;
+    f32 w = fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f);
+    Vec4f sp10_4;
+    sp10_4.x = sp10.x;
+    sp10_4.y = sp10.y;
+    sp10_4.z = sp10.z;
+    sp10_4.w = w;
+    func_00184858(arg1 + 0xE0, &sp10_4, arg1 + 0x78);
+    func_00185918(*(void **)(arg1 + 0x500));
+    *(int *)(arg1 + 0x5DC) = 0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00183E90: 154/218 diffs — regalloc/stack layout of GapDesc_ParseXML.
+int func_00183E90(void *arg0, char *arg1, void *arg2)
+{
+    char typeStr[64];
+    char nameStr[64];
+    char trickStr[64];
+    char actionStr[64];
+    char catapultStr[64];
+    char onceStr[64];
+    char onewayStr[64];
+    int id;
+    int points;
+    int ok = 0;
+
+    ReadInt1C2D90__9UnkParserPCcPUc(arg2, "id", &id);
+    ReadString1C2C78__9UnkParserPCcPc(arg2, "type", typeStr);
+    ReadString1C2C78__9UnkParserPCcPc(arg2, "name", nameStr);
+    ReadInt1C2D90__9UnkParserPCcPUc(arg2, "points", &points);
+    ReadString1C2C78__9UnkParserPCcPc(arg2, "trick", trickStr);
+    ReadString1C2C78__9UnkParserPCcPc(arg2, "action", actionStr);
+    ReadString1C2C78__9UnkParserPCcPc(arg2, "catapult", catapultStr);
+    ReadString1C2C78__9UnkParserPCcPc(arg2, "once", onceStr);
+    ReadString1C2C78__9UnkParserPCcPc(arg2, "oneway", onewayStr);
+
+    int trickIdx = 0;
+    if (strlen(trickStr) != 0)
+    {
+        int found = 0;
+        do
+        {
+            if (strcmp(trickStr, GetTrickName125940__Fi(trickIdx)) != 0)
+                trickIdx++;
+            else
+                found = 1;
+        } while (!found && trickIdx < 0x51);
+        if (!found)
+        {
+            trickIdx = -1;
+            printf("error : GapDesc_ParseXML() : Couldn't find trick '%s' while parsing gap descriptor id %d\n", trickStr, id);
+        }
+    }
+    else
+    {
+        trickIdx = -1;
+    }
+
+    if (id & 1)
+    {
+        printf("error : GapDesc_ParseXML() : Gap ID %d is odd number. Gap Descriptor is ignored\n", id);
+        return ok;
+    }
+
+    ok = 1;
+    sprintf(arg1, "gap_%d", id);
+
+    int actionCrc = 0;
+    if (strlen(actionStr) != 0)
+        actionCrc = HashStringCRC32(actionStr);
+
+    int type = 0;
+    if (strcmp(typeStr, "air") == 0)
+        type = 0;
+    else if (strcmp(typeStr, "rail") == 0)
+        type = 1;
+    else if (strcmp(typeStr, "manual") == 0)
+        type = 2;
+    else if (strcmp(typeStr, "wallride") == 0)
+        type = 3;
+    else if (strcmp(typeStr, "any") == 0)
+        type = 4;
+
+    *(int *)((char *)arg0 + 0) = id;
+    *(int *)((char *)arg0 + 4) = type;
+    *(int *)((char *)arg0 + 0xC) = points;
+    *(int *)((char *)arg0 + 0x110) = trickIdx;
+    *(int *)((char *)arg0 + 0x114) = actionCrc;
+    *(int *)((char *)arg0 + 8) = 0;
+
+    const char *srcName;
+    u32 i = 0;
+    while (1)
+    {
+        if (i < 0x75U)
+        {
+            int idx = i;
+            i++;
+            if (strcmp(nameStr, data_002635E8[idx].name) == 0)
+            {
+                srcName = GetText151D40__FUs(data_002635E8[idx].id);
+                break;
+            }
+        }
+        else
+        {
+            srcName = nameStr;
+            break;
+        }
+    }
+
+    strncpy((char *)arg0 + 0x10, srcName, 0x100);
+    *((char *)arg0 + 0x10F) = 0;
+
+    if (strcmp(catapultStr, "yes") == 0)
+        *(int *)((char *)arg0 + 8) |= 2;
+    if (strcmp(onceStr, "yes") == 0)
+        *(int *)((char *)arg0 + 8) |= 1;
+    if (strcmp(onewayStr, "yes") == 0)
+        *(int *)((char *)arg0 + 8) |= 4;
+
+    return ok;
+}
+#endif

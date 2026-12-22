@@ -772,4 +772,10 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
 }
 #endif
 
-
+#ifdef NON_MATCHING
+// 0x00126540: 5/13 diffs — $t0/$a1 scheduling for duplicated arg0.
+void func_00126540(int arg0, int arg1, int arg2)
+{
+    func_00183018(data_0025DC60, arg0, arg1, arg2, arg0);
+}
+#endif

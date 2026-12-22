@@ -661,3 +661,150 @@ void func_001E6830(UnkObj1E6830 *arg0, f32 arg1)
             *p = 0.0f;
     }
 }
+
+void func_001D8E28(int); // 0x001D8E28
+void func_001D9708(int); // 0x001D9708
+
+struct UnkVec1E4C58
+{
+    u16 cap;
+    u16 len;
+    int *elems;
+};
+
+static inline void IterVecRev1E4C58(UnkVec1E4C58 *v, void (*fn)(int))
+{
+    for (int i = v->len - 1; i >= 0; i--)
+        fn(v->elems[i]);
+}
+
+#ifdef NON_MATCHING
+// 0x001E4C58 / 0x001E4CB0: 6/22 diffs — addiu $a0, $a0, 0x2C scheduling.
+void func_001E4C58(char *arg0)
+{
+    IterVecRev1E4C58((UnkVec1E4C58 *)(arg0 + 0x2C), func_001D9708);
+}
+
+void func_001E4CB0(char *arg0)
+{
+    IterVecRev1E4C58((UnkVec1E4C58 *)(arg0 + 0x2C), func_001D8E28);
+}
+#endif
+
+struct UnkElem1E4D08
+{
+    u64 pad00 : 32;
+    u64 mType : 2;
+    char pad04[0x24];
+    f32 mVal2C;
+};
+
+struct UnkVec1E4D08
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkElem1E4D08 **mData04;
+};
+
+#ifdef NON_MATCHING
+// 0x001E4D08: 18/26 diffs — bitfield shift extraction and unfused 9.81f * 0.1f.
+f32 func_001E4D08(char *arg0)
+{
+    UnkVec1E4D08 *v = (UnkVec1E4D08 *)(arg0 + 0x24);
+    f32 sum = 0.0f;
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+    {
+        UnkElem1E4D08 *e = v->mData04[i];
+        if (e->mType == 0)
+            sum += e->mVal2C * 9.81f * 0.1f;
+    }
+    return sum;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 29/30 diffs: register allocation & bitfield check
+int func_001E4AE8(char *arg0, void *arg1)
+{
+    int count = *(u16 *)(arg0 + 0x36);
+    int found = 0;
+    char **p = (char **)(*(char **)(arg0 + 0x38) + (count - 1) * 4);
+    for (int i = count - 1; i >= 0; i--, p--)
+    {
+        char *item = *p;
+        s64 *a = *(s64 **)(item + 0x30);
+        if (a == (s64 *)arg1 || *(s64 **)(item + 0x34) == (s64 *)arg1)
+        {
+            if ((((*(*(s64 **)(item + 0x34)) << 0x1E) >> 0x20) | ((*a << 0x1E) >> 0x20)) & 3)
+            {
+            }
+            else
+            {
+                found++;
+            }
+        }
+    }
+    return found < 2;
+}
+#endif
+
+extern char data_0027B728[];
+extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(void *, void *);
+void func_001F7958(void *, void *, int); // 0x001F7958
+void func_001F7A30(void *, void *);      // 0x001F7A30
+
+#ifdef NON_MATCHING
+// 67/67 diffs: loop & bitfield scheduling
+void func_001E4580(char *arg0)
+{
+    char *s0 = *(char **)(arg0 + 0x20);
+    while (s0 != 0)
+    {
+        char *s1 = *(char **)s0;
+        f32 t = *(f32 *)(s0 + 0x58);
+        if (t >= *(f32 *)(data_0027B728 + 0x11C) || ((*(u64 *)(*(char **)(s0 + 0x40) + 0x50) >> 0x28) & 3) == 1)
+        {
+            func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(arg0, s0);
+        }
+        else if (t > *(f32 *)(data_0027B728 + 0x10C) + *(f32 *)(data_0027B728 + 0x118))
+        {
+            int a2 = **(int **)(*(char **)(s0 + 0x10) + 0xA0);
+            if (**(int **)(*(char **)(s0 + 0x24) + 0xA0) & a2 & 3)
+            {
+                func_001F7958(arg0, s0, a2);
+                func_001F7A30(arg0, s0);
+            }
+        }
+        s0 = s1;
+    }
+    *(int *)(arg0 + 0x40) = 0;
+}
+#endif
+
+extern "C" f32 func_001D8CA0__FiPvT1(void *, f32 *, f32 *, void *, void *, void *);
+
+#ifdef NON_MATCHING
+f32 func_001E4B70(char *arg0)
+{
+    f32 sp0[3];
+    f32 sp10[3];
+    f32 sum = 0.0f;
+    char *a0 = arg0 + 0x24;
+    for (int i = *(u16 *)(a0 + 2) - 1; i >= 0; i--)
+    {
+        char *v1 = (*(char ***)(a0 + 4))[i];
+        f32 *p80 = (f32 *)(v1 + 0x80);
+        f32 *p90 = (f32 *)(v1 + 0x90);
+        f32 *pA0 = (f32 *)(v1 + 0xA0);
+        f32 *pB0 = (f32 *)(v1 + 0xB0);
+        sp0[0] = pB0[0] + p90[0];
+        sp0[1] = pB0[1] + p90[1];
+        sp0[2] = pB0[2] + p90[2];
+        sp10[0] = pA0[0] + p80[0];
+        sp10[1] = pA0[1] + p80[1];
+        sp10[2] = pA0[2] + p80[2];
+        sum += func_001D8CA0__FiPvT1(v1, sp0, sp10, pB0, p80, pA0);
+    }
+    return sum;
+}
+#endif

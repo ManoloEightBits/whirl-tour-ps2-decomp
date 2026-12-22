@@ -650,3 +650,20 @@ void func_001EA290(u8 *arg0, int arg1)
     }
 }
 
+#ifdef NON_MATCHING
+// 15/16 diffs: nested loop scheduling
+void func_001E9968(char *arg0)
+{
+    int n = *(int *)(arg0 + 4);
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = n - 1; j > 0; j--)
+            ;
+    }
+}
+#endif
+
+void func_001E9BA8(void *arg0)
+{
+    *(int *)((char *)arg0 + 0xC) = ((s64)*(int *)((char *)arg0 + 0xC) + 0xC) & 0xFFFFFFF0ULL;
+}

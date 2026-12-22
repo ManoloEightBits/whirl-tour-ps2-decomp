@@ -709,3 +709,55 @@ extern "C" void glDeleteTextures(int n, const int *textures)
     }
 }
 #endif
+
+extern "C" void printf(const char *, ...);
+extern char data_002A72A0[];
+extern char data_002A72B0[];
+extern char data_002A72D0[];
+extern char data_002A72D8[];
+extern char data_002A72E0[];
+extern char data_002A72E8[];
+
+#ifdef NON_MATCHING
+// 2/71 diffs: data_00266080 / data_00266084 load order in printf
+void func_001A0778()
+{
+    printf(data_002A72A0, data_00266080, data_00266084);
+    for (u32 i = 0; i < (u32)data_00266088; i++)
+    {
+        Ent266090 *p = &data_00266090[i];
+        if (p->mField08 != 0xFFFFFFFF)
+        {
+            printf(data_002A72B0, i, (int)p->mField0C, (p->mField0C + p->mField0E) - 1,
+                (i == (u32)data_00266080) ? data_002A72E0 : ((i == (u32)data_00266084) ? data_002A72D0 : data_002A72D8),
+                p->mField08);
+        }
+    }
+    printf(data_002A72E8);
+}
+#endif
+
+void func_0019F978(int, u64);
+void func_0019FDE0();
+
+void func_001A06A0()
+{
+    char *p = (char *)&data_002B2530;
+    ((void (*)(int, s64))func_0019F978)((*(u64 *)(p + 0x1048) & 0x1FF) << 5, (s64)(int)(*(u64 *)(p + (*(int *)(p + 0x10A0) ^ 1) * 8 + 0x1038) & 0x1FF));
+    func_0019FDE0();
+}
+
+#ifdef NON_MATCHING
+void func_001A0460(int *arg0, int arg1)
+{
+    while (1)
+    {
+        if ((*arg0 & 0x73FF0000) == 0x30000000)
+            arg0[1] += arg1;
+        arg0 += 4;
+        int op = *arg0 & 0x73FF0000;
+        if (op == 0x70000000 || op == 0x60000000)
+            break;
+    }
+}
+#endif

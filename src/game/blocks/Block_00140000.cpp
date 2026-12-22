@@ -1420,3 +1420,162 @@ int PlayVagStream142EB8(const char *name, int, f32 left, f32 right)
     }
     return handle;
 }
+
+int func_001420E0(UnkObj1420E0 *, SoundEffect *); // 0x001420E0
+
+#ifdef NON_MATCHING
+// 0x001423A0: $s2/$s0 register allocation on inlined data_0025E5DC check.
+int func_001423A0(void *arg0)
+{
+    if (data_0025E5DC == 0)
+        data_0025E5DC = func_00142260(__builtin_new(0x210));
+    return func_001420E0((UnkObj1420E0 *)data_0025E5DC, (SoundEffect *)arg0);
+}
+#endif
+
+void func_00141148(int arg0, UnkSrc143438 *arg1, int arg2)
+{
+    if (func_001B9978(data_0025E5E0[3], arg0) == NULL)
+    {
+        unsigned int s0 = (arg2 - 1) & 0xFFFFFFC0U;
+        u32 s1 = data_0025E5E0[0x24 / 4];
+        int adv = ((UnkObj142D38 *)data_0025E5E0)->Advance142D38(s0);
+        UnkRes143438 *res = func_00143438(arg1, s1, s0, adv);
+        func_001B99C8(data_0025E5E0[3], arg0, res);
+        data_0025E5E0[0x24 / 4] = (u32)(data_0025E5E0[0x24 / 4] + 1) % (u32)data_0025E5E0[0x28 / 4];
+    }
+}
+
+struct UnkSub140EC8
+{
+    int mField00;
+    f32 mField04;
+    f32 mField08;
+    f32 mField0C;
+    char pad10[0x10];
+    f32 mField20;
+    int pad24;
+    f32 mField28;
+};
+
+struct UnkObj140EC8
+{
+    void *mText00;
+    UnkSub140EC8 *mSub04;
+    int mField08;
+    int mField0C;
+    f32 mField10;
+    int mField14;
+};
+
+#ifdef NON_MATCHING
+// 0x00140EC8: 9/56 diffs — $v0/$v1 register swap and Vec3f store order in UnkSub140EC8.
+void *func_00140EC8(UnkObj140EC8 *arg0, int arg1)
+{
+    arg0->mField14 = arg1;
+    arg0->mField08 = func_001262E0__Fi(0xF757E1D6);
+    arg0->mField0C = func_001262E0__Fi(0x204427F4);
+    arg0->mField10 = 0.0f;
+    f32 z = arg0->mField10;
+    UnkSub140EC8 *sub = (UnkSub140EC8 *)func_00191DD8__Ffff(z, z, z);
+    arg0->mSub04 = sub;
+    sub->mField00 = 0;
+    do {
+        f32 *v = &arg0->mSub04->mField04;
+        arg0->mSub04->mField04 = z;
+        v[2] = z;
+        v[1] = z;
+    } while (0);
+    do { arg0->mSub04->mField20 = 60.0f; } while (0);
+    do { arg0->mSub04->mField28 = 1.7278761f; } while (0);
+    func_001918A0__FPvP7Mat4x4fT1(arg0->mSub04);
+    arg0->mText00 = CreateTextObj198E48(FindFont1264A8("font_body"), 0, z, z, z);
+    return arg0;
+}
+#endif
+
+f32 Sin1B1910(f32);
+f32 Cos1B19E8(f32);
+extern "C" void func_00143B70(f32, f32, f32);
+void func_00144D60(int, f32, f32, f32, f32, f32);
+
+#ifdef NON_MATCHING
+// 271/340 diffs: float constant hoisting (90.0f vs 2.25f) & $f31 spill
+void func_00143F78(f32 fparg0)
+{
+    glPushMatrix();
+    glScalef(30.0f, 30.0f, 30.0f);
+    func_00143B70(1.0f, 1.0f, 1.0f);
+    glScalef(0.9f, 0.9f, 0.9f);
+    f32 t0 = fparg0 * 0.00125f;
+    f32 a0 = Sin1B1910(t0) * 25.0f;
+    f32 t1 = fparg0 * 0.001f;
+    f32 b0 = Sin1B1910(t1) * 25.0f;
+    glPushMatrix();
+    glTranslatef(2.25f, 0.0f, 0.0f);
+    glRotatef(a0, 0.0f, 1.0f, 0.0f);
+    glRotatef(b0, 1.0f, 0.0f, 0.0f);
+    func_00143B70(1.0f, 0.0f, 0.0f);
+    glScalef(0.9f, 0.9f, 0.9f);
+    func_00144D60(1, a0, b0, 0.9f, 0.0f, 0.0f);
+    glPopMatrix();
+    f32 t2 = fparg0 * 0.0014285714f;
+    f32 a1 = Cos1B19E8(t2) * 25.0f;
+    f32 b1 = -(Sin1B1910(t1) * 25.0f);
+    glRotatef(90.0f, 0.0f, 1.0f, 0.0f);
+    glPushMatrix();
+    glTranslatef(2.25f, 0.0f, 0.0f);
+    glRotatef(a1, 0.0f, 1.0f, 0.0f);
+    glRotatef(b1, 1.0f, 0.0f, 0.0f);
+    func_00143B70(0.0f, 1.0f, 0.0f);
+    glScalef(0.9f, 0.9f, 0.9f);
+    func_00144D60(1, a1, b1, 0.0f, 0.9f, 0.0f);
+    glPopMatrix();
+    f32 a2 = Sin1B1910(t2) * 25.0f;
+    f32 b2 = Cos1B19E8(t0) * 25.0f;
+    glRotatef(90.0f, 0.0f, 1.0f, 0.0f);
+    glPushMatrix();
+    glTranslatef(2.25f, 0.0f, 0.0f);
+    glRotatef(a2, 0.0f, 1.0f, 0.0f);
+    glRotatef(b2, 1.0f, 0.0f, 0.0f);
+    func_00143B70(0.0f, 0.0f, 1.0f);
+    glScalef(0.9f, 0.9f, 0.9f);
+    func_00144D60(1, a2, b2, 0.0f, 0.0f, 0.9f);
+    glPopMatrix();
+    f32 a3 = Sin1B1910(t0) * 25.0f;
+    f32 t3 = fparg0 * 0.0016666667f;
+    f32 b3 = -(Sin1B1910(t3) * 25.0f);
+    glRotatef(90.0f, 0.0f, 1.0f, 0.0f);
+    glPushMatrix();
+    glTranslatef(2.25f, 0.0f, 0.0f);
+    glRotatef(a3, 0.0f, 1.0f, 0.0f);
+    glRotatef(b3, 1.0f, 0.0f, 0.0f);
+    func_00143B70(1.0f, 1.0f, 0.0f);
+    glScalef(0.9f, 0.9f, 0.9f);
+    func_00144D60(1, a3, b3, 0.9f, 0.9f, 0.0f);
+    glPopMatrix();
+    f32 a4 = Sin1B1910(t0) * 25.0f;
+    f32 b4 = Cos1B19E8(t3) * 25.0f;
+    glRotatef(90.0f, 0.0f, 0.0f, 1.0f);
+    glPushMatrix();
+    glTranslatef(2.25f, 0.0f, 0.0f);
+    glRotatef(a4, 0.0f, 1.0f, 0.0f);
+    glRotatef(b4, 1.0f, 0.0f, 0.0f);
+    func_00143B70(0.0f, 1.0f, 1.0f);
+    glScalef(0.9f, 0.9f, 0.9f);
+    func_00144D60(1, a4, b4, 0.0f, 0.9f, 0.9f);
+    glPopMatrix();
+    f32 a5 = -(Sin1B1910(t3) * 25.0f);
+    f32 b5 = -(Cos1B19E8(t1) * 25.0f);
+    glRotatef(180.0f, 0.0f, 0.0f, 1.0f);
+    glPushMatrix();
+    glTranslatef(2.25f, 0.0f, 0.0f);
+    glRotatef(a5, 0.0f, 1.0f, 0.0f);
+    glRotatef(b5, 1.0f, 0.0f, 0.0f);
+    func_00143B70(1.0f, 0.0f, 1.0f);
+    glScalef(0.9f, 0.9f, 0.9f);
+    func_00144D60(1, a5, b5, 0.9f, 0.0f, 0.9f);
+    glPopMatrix();
+    glPopMatrix();
+}
+#endif

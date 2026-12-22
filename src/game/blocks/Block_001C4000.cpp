@@ -972,3 +972,28 @@ void IVP_Collision_Filter_Dtor_001C64F0(void **arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+#ifdef NON_MATCHING
+// 0x001C5DE8: 52 of 52 words differ
+struct Mat3x3f1C5DE8 {
+    f32 m[9];
+};
+
+void func_001C5DE8(Mat3x3f1C5DE8 *arg0, f32 *arg1, f32 *arg2)
+{
+    Mat3x3f1C5DE8 sp0;
+    for (int i = 0; i < 3; i++)
+    {
+        f32 *row = arg1 + i * 3;
+        f32 *c0 = arg2;
+        f32 *c1 = arg2 + 3;
+        f32 *c2 = arg2 + 6;
+        f32 *dst = sp0.m + i * 3;
+        for (int j = 0; j < 3; j++)
+        {
+            *dst++ = row[0] * *c0++ + row[1] * *c1++ + row[2] * *c2++;
+        }
+    }
+    *arg0 = sp0;
+}
+#endif

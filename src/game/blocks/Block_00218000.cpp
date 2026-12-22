@@ -805,3 +805,24 @@ struct UnkObj21A938
     UnkVec21A938 mVec44;
 };
 
+struct UnkListener21A938B
+{
+    virtual void Notify(void *, int);
+};
+
+struct UnkVec21A938B
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+};
+
+#ifdef NON_MATCHING
+// 0x0021A938: 11/34 diffs — $s1/$s2 register swap on arg0 vs vec.
+void func_0021A938(char *arg0, int arg1)
+{
+    UnkVec21A938B *v = (UnkVec21A938B *)(arg0 + 0x44);
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+        ((UnkListener21A938B *)v->mData04[i])->Notify(arg0, arg1);
+}
+#endif

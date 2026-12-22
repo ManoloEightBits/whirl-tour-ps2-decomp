@@ -1034,3 +1034,44 @@ int func_0019A598(int arg0)
     }
     return ret;
 }
+
+#ifdef NON_MATCHING
+// 0x001983F0: 27/44 diffs — duplicate entry null check and while loop unrolling.
+void func_001983F0(UnkList1986D8 *arg0, int arg1, int arg2)
+{
+    SceneEntry1986D8 *entry = (SceneEntry1986D8 *)MemAlloc1BD958(0x14);
+    if (entry != 0)
+    {
+        do { SceneEntryInit198628((int)entry, 0x7F, arg1, arg2); } while (0);
+    }
+    if (entry != 0)
+    {
+        SceneEntry1986D8 *cur = arg0->mHead18;
+        while (cur->mNext00 != 0 && entry->mKey08 >= cur->mKey08)
+        {
+            cur = cur->mNext00;
+        }
+        *cur->mPrev04 = entry;
+        entry->mPrev04 = cur->mPrev04;
+        cur->mPrev04 = &entry->mNext00;
+        entry->mNext00 = cur;
+    }
+}
+#endif
+
+struct UnkBuf2670A0 { int a; int b; u64 *mPtr08; };
+extern UnkBuf2670A0 data_002670A0;
+
+#ifdef NON_MATCHING
+void func_0019F2B8()
+{
+    *data_002670A0.mPtr08++ = 0x10000003ULL;
+    *data_002670A0.mPtr08++ = 0x5000000300000000ULL;
+    *data_002670A0.mPtr08++ = 0x1000000000008002ULL;
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = 0x4253061753421706ULL;
+    *data_002670A0.mPtr08++ = 0x44ULL;
+    *data_002670A0.mPtr08++ = 1ULL;
+    *data_002670A0.mPtr08++ = 0x45ULL;
+}
+#endif

@@ -882,3 +882,224 @@ void func_00208F20(f32 *arg0)
     arg0[2] *= inv;
     arg0[3] *= inv;
 }
+
+f32 func_00246FA0(f32); // 0x00246FA0
+f32 func_00247170(f32); // 0x00247170
+
+void func_00208998(f32 *arg0, int arg1, f32 angle)
+{
+    const int idx[5] = { 0, 1, 2, 0, 1 };
+    const int *p = &idx[arg1];
+    f32 c = func_00246FA0(angle);
+    f32 s = func_00247170(angle);
+    f32 *p1 = &arg0[p[1]];
+    f32 *p2 = &arg0[p[2]];
+    f32 v1 = *p1;
+    f32 v2 = *p2;
+    *p2 = (s * v1) + (c * v2);
+    *p1 = (c * v1) - (s * v2);
+}
+
+void func_00208A60(f32 *arg0, int arg1, f32 angle)
+{
+    const int idx[5] = { 0, 1, 2, 0, 1 };
+    const int *p = &idx[arg1];
+    f32 c = func_00246FA0(angle);
+    f32 s = func_00247170(angle);
+    f32 *p1 = &arg0[p[1]];
+    f32 *p2 = &arg0[p[2]];
+    f32 v1 = *p1;
+    f32 v2 = *p2;
+    *p2 = (s * v1) + (c * v2);
+    *p1 = (c * v1) - (s * v2);
+}
+
+void func_0020B428(const f32 *q, f32 *m)
+{
+    f32 x = q[0];
+    f32 y = q[1];
+    f32 z = q[2];
+    f32 w = q[3];
+    f32 tx = 2.0f * x;
+    f32 ty = 2.0f * y;
+    f32 tz = 2.0f * z;
+    f32 xx = x * tx;
+    f32 yy = y * ty;
+    f32 zz = z * tz;
+    f32 xy = x * ty;
+    f32 xz = x * tz;
+    f32 yz = y * tz;
+    f32 wx = w * tx;
+    f32 wy = w * ty;
+    f32 wz = w * tz;
+    m[0] = 1.0f - (yy + zz);
+    m[1] = xy - wz;
+    m[2] = xz + wy;
+    m[4] = xy + wz;
+    m[5] = 1.0f - (xx + zz);
+    m[6] = yz - wx;
+    m[8] = xz - wy;
+    m[9] = yz + wx;
+    m[10] = 1.0f - (xx + yy);
+}
+
+struct UnkObj20A910
+{
+    int mSize00;
+    void *mField04;
+    void *mField08;
+    void *mField0C;
+    int mField10;
+};
+
+void *func_0020A910(void *arg0Void, int arg1)
+{
+    UnkObj20A910 *arg0 = (UnkObj20A910 *)arg0Void;
+    arg0->mSize00 = arg1;
+    int i;
+    for (i = 0; i < 32; i++)
+    {
+        if ((1 << i) == arg1)
+            break;
+    }
+    arg0->mField0C = func_0020A080(4, arg0->mSize00);
+    int *p = (int *)func_0020A080(4, arg0->mSize00 * 2);
+    arg0->mField04 = p;
+    arg0->mField10 = 0;
+    arg0->mField08 = p + arg0->mSize00;
+    return arg0;
+}
+
+#ifdef NON_MATCHING
+// 0x0020A9A0: 39/51 diffs — bucket loop register/branch scheduling ($a0/$s0/$s2).
+void func_0020A9A0(void *arg0Void, int arg1)
+{
+    UnkObj20A910 *arg0 = (UnkObj20A910 *)arg0Void;
+    for (unsigned int i = 0; i < (unsigned int)arg0->mSize00; i++)
+    {
+        void **n = ((void ***)arg0->mField0C)[i];
+        while (n != NULL)
+        {
+            void *next = *n;
+            __builtin_delete(n);
+            n = (void **)next;
+        }
+    }
+    if (arg0->mField0C != NULL)
+    {
+        ActionFree20A0E8(arg0->mField0C);
+        arg0->mField0C = NULL;
+    }
+    if (arg0->mField04 != NULL)
+    {
+        ActionFree20A0E8(arg0->mField04);
+        arg0->mField04 = NULL;
+    }
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+#endif
+
+f32 func_002081A0(Vec3f *arg0)
+{
+    f32 len2 = arg0->x * arg0->x + arg0->y * arg0->y + arg0->z * arg0->z;
+    if (len2 < 1e-10f)
+        return 0.0f;
+    f32 inv = 1.0f / sqrtf(len2);
+    arg0->x *= inv;
+    arg0->y *= inv;
+    arg0->z *= inv;
+    return inv * len2;
+}
+
+int VecNormalize208288(Vec3f *arg0)
+{
+    f32 len2 = arg0->x * arg0->x + arg0->y * arg0->y + arg0->z * arg0->z;
+    if (len2 < 1e-10f)
+        return 0;
+    f32 inv = 1.0f / sqrtf(len2);
+    arg0->x *= inv;
+    arg0->y *= inv;
+    arg0->z *= inv;
+    return 1;
+}
+
+void *func_0020A2E8(void *, int); // 0x0020A2E8
+extern "C" void *memset(void *, int, unsigned int);
+
+struct UnkArena209F70B
+{
+    int mField00;
+    int mField04;
+    u32 mCur08;
+    u32 mEnd0C;
+};
+
+void *func_00209F70(UnkArena209F70B *arg0, int arg1)
+{
+    u8 *cur = (u8 *)arg0->mCur08;
+    u8 *next = (u8 *)((((u64)(cur + arg1) + 0x1F) & 0xFFFFFFE0ULL));
+    if (next < (u8 *)arg0->mEnd0C)
+    {
+        arg0->mCur08 = (u32)next;
+        return cur;
+    }
+    return func_0020A2E8(arg0, arg1);
+}
+
+void *func_0020A378(UnkArena209F70B *arg0, int arg1)
+{
+    u8 *cur = (u8 *)arg0->mCur08;
+    u8 *next = (u8 *)((((u64)(cur + arg1) + 0x1F) & 0xFFFFFFE0ULL));
+    void *ret;
+    if (next >= (u8 *)arg0->mEnd0C)
+    {
+        ret = func_0020A2E8(arg0, arg1);
+    }
+    else
+    {
+        arg0->mCur08 = (u32)next;
+        ret = cur;
+    }
+    memset(ret, 0, arg1);
+    return ret;
+}
+
+extern char data_002ACA78[];
+
+#ifdef NON_MATCHING
+// 2/11 diffs: addiu $a1 / daddu $a0 delay slot swap
+void func_002080D0()
+{
+    func_0020D048__Fi(NextToken20CFF0__FPcPCc(0, data_002ACA78));
+}
+
+// 20/24 diffs: beql & register allocation
+void *func_00209F08(UnkArena209F70B *arg0, int arg1)
+{
+    u8 *cur = (u8 *)arg0->mCur08;
+    u8 *next = (u8 *)((((u64)(cur + arg1) + 0x1F) & 0xFFFFFFE0ULL));
+    if (next < (u8 *)arg0->mEnd0C)
+    {
+        arg0->mCur08 = (u32)next;
+        return cur;
+    }
+    return func_0020A2E8(arg0, arg1);
+}
+
+void func_00209490(void *, void *, void *, void *, int); // 0x00209490
+
+// 39/42 diffs: unrolled init & stack scheduling
+int func_002088C8(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3)
+{
+    char sp0[0x40];
+    f32 sp40[3];
+    func_00209490(sp0, arg1, arg2, arg3, 0);
+    int res = ((int (*)(void *, f32))func_00205C00)(sp0, 1e-10f);
+    sp40[0] = -arg1[3];
+    sp40[1] = -arg2[3];
+    sp40[2] = -arg3[3];
+    MatMulVec209B20(sp0, sp40, arg0);
+    return res;
+}
+#endif

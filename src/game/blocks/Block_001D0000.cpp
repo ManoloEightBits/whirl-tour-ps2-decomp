@@ -567,3 +567,88 @@ void IVP_Ray_Hit_Listener_Dtor_001D3CC8(void **arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+struct UnkBase1D15E0
+{
+    void *mField00;
+};
+
+struct UnkSub1D15E0 : UnkBase1D15E0
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4(int);
+};
+
+struct UnkSubA1D15E0
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2(int);
+};
+
+struct UnkVec1D15E0
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+};
+
+struct UnkObj1D15E0
+{
+    char pad00[0x80];
+    UnkSubA1D15E0 mSub80;
+    char pad84[0x10];
+    UnkVec1D15E0 mVec94;
+};
+
+#ifdef NON_MATCHING
+// 0x001D15E0: 9/53 diffs — vptr/mVec94 address load order in prologue ($v0 -> $s2).
+void func_001D15E0(char *arg0Void)
+{
+    UnkObj1D15E0 *arg0 = (UnkObj1D15E0 *)arg0Void;
+    u16 count = arg0->mVec94.mCount02;
+    int i = count - 1;
+    if (i >= 0)
+    {
+        UnkVec1D15E0 *v = &arg0->mVec94;
+        do
+        {
+            UnkSub1D15E0 *elem = (UnkSub1D15E0 *)v->mData04[i];
+            if (elem != NULL)
+                elem->Slot4(3);
+            i--;
+        } while (i >= 0);
+    }
+    UnkSubA1D15E0 *sub = &arg0->mSub80;
+    sub->Slot2(-(int)count);
+    UnkVec1D15E0 *v2 = &arg0->mVec94;
+    void *data = v2->mData04;
+    if (data != (void *)(arg0Void + 0x9C))
+    {
+        if (data != NULL)
+        {
+            ActionFree20A0E8(data);
+            v2->mData04 = NULL;
+        }
+        arg0->mVec94.mCap00 = 0;
+    }
+    v2->mCount02 = 0;
+}
+#endif
+
+int func_001D3EC0(f32 *arg0, f32 *arg1, f32 fparg0)
+{
+    Vec3f sp0;
+    sp0.x = arg1[0] - arg0[0];
+    sp0.y = arg1[1] - arg0[1];
+    sp0.z = arg1[2] - arg0[2];
+    f32 r = arg0[4] + fparg0;
+    if (r * r <= sp0.x * sp0.x + sp0.y * sp0.y + sp0.z * sp0.z)
+    {
+        return 0;
+    }
+    return 1;
+}

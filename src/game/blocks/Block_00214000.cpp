@@ -107,3 +107,16 @@ f32 func_002143B8(int *arg0, u16 *arg1, Vec3f *arg2)
     f32 dz = arg2->z - v->z;
     return dx * dx + dy * dy + dz * dz;
 }
+
+extern u32 data_0027B890[];
+
+int func_00214658(int arg0, int arg1)
+{
+    unsigned char *p = (unsigned char *)&arg1;
+    u32 crc = 0xFFFFFFFFU;
+    for (int i = 3; i >= 0; i--)
+    {
+        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+    }
+    return crc | 0x80000000U;
+}

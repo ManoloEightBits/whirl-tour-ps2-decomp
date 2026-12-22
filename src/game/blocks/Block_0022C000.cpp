@@ -298,3 +298,173 @@ void *func_0022CB70(int arg0)
     }
     abort();
 }
+
+extern "C" int type_info_equal__Fv(); // 0x0022CF88
+
+struct UnkVtable22D060
+{
+    char pad00[0x10];
+    s16 mOff10;
+    s16 mPad12;
+    int (*mFn14)(void *, int, int, int, int, int);
+};
+
+struct UnkObj22D060
+{
+    char pad00[4];
+    UnkVtable22D060 *mVtbl04;
+};
+
+#ifdef NON_MATCHING
+// 0x0022D060: 16/37 diffs — $s0..$s5 callee-saved register assignment around type_info_equal__Fv.
+int func_0022D060(u8 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+{
+    if (type_info_equal__Fv() != 0)
+        return arg3;
+    UnkObj22D060 *obj = *(UnkObj22D060 **)(arg0 + 8);
+    UnkVtable22D060 *vt = obj->mVtbl04;
+    return vt->mFn14((char *)obj + vt->mOff10, arg1, arg2, arg3, arg4, arg5);
+}
+#endif
+
+int func_0022C328(u8 *); // 0x0022C328
+void *func_0022C0C0(void *, int); // 0x0022C0C0
+
+struct UnkObj22C3F8
+{
+    u32 mMin00;
+    u32 mMax04;
+    u8 *mNode08;
+    u8 **mNodes0C;
+    int mCount10;
+};
+
+struct UnkArr22C3F8
+{
+    UnkNode22C370 **mData00;
+    int mCount04;
+    void *mData08;
+    int mCount0C;
+};
+
+void func_0022C3F8(void *arg0Void)
+{
+    UnkObj22C3F8 *arg0 = (UnkObj22C3F8 *)arg0Void;
+    int total;
+    if (arg0->mNodes0C != NULL)
+    {
+        total = 0;
+        for (u8 **p = arg0->mNodes0C; *p != NULL; p++)
+            total += func_0022C328(*p);
+    }
+    else
+    {
+        total = func_0022C328(arg0->mNode08);
+    }
+    arg0->mCount10 = total;
+    UnkArr22C3F8 arr;
+    arr.mData00 = (UnkNode22C370 **)malloc(total * 4);
+    arr.mData08 = malloc(total * 4);
+    u32 minAddr = 0xFFFFFFFF;
+    arr.mCount04 = 0;
+    arr.mCount0C = 0;
+    u32 maxAddr = 0;
+    if (arg0->mNodes0C != NULL)
+    {
+        for (u8 **p = arg0->mNodes0C; *p != NULL; p++)
+            func_0022C370((UnkNode22C370 *)*p, (UnkArr22C370 *)&arr, &minAddr, &maxAddr);
+    }
+    else
+    {
+        func_0022C370((UnkNode22C370 *)arg0->mNode08, (UnkArr22C370 *)&arr, &minAddr, &maxAddr);
+    }
+    arg0->mNodes0C = (u8 **)func_0022C0C0(&arr, total);
+    arg0->mMin00 = minAddr;
+    arg0->mMax04 = maxAddr;
+}
+
+#ifdef NON_MATCHING
+// 50/56 diffs: find_fde binary search & func_0022C3F8 loop scheduling
+void *func_0022C538(u32 arg0)
+{
+    struct Fde22C538
+    {
+        int a;
+        int b;
+        u32 start;
+        u32 len;
+    };
+    struct Obj22C538
+    {
+        u32 start;
+        u32 end;
+        int pad08;
+        Fde22C538 **fdes;
+        u32 count;
+        Obj22C538 *next;
+    };
+    for (Obj22C538 *s0 = (Obj22C538 *)data_002B4CF8; s0 != 0; s0 = s0->next)
+    {
+        if (s0->start == 0)
+            func_0022C3F8(s0);
+        if (arg0 >= s0->start && arg0 < s0->end)
+        {
+            u32 lo = 0;
+            u32 hi = s0->count;
+            while (lo < hi)
+            {
+                u32 mid = (lo + hi) >> 1;
+                Fde22C538 *f = s0->fdes[mid];
+                if (arg0 < f->start)
+                {
+                    hi = mid;
+                }
+                else if (arg0 >= f->start + f->len)
+                {
+                    lo = mid + 1;
+                }
+                else
+                {
+                    return f;
+                }
+            }
+            return 0;
+        }
+    }
+    return 0;
+}
+#endif
+
+extern "C" u8 *read_uleb128__FPUcPi(u8 *, int *);
+extern "C" u8 *read_sleb128__FPUcPi(u8 *, int *);
+
+u8 *func_0022C620(u8 *arg0, void *arg1)
+{
+    struct Unaligned32 { int v; } __attribute__((packed));
+    int sp0;
+    s8 *p = (s8 *)(arg0 - *(int *)(arg0 + 4) + 0xD);
+    *(s8 **)arg1 = p;
+    if (strcmp((char *)p, "") != 0 && strcmp((char *)*(s8 **)arg1, "eh") != 0 && **(s8 **)arg1 != 'z')
+        return 0;
+
+    s8 *s2 = *(s8 **)arg1 + strlen((char *)*(s8 **)arg1);
+    u8 *cur = (u8 *)(s2 + 1);
+    if (strcmp((char *)*(s8 **)arg1, "eh") == 0)
+    {
+        *(int *)((char *)arg1 + 4) = ((Unaligned32 *)cur)->v;
+        cur = (u8 *)(s2 + 5);
+    }
+    else
+    {
+        *(int *)((char *)arg1 + 4) = 0;
+    }
+    cur = read_uleb128__FPUcPi(cur, (int *)((char *)arg1 + 8));
+    cur = read_sleb128__FPUcPi(cur, (int *)((char *)arg1 + 0xC));
+    *(int *)((char *)arg1 + 0x10) = *cur;
+    cur++;
+    if (**(s8 **)arg1 == 'z')
+    {
+        cur = read_uleb128__FPUcPi(cur, &sp0) + sp0;
+    }
+    return cur;
+}

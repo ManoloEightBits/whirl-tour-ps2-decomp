@@ -850,3 +850,95 @@ f32 func_00248F68(int arg0, f32 x, f32 y)
     return x - ((z * (y * 0.5f - v * r) - y) - v * -0.16666667f);
 }
 #endif
+
+#ifdef NON_MATCHING
+// 73/83 diffs: __kernel_cosf register/branch scheduling
+f32 func_002484C0(f32 x, f32 y)
+{
+    union { f32 f; s32 i; } u;
+    u.f = x;
+    s32 ix = u.i & 0x7FFFFFFF;
+    if (ix < 0x32000000)
+    {
+        if ((int)x == 0)
+            return 1.0f;
+    }
+    f32 z = x * x;
+    f32 r = z * (-1.1359648e-11f * z + 2.0875723e-9f);
+    r = z * (r + -2.7557314e-7f);
+    r = z * (r + 2.4801588e-5f);
+    r = z * (r + -1.3888889e-3f);
+    r = z * (r + 4.1666668e-2f);
+    if (ix < 0x3E99999A)
+    {
+        return 1.0f - (0.5f * z - (z * r - x * y));
+    }
+    else
+    {
+        union { f32 f; s32 i; } q;
+        if (ix > 0x3F480000)
+            q.i = 0x3E900000;
+        else
+            q.i = ix - 0x01000000;
+        return (1.0f - q.f) - ((0.5f * z - q.f) - (z * r - x * y));
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0024A7C8: 116 of 116 words differ
+extern int data_0027FE80;
+extern char data_002B8F40[];
+extern char data_002B8FB0[];
+void FlushCache(int);
+extern "C" char *strncpy(char *, const char *, u32);
+
+struct Unk64_24A7C8 {
+    int w[16];
+};
+
+int func_0024A7C8(int arg0, int arg1, const char *arg2, Unk64_24A7C8 *arg3, int arg4)
+{
+    if (PollSema(data_0027FE84) < 0)
+    {
+        return -0xC8;
+    }
+    if (data_002B8F00[9] == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    if (arg2 == 0 || *arg2 == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0xD2;
+    }
+    *(int *)(data_002B8FB0 + 0) = arg0;
+    *(int *)(data_002B8FB0 + 4) = arg1;
+    *(int *)(data_002B8FB0 + 8) = arg4 & 7;
+    *(Unk64_24A7C8 *)data_002B8F40 = *arg3;
+    *(char **)(data_002B8FB0 + 0x10) = data_002B8F40;
+    strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
+    data_002B8FB0[0x413] = 0;
+    FlushCache(0);
+    int v0 = sceSifCallRpc(data_002B8F00, 0xE, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
+    if (v0 == 0)
+    {
+        data_0027FE80 = 0xE;
+    }
+    else
+    {
+        SignalSema(data_0027FE84);
+    }
+    return v0;
+}
+#endif
+
+f32 func_00249500(f32 x, f32 y)
+{
+    u32 ix, iy;
+    do { union { f32 f; u32 u; } u; u.f = x; ix = u.u; } while (0);
+    do { union { f32 f; u32 u; } u; u.f = y; iy = u.u; } while (0);
+    do { union { f32 f; u32 u; } u; u.u = (ix & 0x7FFFFFFF) | (iy & 0x80000000); x = u.f; } while (0);
+    return x;
+}

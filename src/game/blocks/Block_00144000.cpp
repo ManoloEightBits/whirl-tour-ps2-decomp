@@ -494,3 +494,87 @@ void func_00144D60(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32
         func_00144D60(arg0 + 1, fparg0, fparg1, fparg2 * 0.9f, fparg3 * 0.9f, fparg4 * 0.9f);
     }
 }
+
+void func_001479E0(Vec3f *); // 0x001479E0
+f32 func_00147280(void *);   // 0x00147280
+
+#ifdef NON_MATCHING
+// 27/54 diffs: Vec3f store scheduling
+void func_00147AC8(char *arg0)
+{
+    Vec3f sp0;
+    ((void (*)(void *, Vec3f *))func_001479E0)(arg0, &sp0);
+    f32 d = func_00147280(arg0);
+    f32 target;
+    if (d < 20.0f)
+    {
+        target = d + 50.0f;
+        target = (target >= 25.0f) ? target : 25.0f;
+    }
+    else
+    {
+        target = 150.0f;
+    }
+    *(f32 *)(arg0 + 0xA0) += (target - *(f32 *)(arg0 + 0xA0)) * *(f32 *)(arg0 + 0x10);
+    char *p = *(char **)(arg0 + 0x9C);
+    *(int *)(p + 0) = 2;
+    *(f32 *)(p + 4) = sp0.x;
+    *(f32 *)(p + 8) = sp0.y;
+    *(f32 *)(p + 0xC) = sp0.z;
+    p = *(char **)(arg0 + 0x9C);
+    *(f32 *)(p + 0x10) = sp0.x;
+    *(f32 *)(p + 0x14) = sp0.y;
+    *(f32 *)(p + 0x18) = sp0.z + *(f32 *)(arg0 + 0xA0);
+}
+#endif
+
+struct UnkVtbl147398
+{
+    int mPad00;
+    virtual void v0() = 0;
+    virtual void v1() = 0;
+    virtual void v2() = 0;
+    virtual void v3() = 0;
+    virtual ~UnkVtbl147398() = 0;
+};
+
+struct UnkObj147398_M
+{
+    void Method194EC0(); // 0x00194EC0
+};
+
+void *ArrayGetElement1BB098(void *, int); // 0x001BB098
+void Destroy14CC78(void *);               // 0x0014CC78
+void func_001BB348(int, int);             // 0x001BB348
+void ArrayClear1BB128(int);               // 0x001BB128
+void *func_00115F58(void *);              // 0x00115F58
+void func_00136C70(void *, f32);          // 0x00136C70
+
+void func_00147398(char *arg0)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
+    {
+        Destroy14CC78(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xCC), i));
+        func_001BB348(*(int *)(arg0 + 0xCC), i);
+        i--;
+    }
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC4)); i++)
+    {
+        char *elem = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC4), i);
+        UnkVtbl147398 *obj = *(UnkVtbl147398 **)(elem + 0x34);
+        if (obj != 0)
+        {
+            delete obj;
+        }
+        Release198F38(*(void **)(elem + 0xC));
+        (*(UnkObj147398_M **)(elem + 0x28))->Method194EC0();
+        (*(UnkObj147398_M **)(elem + 0x2C))->Method194EC0();
+        (*(UnkObj147398_M **)(elem + 0x30))->Method194EC0();
+        MemFree1BD978(elem);
+        func_001BB348(*(int *)(arg0 + 0xC4), i);
+        i--;
+    }
+    ArrayClear1BB128(*(int *)(arg0 + 0xC8));
+    *(void **)(*(char **)(arg0 + 0x98) + 0x18) = func_00115F58(*(void **)(*(char **)(arg0 + 0x98) + 0x18));
+    func_00136C70(*(void **)(arg0 + 0x98), 0.0f);
+}

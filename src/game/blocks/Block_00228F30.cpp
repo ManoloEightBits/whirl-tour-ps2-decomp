@@ -239,3 +239,141 @@ void func_00228F30()
         func_00228E80();
     }
 }
+
+extern "C" void *func_00229628(int, int, int); // 0x00229628
+extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
+extern "C" void *func_0022CC08(int); // 0x0022CC08
+
+#ifdef NON_MATCHING
+// 7/30 diffs: memcpy tail-call (j vs jal)
+void func_002296B0(int arg0, int arg1, int arg2)
+{
+    void *src = func_00229628(arg0, arg1, 0);
+    void *dst = func_00229628(arg0, arg2, 0);
+    memcpy(dst, src, (arg0 < 0x1F) ? 0x10 : (arg0 <= 0x3F ? 4 : 8));
+}
+#endif
+
+void *func_00229730(int arg0, char *arg1, int arg2)
+{
+    char *v0 = (char *)((void *(*)(int, int))func_0022CC08)(arg0, arg2);
+    if (v0 == 0)
+        return 0;
+    u16 idx = *(u16 *)(v0 + 0x298);
+    if (*(char *)(arg1 + idx + 0x29C) != 0)
+    {
+        *(int *)(v0 + 0) = *(volatile s64 *)func_00229628(idx, (int)arg1, 0);
+    }
+    else
+    {
+        *(int *)(v0 + 0) = *(int *)arg1;
+    }
+    *(int *)(v0 + 0) += *(int *)(v0 + 8);
+    return v0;
+}
+
+#ifdef NON_MATCHING
+// 0x00229408: 49 of 51 words differ
+struct UnkRange229408 {
+    u32 start;
+    u32 end;
+    int handler;
+};
+
+int func_00229408(u32 arg0, UnkRange229408 *arg1)
+{
+    int best = -1;
+    if (arg1 != 0)
+    {
+        int i = 0;
+        for (UnkRange229408 *p = arg1; p->start != 0xFFFFFFFFU; p++, i++)
+        {
+            if (arg0 >= p->start && arg0 < p->end)
+            {
+                if (best == -1 || (arg1[best].end >= p->end && p->start >= arg1[best].start))
+                {
+                    best = i;
+                }
+            }
+            else if (best >= 0 && arg0 < p->start)
+            {
+                break;
+            }
+        }
+        if (best != -1)
+        {
+            return arg1[best].handler;
+        }
+    }
+    return 0;
+}
+#endif
+
+int func_0022A0C8(UnkFloatInfo22B458 *, UnkFloatInfo22B458 *, UnkFloatInfo22B458 *);
+
+double func_0022A308(double arg0, double arg1)
+{
+    struct DblInfo { int f[8]; };
+    DblInfo a, b, c;
+    double x = arg0;
+    double y = arg1;
+    ((void (*)(double *, DblInfo *))UnpackDouble22A028)(&x, &a);
+    ((void (*)(double *, DblInfo *))UnpackDouble22A028)(&y, &b);
+    return ((double (*)(int *))PackDouble229EF8)(((int *(*)(DblInfo *, DblInfo *, DblInfo *))func_0022A0C8)(&a, &b, &c));
+}
+
+double func_0022A360(double arg0, double arg1)
+{
+    struct DblInfo { int f[8]; };
+    DblInfo a, b, c;
+    double x = arg0;
+    double y = arg1;
+    ((void (*)(double *, DblInfo *))UnpackDouble22A028)(&x, &a);
+    ((void (*)(double *, DblInfo *))UnpackDouble22A028)(&y, &b);
+    b.f[1] ^= 1;
+    return ((double (*)(int *))PackDouble229EF8)(((int *(*)(DblInfo *, DblInfo *, DblInfo *))func_0022A0C8)(&a, &b, &c));
+}
+
+struct DblCmpInfo22A7D8
+{
+    u32 cls;
+    int sign;
+    int exp;
+    int pad;
+    u64 frac;
+};
+
+#ifdef NON_MATCHING
+int func_0022A7D8(DblCmpInfo22A7D8 *a, DblCmpInfo22A7D8 *b)
+{
+    if (a->cls < 2U || b->cls < 2U)
+        return 1;
+    if ((a->cls ^ 4) == 0)
+    {
+        if ((b->cls ^ 4) == 0)
+            return b->sign - a->sign;
+        return (a->sign != 0) ? -1 : 1;
+    }
+    if ((b->cls ^ 4) == 0)
+        return (b->sign != 0) ? 1 : -1;
+    if ((a->cls ^ 2) == 0)
+    {
+        if ((b->cls ^ 2) != 0)
+            return (b->sign != 0) ? 1 : -1;
+        return 0;
+    }
+    if ((b->cls ^ 2) == 0)
+        return (a->sign == 0) ? 1 : -1;
+    if (a->sign != b->sign)
+        return (a->sign != 0) ? -1 : 1;
+    if (a->exp > b->exp)
+        return (a->sign != 0) ? -1 : 1;
+    if (a->exp < b->exp)
+        return (a->sign != 0) ? 1 : -1;
+    if (a->frac > b->frac)
+        return (a->sign != 0) ? -1 : 1;
+    if (a->frac < b->frac)
+        return (a->sign != 0) ? 1 : -1;
+    return 0;
+}
+#endif

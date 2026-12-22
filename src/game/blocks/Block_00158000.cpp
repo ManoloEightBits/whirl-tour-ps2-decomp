@@ -704,3 +704,52 @@ void func_00158330(void *arg0Void, int arg1)
     DrawEnd19A6B0();
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x0015B430: 104/106 diffs — loop induction and modulo check regalloc.
+extern "C" void **ArrayGetElement1BB098__FPvi(int, int);
+
+void func_0015B430(void *arg0)
+{
+    struct Vec3 { f32 x, y, z; };
+    struct Node { int id; Vec3 pos; };
+    u32 best = 0xFFFFFFFF;
+    u32 i = 0;
+    char *arr = (char *)*ArrayGetElement1BB098__FPvi(*(int *)((char *)arg0 + 0x188), *(int *)((char *)arg0 + 0x18C));
+    u16 count = *(u16 *)(arr + 0xC);
+    f32 bestDist = *(f32 *)(*(char **)((char *)arg0 + 0x1D8) + 0x4C);
+    if (best != 0 && count != 0)
+    {
+        do
+        {
+            char *vt = *(char **)((char *)arg0 + 0x9C);
+            typedef Vec3 *(*PosFn)(void *);
+            Node *p = (Node *)(arr + (i * *(u8 *)(arr + 1) * 4) + 0x10);
+            Vec3 *pos = ((PosFn)(*(void **)(vt + 0x2C)))((char *)arg0 + *(s16 *)(vt + 0x28));
+            f32 dx = p->pos.x - pos->x;
+            f32 dy = p->pos.y - pos->y;
+            f32 dz = p->pos.z - pos->z;
+            f32 dist = dx * dx + dy * dy + dz * dz;
+            if (dist <= bestDist)
+            {
+                bestDist = dist;
+                best = i % *(u16 *)(arr + 0xC);
+            }
+            i++;
+        } while ((i % *(u16 *)(arr + 0xC)) != best && (best != 0xFFFFFFFF || i != *(u16 *)(arr + 0xC)));
+    }
+    if (best != 0xFFFFFFFF)
+    {
+        *(u32 *)((char *)arg0 + 0x190) = best;
+        *(int *)((char *)arg0 + 0x134) = (*(int *)((char *)arg0 + 0x134) & ~0x60) | 0x80;
+    }
+    else
+    {
+        char *vt = *(char **)((char *)arg0 + 0x9C);
+        typedef Vec3 *(*PosFn)(void *);
+        Vec3 *pos = ((PosFn)(*(void **)(vt + 0x2C)))((char *)arg0 + *(s16 *)(vt + 0x28));
+        *(Vec3 *)((char *)arg0 + 0x174) = *pos;
+        *(int *)((char *)arg0 + 0x134) = (*(int *)((char *)arg0 + 0x134) & ~0x60) | 0x10;
+    }
+}
+#endif

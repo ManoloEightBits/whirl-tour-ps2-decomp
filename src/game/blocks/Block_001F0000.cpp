@@ -308,7 +308,8 @@ void func_001F0600(UnkObj1F0600 *arg0, int arg1)
 void func_001EB2F0(u8 *, int); // 0x001EB2F0
 void IVP_Object_Slot1_001F3E18(u8 *, int); // 0x001F3E18
 
-int func_001F44F0();                // 0x001F44F0
+extern "C" int func_001F44F0__Fii(); // 0x001F44F0
+#define func_001F44F0 func_001F44F0__Fii
 void func_0020D160(int, int, int);  // 0x0020D160
 void func_0020D328(int, int, int);  // 0x0020D328
 void func_0020DB00(int, int, int);  // 0x0020DB00
@@ -1232,3 +1233,119 @@ void func_001F1CD0(char *arg0, UnkTime1F0650 *arg1)
     }
 }
 #endif
+
+void func_001DA308(void *); // 0x001DA308
+extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(void *, void *);
+
+struct UnkVtbl1F2768
+{
+    char pad00[0x38];
+    s16 mOff38;
+    s16 mPad3A;
+    void (*mFn3C)(void *, int);
+};
+
+struct UnkSub1F2768
+{
+    UnkVtbl1F2768 *mVtbl00;
+    char pad04[0x3A];
+    s16 mCount3E;
+};
+
+struct UnkNode1F2768
+{
+    char pad00[0x10];
+    void *mField10;
+    char pad14[0x10];
+    void *mField24;
+    char pad28[0x44];
+    UnkSub1F2768 *mSub6C;
+};
+
+#ifdef NON_MATCHING
+// 0x001F2768: 10/46 diffs — $s0/$s1/$s2 register assignment and mField10/mField24 hoisting.
+extern "C" void func_001F2768(void *arg0, int arg1)
+{
+    void *a1;
+    while ((a1 = *(void **)((char *)arg0 + 0x28)) != 0)
+    {
+        UnkNode1F2768 *s0 = (UnkNode1F2768 *)((char *)a1 + *(s16 *)((char *)a1 + 0xC));
+        UnkSub1F2768 *s1 = s0->mSub6C;
+        if (arg1 == 0)
+        {
+            void *s2 = *(void **)((char *)s0->mField24 + 0xA0);
+            func_001DA308(*(void **)((char *)s0->mField10 + 0xA0));
+            func_001DA308(s2);
+        }
+        func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(s1, s0);
+        if (s1->mCount3E == 0 && s1 != 0)
+        {
+            UnkVtbl1F2768 *vt = s1->mVtbl00;
+            vt->mFn3C((char *)s1 + vt->mOff38, 3);
+        }
+    }
+}
+#endif
+
+void func_001CF698(void *, void *); // 0x001CF698
+void func_001C8B90(void *, int, int); // 0x001C8B90
+
+struct UnkNode1F3708
+{
+    char pad00[0x10];
+    u64 mBits10;
+    char pad18[0x10];
+    char *mField28;
+    char pad2C[0x18];
+    char *mField44;
+};
+
+struct UnkLink1F3708
+{
+    char pad00[0x8];
+    UnkLink1F3708 *mNext08;
+    char pad0C[0xC];
+    s16 mOff18;
+};
+
+#ifdef NON_MATCHING
+// 0x001F3708: 4/37 diffs — $v0 vs $v1 on mBits10 >> 0x2E.
+void func_001F3708(void *arg0)
+{
+    UnkLink1F3708 *link = *(UnkLink1F3708 **)((char *)arg0 + 0x20);
+    while (link != 0)
+    {
+        UnkLink1F3708 *next = link->mNext08;
+        UnkNode1F3708 *s0 = (UnkNode1F3708 *)((char *)link + link->mOff18);
+        char *p28 = *(char **)(s0->mField28 + 0x9C);
+        char *a1 = *(char **)(s0->mField44 + 0x9C);
+        if (*(int *)(p28 + 0x1C8) != *(int *)(a1 + 0x1C8))
+        {
+            func_001CF698(s0, a1);
+            if (((s0->mBits10 >> 0x2E) & 3) == 0)
+            {
+                func_001C8B90(s0, 0, 2);
+            }
+        }
+        link = next;
+    }
+}
+#endif
+
+struct UnkObj1F3FE8
+{
+    int mField00;
+    char pad04[0x14];
+    void *mVtbl18;
+    int mField1C;
+};
+
+void *func_001F3FE8(UnkObj1F3FE8 *arg0, int arg1)
+{
+    arg0->mVtbl18 = data_002AB5D8;
+    func_001F3DF8((UnkInit1F3DF8 *)arg0, arg1);
+    arg0->mField00 = 1;
+    arg0->mVtbl18 = data_002AB5C0;
+    arg0->mField1C = 0;
+    return arg0;
+}

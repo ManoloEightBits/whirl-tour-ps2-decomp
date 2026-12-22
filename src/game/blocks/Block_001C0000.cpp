@@ -1236,3 +1236,58 @@ int ByteSwap16_1C13D0(int arg0)
     return (x >> 8) | ((x & 0xFF) << 8);
 }
 
+#ifdef NON_MATCHING
+// 0x001C2B30: 18/20 diffs — store order on mField08/mField0C/mField10/mField14.
+void func_001C2B30(UnkObj1C3A00 *arg0, int arg1, int arg2, f32 f0)
+{
+    arg0->mField00 = 1;
+    arg0->mField04 = f0;
+    arg0->mField0C = arg1;
+    arg0->mField10 = arg2;
+    arg0->mField14 = 0x8001DEAD;
+    arg0->mField3030 = 0;
+    arg0->mField08 = arg1;
+    arg0->mField18 = 0;
+    arg0->mField1C = 0;
+    arg0->mField101C = 0;
+    arg0->mField1020 = 0;
+    arg0->mField1024 = 0;
+    arg0->mField1028 = 0;
+    arg0->mField102C = 0;
+    arg0->mField1030 = 0;
+    arg0->mField2030 = 0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001C1510: 6/23 diffs — sw vs mtc1 + swc1 on byte-swapped word store.
+void func_001C1510(u32 *arg0, int arg1)
+{
+    for (int i = 0; i < arg1; i++)
+    {
+        u32 v = arg0[i];
+        arg0[i] = ((v & 0xFF000000U) >> 24) | ((v & 0x00FF0000U) >> 8) | ((v & 0x0000FF00U) << 8) | (v << 24);
+    }
+}
+#endif
+
+extern "C" int strncmp(const char *, const char *, unsigned int);
+
+int func_001C1158(const char *arg0, const char *arg1)
+{
+    if (strlen(arg0) == 0)
+        return 1;
+    return strncmp(arg1, arg0, 0x20) == 0;
+}
+
+#ifdef NON_MATCHING
+// 17/20 diffs: movz & loop induction register
+void func_001C3A48(char *arg0)
+{
+    for (char *p = arg0; *p != 0; p++)
+    {
+        if (data_002AE741[(s8)*p] & 1)
+            *p += 0x20;
+    }
+}
+#endif

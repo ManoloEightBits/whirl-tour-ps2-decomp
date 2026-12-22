@@ -559,3 +559,101 @@ void func_001CAAB8(f32 *arg0, f32 fparg0)
     arg0[0x114 / 4] = sqrtf(2.0f * (e - d) * 9.81f);
 }
 #endif
+
+extern "C" void *__builtin_new(u32);
+void *func_002108B8(void *, void *); // 0x002108B8
+void func_001C82E0(int, void *);     // 0x001C82E0
+
+struct UnkVtbl1CB0C8
+{
+    char pad00[0x28];
+    s16 mOff28;
+    s16 mPad2A;
+    void (*mFn2C)(void *, int);
+};
+
+struct UnkSub1CB0C8
+{
+    int pad00;
+    UnkVtbl1CB0C8 *mVtbl04;
+};
+
+void func_001CB0C8(int arg0, char *arg1)
+{
+    UnkSub1CB0C8 *s = *(UnkSub1CB0C8 **)(arg1 + 0x94);
+    if (s != 0)
+    {
+        UnkVtbl1CB0C8 *vt = s->mVtbl04;
+        vt->mFn2C((char *)s + vt->mOff28, 3);
+    }
+    *(void **)(arg1 + 0x94) = 0;
+    *(void **)(arg1 + 0x94) = func_002108B8(__builtin_new(0x30), arg1);
+    func_001C82E0(arg0, arg1);
+}
+
+#ifdef NON_MATCHING
+// 2/9 diffs: addu $v1/$v0 + lwc1 8($v1) vs 0($v0)
+f32 func_001CA7D8(char *arg0)
+{
+    u32 idx = (u8)(*(u64 *)(arg0 + 0x10) >> 0x36);
+    return *(f32 *)(data_0027B728 + idx * 4 + 8);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001CAE70: 38 of 39 words differ
+struct Bit64_1CAE70 {
+    u64 pad : 50;
+    u64 mode : 4;
+};
+
+void func_001CAE70(char *arg0, char *arg1)
+{
+    ((Bit64_1CAE70 *)(arg1 + 0x10))->mode = 2;
+    char *temp_v0 = *(char **)(arg0 + 0x14);
+    *(int *)(arg1 + 0x78) = 0;
+    *(char **)(arg1 + 0x74) = temp_v0;
+    if (temp_v0 != 0)
+    {
+        *(char **)(temp_v0 + 0x78) = arg1;
+    }
+    *(char **)(arg0 + 0x14) = arg1;
+    char *temp_a0 = arg1 + 0x18;
+    char *temp_v0_2 = *(char **)(*(char **)(temp_a0 + 0x10) + 0x24);
+    *(char **)(temp_a0 + 8) = temp_v0_2;
+    if (temp_v0_2 != 0)
+    {
+        *(char **)(temp_v0_2 + 0xC) = temp_a0;
+    }
+    char *temp_a1 = arg1 + 0x34;
+    *(int *)(temp_a0 + 0xC) = 0;
+    *(char **)(*(char **)(temp_a0 + 0x10) + 0x24) = temp_a0;
+    char *temp_v0_3 = *(char **)(*(char **)(temp_a1 + 0x10) + 0x24);
+    *(char **)(temp_a1 + 8) = temp_v0_3;
+    if (temp_v0_3 != 0)
+    {
+        *(char **)(temp_v0_3 + 0xC) = temp_a1;
+    }
+    *(int *)(temp_a1 + 0xC) = 0;
+    *(char **)(*(char **)(temp_a1 + 0x10) + 0x24) = temp_a1;
+}
+#endif
+
+extern "C" void func_001D5D50__FPci(int, void *);
+
+#ifdef NON_MATCHING
+void func_001CB4E0(void *arg0)
+{
+    u64 v = *(u64 *)((char *)arg0 + 0x10);
+    if ((v >> 0x2A) & 3)
+    {
+        *(u64 *)((char *)arg0 + 0x10) = v & ~(((u64)3 << 0x2A) | 0x30000ULL);
+        int a = *(int *)(*(char **)((char *)arg0 + 0x28) + 0x1C);
+        if (a != 0)
+            func_001D5D50__FPci(a, arg0);
+        int b = *(int *)(*(char **)((char *)arg0 + 0x44) + 0x1C);
+        if (b != 0)
+            func_001D5D50__FPci(b, arg0);
+    }
+}
+#endif

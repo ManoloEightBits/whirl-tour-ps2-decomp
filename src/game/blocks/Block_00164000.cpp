@@ -846,3 +846,16 @@ void func_00165D70(UnkObj165D70 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
     arg0->mArr20[arg0->mCount1C].mF18 = fparg4;
     arg0->mCount1C++;
 }
+
+#ifdef NON_MATCHING
+void func_00164F28(char *arg0)
+{
+    f32 d0 = *(f32 *)(arg0 + 0xD0);
+    f32 d4 = *(f32 *)(arg0 + 0xD4);
+    f32 r = sqrtf((d0 * d0 + d4 * d4) * 0.25f);
+    *(f32 *)(arg0 + 4) = *(f32 *)(arg0 + 0xB0);
+    *(f32 *)(arg0 + 8) = *(f32 *)(arg0 + 0xB4);
+    *(f32 *)(arg0 + 0xC) = *(f32 *)(arg0 + 0xB8);
+    *(f32 *)(arg0 + 0x10) = r;
+}
+#endif

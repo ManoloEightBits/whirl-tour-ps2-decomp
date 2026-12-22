@@ -1288,3 +1288,92 @@ void func_00150AE0(UnkObj151978 *arg0)
     arg0->mCycles18 = GetCpuCount() - arg0->mCycles18;
 }
 #endif
+
+extern "C" char *strcpy(char *, const char *);
+extern "C" int sprintf(char *, const char *, ...);
+
+#ifdef NON_MATCHING
+// 53/105 diffs: base pointer & switch register allocation
+void func_00153668(int arg0, char *arg1, char *arg2)
+{
+    int mode = *(int *)((char *)gGameCtx262250 + 0x18);
+    char *base;
+    if (mode == 0)
+    {
+        base = *(char **)((char *)gGameCtx262250 + 0x5AC) + *(int *)((char *)gGameCtx262250 + 0x14) * 0x46C;
+    }
+    else if (mode == 2)
+    {
+        base = *(char **)((char *)gGameCtx262250 + 0x5AC) + *(int *)((char *)gGameCtx262250 + 0x14) * 0x46C + 0x3B4;
+    }
+    else
+    {
+        base = *(char **)((char *)gGameCtx262250 + 0x5AC) + *(int *)((char *)gGameCtx262250 + 0x14) * 0x46C + 0x288;
+    }
+    f32 *entry = (f32 *)(base + arg0 * 0x14 + 4);
+    strcpy(arg1, (const char *)(entry + 1));
+    int is_time = 0;
+    if (*(int *)((char *)gGameCtx262250 + 0x18) == 2)
+    {
+        switch (*(u32 *)((char *)gGameCtx262250 + 0x14))
+        {
+        case 0:
+        case 2:
+            is_time = 0;
+            break;
+        case 1:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            is_time = 1;
+            break;
+        }
+    }
+    if (is_time || *(int *)((char *)gGameCtx262250 + 0x18) == 1)
+    {
+        int cs = FloatToInt(*entry * 100.0f);
+        sprintf(arg2, "%2d'%02d''%02d", cs / 6000, (cs / 100) % 60, cs % 100);
+    }
+    else
+    {
+        sprintf(arg2, "%d", *(int *)entry);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+void func_00151A98(int arg0)
+{
+    char *ctx = (char *)data_0025E73C;
+    char *p;
+    if (arg0 & 0x8000)
+        p = *(char **)(ctx + 0xC4);
+    else if (arg0 & 0x10)
+        p = *(char **)(ctx + 0xA4);
+    else if (arg0 & 8)
+        p = *(char **)(ctx + 0xA8);
+    else if (arg0 & 1)
+        p = *(char **)(ctx + 0xB0);
+    else if (arg0 & 2)
+        p = *(char **)(ctx + 0xB4);
+    else if (arg0 & 0x20)
+        p = *(char **)(ctx + 0x94);
+    else if (arg0 & 0x80)
+        p = *(char **)(ctx + 0xB8);
+    else if (arg0 & 0x100)
+        p = *(char **)(ctx + 0x98);
+    else if (arg0 & 0x200)
+        p = *(char **)(ctx + 0xAC);
+    else if (arg0 & 0x400)
+        p = *(char **)(ctx + 0x9C);
+    else
+        p = *(char **)(ctx + 0xA0);
+
+    u16 idx = *(u16 *)(p + 6);
+    int val = *(int *)(p + 8) + idx * 0x50;
+    ((int *)*(void **)(p + 0xC))[idx] = val;
+    *(u16 *)(p + 6) = *(u16 *)(p + 6) + 1;
+}
+#endif

@@ -457,3 +457,140 @@ void func_001EF2F8(char *arg0, char *arg1, void *arg2)
     }
 }
 #endif
+
+void func_001EF2F8(char *arg0, char *arg1, void *arg2)
+{
+    for (int i = *(u16 *)(arg1 + 2) - 1; i >= 0; i--)
+    {
+        void *s1 = (*(void ***)(arg1 + 4))[i];
+        if (arg2 != s1)
+        {
+            func_001F1220(s1);
+            char *s0 = *(char **)((char *)s1 + 0x40);
+            func_001ED8F0(s1, s0);
+            if (((*(u64 *)(s0 + 0x50) >> 0x28) & 3) == 1)
+            {
+                func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(*(int *)(arg0 + 0x20), s1);
+            }
+        }
+    }
+}
+
+extern char data_0027B728[];
+extern char data_002AB418[];
+extern "C" void printf(const char *, ...);
+
+#ifdef NON_MATCHING
+// 48/56 diffs: sb & 64-bit bitfield dsll/dsra32
+void func_001EDF78(char *arg0)
+{
+    char *s0 = *(char **)(*(char **)(arg0 + 0x20) + 0x20);
+    while (s0 != 0)
+    {
+        func_001F1220(s0);
+        func_001EE7B0(s0);
+        char *v0 = *(char **)(s0 + 0x40);
+        *(int *)(v0 + 0x54) = 0;
+        if (*(f32 *)(v0 + 0x5C) < *(f32 *)(data_0027B728 + 0x108))
+        {
+            char *a2 = *(char **)(*(char **)(s0 + 0x10) + 0x9C);
+            char *a3 = *(char **)(*(char **)(s0 + 0x24) + 0x9C);
+            u8 a1 = *(u8 *)(a2 + 0x71);
+            if (((((*(s64 *)a2 << 0x1E) >> 0x20) & 3) | a1) & ((((*(s64 *)a3 << 0x1E) >> 0x20) & 3) | *(u8 *)(a3 + 0x71)))
+            {
+            }
+            else if (*(int *)(a2 + 0x1C4) != 0 && *(int *)(a3 + 0x1C4) != 0)
+            {
+                printf(data_002AB418, a1, a2, a3);
+            }
+        }
+        s0 = *(char **)s0;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001EDD00: 135 of 150 words differ
+int func_001EE070(void *);
+void func_001EE940(void *);
+
+void func_001EDD00(char *arg0, char *arg1, int arg2, char *arg3, char *arg4)
+{
+    struct Bit64 { s64 flags : 2; };
+    Bit64 *temp_a1 = *(Bit64 **)(*(char **)(arg4 + 0x10) + 0x9C);
+    Bit64 *temp_s1 = *(Bit64 **)(*(char **)(arg4 + 0x24) + 0x9C);
+    *(int *)(arg0 + 0x20) = arg2;
+    *(int *)(arg0 + 4) = 0;
+    *(int *)arg0 = *(int *)(*(char **)(arg3 + 0x30) + 0xC);
+    if (temp_a1 != 0 && !temp_a1->flags)
+    {
+        func_001EF458((UnkObj1EF458 *)arg0, (UnkArg1EF458 *)temp_a1, (UnkElem1EF458 *)arg3);
+    }
+    Bit64 *temp_s2 = *(Bit64 **)(arg3 + 0x30);
+    char *temp_s0 = arg0 + 0x10;
+    if (!temp_s2->flags)
+    {
+        if (*(u16 *)(temp_s0 + 2) >= *(u16 *)(arg0 + 0x10))
+        {
+            func_0020D0B0(temp_s0);
+        }
+        ((Bit64 **)*(int *)(temp_s0 + 4))[*(u16 *)(temp_s0 + 2)] = temp_s2;
+        *(u16 *)(temp_s0 + 2) = *(u16 *)(temp_s0 + 2) + 1;
+    }
+    if (temp_s1 != 0 && !temp_s1->flags)
+    {
+        func_001EF458((UnkObj1EF458 *)arg0, (UnkArg1EF458 *)temp_s1, (UnkElem1EF458 *)arg3);
+    }
+    Bit64 *temp_s1_2 = *(Bit64 **)(arg3 + 0x34);
+    if (!temp_s1_2->flags)
+    {
+        char *temp_s0_2 = arg0 + 0x10;
+        if (*(u16 *)(temp_s0_2 + 2) >= *(u16 *)(arg0 + 0x10))
+        {
+            func_0020D0B0(temp_s0_2);
+        }
+        ((Bit64 **)*(int *)(temp_s0_2 + 4))[*(u16 *)(temp_s0_2 + 2)] = temp_s1_2;
+        *(u16 *)(temp_s0_2 + 2) = *(u16 *)(temp_s0_2 + 2) + 1;
+    }
+    func_001EF3C0((UnkObj1EF3C0 *)arg0, (int)arg3);
+    int var_s2 = *(u16 *)(arg3 + 2) - 1;
+    int var_s0 = 0;
+    if (var_s2 >= 0)
+    {
+        do
+        {
+            char *temp_s1_3 = ((char **)*(int *)(arg3 + 4))[var_s2];
+            if (arg4 != temp_s1_3)
+            {
+                func_001F1220(temp_s1_3);
+                char *temp_s0_3 = *(char **)(temp_s1_3 + 0x40);
+                func_001ED8F0(temp_s1_3, temp_s0_3);
+                if (((*(u64 *)(temp_s0_3 + 0x50) >> 0x28) & 3) == 1)
+                {
+                    func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(*(int *)(arg0 + 0x20), temp_s1_3);
+                }
+            }
+            var_s2--;
+        } while (var_s2 >= 0);
+        var_s0 = 0;
+    }
+    while (func_001EE070(arg0) == 1)
+    {
+        var_s0++;
+        int temp_v0 = *(int *)(arg0 + 4) + 1;
+        *(int *)(arg0 + 4) = temp_v0;
+        if (temp_v0 >= 0x1389)
+        {
+            if (arg1 != 0)
+            {
+                char *vtbl = *(char **)(arg1 + 4);
+                ((void (*)(char *, int))*(void **)(vtbl + 0x2C))(arg1 + *(s16 *)(vtbl + 0x28), 3);
+            }
+            break;
+        }
+    }
+    char *temp_v1 = *(char **)arg0 + 0x34;
+    *(int *)(temp_v1 + 0x1C) = *(int *)(temp_v1 + 0x1C) + 1 + var_s0;
+    func_001EE940(arg0);
+}
+#endif
