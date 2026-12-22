@@ -79,7 +79,7 @@ public:
     void Action17F500();                         // 0x00123458
     void *GetPtr40();                            // 0x00123478
     void *GetPtr58();                            // 0x00123480
-    int func_00123488(int id, f32 value);        // 0x00123488
+    int func_00123488(Vec3f *newPos, f32 heading);      // 0x00123488
     void AddKey();                               // 0x00123548
     int GetKeys();                               // 0x00123558
     void AddSpeedBoost(f32 amount, f32 dur);     // 0x00123560

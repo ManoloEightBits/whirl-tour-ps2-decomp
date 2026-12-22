@@ -12,7 +12,7 @@ void func_0017F500(Scooter *);            // 0x0017F500
 void func_00174198(Scooter *, void *);    // 0x00174198
 void func_0011F8F8(void *obj, Vec3f *out);           // 0x0011F8F8
 int SelectNode11F650(void *obj);                        // 0x0011F650
-int func_00175970(Scooter *s, int id, f32 value);    // 0x00175970
+int func_00175970(Scooter *s, Vec3f *pos, f32 heading);  // 0x00175970
 void func_0011EE30(void *obj, void *p);              // 0x0011EE30
 void func_0017E2A0(Scooter *s, f32 val);             // 0x0017E2A0
 void func_00172060(Scooter *s);                      // 0x00172060
@@ -441,7 +441,7 @@ void *Player::GetPtr58()
     return mBlock58;
 }
 
-int Player::func_00123488(int id, f32 value)
+int Player::func_00123488(Vec3f *newPos, f32 heading)
 {
     if (mField28 != NULL)
     {
@@ -457,7 +457,7 @@ int Player::func_00123488(int id, f32 value)
         d.y = dy;
         d.z = dz;
     }
-    if (!func_00175970(mScooter, id, value))
+    if (!func_00175970(mScooter, newPos, heading))
         return 0;
     if (mField28 == NULL)
         return 0;

@@ -1,5 +1,6 @@
 #include "common/ftoi.h"
 #include "common/libc.h"
+#include "common/vu0.h"
 
 #include "game/Scooter.h"
 
@@ -883,7 +884,7 @@ void func_00173950(Scooter *arg0, int arg1)
 void GetObjectTransformNow1F3F30(int, void *, void *);
 extern "C" float sqrtf(float);
 
-void func_00174348(Scooter *arg0)
+void func_00174348(Scooter *arg0, f32) // the callers pass the time step; the body does not read it
 {
     Vec3f sp0;
     char sp10[0x10];
@@ -918,6 +919,8 @@ extern "C" f32 func_001B1850__Fv(f32);
 f32 FastAtan2_1B1048(f32, f32);
 
 #ifdef NON_MATCHING
+// 0x00174448: the order of the loads of the cross product and of the projection differs. Tried: every order of the three
+// components, locals for them and for the up vector, do { } while (0), two permuter runs (best 18 of 121).
 f32 func_00174448(Scooter *arg0, Vec3f *arg1)
 {
     Vec3f sp0;
@@ -931,15 +934,15 @@ f32 func_00174448(Scooter *arg0, Vec3f *arg1)
     sp10.x = -d4->z;
     Vec3Normalize1B50D8(&sp10);
 
-    sp0.x = sp10.y * d4->z - sp10.z * d4->y;
-    sp0.z = sp10.x * d4->y - sp10.y * d4->x;
-    sp0.y = sp10.z * d4->x - sp10.x * d4->z;
+    sp0.x = sp10.y * d4->z - d4->y * sp10.z;
+    sp0.y = sp10.z * d4->x - d4->z * sp10.x;
+    sp0.z = sp10.x * d4->y - d4->x * sp10.y;
     Vec3Normalize1B50D8(&sp0);
 
     f32 dot = arg1->x * d4->x + arg1->y * d4->y + arg1->z * d4->z;
-    sp20.z = arg1->z - dot * d4->z;
     sp20.x = arg1->x - dot * d4->x;
     sp20.y = arg1->y - dot * d4->y;
+    sp20.z = arg1->z - dot * d4->z;
     Vec3Normalize1B50D8(&sp20);
 
     f32 c = sp20.x * sp0.x + sp20.y * sp0.y + sp20.z * sp0.z;
@@ -965,7 +968,6 @@ void SetField54__9AnimModelf(void *, f32);
 void Method186040__12UnkObj186040(void *);
 }
 
-#ifdef NON_MATCHING
 void func_00177050(char *arg0, char *arg1)
 {
     Action1B88F0__9AnimModel(*(void **)(arg1 + 0x1A0));
@@ -980,19 +982,12 @@ void func_00177050(char *arg0, char *arg1)
     QueueAnimById11A3E0(*(void **)(arg1 + 0x1A0), 0x11101);
     if (*(int *)(arg1 + 0x518) != 0)
     {
-        f32 target = *(f32 *)(arg1 + 0x98);
-        f32 f510 = *(f32 *)(arg1 + 0x510);
         int dir = 0;
-        if (fabsf(target - f510) >= 2.6179938f)
+        while (fabsf(*(f32 *)(arg1 + 0x98) - *(f32 *)(arg1 + 0x510)) >= 2.6179938f)
         {
-            do
-            {
-                do { dir = (f510 < target) ? 1 : -1; } while (0);
-                *(int *)(*(char **)(arg1 + 0x500) + 0x298) += 1;
-                f32 cur = *(f32 *)(arg1 + 0x510);
-                f510 = cur + (((target - cur) >= 0.0f) ? 3.1415927f : -3.1415927f);
-                *(f32 *)(arg1 + 0x510) = f510;
-            } while (fabsf(target - f510) >= 2.6179938f);
+            dir = (*(f32 *)(arg1 + 0x510) < *(f32 *)(arg1 + 0x98)) ? 1 : -1;
+            *(int *)(*(char **)(arg1 + 0x500) + 0x298) += 1;
+            *(f32 *)(arg1 + 0x510) += (*(f32 *)(arg1 + 0x98) - *(f32 *)(arg1 + 0x510) >= 0.0f) ? 3.1415927f : -3.1415927f;
         }
         if (dir != 0)
         {
@@ -1003,7 +998,6 @@ void func_00177050(char *arg0, char *arg1)
         }
     }
 }
-#endif
 
 extern "C" {
 void Mat4x4RotX1B40A0__FP7Mat4x4ff(Mat4x4f *, f32);
@@ -1012,11 +1006,12 @@ void func_001B3F80__FP14Mat4x4f_1B3490f(void *, f32);
 void MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(Mat4x4f *, Vec3f *, Vec3f *);
 void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(u8 *, Vec4f *, int);
 f32 fmodf(f32, f32);
-void func_00184858(void *, void *, void *);
 void func_001733A0(void *, int);
 }
+void func_00184858(void *, void *, void *); // 0x00184858
 
-#ifdef NON_MATCHING
+// 0x00174630: eases the drawn up vector (+0x120) towards the real one (+0xD4), leans it in states 5 and 7, and builds the
+// matrix at +0x130 from it, the heading and the position
 void func_00174630(char *arg0, f32 fparg0)
 {
     Vec4f sp0;
@@ -1026,20 +1021,22 @@ void func_00174630(char *arg0, f32 fparg0)
     Mat4x4f sp40;
     Mat4x4f sp80;
 
+    do {
     f32 t = fparg0 * 7.5f;
     *(f32 *)(arg0 + 0x120) += t * (*(f32 *)(arg0 + 0xD4) - *(f32 *)(arg0 + 0x120));
     *(f32 *)(arg0 + 0x124) += t * (*(f32 *)(arg0 + 0xD8) - *(f32 *)(arg0 + 0x124));
     *(f32 *)(arg0 + 0x128) += t * (*(f32 *)(arg0 + 0xDC) - *(f32 *)(arg0 + 0x128));
+    } while (0);
     do { Vec3Normalize1B50D8((Vec3f *)(arg0 + 0x120)); } while (0);
     int mode = **(int **)(arg0 + 0x208);
     if (mode == 7 || mode == 11)
         Mat4x4RotX1B40A0__FP7Mat4x4ff(&sp40, 0.0f);
     else
         Mat4x4Identity1B38D0__FPv(&sp40);
-    f32 tilt = 0.0f;
     f32 yaw = *(f32 *)(arg0 + 0x98);
+    f32 tilt = 0.0f;
     int mode2 = **(int **)(arg0 + 0x208);
-    if (mode2 == 5)
+    if (mode2 == 7 || mode2 == 5)
     {
         f32 scale = 1.0f;
         char *p1c0 = *(char **)(arg0 + 0x1C0);
@@ -1047,9 +1044,8 @@ void func_00174630(char *arg0, f32 fparg0)
             scale = *(f32 *)(p1c0 + 0x158);
         if (*(f32 *)(arg0 + 0x63C) > tilt)
             scale *= *(f32 *)(arg0 + 0x64C);
-        f32 a0 = *(f32 *)(arg0 + 0xA0);
-        tilt = a0 + (((*(f32 *)(arg0 + 0x9C) * (*(f32 *)(arg0 + 0x90) / (*(f32 *)(arg0 + 0xC8) * scale * *(f32 *)(p1c0 + 0x7C))) * -0.43633235f) - a0) * fparg0 * 10.0f);
-        *(f32 *)(arg0 + 0xA0) = tilt;
+        *(f32 *)(arg0 + 0xA0) += (*(f32 *)(arg0 + 0x9C) * (*(f32 *)(arg0 + 0x90) / (*(f32 *)(arg0 + 0xC8) * scale * *(f32 *)(p1c0 + 0x7C))) * -0.43633235f - *(f32 *)(arg0 + 0xA0)) * fparg0 * 10.0f;
+        tilt = *(f32 *)(arg0 + 0xA0);
     }
     else if (mode2 == 10)
     {
@@ -1061,100 +1057,141 @@ void func_00174630(char *arg0, f32 fparg0)
     Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)&sp40, (Vec4f *)&sp20, (int)&sp30);
     Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)&sp80, (Vec4f *)&sp30, (int)&sp20);
     Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)mE0, (Vec4f *)&sp20, (int)&sp10);
+    do {
     sp0.x = sp10.x;
     sp0.y = sp10.y;
     sp0.z = sp10.z;
-    sp0.w = fmodf(yaw, 6.2831855f);
+    } while (0);
+    do { sp0.w = fmodf(yaw, 6.2831855f); } while (0);
     func_00184858(arg0 + 0x130, &sp0, arg0 + 0x78);
+}
+
+
+// The first trick of a list of 0x4E (one per trick sequence, negative: none) that can be done now and whose
+// sequence the player has just entered; *step gets the last step of the sequence
+static inline int CanDoGroundTrick(Scooter *s)
+{
+    int ok = 0;
+    if ((s->mFlags18 & 4) || s->mGround68 != 0)
+        ok = 1;
+    return ok;
+}
+
+static inline int FindEnteredTrick(Scooter *s, s8 *list, int *step)
+{
+    int found = -1;
+    for (int i = 0; i < 0x4E; i++)
+    {
+        if (list[i] < 0)
+            continue;
+        if (func_001259C8(list[i]) != 0 && !CanDoGroundTrick(s))
+            continue;
+        if (func_001850D0(s->mField20C, GetTrickSeq1258F8(i)) != 0)
+        {
+            found = list[i];
+            if (step != 0)
+                *step = GetTrickSequenceLastStep125910(i);
+            break;
+        }
+    }
+    return found;
 }
 
 int func_001756B8(char *arg0)
 {
     int ret = 0;
+    Scooter *s = (Scooter *)arg0;
     if (*(int *)(arg0 + 0x1AC) & 0x100000)
     {
-        char *p52c = *(char **)(arg0 + 0x52C);
-        if (p52c != 0)
+        char *p = *(char **)(arg0 + 0x52C);
+        int kind;
+        if (p != 0 && (kind = *(u16 *)(p + 0xBC), kind != 5) && kind != 7 && kind != 8)
         {
-            u16 bc = *(u16 *)(p52c + 0xBC);
-            if (bc != 5 && bc != 7 && bc != 8)
+            if ((s->mState208->mState00 == 5 || s->mState208->mState00 == 7 || s->mState208->mState00 == 3) && ((*(u16 *)(p + 0xBC) == 1 && s->mState208->mState00 == 3) || *(u16 *)(p + 0xBC) == 2)
+                && fabsf(*(f32 *)(arg0 + 0x534)) < s->mParams1C0->mApproachAngle140 && *(f32 *)(arg0 + 0x538) < 0.0f
+                && *(f32 *)(arg0 + 0x540) > 0.0f)
             {
-                int mode = **(int **)(arg0 + 0x208);
-                if ((mode == 5 || mode == 7 || mode == 3) && ((bc == 1 && **(int **)(arg0 + 0x208) == 3) || bc == 2) && fabsf(*(f32 *)(arg0 + 0x534)) < *(f32 *)(*(char **)(arg0 + 0x1C0) + 0x140) && *(f32 *)(arg0 + 0x538) < 0.0f)
+                int trick = FindEnteredTrick(s, (s8 *)(arg0 + 0x45E), (int *)(arg0 + 0x4FC));
+                if (trick >= 0)
                 {
-                    s8 found = -1;
-                    if (*(f32 *)(arg0 + 0x540) > 0.0f)
-                    {
-                        s8 *p = (s8 *)(arg0 + 0x45E);
-                        int *p4fc = (int *)(arg0 + 0x4FC);
-                        for (int i = 0; i < 0x4E; i++, p++)
-                        {
-                            if (*p >= 0)
-                            {
-                                if (func_001259C8(*p) != 0)
-                                {
-                                    int ok = 0;
-                                    if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
-                                        do { ok = 1; } while (0);
-                                    if (!ok)
-                                        continue;
-                                }
-                                if (func_001850D0(*(void **)(arg0 + 0x20C), GetTrickSeq1258F8(i)) != 0)
-                                {
-                                    do { found = *p; } while (0);
-                                    if (p4fc != 0)
-                                        *p4fc = GetTrickSequenceLastStep125910(i);
-                                    break;
-                                }
-                            }
-                        }
-                        if (found >= 0)
-                        {
-                            func_001733A0(arg0, found);
-                            ret = 1;
-                            *(int *)(arg0 + 0x210) = found;
-                        }
-                    }
+                    func_001733A0(arg0, trick);
+                    ret = 1;
+                    s->mField210 = trick;
                 }
-                if (ret == 0 && *(f32 *)(arg0 + 0x5A8) > 0.25f)
+            }
+            if (ret == 0 && *(f32 *)(arg0 + 0x5A8) > 0.25f && (s->mState208->mState00 != 3 || *(f32 *)(arg0 + 0x88) >= 0.0f))
+            {
+                int trick = FindEnteredTrick(s, (s8 *)(arg0 + 0x410), 0);
+                if (trick >= 0)
                 {
-                    if (**(int **)(arg0 + 0x208) != 3 || *(f32 *)(arg0 + 0x88) >= 0.0f)
-                    {
-                        s8 found2 = -1;
-                        s8 *p = (s8 *)(arg0 + 0x410);
-                        for (int i = 0; i < 0x4E; i++, p++)
-                        {
-                            if (*p >= 0)
-                            {
-                                if (func_001259C8(*p) != 0)
-                                {
-                                    int ok = 0;
-                                    if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
-                                        ok = 1;
-                                    if (!ok)
-                                        continue;
-                                }
-                                if (func_001850D0(*(void **)(arg0 + 0x20C), GetTrickSeq1258F8(i)) != 0)
-                                {
-                                    found2 = *p;
-                                    break;
-                                }
-                            }
-                        }
-                        if (found2 >= 0)
-                        {
-                            func_001733A0(arg0, found2);
-                            ret = 1;
-                            *(int *)(arg0 + 0x210) = found2;
-                        }
-                    }
+                    func_001733A0(arg0, trick);
+                    ret = 1;
+                    s->mField210 = trick;
                 }
             }
         }
     }
     return ret;
 }
-#endif
+
+extern "C" void func_001F45C0__FiP5Vec4fP5Vec3fi(int, void *, void *, int);
+extern "C" void func_00185578__Fi(void *);
+void func_00174630(char *, f32); // 0x00174630
+
+// 0x00175970: puts the scooter at a position with a heading: clears its speeds, sets both up vectors to +Y,
+// and restarts its state, queued animations and combo
+int func_00175970(Scooter *arg0, Vec3f *arg1, f32 fparg0)
+{
+    Vec3f vel;
+    VuVec rot;
+    VuVec pos;
+
+    char *core = *(char **)((char *)arg0->mField1D0 + 0x9C);
+    *(f32 *)(core + 0xB0) = 0.0f;
+    *(f32 *)(core + 0xB4) = 0.0f;
+    *(f32 *)(core + 0xB8) = 0.0f;
+    *(f32 *)(core + 0x90) = 0.0f;
+    *(f32 *)(core + 0x94) = 0.0f;
+    *(f32 *)(core + 0x98) = 0.0f;
+    vel.x = 0.0f;
+    vel.y = 0.0f;
+    vel.z = 0.0f;
+    char *ctrl = (char *)arg0->mField1CC;
+    *(int *)(ctrl + 4) |= 7;
+    Vec3f *dst = (Vec3f *)(ctrl + 8);
+    dst->x = vel.x;
+    dst->y = vel.y;
+    dst->z = vel.z;
+    VuSetZero(&rot);
+    do {
+        pos.x = arg1->x;
+        pos.y = arg1->y;
+        pos.z = arg1->z;
+    } while (0);
+    func_001F45C0__FiP5Vec4fP5Vec3fi(arg0->mField1D0, &rot, &pos, 0);
+    Vec3f *up = (Vec3f *)((char *)arg0 + 0xD4);
+    Vec3f *up2 = (Vec3f *)((char *)arg0 + 0x120);
+    arg0->mField98 = fparg0;
+    up->x = 0.0f;
+    up->y = 1.0f;
+    up->z = 0.0f;
+    up2->x = 0.0f;
+    up2->y = 1.0f;
+    up2->z = 0.0f;
+    func_00174348(arg0, 0.0f);
+    func_00174630((char *)arg0, 0.0f);
+    if (!(arg0->mState208->mFlags04 & 0x10000))
+    {
+        arg0->mState208->mFlags04 &= 0xFFFF;
+        do { arg0->mState208->mFlags04 |= 0x10000000; } while (0);
+    }
+    func_00185578__Fi(arg0->mField20C);
+    *(int *)((char *)arg0 + 0x218) = -1;
+    *(int *)((char *)arg0 + 0x220) = -1;
+    func_0011A590(arg0->mField1A0);
+    func_00173950(arg0, 0);
+    return 1;
+}
 
 void func_00126708(void *, int); // 0x00126708
 
@@ -1178,8 +1215,7 @@ struct UnkArg174198
     int mFlags24;            // 0x24
 };
 
-#ifdef NON_MATCHING
-// 0x00174198: 85/103 diffs — switch match variable and ok2/ok3 movn scheduling.
+// 0x00174198: adds the trick of arg1 to the combo when its kind fits the scooter state and the order of mField18 is right
 void func_00174198(Scooter *arg0, void *arg1Void)
 {
     UnkArg174198 *arg1 = (UnkArg174198 *)arg1Void;
@@ -1187,14 +1223,10 @@ void func_00174198(Scooter *arg0, void *arg1Void)
     switch (arg1->mSub1C->mKind04)
     {
     case 0:
-        if (arg0->mState208->mState00 == 1 || arg0->mState208->mState00 == 3)
-            match = 1;
-        break;
-    case 4:
-        match = 1;
+        if (arg0->mState208->mState00 == 1 || arg0->mState208->mState00 == 3) match = 1;
         break;
     case 1:
-        do { match = (arg0->mState208->mState00 == 0xA); } while (0);
+        match = (arg0->mState208->mState00 == 10);
         break;
     case 2:
         match = (arg0->mState208->mState00 == 7);
@@ -1202,61 +1234,41 @@ void func_00174198(Scooter *arg0, void *arg1Void)
     case 3:
         match = (arg0->mState208->mState00 == 9);
         break;
+    case 4:
+        match = 1;
+        break;
     }
     UnkSub174198_1C *sub = arg1->mSub1C;
     int flags = sub->mFlags08;
     int ok = 1;
     if (flags & 1)
     {
-        ok = (arg1->mFlags24 & 1) ? 0 : 1;
+        if (arg1->mFlags24 & 1) ok = 0;
     }
-    if (match != 0 && ok != 0)
+    if (match && ok)
     {
-        int f18 = arg1->mField18;
-        int f638 = *(int *)&arg0->mField638;
-        if ((f18 >> 1) != (f638 >> 1))
+        int last = *(int *)&arg0->mField638;
+        if ((arg1->mField18 >> 1) == (last >> 1) && arg1->mField18 != last)
         {
-            *(int *)&arg0->mField638 = f18;
-            return;
-        }
-        if (f18 == f638)
-        {
-            *(int *)&arg0->mField638 = f18;
-            return;
-        }
-        int ok2 = 1;
-        if (sub->mField110 >= 0)
-        {
-            ok2 = (*(int *)((char *)arg0 + 0x214) == sub->mField110) ? 1 : 0;
-        }
-        int ok3 = 1;
-        if (flags & 4)
-        {
-            ok3 = (f18 >= f638) ? 1 : 0;
-        }
-        if (ok2 == 0 || ok3 == 0)
-        {
-            *(int *)&arg0->mField638 = f18;
-        }
-        else
-        {
+            int ok2 = 1;
+            if (sub->mField110 >= 0) { if (*(int *)((char *)arg0 + 0x214) != sub->mField110) ok2 = 0; }
+            int ok3 = 1;
+            if (flags & 4) { if (arg1->mField18 < last) ok3 = 0; }
+            if (ok2 && ok3)
+            {
             arg1->mFlags24 |= 1;
             if (sub->mField0C > 0)
-            {
                 AddComboTrick185F50(arg0->mCombo500, (UnkScooterArgC *)sub);
-            }
             if (arg1->mSub1C->mObj114 != 0)
-            {
                 func_00126708(arg1->mSub1C->mObj114, 0);
-            }
             if (arg1->mSub1C->mFlags08 & 2)
-            {
                 arg0->mState208->mFlags04 |= 0x40000;
+                return;
             }
         }
+        *(int *)&arg0->mField638 = arg1->mField18;
     }
 }
-#endif
 
 int GetHealthBonus1257B8(); // 0x001257B8
 
@@ -1362,7 +1374,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
         var_s1 = (Vec3f *)((char *)arg0 + 0x84);
         arg0->mFlags18 &= ~0x40;
     }
-    func_00174348(arg0);
+    func_00174348(arg0, fparg0);
     sp44 = (f32 *)arg0->GetPtr130();
     func_0018FA38(arg0->mState208, fparg0);
     func_00174630((char *)arg0, fparg0);

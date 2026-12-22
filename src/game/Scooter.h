@@ -256,7 +256,12 @@ public:
     UnkScooterState *mState208; // 0x208
     void *mField20C;           // 0x20C: Action1850D0 hands it a trick sequence
     int mField210;             // 0x210: GetStatFactor passes it to func_00125968 (3 or 4 gives 1.0)
-    char field_0x214[0x68];
+    int mField214;             // 0x214
+    char field_0x218[0x0C];
+    int mNumQueued224;         // 0x224: tricks waiting in mQueued228 (func_00173E60 adds and takes them)
+    int mQueued228[10];        // 0x228
+    int mQueuedSteps250[10];   // 0x250: the last step of the sequence of each one
+    char field_0x278[4];
     int mField27C;             // 0x27C
     int mField280;             // 0x280
     int mCounts284[0x18];              // 0x284
@@ -273,7 +278,8 @@ public:
     void *mField368;           // 0x368
     int mField36C;             // 0x36C: set to 1 by TakeDamage
     struct SoundEffect *mField370; // 0x370
-    char field_0x374[0x18C];
+    char field_0x374[0x188];
+    int mField4FC;             // 0x4FC: last step of the sequence of the current trick (FindEnteredTrick)
     TrickCombo *mCombo500;     // 0x500: the combo being made
     int mField504;             // 0x504
     int mField508;             // 0x508

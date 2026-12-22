@@ -51,6 +51,8 @@ the label, so the branch to `$L6` skips it; ps2eeas puts it after the label. `mt
 too, but only when the instruction after the label reads the register or its partner (a `nop` before every label
 that follows an `mtc1` breaks 11 matched functions). It moved `func_0019A2E8` and `FEScreen::VirtSlot2` out of
 `NON_MATCHING`. Symptom: a `bc1f`/`bc1t` whose target is one word short of the game's.
+The label of a loop comes after a `.p2align 3`: the retail assembler aligns first and then puts the `nop`, so the label ends at `...4` or `...C`
+(`0x00177134`). Until 2026-12-22 the alignment made `mtc1_pair_nops()` forget the `mtc1`; the fix moved `func_00177050` out of `NON_MATCHING`.
 
 There is a second difference (2026-12-16): after `mfc1 $2,$f0` the retail assembler puts a `nop` before an instruction
 that reads `$2`. GCC leaves the comment `#nop` in that place and ps2eeas ignores it. In game and physics code no `mfc1` is
@@ -928,3 +930,16 @@ False positives: a register read before it is written inside the callee, such as
 - The value read last can need its own local while the others stay in the expression (`0x002289A8`: `f32 by = b->y;`).
 - A return value kept in a boolean before the test (`int failed = entry == 0; if (!failed)`) keeps the test after a call that
   GCC would otherwise join with an earlier one (`0x001986D8`).
+
+## Patterns from the scooter code (2026-12-22)
+
+- **Read the field again in every use; no local.** `func_00174198` went from 75 differing words to 0 by writing `arg1->mField18` in the shift, the two
+  compares and the store. GCC joins the reads itself and leaves the copy the game has (`lw $v0` / `daddu $a2, $v0`), which a local never gives.
+  The same for the state in `func_001756B8`: `mState208->mState00 == 5 || mState208->mState00 == 7 || ...`. Symptom: a `daddu` that copies a value just loaded.
+- **The same store in the delay slot of several `bnel`/`beql` is one store in the source**, at the join: the branches steal it from their target.
+- **An inline search returns `int`, not `s8`,** even when it reads `s8` elements (`FindEnteredTrick`): with `s8` each result has an extra copy.
+- **No `sll`/`sra` 24 before a call means that the callee takes `int`** (`func_001733A0`).
+- **A float register set before a call whose callee ignores it is still a parameter** (`func_00174348(Scooter *, f32)`): the callee matches either way,
+  its callers only with it.
+- **A draft can be wrong and not only different.** The parked `func_00174630` leaned the scooter in state 5; the game does it in 7 and 5
+  (`beq` to the start of the branch body). Check where each `beq` lands before trying register variants.

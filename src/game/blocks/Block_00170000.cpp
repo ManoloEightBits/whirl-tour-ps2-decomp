@@ -3,6 +3,7 @@
 #include "game/GL.h"
 
 #include "game/UnkArray.h"
+#include "game/Scooter.h"
 
 // Functions of 0x00170000..0x00173FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -535,47 +536,88 @@ int func_00125968__Fi(int);
 int *func_00125AE8__Fi(int);
 void func_0011A590__FPv(void *);
 }
-void func_001733A0(void *, s8);
+struct ScooterState1733A0
+{
+    int mState00;
+    int mFlags04; // 0x04
+};
+
+struct Scooter1733A0
+{
+    char pad00[0x208];
+    ScooterState1733A0 *mState208; // 0x208
+};
+
+void func_001733A0(void *, int);
 
 #ifdef NON_MATCHING
-// 0x00173E60: 119/205 diffs; inlined trick search + queue shift register layout differs.
-inline s8 findTrick173E60(char *arg0, s8 *arg1, int *arg2)
+// 0x001733A0: sets the state flag of the kind of the trick that starts
+// The switch and its case order match. In cases 3 to 8 the game loads mState208 in $v1, copies it to $a0 and aligns the next
+// case, so less of the tails is joined. Tried: inline setters on both classes, do { } while (0), a local pointer.
+void func_001733A0(void *arg0, int trick)
 {
-    s8 var_s4 = -1;
-    int var_s1 = 0;
-    s8 *var_s0 = arg1;
-    do
+    Scooter1733A0 *s = (Scooter1733A0 *)arg0;
+    if (trick >= 0)
     {
-        s8 t = *var_s0;
-        if (t >= 0)
+        switch (func_00125968__Fi(trick))
         {
-            if (func_001259C8__Fi(t) != 0)
-            {
-                int v1 = 0;
-                if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
-                {
-                    v1 = 1;
-                }
-                if (v1 == 0)
-                {
-                    goto next;
-                }
-            }
-            if (func_001850D0__FPvP11UnkTrickSeq(*(void **)(arg0 + 0x20C), GetTrickSeq1258F8__Fi(var_s1)) != 0)
-            {
-                var_s4 = *var_s0;
-                if (arg2 != 0)
-                {
-                    *arg2 = GetTrickSequenceLastStep125910__Fi(var_s1);
-                }
-                break;
-            }
+        case 2:
+            s->mState208->mFlags04 &= ~0x80020000;
+            do { s->mState208->mFlags04 |= 0x20000000; } while (0);
+            break;
+        case 0:
+        case 1:
+            s->mState208->mFlags04 &= ~0x20000000;
+            do { s->mState208->mFlags04 |= 0x80000000; } while (0);
+            break;
+        case 3:
+        case 4:
+            s->mState208->mFlags04 |= 0x800000;
+            break;
+        case 6:
+            s->mState208->mFlags04 |= 0x80000;
+            break;
+        case 5:
+            s->mState208->mFlags04 |= 0x200000;
+            break;
+        case 7:
+            s->mState208->mFlags04 |= 0x1000000;
+            break;
+        case 8:
+            s->mState208->mFlags04 |= 0x20000;
+            break;
         }
-    next:
-        var_s1++;
-        var_s0++;
-    } while (var_s1 < 0x4E);
-    return var_s4;
+    }
+}
+#endif
+
+// 0x00173E60
+static inline int CanDoGroundTrick173E60(char *arg0)
+{
+    int ok = 0;
+    if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
+        ok = 1;
+    return ok;
+}
+
+static inline int FindEnteredTrick173E60(char *arg0, s8 *list, int *step) // FindEnteredTrick of Scooter.cpp
+{
+    int found = -1;
+    for (int i = 0; i < 0x4E; i++)
+    {
+        if (list[i] < 0)
+            continue;
+        if (func_001259C8__Fi(list[i]) != 0 && !CanDoGroundTrick173E60(arg0))
+            continue;
+        if (func_001850D0__FPvP11UnkTrickSeq(*(void **)(arg0 + 0x20C), GetTrickSeq1258F8__Fi(i)) != 0)
+        {
+            found = list[i];
+            if (step != 0)
+                *step = GetTrickSequenceLastStep125910__Fi(i);
+            break;
+        }
+    }
+    return found;
 }
 
 struct TrickCombo;
@@ -583,92 +625,68 @@ void AddComboTrick185E20(TrickCombo *, int); // 0x00185E20
 int GetComboScore1860F0(TrickCombo *);       // 0x001860F0
 void func_00173E60(void *arg0Void, void *arg1Void)
 {
-    char *arg0 = (char *)arg0Void;
+    Scooter *s = (Scooter *)arg0Void;
     char *arg1 = (char *)arg1Void;
-    int sp0;
-    int var_s5 = 0;
+    int step;
+    int allowed = 0;
     do { *(int *)(arg1 + 4) &= ~0x800000; } while (0);
-    s8 var_s4 = findTrick173E60(arg0, (s8 *)(arg0 + 0x3C2), &sp0);
-    if (var_s4 >= 0 && (func_00125968__Fi(var_s4) == 3 || func_00125968__Fi(var_s4) == 4))
+    int trick = FindEnteredTrick173E60((char *)s, (s8 *)((char *)s + 0x3C2), &step);
+    if (trick >= 0 && (func_00125968__Fi(trick) == 3 || func_00125968__Fi(trick) == 4))
     {
-        if (func_001259C8__Fi(var_s4) != 0)
-        {
-            if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
-            {
-                var_s5 = 1;
-            }
-        }
+        if (func_001259C8__Fi(trick) == 0)
+            allowed = 1;
         else
+            allowed = CanDoGroundTrick173E60((char *)s);
+    }
+    int started = 0;
+    if (allowed)
+    {
+        if (s->mField210 == -1)
         {
-            var_s5 = 1;
+            func_001733A0(s, trick);
+            started = 1;
+            s->mField210 = trick;
+            s->mField4FC = step;
+        }
+        else if (s->mNumQueued224 < 10)
+        {
+            s->mQueuedSteps250[s->mNumQueued224] = step;
+            s->mQueued228[s->mNumQueued224++] = trick;
         }
     }
-    int var_a1 = 0;
-    if (var_s5 != 0)
+    if (s->mField210 == -1 && s->mNumQueued224 > 0)
     {
-        if (*(int *)(arg0 + 0x210) != -1)
+        s->mField210 = s->mQueued228[0];
+        s->mField4FC = s->mQueuedSteps250[0];
+        func_001733A0(s, s->mField210);
+        for (int i = 0; i < s->mNumQueued224 - 1; i++)
         {
-            int n = *(int *)(arg0 + 0x224);
-            if (n < 0xA)
-            {
-                *(int *)(arg0 + n * 4 + 0x250) = sp0;
-                int n2 = *(int *)(arg0 + 0x224);
-                *(int *)(arg0 + n2 * 4 + 0x228) = var_s4;
-                *(int *)(arg0 + 0x224) = n2 + 1;
-            }
+            s->mQueued228[i] = s->mQueued228[i + 1];
+            s->mQueuedSteps250[i] = s->mQueuedSteps250[i + 1];
         }
-        else
-        {
-            func_001733A0(arg0, var_s4);
-            var_a1 = 1;
-            *(int *)(arg0 + 0x210) = var_s4;
-            *(int *)(arg0 + 0x4FC) = sp0;
-        }
+        started = 1;
+        s->mNumQueued224--;
     }
-    if (*(int *)(arg0 + 0x210) == -1 && *(int *)(arg0 + 0x224) > 0)
+    if (started && func_00125AE8__Fi(s->mField210) != 0)
     {
-        int t = *(int *)(arg0 + 0x228);
-        *(int *)(arg0 + 0x210) = t;
-        *(int *)(arg0 + 0x4FC) = *(int *)(arg0 + 0x250);
-        func_001733A0(arg0, (s8)t);
-        for (int i = 0; i < *(int *)(arg0 + 0x224) - 1; i++)
-        {
-            *(int *)(arg0 + i * 4 + 0x250) = *(int *)(arg0 + i * 4 + 0x254);
-            *(int *)(arg0 + i * 4 + 0x228) = *(int *)(arg0 + i * 4 + 0x22C);
-        }
-        var_a1 = 1;
-        *(int *)(arg0 + 0x224) -= 1;
-    }
-    if (var_a1 != 0 && func_00125AE8__Fi(*(int *)(arg0 + 0x210)) != 0)
-    {
-        if (*(int *)(arg0 + 0x18) & 0x200)
-        {
-            ((AnimModel *)*(void **)(arg0 + 0x1A0))->SetField54(*(f32 *)(*(char **)(arg0 + 0x1C0) + 0x154));
-        }
+        if (s->mFlags18 & 0x200)
+            ((AnimModel *)s->mField1A0)->SetField54(s->mParams1C0->mMad154);
         else
-        {
-            ((AnimModel *)*(void **)(arg0 + 0x1A0))->SetField54(1.0f);
-        }
-        func_0011A590__FPv(*(void **)(arg0 + 0x1A0));
-        int *p = func_00125AE8__Fi(*(int *)(arg0 + 0x210));
-        while (*p != 0)
-        {
-            QueueAnimById11A3E0(*(void **)(arg0 + 0x1A0), *p);
-            p++;
-        }
-        void *f500 = *(void **)(arg0 + 0x500);
-        int s2 = *(int *)(arg0 + 0x210);
-        int s0 = 0;
-        if (*(int *)((char *)f500 + 4) != 0)
-        {
-            s0 = GetComboScore1860F0((TrickCombo *)f500);
-        }
-        AddComboTrick185E20(*(TrickCombo **)(arg0 + 0x500), s2);
-        *(f32 *)(arg0 + 0x74) += (f32)(GetComboScore1860F0(*(TrickCombo **)(arg0 + 0x500)) - s0);
-        *(int *)(arg0 + 0x518) = 1;
+            ((AnimModel *)s->mField1A0)->SetField54(1.0f);
+        func_0011A590__FPv(s->mField1A0);
+        for (int *p = func_00125AE8__Fi(s->mField210); *p != 0; p++)
+            QueueAnimById11A3E0(s->mField1A0, *p);
+        TrickCombo *combo = s->mCombo500;
+        int id = s->mField210;
+        int prev;
+        prev = *(int *)((char *)combo + 4) != 0 ? GetComboScore1860F0(combo) : 0;
+        AddComboTrick185E20(s->mCombo500, id);
+        f32 diff = (f32)(GetComboScore1860F0(s->mCombo500) - prev);
+        asm("");
+        s->mAdrenaline += diff;
+        s->mField518 = 1;
     }
 }
-#endif
 
 struct CollGroup;
 extern "C" int CollGroupsCollide__FPC9CollGroupT0(const void *, const void *);

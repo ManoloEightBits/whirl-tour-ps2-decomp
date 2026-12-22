@@ -430,7 +430,8 @@ def mtc1_pair_nops(text):
                 noreorder = 'noreorder' in s or (noreorder and 'reorder' not in s)
             elif s.endswith(':') and pending is not None and pending_reader(lines, i + 1, pending):
                 out.append('\tnop\t\t\t# mtc1 delay before a label (verify.mtc1_pair_nops)\n')
-            pending = None
+            if not s.startswith('.p2align'):  # a loop's label comes after its alignment: align, then the nop
+                pending = None
         elif pending is not None:
             reads = fp_sources(s)
             if pending not in reads and pending ^ 1 in reads:

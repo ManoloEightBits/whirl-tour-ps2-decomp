@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Compile every C++ file under src/ with -DNON_MATCHING and report the ones that fail.
 
-  check_nonmatching_build.py [--compilers DIR] [-v] [NAME ...]
+  check_nonmatching_build.py [--compilers DIR] [-q|-v] [NAME ...]
 
 The batch tools (try_wraps.py, rank_nonmatching.py, diff_func.py -D NON_MATCHING) can only look at the
 parked functions of a file that compiles in this mode. Parked bodies are often written against types
 or declarations that exist only in the normal build, or duplicate the fallback definition. With NAME
 (a substring of the path) only those files are built. Prints `ERR file` plus the compiler messages for each
-file that fails (`OK file` too with -v) and a summary line; exit status 1 when some file fails. The files are
+file that fails (`OK file` too with -v) and a summary line (with -q only when some file fails); exit status 1 when some file fails. The files are
 built in parallel (verify.JOBS) into build/NON_MATCHING/, so the normal objects are not touched and an
 unchanged file is not compiled again.
 """
@@ -18,12 +18,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import verify  # noqa: E402
-from diff_func import COMPILERS  # noqa: E402
+from whirl_paths import COMPILERS  # noqa: E402 (standard library only: check_all.py runs this without the venv)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--compilers', default=str(COMPILERS))
+    ap.add_argument('-q', '--quiet', action='store_true', help='print a summary only when a file fails')
     ap.add_argument('-v', '--verbose', action='store_true', help='also print the files that compile')
     ap.add_argument('names', nargs='*')
     args = ap.parse_args()
@@ -42,7 +43,8 @@ def main():
         bad += failed
         if failed or args.verbose:
             print(line, flush=True)
-    print('%d OK, %d ERR' % (len(files) - bad, bad), flush=True)
+    if bad or not args.quiet:
+        print('%d OK, %d ERR with -DNON_MATCHING' % (len(files) - bad, bad), flush=True)
     return 1 if bad else 0
 
 

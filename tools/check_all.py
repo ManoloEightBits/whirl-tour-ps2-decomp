@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run all verification checks (verify, verify_vtables, rebuild, check_repo) in quiet mode.
+"""Run all verification checks (verify, verify_vtables, NON_MATCHING build, rebuild, check_repo) in quiet mode.
 
 Usage:
   check_all.py [--no-rebuild]
@@ -36,6 +36,7 @@ def main():
     steps = [
         [sys.executable, 'tools/verify.py', '-q'],
         [sys.executable, 'tools/verify_vtables.py', '-q'],
+        [sys.executable, 'tools/analysis/check_nonmatching_build.py', '-q'],
     ]
     if not args.no_rebuild:
         steps.append([sys.executable, 'rebuild/rebuild.py', '-q'])

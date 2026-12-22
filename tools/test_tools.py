@@ -93,6 +93,13 @@ class ToolsUnitTests(unittest.TestCase):
         syms = verify.load_symbols()
         self.assertGreater(len(syms), 5000)
 
+    def test_mtc1_pair_nop_goes_after_the_alignment_of_a_loop(self):
+        out = verify.mtc1_pair_nops('\tli.s\t$f3,-3.5e0\n\t.p2align 3\n$L428:\n\tc.lt.s\t$f1,$f2\n')
+        lines = [l.split('#')[0].strip() for l in out.splitlines()]
+        self.assertEqual(lines[1:4], ['.p2align 3', 'nop', '$L428:'])
+        other = verify.mtc1_pair_nops('\tli.s\t$f3,-3.5e0\n\t.p2align 3\n$L428:\n\tc.lt.s\t$f0,$f1\n')
+        self.assertNotIn('nop', other)
+
     def test_li64_steps_follow_the_retail_assembler(self):
         self.assertEqual(verify.li64_steps(0xfffffcffffffffff),
                          [('addiu', -769), ('dsll', 16), ('ori', 0xffff), ('dsll', 16), ('ori', 0xffff)])
