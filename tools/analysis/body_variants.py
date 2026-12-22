@@ -3,7 +3,7 @@
 
 Usage:
   body_variants.py FILE FUNC [--sub 'REGEX=>REPLACEMENT']... [--alt 'TEXT=>ALT1||ALT2']...
-                   [--per-match] [--text-macros VAR] [--max N] [-o OUT]
+                   [--per-match] [--text-macros VAR] [--pad N] [--max N] [-o OUT]
                    [--diff MANGLED [--apply] [-j N]]
 
 FUNC is the name at the definition (`Draw`, `FEMenu::Draw`); its body (between the `{` and `}` at
@@ -21,6 +21,10 @@ number from diff_func.py can be read back.
 
 --diff MANGLED runs the variants through diff_func.py at once (the same as the second command; with --apply
 the best one is kept), building -j N of them at a time (default half the cores).
+
+--pad N is a probe, never code to keep (--apply is refused): every variant is also written with 1 to N empty
+`asm volatile` statements at its end. When only the numbers of the spill slots differ, their order depends on how
+many internal instructions the function has; the counts that match say how many the right source form must add.
 """
 import argparse
 import itertools
@@ -87,6 +91,8 @@ def main():
     ap.add_argument('--alt', action='append', default=[], metavar="'TEXT=>ALT1||ALT2'")
     ap.add_argument('--per-match', action='store_true', help='each match of a --sub is its own choice')
     ap.add_argument('--text-macros', metavar='VAR', help='the TEXT_SET_* macros on statements of VAR')
+    ap.add_argument('--pad', type=int, default=0, metavar='N',
+                    help='probe: also write each variant with 1..N empty asm statements at its end')
     ap.add_argument('--max', type=int, default=256)
     ap.add_argument('-o', '--out')
     ap.add_argument('--diff', metavar='MANGLED', help='run the variants through diff_func.py for this symbol')
@@ -94,6 +100,8 @@ def main():
     ap.add_argument('-j', '--jobs', type=int, default=verify.default_jobs(),
                     help='with --diff: variants built in parallel (default: half the cores)')
     args = ap.parse_args()
+    if args.pad and args.apply:
+        ap.error('--pad only measures; it cannot be used with --apply')
     body = function_body(open(args.file).read(), args.func)
     groups = choices(body, args)
     outs, names = [], []
@@ -105,8 +113,10 @@ def main():
         for c in positional + [c for c in combo if len(c) == 2]:
             if c[1]:
                 b = c[1](b)
-        outs.append(b)
-        names.append(' '.join(c[0] for c in combo if c[1]) or 'unchanged')
+        name = ' '.join(c[0] for c in combo if c[1]) or 'unchanged'
+        for n in range(args.pad + 1):
+            outs.append(b.rstrip('\n') + '\n' + '    __asm__ volatile("");\n' * n)
+            names.append(name + (' pad%d' % n if n else ''))
         if len(outs) >= args.max:
             print('stopped at --max %d variants' % args.max, file=sys.stderr)
             break

@@ -843,3 +843,141 @@ void FindTimeOfPointFace1CBED0(Contact1CBED0 *arg0, const u16 *arg1, const char 
     if (func_0020EBB8(&s, &from, &to, &a, &b, &most, &arg0->mAt, limit + gap, low))
         arg0->mFound = 0x20;
 }
+
+extern "C" char data_002A9A90[];
+extern "C" int data_0027C0D8[];
+extern "C" int data_0027C0E8[];
+extern "C" f32 InvSqrt208100(f32);
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+extern "C" void MatTransposeMulVec209B60(const void *, const void *, void *);
+extern "C" int func_0020E7F8__FPvT0(Search1CBED0 *, Time1CBED0 *, f32, Time1CBED0 *, f32 *, Side1CBED0 *, Side1CBED0 *, f32 *, Time1CBED0 *);
+
+struct Limits1CB910
+{
+    f32 mStep;
+    f32 field_0x4;
+    f32 mGap[71];             // 0x8
+    f32 field_0x124;
+};
+
+struct Edge1CB910 : Search1CBED0
+{
+    VuVec mDir;               // 0x20
+    VuVec mNormal;            // 0x30
+
+    Edge1CB910() { mVt = data_002A9A90; }
+};
+
+// The next edge around the start point of an edge.
+static inline const char *NextAround1CB910(const char *e, const int *table)
+{
+    e += table[((int)e & 0xC) >> 2];
+    e += ((*(int *)e << 1) >> 17) * 4;
+    return e;
+}
+
+static inline const u16 *EdgeEnd1CB910(const char *e)
+{
+    return (const u16 *)(e + data_0027C0D8[((int)e & 0xC) >> 2]);
+}
+
+static inline f32 Since1CB910(const Time1CBED0 *a, const Time1CBED0 *b)
+{
+    return (a->whole - b->whole) + a->part - b->part;
+}
+
+static inline void Sub1CB910(VuVec *d, const VuVec *a, const VuVec *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+static inline const char *Point1CB910(const Hull1CBED0 *hull, const u16 *at)
+{
+    return hull->mPoints + *at * 0x10;
+}
+
+// Finds the time at which a point of one hull touches a face of another one (0x20), then the time at which one of the
+// edges around the point goes through the face (0x21).
+void FindTimeOfPointAndFace1CB910(Contact1CBED0 *arg0, const char *arg1, const u16 *arg2, const Hull1CBED0 *arg3, const Hull1CBED0 *arg4)
+{
+    Side1CBED0 a(arg3->mCache);
+    Side1CBED0 b(arg4->mCache);
+    f32 turn = *(f32 *)(a.mCore + 0x154) + *(f32 *)(b.mCore + 0x154);
+    arg0->mAt = arg0->mTo;
+    Face1CBED0 s;
+    VuCopy(&s.mPoint, Point1CB910(arg3, (const u16 *)arg1));
+    VuCopy(&s.mCorner, Point1CB910(arg4, arg2));
+    func_002141E8__FPCcT0Pv(arg2, arg4->field_0x4, &s.mNormal);
+    func_00208218(&s.mNormal);
+    s.SetSpeed(arg0->mSpeed);
+    f32 most;
+    {
+        Pair1CBED0 *pair = arg0->mPair;
+        f32 gap = pair->mGap;
+        f32 limit = ((Limits1CB910 *)data_0027B728)->mGap[(u8)(pair->mFlags >> 0x36)];
+        f32 low = ((Limits1CB910 *)data_0027B728)->mStep + gap * 0.5f;
+        most = pair->field_0x54;
+        most += gap;
+        f32 wide = limit;
+        wide += gap;
+        Time1CBED0 from = arg0->mFrom;
+        Time1CBED0 to = arg0->mAt;
+        if (func_0020EBB8(&s, &from, &to, &a, &b, &most, &arg0->mAt, wide, low))
+            arg0->mFound = 0x20;
+    }
+    Edge1CB910 t;
+    t.mNormal = s.mNormal;
+    Pair1CBED0 *pair = arg0->mPair;
+    f32 way = pair->field_0x54;
+    f32 limit = ((Limits1CB910 *)data_0027B728)->mGap[(u8)(pair->mFlags >> 0x36)];
+    f32 reach;
+    if (limit < way)
+        reach = limit;
+    else
+        reach = way;
+    reach += pair->mGap * 0.1f;
+    f32 least = -((Limits1CB910 *)data_0027B728)->field_0x124 * *(f32 *)(*(char **)(arg4->mObj + 0x9C) + 0x54);
+    least *= reach;
+    least /= limit;
+    VuVec world, axis;
+    MatMulVec209B20__FPvN20(arg4->mCache + 0x20, &t.mNormal, &world);
+    MatTransposeMulVec209B60(arg3->mCache + 0x20, &world, &axis);
+    f32 speed = turn;
+    speed += 1e-10f;
+    t.SetSpeed(speed);
+    f32 since = Since1CB910(&arg0->mAt, &arg0->mFrom);
+    f32 angle = speed;
+    angle *= since;
+    const VuVec *point = (const VuVec *)Point1CB910(arg3, (const u16 *)arg1);
+    const char *e = NextAround1CB910(arg1, data_0027C0E8);
+    while (1)
+    {
+        const VuVec *end = (const VuVec *)arg3->mPoints + *EdgeEnd1CB910(e);
+        VuVec d;
+        Sub1CB910(&d, end, point);
+        f32 dot = axis.x * d.x;
+        dot += axis.y * d.y;
+        dot += axis.z * d.z;
+        f32 inv = InvSqrt208100(d.x * d.x + d.y * d.y + d.z * d.z);
+        dot *= inv;
+        if (dot < angle)
+        {
+            VuScale(&t.mDir, &d, inv);
+            Time1CBED0 from = arg0->mFrom;
+            Time1CBED0 to = arg0->mAt;
+            if (func_0020E7F8__FPvT0(&t, &from, least, &to, 0, &a, &b, &dot, &arg0->mAt))
+            {
+                int kind = 0x21;
+                arg0->mFound = kind;
+            }
+        }
+        if (e == arg1)
+            break;
+        e = NextAround1CB910(e, data_0027C0E8);
+    }
+}

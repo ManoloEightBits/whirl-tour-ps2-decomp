@@ -224,13 +224,12 @@ void FindTimeOfCenters1CD5D0(UnkObj1CE900 *arg0, UnkCache1FDA70 *arg1Cache, UnkC
         arg0->mField28 = 0x10;
 }
 
-#ifdef NON_MATCHING
 extern "C" char data_002A9AD8[];
 extern "C" int data_0027C0D8[];
 extern "C" int data_0027C0E8[];
 extern "C" f32 Vec3Len208690__FP5Vec3f(const void *);
 extern "C" f32 InvSqrt208100(f32);
-extern "C" int func_0020E7F8__FPvT0(Search1CD5D0 *, Time1CD5D0 *, Time1CD5D0 *, f32 *, Side1CD5D0 *, Side1CD5D0 *, f32 *, Time1CD5D0 *, f32);
+extern "C" int func_0020E7F8__FPvT0(Search1CD5D0 *, Time1CD5D0 *, f32, Time1CD5D0 *, f32 *, Side1CD5D0 *, Side1CD5D0 *, f32 *, Time1CD5D0 *);
 
 struct Core1CD0A0
 {
@@ -267,9 +266,9 @@ struct Vals1CD0A0 : Search1CD5D0
 };
 
 // The next edge around the start point of an edge.
-static inline const char *NextAround1CD0A0(const char *e)
+static inline const char *NextAround1CD0A0(const char *e, const int *table)
 {
-    e += data_0027C0E8[((int)e & 0xC) >> 2];
+    e += table[((int)e & 0xC) >> 2];
     e += ((*(int *)e << 1) >> 17) * 4;
     return e;
 }
@@ -289,11 +288,9 @@ static inline const u16 *EdgeEnd1CD0A0(const char *e)
     return (const u16 *)(e + data_0027C0D8[((int)e & 0xC) >> 2]);
 }
 
-// 0x001CD0A0: 18 of 332 words: the game spills the whole address of data_0027C0E8 where GCC here spills its upper half;
-// this shifts the scratch registers and the order of two arguments. Tried: table as a local, char and int offsets.
 // Finds the time at which a ball touches a point of a hull (0x10), then the time at which it leaves the region of the
 // point over one of the edges around it (0x11).
-void func_001CD0A0(UnkObj1CE900 *arg0, Obj1CD0A0 *arg1, const char *arg2, const char *arg3, Hull1CD0A0 *arg4)
+void FindTimeOfPointAndEdges1CD0A0(UnkObj1CE900 *arg0, Obj1CD0A0 *arg1, const char *arg2, const char *arg3, Hull1CD0A0 *arg4)
 {
     Side1CD5D0 a(arg3);
     Side1CD5D0 b(arg4->mCache);
@@ -331,10 +328,10 @@ void func_001CD0A0(UnkObj1CE900 *arg0, Obj1CD0A0 *arg1, const char *arg2, const 
         VuCopy(&s.mA, &zero);
         VuCopy(&s.mB, point);
         s.SetSpeed(speed);
-        const char *e = NextAround1CD0A0(arg2);
+        const char *e = NextAround1CD0A0(arg2, data_0027C0E8);
         while (1)
         {
-            VuVec *end = &arg4->mPoints[*EdgeEnd1CD0A0(e)];
+            VuVec *end = arg4->mPoints + *EdgeEnd1CD0A0(e);
             Sub1CD0A0(&s.mDir, end, point);
             f32 len = s.mDir.x * s.mDir.x + s.mDir.y * s.mDir.y + s.mDir.z * s.mDir.z;
             f32 inv = InvSqrt208100(len);
@@ -343,12 +340,112 @@ void func_001CD0A0(UnkObj1CE900 *arg0, Obj1CD0A0 *arg1, const char *arg2, const 
             s.mDir.z *= inv;
             Time1CD5D0 from = arg0->mFrom18;
             Time1CD5D0 to = arg0->mFound2C;
-            if (func_0020E7F8__FPvT0(&s, &from, &to, 0, &a, &b, 0, &arg0->mFound2C, least * len * inv))
-                arg0->mField28 = 0x11;
+            if (func_0020E7F8__FPvT0(&s, &from, least * len * inv, &to, 0, &a, &b, 0, &arg0->mFound2C))
+            {
+                int kind = 0x11;
+                arg0->mField28 = kind;
+            }
             if (e == arg2)
                 break;
-            e = NextAround1CD0A0(e);
+            e = NextAround1CD0A0(e, data_0027C0E8);
         }
     }
 }
-#endif
+
+static inline VuVec *Point1CD0A0(const Hull1CD0A0 *hull, const u16 *at)
+{
+    return &hull->mPoints[*at];
+}
+
+// Finds the time at which a point of one hull touches a point of another one (0x10), then the time at which either
+// leaves the region of the other over one of the edges around it (0x11).
+void FindTimeOfPoints1CCA40(UnkObj1CE900 *arg0, const char *arg1, const char *arg2, Hull1CD0A0 *arg3, Hull1CD0A0 *arg4)
+{
+    Side1CD5D0 a(arg3->mCache);
+    Side1CD5D0 b(arg4->mCache);
+    Core1CD0A0 *core0 = arg3->mObj->mCore;
+    Core1CD0A0 *core1 = arg4->mObj->mCore;
+    arg0->mFound2C = arg0->mTo20;
+    VuVec *p0 = Point1CD0A0(arg3, (const u16 *)arg1);
+    VuVec *p1 = Point1CD0A0(arg4, (const u16 *)arg2);
+    VuVec *points[2];
+    points[0] = p0;
+    points[1] = p1;
+    {
+        Distance1CD5D0 s;
+        VuCopy(&s.mA, p0);
+        VuCopy(&s.mB, p1);
+        VuScale(&s.mDir, arg0->mSub10->mNormal60, -1.0f);
+        s.SetSpeed(arg0->mField08);
+        UnkSub1CE900_10 *pair = arg0->mSub10;
+        f32 gap = pair->mGap50;
+        Time1CD5D0 from = arg0->mFrom18;
+        Time1CD5D0 to = arg0->mTo20;
+        f32 high = data_0027B728.mGap[(u8)(pair->mFlags10 >> 0x36)] + gap;
+        f32 low = data_0027B728.mStep + gap * 0.5f;
+        if (func_0020EBB8(&s, &from, &to, &a, &b, 0, &arg0->mFound2C, high, low))
+            arg0->mField28 = 0x10;
+    }
+    f32 way = arg0->mSub10->mField54;
+    way += arg0->mField0C * arg0->mFound2C.Since(&arg0->mFrom18);
+    f32 speed = Vec3Len208690__FP5Vec3f(p0) * core0->field_0x154 + core0->field_0x150;
+    speed += Vec3Len208690__FP5Vec3f(p1) * core1->field_0x154 + core1->field_0x150;
+    f32 speeds[2];
+    speeds[0] = speed + way * core1->field_0x154;
+    speeds[1] = speed + way * core0->field_0x154;
+    f32 mass;
+    if (arg3->mObj->mCore->field_0x4 > arg4->mObj->mCore->field_0x4)
+        mass = arg3->mObj->mCore->field_0x4;
+    else
+        mass = arg4->mObj->mCore->field_0x4;
+    f32 limit = data_0027B728.mGap[(u8)(arg0->mSub10->mFlags10 >> 0x36)];
+    limit *= limit;
+    f32 most = way * way;
+    f32 least = -(most < limit ? most : limit) * 0.5f / mass;
+    Side1CD5D0 *sides[2];
+    Side1CD5D0 **p = sides;
+    *p++ = &a;
+    *p = &b;
+    Hull1CD0A0 *hulls[2];
+    hulls[0] = arg3;
+    hulls[1] = arg4;
+    const char *edges[2];
+    edges[0] = arg1;
+    edges[1] = arg2;
+    for (int i = 0; i < 2; i++)
+    {
+        int one = 1;
+        int j = one - i;
+        const char *edge = edges[j];
+        VuVec *point = points[j];
+        VuVec *from = points[i];
+        Vals1CD0A0 s;
+        VuCopy(&s.mA, from);
+        VuCopy(&s.mB, point);
+        Vals1CD0A0 *vals = &s;
+        s.SetSpeed(speeds[i]);
+        Side1CD5D0 **mine = &sides[i];
+        Side1CD5D0 **other = &sides[j];
+        const char *e = NextAround1CD0A0(edge, data_0027C0E8);
+        while (1)
+        {
+            VuVec *end = Point1CD0A0(hulls[j], EdgeEnd1CD0A0(e));
+            Sub1CD0A0(&s.mDir, end, point);
+            f32 len = s.mDir.x * s.mDir.x + s.mDir.y * s.mDir.y + s.mDir.z * s.mDir.z;
+            f32 inv = InvSqrt208100(len);
+            s.mDir.x *= inv;
+            s.mDir.y *= inv;
+            s.mDir.z *= inv;
+            Time1CD5D0 from = arg0->mFrom18;
+            Time1CD5D0 to = arg0->mFound2C;
+            if (func_0020E7F8__FPvT0(vals, &from, least * len * inv, &to, 0, *mine, *other, 0, &arg0->mFound2C))
+            {
+                int kind = 0x11;
+                arg0->mField28 = kind;
+            }
+            if (e == edge)
+                break;
+            e = NextAround1CD0A0(e, data_0027C0E8);
+        }
+    }
+}

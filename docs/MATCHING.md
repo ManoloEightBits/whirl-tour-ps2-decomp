@@ -858,6 +858,18 @@ False positives: a register read before it is written inside the callee, such as
 - A virtual method whose result nobody uses may still return `int`: it changes the registers of the call (`0x00221C30`).
 - 8-byte times copied into locals of the inline helper (pointer arguments) keep their stack slot from being reused (`0x001F4B80`).
 - Locals that nothing uses still take room: a frame bigger than the variables explain needs them (`0x001ED000`, `0x0021BAF0`).
+- **Only the numbers of the spill slots differ:** their order comes from a hash table whose size depends on how many internal
+  instructions the function has, so rewriting the variables involved does nothing. `body_variants.py --pad 40` measures how many are
+  missing (`0x001CB910` needed 11 to 14). A sum in steps adds two where the one-line form adds none (`most = a; most += b;`,
+  `angle = speed; angle *= since;`), a dot product in three steps adds six; most helpers and extra locals add nothing.
+- A table passed as a parameter of the inline helper (`NextAround(e, table)`) makes GCC build its whole address in the loop (`lui` and `addiu`
+  into one register) instead of keeping the upper half (`0x001CD0A0`).
+- One inline helper for "the point of a hull" used for every point address fixes the slot order and the `addu` registers (`0x001CCA40`).
+- `int kind = 0x11; p->mField28 = kind;` and `int one = 1; int j = one - i;` shift the scratch registers (`0x001CD0A0`, `0x001CCA40`).
+- An array of pointers filled through a moving pointer (`*p++ = &a; *p = &b;`), with a local pointer to the struct passed in the loop, was the
+  last piece of `0x001CCA40`.
+- A float argument that is loaded first in a call may not be the last parameter: floats and integers take their registers separately, so
+  the declaration can hold it anywhere (`func_0020E7F8`: third).
 
 ## Patterns that the C++ permuter found (2026-12-22)
 
