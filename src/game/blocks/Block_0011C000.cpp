@@ -442,3 +442,81 @@ extern "C" int *__tf6EnvObj_0011D600()
     }
     return &__ti6EnvObj;
 }
+
+#include "common/vu0.h"
+
+extern "C" void func_001F45C0__FiP5Vec4fP5Vec3fi(int, void *, void *, int);
+
+void func_0011F578(char *arg0, const Vec3f *arg1)
+{
+    VuVec v;
+    VuVec zero;
+    VuSetZero(&zero);
+    do {
+        v.x = arg1->x;
+        v.y = arg1->y;
+        v.z = arg1->z;
+    } while (0);
+    func_001F45C0__FiP5Vec4fP5Vec3fi(*(int *)(arg0 + 0x74), &zero, &v, 0);
+}
+
+struct Time11F8F8 { f32 whole, part; };
+
+void func_0011F8F8(char *arg0, Vec3f *arg1)
+{
+    VuVec v;
+    char *core = *(char **)(*(char **)(arg0 + 0x70) + 0x9C);
+    Time11F8F8 t = *(Time11F8F8 *)(*(char **)(core + 0xC) + 0x104);
+    VuAddScaled(&v, core + 0xC0, core + 0xD0, t.whole - *(f32 *)(core + 0x74) + t.part - *(f32 *)(core + 0x78));
+    arg1->x = v.x;
+    arg1->y = v.y;
+    arg1->z = v.z;
+}
+
+#include "common/vu0.h"
+
+extern "C" f32 FastAtan2_1B1048__Fff(f32, f32);
+extern "C" int GetPhysics70__9ObjCamera(void *);
+extern "C" void func_001918A0__FPvP7Mat4x4fT1(void *);
+
+#ifdef NON_MATCHING
+// 0x0011EE30: still differs from the game.
+void func_0011EE30(char *arg0, const f32 *arg1)
+{
+    char *anim = *(char **)(arg0 + 0x50);
+    char *cam = *(char **)(arg0 + 0x6C);
+    const f32 *pos = arg1 + 12;
+    *(f32 *)(anim + 0x24) = *(f32 *)(cam + 0xD0) + FastAtan2_1B1048__Fff(arg1[8], arg1[10]);
+    f32 *p = (f32 *)(anim + 4);
+    p[0] = pos[0];
+    p[1] = pos[1];
+    p[2] = pos[2];
+    func_001918A0__FPvP7Mat4x4fT1(anim);
+    VuVec v;
+    VuVec zero;
+    VuSetZero(&zero);
+    v.x = *(f32 *)(anim + 0x10);
+    v.y = *(f32 *)(anim + 0x14);
+    v.z = *(f32 *)(anim + 0x18);
+    func_001F45C0__FiP5Vec4fP5Vec3fi(GetPhysics70__9ObjCamera(arg0), &zero, &v, 0);
+}
+#endif
+
+#include "common/vu0.h"
+
+extern "C" void PhysicsClear1F34B0__FPvi(int, int);
+extern "C" void func_00117B30(int, int, void *, void *);
+extern "C" void func_001F3570__FP12UnkObj1F37A0(int);
+extern "C" void func_001F3F30__FiPvT1(int, void *, void *);
+
+void func_0011F5C0(char *arg0)
+{
+    VuVec pos, rot;
+    func_001F3F30__FiPvT1(*(int *)(arg0 + 0x74), &rot, &pos);
+    VuSetZero(&rot);
+    func_00117B30(*(int *)(arg0 + 0x78), *(int *)(arg0 + 0x70), &rot, &pos);
+    func_001F45C0__FiP5Vec4fP5Vec3fi(GetPhysics70__9ObjCamera(arg0), &rot, &pos, 0);
+    func_001F3570__FP12UnkObj1F37A0(*(int *)(arg0 + 0x70));
+    PhysicsClear1F34B0__FPvi(*(int *)(arg0 + 0x70), 0);
+    PhysicsClear1F34B0__FPvi(*(int *)(arg0 + 0x70), 1);
+}

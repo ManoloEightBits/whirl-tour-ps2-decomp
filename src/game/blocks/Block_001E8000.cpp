@@ -667,3 +667,70 @@ void func_001E9BA8(void *arg0)
 {
     *(int *)((char *)arg0 + 0xC) = ((s64)*(int *)((char *)arg0 + 0xC) + 0xC) & 0xFFFFFFF0ULL;
 }
+
+#include "common/vu0.h"
+
+extern "C" void func_00208218(void *);
+extern "C" int VecNormalize208288__FP5Vec3f(void *);
+extern "C" void func_001EBAF0(void *, f32);
+
+void func_001EB9A8(char *arg0)
+{
+    f32 *dir = (f32 *)(arg0 + 0xC0);
+    VuCopy(dir, arg0 + 0xB0);
+    func_00208218(dir);
+    f32 *n = *(f32 **)(arg0 + 0x11C);
+    f32 dot = dir[0] * n[0] + dir[1] * n[1] + dir[2] * n[2];
+    if (dot > 0.0f)
+    {
+        VuCopy(dir, arg0 + 0xD0);
+        func_00208218(dir);
+    }
+    else if (*(int *)(arg0 + 0xE0) == 0)
+    {
+        if (dot > -*(f32 *)(arg0 + 0x114))
+        {
+            VuVec v;
+            VuAddScaled(&v, dir, n, -dot);
+            VecNormalize208288__FP5Vec3f(&v);
+            f32 k = *(f32 *)(arg0 + 0x118);
+            v.x *= k;
+            v.y *= k;
+            v.z *= k;
+            VuAddScaled(dir, &v, *(f32 **)(arg0 + 0x11C), -*(f32 *)(arg0 + 0x114));
+        }
+    }
+    else
+        func_001EBAF0(arg0, dot);
+}
+
+extern "C" f32 func_002081A0__FP5Vec3f(void *);
+extern "C" f32 func_001B18B8__Fv(f32);
+
+inline f32 Cos1EBAF0(f32 x)
+{
+    f32 a = func_001B18B8__Fv(x);
+    f32 sq = a * a;
+    return (1.0f - sq * 0.5f) + (sq * 0.041666668f) * sq;
+}
+
+void func_001EBAF0(char *arg0, f32 arg1)
+{
+    f32 *dir = (f32 *)(arg0 + 0xC0);
+    VuVec side, back;
+    VuAddScaled(&side, dir, *(void **)(arg0 + 0x11C), -arg1);
+    f32 *ref = (f32 *)(arg0 + 0xF0);
+    f32 len = func_002081A0__FP5Vec3f(&side);
+    f32 s = __builtin_fabsf(side.x * ref[0] + side.y * ref[1] + side.z * ref[2]);
+    f32 c = Cos1EBAF0(s);
+    f32 kc = *(f32 *)(arg0 + 0x118);
+    f32 ks = *(f32 *)(arg0 + 0xE4);
+    f32 lim = c * c * kc * kc + s * s * ks * ks;
+    if (len * len > lim)
+    {
+        f32 r = sqrtf(lim);
+        VuScale(&back, *(void **)(arg0 + 0x11C), -Cos1EBAF0(r));
+        VuCopy(dir, &back);
+        VuAddScaled(dir, dir, &side, r);
+    }
+}

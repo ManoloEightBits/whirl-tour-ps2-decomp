@@ -1421,3 +1421,25 @@ extern "C" void func_0020C3E0(void *d, const void *a, const void *b)
 {
     VuQuatMul(d, a, b);
 }
+
+#include "common/vu0.h"
+
+void QuatMulConj20C418(void *d, const void *a, const f32 *b)
+{
+    VuVec q;
+    q.x = -b[0];
+    q.y = -b[1];
+    q.z = -b[2];
+    q.w = b[3];
+    VuQuatMul(d, a, &q);
+}
+
+void QuatConjMul20C488(void *d, const f32 *a, const void *b)
+{
+    VuVec q;
+    q.x = -a[0];
+    q.y = -a[1];
+    q.z = -a[2];
+    q.w = a[3];
+    VuQuatMul(d, &q, b);
+}

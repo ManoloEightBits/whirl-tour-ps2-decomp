@@ -1090,3 +1090,157 @@ void MatSetRow207BE0(char *m, int row, const void *s)
 {
     VuCopy(m + row * 16, s);
 }
+
+#include "common/vu0.h"
+
+void func_00209650(f32 *, const f32 *, const f32 *, const f32 *);
+
+void func_002056A8(const f32 *arg0)
+{
+    VuVec a, b, c, d;
+    a.x = arg0[2];
+    a.y = arg0[6];
+    a.z = arg0[10];
+    b.x = arg0[1];
+    b.y = arg0[5];
+    b.z = arg0[9];
+    VuCross(&c, &b, &a);
+    VuCross(&d, &a, &c);
+    func_00209650((f32 *)arg0, &c.x, &d.x, &a.x);
+}
+
+void func_00207D40(const VuVec *arg0, const void *arg1, char *arg2)
+{
+    VuVec m[3];
+    for (int i = 0; i < 3; i++)
+        VuRowsMulVec(arg1, &arg0[i], &m[i]);
+    VuCopy(arg2, &m[0]);
+    VuCopy(arg2 + 0x10, &m[1]);
+    VuCopy(arg2 + 0x20, &m[2]);
+}
+
+#include "common/vu0.h"
+
+void func_002067A0(const f32 *arg0, const void *arg1, char *arg2)
+{
+    VuVec m[3];
+    m[0].x = arg0[0];
+    m[0].y = arg0[4];
+    m[0].z = arg0[8];
+    m[1].x = arg0[1];
+    m[1].y = arg0[5];
+    m[1].z = arg0[9];
+    m[2].x = arg0[2];
+    m[2].y = arg0[6];
+    m[2].z = arg0[10];
+    for (int i = 0; i < 3; i++)
+        VuRowsMulVec(arg1, &m[i], &m[i]);
+    VuCopy(arg2, &m[0]);
+    VuCopy(arg2 + 0x10, &m[1]);
+    VuCopy(arg2 + 0x20, &m[2]);
+}
+
+#include "common/vu0.h"
+
+void func_00207C78(const f32 *arg0, const void *arg1, char *arg2)
+{
+    VuVec m[3];
+    m[0].x = arg0[0];
+    m[0].y = arg0[4];
+    m[0].z = arg0[8];
+    m[1].x = arg0[1];
+    m[1].y = arg0[5];
+    m[1].z = arg0[9];
+    m[2].x = arg0[2];
+    m[2].y = arg0[6];
+    m[2].z = arg0[10];
+    for (int i = 0; i < 3; i++)
+        VuRowsMulVec(arg1, &m[i], &m[i]);
+    VuCopy(arg2, &m[0]);
+    VuCopy(arg2 + 0x10, &m[1]);
+    VuCopy(arg2 + 0x20, &m[2]);
+}
+
+extern "C" void MatTransposeMulVec209B60(const void *, const void *, void *);
+
+// Turns the three axes of a matrix into the space of another one.
+inline void TurnAxes206660(const f32 *arg0, const f32 *arg1, char *arg2)
+{
+    VuVec m[3];
+    VuVec *first = m;
+    first->x = arg0[0];
+    first->y = arg0[4];
+    first->z = arg0[8];
+    m[1].x = arg0[1];
+    m[1].y = arg0[5];
+    m[1].z = arg0[9];
+    m[2].x = arg0[2];
+    m[2].y = arg0[6];
+    m[2].z = arg0[10];
+    for (int i = 0; i < 3; i++)
+        VuRowsMulVec(arg1, &m[i], &m[i]);
+    VuCopy(arg2, &m[0]);
+    VuCopy(arg2 + 0x10, &m[1]);
+    VuCopy(arg2 + 0x20, &m[2]);
+}
+
+#ifdef NON_MATCHING
+// 0x00207EB8: still differs from the game.
+void func_00207EB8(const f32 *arg0, const f32 *arg1, char *arg2)
+{
+    VuVec d;
+    const f32 *to = arg1 + 12;
+    const f32 *from = arg0 + 12;
+    d.z = to[2] - from[2];
+    d.y = to[1] - from[1];
+    d.x = to[0] - from[0];
+    MatTransposeMulVec209B60(arg0, &d, arg2 + 0x30);
+    TurnAxes206660(arg0, arg1, arg2);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00206660: still differs from the game.
+void func_00206660(const f32 *arg0, const f32 *arg1, char *arg2)
+{
+    VuVec d;
+    const f32 *to = arg1 + 12;
+    const f32 *from = arg0 + 12;
+    d.y = to[1] - from[1];
+    d.x = to[0] - from[0];
+    d.z = to[2] - from[2];
+    MatTransposeMulVec209B60(arg0, &d, arg2 + 0x30);
+    TurnAxes206660(arg0, arg1, arg2);
+}
+#endif
+
+int func_00205D80(f32 *arg0, f32 arg1)
+{
+    VuVec a, b, c;
+    VuCross(&a, arg0 + 4, arg0 + 8);
+    VuCross(&b, arg0 + 8, arg0);
+    VuCross(&c, arg0, arg0 + 4);
+    f32 det = arg0[0] * a.x + arg0[1] * a.y + arg0[2] * a.z;
+    if (__builtin_fabsf(det) < arg1)
+        return 0;
+    f32 inv = 1.0f / det;
+    a.x *= inv;
+    a.y *= inv;
+    a.z *= inv;
+    b.x *= inv;
+    b.y *= inv;
+    b.z *= inv;
+    c.x *= inv;
+    c.y *= inv;
+    c.z *= inv;
+    arg0[0] = a.x;
+    arg0[4] = a.y;
+    arg0[8] = a.z;
+    arg0[1] = b.x;
+    arg0[5] = b.y;
+    arg0[9] = b.z;
+    arg0[2] = c.x;
+    arg0[6] = c.y;
+    arg0[10] = c.z;
+    return 1;
+}

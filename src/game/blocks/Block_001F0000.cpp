@@ -1374,33 +1374,29 @@ extern char D_002AB568;
 // 0x001F37D8: still differs from the game.
 char *func_001F37D8(char *arg0, int arg1, int arg2, int arg3, void *arg4, int arg5)
 {
+    char *core;
     func_001F3D58__FP13UnkLink1F3D58P15UnkTarget1F3D58Pi(arg0, arg1, arg3);
     *(void **)(arg0 + 0x18) = data_002AB590;
     func_001EB298(arg0 + 0x44);
     *(void **)(arg0 + 0x18) = &D_002AB568;
     VuVec zero;
-    if (arg4 == 0)
+    if (!arg4)
     {
         arg4 = &zero;
         VuSetZero(&zero);
     }
+    *(int *)(0x24 + arg0) = *(int *)(arg0 + 0x20) = 0;
     *(int *)(arg0 + 0x84) = arg2;
-    *(int *)(arg0 + 0x20) = 0;
-    *(int *)(arg0 + 0x24) = 0;
-    *(int *)(arg0 + 0x28) = 0;
-    *(int *)(arg0 + 0x80) = 0;
+    *(int *)(0x80 + arg0) = *(int *)(arg0 + 0x28) = 0;
     *(int *)(arg0 + 0x94) = 0;
-    *(int *)(arg0 + 0x78) = 0;
-    *(int *)(arg0 + 0x2C) = 0;
+    *(int *)(0x2C + arg0) = *(int *)(arg0 + 0x78) = 0;
     VuSetZero(arg0 + 0x30);
-    *(int *)(arg0 + 0x40) = 0;
-    *(int *)(arg0 + 0x1C) = 0;
+    *(int *)(arg0 + 0x1C) = *(int *)(arg0 + 0x40) = 0;
     strncpy(arg0 + 0x88, (char *)(arg3 + 4), 8);
-    char *core = (char *)func_001D7950(__builtin_new(0x1D0), arg0, arg4, arg5, *(int *)(arg3 + 0xC), *(int *)(arg3 + 0x10));
-    *(char **)(arg0 + 0xA4) = core;
-    *(char **)(arg0 + 0x9C) = core;
-    *(char **)(arg0 + 0xA0) = core;
-    if (*(int *)(arg3 + 0xC) != 0)
+    core = (char *)func_001D7950(__builtin_new(0x1D0), arg0, arg4, arg5, *(int *)(arg3 + 0xC), *(int *)(0x10 + arg3));
+    *(char **)(0x9C + arg0) = core;
+    *(char **)(0xA4 + arg0) = *(char **)(arg0 + 0xA0) = core;
+    if (*(int *)(arg3 + 0xC))
         *(u8 *)(arg0 + 0x78) = 0x10;
     else
         *(u8 *)(arg0 + 0x78) = 8;
@@ -1451,3 +1447,170 @@ void func_001F2010(char *arg0, f32 *arg1)
     if (*(int *)(arg0 + 0x40) != 0)
         func_001FDD20__FP14UnkObj1FDD20_B(arg0);
 }
+
+#include "common/vu0.h"
+
+void func_001F02D8(char *arg0)
+{
+    if (*(int *)(arg0 + 0x20) == 0)
+    {
+        f32 total = 1e-10f;
+        for (int i = 0; i < *(int *)(arg0 + 0x18); i++)
+        {
+            char *o = (*(char ***)(arg0 + 0x1C))[i];
+            f32 mass = *(f32 *)(o + 0x2C);
+            *(f32 *)(*(char **)(arg0 + 0x28) + 0x50) += *(f32 *)(o + 0x50) * mass;
+            char *sum = *(char **)(arg0 + 0x28) + 0x30;
+            VuAddScaled(sum, sum, o + 0x30, mass);
+            total += *(f32 *)(o + 0x2C);
+        }
+        f32 inv = 1.0f / total;
+        *(f32 *)(*(char **)(arg0 + 0x28) + 0x50) *= inv;
+        f32 *v = (f32 *)(*(char **)(arg0 + 0x28) + 0x30);
+        f32 x = v[0] * inv;
+        f32 y = v[1] * inv;
+        f32 z = v[2] * inv;
+        v[0] = x;
+        v[1] = y;
+        v[2] = z;
+    }
+}
+
+void func_001F0218(char *arg0)
+{
+    if (*(char **)(arg0 + 0x20) != 0)
+    {
+        VuCopy(*(char **)(arg0 + 0x28) + 0x130, *(char **)(arg0 + 0x20) + 0x130);
+        return;
+    }
+    VuVec sum;
+    VuSetZero(&sum);
+    f32 total = 1e-10f;
+    for (int i = 0; i < *(int *)(arg0 + 0x18); i++)
+    {
+        char *o = (*(char ***)(arg0 + 0x1C))[i];
+        f32 mass = *(f32 *)(o + 0x2C);
+        VuAddScaled(&sum, &sum, o + 0x130, mass);
+        total += mass;
+    }
+    VuScale(*(char **)(arg0 + 0x28) + 0x130, &sum, 1.0f / total);
+}
+
+extern "C" f32 func_002081A0__FP5Vec3f(void *);
+
+void func_001F1BB8(char *arg0, const f32 *arg1, const f32 *arg2, char *arg3)
+{
+    VuVec d;
+    d.x = arg2[0] - arg1[0];
+    d.y = arg2[1] - arg1[1];
+    d.z = arg2[2] - arg1[2];
+    *(f32 *)(arg0 + 0x58) = func_002081A0__FP5Vec3f(&d);
+    VuCopy(arg3, &d);
+    VuVec up;
+    if (*(f32 *)arg3 * *(f32 *)arg3 < 0.9f)
+        ((Vec3f *)&up)->Set(1.0f, 0.0f, 0.0f);
+    else
+        ((Vec3f *)&up)->Set(0.0f, 0.0f, 1.0f);
+    VuCrossNormal(arg3 + 0x80, arg3, &up);
+    VuCopy(arg3 + 0x20, arg1);
+}
+
+#include "common/vu0.h"
+
+struct Quad1F03C0 { f32 x, y, z, w; } __attribute__((aligned(16)));
+struct Mat1F03C0 { Quad1F03C0 row[4]; };
+
+#ifdef NON_MATCHING
+// 0x001F03C0: still differs from the game.
+void func_001F03C0(char *arg0)
+{
+    if (*(char **)(arg0 + 0x20) != 0)
+    {
+        *(Mat1F03C0 *)(*(char **)(arg0 + 0x28) + 0x100) = *(Mat1F03C0 *)(*(char **)(arg0 + 0x20) + 0x100);
+        *(Quad1F03C0 *)(*(char **)(arg0 + 0x28) + 0xE0) = *(Quad1F03C0 *)(*(char **)(arg0 + 0x20) + 0xE0);
+        *(Quad1F03C0 *)(*(char **)(arg0 + 0x28) + 0xC0) = *(Quad1F03C0 *)(*(char **)(arg0 + 0x20) + 0xC0);
+    }
+    else
+    {
+        f32 best = 0.0f;
+        int pick = 0;
+        char *to = *(char **)(arg0 + 0x28);
+        char **objs = *(char ***)(arg0 + 0x1C);
+        for (int i = 0; i < *(int *)(arg0 + 0x18); i++)
+        {
+            f32 mass = *(f32 *)(objs[i] + 0x2C);
+            if (mass > best)
+            {
+                best = mass;
+                pick = i;
+            }
+        }
+        char *o = objs[pick];
+        *(Mat1F03C0 *)(to + 0x100) = *(Mat1F03C0 *)(o + 0x100);
+        *(Quad1F03C0 *)(*(char **)(arg0 + 0x28) + 0xE0) = *(Quad1F03C0 *)(o + 0xE0);
+        *(Quad1F03C0 *)(*(char **)(arg0 + 0x28) + 0xC0) = *(Quad1F03C0 *)(o + 0xC0);
+    }
+    VuSetZero(*(char **)(arg0 + 0x28) + 0xD0);
+}
+#endif
+
+extern "C" void func_0020B428__FPCfPf(const void *, void *);
+
+typedef VuMat Msg1F35A8;
+
+void func_001F35A8(char *arg0, const void *arg1, const void *arg2)
+{
+    Msg1F35A8 msg;
+    func_0020B428__FPCfPf(arg1, &msg);
+    VuCopy(&msg.pos, arg2);
+    char *vt = *(char **)(arg0 + 0x18);
+    (*(void (**)(void *, void *))(vt + 0x1C))(arg0 + *(short *)(vt + 0x18), &msg);
+}
+
+extern "C" void func_001F7A68(void *, void *);
+
+struct Vec1F21A8 { u16 cap; u16 len; int *elems; };
+struct Quat1F21A8 { f32 x, y, z, w; };
+struct Time1F21A8
+{
+    f32 base, frac;
+};
+
+#ifdef NON_MATCHING
+// 0x001F21A8: still differs from the game.
+int func_001F21A8(char *arg0)
+{
+    char *core = *(char **)(arg0 + 0x9C);
+    if (!((int)(*(u64 *)core >> 2) & 3))
+    {
+        if ((int)(*(u64 *)core >> 4) & 3)
+            func_001F7A68(*(void **)(core + 0xC), core);
+        if (*(u8 *)(core + 0x70) < 8)
+        {
+            Vec1F21A8 *list = (Vec1F21A8 *)(core + 0x5C);
+            for (int i = list->len - 1; i >= 0; i--)
+                func_001F2768((void *)list->elems[i], 1);
+            f32 *to = (f32 *)(core + 0x180);
+            f32 *from = (f32 *)(core + 0xF0);
+            to[0] = from[0];
+            to[1] = from[1];
+            to[2] = from[2];
+            to[3] = from[3];
+            VuCopy(core + 0x1A0, core + 0xC0);
+            Time1F21A8 now = *(Time1F21A8 *)(*(char **)(core + 0xC) + 0x104);
+            Time1F21A8 t;
+            Time1F21A8 back;
+            back.base = 20.0f;
+            back.frac = 0.0f;
+            f32 since = now.base - back.base + now.frac - back.frac;
+            f32 whole = (f32)(int)since;
+            t.base = whole;
+            t.frac = since - whole;
+            *(Time1F21A8 *)(core + 0x170) = t;
+            func_001F8E98(*(void **)(core + 0x16C));
+            return ((int (*)(void *, void *))func_001F9100)(*(void **)(core + 0x16C), *(void **)(core + 0xC));
+        }
+    }
+    return 1;
+}
+#endif

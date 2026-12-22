@@ -890,15 +890,12 @@ inline char *GetCache21A460(char *obj)
         *(void **)(obj + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(obj + 0x14) + 0x94), obj);
     if (*(u8 *)(obj + 0x78) < 8)
     {
-        int *cache = *(int **)(obj + 0x40);
-        if (*cache < *(int *)(*(char **)(obj + 0x14) + 0x11C))
-            func_001FD848__FP14UnkCache1FDA70T0(cache, cache);
+        if (*(int *)(*(char **)(obj + 0x14) + 0x11C) > **(int **)(obj + 0x40))
+            func_001FD848__FP14UnkCache1FDA70T0(*(void **)(obj + 0x40), *(void **)(obj + 0x40));
     }
     return *(char **)(obj + 0x40);
 }
 
-#ifdef NON_MATCHING
-// 0x0021A460: still differs from the game.
 void func_0021A460(char *arg0, int arg1, char *arg2)
 {
     *(char **)(arg0 + 8) = *(char **)arg2;
@@ -911,5 +908,65 @@ void func_0021A460(char *arg0, int arg1, char *arg2)
     VuCopy(arg0 + 0x10, &v);
     MatTransformPoint209AD8(&m, arg0 + 0x10, arg0 + 0x20);
     func_001F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0(*(void **)(arg0 + 8), arg0);
+}
+
+#include "common/vu0.h"
+
+extern "C" void func_001D9248(void *, void *, void *);
+extern "C" void func_00208218(void *);
+
+void func_00219078(char *arg0)
+{
+    char *a = *(char **)(*(char **)(arg0 + 0x18) + 0xA0);
+    char *b = *(char **)(*(char **)(arg0 + 0x58) + 0xA0);
+    VuVec dir, pa, pb, push;
+    MatTransformPoint209AD8(a + 0x100, arg0 + 0x30, &pa);
+    MatTransformPoint209AD8(b + 0x100, arg0 + 0x70, &pb);
+    dir.x = pa.x - pb.x;
+    dir.y = pa.y - pb.y;
+    dir.z = pa.z - pb.z;
+    dir.y = 0.0f;
+    func_00208218(&dir);
+    VuScale(&push, &dir, 0.0f);
+    if (*(u8 *)(b + 0x70) < 8)
+        func_001D9248(b, &pb, &push);
+    if (*(u8 *)(a + 0x70) < 8)
+    {
+        push.x = -push.x;
+        push.y = -push.y;
+        push.z = -push.z;
+        func_001D9248(a, &pa, &push);
+    }
+}
+
+#ifdef NON_MATCHING
+// 0x00218ED8: still differs from the game.
+void func_00218ED8(char *arg0, const f32 *arg1)
+{
+    f32 k = *(f32 *)(arg0 + 0xA0);
+    if (k != 0.0f)
+    {
+        char *a = *(char **)(*(char **)(arg0 + 0x18) + 0x9C);
+        char *b = *(char **)(*(char **)(arg0 + 0x58) + 0x9C);
+        VuVec dir, pa, pb, push, back;
+        MatTransformPoint209AD8(a + 0x100, arg0 + 0x30, &pa);
+        MatTransformPoint209AD8(b + 0x100, arg0 + 0x70, &pb);
+        dir.x = pa.x - pb.x;
+        dir.y = pa.y - pb.y;
+        dir.z = pa.z - pb.z;
+        func_00208218(&dir);
+        VuCopy(&push, &dir);
+        f32 f = k * *arg1;
+        push.x *= f;
+        push.y *= f;
+        push.z *= f;
+        if (((int)(*(u64 *)(arg0 + 0xA0) >> 32) & 1) && *(u8 *)(a + 0x70) < 8)
+            func_001D9248(a, &pa, &push);
+        if (((int)(*(u64 *)(arg0 + 0xA0) >> 33) & 1) && *(u8 *)(b + 0x70) < 8)
+        {
+            VuScale(&back, &push, -1.0f);
+            func_001D9248(b, &pb, &back);
+        }
+    }
 }
 #endif

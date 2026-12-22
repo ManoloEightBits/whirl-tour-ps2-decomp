@@ -1322,3 +1322,57 @@ void CacheDotRows1FDFF0(const char *m, const void *v, void *d)
 {
     VuDotRows(m + 0x20, v, d);
 }
+
+void CacheDotRows1FE030(const char *m, const void *v, void *d)
+{
+    VuDotRows(m + 0x20, v, d);
+}
+
+struct UnkCache1FDA70;
+void func_001FDFC8(UnkCache1FDA70 *arg0, void *arg1, void *arg2)
+{
+    VuRowsMulVec((char *)arg0 + 0x20, arg1, arg2);
+}
+
+extern "C" int VecNormalize208288__FP5Vec3f(void *);
+extern "C" void func_001F4768__FiPf(void *, void *);
+extern "C" void func_001F47D0__FiP5Vec3fT1(void *, void *, void *);
+
+struct VtEntry1FC880 { short delta; short pad; f32 (*fn)(void *, void *, void *); };
+
+void func_001FC880(char *arg0, char *arg1, char *arg2)
+{
+    char *a = *(char **)(arg1 + 0x9C);
+    char *b = *(char **)(arg2 + 0x9C);
+    f32 *pa = (f32 *)(a + 0x130);
+    f32 *pb = (f32 *)(b + 0x130);
+    VuVec dir, push, turn;
+    f32 x = pb[0] - pa[0];
+    f32 y = pb[1] - pa[1];
+    f32 z = pb[2] - pa[2];
+    f32 spin = *(f32 *)(*(char **)(arg1 + 0x14) + 0xAC);
+    dir.x = x;
+    dir.y = y;
+    dir.z = z;
+    VecNormalize208288__FP5Vec3f(&dir);
+    VtEntry1FC880 *vt = *(VtEntry1FC880 **)(arg0 + 4);
+    f32 f = vt[6].fn(arg0 + vt[6].delta, arg1, arg2);
+    if (*(u8 *)(a + 0x70) < 8)
+    {
+        VuScale(&push, &dir, -f * *(f32 *)(a + 0x2C));
+        func_001F47D0__FiP5Vec3fT1(arg1, pa, &push);
+        turn.x = spin;
+        turn.y = 0.0f;
+        turn.z = 0.0f;
+        func_001F4768__FiPf(arg1, &turn);
+    }
+    if (*(u8 *)(b + 0x70) < 8)
+    {
+        VuScale(&push, &dir, f * *(f32 *)(b + 0x2C));
+        func_001F47D0__FiP5Vec3fT1(arg2, pa, &push);
+        turn.x = spin;
+        turn.y = 0.0f;
+        turn.z = 0.0f;
+        func_001F4768__FiPf(arg2, &turn);
+    }
+}

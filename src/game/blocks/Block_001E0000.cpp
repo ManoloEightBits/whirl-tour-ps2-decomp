@@ -947,3 +947,119 @@ void func_001E2448(char *arg0)
     VuSetZero(arg0 + 0x10);
     func_001E0E58(arg0, arg0 + 0x10);
 }
+
+#include "common/vu0.h"
+
+extern "C" void func_002081A0__FP5Vec3f(void *);
+extern "C" void func_001DDE90(void *, void *);
+
+void func_001E1868(char *arg0, void *arg1)
+{
+    char *base = *(char **)(arg0 + 0x40);
+    VuScale(arg1, base + 0x80, *(f32 *)(arg0 + 0x38));
+    VuAddScaled(arg1, arg1, base + 0x90, *(f32 *)(arg0 + 0x3C));
+    func_002081A0__FP5Vec3f(arg1);
+    if (*(u8 *)(arg0 + 0x34) == 1)
+        func_001DDE90(arg0, arg1);
+}
+
+#include "common/vu0.h"
+
+extern "C" f32 Length208178__8PhysVec3(const void *);
+extern "C" int printf(const char *, ...);
+extern char D_002AA5E8[];
+
+void func_001E2468(char *arg0)
+{
+    VuVec v;
+    VuSetZero(&v);
+    VuVec d;
+    func_001E0E58(arg0, &v);
+    f32 *old = (f32 *)(arg0 + 0x10);
+    f32 oldY = old[1];
+    d.x = v.x - old[0];
+    d.y = v.y - oldY;
+    d.z = v.z - old[2];
+    if (Length208178__8PhysVec3(&d) > 0.01f)
+        printf(D_002AA5E8, v.x, v.y, v.z, *(f32 *)(arg0 + 0x10), *(f32 *)(arg0 + 0x14), *(f32 *)(arg0 + 0x18));
+}
+
+void func_001E0E58(char *arg0, void *arg1Void)
+{
+    f32 *arg1 = (f32 *)arg1Void;
+    VuSetZero(arg1);
+    int n = *(u16 *)(arg0 + 2);
+    if (n > 0)
+    {
+        f32 inv = 1.0f / (f32)n;
+        for (int i = n - 1; i >= 0; i--)
+        {
+            char *o = (*(char ***)(arg0 + 4))[i];
+            VuVec v;
+            VuSetZero(&v);
+            char *p = *(char **)(o + 0x40);
+            VuAddScaled(&v, &v, p + 0x80, *(f32 *)(o + 0x38));
+            VuAddScaled(&v, &v, p + 0x90, *(f32 *)(o + 0x3C));
+            f32 sign = -1.0f;
+            if (*(int *)(*(char **)(o + 0x10) + 0x9C) == *(int *)(arg0 + 0x30))
+                sign = 1.0f;
+            VuAddScaled(arg1, arg1, &v, sign);
+        }
+        arg1[0] *= inv;
+        arg1[1] *= inv;
+        arg1[2] *= inv;
+    }
+}
+
+void func_001E0B98(char *arg0, f32 arg1)
+{
+    f32 w = *(f32 *)(arg0 + 0x44);
+    f32 spin = *(f32 *)(arg0 + 0x50) + *(f32 *)(arg0 + 0x54);
+    f32 v = *(f32 *)(arg0 + 0x30);
+    f32 push = *(f32 *)(arg0 + 0x3C) + *(f32 *)(arg0 + 0x40);
+    f32 b = (w - sqrtf(__builtin_fabsf(w * w - spin * (2.0f * (arg1 * *(f32 *)(arg0 + 0x58)))))) * (1.0f / spin);
+    f32 a = (v - sqrtf(__builtin_fabsf(v * v - push * (2.0f * (arg1 * *(f32 *)(arg0 + 0x5C)))))) * (1.0f / push);
+    if (!((int)(**(u64 **)(arg0 + 0x60) >> 2) & 3))
+    {
+        VuAddScaled(*(char **)(arg0 + 0x60) + 0x90, *(char **)(arg0 + 0x60) + 0x90, arg0, *(f32 *)(arg0 + 0x3C) * a);
+        VuAddScaled(*(char **)(arg0 + 0x60) + 0x80, *(char **)(arg0 + 0x60) + 0x80, arg0 + 0x10, *(f32 *)(arg0 + 0x50) * b);
+    }
+    f32 *dir = (f32 *)arg0;
+    dir[0] = -dir[0];
+    dir[1] = -dir[1];
+    dir[2] = -dir[2];
+    VuAddScaled(*(char **)(arg0 + 0x64) + 0x90, *(char **)(arg0 + 0x64) + 0x90, arg0, *(f32 *)(arg0 + 0x40) * a);
+    VuAddScaled(*(char **)(arg0 + 0x64) + 0x80, *(char **)(arg0 + 0x64) + 0x80, arg0 + 0x20, *(f32 *)(arg0 + 0x54) * b);
+}
+
+// Adds a push along a direction to a core: spin (scaled by the inverse inertia) and speed.
+inline void PushCore1E3AE0(char *core, const char *contact, int side, f32 push)
+{
+    VuVec v;
+    f32 *k = (f32 *)(core + 0x40);
+    const f32 *turn = (const f32 *)(contact + 0xC0 + side * 0x10);
+    f32 x = turn[0] * k[0];
+    f32 y = turn[1] * k[1];
+    f32 z = turn[2] * k[2];
+    v.x = x;
+    v.y = y;
+    v.z = z;
+    VuAddScaled(core + 0xA0, core + 0xA0, &v, push);
+    VuAddScaled(core + 0xB0, core + 0xB0, contact, push * *(f32 *)(core + 0x4C));
+}
+
+void func_001E3AE0(char *arg0, char *arg1)
+{
+    for (char *o = *(char **)(arg1 + 0x20); o != 0; o = *(char **)o)
+    {
+        if (*(int *)(o + 0x60) == 0)
+        {
+            char *c = *(char **)(o + 0x40);
+            f32 f = *(f32 *)(o + 0x54) * *(f32 *)(*(char **)(arg0 + 0x20) + 4);
+            if (*(char **)(c + 0x70) != 0)
+                PushCore1E3AE0(*(char **)(c + 0x70), c, 0, -f);
+            if (*(char **)(c + 0x74) != 0)
+                PushCore1E3AE0(*(char **)(c + 0x74), c, 1, f);
+        }
+    }
+}

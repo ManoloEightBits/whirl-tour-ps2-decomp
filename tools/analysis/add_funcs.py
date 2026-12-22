@@ -2,7 +2,7 @@
 """Add new functions to block files, register their symbols and verify them, in one step.
 
 Usage:
-  add_funcs.py [--drop-failed] [--dry] <<'SPEC'
+  add_funcs.py [--drop-failed] [--drop-declared] [--dry] <<'SPEC'
   === file Block_001B4000.cpp
   <C++ to append to src/game/blocks/Block_001B4000.cpp>
   === file Block_001B8000.cpp
@@ -23,7 +23,8 @@ A `=== file NAME` section names a file in src/game/blocks (a bare name), or a pa
    words differ. Fix the failures with `diff_func.py FILE <mangled> --bodies - --apply`.
 
 --drop-failed removes the definitions that do not match (keeping their symbols), so the tree passes
-`check_all.py`. --dry only compiles and lists the symbols it would add, writing nothing.
+`check_all.py`. --drop-declared removes from the spec each `extern "C"` declaration that conflicts with one the file
+already has, and tries again: the callee then keeps the older prototype, so a call may need a cast. --dry only compiles and lists the symbols it would add, writing nothing.
 
 Only the names that the NEW text introduces are listed and added; symbols that already exist are never
 touched. Run it with the analysis venv (tools/analysis/requirements.txt).
@@ -94,21 +95,42 @@ def new_symbols(paths, known):
     return found, skipped
 
 
+def drop_conflicts(sections, out):
+    """The spec without the extern "C" declarations GCC reports as conflicting, and their names."""
+    names = set(re.findall(r'declaration of C function `[^(\']*?(\w+)\(', out))
+    dropped = []
+    result = []
+    for name, text in sections:
+        if (target_path(name).name + ':') in out:
+            for n in names:
+                text, count = re.subn(r'(?m)^extern "C" [^\n{]*\b%s\([^\n]*;\n' % re.escape(n), '', text)
+                if count:
+                    dropped.append(n)
+        result.append((name, text))
+    return result, dropped
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--drop-failed', action='store_true', help='remove the new functions that do not match')
+    ap.add_argument('--drop-declared', action='store_true', help='remove declarations that conflict with the file')
     ap.add_argument('--dry', action='store_true', help='compile and list; write nothing')
     args = ap.parse_args()
     sections = parse_spec(sys.stdin.read())
 
     original, paths = {}, []
-    for name, text in sections:
+    for name, _ in sections:
         path = target_path(name)
         original.setdefault(path, path.read_text() if path.exists() else None)
         if path not in paths:
             paths.append(path)
-        old = path.read_text() if path.exists() else HEADER
-        path.write_text(old.rstrip('\n') + '\n\n' + text.strip('\n') + '\n')
+
+    def append():
+        restore()
+        for name, text in sections:
+            path = target_path(name)
+            old = path.read_text() if path.exists() else HEADER
+            path.write_text(old.rstrip('\n') + '\n\n' + text.strip('\n') + '\n')
 
     def restore():
         for path, text in original.items():
@@ -118,8 +140,17 @@ def main():
                 path.write_text(text)
 
     known = verify.load_symbols()
+    append()
     out = run_verify(paths, ['-q'])
     errors = compile_errors(out)
+    while errors and args.drop_declared:
+        sections, dropped = drop_conflicts(sections, out)
+        if not dropped:
+            break
+        print('add_funcs: declaration dropped, the file has another one: ' + ' '.join(dropped))
+        append()
+        out = run_verify(paths, ['-q'])
+        errors = compile_errors(out)
     if errors:
         restore()
         print('add_funcs: compile error, files restored:\n' + '\n'.join(errors))

@@ -279,3 +279,80 @@ void func_00116300(int arg0, Vec3f *arg1, int arg2, char *arg3)
         }
     }
 }
+
+#include "common/vu0.h"
+
+typedef int Quad117EB0 __attribute__((mode(TI)));
+
+void Method117EB0(char *arg0, const void *arg1)
+{
+    Quad117EB0 q;
+    VuCopy(&q, arg1);
+    *(Quad117EB0 *)(arg0 + 0x30) = q;
+}
+
+#include "common/vu0.h"
+
+extern "C" void func_001FA148__FP14IVP_ControllerPv(void *, void *);
+extern char D_00284178;
+
+char *func_00117DC0(char *arg0, char *arg1, const char *arg2)
+{
+    *(void **)arg0 = &D_00284178;
+    VuSetZero(arg0 + 0x10);
+    VuSetZero(arg0 + 0x20);
+    VuCopy(arg0 + 0x30, arg2 + 0x30);
+    f32 *k = (f32 *)(arg0 + 0x40);
+    k[2] = k[1] = k[0] = *(f32 *)(arg2 + 0x40);
+    VuCopy(arg0 + 0x50, arg2);
+    VuCopy(arg0 + 0x60, arg2 + 0x10);
+    *(f32 *)(arg0 + 0x70) = *(f32 *)(arg2 + 0x20);
+    *(f32 *)(arg0 + 0x74) = *(f32 *)(arg2 + 0x24);
+    *(int *)(arg0 + 4) = 0;
+    *(int *)(arg0 + 0x78) = *(int *)(arg1 + 0x14);
+    void *core = *(void **)(arg1 + 0x9C);
+    *(char **)(arg0 + 0x7C) = arg1;
+    *(void **)(arg0 + 0x80) = core;
+    func_001FA148__FP14IVP_ControllerPv(arg0, core);
+    return arg0;
+}
+
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+extern "C" void func_001F9FC8__Fii(int, int);
+extern "C" void func_0020B428__FPCfPf(const void *, void *);
+struct Quad117B30 { f32 x, y, z, w; } __attribute__((aligned(16)));
+
+inline void SetTarget117B30(char *arg0, const f32 *pos)
+{
+    f32 *target = (f32 *)(arg0 + 0x10);
+    f32 x = pos[0] - target[0];
+    f32 y = pos[1] - target[1];
+    f32 z = pos[2] - target[2];
+    if (x * x + y * y + z * z != 0.0f)
+    {
+        *(Quad117B30 *)target = *(const Quad117B30 *)pos;
+        func_001F9FC8__Fii(*(int *)(*(char **)(arg0 + 0x78) + 0x90), *(int *)(arg0 + 0x80));
+    }
+}
+
+void func_00117B30(char *arg0, const char *arg1, const void *arg2, const f32 *arg3)
+{
+    if (!((int)(*(u64 *)(*(char **)(arg0 + 0x7C) + 0x78) >> 10) & 3))
+    {
+        VuMat m;
+        VuVec turned;
+        VuVec shift;
+        func_0020B428__FPCfPf(arg2, &m);
+        MatMulVec209B20__FPvN20(&m, arg1 + 0x30, &turned);
+        VuCopy(&shift, &turned);
+        f32 x = arg3[0] - shift.x;
+        f32 y = arg3[1] - shift.y;
+        f32 z = arg3[2] - shift.z;
+        m.pos.x = x;
+        m.pos.y = y;
+        m.pos.z = z;
+        SetTarget117B30(arg0, &m.pos.x);
+    }
+    else
+        SetTarget117B30(arg0, arg3);
+}

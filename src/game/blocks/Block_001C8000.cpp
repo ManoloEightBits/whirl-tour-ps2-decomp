@@ -656,3 +656,23 @@ void func_001CB4E0(void *arg0)
     }
 }
 #endif
+
+#include "common/vu0.h"
+
+extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+
+f32 func_001CB6E0(const char *arg0, const void *arg1, const void *arg2)
+{
+    VuVec p, u, q, v, d, n;
+    MatTransformPoint209AD8(arg1, arg0 + 0x20, &p);
+    MatMulVec209B20__FPvN20(arg1, arg0 + 0x30, &u);
+    MatTransformPoint209AD8(arg2, arg0 + 0x40, &q);
+    MatMulVec209B20__FPvN20(arg2, arg0 + 0x50, &v);
+    d.x = p.x - q.x;
+    d.y = p.y - q.y;
+    d.z = p.z - q.z;
+    VuCross(&n, &v, &d);
+    VuCrossNormal(&n, &n, &v);
+    return n.x * u.x + n.y * u.y + n.z * u.z;
+}

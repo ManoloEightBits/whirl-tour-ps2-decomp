@@ -768,9 +768,26 @@ False positives: a register read before it is written inside the callee, such as
 - An empty loop that counts 2 or 1 down to -1 (`addiu $v1, $zero, 0x2`, `addiu $v1, $v1, -0x1`, `bne`) before a matrix on the stack is used
   is the constructor of its array of rows: declare a `VuMat`. The loop stands where the variable is declared, so the
   statements before it in the assembly go before the declaration. A lone vector is a `VuVec` and leaves no trace.
-- `lq`/`sq` copies next to VU0 code are plain 128-bit copies (`int __attribute__((mode(TI)))`), another type than the `lqc2` one.
+- `lq`/`sq` copies next to VU0 code are plain 128-bit copies, another type than the `lqc2` one. Write them first as a
+  copy of `struct { f32 x, y, z, w; } __attribute__((aligned(16)))`: GCC then keeps the loads after it in place (`0x00117B30`,
+  `0x00221970`, `0x00228BC8`). With `int __attribute__((mode(TI)))` it moves them before the `sq`; some functions need that form.
 - For `v += p` on three floats, compute the three sums first and store them after (`f32 x = v.x + p[0]; ... v.x = x;`): it matched
   `0x001D37C8`, where `+=` field by field did not.
+- Which of the two forms a sum or product of three floats needs depends on where the result goes. Into a local vector, write the
+  fields one by one (`v.x = a[0] * k[0]; ...`, `0x001D9500`); into memory behind a pointer, use three temporaries first (`0x001D8690`,
+  `0x001F02D8`). When the game loads the middle component first, only `y` has its operand in a local (`0x001D3DF0`, `0x001E2468`).
+- Name the address the game computes at the top (`char *rot = arg0 + 0xA0;`, `0x00224C00`), and pass an address that is computed again to
+  a `Vu*` function through a local pointer while the fields are used on the variable (`VuVec *out = &a;`, `0x001D88F0`).
+- A row loop is `VuVec m[3]; for (int i = 0; i < 3; i++) VuRowsMulVec(arg1, &m[i], &m[i]);` and three `VuCopy` (`0x002067A0`).
+- A cache refresh that loads the object field before the cached value is `if (*env > **cache) f(*cache, *cache);` with the cache read
+  again each time instead of a local (`0x001D41A8`, `0x0021A460`, `0x00224C00`).
+- The same code twice with other registers is often one inline function called twice (`0x001E3AE0`, `0x001EEF10` / `0x001ED228`).
+- `(int)(*(u64 *)p >> 2) & 3` is the `ld`, `dsll 30`, `dsra32 0`, `andi 3` test of a flag.
+- A float copied to another local before the test (`f32 dt = t; if (dt != 0.0f)`) gives `mov.s` after the `c.eq.s` and a branch that is not
+  likely (`0x001D8D40`).
+- Zeroing three words as `x`, `z`, `y` in three statements matched where every chained assignment failed (`0x002271F0`).
+- `&base->k[i]` on a struct member array adds base first (`addu $v0, $a0, $v0`); on a plain pointer the index comes first
+  (`0x001EECA8`, `0x00209E08`).
 
 ## Patterns that the C++ permuter found (2026-12-22)
 

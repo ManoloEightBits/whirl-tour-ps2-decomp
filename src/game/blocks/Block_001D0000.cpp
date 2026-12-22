@@ -682,3 +682,64 @@ Sphere1D37C8 *func_001D37C8(Sphere1D37C8 *arg0, int arg1, char **arg2)
     arg0->radius = sqrtf(best);
     return arg0;
 }
+
+#include "common/vu0.h"
+
+extern char D_002A9E98;
+
+char *func_001D3CF8(char *arg0, const char *arg1)
+{
+    *(void **)arg0 = &D_002A9E98;
+    VuCopy(arg0 + 0x40, arg1 + 0x10);
+    VuCopy(arg0 + 0x10, arg1);
+    *(f32 *)(arg0 + 0x50) = *(f32 *)(arg1 + 0x20);
+    *(int *)(arg0 + 0x54) = *(int *)(arg1 + 0x24);
+    VuCopy(arg0 + 0x30, arg0 + 0x10);
+    VuAddScaled(arg0 + 0x30, arg0 + 0x30, arg0 + 0x40, *(f32 *)(arg0 + 0x50) * 0.5f);
+    VuAddScaled(arg0 + 0x20, arg0 + 0x10, arg0 + 0x40, *(f32 *)(arg0 + 0x50));
+    return arg0;
+}
+
+int func_001D3DF0(char *arg0, const f32 *arg1, f32 arg2)
+{
+    f32 *mid = (f32 *)(arg0 + 0x30);
+    VuVec d, c;
+    d.x = arg1[0] - mid[0];
+    f32 midY = mid[1];
+    d.z = arg1[2] - mid[2];
+    d.y = arg1[1] - midY;
+    if (d.x * d.x + d.y * d.y + d.z * d.z >= (*(f32 *)(arg0 + 0x50) * 0.5f + arg2) * (*(f32 *)(arg0 + 0x50) * 0.5f + arg2))
+        return 0;
+    VuCross(&c, arg0 + 0x40, &d);
+    if (c.x * c.x + c.y * c.y + c.z * c.z < arg2 * arg2)
+        return 1;
+    return 0;
+}
+
+#include "common/vu0.h"
+
+#ifdef NON_MATCHING
+// 0x001D3F30: still differs from the game.
+int func_001D3F30(char *arg0, const f32 *arg1, f32 arg2)
+{
+    f32 *start = (f32 *)(arg0 + 0x10);
+    VuVec d, c;
+    f32 x = arg1[0] - start[0];
+    f32 y = arg1[1] - start[1];
+    f32 z = arg1[2] - start[2];
+    d.x = x;
+    d.y = y;
+    d.z = z;
+    f32 reach = *(f32 *)(arg0 + 0x48) * 0.5f + arg2;
+    f32 dist = d.x * d.x + d.y * d.y + d.z * d.z;
+    f32 r2 = arg2 * arg2;
+    if (dist >= reach * reach)
+        return 0;
+    if (dist < r2)
+        return 1;
+    VuCross(&c, arg0 + 0x30, &d);
+    if (r2 - (c.x * c.x + c.y * c.y + c.z * c.z) >= -0.01f)
+        return 1;
+    return 0;
+}
+#endif

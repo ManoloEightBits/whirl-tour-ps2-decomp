@@ -674,3 +674,150 @@ void func_002226E8(char *arg0, const void *arg1, const void *arg2, Pair2226E8 *a
     VuCopy(arg0 + 0xC0, arg2);
     func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
 }
+
+#include "common/vu0.h"
+
+typedef int Quad2223D8 __attribute__((mode(TI)));
+
+void Method2223D8(char *arg0, const void *arg1)
+{
+    Quad2223D8 q;
+    VuCopy(&q, arg1);
+    *(Quad2223D8 *)(arg0 + 0x30) = q;
+}
+
+#include "common/vu0.h"
+
+struct Solver220E10 { char pad[0x5C]; f32 gap; char point[0x10], normal[0x10], speed[0x10]; f32 time; char pad94[0xC]; char pos[0x10]; } __attribute__((aligned(16)));
+extern "C" void func_002271F0(void *, void *, void *, void *);
+extern "C" int func_00224D50__FP12UnkObj224D50iiP12UnkObj1FDA70(void *, void *, void *, void *);
+
+int func_00220E10(char *arg0, char *arg1, void *arg2, char *arg3, int arg4, int arg5)
+{
+    Solver220E10 s;
+    VuVec dir;
+    func_002271F0(&s, *(void **)(arg0 + 8), arg0, arg2);
+    VuCopy(&dir, arg1 + 0x20);
+    int res = func_00224D50__FP12UnkObj224D50iiP12UnkObj1FDA70(&s, &dir, arg1 + 0x10, *(void **)(*(char **)(arg0 + 0x28) + arg5 * 0x1C));
+    if (res != 0)
+    {
+        *(f32 *)(arg3 + 0x50) = s.time;
+        VuCopy(arg3 + 0x10, s.pos);
+        *(f32 *)(arg3 + 0x54) = s.gap;
+        VuCopy(arg3 + 0x20, s.point);
+        VuCopy(arg3 + 0x30, s.normal);
+        VuCopy(arg3 + 0x40, s.speed);
+    }
+    return res;
+}
+
+extern "C" void func_001D9248__FPcPCfPCv(void *, void *, void *);
+extern "C" void func_001FD848__FP14UnkCache1FDA70T0(void *, void *);
+extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" void func_001FDF58__FP14UnkCache1FDA70iPv(void *, const void *, void *);
+
+// Brings the position cache of an object up to date and returns it.
+static inline int *GetCache220EF8(char *o)
+{
+    if (*(int **)(o + 0x40) == 0)
+        *(int **)(o + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
+    if (*(u8 *)(o + 0x78) < 8)
+    {
+        if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
+            func_001FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
+    }
+    return *(int **)(o + 0x40);
+}
+
+#ifdef NON_MATCHING
+// 0x00220EF8: still differs from the game.
+void func_00220EF8(char *arg0, char *arg1, const f32 *arg2, const void *arg3, f32 arg4, f32 arg5)
+{
+    VuVec up, p, push;
+    VuCopy(&up, *(char **)(*(char **)(arg0 + 8) + 0xC) + 0xC0);
+    if (arg5 > arg2[5])
+    {
+        func_001FDF58__FP14UnkCache1FDA70iPv(GetCache220EF8(arg1), arg3, &p);
+        VuScale(&push, &up, arg5 * -arg2[1] * arg4);
+        func_001D9248__FPcPCfPCv(*(char **)(arg0 + 8), &p, &push);
+    }
+}
+#endif
+
+extern "C" void func_001FA148__FP14IVP_ControllerPv(void *, void *);
+extern char D_002ADD20;
+extern char data_002ADD70;
+
+char *func_00221B18(char *arg0, char *arg1, const char *arg2)
+{
+    *(void **)arg0 = &data_002ADD70;
+    VuSetZero(arg0 + 0x10);
+    VuSetZero(arg0 + 0x20);
+    VuCopy(arg0 + 0x30, arg2 + 0x10);
+    f32 *k = (f32 *)(arg0 + 0x40);
+    f32 gain = *(f32 *)(arg2 + 0x20);
+    k[0] = gain;
+    k[1] = gain;
+    k[2] = gain;
+    *(f32 *)(arg0 + 0x50) = *(f32 *)arg2;
+    *(f32 *)(arg0 + 0x54) = *(f32 *)(arg2 + 4);
+    *(f32 *)(arg0 + 0x58) = *(f32 *)(arg2 + 8);
+    *(f32 *)(arg0 + 0x5C) = *(f32 *)(arg2 + 0xC);
+    *(int *)(arg0 + 0x60) = *(int *)(arg1 + 0x14);
+    void *core = *(void **)(arg1 + 0x9C);
+    *(char **)(arg0 + 0x64) = arg1;
+    *(void **)(arg0 + 0x68) = core;
+    func_001FA148__FP14IVP_ControllerPv(arg0, core);
+    *(int *)(arg0 + 0x70) = 0;
+    *(void **)arg0 = &D_002ADD20;
+    *(f32 *)(arg0 + 0xD0) = *(f32 *)(arg2 + 0x30);
+    *(f32 *)(arg0 + 0xD4) = *(f32 *)(arg2 + 0x34);
+    *(f32 *)(arg0 + 0xD8) = *(f32 *)(arg2 + 0x38);
+    *(f32 *)(arg0 + 0xDC) = *(f32 *)(arg2 + 0x3C);
+    *(f32 *)(arg0 + 0xE0) = *(f32 *)(arg2 + 0x40);
+    *(f32 *)(arg0 + 0x84) = 1.0f;
+    *(int *)(arg0 + 0x88) = 0;
+    VuSetZero(arg0 + 0xB0);
+    VuSetZero(arg0 + 0xC0);
+    VuSetZero(arg0 + 0x90);
+    VuSetZero(arg0 + 0xA0);
+    return arg0;
+}
+
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+extern "C" void func_0020B428__FPCfPf(const void *, void *);
+struct Quad221970 { f32 x, y, z, w; } __attribute__((aligned(16)));
+
+inline void SetTarget221970(char *arg0, const f32 *pos)
+{
+    f32 *target = (f32 *)(arg0 + 0x10);
+    f32 x = pos[0] - target[0];
+    f32 y = pos[1] - target[1];
+    f32 z = pos[2] - target[2];
+    if (x * x + y * y + z * z != 0.0f)
+    {
+        *(Quad221970 *)target = *(const Quad221970 *)pos;
+        func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
+    }
+}
+
+void func_00221970(char *arg0, const char *arg1, const void *arg2, const f32 *arg3)
+{
+    if (!((int)(*(u64 *)(*(char **)(arg0 + 0x64) + 0x78) >> 10) & 3))
+    {
+        VuMat m;
+        VuVec shift, to;
+        func_0020B428__FPCfPf(arg2, &m);
+        MatMulVec209B20__FPvN20(&m, arg1 + 0x30, &m.pos);
+        VuCopy(&shift, &m.pos);
+        f32 x = arg3[0] - shift.x;
+        f32 y = arg3[1] - shift.y;
+        f32 z = arg3[2] - shift.z;
+        to.x = x;
+        to.y = y;
+        to.z = z;
+        SetTarget221970(arg0, &to.x);
+    }
+    else
+        SetTarget221970(arg0, arg3);
+}

@@ -892,3 +892,79 @@ f32 func_001D6F40(char *arg0, const void *arg1, const void *arg2)
     return 1.0f / (*(f32 *)(arg0 + 0x4C) + Length208178__8PhysVec3(&v));
 }
 #endif
+
+#include "common/vu0.h"
+
+extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(void *, void *, void *);
+extern "C" void func_001FD848__FP14UnkCache1FDA70T0(void *, void *);
+extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" void func_001FDFC8__FP14UnkCache1FDA70PvT1(void *, void *, void *);
+
+// Brings the position cache of an object up to date and returns it.
+static inline int *GetCache1D41A8(char *o)
+{
+    if (*(int **)(o + 0x40) == 0)
+        *(int **)(o + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
+    if (*(u8 *)(o + 0x78) < 8)
+    {
+        if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
+            func_001FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
+    }
+    return *(int **)(o + 0x40);
+}
+
+char *func_001D41A8(char *arg0, char *arg1, char *arg2)
+{
+    *(char **)(arg0 + 0x40) = arg1;
+    *(char **)(arg0 + 0x44) = arg2;
+    int *cache = GetCache1D41A8(arg2);
+    CacheRowsMulPoint1FDEF8__FPCcPCvPv(cache, arg1 + 0x10, arg0);
+    func_001FDFC8__FP14UnkCache1FDA70PvT1(cache, arg1 + 0x40, arg0 + 0x30);
+    *(f32 *)(arg0 + 0x48) = *(f32 *)(arg1 + 0x50);
+    VuAddScaled(arg0 + 0x20, arg0, arg0 + 0x30, *(f32 *)(arg0 + 0x48));
+    VuCopy(arg0 + 0x10, arg0);
+    VuAddScaled(arg0 + 0x10, arg0 + 0x10, arg0 + 0x30, *(f32 *)(arg0 + 0x48) * 0.5f);
+    return arg0;
+}
+
+extern "C" f32 expf__Fv(f32);
+
+void func_001D7070(char *arg0, const void *arg1, f32 arg2, f32 arg3)
+{
+    VuVec a, k;
+    VuScale(&a, arg1, arg2);
+    if (a.x * a.x + a.y * a.y + a.z * a.z < 0.5f)
+    {
+        k.x = 1.0f - a.x;
+        k.y = 1.0f - a.y;
+        k.z = 1.0f - a.z;
+    }
+    else
+    {
+        f32 x = expf__Fv(-a.x);
+        f32 y = expf__Fv(-a.y);
+        f32 z = expf__Fv(-a.z);
+        k.x = x;
+        k.y = y;
+        k.z = z;
+    }
+    f32 t = arg3 * arg2;
+    if (t < 0.25f)
+        arg3 = 1.0f - t;
+    else
+        arg3 = expf__Fv(-t);
+    f32 *spin = (f32 *)(arg0 + 0xA0);
+    f32 *speed = (f32 *)(arg0 + 0xB0);
+    f32 sx = spin[0] * k.x;
+    f32 sy = spin[1] * k.y;
+    f32 sz = spin[2] * k.z;
+    spin[0] = sx;
+    spin[1] = sy;
+    spin[2] = sz;
+    f32 vx = speed[0] * arg3;
+    f32 vy = speed[1] * arg3;
+    f32 vz = speed[2] * arg3;
+    speed[0] = vx;
+    speed[1] = vy;
+    speed[2] = vz;
+}

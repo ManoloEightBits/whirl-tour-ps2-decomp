@@ -426,26 +426,29 @@ void func_001E7188(UnkObj1E7188 *arg0)
 void func_001D9708(int);
 void func_001D8E28(int);
 
-#ifdef NON_MATCHING
-// 6/22 diffs each: addiu $a0 vs $s1 in a reverse pointer-array loop (also 0x001DA360, 0x001FA648).
 void func_001E4C58(int arg0)
 {
+    int n;
     int vec = arg0 + 0x2C;
-    for (int i = *(unsigned short *)(vec + 2) - 1; i >= 0; i--)
+    n = *(unsigned short *)(vec + 2) - 1;
+    for (int i = n; i >= 0; i--)
     {
-        func_001D9708(*(int *)(*(int *)(vec + 4) + i * 4));
+        n = vec;
+        func_001D9708(*(int *)(*(int *)(n + 4) + i * 4));
     }
 }
 
 void func_001E4CB0(int arg0)
 {
+    int n;
     int vec = arg0 + 0x2C;
-    for (int i = *(unsigned short *)(vec + 2) - 1; i >= 0; i--)
+    n = *(unsigned short *)(vec + 2) - 1;
+    for (int i = n; i >= 0; i--)
     {
-        func_001D8E28(*(int *)(*(int *)(vec + 4) + i * 4));
+        n = vec;
+        func_001D8E28(*(int *)(*(int *)(n + 4) + i * 4));
     }
 }
-#endif
 
 extern "C" int printf(const char *, ...);
 
@@ -665,32 +668,6 @@ void func_001E6830(UnkObj1E6830 *arg0, f32 arg1)
 void func_001D8E28(int); // 0x001D8E28
 void func_001D9708(int); // 0x001D9708
 
-struct UnkVec1E4C58
-{
-    u16 cap;
-    u16 len;
-    int *elems;
-};
-
-static inline void IterVecRev1E4C58(UnkVec1E4C58 *v, void (*fn)(int))
-{
-    for (int i = v->len - 1; i >= 0; i--)
-        fn(v->elems[i]);
-}
-
-#ifdef NON_MATCHING
-// 0x001E4C58 / 0x001E4CB0: 6/22 diffs — addiu $a0, $a0, 0x2C scheduling.
-void func_001E4C58(char *arg0)
-{
-    IterVecRev1E4C58((UnkVec1E4C58 *)(arg0 + 0x2C), func_001D9708);
-}
-
-void func_001E4CB0(char *arg0)
-{
-    IterVecRev1E4C58((UnkVec1E4C58 *)(arg0 + 0x2C), func_001D8E28);
-}
-#endif
-
 struct UnkElem1E4D08
 {
     u64 pad00 : 32;
@@ -806,5 +783,36 @@ f32 func_001E4B70(char *arg0)
         sum += func_001D8CA0__FiPvT1(v1, sp0, sp10, pB0, p80, pA0);
     }
     return sum;
+}
+#endif
+
+#include "common/vu0.h"
+
+#ifdef NON_MATCHING
+// 0x001E4770: still differs from the game.
+void func_001E4770(char *arg0)
+{
+    char *cores = arg0 + 0x2C;
+    char *springs = arg0 + 0x34;
+    for (int i = *(u16 *)(cores + 2) - 1; i >= 0; i--)
+    {
+        u64 *core = (*(u64 ***)(cores + 4))[i];
+        *core = (*core & ~3ULL) | 1;
+        int count = 0;
+        for (int j = *(u16 *)(springs + 2) - 1; j >= 0; j--)
+        {
+            char *s = (*(char ***)(springs + 4))[j];
+            if (*(u64 **)(s + 0x30) == core || *(u64 **)(s + 0x34) == core)
+            {
+                if (!(((int)(**(u64 **)(s + 0x30) >> 2) | (int)(**(u64 **)(s + 0x34) >> 2)) & 3))
+                    count++;
+            }
+        }
+        if (count >= 2)
+        {
+            VuSetZero((char *)core + 0xB0);
+            VuSetZero((char *)core + 0xA0);
+        }
+    }
 }
 #endif

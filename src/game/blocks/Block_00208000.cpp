@@ -1163,3 +1163,150 @@ void func_002096A0(f32 *arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3,
     else
         VuSetZero(arg0 + 12);
 }
+
+#include "common/vu0.h"
+
+void VecSubProjected2083C0(void *d, const f32 *a, const f32 *b)
+{
+    f32 dot = -(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
+    VuAddScaled(d, a, b, dot);
+}
+
+f32 MatDeterminant209058(const f32 *m)
+{
+    VuVec c;
+    VuCross(&c, m + 4, m + 8);
+    return m[0] * c.x + m[1] * c.y + m[2] * c.z;
+}
+
+void func_00208B58(const void *arg0, const void *arg1, void *arg2)
+{
+    const f32 *plane = (const f32 *)arg0;
+    const f32 *p = (const f32 *)arg1;
+    f32 dist = plane[0] * p[0] + plane[1] * p[1] + plane[2] * p[2] + plane[3];
+    f32 len = plane[0] * plane[0] + plane[1] * plane[1] + plane[2] * plane[2];
+    VuAddScaled(arg2, arg1, arg0, -dist / len);
+}
+
+void func_00208DE8(const f32 *arg0, const f32 *arg1, void *arg2)
+{
+    f32 dist = arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3];
+    f32 len = arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2];
+    VuAddScaled(arg2, arg1, arg0, -dist / len);
+}
+
+#ifdef NON_MATCHING
+// 0x00209BC0: still differs from the game.
+void func_00209BC0(f32 *arg0, const void *arg1)
+{
+    VuVec v;
+    VuDotRows(arg0, arg1, &v);
+    f32 *pos = arg0 + 12;
+    f32 z = pos[2], y = pos[1], x = pos[0];
+    x += v.x;
+    y += v.y;
+    z += v.z;
+    pos[0] = x;
+    pos[1] = y;
+    pos[2] = z;
+}
+#endif
+
+void func_00209800(const VuVec *arg0, const void *arg1, char *arg2)
+{
+    VuVec m[3];
+    for (int i = 0; i < 3; i++)
+        VuRowsMulVec(arg1, &arg0[i], &m[i]);
+    VuCopy(arg2, &m[0]);
+    VuCopy(arg2 + 0x10, &m[1]);
+    VuCopy(arg2 + 0x20, &m[2]);
+}
+
+void func_00209908(const VuVec *arg0, const void *arg1, char *arg2)
+{
+    VuVec m[3];
+    for (int i = 0; i < 3; i++)
+        VuDotRows(arg1, &arg0[i], &m[i]);
+    VuCopy(arg2, &m[0]);
+    VuCopy(arg2 + 0x10, &m[1]);
+    VuCopy(arg2 + 0x20, &m[2]);
+}
+
+#include "common/vu0.h"
+
+void MatMulVec209B20(void *, void *, void *);
+
+#ifdef NON_MATCHING
+// 0x00209708: still differs from the game.
+void func_00209708(const VuVec *arg0, const char *arg1, VuVec *arg2)
+{
+    VuVec v;
+    MatMulVec209B20((void *)arg1, (void *)&arg0[3], &v);
+    VuVec m[3];
+    for (int i = 0; i < 3; i++)
+        VuRowsMulVec(arg1, &arg0[i], &m[i]);
+    VuCopy(&arg2[0], &m[0]);
+    VuCopy(&arg2[1], &m[1]);
+    VuCopy(&arg2[2], &m[2]);
+    arg2[3].x = arg0[3].x + v.x;
+    arg2[3].y = arg0[3].y + v.y;
+    arg2[3].z = arg0[3].z + v.z;
+}
+#endif
+
+int VecParallel2085D8(const void *arg0, const void *arg1, f32 eps)
+{
+    VuVec a, b, c;
+    VuCopy(&a, arg0);
+    VuCopy(&b, arg1);
+    VuCross(&c, &a, &b);
+    if (c.x * c.x + c.y * c.y + c.z * c.z <= eps * eps * (a.x * a.x + a.y * a.y + a.z * a.z) * (b.x * b.x + b.y * b.y + b.z * b.z))
+        return 1;
+    return 0;
+}
+
+void func_00209490(void *arg0, void *arg1, void *arg2, void *arg3, int arg4)
+{
+    char *m = (char *)arg0;
+    VuCopy(m, arg1);
+    VuCopy(m + 0x10, arg2);
+    VuCopy(m + 0x20, arg3);
+    if (arg4 != 0)
+        VuCopy(m + 0x30, (void *)arg4);
+    else
+        VuSetZero(m + 0x30);
+}
+
+void MatMulVec209B20(void *m, void *v, void *d)
+{
+    VuDotRows(m, v, d);
+}
+
+#include "common/vu0.h"
+
+struct Vec209E08 { f32 k[3]; };
+
+void func_00209E08(f32 *arg0, const void *arg1)
+{
+    VuCopy(arg0, arg1);
+    Vec209E08 *v = (Vec209E08 *)arg0;
+    f32 best = 0.0f;
+    int pick = 0;
+    for (int i = 2; i >= 0; i--)
+    {
+        f32 a = __builtin_fabsf(v->k[i]);
+        if (a > best)
+        {
+            best = a;
+            pick = i;
+        }
+    }
+    int other = pick - 1;
+    if (other < 0)
+        other = 2;
+    f32 t = -v->k[pick];
+    v->k[pick] = t;
+    v->k[pick] = v->k[other];
+    v->k[other] = t;
+    VuCross(arg0, arg0, arg1);
+}

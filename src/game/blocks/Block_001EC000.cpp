@@ -585,3 +585,76 @@ void ClearPair1EEED8(char *arg0)
     VuSetZero(*(char **)(arg0 + 0x104) + 0x80);
     VuSetZero(*(char **)(arg0 + 0x104) + 0x90);
 }
+
+#include "common/vu0.h"
+
+struct Obj1EECA8 { char pad[0x100]; char *mCores[2]; };
+struct VtEntry1EECA8 { short delta; short pad; char (*fn)(void *, void *, void *); };
+
+void func_001EECA8(char *arg0, int arg1)
+{
+    char *core = ((Obj1EECA8 *)arg0)->mCores[arg1];
+    VuCopy(core + 0xB0, arg0 + 0x50 + arg1 * 16);
+    VuCopy(core + 0xA0, arg0 + 0x30 + arg1 * 16);
+    char *env = *(char **)(core + 0xC);
+    char *limits = *(char **)(env + 0x24);
+    if (*(short *)(core + 0x72) > *(int *)(limits + 8))
+    {
+        char *checker = *(char **)(env + 0x20);
+        VtEntry1EECA8 *vt = *(VtEntry1EECA8 **)(checker + 4);
+        *(char *)(core + 0x71) = vt[4].fn(checker + vt[4].delta, limits, core);
+    }
+}
+
+extern "C" f32 func_001D8B10__FPcPCvN21(void *, const void *, const void *, const void *);
+
+inline void CalcMass1EEF10(char *arg0, const void *dir)
+{
+    VuVec n, local;
+    VuCopy(&n, dir);
+    int i = 1;
+    char *out = arg0 + 8;
+    for (; i >= 0; i--, out -= 4)
+    {
+        ((void (*)(void *, void *, void *))MatTransposeMulVec209B60)(*(char **)(out + 0x18), &n, &local);
+        *(f32 *)out = func_001D8B10__FPcPCvN21(*(char **)(out + 0xFC), *(char **)(out + 0x104), &local, &n);
+        n.x = -n.x;
+        n.y = -n.y;
+        n.z = -n.z;
+    }
+    if ((int)(**(u64 **)(arg0 + 0x100) >> 2) & 3)
+        *(f32 *)(arg0 + 4) = *(f32 *)(arg0 + 8) * 100000.0f;
+    if ((int)(**(u64 **)(arg0 + 0x104) >> 2) & 3)
+        *(f32 *)(arg0 + 8) = *(f32 *)(arg0 + 4) * 100000.0f;
+}
+
+void func_001EEF10(char *arg0, const void *arg1)
+{
+    VuVec n, local;
+    VuCopy(&n, arg1);
+    int i = 1;
+    char *out = arg0 + 8;
+    for (; i >= 0; i--, out -= 4)
+    {
+        ((void (*)(void *, void *, void *))MatTransposeMulVec209B60)(*(char **)(out + 0x18), &n, &local);
+        *(f32 *)out = func_001D8B10__FPcPCvN21(*(char **)(out + 0xFC), *(char **)(out + 0x104), &local, &n);
+        n.x = -n.x;
+        n.y = -n.y;
+        n.z = -n.z;
+    }
+    if ((int)(**(u64 **)(arg0 + 0x100) >> 2) & 3)
+        *(f32 *)(arg0 + 4) = *(f32 *)(arg0 + 8) * 100000.0f;
+    if ((int)(**(u64 **)(arg0 + 0x104) >> 2) & 3)
+        *(f32 *)(arg0 + 8) = *(f32 *)(arg0 + 4) * 100000.0f;
+}
+
+f32 func_001ED228(char *arg0)
+{
+    CalcMass1EEF10(arg0, *(void **)(arg0 + 0x11C));
+    f32 *n = *(f32 **)(arg0 + 0x11C);
+    f32 *v = (f32 *)(arg0 + 0xB0);
+    f32 speed = -(v[0] * n[0] + v[1] * n[1] + v[2] * n[2]);
+    f32 a = *(f32 *)(arg0 + 4);
+    f32 b = *(f32 *)(arg0 + 8);
+    return 2.0f * b * speed * (1.0f / (a + b)) * a;
+}

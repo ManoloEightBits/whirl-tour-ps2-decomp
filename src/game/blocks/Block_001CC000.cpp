@@ -89,3 +89,22 @@ void func_001CED08()
     data_002BC9F0[3][2] = data_001CE6E0;
     data_002BC9F0[3][3] = (void (*)())func_001CE900;
 }
+
+#include "common/vu0.h"
+
+extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
+
+f32 func_001CEE08(const char *arg0, const void *arg1, const void *arg2)
+{
+    VuVec a, n, b, d;
+    MatTransformPoint209AD8(arg1, arg0 + 0x20, &a);
+    VuDotRowsAdd(arg2, arg0 + 0x40, &b);
+    VuDotRows(arg2, arg0 + 0x30, &n);
+    f32 x = a.x - b.x;
+    f32 y = a.y - b.y;
+    f32 z = a.z - b.z;
+    d.x = x;
+    d.y = y;
+    d.z = z;
+    return d.x * n.x + d.y * n.y + d.z * n.z;
+}

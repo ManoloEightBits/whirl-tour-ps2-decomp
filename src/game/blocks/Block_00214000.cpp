@@ -120,3 +120,56 @@ int func_00214658(int arg0, int arg1)
     }
     return crc | 0x80000000U;
 }
+
+#include "common/vu0.h"
+
+void func_002140B8(const void *arg0, char *arg1, char *arg2, void *arg3)
+{
+    VuVec a, b, c;
+    VuCopy(&c, arg0);
+    VuCopy(&b, &c);
+    VuDotRowsAdd(*(char **)(arg1 + 8) + 0x20, &b, &a);
+    VuRowsMulPoint(*(char **)(arg2 + 8) + 0x20, &a, arg3);
+}
+
+#include "common/vu0.h"
+
+extern int data_0027C0D8[];
+
+f32 func_002142E8(char *arg0, char *arg1, const f32 *arg2)
+{
+    VuVec *points = (VuVec *)(arg0 + *(int *)arg0);
+    const VuVec *b = &points[*(u16 *)(arg1 + data_0027C0D8[((int)arg1 & 0xC) >> 2])];
+    const VuVec *a = &points[*(u16 *)arg1];
+    VuVec c;
+    VuCrossFrom(&c, a, b, arg2);
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    f32 inv = 1.0f / (x * x + y * y + z * z);
+    return (c.x * c.x + c.y * c.y + c.z * c.z) * inv;
+}
+
+extern int data_0027C0E8[];
+
+void func_002141E8(const char *arg0, const char *arg1, void *arg2)
+{
+    const char *e2 = arg0 + data_0027C0D8[((int)arg0 & 0xC) >> 2];
+    const char *e1 = arg0 + data_0027C0E8[((int)arg0 & 0xC) >> 2];
+    VuVec *points = (VuVec *)(arg1 + *(int *)arg1);
+    const VuVec *o = &points[*(u16 *)arg0];
+    const VuVec *c = &points[*(u16 *)e2];
+    const VuVec *b = &points[*(u16 *)e1];
+    VuCrossFrom(arg2, o, b, c);
+}
+
+void func_00214268(const char *arg0, const char *arg1, void *arg2)
+{
+    const char *e2 = arg0 + data_0027C0D8[((int)arg0 & 0xC) >> 2];
+    const char *e1 = arg0 + data_0027C0E8[((int)arg0 & 0xC) >> 2];
+    VuVec *points = (VuVec *)(arg1 + *(int *)arg1);
+    const VuVec *o = &points[*(u16 *)arg0];
+    const VuVec *c = &points[*(u16 *)e2];
+    const VuVec *b = &points[*(u16 *)e1];
+    VuCrossFrom(arg2, o, b, c);
+}

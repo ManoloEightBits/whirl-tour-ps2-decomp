@@ -895,3 +895,93 @@ void func_001FA5A0(char *arg0, f32 *arg1, char *arg2)
         VuAddScaled((char *)obj + 0xB0, (char *)obj + 0xB0, arg0 + 0x10, *arg1);
     }
 }
+
+#include "common/vu0.h"
+
+extern "C" void func_0020B428__FPCfPf(const void *, void *);
+
+void func_001FA6A0(char *arg0, const f32 *arg1)
+{
+    f32 dt = arg1[0] - *(f32 *)(arg0 + 0x74) + arg1[1] - *(f32 *)(arg0 + 0x78);
+    func_0020B428__FPCfPf(arg0 + 0xF0, arg0 + 0x100);
+    VuAddScaled(arg0 + 0x130, arg0 + 0xC0, arg0 + 0xD0, dt);
+}
+
+void func_001FB948(char *arg0, char *arg1, char *arg2, const f32 *arg3)
+{
+    if (arg1 != 0)
+        VuAddScaled(arg1 + 0xA0, arg1 + 0xA0, arg0 + 0x80, *arg3);
+    if (arg2 != 0)
+        VuAddScaled(arg2 + 0xA0, arg2 + 0xA0, arg0 + 0xB0, -*arg3);
+}
+
+#include "common/vu0.h"
+
+void func_001FB890(char *arg0, char *arg1, char *arg2, const f32 *arg3)
+{
+    if (arg1 != 0)
+    {
+        VuAddScaled(arg1 + 0xA0, arg1 + 0xA0, arg0 + 0x80, arg3[0]);
+        VuAddScaled(arg1 + 0xA0, arg1 + 0xA0, arg0 + 0x90, arg3[1]);
+    }
+    if (arg2 != 0)
+    {
+        VuAddScaled(arg2 + 0xA0, arg2 + 0xA0, arg0 + 0xB0, -arg3[0]);
+        VuAddScaled(arg2 + 0xA0, arg2 + 0xA0, arg0 + 0xC0, -arg3[1]);
+    }
+}
+
+#ifdef NON_MATCHING
+// 0x001FB6C0: still differs from the game.
+void func_001FB6C0(char *arg0, char *arg1, char *arg2, const f32 *arg3)
+{
+    if (arg1 != 0)
+    {
+        VuAddScaled(arg1 + 0xB0, arg1 + 0xB0, *(char **)arg0, *(f32 *)(arg1 + 0x4C) * arg3[0]);
+        VuAddScaled(arg1 + 0xA0, arg1 + 0xA0, arg0 + 0x80, arg3[0]);
+    }
+    if (arg2 != 0)
+    {
+        VuAddScaled(arg2 + 0xB0, arg2 + 0xB0, *(char **)arg0, -arg3[0] * *(f32 *)(arg2 + 0x4C));
+        VuAddScaled(arg2 + 0xA0, arg2 + 0xA0, arg0 + 0xB0, -arg3[0]);
+    }
+}
+#endif
+
+#include "common/vu0.h"
+
+void func_001FB790(char *arg0, char *arg1, char *arg2, const f32 *arg3)
+{
+    if (arg1 != 0)
+    {
+        VuAddScaled(arg1 + 0xA0, arg1 + 0xA0, arg0 + 0x80, arg3[0]);
+        VuAddScaled(arg1 + 0xA0, arg1 + 0xA0, arg0 + 0x90, arg3[1]);
+        VuAddScaled(arg1 + 0xA0, arg1 + 0xA0, arg0 + 0xA0, arg3[2]);
+    }
+    if (arg2 != 0)
+    {
+        VuAddScaled(arg2 + 0xA0, arg2 + 0xA0, arg0 + 0xB0, -arg3[0]);
+        VuAddScaled(arg2 + 0xA0, arg2 + 0xA0, arg0 + 0xC0, -arg3[1]);
+        VuAddScaled(arg2 + 0xA0, arg2 + 0xA0, arg0 + 0xD0, -arg3[2]);
+    }
+}
+
+void func_001FB550(char *arg0, char *arg1, char *arg2, const f32 *arg3)
+{
+    if (arg1 != 0)
+    {
+        f32 mass = *(f32 *)(arg1 + 0x4C);
+        VuAddScaled(arg1 + 0xB0, arg1 + 0xB0, *(char **)arg0, arg3[0] * mass);
+        VuAddScaled(arg1 + 0xB0, arg1 + 0xB0, *(char **)(arg0 + 4), arg3[1] * mass);
+        VuAddScaled(arg1 + 0xA0, arg1 + 0xA0, arg0 + 0x80, arg3[0]);
+        VuAddScaled(arg1 + 0xA0, arg1 + 0xA0, arg0 + 0x90, arg3[1]);
+    }
+    if (arg2 != 0)
+    {
+        f32 mass = *(f32 *)(arg2 + 0x4C);
+        VuAddScaled(arg2 + 0xB0, arg2 + 0xB0, *(char **)arg0, -arg3[0] * mass);
+        VuAddScaled(arg2 + 0xB0, arg2 + 0xB0, *(char **)(arg0 + 4), -arg3[1] * mass);
+        VuAddScaled(arg2 + 0xA0, arg2 + 0xA0, arg0 + 0xB0, -arg3[0]);
+        VuAddScaled(arg2 + 0xA0, arg2 + 0xA0, arg0 + 0xC0, -arg3[1]);
+    }
+}

@@ -600,15 +600,17 @@ struct UnkObj1DA3B8
     char pad00[0x5C];
     UnkVec1DA3B8 mVec5C;
 };
-#ifdef NON_MATCHING
-// 0x001DA3B8: 6 of 22 diffs (PtrVec $a0 -> $s1 after bltz pattern).
 void func_001DA3B8(UnkObj1DA3B8 *arg0)
 {
-    UnkVec1DA3B8 *v = &arg0->mVec5C;
-    for (int i = v->mCount - 1; i >= 0; i--)
-        func_001F3570(v->mData[i]);
+    int n;
+    int vec = (int)arg0 + 0x5C;
+    n = ((UnkVec1DA3B8 *)vec)->mCount - 1;
+    for (int i = n; i >= 0; i--)
+    {
+        n = vec;
+        func_001F3570(((UnkVec1DA3B8 *)n)->mData[i]);
+    }
 }
-#endif
 
 extern "C" void *memset(void *, int, u32);
 void *__builtin_new(u32);
@@ -1071,26 +1073,396 @@ void func_001DBEB0(char *arg0, const void *arg1)
 extern "C" void func_0020B428__FPCfPf(const void *, void *);
 extern "C" void func_0020B8F0__FiPvT1f(void *, const void *, const void *, f32);
 typedef int Quad1D8D40 __attribute__((mode(TI)));
+struct Quat1D9B50 { f32 x, y, z, w; } __attribute__((aligned(16)));
+struct QuadMat1D8D40 { Quad1D8D40 row[4]; };
 
-#ifdef NON_MATCHING
-// 0x001D8D40: still differs from the game.
 void func_001D8D40(char *arg0, const f32 *arg1, char *arg2)
 {
     if (*(u8 *)(arg0 + 0x70) < 8)
     {
-        f32 dt = arg1[0] - *(f32 *)(arg0 + 0x74) + arg1[1] - *(f32 *)(arg0 + 0x78);
+        f32 t = arg1[0] - *(f32 *)(arg0 + 0x74) + arg1[1] - *(f32 *)(arg0 + 0x78);
+        f32 dt = t;
         if (dt != 0.0f)
         {
-            VuVec q;
-            func_0020B8F0__FiPvT1f(&q, arg0 + 0xE0, arg0 + 0xF0, dt * *(f32 *)(arg0 + 0x7C));
-            func_0020B428__FPCfPf(&q, arg2);
-            VuAddScaled(arg2 + 0x30, arg0 + 0xC0, arg0 + 0xD0, dt);
-            return;
+        VuVec q;
+        func_0020B8F0__FiPvT1f(&q, arg0 + 0xE0, arg0 + 0xF0, dt * *(f32 *)(arg0 + 0x7C));
+        func_0020B428__FPCfPf(&q, arg2);
+        VuAddScaled(arg2 + 0x30, arg0 + 0xC0, arg0 + 0xD0, dt);
+        return;
         }
     }
-    ((Quad1D8D40 *)arg2)[0] = *(Quad1D8D40 *)(arg0 + 0x100);
-    ((Quad1D8D40 *)arg2)[1] = *(Quad1D8D40 *)(arg0 + 0x110);
-    ((Quad1D8D40 *)arg2)[2] = *(Quad1D8D40 *)(arg0 + 0x120);
-    ((Quad1D8D40 *)arg2)[3] = *(Quad1D8D40 *)(arg0 + 0x130);
+    *(QuadMat1D8D40 *)arg2 = *(QuadMat1D8D40 *)(arg0 + 0x100);
+}
+
+#include "common/vu0.h"
+
+#ifdef NON_MATCHING
+// 0x001D9B50: still differs from the game.
+void func_001D9B50(char *arg0)
+{
+    VuCopy(arg0 + 0xA0, *(char **)(arg0 + 0x1C4));
+    Quat1D9B50 q = *(Quat1D9B50 *)(*(char **)(arg0 + 0x1C4) + 0x10);
+    *(Quat1D9B50 *)(arg0 + 0xF0) = q;
+    *(int *)(arg0 + 0x1C4) = 0;
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001D9788: still differs from the game.
+void func_001D9788(char *arg0, const f32 *arg1)
+{
+    *(f32 *)(arg0 + 0x7C) = arg1[1];
+    *(Quad1D8D40 *)(arg0 + 0xF0) = *(Quad1D8D40 *)(arg0 + 0xE0);
+    *(int *)(arg0 + 0x154) = 0;
+    VuSetZero(arg0 + 0xB0);
+    VuSetZero(arg0 + 0xD0);
+    f32 *axis = (f32 *)(arg0 + 0x140);
+    *(int *)(arg0 + 0x158) = 0;
+    *(int *)(arg0 + 0x150) = 0;
+    axis[0] = 1.0f;
+    axis[1] = 0.0f;
+    axis[2] = 0.0f;
+}
+#endif
+
+inline void VecMul1D8000(VuVec *d, const f32 *a, const f32 *b)
+{
+    f32 x = a[0] * b[0];
+    f32 y = a[1] * b[1];
+    f32 z = a[2] * b[2];
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+void func_001D9500(char *arg0, const f32 *arg1, void *arg2, f32 arg3)
+{
+    const f32 *k = (f32 *)(arg0 + 0x40);
+    VuVec v;
+    v.x = arg1[0] * k[0];
+    v.y = arg1[1] * k[1];
+    v.z = arg1[2] * k[2];
+    VuScale(arg2, &v, arg3);
+}
+
+void func_001D95E0(char *arg0, const f32 *arg1, f32 arg2)
+{
+    const f32 *k = (f32 *)(arg0 + 0x40);
+    VuVec v;
+    v.x = arg1[0] * k[0];
+    v.y = arg1[1] * k[1];
+    v.z = arg1[2] * k[2];
+    VuAddScaled(arg0 + 0x80, arg0 + 0x80, &v, arg2);
+}
+
+void func_001D9640(char *arg0, const f32 *arg1, f32 arg2)
+{
+    const f32 *k = (f32 *)(arg0 + 0x40);
+    VuVec v;
+    v.x = arg1[0] * k[0];
+    v.y = arg1[1] * k[1];
+    v.z = arg1[2] * k[2];
+    VuAddScaled(arg0 + 0xA0, arg0 + 0xA0, &v, arg2);
+}
+
+void func_001D9490(char *arg0, const void *arg1, const void *arg2, const void *arg3, void *arg4, VuVec *arg5)
+{
+    VuVec v;
+    VuCross(&v, arg1, arg2);
+    VecMul1D8000(arg5, &v.x, (f32 *)(arg0 + 0x40));
+    VuScale(arg4, arg3, *(f32 *)(arg0 + 0x4C));
+}
+
+
+void func_001D9400(char *arg0, int arg1, f32 arg2)
+{
+    VuVec local;
+    MatTransposeMulVec209B60((int)(arg0 + 0x100), arg1, (int)&local);
+    const f32 *k = (f32 *)(arg0 + 0x40);
+    VuVec v;
+    v.x = local.x * k[0];
+    v.y = local.y * k[1];
+    v.z = local.z * k[2];
+    VuAddScaled(arg0 + 0xA0, arg0 + 0xA0, &v, arg2);
+}
+
+void func_001D9370(char *arg0, int arg1, f32 arg2)
+{
+    VuVec local;
+    MatTransposeMulVec209B60((int)(arg0 + 0x100), arg1, (int)&local);
+    const f32 *k = (f32 *)(arg0 + 0x40);
+    VuVec v;
+    v.x = local.x * k[0];
+    v.y = local.y * k[1];
+    v.z = local.z * k[2];
+    VuAddScaled(arg0 + 0x80, arg0 + 0x80, &v, arg2);
+}
+
+inline void VecAdd1D8000(f32 *d, const f32 *a)
+{
+    f32 x = d[0] + a[0];
+    f32 y = d[1] + a[1];
+    f32 z = d[2] + a[2];
+    d[0] = x;
+    d[1] = y;
+    d[2] = z;
+}
+
+void func_001D8600(char *arg0, const void *arg1, const f32 *arg2, const void *arg3, f32 *arg4)
+{
+    VuVec v;
+    VuCross(&v, arg3, arg1);
+    VuDotRows(arg0 + 0x100, &v, arg4);
+    VecAdd1D8000(arg4, arg2);
+}
+
+void func_001D8F58(char *arg0, const void *arg1, f32 *arg2)
+{
+    const f32 *add = (f32 *)(arg0 + 0xB0);
+    VuVec v;
+    VuCross(&v, arg0 + 0xA0, arg1);
+    VuDotRows(arg0 + 0x100, &v, arg2);
+    VecAdd1D8000(arg2, add);
+}
+
+struct Times1D9A48 { f32 now, step; char *env; };
+
+#ifdef NON_MATCHING
+// 0x001D9A48: still differs from the game.
+void func_001D9A48(char *arg0)
+{
+    *(char *)(arg0 + 0x70) = 8;
+    VuSetZero(arg0 + 0xB0);
+    VuSetZero(arg0 + 0xA0);
+    VuSetZero(arg0 + 0x90);
+    VuSetZero(arg0 + 0x80);
+    VuSetZero(arg0 + 0xD0);
+    char *env = *(char **)(arg0 + 0xC);
+    Times1D9A48 t;
+    t.env = env;
+    t.now = *(f32 *)(env + 0xAC);
+    t.step = *(f32 *)(env + 0xB0);
+    *(f32 *)(arg0 + 0x7C) = t.step;
+    *(Quad1D8D40 *)(arg0 + 0xF0) = *(Quad1D8D40 *)(arg0 + 0xE0);
+    *(int *)(arg0 + 0x154) = 0;
+    VuSetZero(arg0 + 0xB0);
+    VuSetZero(arg0 + 0xD0);
+    int *axis = (int *)(arg0 + 0x140);
+    *(int *)(arg0 + 0x150) = 0;
+    *(f32 *)(arg0 + 0x140) = 1.0f;
+    *(int *)(arg0 + 0x158) = 0;
+    axis[2] = 0;
+    axis[1] = 0;
+}
+#endif
+
+#include "common/vu0.h"
+
+f32 func_001D8B10(char *arg0, const void *arg1, const void *arg2, const void *arg3)
+{
+    VuVec a, b, c, d;
+    func_001D9490(arg0, arg1, arg2, arg3, &a, &b);
+    VuVec *sum = &c;
+    VuCross(&d, &b, arg1);
+    VuDotRows(arg0 + 0x100, &d, sum);
+    c.x += a.x;
+    c.y += a.y;
+    c.z += a.z;
+    return 1.0f / Length208178__8PhysVec3(sum);
+}
+
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+
+void func_001D8690(char *arg0, const f32 *arg1, f32 *arg2)
+{
+    VuVec w, r, c;
+    MatMulVec209B20__FPvN20(arg0 + 0x100, arg0 + 0xA0, &w);
+    f32 *pos = (f32 *)(arg0 + 0x130);
+    r.x = arg1[0] - pos[0];
+    r.y = arg1[1] - pos[1];
+    r.z = arg1[2] - pos[2];
+    VuCross(&c, &w, &r);
+    f32 *vel = (f32 *)(arg0 + 0xB0);
+    f32 x = vel[0] + c.x;
+    f32 y = vel[1] + c.y;
+    f32 z = vel[2] + c.z;
+    arg2[0] = x;
+    arg2[1] = y;
+    arg2[2] = z;
+}
+
+void func_001D9708(int arg0)
+{
+    f32 *a = (f32 *)(arg0 + 0xA0);
+    f32 *da = (f32 *)(arg0 + 0x80);
+    f32 x = a[0] + da[0];
+    f32 y = a[1] + da[1];
+    f32 z = a[2] + da[2];
+    a[0] = x;
+    a[1] = y;
+    a[2] = z;
+    f32 *b = (f32 *)(arg0 + 0xB0);
+    f32 *db = (f32 *)(arg0 + 0x90);
+    f32 x2 = b[0] + db[0];
+    f32 y2 = b[1] + db[1];
+    f32 z2 = b[2] + db[2];
+    b[0] = x2;
+    b[1] = y2;
+    b[2] = z2;
+    VuSetZero(db);
+    VuSetZero(da);
+}
+
+#include "common/vu0.h"
+
+extern "C" void VecCross208410(void *, const void *, const void *);
+
+#ifdef NON_MATCHING
+// 0x001D9120: still differs from the game.
+void func_001D9120(char *arg0, const f32 *arg1, const void *arg2)
+{
+    f32 *pos = (f32 *)(arg0 + 0x130);
+    VuVec d, c;
+    f32 x = arg1[0] - pos[0];
+    f32 y = arg1[1] - pos[1];
+    f32 z = arg1[2] - pos[2];
+    d.x = x;
+    d.y = y;
+    d.z = z;
+    char *rot = arg0 + 0x100;
+    VecCross208410(&c, &d, arg2);
+    VuRowsMulVec(rot, &c, &c);
+    f32 *k = (f32 *)(arg0 + 0x40);
+    x = c.x * k[0];
+    y = c.y * k[1];
+    z = c.z * k[2];
+    c.x = x;
+    c.y = y;
+    c.z = z;
+    f32 *w = (f32 *)(arg0 + 0xA0);
+    f32 wx = w[0] + c.x;
+    f32 wy = w[1] + c.y;
+    f32 wz = w[2] + c.z;
+    w[0] = wx;
+    w[1] = wy;
+    w[2] = wz;
+    VuAddScaled(arg0 + 0xB0, arg0 + 0xB0, arg2, *(f32 *)(arg0 + 0x4C));
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001D9248: still differs from the game.
+void func_001D9248(char *arg0, const f32 *arg1, const void *arg2)
+{
+    f32 *pos = (f32 *)(arg0 + 0x130);
+    VuVec d, c;
+    char *rot = arg0 + 0x100;
+    d.x = arg1[0] - pos[0];
+    d.y = arg1[1] - pos[1];
+    d.z = arg1[2] - pos[2];
+    VecCross208410(&c, &d, arg2);
+    VuRowsMulVec(rot, &c, &c);
+    f32 *k = (f32 *)(arg0 + 0x40);
+    c.x = k[0] * c.x;
+    c.y = k[1] * c.y;
+    c.z = k[2] * c.z;
+    f32 *w = (f32 *)(arg0 + 0x80);
+    f32 wx = w[0] + c.x;
+    f32 wy = w[1] + c.y;
+    f32 wz = w[2] + c.z;
+    w[0] = wx;
+    w[1] = wy;
+    w[2] = wz;
+    VuAddScaled(arg0 + 0x90, arg0 + 0x90, arg2, *(f32 *)(arg0 + 0x4C));
+}
+#endif
+
+extern "C" void func_0020B4D0__Fv(void *, void *);
+extern "C" void func_00209708__FPvN20(void *, void *, void *);
+
+void func_001D9BB8(char *arg0, void *arg1)
+{
+    func_00209708__FPvN20(arg0 + 0x100, arg1, arg0 + 0x100);
+    VuCopy(arg0 + 0xC0, arg0 + 0x130);
+    func_0020B4D0__Fv(arg0 + 0xE0, arg0 + 0x100);
+    do {
+        *(Quad1D8D40 *)(arg0 + 0xF0) = *(Quad1D8D40 *)(arg0 + 0xE0);
+    } while (0);
+}
+
+inline int IsFixed1D8760(const char *core)
+{
+    return (int)(*(const u64 *)core >> 2) & 3;
+}
+
+// Speed of a point of a core, from its turn and its own speed.
+inline void PointSpeed1D8760(const char *core, const void *p, f32 *out)
+{
+    VuVec c;
+    const f32 *speed = (const f32 *)(core + 0xB0);
+    VuCross(&c, core + 0xA0, p);
+    VuDotRows(core + 0x100, &c, out);
+    f32 x = out[0] + speed[0];
+    f32 y = out[1] + speed[1];
+    f32 z = out[2] + speed[2];
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
+}
+
+#ifdef NON_MATCHING
+// 0x001D8760: still differs from the game.
+void func_001D8760(const char *arg0, const char *arg1, const void *arg2, const void *arg3, f32 *arg4)
+{
+    if (arg0 != 0 && !IsFixed1D8760(arg0))
+        PointSpeed1D8760(arg0, arg2, arg4);
+    else
+        VuSetZero(arg4);
+    if (arg1 != 0 && !IsFixed1D8760(arg1))
+    {
+        VuVec v, c;
+        VuVec *out = &v;
+        const f32 *speed = (const f32 *)(arg1 + 0xB0);
+        VuCross(&c, arg1 + 0xA0, arg3);
+        VuDotRows(arg1 + 0x100, &c, out);
+        v.x += speed[0];
+        v.y += speed[1];
+        v.z += speed[2];
+        arg4[0] -= v.x;
+        arg4[1] -= v.y;
+        arg4[2] -= v.z;
+    }
+}
+#endif
+
+void func_001D88F0(const char *arg0, const char *arg1, const void *arg2, const void *arg3, const f32 *arg4, const void *arg5, const f32 *arg6, const void *arg7, f32 *arg8)
+{
+    VuVec a, b;
+    if (!IsFixed1D8760(arg0))
+    {
+        VuVec *out = &a;
+        VuVec c;
+        VuCross(&c, arg5, arg2);
+        VuDotRows(arg0 + 0x100, &c, out);
+        a.x += arg4[0];
+        a.y += arg4[1];
+        a.z += arg4[2];
+    }
+    else
+        VuSetZero(&a);
+    if (!IsFixed1D8760(arg1))
+    {
+        VuVec *out = &b;
+        VuVec c;
+        VuCross(&c, arg7, arg3);
+        VuDotRows(arg1 + 0x100, &c, out);
+        b.x += arg6[0];
+        b.y += arg6[1];
+        b.z += arg6[2];
+    }
+    else
+        VuSetZero(&b);
+    arg8[0] = a.x - b.x;
+    arg8[1] = a.y - b.y;
+    arg8[2] = a.z - b.z;
+}

@@ -1307,3 +1307,56 @@ char *func_002108B8(char *arg0, int arg1)
     *(int *)(arg0 + 0xC) = 0;
     return arg0;
 }
+
+#include "common/vu0.h"
+
+void func_00214040(const void *arg0, char *arg1, char *arg2, void *arg3)
+{
+    VuVec v;
+    VuDotRows(*(char **)(arg1 + 8) + 0x20, arg0, &v);
+    VuRowsMulVec(*(char **)(arg2 + 8) + 0x20, &v, arg3);
+}
+
+void func_00213FA8(const u16 *arg0, char *arg1, char *arg2, void *arg3)
+{
+    VuVec v;
+    const VuVec *p = *(VuVec **)arg1 + *arg0;
+    VuDotRowsAdd(*(char **)(arg1 + 8) + 0x20, p, &v);
+    VuRowsMulPoint(*(char **)(arg2 + 8) + 0x20, &v, arg3);
+}
+
+#ifdef NON_MATCHING
+// 0x00212508: still differs from the game.
+void func_00212508(char *arg0, void *arg1, void *arg2)
+{
+    char *tri = arg0 + 0x10;
+    VuVec lo, hi;
+    const VuVec *first = (VuVec *)(arg0 + *(int *)arg0) + *(u16 *)(arg0 + 0x14);
+    VuCopy(&lo, first);
+    VuCopy(&hi, first);
+    for (int i = *(short *)(arg0 + 0xC) - 1; i >= 0; i--)
+    {
+        char *edge = tri + 4;
+        for (int j = 2; j >= 0; j--)
+        {
+            const VuVec *p = (VuVec *)(arg0 + *(int *)arg0) + *(u16 *)edge;
+            if (p->x < lo.x)
+                lo.x = p->x;
+            else if (p->x > hi.x)
+                hi.x = p->x;
+            if (p->y < lo.y)
+                lo.y = p->y;
+            else if (p->y > hi.y)
+                hi.y = p->y;
+            if (p->z < lo.z)
+                lo.z = p->z;
+            else if (p->z > hi.z)
+                hi.z = p->z;
+            edge += *(int *)(&data_0027C0D8 + ((int)edge & 0xC));
+        }
+        tri += 0x10;
+    }
+    VuCopy(arg1, &lo);
+    VuCopy(arg2, &hi);
+}
+#endif

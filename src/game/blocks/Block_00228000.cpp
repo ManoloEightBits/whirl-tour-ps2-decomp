@@ -159,15 +159,29 @@ void func_00229068(void)
     func_00229090();
 }
 
-void func_00228BC8(UnkObj2289A8 *arg0, UnkVecPair2289A8 *arg1, UnkVecPair2289A8 *arg2)
-{
-    arg0->b = *arg1;
-    arg0->a = *arg2;
-    VecNormalize208288(arg0);
-}
 #endif
 
 #include "common/vu0.h"
+
+struct Quad228BC8 { f32 x, y, z, w; } __attribute__((aligned(16)));
+
+// A vector argument passed by value: copied with VU0 to the stack and from there to the field.
+inline void SetVec228BC8(void *d, const void *s)
+{
+    Quad228BC8 q;
+    VuCopy(&q, s);
+    *(Quad228BC8 *)d = q;
+}
+
+void func_00228BC8(UnkObj2289A8 *arg0, UnkVecPair2289A8 *arg1, UnkVecPair2289A8 *arg2)
+{
+    Quad228BC8 q;
+    VuCopy(&q, arg1);
+    *(Quad228BC8 *)&arg0->b = q;
+    VuCopy(&q, arg2);
+    *(Quad228BC8 *)&arg0->a = q;
+    VecNormalize208288(arg0);
+}
 
 void func_00208B58(const void *, const void *, void *);
 void func_00209E08(f32 *, const void *);
@@ -198,3 +212,30 @@ void func_00228908(f32 *arg0, const f32 *arg1, f32 *arg2)
     arg2[1] = -arg2[1];
     arg2[2] = -arg2[2];
 }
+
+#ifdef NON_MATCHING
+// 0x00228D18: still differs from the game.
+int func_00228D18(const f32 *arg0, const char *arg1, void *arg2)
+{
+    const f32 *start = (const f32 *)(arg1 + 0x10);
+    const f32 *dir = (const f32 *)arg1;
+    VuVec end;
+    *(Quad228BC8 *)&end = *(const Quad228BC8 *)start;
+    end.x += dir[0];
+    end.y += dir[1];
+    end.z += dir[2];
+    f32 d0 = arg0[0] * start[0] + arg0[1] * start[1] + arg0[2] * start[2] + arg0[3];
+    f32 d1 = arg0[0] * end.x + arg0[1] * end.y + arg0[2] * end.z + arg0[3];
+    f32 diff = d1 - d0;
+    if (__builtin_fabsf(diff) < 1e-10f)
+    {
+        if (d0 >= 1e-10f)
+            return 0;
+        *(Quad228BC8 *)arg2 = *(const Quad228BC8 *)start;
+        VuCopy(arg2, start);
+        return 1;
+    }
+    VuAddScaled(arg2, start, arg1, -(d0 / diff));
+    return 1;
+}
+#endif

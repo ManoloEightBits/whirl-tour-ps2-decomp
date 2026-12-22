@@ -97,8 +97,8 @@ struct UnkIVPPoint16
     f32 x, y, z, w;
 } __attribute__((aligned(16)));
 
-#ifdef NON_MATCHING
-// 70 of 75 instructions differ: m.mVec30 = *arg2 uses VU0 lqc2/sqc2 and register pressure spills core/arg3.
+#include "common/vu0.h"
+
 extern "C" void func_001F45C0(UnkIVPObj1F48A0 *obj, const UnkIVPPoint16 *arg1, const UnkIVPPoint16 *arg2, int arg3)
 {
     void *core = obj->mCore9C;
@@ -106,13 +106,14 @@ extern "C" void func_001F45C0(UnkIVPObj1F48A0 *obj, const UnkIVPPoint16 *arg1, c
     UnkIVPPoint16 sp10 = *arg2;
     if (((int)(obj->mFlags78 >> 10) & 3) == 0)
     {
-        UnkIVPMat1F4 m;
+        VuMat m;
         func_0020B428(arg1, &m);
-        do { *(UnkIVPPoint16 *)&m.mVec30 = *arg2; } while (0);
-        UnkIVPPoint1F4 neg;
-        neg.x = -obj->mField30;
-        neg.y = -obj->mField34;
-        neg.z = -obj->mField38;
+        VuCopy(&m.pos, arg2);
+        VuVec neg;
+        const f32 *shift = &obj->mField30;
+        neg.x = -shift[0];
+        neg.y = -shift[1];
+        neg.z = -shift[2];
         MatTransformPoint209AD8(&m, &neg, &sp10);
     }
     if (obj->mField2C != 0)
@@ -122,7 +123,6 @@ extern "C" void func_001F45C0(UnkIVPObj1F48A0 *obj, const UnkIVPPoint16 *arg1, c
     void *sp70 = core;
     func_00223DC8(&sp70, &sp0, &sp10, arg3);
 }
-#endif
 
 #ifdef NON_MATCHING
 // Uses VU0 inline asm (lqc2/qmtc2.ni/vmulx.xyz/vadd.xyz/sqc2) and IVP_Time unaligned copy.
@@ -1216,4 +1216,48 @@ void GetVec1F4468(const char *arg0, void *d)
 void GetVec1F44B0(const char *arg0, void *d)
 {
     VuCopy(d, *(char **)(arg0 + 0x9C) + 0xB0);
+}
+
+#include "common/vu0.h"
+
+extern "C" void func_0020B428__FPCfPf(const void *, void *);
+extern "C" void func_0020B8F0__FiPvT1f(void *, void *, void *, f32);
+
+struct Time1F4148 { f32 base, frac; };
+
+inline f32 Since1F4148(Time1F4148 now, const Time1F4148 *then)
+{
+    return now.base - then->base + now.frac - then->frac;
+}
+
+void func_001F4148(char *arg0, const Time1F4148 *arg1, char *arg2)
+{
+    char *core = *(char **)(arg0 + 0x9C);
+    VuVec q;
+    func_0020B8F0__FiPvT1f(&q, core + 0xE0, core + 0xF0, Since1F4148(*arg1, (Time1F4148 *)(core + 0x74)) * *(f32 *)(core + 0x7C));
+    VuAddScaled(arg2 + 0x30, core + 0xC0, core + 0xD0, Since1F4148(*arg1, (Time1F4148 *)(core + 0x74)));
+    func_0020B428__FPCfPf(&q, arg2);
+    if (!((int)(*(u64 *)(arg0 + 0x78) >> 10) & 3))
+        MatTransformPoint209AD8(arg2, arg0 + 0x30, arg2 + 0x30);
+    if (*(void **)(arg0 + 0x2C) != 0)
+    {
+        VuQuatMul(&q, &q, *(void **)(arg0 + 0x2C));
+        func_0020B428__FPCfPf(&q, arg2);
+    }
+}
+
+void func_001F42B8(char *arg0, const Time1F4148 *arg1, void *arg2, void *arg3)
+{
+    char *core = *(char **)(arg0 + 0x9C);
+    func_0020B8F0__FiPvT1f(arg2, core + 0xE0, core + 0xF0, Since1F4148(*arg1, (Time1F4148 *)(core + 0x74)) * *(f32 *)(core + 0x7C));
+    VuAddScaled(arg3, core + 0xC0, core + 0xD0, Since1F4148(*arg1, (Time1F4148 *)(core + 0x74)));
+    if (!((int)(*(u64 *)(arg0 + 0x78) >> 10) & 3))
+    {
+        VuMat m;
+        func_0020B428__FPCfPf(arg2, &m);
+        VuCopy(&m.pos, arg3);
+        MatTransformPoint209AD8(&m, arg0 + 0x30, arg3);
+    }
+    if (*(void **)(arg0 + 0x2C) != 0)
+        VuQuatMul(arg2, arg2, *(void **)(arg0 + 0x2C));
 }

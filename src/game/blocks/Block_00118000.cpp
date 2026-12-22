@@ -508,3 +508,42 @@ void func_001191D0(s8 *arg0)
         p->mArr04[i].b = 0;
     }
 }
+
+#include "common/vu0.h"
+
+extern "C" void func_00117B30(int, int, void *, void *);
+extern "C" void func_001F45C0__FiP5Vec4fP5Vec3fi(int, void *, void *, int);
+
+struct Track118B50 { int first, second; };
+
+#ifdef NON_MATCHING
+// 0x00118B50: still differs from the game.
+void func_00118B50(char *arg0)
+{
+    Vec3f pos;
+    pos.x = pos.y = pos.z = 0.0f;
+    *(short *)(arg0 + 0x4C) = 0;
+    *(short *)(arg0 + 0x4E) = 0;
+    *(u16 *)(arg0 + 0x4A) &= 0xFFCF;
+    *(int *)(arg0 + 0x50) = 0;
+    Track118B50 *tracks = (Track118B50 *)(arg0 + 0x34);
+    if (tracks[*(u8 *)(arg0 + 0x48)].first != 0)
+    {
+        *(int *)(arg0 + 0x50) = *(int *)(*(char **)(arg0 + 0x44) + 0x10);
+        func_001AF368__FPUcPUsii(tracks[*(u8 *)(arg0 + 0x48)].first, arg0 + 0x4C, arg0 + 0x50, &pos);
+    }
+    else if (tracks[*(u8 *)(arg0 + 0x48)].second != 0)
+    {
+        *(int *)(arg0 + 0x50) = *(int *)(*(char **)(arg0 + 0x44) + 0x10);
+        func_001AF368__FPUcPUsii(tracks[*(u8 *)(arg0 + 0x48)].second, arg0 + 0x4E, arg0 + 0x50, &pos);
+    }
+    VuVec v;
+    VuVec zero;
+    VuSetZero(&zero);
+    v.x = pos.x;
+    v.y = pos.y;
+    v.z = pos.z;
+    func_001F45C0__FiP5Vec4fP5Vec3fi(*(int *)(arg0 + 0x58), &zero, &v, 0);
+    func_00117B30(*(int *)(arg0 + 0x5C), *(int *)(arg0 + 0x58), &zero, &v);
+}
+#endif
