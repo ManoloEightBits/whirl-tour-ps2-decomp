@@ -5,7 +5,7 @@ Usage:
   diff_func.py <source.cpp> <mangled_symbol> [--all] [-D DEFINE] [--addr HEX]
   diff_func.py <source.cpp> <mangled_symbol> --align [--ignore-saved] [-D DEFINE] [--addr HEX]
   diff_func.py <source.cpp> <mangled_symbol> --variants <variants.json> [--apply]
-  diff_func.py <source.cpp> <mangled_symbol> --bodies <bodies.txt | -> [--apply] [-j N]
+  diff_func.py <source.cpp> <mangled_symbol> --bodies <bodies.txt | -> [--align] [--apply] [-j N]
 
 1. Side-by-side mode: compiles <source.cpp> and compares <mangled_symbol> against SLUS_204.89,
    decoding both instruction streams with rabbitizer (R5900) and showing relocations.
@@ -21,6 +21,9 @@ Usage:
    hold only `---`; each is the text between the function's braces. A line `@@` in a candidate
    splits it: the text above is inserted before the function (inline helpers), the text below is
    the body. Prints one line per candidate: diff count and the offset of the first difference.
+   With --align each candidate also gets the number of lines that --align would show, and the best
+   candidates are listed at the end in that order: use it while the length differs from the game's, when
+   the plain count says that everything after the first missing instruction is wrong. --apply then ranks by it.
 
 Candidates are built -j N at a time (default half the cores), each worker in its own workspace under
 build/work/, so the source file is not rewritten between candidates; the output is the same as one at a time.
@@ -140,8 +143,8 @@ def game_function_length(address, game, game_base):
     return n
 
 
-def print_aligned(address, sym_name, ours_words, reloc_notes, game, game_base, ignore_saved):
-    """Print the differences after lining both instruction streams up; return how many there are."""
+def print_aligned(address, sym_name, ours_words, reloc_notes, game, game_base, ignore_saved, quiet=False):
+    """Print the differences after lining both instruction streams up (not with quiet); return how many there are."""
     count = game_function_length(address, game, game_base)
     theirs = struct.unpack_from('<%dI' % count, game, address - game_base)
 
@@ -193,6 +196,8 @@ def print_aligned(address, sym_name, ours_words, reloc_notes, game, game_base, i
             else:
                 extra += 1
     flush()
+    if quiet:
+        return changed + extra
     print('ALIGNED: %s at 0x%08X: ours %d instructions, game %d; %d with other operands, %d of one side only'
           % (sym_name, address, len(ours), count, changed, extra))
     if changed or extra:
@@ -297,13 +302,19 @@ def run_candidates(args, src_path, orig_text, texts, labels, game, game_base, ad
     The candidates are built by --jobs workers at a time, each in a private workspace under build/work/
     (verify.build_text), so neither the source file nor build/ is touched while they run; the lines come out
     in candidate order. Equal texts are built once. With --apply the file is written once, at the end."""
+    def score(addr, words, notes, diffs):
+        if args.align and diffs:
+            return max(1, print_aligned(addr, args.symbol, words, notes, game, game_base, args.ignore_saved, quiet=True))
+        return len(diffs)
+
     best, best_diffs = None, None
     current = None
     if args.apply:
         # What the file does now, so that --apply never replaces a better body with a worse candidate.
         try:
             obj = verify.build(args.compilers, src_path, args.defines)
-            current = len(eval_function(obj, args.symbol, game, game_base, addresses)[4])
+            addr, ow, _, rn, diffs = eval_function(obj, args.symbol, game, game_base, addresses)
+            current = score(addr, ow, rn, diffs)
         except Exception:
             current = None
     times, results = {}, {}
@@ -312,9 +323,9 @@ def run_candidates(args, src_path, orig_text, texts, labels, game, game_base, ad
         try:
             obj = verify.build_text(args.compilers, src_path, text, args.defines, work, times)
             addr, ow, gw, rn, diffs = eval_function(obj, args.symbol, game, game_base, addresses)
-            return len(ow), diffs, None
+            return len(ow), diffs, None, score(addr, ow, rn, diffs)
         except Exception as exc:
-            return 0, None, 'BUILD ERROR (%s)' % str(exc).splitlines()[0][:100]
+            return 0, None, 'BUILD ERROR (%s)' % str(exc).splitlines()[0][:100], None
 
     unique = []
     for text in texts:
@@ -325,18 +336,24 @@ def run_candidates(args, src_path, orig_text, texts, labels, game, game_base, ad
     for text, res in zip(unique, verify.run_parallel(evaluate, unique, max(1, min(args.jobs, len(unique))),
                                                      verify.BUILD / 'work' / ('p%d' % os.getpid()))):
         results[text] = res
+    ranking = []
     for idx, (cand_text, label) in enumerate(zip(texts, labels), 1):
-        n, diffs, error = results[cand_text]
+        n, diffs, error, points = results[cand_text]
         if error:
             status = error
         else:
             if diffs:
                 status = '%d/%d diffs, first at +0x%03X' % (len(diffs), n, diffs[0] * 4)
+                if args.align:
+                    status += ', %d aligned' % points
             else:
                 status = 'MATCH (0 diffs)'
-            if best is None or len(diffs) < best_diffs:
-                best, best_diffs = idx, len(diffs)
+            ranking.append((points, idx))
+            if best is None or points < best_diffs:
+                best, best_diffs = idx, points
         print('Variant #%d: %s%s' % (idx, status, ('  -->  ' + label) if label else ''))
+    if args.align and ranking:
+        print('best aligned: ' + ', '.join('#%d (%d)' % (i, n) for n, i in sorted(ranking)[:10]))
     if args.timings:
         print('timings: %d builds, %d jobs, %.1f s wall; summed over workers: %s'
               % (len(unique), args.jobs, time.perf_counter() - started,
@@ -360,7 +377,7 @@ def main():
     ap.add_argument('-D', dest='defines', action='append', default=[])
     ap.add_argument('--addr', help='hex address (e.g. 0x0020C888) when symbol is not yet in config/symbols.txt')
     ap.add_argument('--all', action='store_true', help='show all instructions, not just differing lines')
-    ap.add_argument('--align', action='store_true', help='line both streams up before comparing (length or order differs)')
+    ap.add_argument('--align', action='store_true', help='line both streams up before comparing (length or order differs); with --bodies/--variants, rank by it')
     ap.add_argument('--ignore-saved', action='store_true', help='with --align, take $s0-$s7 and $fp as equal')
     ap.add_argument('--variants', type=Path, help='JSON file with {"target": "...", "candidates": ["..."]}')
     ap.add_argument('--bodies', help='file (or - for stdin) with function bodies separated by --- lines')

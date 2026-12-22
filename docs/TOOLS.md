@@ -74,7 +74,8 @@ at about 4 times: 48 permutations of 4 stores went from 2.5 s to 0.7 s.
    `tools/gen_rtti_stubs.py`.
 3. **Diff:** run `diff_func.py src/game/X.cpp <mangled>`. To try several rewrites in one run, use
    `--bodies -` with only the new function bodies on stdin, separated by `---` lines (the tool finds
-   the definition by name; `--apply` keeps the best one). `--variants file.json` replaces any other
+   the definition by name; `--apply` keeps the best one; `--align` ranks the candidates by the
+   differences left after lining both streams up, for a body whose length is not right yet). `--variants file.json` replaces any other
    snippet of the file. Write a first draft from the m2c output and let the diff show what is
    left, instead of reading the whole disassembly (`--dis` prints every instruction). For tables in
    data (vtables, jump tables, keyword tables), use `dump_data.py`, not a hex dump.

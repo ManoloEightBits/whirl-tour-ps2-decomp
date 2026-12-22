@@ -870,6 +870,12 @@ False positives: a register read before it is written inside the callee, such as
   last piece of `0x001CCA40`.
 - A float argument that is loaded first in a call may not be the last parameter: floats and integers take their registers separately, so
   the declaration can hold it anywhere (`func_0020E7F8`: third).
+- A `mtc1` of a constant hoisted out of a loop with calls, into a saved float register: the constant is a local set some statements before its use
+  (`f32 none = 0.0f;`, `f32 wait = 10.0f;` before the call). Written in place, it stays in the loop (`0x00223DC8`).
+- A pointer copied at the entry of an inner loop (`daddu $s1, $v0, $zero`) that no local pointer reproduces: the loop reaches the same address from
+  another base (`q + 0x20` where the code before it has `obj + 0x64`) and the compiler finds out late that they are equal (`0x00223DC8`).
+- A store right after an `if`/`else` that comes before the next load, not after it: it is written in both branches and GCC joins the
+  two copies (`0x00223DC8`).
 
 ## Patterns that the C++ permuter found (2026-12-22)
 

@@ -913,3 +913,183 @@ void PrintBuoyancyState221018(int, int arg1, void *arg2, void *arg3, int, void *
     printf("Buoyancy-Solver's results:\n");
     v.Print();
 }
+
+struct Time223DC8 { f32 whole, part; } __attribute__((packed));
+struct Quad223DC8 { f32 x, y, z, w; } __attribute__((aligned(16)));
+
+struct Unk223DC8
+{
+    int field_0x0;
+    virtual void Slot0();
+    virtual void Slot1(f32 *arg0, f32 arg1);
+};
+
+struct Heap223DC8
+{
+    char pad00[4];
+    char *mEntries;           // 0x4
+    f32 mLeast;               // 0x8
+    char pad0C[2];
+    u16 mFirst;               // 0xE
+};
+
+struct Reach223DC8
+{
+    f32 mNow;                 // 0x0
+    int field_0x4;
+    int mField08;             // 0x8
+    int mField0C;             // 0xC
+    f32 mField10;             // 0x10
+    f32 mField14;             // 0x14
+    f32 mField18;             // 0x18
+    int mField1C;             // 0x1C
+
+    // the heap of the object follows it
+    Heap223DC8 *Heap() { return (Heap223DC8 *)(this + 1); }
+};
+
+extern "C" f32 sqrtf(f32);
+extern "C" void func_001DC540__FPvT0(void *, void *);
+extern "C" void QuatConjMul20C488__FPvPCfPCv(void *, const void *, const void *);
+extern "C" f32 Length208178__8PhysVec3(const void *);
+extern "C" void func_001FDD20__FP14UnkObj1FDD20_B(void *);
+extern "C" void func_001F3B48__FPc(void *);
+extern "C" void func_001F3AA8__FPc(void *);
+extern "C" void func_001C82E0__FiPv(int, void *);
+extern "C" void func_001EB3B8(void *);
+
+// The turn axis and speed of a core for the rotation arg1 (as func_00224728).
+static inline void SetTurn223DC8(char **arg0, const f32 *arg1)
+{
+    f32 len2 = arg1[0] * arg1[0] + arg1[1] * arg1[1] + arg1[2] * arg1[2];
+    if (len2 > 1e-10f)
+    {
+        f32 inv = 1.0f / sqrtf(len2);
+        f32 len = len2 * inv;
+        f32 sq = len * len;
+        f32 cube = len * sq;
+        f32 five = cube * sq;
+        *(f32 *)(*arg0 + 0x154) = 2.0f * (len + cube * 0.16666667f + five * 0.40414f) * *(f32 *)(*arg0 + 0x7C);
+        VuVec v;
+        VuDotRows(*arg0 + 0x100, arg1, &v);
+        VuScale(*arg0 + 0x140, &v, inv);
+    }
+    else
+    {
+        *(f32 *)(*arg0 + 0x154) = 0.0f;
+        f32 *axis = (f32 *)(*arg0 + 0x140);
+        axis[0] = 1.0f;
+        ((int *)axis)[1] = 0;
+        ((int *)axis)[2] = 0;
+    }
+    *(f32 *)(*arg0 + 0x158) = *(f32 *)(*arg0 + 8) * *(f32 *)(*arg0 + 0x154);
+}
+
+static inline f32 Over223DC8(const Heap223DC8 *heap, const Reach223DC8 *q)
+{
+    return heap->mLeast - q->mField18;
+}
+
+static inline void RunFirst223DC8(Heap223DC8 *heap, Reach223DC8 *q, f32 over)
+{
+    (*(Unk223DC8 **)(heap->mEntries + heap->mFirst * 0x10 + 0xC))->Slot1((f32 *)q, over);
+}
+
+// Moves a core to the rotation arg1 and the position arg2 at once and widens the reach of its objects by the way it went;
+// arg3 keeps the speed of the move while they are updated.
+void MoveCoreTo223DC8(char **arg0, const Quad223DC8 *arg1, const f32 *arg2, int arg3)
+{
+    char *env = *(char **)(*arg0 + 0xC);
+    Time223DC8 now = *(Time223DC8 *)(env + 0x104);
+    Time223DC8 at = now;
+    func_001DC540__FPvT0(env, &at);
+    f32 step = now.whole - *(f32 *)(*arg0 + 0x74) + now.part - *(f32 *)(*arg0 + 0x78);
+    f32 inv;
+    if (step >= *(f32 *)(env + 0xAC))
+    {
+        inv = 1.0f / step;
+        *(f32 *)(*arg0 + 0x7C) = inv;
+    }
+    else
+    {
+        step = *(f32 *)(env + 0xAC);
+        inv = *(f32 *)(env + 0xB0);
+        *(f32 *)(*arg0 + 0x7C) = inv;
+    }
+    *(Time223DC8 *)(*arg0 + 0x74) = now;
+    *(Quad223DC8 *)(*arg0 + 0xF0) = *arg1;
+    f32 turn[4] __attribute__((aligned(16)));
+    QuatConjMul20C488__FPvPCfPCv(turn, *arg0 + 0xE0, *arg0 + 0xF0);
+    *(Quad223DC8 *)(*arg0 + 0xE0) = *arg1;
+    at = *(Time223DC8 *)(env + 0x114);
+    *(Time223DC8 *)(*arg0 + 0x74) = at;
+    VuVec d;
+    const f32 *old = (const f32 *)(*arg0 + 0xC0);
+    f32 x = arg2[0] - old[0];
+    f32 y = arg2[1] - old[1];
+    f32 z = arg2[2] - old[2];
+    d.x = x;
+    d.y = y;
+    d.z = z;
+    f32 way = Length208178__8PhysVec3(&d);
+    VuCopy(*arg0 + 0xC0, arg2);
+    VuSetZero(*arg0 + 0xD0);
+    VuSetZero(*arg0 + 0xB0);
+    VuCopy(*arg0 + 0x130, arg2);
+    QuatToMatrix20B428__FPCfPf(arg1, *arg0 + 0x100);
+    if (arg3)
+    {
+        *(f32 *)(*arg0 + 0x150) = way * *(f32 *)(*arg0 + 0x7C);
+        SetTurn223DC8(arg0, turn);
+    }
+    else
+    {
+        *(f32 *)(*arg0 + 0x150) = 0.0f;
+        VuSetZero(turn);
+        SetTurn223DC8(arg0, turn);
+    }
+    f32 reach = *(f32 *)(*arg0 + 8) * *(f32 *)(*arg0 + 0x158) * step + way;
+    for (int i = *(u16 *)(*arg0 + 0x5E) - 1; i >= 0; i--)
+    {
+        char *obj = (*(char ***)(*arg0 + 0x60))[i];
+        Reach223DC8 *q = (Reach223DC8 *)(obj + 0x44);
+        f32 all = q->mField18 + reach;
+        q->mField08 = 0;
+        q->mField0C = 0;
+        q->mField14 += way;
+        q->mField18 = all;
+        q->mField10 = all;
+        int kind = *(u8 *)(obj + 0x78);
+        if (kind >= 8)
+        {
+            func_001FDD20__FP14UnkObj1FDD20_B(obj);
+            func_001F3B48__FPc(obj);
+            func_001F3AA8__FPc(obj);
+        }
+        if (!arg3)
+            func_001C82E0__FiPv(*(int *)(env + 0x10), obj);
+        f32 none = 0.0f;
+        Heap223DC8 *heap = (Heap223DC8 *)(obj + 0x64);
+        int n = 100;
+        f32 over = Over223DC8(heap, q);
+        if (over < none)
+        {
+            do
+            {
+                RunFirst223DC8(q->Heap(), q, over);
+                if (n-- < 0)
+                    break;
+                over = Over223DC8(q->Heap(), q);
+            } while (over < 0.0f);
+        }
+        if (q->mField1C < q->mNow)
+        {
+            f32 wait = 10.0f;
+            func_001EB3B8(q);
+            q->mField1C = (int)(q->mNow + wait);
+        }
+    }
+    *(f32 *)(*arg0 + 0x150) = 0.0f;
+    *(f32 *)(*arg0 + 0x154) = 0.0f;
+    *(f32 *)(*arg0 + 0x158) = 0.0f;
+}

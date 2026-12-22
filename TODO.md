@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-22)
 
-- **`.text` matched:** 484,560 / 1,401,448 B (**34.576%**, relink SHA-1 match, 4,746 linked).
-  - Without runtime (`0x100000..0x228F2F`): 444,616 / 1,216,304 B (**36.555%**).
+- **`.text` matched:** 485,856 / 1,401,448 B (**34.668%**, relink SHA-1 match, 4,747 linked).
+  - Without runtime (`0x100000..0x228F2F`): 445,912 / 1,216,304 B (**36.661%**).
   - Game (`0x100000..0x1C62CF`): 272,588 / 811,728 B (**33.581%**).
-  - Physics (`0x1C62D0..0x228F2F`): 172,028 / 404,576 B (**42.521%**).
+  - Physics (`0x1C62D0..0x228F2F`): 173,324 / 404,576 B (**42.841%**).
   - Runtime (`0x228F30..0x256267`): 39,944 / 185,144 B (**21.575%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **4,752 / ~7,125 (66.695%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Functions (`verify.py`):** **4,753 / ~7,125 (66.709%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **565** `#ifdef NON_MATCHING` occurrences.
-  About 2,190 of the 4,752 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 23 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+  About 2,190 of the 4,753 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 24 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -54,7 +54,7 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 The small functions are nearly done (51 of 64 B or less left in game code), so the total now moves with functions of 257 B to
 4 KB. Line 1 is under way; the others have not been started:
 
-1. **VU0 inline code in the physics: 72 functions, 76,584 B left** (279 and 144,016 B at the start; 33% of what is left in physics; `coverage.py` counts them).
+1. **VU0 inline code in the physics: 71 functions, 75,288 B left** (279 and 144,016 B at the start; 33% of what is left in physics; `coverage.py` counts them).
    `include/common/vu0.h` has the 13 sequences the engine repeats, `m2c_ee.py` writes them as calls and the assembler step puts a final
    `sqc2` in the delay slot of the jump (`cop2_slots`, see `docs/MATCHING.md`). m2c now drafts all but 10 of them: 160 `diff`, 45
    `cc-error`. Nearly all of those under 400 B are matched or parked; what is left is mostly 400 B and more. Take them from
@@ -67,8 +67,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    `0x001D2F48` (33), `0x002193B8` (112), `0x001DF588` (one `nop` short), `0x001EE408` (8), `0x001D4560` (17), `0x00228588` (41)
    `0x00226970` (111), `0x001F9260` (18 of 295 aligned, two instructions short), `0x001DA410` (two places; one needs
    the assembler step to load a double from `.rodata` as the retail assembler does for `li.d`) and `0x001ED398` (about 200 of 342).
-   Not written: `0x00223DC8` (its turn and axis
-   block is the body of the matched `func_00224728`, once in each branch of `if (arg3)`), `0x001C93E8`, `0x001EBDA8`, `0x001E3F68`,
+   Not written: `0x001C93E8`, `0x001EBDA8`, `0x001E3F68`,
    `0x001D7950` (constructor loops of arrays inside the object), and those over 1,500 B.
    Better bodies of some are in `cpp_permute.py report`; `apply` writes them.
 2. **Names for the sound library: applied (2026-12-22).** `sound_cmds.py names` reads the jump table of `AdpcmSetParam` in
