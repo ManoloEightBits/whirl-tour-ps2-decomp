@@ -578,3 +578,51 @@ void func_00147398(char *arg0)
     *(void **)(*(char **)(arg0 + 0x98) + 0x18) = func_00115F58(*(void **)(*(char **)(arg0 + 0x98) + 0x18));
     func_00136C70(*(void **)(arg0 + 0x98), 0.0f);
 }
+
+#include "common/ftoi.h"
+f32 Cos1B19E8(f32);
+f32 Sin1B1910(f32);
+
+#ifdef NON_MATCHING
+// 0x001444C8: 4 of 167 differ in operands: the game multiplies x before y in the first loop, and adds 1 to i a little later.
+// Tried: locals for the products, `next` in three places, the sines inside the calls.
+// Draws a disc clock: a black disc and, over it, a grey sector of `fraction` of the turn.
+void func_001444C8(f32 x, f32 y, f32 radius, f32 fraction)
+{
+    glDisable(0xB44);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glBegin(4);
+    for (int i = 0; i < 361; i++)
+    {
+        int next = i + 1;
+        f32 a = (f32)(i + 90) * 0.017453294f;
+        f32 c = Cos1B19E8(a) * -1.02f;
+        f32 s = Sin1B1910(a) * 1.02f;
+        glVertex3f(x, y, 0.0f);
+        glVertex3f(x + radius * c, y + radius * s, 0.0f);
+        a = (f32)(next + 90) * 0.017453294f;
+        c = Cos1B19E8(a) * -1.02f;
+        s = Sin1B1910(a) * 1.02f;
+        glVertex3f(x + radius * c, y + radius * s, 0.0f);
+    }
+    glEnd();
+    int end = FloatToInt(fraction * 360.0f);
+    glColor3f(0.5f, 0.5f, 0.5f);
+    glBegin(4);
+    for (int i = 0; i <= end; i++)
+    {
+        int next = i + 1;
+        f32 a = (f32)(i + 90) * 0.017453294f;
+        f32 c = -Cos1B19E8(a);
+        f32 s = Sin1B1910(a);
+        glVertex3f(x, y, 0.0f);
+        glVertex3f(x + radius * c, y + radius * s, 0.0f);
+        a = (f32)(next + 90) * 0.017453294f;
+        c = -Cos1B19E8(a);
+        s = Sin1B1910(a);
+        glVertex3f(x + radius * c, y + radius * s, 0.0f);
+    }
+    glEnd();
+    glEnable(0xB44);
+}
+#endif

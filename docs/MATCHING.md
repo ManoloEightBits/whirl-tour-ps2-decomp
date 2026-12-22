@@ -906,6 +906,18 @@ False positives: a register read before it is written inside the callee, such as
   another base (`q + 0x20` where the code before it has `obj + 0x64`) and the compiler finds out late that they are equal (`0x00223DC8`).
 - A store right after an `if`/`else` that comes before the next load, not after it: it is written in both branches and GCC joins the
   two copies (`0x00223DC8`).
+- A function that returns its first argument and whose epilogue moves `$s1` to `$v0` after the last stores is a constructor: written as
+  `Pool142260::Pool142260()` the return value no longer takes `$v0` early (`0x00142260`).
+- A list walk that keeps the node and the next one in two registers: `while (next != 0) { ...; n = next; next = next->mNext00; }`, with the
+  body written out and not in an inline method (`0x00182CF0`).
+- A `while` that jumps to its test at the bottom, where GCC would copy the test above the loop: use the `void *` arguments directly with casts
+  instead of typed local copies (`0x001B8A38`).
+- A stack frame 32 bytes too big for the local that is used: the local is the whole struct and only its first field is set (`0x001B8A38`).
+- `bnel` with the "is set" branch last: write the test as `== 0` with the default case first (`0x0010EF48`).
+- `min.s`/`max.s` of a value read through a pointer: `a <? b`, `a >? b` with inline getters (`0x0018BE68`).
+- A callback whose float argument is loaded before the integers: the float is the first parameter of its type (`0x001AF3F8`).
+- A `nop` at the end of a block, or a store that must wait, near the last statements: `do { } while (0)` around the last store or call
+  (`0x001B4390`, `0x00136A68`).
 
 ## Patterns that the C++ permuter found (2026-12-22)
 

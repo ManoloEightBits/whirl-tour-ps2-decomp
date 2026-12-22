@@ -1264,3 +1264,90 @@ void func_001C3A48(char *arg0)
     }
 }
 #endif
+
+extern "C" void func_002442E8(int);
+extern "C" int strncmp(const char *, const char *, unsigned int);
+int func_001C0528(void *, int, char *, int);
+
+struct UnkPack1C0840
+{
+    char mPath00[0x24];
+    int mSectorSize24;
+    u8 mMode28;
+    u8 pad29;
+    u8 mField2A;
+};
+
+static inline int Le32_1C0840(const u8 *p)
+{
+    return (p[3] << 24) | (p[2] << 16) | (p[1] << 8) | p[0];
+}
+
+static inline int IsVolume1C0840(UnkPack1C0840 *self, const char *sector)
+{
+    if (strlen(self->mPath00) != 0)
+    {
+        if (strncmp(sector + 0x28, self->mPath00, 0x20) != 0)
+            return 0;
+    }
+    return 1;
+}
+
+static inline int SetSectorSize1C0840(UnkPack1C0840 *self, const u8 *sector)
+{
+    int size = sector[0x80] | (sector[0x81] << 8);
+    int error = 0;
+    if (size != 0x800)
+        error = 1;
+    else
+    {
+        self->mSectorSize24 = size;
+        self->mField2A = 0;
+    }
+    return error;
+}
+
+#ifdef NON_MATCHING
+// 0x001C0840: 114 instructions against 115: the game keeps the type byte in $s2 and uses it as the 1 of the name test.
+// Tried: the byte as int and u8, the test inline and written out.
+// Reads the volume descriptor of the disc, checks its name and reads the path table.
+int func_001C0840(void *arg0)
+{
+    UnkPack1C0840 *self = (UnkPack1C0840 *)arg0;
+    int ok = 0;
+    char *sector = (char *)func_001BD558(self->mSectorSize24, 7);
+    if (sector == 0)
+        return ok;
+    func_002442E8(0);
+    while (func_002445A8(0x10, 1, sector, &self->mMode28) != 0)
+        ;
+    while (func_00243D88(1) != 0)
+        ;
+    int type = *(u8 *)sector;
+    if (type == 1 && strncmp(sector + 1, "CD001", 5) == 0)
+    {
+        const char *name = sector + 0x28;
+        int same;
+        if (strlen(self->mPath00) != 0)
+            same = strncmp(name, self->mPath00, 0x20) != 0 ? 0 : 1;
+        else
+            same = 1;
+        if (same)
+        {
+            if (SetSectorSize1C0840(self, (u8 *)sector) == 0)
+            {
+                int lba = Le32_1C0840((u8 *)sector + 0x8C);
+                while (func_002445A8(lba, 1, sector, &self->mMode28) != 0)
+                    ;
+                while (func_00243D88(1) != 0)
+                    ;
+                char path[0x40];
+                strcpy(path, "");
+                ok = func_001C0528(self, Le32_1C0840((u8 *)sector + 2), path, 0) != 0;
+            }
+        }
+    }
+    MemFree1BD978(sector);
+    return ok;
+}
+#endif

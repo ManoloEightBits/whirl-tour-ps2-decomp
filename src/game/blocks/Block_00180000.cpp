@@ -1850,3 +1850,52 @@ int func_00183E90(void *arg0, char *arg1, void *arg2)
     return ok;
 }
 #endif
+
+struct Model182CF0
+{
+    char pad00[0xC];
+    AssetTable1BEAD0 *mTables0C[1];
+};
+
+struct Node182CF0
+{
+    Node182CF0 *mNext00;
+    Node182CF0 *mPrev04;
+    int mLevel08;
+    int mField0C;
+    int mHidden10;
+    char pad14[0x80];
+    Model182CF0 *mModel94;
+
+    int Count(int which)
+    {
+        if (mHidden10 == 0 && mModel94->mTables0C[which] != 0)
+            return mModel94->mTables0C[which]->GetCount08();
+        return 0;
+    }
+};
+
+// Adds up the entries of a table over the nodes of a level or higher.
+int func_00182CF0(int arg0, int which, int level)
+{
+    int total = 0;
+    Node182CF0 *n = *(Node182CF0 **)(arg0 + 0x434);
+    Node182CF0 *next = n->mNext00;
+    while (next != 0)
+    {
+        if (level >= n->mLevel08)
+            {
+            int c = 0;
+            if (n->mHidden10 == 0)
+            {
+                AssetTable1BEAD0 *table = n->mModel94->mTables0C[which];
+                if (table != 0)
+                    c = table->GetCount08();
+            }
+            total += c;
+        }
+        n = next;
+        next = next->mNext00;
+    }
+    return total;
+}

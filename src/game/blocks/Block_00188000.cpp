@@ -1015,3 +1015,112 @@ void func_0018BD98(char *arg0, char *arg1, char *arg2, int arg3)
     func_001AFB60(v1, f12, f13);
 }
 #endif
+
+struct Track18BE68
+{
+    u8 mType00;
+    u8 mStride01;
+    char pad02[0xA];
+    u16 mCount0C;
+    f32 mData10[1];
+
+    f32 Start() { return mData10[0]; }
+    f32 End() { return *(f32 *)(((mCount0C - 1) * mStride01 * 4) + (int)mData10); }
+};
+
+struct Vec18BE68 { f32 x, y, z; };
+
+struct AnimNode18BE68
+{
+    char pad00[0x20];
+    Vec18BE68 mPos20;
+    f32 mTime2C;
+    Vec18BE68 mPos30;
+    s16 mField3C;
+    s16 mKey3E;
+    s16 mKey40;
+    s16 mKey42;
+    Track18BE68 *mTrack44;
+    Track18BE68 *mTrack48;
+    int mField4C;
+};
+
+void *MemAlloc1BD958(int);
+void func_001AFB60(char *, f32, f32);
+
+// Makes a node that plays one or two tracks, with the range of times they cover.
+void *func_0018BE68(int track0, int track1, int arg2)
+{
+    AnimNode18BE68 *node = (AnimNode18BE68 *)MemAlloc1BD958(0x50);
+    if (node != 0)
+    {
+        node->mTrack44 = (Track18BE68 *)track0;
+        node->mField3C = 1;
+        node->mTrack48 = (Track18BE68 *)track1;
+        node->mField4C = arg2;
+        node->mKey3E = 0;
+        node->mKey40 = 0;
+        node->mKey42 = 0;
+        Vec18BE68 *pos = &node->mPos20;
+        pos->x = 0.0f;
+        pos->y = 0.0f;
+        pos->z = 0.0f;
+        do
+        {
+            node->mTime2C = 0.0f;
+            node->mPos30.x = 0.0f;
+            node->mPos30.z = 1.0f;
+            node->mPos30.y = 0.0f;
+        } while (0);
+        f32 end = node->mTime2C;
+        f32 start = end;
+        if (node->mTrack44 != 0)
+        {
+            start = node->mTrack44->Start() <? start;
+            end = node->mTrack44->End() >? end;
+        }
+        if (node->mTrack48 != 0)
+        {
+            start = node->mTrack48->Start() <? start;
+            end = node->mTrack48->End() >? end;
+        }
+        func_001AFB60((char *)node, start, end);
+    }
+    return node;
+}
+
+struct Slot18B9C0
+{
+    void *mData00;
+    char pad04[0x24];
+};
+
+struct UnkObj18B9C0
+{
+    char pad00[0x94];
+    int mField94;
+    void *mField98;
+    int mField9C;
+    u32 mCountA0;
+    char padA4[4];
+    Slot18B9C0 mSlotsA8[1];
+};
+
+void MemFree1BD978(void *);
+void ActionMemFree191768(void *);
+void func_00190D50(int);
+
+void func_0018B9C0(void *arg0)
+{
+    UnkObj18B9C0 *obj = (UnkObj18B9C0 *)arg0;
+    MemFree1BD978(*(void **)((char *)obj + 0x53C));
+    MemFree1BD978(*(void **)((char *)obj + 0x544));
+    ActionMemFree191768(obj->mField98);
+    func_00190D50(obj->mField94);
+    for (u32 i = 1; i < obj->mCountA0; i++)
+    {
+        if (obj->mSlotsA8[i].mData00 != 0)
+            MemFree1BD978(obj->mSlotsA8[i].mData00);
+    }
+    MemFree1BD978(obj);
+}

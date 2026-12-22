@@ -408,3 +408,70 @@ void func_0010C0B8(void *arg0, Unk20_10C0B8 *arg1)
     *e = *arg1;
     (*(u8 *)((char *)arg0 + 0x4A))++;
 }
+
+#include "game/GL.h"
+
+struct Banner10EF48
+{
+    char pad00[0x40];
+    f32 mMatrix40[16];
+    char pad80[0x60];
+    int mTextureE0;
+    char padE4[8];
+    f32 mFadeTimeEC;
+    int mStateF0; // 0: one quad, 3: fading out, 4: hidden
+    f32 mTimeF4;
+    int mTrianglesF8;
+    char padFC[4];
+    f32 mQuad100[24];
+    f32 mQuadUv160[8];
+    void *mVertices180;
+    char pad184[4];
+    void *mUvs188;
+};
+
+// Draws a textured mesh, or one quad while it is whole; it gets transparent while it fades out.
+void func_0010EF48(void *arg0)
+{
+    Banner10EF48 *obj = (Banner10EF48 *)arg0;
+    if (obj->mStateF0 != 4)
+    {
+        glDepthMask(0);
+        glEnable(0xBE2);
+        glEnable(0xDE1);
+        glDisable(0xB44);
+        glPushMatrix();
+        glMultMatrixf(obj->mMatrix40);
+        glEnableClientState(0x8074);
+        glEnableClientState(0x8075);
+        glDisableClientState(0x8075);
+        glEnableClientState(0x8078);
+        if (obj->mStateF0 == 0)
+        {
+            glVertexPointer(3, 0x1406, 0, obj->mQuad100);
+            glTexCoordPointer(2, 0x1406, 0, obj->mQuadUv160);
+        }
+        else
+        {
+            glVertexPointer(3, 0x1406, 0, obj->mVertices180);
+            glTexCoordPointer(2, 0x1406, 0, obj->mUvs188);
+        }
+        if (obj->mStateF0 == 3)
+            glColor4f(1.0f, 1.0f, 1.0f, 1.0f - obj->mTimeF4 / obj->mFadeTimeEC);
+        else
+            glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+        glBindTexture(0xDE1, obj->mTextureE0);
+        if (obj->mStateF0 != 0)
+            glDrawArrays(4, 0, obj->mTrianglesF8 * 3);
+        else
+            glDrawArrays(5, 0, 4);
+        glEnable(0xB44);
+        glDisable(0xDE1);
+        glDepthMask(1);
+        glDisable(0xBE2);
+        glDisableClientState(0x8074);
+        glDisableClientState(0x8075);
+        glDisableClientState(0x8078);
+        glPopMatrix();
+    }
+}

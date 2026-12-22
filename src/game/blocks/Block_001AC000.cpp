@@ -85,7 +85,7 @@ struct UnkObj1AC7F8
 
 extern "C" void *memset(void *, int, unsigned int);
 
-void func_001AD1B8(int, void *, int);          // 0x001AD1B8
+int func_001AD1B8(int, void *, int);          // 0x001AD1B8
 void func_001ACF28(void *, int, f32);          // 0x001ACF28
 
 struct UnkObj1ACB58
@@ -1238,3 +1238,57 @@ int func_001AFAE0(char *arg0, u16 *arg1, int arg2, f32 *arg3)
     return 1;
 }
 #endif
+
+typedef void (*Mix1AF3F8)(f32, int, int, int);
+
+// Samples a track at a time: finds its two keys and mixes them with the function of the track's type.
+f32 func_001AF3F8(u8 *track, u16 *key, int out, f32 time)
+{
+    f32 fraction;
+    int from;
+    int to;
+    Mix1AF3F8 mix = (Mix1AF3F8)func_001C47D8(*track);
+    *key = func_001AD8E8(track, *key, (int)&time, &fraction, &from, &to);
+    mix(fraction, from, to, out);
+    return fraction;
+}
+
+f32 func_001AF480(u8 *track, u16 *key, int out, f32 time)
+{
+    f32 fraction;
+    int from;
+    int to;
+    Mix1AF3F8 mix = (Mix1AF3F8)func_001C47F8(*track);
+    *key = func_001AD8E8(track, *key, (int)&time, &fraction, &from, &to);
+    mix(fraction, from, to, out);
+    return fraction;
+}
+
+int sceSifSetDma(int *, int);
+int sceSifDmaStat(int);
+
+struct DmaData1AD1B8
+{
+    int mSrc;
+    int mDst;
+    int mSize;
+    int mMode;
+};
+
+
+// Copies data to the IOP and waits for it; returns the size.
+int func_001AD1B8(int dst, void *src, int size)
+{
+    if (size <= 0)
+        return 0;
+    DmaData1AD1B8 dma;
+    dma.mSrc = (int)src;
+    dma.mDst = dst;
+    dma.mSize = size;
+    dma.mMode = 0;
+    FlushCache(0);
+    int id = sceSifSetDma((int *)&dma, 1);
+    while (sceSifDmaStat(id) >= 0)
+        ;
+    return size;
+}

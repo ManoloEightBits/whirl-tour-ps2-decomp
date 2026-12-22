@@ -1470,3 +1470,77 @@ void func_001B6128(char *arg0)
     *(int *)(sub + 4) = strlen(*(char **)(sub + 8));
 }
 #endif
+
+struct UnkObj1B6358
+{
+    int mField00;
+    int mCount04;
+    int mField08;
+    void **mItems0C;
+    int mField10;
+    void *mArray14;
+    int mField18;
+    int mCount1C;
+    int mField20;
+    int mField24;
+    void **mItems28;
+};
+
+struct UnkArray1BB0D0 { void Destroy(); };
+void MemFree1BD978(void *);
+
+// Frees both lists of blocks and the object.
+void func_001B6358(int arg0)
+{
+    UnkObj1B6358 *obj = (UnkObj1B6358 *)arg0;
+    for (int i = 0; i < obj->mCount04; i++)
+        MemFree1BD978(obj->mItems0C[i]);
+    for (int i = 0; i < obj->mCount1C; i++)
+        MemFree1BD978(obj->mItems28[i]);
+    MemFree1BD978(obj->mItems28);
+    ((UnkArray1BB0D0 *)obj->mArray14)->Destroy();
+    MemFree1BD978(obj->mItems0C);
+    MemFree1BD978(obj);
+}
+
+f32 func_001B1850(f32);
+
+#ifdef NON_MATCHING
+// 0x001B4390: 18 of 129: out and b swap $s1 and $s2. Tried: the last four stores in six forms, copies of the pointers,
+// do-while(0) around each store.
+// Mixes two quaternions along the arc between them; opposite ones turn through a perpendicular.
+void QuatSlerp1B4390(f32 *out, f32 *a, f32 *b, f32 t)
+{
+    f32 dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+    f32 wa;
+    f32 wb;
+    if (1.0f + dot > 0.000001f)
+    {
+        if (1.0f - dot > 0.000001f)
+        {
+            f32 angle = func_001B1850(dot < -1.0f ? -1.0f : dot <? 1.0f);
+            f32 inv = 1.0f / Sin1B1910(angle);
+            wa = Sin1B1910((1.0f - t) * angle) * inv;
+            wb = Sin1B1910(t * angle) * inv;
+        }
+        else
+        {
+            wa = 1.0f - t;
+            wb = t;
+        }
+        out[0] = wa * a[0] + wb * b[0];
+        out[1] = wa * a[1] + wb * b[1];
+        out[2] = wa * a[2] + wb * b[2];
+        out[3] = wa * a[3] + wb * b[3];
+    }
+    else
+    {
+        wa = Sin1B1910((1.0f - t) * 1.5707964f);
+        wb = Sin1B1910(t * 1.5707964f);
+        out[0] = wa * a[0] + -wb * a[1];
+        out[1] = wa * a[1] + wb * a[0];
+        out[2] = wa * a[2] + -wb * a[3];
+        do { out[3] = a[2]; } while (0);
+    }
+}
+#endif

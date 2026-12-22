@@ -1755,3 +1755,44 @@ void func_001B9690(char *arg0, int arg1)
             o->arr[*v] = v;
     }
 }
+
+struct Parts1B8A38
+{
+    UnkObj1B6F58 *mItem00;
+    int mData04[9];
+};
+
+struct UnkObj1B8A38
+{
+    int mField00;
+    int mField04;
+    f32 mField08;
+    Parts1B8A38 mParts0C;
+    int *mQueue34;
+    UnkObj1B6F58 *mItem38;
+    UnkObj1B6F58 *mItem3C;
+};
+
+extern "C" void RingPush1BDB20__FP15RingQueue1BDB20Pv(RingQueue1BDB20 *, void *);
+
+// Copies an object over another of the same kind, with what its queue holds.
+void func_001B8A38(void *arg0, void *arg1)
+{
+    ((UnkObj1B8A38 *)arg0)->mField00 = ((UnkObj1B8A38 *)arg1)->mField00;
+    ((UnkObj1B8A38 *)arg0)->mField08 = ((UnkObj1B8A38 *)arg1)->mField08;
+    func_001B6BE0(((UnkObj1B8A38 *)arg0)->mItem38, ((UnkObj1B8A38 *)arg1)->mItem38);
+    func_001B6BE0(((UnkObj1B8A38 *)arg0)->mItem3C, ((UnkObj1B8A38 *)arg1)->mItem3C);
+    func_001B6BE0(((UnkObj1B8A38 *)arg0)->mParts0C.mItem00, ((UnkObj1B8A38 *)arg1)->mParts0C.mItem00);
+    while (*((UnkObj1B8A38 *)arg1)->mQueue34 != 0)
+    {
+        Parts1B8A38 item;
+        if (RingPop1BDB20__FP15RingQueue1BDB20Pv((RingQueue1BDB20 *)((UnkObj1B8A38 *)arg1)->mQueue34, &item) != 0)
+        {
+            item.mItem00 = ((UnkObj1B8A38 *)arg0)->mParts0C.mItem00;
+            RingPush1BDB20__FP15RingQueue1BDB20Pv((RingQueue1BDB20 *)((UnkObj1B8A38 *)arg0)->mQueue34, &item);
+        }
+    }
+    UnkObj1B6F58 *item = ((UnkObj1B8A38 *)arg0)->mParts0C.mItem00;
+    ((UnkObj1B8A38 *)arg0)->mParts0C = ((UnkObj1B8A38 *)arg1)->mParts0C;
+    ((UnkObj1B8A38 *)arg0)->mParts0C.mItem00 = item;
+}

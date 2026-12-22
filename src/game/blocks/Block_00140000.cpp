@@ -1574,3 +1574,72 @@ void func_00143F78(f32 fparg0)
     glPopMatrix();
 }
 #endif
+
+struct Thread142260
+{
+    char pad00[8];
+    void (*mRun08)();
+    char pad0C[8];
+    void *mArg14;
+};
+
+struct Vec142260
+{
+    int x, y, z;
+
+    void Zero()
+    {
+        x = 0;
+        y = 0;
+        z = 0;
+    }
+};
+
+struct Entry142260
+{
+    Vec142260 mVec00;
+    Vec142260 mVec0C;
+    Vec142260 mVec18;
+    Vec142260 mVec24;
+    Vec142260 mVec30;
+    int mField3C;
+};
+
+struct Pool142260
+{
+    void **mThread00;
+    Entry142260 mEntries04[8];
+    int mField204;
+    s16 mField208;
+    s16 mField20A;
+    int mArray20C;
+
+    Pool142260(); // 0x00142260
+};
+
+int ArrayCreate1BB0E0(int);
+void **func_001BC6A8(void (*)(), int);
+void func_00141AD8();
+
+Pool142260::Pool142260()
+{
+    mField204 = 0;
+    for (u32 i = 0; i < 8; i++)
+    {
+        mEntries04[i].mVec00.Zero();
+        mEntries04[i].mVec24.Zero();
+        mEntries04[i].mVec30.Zero();
+        mEntries04[i].mVec18.Zero();
+        mEntries04[i].mField3C = 0;
+    }
+    mArray20C = ArrayCreate1BB0E0(4);
+    mThread00 = func_001BC6A8(func_00141AD8, 0x210);
+    mThread00[5] = this;
+    do
+    {
+        mThread00[2] = (void *)func_00141AD8;
+    } while (0);
+    data_0025E5DC = (int)this;
+    mField208 = 0;
+    mField20A = 0;
+}

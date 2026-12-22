@@ -1406,3 +1406,30 @@ void func_00195900(char *arg0)
     *(int *)(arg0 + 0x94) = 0;
 }
 #endif
+
+void func_001A3410(int);
+extern "C" void TransposeMat4x4_1B3F40__FP7Mat4x4fT0(void *, int);
+
+// Draws a model with its texture coordinates generated from the eye position through a matrix.
+void func_001961B8(int model, int texMatrix, int matrix)
+{
+    f32 planes[4][4];
+    TransposeMat4x4_1B3F40__FP7Mat4x4fT0(planes, texMatrix);
+    glTexGeni(0x2000, 0x2500, 0x2400);
+    glTexGeni(0x2001, 0x2500, 0x2400);
+    glTexGeni(0x2002, 0x2500, 0x2400);
+    glTexGeni(0x2003, 0x2500, 0x2400);
+    glTexGenfv(0x2000, 0x2502, planes[0]);
+    glTexGenfv(0x2001, 0x2502, planes[1]);
+    glTexGenfv(0x2002, 0x2502, planes[2]);
+    glTexGenfv(0x2003, 0x2502, planes[3]);
+    glPushMatrix();
+    glMultMatrixf((const f32 *)matrix);
+    int prev = data_00267140.mTexture2DEnabled;
+    data_00267140.mTexture2DEnabled = 1;
+    func_001A3410(2);
+    func_0019CBC8__Fii(model, 0);
+    func_001A3410(0);
+    glPopMatrix();
+    data_00267140.mTexture2DEnabled = prev;
+}

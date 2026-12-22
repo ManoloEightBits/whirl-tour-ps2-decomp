@@ -2546,3 +2546,196 @@ void *func_001BC6A8(void (*arg0)(), int arg1)
     return obj;
 }
 #endif
+
+struct PathDevice1BB8B8
+{
+    char *mName00;
+    char *mPath04;
+};
+
+extern int data_0027B528;
+extern int data_0027B52C;
+extern PathDevice1BB8B8 *data_0027B530;
+extern char data_0027B538[0x80];
+extern char data_0027B5B8[0x80];
+extern char data_0027B638[0x80];
+void StrCat151D70(char *, const char *);
+void strlwr(char *);
+
+// Makes the table of path devices ("DEVICE:" prefixes) the first time.
+static inline void InitDevices1BB8B8()
+{
+    if (data_0027B530 == 0)
+    {
+        data_0027B528 = 0;
+        data_0027B530 = (PathDevice1BB8B8 *)MemAlloc1BD958(0x50);
+        if (data_0027B530 != 0)
+        {
+            data_0027B538[0] = 0;
+            data_0027B5B8[0] = 0;
+            data_0027B638[0] = 0;
+            data_0027B52C = 10;
+        }
+    }
+}
+
+// Copies the device of a path, colon included; returns 0 if it has none.
+static inline int GetDevice1BB8B8(const char *path, char *out)
+{
+    int found = 0;
+    const char *p = path;
+    while (*p != 0 && *p != ':')
+        p++;
+    if (*p == ':')
+    {
+        do
+        {
+            *out++ = *path++;
+        } while (*path != ':');
+        out[0] = *path;
+        out[1] = 0;
+        found = 1;
+    }
+    return found;
+}
+
+#ifdef NON_MATCHING
+// 0x001BB8B8: 4 of 167: the order in which four addresses are loaded. Tried: the orders of the four stores.
+// Turns a path of the game into one of the machine: replaces its device and the slashes.
+void func_001BB8B8(const char *path, char *out)
+{
+    char device[0x80];
+    InitDevices1BB8B8();
+    char *copy = (char *)MemAlloc1BD958(strlen(path) + 1);
+    int found = 0;
+    if (copy != 0)
+    {
+        strcpy(copy, path);
+        strlwr(copy);
+        strcpy(out, data_0027B538);
+        StrCat151D70(out, data_0027B5B8);
+        strlen(out);
+        StrCat151D70(out, data_0027B638);
+        if (GetDevice1BB8B8(copy, device))
+        {
+            for (int i = 0; i < data_0027B528; i++)
+            {
+                if (strcmp(device, data_0027B530[i].mName00) == 0)
+                {
+                    char *p = copy;
+                    char c;
+                    do
+                    {
+                        c = *p;
+                        p++;
+                    } while (c != ':');
+                    found = 1;
+                    StrCat151D70(out, data_0027B530[i].mPath04);
+                    StrCat151D70(out, p);
+                    break;
+                }
+            }
+        }
+        if (found == 0)
+        {
+            if (copy[1] == ':')
+            {
+                strcpy(out, data_0027B538);
+                StrCat151D70(out, copy);
+            }
+            else
+            {
+                StrCat151D70(out, copy);
+            }
+        }
+        MemFree1BD978(copy);
+    }
+    for (char *p = out; *p != 0; p++)
+    {
+        if (*p == '/')
+            *p = 0x5C;
+    }
+}
+#endif
+
+struct Node1BCFD0
+{
+    Node1BCFD0 *mNext00;
+    Node1BCFD0 *mPrev04;
+    char pad08[8];
+    int mField10;
+    int mField14;
+    int mKey18;
+
+    void InsertBefore(Node1BCFD0 *n)
+    {
+        mPrev04->mNext00 = n;
+        n->mPrev04 = mPrev04;
+        mPrev04 = n;
+        n->mNext00 = this;
+    }
+};
+
+// Puts a node in a list sorted by its key.
+void func_001BCFD0(int arg0, void *arg1)
+{
+    Node1BCFD0 *node = (Node1BCFD0 *)arg1;
+    Node1BCFD0 *n = *(Node1BCFD0 **)(arg0 + 4);
+    while (n->mNext00 != 0 && n->mKey18 < node->mKey18)
+        n = n->mNext00;
+    n->InsertBefore(node);
+    node->mField10 = 0;
+}
+
+struct Task1BC9D0
+{
+    Task1BC9D0 *mNext00;
+    Task1BC9D0 *mPrev04;
+    void *mRun08;
+    int mField0C;
+    int mField10;
+    void *mData14;
+    int mPriority18;
+    int mField1C;
+    int mField20;
+    int mField24;
+    int mField28;
+    char mList2C[0x14];
+};
+
+void func_001BD228(void *);
+
+#ifdef NON_MATCHING
+// 0x001BC9D0: the order of 5 of 59: the priority constant is loaded after the first stores. Tried: every place for the data
+// pointer and the priority, do-while(0) around each group.
+// Makes a task that calls a function, with room for its data after it, and puts it in the current list.
+void *func_001BC9D0(void *run, int size)
+{
+    if (data_0027B6BC == 0)
+        data_0027B6BC = (int)ListHolderNew1BD038();
+    if (data_0027B6C0 == 0)
+        data_0027B6C0 = (int)ListHolderNew1BD038();
+    if (data_0027B6B8 == 0)
+        data_0027B6B8 = data_0027B6BC;
+    Task1BC9D0 *task = (Task1BC9D0 *)func_001BD558(size + 0x40, 6);
+    if (task != 0)
+    {
+        task->mPrev04 = 0;
+        task->mNext00 = 0;
+        task->mField10 = 0;
+        task->mField1C = 0;
+        task->mField24 = 0;
+        task->mData14 = size == 0 ? 0 : task + 1;
+        task->mPriority18 = 2000;
+        func_001BD228(task->mList2C);
+        do
+        {
+            task->mRun08 = run;
+            task->mField0C = 0;
+            task->mField20 = 0;
+        } while (0);
+        func_001BCF10(data_0027B6B8, task);
+    }
+    return task;
+}
+#endif

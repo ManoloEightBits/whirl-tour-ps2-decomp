@@ -1408,3 +1408,268 @@ void func_00137BD8(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     glDepthMask(1);
 }
 #endif
+
+#include "common/ftoi.h"
+extern f32 data_0025E724;
+extern f32 data_0025E728;
+extern "C" f32 fmodf(f32, f32);
+void SetViewport19AE48(int, int, int, int, int);
+extern "C" void func_0019AB00(void *);
+void func_001980E8(void *, f32);
+void DrawModel196110(void *);
+void DrawBegin19A640();
+void DrawEnd19A6B0();
+
+struct UnkVec1360F8
+{
+    f32 x, y, z;
+
+    void Set(f32 a, f32 b, f32 c)
+    {
+        x = a;
+        y = b;
+        z = c;
+    }
+};
+
+struct UnkCam1360F8
+{
+    char pad00[0x24];
+    f32 mField24;
+    f32 mField28;
+};
+
+struct UnkLight1360F8
+{
+    int mFlags00;
+    UnkVec1360F8 mPos04;
+    f32 mField10;
+    UnkVec1360F8 mVec14;
+    f32 mField20;
+    UnkVec1360F8 mVec24;
+    f32 mField30;
+    UnkVec1360F8 mVec34;
+};
+
+struct UnkScene1360F8
+{
+    char pad00[0x74];
+    UnkCam1360F8 *mCam74;
+    UnkCam1360F8 mCam78;
+    char padA4[0xC0 - 0xA4];
+    f32 mColorC0[4];
+    UnkLight1360F8 mLightD0;
+};
+
+struct UnkFade1360F8
+{
+    int mField00;
+    f32 mEnd04;
+    f32 mField08;
+    f32 mSpeed0C;
+    f32 mTime10;
+    f32 mValue14;
+
+    void Step(f32 dt)
+    {
+        mTime10 += dt;
+        mValue14 += mSpeed0C * dt;
+        if (mSpeed0C > 0.0f)
+            mValue14 = mValue14 < mEnd04 ? mValue14 : mEnd04;
+        else
+            mValue14 = mValue14 > mEnd04 ? mValue14 : mEnd04;
+    }
+};
+
+struct UnkObj1360F8
+{
+    char pad00[8];
+    int mState08;
+    char pad0C[8];
+    f32 mDelta14;
+    char pad18[4];
+    UnkScene1360F8 *mScene1C;
+    char pad20[0x20];
+    UnkFade1360F8 mFade40;
+    f32 mAngle58;
+    int mField5C;
+    int mTotal60;
+    void *mModel64;
+    void *mModel68;
+};
+
+static inline f32 Fraction1360F8(int left, int total)
+{
+    return 1.0f - (f32)left / (f32)total;
+}
+
+#ifdef NON_MATCHING
+// 0x001360F8: 330 instructions against 332: the light and camera setup, and one int that goes through a general register.
+// Tried: the setup inline, vectors with a setter, do-while(0) around each part, the bars as an inline function.
+void func_001360F8(void *arg0)
+{
+    UnkObj1360F8 *self = (UnkObj1360F8 *)arg0;
+    SetViewport19AE48((int)self->mScene1C, 0, 0, FloatToInt(data_0025E724), FloatToInt(data_0025E728));
+    func_0019AB00(self->mScene1C);
+    func_001980E8(self->mScene1C, self->mDelta14);
+    if (self->mState08 != 2)
+        return;
+    UnkScene1360F8 *scene = self->mScene1C;
+    UnkLight1360F8 *l = &scene->mLightD0;
+    UnkVec1360F8 *pos = &l->mPos04;
+    pos->x = 0.0f;
+    pos->z = 1.0f;
+    pos->y = 0.0f;
+    l->mField10 = 0.0f;
+    l->mVec24.x = 1.0f;
+    l->mVec24.y = 1.0f;
+    l->mVec24.z = 1.0f;
+    l->mVec14.x = 0.0f;
+    l->mVec14.y = 0.0f;
+    l->mVec14.z = 0.0f;
+    l->mVec34.x = 0.0f;
+    l->mVec34.z = 0.0f;
+    l->mVec34.y = 0.0f;
+    l->mFlags00 |= 1;
+    self->mScene1C->mColorC0[0] = 0.0f;
+    self->mScene1C->mColorC0[1] = 0.0f;
+    self->mScene1C->mColorC0[2] = 0.0f;
+    self->mScene1C->mColorC0[3] = 0.0f;
+    UnkCam1360F8 *cam = self->mScene1C->mCam74 == 0 ? &self->mScene1C->mCam78 : self->mScene1C->mCam74;
+    cam->mField24 = 0.0f;
+    cam->mField28 = 1.5707964f;
+    if (self->mModel64 != 0 && self->mModel68 != 0)
+    {
+        do
+        {
+            self->mAngle58 = fmodf(self->mAngle58 - self->mDelta14 * 36.0f, 360.0f);
+            glPushMatrix();
+            glRotatef(self->mAngle58, 0.0f, 1.0f, 0.0f);
+            DrawModel196110(self->mModel64);
+            glPopMatrix();
+            glPushMatrix();
+            glRotatef(90.0f, 1.0f, 0.0f, 0.0f);
+            DrawModel196110(self->mModel68);
+            glPopMatrix();
+        } while (0);
+        f32 done = Fraction1360F8(func_001260A0(), self->mTotal60);
+        glDisable(0xB71);
+        glEnable(0xDE1);
+        glEnable(0xBE2);
+        glBindTexture(0xDE1, 0x3E786764);
+        glBegin(5);
+        glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+        glTexCoord2f(0.0f, 1.0f);
+        glVertex3f(-20.0f, -5.0f, 0.0f);
+        glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+        glTexCoord2f(1.0f, 1.0f);
+        glVertex3f(20.0f, -5.0f, 0.0f);
+        glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+        glTexCoord2f(0.0f, 0.0f);
+        glVertex3f(-20.0f, 5.0f, 0.0f);
+        glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+        glTexCoord2f(1.0f, 0.0f);
+        glVertex3f(20.0f, 5.0f, 0.0f);
+        glEnd();
+        glBindTexture(0xDE1, 0xCFD2084A);
+        glBegin(5);
+        glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+        glTexCoord2f(0.0f, 1.0f);
+        glVertex3f(-20.0f, -5.0f, 0.0f);
+        glColor4f(1.0f, 1.0f, 1.0f, done);
+        glTexCoord2f(done, 1.0f);
+        glVertex3f(done * 40.0f + -20.0f, -5.0f, 0.0f);
+        glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+        glTexCoord2f(0.0f, 0.0f);
+        glVertex3f(-20.0f, 5.0f, 0.0f);
+        glColor4f(1.0f, 1.0f, 1.0f, done);
+        glTexCoord2f(done, 0.0f);
+        glVertex3f(done * 40.0f + -20.0f, 5.0f, 0.0f);
+        glEnd();
+        glDisable(0xBE2);
+        glDisable(0xDE1);
+        glEnable(0xB71);
+    }
+    self->mFade40.Step(self->mDelta14);
+    f32 alpha = self->mFade40.mValue14 > 0.0f ? self->mFade40.mValue14 : 0.0f;
+    alpha = alpha < 1.0f ? alpha : 1.0f;
+    DrawBegin19A640();
+    glEnable(0xBE2);
+    glColor4f(0.0f, 0.0f, 0.0f, alpha);
+    glBegin(5);
+    glVertex3f(0.0f, 0.0f, 0.0f);
+    glVertex3f(1000.0f, 0.0f, 0.0f);
+    glVertex3f(0.0f, 1000.0f, 0.0f);
+    glVertex3f(1000.0f, 1000.0f, 0.0f);
+    glEnd();
+    glDisable(0xBE2);
+    DrawEnd19A6B0();
+}
+#endif
+
+struct Level136A68
+{
+    char pad00[0x18CC];
+    f32 mField18CC;
+    char pad18D0[4];
+    void (*mStart18D4)(int, void *);
+};
+
+struct Game136A68
+{
+    Level136A68 *mLevel00;
+    char pad04[8];
+    char mTimer0C[0x10];
+    char *mScene1C;
+    int mField20;
+    char pad24[0x10];
+    int mField34;
+    int mField38;
+    char pad3C[0x30];
+    int mField6C;
+};
+
+void func_001BDE60(void *, f32);
+int InitObj25E73C_1513F8();
+void Nop138918(void *);
+int func_00126168(int);
+void func_00126198(int, void (*)(), void *);
+void func_00137230();
+void func_00137000(void *);
+void func_00137730(UnkObj137730 *);
+void func_00142320();
+int func_0014CDC0(int);
+void func_0014D2E0(int);
+int func_0014EB68(int);
+void func_001712D0();
+void func_00198330(void *, int);
+int func_001B6218(int, int, int);
+
+#ifdef NON_MATCHING
+// 0x00136A68: 2 of 74 differ: the last load of the level goes to $v1 in the game, here to $v0. Tried: locals for the level and
+// the function, do-while(0) around each part, inline methods.
+// Starts the level: its timer, two pools for as many things as options 7 and 13 ask, and the level's own start function.
+void func_00136A68(void *arg0)
+{
+    Game136A68 *game = (Game136A68 *)arg0;
+    func_001BDE60(game->mTimer0C, 0.0f);
+    func_00137730((UnkObj137730 *)arg0);
+    int count = 10 > func_00126168(7) ? 10 : func_00126168(7);
+    count = count > func_00126168(13) ? count : func_00126168(13);
+    game->mField20 = func_001B6218(20, 80, 20);
+    Nop138918(arg0);
+    game->mField38 = func_0014CDC0(count);
+    game->mField34 = func_0014EB68(count);
+    func_001712D0();
+    func_00126198(13, func_00137230, arg0);
+    func_0014D2E0(game->mField38);
+    func_00198330(game->mScene1C, InitObj25E73C_1513F8());
+    func_00137000(arg0);
+    do { *(f32 *)(game->mScene1C + 0x70) = game->mLevel00->mField18CC; } while (0);
+    func_00142320();
+    if (game->mLevel00->mStart18D4 != 0)
+    {
+        do { game->mLevel00->mStart18D4(game->mField6C, arg0); } while (0);
+    }
+}
+#endif
