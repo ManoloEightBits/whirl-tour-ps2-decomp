@@ -51,7 +51,7 @@ public:
 
     virtual ~IVP_Controller_Motion();                                  // slot 7: 0x00222430
     virtual void Slot1(void *arg);        // slot 1: 0x002223F8, deletes itself
-    virtual void Slot5(void *arg0, void *arg1);   // slot 5: 0x00221618 (not matched yet)
+    virtual void Slot5(void *arg0, void *arg1);   // slot 5: 0x00221618
     virtual int Slot6();                             // slot 6: 0x002221B8, returns 500
 };
 

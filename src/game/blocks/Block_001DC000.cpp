@@ -1186,3 +1186,135 @@ void func_001DF2D0(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 arg4)
     arg3[1] += db.y;
     arg3[2] += db.z;
 }
+
+#include "common/vu0.h"
+
+extern "C" int GetField2b__12UnkObj1E1700(void *);
+extern "C" void *func_0020A2E8__FPvi(void *, int);
+
+static inline void *Alloc1DF588(char *arena, int size)
+{
+    char *cur = *(char **)(arena + 8);
+    char *next = (char *)(((u64)(cur + size) + 0x1F) & 0xFFFFFFE0ULL);
+    if ((u32)next >= *(u32 *)(arena + 0xC))
+        return func_0020A2E8__FPvi(arena, size);
+    *(char **)(arena + 8) = next;
+    return cur;
+}
+
+static inline f32 Dot1DF588(const f32 *a, const f32 *b)
+{
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+
+// Contacts of one group whose directions are almost the same share their push: works out the change of each
+// pair first and applies all of them at the end.
+#ifdef NON_MATCHING
+// 0x001DF588: one instruction short: the game has a nop after the first load of the epilogue. The rest matches.
+void func_001DF588(char *arg0, char *arg1)
+{
+    int n = GetField2b__12UnkObj1E1700(arg0);
+    char **list = (char **)Alloc1DF588(arg1, n * 4);
+    f32 share = 1.0f / ((f32)n + 1e-10f);
+    f32 (*sum)[4] = (f32 (*)[4])Alloc1DF588(arg1, n * 16);
+    int i;
+    for (i = *(u16 *)(arg0 + 2) - 1; i >= 0; i--)
+    {
+        list[i] = (*(char ***)(arg0 + 4))[i];
+        VuSetZero(sum[i]);
+    }
+    for (i = 0; i < n - 1; i++)
+    {
+        char *a = list[i];
+        for (int j = i + 1; j < n; j++)
+        {
+            char *b = list[j];
+            f32 along = Dot1DF588(*(f32 **)(a + 0x40), *(f32 **)(b + 0x40));
+            if (__builtin_fabsf(__builtin_fabsf(along) - 1.0f) < 0.001f)
+                func_001DF2D0(b, a, sum[j], sum[i], share);
+        }
+    }
+    for (i = 0; i < n; i++)
+    {
+        char *c = list[i];
+        f32 *s = sum[i];
+        char *pair = *(char **)(c + 0x40);
+        *(f32 *)(c + 0x38) += Dot1DF588(s, (f32 *)(pair + 0x80));
+        *(f32 *)(c + 0x3C) += Dot1DF588(s, (f32 *)(pair + 0x90));
+    }
+}
+#endif
+
+extern "C" void func_001EF020(char *, char **);
+extern "C" f32 func_002081A0__FP5Vec3f(void *);
+extern "C" void VecSubProjected2083C0__FPvPCfT1(void *, const f32 *, const f32 *);
+extern "C" f32 Length208178__8PhysVec3(const void *);
+extern "C" void VecNormalize208288__FP5Vec3f(void *);
+
+struct VtEntry1DDE90 { short delta; short pad; f32 (*fn)(void *); };
+
+static inline f32 Call1DDE90(char *o, int slot)
+{
+    VtEntry1DDE90 *vt = *(VtEntry1DDE90 **)(o + 8);
+    return vt[slot].fn(o + vt[slot].delta);
+}
+
+struct __attribute__((aligned(16))) Point1DDE90 { f32 x, y, z, w; };
+
+// Limits the slide of a contact by the grip of both materials. Returns the length of what is left.
+f32 func_001DDE90(char *arg0, Point1DDE90 *arg1)
+{
+    char *mat[2];
+    func_001EF020(arg0, mat);
+    char *pair = *(char **)(arg0 + 0x40);
+    for (int i = 0; i < 2; i++)
+    {
+        if (*(int *)(mat[i] + 4) == 0)
+            continue;
+        char *m = *(char **)(*(char **)(arg0 + i * 0x14 + 0x10) + 0xA0);
+        VuVec axis, dir;
+        axis.x = *(f32 *)(m + 0x100);
+        axis.y = *(f32 *)(m + 0x110);
+        axis.z = *(f32 *)(m + 0x120);
+        VecSubProjected2083C0__FPvPCfT1(&dir, &axis.x, (f32 *)pair);
+        f32 len = Length208178__8PhysVec3(&dir);
+        f32 grip = Call1DDE90(mat[i], 2);
+        f32 both = Call1DDE90(mat[1 - i], 1) * grip;
+        f32 all = *(f32 *)(arg0 + 0x44);
+        f32 now = all - (all - both) * len;
+        if (all < 1e-10f)
+            return 0.0f;
+        VuVec slide, d, rest, along, sum;
+        char *p = *(char **)(arg0 + 0x40);
+        f32 most = now * 0.005f / all;
+        VuScale(&slide, p + 0x80, *(f32 *)(arg0 + 0x38));
+        VuAddScaled(&slide, &slide, p + 0x90, *(f32 *)(arg0 + 0x3C));
+        VecNormalize208288__FP5Vec3f(&dir);
+        VuCopy(&d, &dir);
+        f32 s = slide.x * d.x + slide.y * d.y + slide.z * d.z;
+        if (most < __builtin_fabsf(s))
+        {
+            VuCopy(&rest, &slide);
+            VuAddScaled(&rest, &rest, &dir, -s);
+            VuScale(&along, &dir, most);
+            if (s < 0.0f)
+            {
+                along.x = -along.x;
+                along.y = -along.y;
+                along.z = -along.z;
+            }
+            VuCopy(&sum, &rest);
+            sum.x += along.x;
+            sum.y += along.y;
+            sum.z += along.z;
+            *arg1 = *(Point1DDE90 *)&sum;
+            *(f32 *)(arg0 + 0x38) = Dot1DF588(&sum.x, (f32 *)(pair + 0x80));
+            *(f32 *)(arg0 + 0x3C) = Dot1DF588(&sum.x, (f32 *)(pair + 0x90));
+        }
+    }
+    VuVec out;
+    VuScale(&out, pair + 0x80, *(f32 *)(arg0 + 0x38));
+    VuAddScaled(&out, &out, pair + 0x90, *(f32 *)(arg0 + 0x3C));
+    VuCopy(arg1, &out);
+    return func_002081A0__FP5Vec3f(arg1);
+}

@@ -1012,3 +1012,59 @@ void func_001FB190(char *arg0, char *arg1, char *arg2, const f32 *arg3)
         VuAddScaled(rot, rot, arg0 + 0xD0, -arg3[2]);
     }
 }
+
+extern "C" void MatTransposeMulVec209B60(const void *m, const void *v, void *d);
+
+static inline f32 Dot1FADF0(const f32 *a, const f32 *b)
+{
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+
+static inline void Times1FADF0(f32 *d, const f32 *a, const f32 *b)
+{
+    f32 x = a[0] * b[0];
+    f32 y = a[1] * b[1];
+    f32 z = a[2] * b[2];
+    f32 w = a[3] * b[3];
+    d[0] = x;
+    d[1] = y;
+    d[2] = z;
+    d[3] = w;
+}
+
+// Adds what one core brings to the equations of up to three directions: the matrix and the speeds.
+void func_001FADF0(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 arg4)
+{
+    char *m = arg1 + 0x100;
+    f32 *inv = (f32 *)(arg1 + 0x40);
+    *(char **)(arg0 + 0x70) = m;
+    VuRowsMulVec(m, *(char **)arg0, arg2);
+    arg2[3] = 0.0f;
+    f32 *spin = (f32 *)(arg1 + 0xA0);
+    Times1FADF0(arg3, arg2, inv);
+    *(f32 *)(arg0 + 0xE0) += Dot1FADF0(arg3, arg2);
+    *(f32 *)(arg0 + 0x110) += Dot1FADF0(spin, arg2) * arg4;
+    if (*(char **)(arg0 + 4) != 0)
+    {
+        f32 *v = arg2 + 4;
+        VuRowsMulVec(m, *(char **)(arg0 + 4), v);
+        arg2[7] = 0.0f;
+        f32 *w = arg3 + 4;
+        Times1FADF0(w, v, inv);
+        *(f32 *)(arg0 + 0xF4) += Dot1FADF0(w, v);
+        *(f32 *)(arg0 + 0xE4) += Dot1FADF0(w, arg2);
+        *(f32 *)(arg0 + 0x114) += Dot1FADF0(spin, v) * arg4;
+    }
+    if (*(char **)(arg0 + 8) != 0)
+    {
+        f32 *v = arg2 + 8;
+        MatTransposeMulVec209B60(m, *(char **)(arg0 + 8), v);
+        arg2[11] = 0.0f;
+        f32 *w = arg3 + 8;
+        Times1FADF0(w, v, inv);
+        *(f32 *)(arg0 + 0x108) += Dot1FADF0(w, v);
+        *(f32 *)(arg0 + 0xE8) += Dot1FADF0(w, arg2);
+        *(f32 *)(arg0 + 0xF8) += Dot1FADF0(w, arg2 + 4);
+        *(f32 *)(arg0 + 0x118) += Dot1FADF0(spin, v) * arg4;
+    }
+}

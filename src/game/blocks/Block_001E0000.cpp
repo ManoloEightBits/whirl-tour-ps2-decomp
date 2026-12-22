@@ -1138,3 +1138,81 @@ int func_001E3C40(char *arg0, char *arg1)
     }
     return 0;
 }
+
+static inline f32 Along1E3050(const char *core, const char *pair, int side)
+{
+    const f32 *dir = (const f32 *)pair;
+    const f32 *v = (const f32 *)(core + 0xB0);
+    const f32 *w = (const f32 *)(core + 0xA0);
+    const f32 *arm = (const f32 *)(pair + 0xC0 + side * 0x10);
+    f32 a = v[0] * dir[0] + v[1] * dir[1] + v[2] * dir[2];
+    f32 b = w[0] * arm[0] + w[1] * arm[1] + w[2] * arm[2];
+    return a + b;
+}
+
+static inline void PushBoth1E3050(char *pair, f32 f)
+{
+    char *a = *(char **)(pair + 0x70);
+    if (a != 0)
+    {
+        VuVec t;
+        Mul1E3C40(&t, (const f32 *)(a + 0x40), (const f32 *)(pair + 0xC0));
+        f32 back = -f;
+        VuAddScaled(a + 0xA0, a + 0xA0, &t, back);
+        VuAddScaled(a + 0xB0, a + 0xB0, pair, back * *(f32 *)(a + 0x4C));
+    }
+    char *b = *(char **)(pair + 0x74);
+    if (b != 0)
+    {
+        VuVec t;
+        Mul1E3C40(&t, (const f32 *)(b + 0x40), (const f32 *)(pair + 0xD0));
+        VuAddScaled(b + 0xA0, b + 0xA0, &t, f);
+        VuAddScaled(b + 0xB0, b + 0xB0, pair, f * *(f32 *)(b + 0x4C));
+    }
+}
+
+// Pushes the two cores of every new contact apart while it is younger than 20 steps.
+void func_001E3050(char *arg0, char *arg1)
+{
+    char *c = *(char **)(arg0 + 0x20);
+    if (c != 0)
+    {
+        f32 scale = 0.05f;
+        f32 zero = 0.0f;
+        char *g = data_0027B728;
+        int most = 20;
+        do
+        {
+            *(f32 *)(c + 0x54) = 0.0f;
+            int fa = **(int **)(*(char **)(c + 0x10) + 0xA0) & 3;
+            int fb = **(int **)(*(char **)(c + 0x24) + 0xA0) & 3;
+            if (fa != 0 && fb != 0)
+            {
+                f32 step = *(f32 *)(arg1 + 4);
+                char *pair = *(char **)(c + 0x40);
+                f32 young = (f32)(most - *(s16 *)(c + 0x5C)) * scale * step;
+                f32 speed = *(f32 *)(c + 0x54);
+                char *a = *(char **)(pair + 0x70);
+                f32 none = speed;
+                if (a != 0)
+                    speed = Along1E3050(a, pair, 0);
+                char *b = *(char **)(pair + 0x74);
+                if (b != 0)
+                    speed -= Along1E3050(b, pair, 1);
+                f32 f = (speed + (*(f32 *)(g + 0x110) - *(f32 *)(c + 0x58)) * young) * *(f32 *)(pair + 0x68);
+                if (f > zero)
+                {
+                    *(f32 *)(c + 0x54) = f * step;
+                    PushBoth1E3050(pair, f);
+                }
+                else
+                    *(f32 *)(c + 0x54) = none;
+                if (*(s16 *)(c + 0x5C) <= 0)
+                    *(s16 *)(c + 0x5C) = 0;
+                else
+                    (*(s16 *)(c + 0x5C))--;
+            }
+            c = *(char **)c;
+        } while (c != 0);
+    }
+}

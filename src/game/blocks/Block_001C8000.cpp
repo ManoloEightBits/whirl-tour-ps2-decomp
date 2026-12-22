@@ -673,3 +673,46 @@ f32 func_001CB6E0(const char *arg0, const void *arg1, const void *arg2)
     VuCrossNormal(&n, &n, &v);
     return n.x * u.x + n.y * u.y + n.z * u.z;
 }
+
+struct Time1C98C8 { f32 whole, part; };
+extern "C" char *func_001EB550(int, int *, int *, int, int);
+extern "C" void func_001F1220__FPv(void *);
+extern "C" void func_0020A250__FP12UnkObj209EB8(void *);
+
+// Starts a second contact at the place of the first one and hands its push over to it.
+void func_001C98C8(int arg0, char *arg1, f32 arg2)
+{
+    char *link = *(char **)(arg1 + 0x28);
+    if (link == 0)
+        return;
+    (*(u16 *)(*(char **)(*(char **)(arg1 + 0x14) + 0xA4) + 0x10))++;
+    int handle, made;
+    int one = 1;
+    char *next = func_001EB550(arg0, &handle, &made, 0, 1);
+    if (made == one)
+    {
+        char *old = link + *(s16 *)(link + 0xC);
+        Time1C98C8 since = *(Time1C98C8 *)(old + 0x64);
+        Time1C98C8 now = *(Time1C98C8 *)(*(char **)(arg1 + 0x14) + 0x104);
+        *(Time1C98C8 *)(old + 0x64) = now;
+        func_001F1220__FPv(old);
+        *(f32 *)(next + 0x54) = *(f32 *)(old + 0x54);
+        *(f32 *)(old + 0x54) = 0.0f;
+        *(f32 *)(next + 0x58) = arg2;
+        *(Time1C98C8 *)(next + 0x64) = since;
+        *(Time1C98C8 *)(old + 0x64) = since;
+        VuVec slide;
+        VuScale(&slide, *(char **)(old + 0x40) + 0x80, *(f32 *)(old + 0x38));
+        VuAddScaled(&slide, &slide, *(char **)(old + 0x40) + 0x90, *(f32 *)(old + 0x3C));
+        char *c = *(char **)(next + 0x40);
+        f32 *u = (f32 *)(c + 0x80);
+        f32 *w = (f32 *)(c + 0x90);
+        f32 a = u[0] * slide.x + u[1] * slide.y + u[2] * slide.z;
+        f32 b = w[0] * slide.x + w[1] * slide.y + w[2] * slide.z;
+        *(f32 *)(next + 0x38) = a;
+        *(f32 *)(next + 0x3C) = b;
+    }
+    char *arena = *(char **)(*(char **)(arg1 + 0x14) + 0xA4);
+    (*(u16 *)(arena + 0x10))--;
+    func_0020A250__FP12UnkObj209EB8(arena);
+}

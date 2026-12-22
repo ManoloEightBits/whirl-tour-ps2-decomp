@@ -5,24 +5,23 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-22)
 
-- **`.text` matched:** 452,680 / 1,401,448 B (**32.301%**, relink SHA-1 match, 4,710 linked).
-  - Without runtime (`0x100000..0x228F2F`): 412,736 / 1,216,304 B (**33.934%**).
+- **`.text` matched:** 461,928 / 1,401,448 B (**32.961%**, relink SHA-1 match, 4,723 linked).
+  - Without runtime (`0x100000..0x228F2F`): 421,984 / 1,216,304 B (**34.694%**).
   - Game (`0x100000..0x1C62CF`): 272,588 / 811,728 B (**33.581%**).
-  - Physics (`0x1C62D0..0x228F2F`): 140,148 / 404,576 B (**34.641%**).
+  - Physics (`0x1C62D0..0x228F2F`): 149,396 / 404,576 B (**36.927%**).
   - Runtime (`0x228F30..0x256267`): 39,944 / 185,144 B (**21.575%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **4,716 / ~7,125 (66.189%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **557** `#ifdef NON_MATCHING` occurrences.
-  About 2,300 of the 4,716 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (2,221 unmatched functions, `report` of 2026-12-22 before the VU0 support, without the 19 of `config/sweep_skip.txt`):**
-  - `match` 0, `regs` 7 (1,072 B), `diff` 1,482 (296 @ 0.90–1.00, 637 @ 0.75–0.90, 454 @ 0.50–0.75), `cc-error` 183 (173 KB),
-    `m2c-error` 20, `asm` 529 (172 KB).
-  - `asm` by region: physics 279 functions, 144,016 B, all VU0; game 45 (14,232 B: VU0, MMI, the FPU accumulator); runtime
-    205 (13,440 B: 154 are kernel calls and other COP0 code, 29 MMI).
-  - The sweep ran before the 64-bit constant rule (`wide_constants`): drafts with bitfield writes above bit 31 may score better in a new run.
+- **Functions (`verify.py`):** **4,729 / ~7,125 (66.372%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **562** `#ifdef NON_MATCHING` occurrences.
+  About 2,300 of the 4,729 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22 with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+  - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
+    `m2c-error` 20, `asm` 244 (26 KB).
+  - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
+    looked up, at least 15 are already under `NON_MATCHING`, so the score no longer finds easy matches.
 
 ## Open decisions
 
@@ -55,7 +54,7 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 The small functions are nearly done (51 of 64 B or less left in game code), so the total now moves with functions of 257 B to
 4 KB. Line 1 is under way; the others have not been started:
 
-1. **VU0 inline code in the physics: 108 functions, 108,536 B left** (279 and 144,016 B at the start; 41% of what is left in physics; `coverage.py` counts them).
+1. **VU0 inline code in the physics: 95 functions, 99,264 B left** (279 and 144,016 B at the start; 39% of what is left in physics; `coverage.py` counts them).
    `include/common/vu0.h` has the 13 sequences the engine repeats, `m2c_ee.py` writes them as calls and the assembler step puts a final
    `sqc2` in the delay slot of the jump (`cop2_slots`, see `docs/MATCHING.md`). m2c now drafts all but 10 of them: 160 `diff`, 45
    `cc-error`. Nearly all of those under 400 B are matched or parked; what is left is mostly 400 B and more. Take them from
@@ -65,8 +64,9 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    `0x001F37D8` (6 words: vtable pointer in `$v1`), `0x00218ED8` (3), `0x001F03C0` (4), `0x00220EF8` (5),
    `0x001D9B50` (6), `0x001F21A8`, `0x001D8760`, `0x00209BC0`, `0x00206660` / `0x00207EB8`, `0x001D9120` / `0x001D9248`,
    `0x001D3F30`, `0x001E4770`, `0x00227000` (2), `0x001D32C8` (18, float registers),
-   `0x001D2F48` (33) and `0x002193B8` (112). Seen and not written: `0x001CBED0`, `0x001CD5D0`, `0x001D7950` (constructor loops of arrays inside
-   the object), `0x001D4560`, `0x001D8058`, `0x002179C0`, `0x00217C00`, `0x001C98C8`, `0x001D71F8`, `0x002176A8`, `0x00226970`, `0x001E3050`.
+   `0x001D2F48` (33), `0x002193B8` (112), `0x001DF588` (one `nop` short), `0x001EE408` (8), `0x001D4560` (17), `0x00228588` (41)
+   and `0x00226970` (111). Seen and not written: `0x001CBED0`, `0x001CD5D0`, `0x001D7950` (constructor loops of arrays inside
+   the object), `0x001FC9F8`, `0x001F2820`, `0x001F4B80`.
    Better bodies of some are in `cpp_permute.py report`; `apply` writes them.
 2. **Names for the sound library.** The game's command functions push a command number, and `AdpcmSetParam` in `MULTISTR.IRX`
    dispatches it with a jump table of 81 entries (`.rodata` + 0x990) whose cases call named functions (0 `SOUND_PlaySFX`,
@@ -113,7 +113,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    in game code, 112 in physics, 193 in the runtime (mostly kernel calls).
 
 3. **Close near-match `NON_MATCHING` functions (1–5 diffs).**
-   - **557** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **562** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Before it, `rank_nonmatching.py` measured 545 (159,072 B):
      28 with 3 differing words or fewer (5,432 B), 37 with 4 or 5 (4,856 B), 75 with 6 to 10 (14,020 B). Most blocks: `Block_00244000.cpp` (19), `Block_0020C000.cpp` (18),
      `Block_001A8000.cpp` (17), `Block_001BC000.cpp` and `Block_00238000.cpp` (16), `Block_001B4000.cpp` (15).

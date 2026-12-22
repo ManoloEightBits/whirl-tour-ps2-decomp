@@ -433,3 +433,162 @@ int func_00226C88(int arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3, c
     arg6[2] = 0.0f;
     return 0;
 }
+
+extern "C" void func_00208EE8__FPfPCf(f32 *, f32 *);
+extern "C" void func_00208F20__FPf(f32 *);
+extern "C" void func_00224EC0(char *, int *, f32 *, f32 *, f32 *, const f32 *, f32 *, const f32 *, f32 *, f32 *);
+
+// Volume of a ball below a plane and the center of that volume, and then the forces on its surface.
+#ifdef NON_MATCHING
+// 0x00226970: 111 of 198 words differ. The game reads center.y and center.z through a pointer it keeps in
+// $s6 and center.x from the stack, and jumps to a common store of the kind after both func_00226C88 calls.
+void func_00226970(char *arg0, char *arg1, const f32 *arg2, const f32 *arg3)
+{
+    VuVec center, speed, a, b;
+    f32 r;
+    int kind;
+    f32 dist;
+    VuSetZero(&center);
+    r = *(f32 *)(arg1 + 0x98);
+    if (arg3[0] * arg3[0] + arg3[1] * arg3[1] + arg3[2] * arg3[2] < 1e-10f)
+    {
+        f32 *v = &speed.x;
+        v[0] = 0.0f;
+        v[1] = 1.0f;
+        v[2] = 0.0f;
+    }
+    else
+        VuCopy(&speed, arg3);
+    func_00208EE8__FPfPCf(&speed.x, &center.x);
+    func_00208F20__FPf(&speed.x);
+    kind = -1;
+    dist = arg2[0] * center.x + arg2[1] * center.y + arg2[2] * center.z + arg2[3];
+    if (dist <= 0.0f)
+    {
+        if (r <= __builtin_fabsf(dist))
+            return;
+        kind = func_00226C88((int)arg0, arg2, &speed.x, &center.x, &r, &a.x, &b.x) ? 1 : 2;
+    }
+    else if (r <= dist)
+        kind = 0;
+    else
+        kind = func_00226C88((int)arg0, arg2, &speed.x, &center.x, &r, &a.x, &b.x) ? 3 : 4;
+    *(f32 *)(arg0 + 0x90) = 0.0f;
+    VuSetZero(arg0 + 0xA0);
+    if (kind == 0)
+    {
+        *(f32 *)(arg0 + 0x90) = r * r * r * 4.1887903f;
+        VuCopy(arg0 + 0xA0, &center);
+    }
+    else if (kind >= 0 && kind < 5)
+    {
+        f32 h = r + dist;
+        f32 k = r * 3.0f - h;
+        *(f32 *)(arg0 + 0x90) = h * (h * 3.1415927f) * k * 0.33333334f;
+        f32 shift = (r * (r * 4.0f) - r * (h * 4.0f) + h * h) * 0.75f / k;
+        VuCopy(arg0 + 0xA0, &center);
+        VuAddScaled(arg0 + 0xA0, arg0 + 0xA0, arg2, shift);
+    }
+    func_00224EC0(arg0, &kind, &dist, &r, &center.x, arg3, &speed.x, arg2, &a.x, &b.x);
+}
+#endif
+
+extern "C" void VecCross208410(void *, const void *, const void *);
+extern "C" void func_00208C38__FP11Vec4_208C38PC8PhysVec3N21(void *, const void *, const void *, const void *);
+
+struct __attribute__((aligned(16))) Point228588
+{
+    f32 x, y, z, w;
+};
+
+static inline f32 Out228588(VuVec *d, f32 *out)
+{
+    f32 x = -d->x;
+    f32 y = -d->y;
+    f32 z = -d->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+    f32 r = x * x + y * y + z * z;
+    *out = r;
+    return r;
+}
+
+static inline f32 Side228588(const Point228588 *plane, const f32 *p)
+{
+    return plane->x * p[0] + plane->y * p[1] + plane->z * p[2] + plane->w;
+}
+
+// Nearest point of one line to another, and its squared distance. The result says whether the lines are
+// parallel (2) and apart (1).
+#ifdef NON_MATCHING
+// 0x00228588: 41 of 223 words differ. The game loads at[1] and at[2] before it copies the point; the rest is
+// register numbers that follow from it. Tried locals for each product and coordinate.
+int func_00228588(char *arg0, char *arg1, char *arg2, f32 *arg3)
+{
+    VuVec cross;
+    VuVec d;
+    VecCross208410(&cross, arg0, arg1);
+    if (cross.x * cross.x + cross.y * cross.y + cross.z * cross.z < 1.00000005e-20f)
+    {
+        f32 none = 0.0f;
+        d.x = none;
+        d.y = none;
+        d.z = none;
+        VuAddScaled(&d, &d, arg0, -none);
+        if (Out228588(&d, arg3) < 1.00000005e-20f)
+            return 2;
+        return 3;
+    }
+    Point228588 a = *(Point228588 *)(arg1 + 0x10);
+    Point228588 b = a;
+    Point228588 c = a;
+    b.x += *(f32 *)arg1;
+    b.y += *(f32 *)(arg1 + 4);
+    b.z += *(f32 *)(arg1 + 8);
+    c.x += cross.x;
+    c.y += cross.y;
+    c.z += cross.z;
+    Point228588 plane;
+    func_00208C38__FP11Vec4_208C38PC8PhysVec3N21(&plane, &a, &b, &c);
+    f32 *at = (f32 *)(arg0 + 0x10);
+    f32 ay = at[1];
+    f32 az = at[2];
+    f32 from = plane.x * at[0] + plane.y * ay + plane.z * az + plane.w;
+    Point228588 end = *(Point228588 *)at;
+    end.x += *(f32 *)arg0;
+    end.y += *(f32 *)(arg0 + 4);
+    end.z += *(f32 *)(arg0 + 8);
+    f32 span = plane.x * end.x + plane.y * end.y + plane.z * end.z + plane.w - from;
+    if (__builtin_fabsf(span) < 1e-10f)
+    {
+        if (from >= 1e-10f)
+            ;
+        else
+        {
+            *(Point228588 *)arg2 = *(Point228588 *)at;
+            VuCopy(arg2, at);
+        }
+    }
+    else
+        VuAddScaled(arg2, at, arg0, -(from / span));
+    f32 *o = (f32 *)(arg1 + 0x10);
+    f32 *p = (f32 *)arg2;
+    f32 *dir = (f32 *)arg1;
+    f32 oy = o[1];
+    f32 oz = o[2];
+    f32 x = p[0] - o[0];
+    f32 y = p[1] - oy;
+    f32 z = p[2] - oz;
+    d.x = x;
+    d.y = y;
+    d.z = z;
+    VuAddScaled(&d, &d, arg1, -(dir[0] * x + dir[1] * y + dir[2] * z));
+    int ret = 0;
+    f32 r = Out228588(&d, arg3);
+    if (r < 1.00000005e-20f)
+        return ret;
+    ret = 1;
+    return ret;
+}
+#endif

@@ -702,3 +702,255 @@ void func_001ED000(char *arg0, f32 arg1)
         Add1ED000((f32 *)(arg0 + 0x60), (f32 *)turn);
     }
 }
+
+extern "C" void Vec3Sqrt2082F8__FPf(f32 *);
+extern "C" void func_00209AA8__FPviT0(const void *, const void *, void *);
+
+extern "C" f32 sqrtf(f32);
+// Works out the mass, center and inertia of a group of cores from those of its members.
+void func_001EF7C8(char *arg0)
+{
+    if (*(int *)(arg0 + 0x20) != 0)
+    {
+        VuSetZero(*(char **)(arg0 + 0x28) + 0xA0);
+        f32 *inv = (f32 *)(*(char **)(arg0 + 0x28) + 0x20);
+        inv[2] = inv[1] = inv[0] = 1.0f;
+        VuSetZero(*(char **)(arg0 + 0x28) + 0xB0);
+        return;
+    }
+    f32 mass = 0.0f;
+    VuVec speed, inertia, spin, sum;
+    VuSetZero(&speed);
+    VuSetZero(&inertia);
+    VuSetZero(&spin);
+    VuVec *turned = &spin;
+    VuVec *acc = &sum;
+    for (int i = 0; i < *(int *)(arg0 + 0x18); i++)
+    {
+        char *c = (*(char ***)(arg0 + 0x1C))[i];
+        f32 m = *(f32 *)(c + 0x2C);
+        mass += m;
+        VuAddScaled(&speed, &speed, c + 0xB0, m);
+        VuVec axis, local, sq;
+        VuSetZero(acc);
+        f32 *in = (f32 *)(c + 0x20);
+        f32 *col = (f32 *)(c + 0x100);
+        for (int k = 2; k >= 0; k--, col++)
+        {
+            axis.x = col[0];
+            axis.y = col[4];
+            axis.z = col[8];
+            ((void (*)(void *, void *, void *))MatTransposeMulVec209B60)(*(char **)(arg0 + 0x28) + 0x100, &axis, &local);
+            VuAddScaled(turned, turned, &local, in[0] * in[0x20]);
+            f32 x = local.x * local.x;
+            f32 y = local.y * local.y;
+            f32 z = local.z * local.z;
+            local.x = x;
+            local.y = y;
+            local.z = z;
+            VuAddScaled(acc, acc, &local, in[0] * in[0]);
+            in++;
+        }
+        Vec3Sqrt2082F8__FPf(&sum.x);
+        inertia.x += sum.x;
+        inertia.y += sum.y;
+        inertia.z += sum.z;
+        func_00209AA8__FPviT0(*(char **)(arg0 + 0x28) + 0x100, c + 0x130, &sum);
+        ((void (*)(void *, void *, void *))MatTransposeMulVec209B60)(*(char **)(arg0 + 0x28) + 0x100, c + 0xB0, &axis);
+        VuCross(&local, &sum, &axis);
+        VuAddScaled(turned, turned, &local, *(f32 *)(c + 0x2C));
+        sq.y = sum.y * sum.y;
+        sq.z = sum.z * sum.z;
+        sq.x = sum.x * sum.x;
+        inertia.x += sqrtf(sq.y + sq.z) * *(f32 *)(c + 0x2C);
+        inertia.y += sqrtf(sq.x + sq.z) * *(f32 *)(c + 0x2C);
+        inertia.z += sqrtf(sq.x + sq.y) * *(f32 *)(c + 0x2C);
+    }
+    VuScale(*(char **)(arg0 + 0x28) + 0xB0, &speed, 1.0f / mass);
+    for (int k = 0; k < 3; k++)
+        ((f32 *)acc)[k] = 1.0f / ((f32 *)&inertia)[k];
+    f32 *to = (f32 *)(*(char **)(arg0 + 0x28) + 0x20);
+    VuCopy(to, &inertia);
+    to[3] = mass;
+    f32 x = spin.x * sum.x;
+    f32 y = spin.y * sum.y;
+    f32 z = spin.z * sum.z;
+    f32 *turn = (f32 *)(*(char **)(arg0 + 0x28) + 0xA0);
+    turn[0] = x;
+    turn[1] = y;
+    turn[2] = z;
+}
+
+extern "C" void func_001D88F0__FPCcT0PCvT2PCfT2T4T2Pf(const char *, const char *, const void *, const void *, const void *, const void *, const void *, const void *, f32 *);
+extern "C" void func_001EEE40(char *, int);
+
+struct Pair1ECCB8
+{
+    f32 field_0x0;
+    f32 field_0x4;
+    f32 field_0x8;
+    int field_0xC;
+    char pad10[0x20];
+    VuVec mSpin[2];           // 0x30
+    VuVec mSpeed[2];          // 0x50
+    char pad70[0x90];
+    char *mCores[2];          // 0x100
+    char *mAt[2];             // 0x108
+    char pad110[0xC];
+    f32 *mDir;                // 0x11C
+};
+
+static inline void Restore1ECCB8(Pair1ECCB8 *p, int side)
+{
+    char *core = p->mCores[side];
+    VuCopy(core + 0xB0, &p->mSpeed[side]);
+    VuCopy(core + 0xA0, &p->mSpin[side]);
+    char *env = *(char **)(core + 0xC);
+    char *limits = *(char **)(env + 0x24);
+    if (*(short *)(core + 0x72) > *(int *)(limits + 8))
+    {
+        char *checker = *(char **)(env + 0x20);
+        VtEntry1EECA8 *vt = *(VtEntry1EECA8 **)(checker + 4);
+        *(char *)(core + 0x71) = vt[4].fn(checker + vt[4].delta, limits, core);
+    }
+}
+
+static inline void Count1ECCB8(char *core)
+{
+    u8 kind = *(u64 *)core >> 2;
+    int less = (kind & 3) - 1;
+    *(u16 *)(core + 0x72) -= less;
+}
+
+// Gives both cores of a pair back the speeds they had. When only one core has to stay as it was and the
+// pair no longer closes, the other one keeps its new speed.
+void func_001ECCB8(char *arg0, char **arg1)
+{
+    Pair1ECCB8 *p = (Pair1ECCB8 *)arg0;
+    Count1ECCB8(p->mCores[0]);
+    Count1ECCB8(p->mCores[1]);
+    if (p->field_0xC != 0)
+    {
+        int side, other;
+        if (p->field_0x4 > p->field_0x8)
+        {
+            side = 0;
+            other = 1;
+        }
+        else
+        {
+            side = 1;
+            other = 0;
+        }
+        if (((int)(*(s64 *)arg1[side] >> 2) & 3) == 0)
+        {
+            VuVec speed0, spin0, speed1, spin1;
+            f32 rel[4];
+            VuCopy(&spin1, &p->mSpin[other]);
+            VuCopy(&speed1, &p->mSpeed[other]);
+            VuCopy(&spin0, p->mCores[side] + 0xA0);
+            VuCopy(&speed0, p->mCores[side] + 0xB0);
+            func_001D88F0__FPCcT0PCvT2PCfT2T4T2Pf(p->mCores[side], p->mCores[other], p->mAt[side], p->mAt[other], &speed0, &spin0, &speed1, &spin1, rel);
+            f32 v = rel[0] * p->mDir[0] + rel[1] * p->mDir[1] + rel[2] * p->mDir[2];
+            if (side != 0)
+                v = -v;
+            if (v < -p->field_0x0 * 0.8333333f)
+            {
+                char *stats = *(char **)(p->mCores[0] + 0xC) + 0x34;
+                (*(int *)(stats + 0x28))++;
+                arg1[side] = 0;
+                ClearPair1EEED8(arg0);
+                Restore1ECCB8(p, 1 - side);
+                func_001EEE40(arg0, side);
+                (*(u16 *)(p->mCores[side] + 0x72))--;
+                return;
+            }
+        }
+    }
+    ClearPair1EEED8(arg0);
+    Restore1ECCB8(p, 0);
+    Restore1ECCB8(p, 1);
+}
+
+extern "C" f32 sqrtf(f32);
+extern "C" int func_001E2808__FP12UnkObj1E2808(void *);
+extern "C" f32 func_001B1750__Fff(f32);
+extern "C" void VecSubProjected2083C0__FPvPCfT1(void *, const f32 *, const f32 *);
+extern "C" f32 Length208178__8PhysVec3(const void *);
+extern "C" void VecNormalize208288__FP5Vec3f(void *);
+
+struct VtMat1EE408 { short delta; short pad; f32 (*fn)(void *); };
+struct VtFind1EE408 { short delta; short pad; char *(*fn)(void *, int, int); };
+
+static inline f32 Call1EE408(char *o, int slot)
+{
+    VtMat1EE408 *vt = *(VtMat1EE408 **)(o + 8);
+    return vt[slot].fn(o + vt[slot].delta);
+}
+
+static inline f32 Cos1EE408(f32 x, f32 one, f32 half, f32 sixth)
+{
+    f32 a = func_001B1750__Fff(x);
+    f32 s = a * a;
+    return one - s * half + s * (s * sixth);
+}
+
+// Works out the grip of a contact from the materials of both sides, and the direction it slides most easily.
+#ifdef NON_MATCHING
+// 0x001EE408: 8 of 144 words differ: the pointers to the other material and to the side are in each
+// other's register ($s2 and $s3). Declaring the first one earlier makes GCC compute it before the first loop.
+void func_001EE408(char *arg0, char *arg1)
+{
+    char *mat[2];
+    char *sides = arg1 + 8;
+    for (int i = 0; i < 2; i++)
+    {
+        char *side = sides + i * 0x14;
+        int id = func_001E2808__FP12UnkObj1E2808(side);
+        if (id == 0)
+            mat[i] = *(char **)(*(char **)(side + 8) + 0x90);
+        else
+        {
+            char *finder = *(char **)(*(char **)(*(char **)(sides + 8) + 0x14) + 0x9C);
+            VtFind1EE408 *vt = *(VtFind1EE408 **)(finder + 4);
+            mat[i] = vt[1].fn(finder + vt[1].delta, 0, id);
+        }
+    }
+    f32 one = 1.0f;
+    char *to = arg0 + 0xF0;
+    f32 eps = 1e-10f;
+    int slides = 0;
+    f32 half = 0.5f;
+    f32 sixth = 0.041666668f;
+    char **side = (char **)(arg1 + 0x10);
+    char **m = mat;
+    for (int i = 1; i >= 0; side += 5, i--, m++)
+    {
+        if (*(int *)(*m + 4) != 0)
+        {
+            char *t = *(char **)(*side + 0xA0);
+            VuVec axis, dir;
+            axis.x = *(f32 *)(t + 0x100);
+            axis.y = *(f32 *)(t + 0x110);
+            axis.z = *(f32 *)(t + 0x120);
+            VecSubProjected2083C0__FPvPCfT1(&dir, &axis.x, *(f32 **)(arg1 + 0x40));
+            f32 len = Length208178__8PhysVec3(&dir);
+            f32 grip = Call1EE408(*m, 2);
+            f32 both = Call1EE408(mat[i], 1) * grip;
+            f32 all = *(f32 *)(arg1 + 0x44);
+            f32 now = all - (all - both) * len;
+            if (len < eps)
+                ;
+            else
+            {
+                slides = 1;
+                VecNormalize208288__FP5Vec3f(&dir);
+                VuCopy(to, &dir);
+                f32 f = now * (sqrtf(*(f32 *)(arg0 + 0x110)) + one);
+                *(f32 *)(arg0 + 0xE4) = Cos1EE408(f, one, half, sixth) * f;
+            }
+        }
+    }
+    *(int *)(arg0 + 0xE0) = slides;
+}
+#endif

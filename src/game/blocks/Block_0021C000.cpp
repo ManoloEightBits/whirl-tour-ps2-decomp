@@ -228,3 +228,96 @@ void Nop21EF28()
 
 }
 
+#include "common/vu0.h"
+
+extern "C" f32 sqrtf(f32);
+extern "C" char *func_001FDD40__FiP12UnkObj1FDA70(int, char *);
+extern "C" void func_001FD848__FPc(char *, char *);
+extern "C" void CacheDotRows1FE030__FPCcPCvPv(const char *, const void *, void *);
+extern "C" void func_001D9248__FPcPCfPCv(char *, const void *, const void *);
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+
+static inline char *Cache21F680(char *hull)
+{
+    if (*(char **)(hull + 0x40) == 0)
+        *(char **)(hull + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(hull + 0x14) + 0x94), hull);
+    if (*(u8 *)(hull + 0x78) < 8)
+    {
+        int now = *(int *)(*(char **)(hull + 0x14) + 0x11C);
+        char *c = *(char **)(hull + 0x40);
+        if (*(int *)c < now)
+            func_001FD848__FPc(c, c);
+    }
+    return *(char **)(hull + 0x40);
+}
+
+static inline void Scale21F680(f32 *v, f32 f)
+{
+    f32 x = v[0] * f;
+    f32 y = v[1] * f;
+    f32 z = v[2] * f;
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+}
+
+static inline void Times21F680(VuVec *d, const VuVec *a, const f32 *b)
+{
+    f32 x = a->x * b[0];
+    f32 y = a->y * b[1];
+    f32 z = a->z * b[2];
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+// Brakes an object that moves through a fluid: pushes its core back, and turns it, with the forces given.
+void func_0021F680(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 speed2, f32 step)
+{
+    f32 f = -*(f32 *)(*(char **)(arg0 + 4) + 0x2C) * sqrtf(speed2) * 0.1f;
+    f *= step;
+    arg2[0] *= f;
+    arg2[1] *= f;
+    arg2[2] *= f;
+    Scale21F680(arg3, step);
+    Scale21F680(arg4, step);
+    VuVec local, at;
+    char *c = Cache21F680(arg1);
+    VuCopy(&at, arg4);
+    CacheDotRows1FE030__FPCcPCvPv(c, &at, &local);
+    VuMat m;
+    ((void (*)(char *, void *))func_001F3E90)(arg1, &m);
+    VuCopy(&at, Cache21F680(arg1) + 0x50);
+    VuVec push;
+    VuCopy(&push, &local);
+    func_001D9248__FPcPCfPCv(*(char **)(arg0 + 8), &at, &push);
+    VuVec a, b, sum, t;
+    MatMulVec209B20__FPvN20(&m, arg3, &a);
+    MatMulVec209B20__FPvN20(&m, arg2, &b);
+    char *core = *(char **)(arg0 + 8);
+    Times21F680(&sum, &a, (f32 *)(core + 0x40));
+    Times21F680(&t, &b, (f32 *)(core + 0x40));
+    sum.x += t.x;
+    sum.y += t.y;
+    sum.z += t.z;
+    f32 *out = (f32 *)(core + 0x80);
+    f32 x = out[0] + sum.x;
+    f32 y = out[1] + sum.y;
+    f32 z = out[2] + sum.z;
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
+    if (*(int *)arg1 == 3)
+    {
+        f32 r = *(f32 *)(arg1 + 0x98);
+        VuVec back;
+        VuScale(&back, *(char **)(arg0 + 8) + 0xA0, *(f32 *)(*(char **)(arg0 + 4) + 0x34) * speed2 / (r * 6.2831855f * r));
+        f32 *turn = (f32 *)(*(char **)(arg0 + 8) + 0x80);
+        f32 x = turn[0] - back.x;
+        f32 y = turn[1] - back.y;
+        f32 z = turn[2] - back.z;
+        turn[0] = x;
+        turn[1] = y;
+        turn[2] = z;
+    }
+}

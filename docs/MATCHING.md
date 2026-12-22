@@ -819,6 +819,28 @@ False positives: a register read before it is written inside the callee, such as
 - `arg0 + 0x10` written out at each use where a local costs a saved register (`0x001FD848`), or a local assigned just before the group that
   uses it (`0x00219198`).
 - `x *= x; y *= y; z *= z;` on the temporaries keeps each square in the register of its difference.
+- Constants and pointers the game sets up before a loop, where GCC leaves ours inside it, are locals declared before the loop
+  (`f32 zero = 0.0f; f32 scale = 0.05f; int most = 20;`, `0x001E3050`; also `0x001EE408`).
+- A copy that comes after a load it does not depend on (`lwc1`, `lw`, `mov.s`): declare the copy after the statement of that load
+  (`f32 speed = ...; char *a = ...; f32 none = speed;`, `0x001E3050`).
+- `addiu $rN, base, off` for one array of an object and offsets 0 and -0x20 from it for two: name the second array once
+  (`f32 *inert = (f32 *)(core + 0x40);`) and index the first through it, `inert[i - 8]` (`0x00221618`).
+- `c.lt.s` with `bc1tl` over the whole body is `if (a < b) continue;`; `if (a >= b) { ... }` gives `c.le.s` (`0x00221618`).
+- A vector pointer that only the accumulating `Vu*` calls and a later loop use, while the other calls take `&sum`, is a local of its own
+  (`VuVec *acc = &sum;`, `0x001EF7C8`). There `sqrtf` had to be the builtin: an inline `asm` one is scheduled differently.
+- An accessor called twice on the same object is one inline method with the refresh inside (`Cache21F680(hull)`, `0x0021F680`).
+- A virtual call through a table of `{delta, pad, fn}` whose object stays in `$a1` takes only `this`: a second argument adds a move
+  (`0x001DDE90`).
+- Loops over a parent chain read the first link in the `for` header and the next one in its increment (`0x001D8058`); reading the
+  field in a `while` condition did not match.
+- `int one = 1;` before a call and `if (made == one)` after it for a constant loaded before the call (`0x001C98C8`).
+- Constructors that store vtables by hand: the base struct's constructor stores the base table, then the member list's, then a middle
+  struct stores the derived table, then the class with the member arrays, whose empty loop comes last (`0x002179C0`, `0x002176A8`).
+  In such a class two members' pointers are read into locals before the first call (`0x00217C00`).
+- A small time struct passed by value to an inline function gives its copy on the stack (`0x001D71F8`); a 64-byte copy is the
+  assignment of a struct of four aligned vectors (`0x001D8058`).
+- A narrow bit test before arithmetic (`andi 0xFF`, `andi 3`, `addiu -1`, `subu`) is a `u8` local, then an `int` with the `- 1`, then the
+  subtraction (`0x001ECCB8`).
 - Locals that nothing uses still take room: a frame bigger than the variables explain needs them (`0x001ED000`, `0x0021BAF0`).
 
 ## Patterns that the C++ permuter found (2026-12-22)

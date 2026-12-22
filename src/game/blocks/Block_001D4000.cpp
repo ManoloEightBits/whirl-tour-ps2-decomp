@@ -1090,3 +1090,173 @@ int func_001D7D10(char *arg0, const Time1D7520 *arg1)
     Set1D7D10((Time1D7520 *)(arg0 + 0x178), arg1);
     return 1;
 }
+
+extern "C" void func_001C82E0__FiPv(int, void *);
+extern "C" void func_001EB3B8(void *);
+extern "C" void func_001FDD20__FP14UnkObj1FDD20_B(void *);
+struct Times1D71F8 { f32 now, step; char *env; };
+
+struct List1D71F8
+{
+    u16 mCapacity;
+    u16 mCount;
+    char **mElems;
+
+    int len() const { return mCount; }
+    char *at(int i) const { return mElems[i]; }
+};
+
+// Clears the speeds of a core that goes to sleep.
+static inline void Clear1D71F8(char *arg0)
+{
+    VuSetZero(arg0 + 0xB0);
+    VuSetZero(arg0 + 0xA0);
+    VuSetZero(arg0 + 0x90);
+    VuSetZero(arg0 + 0x80);
+    VuSetZero(arg0 + 0xD0);
+    char *env = *(char **)(arg0 + 0xC);
+    Times1D71F8 t;
+    t.env = env;
+    t.now = *(f32 *)(env + 0xAC);
+    t.step = *(f32 *)(env + 0xB0);
+    *(f32 *)(arg0 + 0x7C) = t.step;
+    *(Quat1D7520 *)(arg0 + 0xF0) = *(Quat1D7520 *)(arg0 + 0xE0);
+    *(int *)(arg0 + 0x154) = 0;
+    VuSetZero(arg0 + 0xB0);
+    VuSetZero(arg0 + 0xD0);
+    f32 *axis = (f32 *)(arg0 + 0x140);
+    *(int *)(arg0 + 0x150) = 0;
+    *(int *)(arg0 + 0x158) = 0;
+    axis[0] = 1.0f;
+    axis[1] = 0.0f;
+    axis[2] = 0.0f;
+}
+
+// Moves the two offsets of a hull to a time and stops them.
+static inline void Stop1D71F8(char *hull, Time1D7520 now)
+{
+    f32 *h = (f32 *)hull;
+    h[4] += h[2] * (now.whole - h[0] + now.part - h[1]);
+    h[5] += h[3] * (now.whole - h[0] + now.part - h[1]);
+    h[2] = 0.0f;
+    h[3] = 0.0f;
+    func_001EB3B8(hull);
+}
+
+// Puts a core and all its objects to sleep.
+void func_001D71F8(char *arg0)
+{
+    *(char *)(arg0 + 0x70) = 8;
+    Clear1D71F8(arg0);
+    Time1D7520 now = *(Time1D7520 *)(*(char **)(arg0 + 0xC) + 0x104);
+    for (int i = ((List1D71F8 *)(arg0 + 0x5C))->len() - 1; i >= 0; i--)
+    {
+        char *o = ((List1D71F8 *)(arg0 + 0x5C))->at(i);
+        *(char *)(o + 0x78) = 8;
+        func_001C82E0__FiPv(*(int *)(*(char **)(arg0 + 0xC) + 0x10), o);
+        Stop1D71F8(o + 0x44, now);
+        if (*(int *)(o + 0x40) != 0)
+            func_001FDD20__FP14UnkObj1FDD20_B(o);
+    }
+}
+
+extern "C" void func_00209880(const void *, const void *, void *);
+extern "C" void func_00209708__FPvN20(const void *, const void *, void *);
+extern "C" void func_00208B28__Fi(void *);
+extern "C" void func_00206660__FPvN20(const void *, const void *, void *);
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+
+// Turns a core to the position of another one it hangs from and writes the turn to arg2.
+void func_001D8058(char *arg0, char *arg1, Quat1D7520 *arg2)
+{
+    VuMat m;
+    if (arg1 == *(char **)(arg0 + 0x168))
+    {
+        func_00209880(arg1 + 0x100, arg1 + 0x1D0, &m);
+    }
+    else
+    {
+        func_002090B0(&m);
+        for (char *p = *(char **)(arg0 + 0x168); p != 0; p = *(char **)(arg0 + 0x168))
+        {
+            VuMat step;
+            func_00209880(p + 0x100, p + 0x1D0, &step);
+            func_00209708__FPvN20(&step, &m, &m);
+        }
+    }
+    func_00208B28__Fi(&m);
+    VuMat turn;
+    VuMat to;
+    func_00209708__FPvN20(&m, arg0 + 0x100, &to);
+    func_00206660__FPvN20(arg0 + 0x100, &to, &turn);
+    struct Four { Quat1D7520 q[4]; };
+    *(Four *)arg2 = *(Four *)&turn;
+    func_00209708__FPvN20(&m, arg0 + 0x100, arg0 + 0x100);
+    VuCopy(arg0 + 0xB0, arg1 + 0xB0);
+    MatMulVec209B20__FPvN20(arg1 + 0x100, arg1 + 0xB0, &to);
+    MatTransposeMulVec209B60(arg0 + 0x100, &to, arg0 + 0xA0);
+}
+
+extern "C" void func_001F3EF8__FPvT0(char *, void *);
+extern "C" void func_00205EB0__FP9Mat206328PC10Quad206328i(void *, const void *, int);
+extern "C" void func_00206660__FPvN20(const void *, const void *, void *);
+extern "C" void func_002090F0__FP12UnkObj2090F0(void *);
+extern "C" void func_00209708__FPvN20(const void *, const void *, void *);
+
+// Sets up how one object moves in the space of another: the turn and place given, and which of the
+// first three derivatives of each are used.
+#ifdef NON_MATCHING
+// 0x001D4560: 17 of 163 words differ: the order and stack slots of the six comparisons GCC moves up from
+// the end of the function. Every order of the stores inside each group of three was tried.
+void func_001D4560(char *arg0, char *arg1, char *arg2, char *arg3, int arg4, int arg5, char *arg6, char *arg7)
+{
+    VuMat from;
+    if (arg1 != 0)
+        func_001F3EF8__FPvT0(arg1, &from);
+    else
+        func_002090B0(&from);
+    VuMat to;
+    if (arg6 != 0)
+        func_001F3EF8__FPvT0(arg6, &to);
+    else
+        func_002090B0(&to);
+    VuMat both;
+    func_00206660__FPvN20(&to, &from, &both);
+    if (arg3 != 0 || arg2 != 0)
+    {
+        *(char **)(arg0 + 0x50) = arg0 + 0x10;
+        if (arg3 == 0)
+            func_002090F0__FP12UnkObj2090F0(*(char **)(arg0 + 0x50));
+        else if (arg5 == 2 || arg4 == 2)
+            func_00205EB0__FP9Mat206328PC10Quad206328i(*(char **)(arg0 + 0x50), arg3, 2);
+        else if (arg5 == 1 || arg4 == 1)
+            func_00205EB0__FP9Mat206328PC10Quad206328i(*(char **)(arg0 + 0x50), arg3, 0);
+        else
+            func_002090F0__FP12UnkObj2090F0(*(char **)(arg0 + 0x50));
+        if (arg2 != 0)
+            VuCopy(arg0 + 0x40, arg2);
+        else
+            VuSetZero(arg0 + 0x40);
+    }
+    else
+        *(char **)(arg0 + 0x50) = 0;
+    *(int *)(arg0 + 0x90) = 0;
+    if (arg7 != 0)
+    {
+        *(char **)(arg0 + 0xE0) = arg0 + 0xA0;
+        VuMat out;
+        func_00209708__FPvN20(&both, *(char **)(arg0 + 0x50), &out);
+        func_00209708__FPvN20(&out, arg7, *(char **)(arg0 + 0xE0));
+    }
+    else
+        *(char **)(arg0 + 0xE0) = 0;
+    *(char **)(arg0 + 4) = arg1;
+    *(char **)(arg0 + 0x94) = arg6;
+    *(int *)(arg0 + 0xF0) = !(arg4 < 1);
+    *(int *)(arg0 + 0xF4) = arg4 - 1 > 0;
+    *(int *)(arg0 + 0xF8) = arg4 - 2 > 0;
+    *(int *)(arg0 + 0xFC) = !(arg5 < 1);
+    *(int *)(arg0 + 0x100) = arg5 - 1 > 0;
+    *(int *)(arg0 + 0x104) = arg5 - 2 > 0;
+}
+#endif
