@@ -188,3 +188,45 @@ int func_00224B88(int arg0, int arg1)
     }
     return crc | 0x80000000U;
 }
+
+#include "common/vu0.h"
+
+struct Ivec2271F0 { int x, y, z, w; };
+
+#ifdef NON_MATCHING
+// 0x002271F0: still differs from the game.
+char *func_002271F0(char *arg0, char *arg1, int arg2, f32 *arg3, const void *arg4)
+{
+    *(char **)(arg0 + 0xC) = arg1;
+    *(int *)(arg0 + 8) = *(int *)(arg1 + 0xC);
+    *(int *)(arg0 + 0x14) = *(int *)&arg3[0];
+    *(f32 *)arg0 = arg3[5];
+    f32 size = arg3[1];
+    *(f32 *)(arg0 + 0x18) = size;
+    size *= 0.5f;
+    *(f32 *)(arg0 + 0x1C) = arg3[2] * size;
+    *(f32 *)(arg0 + 0x20) = arg3[3] * size;
+    *(int *)(arg0 + 4) = arg2;
+    *(f32 *)(arg0 + 0x50) = arg3[4];
+    *(f32 *)(arg0 + 0x58) = arg3[6];
+    *(int *)(arg0 + 0x5C) = 0;
+    *(f32 *)(arg0 + 0x54) = arg3[8];
+    Ivec2271F0 *a = (Ivec2271F0 *)(arg0 + 0x70);
+    a->x = 0;
+    a->z = 0;
+    a->y = 0;
+    Ivec2271F0 *b = (Ivec2271F0 *)(arg0 + 0x80);
+    b->x = 0;
+    b->z = 0;
+    b->y = 0;
+    Ivec2271F0 *c = (Ivec2271F0 *)(arg0 + 0x60);
+    c->x = 0;
+    c->z = 0;
+    c->y = 0;
+    *(f32 *)(arg0 + 0x24) = arg3[7];
+    VuCopy(arg0 + 0x30, arg4);
+    *(int *)(arg0 + 0x90) = 0;
+    VuSetZero(arg0 + 0xA0);
+    return arg0;
+}
+#endif

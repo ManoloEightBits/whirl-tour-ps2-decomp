@@ -293,8 +293,6 @@ void func_001C9B90(void *arg0Void, void *arg1Void)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x001CB270: 6/40 diffs; lw 0x10($a0) vs 0x8($a0) scheduling on else branch.
 void func_001CB270(void *arg0Void, void *arg1Void)
 {
     char *arg0 = (char *)arg0Void;
@@ -326,7 +324,8 @@ void func_001CB270(void *arg0Void, void *arg1Void)
     }
     else
     {
-        *(void **)(*(char **)(a0 + 0x10) + 0x24) = *(void **)(a0 + 8);
+        void *next = *(void **)(a0 + 8);
+        *(void **)(*(char **)(a0 + 0x10) + 0x24) = next;
     }
     char *a1 = arg1 + 0x34;
     char *v1_5 = *(char **)(a1 + 8);
@@ -341,10 +340,10 @@ void func_001CB270(void *arg0Void, void *arg1Void)
     }
     else
     {
-        *(void **)(*(char **)(a1 + 0x10) + 0x24) = *(void **)(a1 + 8);
+        void *next = *(void **)(a1 + 8);
+        *(void **)(*(char **)(a1 + 0x10) + 0x24) = next;
     }
 }
-#endif
 
 extern "C" void func_001C9CF8(void *, f32, f32);
 

@@ -931,8 +931,6 @@ void func_0012F8D8(UnkRay12F8D8 *, Vec3f *, Vec3f *);
 int func_0012F718(int, UnkRay12F8D8 *);
 f32 func_00184A98(Vec3f *, Vec3f *, int, f32 *);
 
-#ifdef NON_MATCHING
-// 23/76 diffs (saved register allocation and p4/p3 evaluation order)
 int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
 {
     UnkRay12F8D8 sp0;
@@ -943,10 +941,10 @@ int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
     {
         u32 next = i + 1;
         u8 stride = *(u8 *)(arg0 + 1);
-        f32 *p4 = (f32 *)(arg0 + ((next * stride * 4) + 0x10));
         f32 *p3 = (f32 *)(arg0 + ((i * stride * 4) + 0x10));
-        Vec3f *v1 = (Vec3f *)(p4 + 1);
+        f32 *p4 = (f32 *)(arg0 + (((i + 1) * stride * 4) + 0x10));
         Vec3f *v0 = (Vec3f *)(p3 + 1);
+        Vec3f *v1 = (Vec3f *)(p4 + 1);
         func_0012F8D8(&sp0, v0, v1);
         if (func_0012F718(arg1, &sp0) != 0)
         {
@@ -958,7 +956,6 @@ int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
     }
     return hit;
 }
-#endif
 
 void SelectHeap1BD9A8(int); // 0x001BD9A8
 void *func_001BD558(int, int); // 0x001BD558

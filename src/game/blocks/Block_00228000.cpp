@@ -129,19 +129,18 @@ struct UnkObj2289A8
     UnkVecPair2289A8 b; // 0x10
 };
 
-#ifdef NON_MATCHING
 f32 func_002289A8(UnkObj2289A8 *arg0, UnkVecPair2289A8 *arg1)
 {
     f32 d[4];
     f32 c[4];
     UnkVecPair2289A8 *b = &arg0->b;
-    d[2] = arg1->z - b->z;
+    f32 by = b->y;
     d[0] = arg1->x - arg0->b.x;
-    d[1] = arg1->y - b->y;
+    d[1] = arg1->y - by;
+    d[2] = arg1->z - b->z;
     VecCross208410(c, arg0, d);
     return c[0] * c[0] + c[1] * c[1] + c[2] * c[2];
 }
-#endif
 
 void func_00228B98(UnkObj2289A8 *arg0, UnkVecPair2289A8 *arg1, UnkVecPair2289A8 *arg2)
 {
@@ -167,3 +166,35 @@ void func_00228BC8(UnkObj2289A8 *arg0, UnkVecPair2289A8 *arg1, UnkVecPair2289A8 
     VecNormalize208288(arg0);
 }
 #endif
+
+#include "common/vu0.h"
+
+void func_00208B58(const void *, const void *, void *);
+void func_00209E08(f32 *, const void *);
+
+f32 *func_00228A28(f32 *arg0, const f32 *arg1)
+{
+    VuCopy(arg0, arg1);
+    arg0[3] = arg1[3];
+    VuVec zero;
+    VuSetZero(&zero);
+    func_00208B58(arg0, &zero, arg0 + 4);
+    func_00209E08(arg0 + 8, arg0);
+    VecCross208410(arg0 + 12, arg0 + 8, arg0);
+    return arg0;
+}
+
+void func_00228908(f32 *arg0, const f32 *arg1, f32 *arg2)
+{
+    f32 *o = arg0 + 4;
+    f32 x = arg1[0] - arg0[4];
+    f32 y = arg1[1] - o[1];
+    f32 z = arg1[2] - o[2];
+    arg2[0] = x;
+    arg2[1] = y;
+    arg2[2] = z;
+    VuAddScaled(arg2, arg2, arg0, -(arg0[0] * x + arg0[1] * y + arg0[2] * z));
+    arg2[0] = -arg2[0];
+    arg2[1] = -arg2[1];
+    arg2[2] = -arg2[2];
+}

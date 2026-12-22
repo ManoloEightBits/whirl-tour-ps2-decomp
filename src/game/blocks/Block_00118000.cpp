@@ -397,8 +397,6 @@ int func_0011A940(UnkObj11A940 *arg0, int arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 6/54 diffs at 0x0011AA28: scheduler reorders 0x11C store before 0x51C..0xC8
 void func_0011AA28(char *arg0, int arg1, int arg2, int arg3, const char *arg4)
 {
     u32 i = 0;
@@ -418,8 +416,8 @@ void func_0011AA28(char *arg0, int arg1, int arg2, int arg3, const char *arg4)
     *(int *)(arg0 + 0x94) = 0;
     *(int *)(arg0 + 0xC8) = 0;
     arg0[0x11C] = 0;
+    *(int *)(arg0 + 0x51C) = 0;
 }
-#endif
 
 struct UnkObj198D20
 {

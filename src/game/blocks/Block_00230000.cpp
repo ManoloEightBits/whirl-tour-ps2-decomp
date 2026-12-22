@@ -211,8 +211,6 @@ s64 func_002314E8(u8 *fp, int buf, int n)
     return r;
 }
 
-#ifdef NON_MATCHING
-// 0x00233468: 4 of 45 words differ
 int func_00236FD8(void *);
 
 int func_00233468(char *arg0, int fmt, int ap)
@@ -235,14 +233,14 @@ int func_00233468(char *arg0, int fmt, int ap)
         u8 buf[0x400];
     } sp;
     sp.f54 = *(int *)(arg0 + 0x54);
+    sp.p = sp.buf;
     sp.flags = *(u16 *)(arg0 + 0xC) & 0xFFFD;
     sp.file = *(u16 *)(arg0 + 0xE);
     sp.cookie = *(void **)(arg0 + 0x1C);
+    sp.w = 0x400;
     sp.f24 = *(int *)(arg0 + 0x24);
     sp.bf_base = sp.buf;
     sp.bf_size = 0x400;
-    sp.p = sp.buf;
-    sp.w = 0x400;
     sp.lbfsize = 0;
     int ret = vfprintf(&sp, fmt, ap);
     if (ret >= 0 && func_00236FD8(&sp) != 0)
@@ -255,7 +253,6 @@ int func_00233468(char *arg0, int fmt, int ap)
     }
     return ret;
 }
-#endif
 
 #ifdef NON_MATCHING
 int signal_r(UnkReent *arg0, int arg1, int arg2)

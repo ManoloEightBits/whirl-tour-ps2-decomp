@@ -289,13 +289,6 @@ PickupDef *FindPickupDef(const char *name)
     return func_00182FD0((UnkObj182F88 *)data_0025DC60, name);
 }
 
-#ifdef NON_MATCHING
-void func_00126540(int a, int b, int c)
-{
-    func_00183018(data_0025DC60, a, b, c, a);
-}
-#endif
-
 void Action1830A0(int arg0)
 {
     func_001830A0((UnkObj182F88 *)data_0025DC60, arg0);

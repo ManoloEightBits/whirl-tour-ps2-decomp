@@ -19,13 +19,12 @@ int func_002448B0(int arg0, int arg1)
     return func_00244BF8(arg0, 0, 0, 1, arg1);
 }
 
-#ifdef NON_MATCHING
-// 0x00244DF0: 19 of 19 words differ
 int func_00244DF0()
 {
     int temp_v0;
     int var_v0;
 
+    var_v0 = 0;
     temp_v0 = func_00244EC0();
     var_v0 = 0;
     if (temp_v0 < 4)
@@ -38,10 +37,7 @@ int func_00244DF0()
     }
     return var_v0;
 }
-#endif
 
-#ifdef NON_MATCHING
-// 0x002452A0: 19 of 19 words differ
 u16 func_002453C8(); // 0x002453C8
 int func_002452A0()
 {
@@ -54,13 +50,13 @@ int func_002452A0()
     {
         if (temp_v0 > 0)
         {
+            var_v0 = 1;
             func_002453B8(func_002453C8());
             var_v0 = 1;
         }
     }
     return var_v0;
 }
-#endif
 
 int GsGetIMR();           // 0x00239C80
 void func_002451E0(u16 *, int); // 0x002451E0
@@ -83,32 +79,27 @@ volatile int *a = (volatile int *)0x10003810; *a = 1; volatile int *b = (volatil
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x002456F0: 17 of 21 words differ
 int func_002456F0(int arg0)
 {
-    int temp_v0;
-    int var_v1;
-
-    temp_v0 = func_002457C8();
-    if ((temp_v0 == 0) || (temp_v0 == 1))
+    int v0 = func_002457C8();
+    if (v0 == 0)
+    {
+        return 0;
+    }
+    if (v0 == 1)
     {
         return 0;
     }
     if (arg0 == 0)
     {
-        var_v1 = 2;
-        goto block_7;
+        *(volatile int *)0x10003810 = 2;
     }
-    if (arg0 == 1)
+    else if (arg0 == 1)
     {
-        var_v1 = 4;
-block_7:
-        *(int *)0x10003810 = var_v1;
+        *(volatile int *)0x10003810 = 4;
     }
     return 1;
 }
-#endif
 
 int func_00245758()
 {
@@ -354,7 +345,7 @@ UnkObj246108 func_00246108()
 #ifdef NON_MATCHING
 // 0x00244788: 48 of 60 diffs
 struct Unk8_244788 { int a, b; };
-int SignalSema(int); // 0x002399F0
+void SignalSema(int); // 0x002399F0
 void func_0023B2A0(void *); // 0x0023B2A0
 int func_00243E98(int); // 0x00243E98
 int sceSifCallRpc(void *, int, int, int, int, void *, int, int, int); // 0x0023C018
@@ -681,13 +672,15 @@ extern char data_002AFDA0[];
 extern double data_002AFDA8;
 extern double data_002AF1C8;
 
-#ifdef NON_MATCHING
-// 1/82 diffs at +0x10C: beql vs beqz (likely libm.a -mno-branch-likely)
 double func_002472E8(double arg0)
 {
     double v0 = func_002476E8(arg0);
     int mode = data_002B03A4;
-    if (mode != -1 && !((int (*)(double))isnan)(arg0) && func_0022A8F0(arg0, 0.0) <= 0)
+    if (!(mode != -1 && !((int (*)(double))isnan)(arg0) && func_0022A8F0(arg0, 0.0) <= 0))
+    {
+        return v0;
+    }
+    else
     {
         struct
         {
@@ -732,7 +725,6 @@ double func_002472E8(double arg0)
     }
     return v0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 5/19 diffs at +0x034 (sw $zero, 0($a0) in jr $ra delay slot)

@@ -815,3 +815,80 @@ void func_001D53C8(char *arg0, int arg1, int arg2, f32 fparg0)
     *(int *)(p + 0x138) = arg2;
 }
 #endif
+
+#include "common/vu0.h"
+
+void SetVec1D5250(char *arg0, const void *v)
+{
+    *(char **)(arg0 + 0x50) = arg0 + 0x10;
+    VuCopy(arg0 + 0x40, v);
+}
+
+void SetVec1D5410(char *arg0, const void *v)
+{
+    *(char **)(arg0 + 0xE0) = arg0 + 0xA0;
+    VuCopy(arg0 + 0xD0, v);
+}
+
+#include "common/vu0.h"
+
+void func_001F3EF8(void *, void *);
+void func_002090B0(void *);
+extern "C" void func_00209AA8(const void *m, const void *v, void *d);
+extern "C" void MatTransposeMulVec209B60(const void *m, const void *v, void *d);
+extern "C" void func_001D4560(int, int, void *, void *, int, int, int, int);
+
+void func_001D5118(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7)
+{
+    VuMat m;
+    if (arg1 != 0)
+        func_001F3EF8((void *)arg1, &m);
+    else
+        func_002090B0(&m);
+    VuVec a;
+    if (arg2 != 0)
+        func_00209AA8(&m, (void *)arg2, &a);
+    else
+        VuSetZero(&a);
+    VuVec b;
+    if (arg3 != 0)
+        MatTransposeMulVec209B60(&m, (void *)arg3, &b);
+    else
+        VuSetZero(&b);
+    func_001D4560(arg0, arg1, &a, &b, arg4, arg5, arg6, arg7);
+}
+
+extern "C" void VecCross208410(void *, const void *, const void *);
+extern "C" f32 Length208178__8PhysVec3(const void *);
+
+inline void CrossNormal1D6F40(VuVec *d, const void *a, const void *b)
+{
+    f32 len = Length208178__8PhysVec3(b);
+    if (len > 1e-10f)
+    {
+        f32 inv = 1.0f / len;
+        VecCross208410(d, b, a);
+        d->x *= inv;
+        d->y *= inv;
+        d->z *= inv;
+    }
+    else
+        VuSetZero(d);
+}
+
+#ifdef NON_MATCHING
+// 0x001D6F40: still differs from the game.
+f32 func_001D6F40(char *arg0, const void *arg1, const void *arg2)
+{
+    VuVec v;
+    if (arg2 != 0)
+        CrossNormal1D6F40(&v, arg1, arg2);
+    else
+        VuCopy(&v, arg1);
+    f32 *k = (f32 *)(arg0 + 0x40);
+    v.x = v.x * v.x * k[0];
+    v.y = v.y * v.y * k[1];
+    v.z = v.z * v.z * k[2];
+    return 1.0f / (*(f32 *)(arg0 + 0x4C) + Length208178__8PhysVec3(&v));
+}
+#endif

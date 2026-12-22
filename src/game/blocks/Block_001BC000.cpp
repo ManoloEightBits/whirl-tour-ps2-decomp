@@ -1162,24 +1162,21 @@ struct Heap1BD7D8
     int mFirstFreeSize20; // 0x20
 };
 
-// NON_MATCHING: 8 of 14 differ: the game stores 0x14,0x1C,0x20 then 0x00..0x10, then 0x18 (ours schedules 0x20,0x0C,0x18 earlier). Wrapping the groups in do-while changes the register use completely.
-#ifdef NON_MATCHING
 void *HeapInit1BD7D8(void *arg0, int arg1)
 {
     Heap1BD7D8 *obj = (Heap1BD7D8 *)arg0;
-    int p = (int)obj + 0x1C;
-    obj->mAlignShift14 = 3;
-    obj->mFirstFree1C = p;
-    obj->mFirstFreeSize20 = arg1 - 0x24;
+    int first = (int)&obj->mFirstFree1C;
     obj->mField00 = 0;
     obj->mField04 = 0;
     obj->mBase08 = obj;
     obj->mSize0C = arg1;
     obj->mUsed10 = 0;
-    obj->mRover18 = p;
-    return obj;
+    obj->mAlignShift14 = 3;
+    obj->mRover18 = first;
+    obj->mFirstFree1C = first;
+    obj->mFirstFreeSize20 = arg1 - 0x24;
+    return arg0;
 }
-#endif
 
 struct LNode1BD260
 {
@@ -1304,25 +1301,9 @@ struct UnkObj1BD7D8
     void *mField1C;
     int mField20;
 };
-void *func_001BD7D8(void *arg0, int arg1)
-{
-    UnkObj1BD7D8 *o = (UnkObj1BD7D8 *)arg0;
-    void *p = &o->mField1C;
-    o->mField00 = 0;
-    o->mField04 = 0;
-    o->mField08 = arg0;
-    o->mField0C = arg1;
-    o->mField10 = 0;
-    o->mField14 = 3;
-    o->mField18 = p;
-    o->mField1C = p;
-    o->mField20 = arg1 - 0x24;
-    return arg0;
-}
-
 #ifdef NON_MATCHING
 // 0x001BD818: 5 of 13 words differ: the game loads mField0C into $a1 and puts p in $a2 (as if they were the arguments of
-// func_001BD7D8); ours uses $v0 and $a1. Tried (2026-12-20): all 56 orders of the 0x14 and 0x20 stores, a size local,
+// HeapInit1BD7D8); ours uses $v0 and $a1. Tried (2026-12-20): all 56 orders of the 0x14 and 0x20 stores, a size local,
 // an inline helper with the size as parameter, an int return value, and 7,700 permuter iterations.
 void HeapReset1BD818(Heap1BD870 *arg0)
 {
@@ -2476,22 +2457,21 @@ void func_001BC508(void *arg0, f32 arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x001BFEE0: 4/23 diffs — beql/bltz vs beqz/bgez on *arg0 and fd.
 int func_001BFEE0(const char *arg0)
 {
-    char buf[1024];
-    if (*arg0 == 0)
-        return 0;
-    func_001BB8B8(arg0, buf);
-    FlushCache(0);
-    int fd = sceOpen(buf, 0x602);
-    FlushCache(0);
-    if (fd < 0)
-        return 0;
-    return fd + 1;
+    char buf[0x400];
+    if (*arg0 != 0)
+    {
+        func_001BB8B8(arg0, buf);
+        FlushCache(0);
+        int fd = sceOpen(buf, 0x602);
+        FlushCache(0);
+        if (fd < 0)
+            return 0;
+        return fd + 1;
+    }
+    return 0;
 }
-#endif
 
 int FileOpen1BFF40(const char *arg0)
 {

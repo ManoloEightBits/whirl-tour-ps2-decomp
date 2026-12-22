@@ -439,25 +439,6 @@ struct UnkSub1EF2F8
     u64 mBits50 : 2;
     u64 mPad50_1 : 22;
 };
-#ifdef NON_MATCHING
-// 0x001EF2F8: 48 of 54 diffs
-void func_001EF2F8(char *arg0, char *arg1, void *arg2)
-{
-    for (int i = *(u16 *)(arg1 + 2) - 1; i >= 0; i--)
-    {
-        char *s1 = *(char **)(*(char **)(arg1 + 4) + i * 4);
-        if (arg2 != s1)
-        {
-            func_001F1220(s1);
-            UnkSub1EF2F8 *s0 = *(UnkSub1EF2F8 **)(s1 + 0x40);
-            func_001ED8F0(s1, s0);
-            if (s0->mBits50 == 1)
-                func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(*(int *)(arg0 + 0x20), s1);
-        }
-    }
-}
-#endif
-
 void func_001EF2F8(char *arg0, char *arg1, void *arg2)
 {
     for (int i = *(u16 *)(arg1 + 2) - 1; i >= 0; i--)
@@ -594,3 +575,13 @@ void func_001EDD00(char *arg0, char *arg1, int arg2, char *arg3, char *arg4)
     func_001EE940(arg0);
 }
 #endif
+
+#include "common/vu0.h"
+
+void ClearPair1EEED8(char *arg0)
+{
+    VuSetZero(*(char **)(arg0 + 0x100) + 0x80);
+    VuSetZero(*(char **)(arg0 + 0x100) + 0x90);
+    VuSetZero(*(char **)(arg0 + 0x104) + 0x80);
+    VuSetZero(*(char **)(arg0 + 0x104) + 0x90);
+}

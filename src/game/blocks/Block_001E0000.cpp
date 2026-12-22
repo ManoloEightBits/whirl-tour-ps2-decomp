@@ -382,8 +382,6 @@ static inline f32 Dot1E2370(UnkVec3_1E2370 *a, UnkVec3_1E2370 *b)
     return a->x * b->x + a->y * b->y + a->z * b->z;
 }
 
-#ifdef NON_MATCHING
-// 23/51 diffs at 0x001E2370: $t0/$a3 register swap
 void func_001E2370(UnkVec1E2370 *arg0, UnkVec3_1E2370 *arg1)
 {
     int i;
@@ -391,14 +389,13 @@ void func_001E2370(UnkVec1E2370 *arg0, UnkVec3_1E2370 *arg1)
     {
         f32 sign = -1.0f;
         UnkElem1E2370 *e = arg0->mData04[i];
-        UnkCore1E2370 *c = e->mCore40;
         if (e->mSub10->mField9C == arg0->mField30)
             sign = 1.0f;
+        UnkCore1E2370 *c = e->mCore40;
         e->mField38 = Dot1E2370(arg1, &c->mMat80) * sign;
         e->mField3C = Dot1E2370(arg1, &c->mMat90) * sign;
     }
 }
-#endif
 
 void Nop1E2440()
 {
@@ -574,7 +571,6 @@ void func_001E2208(UnkObj1E2208 *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
 struct UnkVec1E19D8
 {
     u16 mCapacity00;
@@ -585,34 +581,40 @@ struct UnkVec1E19D8
 void func_001E19D8(char *arg0)
 {
     UnkVec1E19D8 *vec = (UnkVec1E19D8 *)(arg0 + 0x34);
-    for (int i = vec->mCount02 - 1; i >= 0; i--)
+    int i = vec->mCount02 - 1;
+    if (i >= 0)
     {
-        char *s0 = (char *)vec->mData04[i];
-        int v = *(int *)(s0 + 0x20) - 1;
-        *(int *)(s0 + 0x20) = v;
-        if (v == 0)
-        {
-            do { func_001DF588(s0, *(int *)(*(char **)(arg0 + 4) + 0xA0)); } while (0);
-            *(int *)(s0 + 0x20) = 5;
-        }
+        do {
+            UnkVec1E19D8 *items = (UnkVec1E19D8 *)(arg0 + 0x34);
+            char *s0 = (char *)items->mData04[i];
+            int v = *(int *)(s0 + 0x20) - 1;
+            *(int *)(s0 + 0x20) = v;
+            if (v == 0)
+            {
+                func_001DF588(s0, *(int *)(*(char **)(arg0 + 4) + 0xA0));
+                *(int *)(s0 + 0x20) = 5;
+            }
+            i--;
+        } while (i >= 0);
     }
 }
-#endif
 
 struct UnkObj1E2060
 {
     char pad00[0x34];
     UnkPtrVec mVec34;
 };
-#ifdef NON_MATCHING
-// 0x001E2060: 6 of 22 diffs (PtrVec $a0 -> $s1 after bltz pattern).
 void func_001E2060(UnkObj1E2060 *arg0)
 {
-    UnkPtrVec *v = &arg0->mVec34;
-    for (int i = v->mCount02 - 1; i >= 0; i--)
-        func_001E20F8((UnkObj1E20F8 *)v->mData04[i]);
+    int new_var;
+    int vec = (int)arg0 + 0x34;
+    new_var = *(unsigned short *)(vec + 2) - 1;
+    for (int i = new_var; i >= 0; i--)
+    {
+        new_var = vec;
+        func_001E20F8((UnkObj1E20F8 *)*(int *)(*(int *)(new_var + 4) + i * 4));
+    }
 }
-#endif
 
 struct UnkMat1E2B88
 {
@@ -721,17 +723,15 @@ struct UnkObj1E20B8
     UnkVec1E20B8 mVec34;  // 0x34
 };
 
-#ifdef NON_MATCHING
-// 0x001E20B8: 3/15 diffs — $a0 vs $a2 on &arg0->mVec34.
 void func_001E20B8(UnkObj1E20B8 *arg0)
 {
     UnkVec1E20B8 *v = &arg0->mVec34;
     for (int i = v->mCount02 - 1; i >= 0; i--)
     {
-        v->mData04[i]->mField2C = 0;
+        UnkVec1E20B8 *w = &arg0->mVec34;
+        w->mData04[i]->mField2C = 0;
     }
 }
-#endif
 
 int func_001E2588(UnkObj1E20B8 *arg0, int arg1)
 {
@@ -937,3 +937,13 @@ void *func_001E1EC0(void *arg0)
     return v;
 }
 #endif
+
+#include "common/vu0.h"
+
+void func_001E0E58(char *arg0, void *arg1);
+
+void func_001E2448(char *arg0)
+{
+    VuSetZero(arg0 + 0x10);
+    func_001E0E58(arg0, arg0 + 0x10);
+}

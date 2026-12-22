@@ -810,25 +810,24 @@ struct UnkObj14E860
     UnkInner14E860 *mFieldA8; // 0xA8
 };
 
-#ifdef NON_MATCHING
-// 0x0014E860: left unfinished when the round was stopped; not compared further
 void func_0014E860(UnkObj14E860 *arg0)
 {
     UnkInner14E860 *e = arg0->mFieldA8;
-    int i = 0;
-    if (e != 0)
-    {
-        DynArray1BB0D0 *a = e->mField20->mFieldD8;
-        while (i < a->GetCount())
+    do {
+        int i = 0;
+        if (e != 0)
         {
-            int *p = (int *)ArrayGetElement1BB098(a, i);
-            do { i++; } while (0);
-            if (p[0] & e->mField1C)
-                do { p[1] += 1; } while (0);
+            DynArray1BB0D0 *a = e->mField20->mFieldD8;
+            while (i < a->GetCount())
+            {
+                int *p = (int *)ArrayGetElement1BB098(a, i);
+                if (p[0] & e->mField1C)
+                    p[1] += 1;
+                do { i++; } while (0);
+            }
         }
-    }
+    } while (0);
 }
-#endif
 
 void func_0014FB08(EnvObj *, UnkObjDef *, int);                                     // 0x0014FB08
 extern "C" void *func_0014EFB8Ret(UnkObj14EFB8 *, UnkObjDef *) __asm__("func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef");
@@ -870,28 +869,26 @@ UnkObj14E798 *func_0014E798(UnkOwner14E798 *arg0, UnkObj14EFB8 *arg1, UnkObjDef 
     return obj;
 }
 
-#ifdef NON_MATCHING
-// 0x0014E8F0: left unfinished when the round was stopped; not compared further
 void func_0014E8F0(UnkObj14E860 *arg0)
 {
     UnkInner14E860 *e = arg0->mFieldA8;
     int i = 0;
     if (e != 0)
     {
+        int k = i;
         DynArray1BB0D0 *a = e->mField20->mFieldD8;
-        while (i < a->GetCount())
+        while (k < a->GetCount())
         {
-            int *p = (int *)ArrayGetElement1BB098(a, i);
-            do { i++; } while (0);
+            int *p = (int *)ArrayGetElement1BB098(a, k);
             if (p[0] & e->mField1C)
             {
                 int v = p[1] - 1;
                 do { p[1] = (v <= -1) ? 0 : v; } while (0);
             }
+            k++;
         }
     }
 }
-#endif
 
 struct UnkArg14C2D8;
 struct UnkSub14C2D8;

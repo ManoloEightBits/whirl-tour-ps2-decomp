@@ -826,3 +826,90 @@ void func_0021A938(char *arg0, int arg1)
         ((UnkListener21A938B *)v->mData04[i])->Notify(arg0, arg1);
 }
 #endif
+
+#include "common/vu0.h"
+
+void func_001F3EF8(void *, void *);
+
+void SetPointFromLocal21A850(char *arg0, void *arg1, void *arg2, int arg3)
+{
+    *(int *)(arg0 + 0xC) = arg3;
+    *(void **)(arg0 + 8) = arg1;
+    VuMat m;
+    VuVec v;
+    func_001F3EF8(arg1, &m);
+    func_00209AA8(&m, (int)arg2, &v);
+    VuCopy(arg0 + 0x10, &v);
+}
+
+extern "C" int func_002176A8(char *, int, int, int);
+extern "C" void *memset(void *, int, unsigned int);
+extern char data_002AD208;
+extern char data_002AD220;
+struct Params2182A8 { int w[13]; };
+
+char *func_002182A8(char *arg0, int arg1, int arg2)
+{
+    func_002176A8(arg0, arg1, arg2, 8);
+    *(void **)(arg0 + 0xA0) = &data_002AD208;
+    *(void **)arg0 = &data_002AD220;
+    memset(arg0 + 0xB0, 0, 0x34);
+    *(Params2182A8 *)(arg0 + 0xB0) = *(Params2182A8 *)(arg2 + 0xC);
+    int link = (int)(arg0 + 0xA0);
+    if (*(void **)(arg0 + 0xD0) != 0)
+        func_00203058(*(void **)(arg0 + 0xD0), link);
+    if (*(void **)(arg0 + 0xB8) != 0)
+        func_00203058(*(void **)(arg0 + 0xB8), link);
+    if (*(void **)(arg0 + 0xC0) != 0)
+        func_00203058(*(void **)(arg0 + 0xC0), link);
+    if (*(void **)(arg0 + 0xC4) != 0)
+        func_00203058(*(void **)(arg0 + 0xC4), link);
+    if (*(void **)(arg0 + 0xC8) != 0)
+        func_00203058(*(void **)(arg0 + 0xC8), link);
+    if (*(void **)(arg0 + 0xCC) != 0)
+        func_00203058(*(void **)(arg0 + 0xCC), link);
+    f32 *p = (f32 *)(arg0 + 0xF0);
+    *(int *)(arg0 + 0xF0) = 0;
+    p[1] = -100.0f;
+    *(int *)&p[2] = 0;
+    VuSetZero(arg0 + 0x100);
+    *(int *)(arg0 + 0x110) = 0;
+    func_001FA0D0(*(int *)(*(char **)(*(char **)(arg0 + 0x18) + 0x14) + 0x90), arg0);
+    return arg0;
+}
+
+extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(const void *, const void *, void *);
+extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
+extern "C" void func_001F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0(void *, void *);
+extern "C" void func_001FD848__FP14UnkCache1FDA70T0(void *, void *);
+extern "C" void *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+
+inline char *GetCache21A460(char *obj)
+{
+    if (*(void **)(obj + 0x40) == 0)
+        *(void **)(obj + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(obj + 0x14) + 0x94), obj);
+    if (*(u8 *)(obj + 0x78) < 8)
+    {
+        int *cache = *(int **)(obj + 0x40);
+        if (*cache < *(int *)(*(char **)(obj + 0x14) + 0x11C))
+            func_001FD848__FP14UnkCache1FDA70T0(cache, cache);
+    }
+    return *(char **)(obj + 0x40);
+}
+
+#ifdef NON_MATCHING
+// 0x0021A460: still differs from the game.
+void func_0021A460(char *arg0, int arg1, char *arg2)
+{
+    *(char **)(arg0 + 8) = *(char **)arg2;
+    *(int *)(arg0 + 0x30) = arg1;
+    VuMat m;
+    func_001F3E90(*(int *)(arg0 + 8), &m);
+    char *obj = *(char **)arg2;
+    VuVec v;
+    CacheRowsMulPoint1FDEF8__FPCcPCvPv(GetCache21A460(obj), arg2 + 0x10, &v);
+    VuCopy(arg0 + 0x10, &v);
+    MatTransformPoint209AD8(&m, arg0 + 0x10, arg0 + 0x20);
+    func_001F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0(*(void **)(arg0 + 8), arg0);
+}
+#endif

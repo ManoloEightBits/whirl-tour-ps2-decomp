@@ -1074,8 +1074,6 @@ void func_001F39A0(char *arg0, const UnkTime1F39A0 &time)
     func_001EB498(arg0 + 0x44, time);
 }
 
-#ifdef NON_MATCHING
-// 0x001F04C8: 13 of 38 diffs (reg/scheduling)
 void func_001F04C8(void *arg0)
 {
     f32 maxDist = 0.0f;
@@ -1085,6 +1083,7 @@ void func_001F04C8(void *arg0)
         char *base = *(char **)((char *)arg0 + 0x28);
         char **arr = *(char ***)((char *)arg0 + 0x1C);
         f32 *bpos = (f32 *)(base + 0x130);
+        int left = n;
         do
         {
             char *o = *arr;
@@ -1095,14 +1094,13 @@ void func_001F04C8(void *arg0)
             f32 d = sqrtf(dx * dx + dy * dy + dz * dz) + *(f32 *)(o + 4);
             if (maxDist < d)
                 maxDist = d;
-            n--;
+            left--;
             arr++;
-        } while (n != 0);
+        } while (left != 0);
     }
     *(f32 *)(*(char **)((char *)arg0 + 0x28) + 4) = maxDist;
     *(f32 *)(*(char **)((char *)arg0 + 0x28) + 8) = maxDist;
 }
-#endif
 
 struct Unk8_1F3EF8 { int a, b; };
 void func_001F4148(void *, void *, void *); // 0x001F4148
@@ -1348,4 +1346,108 @@ void *func_001F3FE8(UnkObj1F3FE8 *arg0, int arg1)
     arg0->mVtbl18 = data_002AB5C0;
     arg0->mField1C = 0;
     return arg0;
+}
+
+#include "common/vu0.h"
+
+void func_002090B0(void *);
+void func_0020B428(const f32 *, f32 *);
+
+void func_001F3E90(int arg0, void *arg1)
+{
+    func_002090B0(arg1);
+    f32 *q = *(f32 **)(arg0 + 0x2C);
+    if (q != 0)
+        func_0020B428(q, (f32 *)arg1);
+    else
+        func_002090B0(arg1);
+    VuCopy((char *)arg1 + 0x30, (char *)arg0 + 0x30);
+}
+
+extern "C" void func_001F3D58__FP13UnkLink1F3D58P15UnkTarget1F3D58Pi(void *, int, int);
+extern "C" void *func_001D7950(void *, void *, void *, int, int, int);
+extern "C" void func_001F7658__FP12UnkObj1F7358(int, void *);
+extern "C" char *strncpy(char *, const char *, unsigned int);
+extern char D_002AB568;
+
+#ifdef NON_MATCHING
+// 0x001F37D8: still differs from the game.
+char *func_001F37D8(char *arg0, int arg1, int arg2, int arg3, void *arg4, int arg5)
+{
+    func_001F3D58__FP13UnkLink1F3D58P15UnkTarget1F3D58Pi(arg0, arg1, arg3);
+    *(void **)(arg0 + 0x18) = data_002AB590;
+    func_001EB298(arg0 + 0x44);
+    *(void **)(arg0 + 0x18) = &D_002AB568;
+    VuVec zero;
+    if (arg4 == 0)
+    {
+        arg4 = &zero;
+        VuSetZero(&zero);
+    }
+    *(int *)(arg0 + 0x84) = arg2;
+    *(int *)(arg0 + 0x20) = 0;
+    *(int *)(arg0 + 0x24) = 0;
+    *(int *)(arg0 + 0x28) = 0;
+    *(int *)(arg0 + 0x80) = 0;
+    *(int *)(arg0 + 0x94) = 0;
+    *(int *)(arg0 + 0x78) = 0;
+    *(int *)(arg0 + 0x2C) = 0;
+    VuSetZero(arg0 + 0x30);
+    *(int *)(arg0 + 0x40) = 0;
+    *(int *)(arg0 + 0x1C) = 0;
+    strncpy(arg0 + 0x88, (char *)(arg3 + 4), 8);
+    char *core = (char *)func_001D7950(__builtin_new(0x1D0), arg0, arg4, arg5, *(int *)(arg3 + 0xC), *(int *)(arg3 + 0x10));
+    *(char **)(arg0 + 0xA4) = core;
+    *(char **)(arg0 + 0x9C) = core;
+    *(char **)(arg0 + 0xA0) = core;
+    if (*(int *)(arg3 + 0xC) != 0)
+        *(u8 *)(arg0 + 0x78) = 0x10;
+    else
+        *(u8 *)(arg0 + 0x78) = 8;
+    *(int *)(arg0 + 0x90) = *(int *)(arg3 + 0x14);
+    func_001F7658__FP12UnkObj1F7358(*(int *)(*(char **)(*(char **)(arg0 + 0x9C) + 0xC) + 0xC), arg0);
+    *(int *)(arg0 + 0xA8) = *(int *)(arg3 + 0x58);
+    return arg0;
+}
+#endif
+
+void func_002068E8(void *, void *);
+extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
+extern "C" void QuatNormalize20C048__FPf(void *);
+extern "C" void __builtin_delete(void *);
+extern "C" void func_001FDD20__FP14UnkObj1FDD20_B(void *);
+extern "C" void func_0020B4D0__Fv(void *, void *);
+
+struct Node1F2010 { Node1F2010 *next; char pad[0xC]; VuVec local, world; };
+
+void func_001F2010(char *arg0, f32 *arg1)
+{
+    VuMat m;
+    func_002068E8(&m, arg1);
+    for (Node1F2010 *n = *(Node1F2010 **)(arg0 + 0x80); n != 0; n = n->next)
+        MatTransformPoint209AD8(&m, &n->local, &n->world);
+    if (m.pos.x * m.pos.x + m.pos.y * m.pos.y + m.pos.z * m.pos.z < 0.000009f)
+    {
+        *(long *)(arg0 + 0x78) = (*(long *)(arg0 + 0x78) & ~0xC00) | 0x400;
+        VuSetZero(arg0 + 0x30);
+    }
+    else
+    {
+        VuCopy(arg0 + 0x30, &m.pos);
+        *(long *)(arg0 + 0x78) &= ~0xC00;
+    }
+    if (arg1[0] == 1.0f && arg1[5] == 1.0f && arg1[10] == 1.0f)
+    {
+        __builtin_delete(*(void **)(arg0 + 0x2C));
+        *(int *)(arg0 + 0x2C) = 0;
+    }
+    else
+    {
+        if (*(void **)(arg0 + 0x2C) == 0)
+            *(void **)(arg0 + 0x2C) = __builtin_new(0x10);
+        func_0020B4D0__Fv(*(void **)(arg0 + 0x2C), &m);
+        QuatNormalize20C048__FPf(*(void **)(arg0 + 0x2C));
+    }
+    if (*(int *)(arg0 + 0x40) != 0)
+        func_001FDD20__FP14UnkObj1FDD20_B(arg0);
 }

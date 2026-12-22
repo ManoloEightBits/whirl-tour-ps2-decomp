@@ -489,7 +489,6 @@ void func_001B3F80(Mat4x4f_1B3490 *arg0, f32 angle)
 }
 #endif
 
-#ifdef NON_MATCHING
 void func_001B0370(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, Vec3f *arg7, Vec4f *arg8, Vec4f *arg9, Vec3f *arg10, Vec3f *arg11)
 {
     *(int *)(arg0 + 0x4) = arg2;
@@ -502,13 +501,17 @@ void func_001B0370(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
     v18->x = arg7->x;
     v18->y = arg7->y;
     v18->z = arg7->z;
-    *(f32 *)(arg0 + 0x24) = arg8->x;
-    *(f32 *)(arg0 + 0x28) = arg8->y;
-    *(f32 *)(arg0 + 0x2C) = arg8->z;
-    *(f32 *)(arg0 + 0x30) = arg8->w;
-    *(f32 *)(arg0 + 0x34) = arg9->x;
+    do {
+        *(f32 *)(arg0 + 0x24) = arg8->x;
+        *(f32 *)(arg0 + 0x28) = arg8->y;
+        *(f32 *)(arg0 + 0x2C) = arg8->z;
+        *(f32 *)(arg0 + 0x30) = arg8->w;
+        *(f32 *)(arg0 + 0x34) = arg9->x;
+    } while (0);
     *(f32 *)(arg0 + 0x38) = arg9->y;
-    *(f32 *)(arg0 + 0x3C) = arg9->z;
+    do {
+        *(f32 *)(arg0 + 0x3C) = arg9->z;
+    } while (0);
     do { *(f32 *)(arg0 + 0x40) = arg9->w; } while (0);
     Vec3f *v44 = (Vec3f *)(arg0 + 0x44);
     v44->x = arg10->x;
@@ -520,7 +523,6 @@ void func_001B0370(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
     v50->z = arg11->z;
     *(int *)(arg0 + 0x5C) = 0;
 }
-#endif
 
 extern "C" int printf(const char *, ...);
 

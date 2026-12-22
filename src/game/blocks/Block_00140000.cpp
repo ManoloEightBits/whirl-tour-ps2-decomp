@@ -1468,8 +1468,6 @@ struct UnkObj140EC8
     int mField14;
 };
 
-#ifdef NON_MATCHING
-// 0x00140EC8: 9/56 diffs — $v0/$v1 register swap and Vec3f store order in UnkSub140EC8.
 void *func_00140EC8(UnkObj140EC8 *arg0, int arg1)
 {
     arg0->mField14 = arg1;
@@ -1480,19 +1478,16 @@ void *func_00140EC8(UnkObj140EC8 *arg0, int arg1)
     UnkSub140EC8 *sub = (UnkSub140EC8 *)func_00191DD8__Ffff(z, z, z);
     arg0->mSub04 = sub;
     sub->mField00 = 0;
-    do {
-        f32 *v = &arg0->mSub04->mField04;
-        arg0->mSub04->mField04 = z;
-        v[2] = z;
-        v[1] = z;
-    } while (0);
+    f32 *v = &arg0->mSub04->mField04;
+    arg0->mSub04->mField04 = z;
+    v[1] = z;
+    v[2] = z;
     do { arg0->mSub04->mField20 = 60.0f; } while (0);
-    do { arg0->mSub04->mField28 = 1.7278761f; } while (0);
+    arg0->mSub04->mField28 = 1.7278761f;
     func_001918A0__FPvP7Mat4x4fT1(arg0->mSub04);
     arg0->mText00 = CreateTextObj198E48(FindFont1264A8("font_body"), 0, z, z, z);
     return arg0;
 }
-#endif
 
 f32 Sin1B1910(f32);
 f32 Cos1B19E8(f32);

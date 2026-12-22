@@ -244,15 +244,14 @@ extern "C" void *func_00229628(int, int, int); // 0x00229628
 extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
 extern "C" void *func_0022CC08(int); // 0x0022CC08
 
-#ifdef NON_MATCHING
-// 7/30 diffs: memcpy tail-call (j vs jal)
 void func_002296B0(int arg0, int arg1, int arg2)
 {
     void *src = func_00229628(arg0, arg1, 0);
     void *dst = func_00229628(arg0, arg2, 0);
-    memcpy(dst, src, (arg0 < 0x1F) ? 0x10 : (arg0 <= 0x3F ? 4 : 8));
+    void *copied = memcpy(dst, src, (arg0 < 0x1F) ? 0x10 : (arg0 <= 0x3F ? 4 : 8));
+    void *unused = copied;
+    unused;
 }
-#endif
 
 void *func_00229730(int arg0, char *arg1, int arg2)
 {

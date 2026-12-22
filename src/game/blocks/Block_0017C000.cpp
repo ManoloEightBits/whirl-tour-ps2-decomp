@@ -374,32 +374,31 @@ void func_0017F510(char *arg0)
     sp0.z = -v0->z;
     func_001734C0(arg0, arg0 + 0x78, &sp0, arg0 + 0xD0, v0);
 }
+#endif
 
-// 0x0017E0F8: 17 of 31 words differ
 void func_0017E0F8(char *arg0, int arg1, f32 fparg0)
 {
     if (*(int *)(arg0 + 4) & arg1)
     {
-        int v1 = *(int *)arg0;
-        if (v1 & 1)
+        f32 *timer = (f32 *)(arg0 + 8);
+        if (*(int *)arg0 & 1)
         {
-            f32 f0 = *(f32 *)(arg0 + 8) - fparg0;
-            *(f32 *)(arg0 + 8) = f0;
-            if (f0 <= 0.0f)
+            f32 left = *(f32 *)(arg0 + 8) - fparg0;
+            *(f32 *)(arg0 + 8) = left;
+            if (left <= 0.0f)
             {
-                *(f32 *)(arg0 + 8) = 0.0f;
-                *(int *)arg0 = v1 | 2;
+                *timer = 0.0f;
+                do { *(int *)arg0 |= 2; } while (0);
             }
         }
         else
         {
             *(f32 *)(arg0 + 8) = *(f32 *)(arg0 + 0xC);
-            *(int *)arg0 = (v1 | 1) & ~2;
+            do { *(int *)arg0 = (*(int *)arg0 | 1) & ~2; } while (0);
         }
     }
     else
     {
-        *(int *)arg0 &= ~1;
+        do { *(int *)arg0 &= ~1; } while (0);
     }
 }
-#endif

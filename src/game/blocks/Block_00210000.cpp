@@ -1281,3 +1281,29 @@ void func_00212840(char *arg0, int arg1, int *arg2, int *arg3)
         func_00212640(sp0.data[var_s0], arg1, arg2, arg3);
     }
 }
+
+#include "common/vu0.h"
+
+void *VecCopy211F38(void *d, const void *s)
+{
+    VuCopy(d, s);
+    return d;
+}
+
+#include "common/vu0.h"
+struct Vec2108B8 { short cap, count; void *data; };
+
+char *func_002108B8(char *arg0, int arg1)
+{
+    Vec2108B8 *v = (Vec2108B8 *)(arg0 + 0x28);
+    *(void **)(arg0 + 4) = data_002ACE48;
+    v->cap = 0x10;
+    v->count = 0;
+    v->data = ActionMalloc20A060(0x40);
+    *(int *)(arg0 + 8) = 0;
+    VuSetZero(arg0 + 0x10);
+    *(int *)(arg0 + 0x24) = arg1;
+    *(f32 *)(arg0 + 0x20) = -1.0f;
+    *(int *)(arg0 + 0xC) = 0;
+    return arg0;
+}

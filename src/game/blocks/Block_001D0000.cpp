@@ -153,41 +153,6 @@ void IVP_Mindist_Recursive_Slot6_001D15D8()
 
 }
 
-#ifdef NON_MATCHING
-// 36/52 diffs ($s1/$s2 regalloc around inline IntVec1D15E0 clear)
-void func_001D15E0(char *arg0)
-{
-    IntVec1D15E0 *v = (IntVec1D15E0 *)(arg0 + 0x94);
-    u16 count = v->mCount02;
-    for (int i = count - 1; i >= 0; i--)
-    {
-        char *elem = v->mElems04[i];
-        if (elem != 0)
-        {
-            char *vt = *(char **)(elem + 4);
-            int delta = *(short *)(vt + 0x28);
-            void (*dtor)(char *, int) = *(void (**)(char *, int))(vt + 0x2C);
-            dtor(elem + delta, 3);
-        }
-    }
-    char *vt2 = *(char **)(arg0 + 0x80);
-    int delta2 = *(short *)(vt2 + 0x18);
-    void (*fn)(char *, int) = *(void (**)(char *, int))(vt2 + 0x1C);
-    fn(arg0 + 0x80 + delta2, -(int)count);
-    void *buf = v->mElems04;
-    if (buf != arg0 + 0x9C)
-    {
-        if (buf != 0)
-        {
-            ActionFree20A0E8(buf);
-            v->mElems04 = 0;
-        }
-        v->mCap00 = 0;
-    }
-    v->mCount02 = 0;
-}
-#endif
-
 // 0x001D16B8: game loads the two vtable addresses into $v1/$v0 in the opposite order and keeps -1 in $v1; local pointers, store order, asm barrier tried
 UnkObj1D16B8 *func_001D16B8(UnkObj1D16B8 *arg0)
 {
@@ -651,4 +616,69 @@ int func_001D3EC0(f32 *arg0, f32 *arg1, f32 fparg0)
         return 0;
     }
     return 1;
+}
+
+#include "common/vu0.h"
+
+void func_0020A620(int, int, f32);
+
+struct Entry1D3D98 { VuVec pos; int a, b, c; f32 key; };
+
+void func_001D3D98(char *arg0, int arg1, int arg2, int arg3, const void *arg4, f32 arg5)
+{
+    int n = *(int *)(arg0 + 0x70);
+    if (n < 0x100)
+    {
+        Entry1D3D98 *e = (Entry1D3D98 *)(arg0 + 0x80) + n;
+        e->a = arg1;
+        e->b = arg2;
+        e->c = arg3;
+        VuCopy(e, arg4);
+        e->key = arg5;
+        func_0020A620((int)(arg0 + 0x60), (int)e, arg5);
+    }
+}
+
+struct Sphere1D37C8 { VuVec center; f32 radius; int count; char **items; };
+
+Sphere1D37C8 *func_001D37C8(Sphere1D37C8 *arg0, int arg1, char **arg2)
+{
+    arg0->items = arg2;
+    arg0->count = arg1;
+    VuSetZero(arg0);
+    for (int i = 0; i < arg0->count; i++)
+    {
+        f32 *p = (f32 *)(arg0->items[i] + 0x30);
+        f32 x = arg0->center.x + p[0];
+        f32 y = arg0->center.y + p[1];
+        f32 z = arg0->center.z + p[2];
+        arg0->center.x = x;
+        arg0->center.y = y;
+        arg0->center.z = z;
+    }
+    f32 inv = 1.0f / (f32)arg0->count;
+    arg0->center.x *= inv;
+    arg0->center.y *= inv;
+    arg0->center.z *= inv;
+    f32 best = 0.0f;
+    for (int i = 0; i < arg0->count; i++)
+    {
+        char *o = arg0->items[i];
+        f32 *a = (f32 *)(o + 0x10);
+        f32 dx = a[0] - arg0->center.x;
+        f32 dy = a[1] - arg0->center.y;
+        f32 dz = a[2] - arg0->center.z;
+        f32 d = dx * dx + dy * dy + dz * dz;
+        if (d > best)
+            best = d;
+        f32 *b = (f32 *)(o + 0x20);
+        f32 ex = b[0] - arg0->center.x;
+        f32 ey = b[1] - arg0->center.y;
+        f32 ez = b[2] - arg0->center.z;
+        f32 e = ex * ex + ey * ey + ez * ez;
+        if (e > best)
+            best = e;
+    }
+    arg0->radius = sqrtf(best);
+    return arg0;
 }

@@ -17,6 +17,7 @@ import verify  # noqa: E402
 import add_funcs  # noqa: E402
 import auto_variants  # noqa: E402
 import diff_func  # noqa: E402
+import m2c_ee  # noqa: E402
 import m2c_sweep  # noqa: E402
 import audit_symbols  # noqa: E402
 
@@ -46,6 +47,18 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertGreaterEqual(len(variants), 3)
         texts = [t.strip() for _, t in variants]
         self.assertEqual(len(texts), len(set(texts)))
+
+    def test_cop2_slots(self):
+        jump = '\tsqc2 $vf4, 0x0($4)\n #NO_APP\n\tj\t$31\n'
+        lines = [l.split()[0] for l in verify.cop2_slots(jump).splitlines() if not l.strip().startswith(('.', '#'))]
+        self.assertEqual(lines, ['j', 'sqc2'])
+        label = '\tsqc2 $vf4, 0x0($4)\n$L2:\n\tj\t$31\n'
+        self.assertEqual(verify.cop2_slots(label), label)
+
+    def test_vu0_header_is_readable(self):
+        names = [name for name, _, _ in m2c_ee.vu0_sequences()]
+        self.assertIn('VuCopy', names)
+        self.assertGreaterEqual(len(names), 13)
 
     def test_diff_func_span(self):
         src = 'void foo123456(int x)\n{\n    return;\n}\n'

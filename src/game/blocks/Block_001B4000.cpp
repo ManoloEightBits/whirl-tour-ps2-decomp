@@ -991,17 +991,21 @@ void func_001B4268(f32 *arg0, f32 *arg1)
     arg0[15] = 1.0f;
 }
 
-#ifdef NON_MATCHING
 void func_001B48C8(f32 *arg0, f32 *arg1)
 {
-    f32 f20 = arg1[3] * 0.5f;
-    f32 f0 = Sin1B1910(f20);
+    f32 f20;
+    f32 f0;
+    do {
+        f20 = arg1[3] * 0.5f;
+    } while (0);
+    do {
+        f0 = Sin1B1910(f20);
+    } while (0);
     arg0[0] = arg1[0] * f0;
     arg0[1] = arg1[1] * f0;
     arg0[2] = arg1[2] * f0;
     arg0[3] = Cos1B19E8(f20);
 }
-#endif
 
 void func_001B65B0(void *arg0Void)
 {

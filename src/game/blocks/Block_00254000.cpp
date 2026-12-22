@@ -235,21 +235,19 @@ struct UnkFile254D90
 void InitStdio22E760(UnkReent254D90 *); // 0x0022E760
 void func_00254E08(UnkReent254D90 *, UnkFile254D90 *, int, int); // 0x00254E08
 
-#ifdef NON_MATCHING
-// 0x00254D90: 22 of 29 words differ
 void func_00254D90(UnkFile254D90 *arg0, int arg1, int arg2)
 {
-    UnkReent254D90 *r = arg0->mReent54;
-    if (r == 0)
-    {
-        do { r = (UnkReent254D90 *)_impure_ptr; } while (0);
-        arg0->mReent54 = r;
-    }
-    if (r->mField38 == 0)
-        InitStdio22E760(r);
-    do { func_00254E08(arg0->mReent54, arg0, arg1, arg2); } while (0);
+    u8 *p = (u8 *)arg0;
+    do {
+        if (*(UnkReent254D90 **)(p + 0x54) == 0)
+            *(UnkReent254D90 **)(p + 0x54) = (UnkReent254D90 *)_impure_ptr;
+        if (*(int *)((u8 *)*(UnkReent254D90 **)(p + 0x54) + 0x38) == 0)
+            InitStdio22E760(*(UnkReent254D90 **)(p + 0x54));
+    } while (0);
+    do {
+        return func_00254E08(*(UnkReent254D90 **)(p + 0x54), arg0, arg1, arg2);
+    } while (0);
 }
-#endif
 
 extern u8 data_002809F6;
 extern char data_002B0B40[];
@@ -547,7 +545,6 @@ u8 func_00254340(int)
 #ifdef NON_MATCHING
 // 0x00254CD8: 14 of 45 words differ
 int func_00236FD8(void *);
-extern "C" int func_00254D90__FP13UnkFile254D90ii(void *, int, int, u16, int, void *);
 
 struct UnkBuf254CD8 {
     u8 *p;
@@ -595,7 +592,7 @@ int func_00254CD8(char *arg0)
     sp.p = sp.buf;
     sp.w = 0x400;
     sp.lbfsize = 0;
-    int ret = ((int (*)(void *))func_00254D90__FP13UnkFile254D90ii)(&sp);
+    int ret = ((int (*)(void *))(void (*)(UnkFile254D90 *, int, int))func_00254D90)(&sp);
     if (ret >= 0 && func_00236FD8(&sp) != 0)
     {
         ret = -1;

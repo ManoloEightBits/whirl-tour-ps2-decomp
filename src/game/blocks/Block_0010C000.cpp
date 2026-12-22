@@ -49,7 +49,6 @@ struct UnkObj10BFA0
     f32 mField24;
 };
 
-// NON_MATCHING 5/21: the game stores 0x24 after 0x20, ours first (ascending order is closest; moving that store, wrappers and asm barrier tried).
 
 int func_00126540(int, int, int); // 0x00126540
 
@@ -126,7 +125,6 @@ void func_0010BE20()
         buf[i]->mField50 = (int) buf[i] + 0x60;
 }
 
-#ifdef NON_MATCHING
 void func_0010BFA0(UnkObj10BFA0 *arg0)
 {
     arg0->mField0 = 0;
@@ -139,8 +137,8 @@ void func_0010BFA0(UnkObj10BFA0 *arg0)
     arg0->mField1C = 400.0f;
     arg0->mField20 = 10.0f;
     arg0->mField24 = 1.0f;
+    arg0->mField0 = 0;
 }
-#endif
 
 void UnkObj10C020::Init10C020()
 {

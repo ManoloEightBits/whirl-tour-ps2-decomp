@@ -1205,3 +1205,15 @@ void func_001F5738(char *arg0, int *arg1)
     }
 }
 #endif
+
+#include "common/vu0.h"
+
+void GetVec1F4468(const char *arg0, void *d)
+{
+    VuCopy(d, *(char **)(arg0 + 0x9C) + 0x130);
+}
+
+void GetVec1F44B0(const char *arg0, void *d)
+{
+    VuCopy(d, *(char **)(arg0 + 0x9C) + 0xB0);
+}

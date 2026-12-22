@@ -1295,3 +1295,30 @@ void func_001FC7D0(char *arg0, f32 *arg1)
     *(int *)(arg0 + 0x10) = 0;
 }
 #endif
+
+#include "common/vu0.h"
+
+void CacheRowsMulPoint1FDEF8(const char *m, const void *v, void *d)
+{
+    VuRowsMulPoint(m + 0x20, v, d);
+}
+
+void CacheRowsMulPoint1FDF28(const char *m, const void *v, void *d)
+{
+    VuRowsMulPoint(m + 0x20, v, d);
+}
+
+void CacheDotRowsAdd1FDF58(const char *m, const void *v, void *d)
+{
+    VuDotRowsAdd(m + 0x20, v, d);
+}
+
+void CacheRowsMulVec1FDFA0(const char *m, const void *v, void *d)
+{
+    VuRowsMulVec(m + 0x20, v, d);
+}
+
+void CacheDotRows1FDFF0(const char *m, const void *v, void *d)
+{
+    VuDotRows(m + 0x20, v, d);
+}

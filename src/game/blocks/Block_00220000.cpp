@@ -662,3 +662,15 @@ void func_00222510(char *arg0, char *arg1)
     func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
 }
 #endif
+
+#include "common/vu0.h"
+
+struct Pair2226E8 { int a, b; };
+
+void func_002226E8(char *arg0, const void *arg1, const void *arg2, Pair2226E8 *arg3)
+{
+    *(Pair2226E8 *)(arg0 + 0x74) = *arg3;
+    VuCopy(arg0 + 0xB0, arg1);
+    VuCopy(arg0 + 0xC0, arg2);
+    func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
+}

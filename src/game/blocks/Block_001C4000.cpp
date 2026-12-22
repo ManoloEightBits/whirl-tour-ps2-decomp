@@ -521,8 +521,6 @@ void ScaleMat3x3_1C5EF8(f32 *out, f32 *in, f32 scale)
         out[i] = scale * in[i];
 }
 
-#ifdef NON_MATCHING
-// 8/59 diffs at 0x001C60D8: $f4/$f5 register swap on omc * x vs omc * x * y
 void func_001C60D8(f32 *arg0, f32 *arg1)
 {
     f32 c = Cos1B19E8(arg1[3]);
@@ -536,6 +534,7 @@ void func_001C60D8(f32 *arg0, f32 *arg1)
 
     arg0[0] = omc * x * x + c;
     arg0[1] = omc * y * x + s * z;
+    arg0[2] = omc * z * x - s * y;
     arg0[3] = omc * x * y - s * z;
     arg0[2] = omc * z * x - s * y;
     r1[1] = omc * y * y + c;
@@ -544,7 +543,6 @@ void func_001C60D8(f32 *arg0, f32 *arg1)
     r2[1] = omc * y * z - s * x;
     r2[2] = omc * z * z + c;
 }
-#endif
 
 void func_001C6C10(Obj1C6C10 *arg0, int arg1)
 {

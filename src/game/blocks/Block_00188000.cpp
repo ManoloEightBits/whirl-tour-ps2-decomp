@@ -541,14 +541,17 @@ void func_0018AEA8(void *arg0Void)
 extern "C" int GetField44__12UnkObj190D70(void *);
 extern "C" int GetField40__12UnkObj190D70(void *);
 
-#ifdef NON_MATCHING
 f32 func_0018B760(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
-    f32 num = (f32)GetField44__12UnkObj190D70(*(void **)(arg0 + 0x94));
-    return num / (f32)GetField40__12UnkObj190D70(*(void **)(arg0 + 0x94));
+    do {
+        f32 num = (f32)GetField44__12UnkObj190D70(*(void **)(arg0 + 0x94));
+        f32 den = GetField40__12UnkObj190D70(*(void **)(arg0 + 0x94));
+        do {
+            return num / den;
+        } while (0);
+    } while (0);
 }
-#endif
 
 int func_001AFD38(void *, f32);
 f32 func_001AF368(u8 *, u16 *, int, int);

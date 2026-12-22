@@ -58,6 +58,11 @@ followed directly by a reader of its register, except the `qmtc2` of hand-writte
 `nop`s. A jump or branch right after the `mfc1`, with the reader in its delay slot, gets none, and neither does the
 runtime (GNU as). `mfc0 $2,$9` (the cycle counter) follows the same rule: 12 with the `nop`, none without.
 
+Another difference (2026-12-22): the retail assembler moves the last `sqc2` of inline VU0 code into the delay slot of the
+jump after it (`jr`, `b`, `jal`), and ps2eeas leaves a `nop`. In game and physics code 95 jumps have an `sqc2` in the slot; where
+an `sqc2` is followed by a jump with a `nop`, a label sits between them (one exception, `0x001EB10C`, not explained). No other COP2
+instruction is ever in a slot. `cop2_slots()` does it.
+
 ## Register allocation
 
 When the instructions are right but the register numbers differ, the cause is usually the order in
@@ -753,3 +758,26 @@ offset order (the scheduler then emits them in the game's order; `do { } while (
 
 False positives: a register read before it is written inside the callee, such as a fresh local filled byte by byte
 (`ByteSwap32_209FD8` reads `$t0`), looks like an argument; the scan is linear, so a read on a path the branches skip counts too.
+
+## Inline VU0 code (2026-12-22)
+
+- The vector code of the physics is `include/common/vu0.h`: one `asm volatile` per operation, with fixed `$vf` registers and only
+  pointers and floats as operands. An address like `arg0 + 0xB0` is computed before the block (`addiu`), never written as the
+  offset of the `lqc2`.
+- `VuSetZero(d)` is a lone `sqc2 $vf0`: it writes 0, 0, 0, 1.
+- An empty loop that counts 2 or 1 down to -1 (`addiu $v1, $zero, 0x2`, `addiu $v1, $v1, -0x1`, `bne`) before a matrix on the stack is used
+  is the constructor of its array of rows: declare a `VuMat`. The loop stands where the variable is declared, so the
+  statements before it in the assembly go before the declaration. A lone vector is a `VuVec` and leaves no trace.
+- `lq`/`sq` copies next to VU0 code are plain 128-bit copies (`int __attribute__((mode(TI)))`), another type than the `lqc2` one.
+- For `v += p` on three floats, compute the three sums first and store them after (`f32 x = v.x + p[0]; ... v.x = x;`): it matched
+  `0x001D37C8`, where `+=` field by field did not.
+
+## Patterns that the C++ permuter found (2026-12-22)
+
+- A backward loop over a vector member that takes the address again inside the loop: `for (int i = v->mCount - 1; i >= 0; i--) {
+  Vec *w = &arg0->mVec; w->mData[i]...` (`0x001E20B8`, `0x001E19D8`). The same with one `int` that holds first the count and then the
+  address: `0x001E2060`.
+- `do { } while (0)` around one read-modify-write of a flag word keeps its load after the stores before it (`0x0017E0F8`).
+- The value read last can need its own local while the others stay in the expression (`0x002289A8`: `f32 by = b->y;`).
+- A return value kept in a boolean before the test (`int failed = entry == 0; if (!failed)`) keeps the test after a call that
+  GCC would otherwise join with an earlier one (`0x001986D8`).

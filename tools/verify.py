@@ -477,9 +477,38 @@ def mfc_nops(text):
     return ''.join(out)
 
 
+# The retail assembler moves an "sqc2" of inline VU0 code into the delay slot of the jump right after it, when GCC left the
+# slot to the assembler (it never fills one with inline code itself); ps2eeas writes a nop there. In game and physics code
+# 95 jumps have an sqc2 in the slot, and an sqc2 followed by a jump with a nop is found only where a label sits
+# between the two. No other COP2 instruction is ever in a slot.
+SLOT_JUMP = re.compile(r'(?:j|jal|jr|b|beq|bne|blez|bgtz|bltz|bgez|bc1[tf])\s')
+
+
+def cop2_slots(text):
+    """Put an sqc2 of inline code in the delay slot of the unfilled jump that follows it."""
+    lines, noreorder, last = text.splitlines(keepends=True), False, None
+    out = []
+    for line in lines:
+        s = line.strip()
+        if s.startswith('.set'):
+            noreorder = 'noreorder' in s or (noreorder and 'reorder' not in s)
+        elif s.endswith(':') or s.startswith('.'):
+            last = None
+        elif s and not s.startswith('#'):
+            if last is not None and not noreorder and SLOT_JUMP.match(s):
+                store, out[last] = out[last], ''
+                out.append('\t.set\tnoreorder\n\t.set\tnomacro\n' + line + store + '\t.set\tmacro\n\t.set\treorder\n')
+                last = None
+                continue
+            last = len(out) if s.startswith('sqc2') and not noreorder else None
+        out.append(line)
+    return ''.join(out)
+
+
 def assembler_input(text, compiler):
-    """Compiler output as its assembler must get it: ps2eeas needs the nops of mtc1, mfc1 and mfc0, GNU as nothing."""
-    return text if compiler == RUNTIME_COMPILER else mfc_nops(mtc1_pair_nops(text))
+    """Compiler output as its assembler must get it: ps2eeas needs the nops of mtc1, mfc1 and mfc0
+    and the filled slots of cop2_slots, GNU as nothing."""
+    return text if compiler == RUNTIME_COMPILER else cop2_slots(mfc_nops(mtc1_pair_nops(text)))
 
 
 def assemble(compilers_dir, asm, obj, root=ROOT, compiler=COMPILER):
@@ -715,6 +744,15 @@ def main():
                 print('  FAIL ' + p)
         # Several files emit the same __tf function (a base class's type info); it is one function of the game.
         unique = {address: size for address, size, _ in found}
+        # Anything else written twice cannot be linked: rebuild.py would place both at one address.
+        names = {}
+        for address, _, name in found:
+            if not name.startswith('__tf'):
+                names.setdefault(address, set()).add(name)  # one name in two files: a shared inline
+        for address, twice in sorted(names.items()):
+            if len(twice) > 1:
+                failed += 1
+                print('  FAIL 0x%08X is defined under %d names: %s' % (address, len(twice), ', '.join(sorted(twice))))
         count, total = len(unique), sum(unique.values())
         print('%d functions match: %d bytes, %.3f%% of the game code (%d local relocs deferred to rebuild.py); %d problems'
               % (count, total, 100.0 * total / len(game), unchecked, failed))

@@ -265,19 +265,16 @@ char *NextToken20CFF0(char *s, const char *delim)
     return t;
 }
 
-#ifdef NON_MATCHING
-// NON_MATCHING 7/23: constructor of the hash base; the game stores the vtable and moves the size argument ($a1 to $a0) before computing size-1, ours schedules the mask and the decrement earlier (an asm barrier gets it to 7 words).
 UnkVHash20D790 *func_0020D790(UnkVHash20D790 *a, int size)
 {
     a->mVptr0C = &data_002ACCC0;
-    asm("");
+    do { } while (0);
     a->mField00 = size - 1;
     a->mField04 = a->mField04 & 0xFF000000;
     ((unsigned char *)a)[7] = 0;
     a->mPtr08 = func_0020A080(size, 8);
     return a;
 }
-#endif
 
 #ifdef NON_MATCHING
 // NON_MATCHING 11/14: second hash constructor (flag byte 1); stores and the mask come out in another order (store_perms with wraps tried).
@@ -828,8 +825,6 @@ void func_0020DE58(VHash20DF80 *arg0, int arg1)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x0020E2E8: 6/57 diffs; $t2/$t3 register swap on hash vs mSize00.
 void func_0020E2E8(VHash20DF80 *arg0, int arg1, int arg2)
 {
     int sp0 = arg1;
@@ -855,7 +850,7 @@ void func_0020E2E8(VHash20DF80 *arg0, int arg1, int arg2)
                     el->mVal = arg2;
                     return;
                 }
-                idx = (idx + 1) & mask;
+                idx = (idx + 1) & (arg0->mMask04);
                 if (step >= arg0->mSize00)
                 {
                     break;
@@ -866,7 +861,6 @@ void func_0020E2E8(VHash20DF80 *arg0, int arg1, int arg2)
         }
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x0020C0D0: 14/57 diffs; float register allocation.
@@ -953,20 +947,16 @@ extern char data_002ACC90[];
 extern char data_002ACC98[];
 extern char data_002ACCA8[];
 
-#ifdef NON_MATCHING
 void func_0020DCB0(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     printf(data_002ACC90, *(int *)(arg0 + 0) + 1);
     for (int i = 0; i <= *(int *)(arg0 + 0); i++)
     {
-        int *p = (int *)(*(char **)(arg0 + 8) + i * 8);
-        int a3 = p[0];
-        printf(data_002ACC98, a3 & *(int *)(arg0 + 0), p[1], a3);
+        printf(data_002ACC98, ((int *)(*(char **)(arg0 + 8) + i * 8))[0] & *(int *)(arg0 + 0), ((int *)(*(char **)(arg0 + 8) + i * 8))[1], ((int *)(*(char **)(arg0 + 8) + i * 8))[0]);
     }
     printf(data_002ACCA8);
 }
-#endif
 
 int atoi(int);
 int atof(int);
@@ -1424,3 +1414,10 @@ void func_0020DAB8(UnkObj20DAB8 *arg0)
     }
 }
 #endif
+
+#include "common/vu0.h"
+
+extern "C" void func_0020C3E0(void *d, const void *a, const void *b)
+{
+    VuQuatMul(d, a, b);
+}

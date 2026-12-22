@@ -370,19 +370,17 @@ void ListUnlink1FA3C8(void *self, UnkNode1FA370 *n, UnkNode1FA370 **head)
         next->mPrev04 = prev;
 }
 
-#ifdef NON_MATCHING
-// 0x001FA538: 0x001FA538: matches except the vector pointer is copied into s1 after the prologue (game adds 0xC into a0 first); loop forms tried
 void func_001FA538(UnkObj1F9E80 *arg0)
 {
-    UnkVec20D0B0 *v = &arg0->mVecC;
-    int i = v->mCount - 1;
-    while (i >= 0)
+    int new_var;
+    int vec = (int)arg0 + 0xC;
+    new_var = *(unsigned short *)(vec + 2) - 1;
+    for (int i = new_var; i >= 0; i--)
     {
-        func_001D9AD8((void *)v->mData[i]);
-        i--;
+        new_var = vec;
+        func_001D9AD8((void *)*(int *)(*(int *)(new_var + 4) + i * 4));
     }
 }
-#endif
 
 void func_001F97E0(int, int); // 0x001F97E0
 
@@ -656,17 +654,17 @@ void func_001F9AA0(void *arg0Void, int arg1)
 
 void func_001D9AD8(void *);
 
-#ifdef NON_MATCHING
-// 6/22 diffs: addiu $a0 vs $s1 in a reverse pointer-array loop.
 void func_001FA648(int arg0)
 {
-    int vec = arg0 + 0xC;
-    for (int i = *(unsigned short *)(vec + 2) - 1; i >= 0; i--)
+    int new_var;
+    int vec = (int)arg0 + 0xC;
+    new_var = *(unsigned short *)(vec + 2) - 1;
+    for (int i = new_var; i >= 0; i--)
     {
-        func_001D9AD8(*(void **)(*(int *)(vec + 4) + i * 4));
+        new_var = vec;
+        func_001D9AD8((void *)*(int *)(*(int *)(new_var + 4) + i * 4));
     }
 }
-#endif
 
 struct UnkVec1F9EE8 { u16 mCap00; u16 mCount02; int *mData04; };
 struct UnkObj1F9EE8
@@ -851,3 +849,49 @@ void func_001F9B48(char *arg0)
     }
 }
 #endif
+
+#include "common/vu0.h"
+
+void SetVec1FA590(char *arg0, const void *v)
+{
+    VuCopy(arg0 + 0x10, v);
+}
+
+#include "common/vu0.h"
+
+extern "C" int func_001FA958(char *, int, int, char *, char *, f32);
+
+void func_001FB3E8(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
+{
+    *(int *)arg0 = arg4;
+    *(int *)(arg0 + 8) = arg6;
+    *(int *)(arg0 + 4) = arg5;
+    if (arg5 != 0)
+    {
+        memset(arg0 + 0xE0, 0, 0x30);
+        VuSetZero(arg0 + 0x110);
+    }
+    else
+    {
+        *(int *)(arg0 + 0xE0) = 0;
+        *(int *)(arg0 + 0x110) = 0;
+    }
+    if (arg1 != 0)
+        func_001FA958(arg0, arg3, arg1, arg0 + 0x10, arg0 + 0x80, 1.0f);
+    if (arg2 != 0)
+        func_001FA958(arg0, arg3, arg2, arg0 + 0x40, arg0 + 0xB0, -1.0f);
+}
+
+void func_001D8E40(int, f32);
+void func_001D9708(int);
+
+void func_001FA5A0(char *arg0, f32 *arg1, char *arg2)
+{
+    for (int i = *(u16 *)(arg2 + 2) - 1; i >= 0; i--)
+    {
+        int obj = *(int *)(i * 4 + *(int *)(arg2 + 4));
+        func_001D8E40(obj, *arg1);
+        func_001D9708(obj);
+        VuAddScaled((char *)obj + 0xB0, (char *)obj + 0xB0, arg0 + 0x10, *arg1);
+    }
+}

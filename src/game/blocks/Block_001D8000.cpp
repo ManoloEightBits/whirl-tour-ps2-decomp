@@ -1007,3 +1007,90 @@ void func_001D9558(char *arg0, f32 *arg1)
     sp0[2] = arg1[2] * v0[2];
     ((PhysVec3 *)sp0)->Length208178();
 }
+
+#include "common/vu0.h"
+
+void AddScaled1D8ED0(char *arg0, const void *v, f32 f)
+{
+    VuAddScaled(arg0 + 0xB0, arg0 + 0xB0, v, f * *(f32 *)(arg0 + 0x4C));
+}
+
+void AddScaled1D8F00(char *arg0, const void *v, f32 f)
+{
+    VuAddScaled(arg0 + 0x90, arg0 + 0x90, v, f * *(f32 *)(arg0 + 0x4C));
+}
+
+void func_001D8E28(int arg0)
+{
+    VuSetZero((char *)arg0 + 0x80);
+    VuSetZero((char *)arg0 + 0x90);
+}
+
+void PosAtTime1D83F0(const char *arg0, const f32 *t, void *d)
+{
+    VuAddScaled(d, arg0 + 0xC0, arg0 + 0xD0, t[0] - *(f32 *)(arg0 + 0x74) + t[1] - *(f32 *)(arg0 + 0x78));
+}
+
+#include "common/vu0.h"
+
+extern "C" void VecCross208410(void *, const void *, const void *);
+extern "C" f32 Length208178__8PhysVec3(const void *);
+
+void func_001D8BF0(void *arg0, const void *arg1, f32 *arg2)
+{
+    f32 len = Length208178__8PhysVec3(arg1);
+    if (len > 1e-10f)
+    {
+        f32 inv = 1.0f / len;
+        VecCross208410(arg2, arg1, arg0);
+        arg2[0] *= inv;
+        arg2[1] *= inv;
+        arg2[2] *= inv;
+    }
+    else
+        VuSetZero(arg2);
+}
+
+void func_001D7710(char *);
+
+void func_001D8F30(char *arg0, const void *arg1)
+{
+    VuCopy(arg0 + 0x20, arg1);
+    func_001D7710(arg0);
+}
+
+void SetVec1FA590(char *, const void *);
+
+void func_001DBEB0(char *arg0, const void *arg1)
+{
+    VuCopy(arg0 + 0xC0, arg1);
+    *(f32 *)(arg0 + 0xD0) = Length208178__8PhysVec3(arg1);
+    SetVec1FA590(*(char **)arg0, arg1);
+}
+
+extern "C" void func_0020B428__FPCfPf(const void *, void *);
+extern "C" void func_0020B8F0__FiPvT1f(void *, const void *, const void *, f32);
+typedef int Quad1D8D40 __attribute__((mode(TI)));
+
+#ifdef NON_MATCHING
+// 0x001D8D40: still differs from the game.
+void func_001D8D40(char *arg0, const f32 *arg1, char *arg2)
+{
+    if (*(u8 *)(arg0 + 0x70) < 8)
+    {
+        f32 dt = arg1[0] - *(f32 *)(arg0 + 0x74) + arg1[1] - *(f32 *)(arg0 + 0x78);
+        if (dt != 0.0f)
+        {
+            VuVec q;
+            func_0020B8F0__FiPvT1f(&q, arg0 + 0xE0, arg0 + 0xF0, dt * *(f32 *)(arg0 + 0x7C));
+            func_0020B428__FPCfPf(&q, arg2);
+            VuAddScaled(arg2 + 0x30, arg0 + 0xC0, arg0 + 0xD0, dt);
+            return;
+        }
+    }
+    ((Quad1D8D40 *)arg2)[0] = *(Quad1D8D40 *)(arg0 + 0x100);
+    ((Quad1D8D40 *)arg2)[1] = *(Quad1D8D40 *)(arg0 + 0x110);
+    ((Quad1D8D40 *)arg2)[2] = *(Quad1D8D40 *)(arg0 + 0x120);
+    ((Quad1D8D40 *)arg2)[3] = *(Quad1D8D40 *)(arg0 + 0x130);
+}
+#endif

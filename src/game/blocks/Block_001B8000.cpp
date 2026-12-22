@@ -460,8 +460,6 @@ int func_001B8E40(int *arg0)
     return *arg0 & 2;
 }
 
-#ifdef NON_MATCHING
-// 4/59 diffs ($s1/$s2 register allocation swap between arg1 and arg3)
 void func_001B8E50(UnkObj1B8E50 *arg0, int arg1, int arg2, int arg3, f32 arg4, f32 arg5, f32 arg6)
 {
     int a3 = arg3;
@@ -470,9 +468,8 @@ void func_001B8E50(UnkObj1B8E50 *arg0, int arg1, int arg2, int arg3, f32 arg4, f
     ActionMemcpy1B6F30(arg0->mPtr38, arg0->mPtr3C);
     f32 eps = 1e-5f;
     UnkObj1B8BA0 *s = &arg0->mSub0C;
-    do
-    {
-        s->mField04 = a1;
+    s->mField04 = a1;
+    do {
         s->mField0C = arg4;
         s->mField10 = arg5;
         s->mField14 = arg6;
@@ -493,7 +490,6 @@ void func_001B8E50(UnkObj1B8E50 *arg0, int arg1, int arg2, int arg3, f32 arg4, f
     else
         arg0->mFlags00 &= ~4;
 }
-#endif
 
 void func_001B8F40(UnkObj1B8F40 *arg0, int arg1, UnkObj1B6F00 *arg2, int arg3, int arg4, f32 arg5)
 {

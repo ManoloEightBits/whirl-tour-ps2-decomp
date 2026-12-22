@@ -279,7 +279,6 @@ void func_00204FB8(UnkObj204FB8 *arg0, int flags)
     }
 }
 
-#ifdef NON_MATCHING
 void Matrix3TransposeCopy206868(f32 *d, f32 *s)
 {
     d[0] = s[0];
@@ -289,14 +288,12 @@ void Matrix3TransposeCopy206868(f32 *d, f32 *s)
     {
         for (int j = 0; j < i; j++)
         {
-            f32 a = s[i + 4 * j];
             f32 b = s[i * 4 + j];
-            d[i * 4 + j] = a;
-            d[i + 4 * j] = b;
+            d[i * 4 + j] = (s[i + j * 4]);
+            d[i + j * 4] = b;
         }
     }
 }
-#endif
 
 void func_002073C0(void *, void *); // 0x002073C0
 
@@ -607,22 +604,18 @@ void func_00207FF8(Mat4_207FF8 *arg0, Mat4_207FF8 *arg1)
     arg1->m[15] = 1.0f;
 }
 
-#ifdef NON_MATCHING
-// 0x00207938 & 0x00207978: 8 of 14 diffs (FP register assignment $f0/$f1/$f2).
 f32 func_00207938(f32 x)
 {
     f32 x2 = x * x;
-    f32 x3 = x * x2;
-    return x + x3 * (1.0f / 6.0f) + (x3 * x2) * 0.075f;
+    f32 x5 = (x * x2) * x2;
+    return x + (x * x2) * (1.0f / 6.0f) + x5 * 0.075f;
 }
 
 f32 func_00207978(f32 x)
 {
-    f32 x2 = x * x;
-    f32 x3 = x * x2;
-    return (x - x3 * (1.0f / 6.0f)) + (x3 * x2) * (1.0f / 120.0f);
+    f32 x5 = (x * (x * x)) * (x * x);
+    return (x - (x * (x * x)) * (1.0f / 6.0f)) + x5 * (1.0f / 120.0f);
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00204D68: 38/57 diffs; CRC loop and bucket insertion register scheduling.
@@ -982,4 +975,118 @@ void func_00207020(int arg0)
 {
     ByteSwap32_209FD8((int *)(arg0 + 0xC));
     *(int *)0 = 0;
+}
+
+#include "common/vu0.h"
+
+void VecSetZero2073B8(void *d)
+{
+    VuSetZero(d);
+}
+
+void VecSetZero207618(void *d)
+{
+    VuSetZero(d);
+}
+
+void *VecCopy207C58(void *d, const void *s)
+{
+    VuCopy(d, s);
+    return d;
+}
+
+void *VecCopy207C68(void *d, const void *s)
+{
+    VuCopy(d, s);
+    return d;
+}
+
+void VecAddScaled2073D0(void *d, const void *a, const void *b, f32 f)
+{
+    VuAddScaled(d, a, b, f);
+}
+
+void VecScale207420(void *d, const void *a, f32 f)
+{
+    VuScale(d, a, f);
+}
+
+void VecSubScale207438(void *d, const void *a, const void *b, f32 f)
+{
+    VuSubScale(d, a, b, f);
+}
+
+void MatRowsMulVec2074C8(const void *m, const void *v, void *d)
+{
+    VuRowsMulVec(m, v, d);
+}
+
+void MatRowsMulPoint2074F0(const void *m, const void *v, void *d)
+{
+    VuRowsMulPoint(m, v, d);
+}
+
+void MatDotRows207520(const void *m, const void *v, void *d)
+{
+    VuDotRows(m, v, d);
+}
+
+void MatDotRowsAdd207560(const void *m, const void *v, void *d)
+{
+    VuDotRowsAdd(m, v, d);
+}
+
+void VecCross2075A8(void *d, const void *a, const void *b)
+{
+    VuCross(d, a, b);
+}
+
+void VecCrossNormal2075C0(void *d, const void *a, const void *b)
+{
+    VuCrossNormal(d, a, b);
+}
+
+void VecCrossFrom2075F0(void *d, const void *o, const void *b, const void *c)
+{
+    VuCrossFrom(d, o, b, c);
+}
+
+void QuatMul207660(void *d, const void *a, const void *b)
+{
+    VuQuatMul(d, a, b);
+}
+
+void QuatMul207698(void *d, const void *a, const void *b)
+{
+    VuQuatMul(d, a, b);
+}
+
+void VecAddScaled2078A0(void *d, const void *a, f32 f)
+{
+    VuAddScaled(d, d, a, f);
+}
+
+void VecScale2078C0(void *d, const void *a, f32 f)
+{
+    VuScale(d, a, f);
+}
+
+void MatGetRow207B38(const char *m, int row, void *d)
+{
+    VuCopy(d, m + row * 16);
+}
+
+void MatGetRow207B50(const char *m, int row, void *d)
+{
+    VuCopy(d, m + row * 16);
+}
+
+void MatSetRow207BC8(char *m, int row, const void *s)
+{
+    VuCopy(m + row * 16, s);
+}
+
+void MatSetRow207BE0(char *m, int row, const void *s)
+{
+    VuCopy(m + row * 16, s);
 }

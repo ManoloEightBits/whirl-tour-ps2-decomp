@@ -1103,3 +1103,63 @@ int func_002088C8(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3)
     return res;
 }
 #endif
+
+#include "common/vu0.h"
+
+void VecSubProjected208320(void *d, const f32 *a, const f32 *b)
+{
+    f32 dot = -(b[0] * a[0] + b[1] * a[1] + b[2] * a[2]);
+    VuAddScaled(d, a, b, dot);
+}
+
+void VecSubProjected208370(void *d, const f32 *a, const f32 *b)
+{
+    f32 dot = -(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
+    VuAddScaled(d, a, b, dot);
+}
+
+extern "C" void VecCross208410(void *d, const void *a, const void *b)
+{
+    VuCross(d, a, b);
+}
+
+void MatSetRows209628(char *m, const void *a, const void *b, const void *c)
+{
+    VuCopy(m, a);
+    VuCopy(m + 0x10, b);
+    VuCopy(m + 0x20, c);
+}
+
+extern "C" void func_00209AA8(const void *m, const void *v, void *d)
+{
+    VuRowsMulPoint(m, v, d);
+}
+
+extern "C" void MatTransformPoint209AD8(const void *m, const void *v, void *d)
+{
+    VuDotRowsAdd(m, v, d);
+}
+
+extern "C" void MatTransposeMulVec209B60(const void *m, const void *v, void *d)
+{
+    VuRowsMulVec(m, v, d);
+}
+
+#include "common/vu0.h"
+
+void func_002096A0(f32 *arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3, const void *arg4)
+{
+    arg0[0] = arg1[0];
+    arg0[4] = arg1[1];
+    arg0[8] = arg1[2];
+    arg0[1] = arg2[0];
+    arg0[5] = arg2[1];
+    arg0[9] = arg2[2];
+    arg0[2] = arg3[0];
+    arg0[6] = arg3[1];
+    arg0[10] = arg3[2];
+    if (arg4 != 0)
+        VuCopy(arg0 + 12, arg4);
+    else
+        VuSetZero(arg0 + 12);
+}

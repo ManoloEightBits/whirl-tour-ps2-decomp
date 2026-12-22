@@ -62,6 +62,7 @@ from whirl_paths import REPO, WORK, COMPILERS  # noqa: E402,F401
 import whirl_paths  # noqa: E402
 import extract_rtti as e  # noqa: E402
 import inspect_tu as itu  # noqa: E402
+import m2c_ee  # noqa: E402
 import verify  # noqa: E402
 
 OUT = whirl_paths.SWEEP
@@ -77,7 +78,7 @@ M2C_TIMEOUT = 120
 # "unsupported wide integer operation".
 PRELUDE = r'''typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64; typedef s64 s128; typedef u64 u128;
+typedef float f32; typedef double f64; typedef int s128 __attribute__((mode(TI))); typedef unsigned u128 __attribute__((mode(TI)));
 #define M2C_UNK int
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
@@ -99,6 +100,9 @@ extern float sqrtf(float);
 #define M2C_MAX(a, b) ((a) >= (b) ? (a) : (b))
 #define M2C_MIN(a, b) ((a) <= (b) ? (a) : (b))
 '''
+# The VU0 functions of the game's header, as C (m2c_ee.py names them in the drafts).
+VU0_DEFS = re.sub(r'^#.*\n|/\*.*?\*/', '', m2c_ee.VU0_HEADER.read_text(), flags=re.M | re.S).replace(
+    'inline void', 'static __inline__ void')
 # M2C_COPY<bytes>(dst, src): m2c_ee.py's name for the copy of a structure of 32-bit fields.
 COPY = re.compile(r'\bM2C_COPY(\d+)\(')
 COPY_DEF = ('typedef struct { s32 w[%d]; } M2CBytes%d;\n'
@@ -163,7 +167,7 @@ def fill_params(draft, addr):
 def prelude(draft):
     """PRELUDE plus the structure copies the draft uses."""
     sizes = sorted({int(n) for n in COPY.findall(draft)})
-    return PRELUDE + ''.join(COPY_DEF % ((n // 4,) + (n,) * 4) for n in sizes)
+    return PRELUDE + (VU0_DEFS if re.search(r'\bVu[A-Z]', draft) else '') + ''.join(COPY_DEF % ((n // 4,) + (n,) * 4) for n in sizes)
 
 
 def region_of(addr):

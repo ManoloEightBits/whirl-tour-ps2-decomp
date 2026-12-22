@@ -840,29 +840,24 @@ extern f32 data_002A7158[];
 extern f32 data_002A7038[];
 // Draws the quad number `idx` of two tables of four vertices and texture coordinates each (0x30 bytes per quad),
 // with `texture` bound: the game leaves $a1 alone, so the texture is the caller's second argument passed on.
-// NON_MATCHING 6/36: the two table addresses get $v0/$v1 the other way round (the game puts data_002A7158 in $v1);
-// tried (2026-12-20): pointer arithmetic, 0x30-byte element types, both declaration orders, a shared index local,
-// a for loop. The table order and the pointer increments are right.
-#ifdef NON_MATCHING
 void DrawQuad19B0A8(int idx, unsigned int texture)
 {
     int i = 3;
     glBindTexture(0xDE1, texture);
     glBegin(5);
-    int off = idx * 0x30;
-    f32 *xyz = (f32 *)((char *)data_002A7038 + off);
-    f32 *uv = (f32 *)((char *)data_002A7158 + off);
+    f32 *uv = (f32 *)((char *)data_002A7158 + (idx * 0x30));
+    f32 *xyz = (f32 *)((char *)data_002A7038 + (idx * 0x30));
+    f32 *st = uv;
     do
     {
         i--;
-        glTexCoord2fv(uv);
-        uv += 3;
+        glTexCoord2fv(st);
+        st += 3;
         glVertex3fv(xyz);
         xyz += 3;
     } while (i >= 0);
     glEnd();
 }
-#endif
 
 SceneNode1974D8 *func_00197710(SceneNode1974D8 *, const char *);
 SceneNode1974D8 *func_00198350(SceneRoot198158 *arg0, const char *arg1)
@@ -941,19 +936,18 @@ struct UnkList1986D8
     SceneEntry1986D8 *mHead18; // 0x18
 };
 
-#ifdef NON_MATCHING
-// 0x001986D8: still differs from the game.
 SceneEntry1986D8 *func_001986D8(UnkList1986D8 *arg0, int arg1, int arg2, int arg3)
 {
     SceneEntry1986D8 *entry = (SceneEntry1986D8 *)MemAlloc1BD958(0x14);
     if (entry != 0)
     {
-        do { SceneEntryInit198628((int)entry, arg1, arg2, arg3); } while (0);
+        SceneEntryInit198628((int)entry, arg1, arg2, arg3);
     }
-    if (entry != 0)
+    int failed = entry == 0;
+    if (!failed)
     {
         SceneEntry1986D8 *cur = arg0->mHead18;
-        while (cur->mNext00 != 0 && entry->mKey08 >= cur->mKey08)
+        while (cur->mNext00 != 0 && cur->mKey08 <= entry->mKey08)
         {
             cur = cur->mNext00;
         }
@@ -964,7 +958,6 @@ SceneEntry1986D8 *func_001986D8(UnkList1986D8 *arg0, int arg1, int arg2, int arg
     }
     return entry;
 }
-#endif
 
 struct UnkNode1BD3F0;
 SceneEntry1986D8 **func_001BD3F0(UnkNode1BD3F0 *);

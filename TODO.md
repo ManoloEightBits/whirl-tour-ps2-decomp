@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-22)
 
-- **`.text` matched:** 410,432 / 1,401,448 B (**29.286%**, relink SHA-1 match, 4,490 linked). 30% needs 10,003 B more.
-  - Without runtime (`0x100000..0x228F2F`): 371,504 / 1,216,304 B (**30.544%**).
-  - Game (`0x100000..0x1C62CF`): 268,768 / 811,728 B (**33.111%**).
-  - Physics (`0x1C62D0..0x228F2F`): 102,736 / 404,576 B (**25.393%**).
-  - Runtime (`0x228F30..0x256267`): 38,928 / 185,144 B (**21.026%**).
+- **`.text` matched:** 420,692 / 1,401,448 B (**30.018%**, relink SHA-1 match, 4,592 linked).
+  - Without runtime (`0x100000..0x228F2F`): 380,748 / 1,216,304 B (**31.304%**).
+  - Game (`0x100000..0x1C62CF`): 271,428 / 811,728 B (**33.438%**).
+  - Physics (`0x1C62D0..0x228F2F`): 109,320 / 404,576 B (**27.021%**).
+  - Runtime (`0x228F30..0x256267`): 39,944 / 185,144 B (**21.575%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **4,496 / ~7,125 (63.102%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **581** `#ifdef NON_MATCHING` occurrences.
-  2,159 of the 4,496 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (2,221 unmatched functions, `report` of 2026-12-22, without the 19 of `config/sweep_skip.txt`):**
+- **Functions (`verify.py`):** **4,598 / ~7,125 (64.533%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **544** `#ifdef NON_MATCHING` occurrences.
+  2,214 of the 4,598 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (2,221 unmatched functions, `report` of 2026-12-22 before the VU0 support, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 7 (1,072 B), `diff` 1,482 (296 @ 0.90–1.00, 637 @ 0.75–0.90, 454 @ 0.50–0.75), `cc-error` 183 (173 KB),
     `m2c-error` 20, `asm` 529 (172 KB).
   - `asm` by region: physics 279 functions, 144,016 B, all VU0; game 45 (14,232 B: VU0, MMI, the FPU accumulator); runtime
@@ -46,29 +46,26 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 - **Sound library (`0x001A5998..~0x001AC000`):** linked into the game region (`SOUND_StartCommand`,
   "Set SOUND_DTS_ENABLE to 1 (in Sound.C)", DTS licensing messages; IOP modules `sdrdrv`/`libsd`
   loaded at `0x001AD650`). 107 of its 129 functions are matched, most of them in `Block_001A8000.cpp`.
-- **New evidence sources (open, 2026-12-22).** Three things outside `SLUS_204.89` could give names. docs/STANDARDS.md only
-  speaks of evidence in the binary, so the owner has to say which ones count before any name is taken from them:
-  - `MODULES/MULTISTR.IRX` of the retail disc (the sound module the game loads) still has its symbol table;
-  - the level scripts of the retail disc (`DATA/SCRIPTS/*.DDF`);
-  - the GameCube builds. Their executable has a few strings with IVP method names that the PS2 one does not have: by the strict
-    rule those should stay out.
+- **New evidence sources: decided (2026-12-22).** Names may come from `MODULES/MULTISTR.IRX` and from the level scripts of the
+  retail disc (docs/STANDARDS.md). Not from the GameCube executable, whose strings include IVP method names.
 
 ## New lines of work (review of 2026-12-22)
 
 The small functions are nearly done (51 of 64 B or less left in game code), so the total now moves with functions of 257 B to
-4 KB. None of these lines has been started:
+4 KB. Line 1 is under way; the others have not been started:
 
-1. **VU0 inline code in the physics: 279 functions, 144,016 B, 10% of `.text` and 48% of what is left in physics.** m2c stops at
-   the first COP2 instruction, so none of them has a draft. The code repeats a few vector macros on `$vf4..$vf6` (copy; scale
-   and add; cross product; 3x3 matrix by vector): between ordinary instructions there are only 69 distinct VU0 sequences, and the
-   20 most common cover every VU0 part of 195 functions (103,712 B). `IP_RotCtrl::Slot5` (`0x00118080`) already matches with
-   such inline code. Steps: a header with the macros (names of our own), checked on two or three small functions; then
-   teach `m2c_ee.py` to turn each sequence into its macro call; then sweep the region again.
+1. **VU0 inline code in the physics: 215 functions, 139,168 B left** (279 and 144,016 B before; 48% of what is left in physics).
+   `include/common/vu0.h` has the 13 sequences the engine repeats, `m2c_ee.py` writes them as calls and the assembler step puts a final
+   `sqc2` in the delay slot of the jump (`cop2_slots`, see `docs/MATCHING.md`). m2c now drafts all but 10 of them: 160 `diff`, 45
+   `cc-error`. Most drafts under 400 B were right at the first or second try, so go on from `m2c_sweep.py report --region
+   physics` in score order. `m2c_ee.py --vu0` lists the COP2 code that the header does not have: 83 runs, most of them once each
+   (hand-written matrix code at `0x001B31D8..0x001B3EC8`, `vcallms` at `0x001BA2F0`), and one form 15 times (`vmulx.xyzw` in a
+   loop, `0x001E4F04`, `0x001E8780`...). Parked near matches: `0x001D6F40`, `0x001D8D40`, `0x001F37D8`, `0x0021A460`, `0x002271F0`.
 2. **Names for the sound library.** The game's command functions push a command number, and `AdpcmSetParam` in `MULTISTR.IRX`
    dispatches it with a jump table of 81 entries (`.rodata` + 0x990) whose cases call named functions (0 `SOUND_PlaySFX`,
    5 `SOUND_StopStream`, 10 `SOUND_Pause`, ...). 66 commands of ours without a name reach a `SOUND_*` function. Check: of the 9
    commands already named from the game's strings, 6 agree exactly, 2 differ a little (`SOUND_PatchMSH` calls `SOUND_PatchSFX`,
-   `PlayBack`/`Playback`) and 1 calls nothing, so the IOP name is a strong hint, not always the game's. Needs the decision above.
+   `PlayBack`/`Playback`) and 1 calls nothing, so the IOP name is a strong hint, not always the game's.
 3. **Level scripts as documentation of the parsers.** The 95 `.DDF` files are XML-like text; on the PS2 disc 94 are packed
    (`PACK`, unpacked size, LZ data) and the GameCube builds hold them as plain text with the same unpacked sizes. 195 of their 196
    element names and 291 of 303 attributes are strings of the PS2 executable. They show types, ranges and allowed values for the
@@ -83,8 +80,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
 
 **Tools to add or improve**, most useful first:
 
-- VU0 support in `m2c_ee.py` and `m2c_sweep.py` (line 1).
-- `check_nonmatching_build.py` in `check_all.py` or `finish_batch.py`: 7 files broke again without anyone noticing (step 3 below).
+- `check_nonmatching_build.py` in `check_all.py` or `finish_batch.py`: 7 files broke again without anyone noticing (fixed 2026-12-22).
 - `m2c_sweep.py`: the 183 `cc-error` drafts average 948 B; the common causes are untyped dereferences and `void` used as a value.
 - `--help` for the tools that read `sys.argv` or stdin by hand (`rename_fields.py`, `rename_syms.py`, `set_symbols.py`,
   `return_call.py`, `unwrap_nonmatching.py`); `rename_fields.py --help` waits for stdin for ever. Then add them all to `test_tools.py`,
@@ -110,13 +106,11 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    in game code, 112 in physics, 193 in the runtime (mostly kernel calls).
 
 3. **Close near-match `NON_MATCHING` functions (1–5 diffs).**
-   - **581** `#ifdef NON_MATCHING` blocks exist across `src/` (2026-12-22). `rank_nonmatching.py` measures 545 of them (159,072 B):
-     28 with 3 differing words or fewer (5,432 B), 37 with 4 or 5 (4,856 B), 75 with 6 to 10 (14,020 B). The first two groups are
-     about what is missing for a real 30%. Most blocks: `Block_00244000.cpp` (19), `Block_0020C000.cpp` (18),
+   - **544** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+     words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Before it, `rank_nonmatching.py` measured 545 (159,072 B):
+     28 with 3 differing words or fewer (5,432 B), 37 with 4 or 5 (4,856 B), 75 with 6 to 10 (14,020 B). Most blocks: `Block_00244000.cpp` (19), `Block_0020C000.cpp` (18),
      `Block_001A8000.cpp` (17), `Block_001BC000.cpp` and `Block_00238000.cpp` (16), `Block_001B4000.cpp` (15).
-   - **7 files do not compile with `-D NON_MATCHING`** (`check_nonmatching_build.py`, 2026-12-22), so the batch tools do not see their
-     parked functions: `Block_00124000`, `001C0000`, `001D0000`, `001EC000` (a function defined twice), `001DC000`, `00244000` (two return
-     types) and `00254000` (a wrong callee type). Fix these first. `rank_nonmatching.py` also lists parked functions missing in
+   - All 259 files compile with `-D NON_MATCHING` (`check_nonmatching_build.py`, 2026-12-22). `rank_nonmatching.py` also lists parked functions missing in
      `config/symbols.txt`.
    - Integer register-only diffs can be tested with `permute_func.py` (see decomp-permuter notes below).
    - Pass of 2026-12-20 over the 40 blocks with 4 or fewer differing words (`rank_nonmatching.py --max-diffs 4`): the first

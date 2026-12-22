@@ -3,6 +3,7 @@
 
 Usage:
   m2c_ee.py <m2c arguments>       # e.g. -t mipsee-gcc-c --valid-syntax func.s
+  m2c_ee.py --vu0 [N]             # the N most common VU0 sequences of the game that vu0.h does not have
 
 1. The address of the stack slot at offset 0. ee-gcc writes it as `daddu $a1, $sp, $zero` (or
    `addiu $a1, $sp, 0`), and m2c turns both into `move $a1, $sp` before it looks for the address of a
@@ -29,9 +30,16 @@ Usage:
      loop with a test of the alignment of both pointers, also read as one copy;
    - an `ldl`/`ldr` or `sdl`/`sdr` pair outside such a block: `ld`/`sd` (the draft compiles; its
      instructions differ).
+   - the inline VU0 sequences of include/common/vu0.h: a call of the function there (`VuAddScaled(d, a, b, f)`). The
+     sequences are read from the header, so a function added to it is known here too. COP2 code that is not in
+     the header stays as unknown instructions (`--vu0` lists it).
 """
+import re
 import sys
+from pathlib import Path
 
+VU0_HEADER = Path(__file__).resolve().parents[2] / 'include/common/vu0.h'
+VU0 = 'vu0.fictive.'
 COPY = 'structcopy.fictive'
 FTOI = 'ftoi.fictive'
 CPU_COUNT = 'cpucount.fictive'
@@ -110,6 +118,66 @@ def float_to_int(insns, text, i):
         text[i + 1] = '%s $%s, $f%d' % (FTOI, insns[i + 1][2].rt.name.strip('$'), word >> 11 & 31)
 
 
+_VU0 = None
+
+
+def vu0_sequences():
+    """[(name, parameter names, [regex of each instruction])] of vu0.h, longest first."""
+    global _VU0
+    if _VU0 is None:
+        _VU0 = []
+        for name, params, body in re.findall(r'^inline void (\w+)\(([^)]*)\)\n\{(.*?)^\}', VU0_HEADER.read_text(), re.M | re.S):
+            code, operands = body.split(' : : ', 1)
+            names = re.findall(r'"[rf]"\((\w+)\)', operands)
+            asm = ''.join(re.findall(r'"([^"]*)"', code)).replace('\\t', ' ')
+            seen, regexes = set(), []
+            for line in asm.split('\\n'):
+                line = re.escape(' '.join(line.split())).replace('\\ ', ' ')
+                line = re.sub(r'\\\$8\b', lambda m: r'\$(?:8|t0|a4)', line)
+                def operand(m):
+                    n = names[int(m.group(1))]
+                    if n in seen:
+                        return r'(?P=%s)' % n
+                    seen.add(n)
+                    return r'(?P<%s>\$\w+)' % n
+                regexes.append(re.sub(r'%(\d)', operand, line))
+            _VU0.append((name, [x.split()[-1].strip('*') for x in params.split(',')], regexes))
+        _VU0.sort(key=lambda s: -len(s[2]))
+    return _VU0
+
+
+def vu0_calls(insns, targets, text):
+    """Make one line `vu0.fictive.<name> operands` of each sequence of vu0.h. Its last instruction can be in the delay slot
+    of a jump. Returns the indices of the COP2 instructions that belong to no sequence."""
+    cop2 = [i for i, (_, w, _) in enumerate(insns) if w >> 26 in (0x12, 0x36, 0x3E)]
+    if not cop2:
+        return []
+    line = lambda i: ' '.join(insns[i][2].disassemble().split())
+    used, rest = set(), []
+    for i, (_, w, _) in enumerate(insns):
+        if i in used or w >> 26 not in (0x12, 0x36, 0x3E):
+            continue
+        for name, params, regexes in vu0_sequences():
+            n = len(regexes)
+            at = list(range(i, i + n))
+            if n > 1 and i + n - 1 < len(insns) and insns[i + n - 1][2].hasDelaySlot():
+                at[-1] += 1
+            if at[-1] >= len(insns) or any(insns[k][0] in targets for k in at[1:]):
+                continue
+            m = re.fullmatch('\n'.join(regexes), '\n'.join(line(k) for k in at))
+            if m:
+                args = [m.group(p) if m.group(p).startswith('$f') and m.group(p) != '$fp' else '0(%s)' % m.group(p)
+                        for p in params]
+                for k in at:
+                    text[k] = 'nop'
+                text[i] = VU0 + name + ' ' + ', '.join(args)
+                used.update(at)
+                break
+        else:
+            rest.append(i)
+    return rest
+
+
 def idioms(insns, targets, make):
     """Rewrite the instructions of fix 3. `insns` is [(pc, word, rabbitizer instruction)], `targets` the branch
     targets and `make(word, pc)` decodes a word. Returns (insns, {index: text}): the list has each ldl/sdl as
@@ -117,6 +185,7 @@ def idioms(insns, targets, make):
     (None drops the line; a tuple is (mnemonic, size or None, index of the dst operand, index of the src operand))."""
     insns = list(insns)
     text = {}
+    vu0_calls(insns, targets, text)
     halves = set()
     for i, (pc, w, _) in enumerate(insns):
         if w >> 26 == 0x11 and w >> 21 & 31 == 0x10 and w & 0x3F == 4:
@@ -291,15 +360,27 @@ def teach_idioms(arch):
             return [StackLocation(arg.addend.value + i, None) for i in range(0, size, 4)]
         return []
 
+    def address(a, index):
+        ref = a.memory_ref(index)  # always offset(base): the game is built with -G0
+        return evaluate.handle_addi_real(ref.base if ref.base != arch.stack_pointer_reg else arch.simple_temp_regs[0],
+                                         ref.base, a.regs[ref.base], Literal(ref.offset), a)
+
     def parse(cls, mnemonic, args, meta):
+        if mnemonic.startswith(VU0):  # m2c has made it lower case
+            vu0_names = {name.lower(): name for name, _, _ in vu0_sequences()}
+
+            def eval_vu0(s, a):
+                values = [address(a, k) if isinstance(x, AsmAddressMode) else as_f32(a.reg(k)) for k, x in enumerate(args)]
+                call = evaluate.void_fn_op(vu0_names[mnemonic[len(VU0):]], values)
+                s.prevent_later_reads()
+                s.write_statement(call)
+
+            regs = [a.base if isinstance(a, AsmAddressMode) else a for a in args]
+            return Instruction(mnemonic=mnemonic, args=args, meta=meta, inputs=regs, clobbers=[], outputs=[],
+                               eval_fn=eval_vu0, is_store=True)
         if mnemonic != COPY:
             return original(cls, mnemonic, args, meta)
         size = args[2].value
-
-        def address(a, index):
-            ref = a.memory_ref(index)  # always offset(base): the game is built with -G0
-            return evaluate.handle_addi_real(ref.base if ref.base != arch.stack_pointer_reg else arch.simple_temp_regs[0],
-                                             ref.base, a.regs[ref.base], Literal(ref.offset), a)
 
         def eval_copy(s, a):
             call = evaluate.void_fn_op('M2C_COPY%d' % size, [address(a, 0), address(a, 1)])
@@ -330,7 +411,42 @@ def teach_idioms(arch):
     translate.get_stack_info = get_stack_info
 
 
+def list_vu0(count):
+    """Print the most common COP2 runs that vu0.h does not cover, with the functions that hold them."""
+    import collections
+    import struct
+    import rabbitizer
+    sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
+    import verify
+    import whirl_paths
+    elf = verify.Elf32(str(whirl_paths.SLUS))
+    _, sec = elf.section('.text')
+    data, base = elf.contents(sec), sec['addr']
+    words = struct.unpack_from('<%dI' % ((0x228F30 - base) // 4), data)
+    make = lambda w, pc: rabbitizer.Instruction(w, vram=pc, category=rabbitizer.InstrCategory.R5900)
+    insns = [(base + 4 * i, w, make(w, base + 4 * i)) for i, w in enumerate(words)]
+    targets = {x[2].getBranchVramGeneric() for x in insns if x[2].isBranch()}
+    rest = vu0_calls(insns, targets, {})
+    runs, last = [], None
+    for i in rest:
+        near = last is not None and (i - last == 1 or i - last == 2 and insns[last + 1][2].getOpcodeName() in ('mfc1', 'jr', 'b'))
+        if near:
+            runs[-1].append(i)
+        else:
+            runs.append([i])
+        last = i
+    groups = collections.defaultdict(list)
+    for run in runs:
+        code = '; '.join(' '.join(insns[k][2].disassemble().split()) for k in range(run[0], run[-1] + 1))
+        groups[re.sub(r'\$(?:[astv]\d|s8|sp|fp|t\d)\b|\$f\d+\b', '%', code)].append(insns[run[0]][0])
+    print('%d COP2 instructions outside vu0.h, in %d runs of %d forms' % (len(rest), len(runs), len(groups)))
+    for code, at in sorted(groups.items(), key=lambda g: -len(g[1]))[:count]:
+        print('%d x %s\n    %s' % (len(at), ' '.join('%X' % a for a in at[:6]), code))
+
+
 def main():
+    if sys.argv[1:2] == ['--vu0']:
+        return list_vu0(int(sys.argv[2]) if len(sys.argv) > 2 else 20)
     patch()
     from m2c.main import main as m2c_main
     sys.argv[0] = 'm2c'

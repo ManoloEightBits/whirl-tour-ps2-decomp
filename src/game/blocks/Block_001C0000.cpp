@@ -805,19 +805,16 @@ UnkObj1C0A10 *func_001C0A10(const char *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x001C2B30: 9 of 20 diffs (0x8001DEAD vs 1 register/schedule order)
 void func_001C2B30(UnkObj1C3A00 *arg0, int arg1, int arg2, f32 arg3)
 {
     arg0->mField00 = 1;
     arg0->mField04 = arg3;
+    arg0->mField3030 = 0;
+    arg0->mField08 = arg1;
     arg0->mField0C = arg1;
     arg0->mField10 = arg2;
     arg0->mField14 = 0x8001DEAD;
-    arg0->mField3030 = 0;
-    arg0->mField08 = arg1;
-    arg0->mField18 = 0;
-    arg0->mField1C = 0;
+    arg0->mField1C = arg0->mField18 = 0;
     arg0->mField101C = 0;
     arg0->mField1020 = 0;
     arg0->mField1024 = 0;
@@ -827,7 +824,6 @@ void func_001C2B30(UnkObj1C3A00 *arg0, int arg1, int arg2, f32 arg3)
     asm("");
     arg0->mField2030 = 0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x001C0158: 4/82 diffs — daddu $a1, $sp, $zero hoisted before 0xA / 1 / arg2 - 1.
@@ -1235,29 +1231,6 @@ int ByteSwap16_1C13D0(int arg0)
     u16 x = arg0;
     return (x >> 8) | ((x & 0xFF) << 8);
 }
-
-#ifdef NON_MATCHING
-// 0x001C2B30: 18/20 diffs — store order on mField08/mField0C/mField10/mField14.
-void func_001C2B30(UnkObj1C3A00 *arg0, int arg1, int arg2, f32 f0)
-{
-    arg0->mField00 = 1;
-    arg0->mField04 = f0;
-    arg0->mField0C = arg1;
-    arg0->mField10 = arg2;
-    arg0->mField14 = 0x8001DEAD;
-    arg0->mField3030 = 0;
-    arg0->mField08 = arg1;
-    arg0->mField18 = 0;
-    arg0->mField1C = 0;
-    arg0->mField101C = 0;
-    arg0->mField1020 = 0;
-    arg0->mField1024 = 0;
-    arg0->mField1028 = 0;
-    arg0->mField102C = 0;
-    arg0->mField1030 = 0;
-    arg0->mField2030 = 0;
-}
-#endif
 
 #ifdef NON_MATCHING
 // 0x001C1510: 6/23 diffs — sw vs mtc1 + swc1 on byte-swapped word store.
