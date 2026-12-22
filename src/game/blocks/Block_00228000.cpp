@@ -115,3 +115,55 @@ extern CtorFn228E28 *data_0027C104;
 extern "C" void *func_00229628(int, int, int); // 0x00229628
 extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
 extern "C" void *func_0022CC08(int); // 0x0022CC08
+
+extern "C" void VecCross208410(void *, void *, void *);
+
+struct __attribute__((aligned(16))) UnkVecPair2289A8
+{
+    f32 x, y, z, w;
+};
+
+struct UnkObj2289A8
+{
+    UnkVecPair2289A8 a; // 0x00
+    UnkVecPair2289A8 b; // 0x10
+};
+
+#ifdef NON_MATCHING
+f32 func_002289A8(UnkObj2289A8 *arg0, UnkVecPair2289A8 *arg1)
+{
+    f32 d[4];
+    f32 c[4];
+    UnkVecPair2289A8 *b = &arg0->b;
+    d[2] = arg1->z - b->z;
+    d[0] = arg1->x - arg0->b.x;
+    d[1] = arg1->y - b->y;
+    VecCross208410(c, arg0, d);
+    return c[0] * c[0] + c[1] * c[1] + c[2] * c[2];
+}
+#endif
+
+void func_00228B98(UnkObj2289A8 *arg0, UnkVecPair2289A8 *arg1, UnkVecPair2289A8 *arg2)
+{
+    arg0->b = *arg1;
+    arg0->a = *arg2;
+    VecNormalize208288(arg0);
+}
+
+extern void (*data_0027C10C)(void);
+void func_00229090(void);
+
+#ifdef NON_MATCHING
+void func_00229068(void)
+{
+    data_0027C10C = func_00229090;
+    func_00229090();
+}
+
+void func_00228BC8(UnkObj2289A8 *arg0, UnkVecPair2289A8 *arg1, UnkVecPair2289A8 *arg2)
+{
+    arg0->b = *arg1;
+    arg0->a = *arg2;
+    VecNormalize208288(arg0);
+}
+#endif

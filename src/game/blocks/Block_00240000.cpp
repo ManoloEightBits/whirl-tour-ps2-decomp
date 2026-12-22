@@ -717,3 +717,17 @@ int func_00240E00(u32 arg0)
     iSignalSema(data_002B8570);
     return arg0;
 }
+
+extern "C" double dpmul(double, double);
+double func_0022A308(double, double);
+double func_0022A940(int);
+
+double func_00242080(s64 arg0)
+{
+    double hi = dpmul(dpmul(((double (*)(s64))func_0022A940)((int)(arg0 >> 32)), 65536.0), 65536.0);
+    s64 lo = (s64)(int)(arg0 & 0xFFFFFFFFULL);
+    double dlo = ((double (*)(s64))func_0022A940)(lo);
+    if (lo < 0)
+        dlo = func_0022A308(dlo, 4294967296.0);
+    return func_0022A308(hi, dlo);
+}

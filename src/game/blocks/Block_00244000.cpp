@@ -619,3 +619,267 @@ int func_00245D80(s128 *arg0, int arg1)
     return count;
 }
 #endif
+
+int func_002480E0(f32 *, f32 *);
+f32 func_00249070(int, f32, f32);
+
+f32 func_00247260(f32 x)
+{
+    f32 y[2];
+    int ix;
+    do { union { f32 f; int i; } u; u.f = x; ix = u.i; } while (0);
+    ix &= 0x7FFFFFFF;
+    if (ix <= 0x3F490FDA)
+        return func_00249070(1, x, 0.0f);
+    if (ix > 0x7F7FFFFF)
+        return x - x;
+    int n = ((int (*)(f32 *))func_002480E0)(y);
+    return func_00249070(1 - ((n & 1) * 2), y[0], y[1]);
+}
+
+extern "C" int printf(const char *, ...);
+
+struct UnkDma246410
+{
+    volatile u32 chcr; // 0x00
+    u32 pad04[7];
+    u32 sadr; // 0x20
+};
+
+#ifdef NON_MATCHING
+// 6/49 diffs at +0x040 (srl vs sra + reg alloc in while ((a >> 8) & 1))
+void func_00246410(UnkDma246410 *arg0)
+{
+    int i = 0x1000000;
+    while (arg0->chcr & 0x100)
+    {
+        if (--i < 0)
+        {
+            printf("libdma: sync timeout\n");
+            int a = arg0->chcr;
+            while ((a >> 8) & 1)
+            {
+                a &= ~0x100;
+            }
+            arg0->chcr = a;
+        }
+    }
+    arg0->sadr = 0;
+    arg0->chcr = ((((int)arg0->chcr & ~0xC) | 4) & ~1) | 0x100;
+}
+#endif
+
+int *__errno(void);
+int isnan(long);
+int func_0022A8F0(double, double);
+double func_0022A360(double, double);
+int func_00249308(void *);
+double func_002476E8(double);
+
+extern int data_002B03A4;
+extern char data_002AFDA0[];
+extern double data_002AFDA8;
+extern double data_002AF1C8;
+
+#ifdef NON_MATCHING
+// 1/82 diffs at +0x10C: beql vs beqz (likely libm.a -mno-branch-likely)
+double func_002472E8(double arg0)
+{
+    double v0 = func_002476E8(arg0);
+    int mode = data_002B03A4;
+    if (mode != -1 && !((int (*)(double))isnan)(arg0) && func_0022A8F0(arg0, 0.0) <= 0)
+    {
+        struct
+        {
+            int type;
+            char *name;
+            double arg1;
+            double arg2;
+            double retval;
+            int err;
+        } exc;
+        exc.err = 0;
+        exc.arg1 = arg0;
+        exc.name = "log";
+        exc.arg2 = arg0;
+        if (mode == 0)
+            exc.retval = -3.4028234663852886e+38;
+        else
+            exc.retval = func_0022A360(0.0, data_002AF1C8);
+        if (func_0022A8F0(arg0, 0.0) == 0)
+        {
+            exc.type = 2;
+            if (data_002B03A4 == 2)
+            {
+                *__errno() = 0x22;
+            }
+            else if (!func_00249308(&exc))
+            {
+                *__errno() = 0x21;
+            }
+        }
+        else
+        {
+            exc.type = 1;
+            if (data_002B03A4 == 2 || !func_00249308(&exc))
+            {
+                *__errno() = 0x21;
+            }
+        }
+        if (exc.err != 0)
+            *__errno() = exc.err;
+        return exc.retval;
+    }
+    return v0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 5/19 diffs at +0x034 (sw $zero, 0($a0) in jr $ra delay slot)
+void func_00246850(volatile int *arg0)
+{
+    if (*(volatile int *)0x1000F520 == 0)
+        *(volatile int *)0x1000F590 = 0x1000;
+    *arg0 = (u32)*arg0 & ~0x100U;
+    *(volatile int *)0x1000F590 = 0;
+}
+#endif
+
+f32 func_00246EC8(f32 x)
+{
+    int i0;
+    do { union { f32 f; int i; } u; u.f = x; i0 = u.i; } while (0);
+    int j0 = ((i0 >> 23) & 0xFF) - 0x7F;
+    if (j0 < 23)
+    {
+        if (j0 < 0)
+        {
+            if (1e30f + x > 0.0f)
+            {
+                if (i0 < 0)
+                    i0 = (int)0x80000000;
+                else if (i0 != 0)
+                    i0 = 0x3F800000;
+            }
+        }
+        else
+        {
+            int i = 0x7FFFFF >> j0;
+            if ((i0 & i) == 0)
+                return x;
+            if (1e30f + x > 0.0f)
+            {
+                if (i0 > 0)
+                    i0 += 0x800000 >> j0;
+                i0 &= ~i;
+            }
+        }
+    }
+    else
+    {
+        if (j0 == 0x80)
+            return x + x;
+        return x;
+    }
+    do { union { f32 f; int i; } u; u.i = i0; x = u.f; } while (0);
+    return x;
+}
+
+f32 func_00247088(f32 x)
+{
+    int i0;
+    do { union { f32 f; int i; } u; u.f = x; i0 = u.i; } while (0);
+    int j0 = ((i0 >> 23) & 0xFF) - 0x7F;
+    if (j0 < 23)
+    {
+        if (j0 < 0)
+        {
+            if (1e30f + x > 0.0f)
+            {
+                if (i0 >= 0)
+                    i0 = 0;
+                else if ((i0 & 0x7FFFFFFF) != 0)
+                    i0 = (int)0xBF800000;
+            }
+        }
+        else
+        {
+            int i = 0x7FFFFF >> j0;
+            if ((i0 & i) == 0)
+                return x;
+            if (1e30f + x > 0.0f)
+            {
+                if (i0 < 0)
+                    i0 += 0x800000 >> j0;
+                i0 &= ~i;
+            }
+        }
+    }
+    else
+    {
+        if (j0 == 0x80)
+            return x + x;
+        return x;
+    }
+    do { union { f32 f; int i; } u; u.i = i0; x = u.f; } while (0);
+    return x;
+}
+
+struct UnkObj246AB8
+{
+    s16 mField00; // 0x00
+    s16 mField02; // 0x02
+    int mField04; // 0x04
+    int mField08; // 0x08
+};
+
+void func_00239DE0(void);
+s64 func_00239E20(void);
+
+#ifdef NON_MATCHING
+s64 func_00246AB8(void)
+{
+    UnkObj246AB8 *p = (UnkObj246AB8 *)func_00246A40();
+    if (p->mField08 == 0)
+    {
+        func_00239DE0();
+        s64 v0 = 1;
+        if (p->mField00 == 1)
+            return ((u64)*(volatile u64 *)0x12001000 >> 13) & 1;
+        return v0;
+    }
+    s64 a0 = (func_00239E20() >> 13) & 1;
+    s64 v0 = 1;
+    if (p->mField00 == 1)
+        v0 = a0;
+    return v0;
+}
+#endif
+
+int func_002480E0(f32 *, f32 *);
+f32 func_002484C0(f32, f32);
+f32 func_00248F68(int, f32, f32);
+
+f32 func_00246FA0(f32 x)
+{
+    f32 y[2];
+    int ix;
+    do { union { f32 f; int i; } u; u.f = x; ix = u.i; } while (0);
+    ix &= 0x7FFFFFFF;
+    if (ix <= 0x3F490FD8)
+        return func_002484C0(x, 0.0f);
+    if (ix > 0x7F7FFFFF)
+        return x - x;
+    int n = ((int (*)(f32, f32 *))func_002480E0)(x, y);
+    switch (n & 3)
+    {
+    case 0:
+        return func_002484C0(y[0], y[1]);
+    case 1:
+        return -func_00248F68(1, y[0], y[1]);
+    case 2:
+        return -func_002484C0(y[0], y[1]);
+    default:
+        return func_00248F68(1, y[0], y[1]);
+    }
+}

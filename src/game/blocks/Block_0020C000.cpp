@@ -1373,3 +1373,54 @@ char *func_0020C9E8(const char *fmt, ...)
     return out;
 }
 #endif
+
+struct UnkItem20E1A0
+{
+    int mField00;          // 0x00
+    volatile int mField04; // 0x04
+    int mField08;          // 0x08
+};
+
+struct UnkObj20E1A0
+{
+    int mField00;         // 0x00
+    int mField04;         // 0x04
+    int mField08;         // 0x08
+    UnkItem20E1A0 *mArr;  // 0x0C
+};
+
+#ifdef NON_MATCHING
+void func_0020E1A0(UnkObj20E1A0 *arg0)
+{
+    arg0->mArr[arg0->mField04].mField04;
+    int n = arg0->mField00;
+    for (int i = 0; i < n; i++)
+    {
+        arg0->mArr[i].mField04;
+    }
+}
+#endif
+
+struct UnkItem20DAB8
+{
+    int mField00;          // 0x00
+    volatile int mField04; // 0x04
+};
+
+struct UnkObj20DAB8
+{
+    int mField00;         // 0x00
+    int mField04;         // 0x04
+    UnkItem20DAB8 *mArr;  // 0x08
+};
+
+#ifdef NON_MATCHING
+void func_0020DAB8(UnkObj20DAB8 *arg0)
+{
+    arg0->mArr[arg0->mField00].mField04;
+    for (int i = 0; i <= arg0->mField00; i++)
+    {
+        arg0->mArr[i].mField04;
+    }
+}
+#endif

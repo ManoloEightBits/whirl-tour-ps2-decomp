@@ -378,3 +378,83 @@ UnkFloatInfo22B458 *func_0022B4E8(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b, 
     return res;
 }
 #endif
+
+#ifdef NON_MATCHING
+// 74/87 words differ (first +0x030); soft-fp division
+f32 func_0022B9D8(f32 x, f32 y)
+{
+    UnkFloatInfo22B458 a, b;
+    f32 fx = x;
+    f32 fy = y;
+    UnpackFloat22B458((u32 *)&fx, &a);
+    UnpackFloat22B458((u32 *)&fy, &b);
+    UnkFloatInfo22B458 *res;
+    if ((u32)a.cls < 2U)
+    {
+        res = &a;
+    }
+    else if ((u32)b.cls < 2U)
+    {
+        res = &b;
+    }
+    else
+    {
+        a.sign ^= b.sign;
+        if ((a.cls ^ 4) == 0 || (a.cls ^ 2) == 0)
+        {
+            res = &a;
+            if (a.cls == b.cls)
+                res = &data_002B4CE8;
+        }
+        else if ((b.cls ^ 4) == 0)
+        {
+            a.frac = 0;
+            a.exp = 0;
+            res = &a;
+        }
+        else if ((b.cls ^ 2) == 0)
+        {
+            a.cls = 4;
+            res = &a;
+        }
+        else
+        {
+            u32 ua = a.frac;
+            int exp = a.exp - b.exp;
+            int lt = ua < (u32)b.frac;
+            a.exp = exp;
+            if (lt)
+            {
+                ua *= 2;
+                a.exp = exp - 1;
+                lt = ua < (u32)b.frac;
+            }
+            u32 bit = 0x40000000;
+            int q = 0;
+            do
+            {
+                if (!lt)
+                {
+                    q |= bit;
+                    ua -= (u32)b.frac;
+                }
+                bit >>= 1;
+                ua *= 2;
+                if (bit == 0)
+                    break;
+                lt = ua < (u32)b.frac;
+            } while (1);
+            if ((q & 0x7F) == 0x40)
+            {
+                if (q & 0x80)
+                    q += 0x40;
+                else if (ua != 0)
+                    q += 0x40;
+            }
+            a.frac = q;
+            res = &a;
+        }
+    }
+    return ((f32 (*)(UnkFloatInfo22B458 *))func_0022B348)(res);
+}
+#endif

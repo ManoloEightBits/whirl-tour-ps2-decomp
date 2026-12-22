@@ -942,3 +942,61 @@ f32 func_00249500(f32 x, f32 y)
     do { union { f32 f; u32 u; } u; u.u = (ix & 0x7FFFFFFF) | (iy & 0x80000000); x = u.f; } while (0);
     return x;
 }
+
+int CreateSema(void *);
+int WaitSema(int);
+void sceSifInitRpc(int);
+int sceSifBindRpc(void *, int, int);
+extern "C" int printf(const char *, ...);
+int func_00249F30(int, int *, int *);
+
+int func_00249530(void)
+{
+    int sema[6];
+    if (data_0027FE84 < 0)
+    {
+        sema[5] = 0;
+        sema[2] = 1;
+        sema[1] = 1;
+        data_0027FE84 = CreateSema(sema);
+    }
+    func_00249F30(0, 0, 0);
+    WaitSema(data_0027FE84);
+    sceSifInitRpc(0);
+    while (1)
+    {
+        if (sceSifBindRpc(data_002B8F00, (int)0x80000400, 0) < 0)
+        {
+            printf("bind error libmc \n");
+            for (;;)
+                ;
+        }
+        if (data_002B8F00[9] != 0)
+            break;
+        int i = 0x100000;
+        do
+        {
+            i--;
+        } while (i != 0);
+    }
+    int r = sceSifCallRpc(data_002B8F00, 0xFE, 0, data_002B8F80, 0x30, data_002BA4C0, 0xC, 0, 0);
+    SignalSema(data_0027FE84);
+    if (r < 0)
+    {
+        data_002B8F00[9] = 0;
+        return r - 0x64;
+    }
+    if (data_002BA4C0[1] < 0x20A)
+    {
+        printf("libmc: too old release of mcserv.irx\n");
+        data_002B8F00[9] = 0;
+        return -0x78;
+    }
+    if (data_002BA4C0[2] < 0x20E)
+    {
+        printf("libmc: too old release of mcman.irx\n");
+        data_002B8F00[9] = 0;
+        return -0x79;
+    }
+    return data_002BA4C0[0];
+}
