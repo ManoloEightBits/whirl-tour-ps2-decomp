@@ -1377,3 +1377,57 @@ void func_00151A98(int arg0)
     *(u16 *)(p + 6) = *(u16 *)(p + 6) + 1;
 }
 #endif
+
+struct UnkEntry150FD0
+{
+    u16 mKind00;
+    u16 mFlags02;
+    f32 mDist04;
+    void *mDraw08;
+    void *mArg0C;
+    int mField10;
+    char pad14[0x3C];
+};
+
+// Adds a call of arg1(arg2) to the draw list that the flags choose, with the squared distance from pos to the camera as its sort key.
+void AddToDrawList150FD0(int flags, void *arg1, void *arg2, void *pos)
+{
+    UnkObj151978 *list;
+    UnkObj151290 *g = (UnkObj151290 *)data_0025E73C;
+    if (flags & 0x8000)
+        list = g->mArr94[12];
+    else if (flags & 0x10)
+        list = g->mArr94[4];
+    else if (flags & 8)
+        list = g->mArr94[5];
+    else if (flags & 1)
+        list = g->mArr94[7];
+    else if (flags & 2)
+        list = g->mArr94[8];
+    else if (flags & 0x20)
+        list = g->mArr94[0];
+    else if (flags & 0x80)
+        list = g->mArr94[9];
+    else if (flags & 0x100)
+        list = g->mArr94[1];
+    else if (flags & 0x200)
+        list = g->mArr94[6];
+    else if (flags & 0x400)
+        list = g->mArr94[2];
+    else
+        list = g->mArr94[3];
+    UnkEntry150FD0 *e = &((UnkEntry150FD0 *)list->mField08)[list->mCount06];
+    ((UnkEntry150FD0 **)list->mArr0C)[list->mCount06] = e;
+    list->mCount06++;
+    Vec3f d;
+    d.x = ((Vec3f *)pos)->x - ((Vec3f *)data_00265798)->x;
+    d.y = ((Vec3f *)pos)->y - ((Vec3f *)data_00265798)->y;
+    d.z = ((Vec3f *)pos)->z - ((Vec3f *)data_00265798)->z;
+    f32 dist = d.x * d.x + d.y * d.y + d.z * d.z;
+    e->mKind00 = 1;
+    e->mFlags02 = flags;
+    e->mDraw08 = arg1;
+    e->mArg0C = arg2;
+    e->mField10 = 0;
+    e->mDist04 = dist;
+}

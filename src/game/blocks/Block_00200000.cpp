@@ -510,7 +510,6 @@ extern char data_002AC300[];
 
 struct UnkSub203A60
 {
-    virtual void Dummy0();
     virtual void Notify(void *);
 };
 
@@ -521,28 +520,26 @@ struct UnkSub203B38
     virtual void Print();
 };
 
-#ifdef NON_MATCHING
 void func_00203A60(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     if (*(int *)(arg0 + 0x18) != data_0027B888)
     {
-        do { *(int *)(arg0 + 0x18) = data_0027B888; } while (0);
+        *(int *)(arg0 + 0x18) = data_0027B888;
         char *sub24 = *(char **)(arg0 + 0x24);
-        f32 f1 = (((int)(*(f32 *)(sub24 + 0x1C) * *(f32 *)(arg0 + 0x28)) & 1) == 0) ? *(f32 *)(arg0 + 0x2C) : *(f32 *)(arg0 + 0x30);
+        f32 f1 = ((int)(*(f32 *)(sub24 + 0x1C) * *(f32 *)(arg0 + 0x28)) & 1) ? *(f32 *)(arg0 + 0x30) : *(f32 *)(arg0 + 0x2C);
         if (f1 != *(f32 *)(arg0 + 0x1C))
         {
             *(f32 *)(arg0 + 0x1C) = f1;
-            int cnt = *(s16 *)(arg0 + 0xE);
-            UnkSub203A60 **arr = *(UnkSub203A60 ***)(arg0 + 0x10);
-            for (int i = cnt - 1; i >= 0; i--)
+            for (int i = ((UnkPtrVec *)(arg0 + 0xC))->Count() - 1; i >= 0; i--)
             {
-                arr[i]->Notify(arg0);
+                ((UnkSub203A60 *)((UnkPtrVec *)(arg0 + 0xC))->At(i))->Notify(arg0);
             }
         }
     }
 }
 
+#ifdef NON_MATCHING
 int func_00203B38(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
@@ -652,29 +649,23 @@ struct UnkListener202F68
     virtual void Notify(void *);
 };
 
-#ifdef NON_MATCHING
 void func_00202F68(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
-    UnkPtrVec *v = (UnkPtrVec *)(arg0 + 0xC);
-    for (int i = v->mCount02 - 1; i >= 0; i--)
+    for (int i = ((UnkPtrVec *)(arg0 + 0xC))->Count() - 1; i >= 0; i--)
     {
-        ((UnkListener202F68 *)v->mData04[i])->Notify(arg0);
+        ((UnkListener202F68 *)((UnkPtrVec *)(arg0 + 0xC))->At(i))->Notify(arg0);
     }
 }
-#endif
 
-#ifdef NON_MATCHING
 void func_00202FE0(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
-    UnkPtrVec *v = (UnkPtrVec *)(arg0 + 0xC);
-    for (int i = v->mCount02 - 1; i >= 0; i--)
+    for (int i = ((UnkPtrVec *)(arg0 + 0xC))->Count() - 1; i >= 0; i--)
     {
-        ((UnkListener202F68 *)v->mData04[i])->Notify(arg0);
+        ((UnkListener202F68 *)((UnkPtrVec *)(arg0 + 0xC))->At(i))->Notify(arg0);
     }
 }
-#endif
 
 void IVP_U_Active_Value_Manager_Slot7_002025A0(char *arg0, int arg1)
 {
@@ -750,36 +741,3 @@ void RemoveListenerAndRelease2030D8(void *arg0Void, void *arg1)
         delete arg0;
 }
 
-struct UnkVtbl202FE0
-{
-    char pad00[8];
-    s16 mOff08;
-    s16 mPad0A;
-    void (*mFn0C)(void *, void *);
-};
-
-struct UnkElem202FE0
-{
-    UnkVtbl202FE0 *mVtbl00;
-};
-
-struct UnkVec202FE0
-{
-    u16 cap;
-    u16 len;
-    UnkElem202FE0 **elems;
-};
-
-#ifdef NON_MATCHING
-// 0x00202FE0: 12/30 diffs — reverse loop scheduling on v->elems[i].
-void func_00202FE0(char *arg0)
-{
-    UnkVec202FE0 *v = (UnkVec202FE0 *)(arg0 + 0xC);
-    for (int i = v->len - 1; i >= 0; i--)
-    {
-        UnkElem202FE0 *e = v->elems[i];
-        UnkVtbl202FE0 *vt = e->mVtbl00;
-        vt->mFn0C((char *)e + vt->mOff08, arg0);
-    }
-}
-#endif

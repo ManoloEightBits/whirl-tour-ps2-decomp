@@ -425,8 +425,6 @@ void CreateDefaultActiveValues202268(void *arg0)
     ((IVP_U_Active_Value_Manager *)arg0)->Slot3(*(IVP_U_Active_Float **)((char *)arg0 + 0x1C));
 }
 
-#ifdef NON_MATCHING
-// 4/48 diffs at 0x00203ED0: bltzl vs bltz + daddu $s2, $v1, $zero on IntVec *v before loop
 void func_00203ED0(IVP_U_Active_Float *arg0, void *unused)
 {
     if (arg0->mInline14[1] != data_0027B888)
@@ -438,17 +436,15 @@ void func_00203ED0(IVP_U_Active_Float *arg0, void *unused)
         if (sum != *(f32 *)&arg0->mInline14[2])
         {
             *(f32 *)&arg0->mInline14[2] = sum;
-            IntVec *v = &arg0->mVec0C;
             int i;
-            for (i = (u16)v->mCount - 1; i >= 0; i--)
+            for (i = arg0->mVec0C.Count() - 1; i >= 0; i--)
             {
-                ActiveListener203ED0 *l = (ActiveListener203ED0 *)v->mData[i];
+                ActiveListener203ED0 *l = (ActiveListener203ED0 *)arg0->mVec0C.At(i);
                 l->Notify(arg0);
             }
         }
     }
 }
-#endif
 void func_00203FF0(void *, void *); // 0x00203FF0
 void func_00204280(void *, void *); // 0x00204280
 void func_002043F0(void *, void *); // 0x002043F0

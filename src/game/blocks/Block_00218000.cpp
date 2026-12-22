@@ -726,27 +726,23 @@ struct UnkListener21BF70
     virtual void Notify(void *);
 };
 
-#ifdef NON_MATCHING
 void func_0021A9C0(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
-    UnkPtrVec *v = (UnkPtrVec *)(arg0 + 0x44);
-    for (int i = v->mCount02 - 1; i >= 0; i--)
+    for (int i = ((UnkPtrVec *)(arg0 + 0x44))->Count() - 1; i >= 0; i--)
     {
-        ((UnkListener21A9C0 *)v->mData04[i])->Notify(arg0);
+        ((UnkListener21A9C0 *)((UnkPtrVec *)(arg0 + 0x44))->At(i))->Notify(arg0);
     }
 }
 
 void func_0021BF70(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
-    UnkPtrVec *v = (UnkPtrVec *)(arg0 + 0xC0);
-    for (int i = v->mCount02 - 1; i >= 0; i--)
+    for (int i = ((UnkPtrVec *)(arg0 + 0xC0))->Count() - 1; i >= 0; i--)
     {
-        ((UnkListener21BF70 *)v->mData04[i])->Notify(arg0);
+        ((UnkListener21BF70 *)((UnkPtrVec *)(arg0 + 0xC0))->At(i))->Notify(arg0);
     }
 }
-#endif
 
 extern "C" void func_002179C0(void *, void *, void *, int);
 extern int data_002AD1B8[];
@@ -815,17 +811,16 @@ struct UnkVec21A938B
     u16 mCap00;
     u16 mCount02;
     void **mData04;
+
+    int len() { return (u16)mCount02; }
+    void * at(int i) { return mData04[i]; }
 };
 
-#ifdef NON_MATCHING
-// 0x0021A938: 11/34 diffs — $s1/$s2 register swap on arg0 vs vec.
 void func_0021A938(char *arg0, int arg1)
 {
-    UnkVec21A938B *v = (UnkVec21A938B *)(arg0 + 0x44);
-    for (int i = v->mCount02 - 1; i >= 0; i--)
-        ((UnkListener21A938B *)v->mData04[i])->Notify(arg0, arg1);
+    for (int i = ((UnkVec21A938B *)(arg0 + 0x44))->len() - 1; i >= 0; i--)
+        ((UnkListener21A938B *)((UnkVec21A938B *)(arg0 + 0x44))->at(i))->Notify(arg0, arg1);
 }
-#endif
 
 #include "common/vu0.h"
 

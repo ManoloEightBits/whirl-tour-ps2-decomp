@@ -15,7 +15,7 @@ struct ActBody
     int GetPtr50(); // 0x0014CB40
 };
 
-extern "C" void func_00150FD0(int, void *, void *, int); // 0x00150FD0
+extern "C" void AddToDrawList150FD0(int, void *, void *, int); // 0x00150FD0
 extern "C" void UpdateLunAct146CA8();                         // 0x00146CA8
 struct UnkNode;
 void func_00193100(UnkNode *);                           // 0x00193100
@@ -32,10 +32,10 @@ struct UnkObj148F58
 
 void func_00148F58(UnkObj148F58 *arg0)
 {
-    func_00150FD0(0x8000, (void *)UpdateLunAct146CA8, arg0, arg0->mField08->GetPtr50());
-    func_00150FD0(1, (void *)func_00193100, arg0->mField28, arg0->mField08->GetPtr50());
-    func_00150FD0(1, (void *)func_00193100, arg0->mField2C, arg0->mField08->GetPtr50());
-    func_00150FD0(1, (void *)func_00193100, arg0->mField30, arg0->mField08->GetPtr50());
+    AddToDrawList150FD0(0x8000, (void *)UpdateLunAct146CA8, arg0, arg0->mField08->GetPtr50());
+    AddToDrawList150FD0(1, (void *)func_00193100, arg0->mField28, arg0->mField08->GetPtr50());
+    AddToDrawList150FD0(1, (void *)func_00193100, arg0->mField2C, arg0->mField08->GetPtr50());
+    AddToDrawList150FD0(1, (void *)func_00193100, arg0->mField30, arg0->mField08->GetPtr50());
 }
 
 struct UnkSub1491D8
@@ -88,7 +88,7 @@ extern "C" void func_00149478(); // 0x00149478
 
 void func_0014BCC0(UnkObj148F58 *arg0)
 {
-    func_00150FD0(0x8000, (void *)func_00149478, arg0, arg0->mField08->GetPtr50());
+    AddToDrawList150FD0(0x8000, (void *)func_00149478, arg0, arg0->mField08->GetPtr50());
 }
 
 struct UnkObj194EC0
@@ -313,13 +313,13 @@ void func_0014BE88(char *arg0)
     func_00136C70(*(void **)(arg0 + 0x98), 0.0f);
 }
 
-void func_0014CCF0(void *); // 0x0014CCF0
+void DrawListAddActBody14CCF0(void *); // 0x0014CCF0
 
 void func_00149088(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
     {
-        func_0014CCF0(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xCC), i));
+        DrawListAddActBody14CCF0(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xCC), i));
     }
 }
 
@@ -328,10 +328,10 @@ void func_001490E8(char *arg0)
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC4)); i++)
     {
         UnkObj148F58 *elem = *(UnkObj148F58 **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC4), i);
-        func_00150FD0(0x8000, (void *)UpdateLunAct146CA8, elem, elem->mField08->GetPtr50());
-        func_00150FD0(1, (void *)func_00193100, elem->mField28, elem->mField08->GetPtr50());
-        func_00150FD0(1, (void *)func_00193100, elem->mField2C, elem->mField08->GetPtr50());
-        func_00150FD0(1, (void *)func_00193100, elem->mField30, elem->mField08->GetPtr50());
+        AddToDrawList150FD0(0x8000, (void *)UpdateLunAct146CA8, elem, elem->mField08->GetPtr50());
+        AddToDrawList150FD0(1, (void *)func_00193100, elem->mField28, elem->mField08->GetPtr50());
+        AddToDrawList150FD0(1, (void *)func_00193100, elem->mField2C, elem->mField08->GetPtr50());
+        AddToDrawList150FD0(1, (void *)func_00193100, elem->mField30, elem->mField08->GetPtr50());
     }
 }
 
@@ -339,7 +339,7 @@ void func_0014BF78(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
     {
-        func_0014CCF0(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC0), i));
+        DrawListAddActBody14CCF0(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC0), i));
     }
 }
 
@@ -348,7 +348,7 @@ void func_0014BFD8(char *arg0)
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
     {
         UnkObj148F58 *elem = *(UnkObj148F58 **)ArrayGetElement1BB098(*(void **)(arg0 + 0xBC), i);
-        func_00150FD0(0x8000, (void *)func_00149478, elem, elem->mField08->GetPtr50());
+        AddToDrawList150FD0(0x8000, (void *)func_00149478, elem, elem->mField08->GetPtr50());
     }
 }
 

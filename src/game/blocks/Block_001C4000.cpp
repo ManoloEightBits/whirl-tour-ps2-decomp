@@ -948,19 +948,18 @@ struct UnkVec1C6CA8
     u16 mMemSize00;
     u16 mCount02;
     UnkFilter1C6CA8 **mElems04;
+
+    int len() { return (u16)mCount02; }
+    UnkFilter1C6CA8 * at(int i) { return mElems04[i]; }
 };
 
-#ifdef NON_MATCHING
-// 0x001C6CA8: 34 of 37 words differ
 int func_001C6CA8(char *arg0, int arg1, int arg2)
 {
-    UnkVec1C6CA8 *v = (UnkVec1C6CA8 *)(arg0 + 8);
     int ret = 1;
-    for (int i = v->mCount02 - 1; i >= 0; i--)
-        ret &= v->mElems04[i]->Check(arg1, arg2);
+    for (int i = ((UnkVec1C6CA8 *)(arg0 + 8))->len() - 1; i >= 0; i--)
+        ret &= ((UnkVec1C6CA8 *)(arg0 + 8))->at(i)->Check(arg1, arg2);
     return ret;
 }
-#endif
 
 extern char data_002A9328[];
 extern "C" void __builtin_delete(void *);

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "../PtrVec.h"
 
 struct UnkObj1E49E8
 {
@@ -766,10 +767,9 @@ f32 func_001E4B70(char *arg0)
     f32 sp0[3];
     f32 sp10[3];
     f32 sum = 0.0f;
-    char *a0 = arg0 + 0x24;
-    for (int i = *(u16 *)(a0 + 2) - 1; i >= 0; i--)
+    for (int i = ((UnkPtrVec *)(arg0 + 0x24))->Count() - 1; i >= 0; i--)
     {
-        char *v1 = (*(char ***)(a0 + 4))[i];
+        char *v1 = (char *)((UnkPtrVec *)(arg0 + 0x24))->At(i);
         f32 *p80 = (f32 *)(v1 + 0x80);
         f32 *p90 = (f32 *)(v1 + 0x90);
         f32 *pA0 = (f32 *)(v1 + 0xA0);
@@ -792,16 +792,14 @@ f32 func_001E4B70(char *arg0)
 // 0x001E4770: still differs from the game.
 void func_001E4770(char *arg0)
 {
-    char *cores = arg0 + 0x2C;
-    char *springs = arg0 + 0x34;
-    for (int i = *(u16 *)(cores + 2) - 1; i >= 0; i--)
+    for (int i = ((UnkPtrVec *)(arg0 + 0x2C))->Count() - 1; i >= 0; i--)
     {
-        u64 *core = (*(u64 ***)(cores + 4))[i];
+        u64 *core = (u64 *)((UnkPtrVec *)(arg0 + 0x2C))->At(i);
         *core = (*core & ~3ULL) | 1;
         int count = 0;
-        for (int j = *(u16 *)(springs + 2) - 1; j >= 0; j--)
+        for (int j = ((UnkPtrVec *)(arg0 + 0x34))->Count() - 1; j >= 0; j--)
         {
-            char *s = (*(char ***)(springs + 4))[j];
+            char *s = (char *)((UnkPtrVec *)(arg0 + 0x34))->At(j);
             if (*(u64 **)(s + 0x30) == core || *(u64 **)(s + 0x34) == core)
             {
                 if (!(((int)(**(u64 **)(s + 0x30) >> 2) | (int)(**(u64 **)(s + 0x34) >> 2)) & 3))

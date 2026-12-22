@@ -46,7 +46,7 @@ int SkelGetCount05_1B6970(void *);        // 0x001B6970
 int SkelGetEntryB1B6978(void *, int);   // 0x001B6978
 int func_001B6998(void *);        // 0x001B6998
 void func_001B88B0(void *);       // 0x001B88B0
-void func_001B8840(void *, int, int, int, f32, f32, f32); // 0x001B8840
+void QueueAnim1B8840(void *, int, int, int, f32, f32, f32); // 0x001B8840
 void func_001B8A38(void *, void *); // 0x001B8A38
 void *FindResourceOfType0_126280(int id);      // 0x00126280
 int func_001BEE68(int, int, int); // 0x001BEE68
@@ -1298,4 +1298,41 @@ void FontGetGlyph1BAD18(Font1BAB90 *arg0, int arg1, Glyph1BAD18 *arg2)
     arg2->mCellWidth04 = (f32)tex->GetCellWidth14();
     arg2->mAdvance08 = FontPageGetCharWidth1BAA98(tex, lo) * (f32)tex->GetCellWidth14();
     arg2->mUV0C = tex->GetGlyph24(lo);
+}
+
+struct AnimRequest1B8840
+{
+    void *mBuffer00;
+    int mAnim04;
+    int mFlags08;
+    f32 mField0C;
+    f32 mField10;
+    f32 mField14;
+    int mId18;
+    int mField1C;
+    f32 mField20;
+    int mField24;
+};
+
+struct RingQueue1BDB20;
+extern "C" void ClearBuffer1B6F00__12UnkObj1B6F00(void *); // 0x001B6F00
+int RingPush1BDB20(RingQueue1BDB20 *, void *);             // 0x001BDBA0
+
+// Puts a request for an animation in the player's queue.
+void QueueAnim1B8840(void *arg0, int anim, int flags, int id, f32 arg4, f32 arg5, f32 arg6)
+{
+    AnimPlayer1B8 *player = (AnimPlayer1B8 *)arg0;
+    AnimRequest1B8840 r;
+    r.mBuffer00 = player->mField0C;
+    r.mAnim04 = anim;
+    r.mFlags08 = flags;
+    r.mField0C = arg4;
+    r.mField10 = arg5;
+    r.mField14 = arg6;
+    r.mId18 = id;
+    r.mField1C = 0;
+    r.mField20 = 0.00001f;
+    r.mField24 = 0;
+    ClearBuffer1B6F00__12UnkObj1B6F00(r.mBuffer00);
+    RingPush1BDB20((RingQueue1BDB20 *)player->mSub34, &r);
 }

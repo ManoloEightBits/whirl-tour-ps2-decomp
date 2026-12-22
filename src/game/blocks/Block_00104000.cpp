@@ -386,7 +386,7 @@ void ParsePed1062A8(UnkParser *arg0, UnkObj106DF8 *arg1, char *arg2)
 
 extern "C" int Action1B89A0__9AnimModel(void *);
 void func_0011A590(void *);
-void func_0011A3E0(void *, int);
+void QueueAnimById11A3E0(void *, int);
 void func_00106178(char *);
 extern "C" int Action1B8980__9AnimModel(void *);
 extern "C" void Action1B88F0__9AnimModel(void *);
@@ -399,7 +399,7 @@ void func_00105C90(char *arg0, f32 dt)
     if (Action1B89A0__9AnimModel(*(void **)(arg0 + 0x13C)) != 1)
     {
         func_0011A590(*(void **)(arg0 + 0x13C));
-        func_0011A3E0(*(void **)(arg0 + 0x13C), 0x9001);
+        QueueAnimById11A3E0(*(void **)(arg0 + 0x13C), 0x9001);
         *(f32 *)(arg0 + 0x138) = 1.0f;
         func_00106178(arg0);
     }
@@ -528,7 +528,7 @@ void func_00104DF0(char *arg0, f32 fparg0)
         {
             r = 2;
         }
-        func_0011A3E0(*(void **)(arg0 + 0x13C), r & 0xFFF);
+        QueueAnimById11A3E0(*(void **)(arg0 + 0x13C), r & 0xFFF);
         *(f32 *)(arg0 + 0x128) = *(f32 *)(*(char **)(arg0 + 0x17C) + 0x18);
     }
     else

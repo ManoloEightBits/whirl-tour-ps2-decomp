@@ -159,6 +159,20 @@ struct IntVec1F9C60
     s16 mCap00;
     s16 mCount02;
     void **mElems04;
+
+    int len() { return (u16)mCount02; }
+    void *at(int i) { return mElems04[i]; }
+    void release(void **inlineBuf)
+    {
+        if (mElems04 != inlineBuf)
+        {
+            if (mElems04 != 0)
+                ActionFree20A0E8(mElems04);
+            mElems04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
 };
 
 struct Elem1F9C60
@@ -201,14 +215,11 @@ int ContainsElemValue1F99A8(UnkObj1F99A8 *arg0, int arg1)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 51/55 diffs (saved register assignment $s3/$s4 around inline IntVec1F9C60::clear)
 void func_001F9C60(char *arg0)
 {
-    IntVec1F9C60 *v = (IntVec1F9C60 *)(arg0 + 0x1C);
-    for (int i = v->mCount02 - 1; i >= 0; i--)
+    for (int i = ((IntVec1F9C60 *)(arg0 + 0x1C))->len() - 1; i >= 0; i--)
     {
-        Elem1F9C60 *elem = (Elem1F9C60 *)v->mElems04[i];
+        Elem1F9C60 *elem = (Elem1F9C60 *)((IntVec1F9C60 *)(arg0 + 0x1C))->at(i);
         if (elem != 0)
         {
             IntVec1F9C60 *ev = &elem->mVec04;
@@ -229,34 +240,24 @@ void func_001F9C60(char *arg0)
         if (v2->mElems04 != 0)
             ActionFree20A0E8(v2->mElems04);
         v2->mElems04 = 0;
-        do { v2->mCap00 = 0; } while (0);
+        v2->mCap00 = 0;
     }
     v2->mCount02 = 0;
 }
-#endif
 
-#ifdef NON_MATCHING
-// 30/38 diffs at 0x001F9D48: arr = arg1 + 0xC passed via $a0 before $s2
 void PushBack1F9E80(UnkObj1F9E80 *, int); // 0x001F9E80
 void func_001F9D48(int arg0, char *arg1)
 {
     char *v1 = 0;
-    char *arr = arg1 + 0xC;
-    int i = 0;
-    if (*(u16 *)(arr + 2) != 0)
+    for (int i = 0; i < ((IntVec1F9C60 *)(arg1 + 0xC))->len(); i++)
     {
-        do
-        {
-            char *item = (*(char ***)(arr + 4))[i];
-            PushBack1F9E80((UnkObj1F9E80 *)arg0, (int)item);
-            *(int *)(item + 0x16C) = arg0;
-            v1 = *(char **)(item + 0xC);
-            i++;
-        } while (i < (int)*(u16 *)(arr + 2));
+        char *item = (char *)((IntVec1F9C60 *)(arg1 + 0xC))->at(i);
+        PushBack1F9E80((UnkObj1F9E80 *)arg0, (int)item);
+        *(int *)(item + 0x16C) = arg0;
+        v1 = *(char **)(item + 0xC);
     }
     func_001FA3F0(*(int *)(v1 + 8), (int)arg1);
 }
-#endif
 
 void PushBack1F9E80(UnkObj1F9E80 *arg0, int arg1)
 {
@@ -509,14 +510,11 @@ void func_001F9700(UnkObj1F9700 *arg0, UnkArg1F9700_1 *arg1, int arg2)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x001F84D8: still differs from the game.
 void func_001F84D8(char *arg0, int arg1)
 {
-    IntVec1F9C60 *v1C = (IntVec1F9C60 *)(arg0 + 0x1C);
-    for (int i = v1C->mCount02 - 1; i >= 0; i--)
+    for (int i = ((IntVec1F9C60 *)(arg0 + 0x1C))->len() - 1; i >= 0; i--)
     {
-        Elem1F9C60 *elem = (Elem1F9C60 *)v1C->mElems04[i];
+        Elem1F9C60 *elem = (Elem1F9C60 *)((IntVec1F9C60 *)(arg0 + 0x1C))->at(i);
         if (elem != 0)
         {
             IntVec1F9C60 *ev = &elem->mVec04;
@@ -531,35 +529,12 @@ void func_001F84D8(char *arg0, int arg1)
             __builtin_delete(elem);
         }
     }
-    if (v1C->mElems04 != (void **)(arg0 + 0x24))
-    {
-        if (v1C->mElems04 != 0)
-            ActionFree20A0E8(v1C->mElems04);
-        v1C->mElems04 = 0;
-        v1C->mCap00 = 0;
-    }
-    v1C->mCount02 = 0;
-    if (v1C->mElems04 != (void **)(arg0 + 0x24))
-    {
-        if (v1C->mElems04 != 0)
-            ActionFree20A0E8(v1C->mElems04);
-        v1C->mElems04 = 0;
-        v1C->mCap00 = 0;
-    }
-    v1C->mCount02 = 0;
-    IntVec1F9C60 *vC = (IntVec1F9C60 *)(arg0 + 0x0C);
-    if (vC->mElems04 != (void **)(arg0 + 0x14))
-    {
-        if (vC->mElems04 != 0)
-            ActionFree20A0E8(vC->mElems04);
-        vC->mElems04 = 0;
-        vC->mCap00 = 0;
-    }
-    vC->mCount02 = 0;
+    ((IntVec1F9C60 *)(arg0 + 0x1C))->release((void **)(arg0 + 0x24));
+    ((IntVec1F9C60 *)(arg0 + 0x1C))->release((void **)(arg0 + 0x24));
+    ((IntVec1F9C60 *)(arg0 + 0xC))->release((void **)(arg0 + 0x14));
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
-#endif
 
 extern "C" {
 void func_001F9AA0(void *, int);
@@ -573,9 +548,9 @@ void func_001F8138(void *arg0Void, char *arg1)
 {
     char *arg0 = (char *)arg0Void;
     IntVec1F9C60 *v1C = (IntVec1F9C60 *)(arg0 + 0x1C);
-    for (int i = v1C->mCount02 - 1; i >= 0; i--)
+    for (int i = ((IntVec1F9C60 *)(arg0 + 0x1C))->len() - 1; i >= 0; i--)
     {
-        Elem1F9C60 *el = (Elem1F9C60 *)v1C->mElems04[i];
+        Elem1F9C60 *el = (Elem1F9C60 *)((IntVec1F9C60 *)(arg0 + 0x1C))->at(i);
         if (el != 0)
         {
             if (el->mVec04.mElems04 != (void **)((char *)el + 0xC))
@@ -601,24 +576,21 @@ void func_001F8138(void *arg0Void, char *arg1)
         v1C->mCap00 = 0;
     }
     do { v1C->mCount02 = 0; } while (0);
-    IntVec1F9C60 *vArg = (IntVec1F9C60 *)(arg1 + 0xC);
     char *v1 = 0;
-    for (int i = 0; i < (int)vArg->mCount02; i++)
+    for (int i = 0; i < ((IntVec1F9C60 *)(arg1 + 0xC))->len(); i++)
     {
-        char *s0 = (char *)vArg->mElems04[i];
+        char *s0 = (char *)((IntVec1F9C60 *)(arg1 + 0xC))->at(i);
         PushBack1F9E80((UnkObj1F9E80 *)arg0, (int)s0);
         *(void **)(s0 + 0x16C) = arg0;
         v1 = *(char **)(s0 + 0xC);
     }
     func_001FA3F0(*(int *)(v1 + 8), (int)arg1);
-    IntVec1F9C60 *vC = (IntVec1F9C60 *)(arg0 + 0xC);
-    for (int i = vC->mCount02 - 1; i >= 0; i--)
+    for (int i = ((IntVec1F9C60 *)(arg0 + 0xC))->len() - 1; i >= 0; i--)
     {
-        char *s2 = (char *)vC->mElems04[i];
-        IntVec1F9C60 *v160 = (IntVec1F9C60 *)(s2 + 0x160);
-        for (int j = v160->mCount02 - 1; j >= 0; j--)
+        char *s2 = (char *)((IntVec1F9C60 *)(arg0 + 0xC))->at(i);
+        for (int j = ((IntVec1F9C60 *)(s2 + 0x160))->len() - 1; j >= 0; j--)
         {
-            int s0 = (int)v160->mElems04[j];
+            int s0 = (int)((IntVec1F9C60 *)(s2 + 0x160))->at(j);
             if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
             {
                 func_001F9AA0(arg0, s0);
@@ -695,28 +667,23 @@ void func_001F9870(UnkSub1FA0D0_A0 *arg0)
     func_001FA538((UnkObj1F9E80 *)arg0);
 }
 
-#ifdef NON_MATCHING
-// 0x001F98B8: 13/59 diffs ($s3/$s4 and vC/v160 regalloc around IntVec1F9C60)
 void func_001F98B8(char *arg0)
 {
-    IntVec1F9C60 *vC = (IntVec1F9C60 *)(arg0 + 0x0C);
-    for (int i = vC->mCount02 - 1; i >= 0; i--)
+    for (int i = ((IntVec1F9C60 *)(arg0 + 0x0C))->len() - 1; i >= 0; i--)
     {
-        char *s3 = (char *)vC->mElems04[i];
-        IntVec1F9C60 *v160 = (IntVec1F9C60 *)(s3 + 0x160);
-        for (int j = v160->mCount02 - 1; j >= 0; j--)
+        char *s3 = (char *)((IntVec1F9C60 *)(arg0 + 0x0C))->at(i);
+        for (int j = ((IntVec1F9C60 *)(s3 + 0x160))->len() - 1; j >= 0; j--)
         {
-            int s0 = (int)v160->mElems04[j];
+            int s0 = (int)((IntVec1F9C60 *)(s3 + 0x160))->at(j);
             if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
             {
                 func_001F9AA0(arg0, s0);
             }
-            do { func_001F99F0(arg0, s0, s3); } while (0);
+            func_001F99F0(arg0, s0, s3);
         }
     }
     func_001F8D40(arg0);
 }
-#endif
 
 extern "C" void *memset(void *, int, u32);
 void AddCoreToConstraint1FADF0(void *, int, void *, void *, f32);
@@ -818,26 +785,22 @@ void func_001F8628(char *arg0, int arg1)
 #endif
 
 void func_001F9C60(char *);
-int func_001F7FC8();
+int func_001F7FC8(void *);
 void func_001F7D88(char *, int);
 
-#ifdef NON_MATCHING
-// 0x001F9B48: 17 of 69 words differ
 void func_001F9B48(char *arg0)
 {
-    int v0 = func_001F7FC8();
+    int v0 = func_001F7FC8(arg0);
     if (v0 != 0)
     {
         func_001F9C60(arg0);
         func_001F7D88(arg0, v0);
-        char *v1 = arg0 + 0xC;
-        for (int a0 = *(u16 *)(v1 + 2) - 1; a0 >= 0; a0--)
+        for (int a0 = ((IntVec1F9C60 *)(arg0 + 0xC))->len() - 1; a0 >= 0; a0--)
         {
-            char *s3 = ((char **)*(int *)(v1 + 4))[a0];
-            char *v1_2 = s3 + 0x160;
-            for (int s1 = *(u16 *)(v1_2 + 2) - 1; s1 >= 0; s1--)
+            char *s3 = (char *)((IntVec1F9C60 *)(arg0 + 0xC))->at(a0);
+            for (int s1 = ((IntVec1F9C60 *)(s3 + 0x160))->len() - 1; s1 >= 0; s1--)
             {
-                int s0 = ((int *)*(int *)(v1_2 + 4))[s1];
+                int s0 = (int)((IntVec1F9C60 *)(s3 + 0x160))->at(s1);
                 if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
                 {
                     func_001F9AA0(arg0, s0);
@@ -848,7 +811,6 @@ void func_001F9B48(char *arg0)
         func_001F8D40(arg0);
     }
 }
-#endif
 
 #include "common/vu0.h"
 

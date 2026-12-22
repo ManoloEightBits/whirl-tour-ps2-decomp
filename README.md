@@ -11,13 +11,13 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 <!-- progress:begin -->
 | Metric | Matched / Confirmed | Total in `.text` | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **Total `.text` bytes** | **488,904 B** | 1,401,448 B | **34.886%** | `███████░░░░░░░░░░░░░` |
-| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **448,580 B** | 1,216,304 B | **36.881%** | `████████░░░░░░░░░░░░` |
-| **Game logic bytes** (`0x100000..0x1C62CF`) | **273,008 B** | 811,728 B | **33.633%** | `███████░░░░░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **4762** | ~7,125 | **66.835%** | `██████████████░░░░░░` |
+| **Total `.text` bytes** | **495,868 B** | 1,401,448 B | **35.383%** | `████████░░░░░░░░░░░░` |
+| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **455,544 B** | 1,216,304 B | **37.453%** | `████████░░░░░░░░░░░░` |
+| **Game logic bytes** (`0x100000..0x1C62CF`) | **273,464 B** | 811,728 B | **33.689%** | `███████░░░░░░░░░░░░░` |
+| **Matched functions (`verify.py`)** | **4798** | ~7,125 | **67.340%** | `██████████████░░░░░░` |
 | **Confirmed vtable slots (`verify_vtables.py`)** | **533** | ~889 | **59.955%** | `████████████░░░░░░░░` |
 | **Confirmed RTTI classes (`vtables.txt`)** | **138** | 193 | **71.503%** | `███████████████░░░░░` |
-| **Full binary relink (`rebuild.py`)** | **4756 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
+| **Full binary relink (`rebuild.py`)** | **4792 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ### Binary `.text` Map (`0x00100000..0x00256268`)
@@ -38,7 +38,7 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 | **Game context & progress (`GameCtx`)** | `GameCtx` (no RTTI; the 0x6E0-byte context at `gGameCtx262250`) | 115 / 115 | — | `██████████` **100%** (`GameCtx.cpp`, `0x00153C10..0x001566F8`: life cycle, goals and level flags, unlocks, mode tests, Versus time, each player's character, scooter and controller, collectibles, saved game and records) |
 | **Text objects (`TextObj`)** | `TextObj` (no RTTI) | 35 / 52 | — | `██████░░░░` **67%** (`0x00198E48..0x0019B800`: create, init, release and draw in `TextObj.cpp`, the rest still in `blocks/Block_00198000.cpp`) |
 | **Player & Scooter (`Player`, `Scooter`)** | `Player`, `Scooter`, `ObjCamera` (no RTTI; names are ours) | 198 / 206 | — | `█████████░` **96%** (Player `0x00122D08..0x00123CCF`, 96 of 96, with the 13 `player_*` collision callbacks; `ObjCamera` `0x0011F8E8..0x0011FA40`, 12 of 13; Scooter `0x0017E0E0..0x0017F8E8`, 90 of 97. The big scooter code before it, `0x00174000..0x0017BFFF`, is almost untouched) |
-| **Animated Model & Clip Helpers (`AnimModel`)** | `AnimModel`, `UnkTable11A8`, `AnimModelDef`, `Skeleton1B6`, `AnimKey1B76`, `ModelData1B7`, `AnimClip1B7`, `AnimPlayer1B8`, `AssetBundle1B9`, `FontPage1BA` (no RTTI) | 206 / 241 | — | `████████░░` **85%** (`0x0011A198..0x0011AC98`, `0x001B6950..0x001BAA90`) |
+| **Animated Model & Clip Helpers (`AnimModel`)** | `AnimModel`, `UnkTable11A8`, `AnimModelDef`, `Skeleton1B6`, `AnimKey1B76`, `ModelData1B7`, `AnimClip1B7`, `AnimPlayer1B8`, `AssetBundle1B9`, `FontPage1BA` (no RTTI) | 207 / 241 | — | `████████░░` **85%** (`0x0011A198..0x0011AC98`, `0x001B6950..0x001BAA90`) |
 | **Object definitions (`UnkObjDef`)** | `UnkObjDef`, `UnkConstraintDef`, `UnkEnemyDef`, `UnkSfxDef` (no RTTI; `ObjDef.h`) | 20 / 20 | — | `██████████` **100%** (`0x00126760..0x0012745F`: the parser of the "object" blocks of the world scripts and the methods it uses) |
 | **Tricks System (`Tricks`)** | `UnkTrickScores`, `UnkTrickDef`, `UnkTrickSeq`, `UnkTrickState`, `UnkObj125F` (no RTTI) | 58 / 59 | — | `██████████` **98%** (`0x00123CD0..0x00125FF0`: script parsers, score tables, trick lookup and definitions, sequences, the tricks of each character and their saved copy; `ParseTrickList1240F8` in `NON_MATCHING`) |
 | **Motion & Interpolation Controllers** | `MotionCtrl`, `IP_PosCtrl`, `IP_RotCtrl`, `IP_AnimCtrl`, `MBCtrl`, `ScootCtrl` (+ IVP bases `IVP_Controller`, `IVP_Controller_Independent`) | 55 / ~65 | 36 / 42 | `████████░░` **85%** (all vtables confirmed; `IP_PosCtrl`, `MBCtrl` and `ScootCtrl` 100% including constructors and accessors; `IP_RotCtrl::Slot5` matched with inline VU0 code; the simulation steps of `MotionCtrl` and `IP_AnimCtrl` left) |
@@ -56,7 +56,7 @@ The bars measure those classes, not the binary. `tools/analysis/coverage.py` sho
 | Region | Functions matched | Unmatched | In an RTTI vtable | Where the unmatched bytes are |
 | :--- | ---: | ---: | ---: | :--- |
 | Game code | 2,805 / 3,696 | 521 KB in 891 functions | 24 KB (23 functions) | 85% in functions of 257 B to 4 KB, 6% in six larger ones |
-| Physics engine (`IVP_*`) | 1,523 / 2,089 | 221 KB in 566 functions | 25 KB (66 functions) | 76% in functions of 257 B to 4 KB; 32% in functions with VU0 code |
+| Physics engine (`IVP_*`) | 1,557 / 2,089 | 215 KB in 532 functions | 25 KB (66 functions) | 76% in functions of 257 B to 4 KB; 33% in functions with VU0 code |
 | Runtime & system libraries | 450 / 967 | 140 KB in 517 functions | 0.6 KB (2 functions) | 73% in functions of 257 B to 4 KB |
 
 The small functions are nearly done: in game code only 51 of 64 B or less are left (0.4% of its unmatched

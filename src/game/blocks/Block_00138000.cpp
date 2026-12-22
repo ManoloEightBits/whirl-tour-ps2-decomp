@@ -664,7 +664,7 @@ int func_00139910(u8 *arg0)
     return s4;
 }
 
-extern "C" void func_00150FD0__FiPvN21(int, void *, void *, void *);
+extern "C" void AddToDrawList150FD0__FiPvN21(int, void *, void *, void *);
 
 struct UnkSub13B398
 {
@@ -682,7 +682,7 @@ void func_0013B398(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     void *res = (*(UnkSub13B398 **)(arg0 + 0x44))->GetPtr();
-    func_00150FD0__FiPvN21(1, (void *)Action13B300, arg0, res);
+    AddToDrawList150FD0__FiPvN21(1, (void *)Action13B300, arg0, res);
 }
 #endif
 

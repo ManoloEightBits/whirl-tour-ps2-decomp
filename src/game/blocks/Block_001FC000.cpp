@@ -250,6 +250,9 @@ struct UnkVec1FD7A8
     s16 mCap00;
     s16 mCount02;
     void **mData04;
+
+    int len() { return (u16)mCount02; }
+    void *at(int i) { return mData04[i]; }
 };
 
 struct UnkObj1FD7A8
@@ -485,22 +488,18 @@ void Destroy1FD330(UnkObj1FD330 *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-#ifdef NON_MATCHING
-// 11/57 diffs at 0x001FD388: $s3/$s4 register swap on loop index vs mVec04
 void func_001FD388(UnkObj1FD388 *arg0)
 {
     if (arg0->mField00 != 0 && arg0->mField18 == 0)
     {
-        UnkVec1FD7A8 *v1 = &arg0->mVec04;
         int i;
-        for (i = 0; i < (int)(u16)v1->mCount02; i++)
+        for (i = 0; i < arg0->mVec04.len(); i++)
         {
-            UnkElem1FD388_4 *s1 = (UnkElem1FD388_4 *)v1->mData04[i];
-            UnkVec1FD7A8 *v2 = &arg0->mVec0C;
+            UnkElem1FD388_4 *s1 = (UnkElem1FD388_4 *)arg0->mVec04.at(i);
             int j;
-            for (j = 0; j < (int)(u16)v2->mCount02; j++)
+            for (j = 0; j < arg0->mVec0C.len(); j++)
             {
-                int *a1 = (int *)v2->mData04[j];
+                int *a1 = (int *)arg0->mVec0C.at(j);
                 if (*a1 != 0)
                 {
                     s1->Slot1(a1);
@@ -509,7 +508,6 @@ void func_001FD388(UnkObj1FD388 *arg0)
         }
     }
 }
-#endif
 
 void PushBack1FD4A8(UnkObj1FD4A8 *arg0, int arg1)
 {
@@ -946,14 +944,16 @@ struct UnkVec1FF2D0
         }
         mCount02 = 0;
     }
+
+    int len() { return (u16)mCount02; }
+    void * at(int i) { return mData04[i]; }
 };
 
 void func_001FF2D0(char *arg0)
 {
-    UnkVec1FF2D0 *v1 = (UnkVec1FF2D0 *)(arg0 + 0xC);
-    for (int i = 0; i < v1->mCount02; i++)
+    for (int i = 0; i < ((UnkVec1FF2D0 *)(arg0 + 0xC))->len(); i++)
     {
-        char *elem = (char *)v1->mData04[i];
+        char *elem = (char *)((UnkVec1FF2D0 *)(arg0 + 0xC))->at(i);
         char *vt = *(char **)elem;
         typedef void (*Fn)(void *);
         ((Fn)*(void **)(vt + 0xC))(elem + *(short *)(vt + 8));

@@ -590,6 +590,9 @@ struct UnkVec1DCC40
     u16 mCap00;
     u16 mCount02;
     UnkVirt1DCC40 **mData04;
+
+    int len() { return (u16)mCount02; }
+    UnkVirt1DCC40 * at(int i) { return mData04[i]; }
 };
 
 struct UnkObj1DCC40
@@ -598,21 +601,16 @@ struct UnkObj1DCC40
     UnkVec1DCC40 mVecD4; // 0xD4
 };
 
-#ifdef NON_MATCHING
-// 0x001DCC40: still differs from the game.
 void func_001DCC40(UnkObj1DCC40 *arg0, int arg1)
 {
-    UnkVec1DCC40 *v = &arg0->mVecD4;
-    for (int i = v->mCount02 - 1; i >= 0; i--)
+    for (int i = arg0->mVecD4.len() - 1; i >= 0; i--)
     {
-        UnkVirt1DCC40 *e = v->mData04[i];
-        if (e->mFlags00 & 1)
-        {
-            e->Slot1(arg1);
-        }
+        UnkVirt1DCC40 *e = arg0->mVecD4.at(i);
+        if (!(e->mFlags00 & 1))
+            continue;
+        e->Slot1(arg1);
     }
 }
-#endif
 
 struct Vec1DFC08
 {
@@ -806,35 +804,33 @@ struct UnkVec1DCCD0
     u16 mCap;
     u16 mCount;
     UnkItem1DCCD0 **mData;
+
+    int len() { return mCount; }
+    UnkItem1DCCD0 * at(int i) { return mData[i]; }
 };
 struct UnkObj1DCCD0
 {
     char pad00[0xD4];
     UnkVec1DCCD0 mVecD4;
 };
-#ifdef NON_MATCHING
-// 0x001DCCD0 & 0x001DCD58: 7 of 33 diffs (v = arg0 + 0xD4 in $a0 before bltz, copied to $s1 after).
 void func_001DCCD0(UnkObj1DCCD0 *arg0, int arg1)
 {
-    UnkVec1DCCD0 *v = &arg0->mVecD4;
-    for (int i = v->mCount - 1; i >= 0; i--)
+    for (int i = arg0->mVecD4.len() - 1; i >= 0; i--)
     {
-        UnkItem1DCCD0 *item = v->mData[i];
+        UnkItem1DCCD0 *item = arg0->mVecD4.at(i);
         if (item->mFlags00 & 4)
             item->Virt2(arg1);
     }
 }
 void func_001DCD58(UnkObj1DCCD0 *arg0, int arg1)
 {
-    UnkVec1DCCD0 *v = &arg0->mVecD4;
-    for (int i = v->mCount - 1; i >= 0; i--)
+    for (int i = arg0->mVecD4.len() - 1; i >= 0; i--)
     {
-        UnkItem1DCCD0 *item = v->mData[i];
+        UnkItem1DCCD0 *item = arg0->mVecD4.at(i);
         if (item->mFlags00 & 4)
             item->Virt3(arg1);
     }
 }
-#endif
 
 extern "C" void *func_00217C00(void *, int, int);
 extern "C" void *func_00222320(void *, int, int);
@@ -960,31 +956,28 @@ struct UnkVec1DCAD8_2
     u16 mMemSize00;
     u16 mCount02;
     UnkListener1DCAD8_2 **mElems04;
+
+    int len() { return (u16)mCount02; }
+    UnkListener1DCAD8_2 * at(int i) { return mElems04[i]; }
 };
 
-#ifdef NON_MATCHING
-// 0x001DCAD8, 0x001DCBC8, 0x001DCE58: 7 of 30 words differ (prologue addiu $a0 before sq $s2)
 void func_001DCAD8(char *arg0, int arg1)
 {
-    UnkVec1DCAD8_2 *v = (UnkVec1DCAD8_2 *)(arg0 + 0x130);
-    for (int i = v->mCount02 - 1; i >= 0; i--)
-        v->mElems04[i]->Slot1(arg1);
+    for (int i = ((UnkVec1DCAD8_2 *)(arg0 + 0x130))->len() - 1; i >= 0; i--)
+        ((UnkVec1DCAD8_2 *)(arg0 + 0x130))->at(i)->Slot1(arg1);
 }
 
 void func_001DCBC8(char *arg0, int arg1)
 {
-    UnkVec1DCAD8_2 *v = (UnkVec1DCAD8_2 *)(arg0 + 0x130);
-    for (int i = v->mCount02 - 1; i >= 0; i--)
-        v->mElems04[i]->Slot3(arg1);
+    for (int i = ((UnkVec1DCAD8_2 *)(arg0 + 0x130))->len() - 1; i >= 0; i--)
+        ((UnkVec1DCAD8_2 *)(arg0 + 0x130))->at(i)->Slot3(arg1);
 }
 
 void func_001DCE58(char *arg0, int arg1)
 {
-    UnkVec1DCAD8_2 *v = (UnkVec1DCAD8_2 *)(arg0 + 0xEC);
-    for (int i = v->mCount02 - 1; i >= 0; i--)
-        v->mElems04[i]->Slot1(arg1);
+    for (int i = ((UnkVec1DCAD8_2 *)(arg0 + 0xEC))->len() - 1; i >= 0; i--)
+        ((UnkVec1DCAD8_2 *)(arg0 + 0xEC))->at(i)->Slot1(arg1);
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x001DCDE0: 6 of 29 words differ (prologue $s1/$v1 scheduling).

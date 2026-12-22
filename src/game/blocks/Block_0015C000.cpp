@@ -501,7 +501,7 @@ extern "C" int Action1B8980__9AnimModel(int); // 0x0011A510
 extern "C" int GetField98__12UnkObj12F188(int); // 0x0012F188
 extern "C" void SetField54__9AnimModelf(int, f32); // 0x0011A310
 extern "C" void SetField7C_1__9AnimModel(int); // 0x0011A1F0
-extern "C" void func_0011A3E0__FPvi(int, int); // 0x0011A3E0
+extern "C" void QueueAnimById11A3E0__FPvi(int, int); // 0x0011A3E0
 extern "C" void func_0011A590__FPv(int); // 0x0011A590
 extern "C" void func_0015A8D8(void *); // 0x0015A8D8
 extern "C" void func_001617F8(int, f32); // 0x001617F8
@@ -517,8 +517,8 @@ void func_0015D188(char *arg0)
         *(int *)(arg0 + 0x20) |= 0x100;
         SetField54__9AnimModelf(*(int *)(arg0 + 0x15C), 1.0f);
         func_0011A590__FPv(*(int *)(arg0 + 0x15C));
-        func_0011A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x19007);
-        func_0011A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10001);
+        QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x19007);
+        QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10001);
         int a1 = *(int *)(arg0 + 0x134);
         *(s8 *)(arg0 + 0x13D) = 7;
         if (a1 & 0x7000)
@@ -651,7 +651,7 @@ void func_0015CA30(char *arg0)
         {
             Action1B88F0__9AnimModel(*(int *)(arg0 + 0x15C));
             Action1B8908__9AnimModel(*(int *)(arg0 + 0x15C));
-            func_0011A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10001);
+            QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10001);
             *(u8 *)(arg0 + 0x13D) = 1;
         }
         int flags = *(int *)(arg0 + 0x134);

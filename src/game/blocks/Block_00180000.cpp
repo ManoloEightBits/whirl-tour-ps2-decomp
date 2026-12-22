@@ -1561,7 +1561,7 @@ void *func_00182258(int arg0, int arg1)
     return p;
 }
 
-void func_0011A3E0(void *, int);     // 0x0011A3E0
+void QueueAnimById11A3E0(void *, int);     // 0x0011A3E0
 f32 func_00174448(void *, void *);   // 0x00174448
 void func_00184858(void *, void *, void *); // 0x00184858
 extern "C" f32 fmodf(f32, f32); // 0x002475A8
@@ -1717,7 +1717,7 @@ void func_00180060(int arg0, char *arg1)
     sp0.y = -1.0f;
     sp0.z = 0.0f;
     *(f32 *)(arg1 + 0x98) = func_00174448(arg1, &sp0);
-    func_0011A3E0(*(void **)(arg1 + 0x1A0), 0x67);
+    QueueAnimById11A3E0(*(void **)(arg1 + 0x1A0), 0x67);
     *(int *)(arg1 + 0x18) &= ~0x800;
     char *a0 = *(char **)(arg1 + 0x1CC);
     *(int *)(a0 + 4) &= ~7;

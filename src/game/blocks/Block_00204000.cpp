@@ -1,6 +1,7 @@
 #include "common/types.h"
 
 #include "game/IVP_Common.h"
+#include "../PtrVec.h"
 
 struct Vec4_2076D0
 {
@@ -150,8 +151,11 @@ char *func_00204550(char *arg0, const char *arg1, char *arg2, f32 arg3, f32 arg4
 }
 #endif
 
-#ifdef NON_MATCHING
-// 4/54 diffs (bltzl vs bltz and $v1/$s2 move at +0x078..+0x088)
+struct UnkListener204670
+{
+    virtual void Notify(void *);
+};
+
 void func_00204670(char *arg0)
 {
     if (*(int *)(arg0 + 0x18) != data_0027B888)
@@ -166,20 +170,14 @@ void func_00204670(char *arg0)
             val = hi;
         if (val != *(f32 *)(arg0 + 0x1C))
         {
-            do { *(f32 *)(arg0 + 0x1C) = val; } while (0);
-            char *v = arg0 + 0xC;
-            for (int i = *(u16 *)(v + 2) - 1; i >= 0; i--)
+            *(f32 *)(arg0 + 0x1C) = val;
+            for (int i = ((UnkPtrVec *)(arg0 + 0xC))->Count() - 1; i >= 0; i--)
             {
-                char **listener = (*(char ****)(v + 4))[i];
-                char *vt = *listener;
-                int delta = *(short *)(vt + 8);
-                void (*fn)(char *, char *) = *(void (**)(char *, char *))(vt + 0xC);
-                fn((char *)listener + delta, arg0);
+                ((UnkListener204670 *)((UnkPtrVec *)(arg0 + 0xC))->At(i))->Notify(arg0);
             }
         }
     }
 }
-#endif
 
 void GrowVec204AE8(UnkVec204AE8 *arg0)
 {

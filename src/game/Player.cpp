@@ -16,7 +16,7 @@ int func_00175970(Scooter *s, int id, f32 value);    // 0x00175970
 void func_0011EE30(void *obj, void *p);              // 0x0011EE30
 void func_0017E2A0(Scooter *s, f32 val);             // 0x0017E2A0
 void func_00172060(Scooter *s);                      // 0x00172060
-void func_0017F288(Scooter *s, void *a, void *b);    // 0x0017F288
+void DrawListAddScooter17F288(Scooter *s, void *a, void *b);    // 0x0017F288
 void AddComboHealth17F728(Scooter *s);                      // 0x0017F728
 void Release198F38(void *);                          // 0x00198F38
 void DestroyScooter171DE0(Scooter *);                       // 0x00171DE0
@@ -279,7 +279,7 @@ void Player::Action172060()
 
 void Player::Action17ED58_100FA()
 {
-    mScooter->func_0017ED58(0x100FA);
+    mScooter->QueueAnimById17ED58(0x100FA);
 }
 
 int Player::Action17E4B8()
@@ -406,7 +406,7 @@ void *Player::GetField28()
 
 void Player::Action17F288(void *a, void *b)
 {
-    func_0017F288(mScooter, a, b);
+    DrawListAddScooter17F288(mScooter, a, b);
 }
 
 void Player::Destroy123258()

@@ -197,8 +197,8 @@ public:
     int HasAdrenaline();                     // 0x0017ECA0
     f32 AddAdrenaline(f32 amount);           // 0x0017ECC8: capped at GetSickMeterMax1255C8(), returns the excess
     f32 ConsumeAdrenaline(f32 amount);       // 0x0017ED28
-    void func_0017ED58(int arg);              // 0x0017ED58
-    void func_0017ED78(const int *list);  // 0x0017ED78
+    void QueueAnimById17ED58(int arg);              // 0x0017ED58
+    void QueueAnimsById17ED78(const int *list);  // 0x0017ED78
     void func_0017EDD0();                     // 0x0017EDD0
     void func_0017EDF0(int flag);             // 0x0017EDF0
     void func_0017EE28(int flag);             // 0x0017EE28

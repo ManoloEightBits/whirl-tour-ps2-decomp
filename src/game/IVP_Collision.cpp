@@ -97,6 +97,26 @@ IVP_Collision_Delegator::~IVP_Collision_Delegator()
 IVP_Collision_Delegator_Root::~IVP_Collision_Delegator_Root()
 {
 }
+#endif
+
+struct UnkElem211800
+{
+    int mField00;
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void Slot3(int) = 0;
+};
+
+struct UnkVec211800
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkElem211800 **mArr04;
+
+    int len() { return mCount02; }
+    UnkElem211800 *at(int i) { return mArr04[i]; }
+};
 
 struct UnkObj211800
 {
@@ -104,32 +124,9 @@ struct UnkObj211800
     void *mSub94; // 0x94
 };
 
-// 25/31 diffs: vector ptr + virtual call register allocation
 void func_00211800(int arg0, UnkObj211800 *arg1)
 {
-    struct Elem {
-        int m0;
-        virtual void Slot1() = 0;
-        virtual void Slot2() = 0;
-        virtual void Slot3() = 0;
-        virtual void Slot4() = 0;
-        virtual void Slot5(int, Elem *) = 0;
-    };
-    struct Vec {
-        u16 mCap00;
-        u16 mCount02;
-        Elem **mArr04;
-    };
-    int i = ((Vec *)((char *)arg1->mSub94 + 0x28))->mCount02 - 1;
-    if (i >= 0)
-    {
-        Vec *v = (Vec *)((char *)arg1->mSub94 + 0x28);
-        do
-        {
-            Elem *e = v->mArr04[i];
-            e->Slot5(arg0, e);
-            i--;
-        } while (i >= 0);
-    }
+    char *sub = (char *)arg1->mSub94;
+    for (int i = ((UnkVec211800 *)(sub + 0x28))->len() - 1; i >= 0; i--)
+        ((UnkVec211800 *)(sub + 0x28))->at(i)->Slot3(arg0);
 }
-#endif

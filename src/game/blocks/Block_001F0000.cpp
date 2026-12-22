@@ -158,6 +158,9 @@ struct UnkIVPVec
     u16 mCount;
     void **mElems;
     u32 mPad08;
+
+    int len() { return (u16)mCount; }
+    void * at(int i) { return mElems[i]; }
 };
 
 struct UnkIVPVec4
@@ -204,12 +207,11 @@ struct UnkIVPCore
 extern "C" void func_001F1E40(IVP_Real_Object_Fields *obj, int arg1)
 {
     UnkIVPCore *core = (UnkIVPCore *)obj->mCore9C;
-    UnkIVPVec *objs = &core->mObjects5C;
     if (((int)(core->mFlags00 >> 2) & 3) != arg1)
     {
-        for (int i = objs->mCount - 1; i >= 0; i--)
+        for (int i = core->mObjects5C.len() - 1; i >= 0; i--)
         {
-            func_001F2768(objs->mElems[i], 0);
+            func_001F2768(core->mObjects5C.at(i), 0);
         }
         if (((int)(core->mFlags00 >> 2) & 3) != 0)
         {

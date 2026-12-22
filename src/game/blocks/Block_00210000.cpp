@@ -700,6 +700,9 @@ struct Vec2106D8
     u16 mCap;
     u16 mCount;
     int *mData;
+
+    int len() { return (u16)mCount; }
+    int at(int i) { return mData[i]; }
 };
 
 struct UnkNode2106D8
@@ -852,10 +855,9 @@ void GrowPtrVec20D0B0(Vec2106D8 *);
 // 0x00210F28: still differs from the game.
 void func_00210F28(UnkArg210F28_0 *arg0, UnkSphere210F28 *arg1, UnkTree210F28 *arg2)
 {
-    Vec2106D8 *elems = &arg2->mElems20;
-    for (int i = elems->mCount - 1; i >= 0; i--)
+    for (int i = arg2->mElems20.len() - 1; i >= 0; i--)
     {
-        UnkSphere210F28 *s = (UnkSphere210F28 *)elems->mData[i];
+        UnkSphere210F28 *s = (UnkSphere210F28 *)arg2->mElems20.at(i);
         f32 dx = s->mPos10.x - arg1->mPos10.x;
         f32 dy = s->mPos10.y - arg1->mPos10.y;
         f32 dz = s->mPos10.z - arg1->mPos10.z;
@@ -863,15 +865,14 @@ void func_00210F28(UnkArg210F28_0 *arg0, UnkSphere210F28 *arg1, UnkTree210F28 *a
         if (!(r * r < dx * dx + dy * dy + dz * dz))
         {
             Vec2106D8 *dst = arg0->mVec16C;
-            if (dst->mCount >= dst->mCap)
+            if ((arg0->mVec16C)->len() >= dst->mCap)
                 GrowPtrVec20D0B0(dst);
             dst->mData[dst->mCount++] = (int)s;
         }
     }
-    Vec2106D8 *ch = &arg2->mChildren18;
-    for (int i = ch->mCount - 1; i >= 0; i--)
+    for (int i = arg2->mChildren18.len() - 1; i >= 0; i--)
     {
-        func_00210F28(arg0, arg1, (UnkTree210F28 *)ch->mData[i]);
+        func_00210F28(arg0, arg1, (UnkTree210F28 *)arg2->mChildren18.at(i));
     }
 }
 #endif
@@ -944,48 +945,6 @@ UnkNode2106D8 *func_00211098(UnkArg2106D8_0 *arg0, UnkNode2106D8 *arg1)
         func_0020F308(arg1, 3);
     return p;
 }
-
-struct UnkBase211800
-{
-    int pad00;
-};
-struct UnkItem211800 : UnkBase211800
-{
-    virtual void Virt0();
-    virtual void Virt1();
-    virtual void Virt2();
-    virtual void Virt3(int);
-};
-struct UnkVec211800
-{
-    u16 mCap;
-    u16 mCount;
-    UnkItem211800 **mData;
-};
-struct UnkSub211800
-{
-    char pad00[0x28];
-    UnkVec211800 mVec28;
-};
-struct UnkObj211800
-{
-    char pad00[0x94];
-    UnkSub211800 *mSub94;
-};
-static inline void Call211800(UnkVec211800 *v, int arg0)
-{
-    for (int i = v->mCount - 1; i >= 0; i--)
-    {
-        v->mData[i]->Virt3(arg0);
-    }
-}
-#ifdef NON_MATCHING
-// 0x00211800: v ($s1) is copied from $v1 after bltz in game; body matches.
-void func_00211800(int arg0, UnkObj211800 *arg1)
-{
-    Call211800(&arg1->mSub94->mVec28, arg0);
-}
-#endif
 
 extern "C" void GrowVec204AE8__FP12UnkVec204AE8(void *);
 

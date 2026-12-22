@@ -547,3 +547,57 @@ void func_00118B50(char *arg0)
     func_00117B30(*(int *)(arg0 + 0x5C), *(int *)(arg0 + 0x58), &zero, &v);
 }
 #endif
+
+struct AnimEntry11A3E0
+{
+    f32 mSpeed00;
+    int mAnim04;
+
+    int GetAnim() { return mAnim04; }
+    f32 GetSpeed() { return mSpeed00; }
+};
+
+struct AnimSet11A3E0
+{
+    int mField00;
+    AnimEntry11A3E0 mEntries04[1];
+
+    AnimEntry11A3E0 *GetEntry(int i) { return &mEntries04[i]; }
+};
+
+struct AnimOwner11A3E0
+{
+    char pad00[0x7C];
+    AnimSet11A3E0 *mSet7C;
+};
+
+struct UnkObj11A3E0
+{
+    AnimOwner11A3E0 *mOwner00;
+    char pad04[0x4C];
+    void *mPlayer50;
+};
+
+void QueueAnim1B8840(void *, int, int, int, f32, f32, f32); // 0x001B8840
+
+// Asks for an animation of the object's table. arg1 packs its number (from 1) in the low 12 bits, a value from 0 to 7 in the next
+// three, and two flags. 19 of 35 instructions differ, almost all in their order: the game works out the value from 0 to 7 before it
+// loads the table, and reads the two fields of the entry through a pointer and a copy of it. Tried: about 650 forms (the entry by
+// index, pointer or inline member, locals in every order, `do { } while (0)`, the value as int or float) and cpp_permute.
+#ifdef NON_MATCHING
+void QueueAnimById11A3E0(void *arg0, int arg1)
+{
+    UnkObj11A3E0 *obj = (UnkObj11A3E0 *)arg0;
+    int id = arg1 & 0xFFF;
+    if (id != 0)
+    {
+        f32 limit = 99999.0f;
+        if (arg1 & 0x10000)
+            limit = 3.0f;
+        f32 kind = (f32)(int)(((u32)arg1 >> 12) & 7);
+        int flag = (arg1 & 0x8000) ? 0x100 : 0;
+        AnimEntry11A3E0 *e = obj->mOwner00->mSet7C->GetEntry(id - 1);
+        QueueAnim1B8840(obj->mPlayer50, e->GetAnim(), flag, id, kind, e->GetSpeed(), limit);
+    }
+}
+#endif

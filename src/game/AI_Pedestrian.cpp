@@ -300,7 +300,7 @@ void AI_Pedestrian::VirtSlot10()
     core->field_0x90.z = 0;
 }
 
-extern "C" void func_00150FD0(int, void *, void *, Vec3f *);
+extern "C" void AddToDrawList150FD0(int, void *, void *, Vec3f *);
 extern "C" void func_00158970__FPvP5Vec3fT0(void *, Vec3f *, void *);
 extern "C" int func_001B5A68__FPvT0(void *, void *);
 extern "C" void Action105F18__FP12UnkObj105F18();
@@ -320,7 +320,7 @@ void AI_Pedestrian::VirtSlot4()
             {
                 if (v < 3)
                 {
-                    func_00150FD0(8, (void *)Action105F18__FP12UnkObj105F18, this, GetPosition());
+                    AddToDrawList150FD0(8, (void *)Action105F18__FP12UnkObj105F18, this, GetPosition());
                 }
             }
         }
@@ -354,7 +354,7 @@ void AI_Pedestrian::VirtSlot3()
 
 extern "C" int Action1B89A0__9AnimModel(void *);
 extern "C" void func_0011A590__FPv(void *);
-extern "C" void func_0011A3E0__FPvi(void *, int);
+extern "C" void QueueAnimById11A3E0__FPvi(void *, int);
 extern "C" int Action1B8980__9AnimModel(void *);
 extern "C" void Action1B88F0__9AnimModel(void *);
 extern "C" void Action1B8908__9AnimModel(void *);
@@ -367,7 +367,7 @@ void AI_Pedestrian::func_00104CC8(f32 dt)
     if (Action1B89A0__9AnimModel((void *)mField13C) != 7)
     {
         func_0011A590__FPv((void *)mField13C);
-        func_0011A3E0__FPvi((void *)mField13C, 0x9007);
+        QueueAnimById11A3E0__FPvi((void *)mField13C, 0x9007);
     }
     else if (Action1B8980__9AnimModel((void *)mField13C) != 0)
     {
@@ -397,7 +397,7 @@ void AI_Pedestrian::func_00105DF0(f32 dt)
     if (Action1B89A0__9AnimModel((void *)mField13C) != 1)
     {
         func_0011A590__FPv((void *)mField13C);
-        func_0011A3E0__FPvi((void *)mField13C, 0x9001);
+        QueueAnimById11A3E0__FPvi((void *)mField13C, 0x9001);
         func_00106178__FPc(this);
     }
     else if (Action1B8980__9AnimModel((void *)mField13C) != 0)

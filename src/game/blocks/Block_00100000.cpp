@@ -663,7 +663,7 @@ extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
 extern "C" void SceneNodeSetName197468__Fii(void *, const char *);
 extern "C" void func_001032C0();
 
-extern "C" void func_00150FD0__FiPvN21(int, void *, void *, void *);
+extern "C" void AddToDrawList150FD0__FiPvN21(int, void *, void *, void *);
 
 void func_00101810(char *arg0)
 {
@@ -678,11 +678,11 @@ void func_00101810(char *arg0)
     } while (0);
     if (*(int *)(arg0 + 0x18) & 0x100)
     {
-        func_00150FD0__FiPvN21(1, (void *)Action1017A8, arg0, &sp20);
+        AddToDrawList150FD0__FiPvN21(1, (void *)Action1017A8, arg0, &sp20);
     }
     else
     {
-        func_00150FD0__FiPvN21(8, (void *)Action101250, arg0, &sp20);
+        AddToDrawList150FD0__FiPvN21(8, (void *)Action101250, arg0, &sp20);
     }
 }
 

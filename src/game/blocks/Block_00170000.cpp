@@ -59,7 +59,7 @@ struct UnkObj170A78
     UnkObj170958 *mField90; // 0x90
 };
 
-extern "C" void func_00150FD0(int, void *, void *, void *); // 0x00150FD0
+extern "C" void AddToDrawList150FD0(int, void *, void *, void *); // 0x00150FD0
 extern "C" void func_001713B0();                           // 0x001713B0
 extern void *data_00262CB8;
 
@@ -84,7 +84,7 @@ void func_0018BFA0(int arg0, int arg1, UnkObj18BFA0 *arg2);
 
 void *__builtin_new(unsigned int);
 
-void func_0011A3E0(void *, int); // 0x0011A3E0
+void QueueAnimById11A3E0(void *, int); // 0x0011A3E0
 void func_00185918(void *);
 
 struct Obj17FF40A
@@ -246,7 +246,7 @@ void func_00171390(int arg0, int arg1, int arg2, UnkObj18BFA0 *arg3)
 void func_001713C0()
 {
     int sp0;
-    func_00150FD0(8, (void *)func_001713B0, data_00262CB8, &sp0);
+    AddToDrawList150FD0(8, (void *)func_001713B0, data_00262CB8, &sp0);
 }
 
 void func_0017FD70(int arg0, Obj17FD70 *arg1)
@@ -260,7 +260,7 @@ void func_0017FD70(int arg0, Obj17FD70 *arg1)
 void func_0017FF40(Obj17FF40A *arg0, Obj17FF40B *arg1)
 {
     do { arg0->mField04 = arg0->mField04 & 0x7FFFFFFF; } while (0);
-    func_0011A3E0(arg1->mField1A0, arg1->mField550->mField08);
+    QueueAnimById11A3E0(arg1->mField1A0, arg1->mField550->mField08);
     func_00185918(arg1->mField500);
 }
 
@@ -653,7 +653,7 @@ void func_00173E60(void *arg0Void, void *arg1Void)
         int *p = func_00125AE8__Fi(*(int *)(arg0 + 0x210));
         while (*p != 0)
         {
-            func_0011A3E0(*(void **)(arg0 + 0x1A0), *p);
+            QueueAnimById11A3E0(*(void **)(arg0 + 0x1A0), *p);
             p++;
         }
         void *f500 = *(void **)(arg0 + 0x500);

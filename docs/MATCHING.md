@@ -812,8 +812,22 @@ False positives: a register read before it is written inside the callee, such as
   (`0x001EECA8`, `0x00209E08`).
 - Vectors that only a test uses are locals of its inline function, not of the caller: the game then computes their addresses late, at the
   `VuCross`, instead of before the loop (`0x001D3590`). A vector whose stack slot two such helpers share is passed in by the caller.
-- `lhu` of a count through one register and the list through a copy of it (`addiu $v1, $s1, 0xC0` ... `daddu $s2, $v1, $zero`) is a member
-  list used through small methods, `((List *)(arg0 + 0xC0))->len()` and `->at(i)`, without a local pointer (`0x0021B728`, `0x001D3590`).
+- **Lists read through inline methods.** `lhu` of a count through one register and the elements through a copy of it (`addiu $v1, $s1, 0xC0`,
+  `lhu $v0, 2($v1)` ... `daddu $s2, $v1, $zero`) is a member list used through small methods, `((List *)(arg0 + 0xC0))->len()` and
+  `->at(i)`, each time from the owner and without a local pointer to the list. First seen in `0x0021B728` and `0x001D3590`, it is systematic in the
+  physics: 34 parked functions matched with it or with the forms below. `try_lists.py` makes the rewrite. What goes with it:
+  - The owner may be one local `char *sub` while the list is still reached as `((List *)(sub + 0x28))->len()` (`0x00211800`, `0x001E2668`).
+  - The code that frees the buffer is an inline `release(void **inlineBuf)` of the list, called once per destructor level, so it can appear twice
+    in a row (`0x001F84D8`, `0x001F7BB0`). An append is an inline `add(x)` of the list (`0x001F7B18`).
+  - Call the elements through a class with the right number of virtual functions, not through the vtable by hand: `lh 0x8` is the first one, `0x10`,
+    `0x18` and `0x20` the next three. The element left in `$a2` is a temporary, not an argument (`0x00204670`, `0x001D68C8`).
+  - Methods of a struct declared inside a function get their own symbols and `verify.py` rejects them: declare the struct at file level.
+- A 2-bit field tested as `dsll`, `dsra32`, `andi 3` is `(int)(x >> k) & 3` on the `u64`, not a bit-field member (`0x001F7B18`, `0x001F6BE0`).
+- `if (!(flags & 1)) continue;` gives `xori` + `bnel` (`0x001DCC40`).
+- The same lookup, with its temporary key, done before a loop and inside it: one inline function gave 73 to 75 of 79 instructions, and the body written
+  out twice in its own block matched, two fields set through `tmp.mSub04` and the third through a pointer to it (`0x001F5378`, `0x001F55F8`,
+  `0x001F5738`).
+- Only the frame is 0x10 larger and every stack offset moves with it: an unused `int unused[2];` (`0x001F6BE0`).
 - An address that goes into an output argument is computed before the operation that comes first: declare the pointer before it
   (`VuVec *at0 = &mAt[0];` above the `VuDotRowsAdd`, `0x00212C00`). There, reading the arguments instead of the members just written
   from them also freed the right registers.

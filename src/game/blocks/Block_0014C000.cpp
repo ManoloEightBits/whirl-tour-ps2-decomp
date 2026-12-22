@@ -406,12 +406,12 @@ void func_0014FA38(UnkObj14FA38 *arg0, int arg1, int arg2)
         ArrayPushBack1BB250(arg0->mFieldBC, &sp0);
 }
 
-extern "C" void func_00150FD0(int, void *, void *, void *); // 0x00150FD0
+extern "C" void AddToDrawList150FD0(int, void *, void *, void *); // 0x00150FD0
 extern "C" void Draw14CCB0__7ActBody();                // 0x0014CCB0
 
-void func_0014CCF0(ActBody *arg0)
+void DrawListAddActBody14CCF0(ActBody *arg0)
 {
-    func_00150FD0((*(int *)arg0->mModel78 >> 0xF) & 1, (void *)Draw14CCB0__7ActBody, arg0, &arg0->mMatrix20[12]);
+    AddToDrawList150FD0((*(int *)arg0->mModel78 >> 0xF) & 1, (void *)Draw14CCB0__7ActBody, arg0, &arg0->mMatrix20[12]);
 }
 
 void PhysicsRelease1F3A70(void *); // 0x001F3A70

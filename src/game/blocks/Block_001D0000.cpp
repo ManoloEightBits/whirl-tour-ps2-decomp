@@ -354,7 +354,6 @@ struct UnkChild1D12D0
     virtual void D1();
     virtual void D2();
     virtual void D3();
-    virtual void D4();
     virtual void Notify(int);
 };
 
@@ -362,39 +361,47 @@ struct UnkBase1D12D0
 {
     virtual void D0();
     virtual void D1();
-    virtual void D2();
     virtual void UpdateCount(int);
 };
 
-#ifdef NON_MATCHING
+struct UnkVec1D12D0
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    int len() { return mCount02; }
+    void *at(int i) { return mData04[i]; }
+};
+
 void func_001D12D0(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
-    u16 s3 = *(u16 *)(arg0 + 0x96);
-    for (int i = (int)s3 - 1; i >= 0; i--)
+    u16 count = ((UnkVec1D12D0 *)(arg0 + 0x94))->len();
+    for (int i = count - 1; i >= 0; i--)
     {
-        UnkChild1D12D0 *a2 = (*(UnkChild1D12D0 ***)(arg0 + 0x98))[i];
+        UnkChild1D12D0 *a2 = (UnkChild1D12D0 *)((UnkVec1D12D0 *)(arg0 + 0x94))->at(i);
         if (a2 != 0)
             a2->Notify(3);
     }
-    ((UnkBase1D12D0 *)(arg0 + 0x80))->UpdateCount(-(int)s3);
-    void *a0 = *(void **)(arg0 + 0x98);
-    if (a0 != (void *)(arg0 + 0x9C))
+    ((UnkBase1D12D0 *)(arg0 + 0x80))->UpdateCount(-(int)count);
+    UnkVec1D12D0 *v = ((UnkVec1D12D0 *)(arg0 + 0x94));
+    void *data = v->mData04;
+    if (data != (void *)(arg0 + 0x9C))
     {
-        if (a0 != 0)
+        if (data != 0)
         {
-            ActionFree20A0E8(a0);
-            *(void **)(arg0 + 0x98) = 0;
+            ActionFree20A0E8(data);
+            v->mData04 = 0;
         }
-        *(u16 *)(arg0 + 0x94) = 0;
+        ((UnkVec1D12D0 *)(arg0 + 0x94))->mCap00 = 0;
     }
-    *(u16 *)(arg0 + 0x96) = 0;
+    v->mCount02 = 0;
     void *s0_2 = *(void **)(*(char **)(*(char **)(arg0 + 0x28) + 0x14) + 0x10);
     func_001CB310__FPvP12UnkObj1CB310(s0_2, arg0);
     func_001C8020(s0_2, arg0);
     *(u64 *)(arg0 + 0x10) &= ~((u64)0x3000 << 32);
 }
-#endif
 
 extern "C" void func_001D2F48(void *, void *);
 
@@ -559,6 +566,9 @@ struct UnkVec1D15E0
     u16 mCap00;
     u16 mCount02;
     void **mData04;
+
+    int len() { return mCount02; }
+    void *at(int i) { return mData04[i]; }
 };
 
 struct UnkObj1D15E0
@@ -569,23 +579,15 @@ struct UnkObj1D15E0
     UnkVec1D15E0 mVec94;
 };
 
-#ifdef NON_MATCHING
-// 0x001D15E0: 9/53 diffs — vptr/mVec94 address load order in prologue ($v0 -> $s2).
 void func_001D15E0(char *arg0Void)
 {
     UnkObj1D15E0 *arg0 = (UnkObj1D15E0 *)arg0Void;
-    u16 count = arg0->mVec94.mCount02;
-    int i = count - 1;
-    if (i >= 0)
+    u16 count = arg0->mVec94.len();
+    for (int i = count - 1; i >= 0; i--)
     {
-        UnkVec1D15E0 *v = &arg0->mVec94;
-        do
-        {
-            UnkSub1D15E0 *elem = (UnkSub1D15E0 *)v->mData04[i];
-            if (elem != NULL)
-                elem->Slot4(3);
-            i--;
-        } while (i >= 0);
+        UnkSub1D15E0 *elem = (UnkSub1D15E0 *)arg0->mVec94.at(i);
+        if (elem != NULL)
+            elem->Slot4(3);
     }
     UnkSubA1D15E0 *sub = &arg0->mSub80;
     sub->Slot2(-(int)count);
@@ -602,7 +604,6 @@ void func_001D15E0(char *arg0Void)
     }
     v2->mCount02 = 0;
 }
-#endif
 
 int func_001D3EC0(f32 *arg0, f32 *arg1, f32 fparg0)
 {

@@ -33,6 +33,9 @@ struct IntVec
     u16 mCount; // 0x02
     int *mData; // 0x04
 
+    int Count() { return mCount; }
+    int At(int i) { return mData[i]; }
+
     void Grow20D0B0(); // 0x0020D0B0
 };
 

@@ -490,6 +490,9 @@ struct UnkVec1E1B98
     u16 mCap00;
     u16 mCount02;
     UnkCore1E1B98 **mData04;
+
+    int len() { return mCount02; }
+    UnkCore1E1B98 * at(int i) { return mData04[i]; }
 };
 
 struct UnkObj1E1B98
@@ -500,31 +503,20 @@ struct UnkObj1E1B98
     UnkVec1E1B98 mVec34; // 0x34
 };
 
-#ifdef NON_MATCHING
-// 0x001E1B98: 7/39: the game takes &mVec34 into a register first and reads the count through it; ours reads
-// 0x36($s2) and takes the address after the test. The second argument goes on to func_001DF0C8 (callee_sigs.py).
-// Tried: the pointer first, for and do-while loops, a reference-like comma init.
 void func_001E1B98(UnkObj1E1B98 *arg0, void *arg1)
 {
     func_001DF0C8(arg0, arg1);
-    int i = arg0->mVec34.mCount02 - 1;
-    if (i >= 0)
+    for (int i = arg0->mVec34.len() - 1; i >= 0; i--)
     {
-        UnkVec1E1B98 *v = &arg0->mVec34;
-        do
+        UnkCore1E1B98 *c = arg0->mVec34.at(i);
+        c->mField20--;
+        if (c->mField20 == 0)
         {
-            UnkCore1E1B98 *c = v->mData04[i];
-            c->mField20--;
-            if (c->mField20 == 0)
-            {
-                func_001DF588(c, arg0->mField04->mFieldA0);
-                c->mField20 = 5;
-            }
-            i--;
-        } while (i >= 0);
+            func_001DF588(c, arg0->mField04->mFieldA0);
+            c->mField20 = 5;
+        }
     }
 }
-#endif
 
 struct UnkObj1E2208
 {
@@ -804,11 +796,18 @@ struct UnkArg1E2668
     u32 *mPtr0C;
 };
 
-#ifdef NON_MATCHING
-// 0x001E2668: 37 of 60 words differ
+struct UnkVec1E2668
+{
+    u16 pad00;
+    u16 mCount02;
+    void **mArr04;
+
+    int len() { return mCount02; }
+    void *at(int i) { return mArr04[i]; }
+};
+
 void func_001E2668(UnkObj1E2668 *arg0, UnkArg1E2668 *arg1)
 {
-    struct Vec { u16 pad00; u16 mCount02; void **mArr04; };
     UnkSub1E2668 *sub = arg0->mSub04;
     if (sub->mField3E < 2)
     {
@@ -818,18 +817,17 @@ void func_001E2668(UnkObj1E2668 *arg0, UnkArg1E2668 *arg1)
     func_001F77D8(sub);
     if ((*arg1->mPtr0C >> 0xC) & 3)
     {
-        Vec *v = (Vec *)((char *)arg0->mSub04 + 0x34);
-        for (int i = v->mCount02 - 1; i >= 0; i--)
-            do { ((UnkSub1E2668 *)v->mArr04[i])->mField2C = 0; } while (0);
+        char *s = (char *)arg0->mSub04;
+        for (int i = ((UnkVec1E2668 *)(s + 0x34))->len() - 1; i >= 0; i--)
+            ((UnkSub1E2668 *)((UnkVec1E2668 *)(s + 0x34))->at(i))->mField2C = 0;
     }
     if (!((*arg1->mPtr0C >> 0xA) & 3))
     {
-        Vec *v = (Vec *)((char *)arg0->mSub04 + 0x34);
-        for (int i = v->mCount02 - 1; i >= 0; i--)
-            func_001E20F8(v->mArr04[i]);
+        char *s = (char *)arg0->mSub04;
+        for (int i = ((UnkVec1E2668 *)(s + 0x34))->len() - 1; i >= 0; i--)
+            func_001E20F8(((UnkVec1E2668 *)(s + 0x34))->at(i));
     }
 }
-#endif
 
 extern "C" f32 sqrtf(f32);
 

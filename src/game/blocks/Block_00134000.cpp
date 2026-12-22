@@ -933,8 +933,8 @@ struct UnkObj135C50
 
 extern "C" void func_0012F120__FP13UnkList12F120(void *);
 void func_0012EB98();
-void func_00168E20();
-void func_00150FD0(int, void *, void *, void *);
+void DrawListAddQuadArray168E20();
+void AddToDrawList150FD0(int, void *, void *, void *);
 void func_0014FD78(int);
 void func_00150278(int);
 extern void func_0019AE90();
@@ -944,7 +944,7 @@ void func_00135C50(UnkObj135C50 *arg0)
     Vec3f sp0;
     func_0012F120__FP13UnkList12F120(arg0->mPtr14);
     func_0012EB98();
-    func_00168E20();
+    DrawListAddQuadArray168E20();
     UnkObj135C50_1C *s = arg0->mObj08->mObj1C;
     if (s != 0 && (s->mFlags28 & 1))
     {
@@ -954,7 +954,7 @@ void func_00135C50(UnkObj135C50 *arg0)
             sp0.x = 0.0f;
             sp0.y = 0.0f;
             sp0.z = 0.0f;
-            func_00150FD0(0x400, (void *)func_0019AE90, s2, &sp0);
+            AddToDrawList150FD0(0x400, (void *)func_0019AE90, s2, &sp0);
         }
     }
     func_0014FD78(arg0->mObj08->mField38);

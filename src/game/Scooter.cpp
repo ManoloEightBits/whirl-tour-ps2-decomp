@@ -19,7 +19,7 @@ int func_001850D0(void *obj, UnkTrickSeq *seq); // 0x001850D0: nonzero when obj 
 
 
 void PhysicsClear1F34B0(void *obj, int flag); // 0x001F34B0
-void func_0011A3E0(void *obj, int id);        // 0x0011A3E0
+void QueueAnimById11A3E0(void *obj, int id);        // 0x0011A3E0
 void func_0011A590(void *obj);                // 0x0011A590
 void func_001BC438(void *obj, f32 a, f32 b);  // 0x001BC438
 f32 GetSickMeterMax1255C8();                          // 0x001255C8: the adrenaline cap
@@ -36,7 +36,7 @@ struct UnkScooterTimer
     void Init(u32 mask, f32 dur);      // 0x0017E0E0
 };
 
-extern "C" void func_00150FD0(int, void *, void *, void *);
+extern "C" void AddToDrawList150FD0(int, void *, void *, void *);
 
 extern void func_00172D10();
 
@@ -443,7 +443,7 @@ void Scooter::TakeDamage(f32 amount)
 
 void Scooter::func_0017EB48()
 {
-    func_0017ED58(0x11093);
+    QueueAnimById17ED58(0x11093);
     func_001BC438(mField1A8, 0.1f, 1.0f);
 }
 
@@ -591,16 +591,16 @@ f32 Scooter::ConsumeAdrenaline(f32 amount)
 }
 #endif
 
-void Scooter::func_0017ED58(int arg)
+void Scooter::QueueAnimById17ED58(int arg)
 {
-    func_0011A3E0(mField1A0, arg);
+    QueueAnimById11A3E0(mField1A0, arg);
 }
 
-void Scooter::func_0017ED78(const int *list)
+void Scooter::QueueAnimsById17ED78(const int *list)
 {
     while (*list != 0)
     {
-        func_0011A3E0(mField1A0, *list);
+        QueueAnimById11A3E0(mField1A0, *list);
         list++;
     }
 }
@@ -612,12 +612,12 @@ void Scooter::func_0017EDD0()
 
 void Scooter::func_0017EDF0(int flag)
 {
-    func_0011A3E0(mField1A0, !flag ? 0x11128 : 0x10128);
+    QueueAnimById11A3E0(mField1A0, !flag ? 0x11128 : 0x10128);
 }
 
 void Scooter::func_0017EE28(int flag)
 {
-    func_0011A3E0(mField1A0, !flag ? 0x110AD : 0x100AD);
+    QueueAnimById11A3E0(mField1A0, !flag ? 0x110AD : 0x100AD);
 }
 
 void func_00194F90(UnkNode *); // 0x00194F90
@@ -687,16 +687,16 @@ void LoadTrickState17F328(Scooter *arg0, UnkTrickState *arg1)
     *(s8 *)(p + 0x4E8) = 0;
 }
 
-void func_0017F288(Scooter *arg0, void *arg1, void *arg2)
+void DrawListAddScooter17F288(Scooter *arg0, void *arg1, void *arg2)
 {
     void *pos = (char *)arg0 + 0x78;
-    func_00150FD0(8, (void *)func_00172D10, arg0, pos);
+    AddToDrawList150FD0(8, (void *)func_00172D10, arg0, pos);
     if (data_002659D4 == 0)
     {
-        func_00150FD0(0x100, (void *)DrawScooter17F050, arg0, pos);
+        AddToDrawList150FD0(0x100, (void *)DrawScooter17F050, arg0, pos);
     }
-    func_00150FD0(1, (void *)func_0018F980, *(void **)((char *)arg0 + 0x1F0), pos);
-    func_00150FD0(1, (void *)func_0017F1B0, arg0, pos);
+    AddToDrawList150FD0(1, (void *)func_0018F980, *(void **)((char *)arg0 + 0x1F0), pos);
+    AddToDrawList150FD0(1, (void *)func_0017F1B0, arg0, pos);
 }
 
 void Scooter::Action1850D0(int seq)
@@ -977,7 +977,7 @@ void func_00177050(char *arg0, char *arg1)
         do { *(int *)(arg0 + 0x4) = 0; } while (0);
         *(int *)(arg1 + 0x18) &= ~0x100;
     } while (0);
-    func_0011A3E0(*(void **)(arg1 + 0x1A0), 0x11101);
+    QueueAnimById11A3E0(*(void **)(arg1 + 0x1A0), 0x11101);
     if (*(int *)(arg1 + 0x518) != 0)
     {
         f32 target = *(f32 *)(arg1 + 0x98);
@@ -1584,7 +1584,7 @@ void func_0017D4E0(void *arg0, Scooter *arg1)
         func_0011A590(arg1->mField1A0);
         if (arg1->mHealth > 0.0f)
         {
-            func_0011A3E0(arg1->mField1A0, 0x100FA);
+            QueueAnimById11A3E0(arg1->mField1A0, 0x100FA);
         }
         EndCombo185B78(arg1->mCombo500, 1);
     }

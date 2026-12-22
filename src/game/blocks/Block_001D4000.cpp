@@ -206,7 +206,6 @@ struct Obj1D65A8
     UnkPtrVec mVec08;
 };
 
-#ifdef NON_MATCHING
 // 0x001D68C8: the deleting destructor of IVP_U_Set_Active<IVP_Mindist_Base> (vtables 0x002AA040 and 0x002AA060; the
 // same shape is repeated for IVP_Real_Object 0x001D6690, IVP_Core 0x001D67C0 and the copies 0x001DD2D0, 0x001DD4B0,
 // 0x001DD690; IVP_U_Set<T> derives from IVP_VHash, whose deleting destructor 0x0020D930 it ends with). With the vector's
@@ -242,7 +241,7 @@ struct UnkListenerV
 {
     virtual void V0();
     virtual void V1();
-    virtual void Notify(void *set, void *l);
+    virtual void Notify(void *set);
 };
 struct Listener1D68C8
 {
@@ -260,14 +259,12 @@ void func_001D68C8(Obj1D68C8 *arg0, int arg1)
     arg0->mVptr0C = data_002AA040;
     for (int i = arg0->mVec10.Count() - 1; i >= 0; i--)
     {
-        Listener1D68C8 *l = (Listener1D68C8 *)arg0->mVec10.At(i);
-        l->mVt00->mFn1C((char *)l + l->mVt00->mDelta18, arg0, l);
+        ((UnkListenerV *)arg0->mVec10.At(i))->Notify(arg0);
     }
     PtrVecFree1D68C8(&arg0->mVec10, arg0->mInline18);
     arg0->mVptr0C = data_002AA060;
-    do { BaseDtor20D930(arg0, arg1); } while (0);
+    BaseDtor20D930(arg0, arg1);
 }
-#endif
 
 extern char data_002A9F78[];
 

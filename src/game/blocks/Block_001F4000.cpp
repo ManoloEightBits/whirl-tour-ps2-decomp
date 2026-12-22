@@ -190,6 +190,15 @@ struct UnkSub1F7540
     s16 mField00;   // 0x00 (0x04 in outer)
     s16 mField02;   // 0x02 (0x06 in outer)
     void *mPtr04;   // 0x04 (0x08 in outer)
+
+    void init()
+    {
+        mField00 = 0;
+        mField02 = 0;
+        mPtr04 = 0;
+    }
+    int len() { return (u16)mField02; }
+    void *at(int i) { return ((void **)mPtr04)[i]; }
 };
 
 struct UnkObj1F7540
@@ -505,58 +514,50 @@ struct UnkObj1F5378B
 
 struct UnkListener1F5378
 {
-    virtual void Slot0(void *, void *);
-    virtual void Slot1(void *, void *);
-    virtual void Slot2(void *, void *);
-    virtual void Slot3(void *, void *);
+    virtual void Slot0(void *);
+    virtual void Slot1(void *);
+    virtual void Slot2(void *);
+    virtual void Slot3(void *);
 };
 
-static inline UnkObj1F7540 *Lookup1F5378(int tbl, int key)
-{
-    UnkObj1F7540 tmp;
-    tmp.mField00 = key;
-    tmp.mSub04.mField00 = 0;
-    tmp.mSub04.mField02 = 0;
-    tmp.mSub04.mPtr04 = 0;
-    UnkObj1F7540 *res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
-    Destroy1F74D0(&tmp, 2);
-    return res;
-}
-
-#ifdef NON_MATCHING
-// 0x001F5378: 73/77 diffs — UnkObj1F7540 constructor/destructor and virtual call $a2 register allocation.
 void func_001F5378(UnkObj1F5378A *arg0, UnkObj1F5378B *arg1)
 {
     int key = arg1->mField04;
-    UnkObj1F7540 tmp;
-    UnkSub1F7540 *sub = &tmp.mSub04;
-    sub->mField00 = 0;
-    sub->mField02 = 0;
-    sub->mPtr04 = 0;
-    tmp.mField00 = key;
-    UnkObj1F7540 *entry = (UnkObj1F7540 *)func_0020DB00(arg0->mField08, &tmp, HashKeyCRC32_224B88(arg0->mField08, key));
-    do { Destroy1F74D0(&tmp, 2); } while (0);
-    if (entry != 0)
+    UnkObj1F7540 *res;
     {
-        for (int i = (u16)entry->mSub04.mField02 - 1; i >= 0; i--)
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        sub->mPtr04 = 0;
+        tmp.mField00 = key;
+        int tbl = arg0->mField08;
+        res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
+        Destroy1F74D0(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        for (int i = res->mSub04.len() - 1; i >= 0; i--)
         {
-            UnkListener1F5378 *l = ((UnkListener1F5378 **)entry->mSub04.mPtr04)[i];
-            l->Slot0(arg1, l);
+            ((UnkListener1F5378 *)res->mSub04.at(i))->Slot0(arg1);
             if (i > 0)
             {
-                sub->mField00 = 0;
-                sub->mField02 = 0;
+                UnkObj1F7540 *r2;
+                UnkObj1F7540 tmp;
+                UnkSub1F7540 *sub = &tmp.mSub04;
+                tmp.mSub04.mField00 = 0;
+                tmp.mSub04.mField02 = 0;
                 sub->mPtr04 = 0;
                 tmp.mField00 = key;
-                UnkObj1F7540 *entry2 = (UnkObj1F7540 *)func_0020DB00(arg0->mField08, &tmp, HashKeyCRC32_224B88(arg0->mField08, key));
+                int tbl = arg0->mField08;
+                r2 = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
                 Destroy1F74D0(&tmp, 2);
-                if (entry2 == 0)
+                if (r2 == 0)
                     break;
             }
         }
     }
 }
-#endif
 
 #include "common/libc.h"
 extern "C" void *__builtin_new(unsigned int);
@@ -989,28 +990,31 @@ struct UnkVec1F7BB0
     s16 mCap00;
     u16 mCount02;
     u64 **mElems04;
+
+    int len() { return (u16)mCount02; }
+    u64 *at(int i) { return mElems04[i]; }
+    void release(void *inlineBuf)
+    {
+        if (mElems04 != (u64 **)inlineBuf)
+        {
+            if (mElems04 != 0)
+                ActionFree20A0E8(mElems04);
+            mElems04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
 };
-#ifdef NON_MATCHING
-// 0x001F7BB0: 41 of 44 diffs
 void func_001F7BB0(char *arg0)
 {
-    UnkVec1F7BB0 *v = (UnkVec1F7BB0 *)(arg0 + 0xE4);
-    for (int i = v->mCount02 - 1; i >= 0; i--)
+    for (int i = ((UnkVec1F7BB0 *)(arg0 + 0xE4))->len() - 1; i >= 0; i--)
     {
-        u64 *s0 = v->mElems04[i];
+        u64 *s0 = ((UnkVec1F7BB0 *)(arg0 + 0xE4))->at(i);
         func_001DA308(s0);
         *s0 &= ~0x30ULL;
     }
-    if (v->mElems04 != (u64 **)(arg0 + 0xEC))
-    {
-        if (v->mElems04 != 0)
-            ActionFree20A0E8(v->mElems04);
-        v->mElems04 = 0;
-        v->mCap00 = 0;
-    }
-    v->mCount02 = 0;
+    ((UnkVec1F7BB0 *)(arg0 + 0xE4))->release(arg0 + 0xEC);
 }
-#endif
 
 extern char data_002AB9D8[];
 void IVP_Controller_Dtor_001F7110(void **arg0, int arg1)
@@ -1033,11 +1037,35 @@ int HashIntKey1F44F0(int arg0, int arg1)
     return crc | 0x80000000U;
 }
 
+void GrowPtrVec20D0B0(void *); // 0x0020D0B0
+
 struct Vec1F7B18
 {
     u16 cap;
     u16 len;
     void **elems;
+
+    void add(void *x)
+    {
+        if (len >= cap)
+            GrowPtrVec20D0B0(this);
+        elems[len] = x;
+        len++;
+    }
+    void addRef(void *const &x)
+    {
+        if (len >= cap)
+            GrowPtrVec20D0B0(this);
+        elems[len] = x;
+        len++;
+    }
+    int addN(void *x)
+    {
+        if (len >= cap)
+            GrowPtrVec20D0B0(this);
+        elems[len] = x;
+        return len++;
+    }
 };
 
 struct UnkBits1F7B18
@@ -1047,25 +1075,17 @@ struct UnkBits1F7B18
     s64 rest : 28;
 };
 
-void GrowPtrVec20D0B0(void *); // 0x0020D0B0
 extern "C" void PushBack1FA248(void *, int); // 0x001FA248
 
-#ifdef NON_MATCHING
-// 0x001F7B18: 36/37 diffs — ld + dsll 28 + dsra32 0 bitfield extraction.
 extern "C" void func_001F7B18(void *arg0, void *arg1Void)
 {
-    Vec1F7B18 *vec = (Vec1F7B18 *)((char *)arg0 + 0xE4);
-    UnkBits1F7B18 *arg1 = (UnkBits1F7B18 *)arg1Void;
-    if (arg1->b34 != 1)
+    u64 *arg1 = (u64 *)arg1Void;
+    if (((int)(*arg1 >> 4) & 3) != 1)
     {
-        if (vec->len >= vec->cap)
-            GrowPtrVec20D0B0(vec);
-        vec->elems[vec->len] = arg1;
-        vec->len++;
-        arg1->b34 = 1;
+        ((Vec1F7B18 *)((char *)arg0 + 0xE4))->add(arg1);
+        *arg1 = (*arg1 & ~0x30ULL) | 0x10;
     }
 }
-#endif
 
 struct UnkBits1F6BE0
 {
@@ -1074,17 +1094,16 @@ struct UnkBits1F6BE0
     s64 rest : 30;
 };
 
-#ifdef NON_MATCHING
-// 0x001F6BE0: 21/62 diffs — ld + dsll 30 + dsra32 0 + andi 3 bitfield extraction.
 void func_001F6BE0(void *arg0, int arg1Int)
 {
+    int unused[2];
     UnkBits1F6BE0 *arg1 = (UnkBits1F6BE0 *)arg1Int;
     Vec1F7B18 *v1 = (Vec1F7B18 *)((char *)arg0 + 0x24);
     if (v1->len >= v1->cap)
         GrowPtrVec20D0B0(v1);
     v1->elems[v1->len] = arg1;
     v1->len++;
-    if (arg1->b32 == 0)
+    if (((int)(*(u64 *)arg1 >> 2) & 3) == 0)
     {
         Vec1F7B18 *v2 = (Vec1F7B18 *)((char *)arg0 + 0x2C);
         if (v2->len >= v2->cap)
@@ -1097,7 +1116,6 @@ void func_001F6BE0(void *arg0, int arg1Int)
     }
     *(u16 *)((char *)arg0 + 0x3C) = *(u16 *)((char *)arg0 + 0x3C) + 1;
 }
-#endif
 
 struct UnkNode1F40E8
 {
@@ -1125,27 +1143,14 @@ void LinkNode1F40E8(void *arg0Void, void *arg1Void)
     arg1->mOwner0C = arg0;
 }
 
-#ifdef NON_MATCHING
 // 0x001F55F8: 72 of 77 words differ
 struct UnkListener1F55F8
 {
-    virtual void Slot0(void *, void *);
-    virtual void Slot1(void *, void *);
-    virtual void Slot2(void *, void *);
-    virtual void Slot3(void *, void *);
+    virtual void Slot0(void *);
+    virtual void Slot1(void *);
+    virtual void Slot2(void *);
+    virtual void Slot3(void *);
 };
-
-static inline UnkObj1F7540 *Lookup1F55F8(int tbl, int key)
-{
-    UnkObj1F7540 tmp;
-    tmp.mField00 = key;
-    tmp.mSub04.mField00 = 0;
-    tmp.mSub04.mField02 = 0;
-    tmp.mSub04.mPtr04 = 0;
-    UnkObj1F7540 *res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
-    Destroy1F74D0(&tmp, 2);
-    return res;
-}
 
 void func_001F55F8(char *arg0, int *arg1)
 {
@@ -1154,34 +1159,33 @@ void func_001F55F8(char *arg0, int *arg1)
     {
         UnkObj1F7540 tmp;
         UnkSub1F7540 *sub = &tmp.mSub04;
-        tmp.mField00 = key;
-        sub->mField00 = 0;
-        sub->mField02 = 0;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
         sub->mPtr04 = 0;
-        res = (UnkObj1F7540 *)func_0020DB00(*(int *)(arg0 + 8), &tmp, HashKeyCRC32_224B88(*(int *)(arg0 + 8), key));
+        tmp.mField00 = key;
+        int tbl = *(int *)(arg0 + 8);
+        res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
         Destroy1F74D0(&tmp, 2);
     }
     if (res != 0)
     {
-        UnkSub1F7540 *v1 = &res->mSub04;
-        for (int i = v1->mField02 - 1; i >= 0; i--)
+        for (int i = res->mSub04.len() - 1; i >= 0; i--)
         {
-            UnkListener1F55F8 *l = ((UnkListener1F55F8 **)v1->mPtr04)[i];
-            l->Slot2(arg1, l);
+            ((UnkListener1F55F8 *)res->mSub04.at(i))->Slot1(arg1);
             if (i > 0)
             {
-                UnkObj1F7540 tmp2;
-                UnkSub1F7540 *sub2 = &tmp2.mSub04;
-                tmp2.mField00 = key;
-                sub2->mField00 = 0;
-                sub2->mField02 = 0;
-                sub2->mPtr04 = 0;
-                UnkObj1F7540 *res2 = (UnkObj1F7540 *)func_0020DB00(*(int *)(arg0 + 8), &tmp2, HashKeyCRC32_224B88(*(int *)(arg0 + 8), key));
-                Destroy1F74D0(&tmp2, 2);
-                if (res2 == 0)
-                {
-                    return;
-                }
+                UnkObj1F7540 *r2;
+                UnkObj1F7540 tmp;
+                UnkSub1F7540 *sub = &tmp.mSub04;
+                tmp.mSub04.mField00 = 0;
+                tmp.mSub04.mField02 = 0;
+                sub->mPtr04 = 0;
+                tmp.mField00 = key;
+                int tbl = *(int *)(arg0 + 8);
+                r2 = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
+                Destroy1F74D0(&tmp, 2);
+                if (r2 == 0)
+                    break;
             }
         }
     }
@@ -1190,21 +1194,41 @@ void func_001F55F8(char *arg0, int *arg1)
 void func_001F5738(char *arg0, int *arg1)
 {
     int key = arg1[1];
-    UnkObj1F7540 *res = Lookup1F55F8(*(int *)(arg0 + 8), key);
+    UnkObj1F7540 *res;
+    {
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        sub->mPtr04 = 0;
+        tmp.mField00 = key;
+        int tbl = *(int *)(arg0 + 8);
+        res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
+        Destroy1F74D0(&tmp, 2);
+    }
     if (res != 0)
     {
-        for (int i = res->mSub04.mField02 - 1; i >= 0; i--)
+        for (int i = res->mSub04.len() - 1; i >= 0; i--)
         {
-            UnkListener1F55F8 *l = ((UnkListener1F55F8 **)res->mSub04.mPtr04)[i];
-            l->Slot3(arg1, l);
-            if (i > 0 && Lookup1F55F8(*(int *)(arg0 + 8), key) == 0)
+            ((UnkListener1F55F8 *)res->mSub04.at(i))->Slot2(arg1);
+            if (i > 0)
             {
-                return;
+                UnkObj1F7540 *r2;
+                UnkObj1F7540 tmp;
+                UnkSub1F7540 *sub = &tmp.mSub04;
+                tmp.mSub04.mField00 = 0;
+                tmp.mSub04.mField02 = 0;
+                sub->mPtr04 = 0;
+                tmp.mField00 = key;
+                int tbl = *(int *)(arg0 + 8);
+                r2 = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
+                Destroy1F74D0(&tmp, 2);
+                if (r2 == 0)
+                    break;
             }
         }
     }
 }
-#endif
 
 #include "common/vu0.h"
 

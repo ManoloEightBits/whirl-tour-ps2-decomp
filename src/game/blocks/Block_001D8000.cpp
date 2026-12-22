@@ -649,18 +649,15 @@ void func_001D9C18(void *arg0Void, void *arg1Void)
 
 extern "C" void func_001F3708(int);
 
-#ifdef NON_MATCHING
 void func_001D9FC8(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     *(int *)(arg0 + 0x1C8) = *(int *)(*(char **)(arg0 + 0xC) + 0x120);
-    UnkPtrVec *v = (UnkPtrVec *)(arg0 + 0x5C);
-    for (int i = v->mCount02 - 1; i >= 0; i--)
+    for (int i = ((UnkPtrVec *)(arg0 + 0x5C))->Count() - 1; i >= 0; i--)
     {
-        func_001F3708(v->mData04[i]);
+        func_001F3708(((UnkPtrVec *)(arg0 + 0x5C))->At(i));
     }
 }
-#endif
 
 void func_001F48A0(int);
 

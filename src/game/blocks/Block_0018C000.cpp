@@ -283,7 +283,7 @@ void AI_AttackThrow_Slot1_0018E4E0(Obj18E4E0 *arg0)
     func_00101BE0(arg0);
 }
 
-extern "C" void func_00150FD0(int, void *, void *, void *); // 0x00150FD0
+extern "C" void AddToDrawList150FD0(int, void *, void *, void *); // 0x00150FD0
 int func_001B5A68(void *, void *);
 extern int data_00265880;
 void func_0018D1E8(); // 0x0018D1E8
@@ -304,7 +304,7 @@ void AI_AttackQuake_Slot5_0018D208(Obj18D208 *arg0)
         if (r != 0)
             if (r >= 0)
                 if (r < 3)
-                    func_00150FD0(1, (void *)func_0018D1E8, arg0, arg0->mField90);
+                    AddToDrawList150FD0(1, (void *)func_0018D1E8, arg0, arg0->mField90);
     }
 }
 void AI_AttackSpray_Slot5_0018D9B0(Obj18D208 *arg0)
@@ -315,7 +315,7 @@ void AI_AttackSpray_Slot5_0018D9B0(Obj18D208 *arg0)
         if (r != 0)
             if (r >= 0)
                 if (r < 3)
-                    func_00150FD0(1, (void *)func_0018D990, arg0, arg0->mField90);
+                    AddToDrawList150FD0(1, (void *)func_0018D990, arg0, arg0->mField90);
     }
 }
 
@@ -1080,7 +1080,7 @@ void AI_AttackThrow_Slot5_0018E6E0(void *arg0Void)
                 return;
             if (v0 < 3)
             {
-                func_00150FD0(8, (void *)func_0018E658, arg0, arg0 + 0xA0);
+                AddToDrawList150FD0(8, (void *)func_0018E658, arg0, arg0 + 0xA0);
             }
         }
     }

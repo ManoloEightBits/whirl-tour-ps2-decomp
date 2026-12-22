@@ -514,20 +514,20 @@ void func_001687C8(f32 dt)
 }
 
 extern "C" {
-void func_00150FD0__FiPvN21(int, void *, void *, void *);
+void AddToDrawList150FD0__FiPvN21(int, void *, void *, void *);
 void __builtin_delete(void *);
 void Destroy__14UnkArray1BB0D0(int);
 void Vec3Normalize1B50D8__FP5Vec3f(Vec3f *);
 }
 void func_00168428(UnkObj168428 *, const Vec3f_168428 *, const Vec3f_168428 *, f32, f32);
 
-void func_00168E20()
+void DrawListAddQuadArray168E20()
 {
     Vec3f sp0;
     sp0.x = 0.0f;
     sp0.y = 0.0f;
     sp0.z = 0.0f;
-    func_00150FD0__FiPvN21(8, (void *)DrawQuadArray168E60, data_002624B0, &sp0);
+    AddToDrawList150FD0__FiPvN21(8, (void *)DrawQuadArray168E60, data_002624B0, &sp0);
 }
 
 void func_00168D28()

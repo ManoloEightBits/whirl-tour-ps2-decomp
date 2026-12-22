@@ -13,7 +13,7 @@ void func_00161978(void *);    // 0x00161978
 f32 FastAtan2_1B1048(f32, f32);   // 0x001B1048
 int func_0012F258(void *, int); // 0x0012F258
 int GetPlayerScooterPtr8412F280(void *, int); // 0x0012F280
-void func_0011A3E0(void *, int); // 0x0011A3E0
+void QueueAnimById11A3E0(void *, int); // 0x0011A3E0
 int PhysicsDestroy1F21A8(void *); // 0x001F21A8
 void PhysicsClear1F34B0(void *, int); // 0x001F34B0
 void func_0015F200(void *, int); // 0x0015F200
@@ -389,7 +389,7 @@ void AI_Boss::Method15D2F0()
     u32 arg = 0x10000;
     if (mField13D != 8)
     {
-        func_0011A3E0((void *)mField15C, 0x19008);
+        QueueAnimById11A3E0((void *)mField15C, 0x19008);
         mField13D = 8;
         if (mSound1DC->mCount10 != 0 && data_00262338 == -1)
         {
@@ -485,7 +485,7 @@ void AI_Boss::Method15F318()
     }
 }
 
-extern "C" void func_00150FD0(int, void *, void *, Vec3f *);
+extern "C" void AddToDrawList150FD0(int, void *, void *, Vec3f *);
 extern "C" void func_00158970__FPvP5Vec3fT0(void *, Vec3f *, void *);
 extern "C" int func_001B5A68__FPvT0(void *, void *);
 extern "C" void func_0018C900__FPv(void *);
@@ -504,7 +504,7 @@ void AI_Boss::VirtSlot4()
         func_00158970__FPvP5Vec3fT0(this, pos, data_00265798);
         if (data_002659D4 == 0)
         {
-            func_00150FD0(0x100, (void *)func_0015F438__Fv, this, pos);
+            AddToDrawList150FD0(0x100, (void *)func_0015F438__Fv, this, pos);
         }
         int v = func_001B5A68__FPvT0(data_00265880, field_0x1F4 + 4);
         if (v != 0)
@@ -513,8 +513,8 @@ void AI_Boss::VirtSlot4()
             {
                 if (v < 3)
                 {
-                    func_00150FD0(8, (void *)func_0015F3A8__FPv, this, pos);
-                    func_00150FD0(1, (void *)func_0015F2F8__FP7AI_Boss, this, pos);
+                    AddToDrawList150FD0(8, (void *)func_0015F3A8__FPv, this, pos);
+                    AddToDrawList150FD0(1, (void *)func_0015F2F8__FP7AI_Boss, this, pos);
                 }
             }
         }

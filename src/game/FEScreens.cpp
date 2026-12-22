@@ -40,7 +40,7 @@ void StopSoundStream143270(void *);
 void Destroy11A820(void *);
 int func_0011A470(void *);
 int func_0011A570(void *);
-void func_0011A3E0(void *, int);
+void QueueAnimById11A3E0(void *, int);
 void UpdateAnimModel119210(void *, f32);
 void ActionMemFree191E40(void *);
 void PhysicsRelease1F3A70(void *);
@@ -607,10 +607,10 @@ void FEChooseScreen::VirtSlot2(f32 dt)
         {
             if (func_0011A470(mModels168[i]) && !func_0011A570(mModels168[i]))
             {
-                func_0011A3E0(mModels168[i], 0x13001);
-                func_0011A3E0(mModels168[i], 0x11002);
-                func_0011A3E0(mModels168[i], 0x14001);
-                func_0011A3E0(mModels168[i], 0x11002);
+                QueueAnimById11A3E0(mModels168[i], 0x13001);
+                QueueAnimById11A3E0(mModels168[i], 0x11002);
+                QueueAnimById11A3E0(mModels168[i], 0x14001);
+                QueueAnimById11A3E0(mModels168[i], 0x11002);
             }
             UpdateAnimModel119210(mModels168[i], dt);
         }

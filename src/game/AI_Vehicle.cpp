@@ -12,7 +12,7 @@ void DestroySoundEffect141950(void *, int);            // 0x00141950
 void ActionMemFree151608(void *);                 // 0x00151608
 void func_00158970(void *, Vec3f *, void *);
 int func_001B5A68(void *, void *);
-extern "C" void func_00150FD0(int, void *, void *, Vec3f *);
+extern "C" void AddToDrawList150FD0(int, void *, void *, Vec3f *);
 extern "C" void Action10D1A0__10AI_Vehicle();
 extern "C" void Action10E468__10AI_Vehicle();
 extern int data_00265798;
@@ -228,8 +228,8 @@ void AI_Vehicle::VirtSlot4()
     }
     if (r < 3)
     {
-        func_00150FD0(8, (void *)Action10D1A0__10AI_Vehicle, this, GetPosition());
-        func_00150FD0(1, (void *)Action10E468__10AI_Vehicle, this, GetPosition());
+        AddToDrawList150FD0(8, (void *)Action10D1A0__10AI_Vehicle, this, GetPosition());
+        AddToDrawList150FD0(1, (void *)Action10E468__10AI_Vehicle, this, GetPosition());
     }
 }
 
