@@ -1376,3 +1376,49 @@ void func_001FC880(char *arg0, char *arg1, char *arg2)
         func_001F4768__FiPf(arg2, &turn);
     }
 }
+
+extern "C" void MatTransformPoint209AD8(void *, const void *, void *);
+extern "C" void func_0020B428__FPCfPf(const void *, void *);
+extern "C" void func_0020B8F0__FiPvT1f(void *, void *, void *, f32);
+struct Quad1FD848 { f32 x, y, z, w; } __attribute__((aligned(16)));
+struct Time1FD848 { f32 base, frac; };
+
+inline f32 Since1FD848(Time1FD848 now, const Time1FD848 *then)
+{
+    return now.base - then->base + now.frac - then->frac;
+}
+
+// Brings the position cache of an object to the present: rotation, matrix and position of its core.
+void func_001FD848(char *arg0)
+{
+    char *obj = *(char **)(arg0 + 8);
+    char *env = *(char **)(obj + 0x14);
+    Time1FD848 now = *(Time1FD848 *)(env + 0x104);
+    *(int *)arg0 = *(int *)(env + 0x11C);
+    char *core = *(char **)(obj + 0x9C);
+    const Time1FD848 *then = (const Time1FD848 *)(core + 0x74);
+    if (now.base - then->base + now.frac - then->frac == 0.0f)
+    {
+        *(Quad1FD848 *)(arg0 + 0x10) = *(Quad1FD848 *)(core + 0xE0);
+        VuCopy(arg0 + 0x50, core + 0xC0);
+        VuCopy(arg0 + 0x60, core + 0xC0);
+    }
+    else
+    {
+        func_0020B8F0__FiPvT1f(arg0 + 0x10, core + 0xE0, core + 0xF0, Since1FD848(now, then) * *(f32 *)(core + 0x7C));
+        char *c = *(char **)(*(char **)(arg0 + 8) + 0x9C);
+        VuAddScaled(arg0 + 0x50, c + 0xC0, c + 0xD0, Since1FD848(now, (Time1FD848 *)(c + 0x74)));
+        VuCopy(arg0 + 0x60, arg0 + 0x50);
+    }
+    char *mat = arg0 + 0x20;
+    func_0020B428__FPCfPf(arg0 + 0x10, mat);
+    char *o = *(char **)(arg0 + 8);
+    if (!((int)(*(u64 *)(o + 0x78) >> 10) & 3))
+        MatTransformPoint209AD8(mat, o + 0x30, arg0 + 0x50);
+    char *turn = *(char **)(*(char **)(arg0 + 8) + 0x2C);
+    if (turn != 0)
+    {
+        VuQuatMul(arg0 + 0x10, arg0 + 0x10, turn);
+        func_0020B428__FPCfPf(arg0 + 0x10, mat);
+    }
+}

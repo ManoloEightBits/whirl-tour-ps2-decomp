@@ -173,3 +173,67 @@ void func_00214268(const char *arg0, const char *arg1, void *arg2)
     const VuVec *b = &points[*(u16 *)e1];
     VuCrossFrom(arg2, o, b, c);
 }
+
+extern "C" void func_002141E8__FPCcT0Pv(const void *, const void *, void *);
+extern "C" void VecNormalize208288__FP5Vec3f(void *);
+extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(const char *, const void *, void *);
+extern "C" void CacheDotRows1FDFF0__FPCcPCvPv(const char *, const void *, void *);
+extern "C" f32 func_002137E8__FPCfPiPUs(const f32 *, int, u16 *);
+extern "C" int func_002174B0(char **, char **, u16 *, char *);
+
+// Closest feature of a face to a point: the face itself when the point is over it, or else its nearest edge.
+int func_002146D0(char **arg0, char **arg1, u16 *arg2, char *arg3)
+{
+    VuVec at;
+    int side[4];
+    VuVec n, world, d;
+    CacheRowsMulPoint1FDEF8__FPCcPCvPv(*(char **)(arg3 + 8), *arg1 + 0x50, &at);
+    func_00212A70(*(int *)(arg3 + 4), (int)arg2, &at.x, side);
+    if ((side[0] | side[1] | side[2]) >= 0)
+    {
+        f32 *p = *(f32 **)arg3 + *arg2 * 4;
+        func_002141E8__FPCcT0Pv(arg2, *(void **)(arg3 + 4), &n);
+        VecNormalize208288__FP5Vec3f(&n);
+        CacheDotRows1FDFF0__FPCcPCvPv(*(char **)(arg3 + 8), &n, &world);
+        VuCopy(*arg0 + 0x60, &world);
+        f32 dist = (at.x * n.x + at.y * n.y + at.z * n.z) - (n.x * p[0] + n.y * p[1] + n.z * p[2]);
+        char *res = *(char **)(arg3 + 0x10);
+        *(s16 *)(res + 0x1A) = 2;
+        *(u16 **)(res + 0x14) = arg2;
+        if (dist < 0.0f)
+        {
+            char *r = *(char **)(arg3 + 0x10);
+            *(u16 **)(r + 0x14) = arg2;
+            *(s16 *)(r + 0x1A) = 5;
+            VuCopy((char *)arg0 + 0x10, &at);
+            return 3;
+        }
+        *(f32 *)(*arg0 + 0x54) = dist - *(f32 *)(*arg0 + 0x50);
+        f32 *b = (f32 *)(*(char **)(arg3 + 8) + 0x60);
+        f32 *a = (f32 *)(*arg1 + 0x60);
+        f32 x = a[0] - b[0];
+        f32 y = a[1] - b[1];
+        f32 z = a[2] - b[2];
+        d.x = x;
+        d.y = y;
+        d.z = z;
+        char *o = *arg0;
+        f32 *v = (f32 *)(o + 0x60);
+        *(f32 *)(o + 0x58) = d.x * v[0] + d.y * v[1] + d.z * v[2];
+        return 1;
+    }
+    f32 best = 1e20f;
+    u16 *e = arg2;
+    u16 *pick = 0;
+    for (int i = 2; i >= 0; i--)
+    {
+        f32 dist = func_002137E8__FPCfPiPUs(&at.x, *(int *)(arg3 + 4), e);
+        if (dist < best)
+        {
+            best = dist;
+            pick = e;
+        }
+        e = (u16 *)((char *)e + *(int *)(((int)e & 0xC) + (char *)data_0027C0D8));
+    }
+    return func_002174B0(arg0, arg1, pick, arg3);
+}

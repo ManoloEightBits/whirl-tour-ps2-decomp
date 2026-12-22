@@ -63,6 +63,12 @@ jump after it (`jr`, `b`, `jal`), and ps2eeas leaves a `nop`. In game and physic
 an `sqc2` is followed by a jump with a `nop`, a label sits between them (one exception, `0x001EB10C`, not explained). No other COP2
 instruction is ever in a slot. `cop2_slots()` does it.
 
+And constants of 64 bits (2026-12-22): cc1 leaves `dli $2,0xfffffcffffffffff` to the assembler. The retail one always builds it from the
+upper half down with `dsll 16` / `ori` pairs (one run of up to 16 bits with zeros below as `ori` + `dsll n`), while ps2eeas has shorter
+shift forms for masks. `li64_steps()` has the rule; it gives the game's instructions for all 353 constants of game and physics code
+(`check_wide_constants.py`). Symptom: the write of a bitfield above bit 31 differs only in how its mask is loaded. It moved
+`0x001CAE70` and `0x0019F2B8` out of `NON_MATCHING` with no change of source.
+
 ## Register allocation
 
 When the instructions are right but the register numbers differ, the cause is usually the order in
@@ -792,6 +798,28 @@ False positives: a register read before it is written inside the callee, such as
 - Zeroing three words as `x`, `z`, `y` in three statements matched where every chained assignment failed (`0x002271F0`).
 - `&base->k[i]` on a struct member array adds base first (`addu $v0, $a0, $v0`); on a plain pointer the index comes first
   (`0x001EECA8`, `0x00209E08`).
+- Vectors that only a test uses are locals of its inline function, not of the caller: the game then computes their addresses late, at the
+  `VuCross`, instead of before the loop (`0x001D3590`). A vector whose stack slot two such helpers share is passed in by the caller.
+- `lhu` of a count through one register and the list through a copy of it (`addiu $v1, $s1, 0xC0` ... `daddu $s2, $v1, $zero`) is a member
+  list used through small methods, `((List *)(arg0 + 0xC0))->len()` and `->at(i)`, without a local pointer (`0x0021B728`, `0x001D3590`).
+- An address that goes into an output argument is computed before the operation that comes first: declare the pointer before it
+  (`VuVec *at0 = &mAt[0];` above the `VuDotRowsAdd`, `0x00212C00`). There, reading the arguments instead of the members just written
+  from them also freed the right registers.
+- Two tests that jump to common code after them, with an early return in between and a `nop` before that code: `do { if (a) break; if (b)
+  break; ... return 2; } while (0);` (`0x001D7D10`). `goto` leaves out the `nop`, and `if (!(a || b))` inverts the comparisons.
+- Two dot products that the game interleaves need both in locals before the first `VuScale` (`0x001DF2D0`).
+- When a sum of squares is computed before two dot products and used after them, give it a local first (`f32 len = ...;`,
+  `0x002134C8`). In that function the loop limit 0.0 and the constant 1.0 also needed locals on both sides of `int i = 2;`.
+- An allocation that calls out in the fall-through and takes the fast path with `bnel`: test the failure first
+  (`if (next >= end) return f(); cur = next;`, `0x001D7520`).
+- A table struct copied to the stack (`Order206328 order = data_002ACAA8;`) with the indices `j = arg2 + 1, k = arg2 + 2` declared after
+  the copy; matrix elements through `set(i, j, v)` and `setColumn(j, v)` methods (`0x00206110`, `0x00205EB0`, `0x00206328`).
+- A value set in both branches of an `if` instead of before it (`0x002064C0`); a loop pointer advanced in the `for` increment
+  (`i--, tri += 0x10`, `0x00212640`).
+- `arg0 + 0x10` written out at each use where a local costs a saved register (`0x001FD848`), or a local assigned just before the group that
+  uses it (`0x00219198`).
+- `x *= x; y *= y; z *= z;` on the temporaries keeps each square in the register of its difference.
+- Locals that nothing uses still take room: a frame bigger than the variables explain needs them (`0x001ED000`, `0x0021BAF0`).
 
 ## Patterns that the C++ permuter found (2026-12-22)
 

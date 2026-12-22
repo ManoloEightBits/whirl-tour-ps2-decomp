@@ -505,10 +505,61 @@ def cop2_slots(text):
     return ''.join(out)
 
 
+# The retail assembler builds a 64-bit constant ("dli") from its upper half and two "dsll 16"/"ori" pairs; ps2eeas has a
+# shorter form with another shift for masks like 0xfffffcffffffffff. The rule of li64_steps gives the instructions of
+# all 353 places of the game and physics code that build one.
+DLI = re.compile(r'\s*dli\s+\$(\w+),(0x[0-9a-fA-F]+)\b')
+
+
+def li64_steps(value):
+    """The (opcode, operand) steps with which the retail assembler loads a constant that needs 64 bits."""
+    shift = value.bit_length() - 16
+    if shift > 0 and value & ((1 << shift) - 1) == 0:
+        return [('ori', value >> shift), ('dsll', shift)]
+    high, middle, low = value >> 32, (value >> 16) & 0xffff, value & 0xffff
+    if high and value & (value + 1) == 0:
+        return [('addiu', -1), ('dsrl', 64 - value.bit_length())]
+    if high == 0:
+        steps = [('ori', middle)]
+    elif high < 0x8000 or high >= 0xffff8000:
+        steps = [('addiu', high & 0x7fff if high < 0x8000 else (high & 0xffff) - 0x10000)]
+    elif high < 0x10000:
+        steps = [('ori', high)]
+    else:
+        steps = [('lui', high >> 16)] + ([('ori', high & 0xffff)] if high & 0xffff else [])
+    shift = 0
+    for half in (low,) if high == 0 else (middle, low):
+        shift += 16
+        if half:
+            steps += [('dsll', shift), ('ori', half)]
+            shift = 0
+    return steps + ([('dsll', shift)] if shift else [])
+
+
+def wide_constants(text):
+    """Write out each dli of a constant that does not fit in 32 bits as the retail assembler does."""
+    out = []
+    for line in text.splitlines(keepends=True):
+        m = DLI.match(line)
+        value = int(m.group(2), 16) if m else 0
+        if not 0x80000000 <= value < 0xffffffff80000000:
+            out.append(line)
+            continue
+        source = '$0'
+        for op, operand in li64_steps(value):
+            if op == 'lui':
+                out.append('\tlui\t$%s,%d\n' % (m.group(1), operand))
+            else:
+                op = 'dsll32' if op == 'dsll' and operand > 31 else 'dsrl32' if op == 'dsrl' and operand > 31 else op
+                out.append('\t%s\t$%s,%s,%d\n' % (op, m.group(1), source, operand - 32 if op.endswith('l32') else operand))
+            source = '$' + m.group(1)
+    return ''.join(out)
+
+
 def assembler_input(text, compiler):
-    """Compiler output as its assembler must get it: ps2eeas needs the nops of mtc1, mfc1 and mfc0
-    and the filled slots of cop2_slots, GNU as nothing."""
-    return text if compiler == RUNTIME_COMPILER else cop2_slots(mfc_nops(mtc1_pair_nops(text)))
+    """Compiler output as its assembler must get it: ps2eeas needs the nops of mtc1, mfc1 and mfc0, the filled
+    slots of cop2_slots and the constants of wide_constants, GNU as nothing."""
+    return text if compiler == RUNTIME_COMPILER else cop2_slots(mfc_nops(mtc1_pair_nops(wide_constants(text))))
 
 
 def assemble(compilers_dir, asm, obj, root=ROOT, compiler=COMPILER):

@@ -328,3 +328,108 @@ void func_00224C00(char *arg0, char *arg1, const void *arg2, void *arg3)
     VuCopy(&out, &w);
     func_001FDFC8__FP14UnkCache1FDA70PvT1(cache, &out, arg3);
 }
+
+extern "C" void func_00227458(f32 *, int, VuVec **, f32 *, int *, int *, int *, int);
+extern "C" void func_00227A58(f32 *, int, char *, VuVec **, int *, f32 *, int *, int *, int *);
+
+static inline const VuVec *Corner227000(int *mesh, const char *edge)
+{
+    const VuVec *points = (const VuVec *)((char *)mesh + *mesh);
+    return &points[*(const u16 *)edge];
+}
+
+// Splits the corners of a triangle by the plane arg3, with arg0[0] as its thickness.
+#ifdef NON_MATCHING
+// 0x00227000: 2 of 124 words: the order of the stores at 0x40 and 0x44 (all orders of the five statements tried).
+void func_00227000(f32 *arg0, int arg1, char *arg2, const f32 *arg3, int arg4, int *arg5)
+{
+    VuVec *v;
+    f32 d;
+    VuVec p[3];
+    VuVec *corner[5];
+    f32 dist[6];
+    int below, lastAbove, lastBelow;
+    VuCopy(&p[0], Corner227000(arg5, arg2 + 4));
+    VuCopy(&p[1], Corner227000(arg5, 8 + arg2));
+    VuCopy(&p[2], Corner227000(arg5, 0xC + arg2));
+    corner[1] = &p[1];
+    corner[2] = &p[2];
+    corner[3] = corner[0] = &p[0];
+    below = 0;
+    corner[4] = &p[1];
+    for (int i = 2; !(i < 0); i--)
+    {
+        v = corner[i];
+        d = arg3[0] * v->x + arg3[1] * v->y + arg3[2] * v->z + arg3[3];
+        f32 off;
+        if (d < 0.0f)
+        {
+            do {
+                off = d - arg0[0];
+                below += 1;
+                lastBelow = i;
+            } while (0);
+        }
+        else
+        {
+            off = d + arg0[0];
+            lastAbove = i;
+        }
+        do {
+            dist[i + 3] = dist[i] = off;
+        } while (0);
+    }
+    func_00227458(arg0, arg1, corner, dist, &below, &lastAbove, &lastBelow, arg4);
+    func_00227A58(arg0, arg1, arg2, corner, arg5, dist, &below, &lastAbove, &lastBelow);
+}
+#endif
+
+extern "C" void func_00228A28__FPfPCf(f32 *, const f32 *);
+extern "C" int func_00228C08(void *, const void *, void *);
+extern "C" void func_00208500(f32 *, const f32 *);
+
+struct Basis226C88 { VuVec a, b, c, d; };
+struct Line226C88 { VuVec dir, at; };
+
+// Intersects the line of two planes with a sphere: writes the two points, or zeroes and returns 0 when there are none.
+int func_00226C88(int arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3, const f32 *arg4, f32 *arg5, f32 *arg6)
+{
+    VuVec plane;
+    Basis226C88 basis;
+    Line226C88 line;
+    VuVec other, at, dir, d;
+    f32 eq[3];
+    f32 root[3];
+    VuCopy(&plane, arg2);
+    plane.w = arg2[3];
+    func_00228A28__FPfPCf((f32 *)&basis, (f32 *)&plane);
+    VuCopy(&other, arg1);
+    other.w = arg1[3];
+    if (func_00228C08(&basis, &other, &line) == 0)
+        return 0;
+    VuCopy(&at, &line.at);
+    VuCopy(&dir, &line.dir);
+    d.x = at.x - arg3[0];
+    d.y = at.y - arg3[1];
+    d.z = at.z - arg3[2];
+    f32 r = *arg4;
+    eq[0] = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
+    eq[1] = 2.0f * d.x * dir.x + 2.0f * d.y * dir.y + 2.0f * d.z * dir.z;
+    eq[2] = d.x * d.x + d.y * d.y + d.z * d.z - r * r;
+    func_00208500(root, eq);
+    if (root[0] >= 0.0f)
+    {
+        VuCopy(arg5, &at);
+        VuAddScaled(arg5, arg5, &dir, root[1]);
+        VuCopy(arg6, &at);
+        VuAddScaled(arg6, arg6, &dir, root[2]);
+        return 1;
+    }
+    arg5[0] = 0.0f;
+    arg5[1] = 0.0f;
+    arg5[2] = 0.0f;
+    arg6[0] = 0.0f;
+    arg6[1] = 0.0f;
+    arg6[2] = 0.0f;
+    return 0;
+}

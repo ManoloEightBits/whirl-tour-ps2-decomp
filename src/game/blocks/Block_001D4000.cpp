@@ -968,3 +968,125 @@ void func_001D7070(char *arg0, const void *arg1, f32 arg2, f32 arg3)
     speed[1] = vy;
     speed[2] = vz;
 }
+
+#include "common/vu0.h"
+
+extern "C" void *func_0020A2E8__FPvi(void *, int);
+extern "C" void QuatConjMul20C488__FPvPCfPCv(void *, const f32 *, const void *);
+extern "C" void func_0020B8F0__FiPvT1f(void *, void *, void *, f32);
+void func_0020B428(const f32 *, f32 *);
+float func_001B18B8(float);
+
+struct Time1D7520 { f32 whole, part; };
+struct Quat1D7520 { f32 x, y, z, w; } __attribute__((aligned(16)));
+
+// Seconds between two times that are split into a whole and a fractional part.
+static inline f32 Since1D7520(Time1D7520 t, const Time1D7520 *from)
+{
+    return t.whole - from->whole + t.part - from->part;
+}
+
+static inline void *Alloc1D7520(char *arena)
+{
+    char *cur = *(char **)(arena + 8);
+    char *next = (char *)(((u64)(cur + 0x30) + 0x1F) & 0xFFFFFFE0ULL);
+    if ((u32)next >= *(u32 *)(arena + 0xC))
+        return func_0020A2E8__FPvi(arena, 0x30);
+    *(char **)(arena + 8) = next;
+    return cur;
+}
+
+// Keeps the spin and rotation of a core before a step and works out both for its end.
+void func_001D7520(char *arg0)
+{
+    char *keep = (char *)Alloc1D7520(*(char **)(*(char **)(arg0 + 0xC) + 0xA4));
+    *(char **)(arg0 + 0x1C4) = keep;
+    *(int *)(keep + 0x20) = 0;
+    Time1D7520 now = *(Time1D7520 *)(*(char **)(arg0 + 0xC) + 0x104);
+    VuCopy(*(char **)(arg0 + 0x1C4), arg0 + 0xA0);
+    *(Quat1D7520 *)(*(char **)(arg0 + 0x1C4) + 0x10) = *(Quat1D7520 *)(arg0 + 0xF0);
+    Quat1D7520 turn;
+    QuatConjMul20C488__FPvPCfPCv(&turn, (f32 *)(arg0 + 0xE0), arg0 + 0xF0);
+    func_0020B8F0__FiPvT1f(arg0 + 0xF0, arg0 + 0xE0, arg0 + 0xF0, Since1D7520(now, (Time1D7520 *)(arg0 + 0x74)) * *(f32 *)(arg0 + 0x7C));
+    func_0020B428((f32 *)(arg0 + 0xF0), (f32 *)(arg0 + 0x100));
+    VuAddScaled(arg0 + 0x130, arg0 + 0xC0, arg0 + 0xD0, Since1D7520(now, (Time1D7520 *)(arg0 + 0x74)));
+    if (((int)(*(s64 *)arg0 << 26 >> 32) & 3) == 0)
+    {
+        f32 rate = *(f32 *)(arg0 + 0x7C) * 2.0f;
+        f32 x = rate * func_001B18B8(turn.x);
+        f32 y = rate * func_001B18B8(turn.y);
+        f32 z = rate * func_001B18B8(turn.z);
+        f32 *spin = (f32 *)(arg0 + 0xA0);
+        spin[0] = x;
+        spin[1] = y;
+        spin[2] = z;
+    }
+}
+
+static inline void Set1D7D10(Time1D7520 *to, const Time1D7520 *now)
+{
+    Time1D7520 t;
+    f32 sum = now->whole + now->part;
+    t.whole = (f32)(int)sum;
+    t.part = sum - t.whole;
+    *to = t;
+}
+
+static inline f32 Moved1D7D10(const f32 *a, const f32 *b)
+{
+    f32 x = a[0] - b[0];
+    f32 y = a[1] - b[1];
+    f32 z = a[2] - b[2];
+    return x * x + y * y + z * z;
+}
+
+static inline f32 Turned1D7D10(const f32 *a, const f32 *b, f32 radius)
+{
+    f32 dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+    return 2.0f * (1.0f - dot * dot) * radius * radius;
+}
+
+static inline void Copy1D7D10(f32 *to, const f32 *from)
+{
+    to[0] = from[0];
+    to[1] = from[1];
+    to[2] = from[2];
+    to[3] = from[3];
+}
+
+static inline f32 SinceP1D7D10(const Time1D7520 *t, const Time1D7520 *from)
+{
+    return t->whole - from->whole + t->part - from->part;
+}
+
+// Decides whether a core has rested long enough: 1 it moved, 2 still waiting, 3 it can go to sleep.
+int func_001D7D10(char *arg0, const Time1D7520 *arg1)
+{
+    do
+    {
+        if (Moved1D7D10((f32 *)(arg0 + 0xC0), (f32 *)(arg0 + 0x1A0)) > 0.0001f)
+            break;
+        if (Turned1D7D10((f32 *)(arg0 + 0xF0), (f32 *)(arg0 + 0x180), *(f32 *)(arg0 + 4)) > 0.000025f)
+            break;
+        if (SinceP1D7D10(arg1, (Time1D7520 *)(arg0 + 0x170)) > *(f32 *)(*(char **)(arg0 + 0xC) + 0x88))
+            return 3;
+        return 2;
+    } while (0);
+    Copy1D7D10((f32 *)(arg0 + 0x180), (f32 *)(arg0 + 0xF0));
+    VuCopy(arg0 + 0x1A0, arg0 + 0xC0);
+    Set1D7D10((Time1D7520 *)(arg0 + 0x170), arg1);
+    do
+    {
+        if (Moved1D7D10((f32 *)(arg0 + 0xC0), (f32 *)(arg0 + 0x1B0)) > 0.010000001f)
+            break;
+        if (Turned1D7D10((f32 *)(arg0 + 0xE0), (f32 *)(arg0 + 0x190), *(f32 *)(arg0 + 4)) > 0.040000003f)
+            break;
+        if (SinceP1D7D10(arg1, (Time1D7520 *)(arg0 + 0x178)) > 4.0f)
+            return 3;
+        return 1;
+    } while (0);
+    Copy1D7D10((f32 *)(arg0 + 0x190), (f32 *)(arg0 + 0xE0));
+    VuCopy(arg0 + 0x1B0, arg0 + 0xC0);
+    Set1D7D10((Time1D7520 *)(arg0 + 0x178), arg1);
+    return 1;
+}

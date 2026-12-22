@@ -1244,3 +1244,150 @@ int func_00205D80(f32 *arg0, f32 arg1)
     arg0[10] = c.z;
     return 1;
 }
+
+extern "C" f32 func_00246FA0__Ff(f32);
+extern "C" f32 func_00247170__Ff(f32);
+
+// Writes the rotation matrix of three angles scaled by a factor (an angle of zero skips its sine and cosine).
+void func_002064C0(f32 *arg0, const f32 *arg1, f32 arg2)
+{
+    f32 sx, cx, sy, cy, sz, cz;
+    if (arg1[0] != 0.0f)
+    {
+        cx = func_00246FA0__Ff(arg1[0] * arg2);
+        sx = func_00247170__Ff(arg1[0] * arg2);
+    }
+    else
+    {
+        cx = 1.0f;
+        sx = 0.0f;
+    }
+    if (arg1[1] != 0.0f)
+    {
+        cy = func_00246FA0__Ff(arg1[1] * arg2);
+        sy = func_00247170__Ff(arg1[1] * arg2);
+    }
+    else
+    {
+        cy = 1.0f;
+        sy = 0.0f;
+    }
+    if (arg1[2] != 0.0f)
+    {
+        cz = func_00246FA0__Ff(arg1[2] * arg2);
+        sz = func_00247170__Ff(arg1[2] * arg2);
+    }
+    else
+    {
+        cz = 1.0f;
+        sz = 0.0f;
+    }
+    VuSetZero(arg0 + 12);
+    arg0[0] = cy * cz + sy * sx * sz;
+    arg0[1] = sy * sx * cz - cy * sz;
+    arg0[2] = sy * cx;
+    arg0[4] = cx * sz;
+    arg0[5] = cx * cz;
+    arg0[6] = -sx;
+    arg0[8] = sx * cy * sz - sy * cz;
+    arg0[9] = sx * cy * cz + sy * sz;
+    arg0[10] = cy * cx;
+}
+
+struct Quad206328 { f32 x, y, z, w; } __attribute__((aligned(16)));
+struct Order206328 { int axis[5]; };
+extern const Order206328 data_002ACAA8;
+
+// Makes a vector one unit long; returns 0 and leaves it alone when it is too short.
+static inline int Normalize206110(f32 *v)
+{
+    f32 len = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    if (len < 1e-10f)
+        return 0;
+    f32 inv = 1.0f / sqrtf(len);
+    v[0] *= inv;
+    v[1] *= inv;
+    v[2] *= inv;
+    return 1;
+}
+
+// Builds a matrix whose row arg2 is arg1 (normalized); the other two rows are perpendicular to it.
+void func_00206110(char *arg0, const Quad206328 *arg1, int arg2)
+{
+    Quad206328 a;
+    VuVec b, c;
+    a = *arg1;
+    Normalize206110(&a.x);
+    b.x = a.y;
+    b.y = a.z - a.x;
+    b.z = -a.y;
+    if (Normalize206110(&b.x) == 0)
+    {
+        b.x = a.z;
+        b.y = -a.z;
+        b.z = a.y - a.x;
+        Normalize206110(&b.x);
+    }
+    VuCross(&c, &b, &a);
+    Order206328 order = data_002ACAA8;
+    int i = arg2, j = arg2 + 1, k = arg2 + 2;
+    VuCopy(arg0 + order.axis[i] * 0x10, &a);
+    VuCopy(arg0 + order.axis[j] * 0x10, &c);
+    VuCopy(arg0 + order.axis[k] * 0x10, &b);
+}
+
+struct Row206328 { f32 k[4]; };
+
+struct Mat206328
+{
+    Row206328 row[3];
+
+    void set(int i, int j, f32 v) { row[i].k[j] = v; }
+    void setColumn(int j, const VuVec *v)
+    {
+        set(0, j, v->x);
+        set(1, j, v->y);
+        set(2, j, v->z);
+    }
+};
+
+// func_00206110 with the axes as columns.
+void func_00205EB0(Mat206328 *arg0, const Quad206328 *arg1, int arg2)
+{
+    Quad206328 a;
+    VuVec b, c;
+    a = *arg1;
+    Normalize206110(&a.x);
+    b.x = a.y;
+    b.y = a.z - a.x;
+    b.z = -a.y;
+    if (Normalize206110(&b.x) == 0)
+    {
+        b.x = a.z;
+        b.y = -a.z;
+        b.z = a.y - a.x;
+        Normalize206110(&b.x);
+    }
+    VuCross(&c, &b, &a);
+    Order206328 order = data_002ACAA8;
+    int j = arg2 + 1, k = arg2 + 2;
+    arg0->setColumn(order.axis[arg2], (VuVec *)&a);
+    arg0->setColumn(order.axis[j], &c);
+    arg0->setColumn(order.axis[k], &b);
+}
+
+// The same with the last axis perpendicular to arg3.
+void func_00206328(Mat206328 *arg0, const Quad206328 *arg1, int arg2, const void *arg3)
+{
+    Quad206328 a;
+    VuVec b, c;
+    a = *arg1;
+    Normalize206110(&a.x);
+    VuCrossNormal(&b, &a, arg3);
+    VuCross(&c, &b, &a);
+    Order206328 order = data_002ACAA8;
+    int j = arg2 + 1, k = arg2 + 2;
+    arg0->setColumn(order.axis[arg2], (VuVec *)&a);
+    arg0->setColumn(order.axis[j], &c);
+    arg0->setColumn(order.axis[k], &b);
+}

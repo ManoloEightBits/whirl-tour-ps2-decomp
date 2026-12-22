@@ -1360,3 +1360,243 @@ void func_00212508(char *arg0, void *arg1, void *arg2)
     VuCopy(arg2, &hi);
 }
 #endif
+
+extern "C" void func_00212988(int *, u16 *, const f32 *, f32 *);
+extern "C" char data_0027C0D8;
+
+static inline const f32 *Point2137E8(int *mesh, int i)
+{
+    return (const f32 *)((char *)mesh + *mesh) + i * 4;
+}
+
+static inline u16 *Next2137E8(u16 *e)
+{
+    return (u16 *)((char *)e + *(int *)(((int)e & 0xC) + &data_0027C0D8));
+}
+
+// Squared distance of a point to an edge of the mesh: to the line when the point falls between the two ends, or to
+// the end on whose side it is.
+f32 func_002137E8(const f32 *arg0, int *arg1, u16 *arg2)
+{
+    f32 side[2];
+    func_00212988(arg1, arg2, arg0, side);
+    if ((((int *)side)[0] | ((int *)side)[1]) >= 0)
+    {
+        const f32 *a = Point2137E8(arg1, *arg2);
+        const f32 *b = Point2137E8(arg1, *Next2137E8(arg2));
+        VuVec c;
+        VuCrossFrom(&c, a, b, arg0);
+        f32 x = a[0] - b[0];
+        f32 y = a[1] - b[1];
+        f32 z = a[2] - b[2];
+        f32 inv = 1.0f / (x * x + y * y + z * z);
+        return (c.x * c.x + c.y * c.y + c.z * c.z) * inv;
+    }
+    if (side[0] < 0.0f)
+    {
+        const f32 *a = Point2137E8(arg1, *arg2);
+        f32 x = arg0[0] - a[0];
+        f32 y = arg0[1] - a[1];
+        f32 z = arg0[2] - a[2];
+        return x * x + y * y + z * z;
+    }
+    const f32 *b = Point2137E8(arg1, *Next2137E8(arg2));
+    f32 x = arg0[0] - b[0];
+    f32 y = arg0[1] - b[1];
+    f32 z = arg0[2] - b[2];
+    return x * x + y * y + z * z;
+}
+
+extern "C" void func_002141E8__FPCcT0Pv(const void *, const void *, void *);
+extern "C" f32 sqrtf(f32);
+
+// Raises *arg2 to the largest distance from arg1 to a corner of the mesh and *arg3 to the largest one to an edge.
+void func_00212640(char *arg0, const f32 *arg1, f32 *arg2, f32 *arg3)
+{
+    char *tri = arg0 + 0x10;
+    f32 edge = 0.0f;
+    f32 corner = 0.0f;
+    for (int i = *(s16 *)(arg0 + 0xC) - 1; i >= 0; i--, tri += 0x10)
+    {
+        VuVec n, d, c;
+        u16 *e = (u16 *)(tri + 4);
+        func_002141E8__FPCcT0Pv(e, arg0, &n);
+        f32 inv = 1.0f / (n.x * n.x + n.y * n.y + n.z * n.z);
+        for (int k = 2; k >= 0; k--)
+        {
+            const f32 *p = (const f32 *)(arg0 + *(int *)arg0) + *e * 4;
+            d.x = p[0] - arg1[0];
+            d.y = p[1] - arg1[1];
+            d.z = p[2] - arg1[2];
+            f32 len = d.x * d.x + d.y * d.y + d.z * d.z;
+            if (len > corner)
+                corner = len;
+            VuCross(&c, &d, &n);
+            f32 dist = (c.x * c.x + c.y * c.y + c.z * c.z) * inv;
+            if (dist > edge)
+                edge = dist;
+            e += 2;
+        }
+    }
+    corner = sqrtf(corner);
+    if (corner > *arg2)
+        *arg2 = corner;
+    if (arg3 != 0)
+    {
+        edge = sqrtf(edge);
+        if (edge > *arg3)
+            *arg3 = edge;
+    }
+}
+
+extern "C" char data_0027C0E8;
+extern "C" void func_00212A70(int *, u16 *, const f32 *, int *);
+
+static inline f32 Line2134C8(int *mesh, u16 *e, const f32 *p)
+{
+    const f32 *a = Point2137E8(mesh, *e);
+    const f32 *b = Point2137E8(mesh, *Next2137E8(e));
+    VuVec c;
+    VuCrossFrom(&c, a, b, p);
+    f32 x = a[0] - b[0];
+    f32 y = a[1] - b[1];
+    f32 z = a[2] - b[2];
+    f32 inv = 1.0f / (x * x + y * y + z * z);
+    return (c.x * c.x + c.y * c.y + c.z * c.z) * inv;
+}
+
+static inline f32 Corner2134C8(int *mesh, u16 *e, const f32 *p)
+{
+    const f32 *a = Point2137E8(mesh, *e);
+    f32 x = p[0] - a[0];
+    f32 y = p[1] - a[1];
+    f32 z = p[2] - a[2];
+    return x * x + y * y + z * z;
+}
+
+// Squared distance of a point to a triangle: to its plane when it is over it, or else to the nearest edge or corner.
+f32 func_002134C8(int *arg0, char *arg1, const f32 *arg2)
+{
+    int side[4];
+    u16 *first = (u16 *)(arg1 + 4);
+    func_00212A70(arg0, first, arg2, side);
+    if ((side[0] | side[1] | side[2]) >= 0)
+    {
+        VuVec n;
+        const f32 *a = Point2137E8(arg0, *first);
+        const f32 *b = Point2137E8(arg0, *Next2137E8(first));
+        const f32 *c = Point2137E8(arg0, *(u16 *)((char *)first + *(int *)(((int)first & 0xC) + &data_0027C0E8)));
+        VuCrossFrom(&n, a, c, b);
+        f32 len = n.x * n.x + n.y * n.y + n.z * n.z;
+        f32 dist = (n.x * arg2[0] + n.y * arg2[1] + n.z * arg2[2]) - (n.x * a[0] + n.y * a[1] + n.z * a[2]);
+        f32 inv = 1.0f / len;
+        return dist * dist * inv;
+    }
+    f32 best = 1e20f;
+    u16 *e = (u16 *)(arg1 + 0xC);
+    f32 zero = 0.0f;
+    int i = 2;
+    f32 one = 1.0f;
+    for (; i >= 0; i--, e -= 2)
+    {
+        f32 s[2];
+        func_00212988(arg0, e, arg2, s);
+        f32 dist;
+        if (s[0] < zero)
+            dist = Corner2134C8(arg0, e, arg2);
+        else if (s[1] < zero)
+            continue;
+        else
+        {
+            const f32 *a = Point2137E8(arg0, *e);
+            const f32 *b = Point2137E8(arg0, *Next2137E8(e));
+            VuVec c;
+            VuCrossFrom(&c, a, b, arg2);
+            f32 x = a[0] - b[0];
+            f32 y = a[1] - b[1];
+            f32 z = a[2] - b[2];
+            f32 inv = one / (x * x + y * y + z * z);
+            dist = (c.x * c.x + c.y * c.y + c.z * c.z) * inv;
+        }
+        if (dist < best)
+            best = dist;
+    }
+    return best;
+}
+
+extern "C" void VecCross208410(void *, const void *, const void *);
+
+struct Vec212C00 : VuVec
+{
+    Vec212C00() {}
+};
+
+struct Side212C00
+{
+    char *mPoints;
+    int field_0x4;
+    char *mCore;              // 0x8
+};
+
+struct EdgePair212C00
+{
+    EdgePair212C00(u16 *a, u16 *b, Side212C00 *sa, Side212C00 *sb);
+
+    const f32 *mFrom;
+    const f32 *mTo;           // 0x4
+    char field_0x8[0x8];
+    Vec212C00 mAt[2];         // 0x10
+    VuVec mDirA;              // 0x30
+    VuVec mDirB;              // 0x40
+    u16 *mEdgeA;              // 0x50
+    u16 *mEdgeB;              // 0x54
+    Side212C00 *mSideA;       // 0x58
+    Side212C00 *mSideB;       // 0x5C
+    VuVec mCross;             // 0x60
+};
+
+static inline const f32 *Point212C00(const Side212C00 *s, const u16 *e)
+{
+    return (const f32 *)(s->mPoints + *e * 0x10);
+}
+
+// Puts an edge of one shape into the space of another one, with both directions and their cross product.
+EdgePair212C00::EdgePair212C00(u16 *a, u16 *b, Side212C00 *sa, Side212C00 *sb)
+{
+    mEdgeB = b;
+    mEdgeA = a;
+    VuVec dir, world;
+    VuVec *dirA = &mDirA;
+    {
+        const f32 *p = Point212C00(sa, a);
+        const f32 *q = Point212C00(sa, Next2137E8(a));
+        f32 x = q[0] - p[0];
+        f32 y = q[1] - p[1];
+        f32 z = q[2] - p[2];
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
+    }
+    VuDotRows((VuMat *)(sa->mCore + 0x20), &dir, &world);
+    VuRowsMulVec((VuMat *)(sb->mCore + 0x20), &world, dirA);
+    mSideA = sa;
+    mSideB = sb;
+    VuVec *at0 = &mAt[0];
+    VuDotRowsAdd((VuMat *)(sa->mCore + 0x20), Point212C00(sa, mEdgeA), &world);
+    VuRowsMulPoint((VuMat *)(sb->mCore + 0x20), &world, at0);
+    VuVec *at1 = &mAt[1];
+    VuDotRowsAdd((VuMat *)(sa->mCore + 0x20), Point212C00(sa, Next2137E8(mEdgeA)), &world);
+    VuRowsMulPoint((VuMat *)(sb->mCore + 0x20), &world, at1);
+    const f32 *from = Point212C00(sb, mEdgeB);
+    const f32 *to = Point212C00(sb, Next2137E8(mEdgeB));
+    mFrom = from;
+    mTo = to;
+    f32 x = to[0] - from[0];
+    f32 y = to[1] - from[1];
+    f32 z = to[2] - from[2];
+    VuVec *dirB = &mDirB;
+    dirB->x = x;
+    dirB->y = y;
+    dirB->z = z;
+    VecCross208410(&mCross, dirA, dirB);
+}

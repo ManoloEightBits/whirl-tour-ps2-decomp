@@ -599,8 +599,6 @@ f32 func_001CA7D8(char *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x001CAE70: 38 of 39 words differ
 struct Bit64_1CAE70 {
     u64 pad : 50;
     u64 mode : 4;
@@ -636,7 +634,6 @@ void func_001CAE70(char *arg0, char *arg1)
     *(int *)(temp_a1 + 0xC) = 0;
     *(char **)(*(char **)(temp_a1 + 0x10) + 0x24) = temp_a1;
 }
-#endif
 
 extern "C" void func_001D5D50__FPci(int, void *);
 

@@ -1055,7 +1055,6 @@ void func_001983F0(UnkList1986D8 *arg0, int arg1, int arg2)
 struct UnkBuf2670A0 { int a; int b; u64 *mPtr08; };
 extern UnkBuf2670A0 data_002670A0;
 
-#ifdef NON_MATCHING
 void func_0019F2B8()
 {
     *data_002670A0.mPtr08++ = 0x10000003ULL;
@@ -1067,4 +1066,3 @@ void func_0019F2B8()
     *data_002670A0.mPtr08++ = 1ULL;
     *data_002670A0.mPtr08++ = 0x45ULL;
 }
-#endif

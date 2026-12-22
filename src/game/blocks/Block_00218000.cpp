@@ -971,3 +971,225 @@ void func_00218ED8(char *arg0, const f32 *arg1)
     }
 }
 #endif
+
+extern "C" void func_001D8760__FPCcT0PCvT2Pf(const char *, const char *, const void *, const void *, void *);
+extern "C" f32 func_002081A0__FP5Vec3f(void *);
+
+// Spring between two anchors: a force along the line that joins them, with damping and a limit on one side.
+void func_0021BAF0(char *arg0, const f32 *arg1)
+{
+    char *at0 = arg0 + 0x30;
+    char *at1 = arg0 + 0x70;
+    char *a = *(char **)(*(char **)(arg0 + 0x18) + 0x9C);
+    char *b = *(char **)(*(char **)(arg0 + 0x58) + 0x9C);
+    VuVec pa, pb, dir, vel, push;
+    char unused[0x120];  // the game's frame has this room and never touches it
+    MatTransformPoint209AD8(a + 0x100, at0, &pa);
+    MatTransformPoint209AD8(b + 0x100, at1, &pb);
+    dir.x = pa.x - pb.x;
+    dir.y = pa.y - pb.y;
+    dir.z = pa.z - pb.z;
+    f32 len = func_002081A0__FP5Vec3f(&dir);
+    if (len < 1e-10f)
+        return;
+    f32 force = (len - *(f32 *)(arg0 + 0xA4)) * *(f32 *)(arg0 + 0xAC);
+    func_001D8760__FPCcT0PCvT2Pf(b, a, at1, at0, &vel);
+    f32 speed = vel.x * dir.x + vel.y * dir.y + vel.z * dir.z;
+    f32 damp;
+    if (speed < 0.0f)
+        damp = *(f32 *)(arg0 + 0xB0);
+    else
+        damp = *(f32 *)(arg0 + 0xD0);
+    force -= damp * speed;
+    f32 limit = *(f32 *)(arg0 + 0xD4);
+    f32 low = -limit;
+    f32 back = -force;
+    if (back < low)
+        back = low;
+    else if (back > limit)
+        back = limit;
+    f32 dt = *arg1;
+    f32 f = force * dt;
+    back *= dt;
+    VuScale(&push, &dir, f);
+    func_001D9248(b, &pb, &push);
+    VuScale(&push, &dir, back);
+    func_001D9248(a, &pa, &push);
+}
+
+extern "C" void VecNormalize208288__FP5Vec3f(void *);
+extern "C" void func_00208120(void *, const void *, const void *, f32);
+
+// Moves the two points that a camera follows: along the line between the anchors, above them.
+void func_00219198(char *arg0, f32 arg1)
+{
+    VuVec dir, pa, pb, to, look;
+    char *vt = *(char **)arg0;
+    char *list = (*(char *(**)(char *))(vt + 0x1C))(arg0 + *(s16 *)(vt + 0x18));
+    for (int i = *(u16 *)(list + 2) - 1; i >= 0; i--)
+    {
+        char *obj = (*(char ***)(list + 4))[i];
+        if (!((int)(*(u64 *)obj >> 2) & 3))
+            func_001F48A0(**(int **)(obj + 0x60));
+    }
+    char *at = arg0 + 0xF0;
+    f32 up = *(f32 *)(*(char **)(arg0 + 0xC0) + 0x1C);
+    f32 lookUp = *(f32 *)(*(char **)(arg0 + 0xC4) + 0x1C);
+    f32 away = *(f32 *)(*(char **)(arg0 + 0xC8) + 0x1C);
+    f32 rate = *(f32 *)(*(char **)(arg0 + 0xCC) + 0x1C);
+    char *a = *(char **)(*(char **)(arg0 + 0x18) + 0x9C);
+    char *b = *(char **)(*(char **)(arg0 + 0x58) + 0x9C);
+    MatTransformPoint209AD8(a + 0x100, arg0 + 0x30, &pa);
+    MatTransformPoint209AD8(b + 0x100, arg0 + 0x70, &pb);
+    dir.x = pa.x - pb.x;
+    dir.y = pa.y - pb.y;
+    dir.z = pa.z - pb.z;
+    VecNormalize208288__FP5Vec3f(&dir);
+    dir.y = 0.0f;
+    VuAddScaled(&to, &pa, &dir, away);
+    to.y -= up;
+    func_00208120(at, at, &to, rate * arg1);
+    VuAddScaled(&look, &pa, &dir, 0.0f);
+    look.y -= lookUp;
+    if (*(int *)(arg0 + 0x110) == 0)
+    {
+        *(int *)(arg0 + 0x110) = 1;
+        VuCopy(arg0 + 0x100, &look);
+        return;
+    }
+    func_00208120(arg0 + 0x100, arg0 + 0x100, &look, rate);
+}
+
+struct List21B728
+{
+    u16 mCapacity;
+    u16 mCount;
+    char **mElems;
+
+    int len() const { return mCount; }
+    char *at(int i) const { return mElems[i]; }
+};
+
+// Spring of two anchors that can break: past its longest length it tells its listeners and deletes itself.
+void func_0021B728(char *arg0, const f32 *arg1)
+{
+    char *end0 = arg0 + 0x10;
+    char *end1 = arg0 + 0x50;
+    char *a = *(char **)(*(char **)(end0 + 8) + 0x9C);
+    char *b = *(char **)(*(char **)(end1 + 8) + 0x9C);
+    VuVec dir, pa, pb, vel, push;
+    MatTransformPoint209AD8(a + 0x100, end0 + 0x20, &pa);
+    MatTransformPoint209AD8(b + 0x100, end1 + 0x20, &pb);
+    dir.x = pa.x - pb.x;
+    dir.y = pa.y - pb.y;
+    dir.z = pa.z - pb.z;
+    f32 len = func_002081A0__FP5Vec3f(&dir);
+    if (len < 1e-10f)
+        return;
+    if (len > *(f32 *)(arg0 + 0xB8) && *(int *)(arg0 + 0xBC) == 1)
+    {
+        for (int i = ((List21B728 *)(arg0 + 0xC0))->len() - 1; i >= 0; i--)
+        {
+            char *l = ((List21B728 *)(arg0 + 0xC0))->at(i);
+            char *vt = *(char **)l;
+            (*(void (**)(char *, char *))(vt + 0xC))(l + *(s16 *)(vt + 8), arg0);
+        }
+        if (arg0 != 0)
+        {
+            char *vt = *(char **)arg0;
+            (*(void (**)(char *, int))(vt + 0x3C))(arg0 + *(s16 *)(vt + 0x38), 3);
+        }
+        return;
+    }
+    f32 force = (len - *(f32 *)(arg0 + 0xA4)) * *(f32 *)(arg0 + 0xAC);
+    func_001D8760__FPCcT0PCvT2Pf(b, a, end1 + 0x20, end0 + 0x20, &vel);
+    f32 speed = dir.x * vel.x + dir.y * vel.y + dir.z * vel.z;
+    force -= *(f32 *)(arg0 + 0xB0) * speed;
+    f32 drag = *(f32 *)(arg0 + 0xB4);
+    VuScale(&push, &dir, force * *arg1);
+    VuAddScaled(&push, &push, &vel, -*arg1 * drag);
+    if (*(u8 *)(b + 0x70) < 8)
+        func_001D9248(b, &pb, &push);
+    if (*(u8 *)(a + 0x70) < 8)
+    {
+        push.x = -push.x;
+        push.y = -push.y;
+        push.z = -push.z;
+        func_001D9248(a, &pa, &push);
+    }
+}
+
+#ifdef NON_MATCHING
+// 0x002193B8: 112 of 161 words: the game keeps one pointer per array argument and addresses the three vector arrays from the last one.
+struct Vec2193B8 : VuVec
+{
+    Vec2193B8() {}
+};
+
+struct End2193B8
+{
+    char field_0x0[0x8];
+    char *mObj;               // 0x8
+    char field_0xC[0x14];
+    VuVec mPos;               // 0x20
+    char field_0x30[0x10];
+};
+
+struct Bar2193B8
+{
+    char field_0x0[0x10];
+    End2193B8 mEnd[4];        // 0x10
+    char field_0x110[0x14];
+    f32 mForce;               // 0x124
+};
+
+// Pulls two pairs of anchors so that their distances stay equal (anti-roll bar).
+void func_002193B8(char *arg0, f32 *arg1)
+{
+    char *core[4];
+    int i;
+    for (i = 0; i < 4; i++)
+        core[i] = *(char **)(((Bar2193B8 *)arg0)->mEnd[i].mObj + 0xA0);
+    Vec2193B8 dir[2];
+    Vec2193B8 pa[4];
+    Vec2193B8 pb[4];
+    f32 len[2];
+    int k;
+    for (k = 1; k >= 0; k--)
+    {
+        i = 1 - k;
+        char *a = *(char **)(((Bar2193B8 *)arg0)->mEnd[i * 2].mObj + 0xA0);
+        char *b = *(char **)(((Bar2193B8 *)arg0)->mEnd[i * 2 + 1].mObj + 0xA0);
+        MatTransformPoint209AD8(a + 0x100, &((Bar2193B8 *)arg0)->mEnd[i * 2].mPos, &pa[i]);
+        MatTransformPoint209AD8(b + 0x100, &((Bar2193B8 *)arg0)->mEnd[i * 2 + 1].mPos, &pb[i]);
+        f32 x = pa[i].x - pb[i].x;
+        f32 y = pa[i].y - pb[i].y;
+        f32 z = pa[i].z - pb[i].z;
+        dir[i].x = x;
+        dir[i].y = y;
+        dir[i].z = z;
+        len[i] = func_002081A0__FP5Vec3f(&dir[i]);
+    }
+    VuVec push;
+    f32 force = (len[1] - len[0]) * ((Bar2193B8 *)arg0)->mForce * arg1[0];
+    for (i = 0; i < 2; i++)
+    {
+        VuScale(&push, &dir[i], force);
+        char *b = core[i * 2 + 1];
+        char *a = core[i * 2];
+        if (*(u8 *)(b + 0x70) < 8)
+            func_001D9248(b, &pb[i], &push);
+        if (*(u8 *)(a + 0x70) < 8)
+        {
+            f32 x = -push.x;
+            f32 y = -push.y;
+            f32 z = -push.z;
+            push.x = x;
+            push.y = y;
+            push.z = z;
+            func_001D9248(a, &pa[i], &push);
+        }
+        force = -force;
+    }
+}
+#endif

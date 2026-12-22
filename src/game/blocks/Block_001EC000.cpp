@@ -658,3 +658,47 @@ f32 func_001ED228(char *arg0)
     f32 b = *(f32 *)(arg0 + 8);
     return 2.0f * b * speed * (1.0f / (a + b)) * a;
 }
+
+extern "C" void func_001D9490__FPcPCvN21PvP5VuVec(void *, const void *, const void *, const void *, void *, void *);
+
+static inline void Add1ED000(f32 *a, const f32 *b)
+{
+    f32 x = a[0] + b[0];
+    f32 y = a[1] + b[1];
+    f32 z = a[2] + b[2];
+    a[0] = x;
+    a[1] = y;
+    a[2] = z;
+}
+
+// Pushes the two bodies of a contact by arg1 along its normal, with opposite signs, and adds what each got to its total.
+void func_001ED000(char *arg0, f32 arg1)
+{
+    VuVec local, n;
+    VuVec unused;  // only its room in the frame
+    VuCopy(&n, arg0 + 0xC0);
+    n.x *= arg1;
+    n.y *= arg1;
+    n.z *= arg1;
+    if (!((int)(**(u64 **)(arg0 + 0x100) >> 2) & 3))
+    {
+        VuRowsMulVec(*(char **)(arg0 + 0x1C), &n, &local);
+        char *turn = arg0 + 0x90;
+        char *push = arg0 + 0x70;
+        func_001D9490__FPcPCvN21PvP5VuVec(*(char **)(arg0 + 0x100), *(char **)(arg0 + 0x108), &local, &n, turn, push);
+        Add1ED000((f32 *)(arg0 + 0x30), (f32 *)push);
+        Add1ED000((f32 *)(arg0 + 0x50), (f32 *)turn);
+    }
+    if (!((int)(**(u64 **)(arg0 + 0x104) >> 2) & 3))
+    {
+        n.x = -n.x;
+        n.y = -n.y;
+        n.z = -n.z;
+        VuRowsMulVec(*(char **)(arg0 + 0x20), &n, &local);
+        char *turn = arg0 + 0xA0;
+        char *push = arg0 + 0x80;
+        func_001D9490__FPcPCvN21PvP5VuVec(*(char **)(arg0 + 0x104), *(char **)(arg0 + 0x10C), &local, &n, turn, push);
+        Add1ED000((f32 *)(arg0 + 0x40), (f32 *)push);
+        Add1ED000((f32 *)(arg0 + 0x60), (f32 *)turn);
+    }
+}

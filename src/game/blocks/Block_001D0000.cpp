@@ -743,3 +743,225 @@ int func_001D3F30(char *arg0, const f32 *arg1, f32 arg2)
     return 0;
 }
 #endif
+
+extern "C" int VecNormalize208288__FP5Vec3f(void *);
+extern "C" void func_00208500(f32 *, const f32 *);
+extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" void func_001FD848__FP14UnkCache1FDA70T0(int *, int *);
+
+// Tests a ray against the sphere around an object and reports the point and normal of the hit.
+#ifdef NON_MATCHING
+// 0x001D2F48: 33 of 145 words: the game stores eq[0] and the difference before it reads the direction.
+void func_001D2F48(char *arg0, char *arg1)
+{
+    if (*(int **)(arg1 + 0x40) == 0)
+        *(int **)(arg1 + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(arg1 + 0x14) + 0x94), arg1);
+    if (*(u8 *)(arg1 + 0x78) < 8)
+    {
+        if (*(int *)(*(char **)(arg1 + 0x14) + 0x11C) > **(int **)(arg1 + 0x40))
+            func_001FD848__FP14UnkCache1FDA70T0(*(int **)(arg1 + 0x40), *(int **)(arg1 + 0x40));
+    }
+    VuVec c;
+    f32 eq[3];
+    VuVec d;
+    f32 root[3];
+    VuVec hit, n;
+    VuCopy(&c, *(char **)(arg1 + 0x40) + 0x50);
+    f32 *from = (f32 *)(arg0 + 0x10);
+    f32 x = from[0] - c.x;
+    f32 y = from[1] - c.y;
+    f32 z = from[2] - c.z;
+    f32 r = *(f32 *)(arg1 + 0x98);
+    x *= x;
+    y *= y;
+    z *= z;
+    r *= r;
+    f32 dist = x + y + z;
+    if (dist < r)
+        return;
+    d.x = from[0] - c.x;
+    d.y = from[1] - c.y;
+    d.z = from[2] - c.z;
+    eq[0] = 1.0f;
+    f32 *dir = (f32 *)(arg0 + 0x40);
+    eq[1] = 2.0f * (d.x * dir[0] + d.y * dir[1] + d.z * dir[2]);
+    eq[2] = dist - r;
+    func_00208500(root, eq);
+    if (root[0] < 0.0f)
+        return;
+    f32 t = root[1];
+    if (t < 0.0f)
+    {
+        t = root[2];
+        if (t < 0.0f)
+            return;
+    }
+    VuAddScaled(&hit, from, dir, t);
+    n.x = hit.x - c.x;
+    n.y = hit.y - c.y;
+    n.z = hit.z - c.z;
+    if (VecNormalize208288__FP5Vec3f(&n) != 1)
+    {
+        n.x = 1.0f;
+        n.y = 0.0f;
+        n.z = 0.0f;
+    }
+    char *vt = *(char **)arg0;
+    (*(void (**)(char *, char *, int, int, VuVec *, f32))(vt + 0xC))(arg0 + *(s16 *)(vt + 8), arg1, 0, 0, &n, t);
+}
+#endif
+
+extern "C" void func_00211120__FPfPvT0T0(int, char *, f32 *, f32 *);
+
+// 1 when the box around a sphere touches the box of a node and the two spheres touch as well.
+static inline int Touches1D3590(const f32 *ball, const VuVec *box, f32 half, VuVec *d)
+{
+    f32 reach = half + ball[4];
+    d->x = __builtin_fabsf(box->x - ball[0]);
+    d->y = __builtin_fabsf(box->y - ball[1]);
+    d->z = __builtin_fabsf(box->z - ball[2]);
+    if (d->x > reach)
+        return 0;
+    if (d->y > reach)
+        return 0;
+    if (d->z > reach)
+        return 0;
+    if (d->x * d->x + d->y * d->y + d->z * d->z >= reach * reach * 3.0f)
+        return 0;
+    return 1;
+}
+
+static inline int Near1D3590(const f32 *mid, const char *core, VuVec *at)
+{
+    VuVec d;
+    VuCopy(at, core + 0x130);
+    f32 reach = mid[4] + *(const f32 *)(core + 4);
+    d.x = at->x - mid[0];
+    d.y = at->y - mid[1];
+    d.z = at->z - mid[2];
+    if (d.x * d.x + d.y * d.y + d.z * d.z >= reach * reach)
+        return 0;
+    return 1;
+}
+
+struct List1D3590
+{
+    u16 mCapacity;
+    u16 mCount;
+    char **mElems;
+
+    int len() const { return mCount; }
+    char *at(int i) const { return mElems[i]; }
+};
+
+// Walks a tree of nodes with a sphere and tests every object near it.
+void func_001D3590(char *arg0, char *arg1, int arg2)
+{
+    VuVec corner, middle, d;
+    f32 size;
+    func_00211120__FPfPvT0T0(arg2, arg1, &corner.x, &size);
+    f32 half = size * 0.5f;
+    middle.x = corner.x + half;
+    middle.y = corner.y + half;
+    middle.z = corner.z + half;
+    if (Touches1D3590((f32 *)arg0, &middle, half, &d))
+    {
+        List1D3590 *kids = (List1D3590 *)(arg1 + 0x18);
+        for (int i = ((List1D3590 *)(arg1 + 0x20))->len() - 1; i >= 0; i--)
+        {
+            char *o = ((List1D3590 *)(arg1 + 0x20))->at(i);
+            if (Near1D3590((f32 *)arg0, *(char **)(*(char **)(o + 0x24) + 0x9C), &d))
+                func_001D3190(arg0, *(char **)(o + 0x24));
+        }
+        for (int k = kids->len() - 1; k >= 0; k--)
+            func_001D3590(arg0, kids->at(k), arg2);
+    }
+}
+
+extern "C" int func_001D2218(char *, const f32 *, const f32 *);
+
+#ifdef NON_MATCHING
+// 0x001D32C8: 18 of 178 words, all float register names in the distance to each core (the game has x, z and the reach in
+// f2, f0 and f1). Tried: squares in place, sums split, order of the reach, do/while(0).
+// Whether the ray passes at less than the radius of a core from its center.
+static inline int Near1D32C8(const char *ray, const char *core, f32 half)
+{
+    VuVec at, d, c;
+    VuCopy(&at, core + 0x130);
+    const f32 *mid = (const f32 *)(ray + 0x30);
+    f32 r = *(const f32 *)(core + 4);
+    f32 x = at.x - mid[0];
+    f32 y = at.y - mid[1];
+    f32 z = at.z - mid[2];
+    d.x = x;
+    d.y = y;
+    d.z = z;
+    x *= x;
+    y *= y;
+    z *= z;
+    f32 reach = *(const f32 *)(ray + 0x50) * half + r;
+    if (x + y + z >= reach * reach)
+        return 0;
+    VuCross(&c, ray + 0x40, &d);
+    if (c.x * c.x + c.y * c.y + c.z * c.z < r * r)
+        return 1;
+    return 0;
+}
+
+// Tests one object, unless the flags of the ray leave its kind out.
+static inline void Test1D32C8(char *ray, char *o)
+{
+    if (o != 0)
+    {
+        int flags = *(int *)(ray + 0x54);
+        if ((flags & 1) && *(int *)(o + 0x1C) != 0)
+            return;
+        if ((flags & 2) && !(*(u8 *)(o + 0x78) & 0x10))
+            return;
+        if ((flags & 4) && (*(u8 *)(o + 0x78) & 0x10))
+            return;
+    }
+    switch (*(int *)o)
+    {
+    case 3:
+        func_001D2F48(ray, o);
+        break;
+    case 2:
+    {
+        char *surface = *(char **)(o + 0x84);
+        char *vt = *(char **)surface;
+        (*(void (**)(char *, char *, char *))(vt + 0x3C))(surface + *(s16 *)(vt + 0x38), ray, o);
+        break;
+    }
+    }
+}
+
+// Walks a tree of nodes with a ray and tests every object near it.
+void func_001D32C8(char *arg0, char *arg1, int arg2)
+{
+    VuVec low, high;
+    f32 size;
+    func_00211120__FPfPvT0T0(arg2, arg1, &low.x, &size);
+    high.x = low.x + size;
+    high.y = low.y + size;
+    high.z = low.z + size;
+    if (func_001D2218(arg0, &low.x, &high.x))
+    {
+        List1D3590 *kids = (List1D3590 *)(arg1 + 0x18);
+        int i = ((List1D3590 *)(arg1 + 0x20))->len() - 1;
+        if (i >= 0)
+        {
+            f32 half = 0.5f;
+            do
+            {
+                char *o = ((List1D3590 *)(arg1 + 0x20))->at(i);
+                if (Near1D32C8(arg0, *(char **)(*(char **)(o + 0x24) + 0x9C), half))
+                    Test1D32C8(arg0, *(char **)(o + 0x24));
+                i--;
+            } while (i >= 0);
+        }
+        for (int k = kids->len() - 1; k >= 0; k--)
+            func_001D32C8(arg0, kids->at(k), arg2);
+    }
+}
+#endif

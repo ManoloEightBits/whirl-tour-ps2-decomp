@@ -17,6 +17,7 @@ import verify  # noqa: E402
 import add_funcs  # noqa: E402
 import auto_variants  # noqa: E402
 import diff_func  # noqa: E402
+import helper_variants  # noqa: E402
 import m2c_ee  # noqa: E402
 import m2c_sweep  # noqa: E402
 import audit_symbols  # noqa: E402
@@ -79,6 +80,16 @@ class ToolsUnitTests(unittest.TestCase):
     def test_symbols_sorted_and_nonempty(self):
         syms = verify.load_symbols()
         self.assertGreater(len(syms), 5000)
+
+    def test_li64_steps_follow_the_retail_assembler(self):
+        self.assertEqual(verify.li64_steps(0xfffffcffffffffff),
+                         [('addiu', -769), ('dsll', 16), ('ori', 0xffff), ('dsll', 16), ('ori', 0xffff)])
+        self.assertEqual(verify.li64_steps(0xffff0000), [('ori', 0xffff), ('dsll', 16)])
+        self.assertEqual(verify.li64_steps(0xffffffff), [('ori', 0xffff), ('dsll', 16), ('ori', 0xffff)])
+
+    def test_helper_variants_split_and_rename(self):
+        self.assertEqual(helper_variants.split_bodies('    a;\n---\n    b;\n    c;\n'), ['    a;', '    b;\n    c;'])
+        self.assertEqual(helper_variants.rename('Near(x) + NearBy(y)', 'Near', 2), 'Near_2(x) + NearBy(y)')
 
     def test_cli_help_smoke(self):
         scripts = [

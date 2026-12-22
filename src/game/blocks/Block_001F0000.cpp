@@ -1616,3 +1616,85 @@ int func_001F21A8(char *arg0)
     return 1;
 }
 #endif
+
+extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(const char *, const void *, void *);
+extern "C" void CacheDotRows1FDFF0__FPCcPCvPv(const char *, const void *, void *);
+extern "C" void CacheDotRows1FE030__FPCcPCvPv(const char *, const void *, void *);
+extern "C" void func_00212A70(int, u16 *, f32 *, int *);
+extern "C" void func_002141E8__FPCcT0Pv(const void *, const void *, void *);
+extern "C" char data_0027C0D8;
+
+struct Flags1F08A8 { u64 low : 40; u64 state : 2; u64 high : 22; };
+
+// Fills a contact of a point with a face: normal, position, distance and the direction of the edge.
+void func_001F08A8(char *arg0, const void *arg1, u16 *arg2, char *arg3, char *arg4)
+{
+    VuVec at, n, out, edge;
+    VuCopy(arg4 + 0x20, arg1);
+    CacheRowsMulPoint1FDEF8__FPCcPCvPv(*(char **)(arg3 + 8), arg1, &at);
+    if (*(u8 *)(arg0 + 0x5E) == 1)
+    {
+
+        *(u8 *)(arg0 + 0x5E) = 0;
+        func_00212A70(*(int *)(arg3 + 4), arg2, &at.x, (int *)&n);
+        if ((((int *)&n)[0] | ((int *)&n)[1] | ((int *)&n)[2]) < 0)
+            ((Flags1F08A8 *)(arg4 + 0x50))->state = 1;
+    }
+    func_002141E8__FPCcT0Pv(arg2, *(void **)(arg3 + 4), &n);
+    f32 k = *(f32 *)(arg0 + 0x4C);
+    n.x *= k;
+    n.y *= k;
+    n.z *= k;
+    CacheDotRows1FDFF0__FPCcPCvPv(*(char **)(arg3 + 8), &n, &out);
+    f32 *points = *(f32 **)arg3;
+    f32 *a = points + *arg2 * 4;
+    f32 *b = points + *(u16 *)((char *)arg2 + *(int *)(((int)arg2 & 0xC) + &data_0027C0D8)) * 4;
+    *(f32 *)(arg0 + 0x58) = (n.x * at.x + n.y * at.y + n.z * at.z) - (n.x * a[0] + n.y * a[1] + n.z * a[2]);
+    VuScale(arg4, &out, -1.0f);
+    f32 x = b[0] - a[0];
+    f32 y = b[1] - a[1];
+    f32 z = b[2] - a[2];
+    edge.x = x;
+    edge.y = y;
+    edge.z = z;
+    CacheDotRows1FE030__FPCcPCvPv(*(char **)(arg3 + 8), &edge, arg4 + 0x80);
+}
+
+extern "C" void func_00214408__FPUsPv(const void *, int, void *);
+extern "C" f32 InvSqrt208110__Ff(f32);
+
+// Fills a contact of a point with an edge: distance to the line, direction and whether it falls beyond an end.
+void func_001F0AB8(char *arg0, const f32 *arg1, char *arg2, int arg3, char *arg4)
+{
+    VuVec a, b, edge, to, n;
+    func_00214408__FPUsPv(arg2, arg3, &a);
+    func_00214408__FPUsPv(arg2 + *(int *)(((int)arg2 & 0xC) + &data_0027C0D8), arg3, &b);
+    edge.x = b.x - a.x;
+    edge.y = b.y - a.y;
+    edge.z = b.z - a.z;
+    to.x = arg1[0] - a.x;
+    to.y = arg1[1] - a.y;
+    to.z = arg1[2] - a.z;
+    f32 inv = InvSqrt208110__Ff(edge.x * edge.x + edge.y * edge.y + edge.z * edge.z);
+    VuCross(&n, &edge, &to);
+    f32 dist = Length208178__8PhysVec3((Vec3f *)&n) * inv;
+    *(f32 *)(arg0 + 0x58) = dist;
+    if (dist * dist > 1e-10f)
+        VuScale(&n, &n, inv / dist);
+    else
+    {
+        n.x = 1.0f;
+        n.y = 0.0f;
+        n.z = 0.0f;
+    }
+    VuCrossNormal(arg4, &edge, &n);
+    VuCopy(arg4 + 0x20, arg1);
+    VuCopy(arg4 + 0x80, &n);
+    if (*(u8 *)(arg0 + 0x5E) == 1)
+    {
+        f32 along = (edge.x * to.x + edge.y * to.y + edge.z * to.z) * (inv * inv);
+        *(u8 *)(arg0 + 0x5E) = 0;
+        if (along < 0.0f || along > 1.0f)
+            ((Flags1F08A8 *)(arg4 + 0x50))->state = 1;
+    }
+}

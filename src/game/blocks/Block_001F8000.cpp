@@ -983,3 +983,32 @@ void func_001FB550(char *arg0, char *arg1, char *arg2, const f32 *arg3)
         VuAddScaled(arg2 + 0xA0, arg2 + 0xA0, arg0 + 0xC0, -arg3[1]);
     }
 }
+
+// Applies the three impulses arg3 of a constraint to its two bodies, with opposite signs.
+void func_001FB190(char *arg0, char *arg1, char *arg2, const f32 *arg3)
+{
+    if (arg1 != 0)
+    {
+        f32 mass = *(f32 *)(arg1 + 0x4C);
+        char *vel = arg1 + 0xB0;
+        VuAddScaled(vel, vel, ((char **)arg0)[0], arg3[0] * mass);
+        VuAddScaled(vel, vel, ((char **)arg0)[1], arg3[1] * mass);
+        VuAddScaled(vel, vel, ((char **)arg0)[2], arg3[2] * mass);
+        char *rot = arg1 + 0xA0;
+        VuAddScaled(rot, rot, arg0 + 0x80, arg3[0]);
+        VuAddScaled(rot, rot, arg0 + 0x90, arg3[1]);
+        VuAddScaled(rot, rot, arg0 + 0xA0, arg3[2]);
+    }
+    if (arg2 != 0)
+    {
+        f32 mass = *(f32 *)(arg2 + 0x4C);
+        char *vel = arg2 + 0xB0;
+        VuAddScaled(vel, vel, ((char **)arg0)[0], -arg3[0] * mass);
+        VuAddScaled(vel, vel, ((char **)arg0)[1], -arg3[1] * mass);
+        VuAddScaled(vel, vel, ((char **)arg0)[2], -arg3[2] * mass);
+        char *rot = arg2 + 0xA0;
+        VuAddScaled(rot, rot, arg0 + 0xB0, -arg3[0]);
+        VuAddScaled(rot, rot, arg0 + 0xC0, -arg3[1]);
+        VuAddScaled(rot, rot, arg0 + 0xD0, -arg3[2]);
+    }
+}

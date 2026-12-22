@@ -1082,3 +1082,107 @@ void func_001DC418(char *arg0, f32 fparg0)
     func_001FC638(*(int *)(arg0 + 4), arg0, &sp10);
 }
 #endif
+
+#include "common/vu0.h"
+
+static inline f32 Speed1DE230(const char *pair, const char *core, int turn)
+{
+    const f32 *v = (const f32 *)(core + 0xB0);
+    const f32 *n = (const f32 *)pair;
+    const f32 *w = (const f32 *)(core + 0xA0);
+    const f32 *r = (const f32 *)(pair + turn);
+    return v[0] * n[0] + v[1] * n[1] + v[2] * n[2] + (w[0] * r[0] + w[1] * r[1] + w[2] * r[2]);
+}
+
+static inline void Mul1DE230(VuVec *d, const f32 *b, const f32 *a)
+{
+    f32 x = a[0] * b[0];
+    f32 y = a[1] * b[1];
+    f32 z = a[2] * b[2];
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+// Solves one contact: from its speed and depth, the push along its axis, applied to both bodies when it is positive.
+void func_001DE230(char *arg0, const f32 *arg1, f32 arg2, f32 arg3)
+{
+    char *pair = *(char **)(arg0 + 0x40);
+    f32 speed = 0.0f;
+    char *a = *(char **)(pair + 0x70);
+    if (a != 0)
+        speed = Speed1DE230(pair, a, 0xC0);
+    char *b = *(char **)(pair + 0x74);
+    if (b != 0)
+        speed -= Speed1DE230(pair, b, 0xD0);
+    f32 depth = arg2 - *(f32 *)(arg0 + 0x58);
+    if (depth < 0.0f)
+        arg3 *= 20.0f;
+    f32 f = (depth * arg3 + speed) * *(f32 *)(pair + 0x68);
+    if (f > 0.0f)
+    {
+        *(f32 *)(arg0 + 0x54) = f * arg1[1];
+        char *c = *(char **)(pair + 0x70);
+        if (c != 0)
+        {
+            VuVec t;
+            Mul1DE230(&t, (const f32 *)(c + 0x40), (const f32 *)(pair + 0xC0));
+            f32 back = -f;
+            VuAddScaled(c + 0xA0, c + 0xA0, &t, back);
+            VuAddScaled(c + 0xB0, c + 0xB0, pair, back * *(f32 *)(c + 0x4C));
+        }
+        char *e = *(char **)(pair + 0x74);
+        if (e != 0)
+        {
+            VuVec t;
+            Mul1DE230(&t, (const f32 *)(e + 0x40), (const f32 *)(pair + 0xD0));
+            VuAddScaled(e + 0xA0, e + 0xA0, &t, f);
+            VuAddScaled(e + 0xB0, e + 0xB0, pair, f * *(f32 *)(e + 0x4C));
+        }
+    }
+    else
+        *(f32 *)(arg0 + 0x54) = 0.0f;
+}
+
+extern "C" void func_00208218(void *);
+
+// Splits the difference between the slides of two contacts along the line between them.
+void func_001DF2D0(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 arg4)
+{
+    f32 sign = 1.0f;
+    if (*(int *)(*(char **)(arg0 + 0x10) + 0x9C) != *(int *)(*(char **)(arg1 + 0x10) + 0x9C))
+        sign = -1.0f;
+    char *a = *(char **)(arg0 + 0x40);
+    char *b = *(char **)(arg1 + 0x40);
+    VuVec slideA, slideB;
+    f32 *at[2];
+    VuVec dir, alongA, alongB, mean, da, db;
+    VuScale(&slideA, a + 0x80, *(f32 *)(arg0 + 0x38));
+    VuAddScaled(&slideA, &slideA, a + 0x90, *(f32 *)(arg0 + 0x3C));
+    VuScale(&slideB, b + 0x80, *(f32 *)(arg1 + 0x38));
+    VuAddScaled(&slideB, &slideB, b + 0x90, *(f32 *)(arg1 + 0x3C));
+    at[0] = (f32 *)(a + 0x20);
+    at[1] = (f32 *)(b + 0x20);
+    f32 x = at[0][0] - at[1][0];
+    f32 y = at[0][1] - at[1][1];
+    f32 z = at[0][2] - at[1][2];
+    dir.x = x;
+    dir.y = y;
+    dir.z = z;
+    func_00208218(&dir);
+    f32 dotA = dir.x * slideA.x + dir.y * slideA.y + dir.z * slideA.z;
+    f32 dotB = dir.x * slideB.x + dir.y * slideB.y + dir.z * slideB.z;
+    VuScale(&alongA, &dir, dotA);
+    VuScale(&alongB, &dir, dotB * sign);
+    mean.x = (alongA.x + alongB.x) * 0.5f;
+    mean.y = (alongA.y + alongB.y) * 0.5f;
+    mean.z = (alongA.z + alongB.z) * 0.5f;
+    VuSubScale(&da, &mean, &alongA, arg4);
+    VuSubScale(&db, &mean, &alongB, arg4 * sign);
+    arg2[0] += da.x;
+    arg2[1] += da.y;
+    arg2[2] += da.z;
+    arg3[0] += db.x;
+    arg3[1] += db.y;
+    arg3[2] += db.z;
+}

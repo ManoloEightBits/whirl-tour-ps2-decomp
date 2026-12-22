@@ -1063,3 +1063,78 @@ void func_001E3AE0(char *arg0, char *arg1)
         }
     }
 }
+
+static inline void Mul1E3C40(VuVec *d, const f32 *b, const f32 *a)
+{
+    f32 x = a[0] * b[0];
+    f32 y = a[1] * b[1];
+    f32 z = a[2] * b[2];
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+// Applies a push of size f along the axis of a contact to its two bodies, with opposite signs.
+static inline void Push1E3C40(char *pair, f32 f)
+{
+    char *a = *(char **)(pair + 0x70);
+    if (a != 0)
+    {
+        VuVec t;
+        Mul1E3C40(&t, (const f32 *)(a + 0x40), (const f32 *)(pair + 0xC0));
+        f32 back = -f;
+        VuAddScaled(a + 0x80, a + 0x80, &t, back);
+        VuAddScaled(a + 0x90, a + 0x90, pair, back * *(f32 *)(a + 0x4C));
+    }
+    char *b = *(char **)(pair + 0x74);
+    if (b != 0)
+    {
+        VuVec t;
+        Mul1E3C40(&t, (const f32 *)(b + 0x40), (const f32 *)(pair + 0xD0));
+        VuAddScaled(b + 0x80, b + 0x80, &t, f);
+        VuAddScaled(b + 0x90, b + 0x90, pair, f * *(f32 *)(b + 0x4C));
+    }
+}
+
+// Applies the solved push of each contact in a list and keeps how many steps in a row it was zero or not.
+int func_001E3C40(char *arg0, char *arg1)
+{
+    int i = 0;
+    for (char *c = *(char **)(arg1 + 0x20); c != 0; c = *(char **)c)
+    {
+        f32 f;
+        if (i >= *(s16 *)(arg1 + 0x40))
+        {
+            f = (*(f32 **)(arg0 + 0x14))[i];
+            if (f > 0.0f)
+            {
+                if (*(int *)(c + 0x60) >= 0)
+                    *(int *)(c + 0x60) = -1;
+                else
+                    (*(int *)(c + 0x60))--;
+            }
+            else if (f == 0.0f)
+            {
+                f = 0.0f;
+                *(int *)(c + 0x60) = 0;
+                goto clamp;
+            }
+            else
+            {
+                if (*(int *)(c + 0x60) < 0)
+                    *(int *)(c + 0x60) = 0;
+                if (++*(int *)(c + 0x60) >= 10)
+                    *(int *)(c + 0x60) = 0;
+            }
+            Push1E3C40(*(char **)(c + 0x40), f);
+        clamp:
+            if (f < 0.0f)
+                f = 0.0f;
+        }
+        else
+            f = 0.0f;
+        *(f32 *)(c + 0x54) = f * *(f32 *)(*(char **)(arg0 + 0x20) + 4);
+        i++;
+    }
+    return 0;
+}

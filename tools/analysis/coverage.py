@@ -20,6 +20,7 @@ import argparse
 import bisect
 import collections
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -36,6 +37,12 @@ REGIONS = {'game': ('Game code', 0x00100000, 0x001C62D0),
            'runtime': ('Runtime & system libraries', 0x00228F30, e.TEXT_BASE + e.TEXT_SIZE)}
 BUCKETS = [(16, '<= 16 B'), (64, '17-64 B'), (256, '65-256 B'), (1024, '257 B-1 KB'),
            (4096, '1-4 KB'), (1 << 30, '> 4 KB')]
+
+
+def has_vu0(text, addr, size):
+    """Whether a function holds a COP2 instruction, lqc2 or sqc2."""
+    words = struct.unpack_from('<%dI' % (size // 4), text, addr - e.TEXT_BASE)
+    return any(w >> 26 in (0x12, 0x36, 0x3E) for w in words)
 
 
 def main():
@@ -83,6 +90,8 @@ def main():
         vleft = [a for a in left if a in virtual]
         print('  unmatched functions in an RTTI vtable: %d (%s bytes); the rest have no vtable to name them'
               % (len(vleft), '{:,}'.format(sum(sizes[a] for a in vleft))))
+        vu0 = [a for a in left if has_vu0(text, a, sizes[a])]
+        print('  unmatched functions with VU0 code: %d (%s bytes)' % (len(vu0), '{:,}'.format(sum(sizes[a] for a in vu0))))
         print('  unmatched by function size:')
         left_b = sum(sizes[a] for a in left)
         prev = 0
