@@ -943,3 +943,13 @@ False positives: a register read before it is written inside the callee, such as
   its callers only with it.
 - **A draft can be wrong and not only different.** The parked `func_00174630` leaned the scooter in state 5; the game does it in 7 and 5
   (`beq` to the start of the branch body). Check where each `beq` lands before trying register variants.
+- **A small function that is also expanded elsewhere is the copy of an inline method.** `0x0017F510` (22 instructions) is the start of `0x00175AD0`; the
+  small one is the cheap place to find the source form.
+- **A store that is overwritten at once (`swc1 $f2`, `neg.s $f2`, `swc1 $f2` to the same address) comes from two inline calls** on the local,
+  `CopyVec(&v, up); NegateVec(&v);`. The same statements written in the body lose the first store (`0x0017F510`).
+- **All the components computed and only then stored: the inline is `SetVec(d, x, y, z)`,** with the expressions as arguments (`SetVecSub`,
+  `SetVecCross`). `d->x = ...; d->y = ...;` stores each one as it is ready. With it `0x00175358` went from 107 differing lines to 30.
+- **A row of `addiu $v0, base, off` / `sw $v0, slot($sp)` before a loop does not need pointer locals.** GCC keeps the addresses itself. In `0x00176768`
+  locals gave 95 differing lines; the plain expressions, with the loops in an inline (`StopTrail`), led to the match.
+- **Remove the weights when the structure is right.** While `0x00176768` had the wrong structure, nested `do { } while (0)` around the uses of an argument
+  improved the score; the final body needs one, around the easing. If a body needs several, look for a missing inline first.

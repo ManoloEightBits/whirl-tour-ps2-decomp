@@ -363,18 +363,27 @@ void func_0017FE38(char *arg0, char *arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x0017F510: 16 of 19 words differ
+static inline void CopyVec(Vec3f *d, const Vec3f *s)
+{
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+}
+
+static inline void NegateVec(Vec3f *v)
+{
+    v->x = -v->x;
+    v->y = -v->y;
+    v->z = -v->z;
+}
+
 void func_0017F510(char *arg0)
 {
-    Vec3f sp0;
-    Vec3f *v0 = (Vec3f *)(arg0 + 0xD4);
-    sp0.x = -v0->x;
-    sp0.y = -v0->y;
-    sp0.z = -v0->z;
-    func_001734C0(arg0, arg0 + 0x78, &sp0, arg0 + 0xD0, v0);
+    Vec3f down;
+    CopyVec(&down, (Vec3f *)(arg0 + 0xD4));
+    NegateVec(&down);
+    func_001734C0(arg0, arg0 + 0x78, &down, arg0 + 0xD0, (Vec3f *)(arg0 + 0xD4));
 }
-#endif
 
 void func_0017E0F8(char *arg0, int arg1, f32 fparg0)
 {
