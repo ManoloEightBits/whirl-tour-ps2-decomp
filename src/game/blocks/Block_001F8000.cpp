@@ -931,13 +931,12 @@ void func_001FB890(char *arg0, char *arg1, char *arg2, const f32 *arg3)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x001FB6C0: still differs from the game.
 void func_001FB6C0(char *arg0, char *arg1, char *arg2, const f32 *arg3)
 {
     if (arg1 != 0)
     {
-        VuAddScaled(arg1 + 0xB0, arg1 + 0xB0, *(char **)arg0, *(f32 *)(arg1 + 0x4C) * arg3[0]);
+        f32 mass = *(f32 *)(arg1 + 0x4C);
+        VuAddScaled(arg1 + 0xB0, arg1 + 0xB0, *(char **)arg0, arg3[0] * mass);
         VuAddScaled(arg1 + 0xA0, arg1 + 0xA0, arg0 + 0x80, arg3[0]);
     }
     if (arg2 != 0)
@@ -946,7 +945,6 @@ void func_001FB6C0(char *arg0, char *arg1, char *arg2, const f32 *arg3)
         VuAddScaled(arg2 + 0xA0, arg2 + 0xA0, arg0 + 0xB0, -arg3[0]);
     }
 }
-#endif
 
 #include "common/vu0.h"
 

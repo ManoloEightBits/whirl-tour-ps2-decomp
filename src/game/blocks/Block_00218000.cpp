@@ -940,7 +940,8 @@ void func_00219078(char *arg0)
 }
 
 #ifdef NON_MATCHING
-// 0x00218ED8: still differs from the game.
+// 0x00218ED8: 3 of 103 words: the game computes &push in $v1, GCC in $v0. Tried: the order of the scale, the flag
+// test before it, pointers to push, inline scale, and the permuter.
 void func_00218ED8(char *arg0, const f32 *arg1)
 {
     f32 k = *(f32 *)(arg0 + 0xA0);

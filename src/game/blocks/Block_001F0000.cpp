@@ -1521,14 +1521,16 @@ struct Quad1F03C0 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Mat1F03C0 { Quad1F03C0 row[4]; };
 
 #ifdef NON_MATCHING
-// 0x001F03C0: still differs from the game.
+// 0x001F03C0: 4 of 65 words: registers of the copy at 0xC0 (the game loads the target in $a0 and the source in $v1).
+// Tried: which locals hold each pointer, inline copies, 128-bit integer and union copies, and the permuter.
 void func_001F03C0(char *arg0)
 {
+    char *to, *from;
     if (*(char **)(arg0 + 0x20) != 0)
     {
         *(Mat1F03C0 *)(*(char **)(arg0 + 0x28) + 0x100) = *(Mat1F03C0 *)(*(char **)(arg0 + 0x20) + 0x100);
-        *(Quad1F03C0 *)(*(char **)(arg0 + 0x28) + 0xE0) = *(Quad1F03C0 *)(*(char **)(arg0 + 0x20) + 0xE0);
-        *(Quad1F03C0 *)(*(char **)(arg0 + 0x28) + 0xC0) = *(Quad1F03C0 *)(*(char **)(arg0 + 0x20) + 0xC0);
+        to = *(char **)(arg0 + 0x28); from = *(char **)(arg0 + 0x20); *(Quad1F03C0 *)(to + 0xE0) = *(Quad1F03C0 *)(from + 0xE0);
+        to = *(char **)(arg0 + 0x28); from = *(char **)(arg0 + 0x20); *(Quad1F03C0 *)(to + 0xC0) = *(Quad1F03C0 *)(from + 0xC0);
     }
     else
     {

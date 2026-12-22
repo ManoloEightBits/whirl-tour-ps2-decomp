@@ -785,6 +785,10 @@ False positives: a register read before it is written inside the callee, such as
 - `(int)(*(u64 *)p >> 2) & 3` is the `ld`, `dsll 30`, `dsra32 0`, `andi 3` test of a flag.
 - A float copied to another local before the test (`f32 dt = t; if (dt != 0.0f)`) gives `mov.s` after the `c.eq.s` and a branch that is not
   likely (`0x001D8D40`).
+- Two loads of a product in the wrong order: put the one the game loads first in a local and write the other first in the product
+  (`f32 mass = *(f32 *)(arg1 + 0x4C); ... f[0] * mass`, `0x001FB6C0`).
+- A vector member set to (1, 0, 0) through a local pointer wants the three stores as floats in x, y, z order, with the neighbouring
+  words zeroed before them in address order (`0x001D9788`); its caller-side copy `0x001D9A48` matched with the same body.
 - Zeroing three words as `x`, `z`, `y` in three statements matched where every chained assignment failed (`0x002271F0`).
 - `&base->k[i]` on a struct member array adds base first (`addu $v0, $a0, $v0`); on a plain pointer the index comes first
   (`0x001EECA8`, `0x00209E08`).

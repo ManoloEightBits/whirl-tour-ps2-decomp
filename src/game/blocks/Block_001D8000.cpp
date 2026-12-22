@@ -1107,23 +1107,20 @@ void func_001D9B50(char *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x001D9788: still differs from the game.
 void func_001D9788(char *arg0, const f32 *arg1)
 {
     *(f32 *)(arg0 + 0x7C) = arg1[1];
-    *(Quad1D8D40 *)(arg0 + 0xF0) = *(Quad1D8D40 *)(arg0 + 0xE0);
+    *(Quat1D9B50 *)(arg0 + 0xF0) = *(Quat1D9B50 *)(arg0 + 0xE0);
     *(int *)(arg0 + 0x154) = 0;
     VuSetZero(arg0 + 0xB0);
     VuSetZero(arg0 + 0xD0);
     f32 *axis = (f32 *)(arg0 + 0x140);
-    *(int *)(arg0 + 0x158) = 0;
     *(int *)(arg0 + 0x150) = 0;
+    *(int *)(arg0 + 0x158) = 0;
     axis[0] = 1.0f;
     axis[1] = 0.0f;
     axis[2] = 0.0f;
 }
-#endif
 
 inline void VecMul1D8000(VuVec *d, const f32 *a, const f32 *b)
 {
@@ -1227,8 +1224,6 @@ void func_001D8F58(char *arg0, const void *arg1, f32 *arg2)
 
 struct Times1D9A48 { f32 now, step; char *env; };
 
-#ifdef NON_MATCHING
-// 0x001D9A48: still differs from the game.
 void func_001D9A48(char *arg0)
 {
     *(char *)(arg0 + 0x70) = 8;
@@ -1243,18 +1238,17 @@ void func_001D9A48(char *arg0)
     t.now = *(f32 *)(env + 0xAC);
     t.step = *(f32 *)(env + 0xB0);
     *(f32 *)(arg0 + 0x7C) = t.step;
-    *(Quad1D8D40 *)(arg0 + 0xF0) = *(Quad1D8D40 *)(arg0 + 0xE0);
+    *(Quat1D9B50 *)(arg0 + 0xF0) = *(Quat1D9B50 *)(arg0 + 0xE0);
     *(int *)(arg0 + 0x154) = 0;
     VuSetZero(arg0 + 0xB0);
     VuSetZero(arg0 + 0xD0);
-    int *axis = (int *)(arg0 + 0x140);
+    f32 *axis = (f32 *)(arg0 + 0x140);
     *(int *)(arg0 + 0x150) = 0;
-    *(f32 *)(arg0 + 0x140) = 1.0f;
     *(int *)(arg0 + 0x158) = 0;
-    axis[2] = 0;
-    axis[1] = 0;
+    axis[0] = 1.0f;
+    axis[1] = 0.0f;
+    axis[2] = 0.0f;
 }
-#endif
 
 #include "common/vu0.h"
 

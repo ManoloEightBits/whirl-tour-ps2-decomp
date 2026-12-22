@@ -730,7 +730,9 @@ static inline int *GetCache220EF8(char *o)
 }
 
 #ifdef NON_MATCHING
-// 0x00220EF8: still differs from the game.
+// 0x00220EF8: 5 of 72 words: the game keeps arg0 in $s3 and arg3 in $s2, GCC swaps them. Giving arg3 more weight
+// (do { } while (0) around the call) swaps them back but moves the prologue (7 words). Local copies, the cache
+// code written out and the permuter changed nothing.
 void func_00220EF8(char *arg0, char *arg1, const f32 *arg2, const void *arg3, f32 arg4, f32 arg5)
 {
     VuVec up, p, push;

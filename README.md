@@ -11,13 +11,13 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 <!-- progress:begin -->
 | Metric | Matched / Confirmed | Total in `.text` | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **Total `.text` bytes** | **438,128 B** | 1,401,448 B | **31.263%** | `███████░░░░░░░░░░░░░` |
-| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **398,184 B** | 1,216,304 B | **32.737%** | `███████░░░░░░░░░░░░░` |
+| **Total `.text` bytes** | **438,544 B** | 1,401,448 B | **31.292%** | `███████░░░░░░░░░░░░░` |
+| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **398,600 B** | 1,216,304 B | **32.771%** | `███████░░░░░░░░░░░░░` |
 | **Game logic bytes** (`0x100000..0x1C62CF`) | **272,404 B** | 811,728 B | **33.559%** | `███████░░░░░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **4687** | ~7,125 | **65.782%** | `██████████████░░░░░░` |
+| **Matched functions (`verify.py`)** | **4690** | ~7,125 | **65.825%** | `██████████████░░░░░░` |
 | **Confirmed vtable slots (`verify_vtables.py`)** | **533** | ~889 | **59.955%** | `████████████░░░░░░░░` |
 | **Confirmed RTTI classes (`vtables.txt`)** | **138** | 193 | **71.503%** | `███████████████░░░░░` |
-| **Full binary relink (`rebuild.py`)** | **4681 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
+| **Full binary relink (`rebuild.py`)** | **4684 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ### Binary `.text` Map (`0x00100000..0x00256268`)
@@ -44,7 +44,7 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 | **Motion & Interpolation Controllers** | `MotionCtrl`, `IP_PosCtrl`, `IP_RotCtrl`, `IP_AnimCtrl`, `MBCtrl`, `ScootCtrl` (+ IVP bases `IVP_Controller`, `IVP_Controller_Independent`) | 55 / ~65 | 36 / 42 | `████████░░` **85%** (all vtables confirmed; `IP_PosCtrl`, `MBCtrl` and `ScootCtrl` 100% including constructors and accessors; `IP_RotCtrl::Slot5` matched with inline VU0 code; the simulation steps of `MotionCtrl` and `IP_AnimCtrl` left) |
 | **Collision & Event Listeners** | `DD_Event_Listener`, `DD_Collision_Listener`, `Global_Phantom_Listener`, `ScootCL`, `MBCL`, `LunActCL`, `MarActCL`, `AI_PedestrianCL` | 57 / ~67 | 31 / 40 | `█████████░` **85%** (all 8 listeners 100%, `LunActCL`/`MarActCL` constructors and `LunAct`/`MarAct`/`ActBody` accessors matched, and the whole `DD_Event_Listener` TU `0x00116B00..0x00117727`; IVP base classes `IVP_Listener_Object`, `IVP_Listener_Collision` & `IVP_Listener_Phantom` also 100%) |
 | **AI & Boss Attacks** | `AI_Agent`, `AI_Pedestrian`, `AI_Race`, `AI_Vehicle`, `AI_Boss`, `AI_Attack*` | 213 / ~340 | 39 / 73 | `██████░░░░` **63%** (RTTI `__tf` matched; the vtables of `AI_Agent` and its four subclasses confirmed; the non-virtual accessors of `AI_Pedestrian` (43), `AI_Race` (43), `AI_Vehicle` (21) and `AI_Boss` (40), plus 14 short `AI_Race`/`AI_Vehicle` methods) |
-| **Address blocks (`src/game/blocks/`)** | about 120 `UnkObj<addr>` classes with methods (no RTTI; layout = the fields their methods use) | 1,718 | — | Matched game functions still filed by address, one file per 16 KB block, to be moved to their TUs (3,097 counting physics and runtime) |
+| **Address blocks (`src/game/blocks/`)** | about 120 `UnkObj<addr>` classes with methods (no RTTI; layout = the fields their methods use) | 1,721 | — | Matched game functions still filed by address, one file per 16 KB block, to be moved to their TUs (3,100 counting physics and runtime) |
 | **Single-inheritance RTTI (`src/rtti/`)** | 77 polymorphic classes | 77 / 77 | — | `██████████` **100%** (probe-generated `__tf*` functions) |
 
 For a block-by-block view of the whole binary (what each area holds, how much is matched), see
@@ -56,7 +56,7 @@ The bars measure those classes, not the binary. `tools/analysis/coverage.py` sho
 | Region | Functions matched | Unmatched | In an RTTI vtable | Where the unmatched bytes are |
 | :--- | ---: | ---: | ---: | :--- |
 | Game code | 2,802 / 3,696 | 522 KB in 894 functions | 24 KB (23 functions) | 85% in functions of 257 B to 4 KB, 6% in six larger ones |
-| Physics engine (`IVP_*`) | 1,454 / 2,089 | 270 KB in 635 functions | 29 KB (72 functions) | 80% in functions of 257 B to 4 KB; 44% in functions with VU0 code |
+| Physics engine (`IVP_*`) | 1,457 / 2,089 | 270 KB in 632 functions | 29 KB (72 functions) | 80% in functions of 257 B to 4 KB; 44% in functions with VU0 code |
 | Runtime & system libraries | 447 / 967 | 141 KB in 520 functions | 0.6 KB (2 functions) | 73% in functions of 257 B to 4 KB |
 
 The small functions are nearly done: in game code only 51 of 64 B or less are left (0.4% of its unmatched
