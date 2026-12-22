@@ -11,10 +11,10 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 <!-- progress:begin -->
 | Metric | Matched / Confirmed | Total in `.text` | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **Total `.text` bytes** | **420,548 B** | 1,401,448 B | **30.008%** | `███████░░░░░░░░░░░░░` |
-| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **381,620 B** | 1,216,304 B | **31.375%** | `███████░░░░░░░░░░░░░` |
-| **Game logic bytes** (`0x100000..0x1C62CF`) | **269,008 B** | 811,728 B | **33.140%** | `███████░░░░░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **4612** | ~7,125 | **64.730%** | `█████████████░░░░░░░` |
+| **Total `.text` bytes** | **410,432 B** | 1,401,448 B | **29.286%** | `██████░░░░░░░░░░░░░░` |
+| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **371,504 B** | 1,216,304 B | **30.544%** | `███████░░░░░░░░░░░░░` |
+| **Game logic bytes** (`0x100000..0x1C62CF`) | **268,768 B** | 811,728 B | **33.111%** | `███████░░░░░░░░░░░░░` |
+| **Matched functions (`verify.py`)** | **4496** | ~7,125 | **63.102%** | `█████████████░░░░░░░` |
 | **Confirmed vtable slots (`verify_vtables.py`)** | **533** | ~889 | **59.955%** | `████████████░░░░░░░░` |
 | **Confirmed RTTI classes (`vtables.txt`)** | **138** | 193 | **71.503%** | `███████████████░░░░░` |
 | **Full binary relink (`rebuild.py`)** | **4490 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
@@ -36,32 +36,32 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 | **Pickups (`Pickup`, `KeyPickup`, +9)** | `EnvObj`, `Pickup`, `PickupDef` + 10 subclasses | 58 / 59 | 22 / 22 | `█████████░` **98%** (`KeyPickup` and 9 subclasses 100%, all vtables confirmed, `Pickup::Update` and the `PickupDef` parser matched; only `Pickup::Pickup` left, in `NON_MATCHING`) |
 | **Front-End UI (`FEScreen` hierarchy)** | `FEScreen` + all 14 `FE*Screen` subclasses, `FEMenu`, `FESlider`, `FEOwner` | 123 / ~160 | 105 / 112 | `████████░░` **77%** (`FEMcScreen`, `FEQuitScreen` & `FETrickScreen` 100%, `FEScreen::VirtSlot2`, `FEMenu` 14 of 15, the options menu and most draw functions; all 15 vtables confirmed; screens, menus and options named from play, see `TODO.md`) |
 | **Game context & progress (`GameCtx`)** | `GameCtx` (no RTTI; the 0x6E0-byte context at `gGameCtx262250`) | 115 / 115 | — | `██████████` **100%** (`GameCtx.cpp`, `0x00153C10..0x001566F8`: life cycle, goals and level flags, unlocks, mode tests, Versus time, each player's character, scooter and controller, collectibles, saved game and records) |
-| **Text objects (`TextObj`)** | `TextObj` (no RTTI) | 29 / 52 | — | `█████░░░░░` **56%** (`0x00198E48..0x0019B800`: create, init, release and draw in `TextObj.cpp`, the rest still in `blocks/Block_00198000.cpp`) |
-| **Player & Scooter (`Player`, `Scooter`)** | `Player`, `Scooter`, `ObjCamera` (no RTTI; names are ours) | 184 / 185 | — | `█████████░` **99%** (Player `0x00122D08..0x00123CCF`, 94 functions including 49 wrappers/getters and the 13 `player_*` collision callbacks, `ObjCamera` `0x0011F8E8..0x0011FA40`, 13 functions, and Scooter `0x0017E0E0..0x0017F8E8`, 74 functions; only `Scooter::ConsumeAdrenaline` is left, in `NON_MATCHING`) |
-| **Animated Model & Clip Helpers (`AnimModel`)** | `AnimModel`, `UnkTable11A8`, `AnimModelDef`, `Skeleton1B6`, `AnimKey1B76`, `ModelData1B7`, `AnimClip1B7`, `AnimPlayer1B8`, `AssetBundle1B9`, `FontPage1BA` (no RTTI) | 142 / ~165 | — | `████████░░` **85%** (`0x0011A198..0x0011AC98`, `0x001B6950..0x001BAA90`) |
+| **Text objects (`TextObj`)** | `TextObj` (no RTTI) | 35 / 52 | — | `██████░░░░` **67%** (`0x00198E48..0x0019B800`: create, init, release and draw in `TextObj.cpp`, the rest still in `blocks/Block_00198000.cpp`) |
+| **Player & Scooter (`Player`, `Scooter`)** | `Player`, `Scooter`, `ObjCamera` (no RTTI; names are ours) | 198 / 206 | — | `█████████░` **96%** (Player `0x00122D08..0x00123CCF`, 96 of 96, with the 13 `player_*` collision callbacks; `ObjCamera` `0x0011F8E8..0x0011FA40`, 12 of 13; Scooter `0x0017E0E0..0x0017F8E8`, 90 of 97. The big scooter code before it, `0x00174000..0x0017BFFF`, is almost untouched) |
+| **Animated Model & Clip Helpers (`AnimModel`)** | `AnimModel`, `UnkTable11A8`, `AnimModelDef`, `Skeleton1B6`, `AnimKey1B76`, `ModelData1B7`, `AnimClip1B7`, `AnimPlayer1B8`, `AssetBundle1B9`, `FontPage1BA` (no RTTI) | 206 / 241 | — | `████████░░` **85%** (`0x0011A198..0x0011AC98`, `0x001B6950..0x001BAA90`) |
 | **Object definitions (`UnkObjDef`)** | `UnkObjDef`, `UnkConstraintDef`, `UnkEnemyDef`, `UnkSfxDef` (no RTTI; `ObjDef.h`) | 20 / 20 | — | `██████████` **100%** (`0x00126760..0x0012745F`: the parser of the "object" blocks of the world scripts and the methods it uses) |
 | **Tricks System (`Tricks`)** | `UnkTrickScores`, `UnkTrickDef`, `UnkTrickSeq`, `UnkTrickState`, `UnkObj125F` (no RTTI) | 58 / 59 | — | `██████████` **98%** (`0x00123CD0..0x00125FF0`: script parsers, score tables, trick lookup and definitions, sequences, the tricks of each character and their saved copy; `ParseTrickList1240F8` in `NON_MATCHING`) |
-| **Motion & Interpolation Controllers** | `MotionCtrl`, `IP_PosCtrl`, `IP_RotCtrl`, `IP_AnimCtrl`, `MBCtrl`, `ScootCtrl` (+ IVP bases `IVP_Controller`, `IVP_Controller_Independent`) | 55 / ~65 | 36 / 42 | `████████░░` **85%** (all vtables confirmed; `IP_PosCtrl`, `MBCtrl` and `ScootCtrl` 100% including constructors and accessors; the simulation step of `MotionCtrl`, `IP_RotCtrl` and `IP_AnimCtrl` left) |
+| **Motion & Interpolation Controllers** | `MotionCtrl`, `IP_PosCtrl`, `IP_RotCtrl`, `IP_AnimCtrl`, `MBCtrl`, `ScootCtrl` (+ IVP bases `IVP_Controller`, `IVP_Controller_Independent`) | 55 / ~65 | 36 / 42 | `████████░░` **85%** (all vtables confirmed; `IP_PosCtrl`, `MBCtrl` and `ScootCtrl` 100% including constructors and accessors; `IP_RotCtrl::Slot5` matched with inline VU0 code; the simulation steps of `MotionCtrl` and `IP_AnimCtrl` left) |
 | **Collision & Event Listeners** | `DD_Event_Listener`, `DD_Collision_Listener`, `Global_Phantom_Listener`, `ScootCL`, `MBCL`, `LunActCL`, `MarActCL`, `AI_PedestrianCL` | 57 / ~67 | 31 / 40 | `█████████░` **85%** (all 8 listeners 100%, `LunActCL`/`MarActCL` constructors and `LunAct`/`MarAct`/`ActBody` accessors matched, and the whole `DD_Event_Listener` TU `0x00116B00..0x00117727`; IVP base classes `IVP_Listener_Object`, `IVP_Listener_Collision` & `IVP_Listener_Phantom` also 100%) |
-| **AI & Boss Attacks** | `AI_Agent`, `AI_Pedestrian`, `AI_Race`, `AI_Vehicle`, `AI_Boss`, `AI_Attack*` | 197 / ~340 | 39 / 73 | `██████░░░░` **58%** (RTTI `__tf` matched; the vtables of `AI_Agent` and its four subclasses confirmed; the non-virtual accessors of `AI_Pedestrian` (43), `AI_Race` (43), `AI_Vehicle` (21) and `AI_Boss` (40), plus 14 short `AI_Race`/`AI_Vehicle` methods) |
-| **Address blocks (`src/game/blocks/`)** | 102 `UnkObj<addr>` classes (no RTTI; layout = the fields their methods use) | 539 / 539 | — | `██████████` **100%** of these batches (raw m2c drafts found by `tools/analysis/m2c_sweep.py`, in four phases: free functions (empty functions, constants, one-call wrappers, allocate-then-construct helpers), methods that only touch `this`'s fields, functions on globals, strings and float constants, and hand-fixed drafts (see `TODO.md`); one file per 16 KB block, to be moved to their TUs) |
+| **AI & Boss Attacks** | `AI_Agent`, `AI_Pedestrian`, `AI_Race`, `AI_Vehicle`, `AI_Boss`, `AI_Attack*` | 213 / ~340 | 39 / 73 | `██████░░░░` **63%** (RTTI `__tf` matched; the vtables of `AI_Agent` and its four subclasses confirmed; the non-virtual accessors of `AI_Pedestrian` (43), `AI_Race` (43), `AI_Vehicle` (21) and `AI_Boss` (40), plus 14 short `AI_Race`/`AI_Vehicle` methods) |
+| **Address blocks (`src/game/blocks/`)** | about 120 `UnkObj<addr>` classes with methods (no RTTI; layout = the fields their methods use) | 1,712 | — | Matched game functions still filed by address, one file per 16 KB block, to be moved to their TUs (3,008 counting physics and runtime) |
 | **Single-inheritance RTTI (`src/rtti/`)** | 77 polymorphic classes | 77 / 77 | — | `██████████` **100%** (probe-generated `__tf*` functions) |
 
 For a block-by-block view of the whole binary (what each area holds, how much is matched), see
 [docs/MAP.md](docs/MAP.md).
 
-This table only lists the classes work has started on: about 1,250 of the ~3,700 functions in game code.
-Its bars measure those classes, not the binary. `tools/analysis/coverage.py` shows what is left; on
-2026-11-24 it reported:
+The bars measure those classes, not the binary. `tools/analysis/coverage.py` shows what is left; on
+2026-12-22 it reported:
 
-| Region | Unmatched | In an RTTI vtable | Where the bytes are |
-| :--- | ---: | ---: | :--- |
-| Game code | 781 KB in 3,336 functions | 36 KB (76 functions) | 70% in functions of 257 B to 4 KB; spread evenly, mostly in code with no RTTI class nearby (`0x0011..0x0018`) |
-| Physics engine (`IVP_*`) | 400 KB in 2,018 functions | 54 KB (315 functions) | 62% in functions of 257 B to 4 KB |
-| Runtime & system libraries | 185 KB in 966 functions | 2 KB | libgcc/libc and Sony SDK libraries; no `.a` archives in the compiler packages |
+| Region | Functions matched | Unmatched | In an RTTI vtable | Where the unmatched bytes are |
+| :--- | ---: | ---: | ---: | :--- |
+| Game code | 2,780 / 3,696 | 525 KB in 916 functions | 24 KB (23 functions) | 84% in functions of 257 B to 4 KB, 6% in six larger ones |
+| Physics engine (`IVP_*`) | 1,292 / 2,089 | 293 KB in 797 functions | 31 KB (78 functions) | 77% in functions of 257 B to 4 KB; about half in functions with VU0 code |
+| Runtime & system libraries | 440 / 967 | 142 KB in 527 functions | 0.6 KB (2 functions) | 73% in functions of 257 B to 4 KB |
 
-Functions of 64 B or less are about 1,470 of the game's unmatched functions but only 5.6% of its
-unmatched bytes, so getters and wrappers barely move the total.
+The small functions are nearly done: in game code only 51 of 64 B or less are left (0.4% of its unmatched
+bytes), and the average unmatched one is 587 B. `coverage.py` counts 6,752 functions, fewer than the ~7,125 of the
+progress table, because it joins the pieces that the splat split makes of one function.
 
 ---
 
@@ -81,9 +81,10 @@ unmatched bytes, so getters and wrappers barely move the total.
 - `include/common/` — Fixed-width R5900 types and math structs (`types.h`).
 - `config/symbols.txt` — Function and data symbol addresses in `SLUS_204.89`.
 - `config/vtables.txt` — Virtual function table addresses and declaring headers.
+- `config/sweep_skip.txt` — Functions the m2c sweep leaves out.
 - `config/splat/` — Configuration for splitting `SLUS_204.89` with `splat`.
-- `tools/` — Verification scripts, standard library only (`verify.py`, `verify_vtables.py`, `check_all.py`, `progress.py`, `extract_rtti.py`, `check_repo.py`).
-- `tools/analysis/` — Analysis tools that need a venv (`requirements.txt`): `inspect_tu.py`, `scan_candidates.py`, `map_tus.py`, `diff_func.py`, `scratch_cc.py`, `find_pattern.py`.
+- `tools/` — Verification scripts, standard library only (`verify.py`, `verify_vtables.py`, `check_all.py`, `progress.py`, `extract_rtti.py`, `check_repo.py`), the `tools/py` venv wrapper and `test_tools.py` (needs the venv).
+- `tools/analysis/` — Analysis tools that need a venv (`requirements.txt`), all listed in `docs/TOOLS.md`: drafting (`inspect_tu.py`, `m2c_sweep.py`), comparing (`diff_func.py`, `scratch_cc.py`), choosing work (`coverage.py`, `rank_nonmatching.py`), permuting and renaming.
 - `rebuild/` — Full ELF/binary relinker (`rebuild.py`) that splices compiled C++ functions into the split assembly and verifies the final SHA-1.
 - `AGENTS.md` — How coding agents work here (what to read, the tools that keep output small, the loop, when to
   park a function); `CLAUDE.md` and `GEMINI.md` import it.

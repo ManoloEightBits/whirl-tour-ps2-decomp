@@ -700,21 +700,22 @@ def main():
         game, game_base = slus.contents(text), text['addr']
         addresses = load_symbols()
         sources = [p.resolve() for p in args.sources] or sorted(SRC.rglob('*.cpp'))
-        total, count, failed, unchecked = 0, 0, 0, 0
+        failed, unchecked = 0, 0
         found = []
         objects = build_all(lambda source: build(args.compilers, source, args.defines), sources)
         for source, obj in zip(sources, objects):
             if not args.quiet:
                 print(source.relative_to(ROOT).as_posix())
-            matched, functions, problems, u = compare(obj, game, game_base, addresses, args.verbose, found)
-            total += matched
-            count += functions
+            _, _, problems, u = compare(obj, game, game_base, addresses, args.verbose, found)
             failed += len(problems)
             unchecked += u
             if args.quiet and problems:
                 print(source.relative_to(ROOT).as_posix())
             for p in problems:
                 print('  FAIL ' + p)
+        # Several files emit the same __tf function (a base class's type info); it is one function of the game.
+        unique = {address: size for address, size, _ in found}
+        count, total = len(unique), sum(unique.values())
         print('%d functions match: %d bytes, %.3f%% of the game code (%d local relocs deferred to rebuild.py); %d problems'
               % (count, total, 100.0 * total / len(game), unchecked, failed))
         if not args.sources and not args.defines:

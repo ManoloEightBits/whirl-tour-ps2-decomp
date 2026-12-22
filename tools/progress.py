@@ -63,6 +63,8 @@ def run_verify(compilers, slus_path):
     found, problems = [], 0
     for obj in objects:
         problems += len(verify.compare(obj, game, base, addresses, False, found)[2])
+    # Several files emit the same __tf function (a base class's type info); count each address once.
+    found = list({f[0]: f for f in found}.values())
     return slus, base, len(game), addresses, found, problems
 
 
