@@ -913,7 +913,7 @@ void func_0021A460(char *arg0, int arg1, char *arg2)
 #include "common/vu0.h"
 
 extern "C" void func_001D9248(void *, void *, void *);
-extern "C" void func_00208218(void *);
+extern "C" int func_00208218(void *);
 
 void func_00219078(char *arg0)
 {
@@ -939,9 +939,6 @@ void func_00219078(char *arg0)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x00218ED8: 3 of 103 words: the game computes &push in $v1, GCC in $v0. Tried: the order of the scale, the flag
-// test before it, pointers to push, inline scale, and the permuter.
 void func_00218ED8(char *arg0, const f32 *arg1)
 {
     f32 k = *(f32 *)(arg0 + 0xA0);
@@ -970,7 +967,6 @@ void func_00218ED8(char *arg0, const f32 *arg1)
         }
     }
 }
-#endif
 
 extern "C" void func_001D8760__FPCcT0PCvT2Pf(const char *, const char *, const void *, const void *, void *);
 extern "C" f32 VecNormalize2081A0__FP5Vec3f(void *);

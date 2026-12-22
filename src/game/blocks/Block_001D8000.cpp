@@ -1487,7 +1487,7 @@ extern "C" f32 expf__Fv(f32);
 extern "C" void func_001D0808__Fv();
 extern "C" void func_001CED08__Fv();
 extern "C" char *CopyString20CD70__FPCc(const char *);
-extern "C" void func_001FEAB8__FPv(void *);
+extern "C" void *func_001FEAB8__FPv(void *);
 extern "C" void func_001FEA68__FPPvi(void *, const char *);
 extern "C" void func_001FEB50__FPPvi(void *, int);
 extern "C" void MatSetIdentity2090B0__FPv(void *);
@@ -1619,11 +1619,6 @@ struct Env1DA410
     Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, int arg4);
 };
 
-#ifdef NON_MATCHING
-// 0x001DA410: everything but two places matches. The retail assembler loads the double 0.9f from .rodata (`lui $at`, `ld`: how it
-// expands `li.d`; the only such constant outside the runtime), ps2eeas builds it with 4 instructions. And the stores of mNameF4 and
-// mFieldFC come out swapped (2 words): every order of the four statements, inline setters, other forms of the ball's
-// struct and `do { } while (0)` were tried.
 // Builds the physics environment: the services arg2 does not give are created here, then the gravity, the list of
 // the manager, the clock, the two memory areas and the object "static_object".
 Env1DA410::Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, int arg4)
@@ -1723,4 +1718,3 @@ Env1DA410::Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, i
     func_001FEB50__FPPvi(&tpl, 2);
     mField150 = 123456;
 }
-#endif

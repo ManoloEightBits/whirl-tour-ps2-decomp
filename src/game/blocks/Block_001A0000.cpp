@@ -710,7 +710,7 @@ extern "C" void glDeleteTextures(int n, const int *textures)
 }
 #endif
 
-extern "C" void printf(const char *, ...);
+extern "C" int printf(const char *, ...);
 extern char data_002A72A0[];
 extern char data_002A72B0[];
 extern char data_002A72D0[];
@@ -718,8 +718,6 @@ extern char data_002A72D8[];
 extern char data_002A72E0[];
 extern char data_002A72E8[];
 
-#ifdef NON_MATCHING
-// 2/71 diffs: data_00266080 / data_00266084 load order in printf
 void func_001A0778()
 {
     printf(data_002A72A0, data_00266080, data_00266084);
@@ -735,7 +733,6 @@ void func_001A0778()
     }
     printf(data_002A72E8);
 }
-#endif
 
 void func_0019F978(int, u64);
 void func_0019FDE0();

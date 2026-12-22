@@ -17,6 +17,7 @@ import verify  # noqa: E402
 import add_funcs  # noqa: E402
 import auto_variants  # noqa: E402
 import diff_func  # noqa: E402
+import try_returns
 import helper_variants  # noqa: E402
 import m2c_ee  # noqa: E402
 import m2c_sweep  # noqa: E402
@@ -55,6 +56,17 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(lines, ['j', 'sqc2'])
         label = '\tsqc2 $vf4, 0x0($4)\n$L2:\n\tj\t$31\n'
         self.assertEqual(verify.cop2_slots(label), label)
+
+    def test_double_constants(self):
+        out = verify.double_constants('\tli.d\t$4,8.99999976158142089844e-1\n\tli.d\t$5,1.00000000000000000000e0\n')
+        self.assertIn('ld\t$4,%lo($LID0)($1)', out)
+        self.assertIn('li.d\t$5', out)
+        self.assertTrue(out.endswith('.word\t0xc0000000,0x3feccccc\n'))
+
+    def test_try_returns_flips(self):
+        src = 'extern "C" void foo(int);\nint bar(int);\n\nvoid baz(int x)\n{\n    foo(x);\n    if (bar(x))\n        foo(2);\n}\n'
+        self.assertEqual(try_returns.flips(src, 'baz__Fi'), [('foo', 'int')])
+        self.assertIn('extern "C" int foo(int);', try_returns.change(src, [('foo', 'int')]))
 
     def test_vu0_header_is_readable(self):
         names = [name for name, _, _ in m2c_ee.vu0_sequences()]

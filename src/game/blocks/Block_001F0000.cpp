@@ -627,7 +627,7 @@ UnkObj1F2FB0 *func_001F2FB0(UnkObj1F2FB0 *arg0)
 
 extern char data_002AB5A8[];
 extern char data_002AB590[];
-void func_001EB298(void *); // 0x001EB298
+int func_001EB298(void *); // 0x001EB298
 
 UnkLink1F3D58 *func_001F3080(UnkLink1F3D58 *arg0, UnkTarget1F3D58 *arg1, int *arg2)
 {
@@ -1285,7 +1285,7 @@ extern "C" void func_001F2768(void *arg0, int arg1)
 }
 #endif
 
-void func_001CF698(void *, void *); // 0x001CF698
+int func_001CF698(void *, void *); // 0x001CF698
 void func_001C8B90(void *, int, int); // 0x001C8B90
 
 struct UnkNode1F3708
@@ -1306,8 +1306,6 @@ struct UnkLink1F3708
     s16 mOff18;
 };
 
-#ifdef NON_MATCHING
-// 0x001F3708: 4/37 diffs — $v0 vs $v1 on mBits10 >> 0x2E.
 void func_001F3708(void *arg0)
 {
     UnkLink1F3708 *link = *(UnkLink1F3708 **)((char *)arg0 + 0x20);
@@ -1328,7 +1326,6 @@ void func_001F3708(void *arg0)
         link = next;
     }
 }
-#endif
 
 struct UnkObj1F3FE8
 {
@@ -1364,14 +1361,12 @@ void GetLocalMatrix1F3E90(int arg0, void *arg1)
     VuCopy((char *)arg1 + 0x30, (char *)arg0 + 0x30);
 }
 
-extern "C" void func_001F3D58__FP13UnkLink1F3D58P15UnkTarget1F3D58Pi(void *, int, int);
+extern "C" int func_001F3D58__FP13UnkLink1F3D58P15UnkTarget1F3D58Pi(void *, int, int);
 extern "C" void *func_001D7950(void *, void *, void *, int, int, int);
 extern "C" void func_001F7658__FP12UnkObj1F7358(int, void *);
 extern "C" char *strncpy(char *, const char *, unsigned int);
 extern char D_002AB568;
 
-#ifdef NON_MATCHING
-// 0x001F37D8: still differs from the game.
 char *func_001F37D8(char *arg0, int arg1, int arg2, int arg3, void *arg4, int arg5)
 {
     char *core;
@@ -1405,7 +1400,6 @@ char *func_001F37D8(char *arg0, int arg1, int arg2, int arg3, void *arg4, int ar
     *(int *)(arg0 + 0xA8) = *(int *)(arg3 + 0x58);
     return arg0;
 }
-#endif
 
 void func_002068E8(void *, void *);
 extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);

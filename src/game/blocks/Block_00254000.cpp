@@ -15,13 +15,10 @@ int __errno()
 }
 
 void GetOsdConfigParam(u32 *);             // 0x00239A10
-void GetOsdConfigParam2(u8 *, int, int);    // 0x00239C70
+int GetOsdConfigParam2(u8 *, int, int);    // 0x00239C70
 int IsRomRegionT254300();                   // 0x00254300
 extern u8 data_002809F7;
 
-#ifdef NON_MATCHING
-// 0x002545A8: TimeNotation (bit 5). The u32 must sit at 0($sp) and the byte at 4($sp) (the struct of 0x00254528):
-// with it, 3/32 like 0x00254528, from 32/33.
 u8 GetTimeNotation2545A8()
 {
     struct { u32 a; u8 b; } s;
@@ -40,7 +37,6 @@ u8 GetTimeNotation2545A8()
     }
     return var_s0;
 }
-#endif
 
 struct UnkRtc2546E8
 {
@@ -254,10 +250,6 @@ extern char data_002B0B40[];
 extern u8 data_002809F3;
 extern char data_002B0B28[];
 
-#ifdef NON_MATCHING
-// 0x00254528: libscf-style SummerTime (bit 4 of the OSD config byte, printf "SummerTime=%d"). 3/32: the game loads
-// the byte into $v1, ours into $v0 (same in DateNotation and TimeNotation). Tried u8/u32 result, a byte local and
-// SDK-style bitfield structs for both config words (12+ diffs).
 u8 GetSummerTime254528() {
     struct { u32 a; u8 b; } s;
     u8 var_s0;
@@ -275,11 +267,7 @@ u8 GetSummerTime254528() {
     }
     return var_s0;
 }
-#endif
 
-#ifdef NON_MATCHING
-// 0x002544A8: DateNotation (bits 6-7 of the OSD config byte). 2/31: the loaded byte goes to $v1 in the game, $v0
-// here; see 0x00254528.
 u32 GetDateNotation2544A8() {
     struct { u32 a; u8 b; } s;
     u8 var_s0;
@@ -297,7 +285,6 @@ u32 GetDateNotation2544A8() {
     }
     return (u32)var_s0;
 }
-#endif
 
 extern "C" int GetThreadId();
 void sceSifInitRpc(int);
@@ -384,10 +371,6 @@ void RtcNextHour2549B8(UnkRtc2546E8 *prtc)
         RtcNextDay2547F8(prtc);
     }
 }
-
-#ifndef NON_MATCHING
-int GetSummerTime254528(); // 0x00254528
-#endif
 
 void RtcJstToLocal254BA8(UnkRtc2546E8 *prtc)
 {

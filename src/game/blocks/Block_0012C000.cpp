@@ -1319,7 +1319,7 @@ void func_0012E6F8(UnkObj12E6F8 *arg0, void *arg1, unsigned int arg2, UnkEvent12
 
 int Action1830A0(int);            // 0x00126578
 const char *func_001265A0(int, int); // 0x001265A0
-void func_001BB250(int, void *);  // 0x001BB250
+int func_001BB250(int, void *);  // 0x001BB250
 
 struct UnkEntry12D1C0
 {
@@ -1328,8 +1328,6 @@ struct UnkEntry12D1C0
     int mZero;
 };
 
-#ifdef NON_MATCHING
-// 0x0012D1C0: 2/34 diffs — slt $v0 vs $v1 in loop condition.
 void func_0012D1C0(UnkObj12D0F0 *arg0)
 {
     int count = Action1830A0(0x18);
@@ -1342,7 +1340,6 @@ void func_0012D1C0(UnkObj12D0F0 *arg0)
         func_001BB250(arg0->mArray4, &e);
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 // 108/108 diffs: Vec3f* & u8 register/spill scheduling

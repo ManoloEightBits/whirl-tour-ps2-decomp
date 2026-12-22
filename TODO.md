@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-22)
 
-- **`.text` matched:** 485,856 / 1,401,448 B (**34.668%**, relink SHA-1 match, 4,747 linked).
-  - Without runtime (`0x100000..0x228F2F`): 445,912 / 1,216,304 B (**36.661%**).
-  - Game (`0x100000..0x1C62CF`): 272,588 / 811,728 B (**33.581%**).
-  - Physics (`0x1C62D0..0x228F2F`): 173,324 / 404,576 B (**42.841%**).
-  - Runtime (`0x228F30..0x256267`): 39,944 / 185,144 B (**21.575%**).
+- **`.text` matched:** 488,904 / 1,401,448 B (**34.886%**, relink SHA-1 match, 4,756 linked).
+  - Without runtime (`0x100000..0x228F2F`): 448,580 / 1,216,304 B (**36.881%**).
+  - Game (`0x100000..0x1C62CF`): 273,008 / 811,728 B (**33.633%**).
+  - Physics (`0x1C62D0..0x228F2F`): 175,572 / 404,576 B (**43.397%**).
+  - Runtime (`0x228F30..0x256267`): 40,324 / 185,144 B (**21.780%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **4,753 / ~7,125 (66.709%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **565** `#ifdef NON_MATCHING` occurrences.
-  About 2,190 of the 4,753 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 24 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+- **Functions (`verify.py`):** **4,762 / ~7,125 (66.835%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **556** `#ifdef NON_MATCHING` occurrences.
+  About 2,190 of the 4,762 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 33 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -54,19 +54,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 The small functions are nearly done (51 of 64 B or less left in game code), so the total now moves with functions of 257 B to
 4 KB. Line 1 is under way; the others have not been started:
 
-1. **VU0 inline code in the physics: 71 functions, 75,288 B left** (279 and 144,016 B at the start; 33% of what is left in physics; `coverage.py` counts them).
+1. **VU0 inline code in the physics: 68 functions, 73,184 B left** (279 and 144,016 B at the start; 32% of what is left in physics; `coverage.py` counts them).
    `include/common/vu0.h` has the 13 sequences the engine repeats, `m2c_ee.py` writes them as calls and the assembler step puts a final
    `sqc2` in the delay slot of the jump (`cop2_slots`, see `docs/MATCHING.md`). m2c now drafts all but 10 of them: 160 `diff`, 45
    `cc-error`. Nearly all of those under 400 B are matched or parked; what is left is mostly 400 B and more. Take them from
    `m2c_sweep.py report --region physics`, and read "Inline VU0 code" in `docs/MATCHING.md` before writing one. `m2c_ee.py --vu0` lists the COP2 code that the header does not have: 83 runs, most of them once each
    (hand-written matrix code at `0x001B31D8..0x001B3EC8`, `vcallms` at `0x001BA2F0`), and one form 15 times (`vmulx.xyzw` in a
    loop, `0x001E4F04`, `0x001E8780`...). Parked near matches: `0x001D6F40`,
-   `0x001F37D8` (6 words: vtable pointer in `$v1`), `0x00218ED8` (3), `0x001F03C0` (4), `0x00220EF8` (5),
+   `0x001F03C0` (4), `0x00220EF8` (5),
    `0x001D9B50` (6), `0x001F21A8`, `0x001D8760`, `0x00209BC0`, `0x00206660` / `0x00207EB8`, `0x001D9120` / `0x001D9248`,
    `0x001D3F30`, `0x001E4770`, `0x00227000` (2), `0x001D32C8` (18, float registers),
    `0x001D2F48` (33), `0x002193B8` (112), `0x001DF588` (one `nop` short), `0x001EE408` (8), `0x001D4560` (17), `0x00228588` (41)
-   `0x00226970` (111), `0x001F9260` (18 of 295 aligned, two instructions short), `0x001DA410` (two places; one needs
-   the assembler step to load a double from `.rodata` as the retail assembler does for `li.d`) and `0x001ED398` (about 200 of 342).
+   `0x00226970` (111), `0x001F9260` (18 of 295 aligned, two instructions short) and `0x001ED398` (about 200 of 342).
    Not written: `0x001C93E8`, `0x001EBDA8`, `0x001E3F68`,
    `0x001D7950` (constructor loops of arrays inside the object), and those over 1,500 B.
    Better bodies of some are in `cpp_permute.py report`; `apply` writes them.
@@ -114,16 +113,19 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    in game code, 112 in physics, 193 in the runtime (mostly kernel calls).
 
 3. **Close near-match `NON_MATCHING` functions (1–5 diffs).**
-   - **565** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **556** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Before it, `rank_nonmatching.py` measured 545 (159,072 B):
      28 with 3 differing words or fewer (5,432 B), 37 with 4 or 5 (4,856 B), 75 with 6 to 10 (14,020 B). Most blocks: `Block_00244000.cpp` (19), `Block_0020C000.cpp` (18),
      `Block_001A8000.cpp` (17), `Block_001BC000.cpp` and `Block_00238000.cpp` (16), `Block_001B4000.cpp` (15).
+   - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
+     rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer
+     `0x0018D600` (4 to 3), `0x00170B30` (6 to 4) and `0x00241170` (14 to 9).
    - All 259 files compile with `-D NON_MATCHING` (`check_nonmatching_build.py`, 2026-12-22). `rank_nonmatching.py` also lists parked functions missing in
      `config/symbols.txt`.
    - Integer register-only diffs can be tested with `permute_func.py` (see decomp-permuter notes below).
    - Pass of 2026-12-20 over the 40 blocks with 4 or fewer differing words (`rank_nonmatching.py --max-diffs 4`): the first
      21 in rank order were worked; 13 matched, `ScratchpadArenaAlloc1BF688` was a duplicate of a matched function, and
-     `0x00239E80`, `0x002456C8`, `0x001F1DE8`, `glClear`, `GetDateNotation2544A8`, `GetSummerTime254528` and
+     `0x00239E80`, `0x002456C8`, `0x001F1DE8`, `glClear`, and
      `AlignPos1BF370` stay parked with new notes. Continue from `0x0014D950` (2/48): `0x001A6258`, `0x001BAE08`,
      `0x00203BD8`, `0x001B81F8`, `0x001495D0`, `0x002457B8`, `0x00252740`, `0x001CA8C8`, `0x001CA928`, `0x001E20B8`,
      `0x001C3A00`, `0x00130AD0`, `0x0020DCB0`, `0x00199858`, `0x001C4EE0`, `0x001E7C08`, `0x001A7018`, `0x001D5368`.
@@ -201,7 +203,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
       draft 0.712).
     - The runtime was assembled with the SDK's GNU `as` and built without `-ffast-math` (since 2026-12-16 in
       `tools/verify.py`). The functions parked before that still differ with the right tools; the closest are
-      `0x0022B458` (5 of 36 words), `0x0024BFC0` (5 of 9), `0x0024C728` (7 of 19), `0x002544A8` and `0x00254528`.
+      `0x0022B458` (5 of 36 words), `0x0024BFC0` (5 of 9) and `0x0024C728` (7 of 19).
     - The C++ support library (`Block_0022ABF0.cpp`, `Block_0022CF58.cpp`) is the only part with exceptions on. Left
       there: `0x0022D060`, `0x0022D0F8`, `0x0022D650`.
     - Runtime origin boundaries (approx.): libgcc/C++ EH/RTTI `0x00228F30..0x0022E3A8`; libc core

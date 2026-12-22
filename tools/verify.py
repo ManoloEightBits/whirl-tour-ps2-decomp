@@ -556,10 +556,33 @@ def wide_constants(text):
     return ''.join(out)
 
 
+# A double that needs its lower half ("li.d $4,0.9f") is loaded from .rodata by the retail assembler, as GNU as does; ps2eeas
+# builds it in place. The game and physics code have one (0x001DA854). ps2eeas writes a short one as retail does.
+LID = re.compile(r'\s*li\.d\s+\$(\w+),(\S+)')
+
+
+def double_constants(text):
+    """Load each double constant that does not fit a short `li` from .rodata, as the retail assembler does."""
+    out, literals = [], []
+    for line in text.splitlines(keepends=True):
+        m = LID.match(line)
+        bits, = struct.unpack('<Q', struct.pack('<d', float(m.group(2)))) if m else (0,)
+        if not bits & 0xffffffff:
+            out.append(line)
+            continue
+        label = '$LID%d' % len(literals)
+        literals.append('%s:\n\t.word\t0x%x,0x%x\n' % (label, bits & 0xffffffff, bits >> 32))
+        out.append('\t.set\tnoat\n\tlui\t$1,%%hi(%s)\n\tld\t$%s,%%lo(%s)($1)\n\t.set\tat\n' % (label, m.group(1), label))
+    # At the end of the file, so the text around the constant stays in its section (rebuild.py gives each function its own).
+    return ''.join(out + (['\t.rdata\n\t.align\t3\n'] + literals if literals else []))
+
+
 def assembler_input(text, compiler):
     """Compiler output as its assembler must get it: ps2eeas needs the nops of mtc1, mfc1 and mfc0, the filled
-    slots of cop2_slots and the constants of wide_constants, GNU as nothing."""
-    return text if compiler == RUNTIME_COMPILER else cop2_slots(mfc_nops(mtc1_pair_nops(wide_constants(text))))
+    slots of cop2_slots and the constants of wide_constants and double_constants, GNU as nothing."""
+    if compiler == RUNTIME_COMPILER:
+        return text
+    return cop2_slots(mfc_nops(mtc1_pair_nops(wide_constants(double_constants(text)))))
 
 
 def assemble(compilers_dir, asm, obj, root=ROOT, compiler=COMPILER):

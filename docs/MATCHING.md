@@ -69,6 +69,18 @@ shift forms for masks. `li64_steps()` has the rule; it gives the game's instruct
 (`check_wide_constants.py`). Symptom: the write of a bitfield above bit 31 differs only in how its mask is loaded. It moved
 `0x001CAE70` and `0x0019F2B8` out of `NON_MATCHING` with no change of source.
 
+And doubles (2026-12-22): the retail assembler loads a double whose lower half is not zero from `.rodata` (`lui $at` + `ld`), as GNU `as` does,
+where ps2eeas builds it with four instructions. Game and physics code have one, `0x001DA854`. `double_constants()` does it.
+
+## The return type of a callee moves the code before the call (2026-12-22)
+
+Two stores, two loads or two registers swapped shortly before a call, and no order of the statements changes it: look at the declaration
+of the function called next. The scheduler breaks ties by how many later instructions depend on each one, and a call declared
+`int` or as a pointer writes `$v0` even when nobody uses the result, which ends those chains. `try_returns.py` tries it on every parked
+function: on its first run it matched eight (`0x00218ED8`, `0x001F37D8`, `0x001F3708`, `0x0012D1C0`, `0x001A0778`, `0x002544A8`, `0x00254528`,
+`0x002545A8`), two of them after hundreds of other rewrites; `0x001DA410` needed it too. Try it before anything else. To see the tie, run
+cc1plus with `-dS` (it writes the `.sched` dump).
+
 ## Register allocation
 
 When the instructions are right but the register numbers differ, the cause is usually the order in
