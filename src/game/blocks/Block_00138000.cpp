@@ -956,7 +956,7 @@ extern "C" int func_00126430__Fiii(int, int, int);
 extern "C" int CreateParticleNode194DE0__Fi(int);
 extern "C" int func_00168170__FPvi(void *, int);
 // The radius comes before the position here: SetupTransformation1399F8 only matches with this argument order.
-extern "C" int __11SoundEffectiPC5Vec3fifff(void *, int, f32, const Vec3f *, int, f32, f32);
+extern "C" int __11SoundEffectifPC5Vec3fiff(void *, int, f32, const Vec3f *, int, f32, f32);
 
 struct UnkTrack1399F8
 {
@@ -1098,10 +1098,10 @@ void *SetupTransformation1399F8(char *arg0, char *arg1, int arg2, int arg3)
                 ResetNode194F90((UnkNode *)(*(int **)(arg0 + 0x48))[i]);
             }
             *(int *)(arg0 + 0x4C) = func_00168170__FPvi(__builtin_new(0x60), *(int *)(*(char **)(arg0 + 0x3C) + 0x40));
-            *(int *)(arg0 + 0x50) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), *(int *)(*(char **)(arg0 + 0x3C) + 4), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
-            *(int *)(arg0 + 0x54) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), *(int *)(*(char **)(arg0 + 0x3C) + 8), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
-            *(int *)(arg0 + 0x58) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), HashStringCRC32("monster_transform"), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
-            *(int *)(arg0 + 0x5C) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), HashStringCRC32("monster_explode"), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
+            *(int *)(arg0 + 0x50) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), *(int *)(*(char **)(arg0 + 0x3C) + 4), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
+            *(int *)(arg0 + 0x54) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), *(int *)(*(char **)(arg0 + 0x3C) + 8), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
+            *(int *)(arg0 + 0x58) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), HashStringCRC32("monster_transform"), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
+            *(int *)(arg0 + 0x5C) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), HashStringCRC32("monster_explode"), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
         }
     }
     else

@@ -37,7 +37,7 @@ void Nop1416B8()
 {
 }
 
-SoundEffect::SoundEffect(int id, const Vec3f *pos, int vel, f32 rad, f32 f1c, f32 f20)
+SoundEffect::SoundEffect(int id, f32 rad, const Vec3f *pos, int vel, f32 f1c, f32 f20)
 {
     mPos00.x = pos->x;
     mPos00.y = pos->y;

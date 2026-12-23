@@ -1005,7 +1005,7 @@ void func_0014F960(char *arg0, int, const Vec3f *arg2, int arg3)
     int *info = (int *)Action182F88(arg3);
     if (info != 0)
     {
-        SoundEffect *sp0 = new SoundEffect(info[1], arg2, 0, *(f32 *)&info[2], 1.0f, 1.0f);
+        SoundEffect *sp0 = new SoundEffect(info[1], *(f32 *)&info[2], arg2, 0, 1.0f, 1.0f);
         if (sp0 != 0)
         {
             if (info[0] != 0)

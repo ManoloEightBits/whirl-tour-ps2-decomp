@@ -769,7 +769,7 @@ char *AI_AttackThrow_Ctor_0018E470(char *arg0, void *arg1, void *arg2, int arg3,
 
 #ifdef NON_MATCHING
 extern "C" {
-void *__11SoundEffectiPC5Vec3fifff(void *, int, Vec3f *, int, f32, f32, f32);
+void *__11SoundEffectifPC5Vec3fiff(void *, int, f32, Vec3f *, int, f32, f32);
 void *func_0018CF78__FPciiiiT0(void *, char *, void *, int, int, void *);
 void *func_0018D6C0__FPciiiiT0(void *, char *, void *, int, int, void *);
 }
@@ -792,8 +792,8 @@ char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, ch
         }
     }
     Vec3f *pos = (Vec3f *)(arg6 + 0x30);
-    *(void **)(arg0 + 0x24) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, pos, 0, *(f32 *)(arg2 + 4), 1.0f, 1.0f);
-    *(void **)(arg0 + 0x28) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, pos, 0, *(f32 *)(arg2 + 4), 1.0f, 1.0f);
+    *(void **)(arg0 + 0x24) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), pos, 0, 1.0f, 1.0f);
+    *(void **)(arg0 + 0x28) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), pos, 0, 1.0f, 1.0f);
     *(int *)(*(char **)(arg0 + 0x24) + 0x2C) |= 1;
     *(int *)(*(char **)(arg0 + 0x28) + 0x2C) |= 1;
     int sz = *(int *)(arg0 + 0x34) * 4;

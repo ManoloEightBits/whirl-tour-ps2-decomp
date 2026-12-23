@@ -4444,7 +4444,7 @@ void DoFall177BB8(void *arg0, Scooter *arg1)
             PlayVoice(arg1, 1);
         if (thrown != 0)
         {
-            (new SoundEffect(0x3B0B0F79, &arg1->mPos78, 0, 50.0f, 1.0f, 1.0f))->Start1419A0(1);
+            (new SoundEffect(0x3B0B0F79, 50.0f, &arg1->mPos78, 0, 1.0f, 1.0f))->Start1419A0(1);
             if (FIELD(UnkObj1804E8 *, 0x1FC) != 0)
             {
                 FIELD(UnkObj1804E8 *, 0x1FC)->Destroy();

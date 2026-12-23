@@ -630,7 +630,7 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
             {
                 u8 *trk = arg0->mTrackEv4C;
                 u8 *ev = trk + (arg0->mKeyEv42 * trk[1] * 4 + 0x10);
-                (new SoundEffect(*(int *)(ev + 8), &oldPos, 0, *(f32 *)(ev + 0x10), 1.0f, 1.0f))->Start1419A0(1);
+                (new SoundEffect(*(int *)(ev + 8), *(f32 *)(ev + 0x10), &oldPos, 0, 1.0f, 1.0f))->Start1419A0(1);
             }
             if (evFlags & 0x80)
             {

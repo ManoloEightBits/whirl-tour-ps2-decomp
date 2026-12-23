@@ -419,6 +419,9 @@ struct SoundEffect
     char pad0C[0x10];
     f32 mField1C;  // 0x1C
     f32 mField20;  // 0x20
+    char pad24[8];
+    int mFlags2C;  // 0x2C
+    SoundEffect(int id, f32 radius, const Vec3f *pos, int, f32, f32); // 0x001418E0
     void Start1419A0(int); // 0x001419A0
     void SetSoundId(int);  // 0x00141AD0
 };
@@ -1047,3 +1050,142 @@ void func_001019D8(char *arg0)
     func_001014C8(s1, &sp0, &sp20);
     *(int *)(s1 + 0x18) |= 4;
 }
+
+extern "C" {
+char *CreateAnimModel119AF8__Fi(int);
+void SetField54__9AnimModelf(char *, f32);
+int func_0012F978__FPcPvUcUcUc(void *, char *, int, int, int);
+char *GetField50__9AnimModel(char *);
+void SetFields4C_50__13AnimPlayer1B8ii(char *, void *, void *);
+void ClearFlag00_20__13AnimPlayer1B8(char *);
+char *GetField3C__13AnimPlayer1B8(char *);
+char *GetField44__13AnimPlayer1B8(char *);
+int Action1B6958__13AnimPlayer1B8i(char *);
+char *SkelGetEntryA1B6960__FPvi(char *, int);
+char *FindPickupDef__FPCc(const char *);
+void MatToQuat1B2DF0__FP5Vec4fPv(Vec4f *, void *);
+char *func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(char *, Vec3f *, Vec4f *, int);
+int __10IP_PosCtrlP10UnkCtrlObj(void *, char *);
+int __10IP_RotCtrlP10UnkCtrlObjf(void *, char *, f32);
+void func_001F3620__FP22IVP_Real_Object_Fieldsi(char *, void *);
+int FindResourceOfType5_1262B0__Fi(int);
+int HashStringCRC32__FPCc(const char *);
+void func_0014FB08__FPvii(char *, char *, int);
+void func_001F48E0(char *, char *, f32);
+int func_001515D8__Fv();
+void func_00106BB0__FiP12UnkObj106BB0();
+}
+extern char data_00281708[];
+
+struct UnkListener103750
+{
+    int mKind00;
+    void *mVtbl04;
+    char *mObj08;
+    Vec3f mUp0C;
+    int mField18;
+
+    UnkListener103750(char *obj)
+    {
+        mObj08 = obj;
+        mKind00 = 3;
+        mVtbl04 = data_00281708;
+        mField18 = 0;
+        func_001F3620__FP22IVP_Real_Object_Fieldsi(mObj08, this);
+    }
+};
+
+static inline Vec3f *Pos103750(char *obj)
+{
+    char *vt = *(char **)(obj + 0x9C);
+    return ((Vec3f * (*)(char *)) *(void **)(vt + 0x2C))(obj + *(s16 *)(vt + 0x28));
+}
+
+static inline void Copy103750(Vec3f *out, const Vec3f *v)
+{
+    out->x = v->x;
+    out->y = v->y;
+    out->z = v->z;
+}
+
+static inline void Set103750(Vec3f *v, f32 x, f32 y, f32 z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+#ifdef NON_MATCHING
+// 0x00103750: 6 of 264 words differ: only the registers around the flags at +0x2C of the second sound (or the store of
+// +0x160 instead, depending on the form). Tried: helpers for both, barriers, the last position through a helper.
+// Builds the parts of the object: its animated model (+0x13C), the sphere that rolls (+0x154) with its position
+// controller, the solid body (+0x150) with its rotation controller, and its two sounds.
+void func_00103750(char *arg0, int arg1)
+{
+    char *model = CreateAnimModel119AF8__Fi(arg1);
+    *(char **)(arg0 + 0x13C) = model;
+    SetField54__9AnimModelf(model, 1.0f);
+    if (*(int *)(arg0 + 0x20) & 0x200000)
+        *(int *)(arg0 + 0x140) = 0;
+    else
+        *(int *)(arg0 + 0x140) = func_0012F978__FPcPvUcUcUc(__builtin_new(0x30), *(char **)(arg0 + 0x13C), 1, 0x84, 0xA4);
+    SetFields4C_50__13AnimPlayer1B8ii(GetField50__9AnimModel(*(char **)(arg0 + 0x13C)), (void *)func_00106BB0__FiP12UnkObj106BB0, arg0);
+    ClearFlag00_20__13AnimPlayer1B8(GetField50__9AnimModel(*(char **)(arg0 + 0x13C)));
+    char *skel = GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(*(char **)(arg0 + 0x13C)));
+    for (int i = 0; i < Action1B6958__13AnimPlayer1B8i(GetField50__9AnimModel(*(char **)(arg0 + 0x13C))); i++)
+    {
+        if (*(u8 *)(SkelGetEntryA1B6960__FPvi(skel, i) + 0x1D) == 1)
+        {
+            *(int *)(arg0 + 0x144) = i;
+            break;
+        }
+    }
+    *(f32 *)(arg0 + 0x134) = *(f32 *)(GetField44__13AnimPlayer1B8(GetField50__9AnimModel(*(char **)(arg0 + 0x13C))) + 0x34);
+    *(f32 *)(arg0 + 0x138) = 1.0f;
+    *(int *)(arg0 + 0x148) = 0;
+    {
+        char *def = FindPickupDef__FPCc("objpedestrian");
+        Vec4f rot;
+        MatToQuat1B2DF0__FP5Vec4fPv(&rot, arg0 + 0xD0);
+        Vec3f pos;
+        Copy103750(&pos, (Vec3f *)(arg0 + 0x100));
+        pos.y += *(f32 *)(def + 0x3C);
+        char *ball = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, &pos, &rot, 0);
+        *(char **)(arg0 + 0x154) = ball;
+        *(char **)(ball + 0xA8) = arg0;
+    }
+    *(int *)(arg0 + 0x158) = __10IP_PosCtrlP10UnkCtrlObj(__builtin_new(0x18), *(char **)(arg0 + 0x154));
+    *(int *)(arg0 + 0x130) = 0;
+    UnkListener103750 *l = new UnkListener103750(*(char **)(arg0 + 0x154));
+    *(UnkListener103750 **)(arg0 + 0x160) = l;
+    Set103750(&l->mUp0C, 0.0f, 1.0f, 0.0f);
+    {
+        int shape = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc("ics|convex|pedestrian"));
+        char *def = FindPickupDef__FPCc("objpedestriancollision");
+        func_0014FB08__FPvii(arg0, def, 0);
+        Vec3f pos;
+        Copy103750(&pos, (Vec3f *)(arg0 + 0x100));
+        Vec4f rot;
+        MatToQuat1B2DF0__FP5Vec4fPv(&rot, arg0 + 0xD0);
+        char *body = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, &pos, &rot, shape);
+        *(char **)(arg0 + 0x150) = body;
+        *(char **)(body + 0xA8) = arg0;
+    }
+    if (*(int *)(arg0 + 0x20) & 0x200000)
+        *(int *)(arg0 + 0x15C) = 0;
+    else
+        *(int *)(arg0 + 0x15C) = __10IP_RotCtrlP10UnkCtrlObjf(__builtin_new(0x30), *(char **)(arg0 + 0x154), 0.8f);
+    func_001F48E0(*(char **)(arg0 + 0x154), *(char **)(arg0 + 0x150), 1.0f);
+    *(SoundEffect **)(arg0 + 0x184) = new SoundEffect(0, **(f32 **)(arg0 + 0x180), Pos103750(arg0), 0, 1.0f, 1.0f);
+    SoundEffect *snd = new SoundEffect(0, (*(f32 **)(arg0 + 0x180))[1], Pos103750(arg0), 0, 1.0f, 1.0f);
+    do { snd->mFlags2C |= 1; } while (0);
+    *(SoundEffect **)(arg0 + 0x188) = snd;
+    f32 x = Pos103750(arg0)->x;
+    f32 y = Pos103750(arg0)->y;
+    f32 z = Pos103750(arg0)->z;
+    Vec3f *last = (Vec3f *)(arg0 + 0x18C);
+    do { last->x = x; last->y = y; last->z = z; } while (0);
+    *(f32 *)(arg0 + 0x198) = 3.0f;
+    *(int *)(arg0 + 0x19C) = func_001515D8__Fv();
+}
+#endif

@@ -8,7 +8,7 @@
 class SoundEffect
 {
 public:
-    SoundEffect(int id, const Vec3f *pos, int, f32, f32, f32); // 0x001418E0
+    SoundEffect(int id, f32 radius, const Vec3f *pos, int, f32, f32); // 0x001418E0
     void Start1419A0(int);                                 // 0x001419A0
     void Release141A18();                                    // 0x00141A18
     void SetOwnedBuffer141A38(int arg1);                             // 0x00141A38

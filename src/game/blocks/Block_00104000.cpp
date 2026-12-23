@@ -549,3 +549,204 @@ void func_00104DF0(char *arg0, f32 fparg0)
     }
 }
 #endif
+
+extern "C" void EvalCurve1AF368__FPUcPUsii(void *, void *, f32 *, Vec3f *);
+extern "C" void Vec3NormalizeScaled1B5158__FP5Vec3fT0f(Vec3f *, Vec3f *, f32);
+
+static inline Vec3f *Pos105438(char *obj)
+{
+    char *vt = *(char **)(obj + 0x9C);
+    return ((Vec3f * (*)(char *)) *(void **)(vt + 0x2C))(obj + *(s16 *)(vt + 0x28));
+}
+
+static inline Vec3f *Up105438(char *obj)
+{
+    return (Vec3f *)(obj + 0x110);
+}
+
+static inline f32 Dot105438(const Vec3f *a, const Vec3f *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline void Sub105438(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+static inline void Cross105438(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    f32 x = a->y * b->z - a->z * b->y;
+    f32 y = a->z * b->x - a->x * b->z;
+    f32 z = a->x * b->y - a->y * b->x;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+static inline void AddScaled105438(Vec3f *v, const Vec3f *a, f32 s)
+{
+    f32 x = v->x + s * a->x;
+    f32 y = v->y + s * a->y;
+    f32 z = v->z + s * a->z;
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+// Moves the object along its curve (+0x164) while animation 5 plays: the step is the part of the way to the curve's
+// point that lies in the plane of +0x110, its length is the speed (+0x130), and the matrix at +0xD0 looks along it.
+void FollowCurve105438(char *arg0, f32 fparg0)
+{
+    Vec3f pos;
+    Vec3f side;
+    Vec3f step;
+    Vec3f front;
+    if (Action1B89A0__9AnimModel(*(void **)(arg0 + 0x13C)) != 5)
+    {
+        QueueAnimById11A3E0(*(void **)(arg0 + 0x13C), 5);
+        return;
+    }
+    f32 rate = *(f32 *)(arg0 + 0x170) * 0.00125f;
+    *(f32 *)(arg0 + 0x16C) += *(f32 *)(arg0 + 0x130) * fparg0 * rate;
+    EvalCurve1AF368__FPUcPUsii(*(void **)(arg0 + 0x164), arg0 + 0x168, (f32 *)(arg0 + 0x16C), &pos);
+    Sub105438(&step, &pos, Pos105438(arg0));
+    f32 along = Dot105438(Up105438(arg0), &step);
+    step.x -= along * Up105438(arg0)->x;
+    step.y -= along * Up105438(arg0)->y;
+    step.z -= along * Up105438(arg0)->z;
+    *(f32 *)(arg0 + 0x170) = Dot105438(&step, &step);
+    if (*(f32 *)(arg0 + 0x130) > 0.0f)
+    {
+        Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&step, &step, *(f32 *)(arg0 + 0x130));
+        front.x = step.x;
+        front.z = step.z;
+        f32 len = __builtin_sqrtf(step.x * step.x + step.z * step.z);
+        front.y = 0.0f;
+        if (len > 0.00001f)
+        {
+            f32 inv = 1.0f / len;
+            front.x = step.x * inv;
+            front.z = step.z * inv;
+        }
+        Cross105438(&side, Up105438(arg0), &front);
+        Cross105438(&front, &side, Up105438(arg0));
+        Vec3f *up = Up105438(arg0);
+        do { Vec4f *rows = (Vec4f *)(arg0 + 0xD0); rows[2].x = front.x; rows[2].y = front.y; rows[2].z = front.z; rows[2].w = 0.0f; rows[0].x = side.x; rows[0].y = side.y; rows[0].z = side.z; rows[0].w = 0.0f; rows[1].x = up->x; rows[1].y = up->y; rows[1].z = up->z; rows[1].w = 0.0f; } while (0);
+    }
+    else
+    {
+        step.x = 0.0f;
+        step.z = 0.0f;
+    }
+    Vec3f *fall = (Vec3f *)(arg0 + 0x11C);
+    f32 down = -__builtin_fabsf(Dot105438(Up105438(arg0), fall));
+    fall->x = Up105438(arg0)->x * down;
+    fall->y = Up105438(arg0)->y * down;
+    fall->z = Up105438(arg0)->z * down;
+    AddScaled105438(fall, Up105438(arg0), fparg0 * -9.81f);
+    step.x += fall->x;
+    step.y += fall->y;
+    step.z += fall->z;
+    SetPos0C__10IP_PosCtrlPC5Vec3f(*(void **)(arg0 + 0x158), &step);
+    if (*(f32 *)(arg0 + 0x170) <= 0.010000001f)
+        *(int *)(arg0 + 0x20) &= ~0x40;
+    if (*(int *)(arg0 + 0x20) & 0x10000)
+        *(int *)(arg0 + 0x20) |= 0x10;
+}
+
+extern "C" void func_001AF3F8__FPUciP5Vec4f(void *, void *, Vec4f *, f32);
+
+static inline void NormalizeC104F10(Vec3f *v)
+{
+    f32 len = __builtin_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    if (len > 0.00001f)
+    {
+        f32 inv = 1.0f / len;
+        v->x *= inv;
+        v->y *= inv;
+        v->z *= inv;
+    }
+}
+
+#ifdef NON_MATCHING
+// 0x00104F10: 4 of 329 words differ: `pos.z` is loaded before the stores of the copy to +0xB8. Tried: barriers around
+// each part of the copy, `volatile` accesses, a loop.
+// Moves the object along its curve (+0x164) while animation 5 plays: turns the matrix at +0xD0 to the curve's
+// direction, steps towards the curve's point in the plane of +0x110 and, when its timer (+0x128) runs out, may set
+// flag 0x20000 at random.
+void FollowCurve104F10(char *arg0, f32 fparg0)
+{
+    Vec3f pos;
+    Vec4f front;
+    Vec3f side;
+    Vec3f step;
+    if (Action1B89A0__9AnimModel(*(void **)(arg0 + 0x13C)) != 5)
+    {
+        QueueAnimById11A3E0(*(void **)(arg0 + 0x13C), 5);
+        *(f32 *)(arg0 + 0x128) = *(f32 *)(*(char **)(arg0 + 0x17C) + 0x1C);
+    }
+    else
+    {
+        if (!(*(int *)(arg0 + 0x20) & 0x10000))
+        {
+            *(f32 *)(arg0 + 0x16C) += *(f32 *)(arg0 + 0x130) * fparg0;
+            EvalCurve1AF368__FPUcPUsii(*(void **)(arg0 + 0x164), arg0 + 0x168, (f32 *)(arg0 + 0x16C), &pos);
+            Vec3f *target = (Vec3f *)(arg0 + 0xB8);
+            target->x = pos.x; target->y = pos.y; target->z = pos.z;
+            func_001AF3F8__FPUciP5Vec4f(*(void **)(arg0 + 0x164), arg0 + 0x168, &front, *(f32 *)(arg0 + 0x16C));
+            NormalizeC104F10((Vec3f *)&front);
+            Cross105438(&side, Up105438(arg0), (Vec3f *)&front);
+            NormalizeC104F10(&side);
+            Cross105438((Vec3f *)&front, &side, Up105438(arg0));
+            {
+                Vec3f *up = Up105438(arg0);
+                do { Vec4f *rows = (Vec4f *)(arg0 + 0xD0); rows[2].x = front.x; rows[2].y = front.y; rows[2].z = front.z; rows[2].w = 0.0f; rows[0].x = side.x; rows[0].y = side.y; rows[0].z = side.z; rows[0].w = 0.0f; rows[1].x = up->x; rows[1].y = up->y; rows[1].z = up->z; rows[1].w = 0.0f; } while (0);
+            }
+            Sub105438(&step, &pos, Pos105438(arg0));
+            f32 along = Dot105438(Up105438(arg0), &step);
+            step.x -= along * Up105438(arg0)->x;
+            step.y -= along * Up105438(arg0)->y;
+            step.z -= along * Up105438(arg0)->z;
+            if (Dot105438((Vec3f *)&front, &step) > 0.0f)
+            {
+                f32 rate = *(f32 *)(*(char **)(arg0 + 0x17C) + 8) * 5.0f;
+                f32 speed = Dot105438(&step, &step) * rate;
+                f32 s;
+                if (speed < 20.0f)
+                    s = speed;
+                else
+                    s = 20.0f;
+                step.x *= s;
+                step.y *= s;
+                step.z *= s;
+            }
+            Vec3f *fall = (Vec3f *)(arg0 + 0x11C);
+            f32 down = -__builtin_fabsf(Dot105438(Up105438(arg0), fall));
+            fall->x = Up105438(arg0)->x * down;
+            fall->y = Up105438(arg0)->y * down;
+            fall->z = Up105438(arg0)->z * down;
+            AddScaled105438(fall, Up105438(arg0), fparg0 * -9.81f);
+            step.x += fall->x;
+            step.y += fall->y;
+            step.z += fall->z;
+            if (Dot105438(&step, &step) > 400.0f)
+                Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&step, &step, 20.0f);
+            SetPos0C__10IP_PosCtrlPC5Vec3f(*(void **)(arg0 + 0x158), &step);
+            if (*(f32 *)(arg0 + 0x128) > 0.0f)
+                *(f32 *)(arg0 + 0x128) -= fparg0;
+            else if ((f32)(rand() % 10001) * 0.0001f < *(f32 *)(*(char **)(arg0 + 0x17C) + 0x14))
+                *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) | 0x20000) & ~0x40000;
+            else
+                *(f32 *)(arg0 + 0x128) = *(f32 *)(*(char **)(arg0 + 0x17C) + 0x1C);
+        }
+        else
+            *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x20) | 0x10;
+    }
+}
+#endif

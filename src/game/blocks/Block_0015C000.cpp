@@ -892,7 +892,7 @@ extern "C" void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(const void *, const Vec4f *,
 
 // One state (+0x13D == 2) of the agent built in this file: looks around by turning the head animation, and leaves
 // for another state at random (weights at +0x184..+0x18C of its parameters).
-void RunState215CBF0(char *arg0, f32 fparg0)
+void RunAgentState2_15CBF0(char *arg0, f32 fparg0)
 {
     if (*(u8 *)(arg0 + 0x13D) != 2)
     {
@@ -1049,4 +1049,380 @@ void RunState215CBF0(char *arg0, f32 fparg0)
             *(u8 *)(arg0 + 0x13C) = 0xFF;
         }
     }
+}
+
+extern "C" void func_0011A590__FPv(int);
+extern "C" int Action1B89A0__9AnimModel(int);
+extern "C" void SetField2C__12UnkObj1618D0f(int, f32);
+extern "C" void func_001617F8(int, f32);
+extern "C" void func_001619E8__FiP5Vec3f(int, Vec3f *);
+extern "C" void CallItemsVirt318C888__FP12UnkObj18C888(char *);
+extern "C" void PlayRandomSoundArr8815C890__7AI_Bossii(char *, Vec3f *, Vec3f *);
+extern "C" Vec3f *func_0012F258__FPvi(int, int);
+extern "C" Vec3f *GetPlayerScooterPtr8412F280__FPvi(int, int);
+
+static inline f32 TargetDistSq15C1C8(char *obj)
+{
+    u8 idx = *(u8 *)(obj + 0x13C);
+    if (idx < 4)
+        return *(f32 *)(obj + (idx * 0x1C + 0x34));
+    return 1e7f;
+}
+
+static inline Vec3f *TargetPos15C1C8(char *obj)
+{
+    u8 idx = *(u8 *)(obj + 0x13C);
+    if (idx < 4)
+        return func_0012F258__FPvi(*(int *)(obj + 0x98), idx);
+    return 0;
+}
+
+static inline Vec3f *TargetVel15C1C8(char *obj)
+{
+    u8 idx = *(u8 *)(obj + 0x13C);
+    if (idx < 4)
+        return GetPlayerScooterPtr8412F280__FPvi(*(int *)(obj + 0x98), idx);
+    return 0;
+}
+
+static inline Vec3f *Home15C1C8(char *obj)
+{
+    return (Vec3f *)(obj + 0x174);
+}
+
+static inline void AddScaled15C1C8(Vec3f *out, const Vec3f *a, const Vec3f *b, f32 s)
+{
+    f32 x = a->x + b->x * s;
+    f32 y = a->y + b->y * s;
+    f32 z = a->z + b->z * s;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+// One state of the agent of RunAgentState2_15CBF0: attacks the player it has chosen while it is in reach, and
+// moves to where the player will be in 0.2 s.
+void func_0015C1C8(char *arg0)
+{
+    if ((*(int *)(*(char **)(arg0 + 0xA0) + 0x18) & 1) && (*(int *)(arg0 + 0x134) & 8))
+    {
+        func_0015F158(arg0);
+        f32 d = TargetDistSq15C1C8(arg0);
+        char *cfg = *(char **)(arg0 + 0x1D8);
+        if (d <= *(f32 *)(cfg + 0x34) * *(f32 *)(cfg + 0x3C) || (*(int *)(arg0 + 0x20) & 2))
+        {
+            *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x2000) | 0x10800;
+        }
+        else
+        {
+            func_0011A590__FPv(*(int *)(arg0 + 0x15C));
+            QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x1100A);
+            QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10006);
+            *(u8 *)(arg0 + 0x13D) = 6;
+            Vec3f *pos = TargetPos15C1C8(arg0);
+            PlayRandomSoundArr8815C890__7AI_Bossii(arg0, pos, TargetVel15C1C8(arg0));
+        }
+    }
+    else if ((*(int *)(*(char **)(arg0 + 0xA0) + 0x18) & 0x100) || Action1B89A0__9AnimModel(*(int *)(arg0 + 0x15C)) == 6)
+    {
+        func_0015F158(arg0);
+        f32 d = TargetDistSq15C1C8(arg0);
+        char *cfg = *(char **)(arg0 + 0x1D8);
+        if (d <= *(f32 *)(cfg + 0x34) * *(f32 *)(cfg + 0x3C) || (*(int *)(arg0 + 0x20) & 2))
+        {
+            *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x2000) | 0x10800;
+        }
+        else if (!(*(int *)(arg0 + 0x20) & 8))
+        {
+            CallItemsVirt318C888__FP12UnkObj18C888(*(char **)(arg0 + 0xA0));
+            *(int *)(arg0 + 0x134) &= ~0x2000;
+        }
+        else if ((*(int *)(arg0 + 0x134) & 4) && (f32)(rand() % 10001) * 0.0001f < *(f32 *)(*(char **)(arg0 + 0x1D8) + 0xE4))
+        {
+            CallItemsVirt318C888__FP12UnkObj18C888(*(char **)(arg0 + 0xA0));
+            *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x2000) | 0x8000;
+        }
+    }
+    Vec3f *home = Home15C1C8(arg0);
+    SetField2C__12UnkObj1618D0f(*(int *)(arg0 + 0x1E0), *(f32 *)(*(char **)(*(char **)(arg0 + 0x1E0) + 0x18) + 8));
+    func_001617F8(*(int *)(arg0 + 0x1E0), *(f32 *)(*(char **)(*(char **)(arg0 + 0x1E0) + 0x18) + 8));
+    Vec3f *pos = TargetPos15C1C8(arg0);
+    AddScaled15C1C8(home, pos, TargetVel15C1C8(arg0), 0.2f);
+    char *mover = *(char **)(arg0 + 0x1E0);
+    Vec3f dir;
+    f32 dx = Home15C1C8(arg0)->x - *(f32 *)(mover + 0x80);
+    f32 dz = Home15C1C8(arg0)->z - *(f32 *)(mover + 0x88);
+    dir.x = dx;
+    dir.y = 0.0f;
+    dir.z = dz;
+    f32 len = sqrtf(dir.x * dir.x + dir.z * dir.z);
+    if (len > 0.00001f)
+    {
+        f32 inv = 1.0f / len;
+        dir.x *= inv;
+        dir.z *= inv;
+    }
+    func_001619E8__FiP5Vec3f(*(int *)(arg0 + 0x1E0), &dir);
+}
+
+#include "common/cpu_count.h"
+extern "C" void func_00160138__FPc(char *);
+extern "C" void func_00160308__FP12UnkObj161708(char *);
+extern "C" void func_00160778__FPc(char *);
+extern "C" void Vec3Normalize1B50D8__FP5Vec3f(Vec3f *);
+extern "C" void GetObjectTransformNow1F3F30__FiPvT1(int, void *, void *);
+void AlignToGround15FC78(char *);
+
+static inline void Normalize15F8C8(Vec3f *v)
+{
+    f32 len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    if (len > 0.00001f)
+    {
+        f32 inv = 1.0f / len;
+        v->x *= inv;
+        v->y *= inv;
+        v->z *= inv;
+    }
+}
+
+static inline void Cross15F8C8(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    f32 x = a->y * b->z - a->z * b->y;
+    f32 y = a->z * b->x - a->x * b->z;
+    f32 z = a->x * b->y - a->y * b->x;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+static inline Mat4x4f *Mat15F8C8(char *obj)
+{
+    return (Mat4x4f *)(obj + 0x50);
+}
+
+struct Flag15F8C8
+{
+    int mOn : 1;
+};
+
+#ifdef NON_MATCHING
+// 0x0015F8C8: 2 of 235 words differ: the order of the two products of `y` in the first cross product. Tried: the
+// orders of its terms, separate products, a barrier around the call.
+// Updates the object at +0x1E0 of the boss in five steps (+0x20), until arg2 CPU cycles have passed.
+int func_0015F8C8(char *arg0, int arg1, int arg2)
+{
+    int last = GetCpuCount();
+    if (!(*(int *)(arg0 + 0x1C) & 0x200))
+    {
+        (*(u8 *)(arg0 + 0x27))++;
+        do
+        {
+            switch (*(u8 *)(arg0 + 0x20))
+            {
+            case 0:
+                *(int *)(arg0 + 0x1C) &= ~0x10000;
+                if (*(u8 *)(*(char **)(arg0 + 0xFC) + 0x18) & 1)
+                {
+                    if (*(int *)(arg0 + 0x1C) & 0x2000)
+                        *(int *)(arg0 + 0x1C) |= 0x4000;
+                    *(int *)(arg0 + 0x1C) |= 0x8000;
+                    ((Flag15F8C8 *)(*(char **)(arg0 + 0xFC) + 0x18))->mOn = 0;
+                }
+                *(u8 *)(arg0 + 0x20) = 1;
+                break;
+            case 1:
+            {
+                char *phys = *(char **)(arg0 + 0x100);
+                char *core = *(char **)(phys + 0x24);
+                f32 vx = *(f32 *)(core + 0xB0);
+                f32 vz = *(f32 *)(core + 0xB8);
+                if (sqrtf(vx * vx + vz * vz) >= 0.3f)
+                {
+                    Vec3f front;
+                    Vec3f side;
+                    const Vec3f *v = (const Vec3f *)(phys + 0x14);
+                    front.x = v->x;
+                    front.y = v->y;
+                    front.z = v->z;
+                    Normalize15F8C8(&front);
+                    Cross15F8C8(&side, (Vec3f *)(arg0 + 0x60), &front);
+                    Vec3Normalize1B50D8__FP5Vec3f(&side);
+                    Cross15F8C8(&front, &side, (Vec3f *)(arg0 + 0x60));
+                    do { Mat15F8C8(arg0)->row[0].x = side.x; Mat15F8C8(arg0)->row[0].y = side.y; Mat15F8C8(arg0)->row[0].z = side.z; Mat15F8C8(arg0)->row[0].w = 1.0f; } while (0);
+                    do { Mat15F8C8(arg0)->row[2].x = front.x; Mat15F8C8(arg0)->row[2].y = front.y; Mat15F8C8(arg0)->row[2].z = front.z; Mat15F8C8(arg0)->row[2].w = 1.0f; } while (0);
+                }
+                *(u8 *)(arg0 + 0x20) = 2;
+                break;
+            }
+            case 2:
+                if (arg1 == 0)
+                {
+                    if (!(*(u8 *)(arg0 + 0x23) & 3))
+                        AlignToGround15FC78(arg0);
+                }
+                else
+                {
+                    if (!(*(u8 *)(arg0 + 0x23) & 7))
+                        AlignToGround15FC78(arg0);
+                }
+                (*(u8 *)(arg0 + 0x23))++;
+                *(u8 *)(arg0 + 0x20) = 3;
+                break;
+            case 3:
+                func_00160138__FPc(arg0);
+                *(u8 *)(arg0 + 0x20) = 4;
+                break;
+            case 4:
+                if (*(u8 *)(arg0 + 0x25) & 3)
+                    func_00160308__FP12UnkObj161708(arg0);
+                (*(u8 *)(arg0 + 0x25))++;
+                *(u8 *)(arg0 + 0x20) = 0;
+                *(int *)(arg0 + 0x1C) |= 0x10000;
+                break;
+            }
+            int now = GetCpuCount();
+            arg2 -= now - last;
+            last = now;
+            if (arg2 < 0)
+                break;
+        } while (!(*(int *)(arg0 + 0x1C) & 0x10000));
+    }
+    else
+    {
+        AlignToGround15FC78(arg0);
+    }
+    Vec4f pos;
+    Vec4f rot;
+    GetObjectTransformNow1F3F30__FiPvT1(*(int *)(arg0 + 0xF8), &rot, &pos);
+    do { *(f32 *)(arg0 + 0x80) = pos.x; *(f32 *)(arg0 + 0x84) = pos.y; *(f32 *)(arg0 + 0x88) = pos.z; } while (0);
+    func_00160778__FPc(arg0);
+    *(u32 *)(arg0 + 0x1C) &= 0xFFFFFBFFUL;
+    return arg2;
+}
+#endif
+
+extern "C" void ClearFlags1618E8__12UnkObj1618D0i(char *, int);
+extern "C" void SetFlags1618D8__12UnkObj1618D0i(char *, int);
+extern "C" int func_0016F9A0__FPvP5Vec3fT1f(char *, Vec3f *, Vec3f *, f32);
+extern "C" void func_001B4F38__Fiiif(void *, const void *, const void *, f32);
+extern "C" int GetField1C__12UnkObj1618D0(int);
+
+static inline Vec3f *Row15FC78(char *obj, int row)
+{
+    return (Vec3f *)(obj + 0x50 + row * 0x10);
+}
+
+static inline void Copy15FC78(Vec3f *out, const Vec3f *v)
+{
+    out->x = v->x;
+    out->y = v->y;
+    out->z = v->z;
+}
+
+static inline void Set15FC78(Vec3f *out, f32 x, f32 y, f32 z)
+{
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+static inline f32 LengthSq15FC78(const Vec3f *v)
+{
+    return v->x * v->x + v->y * v->y + v->z * v->z;
+}
+
+static inline void Sub15FC78(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+static inline void AddScaled15FC78yzx(Vec3f *out, const Vec3f *a, const Vec3f *b, f32 s)
+{
+    f32 y = a->y + s * b->y;
+    f32 z = a->z + s * b->z;
+    f32 x = a->x + s * b->x;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+// Looks for the ground under the object at +0x1E0 of the boss with a ray, turns its matrix (+0x50) to stand on it
+// and clears flag 0x10 when the point the ray left from moved less than the object.
+void AlignToGround15FC78(char *arg0)
+{
+    Vec3f dir;
+    Vec3f normal;
+    Vec3f from;
+    Vec3f tmp;
+    Vec3f step;
+    if (GetField1C__12UnkObj1618D0((int)arg0) & 0x2000)
+        Set15FC78(&dir, 0.0f, -1.0f, 0.0f);
+    else
+    {
+        Vec3f *up = Row15FC78(arg0, 1);
+        *(volatile f32 *)&dir.x = -*(volatile f32 *)&up->x;
+        *(volatile f32 *)&dir.y = -*(volatile f32 *)&up->y;
+        *(volatile f32 *)&dir.z = -*(volatile f32 *)&up->z;
+    }
+    if (GetField1C__12UnkObj1618D0((int)arg0) & 0x10)
+        AddScaled15FC78yzx(&from, Row15FC78(arg0, 3), Row15FC78(arg0, 2), *(f32 *)(*(char **)(arg0 + 8) + 0x3C));
+    else
+    {
+        const Vec3f *p = Row15FC78(arg0, 3);
+        const Vec3f *q = Row15FC78(arg0, 2);
+        f32 k = -(*(f32 *)(*(char **)(arg0 + 8) + 0x3C) * 0.2f);
+        f32 ay = p->y;
+        f32 az = p->z;
+        f32 ax = p->x;
+        f32 by = q->y;
+        f32 bz = q->z;
+        f32 bx = q->x;
+        f32 x = ax + k * bx;
+        f32 y = ay + k * by;
+        f32 z = az + k * bz;
+        from.x = x;
+        from.y = y;
+        from.z = z;
+    }
+    Vec3f *start = &tmp;
+    tmp.x = from.x;
+    start->y = from.y;
+    start->z = from.z;
+    f32 dist = -1.0f;
+    if (func_0016F9A0__FPvP5Vec3fT1f(*(char **)(arg0 + 0xF4), start, &dir, 2.0f) != 0)
+    {
+        char *hit = *(char **)(arg0 + 0xF4);
+        Copy15FC78(&normal, (Vec3f *)(hit + 4));
+        dist = *(f32 *)(hit + 0x10);
+    }
+    if (dist != -1.0f)
+    {
+        Sub15FC78(&tmp, Row15FC78(arg0, 3), (Vec3f *)(arg0 + 0x90));
+        Copy15FC78((Vec3f *)(arg0 + 0x90), Row15FC78(arg0, 3));
+        Sub15FC78(&step, &from, (Vec3f *)(arg0 + 0x9C));
+        Copy15FC78((Vec3f *)(arg0 + 0x9C), &from);
+        if (LengthSq15FC78(&tmp) > LengthSq15FC78(&step))
+            ClearFlags1618E8__12UnkObj1618D0i(arg0, 0x10);
+        Copy15FC78(Row15FC78(arg0, 1), &normal);
+        *(f32 *)(arg0 + 0x3C) = dist - *(f32 *)(*(char **)(arg0 + 8) + 0x3C);
+        if (dist > 0.75f)
+            SetFlags1618D8__12UnkObj1618D0i(arg0, 0x2000);
+        else
+            ClearFlags1618E8__12UnkObj1618D0i(arg0, 0x2000);
+    }
+    else
+    {
+        SetFlags1618D8__12UnkObj1618D0i(arg0, 0x2000);
+        Set15FC78(&tmp, 0.0f, 1.0f, 0.0f);
+        func_001B4F38__Fiiif(Row15FC78(arg0, 1), Row15FC78(arg0, 1), &tmp, 0.05f);
+    }
+    Cross15F8C8(Row15FC78(arg0, 2), Row15FC78(arg0, 0), Row15FC78(arg0, 1));
+    Normalize15F8C8(Row15FC78(arg0, 2));
+    Cross15F8C8(Row15FC78(arg0, 0), Row15FC78(arg0, 1), Row15FC78(arg0, 2));
+    Normalize15F8C8(Row15FC78(arg0, 0));
 }

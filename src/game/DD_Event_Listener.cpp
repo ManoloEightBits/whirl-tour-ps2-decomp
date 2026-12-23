@@ -35,7 +35,7 @@ void func_00116B00(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Listene
                     p.y = pos.y;
                     p.z = pos.z;
                 } while (0);
-                SoundEffect *e = new SoundEffect(fx->mId00, &p, 0, data->field_0xF0, 1.0f, 1.0f);
+                SoundEffect *e = new SoundEffect(fx->mId00, data->field_0xF0, &p, 0, 1.0f, 1.0f);
                 e->field_0x1C = sum * 0.1f <? 1.0f;
                 e->Start1419A0(1);
             }

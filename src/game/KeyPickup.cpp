@@ -540,7 +540,7 @@ void OnPickupCollision11CEB8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *o
 static inline void SpawnCollectEffect(Pickup *p)
 {
     if (p->mDef70->mSound9C != 0)
-        (new SoundEffect(p->mDef70->mSound9C, &p->mPos44, 0, 20.0f, 1.0f, 1.0f))->Start1419A0(1);
+        (new SoundEffect(p->mDef70->mSound9C, 20.0f, &p->mPos44, 0, 1.0f, 1.0f))->Start1419A0(1);
 }
 
 void Pickup::Collect11B7B8()

@@ -5,18 +5,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-23)
 
-- **`.text` matched:** 587,788 / 1,401,448 B (**41.941%**, relink SHA-1 match, 5,033 linked).
-  - Without runtime (`0x100000..0x228F2F`): 525,920 / 1,216,304 B (**43.239%**).
-  - Game (`0x100000..0x1C62CF`): 332,268 / 811,728 B (**40.933%**).
-  - Physics (`0x1C62D0..0x228F2F`): 193,652 / 404,576 B (**47.865%**).
-  - Runtime (`0x228F30..0x256267`): 41,232 / 185,144 B (**22.270%**).
+- **`.text` matched:** 593,032 / 1,401,448 B (**42.316%**, relink SHA-1 match, 5,038 linked).
+  - Without runtime (`0x100000..0x228F2F`): 550,072 / 1,216,304 B (**45.225%**).
+  - Game (`0x100000..0x1C62CF`): 353,352 / 811,728 B (**43.531%**).
+  - Physics (`0x1C62D0..0x228F2F`): 196,720 / 404,576 B (**48.624%**).
+  - Runtime (`0x228F30..0x256267`): 42,960 / 185,144 B (**23.204%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,039 / ~7,125 (70.723%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **434** `#ifdef NON_MATCHING` occurrences.
-  About 1,602 of the 5,039 matched functions still have an address name (`func_`/`Method`).
+- **Functions (`verify.py`):** **5,044 / ~7,125 (70.793%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **437** `#ifdef NON_MATCHING` occurrences.
+  About 1,603 of the 5,044 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 253 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -146,7 +146,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `AI_AttackType`), `0x001ABE90`, `0x0019AE90`, `0x00172060`, `0x00191578`, `0x001A5818`, `0x0019AB00`.
      Parked in that round, closest first: `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001C0840`, `0x001360F8`.
-   - **434** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **437** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Until later that day it
      skipped, without saying so, 12 bodies with the same local name in two blocks; searched since (60 s each, no match; `0x0022F9A0` went from 11 words to 2),
      and a body it cannot search is now an `ERROR` line (13 left). Before it, `rank_nonmatching.py` measured 545 (159,072 B):
@@ -186,7 +186,11 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
         the round before): `0x00199DB8`, `0x0015CBF0`, `0x001399F8`, `0x0015AE18`, `0x0013A118` (2,256 B) and `0x0012B000` (2,504 B). They had a draft score of
         0.86-0.89 and a matched sibling in the same block. Choose the next ones the same way: `m2c_sweep.py report --region game --unwritten
         --min-size 900 --max-size 2600`, then a sibling that already matches (docs/MATCHING.md "Big functions from a draft").
-     7. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
+     7. Seventh round (2026-12-23): the argument order of `SoundEffect`'s constructor is corrected (radius before position; no parked function came closer) and eight
+        big functions were written by hand: five matched (5,244 B): `0x0015B608`, `0x0015BC68`, `0x0015C1C8`, `0x0015FC78` (1,216 B) and `0x00105438`. Parked:
+        `0x0015F8C8` (2 words), `0x00104F10` (4 words, 1,320 B) and `0x00103750` (6 words, 1,056 B); the permuter did not match them.
+        Next of the same kind: `0x00106F28` (1,136 B), `0x001091C0`, `0x00131A30` (2,472 B), `0x00195170`, `0x00163A50`, `0x001C5158`.
+     8. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
         `0x0022A7D8`, `0x0023A7F8` and `0x0023B4C8`, so it does not search them. Cause unknown.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer
@@ -326,7 +330,7 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
      constructors that only set fields, and calls into unnamed code.
    - Next: remaining helpers in `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers,
      block `0x00244000`, the 8 address-named functions left among the level-loader parsers (`0x00127848..0x0012BBB0`), the
-     most-called helpers without a name (`name_evidence.py callers`; `func_001F48A0` has 61), 1,602 matched functions with an address name. `QueueAnimById11A3E0`
+     most-called helpers without a name (`name_evidence.py callers`; `func_001F48A0` has 61), 1,603 matched functions with an address name. `QueueAnimById11A3E0`
      (123 callers, parked: 19 of 35 instructions differ after some 650 variants) and `AddToDrawList150FD0` (64, matched) have a name now. `name_evidence.py strings` also lists
      pointers into the middle of another string ("catapulted away (d)", "fer (d)"): those are not evidence.
 2. **Keyword parsers (`tools/analysis/keyword_fields.py`):**

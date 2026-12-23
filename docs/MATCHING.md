@@ -1174,4 +1174,11 @@ Six functions of 1,000 to 2,500 B matched in two to six tries each. What the fir
   order links and almost matches. `SoundEffect`'s constructor takes the radius before the position (`0x001399F8`).
 - **A result in `$v1` where ours uses `$v0`** after a call whose value is ignored: that callee returns something (`func_00126540` is `int`, `0x001399F8`).
 - **`addu index, base` in the game and `addu base, index` in ours**: the address written as a sum of integers, `(count - 1) * stride * 4 + (int)track + 0x10`.
+- **A limit whose constant is loaded once, compared and copied** (`mov.s $f12, $f1` after `c.lt.s`): `f32 s; if (t < 1.0f) s = t; else s = 1.0f;`, not `?:` and not
+  `s = 1.0f; if (t < s) s = t;` (`0x0015B608`, and the 20.0 limit of `0x00104F10`).
+- **`addiu` of a matrix's address right before its first store**: declare the row pointer inside the `do { } while (0)` that holds the stores (`0x00105438`).
+- **A load placed between `div` and `mfhi` of a `rand() % n`**: one statement each for `n = rand()`, the pointer, `n = n % 101 - 50`, the other factor and the
+  product (`0x0015BC68`).
+- **`& ~1` as `lw`/`sw` next to an `lbu` test of the same flag**: a signed one-bit field for the store and a byte read for the test (`0x0015F8C8`).
+- **Load, change and store of each component in turn** where ours loads all three first: `volatile` on both sides was the only form found (`0x0015FC78`).
 - **A frame with overlapping locals** gives their sizes: the slots of a `case` are used again by the next, the smallest free one that fits (`0x0012B000`).
