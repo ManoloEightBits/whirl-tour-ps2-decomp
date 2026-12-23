@@ -187,7 +187,8 @@ int func_0022E828(u8 *arg0, int (*arg1)(void *))
 extern char data_002AE668[];
 
 #ifdef NON_MATCHING
-// 0x0022F9A0: 11 of 162 words differ (initial tim/days load scheduling).
+// 0x0022F9A0: 2 of 162 words differ: the game puts `day - 1` straight into $s0 and ours goes through $v0. Without the copy (`total`) those two
+// match and the loads before them change order (11 words). Tried: every order of the two sums, `do { } while (0)` around each, a local for the month.
 void func_0022F5D0(void *); // 0x0022F5D0
 extern const int data_002AE880[];
 
@@ -197,30 +198,30 @@ s64 func_0022F9A0(int *tim_p)
 {
     func_0022F5D0(tim_p);
     s64 tim = tim_p[0] + tim_p[1] * 60 + tim_p[2] * 3600;
-    s64 days = 0;
-    days += tim_p[3] - 1;
+    s64 days = tim_p[3] - 1;
     days += data_002AE880[tim_p[4]];
+    s64 total = days;
     if (tim_p[4] > 1 && ISLEAP_22F9A0(tim_p[5]))
-        days++;
-    tim_p[7] = (int)days;
+        total++;
+    tim_p[7] = (int)total;
     if (tim_p[5] > 10000 || tim_p[5] < -10000)
         return -1;
     if (tim_p[5] > 70)
     {
         for (int year = 70; year < tim_p[5]; year++)
-            days += ISLEAP_22F9A0(year) ? 366 : 365;
+            total += ISLEAP_22F9A0(year) ? 366 : 365;
     }
     else if (tim_p[5] < 70)
     {
         int year;
         for (year = 69; year > tim_p[5]; year--)
-            days -= ISLEAP_22F9A0(year) ? 366 : 365;
-        days -= ISLEAP_22F9A0(year) ? 366 : 365;
+            total -= ISLEAP_22F9A0(year) ? 366 : 365;
+        total -= ISLEAP_22F9A0(year) ? 366 : 365;
     }
-    tim_p[6] = (int)((days + 4) % 7);
+    tim_p[6] = (int)((total + 4) % 7);
     if (tim_p[6] < 0)
         tim_p[6] += 7;
-    return tim + days * 86400;
+    return tim + total * 86400;
 }
 #endif
 

@@ -441,8 +441,25 @@ MUTATORS = [(m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (
             (m_paren, 2), (m_chain, 1)]
 
 
+def block_of(lines, i):
+    """(first, end) of the lines of the innermost `{ }` around line i: two blocks may have locals of the same name."""
+    depth, first = 0, 0
+    for k in range(i - 1, -1, -1):
+        depth += lines[k].count('}') - lines[k].count('{')
+        if depth < 0:
+            first = k + 1
+            break
+    depth, end = 0, len(lines)
+    for k in range(i, len(lines)):
+        depth += lines[k].count('{') - lines[k].count('}')
+        if depth < 0:
+            end = k
+            break
+    return first, end
+
+
 def scoped(lines):
-    """False when a local is used before its declaration, or a scalar declared without a value is read first."""
+    """False when a local is used before its declaration in its block, or a scalar declared without a value is read first."""
     for i, line in enumerate(lines):
         m = DECL.match(line)
         bare = None if m else BARE_DECL.match(line)
@@ -450,10 +467,12 @@ def scoped(lines):
             continue
         name = m.group(3) if m else bare.group(2)
         word = re.compile(r'\b%s\b' % name)
-        if any(word.search(l) for l in lines[:i]) and not any(re.match(r'\s*%s%s\b\s*[=;\[]' % (TYPE, name), l) for l in lines[:i]):
+        first, end = block_of(lines, i)
+        before = lines[first:i]
+        if any(word.search(l) for l in before) and not any(re.match(r'\s*%s%s\b\s*[=;\[]' % (TYPE, name), l) for l in before):
             return False
         if bare and not bare.group(3):
-            rest = '\n'.join(lines[i + 1:])
+            rest = '\n'.join(lines[i + 1:end])
             use = word.search(rest)
             if use and not re.match(r'\s*(=[^=]|\.|\[)', rest[use.end():]) and rest[:use.start()][-1:] != '&':
                 return False
@@ -598,6 +617,8 @@ def search(row, args, game, base, addresses, work, stop_at):
     rng = random.Random('%s/%s' % (args.seed, row['sym']))
     bench = Bench(row, args, game, base, addresses, work)
     body, first = bench.body, bench.whole(bench.body)
+    if not scoped(body.split('\n')):
+        return dict(row, error='scoped() rejects the body itself, so no rewrite of it would be tried')
     cut = bench.batch([body])[0]
     if cut is None or cut != first:
         return dict(row, error='the cut-down file gives other code (%s, whole file %s)' % (cut, first))

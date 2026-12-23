@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-22)
 
-- **`.text` matched:** 524,024 / 1,401,448 B (**37.392%**, relink SHA-1 match, 4,830 linked).
-  - Without runtime (`0x100000..0x228F2F`): 483,700 / 1,216,304 B (**39.768%**).
-  - Game (`0x100000..0x1C62CF`): 298,360 / 811,728 B (**36.756%**).
+- **`.text` matched:** 526,500 / 1,401,448 B (**37.568%**, relink SHA-1 match, 4,831 linked).
+  - Without runtime (`0x100000..0x228F2F`): 486,176 / 1,216,304 B (**39.972%**).
+  - Game (`0x100000..0x1C62CF`): 300,836 / 811,728 B (**37.061%**).
   - Physics (`0x1C62D0..0x228F2F`): 185,340 / 404,576 B (**45.811%**).
   - Runtime (`0x228F30..0x256267`): 40,324 / 185,144 B (**21.780%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **4,836 / ~7,125 (67.874%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Functions (`verify.py`):** **4,837 / ~7,125 (67.888%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **524** `#ifdef NON_MATCHING` occurrences.
-  About 2,040 of the 4,836 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 99 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+  About 2,040 of the 4,837 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 100 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -86,7 +86,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    `0x001785D0`, `0x00178D10`, `0x00179320`, `0x0017A0A0`, `0x0017BC88`), and so does `0x00173E60` before
    them. `0x0019C000` has nothing new. What the round left for the big ones:
    - `FindEnteredTrick` (`Scooter.cpp`, `static inline`) is the trick search that the game expands wherever `func_001259C8`, `GetTrickSeq1258F8` and
-     `func_001850D0` are called together: `0x0017C960` is the one left to write.
+     `func_001850D0` are called together; every function that uses it is written now (`0x0017C960`, just after the block, matches too).
      `Scooter::AddTrickToCombo17F690` is expanded too (`GetComboScore1860F0` before and after `AddComboTrick185E20`).
    - `WithinLandTime(s, id)` (inline form of `IsWithinLandTime`) is expanded four times in `0x00175DF0`; look for `func_00125AE8` and `GetDuration44_40` in the others.
    - The vector helpers at the end of `Scooter.cpp` (`CopyVec`, `NegateVec`, `SetVec`, `SetVecSub`, `SetVecCross`...) and `StopTrail` are inline
@@ -138,7 +138,9 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      Parked in that round, closest first: `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001B4390` (18 of 129, two registers swapped), `0x001C0840`, `0x001360F8`.
    - **524** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
-     words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Before it, `rank_nonmatching.py` measured 545 (159,072 B):
+     words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Until later that day it
+     skipped, without saying so, 12 bodies with the same local name in two blocks; searched since (60 s each, no match; `0x0022F9A0` went from 11 words to 2),
+     and a body it cannot search is now an `ERROR` line (13 left). Before it, `rank_nonmatching.py` measured 545 (159,072 B):
      28 with 3 differing words or fewer (5,432 B), 37 with 4 or 5 (4,856 B), 75 with 6 to 10 (14,020 B). Most blocks: `Block_00244000.cpp` (19), `Block_0020C000.cpp` (18),
      `Block_001A8000.cpp` (17), `Block_001BC000.cpp` and `Block_00238000.cpp` (16), `Block_001B4000.cpp` (15).
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of

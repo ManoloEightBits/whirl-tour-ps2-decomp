@@ -985,6 +985,11 @@ False positives: a register read before it is written inside the callee, such as
   (`speed = s->mSpeed; if (speed > top * 0.9f)`, `0x00179320`). The same with a constant loaded before the field: `f32 min = 5.0f;`.
 - **A factor that is 1 or a field, and the value it divides loaded again after it:** an inline function with two `return` (`if (t > 0) return f; return 1.0f;`).
   With a local that starts at 1 GCC keeps the value in its register (`BalanceFactor`, `0x0017BC88`; `0x0017A0A0` matches with both).
+- **`lwc1 $f0` then `mov.s $f4, $f0` some instructions later** (a value read early and copied into a variable that later branches change): two locals, the read
+  before the stores and the copy after them: `f32 none = v.x; CopyVec(...); f32 lean = none;` (`0x0017C960`).
+- **`$f20` holds a constant across two `new` calls:** a local set before both (`f32 life = 30.0f;`); as a literal argument it is loaded twice (`0x0017C960`).
+- **`mul.s fd, t, b` against `mul.s fd, b, t` in `a - b * t`** also changes the registers of the whole block before it: try `t * b` in the inline
+  (`SetVecSubTimesOf`) as well as `b * t` (`SetVecSubScaled`) (`0x0017C960`).
 - **`c.lt.s`, `bc1t` around a clamp to `-max`** (not `c.le.s`, `bc1f`): `r = -max; if (v < -max) ; else { ... }`; `>=` turns the compare around (`0x0017BC88`).
 - **A maximum whose left side is computed twice** (a speed limit with its factors): `a() > fabsf(v) ? a() : fabsf(v)`, as a macro does; a local for `fabsf(v)` moves the `abs.s` up (`0x0017A910`).
 - **The first load of a loop (`lw $v0, 0($s0)`) after the saved addresses, not before:** a separate iterator, `for (int *it = list; *it != 0; it++)`, when

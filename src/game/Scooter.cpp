@@ -3748,7 +3748,7 @@ static inline void SetVecSubLow(Vec3f *d, const Vec3f *a, const Vec3f *b, f32 do
 // - where the rail ends (0x0017B6B8..0x0017B7E0) the game keeps 0.0f in $f7, set before `on = 0`, and stores it with swc1; ours stores $zero. The
 //   registers of the subtraction before it, and of the loads of 0x94($sp) and 0x98($sp) and the two copies of 0x14 bytes after it, follow from that.
 // - 0x0017B388: a bc1f that skips 3 instructions and not 4 (`0x534 < 0` tested twice in a row).
-// Tried: `me` (the game reads the position through one pointer in both sums; it helped), a zero in a local, set once or twice, `do { } while (0)`, `for`
+// `cpp_permute.py`: 1,880 tries, nothing better. Tried: `me` (the game reads the position through one pointer in both sums; it helped), a zero in a local, set once or twice, `do { } while (0)`, `for`
 // and `switch` around each statement and groups of them, every order of the statements, other inline forms of the sums.
 void func_0017A910(void *arg0, Scooter *arg1)
 {
@@ -4057,6 +4057,169 @@ void func_0017A910(void *arg0, Scooter *arg1)
 }
 #endif
 
+struct UnkObj168900
+{
+    char mData00[0x2C];
+};
+UnkObj168900 *func_00168900(UnkObj168900 *, int, f32);
+void func_001686B0(UnkObj168900 *, const Vec3f *, const Vec3f *, const Vec3f *, f32);
+struct Obj180130A;
+struct Obj180130B;
+void func_00180130(Obj180130A *, Obj180130B *);
+
+#define SLIDELIST (*(int **)((char *)arg1 + 0x664))
+
+static inline UnkObj168900 *NewTrail(int n, f32 t)
+{
+    return func_00168900((UnkObj168900 *)operator new(0x2C), n, t);
+}
+
+// 0x0017C960: the slide (script group "slide"): the scooter turns to one side and keeps going until it slows down, falls or a trick starts
+void func_0017C960(void *arg0, Scooter *arg1)
+{
+    Vec4f p;
+    Vec3f right;
+    Vec3f left;
+    Vec3f v;
+    Vec3f down;
+    do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
+    do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
+    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    func_001BC438(arg1->mField1A8, 0.1f, 0.4f);
+    if (*(int *)((char *)arg0 + 0x10) == 0)
+    {
+        do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_00180130; } while (0);
+        f32 ang = func_00174448(arg1, (Vec3f *)((char *)arg1 + 0x84));
+        FIELD(f32, 0x65C) = 0.0f;
+        FIELD(f32, 0x660) = ang;
+        SLIDELIST = (int *)func_00125AE8(FIELD(int, 0x220));
+        QueueAnimById11A3E0(arg1->mField1A0, SLIDELIST[0]);
+        QueueAnimById11A3E0(arg1->mField1A0, SLIDELIST[1]);
+        FIELD(int, 0x668) = 0;
+        FIELD(f32, 0x678) = 1.0f;
+        FIELD(f32, 0x67C) = 0.0f;
+        AddTrickScore(arg1, FIELD(int, 0x220));
+        if (arg1->mParams1C0->mWheels180 != 0)
+        {
+            f32 life = 30.0f;
+            FIELD(UnkObj168900 *, 0x66C) = NewTrail(0x32, life);
+            FIELD(UnkObj168900 *, 0x670) = NewTrail(0x32, life);
+        }
+        FIELD(f32, 0x674) = 0.0f;
+        arg1->mField358->Start1419A0(0);
+    }
+    f32 side = -1.0f;
+    if (FIELD(int, 0x220) == 0x4F)
+        side = 1.0f;
+    FIELD(int, 0x21C) = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x374), 0);
+    int gone = func_00178D10(arg0, arg1);
+    if (FIELD(int, 0x21C) >= 0)
+    {
+        arg1->mField210 = FIELD(int, 0x21C);
+        func_001733A0(arg1, arg1->mField210);
+        gone = 1;
+    }
+    if (FIELD(int, 0x21C) == -1)
+    {
+        if (gone != 0 || func_001756B8((char *)arg1) != 0)
+            return;
+    }
+    if (gone != 0)
+        return;
+    FIELD(f32, 0x67C) += FIELD(f32, 0xC);
+    FIELD(f32, 0x674) += *(f32 *)((char *)arg0 + 8);
+    SetVecSubTimesOf((Vec3f *)&p, &arg1->mPos78, (Vec3f *)((char *)arg1 + 0xD4), FIELD(f32, 0xD0) - 0.01f);
+    SetVecScaled(&right, (Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xE0), 0.3f);
+    SetVecSubScaled(&left, (Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xE0), 0.3f);
+    if (FIELD(int, 0x668) == 0)
+    {
+        if (arg1->mParams1C0->mWheels180 != 0)
+        {
+            f32 wide = (FIELD(f32, 0x674) * 3.3333333f <? 1.0f) * 0.4f;
+            func_001686B0(FIELD(UnkObj168900 *, 0x66C), &right, (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xD4), wide);
+            func_001686B0(FIELD(UnkObj168900 *, 0x670), &left, (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xD4), wide);
+        }
+        Vec3f turn;
+        Vec3f spin;
+        Vec3NormalizeScaled1B5158(&v, (Vec3f *)((char *)arg1 + 0x84), 1.0f);
+        SetVecCross(&turn, &v, (Vec3f *)((char *)arg1 + 0xD4));
+        f32 rate = DotVec((Vec3f *)((char *)arg1 + 0x130), &turn) * 12.0f;
+        Vec3NormalizeScaled1B5158(&turn, &turn, side * rate);
+        SetVec(&down, 0.0f, 0.0f, 0.0f);
+        CopyVec(&spin, &turn);
+        f32 none = down.x;
+        SetVecFrom((Vec3f *)((char *)arg1->mField1CC + 0x14), &spin);
+        f32 lean = none;
+        arg1->mField98 += FIELD(f32, 0x65C) * *(f32 *)((char *)arg0 + 8);
+        if (FIELD(int, 0x1AC) & 0x80000000)
+            lean = -1.0f;
+        else if (FIELD(int, 0x1AC) & 0x20000000)
+            lean = 1.0f;
+        FIELD(f32, 0x65C) -= *(f32 *)((char *)arg0 + 8) * (FIELD(f32, 0x65C) >= 0.0f ? 5.0f : -5.0f);
+        f32 step = *(f32 *)((char *)arg0 + 8) * 10.0f;
+        FIELD(f32, 0x65C) -= lean * step;
+        f32 lo = FIELD(f32, 0x660) - arg1->mParams1C0->mTurnAngle17C;
+        f32 hi = FIELD(f32, 0x660) + arg1->mParams1C0->mTurnAngle17C;
+        if (arg1->mField98 < lo)
+        {
+            f32 step1 = *(f32 *)((char *)arg0 + 8) * 10.0f;
+            arg1->mField98 += (lo - arg1->mField98) * step1;
+        }
+        if (arg1->mField98 > hi)
+        {
+            f32 step2 = *(f32 *)((char *)arg0 + 8) * 10.0f;
+            arg1->mField98 += (hi - arg1->mField98) * step2;
+        }
+        int found = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x4AC), 0);
+        if (found >= 0)
+        {
+            arg1->mField210 = found;
+            func_001733A0(arg1, found);
+        }
+        if (FIELD(int, 0x1B0) & 0x40000)
+            FIELD(f32, 0x678) = FIELD(f32, 0x678) + (arg1->mParams1C0->mIncrease174 - arg1->mParams1C0->mIncreaseRate178 * FIELD(f32, 0x67C) >? 0.0f) <? 1.0f;
+        FIELD(f32, 0x678) -= arg1->mParams1C0->mDecreaseRate170 * FIELD(f32, 0xC);
+        int on = 1;
+        if (FIELD(f32, 0x678) <= 0.0f)
+            on = 0;
+        if ((*(int *)&arg1->mFlags18 & 0x40) && fabsf(FIELD(f32, 0x60)) < 0.1f)
+        {
+            do { *(int *)((char *)arg0 + 4) &= ~0x20000; } while (0);
+            do { *(int *)((char *)arg0 + 4) |= 0x2000000; } while (0);
+            *(int *)((char *)arg0 + 0x24) = 4;
+        }
+        else if ((FIELD(f32, 0x90) < 4.0f || on == 0) && Action1B89A0__9AnimModel(arg1->mField1A0) == (SLIDELIST[1] & 0xFFF))
+        {
+            FIELD(f32, 0x674) = 0.0f;
+            FIELD(int, 0x668) = 1;
+            Action1B88F0__9AnimModel(arg1->mField1A0);
+            Action1B8908__9AnimModel(arg1->mField1A0);
+            QueueAnimById11A3E0(arg1->mField1A0, SLIDELIST[2]);
+            f32 ang = arg1->mField98 + side * 1.5707964f;
+            f32 s = Sin1B1910(ang);
+            f32 c = Cos1B19E8(ang);
+            SetVec(&v, s, 0.0f, c);
+            SetVecTimes(&v, &v, FIELD(f32, 0x90));
+            SetCoreVelocity(arg1->mField1CC, &v);
+        }
+    }
+    else if (FIELD(int, 0x668) == 1)
+    {
+        f32 dur = GetDuration44_40__11AnimClip1B7(GetEntry7C_8__9AnimModeli(arg1->mField1A0, SLIDELIST[2] & 0xFFF)) * 0.00020833334f;
+        arg1->mField98 += side * 1.5707964f / dur * *(f32 *)((char *)arg0 + 8);
+        if (arg1->mParams1C0->mWheels180 != 0)
+        {
+            f32 wide = (1.0f - (FIELD(f32, 0x674) / dur <? 1.0f)) * 0.4f;
+            func_001686B0(FIELD(UnkObj168900 *, 0x66C), &right, (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xD4), wide);
+            func_001686B0(FIELD(UnkObj168900 *, 0x670), &left, (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xD4), wide);
+        }
+        if (func_0011A470(arg1->mField1A0) != 0)
+            do { *(int *)((char *)arg0 + 4) &= ~0x20000; } while (0);
+    }
+    SetVec(&down, 0.0f, -1.0f, 0.0f);
+    func_001734C0(arg1, &arg1->mPos78, &down, (char *)arg1 + 0x18C, &v);
+}
+
 #undef LIPLIST
 #undef LIPSTATE
 #undef FIELD
@@ -4064,3 +4227,4 @@ void func_0017A910(void *arg0, Scooter *arg1)
 #undef PATH1E4
 #undef FLAGS04
 #undef DT208
+#undef SLIDELIST

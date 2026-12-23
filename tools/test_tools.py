@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / 'tools' / 'analysis'))
 import verify  # noqa: E402
 import add_funcs  # noqa: E402
 import auto_variants  # noqa: E402
+import cpp_permute  # noqa: E402
 import diff_func  # noqa: E402
 import try_returns
 import helper_variants  # noqa: E402
@@ -99,6 +100,12 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(lines[1:4], ['.p2align 3', 'nop', '$L428:'])
         other = verify.mtc1_pair_nops('\tli.s\t$f3,-3.5e0\n\t.p2align 3\n$L428:\n\tc.lt.s\t$f0,$f1\n')
         self.assertNotIn('nop', other)
+
+    def test_permuter_accepts_the_same_name_in_two_blocks(self):
+        body = ['    {', '        f32 t = a();', '        b(t);', '    }', '    {', '        f32 t;', '        t = c();', '        b(t);', '    }']
+        self.assertTrue(cpp_permute.scoped(body))
+        self.assertFalse(cpp_permute.scoped(['    b(t);', '    f32 t = a();']))
+        self.assertFalse(cpp_permute.scoped(['    f32 t;', '    b(t);', '    t = a();']))
 
     def test_li64_steps_follow_the_retail_assembler(self):
         self.assertEqual(verify.li64_steps(0xfffffcffffffffff),
