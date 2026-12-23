@@ -967,3 +967,16 @@ False positives: a register read before it is written inside the callee, such as
 - **`x = (a - b) + x`, not `x += a - b`,** when the game adds the old value last (`add.s $f0, $f0, $f2`, `0x00176AA8`).
 - **`addu` with the index first (`addu $v0, $v0, $v1`) in `keys[i * stride]`:** a function that returns the address of the row (`PathRow`), dereferenced by the caller.
 - **Flags changed with a mask: `int`, not `u32`.** On a `u32` field `& ~2` loads `0xFFFFFFFD` with `lui`/`ori` instead of `addiu -3`.
+- **The declared return type of a callee changes the order of the argument moves, even if the result is not used.** `0x00175AD0` stayed at 2 of 200 after
+  500 forms of the call; declaring `func_001734C0` as `int` instead of `void` (another caller tests its result) matched it. When only two argument moves
+  are swapped, look for a caller that uses `$v0`.
+- **A local vector written through a pointer in `$v0` and read again from memory** (`swc1 $f2, 0x10($sp)`, `swc1 $f0, 0x4($v0)`, then `lwc1` of the same places):
+  the address went through an inline that returns it (`Vec3f *d = IdP(&v); CopyVec(d, up); NegateVec(d);`, `0x00178D10`). With `&v` GCC reuses the values. The same
+  inline on a member (`IdP(up)->y`) keeps `addiu $v0, $s1, 0xD4` / `0x4($v0)` instead of folding the offset.
+- **Everything right but the stack slots of the spilled addresses, in two groups that trade places: the number of RTL instructions is off by a few.** The GCSE
+  pass numbers those addresses in the order of a hash table whose size depends on the instruction count of the function. To measure it, add N lines of
+  `__asm__ volatile("");` at the end of the body and try N = 0..40 with `diff_func.py --bodies`; if some N matches, take them out and look for an expression of the
+  same meaning with more or fewer steps. In `0x001785D0` it was `SetVecSub(&acc, a, b); SetVecTimes(&acc, &acc, 10.0f);` instead of one inline that does both.
+  The probe never stays in the source.
+- **The first load of a loop (`lw $v0, 0($s0)`) after the saved addresses, not before:** a separate iterator, `for (int *it = list; *it != 0; it++)`, when
+  `list` was set in both branches of an `if` (`0x001785D0`).

@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-22)
 
-- **`.text` matched:** 510,628 / 1,401,448 B (**36.436%**, relink SHA-1 match, 4,823 linked).
-  - Without runtime (`0x100000..0x228F2F`): 470,304 / 1,216,304 B (**38.667%**).
-  - Game (`0x100000..0x1C62CF`): 284,964 / 811,728 B (**35.106%**).
+- **`.text` matched:** 514,828 / 1,401,448 B (**36.735%**, relink SHA-1 match, 4,826 linked).
+  - Without runtime (`0x100000..0x228F2F`): 474,504 / 1,216,304 B (**39.012%**).
+  - Game (`0x100000..0x1C62CF`): 289,164 / 811,728 B (**35.623%**).
   - Physics (`0x1C62D0..0x228F2F`): 185,340 / 404,576 B (**45.811%**).
   - Runtime (`0x228F30..0x256267`): 40,324 / 185,144 B (**21.780%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **4,829 / ~7,125 (67.775%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **525** `#ifdef NON_MATCHING` occurrences.
-  About 2,040 of the 4,829 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 92 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+- **Functions (`verify.py`):** **4,832 / ~7,125 (67.818%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **524** `#ifdef NON_MATCHING` occurrences.
+  About 2,040 of the 4,832 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 95 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -81,19 +81,20 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    from addresses (the other 206 were not checked one by one). Data and code moved between the builds, so a word that changes
    by the shift is an address and one that does not is a constant: good for finding pointers in `.data` and for `%hi`/`%lo` pairs,
    a first step to a relocatable build. The changed functions show what was edited at the end.
-5. **Scooter movement and `0x0019C000`:** 42,488 B left in `0x00174000`, `0x00178000` and `0x0019C000`. Started on 2026-12-22: of the 23 functions of
-   `0x00174198..0x0017C95F`, 10 match (`0x00174198`, `0x00174348`, `0x00174630`, `0x00174888`, `0x001756B8`, `0x00175970`, `0x00175DF0`, `0x00176768`, `0x00176AA8`, `0x00177050`), and so does `0x00173E60` before
-   them. `0x00178000` and `0x0019C000` have nothing new. What the round left for the big ones:
+5. **Scooter movement and `0x0019C000`:** 38,272 B left in `0x00174000`, `0x00178000` and `0x0019C000`. Started on 2026-12-22: of the 23 functions of
+   `0x00174198..0x0017C95F`, 13 match (`0x00174198`, `0x00174348`, `0x00174630`, `0x00174888`, `0x001756B8`, `0x00175970`, `0x00175AD0`, `0x00175DF0`, `0x00176768`, `0x00176AA8`, `0x00177050`,
+   `0x001785D0`, `0x00178D10`), and so does `0x00173E60` before
+   them. `0x0019C000` has nothing new. What the round left for the big ones:
    - `FindEnteredTrick` (`Scooter.cpp`, `static inline`) is the trick search that the game expands wherever `func_001259C8`, `GetTrickSeq1258F8` and
-     `func_001850D0` are called together: `0x001785D0`, `0x00179320`, `0x0017A0A0`, `0x0017A910`, `0x0017BC88`, `0x0017C960`.
+     `func_001850D0` are called together: `0x00179320`, `0x0017A0A0`, `0x0017A910`, `0x0017BC88`, `0x0017C960`.
      `Scooter::AddTrickToCombo17F690` is expanded too (`GetComboScore1860F0` before and after `AddComboTrick185E20`).
    - `WithinLandTime(s, id)` (inline form of `IsWithinLandTime`) is expanded four times in `0x00175DF0`; look for `func_00125AE8` and `GetDuration44_40` in the others.
    - The vector helpers at the end of `Scooter.cpp` (`CopyVec`, `NegateVec`, `SetVec`, `SetVecSub`, `SetVecCross`...) and `StopTrail` are inline
      methods of the original; try them first in the big functions.
    - Next: the rest of the block in size order (`m2c_sweep.py report --range 0x174000 0x17E0E0`), none of it written.
-   - `0x001775C0` (the landing, 381 instructions) is written and parked at 368: the game reads values again that our second CSE pass keeps (a vector after its
-     copy, the constant 0.0f, the normal after the condition). Something in the source stops that pass there; no form tried does it.
-   - Parked: `0x00175AD0` (2 of 200: the order of two argument moves), `0x00175358` (30 of 216, one block of FP registers),
+   - `0x001775C0` (the landing, 381 instructions) is written and parked: the length is right since `IdP` (see `docs/MATCHING.md`), but 197 instructions
+     differ in place, almost all by register. Look at the pointers it spills and at the size of the GCSE table first.
+   - Parked: `0x00175358` (28 of 216, one block of FP registers),
      `0x001771D8` (7 of 250, the delay slot of one branch), `0x0017D310` (2 of 115), `0x001733A0` (29 of 72 at best: the game aligns each case and copies the state pointer), `0x0017FBF8` (13 of 94),
      `0x00174448` (27 of 121; the permuter reached 18).
 6. **Move code out of the address blocks:** 3,008 of the matched functions are in `Block_*` files and `src/` has about 1,550
@@ -132,7 +133,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `AI_AttackType`), `0x001ABE90`, `0x0019AE90`, `0x00172060`, `0x00191578`, `0x001A5818`, `0x0019AB00`.
      Parked in that round, closest first: `0x00136A68` (2 of 74), `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001B4390` (18 of 129, two registers swapped), `0x001C0840`, `0x001360F8`.
-   - **525** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **524** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Before it, `rank_nonmatching.py` measured 545 (159,072 B):
      28 with 3 differing words or fewer (5,432 B), 37 with 4 or 5 (4,856 B), 75 with 6 to 10 (14,020 B). Most blocks: `Block_00244000.cpp` (19), `Block_0020C000.cpp` (18),
      `Block_001A8000.cpp` (17), `Block_001BC000.cpp` and `Block_00238000.cpp` (16), `Block_001B4000.cpp` (15).
@@ -170,7 +171,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      are fine: rebuild.py resolves their `.rodata` copy to the game's address.
 
 4. **Low-coverage and 0% game blocks (TU by TU in address order).**
-   - **Lowest blocks:** `0x00174000` (9,008 B left) and `0x00178000` (17,296 B), between `IP_AnimCtrl` and `Scooter`, and `0x0019C000` (16,176 B); see line 5 of "New lines of work".
+   - **Lowest blocks:** `0x00174000` (8,208 B left) and `0x00178000` (13,888 B), between `IP_AnimCtrl` and `Scooter`, and `0x0019C000` (16,176 B); see line 5 of "New lines of work".
    - **Under 17%:** `0x00158000` (14%), `0x0010C000` (`AI_Vehicle`), `0x00130000`, `0x0013C000` (15%), `0x00100000` (`AI_AttackType`, 16%).
    - **Done: GameCtx (`0x00153C10..0x001566F8`)**, 115 of 115 functions, and **Tricks (`0x00123CD0..0x00125FF0`)**, 58 of 59:
      `ParseTrickList1240F8` (93/97) is in `NON_MATCHING`.

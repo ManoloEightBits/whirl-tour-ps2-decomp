@@ -1536,7 +1536,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
 }
 #endif
 
-void func_001734C0(void *, void *, void *, void *, void *); // 0x001734C0
+int func_001734C0(void *, void *, void *, void *, void *); // 0x001734C0
 struct UnkObj180198;
 void func_00180198(int, UnkObj180198 *);                     // 0x00180198
 
@@ -1862,6 +1862,12 @@ static inline f32 JumpBoost(Scooter *s) // GetJumpBoost17E588
 }
 
 
+// The vector as an object that returns its address: the compiler stops connecting the pointer with the variable, and reads the memory again.
+static inline Vec3f *IdP(Vec3f *v)
+{
+    return v;
+}
+
 // The ray cast against the up vector, as the separate copy at 0x0017F510.
 static inline void CastAlongDown(Scooter *s, Vec3f *down)
 {
@@ -1870,10 +1876,7 @@ static inline void CastAlongDown(Scooter *s, Vec3f *down)
     func_001734C0(s, &s->mPos78, down, (char *)s + 0xD0, (Vec3f *)((char *)s + 0xD4));
 }
 
-#ifdef NON_MATCHING
 // 0x00175AD0: a jump: its speed depends on the trick (0, 1 or another) and the boost
-// 2 of 200 words differ: the moves of the 1st and 5th arguments of the ray cast ($a0, $t0) are in the other order. Tried
-// about 500 forms of the call (locals, wraps, inline wrappers, argument orders) and cpp_permute.
 void func_00175AD0(void *arg0, Scooter *arg1)
 {
     Vec3f v;
@@ -1927,7 +1930,6 @@ void func_00175AD0(void *arg0, Scooter *arg1)
         QueueAnimById11A3E0(arg1->mField1A0, *p);
     do { *(int *)((char *)arg0 + 4) &= ~0x38000000; } while (0);
 }
-#endif
 
 void func_00175358(Scooter *arg0);             // 0x00175358
 void func_00175DF0(void *arg0, Scooter *arg1); // 0x00175DF0
@@ -2546,13 +2548,6 @@ void func_00176AA8(void *arg0, Scooter *arg1)
     func_00175DF0(arg0, arg1);
 }
 
-static inline f32 AbsOf(f32 v)
-{
-    if (!(v >= 0.0f))
-        v = -v;
-    return v;
-}
-
 // d = a without its part along n
 static inline void SetVecSubTimesOf(Vec3f *d, const Vec3f *a, const Vec3f *b, f32 t)
 {
@@ -2571,9 +2566,9 @@ static inline f32 SpeedFactor(Scooter *s)
 
 #ifdef NON_MATCHING
 // 0x001775C0: the landing: keeps the state if the scooter is aligned with the ground and with its movement ("align", "fwd", "bwd", "maxspeed")
-// Not matched: ours has 368 instructions and the game 381. The game reads values again that our second CSE pass keeps: p after the copy, the
-// constant 0.0f, and the normal in the block after the condition. Tried the forms of the copy, of the absolute value and of the sound loop,
-// statement barriers, the passes off one at a time (scratch_cc.py --cflag) and cpp_permute.
+// Not matched: same length (381), but 197 differ in place, almost all by register: ours keeps $sp+0x20 and vel in saved registers, spills
+// arg1+0xF0 and puts 0.0f in $f21; the game does not. Tried about 400 forms (locals, wraps, IdP on each vector, inline helpers) and
+// cpp_permute. The stack slots and registers may depend on the size of the GCSE table (see docs/MATCHING.md).
 void func_001775C0(void *arg0, Scooter *arg1)
 {
     Vec3f flat;
@@ -2585,27 +2580,31 @@ void func_001775C0(void *arg0, Scooter *arg1)
 
     Vec3f *vel = (Vec3f *)((char *)arg1 + 0x84);
     Vec3Normalize1B50D8((Vec3f *)((char *)arg1 + 0xD4));
-    CastAlongDown(arg1, &p);
+    Vec3f *pp = IdP(&p);
+    CopyVec(pp, (Vec3f *)((char *)arg1 + 0xD4));
+    NegateVec(pp);
+    func_001734C0(arg1, &arg1->mPos78, pp, (char *)arg1 + 0xD0, (Vec3f *)((char *)arg1 + 0xD4));
     SetVec(&down, 0.01f, -1.0f, 0.01f);
     Vec3Normalize1B50D8(&down);
     func_001734C0(arg1, &arg1->mPos78, &down, &dist, &normal);
     SetVecSubTimesOf(&flat, vel, &normal, DotVec(vel, &normal));
     f32 speed = Vec3Normalize1B50D8(&flat);
-    do { func_001BC438(arg1->mField1A8, 0.2f, AbsOf(vel->y) * 0.5f); } while (0);
+    f32 vy = vel->y;
+    do { if (!(vy >= 0.0f)) vy = -vy; } while (0);
+    func_001BC438(arg1->mField1A8, 0.2f, vy * 0.5f);
     *(f32 *)((char *)arg1 + 0xA0) = arg1->mField9C * (*(f32 *)((char *)arg1 + 0x90) / (*(f32 *)((char *)arg1 + 0xC8) * SpeedFactor(arg1) * arg1->mParams1C0->mField7C)) * -0.43633235f;
     if (*(char **)((char *)arg1 + 0x190) != 0)
     {
         int kind = *(u8 *)(*(char **)((char *)arg1 + 0x190) + 0x6F);
-        SoundEffect **snd = (SoundEffect **)((char *)arg1 + 0x348);
-        for (int i = 0; i < arg1->mParams1C0->mNumLandSounds384[kind]; i++, snd++)
+        for (int i = 0; i < arg1->mParams1C0->mNumLandSounds384[kind]; i++)
         {
-            (*snd)->SetSoundId(arg1->mParams1C0->mLandSounds3E4[kind + i]);
-            CopyVec((Vec3f *)(*snd), &arg1->mPos78);
-            (*snd)->Start1419A0(0);
+            arg1->mField348[i]->SetSoundId(arg1->mParams1C0->mLandSounds3E4[kind + i]);
+            CopyVec((Vec3f *)arg1->mField348[i], &arg1->mPos78);
+            arg1->mField348[i]->Start1419A0(0);
         }
     }
     f32 along;
-    if ((DotVec(&normal, (Vec3f *)((char *)arg1 + 0xF0)) > arg1->mParams1C0->mAlignA4 || *(f32 *)((char *)arg1 + 0x5F4) < arg1->mParams1C0->mSafeTimeAC)
+    if ((DotVec(IdP(&normal), (Vec3f *)((char *)arg1 + 0xF0)) > arg1->mParams1C0->mAlignA4 || *(f32 *)((char *)arg1 + 0x5F4) < arg1->mParams1C0->mSafeTimeAC)
         && ((along = DotVec(&flat, (Vec3f *)((char *)arg1 + 0x100))) > arg1->mParams1C0->mFwd98 || along < -arg1->mParams1C0->mBwd9C || speed < arg1->mParams1C0->mMaxSpeedA0))
     {
         Vec3f *v84 = (Vec3f *)((char *)arg1 + 0x84);
@@ -2620,7 +2619,7 @@ void func_001775C0(void *arg0, Scooter *arg1)
             else
                 QueueAnimById11A3E0(arg1->mField1A0, 0x10D2);
             if (*(f32 *)((char *)arg1 + 0x94) > 1.5f)
-                arg1->mField98 = func_00174448(arg1, &p);
+                arg1->mField98 = func_00174448(arg1, pp);
         }
         else if (*(int *)((char *)arg1 + 0x520) == 0x6E)
         {
@@ -2647,3 +2646,214 @@ void func_001775C0(void *arg0, Scooter *arg1)
     *(int *)((char *)arg0 + 4) &= ~0x4000000;
 }
 #endif
+
+void func_00173AB0(void *, Vec3f *, int, int); // 0x00173AB0
+
+// 0x00178D10: decides if the scooter leaves the surface it is on: up a path (kinds 2, 4, 5, 6) or into the air; 1 if it does
+int func_00178D10(void *arg0, Scooter *arg1)
+{
+    Vec3f old;
+    Vec3f v;
+
+    f32 before = *(f32 *)((char *)arg1 + 0xD0);
+    CopyVec(&old, (Vec3f *)((char *)arg1 + 0xD4));
+    Vec3f *down = IdP(&v);
+    CopyVec(down, (Vec3f *)((char *)arg1 + 0xD4));
+    NegateVec(down);
+    int hit = func_001734C0(arg1, &arg1->mPos78, down, (char *)arg1 + 0xD0, (Vec3f *)((char *)arg1 + 0xD4));
+    *(f32 *)((char *)arg1 + 0x18C) = *(f32 *)((char *)arg1 + 0xD0);
+    f32 rate = (*(f32 *)((char *)arg1 + 0xD0) - before) / *(f32 *)((char *)arg1->mState208 + 8);
+    f32 turn = DotVec(&old, (Vec3f *)((char *)arg1 + 0xD4));
+    *(int *)((char *)arg1 + 0x5F8) = 1;
+    func_00175358(arg1);
+    UnkPath12E408 *path;
+    if (*(f32 *)((char *)arg1 + 0x88) > 0.1f
+        && (fabsf(old.y) < arg1->mParams1C0->mThresholdB4
+            || ((path = (UnkPath12E408 *)arg1->mField52C) != 0 && (path->mKind0BC == 2 || path->mKind0BC == 6 || path->mKind0BC == 4 || path->mKind0BC == 5))))
+    {
+        if (*(int *)((char *)arg1 + 0x21C) != -1 && func_00125968(*(int *)((char *)arg1 + 0x21C)) == 2)
+        {
+            path = (UnkPath12E408 *)arg1->mField52C;
+            if (path != 0 && (path->mKind0BC == 6 || path->mKind0BC == 4 || path->mKind0BC == 5))
+                *(int *)((char *)arg1 + 0x5E8) = 1;
+            else
+                *(int *)((char *)arg1 + 0x5E4) = 1;
+            *(int *)((char *)arg1 + 0x5EC) = *(int *)((char *)arg1 + 0x21C);
+            func_0011A590(arg1->mField1A0);
+            for (int *p = (int *)func_00125AE8(*(int *)((char *)arg1 + 0x21C)); *p != 0; p++)
+                QueueAnimById11A3E0(arg1->mField1A0, *p);
+            *(int *)((char *)arg1 + 0x21C) = -1;
+        }
+        path = (UnkPath12E408 *)arg1->mField52C;
+        if (path != 0 && path->mKind0BC == 2 && *(f32 *)((char *)arg1 + 0x53C) >= 0.0f
+            && (*(f32 *)((char *)arg1 + 0xD0) > 0.5f || turn < arg1->mParams1C0->mThresholdE4 || rate > 20.0f || hit == 0))
+        {
+            int up = arg1->mParams1C0->mUpTimeD4 < *(f32 *)((char *)arg1 + 0x5F0) ? 1 : 0;
+            do { *(int *)((char *)arg0 + 4) &= ~0x80020000; } while (0);
+            func_00173AB0(arg1, &old, up, *(int *)((char *)arg1 + 0x5E4));
+            if (up != 0)
+            {
+                CopyVec((Vec3f *)((char *)arg1 + 0xD4), &old);
+                do { *(int *)((char *)arg0 + 4) |= 0x10000000; } while (0);
+                *(void **)((char *)arg1 + 0x1E4) = 0;
+            }
+            else
+            {
+                do { *(int *)((char *)arg0 + 4) |= 0x8000000; } while (0);
+                if (arg1->mField52C != 0)
+                {
+                    *(int *)((char *)arg1 + 0x1E4) = arg1->mField52C;
+                    *(f32 *)((char *)arg1 + 0x1E8) = *(f32 *)((char *)arg1 + 0x530);
+                }
+                else
+                    *(void **)((char *)arg1 + 0x1E4) = 0;
+            }
+            return 1;
+        }
+    }
+    else
+    {
+        *(int *)((char *)arg1 + 0x5E4) = 0;
+        *(int *)((char *)arg1 + 0x5E8) = 0;
+    }
+    if (IdP((Vec3f *)((char *)arg1 + 0xD4))->y < arg1->mParams1C0->mWallA8 && !(*(int *)(*(char **)((char *)arg1 + 0x190) + 0x28) & 0x100))
+        *(f32 *)((char *)arg1 + 0x278) += *(f32 *)((char *)arg1 + 0xC);
+    else
+        *(f32 *)((char *)arg1 + 0x278) = 0.0f;
+    if (*(f32 *)((char *)arg1 + 0xD0) > 1.5f || rate > 20.0f || turn < arg1->mParams1C0->mThresholdE4 || hit == 0 || *(f32 *)((char *)arg1 + 0x278) > 0.1f)
+    {
+        SetVecFrom((Vec3f *)((char *)arg1 + 0xD4), &old);
+        do { *(int *)((char *)arg0 + 4) |= 0x10000000; } while (0);
+        do { *(int *)((char *)arg0 + 4) &= ~0x80020000; } while (0);
+        if (*(int *)((char *)arg1 + 0x5E8) != 0)
+        {
+            f32 boost;
+            switch (*(int *)((char *)arg1 + 0x5EC))
+            {
+            case 2:
+            default:
+                boost = arg1->mParams1C0->mLaunchSpeedD8;
+                break;
+            case 1:
+                AddTrickScore(arg1, 1);
+                boost = arg1->mParams1C0->mLaunchSpeed2DC;
+                break;
+            case 0:
+                AddTrickScore(arg1, 0);
+                boost = arg1->mParams1C0->mLaunchSpeed3E0;
+                break;
+            }
+            if (gGameCtx262250->mField18 == 1)
+                boost = (boost - 1.0f) * arg1->mParams1C0->mWedgeLaunch160 + 1.0f;
+            boost *= JumpBoost(arg1);
+            Vec3f *vel = (Vec3f *)((char *)arg1 + 0x84);
+            SetVec(&v, vel->x * boost, vel->y * boost, vel->z * boost);
+            SetCoreVelocity(arg1->mField1CC, &v);
+        }
+        return 1;
+    }
+    return 0;
+}
+
+void func_0017FDD0(char *, char *); // 0x0017FDD0
+
+static inline void SetVecTimes(Vec3f *d, const Vec3f *a, f32 t)
+{
+    SetVec(d, a->x * t, a->y * t, a->z * t);
+}
+
+static inline void AddVec(Vec3f *d, const Vec3f *b)
+{
+    SetVec(d, d->x + b->x, d->y + b->y, d->z + b->z);
+}
+
+static inline f32 HeadingOf(const Vec3f *v)
+{
+    return FastAtan2_1B1048(v->x, v->z);
+}
+
+// 0x001785D0: the state that rides along a wall (its normal in 0x5FC): turns the scooter along it, pulls it down and takes the tricks that leave it
+void func_001785D0(void *arg0, Scooter *arg1)
+{
+    Vec4f p;
+    Vec3f normal;
+    Vec4f world;
+    Vec4f local;
+    Vec4f q;
+    Vec3f acc;
+    f32 dist;
+
+    arg1->mField98 = func_00174448(arg1, (Vec3f *)((char *)arg1 + 0x84));
+    do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
+    do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
+    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    if (*(int *)((char *)arg0 + 0x10) == 0)
+    {
+        CopyVec((Vec3f *)((char *)arg1 + 0x5FC), (Vec3f *)((char *)arg1 + 0x20));
+        do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0017FDD0; } while (0);
+        f32 side = DotVec((Vec3f *)((char *)arg1 + 0x5FC), (Vec3f *)((char *)arg1 + 0xE0));
+        Action1B88F0__9AnimModel(arg1->mField1A0);
+        Action1B8908__9AnimModel(arg1->mField1A0);
+        int *list;
+        if (side > 0.0f)
+            list = (int *)func_00125AE8(arg1->mField210);
+        else
+            list = (int *)func_00125B18(arg1->mField210);
+        for (int *it = list; *it != 0; it++)
+            QueueAnimById11A3E0(arg1->mField1A0, *it);
+        AddTrickScore(arg1, arg1->mField210);
+    }
+    StopTrail(arg1);
+    dist = 0.0f;
+    int hit = func_001734C0(arg1, &arg1->mPos78, (Vec3f *)((char *)arg1 + 0x5FC), &dist, &p);
+    f32 sign = 1.0f;
+    f32 side = DotVec((Vec3f *)((char *)arg1 + 0x5FC), (Vec3f *)((char *)arg1 + 0xE0));
+    if (side >= 0.0f)
+        sign = -1.0f;
+    f32 ang = HeadingOf((Vec3f *)((char *)arg1 + 0x5FC));
+    ang -= side >= 0.0f ? 1.5707965f : -1.5707965f;
+    arg1->mField98 = ang;
+    arg1->mField9C = 0.0f;
+    SetVec((Vec3f *)((char *)arg1 + 0xD4), 0.0f, 1.0f, 0.0f);
+    do { CopyVec((Vec3f *)&q, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
+    do { q.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
+    func_00184858((char *)arg1 + 0xE0, &q, &arg1->mPos78);
+    MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1((Mat4x4f *)((char *)arg1 + 0xE0), (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)&local);
+    local.x = sign * -0.1f;
+    f32 fall;
+    if (local.y > 0.0f)
+        fall = -9.81f;
+    else
+        fall = -arg1->mParams1C0->mGravity148;
+    local.z = arg1->mParams1C0->mDeceleration144 * local.z;
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)arg1 + 0xE0, &local, (int)&world);
+    SetVecSub(&acc, (Vec3f *)&world, (Vec3f *)((char *)arg1 + 0x84));
+    SetVecTimes(&acc, &acc, 10.0f);
+    SetVec((Vec3f *)((char *)arg1->mField1CC + 0x14), acc.x, fall, acc.z);
+    CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4));
+    NegateVec((Vec3f *)&p);
+    func_001734C0(arg1, &arg1->mPos78, &p, (char *)arg1 + 0xD0, &normal);
+    *(f32 *)((char *)arg1 + 0x18C) = *(f32 *)((char *)arg1 + 0xD0);
+    int touch = 0;
+    if (arg1->mFlags18 & 0x40)
+    {
+        if (fabsf(*(f32 *)((char *)arg1 + 0x60)) > 0.1f)
+            touch = 1;
+    }
+    if (*(f32 *)((char *)arg1 + 0xD0) < 0.43f || dist > 0.9f || hit == 0 || touch != 0)
+    {
+        do { *(int *)((char *)arg0 + 4) &= ~0x1000000; } while (0);
+        if (*(f32 *)((char *)arg1 + 0xD0) > 0.43f)
+            do { *(int *)((char *)arg0 + 4) |= 0x10000000; } while (0);
+    }
+    int trick = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x4AC), 0);
+    if (trick >= 0)
+    {
+        func_001733A0(arg1, trick);
+        arg1->mField210 = trick;
+        f32 push = sign * 0.5f;
+        SetVecTimes((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xE0), push);
+        AddCoreVelocity(arg1->mField1CC, (Vec3f *)&p);
+        AddVec((Vec3f *)((char *)arg1->mField1CC + 8), (Vec3f *)&p);
+    }
+}
