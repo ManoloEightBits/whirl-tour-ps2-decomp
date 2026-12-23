@@ -338,34 +338,34 @@ void glDisable(unsigned int cap)
     }
 }
 
-#ifdef NON_MATCHING
-// 57 of 59 instructions differ: scheduling/register order of angle, x, y, z and quaternion stores.
 void glRotatef(f32 angle, f32 x, f32 y, f32 z)
 {
+    f32 q[4];
+    Mat4x4f m;
     do
     {
-        f32 q[4];
-        Mat4x4f m;
         f32 half = -angle * 0.008726647f;
         f32 s = Sin1B1910(half);
-        q[0] = x * s;
-        q[1] = y * s;
-        q[2] = z * s;
-        do { q[3] = Cos1B19E8(half); } while (0);
-        QuatToMat1B3B48(&m, q);
-        if (data_00267140.mMatrixMode != GL_MODELVIEW)
+        do
         {
-            if (data_00267140.mMatrixMode == GL_PROJECTION)
-                Mat4x4Mul1B3EC8(data_00267140.mProjectionTop, &m, data_00267140.mProjectionTop);
-        }
-        else
-        {
-            Mat4x4Mul1B3EC8(data_00267140.mModelviewTop, &m, data_00267140.mModelviewTop);
-        }
-        data_002B3608 = 1;
+            q[0] = x * s;
+            q[1] = y * s;
+            q[2] = z * s;
+            q[3] = Cos1B19E8(half);
+        } while (0);
     } while (0);
+    QuatToMat1B3B48(&m, q);
+    if (data_00267140.mMatrixMode != GL_MODELVIEW)
+    {
+        if (data_00267140.mMatrixMode == GL_PROJECTION)
+            Mat4x4Mul1B3EC8(data_00267140.mProjectionTop, &m, data_00267140.mProjectionTop);
+    }
+    else
+    {
+        Mat4x4Mul1B3EC8(data_00267140.mModelviewTop, &m, data_00267140.mModelviewTop);
+    }
+    data_002B3608 = 1;
 }
-#endif
 
 void glOrtho(f32 left, f32 right, f32 bottom, f32 top, f32 zNear, f32 zFar)
 {
@@ -391,31 +391,42 @@ void glOrtho(f32 left, f32 right, f32 bottom, f32 top, f32 zNear, f32 zFar)
     data_002B3608 = 1;
 }
 
-#ifdef NON_MATCHING
-// 52 of 64 instructions differ: subexpression scheduling for invDz/invDx/invDy.
+// The game puts twice the third element in the fourth (the projection would need 2 * zFar * zNear * invDz)
 void glFrustum(f32 left, f32 right, f32 bottom, f32 top, f32 zNear, f32 zFar)
 {
     Mat4x4f m;
-    f32 invDz = 1.0f / (zFar - zNear);
     f32 invDx = 1.0f / (right - left);
     f32 invDy = 1.0f / (top - bottom);
-    f32 twoNear = 2.0f * zNear;
-    m.row[0].x = twoNear * invDx;
-    m.row[0].y = 0.0f;
-    m.row[0].z = (right + left) * invDx;
-    m.row[0].w = 0.0f;
-    m.row[1].x = 0.0f;
-    m.row[1].y = twoNear * invDy;
-    m.row[1].z = (top + bottom) * invDy;
-    m.row[1].w = 0.0f;
-    m.row[2].x = 0.0f;
-    m.row[2].y = 0.0f;
-    do { m.row[2].z = -(zFar + zNear) * invDz; } while (0);
-    m.row[2].w = twoNear * -(zFar + zNear) * invDz;
-    m.row[3].x = 0.0f;
-    m.row[3].y = 0.0f;
-    m.row[3].z = -1.0f;
-    m.row[3].w = 0.0f;
+    f32 invDz = 1.0f / (zFar - zNear);
+    f32 a = -(zFar + zNear) * invDz;
+    do
+    {
+        m.row[0].x = 2.0f * zNear * invDx;
+        m.row[0].y = 0.0f;
+        m.row[0].z = (right + left) * invDx;
+        m.row[0].w = 0.0f;
+    } while (0);
+    do
+    {
+        m.row[1].x = 0.0f;
+        m.row[1].y = 2.0f * zNear * invDy;
+        m.row[1].z = (top + bottom) * invDy;
+        m.row[1].w = 0.0f;
+    } while (0);
+    do
+    {
+        m.row[2].x = 0.0f;
+        m.row[2].y = 0.0f;
+        m.row[2].z = a;
+        m.row[2].w = 2.0f * a;
+    } while (0);
+    do
+    {
+        m.row[3].x = 0.0f;
+        m.row[3].y = 0.0f;
+        m.row[3].z = -1.0f;
+        m.row[3].w = 0.0f;
+    } while (0);
     if (data_00267140.mMatrixMode != GL_MODELVIEW)
     {
         if (data_00267140.mMatrixMode == GL_PROJECTION)
@@ -427,7 +438,6 @@ void glFrustum(f32 left, f32 right, f32 bottom, f32 top, f32 zNear, f32 zFar)
     }
     data_002B3608 = 1;
 }
-#endif
 
 void gluPerspective(f32 fovy, f32 aspect, f32 zNear, f32 zFar)
 {
@@ -644,26 +654,18 @@ void func_001A0700(u8 *arg0)
 }
 
 #ifdef NON_MATCHING
-// 0x001A24D0: 94 of 97 diffs
-struct UnkTex1A24D0
-{
-    int mId00;
-    char mPad04[0x34];
-    int mField38;
-    char mPad3C[0x08];
-    int mField44;
-};
+// 0x001A24D0
+// NON_MATCHING: 73 instructions of 72, 24 lines differ, all from one thing: for the copy at the end the game adds 0x630 to the address of the element
+// it already has, and ours keeps `i * 0x48` in a fourth saved register. Tried the address written by hand, pointers, inline functions and `do { } while (0)` (about 600 forms).
 void func_001A0618(int, int); // 0x001A0618
 extern "C" void glDeleteTextures(int n, const int *textures)
 {
     int id = *textures;
-    char *gl = (char *)&data_00267140;
     int found = 0;
-    int i = 0;
-    int count = *(int *)(gl + 0x62C);
-    for (; i < count; i++)
+    int i;
+    for (i = 0; i < data_00267140.mTextureCount; i++)
     {
-        if (*(int *)(gl + 0x630 + i * 0x48) == id)
+        if (data_00267140.mTextures[i].mName == id)
         {
             found = 1;
             break;
@@ -671,16 +673,15 @@ extern "C" void glDeleteTextures(int n, const int *textures)
     }
     if (found)
     {
-        UnkTex1A24D0 *arr = (UnkTex1A24D0 *)(gl + 0x630);
-        func_001A0618(arr[i].mField44, arr[i].mId00);
-        if (arr[i].mField38 != 0)
+        func_001A0618(data_00267140.mTextures[i].mField44, data_00267140.mTextures[i].mName);
+        if (data_00267140.mTextures[i].mField38 != 0)
         {
-            arr[i].mField38 = 0;
+            data_00267140.mTextures[i].mField38 = 0;
             data_002B2530.mTexStart10CC = 0x3400;
             data_002B2530.mField10D4 = 0;
         }
-        int last = --*(int *)(gl + 0x62C);
-        arr[i] = arr[last];
+        data_00267140.mTextureCount--;
+        data_00267140.mTextures[i] = data_00267140.mTextures[data_00267140.mTextureCount];
     }
 }
 #endif
@@ -1264,8 +1265,8 @@ static inline s64 DmaTag(int qwords, int kind, char *data)
 }
 
 // 0x001A1418: sends the vertices written since glBegin, in packets of 72 at most
-// NON_MATCHING: 331 instructions, game 328; 71 lines differ. The packets and the loop are right. Left: which constants leave the loop (the game keeps the 72 and the
-// second word of the first packet inside), and the offset word, where the game combines the bits of the float with a register that holds zero.
+// NON_MATCHING: 67 lines differ, game 328 instructions. The packets and the loop are right. The two `do { } while (0)` keep the second word of the first packet in the
+// loop, as in the game. Left: the 72 and the address of the state, which the game builds inside, and the offset word, where the game combines the bits of the float with a register that holds zero.
 // The constants of the second packet and of the tail go through inline functions with parameters (Pair, DmaTag, GifTag): with literals GCC leaves them inside.
 extern "C" void glEnd(void)
 {
@@ -1351,12 +1352,18 @@ extern "C" void glEnd(void)
             *data_002670A0.mPtr08++ = GifTag(n, prim | 0x3000400000008000LL | texture | blend | (1LL << 50));
             *data_002670A0.mPtr08++ = 0x412ULL;
         }
-        s64 flags4 = blend | 0x300EC00000008000LL;
-        *data_002670A0.mPtr08++ = flags4 | 4;
-        *data_002670A0.mPtr08++ = 0x412ULL;
-        f32 offset = data_00267140.mPolygonOffsetEnabled ? data_00267140.mPolygonOffsetFactor * (1.0f / 65.0f) : 0.0f;
-        *data_002670A0.mPtr08++ = (s64)n;
-        *data_002670A0.mPtr08++ = Pair(FloatBits(offset), 0);
+        do
+        {
+            s64 flags4 = blend | 0x300EC00000008000LL;
+            *data_002670A0.mPtr08++ = flags4 | 4;
+            *data_002670A0.mPtr08++ = 0x412ULL;
+        } while (0);
+        do
+        {
+            f32 offset = data_00267140.mPolygonOffsetEnabled ? data_00267140.mPolygonOffsetFactor * (1.0f / 65.0f) : 0.0f;
+            *data_002670A0.mPtr08++ = (s64)n;
+            *data_002670A0.mPtr08++ = Pair(FloatBits(offset), 0);
+        } while (0);
         *data_002670A0.mPtr08++ = DmaTag(qwords, 0x30000000, verts);
         *data_002670A0.mPtr08++ = Pair(0x01000404, (qwords << 16) | 0x6C008004);
         verts += qwords * 16;
@@ -1366,5 +1373,126 @@ extern "C" void glEnd(void)
     *data_002670A0.mPtr08++ = 0x1300000017000000ULL;
     if (func_001A0BE8() != 0)
         func_0019F370();
+}
+#endif
+
+void func_001B3218(Mat4x4f *, const Mat4x4f *);
+void MulMat4x4Vec4_1A4F80(Mat4x4f *m, Vec4f *v, Mat4x4f *out);
+
+// 0x001A29D8: the plane of one texture coordinate; a new matrix is started in the chain for each draw
+extern "C" void glTexGenfv(unsigned int coord, unsigned int pname, const f32 *params)
+{
+    if (data_002B2530.mField10E4 == 0)
+    {
+        data_002B2530.mField10E4 = 1;
+        data_002B2530.mField1018++;
+    }
+    switch (pname)
+    {
+    case GL_OBJECT_PLANE:
+        switch (coord)
+        {
+        case GL_S:
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[0].x = params[0];
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[0].y = params[1];
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[0].z = params[2];
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[0].w = params[3];
+            break;
+        case GL_T:
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[1].x = params[0];
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[1].y = params[1];
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[1].z = params[2];
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[1].w = params[3];
+            break;
+        case GL_R:
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[2].x = params[0];
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[2].y = params[1];
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[2].z = params[2];
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[2].w = params[3];
+            break;
+        case GL_Q:
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[3].x = params[0];
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[3].y = params[1];
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[3].z = params[2];
+            ((GsChain *)(data_002B2530.mChain1030 + (data_002B2530.mField1018 << 6)))->mTexGen19EA00[0].row[3].w = params[3];
+            break;
+        }
+        break;
+    case GL_EYE_PLANE:
+    {
+        Mat4x4f inverse;
+        switch (coord)
+        {
+        case GL_S:
+            func_001B3218(&inverse, data_00267140.mModelviewTop);
+            MulMat4x4Vec4_1A4F80(&inverse, (Vec4f *)params, (Mat4x4f *)&CHAIN->mTexGen19EA00[data_002B2530.mField1018].row[0].x);
+            break;
+        case GL_T:
+            func_001B3218(&inverse, data_00267140.mModelviewTop);
+            MulMat4x4Vec4_1A4F80(&inverse, (Vec4f *)params, (Mat4x4f *)&CHAIN->mTexGen19EA00[data_002B2530.mField1018].row[0].y);
+            break;
+        case GL_R:
+            func_001B3218(&inverse, data_00267140.mModelviewTop);
+            MulMat4x4Vec4_1A4F80(&inverse, (Vec4f *)params, (Mat4x4f *)&CHAIN->mTexGen19EA00[data_002B2530.mField1018].row[0].z);
+            break;
+        case GL_Q:
+            func_001B3218(&inverse, data_00267140.mModelviewTop);
+            MulMat4x4Vec4_1A4F80(&inverse, (Vec4f *)params, (Mat4x4f *)&CHAIN->mTexGen19EA00[data_002B2530.mField1018].row[0].w);
+            break;
+        }
+        break;
+    }
+    }
+}
+
+#ifdef NON_MATCHING
+// 0x001A1210: multiplies the matrix by the one of a camera at a point that looks at another. The game never sets `up`.
+// NON_MATCHING: 128 instructions of 128, 4 words differ: the two products of `side.y` and those of `up.y` come in the other order.
+// Tried the order of the statements and of the operands, negations, locals, and the cross product as an inline function (about 850 forms).
+void func_001A1210(f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ)
+{
+    Mat4x4f m;
+    Vec3f up;
+    Vec3f back;
+    Vec3f side;
+    back.x = eyeX - atX;
+    back.y = eyeY - atY;
+    back.z = eyeZ - atZ;
+    Vec3Normalize1B50D8(&back);
+    side.x = up.y * back.z - up.z * back.y;
+    side.y = -(up.x * back.z - up.z * back.x);
+    side.z = up.x * back.y - up.y * back.x;
+    Vec3Normalize1B50D8(&side);
+    up.x = back.y * side.z - back.z * side.y;
+    up.y = -(back.x * side.z - back.z * side.x);
+    up.z = back.x * side.y - back.y * side.x;
+    Vec3Normalize1B50D8(&up);
+    m.row[0].x = side.x;
+    m.row[0].y = up.x;
+    m.row[0].z = back.x;
+    m.row[1].x = side.y;
+    m.row[1].y = up.y;
+    m.row[1].z = back.y;
+    m.row[2].x = side.z;
+    m.row[2].y = up.z;
+    m.row[2].z = back.z;
+    m.row[3].x = -(eyeX * side.x + eyeY * side.y + eyeZ * side.z);
+    m.row[3].y = -(eyeX * up.x + eyeY * up.y + eyeZ * up.z);
+    m.row[3].z = -(eyeX * back.x + eyeY * back.y + eyeZ * back.z);
+    m.row[3].w = 1.0f;
+    f32 zero = 0.0f;
+    m.row[2].w = zero;
+    m.row[1].w = zero;
+    m.row[0].w = zero;
+    if (data_00267140.mMatrixMode != GL_MODELVIEW)
+    {
+        if (data_00267140.mMatrixMode == GL_PROJECTION)
+            Mat4x4Mul1B3EC8(data_00267140.mProjectionTop, &m, data_00267140.mProjectionTop);
+    }
+    else
+    {
+        Mat4x4Mul1B3EC8(data_00267140.mModelviewTop, &m, data_00267140.mModelviewTop);
+    }
+    data_002B3608 = 1;
 }
 #endif

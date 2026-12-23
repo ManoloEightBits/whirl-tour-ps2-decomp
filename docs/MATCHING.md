@@ -1031,3 +1031,8 @@ False positives: a register read before it is written inside the callee, such as
   match (`0x001A0908`).
 - **The number of the argument registers read says which `gl*` function it is:** `glCopyTexSubImage2D` takes width and height from `$t2` and `$t3`, `glCopyTexImage2D`
   would take them from `$t1` and `$t2`.
+- **`base + (i << 6) + big offset`, with `i` loaded first, for an element of an array far inside a structure:** `(base + (i << 6))` cast to the structure and then
+  element 0 (`glTexGenfv`); `CHAIN->arr[i]` adds the offset to the base first.
+- **Old parked functions with a `do { } while (0)` around one statement:** drop it and compile again with the current types before anything else. `glBindTexture`
+  went from 59 instructions to a match, and `glFrustum` from 52 with one group per row of the matrix.
+- **`swc1` of one zero register against `sw $zero`:** the zero is a variable (`f32 zero = 0.0f`) when the stores mix with other floats (`0x001A1210`).

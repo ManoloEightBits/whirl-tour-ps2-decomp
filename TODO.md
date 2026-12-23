@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-23)
 
-- **`.text` matched:** 545,376 / 1,401,448 B (**38.915%**, relink SHA-1 match, 4,864 linked).
-  - Without runtime (`0x100000..0x228F2F`): 505,052 / 1,216,304 B (**41.524%**).
-  - Game (`0x100000..0x1C62CF`): 319,712 / 811,728 B (**39.387%**).
+- **`.text` matched:** 547,260 / 1,401,448 B (**39.050%**, relink SHA-1 match, 4,868 linked).
+  - Without runtime (`0x100000..0x228F2F`): 506,936 / 1,216,304 B (**41.678%**).
+  - Game (`0x100000..0x1C62CF`): 321,596 / 811,728 B (**39.619%**).
   - Physics (`0x1C62D0..0x228F2F`): 185,340 / 404,576 B (**45.811%**).
   - Runtime (`0x228F30..0x256267`): 40,324 / 185,144 B (**21.780%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **4,870 / ~7,125 (68.351%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **531** `#ifdef NON_MATCHING` occurrences.
-  About 2,040 of the 4,870 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 133 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+- **Functions (`verify.py`):** **4,874 / ~7,125 (68.407%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **529** `#ifdef NON_MATCHING` occurrences.
+  About 2,040 of the 4,874 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 137 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -101,9 +101,10 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `0x0019F978` (278 instructions of 281, the counters of one loop) and the pair `0x0019DF10`/`0x0019E558` (the upload of a texture, right length,
      registers of the palette case; the same change should finish both). The data of the
      layer (`GsState2B2530`, `GsFrame`, `GsDisplay`, `GsChain`, `UnkBuf2670A0`, the ring of texture blocks) is in `Gs.h` (2026-12-23).
-   - `0x001A0000` (7,472 B left) is the other half of the layer and the `gl*` functions. `glEnd` (`0x001A1418`, 1,312 B) is written and parked with
-     71 lines of 328 to go: see its note and `Pair`/`GifTag`/`DmaTag`. `glDrawArrays` (`0x001A1938`, 2,568 B) is not written; the values its draft uses
-     are those of `glEnd`, so finish that one first. `ApplyViewport1A1070` is parked with 47 lines. Not written either: `glTexGenfv` (988 B), `0x001A1210` (a "look at" matrix, 516 B).
+   - `0x001A0000` (5,576 B left) is the other half of the layer and the `gl*` functions. `glEnd` (`0x001A1418`, 1,312 B) is written and parked with
+     67 lines of 328 to go: see its note and `Pair`/`GifTag`/`DmaTag`. `glDrawArrays` (`0x001A1938`, 2,568 B) is not written; the values its draft uses
+     are those of `glEnd`, so finish that one first. Parked close: `0x001A1210` (camera matrix, 4 words: the order of two products), `glDeleteTextures`
+     (24 lines, the address of the copied element) and `ApplyViewport1A1070` (47 lines).
    - `0x001775C0` (the landing, 381 instructions) is written and parked: the length is right since `IdP` (see `docs/MATCHING.md`), but 197 instructions
      differ in place, almost all by register. Look at the pointers it spills and at the size of the GCSE table first.
    - Parked: `0x00175358` (28 of 216, one block of FP registers),
@@ -145,7 +146,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `AI_AttackType`), `0x001ABE90`, `0x0019AE90`, `0x00172060`, `0x00191578`, `0x001A5818`, `0x0019AB00`.
      Parked in that round, closest first: `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001B4390` (18 of 129, two registers swapped), `0x001C0840`, `0x001360F8`.
-   - **531** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **529** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Until later that day it
      skipped, without saying so, 12 bodies with the same local name in two blocks; searched since (60 s each, no match; `0x0022F9A0` went from 11 words to 2),
      and a body it cannot search is now an `ERROR` line (13 left). Before it, `rank_nonmatching.py` measured 545 (159,072 B):
@@ -198,8 +199,8 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    - **`FindPickupDef` (`0x00126518`) finds any definition by name** (objects, "psys", "tracklist", "tricklist_default"), not only pickups: rename it
      and give it one prototype (each file declares its own).
    - **Parked functions that came close (2026-12-16):** `0x00130AD0` (3: GCC keeps the zero of the division check in a
-     register outside the loop), `0x002106D8` (6), `0x001461E0` (7),
-     `glRotatef` (7). The last three need `try_wraps.py --each 2 --keep --only NAME` to get the body.
+     register outside the loop), `0x002106D8` (6), `0x001461E0` (7).
+     The last two need `try_wraps.py --each 2 --keep --only NAME` to get the body.
 
 5. **AI vtables (`AI_Agent` and subclasses).**
    - Confirmed by `verify_vtables.py`. `AI_Agent` has `__pure_virtual` in slots 1–7 and its own
@@ -312,8 +313,7 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
   - `Pickup::Pickup` `0x0011B060` (123/144), `Scooter::ConsumeAdrenaline` `0x0017ED28` (5/12),
     `FEMonsterScreen::VirtSlot3` `0x001153B8` (117/131), `FEOptionsScreen::VirtSlot3` `0x0016CED0` (166/186),
     `FEMenu::Draw` `0x0016B4A8` (7/175), `FEScreen::FEScreen` `0x0016E458` (7/85),
-    `FENameSelectScreen::FENameSelectScreen` `0x0016C530` (25/82),
-    `glRotatef` `0x001A3858` (7/61), `glFrustum` `0x001A3CA0` (48/64).
+    `FENameSelectScreen::FENameSelectScreen` `0x0016C530` (25/82).
   - IVP VU0 / scheduling: `0x001F48E0`,
     `AlignPos1BF370` (2/12), `Matrix3TransposeCopy206868` (6/32), `func_001D1FA0`,
     `func_00224D50` (5/91).

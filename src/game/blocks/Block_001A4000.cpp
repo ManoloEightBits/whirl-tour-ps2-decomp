@@ -419,8 +419,6 @@ void MulMat4x4Vec4_1A4F80(Mat4x4f *m, Vec4f *v, Mat4x4f *out)
 
 void func_0019E558();              // 0x0019E558
 
-#ifdef NON_MATCHING
-// 59 of 99 instructions differ: register allocation of data_00267140 ($a1 vs $a2) and 1 nop at +0x044 in the texture lookup loop.
 void glBindTexture(unsigned int target, unsigned int texture)
 {
     int found = 0;
@@ -446,20 +444,19 @@ void glBindTexture(unsigned int target, unsigned int texture)
         }
         else
         {
-            do { data_00267140.mTextureCount = i + 1; } while (0);
+            data_00267140.mTextureCount = i + 1;
             data_00267140.mTextures[i].mName = texture;
             data_00267140.mCurrentTexture->mField38 = 0;
             data_00267140.mCurrentTexture->mField44 = 0;
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-            do { glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT); } while (0);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
             glTexImage2D(GL_TEXTURE_2D, 0, 4, 64, 64, 0, 0x1908, 0x1401, data_00267140.mDefaultTexturePixels);
         }
     }
     func_0019E558();
 }
-#endif
 
 void glColor4iDup1A4F60(int arg0, int arg1, int arg2, int arg3)
 {
