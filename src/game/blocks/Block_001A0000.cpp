@@ -5,7 +5,7 @@
 // Names are address based; move each function to its file once its TU is identified.
 
 void func_0019F370();         // 0x0019F370
-void func_001A0210(int, int); // 0x001A0210
+void func_001A0210(int, u64); // 0x001A0210
 
 void EmptyStub1A0400()
 {
@@ -734,7 +734,7 @@ void func_001A0778()
     printf(data_002A72E8);
 }
 
-void func_0019F978(int, u64);
+void func_0019F978(int, int);
 void func_0019FDE0();
 
 void func_001A06A0()

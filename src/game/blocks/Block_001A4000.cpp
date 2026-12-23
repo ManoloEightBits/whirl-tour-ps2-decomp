@@ -649,7 +649,7 @@ void func_001A51C0(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3)
     arg0[15] = 1.0f;
 }
 
-extern "C" void func_001A0210__Fii(int, int);
+extern "C" void func_001A0210__FiUl(int, u64);
 
 void func_001A57D8()
 {
@@ -657,20 +657,15 @@ void func_001A57D8()
     *(volatile int *)0x10000810 = 0x83;
 }
 
-#ifdef NON_MATCHING
-// 39/42 diffs: GLContext mClearR offset (0x11FE8 in game vs 0x604 in GL.h)
-void func_001A4B68(int pname, f32 *params)
+// 0x001A4B68: the glFogfv of the layer: takes only GL_FOG_COLOR, keeps the color and sends it (register FOGCOL)
+void func_001A4B68(int pname, const f32 *params)
 {
-    if (pname == 0xB66)
+    if (pname == GL_FOG_COLOR)
     {
-        s32 r = (s32)(params[0] * 255.99f);
-        do { data_00267140.mClearR = (s8)r; } while (0);
-        s32 g = (s32)(params[1] * 255.99f);
-        data_00267140.mClearG = (s8)g;
-        s32 b = (s32)(params[2] * 255.99f);
-        do { data_00267140.mClearB = (s8)b; } while (0);
-        data_00267140.mClearA = (s8)(s32)(params[3] * 255.99f);
-        func_001A0210__Fii(0x3D, (r & 0xFF) | ((g & 0xFF) << 8) | ((b & 0xFF) << 16));
+        data_00267140.mFogR = (u8)(int)(*params++ * 255.99f);
+        data_00267140.mFogG = (u8)(int)(*params++ * 255.99f);
+        data_00267140.mFogB = (u8)(int)(*params++ * 255.99f);
+        data_00267140.mFogA = (u8)(int)(*params * 255.99f);
+        func_001A0210__FiUl(0x3D, (u64)data_00267140.mFogR | ((u64)data_00267140.mFogG << 8) | ((u64)data_00267140.mFogB << 16));
     }
 }
-#endif

@@ -1011,3 +1011,12 @@ False positives: a register read before it is written inside the callee, such as
 - **A maximum whose left side is computed twice** (a speed limit with its factors): `a() > fabsf(v) ? a() : fabsf(v)`, as a macro does; a local for `fabsf(v)` moves the `abs.s` up (`0x0017A910`).
 - **The first load of a loop (`lw $v0, 0($s0)`) after the saved addresses, not before:** a separate iterator, `for (int *it = list; *it != 0; it++)`, when
   `list` was set in both branches of an `if` (`0x001785D0`).
+- **`lq` and `sq` next to each other for a row of a matrix:** a struct copy of a type of four floats aligned to 16 (`Quad19D588`), not a `mode(TI)` value (`0x0019D588`).
+- **A field of a global read through its own `lui`** while the other fields share one: declare the field as a separate symbol (`data_002B362C`); the shared `lui` moves
+  out of the loop otherwise.
+- **Order of the operands of `or` with an offset:** the type of the local (`int offset` cast to `u32` in the expression, not a `u32` local) decides it (`0x0019D588`).
+- **The order of `+=` on neighboring fields** is the order of the source: when only which register holds each one differs, permute the lines (`0x001A0098`).
+- **`lwc1 0($a1)`, `addiu $a1, $a1, 4` between the components of a color or vector:** `*params++`, not `params[i]` (`0x001A4B68`).
+- **`dsll` in a word built from bytes:** the parts are cast to 64 bits before the shift; with `int` parts it is `sll` (`0x001A4B68`).
+- **The type of an address passed to two inline functions** (`int`, `s64`) changes the registers of the whole block, not only the conversions: cross the type of
+  the local with the one of each parameter (`file_variants.py`; `0x0019E558` went from 59 lines to 21, with two instructions too many).

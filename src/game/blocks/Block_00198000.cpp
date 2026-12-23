@@ -1111,7 +1111,7 @@ struct GsState2B2530
     int mField1010;
     int mField1014;
     int mField1018;
-    int pad101C;
+    int mField101C;     // highest value of mField1004
     int mField1020;
     int mField1024;
     unsigned int mChains1028[2]; // where the chain of each buffer goes
@@ -1128,19 +1128,25 @@ struct GsState2B2530
     int pad109C;
     int mBack10A0;      // which of the two buffers is drawn
     int mField10A4;     // which of the two chains is written
-    char pad10A8[0x30];
+    char pad10A8[0x24];
+    unsigned int mTexStart10CC; // blocks for textures: the first and the next free one
+    unsigned int mTexNext10D0;
+    int pad10D4;
     int mField10D8;
     int mField10DC;
     int mField10E0;
     int mField10E4;
     int mField10E8;
     int mProgram10EC;
-    char pad10F0[0x14];
+    char pad10F0[0xC];
+    u32 mField10FC;
+    int pad1100;
     int mField1104;
     int mMode1108;
     int mWidth110C;
     int mHeight1110;
-    char pad1114[8];
+    int mLeft1114;      // of the picture, in the units of the GS
+    int mTop1118;
     int mOffsetX111C;   // of the picture on the screen
     int mOffsetY1120;
     int mField1124;
@@ -1682,7 +1688,7 @@ void func_0019E558();
 void func_0019F370();
 int func_001A0BE8();
 void func_001A0B78(int);
-void func_001A0210(int, int);
+void func_001A0210(int, u64);
 void ClearCounters1A5800();
 extern int data_00279190[];
 struct GsPair { u64 mLow; u64 mHigh; };
@@ -1966,3 +1972,470 @@ void func_0019D0A8(UnkObj19DC20 *mesh, int base)
     if (func_001A0BE8() != 0)
         func_0019F370();
 }
+
+// The corners of the rectangle that func_001A0098 prepares, in the units of the GS
+struct UnkRect266040
+{
+    int mColor00[4];
+    int mX10;
+    int mY14;
+    int mX18;
+    int mY1C;
+    int mU20;
+    int mV24;
+    int mU28;
+    int mV2C;
+    int mWidth30;
+    int mHeight34;
+    int mLeft38;
+    int mTop3C;
+};
+extern UnkRect266040 data_00266040;
+void func_001A0098(s16 u0, s16 v0, s16 u1, s16 v1, int x, int y, int width, int height, s16 half);
+
+#ifdef NON_MATCHING
+// 0x0019F978: copies a buffer over another in columns 8 pixels wide
+// NON_MATCHING: 278 of 281 instructions. In the game (i * w + 8) << 16 is a counter of its own that grows by (2 * w) << 16, and x grows by a constant 16;
+// ours computes it from the counter of x. Tried separate counters, short locals, a wrapper and the forms of each argument.
+void func_0019F978(int texBase, int fbp)
+{
+    int w = 8;
+    int n = 640 / w;
+    *data_002670A0.mPtr08++ = 0x10000000 | (n * 2 + 13);
+    *data_002670A0.mPtr08++ = (s64)(0x50000000 | (n * 2 + 13)) << 32;
+    *data_002670A0.mPtr08++ = 0x1000000000008000ULL | (n * 2 + 12);
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = (s64)fbp | ((s64)(data_002B2530.mWidth110C / 64) << 16) | 0x3FFF02000000LL;
+    *data_002670A0.mPtr08++ = 0x4CULL;
+    *data_002670A0.mPtr08++ = 0x31000000 | (s64)(int)(*(u64 *)&data_002B2530.mZBuf1048 & 0x1FF) | 0x100000000LL;
+    *data_002670A0.mPtr08++ = 0x4EULL;
+    *data_002670A0.mPtr08++ = 0x30000ULL;
+    *data_002670A0.mPtr08++ = 0x47ULL;
+    *data_002670A0.mPtr08++ = ((s64)(data_002B2530.mWidth110C - 1) << 16) | ((s64)(data_002B2530.mHeight1110 * 2 - 1) << 48);
+    *data_002670A0.mPtr08++ = 0x40ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x3FULL;
+    *data_002670A0.mPtr08++ = 0x8000000000ULL;
+    *data_002670A0.mPtr08++ = 0x3BULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x14ULL;
+    *data_002670A0.mPtr08++ = (s64)texBase | ((s64)(data_002B2530.mWidth110C / 64) << 14) | 0xEAB200000LL;
+    *data_002670A0.mPtr08++ = 6ULL;
+    *data_002670A0.mPtr08++ = 0x116ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = (s64)data_00266040.mColor00[0] | ((s64)data_00266040.mColor00[1] << 8) | ((s64)data_00266040.mColor00[2] << 16) | ((s64)data_00266040.mColor00[3] << 24) | 0x3F80000000000000LL;
+    *data_002670A0.mPtr08++ = 1ULL;
+    int h = 0x380;
+    for (int i = 0; i < n; i += 2)
+    {
+        func_001A0098(i * w, 0, i * w + 8, h, i * w + w, 0, w, h, 1);
+        *data_002670A0.mPtr08++ = (s64)data_00266040.mU20 | ((s64)data_00266040.mV24 << 16);
+        *data_002670A0.mPtr08++ = 3ULL;
+        *data_002670A0.mPtr08++ = (s64)data_00266040.mX10 | ((s64)data_00266040.mY14 << 16);
+        *data_002670A0.mPtr08++ = 5ULL;
+        *data_002670A0.mPtr08++ = (s64)data_00266040.mU28 | ((s64)data_00266040.mV2C << 16);
+        *data_002670A0.mPtr08++ = 3ULL;
+        *data_002670A0.mPtr08++ = (s64)data_00266040.mX18 | ((s64)data_00266040.mY1C << 16);
+        *data_002670A0.mPtr08++ = 5ULL;
+    }
+    *data_002670A0.mPtr08++ = ((s64)(data_002B2530.mWidth110C - 1) << 16) | ((s64)(data_002B2530.mHeight1110 - 1) << 48);
+    *data_002670A0.mPtr08++ = 0x40ULL;
+    *data_002670A0.mPtr08++ = 0x60ULL;
+    *data_002670A0.mPtr08++ = 0x14ULL;
+}
+#endif
+
+// 0x0019FDE0: draws a color over the buffer that is shown, in 20 columns 32 pixels wide
+void func_0019FDE0()
+{
+    int w = 32;
+    int n = 640 / w;
+    *data_002670A0.mPtr08++ = 0x10000000 | (n * 2 + 7);
+    *data_002670A0.mPtr08++ = (s64)(0x50000000 | (n * 2 + 7)) << 32;
+    *data_002670A0.mPtr08++ = 0x1000000000008000ULL | (n * 2 + 6);
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = (s64)(int)data_002B2530.mFrame1038[data_002B2530.mBack10A0 ^ 1].mBase | ((s64)(data_002B2530.mWidth110C / 64) << 16);
+    *data_002670A0.mPtr08++ = 0x4CULL;
+    *data_002670A0.mPtr08++ = 0x31000000 | (s64)(int)(*(u64 *)&data_002B2530.mZBuf1048 & 0x1FF) | 0x100000000LL;
+    *data_002670A0.mPtr08++ = 0x4EULL;
+    *data_002670A0.mPtr08++ = 0x70000ULL;
+    *data_002670A0.mPtr08++ = 0x47ULL;
+    *data_002670A0.mPtr08++ = 0x11ULL;
+    *data_002670A0.mPtr08++ = 0x42ULL;
+    *data_002670A0.mPtr08++ = 0x46ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = (s64)data_00266040.mColor00[0] | ((s64)data_00266040.mColor00[1] << 8) | ((s64)data_00266040.mColor00[2] << 16) | ((s64)data_00266040.mColor00[3] << 24) | 0x3F80000000000000LL;
+    *data_002670A0.mPtr08++ = 1ULL;
+    int x = 0;
+    for (int i = 0; i < n; i++)
+    {
+        *data_002670A0.mPtr08++ = (s64)(data_002B2530.mLeft1114 + (x << 4)) | ((s64)data_002B2530.mTop1118 << 16) | 0x800000000000LL;
+        *data_002670A0.mPtr08++ = 4ULL;
+        *data_002670A0.mPtr08++ = (s64)(data_002B2530.mLeft1114 + ((x + w) << 4)) | ((s64)(data_002B2530.mTop1118 + (data_002B2530.mHeight1110 << 4)) << 16) | 0x800000000000LL;
+        *data_002670A0.mPtr08++ = 4ULL;
+        x += w;
+    }
+}
+
+// 0x001A0098: prepares a rectangle: its corners, those of its texture (half a texel further in when `half`) and the color of the fog
+void func_001A0098(s16 u0, s16 v0, s16 u1, s16 v1, int x, int y, int width, int height, s16 half)
+{
+    data_00266040.mU20 = u0 << 4;
+    data_00266040.mV24 = v0 << 4;
+    data_00266040.mU28 = u1 << 4;
+    data_00266040.mV2C = v1 << 4;
+    if (half != 0)
+    {
+        data_00266040.mU20 += 8;
+        data_00266040.mU28 += 8;
+        data_00266040.mV24 += 8;
+        data_00266040.mV2C += 8;
+    }
+    data_00266040.mLeft38 = x << 4;
+    data_00266040.mTop3C = y << 4;
+    data_00266040.mWidth30 = width << 4;
+    data_00266040.mHeight34 = height << 4;
+    data_00266040.mX10 = ((0x800 - data_002B2530.mWidth110C / 2) << 4) + data_00266040.mLeft38;
+    data_00266040.mY14 = ((0x800 - data_002B2530.mHeight1110 / 2) << 4) + data_00266040.mTop3C;
+    data_00266040.mX18 = data_00266040.mX10 + data_00266040.mWidth30;
+    data_00266040.mY1C = data_00266040.mY14 + data_00266040.mHeight34;
+    data_00266040.mColor00[0] = (int)(data_00267140.mFogR * 128.0f);
+    data_00266040.mColor00[1] = (int)(data_00267140.mFogG * 128.0f);
+    data_00266040.mColor00[2] = (int)(data_00267140.mFogB * 128.0f);
+    data_00266040.mColor00[3] = (int)(data_00267140.mFogA * 128.0f);
+}
+
+// 0x001A0210: puts in the chain a packet with one register of the GS
+void func_001A0210(int reg, u64 value)
+{
+    *data_002670A0.mPtr08++ = 0x10000002ULL;
+    *data_002670A0.mPtr08++ = 0x5000000213000000ULL;
+    *data_002670A0.mPtr08++ = 0x1000000000008001ULL;
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = value;
+    *data_002670A0.mPtr08++ = (s64)reg;
+}
+
+// What the chain of a frame has after its words: the matrices of the meshes
+struct GsChain
+{
+    char mWords[0x140800];
+    Mat4x4f mTransforms140800[2000];
+    Mat4x4f mLightDirs15FC00[2000];
+    Mat4x4f mLightColors17F000[2000];
+    Mat4x4f mFog19E400[24];
+    Mat4x4f mTexGen19EA00[1];
+};
+#define CHAIN ((GsChain *)data_002B2530.mChain1030)
+struct Quad19D588
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+} __attribute__((aligned(16)));
+extern int data_00265FB8; // which half of the memory of the VU1 is used
+void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
+void TransposeMat4x4_1B3F40(Mat4x4f *, Mat4x4f *);
+void func_001B3218(Mat4x4f *, const Mat4x4f *);
+
+// 0x0019D588: puts in the chain the matrices of the next mesh
+void func_0019D588()
+{
+    u64 *flags = (u64 *)&data_00265D30;
+    Mat4x4f projection;
+    Mat4x4f normals;
+    Mat4x4f inverse;
+    int lit = 0;
+    if (data_00267140.mLight0Enabled != 0 || data_00267140.mLight1Enabled != 0 || data_00267140.mLight2Enabled != 0)
+        { if (*flags & 0x100000000ULL) lit = 1; }
+    int offset = data_00265FB8 != 0 ? 0x1D7 : 0x3C6;
+    if (data_002B2530.mField10D8 != 0)
+    {
+        data_002B2530.mField1004++;
+        if (data_002B2530.mField101C < data_002B2530.mField1004)
+            data_002B2530.mField101C = data_002B2530.mField1004;
+        if (data_002B2530.mField1004 >= 2000)
+            data_002B2530.mField1004 = 0;
+        data_002B2530.mField10D8 = 0;
+    }
+    data_002B2530.mField10E4 = 0;
+    Mat4x4Mul1B3EC8(&projection, data_00267140.mProjectionTop, (Mat4x4f *)((char *)&data_00267140 + 0x580));
+    Mat4x4Mul1B3EC8(&CHAIN->mTransforms140800[data_002B2530.mField1004], data_00267140.mModelviewTop, &projection);
+    *data_002670A0.mPtr08++ = 0x10000000ULL;
+    *data_002670A0.mPtr08++ = 0x0100040401000404ULL;
+    *data_002670A0.mPtr08++ = 0x10000001ULL;
+    *data_002670A0.mPtr08++ = (u64)(u32)(offset | 0x04000000) | ((u64)(offset | 0x6C010000) << 32);
+    *data_002670A0.mPtr08++ = ((u64 *)&data_00265D30)[0];
+    *data_002670A0.mPtr08++ = ((u64 *)&data_00265D30)[1];
+    *data_002670A0.mPtr08++ = ((s64)((int)&CHAIN->mTransforms140800[data_002B2530.mField1004] & 0x0FFFFFFF) << 32) | 0x30000004;
+    *data_002670A0.mPtr08++ = 0x6C04800001000404ULL;
+    *data_002670A0.mPtr08++ = ((s64)((int)&CHAIN->mFog19E400[data_002B2530.mField10E8] & 0x0FFFFFFF) << 32) | 0x30000002;
+    *data_002670A0.mPtr08++ = 0x6C02801001000404ULL;
+    if (lit != 0)
+    {
+        func_001B3218(&inverse, data_00267140.mModelviewTop);
+        Mat4x4Mul1B3EC8(&normals, (Mat4x4f *)&data_00267140, &inverse);
+        TransposeMat4x4_1B3F40(&CHAIN->mLightDirs15FC00[data_002B2530.mField1008], &normals);
+        ((Quad19D588 *)&CHAIN->mLightColors17F000[data_002B2530.mField100C])[0] = ((Quad19D588 *)&data_00267140)[4];
+        ((Quad19D588 *)&CHAIN->mLightColors17F000[data_002B2530.mField100C])[1] = ((Quad19D588 *)&data_00267140)[5];
+        ((Quad19D588 *)&CHAIN->mLightColors17F000[data_002B2530.mField100C])[2] = ((Quad19D588 *)&data_00267140)[6];
+        ((Quad19D588 *)&CHAIN->mLightColors17F000[data_002B2530.mField100C])[3] = ((Quad19D588 *)&data_00267140)[7];
+        *data_002670A0.mPtr08++ = ((s64)((int)&CHAIN->mLightDirs15FC00[data_002B2530.mField1008] & 0x0FFFFFFF) << 32) | 0x30000004;
+        *data_002670A0.mPtr08++ = 0x6C04800401000404ULL;
+        *data_002670A0.mPtr08++ = ((s64)((int)&CHAIN->mLightColors17F000[data_002B2530.mField100C] & 0x0FFFFFFF) << 32) | 0x30000004;
+        *data_002670A0.mPtr08++ = 0x6C04800801000404ULL;
+        if (++data_002B2530.mField1008 >= 2000)
+            data_002B2530.mField1008 = 0;
+        if (++data_002B2530.mField100C >= 2000)
+            data_002B2530.mField100C = 0;
+    }
+    if (data_002B2530.mField1024 == 2)
+    {
+        Mat4x4f *m = &CHAIN->mTexGen19EA00[data_002B2530.mField1018];
+        Mat4x4Mul1B3EC8(m, data_00267140.mModelviewTop, m);
+        *data_002670A0.mPtr08++ = ((s64)((int)m & 0x0FFFFFFF) << 32) | 0x30000004;
+        *data_002670A0.mPtr08++ = 0x6C04800C01000404ULL;
+    }
+    *data_002670A0.mPtr08++ = 0x10000000ULL;
+    *data_002670A0.mPtr08++ = 0x1700000015000000ULL;
+    data_00265FB8 ^= 1;
+}
+
+extern u32 data_002B362C; // data_002B2530.mField10FC
+
+// The piece of memory a texture has, if it is still its own
+static inline Ent266090 *OwnPiece(Ent266090 *piece, u32 id)
+{
+    Ent266090 *own = 0;
+    if (piece != 0)
+        own = piece->mField08 == id ? piece : 0;
+    return own;
+}
+
+static inline int GetTex0(Ent266090 *piece, u32 id, u64 *tex0)
+{
+    Ent266090 *own = OwnPiece(piece, id);
+    if (own != 0)
+    {
+        *tex0 = own->mField00;
+        return 1;
+    }
+    return 0;
+}
+
+static inline int AllocBlocks(u32 count)
+{
+    if (data_002B2530.mTexNext10D0 + count >= 0x4000)
+        data_002B2530.mTexNext10D0 = data_002B2530.mTexStart10CC;
+    int first = data_002B2530.mTexNext10D0;
+    data_002B2530.mTexNext10D0 = (data_002B2530.mTexNext10D0 + count + 0x1F) & 0xFFFFFFE0;
+    return first;
+}
+
+// TEX0 register of the GS
+static inline u64 Tex0Bits(int base, int width, int format, int logW, int logH, int clut, int load)
+{
+    return (s64)base | ((s64)width << 14) | (((s64)logW << 26) | ((s64)format << 20)) | ((s64)logH << 30) | (((s64)clut << 37) | 0x400000000LL) | ((s64)load << 61);
+}
+
+// Puts in the chain the upload of an image to the video memory
+static inline void SendImage(int base, int width64, int format, int width, int height, int qwords, u8 *data)
+{
+    *data_002670A0.mPtr08++ = 0x10000005ULL;
+    *data_002670A0.mPtr08++ = 0x5000000500000000ULL;
+    *data_002670A0.mPtr08++ = 0x1000000000000003ULL;
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = ((s64)base << 32) | ((s64)width64 << 48) | ((s64)format << 56);
+    *data_002670A0.mPtr08++ = 0x50ULL;
+    *data_002670A0.mPtr08++ = (s64)width | ((s64)height << 32);
+    *data_002670A0.mPtr08++ = 0x52ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x53ULL;
+    *data_002670A0.mPtr08++ = (s64)qwords | 0x0800000000008000LL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = (s64)(qwords | 0x30000000) | ((s64)((int)data & 0x0FFFFFFF) << 32);
+    *data_002670A0.mPtr08++ = (s64)(qwords | 0x50000000) << 32;
+}
+
+// CLAMP register of the GS: which axes are clamped
+static inline u64 ClampBits(int s, int t)
+{
+    return (u64)s | ((u64)t << 2);
+}
+
+// Image of a file, with its data after the header
+struct UnkImage19DF10
+{
+    u32 mFormat00;
+    u16 mFlags04;
+    char pad06[4];
+    u8 mLogW0A;
+    u8 mLogH0B;
+    u16 mWidth0C;
+    u16 mHeight0E;
+    Ent266090 *mPiece10;
+    char pad14[0xC];
+    u8 mData20[1];
+};
+
+#ifdef NON_MATCHING
+// 0x0019DF10: selects the texture of a mesh, and sends it to the video memory if it is not there
+// NON_MATCHING: 402 of 402 instructions, only registers and the order of a few in the palette case. With `s64 clut` and `blocks = total` after the upload
+// the registers are almost right but there are two instructions more (the conversion of clut to int). The value of the first case is not known: it only shapes the tree.
+void func_0019DF10(int texture)
+{
+    UnkImage19DF10 *image = (UnkImage19DF10 *)texture;
+    u64 tex0;
+    u64 clamp = ClampBits(!((image->mFlags04 >> 3) & 1), !((image->mFlags04 >> 4) & 1));
+    if (!GetTex0(image->mPiece10, (u32)image, &tex0))
+    {
+        int width = image->mWidth0C;
+        int height = image->mHeight0E;
+        int logW = image->mLogW0A;
+        int logH = image->mLogH0B;
+        u8 *data = image->mData20;
+        int bw = (width + 0x3F) >> 6;
+        if (bw <= 1)
+            bw = 2;
+        u32 format = image->mFormat00;
+        int base;
+        int blocks;
+        int qwords;
+        int psm;
+        switch (format)
+        {
+        case 0: // not the real value: the game only shows that there is a smaller one
+        default:
+        {
+            int size = width * height;
+            qwords = size / 16;
+            blocks = ((u32)(height + 0x1F) / 32) * ((u32)(width + 0x7F) / 128) * 32;
+            psm = 0x13;
+            base = AllocBlocks(blocks + 4);
+            int clut = base + blocks;
+            blocks += 4;
+            SendImage(clut, 1, 0, 16, 16, 0x40, data + size);
+            tex0 = Tex0Bits(base, bw, 0x13, logW, logH, clut, 1);
+            break;
+        }
+        case 0x51045551:
+        {
+            int size = width * height;
+            qwords = size / 8;
+            psm = 2;
+            blocks = ((u32)(height + 0x1F) / 32) * ((u32)(width + 0x3F) / 64) * 32;
+            base = AllocBlocks(blocks);
+            tex0 = Tex0Bits(base, bw, 2, logW, logH, 0, 0);
+            break;
+        }
+        case 0x52048888:
+        {
+            int size = width * height;
+            qwords = size / 4;
+            psm = 0;
+            blocks = ((u32)(height + 0xF) / 16) * ((u32)(width + 0x3F) / 64) * 32;
+            base = AllocBlocks(blocks);
+            tex0 = Tex0Bits(base, bw, 0, logW, logH, 0, 0);
+            break;
+        }
+        }
+        SendImage(base, bw, psm, width, height, qwords, data);
+        image->mPiece10 = func_0019DD98(image->mPiece10, (u32)image, tex0, base, blocks);
+    }
+    *data_002670A0.mPtr08++ = 0x10000004ULL;
+    *data_002670A0.mPtr08++ = 0x5000000400000000ULL;
+    *data_002670A0.mPtr08++ = 0x1000000000008003ULL;
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x3FULL;
+    *data_002670A0.mPtr08++ = tex0;
+    *data_002670A0.mPtr08++ = 6ULL;
+    *data_002670A0.mPtr08++ = clamp;
+    *data_002670A0.mPtr08++ = 8ULL;
+    func_001A0210(0x14, data_002B362C);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0019E558: the same for the texture that glBindTexture chose
+// NON_MATCHING: 427 of 427 instructions; the same difference as func_0019DF10.
+void func_0019E558()
+{
+    u64 tex0;
+    u64 clamp = 0;
+    if (data_00267140.mCurrentTexture->mField3C == 0)
+    {
+        clamp = ClampBits(data_00267140.mCurrentTexture->mWrapS != 0, data_00267140.mCurrentTexture->mWrapT != 0);
+        if (!GetTex0((Ent266090 *)data_00267140.mCurrentTexture->mField44, data_00267140.mCurrentTexture->mName, &tex0))
+        {
+            int format = data_00267140.mCurrentTexture->mFormat14;
+            u8 *data = (u8 *)data_00267140.mCurrentTexture->mData18;
+            int width = data_00267140.mCurrentTexture->mWidth04;
+            int height = data_00267140.mCurrentTexture->mHeight08;
+            int logH = data_00267140.mCurrentTexture->mLogH10;
+            int logW = data_00267140.mCurrentTexture->mLogW0C;
+            int bw = width >> 6;
+            if (bw <= 1)
+                bw = 2;
+            data_002B2530.mField1000 = 1;
+            int base;
+            int blocks;
+            int qwords;
+            switch (format)
+            {
+            case 0x13:
+            default:
+            {
+                int size = width * height;
+                qwords = size / 16;
+                blocks = ((u32)(height + 0x1F) / 32) * ((u32)(width + 0x7F) / 128) * 32;
+                base = AllocBlocks(blocks + 4);
+                int clut = base + blocks;
+                blocks += 4;
+                SendImage(clut, 1, 0, 16, 16, 0x40, data + size);
+                tex0 = Tex0Bits(base, bw, 0x13, logW, logH, clut, 1);
+                break;
+            }
+            case 2:
+            {
+                int size = width * height;
+                qwords = size / 8;
+                blocks = ((u32)(height + 0x1F) / 32) * ((u32)(width + 0x3F) / 64) * 32;
+                base = AllocBlocks(blocks);
+                tex0 = Tex0Bits(base, bw, 2, logW, logH, 0, 0);
+                break;
+            }
+            case 0:
+            {
+                int size = width * height;
+                qwords = size / 4;
+                blocks = ((u32)(height + 0xF) / 16) * ((u32)(width + 0x3F) / 64) * 32;
+                base = AllocBlocks(blocks);
+                tex0 = Tex0Bits(base, bw, 0, logW, logH, 0, 0);
+                break;
+            }
+            }
+            SendImage(base, bw, format, width, height, qwords, data);
+            data_00267140.mCurrentTexture->mField44 = (int)func_0019DD98((Ent266090 *)data_00267140.mCurrentTexture->mField44, data_00267140.mCurrentTexture->mName, tex0, base, blocks);
+        }
+        data_00267140.mCurrentTexture->mTex0_30 = tex0;
+    }
+    if (data_00267140.mCurrentTexture->mField40 != 0)
+    {
+        clamp = 5;
+        data_00267140.mCurrentTexture->mTex0_30 |= 0x1000000000LL;
+    }
+    *data_002670A0.mPtr08++ = 0x10000004ULL;
+    *data_002670A0.mPtr08++ = 0x5000000400000000ULL;
+    *data_002670A0.mPtr08++ = 0x1000000000008003ULL;
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x3FULL;
+    *data_002670A0.mPtr08++ = data_00267140.mCurrentTexture->mTex0_30;
+    *data_002670A0.mPtr08++ = 6ULL;
+    *data_002670A0.mPtr08++ = clamp;
+    *data_002670A0.mPtr08++ = 8ULL;
+    func_001A0210(0x14, data_002B362C);
+}
+#endif

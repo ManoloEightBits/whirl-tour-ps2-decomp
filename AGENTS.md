@@ -27,6 +27,7 @@ and can trip output filters.
   separated by lines holding only `---`; it prints one line per candidate; `--apply` keeps the best). Pick a heredoc delimiter that does not appear in the text.
 - `m2c_sweep.py report [--range A B] [--status match|regs]` ranks unmatched functions by how close their raw
   m2c draft compiles to the game (refresh with `m2c_sweep.py run`, unattended); `show ADDR` prints the draft.
+- `file_variants.py FILE <mangled>... --edits e.json [--cross]` ranks variants that touch several places of a file (a helper and its callers, a type).
 - `keyword_fields.py --func A` names fields from the script keys a parser reads into them (`"speed"` ->
   `arg1+0x1C`); see the Naming section of `TODO.md`.
 - `dump_data.py ADDR` for tables (vtables, jump tables, keyword tables), `coverage.py` and `docs/MAP.md`

@@ -16,6 +16,7 @@
 #define GL_SRC_ALPHA           0x0302
 #define GL_ONE_MINUS_SRC_ALPHA 0x0303
 #define GL_FOG                 0x0B60
+#define GL_FOG_COLOR           0x0B66
 #define GL_LIGHTING            0x0B50
 #define GL_LIGHT_MODEL_AMBIENT 0x0B53
 #define GL_CULL_FACE           0x0B44
@@ -74,7 +75,8 @@ struct GLTexture
     int mMagFilter;       // 0x20
     int mWrapS;       // 0x24
     int mWrapT;       // 0x28
-    char field_0x2C[0xC];
+    char field_0x2C[4];
+    u64 mTex0_30;       // 0x30: TEX0 register of the GS
     int mField38;       // 0x38
     int mField3C;       // 0x3C
     int mField40;       // 0x40
@@ -151,7 +153,10 @@ struct GLState
     int mScissorHeight;  // 0x11FDC: scissor h
     f32 mPolygonOffsetFactor;  // 0x11FE0: polygon offset factor
     f32 mPolygonOffsetUnits;  // 0x11FE4: polygon offset units
-    int mField11FE8; // 0x11FE8
+    u8 mFogR;       // 0x11FE8: GL_FOG_COLOR
+    u8 mFogG;     // 0x11FE9
+    u8 mFogB;     // 0x11FEA
+    u8 mFogA;     // 0x11FEB
     int mField11FEC; // 0x11FEC
     f32 mField11FF0; // 0x11FF0
     f32 mField11FF4; // 0x11FF4
