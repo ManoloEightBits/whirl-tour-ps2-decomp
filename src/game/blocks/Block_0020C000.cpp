@@ -708,13 +708,10 @@ char *func_0020F148(char *arg0, char *arg1)
     int kind = *(u8 *)(a3 + 0x78);
     if (kind >= 8)
     {
-        do
-        {
-            void *b = a5;
-            void **p = &arr[0x14];
-            for (int k = 0x14; k >= 0; k--, p--)
-                *p = b;
-        } while (0);
+        char *b = arg1 + 0x20;
+        void **p = &arr[0x14];
+        for (int k = 0x14; k >= 0; k--, p--)
+            *p = b;
     }
     else
     {

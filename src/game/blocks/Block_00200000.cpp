@@ -589,7 +589,6 @@ void IVP_U_Active_Value_Manager_Slot3_00202310(void *arg0Void, void *arg1Void)
     (*(int *)(arg1 + 4))++;
 }
 
-#ifdef NON_MATCHING
 void *func_002027A8(void *arg0Void, char *arg1)
 {
     char *arg0 = (char *)arg0Void;
@@ -600,22 +599,21 @@ void *func_002027A8(void *arg0Void, char *arg1)
     char **s1 = *(char ***)(arg0 + 0x20);
     void *var_v0 = (void *)func_0020DB00__Fiii(s0, s1, ((int (*)(int, void *))func_002020F8)(s0, s1));
     **(char ***)(arg0 + 0x20) = 0;
-    if (var_v0 == 0)
+    if (var_v0 != 0)
+        return var_v0;
+    int pos = (*arg1 == '-');
+    if (arg1[pos] == '.')
+        do { pos++; } while (0);
+    if ((u32)((u8)arg1[pos] - '0') < 10U)
     {
-        int pos = (*arg1 == '-');
-        if (arg1[pos] == '.')
-            do { pos++; } while (0);
-        if ((u32)((u8)arg1[pos] - '0') < 10U)
-        {
-            void *s0_2 = new Unk2032F8;
-            void *v0_2 = func_002032F8__FP18IVP_U_Active_FloatPCcf(s0_2, arg1, func_0020D048__Fi((int)arg1));
-            ((UnkObj2027A8 *)arg0)->Add(v0_2);
-            var_v0 = v0_2;
-        }
+        void *s0_2 = new Unk2032F8;
+        void *v0_2 = func_002032F8__FP18IVP_U_Active_FloatPCcf(s0_2, arg1, func_0020D048__Fi((int)arg1));
+        var_v0 = v0_2;
+        ((UnkObj2027A8 *)arg0)->Add(var_v0);
+        return var_v0;
     }
-    return var_v0;
+    return 0;
 }
-#endif
 
 extern char data_002AC288[];
 extern char data_002AC248[];

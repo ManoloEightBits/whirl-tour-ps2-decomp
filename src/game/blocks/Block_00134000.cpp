@@ -975,8 +975,6 @@ void func_001360F8(void *);
 void func_00136A68(void *);
 extern "C" void *func_001BC9D0__FPvi(int, int);
 
-#ifdef NON_MATCHING
-// 60/182 diffs: case 1 s3->f8 scheduling, case 3->5 branch/nop, case 5 bitfield temp & nop scheduling
 void func_00136628(char *arg0, char *arg1)
 {
     switch (*(u32 *)(arg1 + 8))
@@ -1012,9 +1010,9 @@ void func_00136628(char *arg0, char *arg1)
         s3->f0 = 1.5f;
         s3->f4 = 0;
         s3->f10 = 0;
-        s3->fC = -1.0f;
-        s3->f14 = 1.5f;
         s3->f8 = 1.5f;
+        s3->f14 = 1.5f;
+        s3->fC = -1.0f;
         *(int *)(arg1 + 0x5C) = func_00126068();
         *(int *)(arg1 + 0x60) = func_001260A0();
         *(u32 *)(arg1 + 8) = 2;
@@ -1042,13 +1040,14 @@ void func_00136628(char *arg0, char *arg1)
     case 5:
         if (*(int *)(arg1 + 4) & 0x40000000)
         {
-            *(int *)(arg1 + 4) = (*(int *)(arg1 + 4) & 0xFFFFFF) | 0x10000000;
+            *(int *)(arg1 + 4) &= 0xFFFFFF;
+            do { *(int *)(arg1 + 4) |= 0x10000000; } while (0);
             func_00136DC0((UnkObj136EC0 *)arg1);
             *(u32 *)(arg1 + 8) = 3;
         }
         if (*(int *)(arg1 + 4) & 0x20000000)
         {
-            *(int *)(arg0 + 0x24) |= 1;
+            do { *(int *)(arg0 + 0x24) |= 1; } while (0);
         }
         if (*(int *)(arg0 + 0x24) & 1)
         {
@@ -1063,14 +1062,13 @@ void func_00136628(char *arg0, char *arg1)
             }
             else if (p10 != 0)
             {
-                *(int *)(p10 + 0x24) |= *(int *)(arg0 + 0x24);
+                do { *(int *)(p10 + 0x24) |= *(int *)(arg0 + 0x24); } while (0);
             }
             EndTask1BCAC0((int)arg0);
         }
         break;
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00137000: 113/134 diffs; 1.0f hoisted early and s0/v1 register allocation differs.

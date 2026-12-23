@@ -229,8 +229,9 @@ char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
         *(int *)(obj + 0xF4) = s2;
         func_00161900(obj, 0x20);
         *(int *)(obj + 0x28) = 0;
-        *(f32 *)(obj + 0xF0) = 1.0f;
+        int *list = (int *)(obj + 0x40);
         *(f32 *)(obj + 0x2C) = *(f32 *)&arg1[1];
+        *(f32 *)(obj + 0xF0) = 1.0f;
         *(u8 *)(obj + 0x26) = 0;
         char *p = obj + 0x21;
         for (u32 i = 0; i < 5U; i++)
@@ -241,18 +242,14 @@ char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
         *(int *)(obj + 0x4C) = 0;
         *(int *)(obj + 0x3C) = 0;
         *(int *)(obj + 0x40) = 0;
-        *(int *)(obj + 0x48) = 0;
-        *(int *)(obj + 0x44) = 0;
-        Vec3f *v = (Vec3f *)(obj + 0xB4);
-        int cnt = 2;
-        do
+        list[2] = 0;
+        list[1] = 0;
+        for (int j = 0; j < 3; j++)
         {
-            v->x = 0.0f;
-            v->y = 0.0f;
-            v->z = 0.0f;
-            cnt--;
-            v++;
-        } while (cnt >= 0);
+            ((Vec3f *)(obj + 0xB4))[j].x = 0.0f;
+            ((Vec3f *)(obj + 0xB4))[j].y = 0.0f;
+            ((Vec3f *)(obj + 0xB4))[j].z = 0.0f;
+        }
         *(void **)(obj + 0x100) = __6MBCtrlP10UnkCtrlObj(__builtin_new(0x28), *(int *)(obj + 0xF8));
     }
     return obj;

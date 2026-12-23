@@ -192,10 +192,11 @@ int func_00244BB0()
     return func_00244BF8(0, 0, 0, 6, data_002B8ED8);
 }
 
-struct UnkBlock2453F0
+typedef int s128_2453F0 __attribute__((mode(TI)));
+union UnkBlock2453F0
 {
     u16 v;
-    char pad[14];
+    s128_2453F0 q;
 };
 
 struct UnkOut2453F0
@@ -217,7 +218,7 @@ int func_002453F0(UnkOut2453F0 *arg0)
     {
         UnkBlock2453F0 tmp;
         func_002451E0(&tmp.v, (i + 0x400) & 0xFFFF);
-        arg0->a[i] = tmp;
+        arg0->a[i].q = tmp.q;
     }
     UnkBlock2453F0 t0, t1, t2, t3, t4, t5, t6;
     do { func_002451E0(&t0.v, 0x430); } while (0);

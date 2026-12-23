@@ -1217,9 +1217,6 @@ struct UnkObj1FD050B
     int mField3C;
 };
 
-#ifdef NON_MATCHING
-// 0x001FD050: 40/66 diffs — switch case tail sharing for cases 3 and 4.
-// 2026-12-23: the body was rewritten; 2 of 67 words differ (counts above are older).
 void *func_001FD050(UnkObj1FD050B *arg0, int arg1)
 {
     arg0->mField00 = 1;
@@ -1236,11 +1233,8 @@ void *func_001FD050(UnkObj1FD050B *arg0, int arg1)
         arg0->mField08 = 0;
         break;
     case 2:
-        do
-        {
-            arg0->mField08 = 0;
-            break;
-        } while (0);
+        *(f32 *)&arg0->mField08 = 0.0f;
+        break;
     case 3:
         arg0->mField08 = 0xA;
         arg0->mField0C = AllocZeroed20A080(0xB, 4);
@@ -1268,7 +1262,6 @@ void *func_001FD050(UnkObj1FD050B *arg0, int arg1)
     }
     return arg0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 28/28 diffs: register allocation & loop form

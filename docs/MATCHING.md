@@ -1113,9 +1113,14 @@ Trying orders of statements (`cpp_permute.py run --orders`) brought `0x0011D640`
 - **A return of -1 as `lui`/`ori`** can also be a pointer: `signal_r` returns the old handler, `(void *)0xFFFFFFFF` on error.
 - **The buffer of a packet reached from its text**: `char *s = text; ...; char *pkt = s - 8;` keeps both in registers (`0x00240140`).
 - **`else return error;` at the end of the chain of `if`s inside**, not one test before (`0x00240668`).
-- **`do { break; } while (0)` inside a `switch` leaves the `do`, not the `switch`**, and falls into the next `case`. Two parked bodies had this
-  (`0x0018AEA8`, `0x001FD050`): they are wrong, whatever their distance says. A `return 0;` followed by more statements is the same kind of
-  mistake (`0x001A99A8` had one).
+- **`do { break; } while (0)` inside a `switch` leaves the `do`, not the `switch`**, and falls into the next `case`. `0x0018AEA8` and
+  `0x001FD050` were parked like that, 22 and 2 words away: wrong bodies, whatever their distance said. A `return 0;` followed by more
+  statements is the same kind of mistake (`0x001A99A8` had one).
+- **Two `case`s with the same instructions that the game keeps apart** hold different source: GCC joins equal ones. One stores the integer
+  0 and the other `0.0f`; both are `sw $zero` (`0x001FD050`).
+- **One store at the end of a `switch` reached from many branches** is GCC joining `x = 6;`, `x = 5;`... written in each branch with
+  `if`/`else`; a common variable or `?:` gives other code (`0x0018AEA8`).
+- **Two statements on the same field** (`f &= 0xFFFFFF; f |= 0x10000000;`) order the constants differently from one expression (`0x00136628`).
 
 ## Rules for m2c's drafts (2026-12-23)
 

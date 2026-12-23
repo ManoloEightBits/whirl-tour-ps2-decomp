@@ -477,9 +477,6 @@ int func_001911C8__Fv(int, int);
 int func_00190F78(int, int);
 }
 
-#ifdef NON_MATCHING
-// 0x0018AEA8: 32/82 diffs; GCC emits movz vs GAME bne in case 2.
-// 2026-12-23: the body was rewritten; 45 of 86 words differ (counts above are older).
 void func_0018AEA8(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
@@ -501,45 +498,36 @@ void func_0018AEA8(void *arg0Void)
                 break;
             case 1:
             case 3:
-                do
-                {
-                    *(int *)(arg0 + 0x560) = 1;
-                    break;
-                } while (0);
+                *(int *)(arg0 + 0x560) = 1;
+                break;
             case 2:
-                if (func_001911C8__Fv(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) != 0)
+                if (func_001911C8__Fv(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) == 0)
                 {
-                    if (func_00190F78(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) != 0)
-                    {
-                        if (*(int *)(arg0 + 0x55C) == (*(int *)(arg0 + 0xA0) + *(int *)(arg0 + 0x144)))
-                            *(int *)(arg0 + 0x560) = 6;
-                        else
-                            *(int *)(arg0 + 0x560) = 5;
-                    }
+                    *(int *)(arg0 + 0x560) = v0;
+                    break;
+                }
+                if (func_00190F78(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) != 0)
+                {
+                    if (*(int *)(arg0 + 0x55C) == *(int *)(arg0 + 0xA0) + *(int *)(arg0 + 0x144))
+                        *(int *)(arg0 + 0x560) = 6;
                     else
-                    {
-                        if (func_001911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
-                            *(int *)(arg0 + 0x560) = 4;
-                        else
-                            *(int *)(arg0 + 0x560) = 3;
-                    }
+                        *(int *)(arg0 + 0x560) = 5;
                 }
                 else
                 {
-                    *(int *)(arg0 + 0x560) = v0;
+                    if (func_001911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
+                        *(int *)(arg0 + 0x560) = 4;
+                    else
+                        *(int *)(arg0 + 0x560) = 3;
                 }
                 break;
             }
-            do
-            {
-                *(void **)(arg0 + 0x18) = (void *)&func_0018B968;
-                break;
-            } while (0);
+            do { *(void **)(arg0 + 0x18) = (void *)&func_0018B968; } while (0);
+            break;
         }
         }
     }
 }
-#endif
 
 extern "C" int GetField44__12UnkObj190D70(void *);
 extern "C" int GetField40__12UnkObj190D70(void *);
