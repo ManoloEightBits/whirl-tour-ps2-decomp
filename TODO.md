@@ -5,18 +5,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-23)
 
-- **`.text` matched:** 593,032 / 1,401,448 B (**42.316%**, relink SHA-1 match, 5,038 linked).
-  - Without runtime (`0x100000..0x228F2F`): 550,072 / 1,216,304 B (**45.225%**).
-  - Game (`0x100000..0x1C62CF`): 353,352 / 811,728 B (**43.531%**).
+- **`.text` matched:** 599,876 / 1,401,448 B (**42.804%**, relink SHA-1 match, 5,045 linked).
+  - Without runtime (`0x100000..0x228F2F`): 556,916 / 1,216,304 B (**45.788%**).
+  - Game (`0x100000..0x1C62CF`): 360,196 / 811,728 B (**44.374%**).
   - Physics (`0x1C62D0..0x228F2F`): 196,720 / 404,576 B (**48.624%**).
   - Runtime (`0x228F30..0x256267`): 42,960 / 185,144 B (**23.204%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,044 / ~7,125 (70.793%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Functions (`verify.py`):** **5,051 / ~7,125 (70.891%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **437** `#ifdef NON_MATCHING` occurrences.
-  About 1,603 of the 5,044 matched functions still have an address name (`func_`/`Method`).
+  About 1,603 of the 5,051 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 253 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -189,8 +189,12 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      7. Seventh round (2026-12-23): the argument order of `SoundEffect`'s constructor is corrected (radius before position; no parked function came closer) and eight
         big functions were written by hand: five matched (5,244 B): `0x0015B608`, `0x0015BC68`, `0x0015C1C8`, `0x0015FC78` (1,216 B) and `0x00105438`. Parked:
         `0x0015F8C8` (2 words), `0x00104F10` (4 words, 1,320 B) and `0x00103750` (6 words, 1,056 B); the permuter did not match them.
-        Next of the same kind: `0x00106F28` (1,136 B), `0x001091C0`, `0x00131A30` (2,472 B), `0x00195170`, `0x00163A50`, `0x001C5158`.
-     8. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
+     8. Eighth round (2026-12-23): seven matched (6,844 B). Four big ones by hand: `0x00131A30` (2,472 B), `0x001091C0` (1,144 B), `0x0015A9F8`
+        (792 B) and `0x00129370` (744 B). Then `0x001ADEB0` (744 B, no C++ of ours before) and its two parked siblings `0x001ADC38` and `0x001AE198`, all
+        three from the matched `0x001AEB00`. Parked: `0x00106F28` (5 instructions of 284, constructor of `AI_Race`) and `0x00163A50` (5 of 287).
+        Next of the same kind: `0x00195170` (1,512 B, draft read), `0x0018D308` (760 B) and `0x0011F138` (720 B), drafts read; `0x001814A0` (864 B),
+        `0x00135000` (2,512 B). Skip `0x001C5158` (jumps into a loop). No unwritten draft of this size scores above 0.82 any more.
+     9. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
         `0x0022A7D8`, `0x0023A7F8` and `0x0023B4C8`, so it does not search them. Cause unknown.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer

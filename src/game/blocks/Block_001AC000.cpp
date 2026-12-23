@@ -318,40 +318,52 @@ void UnkObj1AD5F8::Close1AD5F8()
     MemFree1BD978(this);
 }
 
-#ifdef NON_MATCHING
-// 61/83 diffs at 0x001AE198: loop structure on stride * 4 keyframe alignment
-void func_001AE198(char *arg0)
+struct UnkQuatKey1AE198
 {
-    u32 i;
-    for (i = 0; i < *(u16 *)(arg0 + 0xC); i++)
+    f32 mTime00;
+    f32 mQuat04[4];
+};
+
+struct UnkObj1AEB00
+{
+    u8 mField00;    // 0x00
+    u8 mStride01;   // 0x01
+    char pad02[0x0A];
+    u16 mCount0C;   // 0x0C
+    char pad0E[0x02];
+    f32 mData10[1];  // 0x10
+};
+
+
+// Takes the keys of a track of quaternions to the same hemisphere and removes each one equal to the one before.
+void RemoveEqualQuatKeys1AE198(UnkObj1AEB00 *arg0)
+{
+    for (u32 i = 0; i < arg0->mCount0C; i++)
     {
         if (i != 0)
-        {
-            u8 stride = *(u8 *)(arg0 + 1);
-            QuatAlignHemisphere1B4E18((f32 *)(arg0 + i * stride * 4 + 0x14), (f32 *)(arg0 + (i - 1) * stride * 4 + 0x14));
-        }
+            QuatAlignHemisphere1B4E18(&(&arg0->mData10[i * arg0->mStride01])[1], &(&arg0->mData10[(i - 1) * arg0->mStride01])[1]);
     }
-    if (*(u16 *)(arg0 + 0xC) >= 2)
+    if (arg0->mCount0C >= 2)
     {
-        for (i = 0; i < (u32)(*(u16 *)(arg0 + 0xC) - 1); i++)
+        for (u32 i = 0; i < (u32)(arg0->mCount0C - 1); i++)
         {
-            u8 stride = *(u8 *)(arg0 + 1);
-            if (func_001C43F0((UnkObj1C43F0 *)(arg0 + i * stride * 4 + 0x10), (UnkObj1C43F0 *)(arg0 + (i + 1) * stride * 4 + 0x10)) != 0)
+            u32 next = i + 1;
+            if (func_001C43F0((UnkObj1C43F0 *)&arg0->mData10[i * arg0->mStride01], (UnkObj1C43F0 *)&arg0->mData10[next * arg0->mStride01]) != 0)
             {
-                u16 cnt = *(u16 *)(arg0 + 0xC) - 1;
-                *(u16 *)(arg0 + 0xC) = cnt;
-                int rem = cnt - (i + 1);
+                arg0->mCount0C--;
+                int rem = arg0->mCount0C - next;
                 if (rem != 0)
                 {
-                    u8 s2 = *(u8 *)(arg0 + 1);
-                    do { memcpy(arg0 + (i + 1) * s2 * 4 + 0x10, arg0 + (i + 2) * s2 * 4 + 0x10, rem * 4 * s2); } while (0);
+                    int bytes = rem * 4;
+                    ((void (*)(void *, const void *, unsigned int))memcpy)(&arg0->mData10[next * arg0->mStride01],
+                           &arg0->mData10[(i + 2) * arg0->mStride01],
+                           bytes * arg0->mStride01);
                 }
                 i--;
             }
         }
     }
 }
-#endif
 
 void ActionMemFree1AF330(void *arg0)
 {
@@ -595,16 +607,6 @@ void func_001ACDC0(UnkObj1ACDC0 *arg0)
     arg0->mField4C = 0;
 }
 
-struct UnkObj1AEB00
-{
-    u8 mField00;    // 0x00
-    u8 mStride01;   // 0x01
-    char pad02[0x0A];
-    u16 mCount0C;   // 0x0C
-    char pad0E[0x02];
-    f32 mData10[1];  // 0x10
-};
-
 struct UnkElem1AEB00
 {
     f32 mVal00;
@@ -812,64 +814,64 @@ struct UnkObj1C43F0;
 int func_001C4610(UnkObj1C43F0 *, UnkObj1C43F0 *); // 0x001C4610
 void func_001C45B8(UnkObj1C43F0 *, UnkObj1C43F0 *, Vec3f *, f32); // 0x001C45B8
 
-#ifdef NON_MATCHING
-// 137/156 diffs at 0x001ADC38: register allocation ($s0-$s2) and address/loop scheduling
-void func_001ADC38(Obj1AF5E0 *arg0, f32 arg1)
+static inline int IsNear1ADC38(const Vec3f *a, const Vec3f *b, f32 range)
 {
-    if (arg0->mField0C >= 2 && arg1 != 0.0f)
+    return __builtin_fabsf(a->x - b->x) < range && __builtin_fabsf(a->y - b->y) < range && __builtin_fabsf(a->z - b->z) < range;
+}
+
+// Removes from a track of vectors the keys equal to the one before, and those within arg1 of the interpolation of
+// their two neighbours.
+void ReduceVecKeys1ADC38(UnkObj1AEB00 *arg0, f32 arg1)
+{
+    if (arg0->mCount0C >= 2 && arg1 != 0.0f)
     {
-        for (u32 i = 0; i < (u32)(arg0->mField0C - 1); i++)
+        for (u32 i = 0; i < (u32)(arg0->mCount0C - 1); i++)
         {
-            u8 stride = arg0->mField01;
             u32 next = i + 1;
-            UnkObj1C43F0 *a = (UnkObj1C43F0 *)((u8 *)arg0 + i * stride * 4 + 0x10);
-            UnkObj1C43F0 *b = (UnkObj1C43F0 *)((u8 *)arg0 + next * stride * 4 + 0x10);
-            if (func_001C4610(a, b) != 0)
+            if (func_001C4610((UnkObj1C43F0 *)&arg0->mData10[i * arg0->mStride01], (UnkObj1C43F0 *)&arg0->mData10[next * arg0->mStride01]) != 0)
             {
-                arg0->mField0C--;
-                int rem = arg0->mField0C - next;
+                arg0->mCount0C--;
+                int rem = arg0->mCount0C - next;
                 if (rem != 0)
                 {
-                    u8 s = arg0->mField01;
-                    memcpy((u8 *)arg0 + next * s * 4 + 0x10,
-                           (u8 *)arg0 + (i + 2) * s * 4 + 0x10,
-                           rem * 4 * s);
+                    int bytes = rem * 4;
+                    ((void (*)(void *, const void *, unsigned int))memcpy)(&arg0->mData10[next * arg0->mStride01],
+                           &arg0->mData10[(i + 2) * arg0->mStride01],
+                           bytes * arg0->mStride01);
                 }
                 i--;
             }
         }
     }
-    if (arg0->mField0C >= 3 && arg1 != 0.0f)
+    if (arg0->mCount0C >= 3 && arg1 != 0.0f)
     {
-        for (u32 i = 0; i < (u32)(arg0->mField0C - 2); i++)
+        for (u32 i = 0; i < (u32)(arg0->mCount0C - 2); i++)
         {
-            u8 s = arg0->mField01;
-            u32 next2 = i + 2;
-            f32 *mid = (f32 *)((u8 *)arg0 + (i * s + s) * 4 + 0x10);
-            f32 *a = (f32 *)((u8 *)arg0 + i * s * 4 + 0x10);
-            f32 *b = (f32 *)((u8 *)arg0 + next2 * s * 4 + 0x10);
-            Vec3f sp0;
-            do { func_001C45B8((UnkObj1C43F0 *)a, (UnkObj1C43F0 *)b, &sp0, (mid[0] - a[0]) / (b[0] - a[0])); } while (0);
-            if (fabsf(mid[1] - sp0.x) < arg1 &&
-                fabsf(mid[2] - sp0.y) < arg1 &&
-                fabsf(mid[3] - sp0.z) < arg1)
+            Vec3f out;
+            u8 s = arg0->mStride01;
+            u32 last = i + 2;
+            f32 *a = &arg0->mData10[i * s];
+            f32 *mid = &arg0->mData10[(i + 1) * s];
+            f32 *b = &arg0->mData10[last * s];
+            f32 span = b[0] - a[0];
+            func_001C45B8((UnkObj1C43F0 *)a, (UnkObj1C43F0 *)b, &out, (mid[0] - a[0]) / span);
+            if (IsNear1ADC38((Vec3f *)(mid + 1), &out, arg1))
             {
-                arg0->mField0C--;
-                u32 next1 = i + 1;
-                int rem = arg0->mField0C - next1;
+                arg0->mCount0C--;
+                u32 next = i + 1;
+                int rem = arg0->mCount0C - next;
                 if (rem != 0)
                 {
-                    u8 s2 = arg0->mField01;
-                    memcpy((u8 *)arg0 + next1 * s2 * 4 + 0x10,
-                           (u8 *)arg0 + next2 * s2 * 4 + 0x10,
-                           rem * 4 * s2);
+                    int bytes = rem * 4;
+                    ((void (*)(void *, const void *, unsigned int))memcpy)(&arg0->mData10[next * arg0->mStride01],
+                           &arg0->mData10[(i + 2) * arg0->mStride01],
+                           bytes * arg0->mStride01);
                 }
                 i--;
             }
         }
     }
 }
-#endif
 
 extern "C" f32 fmodf(f32, f32);
 
@@ -1354,4 +1356,65 @@ int WriteRingBuffer1AC420(int arg0, UnkBuf1AC540 *arg1, UnkRing1AC420 *arg2)
         arg2->mWrite10C += arg1->mSize0C;
     }
     return 1;
+}
+
+// The same as ReduceVecKeys1ADC38 for a track of quaternions, taken to the same hemisphere first.
+void ReduceQuatKeys1ADEB0(UnkObj1AEB00 *arg0, f32 arg1)
+{
+    u32 i;
+    for (i = 0; i < arg0->mCount0C; i++)
+    {
+        if (i != 0)
+            QuatAlignHemisphere1B4E18(&(&arg0->mData10[i * arg0->mStride01])[1], &(&arg0->mData10[(i - 1) * arg0->mStride01])[1]);
+    }
+    if (arg0->mCount0C >= 2 && arg1 != 0.0f)
+    {
+        for (i = 0; i < (u32)(arg0->mCount0C - 1); i++)
+        {
+            u32 next = i + 1;
+            if (func_001C3EF8__FPvT0((void *)&arg0->mData10[i * arg0->mStride01], (void *)&arg0->mData10[next * arg0->mStride01]) != 0)
+            {
+                arg0->mCount0C--;
+                int rem = arg0->mCount0C - next;
+                if (rem != 0)
+                {
+                    int bytes = rem * 4;
+                    ((void (*)(void *, const void *, unsigned int))memcpy)(&arg0->mData10[next * arg0->mStride01],
+                           &arg0->mData10[(i + 2) * arg0->mStride01],
+                           bytes * arg0->mStride01);
+                }
+                i--;
+            }
+        }
+    }
+    if (arg0->mCount0C >= 3 && arg1 != 0.0f)
+    {
+        for (i = 0; i < (u32)(arg0->mCount0C - 2); i++)
+        {
+            f32 *a = &arg0->mData10[i * arg0->mStride01];
+            u32 next = i + 1;
+            f32 *mid = &arg0->mData10[next * arg0->mStride01];
+            u32 last = i + 2;
+            f32 *b = &arg0->mData10[last * arg0->mStride01];
+            Vec4f out;
+            f32 span = b[0] - a[0];
+            ActionQuatSlerp1C4788__FPfT0P5Vec4ff(a, b, &out, (mid[0] - a[0]) / span);
+            if (__builtin_fabsf(mid[1] - out.x) < arg1 &&
+                __builtin_fabsf(mid[2] - out.y) < arg1 &&
+                __builtin_fabsf(mid[3] - out.z) < arg1 &&
+                __builtin_fabsf(mid[4] - out.w) < arg1)
+            {
+                arg0->mCount0C--;
+                int rem = arg0->mCount0C - next;
+                if (rem != 0)
+                {
+                    int bytes = rem * 4;
+                    ((void (*)(void *, const void *, unsigned int))memcpy)(&arg0->mData10[next * arg0->mStride01],
+                           &arg0->mData10[last * arg0->mStride01],
+                           bytes * arg0->mStride01);
+                }
+                i--;
+            }
+        }
+    }
 }

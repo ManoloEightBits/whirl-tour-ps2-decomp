@@ -1182,3 +1182,12 @@ Six functions of 1,000 to 2,500 B matched in two to six tries each. What the fir
 - **`& ~1` as `lw`/`sw` next to an `lbu` test of the same flag**: a signed one-bit field for the store and a byte read for the test (`0x0015F8C8`).
 - **Load, change and store of each component in turn** where ours loads all three first: `volatile` on both sides was the only form found (`0x0015FC78`).
 - **A frame with overlapping locals** gives their sizes: the slots of a `case` are used again by the next, the smallest free one that fits (`0x0012B000`).
+- **Two masks of one word, both loaded before the first `and`**: two plain statements, `flags &= ~a; flags &= ~b;`, with no `do { } while (0)` between them (`0x001091C0`).
+- **Counters of several loops in `$s0` and `$s2` by turns**: which loops share one `int i` and which declare their own decides it. Try the scopes before anything
+  else (`0x00131A30`, `0x001ADEB0`).
+- **`sw` / `sw` / `nop` after setting two fields** in several places of a function: a macro with `do { } while (0)`, not an inline function (`0x00131A30`).
+- **Two calls in the arguments of a call against a value kept**: `a < best ? best : a` with the call written twice (`0x00131A30`).
+- **`(x - a) / (b - a)` with the operands the other way round**: compute the divisor first in a local, `f32 span = b - a;` (`0x001ADEB0`, `0x001ADC38`).
+- **`rem * 4 * stride` that GCC regroups** as `rem * (stride * 4)`: a local for `rem * 4` (`0x001AE198`).
+- **A result built in a register (`$v1 = 0` ... `1`) and then tested** after a chain of comparisons: an inline function that returns the `&&` (`0x001ADC38`).
+- **Tables of a function copied to the stack before use**: a structure with all of them, copied in one assignment from the data in the binary (`0x00129370`).

@@ -717,3 +717,355 @@ void func_00130AD0(UnkRing130A00 *arg0, int arg1)
     }
 }
 #endif
+
+extern "C" {
+int Action17F718__6Player(void *);
+int GetFieldD3__6Player(void *);
+f32 GetScooterField70__6Player(void *);
+int GetKeys__6Player(void *);
+int GetNumBGMs__6Player(void *);
+int GetGoalDone155070__Fii(int, int);
+int GetLevelBit155438__Fi(int);
+int GetLevelFlag1553C0__Fv();
+const char *GetLevelText155090__Fi(int);
+const char *GetText151D40__FUs(int);
+void Method187AA0__12UnkObj1879D0i(void *, int);
+void SetLevelBit1553E0__Fi(int);
+void SetLevelFlag155368__Fv();
+void func_00126708__FPvi(int, int);
+void func_00152C28__Fi(int);
+int func_00152DA8(char *, char *);
+void func_00153810__Fii(int, int);
+int GetLevelTable2A2DB8155198__Fv();
+int func_00155460__Fv();
+int IsFlag388Set1155538__Fi(int);
+void SetFlag388To2155588__Fi(int);
+int GetTable2A2DD81555A8__Fi(int);
+int func_001556F8__Fv();
+int func_00155740__Fv();
+void UnlockThreeTracks155A50__Fv();
+}
+
+struct UnkGoal131A30
+{
+    int mScore00;
+    int mField04;
+    f32 mTime08;
+};
+
+struct UnkGame131A30
+{
+    int mState00;
+    int mStep04;
+    char pad08[0xC];
+    void *mPlayers14;
+    char pad18[8];
+    char mClock20[8];
+    UnkGoal131A30 *mGoal28;
+    char pad2C[0x3C];
+    f32 mTimer68;
+    char pad6C[4];
+    f32 mTimer70;
+    f32 mTimer74;
+    char pad78[0x3C];
+    int mWinnerB4;
+    int mFieldB8;
+    char padBC[4];
+    int mFieldC0;
+    int mGoal3C4;
+    int mGoal2C8;
+    int mGoal5CC;
+    int mLettersD0[5];
+    int mNewLetterE4;
+    int mBitsE8[5];
+    int mKeysFC;
+    int mBgms100;
+    int mTick104;
+    void *mCounter108;
+    void *mCounter10C;
+    void *mCounter110;
+    int mField114;
+    int mField118;
+    int mField11C;
+    char pad120[4];
+    char mText124[0x100];
+    char mText224[0x100];
+    char mText324[0x100];
+    char mText424[0x100];
+};
+
+struct UnkCtx131A30
+{
+    int mMode00;
+    char pad04[0x10];
+    int mLevel14;
+    int mKind18;
+    char pad1C[0x46C];
+    int mField488;
+};
+
+static inline UnkCtx131A30 *Ctx131A30()
+{
+    return (UnkCtx131A30 *)gGameCtx262250;
+}
+
+#define SET_STATE_131A30(game, state) \
+    do \
+    { \
+        (game)->mStep04 = 0; \
+        (game)->mState00 = (state); \
+    } while (0)
+
+// Shows the text of a goal of the level that has just been reached.
+static inline void ShowGoal131A30(UnkGame131A30 *game, int goal)
+{
+    strcpy(game->mText224, GetLevelText155090__Fi(goal));
+}
+
+// Each frame of a game: decides whether it has ended (state +0x00), and marks the goals of the level that the players
+// have reached, with the text that announces each one.
+void UpdateGameGoals131A30(UnkGame131A30 *arg0, char *arg1)
+{
+    if (JoinWholeAndFraction1BDCE8__12UnkObj1BDCE8(arg0->mClock20) > 3600.0f)
+        SET_STATE_131A30(arg0, 9);
+    if (Ctx131A30()->mKind18 == 1)
+    {
+        int all = 1;
+        for (int i = 0; i < GetField98__12UnkObj12F188(arg0->mPlayers14); i++)
+        {
+            void *player = GetPlayer12F248__12UnkObj12F248i(arg0->mPlayers14, i);
+            if (GetFieldD3__6Player(player) != 0)
+            {
+                func_00122EC8__FP6Player(player);
+                if (arg0->mWinnerB4 == -1)
+                {
+                    arg0->mWinnerB4 = i;
+                    arg0->mFieldB8 = GetFieldC4At12F1E0__12UnkObj12F1E0i(arg0->mPlayers14, i);
+                }
+                if (GetFieldC4At12F1E0__12UnkObj12F1E0i(arg0->mPlayers14, i) == 0 && arg0->mFieldC0 == 0)
+                {
+                    func_001534B0(0, JoinWholeAndFraction1BDCE8__12UnkObj1BDCE8(arg0->mClock20));
+                    arg0->mFieldC0 = 1;
+                }
+            }
+            else if (GetFieldC4At12F1E0__12UnkObj12F1E0i(arg0->mPlayers14, i) == 0)
+                all = 0;
+        }
+        if (all)
+            SET_STATE_131A30(arg0, 5);
+    }
+    else
+    {
+        int done = 0;
+        int others = 0;
+        int i;
+        if (func_001556F8__Fv() != 0)
+        {
+            int still = 1;
+            if (Ctx131A30()->mMode00 == 5)
+            {
+                if (GetScooterField70__6Player(GetPlayer12F248__12UnkObj12F248i(arg0->mPlayers14, 0)) > 0.0f)
+                    still = 0;
+            }
+            else
+            {
+                others = 1;
+                for (i = 0; i < GetField98__12UnkObj12F188(arg0->mPlayers14); i++)
+                {
+                    if (GetScooterField70__6Player(GetPlayer12F248__12UnkObj12F248i(arg0->mPlayers14, i)) > 0.0f)
+                        still = 0;
+                }
+            }
+            done = still;
+        }
+        if (func_00155740__Fv() != 0 && func_00155768() != 0)
+        {
+            if (JoinWholeAndFraction1BDCE8__12UnkObj1BDCE8(arg0->mClock20) <= 0.0f)
+            {
+                int all = 1;
+                for (i = 0; i < GetField98__12UnkObj12F188(arg0->mPlayers14); i++)
+                {
+                    void *player = GetPlayer12F248__12UnkObj12F248i(arg0->mPlayers14, i);
+                    if (Action17F718__6Player(player) != 0)
+                        func_00122EC8__FP6Player(player);
+                    else
+                        all = 0;
+                }
+                if (all)
+                    done = 1;
+            }
+        }
+        if (Ctx131A30()->mKind18 == 2 && func_00155768() == 0 && arg0->mField114 != 0)
+        {
+            done = 1;
+            func_001534B0(0, JoinWholeAndFraction1BDCE8__12UnkObj1BDCE8(arg0->mClock20));
+            if (JoinWholeAndFraction1BDCE8__12UnkObj1BDCE8(arg0->mClock20) < arg0->mGoal28->mTime08)
+            {
+                MarkBonusWon155690();
+                arg0->mField118 = 1;
+            }
+        }
+        if (done)
+        {
+            if (Ctx131A30()->mMode00 == 4)
+                SET_STATE_131A30(arg0, 7);
+            else if (others)
+            {
+                *(f32 *)(arg1 + 0x20) = 2.0f;
+                arg0->mStep04++;
+            }
+            else
+                SET_STATE_131A30(arg0, 8);
+        }
+    }
+    for (int i = 0; i < 5; i++)
+    {
+        if (IsFlag388Set1155538__Fi(i) != 0 && arg0->mTimer68 <= 0.0f)
+        {
+            SetFlag388To2155588__Fi(i);
+            strcpy(arg0->mText124, GetText151D40__FUs((u16)GetTable2A2DD81555A8__Fi(i)));
+            arg0->mTimer68 = 2.0f;
+        }
+    }
+    if (arg0->mGoal28 != 0)
+    {
+        int best = 0;
+        for (int i = 0; i < GetField98__12UnkObj12F188(arg0->mPlayers14); i++)
+        {
+            best = GetScooterScore122E68__6Player(GetPlayer12F248__12UnkObj12F248i(arg0->mPlayers14, i)) < best
+                       ? best
+                       : GetScooterScore122E68__6Player(GetPlayer12F248__12UnkObj12F248i(arg0->mPlayers14, i));
+        }
+        func_00153810__Fii(best, arg0->mGoal28->mScore00);
+    }
+    if (Ctx131A30()->mLevel14 == 7 && Ctx131A30()->mKind18 == 0 && (Ctx131A30()->mMode00 == 0 || Ctx131A30()->mMode00 == 3))
+    {
+        if (arg0->mGoal28 != 0)
+        {
+            for (int i = 0; i < GetField98__12UnkObj12F188(arg0->mPlayers14); i++)
+            {
+                if (GetScooterScore122E68__6Player(GetPlayer12F248__12UnkObj12F248i(arg0->mPlayers14, i)) > arg0->mGoal28->mScore00 &&
+                    arg0->mField11C == 0)
+                {
+                    arg0->mField11C = 1;
+                    strcpy(arg0->mText224, GetText151D40__FUs(0xFA));
+                    arg0->mTimer70 = 2.0f;
+                }
+            }
+        }
+    }
+    int tick = Ctx131A30()->mField488 % 20;
+    if (tick != arg0->mTick104)
+    {
+        if (tick != 0)
+        {
+            arg0->mTick104 = tick;
+            Method187AA0__12UnkObj1879D0i(arg0->mCounter110, tick);
+        }
+        else
+        {
+            arg0->mTick104 = 0;
+            Method187AA0__12UnkObj1879D0i(arg0->mCounter110, 20);
+            *(int *)((char *)arg0->mCounter110 + 0xC) = 20;
+        }
+    }
+    if (func_00155460__Fv() != 0)
+    {
+        int goal = 5000;
+        if (arg0->mGoal28 != 0)
+            goal = arg0->mGoal28->mScore00;
+        for (int i = 0; i < GetField98__12UnkObj12F188(arg0->mPlayers14); i++)
+        {
+            if (GetScooterScore122E68__6Player(GetPlayer12F248__12UnkObj12F248i(arg0->mPlayers14, i)) > goal &&
+                GetGoalDone155070__Fii(0, Ctx131A30()->mLevel14) == 0)
+            {
+                func_00152C28__Fi(0);
+                ShowGoal131A30(arg0, 0);
+                arg0->mTimer70 = 2.0f;
+            }
+        }
+        int keys = 0;
+        int bgms = 0;
+        for (int i = 0; i < GetField98__12UnkObj12F188(arg0->mPlayers14); i++)
+        {
+            void *player = GetPlayer12F248__12UnkObj12F248i(arg0->mPlayers14, i);
+            keys += GetKeys__6Player(player);
+            bgms += GetNumBGMs__6Player(player);
+        }
+        if (keys != arg0->mKeysFC)
+        {
+            arg0->mKeysFC = keys;
+            Method187AA0__12UnkObj1879D0i(arg0->mCounter108, keys);
+        }
+        if (bgms != arg0->mBgms100)
+        {
+            arg0->mBgms100 = bgms;
+            Method187AA0__12UnkObj1879D0i(arg0->mCounter10C, bgms);
+        }
+        int i;
+        int letters = 0;
+        for (i = 0; i < 5; i++)
+        {
+            if (arg0->mLettersD0[i] != 0)
+                letters++;
+        }
+        if (arg0->mKeysFC >= 2 && GetLevelFlag1553C0__Fv() == 0)
+        {
+            SetLevelFlag155368__Fv();
+            func_00126708__FPvi(0xC6584991, 0);
+        }
+        if (arg0->mKeysFC >= 2 && GetGoalDone155070__Fii(4, Ctx131A30()->mLevel14) == 0)
+        {
+            func_00152C28__Fi(4);
+            ShowGoal131A30(arg0, 4);
+            arg0->mTimer70 = 2.0f;
+        }
+        if (arg0->mBgms100 >= 3 && GetGoalDone155070__Fii(6, Ctx131A30()->mLevel14) == 0)
+        {
+            func_00152C28__Fi(6);
+            UnlockThreeTracks155A50__Fv();
+            ShowGoal131A30(arg0, 6);
+            arg0->mTimer70 = 2.0f;
+        }
+        if (arg0->mGoal5CC != 0 && GetGoalDone155070__Fii(5, Ctx131A30()->mLevel14) == 0)
+        {
+            func_00152C28__Fi(5);
+            ShowGoal131A30(arg0, 5);
+            arg0->mTimer70 = 2.0f;
+        }
+        if (arg0->mGoal3C4 != 0 && GetGoalDone155070__Fii(3, Ctx131A30()->mLevel14) == 0)
+        {
+            func_00152C28__Fi(3);
+            ShowGoal131A30(arg0, 3);
+            arg0->mTimer70 = 2.0f;
+        }
+        if (arg0->mNewLetterE4 != 0 && GetGoalDone155070__Fii(1, Ctx131A30()->mLevel14) == 0)
+        {
+            arg0->mNewLetterE4 = 0;
+            if (letters >= 5)
+            {
+                func_00152C28__Fi(1);
+                ShowGoal131A30(arg0, 1);
+            }
+            else
+                sprintf(arg0->mText224, GetText151D40__FUs((u16)GetLevelTable2A2DB8155198__Fv()), letters);
+            arg0->mTimer70 = 2.0f;
+        }
+        if (arg0->mGoal2C8 != 0 && GetGoalDone155070__Fii(2, Ctx131A30()->mLevel14) == 0)
+        {
+            func_00152C28__Fi(2);
+            ShowGoal131A30(arg0, 2);
+            arg0->mTimer70 = 2.0f;
+        }
+        for (i = 0; i < 5; i++)
+        {
+            if (arg0->mBitsE8[i] != 0 && GetLevelBit155438__Fi(i) == 0)
+                SetLevelBit1553E0__Fi(i);
+        }
+    }
+    if (arg0->mTimer74 <= 0.0f)
+    {
+        if (func_00152DA8(arg0->mText324, arg0->mText424) != 0)
+            arg0->mTimer74 = 2.0f;
+    }
+}

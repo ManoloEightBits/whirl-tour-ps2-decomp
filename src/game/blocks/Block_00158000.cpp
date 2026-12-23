@@ -1112,3 +1112,63 @@ void RunAgentState6_15BC68(char *arg0, f32 fparg0)
         func_001619E8__FiP5Vec3f(*(int *)(arg0 + 0x1E0), &dir);
     }
 }
+
+extern "C" int GetField98__12UnkObj12F188(int);
+
+// State 5 (+0x13D) of the agent of RunAgentState6_15BC68: walks around in a random direction (+0x168), picks the next
+// state at random and forgets the player it had chosen (+0x13C) when there are two or more.
+void RunAgentState5_15A9F8(char *arg0, f32 fparg0)
+{
+    if (*(u8 *)(arg0 + 0x13D) != 5)
+    {
+        Action1B88F0__9AnimModel(*(int *)(arg0 + 0x15C));
+        Action1B8908__9AnimModel(*(int *)(arg0 + 0x15C));
+        QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10005);
+        *(u8 *)(arg0 + 0x13D) = 5;
+        SetField2C__12UnkObj1618D0f(*(int *)(arg0 + 0x1E0), *(f32 *)(*(char **)(*(char **)(arg0 + 0x1E0) + 0x18) + 4));
+    }
+    if (Action1B89A0__9AnimModel(*(int *)(arg0 + 0x15C)) == 5)
+    {
+        func_001617F8(*(int *)(arg0 + 0x1E0), *(f32 *)(*(char **)(*(char **)(arg0 + 0x1E0) + 0x18) + 4));
+    }
+    if (GetField1C__12UnkObj1618D0(*(int *)(arg0 + 0x1E0)) & 0x10000)
+    {
+        f32 r = (f32)(rand() % 10001) * 0.0001f;
+        *(f32 *)(arg0 + 0x1CC) += fparg0;
+        if (*(f32 *)(arg0 + 0x1CC) >= *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x88))
+        {
+            *(f32 *)(arg0 + 0x1CC) = 0.0f;
+            if (r < *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x1AC) && !(*(int *)(arg0 + 0x20) & 0x400))
+                *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x100) | 0x20;
+            else if (r < *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x1B0))
+                *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x100) | 0x10000;
+        }
+        if ((*(int *)(arg0 + 0x134) & 1) && r < *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x1B4))
+        {
+            *(f32 *)(arg0 + 0x1CC) = 0.0f;
+            *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x100) | 0x200;
+        }
+        int n = rand();
+        char *cfg = *(char **)(arg0 + 0x1D8);
+        n = n % 101 - 50;
+        f32 amp = *(f32 *)(cfg + 0x40) * 0.02f;
+        *(f32 *)(arg0 + 0x168) += (f32)n * amp;
+        Vec3f toGoal;
+        Vec3f ahead;
+        Vec3f goal;
+        f32 c = Cos1B19E8__Ff(*(f32 *)(arg0 + 0x168));
+        f32 s = Sin1B1910__Ff(*(f32 *)(arg0 + 0x168));
+        goal.x = c;
+        goal.y = 0.0f;
+        goal.z = s;
+        const Vec3f *pos = GetPos15AE18(arg0);
+        AddScaled15B608(&ahead, pos, GetDir15B608(arg0), 1.5f);
+        goal.x += ahead.x;
+        goal.y += ahead.y;
+        goal.z += ahead.z;
+        Sub15AE18(&toGoal, &goal, GetPos15AE18(arg0));
+        func_001619E8__FiP5Vec3f(*(int *)(arg0 + 0x1E0), &toGoal);
+        if (GetField98__12UnkObj12F188(*(int *)(arg0 + 0x98)) >= 2 && *(u8 *)(arg0 + 0x13C) != 0xFF)
+            *(u8 *)(arg0 + 0x13C) = 0xFF;
+    }
+}

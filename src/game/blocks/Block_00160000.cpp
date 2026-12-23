@@ -820,3 +820,192 @@ void func_00160138(char *arg0)
     }
 }
 #endif
+
+struct Mat4x4f_1B3490;
+extern "C" void TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(void *, void *);
+extern "C" char *FindPickupDef__FPCc(const char *);
+extern "C" int FindStreamEntry2_1B08A0__FPv(void *);
+extern "C" int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(char *, Vec3f *, Vec3f *, int);
+extern "C" void func_00164F28__FPc(void *);
+extern "C" void func_00164F00__FP9Obj164F00iiP12UnkArg130638();
+
+struct UnkDef163A50
+{
+    f32 mSizeX00;
+    f32 mSizeZ04;
+    f32 mField08;
+    int mField0C;
+    int mField10;
+    f32 mField14;
+    f32 mField18;
+    int mCols1C;
+    int mRows20;
+    f32 mHeights24[1];
+};
+
+struct UnkColor163A50
+{
+    u8 r, g, b, a;
+};
+
+struct UnkVec163A50
+{
+    f32 x, y, z;
+};
+
+struct UnkGrid163A50
+{
+    int mField00;
+    char pad04[0x10];
+    int mField14;
+    unsigned int mField18;
+    f32 mField1C;
+    f32 mField20;
+    f32 mField24;
+    f32 mField28;
+    int mField2C;
+    int mField30;
+    f32 mField34;
+    f32 mField38;
+    char pad3C[4];
+    char mInverse40[0x40];
+    char mMatrix80[0x40];
+    FESub08 *mFieldC0;
+    Vec3f mFieldC4;
+    f32 mSizeXD0;
+    f32 mSizeZD4;
+    f32 mFieldD8;
+    int mColsDC;
+    int mRowsE0;
+    f32 mStepXE4;
+    f32 mStepZE8;
+    UnkVec163A50 *mNormalsEC;
+    f32 *mHeightsF0;
+    f32 *mFieldF4;
+    f32 *mFieldF8;
+    int mFieldFC;
+    int mField100;
+    int mStripCols104;
+    UnkVec163A50 *mVerts108;
+    int mField10C;
+    UnkColor163A50 *mColors110;
+    char *mField114;
+    char *mField118;
+    UnkVec163A50 *mVerts11C;
+    int mField120;
+    UnkColor163A50 *mColors124;
+    char *mField128;
+    char *mField12C;
+};
+
+static inline void SetVec163A50(UnkVec163A50 *v, f32 x, f32 y, f32 z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+#ifdef NON_MATCHING
+// 0x00163A50: 5 of 287 differ: the order of the copy of the first argument and of the two divisions of the steps
+// (+0xE4, +0xE8). Locals, do { } while (0) groups and the permuter tried.
+// Builds a grid of heights (mCols1C by mRows20 points) from its definition: the arrays of heights, speeds and normals, and
+// the vertices and colours of its strips, two copies of each, one after the other.
+UnkGrid163A50 *func_00163A50(UnkGrid163A50 *arg0, UnkArg1622F8 *arg1, UnkDef163A50 *arg2)
+{
+    Mat4x4FromQuat1B3BE8(arg0->mMatrix80, &arg1->mField24, &arg1->mField18);
+    TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(arg0->mInverse40, arg0->mMatrix80);
+    Vec3f *to = &arg0->mFieldC4;
+    Vec3f *from = &arg1->mField44;
+    to->x = from->x;
+    to->y = from->y;
+    to->z = from->z;
+    arg0->mFieldC0 = new FESub08(arg1->mField00, 0, 0);
+    func_001306E8(arg0->mFieldC0);
+    int cols;
+    int rows;
+    arg0->mSizeXD0 = arg2->mSizeX00;
+    arg0->mSizeZD4 = arg2->mSizeZ04;
+    arg0->mFieldD8 = arg2->mField08;
+    arg0->mColsDC = arg2->mCols1C;
+    arg0->mRowsE0 = arg2->mRows20;
+    arg0->mField2C = 0;
+    arg0->mField30 = arg2->mField0C;
+    arg0->mField34 = arg2->mField14;
+    arg0->mField38 = arg2->mField18;
+    cols = arg0->mColsDC - 1;
+    do
+    {
+        arg0->mStepXE4 = arg0->mSizeXD0 / (f32)cols;
+    } while (0);
+    arg0->mStepZE8 = arg0->mSizeZD4 / (f32)(arg0->mRowsE0 - 1);
+    int count = arg0->mColsDC * arg0->mRowsE0;
+    arg0->mNormalsEC = (UnkVec163A50 *)MemAllocAligned1BD558(count * sizeof(UnkVec163A50), 5);
+    int size = (count * 4 + 0x1F) & ~0x1Fu;
+    arg0->mHeightsF0 = (f32 *)MemAllocAligned1BD558(size, 5);
+    arg0->mFieldF4 = (f32 *)MemAllocAligned1BD558(size, 5);
+    arg0->mFieldF8 = (f32 *)MemAllocAligned1BD558(size, 5);
+    arg0->mStripCols104 = arg0->mColsDC + (arg0->mColsDC & 1);
+    int n = arg0->mRowsE0 * arg0->mStripCols104 + arg0->mStripCols104;
+    int m = n * 2;
+    arg0->mVerts108 = (UnkVec163A50 *)MemAllocAligned1BD558(m * 12, 5);
+    arg0->mColors110 = (UnkColor163A50 *)MemAllocAligned1BD558(n * 8, 5);
+    arg0->mField114 = (char *)MemAllocAligned1BD558(n * 16, 5);
+    arg0->mField118 = (char *)MemAllocAligned1BD558(n * 16, 5);
+    arg0->mVerts11C = arg0->mVerts108 + arg0->mStripCols104 * 2;
+    arg0->mColors124 = arg0->mColors110 + arg0->mStripCols104 * 2;
+    arg0->mField128 = arg0->mField114 + arg0->mStripCols104 * 16;
+    arg0->mField12C = arg0->mField118 + arg0->mStripCols104 * 16;
+    f32 x0 = -arg0->mSizeXD0 * 0.5f;
+    f32 z0 = -arg0->mSizeZD4 * 0.5f;
+    UnkVec163A50 *v = arg0->mVerts11C;
+    UnkColor163A50 *c = arg0->mColors124;
+    for (int row = 0; row < arg0->mRowsE0; row++)
+    {
+        for (int col = 0; col < arg0->mStripCols104; col++)
+        {
+            v->x = x0 + (f32)col * arg0->mStepXE4;
+            v->y = 0.0f;
+            v->z = z0 + (f32)row * arg0->mStepZE8;
+            v++;
+            v->x = x0 + (f32)col * arg0->mStepXE4;
+            v->y = 0.0f;
+            v->z = z0 + (f32)row * arg0->mStepZE8 + arg0->mStepZE8;
+            v++;
+            c->r = 0x80;
+            c->g = 0x80;
+            c->b = 0x80;
+            c->a = 0x80;
+            c++;
+            c->r = 0x80;
+            c->g = 0x80;
+            c->b = 0x80;
+            c->a = 0x80;
+            c++;
+        }
+    }
+    arg0->mField00 = 0;
+    arg0->mField1C = 1.3333f;
+    arg0->mField20 = 0.7500188f;
+    arg0->mField24 = 2.0f * arg0->mField38 + 1.33333f;
+    arg0->mField28 = 1.0f / arg0->mField24;
+    for (int i = 0; i < count; i++)
+    {
+        arg0->mFieldF4[i] = 0.0f;
+        arg0->mFieldF8[i] = 0.0f;
+        arg0->mHeightsF0[i] = arg2->mHeights24[i];
+        SetVec163A50(&arg0->mNormalsEC[i], 0.0f, 1.0f, 0.0f);
+    }
+    func_00164F28__FPc(arg0);
+    arg0->mField14 = 1;
+    int id;
+    if (func_001B0D08(arg1) != 0)
+        id = func_001B0D08(arg1);
+    else
+        id = 0x80000000;
+    arg0->mField18 = id;
+    int res = FindStreamEntry2_1B08A0__FPv(arg1);
+    arg0->mField100 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(FindPickupDef__FPCc("obswater"), &arg1->mField18, &arg1->mField24, res);
+    AddNameTableEntry126620(arg1->mField00, arg0, func_00164F00__FP9Obj164F00iiP12UnkArg130638, 0);
+    return arg0;
+}
+#endif

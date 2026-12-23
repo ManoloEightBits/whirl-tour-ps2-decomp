@@ -1342,3 +1342,102 @@ void ParseLevelFile12B000(UnkTable12B000 *arg0, UnkParser *arg1)
         }
     }
 }
+
+typedef void (*TaskFunc129370)();
+
+struct UnkState129370
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mLevel0C;
+    DynArray1BB0D0 *mLevels10;
+    int mField14;
+    void *mTask18;
+    int mField1C;
+};
+
+struct UnkTask129370
+{
+    char pad00[0xC];
+    TaskFunc129370 mDestroy0C;
+    char pad10[4];
+    UnkState129370 *mState14;
+};
+
+struct UnkSeqs129370
+{
+    int mKeys[7][20];
+};
+
+extern const UnkSeqs129370 data_00287148;
+extern int data_00258F2C;
+void CreateGameCtx154C10();
+UnkTask129370 *func_001BC9D0(void *, int);
+void StartKeySequenceTask1300F8();
+void AddKeySequence130090(int, int, int, const int *, int, int);
+extern "C" void func_00129140();
+extern "C" void func_00129A58();
+
+static inline int *FindLevel129370(UnkState129370 *state, int id)
+{
+    int *r = 0;
+    int i = 0;
+    while (i < state->mLevels10->GetCount())
+    {
+        int *p = (int *)ArrayGetElement1BB098(state->mLevels10, i);
+        if (*p == id)
+        {
+            r = p;
+            break;
+        }
+        i++;
+    }
+    return r;
+}
+
+static inline void SetMusic129370(int on)
+{
+    gGameCtx262250->mInGameMusic = on;
+}
+
+// Starts the task of a game: creates its context, checks that the level asked for exists (the first one otherwise) and
+// registers the seven key sequences.
+UnkState129370 *CreateGameTask129370(DynArray1BB0D0 *arg0, int arg1, int arg2)
+{
+    UnkState129370 *state = 0;
+    UnkTask129370 *task = func_001BC9D0((void *)func_00129140, 0x20);
+    if (task != 0)
+    {
+        state = task->mState14;
+        state->mLevel0C = arg1;
+        state->mLevels10 = arg0;
+        state->mField14 = arg2;
+        state->mField00 = 0;
+        state->mField04 = 0;
+        state->mField08 = 0;
+        CreateGameCtx154C10();
+        do {
+        do
+        {
+            int music = data_00258F2C;
+            gGameCtx262250->mInGameMusic = music;
+        } while (0);
+        state->mTask18 = task;
+        task->mDestroy0C = (TaskFunc129370)DestroyGameCtxWrap129CB8;
+        } while (0);
+        if (FindLevel129370(state, state->mLevel0C) == 0)
+            state->mLevel0C = *(int *)ArrayGetElement1BB098(state->mLevels10, 0);
+        state->mField1C = 0;
+        StartKeySequenceTask1300F8();
+        UnkSeqs129370 seqs = data_00287148;
+        AddKeySequence130090(0, (int)gFEPad2659B0, 16, seqs.mKeys[0], (int)func_00129A58, 0);
+        AddKeySequence130090(1, (int)gFEPad2659B0, 10, seqs.mKeys[1], (int)func_00129A58, 0);
+        AddKeySequence130090(2, (int)gFEPad2659B0, 12, seqs.mKeys[2], (int)func_00129A58, 0);
+        AddKeySequence130090(3, (int)gFEPad2659B0, 20, seqs.mKeys[3], (int)func_00129A58, 0);
+        AddKeySequence130090(4, (int)gFEPad2659B0, 10, seqs.mKeys[4], (int)func_00129A58, 0);
+        AddKeySequence130090(5, (int)gFEPad2659B0, 10, seqs.mKeys[5], (int)func_00129A58, 0);
+        AddKeySequence130090(6, (int)gFEPad2659B0, 13, seqs.mKeys[6], (int)func_00129A58, 0);
+    }
+    return state;
+}

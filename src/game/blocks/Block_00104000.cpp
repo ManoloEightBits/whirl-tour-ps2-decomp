@@ -1,6 +1,7 @@
 #include "common/types.h"
 #include "game/Parser.h"
 #include "game/GL.h"
+#include "game/GameCtx.h"
 
 // UnkObj106E68 (0x00106E68): no RTTI; its layout is the fields these methods use.
 struct UnkObj106E68
@@ -748,5 +749,208 @@ void FollowCurve104F10(char *arg0, f32 fparg0)
         else
             *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x20) | 0x10;
     }
+}
+#endif
+
+struct UnkIds106F28
+{
+    char pad00[0x1D8];
+    unsigned int mCount1D8;
+    int mIds1DC[1];
+};
+
+struct UnkRing106F28
+{
+    int mField00;
+    int mField04;
+    int mField08;
+};
+
+struct AnimModelDef106F28
+{
+    char pad00[0x520];
+};
+
+struct UnkPlace106F28
+{
+    Vec3f mPos;
+    f32 mAngle;
+};
+
+struct UnkAgent106F28
+{
+    char pad00[0x20];
+    int mField20;
+    char pad24[0x78];
+    void *mVtable9C;
+    int mFieldA0;
+    int mFieldA4;
+    int mFieldA8;
+    int mFieldAC;
+    int mFieldB0;
+    int mFieldB4;
+    int mFieldB8;
+    f32 mFieldBC;
+    int *mFieldC0;
+    int mFieldC4;
+    u8 mFieldC8;
+    u8 mFieldC9;
+    u8 mFieldCA;
+    u8 mFieldCB;
+    int mFieldCC;
+    f32 *mFieldD0;
+    f32 *mFieldD4;
+    int mFieldD8;
+    int mPadDC;
+    int mFieldE0;
+    int mFieldE4;
+    int mFieldE8;
+    int mFieldEC;
+    int mFieldF0;
+    int mFieldF4;
+    int mFieldF8;
+    int mFieldFC;
+    int mField100;
+    int mField104;
+    int mField108;
+    int mField10C;
+    void *mPlayer110;
+    AnimModelDef106F28 *mDef114;
+    char *mStats118;
+    UnkRing106F28 mField11C;
+    Vec3f mField128;
+    f32 mField134;
+    f32 mField138;
+    f32 mField13C;
+    f32 mField140;
+    void *mSound144;
+    void *mTricks148;
+    int mField14C;
+    s8 mField150;
+    s8 mField151;
+    s8 mField152;
+    s8 mField153;
+};
+
+extern char data_00281BA0[]; // vtable of AI_Race
+extern "C" {
+void *__builtin_new(unsigned int);
+void *__13UnkTrickStatePCc(void *, const char *);
+void *__11SoundEffectifPC5Vec3fiff(void *, int, f32, const Vec3f *, int, f32, f32);
+void AIAgentInit158D88__FP12UnkObj158D88iSc(void *, int, int);
+int func_001BC2B8__Fii(int, int);
+int func_001BDC30__Fii(int, int);
+int Action182F88__Fi(int);
+int FindResourceOfType3_1262E0__Fi(int);
+void *MemAllocAligned1BD558__Fii(int, int);
+void CopyStruct98_1219C0__FPvT0(void *, void *);
+f32 Sin1B1910__Ff(f32);
+void ClearCounts80_C8__12AnimModelDef(void *);
+void AddEntry84__12AnimModelDefiSc(void *, int, int);
+void AddEntryCC__12AnimModelDefi(void *, int);
+void *func_00122790__FiPvN21iiiiiiP13UnkTrickStatei(int, void *, void *, void *, int, void *, int, int, int, int, void *, int);
+void func_00122EC8__FP6Player(void *);
+void SetScooterFieldCC__6Playeri(void *, int);
+}
+
+#ifdef NON_MATCHING
+// 0x00106F28: 5 of 284 differ: the vtable's address and the 10 of +0xA0 swap $v0 and $v1. Every position of both
+// stores, locals and do { } while (0) tried, and the permuter.
+// Constructor of a race agent (vtable of AI_Race): its tricks, its own copies of the character's statistics (+0x118)
+// and model (+0x114), its player (+0x110) and its sound.
+UnkAgent106F28 *func_00106F28(UnkAgent106F28 *arg0, f32 *arg1, f32 *arg2, char *arg3, char *arg4, char *arg5, char *arg6,
+                              Vec3f *arg7, f32 angle, int arg9, int arg10, int *arg11)
+{
+    AIAgentInit158D88__FP12UnkObj158D88iSc(arg0, arg10, 2);
+    arg0->mField20 = 0;
+    arg0->mVtable9C = data_00281BA0;
+    arg0->mFieldD8 = 0;
+    arg0->mField14C = 0;
+    arg0->mField150 = 0;
+    arg0->mField151 = 0;
+    arg0->mField152 = 0;
+    arg0->mField153 = 0;
+    arg0->mFieldD0 = arg1;
+    arg0->mFieldD4 = arg2;
+    arg0->mFieldBC = 1.0f;
+    arg0->mFieldA0 = 10;
+    arg0->mPadDC = func_001BC2B8__Fii(1, 0);
+    arg0->mFieldE0 = 0;
+    arg0->mFieldE4 = 0;
+    arg0->mFieldE8 = 0;
+    arg0->mFieldEC = 0;
+    arg0->mFieldF4 = func_001BDC30__Fii(0x20, 0x18);
+    arg0->mFieldF8 = 0;
+    arg0->mFieldFC = 0;
+    arg0->mField100 = 0;
+    arg0->mField104 = 0;
+    arg0->mField108 = 0;
+    arg0->mField10C = 0;
+    arg0->mFieldB4 = 0;
+    arg0->mFieldB8 = 0;
+    arg0->mFieldF0 = 0;
+    arg0->mFieldAC = 0;
+    {
+        char name[0x80];
+        sprintf(name, "tricklist_ai_%s", arg6);
+        arg0->mTricks148 = __13UnkTrickStatePCc(__builtin_new(0x1A4), name);
+    }
+    Action182F88__Fi(*(int *)(arg4 + 0x48));
+    int skin = Action182F88__Fi(*(int *)(arg3 + 0x48));
+    arg0->mStats118 = (char *)MemAllocAligned1BD558__Fii(0x518, 4);
+    CopyStruct98_1219C0__FPvT0(arg0->mStats118, arg5);
+    if (gGameCtx262250->mLevel14 == 4)
+        *(f32 *)(arg0->mStats118 + 0x140) = Sin1B1910__Ff(1.5707965f);
+    arg0->mDef114 = (AnimModelDef106F28 *)MemAllocAligned1BD558__Fii(0x520, 4);
+    *arg0->mDef114 = *(AnimModelDef106F28 *)arg4;
+    ClearCounts80_C8__12AnimModelDef(arg0->mDef114);
+    ClearCounts80_C8__12AnimModelDef(arg3);
+    unsigned int i;
+    for (i = 0; i < *(unsigned int *)(arg5 + 0x184); i++)
+    {
+        int id = FindResourceOfType3_1262E0__Fi(*(int *)(arg5 + 0x18C + i * 8));
+        if (id != 0)
+        {
+            AddEntry84__12AnimModelDefiSc(arg0->mDef114, id, *(u8 *)(arg5 + 0x188 + i * 8));
+            AddEntry84__12AnimModelDefiSc(arg3, id, *(u8 *)(arg5 + 0x188 + i * 8));
+        }
+    }
+    for (i = 0; i < *(unsigned int *)(arg5 + 0x1D8); i++)
+    {
+        AddEntryCC__12AnimModelDefi(arg0->mDef114, ((UnkIds106F28 *)arg5)->mIds1DC[i]);
+        AddEntryCC__12AnimModelDefi(arg3, ((UnkIds106F28 *)arg5)->mIds1DC[i]);
+    }
+    UnkPlace106F28 place;
+    Vec3f *pos = &place.mPos;
+    do {
+    pos->x = arg7->x;
+    pos->y = arg7->y;
+    pos->z = arg7->z;
+    place.mAngle = angle;
+    } while (0);
+    arg0->mField13C = *(f32 *)(arg5 + 0x5C) * arg1[2];
+    arg0->mField140 = *(f32 *)(arg5 + 0x5C);
+    arg0->mField134 = 1.0f / arg1[2];
+    arg0->mField138 = 1.0f - arg0->mField134;
+    arg0->mPlayer110 = func_00122790__FiPvN21iiiiiiP13UnkTrickStatei(0, arg5, arg5, arg3, skin, &place, arg0->mPadDC, arg9, 0, 0,
+                                                                    arg0->mTricks148, 1);
+    func_00122EC8__FP6Player(arg0->mPlayer110);
+    SetScooterFieldCC__6Playeri(arg0->mPlayer110, 0);
+    arg0->mFieldC0 = arg11;
+    arg0->mFieldC4 = *arg11;
+    arg0->mFieldC9 = 0;
+    arg0->mFieldCB = 0;
+    arg0->mFieldCA = 0;
+    arg0->mFieldC8 = 0xFF;
+    arg0->mFieldB0 = func_001BDC30__Fii(3, 0x1C);
+    arg0->mFieldA4 = 0;
+    arg0->mFieldA8 = 0;
+    arg0->mFieldCC = 0;
+    UnkRing106F28 *ring = &arg0->mField11C;
+    ring->mField00 = 0;
+    ring->mField04 = 0;
+    ring->mField08 = 0;
+    arg0->mSound144 = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *arg2, &arg0->mField128, 0, 1.0f, 1.0f);
+    return arg0;
 }
 #endif

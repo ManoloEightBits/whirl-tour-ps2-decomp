@@ -441,3 +441,169 @@ void func_001098E8(char *arg0, f32 fparg0)
         *(int *)(arg0 + 0x20) &= ~0x80;
     }
 }
+
+extern "C" int Action17E4D0__6Player(void *);
+extern "C" void SetScooterGrindBalance__6Playerf(void *, f32);
+extern "C" int RingPop1BDB20__FP15RingQueue1BDB20Pv(void *, void *);
+extern "C" int RingPush1BDB20__FP15RingQueue1BDB20Pv(void *, void *);
+extern "C" void func_0010AB00__FPc(char *);
+extern "C" void func_0010A160(void *, char *);
+extern void (*data_00281C48)(char *, f32);
+extern void (*data_00281C64)(char *, f32);
+extern char data_00259BF8[];
+
+struct UnkWaypoint1091C0
+{
+    Vec3f mPos00;
+    Vec3f mNormal0C;
+    int mField18;
+    int mField1C;
+};
+
+struct UnkInput1091C0
+{
+    char *mData00;
+    int mField04;
+    int mField08;
+    int mButtons0C;
+    f32 mTime10;
+};
+
+struct Flags1091C0
+{
+    int mPad0 : 10;
+    int mBit400 : 1;
+    int mPad11 : 10;
+    int mBit200000 : 1;
+};
+
+static inline void ClearFlags1091C0(char *obj, int bits)
+{
+    *(int *)(obj + 0x20) &= ~bits;
+}
+
+static inline Vec3f *Pos1091C0(char *obj)
+{
+    char *vt = *(char **)(obj + 0x9C);
+    return ((Vec3f * (*)(char *)) *(void **)(vt + 0x2C))(obj + *(s16 *)(vt + 0x28));
+}
+
+static inline f32 Dot1091C0(const Vec3f *a, const Vec3f *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline void Sub1091C0(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+// Update of a racer while it grinds (state 10 of its scooter): keeps the balance (+0xF0) moving at random and, when it
+// goes past the next point of its queue (+0xB0), takes the point out and jumps if the point was not close.
+void UpdateGrindBalance1091C0(char *arg0, f32 dt)
+{
+    char *sub = arg0 + 0xF8;
+    *(int *)(arg0 + 0x20) &= ~0x4000;
+    if ((Action17E4B8__6Player(*(void **)(arg0 + 0x110)) != 1 && Action17E4B8__6Player(*(void **)(arg0 + 0x110)) != 3) ||
+        Action17E4D0__6Player(*(void **)(arg0 + 0x110)) != 0)
+    {
+        char *pF8 = *(char **)sub;
+        if (pF8 != 0)
+        {
+            Action17F500__6Player(*(void **)(arg0 + 0x110), pF8, *(int *)(pF8 + 0x14));
+            *(void **)sub = 0;
+        }
+        else
+        {
+            *(int *)(arg0 + 0x20) &= ~0x8000;
+            *(f32 *)(arg0 + 0xAC) += dt;
+        }
+    }
+    if (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 10)
+    {
+        f32 f0 = *(f32 *)(arg0 + 0xF0);
+        if (f0 > 0.3f)
+        {
+            *(int *)(arg0 + 0x20) &= ~0x04000000;
+        }
+        else if (f0 < -0.3f)
+        {
+            *(int *)(arg0 + 0x20) |= 0x04000000;
+        }
+        if (*(int *)(arg0 + 0x20) & 0x04000000)
+        {
+            *(f32 *)(arg0 + 0xF0) += (f32)(rand() % 10001) * 0.0001f * dt;
+        }
+        else
+        {
+            *(f32 *)(arg0 + 0xF0) += -((f32)(rand() % 10001) * 0.0001f) * dt;
+        }
+        SetScooterGrindBalance__6Playerf(*(void **)(arg0 + 0x110), *(f32 *)(arg0 + 0xF0));
+        UnkWaypoint1091C0 next;
+        RingPeek1BDAE0__FP15RingQueue1BDAE0Pv(*(void **)(arg0 + 0xB0), &next);
+        Vec3f to;
+        Sub1091C0(&to, &next.mPos00, Pos1091C0(arg0));
+        f32 dist = Dot1091C0(&to, &to);
+        if (Dot1091C0(&next.mNormal0C, &to) <= 0.0f)
+        {
+            UnkWaypoint1091C0 point;
+            RingPop1BDB20__FP15RingQueue1BDB20Pv(*(void **)(arg0 + 0xB0), &point);
+            if (dist <= 2.0f * *(f32 *)(*(char **)(arg0 + 0xD0) + 4))
+            {
+                if (RingPeek1BDAE0__FP15RingQueue1BDAE0Pv(*(void **)(arg0 + 0xB0), &point) == 0)
+                {
+                    ClearFlags1091C0(arg0, 0x400);
+                    ClearFlags1091C0(arg0, 0x200000);
+                    data_00281C64(arg0, dt);
+                    *(f32 *)(arg0 + 0xF0) = 0.0f;
+                    *(f32 *)(arg0 + 0xAC) = 0.0f;
+                }
+            }
+            else
+            {
+                UnkInput1091C0 jump;
+                jump.mButtons0C = 0x80;
+                jump.mData00 = data_00259BF8;
+                jump.mField04 = 0;
+                jump.mField08 = 0;
+                jump.mTime10 = 0.0f;
+                RingPush1BDB20__FP15RingQueue1BDB20Pv(*(void **)(arg0 + 0xF4), &jump);
+                if (RingPeek1BDAE0__FP15RingQueue1BDAE0Pv(*(void **)(arg0 + 0xB0), &point) == 0)
+                {
+                    ClearFlags1091C0(arg0, 0x400);
+                    ClearFlags1091C0(arg0, 0x200000);
+                    data_00281C48(arg0, dt);
+                    *(f32 *)(arg0 + 0xF0) = 0.0f;
+                    *(f32 *)(arg0 + 0xAC) = 0.0f;
+                }
+            }
+        }
+    }
+    else if (Action17E4D0__6Player(*(void **)(arg0 + 0x110)) == 0 && *(f32 *)(arg0 + 0xAC) > 0.2f &&
+             (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 5 || Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 8))
+    {
+        *(f32 *)(arg0 + 0xF0) = 0.0f;
+        *(f32 *)(arg0 + 0xAC) = 0.0f;
+        *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x400) | 0x104020;
+        func_0010A160(arg0, Action10BF08__7AI_Race(arg0));
+    }
+    else if (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 6)
+    {
+        *(f32 *)(arg0 + 0xF0) = 0.0f;
+        *(f32 *)(arg0 + 0xAC) = 0.0f;
+        func_0010AB00__FPc(arg0);
+        *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x400) | 0x4020;
+        RingReset1BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
+        *(int *)(arg0 + 0x20) |= 0x100000;
+        func_0010A160(arg0, Action10BF08__7AI_Race(arg0));
+    }
+    else
+    {
+        *(int *)(sub + 4) |= 0x100000;
+    }
+}
