@@ -344,11 +344,11 @@ struct UnkObj1325D0
 void func_001325D0(UnkObj1325D0 *arg0)
 {
     int ok = 0;
-    if (gGameCtx262250->mField18 == 1 &&
+    if (gGameCtx262250->mLevelKind18 == 1 &&
         arg0->mFieldB8 == 0 &&
         func_001560C0() != 0 &&
         arg0->mFieldBC != 0 &&
-        (gGameCtx262250->mArr510[func_00156088()] == 0 ||
+        (gGameCtx262250->mCharacterOpen510[func_00156088()] == 0 ||
          (gGameCtx262250->mLevel14 == 6 && gGameCtx262250->mField54C == 0)))
     {
         ok = 1;
@@ -490,14 +490,14 @@ void func_001311B0(char *arg0, int arg1)
 
 int func_00155BB8();
 int func_00155768();
-void func_00155690();
+void MarkBonusWon155690();
 void func_001532C8();
 extern "C" {
 int GetField98__12UnkObj12F188(void *);
 int Method12F1E0__12UnkObj12F1E0i(void *, int);
 void *GetPlayer12F248__12UnkObj12F248i(void *, int);
 void Action17F728__6Player(void *);
-int GetScooterField6C__6Player(void *);
+int GetScooterScore122E68__6Player(void *);
 int GetScooterField500__6Player(void *);
 void func_00185C78__FP12UnkObj185C78T0(int, int);
 f32 JoinWholeAndFraction1BDCE8__12UnkObj1BDCE8(void *);
@@ -518,7 +518,7 @@ void func_001326E0(void *arg0Void)
             {
                 void *v0 = GetPlayer12F248__12UnkObj12F248i(*(void **)(arg0 + 0x14), i);
                 Action17F728__6Player(v0);
-                s3 = (GetScooterField6C__6Player(v0) >= s3) ? GetScooterField6C__6Player(v0) : s3;
+                s3 = (GetScooterScore122E68__6Player(v0) >= s3) ? GetScooterScore122E68__6Player(v0) : s3;
                 if (s4 != 0)
                 {
                     func_00185C78__FP12UnkObj185C78T0(s4, GetScooterField500__6Player(v0));
@@ -529,20 +529,20 @@ void func_001326E0(void *arg0Void)
                 }
             }
         }
-        if ((gGameCtx262250->mField18 == 2 && func_00155768() != 0) || gGameCtx262250->mField18 == 0)
+        if ((gGameCtx262250->mLevelKind18 == 2 && func_00155768() != 0) || gGameCtx262250->mLevelKind18 == 0)
         {
             func_001534B0(s3, JoinWholeAndFraction1BDCE8__12UnkObj1BDCE8(arg0 + 0x20));
-            if (gGameCtx262250->mField18 == 2)
+            if (gGameCtx262250->mLevelKind18 == 2)
             {
                 char *p28 = *(char **)(arg0 + 0x28);
                 if (p28 != 0 && *(int *)(p28 + 4) < s3)
                 {
-                    func_00155690();
+                    MarkBonusWon155690();
                     *(int *)(arg0 + 0x118) = 1;
                 }
             }
         }
-        if (gGameCtx262250->mLevel14 == 7 && gGameCtx262250->mField18 == 0 &&
+        if (gGameCtx262250->mLevel14 == 7 && gGameCtx262250->mLevelKind18 == 0 &&
             (gGameCtx262250->mMode00 == 0 || gGameCtx262250->mMode00 == 3))
         {
             char *p28 = *(char **)(arg0 + 0x28);
@@ -606,7 +606,7 @@ void func_00130B70(char *arg0, int arg1)
 #endif
 
 extern "C" int GetField98__12UnkObj12F188(void *);
-extern "C" int GetScooterField6C__6Player(void *);
+extern "C" int GetScooterScore122E68__6Player(void *);
 extern "C" void *GetPlayer12F248__12UnkObj12F248i(void *, int);
 extern "C" void func_00122EC8__FP6Player(void *);
 extern "C" void RemovePlayer12F2D8__FP13UnkList12F2D8P6Player(void *, void *);
@@ -635,14 +635,14 @@ void func_001323D8(char *arg0)
     if (gGameCtx262250->mMode00 == 5)
     {
         void *p = GetPlayer12F248__12UnkObj12F248i(obj->m14, 0);
-        if (obj->m84 >= GetScooterField6C__6Player(p))
+        if (obj->m84 >= GetScooterScore122E68__6Player(p))
         {
             obj->mArr88[obj->m80] += 1;
             obj->m84 = 0;
         }
         else
         {
-            obj->m84 = GetScooterField6C__6Player(p);
+            obj->m84 = GetScooterScore122E68__6Player(p);
         }
         do
         {

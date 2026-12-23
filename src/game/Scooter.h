@@ -100,7 +100,9 @@ struct UnkScooterParams1C0
     f32 mTurnAngle17C;              // 0x17C "turnangle"
     char field_0x180[0x204];
     int mNumLandSounds384[0x18];    // 0x384: how many sounds func_001775C0 starts, by the byte 0x6F of Scooter+0x190
-    int mLandSounds3E4[0x48];       // 0x3E4: their ids, from the same index on
+    int mLandSounds3E4[0x18];       // 0x3E4: their ids, from the same index on
+    int mNumGrindSounds444[0x18];   // 0x444: how many sounds func_0017A910 starts, by the field 0xBE of the path
+    int mGrindSounds4A4[0x18];      // 0x4A4: their ids, from the same index on
     int mField504;                  // 0x504
     int mField508;                  // 0x508
     int mField50C;                  // 0x50C
@@ -135,7 +137,7 @@ public:
     void Method17E298();                     // 0x0017E298
     int GetField18();                        // 0x0017E438
     f32 GetField70();                        // 0x0017E440
-    int GetField6C();                        // 0x0017E448
+    int GetScore17E448();                        // 0x0017E448
     void func_0017E450();                    // 0x0017E450
     void func_0017E468();                    // 0x0017E468
     int func_0017E478();                     // 0x0017E478
@@ -144,9 +146,9 @@ public:
     int GetScooterState17E4B8();                     // 0x0017E4B8
     void ClearField9C();                     // 0x0017E4C8
     int func_0017E4D0();                     // 0x0017E4D0
-    void SetField544(f32 v);                 // 0x0017E4E0
-    void SetField558(f32 v);                 // 0x0017E4E8
-    void SetField5BC(f32 v);                 // 0x0017E4F0
+    void SetManualBalance17E4E0(f32 v);                 // 0x0017E4E0
+    void SetGrindBalance17E4E8(f32 v);                 // 0x0017E4E8
+    void SetLipBalance17E4F0(f32 v);                 // 0x0017E4F0
     void SetFieldCC(int v);                  // 0x0017E4F8
     void SetFieldC8(f32 v);                  // 0x0017E500
     f32 GetBoostedSpeed17E508();                     // 0x0017E508
@@ -221,7 +223,7 @@ public:
     u32 mFlags18;              // 0x018
     char field_0x01C[0x4C];
     void *mGround68;           // 0x068: non-null while touching the ground (IsGrounded)
-    int mField6C;              // 0x06C: score (combo score added here in func_00173950)
+    int mScore6C;              // 0x06C: score of the run (a combo adds here when it ends, func_00173950)
     f32 mHealth;               // 0x070 (capped at 100.0f in AddHealth)
     f32 mAdrenaline;           // 0x074
     Vec3f mPos78;              // 0x078: a position (Player::func_00123488 subtracts it)
@@ -270,7 +272,7 @@ public:
     struct UnkNode *mNodes2E4[0x18];   // 0x2E4
     struct SoundEffect *mField344[1]; // 0x344
     struct SoundEffect *mField348[1]; // 0x348
-    struct SoundEffect *mField34C[1]; // 0x34C
+    struct SoundEffect *mField34C[1]; // 0x34C: the sounds of the grind
     struct SoundEffect *mField350[1]; // 0x350
     struct SoundEffect *mField354[1]; // 0x354
     struct SoundEffect *mField358;    // 0x358
@@ -292,11 +294,11 @@ public:
     char field_0x51C[0x10];
     int mField52C;             // 0x52C
     char field_0x530[0x14];
-    f32 mField544;             // 0x544: vertical balance (manual; func_0017A0A0)
+    f32 mManualBalance544;             // 0x544: vertical balance (manual; func_0017A0A0)
     char field_0x548[0x10];
-    f32 mField558;             // 0x558: horizontal balance (grind; func_0017A910)
+    f32 mGrindBalance558;             // 0x558: horizontal balance (grind; func_0017A910)
     char field_0x55C[0x60];
-    f32 mField5BC;             // 0x5BC: vertical balance (lip; func_0017BC88)
+    f32 mLipBalance5BC;             // 0x5BC: vertical balance (lip; func_0017BC88)
     char field_0x5C0[0x68];
     int mBoostState;           // 0x628
     f32 mField62C;             // 0x62C

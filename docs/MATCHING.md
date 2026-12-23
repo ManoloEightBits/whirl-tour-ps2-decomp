@@ -983,5 +983,9 @@ False positives: a register read before it is written inside the callee, such as
 - **`-x` computed after a store that comes before it in the source:** the store goes in `do { } while (0)`, or the scheduler moves the `neg.s` up (`0x0017A0A0`).
 - **A comparison that loads the left value first and then computes a long right side:** put the left value in a local on the line before
   (`speed = s->mSpeed; if (speed > top * 0.9f)`, `0x00179320`). The same with a constant loaded before the field: `f32 min = 5.0f;`.
+- **A factor that is 1 or a field, and the value it divides loaded again after it:** an inline function with two `return` (`if (t > 0) return f; return 1.0f;`).
+  With a local that starts at 1 GCC keeps the value in its register (`BalanceFactor`, `0x0017BC88`; `0x0017A0A0` matches with both).
+- **`c.lt.s`, `bc1t` around a clamp to `-max`** (not `c.le.s`, `bc1f`): `r = -max; if (v < -max) ; else { ... }`; `>=` turns the compare around (`0x0017BC88`).
+- **A maximum whose left side is computed twice** (a speed limit with its factors): `a() > fabsf(v) ? a() : fabsf(v)`, as a macro does; a local for `fabsf(v)` moves the `abs.s` up (`0x0017A910`).
 - **The first load of a loop (`lw $v0, 0($s0)`) after the saved addresses, not before:** a separate iterator, `for (int *it = list; *it != 0; it++)`, when
   `list` was set in both branches of an `if` (`0x001785D0`).

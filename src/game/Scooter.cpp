@@ -171,9 +171,9 @@ f32 Scooter::GetField70()
     return mHealth;
 }
 
-int Scooter::GetField6C()
+int Scooter::GetScore17E448()
 {
-    return mField6C;
+    return mScore6C;
 }
 
 void Scooter::func_0017E450()
@@ -216,19 +216,19 @@ int Scooter::func_0017E4D0()
     return mField52C != 0;
 }
 
-void Scooter::SetField544(f32 v)
+void Scooter::SetManualBalance17E4E0(f32 v)
 {
-    mField544 = v;
+    mManualBalance544 = v;
 }
 
-void Scooter::SetField558(f32 v)
+void Scooter::SetGrindBalance17E4E8(f32 v)
 {
-    mField558 = v;
+    mGrindBalance558 = v;
 }
 
-void Scooter::SetField5BC(f32 v)
+void Scooter::SetLipBalance17E4F0(f32 v)
 {
-    mField5BC = v;
+    mLipBalance5BC = v;
 }
 
 void Scooter::SetFieldCC(int v)
@@ -325,14 +325,14 @@ void Scooter::ClearFields50C_508()
 
 f32 Scooter::ScaleRampLaunch(f32 v)
 {
-    if (gGameCtx262250->mField18 == 1)
+    if (gGameCtx262250->mLevelKind18 == 1)
         v = (v - 1.0f) * mParams1C0->mRampLaunch15C + 1.0f;
     return v;
 }
 
 f32 Scooter::ScaleWedgeLaunch(f32 v)
 {
-    if (gGameCtx262250->mField18 == 1)
+    if (gGameCtx262250->mLevelKind18 == 1)
         v = (v - 1.0f) * mParams1C0->mWedgeLaunch160 + 1.0f;
     return v;
 }
@@ -422,9 +422,9 @@ void Scooter::ApplySpecialAction(int mode)
     if (mBoostState != 0)
     {
         if (mode)
-            mField6C += GetAttackKill125808();
+            mScore6C += GetAttackKill125808();
         else
-            mField6C += GetAttackScore1257E0();
+            mScore6C += GetAttackScore1257E0();
         return;
     }
     AddComboHit186080(mCombo500, mode);
@@ -844,7 +844,7 @@ void func_00173950(Scooter *arg0, int arg1)
             asm("");
             arg0->mAdrenaline += diff;
             int cur = GetComboScore1860F0(arg0->mCombo500);
-            arg0->mField6C += cur;
+            arg0->mScore6C += cur;
             arg0->mField508 = 1;
             if (arg0->mField368 != 0 && GetComboScore1860F0(arg0->mCombo500) >= ((UnkScooterSub368_173950 *)arg0->mField368)->mField30)
             {
@@ -869,15 +869,15 @@ void func_00173950(Scooter *arg0, int arg1)
     int *v1 = (int *)((char *)arg0 + 0x544);
     int *v2 = (int *)((char *)arg0 + 0x558);
     int *v3 = (int *)((char *)arg0 + 0x5BC);
-    arg0->mField544 = 0;
+    arg0->mManualBalance544 = 0;
     v1[2] = 0;
     asm("");
     v1[1] = 0;
-    arg0->mField558 = 0;
+    arg0->mGrindBalance558 = 0;
     v2[2] = 0;
     asm("");
     v2[1] = 0;
-    arg0->mField5BC = 0;
+    arg0->mLipBalance5BC = 0;
     v3[2] = 0;
     asm("");
     v3[1] = 0;
@@ -1282,7 +1282,7 @@ int GetHealthBonus1257B8(); // 0x001257B8
 // 0x0017F728: the health a combo gives is a percentage of what is left
 void AddComboHealth17F728(Scooter *arg0)
 {
-    arg0->mField6C += FloatToInt(GetHealthBonus1257B8() * arg0->mHealth * 0.01f);
+    arg0->mScore6C += FloatToInt(GetHealthBonus1257B8() * arg0->mHealth * 0.01f);
 }
 
 struct UnkObj1855F0;
@@ -2743,7 +2743,7 @@ int func_00178D10(void *arg0, Scooter *arg1)
                 boost = arg1->mParams1C0->mLaunchSpeed3E0;
                 break;
             }
-            if (gGameCtx262250->mField18 == 1)
+            if (gGameCtx262250->mLevelKind18 == 1)
                 boost = (boost - 1.0f) * arg1->mParams1C0->mWedgeLaunch160 + 1.0f;
             boost *= JumpBoost(arg1);
             Vec3f *vel = (Vec3f *)((char *)arg1 + 0x84);
@@ -2894,10 +2894,9 @@ static inline int FindFastTrick(Scooter *s)
 
 static inline f32 BalanceFactor(Scooter *s)
 {
-    f32 f = 1.0f;
     if (*(f32 *)((char *)s + 0x648) > 0.0f)
-        f = *(f32 *)((char *)s + 0x658);
-    return f;
+        return *(f32 *)((char *)s + 0x658);
+    return 1.0f;
 }
 
 // 0x0017A0A0: the manual: the stick moves the balance ("acc", "accmax", "speedmax", "difficulty"); 1 or -1 is a fall, and a sequence switches it for the other manual
@@ -3429,3 +3428,639 @@ void func_00179320(void *arg0, Scooter *arg1)
 #undef MOVE184
 #undef SPEED90
 #undef TOP
+
+extern "C" void *GetField50__11AnimClip1B7(int);
+extern "C" f32 GetStartTime40__11AnimClip1B7(int);
+extern "C" int func_001AFAE0__FPcPUsiPf(void *, u16 *, int, f32 *);
+extern "C" void Action1B88F0__9AnimModel(void *);
+extern "C" void Action1B8908__9AnimModel(void *);
+extern "C" void func_00180060__FiPc();
+
+// The side of the edge the scooter is on: negative or positive picks one of the two animation lists of the trick.
+static inline f32 LipSide(Scooter *s)
+{
+    f32 side;
+    if (((UnkPath12E408 *)*(void **)((char *)s + 0x1E4))->mKind0BC == 1)
+    {
+        side = *(f32 *)((char *)s + 0x538);
+        if (*(f32 *)((char *)s + 0x534) < 0.0f)
+            side = -side;
+    }
+    else
+    {
+        side = 1.0f;
+        if (*(f32 *)((char *)s + 0x534) >= 0.0f)
+            side = -1.0f;
+    }
+    return side;
+}
+
+static inline int *LipAnims(Scooter *s)
+{
+    if (LipSide(s) < 0.0f)
+        return (int *)func_00125AE8(s->mField210);
+    return (int *)func_00125B18(s->mField210);
+}
+
+#define LIPLIST (*(int **)((char *)arg1 + 0x5D8))
+#define LIPSTATE (*(u32 *)((char *)arg1 + 0x5CC))
+#define FIELD(T, off) (*(T *)((char *)arg1 + (off)))
+
+// 0x0017BC88: the lip: the scooter stands on an edge and the stick keeps its balance (0x5BC) until a trick, a fall or a jump
+void func_0017BC88(void *arg0, Scooter *arg1)
+{
+    Vec4f p;
+    do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
+    do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
+    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    if (*(int *)((char *)arg0 + 0x10) == 0)
+    {
+        do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_00180060__FiPc; } while (0);
+        FIELD(void *, 0x1E4) = (void *)arg1->mField52C;
+        FIELD(f32, 0x1E8) = FIELD(f32, 0x530);
+        FIELD(u16, 0x1EC) = 0;
+        LIPLIST = LipAnims(arg1);
+        func_0011A590(arg1->mField1A0);
+        int *list = LIPLIST;
+        while (*list != 0)
+            QueueAnimById11A3E0(arg1->mField1A0, *list++);
+        FIELD(f32, 0x5D0) = 0.0f;
+        FIELD(f32, 0x5D4) = 0.0f;
+        int id = LIPLIST[0];
+        if (id != 0)
+        {
+            int clip = GetEntry7C_8__9AnimModeli(arg1->mField1A0, id);
+            void *keys = GetField50__11AnimClip1B7(clip);
+            if (keys != 0)
+            {
+                f32 time = 0.0f;
+                u16 key = 0;
+                if (func_001AFAE0__FPcPUsiPf(keys, &key, 0x8000000, &time) != 0)
+                    FIELD(f32, 0x5D0) = (time - GetStartTime40__11AnimClip1B7(clip)) * 0.00020833334f;
+            }
+        }
+        LIPSTATE = 0;
+        do { *(int *)&arg1->mFlags18 |= 0x800; } while (0);
+        AddTrickScore(arg1, arg1->mField210);
+        FIELD(f32, 0x5DC) = 0.0f;
+        FIELD(int, 0x568) = FIELD(int, 0x1AC) & 0x50000000;
+        UnkBalance544 *start = (UnkBalance544 *)((char *)arg1 + 0x5BC);
+        start->mSpeed04 = 0.0f;
+        f32 acc = arg1->mParams1C0->mStartAcc13C;
+        if ((rand() % 101 - 50) * 0.02f < 0.0f)
+            acc = -acc;
+        start->mAcc08 = acc;
+    }
+    StopTrail(arg1);
+    FIELD(f32, 0x5D4) += FIELD(f32, 0xC);
+    FIELD(f32, 0x5DC) += FIELD(f32, 0xC);
+    if (LIPSTATE < 2)
+    {
+        Vec3f vel;
+        Vec3f tangent;
+        Vec3f up;
+        Vec3f diff;
+        Vec3f axis;
+        func_0012E280__FP12UnkObj12E280iPUsi(FIELD(void *, 0x1E4), (char *)arg1 + 0x1E8, (u16 *)((char *)arg1 + 0x1EC), (Vec3f *)&p);
+        func_0012E2D8__FP12UnkObj12E280ii(FIELD(void *, 0x1E4), (u16 *)((char *)arg1 + 0x1EC), &tangent, FIELD(f32, 0x1E8));
+        SetVec(&up, tangent.z, tangent.y, -tangent.x);
+        Vec3Normalize1B50D8(&up);
+        SetVecNeg(&diff, &up);
+        SetVecSub(&diff, &diff, (Vec3f *)((char *)arg1 + 0xD4));
+        AddVecTimes((Vec3f *)((char *)arg1 + 0xD4), &diff, *(f32 *)((char *)arg1->mState208 + 8) * 10.0f);
+        Vec3Normalize1B50D8((Vec3f *)((char *)arg1 + 0xD4));
+        SetVec(&axis, 0.0f, 1.0f, 0.0f);
+        f32 ang = func_00174448(arg1, &axis);
+        if (fabsf(ang - arg1->mField98) > 3.1415927f)
+        {
+            if (arg1->mField98 > 0.0f)
+                ang += 6.2831855f;
+            else
+                ang -= 6.2831855f;
+        }
+        arg1->mField98 += (ang - arg1->mField98) * *(f32 *)((char *)arg1->mState208 + 8) * 10.0f;
+        SetVecSubScaled((Vec3f *)&p, (Vec3f *)&p, &up, 0.45000002f);
+        p.y -= 0.1f;
+        f32 T = FIELD(f32, 0x5D0);
+        f32 t = FIELD(f32, 0x5D4);
+        f32 g = 9.8f;
+        f32 v = T * g;
+        if (t < T)
+            p.y = p.y + v * t - t * (t * g);
+        SetVecSub(&vel, (Vec3f *)&p, &arg1->mPos78);
+        vel.y *= 10.0f;
+        SetCoreVelocity(arg1->mField1CC, &vel);
+        SetVec((Vec3f *)((char *)arg1->mField1CC + 0x14), 0.0f, 0.0f, 0.0f);
+    }
+    if (LIPSTATE == 0)
+    {
+        if (Action1B89A0__9AnimModel(arg1->mField1A0) == (LIPLIST[1] & 0xFFF))
+            LIPSTATE = 1;
+    }
+    else if (LIPSTATE == 1)
+    {
+        int pad = FIELD(int, 0x1AC);
+        int held = FIELD(int, 0x568) & pad;
+        pad &= ~held;
+        f32 fall = 1.0f;
+        f32 stick = FIELD(f32, 0x1B8);
+        f32 dt = *(f32 *)((char *)arg0 + 8);
+        FIELD(int, 0x568) = held;
+        if (pad & 0x40000000)
+            ((UnkBalance544 *)((char *)arg1 + 0x5BC))->Push(arg1->mParams1C0->mAcc128 * dt);
+        else if (pad & 0x10000000)
+            ((UnkBalance544 *)((char *)arg1 + 0x5BC))->Push(-arg1->mParams1C0->mAcc128 * dt);
+        else
+            ((UnkBalance544 *)((char *)arg1 + 0x5BC))->Push(arg1->mParams1C0->mAcc128 * dt * stick);
+        UnkBalance544 *bal = (UnkBalance544 *)((char *)arg1 + 0x5BC);
+        f32 t = dt + arg1->mParams1C0->mDifficulty134 * FIELD(f32, 0x5C8) * dt;
+        bal->mSpeed04 += t * bal->mAcc08;
+        f32 pos;
+        do { pos = bal->mPos00 += t * bal->mSpeed04; } while (0);
+        f32 *to = (f32 *)((char *)arg1 + 0x5BC);
+        f32 r;
+        r = -fall;
+        if (pos < -fall)
+            ;
+        else
+        {
+            r = 1.0f;
+            if (pos <= fall)
+                r = pos;
+        }
+        *to = r;
+        do
+        {
+            f32 v;
+            do { v = bal->mSpeed04; } while (0);
+            f32 max = arg1->mParams1C0->mSpeedMax130;
+            f32 r;
+            if (v < -max)
+                r = -max;
+            else if (v > max)
+                r = max;
+            else
+                r = v;
+            bal->mSpeed04 = r;
+        } while (0);
+        do
+        {
+            f32 v;
+            do { v = bal->mAcc08; } while (0);
+            f32 max = arg1->mParams1C0->mAccMax12C;
+            f32 r;
+            if (v < -max)
+                r = -max;
+            else if (v > max)
+                r = max;
+            else
+                r = v;
+            bal->mAcc08 = r;
+        } while (0);
+        FIELD(f32, 0x5C8) += dt;
+        FIELD(f32, 0x5C8) = FIELD(f32, 0x5C8) / BalanceFactor(arg1);
+        Action1B89E0__9AnimModeli(arg1->mField1A0, 1);
+        SetAnimTimeFraction11A338__9AnimModelf(arg1->mField1A0, (Sin1B1910(FIELD(f32, 0x5BC) * 1.5707964f) + 1.0f) * 0.475f);
+        int prev[5] = {0, 3, 0x20000000, 0x20000000, 0x100000};
+        int next[5] = {0, 3, (int)0x80000000, (int)0x80000000, 0x100000};
+        int found = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x4AC), 0);
+        int trick = -1;
+        if (found >= 0 || FIELD(f32, 0x5BC) <= -1.0f)
+        {
+            Action1B89E0__9AnimModeli(arg1->mField1A0, 0);
+            Action1B88F0__9AnimModel(arg1->mField1A0);
+            Action1B8908__9AnimModel(arg1->mField1A0);
+            LIPSTATE = 2;
+        }
+        else if (FIELD(f32, 0x5BC) >= 1.0f)
+        {
+            Action1B89E0__9AnimModeli(arg1->mField1A0, 0);
+            Action1B88F0__9AnimModel(arg1->mField1A0);
+            Action1B8908__9AnimModel(arg1->mField1A0);
+            LIPSTATE = 3;
+        }
+        else if (FIELD(f32, 0x5DC) > arg1->mParams1C0->mSwitchDelay138)
+        {
+            if (func_001850D0(arg1->mField20C, (UnkTrickSeq *)prev) != 0)
+                trick = GetTrickPrev125A88(arg1->mField210);
+            else if (func_001850D0(arg1->mField20C, (UnkTrickSeq *)next) != 0)
+                trick = GetTrickNext125AB8(arg1->mField210);
+            if (trick >= 0)
+            {
+                func_00185918(arg1->mCombo500);
+                FIELD(f32, 0x5DC) = 0.0f;
+                arg1->mField210 = trick;
+                AddTrickScore(arg1, trick);
+                LIPLIST = LipAnims(arg1);
+                func_0011A590(arg1->mField1A0);
+                Action1B88F0__9AnimModel(arg1->mField1A0);
+                Action1B8908__9AnimModel(arg1->mField1A0);
+                QueueAnimById11A3E0(arg1->mField1A0, LIPLIST[1]);
+                QueueAnimById11A3E0(arg1->mField1A0, LIPLIST[2]);
+            }
+        }
+    }
+    else if (LIPSTATE == 2)
+    {
+        Action1B88F0__9AnimModel(arg1->mField1A0);
+        Action1B8908__9AnimModel(arg1->mField1A0);
+        int found = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x374), 0);
+        if (found != -1 && func_00125968(found) != 2)
+            FIELD(int, 0x218) = found;
+        if (func_0011A470(arg1->mField1A0) != 0)
+        {
+            do { *(int *)((char *)arg0 + 4) &= ~0x80000; } while (0);
+            if (((UnkPath12E408 *)FIELD(void *, 0x1E4))->mKind0BC == 1)
+                do { *(int *)((char *)arg0 + 4) |= 0x8000000; } while (0);
+            else if (FIELD(int, 0x218) >= 0)
+                func_001733A0(arg1, FIELD(int, 0x218));
+        }
+    }
+    else if (LIPSTATE == 3)
+    {
+        Action1B88F0__9AnimModel(arg1->mField1A0);
+        Action1B8908__9AnimModel(arg1->mField1A0);
+        func_0011A590(arg1->mField1A0);
+        do { *(int *)((char *)arg0 + 4) &= ~0x80000; } while (0);
+        do { *(int *)((char *)arg0 + 4) |= 0x2000000; } while (0);
+        do { *(int *)((char *)arg0 + 0x24) = 4; } while (0);
+    }
+}
+
+extern "C" void func_0012E368__FP12UnkObj12E280ii(void *, u16 *, Vec3f *, f32);
+void func_0017FF90(char *, char *); // 0x0017FF90
+
+// The side of the rail the scooter faces (as LipSide, for the paths of kind 0 and 1).
+static inline f32 GrindSide(Scooter *s)
+{
+    f32 side;
+    if (((UnkPath12E408 *)*(void **)((char *)s + 0x1E4))->mKind0BC < 2)
+    {
+        f32 v = *(f32 *)((char *)s + 0x538);
+        if (*(f32 *)((char *)s + 0x534) < 0.0f)
+            v = -v;
+        side = v;
+    }
+    else
+    {
+        side = 1.0f;
+        if (*(f32 *)((char *)s + 0x534) >= 0.0f)
+            side = -1.0f;
+    }
+    return side;
+}
+
+static inline int *GrindAnims(Scooter *s)
+{
+    if (GrindSide(s) < 0.0f)
+        return (int *)func_00125AE8(s->mField210);
+    return (int *)func_00125B18(s->mField210);
+}
+
+static inline f32 MinSpeed(Scooter *s)
+{
+    return s->mFieldC8 * SpeedFactor(s) * s->mParams1C0->mSpeedMin118;
+}
+
+static inline f32 HeadingOfNeg(const Vec3f *v)
+{
+    return FastAtan2_1B1048(-v->x, -v->z);
+}
+
+static inline void SetVecAdd(Vec3f *d, const Vec3f *a, const Vec3f *b)
+{
+    SetVec(d, a->x + b->x, a->y + b->y, a->z + b->z);
+}
+
+static inline void SetVecSubLow(Vec3f *d, const Vec3f *a, const Vec3f *b, f32 down)
+{
+    SetVec(d, a->x - b->x, a->y - b->y - down, a->z - b->z);
+}
+
+#define GRINDLIST (*(int **)((char *)arg1 + 0x5AC))
+#define PATH1E4 (*(UnkPath12E408 **)((char *)arg1 + 0x1E4))
+#define FLAGS04 (*(int *)((char *)arg0 + 4))
+#define DT208 (*(f32 *)((char *)arg1->mState208 + 8))
+
+#ifdef NON_MATCHING
+// 0x0017A910: the grind: the scooter moves along a rail (0x1E4) and the stick keeps its balance (0x558) until a trick, the end or a fall
+// NON_MATCHING: 1,245 of 1,245 instructions, 72 words differ (75 lines of the aligned diff); everything before 0x0017B388 is identical. What is left:
+// - where the rail ends (0x0017B6B8..0x0017B7E0) the game keeps 0.0f in $f7, set before `on = 0`, and stores it with swc1; ours stores $zero. The
+//   registers of the subtraction before it, and of the loads of 0x94($sp) and 0x98($sp) and the two copies of 0x14 bytes after it, follow from that.
+// - 0x0017B388: a bc1f that skips 3 instructions and not 4 (`0x534 < 0` tested twice in a row).
+// Tried: `me` (the game reads the position through one pointer in both sums; it helped), a zero in a local, set once or twice, `do { } while (0)`, `for`
+// and `switch` around each statement and groups of them, every order of the statements, other inline forms of the sums.
+void func_0017A910(void *arg0, Scooter *arg1)
+{
+    Vec3f tangent;
+    Vec3f side;
+    Vec3f onRail;
+    {
+        Vec4f p;
+        Vec3f *pp;
+        do { pp = (Vec3f *)&p; CopyVec(pp, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
+        do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
+        func_00184858((char *)arg1 + 0xE0, pp, &arg1->mPos78);
+    }
+    func_001BC438(arg1->mField1A8, 0.1f, 0.4f);
+    if (*(int *)((char *)arg0 + 0x10) == 0)
+    {
+        do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0017FF90; } while (0);
+        FIELD(void *, 0x1E4) = (void *)arg1->mField52C;
+        FIELD(f32, 0x1E8) = FIELD(f32, 0x530);
+        FIELD(u16, 0x1EC) = 0;
+        GRINDLIST = GrindAnims(arg1);
+        QueueAnimById11A3E0(arg1->mField1A0, GRINDLIST[0]);
+        QueueAnimById11A3E0(arg1->mField1A0, GRINDLIST[1]);
+        FIELD(int, 0x57C) = 0;
+        FIELD(f32, 0x5A4) = 0.0f;
+        f32 speed = FIELD(f32, 0x90);
+        FIELD(f32, 0x564) = FIELD(f32, 0x534) * speed;
+        *(int *)(FIELD(char *, 0x1F0) + 0x1C) = 1;
+        AddTrickScore(arg1, arg1->mField210);
+        FIELD(f32, 0x578) = 0.0f;
+        FIELD(int, 0x568) = FIELD(int, 0x1AC) & 0xA0000000;
+        UnkBalance544 *start = (UnkBalance544 *)((char *)arg1 + 0x558);
+        start->mSpeed04 = 0.0f;
+        f32 acc = arg1->mParams1C0->mStartAcc124;
+        if ((rand() % 101 - 50) * 0.02f < 0.0f)
+            acc = -acc;
+        start->mAcc08 = acc;
+        FIELD(int, 0x360) = -1;
+    }
+    FIELD(int, 0x5F8) = 1;
+    StopTrail(arg1);
+    if (*(u16 *)((char *)PATH1E4 + 0xBE) != FIELD(int, 0x360))
+    {
+        FIELD(int, 0x360) = *(u16 *)((char *)PATH1E4 + 0xBE);
+        for (int i = 0; i < 1; i++)
+            arg1->mField34C[i]->Release141A18();
+        for (int i = 0; i < arg1->mParams1C0->mNumGrindSounds444[FIELD(int, 0x360)]; i++)
+        {
+            arg1->mField34C[i]->SetSoundId(arg1->mParams1C0->mGrindSounds4A4[i + FIELD(int, 0x360)]);
+            arg1->mField34C[i]->Start1419A0(0);
+        }
+    }
+    if (FIELD(int, 0x57C) != 0)
+    {
+        Vec3f d;
+        Vec3f v;
+        Vec3f w;
+        SetVecSub(&d, (Vec3f *)((char *)arg1 + 0x580), (Vec3f *)((char *)arg1 + 0xD4));
+        AddVecTimes((Vec3f *)((char *)arg1 + 0xD4), &d, DT208 * 10.0f);
+        Vec3Normalize1B50D8((Vec3f *)((char *)arg1 + 0xD4));
+        SetVecSubTimes(&v, (Vec3f *)((char *)arg1 + 0x58C), &arg1->mPos78, 10.0f);
+        Vec3NormalizeScaled1B5158(&w, (Vec3f *)((char *)arg1 + 0x580), DotVec(&v, (Vec3f *)((char *)arg1 + 0x580)));
+        w.y = v.y;
+        AddVec(&w, (Vec3f *)((char *)arg1 + 0x598));
+        SetCoreVelocity(arg1->mField1CC, &w);
+        f32 ang = HeadingOfNeg((Vec3f *)((char *)arg1 + 0x580));
+        ang += FIELD(f32, 0x534) >= 0.0f ? -2.3561945f : 2.3561945f;
+        arg1->mField98 += (fmodf(ang, 6.2831855f) - arg1->mField98) * DT208 * 50.0f;
+        if (func_0011A470(arg1->mField1A0) != 0)
+        {
+            do { FLAGS04 &= ~0x200000; } while (0);
+            do { FLAGS04 |= 0x8000000; } while (0);
+            FIELD(int, 0x1E4) = 0;
+        }
+    }
+    else
+    {
+        f32 face = GrindSide(arg1);
+        int pad = FIELD(int, 0x1AC);
+        int held = FIELD(int, 0x568) & pad;
+        pad &= ~held;
+        f32 fall = 1.0f;
+        f32 stick = FIELD(f32, 0x1B8);
+        f32 dt = *(f32 *)((char *)arg0 + 8);
+        FIELD(int, 0x568) = held;
+        if (pad & 0x20000000)
+            ((UnkBalance544 *)((char *)arg1 + 0x558))->Push(arg1->mParams1C0->mAcc108 * dt);
+        else if (pad & 0x80000000)
+            ((UnkBalance544 *)((char *)arg1 + 0x558))->Push(-arg1->mParams1C0->mAcc108 * dt);
+        else
+            ((UnkBalance544 *)((char *)arg1 + 0x558))->Push(arg1->mParams1C0->mAcc108 * dt * stick);
+        UnkBalance544 *bal = (UnkBalance544 *)((char *)arg1 + 0x558);
+        f32 t = dt + arg1->mParams1C0->mDifficulty114 * FIELD(f32, 0x570) * dt;
+        bal->mSpeed04 += t * bal->mAcc08;
+        f32 pos;
+        do { pos = bal->mPos00 += t * bal->mSpeed04; } while (0);
+        f32 *to = (f32 *)((char *)arg1 + 0x558);
+        f32 r;
+        r = -fall;
+        if (pos < -fall)
+            ;
+        else
+        {
+            r = 1.0f;
+            if (pos <= fall)
+                r = pos;
+        }
+        *to = r;
+        do
+        {
+            f32 v;
+            do { v = bal->mSpeed04; } while (0);
+            f32 max = arg1->mParams1C0->mSpeedMax110;
+            f32 r;
+            if (v < -max)
+                r = -max;
+            else if (v > max)
+                r = max;
+            else
+                r = v;
+            bal->mSpeed04 = r;
+        } while (0);
+        do
+        {
+            f32 v;
+            do { v = bal->mAcc08; } while (0);
+            f32 max = arg1->mParams1C0->mAccMax10C;
+            f32 r;
+            if (v < -max)
+                r = -max;
+            else if (v > max)
+                r = max;
+            else
+                r = v;
+            bal->mAcc08 = r;
+        } while (0);
+        FIELD(f32, 0x570) += dt;
+        FIELD(f32, 0x570) /= BalanceFactor(arg1);
+        if (Action1B89A0__9AnimModel(arg1->mField1A0) == (GRINDLIST[1] & 0xFFF))
+        {
+            Action1B89E0__9AnimModeli(arg1->mField1A0, 1);
+            f32 frac = Sin1B1910(FIELD(f32, 0x558) * 1.5707964f) * 0.45f + 0.5f;
+            if (face < 0.0f ? GetTrickReverseBs125B58(FIELD(int, 0x214)) != 0 : GetTrickReverseFs125B88(FIELD(int, 0x214)) != 0)
+                frac = 1.0f - frac;
+            SetAnimTimeFraction11A338__9AnimModelf(arg1->mField1A0, frac);
+        }
+        else
+            Action1B89E0__9AnimModeli(arg1->mField1A0, 0);
+        FIELD(f32, 0x578) += FIELD(f32, 0xC);
+        FIELD(f32, 0x564) = (FIELD(f32, 0x564) - arg1->mParams1C0->mDeceleration104 * DT208) >? 0.0f;
+        f32 dir = -1.0f;
+        if (FIELD(f32, 0x534) >= 0.0f)
+            dir = 1.0f;
+        FIELD(f32, 0x564) = dir * (MinSpeed(arg1) > fabsf(FIELD(f32, 0x564)) ? MinSpeed(arg1) : fabsf(FIELD(f32, 0x564)));
+        FIELD(f32, 0x1E8) += FIELD(f32, 0x564) * *(f32 *)((char *)arg0 + 8);
+        func_0012E280__FP12UnkObj12E280iPUsi(PATH1E4, (char *)arg1 + 0x1E8, (u16 *)((char *)arg1 + 0x1EC), &onRail);
+        SetVecFrom((Vec3f *)arg1, &onRail);
+        func_0012E2D8__FP12UnkObj12E280ii(PATH1E4, (u16 *)((char *)arg1 + 0x1EC), &tangent, FIELD(f32, 0x1E8));
+        SetVec(&side, tangent.z, tangent.y, -tangent.x);
+        Vec3Normalize1B50D8(&side);
+        {
+            Vec3f up;
+            Vec3f d;
+            func_0012E368__FP12UnkObj12E280ii(PATH1E4, (u16 *)((char *)arg1 + 0x1EC), &up, FIELD(f32, 0x1E8));
+            SetVecSub(&d, &up, (Vec3f *)((char *)arg1 + 0xD4));
+            AddVecTimes((Vec3f *)((char *)arg1 + 0xD4), &d, *(f32 *)((char *)arg0 + 8) * 10.0f);
+            Vec3Normalize1B50D8((Vec3f *)((char *)arg1 + 0xD4));
+        }
+        onRail.y += 0.5f;
+        f32 ang = FastAtan2_1B1048(FIELD(f32, 0x534) < 0.0f ? -tangent.x : tangent.x, FIELD(f32, 0x534) < 0.0f ? -tangent.z : tangent.z);
+        f32 turn = ang - fmodf(arg1->mField98, 6.2831855f);
+        if (turn > 3.1415927f)
+            turn -= 6.2831855f;
+        if (turn < -3.1415927f)
+            turn += 6.2831855f;
+        f32 rate = DT208 * 5.0f;
+        arg1->mField98 += turn * rate;
+        f32 lean;
+        if (face < 0.0f)
+            lean = GetTrickAngleBs125A28(FIELD(int, 0x214));
+        else
+            lean = GetTrickAngleFs125A58(FIELD(int, 0x214));
+        int on = 1;
+        f32 rate2 = DT208 * 5.0f;
+        FIELD(f32, 0x5A4) += (lean - FIELD(f32, 0x5A4)) * rate2;
+        arg1->mField9C = 0.0f;
+        if (fabsf(FIELD(f32, 0x558)) >= 1.0f)
+        {
+            if ((FIELD(f32, 0x534) < 0.0f ? -FIELD(f32, 0x558) > 0.0f : FIELD(f32, 0x558) > 0.0f) && (PATH1E4->mKind0BC == 2 || PATH1E4->mKind0BC == 6))
+            {
+                FIELD(int, 0x57C) = 1;
+                QueueAnimById11A3E0(arg1->mField1A0, GRINDLIST[2]);
+                CopyVec((Vec3f *)((char *)arg1 + 0x580), &side);
+                NegateVec((Vec3f *)((char *)arg1 + 0x580));
+                Vec3Normalize1B50D8((Vec3f *)((char *)arg1 + 0x580));
+                SetVecSubLow((Vec3f *)((char *)arg1 + 0x58C), &arg1->mPos78, &side, 0.4f);
+                CopyVec((Vec3f *)((char *)arg1 + 0x598), (Vec3f *)((char *)arg1 + 0x84));
+            }
+            else
+            {
+                do { FLAGS04 &= ~0x200000; } while (0);
+                do { FLAGS04 |= 0x2000000; } while (0);
+                *(int *)((char *)arg0 + 0x24) = 5;
+            }
+        }
+        else
+        {
+            int end = func_0012E3B0__FP12UnkObj12E3B0f(PATH1E4, FIELD(f32, 0x1E8));
+            if (end != 0)
+            {
+                UnkPath12E408 *prev = GetFieldD8IfFlag1_12E428__12UnkObj12E408(PATH1E4);
+                UnkPath12E408 *next = GetFieldDCIfFlag2_12E408__12UnkObj12E408(PATH1E4);
+                if (end == -1 && prev != 0 && prev->mKind0BC != 5 && prev->mKind0BC != 7)
+                {
+                    FIELD(f32, 0x1E8) = PathEnd(prev) - PathStart(PATH1E4) + FIELD(f32, 0x1E8);
+                    PATH1E4 = prev;
+                    FIELD(u16, 0x1EC) = 0;
+                }
+                else if (end == 1 && next != 0 && next->mKind0BC != 5 && next->mKind0BC != 7)
+                {
+                    FIELD(f32, 0x1E8) = PathStart(next) - PathEnd(PATH1E4) + FIELD(f32, 0x1E8);
+                    PATH1E4 = next;
+                    FIELD(u16, 0x1EC) = 0;
+                }
+                else
+                {
+                    Vec3f d;
+                    char hit[0x10];
+                    Vec3f down;
+                    Vec3f at;
+                    f32 dist;
+                    Vec3f *me = &arg1->mPos78;
+                    SetVecSub(&d, &onRail, me);
+                    do { on = 0; } while (0);
+                    do { FLAGS04 &= ~0x200000; } while (0);
+                    SetVecAdd(&at, me, (Vec3f *)((char *)arg1 + 0x84));
+                    SetVec(&down, 0.0f, -1.0f, 0.0f);
+                    func_001734C0(arg1, &at, &down, &dist, hit);
+                    if (dist > 0.5f)
+                    {
+                        do { FLAGS04 |= 0x10000000; } while (0);
+                        int *list = (int *)func_00125AE8(2);
+                        while (*list != 0)
+                            QueueAnimById11A3E0(arg1->mField1A0, *list++);
+                    }
+                    else
+                        QueueAnimById11A3E0(arg1->mField1A0, GRINDLIST[2]);
+                }
+            }
+            else
+            {
+                int prev[5] = {0, 3, 0x40000000, 0x40000000, 0x100000};
+                int next[5] = {0, 3, 0x10000000, 0x10000000, 0x100000};
+                int trick = -1;
+                int found = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x4AC), 0);
+                func_001733A0(arg1, found);
+                if (found >= 0)
+                {
+                    Vec3f v;
+                    arg1->mField210 = found;
+                    do { FLAGS04 &= ~0x200000; } while (0);
+                    CopyVec(&v, &side);
+                    Vec3Normalize1B50D8(&v);
+                    f32 vel = arg1->mParams1C0->mSideVel11C;
+                    if (FIELD(f32, 0x534) < 0.0f)
+                        vel = -vel;
+                    SetVecTimes(&v, &v, vel);
+                    if (FIELD(int, 0x1AC) & 0x80000000)
+                        SetVecFrom((Vec3f *)((char *)arg1 + 0x5B0), &v);
+                    else if (FIELD(int, 0x1AC) & 0x20000000)
+                        SetVecNeg((Vec3f *)((char *)arg1 + 0x5B0), &v);
+                }
+                else if (FIELD(f32, 0x578) > arg1->mParams1C0->mSwitchDelay120)
+                {
+                    if (func_001850D0(arg1->mField20C, (UnkTrickSeq *)prev) != 0)
+                        trick = GetTrickPrev125A88(arg1->mField210);
+                    else if (func_001850D0(arg1->mField20C, (UnkTrickSeq *)next) != 0)
+                        trick = GetTrickNext125AB8(arg1->mField210);
+                    if (trick >= 0)
+                    {
+                        func_00185918(arg1->mCombo500);
+                        FIELD(f32, 0x578) = 0.0f;
+                        arg1->mField210 = trick;
+                        AddTrickScore(arg1, trick);
+                        GRINDLIST = GrindAnims(arg1);
+                        func_0011A590(arg1->mField1A0);
+                        QueueAnimById11A3E0(arg1->mField1A0, GRINDLIST[1]);
+                    }
+                }
+            }
+        }
+        if (on != 0)
+        {
+            Vec3f v;
+            SetVecSubTimes(&v, &onRail, &arg1->mPos78, 10.0f);
+            SetCoreVelocity(arg1->mField1CC, &v);
+            SetVec((Vec3f *)((char *)arg1->mField1CC + 0x14), 0.0f, 0.0f, 0.0f);
+        }
+        {
+            char hit[0x10];
+            Vec3f down;
+            SetVec(&down, 0.0f, -1.0f, 0.0f);
+            func_001734C0(arg1, &arg1->mPos78, &down, (char *)arg1 + 0x18C, hit);
+        }
+    }
+}
+#endif
+
+#undef LIPLIST
+#undef LIPSTATE
+#undef FIELD
+#undef GRINDLIST
+#undef PATH1E4
+#undef FLAGS04
+#undef DT208

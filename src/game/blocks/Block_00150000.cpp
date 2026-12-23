@@ -853,9 +853,9 @@ void func_00152C28(int arg0)
         char pad288[0x114];
         int mField39C;
         char pad3A0[0x114];
-        int mArr4B4[8];
+        int mBonusOpen4B4[8];
         char pad4D4[0x58];
-        int mArr52C[8];
+        int mRaceOpen52C[8];
     };
     if (*(int *)((char *)gGameCtx262250 + 0x18) == 0 && *(int *)((char *)gGameCtx262250 + 0x14) != 7)
     {
@@ -873,7 +873,7 @@ void func_00152C28(int arg0)
                 if (entry->mCount >= 7)
                 {
                     GameCtx152C28 *ctx2 = (GameCtx152C28 *)gGameCtx262250;
-                    ctx2->mArr4B4[ctx2->mLevel14] = 1;
+                    ctx2->mBonusOpen4B4[ctx2->mLevel14] = 1;
                     ctx2->mField10C = 1;
                 }
                 int total = GetTotalGoals1550F8();
@@ -960,13 +960,13 @@ char *StrCat151D70(char *arg0, const char *arg1)
 }
 
 extern "C" void Action124A28__13UnkTrickStatei(void *, int); // 0x00125DC0
-void func_00153CE8(int, int, int);              // 0x00153CE8
-void func_00153D80(int, int, int);              // 0x00153D80
+void UnlockCostume153CE8(int, int, int);              // 0x00153CE8
+void UnlockScooterColor153D80(int, int, int);              // 0x00153D80
 extern int data_002A2C98[];
 extern int data_00261CD0[8][8][2];
 extern int data_00261ED0[8][8][2];
 
-void MarkEntryOnce155FF0(int);                                   // 0x00155FF0
+void UnlockCharacter155FF0(int);                                   // 0x00155FF0
 extern int data_002A2C98[];
 extern int data_002A2CB8[];
 extern f32 data_00265798[];
@@ -992,14 +992,14 @@ void func_00153170()
         char pad4D4[0x30];
         int mField504;
         char pad508[0x8];
-        int mArr510[7];
+        int mCharacterOpen510[7];
         char pad52C[0x20];
         int mField54C;
     };
     int idx = data_002A2CB8[*(int *)((char *)gGameCtx262250 + 0x14)];
-    if (idx >= 0 && ((GameCtx153170 *)gGameCtx262250)->mArr510[idx] == 0)
+    if (idx >= 0 && ((GameCtx153170 *)gGameCtx262250)->mCharacterOpen510[idx] == 0)
     {
-        MarkEntryOnce155FF0(idx);
+        UnlockCharacter155FF0(idx);
         if (data_002A2C98[*(int *)((char *)gGameCtx262250 + 0x14)] >= 0)
         {
             for (int i = 0; i < 10; i++)

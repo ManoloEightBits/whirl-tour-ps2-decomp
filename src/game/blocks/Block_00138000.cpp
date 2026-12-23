@@ -146,7 +146,7 @@ struct UnkCtx262250
 {
     char pad00[0x14];
     int mField14;
-    int mField18;
+    int mLevelKind18;
 };
 
 extern UnkCtx262250 *gGameCtx262250;
@@ -239,7 +239,7 @@ void func_00139640(char *arg0)
     case 9: idx = 8; break;
     case 10: idx = 9; break;
     }
-    GetText151D40(data_0025E1A8[gGameCtx262250->mField14].r[gGameCtx262250->mField18].v[idx]);
+    GetText151D40(data_0025E1A8[gGameCtx262250->mField14].r[gGameCtx262250->mLevelKind18].v[idx]);
 }
 
 void UnkObj139720::ClearFields0_4_8_139720()

@@ -121,15 +121,15 @@ struct GameSave
     s8 mScooterParts1188[8][20];  // 0x1188
     int mScooterPartsTotal1228;   // 0x1228
     int mScootersUnlocked122C[10]; // 0x122C
-    int mArr1254[8];              // 0x1254
+    int mBonusOpen1254[8];              // 0x1254
     int mRaceOpen1274[8];         // 0x1274
     int mArr1294[6];              // 0x1294
-    int mCount12AC;               // 0x12AC
-    int mArr12B0[7];              // 0x12B0
-    int mArr12CC[8];              // 0x12CC
+    int mCharacterCount12AC;               // 0x12AC
+    int mCharacterOpen12B0[7];              // 0x12B0
+    int mRaceOpen12CC[8];              // 0x12CC
     int mField12EC;               // 0x12EC
-    s8 mArr12F0[7][5];            // 0x12F0
-    s8 mScooterBits1313[10][5];   // 0x1313
+    s8 mCostumeOpen12F0[7][5];            // 0x12F0
+    s8 mScooterColors1313[10][5];   // 0x1313
     char pad1345[3];
     int mField1348;               // 0x1348
 };
@@ -152,7 +152,7 @@ struct GameCtx
     int mField0C;            // 0x00C
     f32 mField10;            // 0x010
     int mLevel14;            // 0x014: the level being played (0 Castle .. 7 Tibet)
-    int mField18;            // 0x018
+    int mLevelKind18;        // 0x018: 0 normal, 1 race, 2 bonus ("to choose between normal, race, and bonus levels")
     int mCount1C;            // 0x01C
     int mPad20[10];          // 0x020: each player's controller, an index into gFEPads2659A0
     int *mField48;           // 0x048
@@ -164,7 +164,7 @@ struct GameCtx
     int mActionCameras;      // 0x0F8: string 0x2C, on/off
     int mVibration;          // 0x0FC: string 0x2D, on/off
     int mBalanceMeter;       // 0x100: string 0x2E, on/off
-    int mArr104[5];          // 0x104
+    int mArr104[5];          // 0x104: messages to show, one flag each (0x00152DA8): next level, race level, bonus level, character unlocked
     int mNewScooter118;      // 0x118: set when collectibles unlock a scooter
     int mField11C;           // 0x11C
     u32 mField120;           // 0x120
@@ -202,15 +202,15 @@ struct GameCtx
     s8 mScooterParts3E8[8][20]; // 0x3E8: the 20 "Scooters" collectibles of each level
     int mScooterPartsTotal488;   // 0x488: collectibles found in all levels
     int mScootersUnlocked48C[10]; // 0x48C: one more per 20 collectibles
-    int mArr4B4[8];          // 0x4B4: one per level (Red Package / 7 goals completed; func_00155250 sets them all)
-    int mRaceOpen4D4[8];     // 0x4D4: the level can be played as a race (checkered flag on its icon; Red Package Gold Cup in cheats)
+    int mBonusOpen4B4[8];    // 0x4B4: the bonus level is open (the 7 goals done; sets the flag of "Bonus level unlocked")
+    int mBonusWon4D4[8];     // 0x4D4: the bonus level is won (its target score beaten; an icon in the level select)
     int mArr4F4[6];          // 0x4F4
-    int mCount50C;           // 0x50C: how many of mArr510 are set
-    int mArr510[7];          // 0x510: unlockable characters (e.g. +0x514 Roxie, +0x520 Stig, +0x528 Ice-Mocha)
-    int mArr52C[8];          // 0x52C: one per level (goals 4 & 5 completed; func_00155280 sets them all)
+    int mCharacterCount50C;  // 0x50C: how many of mCharacterOpen510 are set
+    int mCharacterOpen510[7]; // 0x510: characters unlocked, by index into gCharacterNames261C50; the race of a level opens one
+    int mRaceOpen52C[8];     // 0x52C: the race level is open (goals 5 and 6 done; sets the flag of "Race level unlocked")
     int mField54C;           // 0x54C
-    s8 mArr550[7][5];        // 0x550: character costumes unlocked (7 characters x 5)
-    s8 mScooterBits573[10][5]; // 0x573: five per scooter (colors unlocked)
+    s8 mCostumeOpen550[7][5];        // 0x550: character costumes unlocked (7 characters x 5)
+    s8 mScooterColors573[10][5]; // 0x573: five per scooter (colors unlocked)
     char pad5A5[3];
     int mField5A8;           // 0x5A8: CreateScreen1101A8 adds a main-menu item when set
     GameCtxSub5AC *mSub5AC;  // 0x5AC

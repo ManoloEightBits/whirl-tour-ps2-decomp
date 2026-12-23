@@ -80,7 +80,7 @@ extern FEPad *gFEPads2659A0[4];
 UnkRes126250 *func_00126250(int);
 int GetLevelGoals1550D8(int level);
 int GetGoalsToUnlock155130();
-int GetLevelKey155310(int level);
+int IsRaceWon155310(int level);
 int GetLevelScooters156118(int level);
 void func_00158140(void *, void *, int, int, f32, f32);
 void func_00156200();
@@ -945,10 +945,10 @@ void FELoadStateScreen::VirtSlot2(f32 dt)
 // 7. FELevelScreen
 // Draws the selected level's information: the goals done there (string 0x42; each level has 7), how many
 // more unlock the next level (0x43, when any), the "Scooters" collectibles found there (0x44, of 20),
-// and the key (GetLevelKey155310) and race (mRaceOpen4D4, a checkered flag in the game) icons while
+// and an icon for the race won (IsRaceWon155310) and the bonus level won (mBonusWon4D4) while
 // mArr174[1] / mArr174[2] are set; both are drawn with the glyph "\x80\x18" here.
-extern "C" int func_001552B0__Fv(int);
-int func_001552E0(int);
+extern "C" int ModeHasBonusLevels1552B0__Fv(int);
+int LevelHasRace1552E0(int);
 extern FEOwnerRec data_00262608[];
 extern FEOwnerRec data_00262668[];
 extern FEOwnerRec data_002626C8[];
@@ -970,10 +970,10 @@ void FELevelScreen::VirtSlot2(f32 dt)
     if (GetGameCtx()->mMaxLevel39C < mMenu0C->mSelected0C)
         mArr174[0] = 0;
     int sel = mMenu0C->mSelected0C;
-    if (GetGameCtx()->mArr4B4[sel] == 0 || func_001552B0__Fv(sel) == 0)
+    if (GetGameCtx()->mBonusOpen4B4[sel] == 0 || ModeHasBonusLevels1552B0__Fv(sel) == 0)
         mArr174[2] = 0;
     sel = mMenu0C->mSelected0C;
-    if (GetGameCtx()->mArr52C[sel] == 0 || func_001552E0(sel) == 0)
+    if (GetGameCtx()->mRaceOpen52C[sel] == 0 || LevelHasRace1552E0(sel) == 0)
         mArr174[1] = 0;
     if (mField16C != mMenu0C->mSelected0C)
     {
@@ -1057,12 +1057,12 @@ void FELevelScreen::VirtSlot3()
     mText164->mScale1C.Set(1.0f, 1.0f, 1.0f);
     TEXT_SET_RGBA(mText164, 0x80808080);
     TEXT_SET_STRING(mText164, "\x80\x18");
-    if (mArr174[1] != 0 && GetLevelKey155310(mMenu0C->mSelected0C) != 0)
+    if (mArr174[1] != 0 && IsRaceWon155310(mMenu0C->mSelected0C) != 0)
     {
         mText164->mPos04.Set(700.0f, 400.0f, 0.0f);
         DrawText19B758(mText164);
     }
-    if (mArr174[2] != 0 && gGameCtx262250->mRaceOpen4D4[mMenu0C->mSelected0C] != 0)
+    if (mArr174[2] != 0 && gGameCtx262250->mBonusWon4D4[mMenu0C->mSelected0C] != 0)
     {
         mText164->mPos04.Set(820.0f, 430.0f, 0.0f);
         DrawText19B758(mText164);
@@ -1098,7 +1098,7 @@ void FELevelScreen::UpdateLevels16A920()
 #ifdef NON_MATCHING
 void FELevelScreen::VirtSlot4()
 {
-    gGameCtx262250->mField18 = mField168;
+    gGameCtx262250->mLevelKind18 = mField168;
     gGameCtx262250->mLevel14 = mMenu0C->mSelected0C;
 }
 #endif

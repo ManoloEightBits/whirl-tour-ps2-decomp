@@ -14,8 +14,8 @@ void func_00126138(int);        // 0x00126138
 const char *GetText151D40(u16); // 0x00151D40
 void func_00153AD8();           // 0x00153AD8
 void UnlockAllLevels155238();   // 0x00155238
-void func_00155250();           // 0x00155250
-void func_00155280();           // 0x00155280
+void UnlockBonusLevels155250();           // 0x00155250
+void UnlockRaceLevels155280();           // 0x00155280
 void UnlockAllScooters156158();           // 0x00156158
 void func_00152610();           // 0x00152610
 void func_00152770(const char *); // 0x00152770
@@ -118,8 +118,8 @@ void func_00152610()
     gGameCtx262250->mMode00 = 6;
     gGameCtx262250->mCount1C = 1;
     gGameCtx262250->mLevel14 = 0;
-    gGameCtx262250->mField18 = 0;
-    gGameCtx262250->mCount50C = 0;
+    gGameCtx262250->mLevelKind18 = 0;
+    gGameCtx262250->mCharacterCount50C = 0;
     gGameCtx262250->mField0C = 0;
     func_00152770("NONAME");
     func_00154E80(func_00150948());
@@ -180,8 +180,8 @@ int GetVersusTimeCount154F80()
 void UnlockAll155030()
 {
     UnlockAllLevels155238();
-    func_00155250();
-    func_00155280();
+    UnlockBonusLevels155250();
+    UnlockRaceLevels155280();
     func_00153AD8();
     UnlockAllScooters156158();
 }
@@ -266,7 +266,7 @@ int GetTotalGoals1550F8()
     return n;
 }
 
-int func_001552B0()
+int ModeHasBonusLevels1552B0()
 {
     int temp_v1;
     int var_a1;
@@ -280,7 +280,7 @@ int func_001552B0()
     return var_a1;
 }
 
-int func_001552E0(int arg0)
+int LevelHasRace1552E0(int arg0)
 {
     int temp_v0;
     int var_a1;
@@ -337,7 +337,7 @@ int func_001560C0()
 
 void SetLevelFlag155368()
 {
-    if (gGameCtx262250->mField18 == 0 &&
+    if (gGameCtx262250->mLevelKind18 == 0 &&
         (gGameCtx262250->mMode00 == 0 || gGameCtx262250->mMode00 == 3 || gGameCtx262250->mMode00 == 7))
         gGameCtx262250->mLevelFlags3A0[gGameCtx262250->mLevel14] = 1;
 }
@@ -362,7 +362,7 @@ int func_00155460()
 {
     int result = 0;
     if ((gGameCtx262250->mMode00 == 0 || gGameCtx262250->mMode00 == 3 || gGameCtx262250->mMode00 == 6 ||
-         gGameCtx262250->mMode00 == 7) && gGameCtx262250->mField18 == 0)
+         gGameCtx262250->mMode00 == 7) && gGameCtx262250->mLevelKind18 == 0)
         result = gGameCtx262250->mLevel14 != 7;
     return result;
 }
@@ -372,7 +372,7 @@ int func_001554B8()
     int result = 0;
     if (gGameCtx262250->mMode00 == 0 || gGameCtx262250->mMode00 == 3 || gGameCtx262250->mMode00 == 6 ||
         gGameCtx262250->mMode00 == 7)
-        result = gGameCtx262250->mField18 == 0;
+        result = gGameCtx262250->mLevelKind18 == 0;
     return result;
 }
 
@@ -382,7 +382,7 @@ void func_001532C8()
     gGameCtx262250->mArr1C4[1] = 1;
     gGameCtx262250->mScootersUnlocked48C[9] = 1;
     for (int i = 0; i < 5; i++)
-        gGameCtx262250->mScooterBits573[9][i] = 1;
+        gGameCtx262250->mScooterColors573[9][i] = 1;
     int sum = 0;
     for (int i = 0; i < 7; i++)
         sum += gGameCtx262250->mLevels228[i].mGoals00;
@@ -399,7 +399,7 @@ int func_00155508()
 {
     int result = 0;
     if ((u32)(gGameCtx262250->mMode00 - 3) >= 2)
-        result = gGameCtx262250->mField18 == 0;
+        result = gGameCtx262250->mLevelKind18 == 0;
     return result;
 }
 
@@ -430,16 +430,16 @@ void UnlockAllLevels155238()
     gGameCtx262250->mMaxLevel39C = 7;
 }
 
-void func_00155250()
+void UnlockBonusLevels155250()
 {
     for (int i = 0; i < 8; i++)
-        gGameCtx262250->mArr4B4[i] = 1;
+        gGameCtx262250->mBonusOpen4B4[i] = 1;
 }
 
-void func_00155280()
+void UnlockRaceLevels155280()
 {
     for (int i = 0; i < 8; i++)
-        gGameCtx262250->mArr52C[i] = 1;
+        gGameCtx262250->mRaceOpen52C[i] = 1;
 }
 
 void func_00155588(int n)
@@ -466,15 +466,15 @@ int func_00155740()
     return result;
 }
 
-int func_00155828()
+int IsRaceLevel155828()
 {
-    return gGameCtx262250->mField18 == 1;
+    return gGameCtx262250->mLevelKind18 == 1;
 }
 
 int func_00155840()
 {
     int result = 0;
-    if (gGameCtx262250->mField18 != 1)
+    if (gGameCtx262250->mLevelKind18 != 1)
     {
         switch ((u32)gGameCtx262250->mMode00)
         {
@@ -500,14 +500,14 @@ int func_00155840()
 
 int func_00155970()
 {
-    return gGameCtx262250->mField18 != 1;
+    return gGameCtx262250->mLevelKind18 != 1;
 }
 
 int func_00155988()
 {
     int result = 0;
     if ((gGameCtx262250->mMode00 != 1 && gGameCtx262250->mLevelFlags3A0[gGameCtx262250->mLevel14] == 0) ||
-        gGameCtx262250->mField18 == 2)
+        gGameCtx262250->mLevelKind18 == 2)
         result = 1;
     return result;
 }
@@ -584,33 +584,33 @@ int GetPlayerPadIndex155FC8(int player)
     return gGameCtx262250->mPad20[player];
 }
 
-int GetMarkedCount155FE0()
+int GetCharacterCount155FE0()
 {
-    return gGameCtx262250->mCount50C;
+    return gGameCtx262250->mCharacterCount50C;
 }
 
-// Sets entry n once; the count of set entries goes into every player's mArr30C.
-void MarkEntryOnce155FF0(int n)
+// Unlocks character n once; how many are unlocked goes into every player's mArr30C.
+void UnlockCharacter155FF0(int n)
 {
-    if (gGameCtx262250->mArr510[n] == 0)
+    if (gGameCtx262250->mCharacterOpen510[n] == 0)
     {
-        gGameCtx262250->mArr510[n] = 1;
-        gGameCtx262250->mCount50C++;
+        gGameCtx262250->mCharacterOpen510[n] = 1;
+        gGameCtx262250->mCharacterCount50C++;
         for (int i = 0; i < 10; i++)
-            gGameCtx262250->mArr30C[i] = gGameCtx262250->mCount50C;
+            gGameCtx262250->mArr30C[i] = gGameCtx262250->mCharacterCount50C;
     }
 }
 
 int func_00156050()
 {
-    if (gGameCtx262250->mField18 == 1)
+    if (gGameCtx262250->mLevelKind18 == 1)
         return data_002A2C98[gGameCtx262250->mLevel14];
     return -1;
 }
 
 int func_00156088()
 {
-    if (gGameCtx262250->mField18 == 1)
+    if (gGameCtx262250->mLevelKind18 == 1)
         return data_002A2CB8[gGameCtx262250->mLevel14];
     return -1;
 }
@@ -639,7 +639,7 @@ void UnlockAllScooters156158()
     {
         gGameCtx262250->mScootersUnlocked48C[i] = 1;
         for (int j = 0; j < 5; j++)
-            gGameCtx262250->mScooterBits573[i][j] = 1;
+            gGameCtx262250->mScooterColors573[i][j] = 1;
     }
 }
 
@@ -701,10 +701,10 @@ const char *GetLevelName155200()
     return gLevelNames261C70[gGameCtx262250->mLevel14];
 }
 
-int GetLevelKey155310(int level)
+int IsRaceWon155310(int level)
 {
     if (level < 6)
-        return gGameCtx262250->mArr510[data_002A2CB8[level]];
+        return gGameCtx262250->mCharacterOpen510[data_002A2CB8[level]];
     if (level == 6)
         return gGameCtx262250->mField54C;
     return 0;
@@ -722,11 +722,11 @@ void func_00155658()
     gGameCtx262250->mField5A8 = 1;
 }
 
-void func_00153CE8(int arg0, int arg1, int arg2)
+void UnlockCostume153CE8(int arg0, int arg1, int arg2)
 {
-    if (gGameCtx262250->mArr550[arg0][arg1] == 0)
+    if (gGameCtx262250->mCostumeOpen550[arg0][arg1] == 0)
     {
-        gGameCtx262250->mArr550[arg0][arg1] = 1;
+        gGameCtx262250->mCostumeOpen550[arg0][arg1] = 1;
         if (gGameCtx262250->mField120 < 10)
         {
             gGameCtx262250->mEvents124[gGameCtx262250->mField120].mField00 = 1;
@@ -738,11 +738,11 @@ void func_00153CE8(int arg0, int arg1, int arg2)
     }
 }
 
-void func_00153D80(int arg0, int arg1, int arg2)
+void UnlockScooterColor153D80(int arg0, int arg1, int arg2)
 {
-    if (gGameCtx262250->mScooterBits573[arg0][arg1] == 0)
+    if (gGameCtx262250->mScooterColors573[arg0][arg1] == 0)
     {
-        gGameCtx262250->mScooterBits573[arg0][arg1] = 1;
+        gGameCtx262250->mScooterColors573[arg0][arg1] = 1;
         if (gGameCtx262250->mField120 < 10)
         {
             gGameCtx262250->mEvents124[gGameCtx262250->mField120].mField00 = 0;
@@ -761,7 +761,7 @@ int func_001556F8()
     int mode = gGameCtx262250->mMode00;
     if (mode != 1 && mode != 6 && mode != 5)
     {
-        if (gGameCtx262250->mField18 != 1)
+        if (gGameCtx262250->mLevelKind18 != 1)
             ret = 1;
     }
     return ret;
@@ -775,7 +775,7 @@ int func_001558A8()
     int mode = gGameCtx262250->mMode00;
     if (mode != 1 && mode != 6 && mode != 5)
     {
-        if (gGameCtx262250->mField18 != 1)
+        if (gGameCtx262250->mLevelKind18 != 1)
             ret = 1;
     }
     return ret;
@@ -930,15 +930,15 @@ int func_001555F8()
     return ret;
 }
 
-void func_00155690()
+void MarkBonusWon155690()
 {
-    if (gGameCtx262250->mRaceOpen4D4[gGameCtx262250->mLevel14] == 0)
+    if (gGameCtx262250->mBonusWon4D4[gGameCtx262250->mLevel14] == 0)
     {
-        gGameCtx262250->mRaceOpen4D4[gGameCtx262250->mLevel14] = 1;
+        gGameCtx262250->mBonusWon4D4[gGameCtx262250->mLevel14] = 1;
         int all = 1;
         for (int i = 0; i < 8; i++)
         {
-            if (gGameCtx262250->mRaceOpen4D4[i] == 0)
+            if (gGameCtx262250->mBonusWon4D4[i] == 0)
                 all = 0;
         }
         if (all != 0)
@@ -969,9 +969,9 @@ void func_00155A50()
 void func_00155C58(int arg0, int arg1, int arg2, f32 arg3)
 {
     GameCtxSub74 *sub;
-    if (gGameCtx262250->mField18 == 0)
+    if (gGameCtx262250->mLevelKind18 == 0)
         sub = &gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mSubB8[arg0];
-    else if (gGameCtx262250->mField18 == 2)
+    else if (gGameCtx262250->mLevelKind18 == 2)
         return;
     else if (arg0 == 0)
         sub = &gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mSub340;
@@ -988,9 +988,9 @@ void func_00155C58(int arg0, int arg1, int arg2, f32 arg3)
 
 int func_00155D30(int arg0)
 {
-    if (gGameCtx262250->mField18 == 0)
+    if (gGameCtx262250->mLevelKind18 == 0)
         return gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mSubB8[arg0].mCount00;
-    if (gGameCtx262250->mField18 == 2)
+    if (gGameCtx262250->mLevelKind18 == 2)
         return 0;
     if (arg0 == 0)
         return gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mSub340.mCount00;
@@ -1000,7 +1000,7 @@ int func_00155D30(int arg0)
 int func_00155768()
 {
     int ret = 1;
-    switch (gGameCtx262250->mField18)
+    switch (gGameCtx262250->mLevelKind18)
     {
     case 0:
         break;
@@ -1016,9 +1016,9 @@ int func_00155768()
 
 int func_00155BF0()
 {
-    if (gGameCtx262250->mField18 == 0)
+    if (gGameCtx262250->mLevelKind18 == 0)
         return gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mField00;
-    if (gGameCtx262250->mField18 == 2)
+    if (gGameCtx262250->mLevelKind18 == 2)
         return gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mArr3B4[0].mField00;
     return gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mArr288[0].mField00;
 }
@@ -1084,7 +1084,7 @@ extern UnkUnlockEntry153810 data_00261ED0[8][8];
 // 0x00153810
 void func_00153810(int arg0, int arg1)
 {
-    if (gGameCtx262250->mField18 == 0)
+    if (gGameCtx262250->mLevelKind18 == 0)
     {
         int m = gGameCtx262250->mMode00;
         int ok = (m != 1 && m != 4 && m != 5) ? 1 : 0;
@@ -1099,12 +1099,12 @@ void func_00153810(int arg0, int arg1)
                 {
                     if (data_00261CD0[gGameCtx262250->mLevel14][i].mA >= 0)
                     {
-                        func_00153CE8(data_00261CD0[gGameCtx262250->mLevel14][i].mA,
+                        UnlockCostume153CE8(data_00261CD0[gGameCtx262250->mLevel14][i].mA,
                                       data_00261CD0[gGameCtx262250->mLevel14][i].mB, val);
                     }
                     if (data_00261ED0[gGameCtx262250->mLevel14][i].mA >= 0)
                     {
-                        func_00153D80(data_00261ED0[gGameCtx262250->mLevel14][i].mA,
+                        UnlockScooterColor153D80(data_00261ED0[gGameCtx262250->mLevel14][i].mA,
                                       data_00261ED0[gGameCtx262250->mLevel14][i].mB, val);
                     }
                 }
@@ -1120,7 +1120,7 @@ int func_001558F0()
     int result = 0;
     if (gGameCtx262250->mMode00 == 0 || gGameCtx262250->mMode00 == 3 || gGameCtx262250->mMode00 == 6 ||
         gGameCtx262250->mMode00 == 7)
-        result = gGameCtx262250->mField18 == 0;
+        result = gGameCtx262250->mLevelKind18 == 0;
     return result;
 }
 
@@ -1144,9 +1144,9 @@ const char *GetTrickName125940(int idx); // 0x00125940
 void GetRecordTexts155DA0(int arg0, int index, char *name, char *number, char *trick, char *score)
 {
     GameCtxSub74 *sub;
-    if (gGameCtx262250->mField18 == 0)
+    if (gGameCtx262250->mLevelKind18 == 0)
         sub = &gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mSubB8[arg0];
-    else if (gGameCtx262250->mField18 == 2)
+    else if (gGameCtx262250->mLevelKind18 == 2)
         return;
     else if (arg0 == 0)
         sub = &gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mSub340;
@@ -1203,18 +1203,18 @@ void SaveGame153E10(GameSave *save)
             save->mLevelBits1160[i][j] = gGameCtx262250->mLevelBits3C0[i][j];
         for (int j = 0; j < 20; j++)
             save->mScooterParts1188[i][j] = gGameCtx262250->mScooterParts3E8[i][j];
-        save->mArr1254[i] = gGameCtx262250->mArr4B4[i];
-        save->mRaceOpen1274[i] = gGameCtx262250->mRaceOpen4D4[i];
-        save->mArr12CC[i] = gGameCtx262250->mArr52C[i];
+        save->mBonusOpen1254[i] = gGameCtx262250->mBonusOpen4B4[i];
+        save->mRaceOpen1274[i] = gGameCtx262250->mBonusWon4D4[i];
+        save->mRaceOpen12CC[i] = gGameCtx262250->mRaceOpen52C[i];
     }
     save->mScooterPartsTotal1228 = gGameCtx262250->mScooterPartsTotal488;
     save->mField12EC = gGameCtx262250->mField54C;
     memcpy(save->mArr1294, gGameCtx262250->mArr4F4, sizeof(save->mArr1294));
-    save->mCount12AC = gGameCtx262250->mCount50C;
+    save->mCharacterCount12AC = gGameCtx262250->mCharacterCount50C;
     for (int i = 0; i < 7; i++)
-        save->mArr12B0[i] = gGameCtx262250->mArr510[i];
-    memcpy(save->mArr12F0, gGameCtx262250->mArr550, sizeof(save->mArr12F0));
-    memcpy(save->mScooterBits1313, gGameCtx262250->mScooterBits573, sizeof(save->mScooterBits1313));
+        save->mCharacterOpen12B0[i] = gGameCtx262250->mCharacterOpen510[i];
+    memcpy(save->mCostumeOpen12F0, gGameCtx262250->mCostumeOpen550, sizeof(save->mCostumeOpen12F0));
+    memcpy(save->mScooterColors1313, gGameCtx262250->mScooterColors573, sizeof(save->mScooterColors1313));
     save->mField1348 = gGameCtx262250->mField5A8;
     save->mCrc0004 = CRC32Update1B1C78(0, (u8 *)save, sizeof(GameSave));
 }
@@ -1277,18 +1277,18 @@ int LoadGame154400(GameSave *save)
             gGameCtx262250->mLevelBits3C0[i][j] = save->mLevelBits1160[i][j];
         for (int j = 0; j < 20; j++)
             gGameCtx262250->mScooterParts3E8[i][j] = save->mScooterParts1188[i][j];
-        gGameCtx262250->mArr4B4[i] = save->mArr1254[i];
-        gGameCtx262250->mRaceOpen4D4[i] = save->mRaceOpen1274[i];
-        gGameCtx262250->mArr52C[i] = save->mArr12CC[i];
+        gGameCtx262250->mBonusOpen4B4[i] = save->mBonusOpen1254[i];
+        gGameCtx262250->mBonusWon4D4[i] = save->mRaceOpen1274[i];
+        gGameCtx262250->mRaceOpen52C[i] = save->mRaceOpen12CC[i];
     }
     gGameCtx262250->mScooterPartsTotal488 = save->mScooterPartsTotal1228;
     gGameCtx262250->mField54C = save->mField12EC;
     memcpy(gGameCtx262250->mArr4F4, save->mArr1294, sizeof(save->mArr1294));
-    gGameCtx262250->mCount50C = save->mCount12AC;
+    gGameCtx262250->mCharacterCount50C = save->mCharacterCount12AC;
     for (int i = 0; i < 7; i++)
-        gGameCtx262250->mArr510[i] = save->mArr12B0[i];
-    memcpy(gGameCtx262250->mArr550, save->mArr12F0, sizeof(save->mArr12F0));
-    memcpy(gGameCtx262250->mScooterBits573, save->mScooterBits1313, sizeof(save->mScooterBits1313));
+        gGameCtx262250->mCharacterOpen510[i] = save->mCharacterOpen12B0[i];
+    memcpy(gGameCtx262250->mCostumeOpen550, save->mCostumeOpen12F0, sizeof(save->mCostumeOpen12F0));
+    memcpy(gGameCtx262250->mScooterColors573, save->mScooterColors1313, sizeof(save->mScooterColors1313));
     gGameCtx262250->mField5A8 = save->mField1348;
     return 1;
 }

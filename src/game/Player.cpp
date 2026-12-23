@@ -227,9 +227,9 @@ f32 Player::GetScooterField70()
     return mScooter->GetField70();
 }
 
-int Player::GetScooterField6C()
+int Player::GetScooterScore122E68()
 {
-    return mScooter->GetField6C();
+    return mScooter->GetScore17E448();
 }
 
 void Player::Action17F728()
@@ -302,19 +302,19 @@ int Player::Action17E4D0()
     return mScooter->func_0017E4D0();
 }
 
-void Player::SetScooterField544(f32 val)
+void Player::SetScooterManualBalance(f32 val)
 {
-    mScooter->SetField544(val);
+    mScooter->SetManualBalance17E4E0(val);
 }
 
-void Player::SetScooterField558(f32 val)
+void Player::SetScooterGrindBalance(f32 val)
 {
-    mScooter->SetField558(val);
+    mScooter->SetGrindBalance17E4E8(val);
 }
 
-void Player::SetScooterField5BC(f32 val)
+void Player::SetScooterLipBalance(f32 val)
 {
-    mScooter->SetField5BC(val);
+    mScooter->SetLipBalance17E4F0(val);
 }
 
 void Player::SetScooterFieldCC(int val)

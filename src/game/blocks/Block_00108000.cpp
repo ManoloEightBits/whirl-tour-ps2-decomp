@@ -113,7 +113,7 @@ void func_0010BCE0(UnkObj10BCE0 *arg0)
 
 extern "C" void Action17F500__6Player(void *, void *, int);
 extern "C" int Action17E4B8__6Player(void *);
-extern "C" void SetScooterField544__6Playerf(void *, f32);
+extern "C" void SetScooterManualBalance__6Playerf(void *, f32);
 void func_00107BF8(void *, f32);
 
 #ifdef NON_MATCHING
@@ -166,7 +166,7 @@ void func_00109638(char *arg0, f32 dt)
         {
             *(f32 *)(arg0 + 0xF0) -= (f32)(rand() % 10001) * 0.0001f * dt;
         }
-        SetScooterField544__6Playerf(*(void **)(arg0 + 0x110), *(f32 *)(arg0 + 0xF0));
+        SetScooterManualBalance__6Playerf(*(void **)(arg0 + 0x110), *(f32 *)(arg0 + 0xF0));
         func_00107BF8(arg0, dt);
     }
     else if ((Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 6 || *(f32 *)(arg0 + 0xAC) > 0.1f) && Action17E4B8__6Player(*(void **)(arg0 + 0x110)) != 7)
@@ -180,7 +180,7 @@ void func_00109638(char *arg0, f32 dt)
 }
 #endif
 
-extern "C" void SetScooterField5BC__6Playerf(void *, f32);
+extern "C" void SetScooterLipBalance__6Playerf(void *, f32);
 
 void func_00109EB8(char *arg0, f32 dt)
 {
@@ -230,7 +230,7 @@ void func_00109EB8(char *arg0, f32 dt)
         {
             *(f32 *)(arg0 + 0xF0) += -((f32)(rand() % 10001) * 0.0001f) * dt;
         }
-        SetScooterField5BC__6Playerf(*(void **)(arg0 + 0x110), *(f32 *)(arg0 + 0xF0));
+        SetScooterLipBalance__6Playerf(*(void **)(arg0 + 0x110), *(f32 *)(arg0 + 0xF0));
     }
     else if ((Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 6 || *(f32 *)(arg0 + 0xAC) > 0.75f) && Action17E4B8__6Player(*(void **)(arg0 + 0x110)) != 0xB)
     {

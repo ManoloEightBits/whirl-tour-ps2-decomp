@@ -389,7 +389,7 @@ void UnkObj135A50::SetFlagCC()
     mFlagCC = 1;
 }
 
-void func_001BDCF8(void *, f32); // 0x001BDCF8
+void AddTime1BDCF8(void *, f32); // 0x001BDCF8
 void SplitWholeAndFraction1BDE60(int); // 0x001BDE60
 extern "C" void SplitWholeAndFraction1BDE60__Fi(void *, f32); // 0x001BDE60: sets the value to 0 and its rate to the float
 // 0x00135AE8: resets the value at arg0+0x20 when it went below zero, then advances it by *arg3. The reset passes
@@ -399,7 +399,7 @@ void func_00135AE8(int arg0, int, int, f32 *arg3)
     UnkObj1BDCE8 *o = (UnkObj1BDCE8 *) (arg0 + 0x20);
     if (o->JoinWholeAndFraction1BDCE8() < 0.0f)
         SplitWholeAndFraction1BDE60__Fi(o, 0.0f);
-    func_001BDCF8(o, *arg3);
+    AddTime1BDCF8(o, *arg3);
 }
 
 void UnkObj135A50::SetFlag114()
@@ -412,7 +412,7 @@ void UnkObj135A50::SetFlag114()
 
 void func_001562E8();    // 0x001562E8
 void Nop136FB8();    // 0x00136FB8
-void func_001BDCF8(void *, f32); // 0x001BDCF8
+void AddTime1BDCF8(void *, f32); // 0x001BDCF8
 
 void Action1562E8()
 {
@@ -422,7 +422,7 @@ void Action1562E8()
 int func_00135CE8(UnkObj135CE8 *arg0)
 {
     int r = 0;
-    if (gGameCtx262250->mField18 == 1)
+    if (gGameCtx262250->mLevelKind18 == 1)
     {
         if (arg0->mFieldB8 == 0)
         {
@@ -432,7 +432,7 @@ int func_00135CE8(UnkObj135CE8 *arg0)
                 {
                     int idx = func_00156088();
                     GameCtx *g = gGameCtx262250;
-                    if (g->mArr510[idx] == 0 || (g->mLevel14 == 6 && g->mField54C == 0))
+                    if (g->mCharacterOpen510[idx] == 0 || (g->mLevel14 == 6 && g->mField54C == 0))
                         r = 1;
                 }
             }
@@ -504,7 +504,7 @@ void func_00135ED8(UnkObj135ED8 *arg0, int arg1)
 void func_00135F78(UnkObj135F78 *arg0, int arg1, int arg2)
 {
     gGameCtx262250->mLevel14 = arg1;
-    gGameCtx262250->mField18 = arg2;
+    gGameCtx262250->mLevelKind18 = arg2;
     gGameCtx262250->mField1DC = 0;
     UnkSub135F78 *s = arg0->mField08->mField6C;
     do { s->mField24 |= 2; } while (0);
@@ -576,7 +576,7 @@ void func_00136C20(int arg0, f32 arg1)
 
 void Action1BDCF8(int arg0, f32 dt)
 {
-    func_001BDCF8((void *)(arg0 + 0xC), dt);
+    AddTime1BDCF8((void *)(arg0 + 0xC), dt);
 }
 
 void Action1BDE60(int arg0)

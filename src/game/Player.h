@@ -38,7 +38,7 @@ public:
     void SetAmbientStateD2(u8 mask);             // 0x00122E20
     void ClearAmbientStateD2(u8 mask);           // 0x00122E30
     f32 GetScooterField70();                     // 0x00122E48
-    int GetScooterField6C();                     // 0x00122E68
+    int GetScooterScore122E68();                     // 0x00122E68
     void Action17F728();                         // 0x00122E88
     void Action17E468();                         // 0x00122EA8
     void Action17E450();                         // 0x00122EC8
@@ -53,9 +53,9 @@ public:
     void ClearScooterField9C();                  // 0x00122FF8
     f32 GetScooterField98();                     // 0x00123018
     int Action17E4D0();                          // 0x00123038
-    void SetScooterField544(f32 val);            // 0x00123058
-    void SetScooterField558(f32 val);            // 0x00123078
-    void SetScooterField5BC(f32 val);            // 0x00123098
+    void SetScooterManualBalance(f32 val);            // 0x00123058
+    void SetScooterGrindBalance(f32 val);            // 0x00123078
+    void SetScooterLipBalance(f32 val);            // 0x00123098
     void SetScooterFieldCC(int val);             // 0x001230B8
     int GetFieldB8();                            // 0x001230D8
     u8 GetFieldD3();                             // 0x001230E0

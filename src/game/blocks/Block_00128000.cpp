@@ -1093,7 +1093,7 @@ int UpdateUniverseDebugMenu129938(UniverseDebugMenu129938 *arg0)
     if (buttons & 0x80000)
     {
         arg0->mWorld04 = (WorldDef *)ArrayGetElement1BB098(arg0->mWorlds10, gUniverseDebugMenuIndex25DE24);
-        gGameCtx262250->mField18 = arg0->mWorld04->mLevelTypeD50;
+        gGameCtx262250->mLevelKind18 = arg0->mWorld04->mLevelTypeD50;
         ret = arg0->mWorld04->mField18D8 != 0;
     }
     return ret;

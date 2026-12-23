@@ -656,12 +656,13 @@ void UnkObj1BC438::Method1BC438(f32 a, f32 b)
     mFieldB0 = b;
 }
 
-void func_001BDD78(void *, f32); // 0x001BDD78
+void SubtractTime1BDD78(void *, f32); // 0x001BDD78
 
+// A time kept as whole seconds and a fraction (the level clock counts down with SubtractTime1BDD78).
 struct UnkObj1BDCF8
 {
-    f32 mField00; // 0x00
-    f32 mField04; // 0x04
+    f32 mWhole00;    // 0x00
+    f32 mFraction04; // 0x04
 };
 
 void EndTask1BCAC0(int); // 0x001BCAC0
@@ -705,7 +706,7 @@ void ListHolderDestroy1BD0C0(int arg0Int)
     MemFree1BD978(list);
 }
 
-void func_001BDCF8(void *arg0, f32 dt)
+void AddTime1BDCF8(void *arg0, f32 dt)
 {
     UnkObj1BDCF8 *obj = (UnkObj1BDCF8 *)arg0;
     f32 temp_f0;
@@ -713,21 +714,21 @@ void func_001BDCF8(void *arg0, f32 dt)
 
     if (dt >= 0.0f)
     {
-        temp_f0 = obj->mField04 + dt;
-        obj->mField04 = temp_f0;
+        temp_f0 = obj->mFraction04 + dt;
+        obj->mFraction04 = temp_f0;
         if (temp_f0 >= 1.0f)
         {
             do
             {
-                temp_f0_2 = obj->mField04 - 1.0f;
-                obj->mField04 = temp_f0_2;
-                obj->mField00 = obj->mField00 + 1.0f;
+                temp_f0_2 = obj->mFraction04 - 1.0f;
+                obj->mFraction04 = temp_f0_2;
+                obj->mWhole00 = obj->mWhole00 + 1.0f;
             } while (temp_f0_2 >= 1.0f);
         }
     }
     else
     {
-        func_001BDD78(arg0, fabsf(dt));
+        SubtractTime1BDD78(arg0, fabsf(dt));
     }
 }
 
@@ -848,9 +849,9 @@ int func_001BDA88(UnkObj1BDA88 *arg0, void *arg1)
 
 void SplitWholeAndFraction1BDE60(UnkObj1BDCF8 *arg0, f32 arg1)
 {
-    arg0->mField00 = 0.0f;
-    arg0->mField04 = arg1;
-    f32 hi = arg0->mField00;
+    arg0->mWhole00 = 0.0f;
+    arg0->mFraction04 = arg1;
+    f32 hi = arg0->mWhole00;
     if (arg1 >= 1.0f)
     {
         do
@@ -858,8 +859,8 @@ void SplitWholeAndFraction1BDE60(UnkObj1BDCF8 *arg0, f32 arg1)
             arg1 -= 1.0f;
             hi += 1.0f;
         } while (arg1 >= 1.0f);
-        arg0->mField00 = hi;
-        arg0->mField04 = arg1;
+        arg0->mWhole00 = hi;
+        arg0->mFraction04 = arg1;
     }
 }
 
@@ -1472,17 +1473,17 @@ void EndTaskChildren1BCBB8(UnkObj1BCAC0 *arg0)
     }
 }
 
-void func_001BDD78(void *arg0, f32 dt)
+void SubtractTime1BDD78(void *arg0, f32 dt)
 {
     UnkObj1BDCF8 *obj = (UnkObj1BDCF8 *)arg0;
 
     if (dt >= 0.0f)
     {
-        obj->mField04 -= dt;
-        while (obj->mField04 <= -1.0f)
+        obj->mFraction04 -= dt;
+        while (obj->mFraction04 <= -1.0f)
         {
-            obj->mField04 += 1.0f;
-            obj->mField00 -= 1.0f;
+            obj->mFraction04 += 1.0f;
+            obj->mWhole00 -= 1.0f;
         }
     }
     else
@@ -1490,16 +1491,16 @@ void func_001BDD78(void *arg0, f32 dt)
         f32 adt = fabsf(dt);
         if (adt >= 0.0f)
         {
-            obj->mField04 += adt;
-            while (obj->mField04 >= 1.0f)
+            obj->mFraction04 += adt;
+            while (obj->mFraction04 >= 1.0f)
             {
-                obj->mField04 -= 1.0f;
-                obj->mField00 += 1.0f;
+                obj->mFraction04 -= 1.0f;
+                obj->mWhole00 += 1.0f;
             }
         }
         else
         {
-            func_001BDD78(arg0, fabsf(adt));
+            SubtractTime1BDD78(arg0, fabsf(adt));
         }
     }
 }
