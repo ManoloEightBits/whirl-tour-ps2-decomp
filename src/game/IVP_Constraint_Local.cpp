@@ -90,6 +90,112 @@ void IVP_Constraint_Local::ChangeRotationAxes_Slot17(int arg)
     Matrix3Transpose209A50((f32 *)mPtrC4);
 }
 
+void IVP_Constraint_Local::ChangeTranslationAxes_Slot10(int arg)
+{
+    char sp0[0x40];
+    char sp40[0x30];
+    char sp70[0x30];
+    char spA0[0x30];
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    int b = mFieldC0;
+    int i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    if (b != 0)
+        GetLocalMatrix1F3E90(b, sp0);
+    else
+        MatSetIdentity2090B0(sp0);
+    i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    MulMatrixRows209800(sp0, arg, sp40);
+    i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    MulMatrixRows209800(mMatrix80, (int)sp40, sp70);
+    Matrix3TransposeCopy206868((f32 *)mMatrix80, (f32 *)sp40);
+    i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    func_002067A0(sp70, (char *)this + 0xD0, spA0);
+    *(Mat3Rows21ECA8 *)((char *)this + 0xD0) = *(Mat3Rows21ECA8 *)spA0;
+}
+
+extern "C" void MatSetIdentity2090F0__FP12UnkObj2090F0(void *); // 0x002090F0
+
+void IVP_Constraint_Local::ChangeRotationAxes_Slot16(int arg)
+{
+    char sp0[0x40];
+    char sp40[0x30];
+    char sp70[0x30];
+    char spA0[0x30];
+    char spD0[0x30];
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    if (mPtrC4 == 0)
+    {
+        void *mem = __builtin_new(0x30);
+        int n = 2;
+        do
+        {
+            n--;
+        } while (n != -1);
+        mPtrC4 = mem;
+        MatSetIdentity2090F0__FP12UnkObj2090F0(mem);
+    }
+    int b = mFieldC0;
+    int i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    if (b != 0)
+        GetLocalMatrix1F3E90(b, sp0);
+    else
+        MatSetIdentity2090B0(sp0);
+    i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    MulMatrixRows209800(sp0, arg, sp40);
+    i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    MulMatrixRows209800(mPtrC4, (int)sp40, sp70);
+    i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    func_002067A0(sp70, mPtrC4, spA0);
+    *(Mat3Rows21ECA8 *)mPtrC4 = *(Mat3Rows21ECA8 *)spA0;
+    int j = 2;
+    do
+    {
+        j--;
+    } while (j != -1);
+    func_002067A0(sp70, mPtr114, spD0);
+    *(Mat3Rows21ECA8 *)mPtr114 = *(Mat3Rows21ECA8 *)spD0;
+}
+
 void IVP_Constraint_Local::ChangeFixingPoint_Slot8(const void *point)
 {
     char sp0[0x40];
@@ -158,53 +264,6 @@ void IVP_Constraint_Local::ChangeFixingPoint_Slot9(const void *point)
     at->y = y;
     at->z = z;
 }
-
-#ifdef NON_MATCHING
-void IVP_Constraint_Local::ChangeTranslationAxes_Slot10()
-{
-    char sp0[0x40];
-    char sp40[0x30];
-    char sp70[0x30];
-    Vec4f spA0[3];
-    int a = mFieldC0;
-    if (a != 0)
-        func_001F48A0(a);
-    else
-        do { func_001F48A0(mField110); } while (0);
-    int b = mFieldC0;
-    int i = 2;
-    do
-    {
-        i--;
-    } while (i != -1);
-    if (b != 0)
-        GetLocalMatrix1F3E90(b, sp0);
-    else
-        MatSetIdentity2090B0(sp0);
-    i = 2;
-    do
-    {
-        i--;
-    } while (i != -1);
-    MulMatrixRows209800(sp0, 0, sp40);
-    i = 2;
-    do
-    {
-        i--;
-    } while (i != -1);
-    MulMatrixRows209800((char *)this + 0x80, (int)sp40, sp70);
-    Matrix3TransposeCopy206868((f32 *)((char *)this + 0x80), (f32 *)sp40);
-    i = 2;
-    do
-    {
-        i--;
-    } while (i != -1);
-    func_002067A0(sp70, (char *)this + 0xD0, spA0);
-    *(Vec4f *)((char *)this + 0xD0) = spA0[0];
-    *(Vec4f *)((char *)this + 0xE0) = spA0[1];
-    *(Vec4f *)((char *)this + 0xF0) = spA0[2];
-}
-#endif
 
 void IVP_Constraint_Local::ChangeTranslationAxes_Slot11(int arg)
 {

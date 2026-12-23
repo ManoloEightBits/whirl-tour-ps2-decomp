@@ -1426,3 +1426,86 @@ void AlignToGround15FC78(char *arg0)
     Cross15F8C8(Row15FC78(arg0, 0), Row15FC78(arg0, 1), Row15FC78(arg0, 2));
     Normalize15F8C8(Row15FC78(arg0, 0));
 }
+
+void func_00160ED8(int, Vec3f *);      // 0x00160ED8
+
+static inline Vec3f *TargetVec15C590(char *obj)
+{
+    u8 idx = *(u8 *)(obj + 0x13C);
+    if (idx < 4)
+        return (Vec3f *)(obj + (idx * 0x1C + 0x28));
+    return 0;
+}
+
+static inline int IsBusy15C590(char *obj)
+{
+    u8 kind = **(u8 **)(*(char **)(obj + 0xA0) + 0x1C);
+    return kind == 1 || kind == 2;
+}
+
+static inline int IsKind15C590(char *obj)
+{
+    switch (**(u8 **)(*(char **)(obj + 0xA0) + 0x1C))
+    {
+    case 1:
+    case 2:
+        return 1;
+    }
+    return 0;
+}
+
+static inline int IsTwo15C590(char *obj)
+{
+    u8 kind = **(u8 **)(*(char **)(obj + 0xA0) + 0x1C);
+    if (kind == 1)
+        return 1;
+    if (kind == 2)
+        return 1;
+    return 0;
+}
+
+static inline u8 Kind15C590(char *obj) { return **(u8 **)(*(char **)(obj + 0xA0) + 0x1C); }
+
+// One state of the agent of RunAgentState2_15CBF0: sibling of 0x0015C1C8, for the other attack.
+void func_0015C590(char *arg0)
+{
+    if ((*(int *)(*(char **)(arg0 + 0xA0) + 0x18) & 1) && (*(int *)(arg0 + 0x134) & 8))
+    {
+        func_0015F158(arg0);
+        if ((Kind15C590(arg0) == 1 || Kind15C590(arg0) == 2) && TargetDistSq15C1C8(arg0) > *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x34) * *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x3C) && !(*(int *)(arg0 + 0x20) & 2))
+        {
+            *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) | 0x2000) & ~0x4000;
+        }
+        else
+        {
+            func_0011A590__FPv(*(int *)(arg0 + 0x15C));
+            QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x11009);
+            QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10001);
+            *(u8 *)(arg0 + 0x13D) = 1;
+            Vec3f *pos = TargetPos15C1C8(arg0);
+            PlayRandomSoundArr8815C890__7AI_Bossii(arg0, pos, TargetVel15C1C8(arg0));
+        }
+    }
+    else if ((*(int *)(*(char **)(arg0 + 0xA0) + 0x18) & 0x100) || Action1B89A0__9AnimModel(*(int *)(arg0 + 0x15C)) == 1)
+    {
+        func_0015F158(arg0);
+        if ((Kind15C590(arg0) == 1 || Kind15C590(arg0) == 2) && TargetDistSq15C1C8(arg0) > *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x34) * *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x3C) && !(*(int *)(arg0 + 0x20) & 2))
+        {
+            QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10006);
+            *(u8 *)(arg0 + 0x13D) = 6;
+            *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) | 0x2000) & ~0x4000;
+        }
+        else if (!(*(int *)(arg0 + 0x134) & 8))
+        {
+            CallItemsVirt318C888__FP12UnkObj18C888(*(char **)(arg0 + 0xA0));
+            *(int *)(arg0 + 0x134) &= ~0x4000;
+        }
+        else if ((*(int *)(arg0 + 0x134) & 4) && (f32)(rand() % 10001) * 0.0001f < *(f32 *)(*(char **)(arg0 + 0x1D8) + 0xE4))
+        {
+            CallItemsVirt318C888__FP12UnkObj18C888(*(char **)(arg0 + 0xA0));
+            *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x4000) | 0x8000;
+        }
+    }
+    int mover = *(int *)(arg0 + 0x1E0);
+    func_00160ED8(mover, TargetVec15C590(arg0));
+}

@@ -630,7 +630,8 @@ void DeleteSema(int); // 0x00239970
 void WaitSema(int); // 0x002399A0
 
 #ifdef NON_MATCHING
-// 0x0023B718: 76 of 87 words differ (-0x80 vs -0x90 stack frame)
+// 0x0023B718: 8 lines of 86 differ: the game computes arg4 & 1 before the first store. Tried it as a local in five places and 19 orders
+// of the stores.
 int func_0023B718(int *arg0, int arg1, int arg2, int arg3, int arg4)
 {
     UnkSlot23B718 *slot = (UnkSlot23B718 *)AllocRpcPacket23B4C8((UnkPool23B4C8 *)&data_002B6940);
@@ -645,7 +646,7 @@ int func_0023B718(int *arg0, int arg1, int arg2, int arg3, int arg4)
         slot->mArg1C = arg0;
         if ((arg4 & 1) == 0)
         {
-            int sp[4];
+            int sp[8]; // the semaphore parameters
             sp[2] = 0;
             sp[1] = 1;
             int sema = CreateSema(sp);

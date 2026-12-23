@@ -1260,3 +1260,15 @@ From the thirteenth round:
 - **A jump table that seems too big:** an empty `case 0: break;` turns the compare tree into the table (`0x001C4290`, `0x001C4238`).
 - **64-bit state bits:** `((int)(state >> 2) & 3)` gives `dsll`/`dsra32` (`0x001E4AE8`, `0x001DA238`).
 - **Virtual calls:** declare a class with virtual methods; reading the vtable by hand changes the registers (`0x001FC638`, `0x001EF020`, `0x001F3CB0`).
+
+From the fourteenth round:
+
+- **A frame 16 bytes too small:** the compiler keeps room for a local that nothing uses. `char unused[8];` (or 16) gives the size
+  (`0x001F6AE8`, `0x001F6A68`, `0x001D9B50`); `try_frame.py` looks for them. When the function has a struct on the stack, the struct may just be larger.
+- **`kind == 1 || kind == 2` becomes one range test.** A `switch` with both cases, or two `if`s in an inline function, may keep two compares (`0x0015C590`).
+- **A range test on values read through pointers:** an inline function with the three values as `f32` parameters loads them all first (`0x002047D0`).
+- **A pointer local moves the instructions that prepare a loop:** write the address in the call instead (`0x0017D310`).
+- **Index order again:** `((T *)(n * 4 + (int)p))->mField` adds the product first (`0x0016F768`).
+- **Counted `do { i--; } while (i != -1);` loops:** a separate variable for the last one changes the registers of all of them (`0x0021EAE8`).
+- **After `cpp_permute.py apply`, take the function out of its `#ifdef`:** `verify.py` does not count a parked function, even with 0 differences.
+  `rank_nonmatching.py` lists those first.

@@ -1586,19 +1586,26 @@ void func_00204948(char *arg0)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x002047D0: 3 of 54 differ: the game loads the pointer at 0x2C before the first comparison.
+static inline int IsBetween2047D0(f32 val, f32 low, f32 high)
+{
+    return low <= val && val <= high;
+}
+
+static inline f32 ValueAt2047D0(char *arg0, int off)
+{
+    return *(f32 *)(*(char **)(arg0 + off) + 0x1C);
+}
+
 void func_002047D0(char *arg0)
 {
     if (*(int *)(arg0 + 0x18) != data_0027B888)
     {
         *(int *)(arg0 + 0x18) = data_0027B888;
         int inside = 0;
-        char *input = *(char **)(arg0 + 0x24);
-        char *low = *(char **)(arg0 + 0x28);
-        char *high = *(char **)(arg0 + 0x2C);
-        f32 val = *(f32 *)(input + 0x1C);
-        if (*(f32 *)(low + 0x1C) <= val && val <= *(f32 *)(high + 0x1C))
+        f32 val = ValueAt2047D0(arg0, 0x24);
+        f32 low = ValueAt2047D0(arg0, 0x28);
+        f32 high = ValueAt2047D0(arg0, 0x2C);
+        if (low <= val && val <= high)
             inside = 1;
         if (inside != *(int *)(arg0 + 0x1C))
         {
@@ -1610,7 +1617,6 @@ void func_002047D0(char *arg0)
         }
     }
 }
-#endif
 
 void HashAddString205150(char *arg0, const char *arg1, int arg2)
 {

@@ -836,14 +836,20 @@ void func_00165D70(UnkObj165D70 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
 }
 
 #ifdef NON_MATCHING
+// 0x00164F28: the game copies the vector at 0xB0 through the stack while it computes the radius.
 void func_00164F28(char *arg0)
 {
-    f32 d0 = *(f32 *)(arg0 + 0xD0);
-    f32 d4 = *(f32 *)(arg0 + 0xD4);
-    f32 r = sqrtf((d0 * d0 + d4 * d4) * 0.25f);
-    *(f32 *)(arg0 + 4) = *(f32 *)(arg0 + 0xB0);
-    *(f32 *)(arg0 + 8) = *(f32 *)(arg0 + 0xB4);
-    *(f32 *)(arg0 + 0xC) = *(f32 *)(arg0 + 0xB8);
+    Vec3f c;
+    Vec3f *src = (Vec3f *)(arg0 + 0xB0);
+    c.x = src->x;
+    c.y = src->y;
+    c.z = src->z;
+    f32 r = sqrtf((*(f32 *)(arg0 + 0xD0) * *(f32 *)(arg0 + 0xD0) + *(f32 *)(arg0 + 0xD4) * *(f32 *)(arg0 + 0xD4)) * 0.25f);
+    Vec3f *dst = (Vec3f *)(arg0 + 4);
+    dst->x = c.x;
+    dst->y = c.y;
+    dst->z = c.z;
     *(f32 *)(arg0 + 0x10) = r;
 }
 #endif
+

@@ -1540,8 +1540,6 @@ int func_001734C0(void *, void *, void *, void *, void *); // 0x001734C0
 struct UnkObj180198;
 void func_00180198(int, UnkObj180198 *);                     // 0x00180198
 
-#ifdef NON_MATCHING
-// 0x0017D310: 2/115 diffs — scheduling swap at +0x07C/+0x090 between $s6 (mCounts284) and $s7 (+0x84).
 void func_0017D310(void *arg0, Scooter *arg1)
 {
     Vec3f sp0;
@@ -1558,10 +1556,6 @@ void func_0017D310(void *arg0, Scooter *arg1)
         }
     }
     arg1->mField35C = -1;
-    Vec3f *vel = (Vec3f *)((char *)arg1 + 0x84);
-    Vec3f *pos = &arg1->mPos78;
-    void *s18c = (char *)arg1 + 0x18C;
-    void *d4 = (char *)arg1 + 0xD4;
     for (int i = 0; i < 1; i++)
     {
         arg1->mField344[i]->Release141A18();
@@ -1577,7 +1571,8 @@ void func_0017D310(void *arg0, Scooter *arg1)
     sp0.y = -1.0f;
     sp0.x = 0.0f;
     sp0.z = 0.0f;
-    func_001734C0(arg1, pos, &sp0, s18c, d4);
+    func_001734C0(arg1, &arg1->mPos78, &sp0, (char *)arg1 + 0x18C, (char *)arg1 + 0xD4);
+    Vec3f *vel = (Vec3f *)((char *)arg1 + 0x84);
     f32 x = *(f32 *)((char *)arg1 + 0x84) * sp20.x;
     f32 y = vel->y * sp20.y;
     f32 z = vel->z * sp20.z;
@@ -1589,7 +1584,6 @@ void func_0017D310(void *arg0, Scooter *arg1)
     p14[1] = y;
     p14[2] = z;
 }
-#endif
 
 void func_0017D4E0(void *arg0, Scooter *arg1)
 {

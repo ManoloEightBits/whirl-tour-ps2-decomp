@@ -1526,8 +1526,6 @@ void QuatSlerp1B4390(f32 *out, f32 *a, f32 *b, f32 t)
 
 void Mat4x4Identity1B38D0(void *);
 
-#ifdef NON_MATCHING
-// 0x001B7868: 5 of 52 differ: the last two arguments are loaded in the other order.
 void func_001B7868(char *arg0, const Mat4x4f *mat, int a, int b, int c, int d, int e, int f, int g, int h, int i, int j)
 {
     if (mat != 0)
@@ -1548,7 +1546,6 @@ void func_001B7868(char *arg0, const Mat4x4f *mat, int a, int b, int c, int d, i
     *(short *)(arg0 + 0x60) = *(short *)(arg0 + 0x5A) = 0;
     *(int *)(arg0 + 0x64) = j;
 }
-#endif
 
 int func_001B5A68(char *arg0, Vec4f *arg1)
 {

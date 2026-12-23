@@ -743,10 +743,9 @@ extern char data_002AB8B8[];
 extern char data_002AB9D8[];
 extern "C" void __builtin_delete(void *);
 
-#ifdef NON_MATCHING
-// 15/61 diffs at 0x001F6AE8: stack frame (-0x60 vs -0x50) and vptr store order in base class dtor.
 void func_001F6AE8(UnkObj1F6AE8 *arg0, int arg1)
 {
+    char unused[8]; // the game keeps room for it in the frame
     arg0->mVt00 = data_002AB8B8;
     arg0->mVec34.~UnkVec1F6AE8();
     arg0->mVec2C.~UnkVec1F6AE8();
@@ -759,7 +758,6 @@ void func_001F6AE8(UnkObj1F6AE8 *arg0, int arg1)
         __builtin_delete(arg0);
     }
 }
-#endif
 
 extern "C" void *func_001F5D88(void *, void *); // 0x001F5D88
 extern "C" int func_001F4448(void *); // 0x001F4448
@@ -855,41 +853,40 @@ struct UnkObj1F6A68
     s8 mField42;            // 0x42
 };
 
-// 14/30 diffs: GAME allocates 0x10 stack frame (likely UnkSub1F7540 ctor) and interleaves stores.
-#ifdef NON_MATCHING
 UnkObj1F6A68 *func_001F6A68(UnkObj1F6A68 *arg0, int arg1)
 {
+    UnkSub1F7540 *sub;
+    char unused[16]; // the game keeps room for it in the frame
     arg0->mVptr00 = data_002AB8B8;
     arg0->mVptr08 = &data_002AA668;
     arg0->mVptr10 = &data_002AA6B0;
     {
-        UnkSub1F7540 *sub = &arg0->mSub24;
+        sub = &arg0->mSub24;
         sub->mField00 = 0;
-        sub->mPtr04 = 0;
         sub->mField02 = 0;
+        sub->mPtr04 = 0;
     }
     {
-        UnkSub1F7540 *sub = &arg0->mSub2C;
+        UnkSub1F7540 *sub;
+        sub = &arg0->mSub2C;
         sub->mField00 = 0;
-        sub->mPtr04 = 0;
         sub->mField02 = 0;
+        sub->mPtr04 = 0;
     }
     {
         UnkSub1F7540 *sub = &arg0->mSub34;
         sub->mField00 = 0;
-        sub->mPtr04 = 0;
         sub->mField02 = 0;
+        sub->mPtr04 = 0;
     }
     arg0->mField04 = arg1;
     arg0->mField42 = 0;
     arg0->mField20 = 0;
     arg0->mField3C = 0;
     arg0->mField3E = 0;
-    arg0->mSelf0C = arg0;
-    arg0->mSelf14 = arg0;
+    arg0->mSelf14 = arg0->mSelf0C = arg0;
     return arg0;
 }
-#endif
 
 void AddToCoreVec901F4700(UnkIVPObj1F48A0 *arg0, Vec3f *arg1)
 {
@@ -1980,18 +1977,19 @@ void PutCoreToSleep1D71F8(char *); // 0x001D71F8
 void func_001F69B8(char *arg0)
 {
     PutCoreToSleep1D71F8(arg0);
-UnkPairA1F7668 p;
-UnkPairA1F7668 u, v;
+    UnkPairA1F7668 p;
+    UnkPairA1F7668 u, v; // not used, but the game keeps room for them in the frame
     for (int i = ((UnkVec1F7668 *)(arg0 + 0x5C))->len() - 1; i >= 0; i--)
     {
         void *e = ((UnkVec1F7668 *)(arg0 + 0x5C))->at(i);
-p.a = *(char **)(arg0 + 0xC);
-p.b = e;
-func_001F54B8(*(void **)(p.a + 0xC), &p);
-p.a = *(char **)(arg0 + 0xC);
-p.b = e;
-func_001DCB50((UnkObjV130 *)p.a, (int)&p);
-}
+        p.a = *(char **)(arg0 + 0xC);
+        p.b = e;
+        func_001F54B8(*(void **)(p.a + 0xC), &p);
+        p.a = *(char **)(arg0 + 0xC);
+        p.b = e;
+        func_001DCB50((UnkObjV130 *)p.a, (int)&p);
+    }
+
 }
 
 extern char data_002ABB78[];

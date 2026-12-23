@@ -2575,3 +2575,41 @@ void func_001996F8(u32 arg0, u32 arg1)
     data_00265CE8.mField14 = 0;
     func_00199738();
 }
+
+void func_00199578(int count, int alignBits, void **outA, void **outB, void **outC, void **outD)
+{
+    int padded = (count + 3) & ~3;
+    int total = padded * 2;
+    int bytes = total * 0xC + padded * 4 + total;
+    UnkObj199C88 *p = &data_00265CE8;
+    u32 align = 1 << alignBits;
+    u32 mask = align - 1;
+    u32 rem = p->mField8 & mask;
+    if (rem != 0)
+        p->mField8 += align - rem;
+    if (p->mField8 + bytes >= p->mField0 + p->mField4)
+    {
+        if (p->mFieldC < p->mField8)
+            p->mFieldC = p->mField8;
+        u32 rem0 = p->mField0 & mask;
+        p->mField8 = p->mField0;
+        if (rem0 != 0)
+            p->mField8 = p->mField0 + (align - rem0);
+    }
+    u32 ptr = p->mField8;
+    u32 ptrB = ptr + padded * 0xC;
+    u32 ptrC = ptrB + padded * 0xC;
+    u32 ptrD = ptrC + padded * 4;
+    p->mField8 = ptr + bytes;
+    *outA = (void *)ptr;
+    *outB = (void *)ptrB;
+    *outC = (void *)ptrC;
+    *outD = (void *)ptrD;
+    if (count < padded)
+    {
+        memset((void *)(ptr + count * 0xC), 0, (padded - count) * 0xC);
+        memset((void *)(ptrB + count * 0xC), 0, (padded - count) * 0xC);
+        memset((void *)(ptrC + count * 4), 0, (padded - count) * 4);
+        memset((void *)(ptrD + count * 2), 0, (padded - count) * 2);
+    }
+}

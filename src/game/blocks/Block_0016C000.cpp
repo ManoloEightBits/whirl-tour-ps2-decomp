@@ -150,3 +150,66 @@ void *func_0016FCF0(int arg0, int arg1, char *arg2)
     }
     return obj;
 }
+
+extern "C" void InitTimeRange1AFB60__FPcff(void *, f32, f32);                       // 0x001AFB60
+extern "C" void AddControllerToCore1FA148__FP14IVP_ControllerPv(void *, void *); // 0x001FA148
+extern char D_002A4478[];
+
+struct UnkKey16F768
+{
+    char pad00;
+    u8 mStride01;
+    char pad02[0xA];
+    u16 mCount0C;
+    f32 mFirst10[1];
+};
+
+// Constructor: moves an object along two curves, between the first and the last time of both.
+char *func_0016F768(char *arg0, char *arg1, UnkKey16F768 *arg2, UnkKey16F768 *arg3, int arg4)
+{
+    *(void **)arg0 = D_002A4478;
+    *(int *)(arg0 + 4) = 1;
+    *(void **)(arg0 + 0xC) = *(void **)(arg1 + 0x9C);
+    *(char **)(arg0 + 8) = arg1;
+    *(int *)(arg0 + 0x18) = arg4;
+    *(void **)(arg0 + 0x10) = arg2;
+    *(void **)(arg0 + 0x14) = arg3;
+    f32 first = 0.0f;
+    f32 last = 0.0f;
+    if (arg2 != 0)
+    {
+        first = arg2->mFirst10[0] <? first;
+        last = ((UnkKey16F768 *)((arg2->mCount0C - 1) * arg2->mStride01 * 4 + (int)arg2))->mFirst10[0] >? last;
+    }
+    if (arg3 != 0)
+    {
+        first = arg3->mFirst10[0] <? first;
+        last = ((UnkKey16F768 *)((arg3->mCount0C - 1) * arg3->mStride01 * 4 + (int)arg3))->mFirst10[0] >? last;
+    }
+    InitTimeRange1AFB60__FPcff(arg0 + 0x38, first, last);
+    Vec4f rot;
+    Vec3f pos;
+    GetObjectTransformNow1F3F30__FiPvT1(*(void **)(arg0 + 8), &rot, &pos);
+    do
+    {
+    f32 px = pos.x;
+    f32 py = pos.y;
+    f32 pz = pos.z;
+    *(f32 *)(arg0 + 0x1C) = px;
+    *(f32 *)(arg0 + 0x20) = py;
+    *(f32 *)(arg0 + 0x24) = pz;
+    } while (0);
+    do
+    {
+    f32 x = rot.x;
+    f32 y = rot.y;
+    f32 z = rot.z;
+    f32 w = rot.w;
+    *(f32 *)(arg0 + 0x28) = x;
+    *(f32 *)(arg0 + 0x2C) = y;
+    *(f32 *)(arg0 + 0x30) = z;
+    *(f32 *)(arg0 + 0x34) = w;
+    } while (0);
+    AddControllerToCore1FA148__FP14IVP_ControllerPv(arg0, *(void **)(arg0 + 0xC));
+    return arg0;
+}

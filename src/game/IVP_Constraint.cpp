@@ -86,7 +86,7 @@ void IVP_Constraint::ChangeFixingPoint_Slot9(const void *)
     printf("You are changing the fixing point of a constraint which does not exist.\n");
 }
 
-void IVP_Constraint::ChangeTranslationAxes_Slot10()
+void IVP_Constraint::ChangeTranslationAxes_Slot10(int)
 {
     printf("You are changing the translation axes of a constraint which does not exist.\n");
 }
@@ -116,7 +116,7 @@ void IVP_Constraint::ChangeMaxForce(int, f32)
     printf("You are changing a maxforce define of a constraint which does not exist.\n");
 }
 
-void IVP_Constraint::ChangeRotationAxes_Slot16()
+void IVP_Constraint::ChangeRotationAxes_Slot16(int)
 {
     printf("You are changing the rotation axes of a constraint which does not exist.\n");
 }

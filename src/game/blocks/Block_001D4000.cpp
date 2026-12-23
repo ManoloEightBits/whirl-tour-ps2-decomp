@@ -1342,8 +1342,6 @@ struct UnkPair1D5570
 };
 
 // Constructor of IVP_Ball (0x001DC7A0 allocates it).
-#ifdef NON_MATCHING
-// 0x001D5570: 3 of 43 differ: the store at 0x84 comes after the two float loads in the game. Tried do/while around each group.
 char *func_001D5570(char *arg0, char *arg1, f32 *arg2, char *arg3, void *arg4, int arg5)
 {
     func_001F37D8(arg0, (int)arg1, 0, (int)arg3, arg4, arg5);
@@ -1358,4 +1356,3 @@ char *func_001D5570(char *arg0, char *arg1, f32 *arg2, char *arg3, void *arg4, i
     func_001DCA60(*(char **)(*(char **)(arg0 + 0x9C) + 0xC), (int)&p);
     return arg0;
 }
-#endif

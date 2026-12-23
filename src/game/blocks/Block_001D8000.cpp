@@ -1114,16 +1114,13 @@ void func_001D8D40(char *arg0, const f32 *arg1, char *arg2)
 
 #include "common/vu0.h"
 
-#ifdef NON_MATCHING
-// 0x001D9B50: still differs from the game.
-// 2026-12-23: the body was rewritten; 8 of 9 words differ (counts above are older).
 void func_001D9B50(char *arg0)
 {
+    char unused[16]; // the game keeps room for it in the frame
     VuCopy(arg0 + 0xA0, *(char **)(arg0 + 0x1C4));
     *(Quat1D9B50 *)(arg0 + 0xF0) = *(Quat1D9B50 *)(*(char **)(arg0 + 0x1C4) + 0x10);
     *(int *)(arg0 + 0x1C4) = 0;
 }
-#endif
 
 void func_001D9788(char *arg0, const f32 *arg1)
 {

@@ -496,24 +496,21 @@ int SOUND_SetChannelPitch1A6368(unsigned int arg0)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 0x001A6458: 3 of 64 differ: a load one place earlier, and lh where ours has lhu.
 int SOUND_SetChannelPitch1A6458(unsigned int arg0)
 {
     if (arg0 >= 0x30)
         return -1;
-    int *p = &data_00279360[arg0];
-    if (*p != 0)
+    if (data_00279360[arg0] != 0)
     {
-        *p = 0;
+        data_00279360[arg0] = 0;
         StartCmdInl(3);
         SOUND_PUSH(arg0);
-        SOUND_PUSH(data_002792A0[arg0]);
+        s16 pitch = (s16)data_002792A0[arg0];
+        SOUND_PUSH(pitch);
         SOUND_EndCommand();
     }
     return 0;
 }
-#endif
 
 extern int data_00279190[];
 void ClearCounters1A5800(void)

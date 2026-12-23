@@ -1483,3 +1483,113 @@ void func_0012D278(char *arg0, int arg1)
         }
     }
 }
+
+extern "C" void func_0012DA38(void *, void *);          // 0x0012DA38
+extern "C" int Method14EF90__12UnkObj14EF90(void *);    // 0x0014EF90
+extern "C" int func_001524D8__FP9Obj1524D8(void *);     // 0x001524D8
+extern "C" void Mat4x4FromQuat1B3BE8__FPvN20(void *, void *, void *); // 0x001B3BE8
+extern "C" void Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(void *, void *, void *); // 0x001B3EC8
+extern "C" void Mat4x4Copy1B3900__FP7Mat4x4fPC7Mat4x4f(void *, void *); // 0x001B3900
+
+struct UnkAnim12DE00
+{
+    char mMatrix00[0x40];
+    char mWorld40[0x40];
+    char *mParent80;
+    Vec3f mPos84;
+    Vec4f mRot90;
+    f32 mTimeA0;
+    char padA4[0x20];
+    u8 *mTrackPosC4;
+    u8 *mTrackRotC8;
+    u16 mKeyPosCC;
+    u16 mKeyRotCE;
+    int mFlagsD0; // 8: the parent is of the other kind; 0x10: it moved in this frame
+};
+
+struct UnkAnims12DE00
+{
+    int mField00;
+    int mCount04;
+    UnkAnim12DE00 **mItems08;
+
+    int len() { return mCount04; }
+};
+
+static inline int IsNear12DE00(const Vec3f &a, const Vec3f &b)
+{
+    if (fabsf(a.x - b.x) < 0.0001f && fabsf(a.y - b.y) < 0.0001f && fabsf(a.z - b.z) < 0.0001f)
+        return 1;
+    return 0;
+}
+
+static inline int ParentMoved12DE00(UnkAnim12DE00 *obj)
+{
+    if (obj->mFlagsD0 & 8)
+        return Method14EF90__12UnkObj14EF90(obj->mParent80);
+    return func_001524D8__FP9Obj1524D8(obj->mParent80);
+}
+
+// Moves every object along its curves and marks and reports the ones that changed.
+#ifdef NON_MATCHING
+// 0x0012DE00: 15 of 184 differ: the game keeps the count of the first loop for the second one, and a copy of the position's address.
+// Tried a local count in both loops, a second pointer, the forms of its sibling 0x0018BAB8.
+void func_0012DE00(int arg0, f32 dt)
+{
+    if (dt != 0.0f)
+    {
+        int i;
+        UnkAnims12DE00 *list = (UnkAnims12DE00 *)arg0;
+        for (i = 0; i < list->len(); i++)
+        {
+            UnkAnim12DE00 *obj = list->mItems08[i];
+            Vec3f oldPos;
+            Vec4f oldRot;
+            obj->mFlagsD0 &= ~0x10;
+            obj->mTimeA0 += dt * 4800.0f;
+            Vec3f *pos = &obj->mPos84;
+            oldPos.x = pos->x;
+            oldPos.y = pos->y;
+            oldPos.z = pos->z;
+            oldRot.x = obj->mRot90.x;
+            oldRot.y = obj->mRot90.y;
+            oldRot.z = obj->mRot90.z;
+            oldRot.w = obj->mRot90.w;
+            if (obj->mTrackPosC4 != 0)
+            {
+                do
+                {
+                    EvalCurve1AF368(obj->mTrackPosC4, &obj->mKeyPosCC, (int)&obj->mTimeA0, (int)pos);
+                } while (0);
+            }
+            if (obj->mTrackRotC8 != 0)
+                EvalCurve1AF368(obj->mTrackRotC8, &obj->mKeyRotCE, (int)&obj->mTimeA0, (int)&obj->mRot90);
+            if (IsNear12DE00(oldPos, *pos) == 0 ||
+                fabsf(oldRot.x - obj->mRot90.x) >= 0.0001f ||
+                fabsf(oldRot.y - obj->mRot90.y) >= 0.0001f ||
+                fabsf(oldRot.z - obj->mRot90.z) >= 0.0001f ||
+                fabsf(oldRot.w - obj->mRot90.w) >= 0.0001f)
+            {
+                obj->mFlagsD0 |= 0x10;
+                Mat4x4FromQuat1B3BE8__FPvN20(obj, &obj->mRot90, &obj->mPos84);
+            }
+            if (obj->mParent80 != 0 &&
+                ParentMoved12DE00(obj))
+            {
+                obj->mFlagsD0 |= 0x10;
+                Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(obj->mWorld40, obj, obj->mParent80 + 0x20);
+            }
+            else
+            {
+                Mat4x4Copy1B3900__FP7Mat4x4fPC7Mat4x4f(obj->mWorld40, obj);
+            }
+        }
+        for (i = 0; i < list->len(); i++)
+        {
+            UnkAnim12DE00 *obj = list->mItems08[i];
+            if (obj->mFlagsD0 & 0x10)
+                func_0012DA38(list, obj);
+        }
+    }
+}
+#endif

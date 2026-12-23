@@ -787,55 +787,6 @@ int func_001F9DE8(char *arg0, int arg1)
     return i;
 }
 
-static inline int IndexOf1F8628(char *v, int id)
-{
-    int i;
-    for (i = *(u16 *)(v + 2) - 1; i >= 0; i--)
-    {
-        if (**(int **)(*(int *)(v + 4) + i * 4) == id)
-            break;
-    }
-    return i;
-}
-
-static inline char *At1F8628(char *v, int i)
-{
-    return ((char **)*(int *)(v + 4))[i];
-}
-
-static inline void RemoveAt1F8628(char *v, int i)
-{
-    for (int k = i; k < *(u16 *)(v + 2) - 1; k++)
-        (*(int **)(v + 4))[k] = (*(int **)(v + 4))[k + 1];
-    *(u16 *)(v + 2) -= 1;
-}
-
-#ifdef NON_MATCHING
-// 0x001F8628: 62 of 66 words differ
-// 2026-12-23: the body was rewritten; 61 of 70 words differ (counts above are older).
-void func_001F8628(char *arg0, int arg1)
-{
-    int s0 = IndexOf1F8628(arg0 + 0x1C, arg1);
-    char *s1 = At1F8628(arg0 + 0x1C, s0);
-    if (s1 != 0)
-    {
-        char *s2 = s1 + 4;
-        void *a0 = *(void **)(s2 + 4);
-        if (a0 != s1 + 0xC)
-        {
-            if (a0 != 0)
-            {
-                ActionFree20A0E8(a0);
-            }
-            *(int *)(s2 + 4) = 0;
-            *(u16 *)(s1 + 4) = 0;
-        }
-        *(u16 *)(s2 + 2) = 0;
-        __builtin_delete(s1);
-    }
-    RemoveAt1F8628(arg0 + 0x1C, s0);
-}
-#endif
 
 void func_001F9C60(char *);
 int func_001F7FC8(void *);
@@ -1474,4 +1425,40 @@ void func_001F8B88(int arg0, void *arg1, int key)
         }
         ((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->removeAtShift(i);
     }
+}
+
+void func_001F8628(char *, int); // 0x001F8628
+
+// Takes arg1 out of the object and out of every element whose key it lists; the object goes when it is left empty.
+extern "C" void func_001F8328(int arg0, char *arg1)
+{
+    RemoveElem1F9EE8((UnkObj1F9EE8 *)arg0, (int)arg1);
+    for (int i = ((UnkVec1F9AA0 *)(arg1 + 0x160))->len() - 1; i >= 0; i--)
+    {
+        int key = (int)((UnkVec1F9AA0 *)(arg1 + 0x160))->at(i);
+        UnkElem1F9AA0 *el = (UnkElem1F9AA0 *)((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->at(FindKey1F89E8((char *)arg0, key));
+        UnkVec1F9AA0 *v = &el->mVec04;
+        v->removeAt(v->find(arg1));
+        if (el->mVec04.len() == 0)
+            func_001F8628((char *)arg0, key);
+    }
+    if (((UnkVec1F9AA0 *)((char *)arg0 + 0xC))->len() == 0)
+    {
+        func_001FA3F0(*(int *)(*(char **)(arg1 + 0xC) + 8), arg0);
+        if (arg0 != 0)
+            func_001F84D8((char *)arg0, 3);
+    }
+}
+
+// Takes the element with that key out of the table and deletes it.
+void func_001F8628(char *arg0, int key)
+{
+    int i = FindKey1F89E8(arg0, key);
+    UnkElem1F9AA0 *el = (UnkElem1F9AA0 *)((UnkVec1F9AA0 *)(arg0 + 0x1C))->at(i);
+    if (el != 0)
+    {
+        el->mVec04.release(el->mInline0C);
+        __builtin_delete(el);
+    }
+    ((UnkVec1F9AA0 *)(arg0 + 0x1C))->removeAtShift(i);
 }

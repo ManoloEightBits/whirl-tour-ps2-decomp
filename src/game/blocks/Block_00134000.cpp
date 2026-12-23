@@ -1158,15 +1158,13 @@ int CreateSceneRoot198090(int);
 f32 GetVideoModeField18150AB8();
 int func_00115908(f32);
 
-// 0x00136910: 57/82 diffs; zero-init scheduling & lui hoisting of func_00136EC0.
-// 2026-12-23: the body was rewritten; 4 of 85 words differ (counts above are older).
 #ifdef NON_MATCHING
-// 0x00136910: 4 lines of 85 differ: two stores one place away (0xC of the node and 0x6C).
+// 0x00136910: 2 of 85 differ: one store one place away. Tried every place for it and the do/while groups at the end.
 void *func_00136910(int arg0)
 {
     char *v0 = (char *)func_001BC9D0__FPvi((int)&func_00136628, 0x74);
     char *s0 = 0;
-    if (v0 != 0)
+    if (v0)
     {
         SetNodeKey1BCD80(v0, 0xBB8);
         s0 = *(char **)(v0 + 0x14);
@@ -1183,14 +1181,12 @@ void *func_00136910(int arg0)
         *(int *)(s0 + 0x18) = 0;
         f32 *v = (f32 *)(s0 + 0x40);
         f32 zero = 0.0f;
-        v[0] = zero;
         *(int *)(s0 + 0x1C) = 0;
+        v[0] = zero;
         *(int *)(s0 + 0x34) = 0;
-        *(int *)(s0 + 0x38) = 0;
-        *(int *)(s0 + 0x20) = 0;
+        *(int *)(s0 + 0x20) = *(int *)(s0 + 0x38) = 0;
         v[5] = zero;
-        v[1] = zero;
-        v[2] = zero;
+        v[2] = v[1] = zero;
         v[4] = zero;
         *(int *)(s0 + 0x3C) = 0;
         v[3] = zero;
@@ -1202,10 +1198,11 @@ void *func_00136910(int arg0)
         *(void **)(s0 + 0x6C) = 0;
         *(int *)(s0 + 0x70) = 0;
         *(int *)(s0 + 0x1C) = CreateSceneRoot198090(0);
-        do
-        {
+        do {
             *(int *)(s0 + 0x18) = func_00115908(GetVideoModeField18150AB8());
-            *(char **)(s0 + 0x6C) = v0;
+            do {
+                *(char **)(s0 + 0x6C) = v0;
+            } while (0);
             *(void **)(v0 + 0xC) = (void *)&func_00136EC0__FP12UnkObj136EC0;
         } while (0);
     }
