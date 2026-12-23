@@ -718,7 +718,6 @@ static inline int Fill1C50A0(UnkObj1C50A0 *arg0, u8 **arg1, u32 *arg2, u32 arg3)
     return arg0->mPos10 == arg3;
 }
 
-#ifdef NON_MATCHING
 int func_001C4D20(void *arg0Void, u8 *arg1, u32 arg2)
 {
     char *arg0 = (char *)arg0Void;
@@ -734,8 +733,10 @@ int func_001C4D20(void *arg0Void, u8 *arg1, u32 arg2)
         *(int *)(arg0 + 0) = 1;
         *(u32 *)(arg0 + 0x10) = 0;
     case 1:
-        while (Fill1C50A0((UnkObj1C50A0 *)arg0, &arg1, &arg2, 4) != 0)
+        while (1)
         {
+            if (Fill1C50A0((UnkObj1C50A0 *)arg0, &arg1, &arg2, 4) == 0)
+                break;
             int s3 = *(int *)*(void **)(arg0 + 0xC);
             if (s3 == 0)
             {
@@ -755,7 +756,6 @@ int func_001C4D20(void *arg0Void, u8 *arg1, u32 arg2)
     }
     return *(int *)(arg0 + 0) == 2;
 }
-#endif
 
 static inline void SetVec1C4130(f32 *v, f32 x, f32 y, f32 z)
 {
@@ -995,3 +995,56 @@ void func_001C5DE8(Mat3x3f1C5DE8 *arg0, f32 *arg1, f32 *arg2)
     *arg0 = sp0;
 }
 #endif
+
+extern "C" int printf(const char *, ...);
+
+// The two objects of a pair are printed through their sixth virtual method.
+struct UnkSyn1C7348
+{
+    int mField00;
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+};
+
+struct UnkNode1C7348
+{
+    char pad00[0x18];
+    UnkSyn1C7348 mSyn18;         // 0x18
+    char pad20[0x54];
+    UnkNode1C7348 *mNext74;      // 0x74
+};
+
+struct UnkObj1C7348
+{
+    char pad00[0x8];
+    UnkNode1C7348 *mFirst08;     // 0x08
+    char pad0C[0x8];
+    UnkNode1C7348 *mFirst14;     // 0x14
+};
+
+void func_001C7348(UnkObj1C7348 *arg0)
+{
+    printf("\n--------------------------\n");
+    for (UnkNode1C7348 *n = arg0->mFirst08; n != 0; n = n->mNext74)
+    {
+        UnkSyn1C7348 *s = &n->mSyn18;
+        printf("syn0: ");
+        s->Slot6();
+        printf("\nsyn1: ");
+        s->Slot6();
+        printf("\n");
+    }
+    for (UnkNode1C7348 *n = arg0->mFirst14; n != 0; n = n->mNext74)
+    {
+        UnkSyn1C7348 *s = &n->mSyn18;
+        printf("syn0: ");
+        s->Slot6();
+        printf("\nsyn1: ");
+        s->Slot6();
+        printf("\n");
+    }
+}

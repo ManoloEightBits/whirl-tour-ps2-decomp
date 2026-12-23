@@ -1225,8 +1225,6 @@ static inline f32 Dot1DF588(const f32 *a, const f32 *b)
 
 // Contacts of one group whose directions are almost the same share their push: works out the change of each
 // pair first and applies all of them at the end.
-#ifdef NON_MATCHING
-// 0x001DF588: one instruction short: the game has a nop after the first load of the epilogue. The rest matches.
 void func_001DF588(char *arg0, char *arg1)
 {
     int n = GetField2b__12UnkObj1E1700(arg0);
@@ -1252,6 +1250,7 @@ void func_001DF588(char *arg0, char *arg1)
     }
     for (i = 0; i < n; i++)
     {
+        { int gone = 0; while (gone) gone = 0; }
         char *c = list[i];
         f32 *s = sum[i];
         char *pair = *(char **)(c + 0x40);
@@ -1259,7 +1258,6 @@ void func_001DF588(char *arg0, char *arg1)
         *(f32 *)(c + 0x3C) += Dot1DF588(s, (f32 *)(pair + 0x90));
     }
 }
-#endif
 
 extern "C" void func_001EF020(char *, char **);
 extern "C" f32 VecNormalize2081A0__FP5Vec3f(void *);

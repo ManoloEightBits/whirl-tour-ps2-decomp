@@ -62,6 +62,7 @@ from whirl_paths import REPO, WORK, COMPILERS  # noqa: E402,F401
 import whirl_paths  # noqa: E402
 import extract_rtti as e  # noqa: E402
 import inspect_tu as itu  # noqa: E402
+import loop_forms  # noqa: E402
 import m2c_ee  # noqa: E402
 import verify  # noqa: E402
 
@@ -168,6 +169,14 @@ def prelude(draft):
     """PRELUDE plus the structure copies the draft uses."""
     sizes = sorted({int(n) for n in COPY.findall(draft)})
     return PRELUDE + (VU0_DEFS if re.search(r'\bVu[A-Z]', draft) else '') + ''.join(COPY_DEF % ((n // 4,) + (n,) * 4) for n in sizes)
+
+
+def draft_path(addr):
+    """The best C text for a function: the form draft_rules.py saved, unless the draft was made again after it."""
+    draft, form = OUT / 'drafts' / ('%08X.c' % addr), OUT / 'forms' / ('%08X.c' % addr)
+    if form.is_file() and draft.is_file() and form.stat().st_mtime >= draft.stat().st_mtime:
+        return form
+    return draft
 
 
 def region_of(addr):
@@ -320,8 +329,11 @@ class Sweep:
             return None, (p.stderr.strip().splitlines() or ['m2c failed'])[-1][:120]
         return p.stdout, None
 
-    def compile(self, addr, draft):
-        """Returns (words, relocs {index: (kind, symbol)}, None, '') or (None, None, error, stderr)."""
+    def compile(self, addr, draft, names=None):
+        """Returns (words, relocs {index: (kind, symbol)}, None, '') or (None, None, error, stderr).
+
+        With `names`, several functions of one text (forms of a draft under other names): the first value is
+        {name: (words, relocs)}."""
         comp = Path(self.args.compilers).resolve()
         comp_name = verify.compiler_for_addr(addr)
         tool_dir = comp / comp_name / verify.tool_dir_for(comp_name)
@@ -350,6 +362,14 @@ class Sweep:
             code = obj.contents(text)
             relocs = obj.relocations(ti)
             symbols = obj.symbols()
+            if names:
+                found = {}
+                for name, value, size, kind, shndx in symbols:
+                    if name in names and shndx == ti:
+                        found[name] = (trim(struct.unpack_from('<%dI' % (size // 4), code, value), 0),
+                                       {(pos - value) // 4: (k, symbols[sym][0]) for pos, (k, sym) in relocs.items()
+                                        if value <= pos < value + size})
+                return found, None, None, ''
             want = 'func_%08X' % addr
             for name, value, size, kind, shndx in symbols:
                 if name == want and shndx == ti:
@@ -454,6 +474,7 @@ class Sweep:
         draft = re.sub(r'\.L([0-9A-Fa-f]{8})\b',
                        lambda m: self.addr_to_sym.get(int(m.group(1), 16), 'func_' + m.group(1)), draft)
         draft, filled = fill_params(draft, addr)
+        draft = loop_forms.byte_steps(draft)  # `p += 4` on an s32 * means bytes; never made a draft worse (2026-12-23)
         if 'unknown instruction' in draft:
             insns = sorted(set(re.findall(r'unknown instruction: (\S+)', draft)))
             row.update(status='asm', note=' '.join(insns)[:120])
@@ -621,7 +642,7 @@ def cmd_show(args):
     addr = int(args.addr, 16)
     row = load_results().get(addr)
     print('\t'.join('%s=%s' % (c, row[c]) for c in COLUMNS) if row else 'no result for %08X' % addr)
-    draft = OUT / 'drafts' / ('%08X.c' % addr)
+    draft = draft_path(addr)
     if draft.is_file():
         print(draft.read_text().rstrip())
     return 0

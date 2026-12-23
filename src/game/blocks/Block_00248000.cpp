@@ -248,7 +248,7 @@ void func_00249B90(u32 arg0)
 u32 func_002527F8(int, int); // 0x002527F8
 void func_00252848(int); // 0x00252848
 int func_00252740(int, int); // 0x00252740
-void func_0024B4C8(int, int *); // 0x0024B4C8
+int func_0024B4C8(int, int *); // 0x0024B4C8
 
 int func_0024B378(int arg0, int *arg1)
 {
@@ -1001,4 +1001,17 @@ int func_00249530(void)
         return -0x79;
     }
     return data_002BA4C0[0];
+}
+
+int func_0024B4C8(int arg0, int *arg1)
+{
+    func_002527F8(arg0, 0x38);
+    func_002527F8(arg0, 0x28);
+    while (1)
+    {
+        if (func_00252740(arg0, 1) != 1)
+            break;
+        func_002527F8(arg0, 0x18);
+    }
+    return 1;
 }

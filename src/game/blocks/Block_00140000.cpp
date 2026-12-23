@@ -1647,3 +1647,50 @@ Pool142260::Pool142260()
     mField208 = 0;
     mField20A = 0;
 }
+
+struct DynArray1BB0D0
+{
+    int GetCount(); // 0x001BB0D0
+};
+void func_001417B0(void *); // 0x001417B0
+void func_00141808(void *); // 0x00141808
+void *ArrayGetElement1BB098(void *, int);
+
+struct UnkObj1424C8
+{
+    char pad000[0x208];
+    s16 mPaused208;               // 0x208
+    DynArray1BB0D0 *mSounds20C;   // 0x20C
+};
+
+struct UnkElem1424C8
+{
+    char pad00[0x24];
+    void *mField24;               // 0x24
+    char pad28[0x4];
+    int mFlags2C;                 // 0x2C
+};
+
+void func_001424C8(int arg0)
+{
+    UnkObj1424C8 *o = (UnkObj1424C8 *)arg0;
+    for (int i = 0; i < o->mSounds20C->GetCount(); i++)
+    {
+        UnkElem1424C8 *e = *(UnkElem1424C8 **)ArrayGetElement1BB098(o->mSounds20C, i);
+        if (e->mFlags2C & 0x20)
+            func_001417B0(e->mField24);
+    }
+    o->mPaused208 = 1;
+}
+
+void func_00142568(int arg0)
+{
+    UnkObj1424C8 *o = (UnkObj1424C8 *)arg0;
+    for (int i = 0; i < o->mSounds20C->GetCount(); i++)
+    {
+        UnkElem1424C8 *e = *(UnkElem1424C8 **)ArrayGetElement1BB098(o->mSounds20C, i);
+        if (e->mFlags2C & 0x20)
+            func_00141808(e->mField24);
+    }
+    o->mPaused208 = 0;
+}

@@ -353,7 +353,6 @@ void func_0014BFD8(char *arg0)
 }
 
 // 2/140 scheduling diffs at +0x19C..+0x1A0 (lwc1 $f2 vs swc1 $f1 in Vec3 copy).
-#ifdef NON_MATCHING
 int func_001495D0(char *arg0, int arg1, int arg2, char *arg3)
 {
     if (*(int *)(arg0 + 0xC) == *(int *)(arg3 + 0xA4))
@@ -393,14 +392,12 @@ int func_001495D0(char *arg0, int arg1, int arg2, char *arg3)
                                 func_001F3620__FP22IVP_Real_Object_Fieldsi(GetPhysObj14CB80__7ActBody(*(void **)(v0 + 8)), *(void **)(v0 + 0x20));
                                 *(int *)(v0 + 0x24) = s6;
                                 *(int *)(v0 + 0x28) = FindResourceOfType3_1262E0__Fi(HashStringCRC32__FPCc("mesh | data | specular 01"));
-                                f32 *dst = (f32 *)(v0 + 0x2C);
                                 f32 *src = (f32 *)(arg0 + 0x18);
+                                f32 *dst = (f32 *)(v0 + 0x2C);
                                 *(f32 *)(v0 + 0x2C) = *(f32 *)(arg0 + 0x18);
-                                f32 z = src[2];
-                                f32 y = src[1];
-                                dst[1] = y;
-                                dst[2] = z;
-                                *(f32 *)(v0 + 0x38) = *(f32 *)(arg0 + 0x24);
+                                dst[1] = src[1];
+                                dst[2] = src[2];
+                                do { *(f32 *)(v0 + 0x38) = *(f32 *)(arg0 + 0x24); } while (0);
                                 *(f32 *)(v0 + 0x3C) = *(f32 *)(arg0 + 0x28);
                                 *(f32 *)(v0 + 0x40) = *(f32 *)(arg0 + 0x2C);
                                 *(f32 *)(v0 + 0x44) = *(f32 *)(arg0 + 0x30);
@@ -427,7 +424,6 @@ int func_001495D0(char *arg0, int arg1, int arg2, char *arg3)
     }
     return 1;
 }
-#endif
 
 extern int gGameCtx262250;
 extern char data_001474A8[];

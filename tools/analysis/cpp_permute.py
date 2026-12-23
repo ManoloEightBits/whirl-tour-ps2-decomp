@@ -3,7 +3,7 @@
 
 Usage:
   cpp_permute.py run [--min-diffs N] [--max-diffs N] [--file SUBSTR] [--only NAME|ADDR ...] [--seconds S]
-                     [--per-func S] [--groups] [-w WORKERS] [--seed N]
+                     [--per-func S] [--groups] [--loops] [-w WORKERS] [--seed N]
   cpp_permute.py report
   cpp_permute.py apply [--matches] NAME|ADDR ... | --all
   cpp_permute.py simplify [-w WORKERS] [NAME|ADDR ...]
@@ -718,6 +718,73 @@ def group_candidates(body):
     return ['\n'.join(l) for l in out]
 
 
+EMPTY_LOOPS = ['for (int gone = 0; gone; gone = 0) ;', '{ int gone = 0; while (gone) gone = 0; }', '{ int gone = 0; do { } while (gone); }',
+               'while (1) { break; }', 'for (int gone = 0; gone < 0; gone++) ;', 'for (int gone = 0; gone < 1; gone++) ;', 'do { } while (0);']
+
+
+def loop_parts(head):
+    """(start, test, step) of a `for (...)` or `while (...)` line, else None."""
+    m = re.fullmatch(r'\s*while \((.*)\)', head)
+    if m:
+        return '', m[1], ''
+    m = re.fullmatch(r'\s*for \((.*)\)', head)
+    parts = m[1].split(';') if m else []
+    return tuple(x.strip() for x in parts) if len(parts) == 3 else None
+
+
+def loop_candidates(body):
+    """Bodies whose loops start in other places: the compiler aligns the first label of a loop with a `nop`, so one missing or
+    left over says that a loop starts there in the game and not here, or the reverse. Adds loops that never repeat between any two
+    statements and around each run of them, and writes each loop in its other forms, the `goto` one included."""
+    lines, out = body.split('\n'), []
+    spans = list(statements(lines))
+    ends = {b for _, b in spans} | {a for a, _ in spans}
+    for at in sorted(ends):
+        near = [a for a, b in spans if a == at or b == at]
+        ind = indent_of(lines[near[0]])
+        out += [lines[:at] + [ind + form] + lines[at:] for form in EMPTY_LOOPS]
+    by_start = dict(spans)
+    for a in by_start:
+        b, runs = a, 0
+        while b in by_start and runs < 8:
+            b, runs = by_start[b], runs + 1
+            ind, inner = indent_of(lines[a]), ['    ' + l for l in lines[a:b]]
+            if any(re.match(r'\s*(?:%s) \w+( = .*)?;' % TYPE, l) for l in lines[a:b]):
+                continue
+            out.append(lines[:a] + [ind + 'do', ind + '{'] + inner + [ind + '} while (0);'] + lines[b:])
+            out.append(lines[:a] + [ind + 'while (1)', ind + '{'] + inner + [ind + '    break;', ind + '}'] + lines[b:])
+            out.append(lines[:a] + [ind + 'for (int gone = 0; gone < 1; gone++)', ind + '{'] + inner + [ind + '}'] + lines[b:])
+            out.append(lines[:a] + [ind + '{', ind + '    int gone = 0;', ind + '    do', ind + '    {'] + ['    ' + l for l in inner]
+                       + [ind + '    } while (gone);', ind + '}'] + lines[b:])
+    for a, b in spans:
+        parts = loop_parts(lines[a])
+        if not parts or not parts[1]:
+            continue
+        ind, (start, test, step) = indent_of(lines[a]), parts
+        inner = lines[a + 1:b]
+        if inner and inner[0].strip() == '{':
+            inner = inner[1:-1]
+        if any(re.search(r'\bcontinue\b', l) for l in inner):
+            continue
+        pre = [ind + '    ' + start + ';'] if start else []
+        go = inner + ([ind + '    ' + step + ';'] if step else [])
+        deep = ['    ' + l for l in go]
+        leaves = any(re.search(r'\bbreak;', l) for l in inner)
+        n = 'again_%d' % a
+        forms = [pre + [ind + '    while (%s)' % test, ind + '    {'] + deep + [ind + '    }'],
+                 pre + [ind + '    if (%s)' % test, ind + '    {', ind + '        do', ind + '        {'] + ['    ' + l for l in deep]
+                 + [ind + '        } while (%s);' % test, ind + '    }'],
+                 pre + [ind + '    do', ind + '    {'] + deep + [ind + '    } while (%s);' % test],
+                 pre + [ind + '    while (1)', ind + '    {', ind + '        if (!(%s))' % test, ind + '            break;'] + deep + [ind + '    }']]
+        if not leaves:
+            forms += [pre + [ind + '    if (%s)' % test, ind + '    {', n + ':'] + deep + [ind + '        if (%s)' % test,
+                                                                                        ind + '            goto %s;' % n, ind + '    }'],
+                      pre + [n + ':'] + go + [ind + '    if (%s)' % test, ind + '        goto %s;' % n],
+                      pre + [n + ':', ind + '    if (%s)' % test, ind + '    {'] + deep + [ind + '        goto %s;' % n, ind + '    }']]
+        out += [lines[:a] + [ind + '{'] + f + [ind + '}'] + lines[b:] for f in forms]
+    return ['\n'.join(l) for l in out]
+
+
 def group_search(row, args, game, base, addresses, work, stop_at):
     """Beam search with group_candidates(), from the body as it is and from the body without its do/while(0)."""
     rng = random.Random('%s/%s' % (args.seed, row['sym']))
@@ -732,7 +799,7 @@ def group_search(row, args, game, base, addresses, work, stop_at):
     beam, todo = [(first[0], body)], ['\n'.join(unwrap_all(body.split('\n')))]
     while best[0] and time.time() < end:
         for _, b in beam:
-            todo += group_candidates(b)
+            todo += (loop_candidates(b) if args.loops else []) + (group_candidates(b) if args.groups else [])
         fresh_ones = [c for c in dict.fromkeys(todo) if c not in seen]
         rng.shuffle(fresh_ones)
         todo, found = [], []
@@ -776,7 +843,7 @@ def one(row, args, game, base, addresses, root, stop_at):
     work = root / ('w%d' % os.getpid())
     shutil.rmtree(work, ignore_errors=True)
     try:
-        return (group_search if args.groups else search)(row, args, game, base, addresses, work, stop_at)
+        return (group_search if args.groups or args.loops else search)(row, args, game, base, addresses, work, stop_at)
     except Exception as exc:  # one bad function must not end the batch
         return dict(row, error='%s: %s' % (type(exc).__name__, exc))
 
@@ -809,9 +876,9 @@ def cmd_run(args):
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         for found, _ in pool.map(lambda p: rank_nonmatching.scan_file(p, wp.COMPILERS, game, base, addresses), files):
             rows += found
-    rows = [r for r in rows if args.min_diffs <= r['ndiffs'] <= args.max_diffs and wanted(r, args.only)
+    rows = [r for r in rows if args.min_diffs <= r['distance'] <= args.max_diffs and wanted(r, args.only)
             and not r['sym'].startswith('__tf')]
-    rows.sort(key=lambda r: (r['ndiffs'], r['nwords']))
+    rows.sort(key=lambda r: (r['distance'], r['nwords']))
     OUT.mkdir(parents=True, exist_ok=True)
     root, stop_at = verify.BUILD / 'work' / ('perm%d' % os.getpid()), time.time() + args.seconds
     done = []
@@ -998,12 +1065,14 @@ def main():
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('run', help='search')
     p.add_argument('--min-diffs', type=int, default=1)
-    p.add_argument('--max-diffs', type=int, default=10, help='only functions with at most N differing words (default 10)')
+    p.add_argument('--max-diffs', type=int, default=10, help='only functions at most N instructions from the game, lined up (default 10)')
     p.add_argument('--file', default='', help='only files whose path contains this text')
     p.add_argument('--only', nargs='+', help='function names or addresses')
     p.add_argument('--seconds', type=int, default=60, help='stop the whole run after this time (default 60)')
     p.add_argument('--groups', action='store_true',
                    help='instead of random rewrites, every group of statements in do/while(0) and every move, best first')
+    p.add_argument('--loops', action='store_true',
+                   help='the same with loops: ones that never repeat at every place, and each loop in its other forms (with --groups, both)')
     p.add_argument('--per-func', type=int, default=20, help='seconds per function (default 20)')
     p.add_argument('-w', '--workers', type=int, default=max(2, (os.cpu_count() or 4) * 5 // 8))
     p.add_argument('--batch', type=int, default=40, help='candidates per compilation (default 40; methods always go one by one)')

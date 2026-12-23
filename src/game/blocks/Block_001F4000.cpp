@@ -1450,3 +1450,27 @@ void GiveObjectOwnCore1F4B80(int objInt, void *arg1Ptr)
         }
     }
 }
+
+struct UnkVec1F7A68
+{
+    u16 mCap00;
+    u16 mCount02;
+    int *mData04;
+};
+
+// Takes `arg1` out of the list at +0xE4 and clears bits 0x30 of its first word.
+void func_001F7A68(char *arg0, u64 *arg1)
+{
+    UnkVec1F7A68 *v = (UnkVec1F7A68 *)(arg0 + 0xE4);
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != (int)arg1)
+        i--;
+    if (i >= 0)
+    {
+        UnkVec1F7A68 *w = (UnkVec1F7A68 *)(arg0 + 0xE4);
+        for (; i < w->mCount02 - 1; i++)
+            w->mData04[i] = w->mData04[i + 1];
+        w->mCount02--;
+        *arg1 &= ~0x30;
+    }
+}

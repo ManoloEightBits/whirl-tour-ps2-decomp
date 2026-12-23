@@ -948,3 +948,22 @@ void func_00170CB8(char *arg0, int arg1)
     func_001BB250__FiPv(((void **)data_00262CB8)[1], &sp0);
 }
 #endif
+
+// Frees both arrays of the group of data_00262CB8, the sounds of the second one, and the group.
+void func_00171178()
+{
+    void **g = (void **)data_00262CB8;
+    if (g != 0)
+    {
+        ((DynArray1BB0D0 *)g[0])->Destroy();
+        for (int i = 0; i < ((DynArray1BB0D0 *)g[1])->GetCount(); i++)
+        {
+            char *elem = (char *)ArrayGetElement1BB098(g[1], i);
+            if (*(void **)(elem + 0x3C) != 0)
+                ActionMemFree18BF80(*(void **)(elem + 0x3C));
+        }
+        ((DynArray1BB0D0 *)g[1])->Destroy();
+        __builtin_delete(g);
+    }
+    data_00262CB8 = 0;
+}

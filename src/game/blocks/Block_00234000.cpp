@@ -78,21 +78,23 @@ int func_00237B30()
 }
 
 #ifdef NON_MATCHING
-// 0x00237D08: 10/14 (from 12/15). The first argument is unused (the game never reads $a0; found by callee_sigs.py).
-// The game picks the store target (arg1 or a stack slot, with movn) before the tests and lays out the -1 and 0
-// returns before the store. Tried: nested ifs, early returns, a result variable.
+// 0x00237D08: the 15 instructions match, but the game goes on at 0x00237D44, which is not a multiple of 8: another
+// function that verify.py cannot tell from the rest of this one. The first argument is unused (callee_sigs.py).
 int func_00237D08(void *arg0, int *arg1, u8 *arg2, int arg3)
 {
     int sp0;
-    int *p = (arg1 != NULL) ? arg1 : &sp0;
-    if (arg2 == NULL)
-        return 0;
-    if (arg3 != 0)
+    if (arg1 == NULL)
+        arg1 = &sp0;
+    do
     {
-        *p = *arg2;
-        return *arg2 != 0;
-    }
-    return -1;
+        if (arg2 == NULL)
+            return 0;
+        do { } while (0);
+    } while (0);
+    if (arg3 == 0)
+        return -1;
+    *arg1 = *arg2;
+    return *arg2 != 0;
 }
 #endif
 

@@ -3,8 +3,10 @@
 
 Compiles each source file containing `#ifdef NON_MATCHING` with and without
 `-DNON_MATCHING`, diffs every function enabled by `NON_MATCHING`, and prints a
-ranked summary (fewest differing words first) so low-diff parked functions can
-be targeted first.
+ranked summary so the parked functions closest to the game can be targeted first.
+The order is the distance of near_causes.py, with both streams lined up and the
+missing instructions counted; `N/M diffs` is the plain word-by-word count, which one
+instruction out of place inflates and a body cut short lowers.
 
 Usage:
   rank_nonmatching.py [--top N] [--max-diffs N] [--file SUBSTR] [-j N]
@@ -30,8 +32,13 @@ def func_symbols(obj_path):
     }
 
 
+def ours_call(word):
+    return word >> 26 in (2, 3)
+
+
 def scan_file(src_path, compilers, game, game_base, addresses):
     """Return (results, errors) for NON_MATCHING functions in src_path."""
+    import near_causes  # it uses this module too
     rel = src_path.relative_to(REPO)
     try:
         obj_base = verify.build(compilers, src_path, [])
@@ -48,14 +55,19 @@ def scan_file(src_path, compilers, game, game_base, addresses):
             errors.append((str(rel), '%s: not in config/symbols.txt' % sym))
             continue
         try:
-            _, ow, _, _, diffs = diff_func.eval_function(obj_nm, sym, game, game_base, addresses)
+            _, ow, _, notes, diffs = diff_func.eval_function(obj_nm, sym, game, game_base, addresses)
         except verify.VerifyError as exc:
             errors.append((str(rel), '%s: %s' % (sym, exc)))
             continue
         addr = addresses[sym]
+        length = diff_func.game_function_length(addr, game, game_base)
+        theirs = verify.struct.unpack_from('<%dI' % length, game, addr - game_base)
+        masked = {k: not (ours_call(w) and name in addresses) for k, (w, name) in
+                  ((k, (ow[k], n)) for k, n in notes.items())}
         first_off = '+0x%03X' % (diffs[0] * 4) if diffs else '-'
         results.append({
             'ndiffs': len(diffs),
+            'distance': near_causes.compare(addr, ow, masked, theirs)['distance'] if diffs or len(ow) != length else 0,
             'nwords': len(ow),
             'bytes': len(ow) * 4,
             'addr': addr,
@@ -88,7 +100,7 @@ def main():
 
     files = sorted(
         p for p in (REPO / 'src' / 'game').rglob('*.cpp')
-        if 'NON_MATCHING' in p.read_text(errors='ignore')
+        if '_variant_' not in p.name and 'NON_MATCHING' in p.read_text(errors='ignore')
         and (not args.file or args.file in str(p.relative_to(REPO)))
     )
     if not files:
@@ -119,7 +131,7 @@ def main():
     if args.max_diffs is not None:
         all_results = [r for r in all_results if r['ndiffs'] <= args.max_diffs]
 
-    all_results.sort(key=lambda r: (r['ndiffs'], r['nwords'], r['addr']))
+    all_results.sort(key=lambda r: (r['distance'], r['nwords'], r['addr']))
     total_bytes = sum(r['bytes'] for r in all_results)
     extra = []
     if skipped_rtti:
@@ -132,9 +144,9 @@ def main():
 
     shown = all_results if args.top == 0 else all_results[:args.top]
     for r in shown:
-        print('  %3d/%-3d diffs (%4d B)  0x%08X  %-6s  %-38s  %s' % (
+        print('  %3d/%-3d diffs (%4d B)  0x%08X  %-6s  %-38s  %s  distance %d' % (
             r['ndiffs'], r['nwords'], r['bytes'], r['addr'],
-            r['first'], r['file'], r['sym']))
+            r['first'], r['file'], r['sym'], r['distance']))
 
     if all_errors:
         print('errors (%d):' % len(all_errors))

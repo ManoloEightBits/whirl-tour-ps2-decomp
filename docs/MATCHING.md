@@ -318,8 +318,9 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
     it on every statement.
   - In a path that falls through: only a loop whose condition GCC drops after its first pass does it, for example
     `do { x(); } while (Never())` with `static inline int Never() { return 0; }`, or an `int again = 0` as the condition.
-    `while (0)` is dropped by the parser and leaves nothing. It works in small tests, but `0x0018D600`, `0x0018CC70` (the
-    label is the end of the function) and `0x001BC508` (before a `mfc0`) still differ.
+    A `do { } while (0);` with nothing inside does it too when it is the first or last statement of a loop's body (2026-12-23):
+    a macro that expands to nothing. `0x0018D600`, `0x001E7C08` and `0x001DF588` match that way. Between other statements it
+    leaves nothing. `cpp_permute.py run --loops` tries it everywhere; `near_causes.py --cause loop` lists the candidates.
 - **Reverse-index assignment (`[2]`, `[1]`, `[0]`) for `0, 2, 1` store scheduling.** In IVP 3-float/3-int
   setters (`IVP_Constraint_Local_Slot15_0021F260`, `IVP_Constraint_Local_Slot21_0021F460`), writing `arr[2] = v; arr[1] = v; arr[0] = v;` emits stores
   in `0, 2, 1` offset order (`0x0, 0x8, 0x4`), whereas `0, 1, 2` or `0, 2, 1` in source schedules `1, 0, 2`.
@@ -1060,3 +1061,29 @@ False positives: a register read before it is written inside the callee, such as
 - **An argument register that is never set before a call:** the call has fewer or more arguments than the prototype says; the value was left there by the caller.
 - **Last component of a vector copied in another order than the loads:** permute the three loads and the three stores apart (`0x0014D950`, 3 of 36 match).
 - **Structure that grows by 0x10 of stack for a value already in a local:** it was passed by value to an inline (`UnkTime`, `0x001CA988`).
+
+## Rules for m2c's drafts (2026-12-23)
+
+Measured with `draft_rules.py test`, on every draft each rule changes (drafts that never compiled left out):
+
+| Rule | Closer | Match | Same | Further | Use |
+|---|---:|---:|---:|---:|---|
+| `typed_steps`: `p += 4;` on an `s32 *` counts bytes | 69 | 0 | 76 | 0 | on every draft (`m2c_sweep.py`) |
+| `goto_loops`: `goto loop_N;` back as a loop | 285 | 3 | 44 | 60 | one more form |
+| `goto_loops` + `guarded_do` + `indexes` | 356 | 3 | 106 | 105 | one more form; the best are saved in `<sweep>/forms/` |
+| `empty_macro`: `do { } while (0);` at an end of a loop | 54 | 1 | 341 | 22 | one more form |
+| `guarded_do`: `if (C) { do ... while (C); }` as `while (C)` | 65 | 0 | 95 | 63 | only with `goto_loops` |
+| `indexes`: a stepping pointer as an index | 47 | 0 | 15 | 124 | only with `goto_loops` |
+
+They are m2c's C; most need C++ types before they can go into `src/`. What the functions solved with them, or by hand in the same round, had:
+
+- **A step added in a loop was a product.** `first += step;` in the assembly is `f(i * step)` in the source (`0x00164B40`): GCC
+  reduces the product itself, and the registers only come out right from the product.
+- **The same end in two branches is one condition.** `if (A) n = 0; else if (B) {...} else n = 0;` was `if (A || !B) n = 0; else {...}` (`0x002106D8`).
+- **An `extern int x;` read past its first word** has to be an array (`extern int x[];`): the address then stays in one register for
+  each loop (`0x00252A48`, 5 instructions away with every other form).
+- **`while (f() != 0)` against `while (1) { if (f() == 0) break; ... }`** put the test in different places (`0x001C4D20`, 60 words away with the first; `0x0024B4C8`).
+- **Stores of one constant** come out in an order of their own: moving one at a time closes them (`0x001E5BE0`: two moves).
+- **One instruction out of place looks like a function far away** word by word: `0x001771D8` was listed at 84 and is about 3 to 7 away.
+- **Variants of runtime blocks tried before this date say nothing**: `file_variants.py` (and `fn_variants.py`) built the copies of
+  `Block_00228F30.cpp` and later with the game's compiler and not the runtime's (`sq` for `sd` in the prologue). `cpp_permute.py` was right.

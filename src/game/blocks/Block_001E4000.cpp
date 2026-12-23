@@ -141,8 +141,6 @@ void Nop1E4AE0()
 
 }
 
-#ifdef NON_MATCHING
-// 10/113 diffs at 0x001E5BE0: scheduler hoists mFieldE0 = 1e-7f store before mFieldB0..mField98
 void func_001E5BE0(UnkObj1E5BE0 *arg0, int arg1, f32 *arg2, int *arg3, int arg4, int arg5, int arg6)
 {
     arg0->mField3C = arg4;
@@ -156,7 +154,6 @@ void func_001E5BE0(UnkObj1E5BE0 *arg0, int arg1, f32 *arg2, int *arg3, int arg4,
     arg0->mFieldB4 = arg4;
     arg0->mFieldC0 = arg0->mField20;
     arg0->mFieldC4 = arg0->mField28;
-    arg0->mFieldB0 = 1e-7f;
     arg0->mField44 = 0;
     arg0->mField4C = 0;
     arg0->mField00 = 1e-7f;
@@ -165,8 +162,9 @@ void func_001E5BE0(UnkObj1E5BE0 *arg0, int arg1, f32 *arg2, int *arg3, int arg4,
     arg0->mField90 = n;
     arg0->mField94 = 0;
     arg0->mField98 = 1e-7f;
-    arg0->mFieldB8 = n;
     arg0->mFieldE0 = 1e-7f;
+    arg0->mFieldB8 = n;
+    arg0->mFieldB0 = 1e-7f;
     arg0->mFieldBC = arg1;
     int i;
     for (i = 0; i < arg0->mField40; i++)
@@ -199,7 +197,6 @@ void func_001E5BE0(UnkObj1E5BE0 *arg0, int arg1, f32 *arg2, int *arg3, int arg4,
     } while (0);
     arg0->mFieldF0 = 0;
 }
-#endif
 
 void func_001E5EE0(UnkObj1E5EE0 *arg0)
 {
@@ -322,8 +319,6 @@ struct UnkObj1E7C08
     UnkSub1E7C08 mSubB0; // 0xB0
 };
 
-#ifdef NON_MATCHING
-// 0x001E7C08: still differs from the game.
 void func_001E7C08(UnkObj1E7C08 *arg0)
 {
     arg0->mField9C = arg0->mField44;
@@ -349,9 +344,9 @@ void func_001E7C08(UnkObj1E7C08 *arg0)
     for (int i = 0; i < arg0->mCount40; i++)
     {
         arg0->mArr30[i] -= arg0->mArr14[i];
+        do { } while (0);
     }
 }
-#endif
 
 struct UnkSub1E7188
 {

@@ -32,6 +32,7 @@ With --apply, the best candidate (fewest differences, first on ties) is written 
 when it has fewer differences than the body the file has now.
 """
 import argparse
+import bisect
 import difflib
 import json
 import os
@@ -131,11 +132,17 @@ def print_side_by_side(address, sym_name, ours_words, game_words, reloc_notes, d
               % (i * 4, pc, mark, ow, odis, gw, gdis, rnote))
 
 
+_starts = {}
+
+
 def game_function_length(address, game, game_base):
     """Number of instructions of the game's function at `address`, without the padding after it."""
-    from inspect_tu import parse_func_boundaries
-    starts = parse_func_boundaries(game)
-    end = min((a for a in starts if a > address), default=game_base + len(game))
+    if game_base not in _starts:  # reading the whole text takes a while: once per process
+        from inspect_tu import parse_func_boundaries
+        _starts[game_base] = sorted(parse_func_boundaries(game))
+    starts = _starts[game_base]
+    k = bisect.bisect_right(starts, address)
+    end = starts[k] if k < len(starts) else game_base + len(game)
     words = struct.unpack_from('<%dI' % ((end - address) // 4), game, address - game_base)
     n = len(words)
     while n > 2 and words[n - 1] == 0 and words[n - 2] != 0x03E00008:  # keep the delay slot of the last return

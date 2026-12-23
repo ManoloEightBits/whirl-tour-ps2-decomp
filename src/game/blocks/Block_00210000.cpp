@@ -732,8 +732,6 @@ int func_002113D0(int, UnkNode2106D8 *);
 void func_0020D328(int, int, int);
 void func_0020F308(void *, int);
 
-#ifdef NON_MATCHING
-// 0x002106D8: still differs from the game.
 void func_002106D8(UnkArg2106D8_0 *arg0, UnkArg2106D8_1 *arg1)
 {
     UnkNode2106D8 *n = arg1->mNode08;
@@ -749,11 +747,11 @@ void func_002106D8(UnkArg2106D8_0 *arg0, UnkArg2106D8_1 *arg1)
             v->mData[j] = v->mData[j + 1];
         do
         {
-            if (*(u16 *)((char *)n + 0x22) != 0)
+            if (*(u16 *)((char *)n + 0x22) != 0 || n->mField1A != 0)
             {
-                do { n = 0; } while (0);
+                n = 0;
             }
-            else if (n->mField1A == 0)
+            else
             {
                 if (n->mParent14 == 0)
                     arg0->mField178 = 0;
@@ -764,14 +762,9 @@ void func_002106D8(UnkArg2106D8_0 *arg0, UnkArg2106D8_1 *arg1)
                     func_0020F308(n, 3);
                 n = p;
             }
-            else
-            {
-                n = 0;
-            }
         } while (n != 0);
     }
 }
-#endif
 
 struct UnkBit211990_0
 {

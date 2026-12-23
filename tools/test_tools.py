@@ -20,8 +20,10 @@ import cpp_permute  # noqa: E402
 import diff_func  # noqa: E402
 import try_returns
 import helper_variants  # noqa: E402
+import loop_forms  # noqa: E402
 import m2c_ee  # noqa: E402
 import m2c_sweep  # noqa: E402
+import near_causes  # noqa: E402
 import audit_symbols  # noqa: E402
 
 
@@ -124,6 +126,25 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(helper_variants.split_bodies('    a;\n---\n    b;\n    c;\n'), ['    a;', '    b;\n    c;'])
         self.assertEqual(helper_variants.rename('Near(x) + NearBy(y)', 'Near', 2), 'Near_2(x) + NearBy(y)')
 
+    def test_variant_copies_use_the_compiler_of_their_block(self):
+        self.assertEqual(verify.compiler_for(Path('src/game/blocks/Block_00250000_variant_3.cpp')), verify.RUNTIME_COMPILER)
+        self.assertEqual(verify.compiler_for(Path('src/game/blocks/Block_00250000.cpp')), verify.RUNTIME_COMPILER)
+
+    def test_near_causes_lines_up_a_shifted_function(self):
+        game = [0x27BDFFF0, 0x00000000, 0x24020001, 0x24030002, 0x03E00008, 0x27BD0010]  # a nop at ...4: the start of a loop
+        found = near_causes.compare(0x100000, game[:1] + game[2:], {}, game)
+        self.assertEqual((found['distance'], dict(found['causes'])), (1, {'loop+': 1}))
+        cut = near_causes.compare(0x100000, game[:3], {}, game)
+        self.assertEqual(cut['distance'], 3)  # what is missing counts
+
+    def test_loop_forms(self):
+        text = ('void f(s32 *arg0)\n{\n    s32 *var_v1;\n\n    var_v1 = arg0;\nloop_1:\n    *var_v1 = 0;\n    var_v1 += 4;\n'
+                '    if (*var_v1 != 0)\n    {\n        goto loop_1;\n    }\n}')
+        forms = list(loop_forms.loop_forms(text))
+        self.assertTrue(forms and all('goto' not in f for f in forms))
+        self.assertIn('var_v1 = (s32 *)((u8 *)var_v1 + 4);', forms[0])
+        self.assertIn('var_v1 += 4;', loop_forms.plain_steps(forms[0]))
+
     def test_cli_help_smoke(self):
         scripts = [
             'tools/check_all.py',
@@ -133,6 +154,8 @@ class ToolsUnitTests(unittest.TestCase):
             'tools/analysis/finish_batch.py',
             'tools/analysis/diff_func.py',
             'tools/analysis/rank_nonmatching.py',
+            'tools/analysis/near_causes.py',
+            'tools/analysis/draft_rules.py',
         ]
         for rel in scripts:
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)

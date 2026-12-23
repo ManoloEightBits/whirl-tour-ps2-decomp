@@ -290,8 +290,8 @@ def cflags_for_compiler(compiler):
 
 
 def block_addr(source):
-    """Address in the name of a Block_<address>.cpp file, else None."""
-    m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})', Path(source).stem)
+    """Address in the name of a Block_<address>.cpp file, or of a copy file_variants.py makes of one, else None."""
+    m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})(?:_variant_\d+)?', Path(source).stem)
     return int(m.group(1), 16) if m else None
 
 

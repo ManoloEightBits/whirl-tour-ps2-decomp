@@ -1049,8 +1049,6 @@ void func_001B6830(Pose1B6830 *, Mat4x4f *); // 0x001B6830
 int SkelGetCount05_1B6970(void *); // 0x001B6970
 void func_001B6D30(Skeleton1B7058 *, Mat4x4f *, Mat4x4f *); // 0x001B6D30
 
-#ifdef NON_MATCHING
-// 0x001B81F8: 2/132 diffs — addiu $a0, -5 scheduled before `and $v0, $v0, $v1` in mField00 bitmask.
 void *func_001B81F8(int arg0, int arg1, f32 arg2)
 {
     UnkObj1B8F40 *obj = (UnkObj1B8F40 *)MemAlloc1BD958(0x54);
@@ -1103,13 +1101,12 @@ void *func_001B81F8(int arg0, int arg1, f32 arg2)
         sub->s18 = 0;
         do { sub->s1C = 0; } while (0);
         obj->mSub0C->ClearBuffer1B6F00();
-        do { *(int *)((char *)obj + 8) = 0; } while (0);
-        do { int f = obj->mField00 & ~0xB; obj->mField00 = f & ~4; } while (0);
+        *(int *)((char *)obj + 8) = 0;
+        do { do { obj->mField00 &= ~0xB; } while (0); obj->mField00 &= ~4; } while (0);
         func_001B6D30((Skeleton1B7058 *)obj->mSub0C, (Mat4x4f *)obj->mField44, (Mat4x4f *)obj->mField48);
     }
     return obj;
 }
-#endif
 
 struct Axis1BBF28
 {

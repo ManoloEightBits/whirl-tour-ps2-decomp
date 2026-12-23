@@ -319,8 +319,6 @@ void AI_AttackSpray_Slot5_0018D9B0(Obj18D208 *arg0)
     }
 }
 
-#ifdef NON_MATCHING
-// NON_MATCHING 6/26: the loop matches; the game has an extra nop before the epilogue and a branch target one word later (for/while/early-return/do-while wrap tried).
 struct UnkNode;
 void func_00193100(UnkNode *);
 struct Sub18D600
@@ -339,9 +337,11 @@ struct Obj18D600
 void Walk18D600(Obj18D600 *arg0)
 {
     for (u8 i = 0; i < arg0->mSub2C->mCount; i++)
+    {
         func_00193100(arg0->mNodes58[i]);
+        do { } while (0);
+    }
 }
-#endif
 
 void DrawModel196110(void *);
 void func_0018E678_impl(void *arg0) __asm__("func_0018E678__Fv");

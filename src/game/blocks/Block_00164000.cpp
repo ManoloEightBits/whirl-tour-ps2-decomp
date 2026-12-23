@@ -377,13 +377,10 @@ UnkObj165E78 *func_00165E78(UnkObj165E78 *arg0, UnkSub165E78 *arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 5/98 diffs at 0x00164B40: $s2/$s3 register swap between loop counter i and step
 void func_00164B40(UnkObj164CC8 *arg0)
 {
     if (arg0->mTex2C != 0)
     {
-        int i = 0;
         arg0->mField14 = 1;
         glPushMatrix();
         glMultMatrixf(arg0->mMat80);
@@ -398,16 +395,8 @@ void func_00164B40(UnkObj164CC8 *arg0)
         glVertexPointer(3, GL_FLOAT, 0, arg0->mVerts11C);
         glTexCoordPointer(2, GL_FLOAT, 0, arg0->mTexCoords12C);
         int step = arg0->mStride104 * 2;
-        if (arg0->mCountE0 - 1 > 0)
-        {
-            int first = 0;
-            do
-            {
-                i++;
-                glDrawArrays(GL_TRIANGLE_STRIP, first, arg0->mCountDC * 2);
-                first += step;
-            } while (i < arg0->mCountE0 - 1);
-        }
+        for (int i = 0; i < arg0->mCountE0 - 1; i++)
+            glDrawArrays(GL_TRIANGLE_STRIP, i * step, arg0->mCountDC * 2);
         glDisableClientState(GL_VERTEX_ARRAY);
         glDisableClientState(GL_TEXTURE_COORD_ARRAY);
         glDisable(GL_BLEND);
@@ -416,7 +405,6 @@ void func_00164B40(UnkObj164CC8 *arg0)
         glPopMatrix();
     }
 }
-#endif
 
 void func_00166C18(char *arg0, int arg1)
 {

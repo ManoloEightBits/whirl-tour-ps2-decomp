@@ -552,7 +552,7 @@ int func_00251338(int arg0)
 }
 #endif
 
-extern int data_002BAF40;
+extern int data_002BAF40[];
 extern int data_002BB280[8];
 int sceSifCallRpc(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
 
@@ -569,7 +569,7 @@ int func_00252B88()
     }
     data_002BB280[0] = 0x10;
     data_002BB280[4] = 0;
-    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     return data_002BB280[3];
 }
@@ -579,7 +579,7 @@ extern int data_00280960;
 int func_00252C28()
 {
     data_002BB280[0] = 0xF;
-    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     if (data_002BB280[3] == 1)
         data_00280960 = 0;
@@ -595,7 +595,7 @@ int func_00253590(int port, int slot, int mode, int lock)
     data_002BB280[0] = 6;
     data_002BB280[1] = port;
     data_002BB280[2] = slot;
-    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     if (data_002BB280[5] == 1)
         func_00253128(port, slot, 2);
@@ -680,7 +680,7 @@ int func_00253890(int port, int slot, int mode)
     data_002BB280[0] = 0xA;
     data_002BB280[1] = port;
     data_002BB280[2] = slot;
-    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     if (data_002BB280[4] == 1)
         func_00253128(port, slot, 2);
@@ -761,7 +761,7 @@ void func_00251198()
 int func_00253B20()
 {
     data_002BB280[0] = 0xC;
-    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     return data_002BB280[3];
 }
@@ -769,7 +769,7 @@ int func_00253B20()
 int func_00253BF0()
 {
     data_002BB280[0] = 0x12;
-    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     return data_002BB280[3];
 }
@@ -783,7 +783,7 @@ int func_00253700(int arg0, int arg1, const u8 *arg2)
     u8 *dst = (u8 *)(p + 3);
     for (int i = 0; i < 6; i++)
         dst[i] = arg2[i];
-    if (sceSifCallRpc(&data_002BAF40, 1, 0, p, 0x80, p, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(data_002BAF40, 1, 0, p, 0x80, p, 0x80, 0, 0) < 0)
         return 0;
     if (p[5] == 1)
         func_00253128(arg0, arg1, 2);
@@ -794,7 +794,7 @@ int func_00253B88(int arg0)
 {
     data_002BB280[1] = arg0;
     data_002BB280[0] = 0xD;
-    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     return data_002BB280[3];
 }
@@ -803,7 +803,7 @@ int func_00253C58(int arg0)
 {
     data_002BB280[1] = arg0;
     data_002BB280[0] = 0x14;
-    if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
     return data_002BB280[2];
 }
@@ -821,7 +821,7 @@ int func_00253A50(int arg0, int arg1, const UnkPacked253A50 *arg2)
     p[0] = 0xB;
     p[2] = arg1;
     *(UnkPacked253A50 *)(p + 3) = *arg2;
-    if (sceSifCallRpc(&data_002BAF40, 1, 0, p, 0x80, p, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(data_002BAF40, 1, 0, p, 0x80, p, 0x80, 0, 0) < 0)
         return 0;
     if (p[7] == 1)
         func_00253128(arg0, arg1, 2);
@@ -839,7 +839,7 @@ int func_00252E90(int arg0, int arg1)
         do { data_002BB280[1] = arg0; } while (0);
         data_002BB280[2] = arg1;
         data_002BB280[4] = 1;
-        if (sceSifCallRpc(&data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) >= 0)
+        if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) >= 0)
         {
             *p = 0;
             return data_002BB280[3];
@@ -1236,3 +1236,36 @@ s64 func_00250318()
     return v;
 }
 #endif
+
+int func_00252A48(int arg0)
+{
+    data_00280960 = 1;
+    while (1)
+    {
+        sceSifBindRpc(data_002BAF40, 0x80000100, 0);
+        if (data_002BAF40[9] != 0)
+            break;
+        int n = 0x10000;
+        while (n--) ;
+    }
+    while (1)
+    {
+        sceSifBindRpc(data_002BAF40 + 10, 0x80000101, 0);
+        if (data_002BAF40[19] != 0)
+            break;
+        int n = 0x10000;
+        while (n--) ;
+    }
+    int v = func_00253BF0();
+    int major = v >> 8;
+    if (major != 4)
+    {
+        if (data_00280964 != 0)
+        {
+            printf("libpad: Module version mismatch ");
+            printf("[libpad.a = %d.%d, padman.irx = %d.%d]\n", 4, 0, major, v & 0xFF);
+        }
+        return 0;
+    }
+    return ((int (*)(int))(int (*)())func_00252B88)(arg0);
+}
