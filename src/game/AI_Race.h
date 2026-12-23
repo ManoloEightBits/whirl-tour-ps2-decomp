@@ -9,10 +9,10 @@
 // Race settings: the racer script's keys, read by the parser 0x0010B338 (ParseRacer10B338 in ScriptParams.h, closing keyword "/racer"; keyword table 0x00259D30:
 // properties, catchup, talking, ...) into a buffer of the level loader 0x0012BBB0, which copies it into
 // a 0x28-byte heap object (MemAllocAligned1BD558(0x28, 6)). Field names are the keys (tools/analysis/
-// keyword_fields.py). Not used by matched code yet.
+// keyword_fields.py).
 struct UnkRaceParams
 {
-    char field_0x00[0x4];
+    int mSoundCRC00;        // 0x00 CRC of "sounddesc"
     f32 mGoalReach04;       // 0x04 "goalreach"
     f32 mTurnRadiusMul08;   // 0x08 "turnradiusmul"
     f32 mTurnMin0C;         // 0x0C "turnmin"

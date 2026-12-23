@@ -1352,3 +1352,73 @@ void func_001890E0(char *arg0)
         }
     }
 }
+
+int func_00156300__Fv(); // 0x00156300
+extern "C" void func_0018FAF0__FPci(int, int); // 0x0018FAF0
+
+struct UnkFile1895C8
+{
+    int mSize00;
+    int mData04;
+    char mName08[0x20];
+};
+
+struct UnkFiles1895C8
+{
+    u32 mCount00;
+    UnkFile1895C8 mFile04[4];
+};
+
+// Saves the files of the two lists to the memory card, one request per frame.
+void SaveFiles1895C8(char *arg0)
+{
+    u32 i;
+    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    {
+        switch (*(int *)(arg0 + 0x56C))
+        {
+        case 0x384:
+            *(int *)(arg0 + 0x54C) = func_00156300__Fv();
+            *(void **)(arg0 + 0x550) = MemAlloc1BD958(*(int *)(arg0 + 0x54C));
+            memset(*(void **)(arg0 + 0x550), 0, *(int *)(arg0 + 0x54C));
+            StartCardRequest1190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            *(int *)(arg0 + 0x56C) += 1;
+            break;
+        case 0x385:
+            Update18B878(arg0);
+            if (Check560(arg0))
+            {
+                func_0018FAF0__FPci(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+                *(int *)(arg0 + 0x56C) += 1;
+            }
+            else
+            {
+                *(int *)(arg0 + 0x56C) = 0x38D;
+            }
+            break;
+        case 0x386:
+            Update18B878(arg0);
+            if (Check560(arg0))
+            {
+                for (i = 0; i < ((UnkFiles1895C8 *)(arg0 + 0xA0))->mCount00; i++)
+                {
+                    func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), ((UnkFiles1895C8 *)(arg0 + 0xA0))->mFile04[i].mName08, ((UnkFiles1895C8 *)(arg0 + 0xA0))->mFile04[i].mData04, ((UnkFiles1895C8 *)(arg0 + 0xA0))->mFile04[i].mSize00);
+                }
+                for (i = 0; i < ((UnkFiles1895C8 *)(arg0 + 0x144))->mCount00; i++)
+                {
+                    func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), ((UnkFiles1895C8 *)(arg0 + 0x144))->mFile04[i].mName08, ((UnkFiles1895C8 *)(arg0 + 0x144))->mFile04[i].mData04, ((UnkFiles1895C8 *)(arg0 + 0x144))->mFile04[i].mSize00);
+                }
+                func_00191380__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            }
+            *(int *)(arg0 + 0x56C) = 0x38D;
+            break;
+        case 0x38D:
+            Update18B878(arg0);
+            MemFree1BD978(*(void **)(arg0 + 0x550));
+            *(int *)(arg0 + 0x550) = 0;
+            *(int *)(arg0 + 0x54C) = 0;
+            do { *(void **)(arg0 + 0x18) = (void *)&func_0018B968; } while (0);
+            break;
+        }
+    }
+}

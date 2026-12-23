@@ -1654,3 +1654,9 @@ void DrawModel196110(void *arg0)
     func_0019CBC8__Fii((int)arg0, 0);
     data_00267140.mTexture2DEnabled = prev;
 }
+
+void CopyStruct195A30(void *arg0, void *arg1)
+{
+    struct Unk44 { f32 data[0x11]; };
+    *(Unk44 *)arg0 = *(Unk44 *)arg1;
+}

@@ -781,7 +781,6 @@ struct UnkMat1B4130
     f32 m[16];
 };
 
-#ifdef NON_MATCHING
 // 35/78 diffs at 0x001B4130: float callee-saved register allocation around Sin/Cos calls.
 void func_001B4130(UnkMat1B4130 *arg0, f32 f0, f32 f1, f32 f2)
 {
@@ -792,6 +791,9 @@ void func_001B4130(UnkMat1B4130 *arg0, f32 f0, f32 f1, f32 f2)
     f32 c2 = Cos1B19E8(f2);
     f32 s2 = Sin1B1910(f2);
     f32 c0c2 = c0 * c2;
+    f32 c0s2 = c0 * s2;
+    f32 c2s0 = c2 * s0;
+    f32 s0s2 = s0 * s2;
     arg0->m[3] = 0.0f;
     arg0->m[15] = 1.0f;
     arg0->m[7] = 0.0f;
@@ -799,17 +801,16 @@ void func_001B4130(UnkMat1B4130 *arg0, f32 f0, f32 f1, f32 f2)
     arg0->m[12] = 0.0f;
     arg0->m[13] = 0.0f;
     arg0->m[14] = 0.0f;
-    arg0->m[10] = c0 * c1;
     arg0->m[0] = c1 * c2;
     arg0->m[1] = c1 * s2;
-    arg0->m[6] = c1 * s0;
-    arg0->m[9] = (-c2 * s0) + (c0 * s1 * s2);
-    arg0->m[4] = (c2 * s0 * s1) - (c0 * s2);
-    arg0->m[8] = (c0c2 * s1) + (s0 * s2);
-    arg0->m[5] = c0c2 + (s0 * s1 * s2);
     arg0->m[2] = -s1;
+    arg0->m[4] = c2s0 * s1 - c0s2;
+    arg0->m[5] = c0c2 + s0 * s1 * s2;
+    arg0->m[6] = c1 * s0;
+    arg0->m[8] = c0c2 * s1 + s0s2;
+    arg0->m[9] = -c2 * s0 + c0 * s1 * s2;
+    arg0->m[10] = c0 * c1;
 }
-#endif
 
 struct Mat4x4f;
 void Mat4x4FromQuat1B3BE8(void *, void *, void *);
@@ -1047,6 +1048,7 @@ void func_001B7F68(UnkObj1B7E28 *arg0, int arg1, int arg2)
 
 // 40/59 diffs: float callee-saved register allocation around Cos/Sin calls.
 #ifdef NON_MATCHING
+// 0x001B4A50: same length, two FP registers swapped (29 lines of 59). Products in locals, which matched 0x001B4130, do not help here.
 void func_001B4A50(Vec4f *arg0, f32 arg1, f32 arg2, f32 arg3)
 {
     f32 hx = arg1 * 0.5f;

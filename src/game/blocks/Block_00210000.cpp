@@ -1782,3 +1782,17 @@ void func_00213F08(char *arg0, char *arg1)
     func_00213DC0(arg0 + 0x1C, arg1);
     func_00213DC0(next, arg1);
 }
+
+extern "C" void func_00212508__FPcPvT1(void *, void *, void *); // 0x00212508
+
+void func_00213E58(char *arg0, void *arg1, f32 *arg2)
+{
+    f32 a[4];
+    f32 b[4];
+    func_00212508__FPcPvT1(arg0, a, b);
+    func_00208120(arg1, a, b, 0.5f);
+    f32 x = a[0] - b[0];
+    f32 y = a[1] - b[1];
+    f32 z = a[2] - b[2];
+    *arg2 = sqrtf(x * x + y * y + z * z) * 0.5f;
+}

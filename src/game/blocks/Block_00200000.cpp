@@ -790,3 +790,14 @@ void func_002034B0(char *arg0)
         ((UnkSub203A60 *)((UnkPtrVec *)(arg0 + 0xC))->At(i))->Notify(arg0);
     }
 }
+
+void func_00203418(char *arg0)
+{
+    if (*(f32 *)(arg0 + 0x1C) == *(f32 *)(arg0 + 0x24))
+        return;
+    *(f32 *)(arg0 + 0x24) = *(f32 *)(arg0 + 0x1C);
+    for (int i = ((UnkPtrVec *)(arg0 + 0xC))->Count() - 1; i >= 0; i--)
+    {
+        ((UnkSub203A60 *)((UnkPtrVec *)(arg0 + 0xC))->At(i))->Notify(arg0);
+    }
+}

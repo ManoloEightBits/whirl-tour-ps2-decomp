@@ -1,4 +1,5 @@
 #include "common/libc.h"
+#include "common/vu0.h"
 #include "game/Controllers.h"
 
 extern "C" float sqrtf(float);
@@ -118,130 +119,85 @@ MotionCtrl::~MotionCtrl()
     RemoveControllerFromCore1FA170(this, mCore80);
 }
 
-#ifdef NON_MATCHING
-// 108/258 diffs: $fp hoisted for &sp60.z and field_0x48 offset
-void MotionCtrl::Slot5(void *arg0, void *)
+void MotionCtrl::Slot5(void *arg1Void, void *)
 {
+    f32 *arg1 = (f32 *)arg1Void;
     if (mFlags04 & 1)
-    {
         return;
-    }
-    Vec4f16 sp0;
-    PhysTime222738 sp10 = *(PhysTime222738 *)(*(char **)((char *)arg0 + 8) + 0x104);
-    Vec4f16 sp20;
-    Vec4f16 sp30;
-    Vec4f16 sp40;
-    Vec4f16 sp50;
-    Vec4f16 sp60;
-
-    UnkCore *c = (UnkCore *)mCore80;
-    f32 tdiff = (sp10.hi - c->field_0x74) + (sp10.lo - c->field_0x78);
-    asm volatile (
-        "lqc2 $vf4, 0(%0)\n\t"
-        "mfc1 $t0, %3\n\t"
-        "qmtc2.ni $t0, $vf5\n\t"
-        "vmulx.xyz $vf6, $vf4, $vf5x\n\t"
-        "lqc2 $vf4, 0(%1)\n\t"
-        "vadd.xyz $vf6, $vf4, $vf6\n\t"
-        "sqc2 $vf6, 0(%2)"
-        :
-        : "r"(&c->field_0xD0), "r"(&c->field_0xC0), "r"(&sp0), "f"(tdiff)
-        : "$8", "memory"
-    );
-
-    f32 dt = *(f32 *)((char *)arg0 + 4);
-    f32 negEvt0 = -*(f32 *)arg0;
-    sp20.x = (mVec10.x - sp0.x) * mVec50.x;
-    sp20.y = (mVec10.y - sp0.y) * mVec50.y;
-    sp20.z = (mVec10.z - sp0.z) * mVec50.z;
-    sp20.x += c->field_0xB0.x * negEvt0 * mVec60.x;
-    sp20.y += c->field_0xB0.y * negEvt0 * mVec60.y;
-    sp20.z += c->field_0xB0.z * negEvt0 * mVec60.z;
-
-    f32 *lim = &mVec30.z;
-    f32 *vel = &sp20.z;
-    for (int i = 2; i >= 0; i--, lim--, vel--)
+    VuVec at;
+    PhysTime222738 now0 = *(PhysTime222738 *)(*(char **)((char *)arg1 + 8) + 0x104);
+    f32 since = now0.hi - ((UnkCore *)mCore80)->field_0x74 + now0.lo - ((UnkCore *)mCore80)->field_0x78;
+    VuAddScaled(&at, (char *)mCore80 + 0xC0, (char *)mCore80 + 0xD0, since);
+    VuVec push;
+    push.x = (mVec10.x - at.x) * mVec50.x;
+    push.y = (mVec10.y - at.y) * mVec50.y;
+    push.z = (mVec10.z - at.z) * mVec50.z;
+    f32 neg = -arg1[0];
+    push.x += ((UnkCore *)mCore80)->field_0xB0.x * neg * mVec60.x;
+    push.y += ((UnkCore *)mCore80)->field_0xB0.y * neg * mVec60.y;
+    push.z += ((UnkCore *)mCore80)->field_0xB0.z * neg * mVec60.z;
+    f32 rate = arg1[1];
+    f32 *to1 = &push.x;
+    for (int i = 2; i >= 0; i--)
     {
-        f32 v = *vel;
-        f32 l = *lim;
-        if (!(fabsf(v * c->field_0x28[1] * (dt * dt)) < l))
+        char *core = (char *)mCore80;
+        f32 mass = *(f32 *)(core + 0x2C);
+        f32 v = to1[i];
+        f32 most = ((f32 *)&mVec30)[i];
+        if (__builtin_fabsf(v * mass * (rate * rate)) < most)
+            continue;
         {
-            *vel = (v < 0.0f) ? (-l * c->field_0x48[1] * *(f32 *)arg0 * *(f32 *)arg0) : (l * c->field_0x48[1] * *(f32 *)arg0 * *(f32 *)arg0);
+            if (v < 0.0f)
+                to1[i] = -most * *(f32 *)(core + 0x4C) * arg1[0] * arg1[0];
+            else
+                to1[i] = most * *(f32 *)(core + 0x4C) * arg1[0] * arg1[0];
         }
     }
-
-    asm volatile (
-        "lqc2 $vf4, 0(%0)\n\t"
-        "mfc1 $t0, %2\n\t"
-        "qmtc2.ni $t0, $vf5\n\t"
-        "vmulx.xyz $vf6, $vf4, $vf5x\n\t"
-        "lqc2 $vf4, 0(%1)\n\t"
-        "vadd.xyz $vf6, $vf4, $vf6\n\t"
-        "sqc2 $vf6, 0(%1)"
-        :
-        : "r"(&sp20), "r"(&((UnkCore *)mCore80)->field_0xB0), "f"(dt)
-        : "$8", "memory"
-    );
-
-    QuatConjugate20C228__FP11Vec4_20C228T0(&sp30, &mVec20);
-    func_0020C3E0(&sp40, &sp30, &((UnkCore *)mCore80)->field_0xF0);
-    func_0020BB58__FP12UnkObj20BB58T0(&sp40, &sp50);
-    Vec4f *q0 = &mVec20;
-    Vec4f *q1 = &((UnkCore *)mCore80)->field_0xF0;
-    f32 dot = q0->x * q1->x + q0->y * q1->y + q0->z * q1->z + q0->w * q1->w;
-    if (dot < 0.0f)
+    VuAddScaled((char *)mCore80 + 0xB0, (char *)mCore80 + 0xB0, &push, rate);
+    VuVec inv, diff, turn, spin;
+    QuatConjugate20C228__FP11Vec4_20C228T0(&inv, &mVec20);
+    f32 *want = (f32 *)&mVec20;
+    func_0020C3E0(&diff, &inv, (char *)mCore80 + 0xF0);
+    func_0020BB58__FP12UnkObj20BB58T0(&diff, &turn);
+    f32 *now = (f32 *)((char *)mCore80 + 0xF0);
+    if (want[0] * now[0] + want[1] * now[1] + want[2] * now[2] + want[3] * now[3] < 0.0f)
     {
-        f32 s = mField70 * dt;
-        sp50.x *= s;
-        sp50.y *= s;
-        sp50.z *= s;
+        f32 f = mField70 * rate;
+        turn.x *= f;
+        turn.y *= f;
+        turn.z *= f;
     }
     else
     {
-        f32 s = -mField70 * dt;
-        sp50.x *= s;
-        sp50.y *= s;
-        sp50.z *= s;
+        f32 f = -mField70 * rate;
+        turn.x *= f;
+        turn.y *= f;
+        turn.z *= f;
     }
-
-    f32 neg60 = -mVec60.x;
-    asm volatile (
-        "lqc2 $vf4, 0(%0)\n\t"
-        "mfc1 $t0, %3\n\t"
-        "qmtc2.ni $t0, $vf5\n\t"
-        "vmulx.xyz $vf6, $vf4, $vf5x\n\t"
-        "lqc2 $vf4, 0(%1)\n\t"
-        "vadd.xyz $vf6, $vf4, $vf6\n\t"
-        "sqc2 $vf6, 0(%2)"
-        :
-        : "r"(&((UnkCore *)mCore80)->field_0xA0), "r"(&sp50), "r"(&sp60), "f"(neg60)
-        : "$8", "memory"
-    );
-
-    f32 *lim2 = &mVec40.z;
-    f32 *rot = &sp60.z;
-    f32 *inv = &((UnkCore *)mCore80)->field_0x48[2];
-    for (int i = 2; i >= 0; i--, inv--, lim2--, rot--)
+    VuAddScaled(&spin, &turn, (char *)mCore80 + 0xA0, -mVec60.x);
+    f32 *most40 = &mVec40.x;
+    f32 *to = &spin.x;
+    for (int i = 2; i >= 0; i--)
     {
-        f32 l = *lim2;
-        f32 v = *rot * dt * *(inv - 8);
-        if (!(fabsf(v) < l))
-        {
-            *rot = (v < 0.0f) ? (-l * *inv * *(f32 *)arg0) : (l * *inv * *(f32 *)arg0);
-        }
+        char *core = (char *)mCore80;
+        f32 *inert = (f32 *)(core + 0x40);
+        f32 v = to[i] * rate * ((f32 *)(core + 0x20))[i];
+        f32 most = most40[i];
+        if (__builtin_fabsf(v) < most)
+            continue;
+        if (v < 0.0f)
+            to[i] = -most * inert[i] * arg1[0];
+        else
+            to[i] = most * inert[i] * arg1[0];
     }
-
-    UnkCore *c2 = (UnkCore *)mCore80;
-    Vec3f *a0 = &c2->field_0xA0;
-    f32 ax = c2->field_0xA0.x + sp60.x;
-    f32 ay = a0->y + sp60.y;
-    f32 az = a0->z + sp60.z;
-    c2->field_0xA0.x = ax;
-    a0->y = ay;
-    a0->z = az;
+    f32 *out = (f32 *)((char *)mCore80 + 0xA0);
+    f32 x = out[0] + spin.x;
+    f32 y = out[1] + spin.y;
+    f32 z = out[2] + spin.z;
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
 }
-#endif
-
 void IP_RotCtrl::SetQuatFromMatrix118300(void *arg)
 {
     Vec4f q;

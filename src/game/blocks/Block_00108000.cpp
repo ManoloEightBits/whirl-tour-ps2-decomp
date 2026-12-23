@@ -607,3 +607,66 @@ void UpdateGrindBalance1091C0(char *arg0, f32 dt)
         *(int *)(sub + 4) |= 0x100000;
     }
 }
+
+#include "game/AI_Race.h"
+#include "game/ScriptParams.h"
+
+int HashStringCRC32(const char *); // 0x001B1CD0
+extern UnkKeyword data_00259D30[]; // properties, catchup, talking, ..., /racer
+
+void ParseRacer10B338(UnkParser *p, UnkRaceParams *out, char *name)
+{
+    char sound[0x40];
+    f32 turnRadiusMul, turnMin, distancePercent, goalReach, behind, ahead, range, interval, probability;
+    p->ReadString1C2C78("name", name);
+    out->mSoundCRC00 = 0;
+    out->mTurnRadiusMul08 = 1.5f;
+    out->mDistancePercent10 = 0.75f;
+    out->mRange1C = 400.0f;
+    out->mInterval20 = 10.0f;
+    out->mGoalReach04 = 1.0f;
+    out->mTurnMin0C = 1.0f;
+    out->mBehind14 = 1.0f;
+    out->mAhead18 = 1.0f;
+    out->mProbability24 = 1.0f;
+    if (p->ReadString1C2C78("sounddesc", sound) != 0)
+        out->mSoundCRC00 = HashStringCRC32(sound);
+    int done = 0;
+    while (p->mEof102C == 0 && done == 0)
+    {
+        p->NextKeyword1C1D28(data_00259D30);
+        switch ((u32)p->mToken14)
+        {
+        case 0:
+            if (p->ReadFloat1C3270("turnradiusmul", &turnRadiusMul) != 0)
+                out->mTurnRadiusMul08 = turnRadiusMul;
+            if (p->ReadFloat1C3270("turnmin", &turnMin) != 0)
+                out->mTurnMin0C = turnMin;
+            if (p->ReadFloat1C3270("distancepercent", &distancePercent) != 0)
+                out->mDistancePercent10 = distancePercent;
+            if (p->ReadFloat1C3270("goalreach", &goalReach) != 0)
+                out->mGoalReach04 = goalReach * goalReach;
+            break;
+        case 2:
+            if (p->ReadFloat1C3270("behind", &behind) != 0)
+                out->mBehind14 = behind;
+            if (p->ReadFloat1C3270("ahead", &ahead) != 0)
+                out->mAhead18 = ahead;
+            break;
+        case 3:
+            if (p->ReadFloat1C3270("range", &range) != 0)
+                out->mRange1C = range * range;
+            if (p->ReadFloat1C3270("interval", &interval) != 0)
+                out->mInterval20 = interval;
+            if (p->ReadFloat1C3270("probability", &probability) != 0)
+                out->mProbability24 = probability;
+            break;
+        case 7:
+            done = 1;
+            break;
+        default:
+            p->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}

@@ -378,7 +378,6 @@ struct UnkObj1E7188
     UnkSub1E7188 mSubB0; // 0xB0
 };
 
-#ifdef NON_MATCHING
 // 0x001E7188: 9/97 diffs — $a1/$a2 register swap on loop 2/4 counter.
 void func_001E7188(UnkObj1E7188 *arg0)
 {
@@ -403,21 +402,21 @@ void func_001E7188(UnkObj1E7188 *arg0)
     }
     arg0->mSubB0.mVec14 = arg0->mVec28;
     arg0->mSubB0.mVec10 = arg0->mVec20;
-    for (int i = 0; i < arg0->mCount3C; i++)
+    int i;
+    for (i = 0; i < arg0->mCount3C; i++)
     {
         arg0->mVec30[i] -= arg0->mVec14[i];
     }
-    for (int i = 0; i < arg0->mCount44; i++)
+    for (i = 0; i < arg0->mCount44; i++)
     {
         arg0->mVec30[arg0->mIdx34[i]] = 0.0f;
     }
-    for (int i = arg0->mCount3C - 1; i >= 0; i--)
+    for (i = arg0->mCount3C - 1; i >= 0; i--)
     {
         arg0->mVec24[i] = arg0->mVec30[i];
         arg0->mVec1C[i] = arg0->mVec2C[i];
     }
 }
-#endif
 
 void AddVecs80And901D9708(int);
 void ClearVecs80And901D8E28(int);

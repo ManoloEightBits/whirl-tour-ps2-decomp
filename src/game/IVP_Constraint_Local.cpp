@@ -90,6 +90,44 @@ void IVP_Constraint_Local::ChangeRotationAxes_Slot17(int arg)
     Matrix3Transpose209A50((f32 *)mPtrC4);
 }
 
+void IVP_Constraint_Local::ChangeFixingPoint_Slot8(const void *point)
+{
+    char sp0[0x40];
+    Vec4f sp40;
+    Vec4f sp50;
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    int b = mFieldC0;
+    int i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    if (b != 0)
+        GetLocalMatrix1F3E90(b, sp0);
+    else
+        MatSetIdentity2090B0(sp0);
+    MatTransformPoint209AD8(sp0, point, &sp40);
+    MatTransformPoint209AD8((char *)this + 0x80, &sp40, &sp50);
+    Vec3f *at = (Vec3f *)((char *)this + 0xB0);
+    f32 x = at->x - sp50.x;
+    f32 y = at->y - sp50.y;
+    f32 z = at->z - sp50.z;
+    at->x = x;
+    at->y = y;
+    at->z = z;
+    Vec3f *at2 = (Vec3f *)((char *)this + 0x100);
+    f32 x2 = at2->x - sp50.x;
+    f32 y2 = at2->y - sp50.y;
+    f32 z2 = at2->z - sp50.z;
+    at2->x = x2;
+    at2->y = y2;
+    at2->z = z2;
+}
+
 void IVP_Constraint_Local::ChangeFixingPoint_Slot9(const void *point)
 {
     char sp0[0x40];
@@ -318,4 +356,53 @@ void IVP_Constraint_Local::LimitRotationAxis(int idx, f32 minVal, f32 maxVal)
     mTransMin3C[idx + 3] = minVal;
     mTransMax54[idx + 3] = maxVal;
     func_0021C7D0__FPvT0i(this);
+}
+
+extern "C" void func_00206660__FPvN20(void *, void *, void *); // 0x00206660
+extern "C" void MatMul209708__FPvN20(void *, void *, void *);  // 0x00209708
+
+void IVP_Constraint_Local::Reposition_Slot22()
+{
+    char sp0[0x40];
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    char *from = *(char **)(mFieldC0 + 0x9C) + 0x100;
+    char *to = *(char **)(mField110 + 0x9C) + 0x100;
+    int i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    func_00206660__FPvN20(from, to, sp0);
+    MatMul209708__FPvN20((char *)this + 0x80, sp0, (char *)this + 0xD0);
+    if (mPtrC4 != 0)
+        MulMatrixRows209800(mPtrC4, (int)sp0, mPtr114);
+    else
+        mPtr114 = 0;
+}
+
+void IVP_Constraint_Local::Reposition_Slot23()
+{
+    char sp0[0x40];
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    char *to = *(char **)(mFieldC0 + 0x9C) + 0x100;
+    char *from = *(char **)(mField110 + 0x9C) + 0x100;
+    int i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    func_00206660__FPvN20(from, to, sp0);
+    MatMul209708__FPvN20((char *)this + 0xD0, sp0, (char *)this + 0x80);
+    if (mPtr114 != 0)
+        MulMatrixRows209800(mPtr114, (int)sp0, mPtrC4);
+    else
+        mPtrC4 = 0;
 }

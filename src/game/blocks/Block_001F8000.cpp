@@ -1294,3 +1294,70 @@ void func_001F8E98(char *arg0)
     }
     *(int *)arg0 &= ~0x300;
 }
+
+struct UnkNode1FA808
+{
+    int mField00;
+    int mField04;
+    UnkNode1FA808 *mNext08;
+};
+
+void func_001FA808(char *arg0, UnkEvent1FA720 *arg1)
+{
+    for (UnkNode1FA808 *node = *(UnkNode1FA808 **)(arg0 + 0x14); node != 0; node = node->mNext08)
+    {
+        UnkEvent1FA720 now = *arg1;
+        for (int i = ((UnkVec1FA720 *)((char *)node + 0x1C))->Count() - 1; i >= 0; i--)
+        {
+            UnkListener1FA720 *obj = ((UnkOwner1FA720 *)((UnkVec1FA720 *)((char *)node + 0x1C))->At(i))->mObj00;
+            UnkEvent1FA720 ev = now;
+            obj->Slot4(&ev);
+        }
+        for (int i = ((UnkVec1FA720 *)((char *)node + 0xC))->Count() - 1; i >= 0; i--)
+        {
+            void *obj = ((UnkVec1FA720 *)((char *)node + 0xC))->At(i);
+            UnkEvent1FA720 ev = now;
+            func_001D97D0(obj, &ev);
+        }
+    }
+}
+
+struct UnkVec1FA198
+{
+    u16 mCap00;
+    u16 mCount02;
+    int *mData04;
+};
+
+int func_001F8B88(int, void *, int); // 0x001F8B88
+
+void func_001FA198(char *arg0, int arg1)
+{
+    UnkVec1FA198 *v = (UnkVec1FA198 *)(arg0 + 0x160);
+    int i = v->mCount02 - 1;
+    while (i >= 0 && v->mData04[i] != arg1)
+        i--;
+    int j = i;
+    v->mCount02 = v->mCount02 - 1;
+    for (; j < v->mCount02; j++)
+        v->mData04[j] = v->mData04[j + 1];
+    func_001F8B88(*(int *)(arg0 + 0x16C), arg0, arg1);
+}
+
+#ifdef NON_MATCHING
+// 0x001F99F0: the count goes through $a2 instead of $v0 (2 of 43).
+void func_001F99F0(char *arg0, int arg1, int arg2)
+{
+    UnkVec1FA198 *v = (UnkVec1FA198 *)(arg0 + 0x1C);
+    int i = v->mCount02;
+    do
+    {
+        i--;
+    } while (i >= 0 && *(int *)v->mData04[i] != arg1);
+    UnkVec1FA198 *to = (UnkVec1FA198 *)(((UnkVec1FA198 *)(arg0 + 0x1C))->mData04[i] + 4);
+    if (to->mCount02 >= to->mCap00)
+        GrowPtrVec20D0B0(to);
+    to->mData04[to->mCount02] = arg2;
+    to->mCount02++;
+}
+#endif

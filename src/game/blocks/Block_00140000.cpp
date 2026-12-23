@@ -1697,3 +1697,27 @@ int FindElemIndex1425E8(char *arg0, int arg1)
     }
     return -1;
 }
+
+extern "C" int GetCount__14UnkArray1BB0D0(void *);
+extern "C" void Destroy__14UnkArray1BB0D0(void *);
+
+void DestroySoundPool142660(int *arg0, int arg1)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0((void *)arg0[0x83]); i++)
+    {
+        char *sound = *(char **)ArrayGetElement1BB098((void *)arg0[0x83], i);
+        int flags = *(int *)(sound + 0x2C);
+        if ((flags & 4) ? 1 : (flags & 8))
+        {
+            if (sound != 0)
+                DestroySoundEffect141950(sound, 3);
+            i--;
+        }
+    }
+    void *pool = (void *)arg0[0x83];
+    data_0025E5DC = 0;
+    Destroy__14UnkArray1BB0D0(pool);
+    EndTask1BCAC0(arg0[0]);
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

@@ -1432,3 +1432,47 @@ int VecNormalize208218(Vec3f *arg0)
     arg0->z *= inv;
     return 1;
 }
+
+f32 func_001B1850(f32); // 0x001B1850
+
+// Interpolates between two rotations; when they are close, a normalized straight line is enough.
+void QuatInterpolate20B8F0(f32 *out, const f32 *a, const f32 *b, f32 t)
+{
+    f32 dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+    f32 sign;
+    if (dot > 0.0f)
+    {
+        sign = 1.0f;
+    }
+    else
+    {
+        dot = -dot;
+        sign = -1.0f;
+    }
+    if (dot < 0.999f)
+    {
+        f32 angle = func_001B1850(dot);
+        f32 inv = 1.0f / sqrtf(1.0f - dot * dot);
+        f32 wa = func_00247170((1.0f - t) * angle) * inv;
+        f32 wb = func_00247170(t * angle) * inv * sign;
+        out[0] = wa * a[0] + wb * b[0];
+        out[1] = wa * a[1] + wb * b[1];
+        out[2] = wa * a[2] + wb * b[2];
+        out[3] = wa * a[3] + wb * b[3];
+    }
+    else
+    {
+        out[0] = a[0] + t * (sign * b[0] - a[0]);
+        out[1] = a[1] + t * (sign * b[1] - a[1]);
+        out[2] = a[2] + t * (sign * b[2] - a[2]);
+        out[3] = a[3] + t * (sign * b[3] - a[3]);
+        f32 half = (out[0] * out[0] + out[1] * out[1] + out[2] * out[2] + out[3] * out[3]) * 0.5f;
+        f32 s = 1.5f - half;
+        s += 0.5f - s * s * half;
+        s += 0.5f - s * s * half;
+        out[0] *= s;
+        out[1] *= s;
+        out[2] *= s;
+        out[3] *= s;
+    }
+}

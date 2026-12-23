@@ -1666,3 +1666,27 @@ int Mat3x4Invert205C00(f32 *arg0, f32 arg1)
     trans[2] = -d.z;
     return 1;
 }
+
+// The inverse of a matrix of a turn and a shift.
+void MatInverseRigid2068E8(f32 *arg0, f32 *arg1)
+{
+    f32 sp0[4];
+    arg0[0] = arg1[0];
+    arg0[5] = arg1[5];
+    arg0[10] = arg1[10];
+    f32 *to = arg0 + 12;
+    for (int i = 1; i < 3; i++)
+    {
+        for (int j = 0; j < i; j++)
+        {
+            f32 b = arg1[i * 4 + j];
+            f32 a = arg1[j * 4 + i];
+            arg0[i * 4 + j] = a;
+            arg0[j * 4 + i] = b;
+        }
+    }
+    MatMulVec209B20__FPvN20(arg0, arg1 + 12, sp0);
+    arg0[12] = -sp0[0];
+    to[1] = -sp0[1];
+    to[2] = -sp0[2];
+}

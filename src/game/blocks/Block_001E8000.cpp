@@ -739,3 +739,27 @@ void func_001EBAF0(char *arg0, f32 arg1)
         VuAddScaled(dir, dir, &side, r);
     }
 }
+
+struct UnkTime1EB498
+{
+    f32 hi;
+    f32 lo;
+    UnkTime1EB498(const UnkTime1EB498 &o) { *this = o; }
+};
+
+void SubTime1EB498(UnkTime1EB498 *arg0, UnkTime1EB498 dt)
+{
+    UnkTime1EB498 d(dt);
+    arg0->hi -= d.hi;
+    arg0->lo -= d.lo;
+    while (arg0->lo > 1.0f)
+    {
+        arg0->hi += 1.0f;
+        arg0->lo -= 1.0f;
+    }
+    while (arg0->lo < 0.0f)
+    {
+        arg0->hi -= 1.0f;
+        arg0->lo += 1.0f;
+    }
+}

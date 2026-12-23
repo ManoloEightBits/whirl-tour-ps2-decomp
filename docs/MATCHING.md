@@ -1230,3 +1230,17 @@ From the eleventh round:
 - **Unsigned test of a signed count** (`sltiu` 9): make the variable `u32` and clamp with `count > 8 ? 8 : count` (`0x001534B0`).
 - **Arguments of an overridden method:** give them to the base class too. If only the derived one has them it takes a new vtable slot, and only
   `verify_vtables.py` says so (`IVP_Constraint_Local`).
+
+From the twelfth round:
+
+- **Two loops that share the index:** one `int i;` before both, not `for (u32 i...` twice, decides which register it gets (`0x001895C8`).
+- **Sums of products (rotation matrices):** name the products that are used twice, in the order in which the game computes them; the order of the
+  declarations fixes the registers (`0x001B3CA0`, `0x001B4130`).
+- **A pointer kept in a saved register before a loop it is not used in:** declare it next to the code that uses it. The order of the definitions is the order in which
+  the addresses are loaded (`0x00117728`).
+- **A table read before the key is built:** the position of `int tbl = ...;` among the stores moves the load (`0x001F62B0`).
+- **A range test folded into one `sltiu`:** use nested `if`s to keep `bltz` and `slti` apart (`0x0012EBF8`).
+- **A search loop with its test at the top and no copy of it:** `int i = count; do { i--; } while (i >= 0 && ...);` (`0x001F99F0`).
+- **An internal compiler error 378 at the end of a file:** two declarations with the same assembler name, one `extern "C"` and one mangled.
+- **Jump tables are not compared by `diff_func.py`.** A keyword that the game ignores needs an empty `case`; without it the function
+  "matches" and only the relink says "kept" (`0x0013AF38`).

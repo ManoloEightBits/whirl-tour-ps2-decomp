@@ -356,3 +356,33 @@ void func_00117B30(char *arg0, const char *arg1, const void *arg2, const f32 *ar
     else
         SetTarget117B30(arg0, arg3);
 }
+
+struct UnkTime115F80
+{
+    f32 hi;
+    f32 lo;
+
+    void Normalize()
+    {
+        while (lo > 1.0f)
+        {
+            hi += 1.0f;
+            lo -= 1.0f;
+        }
+    }
+    void Set(f32 t) { hi = 0.0f; lo = t; Normalize(); }
+    void Add(f32 t) { lo += t; Normalize(); }
+};
+
+extern "C" void func_001DC350__FPcP13UnkTime1DC3B0(void *, UnkTime115F80 *); // 0x001DC350
+
+
+void func_00115F80(void *arg0, f32 *arg1)
+{
+    UnkTime115F80 t;
+    t.Set(arg1[0]);
+    t.Add(arg1[1]);
+    UnkTime115F80 copy = t;
+    func_001DC350__FPcP13UnkTime1DC3B0(arg0, &copy);
+    func_00115700();
+}

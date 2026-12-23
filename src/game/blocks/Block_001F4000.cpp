@@ -1687,3 +1687,233 @@ void func_001F5C40(char *arg0, int key, void *event)
         }
     }
 }
+
+void HashInsert20D160(int, int, int); // 0x0020D160
+
+struct UnkVec1F5FE0
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    void init() { mCap00 = 0; mCount02 = 0; mData04 = 0; }
+    int len() { return mCount02; }
+    void push(void *x)
+    {
+        if (mCount02 >= mCap00)
+            GrowPtrVec20D0B0(this);
+        mData04[mCount02] = x;
+        mCount02++;
+    }
+    int find(void *x)
+    {
+        int i;
+        for (i = mCount02 - 1; i >= 0; i--)
+        {
+            if (mData04[i] == x)
+                break;
+        }
+        return i;
+    }
+    void removeAt(int i)
+    {
+        mCount02--;
+        for (; i < mCount02; i++)
+        {
+            mData04[i] = mData04[i + 1];
+        }
+    }
+    void release(void **inlineBuf)
+    {
+        if (mData04 != inlineBuf)
+        {
+            if (mData04 != 0)
+                ActionFree20A0E8(mData04);
+            mData04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct UnkListeners1F5FE0 // the listeners of one object, an element of the hash tables at 0x08 and 0x0C
+{
+    int mKey00;
+    UnkVec1F5FE0 mVec04;
+};
+
+inline UnkListeners1F5FE0 *KeyFind224B88(int tbl, UnkObj1F7540 *k)
+{
+    return (UnkListeners1F5FE0 *)func_0020DB00(tbl, k, HashKeyCRC32_224B88(tbl, k->mField00));
+}
+
+inline void KeyRemove224B88(int tbl, UnkObj1F7540 *k)
+{
+    func_0020D328__Fiii(tbl, k, HashKeyCRC32_224B88(tbl, k->mField00));
+}
+
+inline UnkListeners1F5FE0 *KeyFind214658(int tbl, UnkObj1F7540 *k)
+{
+    return (UnkListeners1F5FE0 *)func_0020DB00(tbl, k, HashKeyCRC32_214658(tbl, k->mField00));
+}
+
+inline void KeyRemove214658(int tbl, UnkObj1F7540 *k)
+{
+    func_0020D328__Fiii(tbl, k, HashKeyCRC32_214658(tbl, k->mField00));
+}
+
+#ifdef NON_MATCHING
+// 0x001F5FE0: two sh of the prologue come after three sq (6 lines of 89).
+void func_001F5FE0(int arg0, int key, int listener)
+{
+    UnkListeners1F5FE0 *res;
+    {
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        int tbl = *(int *)(arg0 + 8);
+        sub->mPtr04 = 0;
+        tmp.mField00 = key;
+        res = KeyFind224B88(tbl, &tmp);
+        Destroy1F74D0(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        res->mVec04.push((void *)listener);
+    }
+    else
+    {
+        UnkListeners1F5FE0 *el = (UnkListeners1F5FE0 *)__builtin_new(0xC);
+        el->mVec04.init();
+        el->mKey00 = key;
+        UnkVec1F5FE0 *v = &el->mVec04;
+        if (v->mCount02 >= v->mCap00)
+            GrowPtrVec20D0B0(v);
+        v->mData04[v->mCount02] = (void *)listener;
+        int tbl = *(int *)(arg0 + 8);
+        v->mCount02++;
+        HashInsert20D160(tbl, (int)el, HashKeyCRC32_224B88(tbl, el->mKey00));
+        *(u64 *)(key + 0x78) |= 0x1000;
+    }
+}
+#endif
+
+void func_001F62B0(int arg0, int key, int listener)
+{
+    UnkListeners1F5FE0 *res;
+    {
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        int tbl = *(int *)(arg0 + 8);
+        sub->mPtr04 = 0;
+        tmp.mField00 = key;
+        res = KeyFind224B88(tbl, &tmp);
+        Destroy1F74D0(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        UnkVec1F5FE0 *v = &res->mVec04;
+        v->removeAt(v->find((void *)listener));
+        if (res->mVec04.len() == 0)
+        {
+            {
+                int tbl = *(int *)(arg0 + 8);
+                UnkObj1F7540 tmp;
+                UnkSub1F7540 *sub = &tmp.mSub04;
+                tmp.mSub04.mField00 = 0;
+                tmp.mSub04.mField02 = 0;
+                sub->mPtr04 = 0;
+                tmp.mField00 = key;
+                KeyRemove224B88(tbl, &tmp);
+                Destroy1F74D0(&tmp, 2);
+            }
+            if (res != 0)
+            {
+                res->mVec04.release((void **)(res + 1));
+                __builtin_delete(res);
+            }
+            *(u64 *)(key + 0x78) &= ~(u64)0x1000;
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// 0x001F6148: two sh of the prologue come after three sq, like its twin 0x001F5FE0 (6 lines of 89).
+void func_001F6148(int arg0, int key, int listener)
+{
+    UnkListeners1F5FE0 *res;
+    {
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        int tbl = *(int *)(arg0 + 0xC);
+        sub->mPtr04 = 0;
+        tmp.mField00 = key;
+        res = KeyFind214658(tbl, &tmp);
+        Destroy1F7540(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        res->mVec04.push((void *)listener);
+    }
+    else
+    {
+        UnkListeners1F5FE0 *el = (UnkListeners1F5FE0 *)__builtin_new(0xC);
+        el->mVec04.init();
+        el->mKey00 = key;
+        UnkVec1F5FE0 *v = &el->mVec04;
+        if (v->mCount02 >= v->mCap00)
+            GrowPtrVec20D0B0(v);
+        v->mData04[v->mCount02] = (void *)listener;
+        int tbl = *(int *)(arg0 + 0xC);
+        v->mCount02++;
+        HashInsert20D160(tbl, (int)el, HashKeyCRC32_214658(tbl, el->mKey00));
+        *(u64 *)(key + 0x78) |= 0x2000;
+    }
+}
+#endif
+
+void func_001F6460(int arg0, int key, int listener)
+{
+    UnkListeners1F5FE0 *res;
+    {
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        int tbl = *(int *)(arg0 + 0xC);
+        sub->mPtr04 = 0;
+        tmp.mField00 = key;
+        res = KeyFind214658(tbl, &tmp);
+        Destroy1F7540(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        UnkVec1F5FE0 *v = &res->mVec04;
+        v->removeAt(v->find((void *)listener));
+        if (res->mVec04.len() == 0)
+        {
+            {
+                int tbl = *(int *)(arg0 + 0xC);
+                UnkObj1F7540 tmp;
+                UnkSub1F7540 *sub = &tmp.mSub04;
+                tmp.mSub04.mField00 = 0;
+                tmp.mSub04.mField02 = 0;
+                sub->mPtr04 = 0;
+                tmp.mField00 = key;
+                KeyRemove214658(tbl, &tmp);
+                Destroy1F7540(&tmp, 2);
+            }
+            if (res != 0)
+            {
+                res->mVec04.release((void **)(res + 1));
+                __builtin_delete(res);
+            }
+            *(u64 *)(key + 0x78) &= ~(u64)0x2000;
+        }
+    }
+}

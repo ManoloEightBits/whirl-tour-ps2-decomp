@@ -76,7 +76,7 @@ void IVP_Constraint::Method228260()
     }
 }
 
-void IVP_Constraint::ChangeFixingPoint_Slot8()
+void IVP_Constraint::ChangeFixingPoint_Slot8(const void *)
 {
     printf("You are changing the fixing point of a constraint which does not exist.\n");
 }

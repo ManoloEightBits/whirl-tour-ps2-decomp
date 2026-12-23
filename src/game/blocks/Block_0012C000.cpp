@@ -1412,3 +1412,23 @@ int func_0012F718(f32 *arg0, f32 *arg1)
         return 1;
     return 0;
 }
+
+extern "C" int func_001B5A68__FPvT0(void *, int); // 0x001B5A68
+extern "C" int GetPos50__6Pickup(void *);
+extern "C" int GetPos44__6Pickup(void *);
+extern "C" void Call11B2A0__6Pickup();
+void AddToDrawList150FD0(int, void *, void *, void *); // 0x00150FD0
+extern char data_00265880[];
+
+void DrawListAddPickups12EBF8(int *arg0)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0((void *)*arg0); i++)
+    {
+        void *pickup = *(void **)ArrayGetElement1BB098((void *)*arg0, i);
+        int side = func_001B5A68__FPvT0(data_00265880, GetPos50__6Pickup(pickup));
+        if (side != 0)
+            if (side >= 0)
+                if (side < 3)
+            AddToDrawList150FD0(1, (void *)&Call11B2A0__6Pickup, pickup, (void *)GetPos44__6Pickup(pickup));
+    }
+}

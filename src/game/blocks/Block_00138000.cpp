@@ -287,7 +287,6 @@ int GetCurrentItemField181398E0(UnkObj1398E0 *arg0)
     return 0;
 }
 
-#ifdef NON_MATCHING
 // 0x0013AF38: 119 of 191 diffs — $s1/$s2 swap (parser vs arg1) and 3 insns.
 void ParseAftermatch13AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
 {
@@ -331,21 +330,15 @@ void ParseAftermatch13AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
                 arg1->mInvFadeFromTime14 = 1.0f / sp148;
             if (ReadFloat3_1C34C8(parser, "fadecolor", &sp14C, &sp150, &sp154))
             {
-                do { arg1->mFadeColor30.x = sp14C; } while (0);
-                arg1->mFadeColor30.y = sp150;
-                arg1->mFadeColor30.z = sp154;
+                arg1->mFadeColor30.Set(sp14C, sp150, sp154);
             }
             if (ReadFloat3_1C34C8(parser, "fountainoffset", &sp158, &sp15C, &sp160))
             {
-                arg1->mFountainOffset18.x = sp158;
-                arg1->mFountainOffset18.y = sp15C;
-                arg1->mFountainOffset18.z = sp160;
+                arg1->mFountainOffset18.Set(sp158, sp15C, sp160);
             }
             if (ReadFloat3_1C34C8(parser, "lightningoffset", &sp164, &sp168, &sp16C))
             {
-                arg1->mLightningOffset24.x = sp164;
-                arg1->mLightningOffset24.y = sp168;
-                arg1->mLightningOffset24.z = sp16C;
+                arg1->mLightningOffset24.Set(sp164, sp168, sp16C);
             }
             break;
         case 1:
@@ -353,6 +346,8 @@ void ParseAftermatch13AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
                 arg1->mStartCRC04 = HashStringCRC32(sp80);
             if (parser->ReadString1C2C78("end", spA0))
                 arg1->mEndCRC08 = HashStringCRC32(spA0);
+            break;
+        case 2:
             break;
         case 3:
             {
@@ -374,7 +369,6 @@ void ParseAftermatch13AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
         }
     }
 }
-#endif
 
 void UnkObj13B240::Method13B240()
 {

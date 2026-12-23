@@ -25,7 +25,7 @@ public:
     virtual void *Slot3();                   // slot 3: 0x002281C0
     virtual int Slot6();                     // slot 6: 0x002281B8, returns 405
     virtual ~IVP_Constraint();               // slot 7: 0x002282E8 (not matched yet)
-    virtual void ChangeFixingPoint_Slot8();      // 0x00228388
+    virtual void ChangeFixingPoint_Slot8(const void *);      // 0x00228388
     virtual void ChangeFixingPoint_Slot9(const void *);      // 0x002283A8
     virtual void ChangeTranslationAxes_Slot10(); // 0x002283C8
     virtual void ChangeTranslationAxes_Slot11(int); // 0x002283E8
@@ -75,7 +75,7 @@ public:
     virtual void Slot1(void *arg);                  // slot 1: 0x0021EEE0
     virtual ~IVP_Constraint_Local();                 // slot 7: 0x0021EE58
     virtual void Slot5();                            // slot 5: 0x0021CEF0 (not matched)
-    virtual void ChangeFixingPoint_Slot8();          // 0x0021E858 (not matched)
+    virtual void ChangeFixingPoint_Slot8(const void *point); // slot 8: 0x0021E858
     virtual void ChangeFixingPoint_Slot9(const void *point); // slot 9: 0x0021EF30
     virtual void ChangeTranslationAxes_Slot10();     // 0x0021E990 (not matched)
     virtual void ChangeTranslationAxes_Slot11(int);  // slot 11: 0x0021F038

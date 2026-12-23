@@ -1842,3 +1842,19 @@ void func_001B8FD0(UnkObj1B8E50 *arg0)
         Start1B8FD0(arg0, item.mField04, item.mField08, item.mField0C, item.mField10, item.mField14, item.mField18);
 }
 #endif
+
+void FreeEntries1BBC50()
+{
+    if (data_0027B530 != 0)
+    {
+        for (int i = 0; i < data_0027B528; i++)
+        {
+            MemFree1BD978(((void **)data_0027B530)[i * 2]);
+            MemFree1BD978(((void **)data_0027B530)[i * 2 + 1]);
+        }
+        MemFree1BD978(data_0027B530);
+        data_0027B530 = 0;
+    }
+    data_0027B52C = 0;
+    data_0027B528 = 0;
+}

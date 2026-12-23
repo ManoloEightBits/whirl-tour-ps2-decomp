@@ -1065,3 +1065,21 @@ f32 IVP_3D_Solver_PK_COLL_Slot1_001CB800(const char *arg0, const void *arg1, con
         return val;
     return len;
 }
+
+extern "C" void func_001D5A78(int, void *); // 0x001D5A78
+
+void func_001CB428(void *arg0)
+{
+    u64 v = *(u64 *)((char *)arg0 + 0x10);
+    if (((v >> 0x2A) & 3) == 0)
+    {
+        *(u64 *)((char *)arg0 + 0x10) = (*(u64 *)((char *)arg0 + 0x10) & ~((u64)3 << 0x2A)) | ((u64)1 << 0x2A);
+        *(u64 *)((char *)arg0 + 0x10) = (*(u64 *)((char *)arg0 + 0x10) & ~((u64)3 << 0x30)) | ((u64)1 << 0x30);
+        int a = *(int *)(*(char **)((char *)arg0 + 0x28) + 0x1C);
+        if (a != 0)
+            func_001D5A78(a, arg0);
+        int b = *(int *)(*(char **)((char *)arg0 + 0x44) + 0x1C);
+        if (b != 0)
+            func_001D5A78(b, arg0);
+    }
+}

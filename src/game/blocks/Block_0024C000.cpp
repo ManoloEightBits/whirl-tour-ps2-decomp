@@ -795,3 +795,25 @@ void MpegUpdateSize24CB28(UnkMpeg24BB60 *arg0)
         func_0024C9B0((UnkObj24C9B0 *)&data_00280510, data_0028008C, data_00280090 / 2);
     }
 }
+
+extern int data_002800DC;
+extern int data_002800E0;
+extern int data_002800E4;
+extern int data_002800E8;
+extern int data_002800F0;
+extern int data_002800F4;
+
+void func_0024D180()
+{
+    data_002800DC = MpegGetBits2507D0(3);
+    data_002800E0 = MpegGetBits2507D0(1);
+    if (data_002800E0 != 0)
+    {
+        data_002800E4 = MpegGetBits2507D0(8);
+        data_002800E8 = MpegGetBits2507D0(8);
+        data_002800EC = MpegGetBits2507D0(8);
+    }
+    data_002800F0 = MpegGetBits2507D0(0xE);
+    MpegGetBits2507D0(1);
+    data_002800F4 = MpegGetBits2507D0(0xE);
+}

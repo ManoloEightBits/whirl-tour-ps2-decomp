@@ -303,7 +303,6 @@ u32 AllocAligned161997D0(int size)
     return cur;
 }
 
-#ifdef NON_MATCHING
 // AllocAligned161997D0: register differences; func_00199858: 52/55 match (slt count < padded hoisted
 // before ptr + bytes).
 
@@ -317,23 +316,21 @@ void func_00199858(int count, int alignBits, void **outPtr)
     int bytes = padded * 0xC;
     if (rem != 0)
         p->mField8 += align - rem;
-    u32 ptr = p->mField8;
-    if (ptr + bytes >= p->mField0 + p->mField4)
+    if (p->mField8 + bytes >= p->mField0 + p->mField4)
     {
-        if (p->mFieldC < ptr)
-            p->mFieldC = ptr;
-        p->mField8 = p->mField0;
+        if (p->mFieldC < p->mField8)
+            p->mFieldC = p->mField8;
         u32 rem0 = p->mField0 & mask;
+        p->mField8 = p->mField0;
         if (rem0 != 0)
             p->mField8 = p->mField0 + (align - rem0);
-        ptr = p->mField8;
     }
+    u32 ptr = p->mField8;
     p->mField8 = ptr + bytes;
     *outPtr = (void *)ptr;
     if (count < padded)
         memset((void *)(ptr + count * 0xC), 0, (padded - count) * 0xC);
 }
-#endif
 
 void func_00199BA0(int count, int alignBits, u32 *out0, u32 *out1, u32 *out2)
 {

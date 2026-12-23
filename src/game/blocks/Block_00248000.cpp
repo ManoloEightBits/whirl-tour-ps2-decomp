@@ -1008,3 +1008,52 @@ int func_0024B4C8(int arg0, int *arg1)
     }
     return 1;
 }
+
+struct UnkSend249D40
+{
+    int mField00;
+    char pad04[8];
+    int mField0C;
+    char pad10[4];
+    u32 mHead14;
+    int mField18;
+    char pad1C[4];
+    u8 mData20[0x10];
+};
+
+int func_00249D40(int arg0, const u8 *arg1, int arg2)
+{
+    if (PollSema(data_0027FE84) < 0)
+        return -0xC8;
+    if (data_002B8F00[9] == 0)
+    {
+        SignalSema(data_0027FE84);
+        return -0x64;
+    }
+    data_002B8F80[0] = arg0;
+    if (arg2 < 0x11)
+    {
+        data_002B8F80[5] = arg2;
+        data_002B8F80[3] = 0;
+        data_002B8F80[6] = 0;
+    }
+    else
+    {
+        u32 base = (u32)arg1 - 0x10;
+        int head = (((u32)arg1 - 1) & 0xFFFFFFF0) - base;
+        data_002B8F80[3] = arg2 - head;
+        data_002B8F80[5] = head;
+        data_002B8F80[6] = (int)(arg1 + head);
+    }
+    for (u32 i = 0; i < ((UnkSend249D40 *)data_002B8F80)->mHead14; i++)
+    {
+        ((UnkSend249D40 *)data_002B8F80)->mData20[i] = arg1[i];
+    }
+    FlushCache(0);
+    int r = sceSifCallRpc(data_002B8F00, 6, 1, data_002B8F80, 0x30, data_002BA4C0, 4, 0, 0);
+    if (r == 0)
+        data_0027FE80 = 6;
+    else
+        SignalSema(data_0027FE84);
+    return r;
+}
