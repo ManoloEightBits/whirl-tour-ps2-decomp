@@ -221,11 +221,15 @@ struct UnkPadData253218
 {
     char pad00[0x30];
     u8 mAct30[8][4];
-    char pad50[0x14];
+    u16 mField50[10];
     u8 mField64;
-    char pad65[0x05];
+    u8 mField65;
+    char pad66[0x02];
+    u8 mField68;
+    u8 mField69;
     u8 mField6A;
-    char pad6B[0x07];
+    char pad6B[0x06];
+    u8 mField71;
     u8 mField72;
 };
 
@@ -1225,4 +1229,39 @@ int func_00252A48(int arg0)
         return 0;
     }
     return ((int (*)(int))(int (*)())func_00252B88)(arg0);
+}
+
+int func_00253458(int port, int slot, int term, int offs)
+{
+    if (data_002BAF90[port][slot].mField10 != 0)
+    {
+        UnkPadData253218 *p = func_00252F48(port, slot);
+        if (p->mField72 == 1 && p->mField71 != 2)
+        {
+            switch (term)
+            {
+            case 1:
+                if (p->mField65 == 0xF3)
+                    return 0;
+                return p->mField65 >> 4;
+            case 2:
+                if (p->mField64 == 1)
+                    return 0;
+                return p->mField50[p->mField69];
+            case 3:
+                if (p->mField64 == 1)
+                    return 0;
+                return p->mField69;
+            case 4:
+                if (p->mField64 == 1)
+                    return 0;
+                if (offs == -1)
+                    return p->mField68;
+                if (offs < p->mField68)
+                    return p->mField50[offs];
+                return 0;
+            }
+        }
+    }
+    return 0;
 }

@@ -360,6 +360,74 @@ extern "C" void Action1B88F0__9AnimModel(void *);
 extern "C" void Action1B8908__9AnimModel(void *);
 extern "C" void func_00106178__FPc(void *);
 
+void AI_Pedestrian::func_00104A70(f32 dt)
+{
+    if (Action1B89A0__9AnimModel((void *)mField13C) != 4)
+    {
+        QueueAnimById11A3E0__FPvi((void *)mField13C, 4);
+        mField128 = mParams17C->mTimeIn18;
+        return;
+    }
+    Vec3f sp0;
+    f32 bz;
+    do
+    {
+    UnkCore *core = ((UnkCtrlObj *)mField154)->mCore9C;
+    sp0.x = core->field_0xB0.x;
+    sp0.y = core->field_0xB0.y;
+    bz = core->field_0xB0.z;
+    } while (0);
+    Vec3f *v = (Vec3f *)&mMatrixD0.row[1];
+    f32 nx = v->x;
+    f32 ny = v->y;
+    f32 nz = v->z;
+    f32 g = dt * -9.81f;
+    f32 dot = nx * sp0.x + ny * sp0.y + nz * bz;
+    sp0.x = nx * dot + g * nx;
+    sp0.y = ny * dot + g * ny;
+    sp0.z = nz * dot + g * nz;
+    ((IP_PosCtrl *)mField158)->SetPos0C(&sp0);
+    if (mField128 > 0.0f)
+        mField128 -= dt;
+    else if (mFlags20 & 4)
+        mField128 = mParams17C->mTimeIn18;
+    else if (mFlags20 & 0x800000)
+        mField128 = mParams17C->mTimeIn18;
+    else
+        *(int *)&mFlags20 = (*(int *)&mFlags20 & ~0x10) | 0x40020;
+}
+
+void AI_Pedestrian::func_00104BB8(f32 dt)
+{
+    if (Action1B89A0__9AnimModel((void *)mField13C) != 6)
+    {
+        QueueAnimById11A3E0__FPvi((void *)mField13C, 6);
+        mField128 = mParams17C->mTimeIn18;
+        return;
+    }
+    Vec3f sp0;
+    f32 bz;
+    do
+    {
+    UnkCore *core = ((UnkCtrlObj *)mField154)->mCore9C;
+    sp0.x = core->field_0xB0.x;
+    sp0.y = core->field_0xB0.y;
+    bz = core->field_0xB0.z;
+    } while (0);
+    Vec3f *v = &mField110;
+    f32 nx = v->x;
+    f32 ny = v->y;
+    f32 nz = v->z;
+    f32 g = dt * -9.81f;
+    f32 dot = nx * sp0.x + ny * sp0.y + nz * bz;
+    sp0.x = nx * dot + g * nx;
+    sp0.y = ny * dot + g * ny;
+    sp0.z = nz * dot + g * nz;
+    ((IP_PosCtrl *)mField158)->SetPos0C(&sp0);
+    if (!(*(int *)&mFlags20 & 0x400000))
+        *(int *)&mFlags20 = (*(int *)&mFlags20 & ~0x200) | 0x400;
+}
+
 void AI_Pedestrian::func_00104CC8(f32 dt)
 {
     if (Action1B89A0__9AnimModel((void *)mField13C) != 7)

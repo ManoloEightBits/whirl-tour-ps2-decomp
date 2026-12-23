@@ -1018,7 +1018,6 @@ void func_001B0DE0(UnkCmd1B05C8 *arg0, int arg1)
     AppendCmd1B05C8(arg0, 1, &arg1, 4);
 }
 
-#ifdef NON_MATCHING
 // 0x001B3218: 46/158 diffs — $f8/$f9/$f11/$f12 register assignment and w=0.0f scheduling.
 void func_001B3218(Mat4x4f *dst, const Mat4x4f *src)
 {
@@ -1066,11 +1065,10 @@ void func_001B3218(Mat4x4f *dst, const Mat4x4f *src)
 
     dst->row[3].x = -(src->row[3].x * d00 + src->row[3].y * d10 + src->row[3].z * d20);
     dst->row[3].y = -(src->row[3].x * d01 + src->row[3].y * d11 + src->row[3].z * d21);
-    dst->row[0].w = dst->row[2].w = dst->row[1].w = 0.0f;
     dst->row[3].z = -(src->row[3].x * d02 + src->row[3].y * d12 + src->row[3].z * d22);
+    dst->row[0].w = dst->row[1].w = dst->row[2].w = 0.0f;
     dst->row[3].w = 1.0f;
 }
-#endif
 
 void func_001B0DC8(char *arg0, char *arg1)
 {

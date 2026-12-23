@@ -1197,27 +1197,34 @@ int SOUND_TransferDataToIOP(int arg0, int arg1, int arg2, unsigned int arg3)
 int func_001A9738(unsigned int);
 extern unsigned char data_00279240[];
 
-#ifdef NON_MATCHING
-// 0x001A6558: 51/62 diffs — branch structure and register allocation.
 int SOUND_StopStream1A6558(int arg0)
 {
     if (arg0 < 0)
         return -1;
     if (arg0 >= 0x40)
     {
-        int idx = arg0 - 0x40;
-        arg0 = func_001A9738(idx);
-        if (arg0 <= 0)
+        arg0 -= 0x40;
+        int channel = func_001A9738(arg0);
+        if (channel > 0)
+        {
+            data_00279240[arg0] = 0xFF;
+            data_002795C8[channel] = 3;
+            arg0 = channel;
+        }
+        else
+        {
             return -1;
-        data_00279240[idx] = 0xFF;
+        }
     }
-    data_002795C8[arg0] = 3;
+    else
+    {
+        data_002795C8[arg0] = 3;
+    }
     StartCmdInl(5);
     SOUND_PUSH(arg0);
     SOUND_EndCommand();
     return 0;
 }
-#endif
 
 int SOUND_AppendStream1AA820(int arg0, int arg1)
 {
@@ -1377,7 +1384,7 @@ int IsHandleValid23BD30(UnkObj23BD30 *);
 void sceSifCallRpc(UnkObj23BD30 *, int, int, void *, int, void *, int, void (*)(void), int);
 
 #ifdef NON_MATCHING
-// 0x001A7018: 3/83 diffs — $v0/$v1 register swap in StartCmdInl(9).
+// 0x001A7018: 3 of 83 differ: $v0 and $v1 swapped in the comparison of StartCmdInl(9).
 int SOUND_GetStatus1A7018(int arg0)
 {
     if (IsHandleValid23BD30((UnkObj23BD30 *)&data_0027B410) == 0)
@@ -1401,7 +1408,6 @@ int SOUND_GetStatus1A7018(int arg0)
     return -1;
 }
 #endif
-
 extern int data_002794E0[];
 
 void func_001AAD38(unsigned int arg0, s16 arg1, s16 arg2)

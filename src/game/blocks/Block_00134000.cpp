@@ -1158,9 +1158,10 @@ int CreateSceneRoot198090(int);
 f32 GetVideoModeField18150AB8();
 int func_00115908(f32);
 
-#ifdef NON_MATCHING
 // 0x00136910: 57/82 diffs; zero-init scheduling & lui hoisting of func_00136EC0.
 // 2026-12-23: the body was rewritten; 4 of 85 words differ (counts above are older).
+#ifdef NON_MATCHING
+// 0x00136910: 4 lines of 85 differ: two stores one place away (0xC of the node and 0x6C).
 void *func_00136910(int arg0)
 {
     char *v0 = (char *)func_001BC9D0__FPvi((int)&func_00136628, 0x74);
@@ -1678,3 +1679,229 @@ void func_00136A68(void *arg0)
         do { game->mLevel00->mStart18D4(game->mField6C, arg0); } while (0);
     }
 }
+
+extern "C" {
+void func_00138648__Fifffff(int, f32, f32, f32, f32, f32);
+int GetField98__12UnkObj12F188(void *);
+const char *GetText151D40__FUs(u16);
+int GetFieldC4At12F1E0__12UnkObj12F1E0i(void *, int);
+f32 *func_0012F258__FPvi(void *, int);
+void func_001393F8(void *);
+void func_0013ABD8__FP12UnkObj13ABD8(void *);
+int func_00155740__Fv();
+int func_00155A28__Fv();
+void func_00187A28__FP12UnkObj187A28(void *);
+f32 fmodf(f32, f32);
+}
+
+#define HUD(type, off) (*(type *)((char *)arg1 + (off)))
+#define HUD_TEXT HUD(TextObj *, 0x6C)
+#define CTX(off) (*(int *)((char *)gGameCtx262250 + (off)))
+
+struct UnkHud135000
+{
+    char pad00[0x80];
+    int mPlayer80;       // 0x80
+    int mPoints84;       // 0x84
+    int mLetters88[4];   // 0x88: how many letters each player has
+};
+
+#ifdef NON_MATCHING
+// 0x00135000: 18 lines of 628 differ: the order of the arguments of the three HUD_TIME calls and of the two sprintf.
+void func_00135000(int arg0, void *arg1)
+{
+// forms
+#define HUD_CENTER() do { HUD_TEXT->mAlign00 |= 2; } while (0)
+#define HUD_SCALE(x, y, z) do { f32 s_ = x; HUD_TEXT->mScale1C.Set(s_, s_, z); } while (0)
+#define HUD_SCALE1(s) do { f32 s_ = s; HUD_TEXT->mScale1C.Set(s_, s_, s_); } while (0)
+#define HUD_POS(x, y, z) TEXT_SET_POS(HUD_TEXT, x, y, z)
+#define HUD_SCALE5(x, y, z) HUD_TEXT->mScale1C.Set(x, y, z)
+#define HUD_POS5(x, y, z) HUD_TEXT->mPos04.Set(x, y, z)
+#define HUD_TIME(x, y, r, g, b) do { f32 y_ = y; f32 r_ = r; f32 g_ = g; f32 b_ = b; func_00138648__Fifffff(FloatToInt(time->JoinWholeAndFraction1BDCE8()), x, y_, r_, g_, b_); } while (0)
+// end
+    DrawBegin19A640();
+    glDisable(0xB71);
+    switch (HUD(int, 0))
+    {
+    case 10:
+    case 11:
+    case 12:
+    case 15:
+        break;
+    default:
+        func_00134EB0((UnkObj134EB0 *)arg1);
+        if (CTX(0x18) == 0)
+        {
+            func_00187A28__FP12UnkObj187A28(HUD(void *, 0x108));
+            func_00187A28__FP12UnkObj187A28(HUD(void *, 0x10C));
+            func_00187A28__FP12UnkObj187A28(HUD(void *, 0x110));
+        }
+        if (HUD(f32, 0x68) > 0.0f)
+        {
+            HUD_CENTER();
+            HUD_POS(500.0f, 800.0f, 0.0f);
+            HUD_SCALE1(0.6f);
+            HUD_TEXT->mString30 = (char *)arg1 + 0x124;
+            DrawText19B758(HUD_TEXT);
+        }
+        if (HUD(f32, 0x70) > 0.0f)
+        {
+            HUD_CENTER();
+            HUD_POS(500.0f, 700.0f, 0.0f);
+            HUD_SCALE1(0.75f);
+            HUD_TEXT->mString30 = (char *)arg1 + 0x224;
+            DrawText19B758(HUD_TEXT);
+        }
+        if (HUD(f32, 0x74) > 0.0f)
+        {
+            HUD_CENTER();
+            HUD_POS(500.0f, 600.0f, 0.0f);
+            HUD_SCALE1(1.0f);
+            HUD_TEXT->mString30 = (char *)arg1 + 0x324;
+            DrawText19B758(HUD_TEXT);
+            HUD_POS(500.0f, 530.0f, 0.0f);
+            HUD_SCALE(0.8f, 0.8f, 1.0f);
+            HUD_TEXT->mString30 = (char *)arg1 + 0x424;
+            DrawText19B758(HUD_TEXT);
+        }
+        if (func_00155740__Fv() != 0 && HUD(int, 0) == 4)
+        {
+            UnkObj1BDCE8 *time = (UnkObj1BDCE8 *)((char *)arg1 + 0x20);
+            if (time->JoinWholeAndFraction1BDCE8() > 0.0f)
+            {
+                if (time->JoinWholeAndFraction1BDCE8() > 3570.0f)
+                {
+                    HUD_CENTER();
+                    HUD_POS(500.0f, 750.0f, 0.0f);
+                    HUD_SCALE1(1.0f);
+                    do { HUD_TEXT->mString30 = GetText151D40__FUs(0x1CC); } while (0);
+                    if (fmodf(time->JoinWholeAndFraction1BDCE8(), 0.5f) > 0.25f)
+                    {
+                        HUD_TEXT->mColor28 = 0x80191980;
+                        HUD_TIME(500.0f, 860.0f, 1.0f, 0.2f, 0.2f);
+                    }
+                    else
+                    {
+                        HUD_TEXT->mColor28 = 0x80808080;
+                        HUD_TIME(500.0f, 860.0f, 1.0f, 1.0f, 1.0f);
+                    }
+                    DrawText19B758(HUD_TEXT);
+                }
+                else
+                {
+                    HUD_TIME(500.0f, 860.0f, 1.0f, 1.0f, 1.0f);
+                }
+            }
+            else
+            {
+                func_00138648__Fifffff(0, 500.0f, 860.0f, 1.0f, 1.0f, 1.0f);
+            }
+        }
+        if (CTX(0) == 5)
+        {
+            char line[0x80];
+            char letters[0x40];
+            do { HUD_TEXT->mAlign00 &= ~2; } while (0);
+            HUD_TEXT->mScale1C.Set(0.7f, 0.7f, 1.0f);
+            HUD_POS5(50.0f, 930.0f, 0.0f);
+            sprintf(line, GetText151D40__FUs(0x81), HUD(int, 0x80) + 1);
+            HUD_TEXT->mString30 = line;
+            DrawText19B758(HUD_TEXT);
+            if (HUD(int, 0x84) >= 0)
+            {
+                HUD_POS5(50.0f, 880.0f, 0.0f);
+                HUD_SCALE5(0.6f, 0.7f, 1.0f);
+                sprintf(line, GetText151D40__FUs(0x83), HUD(int, 0x84));
+                HUD_TEXT->mString30 = line;
+                DrawText19B758(HUD_TEXT);
+            }
+            strcpy(letters, GetText151D40__FUs(0x82));
+            for (int i = ((UnkHud135000 *)arg1)->mLetters88[HUD(int, 0x80)]; i < func_00155A28__Fv(); i++)
+            {
+                letters[i] = '-';
+            }
+            HUD_POS5(50.0f, 830.0f, 0.0f);
+            HUD_SCALE5(0.7f, 0.7f, 1.0f);
+            do { HUD_TEXT->mString30 = letters; } while (0);
+            DrawText19B758(HUD_TEXT);
+        }
+        if (CTX(0x18) == 1 && *(int *)(*HUD(char **, 8) + 0x1880) != 0)
+        {
+            f32 left;
+            f32 bottom;
+            if (CTX(0) == 5 || CTX(0x1C) == 1)
+            {
+                left = 50.0f;
+                bottom = 581.42224f;
+            }
+            else
+            {
+                left = 400.0f;
+                bottom = 461.42224f;
+            }
+            f32 aspect = 1.2444444f;
+            glDisable(0xB71);
+            glDisable(0xB44);
+            glEnable(0xBE2);
+            glEnable(0xDE1);
+            glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+            glBindTexture(0xDE1, *(int *)(*HUD(char **, 8) + 0x1880));
+            glBegin(5);
+            glTexCoord2f(0.0f, 1.0f);
+            glVertex3f(left, bottom, 0.0f);
+            glTexCoord2f(1.0f, 1.0f);
+            glVertex3f(left + 256.0f, bottom, 0.0f);
+            glTexCoord2f(0.0f, 0.0f);
+            glVertex3f(left, bottom + 318.57776f, 0.0f);
+            glTexCoord2f(1.0f, 0.0f);
+            glVertex3f(left + 256.0f, bottom + 318.57776f, 0.0f);
+            glEnd();
+            for (int i = 0; i < GetField98__12UnkObj12F188(HUD(void *, 0x14)); i++)
+            {
+                if (GetFieldC4At12F1E0__12UnkObj12F1E0i(HUD(void *, 0x14), i) != 0)
+                {
+                    glBindTexture(0xDE1, 0xC1BF4F4D);
+                }
+                else if (i == 0)
+                {
+                    glBindTexture(0xDE1, 0x5FB01A72);
+                }
+                else
+                {
+                    glBindTexture(0xDE1, 0x181060A2);
+                }
+                f32 x = (func_0012F258__FPvi(HUD(void *, 0x14), i)[2] + *(f32 *)(*HUD(char **, 8) + 0x1874)) * *(f32 *)(*HUD(char **, 8) + 0x187C) + left;
+                f32 y = (func_0012F258__FPvi(HUD(void *, 0x14), i)[0] + *(f32 *)(*HUD(char **, 8) + 0x1878)) * *(f32 *)(*HUD(char **, 8) + 0x187C) * aspect + bottom;
+                glBegin(5);
+                glTexCoord2f(0.0f, 0.0f);
+                glVertex3f(x - 8.0f, y + 8.0f, 0.0f);
+                glTexCoord2f(1.0f, 0.0f);
+                glVertex3f(x + 8.0f, y + 8.0f, 0.0f);
+                glTexCoord2f(0.0f, 1.0f);
+                glVertex3f(x - 8.0f, y - 8.0f, 0.0f);
+                glTexCoord2f(1.0f, 1.0f);
+                glVertex3f(x + 8.0f, y - 8.0f, 0.0f);
+                glEnd();
+            }
+            glDisable(0xDE1);
+            glDisable(0xBE2);
+            glEnable(0xB44);
+            glEnable(0xB71);
+        }
+        break;
+    case 2:
+    case 9:
+        func_00134EB0((UnkObj134EB0 *)arg1);
+        func_001393F8(HUD(void *, 0x78));
+        break;
+    case 6:
+        func_0013ABD8__FP12UnkObj13ABD8(HUD(void *, 0xBC));
+        break;
+    }
+    glEnable(0xB71);
+    DrawEnd19A6B0();
+}
+#endif
+#undef HUD
+#undef HUD_TEXT
+#undef CTX

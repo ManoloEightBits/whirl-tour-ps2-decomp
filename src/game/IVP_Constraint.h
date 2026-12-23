@@ -26,7 +26,7 @@ public:
     virtual int Slot6();                     // slot 6: 0x002281B8, returns 405
     virtual ~IVP_Constraint();               // slot 7: 0x002282E8 (not matched yet)
     virtual void ChangeFixingPoint_Slot8();      // 0x00228388
-    virtual void ChangeFixingPoint_Slot9();      // 0x002283A8
+    virtual void ChangeFixingPoint_Slot9(const void *);      // 0x002283A8
     virtual void ChangeTranslationAxes_Slot10(); // 0x002283C8
     virtual void ChangeTranslationAxes_Slot11(int); // 0x002283E8
     virtual void FixTranslationAxis(int);        // slot 12: 0x00228408
@@ -34,7 +34,7 @@ public:
     virtual void LimitTranslationAxis(int, f32, f32);         // slot 14: 0x00228448
     virtual void ChangeMaxForce(int, f32);       // slot 15: 0x00228468
     virtual void ChangeRotationAxes_Slot16();    // 0x00228488
-    virtual void ChangeRotationAxes_Slot17();    // 0x002284A8
+    virtual void ChangeRotationAxes_Slot17(int);    // 0x002284A8
     virtual void FixRotationAxis(int);           // slot 18: 0x002284C8
     virtual void FreeRotationAxis(int);          // slot 19: 0x002284E8
     virtual void LimitRotationAxis(int, f32, f32); // slot 20: 0x00228508
@@ -76,7 +76,7 @@ public:
     virtual ~IVP_Constraint_Local();                 // slot 7: 0x0021EE58
     virtual void Slot5();                            // slot 5: 0x0021CEF0 (not matched)
     virtual void ChangeFixingPoint_Slot8();          // 0x0021E858 (not matched)
-    virtual void ChangeFixingPoint_Slot9();          // 0x0021EF30 (not matched)
+    virtual void ChangeFixingPoint_Slot9(const void *point); // slot 9: 0x0021EF30
     virtual void ChangeTranslationAxes_Slot10();     // 0x0021E990 (not matched)
     virtual void ChangeTranslationAxes_Slot11(int);  // slot 11: 0x0021F038
     virtual void FixTranslationAxis(int);            // slot 12: 0x0021F108
@@ -84,7 +84,7 @@ public:
     virtual void LimitTranslationAxis(int, f32, f32);             // slot 14: 0x0021F1D0
     virtual void ChangeMaxForce(int, f32);           // slot 15: 0x0021F260
     virtual void ChangeRotationAxes_Slot16();        // 0x0021EAE8 (not matched)
-    virtual void ChangeRotationAxes_Slot17();        // 0x0021ECA8 (not matched)
+    virtual void ChangeRotationAxes_Slot17(int);      // slot 17: 0x0021ECA8
     virtual void FixRotationAxis(int);               // slot 18: 0x0021F300
     virtual void FreeRotationAxis(int);              // slot 19: 0x0021F368
     virtual void LimitRotationAxis(int, f32, f32);   // slot 20: 0x0021F3D0

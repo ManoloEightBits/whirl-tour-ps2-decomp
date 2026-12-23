@@ -1214,3 +1214,19 @@ Six functions of 1,000 to 2,500 B matched in two to six tries each. What the fir
 - **Branch targets show what is outside an `if`:** in `SOUND_SetChannelPitch1A6258` the last store runs in both cases; the parked body had it inside.
 - **String literals are not compared by `diff_func.py`.** A wrong one (`"no"` for the game's `"on"` in `ReadBool1C2860`) shows up only in the relink ("kept").
   Read the strings from the game or declare them as `data_<address>`.
+
+From the eleventh round:
+
+- **A list address in `$v1` that is then copied to a saved register:** write the list expression again at each use,
+  `((Vec *)(arg0 + 0x1C))->Count()`, not a local pointer (`0x001FA720`, `0x001F8E98`).
+- **The destructor of a member array** (a loop that goes down from its end, after a test of the address): a typed pointer, `while (parts != part) { part--; ... }`,
+  inside `if (parts != 0)`. The next destructor's constants then move above the loop, as in the game (`0x001D1BC8`, `0x00218048`).
+- **A base with a vtable and fields after it:** the pointer goes after the fields of the class that declares the first virtual method, so put the rest in a derived struct
+  (`0x001D1BC8`).
+- **One field set to 0 or 1 through its own branches** (`beqz`, two stores): a written `if`/`else`; `x != 0` gives `sltu` (`0x0024A068`).
+- **An argument masked before the stores that use it:** `arg4 &= 7;` as a statement (`0x0024A7C8`).
+- **Differences computed from the last to the first:** they are the arguments of `Set(a->x - b->x, a->y - b->y, 0.0f)` (`0x00147280`).
+- **`xori` after `slti`:** `if (index < 0) return 0; return 1;`, not `return index >= 0` (`0x00190F78`).
+- **Unsigned test of a signed count** (`sltiu` 9): make the variable `u32` and clamp with `count > 8 ? 8 : count` (`0x001534B0`).
+- **Arguments of an overridden method:** give them to the base class too. If only the derived one has them it takes a new vtable slot, and only
+  `verify_vtables.py` says so (`IVP_Constraint_Local`).

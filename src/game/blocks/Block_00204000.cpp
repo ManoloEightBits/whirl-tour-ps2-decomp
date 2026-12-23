@@ -623,26 +623,22 @@ f32 SinSeries207978(f32 x)
     return (x - (x * (x * x)) * (1.0f / 6.0f)) + x5 * (1.0f / 120.0f);
 }
 
-#ifdef NON_MATCHING
-// 0x00204D68: 38/57 diffs; CRC loop and bucket insertion register scheduling.
 void func_00204D68(void *arg0Void, u8 *arg1, int arg2)
 {
     char *arg0 = (char *)arg0Void;
-    u32 crc = 0xFFFFFFFF;
     u8 *p = arg1;
+    u32 crc = 0xFFFFFFFF;
     for (int i = *(int *)arg0 - 1; i >= 0; i--)
     {
         crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
     }
-    u32 idx = crc % *(u32 *)(arg0 + 4);
+    crc = crc % *(u32 *)(arg0 + 4);
     char *node = (char *)ActionMalloc20A060(*(int *)arg0 + 0xC);
-    do { memcpy(node + 8, arg1, *(int *)arg0); } while (0);
-    char **bucket = (char **)(*(char **)(arg0 + 0xC) + idx * 4);
-    do { *(char **)node = *bucket; } while (0);
-    *bucket = node;
+    memcpy(node + 8, arg1, *(int *)arg0);
+    *(char **)node = (*(char ***)(arg0 + 0xC))[crc];
+    (*(char ***)(arg0 + 0xC))[crc] = node;
     *(int *)(node + 4) = arg2;
 }
-#endif
 
 f32 func_00207A78(f32 fparg0)
 {
@@ -953,8 +949,6 @@ f32 ActionSqrtf206EF8(f32 x)
     return sqrtf(x);
 }
 
-#ifdef NON_MATCHING
-// 0x00206B40: 36 of 81 diffs (string literal hoisting)
 extern "C" int printf(const char *, ...);
 extern char data_002ACB98[];
 extern char data_002ACBA0[];
@@ -963,13 +957,10 @@ void func_00206B40(f32 *arg0, char *arg1)
 {
     if (arg1 != 0)
         printf(data_002ACB98, arg1);
-    printf(data_002ACBA0,
-        (double)arg0[0], (double)arg0[1], (double)arg0[2],
-        (double)arg0[4], (double)arg0[5], (double)arg0[6],
-        (double)arg0[8], (double)arg0[9], (double)arg0[10]);
+    double a = arg0[0], b = arg0[1], c = arg0[2], d = arg0[4], e = arg0[5], f = arg0[6], g = arg0[8], h = arg0[9], i = arg0[10];
+    printf(data_002ACBA0, a, b, c, d, e, f, g, h, i);
     printf(data_002ACBC8, (double)arg0[12], (double)arg0[13], (double)arg0[14]);
 }
-#endif
 
 void ByteSwap32_209FD8(int *); // 0x00209FD8
 void func_00207020(int arg0)
@@ -1593,4 +1584,85 @@ void func_00204948(char *arg0)
             }
         }
     }
+}
+
+#ifdef NON_MATCHING
+// 0x002047D0: 3 of 54 differ: the game loads the pointer at 0x2C before the first comparison.
+void func_002047D0(char *arg0)
+{
+    if (*(int *)(arg0 + 0x18) != data_0027B888)
+    {
+        *(int *)(arg0 + 0x18) = data_0027B888;
+        int inside = 0;
+        char *input = *(char **)(arg0 + 0x24);
+        char *low = *(char **)(arg0 + 0x28);
+        char *high = *(char **)(arg0 + 0x2C);
+        f32 val = *(f32 *)(input + 0x1C);
+        if (*(f32 *)(low + 0x1C) <= val && val <= *(f32 *)(high + 0x1C))
+            inside = 1;
+        if (inside != *(int *)(arg0 + 0x1C))
+        {
+            *(int *)(arg0 + 0x1C) = inside;
+            for (int i = ((UnkPtrVec *)(arg0 + 0xC))->Count() - 1; i >= 0; i--)
+            {
+                ((UnkListener204670 *)((UnkPtrVec *)(arg0 + 0xC))->At(i))->Notify(arg0);
+            }
+        }
+    }
+}
+#endif
+
+void HashAddString205150(char *arg0, const char *arg1, int arg2)
+{
+    const u8 *p = (const u8 *)arg1;
+    u32 crc = 0xFFFFFFFF;
+    for (int i = strlen(arg1) - 1; i >= 0; i--)
+    {
+        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+    }
+    crc = crc % *(u32 *)(arg0 + 0);
+    int len = strlen(arg1);
+    char *node = (char *)ActionMalloc20A060(len + 0xC);
+    memcpy(node + 8, arg1, len + 1);
+    *(char **)node = (*(char ***)(arg0 + 8))[crc];
+    (*(char ***)(arg0 + 8))[crc] = node;
+    *(int *)(node + 4) = arg2;
+}
+
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+
+int Mat3x4Invert205C00(f32 *arg0, f32 arg1)
+{
+    VuVec a, b, c, d;
+    VuCross(&a, arg0 + 4, arg0 + 8);
+    VuCross(&b, arg0 + 8, arg0);
+    VuCross(&c, arg0, arg0 + 4);
+    f32 det = arg0[0] * a.x + arg0[1] * a.y + arg0[2] * a.z;
+    if (__builtin_fabsf(det) < arg1)
+        return 0;
+    f32 inv = 1.0f / det;
+    a.x *= inv;
+    a.y *= inv;
+    a.z *= inv;
+    b.x *= inv;
+    b.y *= inv;
+    b.z *= inv;
+    c.x *= inv;
+    c.y *= inv;
+    c.z *= inv;
+    arg0[0] = a.x;
+    arg0[4] = a.y;
+    arg0[8] = a.z;
+    arg0[1] = b.x;
+    arg0[5] = b.y;
+    arg0[9] = b.z;
+    arg0[2] = c.x;
+    arg0[6] = c.y;
+    arg0[10] = c.z;
+    f32 *trans = arg0 + 12;
+    MatMulVec209B20__FPvN20(arg0, trans, &d);
+    trans[0] = -d.x;
+    trans[1] = -d.y;
+    trans[2] = -d.z;
+    return 1;
 }

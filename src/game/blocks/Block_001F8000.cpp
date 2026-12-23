@@ -1198,3 +1198,99 @@ extern "C" void func_001F9260(void *arg0, void *arg1, int arg2)
     Free20A250__FP12UnkObj209EB8(memory);
 }
 #endif
+
+struct UnkEvent1FA720
+{
+    int mField00;
+    int mField04;
+};
+
+struct UnkListener1FA720
+{
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4(UnkEvent1FA720 *);
+};
+
+struct UnkOwner1FA720
+{
+    UnkListener1FA720 *mObj00;
+};
+
+struct UnkVec1FA720
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    int Count() { return mCount02; }
+    void *At(int i) { return mData04[i]; }
+};
+
+extern "C" void func_001D97D0(void *, UnkEvent1FA720 *);
+
+void func_001FA720(char *arg0, UnkEvent1FA720 *arg1)
+{
+    for (int i = ((UnkVec1FA720 *)(arg0 + 0x1C))->Count() - 1; i >= 0; i--)
+    {
+        UnkListener1FA720 *obj = ((UnkOwner1FA720 *)((UnkVec1FA720 *)(arg0 + 0x1C))->At(i))->mObj00;
+        UnkEvent1FA720 ev = *arg1;
+        obj->Slot4(&ev);
+    }
+    for (int i = ((UnkVec1FA720 *)(arg0 + 0xC))->Count() - 1; i >= 0; i--)
+    {
+        void *obj = ((UnkVec1FA720 *)(arg0 + 0xC))->At(i);
+        UnkEvent1FA720 ev = *arg1;
+        func_001D97D0(obj, &ev);
+    }
+}
+
+void func_001F8E98(char *arg0)
+{
+    for (int i = ((IntVec1F9C60 *)(arg0 + 0x1C))->len() - 1; i >= 0; i--)
+    {
+        Elem1F9C60 *el = (Elem1F9C60 *)((IntVec1F9C60 *)(arg0 + 0x1C))->at(i);
+        if (el != 0)
+        {
+            el->mVec04.release((void **)((char *)el + 0xC));
+            __builtin_delete(el);
+        }
+    }
+    ((IntVec1F9C60 *)(arg0 + 0x1C))->release((void **)(arg0 + 0x24));
+    for (int i = ((IntVec1F9C60 *)(arg0 + 0xC))->len() - 1; i >= 0; i--)
+    {
+        char *s2 = (char *)((IntVec1F9C60 *)(arg0 + 0xC))->at(i);
+        for (int j = ((IntVec1F9C60 *)(s2 + 0x160))->len() - 1; j >= 0; j--)
+        {
+            int s0 = (int)((IntVec1F9C60 *)(s2 + 0x160))->at(j);
+            if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
+            {
+                func_001F9AA0(arg0, s0);
+            }
+            func_001F99F0(arg0, s0, s2);
+        }
+    }
+    func_001F8D40(arg0);
+    int v0 = func_001F7FC8(arg0);
+    if (v0 != 0)
+    {
+        func_001F9C60(arg0);
+        func_001F7D88(arg0, v0);
+        for (int a0 = ((IntVec1F9C60 *)(arg0 + 0xC))->len() - 1; a0 >= 0; a0--)
+        {
+            char *s3 = (char *)((IntVec1F9C60 *)(arg0 + 0xC))->at(a0);
+            for (int s1 = ((IntVec1F9C60 *)(s3 + 0x160))->len() - 1; s1 >= 0; s1--)
+            {
+                int s0 = (int)((IntVec1F9C60 *)(s3 + 0x160))->at(s1);
+                if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
+                {
+                    func_001F9AA0(arg0, s0);
+                }
+                func_001F99F0(arg0, s0, s3);
+            }
+        }
+        func_001F8D40(arg0);
+    }
+    *(int *)arg0 &= ~0x300;
+}

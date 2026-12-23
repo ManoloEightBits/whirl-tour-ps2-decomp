@@ -631,3 +631,28 @@ void func_001444C8(f32 x, f32 y, f32 radius, f32 fraction)
     glEnable(0xB44);
 }
 #endif
+
+extern "C" Vec3f *GetPtr50__7ActBody(void *); // 0x0014CB40
+
+// The shortest distance in x and y between the elements of the lists at 0xC4 and 0xC8.
+f32 func_00147280(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    f32 best = 1e7f;
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC4)); i++)
+    {
+        char *elem = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC4), i);
+        for (int j = 0; j < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC8)); j++)
+        {
+            void *other = *(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC8), j);
+            Vec3f *a = GetPtr50__7ActBody(*(void **)(elem + 8));
+            Vec3f *b = GetPtr50__7ActBody(other);
+            Vec3f diff;
+            diff.Set(a->x - b->x, a->y - b->y, 0.0f);
+            f32 d = sqrtf(diff.x * diff.x + diff.y * diff.y);
+            if (d < best)
+                best = d;
+        }
+    }
+    return best;
+}

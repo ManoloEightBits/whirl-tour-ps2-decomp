@@ -1644,29 +1644,35 @@ void func_001BC800(f32 arg0)
 }
 
 #ifdef NON_MATCHING
-// 37/57 diffs (saved register order $s1/$s2 around arg0[0] ByteSwap32)
+// 0x001BF288: 1 of 57 differs: addiu $s2, $s2, 0x14 for the $s2, $s1 of the game (p and arg0 hold the same value).
 void func_001BF288(u32 *arg0)
 {
-    u32 ver = arg0[1];
-    int count = (int)arg0[2];
+    int ver = arg0[1];
+    int count = arg0[2];
     u32 *p = arg0;
     p[0] = ByteSwap32_1C13A8(p[0]);
+    p = arg0 + 5;
     arg0[1] = ByteSwap32_1C13A8(arg0[1]);
     arg0[2] = ByteSwap32_1C13A8(arg0[2]);
     arg0[3] = ByteSwap32_1C13A8(arg0[3]);
     arg0[4] = ByteSwap32_1C13A8(arg0[4]);
-    p = arg0 + 5;
-    if ((int)ver > 0x10001)
+    if (ver > 0x10001)
     {
-        arg0[5] = ByteSwap32_1C13A8(arg0[5]);
         p = arg0 + 6;
+        arg0[5] = ByteSwap32_1C13A8(arg0[5]);
     }
-    for (int i = count; i > 0; i--)
+    u32 *entry = p;
+    if (count > 0)
     {
-        p[0] = ByteSwap32_1C13A8(p[0]);
-        p[2] = ByteSwap32_1C13A8(p[2]);
-        p[1] = ByteSwap32_1C13A8(p[1]);
-        p += 3;
+        int n = count;
+        do
+        {
+            n--;
+            entry[0] = ByteSwap32_1C13A8(entry[0]);
+            entry[2] = ByteSwap32_1C13A8(entry[2]);
+            entry[1] = ByteSwap32_1C13A8(entry[1]);
+            entry += 3;
+        } while (n != 0);
     }
 }
 #endif
@@ -2074,8 +2080,38 @@ int GrowEntries1BF3A0(void *arg0Void, int arg1)
     return ret;
 }
 
-#ifdef NON_MATCHING
-// 0x001BE588: 64/101 diffs; s3/s4/s5 register allocation & UnkObj1BEB60 inline.
+struct Ctor1BF138
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+    int mField10;
+    int mField14;
+    int mField18;
+    void *mPtr1C;
+    void *mPtr20;
+    void *mPtr24;
+};
+
+static inline Ctor1BF138 *New1BF138(int f0c)
+{
+    Ctor1BF138 *p = (Ctor1BF138 *)MemAlloc1BD958(0x28);
+    if (p != 0)
+    {
+        p->mField18 = f0c;
+        p->mField00 = 0;
+        p->mField04 = 0;
+        p->mField08 = 0;
+        p->mField0C = 0;
+        p->mField10 = 0;
+        p->mField14 = 0;
+        p->mPtr1C = 0;
+        p->mPtr20 = 0;
+        p->mPtr24 = 0;
+    }
+    return p;
+}
 void *func_001BE588(u32 *arg0, int arg1)
 {
     u32 *s4 = arg0 + 5;
@@ -2092,12 +2128,14 @@ void *func_001BE588(u32 *arg0, int arg1)
         s4 = arg0 + 6;
         sp0 = ByteSwap32_1C13A8(arg0[5]);
     }
-    int v1 = s3 * 0xC + s1 * 4;
+    int off = s3 * 0xC + s1 * 4;
     if (s0 > 0x10000)
     {
-        int t = 1 << s5;
-        do { v1 = (v1 - 1 + t) & -t; } while (0);
+        off = off - 1;
+        int align = 1 << s5;
+        off = (off + align) & -align;
     }
+    char *end = (char *)arg0 + off;
     u32 *p = s4;
     if (s3 > 0)
     {
@@ -2111,39 +2149,23 @@ void *func_001BE588(u32 *arg0, int arg1)
             p += 3;
         } while (cnt != 0);
     }
-    char *v0 = (char *)MemAlloc1BD958(0x28);
-    if (v0 != 0)
+    Ctor1BF138 *obj = New1BF138(s5);
+    if (obj != 0)
     {
-        *(int *)(v0 + 0x18) = s5;
-        *(int *)(v0 + 0x00) = 0;
-        *(int *)(v0 + 0x04) = 0;
-        *(int *)(v0 + 0x08) = 0;
-        *(int *)(v0 + 0x0C) = 0;
-        *(int *)(v0 + 0x10) = 0;
-        *(int *)(v0 + 0x14) = 0;
-        *(void **)(v0 + 0x1C) = 0;
-        *(void **)(v0 + 0x20) = 0;
-        *(void **)(v0 + 0x24) = 0;
-        if (v0 != 0)
+        obj->mField00 = sp0;
+        obj->mField0C = obj->mField08 = s3;
+        obj->mPtr1C = s4;
+        obj->mField14 = obj->mField10 = s7;
+        obj->mPtr20 = end;
+        obj->mPtr24 = arg0;
+        do { obj->mField04 |= 1; } while (0);
+        if (arg1 != 0)
         {
-            *(int *)(v0 + 0x0C) = s3;
-            *(int *)(v0 + 0x00) = sp0;
-            *(void **)(v0 + 0x1C) = s4;
-            *(int *)(v0 + 0x14) = s7;
-            *(void **)(v0 + 0x20) = (char *)arg0 + v1;
-            *(void **)(v0 + 0x24) = arg0;
-            *(int *)(v0 + 0x08) = s3;
-            *(int *)(v0 + 0x10) = s7;
-            *(int *)(v0 + 0x04) |= 1;
-            if (arg1 != 0)
-            {
-                *(int *)(v0 + 0x04) |= 2;
-            }
+            obj->mField04 |= 2;
         }
     }
-    return v0;
+    return obj;
 }
-#endif
 
 int GrowData1BF448(void *arg0Void, int arg1)
 {
@@ -2299,38 +2321,8 @@ struct UnkObj1BF138
     void *mPtr24;   // 0x24
 };
 
-struct Ctor1BF138
-{
-    int mField00;
-    int mField04;
-    int mField08;
-    int mField0C;
-    int mField10;
-    int mField14;
-    int mField18;
-    void *mPtr1C;
-    void *mPtr20;
-    void *mPtr24;
-};
 
-static inline Ctor1BF138 *New1BF138(int f0c)
-{
-    Ctor1BF138 *p = (Ctor1BF138 *)MemAlloc1BD958(0x28);
-    if (p != 0)
-    {
-        p->mField18 = f0c;
-        p->mField00 = 0;
-        p->mField04 = 0;
-        p->mField08 = 0;
-        p->mField0C = 0;
-        p->mField10 = 0;
-        p->mField14 = 0;
-        p->mPtr1C = 0;
-        p->mPtr20 = 0;
-        p->mPtr24 = 0;
-    }
-    return p;
-}
+
 
 UnkObj1BF138 *func_001BF138(int *arg0, int arg1)
 {

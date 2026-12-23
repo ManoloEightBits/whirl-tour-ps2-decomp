@@ -1065,3 +1065,115 @@ extern "C" int func_001D0BA0()
     *(int *)0 = 0;
     return 5;
 }
+
+extern char data_002A9700[];
+extern char data_002A9730[];
+void func_001C7170(void *, int); // 0x001C7170
+
+struct UnkVec1D1020
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+    void *mInline08[1];
+
+    int Count() { return mCount02; }
+    void *At(int i) { return mData04[i]; }
+    void Clear()
+    {
+        void **data = mData04;
+        if (data != mInline08)
+        {
+            if (data != 0)
+            {
+                ActionFree20A0E8(data);
+                mData04 = 0;
+            }
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct UnkListener1D1020
+{
+    int mField00;
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void Notify(int);
+};
+
+struct UnkCounter1D1020
+{
+    virtual void V0();
+    virtual void V1();
+    virtual void Add(int);
+};
+
+void func_001D1020(char *arg0, int arg1)
+{
+    *(void **)(arg0 + 0x80) = data_002A9700;
+    *(void **)(arg0 + 4) = data_002A9730;
+    int count = ((UnkVec1D1020 *)(arg0 + 0x94))->Count();
+    for (int i = count - 1; i >= 0; i--)
+    {
+        UnkListener1D1020 *l = (UnkListener1D1020 *)((UnkVec1D1020 *)(arg0 + 0x94))->At(i);
+        if (l != 0)
+            l->Notify(3);
+    }
+    ((UnkCounter1D1020 *)(arg0 + 0x80))->Add(-count);
+    ((UnkVec1D1020 *)(arg0 + 0x94))->Clear();
+    ((UnkVec1D1020 *)(arg0 + 0x94))->Clear();
+    *(void **)(arg0 + 0x80) = data_002ACF58;
+    func_001C7170(arg0, arg1);
+}
+
+struct UnkPartBase1D1BC8
+{
+    int mField00;
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5(int);
+};
+
+struct UnkPart1D1BC8 : UnkPartBase1D1BC8
+{
+    int pad08[2];
+};
+
+struct UnkOwner1D1BC8
+{
+    virtual void Slot1(void *);
+};
+
+void func_001D1BC8(char *arg0, int arg1)
+{
+    *(void **)(arg0 + 0x14) = data_002A9810;
+    *(void **)(arg0 + 4) = data_002A9840;
+    for (int i = ((UnkVec1D1020 *)(arg0 + 0x38))->Count() - 1; i >= 0; i--)
+    {
+        UnkListener1D1020 *l = (UnkListener1D1020 *)((UnkVec1D1020 *)(arg0 + 0x38))->At(i);
+        if (l != 0)
+            l->Notify(3);
+    }
+    (*(UnkOwner1D1BC8 **)(arg0 + 8))->Slot1(arg0);
+    ((UnkVec1D1020 *)(arg0 + 0x38))->Clear();
+    UnkPart1D1BC8 *parts = (UnkPart1D1BC8 *)(arg0 + 0x18);
+    if (parts != 0)
+    {
+        UnkPart1D1BC8 *part = (UnkPart1D1BC8 *)(arg0 + 0x38);
+        while (parts != part)
+        {
+            part--;
+            part->Slot5(0);
+        }
+    }
+    *(void **)(arg0 + 0x14) = data_002ACF58;
+    *(void **)(arg0 + 4) = data_002ACED8;
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}

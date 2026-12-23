@@ -389,8 +389,6 @@ extern int data_002B9400[];
 void sceSifWriteBackDCache(void *, int); // 0x00241790
 void func_0024A010(int); // 0x0024A010
 
-#ifdef NON_MATCHING
-// 0x0024A068: 82 of 82 words differ (-0xB0 vs -0xA0 stack frame)
 int func_0024A068(int arg0, int arg1, int arg2, int arg3, int arg4)
 {
     if (PollSema(data_0027FE84) < 0)
@@ -402,14 +400,23 @@ int func_0024A068(int arg0, int arg1, int arg2, int arg3, int arg4)
     }
     data_002B8F80[1] = arg0;
     data_002B8F80[2] = arg1;
-    do { data_002B8F80[7] = (int)data_002B9400; } while (0);
-    data_002B8F80[5] = (arg2 != 0);
-    data_002B8F80[4] = (arg3 != 0);
-    data_002B8F80[3] = (arg4 != 0);
-    data_002B8F00[10] = arg2;
-    data_002B8F00[11] = arg3;
-    data_002B8F00[12] = arg4;
-    do { sceSifWriteBackDCache(data_002B9400, 0xC0); } while (0);
+    data_002B8F80[7] = (int)data_002B9400;
+    if (arg2 != 0)
+        data_002B8F80[5] = 1;
+    else
+        data_002B8F80[5] = 0;
+    if (arg3 != 0)
+        data_002B8F80[4] = 1;
+    else
+        data_002B8F80[4] = 0;
+    if (arg4 != 0)
+        data_002B8F80[3] = 1;
+    else
+        data_002B8F80[3] = 0;
+    data_002B8F28 = (int *)arg2;
+    data_002B8F2C = (int *)arg3;
+    data_002B8F30 = (int *)arg4;
+    sceSifWriteBackDCache(data_002B9400, 0xC0);
     int r = sceSifCallRpc(data_002B8F00, 1, 1, data_002B8F80, 0x30, data_002BA4C0, 4, (void (*)())func_0024A010, (int)data_002B9400);
     if (r == 0)
         data_0027FE80 = 1;
@@ -417,8 +424,6 @@ int func_0024A068(int arg0, int arg1, int arg2, int arg3, int arg4)
         SignalSema(data_0027FE84);
     return r;
 }
-#endif
-
 int func_002497D0(int arg0)
 {
     if (PollSema(data_0027FE84) < 0)
@@ -516,6 +521,7 @@ int func_0024B280(UnkObj24B280 *arg0, int arg1, int arg2, int arg3, int arg4)
 
 extern "C" char *strncpy(char *, const char *, u32);
 extern char data_002B8FB0[];
+extern char data_002B8F40[];
 
 int func_0024A3D0(int arg0, int arg1, const char *arg2, int arg3)
 {
@@ -589,8 +595,6 @@ int func_00249C20(int arg0, void *arg1, int arg2)
 
 void FlushCache(int); // 0x00239BE0
 
-#ifdef NON_MATCHING
-// 0x0024A9A0: 71 of 88 words differ
 int func_0024A9A0(int arg0, int arg1, const char *arg2, const char *arg3)
 {
     if (PollSema(data_0027FE84) < 0)
@@ -602,7 +606,7 @@ int func_0024A9A0(int arg0, int arg1, const char *arg2, const char *arg3)
     }
     if (arg2 == 0 || *arg2 == 0 || arg3 == 0)
     {
-        do { SignalSema(data_0027FE84); } while (0);
+        SignalSema(data_0027FE84);
         return -0xD2;
     }
     *(int *)(data_002B8FB0 + 0) = arg0;
@@ -610,10 +614,9 @@ int func_0024A9A0(int arg0, int arg1, const char *arg2, const char *arg3)
     *(int *)(data_002B8FB0 + 8) = 0x10;
     strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
     data_002B8FB0[0x413] = 0;
-    char *s0 = (char *)data_002B8F00 + 0x40;
-    do { strncpy(s0 + 0x20, arg3, 0x20); } while (0);
-    *(char **)(data_002B8FB0 + 0x10) = s0;
-    s0[0x3F] = 0;
+    strncpy(data_002B8F40 + 0x20, arg3, 0x20);
+    data_002B8F40[0x3F] = 0;
+    *(char **)(data_002B8FB0 + 0x10) = data_002B8F40;
     FlushCache(0);
     int r = sceSifCallRpc(data_002B8F00, 0xE, 1, data_002B8FB0, 0x414, data_002BA4C0, 4, 0, 0);
     if (r == 0)
@@ -622,8 +625,6 @@ int func_0024A9A0(int arg0, int arg1, const char *arg2, const char *arg3)
         SignalSema(data_0027FE84);
     return r;
 }
-#endif
-
 int func_0024AB08(int arg0, int arg1) {
     int temp_v0;
     if (PollSema(data_0027FE84) < 0) {
@@ -887,15 +888,8 @@ f32 func_002484C0(f32 x, f32 y)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x0024A7C8: 116 of 116 words differ
-extern int data_0027FE80;
-extern char data_002B8F40[];
-extern char data_002B8FB0[];
-void FlushCache(int);
-extern "C" char *strncpy(char *, const char *, u32);
-
-struct Unk64_24A7C8 {
+struct Unk64_24A7C8
+{
     int w[16];
 };
 
@@ -915,9 +909,10 @@ int func_0024A7C8(int arg0, int arg1, const char *arg2, Unk64_24A7C8 *arg3, int 
         SignalSema(data_0027FE84);
         return -0xD2;
     }
+    arg4 &= 7;
     *(int *)(data_002B8FB0 + 0) = arg0;
     *(int *)(data_002B8FB0 + 4) = arg1;
-    *(int *)(data_002B8FB0 + 8) = arg4 & 7;
+    *(int *)(data_002B8FB0 + 8) = arg4;
     *(Unk64_24A7C8 *)data_002B8F40 = *arg3;
     *(char **)(data_002B8FB0 + 0x10) = data_002B8F40;
     strncpy(data_002B8FB0 + 0x14, arg2, 0x3FF);
@@ -934,8 +929,6 @@ int func_0024A7C8(int arg0, int arg1, const char *arg2, Unk64_24A7C8 *arg3, int 
     }
     return v0;
 }
-#endif
-
 f32 func_00249500(f32 x, f32 y)
 {
     u32 ix, iy;

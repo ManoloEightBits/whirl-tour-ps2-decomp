@@ -222,34 +222,41 @@ void func_0017FF90(char *arg0, char *arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 57/57 diffs: UnkEffect loop & 0x2E4 array indexing
-void func_0017FE38(char *arg0, char *arg1)
+struct UnkScooter17FE38 // the fields of Scooter (Scooter.h) that this function uses
 {
-    *(int *)(arg0 + 4) &= ~0x40000000;
-    *(int *)(arg1 + 0x628) = 0;
-    *(int *)(arg1 + 0x62C) = 0;
-    *(int *)(arg1 + 0x630) = 0;
-    *(int *)(arg1 + 0x634) = 0;
-    SetField54__9AnimModelf(*(void **)(arg1 + 0x1A0), 1.0f);
-    *(int *)(arg1 + 0x35C) = -1;
-    int i = 0;
-    int *p = (int *)(arg1 + 0x344);
-    do
+    char pad000[0x1A0];
+    void *mField1A0;       // 0x1A0
+    char pad1A4[0xE0];
+    int mCounts284[0x18];  // 0x284
+    int mNodes2E4[0x18];   // 0x2E4
+    int mField344[1];      // 0x344
+    char pad348[0x14];
+    int mField35C;         // 0x35C
+    char pad360[0x2C8];
+    int mField628[4];      // 0x628
+};
+
+void func_0017FE38(char *arg0, UnkScooter17FE38 *arg1)
+{
+    do { *(int *)(arg0 + 4) &= ~0x40000000; } while (0);
+    arg1->mField628[0] = 0;
+    arg1->mField628[1] = 0;
+    arg1->mField628[2] = 0;
+    arg1->mField628[3] = 0;
+    SetField54__9AnimModelf(arg1->mField1A0, 1.0f);
+    arg1->mField35C = -1;
+    for (int i = 0; i < 1; i++)
     {
-        i--;
-        func_00141A18__9UnkEffect(*p++);
-    } while (i >= 0);
-    for (int j = 0; j < 0x18; j++)
+        func_00141A18__9UnkEffect(arg1->mField344[i]);
+    }
+    for (int i = 0; i < 0x18; i++)
     {
-        int n = ((int *)(arg1 + 0x284))[j];
-        for (int k = 0; k < n; k++)
+        for (int j = 0; j < arg1->mCounts284[i]; j++)
         {
-            ResetNode194F90__FP7UnkNode(((int *)(arg1 + 0x2E4))[j] + k * 0);
+            ResetNode194F90__FP7UnkNode(arg1->mNodes2E4[i + j]);
         }
     }
 }
-#endif
 
 static inline void CopyVec(Vec3f *d, const Vec3f *s)
 {

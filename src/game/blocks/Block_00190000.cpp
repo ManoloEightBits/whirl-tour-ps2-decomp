@@ -1017,3 +1017,35 @@ void *func_00192130(int arg0, int arg1, void *arg2, void *arg3, f32 fparg0)
     return obj;
 }
 #endif
+
+int GetVideoModeField101509F0(); // 0x001509F0
+int GetVideoModeField0C1509C8(); // 0x001509C8
+extern const char data_002A55C8[];
+
+static inline int FindFileByNameInl190F78(char *arg0, const char *arg1)
+{
+    int res = -1;
+    if (*(int *)(arg0 + 0xC) != 0 && *(int *)(arg0 + 4) == 2)
+    {
+        for (int i = 0; i < *(int *)(arg0 + 0x14); i++)
+        {
+            if (strcmp(arg0 + (i * 0x40 + 0x60), arg1) == 0)
+            {
+                res = i;
+                break;
+            }
+        }
+    }
+    return res;
+}
+
+int HasNumberedFile190F78(char *arg0, int arg1)
+{
+    char name[0x80];
+    char *files = arg0 + (arg1 * 0x1A00 + 0x80);
+    sprintf(name, "%s%05d%s", GetVideoModeField101509F0(), GetVideoModeField0C1509C8(), arg0 + 4);
+    int index = FindFileByNameInl190F78(files, name);
+    if (index < 0)
+        return 0;
+    return 1;
+}

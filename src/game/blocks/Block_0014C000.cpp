@@ -1083,7 +1083,7 @@ extern "C" int func_0014F010(void *, int *);
 extern "C" void func_0016F630__Fi(int, int, int *);
 
 #ifdef NON_MATCHING
-// 0x0014CB88: still differs from the game.
+// 0x0014CB88: 3 lines of 59 differ: where arg0 is copied for the call to 0x001B07C8.
 char *func_0014CB88(char *arg0, UnkObjDef *arg1)
 {
     char *obj = (char *)func_001BD558__Fii(0x80, 4);
@@ -1093,29 +1093,26 @@ char *func_0014CB88(char *arg0, UnkObjDef *arg1)
         Mat4x4FromQuat1B3BE8(obj + 0x20, (int)(arg0 + 0x24), (int)(arg0 + 0x18));
         *(f32 *)(obj + 0x60) = *(f32 *)(arg0 + 0x24);
         *(f32 *)(obj + 0x64) = *(f32 *)(arg0 + 0x28);
-        do { *(f32 *)(obj + 0x68) = *(f32 *)(arg0 + 0x2C); } while (0);
+        *(f32 *)(obj + 0x68) = *(f32 *)(arg0 + 0x2C);
         *(f32 *)(obj + 0x6C) = *(f32 *)(arg0 + 0x30);
-        char *sub = (char *)func_0014EFB8Ret((UnkObj14EFB8 *)arg0, arg1);
-        *(char **)(obj + 0x70) = sub;
-        *(char **)(sub + 0xA8) = obj;
+        do { *(void **)(obj + 0x70) = (void *)func_0014EFB8Ret((UnkObj14EFB8 *)arg0, arg1); } while (0);
+        do { *(char **)(*(char **)(obj + 0x70) + 0xA8) = obj; } while (0);
         *(char **)(obj + 0xC) = arg0;
         *(int *)(obj + 0x78) = func_001B07C8((int *)arg0, 0);
-        int res = func_0014F010(sub, (int *)arg0);
-        *(int *)(obj + 0x74) = res;
-        if (res != 0)
+        *(int *)(obj + 0x74) = func_0014F010(*(char **)(obj + 0x70), (int *)arg0);
+        if (*(int *)(obj + 0x74) != 0)
         {
             int sp[4];
             sp[2] = 0;
             sp[1] = 8;
             sp[0] = 0;
             sp[3] = 0;
-            func_0016F630__Fi(res, 8, sp);
+            func_0016F630__Fi(*(int *)(obj + 0x74), 8, sp);
         }
     }
     return obj;
 }
 #endif
-
 // 0x0014DCF0: still differs from the game.
 UnkObj14F298 *func_0014DCF0(UnkMgr14F298 *arg0, int *arg1, int arg2)
 {

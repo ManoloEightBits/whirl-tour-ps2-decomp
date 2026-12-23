@@ -1044,3 +1044,24 @@ UnkSide1CA7B0 *GetSide1CA7B0(UnkPair1CA7B0 *arg0, int arg1)
 {
     return &arg0->mSides18[((int)(*(unsigned long *)((char *)arg0 + 0x10) >> 40) & 3) ^ arg1];
 }
+
+extern "C" void VecCross208410(void *, void *, void *);
+extern "C" f32 Length208178__8PhysVec3(void *);
+
+f32 IVP_3D_Solver_PK_COLL_Slot1_001CB800(const char *arg0, const void *arg1, const void *arg2)
+{
+    VuVec p, q, u, v, d, n;
+    MatTransformPoint209AD8(arg1, arg0 + 0x20, &p);
+    MatTransformPoint209AD8(arg2, arg0 + 0x30, &q);
+    MatMulVec209B20__FPvN20(arg2, arg0 + 0x40, &u);
+    MatMulVec209B20__FPvN20(arg2, arg0 + 0x50, &v);
+    d.x = q.x - p.x;
+    d.y = q.y - p.y;
+    d.z = q.z - p.z;
+    VecCross208410(&n, &d, &u);
+    f32 len = Length208178__8PhysVec3(&n);
+    f32 val = n.x * v.x + n.y * v.y + n.z * v.z + *(const f32 *)(arg0 + 0x14);
+    if (val < len)
+        return val;
+    return len;
+}

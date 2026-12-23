@@ -14,6 +14,17 @@ void Matrix3TransposeCopy206868(f32 *, f32 *); // 0x00206868
 void func_002067A0(void *, void *, void *); // 0x002067A0
 extern char data_002AD9F0[]; // vtable of IVP_Constraint_Local
 
+void Matrix3Transpose209A50(f32 *); // 0x00209A50
+extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
+struct QVec21ECA8
+{
+    f32 x, y, z, w;
+} __attribute__((aligned(16)));
+struct Mat3Rows21ECA8
+{
+    QVec21ECA8 mRow[3];
+};
+
 void IVP_Constraint_Local::Slot1(void *)
 {
     delete this;
@@ -38,6 +49,76 @@ void IVP_Constraint_Local::Dtor21EE58(int flags)
         mPtr114 = 0;
     }
     Dtor2282E8(flags);
+}
+
+void IVP_Constraint_Local::ChangeRotationAxes_Slot17(int arg)
+{
+    char sp0[0x40];
+    char sp40[0x30];
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    if (mPtrC4 == 0)
+    {
+        void *mem = __builtin_new(0x30);
+        int n = 2;
+        do
+        {
+            n--;
+        } while (n != -1);
+        mPtrC4 = mem;
+    }
+    int b = mFieldC0;
+    int i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    if (b != 0)
+        GetLocalMatrix1F3E90(b, sp0);
+    else
+        MatSetIdentity2090B0(sp0);
+    i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    MulMatrixRows209800(sp0, arg, sp40);
+    *(Mat3Rows21ECA8 *)mPtrC4 = *(Mat3Rows21ECA8 *)sp40;
+    Matrix3Transpose209A50((f32 *)mPtrC4);
+}
+
+void IVP_Constraint_Local::ChangeFixingPoint_Slot9(const void *point)
+{
+    char sp0[0x40];
+    Vec4f sp40;
+    Vec4f sp50;
+    int a = mFieldC0;
+    if (a != 0)
+        func_001F48A0(a);
+    else
+        func_001F48A0(mField110);
+    int b = mFieldC0;
+    int i = 2;
+    do
+    {
+        i--;
+    } while (i != -1);
+    if (b != 0)
+        GetLocalMatrix1F3E90(b, sp0);
+    else
+        MatSetIdentity2090B0(sp0);
+    MatTransformPoint209AD8(sp0, point, &sp40);
+    MatTransformPoint209AD8((char *)this + 0x80, &sp40, &sp50);
+    Vec3f *at = (Vec3f *)((char *)this + 0xB0);
+    f32 x = at->x - sp50.x;
+    f32 y = at->y - sp50.y;
+    f32 z = at->z - sp50.z;
+    at->x = x;
+    at->y = y;
+    at->z = z;
 }
 
 #ifdef NON_MATCHING

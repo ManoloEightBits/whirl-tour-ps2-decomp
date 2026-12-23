@@ -497,17 +497,18 @@ int SOUND_SetChannelPitch1A6368(unsigned int arg0)
 }
 
 #ifdef NON_MATCHING
-// NON_MATCHING 18/64: the game keeps the counter's address in $a3 and loads data_002792A0[arg0] between the two queue stores (the same body as SOUND_SetChannelPitch1A6368 matched with SOUND_PUSH); index form, explicit counter and offset locals tried.
+// 0x001A6458: 3 of 64 differ: a load one place earlier, and lh where ours has lhu.
 int SOUND_SetChannelPitch1A6458(unsigned int arg0)
 {
     if (arg0 >= 0x30)
         return -1;
-    if (data_00279360[arg0] != 0)
+    int *p = &data_00279360[arg0];
+    if (*p != 0)
     {
-        data_00279360[arg0] = 0;
+        *p = 0;
         StartCmdInl(3);
         SOUND_PUSH(arg0);
-        SOUND_PUSH(((short *)data_002792A0)[arg0 * 2]);
+        SOUND_PUSH(data_002792A0[arg0]);
         SOUND_EndCommand();
     }
     return 0;

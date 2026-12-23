@@ -211,44 +211,71 @@ extern char data_002AD540;
 
 void func_001F9FE8(void *, int); // 0x001F9FE8
 
-#ifdef NON_MATCHING
-// 60/69 diffs (extra $s7 saved reg in destructor prologue shifts stack frame)
 void func_0021B248(UnkObj21B248 *, int); // 0x0021B248
+struct UnkAnchor218180
+{
+    int mData00[16];
+};
+
+struct UnkVec218180
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+    void *mInline08[1];
+
+    void Clear()
+    {
+        void **data = mData04;
+        if (data != mInline08)
+        {
+            if (data != 0)
+                ActionFree20A0E8(data);
+            mData04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct UnkAnchors218180
+{
+    UnkAnchor218180 mArr[2];
+
+    void Destroy()
+    {
+        UnkAnchor218180 *anchors = mArr;
+        if (anchors != 0)
+        {
+            UnkAnchor218180 *anchor = mArr + 2;
+            while (anchors != anchor)
+            {
+                anchor--;
+                func_0021B248((UnkObj21B248 *)anchor, 0);
+            }
+        }
+    }
+};
+
+#ifdef NON_MATCHING
+// 0x00218180: 11 lines of 73 differ: the game computes the address of the array at 0x10 before the call and copies it.
 void func_00218180(char *arg0, int arg1)
 {
     *(char **)(arg0 + 0xB0) = &data_002AD438;
     void *p = *(void **)(arg0 + 0xC0);
     *(char **)arg0 = &data_002AD450;
     if (p != 0)
-        do { RemoveListenerAndRelease2030D8(p, arg0 + 0xB0); } while (0);
+        RemoveListenerAndRelease2030D8(p, arg0 + 0xB0);
     *(char **)arg0 = &data_002AD540;
     func_001F9FE8(arg0, 1);
-    char *begin = arg0 + 0x10;
-    if (begin != 0)
-    {
-        char *cur = arg0 + 0x90;
-        while (cur != begin)
-        {
-            do { cur -= 0x40; } while (0);
-            func_0021B248((UnkObj21B248 *)cur, 0);
-        }
-    }
+    ((UnkAnchors218180 *)(arg0 + 0x10))->Destroy();
     *(char **)arg0 = &data_002AD590;
-    void *elems = *(void **)(arg0 + 8);
-    if (elems != arg0 + 0xC)
-    {
-        if (elems != 0)
-            ActionFree20A0E8(elems);
-        *(void **)(arg0 + 8) = 0;
-        *(u16 *)(arg0 + 4) = 0;
-    }
-    *(u16 *)(arg0 + 6) = 0;
+    ((UnkVec218180 *)(arg0 + 4))->Clear();
     *(char **)arg0 = &data_002AB9D8;
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
 #endif
-
 void func_00218740(UnkObj218740 *arg0, UnkArg218740 *arg1)
 {
     if (arg1 == arg0->mKeysE0[0])
@@ -580,13 +607,15 @@ struct UnkObj21A270
     char mData10[0x10];   // 0x10
 };
 
+struct El21A350 { f32 x; El21A350() {} };
+
 #ifdef NON_MATCHING
-// 0x0021A270: still differs from the game.
+// 0x0021A270: 15 lines differ: the address of sp40 is kept in a register for both calls; the game computes it again for the second.
 void func_0021A270(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, int arg2)
 {
     UnkMat21A270 sp0;
     arg0->mObj00 = arg1;
-    struct El { f32 x; El() {} } sp40[3];
+    El21A350 sp40[3];
     GetLocalMatrix1F3E90((int)arg1, &sp0);
     MatRowsMulPoint209AA8(&sp0, arg2, sp40);
     arg0->mObj00 = arg1;
@@ -603,10 +632,9 @@ void func_0021A270(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, int arg2)
             UpdatePositionCache1FD848(c, c);
         }
     }
-    do { func_001FDF58(arg1->mCache40, (int)sp40, arg0->mData10); } while (0);
+    func_001FDF58(arg1->mCache40, (int)sp40, arg0->mData10);
 }
 #endif
-
 struct UnkObj21A1D8
 {
     UnkObj1FDA70 *mObj00; // 0x00
@@ -658,8 +686,6 @@ void func_0021B298(UnkObj21B298 *arg0)
 
 #ifdef NON_MATCHING
 // 0x0021A350: 8/68 diffs; same sp40/$s3 scheduling as sibling 0x0021A270.
-struct El21A350 { f32 x; El21A350() {} };
-
 void func_0021A350(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, f32 fparg0, f32 fparg1, f32 fparg2)
 {
     UnkMat21A270 sp0;
@@ -1199,4 +1225,71 @@ void SetIndexAndVec21A110(UnkObj21A110 *arg0, int arg1, const VuVec *arg2)
 {
     arg0->mField00 = arg1;
     arg0->mVec10 = *arg2;
+}
+
+void func_0020B298(void *, int); // 0x0020B298
+struct UnkVec218048
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+    void *mInline08[1];
+
+    int Count() { return mCount02; }
+    void *At(int i) { return mData04[i]; }
+    void Clear()
+    {
+        void **data = mData04;
+        if (data != mInline08)
+        {
+            if (data != 0)
+                ActionFree20A0E8(data);
+            mData04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct UnkListener218048
+{
+    virtual void Slot1();
+    virtual void Slot2(void *);
+};
+
+struct UnkPartBase218048
+{
+    int mField00;
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5(int);
+};
+
+struct UnkPart218048 : UnkPartBase218048
+{
+    char *mField08;
+    int pad0C[5];
+};
+
+void func_00218048(char *arg0, int arg1)
+{
+    for (int i = ((UnkVec218048 *)(arg0 + 0x44))->Count() - 1; i >= 0; i--)
+        ((UnkListener218048 *)((UnkVec218048 *)(arg0 + 0x44))->At(i))->Slot2(arg0);
+    UnkPart218048 *parts = (UnkPart218048 *)arg0;
+    for (int i = 0; i < 2; i++)
+        func_0020B298(parts[i].mField08 + 0x64, parts[i].mField00);
+    ((UnkVec218048 *)(arg0 + 0x44))->Clear();
+    if (parts != 0)
+    {
+        UnkPart218048 *part = (UnkPart218048 *)(arg0 + 0x40);
+        while (parts != part)
+        {
+            part--;
+            part->Slot5(0);
+        }
+    }
+    if (arg1 & 1)
+        __builtin_delete(arg0);
 }

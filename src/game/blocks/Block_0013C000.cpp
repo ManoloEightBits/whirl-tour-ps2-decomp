@@ -705,3 +705,24 @@ int func_0013EED8(void *arg0, f32 fparg0)
     }
 }
 #endif
+
+void func_0013F938(char *arg0)
+{
+    int ids[3] = {0x12E, 0x130, 0x12F};
+    DrawBegin19A640();
+    glDisable(0xB71);
+    glDepthMask(0);
+    TEXT_SET_RGBA(*(TextObj **)(arg0 + 0x1C8), 0x80808080);
+    TEXT_ADD_ALIGN(*(TextObj **)(arg0 + 0x1C8), 2);
+    {
+        TextObj *text = *(TextObj **)(arg0 + 0x1C8);
+        f32 s_ = 1.0f;
+        text->mScale1C.Set(s_, s_, s_);
+    }
+    (*(TextObj **)(arg0 + 0x1C8))->mPos04.Set(500.0f, 600.0f, 0.0f);
+    TEXT_SET_STRING(*(TextObj **)(arg0 + 0x1C8), GetText151D40(ids[*(int *)(arg0 + 0x1B0)]));
+    DrawText19B758(*(TextObj **)(arg0 + 0x1C8));
+    glDepthMask(1);
+    glEnable(0xB71);
+    DrawEnd19A6B0();
+}

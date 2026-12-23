@@ -80,6 +80,8 @@ public:
     f32 GetSpeed2C();                 // 0x00106778
     f32 GetLookAtRange30();           // 0x00106788
     int GetField184();                // 0x00106798
+    void func_00104A70(f32 dt);       // 0x00104A70
+    void func_00104BB8(f32 dt);       // 0x00104BB8
     void func_00104CC8(f32 dt);       // 0x00104CC8
     void func_00105DF0(f32 dt);       // 0x00105DF0
     char field_0xA0[0x30];

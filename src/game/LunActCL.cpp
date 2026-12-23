@@ -95,8 +95,15 @@ struct UnkArg1461E0
     f32 mField30;
 };
 
+static inline void CopyVec1461E0(Vec3f *to, const Vec3f *from)
+{
+    to->x = from->x;
+    to->y = from->y;
+    to->z = from->z;
+}
+
 #ifdef NON_MATCHING
-// 0x001461E0: 33/113 diffs — $s2/$s3 swap on arg2/arg3 and Vec3f copy scheduling.
+// 0x001461E0: 9 lines of 114 differ: the order of the arguments of the LunActCL constructor and of the loop that clears 0x48.
 LunAct *func_001461E0(int arg0, int arg1, ActBody *arg2, UnkArg1461E0 *arg3, int arg4)
 {
     LunAct *obj = (LunAct *)MemAllocAligned1BD558(0xF0, 4);
@@ -131,11 +138,7 @@ LunAct *func_001461E0(int arg0, int arg1, ActBody *arg2, UnkArg1461E0 *arg3, int
         *(int *)((char *)obj + 0xD0) = 0;
         *(int *)((char *)obj + 0xC8) = 0;
         obj->field_0xCC = 0.0f;
-        Vec3f *dst = (Vec3f *)((char *)obj + 0xD4);
-        Vec3f *src = &arg3->mPos18;
-        dst->x = src->x;
-        dst->y = src->y;
-        dst->z = src->z;
+        CopyVec1461E0((Vec3f *)((char *)obj + 0xD4), &arg3->mPos18);
         do { *(f32 *)((char *)obj + 0xE0) = arg3->mField24; } while (0);
         *(f32 *)((char *)obj + 0xE4) = arg3->mField28;
         *(f32 *)((char *)obj + 0xE8) = arg3->mField2C;

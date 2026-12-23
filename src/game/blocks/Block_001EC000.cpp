@@ -1117,3 +1117,42 @@ f32 func_001EE648(void *arg0, void *arg1)
     return speed + speed;
 }
 #endif
+
+struct UnkObjVec1EF1E8
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkObj1E1700 **mData04;
+
+    int Count() { return mCount02; }
+    UnkObj1E1700 *At(int i) { return mData04[i]; }
+};
+
+#ifdef NON_MATCHING
+// 0x001EF1E8: 18 of 68 differ, all of them registers: arg0 goes to $fp here and to $s4 in the game.
+int func_001EF1E8(int arg0, int arg1, int arg2)
+{
+    char *v = (char *)func_001DA148__FP12UnkObj1DA148();
+    if (v == 0)
+        return arg1;
+    char *owner = *(char **)(v + 8);
+    int second = 0;
+    int first = 0;
+    for (int i = ((UnkObjVec1EF1E8 *)(owner + 0x34))->Count() - 1; i >= 0; i--)
+    {
+        UnkObj1E1700 *o = ((UnkObjVec1EF1E8 *)(owner + 0x34))->At(i);
+        int *ends = (int *)((char *)o + 0x30);
+        int side = 0;
+        if (ends[0] == arg0)
+            side = 1;
+        int *other = &ends[side];
+        if (*other == arg1)
+            first = o->GetField2b();
+        if (*other == arg2)
+            second = o->GetField2b();
+    }
+    if (first < second)
+        return arg2;
+    return arg1;
+}
+#endif

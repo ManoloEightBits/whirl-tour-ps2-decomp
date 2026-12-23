@@ -1563,3 +1563,41 @@ void AddToDrawList150CE0(int flags, void *arg1, Mat4x4f *mat)
     e->mDraw08 = arg1;
 }
 #endif
+
+int CompareDescending155B20(const int *, const int *);
+int CompareFloatsAscending155B80(const f32 *, const f32 *);
+
+void InsertHighScore1534B0(int score, f32 time)
+{
+    int mode = *(int *)((char *)gGameCtx262250 + 0x18);
+    char *base;
+    if (mode == 0)
+    {
+        if (score <= 0)
+            return;
+        base = *(char * *)((char *)gGameCtx262250 + 0x5AC) + *(int *)((char *)gGameCtx262250 + 0x14) * 0x46C;
+    }
+    else if (mode == 2)
+    {
+        if (!IsTime153668(*(u32 *)((char *)gGameCtx262250 + 0x14)) && score <= 0)
+            return;
+        base = *(char * *)((char *)gGameCtx262250 + 0x5AC) + *(int *)((char *)gGameCtx262250 + 0x14) * 0x46C + 0x3B4;
+    }
+    else
+    {
+        base = *(char * *)((char *)gGameCtx262250 + 0x5AC) + *(int *)((char *)gGameCtx262250 + 0x14) * 0x46C + 0x288;
+    }
+    strcpy(base + 0xA8, (char *)gGameCtx262250 + 0x1E8);
+    if ((*(int *)((char *)gGameCtx262250 + 0x18) == 2 && IsTime153668(*(u32 *)((char *)gGameCtx262250 + 0x14))) || *(int *)((char *)gGameCtx262250 + 0x18) == 1)
+    {
+        *(f32 *)(base + 0xA4) = time;
+        qsort(base + 4, 9, 0x14, (int (*)(const void *, const void *))CompareFloatsAscending155B80);
+    }
+    else
+    {
+        *(int *)(base + 0xA4) = score;
+        qsort(base + 4, 9, 0x14, (int (*)(const void *, const void *))CompareDescending155B20);
+    }
+    u32 count = *(u32 *)base + 1;
+    *(u32 *)base = count > 8 ? 8 : count;
+}

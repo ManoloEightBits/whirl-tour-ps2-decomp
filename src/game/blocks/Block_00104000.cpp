@@ -518,35 +518,42 @@ extern "C" int *__tf6EnvObj_00106EE8()
 }
 
 #ifdef NON_MATCHING
-// 0x00104DF0: 59 of 74 words differ
+// 0x00104DF0: 12 lines differ: the clamp of the random number (the game masks with 0xFFF8 and branches, ours shifts and uses movn).
 void func_00104DF0(char *arg0, f32 fparg0)
 {
+    f32 left;
     if (*(f32 *)(arg0 + 0x128) <= 0.0f)
     {
         u16 r = rand() % 8;
-        if (r < 2U)
-        {
+        if (r < 2)
             r = 2;
-        }
         QueueAnimById11A3E0(*(void **)(arg0 + 0x13C), r & 0xFFF);
-        *(f32 *)(arg0 + 0x128) = *(f32 *)(*(char **)(arg0 + 0x17C) + 0x18);
+        left = *(f32 *)(*(char **)(arg0 + 0x17C) + 0x18);
     }
     else
     {
         Vec3f sp0;
-        char *v1 = *(char **)(*(char **)(arg0 + 0x154) + 0x9C);
-        sp0.x = *(f32 *)(v1 + 0xB0);
-        sp0.y = *(f32 *)(v1 + 0xB4);
-        sp0.z = *(f32 *)(v1 + 0xB8);
-        Vec3f *v0 = (Vec3f *)(arg0 + 0x110);
-        f32 f0 = fparg0 * -9.81f;
-        f32 dot = v0->x * sp0.x + v0->y * sp0.y + v0->z * sp0.z;
-        sp0.z = v0->z * dot + f0 * v0->z;
-        sp0.x = v0->x * dot + f0 * v0->x;
-        sp0.y = v0->y * dot + f0 * v0->y;
+        f32 bz;
+        do
+        {
+            char *v1 = *(char **)(*(char **)(arg0 + 0x154) + 0x9C);
+            sp0.x = *(f32 *)(v1 + 0xB0);
+            sp0.y = *(f32 *)(v1 + 0xB4);
+            bz = *(f32 *)(v1 + 0xB8);
+        } while (0);
+        Vec3f *v = (Vec3f *)(arg0 + 0x110);
+        f32 nx = v->x;
+        f32 ny = v->y;
+        f32 nz = v->z;
+        f32 g = fparg0 * -9.81f;
+        f32 dot = nx * sp0.x + ny * sp0.y + nz * bz;
+        sp0.x = nx * dot + g * nx;
+        sp0.y = ny * dot + g * ny;
+        sp0.z = nz * dot + g * nz;
         SetPos0C__10IP_PosCtrlPC5Vec3f(*(void **)(arg0 + 0x158), &sp0);
-        *(f32 *)(arg0 + 0x128) = *(f32 *)(arg0 + 0x128) - fparg0;
+        left = *(f32 *)(arg0 + 0x128) - fparg0;
     }
+    *(f32 *)(arg0 + 0x128) = left;
 }
 #endif
 

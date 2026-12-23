@@ -1390,3 +1390,25 @@ void DeleteGlobalElems12EAF8()
         data_0025E19C = 0;
     }
 }
+
+int func_0012F718(f32 *arg0, f32 *arg1)
+{
+    Vec3f sp0;
+    sp0.x = arg0[0] - arg1[0];
+    sp0.y = arg0[1] - arg1[1];
+    sp0.z = arg0[2] - arg1[2];
+    f32 r2 = arg0[3] * arg0[3];
+    f32 dist2 = sp0.x * sp0.x + sp0.y * sp0.y + sp0.z * sp0.z;
+    if (dist2 < r2)
+        return 1;
+    f32 *dir = arg1 + 3;
+    f32 along = sp0.x * dir[0] + sp0.y * dir[1] + sp0.z * dir[2];
+    if (along < 0.0f)
+        return 0;
+    f32 off2 = dist2 - along * along;
+    if (r2 < off2)
+        return 0;
+    if (along - sqrtf(r2 - off2) < arg1[6])
+        return 1;
+    return 0;
+}

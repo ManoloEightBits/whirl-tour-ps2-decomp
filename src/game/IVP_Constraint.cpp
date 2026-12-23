@@ -81,7 +81,7 @@ void IVP_Constraint::ChangeFixingPoint_Slot8()
     printf("You are changing the fixing point of a constraint which does not exist.\n");
 }
 
-void IVP_Constraint::ChangeFixingPoint_Slot9()
+void IVP_Constraint::ChangeFixingPoint_Slot9(const void *)
 {
     printf("You are changing the fixing point of a constraint which does not exist.\n");
 }
@@ -121,7 +121,7 @@ void IVP_Constraint::ChangeRotationAxes_Slot16()
     printf("You are changing the rotation axes of a constraint which does not exist.\n");
 }
 
-void IVP_Constraint::ChangeRotationAxes_Slot17()
+void IVP_Constraint::ChangeRotationAxes_Slot17(int)
 {
     printf("You are changing the rotation axes of a constraint which does not exist.\n");
 }

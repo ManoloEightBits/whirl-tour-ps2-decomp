@@ -5,18 +5,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-23)
 
-- **`.text` matched:** 617,772 / 1,401,448 B (**44.081%**, relink SHA-1 match, 5,112 linked).
-  - Without runtime (`0x100000..0x228F2F`): 573,932 / 1,216,304 B (**47.187%**).
-  - Game (`0x100000..0x1C62CF`): 370,112 / 811,728 B (**45.596%**).
-  - Physics (`0x1C62D0..0x228F2F`): 203,820 / 404,576 B (**50.379%**).
-  - Runtime (`0x228F30..0x256267`): 43,840 / 185,144 B (**23.679%**).
+- **`.text` matched:** 627,296 / 1,401,448 B (**44.761%**, relink SHA-1 match, 5,141 linked).
+  - Without runtime (`0x100000..0x228F2F`): 581,924 / 1,216,304 B (**47.844%**).
+  - Game (`0x100000..0x1C62CF`): 374,288 / 811,728 B (**46.110%**).
+  - Physics (`0x1C62D0..0x228F2F`): 207,636 / 404,576 B (**51.322%**).
+  - Runtime (`0x228F30..0x256267`): 45,372 / 185,144 B (**24.506%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,118 / ~7,125 (71.832%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **422** `#ifdef NON_MATCHING` occurrences.
-  About 1,640 of the 5,118 matched functions still have an address name (`func_`/`Method`).
+- **Functions (`verify.py`):** **5,147 / ~7,125 (72.239%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **416** `#ifdef NON_MATCHING` occurrences.
+  About 1,660 of the 5,147 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 253 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -146,7 +146,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `AI_AttackType`), `0x001ABE90`, `0x0019AE90`, `0x00172060`, `0x00191578`, `0x001A5818`, `0x0019AB00`.
      Parked in that round, closest first: `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001C0840`, `0x001360F8`.
-   - **422** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **416** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Until later that day it
      skipped, without saying so, 12 bodies with the same local name in two blocks; searched since (60 s each, no match; `0x0022F9A0` went from 11 words to 2),
      and a body it cannot search is now an `ERROR` line (13 left). Before it, `rank_nonmatching.py` measured 545 (159,072 B):
@@ -201,10 +201,14 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      10. Tenth round (2026-12-23), siblings looked for with a tool: `find_twins.py --near` lists the unmatched functions that share most of their
         instructions with a matched one. 64 matched (15,976 B), the best round so far, by copying the sibling's structure and changing what differs. Parked, closest
         first: `0x001EE648` (2 of 90), `0x00203BD8` (2 of 83), `0x001C3A00` (4 of 18), `0x001B8FD0` (6 of 63), `0x001831F8` (9 of 41), `0x00209F08` (11 of 25),
-        `0x00150CE0` (13 of 94), `0x00107A20` (118 instructions against 117) and `0x001814A0` (205 against 215). Left in the list, not tried: `0x00205C00`
-        (384 B, 78%), `0x001534B0` (440 B), `0x001D1020` (320 B), `0x0021ECA8` (272 B), `0x0024A9A0` (82%), `0x001B4130` (83%), `0x00117728` (1,032 B, 75%),
-        `0x001B3218` (76%), `0x00206B40`, `0x001A6458`, and more under 75%. Run it again after each round: every match can be the sibling of others.
-     11. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
+        `0x00150CE0` (13 of 94), `0x00107A20` (118 instructions against 117) and `0x001814A0` (205 against 215). Run it again after each round: every match can be the sibling of others.
+     11. Eleventh round (2026-12-23), the same search again: 29 matched (9,524 B), among them `0x001F8E98` (616 B), `0x001B3218` (632 B), `0x0024A7C8`,
+        `0x001BE588`, `0x001534B0` and `0x001D1BC8`. Parked, closest first: `0x001BF288` (1 of 57), `0x0014CB88` (3 lines of 59), `0x002047D0` (3 of 54),
+        `0x001A7018` (3 of 83), `0x001A6458` (3 of 64), `0x00136910` (4 of 85), `0x001461E0` (9 of 114), `0x00218180` (11 of 73), `0x00104DF0` (12 of 72),
+        `0x00148C68` (13 of 93), `0x0021A270` (15 of 56), `0x001EF1E8` (18 of 68, registers) and `0x00135000` (2,512 B, new: 18 lines of 628, the order of the
+        arguments of five calls). Not tried from the list: `0x001895C8` (1,088 B), `0x00117728` (1,032 B, 75%), `0x0013AF38`, `0x0010B338`, `0x0020B8F0`,
+        `0x0021E858` (83%, new sibling `0x0021EF30`), `0x001B4130` (83%), `0x00249D40`, `0x001F62B0` with `0x001F6460`, and `0x001F5FE0` with `0x001F6148`.
+     12. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
         `0x0022A7D8`, `0x0023A7F8` and `0x0023B4C8`, so it does not search them. Cause unknown.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer

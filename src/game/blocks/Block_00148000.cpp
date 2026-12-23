@@ -429,9 +429,10 @@ extern int gGameCtx262250;
 extern char data_001474A8[];
 extern char data_00147BB0[];
 
-#ifdef NON_MATCHING
 // 21/93 diffs: scheduling of gGameCtx262250 and 0x94/0x98 stores
 // 2026-12-23: the body was rewritten; 15 of 93 words differ (counts above are older).
+#ifdef NON_MATCHING
+// 0x00148C68: 13 lines of 93 differ: the loop that fills 0xDC (the game goes down from 0xE0 with a pointer).
 void *CreateLunarSceneObj148C68(int arg0)
 {
     char *v0 = (char *)func_001BD558__Fii(0xF0, 4);
@@ -455,16 +456,13 @@ void *CreateLunarSceneObj148C68(int arg0)
         *(int *)(v0 + 0xC4) = ArrayCreate1BB0E0__Fi(4);
         *(int *)(v0 + 0xC8) = ArrayCreate1BB0E0__Fi(4);
         *(int *)(v0 + 0xD8) = CreateDialog130960__FiiiPvi(0, 0, 3, data_0025E6F0, 0);
-        *(int *)(v0 + 0xB4) = 0;
         *(f32 *)(v0 + 0xD4) = 0.0f;
         *(int *)(v0 + 0xD0) = 0;
-        int ptr = gGameCtx262250 + 0x648;
-        int i = 1;
-        int *p = (int *)(v0 + 0xE0);
-        for (; i >= 0; i--)
+        *(int *)(v0 + 0xB4) = 0;
+        int *slots = (int *)(v0 + 0xDC);
+        for (int i = 0; i < 2; i++)
         {
-            *p-- = ptr;
-            ptr -= 0x98;
+            slots[i] = gGameCtx262250 + 0x5B0;
         }
         *(int *)(v0 + 0xB0) = **(int **)(v0 + 0xDC);
     }
@@ -524,3 +522,31 @@ f32 func_0014A4D8(char *arg0, f32 *arg1)
     return ret;
 }
 #endif
+
+extern "C" void func_00146540(void *, f32);
+
+struct UnkObj147158
+{
+    char pad00[0xDC];
+    int mArrDC[1];
+};
+
+int func_00147158(char *arg0)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
+    {
+        func_0014CD28(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xCC), i), *(f32 *)(arg0 + 0x10));
+    }
+    int done = 0;
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC4)); i++)
+    {
+        char *s0 = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC4), i);
+        int n = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC8));
+        *(int *)(s0 + 0x44) = n ? n : 1;
+        *(int *)(s0 + 0x18) = func_0014C900__FPi(GetEntryAddr14C928(((UnkObj147158 *)arg0)->mArrDC[*(int *)(arg0 + 0xAC) - 1], 0));
+        func_00146540(s0, *(f32 *)(arg0 + 0x10));
+        if (*(f32 *)(s0 + 0x20) >= 1.0f)
+            done++;
+    }
+    return done;
+}

@@ -671,3 +671,25 @@ void func_00111930(int arg0, void *arg1)
     }
 }
 #endif
+
+// "playto" 0, "setat" 1, "playfwd" 2, "playbwd" 3, "start" 4, "stop" 5, "off" 6, "on" 7, anything else -1.
+s16 ParseScreenItemCommand113238(const char *arg0)
+{
+    if (strcmp(arg0, "start") == 0)
+        return 4;
+    if (strcmp(arg0, "stop") == 0)
+        return 5;
+    if (strcmp(arg0, "setat") == 0)
+        return 1;
+    if (strcmp(arg0, "playfwd") == 0)
+        return 2;
+    if (strcmp(arg0, "playbwd") == 0)
+        return 3;
+    if (strcmp(arg0, "playto") == 0)
+        return 0;
+    if (strcmp(arg0, "off") == 0)
+        return 6;
+    if (strcmp(arg0, "on") == 0)
+        return 7;
+    return -1;
+}
