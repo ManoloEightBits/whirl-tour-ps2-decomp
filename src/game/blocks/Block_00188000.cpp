@@ -6,7 +6,7 @@
 
 #include "game/SoundEffect.h"
 
-u32 func_001911B0(int, int); // 0x001911B0
+u32 GetPortField881911B0(int, int); // 0x001911B0
 
 // UnkObj18B748 (0x0018B748..0x0018B750): no RTTI; its layout is the fields these methods use.
 struct UnkObj18B748
@@ -17,7 +17,7 @@ struct UnkObj18B748
     int mField56C;         // 0x56C
 
     int GetField560();     // 0x0018B748
-    int Method18B750();    // 0x0018B750
+    int IsState5018B750();    // 0x0018B750
 };
 
 // UnkObj18B7C0 (0x0018B7C0..0x0018B7E0): no RTTI; its layout is the fields these methods use.
@@ -154,7 +154,7 @@ void func_0018B528()
 {
 }
 
-int func_0018B530(UnkObj18B530 *arg0, int arg1)
+int SetStateIfIdle18B530(UnkObj18B530 *arg0, int arg1)
 {
     int v = arg0->mField56C;
     if (v == 0x32)
@@ -255,7 +255,7 @@ int UnkObj18B748::GetField560()
     return mField560;
 }
 
-int UnkObj18B748::Method18B750()
+int UnkObj18B748::IsState5018B750()
 {
     return mField56C == 0x32;
 }
@@ -267,7 +267,7 @@ int func_0018B7B8(int arg0)
 
 void UnkObj18B7C0::Method18B7C0()
 {
-    func_001911B0(mField94, mField564);
+    GetPortField881911B0(mField94, mField564);
 }
 
 int UnkObj18B7C0::GetField9C()
@@ -341,10 +341,10 @@ void func_0018BFA0(int arg0, int arg1, UnkObj18BFA0 *arg2)
 struct UnkSub190C88;
 void *func_001BD558(int, int); // 0x001BD558
 void func_001973A0(void *, f32, f32, f32); // 0x001973A0
-void *func_00190C88(); // 0x00190C88
-const char *func_00150A18(); // 0x00150A18
-const char *func_00150A40(); // 0x00150A40
-int func_00150A68(); // 0x00150A68
+void *CreateCardTask190C88(); // 0x00190C88
+const char *GetVideoModeField00150A18(); // 0x00150A18
+const char *GetVideoModeField04150A40(); // 0x00150A40
+int GetVideoModeField08150A68(); // 0x00150A68
 void func_00190DC8(UnkSub190C88 *, const char *, const char *, int); // 0x00190DC8
 int func_00191578(UnkSub190C88 *, const char *, const char *, const char *); // 0x00191578
 int func_00156300(); // 0x00156300
@@ -407,10 +407,10 @@ UnkObj18B200 *CreateMemCard18B200()
         do { obj->mField18 = (void *)data_0018AFF0; } while (0);
         do { obj->mField20 = func_0018B528; } while (0);
         do { obj->mField1C = func_0018B9C0; } while (0);
-        obj->mField94 = (UnkSub190C88 *)func_00190C88();
-        const char *a = func_00150A18();
-        const char *b = func_00150A40();
-        func_00190DC8(obj->mField94, a, b, func_00150A68());
+        obj->mField94 = (UnkSub190C88 *)CreateCardTask190C88();
+        const char *a = GetVideoModeField00150A18();
+        const char *b = GetVideoModeField04150A40();
+        func_00190DC8(obj->mField94, a, b, GetVideoModeField08150A68());
         int v = func_00191578(obj->mField94, "list.ico", "list.ico", "list.ico");
         obj->mField564 = 0;
         obj->mField56C = 0;
@@ -471,8 +471,8 @@ UnkObj18B200 *CreateMemCard18B200()
 
 extern "C" {
 int func_00190D90__Fv(int);
-void func_00190EE8__FP12UnkObj191350i(int, int);
-int func_00190EB8__Fii(int, int);
+void StartCardRequest1190EE8__FP12UnkObj191350i(int, int);
+int GetPortField84190EB8__Fii(int, int);
 int func_001911C8__Fv(int, int);
 int func_00190F78(int, int);
 }
@@ -485,12 +485,12 @@ void func_0018AEA8(void *arg0Void)
         switch (*(int *)(arg0 + 0x56C))
         {
         case 0x64:
-            func_00190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            StartCardRequest1190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             *(int *)(arg0 + 0x56C) += 1;
             break;
         case 0x65:
         {
-            int v0 = func_00190EB8__Fii(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            int v0 = GetPortField84190EB8__Fii(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             switch (v0)
             {
             case 0:
@@ -515,7 +515,7 @@ void func_0018AEA8(void *arg0Void)
                 }
                 else
                 {
-                    if (func_001911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
+                    if (GetPortField881911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
                         *(int *)(arg0 + 0x560) = 4;
                     else
                         *(int *)(arg0 + 0x560) = 3;
@@ -532,7 +532,7 @@ void func_0018AEA8(void *arg0Void)
 extern "C" int GetField44__12UnkObj190D70(void *);
 extern "C" int GetField40__12UnkObj190D70(void *);
 
-f32 func_0018B760(void *arg0Void)
+f32 GetProgress18B760(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     do {
@@ -661,7 +661,7 @@ void func_00191410__FP12UnkObj191350i(int, int);
 
 void func_0018B878(char *arg0)
 {
-    int v0 = func_00190EB8__Fii(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+    int v0 = GetPortField84190EB8__Fii(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
     switch (v0)
     {
     case 0:
@@ -687,7 +687,7 @@ void func_0018B878(char *arg0)
                 *(int *)(arg0 + 0x560) = 5;
             }
         }
-        else if (func_001911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
+        else if (GetPortField881911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
         {
             *(int *)(arg0 + 0x560) = 4;
         }
@@ -701,7 +701,7 @@ void func_0018B878(char *arg0)
 
 static inline void Update18B878(char *arg0)
 {
-    int v0 = func_00190EB8__Fii(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+    int v0 = GetPortField84190EB8__Fii(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
     switch (v0)
     {
     case 0:
@@ -727,7 +727,7 @@ static inline void Update18B878(char *arg0)
                 *(int *)(arg0 + 0x560) = 5;
             }
         }
-        else if (func_001911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
+        else if (GetPortField881911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
         {
             *(int *)(arg0 + 0x560) = 4;
         }
@@ -769,7 +769,7 @@ void func_0018A450(char *arg0)
         switch (*(int *)(arg0 + 0x56C))
         {
         case 0x1F4:
-            func_00190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            StartCardRequest1190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             *(int *)(arg0 + 0x56C) += 1;
             break;
         case 0x1F5:
@@ -797,7 +797,7 @@ void func_0018A6E8(char *arg0)
         switch (*(int *)(arg0 + 0x56C))
         {
         case 0x258:
-            func_00190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            StartCardRequest1190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             *(int *)(arg0 + 0x56C) += 1;
             break;
         case 0x259:
@@ -851,7 +851,7 @@ void func_00189348(char *arg0)
         switch (*(int *)(arg0 + 0x56C))
         {
         case 0xC8:
-            func_00190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            StartCardRequest1190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             *(int *)(arg0 + 0x56C) += 1;
             break;
         case 0xC9:
@@ -863,7 +863,7 @@ void func_00189348(char *arg0)
             *(int *)(arg0 + 0x56C) += 1;
             break;
         case 0xCA:
-            func_00190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            StartCardRequest1190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             *(int *)(arg0 + 0x56C) = 0xD1;
             break;
         case 0xD1:
@@ -880,7 +880,7 @@ int GetText151D40(u16); // 0x00151D40
 void DrawText19B758(TextObj *); // 0x0019B758
 void DrawEnd19A6B0(); // 0x0019A6B0
 
-void func_00188000(int *arg0, char *arg1, f32 x, f32 y)
+void DrawMenuChoice188000(int *arg0, char *arg1, f32 x, f32 y)
 {
     DrawBegin19A640();
     *(f32 *)(arg1 + 4) = x;
@@ -974,7 +974,7 @@ void data_0018AFF0(char *arg0)
 }
 #endif
 
-void func_001AFB60(char *, f32, f32); // 0x001AFB60
+void InitTimeRange1AFB60(char *, f32, f32); // 0x001AFB60
 void func_0018BD98(char *arg0, char *arg1, char *arg2, int arg3)
 {
     char *v1 = arg0 + 0x20;
@@ -1009,7 +1009,7 @@ void func_0018BD98(char *arg0, char *arg1, char *arg2, int arg3)
         f12 = *(f32 *)(p2 + 0x10) <? f12;
         f13 = *(f32 *)(p2 + (*(u16 *)(p2 + 0xC) - 1) * *(u8 *)(p2 + 1) * 4 + 0x10) >? f13;
     }
-    func_001AFB60(arg0, f12, f13);
+    InitTimeRange1AFB60(arg0, f12, f13);
 }
 
 struct Track18BE68
@@ -1042,7 +1042,7 @@ struct AnimNode18BE68
 };
 
 void *MemAlloc1BD958(int);
-void func_001AFB60(char *, f32, f32);
+void InitTimeRange1AFB60(char *, f32, f32);
 
 // Makes a node that plays one or two tracks, with the range of times they cover.
 void *func_0018BE68(int track0, int track1, int arg2)
@@ -1080,7 +1080,7 @@ void *func_0018BE68(int track0, int track1, int arg2)
             start = node->mTrack48->Start() <? start;
             end = node->mTrack48->End() >? end;
         }
-        func_001AFB60((char *)node, start, end);
+        InitTimeRange1AFB60((char *)node, start, end);
     }
     return node;
 }
@@ -1195,7 +1195,7 @@ int func_0018B620(UnkState18B558 *arg0)
 }
 #endif
 
-int func_0018B7E8(UnkState18B558 *arg0)
+int IsKindAtLeast218B7E8(UnkState18B558 *arg0)
 {
     switch (arg0->mKind560)
     {
@@ -1207,7 +1207,7 @@ int func_0018B7E8(UnkState18B558 *arg0)
     }
 }
 
-int func_0018B818(UnkState18B558 *arg0)
+int IsKindAtLeast318B818(UnkState18B558 *arg0)
 {
     switch (arg0->mKind560)
     {
@@ -1219,7 +1219,7 @@ int func_0018B818(UnkState18B558 *arg0)
     }
 }
 
-int func_0018B848(UnkState18B558 *arg0)
+int IsKind618B848(UnkState18B558 *arg0)
 {
     switch (arg0->mKind560)
     {

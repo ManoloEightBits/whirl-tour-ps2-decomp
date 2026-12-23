@@ -119,7 +119,7 @@ struct UnkObj1675D8
 void MemFree1BD978(void *); // 0x001BD978
 void __builtin_delete(void *); // 0x00100C08
 
-void func_001675D8(UnkObj1675D8 *arg0, int arg1)
+void DestroyBuffers1675D8(UnkObj1675D8 *arg0, int arg1)
 {
     MemFree1BD978(arg0->mField0C);
     MemFree1BD978(arg0->mField10);

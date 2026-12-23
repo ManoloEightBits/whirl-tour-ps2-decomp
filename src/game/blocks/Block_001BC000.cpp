@@ -382,7 +382,7 @@ void *MemAlloc1BD958(int); // 0x001BD958
 extern int data_0027B6BC;
 extern int data_0027B6C4;
 
-s8 *func_001BC448()
+s8 *CreateCharTable1BC448()
 {
     s8 *temp_v0;
 
@@ -437,7 +437,7 @@ int func_001BCF00(int *arg0)
 void ListHolderDestroy1BD0C0(int);           // 0x001BD0C0
 void ListInit1BD228(void *);        // 0x001BD228
 void *func_001BE268(int, int *);   // 0x001BE268
-int func_001BFEE0(int);            // 0x001BFEE0
+int FileCreate1BFEE0(int);            // 0x001BFEE0
 int ReadFileFlushed1C00F8(int, void *, int); // 0x001C00F8
 extern int data_0027B6C0;
 
@@ -455,7 +455,7 @@ void func_001BC4B0(u8 *table)
     }
 }
 
-void func_001BC960()
+void DestroyTaskLists1BC960()
 {
     ListHolderDestroy1BD0C0(data_0027B6BC);
     ListHolderDestroy1BD0C0(data_0027B6C0);
@@ -487,11 +487,11 @@ void ListHolderInit1BD120(ListHolder1BD038 *obj)
     ListInit1BD228(&obj->mList04);
 }
 
-int func_001BF0C0(int arg0, int arg1)
+int SaveAssetTable1BF0C0(int arg0, int arg1)
 {
     int size;
 
-    int obj = func_001BFEE0(arg1);
+    int obj = FileCreate1BFEE0(arg1);
     if (obj != 0)
     {
         void *data = func_001BE268(arg0, &size);
@@ -513,7 +513,7 @@ void *MemAlloc1BD958(int size)
     return MemAllocAligned1BD558(size, 3);
 }
 
-int func_001BFAC0(int arg0)
+int IsState31BFAC0(int arg0)
 {
     return *(int *)arg0 == 3;
 }
@@ -528,14 +528,14 @@ struct UnkHdr1BE460
     u32 mField14;
 };
 
-int func_001BFEE0(int);              // 0x001BFEE0
+int FileCreate1BFEE0(int);              // 0x001BFEE0
 int ReadFileFlushed1C00F8(int, void *, int); // 0x001C00F8
 void FileClose1BFFA0(int);             // 0x001BFFA0
 
 int func_001BE460(int arg0, int arg1)
 {
     int size;
-    int obj = func_001BFEE0(arg1);
+    int obj = FileCreate1BFEE0(arg1);
     if (obj != 0)
     {
         UnkHdr1BE460 *hdr = (UnkHdr1BE460 *)func_001BE268(arg0, &size);
@@ -610,7 +610,7 @@ int AssetTableGetData1BEAD8(AssetTable1BEAD8 *arg0, int arg1, int *arg2, int *ar
 extern int data_0027B6B8;
 void func_001BC508(void *, f32); // 0x001BC508
 
-void func_001BCEA0(f32 arg0)
+void RunTasks1BCEA0(f32 arg0)
 {
     void **node = *(void ***)func_001BCEF8(data_0027B6B8);
     void **next = (void **)*node;
@@ -794,7 +794,7 @@ struct UnkObj1BDC18
     int mField14; // 0x14
 };
 
-void func_001BDC18(UnkObj1BDC18 *arg0)
+void RingReset1BDC18(UnkObj1BDC18 *arg0)
 {
     int v = arg0->mField14;
     arg0->mField00 = 0;
@@ -831,7 +831,7 @@ struct UnkObj1BDA88
     u32 mField18; // 0x18
 };
 
-int func_001BDA88(UnkObj1BDA88 *arg0, void *arg1)
+int RingReadPrevious1BDA88(UnkObj1BDA88 *arg0, void *arg1)
 {
     int ret = 0;
     if (arg0->mField00 != 0)
@@ -892,7 +892,7 @@ struct UnkObj1BEB60
     int mArr00[10]; // 0x00..0x24
 };
 
-UnkObj1BEB60 *func_001BEB60(int arg0)
+UnkObj1BEB60 *CreateAssetTable1BEB60(int arg0)
 {
     UnkObj1BEB60 *p = (UnkObj1BEB60 *)MemAlloc1BD958(0x28);
     if (p != 0)
@@ -1070,7 +1070,7 @@ struct UnkObj1BEAB0
     int mField14; // 0x14
 };
 
-int func_001BEAB0(UnkObj1BEAB0 *arg0)
+int GetAssetTableSize1BEAB0(UnkObj1BEAB0 *arg0)
 {
     int a = arg0->mField0C * 0xC + 0x28;
     return arg0->mField14 + a;
@@ -1205,7 +1205,7 @@ void ListAddTail1BD240(int arg0, LNode1BD260 *n)
     } while (0);
 }
 
-int func_00183580(int *arg0)
+int GetRemaining183580(int *arg0)
 {
     unsigned b = arg0[9];
     unsigned a = arg0[3];
@@ -1225,7 +1225,7 @@ struct Obj1BCB80
     char pad00[0x2C];
     Link1BCB80 *mField2C;
 };
-void func_001BCB80(Obj1BCB80 *arg0, unsigned arg1)
+void AddFlagsToList1BCB80(Obj1BCB80 *arg0, unsigned arg1)
 {
     Link1BCB80 *p = arg0->mField2C;
     Link1BCB80 *n = p->mNext;
@@ -1247,25 +1247,25 @@ void SlashesToBackslashes1BBDA0(char *arg0)
 }
 
 void UnlinkNode1BD360(void *); // 0x001BD360
-void func_001BCFD0(int, void *);
+void InsertTaskSorted1BCFD0(int, void *);
 extern int data_0027B6B8;
 struct Obj1BCCA0
 {
     char pad00[0x10];
     int mField10;
 };
-void func_001BCCA0(Obj1BCCA0 *arg0)
+void ActivateTask1BCCA0(Obj1BCCA0 *arg0)
 {
     if (arg0->mField10 != 0)
     {
         UnlinkNode1BD360(arg0);
         arg0->mField10 = 0;
     }
-    func_001BCFD0(data_0027B6B8, arg0);
+    InsertTaskSorted1BCFD0(data_0027B6B8, arg0);
 }
 
 extern int data_0027B6B8;
-void func_001BCE30()
+void CreateTaskLists1BCE30()
 {
     if (data_0027B6BC == 0)
         data_0027B6BC = (int)ListHolderNew1BD038();
@@ -1334,7 +1334,7 @@ struct UnkObj1BEBB8
     void *mField20;
     void *mField24;
 };
-void func_001BEBB8(UnkObj1BEBB8 *arg0)
+void DestroyAssetTable1BEBB8(UnkObj1BEBB8 *arg0)
 {
     if (arg0->mField04 & 1)
     {
@@ -1405,7 +1405,7 @@ static inline ListNode1BD228 **GetTail1BD2B0(ListHead1BD308 *arg0)
     return arg0->mTail08;
 }
 
-void func_001BD2B0(ListHead1BD308 *arg0, ListHead1BD308 *arg1)
+void ListAppendList1BD2B0(ListHead1BD308 *arg0, ListHead1BD308 *arg1)
 {
     ListNode1BD228 *end = (ListNode1BD228 *)&arg1->mNull04;
     ListNode1BD228 *new_var;
@@ -1424,7 +1424,7 @@ void func_001BD2B0(ListHead1BD308 *arg0, ListHead1BD308 *arg1)
     arg1->mTail08 = (ListNode1BD228 **)arg1;
 }
 
-void func_001BD308(ListHead1BD308 *arg0, ListHead1BD308 *arg1)
+void ListPrependList1BD308(ListHead1BD308 *arg0, ListHead1BD308 *arg1)
 {
     do {
         if (arg1->mHead00 != (ListNode1BD228 *)&arg1->mNull04)
@@ -1564,7 +1564,7 @@ static inline void FileClose1BFB98(int h)
     FlushCache(0);
 }
 
-void *func_001BFB98(const char *arg0, int *arg1)
+void *LoadFile1BFB98(const char *arg0, int *arg1)
 {
     void *ret = 0;
     int h = FileOpen1BFB98(arg0);
@@ -1583,7 +1583,7 @@ void *func_001BFB98(const char *arg0, int *arg1)
     return ret;
 }
 
-void *func_001BFD00(const char *arg0, int *arg1, int arg2)
+void *LoadFileAligned1BFD00(const char *arg0, int *arg1, int arg2)
 {
     void *ret = 0;
     int h = FileOpen1BFB98(arg0);
@@ -1745,7 +1745,7 @@ static inline void GrowBuffer1BE0C8(UnkObj1BE0C8 *dst, int n)
     }
 }
 
-UnkObj1BE0C8 *func_001BE0C8(UnkObj1BE0C8 *arg0)
+UnkObj1BE0C8 *CloneAssetTable1BE0C8(UnkObj1BE0C8 *arg0)
 {
     int align = arg0->mAlign18;
     UnkObj1BE0C8 *dst = Create1BE0C8(align);
@@ -2049,7 +2049,7 @@ void *func_001BE758(const char *path)
 }
 #endif
 
-int func_001BF3A0(void *arg0Void, int arg1)
+int GrowEntries1BF3A0(void *arg0Void, int arg1)
 {
     char *arg0 = (char *)arg0Void;
     int ret = 0;
@@ -2145,7 +2145,7 @@ void *func_001BE588(u32 *arg0, int arg1)
 }
 #endif
 
-int func_001BF448(void *arg0Void, int arg1)
+int GrowData1BF448(void *arg0Void, int arg1)
 {
     char *arg0 = (char *)arg0Void;
     if (arg1 == 0)
@@ -2228,7 +2228,7 @@ void func_001BCCE8(UnkNode1BCCE8 *arg0, void *arg1Void)
     arg0->self = arg0;
 }
 
-int func_001BFFF0(const char *arg0)
+int FileExists1BFFF0(const char *arg0)
 {
     int ret = 0;
     int handle;
@@ -2256,7 +2256,7 @@ int func_001BFFF0(const char *arg0)
 extern int data_0027B6DC;
 extern "C" void func_001C0F90__FP12UnkObj1C0F90(int);
 
-void func_001BFA60()
+void ShutdownStreams1BFA60()
 {
     if (data_0027B6DC != 0)
     {
@@ -2266,7 +2266,7 @@ void func_001BFA60()
     data_0027B6D4 = -1;
 }
 
-u32 func_001BDA38(void *arg0Void, int arg1)
+u32 RingStepForward1BDA38(void *arg0Void, int arg1)
 {
     char *arg0 = (char *)arg0Void;
     u32 v1 = 0;
@@ -2417,7 +2417,7 @@ void *func_001BD280(ListHead1BD308 *arg0)
 }
 #endif
 
-int *func_001BD3C8(int **arg0)
+int *GetFirstNode1BD3C8(int **arg0)
 {
     int *p = *arg0;
     if (p == 0)
@@ -2481,7 +2481,7 @@ void func_001BC508(void *arg0, f32 arg1)
     }
 }
 
-int func_001BFEE0(const char *arg0)
+int FileCreate1BFEE0(const char *arg0)
 {
     char buf[0x400];
     if (*arg0 != 0)
@@ -2701,7 +2701,7 @@ struct Node1BCFD0
 };
 
 // Puts a node in a list sorted by its key.
-void func_001BCFD0(int arg0, void *arg1)
+void InsertTaskSorted1BCFD0(int arg0, void *arg1)
 {
     Node1BCFD0 *node = (Node1BCFD0 *)arg1;
     Node1BCFD0 *n = *(Node1BCFD0 **)(arg0 + 4);

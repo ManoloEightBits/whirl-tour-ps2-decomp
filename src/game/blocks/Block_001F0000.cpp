@@ -322,17 +322,17 @@ void HashInsert20D160(int, int, int);  // 0x0020D160
 void func_0020D328(int, int, int);  // 0x0020D328
 void func_0020DB00(int, int, int);  // 0x0020DB00
 
-void func_001F32C8(int arg0, int arg1)
+void HashInsertInt1F32C8(int arg0, int arg1)
 {
     HashInsert20D160(arg0, arg1, HashIntKey1F44F0());
 }
 
-void func_001F3308(int arg0, int arg1)
+void HashRemoveInt1F3308(int arg0, int arg1)
 {
     func_0020D328(arg0, arg1, HashIntKey1F44F0());
 }
 
-void func_001F3348(int arg0, int arg1)
+void HashFindInt1F3348(int arg0, int arg1)
 {
     func_0020DB00(arg0, arg1, HashIntKey1F44F0());
 }
@@ -1063,7 +1063,7 @@ void func_001F0828(int arg0, int arg1, int arg2)
     }
 }
 
-void func_001F3430(char *arg0, int arg1) {
+void SetCoreLow2Bits1F3430(char *arg0, int arg1) {
     long *temp_a2 = *(long **)(arg0 + 0xA0);
     *temp_a2 = (*temp_a2 & ~3) | (arg1 & 3);
 }
@@ -1353,7 +1353,7 @@ void GetLocalMatrix1F3E90(int arg0, void *arg1)
 
 extern "C" int func_001F3D58__FP13UnkLink1F3D58P15UnkTarget1F3D58Pi(void *, int, int);
 extern "C" void *func_001D7950(void *, void *, void *, int, int, int);
-extern "C" void func_001F7658__FP12UnkObj1F7358(int, void *);
+extern "C" void IncrementField141F7658__FP12UnkObj1F7358(int, void *);
 extern "C" char *strncpy(char *, const char *, unsigned int);
 extern char D_002AB568;
 
@@ -1386,7 +1386,7 @@ char *func_001F37D8(char *arg0, int arg1, int arg2, int arg3, void *arg4, int ar
     else
         *(u8 *)(arg0 + 0x78) = 8;
     *(int *)(arg0 + 0x90) = *(int *)(arg3 + 0x14);
-    func_001F7658__FP12UnkObj1F7358(*(int *)(*(char **)(*(char **)(arg0 + 0x9C) + 0xC) + 0xC), arg0);
+    IncrementField141F7658__FP12UnkObj1F7358(*(int *)(*(char **)(*(char **)(arg0 + 0x9C) + 0xC) + 0xC), arg0);
     *(int *)(arg0 + 0xA8) = *(int *)(arg3 + 0x58);
     return arg0;
 }
@@ -1395,7 +1395,7 @@ void func_002068E8(void *, void *);
 extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
 extern "C" void QuatNormalize20C048__FPf(void *);
 extern "C" void __builtin_delete(void *);
-extern "C" void func_001FDD20__FP14UnkObj1FDD20_B(void *);
+extern "C" void DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(void *);
 extern "C" void func_0020B4D0__Fv(void *, void *);
 
 struct Node1F2010 { Node1F2010 *next; char pad[0xC]; VuVec local, world; };
@@ -1429,10 +1429,10 @@ void IVP_Real_Object_Slot3_001F2010(char *arg0, f32 *arg1)
         QuatNormalize20C048__FPf(*(void **)(arg0 + 0x2C));
     }
     if (*(int *)(arg0 + 0x40) != 0)
-        func_001FDD20__FP14UnkObj1FDD20_B(arg0);
+        DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(arg0);
 }
 
-void func_001F02D8(char *arg0)
+void SumPartProperties1F02D8(char *arg0)
 {
     if (*(int *)(arg0 + 0x20) == 0)
     {
@@ -1782,7 +1782,7 @@ void SetName1F33D0(char *arg0, const char *arg1)
     strncpy(arg0 + 0x88, arg1, 8);
 }
 
-int func_001F3250(char *arg0)
+int GetBits8To91F3250(char *arg0)
 {
     return (int)(*(long *)(arg0 + 0x78) >> 8) & 3;
 }

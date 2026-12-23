@@ -114,7 +114,7 @@ struct GsState2B2530
 };
 extern GsState2B2530 data_002B2530;
 
-// A piece of the video memory for textures, in a ring (see func_001A0778)
+// A piece of the video memory for textures, in a ring (see PrintVramBlocks1A0778)
 struct Ent266090
 {
     u64 mField00;

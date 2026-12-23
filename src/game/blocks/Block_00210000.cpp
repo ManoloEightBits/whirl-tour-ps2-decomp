@@ -261,17 +261,17 @@ void HashInsert20D160(int, int, int);  // 0x0020D160
 void func_0020D328(int, int, int);  // 0x0020D328
 void func_0020DB00(int, int, int);  // 0x0020DB00
 
-void func_002112B0(int arg0, int arg1)
+void HashInsertKey2112B0(int arg0, int arg1)
 {
     HashInsert20D160(arg0, arg1, func_002113D0());
 }
 
-void func_002112F0(int arg0, int arg1)
+void HashRemoveKey2112F0(int arg0, int arg1)
 {
     func_0020D328(arg0, arg1, func_002113D0());
 }
 
-void func_00211330(int arg0, int arg1)
+void HashFindKey211330(int arg0, int arg1)
 {
     func_0020DB00(arg0, arg1, func_002113D0());
 }
@@ -287,7 +287,7 @@ int UnkArr211740::Get211740(int idx)
     return mData0C[idx];
 }
 
-void func_00211750(UnkObj211750 *arg0, s32 oldVal, s32 newVal)
+void ReplaceField0COr10211750(UnkObj211750 *arg0, s32 oldVal, s32 newVal)
 {
     if (arg0->mField0C == oldVal)
     {
@@ -312,44 +312,44 @@ int UnkObj211F48::GetFieldC() { return mFieldC; }
 
 void UnkObj211F48::SetField0(u16 v) { mField0 = v; }
 
-void func_00211F60(int *arg0, int arg1)
+void SetBits16To30211F60(int *arg0, int arg1)
 {
     *arg0 = (*arg0 & 0x8000FFFF) | ((arg1 & 0x7FFF) << 0x10);
 }
 
-void func_00211F88(int *arg0, int arg1)
+void SetBit31211F88(int *arg0, int arg1)
 {
     *arg0 = (*arg0 & 0x7FFFFFFF) | (arg1 << 0x1F);
 }
 
 u16 UnkObj211F48::GetField0() { return mField0; }
 
-int func_00211FB0(int *arg0)
+int GetBits16To30211FB0(int *arg0)
 {
     return (int) (*arg0 * 2) >> 0x11;
 }
 
-u32 func_00211FC0(u32 *arg0)
+u32 GetBit31211FC0(u32 *arg0)
 {
     return (u32) *arg0 >> 0x1F;
 }
 
-void func_00211FD0(int *arg0, int arg1)
+void SetBits0To11211FD0(int *arg0, int arg1)
 {
     *arg0 = (*arg0 & ~0xFFF) | (arg1 & 0xFFF);
 }
 
-void func_00211FF0(int *arg0, int arg1)
+void SetBits12To23211FF0(int *arg0, int arg1)
 {
     *arg0 = (*arg0 & 0xFF000FFF) | ((arg1 & 0xFFF) << 0xC);
 }
 
-void func_00212018(int *arg0, int arg1)
+void SetBits24To30212018(int *arg0, int arg1)
 {
     *arg0 = (*arg0 & 0x80FFFFFF) | ((arg1 & 0x7F) << 0x18);
 }
 
-void func_00212040(int *arg0, int arg1)
+void SetBit31212040(int *arg0, int arg1)
 {
     *arg0 = (*arg0 & 0x7FFFFFFF) | (arg1 << 0x1F);
 }
@@ -365,7 +365,7 @@ int func_00212060(int *arg0)
     return *arg0 & 0xFFF;
 }
 
-int func_00212070(u32 *arg0)
+int GetBits12To23212070(u32 *arg0)
 {
     return ((u32) *arg0 >> 0xC) & 0xFFF;
 }
@@ -375,7 +375,7 @@ int UnkObj212080::Method212080()
     return this->mField03 & 0x7F;
 }
 
-u32 func_00212090(u32 *arg0)
+u32 GetBit31212090(u32 *arg0)
 {
     return (u32) *arg0 >> 0x1F;
 }
@@ -421,12 +421,12 @@ void func_002120F0(UnkObj2120F0 *arg0, s32 val)
     arg0->mFlags = (arg0->mFlags & ~0xC) | ((val & 3) * 4);
 }
 
-void *func_00212110(int *arg0)
+void *AddOwnOffset212110(int *arg0)
 {
     return (char *)arg0 + *arg0;
 }
 
-void *func_00212120(int *arg0)
+void *AddOwnOffset212120(int *arg0)
 {
     return (char *)arg0 + *arg0;
 }
@@ -446,7 +446,7 @@ int UnkObj212140::Method212140()
     return (this->mField08 & 3) == 0;
 }
 
-void *func_00212150(UnkObj212150 *a) { return (char *)a + a->mField04; }
+void *AddOffset04212150(UnkObj212150 *a) { return (char *)a + a->mField04; }
 
 s16 UnkObj211F48::GetFieldCb() { return mFieldC; }
 
@@ -470,14 +470,14 @@ void UnkObj212190::Method212190(int arg1)
     }
 }
 
-void *func_002121A8(UnkObj212150 *a) { return (char *)a + a->mField04; }
+void *AddOffset042121A8(UnkObj212150 *a) { return (char *)a + a->mField04; }
 
 int func_002121B8(int arg0)
 {
     return arg0 + 0x1C;
 }
 
-void *func_002121C0(int *arg0)
+void *AddOwnOffset2121C0(int *arg0)
 {
     return (char *)arg0 + *arg0;
 }
@@ -487,7 +487,7 @@ int func_002121D0(int *arg0)
     return *arg0 == 0;
 }
 
-void *func_002121E0(UnkObj2121E0 *arg0)
+void *GetOffsetPtr2121E0(UnkObj2121E0 *arg0)
 {
     s32 off = arg0->mOffset;
     if (off != 0)
@@ -495,7 +495,7 @@ void *func_002121E0(UnkObj2121E0 *arg0)
     return 0;
 }
 
-int func_00212200(int arg0)
+int AlignDown16212200(int arg0)
 {
     return arg0 & 0xFFFFFFF0;
 }
@@ -547,7 +547,7 @@ void Clear16Bytes212428(void *p)
 
 void ByteSwap32_209FD8(int *); // 0x00209FD8
 
-void func_00212448(int *arg0)
+void ByteSwapWords212448(int *arg0)
 {
     ByteSwap32_209FD8(arg0);
     ByteSwap32_209FD8(arg0 + 1);
@@ -660,7 +660,7 @@ struct UnkObj1D16B8;
 int func_001D16B8(UnkObj1D16B8 *, int, int);
 void func_00210B58(void *, void *);
 
-int func_00211470(int arg0, UnkArg211470 *arg1, UnkArg211470 *arg2)
+int IVP_Collision_Delegator_Root_Mindist_Slot6_00211470(int arg0, UnkArg211470 *arg1, UnkArg211470 *arg2)
 {
     UnkVt211470 **o1 = arg1->mObj84;
     UnkSub211470 *s1 = (UnkSub211470 *)(*o1)->mFn0C((char *)o1 + (*o1)->mOff08);
@@ -1714,12 +1714,12 @@ struct UnkVec211BB0;
 void func_00211BB0(void *, UnkVec211BB0 *); // 0x00211BB0
 
 // Walks a tree of nodes: the first child follows its parent, mField00 is the offset of the second one.
-void func_00212498(int *arg0, UnkVec211BB0 *arg1)
+void CollectTreeLeaves212498(int *arg0, UnkVec211BB0 *arg1)
 {
     if (arg0[0] != 0)
     {
-        func_00212498(arg0 + 7, arg1);
-        func_00212498((int *)((char *)arg0 + arg0[0]), arg1);
+        CollectTreeLeaves212498(arg0 + 7, arg1);
+        CollectTreeLeaves212498((int *)((char *)arg0 + arg0[0]), arg1);
     }
     void *ledge = (arg0[1] != 0) ? (char *)arg0 + arg0[1] : 0;
     if (ledge != 0)
@@ -1749,8 +1749,8 @@ int Exponent210D18(f32 arg0)
 
 struct Vec4_208C38;
 struct PhysVec3;
-void func_00208CC8(Vec4_208C38 *, const PhysVec3 *, const PhysVec3 *, const PhysVec3 *); // 0x00208CC8
-void func_00208D58(f32 *);                                                               // 0x00208D58
+void PlaneFromPoints208CC8(Vec4_208C38 *, const PhysVec3 *, const PhysVec3 *, const PhysVec3 *); // 0x00208CC8
+void NormalizePlane208D58(f32 *);                                                               // 0x00208D58
 
 // The plane of the triangle an edge belongs to.
 void TrianglePlane214158(const u16 *arg0, int *arg1, f32 *arg2)
@@ -1758,7 +1758,7 @@ void TrianglePlane214158(const u16 *arg0, int *arg1, f32 *arg2)
     const u16 *next = (const u16 *)((char *)arg0 + *(int *)(((int)arg0 & 0xC) + &data_0027C0D8));
     const u16 *prev = (const u16 *)((char *)arg0 + *(int *)(((int)arg0 & 0xC) + &data_0027C0E8));
     char *points = (char *)arg1 + *arg1;
-    func_00208CC8((Vec4_208C38 *)arg2, (PhysVec3 *)(points + *arg0 * 0x10), (PhysVec3 *)(points + *prev * 0x10),
+    PlaneFromPoints208CC8((Vec4_208C38 *)arg2, (PhysVec3 *)(points + *arg0 * 0x10), (PhysVec3 *)(points + *prev * 0x10),
                   (PhysVec3 *)(points + *next * 0x10));
-    func_00208D58(arg2);
+    NormalizePlane208D58(arg2);
 }

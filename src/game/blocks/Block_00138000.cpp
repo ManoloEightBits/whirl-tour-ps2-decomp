@@ -68,8 +68,8 @@ struct UnkObj139720
 struct UnkNode;
 struct UnkObj168338;
 
-void func_00194F90(UnkNode *); // 0x00194F90
-void func_00193100(UnkNode *); // 0x00193100
+void ResetNode194F90(UnkNode *); // 0x00194F90
+void DrawParticleNode193100(UnkNode *); // 0x00193100
 void func_00168338(UnkObj168338 *); // 0x00168338
 
 struct UnkSub13B270
@@ -138,7 +138,7 @@ struct UnkObj13AF38
     u32 mArr44[1];              // 0x44
 };
 
-void func_0013B480(UnkObj13AF38 *); // 0x0013B480
+void InitActionParams13B480(UnkObj13AF38 *); // 0x0013B480
 int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
 extern UnkKeyword data_0025E3B8[]; // 0x0025E3B8
 
@@ -168,7 +168,7 @@ struct UnkElem139640
 // Functions of 0x00138000..0x0013BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_0013B300(UnkObj13B270 *); // 0x0013B300
+void DrawNodes13B300(UnkObj13B270 *); // 0x0013B300
 
 void Nop138918()
 {
@@ -257,7 +257,7 @@ void func_001397E0(UnkObj1397E0A *arg0, UnkObj1397E0B *arg1)
 
 void ActionPhysicsClear119140(UnkObj1397E0B *); // 0x00119140
 
-void func_001397F8(u8 *arg0, UnkObj1397E0B *arg1)
+void FinishAndClearPhysics1397F8(u8 *arg0, UnkObj1397E0B *arg1)
 {
     ActionPhysicsClear119140(arg1);
     arg1->mField4A |= 0x20;
@@ -279,7 +279,7 @@ void func_00139858(UnkObj139858 *arg0)
     }
 }
 
-int func_001398E0(UnkObj1398E0 *arg0)
+int GetCurrentItemField181398E0(UnkObj1398E0 *arg0)
 {
     s8 idx = arg0->mIdx01;
     if (idx != -1)
@@ -313,7 +313,7 @@ void ParseAftermatch13AF38(UnkParser *parser, UnkObj13AF38 *arg1, char *arg2)
     parser->ReadString1C2C78("name", arg2);
     parser->ReadString1C2C78("animcamera", sp0);
     parser->ReadString1C2C78("lightningemitter", sp40);
-    func_0013B480(arg1);
+    InitActionParams13B480(arg1);
     arg1->mAnimCameraCRC00 = HashStringCRC32(sp0);
     arg1->mLightningEmitterCRC40 = HashStringCRC32(sp40);
 
@@ -393,14 +393,14 @@ void func_0013B270(void *arg0, int arg1)
     {
         UnkNode *node = obj->mNodes48[idx];
         if (node != 0)
-            func_00194F90(node);
+            ResetNode194F90(node);
     }
     obj->mField18 = obj->mField18 - 0.2f;
 }
 
 void Action13B300(UnkObj13B270 *arg0)
 {
-    func_0013B300(arg0);
+    DrawNodes13B300(arg0);
 }
 
 void func_0013B400(AI_Vehicle *arg0, UnkObj13B400 *arg1)
@@ -434,7 +434,7 @@ void MemFree1BD978(void *);
 void Release198F38(void *);
 extern "C" void __builtin_delete(void *);
 
-void func_00139730(UnkObj139730 *arg0, int arg1)
+void DestroyItems139730(UnkObj139730 *arg0, int arg1)
 {
     for (int i = 0; i < arg0->mCount02; i++)
     {
@@ -453,7 +453,7 @@ void func_00139730(UnkObj139730 *arg0, int arg1)
     }
 }
 
-void func_0013B480(UnkObj13AF38 *arg0)
+void InitActionParams13B480(UnkObj13AF38 *arg0)
 {
     Vec3f *v30 = &arg0->mFadeColor30;
     Vec3f *v18 = &arg0->mFountainOffset18;
@@ -481,11 +481,11 @@ void func_0013B480(UnkObj13AF38 *arg0)
     }
 }
 
-void func_0013B300(UnkObj13B270 *arg0)
+void DrawNodes13B300(UnkObj13B270 *arg0)
 {
     for (u8 i = 0; i < arg0->mSub3C->mCount3C && arg0->mNodes48[i] != 0; i++)
     {
-        func_00193100(arg0->mNodes48[i]);
+        DrawParticleNode193100(arg0->mNodes48[i]);
     }
     func_00168338(arg0->mField4C);
 }
@@ -953,9 +953,9 @@ void func_00138648(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32
 #endif
 
 extern "C" int func_00126430__Fiii(int, int, int);
-extern "C" int func_00194DE0__Fi(int);
+extern "C" int CreateParticleNode194DE0__Fi(int);
 extern "C" int func_00168170__FPvi(void *, int);
-// The radius comes before the position here: func_001399F8 only matches with this argument order.
+// The radius comes before the position here: SetupTransformation1399F8 only matches with this argument order.
 extern "C" int __11SoundEffectiPC5Vec3fifff(void *, int, f32, const Vec3f *, int, f32, f32);
 
 struct UnkTrack1399F8
@@ -992,7 +992,7 @@ struct UnkDef1399F8
 };
 
 // Sets up the transformation: model, animation tracks, particle nodes, lightning and four sounds.
-void *func_001399F8(char *arg0, char *arg1, int arg2, int arg3)
+void *SetupTransformation1399F8(char *arg0, char *arg1, int arg2, int arg3)
 {
     *(int *)(arg0 + 0x1C) = arg2;
     *(char **)(arg0 + 0x44) = arg1;
@@ -1094,8 +1094,8 @@ void *func_001399F8(char *arg0, char *arg1, int arg2, int arg3)
             memset(*(void **)(arg0 + 0x48), 0, bytes);
             for (u8 i = 0; i < (*(UnkDef1399F8 **)(arg0 + 0x3C))->mCount3C && (*(UnkDef1399F8 **)(arg0 + 0x3C))->mCRCs44[i] != 0; i++)
             {
-                (*(int **)(arg0 + 0x48))[i] = func_00194DE0__Fi((*(UnkDef1399F8 **)(arg0 + 0x3C))->mCRCs44[i]);
-                func_00194F90((UnkNode *)(*(int **)(arg0 + 0x48))[i]);
+                (*(int **)(arg0 + 0x48))[i] = CreateParticleNode194DE0__Fi((*(UnkDef1399F8 **)(arg0 + 0x3C))->mCRCs44[i]);
+                ResetNode194F90((UnkNode *)(*(int **)(arg0 + 0x48))[i]);
             }
             *(int *)(arg0 + 0x4C) = func_00168170__FPvi(__builtin_new(0x60), *(int *)(*(char **)(arg0 + 0x3C) + 0x40));
             *(int *)(arg0 + 0x50) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), *(int *)(*(char **)(arg0 + 0x3C) + 4), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
@@ -1113,8 +1113,8 @@ void *func_001399F8(char *arg0, char *arg1, int arg2, int arg3)
 
 extern "C" void func_0010B048__FPc(char *);
 extern "C" void ActionPhysicsClear119120__Fi(int);
-extern "C" void func_00119160__FP12UnkObj119120(int);
-extern "C" void func_00119198__FP12UnkObj119120(int);
+extern "C" void CopyVec20ToSubPos10119160__FP12UnkObj119120(int);
+extern "C" void CopyVec24ToSubPos04119198__FP12UnkObj119120(int);
 extern "C" void ActionPhysicsClear119140__FP13UnkObj1397E0B(int);
 extern "C" void EnableScooterField170__6Player(int);
 extern "C" void DisableScooterField170__6Player(int);
@@ -1138,7 +1138,7 @@ extern "C" void func_00167878(int, f32);
 extern "C" char *func_00142320__Fv();
 extern "C" void func_00191F80__FPvP7Mat4x4fT1(int, void *, void *);
 extern "C" void func_00141FD8__FPviiP5Vec3fT3ii(char *, int, int, void *, void *, int, int);
-extern "C" void func_001BC438__FPvff(int *, f32, f32);
+extern "C" void SetFieldsACB01BC438__FPvff(int *, f32, f32);
 void func_0013A9E8(char *); // 0x0013A9E8
 void func_0013AAC8(char *, u8); // 0x0013AAC8
 extern char *gFEPad2659B0;
@@ -1162,7 +1162,7 @@ static inline void StartFade13A118(char *obj, f32 to)
 }
 
 // Runs it each frame: +0x01 is the step, `events` the bits the event track fired.
-void func_0013A118(char *arg0, char *arg1, f32 fparg0)
+void RunTransformation13A118(char *arg0, char *arg1, f32 fparg0)
 {
     Vec3f scale;
     Vec3f rot;
@@ -1184,8 +1184,8 @@ void func_0013A118(char *arg0, char *arg1, f32 fparg0)
         break;
     case 1:
         *(f32 *)(arg0 + 0x14) = 1.0f;
-        func_00119160__FP12UnkObj119120(*(int *)(arg0 + 0x40));
-        func_00119198__FP12UnkObj119120(*(int *)(arg0 + 0x40));
+        CopyVec20ToSubPos10119160__FP12UnkObj119120(*(int *)(arg0 + 0x40));
+        CopyVec24ToSubPos04119198__FP12UnkObj119120(*(int *)(arg0 + 0x40));
         *(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) &= ~1;
         *(u8 *)(arg0 + 1) += 1;
         break;
@@ -1376,7 +1376,7 @@ void func_0013A118(char *arg0, char *arg1, f32 fparg0)
         for (u8 i = 0; i < *(int *)((char *)gGameCtx262250 + 0x1C) && i < 4; i++)
         {
             if (*gFEPads2659A0[i] == 1)
-                func_001BC438__FPvff(gFEPads2659A0[i], 0.1f, *(f32 *)(arg0 + 0x18) <? 1.0f);
+                SetFieldsACB01BC438__FPvff(gFEPads2659A0[i], 0.1f, *(f32 *)(arg0 + 0x18) <? 1.0f);
         }
     }
 }

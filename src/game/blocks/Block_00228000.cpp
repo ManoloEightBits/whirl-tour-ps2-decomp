@@ -183,7 +183,7 @@ void func_00228BC8(UnkObj2289A8 *arg0, UnkVecPair2289A8 *arg1, UnkVecPair2289A8 
     VecNormalize208288(arg0);
 }
 
-void func_00208B58(const void *, const void *, void *);
+void ProjectOnPlane208B58(const void *, const void *, void *);
 void func_00209E08(f32 *, const void *);
 
 f32 *func_00228A28(f32 *arg0, const f32 *arg1)
@@ -192,7 +192,7 @@ f32 *func_00228A28(f32 *arg0, const f32 *arg1)
     arg0[3] = arg1[3];
     VuVec zero;
     VuSetZero(&zero);
-    func_00208B58(arg0, &zero, arg0 + 4);
+    ProjectOnPlane208B58(arg0, &zero, arg0 + 4);
     func_00209E08(arg0 + 8, arg0);
     VecCross208410(arg0 + 12, arg0 + 8, arg0);
     return arg0;

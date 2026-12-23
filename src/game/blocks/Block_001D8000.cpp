@@ -363,7 +363,7 @@ void UnkVec2_1D8D30::Set1D8D30(f32 x, f32 y)
     mY08 = y;
 }
 
-f32 func_001D95A8(UnkObj1D95A8 *arg0, const f32 *arg1)
+f32 DotVecA01D95A8(UnkObj1D95A8 *arg0, const f32 *arg1)
 {
     f32 *v = arg0->mVecA0;
     return v[0] * arg1[0] + v[1] * arg1[1] + v[2] * arg1[2];
@@ -688,7 +688,7 @@ void func_001DA360(int arg0)
     }
 }
 
-void func_001DA0C0(void *, PhysVec3 *arg1)
+void CallLength1DA0C0(void *, PhysVec3 *arg1)
 {
     arg1->Length208178();
 }
@@ -777,7 +777,7 @@ void func_0020A0E8(void *); // 0x0020A0E8
 
 f32 func_0020B3D8(); // 0x0020B3D8
 
-void func_001D82D0(long *arg0, int arg1) {
+void SetLow2Bits1D82D0(long *arg0, int arg1) {
     *arg0 = (*arg0 & ~3) | (arg1 & 3);
 }
 
@@ -1036,7 +1036,7 @@ void AddScaled1D8F00(char *arg0, const void *v, f32 f)
     VuAddScaled(arg0 + 0x90, arg0 + 0x90, v, f * *(f32 *)(arg0 + 0x4C));
 }
 
-void func_001D8E28(int arg0)
+void ClearVecs80And901D8E28(int arg0)
 {
     VuSetZero((char *)arg0 + 0x80);
     VuSetZero((char *)arg0 + 0x90);
@@ -1299,7 +1299,7 @@ void func_001D8690(char *arg0, const f32 *arg1, f32 *arg2)
     arg2[2] = z;
 }
 
-void func_001D9708(int arg0)
+void AddVecs80And901D9708(int arg0)
 {
     f32 *a = (f32 *)(arg0 + 0xA0);
     f32 *da = (f32 *)(arg0 + 0x80);
@@ -1390,11 +1390,11 @@ void func_001D9248(char *arg0, const f32 *arg1, const void *arg2)
 #endif
 
 extern "C" void func_0020B4D0__Fv(void *, void *);
-extern "C" void func_00209708__FPvN20(void *, void *, void *);
+extern "C" void MatMul209708__FPvN20(void *, void *, void *);
 
 void func_001D9BB8(char *arg0, void *arg1)
 {
-    func_00209708__FPvN20(arg0 + 0x100, arg1, arg0 + 0x100);
+    MatMul209708__FPvN20(arg0 + 0x100, arg1, arg0 + 0x100);
     VuCopy(arg0 + 0xC0, arg0 + 0x130);
     func_0020B4D0__Fv(arg0 + 0xE0, arg0 + 0x100);
     do {
@@ -1503,8 +1503,8 @@ extern "C" void *func_0020A408__Fi(void *);
 extern "C" void func_0020A1C8(void *, int, int);
 extern "C" double func_002472E8__Fd(double);
 extern "C" f32 expf__Fv(f32);
-extern "C" void func_001D0808__Fv();
-extern "C" void func_001CED08__Fv();
+extern "C" void FillFuncTable4x41D0808__Fv();
+extern "C" void FillFuncTable4x41CED08__Fv();
 extern "C" char *CopyString20CD70__FPCc(const char *);
 extern "C" void *func_001FEAB8__FPv(void *);
 extern "C" void func_001FEA68__FPPvi(void *, const char *);
@@ -1715,8 +1715,8 @@ Env1DA410::Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, i
     double rate = func_002472E8__Fd(0.9f);
     f32 step = mStepAC;
     mField12C = expf__Fv((f32)rate * step);
-    func_001D0808__Fv();
-    func_001CED08__Fv();
+    FillFuncTable4x41D0808__Fv();
+    FillFuncTable4x41CED08__Fv();
     Ball1DA410 ball;
     char *name = CopyString20CD70__FPCc(arg3);
     mFieldF8 = arg4;

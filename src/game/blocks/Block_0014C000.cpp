@@ -55,7 +55,7 @@ int Return10_14C920()
     return 0xA;
 }
 
-int func_0014C9C0()
+int CreateEntryTable14C9C0()
 {
     int result;
 
@@ -212,12 +212,12 @@ int func_0014C900(int *arg0)
     return *arg0;
 }
 
-int func_0014C910(int *arg0, int *arg1)
+int CompareIntsDescending14C910(int *arg0, int *arg1)
 {
     return *arg1 - *arg0;
 }
 
-void func_00126620(int, int, int, int); // 0x00126620
+void AddNameTableEntry126620(int, int, int, int); // 0x00126620
 void SceneNodeListRequestDestroy197AB8(int);           // 0x00197AB8
 
 void Action197AB8At14C3C0(int arg0, int arg1)
@@ -227,7 +227,7 @@ void Action197AB8At14C3C0(int arg0, int arg1)
 
 void Action126620(int arg0, int arg1, int arg2)
 {
-    func_00126620(arg1, arg0, arg2, 0);
+    AddNameTableEntry126620(arg1, arg0, arg2, 0);
 }
 
 struct EnvObj;
@@ -287,7 +287,7 @@ void *MemAllocAligned1BD558(int, int);                  // 0x001BD558
 void InitDynamicEnvNode14EBE0(UnkObj14EB68 *, int, void *); // 0x0014EBE0
 int ArrayGrow1BB1B0(void *, int);                // 0x001BB1B0
 
-UnkObj14EB68 *func_0014EB68(int arg0)
+UnkObj14EB68 *CreateDynamicEnvNode14EB68(int arg0)
 {
     UnkObj14EB68 *obj = (UnkObj14EB68 *)MemAllocAligned1BD558(0xB0, 4);
     if (obj != 0)
@@ -328,7 +328,7 @@ void ArrayDestroy1BB168(int);     // 0x001BB168
 void CleanupDialog1309E0(void *); // 0x001309E0
 void FreeMem14CAC8(void *);       // 0x0014CAC8
 
-void func_0014C128(UnkObj14C128 *arg0)
+void DestroyScene14C128(UnkObj14C128 *arg0)
 {
     func_001982D0(arg0->mField98->mField1C, 0);
     Release198F38(arg0->mFieldA0);
@@ -423,7 +423,7 @@ struct UnkObj14E830
     void *mPhysics18; // 0x18
 };
 
-void func_0014E830(UnkObj14E830 *arg0)
+void DestroyPhysicsObj14E830(UnkObj14E830 *arg0)
 {
     PhysicsRelease1F3A70(arg0->mPhysics18);
     MemFree1BD978(arg0);
@@ -452,16 +452,16 @@ void PushEntry14EAF8(UnkObj14EAF8 *arg0, int arg1)
     ArrayPushBack1BB250(arg0->mFieldE4, &sp0);
 }
 
-int func_0014C910(int *, int *); // 0x0014C910
+int CompareIntsDescending14C910(int *, int *); // 0x0014C910
 extern "C" void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 
 void ActionQsort14C940(void *arg0)
 {
-    qsort((char *)arg0 + 0x14, 0xB, 0xC, (int (*)(const void *, const void *))func_0014C910);
+    qsort((char *)arg0 + 0x14, 0xB, 0xC, (int (*)(const void *, const void *))CompareIntsDescending14C910);
 }
 
 struct UnkNode;
-void func_00194F90(UnkNode *); // 0x00194F90
+void ResetNode194F90(UnkNode *); // 0x00194F90
 
 struct UnkSub14F730
 {
@@ -477,7 +477,7 @@ struct UnkObj14F730
     f32 mField70;          // 0x70
 };
 
-void func_0014F730(UnkObj14F730 *arg0, UnkNode *arg1, int arg2)
+void HandleNodeMessage14F730(UnkObj14F730 *arg0, UnkNode *arg1, int arg2)
 {
     switch (arg2)
     {
@@ -485,7 +485,7 @@ void func_0014F730(UnkObj14F730 *arg0, UnkNode *arg1, int arg2)
         arg0->mField70 = arg0->mSub10->mField4C;
         return;
     case 5:
-        ((void (*)())func_00194F90)();
+        ((void (*)())ResetNode194F90)();
         break;
     }
 }
@@ -551,7 +551,7 @@ void func_0014EE98(UnkObj14EE98 *arg0)
 void func_00170508(void *, f32, f32, f32, f32);  // 0x00170508
 void ArrayPushBack1BB250(int, int *);                  // 0x001BB250
 int ArrayGetElement1BB098(void *, int);          // 0x001BB098
-void func_00126620(int, int, int, int);          // 0x00126620
+void AddNameTableEntry126620(int, int, int, int);          // 0x00126620
 int Action182F88(int);                          // 0x001264F0
 extern "C" void *__builtin_new(unsigned int);
 int func_00168170(void *, int);                  // 0x00168170
@@ -585,7 +585,7 @@ void func_0014EDD8(UnkObj14EDD8 *arg0, int arg1, UnkArg14EDD8 *arg2, int arg3)
     else
         func_00170508(sp0, 0.25f, 1.0f, 0.5019608f, 0.0f);
     ArrayPushBack1BB250((int)arg0->mArrA4, (int *)sp0);
-    func_00126620(arg3, ArrayGetElement1BB098(arg0->mArrA4, arg0->mArrA4->GetCount() - 1), (int)&data_0014ED98, 0);
+    AddNameTableEntry126620(arg3, ArrayGetElement1BB098(arg0->mArrA4, arg0->mArrA4->GetCount() - 1), (int)&data_0014ED98, 0);
 }
 
 void func_0014F858(UnkObj14EDD8 *arg0, int arg1, int arg2, int arg3)
@@ -601,7 +601,7 @@ void func_0014F858(UnkObj14EDD8 *arg0, int arg1, int arg2, int arg3)
             Mat4x4FromQuat1B3BE8(&sp0, arg1, arg2);
             Mat4x4Copy1B3900((Mat4x4f *)(sp40 + 0x10), &sp0);
             ArrayPushBack1BB250((int)arg0->mArrB4, &sp40);
-            func_00126620(arg3, sp40, (int)&data_0014F820, 0);
+            AddNameTableEntry126620(arg3, sp40, (int)&data_0014F820, 0);
         }
     }
 }
@@ -620,7 +620,7 @@ void UnkCallback14F128::CallIfSet14F128(int unused, int a, int b)
         mCallback14(this, a, b);
 }
 
-void func_001B0F60(int, int); // 0x001B0F60
+void Init1B0F60(int, int); // 0x001B0F60
 void ArrayPushBack1BB250(int, int *); // 0x001BB250
 
 struct UnkObj14E708
@@ -632,14 +632,14 @@ struct UnkObj14E708
 int func_0014E708(int arg0, int, int, UnkObj14E708 *arg3)
 {
     int buf[4];
-    func_001B0F60((int) buf, arg0);
+    Init1B0F60((int) buf, arg0);
     ArrayPushBack1BB250(arg3->mFieldD4, buf);
     return 1;
 }
 
 #include "game/SoundEffect.h"
 
-void func_0014F918(SoundEffect *arg0, int arg1, int arg2)
+void HandleSoundMessage14F918(SoundEffect *arg0, int arg1, int arg2)
 {
     switch (arg2)
     {
@@ -693,7 +693,7 @@ struct UnkObj14BBB0
     UnkDtor14BBB0 *mField20;
 };
 
-void func_0014BBB0(UnkObj14BBB0 *arg0)
+void DestroyMarAct14BBB0(UnkObj14BBB0 *arg0)
 {
     if (arg0->mField20 != 0)
         delete arg0->mField20;
@@ -720,15 +720,15 @@ void func_0014EFB8(UnkObj14EFB8 *arg0, UnkObjDef *arg1)
 }
 #endif
 
-int func_001F4768(int, float *);
+int AddToCoreVec901F4768(int, float *);
 
-void func_0014F180(int arg0)
+void AddX10ToCoreVec9014F180(int arg0)
 {
     float v[3];
     v[1] = 0;
     v[0] = 10.0f;
     v[2] = 0;
-    func_001F4768(arg0, v);
+    AddToCoreVec901F4768(arg0, v);
 }
 
 void ArrayPushBack1BB250(int, int *); // 0x001BB250
@@ -949,7 +949,7 @@ void func_0014C3E0(int unused, UnkObj14C3E0 *arg1)
     }
 }
 
-int func_00194DE0(int);
+int CreateParticleNode194DE0(int);
 
 void func_0014F778(char *arg0, int arg1, int arg2, int arg3)
 {
@@ -958,13 +958,13 @@ void func_0014F778(char *arg0, int arg1, int arg2, int arg3)
     int v = Action182F88(arg3);
     if (v != 0)
     {
-        sp40 = func_00194DE0(v);
+        sp40 = CreateParticleNode194DE0(v);
         if (sp40 != 0)
         {
             Mat4x4FromQuat1B3BE8(&sp0, arg1, arg2);
             Mat4x4Copy1B3900((Mat4x4f *)(sp40 + 0x30), &sp0);
             ArrayPushBack1BB250(*(int *)(arg0 + 0xB0), &sp40);
-            func_00126620(arg3, sp40, (int)func_0014F730, 0);
+            AddNameTableEntry126620(arg3, sp40, (int)HandleNodeMessage14F730, 0);
         }
     }
 }
@@ -972,7 +972,7 @@ void func_0014F778(char *arg0, int arg1, int arg2, int arg3)
 void func_00126198(int, int, int);
 void InitStaticEnvNode14E9D0(void *, int, void *);
 
-void *func_0014CDC0(int arg0)
+void *CreateStaticEnvNode14CDC0(int arg0)
 {
     char *p = (char *)MemAllocAligned1BD558(0xF0, 4);
     if (p != 0)
@@ -1012,7 +1012,7 @@ void func_0014F960(char *arg0, int, const Vec3f *arg2, int arg3)
                 sp0->mFlags2C |= 2;
             sp0->Start1419A0(0);
             ArrayPushBack1BB250(*(int *)(arg0 + 0xB8), (int *)&sp0);
-            func_00126620(arg3, (int)sp0, (int)func_0014F918, 0);
+            AddNameTableEntry126620(arg3, (int)sp0, (int)HandleSoundMessage14F918, 0);
         }
     }
 }
@@ -1044,7 +1044,7 @@ int func_0016F768(void *, int, int, int, int);
 void func_0016F8D0__FPv(int, int);
 void func_001F1E40(int, int);
 void func_001F3470__FP22IVP_Real_Object_Fields(int);
-void func_00126620__Fiiii(int, UnkObj14F298 *, int *, int);
+void AddNameTableEntry126620__Fiiii(int, UnkObj14F298 *, int *, int);
 }
 int func_00184E28(int, int, int *);
 void func_001F48A0(int);
@@ -1070,7 +1070,7 @@ UnkObj14F298 *func_0014F298(UnkMgr14F298 *arg0, int *arg1, int arg2)
         obj->mField6C = phys;
         if (phys != 0)
         {
-            func_00126620__Fiiii(*arg1, obj, CallIfSet14F128__17UnkCallback14F128iii, 0);
+            AddNameTableEntry126620__Fiiii(*arg1, obj, CallIfSet14F128__17UnkCallback14F128iii, 0);
             obj->mField14 = Method152498__12UnkObj152498;
         }
     }
@@ -1141,7 +1141,7 @@ UnkObj14F298 *func_0014DCF0(UnkMgr14F298 *arg0, int *arg1, int arg2)
         do { obj->mField6C = phys; } while (0);
         if (phys != 0)
         {
-            func_00126620__Fiiii(*arg1, obj, CallIfSet14F128__17UnkCallback14F128iii, 0);
+            AddNameTableEntry126620__Fiiii(*arg1, obj, CallIfSet14F128__17UnkCallback14F128iii, 0);
             obj->mField14 = Method152498__12UnkObj152498;
         }
     }
@@ -1169,7 +1169,7 @@ int func_0014C720(char *arg0, char *arg1)
             *(int *)(arg0 + 0x8C) = *(int *)(arg0 + 4);
             *(UnkName5 *)(arg0 + 0x90) = *(UnkName5 *)(arg0 + 0xC);
             *(s8 *)(arg0 + 0x95) = 0;
-            qsort(arg0 + 0x14, 0xB, 0xC, (int (*)(const void *, const void *))func_0014C910);
+            qsort(arg0 + 0x14, 0xB, 0xC, (int (*)(const void *, const void *))CompareIntsDescending14C910);
             *(s8 *)(arg0 + 0xC) = 'A';
             *(int *)(arg0 + 4) = 0;
             *(int *)(arg0 + 8) = 0;
@@ -1266,7 +1266,7 @@ void *func_0014F618(int *arg0, UnkObjDef *arg1, int arg2)
         *(int *)(temp_v0 + 0x1C) = var_s2;
         if (var_s2 != 0)
         {
-            func_00126620(*arg0, (int)temp_v0, (int)CallIfSet14F128__17UnkCallback14F128iii, 0);
+            AddNameTableEntry126620(*arg0, (int)temp_v0, (int)CallIfSet14F128__17UnkCallback14F128iii, 0);
             *(int *)(temp_v0 + 0x14) = (int)Method14F5D8__12UnkObj14F5D8;
         }
     }
@@ -1384,7 +1384,7 @@ void func_001B28B0(void *, void *, void *);
 extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
 extern "C" char Method14C1B8__12UnkObj14C1B8[];
 
-void *func_0014C230(int arg0)
+void *CreateScene14C230(int arg0)
 {
     char *v0 = (char *)MemAllocAligned1BD558(0xA0, 4);
     if (v0 != 0)
@@ -1399,13 +1399,13 @@ void *func_0014C230(int arg0)
     return v0;
 }
 
-void func_0014C970(void *arg0, int arg1, void *arg2)
+void AddEntryAndSort14C970(void *arg0, int arg1, void *arg2)
 {
     struct Unk5 { char c[5]; };
     *(int *)((char *)arg0 + 0x8C) = arg1;
     *(Unk5 *)((char *)arg0 + 0x90) = *(Unk5 *)arg2;
     *((char *)arg0 + 0x95) = 0;
-    qsort((char *)arg0 + 0x14, 0xB, 0xC, (int (*)(const void *, const void *))func_0014C910);
+    qsort((char *)arg0 + 0x14, 0xB, 0xC, (int (*)(const void *, const void *))CompareIntsDescending14C910);
 }
 
 int func_001B5980(void *, void *); // 0x001B5980
@@ -1532,7 +1532,7 @@ int func_0014F010(int arg0, int *arg1)
     return res;
 }
 
-void func_0014CA00(void *arg0, void *arg1)
+void CopyEntryTable14CA00(void *arg0, void *arg1)
 {
     struct Unk98 { char data[0x98]; };
     *(Unk98 *)arg0 = *(Unk98 *)arg1;

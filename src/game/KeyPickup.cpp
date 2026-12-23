@@ -14,7 +14,7 @@ void PhysicsClear1F34B0(void *, int);                    // 0x001F34B0
 void PhysicsRelease1F3A70(void *);                       // 0x001F3A70
 void CleanupNode194EC0(void *);                          // 0x00194EC0
 void EnvObjCleanup14FB70(EnvObj *);                      // 0x0014FB70
-void func_00193100(UnkNode *);                           // 0x00193100
+void DrawParticleNode193100(UnkNode *);                           // 0x00193100
 Mat4x4f *func_0012ECC0();                                // 0x0012ECC0
 void GetObjectTransformNow1F3F30(void *obj, void *a, void *b);                   // 0x001F3F30
 void Mat4x4RotX1B40A0(Mat4x4f *m, f32 angle);                         // 0x001B40A0: rotation matrix
@@ -365,14 +365,14 @@ Pickup::Pickup(const Vec3f *pos, UnkObjDef *objDef, PickupDef *def)
             mArray3C = new UnkNode *[def->mNumCreation5C];
             for (int j = 0; j < def->mNumCreation5C; j++)
                 mArray3C[j] = 0;
-            func_0011CC90(0);
+            EnableCreationNodes11CC90(0);
         }
         if (mCount38 > 0)
         {
             mArray40 = new UnkNode *[def->mNumDestruction60];
             for (int k = 0; k < def->mNumDestruction60; k++)
                 mArray40[k] = 0;
-            func_0011CD80(0);
+            EnableDestructionNodes11CD80(0);
         }
     }
     AddPickup12EE48(this);
@@ -381,14 +381,14 @@ Pickup::Pickup(const Vec3f *pos, UnkObjDef *objDef, PickupDef *def)
 
 // Defined after the constructor: GCC 2.95 cannot inline them there (it calls the out-of-line
 // copies, as the game does) but inlines them in Collect11B7B8 and KeyPickup's constructor.
-inline void Pickup::func_0011CC90(int enable)
+inline void Pickup::EnableCreationNodes11CC90(int enable)
 {
     for (int i = 0; i < mCount34; i++)
     {
         if (enable)
         {
             if (mArray3C[i] == 0)
-                mArray3C[i] = func_00194DE0(mDef70->mCreation64[i]);
+                mArray3C[i] = CreateParticleNode194DE0(mDef70->mCreation64[i]);
             if (mArray3C[i] != 0)
             {
                 func_00194F40(mArray3C[i]);
@@ -397,19 +397,19 @@ inline void Pickup::func_0011CC90(int enable)
         }
         else if (mArray3C[i] != 0)
         {
-            func_00194F90(mArray3C[i]);
+            ResetNode194F90(mArray3C[i]);
         }
     }
 }
 
-inline void Pickup::func_0011CD80(int enable)
+inline void Pickup::EnableDestructionNodes11CD80(int enable)
 {
     for (int i = 0; i < mCount38; i++)
     {
         if (enable)
         {
             if (mArray40[i] == 0)
-                mArray40[i] = func_00194DE0(mDef70->mDestruction78[i]);
+                mArray40[i] = CreateParticleNode194DE0(mDef70->mDestruction78[i]);
             if (mArray40[i] != 0)
             {
                 func_00194F40(mArray40[i]);
@@ -418,12 +418,12 @@ inline void Pickup::func_0011CD80(int enable)
         }
         else if (mArray40[i] != 0)
         {
-            func_00194F90(mArray40[i]);
+            ResetNode194F90(mArray40[i]);
         }
     }
 }
 
-// After func_0011CC90 and func_0011CD80, which it inlines.
+// After EnableCreationNodes11CC90 and EnableDestructionNodes11CD80, which it inlines.
 void Pickup::Update(f32 dt)
 {
     int i = 0;
@@ -473,7 +473,7 @@ void Pickup::Update(f32 dt)
         if (mField64 > 1.0f)
         {
             mState60 = 1;
-            func_0011CC90(0);
+            EnableCreationNodes11CC90(0);
         }
     }
     else if (mState60 == 2)
@@ -487,7 +487,7 @@ void Pickup::Update(f32 dt)
             }
             else
                 mState60 = 4;
-            func_0011CD80(0);
+            EnableDestructionNodes11CD80(0);
         }
     }
     else if (mState60 == 3)
@@ -497,12 +497,12 @@ void Pickup::Update(f32 dt)
             mState60 = 0;
             mField64 = 0.0f;
             mField78 += mDef70->mRegenDelta98;
-            func_0011CC90(1);
+            EnableCreationNodes11CC90(1);
         }
     }
 }
 
-void PickupDef::func_0011CAD0(const char *name)
+void PickupDef::InitPickupDef11CAD0(const char *name)
 {
     strncpy(mName00, name, 0x3F);
     mNumCreation5C = 0;
@@ -524,7 +524,7 @@ void PickupDef::func_0011CAD0(const char *name)
 }
 
 // Collision callback of pickups (DD_CollisionCallback; its address sits in a data table).
-void func_0011CEB8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void OnPickupCollision11CEB8(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     Pickup *pickup = (Pickup *)self->mActorA8;
     Player *player = (Player *)other->mActorA8;
@@ -551,7 +551,7 @@ void Pickup::Collect11B7B8()
         mCallback68(mCallbackArg6C);
     mState60 = 2;
     mField64 = 0;
-    func_0011CD80(1);
+    EnableDestructionNodes11CD80(1);
     SpawnCollectEffect(this);
 }
 
@@ -559,7 +559,7 @@ KeyPickup::KeyPickup(const Vec3f *pos)
     : Pickup(pos, (UnkObjDef *)FindPickupDef("objkey"), FindPickupDef("keypickup"))
 {
     mState60 = 0;
-    func_0011CC90(1);
+    EnableCreationNodes11CC90(1);
     mVel80 = 7.0f;
     mFloor84 = 1.0f;
     mHeightOffset74 = 1.0f;
@@ -577,10 +577,10 @@ void PickupHelper11B2A0(Pickup *p)
 {
     for (int i = 0; i < p->mCount34; i++)
         if (p->mArray3C[i] != 0)
-            func_00193100(p->mArray3C[i]);
+            DrawParticleNode193100(p->mArray3C[i]);
     for (int j = 0; j < p->mCount38; j++)
         if (p->mArray40[j] != 0)
-            func_00193100(p->mArray40[j]);
+            DrawParticleNode193100(p->mArray40[j]);
     if ((u32)p->mState60 < 2)
     {
         for (int k = 0; k < p->mCount1C; k++)

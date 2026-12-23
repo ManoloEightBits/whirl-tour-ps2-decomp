@@ -44,7 +44,7 @@ void *LunAct::GetBodyPtr50()
 
 f32 LunAct::Action14CB50()
 {
-    return mBody08->func_0014CB50();
+    return mBody08->GetSpeed14CB50();
 }
 
 f32 LunAct::GetField20()
@@ -81,7 +81,7 @@ void *MemAllocAligned1BD558(int, int);                  // 0x001BD558
 void *FindFont1264A8(const char *);                    // 0x001264A8
 int CreateTextObj198E48(void *, const char *, f32, f32, f32); // 0x00198E48
 int FindPickupDef(const char *);                       // 0x00126518
-int func_00194DE0(int);                                // 0x00194DE0
+int CreateParticleNode194DE0(int);                                // 0x00194DE0
 struct IVP_Real_Object_Fields;
 void func_001F3620(IVP_Real_Object_Fields *, int);     // 0x001F3620
 
@@ -111,9 +111,9 @@ LunAct *func_001461E0(int arg0, int arg1, ActBody *arg2, UnkArg1461E0 *arg3, int
         obj->mField18 = 0;
         obj->mField1C = 0;
         *(int *)((char *)obj + 0x0C) = txt;
-        *(int *)((char *)obj + 0x28) = func_00194DE0(FindPickupDef("mark | psys | steam"));
-        *(int *)((char *)obj + 0x2C) = func_00194DE0(FindPickupDef("mark | psys | steam1"));
-        int steam1 = func_00194DE0(FindPickupDef("mark | psys | steam1"));
+        *(int *)((char *)obj + 0x28) = CreateParticleNode194DE0(FindPickupDef("mark | psys | steam"));
+        *(int *)((char *)obj + 0x2C) = CreateParticleNode194DE0(FindPickupDef("mark | psys | steam1"));
+        int steam1 = CreateParticleNode194DE0(FindPickupDef("mark | psys | steam1"));
         obj->field_0x20 = 0.0f;
         *(f32 *)((char *)obj + 0x24) = 1.0f;
         *(int *)((char *)obj + 0x30) = steam1;

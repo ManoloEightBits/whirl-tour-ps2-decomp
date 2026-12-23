@@ -17,7 +17,7 @@ void *MarAct::GetBodyPtr50()
 
 f32 MarAct::Action14CB50()
 {
-    return mBody08->func_0014CB50();
+    return mBody08->GetSpeed14CB50();
 }
 
 void MarAct::SetField18(int v)
@@ -72,7 +72,7 @@ void *ActBody::GetPtr60()
     return mBlock60;
 }
 
-f32 ActBody::func_0014CB50()
+f32 ActBody::GetSpeed14CB50()
 {
     return ((PhysVec3 *)((char *)mObj70->field_0x9C + 0xB0))->Length208178();
 }
@@ -112,7 +112,7 @@ static inline void CopyVec14BA60(Vec3f *to, const Vec3f *from)
     to->z = from->z;
 }
 
-MarAct *func_0014BA60(int arg0, int arg1, ActBody *arg2, UnkArg14BA60 *arg3, int arg4)
+MarAct *CreateMarAct14BA60(int arg0, int arg1, ActBody *arg2, UnkArg14BA60 *arg3, int arg4)
 {
     MarAct *obj = (MarAct *)MemAllocAligned1BD558(0x48, 4);
     if (obj != 0)

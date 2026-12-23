@@ -18,7 +18,7 @@ struct UnkObj170958
     void *mFieldC;       // 0xC
     void *mField10;      // 0x10
 
-    void Method170958(); // 0x00170958
+    void DestroyVertexBuffer170958(); // 0x00170958
 };
 
 // UnkObj170B00 (0x00170B00): no RTTI; its layout is the fields these methods use.
@@ -39,7 +39,7 @@ struct UnkObj171050
     DynArray1BB0D0 *mArray0; // 0x0: stride 0x1C
     DynArray1BB0D0 *mArray4; // 0x4: stride 0x80
 
-    void *Method171050(); // 0x00171050
+    void *CreateArrays171050(); // 0x00171050
 };
 
 void *MemAlloc1BD958(int);     // 0x001BD958
@@ -125,7 +125,7 @@ struct Obj17FD70
     AnimModel *mField1A0;
 };
 
-UnkObj170898 *func_00170898(int arg0, int arg1, int arg2, int arg3)
+UnkObj170898 *CreateVertexBuffer170898(int arg0, int arg1, int arg2, int arg3)
 {
     UnkObj170898 *obj = (UnkObj170898 *)MemAlloc1BD958(0x14);
     if (obj != 0)
@@ -139,7 +139,7 @@ UnkObj170898 *func_00170898(int arg0, int arg1, int arg2, int arg3)
     return obj;
 }
 
-void UnkObj170958::Method170958()
+void UnkObj170958::DestroyVertexBuffer170958()
 {
     void *temp_a0;
     void *temp_a0_2;
@@ -163,7 +163,7 @@ void UnkObj170958::Method170958()
     MemFree1BD978(this);
 }
 
-void func_001709C0(UnkObj1709C0 *arg0)
+void DrawVertexBuffer1709C0(UnkObj1709C0 *arg0)
 {
     glEnableClientState(GL_VERTEX_ARRAY);
     glVertexPointer(3, GL_FLOAT, 0, arg0->mVerts08);
@@ -222,14 +222,14 @@ void UnkObj170B00::Method170B00(f32 fparg0)
     }
 }
 
-void *UnkObj171050::Method171050()
+void *UnkObj171050::CreateArrays171050()
 {
     mArray0 = ArrayCreate1BB0E0(0x1C);
     mArray4 = ArrayCreate1BB0E0(0x80);
     return this;
 }
 
-void func_00171128()
+void CreateGlobalArrays171128()
 {
     void **g = &data_00262CB8;
     UnkObj171050 *o = (UnkObj171050 *)__builtin_new(8);
@@ -358,7 +358,7 @@ void func_00170660(DynArray1BB0D0 *arg0)
 
 void func_00151760(); // 0x00151760
 f32 func_00151758(f32 *); // 0x00151758
-void func_001517C0(f32); // 0x001517C0
+void SetLightsScaled1517C0(f32); // 0x001517C0
 struct UnkPair84_172D10 { int mField00; void *mField04; };
 extern "C" UnkPair84_172D10 *GetDefPair84__9AnimModeli(void *, int);
 void func_0011A608(void *, int); // 0x0011A608
@@ -386,7 +386,7 @@ struct UnkObj172D10
 extern "C" void func_00172D10__Fv(UnkObj172D10 *arg0)
 {
     func_00151760();
-    func_001517C0(func_00151758(arg0->mField14));
+    SetLightsScaled1517C0(func_00151758(arg0->mField14));
     if (arg0->mField1FC != 0)
     {
         UnkPair84_172D10 *p0 = GetDefPair84__9AnimModeli(arg0->mModel1A0, 0);
@@ -528,12 +528,12 @@ void DestroyScooter171DE0(Scooter *arg0)
 }
 
 extern "C" {
-int func_001259C8__Fi(int);
+int GetTrickField281259C8__Fi(int);
 void *GetTrickSeq1258F8__Fi(int);
 int func_001850D0__FPvP11UnkTrickSeq(void *, void *);
 int GetTrickSequenceLastStep125910__Fi(int);
-int func_00125968__Fi(int);
-int *func_00125AE8__Fi(int);
+int GetTrickField20125968__Fi(int);
+int *GetTrickField48125AE8__Fi(int);
 void func_0011A590__FPv(void *);
 }
 struct ScooterState1733A0
@@ -559,7 +559,7 @@ void func_001733A0(void *arg0, int trick)
     Scooter1733A0 *s = (Scooter1733A0 *)arg0;
     if (trick >= 0)
     {
-        switch (func_00125968__Fi(trick))
+        switch (GetTrickField20125968__Fi(trick))
         {
         case 2:
             s->mState208->mFlags04 &= ~0x80020000;
@@ -607,7 +607,7 @@ static inline int FindEnteredTrick173E60(char *arg0, s8 *list, int *step) // Fin
     {
         if (list[i] < 0)
             continue;
-        if (func_001259C8__Fi(list[i]) != 0 && !CanDoGroundTrick173E60(arg0))
+        if (GetTrickField281259C8__Fi(list[i]) != 0 && !CanDoGroundTrick173E60(arg0))
             continue;
         if (func_001850D0__FPvP11UnkTrickSeq(*(void **)(arg0 + 0x20C), GetTrickSeq1258F8__Fi(i)) != 0)
         {
@@ -631,9 +631,9 @@ void func_00173E60(void *arg0Void, void *arg1Void)
     int allowed = 0;
     do { *(int *)(arg1 + 4) &= ~0x800000; } while (0);
     int trick = FindEnteredTrick173E60((char *)s, (s8 *)((char *)s + 0x3C2), &step);
-    if (trick >= 0 && (func_00125968__Fi(trick) == 3 || func_00125968__Fi(trick) == 4))
+    if (trick >= 0 && (GetTrickField20125968__Fi(trick) == 3 || GetTrickField20125968__Fi(trick) == 4))
     {
-        if (func_001259C8__Fi(trick) == 0)
+        if (GetTrickField281259C8__Fi(trick) == 0)
             allowed = 1;
         else
             allowed = CanDoGroundTrick173E60((char *)s);
@@ -667,14 +667,14 @@ void func_00173E60(void *arg0Void, void *arg1Void)
         started = 1;
         s->mNumQueued224--;
     }
-    if (started && func_00125AE8__Fi(s->mField210) != 0)
+    if (started && GetTrickField48125AE8__Fi(s->mField210) != 0)
     {
         if (s->mFlags18 & 0x200)
             ((AnimModel *)s->mField1A0)->SetField54(s->mParams1C0->mMad154);
         else
             ((AnimModel *)s->mField1A0)->SetField54(1.0f);
         func_0011A590__FPv(s->mField1A0);
-        for (int *p = func_00125AE8__Fi(s->mField210); *p != 0; p++)
+        for (int *p = GetTrickField48125AE8__Fi(s->mField210); *p != 0; p++)
             QueueAnimById11A3E0(s->mField1A0, *p);
         TrickCombo *combo = s->mCombo500;
         int id = s->mField210;
@@ -693,7 +693,7 @@ extern "C" int CollGroupsCollide__FPC9CollGroupT0(const void *, const void *);
 extern "C" void func_001D3CF8__FPv(void *, void *);
 extern "C" void Run1D4388__14UnkOwner1D4388P12UnkObj1D43B0(void *, int);
 extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
-extern "C" void *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" void *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void func_001FE030(void *, void *, Vec3f *);
 extern "C" void func_0020A910__FPvi(void *, int);
 extern "C" void func_0020A9A0__FPvi(void *, int);
@@ -703,7 +703,7 @@ extern int data_002A9EB8[];
 
 extern "C" void func_0018BAB8__FP12UnkObj18BAB8Pcf(void *, void *, f32);
 
-void func_00171210(f32 dt)
+void UpdateGlobalArrays171210(f32 dt)
 {
     if (data_00262CB8 == 0)
     {
@@ -894,7 +894,7 @@ void *func_00170E28(Vec3f *arg0)
 extern "C" void *memset(void *, int, int);
 extern "C" void Mat4x4FromQuat1B3BE8__FPvii(void *, void *, void *);
 extern "C" void Mat4x4Copy1B3900__FPvT0(void *, void *);
-extern "C" void func_00126620__Fiiii(int, int, void *, int);
+extern "C" void AddNameTableEntry126620__Fiiii(int, int, void *, int);
 extern "C" void func_001BB250__FiPv(void *, void *);
 
 #ifdef NON_MATCHING
@@ -943,14 +943,14 @@ void func_00170CB8(char *arg0, int arg1)
     sp0.f3C = arg1;
     if (arg1 != 0)
     {
-        func_00126620__Fiiii(*(int *)arg0, arg1, (void *)func_00171390, 0);
+        AddNameTableEntry126620__Fiiii(*(int *)arg0, arg1, (void *)func_00171390, 0);
     }
     func_001BB250__FiPv(((void **)data_00262CB8)[1], &sp0);
 }
 #endif
 
 // Frees both arrays of the group of data_00262CB8, the sounds of the second one, and the group.
-void func_00171178()
+void DestroyGlobalArrays171178()
 {
     void **g = (void **)data_00262CB8;
     if (g != 0)

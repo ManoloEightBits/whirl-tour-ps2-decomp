@@ -243,7 +243,7 @@ void func_001306E8(FESub08 *);
 
 void func_00163A08();
 
-void func_00126620(int, void *, void (*)(void), int);
+void AddNameTableEntry126620(int, void *, void (*)(void), int);
 
 #include "game/Parser.h"
 
@@ -402,7 +402,7 @@ void UnkObj1618D0::ClearFlags1618E8(int arg1)
     mField1C &= ~arg1;
 }
 
-void func_00161A88(UnkObj161A88 *arg0)
+void InitDefaults161A88(UnkObj161A88 *arg0)
 {
     arg0->mField30 = 0.17453295f;
     arg0->mField38 = 0.5f;
@@ -423,7 +423,7 @@ void func_00161A88(UnkObj161A88 *arg0)
     arg0->mField34 = 0;
 }
 
-void func_00161EE8(UnkObj161EE8 *arg0)
+void InitDefaults161EE8(UnkObj161EE8 *arg0)
 {
     arg0->mField00 = 400.0f;
     arg0->mField04 = 100.0f;
@@ -500,7 +500,7 @@ void ParseFlock161F38(UnkParser *arg0, FlockDef161F38 *arg1, char *arg2)
     }
 }
 
-void func_00163918(UnkObj163918 *arg0, FlockDef161F38 *arg1);
+void InitFlock163918(UnkObj163918 *arg0, FlockDef161F38 *arg1);
 
 #ifdef NON_MATCHING
 // 51/54 diffs: Vec3f lwc1/swc1 copy and register allocation
@@ -521,7 +521,7 @@ UnkObj1621F8 *func_001621F8(UnkObj1621F8 *arg0, Vec3f *arg1, Vec3f *arg2, FlockD
     arg0->mPos50.x = center.x;
     arg0->mPos50.y = center.y;
     arg0->mPos50.z = center.z;
-    func_00163918((UnkObj163918 *)arg0, arg3);
+    InitFlock163918((UnkObj163918 *)arg0, arg3);
     arg0->mField8C = 1;
     arg0->mField90 = 0x80000000U;
     arg0->mField78 = 0;
@@ -545,7 +545,7 @@ UnkObj1621F8 *func_001622F8(UnkObj1621F8 *arg0, UnkArg1622F8 *arg1, FlockDef161F
     d1->y = s1->y;
     d1->z = s1->z;
     Mat4x4FromQuat1B3BE8(arg0->mSub20, &arg1->mField24, &arg1->mField18);
-    func_00163918((UnkObj163918 *)arg0, arg2);
+    InitFlock163918((UnkObj163918 *)arg0, arg2);
     arg0->mField8C = 1;
     if (func_001B0D08(arg1) != 0)
         arg0->mField90 = func_001B0D08(arg1);
@@ -553,12 +553,12 @@ UnkObj1621F8 *func_001622F8(UnkObj1621F8 *arg0, UnkArg1622F8 *arg1, FlockDef161F
         arg0->mField90 = 0x80000000U;
     arg0->mField78 = new FESub08(arg1->mField00, 0, 0);
     func_001306E8(arg0->mField78);
-    func_00126620(arg1->mField00, arg0, func_00163A08, 0);
+    AddNameTableEntry126620(arg1->mField00, arg0, func_00163A08, 0);
     return arg0;
 }
 #endif
 
-void func_00163840(FlockDef161F38 *arg0)
+void InitFlockDef163840(FlockDef161F38 *arg0)
 {
     arg0->mNumberD8 = 1;
     arg0->mAttractE4 = 0.05f;
@@ -572,7 +572,7 @@ void func_00163840(FlockDef161F38 *arg0)
     arg0->mRandomFC = 0.0f;
 }
 
-void func_001638A8(UnkObj163918 *arg0, int arg1)
+void DestroyFlock1638A8(UnkObj163918 *arg0, int arg1)
 {
     FESub08 *sub = arg0->mField78;
     if (sub != 0)
@@ -585,7 +585,7 @@ void func_001638A8(UnkObj163918 *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-void func_00163918(UnkObj163918 *arg0, FlockDef161F38 *arg1)
+void InitFlock163918(UnkObj163918 *arg0, FlockDef161F38 *arg1)
 {
     int n = arg1->mNumberD8;
     arg0->mField00 = n;
@@ -638,7 +638,7 @@ void ParseAISound161AE8(UnkParser *parser, UnkObj161EE8 *arg1, char *name)
     UnkString80 sfx;
     UnkString80 type;
     parser->ReadString1C2C78("name", name);
-    func_00161EE8(arg1);
+    InitDefaults161EE8(arg1);
     ReadFloatTo161AE8(parser, "radiusvoice", &arg1->mField00);
     ReadFloatTo161AE8(parser, "radiuseffect", &arg1->mField04);
     ReadFloatTo161AE8(parser, "funprobability", &arg1->mField08);
@@ -767,7 +767,7 @@ void func_00160ED8(int arg0, Vec3f *arg1)
 }
 #endif
 
-extern "C" void func_001B48C8__FPfT0(void *, void *);
+extern "C" void QuatFromAxisAngle1B48C8__FPfT0(void *, void *);
 extern "C" void func_001B4820(void *, void *, void *);
 
 #ifdef NON_MATCHING
@@ -786,7 +786,7 @@ void func_00160138(char *arg0)
     sp0[0] = s2->x;
     sp0[2] = s2->z;
     sp0[3] = *(f32 *)(*(char **)(arg0 + 0x18) + 0x30);
-    func_001B48C8__FPfT0(sp10, sp0);
+    QuatFromAxisAngle1B48C8__FPfT0(sp10, sp0);
     Vec3f *s1 = (Vec3f *)(arg0 + 0xC0);
     func_001B4820(sp10, s4, s1);
     f32 x = s1->x;
@@ -805,7 +805,7 @@ void func_00160138(char *arg0)
     sp0[2] = s2->z;
     sp0[3] = -*(f32 *)(*(char **)(arg0 + 0x18) + 0x30);
     Vec3f *s1_2 = (Vec3f *)(arg0 + 0xCC);
-    func_001B48C8__FPfT0(sp10, sp0);
+    QuatFromAxisAngle1B48C8__FPfT0(sp10, sp0);
     func_001B4820(sp10, s4, s1_2);
     f32 x2 = s1_2->x;
     f32 y2 = s1_2->y;

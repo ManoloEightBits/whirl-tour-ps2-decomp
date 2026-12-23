@@ -242,9 +242,9 @@ struct Obj1917C8
     float mField5C;
 };
 
-int func_001509C8();
+int GetVideoModeField0C1509C8();
 
-int func_001509F0();
+int GetVideoModeField101509F0();
 
 int sprintf(char *, const char *, ...);
 
@@ -275,7 +275,7 @@ struct UnkObj191128
     UnkElem191128 mArr1900[1];
 };
 
-int func_00190B08(int arg0, int *arg1)
+int GetSizeInClusters190B08(int arg0, int *arg1)
 {
     int sum = 0;
     for (int i = 0; i < arg0; i++)
@@ -338,7 +338,7 @@ int IsRootPath190BC0(UnkObj190BC0 *obj)
     return strcmp(obj->mPath1900, "/") == 0;
 }
 
-void *func_00190C88()
+void *CreateCardTask190C88()
 {
     UnkAlloc190C88 *alloc = (UnkAlloc190C88 *)func_001BC9D0((void *)&func_001914A8, 0x3A80);
     if (alloc != 0)
@@ -416,7 +416,7 @@ int func_00190DC0(int arg0)
 
 void ActionSprintf190E18(char *arg0, char *arg1)
 {
-    sprintf(arg1, "%s%05d%s", (char *)func_001509F0(), func_001509C8(), arg0 + 4);
+    sprintf(arg1, "%s%05d%s", (char *)GetVideoModeField101509F0(), GetVideoModeField0C1509C8(), arg0 + 4);
 }
 
 int func_00190E98()
@@ -424,17 +424,17 @@ int func_00190E98()
     return *func_00190E80();
 }
 
-int func_00190EB8(int arg0, int arg1)
+int GetPortField84190EB8(int arg0, int arg1)
 {
     return ((UnkElem190EB8 *)((char *)arg0 + arg1 * 0x1A00))->mField84;
 }
 
-int func_00190ED0(int arg0, int arg1)
+int GetPortField90190ED0(int arg0, int arg1)
 {
     return ((UnkElem190EB8 *)((char *)arg0 + arg1 * 0x1A00))->mField90;
 }
 
-void func_00190EE8(UnkObj191350 *arg0, int arg1)
+void StartCardRequest1190EE8(UnkObj191350 *arg0, int arg1)
 {
     if (((UnkObj190D70 *)arg0)->GetField30() == 0)
     {
@@ -445,7 +445,7 @@ void func_00190EE8(UnkObj191350 *arg0, int arg1)
     }
 }
 
-void func_00190F30(UnkObj191350 *arg0, int arg1)
+void StartCardRequest2190F30(UnkObj191350 *arg0, int arg1)
 {
     if (((UnkObj190D70 *)arg0)->GetField30() == 0)
     {
@@ -526,7 +526,7 @@ int func_00191128(void *arg0, int arg1, const char *arg2)
     return ret;
 }
 
-int func_001911B0(int arg0, int arg1)
+int GetPortField881911B0(int arg0, int arg1)
 {
     return ((UnkElem190EB8 *)((char *)arg0 + arg1 * 0x1A00))->mField88;
 }
@@ -545,7 +545,7 @@ int UnkObj191320::Method191320()
     return 1;
 }
 
-int func_00191350(UnkObj191350 *arg0)
+int SumItemSizes191350(UnkObj191350 *arg0)
 {
     int n = arg0->mCount3480;
     int sum = 0;
@@ -671,7 +671,7 @@ void UnkLevels1917F0::Set1917F0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g,
     mLevel48 = (int)(l * 127.0f);
 }
 
-int func_00191DD8(f32 fparg0, f32 fparg1, f32 fparg2)
+int CreateObj3C191DD8(f32 fparg0, f32 fparg1, f32 fparg2)
 {
     int temp_v0;
 
@@ -694,7 +694,7 @@ void func_00191F80(void *arg0, Mat4x4f *arg1, Mat4x4f *arg2)
     func_00191A10(arg0, arg1, arg2);
 }
 
-void func_001922B8(UnkObj1922B8 *arg0, f32 arg1)
+void UpdateFrameList1922B8(UnkObj1922B8 *arg0, f32 arg1)
 {
     arg0->mTimer1C += arg0->mSpeed04 * arg1;
     if (arg0->mTimer1C >= 1100.0f)
@@ -742,7 +742,7 @@ struct UnkNode193100
 };
 
 extern f32 data_00265840[];
-int func_00199740(int, int);
+int AllocFromPool199740(int, int);
 extern "C" {
 void func_00193400(UnkNode193100 *, int *);
 void func_00193E70(UnkNode193100 *, int *);
@@ -752,7 +752,7 @@ void EmptyStub1A4E98__Fv(int, u8 *);
 }
 
 // 5/190 diffs at 0x00193100: extra nop before lq $s0 in epilogue.
-void func_00193100(UnkNode193100 *arg0)
+void DrawParticleNode193100(UnkNode193100 *arg0)
 {
     struct {
         u8 sp0;
@@ -765,7 +765,7 @@ void func_00193100(UnkNode193100 *arg0)
     {
         return;
     }
-    arg0->mVerts74 = (void *)func_00199740(arg0->mSub10->mCount04 * 0x48, 4);
+    arg0->mVerts74 = (void *)AllocFromPool199740(arg0->mSub10->mCount04 * 0x48, 4);
     if (arg0->mField20 != 0)
     {
         u16 flags = arg0->mFlags1C;
@@ -858,8 +858,8 @@ void func_00193100(UnkNode193100 *arg0)
 }
 
 int func_00190D88(void *); // 0x00190D88
-int func_001509F0(); // 0x001509F0
-int func_001509C8(); // 0x001509C8
+int GetVideoModeField101509F0(); // 0x001509F0
+int GetVideoModeField0C1509C8(); // 0x001509C8
 
 struct UnkEntry1911F0
 {
@@ -894,7 +894,7 @@ int func_001911F0(UnkObj1911F0 *arg0, const char *arg1, int arg2, int arg3)
         }
         else
         {
-            sprintf(arg0->mEntries3484[arg0->mCount3480].mName04, "%s%05d%s", func_001509F0(), func_001509C8(), arg0->mStr04);
+            sprintf(arg0->mEntries3484[arg0->mCount3480].mName04, "%s%05d%s", GetVideoModeField101509F0(), GetVideoModeField0C1509C8(), arg0->mStr04);
         }
         arg0->mEntries3484[arg0->mCount3480].mField00 = -1;
         arg0->mEntries3484[arg0->mCount3480].mField44 = arg2;
@@ -925,7 +925,7 @@ void func_00191788(UnkObj191788 *arg0, int arg1, f32 x, f32 y, f32 z)
     arg0->mArr80[arg1 - 1].z = z;
 }
 
-int func_00190BE8(char *arg0, const char *arg1)
+int FindFileByName190BE8(char *arg0, const char *arg1)
 {
     int res = -1;
     if (*(int *)(arg0 + 0xC) != 0 && *(int *)(arg0 + 4) == 2)
@@ -953,7 +953,7 @@ struct UnkObj191F00
     int mWords[15]; // 0x3C bytes
 };
 
-void func_00191F00(UnkObj191F00 *dst, UnkObj191F00 *src)
+void CopyObj191F00(UnkObj191F00 *dst, UnkObj191F00 *src)
 {
     *dst = *src;
 }
@@ -967,7 +967,7 @@ struct UnkObj192248
     void **mArr18;
 };
 
-void func_00192248(UnkObj192248 *arg0)
+void DestroyFrameList192248(UnkObj192248 *arg0)
 {
     for (u32 i = 0; i < arg0->mCount14; i++)
     {

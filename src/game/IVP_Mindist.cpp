@@ -41,7 +41,7 @@ struct UnkIn1EDA28
 void func_001F37A0(UnkObj1F37A0 *);        // 0x001F37A0
 void func_001D7520(void *);                // 0x001D7520
 void func_001ED398(void *, void *, void *); // 0x001ED398
-void func_0020A250(UnkObj209EB8 *);        // 0x0020A250
+void Free20A250(UnkObj209EB8 *);        // 0x0020A250
 
 void IVP_Mindist::Slot8()
 {
@@ -77,7 +77,7 @@ void IVP_Mindist::Slot8()
     func_001ED398(this, sp[0], sp[1]);
     UnkObj1EDA28_A4 *a4 = s3->mFieldA4;
     a4->mField10--;
-    func_0020A250((UnkObj209EB8 *)a4);
+    Free20A250((UnkObj209EB8 *)a4);
 }
 
 struct UnkSyn1CAF08

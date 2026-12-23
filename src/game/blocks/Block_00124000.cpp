@@ -13,13 +13,13 @@ struct PickupDef;
 // literals, variables are data_<addr> in config/symbols.txt.
 
 int CreateNameTables12D120();                         // 0x0012D120
-void func_0012D248(int, int, int, int, int); // 0x0012D248
-int func_00182CF0(int, int, int);            // 0x00182CF0
+void PushFourWords12D248(int, int, int, int, int); // 0x0012D248
+int CountResources182CF0(int, int, int);            // 0x00182CF0
 void func_00182D98(int, int, int, int);      // 0x00182D98
 int FindResource182E20(int, int, int);            // 0x00182E20
 int func_00182E98(int, int, int, int, int);  // 0x00182E98
 void func_001832A8(int, int);                // 0x001832A8
-int func_00183580(int);                      // 0x00183580
+int GetRemaining183580(int);                      // 0x00183580
 extern int data_0025DC60;
 
 extern int data_0025DC64;
@@ -68,7 +68,7 @@ int func_001260A0()
     var_v1 = 0;
     if (data_0025DC60 != 0)
     {
-        var_v1 = func_00183580(data_0025DC60);
+        var_v1 = GetRemaining183580(data_0025DC60);
     }
     return var_v1;
 }
@@ -81,14 +81,14 @@ void func_00126138(int arg0)
     }
 }
 
-int func_00126168(int arg0)
+int CountResourcesOfType126168(int arg0)
 {
     int var_v0;
 
     var_v0 = 0;
     if (data_0025DC60 != 0)
     {
-        var_v0 = func_00182CF0(data_0025DC60, arg0, 0x2710);
+        var_v0 = CountResources182CF0(data_0025DC60, arg0, 0x2710);
     }
     return var_v0;
 }
@@ -121,7 +121,7 @@ int func_00126208(int a, int b, int c, int d)
     return r;
 }
 
-int func_00126250(int arg0)
+int FindResourceOfType13126250(int arg0)
 {
     int var_v0;
 
@@ -294,12 +294,12 @@ void Action1830A0(int arg0)
     CountInBothBundles1830A0((UnkObj182F88 *)data_0025DC60, arg0);
 }
 
-void func_001265A0(int arg0, int arg1)
+void GetResourceNameAt1265A0(int arg0, int arg1)
 {
     func_001830F0(data_0025DC60, arg0, arg1);
 }
 
-void func_001265D0()
+void DestroyNameTables1265D0()
 {
     if (data_0025DC64 != 0)
     {
@@ -312,13 +312,13 @@ void func_001265D0()
     }
 }
 
-void func_00126620(int arg0, int arg1, int arg2, int arg3)
+void AddNameTableEntry126620(int arg0, int arg1, int arg2, int arg3)
 {
     if (data_0025DC64 == 0)
     {
         data_0025DC64 = CreateNameTables12D120();
     }
-    func_0012D248(data_0025DC64, arg0, arg1, arg2, arg3);
+    PushFourWords12D248(data_0025DC64, arg0, arg1, arg2, arg3);
 }
 
 void func_0012D278(int, int);             // 0x0012D278
@@ -357,7 +357,7 @@ void Action12D398()
 
 char *StrCat151D70(char *, const char *);                              // 0x00151D70
 int func_001AFE38(const char *);                                       // 0x001AFE38
-int func_0016EFC8(const char *);                                       // 0x0016EFC8
+int GetGroupMaskByName16EFC8(const char *);                                       // 0x0016EFC8
 int func_00128780(const char *);                                       // 0x00128780
 int strstr(const char *, const char *);
 int ReadBool1C2860(UnkParser *, const char *, void *);                 // 0x001C2860
@@ -496,7 +496,7 @@ void ParseObjDef126760(UnkObjDef *def, char *name, UnkParser *parser)
         }
         case 7: // "friend"
             parser->ReadString1C2C78("class", text);
-            def->mFriends64 |= func_0016EFC8(text);
+            def->mFriends64 |= GetGroupMaskByName16EFC8(text);
             break;
         case 8: // "enemy"
         {
@@ -506,7 +506,7 @@ void ParseObjDef126760(UnkObjDef *def, char *name, UnkParser *parser)
             parser->ReadString1C2C78("event", text2);
             parser->ReadString1C2C78("eventout", eventOut);
             parser->ReadString1C2C78("action", action);
-            int enemyClass = func_0016EFC8(text);
+            int enemyClass = GetGroupMaskByName16EFC8(text);
             def->mEnemies68 |= enemyClass;
             if (strlen(text2) || strlen(eventOut) || strlen(action))
             {
@@ -524,7 +524,7 @@ void ParseObjDef126760(UnkObjDef *def, char *name, UnkParser *parser)
         {
             parser->ReadString1C2C78("class", text);
             parser->ReadString1C2C78("sfx", text2);
-            int sfxClass = func_0016EFC8(text);
+            int sfxClass = GetGroupMaskByName16EFC8(text);
             UnkSfxDef sfx;
             sfx.mSfx00 = HashStringCRC32(text2);
             sfx.mClass04 = sfxClass;
@@ -649,16 +649,16 @@ void UnkObjDef::SetGround127458(s8 ground)
 
 extern void *gWorldDb25DD40;
 extern "C" int ArrayCreate1BB0E0__Fi(int);
-extern "C" void func_00125F38__Fv(void *, void *);
+extern "C" void CreateResourceMgr125F38__Fv(void *, void *);
 extern "C" void QueueAssetLoad125FA8__FiPCcii(int, const char *, int, void *);
 extern "C" void RegisterWorld128730__FPCci(int, int);
-extern "C" void func_00198F58__Fi(int);
+extern "C" void InitPads198F58__Fi(int);
 extern "C" void func_001BB1B0__FPvi(int, int);
 extern "C" void SetStr27B538__FPCc(const char *);
 extern "C" void SetStr27B5B8__FPCc(const char *);
 extern "C" void SetStr27B638__FPCc(const char *);
 extern "C" void *func_001BC9D0__FPvi(void *, int);
-extern "C" int func_001BEB60__Fi(int);
+extern "C" int CreateAssetTable1BEB60__Fi(int);
 extern "C" int func_001BECE0(int, int, int);
 extern "C" void func_00127460();
 extern "C" void InitWorldDb1285B0__FPcPi();
@@ -689,7 +689,7 @@ int func_00126108()
 }
 
 void func_001BB250(int, void *);
-void func_0012D248(int arg0, int arg1, int arg2, int arg3, int arg4)
+void PushFourWords12D248(int arg0, int arg1, int arg2, int arg3, int arg4)
 {
     int sp[4];
     sp[0] = arg1;
@@ -733,7 +733,7 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
     int arr = ArrayCreate1BB0E0__Fi(0x18E4);
     db->mField10 = arr;
     func_001BB1B0__FPvi(arr, 0x32);
-    int h = func_001BEB60__Fi(3);
+    int h = CreateAssetTable1BEB60__Fi(3);
     db->mField14 = h;
     func_001BECE0(h, 0x28, 0xA0);
     db->mObj18 = obj;
@@ -743,8 +743,8 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
         RegisterWorld128730__FPCci(arg1[0], arg1[1]);
         arg1 += 2;
     }
-    func_00198F58__Fi(0x40000);
-    func_00125F38__Fv((void *)func_00183A70__FPc, (void *)func_00183AF8__FPc);
+    InitPads198F58__Fi(0x40000);
+    CreateResourceMgr125F38__Fv((void *)func_00183A70__FPc, (void *)func_00183AF8__FPc);
     SetStr27B538__FPCc("");
     SetStr27B5B8__FPCc("");
     SetStr27B638__FPCc("");

@@ -11,7 +11,7 @@
 
 void EndTask1BCAC0(int);    // 0x001BCAC0
 void MemFree1BD978(void *); // 0x001BD978
-int func_001BFAC0(int);    // 0x001BFAC0
+int IsState31BFAC0(int);    // 0x001BFAC0
 
 void PhysicsRelease1F3A70(void *); // 0x001F3A70
 
@@ -134,7 +134,7 @@ struct UnkObj182CA8
     int mField14;  // 0x14
 };
 
-void func_00185578(int); // 0x00185578
+void ResetFourArrays185578(int); // 0x00185578
 
 struct UnkObj180198
 {
@@ -171,7 +171,7 @@ struct UnkElem183BA0
     int mField04; // 0x04
 };
 
-UnkElem183BA0 *func_001B0EF8(void *, u32); // 0x001B0EF8
+UnkElem183BA0 *GetElemAddr1B0EF8(void *, u32); // 0x001B0EF8
 
 struct UnkObj183BA0
 {
@@ -237,8 +237,8 @@ struct UnkObj182F88
 };
 
 extern "C" int func_0012CCB0__10AI_VehiclePv(int, int);        // 0x0012CCB0
-int func_0012CD20(int, const char *);                           // 0x0012CD20
-extern "C" int func_0012CE38__FP12UnkObj12CE38i(int, int);      // 0x0012CE38
+int FindInAllTablesByName12CD20(int, const char *);                           // 0x0012CD20
+extern "C" int GetTableCount12CE38__FP12UnkObj12CE38i(int, int);      // 0x0012CE38
 
 void func_00182F88(UnkObj182F88 *arg0, int arg1)
 {
@@ -318,7 +318,7 @@ struct UnkObj185FD8
 
 void DeleteTexture19A618(int arg0);
 
-void func_00141220(int arg0);
+void DestroySoundByCRC141220(int arg0);
 
 void func_001AEC78(float);
 
@@ -356,9 +356,9 @@ struct Obj180130B
     void *mField500;
 };
 
-int func_0012CE38(int, int);
+int GetTableCount12CE38(int, int);
 
-int func_0012CE68(int, int, int);
+int GetTableDataAt12CE68(int, int, int);
 
 int func_0012CDA0(int, int, int, int);
 
@@ -380,8 +380,8 @@ struct UnkObj1BDC18;
 
 struct UnkObj12CAD0;
 
-void func_001BDC18(UnkObj1BDC18 *, int); // 0x001BDC18
-void func_0012CB58(UnkObj12CAD0 *);      // 0x0012CB58
+void RingReset1BDC18(UnkObj1BDC18 *, int); // 0x001BDC18
+void ResetLevelTable12CB58(UnkObj12CAD0 *);      // 0x0012CB58
 
 void func_00180130(Obj180130A *arg0, Obj180130B *arg1)
 {
@@ -396,7 +396,7 @@ void func_00180130(Obj180130A *arg0, Obj180130B *arg1)
 
 void func_00180198(int unused, UnkObj180198 *arg1)
 {
-    func_00185578(arg1->mField20C);
+    ResetFourArrays185578(arg1->mField20C);
 }
 
 void UnkObj1804E8::Destroy()
@@ -406,7 +406,7 @@ void UnkObj1804E8::Destroy()
     MemFree1BD978(this);
 }
 
-void func_00180520(UnkObj180520 *arg0, Vec3f *arg1)
+void GetVelocity180520(UnkObj180520 *arg0, Vec3f *arg1)
 {
     do {
     UnkObj180520Inner *t = arg0->mField04->mField9C;
@@ -435,7 +435,7 @@ void UnkObj180EA8::Destroy180EA8()
 // Functions of 0x00180000..0x00183FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_00141148(int, int); // 0x00141148
+void LoadSound141148(int, int); // 0x00141148
 void func_0019A370();         // 0x0019A370
 f32 Sin1B1910(f32);           // 0x001B1910
 f32 Cos1B19E8(f32);           // 0x001B19E8
@@ -767,7 +767,7 @@ void func_00182B40(Resource1829B8 *arg0, int arg1, int arg2, int arg3)
 
 StreamReq1BFAF0 *func_001BF6E8(void *); // 0x001BF6E8
 
-int func_00182B80(UnkObj182B80 *arg0)
+int OpenStream182B80(UnkObj182B80 *arg0)
 {
     StreamReq1BFAF0 *p = func_001BF6E8(arg0->mSub20);
     arg0->mField08 = p;
@@ -776,7 +776,7 @@ int func_00182B80(UnkObj182B80 *arg0)
     return arg0->mField08 != 0;
 }
 
-void func_00182BC8(UnkObj182BC8 *arg0)
+void CloseStream182BC8(UnkObj182BC8 *arg0)
 {
     CloseFileRequest1BFB00(arg0->mField08);
     arg0->mField18 = 0;
@@ -791,13 +791,13 @@ void func_00182CA8(UnkObj182CA8 *arg0)
 
 void UnkObj182CD0::Method182CD0()
 {
-    func_001BFAC0(mField8);
+    IsState31BFAC0(mField8);
 }
 
 void FindInEitherBundle182FD0(UnkObj182F88 *arg0, const char *arg1)
 {
-    if (func_0012CD20(arg0->mField440, arg1) == 0)
-        func_0012CD20(arg0->mField444, arg1);
+    if (FindInAllTablesByName12CD20(arg0->mField440, arg1) == 0)
+        FindInAllTablesByName12CD20(arg0->mField444, arg1);
 }
 
 int func_00183018(int arg0, int arg1, int arg2, int arg3)
@@ -813,15 +813,15 @@ int func_00183018(int arg0, int arg1, int arg2, int arg3)
 
 int CountInBothBundles1830A0(UnkObj182F88 *arg0, int arg1)
 {
-    int a = func_0012CE38__FP12UnkObj12CE38i(arg0->mField440, arg1);
-    return a + func_0012CE38__FP12UnkObj12CE38i(arg0->mField444, arg1);
+    int a = GetTableCount12CE38__FP12UnkObj12CE38i(arg0->mField440, arg1);
+    return a + GetTableCount12CE38__FP12UnkObj12CE38i(arg0->mField444, arg1);
 }
 
 void func_001830F0(int arg0, int arg1, int arg2)
 {
-    if (func_0012CE68(*(int *)(arg0 + 0x440), arg1, arg2) == 0)
+    if (GetTableDataAt12CE68(*(int *)(arg0 + 0x440), arg1, arg2) == 0)
     {
-        func_0012CE68(*(int *)(arg0 + 0x444), arg1, (arg2 - func_0012CE38(*(int *)(arg0 + 0x440), arg1)) + 1);
+        GetTableDataAt12CE68(*(int *)(arg0 + 0x444), arg1, (arg2 - GetTableCount12CE38(*(int *)(arg0 + 0x440), arg1)) + 1);
     }
 }
 
@@ -875,8 +875,8 @@ void func_001832A8(int arg0, int arg1)
             limit = val;
         u32 rem = val - limit;
         *(u32 *)(arg0 + 8) = rem;
-        ((void (*)(void *))func_001BDC18)(obj);
-        func_0012CB58(*(UnkObj12CAD0 **)(arg0 + 0x440));
+        ((void (*)(void *))RingReset1BDC18)(obj);
+        ResetLevelTable12CB58(*(UnkObj12CAD0 **)(arg0 + 0x440));
     }
 }
 
@@ -948,27 +948,27 @@ int func_00183BA0(UnkObj183BA0 *arg0, int unused1, int unused2, AssetBundle1B9 *
 {
     for (u32 i = 0; i < arg0->mCount34; i++)
     {
-        UnkElem183BA0 *elem = func_001B0EF8(arg0, i);
+        UnkElem183BA0 *elem = GetElemAddr1B0EF8(arg0, i);
         elem->mField04 = arg3->FindInTable0(elem->mField04);
     }
     return 1;
 }
 
-int func_00183C20(int arg0, int arg1)
+int DeleteTextureResource183C20(int arg0, int arg1)
 {
     DeleteTexture19A618(arg1);
     return 1;
 }
 
-int func_00183C40(int arg0, int arg1)
+int LoadSoundResource183C40(int arg0, int arg1)
 {
-    func_00141148(arg1, arg0);
+    LoadSound141148(arg1, arg0);
     return 1;
 }
 
-int func_00183C68(int arg0, int arg1)
+int DestroySoundResource183C68(int arg0, int arg1)
 {
-    func_00141220(arg1);
+    DestroySoundByCRC141220(arg1);
     return 1;
 }
 
@@ -983,7 +983,7 @@ int func_00183C90()
     return 1;
 }
 
-int func_00183CB8()
+int FixupModelResource183CB8()
 {
     ModelData1B7::FixupPointers1B7B08();
     return 1;
@@ -1096,7 +1096,7 @@ int func_00182C00(UnkObj182C00 *arg0, int arg1, const char *arg2, int arg3, int 
 #endif
 
 struct UnkObj12CBA0;
-void func_0012CBA0(UnkObj12CBA0 *); // 0x0012CBA0
+void DestroyLevelTable12CBA0(UnkObj12CBA0 *); // 0x0012CBA0
 void func_001BDCA0(void *);         // 0x001BDCA0
 
 void func_00182398(void *arg0, char *arg1)
@@ -1145,11 +1145,11 @@ void func_00182398(void *arg0, char *arg1)
         n = *(u32 *)(arg1 + 8);
     }
     *(u32 *)(arg1 + 8) -= n;
-    do { func_001BDC18((UnkObj1BDC18 *)p10, *(u32 *)(arg1 + 8)); } while (0);
-    func_0012CB58(*(UnkObj12CAD0 **)(arg1 + 0x440));
+    do { RingReset1BDC18((UnkObj1BDC18 *)p10, *(u32 *)(arg1 + 8)); } while (0);
+    ResetLevelTable12CB58(*(UnkObj12CAD0 **)(arg1 + 0x440));
     func_001BDCA0(*(void **)(arg1 + 0x10));
-    func_0012CBA0(*(UnkObj12CBA0 **)(arg1 + 0x440));
-    func_0012CBA0(*(UnkObj12CBA0 **)(arg1 + 0x444));
+    DestroyLevelTable12CBA0(*(UnkObj12CBA0 **)(arg1 + 0x440));
+    DestroyLevelTable12CBA0(*(UnkObj12CBA0 **)(arg1 + 0x444));
     MemFree1BD978(arg1);
 }
 
@@ -1258,7 +1258,7 @@ struct Node183158
 };
 
 // 0x00183158
-void func_00183158(int arg0, int arg1, int arg2, const char *arg3)
+void AddResourceNode183158(int arg0, int arg1, int arg2, const char *arg3)
 {
     Node183158 *v0 = new Node183158(arg1, arg2, arg3);
     if (v0 != 0)
@@ -1335,7 +1335,7 @@ struct UnkObj182918
     int mField94;
 };
 
-UnkObj182918 *func_00182918(int arg0, int arg1, int arg2, const char *arg3)
+UnkObj182918 *CreateResource182918(int arg0, int arg1, int arg2, const char *arg3)
 {
     UnkObj182918 *obj = (UnkObj182918 *)MemAlloc1BD958(0x98);
     if (obj != 0)
@@ -1368,14 +1368,14 @@ struct UnkElem1B9260
     int mField40; // 0x40
 };
 
-UnkElem1B9260 *func_001B9260(int, int); // 0x001B9260
+UnkElem1B9260 *GetElemAddr1B9260(int, int); // 0x001B9260
 
 int ResolveTable3Refs183CD8(UnkObj1B91D8 *arg0, int unused1, int unused2, AssetBundle1B9 *arg3)
 {
     int i = 0;
     while (i < arg0->GetField2())
     {
-        UnkElem1B9260 *elem = func_001B9260((int)arg0, i);
+        UnkElem1B9260 *elem = GetElemAddr1B9260((int)arg0, i);
         i++;
         elem->mField40 = arg3->FindInTable3(elem->mField40);
     }
@@ -1510,7 +1510,7 @@ void func_00182100(void *arg0, int arg1, int arg2, int arg3, f32 fparg0)
     e->c = fparg0;
 }
 
-int func_0012CAD0(int);              // 0x0012CAD0
+int CreateLevelTable12CAD0(int);              // 0x0012CAD0
 void *func_001BC9D0(void *, int);    // 0x001BC9D0
 void func_001BD228(void *);          // 0x001BD228
 int func_001BDC30(int, int);         // 0x001BDC30
@@ -1548,8 +1548,8 @@ void *func_00182258(int arg0, int arg1)
         }
         func_001BD228(p + 0x434);
         *(void **)(p + 4) = func_001BC9D0((void *)func_001824F8, 0);
-        *(int *)(p + 0x440) = func_0012CAD0(0x64000);
-        do { *(int *)(p + 0x444) = func_0012CAD0(0xC800); } while (0);
+        *(int *)(p + 0x440) = CreateLevelTable12CAD0(0x64000);
+        do { *(int *)(p + 0x444) = CreateLevelTable12CAD0(0xC800); } while (0);
         do {
             *(int *)(p + 0x448) = arg0;
             *(int *)(p + 0x44C) = arg1;
@@ -1577,8 +1577,8 @@ int CompareByField08_180E70(const UnkItem180E70 *arg0, const UnkItem180E70 *arg1
     return FloatToInt((arg0->mField08 - arg1->mField08) * 1000.0f);
 }
 
-void func_0012CB58(int);                        // 0x0012CB58
-void func_001BDC18(u32 *, u32);                 // 0x001BDC18
+void ResetLevelTable12CB58(int);                        // 0x0012CB58
+void RingReset1BDC18(u32 *, u32);                 // 0x001BDC18
 
 static inline int Find182E98(Resource182A68 *r, int a, int b, int c, int out)
 {
@@ -1745,7 +1745,7 @@ void func_00180060(int arg0, char *arg1)
 
 #ifdef NON_MATCHING
 // 0x00183E90: 154/218 diffs — regalloc/stack layout of GapDesc_ParseXML.
-int func_00183E90(void *arg0, char *arg1, void *arg2)
+int ParseGap183E90(void *arg0, char *arg1, void *arg2)
 {
     char typeStr[64];
     char nameStr[64];
@@ -1882,7 +1882,7 @@ struct Node182CF0
 };
 
 // Adds up the entries of a table over the nodes of a level or higher.
-int func_00182CF0(int arg0, int which, int level)
+int CountResources182CF0(int arg0, int which, int level)
 {
     int total = 0;
     Node182CF0 *n = *(Node182CF0 **)(arg0 + 0x434);

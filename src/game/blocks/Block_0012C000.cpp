@@ -80,10 +80,10 @@ struct UnkObj12E7D8
     char field_0x0[0x14];
     int mField14;         // 0x14
 
-    void Method12E7D8();  // 0x0012E7D8
+    void EndTaskField1412E7D8();  // 0x0012E7D8
 };
 
-void UnkObj12E7D8::Method12E7D8()
+void UnkObj12E7D8::EndTaskField1412E7D8()
 {
     EndTask1BCAC0(mField14);
 }
@@ -136,7 +136,7 @@ void PushEntry12EEB8(int *arg0, int arg1)
 
 void *MemAlloc1BD958(int);          // 0x001BD958
 void *ArrayCreate1BB0E0(int);       // 0x001BB0E0
-void func_0012D1C0(UnkObj12D0F0 *); // 0x0012D1C0
+void FillNamesOfType2412D1C0(UnkObj12D0F0 *); // 0x0012D1C0
 
 UnkObj12D0F0 *CreateNameTables12D120()
 {
@@ -145,7 +145,7 @@ UnkObj12D0F0 *CreateNameTables12D120()
     {
         p->mArray0 = (int)ArrayCreate1BB0E0(0x10);
         p->mArray4 = (int)ArrayCreate1BB0E0(0xC);
-        func_0012D1C0(p);
+        FillNamesOfType2412D1C0(p);
     }
     return p;
 }
@@ -162,7 +162,7 @@ struct UnkObj12EAA0
 void *__builtin_new(u32); // 0x00100BE8
 void Mat4x4Identity1B38D0(void *); // 0x001B38D0
 
-void func_0012EAA0()
+void CreateMgr12EAA0()
 {
     if (data_0025E19C == 0)
     {
@@ -234,7 +234,7 @@ struct UnkObj12CBA0
     Heap1BD870 *mField94; // 0x94
 };
 
-void func_0012CBA0(UnkObj12CBA0 *arg0)
+void DestroyLevelTable12CBA0(UnkObj12CBA0 *arg0)
 {
     MemFree1BD978(arg0->mField94->GetBase08());
     MemFree1BD978(arg0);
@@ -251,7 +251,7 @@ struct UnkObj12CE38
     AssetTable1BEAD0 *mArr08[1];
 };
 
-int func_0012CE38(UnkObj12CE38 *arg0, int arg1)
+int GetTableCount12CE38(UnkObj12CE38 *arg0, int arg1)
 {
     AssetTable1BEAD0 *obj = arg0->mArr08[arg1];
     int ret = 0;
@@ -265,10 +265,10 @@ struct UnkObj12F1E0
 {
     char pad00[0xC4];
     int mArrC4[1]; // 0xC4
-    int Method12F1E0(int arg1);
+    int GetFieldC4At12F1E0(int arg1);
 };
 
-int UnkObj12F1E0::Method12F1E0(int arg1)
+int UnkObj12F1E0::GetFieldC4At12F1E0(int arg1)
 {
     return this->mArrC4[arg1];
 }
@@ -349,7 +349,7 @@ struct UnkObj12CAD0
     Heap1BD870 *mField94; // 0x94
 };
 
-UnkObj12CAD0 *func_0012CAD0(int arg0)
+UnkObj12CAD0 *CreateLevelTable12CAD0(int arg0)
 {
     UnkObj12CAD0 *obj = (UnkObj12CAD0 *)MemAlloc1BD958(0x98);
     if (obj != 0)
@@ -412,35 +412,35 @@ void AddPickup12EE48(Pickup *arg0)
     PushEntry12EEB8((int *)GetMgr12EB98(), (int)arg0);
 }
 
-void func_001AF3F8(u8 *, int, Vec4f *); // 0x001AF3F8
-void func_001AF480(u8 *, int, Vec4f *); // 0x001AF480
-f32 func_001AF508(u8 *, int, Vec4f *); // 0x001AF508
+void SampleTrackFn041AF3F8(u8 *, int, Vec4f *); // 0x001AF3F8
+void SampleTrackFn081AF480(u8 *, int, Vec4f *); // 0x001AF480
+f32 SampleTrackQuat281AF508(u8 *, int, Vec4f *); // 0x001AF508
 void Mat4x4RotateVec1B39A8(u8 *, Vec4f *, int); // 0x001B39A8
 
 void func_0012E2D8(UnkObj12E280 *arg0, int arg1, int arg2)
 {
     Vec4f sp0;
-    func_001AF3F8(arg0->mFieldC0, arg1, &sp0);
+    SampleTrackFn041AF3F8(arg0->mFieldC0, arg1, &sp0);
     Mat4x4RotateVec1B39A8(arg0->mSub40, &sp0, arg2);
 }
 
 void func_0012E320(UnkObj12E280 *arg0, int arg1, int arg2)
 {
     Vec4f sp0;
-    func_001AF480(arg0->mFieldC0, arg1, &sp0);
+    SampleTrackFn081AF480(arg0->mFieldC0, arg1, &sp0);
     Mat4x4RotateVec1B39A8(arg0->mSub40, &sp0, arg2);
 }
 
 void func_0012E368(UnkObj12E280 *arg0, int arg1, int arg2)
 {
     Vec4f sp0;
-    func_001AF508(arg0->mFieldC0, arg1, &sp0);
+    SampleTrackQuat281AF508(arg0->mFieldC0, arg1, &sp0);
     Mat4x4RotateVec1B39A8(arg0->mSub40, &sp0, arg2);
 }
 
 void HeapReset1BD818(Heap1BD870 *); // 0x001BD818
 
-void func_0012CB58(UnkObj12CAD0 *arg0)
+void ResetLevelTable12CB58(UnkObj12CAD0 *arg0)
 {
     HeapReset1BD818(arg0->mField94);
     arg0->mArr00[0] = 0;
@@ -473,7 +473,7 @@ struct UnkObj12D0A0
     int mField0C;
 };
 
-void func_0012D0A0(UnkObj12D0A0 *arg0, int a, int b, int c, int d)
+void SetFourFields12D0A0(UnkObj12D0A0 *arg0, int a, int b, int c, int d)
 {
     arg0->mField00 = a;
     arg0->mField04 = b;
@@ -523,7 +523,7 @@ struct UnkObj12E640
     char (*mItems9C)[0xD0];
 };
 
-int *func_0012E640(UnkObj12E640 *arg0, int arg1)
+int *FindItemById12E640(UnkObj12E640 *arg0, int arg1)
 {
     if (arg1 != 0)
     {
@@ -614,7 +614,7 @@ struct UnkObj12F398
     int mValsC4[10];
 };
 
-void func_0012F398(UnkObj12F398 *arg0, int arg1)
+void RemovePlayerById12F398(UnkObj12F398 *arg0, int arg1)
 {
     int i;
     for (i = 0; i < arg0->mCount98; i++)
@@ -701,7 +701,7 @@ int func_0012F1B8(void *arg0, int arg1)
 struct AssetTable1BEAD8;
 int *AssetTableGetData1BEAD8(AssetTable1BEAD8 *, int, int *, int *);
 
-int func_0012CE68(int arg0, int arg1, int arg2)
+int GetTableDataAt12CE68(int arg0, int arg1, int arg2)
 {
     AssetTable1BEAD8 *p = *(AssetTable1BEAD8 **)(arg0 + (arg1 << 2) + 8);
     if (p != 0)
@@ -807,7 +807,7 @@ UnkObj12F4E0 *func_0012F4E0()
 
 int *func_001BEE68(int, int, int);   // 0x001BEE68
 
-int func_0012CD20(int arg0, const char *arg1)
+int FindInAllTablesByName12CD20(int arg0, const char *arg1)
 {
     int i;
     u32 h = HashStringCRC32(arg1);
@@ -899,7 +899,7 @@ struct UnkCheat12FF60
 extern int data_0025E1A4;
 extern UnkCheat12FF60 data_002B11E8[];
 
-void func_0012FF60(void)
+void UpdateKeySequences12FF60(void)
 {
     int i = 0;
     UnkCheat12FF60 *p = data_002B11E8;
@@ -959,7 +959,7 @@ int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
 
 void SelectHeap1BD9A8(int); // 0x001BD9A8
 void *func_001BD558(int, int); // 0x001BD558
-int func_001BEB60(int); // 0x001BEB60
+int CreateAssetTable1BEB60(int); // 0x001BEB60
 void func_001BDEB0(int, int, void *, int); // 0x001BDEB0
 
 struct UnkObj12CBD8
@@ -970,7 +970,7 @@ struct UnkObj12CBD8
     int mField94;      // 0x94
 };
 
-void *func_0012CBD8(UnkObj12CBD8 *arg0, int arg1, int arg2, const void *arg3, int arg4)
+void *AddLevelTableEntry12CBD8(UnkObj12CBD8 *arg0, int arg1, int arg2, const void *arg3, int arg4)
 {
     void *sp0;
     SelectHeap1BD9A8(arg0->mField94);
@@ -981,7 +981,7 @@ void *func_0012CBD8(UnkObj12CBD8 *arg0, int arg1, int arg2, const void *arg3, in
     {
         memcpy(sp0, arg3, arg4);
         if (arg0->mArr08[arg1] == 0)
-            arg0->mArr08[arg1] = func_001BEB60(3);
+            arg0->mArr08[arg1] = CreateAssetTable1BEB60(3);
         func_001BDEB0(arg0->mArr08[arg1], arg2, &sp0, 4);
     }
     SelectHeap1BD9A8(0);
@@ -1107,7 +1107,7 @@ struct UnkElem12EA00
     virtual ~UnkElem12EA00();
 };
 
-void func_0012EA00(void **arg0, int arg1)
+void DeleteAllElems12EA00(void **arg0, int arg1)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*arg0); i++)
     {
@@ -1124,7 +1124,7 @@ void func_0012EA00(void **arg0, int arg1)
 extern "C" int IsState4__6Pickup(void *);
 void func_001BB348(void *, int);
 
-void func_0012EEE0(void **arg0)
+void RemoveElemsInState412EEE0(void **arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*arg0); i++)
     {
@@ -1198,7 +1198,7 @@ int func_0012F548(f32 *arg0, f32 *arg1)
     return ret;
 }
 
-void *func_0012E578(void **arg0)
+void *FindElemOfKind812E578(void **arg0)
 {
     void *ret = 0;
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*arg0); i++)
@@ -1213,7 +1213,7 @@ void *func_0012E578(void **arg0)
     return ret;
 }
 
-void *func_0012E680(void **arg0, int arg1)
+void *FindElemByFieldD412E680(void **arg0, int arg1)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*arg0); i++)
     {
@@ -1224,7 +1224,7 @@ void *func_0012E680(void **arg0, int arg1)
     return 0;
 }
 
-void func_0012F7F8(f32 *m, const Vec3f *arg1, const Vec3f *arg2)
+void MakeProjectionMatrix12F7F8(f32 *m, const Vec3f *arg1, const Vec3f *arg2)
 {
     do {
         m[0] = 1.0f - arg1->x * arg1->x;
@@ -1318,7 +1318,7 @@ void func_0012E6F8(UnkObj12E6F8 *arg0, void *arg1, unsigned int arg2, UnkEvent12
 }
 
 int Action1830A0(int);            // 0x00126578
-const char *func_001265A0(int, int); // 0x001265A0
+const char *GetResourceNameAt1265A0(int, int); // 0x001265A0
 int func_001BB250(int, void *);  // 0x001BB250
 
 struct UnkEntry12D1C0
@@ -1328,13 +1328,13 @@ struct UnkEntry12D1C0
     int mZero;
 };
 
-void func_0012D1C0(UnkObj12D0F0 *arg0)
+void FillNamesOfType2412D1C0(UnkObj12D0F0 *arg0)
 {
     int count = Action1830A0(0x18);
     for (int i = 0; i < count; i++)
     {
         UnkEntry12D1C0 e;
-        e.mName = func_001265A0(0x18, i);
+        e.mName = GetResourceNameAt1265A0(0x18, i);
         e.mCrc = HashStringCRC32(e.mName);
         e.mZero = 0;
         func_001BB250(arg0->mArray4, &e);

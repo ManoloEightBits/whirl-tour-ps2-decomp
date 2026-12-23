@@ -288,7 +288,7 @@ struct ActBody
 {
     void *GetPtr50();                      // 0x0014CB40
     void *GetPtr60();                      // 0x0014CB48
-    f32 func_0014CB50();                   // 0x0014CB50
+    f32 GetSpeed14CB50();                   // 0x0014CB50
     void *GetPtr20();                      // 0x0014CB78
     IVP_Real_Object_Stub *GetPhysObj14CB80(); // 0x0014CB80: returns field 0x70
 

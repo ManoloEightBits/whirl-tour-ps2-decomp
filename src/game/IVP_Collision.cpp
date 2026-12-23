@@ -124,7 +124,7 @@ struct UnkObj211800
     void *mSub94; // 0x94
 };
 
-void func_00211800(int arg0, UnkObj211800 *arg1)
+void IVP_Collision_Delegator_Root_Mindist_Slot5_00211800(int arg0, UnkObj211800 *arg1)
 {
     char *sub = (char *)arg1->mSub94;
     for (int i = ((UnkVec211800 *)(sub + 0x28))->len() - 1; i >= 0; i--)

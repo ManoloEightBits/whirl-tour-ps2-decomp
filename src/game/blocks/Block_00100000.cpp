@@ -11,7 +11,7 @@ extern int data_00259540;
 
 struct UnkNode;
 
-void func_00193100(UnkNode *); // 0x00193100
+void DrawParticleNode193100(UnkNode *); // 0x00193100
 
 struct UnkSub1017A8
 {
@@ -171,7 +171,7 @@ void func_00100AE0()
 // Names are address based; move each function to its file once its TU is identified.
 
 void func_00101250();       // 0x00101250
-void func_001017A8(void *); // 0x001017A8
+void DrawNodes1017A8(void *); // 0x001017A8
 void func_001A4DA8();       // 0x001A4DA8
 void MemFree1BD978(void *); // 0x001BD978
 
@@ -196,7 +196,7 @@ void Nop100B70()
 void CleanupNode194EC0(void *);    // 0x00194EC0
 void DestroySoundEffect141950(void *, int);   // 0x00141950
 
-void func_00101670(char *arg0, int arg1)
+void FreeObjectPhysicsAndNodes101670(char *arg0, int arg1)
 {
     void *p = *(void **)(arg0 + 0x68);
     if (p != 0)
@@ -235,10 +235,10 @@ void Action101250()
 
 void Action1017A8(void *arg0)
 {
-    func_001017A8(arg0);
+    DrawNodes1017A8(arg0);
 }
 
-void func_001017A8(void *arg0)
+void DrawNodes1017A8(void *arg0)
 {
     UnkObj1017A8 *obj = (UnkObj1017A8 *)arg0;
     u32 i = 0;
@@ -246,7 +246,7 @@ void func_001017A8(void *arg0)
     {
         do
         {
-            func_00193100(obj->mNodes6C[i]);
+            DrawParticleNode193100(obj->mNodes6C[i]);
             i = (i + 1) & 0xFF;
         } while (i < obj->mSub60->mCount02);
     }
@@ -292,7 +292,7 @@ void SetFlag1000_101C60(UnkObj101C60 *arg0)
     arg0->mSubA8->mFlags18 |= 0x1000;
 }
 
-int func_00102D18(UnkVec102D18 *arg0, UnkVec102D18 *arg1)
+int CompareField10102D18(UnkVec102D18 *arg0, UnkVec102D18 *arg1)
 {
     f32 a = arg1->mField10;
     f32 b = arg0->mField10;
@@ -618,7 +618,7 @@ void func_00102048(UnkObj102EE8 *arg0, f32 *arg1, UnkEntry102048 *arg2, UnkEntry
     {
         arg3[count++].mId00 = -1;
     }
-    qsort(arg3, arg4, sizeof(UnkEntry102048), (int (*)(const void *, const void *))func_00102D18);
+    qsort(arg3, arg4, sizeof(UnkEntry102048), (int (*)(const void *, const void *))CompareField10102D18);
 }
 #endif
 
@@ -640,7 +640,7 @@ extern "C" int ArrayCreate1BB0E0__Fi(int);
 extern "C" void Destroy__14DynArray1BB0D0(int);
 extern "C" int GetCount__14UnkArray1BB0D0(int);
 extern "C" void func_0010B1A8(void *);
-extern "C" void func_0010BE20__Fv();
+extern "C" void SetField50ToOwnField6010BE20__Fv();
 extern "C" void func_00126198__FiPvT1(int, void *, int);
 extern "C" int func_0010BD68__FP12UnkMsg10BD68();
 extern "C" int func_0015F580__FP12UnkObj15F580iii();
@@ -696,7 +696,7 @@ struct UnkObj102DF8
     int mField08;
     char *mPtr0C;
 };
-void *func_00102DF8(UnkObj102DF8 *arg0)
+void *FindElemOfKind2102DF8(UnkObj102DF8 *arg0)
 {
     if (arg0->mPtr0C == 0)
     {
@@ -709,7 +709,7 @@ void *func_00102DF8(UnkObj102DF8 *arg0)
     }
     return arg0->mPtr0C;
 }
-void func_00102F58(UnkObj102EE8 *arg0)
+void ClearElemsFlag20102F58(UnkObj102EE8 *arg0)
 {
     for (int i = 0; i < arg0->mArr04->GetCount(); i++)
     {
@@ -742,7 +742,7 @@ extern "C" void func_001BC8B0__Ff(f32);
 extern f32 data_00258F00;
 
 // One turn of the main loop.
-void func_00100B78(void)
+void RunMainLoopTurn100B78(void)
 {
     func_001005D0();
     f32 dt = data_00258F00;
@@ -825,9 +825,9 @@ struct UnkObj1C1B50
 extern "C" int GetThreadId();                          // 0x00239850
 extern "C" int ChangeThreadPriority(int, int);         // 0x002397F0
 int func_001C1B50(UnkObj1C1B50 *, int, int, int);      // 0x001C1B50: opens a controller port
-int func_00150A90();                                   // 0x00150A90
+int GetVideoModeField14150A90();                                   // 0x00150A90
 void func_001A4D78(int, int, int);                     // 0x001A4D78
-void *func_00142C78(int, int, int);                    // 0x00142C78
+void *CreateSoundTask142C78(int, int, int);                    // 0x00142C78
 void func_00129DB0();                                  // 0x00129DB0
 extern int data_00258F2C;                              // 0x00258F2C
 extern long data_00258F30;                             // 0x00258F30
@@ -844,8 +844,8 @@ void InitSystem1009B8(int arg0, int arg1, f32 width, f32 height)
     data_00258F30 = 0x11940000;
     for (int i = 0; i < 4; i++)
         func_001C1B50(&data_00258F40[i], i, 0, 0x20);
-    func_001A4D78(func_00150A90(), FloatToInt(width), FloatToInt(height));
-    func_00142C78(arg0, arg1, data_00258F2C);
+    func_001A4D78(GetVideoModeField14150A90(), FloatToInt(width), FloatToInt(height));
+    CreateSoundTask142C78(arg0, arg1, data_00258F2C);
 }
 
 extern int gFrameStart258F24;    // 0x00258F24
@@ -908,7 +908,7 @@ void *func_00101D08(char *arg0, f32 fparg0)
         *(int *)(arg0 + 0x14) = ArrayCreate1BB0E0__Fii(4, 1);
         *(int *)(arg0 + 0x18) = ArrayCreate1BB0E0__Fi(4);
         func_00126198__FiPvT1(0xD, (void *)func_0010BD68__FP12UnkMsg10BD68, 0);
-        func_0010BE20__Fv();
+        SetField50ToOwnField6010BE20__Fv();
         func_0010B1A8(arg0 + 0x14);
         if (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0x14)) == 0)
         {

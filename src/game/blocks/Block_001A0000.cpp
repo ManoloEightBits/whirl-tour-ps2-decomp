@@ -5,8 +5,8 @@
 // Functions of 0x001A0000..0x001A3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_0019F370();         // 0x0019F370
-void func_001A0210(int, u64); // 0x001A0210
+void FlushChain19F370();         // 0x0019F370
+void SendGsReg1A0210(int, u64); // 0x001A0210
 
 void EmptyStub1A0400()
 {
@@ -18,13 +18,13 @@ void EmptyStub1A0408()
 
 void func_001A0410()
 {
-    func_001A0210(0x1A, 0);
-    func_001A0210(0x1B, 0);
+    SendGsReg1A0210(0x1A, 0);
+    SendGsReg1A0210(0x1B, 0);
 }
 
 void func_001A0440()
 {
-    func_001A0210(0x1A, 1);
+    SendGsReg1A0210(0x1A, 1);
 }
 
 void EmptyStub1A3610()
@@ -33,7 +33,7 @@ void EmptyStub1A3610()
 
 void func_001A3618()
 {
-    func_0019F370();
+    FlushChain19F370();
 }
 
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
@@ -476,7 +476,7 @@ void gluPerspective(f32 fovy, f32 aspect, f32 zNear, f32 zFar)
 extern f32 data_00266000[];
 void func_0019CBC8(int, int); // 0x0019CBC8
 
-void func_001A02E8(int arg0, const f32 *arg1, int arg2)
+void DrawMeshWithMatrix1A02E8(int arg0, const f32 *arg1, int arg2)
 {
     glLoadMatrixf(data_00266000);
     glMultMatrixf(arg1);
@@ -488,7 +488,7 @@ struct Obj1A08C0
     char pad00[8];
     int mField08;
 };
-Obj1A08C0 *func_001A08C0(Obj1A08C0 *arg0, int arg1)
+Obj1A08C0 *CheckVramBlock1A08C0(Obj1A08C0 *arg0, int arg1)
 {
     Obj1A08C0 *r = arg0;
     if (r != 0 && r->mField08 == arg1)
@@ -500,7 +500,7 @@ struct Obj1A05C0
     char pad00[8];
     unsigned int mField08;
 };
-void func_001A05C0(Obj1A05C0 *arg0, unsigned int arg1)
+void FreeVramBlock1A05C0(Obj1A05C0 *arg0, unsigned int arg1)
 {
     if (arg0 != 0 && arg0->mField08 == arg1)
         arg0->mField08 = 0xFFFFFFFF;
@@ -511,19 +511,19 @@ struct Obj1A0898
     char pad00[8];
     unsigned int mField08;
 };
-void func_001A0898(Obj1A0898 *arg0, unsigned int arg1)
+void FreeVramBlock1A0898(Obj1A0898 *arg0, unsigned int arg1)
 {
     if (arg0 != 0 && arg0->mField08 == arg1)
         arg0->mField08 = 0xFFFFFFFF;
 }
 
-void func_001A08E0(Obj1A0898 *arg0, unsigned int arg1)
+void FreeVramBlock1A08E0(Obj1A0898 *arg0, unsigned int arg1)
 {
     if (arg0 != 0 && arg0->mField08 == arg1)
         arg0->mField08 = 0xFFFFFFFF;
 }
 
-void func_001A0568()
+void InitVramBlocks1A0568()
 {
     data_00266080 = 0;
     data_00266084 = 0;
@@ -544,7 +544,7 @@ struct S1A05E8
     char pad00[8];
     int mField08;
 };
-int func_001A05E8(S1A05E8 *a, int b, s64 *out)
+int GetVramBlockValue1A05E8(S1A05E8 *a, int b, s64 *out)
 {
     S1A05E8 *v = 0;
     if (a != 0)
@@ -576,7 +576,7 @@ void SendGifChain1A0B18(unsigned int arg0)
     *(volatile unsigned int *)0x1000A000 = 0x105;
     asm("sync");
 }
-void func_001A0AA8(unsigned int arg0, int arg1)
+void SendGifDma1A0AA8(unsigned int arg0, int arg1)
 {
     FlushCache(0);
     *(volatile unsigned int *)0x1000A010 = arg0 & 0x0FFFFFFF;
@@ -585,7 +585,7 @@ void func_001A0AA8(unsigned int arg0, int arg1)
     asm("sync");
 }
 
-int func_001A0BE8()
+int IsPacketNearlyFull1A0BE8()
 {
     return (unsigned int)(data_002670A0.mLimit04 - 0xA000) < (unsigned int)data_002670A0.mPtr08;
 }
@@ -607,7 +607,7 @@ unsigned int func_001A04B8(int w, int h, unsigned int fmt)
 }
 #endif
 
-void func_001A0720()
+void ResetVramBlocks1A0720()
 {
     data_00266080 = 0;
     data_00266084 = 0;
@@ -621,14 +621,14 @@ void func_001A0720()
     }
 }
 
-void func_001A0618(int arg0Int, int arg1)
+void FreeVramBlock1A0618(int arg0Int, int arg1)
 {
     Obj1A05C0 *arg0 = (Obj1A05C0 *)arg0Int;
     if (arg0 != 0 && arg0->mField08 == (unsigned int)arg1)
         arg0->mField08 = 0xFFFFFFFF;
 }
 
-void func_001A0B78(int arg0)
+void StartVif1Dma1A0B78(int arg0)
 {
     arg0 &= 0x0FFFFFFF;
     FlushCache(0);
@@ -640,7 +640,7 @@ void func_001A0B78(int arg0)
     asm("sync");
 }
 
-void func_001A0700(u8 *arg0)
+void ClearVramBlock1A0700(u8 *arg0)
 {
     *(s16 *)(arg0 + 0xE) = 0;
     *(s64 *)arg0 = 0;
@@ -652,7 +652,7 @@ void func_001A0700(u8 *arg0)
 // 0x001A24D0
 // NON_MATCHING: 73 instructions of 72, 24 lines differ, all from one thing: for the copy at the end the game adds 0x630 to the address of the element
 // it already has, and ours keeps `i * 0x48` in a fourth saved register. Tried the address written by hand, pointers, inline functions and `do { } while (0)` (about 600 forms).
-void func_001A0618(int, int); // 0x001A0618
+void FreeVramBlock1A0618(int, int); // 0x001A0618
 extern "C" void glDeleteTextures(int n, const int *textures)
 {
     int id = *textures;
@@ -668,7 +668,7 @@ extern "C" void glDeleteTextures(int n, const int *textures)
     }
     if (found)
     {
-        func_001A0618(data_00267140.mTextures[i].mField44, data_00267140.mTextures[i].mName);
+        FreeVramBlock1A0618(data_00267140.mTextures[i].mField44, data_00267140.mTextures[i].mName);
         if (data_00267140.mTextures[i].mField38 != 0)
         {
             data_00267140.mTextures[i].mField38 = 0;
@@ -689,7 +689,7 @@ extern char data_002A72D8[];
 extern char data_002A72E0[];
 extern char data_002A72E8[];
 
-void func_001A0778()
+void PrintVramBlocks1A0778()
 {
     printf(data_002A72A0, data_00266080, data_00266084);
     for (u32 i = 0; i < (u32)data_00266088; i++)
@@ -748,7 +748,7 @@ extern "C" void func_001A0298()
 #define GIF_CTRL (*(volatile int *)0x1000A000)
 
 // 0x001A0340: sets where the depth buffer is, at once
-void func_001A0340(int zbp)
+void SetDepthBuffer1A0340(int zbp)
 {
     do
     {
@@ -762,7 +762,7 @@ void func_001A0340(int zbp)
     *p++ = (s64)(zbp | 0x1000000);
     *p++ = 0x4E;
     data_002670A0.mCur14 = p;
-    func_001A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
+    SendGifDma1A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
     do
     {
     } while (GIF_CTRL & 0x100);
@@ -798,7 +798,7 @@ static inline void FreePieces(u32 start, u32 count)
 }
 
 // 0x001A0908: the same as a function (calling the inline one gives other registers)
-void func_001A0908(u32 start, u32 count)
+void FreeVramRange1A0908(u32 start, u32 count)
 {
     u32 i = data_00266080;
     while (i != data_00266084)
@@ -829,7 +829,7 @@ void func_001A0908(u32 start, u32 count)
 extern Ent266090 data_00267090;
 
 // 0x001A09D0: describes a piece that is not in the ring, and frees the ones that it overlaps
-Ent266090 *func_001A09D0(int arg0, u32 id, u64 value, u32 start, u32 count)
+Ent266090 *AllocVramRange1A09D0(int arg0, u32 id, u64 value, u32 start, u32 count)
 {
     Ent266090 *piece = &data_00267090;
     piece->mField00 = value;
@@ -1232,7 +1232,7 @@ void GLInitState1A0C10()
 extern u32 data_00265D30;
 void func_0019D588();
 void func_0019DAC0(int);
-void func_0019F370();
+void FlushChain19F370();
 void func_0019E558();
 
 #ifdef NON_MATCHING
@@ -1366,8 +1366,8 @@ extern "C" void glEnd(void)
     } while (count != 0);
     *data_002670A0.mPtr08++ = 0x10000000ULL;
     *data_002670A0.mPtr08++ = 0x1300000017000000ULL;
-    if (func_001A0BE8() != 0)
-        func_0019F370();
+    if (IsPacketNearlyFull1A0BE8() != 0)
+        FlushChain19F370();
 }
 #endif
 

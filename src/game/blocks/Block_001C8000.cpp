@@ -185,7 +185,7 @@ void func_001CB6C0()
     func_001CA270(1, 0xFFFF);
 }
 
-void func_001D8258(UnkObj1D8258 *arg0)
+void SetInlinePtr1D8258(UnkObj1D8258 *arg0)
 {
     arg0->mField00 = 1;
     arg0->mField04 = (int)arg0 + 8;
@@ -220,7 +220,7 @@ void func_001CB310(void *, UnkObj1CB310 *arg1)
     func_0020B298(s1->mSub10 + 0x64, s1->mField00);
 }
 
-extern "C" void func_001FC4A0__FP12UnkObj1FC4A0Pi(void *);
+extern "C" void RemoveEvent1FC4A0__FP12UnkObj1FC4A0Pi(void *);
 
 struct UnkVec1C9B90
 {
@@ -254,7 +254,7 @@ void func_001C9B90(void *arg0Void, void *arg1Void)
     char *arg1 = (char *)arg1Void;
     if (*(int *)arg1 != 0xFFFF)
     {
-        func_001FC4A0__FP12UnkObj1FC4A0Pi(*(void **)(*(char **)(arg0 + 4) + 4));
+        RemoveEvent1FC4A0__FP12UnkObj1FC4A0Pi(*(void **)(*(char **)(arg0 + 4) + 4));
         *(int *)arg1 = 0xFFFF;
     }
     char *p74 = *(char **)(arg1 + 0x74);
@@ -414,7 +414,7 @@ struct UnkNode1CA8C8
     UnkParent1CA8C8 *mParent10;
 };
 
-void func_001CA8C8(UnkNode1CA8C8 *arg0)
+void UnlinkFromList1CA8C8(UnkNode1CA8C8 *arg0)
 {
     if (arg0->mNext08 != 0)
         arg0->mNext08->mPrev0C = arg0->mPrev0C;
@@ -427,7 +427,7 @@ void func_001CA8C8(UnkNode1CA8C8 *arg0)
     }
 }
 
-void func_001CA928(UnkNode1CA8C8 *arg0)
+void UnlinkFromList1CA928(UnkNode1CA8C8 *arg0)
 {
     if (arg0->mNext08 != 0)
         arg0->mNext08->mPrev0C = arg0->mPrev0C;
@@ -442,17 +442,17 @@ void func_001CA928(UnkNode1CA8C8 *arg0)
 
 extern "C" void *memset(void *, int, u32);
 
-void *func_001CA3C8(char *arg0, int arg1)
+void *GetElem1C1CA3C8(char *arg0, int arg1)
 {
     return arg0 + (arg1 * 0x1C + 0x18);
 }
 
-void *func_001CA3E0(char *arg0, int arg1)
+void *GetElem1C1CA3E0(char *arg0, int arg1)
 {
     return arg0 + (arg1 * 0x1C + 0x18);
 }
 
-void *func_001CA798(char *arg0, int arg1)
+void *GetElem1C1CA798(char *arg0, int arg1)
 {
     return arg0 + (arg1 * 0x1C + 0x18);
 }
@@ -494,7 +494,7 @@ void *func_001CB580(char *arg0, int arg1)
     return arg0;
 }
 
-int func_001CA5C8(int arg0, int arg1)
+int GetElem101CA5C8(int arg0, int arg1)
 {
     int a = (arg1 << 4) + 0x18;
     return arg0 + a;
@@ -685,7 +685,7 @@ f32 IVP_3D_Solver_PK_KK_Slot1_001CB6E0(const char *arg0, const void *arg1, const
 struct Time1C98C8 { f32 whole, part; };
 extern "C" char *func_001EB550(int, int *, int *, int, int);
 extern "C" void func_001F1220__FPv(void *);
-extern "C" void func_0020A250__FP12UnkObj209EB8(void *);
+extern "C" void Free20A250__FP12UnkObj209EB8(void *);
 
 // Starts a second contact at the place of the first one and hands its push over to it.
 void func_001C98C8(int arg0, char *arg1, f32 arg2)
@@ -722,7 +722,7 @@ void func_001C98C8(int arg0, char *arg1, f32 arg2)
     }
     char *arena = *(char **)(*(char **)(arg1 + 0x14) + 0xA4);
     (*(u16 *)(arena + 0x10))--;
-    func_0020A250__FP12UnkObj209EB8(arena);
+    Free20A250__FP12UnkObj209EB8(arena);
 }
 
 extern "C" char data_002A9B20[];
@@ -999,7 +999,7 @@ struct UnkObj1CA358
     s16 mField1A;
 };
 
-void func_001CA358(UnkObj1CA358 *arg0, char *arg1)
+void SetOffset181CA358(UnkObj1CA358 *arg0, char *arg1)
 {
     arg0->mOffset18 = arg1 - (char *)arg0;
 }
@@ -1040,7 +1040,7 @@ struct UnkPair1CA7B0
     UnkSide1CA7B0 mSides18[2];
 };
 
-UnkSide1CA7B0 *func_001CA7B0(UnkPair1CA7B0 *arg0, int arg1)
+UnkSide1CA7B0 *GetSide1CA7B0(UnkPair1CA7B0 *arg0, int arg1)
 {
     return &arg0->mSides18[((int)(*(unsigned long *)((char *)arg0 + 0x10) >> 40) & 3) ^ arg1];
 }

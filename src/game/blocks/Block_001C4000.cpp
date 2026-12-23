@@ -344,12 +344,12 @@ void ActionQuatSlerp1C4788(int arg0, int arg1, int arg2)
     QuatSlerp1B4390(arg2, arg0 + 4, arg1 + 4);
 }
 
-int func_001C47D8(int arg0)
+int GetTrackTypeFn041C47D8(int arg0)
 {
     return data_002A8E30[arg0].mField04;
 }
 
-int func_001C47F8(int arg0)
+int GetTrackTypeFn081C47F8(int arg0)
 {
     return data_002A8E30[arg0].mField08;
 }
@@ -428,7 +428,7 @@ int func_001C5070(int (*arg0)(int, int *, int), int arg1)
     return sp0;
 }
 
-void func_001C59C0(f32 *out, const f32 *in)
+void Mat3Inverse1C59C0(f32 *out, const f32 *in)
 {
     f32 c00 = in[4] * in[8] - in[5] * in[7];
     out[0] = c00;
@@ -521,7 +521,7 @@ void ScaleMat3x3_1C5EF8(f32 *out, f32 *in, f32 scale)
         out[i] = scale * in[i];
 }
 
-void func_001C60D8(f32 *arg0, f32 *arg1)
+void Mat3FromAxisAngle1C60D8(f32 *arg0, f32 *arg1)
 {
     f32 c = Cos1B19E8(arg1[3]);
     f32 s = Sin1B1910(arg1[3]);
@@ -883,7 +883,7 @@ void *func_001C6DD0(char *arg0, int arg1)
     return arg0;
 }
 
-void func_001C5928(Vec3f *arg0, f32 *arg1)
+void RotateThreeVecs1C5928(Vec3f *arg0, f32 *arg1)
 {
     for (int i = 0; i < 3; i++)
     {
@@ -899,7 +899,7 @@ void func_001C5928(Vec3f *arg0, f32 *arg1)
     }
 }
 
-int func_001C47B8(int arg0)
+int GetTrackTypeFn001C47B8(int arg0)
 {
     return data_002A8E30[arg0].mField00;
 }
@@ -954,7 +954,7 @@ struct UnkVec1C6CA8
     UnkFilter1C6CA8 * at(int i) { return mElems04[i]; }
 };
 
-int func_001C6CA8(char *arg0, int arg1, int arg2)
+int IVP_Meta_Collision_Filter_Slot1_001C6CA8(char *arg0, int arg1, int arg2)
 {
     int ret = 1;
     for (int i = ((UnkVec1C6CA8 *)(arg0 + 8))->len() - 1; i >= 0; i--)

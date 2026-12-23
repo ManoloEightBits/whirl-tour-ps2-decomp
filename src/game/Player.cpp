@@ -239,17 +239,17 @@ void Player::Action17F728()
 
 void Player::Action17E468()
 {
-    mScooter->func_0017E468();
+    mScooter->ClearStateFlag1000017E468();
 }
 
 void Player::Action17E450()
 {
-    mScooter->func_0017E450();
+    mScooter->SetStateFlag1000017E450();
 }
 
 int Player::Action17E478()
 {
-    return mScooter->func_0017E478();
+    return mScooter->GetStateFlag1000017E478();
 }
 
 int Player::IsScooterState4()

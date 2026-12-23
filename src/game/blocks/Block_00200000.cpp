@@ -202,7 +202,7 @@ int func_00201C48(int *arg0)
     return *arg0;
 }
 
-void func_00201F10(int arg0, UnkCount201F10 *arg1)
+void HashInsertAndRef201F10(int arg0, UnkCount201F10 *arg1)
 {
     do { HashInsert20D160(arg0, (int)arg1, func_002020F8()); arg1->mCount04 = arg1->mCount04 + 1; } while (0);
 }
@@ -223,7 +223,7 @@ UnkObj201F60 *func_00201F60(int arg0, int arg1)
 int func_002020F8();               // 0x002020F8
 void func_0020DB00(int, int, int); // 0x0020DB00
 
-void func_00201FD8(int arg0, int arg1)
+void HashFindByKey201FD8(int arg0, int arg1)
 {
     func_0020DB00(arg0, arg1, func_002020F8());
 }
@@ -553,7 +553,7 @@ extern "C" int func_0020CF80__FPCc(const char *);
 extern "C" int func_0020DB00__Fiii(int, void *, int);
 extern "C" int func_002020F8__FiPv(int, void *);
 extern "C" f32 func_0020D048__Fi(int);
-extern "C" void *func_002032F8__FP18IVP_U_Active_FloatPCcf(void *, const char *, f32);
+extern "C" void *InitActiveFloat2032F8__FP18IVP_U_Active_FloatPCcf(void *, const char *, f32);
 extern char data_002AC208[];
 extern char data_002AC1C0[];
 
@@ -607,7 +607,7 @@ void *func_002027A8(void *arg0Void, char *arg1)
     if ((u32)((u8)arg1[pos] - '0') < 10U)
     {
         void *s0_2 = new Unk2032F8;
-        void *v0_2 = func_002032F8__FP18IVP_U_Active_FloatPCcf(s0_2, arg1, func_0020D048__Fi((int)arg1));
+        void *v0_2 = InitActiveFloat2032F8__FP18IVP_U_Active_FloatPCcf(s0_2, arg1, func_0020D048__Fi((int)arg1));
         var_v0 = v0_2;
         ((UnkObj2027A8 *)arg0)->Add(var_v0);
         return var_v0;

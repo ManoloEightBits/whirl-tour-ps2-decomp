@@ -46,7 +46,7 @@ struct UnkObj136D78
     char field_0x0[0x6C];
     int mField6C;         // 0x6C
 
-    void Method136D78();  // 0x00136D78
+    void EndTaskField6C136D78();  // 0x00136D78
 };
 
 struct UnkObj136FC0
@@ -94,17 +94,17 @@ struct UnkObj136D98
 };
 
 void func_0012EAF8();             // 0x0012EAF8
-void func_00168D28();             // 0x00168D28
+void FreeQuadArrayList168D28();             // 0x00168D28
 void Release198F38(void *);       // 0x00198F38
 void StopStream143170(void *, int);  // 0x00143170
 void FreePlayerList12F470(void *);       // 0x0012F470
-struct UnkObj12E7D8 { void Method12E7D8(); }; // 0x0012E7D8
+struct UnkObj12E7D8 { void EndTaskField1412E7D8(); }; // 0x0012E7D8
 void func_0013C000(void *);       // 0x0013C000
 void SceneRootDestroy198210(int);          // 0x00198210
 void func_00101E58(void *, int);  // 0x00101E58
-void func_00139730(void *, int);  // 0x00139730
+void DestroyItems139730(void *, int);  // 0x00139730
 void func_00139FB8(void *, int);  // 0x00139FB8
-void func_0013FC20(void *, int);  // 0x0013FC20
+void DestroyItems13FC20(void *, int);  // 0x0013FC20
 void func_00187A00(void *, int);  // 0x00187A00
 
 struct UnkObj134530
@@ -153,8 +153,8 @@ struct UnkObj1BDCE8
 
 #include "game/GameCtx.h"
 
-int func_001560C0();   // 0x001560C0
-int func_00156088();   // 0x00156088
+int IsMode0Or31560C0();   // 0x001560C0
+int GetKind1LevelTable2A2CB8156088();   // 0x00156088
 
 struct UnkObj135CE8
 {
@@ -291,7 +291,7 @@ struct UnkObj135ED8
 void func_00134530(int unused, UnkObj134530 *arg1)
 {
     func_0012EAF8();
-    func_00168D28();
+    FreeQuadArrayList168D28();
     if (arg1->mField6C != 0)
         Release198F38(arg1->mField6C);
     if (arg1->mField2C != 0)
@@ -299,7 +299,7 @@ void func_00134530(int unused, UnkObj134530 *arg1)
     if (arg1->mField14 != 0)
         FreePlayerList12F470(arg1->mField14);
     if (arg1->mField10 != 0)
-        arg1->mField10->Method12E7D8();
+        arg1->mField10->EndTaskField1412E7D8();
     if (arg1->mField64 != 0)
         func_0013C000(arg1->mField64);
     if (arg1->mField18 != 0)
@@ -309,11 +309,11 @@ void func_00134530(int unused, UnkObj134530 *arg1)
     if (arg1->mField0C != 0)
         func_00101E58(arg1->mField0C, 3);
     if (arg1->mField78 != 0)
-        func_00139730(arg1->mField78, 3);
+        DestroyItems139730(arg1->mField78, 3);
     if (arg1->mFieldBC != 0)
         func_00139FB8(arg1->mFieldBC, 3);
     if (arg1->mField120 != 0)
-        func_0013FC20(arg1->mField120, 3);
+        DestroyItems13FC20(arg1->mField120, 3);
     if (arg1->mField108 != 0)
         func_00187A00(arg1->mField108, 3);
     if (arg1->mField10C != 0)
@@ -426,11 +426,11 @@ int func_00135CE8(UnkObj135CE8 *arg0)
     {
         if (arg0->mFieldB8 == 0)
         {
-            if (func_001560C0() != 0)
+            if (IsMode0Or31560C0() != 0)
             {
                 if (arg0->mFieldBC != 0)
                 {
-                    int idx = func_00156088();
+                    int idx = GetKind1LevelTable2A2CB8156088();
                     GameCtx *g = gGameCtx262250;
                     if (g->mCharacterOpen510[idx] == 0 || (g->mLevel14 == 6 && g->mField54C == 0))
                         r = 1;
@@ -592,7 +592,7 @@ void Action1BDE60(int arg0)
     SplitWholeAndFraction1BDE60(arg0 + 0xC);
 }
 
-void UnkObj136D78::Method136D78()
+void UnkObj136D78::EndTaskField6C136D78()
 {
     EndTask1BCAC0(mField6C);
 }
@@ -609,7 +609,7 @@ void UnkObj136D98::PushBack3_136D98(int arg1)
     }
 }
 
-void func_00141470();   // 0x00141470
+void StopAndDestroyAllSounds141470();   // 0x00141470
 void func_00126138(int); // 0x00126138
 
 void func_00136E80(UnkObj136E80 *arg0)
@@ -617,7 +617,7 @@ void func_00136E80(UnkObj136E80 *arg0)
     UnkCb136E80 cb = arg0->mSub00->mCb18E0;
     if (cb != 0)
         cb(arg0->mField6C, arg0);
-    func_00141470();
+    StopAndDestroyAllSounds141470();
     func_00126138(0);
 }
 
@@ -649,8 +649,8 @@ void func_00137818(UnkObj137818 *arg0)
 }
 
 void PrintTextAt199358(f32, f32, const char *, ...); // 0x00199358
-void func_00199458(f32, f32);                    // 0x00199458
-void func_001994D0(f32, f32, f32, f32);          // 0x001994D0
+void SetTwoFloats2659E0199458(f32, f32);                    // 0x00199458
+void SetClearColor1994D0(f32, f32, f32, f32);          // 0x001994D0
 
 // A w x h box at (x, y) filled to `fill` (across, or upwards when flags & 1) with a gradient from (r0, g0, b0)
 // to (r1, g1, b1), a black outline, and `label` printed at (tx, ty) when there is one.
@@ -710,8 +710,8 @@ void DrawFillBox137838(const char *label, int flags, f32 x, f32 y, f32 w, f32 h,
     if (label != 0)
     {
         glTranslatef(tx, ty, 0.0f);
-        func_00199458(10.0f, 10.0f);
-        func_001994D0(0.0f, 0.0f, 0.0f, 1.0f);
+        SetTwoFloats2659E0199458(10.0f, 10.0f);
+        SetClearColor1994D0(0.0f, 0.0f, 0.0f, 1.0f);
         PrintTextAt199358(0.0f, 0.0f, label);
     }
     glPopMatrix();
@@ -723,17 +723,17 @@ struct UnkObj1BCAC0;
 struct SceneRoot198158;
 void EndTaskChildren1BCBB8(UnkObj1BCAC0 *); // 0x001BCBB8
 extern "C" void SplitWholeAndFraction1BDE60__Fi(void *, f32); // 0x001BDE60
-void func_001B6358(int); // 0x001B6358
+void DestroyItemLists1B6358(int); // 0x001B6358
 void Action1974D8At14EC80(int); // 0x0014EC80
 void Action1974D8At14E9B0(int); // 0x0014E9B0
-void func_00171178(); // 0x00171178
-void func_00142368(); // 0x00142368
+void DestroyGlobalArrays171178(); // 0x00171178
+void DestroySoundEffects142368(); // 0x00142368
 void SilenceAllChannels141420(); // 0x00141420
-void func_001265D0(); // 0x001265D0
+void DestroyNameTables1265D0(); // 0x001265D0
 void SceneRootClear198158(SceneRoot198158 *); // 0x00198158
 extern "C" int func_00115F58__Fv(int); // 0x00115F58
 void func_001515B8(int, f32, f32); // 0x001515B8
-void func_00141470(); // 0x00141470
+void StopAndDestroyAllSounds141470(); // 0x00141470
 void func_00126138(int); // 0x00126138
 void SceneRootDestroy198210(SceneRoot198158 *); // 0x00198210
 extern "C" void func_00115BB0__Fv(int); // 0x00115BB0
@@ -768,14 +768,14 @@ extern "C" void func_00136EC0__FP12UnkObj136EC0(void *, UnkObj136EC0 *arg0)
     }
     EndTaskChildren1BCBB8(arg0->mObj6C);
     SplitWholeAndFraction1BDE60__Fi(arg0->mField0C, 0.0f);
-    func_001B6358(arg0->mField20);
+    DestroyItemLists1B6358(arg0->mField20);
     arg0->mField20 = 0;
     Action1974D8At14EC80(arg0->mField34);
     Action1974D8At14E9B0(arg0->mField38);
-    func_00171178();
-    func_00142368();
+    DestroyGlobalArrays171178();
+    DestroySoundEffects142368();
     SilenceAllChannels141420();
-    func_001265D0();
+    DestroyNameTables1265D0();
     SceneRootClear198158(arg0->mRoot1C);
     int v = func_00115F58__Fv(arg0->mField18);
     arg0->mField34 = 0;
@@ -786,7 +786,7 @@ extern "C" void func_00136EC0__FP12UnkObj136EC0(void *, UnkObj136EC0 *arg0)
     {
         arg0->mSub00->mCb18E0(arg0->mObj6C, arg0);
     }
-    func_00141470();
+    StopAndDestroyAllSounds141470();
     func_00126138(0);
     SceneRootDestroy198210(arg0->mRoot1C);
     func_00115BB0__Fv(arg0->mField18);
@@ -848,7 +848,7 @@ void func_00137730(UnkObj137730 *arg0)
 }
 #endif
 
-void func_00136DC0(UnkObj136EC0 *arg0)
+void EndGameTaskChildren136DC0(UnkObj136EC0 *arg0)
 {
     if (arg0->mSub00->mCb18DC != 0)
     {
@@ -856,14 +856,14 @@ void func_00136DC0(UnkObj136EC0 *arg0)
     }
     EndTaskChildren1BCBB8(arg0->mObj6C);
     SplitWholeAndFraction1BDE60__Fi(arg0->mField0C, 0.0f);
-    func_001B6358(arg0->mField20);
+    DestroyItemLists1B6358(arg0->mField20);
     arg0->mField20 = 0;
     Action1974D8At14EC80(arg0->mField34);
     Action1974D8At14E9B0(arg0->mField38);
-    func_00171178();
-    func_00142368();
+    DestroyGlobalArrays171178();
+    DestroySoundEffects142368();
     SilenceAllChannels141420();
-    func_001265D0();
+    DestroyNameTables1265D0();
     SceneRootClear198158(arg0->mRoot1C);
     int v = func_00115F58__Fv(arg0->mField18);
     arg0->mField38 = 0;
@@ -1042,7 +1042,7 @@ void func_00136628(char *arg0, char *arg1)
         {
             *(int *)(arg1 + 4) &= 0xFFFFFF;
             do { *(int *)(arg1 + 4) |= 0x10000000; } while (0);
-            func_00136DC0((UnkObj136EC0 *)arg1);
+            EndGameTaskChildren136DC0((UnkObj136EC0 *)arg1);
             *(u32 *)(arg1 + 8) = 3;
         }
         if (*(int *)(arg1 + 4) & 0x20000000)
@@ -1154,8 +1154,8 @@ void func_001BCD80(void *, int);
 void func_00136628(char *, char *);
 u32 HashStringCRC32(const char *);
 int FindResourceOfType3_1262E0(int);
-int func_00198090(int);
-f32 func_00150AB8();
+int CreateSceneRoot198090(int);
+f32 GetVideoModeField18150AB8();
 int func_00115908(f32);
 
 #ifdef NON_MATCHING
@@ -1200,10 +1200,10 @@ void *func_00136910(int arg0)
         *(int *)(s0 + 0x68) = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | ls_ring"));
         *(void **)(s0 + 0x6C) = 0;
         *(int *)(s0 + 0x70) = 0;
-        *(int *)(s0 + 0x1C) = func_00198090(0);
+        *(int *)(s0 + 0x1C) = CreateSceneRoot198090(0);
         do
         {
-            *(int *)(s0 + 0x18) = func_00115908(func_00150AB8());
+            *(int *)(s0 + 0x18) = func_00115908(GetVideoModeField18150AB8());
             *(char **)(s0 + 0x6C) = v0;
             *(void **)(v0 + 0xC) = (void *)&func_00136EC0__FP12UnkObj136EC0;
         } while (0);
@@ -1325,7 +1325,7 @@ void func_00136C90(char *arg0, int arg1)
     *(int *)(arg0 + 0x70) = 0;
 }
 
-void func_00136BD0(f32 *arg0, f32 dt)
+void StepValueTowardLimit136BD0(f32 *arg0, f32 dt)
 {
     f32 rate = arg0[3];
     arg0[4] += dt;
@@ -1641,15 +1641,15 @@ struct Game136A68
 void func_001BDE60(void *, f32);
 int InitObj25E73C_1513F8();
 void Nop138918(void *);
-int func_00126168(int);
+int CountResourcesOfType126168(int);
 void func_00126198(int, void (*)(), void *);
 void func_00137230();
 void func_00137000(void *);
 void func_00137730(UnkObj137730 *);
 void *func_00142320(); // makes the object at 0x0025E5DC the first time and returns it
-int func_0014CDC0(int);
+int CreateStaticEnvNode14CDC0(int);
 void func_0014D2E0(int);
-int func_0014EB68(int);
+int CreateDynamicEnvNode14EB68(int);
 void func_001712D0();
 void func_00198330(void *, int);
 int func_001B6218(int, int, int);
@@ -1660,12 +1660,12 @@ void func_00136A68(void *arg0)
     Game136A68 *game = (Game136A68 *)arg0;
     func_001BDE60(game->mTimer0C, 0.0f);
     func_00137730((UnkObj137730 *)arg0);
-    int count = 10 > func_00126168(7) ? 10 : func_00126168(7);
-    count = count > func_00126168(13) ? count : func_00126168(13);
+    int count = 10 > CountResourcesOfType126168(7) ? 10 : CountResourcesOfType126168(7);
+    count = count > CountResourcesOfType126168(13) ? count : CountResourcesOfType126168(13);
     game->mField20 = func_001B6218(20, 80, 20);
     Nop138918(arg0);
-    game->mField38 = func_0014CDC0(count);
-    game->mField34 = func_0014EB68(count);
+    game->mField38 = CreateStaticEnvNode14CDC0(count);
+    game->mField34 = CreateDynamicEnvNode14EB68(count);
     func_001712D0();
     func_00126198(13, func_00137230, arg0);
     func_0014D2E0(game->mField38);

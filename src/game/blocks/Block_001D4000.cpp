@@ -254,7 +254,7 @@ struct Obj1D68C8
     UnkPtrVec mVec10;
     char mInline18[8];
 };
-void func_001D68C8(Obj1D68C8 *arg0, int arg1)
+void IVP_U_Set_Active_IVP_Mindist_Base_Slot2_001D68C8(Obj1D68C8 *arg0, int arg1)
 {
     arg0->mVptr0C = data_002AA040;
     for (int i = arg0->mVec10.Count() - 1; i >= 0; i--)
@@ -680,7 +680,7 @@ struct Vec3f_1D40C0
     f32 z;
 };
 
-int func_001D40C0(UnkObj1D40C0 *arg0, Vec3f_1D40C0 *arg1, f32 arg2)
+int BoxNearPoint1D40C0(UnkObj1D40C0 *arg0, Vec3f_1D40C0 *arg1, f32 arg2)
 {
     f32 d[3];
     d[0] = fabsf(arg1->x - arg0->x);
@@ -888,14 +888,14 @@ f32 func_001D6F40(char *arg0, const void *arg1, const void *arg2)
 
 extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(void *, void *, void *);
 extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
-extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
-extern "C" void func_001FDFC8__FP14UnkCache1FDA70PvT1(void *, void *, void *);
+extern "C" int *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" void CacheRotateVec1FDFC8__FP14UnkCache1FDA70PvT1(void *, void *, void *);
 
 // Brings the position cache of an object up to date and returns it.
 static inline int *GetCache1D41A8(char *o)
 {
     if (*(int **)(o + 0x40) == 0)
-        *(int **)(o + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
+        *(int **)(o + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
     if (*(u8 *)(o + 0x78) < 8)
     {
         if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
@@ -910,7 +910,7 @@ char *func_001D41A8(char *arg0, char *arg1, char *arg2)
     *(char **)(arg0 + 0x44) = arg2;
     int *cache = GetCache1D41A8(arg2);
     CacheRowsMulPoint1FDEF8__FPCcPCvPv(cache, arg1 + 0x10, arg0);
-    func_001FDFC8__FP14UnkCache1FDA70PvT1(cache, arg1 + 0x40, arg0 + 0x30);
+    CacheRotateVec1FDFC8__FP14UnkCache1FDA70PvT1(cache, arg1 + 0x40, arg0 + 0x30);
     *(f32 *)(arg0 + 0x48) = *(f32 *)(arg1 + 0x50);
     VuAddScaled(arg0 + 0x20, arg0, arg0 + 0x30, *(f32 *)(arg0 + 0x48));
     VuCopy(arg0 + 0x10, arg0);
@@ -962,7 +962,7 @@ void func_001D7070(char *arg0, const void *arg1, f32 arg2, f32 arg3)
 
 #include "common/vu0.h"
 
-extern "C" void *func_0020A2E8__FPvi(void *, int);
+extern "C" void *Malloc20A2E8__FPvi(void *, int);
 extern "C" void QuatConjMul20C488__FPvPCfPCv(void *, const f32 *, const void *);
 extern "C" void func_0020B8F0__FiPvT1f(void *, void *, void *, f32);
 void QuatToMatrix20B428(const f32 *, f32 *);
@@ -982,7 +982,7 @@ static inline void *Alloc1D7520(char *arena)
     char *cur = *(char **)(arena + 8);
     char *next = (char *)(((u64)(cur + 0x30) + 0x1F) & 0xFFFFFFE0ULL);
     if ((u32)next >= *(u32 *)(arena + 0xC))
-        return func_0020A2E8__FPvi(arena, 0x30);
+        return Malloc20A2E8__FPvi(arena, 0x30);
     *(char **)(arena + 8) = next;
     return cur;
 }
@@ -1084,7 +1084,7 @@ int CheckCoreAtRest1D7D10(char *arg0, const Time1D7520 *arg1)
 
 extern "C" void func_001C82E0__FiPv(int, void *);
 extern "C" void func_001EB3B8(void *);
-extern "C" void func_001FDD20__FP14UnkObj1FDD20_B(void *);
+extern "C" void DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(void *);
 struct Times1D71F8 { f32 now, step; char *env; };
 
 struct List1D71F8
@@ -1147,12 +1147,12 @@ void PutCoreToSleep1D71F8(char *arg0)
         func_001C82E0__FiPv(*(int *)(*(char **)(arg0 + 0xC) + 0x10), o);
         Stop1D71F8(o + 0x44, now);
         if (*(int *)(o + 0x40) != 0)
-            func_001FDD20__FP14UnkObj1FDD20_B(o);
+            DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(o);
     }
 }
 
 extern "C" void func_00209880(const void *, const void *, void *);
-extern "C" void func_00209708__FPvN20(const void *, const void *, void *);
+extern "C" void MatMul209708__FPvN20(const void *, const void *, void *);
 extern "C" void func_00208B28__Fi(void *);
 extern "C" void func_00206660__FPvN20(const void *, const void *, void *);
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
@@ -1172,17 +1172,17 @@ void func_001D8058(char *arg0, char *arg1, Quat1D7520 *arg2)
         {
             VuMat step;
             func_00209880(p + 0x100, p + 0x1D0, &step);
-            func_00209708__FPvN20(&step, &m, &m);
+            MatMul209708__FPvN20(&step, &m, &m);
         }
     }
     func_00208B28__Fi(&m);
     VuMat turn;
     VuMat to;
-    func_00209708__FPvN20(&m, arg0 + 0x100, &to);
+    MatMul209708__FPvN20(&m, arg0 + 0x100, &to);
     func_00206660__FPvN20(arg0 + 0x100, &to, &turn);
     struct Four { Quat1D7520 q[4]; };
     *(Four *)arg2 = *(Four *)&turn;
-    func_00209708__FPvN20(&m, arg0 + 0x100, arg0 + 0x100);
+    MatMul209708__FPvN20(&m, arg0 + 0x100, arg0 + 0x100);
     VuCopy(arg0 + 0xB0, arg1 + 0xB0);
     MatMulVec209B20__FPvN20(arg1 + 0x100, arg1 + 0xB0, &to);
     MatTransposeMulVec209B60(arg0 + 0x100, &to, arg0 + 0xA0);
@@ -1191,8 +1191,8 @@ void func_001D8058(char *arg0, char *arg1, Quat1D7520 *arg2)
 extern "C" void GetObjectMatrixNow1F3EF8__FPvT0(char *, void *);
 extern "C" void MatFromAxisColumns205EB0__FP9Mat206328PC10Quad206328i(void *, const void *, int);
 extern "C" void func_00206660__FPvN20(const void *, const void *, void *);
-extern "C" void func_002090F0__FP12UnkObj2090F0(void *);
-extern "C" void func_00209708__FPvN20(const void *, const void *, void *);
+extern "C" void MatSetIdentity2090F0__FP12UnkObj2090F0(void *);
+extern "C" void MatMul209708__FPvN20(const void *, const void *, void *);
 
 // Sets up how one object moves in the space of another: the turn and place given, and which of the
 // first three derivatives of each are used.
@@ -1217,13 +1217,13 @@ void func_001D4560(char *arg0, char *arg1, char *arg2, char *arg3, int arg4, int
     {
         *(char **)(arg0 + 0x50) = arg0 + 0x10;
         if (arg3 == 0)
-            func_002090F0__FP12UnkObj2090F0(*(char **)(arg0 + 0x50));
+            MatSetIdentity2090F0__FP12UnkObj2090F0(*(char **)(arg0 + 0x50));
         else if (arg5 == 2 || arg4 == 2)
             MatFromAxisColumns205EB0__FP9Mat206328PC10Quad206328i(*(char **)(arg0 + 0x50), arg3, 2);
         else if (arg5 == 1 || arg4 == 1)
             MatFromAxisColumns205EB0__FP9Mat206328PC10Quad206328i(*(char **)(arg0 + 0x50), arg3, 0);
         else
-            func_002090F0__FP12UnkObj2090F0(*(char **)(arg0 + 0x50));
+            MatSetIdentity2090F0__FP12UnkObj2090F0(*(char **)(arg0 + 0x50));
         if (arg2 != 0)
             VuCopy(arg0 + 0x40, arg2);
         else
@@ -1236,8 +1236,8 @@ void func_001D4560(char *arg0, char *arg1, char *arg2, char *arg3, int arg4, int
     {
         *(char **)(arg0 + 0xE0) = arg0 + 0xA0;
         VuMat out;
-        func_00209708__FPvN20(&both, *(char **)(arg0 + 0x50), &out);
-        func_00209708__FPvN20(&out, arg7, *(char **)(arg0 + 0xE0));
+        MatMul209708__FPvN20(&both, *(char **)(arg0 + 0x50), &out);
+        MatMul209708__FPvN20(&out, arg7, *(char **)(arg0 + 0xE0));
     }
     else
         *(char **)(arg0 + 0xE0) = 0;

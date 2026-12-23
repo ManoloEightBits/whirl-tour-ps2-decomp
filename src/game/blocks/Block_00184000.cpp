@@ -8,7 +8,7 @@
 // Functions of 0x00184000..0x00187FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_00187750(int);    // 0x00187750
+void SetField44AndTimer187750(int);    // 0x00187750
 void MemFree1BD978(void *); // 0x001BD978
 
 // UnkObj185760 (0x00185760): no RTTI; its layout is the fields these methods use.
@@ -45,7 +45,7 @@ struct UnkObj186040
 void UnkObj186040::Method186040()
 {
     mField29C = (int) (mField29C + GetSpinSwitchBonus125630(1));
-    func_00187750(mField0);
+    SetField44AndTimer187750(mField0);
 }
 
 // UnkObj187700 (0x00187700..0x00187768): no RTTI; its layout is the fields these methods use.
@@ -65,13 +65,13 @@ struct UnkObj187700
     int mField50;                // 0x50
     f32 mField54;                // 0x54
 
-    void Method187700(int arg1); // 0x00187700
-    void Method187728(int arg1); // 0x00187728
+    void SetField34AndTimer187700(int arg1); // 0x00187700
+    void SetField3CAndTimer187728(int arg1); // 0x00187728
     void Method187750();         // 0x00187750
-    void Method187768(int arg1); // 0x00187768
+    void SetField50AndTimer187768(int arg1); // 0x00187768
 };
 
-void UnkObj187700::Method187700(int arg1)
+void UnkObj187700::SetField34AndTimer187700(int arg1)
 {
     if (arg1 != mField34)
     {
@@ -80,7 +80,7 @@ void UnkObj187700::Method187700(int arg1)
     }
 }
 
-void UnkObj187700::Method187728(int arg1)
+void UnkObj187700::SetField3CAndTimer187728(int arg1)
 {
     if (arg1 != mField3C)
     {
@@ -95,7 +95,7 @@ void UnkObj187700::Method187750()
     mField48 = 2.0f;
 }
 
-void UnkObj187700::Method187768(int arg1)
+void UnkObj187700::SetField50AndTimer187768(int arg1)
 {
     if (arg1 != 0)
     {
@@ -154,10 +154,10 @@ struct UnkObj187FD0
     int mField0;        // 0x0
     int mField4;        // 0x4
 
-    int Method187FD0(); // 0x00187FD0
+    int NextChoice187FD0(); // 0x00187FD0
 };
 
-int UnkObj187FD0::Method187FD0()
+int UnkObj187FD0::NextChoice187FD0()
 {
     int tmp;
 
@@ -249,7 +249,7 @@ struct UnkPad187F30
     int mField20; // 0x20
 };
 
-int func_00187F30(UnkObj187F30 *arg0, UnkPad187F30 *arg1)
+int UpdateMenuChoice187F30(UnkObj187F30 *arg0, UnkPad187F30 *arg1)
 {
     int btns = arg1->mField20;
     if (btns < 0)
@@ -347,7 +347,7 @@ struct UnkObj187E78
 
 void *MemAlloc1BD958(int); // 0x001BD958
 
-UnkObj187E78 *func_00187E78(UnkObj187E78 *arg0, int arg1, int arg2, void *arg3, int arg4)
+UnkObj187E78 *InitMenuChoice187E78(UnkObj187E78 *arg0, int arg1, int arg2, void *arg3, int arg4)
 {
     int size = arg2 * 4;
     arg0->mField00 = arg1;
@@ -421,10 +421,10 @@ void func_00186178(UnkObj186178 *arg0, f32 dt)
         arg0->mField2A8 = CalcHoldBonus125718(arg0->mField2A4, arg0->mField2AC);
         arg0->mField2A4 += dt;
     }
-    arg0->mSub00->Method187700(arg0->mField298);
+    arg0->mSub00->SetField34AndTimer187700(arg0->mField298);
     arg0->mSub00->mField28 = arg0->mField294;
     arg0->mSub00->mField30 = arg0->mField29C + arg0->mField2A8;
-    arg0->mSub00->Method187728(arg0->mField2B8);
+    arg0->mSub00->SetField3CAndTimer187728(arg0->mField2B8);
     func_00186430(arg0->mSub00, dt);
 }
 
@@ -525,7 +525,7 @@ struct UnkObj185620
     int mArr2C[1]; // 0x2C
 };
 
-void func_00185620(UnkObj185620 *arg0, const int *arg1, int arg2)
+void SetArr2C185620(UnkObj185620 *arg0, const int *arg1, int arg2)
 {
     arg0->mCount28 = arg2;
     for (int i = 0; i < arg2; i++)
@@ -539,7 +539,7 @@ struct UnkObj1862A8
     int mField08; // 0x08
 };
 
-void func_001862A8(int unused, UnkObj1862A8 *arg1, const UnkObj1862A8 *arg2)
+void TakeBetterEntry1862A8(int unused, UnkObj1862A8 *arg1, const UnkObj1862A8 *arg2)
 {
     if (arg1->mField04 == -1 || (arg2->mField04 >= 0 && arg2->mField00 > arg1->mField00))
     {
@@ -605,7 +605,7 @@ struct UnkObj185C78
     UnkEntry185C78 mEntries2C0[4]; // 0x2C0
 };
 
-void func_00185C78(UnkObj185C78 *arg0, UnkObj185C78 *arg1)
+void MergeEntries185C78(UnkObj185C78 *arg0, UnkObj185C78 *arg1)
 {
     arg0->mEntries2C0[0].Merge(arg1->mEntries2C0[0]);
     arg0->mEntries2C0[1].Merge(arg1->mEntries2C0[1]);
@@ -688,7 +688,7 @@ void func_0014FB08(EnvObj *, UnkObjDef *, int);    // 0x0014FB08
 void *FindPickupDef(const char *);                 // 0x00126518
 int HashStringCRC32(const char *);                 // 0x001B1CD0
 void func_001841F8();                              // 0x001841F8
-void func_00126620(int, void *, void (*)(), int);  // 0x00126620
+void AddNameTableEntry126620(int, void *, void (*)(), int);  // 0x00126620
 
 void *RegisterGap1843A8(int arg0, UnkObjDef *arg1, char *arg2)
 {
@@ -705,7 +705,7 @@ void *RegisterGap1843A8(int arg0, UnkObjDef *arg1, char *arg2)
         *(char **)(obj + 0x20) = arg2;
         *(char **)(arg2 + 0xA8) = obj;
         sprintf(buf, "action_gap_%d", id);
-        func_00126620(HashStringCRC32(buf), obj, func_001841F8, 0);
+        AddNameTableEntry126620(HashStringCRC32(buf), obj, func_001841F8, 0);
     }
     return obj;
 }
@@ -743,7 +743,7 @@ void func_00187650(UnkObj187650 *arg0, int arg1)
     arg0->mHead10 = (arg0->mHead10 + 1) % 20;
 }
 
-void *func_00185650(int arg0, int arg1, f32 fparg0)
+void *CreateFourArrays185650(int arg0, int arg1, f32 fparg0)
 {
     char *p = (char *)MemAlloc1BD958(0x54);
     if (p != 0)
@@ -969,7 +969,7 @@ void AddComboTrick185E20(TrickCombo *combo, int trick)
     combo->mField2A8 = 0;
     combo->mScore29C += score;
     combo->mLastTrick2B0 = trick;
-    if (func_001259F8(trick))
+    if (GetTrickField441259F8(trick))
         combo->mHoldScore2AC = score;
     else
         combo->mHoldScore2AC = 0;
@@ -1005,7 +1005,7 @@ void AddComboHit186080(TrickCombo *combo, int kill)
             combo->mScore29C += GetComboKill125858();
         else
             combo->mScore29C += GetComboScore125830();
-        ((UnkObj187700 *)combo->mField00)->Method187768(kill);
+        ((UnkObj187700 *)combo->mField00)->SetField50AndTimer187768(kill);
     }
 }
 
@@ -1077,7 +1077,7 @@ void func_00187DF8(void *arg0, void *arg1, f32 fparg0)
     *(f32 *)((char *)arg0 + 0x10) = *(f32 *)((char *)arg0 + 0x10) < 0.0f ? 0.0f : *(f32 *)((char *)arg0 + 0x10) <? 1.0f;
 }
 
-void func_00185578(int arg0Void)
+void ResetFourArrays185578(int arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     *(int *)(arg0 + 0xC) = 0;

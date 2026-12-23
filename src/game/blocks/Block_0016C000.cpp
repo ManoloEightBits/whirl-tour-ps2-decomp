@@ -31,7 +31,7 @@ extern char *data_00262C38[];
 
 extern char data_00262838[][0x20];
 
-void func_0016EF60()
+void ResetGroupNames16EF60()
 {
     for (int i = 0; i < 0x20; i++)
         strcpy(data_00262838[i], data_00262C38[i]);
@@ -43,7 +43,7 @@ void func_0016F8D0(void *arg0)
     func_0016F630__Fi(arg0, 9, &sp0);
 }
 
-UnkObj16FC78 *func_0016FC78(UnkObj16FC78 *arg0)
+UnkObj16FC78 *InitEmpty16FC78(UnkObj16FC78 *arg0)
 {
     arg0->mField00 = 0;
     int *p = &arg0->mField04;
@@ -76,7 +76,7 @@ void FreeEnvObj16FDB8(EnvObj *obj)
 
 extern char data_00262838[32][32];
 
-int func_0016EFC8(const char *arg0)
+int GetGroupMaskByName16EFC8(const char *arg0)
 {
     int i = 0;
     while (i < 0x20)
@@ -101,7 +101,7 @@ int func_0016EFC8(const char *arg0)
 
 char *StrCat151D70(char *, const char *);
 
-void func_0016F088(int arg0, char *arg1)
+void PrintGroupNames16F088(int arg0, char *arg1)
 {
     const char *empty = "";
     *arg1 = *empty;

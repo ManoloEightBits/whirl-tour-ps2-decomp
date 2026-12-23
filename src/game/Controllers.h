@@ -65,8 +65,8 @@ struct UnkCore
 void GetObjectTransformNow1F3F30(void *obj, void *a, void *b); // 0x001F3F30 (IVP code)
 
 // Removes a controller from a core (IVP code; called by every game controller's destructor).
-void func_001FA170(IVP_Controller *controller, void *core);            // 0x001FA170
-void func_001FA148(IVP_Controller *controller, void *core);            // 0x001FA148
+void RemoveControllerFromCore1FA170(IVP_Controller *controller, void *core);            // 0x001FA170
+void AddControllerToCore1FA148(IVP_Controller *controller, void *core);            // 0x001FA148
 
 struct UnkCtrlObj
 {
@@ -108,9 +108,9 @@ public:
     WHIRL_CONTROLLER_SLOTS(MotionCtrl) // 0x00117ED0, 0x00117728, 0x00117D28, 0x00117F08
     void ClearFlag04_1();              // 0x00117E78
     void SetFlag04_1();                // 0x00117E90
-    void Method117EA0(const Vec4f *v); // 0x00117EA0
-    void Method117F68(const Vec4f *v); // 0x00117F68
-    void Method117FE8(const Vec4f *v); // 0x00117FE8
+    void SetVec40117EA0(const Vec4f *v); // 0x00117EA0
+    void SetVec10IfChanged117F68(const Vec4f *v); // 0x00117F68
+    void SetVec20IfChanged117FE8(const Vec4f *v); // 0x00117FE8
 
     int mFlags04;     // 0x04
     char field_0x08[0x08];

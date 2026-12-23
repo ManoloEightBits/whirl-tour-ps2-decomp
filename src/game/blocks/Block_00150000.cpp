@@ -234,37 +234,37 @@ int func_00150938()
     return data_0025E720;
 }
 
-int func_001509C8()
+int GetVideoModeField0C1509C8()
 {
     return data_00289810[data_0025E720].mField0C;
 }
 
-int func_001509F0()
+int GetVideoModeField101509F0()
 {
     return data_00289810[data_0025E720].mField10;
 }
 
-int func_00150A18()
+int GetVideoModeField00150A18()
 {
     return data_00289810[data_0025E720].mField00;
 }
 
-int func_00150A40()
+int GetVideoModeField04150A40()
 {
     return data_00289810[data_0025E720].mField04;
 }
 
-int func_00150A68()
+int GetVideoModeField08150A68()
 {
     return data_00289810[data_0025E720].mField08;
 }
 
-int func_00150A90()
+int GetVideoModeField14150A90()
 {
     return data_00289810[data_0025E720].mField14;
 }
 
-f32 func_00150AB8()
+f32 GetVideoModeField18150AB8()
 {
     return data_00289810[data_0025E720].mField18;
 }
@@ -446,7 +446,7 @@ void SetViewport128x128_151A18()
     glViewport(0, 0, 0x80, 0x80);
 }
 
-void func_00151A88(char *arg0, short arg1, short arg2, float f)
+void SetSortEntry151A88(char *arg0, short arg1, short arg2, float f)
 {
     *(short *)(arg0 + 0) = arg1;
     *(short *)(arg0 + 2) = arg2;
@@ -457,7 +457,7 @@ void func_00151C28()
 {
 }
 
-void func_00151C30(UnkObj151290 *arg0)
+void DestroyDrawLists151C30(UnkObj151290 *arg0)
 {
     for (u32 i = 0; i < 0xD; i++)
     {
@@ -550,7 +550,7 @@ void func_001520D8(UnkObj1520D8 *arg0, UnkSrc1520D8 *arg1, UnkObjDef *arg2)
     arg0->mField00 = arg1->mField00;
 }
 
-UnkObj1520D8 *func_00152330(Vec4f *arg0, Vec3f *arg1, int arg2, int arg3, UnkObjDef *arg4, f32 fparg0)
+UnkObj1520D8 *CreateEnvModelNode152330(Vec4f *arg0, Vec3f *arg1, int arg2, int arg3, UnkObjDef *arg4, f32 fparg0)
 {
     UnkObj1520D8 *obj = (UnkObj1520D8 *)MemAllocAligned1BD558(0x80, 4);
     if (obj != 0)
@@ -574,15 +574,15 @@ UnkObj1520D8 *func_00152330(Vec4f *arg0, Vec3f *arg1, int arg2, int arg3, UnkObj
     return obj;
 }
 
-int func_00194DE0(int); // 0x00194DE0
+int CreateParticleNode194DE0(int); // 0x00194DE0
 
-void func_00152420(UnkObj152420 *arg0)
+void CreateRandomNode152420(UnkObj152420 *arg0)
 {
     if (arg0->mField7C == 0)
     {
         UnkSub152420 *sub = arg0->mField08;
         if (sub->mCount6E != 0)
-            arg0->mField7C = func_00194DE0(sub->mArrE8[rand() % arg0->mField08->mCount6E]);
+            arg0->mField7C = CreateParticleNode194DE0(sub->mArrE8[rand() % arg0->mField08->mCount6E]);
     }
 }
 
@@ -707,7 +707,7 @@ void func_001508C8(int arg0)
     *(volatile int *)&data_0025E734 = 0x80000000;
 }
 
-void func_00151BF0(void *arg0Void)
+void ClearDrawListCounts151BF0(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     char **p = (char **)(arg0 + 0x94);
@@ -742,7 +742,7 @@ void *InitObj25E73C_1513F8()
         func_001973A0(obj, 0.0f, 0.0f, 0.0f);
         do { *(void (**)(void))(obj + 0x18) = (void (*)(void))func_00151C28; } while (0);
         do { *(void (**)(UnkObj151290 *))(obj + 0x20) = func_00151290; } while (0);
-        do { *(void (**)(UnkObj151290 *))(obj + 0x1C) = func_00151C30; } while (0);
+        do { *(void (**)(UnkObj151290 *))(obj + 0x1C) = DestroyDrawLists151C30; } while (0);
         do { *(u16 *)(obj + 0x14) |= 0x40; } while (0);
         *(int *)(obj + 0xCC) = 0;
         *(int *)(obj + 0xC8) = 1;
@@ -781,7 +781,7 @@ void *InitObj25E73C_1513F8()
     return obj;
 }
 
-void func_00151B78(char *arg0)
+void SortDrawLists151B78(char *arg0)
 {
     for (u32 i = 0; i < 0xD; i++)
     {
@@ -798,7 +798,7 @@ void ApplyViewport151A50()
     glViewport(data_002B24E8[0], data_002B24E8[1], data_002B24E8[2], data_002B24E8[3]);
 }
 
-int func_00150A90();                // 0x00150A90
+int GetVideoModeField14150A90();                // 0x00150A90
 
 extern void *gGameCtx262250;
 extern void *data_002644A0;
@@ -931,7 +931,7 @@ int func_00150948()
     return 0;
 }
 
-void func_001517C0(f32 arg0)
+void SetLightsScaled1517C0(f32 arg0)
 {
     for (u32 i = 0; i < 3U; i++)
     {
@@ -1101,7 +1101,7 @@ void func_00152278(char *arg0)
 
 f32 func_00152B58()
 {
-    if (func_00150A90() == 0)
+    if (GetVideoModeField14150A90() == 0)
     {
         if ((u32)(*(int *)((char *)gGameCtx262250 + 0) - 3) < 2U)
         {

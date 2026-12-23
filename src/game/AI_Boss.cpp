@@ -18,7 +18,7 @@ int PhysicsDestroy1F21A8(void *); // 0x001F21A8
 void PhysicsClear1F34B0(void *, int); // 0x001F34B0
 void func_0015F200(void *, int); // 0x0015F200
 int func_00155460();           // 0x00155460
-void func_00155558(int);       // 0x00155558
+void MarkFlag388If0155558(int);       // 0x00155558
 void func_0018C970(void *, int, int); // 0x0018C970
 void *ArrayGetElement1BB098(void *, int); // 0x001BB098
 extern s8 data_00262338;       // 0x00262338
@@ -367,7 +367,7 @@ int AI_Boss::Method15E9F8()
         return GetPlayerScooterPtr8412F280(mField98, idx);
 }
 
-void AI_Boss::Method15EE30()
+void AI_Boss::PlayRandomSoundArr7415EE30()
 {
     if (mSound1DC->mCount10 != 0 && data_00262338 == -1)
     {
@@ -424,13 +424,13 @@ void AI_Boss::Method15D2F0()
         {
             KeyPickup *kp = new KeyPickup(&mPosE0);
             kp->SetCallback68(Callback15EFF8, (int)this);
-            func_00155558(2);
+            MarkFlag388If0155558(2);
         }
         mField134 = (mField134 & ~0x80000) | 0x100000;
     }
 }
 
-void AI_Boss::Method15C890(int a, int b)
+void AI_Boss::PlayRandomSoundArr8815C890(int a, int b)
 {
     if (mSound1DC->mCount14 != 0 && data_00262338 == -1 && !(mEffect1F0->mFlags2C & 0x20))
     {
@@ -475,20 +475,20 @@ void AI_Boss::Method15AD10()
 #endif
 
 struct UnkNode;
-void func_00193100(UnkNode *); // 0x00193100
+void DrawParticleNode193100(UnkNode *); // 0x00193100
 
-void AI_Boss::Method15F318()
+void AI_Boss::DrawNodes20815F318()
 {
     for (u8 i = 0; i < mAttack1D8->mCount1FC && mArr208[i] != 0; i++)
     {
-        func_00193100((UnkNode *)mArr208[i]);
+        DrawParticleNode193100((UnkNode *)mArr208[i]);
     }
 }
 
 extern "C" void AddToDrawList150FD0(int, void *, void *, Vec3f *);
 extern "C" void func_00158970__FPvP5Vec3fT0(void *, Vec3f *, void *);
 extern "C" int func_001B5A68__FPvT0(void *, void *);
-extern "C" void func_0018C900__FPv(void *);
+extern "C" void CallAllItems18C900__FPv(void *);
 extern "C" void func_0015F438__Fv();
 extern "C" void func_0015F3A8__FPv();
 extern "C" void func_0015F2F8__FP7AI_Boss();
@@ -522,6 +522,6 @@ void AI_Boss::VirtSlot4()
     void *a0 = mFieldA0;
     if (*(int *)((char *)a0 + 0x18) & 0x80)
     {
-        func_0018C900__FPv(a0);
+        CallAllItems18C900__FPv(a0);
     }
 }

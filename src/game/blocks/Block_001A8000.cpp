@@ -271,7 +271,7 @@ void SOUND_InitStreamData1A8FF0(int arg0, int arg1, int arg2)
     SOUND_EndCommand();
 }
 
-void func_001AA628()
+void SendCmd3E11AA628()
 {
     StartCmdInl(0x3E);
     SOUND_PUSH(1);
@@ -301,7 +301,7 @@ void SOUND_SetPCMVolume1AB2B0(int arg0, int arg1)
     SOUND_EndCommand();
 }
 
-void func_001AB570()
+void SendCmd49Off1AB570()
 {
     StartCmdInl(0x49);
     SOUND_PUSH(0);
@@ -368,7 +368,7 @@ void func_001AA230(int arg0)
     SOUND_EndCommand();
 }
 
-void func_001AA590()
+void SendCmd3E01AA590()
 {
     StartCmdInl(0x3E);
     SOUND_PUSH(0);
@@ -803,7 +803,7 @@ int SOUND_GetMIHInfo(UnkObj1A99A8A *arg0, UnkObj1A9770B *arg1, unsigned int arg2
     return 0;
 }
 
-void func_001AB458()
+void SendCmd491AB458()
 {
     StartCmdInl(0x49);
     u32 addr = (u32)&data_0027B400;
@@ -1255,7 +1255,7 @@ int SOUND_InitPCMPlayback1AAAB0(int arg0, int arg1, int arg2)
     return 0;
 }
 
-void func_001A8458(unsigned int);
+void SOUND_SetChannelVolume1A8458(unsigned int);
 extern const char data_002A7C00[];
 extern const char data_002A7C20[];
 extern const char data_002A7C40[];
@@ -1284,7 +1284,7 @@ int SOUND_SetGroupMasterVolume(unsigned int arg0, unsigned int arg1, unsigned in
     }
     data_002795A0[idx - 1] = arg1;
     data_002795A8[idx - 1] = arg2;
-    func_001A8458(arg0);
+    SOUND_SetChannelVolume1A8458(arg0);
     return 0;
 }
 
@@ -1357,7 +1357,7 @@ extern int data_002794E4[];
 
 #ifdef NON_MATCHING
 // 0x001A8458: 27/85 diffs — lhu vs lh on data_0027B438/C and StartCmdInl register allocation.
-void func_001A8458(unsigned int arg0)
+void SOUND_SetChannelVolume1A8458(unsigned int arg0)
 {
     for (int i = 0; i < 0x30; i++)
     {
@@ -1380,7 +1380,7 @@ void sceSifCallRpc(UnkObj23BD30 *, int, int, void *, int, void *, int, void (*)(
 
 #ifdef NON_MATCHING
 // 0x001A7018: 3/83 diffs — $v0/$v1 register swap in StartCmdInl(9).
-int func_001A7018(int arg0)
+int SOUND_GetStatus1A7018(int arg0)
 {
     if (IsHandleValid23BD30((UnkObj23BD30 *)&data_0027B410) == 0)
     {
@@ -1661,14 +1661,14 @@ int func_001A7FB0()
         SOUND_PUSH(0);
         SOUND_EndCommand();
         data_00279218 = 1;
-        while (func_001A7018(0) < 0)
+        while (SOUND_GetStatus1A7018(0) < 0)
             ;
         if (data_002791FA == 0)
         {
             printf(data_002A7AF0);
             StartCmdInl(0x35);
             SOUND_EndCommand();
-            func_001A7018(0);
+            SOUND_GetStatus1A7018(0);
         }
     }
     else

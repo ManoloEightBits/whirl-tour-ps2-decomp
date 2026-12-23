@@ -215,7 +215,7 @@ struct UnkObj105F18
 f32 func_00151758(f32 *);                      // 0x00151758
 void func_00151760();                          // 0x00151760
 void SetDiffuseLights151768();                 // 0x00151768
-void func_001517C0(f32);                       // 0x001517C0
+void SetLightsScaled1517C0(f32);                       // 0x001517C0
 void DrawAnimModel119560(void *, int, int);    // 0x00119560
 
 // Draws a blended, textured square of side mSize138 under the object's matrix, then its model.
@@ -248,7 +248,7 @@ void DrawBlendedSquareAndModel105F18(UnkObj105F18 *arg0)
     glDepthMask(1);
     glDisable(GL_BLEND);
     func_00151760();
-    func_001517C0(func_00151758(arg0->mField19C));
+    SetLightsScaled1517C0(func_00151758(arg0->mField19C));
     DrawAnimModel119560(arg0->mModel13C, arg0->mField18, 1);
     SetDiffuseLights151768();
     glPopMatrix();
@@ -314,7 +314,7 @@ void UnkObj106E68::ClearFlag400000_106E68()
     mFlags20 &= 0xFFBFFFFF;
 }
 
-void func_00106E80(UnkObj106E80 *arg0)
+void SetSubFlag20106E80(UnkObj106E80 *arg0)
 {
     arg0->mSubA8->mFlags20 |= 0x100;
 }
@@ -446,7 +446,7 @@ extern "C" int Action10BF08__7AI_Race(void *);
 extern "C" void *GetSubEntry10BF08__7AI_Racei(void *, int);
 extern "C" int GetCount__14UnkArray1BB0D0(void *);
 extern "C" void func_0010A160(void *, int, int);
-extern "C" void func_00158E30__FiPc(int, char *);
+extern "C" void PrintBits158E30__FiPc(int, char *);
 
 void func_00107898(char *arg0)
 {
@@ -469,14 +469,14 @@ void func_00107898(char *arg0)
             int f = *(int *)((char *)GetSubEntry10BF08__7AI_Racei(arg0, i) + 0x4C);
             if (f & *(int *)(arg0 + 0xCC))
             {
-                func_00158E30__FiPc(f, sp80);
+                PrintBits158E30__FiPc(f, sp80);
                 sp[count] = i;
                 count++;
             }
         }
         if (count == 0)
         {
-            func_00158E30__FiPc(*(int *)(arg0 + 0xCC), sp80);
+            PrintBits158E30__FiPc(*(int *)(arg0 + 0xCC), sp80);
             goto pick_any;
         }
         u8 idx = rand() % count;

@@ -4,7 +4,7 @@
 extern "C" float sqrtf(float);
 extern "C" float fabsf(float);
 extern "C" void func_001F9FC8(void *, void *); // 0x001F9FC8
-extern "C" void func_0020C228__FP11Vec4_20C228T0(void *, void *);
+extern "C" void QuatConjugate20C228__FP11Vec4_20C228T0(void *, void *);
 extern "C" void func_0020C3E0(void *, void *, void *);
 extern "C" void func_0020BB58__FP12UnkObj20BB58T0(void *, void *);
 void MatToQuat1B2DF0(Vec4f *out, void *arg); // 0x001B2DF0
@@ -58,7 +58,7 @@ IP_PosCtrl::IP_PosCtrl(UnkCtrlObj *obj)
     mCore08 = obj->mCore9C;
     mObj04 = obj;
     VecZero(&mPos0C);
-    func_001FA148(this, mCore08);
+    AddControllerToCore1FA148(this, mCore08);
 }
 
 void IP_PosCtrl::Slot1(void *)
@@ -90,7 +90,7 @@ int IP_PosCtrl::Slot6()
 
 IP_PosCtrl::~IP_PosCtrl()
 {
-    func_001FA170(this, mCore08);
+    RemoveControllerFromCore1FA170(this, mCore08);
 }
 
 void MotionCtrl::ClearFlag04_1()
@@ -115,7 +115,7 @@ int MotionCtrl::Slot6()
 
 MotionCtrl::~MotionCtrl()
 {
-    func_001FA170(this, mCore80);
+    RemoveControllerFromCore1FA170(this, mCore80);
 }
 
 #ifdef NON_MATCHING
@@ -183,7 +183,7 @@ void MotionCtrl::Slot5(void *arg0, void *)
         : "$8", "memory"
     );
 
-    func_0020C228__FP11Vec4_20C228T0(&sp30, &mVec20);
+    QuatConjugate20C228__FP11Vec4_20C228T0(&sp30, &mVec20);
     func_0020C3E0(&sp40, &sp30, &((UnkCore *)mCore80)->field_0xF0);
     func_0020BB58__FP12UnkObj20BB58T0(&sp40, &sp50);
     Vec4f *q0 = &mVec20;
@@ -270,7 +270,7 @@ IP_RotCtrl::IP_RotCtrl(UnkCtrlObj *obj, f32 val)
         mQuat10.w = a.w;
     } while (0);
     mField20 = val;
-    func_001FA148(this, mCore08);
+    AddControllerToCore1FA148(this, mCore08);
 }
 
 void IP_RotCtrl::Slot1(void *)
@@ -285,7 +285,7 @@ int IP_RotCtrl::Slot6()
 
 IP_RotCtrl::~IP_RotCtrl()
 {
-    func_001FA170(this, mCore08);
+    RemoveControllerFromCore1FA170(this, mCore08);
 }
 
 void IP_RotCtrl::Slot5(void *arg0, void *)
@@ -295,7 +295,7 @@ void IP_RotCtrl::Slot5(void *arg0, void *)
     Vec4f16 sp20;
     Vec4f16 sp30;
 
-    func_0020C228__FP11Vec4_20C228T0(&sp0, &mQuat10);
+    QuatConjugate20C228__FP11Vec4_20C228T0(&sp0, &mQuat10);
     func_0020C3E0(&sp10, &sp0, &((UnkCore *)mCore08)->field_0xF0);
     sp10.x = (sp10.x >= -1.0f) ? (sp10.x <? 1.0f) : -1.0f;
     sp10.y = (sp10.y >= -1.0f) ? (sp10.y <? 1.0f) : -1.0f;
@@ -358,7 +358,7 @@ int IP_AnimCtrl::Slot6()
 
 IP_AnimCtrl::~IP_AnimCtrl()
 {
-    func_001FA170(this, mCore0C);
+    RemoveControllerFromCore1FA170(this, mCore0C);
 }
 
 void MBCtrl::SetFlags04(u8 mask)
@@ -414,7 +414,7 @@ MBCtrl::MBCtrl(UnkCtrlObj *obj)
     VecZero(&mPos14);
     mCore24 = obj->mCore9C;
     mObj20 = obj;
-    func_001FA148(this, mCore24);
+    AddControllerToCore1FA148(this, mCore24);
 }
 
 void MBCtrl::Slot1(void *)
@@ -442,7 +442,7 @@ int MBCtrl::Slot6()
 
 MBCtrl::~MBCtrl()
 {
-    func_001FA170(this, mCore24);
+    RemoveControllerFromCore1FA170(this, mCore24);
 }
 
 void ScootCtrl::SetPos08(const Vec3f *v)
@@ -493,7 +493,7 @@ ScootCtrl::ScootCtrl(UnkCtrlObj *obj)
     mFlags04 = 0;
     mCore24 = obj->mCore9C;
     mObj20 = obj;
-    func_001FA148(this, mCore24);
+    AddControllerToCore1FA148(this, mCore24);
 }
 
 void ScootCtrl::Slot1(void *)
@@ -508,7 +508,7 @@ int ScootCtrl::Slot6()
 
 ScootCtrl::~ScootCtrl()
 {
-    func_001FA170(this, mCore24);
+    RemoveControllerFromCore1FA170(this, mCore24);
 }
 
 void ScootCtrl::Slot5(void *arg0, void *)
@@ -573,12 +573,12 @@ UnkMotionParams117D30 *func_00117D30(UnkMotionParams117D30 *arg0)
 }
 }
 
-void MotionCtrl::Method117EA0(const Vec4f *v)
+void MotionCtrl::SetVec40117EA0(const Vec4f *v)
 {
     *(Vec4f16 *)&mVec40 = *(const Vec4f16 *)v;
 }
 
-void MotionCtrl::Method117F68(const Vec4f *v)
+void MotionCtrl::SetVec10IfChanged117F68(const Vec4f *v)
 {
     f32 *p = &mVec10.x;
     f32 dx = v->x - mVec10.x;
@@ -591,7 +591,7 @@ void MotionCtrl::Method117F68(const Vec4f *v)
     }
 }
 
-void MotionCtrl::Method117FE8(const Vec4f *v)
+void MotionCtrl::SetVec20IfChanged117FE8(const Vec4f *v)
 {
     f32 *p = &mVec20.x;
     f32 dot = v->x * mVec20.x + v->y * p[1] + v->z * p[2] + v->w * p[3];

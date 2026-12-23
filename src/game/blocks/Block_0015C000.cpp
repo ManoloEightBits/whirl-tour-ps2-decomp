@@ -5,7 +5,7 @@
 // Names are address based; move each function to its file once its TU is identified.
 
 class AI_Boss;
-extern "C" void Method15F318__7AI_Boss(AI_Boss *); // 0x0015F318
+extern "C" void DrawNodes20815F318__7AI_Boss(AI_Boss *); // 0x0015F318
 void func_0015F3C8(void *); // 0x0015F3C8
 void func_0015F458();       // 0x0015F458
 
@@ -19,7 +19,7 @@ void func_0015E960()
 
 void func_0015F2F8(AI_Boss *arg0)
 {
-    Method15F318__7AI_Boss(arg0);
+    DrawNodes20815F318__7AI_Boss(arg0);
 }
 
 void func_0015F3A8(void *arg0)
@@ -46,7 +46,7 @@ extern "C" void glMultMatrixf(const f32 *);   // 0x001A3AB0
 f32 func_00151758(f32 *);                     // 0x00151758
 void func_00151760();                         // 0x00151760
 void SetDiffuseLights151768();                         // 0x00151768
-void func_001517C0(f32);                      // 0x001517C0
+void SetLightsScaled1517C0(f32);                      // 0x001517C0
 void DrawAnimModel119560(void *, int, int);        // 0x00119560
 
 struct UnkObj15F3C8
@@ -69,7 +69,7 @@ void func_0015F3C8(void *arg0)
     glMultMatrixf(obj->mMatB0);
     glMultMatrixf(obj->mMatF0);
     func_00151760();
-    func_001517C0(func_00151758(obj->mPtr210));
+    SetLightsScaled1517C0(func_00151758(obj->mPtr210));
     DrawAnimModel119560(obj->mField15C, obj->mField18, 1);
     SetDiffuseLights151768();
     glPopMatrix();
@@ -171,7 +171,7 @@ struct UnkObj15F5F0
     void *mArr200[1];
 };
 
-void func_0015F5F0(AI_Vehicle *arg0, UnkObj15F5F0 *arg1)
+void ResolveArr20015F5F0(AI_Vehicle *arg0, UnkObj15F5F0 *arg1)
 {
     int i;
     for (i = 0; i < (int)arg1->mCount1FC; i++)
@@ -190,7 +190,7 @@ int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(void *, int, void *, int);
 void *__builtin_new(unsigned int);
 void func_001F3620__FP22IVP_Real_Object_Fieldsi(int, void *, int);
 void Mat4x4FromQuat1B3BE8__FPvii(void *, void *, int);
-int func_0016FC78__FP12UnkObj16FC78(void *);
+int InitEmpty16FC78__FP12UnkObj16FC78(void *);
 void func_00161900(void *, int);
 void *__6MBCtrlP10UnkCtrlObj(void *, int);
 }
@@ -224,7 +224,7 @@ char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
         func_001F3620__FP22IVP_Real_Object_Fieldsi(*(int *)(obj + 0xF8), mbcl, ivp2);
         Mat4x4FromQuat1B3BE8__FPvii(obj + 0x50, &q, arg0);
         *(int **)(obj + 0x18) = arg1;
-        int s2 = func_0016FC78__FP12UnkObj16FC78(__builtin_new(0x3C));
+        int s2 = InitEmpty16FC78__FP12UnkObj16FC78(__builtin_new(0x3C));
         *(int *)(obj + 0x1C) = 0;
         *(int *)(obj + 0xF4) = s2;
         func_00161900(obj, 0x20);
@@ -502,7 +502,7 @@ extern "C" void QueueAnimById11A3E0__FPvi(int, int); // 0x0011A3E0
 extern "C" void func_0011A590__FPv(int); // 0x0011A590
 extern "C" void func_0015A8D8(void *); // 0x0015A8D8
 extern "C" void func_001617F8(int, f32); // 0x001617F8
-extern "C" void func_0018C888(int, int); // 0x0018C888
+extern "C" void CallItemsVirt318C888(int, int); // 0x0018C888
 
 void func_0015D188(char *arg0)
 {
@@ -521,7 +521,7 @@ void func_0015D188(char *arg0)
         if (a1 & 0x7000)
         {
             *(int *)(arg0 + 0x134) = a1 & ~0x7000;
-            func_0018C888(*(int *)(arg0 + 0xA0), a1);
+            CallItemsVirt318C888(*(int *)(arg0 + 0xA0), a1);
         }
         func_0015A8D8(arg0);
         if (GetField98__12UnkObj12F188(*(int *)(arg0 + 0x98)) >= 2)
@@ -575,7 +575,7 @@ set_flag:
 }
 
 struct UnkNode;
-void func_00194F90(UnkNode *);
+void ResetNode194F90(UnkNode *);
 void func_00126708(void *, int);
 
 #ifdef NON_MATCHING
@@ -594,7 +594,7 @@ void func_0015D4D8(void *arg0, f32 fparg0)
     f32 *s2 = s0;
     do { s2[5] = 0.1f; } while (0);
     for (u8 i = 0; i < *(u8 *)(*(char **)(p + 0x1D8) + 0x1FC) && (*(UnkNode ***)(p + 0x208))[i] != 0; i++)
-        func_00194F90((*(UnkNode ***)(p + 0x208))[i]);
+        ResetNode194F90((*(UnkNode ***)(p + 0x208))[i]);
     *(f32 *)(p + 0xF0) = 1.0f;
     do
     {
@@ -716,28 +716,28 @@ void func_0015F4D0(char *arg0)
     func_001988E0(*(int *)(arg0 + 0x20C), sp0, sp10, sp30 + 0.8f);
 }
 
-void *func_0015EA30(char *arg0)
+void *GetTargetInfo15EA30(char *arg0)
 {
     u8 idx = *(u8 *)(arg0 + 0x13C);
     if (idx >= 4)
         return 0;
     return arg0 + (idx * 0x1C + 0x28);
 }
-f32 func_0015EA58(char *arg0)
+f32 GetTargetField3415EA58(char *arg0)
 {
     u8 idx = *(u8 *)(arg0 + 0x13C);
     if (idx >= 4)
         return 1e7f;
     return *(f32 *)(arg0 + (idx * 0x1C + 0x34));
 }
-f32 func_0015EA90(char *arg0)
+f32 GetTargetField3815EA90(char *arg0)
 {
     u8 idx = *(u8 *)(arg0 + 0x13C);
     if (idx >= 4)
         return 0.0f;
     return *(f32 *)(arg0 + (idx * 0x1C + 0x38));
 }
-f32 func_0015EAC0(char *arg0)
+f32 GetTargetField3C15EAC0(char *arg0)
 {
     u8 idx = *(u8 *)(arg0 + 0x13C);
     if (idx >= 4)
@@ -775,7 +775,7 @@ extern "C" int *__tf6EnvObj_0015F6B0()
     return &__ti6EnvObj;
 }
 
-f32 func_0015EC10(void *arg0)
+f32 GetHorizontalSpeed15EC10(void *arg0)
 {
     char *p = *(char **)(*(char **)(*(char **)((char *)arg0 + 0x1E0) + 0x100) + 0x24);
     f32 x = *(f32 *)(p + 0xB0);
@@ -892,7 +892,7 @@ extern "C" void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(const void *, const Vec4f *,
 
 // One state (+0x13D == 2) of the agent built in this file: looks around by turning the head animation, and leaves
 // for another state at random (weights at +0x184..+0x18C of its parameters).
-void func_0015CBF0(char *arg0, f32 fparg0)
+void RunState215CBF0(char *arg0, f32 fparg0)
 {
     if (*(u8 *)(arg0 + 0x13D) != 2)
     {

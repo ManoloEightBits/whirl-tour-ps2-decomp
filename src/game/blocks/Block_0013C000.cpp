@@ -118,7 +118,7 @@ void Action1BB250(int arg0, int arg1)
 
 int func_00155508();         // 0x00155508
 void ActionPhysicsClear119120(int);     // 0x00119120
-void func_00155558(int);     // 0x00155558
+void MarkFlag388If0155558(int);     // 0x00155558
 
 struct UnkCtx13FDF0
 {
@@ -147,7 +147,7 @@ void func_0013FDF0(UnkObj13FDF0 *arg0, int arg1)
     {
         arg0->mField04 = arg1;
         ActionPhysicsClear119120(arg1);
-        func_00155558(1);
+        MarkFlag388If0155558(1);
         if (data_0025E5DC != 0)
             data_0025E5DC->mField20A = 1;
     }
@@ -276,7 +276,7 @@ void Destroy1190B8(UnkObj1190B8 *, int);
 int Action182F88(int);
 void func_00126540(int, int, int);
 u8 Action1830A0(int);
-void func_00126620(int, int, int, int);
+void AddNameTableEntry126620(int, int, int, int);
 extern char data_0013FEB8;
 
 #ifdef NON_MATCHING
@@ -309,7 +309,7 @@ void *func_0013FA80(char *arg0)
             {
                 int cb = *(int *)item;
                 if (cb != 0)
-                    do { func_00126620(cb, (int)arg0, (int)&data_0013FEB8, (int)cur); } while (0);
+                    do { AddNameTableEntry126620(cb, (int)arg0, (int)&data_0013FEB8, (int)cur); } while (0);
             }
             else
             {
@@ -364,7 +364,7 @@ struct UnkObj13FC20
 void MemFree1BD978(void *);
 extern "C" void __builtin_delete(void *);
 
-void func_0013FC20(UnkObj13FC20 *arg0, int arg1)
+void DestroyItems13FC20(UnkObj13FC20 *arg0, int arg1)
 {
     for (int i = 0; i < arg0->mCount01; i++)
     {
@@ -421,7 +421,7 @@ void func_0013FEB8(UnkObj13FEB8 *arg0, UnkSub13FEB8 *arg1)
         {
             arg0->mField04 = arg1;
             ActionPhysicsClear119120((int)arg1);
-            func_00155558(1);
+            MarkFlag388If0155558(1);
             if (data_0025E5DC != 0)
                 data_0025E5DC->mField20A = 1;
         }
@@ -429,14 +429,14 @@ void func_0013FEB8(UnkObj13FEB8 *arg0, UnkSub13FEB8 *arg1)
 }
 #endif
 
-extern "C" void Method140028__12UnkObj140028(void *); // 0x00140028
+extern "C" void ClearTwoFields140028__12UnkObj140028(void *); // 0x00140028
 u32 HashStringCRC32(const char *); // 0x001B1CD0
 
 void ParseAnimCam13FF80(UnkParser *arg0, char *arg1, char *arg2)
 {
     char sp0[0x40];
     char sp40[0x40];
-    Method140028__12UnkObj140028(arg1);
+    ClearTwoFields140028__12UnkObj140028(arg1);
     arg0->ReadString1C2C78("name", arg2);
     if (arg0->ReadString1C2C78("animcamera", sp0) != 0)
     {
@@ -583,7 +583,7 @@ void func_0013F848(char *arg0)
     }
 }
 
-int func_0013FDD0(UnkObj13FEB8 *arg0)
+int GetSubField1813FDD0(UnkObj13FEB8 *arg0)
 {
     if (arg0->mField04 != 0)
         return arg0->mField04->mField18;

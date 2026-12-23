@@ -29,22 +29,22 @@ struct UnkObj168A20
     u8 *mField24;                  // 0x24
     f32 *mField28;                 // 0x28
 
-    void Method168A20(f32 fparg0); // 0x00168A20
-    void Method168A40();           // 0x00168A40
-    void Method168B38();           // 0x00168B38
+    void AddTime168A20(f32 fparg0); // 0x00168A20
+    void DrawQuadArray168A40();           // 0x00168A40
+    void FadeQuadArrayColors168B38();           // 0x00168B38
 };
 
-void UnkObj168A20::Method168A20(f32 fparg0)
+void UnkObj168A20::AddTime168A20(f32 fparg0)
 {
     mField4 = (f32) (mField4 + fparg0);
     mField10 = (f32) (mField10 + fparg0);
 }
 
-void UnkObj168A20::Method168A40()
+void UnkObj168A20::DrawQuadArray168A40()
 {
     if (mFieldC >= 2)
     {
-        Method168B38();
+        FadeQuadArrayColors168B38();
         glEnable(GL_BLEND);
         glEnable(GL_TEXTURE_2D);
         glBindTexture(GL_TEXTURE_2D, 0xCDEE3B39);
@@ -79,7 +79,7 @@ int *func_00168BE0(int *arg0)
 void ArrayPushBack1BB250(int, int *); // 0x001BB250
 extern int * data_002624B0;
 
-void func_00168DF0(int arg0)
+void AddQuadArray168DF0(int arg0)
 {
     int sp0;
 
@@ -104,7 +104,7 @@ struct UnkObj168900
     void *mField28; // 0x28
 };
 
-UnkObj168900 *func_00168900(UnkObj168900 *arg0, int arg1, f32 fparg0)
+UnkObj168900 *InitQuadArray168900(UnkObj168900 *arg0, int arg1, f32 fparg0)
 {
     arg0->mField08 = arg1;
     int sz = arg1 * 8;
@@ -119,7 +119,7 @@ UnkObj168900 *func_00168900(UnkObj168900 *arg0, int arg1, f32 fparg0)
     arg0->mField28 = MemAllocAligned1BD558(arg1 * 0x10, 4);
     arg0->mField1C = MemAllocAligned1BD558(sz, 4);
     memset(arg0->mField24, 0, sz);
-    func_00168DF0((int)arg0);
+    AddQuadArray168DF0((int)arg0);
     return arg0;
 }
 
@@ -135,7 +135,7 @@ struct UnkObj1689C0
 void MemFree1BD978(void *);    // 0x001BD978
 void __builtin_delete(void *); // 0x00100C08
 
-void func_001689C0(UnkObj1689C0 *arg0, int arg1)
+void DestroyQuadArray1689C0(UnkObj1689C0 *arg0, int arg1)
 {
     MemFree1BD978(arg0->mField20);
     MemFree1BD978(arg0->mField24);
@@ -147,7 +147,7 @@ void func_001689C0(UnkObj1689C0 *arg0, int arg1)
 
 extern "C" void *__builtin_new(unsigned int);
 
-void func_00168CD8()
+void CreateQuadArrayList168CD8()
 {
     if (data_002624B0 == 0)
     {
@@ -269,13 +269,13 @@ struct UnkObj1683C8
     void *mField0C; // 0x0C
 };
 
-void func_001683C8(AI_Vehicle *arg0, UnkObj1683C8 *arg1)
+void ResolveField0C1683C8(AI_Vehicle *arg0, UnkObj1683C8 *arg1)
 {
     arg1->mField0C = arg0->func_0012CCB0(arg1->mField0C);
 }
 
 struct UnkObj1675D8;
-void func_001675D8(UnkObj1675D8 *, int);
+void DestroyBuffers1675D8(UnkObj1675D8 *, int);
 
 void func_00168270(char *arg0, int arg1)
 {
@@ -285,7 +285,7 @@ void func_00168270(char *arg0, int arg1)
         UnkObj1675D8 *item = (*(UnkObj1675D8 ***)(arg0 + 0x50))[i];
         if (item != 0)
         {
-            func_001675D8(item, 3);
+            DestroyBuffers1675D8(item, 3);
             (*(UnkObj1675D8 ***)(arg0 + 0x50))[i] = 0;
         }
     }
@@ -408,7 +408,7 @@ void DrawQuadArray168E60(int *arg0)
         char *elem = (char *)*ArrayGetElement1BB098__FPvi(*arg0, i);
         if (*(int *)(elem + 0xC) >= 2)
         {
-            ((UnkObj168A20 *)elem)->Method168B38();
+            ((UnkObj168A20 *)elem)->FadeQuadArrayColors168B38();
             glEnable(0xBE2);
             glEnable(0xDE1);
             glBindTexture(0xDE1, 0xCDEE3B39);
@@ -467,7 +467,7 @@ void *func_00168170(void *arg0, int arg1)
 extern int *data_002624B0;
 extern "C" void Destroy__14DynArray1BB0D0(int);
 
-void func_00168C10(int *arg0, int arg1)
+void DestroyQuadArrays168C10(int *arg0, int arg1)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*data_002624B0); i++)
     {
@@ -488,7 +488,7 @@ void func_00168C10(int *arg0, int arg1)
 
 void func_001BB348(int, int);
 
-void func_001687C8(f32 dt)
+void UpdateQuadArrays1687C8(f32 dt)
 {
     int i;
     for (i = 0; i < GetCount__14UnkArray1BB0D0(*data_002624B0); i++)
@@ -534,7 +534,7 @@ void DrawListAddQuadArray168E20()
     AddToDrawList150FD0__FiPvN21(8, (void *)DrawQuadArray168E60, data_002624B0, &sp0);
 }
 
-void func_00168D28()
+void FreeQuadArrayList168D28()
 {
     int *p = data_002624B0;
     if (p != 0)
@@ -558,7 +558,7 @@ void func_00168D28()
 }
 
 // Writes the alpha of the two vertices of each step of a trail, faded by its age.
-void UnkObj168A20::Method168B38()
+void UnkObj168A20::FadeQuadArrayColors168B38()
 {
     u8 *color = mField24;
     f32 *fade = mField1C;

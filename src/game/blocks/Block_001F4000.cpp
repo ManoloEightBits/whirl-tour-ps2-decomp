@@ -127,7 +127,7 @@ extern "C" void func_001F45C0(UnkIVPObj1F48A0 *obj, const UnkIVPPoint16 *arg1, c
 #ifdef NON_MATCHING
 // Uses VU0 inline asm (lqc2/qmtc2.ni/vmulx.xyz/vadd.xyz/sqc2) and IVP_Time unaligned copy.
 extern "C" void func_001F37A0(void *, void *, int, int);          // 0x001F37A0
-extern "C" void *func_001FDD40(void *, void *);                  // 0x001FDD40
+extern "C" void *GetCacheEntry1FDD40(void *, void *);                  // 0x001FDD40
 extern "C" void UpdatePositionCache1FD848(void *, void *);                    // 0x001FD848
 extern "C" void func_001D9968(void *, void *, f32);               // 0x001D9968
 extern "C" void func_001D9900(void *, void *);                    // 0x001D9900
@@ -156,7 +156,7 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
     void *core1 = arg1->mCore9C;
     if (*(void **)((u8 *)arg1 + 0x40) == 0)
     {
-        *(void **)((u8 *)arg1 + 0x40) = func_001FDD40(*(void **)((u8 *)arg1->mEnv14 + 0x94), arg1);
+        *(void **)((u8 *)arg1 + 0x40) = GetCacheEntry1FDD40(*(void **)((u8 *)arg1->mEnv14 + 0x94), arg1);
     }
     void *cache = *(void **)((u8 *)arg1 + 0x40);
     if (arg1->mType78 < 8)
@@ -297,7 +297,7 @@ struct UnkObj1F4490
     UnkSub1F4490 *mSub9C; // 0x9C
 };
 
-f32 func_001F4490(UnkObj1F4490 *arg0)
+f32 GetSpeed1F4490(UnkObj1F4490 *arg0)
 {
     return arg0->mSub9C->mVecB0.Length208178();
 }
@@ -427,17 +427,17 @@ struct UnkObj1F7358
     short mField3E; // 0x3E
 };
 
-short func_001F7358(UnkObj1F7358 *arg0)
+short GetField3E1F7358(UnkObj1F7358 *arg0)
 {
     return arg0->mField3E;
 }
 
-int func_001F7360(UnkObj1F7358 *arg0)
+int GetField201F7360(UnkObj1F7358 *arg0)
 {
     return arg0->mField20;
 }
 
-void func_001F7658(UnkObj1F7358 *arg0)
+void IncrementField141F7658(UnkObj1F7358 *arg0)
 {
     arg0->mField14 = arg0->mField14 + 1;
 }
@@ -812,7 +812,7 @@ void func_001F5E48(char *arg0, char **arg1)
 
 extern char data_002AB778[];
 
-void func_001F7708(void *arg0Void)
+void PrintCoreState1F7708(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     printf(data_002AB778, (int)arg0 & 0xFFFF,
@@ -891,7 +891,7 @@ UnkObj1F6A68 *func_001F6A68(UnkObj1F6A68 *arg0, int arg1)
 }
 #endif
 
-void func_001F4700(UnkIVPObj1F48A0 *arg0, Vec3f *arg1)
+void AddToCoreVec901F4700(UnkIVPObj1F48A0 *arg0, Vec3f *arg1)
 {
     func_001F48A0((int)arg0);
     Vec3f *v = (Vec3f *)((char *)arg0->mCore9C + 0x90);
@@ -903,7 +903,7 @@ void func_001F4700(UnkIVPObj1F48A0 *arg0, Vec3f *arg1)
     v->z = z;
 }
 
-void func_001F4768(int arg0Int, f32 *arg1)
+void AddToCoreVec901F4768(int arg0Int, f32 *arg1)
 {
     UnkIVPObj1F48A0 *arg0 = (UnkIVPObj1F48A0 *)arg0Int;
     func_001F48A0((int)arg0);
@@ -1286,7 +1286,7 @@ void GetObjectTransformAt1F42B8(char *arg0, const Time1F4148 *arg1, void *arg2, 
         VuQuatMul(arg2, arg2, *(void **)(arg0 + 0x2C));
 }
 
-extern "C" void *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" void *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void UpdatePositionCache1FD848__FPc(void *, void *);
 extern "C" void func_001D8690__FPcPCfPf(void *, const void *, void *);
 extern "C" f32 Length208178__8PhysVec3(const void *);
@@ -1309,7 +1309,7 @@ struct Quad1F4B80 { f32 x, y, z, w; } __attribute__((aligned(16)));
 static inline char *GetCache1F4B80(char *o)
 {
     if (*(void **)(o + 0x40) == 0)
-        *(void **)(o + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
+        *(void **)(o + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
     if (*(u8 *)(o + 0x78) < 8)
     {
         if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))

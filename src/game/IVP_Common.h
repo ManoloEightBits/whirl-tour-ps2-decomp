@@ -76,7 +76,7 @@ struct UnkObj1FDA70
     u8 mFlags78;             // 0x78
 };
 
-UnkCache1FDA70 *func_001FDD40(int, UnkObj1FDA70 *);          // 0x001FDD40
+UnkCache1FDA70 *GetCacheEntry1FDD40(int, UnkObj1FDA70 *);          // 0x001FDD40
 void UpdatePositionCache1FD848(UnkCache1FDA70 *, UnkCache1FDA70 *);      // 0x001FD848
 void func_001FDF58(UnkCache1FDA70 *, int, void *);           // 0x001FDF58
 

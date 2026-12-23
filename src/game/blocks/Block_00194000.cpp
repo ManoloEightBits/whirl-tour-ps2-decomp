@@ -280,7 +280,7 @@ void SceneNodeSetName197468(int, int);                // 0x00197468
 int MemAllocAligned1BD558(int, int);                 // 0x001BD558
 int MemAlloc1BD958(int);                     // 0x001BD958
 
-int func_00195940(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+int CreateObj44195940(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
 {
     int temp_v0;
 
@@ -326,7 +326,7 @@ struct UnkRes194DE0
 
 void func_00192478(void *, int, void *); // 0x00192478
 
-void *func_00194DE0(int arg0Int)
+void *CreateParticleNode194DE0(int arg0Int)
 {
     UnkArg194DE0 *arg0 = (UnkArg194DE0 *)arg0Int;
     UnkRes194DE0 *res = (UnkRes194DE0 *)MemAllocAligned1BD558(arg0->mCount04 * 0x28 + 0xA0, 4);
@@ -338,7 +338,7 @@ void *func_00194DE0(int arg0Int)
     return res;
 }
 
-int func_00197318(int arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+int CreateSceneNodeNamed197318(int arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 {
     int temp_v0;
 
@@ -371,7 +371,7 @@ struct UnkNode
     int mField70; // 0x70
 };
 
-void func_00194F90(UnkNode *arg0)
+void ResetNode194F90(UnkNode *arg0)
 {
     arg0->mField70 = 0;
     arg0->mField24 = 0;
@@ -584,7 +584,7 @@ struct UnkObj194F10
     int mArr8C[1];  // 0x8C
 };
 
-void func_00194F10(UnkObj194F10 *arg0, int arg1, const int *arg2)
+void SetArr8C194F10(UnkObj194F10 *arg0, int arg1, const int *arg2)
 {
     arg0->mCount88 = arg1;
     for (int i = 0; i < arg1; i++)
@@ -598,14 +598,14 @@ struct UnkObj1958D0
     int mArr148[1]; // 0x148
 };
 
-void func_001958D0(UnkObj1958D0 *arg0, int arg1, const int *arg2)
+void SetArr1481958D0(UnkObj1958D0 *arg0, int arg1, const int *arg2)
 {
     arg0->mCount144 = arg1;
     for (int i = 0; i < arg1; i++)
         arg0->mArr148[i] = arg2[i];
 }
 
-void func_00197200(void *); // 0x00197200
+void DeleteMovieTextures197200(void *); // 0x00197200
 
 struct UnkSub197038
 {
@@ -658,7 +658,7 @@ UnkObj197038 *func_00197038(int arg0, int arg1, int arg2, f32 f0, f32 f1, f32 f2
         }
         else
         {
-            func_00197200(obj);
+            DeleteMovieTextures197200(obj);
             obj = 0;
         }
     }
@@ -877,7 +877,7 @@ int func_00195758(int arg0, int arg1, f32 f0, f32 f1, f32 f2)
 }
 #endif
 
-int func_00196618(int arg0, int arg1)
+int GetElemAddr196618(int arg0, int arg1)
 {
     int a = arg1 * 0xC + 4;
     return arg0 + a;
@@ -888,7 +888,7 @@ struct Obj1965B8
     short mField00;
     short mField02;
 };
-void func_001965B8(int arg0)
+void AllocWithCount1965B8(int arg0)
 {
     Obj1965B8 *p = (Obj1965B8 *)MemAlloc1BD958((arg0 - 1) * 0xC + 0x10);
     if (p != 0)
@@ -909,7 +909,7 @@ struct UnkNode197908
     Vec3f mRot24;
     Vec3f mPos30;
 };
-void func_00197908(UnkNode197908 *arg0, Mat4x4f *arg1)
+void GetNodeWorldMatrix197908(UnkNode197908 *arg0, Mat4x4f *arg1)
 {
     Mat4x4f sp0;
     Mat4x4f sp40;
@@ -1131,7 +1131,7 @@ void func_00195C78(UnkObj195C78 *arg0, char *arg1, const void *arg2, const void 
 #endif
 
 void Mat4x4Copy1B3900(void *, const void *); // 0x001B3900
-void *func_00194E40(int arg0Int, const void *arg1)
+void *CreateParticleNodeAt194E40(int arg0Int, const void *arg1)
 {
     UnkArg194DE0 *arg0 = (UnkArg194DE0 *)arg0Int;
     UnkRes194DE0 *res = (UnkRes194DE0 *)MemAllocAligned1BD558(arg0->mCount04 * 0x28 + 0xA0, 4);
@@ -1239,7 +1239,7 @@ void func_00195E20(UnkMat195E20 *arg0, int arg1)
     glColor4f(1.0f, 1.0f, 1.0f, alpha);
 }
 
-u32 func_00196D88(void *arg0Void, u32 arg1)
+u32 FindSameVertex196D88(void *arg0Void, u32 arg1)
 {
     char *arg0 = (char *)arg0Void;
     char *v1 = *(char **)(arg0 + 8);
@@ -1329,7 +1329,7 @@ struct UnkObj197200
 
 void func_001AC2F8(void *); // 0x001AC2F8
 
-void func_00197200(UnkObj197200 *arg0)
+void DeleteMovieTextures197200(UnkObj197200 *arg0)
 {
     if (arg0->mSub08 != 0)
     {
@@ -1350,7 +1350,7 @@ void func_00197200(UnkObj197200 *arg0)
 int func_00196BC0(char *arg0, f32 *arg1, f32 fparg0)
 {
     int var_s1 = 0;
-    u16 *var_a2 = (u16 *)func_00196618(*(int *)(arg0 + 0x28), 0);
+    u16 *var_a2 = (u16 *)GetElemAddr196618(*(int *)(arg0 + 0x28), 0);
     u32 temp_lo = (u32)*(int *)(arg0 + 0x18) / 3U;
     for (u32 var_a5 = 0; var_a5 < temp_lo; var_a5++, var_a2 += 6)
     {
@@ -1388,7 +1388,7 @@ int func_00196BC0(char *arg0, f32 *arg1, f32 fparg0)
 }
 #endif
 
-void func_00195900(char *arg0)
+void ResetItemScales195900(char *arg0)
 {
     struct Item { f32 mScale; char pad04[0x30]; };
     for (int i = 0; i < *(int *)(arg0 + 0xAC); i++)

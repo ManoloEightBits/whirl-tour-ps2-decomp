@@ -36,7 +36,7 @@ struct UnkObj158860
     int mField44;                // 0x44
 
     int Method158860();          // 0x00158860
-    void Method158870(int arg1); // 0x00158870
+    void SetState158870(int arg1); // 0x00158870
     void Method158888();         // 0x00158888
 };
 
@@ -45,7 +45,7 @@ int UnkObj158860::Method158860()
     return mField40 == 0;
 }
 
-void UnkObj158860::Method158870(int arg1)
+void UnkObj158860::SetState158870(int arg1)
 {
     mField40 = arg1;
     mField44 = 1;
@@ -114,12 +114,12 @@ void func_00158678(void *arg0, int arg1)
         __builtin_delete(obj);
 }
 
-int func_00158810(UnkObj158860 *arg0, int arg1)
+int StartLoadRequest158810(UnkObj158860 *arg0, int arg1)
 {
     if (arg0->Method158860() != 0)
     {
         arg0->mField2C = arg1;
-        arg0->Method158870(5);
+        arg0->SetState158870(5);
         return 1;
     }
     return 0;
@@ -190,7 +190,7 @@ UnkObj158D88 *AIAgentInit158D88(UnkObj158D88 *arg0, int arg1, s8 arg2)
     return arg0;
 }
 
-int func_00158790(void *arg0, int arg1, int arg2, int arg3, int arg4)
+int StartSaveRequest158790(void *arg0, int arg1, int arg2, int arg3, int arg4)
 {
     UnkObj158860 *o = (UnkObj158860 *)arg0;
     if (o->Method158860() != 0)
@@ -199,7 +199,7 @@ int func_00158790(void *arg0, int arg1, int arg2, int arg3, int arg4)
         o->mField18 = arg2;
         o->mField20 = arg4;
         o->mField2C = arg1;
-        o->Method158870(6);
+        o->SetState158870(6);
         return 1;
     }
     return 0;
@@ -215,7 +215,7 @@ struct UnkObj159458
     void *mArr44[1];
 };
 
-void func_00159458(AI_Vehicle *arg0, UnkObj159458 *arg1)
+void ResolveArr44159458(AI_Vehicle *arg0, UnkObj159458 *arg1)
 {
     int i;
     for (i = 0; i < (int)arg1->mCount02; i++)
@@ -239,7 +239,7 @@ void Destroy11A820(void *);
 void Destroy12FE80(UnkObj12FE80 *, int);
 void DestroySoundEffect141950(void *, int);
 void ActionMemFree151608(void *);
-void func_0018C720(int, int);
+void DestroySoundsAndItems18C720(int, int);
 void func_00198B30(int);
 extern void *data_002A3620;
 
@@ -275,7 +275,7 @@ void AI_Boss_Slot1_00159B48(char *arg0, int arg1)
     EnvObjCleanup14FB70((EnvObj *)arg0);
     int pA0 = *(int *)(arg0 + 0xA0);
     if (pA0 != 0)
-        func_0018C720(pA0, 3);
+        DestroySoundsAndItems18C720(pA0, 3);
     UnkObj12FE80 *p160 = *(UnkObj12FE80 **)(arg0 + 0x160);
     if (p160 != 0)
         Destroy12FE80(p160, 3);
@@ -437,7 +437,7 @@ void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
 }
 #endif
 
-void func_00158E30(int arg0, char *arg1)
+void PrintBits158E30(int arg0, char *arg1)
 {
     int var_s0 = sprintf(arg1, "[");
     for (int i = 0x1F; i >= 0; i--)
@@ -604,7 +604,7 @@ UnkObj158860 *func_001585F8(UnkObj158860 *arg0)
     *(int *)(p + 0xC) = 0;
     *(int *)(p + 0x18) = 0;
     *(int *)(p + 4) = v;
-    arg0->Method158870(0);
+    arg0->SetState158870(0);
     return arg0;
 }
 
@@ -642,7 +642,7 @@ struct UnkObj18B7C0
 {
     int GetField9C();                                    // 0x0018B7C0
 };
-f32 func_0018B760(void *);                               // 0x0018B760
+f32 GetProgress18B760(void *);                               // 0x0018B760
 
 #ifdef NON_MATCHING
 // 0x00158330: 147/174 diffs — $f29 register allocation for right = frac * 200.0f + 105.0f.
@@ -671,7 +671,7 @@ void func_00158330(void *arg0Void, int arg1)
     if (*(int *)(arg0 + 0xC) != 0)
     {
         f32 top = (*(f32 *)(*(char **)arg0 + 8) - 25.0f) - 25.0f;
-        f32 frac = func_0018B760(*(void **)(arg0 + 4));
+        f32 frac = GetProgress18B760(*(void **)(arg0 + 4));
         f32 bot = top + 25.0f;
         f32 t2 = top - 2.5f;
         f32 b2 = bot + 2.5f;
@@ -782,9 +782,9 @@ static inline Vec3f *Home15AE18(char *obj)
     return (Vec3f *)(obj + 0x174);
 }
 
-// State 5 (+0x13D) of the same agent as func_0015CBF0: moves to its home position (+0x174) and picks the next state
+// State 5 (+0x13D) of the same agent as RunState215CBF0: moves to its home position (+0x174) and picks the next state
 // by distance and at random. The home address goes through a getter called at each use.
-void func_0015AE18(char *arg0, f32 fparg0)
+void RunState515AE18(char *arg0, f32 fparg0)
 {
     if (*(u8 *)(arg0 + 0x13D) != 5)
     {

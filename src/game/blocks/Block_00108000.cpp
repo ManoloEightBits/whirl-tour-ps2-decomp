@@ -36,8 +36,8 @@ extern "C" int rand();
 
 f32 FastAtan2_1B1048(f32, f32);
 
-void func_001BDC18(UnkObj1BDC18 *, int);
-void func_001BDC18(UnkObj1BDC18 *);
+void RingReset1BDC18(UnkObj1BDC18 *, int);
+void RingReset1BDC18(UnkObj1BDC18 *);
 
 #ifdef NON_MATCHING
 // 67/85 diffs at 0x0010B048: 0xFF constant reuse ($a1) and store scheduling across field clears
@@ -78,7 +78,7 @@ void func_0010B048(char *arg0)
     arg0[0xC8] = 0xFF;
     *(int *)(arg0 + 0xA0) = 0xA;
     *(int *)(arg0 + 0x20) = 0x2000;
-    func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4), 0xFF);
+    RingReset1BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4), 0xFF);
     u8 c8 = *(u8 *)(arg0 + 0xC8);
     arg0[0xC9] = c8;
     *(u8 *)(arg0 + 0xC8) = c8 + 1;
@@ -173,7 +173,7 @@ void func_00109638(char *arg0, f32 dt)
         *(f32 *)(arg0 + 0xF0) = 0.0f;
         *(f32 *)(arg0 + 0xAC) = 0.0f;
         *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x10000) | 0x4000;
-        func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
+        RingReset1BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
         *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) | 0x20) & ~0x200;
     }
 }
@@ -234,7 +234,7 @@ void func_00109EB8(char *arg0, f32 dt)
     {
         *(f32 *)(arg0 + 0xAC) = 0.0f;
         *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x10000) | 0x4000;
-        func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
+        RingReset1BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
         *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) | 0x20) & ~0x40;
     }
     else
@@ -340,7 +340,7 @@ void func_00109BC8(char *arg0, f32 fparg0)
         *(int *)(arg0 + 0x20) &= ~0x10000;
         *(int *)(arg0 + 0x20) &= ~0x40000;
         *(int *)(arg0 + 0x20) |= 0x4000;
-        func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
+        RingReset1BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
         *(int *)(s1 + 4) &= ~0x4000;
         *(int *)(s1 + 4) &= ~0x20000;
     }
@@ -362,7 +362,7 @@ void func_001098E8(char *arg0, f32 fparg0)
         *(int *)(arg0 + 0x20) &= ~0x80;
         *(int *)(arg0 + 0x20) |= 0x20;
         *(int *)(arg0 + 0x20) |= 0x4000;
-        func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
+        RingReset1BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
         *(f32 *)(arg0 + 0xAC) = 0.0f;
     }
 
@@ -436,7 +436,7 @@ void func_001098E8(char *arg0, f32 fparg0)
         *(f32 *)(arg0 + 0xAC) = 0.0f;
         *(int *)(arg0 + 0x20) &= ~0x10000;
         *(int *)(arg0 + 0x20) |= 0x4000;
-        func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
+        RingReset1BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
         *(int *)(arg0 + 0x20) |= 0x20;
         *(int *)(arg0 + 0x20) &= ~0x80;
     }

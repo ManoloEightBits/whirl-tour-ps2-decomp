@@ -152,7 +152,7 @@ struct UnkObj18F9A0
     int mField24; // 0x24
 };
 
-UnkObj18F9A0 *func_0018F9A0(int arg0, int arg1, int arg2)
+UnkObj18F9A0 *CreateStateMachine18F9A0(int arg0, int arg1, int arg2)
 {
     UnkObj18F9A0 *p = (UnkObj18F9A0 *)MemAlloc1BD958(0x28);
     if (p != 0)
@@ -176,7 +176,7 @@ struct UnkObj125F
 {
     void Action196110(f32); // 0x00125F18
 };
-void func_00193100(UnkNode *); // 0x00193100
+void DrawParticleNode193100(UnkNode *); // 0x00193100
 
 struct UnkSub18CC70
 {
@@ -226,7 +226,7 @@ void func_0018CC70(UnkObj18CC70 *arg0)
     {
         do
         {
-            func_00193100(arg0->mNodes58[i]);
+            DrawParticleNode193100(arg0->mNodes58[i]);
             i = (i + 1) & 0xFF;
         } while (i < arg0->mSub2C->mCount02);
     }
@@ -242,7 +242,7 @@ void func_0018D600(UnkObj18CC70 *arg0)
     {
         do
         {
-            func_00193100(arg0->mNodes58[i]);
+            DrawParticleNode193100(arg0->mNodes58[i]);
             i = (i + 1) & 0xFF;
         } while (i < arg0->mSub2C->mCount02);
     }
@@ -320,7 +320,7 @@ void AI_AttackSpray_Slot5_0018D9B0(Obj18D208 *arg0)
 }
 
 struct UnkNode;
-void func_00193100(UnkNode *);
+void DrawParticleNode193100(UnkNode *);
 struct Sub18D600
 {
     char pad00[2];
@@ -338,7 +338,7 @@ void Walk18D600(Obj18D600 *arg0)
 {
     for (u8 i = 0; i < arg0->mSub2C->mCount; i++)
     {
-        func_00193100(arg0->mNodes58[i]);
+        DrawParticleNode193100(arg0->mNodes58[i]);
         do { } while (0);
     }
 }
@@ -466,8 +466,8 @@ struct UnkObj18FC48
 };
 
 int func_00190D88();
-int func_001509F0();
-int func_001509C8();
+int GetVideoModeField101509F0();
+int GetVideoModeField0C1509C8();
 extern "C" {
 int sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
@@ -483,8 +483,8 @@ int func_0018FC48(UnkObj18FC48 *arg0, const char *arg1, int arg2, int arg3)
     if (func_00190D88() == 0)
     {
         int ok = 0;
-        int a = func_001509F0();
-        sprintf(buf, "%s%05d%s", a, func_001509C8(), arg0->mName04);
+        int a = GetVideoModeField101509F0();
+        sprintf(buf, "%s%05d%s", a, GetVideoModeField0C1509C8(), arg0->mName04);
         do { StrCat151D70(buf, "/"); } while (0);
         StrCat151D70(buf, arg1);
         arg0->mField44 = 0;
@@ -562,7 +562,7 @@ void AI_AttackSpray_Slot6_0018DA18(UnkObj18DA18 *arg0)
 void func_00101AA0(void *, int, int, int, int, void *, int);
 void *MemAlloc1BD958(int);
 extern "C" void *memset(void *, int, unsigned int);
-void *func_00194DE0(int);
+void *CreateParticleNode194DE0(int);
 void RemoveElem1D65A8(int, int);
 extern int data_00259F34;
 extern char _vt$14AI_AttackQuake[];
@@ -578,7 +578,7 @@ static inline void *InitAttackBase(char *arg0, int arg1, int arg2, int arg3, int
     memset(arr, 0, sz);
     for (u32 i = 0; i < *(u8 *)(arg5 + 2); i++)
     {
-        ((void **)*(void **)(arg0 + 0x58))[i] = func_00194DE0(*(int *)(arg5 + 0x44 + i * 4));
+        ((void **)*(void **)(arg0 + 0x58))[i] = CreateParticleNode194DE0(*(int *)(arg5 + 0x44 + i * 4));
     }
     *(int *)(arg0 + 0x44) = 0;
     *(int *)(arg0 + 0x4C) = 0;
@@ -688,7 +688,7 @@ void func_0018DB78(char *arg0)
 
 extern "C" void DestroySoundEffect141950__FPvi(void *, int);
 
-void func_0018C720(char *arg0, int arg1)
+void DestroySoundsAndItems18C720(char *arg0, int arg1)
 {
     void *p24 = *(void **)(arg0 + 0x24);
     if (p24 != 0)
@@ -842,13 +842,13 @@ char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, ch
 }
 #endif
 
-void func_00194F90(UnkNode *);
+void ResetNode194F90(UnkNode *);
 void AI_AttackSpray_Slot4_0018D918(UnkObj18CC70 *arg0)
 {
     arg0->mFlags18 |= 0xB00;
     for (u8 i = 0; i < arg0->mSub2C->mCount02; i++)
     {
-        func_00194F90(arg0->mNodes58[i]);
+        ResetNode194F90(arg0->mNodes58[i]);
     }
 }
 
@@ -871,7 +871,7 @@ struct UnkObj18C888
     u32 mCount34;         // 0x34
     UnkSub18C888 **mArr38;// 0x38
 };
-void func_0018C888(UnkObj18C888 *arg0)
+void CallItemsVirt318C888(UnkObj18C888 *arg0)
 {
     arg0->mFlags18 |= 0x100;
     for (u32 i = 0; i < arg0->mCount34; i++)
@@ -1031,7 +1031,7 @@ struct StateEntry18FA38
     u32 mVal14;
 };
 
-void func_0018FA38(void *arg0Void, f32 fparg0)
+void UpdateStateMachine18FA38(void *arg0Void, f32 fparg0)
 {
     char *arg0 = (char *)arg0Void;
     StateEntry18FA38 *s1 = *(StateEntry18FA38 **)(arg0 + 0x14);
@@ -1090,7 +1090,7 @@ struct UnkItem18C900
     virtual void Call();
 };
 
-void func_0018C900(void *arg0Void)
+void CallAllItems18C900(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     for (u32 s0 = 0; s0 < *(u32 *)(arg0 + 0x34); s0++)
@@ -1180,8 +1180,8 @@ void func_0018FAF0(char *arg0, int arg1)
     {
         char buf[128];
         int found = -1;
-        int a = func_001509F0();
-        sprintf(buf, "%s%05d%s", a, func_001509C8(), arg0 + 4);
+        int a = GetVideoModeField101509F0();
+        sprintf(buf, "%s%05d%s", a, GetVideoModeField0C1509C8(), arg0 + 4);
         if (s2->mField0C != 0 && s2->mField04 == 2)
         {
             for (int i = 0; i < s2->mCount14; i++)

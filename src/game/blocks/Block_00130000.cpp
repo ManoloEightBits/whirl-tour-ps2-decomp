@@ -45,7 +45,7 @@ struct UnkObj131320
 extern "C" void func_00130030();  // 0x00130030
 int func_001BC9D0(void *, int);    // 0x001BC9D0
 
-void func_001300F8()
+void StartKeySequenceTask1300F8()
 {
     if (data_0025E1A0 == 0)
     {
@@ -115,13 +115,13 @@ void func_00130008()
     data_0025E1A4 = 0;
 }
 
-void func_00130018()
+void ClearKeySequences130018()
 {
     data_0025E1A4 = 0;
     data_0025E1A0 = 0;
 }
 
-void func_00130050(UnkEntry130090 *arg0, int arg1, int arg2, int arg3, const int *arg4, int arg5, int arg6)
+void InitKeySequence130050(UnkEntry130090 *arg0, int arg1, int arg2, int arg3, const int *arg4, int arg5, int arg6)
 {
     arg0->mField00 = arg1;
     arg0->mField04 = arg2;
@@ -133,7 +133,7 @@ void func_00130050(UnkEntry130090 *arg0, int arg1, int arg2, int arg3, const int
     arg0->mField94 = arg6;
 }
 
-void func_00130090(int arg0, int arg1, int arg2, const int *arg3, int arg4, int arg5)
+void AddKeySequence130090(int arg0, int arg1, int arg2, const int *arg3, int arg4, int arg5)
 {
     UnkEntry130090 *e = &data_002B11E8[data_0025E1A4++];
     e->mField00 = arg0;
@@ -169,7 +169,7 @@ int FESub08::Method130750()
     return mField88 & 1;
 }
 
-void func_00130938(UnkObj130938 *arg0, int a1, int a2, int a3, int a4, int a5)
+void InitFiveFields130938(UnkObj130938 *arg0, int a1, int a2, int a3, int a4, int a5)
 {
     arg0->mField00 = a1;
     arg0->mField04 = a2;
@@ -220,7 +220,7 @@ void UnkObj130AC0::SetField1C(int v)
     mField1C = v;
 }
 
-void func_00130B50(UnkObj130B50 *arg0, int arg1)
+void ClearItemFlag2130B50(UnkObj130B50 *arg0, int arg1)
 {
     arg0->mArr10[arg1].mFlags00 &= ~2;
 }
@@ -318,10 +318,10 @@ void func_00131320(UnkObj131320 *arg0, int arg1)
     }
 }
 
-int func_001560C0(); // 0x001560C0
-int func_00156088(); // 0x00156088
+int IsMode0Or31560C0(); // 0x001560C0
+int GetKind1LevelTable2A2CB8156088(); // 0x00156088
 void func_00153170(); // 0x00153170
-int func_001555C0(); // 0x001555C0
+int AnyFieldSet1C41555C0(); // 0x001555C0
 
 struct UnkObj12F188
 {
@@ -346,9 +346,9 @@ void func_001325D0(UnkObj1325D0 *arg0)
     int ok = 0;
     if (gGameCtx262250->mLevelKind18 == 1 &&
         arg0->mFieldB8 == 0 &&
-        func_001560C0() != 0 &&
+        IsMode0Or31560C0() != 0 &&
         arg0->mFieldBC != 0 &&
-        (gGameCtx262250->mCharacterOpen510[func_00156088()] == 0 ||
+        (gGameCtx262250->mCharacterOpen510[GetKind1LevelTable2A2CB8156088()] == 0 ||
          (gGameCtx262250->mLevel14 == 6 && gGameCtx262250->mField54C == 0)))
     {
         ok = 1;
@@ -362,7 +362,7 @@ void func_001325D0(UnkObj1325D0 *arg0)
         return;
     }
     int v0 = 0xD;
-    if (func_001555C0() == 0)
+    if (AnyFieldSet1C41555C0() == 0)
     {
         v0 = 0xC;
         if (gGameCtx262250->mMode00 == 5)
@@ -490,18 +490,18 @@ void func_001311B0(char *arg0, int arg1)
     }
 }
 
-int func_00155BB8();
+int IsNotMode1Or4Or5155BB8();
 int func_00155768();
 void MarkBonusWon155690();
 void func_001532C8();
 extern "C" {
 int GetField98__12UnkObj12F188(void *);
-int Method12F1E0__12UnkObj12F1E0i(void *, int);
+int GetFieldC4At12F1E0__12UnkObj12F1E0i(void *, int);
 void *GetPlayer12F248__12UnkObj12F248i(void *, int);
 void Action17F728__6Player(void *);
 int GetScooterScore122E68__6Player(void *);
 int GetScooterField500__6Player(void *);
-void func_00185C78__FP12UnkObj185C78T0(int, int);
+void MergeEntries185C78__FP12UnkObj185C78T0(int, int);
 f32 JoinWholeAndFraction1BDCE8__12UnkObj1BDCE8(void *);
 void func_001534B0(int, f32);
 void func_00186228(int);
@@ -510,20 +510,20 @@ void func_00186228(int);
 void func_001326E0(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
-    if (func_00155BB8() != 0)
+    if (IsNotMode1Or4Or5155BB8() != 0)
     {
         int s3 = 0;
         int s4 = 0;
         for (int i = 0; i < GetField98__12UnkObj12F188(*(void **)(arg0 + 0x14)); i++)
         {
-            if (Method12F1E0__12UnkObj12F1E0i(*(void **)(arg0 + 0x14), i) == 0)
+            if (GetFieldC4At12F1E0__12UnkObj12F1E0i(*(void **)(arg0 + 0x14), i) == 0)
             {
                 void *v0 = GetPlayer12F248__12UnkObj12F248i(*(void **)(arg0 + 0x14), i);
                 Action17F728__6Player(v0);
                 s3 = (GetScooterScore122E68__6Player(v0) >= s3) ? GetScooterScore122E68__6Player(v0) : s3;
                 if (s4 != 0)
                 {
-                    func_00185C78__FP12UnkObj185C78T0(s4, GetScooterField500__6Player(v0));
+                    MergeEntries185C78__FP12UnkObj185C78T0(s4, GetScooterField500__6Player(v0));
                 }
                 else
                 {

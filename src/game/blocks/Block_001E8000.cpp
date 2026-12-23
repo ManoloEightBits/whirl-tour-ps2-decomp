@@ -195,7 +195,7 @@ void SubtractScaledColumn1EADF0(UnkObj1EADF0 *arg0, int arg1, int arg2, f32 arg3
     }
 }
 
-void func_001EAFE0(UnkMat1EAFE0 *arg0)
+void BackSubstitute1EAFE0(UnkMat1EAFE0 *arg0)
 {
     for (int i = arg0->mDim28 - 1; i >= 0; i--)
     {
@@ -542,7 +542,7 @@ void func_001EAA70(UnkMat1EAED0 *arg0, int arg1)
     }
 }
 
-void func_001EAF50(char *arg0)
+void MatrixMulVec1EAF50(char *arg0)
 {
     for (int i = *(int *)(arg0 + 0x28) - 1; i >= 0; i--)
     {
@@ -573,7 +573,7 @@ void func_001EA1F0(char *arg0)
     }
 }
 
-void func_001E9B10(char *arg0, char *arg1)
+void CopySquareMatrix1E9B10(char *arg0, char *arg1)
 {
     for (int i = 0; i < *(int *)(arg0 + 4); i++)
     {
@@ -668,7 +668,7 @@ void func_001E9968(char *arg0)
 }
 #endif
 
-void func_001E9BA8(void *arg0)
+void AlignPtr0C1E9BA8(void *arg0)
 {
     *(int *)((char *)arg0 + 0xC) = ((s64)*(int *)((char *)arg0 + 0xC) + 0xC) & 0xFFFFFFF0ULL;
 }

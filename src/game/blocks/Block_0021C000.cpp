@@ -125,7 +125,7 @@ void func_0021C0E8(UnkObj21C0E8 *arg0, f32 val)
     }
 }
 
-void func_0021C118(UnkObj21C0E8 *arg0, f32 val)
+void SetValueB821C118(UnkObj21C0E8 *arg0, f32 val)
 {
     if (arg0->mFieldB8 != val)
     {
@@ -187,7 +187,7 @@ void func_0021C3E0(UnkObj21C3E0 *a, float v)
     }
 }
 
-void func_0021C420(UnkObj21C0E8 *arg0, f32 val)
+void SetValueD421C420(UnkObj21C0E8 *arg0, f32 val)
 {
     if (arg0->mFieldD4 != val)
     {
@@ -231,7 +231,7 @@ void Nop21EF28()
 #include "common/vu0.h"
 
 extern "C" f32 sqrtf(f32);
-extern "C" char *func_001FDD40__FiP12UnkObj1FDA70(int, char *);
+extern "C" char *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, char *);
 extern "C" void UpdatePositionCache1FD848__FPc(char *, char *);
 extern "C" void CacheDotRows1FE030__FPCcPCvPv(const char *, const void *, void *);
 extern "C" void func_001D9248__FPcPCfPCv(char *, const void *, const void *);
@@ -240,7 +240,7 @@ extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
 static inline char *Cache21F680(char *hull)
 {
     if (*(char **)(hull + 0x40) == 0)
-        *(char **)(hull + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(hull + 0x14) + 0x94), hull);
+        *(char **)(hull + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(hull + 0x14) + 0x94), hull);
     if (*(u8 *)(hull + 0x78) < 8)
     {
         int now = *(int *)(*(char **)(hull + 0x14) + 0x11C);

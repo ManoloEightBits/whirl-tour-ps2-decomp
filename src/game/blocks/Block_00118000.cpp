@@ -213,7 +213,7 @@ void ActionPhysicsClear119140(UnkObj119120 *arg0)
     PhysicsClear1F34B0(arg0->mField58, 0);
 }
 
-void func_00119160(UnkObj119120 *arg0)
+void CopyVec20ToSubPos10119160(UnkObj119120 *arg0)
 {
     Vec3f *src = arg0->mVec20;
     if (src != 0)
@@ -226,7 +226,7 @@ void func_00119160(UnkObj119120 *arg0)
     }
 }
 
-void func_00119198(UnkObj119120 *arg0)
+void CopyVec24ToSubPos04119198(UnkObj119120 *arg0)
 {
     Vec3f *src = arg0->mVec24;
     if (src != 0)

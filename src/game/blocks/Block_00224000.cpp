@@ -26,7 +26,7 @@ struct UnkObj224D50
     f32 mField90;      // 0x90
 };
 
-void func_001FDFC8(UnkCache1FDA70 *, void *, void *);              // 0x001FDFC8
+void CacheRotateVec1FDFC8(UnkCache1FDA70 *, void *, void *);              // 0x001FDFC8
 void func_00226970(UnkObj224D50 *, UnkObj1FDA70 *, int, int);      // 0x00226970
 void func_00226E88(UnkObj224D50 *, UnkObj1FDA70 *, int);           // 0x00226E88
 
@@ -58,7 +58,7 @@ f32 func_002246E8(UnkObj2246E8 **a)
 int HashKeyCRC32_224B88(int, int); // 0x00224B88
 void HashInsert20D160(int, int, int); // 0x0020D160
 
-void func_002249C0(int a, int *b)
+void HashInsertCRC322249C0(int a, int *b)
 {
     HashInsert20D160(a, (int)b, HashKeyCRC32_224B88(a, *b));
 }
@@ -88,7 +88,7 @@ int func_00224D50(UnkObj224D50 *arg0, int arg1, int arg2, UnkObj1FDA70 *arg3)
     p60[2] = 0.0f;
 
     if (arg3->mCache40 == 0)
-        arg3->mCache40 = func_001FDD40(arg3->mSub14->mField94, arg3);
+        arg3->mCache40 = GetCacheEntry1FDD40(arg3->mSub14->mField94, arg3);
     if (arg3->mFlags78 < 8)
     {
         int limit = arg3->mSub14->mField11C;
@@ -96,7 +96,7 @@ int func_00224D50(UnkObj224D50 *arg0, int arg1, int arg2, UnkObj1FDA70 *arg3)
         if (c->mField00 < limit)
             UpdatePositionCache1FD848(c, c);
     }
-    func_001FDFC8(arg3->mCache40, arg0->mField30, arg0->mField40);
+    CacheRotateVec1FDFC8(arg3->mCache40, arg0->mField30, arg0->mField40);
 
     if (arg3->mType00 != 2)
     {
@@ -294,16 +294,16 @@ void func_00224728(char **arg0, const f32 *arg1)
 
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
 extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
-extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" int *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void func_001FDF58__FP14UnkCache1FDA70iPv(void *, const void *, void *);
-extern "C" void func_001FDFC8__FP14UnkCache1FDA70PvT1(void *, void *, void *);
+extern "C" void CacheRotateVec1FDFC8__FP14UnkCache1FDA70PvT1(void *, void *, void *);
 extern "C" void MatRowsMulPoint209AA8__FPviT0(const void *, const void *, void *);
 
 // Brings the position cache of an object up to date and returns it.
 static inline int *GetCache224C00(char *o)
 {
     if (*(int **)(o + 0x40) == 0)
-        *(int **)(o + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
+        *(int **)(o + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
     if (*(u8 *)(o + 0x78) < 8)
     {
         if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
@@ -326,7 +326,7 @@ void func_00224C00(char *arg0, char *arg1, const void *arg2, void *arg3)
     w.y += vel[1];
     w.z += vel[2];
     VuCopy(&out, &w);
-    func_001FDFC8__FP14UnkCache1FDA70PvT1(cache, &out, arg3);
+    CacheRotateVec1FDFC8__FP14UnkCache1FDA70PvT1(cache, &out, arg3);
 }
 
 extern "C" void func_00227458(f32 *, int, VuVec **, f32 *, int *, int *, int *, int);
@@ -434,8 +434,8 @@ int IntersectPlanesWithSphere226C88(int arg0, const f32 *arg1, const f32 *arg2, 
     return 0;
 }
 
-extern "C" void func_00208EE8__FPfPCf(f32 *, f32 *);
-extern "C" void func_00208F20__FPf(f32 *);
+extern "C" void SetPlaneThroughPoint208EE8__FPfPCf(f32 *, f32 *);
+extern "C" void NormalizePlane208F20__FPf(f32 *);
 extern "C" void func_00224EC0(char *, int *, f32 *, f32 *, f32 *, const f32 *, f32 *, const f32 *, f32 *, f32 *);
 
 // Volume of a ball below a plane and the center of that volume, and then the forces on its surface.
@@ -459,8 +459,8 @@ void func_00226970(char *arg0, char *arg1, const f32 *arg2, const f32 *arg3)
     }
     else
         VuCopy(&speed, arg3);
-    func_00208EE8__FPfPCf(&speed.x, &center.x);
-    func_00208F20__FPf(&speed.x);
+    SetPlaneThroughPoint208EE8__FPfPCf(&speed.x, &center.x);
+    NormalizePlane208F20__FPf(&speed.x);
     kind = -1;
     dist = arg2[0] * center.x + arg2[1] * center.y + arg2[2] * center.z + arg2[3];
     if (dist <= 0.0f)
@@ -494,7 +494,7 @@ void func_00226970(char *arg0, char *arg1, const f32 *arg2, const f32 *arg3)
 #endif
 
 extern "C" void VecCross208410(void *, const void *, const void *);
-extern "C" void func_00208C38__FP11Vec4_208C38PC8PhysVec3N21(void *, const void *, const void *, const void *);
+extern "C" void PlaneFromPoints208C38__FP11Vec4_208C38PC8PhysVec3N21(void *, const void *, const void *, const void *);
 
 struct __attribute__((aligned(16))) Point228588
 {
@@ -550,7 +550,7 @@ int func_00228588(char *arg0, char *arg1, char *arg2, f32 *arg3)
     c.y += cross.y;
     c.z += cross.z;
     Point228588 plane;
-    func_00208C38__FP11Vec4_208C38PC8PhysVec3N21(&plane, &a, &b, &c);
+    PlaneFromPoints208C38__FP11Vec4_208C38PC8PhysVec3N21(&plane, &a, &b, &c);
     f32 *at = (f32 *)(arg0 + 0x10);
     f32 ay = at[1];
     f32 az = at[2];

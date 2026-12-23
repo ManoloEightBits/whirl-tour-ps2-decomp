@@ -116,7 +116,7 @@ int func_0010BD68(UnkMsg10BD68 *arg0)
     return 1;
 }
 
-void func_0010BE20()
+void SetField50ToOwnField6010BE20()
 {
     UnkObj10BE20 *buf[0x400];
     u32 n = func_00126540(0xF, (int) buf, 0x400);
@@ -125,7 +125,7 @@ void func_0010BE20()
         buf[i]->mField50 = (int) buf[i] + 0x60;
 }
 
-void func_0010BFA0(UnkObj10BFA0 *arg0)
+void InitDefaults10BFA0(UnkObj10BFA0 *arg0)
 {
     arg0->mField0 = 0;
     arg0->mField4 = 1.0f;
@@ -402,7 +402,7 @@ extern "C" int *__tf6EnvObj_0010E5D8()
 // 0x0010C0B8: appends *arg1 to the 0x14-byte array at +0x50 and counts it in the byte at +0x4A. The pointer to the
 // element (e) gives the game's base + index * 0x14 order.
 struct Unk20_10C0B8 { int a, b, c, d, e; };
-void func_0010C0B8(void *arg0, Unk20_10C0B8 *arg1)
+void AppendEntry2010C0B8(void *arg0, Unk20_10C0B8 *arg1)
 {
     u8 idx = *(u8 *)((char *)arg0 + 0x4A);
     Unk20_10C0B8 *base = *(Unk20_10C0B8 **)((char *)arg0 + 0x50);

@@ -134,26 +134,26 @@ int FindTrickByName125880(const char *name); // 0x00125880: index of the trick w
 UnkTrickSeq *GetTrickSeq1258F8(int idx); // 0x001258F8
 int GetTrickSequenceLastStep125910(int idx);          // 0x00125910
 const char *GetTrickName125940(int idx);  // 0x00125940
-int func_00125968(int idx);          // 0x00125968
+int GetTrickField20125968(int idx);          // 0x00125968
 int GetTrickScore125998(int idx);          // 0x00125998
-int func_001259C8(int idx);          // 0x001259C8
-int func_001259F8(int idx);          // 0x001259F8
+int GetTrickField281259C8(int idx);          // 0x001259C8
+int GetTrickField441259F8(int idx);          // 0x001259F8
 f32 GetTrickAngleBs125A28(int idx);          // 0x00125A28
 f32 GetTrickAngleFs125A58(int idx);          // 0x00125A58
 int GetTrickPrev125A88(int idx);          // 0x00125A88
 int GetTrickNext125AB8(int idx);          // 0x00125AB8
-int func_00125AE8(int idx);          // 0x00125AE8
-int func_00125B18(int idx);          // 0x00125B18
+int GetTrickField48125AE8(int idx);          // 0x00125AE8
+int GetTrickField4COr48125B18(int idx);          // 0x00125B18
 int GetTrickReverseBs125B58(int idx);          // 0x00125B58
 int GetTrickReverseFs125B88(int idx);          // 0x00125B88
-int func_00125BB8(int idx);          // 0x00125BB8
-int func_00125BD0(int idx);          // 0x00125BD0
-int *func_00125BE8(int idx);          // 0x00125BE8
-int func_00125C00(int idx);          // 0x00125C00
+int GetTable25D9C8125BB8(int idx);          // 0x00125BB8
+int GetTable25D9F0125BD0(int idx);          // 0x00125BD0
+int *GetTable25DBD8125BE8(int idx);          // 0x00125BE8
+int GetTable25DC00125C00(int idx);          // 0x00125C00
 void func_00125E00(u8 *arg0, int arg1, u32 arg2, int arg3); // 0x00125E00
 int func_00125E50(s8 *arg0, u32 arg1); // 0x00125E50
-void func_00125F38();                // 0x00125F38
-void func_00125F70();                // 0x00125F70
+void CreateResourceMgr125F38();                // 0x00125F38
+void DestroyResourceMgr125F70();                // 0x00125F70
 void QueueAssetLoad125FA8(int arg0, const char *arg1, int arg2, int arg3); // 0x00125FA8
 
 struct TrickComboEntry

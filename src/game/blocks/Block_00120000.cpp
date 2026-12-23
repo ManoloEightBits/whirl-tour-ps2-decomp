@@ -16,7 +16,7 @@ struct UnkObj121A88
     UnkEntry121A88 mEntries188[]; // 0x188
 };
 
-void func_00121A88(UnkObj121A88 *arg0, int arg1, char arg2)
+void AppendEntry188121A88(UnkObj121A88 *arg0, int arg1, char arg2)
 {
     arg0->mEntries188[arg0->mCount184].mType00 = arg2;
     arg0->mEntries188[arg0->mCount184].mValue04 = arg1;

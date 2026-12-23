@@ -122,7 +122,7 @@ void Nop1E4A98()
 
 }
 
-void func_001E4AA0(UnkObj1E4AA0 *arg0, UnkNode1E4AA0 *arg1, UnkNode1E4AA0 *arg2)
+void ReplaceInList1E4AA0(UnkObj1E4AA0 *arg0, UnkNode1E4AA0 *arg1, UnkNode1E4AA0 *arg2)
 {
     if (arg0->mHead20 == arg1)
         arg0->mHead20 = arg2;
@@ -419,10 +419,10 @@ void func_001E7188(UnkObj1E7188 *arg0)
 }
 #endif
 
-void func_001D9708(int);
-void func_001D8E28(int);
+void AddVecs80And901D9708(int);
+void ClearVecs80And901D8E28(int);
 
-void func_001E4C58(int arg0)
+void AddVecs80And90ToAll1E4C58(int arg0)
 {
     int n;
     int vec = arg0 + 0x2C;
@@ -430,11 +430,11 @@ void func_001E4C58(int arg0)
     for (int i = n; i >= 0; i--)
     {
         n = vec;
-        func_001D9708(*(int *)(*(int *)(n + 4) + i * 4));
+        AddVecs80And901D9708(*(int *)(*(int *)(n + 4) + i * 4));
     }
 }
 
-void func_001E4CB0(int arg0)
+void ClearVecs80And90OfAll1E4CB0(int arg0)
 {
     int n;
     int vec = arg0 + 0x2C;
@@ -442,7 +442,7 @@ void func_001E4CB0(int arg0)
     for (int i = n; i >= 0; i--)
     {
         n = vec;
-        func_001D8E28(*(int *)(*(int *)(n + 4) + i * 4));
+        ClearVecs80And901D8E28(*(int *)(*(int *)(n + 4) + i * 4));
     }
 }
 
@@ -608,7 +608,7 @@ struct UnkObj1E4A28
     UnkNode1E4A28 *mHead20;
 };
 
-int func_001E4A28(UnkObj1E4A28 *arg0)
+int CountUntilField601E4A28(UnkObj1E4A28 *arg0)
 {
     int n = 0;
     UnkNode1E4A28 *p = arg0->mHead20;
@@ -661,8 +661,8 @@ void func_001E6830(UnkObj1E6830 *arg0, f32 arg1)
     }
 }
 
-void func_001D8E28(int); // 0x001D8E28
-void func_001D9708(int); // 0x001D9708
+void ClearVecs80And901D8E28(int); // 0x001D8E28
+void AddVecs80And901D9708(int); // 0x001D9708
 
 struct UnkElem1E4D08
 {

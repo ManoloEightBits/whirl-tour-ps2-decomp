@@ -98,7 +98,7 @@ struct UnkScooterParams1C0
     f32 mIncrease174;               // 0x174 "increase"
     f32 mIncreaseRate178;           // 0x178 "increaserate"
     f32 mTurnAngle17C;              // 0x17C "turnangle"
-    int mWheels180;                 // 0x180 "wheels": func_0017C960 draws a trail at each side
+    int mWheels180;                 // 0x180 "wheels": UpdateSlide17C960 draws a trail at each side
     char field_0x184[0x200];
     int mNumLandSounds384[0x18];    // 0x384: how many sounds func_001775C0 starts, by the byte 0x6F of Scooter+0x190
     int mLandSounds3E4[0x18];       // 0x3E4: their ids, from the same index on
@@ -139,9 +139,9 @@ public:
     int GetField18();                        // 0x0017E438
     f32 GetField70();                        // 0x0017E440
     int GetScore17E448();                        // 0x0017E448
-    void func_0017E450();                    // 0x0017E450
-    void func_0017E468();                    // 0x0017E468
-    int func_0017E478();                     // 0x0017E478
+    void SetStateFlag1000017E450();                    // 0x0017E450
+    void ClearStateFlag1000017E468();                    // 0x0017E468
+    int GetStateFlag1000017E478();                     // 0x0017E478
     void func_0017E490();                    // 0x0017E490
     void func_0017E4A0();                    // 0x0017E4A0
     int GetScooterState17E4B8();                     // 0x0017E4B8
@@ -156,8 +156,8 @@ public:
     f32 GetSpinBoost17E558();                     // 0x0017E558
     f32 GetJumpBoost17E588();                     // 0x0017E588
     f32 GetBalanceBoost17E5B8();                     // 0x0017E5B8
-    f32 func_0017E5E8();                     // 0x0017E5E8
-    f32 func_0017E640();                     // 0x0017E640
+    f32 GetScaledParam7C17E5E8();                     // 0x0017E5E8
+    f32 GetScaledParam6817E640();                     // 0x0017E640
     f32 GetBoostedMinSpeed17E698();                     // 0x0017E698
     int GetField504();                       // 0x0017E6F0
     int GetField508();                       // 0x0017E6F8
@@ -207,16 +207,16 @@ public:
     void func_0017EDD0();                     // 0x0017EDD0
     void func_0017EDF0(int flag);             // 0x0017EDF0
     void func_0017EE28(int flag);             // 0x0017EE28
-    void func_0017EE60();                     // 0x0017EE60
+    void ResetAllNodes17EE60();                     // 0x0017EE60
     void PlayRandomSound17EF30();                     // 0x0017EF30
     void Action1850D0(int seq);              // 0x0017F4C8: hands trick sequence seq to mField20C
     void func_0017F500(int a, int b);        // 0x0017F500
     void func_0017F568();                    // 0x0017F568
     void AddTrickToCombo17F690(int arg);             // 0x0017F690
     int IsComboEmpty17F718();                     // 0x0017F718
-    void func_0017F790(UnkScooterArgC *arg); // 0x0017F790
+    void AddTrickToCombo17F790(UnkScooterArgC *arg); // 0x0017F790
     f32 func_0017F820();                     // 0x0017F820
-    void func_0017F898(f32 x, f32 y, f32 z); // 0x0017F898
+    void AddToCoreVec9017F898(f32 x, f32 y, f32 z); // 0x0017F898
     int Method17F8F0(f32 v);                 // 0x0017F8F0: 0x4F or 0x50 when v < mField90 and mField20C accepts trick sequence 0x27 or 0x26, else -1
     int IsWithinLandTime();                  // 0x0017F970: true if current trick anim is within mLandTime16C of end
 
@@ -248,7 +248,7 @@ public:
     Vec3f mVec194;             // 0x194
     void *mField1A0;           // 0x1A0
     char field_0x1A4[4];
-    void *mField1A8;           // 0x1A8: passed to func_001BC438 with 0.1f, 1.0f
+    void *mField1A8;           // 0x1A8: passed to SetFieldsACB01BC438 with 0.1f, 1.0f
     char field_0x1AC[0x14];
     UnkScooterParams1C0 *mParams1C0; // 0x1C0
     char field_0x1C4[8];
@@ -260,7 +260,7 @@ public:
     char field_0x1E0[0x28];
     UnkScooterState *mState208; // 0x208
     void *mField20C;           // 0x20C: Action1850D0 hands it a trick sequence
-    int mField210;             // 0x210: GetStatFactor passes it to func_00125968 (3 or 4 gives 1.0)
+    int mField210;             // 0x210: GetStatFactor passes it to GetTrickField20125968 (3 or 4 gives 1.0)
     int mField214;             // 0x214
     char field_0x218[0x0C];
     int mNumQueued224;         // 0x224: tricks waiting in mQueued228 (func_00173E60 adds and takes them)
@@ -295,11 +295,11 @@ public:
     char field_0x51C[0x10];
     int mField52C;             // 0x52C
     char field_0x530[0x14];
-    f32 mManualBalance544;             // 0x544: vertical balance (manual; func_0017A0A0)
+    f32 mManualBalance544;             // 0x544: vertical balance (manual; UpdateManual17A0A0)
     char field_0x548[0x10];
     f32 mGrindBalance558;             // 0x558: horizontal balance (grind; func_0017A910)
     char field_0x55C[0x60];
-    f32 mLipBalance5BC;             // 0x5BC: vertical balance (lip; func_0017BC88)
+    f32 mLipBalance5BC;             // 0x5BC: vertical balance (lip; UpdateLip17BC88)
     char field_0x5C0[0x68];
     int mBoostState;           // 0x628
     f32 mField62C;             // 0x62C

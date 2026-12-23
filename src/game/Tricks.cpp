@@ -13,7 +13,7 @@ void *FindPickupDef(const char *);
 void DrawModel196110(void *model); // 0x00196110
 extern "C" void *func_00182258();
 
-extern "C" void func_00183480(void *);
+extern "C" void EndTaskField04183480(void *);
 
 extern "C" void func_001834A0(void *, int, const char *, int, int);
 
@@ -68,7 +68,7 @@ static inline int FindTrick(const char *name)
     return found;
 }
 
-void func_00125D00(UnkTrickState *obj);
+void ResetTrickState125D00(UnkTrickState *obj);
 
 // 0x00125CD8
 UnkTrickState::~UnkTrickState()
@@ -404,7 +404,7 @@ const char *GetTrickName125940(int idx)
 }
 
 // 0x00125968
-int func_00125968(int idx)
+int GetTrickField20125968(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
         return data_0025ABC0[idx].mField20;
@@ -420,7 +420,7 @@ int GetTrickScore125998(int idx)
 }
 
 // 0x001259C8
-int func_001259C8(int idx)
+int GetTrickField281259C8(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
         return data_0025ABC0[idx].mField28;
@@ -428,7 +428,7 @@ int func_001259C8(int idx)
 }
 
 // 0x001259F8
-int func_001259F8(int idx)
+int GetTrickField441259F8(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
         return data_0025ABC0[idx].mField44;
@@ -468,7 +468,7 @@ int GetTrickNext125AB8(int idx)
 }
 
 // 0x00125AE8
-int func_00125AE8(int idx)
+int GetTrickField48125AE8(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)
         return data_0025ABC0[idx].mField48;
@@ -476,7 +476,7 @@ int func_00125AE8(int idx)
 }
 
 // 0x00125B18
-int func_00125B18(int idx)
+int GetTrickField4COr48125B18(int idx)
 {
     if ((u32)idx < NUM_TRICKS)
     {
@@ -504,25 +504,25 @@ int GetTrickReverseFs125B88(int idx)
 }
 
 // 0x00125BB8
-int func_00125BB8(int idx)
+int GetTable25D9C8125BB8(int idx)
 {
     return data_0025D9C8[idx];
 }
 
 // 0x00125BD0
-int func_00125BD0(int idx)
+int GetTable25D9F0125BD0(int idx)
 {
     return data_0025D9F0[idx];
 }
 
 // 0x00125BE8
-int *func_00125BE8(int idx)
+int *GetTable25DBD8125BE8(int idx)
 {
     return data_0025DBD8[idx];
 }
 
 // 0x00125C00
-int func_00125C00(int idx)
+int GetTable25DC00125C00(int idx)
 {
     return data_0025DC00[idx];
 }
@@ -548,11 +548,11 @@ UnkTrickState::UnkTrickState(const char *name)
     }
     for (int i = 0; i < NUM_TRICKS; i++)
         mUnlocked14C[i] = 0;
-    func_00125D00(this);
+    ResetTrickState125D00(this);
 }
 
 // 0x00125D00
-void func_00125D00(UnkTrickState *obj)
+void ResetTrickState125D00(UnkTrickState *obj)
 {
 {
     obj->mField138 = 0;
@@ -699,18 +699,18 @@ void UnkObj125F::Action196110()
 }
 
 // 0x00125F38
-void func_00125F38()
+void CreateResourceMgr125F38()
 {
     if (data_0025DC60 == 0)
         data_0025DC60 = func_00182258();
 }
 
 // 0x00125F70
-void func_00125F70()
+void DestroyResourceMgr125F70()
 {
     if (data_0025DC60 != 0)
     {
-        func_00183480(data_0025DC60);
+        EndTaskField04183480(data_0025DC60);
         data_0025DC60 = 0;
     }
 }
@@ -935,7 +935,7 @@ void ParseTricks124750(UnkParser *p)
     }
 }
 
-// func_00125968 and func_001259C8, which UnlockTrick124A28 has expanded in place.
+// GetTrickField20125968 and GetTrickField281259C8, which UnlockTrick124A28 has expanded in place.
 static inline int TrickKind(int idx)
 {
     if (idx >= 0 && idx < NUM_TRICKS)

@@ -9,7 +9,7 @@
 int HashKeyCRC32_214658(int, int); // 0x00214658
 void HashInsert20D160(int, int, int); // 0x0020D160
 
-void func_00214490(int a, int *b)
+void HashInsertCRC32214490(int a, int *b)
 {
     HashInsert20D160(a, (int)b, HashKeyCRC32_214658(a, *b));
 }
@@ -242,7 +242,7 @@ extern "C" char data_002AD590[];
 extern "C" char data_002AD4F0[];
 extern "C" char data_002AD540[];
 extern "C" void GetLocalMatrix1F3E90__FiPv(int, void *);
-extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" int *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(int *, int *);
 extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
 extern "C" void LinkNode1F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0(char *, void *);
@@ -297,7 +297,7 @@ struct Anchor2179C0
 static inline int *Cache2179C0(char *o)
 {
     if (*(int **)(o + 0x40) == 0)
-        *(int **)(o + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
+        *(int **)(o + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
     if (*(u8 *)(o + 0x78) < 8)
     {
         if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))

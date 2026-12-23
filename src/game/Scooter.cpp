@@ -22,9 +22,9 @@ int func_001850D0(void *obj, UnkTrickSeq *seq); // 0x001850D0: nonzero when obj 
 void PhysicsClear1F34B0(void *obj, int flag); // 0x001F34B0
 void QueueAnimById11A3E0(void *obj, int id);        // 0x0011A3E0
 void func_0011A590(void *obj);                // 0x0011A590
-void func_001BC438(void *obj, f32 a, f32 b);  // 0x001BC438
+void SetFieldsACB01BC438(void *obj, f32 a, f32 b);  // 0x001BC438
 f32 GetSickMeterMax1255C8();                          // 0x001255C8: the adrenaline cap
-int func_00125968(int id);                    // 0x00125968
+int GetTrickField20125968(int id);                    // 0x00125968
 void AddComboTrick185F50(TrickCombo *, UnkScooterArgC *); // 0x00185F50
 
 struct UnkScooterTimer
@@ -80,7 +80,7 @@ void Scooter::CreatePlayerCollision(int arg1, Vec3f *arg2)
     func_001F48E0(mField1D0, mPhysObj1D8, -1.0f);
 }
 
-void func_0017F1B0(Scooter *);
+void DrawNodes17F1B0(Scooter *);
 
 extern void func_0018F980();
 
@@ -176,17 +176,17 @@ int Scooter::GetScore17E448()
     return mScore6C;
 }
 
-void Scooter::func_0017E450()
+void Scooter::SetStateFlag1000017E450()
 {
     mState208->mFlags04 |= 0x10000;
 }
 
-void Scooter::func_0017E468()
+void Scooter::ClearStateFlag1000017E468()
 {
     mState208->mFlags04 &= 0xFFFF;
 }
 
-int Scooter::func_0017E478()
+int Scooter::GetStateFlag1000017E478()
 {
     return mState208->mFlags04 & 0x10000;
 }
@@ -272,7 +272,7 @@ f32 Scooter::GetBalanceBoost17E5B8()
     return 1.0f;
 }
 
-f32 Scooter::func_0017E5E8()
+f32 Scooter::GetScaledParam7C17E5E8()
 {
     f32 mul = 1.0f;
     if (mFlags18 & 0x400)
@@ -282,7 +282,7 @@ f32 Scooter::func_0017E5E8()
     return mFieldC8 * mul * mParams1C0->mField7C;
 }
 
-f32 Scooter::func_0017E640()
+f32 Scooter::GetScaledParam6817E640()
 {
     f32 mul = 1.0f;
     if (mFlags18 & 0x400)
@@ -388,7 +388,7 @@ void Scooter::SetActorAndClear1D8(void *actor)
 f32 Scooter::GetStatFactor()
 {
     if (mState208->mState00 == 1 && mField210 >= 0 &&
-        (func_00125968(mField210) == 3 || func_00125968(mField210) == 4))
+        (GetTrickField20125968(mField210) == 3 || GetTrickField20125968(mField210) == 4))
         return 1.0f;
     if (mState208->mState00 == 13)
         return 1.0f;
@@ -445,14 +445,14 @@ void Scooter::TakeDamage(f32 amount)
             mState208->mField24 = 0;
         } while (0);
         mField36C = 1;
-        func_001BC438(mField1A8, 0.1f, amount);
+        SetFieldsACB01BC438(mField1A8, 0.1f, amount);
     }
 }
 
 void Scooter::func_0017EB48()
 {
     QueueAnimById17ED58(0x11093);
-    func_001BC438(mField1A8, 0.1f, 1.0f);
+    SetFieldsACB01BC438(mField1A8, 0.1f, 1.0f);
 }
 
 void Scooter::AddHealth(f32 percent)
@@ -628,9 +628,9 @@ void Scooter::func_0017EE28(int flag)
     QueueAnimById11A3E0(mField1A0, !flag ? 0x110AD : 0x100AD);
 }
 
-void func_00194F90(UnkNode *); // 0x00194F90
+void ResetNode194F90(UnkNode *); // 0x00194F90
 
-void Scooter::func_0017EE60()
+void Scooter::ResetAllNodes17EE60()
 {
     mField35C = -1;
     for (int i = 0; i < 1; i++)
@@ -641,7 +641,7 @@ void Scooter::func_0017EE60()
     {
         for (int j = 0; j < mCounts284[i]; j++)
         {
-            func_00194F90(mNodes2E4[i + j]);
+            ResetNode194F90(mNodes2E4[i + j]);
         }
     }
 }
@@ -704,7 +704,7 @@ void DrawListAddScooter17F288(Scooter *arg0, void *arg1, void *arg2)
         AddToDrawList150FD0(0x100, (void *)DrawScooter17F050, arg0, pos);
     }
     AddToDrawList150FD0(1, (void *)func_0018F980, *(void **)((char *)arg0 + 0x1F0), pos);
-    AddToDrawList150FD0(1, (void *)func_0017F1B0, arg0, pos);
+    AddToDrawList150FD0(1, (void *)DrawNodes17F1B0, arg0, pos);
 }
 
 void Scooter::Action1850D0(int seq)
@@ -742,7 +742,7 @@ int Scooter::IsComboEmpty17F718()
     return mCombo500->mCount04 == 0;
 }
 
-void Scooter::func_0017F790(UnkScooterArgC *arg)
+void Scooter::AddTrickToCombo17F790(UnkScooterArgC *arg)
 {
     if (arg->mField0C > 0)
         AddComboTrick185F50(mCombo500, arg);
@@ -758,7 +758,7 @@ f32 Scooter::func_0017F820()
     return mField9C * (mField90 / (mFieldC8 * mul * mParams1C0->mField7C)) * -0.43633235f;
 }
 
-void Scooter::func_0017F898(f32 x, f32 y, f32 z)
+void Scooter::AddToCoreVec9017F898(f32 x, f32 y, f32 z)
 {
     Vec3f v;
     v.x = x;
@@ -796,7 +796,7 @@ int Scooter::IsWithinLandTime()
     {
         f32 durs[4];
         int count = 0;
-        int *list = (int *)func_00125AE8(mField210);
+        int *list = (int *)GetTrickField48125AE8(mField210);
         if (*list != 0)
         {
             int *p = list;
@@ -1009,7 +1009,7 @@ void func_00177050(char *arg0, char *arg1)
 extern "C" {
 void Mat4x4RotX1B40A0__FP7Mat4x4ff(Mat4x4f *, f32);
 void Mat4x4Identity1B38D0__FPv(void *);
-void func_001B3F80__FP14Mat4x4f_1B3490f(void *, f32);
+void MakeRotationZ1B3F80__FP14Mat4x4f_1B3490f(void *, f32);
 void MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(Mat4x4f *, Vec3f *, Vec3f *);
 void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(u8 *, Vec4f *, int);
 f32 fmodf(f32, f32);
@@ -1059,7 +1059,7 @@ void func_00174630(char *arg0, f32 fparg0)
         yaw += *(f32 *)(arg0 + 0x5A4);
     }
     Mat4x4f *mE0 = (Mat4x4f *)(arg0 + 0xE0);
-    func_001B3F80__FP14Mat4x4f_1B3490f(&sp80, tilt);
+    MakeRotationZ1B3F80__FP14Mat4x4f_1B3490f(&sp80, tilt);
     MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(mE0, (Vec3f *)(arg0 + 0x120), &sp20);
     Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)&sp40, (Vec4f *)&sp20, (int)&sp30);
     Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)&sp80, (Vec4f *)&sp30, (int)&sp20);
@@ -1091,7 +1091,7 @@ static inline int FindEnteredTrick(Scooter *s, s8 *list, int *step)
     {
         if (list[i] < 0)
             continue;
-        if (func_001259C8(list[i]) != 0 && !CanDoGroundTrick(s))
+        if (GetTrickField281259C8(list[i]) != 0 && !CanDoGroundTrick(s))
             continue;
         if (func_001850D0(s->mField20C, GetTrickSeq1258F8(i)) != 0)
         {
@@ -1142,7 +1142,7 @@ int func_001756B8(char *arg0)
 }
 
 extern "C" void func_001F45C0__FiP5Vec4fP5Vec3fi(int, void *, void *, int);
-extern "C" void func_00185578__Fi(void *);
+extern "C" void ResetFourArrays185578__Fi(void *);
 void func_00174630(char *, f32); // 0x00174630
 
 // 0x00175970: puts the scooter at a position with a heading: clears its speeds, sets both up vectors to +Y,
@@ -1192,7 +1192,7 @@ int func_00175970(Scooter *arg0, Vec3f *arg1, f32 fparg0)
         arg0->mState208->mFlags04 &= 0xFFFF;
         do { arg0->mState208->mFlags04 |= 0x10000000; } while (0);
     }
-    func_00185578__Fi(arg0->mField20C);
+    ResetFourArrays185578__Fi(arg0->mField20C);
     *(int *)((char *)arg0 + 0x218) = -1;
     *(int *)((char *)arg0 + 0x220) = -1;
     func_0011A590(arg0->mField1A0);
@@ -1303,9 +1303,9 @@ struct UnkObj1804E8
 void func_00174630(char *, f32);                       // 0x00174630
 void func_001855F0(UnkObj1855F0 *, int, f32);          // 0x001855F0
 void func_00185458(UnkObj185458 *, int, f32);          // 0x00185458
-void func_001B3490(Mat4x4f_1B3490 *, const Mat4x4f_1B3490 *); // 0x001B3490
+void TransposeMat4x41B3490(Mat4x4f_1B3490 *, const Mat4x4f_1B3490 *); // 0x001B3490
 void Mat4x4TransformPoint1B3928(void *, f32 *, int);   // 0x001B3928
-void func_0018FA38(void *, f32);                       // 0x0018FA38
+void UpdateStateMachine18FA38(void *, f32);                       // 0x0018FA38
 void func_00119210(UnkObj119210 *, f32);               // 0x00119210
 void func_001F48A0(int);                               // 0x001F48A0
 f32 GetSickMeterDec1255D8();                           // 0x001255D8
@@ -1318,7 +1318,7 @@ f32 Cos1B19E8(f32);                                    // 0x001B19E8
 void func_0018EC88(Emitter18EC88 *, f32);              // 0x0018EC88
 void func_00192820(UnkNode *, f32);                    // 0x00192820
 void func_00186178(UnkObj186178 *, f32);               // 0x00186178
-void func_00180520(UnkObj180520 *, Vec3f *);           // 0x00180520
+void GetVelocity180520(UnkObj180520 *, Vec3f *);           // 0x00180520
 void func_00119350(int, f32 *, f32 *, int);            // 0x00119350
 void func_001988E0(int, f32 *, f32 *, f32);            // 0x001988E0
 void ApproachShadowMapLight151628(f32 *, const f32 *, f32); // 0x00151628
@@ -1367,7 +1367,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
         ((Vec3f *)((char *)arg0 + 0x50))->y = *(f32 *)(d4 + 0x20) - arg0->mPos78.y;
         ((Vec3f *)((char *)arg0 + 0x50))->z = *(f32 *)(d4 + 0x24) - arg0->mPos78.z;
         Mat4x4f m;
-        func_001B3490((Mat4x4f_1B3490 *)&m, (const Mat4x4f_1B3490 *)((char *)arg0 + 0xE0));
+        TransposeMat4x41B3490((Mat4x4f_1B3490 *)&m, (const Mat4x4f_1B3490 *)((char *)arg0 + 0xE0));
         Mat4x4TransformPoint1B3928(&m, (f32 *)((char *)arg0 + 0x44), (int)((char *)arg0 + 0x5C));
         arg0->mFlags18 |= 0x40;
         *(int *)(*(char **)((char *)arg0 + 0x1D4) + 0xC) &= ~1;
@@ -1383,7 +1383,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
     }
     func_00174348(arg0, fparg0);
     sp44 = (f32 *)arg0->GetPtr130();
-    func_0018FA38(arg0->mState208, fparg0);
+    UpdateStateMachine18FA38(arg0->mState208, fparg0);
     func_00174630((char *)arg0, fparg0);
     func_00119210(*(UnkObj119210 **)((char *)arg0 + 0x1A0), *(f32 *)((char *)arg0 + 0x51C) * fparg0);
     func_001F48A0(arg0->mField1D0);
@@ -1490,7 +1490,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
             fc->SubField00(fparg0);
             if ((*(UnkObj1804E8 **)((char *)arg0 + 0x1FC))->GetField00() <= 0.0f)
             {
-                func_00180520(*(UnkObj180520 **)((char *)arg0 + 0x1FC), &sp0);
+                GetVelocity180520(*(UnkObj180520 **)((char *)arg0 + 0x1FC), &sp0);
                 if (((sp0.x * sp0.x) + (sp0.y * sp0.y) + (sp0.z * sp0.z)) < 0.0001f && arg0->mHealth > 0.0f)
                 {
                     (*(UnkObj1804E8 **)((char *)arg0 + 0x1FC))->Destroy();
@@ -1570,7 +1570,7 @@ void func_0017D310(void *arg0, Scooter *arg1)
     {
         for (int j = 0; j < arg1->mCounts284[i]; j++)
         {
-            func_00194F90(arg1->mNodes2E4[i + j]);
+            ResetNode194F90(arg1->mNodes2E4[i + j]);
         }
     }
     const Vec3f sp20 = { -0.95f, 0.0f, -0.95f };
@@ -1616,7 +1616,7 @@ void func_0017D4E0(void *arg0, Scooter *arg1)
     {
         for (int j = 0; j < arg1->mCounts284[i]; j++)
         {
-            func_00194F90(arg1->mNodes2E4[i + j]);
+            ResetNode194F90(arg1->mNodes2E4[i + j]);
         }
     }
     sp0.y = -1.0f;
@@ -1669,9 +1669,9 @@ void func_00172E10(Scooter *arg0)
     glPopMatrix();
 }
 
-void func_00193100(UnkNode *); // 0x00193100
+void DrawParticleNode193100(UnkNode *); // 0x00193100
 
-void func_0017F1B0(Scooter *arg0)
+void DrawNodes17F1B0(Scooter *arg0)
 {
     glPushMatrix();
     glTranslatef(0.0f, arg0->mField180 + -0.4f, 0.0f);
@@ -1679,7 +1679,7 @@ void func_0017F1B0(Scooter *arg0)
     {
         for (int j = 0; j < arg0->mCounts284[i]; j++)
         {
-            func_00193100(arg0->mNodes2E4[i + j]);
+            DrawParticleNode193100(arg0->mNodes2E4[i + j]);
         }
     }
     glPopMatrix();
@@ -1817,7 +1817,7 @@ static inline void StopTrailNodes(Scooter *s)
     for (int i = 0; i < 0x18; i++)
     {
         for (int j = 0; j < s->mCounts284[i]; j++)
-            func_00194F90(s->mNodes2E4[i + j]);
+            ResetNode194F90(s->mNodes2E4[i + j]);
     }
 }
 
@@ -1864,7 +1864,7 @@ static inline void CastAlongDown(Scooter *s, Vec3f *down)
 }
 
 // 0x00175AD0: a jump: its speed depends on the trick (0, 1 or another) and the boost
-void func_00175AD0(void *arg0, Scooter *arg1)
+void DoJump175AD0(void *arg0, Scooter *arg1)
 {
     Vec3f v;
     CastAlongDown(arg1, &v);
@@ -1900,7 +1900,7 @@ void func_00175AD0(void *arg0, Scooter *arg1)
     AddCoreVelocity(arg1->mField1CC, &v);
     *(int *)((char *)arg1->mField1CC + 4) &= ~7;
     func_0011A590(arg1->mField1A0);
-    int *anims = (int *)func_00125AE8(arg1->mField210);
+    int *anims = (int *)GetTrickField48125AE8(arg1->mField210);
     if (arg1->mField210 == 2)
     {
         f32 dur = GetDuration44_40__11AnimClip1B7(GetEntry7C_8__9AnimModeli(arg1->mField1A0, *anims)) * 0.00020833334f;
@@ -1913,7 +1913,7 @@ void func_00175AD0(void *arg0, Scooter *arg1)
         *(f32 *)((char *)arg1 + 0x620) = 0.0f;
         *(f32 *)((char *)arg1 + 0x624) = 1.0f;
     }
-    for (int *p = (int *)func_00125AE8(arg1->mField210); *p != 0; p++)
+    for (int *p = (int *)GetTrickField48125AE8(arg1->mField210); *p != 0; p++)
         QueueAnimById11A3E0(arg1->mField1A0, *p);
     do { *(int *)((char *)arg0 + 4) &= ~0x38000000; } while (0);
 }
@@ -1923,7 +1923,7 @@ void func_00175DF0(void *arg0, Scooter *arg1); // 0x00175DF0
 void func_0017FA90(void *arg0, Scooter *arg1); // 0x0017FA90
 
 // 0x00176768: the state in the air: starts its animation, casts rays down and along the up vector, straightens the scooter
-void func_00176768(void *arg0, Scooter *arg1)
+void UpdateAirState176768(void *arg0, Scooter *arg1)
 {
     Vec3f target;
     Vec3f dir;
@@ -2037,7 +2037,7 @@ void func_00175358(Scooter *arg0)
 }
 #endif
 
-extern "C" void *func_0012E578__FPPv(void *);
+extern "C" void *FindElemOfKind812E578__FPPv(void *);
 extern "C" int func_0012E3B0__FP12UnkObj12E3B0f(void *, f32);
 
 static inline void SetCoreVelocity(int ctrl, const Vec3f *v)
@@ -2083,7 +2083,7 @@ void func_001771D8(void *arg0, Scooter *arg1)
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
         *(void **)((char *)arg0 + 0x1C) = (void *)&func_00177050;
-        void *path = func_0012E578__FPPv(*(void **)((char *)arg1 + 0x1E0));
+        void *path = FindElemOfKind812E578__FPPv(*(void **)((char *)arg1 + 0x1E0));
         *(void **)((char *)arg1 + 0x1E4) = path;
         *(f32 *)((char *)arg1 + 0x564) = 40.0f;
         *(f32 *)((char *)arg1 + 0x1E8) = 0.0f;
@@ -2254,7 +2254,7 @@ static inline int WithinLandTime(Scooter *s, int id) // IsWithinLandTime
     {
         f32 durs[4];
         int count = 0;
-        int *list = (int *)func_00125AE8(id);
+        int *list = (int *)GetTrickField48125AE8(id);
         if (*list != 0)
         {
             int *p = list;
@@ -2310,7 +2310,7 @@ void func_00175DF0(void *arg0, Scooter *arg1)
         func_001756B8((char *)arg1);
     int trick = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x374), 0);
     Vec3f *vel = (Vec3f *)((char *)arg1 + 0x84);
-    if (trick != -1 && func_00125968(trick) != 2)
+    if (trick != -1 && GetTrickField20125968(trick) != 2)
         *(int *)((char *)arg1 + 0x218) = trick;
     *(f32 *)((char *)arg1 + 0x5F4) += *(f32 *)((char *)arg1 + 0xC);
     if (*(int *)((char *)arg1 + 0x1B0) & 0x80000)
@@ -2334,7 +2334,7 @@ void func_00175DF0(void *arg0, Scooter *arg1)
                 CopyVec((Vec3f *)((char *)arg1 + 0x38), &arg1->mPos78);
                 SetVecSub((Vec3f *)((char *)arg1 + 0x50), (Vec3f *)&p, &arg1->mPos78);
             } while (0);
-            func_001B3490((Mat4x4f_1B3490 *)&m, (const Mat4x4f_1B3490 *)((char *)arg1 + 0xE0));
+            TransposeMat4x41B3490((Mat4x4f_1B3490 *)&m, (const Mat4x4f_1B3490 *)((char *)arg1 + 0xE0));
             Mat4x4TransformPoint1B3928(&m, (f32 *)((char *)arg1 + 0x44), (int)((char *)arg1 + 0x5C));
             CopyVec((Vec3f *)((char *)arg1 + 0x608), (Vec3f *)((char *)arg1 + 0x84));
         }
@@ -2578,7 +2578,7 @@ void func_001775C0(void *arg0, Scooter *arg1)
     f32 speed = Vec3Normalize1B50D8(&flat);
     f32 vy = vel->y;
     do { if (!(vy >= 0.0f)) vy = -vy; } while (0);
-    func_001BC438(arg1->mField1A8, 0.2f, vy * 0.5f);
+    SetFieldsACB01BC438(arg1->mField1A8, 0.2f, vy * 0.5f);
     *(f32 *)((char *)arg1 + 0xA0) = arg1->mField9C * (*(f32 *)((char *)arg1 + 0x90) / (*(f32 *)((char *)arg1 + 0xC8) * SpeedFactor(arg1) * arg1->mParams1C0->mField7C)) * -0.43633235f;
     if (*(char **)((char *)arg1 + 0x190) != 0)
     {
@@ -2637,7 +2637,7 @@ void func_001775C0(void *arg0, Scooter *arg1)
 void func_00173AB0(void *, Vec3f *, int, int); // 0x00173AB0
 
 // 0x00178D10: decides if the scooter leaves the surface it is on: up a path (kinds 2, 4, 5, 6) or into the air; 1 if it does
-int func_00178D10(void *arg0, Scooter *arg1)
+int LeaveSurface178D10(void *arg0, Scooter *arg1)
 {
     Vec3f old;
     Vec3f v;
@@ -2658,7 +2658,7 @@ int func_00178D10(void *arg0, Scooter *arg1)
         && (fabsf(old.y) < arg1->mParams1C0->mThresholdB4
             || ((path = (UnkPath12E408 *)arg1->mField52C) != 0 && (path->mKind0BC == 2 || path->mKind0BC == 6 || path->mKind0BC == 4 || path->mKind0BC == 5))))
     {
-        if (*(int *)((char *)arg1 + 0x21C) != -1 && func_00125968(*(int *)((char *)arg1 + 0x21C)) == 2)
+        if (*(int *)((char *)arg1 + 0x21C) != -1 && GetTrickField20125968(*(int *)((char *)arg1 + 0x21C)) == 2)
         {
             path = (UnkPath12E408 *)arg1->mField52C;
             if (path != 0 && (path->mKind0BC == 6 || path->mKind0BC == 4 || path->mKind0BC == 5))
@@ -2667,7 +2667,7 @@ int func_00178D10(void *arg0, Scooter *arg1)
                 *(int *)((char *)arg1 + 0x5E4) = 1;
             *(int *)((char *)arg1 + 0x5EC) = *(int *)((char *)arg1 + 0x21C);
             func_0011A590(arg1->mField1A0);
-            for (int *p = (int *)func_00125AE8(*(int *)((char *)arg1 + 0x21C)); *p != 0; p++)
+            for (int *p = (int *)GetTrickField48125AE8(*(int *)((char *)arg1 + 0x21C)); *p != 0; p++)
                 QueueAnimById11A3E0(arg1->mField1A0, *p);
             *(int *)((char *)arg1 + 0x21C) = -1;
         }
@@ -2760,7 +2760,7 @@ static inline f32 HeadingOf(const Vec3f *v)
 }
 
 // 0x001785D0: the state that rides along a wall (its normal in 0x5FC): turns the scooter along it, pulls it down and takes the tricks that leave it
-void func_001785D0(void *arg0, Scooter *arg1)
+void UpdateWallRide1785D0(void *arg0, Scooter *arg1)
 {
     Vec4f p;
     Vec3f normal;
@@ -2783,9 +2783,9 @@ void func_001785D0(void *arg0, Scooter *arg1)
         Action1B8908__9AnimModel(arg1->mField1A0);
         int *list;
         if (side > 0.0f)
-            list = (int *)func_00125AE8(arg1->mField210);
+            list = (int *)GetTrickField48125AE8(arg1->mField210);
         else
-            list = (int *)func_00125B18(arg1->mField210);
+            list = (int *)GetTrickField4COr48125B18(arg1->mField210);
         for (int *it = list; *it != 0; it++)
             QueueAnimById11A3E0(arg1->mField1A0, *it);
         AddTrickScore(arg1, arg1->mField210);
@@ -2887,7 +2887,7 @@ static inline f32 BalanceFactor(Scooter *s)
 }
 
 // 0x0017A0A0: the manual: the stick moves the balance ("acc", "accmax", "speedmax", "difficulty"); 1 or -1 is a fall, and a sequence switches it for the other manual
-void func_0017A0A0(void *arg0, Scooter *arg1)
+void UpdateManual17A0A0(void *arg0, Scooter *arg1)
 {
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
@@ -2898,7 +2898,7 @@ void func_0017A0A0(void *arg0, Scooter *arg1)
             arg1->mField210 = *(int *)((char *)arg1 + 0x218);
             *(int *)((char *)arg1 + 0x218) = -1;
         }
-        *(int **)((char *)arg1 + 0x550) = (int *)func_00125AE8(arg1->mField210);
+        *(int **)((char *)arg1 + 0x550) = (int *)GetTrickField48125AE8(arg1->mField210);
         QueueAnimById11A3E0(arg1->mField1A0, (*(int **)((char *)arg1 + 0x550))[0]);
         QueueAnimById11A3E0(arg1->mField1A0, (*(int **)((char *)arg1 + 0x550))[1]);
         do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0017FF40__FP10Obj17FF40AP10Obj17FF40B; } while (0);
@@ -2981,7 +2981,7 @@ void func_0017A0A0(void *arg0, Scooter *arg1)
         Action1B89E0__9AnimModeli(arg1->mField1A0, 0);
     *(int *)((char *)arg1 + 0x21C) = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x4AC), 0);
     *(int *)((char *)arg1 + 0x220) = FindFastTrick(arg1);
-    int left = func_00178D10(arg0, arg1);
+    int left = LeaveSurface178D10(arg0, arg1);
     if (*(int *)((char *)arg1 + 0x21C) >= 0)
     {
         arg1->mField210 = *(int *)((char *)arg1 + 0x21C);
@@ -3003,7 +3003,7 @@ void func_0017A0A0(void *arg0, Scooter *arg1)
         return;
     if (fabsf(*(f32 *)((char *)arg1 + 0x544)) >= 1.0f)
     {
-        switch (func_00125968(arg1->mField210))
+        switch (GetTrickField20125968(arg1->mField210))
         {
         case 0:
             if (*(f32 *)((char *)arg1 + 0x544) >= 1.0f)
@@ -3040,7 +3040,7 @@ void func_0017A0A0(void *arg0, Scooter *arg1)
             *(f32 *)((char *)arg1 + 0x574) = 0.0f;
             arg1->mField210 = trick;
             AddTrickScore(arg1, trick);
-            *(int **)((char *)arg1 + 0x550) = (int *)func_00125AE8(arg1->mField210);
+            *(int **)((char *)arg1 + 0x550) = (int *)GetTrickField48125AE8(arg1->mField210);
             func_0011A590(arg1->mField1A0);
             QueueAnimById11A3E0(arg1->mField1A0, (*(int **)((char *)arg1 + 0x550))[1]);
         }
@@ -3072,7 +3072,7 @@ int func_0011A470(void *);
 #define TOP(field) (*(f32 *)((char *)arg1 + 0xC8) * SpeedFactor(arg1) * arg1->mParams1C0->field)
 
 // 0x00179320: the scooter on the ground: the pad and the speed choose its movement (0x184), and that the top speed, the acceleration and the animation
-void func_00179320(void *arg0, Scooter *arg1)
+void UpdateGround179320(void *arg0, Scooter *arg1)
 {
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
@@ -3094,10 +3094,10 @@ void func_00179320(void *arg0, Scooter *arg1)
     func_00173950(arg1, 1);
     func_00172748(arg1);
     *(int *)((char *)arg1 + 0x21C) = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x374), 0);
-    if ((func_00125968(*(int *)((char *)arg1 + 0x21C)) == 1 || func_00125968(*(int *)((char *)arg1 + 0x21C)) == 0) && SPEED90 < 1.0f)
+    if ((GetTrickField20125968(*(int *)((char *)arg1 + 0x21C)) == 1 || GetTrickField20125968(*(int *)((char *)arg1 + 0x21C)) == 0) && SPEED90 < 1.0f)
         *(int *)((char *)arg1 + 0x21C) = -1;
     *(int *)((char *)arg1 + 0x220) = FindFastTrick(arg1);
-    int left = func_00178D10(arg0, arg1);
+    int left = LeaveSurface178D10(arg0, arg1);
     if (*(int *)((char *)arg1 + 0x21C) >= 0)
     {
         arg1->mField210 = *(int *)((char *)arg1 + 0x21C);
@@ -3445,8 +3445,8 @@ static inline f32 LipSide(Scooter *s)
 static inline int *LipAnims(Scooter *s)
 {
     if (LipSide(s) < 0.0f)
-        return (int *)func_00125AE8(s->mField210);
-    return (int *)func_00125B18(s->mField210);
+        return (int *)GetTrickField48125AE8(s->mField210);
+    return (int *)GetTrickField4COr48125B18(s->mField210);
 }
 
 #define LIPLIST (*(int **)((char *)arg1 + 0x5D8))
@@ -3454,7 +3454,7 @@ static inline int *LipAnims(Scooter *s)
 #define FIELD(T, off) (*(T *)((char *)arg1 + (off)))
 
 // 0x0017BC88: the lip: the scooter stands on an edge and the stick keeps its balance (0x5BC) until a trick, a fall or a jump
-void func_0017BC88(void *arg0, Scooter *arg1)
+void UpdateLip17BC88(void *arg0, Scooter *arg1)
 {
     Vec4f p;
     do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
@@ -3652,7 +3652,7 @@ void func_0017BC88(void *arg0, Scooter *arg1)
         Action1B88F0__9AnimModel(arg1->mField1A0);
         Action1B8908__9AnimModel(arg1->mField1A0);
         int found = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x374), 0);
-        if (found != -1 && func_00125968(found) != 2)
+        if (found != -1 && GetTrickField20125968(found) != 2)
             FIELD(int, 0x218) = found;
         if (func_0011A470(arg1->mField1A0) != 0)
         {
@@ -3700,8 +3700,8 @@ static inline f32 GrindSide(Scooter *s)
 static inline int *GrindAnims(Scooter *s)
 {
     if (GrindSide(s) < 0.0f)
-        return (int *)func_00125AE8(s->mField210);
-    return (int *)func_00125B18(s->mField210);
+        return (int *)GetTrickField48125AE8(s->mField210);
+    return (int *)GetTrickField4COr48125B18(s->mField210);
 }
 
 static inline f32 MinSpeed(Scooter *s)
@@ -3748,7 +3748,7 @@ void func_0017A910(void *arg0, Scooter *arg1)
         do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
         func_00184858((char *)arg1 + 0xE0, pp, &arg1->mPos78);
     }
-    func_001BC438(arg1->mField1A8, 0.1f, 0.4f);
+    SetFieldsACB01BC438(arg1->mField1A8, 0.1f, 0.4f);
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
         do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0017FF90; } while (0);
@@ -3976,7 +3976,7 @@ void func_0017A910(void *arg0, Scooter *arg1)
                     if (dist > 0.5f)
                     {
                         do { FLAGS04 |= 0x10000000; } while (0);
-                        int *list = (int *)func_00125AE8(2);
+                        int *list = (int *)GetTrickField48125AE8(2);
                         while (*list != 0)
                             QueueAnimById11A3E0(arg1->mField1A0, *list++);
                     }
@@ -4047,7 +4047,7 @@ struct UnkObj168900
 {
     char mData00[0x2C];
 };
-UnkObj168900 *func_00168900(UnkObj168900 *, int, f32);
+UnkObj168900 *InitQuadArray168900(UnkObj168900 *, int, f32);
 void func_001686B0(UnkObj168900 *, const Vec3f *, const Vec3f *, const Vec3f *, f32);
 struct Obj180130A;
 struct Obj180130B;
@@ -4057,11 +4057,11 @@ void func_00180130(Obj180130A *, Obj180130B *);
 
 static inline UnkObj168900 *NewTrail(int n, f32 t)
 {
-    return func_00168900((UnkObj168900 *)operator new(0x2C), n, t);
+    return InitQuadArray168900((UnkObj168900 *)operator new(0x2C), n, t);
 }
 
 // 0x0017C960: the slide (script group "slide"): the scooter turns to one side and keeps going until it slows down, falls or a trick starts
-void func_0017C960(void *arg0, Scooter *arg1)
+void UpdateSlide17C960(void *arg0, Scooter *arg1)
 {
     Vec4f p;
     Vec3f right;
@@ -4071,14 +4071,14 @@ void func_0017C960(void *arg0, Scooter *arg1)
     do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
     do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
     func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
-    func_001BC438(arg1->mField1A8, 0.1f, 0.4f);
+    SetFieldsACB01BC438(arg1->mField1A8, 0.1f, 0.4f);
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
         do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_00180130; } while (0);
         f32 ang = func_00174448(arg1, (Vec3f *)((char *)arg1 + 0x84));
         FIELD(f32, 0x65C) = 0.0f;
         FIELD(f32, 0x660) = ang;
-        SLIDELIST = (int *)func_00125AE8(FIELD(int, 0x220));
+        SLIDELIST = (int *)GetTrickField48125AE8(FIELD(int, 0x220));
         QueueAnimById11A3E0(arg1->mField1A0, SLIDELIST[0]);
         QueueAnimById11A3E0(arg1->mField1A0, SLIDELIST[1]);
         FIELD(int, 0x668) = 0;
@@ -4098,7 +4098,7 @@ void func_0017C960(void *arg0, Scooter *arg1)
     if (FIELD(int, 0x220) == 0x4F)
         side = 1.0f;
     FIELD(int, 0x21C) = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x374), 0);
-    int gone = func_00178D10(arg0, arg1);
+    int gone = LeaveSurface178D10(arg0, arg1);
     if (FIELD(int, 0x21C) >= 0)
     {
         arg1->mField210 = FIELD(int, 0x21C);
@@ -4342,7 +4342,7 @@ static inline void QueueThree(Scooter *s, int a, int b, int c)
 static inline void GetUp(void *arg0, Scooter *s, f32 heading)
 {
     func_0011A590(s->mField1A0);
-    func_00185578__Fi(s->mField20C);
+    ResetFourArrays185578__Fi(s->mField20C);
     do { *(int *)((char *)arg0 + 4) &= ~0x2000000; } while (0);
     s->mField98 = heading;
     SetFlag4C_1__9AnimModel(s->mField1A0);
@@ -4354,7 +4354,7 @@ static inline f32 AbsY(const Vec3f *v)
 }
 
 // 0x00177BB8: the fall: the combo is lost, the rider plays the fall of its kind (arg0+0x24) and gets up when near the ground
-void func_00177BB8(void *arg0, Scooter *arg1)
+void DoFall177BB8(void *arg0, Scooter *arg1)
 {
     Vec4f p;
     Vec4f q;
@@ -4505,7 +4505,7 @@ void func_00177BB8(void *arg0, Scooter *arg1)
         switch (FIELD(int, 0x61C))
         {
         case 0:
-            func_001BC438(arg1->mField1A8, 0.1f, 1.0f / (*(f32 *)((char *)arg0 + 0xC) + 1.0f));
+            SetFieldsACB01BC438(arg1->mField1A8, 0.1f, 1.0f / (*(f32 *)((char *)arg0 + 0xC) + 1.0f));
             if ((func_0011A470(arg1->mField1A0) != 0 || done != 0) && low != 0)
             {
                 FIELD(int, 0x61C) = 2;
@@ -4515,7 +4515,7 @@ void func_00177BB8(void *arg0, Scooter *arg1)
             }
             break;
         case 1:
-            func_001BC438(arg1->mField1A8, 0.1f, 1.0f / (*(f32 *)((char *)arg0 + 0xC) + 1.0f));
+            SetFieldsACB01BC438(arg1->mField1A8, 0.1f, 1.0f / (*(f32 *)((char *)arg0 + 0xC) + 1.0f));
             if ((func_0011A470(arg1->mField1A0) != 0 || done != 0) && low != 0)
                 GetUp(arg0, arg1, want);
             break;

@@ -49,7 +49,7 @@ struct UnkObj1B7010
     s16 mField6;         // 0x6
     void *mField8;       // 0x8
 
-    void Method1B7010(); // 0x001B7010
+    void Destroy1B7010(); // 0x001B7010
 };
 
 int ByteSwap16_1C13D0(int); // 0x001C13D0
@@ -581,7 +581,7 @@ void FreeBuffer1B6F58(UnkObj1B6F58 *arg0)
     }
 }
 
-void UnkObj1B7010::Method1B7010()
+void UnkObj1B7010::Destroy1B7010()
 {
     void *tmp;
 
@@ -680,7 +680,7 @@ void func_001B73E0(char *arg0)
 }
 #endif
 
-int func_001B7820(Obj1B7820 *arg0)
+int GetModelDataSize1B7820(Obj1B7820 *arg0)
 {
     int a = arg0->mField48 * 0x14 + 0x70;
     return arg0->mField40 * 0x10 + a + arg0->mField50 * 4 + arg0->mField58 * 0x10 + (arg0->mField62 << 5);
@@ -711,7 +711,7 @@ void AnimKeyByteSwap1B7CE0(AnimKey1B7C30 *arg0)
     ByteSwap3Words1C1450(arg0);
 }
 
-void func_001B7E28(int arg0)
+void AllocClip1B7E28(int arg0)
 {
     UnkObj1B7E28 *obj = (UnkObj1B7E28 *)MemAlloc1BD958(arg0 * 8 + 0x54);
     if (obj != 0)
@@ -925,7 +925,7 @@ void func_001B6AD8(UnkArr1B6AD8 *dst, UnkArr1B6AD8 *a, UnkArr1B6AD8 *b, f32 t)
 #endif
 
 void *MemAlloc1BD958(int);
-void func_001B6F98(UnkObj1B6F58 *arg0)
+void AllocBuffer1B6F98(UnkObj1B6F58 *arg0)
 {
     arg0->mField06 = 0;
     if (arg0->mField08 != 0)
@@ -940,7 +940,7 @@ void func_001B6F98(UnkObj1B6F58 *arg0)
     *(s16 *)arg0->mField08 = 0;
 }
 
-void func_001B4268(f32 *arg0, f32 *arg1)
+void MakeCrossMatrix1B4268(f32 *arg0, f32 *arg1)
 {
     arg0[0] = 0.0f;
     arg0[1] = -arg1[2];
@@ -960,7 +960,7 @@ void func_001B4268(f32 *arg0, f32 *arg1)
     arg0[15] = 1.0f;
 }
 
-void func_001B48C8(f32 *arg0, f32 *arg1)
+void QuatFromAxisAngle1B48C8(f32 *arg0, f32 *arg1)
 {
     f32 f20;
     f32 f0;
@@ -976,7 +976,7 @@ void func_001B48C8(f32 *arg0, f32 *arg1)
     arg0[3] = Cos1B19E8(f20);
 }
 
-void func_001B65B0(void *arg0Void)
+void RotatePointers1B65B0(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     char *a3 = (*(char ***)(arg0 + 0xC))[0];
@@ -993,7 +993,7 @@ void func_001B65B0(void *arg0Void)
 
 extern "C" char *strcpy(char *, const char *);
 
-void func_001B7DB0(UnkObj1B7E28 *arg0, UnkObj1B7E28 *arg1)
+void CopyClip1B7DB0(UnkObj1B7E28 *arg0, UnkObj1B7E28 *arg1)
 {
     int n = arg1->mField48;
     int cap = arg0->mField4C;
@@ -1022,7 +1022,7 @@ static inline UnkObj1B7E28 *Alloc1B7E28(int arg0)
     return obj;
 }
 
-UnkObj1B7E28 *func_001B7E70(UnkObj1B7E28 *arg0)
+UnkObj1B7E28 *CloneClip1B7E70(UnkObj1B7E28 *arg0)
 {
     UnkObj1B7E28 *obj = Alloc1B7E28(arg0->mField4C);
     if (obj != 0)
@@ -1078,7 +1078,7 @@ void func_001B4A50(Vec4f *arg0, f32 arg1, f32 arg2, f32 arg3)
 #endif
 
 void *func_001BD558(int, int);
-void *func_001B6E98(int arg0, int arg1)
+void *AllocSkeleton1B6E98(int arg0, int arg1)
 {
     int b = (arg0 - 1) * 0x20;
     int a = arg1 * 0x20 + 0x30;
@@ -1230,7 +1230,7 @@ void func_001B7760(void *arg0, Unk20_1B7760 *arg1)
 #endif
 
 f32 FastAtan2_1B1048(f32, f32); // 0x001B1048
-void func_001B4BE0(f32 *arg0, f32 *arg1)
+void QuatToRotationVec1B4BE0(f32 *arg0, f32 *arg1)
 {
     f32 len = sqrtf(arg1[0] * arg1[0] + arg1[1] * arg1[1] + arg1[2] * arg1[2]);
     f32 angle = FastAtan2_1B1048(len, arg1[3]);
@@ -1473,7 +1473,7 @@ struct UnkArray1BB0D0 { void Destroy(); };
 void MemFree1BD978(void *);
 
 // Frees both lists of blocks and the object.
-void func_001B6358(int arg0)
+void DestroyItemLists1B6358(int arg0)
 {
     UnkObj1B6358 *obj = (UnkObj1B6358 *)arg0;
     for (int i = 0; i < obj->mCount04; i++)

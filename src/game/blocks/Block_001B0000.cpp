@@ -3,7 +3,7 @@
 // Functions of 0x001B0000..0x001B3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_001B0F60(int, int); // 0x001B0F60
+void Init1B0F60(int, int); // 0x001B0F60
 int MemAlloc1BD958(int);       // 0x001BD958
 void MemFree1BD978(void *);   // 0x001BD978
 
@@ -12,14 +12,14 @@ void ActionMemFree1B0E98(void *arg0)
     MemFree1BD978(arg0);
 }
 
-int func_001B0F18(int arg0)
+int CreateObj0C1B0F18(int arg0)
 {
     int result;
 
     result = MemAlloc1BD958(0xC);
     if (result != 0)
     {
-        func_001B0F60(result, arg0);
+        Init1B0F60(result, arg0);
     }
     return result;
 }
@@ -50,10 +50,10 @@ struct UnkObj1B0438
     char field_0x0[0x5C];
     int mField5C;         // 0x5C
 
-    int Method1B0438();   // 0x001B0438
+    int GetSize1B0438();   // 0x001B0438
 };
 
-int UnkObj1B0438::Method1B0438()
+int UnkObj1B0438::GetSize1B0438()
 {
     return (mField5C * 4) + 0x60;
 }
@@ -64,10 +64,10 @@ struct UnkObj1B0F08
     char field_0x0[0x34];
     u16 mField34;         // 0x34
 
-    int Method1B0F08();   // 0x001B0F08
+    int GetSize1B0F08();   // 0x001B0F08
 };
 
-int UnkObj1B0F08::Method1B0F08()
+int UnkObj1B0F08::GetSize1B0F08()
 {
     return (mField34 * 8) + 0x38;
 }
@@ -187,7 +187,7 @@ struct UnkObj1B02F8
     float mField10; // 0x10
 };
 
-void func_001B02F8(UnkObj1B02F8 *arg0, float fparg0, float fparg1, float fparg2, float fparg3, float fparg4)
+void SetFiveFloats1B02F8(UnkObj1B02F8 *arg0, float fparg0, float fparg1, float fparg2, float fparg3, float fparg4)
 {
     arg0->mField00 = fparg0;
     arg0->mField04 = fparg1;
@@ -236,7 +236,7 @@ int func_001B29A0(int arg0, int arg1)
 }
 
 extern int data_0027B448[];
-int func_001B0448(int arg0)
+int GetTable27B4481B0448(int arg0)
 {
     return data_0027B448[arg0];
 }
@@ -250,7 +250,7 @@ struct Obj1B0E58
     char pad0C[0x28];
     short mField34;
 };
-void func_001B0E58(int arg0)
+void AllocWithCount1B0E58(int arg0)
 {
     Obj1B0E58 *p = (Obj1B0E58 *)MemAlloc1BD958(arg0 * 8 + 0x38);
     if (p != 0)
@@ -435,7 +435,7 @@ struct Mat4x4f_1B3490
     f32 m[4][4];
 };
 
-void func_001B3490(Mat4x4f_1B3490 *dst, const Mat4x4f_1B3490 *src)
+void TransposeMat4x41B3490(Mat4x4f_1B3490 *dst, const Mat4x4f_1B3490 *src)
 {
     const f32 *r3 = src->m[3];
     const f32 *r1 = src->m[1];
@@ -461,7 +461,7 @@ void func_001B3490(Mat4x4f_1B3490 *dst, const Mat4x4f_1B3490 *src)
 f32 Cos1B19E8(f32); // 0x001B19E8
 f32 Sin1B1910(f32); // 0x001B1910
 
-void func_001B3F80(Mat4x4f_1B3490 *arg0, f32 angle)
+void MakeRotationZ1B3F80(Mat4x4f_1B3490 *arg0, f32 angle)
 {
     f32 c = Cos1B19E8(angle);
     f32 s = Sin1B1910(angle);
@@ -801,7 +801,7 @@ int func_001B2A48(u32 *arg0, Vec4f *arg1)
     return res;
 }
 
-void func_001B2368(Vec3f *arg0, Vec3f *arg1)
+void SortMinMax1B2368(Vec3f *arg0, Vec3f *arg1)
 {
     f32 minX, minY, minZ;
     if (arg0->x < arg1->x) minX = arg0->x; else minX = arg1->x;
@@ -974,7 +974,7 @@ void *FindStreamEntry13_1B0960(void *arg0Void)
     return s1;
 }
 
-int func_001B0EF8(void *arg0, u32 arg1)
+int GetElemAddr1B0EF8(void *arg0, u32 arg1)
 {
     int a = (arg1 << 3) + 0x38;
     return (int)arg0 + a;
@@ -995,7 +995,7 @@ void Mat3x3MulVec1B30D8(Vec3f *arg0, const f32 *arg1, const Vec3f *arg2)
     arg0->y = oy;
 }
 
-void func_001B3158(Vec3f *arg0, Vec3f *arg1, f32 *arg2)
+void RotateVecMat31B3158(Vec3f *arg0, Vec3f *arg1, f32 *arg2)
 {
     f32 vx = arg1->x;
     f32 vy = arg1->y;

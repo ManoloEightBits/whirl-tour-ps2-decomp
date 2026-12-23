@@ -48,7 +48,7 @@ void func_001CE900(UnkObj1CE900 *arg0)
     UnkObj1FDA70 *o1 = sub->mObj44;
 
     if (o0->mCache40 == 0)
-        o0->mCache40 = func_001FDD40(o0->mSub14->mField94, o0);
+        o0->mCache40 = GetCacheEntry1FDD40(o0->mSub14->mField94, o0);
     o0->mCache40->mRef04++;
     if (o0->mFlags78 < 8)
     {
@@ -60,7 +60,7 @@ void func_001CE900(UnkObj1CE900 *arg0)
     UnkCache1FDA70 *c0 = o0->mCache40;
 
     if (o1->mCache40 == 0)
-        o1->mCache40 = func_001FDD40(o1->mSub14->mField94, o1);
+        o1->mCache40 = GetCacheEntry1FDD40(o1->mSub14->mField94, o1);
     o1->mCache40->mRef04++;
     if (o1->mFlags78 < 8)
     {
@@ -82,7 +82,7 @@ extern "C" void data_001CE6E0();
 extern "C" void data_001CEA38();
 extern "C" void func_001CF4B0();
 
-void func_001CED08()
+void FillFuncTable4x41CED08()
 {
     for (int i = 0; i < 4; i++)
     {

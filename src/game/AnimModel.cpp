@@ -44,7 +44,7 @@ int SkelGetCount02_1B6958(void *, int);   // 0x001B6958
 int SkelGetEntryA1B6960(void *, int);   // 0x001B6960
 int SkelGetCount05_1B6970(void *);        // 0x001B6970
 int SkelGetEntryB1B6978(void *, int);   // 0x001B6978
-int func_001B6998(void *);        // 0x001B6998
+int GetSkeletonSize1B6998(void *);        // 0x001B6998
 void func_001B88B0(void *);       // 0x001B88B0
 void QueueAnim1B8840(void *, int, int, int, f32, f32, f32); // 0x001B8840
 void func_001B8A38(void *, void *); // 0x001B8A38
@@ -160,7 +160,7 @@ struct AnimPlayer1B8
     void Action1B6950();              // 0x001B8820
     void ClearFlags00_C();            // 0x001B88F0
     void SetFlag00_2();               // 0x001B8908
-    void func_001B8918();             // 0x001B8918
+    void SeekToEnd1B8918();             // 0x001B8918
     void SetFields4C_50(int a, int b);// 0x001B8950
     int TestFlag00_1();               // 0x001B8960
     int TestFlag00_4();               // 0x001B8970
@@ -246,7 +246,7 @@ void AnimPlayer1B8::SetFlag00_2()
     mFlags00 |= 2;
 }
 
-void AnimPlayer1B8::func_001B8918()
+void AnimPlayer1B8::SeekToEnd1B8918()
 {
     if (mField18 > 0.0f)
         mField28 = mField18 - 1.0f;
@@ -626,7 +626,7 @@ void AnimModel::Action1B8908()
 
 void AnimModel::Action1B8918()
 {
-    mAnim50->func_001B8918();
+    mAnim50->SeekToEnd1B8918();
 }
 
 int AnimModel::Action1B89A0()
@@ -809,7 +809,7 @@ int SkelGetEntryB1B6978(void *p, int idx)
     return (int)s + off + (idx << 5);
 }
 
-int func_001B6998(void *p)
+int GetSkeletonSize1B6998(void *p)
 {
     Skeleton1B6 *s = (Skeleton1B6 *)p;
     int c0 = s->mCount00 - 1;
@@ -1038,7 +1038,7 @@ void ModelData1B7::Copy16_1B7C08(const void *s)
 }
 
 // 0x001B9730..0x001B9950: AssetBundle1B9
-int func_001B9730(int idx)
+int GetTable27B4881B9730(int idx)
 {
     return data_0027B488[idx];
 }

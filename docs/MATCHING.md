@@ -16,7 +16,7 @@ come inside `ps2_compilers.tar.xz`. What each stock build does:
 | `arr[n++] = x`, `n` a `u8`/`u16` field (`0x00127438`) | `lbu`, `andi` | same | `move` | `move` | `move` |
 
 - The 4,426 functions that match with -114 also match with -107, with no exception, and so do three methods of `MotionCtrl`
-  (`Method117EA0`, `Method117F68`, `Method117FE8`) that -114 cannot give. No parked function gets worse.
+  (`SetVec40117EA0`, `SetVec10IfChanged117F68`, `SetVec20IfChanged117FE8`) that -114 cannot give. No parked function gets worse.
 - **The `andi` (closed 2026-12-16): the retail compiler has no `leasi`.** In `arr[n++]` with a `u8` or `u16` counter the game keeps the
   zero extension after the load; every 2.95.3 build turns it into a `move`. The pass `regmove` removes the extension when it finds the
   increment of the same register, and it only recognizes that increment through `leasi`, an instruction pattern that SN added in
@@ -154,7 +154,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   If two classes' key functions share our file but not the game's TU, GCC may also inline one class's
   `__tf` into the other's: keep separate game TUs in separate files (`IVP_Listener_Collision.cpp`).
 - **A function that is both inlined and present out of line is an inline member.** `Pickup::Collect11B7B8`
-  contains the whole body of `Pickup::func_0011CD80(1)`, which also exists on its own at `0x0011CD80`:
+  contains the whole body of `Pickup::EnableDestructionNodes11CD80(1)`, which also exists on its own at `0x0011CD80`:
   defining it inline in the class gives both (the out-of-line copy comes from the key-function TU).
 - **An inline helper can change the schedule of a call's arguments.** In `Pickup::Collect11B7B8`,
   `new UnkEffect(mDef70->field_0x9C, &mPos44, ...)` written in place lets GCC move the `mDef70` reload
@@ -276,7 +276,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **Passing a `Vec3f` by value vs by pointer** (`MBCtrl::SetVel08`, `MBCtrl::SetPos14`): when a 12-byte
   setter copies the argument with `ldl`/`ldr` + `lw` through a stack slot (`sdl`/`sdr` + `sw`), the
   parameter is `Vec3f v` passed by value rather than `const Vec3f *v`.
-- **Copying three float arguments into a local `Vec3f` before using them** (`Scooter::func_0017F898`):
+- **Copying three float arguments into a local `Vec3f` before using them** (`Scooter::AddToCoreVec9017F898`):
   when a function taking `(f32 x, f32 y, f32 z)` spills `$f12..$f14` to `0x0($sp)..0x8($sp)` and reloads
   `$f13`/`$f14` into `$f1`, it assigned them to a local `Vec3f v; v.x = x; v.y = y; v.z = z;` first.
 - **Two independent stores come out in reverse source order.** `func_001562E8` stores 1 to `0x11C` and
@@ -371,14 +371,14 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
   `inline void StartCmdInl(s16)` with the original's early `return` in the error branch and calling it matched all 19 at once.
   When m2c shows an if/else that repeats a matched function's body, try calling an inline copy of that function.
 - **A mask `& ~3` that compiles to `lui`/`ori` where the game has `addiu $v0, $zero, -4`: the field is signed.** `func_002282B0` matched
-  with `int mField04` (an `unsigned int` makes the mask 0xFFFFFFFC). A hash-chain lookup (`func_001B9978`) matched once the result was a
+  with `int mField04` (an `unsigned int` makes the mask 0xFFFFFFFC). A hash-chain lookup (`HashTableFind1B9978`) matched once the result was a
   local set to 0 before the loop and left through `break`, not a `return` inside it.
 - **Families of functions with one shape are worth a generator.** The sound library's ~85 command functions are all
   `StartCmdInl(id); SOUND_PUSH(argN)...; SOUND_EndCommand();` (`src/game/SoundCmd.h`, `tools/analysis/sound_cmds.py`). The queue write that
   matches is `data_0027A240[data_002795B0++] = arg` (a separate load, store and increment of the counter does not); an argument m2c
   types `s16` is a plain `int` (the `sh` truncates), one it types `u16`, or pushes as `arg & 0xFFFF`, is `unsigned short`.
   Found by grouping drafts after normalising addresses and constants (`TODO.md`: families).
-- **A function the caller calls with no arguments may still read `$a0`/`$a1`.** The callers (`func_00201FD8`, `func_0018D990`) are thunks
+- **A function the caller calls with no arguments may still read `$a0`/`$a1`.** The callers (`HashFindByKey201FD8`, `func_0018D990`) are thunks
   that leave their own arguments in place, so m2c names the read `arg1` and the symbol says `Fv`. `Crc2020F8(int, char **)` (CRC-32 of
   the string at `*arg1`) keeps `func_002020F8__Fv` as an alias in `symbols.txt` for those callers. A mismatch of `lui`/`ori` against
   `addiu -4` was the field's signedness (see above).
@@ -454,7 +454,7 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **Global address.** `unsigned *p = &g;` before an if/else puts the `lui` in the `beq` delay slot
   (`0x001A4DD8`). A `volatile int *` to `0x1000xxxx` gives the game's `lui`/`ori` addressing.
 - **Forwarded calls.** A callee whose first argument is not set up takes `$a0` as it is
-  (`func_001ACF28(arg0, 1, 1.0f)`); a call with one float argument is `f(0.0f)`; a pass-through wrapper needs a
+  (`SetStreamVolume1ACF28(arg0, 1, 1.0f)`); a call with one float argument is `f(0.0f)`; a pass-through wrapper needs a
   one-argument parameter, not `(void)` (`0x0014F180`). A short read and written back around a call is
   `lhu`/`sh`. Reload after a store: `do { p->f->x = ...; } while (0)` around the one store (`0x00142C78`).
 - **Flag chains.** An if-chain ending in `if (f & 0x40) return a; return b;` matched; the nested form did not.
@@ -672,18 +672,18 @@ also those that later passes delete, and the notes. So:
   function signatures so `pycparser`/extractors find them, unmangled callee declarations unless the symbol is
   mangled in `config/symbols.txt`). On a 16-core host, 6 parallel runs with `-j 2 --stop-on-zero` saturate
   CPU cleanly; rotation at ~5,000 iterations (if no improvement in the last 1,000) avoids burning hours on
-  structural diffs (`func_00163840` matched at 654 iters, `AllocTable20D7F0` at 197, `func_001DA360` at 1,515,
-  `func_001BD2B0` at 5,323).
+  structural diffs (`InitFlockDef163840` matched at 654 iters, `AllocTable20D7F0` at 197, `func_001DA360` at 1,515,
+  `ListAppendList1BD2B0` at 5,323).
 - **Prologue / mask scheduling via `do { ... } while (0)` + `static inline`:** `IVP_VHash::AllocTable20D7F0`
   (`0x0020D7F0`) fixed its `sq $s0` / `lui 0xFF00` prologue order with `do { self = this; mMask00 = 1; } while (0);
   mMask00 = size - mMask00;` plus a `static inline` wrapper around `AllocZeroed20A080(size, 8)`.
-- **List-head splice scheduling (`func_001BD2B0`):** wrapping the non-empty branch in `do { ... } while (0)` and
+- **List-head splice scheduling (`ListAppendList1BD2B0`):** wrapping the non-empty branch in `do { ... } while (0)` and
   accessing `arg0->mTail08` through a `static inline` helper (`GetTail1BD2B0`) fixed `$a3`/`$v0` and the
   epilogue `nop`.
 - **Reverse pointer-array loop register (`$a0` vs `$s1`):** in `func_001DA360`, initializing a local
   `new_var = *(u16 *)(vec + 2) - 1; for (int i = new_var; i >= 0; i--)` and re-binding `new_var = vec` inside
   the loop body fixed the register allocation.
-- **Unwrapped store reordering:** `func_00163840` only needed `arg0->mNumModels80 = 0;` moved earlier in the
+- **Unwrapped store reordering:** `InitFlockDef163840` only needed `arg0->mNumModels80 = 0;` moved earlier in the
   constructor store sequence (no `new_var` needed in the clean C++ source).
 - **`ldl`/`ldr` + `sdl`/`sdr` is a structure assignment.** `*(Vec3f *)d = *(Vec3f *)s;` (any structure of 32-bit fields) gives
   one block of up to 32 bytes: the `ldl`/`ldr` pairs, an `lw` for the last 4 bytes, then the stores in the same order.
@@ -1163,8 +1163,8 @@ They are m2c's C; most need C++ types before they can go into `src/`. What the f
 
 Six functions of 1,000 to 2,500 B matched in two to six tries each. What the first version lacked:
 
-- **Look for a matched sibling first.** `0x00199DB8` is `func_00193100` with other corners; `0x0012B000` is `func_0012B9C8` with sixteen elements, and the block
-  repeated in it is the body of `func_0012CBD8`, written once as an inline function. It matched at the first try.
+- **Look for a matched sibling first.** `0x00199DB8` is `DrawParticleNode193100` with other corners; `0x0012B000` is `func_0012B9C8` with sixteen elements, and the block
+  repeated in it is the body of `AddLevelTableEntry12CBD8`, written once as an inline function. It matched at the first try.
 - **An address computed once, copied, and used again after calls** (`addiu $v1, $s0, 0x174` / `daddu $s1, $v1, $zero`): an inline getter called at each
   use, not a local pointer (`0x0015AE18`).
 - **A vector operation that loads everything and then stores**: an inline function with a local for each component (`0x00199DB8`, `0x0015AE18`).

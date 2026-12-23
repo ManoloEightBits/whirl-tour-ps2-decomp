@@ -25,7 +25,7 @@ struct UnkObj1AD5F8
     int mField10;        // 0x10
     int mField14;        // 0x14
 
-    void Method1AD5F8(); // 0x001AD5F8
+    void Close1AD5F8(); // 0x001AD5F8
 };
 
 void MemFree1BD978(void *); // 0x001BD978
@@ -85,8 +85,8 @@ struct UnkObj1AC7F8
 
 extern "C" void *memset(void *, int, unsigned int);
 
-int func_001AD1B8(int, void *, int);          // 0x001AD1B8
-void func_001ACF28(void *, int, f32);          // 0x001ACF28
+int CopyToIop1AD1B8(int, void *, int);          // 0x001AD1B8
+void SetStreamVolume1ACF28(void *, int, f32);          // 0x001ACF28
 
 struct UnkObj1ACB58
 {
@@ -131,7 +131,7 @@ struct StrHolder1AC7C0
     char *mStr;
 };
 
-void func_001ACF28(void *, int, float);
+void SetStreamVolume1ACF28(void *, int, float);
 
 void func_001ACD58(int);
 
@@ -177,11 +177,11 @@ void func_001AC2F8(UnkObj1AC2F8 *arg0)
     MemFree1BD978(arg0->mField38);
     func_0023F9C8(arg0->mField3C);
     if (arg0->mFieldFC != 0)
-        arg0->mFieldFC->Method1AD5F8();
+        arg0->mFieldFC->Close1AD5F8();
     MemFree1BD978(arg0);
 }
 
-int func_001AC7C0(int arg0, StrHolder1AC7C0 *arg1, Obj1AC8A8 *arg2)
+int PushName1AC7C0(int arg0, StrHolder1AC7C0 *arg1, Obj1AC8A8 *arg2)
 {
     char *s = arg1->mStr;
     strcpy(arg2->mNames[arg2->mField120++], s);
@@ -238,10 +238,10 @@ int func_001ACB58(UnkObj1ACB58 *arg0, int arg1, int arg2, int arg3, int arg4, vo
     arg0->mField44 = arg3;
     arg0->mField58 = arg6;
     memset(arg5, 0, arg7);
-    func_001AD1B8(arg0->mField58, arg5, arg7);
+    CopyToIop1AD1B8(arg0->mField58, arg5, arg7);
     arg0->mField60 = 0.0f;
     arg0->mField64 = 0;
-    func_001ACF28(arg0, 1, arg0->mField60);
+    SetStreamVolume1ACF28(arg0, 1, arg0->mField60);
     return 1;
 }
 
@@ -260,9 +260,9 @@ int UnkObj1ACD40::Method1ACD40()
     return mField54 >= mField48;
 }
 
-void func_001ACEF0(int arg0)
+void StartStreamFullVolume1ACEF0(int arg0)
 {
-    func_001ACF28((void *)arg0, 1, 1.0f);
+    SetStreamVolume1ACF28((void *)arg0, 1, 1.0f);
     func_001ACD58(arg0);
 }
 
@@ -286,25 +286,25 @@ int func_001AD070(int arg0, int arg1, int arg2, int arg3, u8 *arg4, int arg5, u8
     int rem = arg1 - arg5;
     if (arg5 >= arg1)
     {
-        func_001AD1B8(arg0, arg4, arg1);
-        func_001AD1B8(arg2, arg4 + arg1, arg5 - arg1);
-        func_001AD1B8(arg2 + arg5 - arg1, arg6, arg7);
+        CopyToIop1AD1B8(arg0, arg4, arg1);
+        CopyToIop1AD1B8(arg2, arg4 + arg1, arg5 - arg1);
+        CopyToIop1AD1B8(arg2 + arg5 - arg1, arg6, arg7);
     }
     else if (arg7 >= rem)
     {
-        func_001AD1B8(arg0, arg4, arg5);
-        func_001AD1B8(arg0 + arg5, arg6, rem);
-        func_001AD1B8(arg2, arg6 + arg1 - arg5, arg7 - rem);
+        CopyToIop1AD1B8(arg0, arg4, arg5);
+        CopyToIop1AD1B8(arg0 + arg5, arg6, rem);
+        CopyToIop1AD1B8(arg2, arg6 + arg1 - arg5, arg7 - rem);
     }
     else
     {
-        func_001AD1B8(arg0, arg4, arg5);
-        func_001AD1B8(arg0 + arg5, arg6, arg7);
+        CopyToIop1AD1B8(arg0, arg4, arg5);
+        CopyToIop1AD1B8(arg0 + arg5, arg6, arg7);
     }
     return arg5 + arg7;
 }
 
-void UnkObj1AD5F8::Method1AD5F8()
+void UnkObj1AD5F8::Close1AD5F8()
 {
     if (mField4 != 0)
     {
@@ -358,13 +358,13 @@ void ActionMemFree1AF330(void *arg0)
     MemFree1BD978(arg0);
 }
 
-int func_001AF350(Obj1AF350 *arg0)
+int GetTrackSize1AF350(Obj1AF350 *arg0)
 {
     int a = arg0->mField0E * 4;
     return a * arg0->mField01 + 0x10;
 }
 
-UnkCurveFn func_001C47B8(int);                               // 0x001C47B8
+UnkCurveFn GetTrackTypeFn001C47B8(int);                               // 0x001C47B8
 u16 func_001AD8E8(u8 *, u16, int, f32 *, int *, int *);      // 0x001AD8E8
 
 f32 EvalCurve1AF368(u8 *arg0, u16 *arg1, int arg2, int arg3)
@@ -372,13 +372,13 @@ f32 EvalCurve1AF368(u8 *arg0, u16 *arg1, int arg2, int arg3)
     f32 sp0;
     int sp4;
     int sp8;
-    UnkCurveFn fn = func_001C47B8(*arg0);
+    UnkCurveFn fn = GetTrackTypeFn001C47B8(*arg0);
     *arg1 = func_001AD8E8(arg0, *arg1, arg2, &sp0, &sp4, &sp8);
     fn(sp4, sp8, arg3, sp0);
     return sp0;
 }
 
-unsigned short func_001AF578(Obj1AF350 *arg0)
+unsigned short IncrementCount1AF578(Obj1AF350 *arg0)
 {
     return arg0->mField0C++;
 }
@@ -580,7 +580,7 @@ int func_00253E88(...);
 void func_001ACDC0(UnkObj1ACDC0 *arg0)
 {
     arg0->mField00 = 3;
-    func_001ACF28(arg0, 1, 0.0f);
+    SetStreamVolume1ACF28(arg0, 1, 0.0f);
     arg0->mField50 = (func_00253E88(1, 0x80E0, 0, 2, 0, 0) & 0xFFFFFF) - arg0->mField44;
     func_00253E88(1, 0x80D0, 0, 0, arg0->mField58, 0x4000, arg0->mField5C);
     do {
@@ -789,7 +789,7 @@ void LoadIopModules1AD650(int arg0, int arg1, const char *arg2, const char **arg
 
 extern "C" void *MemAlloc1BD958__Fi(int);
 
-void *func_001AFB90(f32 fparg0, f32 fparg1)
+void *CreateTimeRange1AFB90(f32 fparg0, f32 fparg1)
 {
     char *p = (char *)MemAlloc1BD958__Fi(0x20);
     if (p != 0)
@@ -925,14 +925,14 @@ void func_001ACE68(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     *(int *)(arg0 + 0) = 3;
-    func_001ACF28(arg0, 1, 0.0f);
+    SetStreamVolume1ACF28(arg0, 1, 0.0f);
     *(int *)(arg0 + 0x50) = (func_00253E88(1, 0x80E0, 0, 2, 0, 0) & 0xFFFFFF) - *(int *)(arg0 + 0x44);
     func_00253E88(1, 0x80D0, 0, 0, *(int *)(arg0 + 0x58), 0x4000, *(int *)(arg0 + 0x5C));
 }
 
 extern "C" u32 GetTypeSize1C4058__Fi(int);
 
-void *func_001AF1D8(int arg0, int arg1)
+void *AllocTrack1AF1D8(int arg0, int arg1)
 {
     u32 v0_2 = GetTypeSize1C4058__Fi(arg0);
     char *v0 = (char *)MemAlloc1BD958__Fi(arg1 * v0_2 + 0x10);
@@ -950,7 +950,7 @@ void *func_001AF1D8(int arg0, int arg1)
 }
 
 void func_001B42D8(void *, Vec4f *, void *);
-void func_001B48C8(float *, float *);
+void QuatFromAxisAngle1B48C8(float *, float *);
 
 void func_001AF740(char *arg0)
 {
@@ -966,7 +966,7 @@ void func_001AF740(char *arg0)
             sp0.z = p->z;
         } while (0);
         sp0.w = p->w;
-        func_001B48C8((float *)p, &sp0.x);
+        QuatFromAxisAngle1B48C8((float *)p, &sp0.x);
         if (i != 0)
         {
             unsigned int off = ((i - 1) * *(unsigned char *)(arg0 + 1)) * 4;
@@ -988,7 +988,7 @@ struct UnkObj1ACCC0
     int mField40;
 };
 
-void func_001ACCC0(UnkObj1ACCC0 *arg0, u32 arg1)
+void AdvanceWrite1ACCC0(UnkObj1ACCC0 *arg0, u32 arg1)
 {
     if (arg0->mState00 == 0)
     {
@@ -1026,7 +1026,7 @@ static inline char *Alloc1AF250(u8 type, u16 cap)
     return v0;
 }
 
-char *func_001AF250(char *arg0)
+char *CloneTrack1AF250(char *arg0)
 {
     char *dst = Alloc1AF250(*(u8 *)(arg0 + 0), *(u16 *)(arg0 + 0xC));
     if (dst != 0)
@@ -1101,7 +1101,7 @@ int func_001AC738(void *arg0, int arg1, char *arg2)
     return 1;
 }
 
-void func_001AFB60(char *arg0, f32 a, f32 b)
+void InitTimeRange1AFB60(char *arg0, f32 a, f32 b)
 {
     *(int *)(arg0 + 0) = 1;
     *(int *)(arg0 + 4) = 0;
@@ -1141,7 +1141,7 @@ struct UnkObj1ACC10
     int mCap3C;
 };
 
-void func_001ACC10(UnkObj1ACC10 *arg0, char **arg1, int *arg2, char **arg3, int *arg4)
+void GetFreeSpans1ACC10(UnkObj1ACC10 *arg0, char **arg1, int *arg2, char **arg3, int *arg4)
 {
     if (arg0->mFlag00 == 0)
     {
@@ -1170,11 +1170,11 @@ void func_001ACC10(UnkObj1ACC10 *arg0, char **arg1, int *arg2, char **arg3, int 
     }
 }
 
-UnkCurveFn func_001C47D8(int); // 0x001C47D8
-UnkCurveFn func_001C47F8(int); // 0x001C47F8
+UnkCurveFn GetTrackTypeFn041C47D8(int); // 0x001C47D8
+UnkCurveFn GetTrackTypeFn081C47F8(int); // 0x001C47F8
 void func_001B4F38(int, int, int, f32); // 0x001B4F38
 
-f32 func_001AF508(u8 *arg0, u16 *arg1, int arg2, f32 arg3)
+f32 SampleTrackQuat281AF508(u8 *arg0, u16 *arg1, int arg2, f32 arg3)
 {
     f32 sp4;
     int sp8;
@@ -1191,7 +1191,7 @@ struct UnkObj1ACF28
     f32 mVolume64; // 0x64: the last one sent to the IOP
 };
 
-void func_001ACF28(void *arg0, int arg1, f32 arg2)
+void SetStreamVolume1ACF28(void *arg0, int arg1, f32 arg2)
 {
     UnkObj1ACF28 *obj = (UnkObj1ACF28 *)arg0;
     obj->mVolume60 = arg2;
@@ -1237,23 +1237,23 @@ int func_001AFAE0(char *arg0, u16 *arg1, int arg2, f32 *arg3)
 typedef void (*Mix1AF3F8)(f32, int, int, int);
 
 // Samples a track at a time: finds its two keys and mixes them with the function of the track's type.
-f32 func_001AF3F8(u8 *track, u16 *key, int out, f32 time)
+f32 SampleTrackFn041AF3F8(u8 *track, u16 *key, int out, f32 time)
 {
     f32 fraction;
     int from;
     int to;
-    Mix1AF3F8 mix = (Mix1AF3F8)func_001C47D8(*track);
+    Mix1AF3F8 mix = (Mix1AF3F8)GetTrackTypeFn041C47D8(*track);
     *key = func_001AD8E8(track, *key, (int)&time, &fraction, &from, &to);
     mix(fraction, from, to, out);
     return fraction;
 }
 
-f32 func_001AF480(u8 *track, u16 *key, int out, f32 time)
+f32 SampleTrackFn081AF480(u8 *track, u16 *key, int out, f32 time)
 {
     f32 fraction;
     int from;
     int to;
-    Mix1AF3F8 mix = (Mix1AF3F8)func_001C47F8(*track);
+    Mix1AF3F8 mix = (Mix1AF3F8)GetTrackTypeFn081C47F8(*track);
     *key = func_001AD8E8(track, *key, (int)&time, &fraction, &from, &to);
     mix(fraction, from, to, out);
     return fraction;
@@ -1272,7 +1272,7 @@ struct DmaData1AD1B8
 
 
 // Copies data to the IOP and waits for it; returns the size.
-int func_001AD1B8(int dst, void *src, int size)
+int CopyToIop1AD1B8(int dst, void *src, int size)
 {
     if (size <= 0)
         return 0;
@@ -1302,7 +1302,7 @@ int func_001AC540(int arg0, UnkBuf1AC540 *arg1, char *arg2)
     int n0;
     char *p1;
     int n1;
-    func_001ACC10((UnkObj1ACC10 *)(arg2 + 0x90), &p0, &n0, &p1, &n1);
+    GetFreeSpans1ACC10((UnkObj1ACC10 *)(arg2 + 0x90), &p0, &n0, &p1, &n1);
     arg1->mSize0C -= 4;
     arg1->mData08 += 4;
     if ((u32)(n0 + n1) < arg1->mSize0C)
@@ -1317,7 +1317,7 @@ int func_001AC540(int arg0, UnkBuf1AC540 *arg1, char *arg2)
     {
         memcpy(p0, arg1->mData08, arg1->mSize0C);
     }
-    func_001ACCC0((UnkObj1ACCC0 *)(arg2 + 0x90), arg1->mSize0C);
+    AdvanceWrite1ACCC0((UnkObj1ACCC0 *)(arg2 + 0x90), arg1->mSize0C);
     return 1;
 }
 
@@ -1332,7 +1332,7 @@ struct UnkRing1AC420
 };
 
 // Copies a block into a ring buffer, through the uncached addresses; 0 when it does not fit.
-int func_001AC420(int arg0, UnkBuf1AC540 *arg1, UnkRing1AC420 *arg2)
+int WriteRingBuffer1AC420(int arg0, UnkBuf1AC540 *arg1, UnkRing1AC420 *arg2)
 {
     int room = arg2->mRead110 - arg2->mWrite10C;
     if (room < 0)

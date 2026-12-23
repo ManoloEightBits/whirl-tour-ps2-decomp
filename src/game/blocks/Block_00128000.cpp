@@ -80,7 +80,7 @@ struct UnkObj129CD8
     char field_0x0[0x18];
     int mField18;         // 0x18
 
-    void Method129CD8();  // 0x00129CD8
+    void EndTaskField18129CD8();  // 0x00129CD8
 };
 
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
@@ -119,7 +119,7 @@ struct UnkGlobal128700
 struct DynArray1BB0D0 { void Destroy(); int GetCount(); };    // 0x001BB168, 0x001BB0D0
 struct AssetTable1BEC48 { void Destroy1BEC48(); }; // 0x001BEC48
 void func_00126138(int);                      // 0x00126138
-void func_00199030();                         // 0x00199030
+void ShutdownPads199030();                         // 0x00199030
 void func_001BBC50();                         // 0x001BBC50
 
 struct UnkObj128678
@@ -179,11 +179,11 @@ void Nop1285A8()
 
 void CleanupWorldDb128678(int unused, UnkObj128678 *arg1)
 {
-    arg1->mField0C->Method129CD8();
+    arg1->mField0C->EndTaskField18129CD8();
     arg1->mField10->Destroy();
     arg1->mField14->Destroy1BEC48();
     func_00126138(0x2710);
-    func_00199030();
+    ShutdownPads199030();
     func_001BBC50();
 }
 
@@ -445,18 +445,18 @@ void DestroyGameCtxWrap129CB8()
     DestroyGameCtx154C58();
 }
 
-void UnkObj129CD8::Method129CD8()
+void UnkObj129CD8::EndTaskField18129CD8()
 {
     EndTask1BCAC0(mField18);
 }
 
-int func_00198090(int);                // 0x00198090
+int CreateSceneRoot198090(int);                // 0x00198090
 void func_001983F0(int, void *, int);  // 0x001983F0
 extern "C" void DrawUniverseDebugMenu129658();       // 0x00129658
 
 void CreateUniverseDebugMenu129CF8(int arg0)
 {
-    int p = func_00198090(0);
+    int p = CreateSceneRoot198090(0);
     data_0025DE20 = p;
     func_001983F0(p, (void *)DrawUniverseDebugMenu129658, arg0);
 }
@@ -751,8 +751,8 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
 #endif
 
 extern "C" {
-void func_00198F58__Fi(int);
-void func_00125F38__Fv(void *, void *);
+void InitPads198F58__Fi(int);
+void CreateResourceMgr125F38__Fv(void *, void *);
 void SetStr27B538__FPCc(const char *);
 void SetStr27B5B8__FPCc(const char *);
 void SetStr27B638__FPCc(const char *);
@@ -764,8 +764,8 @@ void func_00127460();
 
 void InitWorldDb1285B0(char *arg0, int *arg1)
 {
-    func_00198F58__Fi(0x40000);
-    func_00125F38__Fv((void *)func_00183A70__FPc, (void *)func_00183AF8__FPc);
+    InitPads198F58__Fi(0x40000);
+    CreateResourceMgr125F38__Fv((void *)func_00183A70__FPc, (void *)func_00183AF8__FPc);
     SetStr27B538__FPCc("");
     SetStr27B5B8__FPCc("");
     SetStr27B638__FPCc("");
@@ -966,7 +966,7 @@ void ParseObjDef126760(UnkObjDef *, char *, UnkParser *); // 0x00126760
 void *MemAllocAligned1BD558(int, int);             // 0x001BD558
 void SelectHeap1BD9A8(int);                           // 0x001BD9A8
 void func_001BDEB0(int, int, void *, int);         // 0x001BDEB0
-int func_001BEB60(int);                            // 0x001BEB60
+int CreateAssetTable1BEB60(int);                            // 0x001BEB60
 
 void func_0012B9C8(char *arg0, UnkParser *arg1)
 {
@@ -1001,7 +1001,7 @@ void func_0012B9C8(char *arg0, UnkParser *arg1)
                 memcpy(sp4C0, sp80, 0x118);
                 if (*(int *)(arg0 + 8) == 0)
                 {
-                    *(int *)(arg0 + 8) = func_001BEB60(3);
+                    *(int *)(arg0 + 8) = CreateAssetTable1BEB60(3);
                 }
                 func_001BDEB0(*(int *)(arg0 + 8), crc, &sp4C0, 4);
             }
@@ -1021,7 +1021,7 @@ void func_0012B9C8(char *arg0, UnkParser *arg1)
                     memcpy(sp4C4, sp1A0, 0x314);
                     if (*(int *)(arg0 + 0x68) == 0)
                     {
-                        *(int *)(arg0 + 0x68) = func_001BEB60(3);
+                        *(int *)(arg0 + 0x68) = CreateAssetTable1BEB60(3);
                     }
                     func_001BDEB0(*(int *)(arg0 + 0x68), crc, &sp4C4, 4);
                 }
@@ -1045,7 +1045,7 @@ struct UnkObj129C30
     void *mArr10;
 };
 
-int *func_00129C30(UnkObj129C30 *arg0, const char *arg1)
+int *FindEntryByNameCRC129C30(UnkObj129C30 *arg0, const char *arg1)
 {
     int *ret = 0;
     int crc = HashStringCRC32(arg1);
@@ -1136,20 +1136,20 @@ void func_00128950(const char *arg0)
 #endif
 
 extern "C" int ParseGoal1844B0__FP13UnkGoal1844B0PcP15UnkParser1844B0(void *, char *, UnkParser *);
-extern "C" int func_00183E90__FPvPcT0(void *, char *, UnkParser *);
+extern "C" int ParseGap183E90__FPvPcT0(void *, char *, UnkParser *);
 extern "C" int EventDescParseXML1821A8__FPiPcP9UnkParser(int *, char *, UnkParser *);
-extern "C" void func_0012AB58(UnkParser *, void *, char *);
-extern "C" void func_001945A8(UnkParser *, void *, char *);
-extern "C" void func_00167188(UnkParser *, void *, char *);
+extern "C" void ParseFountain12AB58(UnkParser *, void *, char *);
+extern "C" void ParseAreaFountain1945A8(UnkParser *, void *, char *);
+extern "C" void ParseLightning167188(UnkParser *, void *, char *);
 extern "C" void ParseLightningEmitter167FB8__FP9UnkParserP12UnkObj1683F8Pc(UnkParser *, void *, char *);
-extern "C" void func_001683C8__FP10AI_VehicleP12UnkObj1683C8(void *, void *);
-extern "C" void func_00118F30(UnkParser *, void *, char *);
+extern "C" void ResolveField0C1683C8__FP10AI_VehicleP12UnkObj1683C8(void *, void *);
+extern "C" void ParseAnimCams118F30(UnkParser *, void *, char *);
 extern "C" void ParseObjective138930__FP9UnkParserP12UnkObj139720Pc(UnkParser *, void *, char *);
 extern "C" void ParseAnimCam13FF80__FP9UnkParserPcT1(UnkParser *, void *, char *);
 extern "C" void ParseAftermatch13AF38__FP9UnkParserP12UnkObj13AF38Pc(UnkParser *, void *, char *);
 extern "C" void func_0013B400__FP10AI_VehicleP12UnkObj13B400(void *, void *);
 extern "C" void ParseFlock161F38__FP9UnkParserP14FlockDef161F38Pc(UnkParser *, void *, char *);
-extern "C" void func_00143898(UnkParser *, void *, char *);
+extern "C" void ParseEffects143898(UnkParser *, void *, char *);
 extern "C" void ParseNameFile143780__FP9UnkParserPcT1(UnkParser *, void *, char *);
 extern "C" void ParseSound143AB8__FP15UnkParser143AB8P14UnkSound143AB8Pc(UnkParser *, void *, char *);
 
@@ -1161,7 +1161,7 @@ struct UnkTable12B000
     int mHeap94;
 };
 
-// The body of func_0012CBD8 (0x0012CBD8), expanded here for each kind of entry.
+// The body of AddLevelTableEntry12CBD8 (0x0012CBD8), expanded here for each kind of entry.
 static inline void *AddEntry12B000(UnkTable12B000 *table, int kind, int crc, const void *data, int size)
 {
     void *copy;
@@ -1173,7 +1173,7 @@ static inline void *AddEntry12B000(UnkTable12B000 *table, int kind, int crc, con
     {
         memcpy(copy, data, size);
         if (table->mLists08[kind] == 0)
-            table->mLists08[kind] = func_001BEB60(3);
+            table->mLists08[kind] = CreateAssetTable1BEB60(3);
         func_001BDEB0(table->mLists08[kind], crc, &copy, 4);
     }
     SelectHeap1BD9A8(0);
@@ -1181,7 +1181,7 @@ static inline void *AddEntry12B000(UnkTable12B000 *table, int kind, int crc, con
 }
 
 // Reads a level file (keywords at data_0025DE30) and stores one table entry per element.
-void func_0012B000(UnkTable12B000 *arg0, UnkParser *arg1)
+void ParseLevelFile12B000(UnkTable12B000 *arg0, UnkParser *arg1)
 {
     int done = 0;
     while (arg1->mEof102C == 0 && done == 0)
@@ -1218,7 +1218,7 @@ void func_0012B000(UnkTable12B000 *arg0, UnkParser *arg1)
         {
             char data[0x118];
             char name[0x100];
-            if (func_00183E90__FPvPcT0(data, name, arg1) != 0)
+            if (ParseGap183E90__FPvPcT0(data, name, arg1) != 0)
                 AddEntry12B000(arg0, 23, HashStringCRC32(name), data, 0x118);
             break;
         }
@@ -1242,7 +1242,7 @@ void func_0012B000(UnkTable12B000 *arg0, UnkParser *arg1)
         {
             char name[0x100];
             char data[0x184];
-            func_0012AB58(arg1, data, name);
+            ParseFountain12AB58(arg1, data, name);
             AddEntry12B000(arg0, 19, HashStringCRC32(name), data, 0x184);
             break;
         }
@@ -1250,7 +1250,7 @@ void func_0012B000(UnkTable12B000 *arg0, UnkParser *arg1)
         {
             char name[0x100];
             char data[0xCC];
-            func_001945A8(arg1, data, name);
+            ParseAreaFountain1945A8(arg1, data, name);
             AddEntry12B000(arg0, 20, HashStringCRC32(name), data, 0xCC);
             break;
         }
@@ -1258,7 +1258,7 @@ void func_0012B000(UnkTable12B000 *arg0, UnkParser *arg1)
         {
             char name[0x80];
             char data[0x38];
-            func_00167188(arg1, data, name);
+            ParseLightning167188(arg1, data, name);
             AddEntry12B000(arg0, 21, HashStringCRC32(name), data, 0x38);
             break;
         }
@@ -1267,7 +1267,7 @@ void func_0012B000(UnkTable12B000 *arg0, UnkParser *arg1)
             char name[0x80];
             char data[0x10];
             ParseLightningEmitter167FB8__FP9UnkParserP12UnkObj1683F8Pc(arg1, data, name);
-            func_001683C8__FP10AI_VehicleP12UnkObj1683C8(arg0, data);
+            ResolveField0C1683C8__FP10AI_VehicleP12UnkObj1683C8(arg0, data);
             AddEntry12B000(arg0, 22, HashStringCRC32(name), data, 0x10);
             break;
         }
@@ -1275,7 +1275,7 @@ void func_0012B000(UnkTable12B000 *arg0, UnkParser *arg1)
         {
             char name[0x80];
             char data[0x14];
-            func_00118F30(arg1, data, name);
+            ParseAnimCams118F30(arg1, data, name);
             AddEntry12B000(arg0, 6, HashStringCRC32(name), data, 0x14);
             break;
         }
@@ -1316,7 +1316,7 @@ void func_0012B000(UnkTable12B000 *arg0, UnkParser *arg1)
         {
             char data[0xC];
             char name[0x100];
-            func_00143898(arg1, data, name);
+            ParseEffects143898(arg1, data, name);
             AddEntry12B000(arg0, 30, HashStringCRC32(name), data, 0xC);
             break;
         }

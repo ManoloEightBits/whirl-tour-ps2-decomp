@@ -40,9 +40,9 @@ struct UnkNode
     f32 field_0x70;
 };
 
-UnkNode *func_00194DE0(int id);  // 0x00194DE0
+UnkNode *CreateParticleNode194DE0(int id);  // 0x00194DE0
 void func_00194F40(UnkNode *);   // 0x00194F40
-void func_00194F90(UnkNode *);   // 0x00194F90
+void ResetNode194F90(UnkNode *);   // 0x00194F90
 
 // Definition data of a pickup type (name from FindPickupDef, 0x00126518).
 struct PickupDef
@@ -63,7 +63,7 @@ struct PickupDef
     u32 mSound9C;                // 0x9C: CRC32 of the "sound" name, played when collected (0 = none)
 
     void ParseDef11AD28(char *name, UnkParser *p); // reads a "pickup" block (name: buffer for the name)
-    void func_0011CAD0(const char *name); // resets the definition and sets its name
+    void InitPickupDef11CAD0(const char *name); // resets the definition and sets its name
 };
 
 class Pickup : public EnvObj
@@ -98,8 +98,8 @@ public:
     int IsState4();                   // 0x0011CEA0
     void SetCallback68(void (*callback)(int), int arg); // 0x0011CF08
     void Collect11B7B8();             // 0x0011B7B8
-    inline void func_0011CC90(int enable); // 0x0011CC90: starts or stops the mArray3C nodes (defined in KeyPickup.cpp after the constructor)
-    inline void func_0011CD80(int enable); // 0x0011CD80: same for the mArray40 nodes (defined in KeyPickup.cpp after the constructor)
+    inline void EnableCreationNodes11CC90(int enable); // 0x0011CC90: starts or stops the mArray3C nodes (defined in KeyPickup.cpp after the constructor)
+    inline void EnableDestructionNodes11CD80(int enable); // 0x0011CD80: same for the mArray40 nodes (defined in KeyPickup.cpp after the constructor)
 };
 
 class KeyPickup : public Pickup

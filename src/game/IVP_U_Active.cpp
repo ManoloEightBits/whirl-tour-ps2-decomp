@@ -10,7 +10,7 @@ extern char data_002AC698[]; // vtable of IVP_U_Active_Int
 extern char data_002AC6B8[]; // vtable of IVP_U_Active_Float
 extern char data_002AC6D8[]; // vtable of IVP_U_Active_Value
 extern char data_002AC3B0[]; // vtable of IVP_Active_Value_Hash
-int func_0020CFB8(int, int); // 0x0020CFB8: compares two strings
+int StrCmpNull20CFB8(int, int); // 0x0020CFB8: compares two strings
 
 IVP_U_Active_Value::IVP_U_Active_Value(const char *name)
 {
@@ -222,7 +222,7 @@ IVP_Active_Value_Hash *IVP_Active_Value_Hash::Init202018(int size)
 
 int IVP_Active_Value_Hash::KeysEqual(int *a, int *b)
 {
-    return func_0020CFB8(*a, *b) == 0;
+    return StrCmpNull20CFB8(*a, *b) == 0;
 }
 
 void IVP_U_Active_Value_Manager::Slot2()
@@ -413,13 +413,13 @@ struct ActiveListener203ED0
 };
 
 extern "C" void *__builtin_new(unsigned int);
-IVP_U_Active_Float *func_002032F8(IVP_U_Active_Float *arg0, const char *name, f32 val); // 0x002032F8
+IVP_U_Active_Float *InitActiveFloat2032F8(IVP_U_Active_Float *arg0, const char *name, f32 val); // 0x002032F8
 void func_00203ED0(IVP_U_Active_Float *, void *); // 0x00203ED0
 
 void CreateDefaultActiveValues202268(void *arg0)
 {
-    IVP_U_Active_Float *nullVal = func_002032F8((IVP_U_Active_Float *)__builtin_new(0x28), "double_null", 0.0f);
-    IVP_U_Active_Float *timeVal = func_002032F8((IVP_U_Active_Float *)__builtin_new(0x28), "current_time", 0.0f);
+    IVP_U_Active_Float *nullVal = InitActiveFloat2032F8((IVP_U_Active_Float *)__builtin_new(0x28), "double_null", 0.0f);
+    IVP_U_Active_Float *timeVal = InitActiveFloat2032F8((IVP_U_Active_Float *)__builtin_new(0x28), "current_time", 0.0f);
     *(IVP_U_Active_Float **)((char *)arg0 + 0x1C) = timeVal;
     ((IVP_U_Active_Value_Manager *)arg0)->Slot3(nullVal);
     ((IVP_U_Active_Value_Manager *)arg0)->Slot3(*(IVP_U_Active_Float **)((char *)arg0 + 0x1C));
@@ -570,7 +570,7 @@ IVP_U_Active_Float *InitActiveSwitch200C40(
     return arg0;
 }
 
-IVP_U_Active_Float *func_002032F8(IVP_U_Active_Float *arg0, const char *name, f32 val)
+IVP_U_Active_Float *InitActiveFloat2032F8(IVP_U_Active_Float *arg0, const char *name, f32 val)
 {
     VptrAt(arg0, 8) = data_002AC6D8;
     arg0->mName00 = CopyString20CD70(name);
@@ -589,7 +589,7 @@ IVP_U_Active_Float *func_002032F8(IVP_U_Active_Float *arg0, const char *name, f3
     return arg0;
 }
 
-IVP_U_Active_Int *func_00203388(IVP_U_Active_Int *arg0, const char *name, int val)
+IVP_U_Active_Int *InitActiveInt203388(IVP_U_Active_Int *arg0, const char *name, int val)
 {
     VptrAt(arg0, 8) = data_002AC6D8;
     arg0->mName00 = CopyString20CD70(name);
@@ -856,8 +856,8 @@ void IVP_Active_Value_Hash_Slot2_00202050(char *arg0, int arg1)
 class IVP_U_Active_Int;
 int Crc2020F8(int, const char **);                                        // 0x002020F8
 int func_0020DB00(int, int, int);                                         // 0x0020DB00
-IVP_U_Active_Float *func_002032F8(IVP_U_Active_Float *, const char *, f32); // 0x002032F8
-IVP_U_Active_Int *func_00203388(IVP_U_Active_Int *, const char *, int);     // 0x00203388
+IVP_U_Active_Float *InitActiveFloat2032F8(IVP_U_Active_Float *, const char *, f32); // 0x002032F8
+IVP_U_Active_Int *InitActiveInt203388(IVP_U_Active_Int *, const char *, int);     // 0x00203388
 
 IVP_U_Active_Float *IVP_U_Active_Value_Manager_Slot12_002029A8(char *arg0, const char *arg1, f32 arg2)
 {
@@ -868,7 +868,7 @@ IVP_U_Active_Float *IVP_U_Active_Value_Manager_Slot12_002029A8(char *arg0, const
     **(const char ***)(arg0 + 0x20) = 0;
     if (res != 0)
         return res;
-    IVP_U_Active_Float *created = func_002032F8((IVP_U_Active_Float *)__builtin_new(0x28), arg1, arg2);
+    IVP_U_Active_Float *created = InitActiveFloat2032F8((IVP_U_Active_Float *)__builtin_new(0x28), arg1, arg2);
     char *vt = *(char **)(arg0 + 0x24);
     int delta = *(short *)(vt + 0x18);
     void (*fn)(char *, IVP_U_Active_Float *) = *(void (**)(char *, IVP_U_Active_Float *))(vt + 0x1C);
@@ -885,7 +885,7 @@ IVP_U_Active_Float *IVP_U_Active_Value_Manager_Slot13_00202A70(char *arg0, const
     **(const char ***)(arg0 + 0x20) = 0;
     if (found != 0)
         return 0;
-    IVP_U_Active_Float *res = func_002032F8((IVP_U_Active_Float *)__builtin_new(0x28), arg1, arg2);
+    IVP_U_Active_Float *res = InitActiveFloat2032F8((IVP_U_Active_Float *)__builtin_new(0x28), arg1, arg2);
     char *vt = *(char **)(arg0 + 0x24);
     int delta = *(short *)(vt + 0x18);
     void (*fn)(char *, IVP_U_Active_Float *) = *(void (**)(char *, IVP_U_Active_Float *))(vt + 0x1C);
@@ -902,7 +902,7 @@ IVP_U_Active_Int *IVP_U_Active_Value_Manager_Slot15_00202B30(char *arg0, const c
     **(const char ***)(arg0 + 0x20) = 0;
     if (found != 0)
         return 0;
-    IVP_U_Active_Int *res = func_00203388((IVP_U_Active_Int *)__builtin_new(0x28), arg1, arg2);
+    IVP_U_Active_Int *res = InitActiveInt203388((IVP_U_Active_Int *)__builtin_new(0x28), arg1, arg2);
     char *vt = *(char **)(arg0 + 0x24);
     int delta = *(short *)(vt + 0x28);
     void (*fn)(char *, IVP_U_Active_Int *) = *(void (**)(char *, IVP_U_Active_Int *))(vt + 0x2C);
@@ -919,7 +919,7 @@ IVP_U_Active_Int *IVP_U_Active_Value_Manager_Slot14_00202BF0(char *arg0, const c
     **(const char ***)(arg0 + 0x20) = 0;
     if (res != 0)
         return res;
-    IVP_U_Active_Int *created = func_00203388((IVP_U_Active_Int *)__builtin_new(0x28), arg1, arg2);
+    IVP_U_Active_Int *created = InitActiveInt203388((IVP_U_Active_Int *)__builtin_new(0x28), arg1, arg2);
     char *vt = *(char **)(arg0 + 0x24);
     int delta = *(short *)(vt + 0x28);
     void (*fn)(char *, IVP_U_Active_Int *) = *(void (**)(char *, IVP_U_Active_Int *))(vt + 0x2C);
@@ -1031,7 +1031,7 @@ IVP_U_Active_Int *IVP_U_Active_Value_Manager_Slot10_002028A8(char *arg0, const c
             idx = pos;
         if ((u32)((u8)arg1[idx] - '0') < 10U)
         {
-            res = func_00203388((IVP_U_Active_Int *)__builtin_new(0x28), arg1, func_0020D080__Fi(arg1));
+            res = InitActiveInt203388((IVP_U_Active_Int *)__builtin_new(0x28), arg1, func_0020D080__Fi(arg1));
             char *vt = *(char **)(arg0 + 0x24);
             int delta = *(short *)(vt + 0x28);
             void (*fn)(char *, IVP_U_Active_Int *) = *(void (**)(char *, IVP_U_Active_Int *))(vt + 0x2C);

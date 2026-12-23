@@ -48,7 +48,7 @@ void DrawText19B758(TextObj *text);                          // 0x0019B758
 void DrawText19B778(TextObj *text, f32 arg);                 // 0x0019B778
 
 // The object a screen's mSub08 and each menu item's mSub110 point to (0xB0 bytes). It is built from an
-// id and two optional vectors of the record func_00126250 returns for that id.
+// id and two optional vectors of the record FindResourceOfType13126250 returns for that id.
 struct UnkRes126250
 {
     char field_0x00[0x18];

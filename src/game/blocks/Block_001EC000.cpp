@@ -80,7 +80,7 @@ struct UnkObj1EF5B0
 int func_001E1FA0(void *, void *); // 0x001E1FA0
 struct UnkObj1EF5B0;
 
-int func_001EF5B0(UnkObj1EF5B0 *, int); // 0x001EF5B0
+int ContainsPtr1EF5B0(UnkObj1EF5B0 *, int); // 0x001EF5B0
 void GrowPtrVec20D0B0(void *); // 0x0020D0B0
 
 struct UnkVec1EF458
@@ -167,7 +167,7 @@ void func_001EF458(UnkObj1EF458 *arg0, UnkArg1EF458 *arg1, UnkElem1EF458 *arg2)
     for (i = arg0->mSub20->mCount36 - 1; i >= 0; i--)
     {
         UnkElem1EF458 *e = (UnkElem1EF458 *)arg0->mSub20->mData38[i];
-        if ((e->mField30 == arg1 || e->mField34 == arg1) && e != arg2 && func_001EF5B0((UnkObj1EF5B0 *)arg0, (int)e) == 0)
+        if ((e->mField30 == arg1 || e->mField34 == arg1) && e != arg2 && ContainsPtr1EF5B0((UnkObj1EF5B0 *)arg0, (int)e) == 0)
         {
             if (func_001E1FA0(e, arg0->mSub20) > 0)
             {
@@ -181,7 +181,7 @@ void func_001EF458(UnkObj1EF458 *arg0, UnkArg1EF458 *arg1, UnkElem1EF458 *arg2)
     }
 }
 
-int func_001EF5B0(UnkObj1EF5B0 *arg0, int arg1)
+int ContainsPtr1EF5B0(UnkObj1EF5B0 *arg0, int arg1)
 {
     UnkVec20D0B0 *v = &arg0->mVec18;
     int i = v->mCount - 1;
@@ -194,7 +194,7 @@ int func_001EF5B0(UnkObj1EF5B0 *arg0, int arg1)
     return 0;
 }
 
-void func_001EF5F8(UnkObj1EF5F8 *arg0)
+void ClearField40InList1EF5F8(UnkObj1EF5F8 *arg0)
 {
     UnkNode1EF5F8 *node = arg0->mHead;
     if (node != 0)
@@ -245,7 +245,7 @@ struct UnkVtbl1EFB70_Slot3
 
 void func_00206660(void *, void *, void *);
 void GetLocalMatrix1F3E90(int, void *);
-void func_00209708(void *, void *, void *);
+void MatMul209708(void *, void *, void *);
 void func_002068E8(void *, void *);
 
 #ifdef NON_MATCHING
@@ -271,7 +271,7 @@ void func_001EFB70(char *arg0)
             GetLocalMatrix1F3E90((int)s, sp40);
             int k3 = 2;
             do { k3--; } while (k3 != -1);
-            func_00209708(sp0, sp40, sp80);
+            MatMul209708(sp0, sp40, sp80);
             int k4 = 2;
             do { k4--; } while (k4 != -1);
             func_002068E8(spC0, sp80);

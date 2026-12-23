@@ -836,7 +836,7 @@ struct UnkObj1DCCD0
     char pad00[0xD4];
     UnkVec1DCCD0 mVecD4;
 };
-void func_001DCCD0(UnkObj1DCCD0 *arg0, int arg1)
+void CallItemsFlagged1DCCD0(UnkObj1DCCD0 *arg0, int arg1)
 {
     for (int i = arg0->mVecD4.len() - 1; i >= 0; i--)
     {
@@ -856,7 +856,7 @@ void func_001DCD58(UnkObj1DCCD0 *arg0, int arg1)
 }
 
 extern "C" void *func_00217C00(void *, int, int);
-extern "C" void *func_00222320(void *, int, int);
+extern "C" void *InitMotionController222320(void *, int, int);
 
 struct Unk60_1DC270 { char pad[0x60]; };
 struct Unk70_1DC090 { char pad[0x70]; };
@@ -868,7 +868,7 @@ void *func_001DC270(int arg0, int arg1)
 
 void *func_001DC090(void *unused, int arg1, int arg2)
 {
-    return func_00222320(new Unk70_1DC090, arg1, arg2);
+    return InitMotionController222320(new Unk70_1DC090, arg1, arg2);
 }
 
 extern "C" void *func_0021B400__FPvN20(void *, int, int);
@@ -952,7 +952,7 @@ struct UnkListener1DCAD8
     virtual void Slot2(int);
 };
 
-int func_001DD9B0(int arg0)
+int HexDigitsAsDecimal1DD9B0(int arg0)
 {
     int sign = (arg0 < 0) ? -1 : 1;
     int res = 0;
@@ -1205,14 +1205,14 @@ void func_001DF2D0(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 arg4)
 #include "common/vu0.h"
 
 extern "C" int GetField2b__12UnkObj1E1700(void *);
-extern "C" void *func_0020A2E8__FPvi(void *, int);
+extern "C" void *Malloc20A2E8__FPvi(void *, int);
 
 static inline void *Alloc1DF588(char *arena, int size)
 {
     char *cur = *(char **)(arena + 8);
     char *next = (char *)(((u64)(cur + size) + 0x1F) & 0xFFFFFFE0ULL);
     if ((u32)next >= *(u32 *)(arena + 0xC))
-        return func_0020A2E8__FPvi(arena, size);
+        return Malloc20A2E8__FPvi(arena, size);
     *(char **)(arena + 8) = next;
     return cur;
 }

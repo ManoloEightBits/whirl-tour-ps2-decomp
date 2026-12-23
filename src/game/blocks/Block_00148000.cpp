@@ -18,7 +18,7 @@ struct ActBody
 extern "C" void AddToDrawList150FD0(int, void *, void *, int); // 0x00150FD0
 extern "C" void UpdateLunAct146CA8();                         // 0x00146CA8
 struct UnkNode;
-void func_00193100(UnkNode *);                           // 0x00193100
+void DrawParticleNode193100(UnkNode *);                           // 0x00193100
 
 struct UnkObj148F58
 {
@@ -30,12 +30,12 @@ struct UnkObj148F58
     void *mField30;    // 0x30
 };
 
-void func_00148F58(UnkObj148F58 *arg0)
+void DrawListAddLunAct148F58(UnkObj148F58 *arg0)
 {
     AddToDrawList150FD0(0x8000, (void *)UpdateLunAct146CA8, arg0, arg0->mField08->GetPtr50());
-    AddToDrawList150FD0(1, (void *)func_00193100, arg0->mField28, arg0->mField08->GetPtr50());
-    AddToDrawList150FD0(1, (void *)func_00193100, arg0->mField2C, arg0->mField08->GetPtr50());
-    AddToDrawList150FD0(1, (void *)func_00193100, arg0->mField30, arg0->mField08->GetPtr50());
+    AddToDrawList150FD0(1, (void *)DrawParticleNode193100, arg0->mField28, arg0->mField08->GetPtr50());
+    AddToDrawList150FD0(1, (void *)DrawParticleNode193100, arg0->mField2C, arg0->mField08->GetPtr50());
+    AddToDrawList150FD0(1, (void *)DrawParticleNode193100, arg0->mField30, arg0->mField08->GetPtr50());
 }
 
 struct UnkSub1491D8
@@ -70,7 +70,7 @@ void CleanupDialog1309E0(void *); // 0x001309E0
 void MemFree1BD978(void *);  // 0x001BD978
 void func_00126138(int);     // 0x00126138
 
-void func_001491D8(UnkObj1491D8 *arg0)
+void DestroyScene1491D8(UnkObj1491D8 *arg0)
 {
     func_001982D0(arg0->mField98->mField1C, 0);
     Release198F38(arg0->mFieldA4);
@@ -86,7 +86,7 @@ void func_001491D8(UnkObj1491D8 *arg0)
 
 extern "C" void func_00149478(); // 0x00149478
 
-void func_0014BCC0(UnkObj148F58 *arg0)
+void DrawListAddMarAct14BCC0(UnkObj148F58 *arg0)
 {
     AddToDrawList150FD0(0x8000, (void *)func_00149478, arg0, arg0->mField08->GetPtr50());
 }
@@ -117,7 +117,7 @@ struct UnkObj148ED0
     UnkDtor148ED0 *mField34;
 };
 
-void func_00148ED0(UnkObj148ED0 *arg0)
+void DestroyAct148ED0(UnkObj148ED0 *arg0)
 {
     if (arg0->mField34 != 0)
         delete arg0->mField34;
@@ -128,7 +128,7 @@ void func_00148ED0(UnkObj148ED0 *arg0)
     MemFree1BD978(arg0);
 }
 
-int func_0014C928(int a, int b)
+int GetEntryAddr14C928(int a, int b)
 {
     int c = b * 0xC + 0x14;
     return a + c;
@@ -188,7 +188,7 @@ extern "C" int GetCount__14UnkArray1BB0D0(int);
 void *ArrayGetElement1BB098(void *, int);
 void func_0014CD28(void *, f32);
 extern "C" int func_0014C900__FPi(int);
-int func_0014C928(int, int);
+int GetEntryAddr14C928(int, int);
 void func_00149278(void *, f32);
 
 int func_0014BD10(char *arg0)
@@ -201,7 +201,7 @@ int func_0014BD10(char *arg0)
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
     {
         char *s0 = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xBC), i);
-        *(int *)(s0 + 0x18) = func_0014C900__FPi(func_0014C928(*(int *)(arg0 + 0xD4), 0));
+        *(int *)(s0 + 0x18) = func_0014C900__FPi(GetEntryAddr14C928(*(int *)(arg0 + 0xD4), 0));
         func_00149278(s0, *(f32 *)(arg0 + 0x10));
         if (*(int *)(s0 + 4) & 0x200)
         {
@@ -216,14 +216,14 @@ int func_0014BD10(char *arg0)
 }
 
 extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
-extern "C" int func_00191DD8__Ffff(f32, f32, f32);
+extern "C" int CreateObj3C191DD8__Ffff(f32, f32, f32);
 extern "C" int ArrayCreate1BB0E0__Fi(int);
 extern "C" int CreateDialog130960__FiiiPvi(int, int, int, void *, int);
-extern "C" int func_0014C9C0__Fv();
+extern "C" int CreateEntryTable14C9C0__Fv();
 extern char data_00149800[];
 extern char data_0014A6A8[];
 extern char data_0025E6F0[];
-extern "C" char func_0014C128__FP12UnkObj14C128[];
+extern "C" char DestroyScene14C128__FP12UnkObj14C128[];
 
 void *CreateMarbleSceneObj14B820(int arg0)
 {
@@ -233,10 +233,10 @@ void *CreateMarbleSceneObj14B820(int arg0)
         func_001973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
         do { *(void **)(v0 + 0x18) = data_00149800; } while (0);
         do { *(void **)(v0 + 0x20) = data_0014A6A8; } while (0);
-        do { *(void **)(v0 + 0x1C) = func_0014C128__FP12UnkObj14C128; } while (0);
+        do { *(void **)(v0 + 0x1C) = DestroyScene14C128__FP12UnkObj14C128; } while (0);
         *(int *)(v0 + 0x94) = 0x100;
         *(int *)(v0 + 0x98) = arg0;
-        *(int *)(v0 + 0x9C) = func_00191DD8__Ffff(0.0f, 0.0f, 0.0f);
+        *(int *)(v0 + 0x9C) = CreateObj3C191DD8__Ffff(0.0f, 0.0f, 0.0f);
         void *t = CreateTextObj198E48__FPvPCcfff(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
         *(int *)(v0 + 0xA4) = 0;
         *(int *)(v0 + 0xAC) = 0;
@@ -252,7 +252,7 @@ void *CreateMarbleSceneObj14B820(int arg0)
         *(int *)(v0 + 0xC4) = 0;
         *(int *)(v0 + 0xD0) = 0;
         *(int *)(v0 + 0xCC) = d;
-        *(int *)(v0 + 0xD4) = func_0014C9C0__Fv();
+        *(int *)(v0 + 0xD4) = CreateEntryTable14C9C0__Fv();
     }
     return v0;
 }
@@ -315,7 +315,7 @@ void func_0014BE88(char *arg0)
 
 void DrawListAddActBody14CCF0(void *); // 0x0014CCF0
 
-void func_00149088(char *arg0)
+void DrawListAddBodies149088(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
     {
@@ -323,19 +323,19 @@ void func_00149088(char *arg0)
     }
 }
 
-void func_001490E8(char *arg0)
+void DrawListAddLunActs1490E8(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC4)); i++)
     {
         UnkObj148F58 *elem = *(UnkObj148F58 **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC4), i);
         AddToDrawList150FD0(0x8000, (void *)UpdateLunAct146CA8, elem, elem->mField08->GetPtr50());
-        AddToDrawList150FD0(1, (void *)func_00193100, elem->mField28, elem->mField08->GetPtr50());
-        AddToDrawList150FD0(1, (void *)func_00193100, elem->mField2C, elem->mField08->GetPtr50());
-        AddToDrawList150FD0(1, (void *)func_00193100, elem->mField30, elem->mField08->GetPtr50());
+        AddToDrawList150FD0(1, (void *)DrawParticleNode193100, elem->mField28, elem->mField08->GetPtr50());
+        AddToDrawList150FD0(1, (void *)DrawParticleNode193100, elem->mField2C, elem->mField08->GetPtr50());
+        AddToDrawList150FD0(1, (void *)DrawParticleNode193100, elem->mField30, elem->mField08->GetPtr50());
     }
 }
 
-void func_0014BF78(char *arg0)
+void DrawListAddBodies14BF78(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
     {
@@ -343,7 +343,7 @@ void func_0014BF78(char *arg0)
     }
 }
 
-void func_0014BFD8(char *arg0)
+void DrawListAddMarActs14BFD8(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
     {
@@ -440,10 +440,10 @@ void *CreateLunarSceneObj148C68(int arg0)
         func_001973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
         do { *(void **)(v0 + 0x18) = data_001474A8; } while (0);
         do { *(void **)(v0 + 0x20) = data_00147BB0; } while (0);
-        do { *(void **)(v0 + 0x1C) = (void *)func_001491D8; } while (0);
+        do { *(void **)(v0 + 0x1C) = (void *)DestroyScene1491D8; } while (0);
         *(int *)(v0 + 0x94) = 0x100;
         *(int *)(v0 + 0x98) = arg0;
-        *(int *)(v0 + 0x9C) = func_00191DD8__Ffff(0.0f, 0.0f, 0.0f);
+        *(int *)(v0 + 0x9C) = CreateObj3C191DD8__Ffff(0.0f, 0.0f, 0.0f);
         *(f32 *)(v0 + 0xA0) = 150.0f;
         void *t = CreateTextObj198E48__FPvPCcfff(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
         *(int *)(v0 + 0xA8) = 0;

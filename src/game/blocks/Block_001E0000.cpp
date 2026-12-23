@@ -806,7 +806,7 @@ struct UnkVec1E2668
     void *at(int i) { return mArr04[i]; }
 };
 
-void func_001E2668(UnkObj1E2668 *arg0, UnkArg1E2668 *arg1)
+void IVP_Friction_Sys_Energy_Slot5_001E2668(UnkObj1E2668 *arg0, UnkArg1E2668 *arg1)
 {
     UnkSub1E2668 *sub = arg0->mSub04;
     if (sub->mField3E < 2)
@@ -938,12 +938,12 @@ void *func_001E1EC0(void *arg0)
 
 #include "common/vu0.h"
 
-void func_001E0E58(char *arg0, void *arg1);
+void AverageOfPoints1E0E58(char *arg0, void *arg1);
 
 void func_001E2448(char *arg0)
 {
     VuSetZero(arg0 + 0x10);
-    func_001E0E58(arg0, arg0 + 0x10);
+    AverageOfPoints1E0E58(arg0, arg0 + 0x10);
 }
 
 #include "common/vu0.h"
@@ -972,7 +972,7 @@ void func_001E2468(char *arg0)
     VuVec v;
     VuSetZero(&v);
     VuVec d;
-    func_001E0E58(arg0, &v);
+    AverageOfPoints1E0E58(arg0, &v);
     f32 *old = (f32 *)(arg0 + 0x10);
     f32 oldY = old[1];
     d.x = v.x - old[0];
@@ -982,7 +982,7 @@ void func_001E2468(char *arg0)
         printf(D_002AA5E8, v.x, v.y, v.z, *(f32 *)(arg0 + 0x10), *(f32 *)(arg0 + 0x14), *(f32 *)(arg0 + 0x18));
 }
 
-void func_001E0E58(char *arg0, void *arg1Void)
+void AverageOfPoints1E0E58(char *arg0, void *arg1Void)
 {
     f32 *arg1 = (f32 *)arg1Void;
     VuSetZero(arg1);

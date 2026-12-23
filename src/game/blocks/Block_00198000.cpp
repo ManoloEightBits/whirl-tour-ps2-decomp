@@ -19,7 +19,7 @@ void MemFree1BD978(void *);                            // 0x001BD978
 
 extern int data_002B2500[];
 
-int func_00198090(int arg0)
+int CreateSceneRoot198090(int arg0)
 {
     int result;
 
@@ -45,7 +45,7 @@ void func_001983A0(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, i
     func_00198E08(arg0 + 0x2C, arg1, arg2, arg3, arg4, arg5, arg6);
 }
 
-int func_00198578(int arg0, int arg1, int arg2)
+int CreateSceneEntry198578(int arg0, int arg1, int arg2)
 {
     int result;
 
@@ -95,7 +95,7 @@ int func_00198D18(int arg0)
     return arg0 + 0xC0;
 }
 
-int func_00198D50(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+int CreateObj34198D50(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
     int result;
 
@@ -198,17 +198,17 @@ struct UnkObj199C88
     void *mField10;      // 0x10
     int mField14;        // 0x14
 
-    void Method199C58(u32 a, u32 b); // 0x00199C58
+    void InitPool199C58(u32 a, u32 b); // 0x00199C58
     void Method199C78(void *a, int b); // 0x00199C78
     void ResetCursor199C88(); // 0x00199C88
     void AlignCursor199CA8(int alignBits); // 0x00199CA8
-    u32 Method199CD8(int size, int alignBits); // 0x00199CD8
+    u32 AllocAligned199CD8(int size, int alignBits); // 0x00199CD8
     void ResetCursor199D60(); // 0x00199D60
 };
 
 extern UnkObj199C88 data_00265CE8;
 
-void UnkObj199C88::Method199C58(u32 a, u32 b)
+void UnkObj199C88::InitPool199C58(u32 a, u32 b)
 {
     do {
         mField4 = b;
@@ -234,7 +234,7 @@ void UnkObj199C88::AlignCursor199CA8(int alignBits)
         mField8 += align - rem;
 }
 
-u32 UnkObj199C88::Method199CD8(int size, int alignBits)
+u32 UnkObj199C88::AllocAligned199CD8(int size, int alignBits)
 {
     u32 align = 1 << alignBits;
     u32 mask = align - 1;
@@ -255,7 +255,7 @@ u32 UnkObj199C88::Method199CD8(int size, int alignBits)
     return cur;
 }
 
-u32 func_00199740(int size, int alignBits)
+u32 AllocFromPool199740(int size, int alignBits)
 {
     UnkObj199C88 *p = &data_00265CE8;
     u32 align = 1 << alignBits;
@@ -430,7 +430,7 @@ int func_00198D28()
     return data_002659D0;
 }
 
-void func_00199458(f32 fparg0, f32 fparg1)
+void SetTwoFloats2659E0199458(f32 fparg0, f32 fparg1)
 {
     data_002659E0 = fparg0;
     data_002659E4 = fparg1;
@@ -456,7 +456,7 @@ f32 func_001994C0()
     return data_002659E4;
 }
 
-void func_001994D0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+void SetClearColor1994D0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
 {
     u32 temp_v0;
 
@@ -474,10 +474,10 @@ void DeleteTexture19A618(int arg0)
 
 // The front end's start-up and shut-down: a memory pool of the given size (func_001996F8 prepares it),
 // the four pads (func_001BC2B8(1, n)), their copies at 0x002659B0, a pad of type 2 over all four and
-// a 0x101-byte buffer (func_001BC448).
+// a 0x101-byte buffer (CreateCharTable1BC448).
 FEPad *func_001BC2B8(int type, int index); // 0x001BC2B8
 void ActionMemFree1BC318(void *pad);             // 0x001BC318
-s8 *func_001BC448();                       // 0x001BC448
+s8 *CreateCharTable1BC448();                       // 0x001BC448
 void ActionMemFree1BC490(void *buffer);          // 0x001BC490
 void func_001996F8(int pool, int size);    // 0x001996F8
 extern FEPad *gFEPads2659A0[4];
@@ -488,7 +488,7 @@ extern s8 *data_002659C4;
 extern int data_002659D8;
 extern int data_002659DC;
 
-void func_00198F58(int size)
+void InitPads198F58(int size)
 {
     data_002659DC = size;
     data_002659D8 = MemAlloc1BD958(size);
@@ -500,10 +500,10 @@ void func_00198F58(int size)
     data_002659B8 = gFEPads2659A0[2];
     data_002659BC = gFEPads2659A0[3];
     data_002659C0 = func_001BC2B8(2, 4);
-    data_002659C4 = func_001BC448();
+    data_002659C4 = CreateCharTable1BC448();
 }
 
-void func_00199030()
+void ShutdownPads199030()
 {
     for (int i = 0; i < 4; i++)
     {
@@ -556,7 +556,7 @@ void ClearEntryFlags1983C0(UnkObj1983C0 *obj)
         obj->mEntries[i].mFlags00 &= ~1;
 }
 
-void func_00199470(f32 fparg0, f32 fparg1, f32 fparg2)
+void SetThreeFloats2659E0199470(f32 fparg0, f32 fparg1, f32 fparg2)
 {
     data_002659E0 = fparg0;
     data_002659E4 = fparg1;
@@ -633,7 +633,7 @@ void SceneEntryInit198628(int arg0, int arg1, int arg2, int arg3)
     obj->mOwner0C = arg2;
 }
 
-int func_00198D38(int arg0)
+int GetTable2B2500198D38(int arg0)
 {
     return data_002B2500[arg0];
 }
@@ -861,7 +861,7 @@ void DrawQuad19B0A8(int idx, unsigned int texture)
 }
 
 SceneNode1974D8 *func_00197710(SceneNode1974D8 *, const char *);
-SceneNode1974D8 *func_00198350(SceneRoot198158 *arg0, const char *arg1)
+SceneNode1974D8 *FindNodeByName198350(SceneRoot198158 *arg0, const char *arg1)
 {
     SceneNode1974D8 *r = 0;
     SceneNode1974D8 *p = arg0->mNodes00;
@@ -937,7 +937,7 @@ struct UnkList1986D8
     SceneEntry1986D8 *mHead18; // 0x18
 };
 
-SceneEntry1986D8 *func_001986D8(UnkList1986D8 *arg0, int arg1, int arg2, int arg3)
+SceneEntry1986D8 *AddSceneEntry1986D8(UnkList1986D8 *arg0, int arg1, int arg2, int arg3)
 {
     SceneEntry1986D8 *entry = (SceneEntry1986D8 *)MemAlloc1BD958(0x14);
     if (entry != 0)
@@ -977,7 +977,7 @@ void SceneEntryReinsert198640(SceneEntry1986D8 *arg0)
     arg0->mNext00 = cur;
 }
 
-int func_0019A518(int arg0)
+int GetFormatFromTexKind19A518(int arg0)
 {
     switch ((u32)arg0 & 0xF0000000)
     {
@@ -1011,7 +1011,7 @@ void PrintTextAt199358(f32 x, f32 y, const char *fmt, ...)
     func_001990E8(buf, x, y, 0.0f);
 }
 
-int func_0019A598(int arg0)
+int GetTypeFromTexKind19A598(int arg0)
 {
     int ret = 0x1401;
     switch ((u32)arg0 & 0x0FFFFFFF)
@@ -1067,7 +1067,7 @@ void func_0019F2B8()
 }
 
 extern int data_00265FB4;
-void func_001A0AA8(unsigned int, int);
+void SendGifDma1A0AA8(unsigned int, int);
 extern "C" int func_00246AB8(int);
 void func_0019C0B0(int, int);
 void func_0019DAC0(int);
@@ -1089,7 +1089,7 @@ void func_0019C7B0(int fbp, int fbw, int psm, int high)
     *p++ = (s64)((0x800 - data_002B2530.mWidth110C / 2) << 4) | ((s64)((0x800 - data_002B2530.mHeight1110 / 2) << 4) << 32);
     *p++ = 0x18;
     data_002670A0.mCur14 = p;
-    func_001A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
+    SendGifDma1A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
     do
     {
     } while (GIF_CTRL & 0x100);
@@ -1125,7 +1125,7 @@ void func_0019C8B8()
     *p++ = 0x60;
     *p++ = 0x14;
     data_002670A0.mCur14 = p;
-    func_001A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
+    SendGifDma1A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
 }
 
 // 0x0019ED60: fills a buffer of the size of the screen with zero, with a packet of its own
@@ -1159,7 +1159,7 @@ void func_0019ED60(int fbp)
     *p++ = (s64)(data_002B2530.mWidth110C << 4) | ((s64)(data_002B2530.mHeight1110 << 4) << 16);
     *p++ = 4;
     data_002670A0.mCur14 = p;
-    func_001A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
+    SendGifDma1A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
 }
 
 // 0x0019EC08: fills the 1024 x 1024 area of the first context with a color
@@ -1193,11 +1193,11 @@ void func_0019EC08(u8 r, u8 g, u8 b, u8 a)
     *p++ = 0x40004000;
     *p++ = 4;
     data_002670A0.mCur14 = p;
-    func_001A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
+    SendGifDma1A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
 }
 
 // 0x0019C678: end of the drawing of a frame: clears the depth buffer and the next frame buffer, shows the finished one and swaps them
-void func_0019C678()
+void EndFrame19C678()
 {
     func_00246AB8(0);
     data_002B2530.mField1104 = 0;
@@ -1247,7 +1247,7 @@ void func_0019CA00()
 }
 
 // 0x0019EEB8: puts in the chain the clear of the depth buffer
-void func_0019EEB8(int fbp)
+void ClearDepth19EEB8(int fbp)
 {
     *data_002670A0.mPtr08++ = 0x1000000AULL;
     *data_002670A0.mPtr08++ = 0x5000000A13000000ULL;
@@ -1310,7 +1310,7 @@ void func_0019C0B0(int mode, int width)
 #endif
 
 // 0x0019F088: puts in the chain the clear of the viewport
-void func_0019F088(int fbp)
+void ClearViewport19F088(int fbp)
 {
     *data_002670A0.mPtr08++ = 0x1000000AULL;
     *data_002670A0.mPtr08++ = 0x5000000A13000000ULL;
@@ -1348,7 +1348,7 @@ struct VuProgram265D10
 extern VuProgram265D10 data_00265D10[];
 
 // 0x0019F458: puts in the chain the upload of a VU1 program, in pieces of 0x800 bytes
-void func_0019F458(int program)
+void UploadVu1Program19F458(int program)
 {
     VuProgram265D10 *p = &data_00265D10[program];
     int left = p->mEnd04 - p->mStart00;
@@ -1586,10 +1586,10 @@ Ent266090 *func_0019DD98(Ent266090 *old, u32 id, u64 value, u32 start, u32 count
 void func_0019D588();
 void func_0019DF10(int);
 void func_0019E558();
-void func_0019F370();
-int func_001A0BE8();
-void func_001A0B78(int);
-void func_001A0210(int, u64);
+void FlushChain19F370();
+int IsPacketNearlyFull1A0BE8();
+void StartVif1Dma1A0B78(int);
+void SendGsReg1A0210(int, u64);
 void ClearCounters1A5800();
 extern int data_00279190[];
 struct GsPair { u64 mLow; u64 mHigh; };
@@ -1598,13 +1598,13 @@ extern int data_00265FB0;
 extern int data_00265FBC;
 
 // 0x0019F370: the chain is full: sends it, waits for it and starts it again
-void func_0019F370()
+void FlushChain19F370()
 {
     *data_002670A0.mPtr08++ = 0x70000000ULL;
     *data_002670A0.mPtr08++ = 0ULL;
     asm volatile(".set noreorder\n1:\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tbc0f 1b\n\tnop\n\t.set reorder");
-    func_0019C678();
-    func_001A0B78(data_002670A0.mBegin00);
+    EndFrame19C678();
+    StartVif1Dma1A0B78(data_002670A0.mBegin00);
     asm volatile(".set noreorder\n1:\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tbc0f 1b\n\tnop\n\t.set reorder");
     asm volatile("nop");
     data_002670A0.mBegin00 = data_002B2530.mChain1030 & 0x0FFFFFFF;
@@ -1622,18 +1622,18 @@ void func_0019C2E8()
     {
         data_00279190[0] += *(volatile int *)0x10000000;
         asm volatile(".set noreorder\n1:\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tbc0f 1b\n\tnop\n\t.set reorder");
-        func_0019C678();
+        EndFrame19C678();
         ClearCounters1A5800();
         *data_002670A0.mPtr08++ = 0x70000000ULL;
         *data_002670A0.mPtr08++ = 0x8000000000000000ULL;
         *data_002670A0.mPtr08++ = 0x70000000ULL;
         *data_002670A0.mPtr08++ = 0ULL;
-        func_001A0B78(data_002670A0.mBegin00);
+        StartVif1Dma1A0B78(data_002670A0.mBegin00);
         *(volatile int *)0x10000000 = 0;
         *(volatile int *)0x10000800 = 0;
     }
     data_00265FB0 = 0;
-    func_0019F458(data_002B2530.mProgram10EC);
+    UploadVu1Program19F458(data_002B2530.mProgram10EC);
     data_002B2530.mField10A4 ^= 1;
     data_002B2530.mChain1030 = data_002B2530.mChains1028[data_002B2530.mField10A4];
     data_002670A0.mBegin00 = data_002B2530.mChain1030 & 0x0FFFFFFF;
@@ -1676,7 +1676,7 @@ void func_0019C2E8()
     *data_002670A0.mPtr08++ = (data_00265D40 + 2)->mLow;
     *data_002670A0.mPtr08++ = (data_00265D40 + 2)->mHigh;
     func_0019C0B0(data_002B2530.mMode1108, data_002B2530.mWidth110C);
-    func_001A0210(8, 0);
+    SendGsReg1A0210(8, 0);
     data_002B2530.mField1124 = 0;
     data_00265FBC = 0;
     data_002B2530.mField1128 = 0;
@@ -1774,8 +1774,8 @@ void func_0019CBC8(UnkObj19DC20 *mesh, int base)
     }
     *(u64 *)&data_00265D30 &= 0xFFFFFFFF;
     glDepthMask((u8)data_00267140.mDepthMask);
-    if (func_001A0BE8() != 0)
-        func_0019F370();
+    if (IsPacketNearlyFull1A0BE8() != 0)
+        FlushChain19F370();
 }
 
 // 0x0019D0A8: the same for the other half of the data, with another blending
@@ -1870,8 +1870,8 @@ void func_0019D0A8(UnkObj19DC20 *mesh, int base)
     }
     *(u64 *)&data_00265D30 &= 0xFFFFFFFF;
     glDepthMask((u8)data_00267140.mDepthMask);
-    if (func_001A0BE8() != 0)
-        func_0019F370();
+    if (IsPacketNearlyFull1A0BE8() != 0)
+        FlushChain19F370();
 }
 
 // The corners of the rectangle that func_001A0098 prepares, in the units of the GS
@@ -2007,7 +2007,7 @@ void func_001A0098(s16 u0, s16 v0, s16 u1, s16 v1, int x, int y, int width, int 
 }
 
 // 0x001A0210: puts in the chain a packet with one register of the GS
-void func_001A0210(int reg, u64 value)
+void SendGsReg1A0210(int reg, u64 value)
 {
     *data_002670A0.mPtr08++ = 0x10000002ULL;
     *data_002670A0.mPtr08++ = 0x5000000213000000ULL;
@@ -2244,7 +2244,7 @@ void func_0019DF10(int texture)
     *data_002670A0.mPtr08++ = 6ULL;
     *data_002670A0.mPtr08++ = clamp;
     *data_002670A0.mPtr08++ = 8ULL;
-    func_001A0210(0x14, data_002B362C);
+    SendGsReg1A0210(0x14, data_002B362C);
 }
 #endif
 
@@ -2327,7 +2327,7 @@ void func_0019E558()
     *data_002670A0.mPtr08++ = 6ULL;
     *data_002670A0.mPtr08++ = clamp;
     *data_002670A0.mPtr08++ = 8ULL;
-    func_001A0210(0x14, data_002B362C);
+    SendGsReg1A0210(0x14, data_002B362C);
 }
 #endif
 
@@ -2377,8 +2377,8 @@ static inline void Scale199DB8(Vec4f *out, const Vec4f *in, f32 s)
     out->z = z;
 }
 
-// Draws the particles as two triangles each, facing the camera; sibling of func_00193100.
-void func_00199DB8(UnkObj199DB8 *arg0)
+// Draws the particles as two triangles each, facing the camera; sibling of DrawParticleNode193100.
+void DrawParticles199DB8(UnkObj199DB8 *arg0)
 {
     if (arg0->mFlags14 & 1)
     {

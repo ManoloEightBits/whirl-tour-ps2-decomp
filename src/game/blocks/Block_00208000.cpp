@@ -62,7 +62,7 @@ extern "C" void *malloc(u32);
 extern "C" void *realloc(u32, u32); // 0x00230730
 extern "C" void free(void *); // 0x0022E908
 
-void func_0020A040(u16 *arg0)
+void ByteSwap1620A040(u16 *arg0)
 {
     u16 v = *arg0;
     *arg0 = (v >> 8) | ((v & 0xFF) << 8);
@@ -121,7 +121,7 @@ struct UnkObj209EB8
     unsigned short mField10;
 };
 
-void func_0020A250(UnkObj209EB8 *);
+void Free20A250(UnkObj209EB8 *);
 
 void func_00205C00(void *); // 0x00205C00
 
@@ -145,7 +145,7 @@ struct UnkMat209C38
     UnkVec209C38 rows[3];
 };
 
-f32 func_002079B8(f32 arg0)
+f32 CosSeries2079B8(f32 arg0)
 {
     f32 t = arg0 * arg0;
     f32 a = t * 0.5f;
@@ -156,7 +156,7 @@ f32 func_002079B8(f32 arg0)
 void ActionFree20A0E8(void *); // 0x0020A0E8
 void func_0020A450(void *); // 0x0020A450
 
-f32 func_00208078(const f32 *arg0, const f32 *arg1)
+f32 QuatDist208078(const f32 *arg0, const f32 *arg1)
 {
     f32 d = arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] + arg0[3] * arg1[3];
     return 2.0f * (1.0f - d * d);
@@ -212,12 +212,12 @@ void func_00208B28(int arg0)
     func_00205728(arg0);
 }
 
-void func_00208BC8(f32 *arg0, const f32 *arg1)
+void SetPlaneThroughPoint208BC8(f32 *arg0, const f32 *arg1)
 {
     arg0[3] = -(arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2]);
 }
 
-void func_00208C00(f32 *arg0, f32 arg1)
+void Vec4Scale208C00(f32 *arg0, f32 arg1)
 {
     arg0[0] *= arg1;
     arg0[1] *= arg1;
@@ -225,7 +225,7 @@ void func_00208C00(f32 *arg0, f32 arg1)
     arg0[3] *= arg1;
 }
 
-void func_00208C38(Vec4_208C38 *out, const PhysVec3 *p1, const PhysVec3 *p2, const PhysVec3 *p3)
+void PlaneFromPoints208C38(Vec4_208C38 *out, const PhysVec3 *p1, const PhysVec3 *p2, const PhysVec3 *p3)
 {
     f32 x1 = p1->x;
     f32 y1 = p1->y;
@@ -245,7 +245,7 @@ void func_00208C38(Vec4_208C38 *out, const PhysVec3 *p1, const PhysVec3 *p2, con
     out->d = -(nx * x1 + ny * y1 + nz * z1);
 }
 
-void func_00208CC8(Vec4_208C38 *out, const PhysVec3 *p1, const PhysVec3 *p2, const PhysVec3 *p3)
+void PlaneFromPoints208CC8(Vec4_208C38 *out, const PhysVec3 *p1, const PhysVec3 *p2, const PhysVec3 *p3)
 {
     f32 x1 = p1->x;
     f32 y1 = p1->y;
@@ -265,7 +265,7 @@ void func_00208CC8(Vec4_208C38 *out, const PhysVec3 *p1, const PhysVec3 *p2, con
     out->d = -(nx * x1 + ny * y1 + nz * z1);
 }
 
-void func_00208DB0(f32 *arg0, f32 arg1)
+void Vec4Scale208DB0(f32 *arg0, f32 arg1)
 {
     arg0[0] *= arg1;
     arg0[1] *= arg1;
@@ -273,7 +273,7 @@ void func_00208DB0(f32 *arg0, f32 arg1)
     arg0[3] *= arg1;
 }
 
-void func_00208E58(Vec4_208C38 *out, const PhysVec3 *p1, const PhysVec3 *p2, const PhysVec3 *p3)
+void PlaneFromPoints208E58(Vec4_208C38 *out, const PhysVec3 *p1, const PhysVec3 *p2, const PhysVec3 *p3)
 {
     f32 x1 = p1->x;
     f32 y1 = p1->y;
@@ -293,7 +293,7 @@ void func_00208E58(Vec4_208C38 *out, const PhysVec3 *p1, const PhysVec3 *p2, con
     out->d = -(nx * x1 + ny * y1 + nz * z1);
 }
 
-void func_00208EE8(f32 *arg0, const f32 *arg1)
+void SetPlaneThroughPoint208EE8(f32 *arg0, const f32 *arg1)
 {
     arg0[3] = -(arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2]);
 }
@@ -306,7 +306,7 @@ void MatSetIdentity2090B0(UnkObj2090F0 *a)
     a->m28 = 1.0f;
 }
 
-void func_002090F0(UnkObj2090F0 *a)
+void MatSetIdentity2090F0(UnkObj2090F0 *a)
 {
     memset(a, 0, 0x30);
     a->m00 = 1.0f;
@@ -320,7 +320,7 @@ void func_00209130(UnkMat209130 *arg0, UnkMat209130 *arg1)
     func_00205C00(arg0);
 }
 
-void func_00209650(f32 *arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3)
+void MatSetColumns209650(f32 *arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3)
 {
     arg0[0] = arg1[0];
     arg0[4] = arg1[1];
@@ -363,14 +363,14 @@ static inline f32 DistSq209C38(UnkVec209C38 *a, UnkVec209C38 *b)
     return dx * dx + dy * dy + dz * dz;
 }
 
-f32 func_00209C38(UnkMat209C38 *arg0, UnkMat209C38 *arg1)
+f32 MatDistSq209C38(UnkMat209C38 *arg0, UnkMat209C38 *arg1)
 {
     return DistSq209C38(&arg0->rows[0], &arg1->rows[0])
          + DistSq209C38(&arg0->rows[1], &arg1->rows[1])
          + DistSq209C38(&arg0->rows[2], &arg1->rows[2]);
 }
 
-f32 func_00209D00(const Mat3x4_209D00 *a, const Mat3x4_209D00 *b)
+f32 MatDistSq209D00(const Mat3x4_209D00 *a, const Mat3x4_209D00 *b)
 {
     return a->rows[0].DistSq(&b->rows[0])
          + a->rows[1].DistSq(&b->rows[1])
@@ -386,7 +386,7 @@ void UnkObj209EA8::Method209EA8()
 void func_00209EB8(UnkObj209EB8 *arg0)
 {
     arg0->mField10 = arg0->mField10 - 1;
-    func_0020A250(arg0);
+    Free20A250(arg0);
 }
 
 void func_00209FD0()
@@ -428,11 +428,11 @@ void func_0020A180(void *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-void func_0020A430(); // 0x0020A430
+void InitArena20A430(); // 0x0020A430
 
 int func_0020A408(int arg0)
 {
-    func_0020A430();
+    InitArena20A430();
     return arg0;
 }
 
@@ -598,7 +598,7 @@ extern "C" int NextToken20CFF0__FPcPCc(char *, const char *);
 extern "C" void func_0020D048__Fi(int);
 extern "C" int printf(const char *, ...);
 
-void func_00208780(Vec3f *arg0, const char *arg1)
+void PrintVec208780(Vec3f *arg0, const char *arg1)
 {
     if (arg1 != NULL)
     {
@@ -608,7 +608,7 @@ void func_00208780(Vec3f *arg0, const char *arg1)
     printf(data_002ACA98, (double)arg0->x, (double)arg0->y, (double)arg0->z);
 }
 
-void func_002086B8(Vec3f *arg0, const char *arg1)
+void PrintVec2086B8(Vec3f *arg0, const char *arg1)
 {
     if (arg1 != NULL)
     {
@@ -618,7 +618,7 @@ void func_002086B8(Vec3f *arg0, const char *arg1)
     printf(data_002ACA98, (double)arg0->x, (double)arg0->y, (double)arg0->z);
 }
 
-void func_00208F78(Mat4x4f *arg0, Mat4x4f *arg1, Mat4x4f *arg2, f32 t)
+void MatLerp208F78(Mat4x4f *arg0, Mat4x4f *arg1, Mat4x4f *arg2, f32 t)
 {
     Vec4f *b = arg2->row;
     Vec4f *a = arg1->row;
@@ -650,7 +650,7 @@ void func_00208F78(Mat4x4f *arg0, Mat4x4f *arg1, Mat4x4f *arg2, f32 t)
 
 void MatMulVec209B20(void *, void *, void *);
 
-void func_002099A0(Mat4x4f *arg0)
+void MatTranspose2099A0(Mat4x4f *arg0)
 {
     Vec4f sp0;
     Vec4f *s1 = &arg0->row[3];
@@ -669,7 +669,7 @@ void func_002099A0(Mat4x4f *arg0)
     s1->z = -sp0.z;
 }
 
-void func_0020BF50(Vec4f *arg0, Vec4f *arg1, Vec4f *arg2, f32 t)
+void QuatNlerp20BF50(Vec4f *arg0, Vec4f *arg1, Vec4f *arg2, f32 t)
 {
     Vec4f q;
     f32 x = arg2->x;
@@ -869,7 +869,7 @@ void Vec3Sqrt2082F8(f32 *arg0)
     arg0[2] = sqrtf(arg0[2]);
 }
 
-void func_00208D58(f32 *arg0)
+void NormalizePlane208D58(f32 *arg0)
 {
     f32 inv = 1.0f / sqrtf(arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2]);
     arg0[0] *= inv;
@@ -878,7 +878,7 @@ void func_00208D58(f32 *arg0)
     arg0[3] *= inv;
 }
 
-void func_00208F20(f32 *arg0)
+void NormalizePlane208F20(f32 *arg0)
 {
     f32 inv = 1.0f / sqrtf(arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2]);
     arg0[0] *= inv;
@@ -1029,7 +1029,7 @@ int VecNormalize208288(Vec3f *arg0)
     return 1;
 }
 
-void *func_0020A2E8(void *, int); // 0x0020A2E8
+void *Malloc20A2E8(void *, int); // 0x0020A2E8
 extern "C" void *memset(void *, int, unsigned int);
 
 struct UnkArena209F70B
@@ -1040,7 +1040,7 @@ struct UnkArena209F70B
     u32 mEnd0C;
 };
 
-void *func_00209F70(UnkArena209F70B *arg0, int arg1)
+void *ArenaAlloc209F70(UnkArena209F70B *arg0, int arg1)
 {
     u8 *cur = (u8 *)arg0->mCur08;
     u8 *next = (u8 *)((((u64)(cur + arg1) + 0x1F) & 0xFFFFFFE0ULL));
@@ -1049,17 +1049,17 @@ void *func_00209F70(UnkArena209F70B *arg0, int arg1)
         arg0->mCur08 = (u32)next;
         return cur;
     }
-    return func_0020A2E8(arg0, arg1);
+    return Malloc20A2E8(arg0, arg1);
 }
 
-void *func_0020A378(UnkArena209F70B *arg0, int arg1)
+void *ArenaAlloc20A378(UnkArena209F70B *arg0, int arg1)
 {
     u8 *cur = (u8 *)arg0->mCur08;
     u8 *next = (u8 *)((((u64)(cur + arg1) + 0x1F) & 0xFFFFFFE0ULL));
     void *ret;
     if (next >= (u8 *)arg0->mEnd0C)
     {
-        ret = func_0020A2E8(arg0, arg1);
+        ret = Malloc20A2E8(arg0, arg1);
     }
     else
     {
@@ -1092,7 +1092,7 @@ void *func_00209F08(UnkArena209F70B *arg0, int arg1)
         res = cur;
     }
     else
-        res = func_0020A2E8(arg0, arg1);
+        res = Malloc20A2E8(arg0, arg1);
     return res;
 }
 
@@ -1158,7 +1158,7 @@ extern "C" void MatTransposeMulVec209B60(const void *m, const void *v, void *d)
 
 #include "common/vu0.h"
 
-void func_002096A0(f32 *arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3, const void *arg4)
+void MatSetColumns2096A0(f32 *arg0, const f32 *arg1, const f32 *arg2, const f32 *arg3, const void *arg4)
 {
     arg0[0] = arg1[0];
     arg0[4] = arg1[1];
@@ -1190,7 +1190,7 @@ f32 MatDeterminant209058(const f32 *m)
     return m[0] * c.x + m[1] * c.y + m[2] * c.z;
 }
 
-void func_00208B58(const void *arg0, const void *arg1, void *arg2)
+void ProjectOnPlane208B58(const void *arg0, const void *arg1, void *arg2)
 {
     const f32 *plane = (const f32 *)arg0;
     const f32 *p = (const f32 *)arg1;
@@ -1249,7 +1249,7 @@ void MatMulVec209B20(void *, void *, void *);
 
 #ifdef NON_MATCHING
 // 0x00209708: still differs from the game.
-void func_00209708(const VuVec *arg0, const char *arg1, VuVec *arg2)
+void MatMul209708(const VuVec *arg0, const char *arg1, VuVec *arg2)
 {
     VuVec v;
     MatMulVec209B20((void *)arg1, (void *)&arg0[3], &v);
@@ -1354,7 +1354,7 @@ void MatFromAxisAndDirection2094D0(char *arg0, const Quad2094D0 *arg1, int arg2,
     VuCopy(arg0 + order.axis[k] * 0x10, &b);
 }
 
-int func_00209EE0(int arg0, int arg1)
+int AlignUp32209EE0(int arg0, int arg1)
 {
     return ((long)arg1 + 0x1F) & 0xFFFFFFE0UL;
 }

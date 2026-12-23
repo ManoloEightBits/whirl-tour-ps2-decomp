@@ -174,13 +174,13 @@ public:
     void UpdateHeading15ED98();                // 0x0015ED98
     int GetField208(int i);             // 0x0015EE10
     void Method15AD10();                // 0x0015AD10
-    void Method15C890(int a, int b);    // 0x0015C890
+    void PlayRandomSoundArr8815C890(int a, int b);    // 0x0015C890
     void Method15D2F0();                // 0x0015D2F0
-    void Method15EE30();                // 0x0015EE30
+    void PlayRandomSoundArr7415EE30();                // 0x0015EE30
     void Method15EF08();                // 0x0015EF08
     int Method15E9C0();                 // 0x0015E9C0
     int Method15E9F8();                 // 0x0015E9F8
-    void Method15F318();                // 0x0015F318
+    void DrawNodes20815F318();                // 0x0015F318
 
     void *mFieldA0;           // 0xA0
     char field_0xA4[0xC];

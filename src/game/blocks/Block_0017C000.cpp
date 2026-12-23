@@ -68,7 +68,7 @@ void SetField54__9AnimModelf(void *, f32);
 
 
 extern "C" {
-int func_001259C8__Fi(int);
+int GetTrickField281259C8__Fi(int);
 void *GetTrickSeq1258F8__Fi(int);
 int func_001850D0__FPvP11UnkTrickSeq(void *, void *);
 int GetTrickSequenceLastStep125910__Fi(int);
@@ -85,7 +85,7 @@ s8 func_0017F3F0(void *arg0Void, s8 *arg1, int *arg2)
         s8 t = *var_s0;
         if (t >= 0)
         {
-            if (func_001259C8__Fi(t) != 0)
+            if (GetTrickField281259C8__Fi(t) != 0)
             {
                 int v1 = 0;
                 if ((*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68) != 0)
@@ -140,7 +140,7 @@ struct UnkObj198D20;
 void func_0011A6E0(char *, UnkObj198D20 *, int);
 
 extern "C" void func_00141A18__9UnkEffect(int);
-extern "C" void func_00194F90__FP7UnkNode(int);
+extern "C" void ResetNode194F90__FP7UnkNode(int);
 
 extern "C" f32 fmodf(f32, f32);
 void func_00184858(void *, void *, void *);
@@ -179,7 +179,7 @@ void func_0011A590__FPv(void *);                   // 0x0011A590
 int func_001734C0(void *, void *, void *, void *, void *); // 0x001734C0
 struct TrickCombo;
 void EndCombo185B78(TrickCombo *, int);            // 0x00185B78
-void func_00194F90(void *);                        // 0x00194F90
+void ResetNode194F90(void *);                        // 0x00194F90
 void func_00180198(int, void *);                   // 0x00180198
 
 extern "C" f32 fmodf(f32, f32);
@@ -245,7 +245,7 @@ void func_0017FE38(char *arg0, char *arg1)
         int n = ((int *)(arg1 + 0x284))[j];
         for (int k = 0; k < n; k++)
         {
-            func_00194F90__FP7UnkNode(((int *)(arg1 + 0x2E4))[j] + k * 0);
+            ResetNode194F90__FP7UnkNode(((int *)(arg1 + 0x2E4))[j] + k * 0);
         }
     }
 }

@@ -37,7 +37,7 @@ int IVP_Attacher_To_Cores_Buoyancy::Slot6(void *o)
 }
 
 extern "C" void func_0020BB58__FP12UnkObj20BB58T0(const void *, void *);
-extern "C" void func_0020C228__FP11Vec4_20C228T0(void *, const void *);
+extern "C" void QuatConjugate20C228__FP11Vec4_20C228T0(void *, const void *);
 extern "C" void func_0020C3E0(void *, const void *, const void *);
 
 // Spring that pulls a core to a place and a turn, with the push of each axis limited.
@@ -66,7 +66,7 @@ void IVP_Controller_Motion::Slot5(void *arg1Void, void *arg2)
     VuAddScaled((char *)mCore68 + 0xB0, (char *)mCore68 + 0xB0, &push, rate);
     VuVec inv, diff, turn, spin;
     f32 *want = (f32 *)mVec20;
-    func_0020C228__FP11Vec4_20C228T0(&inv, want);
+    QuatConjugate20C228__FP11Vec4_20C228T0(&inv, want);
     func_0020C3E0(&diff, &inv, (char *)mCore68 + 0xF0);
     func_0020BB58__FP12UnkObj20BB58T0(&diff, &turn);
     f32 *now = (f32 *)((char *)mCore68 + 0xF0);
@@ -157,7 +157,7 @@ void IVP_Controller_Motion::Slot1(void *)
 void IVP_Controller_Motion::Dtor222430(int flags)
 {
     VptrAt(this, 0) = data_002ADD70;
-    func_001FA170(this, mCore68);
+    RemoveControllerFromCore1FA170(this, mCore68);
     VptrAt(this, 0) = data_002AB9D8;
     if (flags & 1)
         __builtin_delete(this);
@@ -166,7 +166,7 @@ void IVP_Controller_Motion::Dtor222430(int flags)
 void IVP_Controller_Golem::Dtor222658(int flags)
 {
     VptrAt(this, 0) = data_002ADD70;
-    func_001FA170(this, mCore68);
+    RemoveControllerFromCore1FA170(this, mCore68);
     VptrAt(this, 0) = data_002AB9D8;
     if (flags & 1)
         __builtin_delete(this);
@@ -278,7 +278,7 @@ void IVP_Controller_Golem::Slot5(void *arg1Void, void *)
     }
     VuAddScaled((char *)mCore68 + 0xB0, (char *)mCore68 + 0xB0, &push, rate);
     f32 *want = (f32 *)mVec20;
-    func_0020C228__FP11Vec4_20C228T0(&shift, want);
+    QuatConjugate20C228__FP11Vec4_20C228T0(&shift, want);
     func_0020C3E0(&diff, &shift, (char *)mCore68 + 0xF0);
     func_0020BB58__FP12UnkObj20BB58T0(&diff, &turn);
     f32 bend = *(f32 *)(self + 0xD4);

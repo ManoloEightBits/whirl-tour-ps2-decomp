@@ -342,7 +342,7 @@ void QueueAssetsForState145DC8(UnkObj146148 *arg0)
     }
 }
 
-void func_00146148(UnkObj146148 *arg0)
+void DestroyScreen146148(UnkObj146148 *arg0)
 {
     ActionMemFree191E40(arg0->mField94);
     for (u32 i = 0; i < 7; i++)
@@ -450,7 +450,7 @@ void *func_00145A30()
     return obj;
 }
 
-void *func_00191DD8(f32, f32, f32);
+void *CreateObj3C191DD8(f32, f32, f32);
 void func_00145B80();
 extern char data_0025E690[];
 
@@ -462,10 +462,10 @@ void *CreateState146050()
         func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);
         do { *(void **)((char *)obj + 0x18) = (void *)QueueAssetsForState145DC8; } while (0);
         do { *(void **)((char *)obj + 0x20) = (void *)func_00145B80; } while (0);
-        do { *(void **)((char *)obj + 0x1C) = (void *)func_00146148; } while (0);
+        do { *(void **)((char *)obj + 0x1C) = (void *)DestroyScreen146148; } while (0);
         obj->mStateD8 = 0x100;
         obj->mFieldD4 = CreateDialog130960(0, 0, 1, data_0025E690, 0);
-        obj->mField94 = func_00191DD8(0.0f, 0.0f, 0.0f);
+        obj->mField94 = CreateObj3C191DD8(0.0f, 0.0f, 0.0f);
         *(f32 *)((char *)obj + 0x98) = 0.62831855f;
         u32 i = 0;
         void **q = obj->mArrB8;
@@ -555,7 +555,7 @@ void ArrayClear1BB128(int);               // 0x001BB128
 void *func_00115F58(void *);              // 0x00115F58
 void func_00136C70(void *, f32);          // 0x00136C70
 
-void func_00147398(char *arg0)
+void DestroyAllActs147398(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
     {

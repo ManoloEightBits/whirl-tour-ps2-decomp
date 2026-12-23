@@ -319,7 +319,7 @@ extern "C" void func_001D0AF8(PairFlags1D0A48 **);
 extern "C" void func_001D0B50(PairFlags1D0A48 **);
 extern "C" int func_001D0BA0();
 
-void func_001D0808()
+void FillFuncTable4x41D0808()
 {
     for (int i = 0; i < 4; i++)
     {
@@ -611,7 +611,7 @@ void func_001D15E0(char *arg0Void)
     v2->mCount02 = 0;
 }
 
-int func_001D3EC0(f32 *arg0, f32 *arg1, f32 fparg0)
+int SphereNearPoint1D3EC0(f32 *arg0, f32 *arg1, f32 fparg0)
 {
     Vec3f sp0;
     sp0.x = arg1[0] - arg0[0];
@@ -755,7 +755,7 @@ int func_001D3F30(char *arg0, const f32 *arg1, f32 arg2)
 
 extern "C" int VecNormalize208288__FP5Vec3f(void *);
 extern "C" void func_00208500(f32 *, const f32 *);
-extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" int *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(int *, int *);
 
 // Tests a ray against the sphere around an object and reports the point and normal of the hit.
@@ -764,7 +764,7 @@ extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(int *, int *);
 void func_001D2F48(char *arg0, char *arg1)
 {
     if (*(int **)(arg1 + 0x40) == 0)
-        *(int **)(arg1 + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(arg1 + 0x14) + 0x94), arg1);
+        *(int **)(arg1 + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(arg1 + 0x14) + 0x94), arg1);
     if (*(u8 *)(arg1 + 0x78) < 8)
     {
         if (*(int *)(*(char **)(arg1 + 0x14) + 0x11C) > **(int **)(arg1 + 0x40))

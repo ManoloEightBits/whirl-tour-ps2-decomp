@@ -292,9 +292,9 @@ void glGetIntegerv(unsigned int pname, int *params)
     }
 }
 
-void func_001A0618(int, int); // 0x001A0618
-void func_0019EEB8(int);      // 0x0019EEB8
-void func_0019F088(int);      // 0x0019F088
+void FreeVramBlock1A0618(int, int); // 0x001A0618
+void ClearDepth19EEB8(int);      // 0x0019EEB8
+void ClearViewport19F088(int);      // 0x0019F088
 
 extern u64 data_002B3578;
 
@@ -305,12 +305,12 @@ void glClear(unsigned int mask)
         if (mask == GL_COLOR_BUFFER_BIT)
         {
             int idx = data_002B2530.mBack10A0;
-            func_0019F088(data_002B2530.mFrame1038[idx].mBase);
+            ClearViewport19F088(data_002B2530.mFrame1038[idx].mBase);
         }
     }
     else
     {
-        func_0019EEB8((int)(data_002B3578 & 0x1FF));
+        ClearDepth19EEB8((int)(data_002B3578 & 0x1FF));
     }
 }
 
@@ -344,13 +344,13 @@ void glTexImage2D(int target, int level, int internalformat, int width, int heig
         data_00267140.mCurrentTexture->mFormat14 = 0;
     else
         data_00267140.mCurrentTexture->mFormat14 = 1;
-    func_001A0618(data_00267140.mCurrentTexture->mField44, data_00267140.mBoundTexture);
+    FreeVramBlock1A0618(data_00267140.mCurrentTexture->mField44, data_00267140.mBoundTexture);
 }
 
 void glTexSubImage2D(unsigned int target, int level, int xoffset, int yoffset, int width,
                      int height, int format, int type, const void *pixels)
 {
-    func_001A0618(data_00267140.mCurrentTexture->mField44, data_00267140.mBoundTexture);
+    FreeVramBlock1A0618(data_00267140.mCurrentTexture->mField44, data_00267140.mBoundTexture);
     data_00267140.mCurrentTexture->mData18 = pixels;
     glBindTexture(target, data_00267140.mBoundTexture);
 }
@@ -529,7 +529,7 @@ struct Mat3x4_1A5478
     f32 m[3][4];
 };
 
-void func_001A5478(Mat3x4_1A5478 *arg0, f32 rx, f32 ry, f32 rz)
+void MakeRotation3x41A5478(Mat3x4_1A5478 *arg0, f32 rx, f32 ry, f32 rz)
 {
     f32 sx = Sin1B1910(rx);
     f32 cx = Cos1B19E8(rx);
@@ -582,7 +582,7 @@ void MatrixFromRows1A5258(Mat4_1A5258 *arg0, Vec3_1A5258 *arg1, Vec3_1A5258 *arg
 
 extern "C" void func_001A0298();
 
-void func_001A4CC8(u32 arg0, int arg1)
+void SetFogInt1A4CC8(u32 arg0, int arg1)
 {
     switch (arg0)
     {
@@ -600,7 +600,7 @@ void func_001A4CC8(u32 arg0, int arg1)
     }
 }
 
-void func_001A4C28(u32 arg0, f32 fparg0)
+void SetFogFloat1A4C28(u32 arg0, f32 fparg0)
 {
     switch (arg0)
     {
@@ -640,7 +640,7 @@ void func_001A51C0(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3)
     arg0[15] = 1.0f;
 }
 
-extern "C" void func_001A0210__FiUl(int, u64);
+extern "C" void SendGsReg1A0210__FiUl(int, u64);
 
 void func_001A57D8()
 {
@@ -649,7 +649,7 @@ void func_001A57D8()
 }
 
 // 0x001A4B68: the glFogfv of the layer: takes only GL_FOG_COLOR, keeps the color and sends it (register FOGCOL)
-void func_001A4B68(int pname, const f32 *params)
+void SetFogColor1A4B68(int pname, const f32 *params)
 {
     if (pname == GL_FOG_COLOR)
     {
@@ -657,6 +657,6 @@ void func_001A4B68(int pname, const f32 *params)
         data_00267140.mFogG = (u8)(int)(*params++ * 255.99f);
         data_00267140.mFogB = (u8)(int)(*params++ * 255.99f);
         data_00267140.mFogA = (u8)(int)(*params * 255.99f);
-        func_001A0210__FiUl(0x3D, (u64)data_00267140.mFogR | ((u64)data_00267140.mFogG << 8) | ((u64)data_00267140.mFogB << 16));
+        SendGsReg1A0210__FiUl(0x3D, (u64)data_00267140.mFogR | ((u64)data_00267140.mFogG << 8) | ((u64)data_00267140.mFogB << 16));
     }
 }

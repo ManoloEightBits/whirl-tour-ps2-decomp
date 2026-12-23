@@ -11,7 +11,7 @@ struct UnkObj1B8D20
     f32 mField20;         // 0x20
     f32 mField24;         // 0x24
 
-    f32 Method1B8D20();   // 0x001B8D20
+    f32 TakeTimeDelta1B8D20();   // 0x001B8D20
 };
 
 // UnkObj1B91D8 (0x001B91D8): no RTTI; its layout is the fields these methods use.
@@ -58,7 +58,7 @@ struct UnkObj1B8108
 };
 
 void func_001BDCA0(void *); // 0x001BDCA0
-struct UnkObj1B7010 { void Method1B7010(); };
+struct UnkObj1B7010 { void Destroy1B7010(); };
 
 struct UnkObj1B6F00 { void ClearBuffer1B6F00(); };
 
@@ -198,7 +198,7 @@ struct UnkObj1B8BF0
     int mField24;         // 0x24
 };
 
-int func_001BFEE0(int);             // 0x001BFEE0
+int FileCreate1BFEE0(int);             // 0x001BFEE0
 int ReadFileFlushed1C00F8(int, void *, int);// 0x001C00F8
 void FileClose1BFFA0(int);            // 0x001BFFA0
 
@@ -392,9 +392,9 @@ void func_001B81C8(int arg0)
 void UnkObj1B8B30::Destroy1B8B30()
 {
     func_001BDCA0(mField34);
-    mField0C->Method1B7010();
-    mField38->Method1B7010();
-    mField3C->Method1B7010();
+    mField0C->Destroy1B7010();
+    mField38->Destroy1B7010();
+    mField3C->Destroy1B7010();
     MemFree1BD978(mField40);
     MemFree1BD978(mField44);
     if (mField48 != 0)
@@ -431,17 +431,17 @@ void func_001B8BF0(UnkObj1B8BF0 *arg0, UnkObj1B6F00 *arg1, int arg2, int arg3, i
     arg1->ClearBuffer1B6F00();
 }
 
-f32 func_001B8CC0(UnkObj1B8CC0 *arg0)
+f32 GetClipTime201B8CC0(UnkObj1B8CC0 *arg0)
 {
     return arg0->mField20 + arg0->mClip04->GetStartTime40();
 }
 
-f32 func_001B8CF0(UnkObj1B8CC0 *arg0)
+f32 GetClipTime241B8CF0(UnkObj1B8CC0 *arg0)
 {
     return arg0->mField24 + arg0->mClip04->GetStartTime40();
 }
 
-f32 UnkObj1B8D20::Method1B8D20()
+f32 UnkObj1B8D20::TakeTimeDelta1B8D20()
 {
     f32 temp_f0;
     f32 temp_f1;
@@ -537,7 +537,7 @@ u16 UnkObj1B91D8::GetField2()
     return mField2;
 }
 
-int func_001B91E0(u16 *arg0)
+int GetSize1B91E0(u16 *arg0)
 {
     return ((*arg0 - 1) * 0x50) + 0x60;
 }
@@ -547,7 +547,7 @@ void ActionMemFree1B9240(void *arg0)
     MemFree1BD978(arg0);
 }
 
-int func_001B9260(int arg0, int arg1)
+int GetElemAddr1B9260(int arg0, int arg1)
 {
     int a = arg1 * 0x50 + 0x10;
     return arg0 + a;
@@ -561,7 +561,7 @@ void StrCat3_1B92F8(char *dst, const char *a, const char *b, const char *c)
     StrCat151D70(dst, c);
 }
 
-void func_001B9350(Obj1B9350 *arg0)
+void ClearBundle1B9350(Obj1B9350 *arg0)
 {
     int i;
     arg0->mField04 = 0;
@@ -578,7 +578,7 @@ void func_001B95D8(UnkObj1B95D8 *arg0, int *arg1)
     arg0->mArr0C[*arg1] = arg1;
 }
 
-int *func_001B9978(int arg0, int arg1)
+int *HashTableFind1B9978(int arg0, int arg1)
 {
     Table1B9978 *t = (Table1B9978 *)arg0;
     unsigned int key = (unsigned int)arg1;
@@ -755,7 +755,7 @@ int func_001BB4A0(UnkObj1BB4A0 *arg0, int arg1)
 {
     if (arg0->mCount08 != 0)
     {
-        int fd = func_001BFEE0(arg1);
+        int fd = FileCreate1BFEE0(arg1);
         if (fd != 0)
         {
             int hdr = 0x64617073;
@@ -1260,19 +1260,19 @@ void func_001BC1C0(Pad1BBF28 *arg0)
 }
 #endif
 
-int func_001BEB60(int);
+int CreateAssetTable1BEB60(int);
 void *func_001BE268(int, int *);
 void func_001BF288(u32 *);
 void func_001BDEB0(int, int, void *, int);
 void MemFree1BD978(void *);
 int func_001BE460(int, int);
-int func_001BF0C0(int, int);
+int SaveAssetTable1BF0C0(int, int);
 
 void func_001B9468(int arg0, int arg1, const char *arg2, const char *arg3)
 {
     char sp0[0x400];
     int sp400;
-    int temp_v0 = func_001BEB60(8);
+    int temp_v0 = CreateAssetTable1BEB60(8);
     if (temp_v0 != 0)
     {
         int **var_s1 = (int **)(arg0 + 0xC);
@@ -1304,7 +1304,7 @@ void func_001B9468(int arg0, int arg1, const char *arg2, const char *arg3)
         }
         else
         {
-            func_001BF0C0(temp_v0, (int)sp0);
+            SaveAssetTable1BF0C0(temp_v0, (int)sp0);
         }
         ((AssetTable1BEC48 *)temp_v0)->Destroy1BEC48();
     }
@@ -1375,7 +1375,7 @@ void func_001BAE08(u8 *arg0, s8 *arg1)
     arg1[1] = 0;
 }
 
-int func_001BBEB0(s8 *arg0, u8 *arg1)
+int SplitDevicePrefix1BBEB0(s8 *arg0, u8 *arg1)
 {
     int a3 = 0;
     s8 *v1 = arg0;
@@ -1413,7 +1413,7 @@ void func_001B9278(void *arg0Void, UnkEntry1B9278 *arg1)
 }
 #endif
 
-void *func_001B91F8(int arg0)
+void *AllocWithCount1B91F8(int arg0)
 {
     void *v0 = func_001BD558((arg0 - 1) * 0x50 + 0x60, 4);
     if (v0 != 0)
@@ -1473,13 +1473,13 @@ int func_001B8D38(UnkObj1B8D38 *arg0, f32 dt)
 
 typedef int s128 __attribute__((mode(TI)));
 
-void func_001B92C8(s128 *arg0, s128 *arg1)
+void CopyElem1B92C8(s128 *arg0, s128 *arg1)
 {
     struct S80 { s128 d[5]; };
     *(S80 *)arg0 = *(S80 *)arg1;
 }
 
-void func_001BB410(UnkObj1BB3E0 *arg0, int (*arg1)(void *, void *), void *arg2)
+void ArrayFindWith1BB410(UnkObj1BB3E0 *arg0, int (*arg1)(void *, void *), void *arg2)
 {
     for (int i = 0; i < arg0->mField8; i++)
     {
@@ -1634,7 +1634,7 @@ FontPage1BA7A8 *FontPageCreate1BA7A8(int arg0, int arg1, int arg2, int arg3, int
 }
 
 // Copies everything but the buffer pointer, then the contents of the buffer.
-void func_001B8C48(UnkObj1B8BF0 *dst, UnkObj1B8BF0 *src)
+void CopyAnimState1B8C48(UnkObj1B8BF0 *dst, UnkObj1B8BF0 *src)
 {
     UnkObj1B6F00 *buf = dst->mSub00;
     *dst = *src;

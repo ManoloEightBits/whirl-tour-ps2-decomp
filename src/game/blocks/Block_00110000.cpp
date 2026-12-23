@@ -211,7 +211,7 @@ void UpdateMenuMusic111ED8(UnkObj111ED8 *arg0, int arg1)
 void StopSoundStream143270(void *); // 0x00143270
 void StopStream143170(void *, int); // 0x00143170
 
-void func_00111F60(UnkObj111ED8 *arg0)
+void StopStreamField6C111F60(UnkObj111ED8 *arg0)
 {
     if (arg0->mField6C != 0)
     {
@@ -376,7 +376,7 @@ void ParseScreenItem113338(UnkObj113338 *arg0, UnkParser *parser, const char *na
     }
 }
 
-void func_001139C0(FEScreenTable *table)
+void ClearScreenTable1139C0(FEScreenTable *table)
 {
     table->mCount124 = 0;
     table->mField08 = 0;

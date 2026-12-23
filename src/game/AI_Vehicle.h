@@ -6,7 +6,7 @@
 
 struct UnkNode;
 
-// Passed to AI_Vehicle::func_0010E558, which replaces its +0x58 with func_0012CCB0 of it.
+// Passed to AI_Vehicle::ResolveField5810E558, which replaces its +0x58 with func_0012CCB0 of it.
 struct UnkObj58
 {
     char field_0x00[0x58];
@@ -70,11 +70,11 @@ public:
     f32 GetWheelRadius6C();           // 0x0010E370
     void func_0010D1A0();             // 0x0010D1A0
     void Action10E468();              // 0x0010E448
-    void func_0010E468();             // 0x0010E468: passes mNode138 to func_00193100
+    void DrawNode13810E468();             // 0x0010E468: passes mNode138 to DrawParticleNode193100
     void Action10D1A0();              // 0x0010E490
-    f32 func_0010E4B0(f32 v);         // 0x0010E4B0: mFieldF8 += v, capped at mParams11C->mSpeed1C
-    f32 func_0010E508(f32 v);         // 0x0010E508: mFieldF8 -= v, floored at 0
-    void func_0010E558(UnkObj58 *obj); // 0x0010E558
+    f32 IncreaseSpeed10E4B0(f32 v);         // 0x0010E4B0: mFieldF8 += v, capped at mParams11C->mSpeed1C
+    f32 DecreaseSpeed10E508(f32 v);         // 0x0010E508: mFieldF8 -= v, floored at 0
+    void ResolveField5810E558(UnkObj58 *obj); // 0x0010E558
     void *func_0012CCB0(void *p);     // 0x0012CCB0 (called with this unchanged; may belong to a base)
 
     Mat4x4f mMatrixA0;             // 0xA0

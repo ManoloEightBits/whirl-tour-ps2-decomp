@@ -92,7 +92,7 @@ struct UnkObj1F99A8
     UnkPtrVec1F99A8 mVec1C; // 0x1C
 };
 
-void func_00205D80(void *, f32); // 0x00205D80
+void Mat3Invert205D80(void *, f32); // 0x00205D80
 
 struct UnkObj1FB3A0
 {
@@ -301,12 +301,12 @@ void func_001FA0D0(int unused, UnkObj1FA0D0 *arg1)
     }
 }
 
-void func_001FA148(IVP_Controller *controller, void *core)
+void AddControllerToCore1FA148(IVP_Controller *controller, void *core)
 {
     PushBack1FA248(core, controller);
 }
 
-void func_001FA170(IVP_Controller *controller, void *core)
+void RemoveControllerFromCore1FA170(IVP_Controller *controller, void *core)
 {
     func_001FA198(core, controller);
 }
@@ -400,7 +400,7 @@ void func_001FB3A0(UnkObj1FB3A0 *arg0)
     arg0->mFieldF0 = arg0->mFieldE4;
     arg0->mField100 = arg0->mFieldE8;
     arg0->mField104 = arg0->mFieldF8;
-    func_00205D80(&arg0->mFieldE0, 1e-10f);
+    Mat3Invert205D80(&arg0->mFieldE0, 1e-10f);
 }
 
 int func_001FBB68(int arg0)
@@ -833,7 +833,7 @@ void func_001FB3E8(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
 }
 
 void func_001D8E40(int, f32);
-void func_001D9708(int);
+void AddVecs80And901D9708(int);
 
 void IVP_Standard_Gravity_Controller_Slot5_001FA5A0(char *arg0, f32 *arg1, char *arg2)
 {
@@ -841,7 +841,7 @@ void IVP_Standard_Gravity_Controller_Slot5_001FA5A0(char *arg0, f32 *arg1, char 
     {
         int obj = *(int *)(i * 4 + *(int *)(arg2 + 4));
         func_001D8E40(obj, *arg1);
-        func_001D9708(obj);
+        AddVecs80And901D9708(obj);
         VuAddScaled((char *)obj + 0xB0, (char *)obj + 0xB0, arg0 + 0x10, *arg1);
     }
 }
@@ -1078,7 +1078,7 @@ extern "C" f32 RandomFloat20B3D8__Fv();
 extern "C" void func_001F3AA8__FPc(void *);
 extern "C" void func_001F8E98(char *);
 extern "C" void func_001F9100(char *, char *);
-extern "C" void func_0020A250__FP12UnkObj209EB8(void *);
+extern "C" void Free20A250__FP12UnkObj209EB8(void *);
 
 struct Time1F9260 { f32 base, frac; };
 
@@ -1122,7 +1122,7 @@ static inline int Step1F9260(char *core, const Time1F9260 *now)
     f32 dt = now->base - *(f32 *)(core + 0x74) + now->frac - *(f32 *)(core + 0x78);
     QuatToMatrix20B428__FPCfPf(core + 0xF0, core + 0x100);
     VuAddScaled(core + 0x130, core + 0xC0, core + 0xD0, dt);
-    func_001D9708((int)core);
+    AddVecs80And901D9708((int)core);
     f32 *v = (f32 *)(core + 0xB0);
     union { f32 f; int i; } left;
     left.f = 1.0f - (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
@@ -1195,6 +1195,6 @@ extern "C" void func_001F9260(void *arg0, void *arg1, int arg2)
         func_001F8E98((char *)unit);
     char *memory = *(char **)(*(char **)(event + 8) + 0xA4);
     (*(u16 *)(memory + 0x10))--;
-    func_0020A250__FP12UnkObj209EB8(memory);
+    Free20A250__FP12UnkObj209EB8(memory);
 }
 #endif

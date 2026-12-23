@@ -350,7 +350,7 @@ void func_001FC458(void *arg0, int *arg1, void *arg2)
         ((*(f32 *)arg2 - *(f32 *)((char *)arg0 + 0x14)) + *(f32 *)((char *)arg2 + 4)) - *(f32 *)((char *)arg0 + 0x18));
 }
 
-void func_001FC4A0(UnkObj1FC4A0 *arg0, int *arg1)
+void RemoveEvent1FC4A0(UnkObj1FC4A0 *arg0, int *arg1)
 {
     func_0020B298(arg0->mPtr08, *arg1);
 }
@@ -366,7 +366,7 @@ void func_001FC4C0(void *arg0, int *arg1, void *arg2)
 void ActionFree20A0E8(void *);    // 0x0020A0E8
 void *func_0020CD70(int);      // 0x0020CD70
 
-int *func_001FC530(UnkObj1FC588 *arg0)
+int *TakeFirstEvent1FC530(UnkObj1FC588 *arg0)
 {
     UnkSub1FC588 *sub = arg0->mSub08;
     if (sub->mCount10 != 0)
@@ -378,7 +378,7 @@ int *func_001FC530(UnkObj1FC588 *arg0)
     return 0;
 }
 
-int *func_001FC588(UnkObj1FC588 *arg0, const f32 *arg1)
+int *TakeEventBefore1FC588(UnkObj1FC588 *arg0, const f32 *arg1)
 {
     UnkSub1FC588 *sub = arg0->mSub08;
     if (sub->mField08 < ((arg1[0] - arg0->mField14) + arg1[1]) - arg0->mField18)
@@ -405,12 +405,12 @@ UnkObj1FCE20 *func_001FCE20(UnkObj1FCE20 *arg0, int arg1)
     return arg0;
 }
 
-void func_001FD168(UnkObj1FD168 *arg0, f32 arg1)
+void SetField081FD168(UnkObj1FD168 *arg0, f32 arg1)
 {
     arg0->mField08 = arg1;
 }
 
-void func_001FD1E0(UnkObj1FD1E0 *arg0, int arg1)
+void ShiftInInt1FD1E0(UnkObj1FD1E0 *arg0, int arg1)
 {
     if (arg0->mField0C != 0)
     {
@@ -423,7 +423,7 @@ void func_001FD1E0(UnkObj1FD1E0 *arg0, int arg1)
     }
 }
 
-void func_001FD248(UnkObj1FD248 *arg0, f32 arg1)
+void ShiftInFloat1FD248(UnkObj1FD248 *arg0, f32 arg1)
 {
     if (arg0->mField0C != 0)
     {
@@ -568,12 +568,12 @@ void Destroy1FD7A8(UnkObj1FD7A8 *arg0, int flags)
     }
 }
 
-void func_001FDA48(UnkObj1FDA48 *arg0)
+void DecrementRef1FDA48(UnkObj1FDA48 *arg0)
 {
     arg0->mField04 = arg0->mField04 - 1;
 }
 
-int func_001FDA58(UnkObj1FDA48 *arg0, int arg1)
+int GetEntry701FDA58(UnkObj1FDA48 *arg0, int arg1)
 {
     return arg0->mField08 + arg1 * 0x70;
 }
@@ -583,7 +583,7 @@ void func_00253CC0(u32, int, int); // 0x00253CC0
 UnkCache1FDA70 *func_001FDA70(UnkObj1FDA70 *arg0)
 {
     if (arg0->mCache40 == 0)
-        arg0->mCache40 = func_001FDD40(arg0->mSub14->mField94, arg0);
+        arg0->mCache40 = GetCacheEntry1FDD40(arg0->mSub14->mField94, arg0);
     arg0->mCache40->mRef04++;
     if (arg0->mFlags78 < 8)
     {
@@ -598,7 +598,7 @@ UnkCache1FDA70 *func_001FDA70(UnkObj1FDA70 *arg0)
 UnkCache1FDA70 *func_001FDAF8(UnkObj1FDA70 *arg0)
 {
     if (arg0->mCache40 == 0)
-        arg0->mCache40 = func_001FDD40(arg0->mSub14->mField94, arg0);
+        arg0->mCache40 = GetCacheEntry1FDD40(arg0->mSub14->mField94, arg0);
     if (arg0->mFlags78 < 8)
     {
         int limit = arg0->mSub14->mField11C;
@@ -624,7 +624,7 @@ int func_001FDB80(UnkObj1FDA48 *arg0)
     return arg0->mField0C[0x27];
 }
 
-void func_001FDC48(UnkObj1FDC48 *arg0)
+void DecrementRef1FDC48(UnkObj1FDC48 *arg0)
 {
     UnkObj1FDC48Inner *p = arg0->mField08;
     p->mField04 = p->mField04 - 1;
@@ -635,7 +635,7 @@ int func_001FDD18(int arg0)
     return arg0;
 }
 
-void func_001FDD20(UnkObj1FDD20_B *arg0)
+void DetachCacheEntry1FDD20(UnkObj1FDD20_B *arg0)
 {
     UnkSub1FDD20 *sub = arg0->mPtr40;
     if (sub != 0)
@@ -771,17 +771,17 @@ void **func_001FF170(void **arg0)
     return arg0;
 }
 
-f32 func_00201CC8(UnkObj1FCDC8 *arg0)
+f32 GetValue1C201CC8(UnkObj1FCDC8 *arg0)
 {
     return arg0->mField1C;
 }
 
-f32 func_00201CD0(UnkObj1FCDC8 *arg0)
+f32 GetValue1C201CD0(UnkObj1FCDC8 *arg0)
 {
     return arg0->mField1C;
 }
 
-int func_00201D50(UnkObj1FCDC8 *arg0)
+int GetIntValue1C201D50(UnkObj1FCDC8 *arg0)
 {
     return *(int *)&arg0->mField1C;
 }
@@ -908,7 +908,7 @@ void func_001FDB90(UnkObj1FDB90_Arg0 *arg0, UnkObj1FDA70 *arg1, int *arg2)
     arg0->mStart04 = arg2;
     if (arg1->mCache40 == 0)
     {
-        arg1->mCache40 = func_001FDD40(arg1->mSub14->mField94, arg1);
+        arg1->mCache40 = GetCacheEntry1FDD40(arg1->mSub14->mField94, arg1);
     }
     arg1->mCache40->mRef04++;
     if (*(u8 *)((char *)arg1 + 0x78) < 8)
@@ -952,7 +952,7 @@ struct UnkVec1FF2D0
     void * at(int i) { return mData04[i]; }
 };
 
-void func_001FF2D0(char *arg0)
+void IVP_U_Active_Value_Manager_Slot9_001FF2D0(char *arg0)
 {
     for (int i = 0; i < ((UnkVec1FF2D0 *)(arg0 + 0xC))->len(); i++)
         ((UnkElem1FF2D0 *)((UnkVec1FF2D0 *)(arg0 + 0xC))->at(i))->Slot0();
@@ -975,7 +975,7 @@ UnkObj1FDC60 *func_001FDC60(UnkObj1FDC60 *arg0, UnkObj1FDA70 *arg1, int *arg2)
     arg0->mPtr04 = arg2;
     if (arg1->mCache40 == 0)
     {
-        arg1->mCache40 = func_001FDD40(arg1->mSub14->mField94, arg1);
+        arg1->mCache40 = GetCacheEntry1FDD40(arg1->mSub14->mField94, arg1);
     }
     (*(int *)((char *)arg1->mCache40 + 4))++;
     if (arg1->mFlags78 < 8)
@@ -999,7 +999,7 @@ void func_001FC3D0(void *arg0Void, int arg1)
     char *arg0 = (char *)arg0Void;
     while (*(u16 *)(*(char **)(arg0 + 8) + 0x10) != 0)
     {
-        __builtin_delete(func_001FC530((UnkObj1FC588 *)arg0));
+        __builtin_delete(TakeFirstEvent1FC530((UnkObj1FC588 *)arg0));
     }
     __builtin_delete(*(void **)(arg0 + 4));
     void *a0 = *(void **)(arg0 + 8);
@@ -1170,7 +1170,7 @@ struct UnkPool1FDD40
     UnkCacheEntry1FDD40 *mEntries08;
 };
 
-UnkCache1FDA70 *func_001FDD40(int arg0Int, UnkObj1FDA70 *arg1)
+UnkCache1FDA70 *GetCacheEntry1FDD40(int arg0Int, UnkObj1FDA70 *arg1)
 {
     UnkPool1FDD40 *arg0 = (UnkPool1FDD40 *)arg0Int;
     UnkCacheEntry1FDD40 *s0;
@@ -1316,13 +1316,13 @@ void CacheDotRows1FE030(const char *m, const void *v, void *d)
 }
 
 struct UnkCache1FDA70;
-void func_001FDFC8(UnkCache1FDA70 *arg0, void *arg1, void *arg2)
+void CacheRotateVec1FDFC8(UnkCache1FDA70 *arg0, void *arg1, void *arg2)
 {
     VuRowsMulVec((char *)arg0 + 0x20, arg1, arg2);
 }
 
 extern "C" int VecNormalize208288__FP5Vec3f(void *);
-extern "C" void func_001F4768__FiPf(void *, void *);
+extern "C" void AddToCoreVec901F4768__FiPf(void *, void *);
 extern "C" void func_001F47D0__FiP5Vec3fT1(void *, void *, void *);
 
 struct VtEntry1FC880 { short delta; short pad; f32 (*fn)(void *, void *, void *); };
@@ -1351,7 +1351,7 @@ void func_001FC880(char *arg0, char *arg1, char *arg2)
         turn.x = spin;
         turn.y = 0.0f;
         turn.z = 0.0f;
-        func_001F4768__FiPf(arg1, &turn);
+        AddToCoreVec901F4768__FiPf(arg1, &turn);
     }
     if (*(u8 *)(b + 0x70) < 8)
     {
@@ -1360,7 +1360,7 @@ void func_001FC880(char *arg0, char *arg1, char *arg2)
         turn.x = spin;
         turn.y = 0.0f;
         turn.z = 0.0f;
-        func_001F4768__FiPf(arg2, &turn);
+        AddToCoreVec901F4768__FiPf(arg2, &turn);
     }
 }
 
@@ -1410,13 +1410,13 @@ void UpdatePositionCache1FD848(char *arg0)
     }
 }
 
-extern "C" char *func_001FDD40__FiP12UnkObj1FDA70(int, char *);
+extern "C" char *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, char *);
 extern "C" char *func_001CADE8(void *);
 extern "C" void MatRowsMulPoint209AA8__FPviT0(const void *, const void *, void *);
-extern "C" void func_00208C38__FP11Vec4_208C38PC8PhysVec3N21(void *, const void *, const void *, const void *);
-extern "C" void func_00208D58__FPf(void *);
+extern "C" void PlaneFromPoints208C38__FP11Vec4_208C38PC8PhysVec3N21(void *, const void *, const void *, const void *);
+extern "C" void NormalizePlane208D58__FPf(void *);
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
-extern "C" void func_001F4700__FP15UnkIVPObj1F48A0P5Vec3f(void *, void *);
+extern "C" void AddToCoreVec901F4700__FP15UnkIVPObj1F48A0P5Vec3f(void *, void *);
 
 struct Side1FC9F8 { char pad00[0x1A]; s16 mCount1A; };
 
@@ -1447,7 +1447,7 @@ struct Ledge1FC9F8
 static inline char *Cache1FC9F8(char *hull)
 {
     if (*(char **)(hull + 0x40) == 0)
-        *(char **)(hull + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(hull + 0x14) + 0x94), hull);
+        *(char **)(hull + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(hull + 0x14) + 0x94), hull);
     if (*(u8 *)(hull + 0x78) < 8)
     {
         int now = *(int *)(*(char **)(hull + 0x14) + 0x11C);
@@ -1501,8 +1501,8 @@ void IVP_Anomaly_Manager_Slot3_001FC9F8(char *arg0, char *arg1, char *arg2, char
         VuCopy(&p[0], ledge->point(&tri->mEdges04[0]));
         VuCopy(&p[1], ledge->point(&tri->mEdges04[1]));
         VuCopy(&p[2], ledge->point(&tri->mEdges04[2]));
-        func_00208C38__FP11Vec4_208C38PC8PhysVec3N21(&plane, &p[0], &p[2], &p[1]);
-        func_00208D58__FPf(&plane);
+        PlaneFromPoints208C38__FP11Vec4_208C38PC8PhysVec3N21(&plane, &p[0], &p[2], &p[1]);
+        NormalizePlane208D58__FPf(&plane);
         f32 dist = plane.x * local.x + plane.y * local.y + plane.z * local.z + plane.w;
         if (dist > best)
         {
@@ -1520,7 +1520,7 @@ void IVP_Anomaly_Manager_Slot3_001FC9F8(char *arg0, char *arg1, char *arg2, char
         push.x *= f;
         push.y *= f;
         push.z *= f;
-        func_001F4700__FP15UnkIVPObj1F48A0P5Vec3f(other, &push);
+        AddToCoreVec901F4700__FP15UnkIVPObj1F48A0P5Vec3f(other, &push);
     }
 }
 

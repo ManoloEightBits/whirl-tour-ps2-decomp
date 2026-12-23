@@ -203,17 +203,17 @@ struct UnkObj1C3BA8
     int mField10;        // 0x10
     u16 mField14;        // 0x14
 
-    void Method1C3BA8(); // 0x001C3BA8
-    void Method1C3BC8(); // 0x001C3BC8
+    void SwapField141C3BA8(); // 0x001C3BA8
+    void SwapField101C3BC8(); // 0x001C3BC8
     int Method1C3BE8();  // 0x001C3BE8
 };
 
-void UnkObj1C3BA8::Method1C3BA8()
+void UnkObj1C3BA8::SwapField141C3BA8()
 {
     ByteSwap16_1C13D0(mField14);
 }
 
-void UnkObj1C3BA8::Method1C3BC8()
+void UnkObj1C3BA8::SwapField101C3BC8()
 {
     ByteSwap32_1C13A8(mField10);
 }
@@ -601,7 +601,7 @@ int func_001C3A98(char *arg0, char *arg1, char *arg2)
     return found;
 }
 
-int func_001C0300(int arg0)
+int FileGetSize1C0300(int arg0)
 {
     FlushCache(0);
     int fd = arg0 - 1;
@@ -977,7 +977,7 @@ void func_001C1100(char *arg0, int arg1, int arg2, const char *arg3)
     func_001BB250__FiPi(*(int *)(arg0 + 0x70), &sp);
 }
 
-void func_001C11A8(char *arg0, const char *arg1)
+void SetName1C11A8(char *arg0, const char *arg1)
 {
     *arg0 = data_002A8C40;
     if (arg1 != 0)

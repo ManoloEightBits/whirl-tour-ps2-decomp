@@ -45,7 +45,7 @@ AI_Vehicle::~AI_Vehicle()
     EnvObjCleanup14FB70((EnvObj *)this);
 }
 
-void func_00193100(UnkNode *node); // 0x00193100
+void DrawParticleNode193100(UnkNode *node); // 0x00193100
 
 f32 AI_Vehicle::GetFieldEC()
 {
@@ -169,13 +169,13 @@ f32 AI_Vehicle::GetWheelRadius6C()
 
 void AI_Vehicle::Action10E468()
 {
-    func_0010E468();
+    DrawNode13810E468();
 }
 
-void AI_Vehicle::func_0010E468()
+void AI_Vehicle::DrawNode13810E468()
 {
     if (mNode138 != NULL)
-        func_00193100(mNode138);
+        DrawParticleNode193100(mNode138);
 }
 
 void AI_Vehicle::Action10D1A0()
@@ -183,7 +183,7 @@ void AI_Vehicle::Action10D1A0()
     func_0010D1A0();
 }
 
-f32 AI_Vehicle::func_0010E4B0(f32 v)
+f32 AI_Vehicle::IncreaseSpeed10E4B0(f32 v)
 {
     mFlags20 &= ~0x10000;
     f32 next = mFieldF8 + v;
@@ -197,7 +197,7 @@ f32 AI_Vehicle::func_0010E4B0(f32 v)
     return mFieldF8;
 }
 
-f32 AI_Vehicle::func_0010E508(f32 v)
+f32 AI_Vehicle::DecreaseSpeed10E508(f32 v)
 {
     f32 next = mFieldF8 - v;
     if (0.0f < next)
@@ -233,7 +233,7 @@ void AI_Vehicle::VirtSlot4()
     }
 }
 
-void AI_Vehicle::func_0010E558(UnkObj58 *obj)
+void AI_Vehicle::ResolveField5810E558(UnkObj58 *obj)
 {
     obj->mField58 = func_0012CCB0(obj->mField58);
 }

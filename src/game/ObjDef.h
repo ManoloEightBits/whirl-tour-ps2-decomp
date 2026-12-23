@@ -50,7 +50,7 @@ struct UnkConstraintDef
 // An "enemy" block: the event that objects of a class give when they touch this one.
 struct UnkEnemyDef
 {
-    int mClass00;      // 0x00: from "class" (func_0016EFC8)
+    int mClass00;      // 0x00: from "class" (GetGroupMaskByName16EFC8)
     int mEvent04;      // 0x04: from "event" (func_00128780)
     int mEventOut08;   // 0x08: from "eventout"
     int mAction0C;     // 0x0C: CRC32 of "action"
@@ -94,7 +94,7 @@ struct UnkObjDef
     Vec3f mRotDamp40;                 // 0x40
     Vec3f mInertia4C;                 // 0x4C
     Vec3f mMassCenter58;              // 0x58
-    int mFriends64;                   // 0x64: classes of the "friend" blocks (func_0016EFC8)
+    int mFriends64;                   // 0x64: classes of the "friend" blocks (GetGroupMaskByName16EFC8)
     int mEnemies68;              // 0x68: classes of the "enemy" blocks
     u8 mNumConstraints6C;             // 0x6C
     u8 mNumEnemies6D;                  // 0x6D

@@ -96,7 +96,7 @@ extern "C" void *__builtin_vec_new(unsigned int);
 extern "C" void __builtin_delete(void *);
 void ActionFree20A0E8(void *); // 0x0020A0E8
 struct IVP_Controller;
-void func_001FA148(IVP_Controller *, void *); // 0x001FA148
+void AddControllerToCore1FA148(IVP_Controller *, void *); // 0x001FA148
 int func_0020DF10(void *, void *, void *, int); // 0x0020DF10
 extern char _vt$23IVP_Controller_Buoyancy[];
 
@@ -142,7 +142,7 @@ struct UnkObj221158
     (obj)->mField04 = (a1); \
     (obj)->mVptr00 = _vt$23IVP_Controller_Buoyancy; \
     (obj)->mSub08 = (a2); \
-    func_001FA148((IVP_Controller *)(obj), (a2)); \
+    AddControllerToCore1FA148((IVP_Controller *)(obj), (a2)); \
     UnkSub221158_10 *s = &(obj)->mSub10; \
     s->mField00 = 0; \
     s->mField04 = 0; \
@@ -260,7 +260,7 @@ void DtorBuoyancy221400(UnkObj221400 *arg0, int flags)
 }
 
 int func_0020E130(int, void *);
-void func_001FA170(IVP_Controller *, void *);
+void RemoveControllerFromCore1FA170(IVP_Controller *, void *);
 extern char _vt$14IVP_Controller[];
 
 void IVP_Controller_Buoyancy_Slot7_00221240(char *arg0, int arg1)
@@ -283,7 +283,7 @@ void IVP_Controller_Buoyancy_Slot7_00221240(char *arg0, int arg1)
         *(void **)(arg0 + 0x28) = 0;
     }
     func_0020E130(*(int *)(arg0 + 4) + 4, *(void **)(arg0 + 8));
-    func_001FA170((IVP_Controller *)arg0, *(void **)(arg0 + 8));
+    RemoveControllerFromCore1FA170((IVP_Controller *)arg0, *(void **)(arg0 + 8));
     *(void **)arg0 = _vt$14IVP_Controller;
     if (arg1 & 1)
         __builtin_delete(arg0);
@@ -523,7 +523,7 @@ void func_00223658(char *arg0, UnkPair223658 *arg1)
     *(UnkPair223658 *)(arg0 + 8) = *arg1;
 }
 
-f32 func_00223538(int *arg0)
+f32 SumOfSquares223538(int *arg0)
 {
     int n = *arg0;
     f32 sum = 0.0f;
@@ -635,7 +635,7 @@ void func_00222800(char *arg0, s128_222800 *arg1, UnkPair223658 *arg2, s128_2228
 
 struct UnkQuad222490 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
-void func_00222490(char *arg0, char *arg1)
+void SetVec10IfChanged222490(char *arg0, char *arg1)
 {
     f32 *v0 = (f32 *)(arg0 + 0x10);
     f32 dx = *(f32 *)arg1 - v0[0];
@@ -651,7 +651,7 @@ void func_00222490(char *arg0, char *arg1)
 
 extern "C" f32 fabsf(f32);
 
-void func_00222510(char *arg0, char *arg1)
+void SetVec20IfChanged222510(char *arg0, char *arg1)
 {
     f32 *v0 = (f32 *)(arg0 + 0x20);
     f32 dot = *(f32 *)arg1 * v0[0] + *(f32 *)(arg1 + 4) * v0[1] + *(f32 *)(arg1 + 8) * v0[2] + *(f32 *)(arg1 + 0xC) * v0[3];
@@ -679,7 +679,7 @@ void func_002226E8(char *arg0, const void *arg1, const void *arg2, Pair2226E8 *a
 
 typedef int Quad2223D8 __attribute__((mode(TI)));
 
-void Method2223D8(char *arg0, const void *arg1)
+void SetVec302223D8(char *arg0, const void *arg1)
 {
     Quad2223D8 q;
     VuCopy(&q, arg1);
@@ -713,14 +713,14 @@ int func_00220E10(char *arg0, char *arg1, void *arg2, char *arg3, int arg4, int 
 
 extern "C" void func_001D9248__FPcPCfPCv(void *, void *, void *);
 extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
-extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" int *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void func_001FDF58__FP14UnkCache1FDA70iPv(void *, const void *, void *);
 
 // Brings the position cache of an object up to date and returns it.
 static inline int *GetCache220EF8(char *o)
 {
     if (*(int **)(o + 0x40) == 0)
-        *(int **)(o + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
+        *(int **)(o + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
     if (*(u8 *)(o + 0x78) < 8)
     {
         if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
@@ -746,7 +746,7 @@ void func_00220EF8(char *arg0, char *arg1, const f32 *arg2, const void *arg3, f3
 }
 #endif
 
-extern "C" void func_001FA148__FP14IVP_ControllerPv(void *, void *);
+extern "C" void AddControllerToCore1FA148__FP14IVP_ControllerPv(void *, void *);
 extern char D_002ADD20;
 extern char data_002ADD70;
 
@@ -769,7 +769,7 @@ char *func_00221B18(char *arg0, char *arg1, const char *arg2)
     void *core = *(void **)(arg1 + 0x9C);
     *(char **)(arg0 + 0x64) = arg1;
     *(void **)(arg0 + 0x68) = core;
-    func_001FA148__FP14IVP_ControllerPv(arg0, core);
+    AddControllerToCore1FA148__FP14IVP_ControllerPv(arg0, core);
     *(int *)(arg0 + 0x70) = 0;
     *(void **)arg0 = &D_002ADD20;
     *(f32 *)(arg0 + 0xD0) = *(f32 *)(arg2 + 0x30);
@@ -825,7 +825,7 @@ void func_00221970(char *arg0, const char *arg1, const void *arg2, const f32 *ar
 }
 
 // Constructor of the 0x70-byte motion controller: copies the settings of arg2 and attaches to the core of the object arg1.
-void *func_00222320(char *arg0, char *arg1, const char *arg2)
+void *InitMotionController222320(char *arg0, char *arg1, const char *arg2)
 {
     *(void **)arg0 = &data_002ADD70;
     VuSetZero(arg0 + 0x10);
@@ -844,7 +844,7 @@ void *func_00222320(char *arg0, char *arg1, const char *arg2)
     void *core = *(void **)(arg1 + 0x9C);
     *(char **)(arg0 + 0x64) = arg1;
     *(void **)(arg0 + 0x68) = core;
-    func_001FA148__FP14IVP_ControllerPv(arg0, core);
+    AddControllerToCore1FA148__FP14IVP_ControllerPv(arg0, core);
     return arg0;
 }
 
@@ -952,7 +952,7 @@ extern "C" f32 sqrtf(f32);
 extern "C" void func_001DC540__FPvT0(void *, void *);
 extern "C" void QuatConjMul20C488__FPvPCfPCv(void *, const void *, const void *);
 extern "C" f32 Length208178__8PhysVec3(const void *);
-extern "C" void func_001FDD20__FP14UnkObj1FDD20_B(void *);
+extern "C" void DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(void *);
 extern "C" void func_001F3B48__FPc(void *);
 extern "C" void func_001F3AA8__FPc(void *);
 extern "C" void func_001C82E0__FiPv(int, void *);
@@ -1062,7 +1062,7 @@ void MoveCoreTo223DC8(char **arg0, const Quad223DC8 *arg1, const f32 *arg2, int 
         int kind = *(u8 *)(obj + 0x78);
         if (kind >= 8)
         {
-            func_001FDD20__FP14UnkObj1FDD20_B(obj);
+            DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(obj);
             func_001F3B48__FPc(obj);
             func_001F3AA8__FPc(obj);
         }

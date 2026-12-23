@@ -40,22 +40,22 @@ int ReturnZero115E40()
     return 0;
 }
 
-void func_00115E48(int arg0)
+void PushTo259F48115E48(int arg0)
 {
     data_00259F48[data_00259F44++] = arg0;
 }
 
-void func_00115E70(int arg0)
+void PushTo25A160115E70(int arg0)
 {
     data_0025A160[data_0025A158++] = arg0;
 }
 
-void func_00115E98(int arg0)
+void PushTo259FD0115E98(int arg0)
 {
     data_00259FD0[data_00259FC8++] = arg0;
 }
 
-void func_00115EC0(int arg0)
+void PushTo25A058115EC0(int arg0)
 {
     data_0025A058[data_0025A050++] = arg0;
 }
@@ -284,7 +284,7 @@ void func_00116300(int arg0, Vec3f *arg1, int arg2, char *arg3)
 
 typedef int Quad117EB0 __attribute__((mode(TI)));
 
-void Method117EB0(char *arg0, const void *arg1)
+void SetVec30117EB0(char *arg0, const void *arg1)
 {
     Quad117EB0 q;
     VuCopy(&q, arg1);
@@ -293,10 +293,10 @@ void Method117EB0(char *arg0, const void *arg1)
 
 #include "common/vu0.h"
 
-extern "C" void func_001FA148__FP14IVP_ControllerPv(void *, void *);
+extern "C" void AddControllerToCore1FA148__FP14IVP_ControllerPv(void *, void *);
 extern char D_00284178;
 
-char *func_00117DC0(char *arg0, char *arg1, const char *arg2)
+char *InitMotionCtrl117DC0(char *arg0, char *arg1, const char *arg2)
 {
     *(void **)arg0 = &D_00284178;
     VuSetZero(arg0 + 0x10);
@@ -313,7 +313,7 @@ char *func_00117DC0(char *arg0, char *arg1, const char *arg2)
     void *core = *(void **)(arg1 + 0x9C);
     *(char **)(arg0 + 0x7C) = arg1;
     *(void **)(arg0 + 0x80) = core;
-    func_001FA148__FP14IVP_ControllerPv(arg0, core);
+    AddControllerToCore1FA148__FP14IVP_ControllerPv(arg0, core);
     return arg0;
 }
 

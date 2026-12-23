@@ -8,7 +8,7 @@
 // (0x00153C10..0x001566F8, after the constructor at 0x00152528). Functions not understood yet keep
 // address names.
 
-void func_00125D00(UnkTrickState *); // 0x00125D00
+void ResetTrickState125D00(UnkTrickState *); // 0x00125D00
 void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
 void func_00126138(int);        // 0x00126138
 const char *GetText151D40(u16); // 0x00151D40
@@ -17,14 +17,14 @@ void UnlockAllLevels155238();   // 0x00155238
 void UnlockBonusLevels155250();           // 0x00155250
 void UnlockRaceLevels155280();           // 0x00155280
 void UnlockAllScooters156158();           // 0x00156158
-void func_00152610();           // 0x00152610
+void ResetGameSetup152610();           // 0x00152610
 void func_00152770(const char *); // 0x00152770
 int func_00150948();            // 0x00150948
 void func_0014C4E8(int);        // 0x0014C4E8
-void func_0014C970(void *, int, void *); // 0x0014C970
+void AddEntryAndSort14C970(void *, int, void *); // 0x0014C970
 void func_00154E80(int);        // 0x00154E80
-int func_001557C8(u32);         // 0x001557C8
-void func_00154CF8(GameCtxSub5AC *, int); // 0x00154CF8
+int IsLevelAllowedInKind21557C8(u32);         // 0x001557C8
+void ClearLevelRecord154CF8(GameCtxSub5AC *, int); // 0x00154CF8
 int CompareFloatsDescending155B48(f32 *, f32 *); // 0x00155B48
 extern const char *const gLevelNames261C70[];      // "castle", "themepark", ... "tibet"
 extern const int gLevelMenuIds2A2C50[];
@@ -61,7 +61,7 @@ GameCtx::GameCtx()
 }
 
 
-// Creates the context once (at start-up) and fills it (func_00152610).
+// Creates the context once (at start-up) and fills it (ResetGameSetup152610).
 // Marks collectible n of the level being played as found, counts all of them again and unlocks one more
 // scooter per 20 (mNewScooter118 tells the front end).
 void UnlockScooterGlobal(int n)
@@ -93,7 +93,7 @@ void CreateGameCtx154C10()
     if (gGameCtx262250 == 0)
     {
         gGameCtx262250 = new GameCtx;
-        func_00152610();
+        ResetGameSetup152610();
     }
 }
 
@@ -112,7 +112,7 @@ void ActionMemset154DE0(void *p)
 }
 
 // 0x00152610
-void func_00152610()
+void ResetGameSetup152610()
 {
     gGameCtx262250->mField10 = 180.0f;
     gGameCtx262250->mMode00 = 6;
@@ -125,16 +125,16 @@ void func_00152610()
     func_00154E80(func_00150948());
     for (u32 i = 0; i < 8U; i++)
     {
-        func_00154CF8(&gGameCtx262250->mSub5AC[i], func_001557C8(i));
+        ClearLevelRecord154CF8(&gGameCtx262250->mSub5AC[i], IsLevelAllowedInKind21557C8(i));
     }
     for (u32 i = 0; i < 2U; i++)
     {
         func_0014C4E8((int)((char *)&gGameCtx262250->mSub5B0 + i * 0x98));
     }
-    func_0014C970(&gGameCtx262250->mSub5B0, 0xA411, (void *)"roar");
-    func_0014C970(&gGameCtx262250->mSub5B0, 0xA33C, (void *)"niall");
-    func_0014C970(&gGameCtx262250->mSub5B0, 0x9DC1, (void *)"ryan");
-    func_0014C970(&gGameCtx262250->mSub5B0, 0x87C8, (void *)"ty");
+    AddEntryAndSort14C970(&gGameCtx262250->mSub5B0, 0xA411, (void *)"roar");
+    AddEntryAndSort14C970(&gGameCtx262250->mSub5B0, 0xA33C, (void *)"niall");
+    AddEntryAndSort14C970(&gGameCtx262250->mSub5B0, 0x9DC1, (void *)"ryan");
+    AddEntryAndSort14C970(&gGameCtx262250->mSub5B0, 0x87C8, (void *)"ty");
     gGameCtx262250->mField1DC = 1;
     gGameCtx262250->mField1E0 = 1;
     gGameCtx262250->mField1E4 = 1;
@@ -214,7 +214,7 @@ void func_001566D8(int arg0)
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-int func_001557C8(u32 arg0)
+int IsLevelAllowedInKind21557C8(u32 arg0)
 {
     int var_v1;
 
@@ -237,7 +237,7 @@ int func_001557C8(u32 arg0)
     return var_v1;
 }
 
-int func_00155B20(int *arg0, int *arg1)
+int CompareDescending155B20(int *arg0, int *arg1)
 {
     int temp_a0;
     int temp_v1;
@@ -297,17 +297,17 @@ int LevelHasRace1552E0(int arg0)
     return var_a1;
 }
 
-int func_00155808()
+int IsNotMode4Or5155808()
 {
     return (u32) (gGameCtx262250->mMode00 - 4) >= 2U;
 }
 
-int func_001559D0()
+int IsNotMode1Or21559D0()
 {
     return (u32) (gGameCtx262250->mMode00 - 1) >= 2U;
 }
 
-int func_001559F0()
+int IsMode0Or2Or31559F0()
 {
     int temp_v1;
     int var_a0;
@@ -321,7 +321,7 @@ int func_001559F0()
     return var_a0;
 }
 
-int func_001560C0()
+int IsMode0Or31560C0()
 {
     int temp_v1;
     int var_a0;
@@ -403,12 +403,12 @@ int func_00155508()
     return result;
 }
 
-int func_00155538(int n)
+int IsFlag388Set1155538(int n)
 {
     return gGameCtx262250->mFlags388[n] == 1;
 }
 
-void func_00155558(int n)
+void MarkFlag388If0155558(int n)
 {
     if (gGameCtx262250->mFlags388[n] == 0)
         gGameCtx262250->mFlags388[n] = 1;
@@ -442,12 +442,12 @@ void UnlockRaceLevels155280()
         gGameCtx262250->mRaceOpen52C[i] = 1;
 }
 
-void func_00155588(int n)
+void SetFlag388To2155588(int n)
 {
     gGameCtx262250->mFlags388[n] = 2;
 }
 
-int func_001555C0()
+int AnyFieldSet1C41555C0()
 {
     int any = 0;
     for (int i = 0; i < 6; i++)
@@ -498,7 +498,7 @@ int func_00155840()
     return result;
 }
 
-int func_00155970()
+int IsNotLevelKind1155970()
 {
     return gGameCtx262250->mLevelKind18 != 1;
 }
@@ -601,14 +601,14 @@ void UnlockCharacter155FF0(int n)
     }
 }
 
-int func_00156050()
+int GetKind1LevelTable2A2C98156050()
 {
     if (gGameCtx262250->mLevelKind18 == 1)
         return data_002A2C98[gGameCtx262250->mLevel14];
     return -1;
 }
 
-int func_00156088()
+int GetKind1LevelTable2A2CB8156088()
 {
     if (gGameCtx262250->mLevelKind18 == 1)
         return data_002A2CB8[gGameCtx262250->mLevel14];
@@ -684,12 +684,12 @@ void SetFxVolume154F88(f32 vol)
         SetFxVolume1425E0(GetSoundEffects142320(), vol);
 }
 
-int func_00155198()
+int GetLevelTable2A2DB8155198()
 {
     return data_002A2DB8[gGameCtx262250->mLevel14];
 }
 
-void func_001551C0()
+void ClearLevelArr1041551C0()
 {
     for (int i = 6; i >= 0; i--)
         gGameCtx262250->mArr104[i] = 0;
@@ -710,12 +710,12 @@ int IsRaceWon155310(int level)
     return 0;
 }
 
-int func_001555A8(int idx)
+int GetTable2A2DD81555A8(int idx)
 {
     return data_002A2DD8[idx];
 }
 
-void func_00155658()
+void SetAllField4F4155658()
 {
     for (int i = 0; i < 6; i++)
         gGameCtx262250->mArr4F4[i] = 1;
@@ -810,7 +810,7 @@ int CompareFloatsAscending155B80(f32 *arg0, f32 *arg1)
     return 0;
 }
 
-int func_00155BB8()
+int IsNotMode1Or4Or5155BB8()
 {
 {
     int ret = 0;
@@ -859,7 +859,7 @@ void QueueScooterAssets154A70(u32 arg0)
     }
 }
 
-void func_00154CF8(GameCtxSub5AC *p, int arg1)
+void ClearLevelRecord154CF8(GameCtxSub5AC *p, int arg1)
 {
 {
     int i;
@@ -894,10 +894,10 @@ void SetPadFlags154E00(int arg0)
     }
 }
 
-void func_00154FD8()
+void ResetAllTrickStates154FD8()
 {
     for (int i = 0; i < 10; i++)
-        func_00125D00(gGameCtx262250->mObjs334[i]);
+        ResetTrickState125D00(gGameCtx262250->mObjs334[i]);
 }
 
 const char *GetLevelText155090(int arg0)
@@ -915,7 +915,7 @@ int GetGoalsToUnlock155130()
     return gUnlockGoals261CB8[gGameCtx262250->mMaxLevel39C] - sum;
 }
 
-int func_001555F8()
+int TakeFirstField1C41555F8()
 {
     int ret = -1;
     for (int i = 0; i < 6; i++)
@@ -949,7 +949,7 @@ void MarkBonusWon155690()
     }
 }
 
-void func_00155A50()
+void UnlockThreeTracks155A50()
 {
     int unlocked = 0;
     for (int i = 0; i < gGameCtx262250->mNumTracks50; i++)
@@ -1008,7 +1008,7 @@ int func_00155768()
         ret = 0;
         break;
     case 2:
-        ret = func_001557C8(gGameCtx262250->mLevel14) == 0;
+        ret = IsLevelAllowedInKind21557C8(gGameCtx262250->mLevel14) == 0;
         break;
     }
     return ret;
@@ -1023,7 +1023,7 @@ int func_00155BF0()
     return gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mArr288[0].mField00;
 }
 
-void func_00156200()
+void SaveOptions156200()
 {
     gGameCtx262250->mFieldF4 = gGameCtx262250->mField35C;
     gGameCtx262250->mActionCameras = gGameCtx262250->mField364;
@@ -1033,7 +1033,7 @@ void func_00156200()
         gGameCtx262250->mTracks54[i] = gGameCtx262250->mBGMTable384[i].mFlag04;
 }
 
-void func_00156270()
+void RestoreOptions156270()
 {
     gGameCtx262250->mField35C = gGameCtx262250->mFieldF4;
     gGameCtx262250->mField364 = gGameCtx262250->mActionCameras;

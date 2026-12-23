@@ -30,8 +30,8 @@ void DrawBegin19A640();
 void DrawEnd19A6B0();
 void func_00158330(void *, int);
 int func_001586D0(void *);
-int func_00158790(void *, int, int, int, int);
-int func_00158860(void *);
+int StartSaveRequest158790(void *, int, int, int, int);
+int IsIdle158860(void *);
 int func_001433F8(void *);
 void StopStream143170(void *, int);
 void *PlayVagStream143100(const char *, int);
@@ -47,8 +47,8 @@ void PhysicsRelease1F3A70(void *);
 void MemFree1BD978(void *);
 void *func_00192130(int, int, void *, void *, f32);
 void *CreateObjStat113FA0();
-void func_00197200(void *);
-void func_00192248(void *);
+void DeleteMovieTextures197200(void *);
+void DestroyFrameList192248(void *);
 const int *GetLevelMenuIds155228();
 const char *GetText151D40(u16 id);
 char *StrCat151D70(char *dst, const char *src);
@@ -58,7 +58,7 @@ int UpdateDialog130760(void *, FEPad *, int);
 extern "C" void SetField18__12UnkObj130AC0i(void *, int);
 extern "C" void SetField1C__12UnkObj130AC0i(void *, int);
 int func_00158710(void *, FELoadSlot *, int);
-extern "C" int func_00158810__FP12UnkObj158860i(void *, int);
+extern "C" int StartLoadRequest158810__FP12UnkObj158860i(void *, int);
 extern int data_00262788;
 void *FindResourceOfType3_1262E0(int);
 void *FindResourceOfType0_126280(int id);
@@ -77,13 +77,13 @@ void func_00121428(void *stats, TextObj *text, const char *title, f32 x, f32 y, 
                    f32, f32, f32, f32);
 void DrawModel196110(void *model);
 extern FEPad *gFEPads2659A0[4];
-UnkRes126250 *func_00126250(int);
+UnkRes126250 *FindResourceOfType13126250(int);
 int GetLevelGoals1550D8(int level);
 int GetGoalsToUnlock155130();
 int IsRaceWon155310(int level);
 int GetLevelScooters156118(int level);
 void func_00158140(void *, void *, int, int, f32, f32);
-void func_00156200();
+void SaveOptions156200();
 void SetPlayerScooter155F40(int, int, int);
 void DestroySoundEffect141950(void *, int);
 void SetPlayerCharacter155ED0(int, int, int);
@@ -137,12 +137,12 @@ void FEMcScreen::VirtSlot2(f32 dt)
             AdvanceState168();
         break;
     case 200:
-        if (func_00158790(mMc16C, gGameCtx262250->mSlot04, 0, 0, 0))
+        if (StartSaveRequest158790(mMc16C, gGameCtx262250->mSlot04, 0, 0, 0))
             AdvanceState168();
         break;
     case 101:
     case 201:
-        if (func_00158860(mMc16C))
+        if (IsIdle158860(mMc16C))
             mState168 = 900;
         break;
     case 900:
@@ -452,7 +452,7 @@ const char *GetCharacterName155EF0(int player);
 const char *GetScooterModel1561D8(int player);
 void *FindPickupDef(const char *name);
 void *CreateAnimModel119AF8(void *def);
-void *func_00191DD8(f32 x, f32 y, f32 z);
+void *CreateObj3C191DD8(f32 x, f32 y, f32 z);
 void func_001918A0(void *cam);
 
 struct UnkFECam
@@ -510,7 +510,7 @@ FEChooseScreen::FEChooseScreen(FEOwner *owner)
             }
         }
     }
-    UnkFECam *cam = (UnkFECam *)func_00191DD8(0.0f, 0.0f, -10.0f);
+    UnkFECam *cam = (UnkFECam *)CreateObj3C191DD8(0.0f, 0.0f, -10.0f);
     mCam208 = cam;
     cam->mField00 = 0.0f;
     cam->mField04 = 0.0f;
@@ -706,11 +706,11 @@ FEMovScreen::~FEMovScreen()
 {
     if (mField164 != 0)
     {
-        func_00197200(mField164);
+        DeleteMovieTextures197200(mField164);
         mField164 = 0;
     }
     if (mCredits190 != 0)
-        func_00192248(mCredits190);
+        DestroyFrameList192248(mCredits190);
     if (mSub198 != 0)
         mSub198->Destroy114C88();
     if (mStream194 != 0)
@@ -864,7 +864,7 @@ void FELoadStateScreen::VirtSlot2(f32 dt)
         }
         break;
     case 2:
-        if (func_00158860(mMc3BC) != 0)
+        if (IsIdle158860(mMc3BC) != 0)
         {
             if (mMode164 != 1)
             {
@@ -892,7 +892,7 @@ void FELoadStateScreen::VirtSlot2(f32 dt)
         }
         break;
     case 3:
-        if (func_00158810__FP12UnkObj158860i(mMc3BC, mMenu0C->mSelected0C) != 0)
+        if (StartLoadRequest158810__FP12UnkObj158860i(mMc3BC, mMenu0C->mSelected0C) != 0)
         {
             if (mMenu0C != 0)
             {
@@ -902,7 +902,7 @@ void FELoadStateScreen::VirtSlot2(f32 dt)
         }
         break;
     case 4:
-        if (func_00158860(mMc3BC) != 0)
+        if (IsIdle158860(mMc3BC) != 0)
         {
             int r = *(int *)((char *)mMc3BC + 0x10);
             if (r == 0)
@@ -1131,7 +1131,7 @@ void FEMenu::Init()
             mItems08[i].mModel104 = FindResourceOfType3_1262E0(mOwner00->mEntries48[i].mField00);
             mItems08[i].mModel108 = FindResourceOfType3_1262E0(mOwner00->mEntries48[i].mField04);
             mItems08[i].mModel10C = FindResourceOfType3_1262E0(mOwner00->mEntries48[i].mField08);
-            UnkRes126250 *res = func_00126250(mOwner00->mEntries48[i].mField0C);
+            UnkRes126250 *res = FindResourceOfType13126250(mOwner00->mEntries48[i].mField0C);
             if (res != 0)
                 mItems08[i].mSub110 = new FESub08(mOwner00->mEntries48[i].mField0C, &res->mVec18, &res->mVec24);
             else
@@ -1509,14 +1509,14 @@ void FENameSelectScreen::VirtSlot2(f32 dt)
         mField390 = 2;
         break;
     case 2:
-        if (func_00158860((void *)mField39C) != 0 &&
-            func_00158790((void *)mField39C, gGameCtx262250->mSlot04, gGameCtx262250->mField08, 1, 1) != 0)
+        if (IsIdle158860((void *)mField39C) != 0 &&
+            StartSaveRequest158790((void *)mField39C, gGameCtx262250->mSlot04, gGameCtx262250->mField08, 1, 1) != 0)
         {
             mField390 = 6;
         }
         break;
     case 6:
-        if (func_00158860((void *)mField39C) != 0)
+        if (IsIdle158860((void *)mField39C) != 0)
         {
             mField388 = 1;
         }
@@ -1754,7 +1754,7 @@ FEOptionsScreen::FEOptionsScreen(FEOwner *owner, int a2, int a3)
         mSliders210[i] = 0;
     }
     if (a3 != 0)
-        func_00156200();
+        SaveOptions156200();
     InitMenu16C6D8(0);
     mText168 = CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
     mField260 = a2;

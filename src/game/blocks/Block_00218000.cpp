@@ -6,7 +6,7 @@
 
 extern "C" void *memset(void *, int, unsigned int);
 
-int func_0021A080(); // 0x0021A080
+int Clear0C21A080(); // 0x0021A080
 
 struct UnkObj21BF08
 {
@@ -311,7 +311,7 @@ int func_00219940(int *arg0)
     return *arg0;
 }
 
-int func_00219948(UnkObj219948 *a) { return a->mField04; }
+int GetField04219948(UnkObj219948 *a) { return a->mField04; }
 
 int func_00219950(UnkObj219950 *a) { return a->mField08; }
 
@@ -319,26 +319,26 @@ float func_00219C58(UnkObj219C58 *a) { return a->mFieldA4; }
 
 float func_00219D18(UnkObj219D18 *a) { return a->mFieldA4; }
 
-int func_0021A0B0();     // 0x0021A0B0
+int Clear1421A0B0();     // 0x0021A0B0
 void func_001F48A0(int);  // 0x001F48A0
 
 void *func_00219F40(void *arg0)
 {
-    func_0021A080();
+    Clear0C21A080();
     memset(arg0, 0, 0x28);
     return arg0;
 }
 
 void *func_00219F78(void *arg0)
 {
-    func_0021A080();
+    Clear0C21A080();
     memset(arg0, 0, 0x20);
     return arg0;
 }
 
 void *func_00219FB0(void *arg0)
 {
-    func_0021A0B0();
+    Clear1421A0B0();
     memset(arg0, 0, 0x1C);
     return arg0;
 }
@@ -356,20 +356,20 @@ void *func_00219FE8(void *a)
 
 UnkObj21A038 *func_0021A038(UnkObj21A038 *arg0)
 {
-    func_0021A080();
+    Clear0C21A080();
     memset(arg0, 0, 0x1C);
     arg0->mField14 = 1;
     arg0->mField18 = 0;
     return arg0;
 }
 
-void *func_0021A0E0(void *a)
+void *Clear3421A0E0(void *a)
 {
     memset(a, 0, 0x34);
     return a;
 }
 
-void func_0021A128(UnkObj21A128 *a, int i, float x, float y, float z)
+void SetIndexAndVec21A128(UnkObj21A128 *a, int i, float x, float y, float z)
 {
     a->mField00 = i;
     a->mField10 = x;
@@ -381,7 +381,7 @@ void func_0021A140(UnkObj21A140 *arg0, UnkObj1FDA70 *arg1, int arg2)
 {
     arg0->mObj00 = arg1;
     if (arg1->mCache40 == 0)
-        arg1->mCache40 = func_001FDD40(arg1->mSub14->mField94, arg1);
+        arg1->mCache40 = GetCacheEntry1FDD40(arg1->mSub14->mField94, arg1);
     if (arg1->mFlags78 < 8)
     {
         int limit = arg1->mSub14->mField11C;
@@ -392,7 +392,7 @@ void func_0021A140(UnkObj21A140 *arg0, UnkObj1FDA70 *arg1, int arg2)
     func_001FDF58(arg1->mCache40, arg2, &arg0->mField10);
 }
 
-void func_0021AC20(UnkObj218740 *arg0, f32 arg1)
+void SetValueA021AC20(UnkObj218740 *arg0, f32 arg1)
 {
     if (arg1 != arg0->mValA0[0])
     {
@@ -425,7 +425,7 @@ void *func_0021ADA8(UnkObj21ADA8 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *ar
     return &arg0->mEndF0;
 }
 
-void func_0021AEC0(UnkObj218740 *arg0, f32 arg1)
+void SetValueA021AEC0(UnkObj218740 *arg0, f32 arg1)
 {
     if (arg1 != arg0->mValA0[0])
     {
@@ -434,7 +434,7 @@ void func_0021AEC0(UnkObj218740 *arg0, f32 arg1)
     }
 }
 
-void func_0021AF00(UnkObj218740 *arg0, f32 arg1)
+void SetValueA421AF00(UnkObj218740 *arg0, f32 arg1)
 {
     if (arg1 != arg0->mValA0[1])
     {
@@ -443,7 +443,7 @@ void func_0021AF00(UnkObj218740 *arg0, f32 arg1)
     }
 }
 
-void func_0021AF40(UnkObj218740 *arg0, f32 arg1)
+void SetValueA821AF40(UnkObj218740 *arg0, f32 arg1)
 {
     if (arg1 != arg0->mValA0[2])
     {
@@ -453,8 +453,8 @@ void func_0021AF40(UnkObj218740 *arg0, f32 arg1)
 }
 
 struct UnkObj218740;
-void func_0021B0A8(UnkObj218740 *, f32);
-void func_0021B0E8(UnkObj218740 *, f32);
+void SetValueA021B0A8(UnkObj218740 *, f32);
+void SetValueA421B0E8(UnkObj218740 *, f32);
 
 UnkObj21B008 *func_0021B008(UnkObj21B008 *self, int a, UnkSrc21B008 *src)
 {
@@ -468,19 +468,19 @@ UnkObj21B008 *func_0021B008(UnkObj21B008 *self, int a, UnkSrc21B008 *src)
     if (r != 0)
     {
         AddListenerAndRetain203058(r, sub);
-        func_0021B0A8((UnkObj218740 *)self, self->mRefE0->mField1C);
+        SetValueA021B0A8((UnkObj218740 *)self, self->mRefE0->mField1C);
     }
     r = src->mRef10;
     self->mRefE4 = r;
     if (r != 0)
     {
         AddListenerAndRetain203058(r, sub);
-        func_0021B0E8((UnkObj218740 *)self, self->mRefE4->mField1C);
+        SetValueA421B0E8((UnkObj218740 *)self, self->mRefE4->mField1C);
     }
     return self;
 }
 
-void func_0021B0A8(UnkObj218740 *arg0, f32 arg1)
+void SetValueA021B0A8(UnkObj218740 *arg0, f32 arg1)
 {
     if (arg1 != arg0->mValA0[0])
     {
@@ -489,7 +489,7 @@ void func_0021B0A8(UnkObj218740 *arg0, f32 arg1)
     }
 }
 
-void func_0021B0E8(UnkObj218740 *arg0, f32 arg1)
+void SetValueA421B0E8(UnkObj218740 *arg0, f32 arg1)
 {
     if (arg1 != arg0->mValA0[1])
     {
@@ -543,7 +543,7 @@ void func_0021B538(UnkObj21B538 *arg0, f32 arg1)
 
 UnkObj21BF08 *func_0021BEC0(UnkObj21BF08 *arg0)
 {
-    func_0021A080();
+    Clear0C21A080();
     memset(arg0, 0, 0x38);
     arg0->mField24 = 1e20f;
     return arg0;
@@ -551,7 +551,7 @@ UnkObj21BF08 *func_0021BEC0(UnkObj21BF08 *arg0)
 
 UnkObj21BF08 *func_0021BF08(UnkObj21BF08 *arg0)
 {
-    func_0021A080();
+    Clear0C21A080();
     memset(arg0, 0, 0x38);
     arg0->mField24 = 1e20f;
     memset(arg0, 0, 0x40);
@@ -592,7 +592,7 @@ void func_0021A270(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, int arg2)
     arg0->mObj00 = arg1;
     if (arg1->mCache40 == 0)
     {
-        arg1->mCache40 = func_001FDD40(arg1->mSub14->mField94, arg1);
+        arg1->mCache40 = GetCacheEntry1FDD40(arg1->mSub14->mField94, arg1);
     }
     if (arg1->mFlags78 < 8)
     {
@@ -623,7 +623,7 @@ void func_0021A1D8(UnkObj21A1D8 *arg0, UnkObj1FDA70 *arg1, f32 x, f32 y, f32 z)
     sp[2] = z;
     if (arg1->mCache40 == 0)
     {
-        arg1->mCache40 = func_001FDD40(arg1->mSub14->mField94, arg1);
+        arg1->mCache40 = GetCacheEntry1FDD40(arg1->mSub14->mField94, arg1);
     }
     if (arg1->mFlags78 < 8)
     {
@@ -675,7 +675,7 @@ void func_0021A350(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, f32 fparg0, f32 fparg
     arg0->mObj00 = arg1;
     if (arg1->mCache40 == 0)
     {
-        arg1->mCache40 = func_001FDD40(arg1->mSub14->mField94, arg1);
+        arg1->mCache40 = GetCacheEntry1FDD40(arg1->mSub14->mField94, arg1);
     }
     if (arg1->mFlags78 < 8)
     {
@@ -692,7 +692,7 @@ void func_0021A350(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, f32 fparg0, f32 fparg
 
 extern "C" void VecNormalize208288(Vec3f *);
 extern "C" void VecCross208410(Vec3f *, Vec3f *, Vec3f *);
-extern "C" void func_002096A0(int, Vec3f *, Vec3f *, Vec3f *, void *);
+extern "C" void MatSetColumns2096A0(int, Vec3f *, Vec3f *, Vec3f *, void *);
 
 #ifdef NON_MATCHING
 void func_0021B310(void *arg0Void, int arg1)
@@ -712,7 +712,7 @@ void func_0021B310(void *arg0Void, int arg1)
     VecNormalize208288(&sp10);
     VecCross208410(&sp20, &sp0, &sp10);
     VecNormalize208288(&sp20);
-    func_002096A0(arg1, &sp10, &sp20, &sp0, s2);
+    MatSetColumns2096A0(arg1, &sp10, &sp20, &sp0, s2);
 }
 #endif
 
@@ -775,12 +775,12 @@ void IVP_Actuator_Extra_Slot5_0021B2D0(char *arg0, f32 *arg1)
     }
 }
 
-int func_0021A080(int arg0)
+int Clear0C21A080(int arg0)
 {
     memset((void *)arg0, 0, 0xC);
     return arg0;
 }
-int func_0021A0B0(int arg0)
+int Clear1421A0B0(int arg0)
 {
     memset((void *)arg0, 0, 0x14);
     return arg0;
@@ -880,12 +880,12 @@ extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(const void *, const void *, v
 extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
 extern "C" void LinkNode1F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0(void *, void *);
 extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
-extern "C" void *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" void *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
 
 inline char *GetCache21A460(char *obj)
 {
     if (*(void **)(obj + 0x40) == 0)
-        *(void **)(obj + 0x40) = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(obj + 0x14) + 0x94), obj);
+        *(void **)(obj + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(obj + 0x14) + 0x94), obj);
     if (*(u8 *)(obj + 0x78) < 8)
     {
         if (*(int *)(*(char **)(obj + 0x14) + 0x11C) > **(int **)(obj + 0x40))
@@ -1195,7 +1195,7 @@ struct UnkObj21A110
     VuVec mVec10;
 };
 
-void func_0021A110(UnkObj21A110 *arg0, int arg1, const VuVec *arg2)
+void SetIndexAndVec21A110(UnkObj21A110 *arg0, int arg1, const VuVec *arg2)
 {
     arg0->mField00 = arg1;
     arg0->mVec10 = *arg2;

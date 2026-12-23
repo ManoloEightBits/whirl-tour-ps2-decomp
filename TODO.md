@@ -16,7 +16,7 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
 - **Functions (`verify.py`):** **5,039 / ~7,125 (70.723%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **434** `#ifdef NON_MATCHING` occurrences.
-  About 2,066 of the 5,039 matched functions still have an address name (`func_`/`Method`).
+  About 1,602 of the 5,039 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 253 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -72,7 +72,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
 2. **Names for the sound library: applied (2026-12-22).** `sound_cmds.py names` reads the jump table of `AdpcmSetParam` in
    `MULTISTR.IRX` (81 commands) and named 45 command functions as `SOUND_<Name><ADDR>`; the address stays because the IOP name is a
    strong hint and not always the game's (`SOUND_PatchMSH` calls `SOUND_PatchSFX`). Left with an address name: commands 4, 14, 15, 49,
-   50, 62 and 73, whose cases call nothing or several functions, and `func_001A7018` and `func_001A8458`, which do more than send one.
+   50, 62 and 73, whose cases call nothing or several functions, and `SOUND_GetStatus1A7018` and `SOUND_SetChannelVolume1A8458`, which do more than send one.
 3. **Level scripts as documentation of the parsers.** The 95 `.DDF` files are XML-like text; on the PS2 disc 94 are packed
    (`PACK`, unpacked size, LZ data) and the GameCube builds hold them as plain text with the same unpacked sizes. 195 of their 196
    element names and 291 of 303 attributes are strings of the PS2 executable. They show types, ranges and allowed values for the
@@ -85,10 +85,10 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    `0x00174198..0x0017C95F`, 18 match (`0x00174198`, `0x00174348`, `0x00174630`, `0x00174888`, `0x00174C88`, `0x001756B8`, `0x00175970`, `0x00175AD0`, `0x00175DF0`, `0x00176768`, `0x00176AA8`, `0x00177050`,
    `0x00177BB8`, `0x001785D0`, `0x00178D10`, `0x00179320`, `0x0017A0A0`, `0x0017BC88`), and so does `0x00173E60` before
    them. What the round left for the big ones:
-   - `FindEnteredTrick` (`Scooter.cpp`, `static inline`) is the trick search that the game expands wherever `func_001259C8`, `GetTrickSeq1258F8` and
+   - `FindEnteredTrick` (`Scooter.cpp`, `static inline`) is the trick search that the game expands wherever `GetTrickField281259C8`, `GetTrickSeq1258F8` and
      `func_001850D0` are called together; every function that uses it is written now (`0x0017C960`, just after the block, matches too).
      `Scooter::AddTrickToCombo17F690` is expanded too (`GetComboScore1860F0` before and after `AddComboTrick185E20`).
-   - `WithinLandTime(s, id)` (inline form of `IsWithinLandTime`) is expanded four times in `0x00175DF0`; look for `func_00125AE8` and `GetDuration44_40` in the others.
+   - `WithinLandTime(s, id)` (inline form of `IsWithinLandTime`) is expanded four times in `0x00175DF0`; look for `GetTrickField48125AE8` and `GetDuration44_40` in the others.
    - The vector helpers at the end of `Scooter.cpp` (`CopyVec`, `NegateVec`, `SetVec`, `SetVecSub`, `SetVecCross`...) and `StopTrail` are inline
      methods of the original; try them first in the big functions.
    - `UnkBalance544` (position, speed, acceleration) in `0x0017A0A0` is the balance of the manual; the grind (`0x0017A910`, object at 0x558) and
@@ -317,9 +317,16 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
      (`OnPlayerHitGap123938`), `IVP_Actuator_Force_Slot5_00218ED8` from its vtable, the constructors that store an RTTI class's vtable
      (`InitMaterialManager1FE318`), and helpers named after their code: level flags, scooter boosts, combos, arrays (`PushBack*`,
      `RemoveElem*`, `ContainsElem*`), linked lists, matrices and deleting destructors (`Destroy*`).
+   - Sweep of 2026-12-23 (648 functions): the small matched bodies of `0x00100000..0x00228F30` read in one pass
+     (`list_unnamed.py`, then `rename_by_addr.py` and `rename_syms.py`). Named after what the code does: sounds, video memory blocks,
+     asset tables, tasks, tracks, key sequences, vectors, planes, matrices, hash tables and bit fields, plus the scooter states and drawing
+     functions their comments already described, 7 parsers after their keywords, 6 vtable slots and 2 sound commands. A name with
+     a field or size (`GetTrickField28`, `AllocWithCount1B0E58`) says only that: the meaning is still unknown. Not read: the runtime
+     region `0x00228F30..0x00256267` and bodies over 45 lines without a comment. Left alone because the code does not say enough:
+     constructors that only set fields, and calls into unnamed code.
    - Next: remaining helpers in `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers,
      block `0x00244000`, the 8 address-named functions left among the level-loader parsers (`0x00127848..0x0012BBB0`), the
-     most-called helpers without a name (`name_evidence.py callers`, 2026-12-22: `func_001F48A0` 61 callers, `func_001FDD40` 46, `func_001BEB60` 43), about 2,040 matched functions with an address name. `QueueAnimById11A3E0`
+     most-called helpers without a name (`name_evidence.py callers`; `func_001F48A0` has 61), 1,602 matched functions with an address name. `QueueAnimById11A3E0`
      (123 callers, parked: 19 of 35 instructions differ after some 650 variants) and `AddToDrawList150FD0` (64, matched) have a name now. `name_evidence.py strings` also lists
      pointers into the middle of another string ("catapulted away (d)", "fer (d)"): those are not evidence.
 2. **Keyword parsers (`tools/analysis/keyword_fields.py`):**
@@ -342,7 +349,7 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
 ## Tooling & `NON_MATCHING` notes
 
 - **decomp-permuter (`tools/analysis/permute_func.py prepare/run`):** does not compare `.rodata`, so use it on
-  C89-clean functions (`Push1D9900`, `func_00163840`, `func_001DA360`, `AllocTable20D7F0` and `func_001BD2B0` matched after
+  C89-clean functions (`Push1D9900`, `InitFlockDef163840`, `func_001DA360`, `AllocTable20D7F0` and `ListAppendList1BD2B0` matched after
   it; `DrawQuad19B0A8` did not). Put function
   signatures on one line and declarations at block start; rotate after ~5,000 iterations without improvement.
 - **Selected `NON_MATCHING` notes (see source files for the rest):**

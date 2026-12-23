@@ -179,7 +179,7 @@ struct VHash20DF80
     VHashElem20DF80 *mDontFree10;
 };
 
-void func_0020A430(UnkObj20A430 *a)
+void InitArena20A430(UnkObj20A430 *a)
 {
     a->mField00 = 0;
     a->mField12 = 0;
@@ -243,7 +243,7 @@ void UnkQuat20C1B8::Invert20C1B8()
     mW0C = w * inv;
 }
 
-void func_0020C228(Vec4_20C228 *dst, Vec4_20C228 *src)
+void QuatConjugate20C228(Vec4_20C228 *dst, Vec4_20C228 *src)
 {
     dst->x = -src->x;
     dst->y = -src->y;
@@ -347,7 +347,7 @@ void func_0020DDB0(UnkObj20DDB0 *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-void func_0020DE10(UnkObj20DE10 *arg0)
+void ClearHashTouched20DE10(UnkObj20DE10 *arg0)
 {
     for (int i = arg0->mCount00 - 1; i >= 0; i--)
     {
@@ -594,7 +594,7 @@ void HashInsert20D160(int arg0Void, int arg1, int arg2)
 }
 #endif
 
-void func_0020D9E0(UnkHash20D9E0 *arg0, int arg1)
+void ResizeHash20D9E0(UnkHash20D9E0 *arg0, int arg1)
 {
     int oldCapM1 = arg0->mCapM1_00;
     UnkEntry20D9E0 *oldEntries = arg0->mEntries08;
@@ -733,14 +733,14 @@ void func_0020D890(UnkHash20D9E0 *arg0, int arg1)
         int newCap = arg0->mCapM1_00 + 1;
         while (target < newCap)
             newCap /= 2;
-        func_0020D9E0(arg0, newCap);
+        ResizeHash20D9E0(arg0, newCap);
     }
 }
 
 void func_0020DF80(VHash20DF80 *, int, int, int);
 extern u32 data_0027B890[];
 
-void func_0020DE58(VHash20DF80 *arg0, int arg1)
+void ResizeHash20DE58(VHash20DF80 *arg0, int arg1)
 {
     VHashElem20DF80 *old = arg0->mElems0C;
     int oldSize = arg0->mSize00;
@@ -826,7 +826,7 @@ void func_0020C0D0(f32 *arg0)
 
 extern "C" unsigned int strlen(const char *);
 
-char *func_0020CBA0(char *arg0, char *arg1)
+char *JoinPath20CBA0(char *arg0, char *arg1)
 {
     int i;
     int len;
@@ -881,7 +881,7 @@ extern char data_002ACC90[];
 extern char data_002ACC98[];
 extern char data_002ACCA8[];
 
-void func_0020DCB0(void *arg0Void)
+void PrintHash20DCB0(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     printf(data_002ACC90, *(int *)(arg0 + 0) + 1);
@@ -896,12 +896,12 @@ int atoi(int);
 int atof(int);
 f32 __truncdfsf2(int);
 
-int func_0020CF08()
+int NextTokenInt20CF08()
 {
     return atoi((int)NextToken20CFF0(0, " \t,;\n"));
 }
 
-f32 func_0020CF38()
+f32 NextTokenFloat20CF38()
 {
     char *s = NextToken20CFF0(0, " \t,;\n");
     if (s == 0)
@@ -1125,7 +1125,7 @@ UnkBlock20F068 *func_0020F068(UnkObj20F068 *arg0, Unk8_20F068 *arg1, int arg2)
 
 extern "C" int strcmp(const char *, const char *);
 
-int func_0020CFB8(int arg0, int arg1)
+int StrCmpNull20CFB8(int arg0, int arg1)
 {
     int res;
     if (arg0 == 0)
@@ -1273,7 +1273,7 @@ s8 func_0020C708(const char *arg0, const char *arg1, int arg2)
 }
 #endif
 
-char *func_0020C9E8(const char *fmt, ...)
+char *FormatError20C9E8(const char *fmt, ...)
 {
     char buf[10000];
     memset(buf, 0, 1000);
