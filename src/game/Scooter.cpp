@@ -921,7 +921,7 @@ void func_00174348(Scooter *arg0, f32) // the callers pass the time step; the bo
     arg0->mField94 = sqrtf(dx * dx + dy * dy + dz * dz);
 }
 
-void Vec3Normalize1B50D8(Vec3f *);
+f32 Vec3Normalize1B50D8(Vec3f *);
 extern "C" f32 func_001B1850__Fv(f32);
 f32 FastAtan2_1B1048(f32, f32);
 
@@ -2399,3 +2399,251 @@ void func_00175DF0(void *arg0, Scooter *arg1)
         do { *(int *)((char *)arg0 + 4) |= 0x2000000; } while (0);
     }
 }
+
+// The keys of a path: mCount rows of mStride floats, the first of each row its position along the path.
+struct UnkPathKeysC0
+{
+    u8 mField00;
+    u8 mStride;    // 0x001
+    char pad02[0xA];
+    u16 mCount;    // 0x00C
+    f32 mKeys[1];  // 0x010
+};
+
+struct UnkPath12E408
+{
+    char pad00[0xBC];
+    u16 mKind0BC;            // 0x0BC
+    UnkPathKeysC0 *mKeysC0;  // 0x0C0
+};
+
+extern "C" UnkPath12E408 *GetFieldD8IfFlag1_12E428__12UnkObj12E408(void *); // 0x0012E428
+extern "C" UnkPath12E408 *GetFieldDCIfFlag2_12E408__12UnkObj12E408(void *); // 0x0012E408
+
+static inline void SetVecNeg(Vec3f *d, const Vec3f *a)
+{
+    SetVec(d, -a->x, -a->y, -a->z);
+}
+
+static inline f32 PathStart(UnkPath12E408 *p)
+{
+    return p->mKeysC0->mKeys[0];
+}
+
+static inline f32 *PathRow(UnkPathKeysC0 *k, int i)
+{
+    return &k->mKeys[i * k->mStride];
+}
+
+static inline f32 PathEnd(UnkPath12E408 *p)
+{
+    return *PathRow(p->mKeysC0, p->mKeysC0->mCount - 1);
+}
+
+static inline void SetCoreVelocityX(int ctrl, f32 v)
+{
+    *(f32 *)((char *)ctrl + 8) = v;
+    *(int *)((char *)ctrl + 4) |= 1;
+}
+
+static inline void SetCoreVelocityZ(int ctrl, f32 v)
+{
+    *(f32 *)((char *)ctrl + 0x10) = v;
+    *(int *)((char *)ctrl + 4) |= 4;
+}
+
+void func_0017FBF8(void *arg0, Scooter *arg1); // 0x0017FBF8
+f32 func_00174448(Scooter *arg0, Vec3f *arg1);  // 0x00174448
+
+// 0x00176AA8: the state that follows a path (0x1E4) and goes on to the next or previous one when it ends (kinds 2 and 7)
+void func_00176AA8(void *arg0, Scooter *arg1)
+{
+    Vec3f dir;
+    char hit[0x10];
+    char hit2[0x10];
+    Vec3f q;
+    Vec3f tangent;
+    Vec3f vel;
+    Vec3f up;
+    Vec3f diff;
+    Vec3f axis;
+    f32 dist;
+    f32 dist2;
+
+    if (*(int *)((char *)arg0 + 0x10) == 0)
+    {
+        arg1->mNumQueued224 = 0;
+        arg1->mField210 = -1;
+        do { *(int *)&arg1->mFlags18 |= 0x80; } while (0);
+        do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0017FBF8; } while (0);
+        ((UnkScooterTimer *)((char *)arg1 + 0xA8))->Set(0x80000000, arg1->mParams1C0->mDelay60);
+        ((UnkScooterTimer *)((char *)arg1 + 0xB8))->Set(0x20000000, arg1->mParams1C0->mDelay60);
+        if (*(void **)((char *)arg1 + 0x1E4) != 0)
+        {
+            *(u16 *)((char *)arg1 + 0x1EC) = 0;
+            *(int *)((char *)arg1 + 0x5E0) = 0;
+            f32 v = *(f32 *)((char *)arg1 + 0x90);
+            *(f32 *)((char *)arg1 + 0x564) = *(f32 *)((char *)arg1 + 0x534) * v;
+        }
+        *(int *)((char *)arg1 + 0x680) = 0;
+        *(f32 *)((char *)arg1 + 0x5F4) = 100.0f;
+        *(int *)((char *)arg1 + 0x520) = 0xE6;
+        QueueAnimById11A3E0(arg1->mField1A0, 0x100E6);
+        arg1->mField510 = arg1->mField98;
+        arg1->mField518 = 0;
+    }
+    StopTrail(arg1);
+    func_00175358(arg1);
+    if (*(void **)((char *)arg1 + 0x1E4) != 0)
+    {
+        int end = AdvanceOnPath(arg1, *(f32 *)((char *)arg0 + 8), &q);
+        if (end != 0)
+        {
+            UnkPath12E408 *prev = GetFieldD8IfFlag1_12E428__12UnkObj12E408(*(void **)((char *)arg1 + 0x1E4));
+            UnkPath12E408 *next = GetFieldDCIfFlag2_12E408__12UnkObj12E408(*(void **)((char *)arg1 + 0x1E4));
+            if (end == -1 && prev != 0 && (prev->mKind0BC == 2 || prev->mKind0BC == 7))
+            {
+                *(f32 *)((char *)arg1 + 0x1E8) = PathEnd(prev) - PathStart(*(UnkPath12E408 **)((char *)arg1 + 0x1E4)) + *(f32 *)((char *)arg1 + 0x1E8);
+                *(UnkPath12E408 **)((char *)arg1 + 0x1E4) = prev;
+                *(u16 *)((char *)arg1 + 0x1EC) = 0;
+            }
+            else if (end == 1 && next != 0 && (next->mKind0BC == 2 || next->mKind0BC == 7))
+            {
+                *(f32 *)((char *)arg1 + 0x1E8) = PathStart(next) - PathEnd(*(UnkPath12E408 **)((char *)arg1 + 0x1E4)) + *(f32 *)((char *)arg1 + 0x1E8);
+                *(UnkPath12E408 **)((char *)arg1 + 0x1E4) = next;
+                *(u16 *)((char *)arg1 + 0x1EC) = 0;
+            }
+            else
+                *(void **)((char *)arg1 + 0x1E4) = 0;
+        }
+        if (*(void **)((char *)arg1 + 0x1E4) != 0)
+        {
+            func_0012E2D8__FP12UnkObj12E280ii(*(void **)((char *)arg1 + 0x1E4), (u16 *)((char *)arg1 + 0x1EC), &tangent, *(f32 *)((char *)arg1 + 0x1E8));
+            SetVec(&up, -tangent.z, -tangent.y, tangent.x);
+            Vec3Normalize1B50D8(&up);
+            SetVec(&axis, 0.0f, 1.0f, 0.0f);
+            f32 before = func_00174448(arg1, &axis);
+            SetVecSub(&diff, &up, (Vec3f *)((char *)arg1 + 0xD4));
+            AddVecTimes((Vec3f *)((char *)arg1 + 0xD4), &diff, *(f32 *)((char *)arg1->mState208 + 8) * 10.0f);
+            Vec3Normalize1B50D8((Vec3f *)((char *)arg1 + 0xD4));
+            arg1->mField98 += func_00174448(arg1, &axis) - before;
+            SetVecScaled(&q, &q, &up, 0.5f);
+            SetVecSubTimes(&vel, &q, &arg1->mPos78, 15.0f);
+            SetCoreVelocityX(arg1->mField1CC, vel.x);
+            SetCoreVelocityZ(arg1->mField1CC, vel.z);
+            UnkPath12E408 *near = (UnkPath12E408 *)arg1->mField52C;
+            if (near != 0 && near->mKind0BC == 2 && *(f32 *)((char *)arg1 + 0x88) < 0.0f)
+                *(int *)((char *)arg1 + 0x5E0) = 1;
+        }
+    }
+    dist = 100.0f;
+    SetVec(&dir, 0.0f, -1.0f, 0.0f);
+    func_001734C0(arg1, &arg1->mPos78, &dir, &dist, hit);
+    *(f32 *)((char *)arg1 + 0x18C) = dist;
+    dist2 = 100.0f;
+    SetVecNeg(&dir, (Vec3f *)((char *)arg1 + 0xD4));
+    func_001734C0(arg1, &arg1->mPos78, &dir, &dist2, hit2);
+    func_00175DF0(arg0, arg1);
+}
+
+static inline f32 AbsOf(f32 v)
+{
+    if (!(v >= 0.0f))
+        v = -v;
+    return v;
+}
+
+// d = a without its part along n
+static inline void SetVecSubTimesOf(Vec3f *d, const Vec3f *a, const Vec3f *b, f32 t)
+{
+    SetVec(d, a->x - t * b->x, a->y - t * b->y, a->z - t * b->z);
+}
+
+static inline f32 SpeedFactor(Scooter *s)
+{
+    f32 f = 1.0f;
+    if (s->mFlags18 & 0x400)
+        f = s->mParams1C0->mAdrenaline158;
+    if (*(f32 *)((char *)s + 0x63C) > 0.0f)
+        f *= *(f32 *)((char *)s + 0x64C);
+    return f;
+}
+
+#ifdef NON_MATCHING
+// 0x001775C0: the landing: keeps the state if the scooter is aligned with the ground and with its movement ("align", "fwd", "bwd", "maxspeed")
+// Not matched: ours has 368 instructions and the game 381. The game reads values again that our second CSE pass keeps: p after the copy, the
+// constant 0.0f, and the normal in the block after the condition. Tried the forms of the copy, of the absolute value and of the sound loop,
+// statement barriers, the passes off one at a time (scratch_cc.py --cflag) and cpp_permute.
+void func_001775C0(void *arg0, Scooter *arg1)
+{
+    Vec3f flat;
+    Vec3f down;
+    Vec3f normal;
+    Vec3f p;
+    Vec3f side;
+    f32 dist;
+
+    Vec3f *vel = (Vec3f *)((char *)arg1 + 0x84);
+    Vec3Normalize1B50D8((Vec3f *)((char *)arg1 + 0xD4));
+    CastAlongDown(arg1, &p);
+    SetVec(&down, 0.01f, -1.0f, 0.01f);
+    Vec3Normalize1B50D8(&down);
+    func_001734C0(arg1, &arg1->mPos78, &down, &dist, &normal);
+    SetVecSubTimesOf(&flat, vel, &normal, DotVec(vel, &normal));
+    f32 speed = Vec3Normalize1B50D8(&flat);
+    do { func_001BC438(arg1->mField1A8, 0.2f, AbsOf(vel->y) * 0.5f); } while (0);
+    *(f32 *)((char *)arg1 + 0xA0) = arg1->mField9C * (*(f32 *)((char *)arg1 + 0x90) / (*(f32 *)((char *)arg1 + 0xC8) * SpeedFactor(arg1) * arg1->mParams1C0->mField7C)) * -0.43633235f;
+    if (*(char **)((char *)arg1 + 0x190) != 0)
+    {
+        int kind = *(u8 *)(*(char **)((char *)arg1 + 0x190) + 0x6F);
+        SoundEffect **snd = (SoundEffect **)((char *)arg1 + 0x348);
+        for (int i = 0; i < arg1->mParams1C0->mNumLandSounds384[kind]; i++, snd++)
+        {
+            (*snd)->SetSoundId(arg1->mParams1C0->mLandSounds3E4[kind + i]);
+            CopyVec((Vec3f *)(*snd), &arg1->mPos78);
+            (*snd)->Start1419A0(0);
+        }
+    }
+    f32 along;
+    if ((DotVec(&normal, (Vec3f *)((char *)arg1 + 0xF0)) > arg1->mParams1C0->mAlignA4 || *(f32 *)((char *)arg1 + 0x5F4) < arg1->mParams1C0->mSafeTimeAC)
+        && ((along = DotVec(&flat, (Vec3f *)((char *)arg1 + 0x100))) > arg1->mParams1C0->mFwd98 || along < -arg1->mParams1C0->mBwd9C || speed < arg1->mParams1C0->mMaxSpeedA0))
+    {
+        Vec3f *v84 = (Vec3f *)((char *)arg1 + 0x84);
+        SetVecSubTimesOf(&p, v84, &normal, DotVec(&normal, v84));
+        SetVecCross(&side, (Vec3f *)((char *)arg1 + 0x100), &normal);
+        SetVecSubTimesOf(&p, &p, &side, DotVec(&side, &p));
+        SetCoreVelocity(arg1->mField1CC, &p);
+        if (along < -arg1->mParams1C0->mBwd9C && speed > 0.5f)
+        {
+            if (DotVec(&flat, (Vec3f *)((char *)arg1 + 0xE0)) > 0.0f)
+                QueueAnimById11A3E0(arg1->mField1A0, 0x10D1);
+            else
+                QueueAnimById11A3E0(arg1->mField1A0, 0x10D2);
+            if (*(f32 *)((char *)arg1 + 0x94) > 1.5f)
+                arg1->mField98 = func_00174448(arg1, &p);
+        }
+        else if (*(int *)((char *)arg1 + 0x520) == 0x6E)
+        {
+            QueueAnimById11A3E0(arg1->mField1A0, 0x110A0);
+            int snd = ((int (*)(void *, int))func_0011A940)(arg1->mField368, 6);
+            if (snd != 0)
+            {
+                arg1->mField370->Release141A18();
+                arg1->mField370->SetSoundId(snd);
+                arg1->mField370->Start1419A0(0);
+            }
+        }
+        else
+            QueueAnimById11A3E0(arg1->mField1A0, 0x110A1);
+        int trick = *(int *)((char *)arg1 + 0x218);
+        if (trick >= 0 || (trick = *(int *)((char *)arg1 + 0x220)) >= 0)
+            func_001733A0(arg1, trick);
+    }
+    else
+    {
+        do { *(int *)((char *)arg0 + 4) |= 0x2000000; } while (0);
+        *(int *)((char *)arg0 + 0x24) = 0;
+    }
+    *(int *)((char *)arg0 + 4) &= ~0x4000000;
+}
+#endif

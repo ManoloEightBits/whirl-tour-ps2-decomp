@@ -962,4 +962,8 @@ False positives: a register read before it is written inside the callee, such as
   inline reading the field itself the local is dead and GCC loads it later (15 differing lines, 2 with the parameter).
 - **An address computed after a store is a pointer declared after it.** `Vec3f *pos = &s->mPos78;` below the flag update closed the last 2 lines of
   `0x00175DF0`; at the top of the block the `addiu` comes out before the load of the flags.
+- **The components of a vector passed as `-*(f32 *)(s + 0xD4)`... lose the pointer the game keeps** (`addiu $s6, $s2, 0xD4`, `0x4($s6)`): write an inline that
+  takes the vector (`SetVecNeg(&dir, v)`). In `0x00176AA8` this one line also fixed the spill of `$a0`: 84 differing lines to 12.
+- **`x = (a - b) + x`, not `x += a - b`,** when the game adds the old value last (`add.s $f0, $f0, $f2`, `0x00176AA8`).
+- **`addu` with the index first (`addu $v0, $v0, $v1`) in `keys[i * stride]`:** a function that returns the address of the row (`PathRow`), dereferenced by the caller.
 - **Flags changed with a mask: `int`, not `u32`.** On a `u32` field `& ~2` loads `0xFFFFFFFD` with `lui`/`ori` instead of `addiu -3`.
