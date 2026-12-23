@@ -517,25 +517,22 @@ extern int data_0027E32C;
 extern char data_0027FD48[];
 extern int data_0027F940;
 
-#ifdef NON_MATCHING
 int sceCdMmode(int arg0)
 {
-    if (func_00243E98(0x22) != 0)
+    int *mode = &data_0027F940;
+    if (func_00243E98(0x22) == 0)
+        return 0;
+    data_0027F940 = arg0;
+    sceSifWriteBackDCache(mode, 4);
+    if (sceSifCallRpc(data_0027FD48, 0x22, 0, mode, 4, data_0027F500, 4, 0, 0) < 0)
     {
-        data_0027F940 = arg0;
-        sceSifWriteBackDCache(&data_0027F940, 4);
-        if (sceSifCallRpc(data_0027FD48, 0x22, 0, &data_0027F940, 4, data_0027F500, 4, 0, 0) < 0)
-        {
-            SignalSema(data_0027E32C);
-            return 0;
-        }
-        int res = *(int *)((u32)data_0027F500 | 0x20000000);
         SignalSema(data_0027E32C);
-        return res;
+        return 0;
     }
-    return 0;
+    int res = *(int *)((u32)data_0027F500 | 0x20000000);
+    SignalSema(data_0027E32C);
+    return res;
 }
-#endif
 
 #ifdef NON_MATCHING
 void func_002465C8(volatile u32 *arg0, int arg1, int arg2)
@@ -891,3 +888,107 @@ f32 func_00247170(f32 x)
         return -func_002484C0(y[0], y[1]);
     }
 }
+
+int func_00243E28(int); // 0x00243E28
+void sceSifInitRpc(int); // 0x0023B300
+extern "C" int GetThreadId(); // 0x00239850
+int sceSifBindRpc(void *, int, int); // 0x0023B970
+extern "C" void func_00243650(); // 0x00243650
+void func_002436E8(); // 0x002436E8
+void func_00243818(); // 0x00243818
+extern int data_002B8C50;
+extern volatile int data_0027E320;
+extern volatile int data_0027E324;
+extern volatile int data_0027E328;
+extern int data_0027E334;
+extern int data_0027E338;
+extern int data_0027E33C;
+extern int data_0027E340;
+extern int data_0027E344;
+extern int data_0027E348;
+extern int data_0027E34C;
+extern int data_0027E350;
+extern int data_002B8E68[];
+extern int data_002B8EC0;
+
+#ifdef NON_MATCHING
+// 0x00244008: 184 instructions as the game; the group of stores after GetThreadId comes out in another order.
+int func_00244008(int mode)
+{
+    if (func_00243E28(1) != 0)
+        return 0;
+    sceSifInitRpc(0);
+    data_002B8C50 = GetThreadId();
+    data_0027E324 = 1;
+    data_0027E350++;
+    data_0027E34C = -1;
+    data_0027E334 = 0;
+    data_0027E344 = -1;
+    data_0027E348 = -1;
+    data_0027E338 = -1;
+    data_0027E340 = -1;
+    data_0027E33C = -1;
+    int *argument = &data_002B8EC0;
+    int *client = data_002B8E68;
+    char *reply;
+    while (1)
+    {
+        int error = sceSifBindRpc(client, 0x80000592, 0);
+        if (error < 0)
+        {
+            if (data_0027E310 > 0)
+                ((void (*)(const char *, int, int))func_0023B2A0)("Libcdvd bind err %d CD_Init %d\n", error, data_0027E350);
+            int wait = 0x100000;
+            while (wait-- != 0)
+                ;
+            continue;
+        }
+        if (client[9] != 0)
+        {
+            data_002B8EC0 = mode;
+            data_0027E34C = 0;
+            sceSifWriteBackDCache(argument, 4);
+            reply = data_0027F500;
+            if (sceSifCallRpc(client, 0, 0, argument, 4, reply, 0x10, 0, 0) < 0)
+            {
+                data_0027E324 = 0;
+                return 0;
+            }
+            break;
+        }
+        int wait = 0x100000;
+        while (wait-- != 0)
+            ;
+    }
+    int first = *(int *)((u32)(reply + 4) | 0x20000000);
+    int second = *(int *)((u32)(reply + 8) | 0x20000000);
+    int kind = *(int *)((u32)(reply + 0xC) | 0x20000000);
+    int result = 1;
+    if (kind != 0xFF)
+    {
+        if (kind == 0xFE)
+            data_0027E310 = 1;
+        else if (first / 256 < 2 || second / 256 < 2)
+            result = 2;
+    }
+    data_0027E324 = 0;
+    switch (mode)
+    {
+    case 5:
+        if (data_0027E310 > 0)
+            func_0023B2A0((void *)"Libcdvd Exit\n");
+        func_002436E8();
+        data_0027E328 = -1;
+        *(volatile int *)&data_0027E32C = -1;
+        data_0027E320 = -1;
+        break;
+    case 0:
+    case 1:
+    default:
+        func_00243650();
+        func_00243818();
+        break;
+    }
+    return result;
+}
+#endif

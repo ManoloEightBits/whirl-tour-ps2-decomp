@@ -1301,3 +1301,14 @@ From the sixteenth round:
 - **The end of a local buffer copied to a register before a loop:** write `buf + 308` in both tests, without a pointer variable (`0x00234C60`).
 - **Check the order of the hardware register writes after `cpp_permute.py`:** it moved three of them in `0x00252218` to get closer, and that is not what the game does.
 - **Never run two searches on functions of the same file at once:** each writes the file back, and the first result is lost (`0x0024F010`; `verify.py` caught it).
+
+From the seventeenth round:
+
+- **RPC packet, store of a constant and of an address:** the game order of `addiu $v0,$zero,4` and `daddu $a0` tells which field is written first; size before result
+  pointer in `0x0023E750`, `0x0023ED38` and `0x0023DEA0`. That order also changed the registers of the whole function.
+- **`lwl`/`lwr` only for the last word of a copied block, with a test of `& 7` before the loop:** assign a struct of `char[N]`, not of `int`, and not `memcpy` (`0x0023FEA8`).
+- **`&global` in a register before the first call:** a local pointer declared at the top, used for the calls, while the store uses the global (`sceCdMmode`).
+- **`lw` of a global left out of the `jal` slot, with a `nop` in it:** the global is `volatile` (semaphore ids, counters that an interrupt changes: `0x0023A510`).
+- **`slt -1,x` and `movn` for "negative or zero":** `int status = 0; if (r < 0) status = r; return status;`. `r < 0 ? r : 0` becomes a minimum (`0x0023E2F0`).
+- **A parameter that is not needed any more is reused as the counter:** `size` in both branches of `0x0023A510` gives the two saved registers (42 lines to 10).
+- **An address added to a field:** `field + (int)pointer` and `pointer + field` load in a different order (`0x0023A510`).

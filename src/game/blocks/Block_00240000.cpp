@@ -771,3 +771,138 @@ int sceSifRebootIop(char *path)
     *out = 0;
     return func_00240838(command, 0);
 }
+
+struct UnkFile243880
+{
+    char mBytes[0x24];
+};
+
+struct UnkPacket243880
+{
+    char mFile00[0x24];
+    char mPath24[0x100];
+    void *mSelf124;
+};
+
+int sceSifCallRpc(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
+void sceSifWriteBackDCache(void *, int); // 0x00241790
+extern int data_0027E31C;
+extern int data_0027E340;
+extern int data_002B8E40[];
+extern int data_002B8E00;
+extern UnkPacket243880 data_002B8CC0;
+
+#ifdef NON_MATCHING
+// 0x00243880: 193 instructions, game 191: two alignment nops too many (from the do/while (0), which gives the registers).
+int func_00243880(int *file, const char *path)
+{
+    func_00243650();
+    if (*(volatile int *)&data_0027E328 != PollSema(*(volatile int *)&data_0027E328))
+        return 0;
+    data_0027E31C = 1;
+    ReferThreadStatus(data_002B8C50, data_002B8C58);
+    if (func_00243D88(1) != 0)
+    {
+        SignalSema(*(volatile int *)&data_0027E328);
+        return 0;
+    }
+    sceSifInitRpc(0);
+    if (data_0027E340 < 0)
+    {
+        while (1)
+        {
+            if (sceSifBindRpc(data_002B8E40, 0x80000597, 0) < 0)
+            {
+                if (data_0027E310 > 0)
+                    func_0023B2A0((void *)"Libcdvd bind err CdSearchFile\n");
+                int wait = 0x100000;
+                while (wait-- != 0)
+                    ;
+                continue;
+            }
+            if (data_002B8E40[9] != 0)
+                break;
+            int wait = 0x100000;
+            while (wait-- != 0)
+                ;
+        }
+        do
+        {
+            data_0027E340 = 0;
+        } while (0);
+    }
+    int i;
+    for (i = 0; i < 0x100; i++)
+    {
+        if ((data_002B8CC0.mPath24[i] = path[i]) == 0)
+            break;
+    }
+    if (i == 0x100)
+        data_002B8CC0.mPath24[0xFF] = 0;
+    data_002B8CC0.mSelf124 = &data_002B8CC0;
+    if (data_0027E310 > 0)
+        ((void (*)(const char *, char *))func_0023B2A0)("ee call cmd search %s\n", data_002B8CC0.mPath24);
+    sceSifWriteBackDCache(&data_002B8CC0, 0x128);
+    if (sceSifCallRpc(data_002B8E40, 0, 0, &data_002B8CC0, 0x128, &data_002B8E00, 4, 0, 0) < 0)
+    {
+        SignalSema(*(volatile int *)&data_0027E328);
+        return 0;
+    }
+    *(UnkFile243880 *)file = *(UnkFile243880 *)((u32)&data_002B8CC0 | 0x20000000);
+    if (data_0027E310 > 0)
+        ((void (*)(const char *, int *))func_0023B2A0)("search name %s\n", file + 2);
+    if (data_0027E310 > 0)
+        ((void (*)(const char *, int))func_0023B2A0)("search size %d\n", file[1]);
+    if (data_0027E310 > 0)
+        ((void (*)(const char *, int))func_0023B2A0)("search loc lbn %d\n", file[0]);
+    int result = *(int *)((u32)&data_002B8E00 | 0x20000000);
+    SignalSema(*(volatile int *)&data_0027E328);
+    return result;
+}
+#endif
+
+extern "C" void func_00239810(int); // 0x00239810
+extern "C" void func_00239890(int); // 0x00239890
+extern "C" void func_002398D0(int); // 0x002398D0
+extern "C" void func_0023B268(const char *, ...); // 0x0023B268
+
+struct UnkRequest240BB8
+{
+    u8 mKind00;
+    u8 mThread01;
+};
+
+struct UnkQueue240BB8
+{
+    int mNext00;
+    int mField04;
+    UnkRequest240BB8 mRequests08[0x200];
+};
+
+#ifdef NON_MATCHING
+// 0x00240BB8: one nop too many and the index in $v0, not $v1.
+void func_00240BB8(UnkQueue240BB8 *queue)
+{
+    for (;;)
+    {
+        WaitSema(data_002B8570);
+        int index = queue->mNext00 & 0x1FF;
+        queue->mNext00 = index + 1;
+        switch (queue->mRequests08[index].mKind00)
+        {
+        case 0:
+            func_00239890(queue->mRequests08[index].mThread01);
+            break;
+        case 1:
+            func_00239810(queue->mRequests08[index].mThread01);
+            break;
+        case 2:
+            func_002398D0(queue->mRequests08[index].mThread01);
+            break;
+        default:
+            func_0023B268("## internel error in libkernl.a!\n");
+            break;
+        }
+    }
+}
+#endif

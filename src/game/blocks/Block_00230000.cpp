@@ -42,7 +42,7 @@ int init_signal_r(UnkReent *);
 
 int strtod_r(UnkReent *, int, int);
 
-int strtok_r(int, int, int);
+extern "C" char *strtok_r(char *, const char *, char **);
 
 int __truncdfsf2(int);
 
@@ -160,7 +160,7 @@ int strtod(int a, int b) { return strtod_r(_impure_ptr, a, b); }
 
 int strtof(int a, int b) { return __truncdfsf2(strtod(a, b)); }
 
-int func_00233090(int a, int b) { return strtok_r(a, b, (int)_impure_ptr + 0x5C); }
+int func_00233090(int a, int b) { return (int)strtok_r((char *)a, (const char *)b, (char **)((int)_impure_ptr + 0x5C)); }
 
 int func_00237690(int, int *); // 0x00237690
 
@@ -333,5 +333,44 @@ int DispatchSignal_r(UnkReent *arg0, int arg1)
         fn(arg1);
         return 0;
     }
+    }
+}
+
+extern "C" char *strtok_r(char *s, const char *delim, char **last)
+{
+    const char *d;
+    int c;
+    int sc;
+    if (s == 0 && (s = *last) == 0)
+        return 0;
+again:
+    c = *s++;
+    for (d = delim; (sc = *d++) != 0;)
+    {
+        if (c == sc)
+            goto again;
+    }
+    if (c == 0)
+    {
+        *last = 0;
+        return 0;
+    }
+    char *token = s - 1;
+    for (;;)
+    {
+        c = *s++;
+        d = delim;
+        do
+        {
+            if ((sc = *d++) == c)
+            {
+                if (sc == 0)
+                    s = 0;
+                else
+                    s[-1] = 0;
+                *last = s;
+                return token;
+            }
+        } while (sc != 0);
     }
 }

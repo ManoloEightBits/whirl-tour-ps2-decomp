@@ -573,3 +573,58 @@ void func_002543A0(u64 *arg0)
     struct S8 { char d[8]; };
     *(S8 *)&data_002809F0 = *(S8 *)arg0;
 }
+
+struct UnkThread254040
+{
+    int mField00;
+    void (*mEntry04)();
+    void *mStack08;
+    int mStackSize0C;
+    void *mField10;
+    int mField14;
+    int mPad18[2];
+};
+
+extern "C" int func_00253E88(...); // 0x00253E88
+extern "C" int func_00239760(void *); // 0x00239760
+extern "C" int func_00239780(int, int); // 0x00239780
+extern "C" int printf(const char *, ...);
+extern int data_002809BC;
+extern int data_002809C0;
+extern int data_002809C4;
+extern int data_002809C8;
+extern int data_002809CC;
+extern int data_002809D0;
+extern int data_002809D4;
+extern int data_002809D8;
+extern int data_002809DC;
+extern char data_002B8E70[];
+extern char data_002BB4C0[];
+
+int func_00254040(int priority)
+{
+    UnkThread254040 thread;
+    int id[4];
+    data_002809BC = 0;
+    data_002809C0 = 0;
+    data_002809C4 = 0;
+    data_002809C8 = 0;
+    data_002809CC = 0;
+    data_002809D0 = 0;
+    data_002809D4 = 0;
+    data_002809D8 = 0;
+    data_002809DC = 0;
+    func_00253E88(1, 0xE620);
+    thread.mEntry04 = func_00254118;
+    thread.mStack08 = data_002BB4C0;
+    thread.mStackSize0C = 0x1000;
+    thread.mField14 = priority;
+    thread.mField10 = data_002B8E70;
+    id[0] = func_00239760(&thread);
+    if (func_00239780(id[0], 0) < 0)
+    {
+        printf("Can't start thread for streaming.\n");
+        return -1;
+    }
+    return id[0];
+}

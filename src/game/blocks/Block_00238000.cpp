@@ -1484,3 +1484,126 @@ UnkBig238300 *func_00238300(void *arg0, UnkBig238300 *longer, UnkBig238300 *shor
     result->mCount10 = count;
     return result;
 }
+
+extern int data_002AF0A0[];
+UnkBigint238038 *func_00238300(int, UnkBigint238038 *, UnkBigint238038 *); // 0x00238300
+
+UnkBigint238038 *func_00238530(int reent, UnkBigint238038 *value, int power)
+{
+    int low = power & 3;
+    if (low != 0)
+        value = func_00237F20(reent, value, data_002AF0A0[low - 1], 0);
+    power >>= 2;
+    if (power == 0)
+        return value;
+    UnkBigint238038 *square = *(UnkBigint238038 **)(reent + 0x48);
+    if (square == 0)
+    {
+        square = *(UnkBigint238038 **)(reent + 0x48) = (UnkBigint238038 *)func_002382C8(reent, 0x271);
+        *(UnkBigint238038 **)square = 0;
+    }
+    for (;;)
+    {
+        if (power & 1)
+        {
+            UnkBigint238038 *product = func_00238300(reent, value, square);
+            PushFreeBlock237EF0((UnkPool237EF0 *)reent, (UnkLink237EF0 *)value);
+            value = product;
+        }
+        power >>= 1;
+        if (power == 0)
+            break;
+        UnkBigint238038 *next = *(UnkBigint238038 **)square;
+        if (next == 0)
+        {
+            next = *(UnkBigint238038 **)square = func_00238300(reent, square, square);
+            *(UnkBigint238038 **)next = 0;
+        }
+        square = next;
+    }
+    return value;
+}
+
+extern "C" double dpmul(double, double);
+extern double data_002AF0B0[];
+
+double func_00238DF8(int power)
+{
+    double value = 1.0;
+    if (power < 24)
+        return data_002AF0B0[power];
+    for (; power > 0; power--)
+        value *= 10.0;
+    return value;
+}
+
+struct UnkPacket23A510
+{
+    u16 mSize00;
+    char mPad02[0xA];
+    u8 mData0C[1];
+};
+
+struct UnkTty23A510
+{
+    int mSocket00;
+    volatile int mOutLeft04;
+    volatile int mInSize08;
+    volatile int mBusy0C;
+    u8 *mOut10;
+    u8 *mPacket14;
+    UnkRing23A490 *mRing18;
+};
+
+int func_00240FE0(int, int, u16); // 0x00240FE0
+int func_00241018(int, int, u16); // 0x00241018
+
+void func_0023A510(int event, int size, UnkTty23A510 *tty)
+{
+    switch (event)
+    {
+    case 1:
+    case 2:
+        if (size != 0)
+        {
+            if ((u32)(tty->mInSize08 + size) > 0x140)
+                func_0023B268("TTY: packet size larger than expect\n");
+            int offset = tty->mInSize08;
+            size = func_00240FE0(tty->mSocket00, (int)(tty->mPacket14 + offset), size);
+            if (size < 0)
+                func_0023B268("TTY: receive error");
+            tty->mInSize08 += size;
+        }
+        else
+        {
+            UnkPacket23A510 *packet = (UnkPacket23A510 *)tty->mPacket14;
+            size = 0xC;
+            for (; size < packet->mSize00; size++)
+            {
+                *tty->mRing18->mTail0C = tty->mPacket14[size];
+                RingAdvanceTail23A490(tty->mRing18);
+            }
+            tty->mInSize08 = 0;
+        }
+        break;
+    case 3:
+        int sent;
+        sent = func_00241018(tty->mSocket00, (int)tty->mOut10, tty->mOutLeft04);
+        if (sent < 0)
+        {
+            func_0023B268("TTY: send err %d\n", sent);
+            tty->mBusy0C = 0;
+        }
+        else
+        {
+            tty->mOut10 += sent;
+            tty->mOutLeft04 -= sent;
+        }
+        break;
+    case 4:
+        if (tty->mOutLeft04 != 0)
+            func_0023B268("TTY: err ti->wlen=%08x\n", tty->mOutLeft04);
+        tty->mBusy0C = 0;
+        break;
+    }
+}

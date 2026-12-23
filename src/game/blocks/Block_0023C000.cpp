@@ -607,3 +607,591 @@ s64 func_0023EFC8(int arg0, s64 arg1, int arg2)
     return result;
 }
 #endif
+
+struct UnkPacket23DEA0
+{
+    int mSema00;
+    int *mResult04;
+    int mResultSize08;
+    char mPath0C[0x400];
+    char mName40C[0x400];
+    char mIn80C[0x400];
+    int mInSizeC0C;
+};
+
+int func_0023DEA0(const char *path, const char *name, const char *in, int count)
+{
+    int result;
+    UnkPacket23DEA0 *packet = (UnkPacket23DEA0 *)data_002B69C0;
+    SemaParam23E110 sema;
+    ((void (*)(int))WaitFileSema23C7C8)(0xE);
+    if (data_0027E2D0 == 0)
+        InitFileRpc23C808();
+    int i;
+    for (i = 0; i < 0x400; i++)
+    {
+        if ((packet->mPath0C[i] = path[i]) == 0)
+            break;
+    }
+    if (i == 0x400)
+        packet->mPath0C[0x3FF] = 0;
+    if (name == 0)
+    {
+        packet->mName40C[0] = 0;
+    }
+    else
+    {
+        int j;
+        for (j = 0; j < 0x400; j++)
+        {
+            if ((packet->mName40C[j] = name[j]) == 0)
+                break;
+        }
+        if (j == 0x400)
+            packet->mName40C[0x3FF] = 0;
+    }
+    if (count > 0x400)
+    {
+        SignalFileSema23C7F8();
+        return -7;
+    }
+    for (int k = 0; k < count; k++)
+        packet->mIn80C[k] = in[k];
+    packet->mInSizeC0C = count;
+    sema.maxCount = 1;
+    sema.initCount = 0;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    packet->mResultSize08 = 4;
+    packet->mResult04 = &result;
+    packet->mSema00 = id;
+    sceSifWriteBackDCache(data_002B69C0, 0xC10);
+    if (sceSifCallRpc(data_002B7C80, 0xE, 0, data_002B69C0, 0xC10, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    return result;
+}
+
+struct UnkBlock23E750
+{
+    int mWords[0x10];
+};
+
+struct UnkPacket23E750
+{
+    int mSema00;
+    int *mResult04;
+    int mResultSize08;
+    int mField0C;
+    UnkBlock23E750 mBlock10;
+    u8 mPath50[0x400];
+};
+
+int func_0023E750(const u8 *path, const UnkBlock23E750 *block, int arg2)
+{
+    int result;
+    UnkPacket23E750 *packet = (UnkPacket23E750 *)data_002B69C0;
+    SemaParam23E110 sema;
+    ((void (*)(int))WaitFileSema23C7C8)(0xD);
+    if (data_0027E2D0 == 0)
+        InitFileRpc23C808();
+    int i;
+    for (i = 0; i < 0x400; i++)
+    {
+        if ((packet->mPath50[i] = path[i]) == 0)
+            break;
+    }
+    if (i == 0x400)
+    {
+        packet->mPath50[0x3FF] = 0;
+        i = 0x3FF;
+    }
+    packet->mBlock10 = *block;
+    packet->mField0C = arg2;
+    sema.maxCount = 1;
+    sema.initCount = 0;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    packet->mResultSize08 = 4;
+    packet->mResult04 = &result;
+    packet->mSema00 = id;
+    sceSifWriteBackDCache(data_002B69C0, 0x450);
+    if (sceSifCallRpc(data_002B7C80, 0xD, 0, data_002B69C0, i + 0x51, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    return result;
+}
+
+struct UnkPacket23EBA0
+{
+    int mSema00;
+    int *mResult04;
+    int mResultSize08;
+    int mField0C;
+    int mField10;
+    char mPath14[0x400];
+};
+
+int func_0023EBA0(const char *path, int arg1)
+{
+    int result;
+    UnkPacket23EBA0 *packet = (UnkPacket23EBA0 *)data_002B69C0;
+    SemaParam23E110 sema;
+    ((void (*)(int))WaitFileSema23C7C8)(0x13);
+    if (data_0027E2D0 == 0)
+        InitFileRpc23C808();
+    int i;
+    for (i = 0; i < 0x400; i++)
+    {
+        if ((packet->mPath14[i] = path[i]) == 0)
+            break;
+    }
+    if (i == 0x400)
+        packet->mPath14[0x3FF] = 0;
+    packet->mField10 = arg1;
+    sema.maxCount = 1;
+    sema.initCount = 0;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    packet->mResult04 = &result;
+    packet->mSema00 = id;
+    packet->mResultSize08 = 4;
+    if (sceSifCallRpc(data_002B7C80, 0x13, 0, data_002B69C0, 0x414, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    return result;
+}
+
+struct UnkPacket23ED38
+{
+    int mSema00;
+    int *mResult04;
+    int mResultSize08;
+    char mPath0C[0x400];
+    char mName40C[0x400];
+    char mIn80C[0x400];
+    int mFieldC0C;
+    int mInSizeC10;
+};
+
+int func_0023ED38(const char *path, const char *name, int arg2, const char *in, int count)
+{
+    int result;
+    UnkPacket23ED38 *packet = (UnkPacket23ED38 *)data_002B69C0;
+    SemaParam23E110 sema;
+    ((void (*)(int))WaitFileSema23C7C8)(0x14);
+    if (data_0027E2D0 == 0)
+        InitFileRpc23C808();
+    int i;
+    for (i = 0; i < 0x400; i++)
+    {
+        if ((packet->mPath0C[i] = path[i]) == 0)
+            break;
+    }
+    if (i == 0x400)
+        packet->mPath0C[0x3FF] = 0;
+    int j;
+    for (j = 0; j < 0x400; j++)
+    {
+        if ((packet->mName40C[j] = name[j]) == 0)
+            break;
+    }
+    if (j == 0x400)
+        packet->mName40C[0x3FF] = 0;
+    if (count > 0x400)
+    {
+        SignalFileSema23C7F8();
+        return -7;
+    }
+    for (int k = 0; k < count; k++)
+        packet->mIn80C[k] = in[k];
+    packet->mInSizeC10 = count;
+    packet->mFieldC0C = arg2;
+    sema.maxCount = 1;
+    sema.initCount = 0;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    packet->mResultSize08 = 4;
+    packet->mResult04 = &result;
+    packet->mSema00 = id;
+    sceSifWriteBackDCache(data_002B69C0, 0xC14);
+    if (sceSifCallRpc(data_002B7C80, 0x14, 0, data_002B69C0, 0xC14, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    return result;
+}
+
+struct UnkPacket23F610
+{
+    int mSema00;
+    int *mResult04;
+    int mResultSize08;
+    u32 mOutSize0C;
+    void *mOut10;
+    char mPath14[0x7F8];
+};
+
+int func_0023F610(const char *path, void *out, u32 size)
+{
+    int result;
+    UnkPacket23F610 *packet = (UnkPacket23F610 *)data_002B69C0;
+    SemaParam23E110 sema;
+    ((void (*)(int))WaitFileSema23C7C8)(0x11);
+    if (data_0027E2D0 == 0)
+        InitFileRpc23C808();
+    int i;
+    for (i = 0; i < 0x400; i++)
+    {
+        if ((packet->mPath14[i] = path[i]) == 0)
+            break;
+    }
+    if (i == 0x400)
+        packet->mPath14[0x3FF] = 0;
+    if (size >= 0x400)
+        size = 0x3FF;
+    packet->mOut10 = out;
+    packet->mOutSize0C = size;
+    sceSifWriteBackDCache(out, size);
+    sema.initCount = 0;
+    sema.maxCount = 1;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    packet->mResult04 = &result;
+    packet->mSema00 = id;
+    packet->mResultSize08 = 4;
+    if (sceSifCallRpc(data_002B7C80, 0x19, 0, data_002B69C0, 0x80C, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    return result;
+}
+
+int func_0023FAD8(); // 0x0023FAD8
+int func_0023FBD8(); // 0x0023FBD8
+extern u8 data_002B80C0[];
+
+struct UnkBlock23FEA8
+{
+    char mBytes[0xFC];
+};
+
+struct UnkPacket23FEA8
+{
+    int mField00;
+    int mSize04;
+    char mPad08[0xFC];
+    UnkBlock23FEA8 mBlock104;
+};
+
+extern UnkPacket23FEA8 data_002B7EC0;
+
+int func_0023FEA8(int arg0, int size, const void *in, int *out)
+{
+    if (func_0023FAD8() < 0)
+        return -0x10000;
+    if (func_0023FBD8() != 0)
+        return -0x10004;
+    data_002B7EC0.mField00 = arg0;
+    if (in != 0)
+    {
+        if (size > 0xFC)
+        {
+            data_002B7EC0.mBlock104 = *(const UnkBlock23FEA8 *)in;
+            data_002B7EC0.mSize04 = 0xFC;
+        }
+        else
+        {
+            memcpy(&data_002B7EC0.mBlock104, in, size);
+            data_002B7EC0.mSize04 = size;
+        }
+    }
+    else
+    {
+        data_002B7EC0.mSize04 = 0;
+    }
+    if (sceSifCallRpc(data_002B80C0, 7, 0, &data_002B7EC0, 0x200, &data_002B7EC0, 8, 0, 0) < 0)
+        return -0x10001;
+    int code = data_002B7EC0.mField00;
+    *out = data_002B7EC0.mSize04;
+    return code;
+}
+
+struct UnkPacket23DCD0
+{
+    int mSema00;
+    int *mResult04;
+    int mResultSize08;
+    int mField0C;
+    char mPath10[0x400];
+};
+
+int func_0023DCD0(const char *path, int arg1)
+{
+    int result;
+    UnkPacket23DCD0 *packet = (UnkPacket23DCD0 *)data_002B69C0;
+    SemaParam23E110 sema;
+    ((void (*)(int))WaitFileSema23C7C8)(7);
+    if (data_0027E2D0 == 0)
+        InitFileRpc23C808();
+    int i;
+    for (i = 0; i < 0x400; i++)
+    {
+        if ((packet->mPath10[i] = path[i]) == 0)
+            break;
+    }
+    if (i == 0x400)
+    {
+        packet->mPath10[0x3FF] = 0;
+        i = 0x3FF;
+    }
+    packet->mField0C = arg1;
+    sema.maxCount = 1;
+    sema.initCount = 0;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    packet->mResult04 = &result;
+    packet->mSema00 = id;
+    packet->mResultSize08 = 4;
+    if (sceSifCallRpc(data_002B7C80, 7, 0, data_002B69C0, i + 0x11, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    return result;
+}
+
+struct UnkPacket23E990
+{
+    int mSema00;
+    int *mResult04;
+    int mResultSize08;
+    char mPath0C[0x400];
+    char mName40C[0x400];
+};
+
+int func_0023E990(const char *path, const char *name)
+{
+    int result;
+    UnkPacket23E990 *packet = (UnkPacket23E990 *)data_002B69C0;
+    SemaParam23E110 sema;
+    ((void (*)(int))WaitFileSema23C7C8)(0x11);
+    if (data_0027E2D0 == 0)
+        InitFileRpc23C808();
+    int i;
+    for (i = 0; i < 0x400; i++)
+    {
+        if ((packet->mPath0C[i] = path[i]) == 0)
+            break;
+    }
+    if (i == 0x400)
+        packet->mPath0C[0x3FF] = 0;
+    int j;
+    for (j = 0; j < 0x400; j++)
+    {
+        if ((packet->mName40C[j] = name[j]) == 0)
+            break;
+    }
+    if (j == 0x400)
+        packet->mName40C[0x3FF] = 0;
+    sema.initCount = 0;
+    sema.maxCount = 1;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    packet->mResultSize08 = 4;
+    packet->mResult04 = &result;
+    packet->mSema00 = id;
+    sceSifWriteBackDCache(data_002B69C0, 0x80C);
+    if (sceSifCallRpc(data_002B7C80, 0x11, 0, data_002B69C0, 0x80C, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    return result;
+}
+
+int func_0023F430(const char *path, const char *name)
+{
+    int result;
+    UnkPacket23E990 *packet = (UnkPacket23E990 *)data_002B69C0;
+    SemaParam23E110 sema;
+    ((void (*)(int))WaitFileSema23C7C8)(0x11);
+    if (data_0027E2D0 == 0)
+        InitFileRpc23C808();
+    int i;
+    for (i = 0; i < 0x400; i++)
+    {
+        if ((packet->mPath0C[i] = path[i]) == 0)
+            break;
+    }
+    if (i == 0x400)
+        packet->mPath0C[0x3FF] = 0;
+    int j;
+    for (j = 0; j < 0x400; j++)
+    {
+        if ((packet->mName40C[j] = name[j]) == 0)
+            break;
+    }
+    if (j == 0x400)
+        packet->mName40C[0x3FF] = 0;
+    sema.initCount = 0;
+    sema.maxCount = 1;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    packet->mResult04 = &result;
+    packet->mSema00 = id;
+    packet->mResultSize08 = 4;
+    if (sceSifCallRpc(data_002B7C80, 0x18, 0, data_002B69C0, 0x80C, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    return result;
+}
+
+struct UnkPacket23E2F0
+{
+    int mSema00;
+    int *mResult04;
+    int mResultSize08;
+    int mField0C;
+    int mPad10;
+};
+
+#ifdef NON_MATCHING
+// 0x0023E2F0: only $v0 and $v1 swapped in the first test of data_0027E2D0.
+int func_0023E2F0(int arg0)
+{
+    int result;
+    UnkPacket23E2F0 *packet = (UnkPacket23E2F0 *)data_002B69C0;
+    SemaParam23E110 sema;
+    int *file = (int *)GetFileSlot23C348(arg0);
+    ((void (*)(int))WaitFileSema23C7C8)(0xA);
+    if (data_0027E2D0 == 0)
+    {
+        SignalFileSema23C7F8();
+        return -1;
+    }
+    if (file == 0 || file[1] == 0)
+    {
+        SignalFileSema23C7F8();
+        return -9;
+    }
+    packet->mField0C = file[0];
+    sema.maxCount = 1;
+    sema.initCount = 0;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    packet->mSema00 = id;
+    packet->mResult04 = &result;
+    packet->mResultSize08 = 4;
+    if (sceSifCallRpc(data_002B7C80, 0xA, 0, data_002B69C0, 0x14, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    file[1] = 0;
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    int status = 0;
+    if (result < 0)
+        status = result;
+    return status;
+}
+#endif

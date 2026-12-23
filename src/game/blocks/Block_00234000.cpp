@@ -428,3 +428,54 @@ int func_00235BF0(UnkBig238300 *rest, UnkBig238300 *divisor)
     }
     return quotient;
 }
+
+const char *func_00235848(char *table, const char *format)
+{
+    int c;
+    int n;
+    int v;
+    c = *format++;
+    if (c == '^')
+    {
+        v = 1;
+        c = *format++;
+    }
+    else
+    {
+        v = 0;
+    }
+    for (n = 0; n < 256; n++)
+        table[n] = v;
+    if (c == 0)
+        return format - 1;
+    v = 1 - v;
+    for (;;)
+    {
+        table[c] = v;
+    next:
+        n = *format++;
+        switch (n)
+        {
+        case 0:
+            return format - 1;
+        case '-':
+            n = *format;
+            if (n == ']' || n < c)
+            {
+                c = '-';
+                break;
+            }
+            format++;
+            do
+            {
+                table[++c] = v;
+            } while (c < n);
+            goto next;
+        case ']':
+            return format;
+        default:
+            c = n;
+            break;
+        }
+    }
+}
