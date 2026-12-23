@@ -2763,3 +2763,23 @@ void *func_001BC9D0(void *run, int size)
     return task;
 }
 #endif
+
+void SetNodeKey1BCD80(UnkNode1BCCE8 *arg0, int key)
+{
+    UnkNode1BCCE8 *list = (UnkNode1BCCE8 *)FindListEnd1BD3F0((UnkNode1BD3F0 *)arg0);
+    UnlinkNode1BD360(arg0);
+    do { arg0->key = key; } while (0);
+    UnkNode1BCCE8 *a0 = list->next;
+    UnkNode1BCCE8 *v1 = a0->next;
+    while (v1 != 0)
+    {
+        if (a0->key >= arg0->key)
+            break;
+        a0 = v1;
+        v1 = a0->next;
+    }
+    *a0->prev = arg0;
+    arg0->prev = a0->prev;
+    a0->prev = &arg0->next;
+    arg0->next = a0;
+}

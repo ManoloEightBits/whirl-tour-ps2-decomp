@@ -1046,7 +1046,7 @@ void func_0012EF78(void *arg0Void, f32 fparg0)
 
 void *func_001BC9D0(void *, int);
 int ArrayGrow1BB1B0(void *, int);
-void func_001983F0(int, void *, void *);
+void AddSceneEntryKey7F_1983F0(int, void *, void *);
 void func_00126198(int, void *, void *);
 void *ArrayGetElement1BB098(void *, int);
 extern "C" int GetCount__14UnkArray1BB0D0(void *);
@@ -1069,7 +1069,7 @@ void *func_0012E0E0(int arg0, int arg1, int arg2, f32 fparg0)
         *(int *)(var_s1 + 4) = 0;
         *(int *)(var_s1 + 8) = 0;
         *(int *)(var_s1 + 0x18) = arg2;
-        func_001983F0(arg2, (void *)Nop12E5F8, var_s1);
+        AddSceneEntryKey7F_1983F0(arg2, (void *)Nop12E5F8, var_s1);
         *(char **)(var_s1 + 0x14) = temp_v0;
         func_00126198(0xD, (void *)func_0012D618, var_s1);
         int temp_a0 = *(int *)(var_s1 + 4);
@@ -1374,3 +1374,19 @@ void *func_0012F978(char *arg0, void *arg1, u8 arg2, u8 arg3, u8 arg4)
     return arg0;
 }
 #endif
+
+void DeleteGlobalElems12EAF8()
+{
+    void **list = (void **)data_0025E19C;
+    if (list != 0)
+    {
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*list); i++)
+        {
+            UnkElem12EA00 *elem = *(UnkElem12EA00 **)ArrayGetElement1BB098(*list, i);
+            delete elem;
+        }
+        Destroy__14UnkArray1BB0D0(*list);
+        __builtin_delete(list);
+        data_0025E19C = 0;
+    }
+}

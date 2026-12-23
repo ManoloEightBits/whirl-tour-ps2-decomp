@@ -1788,3 +1788,57 @@ void func_001B8A38(void *arg0, void *arg1)
     ((UnkObj1B8A38 *)arg0)->mParts0C = ((UnkObj1B8A38 *)arg1)->mParts0C;
     ((UnkObj1B8A38 *)arg0)->mParts0C.mItem00 = item;
 }
+
+// What the queue of a stream holds: the arguments of 0x001B8E50.
+struct UnkItem1B8FD0
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    f32 mField0C;
+    f32 mField10;
+    f32 mField14;
+    int mField18;
+    int mField1C;
+    int mField20;
+};
+
+static inline void Start1B8FD0(UnkObj1B8E50 *arg0, int arg1, int arg2, f32 arg4, f32 arg5, f32 arg6, int arg3)
+{
+    func_001B6BE0(arg0->mPtr38, arg0->mPtr3C);
+    ActionMemcpy1B6F30(arg0->mPtr38, arg0->mPtr3C);
+    f32 eps = 1e-5f;
+    UnkObj1B8BA0 *s = &arg0->mSub0C;
+    s->mField04 = arg1;
+    do {
+        s->mField0C = arg4;
+        s->mField10 = arg5;
+        s->mField14 = arg6;
+        s->mField18 = arg3;
+        s->mField20 = eps;
+        s->mField24 = 0;
+    } while (0);
+    s->mField08 = arg2;
+    s->mField1C = 0;
+    s->mField00->ClearBuffer1B6F00();
+    do
+    {
+        arg0->mField08 = 0;
+    } while (0);
+    arg0->mFlags00 &= ~0xB;
+    if (arg2 & 0x100)
+        arg0->mFlags00 |= 4;
+    else
+        arg0->mFlags00 &= ~4;
+}
+
+#ifdef NON_MATCHING
+// Starts the next item of the queue, if there is one.
+// 0x001B8FD0: 6 of 63 differ: the game loads the three floats of the item in order, before the call; ours loads the first one after it.
+void func_001B8FD0(UnkObj1B8E50 *arg0)
+{
+    UnkItem1B8FD0 item;
+    if (RingPop1BDB20__FP15RingQueue1BDB20Pv(*(RingQueue1BDB20 **)((char *)arg0 + 0x34), &item) != 0)
+        Start1B8FD0(arg0, item.mField04, item.mField08, item.mField0C, item.mField10, item.mField14, item.mField18);
+}
+#endif

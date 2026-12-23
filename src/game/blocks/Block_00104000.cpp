@@ -125,31 +125,30 @@ extern "C" int rand();
 
 extern s8 data_00262338;
 
-#ifdef NON_MATCHING
-// 7/76 diffs at 0x00106178: $a2 vs $s0 for indexed sound table and div-by-zero check scheduling
 void func_00106178(char *arg0)
 {
-    char *s180 = *(char **)(arg0 + 0x180);
-    if (*(u8 *)(s180 + 0xF) != 0 && data_00262338 == -1)
+    if (*(u8 *)(*(char **)(arg0 + 0x180) + 0xF) != 0 && data_00262338 == -1)
     {
-        char *sfx = *(char **)(arg0 + 0x184);
-        if (*(int *)(sfx + 0x2C) & 0x20)
-            ((SoundEffect *)sfx)->Release141A18();
-        char *s180b = *(char **)(arg0 + 0x180);
-        int idx = rand() % *(u8 *)(*(char **)(arg0 + 0x180) + 0xF);
-        ((SoundEffect *)*(char **)(arg0 + 0x184))->SetSoundId(*(int *)(s180b + idx * 4 + 0x58));
-        *(f32 *)(*(char **)(arg0 + 0x184) + 0x1C) = 1.0f - (f32)(rand() % 10001) * (0.3f / 10000.0f);
+        SoundEffect *se = *(SoundEffect **)(arg0 + 0x184);
+        if (*(int *)((char *)se + 0x2C) & 0x20)
+        {
+            se->Release141A18();
+        }
+        char *s180 = *(char **)(arg0 + 0x180);
+        s180 += (rand() % *(u8 *)(*(char **)(arg0 + 0x180) + 0xF)) * 4;
+        (*(SoundEffect **)(arg0 + 0x184))->SetSoundId(*(int *)(s180 + 0x58));
+        f32 pitch = 1.0f - (f32)(rand() % 10001) * 0.000030000001f;
+        *(f32 *)(*(char **)(arg0 + 0x184) + 0x1C) = pitch;
         char *vt = *(char **)(arg0 + 0x9C);
-        f32 *pos = ((f32 *(*)(char *))(*(int *)(vt + 0x2C)))(arg0 + *(s16 *)(vt + 0x28));
-        f32 *dst = *(f32 **)(arg0 + 0x184);
-        dst[0] = pos[0];
-        dst[1] = pos[1];
-        dst[2] = pos[2];
-        ((SoundEffect *)*(char **)(arg0 + 0x184))->Start1419A0(0);
-        data_00262338 = arg0[0x1D];
+        Vec3f *pos = ((Vec3f *(*)(char *))(*(int *)(vt + 0x2C)))(arg0 + *(s16 *)(vt + 0x28));
+        Vec3f *se2 = *(Vec3f **)(arg0 + 0x184);
+        se2->x = pos->x;
+        se2->y = pos->y;
+        se2->z = pos->z;
+        (*(SoundEffect **)(arg0 + 0x184))->Start1419A0(0);
+        data_00262338 = *(s8 *)(arg0 + 0x1D);
     }
 }
-#endif
 
 void func_00106A20(UnkObj106A20 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
@@ -952,5 +951,65 @@ UnkAgent106F28 *func_00106F28(UnkAgent106F28 *arg0, f32 *arg1, f32 *arg2, char *
     ring->mField08 = 0;
     arg0->mSound144 = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *arg2, &arg0->mField128, 0, 1.0f, 1.0f);
     return arg0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The same choice with the flags of the next entry of the list when the racer has none of its own (flag 0x02000000).
+void func_00107A20(char *arg0)
+{
+    int sp[32];
+    char sp80[64];
+    *(int *)(arg0 + 0x20) &= ~0x10;
+    char *entry = (char *)Action10BF08__7AI_Race(arg0);
+    arg0[0xC9] = arg0[0xC8];
+    arg0[0xC8] = arg0[0xC8] + 1;
+    void **v0 = Action10BE90__7AI_Race(arg0);
+    if (v0 == NULL)
+    {
+        *(int *)(arg0 + 0x20) |= 0x1000;
+        return;
+    }
+    u8 i = 0;
+    u8 count = 0;
+    for (; (int)i < GetCount__14UnkArray1BB0D0(*v0); i++)
+    {
+        char *sub = (char *)GetSubEntry10BF08__7AI_Racei(arg0, i);
+        if (*(int *)(arg0 + 0x20) & 0x02000000)
+        {
+            int f = *(int *)(sub + 0x4C);
+            if (!(f & *(int *)(arg0 + 0xCC)))
+                continue;
+            PrintBits158E30__FiPc(f, sp80);
+        }
+        else
+        {
+            int f = *(int *)(sub + 0x4C);
+            if (!(f & *(int *)(entry + 0x4C)))
+                continue;
+            PrintBits158E30__FiPc(f, sp80);
+            PrintBits158E30__FiPc(*(int *)(entry + 0x4C), sp80);
+        }
+        sp[count] = i;
+        count++;
+    }
+    if (count != 0)
+    {
+        u8 idx = rand() % count;
+        arg0[0xCB] = arg0[0xCA];
+        arg0[0xCA] = (u8)sp[idx];
+    }
+    else
+    {
+        PrintBits158E30__FiPc(*(int *)(entry + 0x4C), sp80);
+        int n = GetCount__14UnkArray1BB0D0(*v0);
+        int r = rand() % n;
+        arg0[0xCB] = arg0[0xCA];
+        arg0[0xCA] = (u8)r;
+    }
+    int a1 = Action10BF08__7AI_Race(arg0);
+    ((void (*)(char *, int))func_0010A160)(arg0, a1);
+    if (!(*(int *)(arg0 + 0x20) & 0x200))
+        *(int *)(arg0 + 0x20) |= 0x4000;
 }
 #endif

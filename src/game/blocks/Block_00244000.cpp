@@ -875,3 +875,27 @@ f32 func_00246FA0(f32 x)
         return func_00248F68(1, y[0], y[1]);
     }
 }
+
+f32 func_00247170(f32 x)
+{
+    f32 y[2];
+    int ix;
+    do { union { f32 f; int i; } u; u.f = x; ix = u.i; } while (0);
+    ix &= 0x7FFFFFFF;
+    if (ix <= 0x3F490FD8)
+        return func_00248F68(0, x, 0.0f);
+    if (ix > 0x7F7FFFFF)
+        return x - x;
+    int n = ((int (*)(f32, f32 *))func_002480E0)(x, y);
+    switch (n & 3)
+    {
+    case 0:
+        return func_00248F68(1, y[0], y[1]);
+    case 1:
+        return func_002484C0(y[0], y[1]);
+    case 2:
+        return -func_00248F68(1, y[0], y[1]);
+    default:
+        return -func_002484C0(y[0], y[1]);
+    }
+}

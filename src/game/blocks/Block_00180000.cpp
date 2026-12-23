@@ -1278,24 +1278,25 @@ struct Node1831F8
     char m14[0x80];
     int m94;
     void *operator new(u32 sz) throw() { return (void *)MemAlloc1BD958(sz); }
-    Node1831F8(int a1, int a2, const char *a3)
+    Node1831F8(int a1, int a2, const char *a3, int a4)
     {
         m4 = 0;
         do { m0 = 0; } while (0);
         m8 = a1;
-        m10 = 1;
+        m10 = a4;
         mC = 0;
         strncpy(m14, a3, 0x7F);
-        mE = 1;
+        mE = a4;
         m94 = a2;
     }
 };
 
 #ifdef NON_MATCHING
-// 0x001831F8: 36/40 diffs — hoisting 1 into $s3 across MemAlloc1BD958.
+// 0x001831F8: 9 of 41 differ: $s3 and $s4 swapped (the 1 passed to the constructor and arg2). Tried do/while around each store.
 void func_001831F8(int arg0, int arg1, int arg2, const char *arg3)
 {
-    Node1831F8 *v0 = new Node1831F8(arg1, arg2, arg3);
+    int one = 1;
+    Node1831F8 *v0 = new Node1831F8(arg1, arg2, arg3, one);
     if (v0 != 0)
     {
         ListAddTail1BD240(arg0 + 0x434, (LNode1BD260 *)v0);
@@ -1916,4 +1917,81 @@ int ParseEventType182130(const char *arg0)
     if (strcmp(arg0, "once") == 0)
         return 3;
     return 0;
+}
+
+// The view of the fractal: its size in pixels, its scale, its corner and its steps.
+extern f32 data_00263590;
+extern f32 data_00263594;
+extern f32 data_00263598;
+extern f32 data_0026359C;
+extern f32 data_002635A0;
+extern f32 data_002635A4;
+extern f32 data_002635A8;
+extern f32 data_002635AC;
+
+struct UnkColors1814A0
+{
+    Vec3f mColors[16];
+};
+
+extern UnkColors1814A0 data_002A4918;
+
+#ifdef NON_MATCHING
+// Draws a Mandelbrot set point by point, coloured by the number of iterations; the two arguments move and scale it.
+// 0x001814A0: 205 instructions against 215: the game computes the squares again inside the loop and copies the start values.
+void DrawMandelbrot1814A0(f32 dx, f32 dy)
+{
+    UnkColors1814A0 colors = data_002A4918;
+    data_002635A0 += dx * 5.0f;
+    data_002635A4 -= dy * 5.0f;
+    data_00263598 += dx * 5.0f;
+    data_0026359C += dy * 10.0f;
+    glBegin(0);
+    for (f32 y = data_002635A4 + data_002635AC; y < data_002635A4 + data_00263594; y += data_002635AC)
+    {
+        for (f32 x = data_002635A0 + data_002635A8; x < data_002635A0 + data_00263590; x += data_002635A8)
+        {
+            f32 cx = x / data_00263598;
+            f32 cy = y / data_0026359C;
+            f32 zx = cx - 2.0f;
+            f32 zy = cy;
+            int n = 0;
+            while (zx * zx + zy * zy < 11.0f && n++ < 111)
+            {
+                f32 old = zx;
+                zx = old * old - zy * zy - 2.0f + cx;
+                zy = 2.0f * old * zy + cy;
+            }
+            glColor3fv(&colors.mColors[n & 0xF].x);
+            glVertex3f((x - data_002635A0) * 10.0f + 100.0f, (y - data_002635A4) * 20.0f + 100.0f, 0.0f);
+        }
+    }
+    glEnd();
+}
+#endif
+
+// The same sphere with twenty segments.
+void DrawWireSphere20_181998(f32 x, f32 y, f32 z, f32 r)
+{
+    f32 segs = 20.0f;
+    glBegin(3);
+    f32 a = 0.0f;
+    do
+    {
+        glVertex3f(x + r * Cos1B19E8(a), y, z + r * Sin1B1910(a));
+        a += 6.2831855f / segs;
+    } while (a <= 6.2831855f);
+    a = 0.0f;
+    do
+    {
+        glVertex3f(x + r * Cos1B19E8(a), y + r * Sin1B1910(a), z);
+        a += 6.2831855f / segs;
+    } while (a <= 6.2831855f);
+    a = 0.0f;
+    do
+    {
+        glVertex3f(x, y + r * Sin1B1910(a), z + r * Cos1B19E8(a));
+        a += 6.2831855f / segs;
+    } while (a <= 6.2831855f);
+    glEnd();
 }

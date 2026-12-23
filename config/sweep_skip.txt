@@ -3,13 +3,10 @@
 0x001D08E0  # IVP deferred (25/38 diffs)
 0x001D1020  # IVP_Mindist_Recursive dtor with inlined subobject dtors (66/74 diffs)
 0x001D1E98  # IVP deferred (31/40 diffs)
-0x001DCA60  # IVP prologue addiu $a0 before sq (7/30 diffs)
 0x001E5410  # IVP deferred (33/87 diffs)
 0x001EA730  # IVP col++ scheduling diff (20/73 diffs)
 0x001EA858  # IVP twin of 0x001EA730
 0x001EF020  # IVP deferred (28/39 diffs)
-0x001F54B8  # IVP twin of NON_MATCHING 0x001F5378
-0x001F5878  # IVP twin of NON_MATCHING 0x001F5378
 0x001F9B48  # IVP $s3/$s4 twin of NON_MATCHING 0x001F98B8
 0x002069C0  # IVP varargs fptodp regalloc (88/95 diffs)
 0x0020ABC8  # IVP deferred (2/26 diffs)

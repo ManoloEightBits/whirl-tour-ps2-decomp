@@ -1013,36 +1013,40 @@ void IVP_U_Active_Value_Manager_Dtor_001FF1B0(char *arg0, int arg1)
 
 extern "C" int func_0020D080__Fi(const char *);
 
-#ifdef NON_MATCHING
+struct UnkManager2028A8
+{
+    char pad00[0x24];
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Add(void *);
+};
+
 IVP_U_Active_Int *IVP_U_Active_Value_Manager_Slot10_002028A8(char *arg0, const char *arg1)
 {
     if (arg1 == 0)
         return 0;
     **(const char ***)(arg0 + 0x20) = arg1;
-    int tbl = *(int *)(arg0 + 8);
-    const char **key = *(const char ***)(arg0 + 0x20);
-    IVP_U_Active_Int *res = (IVP_U_Active_Int *)func_0020DB00(tbl, (int)key, Crc2020F8(tbl, key));
+    int s0 = *(int *)(arg0 + 8);
+    const char **s1 = *(const char ***)(arg0 + 0x20);
+    IVP_U_Active_Int *res = (IVP_U_Active_Int *)func_0020DB00(s0, (int)s1, Crc2020F8(s0, s1));
     **(const char ***)(arg0 + 0x20) = 0;
-    if (res == 0)
+    if (res != 0)
+        return res;
+    int pos = (*arg1 == '-');
+    if (arg1[pos] == '.')
+        do { pos++; } while (0);
+    if ((u32)((u8)arg1[pos] - '0') < 10U)
     {
-        int pos = (*arg1 == '-');
-        int idx = pos + 1;
-        if ((arg1[pos] ^ '.') != 0)
-            idx = pos;
-        if ((u32)((u8)arg1[idx] - '0') < 10U)
-        {
-            res = InitActiveInt203388((IVP_U_Active_Int *)__builtin_new(0x28), arg1, func_0020D080__Fi(arg1));
-            char *vt = *(char **)(arg0 + 0x24);
-            int delta = *(short *)(vt + 0x28);
-            void (*fn)(char *, IVP_U_Active_Int *) = *(void (**)(char *, IVP_U_Active_Int *))(vt + 0x2C);
-            fn(arg0 + delta, res);
-        }
-        else
-            return 0;
+        IVP_U_Active_Int *mem = (IVP_U_Active_Int *)__builtin_new(0x28);
+        IVP_U_Active_Int *made = InitActiveInt203388(mem, arg1, func_0020D080__Fi(arg1));
+        res = made;
+        ((UnkManager2028A8 *)arg0)->Add(res);
+        return res;
     }
-    return res;
+    return 0;
 }
-#endif
 
 struct UnkMgr203540
 {
@@ -1111,4 +1115,100 @@ void IVP_U_Active_Value_Manager::Slot11(char *env)
         ((IVP_U_Active_Terminal_Double *)mSub1C)->Slot3_00203540(GetTime202730(env), 0);
     }
     Slot9();
+}
+
+void IVP_U_Active_Switch_Slot1_00200E18(IVP_U_Active_Int *arg0, int arg1)
+{
+    VptrAt(arg0, 0x20) = data_002AC3E8;
+    VptrAt(arg0, 0x24) = data_002AC3D0;
+    IVP_U_Active_Float *src1 = *(IVP_U_Active_Float **)((char *)arg0 + 0x28);
+    VptrAt(arg0, 8) = data_002AC400;
+    RemoveAndRelease(src1, (char *)arg0 + 0x24);
+    IVP_U_Active_Float *src2 = *(IVP_U_Active_Float **)((char *)arg0 + 0x2C);
+    RemoveAndRelease(src2, (char *)arg0 + 0x20);
+    IVP_U_Active_Float *src3 = *(IVP_U_Active_Float **)((char *)arg0 + 0x30);
+    RemoveAndRelease(src3, (char *)arg0 + 0x20);
+    VptrAt(arg0, 8) = data_002AC6B8;
+    IntVec *v = &arg0->mVec0C;
+    int *d = v->mData;
+    if (d != arg0->mInline14)
+    {
+        if (d != 0)
+            ActionFree20A0E8(d);
+        v->mData = 0;
+        arg0->mVec0C.mCap = 0;
+    }
+    v->mCount = 0;
+    void *p = arg0->mName00;
+    VptrAt(arg0, 8) = data_002AC6D8;
+    if (p != 0)
+    {
+        ActionFree20A0E8(p);
+        arg0->mName00 = 0;
+    }
+    if (arg1 & 1)
+        __builtin_delete(arg0);
+}
+
+void func_00203FF0(IVP_U_Active_Float *arg0, void *unused)
+{
+    if (arg0->mInline14[1] != data_0027B888)
+    {
+        arg0->mInline14[1] = data_0027B888;
+        f32 v0 = *(f32 *)((char *)*(IVP_U_Active_Float **)((char *)arg0 + 0x24) + 0x1C);
+        f32 v1 = *(f32 *)((char *)*(IVP_U_Active_Float **)((char *)arg0 + 0x28) + 0x1C);
+        f32 sum = v0 - v1;
+        if (sum != *(f32 *)&arg0->mInline14[2])
+        {
+            *(f32 *)&arg0->mInline14[2] = sum;
+            int i;
+            for (i = arg0->mVec0C.Count() - 1; i >= 0; i--)
+            {
+                ActiveListener203ED0 *l = (ActiveListener203ED0 *)arg0->mVec0C.At(i);
+                l->Notify(arg0);
+            }
+        }
+    }
+}
+
+void func_00204280(IVP_U_Active_Float *arg0, void *unused)
+{
+    if (arg0->mInline14[1] != data_0027B888)
+    {
+        arg0->mInline14[1] = data_0027B888;
+        f32 v0 = *(f32 *)((char *)*(IVP_U_Active_Float **)((char *)arg0 + 0x24) + 0x1C);
+        f32 v1 = *(f32 *)((char *)*(IVP_U_Active_Float **)((char *)arg0 + 0x28) + 0x1C);
+        f32 sum = v0 + *(f32 *)((char *)arg0 + 0x2C) * v1;
+        if (sum != *(f32 *)&arg0->mInline14[2])
+        {
+            *(f32 *)&arg0->mInline14[2] = sum;
+            int i;
+            for (i = arg0->mVec0C.Count() - 1; i >= 0; i--)
+            {
+                ActiveListener203ED0 *l = (ActiveListener203ED0 *)arg0->mVec0C.At(i);
+                l->Notify(arg0);
+            }
+        }
+    }
+}
+
+void func_002043F0(IVP_U_Active_Float *arg0, void *unused)
+{
+    if (arg0->mInline14[1] != data_0027B888)
+    {
+        arg0->mInline14[1] = data_0027B888;
+        f32 v0 = *(f32 *)((char *)*(IVP_U_Active_Float **)((char *)arg0 + 0x24) + 0x1C);
+        f32 v1 = *(f32 *)((char *)*(IVP_U_Active_Float **)((char *)arg0 + 0x28) + 0x1C);
+        f32 sum = v0 * v1;
+        if (sum != *(f32 *)&arg0->mInline14[2])
+        {
+            *(f32 *)&arg0->mInline14[2] = sum;
+            int i;
+            for (i = arg0->mVec0C.Count() - 1; i >= 0; i--)
+            {
+                ActiveListener203ED0 *l = (ActiveListener203ED0 *)arg0->mVec0C.At(i);
+                l->Notify(arg0);
+            }
+        }
+    }
 }

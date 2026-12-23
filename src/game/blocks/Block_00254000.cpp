@@ -525,28 +525,9 @@ u8 func_00254340(int)
     return res;
 }
 
-#ifdef NON_MATCHING
-// 0x00254CD8: 14 of 45 words differ
-int func_00236FD8(void *);
+extern "C" int func_00236FD8__FPv(void *);
 
-struct UnkBuf254CD8 {
-    u8 *p;
-    int r;
-    int w;
-    u16 flags;
-    u16 file;
-    u8 *bf_base;
-    int bf_size;
-    int lbfsize;
-    void *cookie;
-    int pad20[1];
-    int reent_or_24;
-    int pad28[11];
-    int f54;
-    u8 buf[0x400];
-};
-
-int func_00254CD8(char *arg0)
+int func_00254CD8(char *arg0, int fmt, int ap)
 {
     struct UnkBuf {
         u8 *p;
@@ -566,17 +547,17 @@ int func_00254CD8(char *arg0)
         u8 buf[0x400];
     } sp;
     sp.f54 = *(int *)(arg0 + 0x54);
+    sp.p = sp.buf;
     sp.flags = *(u16 *)(arg0 + 0xC) & 0xFFFD;
     sp.file = *(u16 *)(arg0 + 0xE);
     sp.cookie = *(void **)(arg0 + 0x1C);
+    sp.w = 0x400;
     sp.f24 = *(int *)(arg0 + 0x24);
     sp.bf_base = sp.buf;
     sp.bf_size = 0x400;
-    sp.p = sp.buf;
-    sp.w = 0x400;
     sp.lbfsize = 0;
-    int ret = ((int (*)(void *))(void (*)(UnkFile254D90 *, int, int))func_00254D90)(&sp);
-    if (ret >= 0 && func_00236FD8(&sp) != 0)
+    int ret = ((int (*)(void *, int, int))(void (*)(UnkFile254D90 *, int, int))func_00254D90)(&sp, fmt, ap);
+    if (ret >= 0 && func_00236FD8__FPv(&sp) != 0)
     {
         ret = -1;
     }
@@ -586,7 +567,6 @@ int func_00254CD8(char *arg0)
     }
     return ret;
 }
-#endif
 
 #ifdef NON_MATCHING
 void func_002543A0(u64 *arg0)

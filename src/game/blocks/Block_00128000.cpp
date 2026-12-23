@@ -451,14 +451,14 @@ void UnkObj129CD8::EndTaskField18129CD8()
 }
 
 int CreateSceneRoot198090(int);                // 0x00198090
-void func_001983F0(int, void *, int);  // 0x001983F0
+void AddSceneEntryKey7F_1983F0(int, void *, int);  // 0x001983F0
 extern "C" void DrawUniverseDebugMenu129658();       // 0x00129658
 
 void CreateUniverseDebugMenu129CF8(int arg0)
 {
     int p = CreateSceneRoot198090(0);
     data_0025DE20 = p;
-    func_001983F0(p, (void *)DrawUniverseDebugMenu129658, arg0);
+    AddSceneEntryKey7F_1983F0(p, (void *)DrawUniverseDebugMenu129658, arg0);
 }
 
 void DestroyUniverseDebugMenu129D40()

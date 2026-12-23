@@ -1762,3 +1762,23 @@ void TrianglePlane214158(const u16 *arg0, int *arg1, f32 *arg2)
                   (PhysVec3 *)(points + *next * 0x10));
     NormalizePlane208D58(arg2);
 }
+
+void func_00213F08(char *arg0, char *arg1)
+{
+    arg0 += *(int *)(arg0 + 0x20);
+    int off = *(int *)(arg0 + 0);
+    if (off == 0)
+    {
+        char *s0 = arg0 + *(int *)(arg0 + 4);
+        if (*(int *)(arg1 + 4) >= *(int *)(arg1 + 0))
+        {
+            GrowVec204AE8__FP12UnkVec204AE8(arg1);
+        }
+        *(char **)(*(int *)(arg1 + 8) + *(int *)(arg1 + 4) * 4) = s0;
+        *(int *)(arg1 + 4) += 1;
+        return;
+    }
+    char *next = arg0 + off;
+    func_00213DC0(arg0 + 0x1C, arg1);
+    func_00213DC0(next, arg1);
+}

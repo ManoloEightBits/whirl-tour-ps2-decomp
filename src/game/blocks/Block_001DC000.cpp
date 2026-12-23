@@ -1002,25 +1002,23 @@ void func_001DCE58(char *arg0, int arg1)
         ((UnkVec1DCAD8_2 *)(arg0 + 0xEC))->at(i)->Slot1(arg1);
 }
 
-#ifdef NON_MATCHING
-// 0x001DCDE0: 6 of 29 words differ (prologue $s1/$v1 scheduling).
-struct UnkSub1DCDE0
+struct UnkEvent1DCDE0
 {
-    virtual void Slot0(int *p) {}
+    void *mSource00;
+};
+
+struct UnkListener1DCDE0
+{
+    virtual void Slot0(UnkEvent1DCDE0 *);
 };
 
 void func_001DCDE0(u8 *arg0)
 {
-    int sp0 = (int)arg0;
-    u8 *v = arg0 + 0xDC;
-    int i = *(u16 *)(v + 2) - 1;
-    for (; i >= 0; i--)
-    {
-        UnkSub1DCDE0 *o = (*(UnkSub1DCDE0 ***)(v + 4))[i];
-        o->Slot0(&sp0);
-    }
+    UnkEvent1DCDE0 event;
+    event.mSource00 = arg0;
+    for (int i = ((UnkVec1DCAD8_2 *)(arg0 + 0xDC))->len() - 1; i >= 0; i--)
+        ((UnkListener1DCDE0 *)((UnkVec1DCAD8_2 *)(arg0 + 0xDC))->at(i))->Slot0(&event);
 }
-#endif
 
 extern "C" void func_001FC6D8__FP14UnkArg0_1FC6D8P14UnkArg1_1FC6D8f(int, void *, f32);
 extern "C" void func_001FD470__FP12UnkObj1FD470f(int, f32);
@@ -1032,29 +1030,7 @@ void func_001DC3B0(char *arg0, f32 fparg0)
     func_001FC6D8__FP14UnkArg0_1FC6D8P14UnkArg1_1FC6D8f(*(int *)(arg0 + 4), arg0, fparg0);
 }
 
-#ifdef NON_MATCHING
-// 0x001DC4A8: 15 of 37 diffs
 void func_001FC638(int, void *, UnkTime1DC3B0 *); // 0x001FC638
-void func_001DC4A8(char *arg0, f32 fparg0)
-{
-    UnkTime1DC3B0 t = *(UnkTime1DC3B0 *)(arg0 + 0x114);
-    f32 f0 = t.b + *(f32 *)(arg0 + 0xAC) * fparg0;
-    t.b = f0;
-    if (f0 > 1.0f)
-    {
-        f32 f1 = t.a;
-        do
-        {
-            f0 -= 1.0f;
-            f1 += 1.0f;
-        } while (f0 > 1.0f);
-        t.a = f1;
-        t.b = f0;
-    }
-    UnkTime1DC3B0 sp10 = t;
-    func_001FC638(*(int *)(arg0 + 4), arg0, &sp10);
-}
-#endif
 
 struct UnkBuf1DDA10 { int mWords[12]; };
 void func_001DB588(UnkBuf1DDA10 *); // 0x001DB588
@@ -1094,6 +1070,15 @@ void func_001DC418(char *arg0, f32 fparg0)
 {
     UnkTime1DC3B0 sp0 = *(UnkTime1DC3B0 *)(arg0 + 0x104);
     Add1DC418(&sp0, fparg0);
+    UnkTime1DC3B0 sp10 = sp0;
+    func_001FC638(*(int *)(arg0 + 4), arg0, &sp10);
+}
+
+void func_001DC4A8(char *arg0, f32 fparg0)
+{
+    f32 rate = *(f32 *)(arg0 + 0xAC);
+    UnkTime1DC3B0 sp0 = *(UnkTime1DC3B0 *)(arg0 + 0x114);
+    Add1DC418(&sp0, rate * fparg0);
     UnkTime1DC3B0 sp10 = sp0;
     func_001FC638(*(int *)(arg0 + 4), arg0, &sp10);
 }
@@ -1330,4 +1315,110 @@ f32 LimitContactSlide1DDE90(char *arg0, Point1DDE90 *arg1)
     VuAddScaled(&out, &out, pair + 0x90, *(f32 *)(arg0 + 0x3C));
     VuCopy(arg1, &out);
     return VecNormalize2081A0__FP5Vec3f(arg1);
+}
+
+#include "game/PtrVec.h"
+
+extern char data_002AA000[];
+extern char data_002AA020[];
+extern "C" void BaseDtor20D930(void *, int) __asm__("IVP_VHash_Slot2_0020D930");
+extern char data_002AA040[];
+extern char data_002AA060[];
+inline void PtrVecFree1DD2D0(UnkPtrVec *v, void *inlineBuf)
+{
+    if (v->mData04 != (int *)inlineBuf)
+    {
+        if (v->mData04 != 0)
+            ActionFree20A0E8(v->mData04);
+        v->mData04 = 0;
+        v->mCap00 = 0;
+    }
+    v->mCount02 = 0;
+}
+struct VtEnt1DD2D0
+{
+    char pad00[0x18];
+    short mDelta18;
+    short mIdx1A;
+    void (*mFn1C)(void *, void *, void *);
+};
+struct UnkListenerV
+{
+    virtual void V0();
+    virtual void V1();
+    virtual void Notify(void *set);
+};
+struct Listener1DD2D0
+{
+    VtEnt1DD2D0 *mVt00;
+};
+struct Obj1DD2D0
+{
+    char pad00[0xC];
+    void *mVptr0C;
+    UnkPtrVec mVec10;
+    char mInline18[8];
+};
+
+void IVP_U_Set_Active_IVP_Core_Slot2_001DD2D0(Obj1DD2D0 *arg0, int arg1)
+{
+    arg0->mVptr0C = data_002AA000;
+    for (int i = arg0->mVec10.Count() - 1; i >= 0; i--)
+    {
+        ((UnkListenerV *)arg0->mVec10.At(i))->Notify(arg0);
+    }
+    PtrVecFree1DD2D0(&arg0->mVec10, arg0->mInline18);
+    arg0->mVptr0C = data_002AA150;
+    BaseDtor20D930(arg0, arg1);
+}
+
+void IVP_U_Set_Active_IVP_Real_Object_Slot2_001DD4B0(Obj1DD2D0 *arg0, int arg1)
+{
+    arg0->mVptr0C = data_002AA020;
+    for (int i = arg0->mVec10.Count() - 1; i >= 0; i--)
+    {
+        ((UnkListenerV *)arg0->mVec10.At(i))->Notify(arg0);
+    }
+    PtrVecFree1DD2D0(&arg0->mVec10, arg0->mInline18);
+    arg0->mVptr0C = data_002AA170;
+    BaseDtor20D930(arg0, arg1);
+}
+
+void IVP_U_Set_Active_IVP_Mindist_Base_Slot2_001DD690(Obj1DD2D0 *arg0, int arg1)
+{
+    arg0->mVptr0C = data_002AA040;
+    for (int i = arg0->mVec10.Count() - 1; i >= 0; i--)
+    {
+        ((UnkListenerV *)arg0->mVec10.At(i))->Notify(arg0);
+    }
+    PtrVecFree1DD2D0(&arg0->mVec10, arg0->mInline18);
+    arg0->mVptr0C = data_002AA060;
+    BaseDtor20D930(arg0, arg1);
+}
+
+struct UnkListener1DBE38
+{
+    virtual void Slot0(int);
+    virtual void Slot1(int);
+    virtual void Slot2(int);
+    virtual void Slot3(int);
+    virtual void Slot4(int);
+};
+
+void func_001DBE38(char *arg0, int arg1)
+{
+    for (int i = ((UnkVec1DCAD8_2 *)(arg0 + 0x138))->len() - 1; i >= 0; i--)
+        ((UnkListener1DBE38 *)((UnkVec1DCAD8_2 *)(arg0 + 0x138))->at(i))->Slot4(arg1);
+}
+
+void func_001DCA60(char *arg0, int arg1)
+{
+    for (int i = ((UnkVec1DCAD8_2 *)(arg0 + 0x130))->len() - 1; i >= 0; i--)
+        ((UnkListener1DBE38 *)((UnkVec1DCAD8_2 *)(arg0 + 0x130))->at(i))->Slot1(arg1);
+}
+
+void func_001DCB50(char *arg0, int arg1)
+{
+    for (int i = ((UnkVec1DCAD8_2 *)(arg0 + 0x130))->len() - 1; i >= 0; i--)
+        ((UnkListener1DBE38 *)((UnkVec1DCAD8_2 *)(arg0 + 0x130))->at(i))->Slot3(arg1);
 }

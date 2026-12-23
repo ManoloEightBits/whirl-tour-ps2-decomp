@@ -485,8 +485,8 @@ struct UnkObj1C3A00
     char mField3030;    // 0x3030
 };
 
-// NON_MATCHING: 3 of 18 differ: the game loads mField08 into $a2 after the lui (ours $a1 before it); the store order matches with an asm("") before the last store. Tried barriers, order of the first statements, a local copy.
 #ifdef NON_MATCHING
+// 0x001C3A00: 4 of 18 differ: mField08 goes to $a2 after the lui.
 void func_001C3A00(UnkObj1C3A00 *arg0)
 {
     arg0->mField00 = 1;
@@ -1340,4 +1340,65 @@ void ByteSwapFloats1C1510(f32 *arg0, int arg1)
         u32 w = ((v & 0xFF000000) >> 24) | ((v & 0xFF0000) >> 8) | ((v & 0xFF00) << 8) | (v << 24);
         arg0[i] = *(f32 *)&w;
     }
+}
+
+void ByteSwap4Words1C11D8(u32 *arg0)
+{
+    u32 a = arg0[0];
+    u32 b = arg0[1];
+    u32 c = arg0[2];
+    u32 d = arg0[3];
+    f32 fa = BSwap32F_1C12C0(a);
+    f32 fb = BSwap32F_1C12C0(b);
+    f32 fc = BSwap32F_1C12C0(c);
+    f32 fd = BSwap32F_1C12C0(d);
+    *(f32 *)&arg0[0] = fa;
+    *(f32 *)&arg0[1] = fb;
+    *(f32 *)&arg0[2] = fc;
+    *(f32 *)&arg0[3] = fd;
+}
+
+int ReadVec3_1C29E8(UnkParser *arg0, const char *arg1, Vec3f *arg2)
+{
+    char sp0[0x400];
+    f32 x;
+    f32 y;
+    f32 z;
+    arg2->x = 0.0f;
+    arg2->y = 0.0f;
+    arg2->z = 0.0f;
+    int found = FindKeyVal1C2EB0((char *)arg0, (char *)arg1, sp0);
+    if (found != 0)
+    {
+        sscanf(sp0, "%f %f %f", &x, &y, &z);
+        arg2->x = x;
+        arg2->y = y;
+        arg2->z = z;
+    }
+    return found;
+}
+
+extern const char data_002A8DB0[];
+extern const char data_002A8DB8[];
+extern const char data_002A8DC0[];
+extern const char data_002A8DC8[];
+
+int ReadBool1C2860(UnkParser *arg0, const char *arg1, void *arg2)
+{
+    char sp0[0x400];
+    int *out = (int *)arg2;
+    *out = 0;
+    int found = FindKeyVal1C2EB0((char *)arg0, (char *)arg1, sp0);
+    if (found != 0)
+    {
+        if (strcmp(data_002A8DB0, sp0) == 0)
+            *out = 1;
+        if (strcmp(data_002A8DB8, sp0) == 0)
+            *out = 1;
+        if (strcmp(data_002A8DC0, sp0) == 0)
+            *out = 1;
+        if (strcmp(data_002A8DC8, sp0) == 0)
+            *out = 1;
+    }
+    return found;
 }

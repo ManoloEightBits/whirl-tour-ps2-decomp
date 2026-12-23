@@ -728,3 +728,8 @@ double func_00242080(s64 arg0)
         dlo = func_0022A308(dlo, 4294967296.0);
     return func_0022A308(hi, dlo);
 }
+
+int func_00241628(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+{
+    return SendSifCmd2414B0(arg0, 1, arg1, arg2, arg3, arg4, arg5);
+}

@@ -1116,14 +1116,14 @@ char *func_0014CB88(char *arg0, UnkObjDef *arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
 // 0x0014DCF0: still differs from the game.
 UnkObj14F298 *func_0014DCF0(UnkMgr14F298 *arg0, int *arg1, int arg2)
 {
     int sp[3];
+    UnkObj14F298 *obj = 0;
     if (func_001B07C8(arg1, 0) == 0)
-        return 0;
-    UnkObj14F298 *obj = &arg0->mPoolA0[arg0->mCount9C++];
+        goto done;
+    obj = &arg0->mPoolA0[arg0->mCount9C++];
     if (obj != 0)
     {
         int phys = 0;
@@ -1145,12 +1145,14 @@ UnkObj14F298 *func_0014DCF0(UnkMgr14F298 *arg0, int *arg1, int arg2)
             obj->mField14 = Method152498__12UnkObj152498;
         }
     }
+    do {
     *(int **)((char *)obj + 0xC) = arg1;
     *(UnkObj14F298 **)((char *)obj + 0x78) = obj;
-    do { *(int *)((char *)obj + 0x4) |= 0x100; } while (0);
+    *(int *)((char *)obj + 0x4) |= 0x100;
+    } while (0);
+done:
     return obj;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 2026-12-23: the body was rewritten; 102 of 108 words differ (counts above are older).

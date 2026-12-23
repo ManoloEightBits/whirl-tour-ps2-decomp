@@ -725,24 +725,17 @@ int func_001D3DF0(char *arg0, const f32 *arg1, f32 arg2)
 
 #include "common/vu0.h"
 
-#ifdef NON_MATCHING
-// 0x001D3F30: still differs from the game.
-// 2026-12-23: the body was rewritten; 4 of 59 words differ (counts above are older).
 int func_001D3F30(char *arg0, const f32 *arg1, f32 arg2)
 {
     f32 *start = (f32 *)(arg0 + 0x10);
     VuVec d, c;
-    f32 y = arg1[1] - start[1];
-    f32 z = arg1[2] - start[2];
-    f32 sx = start[0];
-    f32 x = arg1[0] - sx;
-    f32 r2 = arg2 * arg2;
-    d.x = x;
-    d.y = y;
-    d.z = z;
-    f32 reach = *(f32 *)(arg0 + 0x48) * 0.5f + arg2;
+    d.x = arg1[0] - start[0];
+    f32 startY = start[1];
+    d.z = arg1[2] - start[2];
+    d.y = arg1[1] - startY;
     f32 dist = d.x * d.x + d.y * d.y + d.z * d.z;
-    if (dist >= reach * reach)
+    f32 r2 = arg2 * arg2;
+    if (dist >= (*(f32 *)(arg0 + 0x48) * 0.5f + arg2) * (*(f32 *)(arg0 + 0x48) * 0.5f + arg2))
         return 0;
     if (dist < r2)
         return 1;
@@ -751,7 +744,6 @@ int func_001D3F30(char *arg0, const f32 *arg1, f32 arg2)
         return 1;
     return 0;
 }
-#endif
 
 extern "C" int VecNormalize208288__FP5Vec3f(void *);
 extern "C" void func_00208500(f32 *, const f32 *);

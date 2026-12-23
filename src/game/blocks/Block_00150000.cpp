@@ -1430,3 +1430,136 @@ void AddToDrawList150FD0(int flags, void *arg1, void *arg2, void *pos)
     e->mField10 = 0;
     e->mDist04 = dist;
 }
+
+extern "C" void Mat4x4Copy1B3900__FP7Mat4x4fPC7Mat4x4f(void *, const void *);
+
+// The same with a second argument for the call.
+void AddToDrawList2_151130(int flags, void *arg1, void *arg2, int arg3, void *pos)
+{
+    UnkObj151978 *list;
+    UnkObj151290 *g = (UnkObj151290 *)data_0025E73C;
+    if (flags & 0x8000)
+        list = g->mArr94[12];
+    else if (flags & 0x10)
+        list = g->mArr94[4];
+    else if (flags & 8)
+        list = g->mArr94[5];
+    else if (flags & 1)
+        list = g->mArr94[7];
+    else if (flags & 2)
+        list = g->mArr94[8];
+    else if (flags & 0x20)
+        list = g->mArr94[0];
+    else if (flags & 0x80)
+        list = g->mArr94[9];
+    else if (flags & 0x100)
+        list = g->mArr94[1];
+    else if (flags & 0x200)
+        list = g->mArr94[6];
+    else if (flags & 0x400)
+        list = g->mArr94[2];
+    else
+        list = g->mArr94[3];
+    UnkEntry150FD0 *e = &((UnkEntry150FD0 *)list->mField08)[list->mCount06];
+    ((UnkEntry150FD0 **)list->mArr0C)[list->mCount06] = e;
+    list->mCount06++;
+    Vec3f d;
+    d.x = ((Vec3f *)pos)->x - ((Vec3f *)data_00265798)->x;
+    d.y = ((Vec3f *)pos)->y - ((Vec3f *)data_00265798)->y;
+    d.z = ((Vec3f *)pos)->z - ((Vec3f *)data_00265798)->z;
+    f32 dist = d.x * d.x + d.y * d.y + d.z * d.z;
+    e->mField10 = arg3;
+    e->mKind00 = 2;
+    e->mFlags02 = flags;
+    e->mDraw08 = arg1;
+    e->mArg0C = arg2;
+    e->mDist04 = dist;
+}
+
+// Adds an object with its rotation and position.
+void AddToDrawList150E58(int flags, void *arg1, void *quat, void *pos)
+{
+    UnkObj151978 *list;
+    UnkObj151290 *g = (UnkObj151290 *)data_0025E73C;
+    if (flags & 0x8000)
+        list = g->mArr94[12];
+    else if (flags & 0x10)
+        list = g->mArr94[4];
+    else if (flags & 8)
+        list = g->mArr94[5];
+    else if (flags & 1)
+        list = g->mArr94[7];
+    else if (flags & 2)
+        list = g->mArr94[8];
+    else if (flags & 0x20)
+        list = g->mArr94[0];
+    else if (flags & 0x80)
+        list = g->mArr94[9];
+    else if (flags & 0x100)
+        list = g->mArr94[1];
+    else if (flags & 0x200)
+        list = g->mArr94[6];
+    else if (flags & 0x400)
+        list = g->mArr94[2];
+    else
+        list = g->mArr94[3];
+    UnkEntry150FD0 *e = &((UnkEntry150FD0 *)list->mField08)[list->mCount06];
+    ((UnkEntry150FD0 **)list->mArr0C)[list->mCount06] = e;
+    list->mCount06++;
+    Vec3f d;
+    d.x = ((Vec3f *)pos)->x - ((Vec3f *)data_00265798)->x;
+    d.y = ((Vec3f *)pos)->y - ((Vec3f *)data_00265798)->y;
+    d.z = ((Vec3f *)pos)->z - ((Vec3f *)data_00265798)->z;
+    f32 dist = d.x * d.x + d.y * d.y + d.z * d.z;
+    e->mKind00 = 0;
+    e->mFlags02 = flags;
+    e->mDist04 = dist;
+    Mat4x4FromQuat1B3BE8(&e->mField10, quat, pos);
+    e->mDraw08 = arg1;
+}
+
+#ifdef NON_MATCHING
+// Adds an object with its matrix.
+// 0x00150CE0: 13 of 94 differ: the game loads the y of the position before the x. Sibling of 0x00150FD0, which matches.
+void AddToDrawList150CE0(int flags, void *arg1, Mat4x4f *mat)
+{
+    UnkObj151978 *list;
+    UnkObj151290 *g = (UnkObj151290 *)data_0025E73C;
+    if (flags & 0x8000)
+        list = g->mArr94[12];
+    else if (flags & 0x10)
+        list = g->mArr94[4];
+    else if (flags & 8)
+        list = g->mArr94[5];
+    else if (flags & 1)
+        list = g->mArr94[7];
+    else if (flags & 2)
+        list = g->mArr94[8];
+    else if (flags & 0x20)
+        list = g->mArr94[0];
+    else if (flags & 0x80)
+        list = g->mArr94[9];
+    else if (flags & 0x100)
+        list = g->mArr94[1];
+    else if (flags & 0x200)
+        list = g->mArr94[6];
+    else if (flags & 0x400)
+        list = g->mArr94[2];
+    else
+        list = g->mArr94[3];
+    UnkEntry150FD0 *e = &((UnkEntry150FD0 *)list->mField08)[list->mCount06];
+    ((UnkEntry150FD0 **)list->mArr0C)[list->mCount06] = e;
+    list->mCount06++;
+    Vec3f *pos = (Vec3f *)((char *)mat + 0x30);
+    Vec3f d;
+    d.y = pos->y - ((Vec3f *)data_00265798)->y;
+    d.x = pos->x - ((Vec3f *)data_00265798)->x;
+    d.z = pos->z - ((Vec3f *)data_00265798)->z;
+    f32 dist = d.y * d.y + d.x * d.x + d.z * d.z;
+    e->mKind00 = 0;
+    e->mFlags02 = flags;
+    e->mDist04 = dist;
+    Mat4x4Copy1B3900__FP7Mat4x4fPC7Mat4x4f(&e->mField10, mat);
+    e->mDraw08 = arg1;
+}
+#endif

@@ -119,19 +119,28 @@ extern char data_002AC470[];
 char *CopyString20CD70(const char *); // 0x0020CD70
 void Grow20D0B0(void *);              // 0x0020D0B0
 
-#ifdef NON_MATCHING
-// 56/61 diffs (constructor base-to-derived vtable / IntVec init scheduling)
 void func_00204670(char *); // 0x00204670
+
+struct UnkVec204550
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+};
+
 char *func_00204550(char *arg0, const char *arg1, char *arg2, f32 arg3, f32 arg4)
 {
+    UnkVec204550 *vec = (UnkVec204550 *)(arg2 + 0xC);
     *(char **)(arg0 + 8) = data_002AC6D8;
     *(char **)arg0 = CopyString20CD70(arg1);
     *(int *)(arg0 + 4) = 0;
-    do { *(char **)(arg0 + 8) = data_002AC6B8; } while (0);
-    *(u16 *)(arg0 + 0xC) = 0;
-    *(u16 *)(arg0 + 0xE) = 0;
-    *(int *)(arg0 + 0x10) = 0;
-    *(char **)(arg0 + 0x20) = data_002AC458;
+    *(char **)(arg0 + 8) = data_002AC6B8;
+    UnkVec204550 *selfVec = (UnkVec204550 *)(arg0 + 0xC);
+    selfVec->mCap00 = 0;
+    char **vt20 = (char **)(arg0 + 0x20);
+    selfVec->mCount02 = 0;
+    selfVec->mData04 = 0;
+    *vt20 = data_002AC458;
     *(char **)(arg0 + 8) = data_002AC470;
     *(f32 *)(arg0 + 0x28) = arg3;
     *(f32 *)(arg0 + 0x2C) = arg4;
@@ -139,17 +148,16 @@ char *func_00204550(char *arg0, const char *arg1, char *arg2, f32 arg3, f32 arg4
     *(int *)(arg0 + 0x14) = 0;
     *(f32 *)(arg0 + 0x1C) = 0.0f;
     *(char **)(arg0 + 0x24) = arg2;
-    u16 cap = *(u16 *)(arg2 + 0xC);
-    u16 cnt = *(u16 *)(arg2 + 0xE);
-    if (cnt >= cap)
-        Grow20D0B0(arg2 + 0xC);
-    (*(char ***)(arg2 + 0x10))[*(u16 *)(arg2 + 0xE)] = arg0 + 0x20;
-    (*(u16 *)(arg2 + 0xE))++;
-    (*(int *)(arg2 + 4))++;
-    func_00204670(arg0);
+    if (vec->mCount02 >= vec->mCap00)
+    {
+        Grow20D0B0((char *)vec);
+    }
+    vec->mData04[vec->mCount02] = vt20;
+    vec->mCount02++;
+    *(int *)(arg2 + 4) += 1;
+    ((void (*)(char *, char *))func_00204670)(arg0, arg0);
     return arg0;
 }
-#endif
 
 struct UnkListener204670
 {
@@ -646,24 +654,19 @@ f32 func_00207A78(f32 fparg0)
     return res + fparg0 * 0.76f;
 }
 
-#ifdef NON_MATCHING
-f32 func_002079F8(f32 fparg0)
+f32 func_002079F8(f32 x)
 {
-    f32 x2 = fparg0 * fparg0;
-    f32 x3 = fparg0 * x2;
-    return fparg0 + x3 * 0.16666667f + x3 * x2 * 0.40414f;
+    f32 x2 = x * x;
+    f32 x5 = (x * x2) * x2;
+    return x + (x * x2) * (1.0f / 6.0f) + x5 * 0.40414f;
 }
 
-f32 func_00207A38(f32 fparg0)
+f32 func_00207A38(f32 x)
 {
-    f32 x2 = fparg0 * fparg0;
-    f32 res = fparg0;
-    do { fparg0 *= x2; } while (0);
-    res += fparg0 * 0.12f;
-    fparg0 *= x2;
-    return res + fparg0 * 0.29f;
+    f32 x2 = x * x;
+    f32 x5 = (x * x2) * x2;
+    return x + (x * x2) * 0.12f + x5 * 0.29f;
 }
-#endif
 
 extern "C" int printf(const char *, ...);
 
@@ -1570,4 +1573,24 @@ int WriteTransform2069C0(const f32 *arg0, int arg1, const char *arg2)
     func_0022E7F0(arg1, "\t\t\tMATRIX_POS %g %g %g\n", (double)arg0[12], (double)arg0[13], (double)arg0[14]);
     func_0022E7F0(arg1, "\t\tMATRIX_END\n");
     return 0;
+}
+
+// The value of one of two inputs, chosen by a third one.
+void func_00204948(char *arg0)
+{
+    if (*(int *)(arg0 + 0x18) != data_0027B888)
+    {
+        *(int *)(arg0 + 0x18) = data_0027B888;
+        f32 on = (f32)*(int *)(*(char **)(arg0 + 0x28) + 0x1C);
+        char *from = (on != 0.0f) ? *(char **)(arg0 + 0x2C) : *(char **)(arg0 + 0x30);
+        f32 val = *(f32 *)(from + 0x1C);
+        if (val != *(f32 *)(arg0 + 0x1C))
+        {
+            *(f32 *)(arg0 + 0x1C) = val;
+            for (int i = ((UnkPtrVec *)(arg0 + 0xC))->Count() - 1; i >= 0; i--)
+            {
+                ((UnkListener204670 *)((UnkPtrVec *)(arg0 + 0xC))->At(i))->Notify(arg0);
+            }
+        }
+    }
 }

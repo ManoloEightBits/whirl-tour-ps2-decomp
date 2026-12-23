@@ -1375,3 +1375,20 @@ void func_00239DE0()
     *(int *)0x1000F000 = 4;
 }
 #endif
+
+extern "C" int func_0023A7F8__FPci(int, int);
+
+int func_00239F00(int arg0, int arg1, int arg2)
+{
+    if (arg0 == 0)
+    {
+        if (data_0027DA90 == 0)
+        {
+            if (func_0023A8C8() == 0)
+                return -1;
+            do { data_0027DA90 = 1; } while (0);
+        }
+        return func_0023A7F8__FPci(arg1, arg2);
+    }
+    return -1;
+}

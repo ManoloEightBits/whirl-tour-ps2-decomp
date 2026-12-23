@@ -93,7 +93,7 @@ struct UnkObj136D98
     void PushBack3_136D98(int arg1);
 };
 
-void func_0012EAF8();             // 0x0012EAF8
+void DeleteGlobalElems12EAF8();             // 0x0012EAF8
 void FreeQuadArrayList168D28();             // 0x00168D28
 void Release198F38(void *);       // 0x00198F38
 void StopStream143170(void *, int);  // 0x00143170
@@ -290,7 +290,7 @@ struct UnkObj135ED8
 
 void func_00134530(int unused, UnkObj134530 *arg1)
 {
-    func_0012EAF8();
+    DeleteGlobalElems12EAF8();
     FreeQuadArrayList168D28();
     if (arg1->mField6C != 0)
         Release198F38(arg1->mField6C);
@@ -1149,7 +1149,7 @@ void func_00137000(void *arg0Void)
 #endif
 
 extern "C" {
-void func_001BCD80(void *, int);
+void SetNodeKey1BCD80(void *, int);
 }
 void func_00136628(char *, char *);
 u32 HashStringCRC32(const char *);
@@ -1167,7 +1167,7 @@ void *func_00136910(int arg0)
     char *s0 = 0;
     if (v0 != 0)
     {
-        func_001BCD80(v0, 0xBB8);
+        SetNodeKey1BCD80(v0, 0xBB8);
         s0 = *(char **)(v0 + 0x14);
         *(int *)(s0 + 0x0) = arg0;
         *(int *)(s0 + 0x4) = 0;

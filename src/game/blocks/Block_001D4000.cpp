@@ -1302,3 +1302,30 @@ void func_001D53E8(UnkObj1D5308 *arg0, const Rows1D5268 *arg1)
     arg0->mCurE0 = &arg0->mRowsA0;
     arg0->mRowsA0 = *arg1;
 }
+
+extern char data_002AA000[];
+extern char data_002AA020[];
+
+void IVP_U_Set_Active_IVP_Real_Object_Slot2_001D6690(Obj1D68C8 *arg0, int arg1)
+{
+    arg0->mVptr0C = data_002AA020;
+    for (int i = arg0->mVec10.Count() - 1; i >= 0; i--)
+    {
+        ((UnkListenerV *)arg0->mVec10.At(i))->Notify(arg0);
+    }
+    PtrVecFree1D68C8(&arg0->mVec10, arg0->mInline18);
+    arg0->mVptr0C = data_002AA170;
+    BaseDtor20D930(arg0, arg1);
+}
+
+void IVP_U_Set_Active_IVP_Core_Slot2_001D67C0(Obj1D68C8 *arg0, int arg1)
+{
+    arg0->mVptr0C = data_002AA000;
+    for (int i = arg0->mVec10.Count() - 1; i >= 0; i--)
+    {
+        ((UnkListenerV *)arg0->mVec10.At(i))->Notify(arg0);
+    }
+    PtrVecFree1D68C8(&arg0->mVec10, arg0->mInline18);
+    arg0->mVptr0C = data_002AA150;
+    BaseDtor20D930(arg0, arg1);
+}

@@ -1474,3 +1474,216 @@ void func_001F7A68(char *arg0, u64 *arg1)
         *arg1 &= ~0x30;
     }
 }
+
+void func_001F54B8(char *arg0, int *arg1)
+{
+    int key = arg1[1];
+    UnkObj1F7540 *res;
+    {
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        sub->mPtr04 = 0;
+        tmp.mField00 = key;
+        int tbl = *(int *)(arg0 + 8);
+        res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
+        Destroy1F74D0(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        for (int i = res->mSub04.len() - 1; i >= 0; i--)
+        {
+            ((UnkListener1F55F8 *)res->mSub04.at(i))->Slot3(arg1);
+            if (i > 0)
+            {
+                UnkObj1F7540 *r2;
+                UnkObj1F7540 tmp;
+                UnkSub1F7540 *sub = &tmp.mSub04;
+                tmp.mSub04.mField00 = 0;
+                tmp.mSub04.mField02 = 0;
+                sub->mPtr04 = 0;
+                tmp.mField00 = key;
+                int tbl = *(int *)(arg0 + 8);
+                r2 = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_224B88(tbl, key));
+                Destroy1F74D0(&tmp, 2);
+                if (r2 == 0)
+                    break;
+            }
+        }
+    }
+}
+
+// Listeners of one object: a word of flags that says which events it wants, and then its virtual functions.
+struct UnkListener1F5878
+{
+    int mFlags00;
+    virtual void Slot0(void *);
+    virtual void Slot1(int);
+    virtual void Slot2(void *);
+    virtual void Slot3(void *);
+};
+
+void func_001F5878(char *arg0, int key, void *event)
+{
+    UnkObj1F7540 *res;
+    {
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        sub->mPtr04 = 0;
+        tmp.mField00 = key;
+        int tbl = *(int *)(arg0 + 0xC);
+        res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_214658(tbl, key));
+        Destroy1F7540(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        for (int i = res->mSub04.len() - 1; i >= 0; i--)
+        {
+            UnkListener1F5878 *listener = (UnkListener1F5878 *)res->mSub04.at(i);
+            if (!(listener->mFlags00 & 1))
+                continue;
+            listener->Slot0(event);
+            if (i > 0)
+            {
+                UnkObj1F7540 *r2;
+                UnkObj1F7540 tmp;
+                UnkSub1F7540 *sub = &tmp.mSub04;
+                tmp.mSub04.mField00 = 0;
+                tmp.mSub04.mField02 = 0;
+                sub->mPtr04 = 0;
+                tmp.mField00 = key;
+                int tbl = *(int *)(arg0 + 0xC);
+                r2 = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_214658(tbl, key));
+                Destroy1F7540(&tmp, 2);
+                if (r2 == 0)
+                    break;
+            }
+        }
+    }
+}
+
+void func_001F59C0(char *arg0, int key)
+{
+    UnkObj1F7540 *res;
+    {
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        sub->mPtr04 = 0;
+        tmp.mField00 = key;
+        int tbl = *(int *)(arg0 + 0xC);
+        res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_214658(tbl, key));
+        Destroy1F7540(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        for (int i = res->mSub04.len() - 1; i >= 0; i--)
+        {
+            UnkListener1F5878 *listener = (UnkListener1F5878 *)res->mSub04.at(i);
+            if (!(listener->mFlags00 & 2))
+                continue;
+            listener->Slot1(key);
+            if (i > 0)
+            {
+                UnkObj1F7540 *r2;
+                UnkObj1F7540 tmp;
+                UnkSub1F7540 *sub = &tmp.mSub04;
+                tmp.mSub04.mField00 = 0;
+                tmp.mSub04.mField02 = 0;
+                sub->mPtr04 = 0;
+                tmp.mField00 = key;
+                int tbl = *(int *)(arg0 + 0xC);
+                r2 = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_214658(tbl, key));
+                Destroy1F7540(&tmp, 2);
+                if (r2 == 0)
+                    break;
+            }
+        }
+    }
+}
+
+void func_001F5AF8(char *arg0, int key, void *event)
+{
+    UnkObj1F7540 *res;
+    {
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        sub->mPtr04 = 0;
+        tmp.mField00 = key;
+        int tbl = *(int *)(arg0 + 0xC);
+        res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_214658(tbl, key));
+        Destroy1F7540(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        for (int i = res->mSub04.len() - 1; i >= 0; i--)
+        {
+            UnkListener1F5878 *listener = (UnkListener1F5878 *)res->mSub04.at(i);
+            if (!(listener->mFlags00 & 4))
+                continue;
+            listener->Slot2(event);
+            if (i > 0)
+            {
+                UnkObj1F7540 *r2;
+                UnkObj1F7540 tmp;
+                UnkSub1F7540 *sub = &tmp.mSub04;
+                tmp.mSub04.mField00 = 0;
+                tmp.mSub04.mField02 = 0;
+                sub->mPtr04 = 0;
+                tmp.mField00 = key;
+                int tbl = *(int *)(arg0 + 0xC);
+                r2 = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_214658(tbl, key));
+                Destroy1F7540(&tmp, 2);
+                if (r2 == 0)
+                    break;
+            }
+        }
+    }
+}
+
+void func_001F5C40(char *arg0, int key, void *event)
+{
+    UnkObj1F7540 *res;
+    {
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        sub->mPtr04 = 0;
+        tmp.mField00 = key;
+        int tbl = *(int *)(arg0 + 0xC);
+        res = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_214658(tbl, key));
+        Destroy1F7540(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        for (int i = res->mSub04.len() - 1; i >= 0; i--)
+        {
+            UnkListener1F5878 *listener = (UnkListener1F5878 *)res->mSub04.at(i);
+            if (!(listener->mFlags00 & 4))
+                continue;
+            listener->Slot3(event);
+            if (i > 0)
+            {
+                UnkObj1F7540 *r2;
+                UnkObj1F7540 tmp;
+                UnkSub1F7540 *sub = &tmp.mSub04;
+                tmp.mSub04.mField00 = 0;
+                tmp.mSub04.mField02 = 0;
+                sub->mPtr04 = 0;
+                tmp.mField00 = key;
+                int tbl = *(int *)(arg0 + 0xC);
+                r2 = (UnkObj1F7540 *)func_0020DB00(tbl, &tmp, HashKeyCRC32_214658(tbl, key));
+                Destroy1F7540(&tmp, 2);
+                if (r2 == 0)
+                    break;
+            }
+        }
+    }
+}

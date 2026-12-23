@@ -938,7 +938,6 @@ int SOUND_SetChannelVolume1A6150(unsigned short arg0, int arg1, int arg2)
 
 extern int data_002792A0[];
 
-#ifdef NON_MATCHING
 // 0x001A6258: 2/67 diffs — delay slot on data_00279360[arg0] != 0 branch.
 int SOUND_SetChannelPitch1A6258(unsigned int arg0, int arg1)
 {
@@ -950,11 +949,10 @@ int SOUND_SetChannelPitch1A6258(unsigned int arg0, int arg1)
         SOUND_PUSH(arg0);
         SOUND_PUSH(arg1);
         SOUND_EndCommand();
-        data_002792A0[arg0] = arg1;
     }
+    do { data_002792A0[arg0] = arg1; } while (0);
     return 0;
 }
-#endif
 
 int SOUND_InitCheckStereoStatus1A6EF0(unsigned int arg0, unsigned int arg1, int arg2)
 {
@@ -1126,19 +1124,20 @@ u32 func_001A86D0()
 
 extern const char data_002A77B8[];
 
-#ifdef NON_MATCHING
 // 0x001A9810: 10/72 diffs — arg2->mEntries address hoisted before bounds check.
 unsigned int SOUND_PatchMSH(unsigned int arg0, int arg1, UnkObj1A9770A *arg2, int arg3)
 {
+    char *p = (char *)arg2;
     unsigned int count = arg2->mField8;
-    UnkObj1A9770Entry *entries = arg2->mEntries;
+    p += 0xC;
     if (arg0 >= count)
     {
         printf(data_002A77B8);
         printf(data_002A77D8, count);
         return 0xFFFFFFFFU;
     }
-    unsigned int val = arg3 + entries[arg0].mField8;
+    p = (char *)((UnkObj1A9770Entry *)p + arg0);
+    unsigned int val = arg3 + ((UnkObj1A9770Entry *)p)->mField8;
     StartCmdInl(0x1C);
     SOUND_PUSH(arg1);
     SOUND_PUSH(val >> 16);
@@ -1146,7 +1145,6 @@ unsigned int SOUND_PatchMSH(unsigned int arg0, int arg1, UnkObj1A9770A *arg2, in
     SOUND_EndCommand();
     return 0;
 }
-#endif
 
 void FlushCache(int);
 int sceSifDmaStat(int);

@@ -335,14 +335,14 @@ struct UnkObj142428
     int mField20C; // 0x20C
 };
 
-int func_001425E8();                  // 0x001425E8
+int FindElemIndex1425E8();                  // 0x001425E8
 void StopSound141860(int);              // 0x00141860
 void ReleaseBuffer141A50(SoundEffect *);  // 0x00141A50
 void ArrayRemoveAtSwapLast1BB348(int, int);         // 0x001BB348
 
 int UnregisterSoundEffect142428(UnkObj142428 *arg0, SoundEffect *arg1)
 {
-    int idx = func_001425E8();
+    int idx = FindElemIndex1425E8();
     if (idx >= 0)
     {
         if (arg1->mFlags2C & 0x20)
@@ -656,7 +656,7 @@ void UpdateSoundTask142B80(int unused, UnkObj142B80 *arg1)
     func_00142908(arg1);
 }
 
-int func_001425E8();                                                 // 0x001425E8
+int FindElemIndex1425E8();                                                 // 0x001425E8
 int GetSoundField08ByCRC141750(u32);                                              // 0x00141750
 void func_00141D38(void *, void *, int *, f32 *, f32 *, f32 *, f32 *); // 0x00141D38
 extern "C" void SetOwnedBuffer141A38__11SoundEffecti(SoundEffect *, int);         // 0x00141A38
@@ -685,7 +685,7 @@ int func_001420E0(UnkObj1420E0 *arg0, SoundEffect *arg1)
     f32 sp10;
     SoundEffect *sp14 = arg1;
 
-    if (func_001425E8() < 0)
+    if (FindElemIndex1425E8() < 0)
     {
         int hit = GetSoundField08ByCRC141750(sp14->mSoundId28);
         if (hit != 0 && (sp14->mFlags2C & 4))
@@ -1167,41 +1167,33 @@ void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
 }
 #endif
 
-#ifdef NON_MATCHING
 void func_001417B0(void *arg0Void)
 {
-    char *arg0 = (char *)arg0Void;
-    *(int *)(arg0 + 4) = 1;
-    switch (**(int **)(arg0 + 0))
+    UnkObj1415B0 *arg0 = (UnkObj1415B0 *)arg0Void;
+    ((int *)arg0)[1] = 1;
+    int t = *arg0->mField00;
+    if (t == 1)
+        ((void (*)(void *))Action1A6368)((void *)arg0->mField08);
+    else if (t > 1)
     {
-    case 1:
-        ((void (*)(void *))Action1A6368)(*(void **)(arg0 + 8));
-        break;
-    case 2:
-    case 3:
-    case 4:
-        SetSoundPitch143398(*(void **)(arg0 + 8));
-        break;
+        if (t < 5)
+            SetSoundPitch143398((void *)arg0->mField08);
     }
 }
 
 void func_00141808(void *arg0Void)
 {
-    char *arg0 = (char *)arg0Void;
-    *(int *)(arg0 + 4) = 0;
-    switch (**(int **)(arg0 + 0))
+    UnkObj1415B0 *arg0 = (UnkObj1415B0 *)arg0Void;
+    ((int *)arg0)[1] = 0;
+    int t = *arg0->mField00;
+    if (t == 1)
+        ((void (*)(void *))Action1A6458)((void *)arg0->mField08);
+    else if (t > 1)
     {
-    case 1:
-        ((void (*)(void *))Action1A6458)(*(void **)(arg0 + 8));
-        break;
-    case 2:
-    case 3:
-    case 4:
-        SetSoundPitch1433C8(*(void **)(arg0 + 8));
-        break;
+        if (t < 5)
+            SetSoundPitch1433C8((void *)arg0->mField08);
     }
 }
-#endif
 
 void func_00142B60(char *arg0, int arg1, int arg2, int arg3)
 {
@@ -1694,4 +1686,14 @@ void func_00142568(int arg0)
             func_00141808(e->mField24);
     }
     o->mPaused208 = 0;
+}
+
+int FindElemIndex1425E8(char *arg0, int arg1)
+{
+    for (int i = 0; i < (*(DynArray1BB0D0 **)(arg0 + 0x20C))->GetCount(); i++)
+    {
+        if (*(int *)ArrayGetElement1BB098(*(void **)(arg0 + 0x20C), i) == arg1)
+            return i;
+    }
+    return -1;
 }

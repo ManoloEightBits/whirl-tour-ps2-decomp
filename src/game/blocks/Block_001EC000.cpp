@@ -1078,3 +1078,42 @@ void func_001ED398(void *arg0Ptr, void *arg1Ptr, void *arg2Ptr)
         func_001F5878(*(void **)(env + 0xC), arg2, &event);
 }
 #endif
+
+extern f32 D_0027B72C;
+
+#ifdef NON_MATCHING
+// 0x001EE648: 2 of 90 differ: two loads of constants before the loop in the other order. Tried every order of the declarations and an index instead of the pointer.
+f32 func_001EE648(void *arg0, void *arg1)
+{
+    f32 speed = 0.0f;
+    if (*(f32 *)((char *)arg0 + 0x58) < D_0027B72C)
+        speed = (D_0027B72C - *(f32 *)((char *)arg0 + 0x58)) * *(f32 *)((char *)arg1 + 0xB0);
+    else
+        *(f32 *)(*(char **)((char *)arg0 + 0x40) + 0x58) = speed;
+    int i = 0;
+    char *s1 = (char *)arg0 + 8;
+    f32 total = 0.0f;
+    do
+    {
+        char *obj = (*(UnkTable1EF680 **)((char *)arg0 + 0x40))->mObjs70[i];
+        if (obj != 0)
+        {
+            if (*(signed char *)(s1 + 0xE) != 3)
+            {
+                f32 *p = (f32 *)(obj + 0xA0);
+                f32 x = *(f32 *)(obj + 0xA0);
+                f32 y = p[1];
+                f32 z = p[2];
+                f32 v = (x * x + y * y + z * z) * 0.000025f;
+                if (v > 0.25f)
+                    v = 0.25f;
+                total += (1.0f - func_00246FA0(sqrtf(v))) * *(f32 *)(obj + 4) * *(f32 *)(*(char **)(obj + 0xC) + 0xB0);
+            }
+        }
+        i++;
+        s1 += 0x14;
+    } while (i < 2);
+    speed += total;
+    return speed + speed;
+}
+#endif

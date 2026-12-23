@@ -494,18 +494,27 @@ void func_001C5C68(Mat3_1C5C18 *a, Mat3_1C5C18 *b)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 29/31 diffs at 0x001C5CB8: $f0/$f1/$f4/$f5 register allocation across dot products
-void func_001C5CB8(f32 *arg0, f32 *arg1, f32 *arg2)
+void MulRows3x3Vec3f1C5CB8(f32 *arg0, f32 *arg1, f32 *arg2)
 {
-    f32 x = arg1[0];
-    f32 y = arg1[1];
-    f32 z = arg1[2];
-    arg2[0] = arg0[0] * x + arg0[1] * y + arg0[2] * z;
-    arg2[1] = arg0[3] * x + arg0[4] * y + arg0[5] * z;
-    do { arg2[2] = arg0[6] * x + arg0[7] * y + arg0[8] * z; } while (0);
+    {
+        f32 x = arg1[0];
+        f32 y = arg1[1];
+        f32 z = arg1[2];
+        arg2[0] = arg0[0] * x + arg0[1] * y + arg0[2] * z;
+    }
+    {
+        f32 x = arg1[0];
+        f32 y = arg1[1];
+        f32 z = arg1[2];
+        arg2[1] = arg0[3] * x + arg0[4] * y + arg0[5] * z;
+    }
+    {
+        f32 x = arg1[0];
+        f32 y = arg1[1];
+        f32 z = arg1[2];
+        arg2[2] = arg0[6] * x + arg0[7] * y + arg0[8] * z;
+    }
 }
-#endif
 
 void MulMat3x3Vec3f1C5D50(f32 *m, f32 *v, f32 *out)
 {

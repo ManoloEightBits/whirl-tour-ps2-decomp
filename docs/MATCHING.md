@@ -1196,3 +1196,21 @@ Six functions of 1,000 to 2,500 B matched in two to six tries each. What the fir
 - **The constant of a matrix's last element loaded between the reads of the others**: the four stores in one `do { } while (0)`, `w` last (`0x0018CD68`).
 - **`c.lt.s` with a `mov.s` on each branch** where ours gives `max.s`: an inline function with `if (a < b) return b; return a;`, not `?:` nor `>?=` (`0x0018C9E0`).
 - **A copy whose x is addressed from the object and y, z from a pointer**: an inline copy called with `&obj->mPos`, not with a local pointer (`0x0018D308`).
+
+## Functions with a matched sibling (tenth round, 2026-12-23)
+
+`find_twins.py --near` gives the pairs. Copy the body of the sibling, change what the instructions show, and only then look at the rest:
+
+- **A `nop` after the last store of a function pointer, at the end:** `do { } while (0)` around that store (`0x001890E0`, `0x0018ABF8`).
+- **A divisor kept in a local** (`f32 segs = 20.0f`) so that the division is not folded (`0x00181998`).
+- **A constant loaded again instead of reused** (`addiu $v0, $zero, 0x10` before each `subu`): name the difference, `u32 pad = 0x10 - rem;`, in each
+  branch. Written in one expression, GCC reassociates it (`0x001997D0`).
+- **The test of a loop compares with a register copied inside the loop:** `int k = arg0->key;` as the first line of the body, and a `break` (`0x001BCD80`).
+- **`return` of a null object kept in `$s0`:** `do { obj = 0; } while (0);` and one exit at the end (`0x0014DCF0`).
+- **Three fields read before the vector they are multiplied with:** the pointer and the three reads in one `do { } while (0)` (`0x00104CC8`, `0x00105DF0`).
+- **`return 0` not moved into the branch:** nest the tests, with one `return 0` at the end (`0x001D3F30`).
+- **An inline function that is defined after its caller is not inlined:** put the caller below it (`0x001DC4A8`).
+- **The address of an array element replaces the pointer** (`addu $a2, $a2, $v0`): advance the parameter's copy itself, `p += 0xC; p = (char *)((T *)p + i);` (`SOUND_PatchMSH`).
+- **Branch targets show what is outside an `if`:** in `SOUND_SetChannelPitch1A6258` the last store runs in both cases; the parked body had it inside.
+- **String literals are not compared by `diff_func.py`.** A wrong one (`"no"` for the game's `"on"` in `ReadBool1C2860`) shows up only in the relink ("kept").
+  Read the strings from the game or declare them as `data_<address>`.

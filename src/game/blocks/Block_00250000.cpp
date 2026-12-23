@@ -357,68 +357,36 @@ int func_00253940(int port, int slot)
 
 int func_00253890(int, int, int); // 0x00253890
 
-#ifdef NON_MATCHING
-// 0x00253338: 11 of 71 words differ (register assignment on p: $a2 vs $a0)
-u8 func_00253338(int port, int slot, int mode, int sub)
+struct UnkPadAligns253338
 {
-    if (data_002BAF90[port][slot].mField10 == 0)
-        return 0;
-    UnkPadData253218 *p = func_00252F48(port, slot);
-    if (p->mField72 != 1 || p->mField64 < 2)
-        return 0;
-    if (mode == -1)
-        return *((u8 *)p + 0x6B);
-    if (mode >= *((u8 *)p + 0x6B))
-        return 0;
-    switch (sub)
-    {
-    case -1: return *((u8 *)p + mode * 4 + 0x40);
-    case 0: return *((u8 *)p + mode * 4 + 0x41);
-    case 1: return *((u8 *)p + mode * 4 + 0x42);
-    case 2: return *((u8 *)p + mode * 4 + 0x43);
-    default: return 0;
-    }
-}
+    char pad00[0x40];
+    u8 mAlign40[8][4];
+};
 
-u32 func_00253458(int port, int slot, int infoMode, int index)
+u8 func_00253338(int port, int slot, int mode, int sub)
 {
     if (data_002BAF90[port][slot].mField10 != 0)
     {
         UnkPadData253218 *p = func_00252F48(port, slot);
-        if (p->mField72 == 1 && *((u8 *)p + 0x71) != 2)
+        if (p->mField72 == 1 && p->mField64 >= 2)
         {
-            switch (infoMode)
+            if (mode == -1)
+                return *((u8 *)p + 0x6B);
+            if (mode < *((u8 *)p + 0x6B))
             {
-            case 1:
-                if (*((u8 *)p + 0x65) != 0xF3)
-                    return *((u8 *)p + 0x65) >> 4;
-                return 0;
-            case 2:
-                if (p->mField64 != 1)
-                    return *((u16 *)((u8 *)p + *((u8 *)p + 0x69) * 2 + 0x50));
-                return 0;
-            case 3:
-                if (p->mField64 != 1)
-                    return *((u8 *)p + 0x69);
-                return 0;
-            case 4:
-                if (p->mField64 != 1)
+                switch (sub)
                 {
-                    u8 n = *((u8 *)p + 0x68);
-                    if (index == -1)
-                        return n;
-                    if (index < n)
-                        return *((u16 *)((u8 *)p + index * 2 + 0x50));
+                case -1: return ((UnkPadAligns253338 *)p)->mAlign40[mode][0];
+                case 0: return ((UnkPadAligns253338 *)p)->mAlign40[mode][1];
+                case 1: return ((UnkPadAligns253338 *)p)->mAlign40[mode][2];
+                case 2: return ((UnkPadAligns253338 *)p)->mAlign40[mode][3];
+                default: return 0;
                 }
-                return 0;
-            default:
-                return 0;
             }
         }
     }
     return 0;
 }
-#endif
 
 int func_002539A0(int port, int slot)
 {

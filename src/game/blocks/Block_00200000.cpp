@@ -338,7 +338,7 @@ extern char data_002AC588[];
 extern "C" void func_00203D28(UnkObj203BD8 *);
 
 #ifdef NON_MATCHING
-// 2/83 diffs at 0x00203BD8: float store order f22/f20/f21 at +0x100.
+// 0x00203BD8: 2 of 83 differ: the stores of f0 and f1 are swapped. Tried every order of the five stores and do/while around them.
 UnkObj203BD8 *func_00203BD8(UnkObj203BD8 *arg0, int arg1, UnkArg203940 *arg2, int arg3, int arg4, f32 f0, f32 f1, f32 f2)
 {
     UnkVec203940 *vec = &arg2->mVec0C;
@@ -737,3 +737,56 @@ void RemoveListenerAndRelease2030D8(void *arg0Void, void *arg1)
         delete arg0;
 }
 
+f32 func_00247170(f32); // 0x00247170
+
+// A wave: sine of the time by the frequency plus the phase, by the amplitude, plus the offset.
+void func_002037B0(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    if (*(int *)(arg0 + 0x18) != data_0027B888)
+    {
+        *(int *)(arg0 + 0x18) = data_0027B888;
+        char *sub24 = *(char **)(arg0 + 0x24);
+        f32 f1 = func_00247170(*(f32 *)(sub24 + 0x1C) * *(f32 *)(arg0 + 0x28) + *(f32 *)(arg0 + 0x34)) * *(f32 *)(arg0 + 0x2C) + *(f32 *)(arg0 + 0x30);
+        if (f1 != *(f32 *)(arg0 + 0x1C))
+        {
+            *(f32 *)(arg0 + 0x1C) = f1;
+            for (int i = ((UnkPtrVec *)(arg0 + 0xC))->Count() - 1; i >= 0; i--)
+            {
+                ((UnkSub203A60 *)((UnkPtrVec *)(arg0 + 0xC))->At(i))->Notify(arg0);
+            }
+        }
+    }
+}
+
+// A square wave with a duty cycle: mField34 parts of mField38.
+void func_00203D28(void *arg0Void)
+{
+    char *arg0 = (char *)arg0Void;
+    if (*(int *)(arg0 + 0x18) != data_0027B888)
+    {
+        *(int *)(arg0 + 0x18) = data_0027B888;
+        char *sub24 = *(char **)(arg0 + 0x24);
+        int parts = *(int *)(arg0 + 0x38);
+        f32 f1 = ((int)(*(f32 *)(sub24 + 0x1C) * *(f32 *)(arg0 + 0x28) * (f32)parts) % parts < *(int *)(arg0 + 0x34)) ? *(f32 *)(arg0 + 0x30) : *(f32 *)(arg0 + 0x2C);
+        if (f1 != *(f32 *)(arg0 + 0x1C))
+        {
+            *(f32 *)(arg0 + 0x1C) = f1;
+            for (int i = ((UnkPtrVec *)(arg0 + 0xC))->Count() - 1; i >= 0; i--)
+            {
+                ((UnkSub203A60 *)((UnkPtrVec *)(arg0 + 0xC))->At(i))->Notify(arg0);
+            }
+        }
+    }
+}
+
+void func_002034B0(char *arg0)
+{
+    if (*(int *)(arg0 + 0x1C) == *(int *)(arg0 + 0x24))
+        return;
+    *(int *)(arg0 + 0x24) = *(int *)(arg0 + 0x1C);
+    for (int i = ((UnkPtrVec *)(arg0 + 0xC))->Count() - 1; i >= 0; i--)
+    {
+        ((UnkSub203A60 *)((UnkPtrVec *)(arg0 + 0xC))->At(i))->Notify(arg0);
+    }
+}

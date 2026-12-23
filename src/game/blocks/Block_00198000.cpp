@@ -277,28 +277,35 @@ u32 AllocFromPool199740(int size, int alignBits)
     return cur;
 }
 
-#ifdef NON_MATCHING
-// func_001997D0: register differences; func_00199858: 52/55 match (slt count < padded hoisted
-// before ptr + bytes).
-u32 func_001997D0(int size)
+u32 AllocAligned161997D0(int size)
 {
     UnkObj199C88 *p = &data_00265CE8;
     u32 rem = p->mField8 & 0xF;
     if (rem != 0)
-        do { p->mField8 += 0x10 - rem; } while (0);
+        {
+        u32 pad = 0x10 - rem;
+        p->mField8 += pad;
+    }
     if (p->mField8 + size >= p->mField0 + p->mField4)
     {
         if (p->mFieldC < p->mField8)
             p->mFieldC = p->mField8;
-        do { p->mField8 = p->mField0; } while (0);
+        p->mField8 = p->mField0;
         u32 rem0 = p->mField0 & 0xF;
         if (rem0 != 0)
-            p->mField8 = p->mField0 + (0x10 - rem0);
+        {
+            u32 pad0 = 0x10 - rem0;
+            p->mField8 = p->mField0 + pad0;
+        }
     }
     u32 cur = p->mField8;
     p->mField8 = cur + size;
     return cur;
 }
+
+#ifdef NON_MATCHING
+// AllocAligned161997D0: register differences; func_00199858: 52/55 match (slt count < padded hoisted
+// before ptr + bytes).
 
 void func_00199858(int count, int alignBits, void **outPtr)
 {
@@ -1029,19 +1036,18 @@ int GetTypeFromTexKind19A598(int arg0)
     return ret;
 }
 
-#ifdef NON_MATCHING
-// 0x001983F0: 27/44 diffs — duplicate entry null check and while loop unrolling.
-void func_001983F0(UnkList1986D8 *arg0, int arg1, int arg2)
+void AddSceneEntryKey7F_1983F0(UnkList1986D8 *arg0, int arg1, int arg2)
 {
     SceneEntry1986D8 *entry = (SceneEntry1986D8 *)MemAlloc1BD958(0x14);
     if (entry != 0)
     {
-        do { SceneEntryInit198628((int)entry, 0x7F, arg1, arg2); } while (0);
+        SceneEntryInit198628((int)entry, 0x7F, arg1, arg2);
     }
-    if (entry != 0)
+    int failed = entry == 0;
+    if (!failed)
     {
         SceneEntry1986D8 *cur = arg0->mHead18;
-        while (cur->mNext00 != 0 && entry->mKey08 >= cur->mKey08)
+        while (cur->mNext00 != 0 && cur->mKey08 <= entry->mKey08)
         {
             cur = cur->mNext00;
         }
@@ -1051,7 +1057,6 @@ void func_001983F0(UnkList1986D8 *arg0, int arg1, int arg2)
         entry->mNext00 = cur;
     }
 }
-#endif
 
 
 void func_0019F2B8()

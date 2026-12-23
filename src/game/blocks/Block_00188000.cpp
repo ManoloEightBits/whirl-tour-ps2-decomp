@@ -1230,3 +1230,125 @@ int IsKind618B848(UnkState18B558 *arg0)
             return 1;
     }
 }
+
+void func_0018ABF8(char *arg0)
+{
+    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    {
+        switch (*(int *)(arg0 + 0x56C))
+        {
+        case 0x320:
+            *(void **)(arg0 + 0x550) = MemAlloc1BD958(*(int *)(arg0 + 0x54C));
+            memset(*(void **)(arg0 + 0x550), 0, *(int *)(arg0 + 0x54C));
+            StartCardRequest1190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            *(int *)(arg0 + 0x56C) += 1;
+            break;
+        case 0x321:
+            Update18B878(arg0);
+            if (Check560(arg0))
+            {
+                func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + *(int *)(arg0 + 0x548) * 0x28 + 0x150, *(int *)(arg0 + 0x550), *(int *)(arg0 + 0x54C));
+                func_00191380__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            }
+            *(int *)(arg0 + 0x56C) = 0x329;
+            break;
+        case 0x329:
+            Update18B878(arg0);
+            MemFree1BD978(*(void **)(arg0 + 0x550));
+            *(int *)(arg0 + 0x550) = 0;
+            *(int *)(arg0 + 0x54C) = 0;
+            do { *(void **)(arg0 + 0x18) = (void *)&func_0018B968; } while (0);
+            break;
+        }
+    }
+}
+
+void func_0018A188(char *arg0)
+{
+    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    {
+        switch (*(int *)(arg0 + 0x56C))
+        {
+        case 0x190:
+            StartCardRequest1190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            *(int *)(arg0 + 0x56C) += 1;
+            break;
+        case 0x191:
+            Update18B878(arg0);
+            if (Check560(arg0))
+            {
+                for (u32 i = 0; i < *(u32 *)(arg0 + 0x144); i++)
+                {
+                    func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + i * 0x28 + 0x150, (int)(arg0 + i * 0x48 + 0x2B0), 0x48);
+                }
+                func_00191410__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+                *(int *)(arg0 + 0x56C) += 1;
+            }
+            else
+            {
+                *(int *)(arg0 + 0x56C) = 0x199;
+            }
+            break;
+        case 0x192:
+            Update18B878(arg0);
+            *(int *)(arg0 + 0x56C) = 0x199;
+            break;
+        case 0x199:
+            *(void **)(arg0 + 0x18) = (void *)&func_0018B968;
+            break;
+        }
+    }
+}
+
+void func_0018A980(char *arg0)
+{
+    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    {
+        switch (*(int *)(arg0 + 0x56C))
+        {
+        case 0x2BC:
+            StartCardRequest1190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            *(int *)(arg0 + 0x56C) += 1;
+            break;
+        case 0x2BD:
+            Update18B878(arg0);
+            if (Check560(arg0))
+            {
+                func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + 0x290, *(int *)(arg0 + 0x558), *(int *)(arg0 + 0x554));
+                func_00191410__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            }
+            *(int *)(arg0 + 0x56C) = 0x2C5;
+            break;
+        case 0x2C5:
+            Update18B878(arg0);
+            do { *(void **)(arg0 + 0x18) = (void *)&func_0018B968; } while (0);
+            break;
+        }
+    }
+}
+
+void func_001890E0(char *arg0)
+{
+    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    {
+        switch (*(int *)(arg0 + 0x56C))
+        {
+        case 0x12C:
+            StartCardRequest1190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            *(int *)(arg0 + 0x56C) += 1;
+            break;
+        case 0x12D:
+            Update18B878(arg0);
+            if (Check560_ge2(arg0))
+            {
+                Request191090__12UnkObj191050i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            }
+            *(int *)(arg0 + 0x56C) = 0x135;
+            break;
+        case 0x135:
+            Update18B878(arg0);
+            do { *(void **)(arg0 + 0x18) = (void *)&func_0018B968; } while (0);
+            break;
+        }
+    }
+}

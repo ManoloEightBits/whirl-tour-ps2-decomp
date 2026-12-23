@@ -497,46 +497,42 @@ void SeedRandom20B410(int seed)
     gRandSeed27C0C0 = seed != 0 ? seed : 1;
 }
 
-#ifdef NON_MATCHING
 // 41/48 diffs (float scheduling / register allocation in QuatToMat44)
-void func_0020BE90(f32 *q, f32 *m)
+void QuatToMat44_20BE90(f32 *q, f32 *m)
 {
     f32 x = q[0];
     f32 y = q[1];
     f32 z = q[2];
     f32 w = q[3];
-    f32 xs = x * 2.0f;
-    f32 ys = y * 2.0f;
-    f32 zs = z * 2.0f;
-    f32 wx = w * xs;
-    f32 wy = w * ys;
-    f32 wz = w * zs;
-    f32 xx = x * xs;
-    f32 xy = x * ys;
-    f32 xz = x * zs;
-    f32 yy = y * ys;
-    f32 yz = y * zs;
-    f32 zz = z * zs;
-
+    f32 tx = 2.0f * x;
+    f32 ty = 2.0f * y;
+    f32 tz = 2.0f * z;
+    f32 xx = x * tx;
+    f32 yy = y * ty;
+    f32 zz = z * tz;
+    f32 xy = x * ty;
+    f32 xz = x * tz;
+    f32 yz = y * tz;
+    f32 wx = w * tx;
+    f32 wy = w * ty;
+    f32 wz = w * tz;
+    m[0] = 1.0f - (yy + zz);
+    m[1] = xy - wz;
+    m[2] = xz + wy;
+    m[4] = xy + wz;
+    m[5] = 1.0f - (xx + zz);
+    m[6] = yz - wx;
+    m[8] = xz - wy;
+    m[9] = yz + wx;
+    m[10] = 1.0f - (xx + yy);
     m[3] = 0.0f;
-    m[15] = 1.0f;
     m[7] = 0.0f;
     m[11] = 0.0f;
     m[12] = 0.0f;
     m[13] = 0.0f;
     m[14] = 0.0f;
-
-    m[8] = xz - wy;
-    m[4] = xy + wz;
-    m[9] = yz + wx;
-    m[0] = 1.0f - (yy + zz);
-    m[5] = 1.0f - (xx + zz);
-    m[10] = 1.0f - (xx + yy);
-    do { m[1] = xy - wz; } while (0);
-    m[2] = xz + wy;
-    m[6] = yz - wx;
+    m[15] = 1.0f;
 }
-#endif
 
 extern "C" void func_0020A4C8(void *, void *);
 
@@ -1073,29 +1069,18 @@ void *ArenaAlloc20A378(UnkArena209F70B *arg0, int arg1)
 extern char data_002ACA78[];
 
 #ifdef NON_MATCHING
-// 2/11 diffs: addiu $a1 / daddu $a0 delay slot swap
-void func_002080D0()
-{
-    func_0020D048__Fi(NextToken20CFF0__FPcPCc(0, data_002ACA78));
-}
-
-// 20/24 diffs: beql & register allocation
-// 2026-12-23: the body was rewritten; 21 of 24 words differ (counts above are older).
+// 0x00209F08: 11 of 25 differ: the game copies arg1 to $a3 first. Same code as 0x00209F70, which matches; tried it inline and with local copies.
 void *func_00209F08(UnkArena209F70B *arg0, int arg1)
 {
     u8 *cur = (u8 *)arg0->mCur08;
     u8 *next = (u8 *)((((u64)(cur + arg1) + 0x1F) & 0xFFFFFFE0ULL));
-    void *res;
     if (next < (u8 *)arg0->mEnd0C)
     {
         arg0->mCur08 = (u32)next;
-        res = cur;
+        return cur;
     }
-    else
-        res = Malloc20A2E8(arg0, arg1);
-    return res;
+    return Malloc20A2E8(arg0, arg1);
 }
-
 #endif
 
 void func_00209490(void *, void *, void *, void *, int); // 0x00209490
@@ -1247,23 +1232,30 @@ void func_00209908(const VuVec *arg0, const void *arg1, char *arg2)
 
 void MatMulVec209B20(void *, void *, void *);
 
-#ifdef NON_MATCHING
-// 0x00209708: still differs from the game.
-void MatMul209708(const VuVec *arg0, const char *arg1, VuVec *arg2)
+static inline void TurnRows209708(const VuVec *arg0, const void *arg1, char *arg2)
 {
-    VuVec v;
-    MatMulVec209B20((void *)arg1, (void *)&arg0[3], &v);
     VuVec m[3];
     for (int i = 0; i < 3; i++)
         VuRowsMulVec(arg1, &arg0[i], &m[i]);
-    VuCopy(&arg2[0], &m[0]);
-    VuCopy(&arg2[1], &m[1]);
-    VuCopy(&arg2[2], &m[2]);
-    arg2[3].x = arg0[3].x + v.x;
-    arg2[3].y = arg0[3].y + v.y;
-    arg2[3].z = arg0[3].z + v.z;
+    VuCopy(arg2, &m[0]);
+    VuCopy(arg2 + 0x10, &m[1]);
+    VuCopy(arg2 + 0x20, &m[2]);
 }
-#endif
+
+void MatMul209708(const VuVec *arg0, const char *arg1, VuVec *arg2)
+{
+    VuVec v;
+    MatMulVec209B20((void *)arg0, (void *)(arg1 + 0x30), &v);
+    TurnRows209708(arg0, arg1, (char *)arg2);
+    VuVec *to = &arg2[3];
+    const VuVec *from = &arg0[3];
+    f32 x = from->x + v.x;
+    f32 y = from->y + v.y;
+    f32 z = from->z + v.z;
+    to->x = x;
+    to->y = y;
+    to->z = z;
+}
 
 int VecParallel2085D8(const void *arg0, const void *arg1, f32 eps)
 {
@@ -1427,4 +1419,16 @@ void func_0020B378(UnkList20B378 *arg0)
         p = &arg0->mLinks04[i];
     for (i = arg0->mHead0C; i != 0xFFFF; i = p->mNext00)
         p = &arg0->mLinks04[i];
+}
+
+int VecNormalize208218(Vec3f *arg0)
+{
+    f32 len2 = arg0->x * arg0->x + arg0->y * arg0->y + arg0->z * arg0->z;
+    if (len2 < 1e-10f)
+        return 0;
+    f32 inv = 1.0f / sqrtf(len2);
+    arg0->x *= inv;
+    arg0->y *= inv;
+    arg0->z *= inv;
+    return 1;
 }

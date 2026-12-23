@@ -1646,3 +1646,11 @@ void UpdateParticles195170(UnkEmitter195170 *arg0)
     arg0->mRadius94 = sqrtf(far);
 }
 #endif
+
+void DrawModel196110(void *arg0)
+{
+    int prev = data_00267140.mTexture2DEnabled;
+    data_00267140.mTexture2DEnabled = 1;
+    func_0019CBC8__Fii((int)arg0, 0);
+    data_00267140.mTexture2DEnabled = prev;
+}
