@@ -1062,6 +1062,37 @@ False positives: a register read before it is written inside the callee, such as
 - **Last component of a vector copied in another order than the loads:** permute the three loads and the three stores apart (`0x0014D950`, 3 of 36 match).
 - **Structure that grows by 0x10 of stack for a value already in a local:** it was passed by value to an inline (`UnkTime`, `0x001CA988`).
 
+## What the near functions were missing (2026-12-23, third round by cause)
+
+16 parked functions that hundreds of random rewrites had not solved matched after reading their differing lines. None of them
+was a register problem in the end, although several notes said so:
+
+- **An inline helper returns the value of the test.** `if (a > m || LengthSquared(v) > m) return 1; return 0;` reuses the pointer
+  to `v` and shares the `li v0,1`; the products written in the function do not (`0x00224D50`). The same with a comparison of two
+  vectors by reference (`0x0018BAB8`): the helper's second argument is what keeps `x` on the object and `y`, `z` on a pointer.
+  Write the helper as `static inline` at file scope: a static method of a local struct is also emitted on its own, and
+  `verify.py` reports it as missing in `symbols.txt`.
+- **`a = b = x`.** Two fields that get the same value next to each other in time but not in address: `obj->mField0C =
+  obj->mField08 = f08;` (`0x001BF138`).
+- **A swap goes pair by pair**: `k = e->mKey; e->mKey = key; key = k;` and then the next field, not all the reads first (`0x0020DF80`).
+- **The pointer to the last byte**: stores at `-3($v1)..0($v1)` come from `u8 *dst = base + 3` with `dst[i * 4 - 3]` (`0x00180880`).
+- **`p = &x[n]; n++; *p = v; count = n;`** when the game increments the index in its own register (`0x00237F20`).
+- **The same call in both branches.** `if (bit) n += sprintf(p + n, "1"); else n += sprintf(p + n, "0");` is merged by the compiler but
+  leaves one more branch than a string chosen before one call (`0x00158E30`).
+- **`x -= d` on the field itself** instead of a local that is stored later; our local was even stored before it had a value (`0x001AFD38`).
+- **An error path that is a copy of another `return 0`** stays apart when it is the `if (r < 0) { ...; return 0; }` in the middle (`0x00244788`).
+- **`lui`/`ori` for -1** means `return 0xFFFFFFFFU` from a function that returns `u32` (`0x001A86D0`).
+- **The `default` of a `switch` reads what another case reads**, before it reports the error (`0x00251338`). The old body read an address
+  with no meaning: a constant or symbol that makes no sense is a wrong body, not a relocation to live with.
+- **`dsll 30` and `dsra32 0`** read a 32-bit field that starts at bit 2 of a 64-bit word: `long long mKind : 32`, then `& 3` in an `int` local
+  (`0x001F0720`).
+- **The macros `TEXT_SET_POS` / `TEXT_SET_SCALE` end in `do { } while (0)`**; where the game mixes the stores with what follows, call `Set`
+  or store the three fields without it (`0x0013ABD8`, `0x00134EB0`).
+- **`int j = 11; u8 *p = ...; for (; j >= 0; j--)`**: the order of the counter and the pointer before a loop is the order of the two
+  `addiu` (`0x001C1B50`). In a loop, taking the pointer to the inner vector first brought `0x00128AF8` from 16 lines to 6.
+
+Trying orders of statements (`cpp_permute.py run --orders`) brought `0x0011D640` from 16 words to 8, and has matched nothing yet.
+
 ## Rules for m2c's drafts (2026-12-23)
 
 Measured with `draft_rules.py test`, on every draft each rule changes (drafts that never compiled left out):

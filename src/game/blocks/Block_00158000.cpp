@@ -437,36 +437,21 @@ void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
 }
 #endif
 
-#ifdef NON_MATCHING
-// func_00158E30 (0x00158E30, 240 B): 38/57 diffs; -0x90 frame and sllv match,
-// remaining $s1/$s2 swap (arg1 vs i) and addu $a0 hoisting.
-// 2026-12-23: the body was rewritten; 17 of 59 words differ (counts above are older).
 void func_00158E30(int arg0, char *arg1)
 {
     int var_s0 = sprintf(arg1, "[");
-    int i = 0x1F;
-    do
+    for (int i = 0x1F; i >= 0; i--)
     {
         u32 mask = 1U << i;
-        const char *s;
-        if ((arg0 & mask) == 0)
-            s = "0";
+        if (arg0 & mask)
+            var_s0 += sprintf(arg1 + var_s0, "1");
         else
-            s = "1";
-        do
-        {
-            do
-            {
-                do { var_s0 += sprintf(arg1 + var_s0, s); } while (0);
-            } while (0);
-        } while (0);
+            var_s0 += sprintf(arg1 + var_s0, "0");
         if ((i & 3) == 0 && i != 0)
             var_s0 += sprintf(arg1 + var_s0, "|");
-        do { i--; } while (0);
-    } while (i >= 0);
+    }
     sprintf(arg1 + var_s0, "]");
 }
-#endif
 
 extern s8 data_00262338; // 0x00262338
 

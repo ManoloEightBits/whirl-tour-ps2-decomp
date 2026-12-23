@@ -829,9 +829,10 @@ void func_00128AF8(WorldDef *arg0, const char *arg1, const char *arg2, int arg3)
     for (u32 i = 0; i < 32U; i++)
     {
         WorldSpawn *s = &arg0->mSpawnsD74[i];
-        s->mPos48[0] = 0.0f;
-        s->mPos48[1] = 0.0f;
-        s->mPos48[2] = 0.0f;
+        f32 *pos = s->mPos48;
+        pos[0] = 0.0f;
+        pos[1] = 0.0f;
+        pos[2] = 0.0f;
         s->mHeading54 = 0.0f;
         s->mFlags44 = 0;
         s->mKey46 = 0;

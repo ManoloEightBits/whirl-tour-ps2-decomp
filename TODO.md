@@ -5,7 +5,7 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-23)
 
-- **`.text` matched:** 567,152 / 1,401,448 B (**40.469%**, relink SHA-1 match, 4,984 linked).
+- **`.text` matched:** 572,028 / 1,401,448 B (**40.817%**, relink SHA-1 match, 5,000 linked).
   - Without runtime (`0x100000..0x228F2F`): 525,920 / 1,216,304 B (**43.239%**).
   - Game (`0x100000..0x1C62CF`): 332,268 / 811,728 B (**40.933%**).
   - Physics (`0x1C62D0..0x228F2F`): 193,652 / 404,576 B (**47.865%**).
@@ -14,9 +14,9 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **4,990 / ~7,125 (70.035%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **477** `#ifdef NON_MATCHING` occurrences.
-  About 2,040 of the 4,990 matched functions still have an address name (`func_`/`Method`).
+- **Functions (`verify.py`):** **5,006 / ~7,125 (70.260%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **461** `#ifdef NON_MATCHING` occurrences.
+  About 2,040 of the 5,006 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 253 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -110,7 +110,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    - Parked: `0x00175358` (28 of 216, one block of FP registers),
      `0x001771D8` (7 of 250, the delay slot of one branch), `0x0017D310` (2 of 115), `0x001733A0` (29 of 72 at best: the game aligns each case and copies the state pointer),
      `0x00174448` (27 of 121; the permuter reached 18).
-6. **Move code out of the address blocks:** 3,117 of the matched functions are in `Block_*` files and `src/` has about 1,550
+6. **Move code out of the address blocks:** 3,133 of the matched functions are in `Block_*` files and `src/` has about 1,550
    `Unk*` types, many of them partial views of one structure. Joining them gives m2c better types for the big functions.
 
 **Tools to add or improve**, most useful first:
@@ -146,7 +146,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `AI_AttackType`), `0x001ABE90`, `0x0019AE90`, `0x00172060`, `0x00191578`, `0x001A5818`, `0x0019AB00`.
      Parked in that round, closest first: `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001C0840`, `0x001360F8`.
-   - **477** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **461** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Until later that day it
      skipped, without saying so, 12 bodies with the same local name in two blocks; searched since (60 s each, no match; `0x0022F9A0` went from 11 words to 2),
      and a body it cannot search is now an `ERROR` line (13 left). Before it, `rank_nonmatching.py` measured 545 (159,072 B):
@@ -167,7 +167,16 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      2. Dropped for now: a converter from the drafts to C++ for fields of any pointer. After this round only 13 drafts with no C++ of ours are
         within 20 instructions of the game (and over 40 B), so it would have little to convert. Look again when a rule brings more of them close.
      3. The permuter on drafts, which has never run on them (`cpp_permute.py` only takes parked functions).
-     4. `cpp_permute.py run --loops --groups` over the 140 parked functions the first pass had no time for, and variants of the runtime blocks again.
+     4. Done (third round, 2026-12-23): `cpp_permute.py run --loops --groups` over the 91 parked functions the first pass had no time for and the
+        runtime ones: 34 closer, **none matched** (results in `<work>/cpp_permute/`, not applied). Running it again without a new idea is a waste.
+        By hand, reading the differing lines of about 45 functions, 16 matched (docs/MATCHING.md "What the near functions were missing").
+     5. Next: the same reading for the rest of the parked functions within 20 instructions whose causes in `near_causes.py` are constants, order or
+        branches; leave the ones that are only `register` for last. Improved and still parked: `0x00101D08` (4 lines; its logic was wrong),
+        `0x00128AF8` (6), `0x0011D640` (8), `0x00142720` (4), `0x0021A350` (4), `0x001D8760` (6). Tried with no gain:
+        `0x001B99C8`, `0x001983F0` (the game tests the new object twice), `0x00207EB8` and its twin `0x00206660`,
+        `0x0014DCF0`, `0x00148C68`, `0x001461E0`, `0x001BC9D0`, `0x00227000`, `0x0017D310`, `0x00203BD8`, `0x001EE408`.
+     6. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`, `0x00239E80`,
+        `0x0022A7D8`, `0x0023A7F8` and `0x0023B4C8`, so it does not search them. Cause unknown.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer
      `0x00170B30` (6 to 4) and `0x00241170` (14 to 9). `0x00136A68` matched this way later (`func_00142320` returns the object it makes).
@@ -332,7 +341,7 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
     `FENameSelectScreen::FENameSelectScreen` `0x0016C530` (25/82).
   - IVP VU0 / scheduling: `0x001F48E0`,
     `AlignPos1BF370` (2/12), `Matrix3TransposeCopy206868` (6/32),
-    `func_00224D50` (5/91).
+    `func_00224D50` (matched 2026-12-23).
 
 ## Unverified names
 

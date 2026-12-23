@@ -2,7 +2,8 @@
 """Work on several parked functions at once: show them, try hand-written rewrites, release those that match.
 
   fn_variants.py show ADDR [ADDR...]      source and differing lines of each function (ours | game)
-  fn_variants.py release [--dry]          remove the `#ifdef NON_MATCHING` of every parked function that now matches
+  fn_variants.py release [--dry] [--skip ADDR...]
+                                             remove the `#ifdef NON_MATCHING` of every parked function that now matches
 
 As a module, for a batch of rewrites of many functions in one script (keep the script out of the repository):
 
@@ -88,10 +89,10 @@ def show(addresses):
                                                '\n'.join(line[:100] for line in lines[:26])))
 
 
-def release(dry):
+def release(dry, skip=()):
     done = 0
     for address, (path, symbol, diffs) in sorted(rows().items()):
-        if diffs:
+        if diffs or address in skip:
             continue
         done += 1
         name = re.sub(r'__(F|[0-9QC]).*', '', symbol)
@@ -111,8 +112,9 @@ def main():
     p.add_argument('addresses', nargs='+', type=lambda s: int(s, 16))
     p = sub.add_parser('release')
     p.add_argument('--dry', action='store_true')
+    p.add_argument('--skip', nargs='+', default=(), type=lambda s: int(s, 16), help='addresses to leave parked')
     args = ap.parse_args()
-    show(args.addresses) if args.cmd == 'show' else release(args.dry)
+    show(args.addresses) if args.cmd == 'show' else release(args.dry, args.skip)
 
 
 if __name__ == '__main__':

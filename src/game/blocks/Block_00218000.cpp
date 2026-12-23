@@ -669,7 +669,8 @@ void func_0021A350(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, f32 fparg0, f32 fparg
     sp50[0] = fparg0;
     sp50[1] = fparg1;
     sp50[2] = fparg2;
-    MatRowsMulPoint209AA8(&sp0, (int)sp50, sp40);
+    UnkMat21A270 *m = &sp0;
+    MatRowsMulPoint209AA8(m, (int)sp50, sp40);
     arg0->mObj00 = arg1;
     if (arg1->mCache40 == 0)
     {
@@ -677,8 +678,9 @@ void func_0021A350(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, f32 fparg0, f32 fparg
     }
     if (arg1->mFlags78 < 8)
     {
+        int limit = arg1->mSub14->mField11C;
         UnkCache1FDA70 *c = arg1->mCache40;
-        if (c->mField00 < arg1->mSub14->mField11C)
+        if (c->mField00 < limit)
         {
             UpdatePositionCache1FD848(c, c);
         }

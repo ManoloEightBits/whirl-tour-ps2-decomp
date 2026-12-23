@@ -21,7 +21,6 @@ u32 MpegGetBits2507D0(int);            // 0x002507D0
 void func_00250EE8();              // 0x00250EE8
 int func_00252740();               // 0x00252740
 void func_00252760(int, int);      // 0x00252760
-extern int data_00280000;
 extern int data_002800F8;
 
 extern int data_002800FC;
@@ -519,8 +518,6 @@ extern UnkPic251338 *data_002801CC;
 void MpegError24C880(const char *); // 0x0024C880
 int func_0024F4B0(int);            // 0x0024F4B0
 
-#ifdef NON_MATCHING
-// 0x00251338: 29 of 59 words differ (switch/case layout)
 int func_00251338(int arg0)
 {
     if (data_0028012C == 3 && data_0028009C != 0)
@@ -531,18 +528,18 @@ int func_00251338(int arg0)
     UnkPic251338 *s0;
     switch (data_0028012C)
     {
+    case 3:
+        s0 = data_002801C4;
+        break;
     case 1:
         s0 = data_002801C8;
         break;
     case 2:
         s0 = data_002801CC;
         break;
-    case 3:
-        s0 = data_002801C4;
-        break;
     default:
+        s0 = data_002801C4;
         MpegError24C880("unknown picture sutructure");
-        s0 = *(UnkPic251338 **)&data_00280000;
         break;
     }
     int v = func_0024F4B0(arg0);
@@ -550,7 +547,6 @@ int func_00251338(int arg0)
         s0->mField28 = 1;
     return v;
 }
-#endif
 
 extern int data_002BAF40[];
 extern int data_002BB280[8];

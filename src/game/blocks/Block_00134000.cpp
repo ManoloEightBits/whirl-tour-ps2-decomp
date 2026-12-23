@@ -1218,8 +1218,6 @@ struct UnkObj134EB0
     char mText724[0x100];   // 0x724
 };
 
-// 5/83 diffs: 0.6f lui/ori/mtc1 scheduled before swc1 0x8($v0)/0x4($v0) at +0x0F4.
-#ifdef NON_MATCHING
 void func_00134EB0(UnkObj134EB0 *arg0)
 {
     if (arg0->mTimer7C > 0.0f)
@@ -1234,14 +1232,16 @@ void func_00134EB0(UnkObj134EB0 *arg0)
         TEXT_SET_SCALE(arg0->mText6C, s, s, s);
         arg0->mText6C->mString30 = arg0->mText624;
         DrawText19B758(arg0->mText6C);
-        TEXT_SET_POS(arg0->mText6C, 50.0f, 90.0f, 0.0f);
+        Vec3f *pos = (Vec3f *)&arg0->mText6C->mPos04;
+        pos->x = 50.0f;
+        pos->y = 90.0f;
+        pos->z = 0.0f;
         f32 s2 = 0.6f;
         TEXT_SET_SCALE(arg0->mText6C, s2, s2, s2);
         arg0->mText6C->mString30 = arg0->mText724;
         DrawText19B758(arg0->mText6C);
     }
 }
-#endif
 
 void func_00137FF0(float x, float y, float w, float h, float t)
 {
@@ -1283,8 +1283,6 @@ void func_00137FF0(float x, float y, float w, float h, float t)
     glEnable(0xB44);
 }
 
-#ifdef NON_MATCHING
-// 14/58 diffs: Sub40 zero-init store order + 0x6C/0x70 order
 void func_00136C90(char *arg0, int arg1)
 {
     struct Sub40 { f32 a, b, c, d, e, f; };
@@ -1306,21 +1304,20 @@ void func_00136C90(char *arg0, int arg1)
     *(int *)(arg0 + 0x34) = 0;
     *(int *)(arg0 + 0x38) = 0;
     *(int *)(arg0 + 0x20) = 0;
-    s->f = z;
     s->b = z;
     s->c = z;
     s->e = z;
     s->d = z;
+    s->f = z;
     *(int *)(arg0 + 0x3C) = 0;
     *(int *)(arg0 + 0x5C) = 0;
     *(int *)(arg0 + 0x60) = 0;
     *(f32 *)(arg0 + 0x58) = z;
     *(int *)(arg0 + 0x64) = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | ls_globe"));
     *(int *)(arg0 + 0x68) = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | ls_ring"));
-    *(int *)(arg0 + 0x70) = 0;
     *(int *)(arg0 + 0x6C) = 0;
+    *(int *)(arg0 + 0x70) = 0;
 }
-#endif
 
 void func_00136BD0(f32 *arg0, f32 dt)
 {

@@ -1083,11 +1083,11 @@ void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
     *(int *)(arg0 + 0x10) = 2;
     *(int *)(arg0 + 0x2C) = 0x45010;
     *(void **)(arg0 + 0xC) = ht;
-    *(int *)(arg0 + 0x18) = 1;
-    int a5 = 0;
-    *(int *)(arg0 + 0x28) = 0x78;
-    int a4 = 0;
     *(int *)(arg0 + 0x14) = 1;
+    int a5 = 0;
+    *(int *)(arg0 + 0x18) = 1;
+    int a4 = 0;
+    *(int *)(arg0 + 0x28) = 0x78;
     int a3 = 0x5010;
     *(int *)(arg0 + 0x1C) = 0;
     *(int *)(arg0 + 0x24) = 0;
@@ -1112,8 +1112,8 @@ void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
         p1 += 0x14;
     } while (i < 3U);
     asm("");
-    u32 j = 0;
     char *p2 = arg0 + 0x6C;
+    u32 j = 0;
     do
     {
         *(s16 *)(p2 + 0x0) = 0;
@@ -1132,7 +1132,8 @@ void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
         p2 += 0x14;
     } while (j < 2U);
     asm("");
-    u32 k = 0;
+    u32 k;
+    do { k = 0; } while (0);
     char *p3 = arg0 + 0x94;
     do
     {

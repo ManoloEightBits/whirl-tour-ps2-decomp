@@ -1202,9 +1202,6 @@ int func_00183D60(AnimClip1B7 *arg0, int arg1, int arg2, char *arg3)
 
 void Mat4x4TransformPoint1B3928(void *, f32 *, int);
 
-#ifdef NON_MATCHING
-// 0x00180880: 42/58 diffs — byte-store loop scheduling.
-// 2026-12-23: the body was rewritten; 5 of 57 words differ (counts above are older).
 void func_00180880(void *arg0Void, void *arg1Void, int arg2)
 {
     char *arg0 = (char *)arg0Void;
@@ -1216,23 +1213,22 @@ void func_00180880(void *arg0Void, void *arg1Void, int arg2)
     v->z = 0.0f;
     *(f32 *)(arg0 + 0x1C) = *(f32 *)(arg1 + 0x14) * 0.5f;
     *(f32 *)(arg0 + 0x18) = *(f32 *)(arg1 + 0x10) * 0.5f;
-    u8 *dst = (u8 *)(arg0 + 0x20);
+    u8 *dst = (u8 *)(arg0 + 0x23);
     f32 *src = (f32 *)(arg1 + 0x18);
     for (u32 i = 0; i < 4U; i++)
     {
         do
         {
-            dst[i * 4 + 0] = (u8)(int)(src[i * 3 + 0] * 128.0f);
-            dst[i * 4 + 1] = (u8)(int)(src[i * 3 + 1] * 128.0f);
+            dst[i * 4 - 3] = (u8)(int)(src[i * 3 + 0] * 128.0f);
+            dst[i * 4 - 2] = (u8)(int)(src[i * 3 + 1] * 128.0f);
         } while (0);
-        dst[i * 4 + 2] = (u8)(int)(src[i * 3 + 2] * 128.0f);
+        dst[i * 4 - 1] = (u8)(int)(src[i * 3 + 2] * 128.0f);
         do
         {
-            dst[i * 4 + 3] = 0x80;
+            dst[i * 4] = 0x80;
         } while (0);
     }
 }
-#endif
 
 struct LNode1BD260;
 void ListAddTail1BD240(int, LNode1BD260 *);

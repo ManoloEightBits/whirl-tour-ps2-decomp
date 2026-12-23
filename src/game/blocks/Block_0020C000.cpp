@@ -355,8 +355,6 @@ void func_0020DE10(UnkObj20DE10 *arg0)
     }
 }
 
-#ifdef NON_MATCHING
-// 6/107 diffs (store/move scheduling in Robin Hood swap at +0x118..+0x12C)
 void func_0020DF80(VHash20DF80 *arg0, int arg1, int arg2, int arg3)
 {
     int oldSize = arg0->mSize00;
@@ -392,12 +390,12 @@ void func_0020DF80(VHash20DF80 *arg0, int arg1, int arg2, int arg3)
         {
             maxPos = home;
             int k = e->mKey;
-            int v = e->mVal;
-            e->mHash = arg3;
             e->mKey = arg1;
-            e->mVal = arg2;
             arg1 = k;
+            int v = e->mVal;
+            e->mVal = arg2;
             arg2 = v;
+            e->mHash = arg3;
             arg3 = h;
         }
         pos = (pos + 1) & arg0->mMask04;
@@ -407,7 +405,6 @@ void func_0020DF80(VHash20DF80 *arg0, int arg1, int arg2, int arg3)
     arg0->mElems0C[pos].mVal = arg2;
     arg0->mElems0C[pos].mHash = arg3;
 }
-#endif
 
 int func_0020F060(int arg0)
 {

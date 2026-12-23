@@ -823,6 +823,69 @@ def group_search(row, args, game, base, addresses, work, stop_at):
                 errors=errors)
 
 
+def order_move(lines, rng):
+    """`lines` with one to three neighbouring simple statements moved inside their own run of simple statements."""
+    runs, i = [], 0
+    while i < len(lines):
+        j = i
+        while j < len(lines) and is_simple(lines[j]) and indent_of(lines[j]) == indent_of(lines[i]):
+            j += 1
+        if j - i >= 3 and not (i and re.match(r'\s*(if|for|while|else|do)\b[^;{]*$', lines[i - 1])):
+            runs.append((i, j))
+        i = max(j, i + 1)
+    if not runs:
+        return None
+    a, b = rng.choices(runs, [b - a for a, b in runs])[0]
+    run = lines[a:b]
+    k = min(rng.choice((1, 1, 1, 2, 3)), len(run) - 1)
+    at = rng.randrange(len(run) - k + 1)
+    part, rest = run[at:at + k], run[:at] + run[at + k:]
+    to = max(0, min(len(rest), at + rng.choice((-1, 1)) * rng.choice((1, 1, 2, 3, 4, 6, 9, 15))))
+    return lines[:a] + rest[:to] + part + rest[to:] + lines[b:]
+
+
+def order_search(row, args, game, base, addresses, work, stop_at):
+    """Walk over the orders of the statements only, one to three moves at a time, keeping equal or better ones.
+
+    For long runs of stores (constructors), where the compiler's schedule depends on the whole order: the walk accepts
+    equal scores, which the beam of group_search() drops."""
+    rng = random.Random('%s/%s' % (args.seed, row['sym']))
+    bench = Bench(row, args, game, base, addresses, work)
+    body, first = bench.body, bench.whole(bench.body)
+    cut = bench.batch([body])[0]
+    if cut is None or cut != first:
+        return dict(row, error='the cut-down file gives other code (%s, whole file %s)' % (cut, first))
+    size = args.batch if bench.name else 1
+    end = min(stop_at, time.time() + args.per_func)
+    best, seen, tries, errors = (first[0], first[1], body), {body}, 0, 0
+    here = (first[0], body.split('\n'))
+    while best[0] and time.time() < end:
+        cands = []
+        for _ in range(size * 5):
+            lines = here[1]
+            for _ in range(rng.choice((1, 1, 1, 2, 2, 3))):
+                lines = order_move(lines, rng) if lines else None
+            if lines and '\n'.join(lines) not in seen and scoped(lines):
+                seen.add('\n'.join(lines))
+                cands.append('\n'.join(lines))
+            if len(cands) == size:
+                break
+        if not cands:
+            break
+        tries += len(cands)
+        found = [(s[0], s[1], c) for c, s in zip(cands, bench.batch(cands)) if s]
+        errors += len(cands) - len(found)
+        if not found:
+            continue
+        top = min(found)
+        if top[0] <= here[0] or rng.random() < 0.06:
+            here = (top[0], top[2].split('\n'))
+        if top[0] < best[0] and (top[0] or bench.whole(top[2])[0] == 0):
+            best = top
+    return dict(row, first=first[1], best=best[1], score=best[0], first_score=first[0], body=best[2], old=body, tries=tries,
+                errors=errors)
+
+
 def load_game(args):
     slus = verify.Elf32(args.slus)
     _, text = slus.section('.text')
@@ -843,7 +906,8 @@ def one(row, args, game, base, addresses, root, stop_at):
     work = root / ('w%d' % os.getpid())
     shutil.rmtree(work, ignore_errors=True)
     try:
-        return (group_search if args.groups or args.loops else search)(row, args, game, base, addresses, work, stop_at)
+        how = order_search if args.orders else group_search if args.groups or args.loops else search
+        return how(row, args, game, base, addresses, work, stop_at)
     except Exception as exc:  # one bad function must not end the batch
         return dict(row, error='%s: %s' % (type(exc).__name__, exc))
 
@@ -1071,6 +1135,8 @@ def main():
     p.add_argument('--seconds', type=int, default=60, help='stop the whole run after this time (default 60)')
     p.add_argument('--groups', action='store_true',
                    help='instead of random rewrites, every group of statements in do/while(0) and every move, best first')
+    p.add_argument('--orders', action='store_true',
+                   help='only the order of the statements, in long runs of stores such as constructors')
     p.add_argument('--loops', action='store_true',
                    help='the same with loops: ones that never repeat at every place, and each loop in its other forms (with --groups, both)')
     p.add_argument('--per-func', type=int, default=20, help='seconds per function (default 20)')

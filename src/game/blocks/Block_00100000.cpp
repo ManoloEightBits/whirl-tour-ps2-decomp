@@ -885,12 +885,14 @@ void *func_00101D08(char *arg0, f32 fparg0)
     *(f32 *)(arg0 + 0x20) = fparg0;
     *(int *)(arg0 + 4) = ArrayCreate1BB0E0__Fi(4);
     *(int *)(arg0 + 8) = ArrayCreate1BB0E0__Fi(4);
-    *(int *)(arg0 + 0x1C) = ArrayCreate1BB0E0__Fi(4);
+    int last = ArrayCreate1BB0E0__Fi(4);
+    char *ctx = (char *)gGameCtx262250;
+    *(int *)(arg0 + 0x1C) = last;
     *(int *)(arg0 + 0xC) = 0;
     *(int *)(arg0 + 0x10) = 0;
     *(int *)(arg0 + 0x14) = 0;
     *(int *)(arg0 + 0x18) = 0;
-    if (*(int *)(gGameCtx262250 + 0x18) != 1)
+    if (*(int *)(ctx + 0x18) != 1)
     {
         int arr = ArrayCreate1BB0E0__Fii(4, 1);
         *(int *)(arg0 + 0x10) = arr;
@@ -899,7 +901,6 @@ void *func_00101D08(char *arg0, f32 fparg0)
         {
             Destroy__14DynArray1BB0D0(*(int *)(arg0 + 0x10));
             *(int *)(arg0 + 0x10) = 0;
-            data_00262338 = -1;
         }
     }
     else
@@ -918,9 +919,9 @@ void *func_00101D08(char *arg0, f32 fparg0)
         {
             Destroy__14DynArray1BB0D0(*(int *)(arg0 + 0x18));
             *(int *)(arg0 + 0x18) = 0;
-            data_00262338 = -1;
         }
     }
+    data_00262338 = -1;
     data_00259540 = (int)arg0;
     return arg0;
 }

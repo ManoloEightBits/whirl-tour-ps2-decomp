@@ -873,8 +873,6 @@ void func_001ADC38(Obj1AF5E0 *arg0, f32 arg1)
 
 extern "C" f32 fmodf(f32, f32);
 
-#ifdef NON_MATCHING
-// 2026-12-23: the body was rewritten; 14 of 64 words differ (counts above are older).
 int func_001AFD38(void *arg0Void, f32 fparg0)
 {
     char *arg0 = (char *)arg0Void;
@@ -882,22 +880,19 @@ int func_001AFD38(void *arg0Void, f32 fparg0)
     f32 f2 = *(f32 *)(arg0 + 4);
     int v1 = *(int *)(arg0 + 0);
     *(f32 *)(arg0 + 8) = f2;
-    do
     {
         if ((v1 & 1) == 0)
         {
             f32 f1 = fparg0 * 4800.0f;
-            f32 nf;
-            *(f32 *)(arg0 + 4) = nf;
             if (v1 & 2)
             {
-                nf = f2 - f1;
-                s1 = nf <= *(f32 *)(arg0 + 0x18);
+                *(f32 *)(arg0 + 4) -= f1;
+                s1 = *(f32 *)(arg0 + 4) <= *(f32 *)(arg0 + 0x18);
             }
             else
             {
-                nf = f2 + f1;
-                s1 = *(f32 *)(arg0 + 0x18) <= nf;
+                *(f32 *)(arg0 + 4) += f1;
+                s1 = *(f32 *)(arg0 + 0x18) <= *(f32 *)(arg0 + 4);
             }
             if (s1 != 0)
             {
@@ -922,10 +917,9 @@ int func_001AFD38(void *arg0Void, f32 fparg0)
                 }
             }
         }
-        return s1;
-    } while (0);
+    }
+    return s1;
 }
-#endif
 
 void func_001ACE68(void *arg0Void)
 {

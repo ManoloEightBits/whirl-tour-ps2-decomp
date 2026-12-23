@@ -1433,9 +1433,10 @@ void func_001D8760(const char *arg0, const char *arg1, const void *arg2, const v
     if (arg1 != 0 && !IsFixed1D8760(arg1))
     {
         VuVec v, c;
-        VuVec *out = &v;
         const f32 *speed = (const f32 *)(arg1 + 0xB0);
-        VuCross(&c, arg1 + 0xA0, arg3);
+        const char *spin = arg1 + 0xA0;
+        VuVec *out = &v;
+        VuCross(&c, spin, arg3);
         VuDotRows(arg1 + 0x100, &c, out);
         v.x += speed[0];
         v.y += speed[1];

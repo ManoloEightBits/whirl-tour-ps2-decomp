@@ -1105,16 +1105,13 @@ void func_001A7DC0(UnkObj1ABC10 *);
 extern int data_0027B3C8;
 extern int data_0027B3CC;
 
-#ifdef NON_MATCHING
-// 0x001A86D0: 41/45 diffs — register allocation and -1 constant loading.
-// 2026-12-23: the body was rewritten; 15 of 50 words differ (counts above are older).
-int func_001A86D0()
+u32 func_001A86D0()
 {
     UnkObj1ABC10 tmp;
     if (data_002791E4 == -1)
     {
         *(u32 *)&data_0027B3C0 = 0xFFFFFFFFU;
-        return -1;
+        return 0xFFFFFFFFU;
     }
     func_001A7DC0(&tmp);
     if (tmp.mField4 == 0x7C)
@@ -1123,20 +1120,14 @@ int func_001A86D0()
         data_0027B3C4 = data_002791F4;
         return 0;
     }
-    if (data_0027B3C4 != data_002791F4)
-    {
-        data_0027B3C0 = data_002791E4;
-        data_0027B3C8 = tmp.mField0;
-        data_0027B3CC = tmp.mField8;
-        data_0027B3C4 = data_002791F4;
-        return 1;
-    }
-    do
-    {
-        return -1;
-    } while (0);
+    if (data_0027B3C4 == data_002791F4)
+        return 0xFFFFFFFFU;
+    data_0027B3C8 = tmp.mField0;
+    data_0027B3CC = tmp.mField8;
+    data_0027B3C0 = data_002791E4;
+    data_0027B3C4 = data_002791F4;
+    return 1;
 }
-#endif
 
 extern const char data_002A77B8[];
 

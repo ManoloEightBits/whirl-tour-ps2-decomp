@@ -34,20 +34,20 @@ struct ObjCamera
 void func_0011D640(void *arg0)
 {
     char *base = (char *)arg0;
-    f32 *p80 = (f32 *)(base + 0x80);
-    *(s8 *)base = 0;
-    f32 *p8C = (f32 *)(base + 0x8C);
-    *(f32 *)(base + 0x80) = 0.15f;
     f32 *p98 = (f32 *)(base + 0x98);
-    s32 *pB0 = (s32 *)(base + 0xB0);
+    *(s8 *)base = 0;
+    f32 *p80 = (f32 *)(base + 0x80);
+    *(f32 *)(base + 0x80) = 0.15f;
+    f32 *p8C = (f32 *)(base + 0x8C);
     p80[1] = 0.15f;
     p80[2] = 0.15f;
     s32 *p10C = (s32 *)(base + 0x10C);
     s32 *p19C = (s32 *)(base + 0x19C);
-    s32 *p15C = (s32 *)(base + 0x15C);
     *(f32 *)(base + 0x8C) = 120.0f;
     p8C[1] = 120.0f;
+    s32 *p15C = (s32 *)(base + 0x15C);
     p8C[2] = 120.0f;
+    s32 *pB0 = (s32 *)(base + 0xB0);
     *(f32 *)(base + 0x98) = 1.0f;
     p98[1] = 1.0f;
     p98[2] = 1.0f;
@@ -104,10 +104,10 @@ void func_0011D640(void *arg0)
     *(f32 *)(base + 0x180) = 7.5f;
     *(f32 *)(base + 0x184) = 0.1f;
     *(f32 *)(base + 0x18C) = 1.3962636f;
-    *(f32 *)(base + 0x190) = 2.0f;
-    *(f32 *)(base + 0x168) = 1.5f;
-    *(f32 *)(base + 0x16C) = 2.5f;
     *(f32 *)(base + 0x188) = 2.0f;
+    *(f32 *)(base + 0x190) = 2.0f;
+    *(f32 *)(base + 0x16C) = 2.5f;
+    *(f32 *)(base + 0x168) = 1.5f;
     *(f32 *)(base + 0x170) = 5.0f;
     *(f32 *)(base + 0x174) = 1.0f;
     *(f32 *)(base + 0x178) = 0.12f;
@@ -122,16 +122,16 @@ void func_0011D640(void *arg0)
     *(f32 *)(base + 0x1C4) = 0.017453294f;
     *(f32 *)(base + 0x1B0) = 3.5f;
     *(f32 *)(base + 0x1B8) = 1.0f;
-    *(f32 *)(base + 0x1B4) = 0.12f;
-    *(f32 *)(base + 0x1D0) = 2.5f;
-    *(f32 *)(base + 0x1D8) = 30.0f;
     *(f32 *)(base + 0x1E0) = 60.0f;
+    *(f32 *)(base + 0x1D8) = 30.0f;
     *(f32 *)(base + 0x1AC) = 2.5f;
     *(f32 *)(base + 0x1C0) = 1.0f;
+    *(f32 *)(base + 0x1B4) = 0.12f;
+    *(f32 *)(base + 0x1D0) = 2.5f;
     do { *(f32 *)(base + 0x1C8) = 1.0f; } while (0);
     *(s32 *)(base + 0x1CC) = 0;
-    *(f32 *)(base + 0x1D4) = 60.0f;
     *(f32 *)(base + 0x1DC) = 60.0f;
+    *(f32 *)(base + 0x1D4) = 60.0f;
 }
 #endif
 

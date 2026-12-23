@@ -1167,8 +1167,6 @@ int *func_002382C8(int arg0, int arg1)
     return v0;
 }
 
-#ifdef NON_MATCHING
-// 0x00237F20: 15/69 diffs — $s2 (n) vs $s3 (carry) register swap.
 UnkBigint238038 *func_00237F20(int reent, UnkBigint238038 *b, int m, int a)
 {
     u32 carry = (u32)a;
@@ -1194,12 +1192,13 @@ UnkBigint238038 *func_00237F20(int reent, UnkBigint238038 *b, int m, int a)
             b = b1;
             xb = (u32 *)&b->mWds14;
         }
-        xb[n] = carry;
-        b->mSign10 = n + 1;
+        u32 *q = &xb[n];
+        n++;
+        *q = carry;
+        b->mSign10 = n;
     }
     return b;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 77/95 diffs: register allocation ($s7 vs $s6) and shift loop scheduling

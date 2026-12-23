@@ -579,9 +579,13 @@ struct UnkObj18BAB8
     u8 *mTrackEv4C;     // 0x4C
 };
 
-// 37/183 diffs: $s2/$s3/$s4 allocation and oldPos/t scheduling.
-#ifdef NON_MATCHING
-// 2026-12-23: the body was rewritten; 6 of 183 words differ (counts above are older).
+static inline int IsNear18BAB8(const Vec3f &a, const Vec3f &b)
+{
+    if (fabsf(a.x - b.x) < 0.001f && fabsf(a.y - b.y) < 0.001f && fabsf(a.z - b.z) < 0.001f)
+        return 1;
+    return 0;
+}
+
 void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
 {
     int flags = arg0->mFlags00 & 1;
@@ -591,9 +595,9 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
     {
         Vec3f oldPos;
         Vec4f oldRot;
-        f32 t = arg0->mTime04;
         Vec3f *pos = &arg0->mPos20;
         oldPos.x = pos->x;
+        f32 t = arg0->mTime04;
         do
         {
             oldPos.y = pos->y;
@@ -621,13 +625,7 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
         {
             EvalCurve1AF368(arg0->mTrackRot48, &arg0->mKeyRot40, (int)&t, (int)&arg0->mRot2C);
         }
-        int samePos = 0;
-        if (fabsf(oldPos.x - arg0->mPos20.x) < 0.001f &&
-            fabsf(oldPos.y - arg0->mPos20.y) < 0.001f &&
-            fabsf(oldPos.z - arg0->mPos20.z) < 0.001f)
-        {
-            samePos = 1;
-        }
+        int samePos = IsNear18BAB8(oldPos, arg0->mPos20);
         if (samePos == 0 ||
             fabsf(oldRot.x - arg0->mRot2C.x) >= 0.001f ||
             fabsf(oldRot.y - arg0->mRot2C.y) >= 0.001f ||
@@ -666,7 +664,6 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
         arg0->mKeyRot40 = 0;
     }
 }
-#endif
 
 extern "C" {
 int func_0018FC48__FP12UnkObj18FC48PCcii(int, void *, int, int);

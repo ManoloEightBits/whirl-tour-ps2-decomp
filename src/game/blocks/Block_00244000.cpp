@@ -342,13 +342,11 @@ UnkObj246108 func_00246108()
     return data_0027FE10;
 }
 
-#ifdef NON_MATCHING
-// 0x00244788: 48 of 60 diffs
 struct Unk8_244788 { int a, b; };
 void SignalSema(int); // 0x002399F0
 void func_0023B2A0(void *); // 0x0023B2A0
 int func_00243E98(int); // 0x00243E98
-int sceSifCallRpc(void *, int, int, int, int, void *, int, int, int); // 0x0023C018
+int sceSifCallRpc(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
 extern char data_0027F500[];
 extern char data_002AFA50[];
 extern char data_002AFA70[];
@@ -361,19 +359,18 @@ int func_00244788(Unk8_244788 *arg0)
         return 0;
     if (data_0027E310 > 0)
         func_0023B2A0(data_002AFA50);
-    if (sceSifCallRpc(data_0027FD48, 1, 0, 0, 0, data_0027F500, 0x10, 0, 0) >= 0)
+    if (sceSifCallRpc(data_0027FD48, 1, 0, 0, 0, data_0027F500, 0x10, 0, 0) < 0)
     {
+        SignalSema(data_0027E32C);
+        return 0;
+    }
         *arg0 = *(Unk8_244788 *)(((int)data_0027F500 + 4) | 0x20000000);
         if (data_0027E310 > 0)
             func_0023B2A0(data_002AFA70);
         int res = *(int *)((int)data_0027F500 | 0x20000000);
         SignalSema(data_0027E32C);
         return res;
-    }
-    SignalSema(data_0027E32C);
-    return 0;
 }
-#endif
 
 extern int data_0027FD78[];
 

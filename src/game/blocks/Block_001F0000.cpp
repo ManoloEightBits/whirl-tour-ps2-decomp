@@ -934,25 +934,25 @@ struct UnkObj1F0720
     UnkElem1F0720 *mSub28;
 };
 
-#ifdef NON_MATCHING
-// 0x001F0720: still differs from the game.
 void func_001F0720(UnkObj1F0720 *arg0)
 {
+    struct Bits { long long mLow:2; long long mKind:32; long long mRest:30; };
     arg0->mBest20 = 0;
     arg0->mSub28->mBits00_0 = 1;
     arg0->mField24 = 8;
     for (int i = 0; i < arg0->mCount18; i++)
     {
         UnkElem1F0720 *e = arg0->mElems1C[i];
-        if (e->mBits00_0 == 0)
+        if ((*(int *)e & 3) == 0)
             arg0->mSub28->mBits00_0 = 0;
-        if (e->mBits00_2 == 1)
+        int kind = ((Bits *)e)->mKind & 3;
+        if (kind == 1)
         {
-            do { arg0->mBest20 = e; } while (0);
+            arg0->mBest20 = e;
         }
         else if (e->mField70 < 8)
         {
-            do { arg0->mField24 = e->mField70; } while (0);
+            arg0->mField24 = e->mField70;
         }
     }
     arg0->mSub28->mField70 = 8;
@@ -966,7 +966,6 @@ void func_001F0720(UnkObj1F0720 *arg0)
         arg0->mSub28->mBits00_2 = 0;
     }
 }
-#endif
 
 extern "C" void *memset(void *, int, unsigned int);
 

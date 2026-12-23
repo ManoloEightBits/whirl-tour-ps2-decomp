@@ -712,8 +712,6 @@ struct UnkObj13ABD8
     UnkText13ABD8 *mText20;
 };
 
-#ifdef NON_MATCHING
-// 5/58 diffs: lui 3F80 / lw $v0 order in TEXT_SET_SCALE.
 void func_0013ABD8(UnkObj13ABD8 *arg0)
 {
     struct Txt {
@@ -734,8 +732,8 @@ void func_0013ABD8(UnkObj13ABD8 *arg0)
             {
                 DrawBegin19A640();
                 do { ((Txt *)arg0->mText20)->mFlags00 |= 2; } while (0);
-                do { ((Txt *)arg0->mText20)->mPos04.Set(500.0f, 200.0f, 0.0f); } while (0);
-                do { ((Txt *)arg0->mText20)->mScale1C.Set(1.0f, 1.0f, 1.0f); } while (0);
+                ((Txt *)arg0->mText20)->mPos04.Set(500.0f, 200.0f, 0.0f);
+                ((Txt *)arg0->mText20)->mScale1C.Set(1.0f, 1.0f, 1.0f);
                 do { ((Txt *)arg0->mText20)->mText30 = GetText151D40(0x10B); } while (0);
                 DrawText19B758((TextObj *)arg0->mText20);
                 DrawEnd19A6B0();
@@ -747,7 +745,6 @@ void func_0013ABD8(UnkObj13ABD8 *arg0)
         }
     }
 }
-#endif
 
 extern "C" {
 void glBegin(unsigned int);

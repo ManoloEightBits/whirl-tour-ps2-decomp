@@ -63,8 +63,14 @@ void func_002249C0(int a, int *b)
     HashInsert20D160(a, (int)b, HashKeyCRC32_224B88(a, *b));
 }
 
-#ifdef NON_MATCHING
-// 0x00224D50: 5 of 91 words differ — $v0/$v1 and return 1/0 branch at tail.
+static inline f32 LengthSquared224D50(const f32 *v)
+{
+    f32 x = v[0];
+    f32 y = v[1];
+    f32 z = v[2];
+    return x * x + y * y + z * z;
+}
+
 int func_00224D50(UnkObj224D50 *arg0, int arg1, int arg2, UnkObj1FDA70 *arg3)
 {
     int *p70 = arg0->mVec70;
@@ -99,19 +105,13 @@ int func_00224D50(UnkObj224D50 *arg0, int arg1, int arg2, UnkObj1FDA70 *arg3)
     }
     else
     {
-        do { func_00226E88(arg0, arg3, arg2); } while (0);
+        func_00226E88(arg0, arg3, arg2);
     }
 
-    if (arg0->mField90 > arg0->mField00)
-        return 1;
-    f32 x = arg0->mVec60[0];
-    f32 y = arg0->mVec60[1];
-    f32 z = arg0->mVec60[2];
-    if (x * x + y * y + z * z > arg0->mField00)
+    if (arg0->mField90 > arg0->mField00 || LengthSquared224D50(arg0->mVec60) > arg0->mField00)
         return 1;
     return 0;
 }
-#endif
 
 struct UnkSub1F7540 { short mField00; short mField02; void *mPtr04; UnkSub1F7540() { mField00 = 0; mField02 = 0; mPtr04 = 0; } };
 struct UnkObj1F7540 { int mField00; UnkSub1F7540 mSub04; char mInline0C; };

@@ -2299,41 +2299,41 @@ struct UnkObj1BF138
     void *mPtr24;   // 0x24
 };
 
-// 7/83 diffs: obj->mField04 |= 1 hoisted above mField08/mField10 stores at +0x0E4.
-#ifdef NON_MATCHING
+struct Ctor1BF138
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+    int mField10;
+    int mField14;
+    int mField18;
+    void *mPtr1C;
+    void *mPtr20;
+    void *mPtr24;
+};
+
+static inline Ctor1BF138 *New1BF138(int f0c)
+{
+    Ctor1BF138 *p = (Ctor1BF138 *)MemAlloc1BD958(0x28);
+    if (p != 0)
+    {
+        p->mField18 = f0c;
+        p->mField00 = 0;
+        p->mField04 = 0;
+        p->mField08 = 0;
+        p->mField0C = 0;
+        p->mField10 = 0;
+        p->mField14 = 0;
+        p->mPtr1C = 0;
+        p->mPtr20 = 0;
+        p->mPtr24 = 0;
+    }
+    return p;
+}
+
 UnkObj1BF138 *func_001BF138(int *arg0, int arg1)
 {
-    struct CtorObj
-    {
-        int mField00;
-        int mField04;
-        int mField08;
-        int mField0C;
-        int mField10;
-        int mField14;
-        int mField18;
-        void *mPtr1C;
-        void *mPtr20;
-        void *mPtr24;
-        static inline CtorObj *alloc(int f0c)
-        {
-            CtorObj *p = (CtorObj *)MemAlloc1BD958(0x28);
-            if (p != 0)
-            {
-                p->mField18 = f0c;
-                p->mField00 = 0;
-                p->mField04 = 0;
-                p->mField08 = 0;
-                p->mField0C = 0;
-                p->mField10 = 0;
-                p->mField14 = 0;
-                p->mPtr1C = 0;
-                p->mPtr20 = 0;
-                p->mPtr24 = 0;
-            }
-            return p;
-        }
-    };
     int f00 = 0;
     void *ptr1c = arg0 + 5;
     int cnt = 5;
@@ -2355,18 +2355,16 @@ UnkObj1BF138 *func_001BF138(int *arg0, int arg1)
         off = (off + align) & -align;
     }
     void *ptr20 = (char *)arg0 + off;
-    CtorObj *obj = CtorObj::alloc(f0c);
+    Ctor1BF138 *obj = New1BF138(f0c);
     if (obj != 0)
     {
         obj->mField00 = f00;
-        obj->mField0C = f08;
+        obj->mField0C = obj->mField08 = f08;
         obj->mPtr1C = ptr1c;
-        obj->mField14 = f10;
+        obj->mField14 = obj->mField10 = f10;
         obj->mPtr20 = ptr20;
         obj->mPtr24 = arg0;
-        obj->mField08 = f08;
-        obj->mField10 = f10;
-        obj->mField04 |= 1;
+        do { obj->mField04 |= 1; } while (0);
         if (arg1 != 0)
         {
             obj->mField04 |= 2;
@@ -2374,7 +2372,6 @@ UnkObj1BF138 *func_001BF138(int *arg0, int arg1)
     }
     return (UnkObj1BF138 *)obj;
 }
-#endif
 
 struct UnkNode1BD8E0 { UnkNode1BD8E0 *mNext00; u32 mVal04; };
 struct UnkObj1BD8E0 { char pad00[0xC]; u32 mField0C; u32 mField10; char pad14[4]; UnkNode1BD8E0 **mHead18; };

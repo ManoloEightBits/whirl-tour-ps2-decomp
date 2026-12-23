@@ -651,8 +651,6 @@ int func_00252A48(int);
 void func_00252CA8(int, int, UnkObj1C1B50 *);
 }
 
-#ifdef NON_MATCHING
-// 6/73 diffs at 0x001C1B50: mArr13C reverse loop and mField100..10C store order.
 int func_001C1B50(UnkObj1C1B50 *arg0, int arg1, int arg2, int arg3)
 {
     int ret = 0;
@@ -661,8 +659,9 @@ int func_001C1B50(UnkObj1C1B50 *arg0, int arg1, int arg2, int arg3)
         arg0->mArr148[i] = 0;
         arg0->mArr14E[i] = 0xFF;
     }
+    int j = 11;
     u8 *p = &arg0->mArr13C[11];
-    for (int i = 11; i >= 0; i--)
+    for (; j >= 0; j--)
     {
         *p-- = 0;
     }
@@ -689,13 +688,12 @@ int func_001C1B50(UnkObj1C1B50 *arg0, int arg1, int arg2, int arg3)
     arg0->mField13A = 0;
     func_00252CA8(arg1, arg2, arg0);
     arg0->mField128 = arg3;
-    arg0->mField100 = 0;
     arg0->mField104 = 0;
     arg0->mField108 = 0;
     arg0->mField10C = 0;
+    arg0->mField100 = 0;
     return ret;
 }
-#endif
 
 struct UnkSub1C0A10_2C
 {
