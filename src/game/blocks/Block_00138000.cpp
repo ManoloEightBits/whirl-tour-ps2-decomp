@@ -528,7 +528,7 @@ void func_00139FB8(void *arg0Void, int arg1)
 
 extern "C" void *__builtin_new(u32);               // 0x00100BE8
 int Action1830A0(int);                             // 0x00126578
-void func_00126540(int, int, int);                 // 0x00126540
+int func_00126540(int, int, int);                 // 0x00126540
 int Action182F88(int);                             // 0x001264F0
 UnkObj1190B8 *func_00118478(void *, int, int, int); // 0x00118478
 s8 GetGoalDone155070(int, int);                    // 0x00155070
@@ -951,3 +951,432 @@ void func_00138648(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32
     }
 }
 #endif
+
+extern "C" int func_00126430__Fiii(int, int, int);
+extern "C" int func_00194DE0__Fi(int);
+extern "C" int func_00168170__FPvi(void *, int);
+// The radius comes before the position here: func_001399F8 only matches with this argument order.
+extern "C" int __11SoundEffectiPC5Vec3fifff(void *, int, f32, const Vec3f *, int, f32, f32);
+
+struct UnkTrack1399F8
+{
+    u8 mType00;
+    u8 mStride01;
+    char pad02[0xA];
+    u16 mCount0C;
+    f32 mKeys10[1];
+};
+
+static inline f32 LastKey1399F8(const UnkTrack1399F8 *t)
+{
+    return *(const f32 *)((t->mCount0C - 1) * t->mStride01 * 4 + (int)t + 0x10);
+}
+
+static inline const Vec3f *GetPos1399F8(char *obj)
+{
+    char *vt = *(char **)(obj + 0x9C);
+    return (*(const Vec3f *(**)(void *))(vt + 0x2C))(obj + *(s16 *)(vt + 0x28));
+}
+
+static inline int IsValid1399F8(const char *obj)
+{
+    return ((*(u16 *)(obj + 0x4A) >> 6) ^ 1) & 1;
+}
+
+struct UnkDef1399F8
+{
+    char pad00[0x3C];
+    u8 mCount3C;
+    char pad3D[7];
+    int mCRCs44[8];
+};
+
+// Sets up the transformation: model, animation tracks, particle nodes, lightning and four sounds.
+void *func_001399F8(char *arg0, char *arg1, int arg2, int arg3)
+{
+    *(int *)(arg0 + 0x1C) = arg2;
+    *(char **)(arg0 + 0x44) = arg1;
+    if (arg3 != 0)
+        *(u8 *)arg0 = 0x20;
+    else
+        *(u8 *)arg0 = 0;
+    *(u8 *)(arg0 + 1) = 0;
+    *(int *)(arg0 + 0x14) = 0;
+    *(int *)(arg0 + 0x18) = 0;
+    *(s16 *)(arg0 + 2) = 0;
+    *(s16 *)(arg0 + 4) = 0;
+    *(s16 *)(arg0 + 6) = 0;
+    *(int *)(arg0 + 8) = 0;
+    *(int *)(arg0 + 0xC) = 0;
+    *(f32 *)(arg0 + 0x10) = 0.0f;
+    *(int *)(arg0 + 0x40) = 0;
+    *(int *)(arg0 + 0x50) = 0;
+    *(int *)(arg0 + 0x54) = 0;
+    *(int *)(arg0 + 0x58) = 0;
+    *(int *)(arg0 + 0x5C) = 0;
+    u8 count = Action1830A0(9);
+    int size = count * 4;
+    char **defs = (char **)MemAlloc1BD958(size);
+    memset(defs, 0, size);
+    func_00126540(9, (int)defs, count);
+    *(char **)(arg0 + 0x3C) = defs[0];
+    MemFree1BD978(defs);
+    if (count != 0)
+    {
+        int crc = **(int **)(arg0 + 0x3C);
+        if (crc != 0)
+        {
+            int model = Action182F88(crc);
+            if (model != 0)
+            {
+                if (arg3 != 0)
+                {
+                    *(UnkObj1190B8 **)(arg0 + 0x40) = func_00118478(__builtin_new(0x60), model, 0, 0);
+                    *(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) |= 1;
+                }
+                else
+                {
+                    *(UnkObj1190B8 **)(arg0 + 0x40) = func_00118478(__builtin_new(0x60), model, 0, (int)GetPos1399F8(arg1));
+                    *(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) |= 2;
+                    *(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) |= 0x100;
+                    *(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) |= 0x400;
+                    *(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) |= 1;
+                    Vec3f *dir = (Vec3f *)(*(char **)(arg0 + 0x40) + 0x28);
+                    dir->x = 0.0f;
+                    dir->y = 1.0f;
+                    dir->z = 0.0f;
+                }
+                if (!IsValid1399F8(*(char **)(arg0 + 0x40)))
+                {
+                    if (*(UnkObj1190B8 **)(arg0 + 0x40) != 0)
+                        Destroy1190B8(*(UnkObj1190B8 **)(arg0 + 0x40), 3);
+                    *(int *)(arg0 + 0x40) = 0;
+                    *(u8 *)arg0 |= 0x40;
+                }
+            }
+            else
+            {
+                *(u8 *)arg0 |= 0x40;
+            }
+        }
+        if ((*(u8 *)arg0 & 0x40) == 0)
+        {
+            UnkTrack1399F8 *tracks[5];
+            int n;
+            *(int *)(arg0 + 0x34) = 0;
+            *(int *)(arg0 + 0x30) = 0;
+            *(int *)(arg0 + 0x38) = 0;
+            if (arg3 != 0)
+                n = func_00126430__Fiii(HashStringCRC32("male_morphescape"), 5, (int)tracks);
+            else
+                n = func_00126430__Fiii(HashStringCRC32("male_morphsquash"), 5, (int)tracks);
+            for (int i = 0; i < n; i++)
+            {
+                if (tracks[i]->mType00 == 0xC || tracks[i]->mType00 == 0xD)
+                {
+                    *(UnkTrack1399F8 **)(arg0 + 0x34) = tracks[i];
+                    *(f32 *)(arg0 + 0x10) = LastKey1399F8(tracks[i]) >? *(f32 *)(arg0 + 0x10);
+                }
+                if (tracks[i]->mType00 == 1 || tracks[i]->mType00 == 5 || tracks[i]->mType00 == 7)
+                {
+                    *(UnkTrack1399F8 **)(arg0 + 0x30) = tracks[i];
+                    *(f32 *)(arg0 + 0x10) = LastKey1399F8(tracks[i]) >? *(f32 *)(arg0 + 0x10);
+                }
+                if (tracks[i]->mType00 == 0xA)
+                {
+                    *(UnkTrack1399F8 **)(arg0 + 0x38) = tracks[i];
+                    *(f32 *)(arg0 + 0x10) = LastKey1399F8(tracks[i]) >? *(f32 *)(arg0 + 0x10);
+                }
+            }
+            *(int **)(arg0 + 0x20) = CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
+            int bytes = (*(UnkDef1399F8 **)(arg0 + 0x3C))->mCount3C * 4;
+            *(void **)(arg0 + 0x48) = (void *)MemAlloc1BD958(bytes);
+            memset(*(void **)(arg0 + 0x48), 0, bytes);
+            for (u8 i = 0; i < (*(UnkDef1399F8 **)(arg0 + 0x3C))->mCount3C && (*(UnkDef1399F8 **)(arg0 + 0x3C))->mCRCs44[i] != 0; i++)
+            {
+                (*(int **)(arg0 + 0x48))[i] = func_00194DE0__Fi((*(UnkDef1399F8 **)(arg0 + 0x3C))->mCRCs44[i]);
+                func_00194F90((UnkNode *)(*(int **)(arg0 + 0x48))[i]);
+            }
+            *(int *)(arg0 + 0x4C) = func_00168170__FPvi(__builtin_new(0x60), *(int *)(*(char **)(arg0 + 0x3C) + 0x40));
+            *(int *)(arg0 + 0x50) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), *(int *)(*(char **)(arg0 + 0x3C) + 4), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
+            *(int *)(arg0 + 0x54) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), *(int *)(*(char **)(arg0 + 0x3C) + 8), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
+            *(int *)(arg0 + 0x58) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), HashStringCRC32("monster_transform"), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
+            *(int *)(arg0 + 0x5C) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), HashStringCRC32("monster_explode"), 1000.0f, GetPos1399F8(arg1), 0, 1.0f, 1.0f);
+        }
+    }
+    else
+    {
+        *(u8 *)arg0 |= 0x40;
+    }
+    return arg0;
+}
+
+extern "C" void func_0010B048__FPc(char *);
+extern "C" void ActionPhysicsClear119120__Fi(int);
+extern "C" void func_00119160__FP12UnkObj119120(int);
+extern "C" void func_00119198__FP12UnkObj119120(int);
+extern "C" void ActionPhysicsClear119140__FP13UnkObj1397E0B(int);
+extern "C" void EnableScooterField170__6Player(int);
+extern "C" void DisableScooterField170__6Player(int);
+extern "C" int GetScooterField1A0__6Player(int);
+extern "C" void SetScooterVec174__6Playerfff(int, f32, f32, f32);
+extern "C" void SetScooterField180__6Playerf(int, f32);
+extern "C" void Action17EDF0__6Playeri(int, int);
+extern "C" void Action17EE28__6Playeri(int, int);
+extern "C" void EvalCurve1AF368__FPUcPUsii(int, void *, void *, Vec3f *);
+extern "C" void func_001AFA08__FiPUsPiff(int, void *, int *, f32, f32);
+extern "C" void Start1419A0__11SoundEffecti(int, int);
+extern "C" void SetVec70__9AnimModelfff(int, f32, f32, f32);
+extern "C" void SetField6C__9AnimModelf(int, f32);
+extern "C" void SetField7C_001__9AnimModel(int);
+extern "C" void SetField7C_1__9AnimModel(int);
+extern "C" void ClearField7C__9AnimModel(int);
+extern "C" void func_0010BCE0__FP12UnkObj10BCE0(int);
+extern "C" void func_00118730__FPv(int, f32);
+extern "C" void func_00192820__FPvf(int, f32);
+extern "C" void func_00167878(int, f32);
+extern "C" char *func_00142320__Fv();
+extern "C" void func_00191F80__FPvP7Mat4x4fT1(int, void *, void *);
+extern "C" void func_00141FD8__FPviiP5Vec3fT3ii(char *, int, int, void *, void *, int, int);
+extern "C" void func_001BC438__FPvff(int *, f32, f32);
+void func_0013A9E8(char *); // 0x0013A9E8
+void func_0013AAC8(char *, u8); // 0x0013AAC8
+extern char *gFEPad2659B0;
+extern int *gFEPads2659A0[];
+
+static inline void SetPos13A118(char *obj, const Vec3f *v)
+{
+    Vec3f *out = *(Vec3f **)obj;
+    out->x = v->x;
+    out->y = v->y;
+    out->z = v->z;
+}
+
+static inline void StartFade13A118(char *obj, f32 to)
+{
+    *(int *)(obj + 0x28) |= 4;
+    *(f32 *)(obj + 0x308) = 0.0f;
+    *(f32 *)(obj + 0x30C) = 0.0f;
+    *(f32 *)(obj + 0x310) = 0.0f;
+    *(f32 *)(obj + 0x314) = to;
+}
+
+// Runs it each frame: +0x01 is the step, `events` the bits the event track fired.
+void func_0013A118(char *arg0, char *arg1, f32 fparg0)
+{
+    Vec3f scale;
+    Vec3f rot;
+    Mat4x4f mat;
+    Vec4f sp60[2];
+    Vec4f sp80[2];
+    int events;
+    int skip = *(int *)(gFEPad2659B0 + 0x1C) & 0x80000;
+    switch (*(u8 *)(arg0 + 1))
+    {
+    case 0:
+        func_0010B048__FPc(*(char **)(arg0 + 0x44));
+        ActionPhysicsClear119120__Fi(*(int *)(arg0 + 0x40));
+        SetPos13A118(arg0 + 0x50, GetPos1399F8(*(char **)(arg0 + 0x44)));
+        SetPos13A118(arg0 + 0x54, GetPos1399F8(*(char **)(arg0 + 0x44)));
+        SetPos13A118(arg0 + 0x58, GetPos1399F8(*(char **)(arg0 + 0x44)));
+        SetPos13A118(arg0 + 0x5C, GetPos1399F8(*(char **)(arg0 + 0x44)));
+        *(u8 *)(arg0 + 1) += 1;
+        break;
+    case 1:
+        *(f32 *)(arg0 + 0x14) = 1.0f;
+        func_00119160__FP12UnkObj119120(*(int *)(arg0 + 0x40));
+        func_00119198__FP12UnkObj119120(*(int *)(arg0 + 0x40));
+        *(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) &= ~1;
+        *(u8 *)(arg0 + 1) += 1;
+        break;
+    case 2:
+        *(int *)(arg1 + 0x28) |= 4;
+        do {
+        *(f32 *)(arg1 + 0x308) = 0.0f;
+        *(f32 *)(arg1 + 0x30C) = 0.0f;
+        *(f32 *)(arg1 + 0x310) = 0.0f;
+        *(f32 *)(arg1 + 0x314) = *(f32 *)(arg0 + 0x14);
+        } while (0);
+        if (*(f32 *)(arg0 + 0x14) <= *(f32 *)(arg1 + 0x308))
+        {
+            do {
+                *(u32 *)(arg1 + 0x28) &= ~4u;
+            } while (0);
+            *(u8 *)(arg0 + 1) += 1;
+            *(f32 *)(arg0 + 0x14) = 1.0f;
+            EnableScooterField170__6Player(*(int *)(*(char **)(arg0 + 0x44) + 0x110));
+        }
+        else if (skip)
+        {
+            *(u8 *)arg0 |= 0x80;
+        }
+        break;
+    case 3:
+        events = 0;
+        if (*(int *)(arg0 + 0x30) != 0)
+        {
+            EvalCurve1AF368__FPUcPUsii(*(int *)(arg0 + 0x30), arg0 + 2, arg0 + 8, &rot);
+        }
+        else
+        {
+            rot.x = 0.0f;
+            rot.y = 0.0f;
+            rot.z = 0.0f;
+        }
+        if (*(int *)(arg0 + 0x34) != 0)
+        {
+            EvalCurve1AF368__FPUcPUsii(*(int *)(arg0 + 0x34), arg0 + 4, arg0 + 8, &scale);
+        }
+        else
+        {
+            scale.z = scale.y = scale.x = 1.0f;
+        }
+        if (*(int *)(arg0 + 0x38) != 0)
+        {
+            func_001AFA08__FiPUsPiff(*(int *)(arg0 + 0x38), arg0 + 6, &events, *(f32 *)(arg0 + 8), *(f32 *)(arg0 + 0xC));
+        }
+        *(f32 *)(arg0 + 0xC) = *(f32 *)(arg0 + 8);
+        *(f32 *)(arg0 + 8) += fparg0 * 4800.0f;
+        if (events & 2)
+            func_0013A9E8(arg0);
+        if (events & 4)
+            ((UnkObj13B240 *)arg0)->Method13B240();
+        if (events & 8)
+        {
+            func_0013AAC8(arg0, 0);
+            Start1419A0__11SoundEffecti(*(int *)(arg0 + 0x5C), 0);
+        }
+        if (events & 0x10)
+            func_0013B270(arg0, 0);
+        if (events & 0x20)
+            func_0013AAC8(arg0, 1);
+        if (events & 0x40)
+            func_0013B270(arg0, 1);
+        if (events & 0x80)
+            func_0013AAC8(arg0, 2);
+        if (events & 0x100)
+            func_0013B270(arg0, 2);
+        if (events & 0x200)
+            func_0013AAC8(arg0, 3);
+        if (events & 0x400)
+            func_0013B270(arg0, 3);
+        if (events & 0x800)
+        {
+            int anim = GetScooterField1A0__6Player(*(int *)(*(char **)(arg0 + 0x44) + 0x110));
+            SetVec70__9AnimModelfff(anim, 0.0f, 1.0f, 1.0f);
+            SetField6C__9AnimModelf(anim, -*(f32 *)(*(char **)(arg0 + 0x3C) + 0x10));
+            SetField7C_001__9AnimModel(anim);
+        }
+        if (events & 0x1000)
+        {
+            SetField6C__9AnimModelf(GetScooterField1A0__6Player(*(int *)(*(char **)(arg0 + 0x44) + 0x110)), *(f32 *)(*(char **)(arg0 + 0x3C) + 0x14));
+        }
+        if (events & 0x2000)
+        {
+            ClearField7C__9AnimModel(GetScooterField1A0__6Player(*(int *)(*(char **)(arg0 + 0x44) + 0x110)));
+        }
+        if (events & 0x4000)
+        {
+            DisableScooterField170__6Player(*(int *)(*(char **)(arg0 + 0x44) + 0x110));
+            const Vec3f *pos = GetPos1399F8(*(char **)(arg0 + 0x44));
+            Vec3f *home = (Vec3f *)(arg0 + 0x24);
+            home->x = pos->x;
+            home->y = pos->y;
+            home->z = pos->z;
+            *(Vec3f **)(*(char **)(arg0 + 0x40) + 0x24) = home;
+            *(u8 *)(*(char **)(arg0 + 0x40) + 0x49) = 0;
+            func_0010BCE0__FP12UnkObj10BCE0(*(int *)(arg0 + 0x44));
+            int anim = GetScooterField1A0__6Player(*(int *)(*(char **)(arg0 + 0x44) + 0x110));
+            SetVec70__9AnimModelfff(anim, 0.0f, 1.0f, 1.0f);
+            SetField6C__9AnimModelf(anim, 0.0f);
+            SetField7C_1__9AnimModel(anim);
+            EnableScooterField170__6Player(*(int *)(*(char **)(arg0 + 0x44) + 0x110));
+        }
+        if (events & 0x8000)
+        {
+            Action17EE28__6Playeri(*(int *)(*(char **)(arg0 + 0x44) + 0x110), 0);
+            Start1419A0__11SoundEffecti(*(int *)(arg0 + 0x50), 0);
+        }
+        if (events & 0x10000)
+        {
+            Action17EDF0__6Playeri(*(int *)(*(char **)(arg0 + 0x44) + 0x110), 0);
+            *(u8 *)arg0 |= 1;
+            Start1419A0__11SoundEffecti(*(int *)(arg0 + 0x54), 0);
+        }
+        if (events & 0x20000)
+            Start1419A0__11SoundEffecti(*(int *)(arg0 + 0x58), 0);
+        if (*(f32 *)(arg0 + 8) > *(f32 *)(arg0 + 0x10))
+        {
+            *(f32 *)(arg0 + 0x18) = 0.0f;
+            if ((*(u8 *)arg0 & 0x20) == 0)
+                DisableScooterField170__6Player(*(int *)(*(char **)(arg0 + 0x44) + 0x110));
+            *(u8 *)arg0 &= ~1;
+            const Vec3f *pos = GetPos1399F8(*(char **)(arg0 + 0x44));
+            *(const Vec3f **)(*(char **)(arg0 + 0x40) + 0x24) = pos;
+            *(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) |= 8;
+            *(u8 *)(arg0 + 1) += 1;
+        }
+        SetScooterVec174__6Playerfff(*(int *)(*(char **)(arg0 + 0x44) + 0x110), scale.x, scale.y, scale.z);
+        SetScooterField180__6Playerf(*(int *)(*(char **)(arg0 + 0x44) + 0x110), rot.y);
+        if (skip)
+        {
+            *(f32 *)(arg0 + 0x18) = 0.0f;
+            *(u8 *)arg0 |= 0x80;
+        }
+        break;
+    case 4:
+        if ((*(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) & 0x10) == 0)
+        {
+            *(int *)(*(char **)(arg0 + 0x44) + 0x20) &= ~0x2000;
+            *(u8 *)(arg0 + 1) += 1;
+        }
+        else if (skip)
+        {
+            *(u8 *)arg0 |= 0x80;
+        }
+        break;
+    case 5:
+        if ((*(int *)(*(char **)(arg0 + 0x44) + 0x20) & 0x1000) || skip)
+        {
+            *(f32 *)(arg0 + 0x14) = 1.0f;
+            *(u8 *)(arg0 + 1) += 1;
+        }
+        break;
+    case 6:
+        *(int *)(arg1 + 0x28) |= 4;
+        do {
+        *(f32 *)(arg1 + 0x308) = 0.0f;
+        *(f32 *)(arg1 + 0x30C) = 0.0f;
+        *(f32 *)(arg1 + 0x310) = 0.0f;
+        *(f32 *)(arg1 + 0x314) = 1.0f - *(f32 *)(arg0 + 0x14);
+        } while (0);
+        if (*(f32 *)(arg0 + 0x14) <= *(f32 *)(arg1 + 0x308) || skip)
+        {
+            ActionPhysicsClear119140__FP13UnkObj1397E0B(*(int *)(arg0 + 0x40));
+            *(u8 *)arg0 |= 0x80;
+        }
+        break;
+    }
+    func_00118730__FPv(*(int *)(arg0 + 0x40), fparg0);
+    if (*(f32 *)(arg0 + 0x14) > 0.0f)
+        *(f32 *)(arg0 + 0x14) -= fparg0;
+    for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x3C) + 0x3C) && (*(int **)(arg0 + 0x48))[i] != 0; i++)
+        func_00192820__FPvf((*(int **)(arg0 + 0x48))[i], fparg0);
+    func_00167878(*(int *)(arg0 + 0x4C), fparg0);
+    char *fx = func_00142320__Fv();
+    if (*(char **)(arg0 + 0x40) != 0)
+    {
+        int model = *(int *)(*(char **)(arg0 + 0x40) + 0x18);
+        func_00191F80__FPvP7Mat4x4fT1(model, &mat, sp60);
+        func_00141FD8__FPviiP5Vec3fT3ii(fx, 0, model + 4, sp80, sp60, 0, 0);
+    }
+    *(int *)(fx + 0x204) = 1;
+    if (*(f32 *)(arg0 + 0x18) >= 0.0f)
+    {
+        for (u8 i = 0; i < *(int *)((char *)gGameCtx262250 + 0x1C) && i < 4; i++)
+        {
+            if (*gFEPads2659A0[i] == 1)
+                func_001BC438__FPvff(gFEPads2659A0[i], 0.1f, *(f32 *)(arg0 + 0x18) <? 1.0f);
+        }
+    }
+}

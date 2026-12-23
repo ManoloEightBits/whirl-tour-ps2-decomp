@@ -1158,3 +1158,20 @@ They are m2c's C; most need C++ types before they can go into `src/`. What the f
 - **A walk through an array by index with the sum the other way round** (`addu base, index`): take the address first, `p = &a[i]` in the body, and read `p->next` in the step (`0x0020B378`).
 - **Three `lq` and three `sq`** are one assignment of a structure of three `VuVec` (`0x001D5268`).
 - **`*NULL = 0`** in a draft is the library's own stop: `*(int *)0 = 0;`.
+
+## Big functions from a draft (2026-12-23, sixth round)
+
+Six functions of 1,000 to 2,500 B matched in two to six tries each. What the first version lacked:
+
+- **Look for a matched sibling first.** `0x00199DB8` is `func_00193100` with other corners; `0x0012B000` is `func_0012B9C8` with sixteen elements, and the block
+  repeated in it is the body of `func_0012CBD8`, written once as an inline function. It matched at the first try.
+- **An address computed once, copied, and used again after calls** (`addiu $v1, $s0, 0x174` / `daddu $s1, $v1, $zero`): an inline getter called at each
+  use, not a local pointer (`0x0015AE18`).
+- **A vector operation that loads everything and then stores**: an inline function with a local for each component (`0x00199DB8`, `0x0015AE18`).
+- **Stores of a group that do not mix with their neighbours**: a macro, `do { } while (0)`, around exactly those stores; the statement before it stays outside
+  (`0x0013A118`, and `& ~4u` there for the `lui`/`ori` mask).
+- **`mov.s $f12` out of place among the integer arguments** of a call is the order of the parameters: integers and floats use different registers, so a wrong
+  order links and almost matches. `SoundEffect`'s constructor takes the radius before the position (`0x001399F8`).
+- **A result in `$v1` where ours uses `$v0`** after a call whose value is ignored: that callee returns something (`func_00126540` is `int`, `0x001399F8`).
+- **`addu index, base` in the game and `addu base, index` in ours**: the address written as a sum of integers, `(count - 1) * stride * 4 + (int)track + 0x10`.
+- **A frame with overlapping locals** gives their sizes: the slots of a `case` are used again by the next, the smallest free one that fits (`0x0012B000`).

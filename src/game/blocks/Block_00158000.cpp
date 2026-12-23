@@ -745,3 +745,137 @@ void func_0015B430(void *arg0)
     }
 }
 #endif
+
+extern "C" void Action1B88F0__9AnimModel(int);
+extern "C" void Action1B8908__9AnimModel(int);
+extern "C" int Action1B89A0__9AnimModel(int);
+extern "C" void QueueAnimById11A3E0__FPvi(int, int);
+extern "C" void SetField2C__12UnkObj1618D0f(int, f32);
+extern "C" void func_001617F8(int, f32);
+extern "C" int GetField1C__12UnkObj1618D0(int);
+extern "C" void func_001619E8__FiP5Vec3f(int, Vec3f *);
+extern "C" int GetField98__12UnkObj12F188(int);
+
+static inline const Vec3f *GetPos15AE18(char *obj)
+{
+    char *vt = *(char **)(obj + 0x9C);
+    return (*(const Vec3f *(**)(void *))(vt + 0x2C))(obj + *(s16 *)(vt + 0x28));
+}
+
+static inline void Sub15AE18(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+static inline f32 LengthSq15AE18(const Vec3f *v)
+{
+    return v->x * v->x + v->y * v->y + v->z * v->z;
+}
+
+static inline Vec3f *Home15AE18(char *obj)
+{
+    return (Vec3f *)(obj + 0x174);
+}
+
+// State 5 (+0x13D) of the same agent as func_0015CBF0: moves to its home position (+0x174) and picks the next state
+// by distance and at random. The home address goes through a getter called at each use.
+void func_0015AE18(char *arg0, f32 fparg0)
+{
+    if (*(u8 *)(arg0 + 0x13D) != 5)
+    {
+        Action1B88F0__9AnimModel(*(int *)(arg0 + 0x15C));
+        Action1B8908__9AnimModel(*(int *)(arg0 + 0x15C));
+        QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10005);
+        *(u8 *)(arg0 + 0x13D) = 5;
+        SetField2C__12UnkObj1618D0f(*(int *)(arg0 + 0x1E0), *(f32 *)(*(char **)(*(char **)(arg0 + 0x1E0) + 0x18) + 4));
+    }
+    if (Action1B89A0__9AnimModel(*(int *)(arg0 + 0x15C)) == 5)
+    {
+        func_001617F8(*(int *)(arg0 + 0x1E0), *(f32 *)(*(char **)(*(char **)(arg0 + 0x1E0) + 0x18) + 4));
+    }
+    if (GetField1C__12UnkObj1618D0(*(int *)(arg0 + 0x1E0)) & 0x10000)
+    {
+        const Vec3f *pos = GetPos15AE18(arg0);
+        Vec3f delta;
+        Sub15AE18(&delta, pos, Home15AE18(arg0));
+        f32 distSq = LengthSq15AE18(&delta);
+        f32 nearSq = *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x48);
+        f32 speed = (distSq - nearSq) * 0.7f / (64.0f - nearSq) + 0.3f;
+        f32 s = 1.0f;
+        if (speed < 1.0f)
+            s = speed;
+        *(f32 *)(*(char **)(arg0 + 0x1E0) + 0xF0) = s;
+        *(f32 *)(arg0 + 0x184) += fparg0;
+        if (*(f32 *)(arg0 + 0x184) > *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x8C) * 0.25f)
+        {
+            *(f32 *)(arg0 + 0x184) = 0.0f;
+            if (distSq > *(f32 *)(arg0 + 0x180))
+            {
+                *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x40) | 0x20;
+                *(f32 *)(*(char **)(arg0 + 0x1E0) + 0xF0) = 1.0f;
+                *(f32 *)(arg0 + 0x1D0) = 0.0f;
+            }
+            *(f32 *)(arg0 + 0x180) = distSq;
+        }
+        f32 r = (f32)(rand() % 10001) * 0.0001f;
+        *(f32 *)(arg0 + 0x1D0) += fparg0;
+        if (distSq <= *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x48))
+        {
+            *(int *)(arg0 + 0x134) &= ~0x40;
+            *(f32 *)(*(char **)(arg0 + 0x1E0) + 0xF0) = 1.0f;
+            *(f32 *)(arg0 + 0x1D0) = 0.0f;
+            char *cfg = *(char **)(arg0 + 0x1D8);
+            if (r < *(f32 *)(cfg + 0x1C0))
+                *(int *)(arg0 + 0x134) |= 0x10;
+            else if (r < *(f32 *)(cfg + 0x1C4) + *(f32 *)(cfg + 0x1C0))
+                *(int *)(arg0 + 0x134) |= 0x100;
+            else if (r < *(f32 *)(cfg + 0x1C8) + *(f32 *)(cfg + 0x1C4) + *(f32 *)(cfg + 0x1C0))
+                *(int *)(arg0 + 0x134) |= 0x10000;
+            else
+                *(int *)(arg0 + 0x134) |= 0x80;
+        }
+        else if (*(f32 *)(arg0 + 0x1D0) >= *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x8C))
+        {
+            *(f32 *)(arg0 + 0x1D0) = 0.0f;
+            *(f32 *)(*(char **)(arg0 + 0x1E0) + 0xF0) = 1.0f;
+            char *cfg = *(char **)(arg0 + 0x1D8);
+            if (r < *(f32 *)(cfg + 0x1C4))
+                *(int *)(arg0 + 0x134) |= 0x100;
+            else if (r < *(f32 *)(cfg + 0x1C8) + *(f32 *)(cfg + 0x1C4))
+                *(int *)(arg0 + 0x134) |= 0x10000;
+        }
+        if ((*(int *)(arg0 + 0x134) & 1) && r < *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x1CC))
+        {
+            *(f32 *)(arg0 + 0x1D0) = 0.0f;
+            *(f32 *)(*(char **)(arg0 + 0x1E0) + 0xF0) = 1.0f;
+            *(int *)(arg0 + 0x134) |= 0x200;
+        }
+        char *mover = *(char **)(arg0 + 0x1E0);
+        Vec3f dir;
+        f32 dx = Home15AE18(arg0)->x - *(f32 *)(mover + 0x80);
+        f32 dz = Home15AE18(arg0)->z - *(f32 *)(mover + 0x88);
+        dir.x = dx;
+        dir.y = 0.0f;
+        dir.z = dz;
+        f32 len = sqrtf(dir.x * dir.x + dir.z * dir.z);
+        if (len > 0.00001f)
+        {
+            f32 inv = 1.0f / len;
+            dir.x *= inv;
+            dir.z *= inv;
+        }
+        func_001619E8__FiP5Vec3f(*(int *)(arg0 + 0x1E0), &dir);
+    }
+    if (GetField98__12UnkObj12F188(*(int *)(arg0 + 0x98)) >= 2)
+    {
+        if (*(u8 *)(arg0 + 0x13C) != 0xFF)
+        {
+            *(u8 *)(arg0 + 0x13C) = 0xFF;
+        }
+    }
+}

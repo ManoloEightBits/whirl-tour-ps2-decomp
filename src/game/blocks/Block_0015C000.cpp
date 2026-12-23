@@ -884,3 +884,169 @@ void func_0015F010(char *arg0, f32 fparg0)
     Mat4x4Copy1B3900(arg0 + 0xB0, sp0);
 }
 #endif
+
+void func_0015F010(char *, f32); // 0x0015F010
+extern "C" f32 func_001B1850__Ff(f32);
+extern "C" f32 FastAtan2_1B1048__Fff(f32, f32);
+extern "C" void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(const void *, const Vec4f *, void *);
+
+// One state (+0x13D == 2) of the agent built in this file: looks around by turning the head animation, and leaves
+// for another state at random (weights at +0x184..+0x18C of its parameters).
+void func_0015CBF0(char *arg0, f32 fparg0)
+{
+    if (*(u8 *)(arg0 + 0x13D) != 2)
+    {
+        Action1B88F0__9AnimModel(*(int *)(arg0 + 0x15C));
+        Action1B8908__9AnimModel(*(int *)(arg0 + 0x15C));
+        QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10002);
+        *(u8 *)(arg0 + 0x13D) = 2;
+    }
+    if (GetField1C__12UnkObj1618D0(*(int *)(arg0 + 0x1E0)) & 0x10000)
+    {
+        f32 r = (f32)(rand() % 10001) * 0.0001f;
+        *(f32 *)(arg0 + 0x1C4) += fparg0;
+        if (*(f32 *)(arg0 + 0x1C4) >= *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x80))
+        {
+            *(f32 *)(arg0 + 0x1C4) = 0.0f;
+            if (r < *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x184))
+            {
+                *(int *)(arg0 + 0x20) &= ~0x80;
+                *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x20000) | 0x100;
+            }
+            else if (r < *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x188))
+            {
+                if ((*(int *)(arg0 + 0x20) & 0x400) == 0)
+                {
+                    *(int *)(arg0 + 0x20) &= ~0x80;
+                    *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x20000) | 0x20;
+                }
+            }
+        }
+        if (*(int *)(arg0 + 0x134) & 1)
+        {
+            if (r < *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x18C))
+            {
+                *(int *)(arg0 + 0x20) &= ~0x80;
+                *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) & ~0x20000) | 0x200;
+                *(f32 *)(arg0 + 0x1C4) = 0.0f;
+            }
+        }
+        char sp0[16];
+        Vec4f sp10;
+        Vec4f sp20;
+        Mat4x4f sp30;
+        f32 sp70;
+        char *cfg = *(char **)(arg0 + 0x1D8);
+        sp70 = 0.0f;
+        f32 a = func_001B1850__Ff(*(f32 *)(cfg + 0x14));
+        f32 angle;
+        if (*(int *)(arg0 + 0x20) & 0x20)
+        {
+            angle = 1.5707964f - a;
+        }
+        else
+        {
+            angle = a + 1.5707964f;
+        }
+        f32 c = Cos1B19E8__Ff(angle);
+        f32 s = Sin1B1910__Ff(angle);
+        sp10.x = c;
+        sp10.y = 0.0f;
+        sp10.z = s;
+        if (*(int *)(arg0 + 0x130) != 0)
+        {
+            Mat4x4Mul1B3EC8(&sp30, *(const Mat4x4f **)(arg0 + 0x130), (const Mat4x4f *)(arg0 + 0xB0));
+            Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(&sp30, &sp10, &sp20);
+            f32 len = sqrtf(sp20.x * sp20.x + sp20.y * sp20.y + sp20.z * sp20.z);
+            if (len > 0.00001f)
+            {
+                f32 inv = 1.0f / len;
+                sp20.x *= inv;
+                sp20.y *= inv;
+                sp20.z *= inv;
+            }
+            func_0015D938(arg0, &sp30.row[3], &sp20, &sp70, sp0, *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x20));
+        }
+        else
+        {
+            Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(arg0 + 0xB0, &sp10, &sp20);
+            func_0015D938(arg0, arg0 + 0xE0, &sp20, &sp70, sp0, *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x20));
+        }
+        if (*(int *)(arg0 + 0x20) & 0x20)
+        {
+            if (sp70 > 0.0f)
+                *(int *)(arg0 + 0x20) |= 8;
+            else
+                *(int *)(arg0 + 0x20) &= ~8;
+            *(int *)(arg0 + 0x20) &= ~0x20;
+        }
+        else
+        {
+            if (sp70 > 0.0f)
+                *(int *)(arg0 + 0x20) |= 0x10;
+            else
+                *(int *)(arg0 + 0x20) &= ~0x10;
+            *(int *)(arg0 + 0x20) |= 0x20;
+        }
+        f32 k = 0.0001f;
+        f32 n = (f32)(rand() % 10001);
+        *(f32 *)(arg0 + 0x164) += n * (fparg0 * k);
+        if (*(f32 *)(arg0 + 0x164) >= *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x44) && (*(int *)(arg0 + 0x20) & 0x80) == 0)
+        {
+            *(f32 *)(arg0 + 0x164) = 0.0f;
+            if ((f32)(rand() % 10001) * 0.0001f > 0.5f)
+            {
+                if ((*(int *)(arg0 + 0x20) & 8) == 0)
+                {
+                    *(int *)(arg0 + 0x20) |= 0xC0;
+                    QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x19003);
+                }
+                else if ((*(int *)(arg0 + 0x20) & 0x10) == 0)
+                {
+                    *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x40) | 0x80;
+                    QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x19004);
+                }
+            }
+            else
+            {
+                if ((*(int *)(arg0 + 0x20) & 0x10) == 0)
+                {
+                    *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x40) | 0x80;
+                    QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x19004);
+                }
+                else if ((*(int *)(arg0 + 0x20) & 8) == 0)
+                {
+                    *(int *)(arg0 + 0x20) |= 0xC0;
+                    QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x19003);
+                }
+            }
+        }
+        if (*(int *)(arg0 + 0x20) & 0x80)
+        {
+            *(f32 *)(arg0 + 0x16C) += fparg0 * 0.7853982f;
+            if (*(int *)(arg0 + 0x20) & 0x40)
+                func_0015F010(arg0, *(f32 *)(arg0 + 0x16C));
+            else
+                func_0015F010(arg0, -*(f32 *)(arg0 + 0x16C));
+            if (*(f32 *)(arg0 + 0x16C) >= 0.7853982f)
+            {
+                *(f32 *)(arg0 + 0x16C) = 0.0f;
+                *(int *)(arg0 + 0x20) &= ~0x80;
+                Action1B88F0__9AnimModel(*(int *)(arg0 + 0x15C));
+                Action1B8908__9AnimModel(*(int *)(arg0 + 0x15C));
+                QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10002);
+            }
+        }
+        else
+        {
+            *(f32 *)(arg0 + 0x170) = FastAtan2_1B1048__Fff(*(f32 *)(arg0 + 0xD0), *(f32 *)(arg0 + 0xD8));
+        }
+    }
+    if (GetField98__12UnkObj12F188(*(int *)(arg0 + 0x98)) >= 2)
+    {
+        if (*(u8 *)(arg0 + 0x13C) != 0xFF)
+        {
+            *(u8 *)(arg0 + 0x13C) = 0xFF;
+        }
+    }
+}

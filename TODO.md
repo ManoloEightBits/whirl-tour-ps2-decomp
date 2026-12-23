@@ -5,7 +5,7 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-23)
 
-- **`.text` matched:** 577,760 / 1,401,448 B (**41.226%**, relink SHA-1 match, 5,027 linked).
+- **`.text` matched:** 587,788 / 1,401,448 B (**41.941%**, relink SHA-1 match, 5,033 linked).
   - Without runtime (`0x100000..0x228F2F`): 525,920 / 1,216,304 B (**43.239%**).
   - Game (`0x100000..0x1C62CF`): 332,268 / 811,728 B (**40.933%**).
   - Physics (`0x1C62D0..0x228F2F`): 193,652 / 404,576 B (**47.865%**).
@@ -14,9 +14,9 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,033 / ~7,125 (70.639%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Functions (`verify.py`):** **5,039 / ~7,125 (70.723%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **434** `#ifdef NON_MATCHING` occurrences.
-  About 2,060 of the 5,033 matched functions still have an address name (`func_`/`Method`).
+  About 2,066 of the 5,039 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 253 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -110,7 +110,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    - Parked: `0x00175358` (28 of 216, one block of FP registers),
      `0x001771D8` (7 of 250, the delay slot of one branch), `0x0017D310` (2 of 115), `0x001733A0` (29 of 72 at best: the game aligns each case and copies the state pointer),
      `0x00174448` (27 of 121; the permuter reached 18).
-6. **Move code out of the address blocks:** 3,158 of the matched functions are in `Block_*` files and `src/` has about 1,550
+6. **Move code out of the address blocks:** 3,164 of the matched functions are in `Block_*` files and `src/` has about 1,550
    `Unk*` types, many of them partial views of one structure. Joining them gives m2c better types for the big functions.
 
 **Tools to add or improve**, most useful first:
@@ -181,8 +181,12 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
         `0x0015F6F0` (6: order of the arguments of a call, two stores), `0x002453F0` (6: a pointer set earlier). Tried with no gain: `0x00218820` and its twin
         `0x00218C68` (14 with the base destructor as an inline function; the game copies the address of the anchors), `0x00218430` (21), `0x0015F158`,
         `0x001F1DE8`, `0x001420E0`, `0x001139D8` (19 with a pointer to the list and `case 4` after `case 2`), `0x001A24D0`.
-        Next: the near ones that are only `register`, and then the big ones.
-     6. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
+        The near ones that are left differ mostly in registers: leave them for the end.
+     6. Done (sixth round, 2026-12-23): six big functions with no C++ of ours, written by hand from their drafts, **all six matched** (10,028 B, six times
+        the round before): `0x00199DB8`, `0x0015CBF0`, `0x001399F8`, `0x0015AE18`, `0x0013A118` (2,256 B) and `0x0012B000` (2,504 B). They had a draft score of
+        0.86-0.89 and a matched sibling in the same block. Choose the next ones the same way: `m2c_sweep.py report --region game --unwritten
+        --min-size 900 --max-size 2600`, then a sibling that already matches (docs/MATCHING.md "Big functions from a draft").
+     7. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
         `0x0022A7D8`, `0x0023A7F8` and `0x0023B4C8`, so it does not search them. Cause unknown.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer

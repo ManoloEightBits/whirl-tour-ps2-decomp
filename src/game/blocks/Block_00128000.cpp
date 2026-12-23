@@ -1134,3 +1134,211 @@ void func_00128950(const char *arg0)
     }
 }
 #endif
+
+extern "C" int ParseGoal1844B0__FP13UnkGoal1844B0PcP15UnkParser1844B0(void *, char *, UnkParser *);
+extern "C" int func_00183E90__FPvPcT0(void *, char *, UnkParser *);
+extern "C" int EventDescParseXML1821A8__FPiPcP9UnkParser(int *, char *, UnkParser *);
+extern "C" void func_0012AB58(UnkParser *, void *, char *);
+extern "C" void func_001945A8(UnkParser *, void *, char *);
+extern "C" void func_00167188(UnkParser *, void *, char *);
+extern "C" void ParseLightningEmitter167FB8__FP9UnkParserP12UnkObj1683F8Pc(UnkParser *, void *, char *);
+extern "C" void func_001683C8__FP10AI_VehicleP12UnkObj1683C8(void *, void *);
+extern "C" void func_00118F30(UnkParser *, void *, char *);
+extern "C" void ParseObjective138930__FP9UnkParserP12UnkObj139720Pc(UnkParser *, void *, char *);
+extern "C" void ParseAnimCam13FF80__FP9UnkParserPcT1(UnkParser *, void *, char *);
+extern "C" void ParseAftermatch13AF38__FP9UnkParserP12UnkObj13AF38Pc(UnkParser *, void *, char *);
+extern "C" void func_0013B400__FP10AI_VehicleP12UnkObj13B400(void *, void *);
+extern "C" void ParseFlock161F38__FP9UnkParserP14FlockDef161F38Pc(UnkParser *, void *, char *);
+extern "C" void func_00143898(UnkParser *, void *, char *);
+extern "C" void ParseNameFile143780__FP9UnkParserPcT1(UnkParser *, void *, char *);
+extern "C" void ParseSound143AB8__FP15UnkParser143AB8P14UnkSound143AB8Pc(UnkParser *, void *, char *);
+
+struct UnkTable12B000
+{
+    int mCount00;
+    int mSize04;
+    int mLists08[35];
+    int mHeap94;
+};
+
+// The body of func_0012CBD8 (0x0012CBD8), expanded here for each kind of entry.
+static inline void *AddEntry12B000(UnkTable12B000 *table, int kind, int crc, const void *data, int size)
+{
+    void *copy;
+    SelectHeap1BD9A8(table->mHeap94);
+    table->mCount00++;
+    table->mSize04 += size;
+    copy = MemAllocAligned1BD558(size, 6);
+    if (copy != 0)
+    {
+        memcpy(copy, data, size);
+        if (table->mLists08[kind] == 0)
+            table->mLists08[kind] = func_001BEB60(3);
+        func_001BDEB0(table->mLists08[kind], crc, &copy, 4);
+    }
+    SelectHeap1BD9A8(0);
+    return copy;
+}
+
+// Reads a level file (keywords at data_0025DE30) and stores one table entry per element.
+void func_0012B000(UnkTable12B000 *arg0, UnkParser *arg1)
+{
+    int done = 0;
+    while (arg1->mEof102C == 0 && done == 0)
+    {
+        arg1->NextKeyword1C1D28(data_0025DE30);
+        switch (arg1->mToken14)
+        {
+        case 1:
+        case 10:
+        case 12:
+        case 16:
+        case 18:
+        case 20:
+        case 59:
+        case 61:
+        case 63:
+        case 86:
+        case 94:
+        case 96:
+        case 98:
+            break;
+        case 22:
+            done = 1;
+            break;
+        case 15: // "levelsettings"
+        {
+            char data[0x30];
+            char name[0x80];
+            if (ParseGoal1844B0__FP13UnkGoal1844B0PcP15UnkParser1844B0(data, name, arg1) != 0)
+                AddEntry12B000(arg0, 34, HashStringCRC32(name), data, 0x30);
+            break;
+        }
+        case 17: // "gap"
+        {
+            char data[0x118];
+            char name[0x100];
+            if (func_00183E90__FPvPcT0(data, name, arg1) != 0)
+                AddEntry12B000(arg0, 23, HashStringCRC32(name), data, 0x118);
+            break;
+        }
+        case 19: // "action"
+        {
+            char data[0x314];
+            char name[0x80];
+            if (ActionDesc_ParseXML((ActionDesc *)data, name, arg1) != 0)
+                AddEntry12B000(arg0, 24, HashStringCRC32(name), data, 0x314);
+            break;
+        }
+        case 21: // "event"
+        {
+            int data;
+            char name[0x80];
+            if (EventDescParseXML1821A8__FPiPcP9UnkParser(&data, name, arg1) != 0)
+                AddEntry12B000(arg0, 25, HashStringCRC32(name), &data, 4);
+            break;
+        }
+        case 87: // "fountain"
+        {
+            char name[0x100];
+            char data[0x184];
+            func_0012AB58(arg1, data, name);
+            AddEntry12B000(arg0, 19, HashStringCRC32(name), data, 0x184);
+            break;
+        }
+        case 92: // "areafountain"
+        {
+            char name[0x100];
+            char data[0xCC];
+            func_001945A8(arg1, data, name);
+            AddEntry12B000(arg0, 20, HashStringCRC32(name), data, 0xCC);
+            break;
+        }
+        case 95: // "lightning"
+        {
+            char name[0x80];
+            char data[0x38];
+            func_00167188(arg1, data, name);
+            AddEntry12B000(arg0, 21, HashStringCRC32(name), data, 0x38);
+            break;
+        }
+        case 97: // "lightningemitter"
+        {
+            char name[0x80];
+            char data[0x10];
+            ParseLightningEmitter167FB8__FP9UnkParserP12UnkObj1683F8Pc(arg1, data, name);
+            func_001683C8__FP10AI_VehicleP12UnkObj1683C8(arg0, data);
+            AddEntry12B000(arg0, 22, HashStringCRC32(name), data, 0x10);
+            break;
+        }
+        case 60: // "animcam"
+        {
+            char name[0x80];
+            char data[0x14];
+            func_00118F30(arg1, data, name);
+            AddEntry12B000(arg0, 6, HashStringCRC32(name), data, 0x14);
+            break;
+        }
+        case 62: // "flyby"
+        {
+            char name[0x80];
+            char data[0xC];
+            ParseObjective138930__FP9UnkParserP12UnkObj139720Pc(arg1, data, name);
+            AddEntry12B000(arg0, 8, HashStringCRC32(name), data, 0xC);
+            break;
+        }
+        case 64: // "actioncam"
+        {
+            char name[0x80];
+            char data[8];
+            ParseAnimCam13FF80__FP9UnkParserPcT1(arg1, data, name);
+            AddEntry12B000(arg0, 7, HashStringCRC32(name), data, 8);
+            break;
+        }
+        case 65: // "aftermatch"
+        {
+            char name[0x80];
+            char data[0x54];
+            ParseAftermatch13AF38__FP9UnkParserP12UnkObj13AF38Pc(arg1, data, name);
+            func_0013B400__FP10AI_VehicleP12UnkObj13B400(arg0, data);
+            AddEntry12B000(arg0, 9, HashStringCRC32(name), data, 0x54);
+            break;
+        }
+        case 2: // "flock"
+        {
+            char data[0x100];
+            char name[0x100];
+            ParseFlock161F38__FP9UnkParserP14FlockDef161F38Pc(arg1, data, name);
+            AddEntry12B000(arg0, 29, HashStringCRC32(name), data, 0x100);
+            break;
+        }
+        case 11: // "effect"
+        {
+            char data[0xC];
+            char name[0x100];
+            func_00143898(arg1, data, name);
+            AddEntry12B000(arg0, 30, HashStringCRC32(name), data, 0xC);
+            break;
+        }
+        case 13: // "ambientarea"
+        {
+            char data[0x20];
+            char name[0x100];
+            ParseNameFile143780__FP9UnkParserPcT1(arg1, data, name);
+            AddEntry12B000(arg0, 31, HashStringCRC32(name), data, 0x20);
+            break;
+        }
+        case 99: // "ambientsfx"
+        {
+            char data[0xC];
+            char name[0x100];
+            ParseSound143AB8__FP15UnkParser143AB8P14UnkSound143AB8Pc(arg1, data, name);
+            AddEntry12B000(arg0, 32, HashStringCRC32(name), data, 0xC);
+            break;
+        }
+        default:
+            arg1->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}

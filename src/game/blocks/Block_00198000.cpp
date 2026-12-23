@@ -2330,3 +2330,155 @@ void func_0019E558()
     func_001A0210(0x14, data_002B362C);
 }
 #endif
+
+struct UnkParticle199DB8
+{
+    f32 mAge00;
+    f32 mWidth04;
+    f32 mHeight08;
+    Vec3f mPos0C;
+    char pad18[0xC];
+    f32 mColor24[4];
+};
+
+struct UnkRamp199DB8
+{
+    f32 mOffset;
+    f32 mScale;
+    f32 mBase;
+};
+
+struct UnkObj199DB8
+{
+    char pad00[0x14];
+    u16 mFlags14;
+    char pad16[0x8E];
+    int mBlendA4;
+    char padA8[4];
+    int mCountAC;
+    UnkParticle199DB8 *mItemsB0;
+    char padB4[0x50];
+    UnkRamp199DB8 mRamps104[4];
+    char pad134[0x14];
+    unsigned int mTex148;
+};
+
+extern f32 data_00265840[];
+extern Mat4x4f data_002657C0;
+extern "C" void EmptyStub1A4E98__Fv(int, u8 *);
+
+static inline void Scale199DB8(Vec4f *out, const Vec4f *in, f32 s)
+{
+    f32 x = in->x * s;
+    f32 y = in->y * s;
+    f32 z = in->z * s;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+// Draws the particles as two triangles each, facing the camera; sibling of func_00193100.
+void func_00199DB8(UnkObj199DB8 *arg0)
+{
+    if (arg0->mFlags14 & 1)
+    {
+        f32 color[4];
+        Vec4f right;
+        Vec4f up;
+        u8 sp30;
+        u8 sp31;
+        glPushMatrix();
+        glLoadMatrixf(data_00265840);
+        switch (arg0->mBlendA4 & 0xC)
+        {
+        case 0x0:
+            glDepthMask(1);
+            glDisable(0xBE2);
+            glEnable(0xBC0);
+            break;
+        case 0x4:
+            glDepthMask(0);
+            glEnable(0xBE2);
+            glBlendFunc(0x302, 0x303);
+            break;
+        case 0x8:
+            glDepthMask(0);
+            glEnable(0xBE2);
+            glBlendFunc(1, 1);
+            break;
+        case 0xC:
+            glDepthMask(0);
+            glEnable(0xBE2);
+            glBlendFunc(0, 0x301);
+            break;
+        }
+        glBindTexture(0xDE1, arg0->mTex148);
+        glEnable(0xDE1);
+        glDisable(0xB44);
+        EmptyStub1A4E98__Fv(0xB60, &sp30);
+        EmptyStub1A4E98__Fv(0xB50, &sp31);
+        if (sp30 != 0)
+        {
+            glDisable(0xB60);
+        }
+        if (sp31 != 0)
+        {
+            glDisable(0xB50);
+        }
+        glBegin(4);
+        UnkParticle199DB8 *p = arg0->mItemsB0;
+        for (int i = 0; i < arg0->mCountAC; i++, p++)
+        {
+            if (p->mAge00 < 1.0f)
+            {
+                f32 age = p->mAge00;
+                UnkRamp199DB8 *ramp = arg0->mRamps104;
+                f32 *src = p->mColor24;
+                f32 *dst = color;
+                int n = 3;
+                Vec3f *pos = &p->mPos0C;
+                for (; n != -1; n--)
+                {
+                    f32 c = *src++ * ((ramp->mOffset + age) * ramp->mScale + ramp->mBase);
+                    if (c > 1.0f)
+                        c = 1.0f;
+                    if (c < 0.0f)
+                        c = 0.0f;
+                    *dst++ = c;
+                    ramp++;
+                }
+                glColor4fv(color);
+                Scale199DB8(&right, &data_002657C0.row[0], p->mWidth04);
+                Scale199DB8(&up, &data_002657C0.row[1], p->mHeight08);
+                glTexCoord2f(0.0f, 1.0f);
+                glVertex3f(p->mPos0C.x - right.x - up.x, pos->y - right.y - up.y, pos->z - right.z - up.z);
+                glTexCoord2f(1.0f, 1.0f);
+                glVertex3f(p->mPos0C.x + right.x - up.x, pos->y + right.y - up.y, pos->z + right.z - up.z);
+                glTexCoord2f(0.0f, 0.0f);
+                glVertex3f(p->mPos0C.x - right.x + up.x, pos->y - right.y + up.y, pos->z - right.z + up.z);
+                glTexCoord2f(1.0f, 1.0f);
+                glVertex3f(p->mPos0C.x + right.x - up.x, pos->y + right.y - up.y, pos->z + right.z - up.z);
+                glTexCoord2f(1.0f, 0.0f);
+                glVertex3f(p->mPos0C.x + right.x + up.x, pos->y + right.y + up.y, pos->z + right.z + up.z);
+                glTexCoord2f(0.0f, 0.0f);
+                glVertex3f(p->mPos0C.x - right.x + up.x, pos->y - right.y + up.y, pos->z - right.z + up.z);
+            }
+        }
+        glEnd();
+        glBlendFunc(0x302, 0x303);
+        glDisable(0xDE1);
+        glEnable(0xB44);
+        glDisable(0xBE2);
+        glDisable(0xBC0);
+        glDepthMask(1);
+        if (sp30 != 0)
+        {
+            glEnable(0xB60);
+        }
+        if (sp31 != 0)
+        {
+            glEnable(0xB50);
+        }
+        glPopMatrix();
+    }
+}
