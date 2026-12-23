@@ -583,24 +583,86 @@ void func_001F8138(void *arg0Void, char *arg1)
 void *__builtin_new(u32);
 void GrowPtrVec20D0B0(void *);
 
-#ifdef NON_MATCHING
-// 0x001F9AA0: 29/39 diffs; Elem1F9C60 init & vector push scheduling.
-void func_001F9AA0(void *arg0Void, int arg1)
+// The elements of the table at 0x1C: a key and the vector of what is listed under it.
+struct UnkVec1F9AA0
 {
-    char *arg0 = (char *)arg0Void;
-    IntVec1F9C60 *v = (IntVec1F9C60 *)(arg0 + 0x1C);
-    Elem1F9C60 *el = (Elem1F9C60 *)__builtin_new(0x14);
-    el->mVec04.mElems04 = (void **)((char *)el + 0xC);
-    el->mVec04.mCap00 = 2;
-    el->mVec04.mCount02 = 0;
-    el->mField00 = arg1;
-    if ((u16)v->mCount02 >= (u16)v->mCap00)
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    void Init(void **buf, int cap)
     {
-        GrowPtrVec20D0B0(v);
+        mData04 = buf;
+        mCap00 = cap;
+        mCount02 = 0;
     }
-    v->mElems04[v->mCount02++] = el;
+    int len() { return mCount02; }
+    void *at(int i) { return mData04[i]; }
+    void push(void *x)
+    {
+        if (mCount02 >= mCap00)
+            GrowPtrVec20D0B0(this);
+        mData04[mCount02] = x;
+        mCount02++;
+    }
+    int find(void *x)
+    {
+        int i;
+        for (i = mCount02 - 1; i >= 0; i--)
+        {
+            if (mData04[i] == x)
+                break;
+        }
+        return i;
+    }
+    void removeAt(int i)
+    {
+        mCount02--;
+        for (; i < mCount02; i++)
+            mData04[i] = mData04[i + 1];
+    }
+    void removeAtShift(int i) // the same with the count changed last
+    {
+        while (i < mCount02 - 1)
+        {
+            mData04[i] = mData04[i + 1];
+            i++;
+        }
+        mCount02--;
+    }
+    void release(void **inlineBuf)
+    {
+        if (mData04 != inlineBuf)
+        {
+            if (mData04 != 0)
+                ActionFree20A0E8(mData04);
+            mData04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct UnkElem1F9AA0
+{
+    int mKey00;
+    UnkVec1F9AA0 mVec04;
+    void *mInline0C[2];
+};
+
+static inline UnkElem1F9AA0 *NewElem1F9AA0(int key)
+{
+    UnkElem1F9AA0 *el = (UnkElem1F9AA0 *)__builtin_new(0x14);
+    el->mVec04.Init(el->mInline0C, 2);
+    el->mKey00 = key;
+    return el;
 }
-#endif
+
+// Adds an empty element with that key.
+void func_001F9AA0(void *arg0, int arg1)
+{
+    ((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->push(NewElem1F9AA0(arg1));
+}
 
 void func_001D9AD8(void *);
 
@@ -703,24 +765,27 @@ void *func_001FA300(char *arg0, int arg1)
     return arg0;
 }
 
-#ifdef NON_MATCHING
-// 0x001F9DE8: 12 of 15 words differ
+struct UnkVec1F9DE8
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    int len() { return mCount02; }
+    void *at(int i) { return mData04[i]; }
+};
+
+// Index of the entry whose first word is arg1, or -1.
 int func_001F9DE8(char *arg0, int arg1)
 {
-    char *v = arg0 + 0x1C;
-    int i = *(u16 *)(v + 2) - 1;
-loop:
-    if (i >= 0)
+    int i;
+    for (i = ((UnkVec1F9DE8 *)(arg0 + 0x1C))->len() - 1; i >= 0; i--)
     {
-        if (*((int **)*(int *)(v + 4))[i] != arg1)
-        {
-            i--;
-            goto loop;
-        }
+        if (*(int *)((UnkVec1F9DE8 *)(arg0 + 0x1C))->at(i) == arg1)
+            break;
     }
     return i;
 }
-#endif
 
 static inline int IndexOf1F8628(char *v, int id)
 {
@@ -1329,7 +1394,7 @@ struct UnkVec1FA198
     int *mData04;
 };
 
-int func_001F8B88(int, void *, int); // 0x001F8B88
+void func_001F8B88(int, void *, int); // 0x001F8B88
 
 void func_001FA198(char *arg0, int arg1)
 {
@@ -1361,3 +1426,52 @@ void func_001F99F0(char *arg0, int arg1, int arg2)
     to->mCount02++;
 }
 #endif
+
+static inline int FindKey1F89E8(char *arg0, int key)
+{
+    int i;
+    for (i = ((UnkVec1F9AA0 *)(arg0 + 0x1C))->len() - 1; i >= 0; i--)
+    {
+        if (((UnkElem1F9AA0 *)((UnkVec1F9AA0 *)(arg0 + 0x1C))->at(i))->mKey00 == key)
+            break;
+    }
+    return i;
+}
+
+static inline int HasKey1F89E8(char *arg0, int key)
+{
+    for (int i = ((UnkVec1F9AA0 *)(arg0 + 0x1C))->len() - 1; i >= 0; i--)
+    {
+        if (((UnkElem1F9AA0 *)((UnkVec1F9AA0 *)(arg0 + 0x1C))->at(i))->mKey00 == key)
+            return 1;
+    }
+    return 0;
+}
+
+// Lists arg1 under the key, adding the element when it is new.
+void func_001F89E8(int arg0, void *arg1, int key)
+{
+    if (!HasKey1F89E8((char *)arg0, key))
+        ((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->push(NewElem1F9AA0(key));
+    int i = FindKey1F89E8((char *)arg0, key);
+    ((UnkElem1F9AA0 *)((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->at(i))->mVec04.push(arg1);
+    func_001F8D40((void *)arg0);
+}
+
+// Takes arg1 out of the element with that key, and the element too when it is left empty.
+void func_001F8B88(int arg0, void *arg1, int key)
+{
+    int i = FindKey1F89E8((char *)arg0, key);
+    UnkElem1F9AA0 *el = (UnkElem1F9AA0 *)((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->at(i);
+    UnkVec1F9AA0 *v = &el->mVec04;
+    v->removeAt(v->find(arg1));
+    if (el->mVec04.len() <= 0)
+    {
+        if (el != 0)
+        {
+            el->mVec04.release(el->mInline0C);
+            __builtin_delete(el);
+        }
+        ((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->removeAtShift(i);
+    }
+}

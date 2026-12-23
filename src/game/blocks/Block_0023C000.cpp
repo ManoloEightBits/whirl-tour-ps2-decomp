@@ -457,3 +457,13 @@ int func_0023E458(u32 arg0, int arg1)
     return retVal;
 }
 #endif
+
+int func_0023F950(int arg0)
+{
+    if (data_0027E2E4 < 0)
+        return 0;
+    data_002B7D80 = arg0;
+    if (sceSifCallRpc(data_002B7D00, 2, 0, &data_002B7D80, 4, &data_002B7D40, 4, 0, 0) < 0)
+        return -1;
+    return data_002B7D40;
+}

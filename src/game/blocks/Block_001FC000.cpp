@@ -1538,3 +1538,62 @@ void SetName1FEBA8(char *arg0, const char *arg1)
         *(int *)0 = 0;
     strncpy(arg0 + 4, arg1, 8);
 }
+
+struct UnkTime1FC638 { f32 a, b; };
+
+struct UnkListener1FC638
+{
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+};
+
+struct UnkSolver1FC638
+{
+    int mField00;
+    virtual void Slot1(void *sim, void *env, UnkTime1FC638 *t);
+};
+
+struct UnkSim1FC638
+{
+    int mField00;
+    UnkSolver1FC638 *mSolver04;
+};
+
+// Tells the listener at 0x28 before and after the call.
+void func_001FC638(UnkSim1FC638 *arg0, char *arg1, UnkTime1FC638 *arg2)
+{
+    (*(UnkListener1FC638 **)(arg1 + 0x28))->Slot1();
+    UnkTime1FC638 t = *arg2;
+    arg0->mSolver04->Slot1(arg0, arg1, &t);
+    (*(UnkListener1FC638 **)(arg1 + 0x28))->Slot3();
+}
+
+struct UnkTemplate1FEAB8
+{
+    int mField00;
+    char pad04[0x14];
+    f32 mField18;
+    int mField1C;
+    Vec3f mVec20;
+    int pad2C;
+    f32 mField30;
+    f32 mField34;
+    int pad38[2];
+    Vec3f mVec40;
+    int pad4C[5];
+};
+
+UnkTemplate1FEAB8 *func_001FEAB8(UnkTemplate1FEAB8 *arg0)
+{
+    memset(arg0, 0, 4);
+    arg0->mField00 = 0;
+    memset(arg0, 0, 0x60);
+    arg0->mField1C = 1;
+    arg0->mField18 = 1.0f;
+    arg0->mVec20.Set(1.0f, 1.0f, 1.0f);
+    arg0->mField30 = 0.03f;
+    arg0->mField34 = 0.01f;
+    arg0->mVec40.Set(0.01f, 0.01f, 0.01f);
+    return arg0;
+}

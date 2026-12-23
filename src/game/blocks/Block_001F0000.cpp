@@ -1786,3 +1786,43 @@ int GetBits8To91F3250(char *arg0)
 {
     return (int)(*(long *)(arg0 + 0x78) >> 8) & 3;
 }
+
+extern "C" void func_0021B298__FP12UnkObj21B298(void *, void *); // 0x0021B298
+
+struct UnkListener1F3CB0
+{
+    int mField00;
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5(int);
+};
+
+struct UnkBase1F3CB0
+{
+    char pad00[0x18];
+    s16 mOffset18;
+};
+
+// Takes every actuator and every listener off the object.
+void func_001F3CB0(char *arg0)
+{
+    void *last = 0;
+    void *cur;
+    while ((cur = *(void **)(arg0 + 0x80)) != 0)
+    {
+        func_0021B298__FP12UnkObj21B298(cur, arg0);
+        if (cur == last)
+            *(int *)0 = 0;
+        last = cur;
+    }
+    func_001F2768(arg0, 1);
+    UnkBase1F3CB0 *b;
+    while ((b = *(UnkBase1F3CB0 **)(arg0 + 0x20)) != 0)
+    {
+        UnkListener1F3CB0 *l = (UnkListener1F3CB0 *)((char *)b + b->mOffset18);
+        if (l != 0)
+            l->Slot5(3);
+    }
+}

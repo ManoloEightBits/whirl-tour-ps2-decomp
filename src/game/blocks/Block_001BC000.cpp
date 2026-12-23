@@ -2775,3 +2775,114 @@ void SetNodeKey1BCD80(UnkNode1BCCE8 *arg0, int key)
     a0->prev = &arg0->next;
     arg0->next = a0;
 }
+
+// Prints the free blocks of a heap.
+#ifdef NON_MATCHING
+// 0x001BD700: 17 of 54 differ: $s3 and $s4 (the counter and the last string) swapped. Tried do, for and while, and the counter's place.
+void PrintHeap1BD700(char *arg0)
+{
+    int n = 0;
+    printf("\nHeap [0x%08x-0x%08x] S(%d) U(%d) A(%d)\n", *(int *)(arg0 + 8), *(int *)(arg0 + 8) + *(int *)(arg0 + 0xC),
+           *(int *)(arg0 + 0xC), *(int *)(arg0 + 0x10), *(int *)(arg0 + 0xC) - *(int *)(arg0 + 0x10));
+    printf("---------------------------------------------------------\n");
+    for (int *node = **(int ***)(arg0 + 0x18);; node = *(int **)node)
+    {
+        int size = node[1];
+        printf("%4d +------------+ : 0x%08x\n", n, node);
+        n++;
+        printf("    F| %10d | : 0x%08x\n", size, (char *)node + size + 8);
+        printf("     +------------+\n");
+        if (node == *(int **)(arg0 + 0x18))
+            break;
+    }
+}
+#endif
+
+int func_001C0A10(const char *); // 0x001C0A10
+
+struct UnkEntry1BF9D0
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+    int mField10;
+    int mField14;
+    int mField18;
+};
+
+extern UnkEntry1BF9D0 data_002B4660[20];
+
+#ifdef NON_MATCHING
+// 0x001BF9D0: 9 of 36 differ: the game does not test the count before the loop. Tried the index and the pointer forms.
+void func_001BF9D0(int arg0)
+{
+    if (data_0027B6D4 == -1)
+    {
+        int h = func_001C0A10("");
+        data_0027B6D4 = 0;
+        data_0027B6D8 = arg0;
+        data_0027B6DC = h;
+        for (UnkEntry1BF9D0 *p = data_002B4660; (int)p < (int)(data_002B4660 + 20); p++)
+        {
+            (*p).mField00 = 0;
+            (*p).mField04 = 0;
+            (*p).mField08 = 0;
+            (*p).mField0C = 0;
+            (*p).mField14 = 0;
+            (*p).mField18 = 0;
+        }
+    }
+}
+#endif
+
+struct UnkEntry1BEFA0
+{
+    int mField00;
+    int mField04;
+    int mOffset08;
+};
+
+static inline char *GetEntry1BEFA0(char *arg0, int i, int *a, int *b)
+{
+    char *data;
+    if (i < 0 || i >= *(int *)(arg0 + 8))
+        data = 0;
+    else
+        data = *(char **)(arg0 + 0x20) + (*(UnkEntry1BEFA0 **)(arg0 + 0x1C))[i].mOffset08;
+    if (data != 0)
+    {
+        if (a != 0)
+            *a = (*(UnkEntry1BEFA0 **)(arg0 + 0x1C))[i].mField00;
+        if (b != 0)
+            *b = (*(UnkEntry1BEFA0 **)(arg0 + 0x1C))[i].mField04;
+    }
+    return data;
+}
+
+// Calls fn for every entry of the table until it returns 0.
+void AssetTableForEach1BEFA0(char *arg0, int (*fn)(char *, int, int, int), int arg2)
+{
+    for (int i = 0; i < *(int *)(arg0 + 8); i++)
+    {
+        int a, b;
+        char *data = GetEntry1BEFA0(arg0, i, &a, &b);
+        if (data != 0 && fn(data, a, b, arg2) == 0)
+            break;
+    }
+}
+
+#ifndef NON_MATCHING
+struct UnkObj1BC338;
+void func_001BC338(UnkObj1BC338 *, int, int); // 0x001BC338
+#endif
+
+void *func_001BC2B8(u32 arg0, int arg1)
+{
+    if (arg0 >= 3)
+        arg0 = 0;
+    void *obj = MemAlloc1BD958(0xB8);
+    if (obj != 0)
+        func_001BC338((UnkObj1BC338 *)obj, arg0, arg1);
+    return obj;
+}

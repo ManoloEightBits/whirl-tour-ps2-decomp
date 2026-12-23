@@ -14,6 +14,18 @@ struct IVP_Collision_Filter_Vec
     u16 mCapacity; // 0x00
     u16 mCount;    // 0x02
     int *mData;    // 0x04
+
+    int len() { return mCount; }
+    int at(int i) { return mData[i]; }
+    void RemoveAt(int i)
+    {
+        while (i < mCount - 1)
+        {
+            mData[i] = mData[i + 1];
+            i++;
+        }
+        mCount--;
+    }
 };
 
 // Hash of the object pairs an IVP_Collision_Filter_Exclusive_Pair excludes (0x10 bytes).

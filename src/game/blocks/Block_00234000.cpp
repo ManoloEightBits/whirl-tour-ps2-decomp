@@ -234,3 +234,17 @@ u32 func_002370E0(char *arg0, u32 arg1, u32 arg2, UnkFile2370E0 *arg3)
     return arg2;
 }
 #endif
+
+extern "C" int strcmp(const char *, const char *);
+
+const char *func_00237A68(char *arg0, int arg1, const char *arg2)
+{
+    if (arg2 != 0)
+    {
+        if (strcmp(arg2, "C") != 0 && strcmp(arg2, "") != 0)
+            return 0;
+        *(int *)(arg0 + 0x30) = arg1;
+        *(const char **)(arg0 + 0x34) = arg2;
+    }
+    return "C";
+}

@@ -41,25 +41,24 @@ void IVP_Meta_Collision_Filter::AddFilter1C6BA8(int filter)
     v->mCount = v->mCount + 1;
 }
 
-#ifdef NON_MATCHING
-// 34/37 diffs at 0x001C6CA8: IVP_Collision_Filter_Vec addressing/register scheduling.
 int IVP_Meta_Collision_Filter::Slot1(IVP_Real_Object *a, IVP_Real_Object *b)
 {
-    IVP_Collision_Filter_Vec *v = &mFilters08;
-    int i = v->mCount - 1;
     int res = 1;
-    if (i >= 0)
-    {
-        do
-        {
-            IVP_Collision_Filter *f = (IVP_Collision_Filter *)v->mData[i];
-            i--;
-            res &= f->Slot1(a, b);
-        } while (i >= 0);
-    }
+    for (int i = mFilters08.len() - 1; i >= 0; i--)
+        res &= ((IVP_Collision_Filter *)mFilters08.at(i))->Slot1(a, b);
     return res;
 }
-#endif
+
+void IVP_Meta_Collision_Filter::Slot2(IVP_Collision_Filter_Arg2 *arg)
+{
+    for (int i = mFilters08.len() - 1; i >= 0; i--)
+    {
+        ((IVP_Collision_Filter *)mFilters08.at(i))->Slot2(arg);
+        mFilters08.RemoveAt(i);
+    }
+    if (mField04 != 0)
+        delete this;
+}
 
 IVP_Meta_Collision_Filter::~IVP_Meta_Collision_Filter()
 {
@@ -121,32 +120,37 @@ int IVP_CFEP_Hash::KeysEqual(int *a, int *b)
     return a[1] == b[1];
 }
 
-#ifdef NON_MATCHING
-// 48/48 diffs: IVP_VHash_Iter / inlined count loop scheduling
-IVP_CFEP_Hash::~IVP_CFEP_Hash()
+struct UnkHashEntry1C67D8
 {
-    struct IVP_VHash_Iter {
-        int mIdx;
-        IVP_VHash_Iter(IVP_VHash *h) { mIdx = h->mMask00; }
-        void *next(IVP_VHash *h) {
-            while (mIdx >= 0) {
-                void *val = ((void **)h->mTable08)[mIdx * 2 + 1];
-                mIdx--;
-                if (val != 0) return val;
-            }
-            return 0;
-        }
-    };
-    if (Count20D6C8())
+    int mKey00;
+    void *mValue04;
+};
+
+// Walks the used entries of a table from the last one.
+struct UnkHashIter1C67D8
+{
+    int mIdx00;
+
+    UnkHashIter1C67D8(IVP_VHash *h) { mIdx00 = h->mMask00; }
+    void *Next(IVP_VHash *h)
     {
-        IVP_VHash_Iter en(this);
-        int i = 0;
+        void *e;
         do
         {
-            void *entry = en.next(this);
-            __builtin_delete(entry);
-            i++;
-        } while (i < Count20D6C8());
+            int i = mIdx00;
+            e = 0;
+            if (i < 0)
+                break;
+            mIdx00 = i - 1;
+            e = ((UnkHashEntry1C67D8 *)h->mTable08)[i].mValue04;
+        } while (e == 0);
+        return e;
     }
+};
+
+IVP_CFEP_Hash::~IVP_CFEP_Hash()
+{
+    UnkHashIter1C67D8 it(this);
+    for (int i = 0; i < (int)(mField04 & 0xFFFFFF); i++)
+        __builtin_delete(it.Next(this));
 }
-#endif

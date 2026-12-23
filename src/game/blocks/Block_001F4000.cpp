@@ -1917,3 +1917,98 @@ void func_001F6460(int arg0, int key, int listener)
         }
     }
 }
+
+extern "C" void func_001F1220(void *);
+
+// The small vector with the accessors that these loops need.
+struct UnkVec1F7668
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    int len() { return mCount02; }
+    void *at(int i) { return mData04[i]; }
+};
+
+void func_001F77D8(char *arg0)
+{
+    for (int i = ((UnkVec1F7668 *)(arg0 + 0x34))->len() - 1; i >= 0; i--)
+    {
+        char *sys = (char *)((UnkVec1F7668 *)(arg0 + 0x34))->at(i);
+        f32 sum = 0.0f;
+        for (int j = *(u16 *)(sys + 2) - 1; j >= 0; j--)
+        {
+            char *e = (*(char ***)(sys + 4))[j];
+            f32 old = *(f32 *)(e + 0x58);
+            func_001F1220(e);
+            sum += *(f32 *)(e + 0x54) * (old - *(f32 *)(e + 0x58));
+        }
+        if (sum > 0.0f)
+            *(f32 *)(sys + 0x2C) += sum;
+    }
+}
+
+struct UnkPairA1F7668
+{
+    char *a;
+    void *b;
+};
+
+static inline void WakeAll1F7668(char *arg0)
+{
+    UnkPairA1F7668 p;
+    for (int i = ((UnkVec1F7668 *)(arg0 + 0x5C))->len() - 1; i >= 0; i--)
+    {
+        void *e = ((UnkVec1F7668 *)(arg0 + 0x5C))->at(i);
+        p.a = *(char **)(arg0 + 0xC);
+        p.b = e;
+        func_001F54B8(*(void **)(p.a + 0xC), &p);
+        p.a = *(char **)(arg0 + 0xC);
+        p.b = e;
+        func_001DCB50((UnkObjV130 *)p.a, (int)&p);
+    }
+}
+
+void func_001F7668(char *arg0)
+{
+    WakeAll1F7668(arg0);
+}
+
+void PutCoreToSleep1D71F8(char *); // 0x001D71F8
+
+void func_001F69B8(char *arg0)
+{
+    PutCoreToSleep1D71F8(arg0);
+UnkPairA1F7668 p;
+UnkPairA1F7668 u, v;
+    for (int i = ((UnkVec1F7668 *)(arg0 + 0x5C))->len() - 1; i >= 0; i--)
+    {
+        void *e = ((UnkVec1F7668 *)(arg0 + 0x5C))->at(i);
+p.a = *(char **)(arg0 + 0xC);
+p.b = e;
+func_001F54B8(*(void **)(p.a + 0xC), &p);
+p.a = *(char **)(arg0 + 0xC);
+p.b = e;
+func_001DCB50((UnkObjV130 *)p.a, (int)&p);
+}
+}
+
+extern char data_002ABB78[];
+char *func_001F37D8(char *, int, int, int, void *, int); // 0x001F37D8
+void func_001DCA60(char *, int); // 0x001DCA60
+
+// Constructor of an object of kind 2: the core's radius and the event of its creation.
+char *func_001F7D00(char *arg0, char *arg1, int arg2, char *arg3, void *arg4, int arg5)
+{
+    func_001F37D8(arg0, (int)arg1, arg2, (int)arg3, arg4, arg5);
+    *(int *)arg0 = 2;
+    *(void **)(arg0 + 0x18) = data_002ABB78;
+    *(f32 *)(arg0 + 0x98) = *(f32 *)(arg3 + 0x50);
+    InitCoreFromTemplate1F2820__FP9Obj1F2820PcT1(arg0, *(void **)(arg1 + 0x14), arg3);
+    UnkPairA1F7668 p;
+    p.b = arg0;
+    p.a = *(char **)(*(char **)(arg0 + 0x9C) + 0xC);
+    func_001DCA60(*(char **)(*(char **)(arg0 + 0x9C) + 0xC), (int)&p);
+    return arg0;
+}

@@ -1518,9 +1518,11 @@ void AddToDrawList150E58(int flags, void *arg1, void *quat, void *pos)
     e->mDraw08 = arg1;
 }
 
-#ifdef NON_MATCHING
 // Adds an object with its matrix.
 // 0x00150CE0: 13 of 94 differ: the game loads the y of the position before the x. Sibling of 0x00150FD0, which matches.
+#ifdef NON_MATCHING
+// 0x00150CE0: 13 of 94 differ: the game loads the y of the position before the x. Sibling of 0x00150FD0, which matches.
+// Tried its form, Vec3f::Set and a pointer to the position.
 void AddToDrawList150CE0(int flags, void *arg1, Mat4x4f *mat)
 {
     UnkObj151978 *list;

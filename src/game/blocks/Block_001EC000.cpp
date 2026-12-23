@@ -1156,3 +1156,85 @@ int func_001EF1E8(int arg0, int arg1, int arg2)
     return arg1;
 }
 #endif
+
+struct UnkSolver1EF020
+{
+    int mField00;
+    virtual int Slot1(int, int);
+};
+
+struct UnkEnd1EF020
+{
+    int mField00;
+    int mField04;
+    char *mField08;
+    int pad0C[2];
+};
+
+void func_001EF020(char *arg0, int *arg1)
+{
+    UnkEnd1EF020 *ends = (UnkEnd1EF020 *)(arg0 + 8);
+    for (int i = 0; i < 2; i++)
+    {
+        int found = func_001E2808__FP12UnkObj1E2808(&ends[i]);
+        if (found == 0)
+            arg1[i] = *(int *)(ends[i].mField08 + 0x90);
+        else
+            arg1[i] = (*(UnkSolver1EF020 **)(*(char **)(ends[0].mField08 + 0x14) + 0x9C))->Slot1(0, found);
+    }
+}
+
+void func_001D8600(char *, const void *, const f32 *, const void *, f32 *); // 0x001D8600
+
+static inline void Sub1EEE40(VuVec *d, const VuVec *a, const VuVec *b)
+{
+    d->x = a->x - b->x;
+    d->y = a->y - b->y;
+    d->z = a->z - b->z;
+}
+
+static inline void SubXyz1EEC20(VuVec *d, const VuVec *a, const VuVec *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+static inline void SubSet1EEE40(VuVec *d, const VuVec *a, const VuVec *b)
+{
+    ((Vec3f *)d)->Set(a->x - b->x, a->y - b->y, a->z - b->z);
+}
+
+static inline void SubXzy1EEE40(VuVec *d, const VuVec *a, const VuVec *b)
+{
+    f32 x = a->x - b->x;
+    f32 z = a->z - b->z;
+    f32 y = a->y - b->y;
+    d->x = x;
+    d->z = z;
+    d->y = y;
+}
+
+struct UnkCores1EEE40
+{
+    char pad00[0x100];
+    char *mCores100[2];
+};
+
+void func_001EEE40(char *arg0, int arg1)
+{
+    char *core = ((UnkCores1EEE40 *)arg0)->mCores100[arg1];
+    SubXyz1EEC20((VuVec *)(core + 0x90), &((VuVec *)(arg0 + 0x50))[arg1], (VuVec *)(core + 0xB0));
+    SubXyz1EEC20((VuVec *)(core + 0x80), &((VuVec *)(arg0 + 0x30))[arg1], (VuVec *)(core + 0xA0));
+}
+
+void func_001EEC20(char *arg0)
+{
+    VuVec a, b;
+    func_001D8600(*(char **)(arg0 + 0x100), *(void **)(arg0 + 0x108), (f32 *)(arg0 + 0x50), arg0 + 0x30, (f32 *)&a);
+    func_001D8600(*(char **)(arg0 + 0x104), *(void **)(arg0 + 0x10C), (f32 *)(arg0 + 0x60), arg0 + 0x40, (f32 *)&b);
+    SubXyz1EEC20((VuVec *)(arg0 + 0xB0), &b, &a);
+}

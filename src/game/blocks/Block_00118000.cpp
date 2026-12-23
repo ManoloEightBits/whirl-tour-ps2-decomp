@@ -192,6 +192,14 @@ struct UnkObj119210
 
 int HashStringCRC32(const char *);
 
+struct UnkObj11AB00
+{
+    char pad00[0x20];
+    int mArr20[3];
+    int mArr2C[3];
+    int mArr38[3];
+};
+
 void func_0011AB00(void *, u32, int, int, int);
 
 void Destroy1190B8(UnkObj1190B8 *arg0, int arg1)
@@ -610,3 +618,10 @@ void QueueAnimById11A3E0(void *arg0, int arg1)
     }
 }
 #endif
+
+void func_0011AB00(char *arg0, int arg1, const char *arg2, const char *arg3, const char *arg4)
+{
+    ((UnkObj11AB00 *)arg0)->mArr20[arg1] = HashStringCRC32(arg2);
+    ((UnkObj11AB00 *)arg0)->mArr2C[arg1] = HashStringCRC32(arg3);
+    ((UnkObj11AB00 *)arg0)->mArr38[arg1] = HashStringCRC32(arg4);
+}

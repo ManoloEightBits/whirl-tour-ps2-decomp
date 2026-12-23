@@ -763,3 +763,59 @@ void SubTime1EB498(UnkTime1EB498 *arg0, UnkTime1EB498 dt)
         arg0->lo += 1.0f;
     }
 }
+
+// Copies the rows and columns that arg3 lists.
+void func_001E9F20(char *arg0, f32 *arg1, char *arg2, int *arg3)
+{
+    for (int i = 0; i < *(int *)(arg2 + 4); i++)
+    {
+        for (int j = 0; j < *(int *)(arg2 + 4); j++)
+            (*(f32 **)(arg2 + 0xC))[i * *(int *)(arg2 + 4) + j] = arg1[arg3[i] * *(int *)(arg0 + 4) + arg3[j]];
+    }
+}
+
+void func_001EA098(char *arg0)
+{
+    for (int i = 0; i < *(int *)(arg0 + 4); i++)
+    {
+        f32 sum = 0.0f;
+        for (int j = 0; j < *(int *)(arg0 + 4); j++)
+            sum += (*(f32 **)(arg0 + 0xC))[i * *(int *)(arg0 + 4) + j] * (*(f32 **)(arg0 + 0x10))[j];
+        (*(f32 **)(arg0 + 0x14))[i] = sum;
+    }
+}
+
+#ifdef NON_MATCHING
+// 0x001EA128: 26 of 50 differ, registers only: the game keeps arg0 in $a3 and ours in $a2.
+void func_001EA128(char *arg0)
+{
+    for (int i = *(int *)(arg0 + 0x44); i < *(int *)(arg0 + 0x3C); i++)
+    {
+        int row = (*(int **)(arg0 + 0x34))[i];
+        f32 *m = *(f32 **)(arg0 + 0xBC) + row * *(int *)(arg0 + 0x40);
+        f32 sum = 0.0f;
+        for (int j = 0; j < *(int *)(arg0 + 0x44); j++)
+        {
+            row = (*(int **)(arg0 + 0x34))[j];
+            sum += (*(f32 **)(arg0 + 0x20))[row] * m[row];
+        }
+        sum += m[(*(int **)(arg0 + 0x34))[*(int *)(arg0 + 0x4C)]];
+        (*(f32 **)(arg0 + 0x28))[row] = sum;
+    }
+}
+#endif
+
+extern "C" void func_0020B198__FPvi(void *, int); // 0x0020B198
+
+char *func_001EB298(char *arg0)
+{
+    *(int *)arg0 = 0;
+    *(int *)(arg0 + 4) = 0;
+    func_0020B198__FPvi(arg0 + 0x20, 8);
+    *(int *)(arg0 + 0x1C) = 0;
+    f32 *b = (f32 *)(arg0 + 0x14);
+    *(f32 *)(arg0 + 0x10) = *(f32 *)(arg0 + 8) = *(f32 *)(arg0 + 0xC) = 0.0f;
+    b[0] = 0.0f;
+    b[1] = 0.0f;
+    return arg0;
+}

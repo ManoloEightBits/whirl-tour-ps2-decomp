@@ -2484,3 +2484,94 @@ void DrawParticles199DB8(UnkObj199DB8 *arg0)
         glPopMatrix();
     }
 }
+
+// Like 0x00199858, for two arrays.
+void func_00199938(int count, int alignBits, void **outA, void **outB)
+{
+    int padded = (count + 3) & ~3;
+    UnkObj199C88 *p = &data_00265CE8;
+    u32 align = 1 << alignBits;
+    u32 mask = align - 1;
+    u32 rem = p->mField8 & mask;
+    int total = padded * 2;
+    int bytes = total * 0xC;
+    if (rem != 0)
+        p->mField8 += align - rem;
+    if (p->mField8 + bytes >= p->mField0 + p->mField4)
+    {
+        if (p->mFieldC < p->mField8)
+            p->mFieldC = p->mField8;
+        u32 rem0 = p->mField0 & mask;
+        p->mField8 = p->mField0;
+        if (rem0 != 0)
+            p->mField8 = p->mField0 + (align - rem0);
+    }
+    u32 ptr = p->mField8;
+    p->mField8 = ptr + bytes;
+    u32 ptrB = ptr + padded * 0xC;
+    *outA = (void *)ptr;
+    *outB = (void *)ptrB;
+    if (count < padded)
+    {
+        memset((void *)(ptr + count * 0xC), 0, (padded - count) * 0xC);
+        memset((void *)(ptrB + count * 0xC), 0, (padded - count) * 0xC);
+    }
+}
+
+void PrintTextAt1993D0(f32 x, f32 y, f32 z, const char *fmt, ...)
+{
+    char buf[0x400];
+    va_list ap;
+    va_start(ap, fmt);
+    func_00235950(buf, fmt, ap);
+    func_001990E8(buf, x, y, z);
+}
+
+// Like 0x00199858, for two arrays of vectors and one of words.
+void func_00199A50(int count, int alignBits, void **outA, void **outB, void **outC)
+{
+    int padded = (count + 3) & ~3;
+    int total = padded * 2;
+    int bytes = total * 0xC + padded * 4;
+    UnkObj199C88 *p = &data_00265CE8;
+    u32 align = 1 << alignBits;
+    u32 mask = align - 1;
+    u32 rem = p->mField8 & mask;
+    if (rem != 0)
+        p->mField8 += align - rem;
+    if (p->mField8 + bytes >= p->mField0 + p->mField4)
+    {
+        if (p->mFieldC < p->mField8)
+            p->mFieldC = p->mField8;
+        u32 rem0 = p->mField0 & mask;
+        p->mField8 = p->mField0;
+        if (rem0 != 0)
+            p->mField8 = p->mField0 + (align - rem0);
+    }
+    u32 ptr = p->mField8;
+    u32 ptrB = ptr + padded * 0xC;
+    u32 ptrC = ptrB + padded * 0xC;
+    p->mField8 = ptr + bytes;
+    *outA = (void *)ptr;
+    *outB = (void *)ptrB;
+    *outC = (void *)ptrC;
+    if (count < padded)
+    {
+        memset((void *)(ptr + count * 0xC), 0, (padded - count) * 0xC);
+        memset((void *)(ptrB + count * 0xC), 0, (padded - count) * 0xC);
+        memset((void *)(ptrC + count * 4), 0, (padded - count) * 4);
+    }
+}
+
+extern "C" void ResetCursor199D60__12UnkObj199C88(); // 0x00199D60
+
+void func_001996F8(u32 arg0, u32 arg1)
+{
+    data_00265CE8.mField0 = arg0;
+    data_00265CE8.mField4 = arg1;
+    data_00265CE8.mField8 = arg0;
+    data_00265CE8.mFieldC = arg0;
+    data_00265CE8.mField10 = (void *)ResetCursor199D60__12UnkObj199C88;
+    data_00265CE8.mField14 = 0;
+    func_00199738();
+}

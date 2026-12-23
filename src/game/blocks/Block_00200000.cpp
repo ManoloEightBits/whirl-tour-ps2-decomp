@@ -337,8 +337,10 @@ extern char data_002AC570[];
 extern char data_002AC588[];
 extern "C" void func_00203D28(UnkObj203BD8 *);
 
-#ifdef NON_MATCHING
 // 0x00203BD8: 2 of 83 differ: the stores of f0 and f1 are swapped. Tried every order of the five stores and do/while around them.
+#ifdef NON_MATCHING
+// 0x00203BD8: 2 of 83 differ: the stores of f0 and f1 are swapped. Tried every order of the five stores, do/while around
+// them and Vec3f::Set.
 UnkObj203BD8 *func_00203BD8(UnkObj203BD8 *arg0, int arg1, UnkArg203940 *arg2, int arg3, int arg4, f32 f0, f32 f1, f32 f2)
 {
     UnkVec203940 *vec = &arg2->mVec0C;

@@ -694,31 +694,40 @@ f32 func_001E4D08(char *arg0)
     return sum;
 }
 
-#ifdef NON_MATCHING
-// 29/30 diffs: register allocation & bitfield check
+struct UnkVec1E4AE8
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    int len() { return mCount02; }
+    void *at(int i) { return mData04[i]; }
+};
+
+struct UnkState1E4AE8
+{
+    s64 mBits00;
+
+    int State() { return mBits00 >> 2; }
+};
+
+// 1 when fewer than two entries hold arg1 and two objects whose two state bits are 0.
 int func_001E4AE8(char *arg0, void *arg1)
 {
-    int count = *(u16 *)(arg0 + 0x36);
     int found = 0;
-    char **p = (char **)(*(char **)(arg0 + 0x38) + (count - 1) * 4);
-    for (int i = count - 1; i >= 0; i--, p--)
+    for (int i = ((UnkVec1E4AE8 *)(arg0 + 0x34))->len() - 1; i >= 0; i--)
     {
-        char *item = *p;
-        s64 *a = *(s64 **)(item + 0x30);
-        if (a == (s64 *)arg1 || *(s64 **)(item + 0x34) == (s64 *)arg1)
+        char *item = (char *)((UnkVec1E4AE8 *)(arg0 + 0x34))->at(i);
+        if (*(void **)(item + 0x30) == arg1 || *(void **)(item + 0x34) == arg1)
         {
-            if ((((*(*(s64 **)(item + 0x34)) << 0x1E) >> 0x20) | ((*a << 0x1E) >> 0x20)) & 3)
-            {
-            }
-            else
-            {
+            UnkState1E4AE8 *a = *(UnkState1E4AE8 **)(item + 0x30);
+            UnkState1E4AE8 *b = *(UnkState1E4AE8 **)(item + 0x34);
+            if (((b->State() | a->State()) & 3) == 0)
                 found++;
-            }
         }
     }
     return found < 2;
 }
-#endif
 
 extern char data_0027B728[];
 extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(void *, void *);

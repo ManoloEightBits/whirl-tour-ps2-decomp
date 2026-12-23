@@ -726,3 +726,25 @@ void func_0013F938(char *arg0)
     glEnable(0xB71);
     DrawEnd19A6B0();
 }
+
+struct UnkSphere13FD80
+{
+    f32 x, y, z, r;
+};
+
+// Tests a sphere of radius 2.5 against the planes.
+int func_0013FD80(int arg0, f32 *arg1)
+{
+    UnkSphere13FD80 s;
+    do
+    {
+    s.x = arg1[0];
+    s.y = arg1[1];
+    s.z = arg1[2];
+    } while (0);
+    do
+    {
+    s.r = 2.5f;
+    } while (0);
+    return func_001B5A68((int)&data_00265880, &s);
+}

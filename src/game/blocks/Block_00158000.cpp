@@ -1172,3 +1172,38 @@ void RunAgentState5_15A9F8(char *arg0, f32 fparg0)
             *(u8 *)(arg0 + 0x13C) = 0xFF;
     }
 }
+
+struct UnkSlot158710
+{
+    int mField00;
+    int mField04;
+    char pad08[0x40];
+};
+
+// Clears the eight slots and starts request 4.
+int StartSlotRequest158710(UnkObj158860 *arg0, UnkSlot158710 *arg1, int arg2)
+{
+    if (arg0->Method158860())
+    {
+        *(int *)((char *)arg0 + 0x14) = arg2;
+        for (int i = 0; i < 8; i++)
+        {
+            arg1[i].mField00 = 0;
+            arg1[i].mField04 = 0;
+        }
+        *(UnkSlot158710 **)((char *)arg0 + 0x34) = arg1;
+        arg0->SetState158870(4);
+        return 1;
+    }
+    return 0;
+}
+
+int func_001586D0(UnkObj158860 *arg0)
+{
+    if (arg0->Method158860())
+    {
+        arg0->SetState158870(1);
+        return 1;
+    }
+    return 0;
+}

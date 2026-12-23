@@ -1244,3 +1244,19 @@ From the twelfth round:
 - **An internal compiler error 378 at the end of a file:** two declarations with the same assembler name, one `extern "C"` and one mangled.
 - **Jump tables are not compared by `diff_func.py`.** A keyword that the game ignores needs an empty `case`; without it the function
   "matches" and only the relink says "kept" (`0x0013AF38`).
+
+From the thirteenth round:
+
+- **Loops over a vector member:** `((Vec *)(obj + off))->len()` and `->at(i)` with the address written out each time, not a local pointer, give the
+  `daddu $sN, $vN` copy after the test (`0x001F7668`, `0x001F77D8`, `0x001C6CA8`, `0x001F9DE8`, `0x001E4AE8`). A local for the vector is right
+  when a second search follows on it (`0x001F8B88`).
+- **Removing from a vector has two forms:** the count goes down before the shift, or after it. One function can use both (`0x001F8B88`).
+- **Difference of two vectors:** an inline helper with `x, y, z` locals and then three stores (`0x001D8FF0`, `0x00209880`, `0x001EEC20`, `0x001EEE40`).
+- **`Set` for a group of stores:** `v->Set(v->x * k, v->y * k, v->z * k, w)` computes everything before it stores (`0x001DA030`, `0x001FEAB8`).
+- **Index order in `addu`:** `p->mTable[i]` (an array member of a struct) and `*(T *)(p + i * 4 + off)` add in opposite orders
+  (`0x00182D98`, `0x0011AB00`, `0x001EEE40`, `0x00101250`).
+- **Sizes in steps:** `total = padded * 2; bytes = total * 0xC` keeps the `sll` and the `mult`; one expression folds them (`0x00199938`, `0x00199A50`).
+- **`x < 3 ? x : 0` before a call:** `if (x >= 3) x = 0;` on the parameter gives the `movn` before the call (`0x001BC2B8`).
+- **A jump table that seems too big:** an empty `case 0: break;` turns the compare tree into the table (`0x001C4290`, `0x001C4238`).
+- **64-bit state bits:** `((int)(state >> 2) & 3)` gives `dsll`/`dsra32` (`0x001E4AE8`, `0x001DA238`).
+- **Virtual calls:** declare a class with virtual methods; reading the vtable by hand changes the registers (`0x001FC638`, `0x001EF020`, `0x001F3CB0`).

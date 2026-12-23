@@ -948,29 +948,6 @@ struct UnkObj1C4B50
     Vec3f mPos04;
 };
 
-struct UnkFilter1C6CA8
-{
-    virtual int Check(int, int);
-};
-
-struct UnkVec1C6CA8
-{
-    u16 mMemSize00;
-    u16 mCount02;
-    UnkFilter1C6CA8 **mElems04;
-
-    int len() { return (u16)mCount02; }
-    UnkFilter1C6CA8 * at(int i) { return mElems04[i]; }
-};
-
-int IVP_Meta_Collision_Filter_Slot1_001C6CA8(char *arg0, int arg1, int arg2)
-{
-    int ret = 1;
-    for (int i = ((UnkVec1C6CA8 *)(arg0 + 8))->len() - 1; i >= 0; i--)
-        ret &= ((UnkVec1C6CA8 *)(arg0 + 8))->at(i)->Check(arg1, arg2);
-    return ret;
-}
-
 extern char data_002A9328[];
 extern "C" void __builtin_delete(void *);
 void IVP_Collision_Filter_Dtor_001C64F0(void **arg0, int arg1)
@@ -1065,4 +1042,44 @@ void SetDiagonal1C5BA8(f32 *arg0, const f32 *arg1)
     arg0[4] = arg1[1];
     arg0[8] = arg1[2];
     arg0[1] = arg0[2] = arg0[3] = arg0[5] = arg0[6] = arg0[7] = 0.0f;
+}
+
+void func_001C4290(void *arg0Void, u32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    char *arg0 = (char *)arg0Void;
+    switch (arg1)
+    {
+    case 0:
+        break;
+    case 4:
+        *(f32 *)(arg0 + 8) = fparg0;
+        break;
+    case 5:
+    case 13:
+        SetVec1C4130((f32 *)(arg0 + 0x10), fparg0, fparg1, fparg2);
+        break;
+    case 9:
+        SetVec1C4130((f32 *)(arg0 + 0x1C), fparg0, fparg1, fparg2);
+        break;
+    }
+}
+
+void func_001C4238(void *arg0Void, u32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    char *arg0 = (char *)arg0Void;
+    switch (arg1)
+    {
+    case 0:
+        break;
+    case 4:
+        *(f32 *)(arg0 + 4) = fparg0;
+        break;
+    case 5:
+    case 13:
+        SetVec1C4130((f32 *)(arg0 + 4), fparg0, fparg1, fparg2);
+        break;
+    case 9:
+        SetVec1C4130((f32 *)(arg0 + 0x10), fparg0, fparg1, fparg2);
+        break;
+    }
 }

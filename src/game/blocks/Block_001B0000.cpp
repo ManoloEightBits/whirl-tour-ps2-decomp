@@ -1161,3 +1161,51 @@ void Mat4FromAxisAngle1B3CA0(f32 *arg0, f32 *arg1)
         arg0[15] = 1.0f;
     } while (0);
 }
+
+// The same rotation as 0x001B3CA0, followed by a translation.
+void Mat4FromAxisAngleAndPos1B3DA0(f32 *arg0, f32 *arg1, Vec3f *arg2)
+{
+    f32 c = Cos1B19E8(arg1[3]);
+    f32 s = Sin1B1910(arg1[3]);
+    f32 omc = 1.0f - c;
+    f32 x = arg1[0];
+    f32 y = arg1[1];
+    f32 z = arg1[2];
+    f32 ox = omc * x;
+    f32 oy = omc * y;
+    f32 oz = omc * z;
+    f32 sx = s * x;
+    f32 sy = s * y;
+    f32 sz = s * z;
+    do
+    {
+        arg0[0] = ox * x + c;
+        arg0[1] = oy * x + sz;
+        arg0[2] = oz * x - sy;
+        arg0[3] = 0.0f;
+    } while (0);
+    do
+    {
+        arg0[4] = ox * y - sz;
+        arg0[5] = oy * y + c;
+        arg0[6] = oz * y + sx;
+        arg0[7] = 0.0f;
+    } while (0);
+    do
+    {
+        arg0[8] = ox * z + sy;
+        arg0[9] = oy * z - sx;
+        arg0[10] = oz * z + c;
+        arg0[11] = 0.0f;
+    } while (0);
+    do
+    {
+        arg0[12] = 0.0f;
+        arg0[13] = 0.0f;
+        arg0[14] = 0.0f;
+        arg0[15] = 1.0f;
+    } while (0);
+    arg0[12] = arg2->x;
+    arg0[13] = arg2->y;
+    arg0[14] = arg2->z;
+}

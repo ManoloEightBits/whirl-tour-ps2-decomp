@@ -1049,3 +1049,29 @@ int HasNumberedFile190F78(char *arg0, int arg1)
         return 0;
     return 1;
 }
+
+void func_00190DC8(UnkSub190C88 *arg0, const char *arg1, const char *arg2, int arg3)
+{
+    strcpy((char *)arg0 + 4, arg1);
+    strcpy((char *)arg0 + 0xC, arg2);
+    *(int *)((char *)arg0 + 0x2C) = arg3;
+}
+
+int func_00249530();                 // 0x00249530
+void func_0018FD88();                // 0x0018FD88
+
+// Moves on to the next step when the call has ended (0) or answers -0x65.
+#ifdef NON_MATCHING
+// 0x001914A8: 23 instructions, the game has 25: it also tests the answer against -0x64. Tried if/else, a case range and a third case.
+void func_001914A8(char *arg0, int *arg1)
+{
+    switch (func_00249530())
+    {
+    case 0:
+        *arg1 = 1;
+    case -0x65:
+        *(void (**)())(arg0 + 8) = func_0018FD88;
+        break;
+    }
+}
+#endif

@@ -1009,3 +1009,15 @@ UnkGrid163A50 *func_00163A50(UnkGrid163A50 *arg0, UnkArg1622F8 *arg1, UnkDef163A
     return arg0;
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x00161978: 12 of 27 differ, all float registers. Tried 24 forms of the sum.
+void func_00161978(char *arg0, Vec3f *arg1, f32 arg2)
+{
+    Vec3f *v = (Vec3f *)(*(char **)(*(char **)(arg0 + 0x100) + 0x24) + 0xB0);
+    Vec3f *dir = (Vec3f *)(arg0 + 0x70);
+    Vec3f *pos = (Vec3f *)(arg0 + 0x80);
+    f32 d = SPEED_XZ(*v) * arg2;
+    arg1->Set(pos->x + d * dir->x, pos->y + d * dir->y, pos->z + d * dir->z);
+}
+#endif

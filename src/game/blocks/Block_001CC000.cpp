@@ -454,3 +454,82 @@ extern "C" void func_001CF4B0()
 {
     *(int *)0 = 0;
 }
+
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+extern "C" void MatTransposeMulVec209B60(const void *, const void *, void *);
+extern "C" void VecCross208410(void *, void *, void *);
+
+// Distance between two lines, each one given by a point and a direction in its own matrix.
+f32 func_001CC180(char *arg0, void *arg1, void *arg2)
+{
+    VuVec d1, d2, p1, p2, n;
+    MatMulVec209B20__FPvN20(arg1, arg0 + 0x30, &d1);
+    MatTransformPoint209AD8(arg1, arg0 + 0x20, &p1);
+    MatMulVec209B20__FPvN20(arg2, arg0 + 0x50, &d2);
+    MatTransformPoint209AD8(arg2, arg0 + 0x40, &p2);
+    VecCross208410(&n, &d1, &d2);
+    f32 l = n.x * n.x + n.y * n.y + n.z * n.z;
+    f32 d = (n.x * p1.x + n.y * p1.y + n.z * p1.z) - (n.x * p2.x + n.y * p2.y + n.z * p2.z);
+    return d * InvSqrt208100(l) * *(f32 *)(arg0 + 0x60);
+}
+
+f32 func_001CEF70(char *arg0, void *arg1, void *arg2)
+{
+    VuVec a, b;
+    MatMulVec209B20__FPvN20(arg1, arg0 + 0x20, &a);
+    MatMulVec209B20__FPvN20(arg2, arg0 + 0x30, &b);
+    return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+
+f32 func_001CF168(char *arg0, void *arg1, void *arg2)
+{
+    VuVec p1, p2, n, d;
+    MatTransformPoint209AD8(arg1, arg0 + 0x20, &p1);
+    MatTransformPoint209AD8(arg2, arg0 + 0x30, &p2);
+    MatMulVec209B20__FPvN20(arg2, arg0 + 0x40, &n);
+    d.x = p2.x - p1.x;
+    d.y = p2.y - p1.y;
+    d.z = p2.z - p1.z;
+    return d.x * n.x + d.y * n.y + d.z * n.z;
+}
+
+f32 func_001CF308(char *arg0, void *arg1, void *arg2)
+{
+    VuVec a, b;
+    MatMulVec209B20__FPvN20(arg2, arg0 + 0x30, &a);
+    MatTransposeMulVec209B60(arg1, &a, &b);
+    VuVec *n = (VuVec *)(arg0 + 0x20);
+    return b.x * n->x + b.y * n->y + b.z * n->z;
+}
+
+f32 func_001CF428(char *arg0, void *arg1, void *arg2)
+{
+    VuVec a, b, n;
+    MatMulVec209B20__FPvN20(arg1, arg0 + 0x20, &a);
+    MatMulVec209B20__FPvN20(arg2, arg0 + 0x30, &b);
+    VecCross208410(&n, &a, &b);
+    return n.x * n.x + n.y * n.y + n.z * n.z;
+}
+
+extern "C" f32 sqrtf(f32);
+extern "C" f32 fabsf(f32);
+
+#ifdef NON_MATCHING
+// 0x001CF038: 31 of 56 differ: the game stores each difference as soon as it has it. Tried 24 forms (three locals, Set, do/while,
+// the squared length and the dot product in either order).
+f32 func_001CF038(char *arg0, void *arg1, void *arg2)
+{
+    VuVec p1, p2, d;
+    MatTransformPoint209AD8(arg1, arg0 + 0x20, &p1);
+    MatTransformPoint209AD8(arg2, arg0 + 0x30, &p2);
+    d.x = p2.x - p1.x;
+    d.y = p2.y - p1.y;
+    d.z = p2.z - p1.z;
+    f32 l = d.x * d.x + d.y * d.y + d.z * d.z;
+    VuVec *n = (VuVec *)(arg0 + 0x40);
+    f32 r = (d.x * n->x + d.y * n->y + d.z * n->z) * 1.2f;
+    if (r * fabsf(r) < l)
+        return r;
+    return sqrtf(l);
+}
+#endif

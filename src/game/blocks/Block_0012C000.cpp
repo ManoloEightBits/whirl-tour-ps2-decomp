@@ -1432,3 +1432,54 @@ void DrawListAddPickups12EBF8(int *arg0)
             AddToDrawList150FD0(1, (void *)&Call11B2A0__6Pickup, pickup, (void *)GetPos44__6Pickup(pickup));
     }
 }
+
+void *ArrayGetElement1BB098(void *, int);
+void func_0012CEA8(int, void *, int); // 0x0012CEA8
+
+void func_0012D398(char *arg0)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(void **)(arg0 + 4)); i++)
+    {
+        char *e = (char *)ArrayGetElement1BB098(*(void **)(arg0 + 4), i);
+        if (e != 0 && *(char **)e != 0 && *(u16 *)(*(char **)e + 0x20) == 1)
+            func_0012CEA8((int)arg0, *(void **)(e + 4), 0);
+    }
+}
+
+void func_0012D2F0(char *arg0, int arg1, int arg2, int arg3)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(void **)arg0); i++)
+    {
+        int *e = (int *)ArrayGetElement1BB098(*(void **)arg0, i);
+        if (arg1 == 0 || e[0] == arg1)
+            ((void (*)(int, int, int, int))e[2])(e[1], e[3], arg2, arg3);
+    }
+}
+
+int func_0012CDA0(char *arg0, int arg1, int *arg2, int arg3)
+{
+    AssetTable1BEAD0 *p = *(AssetTable1BEAD0 **)(arg0 + (arg1 << 2) + 8);
+    int i = 0;
+    if (p != 0)
+    {
+        while (i < arg3 && i < p->GetCount08())
+        {
+            arg2[i] = *AssetTableGetData1BEAD8((AssetTable1BEAD8 *)p, i, 0, 0);
+            i++;
+        }
+    }
+    return i;
+}
+
+// Removes every element equal to arg1.
+void func_0012D278(char *arg0, int arg1)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(void **)arg0); i++)
+    {
+        if (*(int *)ArrayGetElement1BB098(*(void **)arg0, i) == arg1)
+        {
+            func_001BB348(*(void **)arg0, i);
+            i--;
+        }
+    }
+}

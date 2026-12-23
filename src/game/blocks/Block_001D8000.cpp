@@ -945,41 +945,45 @@ struct UnkObj1D97D0
     f32 mSub78;
 };
 
-#ifdef NON_MATCHING
-// 0x001D97D0: 63/68 diffs — UnkTime1F39A0 value-pass copy and loop scheduling.
+static inline void SubTime1D97D0(UnkTime1F39A0 *t, const UnkTime1F39A0 &d)
+{
+    t->mA -= d.mA;
+    t->mB -= d.mB;
+    while (t->mB > 1.0f)
+    {
+        t->mA += 1.0f;
+        t->mB -= 1.0f;
+    }
+    while (t->mB < 0.0f)
+    {
+        t->mA -= 1.0f;
+        t->mB += 1.0f;
+    }
+}
+
+struct UnkCores1D97D0
+{
+    u16 mCap00;
+    u16 mCount02;
+    char **mData04;
+
+    int len() { return mCount02; }
+    char *at(int i) { return mData04[i]; }
+};
+
+// Takes the time from the clock at 0x74 and from every element's.
 void func_001D97D0(UnkObj1D97D0 *arg0, UnkTime1F39A0 arg1)
 {
-    arg0->mSec74 -= arg1.mA;
-    f32 sub = arg0->mSub78 - arg1.mB;
-    arg0->mSub78 = sub;
-    if (sub > 1.0f)
     {
-        f32 sec = arg0->mSec74;
-        do
-        {
-            sub -= 1.0f;
-            sec += 1.0f;
-        } while (sub > 1.0f);
-        arg0->mSub78 = sub;
-        arg0->mSec74 = sec;
+        UnkTime1F39A0 d(arg1);
+        SubTime1D97D0((UnkTime1F39A0 *)&arg0->mSec74, d);
     }
-    f32 sub2 = arg0->mSub78;
-    if (sub2 < 0.0f)
+    UnkCores1D97D0 *v = (UnkCores1D97D0 *)&arg0->mVec5C;
+    for (int i = v->len() - 1; i >= 0; i--)
     {
-        f32 sec2 = arg0->mSec74;
-        do
-        {
-            sub2 += 1.0f;
-            sec2 -= 1.0f;
-        } while (sub2 < 0.0f);
-        arg0->mSec74 = sec2;
-        arg0->mSub78 = sub2;
+        func_001F39A0(v->at(i), UnkTime1F39A0(arg1));
     }
-    UnkVec1D97D0 *v = &arg0->mVec5C;
-    for (int i = v->mCount02 - 1; i >= 0; i--)
-        func_001F39A0(v->mData04[i], arg1);
 }
-#endif
 
 struct UnkObj1DBBB0
 {
@@ -1750,4 +1754,55 @@ void func_001DA308(char *arg0)
         else
             func_001FA538(*(UnkObj1F9E80 **)(arg0 + 0x16C));
     }
+}
+
+static inline void AddTo1D8FF0(Vec3f *v, const Vec3f *d)
+{
+    f32 x = v->x + d->x;
+    f32 y = v->y + d->y;
+    f32 z = v->z + d->z;
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+void func_001D8FF0(char *arg0, const void *arg1, const void *arg2, const void *arg3)
+{
+    VuVec b, a;
+    func_001D9490(arg0, arg1, arg2, arg3, &a, &b);
+    AddTo1D8FF0((Vec3f *)(arg0 + 0x80), (Vec3f *)&b);
+    AddTo1D8FF0((Vec3f *)(arg0 + 0x90), (Vec3f *)&a);
+}
+
+void func_001D9088(char *arg0, const void *arg1, const void *arg2, const void *arg3)
+{
+    VuVec b, a;
+    func_001D9490(arg0, arg1, arg2, arg3, &a, &b);
+    AddTo1D8FF0((Vec3f *)(arg0 + 0xA0), (Vec3f *)&b);
+    AddTo1D8FF0((Vec3f *)(arg0 + 0xB0), (Vec3f *)&a);
+}
+
+struct UnkVec4_1DA030
+{
+    f32 x, y, z, w;
+
+    void Set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
+    void SetLast(f32 a, f32 b, f32 c, f32 d) { x = a; w = d; y = b; z = c; }
+    void SetXyz(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
+};
+
+void func_001DA030(char *arg0, f32 arg1)
+{
+    f32 k = arg1 / *(f32 *)(arg0 + 0x2C);
+    UnkVec4_1DA030 *v = (UnkVec4_1DA030 *)(arg0 + 0x20);
+    v->Set(v->x * k, v->y * k, v->z * k, arg1);
+    func_001D7710(arg0);
+}
+
+void func_001DA238(char *arg0, char *arg1)
+{
+    if (((int)(*(s64 *)arg0 >> 2) & 3) == 1)
+        func_0020E130(*(int *)(arg0 + 0x68), *(void **)(arg1 + 8));
+    else
+        *(int *)(arg0 + 0x68) = 0;
 }

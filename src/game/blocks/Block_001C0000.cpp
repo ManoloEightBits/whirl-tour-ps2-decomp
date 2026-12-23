@@ -1402,3 +1402,27 @@ int ReadBool1C2860(UnkParser *arg0, const char *arg1, void *arg2)
     }
     return found;
 }
+
+struct UnkKeyword1C2B80
+{
+    u32 mId00;
+    const char *mName04;
+};
+
+// Looks the word at 0x1030 up in a keyword table and stores its id (0x8001DEAD: not found, 0x8002DEAD: default).
+void LookUpKeyword1C2B80(char *arg0, UnkKeyword1C2B80 *table)
+{
+    *(u32 *)(arg0 + 0x14) = 0x8001DEAD;
+    if (table != 0)
+    {
+        while (table->mId00 != 0x8000DEAD)
+        {
+            if (table->mId00 == 0x8002DEAD || strcmp(arg0 + 0x1030, table->mName04) == 0)
+            {
+                *(u32 *)(arg0 + 0x14) = table->mId00;
+                break;
+            }
+            table++;
+        }
+    }
+}

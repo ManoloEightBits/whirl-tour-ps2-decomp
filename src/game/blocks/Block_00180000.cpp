@@ -1995,3 +1995,26 @@ void DrawWireSphere20_181998(f32 x, f32 y, f32 z, f32 r)
     } while (a <= 6.2831855f);
     glEnd();
 }
+
+struct UnkObj182D98
+{
+    char pad00[0xC];
+    void *mArr0C[1];
+};
+
+void func_00182D98(char *arg0, int arg1, int arg2, int arg3)
+{
+    char *cur = *(char **)(arg0 + 0x434);
+    char *next = *(char **)cur;
+    while (next != 0)
+    {
+        if (*(int *)(cur + 0x10) == 0)
+        {
+            void *p = (*(UnkObj182D98 **)(cur + 0x94))->mArr0C[arg1];
+            if (p != 0)
+                func_001BEFA0(p, arg2, arg3);
+        }
+        cur = next;
+        next = *(char **)next;
+    }
+}

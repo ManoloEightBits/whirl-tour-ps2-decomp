@@ -1476,3 +1476,27 @@ void QuatInterpolate20B8F0(f32 *out, const f32 *a, const f32 *b, f32 t)
         out[3] *= s;
     }
 }
+
+void func_00209880(char *arg0, char *arg1, char *arg2)
+{
+    func_00209908((const VuVec *)arg0, arg1, arg2);
+    VuVec t;
+    MatMulVec209B20(arg2, arg1 + 0x30, &t);
+    VuVec *d = (VuVec *)(arg2 + 0x30);
+    VuVec *p = (VuVec *)(arg0 + 0x30);
+    f32 x = p->x - t.x;
+    f32 y = p->y - t.y;
+    f32 z = p->z - t.z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+#ifdef NON_MATCHING
+// 0x00208120: 4 of 22 differ: the game adds and stores z before x. Tried 36 orders of the three sums and stores.
+void Vec3Lerp208120(Vec3f *arg0, const Vec3f *arg1, const Vec3f *arg2, f32 t)
+{
+    f32 s = 1.0f - t;
+    arg0->Set(arg1->x * s + arg2->x * t, arg1->y * s + arg2->y * t, arg1->z * s + arg2->z * t);
+}
+#endif

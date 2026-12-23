@@ -5,18 +5,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-23)
 
-- **`.text` matched:** 637,000 / 1,401,448 B (**45.453%**, relink SHA-1 match, 5,169 linked).
-  - Without runtime (`0x100000..0x228F2F`): 591,088 / 1,216,304 B (**48.597%**).
-  - Game (`0x100000..0x1C62CF`): 379,548 / 811,728 B (**46.758%**).
-  - Physics (`0x1C62D0..0x228F2F`): 211,540 / 404,576 B (**52.287%**).
-  - Runtime (`0x228F30..0x256267`): 45,912 / 185,144 B (**24.798%**).
+- **`.text` matched:** 647,596 / 1,401,448 B (**46.209%**, relink SHA-1 match, 5,235 linked).
+  - Without runtime (`0x100000..0x228F2F`): 601,432 / 1,216,304 B (**49.448%**).
+  - Game (`0x100000..0x1C62CF`): 384,092 / 811,728 B (**47.318%**).
+  - Physics (`0x1C62D0..0x228F2F`): 217,340 / 404,576 B (**53.720%**).
+  - Runtime (`0x228F30..0x256267`): 46,164 / 185,144 B (**24.934%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,175 / ~7,125 (72.632%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **414** `#ifdef NON_MATCHING` occurrences.
-  About 1,610 of the 5,175 matched functions still have an address name (`func_`/`Method`).
+- **Functions (`verify.py`):** **5,241 / ~7,125 (73.558%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **419** `#ifdef NON_MATCHING` occurrences.
+  About 1,665 of the 5,241 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 253 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -146,7 +146,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `AI_AttackType`), `0x001ABE90`, `0x0019AE90`, `0x00172060`, `0x00191578`, `0x001A5818`, `0x0019AB00`.
      Parked in that round, closest first: `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001C0840`, `0x001360F8`.
-   - **414** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **419** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Until later that day it
      skipped, without saying so, 12 bodies with the same local name in two blocks; searched since (60 s each, no match; `0x0022F9A0` went from 11 words to 2),
      and a body it cannot search is now an `ERROR` line (13 left). Before it, `rank_nonmatching.py` measured 545 (159,072 B):
@@ -210,8 +210,14 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      12. Twelfth round (2026-12-23), siblings again: 28 functions more than after the eleventh round. The big ones: `0x001895C8` (1,084 B), `0x00117728` (1,028 B),
         `0x0013AF38`, `0x0010B338`, `0x0020B8F0`, and 16 small ones that nobody had written. Parked: `0x001F99F0` (2 of 43), `0x001F5FE0` and its twin
         `0x001F6148` (6 lines of 89) and `0x001B4A50` (29 lines of 59). `0x00135000` had two more permuter runs without a match (18 lines). Next in
-        the list, all parked: `0x0018C9E0`, `0x0017D310` (2 of 115), `0x00150CE0` (94%), `0x00203BD8` (90%), `0x0021E990` (new sibling `0x0021ECA8`).
-     13. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
+        the list, all parked: `0x0018C9E0`, `0x0017D310` (2 of 115), `0x0021E990` (new sibling `0x0021ECA8`).
+     13. Thirteenth round (2026-12-23), siblings again (`find_twins.py --near`, down to 60 B): 66 functions more (10,596 B), nearly all small and never written
+        before; from the parked ones `0x001C67D8`, `0x001C6CA8`, `0x001F9DE8`, `0x001E4AE8`, `0x001D97D0`, `0x001F9AA0` and `0x001D5570`. Parked, closest first: `0x001018A0`
+        (4 of 43), `0x00208120` (4 of 22), `0x001BF9D0` (7 of 38), `0x00161978` (12 of 27, registers), `0x001914A8` (23 instructions against 25), `0x001BD700`
+        (14), `0x001EA128` (18 of 50, registers), `0x001CF038` (30 of 56) and `0x001B42D8` (42 of 46). `0x00150CE0` and `0x00203BD8` had another try by hand, no
+        match. Next, not tried: `0x0016F768`, `0x0015C590` (sibling `0x0015C1C8`), `0x0012DE00` (`0x0018BAB8`), `0x0021EAE8` and `0x0021E990` (`0x0021ECA8`),
+        `0x0017D310` (2 of 115, sibling `0x0017D4E0`).
+     14. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
         `0x0022A7D8`, `0x0023A7F8` and `0x0023B4C8`, so it does not search them. Cause unknown.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer

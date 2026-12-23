@@ -1280,3 +1280,32 @@ f32 RelaxContacts1E3340(char *arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4)
     }
     return total;
 }
+
+// The element that joins arg1 and arg2.
+void *func_001E1E40(Obj1E1DA8 *arg0, int arg1, int arg2)
+{
+    UnkPtrVec *v = &arg0->mVec34;
+    for (int i = v->mCount02 - 1; i >= 0; i--)
+    {
+        UnkElem1E25E0 *e = (UnkElem1E25E0 *)v->mData04[i];
+        if ((e->mField30 == arg1 || e->mField34 == arg1) && (e->mField30 == arg2 || e->mField34 == arg2))
+            return e;
+    }
+    return 0;
+}
+
+int func_001E15A0(void *, void *); // 0x001E15A0
+
+// 1 when the two ends of arg0 agree with the two of arg1, in either order.
+int func_001E2828(char *arg0, char *arg1)
+{
+    char *a0 = arg0 + 8;
+    char *a1 = arg0 + 0x1C;
+    char *b0 = arg1 + 0x18;
+    char *b1 = arg1 + 0x34;
+    if (*(int *)(a0 + 8) == *(int *)(b0 + 0x10) && *(int *)(a1 + 8) == *(int *)(b1 + 0x10) && func_001E15A0(a0, b0) && func_001E15A0(a1, b1))
+        return 1;
+    if (*(int *)(a1 + 8) == *(int *)(b0 + 0x10) && *(int *)(a0 + 8) == *(int *)(b1 + 0x10) && func_001E15A0(a1, b0) && func_001E15A0(a0, b1))
+        return 1;
+    return 0;
+}

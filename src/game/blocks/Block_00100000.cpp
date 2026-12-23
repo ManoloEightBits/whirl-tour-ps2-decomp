@@ -1189,3 +1189,116 @@ void func_00103750(char *arg0, int arg1)
     *(int *)(arg0 + 0x19C) = func_001515D8__Fv();
 }
 #endif
+
+struct UnkElem1032C0
+{
+    char pad00[0x9C];
+    char *mVt9C;
+};
+
+static inline void Notify1032C0(UnkElem1032C0 *e)
+{
+    char *vt = e->mVt9C;
+    (*(void (**)(void *))(vt + 0x24))((char *)e + *(short *)(vt + 0x20));
+}
+
+void func_00103090(char *arg0)
+{
+    int i;
+    for (i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 4)); i++)
+        Notify1032C0(*(UnkElem1032C0 **)ArrayGetElement1BB098(*(void **)(arg0 + 4), i));
+    for (i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 8)); i++)
+        Notify1032C0(*(UnkElem1032C0 **)ArrayGetElement1BB098(*(void **)(arg0 + 8), i));
+    for (i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0x1C)); i++)
+        func_00101810(*(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0x1C), i));
+}
+
+void func_001032C0(char *arg0)
+{
+    char *obj = *(char **)(arg0 + 0x94);
+    int i;
+    for (i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(obj + 4)); i++)
+        Notify1032C0(*(UnkElem1032C0 **)ArrayGetElement1BB098(*(void **)(obj + 4), i));
+    for (i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(obj + 8)); i++)
+        Notify1032C0(*(UnkElem1032C0 **)ArrayGetElement1BB098(*(void **)(obj + 8), i));
+    for (i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(obj + 0x1C)); i++)
+        func_00101810(*(char **)ArrayGetElement1BB098(*(void **)(obj + 0x1C), i));
+}
+
+#include "common/vu0.h"
+
+void func_00101310(char *, void *, void *);                        // 0x00101310
+void AddToCoreVec901F4700(struct UnkIVPObj1F48A0 *, Vec3f *);      // 0x001F4700
+
+// Pushes the object against its own velocity, at a quarter of the unit.
+#ifdef NON_MATCHING
+// 0x001018A0: 4 of 43 differ: $f0 and $f1 are swapped in the copy of dir to v. Tried Vec3f::Set, locals, the order of the stores and
+// a struct copy.
+void func_001018A0(char *arg0, int arg1, int arg2, char *arg3)
+{
+    Vec3f vel, dir;
+    char *owner = *(char **)(arg0 + 0xA8);
+    if (arg3 != 0)
+        func_00101310(owner, *(char **)(arg3 + 8) + 0x20, *(char **)(arg3 + 8));
+    VuVec v = *(VuVec *)(*(char **)(arg0 + 0x9C) + 0xB0);
+    vel.Set(v.x, v.y, v.z);
+    do
+    {
+        Vec3NormalizeScaled1B5158(&dir, &vel, -0.25f);
+        v.x = dir.x;
+        v.y = dir.y;
+        v.z = dir.z;
+    } while (0);
+    AddToCoreVec901F4700((struct UnkIVPObj1F48A0 *)arg0, (Vec3f *)&v);
+    *(int *)(owner + 0x18) |= 1;
+}
+#endif
+
+void Mat4x4FromQuat1B3BE8(void *, Vec3f *, Vec3f *); // 0x001B3BE8
+void DrawModel196110(void *);                        // 0x00196110
+extern "C" void glPushMatrix();
+extern "C" void glPopMatrix();
+extern "C" void glMultMatrixf(const void *);
+
+struct UnkModels101250
+{
+    char pad00[0x2C];
+    void *mModels2C[1];
+};
+
+struct UnkQuat101250
+{
+    f32 x, y, z, w;
+};
+
+// Draws the model of the object, taking its transform once a frame.
+void func_00101250(char *arg0)
+{
+    if ((*(int *)(arg0 + 0x18) & 0x400) == 0)
+    {
+        *(int *)(arg0 + 0x18) |= 0x400;
+        Vec3f p;
+        UnkQuat101250 q;
+        GetObjectTransformNow1F3F30(*(void **)(arg0 + 0x68), &q, &p);
+        Vec3f pos;
+        UnkQuat101250 rot;
+        do
+        {
+        pos.x = p.x;
+        pos.y = p.y;
+        pos.z = p.z;
+        } while (0);
+        do
+        {
+        rot.x = q.x;
+        rot.y = q.y;
+        rot.z = q.z;
+        rot.w = -q.w;
+        } while (0);
+        Mat4x4FromQuat1B3BE8(arg0 + 0x20, (Vec3f *)&rot, &pos);
+    }
+    glPushMatrix();
+    glMultMatrixf(arg0 + 0x20);
+    DrawModel196110((*(UnkModels101250 **)(arg0 + 0x60))->mModels2C[*(u8 *)(arg0 + 0x1C)]);
+    glPopMatrix();
+}

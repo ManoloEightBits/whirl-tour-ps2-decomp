@@ -1378,3 +1378,15 @@ void QuatConjMul20C488(void *d, const f32 *a, const void *b)
     q.w = a[3];
     VuQuatMul(d, &q, b);
 }
+
+void PrintError20CAD0(const char *fmt, ...)
+{
+    char buf[10000];
+    memset(buf, 0, 1000);
+    sprintf(buf, "ERROR: ");
+    va_list ap;
+    strlen(buf);
+    va_start(ap, fmt);
+    func_00235950(buf, fmt, ap);
+    printf("%s", buf);
+}

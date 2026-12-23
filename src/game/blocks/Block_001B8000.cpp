@@ -1858,3 +1858,58 @@ void FreeEntries1BBC50()
     data_0027B52C = 0;
     data_0027B528 = 0;
 }
+
+// Appends an element, growing the array by 10 when it is full.
+int ArrayAppend1BB250(int p, void *elem)
+{
+    int ok = 0;
+    UnkArr1BB1B0 *arg0 = (UnkArr1BB1B0 *)p;
+    if (arg0->mCount08 >= arg0->mCap04)
+    {
+        int newCap = arg0->mCap04 + 10;
+        void *buf = func_001BD558(newCap * arg0->mElemSize00, 4);
+        if (buf != 0)
+        {
+            if (arg0->mData0C != 0)
+            {
+                memcpy(buf, arg0->mData0C, arg0->mCount08 * arg0->mElemSize00);
+                MemFree1BD978(arg0->mData0C);
+            }
+            arg0->mData0C = buf;
+            arg0->mCap04 = newCap;
+        }
+    }
+    if (arg0->mCount08 < arg0->mCap04)
+    {
+        memcpy((char *)arg0->mData0C + arg0->mCount08 * arg0->mElemSize00, elem, arg0->mElemSize00);
+        ok = 1;
+        arg0->mCount08++;
+    }
+    return ok;
+}
+
+extern "C" void func_001BDC18__FPUiUi(int); // 0x001BDC18
+
+struct UnkFlags1B88B0
+{
+    u32 mBit0 : 1;
+    u32 mBit1 : 1;
+    u32 mBits2 : 3;
+};
+
+void func_001B88B0(char *arg0)
+{
+    do {
+        do {
+            func_001BDC18__FPUiUi(*(int *)(arg0 + 0x34));
+            do {
+                do {
+                    int tmp3 = (*(int *)arg0 | 2);
+                    do {
+                        *(int *)arg0 = tmp3 & ~0x1C;
+                    } while (0);
+                } while (0);
+            } while (0);
+        } while (0);
+    } while (0);
+}

@@ -1329,3 +1329,33 @@ void IVP_U_Set_Active_IVP_Core_Slot2_001D67C0(Obj1D68C8 *arg0, int arg1)
     arg0->mVptr0C = data_002AA150;
     BaseDtor20D930(arg0, arg1);
 }
+
+char *func_001F37D8(char *, int, int, int, void *, int); // 0x001F37D8
+extern "C" void InitCoreFromTemplate1F2820__FP9Obj1F2820PcT1(void *, void *, void *);
+void func_001DCA60(char *, int); // 0x001DCA60
+extern char data_002A9F40[];
+
+struct UnkPair1D5570
+{
+    char *a;
+    void *b;
+};
+
+// Constructor of IVP_Ball (0x001DC7A0 allocates it).
+#ifdef NON_MATCHING
+// 0x001D5570: 3 of 43 differ: the store at 0x84 comes after the two float loads in the game. Tried do/while around each group.
+char *func_001D5570(char *arg0, char *arg1, f32 *arg2, char *arg3, void *arg4, int arg5)
+{
+    func_001F37D8(arg0, (int)arg1, 0, (int)arg3, arg4, arg5);
+    *(int *)arg0 = 3;
+    *(void **)(arg0 + 0x18) = data_002A9F40;
+    *(f32 *)(arg0 + 0x98) = arg2[0] + *(f32 *)(arg3 + 0x50);
+    *(void **)(arg0 + 0x84) = &data_002B4898;
+    UnkPair1D5570 p;
+    InitCoreFromTemplate1F2820__FP9Obj1F2820PcT1(arg0, *(void **)(arg1 + 0x14), arg3);
+    p.b = arg0;
+    p.a = *(char **)(*(char **)(arg0 + 0x9C) + 0xC);
+    func_001DCA60(*(char **)(*(char **)(arg0 + 0x9C) + 0xC), (int)&p);
+    return arg0;
+}
+#endif

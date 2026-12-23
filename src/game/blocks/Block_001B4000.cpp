@@ -1523,3 +1523,95 @@ void QuatSlerp1B4390(f32 *out, f32 *a, f32 *b, f32 t)
         } while (0);
     }
 }
+
+void Mat4x4Identity1B38D0(void *);
+
+#ifdef NON_MATCHING
+// 0x001B7868: 5 of 52 differ: the last two arguments are loaded in the other order.
+void func_001B7868(char *arg0, const Mat4x4f *mat, int a, int b, int c, int d, int e, int f, int g, int h, int i, int j)
+{
+    if (mat != 0)
+        Mat4x4Copy1B3900((Mat4x4f *)arg0, mat);
+    else
+        Mat4x4Identity1B38D0(arg0);
+    *(short *)(arg0 + 0x40) = a;
+    *(short *)(arg0 + 0x48) = b;
+    *(short *)(arg0 + 0x50) = c;
+    *(short *)(arg0 + 0x58) = d;
+    *(int *)(arg0 + 0x44) = e;
+    *(int *)(arg0 + 0x4C) = f;
+    *(int *)(arg0 + 0x54) = g;
+    *(int *)(arg0 + 0x5C) = h;
+    *(short *)(arg0 + 0x4A) = *(short *)(arg0 + 0x42) = 0;
+    *(short *)(arg0 + 0x62) = i;
+    *(short *)(arg0 + 0x52) = 0;
+    *(short *)(arg0 + 0x60) = *(short *)(arg0 + 0x5A) = 0;
+    *(int *)(arg0 + 0x64) = j;
+}
+#endif
+
+int func_001B5A68(char *arg0, Vec4f *arg1)
+{
+    int res = 0;
+    for (u32 i = 0; i < 5; i++)
+    {
+        Vec4f *plane = (Vec4f *)(arg0 + i * 0x1C);
+        f32 d = arg1->x * plane->x + arg1->y * plane->y + arg1->z * plane->z - plane->w;
+        if (arg1->w < d)
+            return 0;
+        if (-arg1->w < d)
+        {
+            if (i < 4)
+                res |= 2;
+        }
+        else
+            res |= 1;
+    }
+    return (res & 2) ? 2 : 1;
+}
+
+f32 Vec3Normalize1B50D8(Vec3f *arg0)
+{
+    f32 len = sqrtf(arg0->x * arg0->x + arg0->y * arg0->y + arg0->z * arg0->z);
+    if (len != 0.0f)
+    {
+        f32 s = 1.0f / len;
+        arg0->x = arg0->x * s;
+        arg0->y = arg0->y * s;
+        arg0->z = arg0->z * s;
+    }
+    else
+    {
+        arg0->x = 1.0f;
+        arg0->y = 0.0f;
+        arg0->z = 0.0f;
+    }
+    return len;
+}
+
+// Product of two quaternions.
+#ifdef NON_MATCHING
+// 0x001B42D8: 42 of 46 differ, the order and registers of the products.
+void QuatMul1B42D8(f32 *out, f32 *a, f32 *b)
+{
+    Vec3f v;
+    v.x = (a[1] * b[2] - a[2] * b[1]) + (a[3] * b[0] + b[3] * a[0]);
+    v.y = (a[2] * b[0] - a[0] * b[2]) + (a[3] * b[1] + b[3] * a[1]);
+    v.z = (a[0] * b[1] - a[1] * b[0]) + (a[3] * b[2] + b[3] * a[2]);
+    out[3] = a[3] * b[3] - (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
+    out[0] = v.x;
+    out[1] = v.y;
+    out[2] = v.z;
+}
+#endif
+
+// Interpolates between arg1 and arg4 through arg2 and arg3 (two interpolations and a third between them).
+void QuatSquad1B4B40(f32 *out, f32 *a, f32 *b, f32 *c, f32 *d, f32 t)
+{
+    f32 p[4];
+    f32 q[4];
+    f32 k = 2.0f * (1.0f - t) * t;
+    QuatSlerp1B4390(p, a, d, t);
+    QuatSlerp1B4390(q, b, c, t);
+    QuatSlerp1B4390(out, p, q, k);
+}

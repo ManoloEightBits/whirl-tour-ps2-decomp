@@ -1418,3 +1418,18 @@ void ReduceQuatKeys1ADEB0(UnkObj1AEB00 *arg0, f32 arg1)
         }
     }
 }
+
+extern "C" int func_0024BEF8__FP12UnkObj24BED8(void *); // 0x0024BEF8
+
+int func_001AC398(int *arg0)
+{
+    return func_0024BEF8__FP12UnkObj24BED8(arg0 + 0x12) != 0 || (*arg0 & 1) != 0;
+}
+
+extern "C" int func_00253E88__Fiii(int, int, int, int, int, int, int); // 0x00253E88
+
+void func_001ACD58(int *arg0)
+{
+    func_00253E88__Fiii(1, 0x80E0, 0, 0x13, arg0[0x11], arg0[0x12] / 0x400 * 0x400, arg0[0x11] + arg0[0x14]);
+    arg0[0] = 2;
+}
