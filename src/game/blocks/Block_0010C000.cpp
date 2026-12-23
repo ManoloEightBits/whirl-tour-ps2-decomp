@@ -240,17 +240,20 @@ extern "C" void func_001B5F18(int, const char *);
 extern char data_00281930[];
 extern char data_00281948[];
 
-#ifdef NON_MATCHING
+static inline char *SkipToNumber10C108(char *s)
+{
+    while (*s != 0 && atoi((int)s) == 0)
+        s++;
+    return s;
+}
+
 void func_0010C108(int arg0, const char *arg1, void *arg2Void)
 {
     char *arg2 = (char *)arg2Void;
     char sp0[256];
     char sp100[256];
-    char *s0 = strcpy(sp100, arg1);
-    while (*s0 != 0 && atoi((int)s0) == 0)
-    {
-        s0++;
-    }
+    strcpy(sp100, arg1);
+    char *s0 = SkipToNumber10C108(sp100);
     int v0 = atoi((int)s0);
     u32 s0u = (u32)(v0 - 1);
     if (s0u < 0x20U)
@@ -267,7 +270,6 @@ void func_0010C108(int arg0, const char *arg1, void *arg2Void)
     }
     func_001B5F18(arg0, sp0);
 }
-#endif
 
 extern "C" void func_0014FB08__FP6EnvObjP9UnkObjDefi(void *, int, int);
 extern "C" void func_0010E618(void *, void *, int, int, int, int, f32);

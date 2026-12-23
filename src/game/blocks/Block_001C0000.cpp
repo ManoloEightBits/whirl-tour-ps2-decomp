@@ -1223,18 +1223,6 @@ int ByteSwap16_1C13D0(int arg0)
     return (x >> 8) | ((x & 0xFF) << 8);
 }
 
-#ifdef NON_MATCHING
-// 0x001C1510: 6/23 diffs — sw vs mtc1 + swc1 on byte-swapped word store.
-void func_001C1510(u32 *arg0, int arg1)
-{
-    for (int i = 0; i < arg1; i++)
-    {
-        u32 v = arg0[i];
-        arg0[i] = ((v & 0xFF000000U) >> 24) | ((v & 0x00FF0000U) >> 8) | ((v & 0x0000FF00U) << 8) | (v << 24);
-    }
-}
-#endif
-
 extern "C" int strncmp(const char *, const char *, unsigned int);
 
 int MatchesPrefix1C1158(const char *arg0, const char *arg1)

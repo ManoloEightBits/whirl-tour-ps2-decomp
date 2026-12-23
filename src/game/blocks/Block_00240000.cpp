@@ -240,21 +240,20 @@ struct UnkMcCmd2B7EC0
 extern char data_002B7EC8[0xFC];
 extern char data_002B7FC4[0xFC];
 
-#ifdef NON_MATCHING
-// 0x00240140: 13 of 40 words differ
 int func_00240140(int arg0)
 {
     if (func_0023FAD8() < 0)
         return (int)0xFFFF0000;
     if (func_0023FBD8() != 0)
         return (int)0xFFFEFFFC;
-    do { strncpy(data_002B7EC8, (const char *)arg0, 0xFC); } while (0);
-    ((char *)&data_002B7EC0)[0x103] = 0;
-    if (sceSifCallRpc(&data_002B80C0, 9, 0, &data_002B7EC0, 0x200, &data_002B7EC0, 4, 0, 0) < 0)
+    char *s = data_002B7EC8;
+    strncpy(s, (const char *)arg0, 0xFC);
+    char *pkt = s - 8;
+    pkt[0x103] = 0;
+    if (sceSifCallRpc(&data_002B80C0, 9, 0, pkt, 0x200, pkt, 4, 0, 0) < 0)
         return (int)0xFFFEFFFF;
-    return data_002B7EC0;
+    return *(int *)pkt;
 }
-#endif
 
 extern int data_0027E324;
 extern int data_0027E33C;
@@ -590,7 +589,7 @@ extern "C" void func_00243650()
         data_0027E32C = CreateSema(sp);
         sp[2] = 0;
         data_0027E320 = CreateSema(sp);
-        data_0027E330 = 0;
+        do { data_0027E330 = 0; } while (0);
     }
 }
 #endif
@@ -601,14 +600,12 @@ void func_002437D8()
         ((void (*)(int))data_002B8C44)(data_002B8C48);
 }
 
-#ifdef NON_MATCHING
-// 20/60 diffs: if/else-if return 0 vs beql at arg2 == 2
 int func_00240668(int arg0, void *arg1, u32 arg2)
 {
     if (func_0023FAD8() < 0)
         return -0x10000;
-    if (arg2 < 3U)
-    {
+    if (arg2 >= 3U)
+        return -0x10002;
         (&data_002B7EC0)[0] = arg0;
         (&data_002B7EC0)[1] = arg2;
         if (sceSifCallRpc(&data_002B80C0, 3, 0, &data_002B7EC0, 0x20, &data_002B7EC0, 0x20, 0, 0) < 0)
@@ -619,12 +616,11 @@ int func_00240668(int arg0, void *arg1, u32 arg2)
             *(u16 *)arg1 = (u16)data_002B7EC0;
         else if (arg2 == 2)
             *(int *)arg1 = data_002B7EC0;
+        else
+            return -0x10002;
         return 0;
-    }
-    return -0x10002;
 }
 
-#endif
 
 int func_00240758(int arg0, void *arg1, int arg2)
 {

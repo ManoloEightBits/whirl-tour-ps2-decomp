@@ -499,14 +499,15 @@ UnkSlot23B4C8 *AllocRpcPacket23B4C8(UnkPool23B4C8 *arg0)
     int n = arg0->mCount08;
     for (int i = 0; i < n; i++, s0++)
     {
-        if (!(s0->mFlags10 & 1))
+        if (s0->mFlags10 & 1)
+            continue;
         {
             s0->mFlags10 = (i << 16) | 5;
             int id = ++arg0->mNextId00;
             if (id == 1)
             {
-                id = 1;
                 arg0->mNextId00 = id + 1;
+                do { id = 1; } while (0);
             }
             s0->mSelf14 = s0;
             s0->mId18 = id;
@@ -519,20 +520,16 @@ UnkSlot23B4C8 *AllocRpcPacket23B4C8(UnkPool23B4C8 *arg0)
 }
 #endif
 
-int func_0023A8C8(int);      // 0x0023A8C8
+int func_0023A8C8();         // 0x0023A8C8
 int func_0023A6A8(int, int); // 0x0023A6A8
 
-#ifdef NON_MATCHING
-// 0x00239E80: 1/31: ours leaves a redundant `daddu $a0,$s1` in the delay slot of `jal func_0023A8C8` (the game has a
-// nop; the bnez slot already set $a0). GCC emits the move twice; tried &&, goto, an `ok` local, if/else, switch,
-// early returns, a pointer to the flag and do-while wraps (1 to 24 diffs).
 int func_00239E80(int arg0, int arg1, int arg2)
 {
     if ((unsigned int)(arg0 - 1) < 2U)
     {
         if (data_0027DA90 == 0)
         {
-            if (func_0023A8C8(arg1) == 0)
+            if (func_0023A8C8() == 0)
                 return -1;
             do { data_0027DA90 = 1; } while (0);
         }
@@ -540,7 +537,6 @@ int func_00239E80(int arg0, int arg1, int arg2)
     }
     return -1;
 }
-#endif
 
 struct UnkEntry23A390
 {

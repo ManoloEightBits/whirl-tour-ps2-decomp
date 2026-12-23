@@ -782,31 +782,24 @@ void func_001B0648(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B0
 void func_001B06C8(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 6, src, size); }
 void func_001B0748(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 7, src, size); }
 
-// 11/36 diffs: $a2/$a3 register swap and $a0 += 4 scheduling in frustum sphere test.
-#ifdef NON_MATCHING
 int func_001B2A48(u32 *arg0, Vec4f *arg1)
 {
     int res = 1;
-    u32 count = *arg0;
-    if (count != 0)
+    for (u32 i = 0; i < *arg0; i++)
     {
-        Vec4f *plane = (Vec4f *)(arg0 + 1);
-        for (u32 i = 0; i < count; i++, plane++)
+        Vec4f *plane = &((Vec4f *)(arg0 + 1))[i];
+        f32 d = plane->x * arg1->x + plane->y * arg1->y + plane->z * arg1->z + plane->w;
+        if (arg1->w <= d)
         {
-            f32 d = plane->x * arg1->x + plane->y * arg1->y + plane->z * arg1->z + plane->w;
-            if (arg1->w <= d)
-            {
-                return 0;
-            }
-            if (-arg1->w <= d)
-            {
-                do { res |= 2; } while (0);
-            }
+            return 0;
+        }
+        if (-arg1->w <= d)
+        {
+            res |= 2;
         }
     }
     return res;
 }
-#endif
 
 void func_001B2368(Vec3f *arg0, Vec3f *arg1)
 {

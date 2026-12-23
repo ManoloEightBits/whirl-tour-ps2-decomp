@@ -448,13 +448,21 @@ void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
     if (arg0->mField2C != 0)
     {
         StopStream143170(arg0->mField2C, 4);
-        do { arg0->mField2C = 0; } while (0);
+        arg0->mField2C = 0;
     }
     char *name;
     if (arg1 != 0)
-        name = strcpy(arg0->mBuf3C, arg1);
+    {
+        char *buf = arg0->mBuf3C;
+        strcpy(buf, arg1);
+        name = buf;
+    }
     else
-        name = strcpy(arg0->mBuf3C, arg0->mField28->mName10);
+    {
+        char *buf = arg0->mBuf3C;
+        strcpy(buf, arg0->mField28->mName10);
+        name = buf;
+    }
     void *snd = PlayVagStream143138(name, 4, rand(), 1);
     do { arg0->mField2C = snd; } while (0);
     if (snd != 0)

@@ -695,7 +695,7 @@ int func_002537D8(int port, int slot)
             if (p->mField64 >= 2 && *((u8 *)p + 0x66) >= 2)
             {
                 u8 *b = (u8 *)p;
-                return (s64)b[0x79] + ((s64)b[0x7C] << 24) + (((s64)b[0x7B] << 16) + ((s64)b[0x7A] << 8));
+                return ((s64)b[0x79] + ((s64)b[0x7B] << 16)) + (((s64)b[0x7C] << 24) + ((s64)b[0x7A] << 8));
             }
             return 0;
         }
@@ -1211,27 +1211,20 @@ void func_00251E28(int arg0, int arg1, int)
 
 extern "C" void func_0024C038__Fi(int);
 
-#ifdef NON_MATCHING
 s64 func_00250318()
 {
     int count = 0;
-    s64 v = *(volatile s64 *)0x10002000;
-    if (v < 0 && !(*(volatile int *)0x10002010 & 0x4000))
+    s64 v;
+    while ((v = *(volatile s64 *)0x10002000) < 0 && !(*(volatile int *)0x10002010 & 0x4000))
     {
-        do
+        if (count++ >= 0x1389)
         {
-            if (count >= 0x1389)
-            {
-                func_0024C038__Fi((int)data_0027FF54);
-                count = 0;
-            }
-            count++;
-        } while (*(volatile int *)0x10002000 < 0 && !(*(volatile int *)0x10002010 & 0x4000));
-        return *(volatile int *)0x10002000;
+            func_0024C038__Fi((int)data_0027FF54);
+            count = 0;
+        }
     }
     return v;
 }
-#endif
 
 int func_00252A48(int arg0)
 {

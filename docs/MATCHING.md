@@ -1093,6 +1093,30 @@ was a register problem in the end, although several notes said so:
 
 Trying orders of statements (`cpp_permute.py run --orders`) brought `0x0011D640` from 16 words to 8, and has matched nothing yet.
 
+## What the near functions were missing (2026-12-23, fourth round by cause)
+
+23 more, matched the same way. Again no register problem; what the game's code showed and the source that gives it:
+
+- **The address of a list computed again on every use** (`addiu $a0, $s0, 0x34` inside the loop): inline `Count()` / `At(i)` of the list,
+  with the list written each time and no local pointer to it (`0x001E13F8`, `0x001E1EE8`, `0x001EB340`).
+- **A 16-byte copy (`lq`/`sq`) that the game stores before the next load**: copy a `struct { f32 x, y, z, w; }` with 16-byte alignment, not a
+  `mode(TI)` integer (`0x00222490`, `0x00222510`).
+- **`mtc1` + `swc1` to store an integer**: the word is written as a float, `((f32 *)p)[i] = *(f32 *)&r` (`0x001C1510`, which was already
+  matched under another name).
+- **`a <? b` and clamps**: `x < 0.0f ? 0.0f : x <? 1.0f` in one expression, not `if`/`else` over a local (`0x00187DF8`).
+- **The base of a table added last** (`row * 12 + col * 4`, then the address), with the additions shared by several branches: each branch
+  returns `*(f32 *)((row * 12 + col * 4) + (char *)table)`; `table[row][col]` adds the base earlier (`0x00152B58`).
+- **`p += i; x = *p;`** when the sum lands in the register of the pointer, `x = p[i]` when it lands in a new one (`0x001A99A8`).
+- **A loop limit read from memory every time** (`i < *count`) even if the game reads it once: the copy to a register comes from GCC
+  (`0x001B2A48`).
+- **A callee with no argument**: `lw $a0` missing before the call, or a register the game never fills, means the prototype is wrong (`0x00239E80`).
+- **A return of -1 as `lui`/`ori`** can also be a pointer: `signal_r` returns the old handler, `(void *)0xFFFFFFFF` on error.
+- **The buffer of a packet reached from its text**: `char *s = text; ...; char *pkt = s - 8;` keeps both in registers (`0x00240140`).
+- **`else return error;` at the end of the chain of `if`s inside**, not one test before (`0x00240668`).
+- **`do { break; } while (0)` inside a `switch` leaves the `do`, not the `switch`**, and falls into the next `case`. Two parked bodies had this
+  (`0x0018AEA8`, `0x001FD050`): they are wrong, whatever their distance says. A `return 0;` followed by more statements is the same kind of
+  mistake (`0x001A99A8` had one).
+
 ## Rules for m2c's drafts (2026-12-23)
 
 Measured with `draft_rules.py test`, on every draft each rule changes (drafts that never compiled left out):

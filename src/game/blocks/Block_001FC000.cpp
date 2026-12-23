@@ -903,8 +903,6 @@ struct UnkObj1FDB90_Arg0
     UnkObj1FDA70 *mArg1_0C;
 };
 
-#ifdef NON_MATCHING
-// 0x001FDB90: still differs from the game.
 void func_001FDB90(UnkObj1FDB90_Arg0 *arg0, UnkObj1FDA70 *arg1, int *arg2)
 {
     arg0->mStart04 = arg2;
@@ -915,17 +913,18 @@ void func_001FDB90(UnkObj1FDB90_Arg0 *arg0, UnkObj1FDA70 *arg1, int *arg2)
     arg1->mCache40->mRef04++;
     if (*(u8 *)((char *)arg1 + 0x78) < 8)
     {
+        int limit = arg1->mSub14->mField11C;
         UnkCache1FDA70 *c = arg1->mCache40;
-        if (c->mField00 < arg1->mSub14->mField11C)
+        if (c->mField00 < limit)
         {
             UpdatePositionCache1FD848(c, c);
         }
     }
-    do { arg0->mArg1_0C = arg1; } while (0);
-    arg0->mCache08 = arg1->mCache40;
+    UnkCache1FDA70 *cache = arg1->mCache40;
+    arg0->mArg1_0C = arg1;
+    arg0->mCache08 = cache;
     arg0->mEnd00 = (char *)arg2 + *arg2;
 }
-#endif
 
 struct UnkElem1FF2D0
 {
@@ -963,8 +962,6 @@ void func_001FF2D0(char *arg0)
     ((UnkVec1FF2D0 *)(arg0 + 0x14))->release((void **)(arg0 + 0x1C));
 }
 
-#ifdef NON_MATCHING
-// 0x001FDC60: 8/46 diffs; mObj0C/mCache08 scheduling around beql delay slots.
 struct UnkObj1FDC60
 {
     void *mPtr00;
@@ -989,12 +986,11 @@ UnkObj1FDC60 *func_001FDC60(UnkObj1FDC60 *arg0, UnkObj1FDA70 *arg1, int *arg2)
             UpdatePositionCache1FD848(c, c);
         }
     }
-    do { arg0->mObj0C = arg1; } while (0);
     arg0->mCache08 = arg1->mCache40;
+    arg0->mObj0C = arg1;
     arg0->mPtr00 = (char *)arg2 + *arg2;
     return arg0;
 }
-#endif
 
 extern "C" void func_0020B240__FP12UnkObj20B240i(void *, int);
 

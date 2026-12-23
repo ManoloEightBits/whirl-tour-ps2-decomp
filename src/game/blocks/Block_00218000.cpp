@@ -596,8 +596,9 @@ void func_0021A270(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, int arg2)
     }
     if (arg1->mFlags78 < 8)
     {
+        int limit = arg1->mSub14->mField11C;
         UnkCache1FDA70 *c = arg1->mCache40;
-        if (c->mField00 < arg1->mSub14->mField11C)
+        if (c->mField00 < limit)
         {
             UpdatePositionCache1FD848(c, c);
         }

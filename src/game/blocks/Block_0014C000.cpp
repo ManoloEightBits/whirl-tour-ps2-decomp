@@ -895,7 +895,7 @@ struct UnkSub14C2D8;
 void func_0014C2D8(UnkArg14C2D8 *, UnkSub14C2D8 *); // 0x0014C2D8
 void Action197AB8At14C3C0(int, int);           // 0x0014C3C0
 void ListInit1BD228(void *);                    // 0x001BD228
-extern "C" void func_001BD240__FiP11LNode1BD260(void *, int);
+extern "C" void ListAddTail1BD240__FiP11LNode1BD260(void *, int);
 void *func_001BC6A8(void (*)(), int);          // 0x001BC6A8
 
 struct UnkTbl289700
@@ -929,8 +929,6 @@ struct UnkObj14C3E0
     UnkLink14C3E0 *mField70; // 0x70
 };
 
-#ifdef NON_MATCHING
-// 0x0014C3E0: left unfinished when the round was stopped; not compared further
 void func_0014C3E0(int unused, UnkObj14C3E0 *arg1)
 {
     UnkLink14C3E0 *p = (UnkLink14C3E0 *)func_001BC6A8((void (*)())func_0014C2D8, 0x1C);
@@ -944,13 +942,12 @@ void func_0014C3E0(int unused, UnkObj14C3E0 *arg1)
         char *t = s->mField04;
         ListInit1BD228(t);
         s->mField10 = 2;
+        s->mField14 = &data_00289700;
         s->mField18 = 0;
-        do { s->mField14 = &data_00289700; } while (0);
         if (data_00289700.mFn04 != 0)
-            func_001BD240__FiP11LNode1BD260(t, data_00289700.mFn04(arg1));
+            ListAddTail1BD240__FiP11LNode1BD260(t, data_00289700.mFn04(arg1));
     }
 }
-#endif
 
 int func_00194DE0(int);
 

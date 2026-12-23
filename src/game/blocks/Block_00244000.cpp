@@ -729,7 +729,9 @@ void func_00246850(volatile int *arg0)
 {
     if (*(volatile int *)0x1000F520 == 0)
         *(volatile int *)0x1000F590 = 0x1000;
-    *arg0 = (u32)*arg0 & ~0x100U;
+    u32 mask = ~0x100U;
+    mask &= *arg0;
+    *arg0 = mask;
     *(volatile int *)0x1000F590 = 0;
 }
 #endif

@@ -32,7 +32,7 @@ extern "C" int rand() { UnkReent *r = _impure_ptr; int v = r->mRandSeed58 * 0x41
 
 int realloc_r(UnkReent *, int, int);
 
-int signal_r(UnkReent *, int, int);
+void *signal_r(UnkReent *, int, int);
 
 int raise_r(UnkReent *, int);
 
@@ -79,7 +79,7 @@ int sbrk_r(int *arg0, int arg1)
 
 int raise(int a) { return raise_r(_impure_ptr, a); }
 
-int signal(int a, int b) { return signal_r(_impure_ptr, a, b); }
+int signal(int a, int b) { return (int)signal_r(_impure_ptr, a, b); }
 
 int init_signal() { return init_signal_r(_impure_ptr); }
 
@@ -254,24 +254,20 @@ int func_00233468(char *arg0, int fmt, int ap)
     return ret;
 }
 
-#ifdef NON_MATCHING
-int signal_r(UnkReent *arg0, int arg1, int arg2)
+void *signal_r(UnkReent *arg0, int arg1, int arg2)
 {
     if ((u32)arg1 >= 0x20U)
     {
         arg0->mErrno00 = 0x16;
-        return 0xFFFFFFFF;
+        return (void *)0xFFFFFFFF;
     }
-    if (arg0->mSignalHandlers1D4 != 0 || init_signal_r(arg0) == 0)
-    {
-        void **p = (void **)((u32)arg1 * 4 + (u32)arg0->mSignalHandlers1D4);
-        int old = (int)*p;
-        *p = (void *)arg2;
-        return old;
-    }
-    return 0xFFFFFFFF;
+    if (arg0->mSignalHandlers1D4 == 0 && init_signal_r(arg0) != 0)
+        return (void *)0xFFFFFFFF;
+    void **p = (void **)((u32)arg1 * 4 + (u32)arg0->mSignalHandlers1D4);
+    void *old = *p;
+    *p = (void *)arg2;
+    return old;
 }
-#endif
 
 int func_00233158(UnkReent *, int, int, int, int);
 

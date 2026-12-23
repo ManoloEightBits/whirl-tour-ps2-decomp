@@ -1303,8 +1303,6 @@ void func_001831F8(int arg0, int arg1, int arg2, const char *arg3)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 2026-12-23: the body was rewritten; 3 of 37 words differ (counts above are older).
 int func_001835D8(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
@@ -1314,13 +1312,16 @@ int func_001835D8(void *arg0Void)
     {
         AssetTable1BEAD0 *a0 = ((AssetTable1BEAD0 **)(arg0 + 0xC))[i];
         if (a0 != 0)
-            used += a0->GetCount08() > 0;
+            if (a0->GetCount08() > 0)
+                used++;
     }
     if (used == 1)
-        ret = *(int *)(arg0 + 0x44) ? used : 0;
+    {
+        if (*(int *)(arg0 + 0x44) != 0)
+            ret = used;
+    }
     return ret;
 }
-#endif
 
 struct UnkObj182918
 {
@@ -1579,6 +1580,13 @@ int CompareByField08_180E70(const UnkItem180E70 *arg0, const UnkItem180E70 *arg1
 void func_0012CB58(int);                        // 0x0012CB58
 void func_001BDC18(u32 *, u32);                 // 0x001BDC18
 
+static inline int Find182E98(Resource182A68 *r, int a, int b, int c, int out)
+{
+    if (*(int *)((char *)r + 0x10) != 0)
+        return 0;
+    return ((int (*)(void *, int, int, int, int))ResourceFindInTableEx182A98)(*(void **)((char *)r + 0x94), a, b, c, out);
+}
+
 #ifdef NON_MATCHING
 // 0x00182E98: 21/36 diffs — inline FindInTableEx vs helper call.
 int func_00182E98(void *arg0, int arg1, int arg2, int arg3, int arg4)
@@ -1588,7 +1596,7 @@ int func_00182E98(void *arg0, int arg1, int arg2, int arg3, int arg4)
     int total = 0;
     while (next != 0)
     {
-        total += ResourceFindInTableEx182A98(cur, arg1, arg2, arg3, arg4 + total * 4);
+        total += Find182E98(cur, arg1, arg2, arg3, arg4 + total * 4);
         cur = next;
         next = *(Resource182A68 **)cur;
     }

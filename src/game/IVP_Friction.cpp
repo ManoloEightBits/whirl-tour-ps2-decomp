@@ -137,6 +137,8 @@ struct UnkVec1E13F8
     u16 mCap00;             // 0x00
     u16 mCount02;           // 0x02
     UnkCore1E13F8 **mData04; // 0x04
+    int Count() { return mCount02; }
+    UnkCore1E13F8 *At(int i) { return mData04[i]; }
 };
 
 struct UnkSys1E13F8
@@ -159,8 +161,6 @@ void func_001DF0C8(void *, void *);
 void func_001DF588(UnkCore1E13F8 *, int);
 }
 
-#ifdef NON_MATCHING
-// 32/103 diffs at 0x001E13F8: second branch (count >= 2) mVec34 loop scheduling.
 void IVP_Friction_System::Slot5(void *arg0, void *arg1)
 {
     UnkSys1E13F8 *sys = (UnkSys1E13F8 *)this;
@@ -185,14 +185,13 @@ void IVP_Friction_System::Slot5(void *arg0, void *arg1)
         if (s0->mField34 != 1)
             func_001DE498(s0, arg0);
         else
-            do { func_001DEC80(s0, arg0); } while (0);
+            func_001DEC80(s0, arg0);
         return;
     }
     func_001DF0C8(this, arg0);
-    UnkVec1E13F8 *v = &sys->mVec34;
-    for (int i = v->mCount02 - 1; i >= 0; i--)
+    for (int i = sys->mVec34.Count() - 1; i >= 0; i--)
     {
-        UnkCore1E13F8 *c = v->mData04[i];
+        UnkCore1E13F8 *c = sys->mVec34.At(i);
         c->mField20--;
         if (c->mField20 == 0)
         {
@@ -201,7 +200,6 @@ void IVP_Friction_System::Slot5(void *arg0, void *arg1)
         }
     }
 }
-#endif
 
 struct UnkPair1E28F8
 {
@@ -261,33 +259,21 @@ struct UnkVec1E1EE8
     u16 mCap00;
     u16 mCount02;
     UnkPair1E28F8 **mArr04;
+    int Count() { return mCount02; }
+    UnkPair1E28F8 *At(int i) { return mArr04[i]; }
 };
 
-extern "C" void func_001F1CD0(void *, PhysTime222738);
+extern "C" void func_001F1CD0__FPcP13UnkTime1F0650(void *, PhysTime222738);
 
-#ifdef NON_MATCHING
-// 13/45 diffs in prologue: addiu $a0, $a0, 0x34 hoisted before sq $s3 in game
 void IVP_Friction_System::Slot4(PhysTime222738 dt)
 {
-    int i = ((UnkVec1E1EE8 *)((char *)this + 0x34))->mCount02 - 1;
-    if (i >= 0)
+    for (int i = ((UnkVec1E1EE8 *)((char *)this + 0x34))->Count() - 1; i >= 0; i--)
     {
-        UnkVec1E1EE8 *v = (UnkVec1E1EE8 *)((char *)this + 0x34);
-        do
+        UnkPair1E28F8 *p = ((UnkVec1E1EE8 *)((char *)this + 0x34))->At(i);
+        for (int j = p->mCount02 - 1; j >= 0; j--)
         {
-            UnkPair1E28F8 *p = v->mArr04[i];
-            int j = p->mCount02 - 1;
-            if (j >= 0)
-            {
-                do
-                {
-                    void *obj = p->mArr04[j];
-                    func_001F1CD0(obj, dt);
-                    j--;
-                } while (j >= 0);
-            }
-            i--;
-        } while (i >= 0);
+            void *obj = p->mArr04[j];
+            func_001F1CD0__FPcP13UnkTime1F0650(obj, dt);
+        }
     }
 }
-#endif

@@ -75,9 +75,9 @@ void func_0010B048(char *arg0)
     *(int *)(arg0 + 0xB8) = 0;
     *(int *)(arg0 + 0xF0) = 0;
     *(int *)(arg0 + 0xAC) = 0;
-    *(u8 *)(arg0 + 0xC8) = 0xFF;
+    arg0[0xC8] = 0xFF;
     *(int *)(arg0 + 0xA0) = 0xA;
-    do { *(int *)(arg0 + 0x20) = 0x2000; } while (0);
+    *(int *)(arg0 + 0x20) = 0x2000;
     func_001BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4), 0xFF);
     u8 c8 = *(u8 *)(arg0 + 0xC8);
     arg0[0xC9] = c8;
@@ -90,7 +90,8 @@ void func_0010B048(char *arg0)
     arg0[0xCB] = arg0[0xCA];
     arg0[0xCA] = r;
     char *node = Action10BF08__7AI_Race(arg0);
-    func_00123488__6Playerif(*(int *)(arg0 + 0x110), node + 0x30, FastAtan2_1B1048(*(f32 *)(node + 0x20), *(f32 *)(node + 0x28)));
+    f32 heading = FastAtan2_1B1048(*(f32 *)(node + 0x20), *(f32 *)(node + 0x28));
+    func_00123488__6Playerif(*(int *)(arg0 + 0x110), node + 0x30, heading);
 }
 #endif
 

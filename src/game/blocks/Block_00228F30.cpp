@@ -82,25 +82,36 @@ struct UnkFloatInfo22B458
     int mMant0C;   // 0x0C
 };
 
-#ifdef NON_MATCHING
-// 0x0022B458: 5 of 36 words differ
-// 2026-12-23: the body was rewritten; 2 of 36 words differ (counts above are older).
 void UnpackFloat22B458(u32 *arg0, UnkFloatInfo22B458 *arg1)
 {
-u32 v = *arg0; u32 mant = v & 0x7FFFFF; int exp = v >> 23; exp &= 0xFF; arg1->mSign04 = v >> 31;
-if (exp == 0) { arg1->mKind00 = 2; return; }
-if (exp == 0xFF)
-{
-    if (mant == 0) { arg1->mKind00 = 4; return; }
-    if (mant & 0x100000) arg1->mKind00 = 1; else arg1->mKind00 = 0;
-    arg1->mMant0C = mant;
-    return;
+    u32 v = *arg0;
+    u32 mant = v & 0x7FFFFF;
+    int exp = v >> 23;
+    exp &= 0xFF;
+    arg1->mSign04 = v >> 31;
+    if (exp == 0)
+    {
+        arg1->mKind00 = 2;
+        return;
+    }
+    if (exp == 0xFF)
+    {
+        if (mant == 0)
+        {
+            arg1->mKind00 = 4;
+            return;
+        }
+        if (mant & 0x100000)
+            arg1->mKind00 = 1;
+        else
+            arg1->mKind00 = 0;
+        arg1->mMant0C = mant;
+        return;
+    }
+    arg1->mExp08 = exp - 0x7F;
+    arg1->mKind00 = 3;
+    arg1->mMant0C = (mant << 7) | 0x40000000;
 }
-arg1->mMant0C = (mant << 7) | 0x40000000;
-arg1->mExp08 = exp - 0x7F;
-arg1->mKind00 = 3;
-}
-#endif
 
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.

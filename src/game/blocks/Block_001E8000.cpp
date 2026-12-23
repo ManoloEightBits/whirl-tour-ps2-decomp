@@ -421,26 +421,23 @@ struct UnkSub1EB340
     virtual void Notify(void *);
 };
 
-#ifdef NON_MATCHING
-// 2026-12-23: the body was rewritten; 4 of 28 words differ (counts above are older).
+struct UnkList1EB340
+{
+    int mField00;
+    UnkElem1EB340 *mElems04;
+    char pad08[6];
+    u16 mFirst0E;
+    u16 mCount10;
+    int Count() { return mCount10; }
+    UnkSub1EB340 *First() { return (UnkSub1EB340 *)mElems04[mFirst0E].obj; }
+};
+
 void func_001EB340(void *arg0Void)
 {
-    do
-    {
-        do
-        {
-            char *arg0 = (char *)arg0Void;
-            char *list = arg0 + 0x20;
-            while (*(u16 *)(list + 0x10) != 0)
-            {
-                UnkElem1EB340 *arr = *(UnkElem1EB340 **)(list + 4);
-                UnkSub1EB340 *a3 = (UnkSub1EB340 *)arr[*(u16 *)(list + 0xE)].obj;
-                a3->Notify(arg0);
-            }
-        } while (0);
-    } while (0);
+    char *arg0 = (char *)arg0Void;
+    while (((UnkList1EB340 *)(arg0 + 0x20))->Count() != 0)
+        ((UnkList1EB340 *)(arg0 + 0x20))->First()->Notify(arg0);
 }
-#endif
 
 #ifdef NON_MATCHING
 void SwapMatrixColumns1EAE50(void *arg0Void, int arg1, int arg2)

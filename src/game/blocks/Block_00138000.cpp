@@ -849,6 +849,21 @@ void Mat4x4Identity1B38D0(void *);      // 0x001B38D0
 void Mat4x4RotX1B40A0(void *, f32);     // 0x001B40A0
 void Mat4x4Copy1B3900(void *, void *); // 0x001B3900
 
+static inline void SetPos13A9E8(Mat4x4f *m, const Vec3f &p)
+{
+    m->row[3].x = p.x;
+    m->row[3].y = p.y;
+    m->row[3].z = p.z;
+    m->row[3].w = 1.0f;
+}
+
+static inline void AddPos13A9E8(Mat4x4f *m, const Vec3f &p)
+{
+    m->row[3].x += p.x;
+    m->row[3].y += p.y;
+    m->row[3].z += p.z;
+}
+
 #ifdef NON_MATCHING
 // 37/54 diffs: Vec3f row[3] scheduling before Mat4x4Copy
 // 2026-12-23: the body was rewritten; 18 of 55 words differ (counts above are older).
@@ -859,18 +874,9 @@ void func_0013A9E8(char *arg0)
     Mat4x4RotX1B40A0(&sp0, -1.5707964f);
     char *a1 = *(char **)(arg0 + 0x44);
     char *vt = *(char **)(a1 + 0x9C);
-    f32 *pos = (*(f32 *(**)(void *))(vt + 0x2C))(a1 + *(s16 *)(vt + 0x28));
-    sp0.row[3].x = pos[0];
-    sp0.row[3].y = pos[1];
-    sp0.row[3].w = 1.0f;
-    do
-    {
-        char *v0 = *(char **)(arg0 + 0x3C);
-        sp0.row[3].x += *(f32 *)(v0 + 0x24);
-        sp0.row[3].y += *(f32 *)(v0 + 0x28);
-        sp0.row[3].z += *(f32 *)(v0 + 0x2C);
-        sp0.row[3].z = pos[2];
-    } while (0);
+    Vec3f *pos = (*(Vec3f *(**)(void *))(vt + 0x2C))(a1 + *(s16 *)(vt + 0x28));
+    SetPos13A9E8(&sp0, *pos);
+    AddPos13A9E8(&sp0, *(Vec3f *)(*(char **)(arg0 + 0x3C) + 0x24));
     Mat4x4Copy1B3900(*(char **)(arg0 + 0x4C) + 0x10, &sp0);
     **(u8 **)(arg0 + 0x4C) |= 1;
     *(f32 *)(arg0 + 0x18) += 0.2f;

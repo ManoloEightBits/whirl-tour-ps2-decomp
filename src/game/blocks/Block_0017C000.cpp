@@ -157,7 +157,7 @@ void func_0017F0E8(char *arg0, int arg1)
     Mat4x4Identity1B38D0__FPv(&sp40);
     Mat4x4f *m = &sp40;
     do { m->row[3].x = 0.0f; } while (0);
-    m->row[3].y = *(f32 *)(arg0 + 0x180) - 0.4f;
+    m->row[3].y = *(f32 *)(arg0 + 0x180) + -0.4f;
     m->row[3].z = 0.0f;
     m->row[3].w = 1.0f;
     if (*(int *)(arg0 + 0x170) != 0)

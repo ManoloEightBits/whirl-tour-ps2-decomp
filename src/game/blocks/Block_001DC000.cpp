@@ -1080,24 +1080,23 @@ void func_001DC350(char *arg0, UnkTime1DC3B0 *arg1)
     func_001FC638(*(int *)(arg0 + 4), arg0, &sp0);
 }
 
-#ifdef NON_MATCHING
-// 10/35 diffs: sp0 struct store scheduling
+static inline void Add1DC418(UnkTime1DC3B0 *t, f32 dt)
+{
+    t->b += dt;
+    while (t->b > 1.0f)
+    {
+        t->a += 1.0f;
+        t->b -= 1.0f;
+    }
+}
+
 void func_001DC418(char *arg0, f32 fparg0)
 {
     UnkTime1DC3B0 sp0 = *(UnkTime1DC3B0 *)(arg0 + 0x104);
-    sp0.b += fparg0;
-    if (sp0.b > 1.0f)
-    {
-        do
-        {
-            sp0.b -= 1.0f;
-            sp0.a += 1.0f;
-        } while (sp0.b > 1.0f);
-    }
+    Add1DC418(&sp0, fparg0);
     UnkTime1DC3B0 sp10 = sp0;
     func_001FC638(*(int *)(arg0 + 4), arg0, &sp10);
 }
-#endif
 
 #include "common/vu0.h"
 

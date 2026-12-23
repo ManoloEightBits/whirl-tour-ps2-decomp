@@ -633,8 +633,8 @@ void func_00222800(char *arg0, s128_222800 *arg1, UnkPair223658 *arg2, s128_2228
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x00222490: 3 of 31 words differ (sq/lw scheduling)
+struct UnkQuad222490 { f32 x, y, z, w; } __attribute__((aligned(16)));
+
 void func_00222490(char *arg0, char *arg1)
 {
     f32 *v0 = (f32 *)(arg0 + 0x10);
@@ -643,13 +643,14 @@ void func_00222490(char *arg0, char *arg1)
     f32 dz = *(f32 *)(arg1 + 8) - v0[2];
     if (dx * dx + dy * dy + dz * dz != 0.0f)
     {
-        *(s128_222800 *)(arg0 + 0x10) = *(s128_222800 *)arg1;
+        *(UnkQuad222490 *)(arg0 + 0x10) = *(UnkQuad222490 *)arg1;
         func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
     }
 }
 
-// 0x00222510: 3 of 38 words differ (sq/lw scheduling)
+
 extern "C" f32 fabsf(f32);
+
 void func_00222510(char *arg0, char *arg1)
 {
     f32 *v0 = (f32 *)(arg0 + 0x20);
@@ -658,10 +659,9 @@ void func_00222510(char *arg0, char *arg1)
     {
         return;
     }
-    *(s128_222800 *)(arg0 + 0x20) = *(s128_222800 *)arg1;
+    *(UnkQuad222490 *)(arg0 + 0x20) = *(UnkQuad222490 *)arg1;
     func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
 }
-#endif
 
 #include "common/vu0.h"
 

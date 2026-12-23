@@ -751,9 +751,9 @@ void func_001F6AE8(UnkObj1F6AE8 *arg0, int arg1)
     arg0->mVec34.~UnkVec1F6AE8();
     arg0->mVec2C.~UnkVec1F6AE8();
     arg0->mVec24.~UnkVec1F6AE8();
-    arg0->mVt00 = data_002AB9D8;
     arg0->mVt10 = data_002AB9D8;
     arg0->mVt08 = data_002AB9D8;
+    arg0->mVt00 = data_002AB9D8;
     if (arg1 & 1)
     {
         __builtin_delete(arg0);

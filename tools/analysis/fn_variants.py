@@ -90,19 +90,23 @@ def show(addresses):
 
 
 def release(dry, skip=()):
-    done = 0
+    done = failed = 0
     for address, (path, symbol, diffs) in sorted(rows().items()):
         if diffs or address in skip:
             continue
         done += 1
         name = re.sub(r'__(F|[0-9QC]).*', '', symbol)
+        method = re.match(r'(\w+?)__C?(\d+)(\w+)', symbol)
+        if method:
+            name = '%s::%s' % (method[3][:int(method[2])], method[1])
         if dry:
             print('%08X %s' % (address, name))
             continue
         r = subprocess.run([sys.executable, str(Path(__file__).with_name('unwrap_nonmatching.py')), path, name],
                            capture_output=True, text=True)
+        failed += r.returncode != 0
         print((r.stdout + r.stderr).strip())
-    print('%d parked functions match' % done)
+    print('%d parked functions match%s' % (done, ', %d NOT released (see above)' % failed if failed else ''))
 
 
 def main():

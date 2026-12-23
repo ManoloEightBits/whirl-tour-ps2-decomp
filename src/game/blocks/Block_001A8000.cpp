@@ -782,31 +782,26 @@ extern const char data_002A7928[];
 extern const char data_002A7948[];
 extern const char data_002A7968[];
 
-#ifdef NON_MATCHING
-// 0x001A99A8: 25/44 diffs — branch polarity and register allocation.
-// 2026-12-23: the body was rewritten; 32 of 39 words differ (counts above are older).
 int SOUND_GetMIHInfo(UnkObj1A99A8A *arg0, UnkObj1A9770B *arg1, unsigned int arg2)
 {
     int *p = arg0->mEntries;
     arg1->mField0 = arg0->mField0;
     arg1->mField4 = arg0->mField4;
-    unsigned int count = arg0->mField8;
-    arg1->mField8 = count;
-    int ok = (arg2 < count);
+    arg1->mField8 = arg0->mField8;
     arg1->mField18 = arg0->mFieldC;
     arg1->mField10 = arg0->mField10;
     arg1->mField14 = arg0->mField14;
-    if (ok)
+    if (arg2 >= arg1->mField8)
     {
-        return 0;
-        arg1->mFieldC = p[arg2];
+        printf(data_002A7928);
+        printf(data_002A7948, arg1->mField8);
+        printf(data_002A7968, arg2);
+        return -1;
     }
-    printf(data_002A7928);
-    printf(data_002A7948, arg1->mField8);
-    printf(data_002A7968, arg2);
-    return -1;
+    p += arg2;
+    arg1->mFieldC = *p;
+    return 0;
 }
-#endif
 
 void func_001AB458()
 {

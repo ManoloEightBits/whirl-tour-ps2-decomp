@@ -1388,28 +1388,13 @@ int func_00196BC0(char *arg0, f32 *arg1, f32 fparg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x00195900: 4 of 16 words differ
-// 2026-12-23: the body was rewritten; 1 of 16 words differ (counts above are older).
 void func_00195900(char *arg0)
 {
-    int i = 0;
-    if (*(int *)(arg0 + 0xAC) > 0)
-    {
-        int off = 0;
-        do
-        {
-            do
-            {
-                *(f32 *)(*(char **)(arg0 + 0xB0) + off) = 1.0f;
-            } while (0);
-            off += 0x34;
-            i++;
-        } while (i < *(int *)(arg0 + 0xAC));
-    }
+    struct Item { f32 mScale; char pad04[0x30]; };
+    for (int i = 0; i < *(int *)(arg0 + 0xAC); i++)
+        do { (*(Item **)(arg0 + 0xB0))[i].mScale = 1.0f; } while (0);
     *(int *)(arg0 + 0x94) = 0;
 }
-#endif
 
 void func_001A3410(int);
 extern "C" void TransposeMat4x4_1B3F40__FP7Mat4x4fT0(void *, int);
