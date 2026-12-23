@@ -37,7 +37,7 @@ not emit a `sys.prefix` warning). Every tool finds the game files through `WHIRL
 `ee-gcc2.95.2-273a -frtti` in place of a 2.95.3 build without `leasi` that is not public (`docs/MATCHING.md`, "The retail compiler"); the runtime region
 (`0x00228F30..0x00256267`: libc, support code, the MPEG decoder) was built with `ee-gcc2.9-991111-01`, which saves
 `$ra` with `sd` where -107 uses `sq`. The assembler goes with the compiler (`verify.resolve_assembler`): SN's
-`ps2eeas.exe` for -107, after `mtc1_pair_nops()` and `mfc_nops()`, and the SDK's own GNU `as` for 991111-01. The runtime is built
+`ps2eeas.exe` for -107, after `mtc1_pair_nops()`, `compare_label_nops()` and `mfc_nops()`, and the SDK's own GNU `as` for 991111-01. The runtime is built
 without `-ffast-math` (`RUNTIME_CFLAGS`), and its C++ support library (`RUNTIME_EH_RANGES`) also without
 `-fno-exceptions`. A new tool that assembles must pass the compiler: `verify.assemble(..., compiler=name)`.
 `verify.compiler_for(source)` and

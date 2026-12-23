@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-22)
 
-- **`.text` matched:** 526,500 / 1,401,448 B (**37.568%**, relink SHA-1 match, 4,831 linked).
-  - Without runtime (`0x100000..0x228F2F`): 486,176 / 1,216,304 B (**39.972%**).
-  - Game (`0x100000..0x1C62CF`): 300,836 / 811,728 B (**37.061%**).
+- **`.text` matched:** 530,824 / 1,401,448 B (**37.877%**, relink SHA-1 match, 4,833 linked).
+  - Without runtime (`0x100000..0x228F2F`): 490,500 / 1,216,304 B (**40.327%**).
+  - Game (`0x100000..0x1C62CF`): 305,160 / 811,728 B (**37.594%**).
   - Physics (`0x1C62D0..0x228F2F`): 185,340 / 404,576 B (**45.811%**).
   - Runtime (`0x228F30..0x256267`): 40,324 / 185,144 B (**21.780%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **4,837 / ~7,125 (67.888%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Functions (`verify.py`):** **4,839 / ~7,125 (67.916%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
 - **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **524** `#ifdef NON_MATCHING` occurrences.
-  About 2,040 of the 4,837 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 100 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+  About 2,040 of the 4,839 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 102 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -81,9 +81,9 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    from addresses (the other 206 were not checked one by one). Data and code moved between the builds, so a word that changes
    by the shift is an address and one that does not is a constant: good for finding pointers in `.data` and for `%hi`/`%lo` pairs,
    a first step to a relocatable build. The changed functions show what was edited at the end.
-5. **Scooter movement and `0x0019C000`:** 29,368 B left in `0x00174000`, `0x00178000` and `0x0019C000`. Started on 2026-12-22: of the 23 functions of
-   `0x00174198..0x0017C95F`, 16 match (`0x00174198`, `0x00174348`, `0x00174630`, `0x00174888`, `0x001756B8`, `0x00175970`, `0x00175AD0`, `0x00175DF0`, `0x00176768`, `0x00176AA8`, `0x00177050`,
-   `0x001785D0`, `0x00178D10`, `0x00179320`, `0x0017A0A0`, `0x0017BC88`), and so does `0x00173E60` before
+5. **Scooter movement and `0x0019C000`:** 25,040 B left in `0x00174000`, `0x00178000` and `0x0019C000`. Started on 2026-12-22: of the 23 functions of
+   `0x00174198..0x0017C95F`, 18 match (`0x00174198`, `0x00174348`, `0x00174630`, `0x00174888`, `0x00174C88`, `0x001756B8`, `0x00175970`, `0x00175AD0`, `0x00175DF0`, `0x00176768`, `0x00176AA8`, `0x00177050`,
+   `0x00177BB8`, `0x001785D0`, `0x00178D10`, `0x00179320`, `0x0017A0A0`, `0x0017BC88`), and so does `0x00173E60` before
    them. `0x0019C000` has nothing new. What the round left for the big ones:
    - `FindEnteredTrick` (`Scooter.cpp`, `static inline`) is the trick search that the game expands wherever `func_001259C8`, `GetTrickSeq1258F8` and
      `func_001850D0` are called together; every function that uses it is written now (`0x0017C960`, just after the block, matches too).
@@ -93,9 +93,9 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      methods of the original; try them first in the big functions.
    - `UnkBalance544` (position, speed, acceleration) in `0x0017A0A0` is the balance of the manual; the grind (`0x0017A910`, object at 0x558) and
      the lip (`0x0017BC88`, object at 0x5BC) have the same code with their own groups of params (0x104.., 0x124..).
-   - `0x0017A910` (the grind, 1,245 instructions) is written and parked with 72 words to go, nearly all from one block (where the rail ends, `0x0017B6B8`):
+   - `0x0017A910` (the grind, 1,245 instructions) is written and parked with 71 words to go, nearly all from one block (where the rail ends, `0x0017B6B8`):
      the game keeps a 0.0f in a register there. The note is by the function.
-   - Next: the rest of the block in size order (`m2c_sweep.py report --range 0x174000 0x17E0E0`), none of it written.
+   - The whole block is written now. Parked: `0x00174448`, `0x00175358`, `0x001771D8`, `0x001775C0` and `0x0017A910`, each with its note. Next: `0x0019C000`.
    - `0x001775C0` (the landing, 381 instructions) is written and parked: the length is right since `IdP` (see `docs/MATCHING.md`), but 197 instructions
      differ in place, almost all by register. Look at the pointers it spills and at the size of the GCSE table first.
    - Parked: `0x00175358` (28 of 216, one block of FP registers),
@@ -177,7 +177,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      are fine: rebuild.py resolves their `.rodata` copy to the game's address.
 
 4. **Low-coverage and 0% game blocks (TU by TU in address order).**
-   - **Lowest blocks:** `0x00174000` (8,208 B left) and `0x00178000` (4,984 B), between `IP_AnimCtrl` and `Scooter`, and `0x0019C000` (16,176 B); see line 5 of "New lines of work".
+   - **Lowest blocks:** `0x00174000` (3,880 B left) and `0x00178000` (4,984 B), between `IP_AnimCtrl` and `Scooter`, and `0x0019C000` (16,176 B); see line 5 of "New lines of work".
    - **Under 17%:** `0x00158000` (14%), `0x0010C000` (`AI_Vehicle`), `0x00130000`, `0x0013C000` (15%), `0x00100000` (`AI_AttackType`, 16%).
    - **Done: GameCtx (`0x00153C10..0x001566F8`)**, 115 of 115 functions, and **Tricks (`0x00123CD0..0x00125FF0`)**, 58 of 59:
      `ParseTrickList1240F8` (93/97) is in `NON_MATCHING`.

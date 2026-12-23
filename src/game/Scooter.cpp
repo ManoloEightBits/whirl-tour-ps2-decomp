@@ -3744,10 +3744,9 @@ static inline void SetVecSubLow(Vec3f *d, const Vec3f *a, const Vec3f *b, f32 do
 
 #ifdef NON_MATCHING
 // 0x0017A910: the grind: the scooter moves along a rail (0x1E4) and the stick keeps its balance (0x558) until a trick, the end or a fall
-// NON_MATCHING: 1,245 of 1,245 instructions, 72 words differ (75 lines of the aligned diff); everything before 0x0017B388 is identical. What is left:
+// NON_MATCHING: 1,245 of 1,245 instructions, 71 words differ; everything before 0x0017B6B8 is identical. What is left:
 // - where the rail ends (0x0017B6B8..0x0017B7E0) the game keeps 0.0f in $f7, set before `on = 0`, and stores it with swc1; ours stores $zero. The
 //   registers of the subtraction before it, and of the loads of 0x94($sp) and 0x98($sp) and the two copies of 0x14 bytes after it, follow from that.
-// - 0x0017B388: a bc1f that skips 3 instructions and not 4 (`0x534 < 0` tested twice in a row).
 // `cpp_permute.py`: 1,880 tries, nothing better. Tried: `me` (the game reads the position through one pointer in both sums; it helped), a zero in a local, set once or twice, `do { } while (0)`, `for`
 // and `switch` around each statement and groups of them, every order of the statements, other inline forms of the sums.
 void func_0017A910(void *arg0, Scooter *arg1)
@@ -4218,6 +4217,335 @@ void func_0017C960(void *arg0, Scooter *arg1)
     }
     SetVec(&down, 0.0f, -1.0f, 0.0f);
     func_001734C0(arg1, &arg1->mPos78, &down, (char *)arg1 + 0x18C, &v);
+}
+
+static inline f32 TopSpeed(Scooter *s)
+{
+    return *(f32 *)((char *)s + 0xC8) * SpeedFactor(s) * s->mParams1C0->mField7C;
+}
+
+// 0x00174C88: the scooter's velocity on the ground: `top` forward reached at `acc`, and the turn by the stick or the two keys
+void func_00174C88(Scooter *arg1, int turning, f32 top, f32 acc)
+{
+    Vec4f vel;
+    Vec4f local;
+    Vec4f world;
+    Vec3f diff;
+    if (FIELD(f32, 0x94) > 1.5f)
+        arg1->mField98 = func_00174448(arg1, (Vec3f *)((char *)arg1 + 0x84));
+    SetVec((Vec3f *)&local, 0.0f, 0.0f, top);
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)arg1 + 0xE0, &local, (int)&world);
+    SetVecSub(&diff, (Vec3f *)&world, (Vec3f *)((char *)arg1 + 0x84));
+    if (DotVec((Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0x84)) < 0.25f && top < 0.5f)
+    {
+        SetVec((Vec3f *)&vel, 0.0f, 0.0f, 0.0f);
+        SetCoreVelocity(arg1->mField1CC, (Vec3f *)&vel);
+    }
+    else if (DotVec(&diff, &diff) < 0.25f)
+        SetVecTimes((Vec3f *)&vel, &diff, 0.5f);
+    else
+        Vec3NormalizeScaled1B5158((Vec3f *)&vel, &diff, acc);
+    if (top > 0.5f)
+        SetVecSubTimesOf((Vec3f *)&vel, (Vec3f *)&vel, (Vec3f *)((char *)arg1 + 0xE0), DotVec((Vec3f *)&vel, (Vec3f *)((char *)arg1 + 0xE0)));
+    SetVec((Vec3f *)&local, 0.0f, FIELD(f32, 0xD0) * -30.0f, 0.0f);
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)arg1 + 0xE0, &local, (int)&world);
+    AddVec((Vec3f *)&vel, (Vec3f *)&world);
+    f32 rate = arg1->mParams1C0->mGroundAcc4C / arg1->mParams1C0->mGround44;
+    int keys = FIELD(int, 0x1AC) & 0xA0000000;
+    f32 stick = FIELD(f32, 0x1B8);
+    f32 left;
+    if (keys >= 0)
+        left = -(stick <? 0.0f);
+    else
+        left = 1.0f;
+    f32 right;
+    if (!(keys & 0x20000000))
+        right = -(stick >? 0.0f);
+    else
+        right = -1.0f;
+    f32 want = left + right;
+    if (want > 0.0f)
+    {
+        if (FIELD(int, 0xCC) != 0)
+            arg1->mField9C += FIELD(f32, 0xC) * (arg1->mField9C < 0.0f ? rate * 2.0f : rate);
+        else
+            arg1->mField9C = want;
+        if (arg1->mField9C > want)
+            arg1->mField9C = want;
+    }
+    else if (want < 0.0f)
+    {
+        if (FIELD(int, 0xCC) != 0)
+            arg1->mField9C -= FIELD(f32, 0xC) * (arg1->mField9C > 0.0f ? rate * 2.0f : rate);
+        else
+            arg1->mField9C = want;
+        if (arg1->mField9C < want)
+            arg1->mField9C = want;
+    }
+    else if (FIELD(int, 0xCC) != 0)
+    {
+        f32 dead = fabsf(want) + 0.05f;
+        if (arg1->mField9C < -dead || arg1->mField9C > dead)
+            arg1->mField9C += -arg1->mField9C * arg1->mParams1C0->mGroundDec54 * FIELD(f32, 0xC);
+        if (fabsf(arg1->mField9C) < 0.1f)
+            arg1->mField9C = 0.0f;
+    }
+    else
+        arg1->mField9C = 0.0f;
+    if (FIELD(f32, 0x94) > 0.5f)
+    {
+        SetVecCross((Vec3f *)&local, (Vec3f *)((char *)arg1 + 0xF0), (Vec3f *)((char *)arg1 + 0x84));
+        Vec3Normalize1B50D8((Vec3f *)&local);
+        f32 speed = FIELD(f32, 0x90);
+        f32 capped;
+        if (speed < TopSpeed(arg1))
+            capped = speed;
+        else
+            capped = TopSpeed(arg1);
+        f32 turn = arg1->mField9C;
+        f32 radius = arg1->mParams1C0->mRadius5C;
+        f32 speed2 = FIELD(f32, 0x90);
+        f32 square;
+        if (speed2 < TopSpeed(arg1))
+            square = turn * (capped * speed2);
+        else
+            square = turn * (capped * TopSpeed(arg1));
+        f32 side = square / radius;
+        if (turning != 0)
+            side *= 1.3333334f;
+        SetVecTimes((Vec3f *)&world, (Vec3f *)&local, side);
+        AddVec((Vec3f *)&vel, (Vec3f *)&world);
+    }
+    else
+        arg1->mField98 += arg1->mParams1C0->mGround44 * arg1->mField9C * FIELD(f32, 0xC);
+    SetVecFrom((Vec3f *)((char *)arg1->mField1CC + 0x14), (Vec3f *)&vel);
+}
+
+extern "C" void SetField7C_1__9AnimModel(void *);
+extern "C" void SetFlag4C_1__9AnimModel(void *);
+extern "C" void ClearFlag4C_1__9AnimModel(void *);
+extern "C" char *GetField44__13AnimPlayer1B8(void *);
+extern "C" u8 *GetDefPair84__9AnimModeli(void *, int);
+void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
+struct UnkObjDef;
+struct UnkObj1803C8;
+UnkObj1803C8 *func_001803C8(UnkObjDef *, const Vec3f *, const Vec4f *, const Vec3f *, const Vec4f *, int, int);
+void func_001801B8(UnkObj1803C8 *, const Vec3f *);
+struct Obj17FD70;
+void func_0017FD70(int, Obj17FD70 *);
+
+static inline void PlayVoice(Scooter *s, int kind) // PlayRandomSound17EF30
+{
+    int id = ((int (*)(void *, int))func_0011A940)(s->mField368, kind);
+    if (id != 0)
+    {
+        s->mField370->Release141A18();
+        s->mField370->SetSoundId(id);
+        s->mField370->Start1419A0(0);
+    }
+}
+
+static inline void QueueThree(Scooter *s, int a, int b, int c)
+{
+    QueueAnimById11A3E0(s->mField1A0, a);
+    QueueAnimById11A3E0(s->mField1A0, b);
+    QueueAnimById11A3E0(s->mField1A0, c);
+}
+
+static inline void GetUp(void *arg0, Scooter *s, f32 heading)
+{
+    func_0011A590(s->mField1A0);
+    func_00185578__Fi(s->mField20C);
+    do { *(int *)((char *)arg0 + 4) &= ~0x2000000; } while (0);
+    s->mField98 = heading;
+    SetFlag4C_1__9AnimModel(s->mField1A0);
+}
+
+static inline f32 AbsY(const Vec3f *v)
+{
+    return fabsf(v->y);
+}
+
+// 0x00177BB8: the fall: the combo is lost, the rider plays the fall of its kind (arg0+0x24) and gets up when near the ground
+void func_00177BB8(void *arg0, Scooter *arg1)
+{
+    Vec4f p;
+    Vec4f q;
+    Mat4x4f front;
+    Mat4x4f back;
+    f32 dist;
+    do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
+    do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
+    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    if (*(int *)((char *)arg0 + 0x10) == 0)
+    {
+        do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0017FD70; } while (0);
+        func_00173950(arg1, 0);
+        FIELD(int, 0x218) = -1;
+        FIELD(int, 0x220) = -1;
+        arg1->mAdrenaline *= 0.5f;
+        do { *(int *)&arg1->mFlags18 &= ~4; } while (0);
+        FIELD(int, 0x524) = 0;
+        do { *(int *)&arg1->mFlags18 &= ~0x200; } while (0);
+        SetField54__9AnimModelf(arg1->mField1A0, 1.0f);
+        SetField7C_1__9AnimModel(arg1->mField1A0);
+        *(int *)((char *)arg0 + 4) &= 0x200FFFF;
+        *(int *)(*(char **)((char *)arg1->mField1CC + 0x24) + 0xB4) = 0;
+        if (!(*(int *)&arg1->mFlags18 & 8))
+            arg1->mHealth -= 5.0f;
+        rand();
+        int steps = FloatToInt(8.0f);
+        FIELD(int, 0x618) = 0;
+        FIELD(int, 0x614) = steps;
+        int thrown = 1;
+        int hard = 0;
+        SetVec((Vec3f *)((char *)arg1 + 0xD4), 0.0f, 1.0f, 0.0f);
+        func_0011A590(arg1->mField1A0);
+        FIELD(int, 0x61C) = 0;
+        if (FIELD(f32, 0x94) > arg1->mParams1C0->mField7C * 0.8f || arg1->mHealth <= 0.0f)
+            hard = 1;
+        switch (*(u32 *)((char *)arg0 + 0x24))
+        {
+        case 0:
+        default:
+            if (hard != 0)
+            {
+                if (DotVec((Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xE0)) > 0.0f)
+                    QueueThree(arg1, 0x1101F, 0x1001E, 0x11020);
+                else
+                    QueueThree(arg1, 0x11022, 0x10021, 0x11023);
+            }
+            else
+            {
+                thrown = 0;
+                QueueAnimById11A3E0(arg1->mField1A0, 0x11024);
+                FIELD(int, 0x61C) = 1;
+            }
+            break;
+        case 1:
+            QueueThree(arg1, 0x11016, 0x10015, 0x11017);
+            break;
+        case 2:
+            QueueThree(arg1, 0x11013, 0x10012, 0x11014);
+            break;
+        case 3:
+            if (hard == 0)
+            {
+                thrown = 0;
+                QueueAnimById11A3E0(arg1->mField1A0, 0x11024);
+                FIELD(int, 0x61C) = 1;
+                break;
+            }
+        case 4:
+            QueueThree(arg1, 0x11010, 0x1000F, 0x11011);
+            break;
+        case 5:
+            QueueThree(arg1, 0x11019, 0x10018, 0x1101A);
+            break;
+        case 6:
+            QueueThree(arg1, 0x1101C, 0x1001B, 0x1101D);
+            break;
+        }
+        if (FIELD(int, 0x36C) != 0)
+        {
+            FIELD(int, 0x36C) = 0;
+            PlayVoice(arg1, 4);
+        }
+        else if (hard != 0)
+            PlayVoice(arg1, 0);
+        else
+            PlayVoice(arg1, 1);
+        if (thrown != 0)
+        {
+            (new SoundEffect(0x3B0B0F79, &arg1->mPos78, 0, 50.0f, 1.0f, 1.0f))->Start1419A0(1);
+            if (FIELD(UnkObj1804E8 *, 0x1FC) != 0)
+            {
+                FIELD(UnkObj1804E8 *, 0x1FC)->Destroy();
+                FIELD(UnkObj1804E8 *, 0x1FC) = 0;
+            }
+            Mat4x4f *mats = (Mat4x4f *)GetField44__13AnimPlayer1B8(GetField50__9AnimModel(arg1->mField1A0));
+            u8 *a = GetDefPair84__9AnimModeli(arg1->mField1A0, 0);
+            u8 *b = GetDefPair84__9AnimModeli(arg1->mField1A0, 1);
+            Mat4x4f *mb = &mats[*b];
+            Mat4x4Mul1B3EC8(&front, &mats[*a], (Mat4x4f *)((char *)arg1 + 0xE0));
+            Mat4x4Mul1B3EC8(&back, mb, (Mat4x4f *)((char *)arg1 + 0xE0));
+            MatToQuat1B2DF0(&p, &front);
+            MatToQuat1B2DF0(&q, &back);
+            UnkObj1803C8 *obj = func_001803C8(FIELD(UnkObjDef *, 0x1F8), (Vec3f *)((char *)&front + 0x30), &p, (Vec3f *)((char *)&back + 0x30), &q,
+                                              FIELD(int, 0x200), FIELD(int, 0x204));
+            FIELD(UnkObj1803C8 *, 0x1FC) = obj;
+            func_001801B8(obj, (Vec3f *)((char *)arg1 + 0x84));
+            ClearFlag4C_1__9AnimModel(arg1->mField1A0);
+        }
+    }
+    func_00172748(arg1);
+    SetVec((Vec3f *)&p, 0.0f, -1.0f, 0.0f);
+    if (func_001734C0(arg1, &arg1->mPos78, &p, &dist, (char *)arg1 + 0xD4) == 0)
+        dist = 0.0f;
+    FIELD(f32, 0x18C) = dist;
+    Vec3f *up = (Vec3f *)((char *)arg1 + 0x84);
+    SetVecFrom((Vec3f *)&q, up);
+    SetVecTimes((Vec3f *)&q, (Vec3f *)&q, -*(f32 *)((char *)arg1->mParams1C0 + 0x514));
+    IdP((Vec3f *)&q)->y = -9.81f;
+    SetVecFrom((Vec3f *)((char *)arg1->mField1CC + 0x14), (Vec3f *)&q);
+    if (*(int *)((char *)arg1->mField1A8 + 0x1C) & 0x3C0000)
+        FIELD(int, 0x618)++;
+    if (*(int *)((char *)arg0 + 0x10) > 0)
+    {
+        f32 turn = 6.2831855f;
+        arg1->mField98 = fmodf(arg1->mField98, turn);
+        f32 now = arg1->mField98;
+        if (now < 0.0f)
+            now += turn;
+        arg1->mField98 = now;
+        f32 want;
+        if (gGameCtx262250->mLevelKind18 == 1)
+            want = func_00174448(arg1, (Vec3f *)((char *)arg1 + 0x194));
+        else if (FIELD(f32, 0x94) > 0.5f)
+            want = func_00174448(arg1, up);
+        else
+            want = now;
+        if (want < 0.0f)
+            want += 6.2831855f;
+        if (arg1->mField98 - want > 3.1415927f)
+            arg1->mField98 -= 6.2831855f;
+        if (want - arg1->mField98 > 3.1415927f)
+            want -= 6.2831855f;
+        int low = 0;
+        if (dist < 1.0f || AbsY((Vec3f *)((char *)arg1 + 0x84)) < 0.5f)
+            low = 1;
+        int done = FIELD(int, 0x618) >= FIELD(int, 0x614);
+        switch (FIELD(int, 0x61C))
+        {
+        case 0:
+            func_001BC438(arg1->mField1A8, 0.1f, 1.0f / (*(f32 *)((char *)arg0 + 0xC) + 1.0f));
+            if ((func_0011A470(arg1->mField1A0) != 0 || done != 0) && low != 0)
+            {
+                FIELD(int, 0x61C) = 2;
+                QueueAnimById11A3E0(arg1->mField1A0, 0x110E5);
+                if (done != 0)
+                    SetField54__9AnimModelf(arg1->mField1A0, 2.5f);
+            }
+            break;
+        case 1:
+            func_001BC438(arg1->mField1A8, 0.1f, 1.0f / (*(f32 *)((char *)arg0 + 0xC) + 1.0f));
+            if ((func_0011A470(arg1->mField1A0) != 0 || done != 0) && low != 0)
+                GetUp(arg0, arg1, want);
+            break;
+        case 2:
+            arg1->mField98 += (want - arg1->mField98) * FIELD(f32, 0xC);
+            if (done != 0)
+                SetField54__9AnimModelf(arg1->mField1A0, 2.5f);
+            if (func_0011A470(arg1->mField1A0) != 0 && low != 0)
+            {
+                SetField54__9AnimModelf(arg1->mField1A0, 1.0f);
+                GetUp(arg0, arg1, want);
+            }
+            break;
+        }
+        if (arg1->mHealth <= 0.0f)
+            *(int *)((char *)arg0 + 4) |= 0x400000;
+    }
 }
 
 #undef LIPLIST

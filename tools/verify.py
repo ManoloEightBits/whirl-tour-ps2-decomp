@@ -73,7 +73,7 @@ RUNTIME_ASSEMBLER_DIR = 'ee/bin'
 RUNTIME_ASSEMBLER = 'as'
 RUNTIME_ASFLAGS = ['-G0', '-O2', '-mcpu=5900', '-mabi=eabi', '-EL']  # what its gcc driver passes
 
-BUILD_KEY = (CPPFLAGS + CFLAGS + [ASSEMBLER_COMPILER, ASSEMBLER] + ASFLAGS + ['mtc1-pair-nops', 'mfc1-nops']
+BUILD_KEY = (CPPFLAGS + CFLAGS + [ASSEMBLER_COMPILER, ASSEMBLER] + ASFLAGS + ['mtc1-pair-nops', 'compare-label-nops', 'mfc1-nops']
              + [RUNTIME_ASSEMBLER] + RUNTIME_ASFLAGS)
 TOOL_TIMEOUT = 120
 JOBS = min(8, os.cpu_count() or 1)
@@ -444,6 +444,30 @@ def mtc1_pair_nops(text):
     return ''.join(out)
 
 
+# Between "c.lt.s" and the bc1f or bc1t that reads it both assemblers put a nop. When a label comes between them (two
+# compares that share the branch), the retail one puts the nop before the label, so a branch to it skips the nop; ps2eeas
+# puts it after. In game and physics code 8 branches land on such a bc1 and none on its nop.
+COMPARE = re.compile(r'c\.\w+\.s\b')
+
+
+def compare_label_nops(text):
+    """Put the nop between a float compare and its branch before a label that comes between them."""
+    lines, out = text.splitlines(keepends=True), []
+    compared = False
+    for i, line in enumerate(lines):
+        s = line.strip()
+        if s.endswith(':') and compared:
+            rest = (l.strip() for l in lines[i + 1:])
+            reader = next((l for l in rest if l and not l.startswith(('#', '.')) and not l.endswith(':')), '')
+            if reader.startswith('bc1'):
+                out.append('\tnop\t\t\t# compare delay before a label (verify.compare_label_nops)\n')
+            compared = False
+        elif s and not s.startswith(('#', '.')):
+            compared = bool(COMPARE.match(s))
+        out.append(line)
+    return ''.join(out)
+
+
 # After "mfc1 rt,$fN" the retail assembler puts a nop before an instruction that reads rt (GCC leaves the
 # comment "#nop" there); ps2eeas does not. The game and physics code has some 200 of these nops and no mfc1 followed
 # by a reader of its register, except the COP2 moves (qmtc2) of hand-written code. A jump or branch between
@@ -583,7 +607,7 @@ def assembler_input(text, compiler):
     slots of cop2_slots and the constants of wide_constants and double_constants, GNU as nothing."""
     if compiler == RUNTIME_COMPILER:
         return text
-    return cop2_slots(mfc_nops(mtc1_pair_nops(wide_constants(double_constants(text)))))
+    return cop2_slots(mfc_nops(compare_label_nops(mtc1_pair_nops(wide_constants(double_constants(text))))))
 
 
 def assemble(compilers_dir, asm, obj, root=ROOT, compiler=COMPILER):

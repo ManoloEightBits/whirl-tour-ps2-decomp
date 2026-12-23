@@ -107,6 +107,13 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertFalse(cpp_permute.scoped(['    b(t);', '    f32 t = a();']))
         self.assertFalse(cpp_permute.scoped(['    f32 t;', '    b(t);', '    t = a();']))
 
+    def test_compare_nop_goes_before_a_label(self):
+        text = '\tc.lt.s\t$f0,$f2\n$L5:\n\t.set\tnoreorder\n\tbc1tl\t$L9\n'
+        lines = [l.split('#')[0].strip() for l in verify.compare_label_nops(text).splitlines()]
+        self.assertEqual(lines[:3], ['c.lt.s\t$f0,$f2', 'nop', '$L5:'])
+        plain = '\tc.lt.s\t$f0,$f2\n\tbc1t\t$L9\n$L5:\n\tnop\n'
+        self.assertEqual(verify.compare_label_nops(plain), plain)
+
     def test_li64_steps_follow_the_retail_assembler(self):
         self.assertEqual(verify.li64_steps(0xfffffcffffffffff),
                          [('addiu', -769), ('dsll', 16), ('ori', 0xffff), ('dsll', 16), ('ori', 0xffff)])

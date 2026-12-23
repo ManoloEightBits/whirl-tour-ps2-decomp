@@ -54,6 +54,9 @@ that follows an `mtc1` breaks 11 matched functions). It moved `func_0019A2E8` an
 The label of a loop comes after a `.p2align 3`: the retail assembler aligns first and then puts the `nop`, so the label ends at `...4` or `...C`
 (`0x00177134`). Until 2026-12-22 the alignment made `mtc1_pair_nops()` forget the `mtc1`; the fix moved `func_00177050` out of `NON_MATCHING`.
 
+The same happens between `c.lt.s` and its `bc1f`/`bc1t`: when a label comes between them the retail assembler puts the `nop` before the label (8 branches in game and
+physics code land on such a `bc1`, none on its `nop`); `compare_label_nops()` writes it (2026-12-22, found in `0x00174C88`).
+
 There is a second difference (2026-12-16): after `mfc1 $2,$f0` the retail assembler puts a `nop` before an instruction
 that reads `$2`. GCC leaves the comment `#nop` in that place and ps2eeas ignores it. In game and physics code no `mfc1` is
 followed directly by a reader of its register, except the `qmtc2` of hand-written code. `mfc_nops()` writes these
@@ -985,6 +988,12 @@ False positives: a register read before it is written inside the callee, such as
   (`speed = s->mSpeed; if (speed > top * 0.9f)`, `0x00179320`). The same with a constant loaded before the field: `f32 min = 5.0f;`.
 - **A factor that is 1 or a field, and the value it divides loaded again after it:** an inline function with two `return` (`if (t > 0) return f; return 1.0f;`).
   With a local that starts at 1 GCC keeps the value in its register (`BalanceFactor`, `0x0017BC88`; `0x0017A0A0` matches with both).
+- **`addiu $v0, $s5, 0x84` and then `daddu $s0, $v0, $zero`** (a pointer computed once and kept in a second register for later blocks): a local for the pointer in
+  the first uses and the whole expression again in a later one, there through an inline that takes the pointer (`AbsY((Vec3f *)(...))`); with the local
+  everywhere there is no copy (`0x00177BB8`). In `0x00174C88` the expression is repeated everywhere.
+- **`v < f(s) ? v : f(s)` where `f` is an inline with branches:** the ternary inverts the compare; `if (v < f(s)) a = v; else a = f(s);` keeps `c.lt.s` (`0x00174C88`).
+- **A product in both arms of an `if`** (`mul.s` before the join and again after it): write the whole product in each arm, `x = turn * (a * v)` (`0x00174C88`).
+- **`sw $v0, 0x220` before `sw $v0, 0x218` for the same constant:** a chain, `s->m218 = s->m220 = -1` (`0x00177BB8`).
 - **`lwc1 $f0` then `mov.s $f4, $f0` some instructions later** (a value read early and copied into a variable that later branches change): two locals, the read
   before the stores and the copy after them: `f32 none = v.x; CopyVec(...); f32 lean = none;` (`0x0017C960`).
 - **`$f20` holds a constant across two `new` calls:** a local set before both (`f32 life = 30.0f;`); as a literal argument it is loaded twice (`0x0017C960`).
