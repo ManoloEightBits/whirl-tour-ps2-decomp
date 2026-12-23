@@ -2250,3 +2250,152 @@ void func_00174888(Scooter *arg0)
     SetVec(&g, 0.0f, -9.81f, 0.0f);
     SetVecFrom((Vec3f *)((char *)arg0->mField1CC + 0x14), &g);
 }
+
+int func_0011A470(void *);        // 0x0011A470
+int func_0011A570(void *);        // 0x0011A570
+extern "C" int Action1B8970__9AnimModel(void *);
+void func_00185918(void *);       // 0x00185918
+void func_00173E60(void *, void *); // 0x00173E60
+void Vec3NormalizeScaled1B5158(Vec3f *, Vec3f *, f32); // 0x001B5158
+
+static inline int WithinLandTime(Scooter *s, int id) // IsWithinLandTime
+{
+    int ret = 0;
+    if (id != -1)
+    {
+        f32 durs[4];
+        int count = 0;
+        int *list = (int *)func_00125AE8(id);
+        if (*list != 0)
+        {
+            int *p = list;
+            f32 *dst = durs;
+            do
+            {
+                int v = *p;
+                count++;
+                p++;
+                *dst++ = GetDuration44_40__11AnimClip1B7(GetEntry7C_8__9AnimModeli(s->mField1A0, v & 0xFFF));
+            } while (*p != 0);
+        }
+        if (Action1B89A0__9AnimModel(s->mField1A0) == (list[count - 1] & 0xFFF))
+        {
+            if (((durs[count - 1] - GetField30__13AnimPlayer1B8(GetField50__9AnimModel(s->mField1A0))) * 0.00020833334f) < s->mParams1C0->mLandTime16C)
+                ret = 1;
+        }
+    }
+    else
+        ret = 1;
+    return ret;
+}
+
+// 0x00175DF0: one step in the air: steering (func_00174888), tricks, and what to do at a contact. The limits are the "align", "wall",
+// "safetime" and "landtime" keys. It answers in arg0: flag 0x4000000, or flag 0x2000000 with 3 or 4 in 0x24.
+void func_00175DF0(void *arg0, Scooter *arg1)
+{
+    Vec4f p;
+
+    func_00174888(arg1);
+    do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
+    do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
+    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    if (arg1->mField210 >= 0)
+    {
+        if (func_0011A470(arg1->mField1A0) != 0 && func_0011A570(arg1->mField1A0) == 0)
+        {
+            if (arg1->mFlags18 & 0x200)
+                SetField54__9AnimModelf(arg1->mField1A0, 1.0f);
+            arg1->mField210 = -1;
+            do { *(int *)((char *)arg0 + 4) &= ~0x800000; } while (0);
+            QueueAnimById11A3E0(arg1->mField1A0, (*(int *)((char *)arg1 + 0x520) & 0xFFF) | 0x10000);
+        }
+        else if (Action1B8970__9AnimModel(arg1->mField1A0) != 0 && !(*(int *)((char *)arg1 + 0x1AC) & arg1->mField4FC))
+        {
+            Action1B88F0__9AnimModel(arg1->mField1A0);
+            Action1B8908__9AnimModel(arg1->mField1A0);
+            func_00185918(arg1->mCombo500);
+        }
+    }
+    func_00173E60(arg1, arg0);
+    if (arg1->mField210 == -1)
+        func_001756B8((char *)arg1);
+    int trick = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x374), 0);
+    Vec3f *vel = (Vec3f *)((char *)arg1 + 0x84);
+    if (trick != -1 && func_00125968(trick) != 2)
+        *(int *)((char *)arg1 + 0x218) = trick;
+    *(f32 *)((char *)arg1 + 0x5F4) += *(f32 *)((char *)arg1 + 0xC);
+    if (*(int *)((char *)arg1 + 0x1B0) & 0x80000)
+        *(f32 *)((char *)arg1 + 0x5F4) = 0.0f;
+    if (fabsf(vel->y) < 0.1f && *(f32 *)((char *)arg1 + 0x18C) < 0.6f)
+    {
+        *(f32 *)((char *)arg1 + 0x680) += *(f32 *)((char *)arg0 + 8);
+        if (*(f32 *)((char *)arg1 + 0x680) > 0.5f)
+        {
+            Mat4x4f m;
+            Vec3f up;
+            do { *(int *)&arg1->mFlags18 |= 0x40; } while (0);
+            Vec3f *pos = &arg1->mPos78;
+            SetVec((Vec3f *)&p, pos->x, pos->y + -0.5f, pos->z);
+            SetVec(&up, 0.0f, -1.0f, 0.0f);
+            do {
+                *(int *)((char *)arg1 + 0x1C) = 1;
+                CopyVec((Vec3f *)((char *)arg1 + 0x20), &up);
+                CopyVec((Vec3f *)((char *)arg1 + 0x2C), (Vec3f *)((char *)arg1 + 0x84));
+                CopyVec((Vec3f *)((char *)arg1 + 0x44), (Vec3f *)&p);
+                CopyVec((Vec3f *)((char *)arg1 + 0x38), &arg1->mPos78);
+                SetVecSub((Vec3f *)((char *)arg1 + 0x50), (Vec3f *)&p, &arg1->mPos78);
+            } while (0);
+            func_001B3490((Mat4x4f_1B3490 *)&m, (const Mat4x4f_1B3490 *)((char *)arg1 + 0xE0));
+            Mat4x4TransformPoint1B3928(&m, (f32 *)((char *)arg1 + 0x44), (int)((char *)arg1 + 0x5C));
+            CopyVec((Vec3f *)((char *)arg1 + 0x608), (Vec3f *)((char *)arg1 + 0x84));
+        }
+    }
+    else
+        *(f32 *)((char *)arg1 + 0x680) = 0.0f;
+    int cur = arg1->mField210;
+    if (!(arg1->mFlags18 & 0x40))
+        return;
+    CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0x20));
+    NegateVec((Vec3f *)&p);
+    if (DotVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xF0)) > arg1->mParams1C0->mAlignA4)
+    {
+        if (WithinLandTime(arg1, cur) && p.y < arg1->mParams1C0->mWallA8 && !(*(int *)(*(char **)((char *)arg1 + 0x190) + 0x28) & 0x100))
+        {
+            if (*(int *)((char *)arg1 + 0x5E0) != 0)
+                do { *(int *)((char *)arg0 + 4) |= 0x4000000; } while (0);
+        }
+        else if (WithinLandTime(arg1, arg1->mField210))
+            do { *(int *)((char *)arg0 + 4) |= 0x4000000; } while (0);
+        else
+        {
+            *(int *)((char *)arg0 + 0x24) = 3;
+            do { *(int *)((char *)arg0 + 4) |= 0x2000000; } while (0);
+        }
+    }
+    else if (p.y < arg1->mParams1C0->mWallA8)
+    {
+        Vec3f dir;
+        Vec3f flat;
+        Vec3NormalizeScaled1B5158(&dir, (Vec3f *)((char *)arg1 + 0x608), 1.0f);
+        SetVec(&flat, dir.x, 0.0f, dir.z);
+        Vec3Normalize1B50D8(&flat);
+        int seq = func_001850D0(arg1->mField20C, GetTrickSeq1258F8(0x4A)) != 0 ? 0x4E : -1;
+        f32 limit = Cos1B19E8(0.6108653f);
+        if (WithinLandTime(arg1, arg1->mField210) && seq != -1 && *(int *)((char *)arg1 + 0x5F8) != 0 && DotVec(&dir, (Vec3f *)((char *)arg1 + 0x100)) > 0.707f
+            && fabsf(DotVec(&dir, (Vec3f *)((char *)arg1 + 0x20))) < limit && fabsf(p.y) < arg1->mParams1C0->mWallA8)
+        {
+            func_001733A0(arg1, seq);
+            arg1->mField210 = seq;
+            *(int *)((char *)arg1 + 0x5F8) = 0;
+        }
+        else
+            WithinLandTime(arg1, arg1->mField210);
+    }
+    else if (*(f32 *)((char *)arg1 + 0x5F4) < arg1->mParams1C0->mSafeTimeAC)
+        do { *(int *)((char *)arg0 + 4) |= 0x4000000; } while (0);
+    else
+    {
+        *(int *)((char *)arg0 + 0x24) = 4;
+        do { *(int *)((char *)arg0 + 4) |= 0x2000000; } while (0);
+    }
+}

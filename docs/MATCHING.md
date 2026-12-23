@@ -957,4 +957,9 @@ False positives: a register read before it is written inside the callee, such as
   after the `if` GCC uses the value it already has (`0x00174888`).
 - **Two flag changes in one store (`ori 1`, then `and -3` shared with another branch)** can need two wrapped statements,
   `do { f |= 1; } while (0); do { f &= ~2; } while (0);`, in an inline, although the same code out of line (`0x0017E0F8`) matches with a single one.
+- **A field loaded in the delay slot of an early return, before the code that needs it, is a local read before the test**
+  (`int cur = s->mField210; if (!(s->mFlags18 & 0x40)) return;` in `0x00175DF0`), and an inline that uses it takes the value as a parameter. With the
+  inline reading the field itself the local is dead and GCC loads it later (15 differing lines, 2 with the parameter).
+- **An address computed after a store is a pointer declared after it.** `Vec3f *pos = &s->mPos78;` below the flag update closed the last 2 lines of
+  `0x00175DF0`; at the top of the block the `addiu` comes out before the load of the flags.
 - **Flags changed with a mask: `int`, not `u32`.** On a `u32` field `& ~2` loads `0xFFFFFFFD` with `lui`/`ori` instead of `addiu -3`.

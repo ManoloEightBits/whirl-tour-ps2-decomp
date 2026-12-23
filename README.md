@@ -11,13 +11,13 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 <!-- progress:begin -->
 | Metric | Matched / Confirmed | Total in `.text` | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **Total `.text` bytes** | **506,764 B** | 1,401,448 B | **36.160%** | `████████░░░░░░░░░░░░` |
-| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **466,440 B** | 1,216,304 B | **38.349%** | `████████░░░░░░░░░░░░` |
-| **Game logic bytes** (`0x100000..0x1C62CF`) | **281,100 B** | 811,728 B | **34.630%** | `███████░░░░░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **4827** | ~7,125 | **67.747%** | `██████████████░░░░░░` |
+| **Total `.text` bytes** | **509,184 B** | 1,401,448 B | **36.333%** | `████████░░░░░░░░░░░░` |
+| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **468,860 B** | 1,216,304 B | **38.548%** | `████████░░░░░░░░░░░░` |
+| **Game logic bytes** (`0x100000..0x1C62CF`) | **283,520 B** | 811,728 B | **34.928%** | `███████░░░░░░░░░░░░░` |
+| **Matched functions (`verify.py`)** | **4828** | ~7,125 | **67.761%** | `██████████████░░░░░░` |
 | **Confirmed vtable slots (`verify_vtables.py`)** | **533** | ~889 | **59.955%** | `████████████░░░░░░░░` |
 | **Confirmed RTTI classes (`vtables.txt`)** | **138** | 193 | **71.503%** | `███████████████░░░░░` |
-| **Full binary relink (`rebuild.py`)** | **4821 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
+| **Full binary relink (`rebuild.py`)** | **4822 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ### Binary `.text` Map (`0x00100000..0x00256268`)
@@ -37,7 +37,7 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 | **Front-End UI (`FEScreen` hierarchy)** | `FEScreen` + all 14 `FE*Screen` subclasses, `FEMenu`, `FESlider`, `FEOwner` | 123 / ~160 | 105 / 112 | `████████░░` **77%** (`FEMcScreen`, `FEQuitScreen` & `FETrickScreen` 100%, `FEScreen::VirtSlot2`, `FEMenu` 14 of 15, the options menu and most draw functions; all 15 vtables confirmed; screens, menus and options named from play, see `TODO.md`) |
 | **Game context & progress (`GameCtx`)** | `GameCtx` (no RTTI; the 0x6E0-byte context at `gGameCtx262250`) | 115 / 115 | — | `██████████` **100%** (`GameCtx.cpp`, `0x00153C10..0x001566F8`: life cycle, goals and level flags, unlocks, mode tests, Versus time, each player's character, scooter and controller, collectibles, saved game and records) |
 | **Text objects (`TextObj`)** | `TextObj` (no RTTI) | 35 / 52 | — | `██████░░░░` **67%** (`0x00198E48..0x0019B800`: create, init, release and draw in `TextObj.cpp`, the rest still in `blocks/Block_00198000.cpp`) |
-| **Player & Scooter (`Player`, `Scooter`)** | `Player`, `Scooter`, `ObjCamera` (no RTTI; names are ours) | 199 / 206 | — | `█████████░` **97%** (Player `0x00122D08..0x00123CCF`, 96 of 96, with the 13 `player_*` collision callbacks; `ObjCamera` `0x0011F8E8..0x0011FA40`, 12 of 13; Scooter `0x0017E0E0..0x0017F8E8`, 91 of 97. Of the big scooter code before it, `0x00174198..0x0017C95F`, 8 of 23 functions match) |
+| **Player & Scooter (`Player`, `Scooter`)** | `Player`, `Scooter`, `ObjCamera` (no RTTI; names are ours) | 199 / 206 | — | `█████████░` **97%** (Player `0x00122D08..0x00123CCF`, 96 of 96, with the 13 `player_*` collision callbacks; `ObjCamera` `0x0011F8E8..0x0011FA40`, 12 of 13; Scooter `0x0017E0E0..0x0017F8E8`, 91 of 97. Of the big scooter code before it, `0x00174198..0x0017C95F`, 9 of 23 functions match) |
 | **Animated Model & Clip Helpers (`AnimModel`)** | `AnimModel`, `UnkTable11A8`, `AnimModelDef`, `Skeleton1B6`, `AnimKey1B76`, `ModelData1B7`, `AnimClip1B7`, `AnimPlayer1B8`, `AssetBundle1B9`, `FontPage1BA` (no RTTI) | 207 / 241 | — | `████████░░` **85%** (`0x0011A198..0x0011AC98`, `0x001B6950..0x001BAA90`) |
 | **Object definitions (`UnkObjDef`)** | `UnkObjDef`, `UnkConstraintDef`, `UnkEnemyDef`, `UnkSfxDef` (no RTTI; `ObjDef.h`) | 20 / 20 | — | `██████████` **100%** (`0x00126760..0x0012745F`: the parser of the "object" blocks of the world scripts and the methods it uses) |
 | **Tricks System (`Tricks`)** | `UnkTrickScores`, `UnkTrickDef`, `UnkTrickSeq`, `UnkTrickState`, `UnkObj125F` (no RTTI) | 58 / 59 | — | `██████████` **98%** (`0x00123CD0..0x00125FF0`: script parsers, score tables, trick lookup and definitions, sequences, the tricks of each character and their saved copy; `ParseTrickList1240F8` in `NON_MATCHING`) |
