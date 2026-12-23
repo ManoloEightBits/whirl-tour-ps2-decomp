@@ -953,3 +953,8 @@ False positives: a register read before it is written inside the callee, such as
   locals gave 95 differing lines; the plain expressions, with the loops in an inline (`StopTrail`), led to the match.
 - **Remove the weights when the structure is right.** While `0x00176768` had the wrong structure, nested `do { } while (0)` around the uses of an argument
   improved the score; the final body needs one, around the easing. If a body needs several, look for a missing inline first.
+- **A field that is stored and read again right after a join was stored once in each branch,** and the compiler merged the two stores: with one store
+  after the `if` GCC uses the value it already has (`0x00174888`).
+- **Two flag changes in one store (`ori 1`, then `and -3` shared with another branch)** can need two wrapped statements,
+  `do { f |= 1; } while (0); do { f &= ~2; } while (0);`, in an inline, although the same code out of line (`0x0017E0F8`) matches with a single one.
+- **Flags changed with a mask: `int`, not `u32`.** On a `u32` field `& ~2` loads `0xFFFFFFFD` with `lui`/`ori` instead of `addiu -3`.

@@ -2047,3 +2047,206 @@ void func_00175358(Scooter *arg0)
         arg0->mField52C = 0;
 }
 #endif
+
+extern "C" void *func_0012E578__FPPv(void *);
+extern "C" int func_0012E3B0__FP12UnkObj12E3B0f(void *, f32);
+
+static inline void SetCoreVelocity(int ctrl, const Vec3f *v)
+{
+    char *c = (char *)ctrl;
+    *(int *)(c + 4) |= 7;
+    CopyVec((Vec3f *)(c + 8), v);
+}
+
+static inline void SetVecSubTimes(Vec3f *d, const Vec3f *a, const Vec3f *b, f32 t)
+{
+    SetVec(d, (a->x - b->x) * t, (a->y - b->y) * t, (a->z - b->z) * t);
+}
+
+static inline void AddVecTimes(Vec3f *d, const Vec3f *b, f32 t)
+{
+    SetVec(d, d->x + t * b->x, d->y + t * b->y, d->z + t * b->z);
+}
+
+// Moves along the path; 1 at its end.
+static inline int AdvanceOnPath(Scooter *s, f32 dt, Vec3f *out)
+{
+    *(f32 *)((char *)s + 0x1E8) += *(f32 *)((char *)s + 0x564) * dt;
+    func_0012E280__FP12UnkObj12E280iPUsi(*(void **)((char *)s + 0x1E4), (char *)s + 0x1E8, (u16 *)((char *)s + 0x1EC), out);
+    return func_0012E3B0__FP12UnkObj12E3B0f(*(void **)((char *)s + 0x1E4), *(f32 *)((char *)s + 0x1E8));
+}
+
+#ifdef NON_MATCHING
+// 0x001771D8: the state that carries the scooter along a path (0x1E4) at a fixed speed until its end
+// 7 aligned lines of 250 differ, one branch: for the test of the path the game fills the delay slot from the target (beql, lw of the
+// state flags) and ours from the next instruction. Tried about 90 forms of the condition and cpp_permute.
+void func_001771D8(void *arg0, Scooter *arg1)
+{
+    Vec4f p;
+    Vec3f tangent;
+    Vec3f vel;
+    Vec3f diff;
+    Vec3f up;
+
+    do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
+    do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
+    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    if (*(int *)((char *)arg0 + 0x10) == 0)
+    {
+        *(void **)((char *)arg0 + 0x1C) = (void *)&func_00177050;
+        void *path = func_0012E578__FPPv(*(void **)((char *)arg1 + 0x1E0));
+        *(void **)((char *)arg1 + 0x1E4) = path;
+        *(f32 *)((char *)arg1 + 0x564) = 40.0f;
+        *(f32 *)((char *)arg1 + 0x1E8) = 0.0f;
+        *(u16 *)((char *)arg1 + 0x1EC) = 0;
+        if (path != 0)
+        {
+            func_0012E2D8__FP12UnkObj12E280ii(path, (u16 *)((char *)arg1 + 0x1EC), (Vec3f *)&p, *(f32 *)((char *)arg1 + 0x1E8));
+            *(f32 *)((char *)arg1 + 0xA4) = func_00174448(arg1, (Vec3f *)&p) - arg1->mField98;
+            do { *(int *)&arg1->mFlags18 |= 0x100; } while (0);
+        }
+        arg1->mField210 = -1;
+        arg1->mNumQueued224 = 0;
+        ((UnkScooterTimer *)((char *)arg1 + 0xA8))->Set(0x80000000, arg1->mParams1C0->mDelay60);
+        ((UnkScooterTimer *)((char *)arg1 + 0xB8))->Set(0x20000000, arg1->mParams1C0->mDelay60);
+        QueueAnimById11A3E0(arg1->mField1A0, 0x11100);
+        *(int *)((char *)arg1 + 0x520) = 0xFF;
+        QueueAnimById11A3E0(arg1->mField1A0, 0x100FF);
+        arg1->mField510 = arg1->mField98;
+        arg1->mField518 = 0;
+    }
+    StopTrail(arg1);
+    do {
+    if (*(void **)((char *)arg1 + 0x1E4) != 0 && !AdvanceOnPath(arg1, *(f32 *)((char *)arg0 + 8), (Vec3f *)&p))
+    {
+        func_0012E2D8__FP12UnkObj12E280ii(*(void **)((char *)arg1 + 0x1E4), (u16 *)((char *)arg1 + 0x1EC), &tangent, *(f32 *)((char *)arg1 + 0x1E8));
+        SetVec(&up, 0.0f, 1.0f, 0.0f);
+        SetVecSub(&diff, &up, (Vec3f *)((char *)arg1 + 0xD4));
+        AddVecTimes((Vec3f *)((char *)arg1 + 0xD4), &diff, *(f32 *)((char *)arg1->mState208 + 8) * 10.0f);
+        SetVecSubTimes(&vel, (Vec3f *)&p, &arg1->mPos78, 15.0f);
+        SetCoreVelocity(arg1->mField1CC, &vel);
+    }
+    else
+        do { *(int *)((char *)arg0 + 4) &= ~0x40000; } while (0);
+    } while (0);
+    func_00175358(arg1);
+    SetVec((Vec3f *)&p, 0.0f, -1.0f, 0.0f);
+    func_001734C0(arg1, &arg1->mPos78, &p, (char *)arg1 + 0x18C, &tangent);
+    func_00175DF0(arg0, arg1);
+}
+#endif
+
+// Counts the time that a key of the mask is held (func_0017E0F8).
+static inline void UpdateHeldTimer(UnkScooterTimer *t, u32 keys, f32 dt)
+{
+    if (t->mMask04 & keys)
+    {
+        if (t->mFlags00 & 1)
+        {
+            t->mTimer08 -= dt;
+            if (t->mTimer08 <= 0.0f)
+            {
+                t->mTimer08 = 0.0f;
+                do { *(int *)&t->mFlags00 |= 2; } while (0);
+            }
+        }
+        else
+        {
+            t->mTimer08 = t->mDur0C;
+            do { *(int *)&t->mFlags00 |= 1; } while (0);
+            do { *(int *)&t->mFlags00 &= ~2; } while (0);
+        }
+    }
+    else
+        do { *(int *)&t->mFlags00 &= ~1; } while (0);
+}
+
+static inline f32 GetSpinFactor(Scooter *s)
+{
+    if (*(f32 *)((char *)s + 0x640) > 0.0f)
+        return *(f32 *)((char *)s + 0x650);
+    return 1.0f;
+}
+
+// 0x00174888: turns the scooter in the air from the stick (0x1B8) and the pad (0x1AC), and sets the gravity
+void func_00174888(Scooter *arg0)
+{
+    f32 stick = *(f32 *)((char *)arg0 + 0x1B8);
+    int pad = *(int *)((char *)arg0 + 0x1AC);
+    u32 keys = 0x80000000;
+    if (stick >= -0.95f)
+        keys = pad;
+    UpdateHeldTimer((UnkScooterTimer *)((char *)arg0 + 0xA8), keys, *(f32 *)((char *)arg0 + 0xC));
+    keys = 0x20000000;
+    if (stick <= 0.95f)
+        keys = pad;
+    UpdateHeldTimer((UnkScooterTimer *)((char *)arg0 + 0xB8), keys, *(f32 *)((char *)arg0 + 0xC));
+    f32 right = 0.0f;
+    f32 left = right;
+    if ((((UnkScooterTimer *)((char *)arg0 + 0xA8))->mFlags00 & 3) != 1)
+    {
+        if (pad >= 0)
+            left = -(stick <? 0.0f);
+        else
+            left = 1.0f;
+    }
+    if ((((UnkScooterTimer *)((char *)arg0 + 0xB8))->mFlags00 & 3) != 1)
+    {
+        if (!(pad & 0x20000000))
+            right = -(stick >? 0.0f);
+        else
+            right = -1.0f;
+    }
+    f32 turn = left + right;
+    if (pad & 0x4000)
+        turn = 1.0f;
+    else if (pad & 0x20000)
+        turn = -1.0f;
+    if (turn != 0.0f)
+    {
+        if (arg0->mFieldCC != 0)
+        {
+            f32 acc = arg0->mParams1C0->mAirAcc50;
+            f32 air = arg0->mParams1C0->mAir48;
+            f32 dt = *(f32 *)((char *)arg0 + 0xC);
+            f32 old = arg0->mField9C;
+            arg0->mField9C = old + dt * (turn < 0.0f ? -acc : acc) / air;
+        }
+        else
+        {
+            f32 one = -1.0f;
+            if (turn >= 0.0f)
+                one = 1.0f;
+            arg0->mField9C = one;
+        }
+        if (arg0->mField9C > 1.0f)
+            arg0->mField9C = 1.0f;
+        if (arg0->mField9C < -1.0f)
+            arg0->mField9C = -1.0f;
+        *(int *)&arg0->mFlags18 &= ~0x100;
+    }
+    else if (arg0->mFlags18 & 0x100)
+    {
+        f32 step = *(f32 *)((char *)arg0 + 0xA4) * arg0->mParams1C0->mSpeed94 * *(f32 *)((char *)arg0 + 0xC);
+        f32 max = arg0->mParams1C0->mAir48;
+        f32 d = step < -max ? -max : step <? max;
+        arg0->mField98 += d;
+        *(f32 *)((char *)arg0 + 0xA4) -= d;
+        arg0->mField9C = 0.0f;
+        turn = 1.0f;
+    }
+    else
+    {
+        if (arg0->mFieldCC != 0)
+            arg0->mField9C += -arg0->mField9C * arg0->mParams1C0->mAirDec58 * *(f32 *)((char *)arg0 + 0xC);
+        else
+            arg0->mField9C = 0.0f;
+        if (fabsf(arg0->mField9C) < 0.1f)
+            arg0->mField9C = 0.0f;
+        turn = 1.0f;
+    }
+    arg0->mField98 += *(f32 *)((char *)arg0 + 0xC) * arg0->mField9C * arg0->mParams1C0->mAir48 * GetSpinFactor(arg0) * fabsf(turn);
+    Vec3f g;
+    SetVec(&g, 0.0f, -9.81f, 0.0f);
+    SetVecFrom((Vec3f *)((char *)arg0->mField1CC + 0x14), &g);
+}
