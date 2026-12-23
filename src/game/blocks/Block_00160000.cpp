@@ -531,6 +531,7 @@ UnkObj1621F8 *func_001621F8(UnkObj1621F8 *arg0, Vec3f *arg1, Vec3f *arg2, FlockD
 
 #ifdef NON_MATCHING
 // 44/66 diffs: Vec3f copy and new FESub08/register allocation
+// 2026-12-23: the body was rewritten; 44 of 66 words differ (counts above are older).
 UnkObj1621F8 *func_001622F8(UnkObj1621F8 *arg0, UnkArg1622F8 *arg1, FlockDef161F38 *arg2)
 {
     Vec3f *d0 = &arg0->mField08;
@@ -552,7 +553,7 @@ UnkObj1621F8 *func_001622F8(UnkObj1621F8 *arg0, UnkArg1622F8 *arg1, FlockDef161F
         arg0->mField90 = 0x80000000U;
     arg0->mField78 = new FESub08(arg1->mField00, 0, 0);
     func_001306E8(arg0->mField78);
-    do { func_00126620(arg1->mField00, arg0, func_00163A08, 0); } while (0);
+    func_00126620(arg1->mField00, arg0, func_00163A08, 0);
     return arg0;
 }
 #endif

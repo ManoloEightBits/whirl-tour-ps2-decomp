@@ -187,16 +187,14 @@ void IVP_OO_Watcher_Slot3_001D1F50(void *self, int *o)
     o[1] = 0;
 }
 
-#ifdef NON_MATCHING
-// 12/36 diffs: float constant register/store scheduling. The game stores in source order after loading every constant;
-// ours moves the 0x08 and 0x18 stores (the constants used twice) to the end. Tried (2026-12-20): 155 positions of those
-// two stores (best 9/36) and do { } while (0) around one or two stores (try_wraps.py --each 2).
 UnkObj1D1FA0 *func_001D1FA0(UnkObj1D1FA0 *arg0, int arg1, int arg2)
 {
     arg0->mVptr30 = data_002A9D28;
     arg0->mField00 = arg2;
     arg0->mField04 = arg1;
+    arg0->mField24 = 0.5f;
     arg0->mField1C = 1.0f;
+    arg0->mField2C = 0.1f;
     arg0->mField20 = 5.0f;
     arg0->mField28 = 15.0f;
     arg0->mField08 = 0.5f;
@@ -204,11 +202,8 @@ UnkObj1D1FA0 *func_001D1FA0(UnkObj1D1FA0 *arg0, int arg1, int arg2)
     arg0->mField10 = 0.8f;
     arg0->mField14 = 10.0f;
     arg0->mField18 = 0.1f;
-    arg0->mField24 = 0.5f;
-    arg0->mField2C = 0.1f;
     return arg0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x001D2058: 62 of 67 diffs — float reg/scheduling in c1/c2 inline getters.
@@ -507,15 +502,19 @@ struct UnkObj1D09C8
 #ifdef NON_MATCHING
 // 0x001D09C8: 24 of 32 diffs
 int func_001D0678(int, void *, void *, int, int); // 0x001D0678
+// 2026-12-23: the body was rewritten; 23 of 33 words differ (counts above are older).
 void func_001D09C8(UnkObj1D09C8 **arg0)
 {
     UnkObj1D09C8 *a2 = *arg0;
-    int a3 = a2->mBits10;
-    char *v1 = (char *)a2 + a3 * 0x1C + 0x18;
+    u8 a3 = a2->mBits10;
+    char *v1 = (char *)a2 + (a3 * 0x1C + 0x18);
+    char *s;
     if (*(s16 *)(v1 + 0x1A) != 5)
-        v1 = (char *)a2 + (a3 ^ 1) * 0x1C + 0x18;
-    *(int *)(v1 + 0x14) = func_001D0678(*(int *)(v1 + 0x14), arg0 + 4, a2, a3, 0x1C);
-    *(s16 *)(v1 + 0x1A) = 2;
+        s = (char *)a2 + ((a3 ^ 1) * 0x1C + 0x18);
+    else
+        s = v1;
+    *(int *)(s + 0x14) = func_001D0678(*(int *)(s + 0x14), arg0 + 4, a2, a3, 0x1C);
+    *(s16 *)(s + 0x1A) = 2;
 }
 #endif
 
@@ -721,19 +720,21 @@ int func_001D3DF0(char *arg0, const f32 *arg1, f32 arg2)
 
 #ifdef NON_MATCHING
 // 0x001D3F30: still differs from the game.
+// 2026-12-23: the body was rewritten; 4 of 59 words differ (counts above are older).
 int func_001D3F30(char *arg0, const f32 *arg1, f32 arg2)
 {
     f32 *start = (f32 *)(arg0 + 0x10);
     VuVec d, c;
-    f32 x = arg1[0] - start[0];
     f32 y = arg1[1] - start[1];
     f32 z = arg1[2] - start[2];
+    f32 sx = start[0];
+    f32 x = arg1[0] - sx;
+    f32 r2 = arg2 * arg2;
     d.x = x;
     d.y = y;
     d.z = z;
     f32 reach = *(f32 *)(arg0 + 0x48) * 0.5f + arg2;
     f32 dist = d.x * d.x + d.y * d.y + d.z * d.z;
-    f32 r2 = arg2 * arg2;
     if (dist >= reach * reach)
         return 0;
     if (dist < r2)

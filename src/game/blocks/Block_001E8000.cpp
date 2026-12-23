@@ -270,34 +270,34 @@ struct UnkObj1E9CF0
     f32 *mVec10;    // 0x10
 };
 
+static inline f32 *Row1E9CF0(UnkObj1E9CF0 *m, int row)
+{
+    return &m->mMat0C[row * m->mStride08];
+}
+
 #ifdef NON_MATCHING
 // 0x001E9CF0: still differs from the game.
+// 2026-12-23: the body was rewritten; 20 of 46 words differ (counts above are older).
 void func_001E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2)
 {
-    int stride = arg0->mStride08;
-    f32 *base = arg0->mMat0C;
-    f32 *r1 = base + arg1 * stride;
+    f32 *r2 = Row1E9CF0(arg0, arg2);
+    f32 *r1 = Row1E9CF0(arg0, arg1);
     int n = arg0->mCols04;
-    f32 *r2 = base + arg2 * stride;
     while (n > 0)
     {
         n -= 4;
         f32 t0 = r1[0];
-        f32 u0 = r2[0];
+        r1[0] = r2[0];
         r2[0] = t0;
-        r1[0] = u0;
         f32 t1 = r1[1];
-        f32 u1 = r2[1];
+        r1[1] = r2[1];
         r2[1] = t1;
-        r1[1] = u1;
         f32 t2 = r1[2];
-        f32 u2 = r2[2];
+        r1[2] = r2[2];
         r2[2] = t2;
-        r1[2] = u2;
         f32 t3 = r1[3];
-        f32 u3 = r2[3];
+        r1[3] = r2[3];
         r2[3] = t3;
-        r1[3] = u3;
         r2 += 4;
         r1 += 4;
     }
@@ -422,15 +422,23 @@ struct UnkSub1EB340
 };
 
 #ifdef NON_MATCHING
+// 2026-12-23: the body was rewritten; 4 of 28 words differ (counts above are older).
 void func_001EB340(void *arg0Void)
 {
-    char *arg0 = (char *)arg0Void;
-    while (*(u16 *)(arg0 + 0x30) != 0)
+    do
     {
-        UnkElem1EB340 *arr = *(UnkElem1EB340 **)(arg0 + 0x24);
-        UnkSub1EB340 *a3 = (UnkSub1EB340 *)arr[*(s16 *)(arg0 + 0x2E)].obj;
-        a3->Notify(arg0);
-    }
+        do
+        {
+            char *arg0 = (char *)arg0Void;
+            char *list = arg0 + 0x20;
+            while (*(u16 *)(list + 0x10) != 0)
+            {
+                UnkElem1EB340 *arr = *(UnkElem1EB340 **)(list + 4);
+                UnkSub1EB340 *a3 = (UnkSub1EB340 *)arr[*(u16 *)(list + 0xE)].obj;
+                a3->Notify(arg0);
+            }
+        } while (0);
+    } while (0);
 }
 #endif
 

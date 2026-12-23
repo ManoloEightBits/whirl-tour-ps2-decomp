@@ -757,33 +757,34 @@ int func_001C4D20(void *arg0Void, u8 *arg1, u32 arg2)
 }
 #endif
 
-#ifdef NON_MATCHING
+static inline void SetVec1C4130(f32 *v, f32 x, f32 y, f32 z)
+{
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+}
+
 void func_001C4130(void *arg0Void, u32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
 {
     char *arg0 = (char *)arg0Void;
     switch (arg1)
     {
+    case 0:
+        break;
     case 3:
-        *(f32 *)(arg0 + 0x14) = fparg0;
-        *(f32 *)(arg0 + 0x18) = fparg1;
-        *(f32 *)(arg0 + 0x1C) = fparg2;
+        SetVec1C4130((f32 *)(arg0 + 0x14), fparg0, fparg1, fparg2);
         break;
     case 5:
     case 13:
-        *(f32 *)(arg0 + 0x1C) = fparg0;
-        *(f32 *)(arg0 + 0x20) = fparg1;
-        *(f32 *)(arg0 + 0x24) = fparg2;
+        SetVec1C4130((f32 *)(arg0 + 0x1C), fparg0, fparg1, fparg2);
         break;
     case 1:
     case 9:
     case 12:
-        *(f32 *)(arg0 + 4) = fparg0;
-        *(f32 *)(arg0 + 8) = fparg1;
-        *(f32 *)(arg0 + 0xC) = fparg2;
+        SetVec1C4130((f32 *)(arg0 + 4), fparg0, fparg1, fparg2);
         break;
     }
 }
-#endif
 
 struct UnkPair1C68B0
 {

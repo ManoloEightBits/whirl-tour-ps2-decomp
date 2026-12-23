@@ -3,7 +3,7 @@
 
 Usage:
   cpp_permute.py run [--min-diffs N] [--max-diffs N] [--file SUBSTR] [--only NAME|ADDR ...] [--seconds S]
-                     [--per-func S] [-w WORKERS] [--seed N]
+                     [--per-func S] [--groups] [-w WORKERS] [--seed N]
   cpp_permute.py report
   cpp_permute.py apply [--matches] NAME|ADDR ... | --all
   cpp_permute.py simplify [-w WORKERS] [NAME|ADDR ...]
@@ -656,6 +656,106 @@ def search(row, args, game, base, addresses, work, stop_at):
                 errors=errors)
 
 
+def unwrap_at(lines, e):
+    """`lines` without the do/while(0) that ends at line e."""
+    ind = indent_of(lines[e])
+    for i in range(e - 1, -1, -1):
+        if lines[i].startswith(ind + 'do') and indent_of(lines[i]) == ind:
+            k = i + 1 if lines[i].strip() == 'do {' else i + 2
+            return lines[:i] + [l[4:] if l.startswith('    ') else l for l in lines[k:e]] + lines[e + 1:]
+    return lines
+
+
+def unwrap_all(lines):
+    while True:
+        e = next((i for i, l in enumerate(lines) if l.strip() == '} while (0);'), None)
+        new = lines if e is None else unwrap_at(lines, e)
+        if new == lines:
+            return lines
+        lines = new
+
+
+def group_candidates(body):
+    """Bodies one step away: each run of neighbour statements in do/while(0), each one undone, each statement moved."""
+    lines = body.split('\n')
+    out = [unwrap_at(lines, i) for i, l in enumerate(lines) if l.strip() == '} while (0);']
+    chains, by_start = [], dict(statements(lines))
+    used = set()
+    for i in sorted(by_start):
+        if i in used:
+            continue
+        chain, j = [], i
+        while j in by_start:
+            used.add(j)
+            chain.append((j, by_start[j]))
+            j = by_start[j]
+        chains.append(chain)
+    for chain in chains:
+        for x in range(len(chain)):
+            for y in range(x, len(chain)):
+                a, b = chain[x][0], chain[y][1]
+                ind = indent_of(lines[a])
+                out.append(lines[:a] + [ind + 'do', ind + '{'] + ['    ' + l for l in lines[a:b]] + [ind + '} while (0);'] + lines[b:])
+        for a, b in chain:
+            rest = lines[:a] + lines[b:]
+            for c, _ in chain:
+                if c != a and c != b:
+                    at = c if c < a else c - (b - a)
+                    out.append(rest[:at] + lines[a:b] + rest[at:])
+        # equal groups of 2, 3 or 4 statements (one per row of a matrix, for example)
+        for n in (2, 3, 4):
+            if len(chain) >= 2 * n:
+                for first in range(len(chain) % n + 1):
+                    new, k = lines[:chain[0][0]], 0
+                    while k < len(chain):
+                        part = chain[k:k + n] if k >= first else chain[k:k + 1]
+                        text = lines[part[0][0]:part[-1][1]]
+                        if k >= first and len(part) == n:
+                            ind = indent_of(text[0])
+                            text = [ind + 'do', ind + '{'] + ['    ' + l for l in text] + [ind + '} while (0);']
+                        new, k = new + text, k + len(part)
+                    out.append(new + lines[chain[-1][1]:])
+    return ['\n'.join(l) for l in out]
+
+
+def group_search(row, args, game, base, addresses, work, stop_at):
+    """Beam search with group_candidates(), from the body as it is and from the body without its do/while(0)."""
+    rng = random.Random('%s/%s' % (args.seed, row['sym']))
+    bench = Bench(row, args, game, base, addresses, work)
+    body, first = bench.body, bench.whole(bench.body)
+    cut = bench.batch([body])[0]
+    if cut is None or cut != first:
+        return dict(row, error='the cut-down file gives other code (%s, whole file %s)' % (cut, first))
+    size = args.batch if bench.name else 1
+    end = min(stop_at, time.time() + args.per_func)
+    best, seen, tries, errors = (first[0], first[1], body), {body}, 0, 0
+    beam, todo = [(first[0], body)], ['\n'.join(unwrap_all(body.split('\n')))]
+    while best[0] and time.time() < end:
+        for _, b in beam:
+            todo += group_candidates(b)
+        fresh_ones = [c for c in dict.fromkeys(todo) if c not in seen]
+        rng.shuffle(fresh_ones)
+        todo, found = [], []
+        for k in range(0, len(fresh_ones), size):
+            if time.time() > end or not best[0]:
+                break
+            part = fresh_ones[k:k + size]
+            seen.update(part)
+            for cand, s in zip(part, bench.batch(part)):
+                tries += 1
+                if s is None:
+                    errors += 1
+                    continue
+                found.append((s[0], cand))
+                if s[0] < best[0] and (s[0] or bench.whole(cand)[0] == 0):
+                    best = (s[0], s[1], cand)
+        if not found:
+            break
+        beam = sorted(found, key=lambda p: (p[0], len(p[1])))[:4]
+    return dict(row, first=first[1], best=best[1], score=best[0], first_score=first[0], body=best[2], old=body, tries=tries,
+                errors=errors)
+
+
 def load_game(args):
     slus = verify.Elf32(args.slus)
     _, text = slus.section('.text')
@@ -676,7 +776,7 @@ def one(row, args, game, base, addresses, root, stop_at):
     work = root / ('w%d' % os.getpid())
     shutil.rmtree(work, ignore_errors=True)
     try:
-        return search(row, args, game, base, addresses, work, stop_at)
+        return (group_search if args.groups else search)(row, args, game, base, addresses, work, stop_at)
     except Exception as exc:  # one bad function must not end the batch
         return dict(row, error='%s: %s' % (type(exc).__name__, exc))
 
@@ -902,6 +1002,8 @@ def main():
     p.add_argument('--file', default='', help='only files whose path contains this text')
     p.add_argument('--only', nargs='+', help='function names or addresses')
     p.add_argument('--seconds', type=int, default=60, help='stop the whole run after this time (default 60)')
+    p.add_argument('--groups', action='store_true',
+                   help='instead of random rewrites, every group of statements in do/while(0) and every move, best first')
     p.add_argument('--per-func', type=int, default=20, help='seconds per function (default 20)')
     p.add_argument('-w', '--workers', type=int, default=max(2, (os.cpu_count() or 4) * 5 // 8))
     p.add_argument('--batch', type=int, default=40, help='candidates per compilation (default 40; methods always go one by one)')

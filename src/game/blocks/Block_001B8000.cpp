@@ -1325,7 +1325,6 @@ struct SjisRange1BAE08
 extern SjisRange1BAE08 data_0027B4D0[];
 extern u16 data_0027B4E0[];
 
-#ifdef NON_MATCHING
 void func_001BAE08(u8 *arg0, s8 *arg1)
 {
     int a5 = 0x30;
@@ -1369,7 +1368,7 @@ void func_001BAE08(u8 *arg0, s8 *arg1)
         int sjis;
         if (v1 != 0)
         {
-            sjis = data_0027B4E0[a2 - (v1 + 0x1F)];
+            sjis = (&data_0027B4E0[a2])[-(v1 + 0x1F)];
         }
         else
         {
@@ -1381,7 +1380,6 @@ void func_001BAE08(u8 *arg0, s8 *arg1)
     arg1[0] = 0;
     arg1[1] = 0;
 }
-#endif
 
 int func_001BBEB0(s8 *arg0, u8 *arg1)
 {

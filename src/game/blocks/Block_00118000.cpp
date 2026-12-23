@@ -380,16 +380,18 @@ void Destroy11A820(void *arg0)
 
 #ifdef NON_MATCHING
 // 5/57 diffs at 0x0011A940: operand order on +0x50 and +0x78 pointer arithmetic
+// 2026-12-23: the body was rewritten; 2 of 57 words differ (counts above are older).
 int func_0011A940(UnkObj11A940 *arg0, int arg1)
 {
     if (arg0 != 0)
     {
+        struct T11A940 { char pad00[0x50]; int m50[10]; int m78[10][5]; };
         int *p = (int *)((char *)arg0 + 0x50) + arg1;
         if (*p > 0)
         {
             if ((f32)(rand() % 10001) * 0.0001f <= arg0->mProb00[arg1])
             {
-                return *(int *)((char *)arg0 + (rand() % *p) * 4 + arg1 * 0x14 + 0x78);
+                return ((T11A940 *)arg0)->m78[arg1][rand() % *p];
             }
         }
     }
@@ -466,35 +468,42 @@ void func_0011A6E0(char *arg0, UnkObj198D20 *arg1, int arg2)
 
 extern "C" f32 EvalCurve1AF368__FPUcPUsii(int, void *, void *, Vec3f *);
 
-#ifdef NON_MATCHING
 void func_00118E40(void *arg0Void, int arg1)
 {
     char *arg0 = (char *)arg0Void;
-    int a0 = *(int *)(arg0 + *(u8 *)(arg0 + 0x48) * 8 + 0x38);
+    int a0 = *(int *)((int)arg0 + (*(u8 *)(arg0 + 0x48) << 3) + 0x38);
     if (a0 != 0)
     {
         Vec3f sp0;
         EvalCurve1AF368__FPUcPUsii(a0, arg0 + 0x4E, arg0 + 0x50, &sp0);
-        *(Vec3f *)(*(char **)(arg0 + 0x18) + 4) = sp0;
+        Vec3f *dst = (Vec3f *)(*(char **)(arg0 + 0x18) + 4);
+        dst->x = sp0.x;
+        dst->y = sp0.y;
+        dst->z = sp0.z;
     }
     else
     {
         Vec3f *a0_2 = *(Vec3f **)(arg0 + 0x24);
         if (a0_2 != 0 && (arg1 == 0 || (*(u16 *)(arg0 + 0x4A) & 0x100)))
         {
-            *(Vec3f *)(*(char **)(arg0 + 0x18) + 4) = *a0_2;
+            Vec3f *dst = (Vec3f *)(*(char **)(arg0 + 0x18) + 4);
+            dst->x = a0_2->x;
+            dst->y = a0_2->y;
+            dst->z = a0_2->z;
         }
     }
     if (*(u16 *)(arg0 + 0x4A) & 0x400)
     {
         f32 *v1 = (f32 *)(*(char **)(arg0 + 0x18) + 4);
         f32 *a0_3 = (f32 *)(arg0 + 0x28);
-        v1[0] += a0_3[0];
-        do { v1[1] += a0_3[1]; } while (0);
-        v1[2] += a0_3[2];
+        f32 x = v1[0] + a0_3[0];
+        f32 y = v1[1] + a0_3[1];
+        f32 z = v1[2] + a0_3[2];
+        v1[0] = x;
+        v1[1] = y;
+        v1[2] = z;
     }
 }
-#endif
 
 void func_001191D0(s8 *arg0)
 {

@@ -380,6 +380,7 @@ void func_001325D0(UnkObj1325D0 *arg0)
 // at +0x0D4 before beql $a1, $zero in the second % n loop (shifts branch offsets).
 void PlaySoundCRC141520(u32); // 0x00141520
 
+// 2026-12-23: the body was rewritten; 3 of 117 words differ (counts above are older).
 int UpdateDialog130760(void *arg0Void, FEPad *arg1Void, int arg2)
 {
     char *arg0 = (char *)arg0Void;
@@ -407,12 +408,13 @@ int UpdateDialog130760(void *arg0Void, FEPad *arg1Void, int arg2)
             int n = *(int *)(arg0 + 0xC);
             int i = 0;
             char *arr = *(char **)(arg0 + 0x10);
-        loop2:
-            int idx = (*(int *)(arg0 + 8) + 1) % n;
+            int idx;
+            do
+            {
+                idx = (*(int *)(arg0 + 8) + 1) % n;
             *(int *)(arg0 + 8) = idx;
             i++;
-            if ((*(int *)(arr + idx * 0x10) & 6) != 0 && i < n)
-                goto loop2;
+            } while ((*(int *)(arr + idx * 0x10) & 6) != 0 && i < n);
         }
     }
     int buttons = *(int *)(arg1 + 0x20);

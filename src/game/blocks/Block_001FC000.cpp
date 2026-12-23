@@ -1223,6 +1223,7 @@ struct UnkObj1FD050B
 
 #ifdef NON_MATCHING
 // 0x001FD050: 40/66 diffs — switch case tail sharing for cases 3 and 4.
+// 2026-12-23: the body was rewritten; 2 of 67 words differ (counts above are older).
 void *func_001FD050(UnkObj1FD050B *arg0, int arg1)
 {
     arg0->mField00 = 1;
@@ -1234,31 +1235,36 @@ void *func_001FD050(UnkObj1FD050B *arg0, int arg1)
     switch (arg0->mType04)
     {
     case 5:
-        break;
+        return arg0;
     case 1:
-    case 2:
         arg0->mField08 = 0;
         break;
+    case 2:
+        do
+        {
+            arg0->mField08 = 0;
+            break;
+        } while (0);
     case 3:
         arg0->mField08 = 0xA;
         arg0->mField0C = AllocZeroed20A080(0xB, 4);
-        arg0->mField20 = 0xA;
-        arg0->mField28 = 1;
-        arg0->mField2C = 2;
         arg0->mField10 = 0xA;
         arg0->mField1C = 0xA;
+        arg0->mField20 = 0xA;
+        arg0->mField28 = 1;
         arg0->mField14 = 0;
         arg0->mField18 = 0;
+        arg0->mField2C = 2;
         arg0->mField24 = 0;
         break;
     case 4:
         arg0->mField08 = 0xA;
         arg0->mField0C = AllocZeroed20A080(0xB, 4);
         *(f32 *)&arg0->mField10 = 10.0f;
+        arg0->mField1C = 0xA;
         arg0->mField20 = 0xA;
         arg0->mField28 = 1;
         arg0->mField2C = 2;
-        arg0->mField1C = 0xA;
         arg0->mField14 = 0;
         arg0->mField18 = 0;
         arg0->mField24 = 0;

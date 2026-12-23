@@ -310,18 +310,18 @@ UnkVHash20D790 *func_0020D790(UnkVHash20D790 *a, int size)
     return a;
 }
 
-#ifdef NON_MATCHING
-// NON_MATCHING 11/14: second hash constructor (flag byte 1); stores and the mask come out in another order (store_perms with wraps tried).
 UnkObj20D8F8 *func_0020D8F8(UnkObj20D8F8 *a, int b, int c)
 {
-    a->mField08 = b;
-    a->mVptr0C = &data_002ACCC0;
+    do
+    {
+        a->mVptr0C = &data_002ACCC0;
+    } while (0);
     a->mField00 = c - 1;
+    a->mField08 = b;
     a->mField04 = a->mField04 & 0xFF000000;
     ((signed char *)a)[7] = 1;
     return a;
 }
-#endif
 
 UnkObj20DD90 *func_0020DD90(UnkObj20DD90 *a, int b, int c)
 {
@@ -692,23 +692,32 @@ char *func_0020CCB8(const char *arg0)
 #endif
 
 #ifdef NON_MATCHING
+// 2026-12-23: the body was rewritten; 3 of 39 words differ (counts above are older).
 char *func_0020F148(char *arg0, char *arg1)
 {
     char *a3 = *(char **)(arg1 + 8);
     void *a5 = arg1 + 0x20;
-    void **arr = (void **)(arg0 + 0x14);
-    for (int i = 20; i >= 0; i--)
+    for (int i = 20; i != -1; i--)
     {
-        for (int j = 2; j >= 0; j--)
+        for (int j = 2; j != -1; j--)
             ;
     }
-    *(char **)(arg0 + 0) = a3;
-    *(int *)(arg0 + 4) = *(int *)(a3 + 0x9C);
-    if ((int)*(u8 *)(a3 + 0x78) >= 8)
+    void **arr = (void **)(arg0 + 0x14);
+    do
     {
-        void **p = &arr[0x14];
-        for (int k = 0x14; k >= 0; k--, p--)
-            *p = a5;
+        *(char **)(arg0 + 0) = a3;
+    } while (0);
+    *(int *)(arg0 + 4) = *(int *)(a3 + 0x9C);
+    int kind = *(u8 *)(a3 + 0x78);
+    if (kind >= 8)
+    {
+        do
+        {
+            void *b = a5;
+            void **p = &arr[0x14];
+            for (int k = 0x14; k >= 0; k--, p--)
+                *p = b;
+        } while (0);
     }
     else
     {
@@ -823,34 +832,30 @@ void func_0020C0D0(f32 *arg0)
 
 extern "C" unsigned int strlen(const char *);
 
-#ifdef NON_MATCHING
 char *func_0020CBA0(char *arg0, char *arg1)
 {
+    int i;
+    int len;
+    int start;
     if (arg1 == 0 || arg0 == 0)
         return 0;
     if (*arg1 == '/')
         return arg1;
-    int s1 = 0;
-    int len0 = (int)strlen(arg0);
-    for (int i = 0; i < len0; i++)
+    start = 0;
+    len = (int)strlen(arg0);
+    for (i = 0; i < len; i++)
     {
         if (arg0[i] == '/')
-            s1 = i + 1;
+            start = i + 1;
     }
-    int s0 = s1 + (int)strlen(arg1);
-    char *a3 = (char *)AllocZeroed20A080(1, s0 + 1);
-    for (int i = 0; i < s1; i++)
-    {
-        a3[i] = arg0[i];
-    }
-    char *a1 = arg1;
-    for (int i = s1; i < s0; i++)
-    {
-        a3[i] = *a1++;
-    }
-    return a3;
+    len = start + (int)strlen(arg1);
+    char *res = (char *)AllocZeroed20A080(1, len + 1);
+    for (i = 0; i < start; i++)
+        res[i] = arg0[i];
+    for (i = start; i < len; i++)
+        res[i] = arg1[i - start];
+    return res;
 }
-#endif
 
 void func_0020F0D8(void *arg0Void, void *arg1Void)
 {
@@ -1274,16 +1279,15 @@ s8 func_0020C708(const char *arg0, const char *arg1, int arg2)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x0020C9E8: 17 of 57 words differ
 char *func_0020C9E8(const char *fmt, ...)
 {
     char buf[10000];
     memset(buf, 0, 1000);
     sprintf(buf, "ERROR: ");
     va_list ap;
+    strlen(buf);
     va_start(ap, fmt);
-    func_00235950(buf + strlen(buf), fmt, ap);
+    func_00235950(buf, fmt, ap);
     va_end(ap);
     if (data_0027C0C4 != 0)
     {
@@ -1293,10 +1297,13 @@ char *func_0020C9E8(const char *fmt, ...)
     int len = strlen(buf) + 1;
     char *out = (char *)ActionMalloc20A060(len);
     memcpy(out, buf, len);
+    do
+    {
+        va_end(ap);
+    } while (0);
     data_0027C0C4 = (int)out;
     return out;
 }
-#endif
 
 struct UnkItem20E1A0
 {

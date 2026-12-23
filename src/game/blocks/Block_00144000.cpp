@@ -498,8 +498,16 @@ void func_00144D60(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32
 void func_001479E0(Vec3f *); // 0x001479E0
 f32 func_00147280(void *);   // 0x00147280
 
+static inline void SetVec147AC8(Vec3f *v, f32 x, f32 y, f32 z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
 #ifdef NON_MATCHING
 // 27/54 diffs: Vec3f store scheduling
+// 2026-12-23: the body was rewritten; 6 of 57 words differ (counts above are older).
 void func_00147AC8(char *arg0)
 {
     Vec3f sp0;
@@ -516,15 +524,12 @@ void func_00147AC8(char *arg0)
         target = 150.0f;
     }
     *(f32 *)(arg0 + 0xA0) += (target - *(f32 *)(arg0 + 0xA0)) * *(f32 *)(arg0 + 0x10);
-    char *p = *(char **)(arg0 + 0x9C);
-    *(int *)(p + 0) = 2;
-    *(f32 *)(p + 4) = sp0.x;
-    *(f32 *)(p + 8) = sp0.y;
-    *(f32 *)(p + 0xC) = sp0.z;
-    p = *(char **)(arg0 + 0x9C);
-    *(f32 *)(p + 0x10) = sp0.x;
-    *(f32 *)(p + 0x14) = sp0.y;
-    *(f32 *)(p + 0x18) = sp0.z + *(f32 *)(arg0 + 0xA0);
+    do
+    {
+        **(int **)(arg0 + 0x9C) = 2;
+    } while (0);
+    SetVec147AC8((Vec3f *)(*(char **)(arg0 + 0x9C) + 4), sp0.x, sp0.y, sp0.z);
+    SetVec147AC8((Vec3f *)(*(char **)(arg0 + 0x9C) + 0x10), sp0.x, sp0.y, sp0.z + *(f32 *)(arg0 + 0xA0));
 }
 #endif
 

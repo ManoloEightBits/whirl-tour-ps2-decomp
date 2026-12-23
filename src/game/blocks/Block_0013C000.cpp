@@ -203,8 +203,6 @@ struct UnkObj13C000
     void *mField1D4;           // 0x1D4
 };
 
-#ifdef NON_MATCHING
-// 0x0013C000: $s1/$s2 register assignment on arg0 vs loop counter.
 void func_0013C000(void *arg0Void)
 {
     UnkObj13C000 *arg0 = (UnkObj13C000 *)arg0Void;
@@ -226,40 +224,32 @@ void func_0013C000(void *arg0Void)
     if (arg0->mField44 != 0)
         Destroy187EE8(arg0->mField44, 3);
     if (arg0->mSlider48 != 0)
-        do { _$_8FESlider(arg0->mSlider48, 3); } while (0);
+        _$_8FESlider(arg0->mSlider48, 3);
     if (arg0->mSlider4C != 0)
         _$_8FESlider(arg0->mSlider4C, 3);
-    if (arg0->mCount74 != 0)
+    do
     {
-        u32 i = 0;
-        void **p = arg0->mArr124;
-        do
+        for (u32 i = 0; i < arg0->mCount74; i++)
         {
-            if (*p != 0)
-                DestroySoundEffect141950(*p, 3);
-            i++;
-            p++;
-        } while (i < arg0->mCount74);
-    }
-    if (arg0->mFlag50 != 0 && arg0->mCount74 != 0)
-    {
-        u32 i = 0;
-        UnkSub13C000 *p = (UnkSub13C000 *)arg0->mArrF0;
-        do
+            if (arg0->mArr124[i] != 0)
+                DestroySoundEffect141950(arg0->mArr124[i], 3);
+        }
+        if (arg0->mFlag50 != 0)
         {
-            if (p->mField20 != 0)
-                Destroy11A820(p->mField20);
-            if (p->mField00 != 0)
-                ActionMemFree191E40(p->mField00);
-            i++;
-            p = (UnkSub13C000 *)((u8 *)p + 4);
-        } while (i < arg0->mCount74);
-    }
-    glDeleteTextures(1, &arg0->mTex1CC);
+            for (u32 i = 0; i < arg0->mCount74; i++)
+            {
+                UnkSub13C000 *p = (UnkSub13C000 *)&arg0->mArrF0[i];
+                if (p->mField20 != 0)
+                    Destroy11A820(p->mField20);
+                if (p->mField00 != 0)
+                    ActionMemFree191E40(p->mField00);
+            }
+        }
+        glDeleteTextures(1, &arg0->mTex1CC);
+    } while (0);
     SceneRootDestroy198210(arg0->mField120);
     MemFree1BD978(arg0);
 }
-#endif
 
 struct UnkObj1397E0B;
 void func_00118B50(int);                 // 0x00118B50
@@ -406,9 +396,15 @@ struct UnkObj13FEB8
 
 #ifdef NON_MATCHING
 // 0x0013FEB8: still differs from the game.
+// 2026-12-23: the body was rewritten; 47 of 48 words differ (counts above are older).
 void func_0013FEB8(UnkObj13FEB8 *arg0, UnkSub13FEB8 *arg1)
 {
-    if (arg0->mField04 != 0 && arg0->mField04->mField18 != 0)
+    int v;
+    if (arg0->mField04 != 0)
+        v = (int)arg0->mField04->mField18;
+    else
+        v = 0;
+    if (v != 0)
     {
         if (arg0->mField04 != 0)
         {

@@ -435,6 +435,7 @@ extern char data_00147BB0[];
 
 #ifdef NON_MATCHING
 // 21/93 diffs: scheduling of gGameCtx262250 and 0x94/0x98 stores
+// 2026-12-23: the body was rewritten; 15 of 93 words differ (counts above are older).
 void *CreateLunarSceneObj148C68(int arg0)
 {
     char *v0 = (char *)func_001BD558__Fii(0xF0, 4);
@@ -444,8 +445,8 @@ void *CreateLunarSceneObj148C68(int arg0)
         do { *(void **)(v0 + 0x18) = data_001474A8; } while (0);
         do { *(void **)(v0 + 0x20) = data_00147BB0; } while (0);
         do { *(void **)(v0 + 0x1C) = (void *)func_001491D8; } while (0);
-        *(int *)(v0 + 0x98) = arg0;
         *(int *)(v0 + 0x94) = 0x100;
+        *(int *)(v0 + 0x98) = arg0;
         *(int *)(v0 + 0x9C) = func_00191DD8__Ffff(0.0f, 0.0f, 0.0f);
         *(f32 *)(v0 + 0xA0) = 150.0f;
         void *t = CreateTextObj198E48__FPvPCcfff(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
@@ -458,12 +459,13 @@ void *CreateLunarSceneObj148C68(int arg0)
         *(int *)(v0 + 0xC4) = ArrayCreate1BB0E0__Fi(4);
         *(int *)(v0 + 0xC8) = ArrayCreate1BB0E0__Fi(4);
         *(int *)(v0 + 0xD8) = CreateDialog130960__FiiiPvi(0, 0, 3, data_0025E6F0, 0);
+        *(int *)(v0 + 0xB4) = 0;
         *(f32 *)(v0 + 0xD4) = 0.0f;
         *(int *)(v0 + 0xD0) = 0;
-        *(int *)(v0 + 0xB4) = 0;
-        int *p = (int *)(v0 + 0xE0);
         int ptr = gGameCtx262250 + 0x648;
-        for (int i = 1; i >= 0; i--)
+        int i = 1;
+        int *p = (int *)(v0 + 0xE0);
+        for (; i >= 0; i--)
         {
             *p-- = ptr;
             ptr -= 0x98;
@@ -476,8 +478,16 @@ void *CreateLunarSceneObj148C68(int arg0)
 
 extern "C" f32 sqrtf(f32);
 
+static inline void SetVec14A4D8(Vec3f *v, f32 x, f32 y, f32 z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
 #ifdef NON_MATCHING
 // 0x0014A4D8: 36 of 115 words differ
+// 2026-12-23: the body was rewritten; 6 of 115 words differ (counts above are older).
 f32 func_0014A4D8(char *arg0, f32 *arg1)
 {
     f32 ret = 0.0f;
@@ -493,15 +503,11 @@ f32 func_0014A4D8(char *arg0, f32 *arg1)
         {
             count++;
             Vec3f *pos = (Vec3f *)((ActBody *)*(void **)(v1 + 8))->GetPtr50();
-            sp0.x += pos->x;
-            sp0.y += pos->y;
-            sp0.z += pos->z;
+            SetVec14A4D8(&sp0, sp0.x + pos->x, sp0.y + pos->y, sp0.z + pos->z);
         }
     }
     f32 inv = 1.0f / (f32)count;
-    arg1[0] = sp0.x * inv;
-    arg1[2] = sp0.z * inv;
-    arg1[1] = sp0.y * inv;
+    SetVec14A4D8((Vec3f *)arg1, sp0.x * inv, sp0.y * inv, sp0.z * inv);
     if (count >= 2)
     {
         for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)) - 1; i++)
@@ -511,9 +517,7 @@ f32 func_0014A4D8(char *arg0, f32 *arg1)
             Vec3f *p0 = (Vec3f *)((ActBody *)*(void **)(s0 + 8))->GetPtr50();
             Vec3f *p1 = (Vec3f *)((ActBody *)*(void **)(s1 + 8))->GetPtr50();
             Vec3f sp10;
-            sp10.x = p0->x - p1->x;
-            sp10.y = p0->y - p1->y;
-            sp10.z = p0->z - p1->z;
+            SetVec14A4D8(&sp10, p0->x - p1->x, p0->y - p1->y, p0->z - p1->z);
             f32 dist = sqrtf(sp10.x * sp10.x + sp10.y * sp10.y + sp10.z * sp10.z);
             if (ret < dist)
             {

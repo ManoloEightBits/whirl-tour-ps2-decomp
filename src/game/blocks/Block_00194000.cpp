@@ -1390,6 +1390,7 @@ int func_00196BC0(char *arg0, f32 *arg1, f32 fparg0)
 
 #ifdef NON_MATCHING
 // 0x00195900: 4 of 16 words differ
+// 2026-12-23: the body was rewritten; 1 of 16 words differ (counts above are older).
 void func_00195900(char *arg0)
 {
     int i = 0;
@@ -1398,9 +1399,12 @@ void func_00195900(char *arg0)
         int off = 0;
         do
         {
-            *(f32 *)(*(char **)(arg0 + 0xB0) + off) = 1.0f;
-            i++;
+            do
+            {
+                *(f32 *)(*(char **)(arg0 + 0xB0) + off) = 1.0f;
+            } while (0);
             off += 0x34;
+            i++;
         } while (i < *(int *)(arg0 + 0xAC));
     }
     *(int *)(arg0 + 0x94) = 0;

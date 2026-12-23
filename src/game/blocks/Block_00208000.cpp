@@ -549,6 +549,7 @@ struct UnkNode20AC30
 };
 
 #ifdef NON_MATCHING
+// 2026-12-23: the body was rewritten; 45 of 56 words differ (counts above are older).
 void func_0020AC30(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
@@ -563,26 +564,29 @@ void func_0020AC30(void *arg0Void)
         int a2 = ((((u32)(a5 * 0x65) >> 8) + a5 * 0x3E9) & (*(int *)(arg0 + 0) - 1));
         UnkNode20AC30 **v1 = *(UnkNode20AC30 ***)(arg0 + 0xC) + a2;
         UnkNode20AC30 *s0 = *v1;
-        UnkNode20AC30 *a3 = 0;
-        while (s0 != 0)
+        do
         {
-            if (s0->key == a5)
+            UnkNode20AC30 *a3 = 0;
+            while (s0 != 0)
             {
-                if (a3 != 0)
-                    a3->next = s0->next;
-                else
-                    do { *v1 = s0->next; } while (0);
-                if (s0 == (*(UnkNode20AC30 ***)(arg0 + 8))[a2])
+                if (s0->key == a5)
                 {
-                    do { func_0020A4C8(arg0, s0); } while (0);
+                    if (a3 != 0)
+                        a3->next = s0->next;
+                    else
+                        *v1 = s0->next;
+                    if (s0 == (*(UnkNode20AC30 ***)(arg0 + 8))[a2])
+                    {
+                        do { func_0020A4C8(arg0, s0); } while (0);
+                    }
+                    delete s0;
+                    (*(int *)(arg0 + 0x10))--;
+                    break;
                 }
-                delete s0;
-                (*(int *)(arg0 + 0x10))--;
-                break;
+                a3 = s0;
+                s0 = s0->next;
             }
-            a3 = s0;
-            s0 = s0->next;
-        }
+        } while (0);
     }
 }
 #endif
@@ -970,19 +974,21 @@ void *func_0020A910(void *arg0Void, int arg1)
     return arg0;
 }
 
-#ifdef NON_MATCHING
-// 0x0020A9A0: 39/51 diffs — bucket loop register/branch scheduling ($a0/$s0/$s2).
 void func_0020A9A0(void *arg0Void, int arg1)
 {
     UnkObj20A910 *arg0 = (UnkObj20A910 *)arg0Void;
     for (unsigned int i = 0; i < (unsigned int)arg0->mSize00; i++)
     {
-        void **n = ((void ***)arg0->mField0C)[i];
-        while (n != NULL)
+        void **first = ((void ***)arg0->mField0C)[i];
+        if (first != NULL)
         {
-            void *next = *n;
-            __builtin_delete(n);
-            n = (void **)next;
+            void **n = first;
+            do
+            {
+                void *next = *n;
+                __builtin_delete(n);
+                n = (void **)next;
+            } while (n != NULL);
         }
     }
     if (arg0->mField0C != NULL)
@@ -998,7 +1004,6 @@ void func_0020A9A0(void *arg0Void, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
-#endif
 
 f32 VecNormalize2081A0(Vec3f *arg0)
 {
@@ -1075,25 +1080,32 @@ void func_002080D0()
 }
 
 // 20/24 diffs: beql & register allocation
+// 2026-12-23: the body was rewritten; 21 of 24 words differ (counts above are older).
 void *func_00209F08(UnkArena209F70B *arg0, int arg1)
 {
     u8 *cur = (u8 *)arg0->mCur08;
     u8 *next = (u8 *)((((u64)(cur + arg1) + 0x1F) & 0xFFFFFFE0ULL));
+    void *res;
     if (next < (u8 *)arg0->mEnd0C)
     {
         arg0->mCur08 = (u32)next;
-        return cur;
+        res = cur;
     }
-    return func_0020A2E8(arg0, arg1);
+    else
+        res = func_0020A2E8(arg0, arg1);
+    return res;
 }
+
+#endif
 
 void func_00209490(void *, void *, void *, void *, int); // 0x00209490
 
-// 39/42 diffs: unrolled init & stack scheduling
 int func_002088C8(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3)
 {
     char sp0[0x40];
     f32 sp40[3];
+    for (int i = 2; i != -1; i--)
+        ;
     func_00209490(sp0, arg1, arg2, arg3, 0);
     int res = ((int (*)(void *, f32))func_00205C00)(sp0, 1e-10f);
     sp40[0] = -arg1[3];
@@ -1102,7 +1114,6 @@ int func_002088C8(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3)
     MatMulVec209B20(sp0, sp40, arg0);
     return res;
 }
-#endif
 
 #include "common/vu0.h"
 

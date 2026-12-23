@@ -1156,6 +1156,7 @@ UnkObj14F298 *func_0014DCF0(UnkMgr14F298 *arg0, int *arg1, int arg2)
 #endif
 
 #ifdef NON_MATCHING
+// 2026-12-23: the body was rewritten; 102 of 108 words differ (counts above are older).
 int func_0014C720(char *arg0, char *arg1)
 {
     int ret = 0;
@@ -1175,12 +1176,9 @@ int func_0014C720(char *arg0, char *arg1)
             *(s8 *)(arg0 + 0xC) = 'A';
             *(int *)(arg0 + 4) = 0;
             *(int *)(arg0 + 8) = 0;
-            u32 i = 1;
-            do
-            {
+            u32 i;
+            for (i = 1; i < 5U; i++)
                 buf[i] = '.';
-                do { i++; } while (0);
-            } while (i < 5U);
             ret = 1;
             buf[i] = 0;
         }
@@ -1279,17 +1277,19 @@ void *func_0014F618(int *arg0, UnkObjDef *arg1, int arg2)
 }
 
 #ifdef NON_MATCHING
+// 2026-12-23: the body was rewritten; 4 of 18 words differ (counts above are older).
 int func_0014CAF8(void *arg0Void, u32 arg1)
 {
     char *arg0 = (char *)arg0Void;
+    *(int *)(arg0 + 8) = 0;
     char *a3 = arg0 + 0xC;
     arg0[0xC] = 'A';
     do { *(u32 *)(arg0 + 4) = arg1; } while (0);
-    *(int *)(arg0 + 8) = 0;
+    char *s = a3;
     u32 i;
     for (i = 1; i < 5U; i++)
     {
-        a3[i] = '.';
+        s[i] = '.';
     }
     a3[i] = 0;
     return *(u32 *)(arg0 + 0x80) < arg1;
@@ -1542,7 +1542,6 @@ void func_0014CA00(void *arg0, void *arg1)
 }
 
 // 4/48 diffs at +0x090..+0x0A0 (lwc1/swc1 scheduling of y/z in second Vec3 copy).
-#ifdef NON_MATCHING
 extern "C" void func_0014FB08__FP6EnvObjP9UnkObjDefi(void *, int, int); // 0x0014FB08
 void func_001B2640(void *, void *);                          // 0x001B2640
 
@@ -1569,16 +1568,15 @@ void func_0014D950(char *arg0, char *arg1, int arg2)
     do {
         f32 *src2 = (f32 *)(arg1 + 0x50);
         f32 *dst2 = (f32 *)(arg0 + 0x80);
-        f32 z = src2[2];
         f32 y = src2[1];
+        f32 z = src2[2];
         f32 x = *(f32 *)(arg1 + 0x50);
         *(f32 *)(arg0 + 0x80) = x;
+        dst2[1] = y;
         dst2[2] = z;
-        do { dst2[1] = y; } while (0);
     } while (0);
     func_001B2640(arg0 + 0x8C, arg0 + 0x74);
 }
-#endif
 
 int func_0014FC90(char *arg0, void *arg1)
 {

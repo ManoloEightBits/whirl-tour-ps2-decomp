@@ -722,21 +722,36 @@ loop:
 }
 #endif
 
+static inline int IndexOf1F8628(char *v, int id)
+{
+    int i;
+    for (i = *(u16 *)(v + 2) - 1; i >= 0; i--)
+    {
+        if (**(int **)(*(int *)(v + 4) + i * 4) == id)
+            break;
+    }
+    return i;
+}
+
+static inline char *At1F8628(char *v, int i)
+{
+    return ((char **)*(int *)(v + 4))[i];
+}
+
+static inline void RemoveAt1F8628(char *v, int i)
+{
+    for (int k = i; k < *(u16 *)(v + 2) - 1; k++)
+        (*(int **)(v + 4))[k] = (*(int **)(v + 4))[k + 1];
+    *(u16 *)(v + 2) -= 1;
+}
+
 #ifdef NON_MATCHING
 // 0x001F8628: 62 of 66 words differ
+// 2026-12-23: the body was rewritten; 61 of 70 words differ (counts above are older).
 void func_001F8628(char *arg0, int arg1)
 {
-    char *v = arg0 + 0x1C;
-    int s0 = *(u16 *)(v + 2) - 1;
-    while (s0 >= 0)
-    {
-        if (*((int **)*(int *)(v + 4))[s0] == arg1)
-        {
-            break;
-        }
-        s0--;
-    }
-    char *s1 = ((char **)*(int *)(v + 4))[s0];
+    int s0 = IndexOf1F8628(arg0 + 0x1C, arg1);
+    char *s1 = At1F8628(arg0 + 0x1C, s0);
     if (s1 != 0)
     {
         char *s2 = s1 + 4;
@@ -748,17 +763,12 @@ void func_001F8628(char *arg0, int arg1)
                 ActionFree20A0E8(a0);
             }
             *(int *)(s2 + 4) = 0;
-            *(int *)(s1 + 4) = 0;
+            *(u16 *)(s1 + 4) = 0;
         }
         *(u16 *)(s2 + 2) = 0;
         __builtin_delete(s1);
     }
-    for (int a1 = s0; a1 < *(u16 *)(v + 2) - 1; a1++)
-    {
-        int *p = (int *)(*(int *)(v + 4) + a1 * 4);
-        p[0] = p[1];
-    }
-    *(u16 *)(v + 2) -= 1;
+    RemoveAt1F8628(arg0 + 0x1C, s0);
 }
 #endif
 

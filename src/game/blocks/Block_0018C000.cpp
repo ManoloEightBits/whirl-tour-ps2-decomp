@@ -335,17 +335,11 @@ struct Obj18D600
     char pad30[0x28];
     UnkNode **mNodes58;
 };
+// 2026-12-23: the body was rewritten; 6 of 26 words differ (counts above are older).
 void Walk18D600(Obj18D600 *arg0)
 {
-    unsigned int i = 0;
-    if (arg0->mSub2C->mCount != 0)
-    {
-        do
-        {
-            func_00193100(arg0->mNodes58[i]);
-            do { i = (i + 1) & 0xFF; } while (0);
-        } while (i < arg0->mSub2C->mCount);
-    }
+    for (u8 i = 0; i < arg0->mSub2C->mCount; i++)
+        func_00193100(arg0->mNodes58[i]);
 }
 #endif
 

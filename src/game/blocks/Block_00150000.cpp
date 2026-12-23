@@ -1292,8 +1292,30 @@ void func_00150AE0(UnkObj151978 *arg0)
 extern "C" char *strcpy(char *, const char *);
 extern "C" int sprintf(char *, const char *, ...);
 
+static inline int IsTime153668(u32 level)
+{
+    int time = 0;
+    switch (level)
+    {
+    case 0:
+    case 2:
+        time = 0;
+        break;
+    case 1:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+        time = 1;
+        break;
+    }
+    return time;
+}
+
 #ifdef NON_MATCHING
 // 53/105 diffs: base pointer & switch register allocation
+// 2026-12-23: the body was rewritten; 23 of 106 words differ (counts above are older).
 void func_00153668(int arg0, char *arg1, char *arg2)
 {
     int mode = *(int *)((char *)gGameCtx262250 + 0x18);
@@ -1310,28 +1332,9 @@ void func_00153668(int arg0, char *arg1, char *arg2)
     {
         base = *(char **)((char *)gGameCtx262250 + 0x5AC) + *(int *)((char *)gGameCtx262250 + 0x14) * 0x46C + 0x288;
     }
-    f32 *entry = (f32 *)(base + arg0 * 0x14 + 4);
+    f32 *entry = (f32 *)(base + (arg0 * 0x14 + 4));
     strcpy(arg1, (const char *)(entry + 1));
-    int is_time = 0;
-    if (*(int *)((char *)gGameCtx262250 + 0x18) == 2)
-    {
-        switch (*(u32 *)((char *)gGameCtx262250 + 0x14))
-        {
-        case 0:
-        case 2:
-            is_time = 0;
-            break;
-        case 1:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-            is_time = 1;
-            break;
-        }
-    }
-    if (is_time || *(int *)((char *)gGameCtx262250 + 0x18) == 1)
+    if ((*(int *)((char *)gGameCtx262250 + 0x18) == 2 && IsTime153668(*(u32 *)((char *)gGameCtx262250 + 0x14))) || *(int *)((char *)gGameCtx262250 + 0x18) == 1)
     {
         int cs = FloatToInt(*entry * 100.0f);
         sprintf(arg2, "%2d'%02d''%02d", cs / 6000, (cs / 100) % 60, cs % 100);

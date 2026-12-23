@@ -784,6 +784,7 @@ extern const char data_002A7968[];
 
 #ifdef NON_MATCHING
 // 0x001A99A8: 25/44 diffs — branch polarity and register allocation.
+// 2026-12-23: the body was rewritten; 32 of 39 words differ (counts above are older).
 int SOUND_GetMIHInfo(UnkObj1A99A8A *arg0, UnkObj1A9770B *arg1, unsigned int arg2)
 {
     int *p = arg0->mEntries;
@@ -797,8 +798,8 @@ int SOUND_GetMIHInfo(UnkObj1A99A8A *arg0, UnkObj1A9770B *arg1, unsigned int arg2
     arg1->mField14 = arg0->mField14;
     if (ok)
     {
-        arg1->mFieldC = p[arg2];
         return 0;
+        arg1->mFieldC = p[arg2];
     }
     printf(data_002A7928);
     printf(data_002A7948, arg1->mField8);
@@ -1106,12 +1107,13 @@ extern int data_0027B3CC;
 
 #ifdef NON_MATCHING
 // 0x001A86D0: 41/45 diffs — register allocation and -1 constant loading.
+// 2026-12-23: the body was rewritten; 15 of 50 words differ (counts above are older).
 int func_001A86D0()
 {
     UnkObj1ABC10 tmp;
     if (data_002791E4 == -1)
     {
-        do { data_0027B3C0 = -1; } while (0);
+        *(u32 *)&data_0027B3C0 = 0xFFFFFFFFU;
         return -1;
     }
     func_001A7DC0(&tmp);
@@ -1123,13 +1125,16 @@ int func_001A86D0()
     }
     if (data_0027B3C4 != data_002791F4)
     {
+        data_0027B3C0 = data_002791E4;
         data_0027B3C8 = tmp.mField0;
         data_0027B3CC = tmp.mField8;
-        data_0027B3C0 = data_002791E4;
         data_0027B3C4 = data_002791F4;
         return 1;
     }
-    return -1;
+    do
+    {
+        return -1;
+    } while (0);
 }
 #endif
 
@@ -1608,8 +1613,6 @@ extern const char data_002A7648[];
 extern const char data_002A7668[];
 extern const char data_002A76A0[];
 
-#ifdef NON_MATCHING
-// 0x001AA2D0: 19/33 diffs — branch polarity and frame size.
 int SOUND_PlayStreamFromSFX(int arg0, int arg1, int arg2, unsigned int arg3)
 {
     if (arg3 >= 2U)
@@ -1619,10 +1622,9 @@ int SOUND_PlayStreamFromSFX(int arg0, int arg1, int arg2, unsigned int arg3)
         printf(data_002A76A0);
         return -1;
     }
-    SOUND_PlayStream(0, 0, 0, 0, 0, 0, arg3, 0, 0x80);
+    SOUND_PlayStream(arg0, arg1, arg2, 0, 0, 0, arg3, 0, 0x80);
     return arg1;
 }
-#endif
 
 extern const char data_002A7610[];
 extern const char data_002A7628[];

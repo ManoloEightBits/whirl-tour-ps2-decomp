@@ -645,16 +645,15 @@ void ActionMemFree191768(void *arg0)
     MemFree1BD978(arg0);
 }
 
-#ifdef NON_MATCHING
-// 0x001917C8: game copies the object pointer into several registers (daddu) between the stores; 4 variants (local pointers, asm barriers, do/while) did not reproduce it
 void func_001917C8(Obj1917C8 *arg0, int arg1, float f0, float f1, float f2)
 {
-    char *p = (char *)arg0 + (arg1 - 1) * 0x10;
-    ((Obj1917C8 *)p)->mField50 = f0;
-    ((Obj1917C8 *)p)->mField54 = f1;
-    ((Obj1917C8 *)p)->mField58 = f2;
+    struct Row1917C8 { f32 x, y, z, w; };
+    struct Rows1917C8 { char pad00[0x50]; Row1917C8 m50[8]; };
+    Rows1917C8 *r = (Rows1917C8 *)arg0;
+    r->m50[arg1 - 1].x = f0;
+    r->m50[arg1 - 1].y = f1;
+    r->m50[arg1 - 1].z = f2;
 }
-#endif
 
 void UnkLevels1917F0::Set1917F0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k, f32 l)
 {

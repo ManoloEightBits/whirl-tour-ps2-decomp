@@ -359,18 +359,20 @@ void func_001CB270(void *arg0Void, void *arg1Void)
 
 extern "C" void func_001C9CF8(void *, f32, f32);
 
-#ifdef NON_MATCHING
 void func_001CB360(void *arg0Void, f32 fparg0)
 {
     char *arg0 = (char *)arg0Void;
     char *v1 = *(char **)(arg0 + 0x28);
     char *a1 = *(char **)(arg0 + 0x44);
-    if ((*(int *)(v1 + 0x78) & 7) == 0)
+    if ((*(u8 *)(v1 + 0x78) & 7) == 0)
     {
-        func_001C9CF8(a1, 0.0f, fparg0);
-        return;
+        func_001C9CF8(arg0, 0.0f, fparg0);
     }
-    if ((*(int *)(a1 + 0x78) & 7) != 0)
+    else if ((*(u8 *)(a1 + 0x78) & 7) == 0)
+    {
+        func_001C9CF8(arg0, fparg0, 0.0f);
+    }
+    else
     {
         char *v1_2 = *(char **)(v1 + 0x9C);
         char *v0 = *(char **)(a1 + 0x9C);
@@ -379,12 +381,9 @@ void func_001CB360(void *arg0Void, f32 fparg0)
         f32 f13_2 = f13 + (f12 * 0.1f);
         f32 f12_2 = f12 + (f13 * 0.1f);
         f32 f0 = fparg0 / (f12_2 + f13_2);
-        func_001C9CF8(a1, f0 * f12_2, f0 * f13_2);
-        return;
+        func_001C9CF8(arg0, f0 * f12_2, f0 * f13_2);
     }
-    func_001C9CF8(a1, fparg0, 0.0f);
 }
-#endif
 
 extern "C" void func_001CA068(void *, void *);
 
@@ -415,8 +414,6 @@ struct UnkNode1CA8C8
     UnkParent1CA8C8 *mParent10;
 };
 
-#ifdef NON_MATCHING
-// 3/14 diffs each: $v0/$v1 swap in else branch.
 void func_001CA8C8(UnkNode1CA8C8 *arg0)
 {
     if (arg0->mNext08 != 0)
@@ -424,7 +421,10 @@ void func_001CA8C8(UnkNode1CA8C8 *arg0)
     if (arg0->mPrev0C != 0)
         arg0->mPrev0C->mNext08 = arg0->mNext08;
     else
-        arg0->mParent10->mHead20 = arg0->mNext08;
+    {
+        UnkNode1CA8C8 *n = arg0->mNext08;
+        arg0->mParent10->mHead20 = n;
+    }
 }
 
 void func_001CA928(UnkNode1CA8C8 *arg0)
@@ -434,9 +434,11 @@ void func_001CA928(UnkNode1CA8C8 *arg0)
     if (arg0->mPrev0C != 0)
         arg0->mPrev0C->mNext08 = arg0->mNext08;
     else
-        arg0->mParent10->mHead24 = arg0->mNext08;
+    {
+        UnkNode1CA8C8 *n = arg0->mNext08;
+        arg0->mParent10->mHead24 = n;
+    }
 }
-#endif
 
 extern "C" void *memset(void *, int, u32);
 
@@ -517,18 +519,16 @@ void func_001CA690(u8 *arg0, int arg1, s16 arg2)
 struct UnkTime1CA988 { f32 a, b; };
 int func_0020AD18(void *, void *, f32); // 0x0020AD18
 
-#ifdef NON_MATCHING
-// 0x001CA988 (33/43 diffs)
 f32 func_001CA988(void *arg0, f32 fparg0)
 {
     char *v0 = *(char **)((char *)arg0 + 0x10);
     f32 *s0 = (f32 *)(v0 + 0x44);
     UnkTime1CA988 t = *(UnkTime1CA988 *)(*(char **)(v0 + 0x14) + 0x104);
-    f32 dt = (t.a - s0[0]) + (t.b - s0[1]);
+    UnkTime1CA988 u = t;
+    f32 dt = (u.a - s0[0]) + u.b - s0[1];
     *(int *)arg0 = func_0020AD18(v0 + 0x64, arg0, s0[4] + s0[2] * dt + fparg0);
     return (s0[4] - s0[5]) + (s0[2] - s0[3]) * dt;
 }
-#endif
 
 // 0x001CAA48: like func_001CA988 without the time terms; the game still copies the time at +0x104 twice to the stack
 // and never reads the copies.
@@ -602,14 +602,11 @@ void func_001CB0C8(int arg0, char *arg1)
     func_001C82E0(arg0, arg1);
 }
 
-#ifdef NON_MATCHING
-// 2/9 diffs: addu $v1/$v0 + lwc1 8($v1) vs 0($v0)
 f32 func_001CA7D8(char *arg0)
 {
-    u32 idx = (u8)(*(u64 *)(arg0 + 0x10) >> 0x36);
-    return *(f32 *)(data_0027B728 + idx * 4 + 8);
+    struct Table1CA7D8 { int pad[2]; f32 mVal08[256]; };
+    return ((Table1CA7D8 *)data_0027B728)->mVal08[(u8)(*(u64 *)(arg0 + 0x10) >> 0x36)];
 }
-#endif
 
 struct Bit64_1CAE70 {
     u64 pad : 50;
@@ -649,13 +646,13 @@ void func_001CAE70(char *arg0, char *arg1)
 
 extern "C" void func_001D5D50__FPci(int, void *);
 
-#ifdef NON_MATCHING
 void func_001CB4E0(void *arg0)
 {
     u64 v = *(u64 *)((char *)arg0 + 0x10);
     if ((v >> 0x2A) & 3)
     {
-        *(u64 *)((char *)arg0 + 0x10) = v & ~(((u64)3 << 0x2A) | 0x30000ULL);
+        *(u64 *)((char *)arg0 + 0x10) &= ~((u64)3 << 0x30);
+        *(u64 *)((char *)arg0 + 0x10) &= ~((u64)3 << 0x2A);
         int a = *(int *)(*(char **)((char *)arg0 + 0x28) + 0x1C);
         if (a != 0)
             func_001D5D50__FPci(a, arg0);
@@ -664,7 +661,6 @@ void func_001CB4E0(void *arg0)
             func_001D5D50__FPci(b, arg0);
     }
 }
-#endif
 
 #include "common/vu0.h"
 

@@ -523,13 +523,11 @@ void func_001A08E0(Obj1A0898 *arg0, unsigned int arg1)
         arg0->mField08 = 0xFFFFFFFF;
 }
 
-#ifdef NON_MATCHING
-// 0x001A0568: 0x001A0568: 12/22 differ, only registers (game: pointer in $a0, counter in $a1, lui of 0x266080 in $a1); loop forms, while/do, index vs pointer, hoisted pointer tried
 void func_001A0568()
 {
-    data_00266088 = 0x100;
     data_00266080 = 0;
     data_00266084 = 0;
+    data_00266088 = 0x100;
     Ent266090 *p = data_00266090;
     for (unsigned int i = 0; i < 0x100; i++)
     {
@@ -540,7 +538,6 @@ void func_001A0568()
         p++;
     }
 }
-#endif
 
 struct S1A05E8
 {
@@ -610,12 +607,11 @@ unsigned int func_001A04B8(int w, int h, unsigned int fmt)
 }
 #endif
 
-#ifdef NON_MATCHING
 void func_001A0720()
 {
-    data_00266088 = 0x100;
     data_00266080 = 0;
     data_00266084 = 0;
+    data_00266088 = 0x100;
     for (u32 i = 0; i < 0x100U; i++)
     {
         data_00266090[i].mField00 = 0;
@@ -624,7 +620,6 @@ void func_001A0720()
         data_00266090[i].mField0E = 0;
     }
 }
-#endif
 
 void func_001A0618(int arg0Int, int arg1)
 {

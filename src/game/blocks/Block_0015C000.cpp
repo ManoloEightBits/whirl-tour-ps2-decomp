@@ -583,6 +583,7 @@ void func_00126708(void *, int);
 
 #ifdef NON_MATCHING
 // 61/74 diffs: $s0/$s1/$s2 register allocation swap
+// 2026-12-23: the body was rewritten; 31 of 75 words differ (counts above are older).
 void func_0015D4D8(void *arg0, f32 fparg0)
 {
     char *p = (char *)arg0;
@@ -593,18 +594,15 @@ void func_0015D4D8(void *arg0, f32 fparg0)
         s0[5] -= fparg0 * 0.3f;
         return;
     }
-    u32 i = 0;
-    if (*(u8 *)(*(char **)(p + 0x1D8) + 0x1FC) != 0 && **(UnkNode ***)(p + 0x208) != 0)
-    {
-        do
-        {
-            func_00194F90((*(UnkNode ***)(p + 0x208))[i]);
-            i = (i + 1) & 0xFF;
-        } while (i < *(u8 *)(*(char **)(p + 0x1D8) + 0x1FC) && (*(UnkNode ***)(p + 0x208))[i] != 0);
-    }
+    f32 *s2 = s0;
+    do { s2[5] = 0.1f; } while (0);
+    for (u8 i = 0; i < *(u8 *)(*(char **)(p + 0x1D8) + 0x1FC) && (*(UnkNode ***)(p + 0x208))[i] != 0; i++)
+        func_00194F90((*(UnkNode ***)(p + 0x208))[i]);
     *(f32 *)(p + 0xF0) = 1.0f;
-    s0[10] = 1.0f;
-    do { s0[5] = 0.1f; } while (0);
+    do
+    {
+        s2[10] = 1.0f;
+    } while (0);
     *(int *)(p + 0x20) |= 0x20000001;
     func_00126708((void *)0xCF167BED, 0);
 }
@@ -617,19 +615,26 @@ extern "C" void RotateZ1B49F8__FP5Vec4ff(Vec4f *, f32);
 extern "C" void QuatFromAngleY1B49A0__FP5Vec4ff(Vec4f *, f32);
 extern "C" void func_001B42D8__FPvP5Vec4fT0(void *, Vec4f *, void *);
 
+static inline f32 Slot15F078(char *obj, int off)
+{
+    u8 i = *(u8 *)(obj + 0x13C);
+    return i < 4U ? *(f32 *)(obj + i * 0x1C + off) : 0.0f;
+}
+
 #ifdef NON_MATCHING
 // 0x0015F078: 28/56. The object is the second argument (the game reads $a1; found by callee_sigs.py), and the
 // game keeps &sp10 and &sp20 in $s3/$s1 across the calls. It reads the u8 at 0x13C once per angle (ours twice).
 // Tried: an index local per angle, a block per angle, if/else, an inline helper.
+// 2026-12-23: the body was rewritten; 39 of 54 words differ (counts above are older).
 void func_0015F078(void *arg0, void *arg1Void)
 {
     char *arg1 = (char *)arg1Void;
     void *s2 = SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(*(void **)(arg1 + 0x15C))), *(int *)(arg1 + 0x158));
     Vec4f sp0, sp10, sp20;
-    Vec4f *p10 = &sp10;
-    Vec4f *p20 = &sp20;
-    RotateZ1B49F8__FP5Vec4ff(p10, (*(u8 *)(arg1 + 0x13C) < 4U) ? *(f32 *)(arg1 + *(u8 *)(arg1 + 0x13C) * 0x1C + 0x38) : 0.0f);
-    QuatFromAngleY1B49A0__FP5Vec4ff(p20, (*(u8 *)(arg1 + 0x13C) < 4U) ? *(f32 *)(arg1 + *(u8 *)(arg1 + 0x13C) * 0x1C + 0x3C) : 0.0f);
+    Vec4f *p10;
+    Vec4f *p20;
+    RotateZ1B49F8__FP5Vec4ff(p10 = &sp10, Slot15F078(arg1, 0x38));
+    QuatFromAngleY1B49A0__FP5Vec4ff(p20 = &sp20, Slot15F078(arg1, 0x3C));
     func_001B42D8__FPvP5Vec4fT0(&sp0, p20, p10);
     func_001B42D8__FPvP5Vec4fT0(s2, &sp0, s2);
 }
@@ -783,6 +788,7 @@ f32 func_0015EC10(void *arg0)
 
 #ifdef NON_MATCHING
 // 0x0015F158: 25/44 diffs — u8 index CSE into Sub28 array.
+// 2026-12-23: the body was rewritten; 11 of 43 words differ (counts above are older).
 void func_0015F158(char *arg0)
 {
     Vec3f sp0;
@@ -791,10 +797,13 @@ void func_0015F158(char *arg0)
 
     *(int *)(arg0 + 0x20) &= ~2;
     Mat4x4Mul1B3EC8(&mat, *(const Mat4x4f **)(arg0 + 0x130), (const Mat4x4f *)(arg0 + 0xB0));
+    char *pos = (char *)&mat + 0x30;
     u8 idx = *(u8 *)(arg0 + 0x13C);
-    void *a2 = (idx < 4U) ? (void *)(arg0 + idx * 0x1C + 0x28) : 0;
-    f32 d = (*(u8 *)(arg0 + 0x13C) < 4U) ? *(f32 *)(arg0 + *(u8 *)(arg0 + 0x13C) * 0x1C + 0x34) : 1e7f;
-    func_0015D938(arg0, (char *)&mat + 0x30, a2, (f32 *)&sp50, &sp0, sqrtf(d));
+    void *a2 = (idx < 4U) ? (void *)(arg0 + (idx * 0x1C + 0x28)) : 0;
+    u8 idx2 = *(u8 *)(arg0 + 0x13C);
+    f32 d = (idx2 < 4U) ? *(f32 *)(arg0 + idx2 * 0x1C + 0x34) : 1e7f;
+    f32 r = sqrtf(d);
+    func_0015D938(arg0, pos, a2, (f32 *)&sp50, &sp0, r);
 }
 #endif
 

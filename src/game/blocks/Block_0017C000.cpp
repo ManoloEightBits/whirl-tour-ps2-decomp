@@ -20,30 +20,16 @@ struct UnkObj17F578
     int mField518;      // 0x518
 };
 
-#ifdef NON_MATCHING
-// 0x0017F578: still differs from the game.
 void func_0017F578(UnkObj17F578 *arg0)
 {
     if (arg0->mField518 != 0)
     {
-        f32 target = arg0->mField98;
         int s1 = 0;
-        while (__builtin_fabsf(target - arg0->mField510) >= 2.6179938f)
+        while (__builtin_fabsf(arg0->mField98 - arg0->mField510) >= 2.6179938f)
         {
-            do { s1 = -1; } while (0);
-            if (arg0->mField510 < target)
-            {
-                do { s1 = 1; } while (0);
-            }
+            s1 = (arg0->mField510 < arg0->mField98) ? 1 : -1;
             arg0->mField500->mField298++;
-            if (target - arg0->mField510 >= 0.0f)
-            {
-                arg0->mField510 += 3.1415927f;
-            }
-            else
-            {
-                arg0->mField510 += -3.1415927f;
-            }
+            arg0->mField510 += (arg0->mField98 - arg0->mField510) >= 0.0f ? 3.1415927f : -3.1415927f;
         }
         if (s1 != 0)
         {
@@ -55,7 +41,6 @@ void func_0017F578(UnkObj17F578 *arg0)
         }
     }
 }
-#endif
 
 extern "C" {
 int func_0011A570__FPv(void *);
@@ -81,103 +66,6 @@ void Action1B8908__9AnimModel(void *);
 void SetField54__9AnimModelf(void *, f32);
 }
 
-#ifdef NON_MATCHING
-// 0x0017FBF8, 0x0017FA90: same fabsf(target - angle) loop as 0x0017F578; float reg/sched diffs.
-void func_0017FBF8(void *arg0Void, void *arg1Void)
-{
-    char *arg0 = (char *)arg0Void;
-    char *arg1 = (char *)arg1Void;
-    Action1B88F0__9AnimModel(*(void **)(arg1 + 0x1A0));
-    Action1B8908__9AnimModel(*(void **)(arg1 + 0x1A0));
-    SetField54__9AnimModelf(*(void **)(arg1 + 0x1A0), 1.0f);
-    *(int *)(arg0 + 4) &= 0xC7FFFFFF;
-    do { *(int *)(arg1 + 0x18) &= ~0x180; } while (0);
-    *(int *)(arg1 + 0x5E0) = 0;
-    *(int *)(*(char **)(arg1 + 0x1CC) + 4) &= ~7;
-    if (*(int *)(arg1 + 0x518) != 0)
-    {
-        f32 target = *(f32 *)(arg1 + 0x98);
-        f32 f1 = *(f32 *)(arg1 + 0x510);
-        int s0 = 0;
-        while (__builtin_fabsf(target - f1) >= 2.6179938f)
-        {
-            do { s0 = -1; } while (0);
-            if (f1 < target)
-            {
-                s0 = 1;
-            }
-            (*(int *)(*(char **)(arg1 + 0x500) + 0x298))++;
-            if (target - *(f32 *)(arg1 + 0x510) >= 0.0f)
-            {
-                f1 = *(f32 *)(arg1 + 0x510) + 3.1415927f;
-            }
-            else
-            {
-                f1 = *(f32 *)(arg1 + 0x510) + -3.1415927f;
-            }
-            *(f32 *)(arg1 + 0x510) = f1;
-        }
-        if (s0 != 0)
-        {
-            int v0 = *(int *)(arg1 + 0x514);
-            if (v0 != 0 && v0 != s0)
-            {
-                ((UnkObj186040 *)*(void **)(arg1 + 0x500))->Method186040();
-            }
-            *(int *)(arg1 + 0x514) = s0;
-        }
-    }
-}
-
-void func_0017FA90(void *arg0Void, void *arg1Void)
-{
-    char *arg0 = (char *)arg0Void;
-    char *arg1 = (char *)arg1Void;
-    do { *(int *)(arg0 + 4) &= 0xC7FFFFFF; } while (0);
-    *(int *)(arg0 + 4) &= ~0x800000;
-    Action1B88F0__9AnimModel(*(void **)(arg1 + 0x1A0));
-    Action1B8908__9AnimModel(*(void **)(arg1 + 0x1A0));
-    *(int *)(arg1 + 0x620) = 0;
-    *(f32 *)(arg1 + 0x624) = 1.0f;
-    SetField54__9AnimModelf(*(void **)(arg1 + 0x1A0), 1.0f);
-    if (*(int *)(arg1 + 0x518) != 0)
-    {
-        f32 f1 = *(f32 *)(arg1 + 0x510);
-        int s1 = 0;
-        if (__builtin_fabsf(*(f32 *)(arg1 + 0x98) - f1) >= 2.6179938f)
-        {
-            do
-            {
-                s1 = -1;
-                if (f1 < *(f32 *)(arg1 + 0x98))
-                {
-                    s1 = 1;
-                }
-                (*(int *)(*(char **)(arg1 + 0x500) + 0x298))++;
-                f32 t = *(f32 *)(arg1 + 0x510);
-                if (!((*(f32 *)(arg1 + 0x98) - t) >= 0.0f))
-                {
-                    f1 = t + -3.1415927f;
-                }
-                else
-                {
-                    f1 = t + 3.1415927f;
-                }
-                *(f32 *)(arg1 + 0x510) = f1;
-            } while (__builtin_fabsf(*(f32 *)(arg1 + 0x98) - f1) >= 2.6179938f);
-        }
-        if (s1 != 0)
-        {
-            int v0 = *(int *)(arg1 + 0x514);
-            if (v0 != 0 && v0 != s1)
-            {
-                ((UnkObj186040 *)*(void **)(arg1 + 0x500))->Method186040();
-            }
-            *(int *)(arg1 + 0x514) = s1;
-        }
-    }
-}
-#endif
 
 extern "C" {
 int func_001259C8__Fi(int);

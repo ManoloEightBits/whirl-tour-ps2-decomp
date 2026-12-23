@@ -412,8 +412,6 @@ struct UnkObj203670
     f32 mField34;       // 0x34
 };
 
-#ifdef NON_MATCHING
-// 0x00203670: still differs from the game.
 UnkObj203670 *func_00203670(UnkObj203670 *arg0, int arg1, UnkArg203670 *arg2, f32 fp0, f32 fp1, f32 fp2, f32 fp3)
 {
     arg0->mVt08 = data_002AC6D8;
@@ -421,8 +419,9 @@ UnkObj203670 *func_00203670(UnkObj203670 *arg0, int arg1, UnkArg203670 *arg2, f3
     arg0->mField04 = 0;
     arg0->mVt08 = data_002AC6B8;
     UnkVec203670 *vec = (UnkVec203670 *)&arg0->mField0C;
-    vec->mData04 = 0;
+    vec->mCap00 = 0;
     vec->mCount02 = 0;
+    vec->mData04 = 0;
     void **sub = &arg0->mVt20;
     *sub = data_002AC5E0;
     arg0->mVt08 = data_002AC5F8;
@@ -433,7 +432,7 @@ UnkObj203670 *func_00203670(UnkObj203670 *arg0, int arg1, UnkArg203670 *arg2, f3
     UnkVec203670 *v = &arg2->mVec0C;
     if (v->mCount02 >= v->mCap00)
     {
-        do { GrowPtrVec20D0B0(v); } while (0);
+        GrowPtrVec20D0B0(v);
     }
     v->mData04[v->mCount02] = sub;
     v->mCount02++;
@@ -442,10 +441,9 @@ UnkObj203670 *func_00203670(UnkObj203670 *arg0, int arg1, UnkArg203670 *arg2, f3
     arg0->mField2C = fp1;
     arg0->mField30 = fp2;
     arg0->mField34 = fp3;
-    func_002037B0(arg0);
+    ((void (*)(void *, void *))func_002037B0)(arg0, arg0);
     return arg0;
 }
-#endif
 
 struct UnkVirt203888
 {

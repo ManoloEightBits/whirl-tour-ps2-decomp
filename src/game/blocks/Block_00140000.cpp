@@ -674,15 +674,16 @@ struct UnkObj1420E0
 
 #ifdef NON_MATCHING
 // 0x001420E0: $s1/$s2 register assignment on ret vs hit and sp8/spC stack order.
+// 2026-12-23: the body was rewritten; 4 of 96 words differ (counts above are older).
 int func_001420E0(UnkObj1420E0 *arg0, SoundEffect *arg1)
 {
+    int ret = 0;
     int sp0;
     f32 sp4;
-    f32 spC;
     f32 sp8;
+    f32 spC;
     f32 sp10;
     SoundEffect *sp14 = arg1;
-    int ret = 0;
 
     if (func_001425E8() < 0)
     {
@@ -690,40 +691,43 @@ int func_001420E0(UnkObj1420E0 *arg0, SoundEffect *arg1)
         if (hit != 0 && (sp14->mFlags2C & 4))
             sp14->mFlags2C = (sp14->mFlags2C | 8) & ~4;
 
-        if (arg0->mField204 != 0)
+        do
         {
-            sp10 = 1.0f;
-            sp8 = 1.0f;
-            spC = 1.0f;
-            sp4 = 0.0f;
-            func_00141D38(arg0, sp14, &sp0, &sp4, &sp8, &spC, &sp10);
-            if (sp4 > 0.0f)
+            if (arg0->mField204 != 0)
             {
-                int id = func_00141028(sp14->mSoundId28, sp4 * sp8, sp4 * spC);
-                if (id != 0)
+                sp8 = 1.0f;
+                spC = 1.0f;
+                sp4 = 0.0f;
+                sp10 = 1.0f;
+                func_00141D38(arg0, sp14, &sp0, &sp4, &sp8, &spC, &sp10);
+                if (sp4 > 0.0f)
                 {
-                    do { SetOwnedBuffer141A38__11SoundEffecti(sp14, id); } while (0);
-                    if (sp14->mFlags2C & 1)
-                        func_00141670((UnkObj141670 *)sp14->mBuffer24);
-                    if (sp0 != 0)
-                        ((void (*)(int))Nop1416B0)(sp14->mBuffer24);
-                    else
-                        ((void (*)(int))Nop1416B8)(sp14->mBuffer24);
-                    goto add_item;
+                    int id = func_00141028(sp14->mSoundId28, sp4 * sp8, sp4 * spC);
+                    if (id != 0)
+                    {
+                        do { SetOwnedBuffer141A38__11SoundEffecti(sp14, id); } while (0);
+                        if (sp14->mFlags2C & 1)
+                            ((void (*)(int, f32))func_00141670)((int)sp14->mBuffer24, *(f32 *)((char *)sp14 + 0x20));
+                        if (sp0 != 0)
+                            ((void (*)(int))Nop1416B0)(sp14->mBuffer24);
+                        else
+                            ((void (*)(int))Nop1416B8)(sp14->mBuffer24);
+                        goto add_item;
+                    }
+                }
+                if (hit != 0)
+                {
+    add_item:
+                    ArrayPushBack1BB250(arg0->mList20C, &sp14);
+                    ret = 1;
                 }
             }
-            if (hit != 0)
+            else
             {
-add_item:
                 ArrayPushBack1BB250(arg0->mList20C, &sp14);
                 ret = 1;
             }
-        }
-        else
-        {
-            ArrayPushBack1BB250(arg0->mList20C, &sp14);
-            ret = 1;
-        }
+        } while (0);
     }
     return ret;
 }

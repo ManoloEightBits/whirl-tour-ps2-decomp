@@ -590,13 +590,11 @@ struct UnkObj1D5368
     int mFieldF0;
 };
 
-#ifdef NON_MATCHING
-// 4/4 diffs: compiler folds (arg1 + 3)*4 + 0xF0 into 0xFC; game keeps addiu $a1, 3 + sw 0xF0.
 void func_001D5368(UnkObj1D5368 *arg0, int arg1)
 {
-    ((UnkObj1D5368 *)((int *)arg0 + arg1 + 3))->mFieldF0 = 0;
+    int i = arg1 + 3;
+    *(int *)((int)arg0 + (i << 2) + 0xF0) = 0;
 }
-#endif
 
 struct UnkObj1D6500
 {
@@ -799,14 +797,12 @@ void func_001D5D50(char *arg0, int arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
 void func_001D53C8(char *arg0, int arg1, int arg2, f32 fparg0)
 {
-    char *p = arg0 + (arg1 + 3) * 4;
-    *(f32 *)(p + 0x150) = fparg0;
-    *(int *)(p + 0x138) = arg2;
+    struct O1D53C8 { char pad[0x138]; int a[6]; f32 b[6]; };
+    ((O1D53C8 *)arg0)->b[arg1 + 3] = fparg0;
+    ((O1D53C8 *)arg0)->a[arg1 + 3] = arg2;
 }
-#endif
 
 #include "common/vu0.h"
 
@@ -870,6 +866,7 @@ inline void CrossNormal1D6F40(VuVec *d, const void *a, const void *b)
 
 #ifdef NON_MATCHING
 // 0x001D6F40: still differs from the game.
+// 2026-12-23: the body was rewritten; 17 of 75 words differ (counts above are older).
 f32 func_001D6F40(char *arg0, const void *arg1, const void *arg2)
 {
     VuVec v;
@@ -881,7 +878,9 @@ f32 func_001D6F40(char *arg0, const void *arg1, const void *arg2)
     v.x = v.x * v.x * k[0];
     v.y = v.y * v.y * k[1];
     v.z = v.z * v.z * k[2];
-    return 1.0f / (*(f32 *)(arg0 + 0x4C) + Length208178__8PhysVec3(&v));
+    f32 d = *(f32 *)(arg0 + 0x4C);
+    d += Length208178__8PhysVec3(&v);
+    return 1.0f / d;
 }
 #endif
 

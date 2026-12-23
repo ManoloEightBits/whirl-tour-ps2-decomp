@@ -442,6 +442,7 @@ int func_00135CE8(UnkObj135CE8 *arg0)
 }
 
 #ifdef NON_MATCHING
+// 2026-12-23: the body was rewritten; 30 of 41 words differ (counts above are older).
 void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
 {
     if (arg0->mField2C != 0)
@@ -449,12 +450,11 @@ void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
         StopStream143170(arg0->mField2C, 4);
         do { arg0->mField2C = 0; } while (0);
     }
-    char *buf = arg0->mBuf3C;
     char *name;
     if (arg1 != 0)
-        name = strcpy(buf, arg1);
+        name = strcpy(arg0->mBuf3C, arg1);
     else
-        name = strcpy(buf, arg0->mField28->mName10);
+        name = strcpy(arg0->mBuf3C, arg0->mField28->mName10);
     void *snd = PlayVagStream143138(name, 4, rand(), 1);
     do { arg0->mField2C = snd; } while (0);
     if (snd != 0)
@@ -819,6 +819,7 @@ struct UnkObj137730
 
 #ifdef NON_MATCHING
 // 0x00137730: still differs from the game.
+// 2026-12-23: the body was rewritten; 2 of 58 words differ (counts above are older).
 void func_00137730(UnkObj137730 *arg0)
 {
     UnkSub137730_00 *s2 = arg0->mSub00;
@@ -832,8 +833,7 @@ void func_00137730(UnkObj137730 *arg0)
         int v = FindResourceOfType3_1262E0(s2->mArr18AC[i]);
         if (v != 0)
         {
-            s0->mArr58[s0->mCount54] = v;
-            s0->mCount54++;
+            do { s0->mArr58[s0->mCount54++] = v; } while (0);
             arg0->mSub1C->mFlags28 |= 1;
         }
     }
@@ -1154,6 +1154,7 @@ int func_00115908(f32);
 
 #ifdef NON_MATCHING
 // 0x00136910: 57/82 diffs; zero-init scheduling & lui hoisting of func_00136EC0.
+// 2026-12-23: the body was rewritten; 4 of 85 words differ (counts above are older).
 void *func_00136910(int arg0)
 {
     char *v0 = (char *)func_001BC9D0__FPvi((int)&func_00136628, 0x74);
@@ -1173,28 +1174,33 @@ void *func_00136910(int arg0)
             *(int *)(s0 + 0x28 + i * 4) = 0;
         }
         *(int *)(s0 + 0x18) = 0;
-        *(f32 *)(s0 + 0x40) = 0.0f;
+        f32 *v = (f32 *)(s0 + 0x40);
+        f32 zero = 0.0f;
+        v[0] = zero;
         *(int *)(s0 + 0x1C) = 0;
         *(int *)(s0 + 0x34) = 0;
         *(int *)(s0 + 0x38) = 0;
         *(int *)(s0 + 0x20) = 0;
-        *(f32 *)(s0 + 0x54) = 0.0f;
-        *(f32 *)(s0 + 0x44) = 0.0f;
-        *(f32 *)(s0 + 0x48) = 0.0f;
-        *(f32 *)(s0 + 0x50) = 0.0f;
-        *(f32 *)(s0 + 0x4C) = 0.0f;
+        v[5] = zero;
+        v[1] = zero;
+        v[2] = zero;
+        v[4] = zero;
         *(int *)(s0 + 0x3C) = 0;
+        v[3] = zero;
         *(int *)(s0 + 0x5C) = 0;
         *(int *)(s0 + 0x60) = 0;
-        *(f32 *)(s0 + 0x58) = 0.0f;
+        *(f32 *)(s0 + 0x58) = zero;
         *(int *)(s0 + 0x64) = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | ls_globe"));
         *(int *)(s0 + 0x68) = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | ls_ring"));
         *(void **)(s0 + 0x6C) = 0;
         *(int *)(s0 + 0x70) = 0;
         *(int *)(s0 + 0x1C) = func_00198090(0);
-        *(int *)(s0 + 0x18) = func_00115908(func_00150AB8());
-        *(char **)(s0 + 0x6C) = v0;
-        *(void **)(v0 + 0xC) = (void *)&func_00136EC0__FP12UnkObj136EC0;
+        do
+        {
+            *(int *)(s0 + 0x18) = func_00115908(func_00150AB8());
+            *(char **)(s0 + 0x6C) = v0;
+            *(void **)(v0 + 0xC) = (void *)&func_00136EC0__FP12UnkObj136EC0;
+        } while (0);
     }
     return s0;
 }

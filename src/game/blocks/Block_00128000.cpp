@@ -779,6 +779,7 @@ void InitWorldDb1285B0(char *arg0, int *arg1)
 
 #ifdef NON_MATCHING
 // 0x00128AF8: 61/98 diffs — float constant order and WorldSpawn loop indexing.
+// 2026-12-23: the body was rewritten; 16 of 98 words differ (counts above are older).
 void func_00128AF8(WorldDef *arg0, const char *arg1, const char *arg2, int arg3)
 {
     f32 c03 = 0.3f;
@@ -791,8 +792,11 @@ void func_00128AF8(WorldDef *arg0, const char *arg1, const char *arg2, int arg3)
     arg0->mNameCrc00 = 0;
     arg0->mBgColor1890[0] = 0.0f;
     arg0->mBgColor1890[1] = 0.0f;
-    arg0->mBgColor1890[2] = 0.0f;
-    arg0->mAmbient189C[0] = c03;
+    do
+    {
+        arg0->mBgColor1890[2] = 0.0f;
+        arg0->mAmbient189C[0] = c03;
+    } while (0);
     arg0->mAmbient189C[1] = c03;
     arg0->mFogEnabled18B4 = 0;
     arg0->mFogColor18C0[0] = 0.0f;
@@ -822,10 +826,9 @@ void func_00128AF8(WorldDef *arg0, const char *arg1, const char *arg2, int arg3)
     arg0->mStartPosD54[1][1] = 0.0f;
     do { arg0->mStartPosD54[1][2] = 0.0f; } while (0);
     arg0->mStartPosD54[1][3] = 0.0f;
-    u32 i = 0;
-    WorldSpawn *s = arg0->mSpawnsD74;
-    do
+    for (u32 i = 0; i < 32U; i++)
     {
+        WorldSpawn *s = &arg0->mSpawnsD74[i];
         s->mPos48[0] = 0.0f;
         s->mPos48[1] = 0.0f;
         s->mPos48[2] = 0.0f;
@@ -835,9 +838,7 @@ void func_00128AF8(WorldDef *arg0, const char *arg1, const char *arg2, int arg3)
         s->mPathCrc40 = 0;
         s->mName00[0] = 0;
         s->mSettings20[0] = 0;
-        i++;
-        s++;
-    } while (i < 32U);
+    }
     strcpy(arg0->mName04, arg1);
     arg0->mNameCrc00 = HashStringCRC32(arg1);
     if (strlen(arg2) != 0)

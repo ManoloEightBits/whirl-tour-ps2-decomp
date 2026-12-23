@@ -1685,16 +1685,15 @@ void func_0017F1B0(Scooter *arg0)
     glPopMatrix();
 }
 
-#ifdef NON_MATCHING
-// 0x0017FA90 / 0x0017FBF8: spin-combo loop header nop & mov.s scheduling.
 void func_0017FA90(void *arg0, Scooter *arg1)
 {
-    *(int *)((char *)arg0 + 4) &= ~0x38800000;
-    Action1B88F0__9AnimModel(arg1->mField1A0);
-    Action1B8908__9AnimModel(arg1->mField1A0);
-    *(int *)((char *)arg1 + 0x620) = 0;
-    *(f32 *)((char *)arg1 + 0x624) = 1.0f;
-    SetField54__9AnimModelf(arg1->mField1A0, 1.0f);
+        do { *(int *)((char *)arg0 + 4) &= ~0x38000000; } while (0);
+        *(int *)((char *)arg0 + 4) &= ~0x800000;
+        Action1B88F0__9AnimModel(arg1->mField1A0);
+        Action1B8908__9AnimModel(arg1->mField1A0);
+        *(int *)((char *)arg1 + 0x620) = 0;
+        *(f32 *)((char *)arg1 + 0x624) = 1.0f;
+        SetField54__9AnimModelf(arg1->mField1A0, 1.0f);
     if (arg1->mField518 != 0)
     {
         int dir = 0;
@@ -1702,14 +1701,7 @@ void func_0017FA90(void *arg0, Scooter *arg1)
         {
             dir = (arg1->mField510 < arg1->mField98) ? 1 : -1;
             *(int *)((char *)arg1->mCombo500 + 0x298) += 1;
-            if ((arg1->mField98 - arg1->mField510) >= 0.0f)
-            {
-                arg1->mField510 += 3.1415927f;
-            }
-            else
-            {
-                arg1->mField510 += -3.1415927f;
-            }
+            arg1->mField510 += (arg1->mField98 - arg1->mField510) >= 0.0f ? 3.1415927f : -3.1415927f;
         }
         if (dir != 0)
         {
@@ -1728,7 +1720,10 @@ void func_0017FBF8(void *arg0, Scooter *arg1)
     Action1B8908__9AnimModel(arg1->mField1A0);
     SetField54__9AnimModelf(arg1->mField1A0, 1.0f);
     *(int *)((char *)arg0 + 4) &= ~0x38000000;
-    *(int *)&arg1->mFlags18 &= ~0x180;
+    do
+    {
+        *(int *)&arg1->mFlags18 &= ~0x180;
+    } while (0);
     *(int *)((char *)arg1 + 0x5E0) = 0;
     *(int *)((char *)arg1->mField1CC + 4) &= ~7;
     if (arg1->mField518 != 0)
@@ -1738,14 +1733,7 @@ void func_0017FBF8(void *arg0, Scooter *arg1)
         {
             dir = (arg1->mField510 < arg1->mField98) ? 1 : -1;
             *(int *)((char *)arg1->mCombo500 + 0x298) += 1;
-            if ((arg1->mField98 - arg1->mField510) >= 0.0f)
-            {
-                arg1->mField510 += 3.1415927f;
-            }
-            else
-            {
-                arg1->mField510 += -3.1415927f;
-            }
+            arg1->mField510 += (arg1->mField98 - arg1->mField510) >= 0.0f ? 3.1415927f : -3.1415927f;
         }
         if (dir != 0)
         {
@@ -1757,7 +1745,6 @@ void func_0017FBF8(void *arg0, Scooter *arg1)
         }
     }
 }
-#endif
 
 // The velocity changes of the physics core behind Scooter+0x1CC
 static inline void AddCoreVelocity(int ctrl, const Vec3f *v)

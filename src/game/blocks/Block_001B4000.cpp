@@ -507,28 +507,24 @@ void ClearFlags1B6710(int *arg0, int arg1)
     *arg0 &= ~arg1;
 }
 
-#ifdef NON_MATCHING
-// 58/70 diffs (stack frame size -0x110 vs -0xD0 and Mat4x4Mul/Copy scheduling)
 void func_001B6830(Pose1B6830 *arg0, Mat4x4f *arg1)
 {
+    Mat4x4f sp0;
+    Mat4x4f sp40;
     for (int i = 0; i < (int)arg0->mCount02; i++)
     {
-        Mat4x4f sp0;
         Mat4x4FromQuat1B3BE8(&sp0, &arg0->mBones10[i].mPos00, &arg0->mBones10[i].mRot10);
-        u8 parent = arg0->mBones10[i].mParent1C;
-        if (parent == 0xFF)
-            Mat4x4Copy1B3900(&arg1[i], &sp0);
+        if (arg0->mBones10[i].mParent1C != 0xFF)
+            Mat4x4Mul1B3EC8(&arg1[i], &sp0, &arg1[arg0->mBones10[i].mParent1C]);
         else
-            do { Mat4x4Mul1B3EC8(&arg1[i], &sp0, &arg1[parent]); } while (0);
+            Mat4x4Copy1B3900(&arg1[i], &sp0);
     }
     for (int i = 0; i < (int)arg0->mCount02; i++)
     {
-        Mat4x4f sp40;
-        func_001B3218(&sp40, &arg1[i]);
-        Mat4x4Copy1B3900(&arg1[i], &sp40);
+        func_001B3218(&sp0, &arg1[i]);
+        Mat4x4Copy1B3900(&arg1[i], &sp0);
     }
 }
-#endif
 
 void func_001AFA08(int, u16 *, int *, f32, f32); // 0x001AFA08
 f32 EvalCurve1AF368(u8 *, u16 *, int, int);      // 0x001AF368
@@ -833,56 +829,29 @@ struct Mat4x4f_1B6D30
     f32 m[16];
 };
 
-#ifdef NON_MATCHING
-// 0x001B6D30: still differs from the game.
 void func_001B6D30(Skeleton1B7058 *arg0, Mat4x4f *arg1, Mat4x4f *arg2)
 {
     Mat4x4f_1B6D30 sp0;
     Mat4x4f_1B6D30 sp40;
-    int i = 0;
-    if (arg0->mCount02 != 0)
+    for (int i = 0; i < (int)arg0->mCount02; i++)
     {
-        Mat4x4f *dst4 = arg1;
-        Mat4x4f *dst3 = arg1;
-        void *pos = (u8 *)arg0 + 0x20;
-        SkelJoint1B6D30 *j = (SkelJoint1B6D30 *)((u8 *)arg0 + 0x10);
-        do
-        {
-            do { Mat4x4FromQuat1B3BE8(&sp0, j, pos); } while (0);
-            u8 p = j->mParent1C;
-            if (p != 0xFF)
-            {
-                Mat4x4Mul1B3EC8(dst3, (Mat4x4f *)&sp0, (Mat4x4f *)((u8 *)arg1 + (p << 6)));
-            }
-            else
-            {
-                Mat4x4Copy1B3900(dst4, (Mat4x4f *)&sp0);
-            }
-            i++;
-            dst4 = (Mat4x4f *)((u8 *)dst4 + 0x40);
-            dst3 = (Mat4x4f *)((u8 *)dst3 + 0x40);
-            pos = (u8 *)pos + 0x20;
-            j++;
-        } while (i < (int)arg0->mCount02);
+    SkelJoint1B6D30 *joints = (SkelJoint1B6D30 *)((u8 *)arg0 + 0x10);
+        Mat4x4FromQuat1B3BE8(&sp0, &joints[i], joints[i].mPos10);
+        if (joints[i].mParent1C != 0xFF)
+            Mat4x4Mul1B3EC8(&arg1[i], (Mat4x4f *)&sp0, &arg1[joints[i].mParent1C]);
+        else
+            Mat4x4Copy1B3900(&arg1[i], (Mat4x4f *)&sp0);
     }
     if (arg2 != 0)
     {
-        int k = 0;
-        if (arg0->mCount05 != 0)
+        for (int k = 0; k < (int)arg0->mCount05; k++)
         {
-            Mat4x4f *dst2 = arg2;
-            do
-            {
-                SkelJoint1B6D30 *j2 = (SkelJoint1B6D30 *)((u8 *)arg0 + ((arg0->mCount00 << 5) + 0x10) + (k << 5));
-                Mat4x4FromQuat1B3BE8(&sp40, j2, j2->mPos10);
-                k++;
-                Mat4x4Mul1B3EC8(dst2, (Mat4x4f *)&sp40, (Mat4x4f *)((u8 *)arg1 + (j2->mParent1C << 6)));
-                dst2 = (Mat4x4f *)((u8 *)dst2 + 0x40);
-            } while (k < (int)arg0->mCount05);
+            SkelJoint1B6D30 *j2 = (SkelJoint1B6D30 *)((u8 *)arg0 + ((arg0->mCount00 << 5) + 0x10) + (k << 5));
+            Mat4x4FromQuat1B3BE8(&sp40, j2, j2->mPos10);
+            Mat4x4Mul1B3EC8(&arg2[k], (Mat4x4f *)&sp40, &arg1[j2->mParent1C]);
         }
     }
 }
-#endif
 
 f32 Cos1B19E8(f32); // 0x001B19E8
 f32 Sin1B1910(f32); // 0x001B1910
@@ -1453,21 +1422,35 @@ void func_001B5CE8(char *arg0, s8 arg1)
 
 #ifdef NON_MATCHING
 // 0x001B6128: 22 of 29 words differ
+// 2026-12-23: the body was rewritten; 11 of 33 words differ (counts above are older).
 void func_001B6128(char *arg0)
 {
     char sp0 = 0;
     const char *src;
-    if (*(int *)(arg0 + 0x20) < *(int *)(arg0 + 0x24) && ++(*(int *)(arg0 + 0x20)) < *(int *)(arg0 + 0x24))
+    char *sub;
+    if (*(int *)(arg0 + 0x20) >= *(int *)(arg0 + 0x24))
     {
-        src = ((const char **)*(int *)(arg0 + 0x28))[*(int *)(arg0 + 0x20)];
+        do
+        {
+            src = &sp0;
+        } while (0);
+        sub = *(char **)(arg0 + 0x10);
+    }
+    else if (++(*(int *)(arg0 + 0x20)) >= *(int *)(arg0 + 0x24))
+    {
+        sub = *(char **)(arg0 + 0x10);
+        src = &sp0;
     }
     else
     {
-        src = &sp0;
+        src = (*(const char ***)(arg0 + 0x28))[*(int *)(arg0 + 0x20)];
+        sub = *(char **)(arg0 + 0x10);
     }
-    char *sub = *(char **)(arg0 + 0x10);
     strncpy(*(char **)(sub + 8), src, *(int *)sub);
-    *(int *)(sub + 4) = strlen(*(char **)(sub + 8));
+    do
+    {
+        *(int *)(sub + 4) = strlen(*(char **)(sub + 8));
+    } while (0);
 }
 #endif
 
@@ -1505,16 +1488,12 @@ void func_001B6358(int arg0)
 
 f32 func_001B1850(f32);
 
-#ifdef NON_MATCHING
-// 0x001B4390: 18 of 129: out and b swap $s1 and $s2. Tried: the last four stores in six forms, copies of the pointers,
-// do-while(0) around each store.
-// Mixes two quaternions along the arc between them; opposite ones turn through a perpendicular.
 void QuatSlerp1B4390(f32 *out, f32 *a, f32 *b, f32 t)
 {
     f32 dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
     f32 wa;
     f32 wb;
-    if (1.0f + dot > 0.000001f)
+    if (dot + 1.0f > 0.000001f)
     {
         if (1.0f - dot > 0.000001f)
         {
@@ -1535,12 +1514,17 @@ void QuatSlerp1B4390(f32 *out, f32 *a, f32 *b, f32 t)
     }
     else
     {
-        wa = Sin1B1910((1.0f - t) * 1.5707964f);
-        wb = Sin1B1910(t * 1.5707964f);
-        out[0] = wa * a[0] + -wb * a[1];
-        out[1] = wa * a[1] + wb * a[0];
-        out[2] = wa * a[2] + -wb * a[3];
-        do { out[3] = a[2]; } while (0);
+        do
+        {
+            wa = Sin1B1910((1.0f - t) * 1.5707964f);
+            wb = Sin1B1910(t * 1.5707964f);
+            out[0] = wa * a[0] + -wb * a[1];
+        } while (0);
+        do
+        {
+            out[1] = wa * a[1] + wb * a[0];
+            out[2] = wa * a[2] + -wb * a[3];
+            do { out[3] = a[2]; } while (0);
+        } while (0);
     }
 }
-#endif

@@ -1137,12 +1137,10 @@ void func_001C82E0(int, void *); // 0x001C82E0
 void func_001D6AC8(void *); // 0x001D6AC8
 void func_001DA308(void *); // 0x001DA308
 void func_001E10D8(void *); // 0x001E10D8
-#ifdef NON_MATCHING
-// 0x001F3C28: lwu 0x4($a0) vs ld 0x0($a0) + dsll 30 + dsra32 0 on bit 32..33 bitfield
 void func_001F3C28(UnkObj1F3C28 *arg0)
 {
     UnkSub1F3C28 *sub = arg0->mSub9C;
-    if (sub->mBits00 & 3)
+    if ((int)(*(s64 *)sub >> 2) & 3)
     {
         u8 old = sub->mField70;
         sub->mField70 = 0x21;
@@ -1154,7 +1152,6 @@ void func_001F3C28(UnkObj1F3C28 *arg0)
     }
     func_001DA308(sub);
 }
-#endif
 
 struct UnkTime1F0650 { f32 a, b; };
 extern "C" void func_001D7520__FPv(void *);
@@ -1184,8 +1181,14 @@ struct UnkElem1F3AA8
     u64 mBits10 : 2;
     u64 mPad10_1 : 16;
 };
+static inline u64 State1F3AA8(void *o)
+{
+    return (*(u64 *)((char *)o + 0x10) >> 46) & 3;
+}
+
 #ifdef NON_MATCHING
 // 0x001F3AA8: 44 of 46 diffs
+// 2026-12-23: the body was rewritten; 4 of 40 words differ (counts above are older).
 void func_001F3AA8(char *arg0)
 {
     char *cur = *(char **)(arg0 + 0x24);
@@ -1194,7 +1197,7 @@ void func_001F3AA8(char *arg0)
         char *next = *(char **)(cur + 8);
         UnkElem1F3AA8 *s1 = (UnkElem1F3AA8 *)(cur + *(s16 *)(cur + 0x18));
         func_001CF4C0(s1);
-        if (s1->mBits10 != 1)
+        if (State1F3AA8(s1) != 1)
         {
             int s0 = *(int *)(*(char **)(arg0 + 0x14) + 0x10);
             func_001CB270__FPvT0(s0, s1);
@@ -1205,40 +1208,23 @@ void func_001F3AA8(char *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x001F1CD0: 18 of 50 diffs
 void func_001F1CD0(char *arg0, UnkTime1F0650 *arg1)
 {
     UnkTime1F0650 t = *arg1;
     f32 *p = (f32 *)(arg0 + 0x64);
     p[0] -= t.a;
     p[1] -= t.b;
-    if (p[1] > 1.0f)
+    while (p[1] > 1.0f)
     {
-        f32 f0 = p[1];
-        f32 f1 = p[0];
-        do
-        {
-            f0 -= 1.0f;
-            f1 += 1.0f;
-        } while (f0 > 1.0f);
-        p[1] = f0;
-        p[0] = f1;
+        p[0] += 1.0f;
+        p[1] -= 1.0f;
     }
-    if (p[1] < 0.0f)
+    while (p[1] < 0.0f)
     {
-        f32 f2 = p[1];
-        f32 f1 = p[0];
-        do
-        {
-            f2 += 1.0f;
-            f1 -= 1.0f;
-        } while (f2 < 0.0f);
-        p[0] = f1;
-        p[1] = f2;
+        p[0] -= 1.0f;
+        p[1] += 1.0f;
     }
 }
-#endif
 
 void func_001DA308(void *); // 0x001DA308
 extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(void *, void *);
@@ -1268,19 +1254,19 @@ struct UnkNode1F2768
     UnkSub1F2768 *mSub6C;
 };
 
-#ifdef NON_MATCHING
-// 0x001F2768: 10/46 diffs — $s0/$s1/$s2 register assignment and mField10/mField24 hoisting.
 extern "C" void func_001F2768(void *arg0, int arg1)
 {
     void *a1;
     while ((a1 = *(void **)((char *)arg0 + 0x28)) != 0)
     {
         UnkNode1F2768 *s0 = (UnkNode1F2768 *)((char *)a1 + *(s16 *)((char *)a1 + 0xC));
-        UnkSub1F2768 *s1 = s0->mSub6C;
+        UnkSub1F2768 *s1;
+        do { s1 = s0->mSub6C; } while (0);
+        void *s3 = *(void **)((char *)s0->mField10 + 0xA0);
+        void *s2 = *(void **)((char *)s0->mField24 + 0xA0);
         if (arg1 == 0)
         {
-            void *s2 = *(void **)((char *)s0->mField24 + 0xA0);
-            func_001DA308(*(void **)((char *)s0->mField10 + 0xA0));
+            func_001DA308(s3);
             func_001DA308(s2);
         }
         func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(s1, s0);
@@ -1291,7 +1277,6 @@ extern "C" void func_001F2768(void *arg0, int arg1)
         }
     }
 }
-#endif
 
 int func_001CF698(void *, void *); // 0x001CF698
 void func_001C8B90(void *, int, int); // 0x001C8B90

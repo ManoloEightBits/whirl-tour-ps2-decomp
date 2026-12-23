@@ -358,6 +358,7 @@ static inline int Grow168428(UnkObj168428 *arg0)
 
 #ifdef NON_MATCHING
 // 0x00168428: still differs from the game.
+// 2026-12-23: the body was rewritten; 24 of 159 words differ (counts above are older).
 void func_00168428(UnkObj168428 *arg0, const Vec3f_168428 *arg1, const Vec3f_168428 *arg2, f32 fp0, f32 fp1)
 {
     arg0->mField04 = 0;
@@ -365,30 +366,33 @@ void func_00168428(UnkObj168428 *arg0, const Vec3f_168428 *arg1, const Vec3f_168
     {
         if (arg0->mCount0C < arg0->mCap08 || Grow168428(arg0))
         {
-            if (arg0->mField10 >= arg0->mField14)
+            do
             {
-                arg0->mField10 -= arg0->mField14;
-            }
-            else if (arg0->mCount0C >= 2)
-            {
-                arg0->mCount0C--;
-            }
-            UnkEntry168428 *e = &arg0->mPtr20[arg0->mCount0C];
-            e->mA[0] = arg1->x;
-            e->mA[1] = arg1->y;
-            e->mA[2] = arg1->z;
-            e->mB[0] = arg2->x;
-            e->mB[1] = arg2->y;
-            e->mB[2] = arg2->z;
-            UnkUV168428 *uv = &arg0->mPtr1C[arg0->mCount0C];
-            uv->u = fp0;
-            uv->v = fp1;
-            UnkCol168428 *c = &arg0->mPtr28[arg0->mCount0C];
-            do { c->r = (f32)arg0->mCount0C; } while (0);
-            c->g = 0.0f;
-            c->b = (f32)arg0->mCount0C;
-            c->a = 1.0f;
-            arg0->mCount0C++;
+                if (arg0->mField10 >= arg0->mField14)
+                {
+                    arg0->mField10 -= arg0->mField14;
+                }
+                else if (arg0->mCount0C >= 2)
+                {
+                    arg0->mCount0C--;
+                }
+                UnkEntry168428 *e = &arg0->mPtr20[arg0->mCount0C];
+                e->mA[0] = arg1->x;
+                e->mA[1] = arg1->y;
+                e->mA[2] = arg1->z;
+                e->mB[0] = arg2->x;
+                e->mB[1] = arg2->y;
+                e->mB[2] = arg2->z;
+                UnkUV168428 *uv = &arg0->mPtr1C[arg0->mCount0C];
+                uv->u = fp0;
+                uv->v = fp1;
+                UnkCol168428 *c = &arg0->mPtr28[arg0->mCount0C];
+                do { c->r = (f32)arg0->mCount0C; } while (0);
+                c->g = 0.0f;
+                c->a = (f32)arg0->mCount0C;
+                c->b = 1.0f;
+                arg0->mCount0C++;
+            } while (0);
         }
     }
 }

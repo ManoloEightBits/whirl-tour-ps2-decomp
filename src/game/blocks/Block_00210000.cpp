@@ -660,8 +660,6 @@ struct UnkObj1D16B8;
 int func_001D16B8(UnkObj1D16B8 *, int, int);
 void func_00210B58(void *, void *);
 
-#ifdef NON_MATCHING
-// 38/85 diffs at 0x00211470: register/scheduling around s1/s2 virtual calls.
 int func_00211470(int arg0, UnkArg211470 *arg1, UnkArg211470 *arg2)
 {
     UnkVt211470 **o1 = arg1->mObj84;
@@ -674,15 +672,17 @@ int func_00211470(int arg0, UnkArg211470 *arg1, UnkArg211470 *arg2)
         char *p1 = (char *)s1 + 0x10;
         char *p2 = (char *)s2 + 0x10;
         int f14 = arg1->mField14;
+        int r;
         if ((s1->mFlags08 & 3) || (s2->mFlags08 & 3))
         {
-            do { res = func_001D16B8((UnkObj1D16B8 *)__builtin_new(0xA0), f14, arg0); } while (0);
+            r = func_001D16B8((UnkObj1D16B8 *)__builtin_new(0xA0), f14, arg0);
         }
         else
         {
-            res = func_001C7010(__builtin_new(0x80), f14, arg0);
+            r = func_001C7010(__builtin_new(0x80), f14, arg0);
         }
-        func_001C7468(res, arg1, arg2, p1 + 4, p2 + 4);
+        func_001C7468(r, arg1, arg2, p1 + 4, p2 + 4);
+        res = r;
     }
     else
     {
@@ -693,7 +693,6 @@ int func_00211470(int arg0, UnkArg211470 *arg1, UnkArg211470 *arg2)
     func_00210B58(f94, (void *)res);
     return res;
 }
-#endif
 
 struct Vec2106D8
 {
@@ -1159,37 +1158,27 @@ void IVP_Collision_Delegator_Root_Mindist_Slot2_00211920(void **arg0, int arg1)
 #ifdef NON_MATCHING
 // 0x002109F0: 24 of 63 diffs
 struct UnkTime2109F0 { f32 a, b; };
+
+static inline f32 Eval2109F0(char *seg, UnkTime2109F0 t)
+{
+    return *(f32 *)(seg + 0x10) + *(f32 *)(seg + 8) * ((t.a - *(f32 *)(seg + 0)) + t.b - *(f32 *)(seg + 4));
+}
 int func_0020AD18(void *, void *, f32); // 0x0020AD18
 void func_0020B298(void *, int, void *); // 0x0020B298
+// 2026-12-23: the body was rewritten; 14 of 63 words differ (counts above are older).
 void func_002109F0(char *arg0, char *arg1, f32 fparg0)
 {
-    char *s1 = *(char **)(arg0 + 0xC);
+    char *seg = *(char **)(arg0 + 0xC);
     UnkTime2109F0 t = *(UnkTime2109F0 *)(*(char **)(*(char **)(arg0 + 0x24) + 0x14) + 0x104);
-    f32 f12, f1, f2, f0;
-    char *a0;
-    if (s1 != 0)
+    if (seg != 0)
     {
-        int a1 = *(int *)arg0;
-        char *s0 = s1 + 0x20;
-        UnkTime2109F0 sp10 = t;
-        func_0020B298(s0, a1, arg1);
-        a0 = s0;
-        f0 = sp10.a - *(f32 *)(s1 + 0);
-        f2 = *(f32 *)(s1 + 4);
-        f1 = *(f32 *)(s1 + 8);
-        f12 = *(f32 *)(s1 + 0x10);
-        *(int *)arg0 = func_0020AD18(a0, arg0, f12 + f1 * ((f0 + sp10.b) - f2) + fparg0);
+        func_0020B298(seg + 0x20, *(int *)arg0, arg1);
+        *(int *)arg0 = func_0020AD18(seg + 0x20, arg0, Eval2109F0(seg, t) + fparg0);
     }
     else
     {
         *(char **)(arg0 + 0xC) = arg1;
-        a0 = arg1 + 0x20;
-        UnkTime2109F0 sp10 = t;
-        f0 = sp10.a - *(f32 *)(arg1 + 0);
-        f2 = *(f32 *)(arg1 + 4);
-        f1 = *(f32 *)(arg1 + 8);
-        f12 = *(f32 *)(arg1 + 0x10);
-        *(int *)arg0 = func_0020AD18(a0, arg0, f12 + f1 * ((f0 + sp10.b) - f2) + fparg0);
+        *(int *)arg0 = func_0020AD18(arg1 + 0x20, arg0, Eval2109F0(arg1, t) + fparg0);
     }
 }
 #endif

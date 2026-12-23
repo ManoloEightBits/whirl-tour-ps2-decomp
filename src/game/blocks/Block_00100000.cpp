@@ -760,8 +760,6 @@ extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
 extern "C" void SceneNodeSetName197468__Fii(void *, const char *);
 extern "C" void func_001032C0();
 
-#ifdef NON_MATCHING
-// 26/36 diffs: null-check branch and delay slot scheduling
 void *CreateAimGrSceneObj103220(int arg0)
 {
     struct UnkObj103220 {
@@ -776,16 +774,19 @@ void *CreateAimGrSceneObj103220(int arg0)
     UnkObj103220 *obj = (UnkObj103220 *)func_001BD558__Fii(0xA0, 4);
     if (obj != 0)
     {
-        func_001973A0__Fifff(obj, 0.0f, 0.0f, 0.0f);
+        do
+        {
+            func_001973A0__Fifff(obj, 0.0f, 0.0f, 0.0f);
+        } while (0);
         SceneNodeSetName197468__Fii(obj, "aimgrsceneobj");
         obj->mFn20 = (void *)func_001032C0;
         obj->mFn1C = (void *)FreeMem1033C0;
         obj->mFlags14 |= 0x40;
         obj->mField94 = arg0;
+        return obj;
     }
-    return obj;
+    return 0;
 }
-#endif
 
 extern "C" void *malloc(u32);
 void free_ptr(void *) __asm__("free__Fv");
@@ -1008,7 +1009,6 @@ void func_00102858(char *arg0, char *arg1, int arg2)
 }
 #endif
 
-#ifdef NON_MATCHING
 void func_00101950(char *arg0)
 {
     Vec3f sp0;
@@ -1016,18 +1016,18 @@ void func_00101950(char *arg0)
     Vec3f sp20;
     Vec3f sp30;
     char *s1 = *(char **)(arg0 + 0xA8);
-    GetObjectTransformNow1F3F30(*(void **)(arg0 + 0x68), &sp10, &sp0);
+    GetObjectTransformNow1F3F30((void *)arg0, &sp10, &sp0);
     char *v0 = *(char **)(arg0 + 0x9C);
+    do {
     sp30.x = *(f32 *)(v0 + 0xB0);
     sp30.y = *(f32 *)(v0 + 0xB4);
     sp30.z = *(f32 *)(v0 + 0xB8);
+    } while (0);
     Vec3NormalizeScaled1B5158(&sp20, &sp30, -1.0f);
     func_001014C8(s1, &sp0, &sp20);
     *(int *)(s1 + 0x18) |= 2;
 }
-#endif
 
-#ifdef NON_MATCHING
 void func_001019D8(char *arg0)
 {
     Vec3f sp0;
@@ -1035,13 +1035,14 @@ void func_001019D8(char *arg0)
     Vec3f sp20;
     Vec3f sp30;
     char *s1 = *(char **)(arg0 + 0xA8);
-    GetObjectTransformNow1F3F30(*(void **)(arg0 + 0x68), &sp10, &sp0);
+    GetObjectTransformNow1F3F30((void *)arg0, &sp10, &sp0);
     char *v0 = *(char **)(arg0 + 0x9C);
+    do {
     sp30.x = *(f32 *)(v0 + 0xB0);
     sp30.y = *(f32 *)(v0 + 0xB4);
     sp30.z = *(f32 *)(v0 + 0xB8);
+    } while (0);
     Vec3NormalizeScaled1B5158(&sp20, &sp30, -1.0f);
     func_001014C8(s1, &sp0, &sp20);
     *(int *)(s1 + 0x18) |= 4;
 }
-#endif

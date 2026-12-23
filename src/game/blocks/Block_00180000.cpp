@@ -830,8 +830,6 @@ int UnkObj1832A0::GetField444()
     return mField444;
 }
 
-#ifdef NON_MATCHING
-// 0x001832A8: 20/84 diffs — unsigned min (val - (limit <? val)) scheduling at end.
 void func_001832A8(int arg0, int arg1)
 {
     Resource1829B8 *cur = *(Resource1829B8 **)(arg0 + 0x434);
@@ -873,13 +871,14 @@ void func_001832A8(int arg0, int arg1)
         u32 val = *(u32 *)(arg0 + 8);
         u32 limit = *obj;
         *(int *)(arg0 + 0xC) = 0;
-        u32 rem = val - (val <? limit);
+        if (val < limit)
+            limit = val;
+        u32 rem = val - limit;
         *(u32 *)(arg0 + 8) = rem;
-        func_001BDC18((UnkObj1BDC18 *)obj, rem);
+        ((void (*)(void *))func_001BDC18)(obj);
         func_0012CB58(*(UnkObj12CAD0 **)(arg0 + 0x440));
     }
 }
-#endif
 
 void UnkObj183480::Method183480()
 {
@@ -1205,6 +1204,7 @@ void Mat4x4TransformPoint1B3928(void *, f32 *, int);
 
 #ifdef NON_MATCHING
 // 0x00180880: 42/58 diffs — byte-store loop scheduling.
+// 2026-12-23: the body was rewritten; 5 of 57 words differ (counts above are older).
 void func_00180880(void *arg0Void, void *arg1Void, int arg2)
 {
     char *arg0 = (char *)arg0Void;
@@ -1212,18 +1212,24 @@ void func_00180880(void *arg0Void, void *arg1Void, int arg2)
     ((void (*)(void *, void *, f32 *))Mat4x4TransformPoint1B3928)((void *)arg2, arg1Void, (f32 *)arg0);
     Vec3f *v = (Vec3f *)(arg0 + 0xC);
     v->x = 0.0f;
-    v->z = 0.0f;
     v->y = 0.0f;
-    s8 *dst = (s8 *)(arg0 + 0x23);
-    f32 *src = (f32 *)(arg1 + 0x18);
+    v->z = 0.0f;
     *(f32 *)(arg0 + 0x1C) = *(f32 *)(arg1 + 0x14) * 0.5f;
     *(f32 *)(arg0 + 0x18) = *(f32 *)(arg1 + 0x10) * 0.5f;
-    for (u32 i = 0; i < 4U; i++, dst += 4, src += 3)
+    u8 *dst = (u8 *)(arg0 + 0x20);
+    f32 *src = (f32 *)(arg1 + 0x18);
+    for (u32 i = 0; i < 4U; i++)
     {
-        dst[-3] = (s8)(int)(src[0] * 128.0f);
-        dst[-2] = (s8)(int)(src[1] * 128.0f);
-        dst[-1] = (s8)(int)(src[2] * 128.0f);
-        dst[0] = (s8)0x80;
+        do
+        {
+            dst[i * 4 + 0] = (u8)(int)(src[i * 3 + 0] * 128.0f);
+            dst[i * 4 + 1] = (u8)(int)(src[i * 3 + 1] * 128.0f);
+        } while (0);
+        dst[i * 4 + 2] = (u8)(int)(src[i * 3 + 2] * 128.0f);
+        do
+        {
+            dst[i * 4 + 3] = 0x80;
+        } while (0);
     }
 }
 #endif
@@ -1302,25 +1308,21 @@ void func_001831F8(int arg0, int arg1, int arg2, const char *arg3)
 #endif
 
 #ifdef NON_MATCHING
+// 2026-12-23: the body was rewritten; 3 of 37 words differ (counts above are older).
 int func_001835D8(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
-    int s2 = 0;
-    AssetTable1BEAD0 **s0 = (AssetTable1BEAD0 **)(arg0 + 0xC);
-    for (u32 s1 = 0; s1 < 0x11U; s1++)
+    int ret = 0;
+    int used = 0;
+    for (u32 i = 0; i < 0x11U; i++)
     {
-        AssetTable1BEAD0 *a0 = *s0++;
+        AssetTable1BEAD0 *a0 = ((AssetTable1BEAD0 **)(arg0 + 0xC))[i];
         if (a0 != 0)
-        {
-            s2 += (a0->GetCount08() > 0);
-        }
+            used += a0->GetCount08() > 0;
     }
-    int v0 = 0;
-    if (s2 == 1)
-    {
-        v0 = (*(int *)(arg0 + 0x44) == 0) ? 0 : s2;
-    }
-    return v0;
+    if (used == 1)
+        ret = *(int *)(arg0 + 0x44) ? used : 0;
+    return ret;
 }
 #endif
 

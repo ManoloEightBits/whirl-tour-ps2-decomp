@@ -116,8 +116,6 @@ extern "C" int Action17E4B8__6Player(void *);
 extern "C" void SetScooterManualBalance__6Playerf(void *, f32);
 void func_00107BF8(void *, f32);
 
-#ifdef NON_MATCHING
-// 0x00109638: still differs from the game.
 void func_00109638(char *arg0, f32 dt)
 {
     char *sub = arg0 + 0xF8;
@@ -160,11 +158,11 @@ void func_00109638(char *arg0, f32 dt)
         }
         if (*(int *)(arg0 + 0x20) & 0x04000000)
         {
-            *(f32 *)(arg0 + 0xF0) += (f32)(rand() % 10001) * (dt * 0.0001f);
+            *(f32 *)(arg0 + 0xF0) += (f32)(rand() % 10001) * 0.0001f * dt;
         }
         else
         {
-            *(f32 *)(arg0 + 0xF0) -= (f32)(rand() % 10001) * 0.0001f * dt;
+            *(f32 *)(arg0 + 0xF0) += -((f32)(rand() % 10001) * 0.0001f) * dt;
         }
         SetScooterManualBalance__6Playerf(*(void **)(arg0 + 0x110), *(f32 *)(arg0 + 0xF0));
         func_00107BF8(arg0, dt);
@@ -178,7 +176,6 @@ void func_00109638(char *arg0, f32 dt)
         *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) | 0x20) & ~0x200;
     }
 }
-#endif
 
 extern "C" void SetScooterLipBalance__6Playerf(void *, f32);
 

@@ -807,11 +807,9 @@ struct UnkObj1DA280
     char mPad08[0x60];
     int mField68;
 };
-#ifdef NON_MATCHING
-// 0x001DA280: lwu 0x4($a0) vs ld 0x0($a0) + dsll 30 + dsra32 0 on bit 32..33 bitfield
 void func_001DA280(UnkObj1DA280 *arg0, UnkSub1DA280 *arg1)
 {
-    if ((arg0->mBits00 & 3) == 1)
+    if (((int)(*(s64 *)arg0 >> 2) & 3) == 1)
         func_0020E130(arg0->mField68, arg1->mField08);
     else
         arg0->mField68 = 0;
@@ -829,26 +827,34 @@ void func_001DA280(UnkObj1DA280 *arg0, UnkSub1DA280 *arg1)
         __builtin_delete(arg1);
     }
 }
-#endif
 
-#ifdef NON_MATCHING
-// 0x001D9968: 43 of 52 diffs
+static inline int IndexOf1D9968(char *v, int id)
+{
+    int i;
+    for (i = *(u16 *)(v + 2) - 1; i >= 0; i--)
+    {
+        if ((*(int **)(v + 4))[i] == id)
+            break;
+    }
+    return i;
+}
+
+static inline void RemoveAt1D9968(char *v, int i)
+{
+    *(u16 *)(v + 2) -= 1;
+    for (; i < *(u16 *)(v + 2); i++)
+        (*(int **)(v + 4))[i] = (*(int **)(v + 4))[i + 1];
+}
+
 void PutCoreToSleep1D71F8(void *); // 0x001D71F8
 void func_001D7B90(void *, int); // 0x001D7B90
 void func_001D9968(char *arg0, int arg1)
 {
-    int *arr = *(int **)(arg0 + 0x60);
-    int i = *(u16 *)(arg0 + 0x5E) - 1;
-    while (i >= 0 && arr[i] != arg1)
-        i--;
-    int count = *(u16 *)(arg0 + 0x5E) - 1;
-    *(u16 *)(arg0 + 0x5E) = count;
-    while (i < count)
-    {
-        arr[i] = arr[i + 1];
-        i++;
-    }
-    if (*(u16 *)(arg0 + 0x5E) == 0)
+    char *v = arg0 + 0x5C;
+    int i = IndexOf1D9968(v, arg1);
+    RemoveAt1D9968(v, i);
+    char *w = arg0 + 0x5C;
+    if (*(u16 *)(w + 2) == 0)
     {
         if (*(u8 *)(arg0 + 0x70) < 8)
             PutCoreToSleep1D71F8(arg0);
@@ -856,7 +862,6 @@ void func_001D9968(char *arg0, int arg1)
             func_001D7B90(arg0, 3);
     }
 }
-#endif
 
 struct VHashStore20DD48;
 void InitHashStore20DD48(VHashStore20DD48 *, int); // 0x0020DD48
@@ -872,12 +877,10 @@ struct UnkBits1DA150
     void *mField68;
 };
 
-#ifdef NON_MATCHING
-// 0x001DA150: 35/38 diffs — ld + dsll 30 + dsra32 0 + andi 3 bitfield extraction.
 void func_001DA150(int arg0Int, void *arg1)
 {
     UnkBits1DA150 *arg0 = (UnkBits1DA150 *)arg0Int;
-    if (arg0->b32 == 1)
+    if (((int)(*(s64 *)arg0 >> 2) & 3) == 1)
     {
         if (arg0->mField68 == 0)
         {
@@ -885,12 +888,11 @@ void func_001DA150(int arg0Int, void *arg1)
             InitHashStore20DD48(s, 2);
             arg0->mField68 = s;
         }
-        func_0020DF10(arg0->mField68, *(void **)((char *)arg1 + 8), arg1, 1);
+        ((void (*)(void *, void *, void *))func_0020DF10)(arg0->mField68, *(void **)((char *)arg1 + 8), arg1);
         return;
     }
     arg0->mField68 = arg1;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x001DBAE0: 21/34 diffs — data_0027B860 base address and store scheduling.
@@ -1110,11 +1112,11 @@ void func_001D8D40(char *arg0, const f32 *arg1, char *arg2)
 
 #ifdef NON_MATCHING
 // 0x001D9B50: still differs from the game.
+// 2026-12-23: the body was rewritten; 8 of 9 words differ (counts above are older).
 void func_001D9B50(char *arg0)
 {
     VuCopy(arg0 + 0xA0, *(char **)(arg0 + 0x1C4));
-    Quat1D9B50 q = *(Quat1D9B50 *)(*(char **)(arg0 + 0x1C4) + 0x10);
-    *(Quat1D9B50 *)(arg0 + 0xF0) = q;
+    *(Quat1D9B50 *)(arg0 + 0xF0) = *(Quat1D9B50 *)(*(char **)(arg0 + 0x1C4) + 0x10);
     *(int *)(arg0 + 0x1C4) = 0;
 }
 #endif
@@ -1358,6 +1360,7 @@ void func_001D9120(char *arg0, const f32 *arg1, const void *arg2)
 
 #ifdef NON_MATCHING
 // 0x001D9248: still differs from the game.
+// 2026-12-23: the body was rewritten; 24 of 73 words differ (counts above are older).
 void func_001D9248(char *arg0, const f32 *arg1, const void *arg2)
 {
     f32 *pos = (f32 *)(arg0 + 0x130);
@@ -1369,17 +1372,20 @@ void func_001D9248(char *arg0, const f32 *arg1, const void *arg2)
     VecCross208410(&c, &d, arg2);
     VuRowsMulVec(rot, &c, &c);
     f32 *k = (f32 *)(arg0 + 0x40);
-    c.x = k[0] * c.x;
-    c.y = k[1] * c.y;
-    c.z = k[2] * c.z;
-    f32 *w = (f32 *)(arg0 + 0x80);
-    f32 wx = w[0] + c.x;
-    f32 wy = w[1] + c.y;
-    f32 wz = w[2] + c.z;
-    w[0] = wx;
-    w[1] = wy;
-    w[2] = wz;
-    VuAddScaled(arg0 + 0x90, arg0 + 0x90, arg2, *(f32 *)(arg0 + 0x4C));
+    do
+    {
+        do
+        {
+            c.x *= k[0];
+            c.y *= k[1];
+            c.z *= k[2];
+            f32 *w = (f32 *)(arg0 + 0x80);
+            w[0] += c.x;
+            w[1] += c.y;
+            w[2] += c.z;
+        } while (0);
+        VuAddScaled(arg0 + 0x90, arg0 + 0x90, arg2, *(f32 *)(arg0 + 0x4C));
+    } while (0);
 }
 #endif
 

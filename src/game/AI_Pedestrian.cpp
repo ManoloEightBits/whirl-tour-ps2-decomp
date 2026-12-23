@@ -362,6 +362,7 @@ extern "C" void func_00106178__FPc(void *);
 
 #ifdef NON_MATCHING
 // 36/73 diffs: $v0/$v1 and Vec3f *v / core scheduling
+// 2026-12-23: the body was rewritten; 29 of 74 words differ (counts above are older).
 void AI_Pedestrian::func_00104CC8(f32 dt)
 {
     if (Action1B89A0__9AnimModel((void *)mField13C) != 7)
@@ -380,13 +381,16 @@ void AI_Pedestrian::func_00104CC8(f32 dt)
     sp0.x = core->field_0xB0.x;
     do { sp0.y = core->field_0xB0.y; } while (0);
     f32 bz = core->field_0xB0.z;
-    Vec3f *v = &mField110;
-    f32 g = dt * -9.81f;
-    f32 dot = v->x * sp0.x + v->y * sp0.y + v->z * bz;
-    sp0.z = (v->z * dot) + (g * v->z);
-    sp0.x = (v->x * dot) + (g * v->x);
-    sp0.y = (v->y * dot) + (g * v->y);
-    do { ((IP_PosCtrl *)mField158)->SetPos0C(&sp0); } while (0);
+    do
+    {
+        Vec3f *v = &mField110;
+        f32 dot = v->x * sp0.x + v->y * sp0.y + v->z * bz;
+        f32 g = dt * -9.81f;
+        sp0.z = (v->z * dot) + (g * v->z);
+        sp0.x = (v->x * dot) + (g * v->x);
+        sp0.y = (v->y * dot) + (g * v->y);
+        ((IP_PosCtrl *)mField158)->SetPos0C(&sp0);
+    } while (0);
 }
 #endif
 

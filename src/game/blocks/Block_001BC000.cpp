@@ -1689,11 +1689,8 @@ void *MemAlloc1BD958(int);
 void MemFree1BD978(void *);
 void *MemAllocAligned1BD558(int, int);
 
-#ifdef NON_MATCHING
-// 88/100 diffs at 0x001BE0C8: double null check on dst from inline ctor/helper.
-UnkObj1BE0C8 *func_001BE0C8(UnkObj1BE0C8 *arg0)
+static inline UnkObj1BE0C8 *Create1BE0C8(int align)
 {
-    int align = arg0->mAlign18;
     UnkObj1BE0C8 *dst = (UnkObj1BE0C8 *)MemAlloc1BD958(0x28);
     if (dst != 0)
     {
@@ -1705,48 +1702,67 @@ UnkObj1BE0C8 *func_001BE0C8(UnkObj1BE0C8 *arg0)
         dst->mUsed10 = 0;
         dst->mBufCap14 = 0;
         dst->mArr1C = 0;
-        do { dst->mBuf20 = 0; } while (0);
+        dst->mBuf20 = 0;
         dst->mCur24 = 0;
-        if (dst != 0)
-        {
-            dst->mField00 = arg0->mField00;
-            dst->mField04 = arg0->mField04;
-            dst->mCount08 = arg0->mCount08;
-            int cnt = arg0->mCount08;
-            int used = arg0->mUsed10;
-            int newCap = dst->mCap0C + (cnt != 0 ? cnt : 5);
-            void *newArr = MemAlloc1BD958(newCap * 0xC);
-            if (newArr != 0)
-            {
-                if (dst->mArr1C != 0)
-                {
-                    memcpy(newArr, dst->mArr1C, dst->mCount08 * 0xC);
-                    MemFree1BD978(dst->mArr1C);
-                }
-                dst->mArr1C = newArr;
-                dst->mCap0C = newCap;
-            }
-            int newBufCap = dst->mUsed10 + (used != 0 ? used : 0x400);
-            char *newBuf = (char *)MemAllocAligned1BD558(newBufCap, dst->mAlign18);
-            if (newBuf != 0)
-            {
-                if (dst->mBuf20 != 0)
-                {
-                    memcpy(newBuf, dst->mBuf20, dst->mUsed10);
-                    MemFree1BD978(dst->mBuf20);
-                }
-                dst->mBufCap14 = newBufCap;
-                dst->mBuf20 = newBuf;
-                dst->mCur24 = newBuf + dst->mUsed10;
-            }
-            memcpy(dst->mArr1C, arg0->mArr1C, arg0->mCap0C * 0xC);
-            memcpy(dst->mBuf20, arg0->mBuf20, arg0->mUsed10);
-            dst->mCur24 = dst->mBuf20 + dst->mUsed10;
-        }
     }
     return dst;
 }
-#endif
+
+static inline void GrowItems1BE0C8(UnkObj1BE0C8 *dst, int n)
+{
+    if (n == 0)
+        n = 5;
+    int newCap = dst->mCap0C + n;
+    void *newArr = MemAlloc1BD958(newCap * 0xC);
+    if (newArr != 0)
+    {
+        if (dst->mArr1C != 0)
+        {
+            memcpy(newArr, dst->mArr1C, dst->mCount08 * 0xC);
+            MemFree1BD978(dst->mArr1C);
+        }
+        dst->mArr1C = newArr;
+        dst->mCap0C = newCap;
+    }
+}
+
+static inline void GrowBuffer1BE0C8(UnkObj1BE0C8 *dst, int n)
+{
+    if (n == 0)
+        n = 0x400;
+    int newBufCap = dst->mUsed10 + n;
+    char *newBuf = (char *)MemAllocAligned1BD558(newBufCap, dst->mAlign18);
+    if (newBuf != 0)
+    {
+        if (dst->mBuf20 != 0)
+        {
+            memcpy(newBuf, dst->mBuf20, dst->mUsed10);
+            MemFree1BD978(dst->mBuf20);
+        }
+        dst->mBufCap14 = newBufCap;
+        dst->mBuf20 = newBuf;
+        dst->mCur24 = newBuf + dst->mUsed10;
+    }
+}
+
+UnkObj1BE0C8 *func_001BE0C8(UnkObj1BE0C8 *arg0)
+{
+    int align = arg0->mAlign18;
+    UnkObj1BE0C8 *dst = Create1BE0C8(align);
+    if (dst != 0)
+    {
+        dst->mField00 = arg0->mField00;
+        dst->mField04 = arg0->mField04;
+        dst->mCount08 = arg0->mCount08;
+        int used = arg0->mUsed10;
+        GrowItems1BE0C8(dst, arg0->mCount08);
+        GrowBuffer1BE0C8(dst, used);
+        memcpy(dst->mArr1C, arg0->mArr1C, arg0->mCap0C * 0xC);
+        memcpy(dst->mBuf20, arg0->mBuf20, arg0->mUsed10);
+        dst->mCur24 = dst->mBuf20 + dst->mUsed10;
+    }
+    return dst;
+}
 
 struct UnkObj1BC338
 {
@@ -1772,6 +1788,7 @@ struct UnkObj1BC338
 
 #ifdef NON_MATCHING
 // 0x001BC338: still differs from the game.
+// 2026-12-23: the body was rewritten; 29 of 61 words differ (counts above are older).
 void func_001BC338(UnkObj1BC338 *arg0, int arg1, int arg2)
 {
     arg0->mField00 = arg1;
@@ -1790,23 +1807,25 @@ void func_001BC338(UnkObj1BC338 *arg0, int arg1, int arg2)
     {
         arg0->mArr94[i] = 0;
     }
+    char *first = (char *)arg0->mArr5C;
     for (int i = 11; i >= 0; i--)
     {
         arg0->mArr28[i + 1] = 0;
     }
+    char *base = first;
     for (int i = 0; i < 2; i++)
     {
         for (int j = 0; j < 2; j++)
         {
-            int *p = (int *)&arg0->mArr5C[i][j];
+            int *p = (int *)((char *)base + (j * 0xC + i * 0x18));
             for (int k = 2; k >= 0; k--)
             {
                 p[k] = 0;
             }
         }
     }
-    arg0->mFieldB0 = 0;
     arg0->mFieldAC = 0;
+    arg0->mFieldB0 = 0;
 }
 #endif
 
@@ -1814,6 +1833,7 @@ void *MemAlloc1BD958(int);
 
 #ifdef NON_MATCHING
 // 0x001BF530: still differs from the game.
+// 2026-12-23: the body was rewritten; 2 of 41 words differ (counts above are older).
 void func_001BF530(int arg0)
 {
     if (data_0027B6D0 == 0)
@@ -1821,21 +1841,24 @@ void func_001BF530(int arg0)
         u32 *p = (u32 *)MemAlloc1BD958(0x10);
         if (p != 0)
         {
-            p[2] = 0x70000000;
+            p[2] = p[0] = 0x70000000;
             p[1] = 0x4000;
-            p[0] = 0x70000000;
             p[3] = 0;
         }
         data_0027B6D0 = (UnkObj1BF5D8 *)p;
     }
+    UnkObj1BF5D8 *o = data_0027B6D0;
     u32 sz = ((u32)(arg0 + 0xF) >> 4) * 0x10;
-    u32 base = *(u32 *)data_0027B6D0;
-    if ((u32)(data_0027B6D0->mField08 + sz) >= base + ((u32 *)data_0027B6D0)[1])
+    do
     {
-        data_0027B6D0->mField08 = base;
-    }
-    data_0027B6D0->mField0C = sz;
-    data_0027B6D0->mField08 += sz;
+        u32 base = *(u32 *)data_0027B6D0;
+        if ((u32)(data_0027B6D0->mField08 + sz) >= base + ((u32 *)data_0027B6D0)[1])
+        {
+            data_0027B6D0->mField08 = base;
+        }
+    } while (0);
+    o->mField0C = sz;
+    o->mField08 += sz;
 }
 #endif
 
@@ -2205,29 +2228,30 @@ void func_001BCCE8(UnkNode1BCCE8 *arg0, void *arg1Void)
     arg0->self = arg0;
 }
 
-#ifdef NON_MATCHING
 int func_001BFFF0(const char *arg0)
 {
-    int s0 = 0;
+    int ret = 0;
+    int handle;
     if (*arg0 != 0)
     {
-        char sp0[256];
-        func_001BB8B8(arg0, sp0);
+        char path[1024];
+        func_001BB8B8(arg0, path);
         FlushCache(0);
-        int tmp = sceOpen(sp0, 1);
+        int fd = sceOpen(path, 1);
         FlushCache(0);
-        s0 = (tmp < 0) ? 0 : (tmp + 1);
+        handle = (fd < 0) ? 0 : (fd + 1);
     }
-    if (s0 != 0)
+    else
+        handle = 0;
+    if (handle != 0)
     {
+        ret = 1;
         FlushCache(0);
-        sceClose(s0 - 1);
+        sceClose(handle - 1);
         FlushCache(0);
-        return 1;
     }
-    return 0;
+    return ret;
 }
-#endif
 
 extern int data_0027B6DC;
 extern "C" void func_001C0F90__FP12UnkObj1C0F90(int);
@@ -2404,10 +2428,6 @@ int *func_001BD3C8(int **arg0)
     return (*p != 0) ? p : 0;
 }
 
-#ifdef NON_MATCHING
-// Runs a task and then its children. With a delay it waits for mDelay20 seconds first.
-// 54 of 103 words differ: task is in $s1 and the address of data_0027B6B8 in $s2 (here they are swapped), and a nop aligns the
-// first GetCpuCount() to 8 bytes. "Padding before a branch target" in docs/MATCHING.md says what makes that nop.
 void func_001BC508(void *arg0, f32 arg1)
 {
     UnkObj1BCAC0 *task = (UnkObj1BCAC0 *)arg0;
@@ -2416,28 +2436,35 @@ void func_001BC508(void *arg0, f32 arg1)
     task->mTime1C = arg1;
     if (task->mDelay20 <= 0.0f)
     {
-        do { task->mDelay20 = 0.0f; } while (0);
-        task->mFlags24 = (task->mFlags24 | 0x20000) & ~0x10000;
+        task->mDelay20 = 0.0f;
+        do { task->mFlags24 |= 0x20000; } while (0);
+        do
+        {
+            task->mFlags24 &= ~0x10000;
+        } while (0);
     }
     else
     {
         do { task->mFlags24 &= ~0x20000; } while (0);
     }
     int start;
-    do { start = GetCpuCount(); } while (0);
-    if (task->mFlags24 & 0x10000)
+    start = GetCpuCount();
+    do
     {
-        if (task->mFlags24 & 0x20000)
+        if (task->mFlags24 & 0x10000)
+        {
+            if (task->mFlags24 & 0x20000)
+            {
+                if (task->mRun08 != 0)
+                    task->mRun08(task, task->mField14);
+            }
+        }
+        else
         {
             if (task->mRun08 != 0)
                 task->mRun08(task, task->mField14);
         }
-    }
-    else
-    {
-        if (task->mRun08 != 0)
-            task->mRun08(task, task->mField14);
-    }
+    } while (0);
     task->mCycles38 = GetCpuCount() - start;
     if (func_001BCF00((int *)data_0027B6B8) != 0)
     {
@@ -2456,7 +2483,6 @@ void func_001BC508(void *arg0, f32 arg1)
         }
     }
 }
-#endif
 
 int func_001BFEE0(const char *arg0)
 {

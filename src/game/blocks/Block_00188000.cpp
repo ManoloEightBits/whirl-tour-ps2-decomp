@@ -479,6 +479,7 @@ int func_00190F78(int, int);
 
 #ifdef NON_MATCHING
 // 0x0018AEA8: 32/82 diffs; GCC emits movz vs GAME bne in case 2.
+// 2026-12-23: the body was rewritten; 45 of 86 words differ (counts above are older).
 void func_0018AEA8(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
@@ -500,29 +501,28 @@ void func_0018AEA8(void *arg0Void)
                 break;
             case 1:
             case 3:
-                *(int *)(arg0 + 0x560) = 1;
-                break;
+                do
+                {
+                    *(int *)(arg0 + 0x560) = 1;
+                    break;
+                } while (0);
             case 2:
                 if (func_001911C8__Fv(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) != 0)
                 {
-                    int val;
                     if (func_00190F78(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) != 0)
                     {
-                        val = 5;
                         if (*(int *)(arg0 + 0x55C) == (*(int *)(arg0 + 0xA0) + *(int *)(arg0 + 0x144)))
-                        {
-                            val = 6;
-                        }
+                            *(int *)(arg0 + 0x560) = 6;
+                        else
+                            *(int *)(arg0 + 0x560) = 5;
                     }
                     else
                     {
-                        val = 3;
                         if (func_001911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
-                        {
-                            val = 4;
-                        }
+                            *(int *)(arg0 + 0x560) = 4;
+                        else
+                            *(int *)(arg0 + 0x560) = 3;
                     }
-                    *(int *)(arg0 + 0x560) = val;
                 }
                 else
                 {
@@ -530,8 +530,11 @@ void func_0018AEA8(void *arg0Void)
                 }
                 break;
             }
-            *(void **)(arg0 + 0x18) = (void *)&func_0018B968;
-            break;
+            do
+            {
+                *(void **)(arg0 + 0x18) = (void *)&func_0018B968;
+                break;
+            } while (0);
         }
         }
     }
@@ -578,6 +581,7 @@ struct UnkObj18BAB8
 
 // 37/183 diffs: $s2/$s3/$s4 allocation and oldPos/t scheduling.
 #ifdef NON_MATCHING
+// 2026-12-23: the body was rewritten; 6 of 183 words differ (counts above are older).
 void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
 {
     int flags = arg0->mFlags00 & 1;
@@ -587,24 +591,31 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
     {
         Vec3f oldPos;
         Vec4f oldRot;
-        oldPos.x = arg0->mPos20.x;
-        oldPos.y = arg0->mPos20.y;
-        oldPos.z = arg0->mPos20.z;
-        oldRot.x = arg0->mRot2C.x;
-        oldRot.y = arg0->mRot2C.y;
-        oldRot.z = arg0->mRot2C.z;
-        oldRot.w = arg0->mRot2C.w;
         f32 t = arg0->mTime04;
+        Vec3f *pos = &arg0->mPos20;
+        oldPos.x = pos->x;
+        do
+        {
+            oldPos.y = pos->y;
+        } while (0);
+        oldPos.z = pos->z;
+        do
+        {
+            oldRot.x = arg0->mRot2C.x;
+            oldRot.y = arg0->mRot2C.y;
+            oldRot.z = arg0->mRot2C.z;
+            oldRot.w = arg0->mRot2C.w;
+        } while (0);
         if (arg0->mTrackPos44 != 0)
         {
-            EvalCurve1AF368(arg0->mTrackPos44, &arg0->mKeyPos3E, (int)&t, (int)&arg0->mPos20);
+            EvalCurve1AF368(arg0->mTrackPos44, &arg0->mKeyPos3E, (int)&t, (int)pos);
         }
         else
         {
             Vec3f *src = (Vec3f *)(arg1 + 0x30);
-            arg0->mPos20.x = src->x;
-            arg0->mPos20.y = src->y;
-            do { arg0->mPos20.z = src->z; } while (0);
+            pos->x = src->x;
+            pos->y = src->y;
+            pos->z = src->z;
         }
         if (arg0->mTrackRot48 != 0)
         {
@@ -978,8 +989,6 @@ void data_0018AFF0(char *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x0018BD98: 18 of 52 diffs
 void func_001AFB60(char *, f32, f32); // 0x001AFB60
 void func_0018BD98(char *arg0, char *arg1, char *arg2, int arg3)
 {
@@ -992,12 +1001,15 @@ void func_0018BD98(char *arg0, char *arg1, char *arg2, int arg3)
     *(s16 *)(arg0 + 0x40) = 0;
     *(s16 *)(arg0 + 0x42) = 0;
     *(int *)(v1 + 0) = 0;
-    *(int *)(v1 + 8) = 0;
     *(int *)(v1 + 4) = 0;
-    *(f32 *)(arg0 + 0x2C) = 0.0f;
-    *(int *)(arg0 + 0x30) = 0;
-    *(f32 *)(arg0 + 0x38) = 1.0f;
-    *(int *)(arg0 + 0x34) = 0;
+    *(int *)(v1 + 8) = 0;
+    do
+    {
+        *(f32 *)(arg0 + 0x2C) = 0.0f;
+        *(int *)(arg0 + 0x30) = 0;
+        *(f32 *)(arg0 + 0x38) = 1.0f;
+        *(int *)(arg0 + 0x34) = 0;
+    } while (0);
     f32 f13 = *(f32 *)(arg0 + 0x2C);
     f32 f12 = f13;
     if (*(char **)(arg0 + 0x44) != 0)
@@ -1012,9 +1024,8 @@ void func_0018BD98(char *arg0, char *arg1, char *arg2, int arg3)
         f12 = *(f32 *)(p2 + 0x10) <? f12;
         f13 = *(f32 *)(p2 + (*(u16 *)(p2 + 0xC) - 1) * *(u8 *)(p2 + 1) * 4 + 0x10) >? f13;
     }
-    func_001AFB60(v1, f12, f13);
+    func_001AFB60(arg0, f12, f13);
 }
-#endif
 
 struct Track18BE68
 {

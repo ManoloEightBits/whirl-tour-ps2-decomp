@@ -1036,3 +1036,27 @@ False positives: a register read before it is written inside the callee, such as
 - **Old parked functions with a `do { } while (0)` around one statement:** drop it and compile again with the current types before anything else. `glBindTexture`
   went from 59 instructions to a match, and `glFrustum` from 52 with one group per row of the matrix.
 - **`swc1` of one zero register against `sw $zero`:** the zero is a variable (`f32 zero = 0.0f`) when the stores mix with other floats (`0x001A1210`).
+
+## Patterns from the pass over the parked functions (2026-12-23)
+
+53 old parked functions matched in one pass. Their notes spoke of registers and scheduling; the cause was nearly always the shape of the source.
+
+- **A plain `for (i...) arr[i]`** instead of the pointers and offsets of a draft: GCC does the strength reduction itself (`0x001B6D30`, `0x001B6830`, `0x0013C000`). The
+  opposite sign is `lw` of the end test on every turn.
+- **Loop that reads and writes the same two fields of memory:** write it on the fields, without locals (`while (p[1] > 1.0f) { p[0] += 1.0f; p[1] -= 1.0f; }`).
+- **`daddu` copies of one address before each store** (`addu $v0`, `daddu $v1, $v0, $zero`): `array[index].field` written out in every statement, on a structure
+  that has the array as a member, not one pointer to the element (`0x001917C8`, `0x001D53C8`).
+- **Constant offset inside the `lwc1`/`sw` and the index added alone:** the same structure with an array member (`0x001CA7D8`, `0x001D5368`).
+- **`x += cond ? a : -a;`** where an `if`/`else` with two `+=` gives one more branch or `nop` (`0x0017FBF8`, `0x0017FA90`).
+- **Two masks applied one after the other** (`lui`/`ori`/`and` twice) that GCC joins in one: the first statement alone in `do { } while (0)` (`0x0017FA90`), or, on a doubleword, two `&=` on
+  the field (`0x001CB4E0`).
+- **Else branch of a list removal with `$v0` and `$v1` swapped:** a local for the value before the store (`next = n->mNext; parent->mHead = next;`, `0x001CA8C8`).
+- **`mtc1` and `swc1` of a word that was built with shifts:** an inline that returns the bits as a float through a union (`0x001C1450`).
+- **The vector pointer computed again (`addiu $a2, $s0, 0x5C`) in each part of a function:** one inline or one local per part, not one for all (`0x001D9968`).
+- **A countdown loop with an empty body** (`addiu -1`, `bne`) at the start: the constructor of a small local array; it is reproduced by `for (int i = 2; i != -1; i--) ;`
+  before the first call (`0x002088C8`).
+- **Table of a switch longer than its cases:** a low case with an empty body is missing (`case 0: break;`, `0x001C4130`).
+- **`a - (b + K)` against `(a - K) - b`:** the cast decides, `a2 - (u32)(v1 + 0x1F)` (`0x001BAE08`).
+- **An argument register that is never set before a call:** the call has fewer or more arguments than the prototype says; the value was left there by the caller.
+- **Last component of a vector copied in another order than the loads:** permute the three loads and the three stores apart (`0x0014D950`, 3 of 36 match).
+- **Structure that grows by 0x10 of stack for a value already in a local:** it was passed by value to an inline (`UnkTime`, `0x001CA988`).

@@ -72,8 +72,23 @@ void func_001F77D8(UnkSys1E2668 *);
 }
 void func_001E20F8(void *);
 
+struct UnkIter1E2668
+{
+    static inline void Clear(UnkVec1E2668 *v)
+    {
+        for (int i = v->mCount02 - 1; i >= 0; i--)
+            v->mData04[i]->mField2C = 0;
+    }
+    static inline void Run(UnkVec1E2668 *v)
+    {
+        for (int i = v->mCount02 - 1; i >= 0; i--)
+            func_001E20F8(v->mData04[i]);
+    }
+};
+
 #ifdef NON_MATCHING
 // 37/60 diffs at 0x001E2668: branch/reg scheduling around this->mSys04.
+// 2026-12-23: the body was rewritten; 37 of 60 words differ (counts above are older).
 void IVP_Friction_Sys_Energy::Slot5(void *arg0, void *arg1)
 {
     if ((*(UnkSys1E2668 **)((char *)this + 4))->mCount3E < 2)
@@ -85,19 +100,11 @@ void IVP_Friction_Sys_Energy::Slot5(void *arg0, void *arg1)
     UnkEvent1E2668 *ev = (UnkEvent1E2668 *)arg0;
     if ((*ev->mFlags0C >> 0xC) & 3)
     {
-        UnkVec1E2668 *v = &(*(UnkSys1E2668 **)((char *)this + 4))->mVec34;
-        for (int i = v->mCount02 - 1; i >= 0; i--)
-        {
-            do { v->mData04[i]->mField2C = 0; } while (0);
-        }
+        UnkIter1E2668::Clear(&(*(UnkSys1E2668 **)((char *)this + 4))->mVec34);
     }
     if (!((*ev->mFlags0C >> 0xA) & 3))
     {
-        UnkVec1E2668 *v = &(*(UnkSys1E2668 **)((char *)this + 4))->mVec34;
-        for (int i = v->mCount02 - 1; i >= 0; i--)
-        {
-            func_001E20F8(v->mData04[i]);
-        }
+        UnkIter1E2668::Run(&(*(UnkSys1E2668 **)((char *)this + 4))->mVec34);
     }
 }
 #endif

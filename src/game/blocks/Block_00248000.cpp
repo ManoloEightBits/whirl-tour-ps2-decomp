@@ -299,6 +299,7 @@ void SignalSema(int); // 0x00239980
 
 #ifdef NON_MATCHING
 // 0x00249F30: 35 of 57 words differ
+// 2026-12-23: the body was rewritten; 51 of 51 words differ (counts above are older).
 int func_00249F30(int arg0, int *arg1, int *arg2)
 {
     if (data_0027FE80 == 0)
@@ -308,10 +309,8 @@ int func_00249F30(int arg0, int *arg1, int *arg2)
     {
         while (busy != 0)
         {
-            busy = IsHandleValid23BD30(data_002B8F00);
-            if (busy == 0)
-                break;
             func_00249EE8(0x3C);
+            busy = IsHandleValid23BD30(data_002B8F00);
         }
     }
     int ok = (busy == 0);
@@ -834,13 +833,17 @@ void StopIpuDma24BAC0()
     func_00256030();
 }
 
-#ifdef NON_MATCHING
-// 0x00248F68: 64 of 64 diffs
 f32 func_00248F68(int arg0, f32 x, f32 y)
 {
     union { f32 f; int i; } u;
-    u.f = x;
-    if ((u.i & 0x7FFFFFFF) <= 0x31FFFFFF && (int)x == 0)
+    do
+    {
+        u.f = x;
+    } while (0);
+    int ix;
+    ix = u.i;
+    ix &= 0x7FFFFFFF;
+    if (ix <= 0x31FFFFFF && (int)x == 0)
         return x;
     f32 z = x * x;
     f32 v = z * x;
@@ -849,7 +852,6 @@ f32 func_00248F68(int arg0, f32 x, f32 y)
         return x + v * (z * r + -0.16666667f);
     return x - ((z * (y * 0.5f - v * r) - y) - v * -0.16666667f);
 }
-#endif
 
 #ifdef NON_MATCHING
 // 73/83 diffs: __kernel_cosf register/branch scheduling

@@ -624,6 +624,8 @@ int func_00240668(int arg0, void *arg1, u32 arg2)
     return -0x10002;
 }
 
+#endif
+
 int func_00240758(int arg0, void *arg1, int arg2)
 {
     if (func_0023FAD8() < 0)
@@ -631,9 +633,9 @@ int func_00240758(int arg0, void *arg1, int arg2)
     (&data_002B7EC0)[0] = arg0;
     (&data_002B7EC0)[1] = arg2;
     if (arg2 == 0)
-        (&data_002B7EC0)[2] = *(u8 *)arg1;
+        *(u8 *)&(&data_002B7EC0)[2] = *(u8 *)arg1;
     else if (arg2 == 1)
-        (&data_002B7EC0)[2] = *(u16 *)arg1;
+        *(u16 *)&(&data_002B7EC0)[2] = *(u16 *)arg1;
     else if (arg2 == 2)
         (&data_002B7EC0)[2] = *(int *)arg1;
     else
@@ -642,7 +644,6 @@ int func_00240758(int arg0, void *arg1, int arg2)
         return -0x10001;
     return 0;
 }
-#endif
 
 extern "C" int sceSifGetReg(u32);
 extern "C" void func_00239DD0();

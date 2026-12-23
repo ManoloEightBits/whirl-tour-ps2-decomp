@@ -937,6 +937,7 @@ int func_001C03C0(const char *arg0, void *arg1, int arg2, int arg3)
 extern "C" void func_001B2FC0(Vec3f *, void *);
 
 #ifdef NON_MATCHING
+// 2026-12-23: the body was rewritten; 18 of 65 words differ (counts above are older).
 int func_001C3EF8(void *arg0Void, void *arg1Void)
 {
     char *arg0 = (char *)arg0Void;
@@ -949,15 +950,7 @@ int func_001C3EF8(void *arg0Void, void *arg1Void)
         sp20.y = sp0.y - sp10.y;
         sp20.z = sp0.z - sp10.z;
     } while (0);
-    if (fabsf(*(f32 *)(arg0 + 4) - *(f32 *)(arg1 + 4)) >= 0.0001f)
-        return 0;
-    if (fabsf(*(f32 *)(arg0 + 8) - *(f32 *)(arg1 + 8)) >= 0.0001f)
-        return 0;
-    if (fabsf(*(f32 *)(arg0 + 0xC) - *(f32 *)(arg1 + 0xC)) >= 0.0001f)
-        return 0;
-    if (fabsf(*(f32 *)(arg0 + 0x10) - *(f32 *)(arg1 + 0x10)) >= 0.0001f)
-        return 0;
-    return 1;
+    return fabsf(*(f32 *)(arg0 + 4) - *(f32 *)(arg1 + 4)) < 0.0001f && fabsf(*(f32 *)(arg0 + 8) - *(f32 *)(arg1 + 8)) < 0.0001f && fabsf(*(f32 *)(arg0 + 0xC) - *(f32 *)(arg1 + 0xC)) < 0.0001f && fabsf(*(f32 *)(arg0 + 0x10) - *(f32 *)(arg1 + 0x10)) < 0.0001f;
 }
 #endif
 
@@ -1207,24 +1200,24 @@ char *FindCdFile1C0E88(char *arg0, const char *arg1)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 0x001C1450: 20 of 35 words differ (mtc1 float store)
+static inline f32 SwapFloat1C1450(u32 a)
+{
+    union { u32 u; f32 f; } r;
+    r.u = (a >> 0x18) | ((a & 0xFF0000) >> 8) | ((a & 0xFF00) << 8) | (a << 0x18);
+    return r.f;
+}
+
 void ByteSwap3Words1C1450(int arg0)
 {
-    union U { u32 u; f32 f; };
-    U *p = (U *)arg0;
-    u32 a = p[0].u;
-    u32 b = p[1].u;
-    u32 c = p[2].u;
-    U ua, ub, uc;
-    ua.u = (a >> 0x18) | ((a & 0xFF0000) >> 8) | ((a & 0xFF00) << 8) | (a << 0x18);
-    ub.u = (b >> 0x18) | ((b & 0xFF0000) >> 8) | ((b & 0xFF00) << 8) | (b << 0x18);
-    uc.u = (c >> 0x18) | ((c & 0xFF0000) >> 8) | ((c & 0xFF00) << 8) | (c << 0x18);
-    p[0].f = ua.f;
-    p[1].f = ub.f;
-    p[2].f = uc.f;
+    f32 *p = (f32 *)arg0;
+    u32 *q = (u32 *)arg0;
+    f32 a = SwapFloat1C1450(q[0]);
+    f32 b = SwapFloat1C1450(q[1]);
+    f32 c = SwapFloat1C1450(q[2]);
+    p[0] = a;
+    p[1] = b;
+    p[2] = c;
 }
-#endif
 
 int ByteSwap16_1C13D0(int arg0)
 {

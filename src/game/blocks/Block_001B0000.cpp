@@ -392,6 +392,7 @@ static inline f32 fabsf_in(f32 x) { return x < 0.0f ? -x : x; }
 
 #ifdef NON_MATCHING
 // 40/81 diffs at 0x001B2AD8: float register/load order in fabsf_in + quat->mat.
+// 2026-12-23: the body was rewritten; 38 of 81 words differ (counts above are older).
 void func_001B2AD8(UnkMat1B2AD8 *arg0, UnkQuat1B2AD8 *arg1)
 {
     if (fabsf_in(arg1->x) < 1e-5f && fabsf_in(arg1->y) < 1e-5f && fabsf_in(arg1->z) < 1e-5f && fabsf_in(arg1->w) > 0.99999f)
@@ -400,11 +401,11 @@ void func_001B2AD8(UnkMat1B2AD8 *arg0, UnkQuat1B2AD8 *arg1)
         return;
     }
     f32 x = arg1->x;
-    f32 z = arg1->z;
+    f32 w = arg1->w;
     f32 y = arg1->y;
+    f32 z = arg1->z;
     f32 x2 = 2.0f * x;
     f32 y2 = 2.0f * y;
-    f32 w = arg1->w;
     f32 z2 = 2.0f * z;
     f32 xx = x * x2;
     f32 xz = x * z2;
@@ -460,14 +461,14 @@ void func_001B3490(Mat4x4f_1B3490 *dst, const Mat4x4f_1B3490 *src)
 f32 Cos1B19E8(f32); // 0x001B19E8
 f32 Sin1B1910(f32); // 0x001B1910
 
-#ifdef NON_MATCHING
-// 0x001B3F80: still differs from the game.
 void func_001B3F80(Mat4x4f_1B3490 *arg0, f32 angle)
 {
     f32 c = Cos1B19E8(angle);
     f32 s = Sin1B1910(angle);
     arg0->m[0][0] = 1.0f;
     arg0->m[0][1] = 0.0f;
+    arg0->m[0][0] = c;
+    arg0->m[0][1] = s;
     arg0->m[0][2] = 0.0f;
     arg0->m[0][3] = 0.0f;
     arg0->m[1][0] = 0.0f;
@@ -482,12 +483,9 @@ void func_001B3F80(Mat4x4f_1B3490 *arg0, f32 angle)
     arg0->m[3][1] = 0.0f;
     arg0->m[3][2] = 0.0f;
     arg0->m[3][3] = 1.0f;
-    arg0->m[0][0] = c;
     arg0->m[1][1] = c;
-    arg0->m[0][1] = s;
     arg0->m[1][0] = -s;
 }
-#endif
 
 void func_001B0370(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, Vec3f *arg7, Vec4f *arg8, Vec4f *arg9, Vec3f *arg10, Vec3f *arg11)
 {
@@ -745,12 +743,12 @@ void *SkipStreamEntry1B0310(void *arg0Void)
 
 extern u32 data_002A83E8[];
 
-#ifdef NON_MATCHING
 int CRC32Update1B1C78(int arg0, u8 *arg1, int arg2)
 {
+    u32 v1 = arg0;
     if (arg1 == 0)
         return 0;
-    u32 v1 = (u32)~arg0;
+    v1 = ~v1;
     while (arg2 != 0)
     {
         v1 = data_002A83E8[(v1 ^ *arg1++) & 0xFF] ^ (v1 >> 8);
@@ -758,7 +756,6 @@ int CRC32Update1B1C78(int arg0, u8 *arg1, int arg2)
     }
     return ~v1;
 }
-#endif
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
 

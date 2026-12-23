@@ -467,6 +467,7 @@ extern "C" void printf(const char *, ...);
 
 #ifdef NON_MATCHING
 // 48/56 diffs: sb & 64-bit bitfield dsll/dsra32
+// 2026-12-23: the body was rewritten; 51 of 59 words differ (counts above are older).
 void func_001EDF78(char *arg0)
 {
     char *s0 = *(char **)(*(char **)(arg0 + 0x20) + 0x20);
@@ -475,18 +476,17 @@ void func_001EDF78(char *arg0)
         func_001F1220(s0);
         func_001EE7B0(s0);
         char *v0 = *(char **)(s0 + 0x40);
-        *(int *)(v0 + 0x54) = 0;
-        if (*(f32 *)(v0 + 0x5C) < *(f32 *)(data_0027B728 + 0x108))
+        *(u8 *)(v0 + 0x54) = 0;
+        if (*(f32 *)(data_0027B728 + 0x108) > *(f32 *)(*(char **)(s0 + 0x40) + 0x5C))
         {
             char *a2 = *(char **)(*(char **)(s0 + 0x10) + 0x9C);
             char *a3 = *(char **)(*(char **)(s0 + 0x24) + 0x9C);
-            u8 a1 = *(u8 *)(a2 + 0x71);
-            if (((((*(s64 *)a2 << 0x1E) >> 0x20) & 3) | a1) & ((((*(s64 *)a3 << 0x1E) >> 0x20) & 3) | *(u8 *)(a3 + 0x71)))
+            if ((((int)(*(s64 *)a2 >> 2) & 3) | *(u8 *)(a2 + 0x71)) & (((int)(*(s64 *)a3 >> 2) & 3) | *(u8 *)(a3 + 0x71)))
             {
             }
             else if (*(int *)(a2 + 0x1C4) != 0 && *(int *)(a3 + 0x1C4) != 0)
             {
-                printf(data_002AB418, a1, a2, a3);
+                printf(data_002AB418, *(u8 *)(a2 + 0x71), a2, a3);
             }
         }
         s0 = *(char **)s0;

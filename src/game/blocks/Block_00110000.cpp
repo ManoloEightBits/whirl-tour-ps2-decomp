@@ -571,6 +571,7 @@ void func_00191F80(void *, Mat4x4f *, Mat4x4f *);
 
 #ifdef NON_MATCHING
 // 0x00111930: 75/177 diffs — TextObj macro scheduling and virtual call slot.
+// 2026-12-23: the body was rewritten; 81 of 178 words differ (counts above are older).
 void func_00111930(int arg0, void *arg1)
 {
     struct Elem { void *m0; char *m4; int m8; };
@@ -579,7 +580,6 @@ void func_00111930(int arg0, void *arg1)
         virtual void v0();
         virtual void v1();
         virtual void v2();
-        virtual void v3();
     };
     f32 m1[16];
     f32 m2[16];
@@ -608,7 +608,7 @@ void func_00111930(int arg0, void *arg1)
                 glPopMatrix();
             }
         }
-        (*(VObj **)((char *)arg1 + 0x5C))->v3();
+        (*(VObj **)((char *)arg1 + 0x5C))->v2();
         glMatrixMode(0x1701);
         glPopMatrix();
         glMatrixMode(0x1700);
@@ -618,21 +618,25 @@ void func_00111930(int arg0, void *arg1)
     if (*(int *)((char *)arg1 + 0x88) != -1)
     {
         DrawBegin19A640();
-        glEnable(0xBE2);
-        f32 alpha = *(f32 *)((char *)arg1 + 0x94);
-        if (alpha < 0.0f) alpha = 0.0f;
+        do
+        {
+            glEnable(0xBE2);
+        } while (0);
+        f32 alpha = *(f32 *)((char *)arg1 + 0x94) >? 0.0f;
         *(int *)(*(char **)((char *)arg1 + 0x84) + 0x28) = ((int)(alpha * 128.0f) << 24) | 0x808080;
         do {
             char *t = *(char **)((char *)arg1 + 0x84);
-            *(f32 *)(t + 0x1C) = 0.6f;
-            *(f32 *)(t + 0x20) = 0.6f;
-            *(f32 *)(t + 0x24) = 1.0f;
+            f32 *v = (f32 *)(t + 0x1C);
+            v[0] = 0.6f;
+            v[1] = 0.6f;
+            v[2] = 1.0f;
         } while (0);
         do {
             char *t = *(char **)((char *)arg1 + 0x84);
-            *(f32 *)(t + 0x04) = *(f32 *)((char *)arg1 + 0x90);
-            *(f32 *)(t + 0x0C) = 1.0f;
-            *(f32 *)(t + 0x08) = 187.0f;
+            f32 *v = (f32 *)(t + 0x04);
+            v[0] = *(f32 *)((char *)arg1 + 0x90);
+            v[1] = 187.0f;
+            v[2] = 1.0f;
         } while (0);
 
         if (*(int *)((char *)arg1 + 0x88) == 0x53)
@@ -650,7 +654,10 @@ void func_00111930(int arg0, void *arg1)
             }
             else
             {
-                *(const char **)(*(char **)((char *)arg1 + 0x84) + 0x30) = GetText151D40(0x52);
+                do
+                {
+                    *(const char **)(*(char **)((char *)arg1 + 0x84) + 0x30) = GetText151D40(0x52);
+                } while (0);
             }
         }
         else

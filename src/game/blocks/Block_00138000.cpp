@@ -854,6 +854,7 @@ void Mat4x4Copy1B3900(void *, void *); // 0x001B3900
 
 #ifdef NON_MATCHING
 // 37/54 diffs: Vec3f row[3] scheduling before Mat4x4Copy
+// 2026-12-23: the body was rewritten; 18 of 55 words differ (counts above are older).
 void func_0013A9E8(char *arg0)
 {
     Mat4x4f sp0;
@@ -864,12 +865,15 @@ void func_0013A9E8(char *arg0)
     f32 *pos = (*(f32 *(**)(void *))(vt + 0x2C))(a1 + *(s16 *)(vt + 0x28));
     sp0.row[3].x = pos[0];
     sp0.row[3].y = pos[1];
-    sp0.row[3].z = pos[2];
     sp0.row[3].w = 1.0f;
-    char *v0 = *(char **)(arg0 + 0x3C);
-    sp0.row[3].x += *(f32 *)(v0 + 0x24);
-    sp0.row[3].y += *(f32 *)(v0 + 0x28);
-    sp0.row[3].z += *(f32 *)(v0 + 0x2C);
+    do
+    {
+        char *v0 = *(char **)(arg0 + 0x3C);
+        sp0.row[3].x += *(f32 *)(v0 + 0x24);
+        sp0.row[3].y += *(f32 *)(v0 + 0x28);
+        sp0.row[3].z += *(f32 *)(v0 + 0x2C);
+        sp0.row[3].z = pos[2];
+    } while (0);
     Mat4x4Copy1B3900(*(char **)(arg0 + 0x4C) + 0x10, &sp0);
     **(u8 **)(arg0 + 0x4C) |= 1;
     *(f32 *)(arg0 + 0x18) += 0.2f;
@@ -878,6 +882,7 @@ void func_0013A9E8(char *arg0)
 
 #ifdef NON_MATCHING
 // 0x0013AAC8: 32 of 67 words differ
+// 2026-12-23: the body was rewritten; 17 of 67 words differ (counts above are older).
 void func_0013AAC8(char *arg0, u8 arg1)
 {
     Mat4x4f sp0;
@@ -908,7 +913,10 @@ void func_0013AAC8(char *arg0, u8 arg1)
             *(f32 *)(temp_a0 + 0x70) = *(f32 *)(*(char **)(temp_a0 + 0x10) + 0x4C);
         }
     }
-    *(f32 *)(arg0 + 0x18) = *(f32 *)(arg0 + 0x18) + 0.2f;
+    do
+    {
+        *(f32 *)(arg0 + 0x18) = *(f32 *)(arg0 + 0x18) + 0.2f;
+    } while (0);
 }
 #endif
 

@@ -684,8 +684,6 @@ struct UnkVec1E4D08
     UnkElem1E4D08 **mData04;
 };
 
-#ifdef NON_MATCHING
-// 0x001E4D08: 18/26 diffs — bitfield shift extraction and unfused 9.81f * 0.1f.
 f32 func_001E4D08(char *arg0)
 {
     UnkVec1E4D08 *v = (UnkVec1E4D08 *)(arg0 + 0x24);
@@ -693,12 +691,14 @@ f32 func_001E4D08(char *arg0)
     for (int i = v->mCount02 - 1; i >= 0; i--)
     {
         UnkElem1E4D08 *e = v->mData04[i];
-        if (e->mType == 0)
-            sum += e->mVal2C * 9.81f * 0.1f;
+        if (((int)(*(s64 *)e >> 2) & 3) == 0)
+        {
+            f32 w = e->mVal2C * 9.81f;
+            sum += w * 0.1f;
+        }
     }
     return sum;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 29/30 diffs: register allocation & bitfield check
@@ -733,28 +733,33 @@ void func_001F7A30(void *, void *);      // 0x001F7A30
 
 #ifdef NON_MATCHING
 // 67/67 diffs: loop & bitfield scheduling
+// 2026-12-23: the body was rewritten; 28 of 64 words differ (counts above are older).
 void func_001E4580(char *arg0)
 {
-    char *s0 = *(char **)(arg0 + 0x20);
-    while (s0 != 0)
+    do
     {
-        char *s1 = *(char **)s0;
-        f32 t = *(f32 *)(s0 + 0x58);
-        if (t >= *(f32 *)(data_0027B728 + 0x11C) || ((*(u64 *)(*(char **)(s0 + 0x40) + 0x50) >> 0x28) & 3) == 1)
+        char *s0 = *(char **)(arg0 + 0x20);
+        char *g = (char *)data_0027B728;
+        while (s0 != 0)
         {
-            func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(arg0, s0);
-        }
-        else if (t > *(f32 *)(data_0027B728 + 0x10C) + *(f32 *)(data_0027B728 + 0x118))
-        {
-            int a2 = **(int **)(*(char **)(s0 + 0x10) + 0xA0);
-            if (**(int **)(*(char **)(s0 + 0x24) + 0xA0) & a2 & 3)
+            char *s1 = *(char **)s0;
+            f32 t = *(f32 *)(s0 + 0x58);
+            if (t >= *(f32 *)(g + 0x11C) || ((*(u64 *)(*(char **)(s0 + 0x40) + 0x50) >> 0x28) & 3) == 1)
             {
-                func_001F7958(arg0, s0, a2);
-                func_001F7A30(arg0, s0);
+                func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(arg0, s0);
             }
+            else if (t > *(f32 *)(g + 0x10C) + *(f32 *)(g + 0x118))
+            {
+                int a2 = **(int **)(*(char **)(s0 + 0x10) + 0xA0);
+                if (**(int **)(*(char **)(s0 + 0x24) + 0xA0) & a2 & 3)
+                {
+                    func_001F7958(arg0, s0, a2);
+                    func_001F7A30(arg0, s0);
+                }
+            }
+            s0 = s1;
         }
-        s0 = s1;
-    }
+    } while (0);
     *(int *)(arg0 + 0x40) = 0;
 }
 #endif

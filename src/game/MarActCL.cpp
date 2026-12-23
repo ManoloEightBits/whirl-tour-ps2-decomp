@@ -105,8 +105,13 @@ struct UnkArg14BA60
     f32 mField30;
 };
 
-#ifdef NON_MATCHING
-// 26/81 diffs (with explicit .x/.y/.z) or 61/80 diffs (with Vec3f struct copy): delay-slot / tail scheduling.
+static inline void CopyVec14BA60(Vec3f *to, const Vec3f *from)
+{
+    to->x = from->x;
+    to->y = from->y;
+    to->z = from->z;
+}
+
 MarAct *func_0014BA60(int arg0, int arg1, ActBody *arg2, UnkArg14BA60 *arg3, int arg4)
 {
     MarAct *obj = (MarAct *)MemAllocAligned1BD558(0x48, 4);
@@ -125,12 +130,14 @@ MarAct *func_0014BA60(int arg0, int arg1, ActBody *arg2, UnkArg14BA60 *arg3, int
         func_001F3620((IVP_Real_Object_Fields *)obj->mBody08->GetPhysObj14CB80(), (int)obj->mCL20);
         obj->mField24 = arg4;
         obj->mField28 = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | specular 01"));
-        obj->mPos2C = arg3->mPos18;
-        obj->mField38 = arg3->mField24;
+        CopyVec14BA60(&obj->mPos2C, &arg3->mPos18);
+        do
+        {
+            obj->mField38 = arg3->mField24;
+        } while (0);
         obj->mField3C = arg3->mField28;
         obj->mField40 = arg3->mField2C;
         obj->mField44 = arg3->mField30;
     }
     return obj;
 }
-#endif
