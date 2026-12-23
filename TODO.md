@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-23)
 
-- **`.text` matched:** 541,460 / 1,401,448 B (**38.636%**, relink SHA-1 match, 4,854 linked).
-  - Without runtime (`0x100000..0x228F2F`): 501,136 / 1,216,304 B (**41.202%**).
-  - Game (`0x100000..0x1C62CF`): 315,796 / 811,728 B (**38.904%**).
+- **`.text` matched:** 545,376 / 1,401,448 B (**38.915%**, relink SHA-1 match, 4,864 linked).
+  - Without runtime (`0x100000..0x228F2F`): 505,052 / 1,216,304 B (**41.524%**).
+  - Game (`0x100000..0x1C62CF`): 319,712 / 811,728 B (**39.387%**).
   - Physics (`0x1C62D0..0x228F2F`): 185,340 / 404,576 B (**45.811%**).
   - Runtime (`0x228F30..0x256267`): 40,324 / 185,144 B (**21.780%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **4,860 / ~7,125 (68.211%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **529** `#ifdef NON_MATCHING` occurrences.
-  About 2,040 of the 4,860 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 123 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+- **Functions (`verify.py`):** **4,870 / ~7,125 (68.351%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **531** `#ifdef NON_MATCHING` occurrences.
+  About 2,040 of the 4,870 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 133 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -99,8 +99,11 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    - `0x0019C000` is the layer under `GL.h`: packets for the GS, the chain of the frame and the drawing of meshes. 17 of its 24 functions match (2026-12-23)
      and all are written. Parked, each with its note: `0x0019C0B0`, `0x0019DAC0` (2 instructions change places), `0x0019DD98`, `0x0019F738`,
      `0x0019F978` (278 instructions of 281, the counters of one loop) and the pair `0x0019DF10`/`0x0019E558` (the upload of a texture, right length,
-     registers of the palette case; the same change should finish both). The structs `GsState2B2530`, `GsFrame`, `GsDisplay` and `UnkBuf2670A0` in `Block_00198000.cpp` have the fields they use;
-     `Block_001A0000.cpp` and `Block_001A4000.cpp` still have partial views of the same data: move them to one header.
+     registers of the palette case; the same change should finish both). The data of the
+     layer (`GsState2B2530`, `GsFrame`, `GsDisplay`, `GsChain`, `UnkBuf2670A0`, the ring of texture blocks) is in `Gs.h` (2026-12-23).
+   - `0x001A0000` (7,472 B left) is the other half of the layer and the `gl*` functions. `glEnd` (`0x001A1418`, 1,312 B) is written and parked with
+     71 lines of 328 to go: see its note and `Pair`/`GifTag`/`DmaTag`. `glDrawArrays` (`0x001A1938`, 2,568 B) is not written; the values its draft uses
+     are those of `glEnd`, so finish that one first. `ApplyViewport1A1070` is parked with 47 lines. Not written either: `glTexGenfv` (988 B), `0x001A1210` (a "look at" matrix, 516 B).
    - `0x001775C0` (the landing, 381 instructions) is written and parked: the length is right since `IdP` (see `docs/MATCHING.md`), but 197 instructions
      differ in place, almost all by register. Look at the pointers it spills and at the size of the GCSE table first.
    - Parked: `0x00175358` (28 of 216, one block of FP registers),
@@ -142,7 +145,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `AI_AttackType`), `0x001ABE90`, `0x0019AE90`, `0x00172060`, `0x00191578`, `0x001A5818`, `0x0019AB00`.
      Parked in that round, closest first: `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001B4390` (18 of 129, two registers swapped), `0x001C0840`, `0x001360F8`.
-   - **529** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **531** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Until later that day it
      skipped, without saying so, 12 bodies with the same local name in two blocks; searched since (60 s each, no match; `0x0022F9A0` went from 11 words to 2),
      and a body it cannot search is now an `ERROR` line (13 left). Before it, `rank_nonmatching.py` measured 545 (159,072 B):
@@ -255,7 +258,7 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
    - Already named: `libc.h` (`malloc`, `memcpy`, `memset`, `printf`, `vfprintf`, `rand`, `strcmp`),
      `GL.h` (`glEnable`/`Disable`, `glBindTexture`, `glDrawArrays`, `gl*Pointer`, `glBegin`/`End`,
      `glVertex3f`, `glMatrixMode`, `glDepthMask`, `glTexParameteri`, `glPolygonOffset`, `glTexGen*`,
-     `glDeleteTextures`, `glCopyTexImage2D`, `glClear`, etc.), `MemAlloc1BD958`/`MemFree1BD978`,
+     `glDeleteTextures`, `glCopyTexSubImage2D`, `glClear`, etc.), `MemAlloc1BD958`/`MemFree1BD978`,
      `UnkArray1BB0D0`.
    - Sweep of 2026-12-16 (127 functions): kernel calls by syscall number, the SIF command, RPC and file API (RPC command
      numbers `0x80000009`/`0x8000000A`, file codes 0/1/2/4), `DIntr`/`EIntr`, `strncmp`, `memcmp`, `strstr`, `strlwr`,

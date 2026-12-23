@@ -1020,3 +1020,14 @@ False positives: a register read before it is written inside the callee, such as
 - **`dsll` in a word built from bytes:** the parts are cast to 64 bits before the shift; with `int` parts it is `sll` (`0x001A4B68`).
 - **The type of an address passed to two inline functions** (`int`, `s64`) changes the registers of the whole block, not only the conversions: cross the type of
   the local with the one of each parameter (`file_variants.py`; `0x0019E558` went from 59 lines to 21, with two instructions too many).
+- **`beq K1`, `slti < K1+1`, `bnez default` in a switch with two visible cases:** there is a third, lower case that shares the body of `default`; write its label
+  too (`case 0:` before `default:` in `0x001A3410`). Its value may come from a caller (`0x30818000` in `0x001A0DD0`).
+- **Constants of a loop: hoisted in one arm of an `if` and built in place in the other.** Those hoisted went through the parameter of an inline function
+  (`Pair(0x17000000, 0x6C048000)`), which gives them a longer life; a literal stays in the loop. In `glEnd` this took the diff from 231 lines to 155, and the types of
+  the parameters (64 bits) to 71.
+- **`mfc1` without a conversion before 64-bit shifts:** the bits of a float read through a union in a register; no inline assembly is needed.
+- **`*p++ = x` in every arm, against `*p = x` and one `p++` after the `if`:** only the registers of the other locals change (`0x001A0DD0`).
+- **A function that is also expanded inside another:** keep both copies, the inline one and the plain one. The plain one as a call to the inline does not always
+  match (`0x001A0908`).
+- **The number of the argument registers read says which `gl*` function it is:** `glCopyTexSubImage2D` takes width and height from `$t2` and `$t3`, `glCopyTexImage2D`
+  would take them from `$t1` and `$t2`.

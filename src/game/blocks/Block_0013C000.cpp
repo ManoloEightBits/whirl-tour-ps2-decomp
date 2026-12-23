@@ -56,7 +56,7 @@ int FrameCapture::GetField1B0()
 void FrameCapture::CopyFrameToTexture13F6D8()
 {
     glBindTexture(GL_TEXTURE_2D, mTexture1CC);
-    glCopyTexImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, 0x100, 0x100);
+    glCopyTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, 0x100, 0x100);
 }
 
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are

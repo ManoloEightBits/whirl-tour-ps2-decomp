@@ -1,6 +1,7 @@
 #include "common/types.h"
 #include "common/ftoi.h"
 #include "game/GL.h"
+#include "game/Gs.h"
 
 // Functions of 0x001A4000..0x001A7FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -295,13 +296,6 @@ void func_001A0618(int, int); // 0x001A0618
 void func_0019EEB8(int);      // 0x0019EEB8
 void func_0019F088(int);      // 0x0019F088
 
-struct Unk2B2530
-{
-    char field_0x0[0x1038];
-    struct { u64 mBase : 9; u64 mRest : 55; } mArr1038[13]; // 0x1038
-    int mField10A0;   // 0x10A0
-};
-extern Unk2B2530 data_002B2530;
 extern u64 data_002B3578;
 
 void glClear(unsigned int mask)
@@ -310,8 +304,8 @@ void glClear(unsigned int mask)
     {
         if (mask == GL_COLOR_BUFFER_BIT)
         {
-            int idx = data_002B2530.mField10A0;
-            func_0019F088(data_002B2530.mArr1038[idx].mBase);
+            int idx = data_002B2530.mBack10A0;
+            func_0019F088(data_002B2530.mFrame1038[idx].mBase);
         }
     }
     else

@@ -28,7 +28,13 @@
 #define GL_MODELVIEW_MATRIX    0x0BA6
 #define GL_PROJECTION_MATRIX   0x0BA7
 #define GL_TEXTURE_2D          0x0DE1
+#define GL_AMBIENT             0x1200
+#define GL_DIFFUSE             0x1201
+#define GL_SPECULAR            0x1202
 #define GL_UNSIGNED_BYTE       0x1401
+#define GL_UNSIGNED_SHORT_5_5_5_1 0x8034
+#define GL_COLOR_INDEX         0x1900
+#define GL_RGBA                0x1908
 #define GL_FLOAT               0x1406
 #define GL_MODELVIEW           0x1700
 #define GL_PROJECTION          0x1701
@@ -85,12 +91,15 @@ struct GLTexture
 
 struct GLState
 {
-    char field_0x0[0x70];
+    f32 mLightDirs[4][4];   // 0x00: GL_POSITION of each light
+    f32 mLightColors40[3][4]; // 0x40: GL_DIFFUSE of each light
     f32 mAmbientR;     // 0x70: GL_LIGHT_MODEL_AMBIENT r
     f32 mAmbientG;     // 0x74: GL_LIGHT_MODEL_AMBIENT g
     f32 mAmbientB;     // 0x78: GL_LIGHT_MODEL_AMBIENT b
     f32 mAmbientA;     // 0x7C: GL_LIGHT_MODEL_AMBIENT a
-    char field_0x80[0x540];
+    Mat4x4f mProjectionStack80[4];
+    Mat4x4f mModelviewStack180[16];
+    Mat4x4f mViewportMatrix580;
     int mMatrixMode;      // 0x5C0: matrix mode (GL_MODELVIEW / GL_PROJECTION)
     Mat4x4f *mProjectionTop; // 0x5C4: projection stack top
     Mat4x4f *mModelviewTop; // 0x5C8: modelview stack top
@@ -161,11 +170,13 @@ struct GLState
     f32 mField11FF0; // 0x11FF0
     f32 mField11FF4; // 0x11FF4
     const void *mDefaultTexturePixels; // 0x11FF8
-    char field_0x11FFC[0x4];
+    void *mDefaultTexture; // 0x11FFC: the block with the header of the pixels
     int mTexGenS;  // 0x12000
     int mTexGenT;  // 0x12004
     int mTexGenR;  // 0x12008
     int mTexGenQ;  // 0x1200C
+    char field_0x12010[8];
+    void *mHeap12018; // 0x12018
 };
 
 extern GLState data_00267140;
@@ -188,8 +199,8 @@ void glEnable(unsigned int cap);                                                
 void glDisable(unsigned int cap);                                                   /* 0x001A2FB8 */
 void glLightfv(unsigned int light, unsigned int pname, const f32 *params);          /* 0x001A27E8 */
 void glTexGenfv(unsigned int coord, unsigned int pname, const f32 *params);         /* 0x001A29D8 */
-void glCopyTexImage2D(unsigned int target, int level, unsigned int internalformat,
-                      int x, int y, int width, int height, int border);             /* 0x001A3188 */
+void glCopyTexSubImage2D(unsigned int target, int level, int xoffset, int yoffset,
+                         int x, int y, int width, int height);                      /* 0x001A3188 */
 void glMatrixMode(unsigned int mode);                                               /* 0x001A3638 */
 void glLoadMatrixf(const f32 *m);                                                   /* 0x001A3648 */
 void glLoadIdentity(void);                                                          /* 0x001A3708 */
