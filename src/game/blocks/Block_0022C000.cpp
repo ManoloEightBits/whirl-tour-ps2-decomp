@@ -469,3 +469,49 @@ u8 *func_0022C620(u8 *arg0, void *arg1)
     }
     return cur;
 }
+
+struct UnkEntry22CDE0
+{
+    int mField00;
+    int mField04;
+    int mField08;
+};
+
+struct UnkList22CDE0
+{
+    UnkEntry22CDE0 **mEntries00;
+    u32 mCount04;
+};
+
+static inline int Compare22CDE0(UnkEntry22CDE0 *a, UnkEntry22CDE0 *b)
+{
+    return a->mField08 - b->mField08;
+}
+
+// Moves to `moved` the entries of `list` whose mField08 is greater than that of a later entry.
+void func_0022CDE0(UnkList22CDE0 *list, UnkList22CDE0 *moved)
+{
+    u32 count = list->mCount04;
+    u32 last = 0xFFFFFFFF;
+    u32 i;
+    u32 previous[count];
+    u32 j;
+    for (i = 0; i < count; i++)
+    {
+        j = last;
+        while (j != 0xFFFFFFFF && Compare22CDE0(list->mEntries00[i], list->mEntries00[j]) < 0)
+        {
+            moved->mEntries00[moved->mCount04++] = list->mEntries00[j];
+            list->mEntries00[j] = 0;
+            j = previous[j];
+        }
+        last = i;
+        previous[i] = j;
+    }
+    for (i = 0, j = 0; i < count; i++)
+    {
+        if (list->mEntries00[i] != 0)
+            list->mEntries00[j++] = list->mEntries00[i];
+    }
+    list->mCount04 = j;
+}

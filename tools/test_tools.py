@@ -90,6 +90,9 @@ class ToolsUnitTests(unittest.TestCase):
         start, ob, cb = diff_func.function_span(src, 'foo123456__Fi')
         self.assertEqual(start, 0)
         self.assertIn('return;', src[ob + 1:cb])
+        # a call inside an `if (...)` that opens a block is not a second definition
+        src += 'void bar()\n{\n    if (foo123456(1) == 0)\n    {\n    }\n}\n'
+        self.assertEqual(diff_func.function_span(src, 'foo123456__Fi'), (start, ob, cb))
 
     def test_m2c_sweep_skip_list(self):
         skip = m2c_sweep.load_skip_list()

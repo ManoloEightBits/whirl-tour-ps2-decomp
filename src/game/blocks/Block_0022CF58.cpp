@@ -514,3 +514,84 @@ found:
     *(int *)(p + 0x48) = 0;
     return p;
 }
+
+struct UnkChunk22E918
+{
+    u32 mField00;
+    u32 mSize04;
+    UnkChunk22E918 *mNext08;
+};
+
+int sbrk_r(int, int); // 0x00230E68
+void free_r(int, void *); // 0x00237200
+extern UnkChunk22E918 data_0027D610;
+extern u64 data_0027DA20;
+extern u32 data_0027DA28;
+extern u64 data_0027DA30;
+extern u64 data_0027DA38;
+extern int data_0027DA40;
+
+#ifdef NON_MATCHING
+// 0x0022E918: same length (149); the registers after the second sbrk_r differ, and the game builds 0xFFFFFFFF (unsigned) where this has -1.
+void func_0022E918(int reent, u32 size)
+{
+    UnkChunk22E918 *oldTop = data_0027D610.mNext08;
+    u32 oldSize = oldTop->mSize04 & ~3;
+    int request = size + data_0027DA20 + 0x10;
+    char *oldEnd = (char *)oldTop + oldSize;
+    if (data_0027DA28 != 0xFFFFFFFF)
+        request = ((u64)(u32)request + 0xFFF) & ~(u64)0xFFF;
+    s32 start = sbrk_r(reent, request);
+    if (start == 0xFFFFFFFF || (start < (u32)oldEnd && oldTop != &data_0027D610))
+        return;
+    data_0027DA40 += request;
+    if (start == (u32)oldEnd)
+    {
+        data_0027D610.mNext08->mSize04 = 1 | (request + oldSize);
+    }
+    else
+    {
+        if (data_0027DA28 == 0xFFFFFFFF)
+            data_0027DA28 = start;
+        else
+            data_0027DA40 += start - (u32)oldEnd;
+        int extra;
+        if (0 != ((start + 8) & 0xF))
+        {
+            extra = 0x10 - ((start + 8) & 0xF);
+            start += (extra);
+        }
+        else
+        {
+            extra = 0;
+        }
+        u64 rest = (u64)0x1000 - ((start + request) & 0xFFF);
+        extra += *(int *)&rest;
+        int end = sbrk_r(reent, extra);
+        if (end == -1)
+            return;
+        ((UnkChunk22E918 *)start)->mSize04 = (end - start + extra) | 1;
+        data_0027DA40 += extra;
+        data_0027D610.mNext08 = (UnkChunk22E918 *)start;
+        if (oldTop != &data_0027D610)
+        {
+            if (oldSize < 0x10)
+            {
+                ((UnkChunk22E918 *)start)->mSize04 = 1;
+                do {
+                    return;
+                } while (0);
+            }
+            oldSize = (oldSize - 0xC) & ~0xF;
+            oldTop->mSize04 = (oldTop->mSize04 & 1) | oldSize;
+            *(int *)((char *)oldTop + oldSize + 8) = *(int *)((char *)oldTop + oldSize + 4) = 5;
+            if (oldSize >= 0x10)
+                free_r(reent, (char *)oldTop + 8);
+        }
+    }
+    if ((u64)data_0027DA40 > data_0027DA30)
+        data_0027DA30 = (u64)data_0027DA40;
+    if ((u64)data_0027DA40 > data_0027DA38)
+        data_0027DA38 = (u64)data_0027DA40;
+}
+#endif

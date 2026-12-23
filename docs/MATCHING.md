@@ -1312,3 +1312,14 @@ From the seventeenth round:
 - **`slt -1,x` and `movn` for "negative or zero":** `int status = 0; if (r < 0) status = r; return status;`. `r < 0 ? r : 0` becomes a minimum (`0x0023E2F0`).
 - **A parameter that is not needed any more is reused as the counter:** `size` in both branches of `0x0023A510` gives the two saved registers (42 lines to 10).
 - **An address added to a field:** `field + (int)pointer` and `pointer + field` load in a different order (`0x0023A510`).
+
+From the eighteenth round:
+
+- **One store to a parameter array a few instructions late:** the parameter is a multi-dimensional array. With `int *v`, `v[0]` is a plain `*v` and the scheduler treats
+  it differently from `v[4]`; with `int (*v)[2][2]` and a chained `v[0][0][0] = v[0][0][1] = v[1][0][0] = v[1][0][1] = 0` it matched (`0x0024F9D0`; 380 flat forms did not).
+- **`andi`/`bnez` instead of `andi`/`xori`/`beqz` for a bit test repeated in the next `if`:** `if (x & 1) ; else y = 1;` (`0x0024F9D0`).
+- **A word built from several bit fields:** try every order of the terms with `|` and no parentheses, plus the pairs `((a | b) | (c | d)) | e` (`0x0024F9D0`: 10 lines to 2).
+- **A global cleared before the error test that returns:** `sw $zero` in the slot of a plain `bnez` runs on both paths, so the store comes first in the source.
+- **`for (n = a - b; n--;)` and `while (n--)` differ:** the second duplicated the test, the first did not (`0x00247E90`, 20 lines to 8).
+- **A search loop that reads the array again and stores through the full address:** the array is `volatile` (`0x0023C3B8`, a table that an interrupt changes).
+- **64-bit subtraction kept (`dsubu`, `dsll32`, `dsra32`) on the way to an `int`:** a cast is narrowed to `subu`; reading the low half of a `u64` local keeps it (`0x0022E918`).

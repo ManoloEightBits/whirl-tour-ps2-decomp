@@ -255,6 +255,8 @@ def function_span(text, symbol):
                 continue
             depth += {'(': 1, ')': -1}.get(text[i], 0)
             i += 1
+        if text[i:].lstrip()[:1] in tuple(')=!<>&|+-*%?,.['):
+            continue  # a call inside an expression, such as `if (f(x) == 0) {`
         while i < len(text) and text[i] not in '{;':
             i += 1
         if i >= len(text) or text[i] == ';':

@@ -992,3 +992,105 @@ int func_00244008(int mode)
     return result;
 }
 #endif
+
+extern const f32 data_002AFF10[];
+
+// 0x00247E90: only $t1 and $t2 swapped (the sign of x and the test of iy < -126).
+#ifdef NON_MATCHING
+// 0x00247E90: 8 of 148 words differ, only $t1 and $t2 swapped (the sign of x and the test of iy < -126); 75 forms tried.
+f32 func_00247E90(f32 x, f32 y)
+{
+    int n;
+    int hx;
+    int hy;
+    int hz;
+    int ix;
+    int iy;
+    int sx;
+    int i;
+    do { union { f32 f; int i; } u; u.f = x; hx = u.i; } while (0);
+    do { union { f32 f; int i; } u; u.f = y; hy = u.i; } while (0);
+    sx = hx & 0x80000000;
+    hx ^= sx;
+    hy &= 0x7FFFFFFF;
+    if (hy == 0 || hx > 0x7F7FFFFF || hy > 0x7F800000)
+        return (x * y) / (x * y);
+    if (hx < hy)
+        return x;
+    if (hx == hy)
+        return data_002AFF10[(u32)sx >> 31];
+    if (hx <= 0x7FFFFF)
+    {
+        for (ix = -126, i = hx << 8; i > 0; i <<= 1)
+            ix -= 1;
+    }
+    else
+    {
+        ix = (hx >> 23) - 127;
+    }
+    if (hy <= 0x7FFFFF)
+    {
+        for (iy = -126, i = hy << 8; i >= 0; i <<= 1)
+            iy -= 1;
+    }
+    else
+    {
+        iy = (hy >> 23) - 127;
+    }
+    if (ix >= -126)
+    {
+        hx = 0x800000 | (0x7FFFFF & hx);
+    }
+    else
+    {
+        n = -126 - ix;
+        hx = hx << n;
+    }
+    if (iy >= -126)
+    {
+        hy = 0x800000 | (0x7FFFFF & hy);
+    }
+    else
+    {
+        n = -126 - iy;
+        hy = hy << n;
+    }
+    n = ix - iy;
+    int left;
+    while (left = n, n--, left)
+    {
+        hz = hx - hy;
+        if (hz < 0)
+        {
+            hx = hx + hx;
+        }
+        else
+        {
+            if (hz == 0)
+                return data_002AFF10[(u32)sx >> 31];
+            hx = hz + hz;
+        }
+    }
+    hz = hx - hy;
+    if (hz >= 0)
+        hx = hz;
+    if (hx == 0)
+        return data_002AFF10[(u32)sx >> 31];
+    while (hx <= 0x7FFFFF)
+    {
+        hx = hx + hx;
+        iy -= 1;
+    }
+    if (iy >= -126)
+    {
+        hx = (hx - 0x800000) | ((iy + 127) << 23);
+    }
+    else
+    {
+        n = -126 - iy;
+        hx >>= n;
+    }
+    do { union { f32 f; int i; } u; u.i = hx | sx; x = u.f; } while (0);
+    return x;
+}
+#endif

@@ -1195,3 +1195,105 @@ int func_0023E2F0(int arg0)
     return status;
 }
 #endif
+
+struct UnkWord23C3B8
+{
+    char mBytes[4];
+};
+
+struct UnkBlock23C3B8
+{
+    char mBytes[0x40];
+};
+
+struct UnkLarge23C3B8
+{
+    char mBytes[0x144];
+};
+
+struct UnkEnds23C3B8
+{
+    int mSize00;
+    int mSize04;
+    u8 *mOut08;
+    u8 *mOut0C;
+    u8 mData10[0x40];
+    u8 mData50[0x40];
+};
+
+void iSignalSema(int); // 0x00239990
+extern char data_002B7640[];
+extern char data_002B7654[];
+
+#define UNCACHED_23C3B8(p) ((u32)(p) | 0x20000000)
+#define READ_WORD_23C3B8(to, from) (*(UnkWord23C3B8 *)&(to) = *(UnkWord23C3B8 *)UNCACHED_23C3B8(from))
+
+void func_0023C3B8()
+{
+    int sema;
+    int command;
+    void *result;
+    u32 resultSize;
+    void *out;
+    u32 outSize;
+    READ_WORD_23C3B8(sema, data_002B7640);
+    READ_WORD_23C3B8(command, data_002B7640 + 4);
+    READ_WORD_23C3B8(result, data_002B7640 + 8);
+    READ_WORD_23C3B8(resultSize, data_002B7640 + 0xC);
+    if (sema >= 0)
+        memcpy(result, (void *)UNCACHED_23C3B8(data_002B7640 + 0x10), resultSize);
+    switch (command)
+    {
+    case 2:
+    {
+        UnkEnds23C3B8 *ends = (UnkEnds23C3B8 *)UNCACHED_23C3B8(data_002B7654);
+        int i;
+        if (ends->mSize00 > 0)
+        {
+            u8 *to = ends->mOut08;
+            for (i = 0; i < ends->mSize00; i++)
+                to[i] = ends->mData10[i];
+        }
+        if (ends->mSize04 > 0)
+        {
+            u8 *to = ends->mOut0C;
+            for (i = 0; i < ends->mSize04; i++)
+                to[i] = ends->mData50[i];
+        }
+        break;
+    }
+    case 11:
+        READ_WORD_23C3B8(out, data_002B7654);
+        *(UnkLarge23C3B8 *)out = *(UnkLarge23C3B8 *)UNCACHED_23C3B8(data_002B7654 + 4);
+        break;
+    case 12:
+        READ_WORD_23C3B8(out, data_002B7654);
+        *(UnkBlock23C3B8 *)out = *(UnkBlock23C3B8 *)UNCACHED_23C3B8(data_002B7654 + 4);
+        break;
+    case 23:
+    case 25:
+    case 26:
+        READ_WORD_23C3B8(out, data_002B7654);
+        READ_WORD_23C3B8(outSize, data_002B7654 + 4);
+        if (outSize > 0x400)
+            outSize = 0x400;
+        memcpy(out, (void *)UNCACHED_23C3B8(data_002B7654 + 8), outSize);
+        break;
+    }
+    if (sema < 0)
+    {
+        sema = -sema;
+        for (int i = 0; i < 0x20; i++)
+        {
+            if (((volatile int *)data_0027E250)[i] == sema)
+            {
+                ((volatile int *)data_0027E250)[i] = -1;
+                break;
+            }
+        }
+    }
+    else
+    {
+        iSignalSema(sema);
+    }
+}

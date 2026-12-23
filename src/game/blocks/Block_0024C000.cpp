@@ -822,7 +822,7 @@ extern int data_00280088;
 extern "C" int func_0024F3A0(); // 0x0024F3A0
 extern "C" int func_0024F010(); // 0x0024F010
 extern "C" int func_0024D280(int, int, int, int, int *, int *, int *); // 0x0024D280
-extern "C" int func_0024F9D0(int *, int *, int *, int *, int *, int *); // 0x0024F9D0
+int func_0024F9D0(int *, int *, int *, int (*)[2][2], int *, int *); // 0x0024F9D0
 void func_00250938(); // 0x00250938
 int func_00250580(int); // 0x00250580
 void func_002506B8(int); // 0x002506B8
@@ -903,7 +903,7 @@ int func_0024F700(int arg0, int arg1)
         }
         if (inc == 1)
         {
-            if (func_0024F9D0(&type, &motion, &dct, pmv, select, dmv) == 0)
+            if (func_0024F9D0(&type, &motion, &dct, (int (*)[2][2])pmv, select, dmv) == 0)
             {
                 data_00280088 = 0;
                 return 1;
@@ -1000,4 +1000,119 @@ void func_0024D018()
     data_002800A4 = (vsize << 12) | (data_002800A4 & 0xFFF);
     data_002800B8 += rate << 18;
     data_002800BC += buffer << 10;
+}
+
+void func_0024FF80(int *, int *, int *, int, int, int, int, int, int, int); // 0x0024FF80
+void func_00250100(int *, int *, int, int, int, int, int); // 0x00250100
+u32 MpegGetBits2507D0(int); // 0x002507D0
+extern int data_00280088;
+extern int data_00280104;
+extern int data_00280108;
+extern int data_0028010C;
+extern int data_00280110;
+extern int data_00280118[2][2];
+extern int data_00280134;
+extern int data_00280138;
+extern int data_002801C0;
+extern int data_00280830;
+
+// 0x0024F9D0: one store (vectors[4] = 0) comes three instructions later than in the game.
+int func_0024F9D0(int *type, int *motion, int *dct, int (*vectors)[2][2], int *select, int *out)
+{
+    int count;
+    int format;
+    int dual;
+    int scale;
+    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xF8FFFFFF) | (data_002800FC << 24);
+    *type = func_002503C8(1);
+    if (*type == 0)
+    {
+        MpegError24C880("Invalid macroblock_type code: 0");
+        data_00280088 = 1;
+        return 0;
+    }
+    if (*type & 0xC)
+    {
+        if (data_0028012C == 3 && data_00280134 != 0)
+            *motion = 2;
+        else
+            *motion = MpegGetBits2507D0(2);
+    }
+    else if ((*type & 1) && data_00280138 != 0)
+    {
+        *motion = data_0028012C == 3 ? 2 : 1;
+    }
+    if (data_0028012C == 3)
+    {
+        count = *motion == 1 ? 2 : 1;
+        format = *motion == 2;
+    }
+    else
+    {
+        count = *motion == 2 ? 2 : 1;
+        format = 0;
+    }
+    dual = *motion == 3;
+    scale = format == 0 && data_0028012C == 3;
+    *dct = (data_0028012C == 3 && data_00280134 == 0 && (*type & 3)) ? MpegGetBits2507D0(1) : 0;
+    if (*type & 0x10)
+        data_002801C0 = MpegGetBits2507D0(5);
+    if ((*type & 8) || ((*type & 1) && data_00280138 != 0))
+    {
+        if (data_00280830 != 0)
+            func_0024FF80(&vectors[0][0][0], out, select, 0, count, format, data_00280118[0][0] - 1, data_00280118[0][1] - 1, dual, scale);
+        else
+            func_00250100(&vectors[0][0][0], out, data_00280108 - 1, data_00280108 - 1, 0, 0, data_00280104);
+    }
+    if (data_00280088 != 0)
+        return 0;
+    if (*type & 4)
+    {
+        if (data_00280830 != 0)
+            func_0024FF80(&vectors[0][0][0], out, select, 1, count, format, data_00280118[1][0] - 1, data_00280118[1][1] - 1, 0, scale);
+        else
+            func_00250100(&vectors[0][1][0], out, data_00280110 - 1, data_00280110 - 1, 0, 0, data_0028010C);
+    }
+    if (data_00280088 != 0)
+        return 0;
+    if ((*type & 1) && data_00280138 != 0)
+        func_002506B8(1);
+    if (*type & 3)
+    {
+        *(volatile u32 *)0x1000B010 = (data_00280578.mBlocks[data_00280578.mIdx280].mField04 & 0xFFFFFFF) | 0x80000000;
+        *(volatile u32 *)0x1000B020 = 0x30;
+        *(volatile u32 *)0x1000B000 = 0x100;
+        func_00250270();
+        func_00250240(((*type & 1) << 27) | 0x20000000 | (data_002801BC << 26) | (*dct << 25) | (data_002801C0 << 16));
+    }
+    else
+    {
+        data_00280578.mBlocks[data_00280578.mIdx280].mSkip13C = 1;
+    }
+    data_002801BC = 0;
+    if (data_00280088 != 0)
+        return 0;
+    if (*type & 1)
+        ; // the empty arm keeps the game's test; `!(*type & 1)` gives another one
+    else
+        data_002801BC = 1;
+    if ((*type & 1) && data_00280138 == 0)
+    {
+        vectors[0][0][0] = vectors[0][0][1] = vectors[1][0][0] = vectors[1][0][1] = 0;
+        vectors[0][1][0] = vectors[0][1][1] = vectors[1][1][0] = vectors[1][1][1] = 0;
+    }
+    if (data_002800FC == 2 && !(*type & 9))
+    {
+        vectors[0][0][0] = vectors[0][0][1] = vectors[1][0][0] = vectors[1][0][1] = 0;
+        if (data_0028012C == 3)
+        {
+            *motion = 2;
+        }
+        else
+        {
+            *motion = 1;
+            *select = data_0028012C == 2;
+        }
+    }
+    return 1;
 }
