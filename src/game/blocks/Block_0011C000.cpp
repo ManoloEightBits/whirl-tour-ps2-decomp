@@ -480,13 +480,17 @@ extern "C" int GetPhysics70__9ObjCamera(void *);
 extern "C" void func_001918A0__FPvP7Mat4x4fT1(void *);
 
 #ifdef NON_MATCHING
-// 0x0011EE30: still differs from the game.
+// 0x0011EE30: 3 of 50 instructions differ: the game loads the two arguments of FastAtan2 before `cam`. Tried: locals
+// for the arguments, `cam` declared later or read in the expression, the order of the declarations.
 void func_0011EE30(char *arg0, const f32 *arg1)
 {
     char *anim = *(char **)(arg0 + 0x50);
     char *cam = *(char **)(arg0 + 0x6C);
     const f32 *pos = arg1 + 12;
-    *(f32 *)(anim + 0x24) = *(f32 *)(cam + 0xD0) + FastAtan2_1B1048__Fff(arg1[8], arg1[10]);
+    do
+    {
+        *(f32 *)(anim + 0x24) = *(f32 *)(cam + 0xD0) + FastAtan2_1B1048__Fff(arg1[8], arg1[10]);
+    } while (0);
     f32 *p = (f32 *)(anim + 4);
     p[0] = pos[0];
     p[1] = pos[1];
@@ -495,9 +499,12 @@ void func_0011EE30(char *arg0, const f32 *arg1)
     VuVec v;
     VuVec zero;
     VuSetZero(&zero);
-    v.x = *(f32 *)(anim + 0x10);
-    v.y = *(f32 *)(anim + 0x14);
-    v.z = *(f32 *)(anim + 0x18);
+    do
+    {
+        v.x = *(f32 *)(anim + 0x10);
+        v.y = *(f32 *)(anim + 0x14);
+        v.z = *(f32 *)(anim + 0x18);
+    } while (0);
     func_001F45C0__FiP5Vec4fP5Vec3fi(GetPhysics70__9ObjCamera(arg0), &zero, &v, 0);
 }
 #endif
@@ -519,4 +526,156 @@ void func_0011F5C0(char *arg0)
     func_001F3570__FP12UnkObj1F37A0(*(int *)(arg0 + 0x70));
     PhysicsClear1F34B0__FPvi(*(int *)(arg0 + 0x70), 0);
     PhysicsClear1F34B0__FPvi(*(int *)(arg0 + 0x70), 1);
+}
+
+struct UnkMotion11F138
+{
+    Vec3f mField00;
+    f32 pad0C;
+    Vec3f mField10;
+    f32 pad1C;
+    f32 mField20;
+    f32 mField24;
+    f32 pad28[2];
+    Vec3f mField30;
+    f32 pad3C;
+    f32 mField40;
+    f32 pad44[3];
+};
+
+struct UnkCameraCfg11F138
+{
+    char pad00[0x80];
+    Vec3f mField80;
+    Vec3f mField8C;
+    Vec3f mField98;
+    f32 mFieldA4;
+    f32 mFieldA8;
+    f32 mFieldAC;
+};
+
+struct UnkCamera11F138
+{
+    char pad00[0x18];
+    int mField18;
+    int mField1C;
+    int mField20;
+    f32 mField24;
+    f32 mField28;
+    f32 mField2C;
+    Vec3f mField30;
+    Vec3f mField3C;
+    f32 mField48;
+    char *mNodes4C[4];
+    f32 mFar5C[4];
+    UnkCameraCfg11F138 *mCfg6C;
+    char *mPhysics70;
+    char *mPhysics74;
+    void *mMotion78;
+    int mField7C;
+    int mField80;
+    char pad84[0xC];
+    char mMatrix90[0x40];
+    Vec3f mFieldD0;
+    char padDC[4];
+};
+
+extern "C" {
+void *__builtin_new(unsigned int);
+void *MemAllocAligned1BD558__Fii(int, int);
+char *FindPickupDef__FPCc(const char *);
+void func_0014FB08__FPvii(void *, char *, int);
+char *func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(char *, const Vec3f *, const Vec4f *, int);
+void func_00117D30__FP21UnkMotionParams117D30(UnkMotion11F138 *);
+void *InitMotionCtrl117DC0__FPcT0PCc(void *, char *, UnkMotion11F138 *);
+char *CreateObj3C191DD8__Ffff(f32, f32, f32);
+void Mat4x4Identity1B38D0__FPv(void *);
+}
+
+static inline void CopyVec11F138(Vec3f *to, const Vec3f *from)
+{
+    f32 x = from->x;
+    f32 y = from->y;
+    f32 z = from->z;
+    to->x = x;
+    to->y = y;
+    to->z = z;
+}
+
+static inline void ClearVec11F138(Vec3f *v, f32 zero)
+{
+    v->x = zero;
+    v->y = zero;
+    v->z = zero;
+}
+
+// Creates an object camera at a position: its two physics objects ("objcamera" and "objcameratest"), the controller
+// that moves the first and its four camera nodes.
+UnkCamera11F138 *CreateObjCamera11F138(UnkCameraCfg11F138 *arg0, f32 x, f32 y, f32 z)
+{
+    UnkCamera11F138 *cam = (UnkCamera11F138 *)MemAllocAligned1BD558__Fii(0xE0, 4);
+    if (cam != 0)
+    {
+        struct { Vec3f v; f32 pad; } at;
+        Vec4f rot;
+        UnkMotion11F138 motion;
+        do
+        {
+            at.v.x = x;
+            at.v.y = y;
+            at.v.z = z;
+        } while (0);
+        do
+        {
+            rot.x = 0.0f;
+            rot.y = 0.0f;
+            rot.z = 0.0f;
+            rot.w = 1.0f;
+        } while (0);
+        char *def = FindPickupDef__FPCc("objcamera");
+        char *test = FindPickupDef__FPCc("objcameratest");
+        func_0014FB08__FPvii(cam, def, 0);
+        cam->mPhysics70 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, &at.v, &rot, 0);
+        cam->mPhysics74 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(test, &at.v, &rot, 0);
+        *(UnkCamera11F138 **)(cam->mPhysics70 + 0xA8) = cam;
+        func_00117D30__FP21UnkMotionParams117D30(&motion);
+        motion.mField20 = arg0->mFieldA4;
+        motion.mField24 = arg0->mFieldAC;
+        motion.mField40 = arg0->mFieldA8;
+        CopyVec11F138(&motion.mField00, &arg0->mField80);
+        CopyVec11F138(&motion.mField10, &arg0->mField98);
+        CopyVec11F138(&motion.mField30, &arg0->mField8C);
+        cam->mMotion78 = InitMotionCtrl117DC0__FPcT0PCc(__builtin_new(0x90), cam->mPhysics70, &motion);
+        cam->mField24 = 0.0f;
+        cam->mField18 = 0;
+        cam->mField20 = 0;
+        cam->mField7C = 0;
+        cam->mField80 = 0;
+        cam->mField1C = 2;
+        cam->mField28 = 3.141593f;
+        cam->mField2C = 1.3962636f;
+        f32 zero = cam->mField24;
+        cam->mNodes4C[1] = CreateObj3C191DD8__Ffff(zero, zero, zero);
+        cam->mNodes4C[0] = CreateObj3C191DD8__Ffff(zero, zero, zero);
+        cam->mNodes4C[2] = CreateObj3C191DD8__Ffff(zero, zero, zero);
+        cam->mNodes4C[3] = CreateObj3C191DD8__Ffff(zero, zero, zero);
+        cam->mFar5C[0] = *(f32 *)(cam->mNodes4C[1] + 0x38);
+        cam->mFar5C[1] = *(f32 *)(cam->mNodes4C[0] + 0x38);
+        cam->mFar5C[2] = *(f32 *)(cam->mNodes4C[2] + 0x38);
+        cam->mFar5C[3] = *(f32 *)(cam->mNodes4C[3] + 0x38);
+        cam->mCfg6C = arg0;
+        ClearVec11F138(&cam->mField30, zero);
+        ClearVec11F138(&cam->mField3C, zero);
+        cam->mField48 = zero;
+        do
+        {
+            *(f32 *)(cam->mNodes4C[0] + 0x20) = 5.0f;
+            *(f32 *)(cam->mNodes4C[1] + 0x20) = 5.0f;
+            *(f32 *)(cam->mNodes4C[2] + 0x20) = 5.0f;
+            *(f32 *)(cam->mNodes4C[3] + 0x20) = 5.0f;
+        } while (0);
+        Mat4x4Identity1B38D0__FPv(cam->mMatrix90);
+        ClearVec11F138(&cam->mFieldD0, zero);
+    }
+    return cam;
 }

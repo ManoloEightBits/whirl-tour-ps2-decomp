@@ -1422,3 +1422,227 @@ void func_001961B8(int model, int texMatrix, int matrix)
     glPopMatrix();
     data_00267140.mTexture2DEnabled = prev;
 }
+
+struct UnkParticle195170
+{
+    f32 mAge00;
+    f32 mSize04;
+    f32 mField08;
+    Vec3f mPos0C;
+    Vec3f mVel18;
+    Vec3f mColor24;
+    f32 mAlpha30;
+};
+
+struct UnkEmitter195170
+{
+    char pad00[0x10];
+    f32 mStep10;
+    char pad14[0x10];
+    Vec3f mPos24;
+    char pad30[0x64];
+    f32 mRadius94;
+    Vec3f mVel98;
+    int mFlagsA4;
+    f32 mTimeA8;
+    int mCountAC;
+    UnkParticle195170 *mParticlesB0;
+    Vec3f mAccelB4;
+    Vec3f mVelC0;
+    Vec3f mSpreadCC;
+    Vec3f mBounceD8;
+    Vec3f mColorE4;
+    f32 mAlphaF0;
+    f32 mFloorF4;
+    f32 mLifeF8;
+    f32 mFieldFC;
+    f32 mRate100;
+    char pad104[0x30];
+    f32 mSize134;
+    f32 mSize138;
+    f32 mGrow13C;
+    f32 mGrow140;
+};
+
+extern "C" {
+int rand();
+f32 sqrtf(f32);
+}
+
+static inline f32 Rand01_195170()
+{
+    return (f32)(rand() % 10001) * 0.0001f;
+}
+
+static inline void Set195170(Vec3f *v, f32 x, f32 y, f32 z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+// out = a * t + b
+static inline void ScaleAdd195170(Vec3f *out, const Vec3f *a, f32 t, const Vec3f *b)
+{
+    f32 x = t * a->x + b->x;
+    f32 y = t * a->y + b->y;
+    f32 z = t * a->z + b->z;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+static inline void Sub195170(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+static inline f32 LengthSq195170(const Vec3f *v)
+{
+    return v->x * v->x + v->y * v->y + v->z * v->z;
+}
+
+// One component of the speed of a new particle: half of the emitter's and a random part.
+static inline f32 NewSpeed195170(f32 speed, f32 spread)
+{
+    int n = rand();
+    f32 half = speed * 0.5f;
+    f32 amp = spread * 0.02f;
+    return half + amp * (f32)(n % 101 - 50);
+}
+
+// out = b + a * t
+static inline void AddScaled195170(Vec3f *out, const Vec3f *b, const Vec3f *a, f32 t)
+{
+    f32 x = b->x + t * a->x;
+    f32 y = b->y + t * a->y;
+    f32 z = b->z + t * a->z;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+#ifdef NON_MATCHING
+// 0x00195170: 9 of 377 instructions differ, all scheduling: in the speed of a new particle the game multiplies the random
+// part of y before the end of the division and reads base->z later. Tried: 48 forms of NewSpeed195170, the permuter.
+// Moves a particle emitter one step: the emitter itself, and then each particle. A dead one is born again when it is
+// time for another; a live one ages, grows, moves, and bounces on the floor (flag 0x20).
+void UpdateParticles195170(UnkEmitter195170 *arg0)
+{
+    ScaleAdd195170(&arg0->mPos24, &arg0->mVel98, arg0->mStep10, &arg0->mPos24);
+    f32 gap = 0.0f;
+    arg0->mTimeA8 += arg0->mRate100 * arg0->mStep10;
+    f32 due = arg0->mTimeA8;
+    if (due > 1.0f)
+    {
+        arg0->mTimeA8 = gap;
+        gap = arg0->mStep10 / due;
+    }
+    f32 far = 0.0f;
+    f32 ahead = 0.0f;
+    UnkParticle195170 *p = arg0->mParticlesB0;
+    for (int i = 0; i < arg0->mCountAC; i++, p++)
+    {
+        f32 grow = 2.0f * Rand01_195170() * arg0->mStep10;
+        f32 age = 2.0f * Rand01_195170() * arg0->mStep10 / arg0->mLifeF8;
+        if (p->mAge00 >= 1.0f)
+        {
+            if (due > 1.0f)
+            {
+                if (arg0->mFlagsA4 & 0x10)
+                {
+                    f32 r = Rand01_195170();
+                    f32 g = Rand01_195170();
+                    f32 b = Rand01_195170();
+                    p->mColor24.x = r;
+                    p->mColor24.y = g;
+                    p->mColor24.z = b;
+                    p->mAlpha30 = arg0->mAlphaF0;
+                }
+                else
+                {
+                    do
+                    {
+                        const Vec3f *color = &arg0->mColorE4;
+                        f32 r = color->x;
+                        f32 g = color->y;
+                        f32 b = color->z;
+                        p->mColor24.x = r;
+                        p->mColor24.y = g;
+                        p->mColor24.z = b;
+                        p->mAlpha30 = arg0->mAlphaF0;
+                    } while (0);
+                }
+                const Vec3f *vel = &arg0->mVel98;
+                const Vec3f *spread = &arg0->mSpreadCC;
+                const Vec3f *base = &arg0->mVelC0;
+                f32 x = NewSpeed195170(vel->x, spread->x) + base->x;
+                f32 y = NewSpeed195170(vel->y, spread->y) + base->y;
+                f32 z = NewSpeed195170(vel->z, spread->z) + base->z;
+                p->mVel18.x = x;
+                p->mVel18.y = y;
+                p->mVel18.z = z;
+                AddScaled195170(&p->mPos0C, &arg0->mPos24, &p->mVel18, ahead);
+                do
+                {
+                    p->mAge00 = 0.0f;
+                    p->mSize04 = arg0->mSize134;
+                    p->mField08 = arg0->mSize138;
+                } while (0);
+                due -= 1.0f;
+                ahead += gap;
+            }
+        }
+        else
+        {
+            Vec3f d;
+            Sub195170(&d, &p->mPos0C, &arg0->mPos24);
+            f32 d2 = LengthSq195170(&d);
+            if (d2 > far)
+                far = d2;
+            do
+            {
+                p->mAge00 += age;
+            } while (0);
+            p->mSize04 += arg0->mGrow13C * grow;
+            p->mField08 += arg0->mGrow140 * grow;
+            f32 nx = arg0->mStep10 * p->mVel18.x + p->mPos0C.x;
+            f32 ny = arg0->mStep10 * p->mVel18.y + p->mPos0C.y;
+            f32 nz = arg0->mStep10 * p->mVel18.z + p->mPos0C.z;
+            p->mPos0C.x = nx;
+            p->mPos0C.y = ny;
+            p->mPos0C.z = nz;
+            const Vec3f *accel = &arg0->mAccelB4;
+            f32 vx = arg0->mStep10 * accel->x + p->mVel18.x;
+            f32 vy = arg0->mStep10 * accel->y + p->mVel18.y;
+            f32 vz = arg0->mStep10 * accel->z + p->mVel18.z;
+            p->mVel18.x = vx;
+            p->mVel18.y = vy;
+            p->mVel18.z = vz;
+            if (arg0->mFlagsA4 & 0x20)
+            {
+                if (p->mPos0C.y < arg0->mFloorF4)
+                {
+                    const Vec3f *bounce = &arg0->mBounceD8;
+                    f32 bx = p->mVel18.x * bounce->x;
+                    f32 by = -(p->mVel18.y * bounce->y);
+                    f32 bz = p->mVel18.z * bounce->z;
+                    p->mVel18.x = bx;
+                    p->mVel18.y = by;
+                    p->mVel18.z = bz;
+                    if (p->mVel18.y < 0.01f && p->mVel18.y > -0.01f)
+                        p->mAge00 = 1.0f;
+                }
+                else
+                    p->mAge00 = 1.0f;
+            }
+        }
+    }
+    arg0->mRadius94 = sqrtf(far);
+}
+#endif

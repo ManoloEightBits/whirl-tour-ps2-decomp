@@ -1,6 +1,7 @@
 #include "common/types.h"
 #include "game/GL.h"
 #include "game/SoundEffect.h"
+#include "common/vu0.h"
 
 // Functions of 0x0018C000..0x0018FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -1256,47 +1257,129 @@ void MatToQuat1B2DF0(Vec4f *, void *);
 void func_001F45C0(int, Vec4f *, Vec3f *, int);
 void Mat4x4RotX1B40A0(Mat4x4f *, f32);
 
-#ifdef NON_MATCHING
-// 55/109 diffs: prologue / Vec3f stack copy scheduling before MatToQuat1B2DF0
-void AI_AttackQuake_Slot6_0018CD68(char *arg0)
+struct UnkHit18D308
 {
-    Vec3f sp0;
-    Vec3f sp10;
-    Vec4f sp20;
-    Vec4f sp30;
-    Mat4x4f sp40;
-    Mat4x4f sp80;
+    int mField00;
+    char *mObject04;
+};
 
-    *(u32 *)(arg0 + 0x18) |= 0x30;
-    char *mat = arg0 + 0x60;
-    Mat4x4TransformPoint1B3928(*(void **)(arg0 + 0x38), (f32 *)(*(char **)(arg0 + 0x34) + 0x30), (int)&sp0);
-    Mat4x4Copy1B3900(mat, *(void **)(arg0 + 0x38));
-    *(f32 *)(mat + 0x3C) = 1.0f;
-    *(f32 *)(mat + 0x30) = sp0.x;
-    *(f32 *)(mat + 0x34) = sp0.y;
-    *(f32 *)(mat + 0x38) = sp0.z;
-    sp10.x = sp0.x;
-    sp10.y = sp0.y;
-    sp10.z = sp0.z;
-    do { MatToQuat1B2DF0(&sp30, mat); } while (0);
-    sp20.x = sp30.x;
-    sp20.y = sp30.y;
-    sp20.z = sp30.z;
-    sp20.w = -sp30.w;
-    func_001F45C0(*(int *)(arg0 + 0x30), &sp20, &sp10, 0);
-    func_001F48A0(*(int *)(arg0 + 0x30));
-    PhysicsClear1F34B0(*(void **)(arg0 + 0x30), 1);
-    Mat4x4RotX1B40A0(&sp40, -1.5707964f);
-    Mat4x4Mul1B3EC8(&sp80, &sp40, (const Mat4x4f *)mat);
-    for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x2C) + 2); i++)
-    {
-        Mat4x4Copy1B3900((char *)(*(UnkElem18DA18 ***)(arg0 + 0x58))[i] + 0x30, &sp80);
-        *(int *)((char *)(*(UnkElem18DA18 ***)(arg0 + 0x58))[i] + 0x14) = 0;
-        (*(UnkElem18DA18 ***)(arg0 + 0x58))[i]->mField70 = (*(UnkElem18DA18 ***)(arg0 + 0x58))[i]->mSub10->mField4C;
-    }
-    *(Vec3f *)(arg0 + 0x44) = *(Vec3f *)(arg0 + 0x90);
+struct UnkHits18D308
+{
+    int mLast00;
+    int mField04;
+    UnkHit18D308 *mHits08;
+};
+
+struct UnkCfg18D308
+{
+    char pad00[2];
+    u8 mCount02;
+    char pad03[0xD];
+    f32 mSpeed10;
+};
+
+struct UnkAttack18D308
+{
+    char pad00[0x18];
+    int mFlags18;
+    char pad1C[8];
+    f32 mTime24;
+    f32 mField28;
+    UnkCfg18D308 *mCfg2C;
+    char *mPhysics30;
+    Mat4x4f *mMatrix34;
+    Mat4x4f *mMatrix38;
+    Vec3f *mTarget3C;
+    char pad40[4];
+    Vec3f mPos44;
+    f32 mRadius50;
+    char pad54[4];
+    char **mNodes58;
+    char pad5C[4];
+    f32 mMatrix60[12];
+    Vec3f mPos90;
+};
+
+static inline void Copy18D308(Vec3f *to, const Vec3f *from)
+{
+    f32 x = from->x;
+    f32 y = from->y;
+    f32 z = from->z;
+    to->x = x;
+    to->y = y;
+    to->z = z;
 }
-#endif
+
+static inline void Sub18D308(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+static inline f32 MaxB18D308(f32 a, f32 b)
+{
+    if (a < b)
+        return b;
+    return a;
+}
+
+static inline f32 LengthSq18D308(const Vec3f *v)
+{
+    return v->x * v->x + v->y * v->y + v->z * v->z;
+}
+
+void AI_AttackQuake_Slot6_0018CD68(char *self)
+{
+    UnkAttack18D308 *arg0 = (UnkAttack18D308 *)self;
+    Vec3f at;
+    VuVec pos;
+    VuVec rot;
+    Vec4f quat;
+    Mat4x4f turn;
+    Mat4x4f mat;
+
+    arg0->mFlags18 |= 0x30;
+    f32 *base = arg0->mMatrix60;
+    Mat4x4TransformPoint1B3928(arg0->mMatrix38, (f32 *)((char *)arg0->mMatrix34 + 0x30), (int)&at);
+    Mat4x4Copy1B3900(base, arg0->mMatrix38);
+    do
+    {
+        base[12] = at.x;
+        base[13] = at.y;
+        base[14] = at.z;
+        base[15] = 1.0f;
+    } while (0);
+    do
+    {
+        pos.x = at.x;
+        pos.y = at.y;
+        pos.z = at.z;
+    } while (0);
+    MatToQuat1B2DF0(&quat, base);
+    do
+    {
+        rot.x = quat.x;
+        rot.y = quat.y;
+        rot.z = quat.z;
+        rot.w = -quat.w;
+    } while (0);
+    func_001F45C0((int)arg0->mPhysics30, (Vec4f *)&rot, (Vec3f *)&pos, 0);
+    func_001F48A0((int)arg0->mPhysics30);
+    PhysicsClear1F34B0(arg0->mPhysics30, 1);
+    Mat4x4RotX1B40A0(&turn, -1.5707964f);
+    Mat4x4Mul1B3EC8(&mat, &turn, (const Mat4x4f *)base);
+    for (u8 i = 0; i < arg0->mCfg2C->mCount02; i++)
+    {
+        Mat4x4Copy1B3900(arg0->mNodes58[i] + 0x30, &mat);
+        *(int *)(arg0->mNodes58[i] + 0x14) = 0;
+        ((UnkElem18DA18 *)arg0->mNodes58[i])->mField70 = ((UnkElem18DA18 *)arg0->mNodes58[i])->mSub10->mField4C;
+    }
+    Copy18D308(&arg0->mPos44, &arg0->mPos90);
+}
 
 extern "C" f32 sqrtf(f32);
 extern "C" void func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(void *, void *, void *);
@@ -1304,70 +1387,67 @@ void func_00192820(void *, f32);
 int PhysicsDestroy1F21A8(void *);
 
 #ifdef NON_MATCHING
-// 94/159 diffs: inner tbl loop register/max.s scheduling
-void AI_AttackQuake_Slot2_0018C9E0(char *arg0, f32, f32 dt)
+// 0x0018C9E0: 24 of 164 instructions differ, all in the distance to the target and the two limits: the game reads x
+// before y and computes `limit` before the first comparison. Tried: the order of the statements, do/while (0) groups,
+// direct sums instead of the helpers, nested ifs, the permuter.
+void AI_AttackQuake_Slot2_0018C9E0(char *self, f32, f32 dt)
 {
-    if (*(int *)(arg0 + 0x18) & 0x10)
+    UnkAttack18D308 *arg0 = (UnkAttack18D308 *)self;
+    if (arg0->mFlags18 & 0x10)
     {
-        f32 t = *(f32 *)(arg0 + 0x24) + dt;
-        *(f32 *)(arg0 + 0x24) = t;
-        f32 r = t * *(f32 *)(*(char **)(arg0 + 0x2C) + 0x10);
+        arg0->mTime24 += dt;
+        f32 r = arg0->mTime24 * arg0->mCfg2C->mSpeed10;
         f32 r2 = r * r;
-        if (!(*(int *)(arg0 + 0x18) & 0x200))
+        if (!(arg0->mFlags18 & 0x200))
         {
-            char *tbl = *(char **)(*(char **)(*(char **)(arg0 + 0x30) + 0x1C) + 0x28);
-            if (tbl != 0 && *(int *)tbl + 1 != 0)
+            UnkHits18D308 *hits = *(UnkHits18D308 **)(*(char **)(arg0->mPhysics30 + 0x1C) + 0x28);
+            if (hits != 0)
             {
-                u32 i = 0;
-                Vec3f *p90 = (Vec3f *)(arg0 + 0x90);
-                do
+                for (u32 i = 0; i < (u32)(hits->mLast00 + 1); i++)
                 {
-                    char *obj = *(char **)(*(char **)(tbl + 8) + i * 8 + 4);
-                    if (obj != 0 && obj != *(char **)(arg0 + 0x30))
+                    char *obj = hits->mHits08[i].mObject04;
+                    if (obj != 0 && obj != arg0->mPhysics30)
                     {
-                        Vec3f *c = *(Vec3f **)(arg0 + 0x3C);
                         Vec3f d;
-                        d.x = c->x - *(f32 *)(arg0 + 0x90);
-                        do { d.y = c->y - p90->y; } while (0);
-                        d.z = c->z - p90->z;
-                        do { *(int *)(arg0 + 0x18) &= ~0x1000; } while (0);
-                        f32 d2 = d.x * d.x + d.y * d.y + d.z * d.z;
-                        f32 inner = *(f32 *)(*(char **)(arg0 + 0x2C) + 0x28);
-                        if (d2 <= r2 && ((r2 - inner * inner) >? 0.0f) < d2)
+                        Sub18D308(&d, arg0->mTarget3C, &arg0->mPos90);
+                        f32 inner = *(f32 *)((char *)arg0->mCfg2C + 0x28);
+                        arg0->mFlags18 &= ~0x1000;
+                        f32 d2 = LengthSq18D308(&d);
+                        f32 limit = r2 - inner * inner;
+                        if (d2 <= r2 && (limit >? 0.0f) < d2)
                         {
-                            if (*(int *)(obj + 0x88) & 0x10)
+                            do
                             {
-                                *(int *)(arg0 + 0x18) |= 0x1000;
-                            }
-                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(*(void **)(arg0 + 0x30), obj, 0);
-                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(obj, *(void **)(arg0 + 0x30), 0);
+                                if (*(int *)(obj + 0x88) & 0x10)
+                                    arg0->mFlags18 |= 0x1000;
+                            } while (0);
+                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(arg0->mPhysics30, obj, 0);
+                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(obj, arg0->mPhysics30, 0);
                         }
                     }
-                    i++;
-                } while (i < (u32)(*(int *)tbl + 1));
+                }
             }
         }
-        f32 sr = sqrtf(r2);
-        f32 cur = *(f32 *)(arg0 + 0x50);
-        *(f32 *)(arg0 + 0x50) = (cur < sr) ? sr : cur;
-        for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x2C) + 2); i++)
+        do
         {
-            func_00192820((*(char ***)(arg0 + 0x58))[i], dt);
-            *(f32 *)(arg0 + 0x50) >?= *(f32 *)((*(char ***)(arg0 + 0x58))[i] + 0xC);
+            arg0->mRadius50 = MaxB18D308(arg0->mRadius50, sqrtf(r2));
+        } while (0);
+        for (u8 i = 0; i < arg0->mCfg2C->mCount02; i++)
+        {
+            func_00192820(arg0->mNodes58[i], dt);
+            do { arg0->mRadius50 >?= *(f32 *)(arg0->mNodes58[i] + 0xC); } while (0);
         }
-        if (!(*(int *)(arg0 + 0x18) & 0x400))
+        if (!(arg0->mFlags18 & 0x400))
         {
-            f32 maxr = *(f32 *)(*(char **)(arg0 + 0x2C) + 0x24);
-            if (maxr * maxr < r2)
-            {
-                *(int *)(arg0 + 0x18) |= 0xE00;
-            }
+            f32 maxr = *(f32 *)((char *)arg0->mCfg2C + 0x24);
+            if (r2 > maxr * maxr)
+                arg0->mFlags18 |= 0xE00;
         }
     }
-    if (*(int *)(arg0 + 0x18) & 0x800)
+    if (arg0->mFlags18 & 0x800)
     {
-        *(int *)(arg0 + 0x18) &= ~0x800;
-        PhysicsDestroy1F21A8(*(void **)(arg0 + 0x30));
+        arg0->mFlags18 &= ~0x800;
+        PhysicsDestroy1F21A8(arg0->mPhysics30);
     }
 }
 #endif
@@ -1435,4 +1515,78 @@ extern "C" int *__tf6EnvObj_0018E800()
         __rtti_user(&__ti6EnvObj, "6EnvObj");
     }
     return &__ti6EnvObj;
+}
+
+
+
+// Each frame of an attack that is active (flag 0x10): follows its matrix, moves its physics object there, and reports
+// the objects in contact with it that are inside the radius (time by speed).
+void UpdateAttackHits18D308(UnkAttack18D308 *arg0, f32 now, f32 dt)
+{
+    if (arg0->mFlags18 & 0x10)
+    {
+        arg0->mField28 = now;
+        arg0->mTime24 += dt;
+        if (!(arg0->mFlags18 & 0x100))
+            Mat4x4Mul1B3EC8((Mat4x4f *)arg0->mMatrix60, arg0->mMatrix34, arg0->mMatrix38);
+        f32 r = arg0->mTime24 * arg0->mCfg2C->mSpeed10;
+        f32 r2 = r * r;
+        Vec3f *pos = &arg0->mPos90;
+        if (!(arg0->mFlags18 & 0x200))
+        {
+            VuVec rot;
+            VuVec at;
+            Vec4f quat;
+            MatToQuat1B2DF0(&quat, arg0->mMatrix60);
+            VuSetZero(&rot);
+            do
+            {
+                rot.x = quat.x;
+                rot.y = quat.y;
+                rot.z = quat.z;
+                rot.w = -quat.w;
+            } while (0);
+            do
+            {
+                at.x = arg0->mPos90.x;
+                at.y = arg0->mPos90.y;
+                at.z = arg0->mPos90.z;
+            } while (0);
+            func_001F45C0((int)arg0->mPhysics30, (Vec4f *)&rot, (Vec3f *)&at, 1);
+            UnkHits18D308 *hits = *(UnkHits18D308 **)(*(char **)(arg0->mPhysics30 + 0x1C) + 0x28);
+            if (hits != 0)
+            {
+                for (u32 i = 0; i < (u32)(hits->mLast00 + 1); i++)
+                {
+                    char *obj = hits->mHits08[i].mObject04;
+                    if (obj != 0 && obj != arg0->mPhysics30)
+                    {
+                        Vec3f d;
+                        Sub18D308(&d, arg0->mTarget3C, &arg0->mPos90);
+                        arg0->mFlags18 &= ~0x1000;
+                        if (LengthSq18D308(&d) <= r2)
+                        {
+                            if (*(int *)(obj + 0x88) & 0x10)
+                                arg0->mFlags18 |= 0x1000;
+                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(arg0->mPhysics30, obj, 0);
+                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(obj, arg0->mPhysics30, 0);
+                        }
+                    }
+                }
+            }
+        }
+        for (u8 i = 0; i < arg0->mCfg2C->mCount02; i++)
+        {
+            Mat4x4Copy1B3900(arg0->mNodes58[i] + 0x30, arg0->mMatrix60);
+            *(f32 *)(arg0->mNodes58[i] + 0x14) = now;
+            func_00192820(arg0->mNodes58[i], dt);
+            do { arg0->mRadius50 >?= *(f32 *)(arg0->mNodes58[i] + 0xC); } while (0);
+        }
+        Copy18D308(&arg0->mPos44, &arg0->mPos90);
+    }
+    if (arg0->mFlags18 & 0x800)
+    {
+        arg0->mFlags18 &= ~0x800;
+        PhysicsDestroy1F21A8(arg0->mPhysics30);
+    }
 }

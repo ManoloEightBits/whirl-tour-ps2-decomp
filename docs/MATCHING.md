@@ -1191,3 +1191,8 @@ Six functions of 1,000 to 2,500 B matched in two to six tries each. What the fir
 - **`rem * 4 * stride` that GCC regroups** as `rem * (stride * 4)`: a local for `rem * 4` (`0x001AE198`).
 - **A result built in a register (`$v1 = 0` ... `1`) and then tested** after a chain of comparisons: an inline function that returns the `&&` (`0x001ADC38`).
 - **Tables of a function copied to the stack before use**: a structure with all of them, copied in one assignment from the data in the binary (`0x00129370`).
+- **`add.s $f0, $f0, $f4` in the game and `add.s $f4, $f4, $f0` in ours**: the order of the sum in the source, `base + step * v` and not `step * v + base`
+  (`0x00195170`).
+- **The constant of a matrix's last element loaded between the reads of the others**: the four stores in one `do { } while (0)`, `w` last (`0x0018CD68`).
+- **`c.lt.s` with a `mov.s` on each branch** where ours gives `max.s`: an inline function with `if (a < b) return b; return a;`, not `?:` nor `>?=` (`0x0018C9E0`).
+- **A copy whose x is addressed from the object and y, z from a pointer**: an inline copy called with `&obj->mPos`, not with a local pointer (`0x0018D308`).
