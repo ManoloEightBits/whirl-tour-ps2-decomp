@@ -5,7 +5,7 @@ Usage:
   cpp_permute.py run [--min-diffs N] [--max-diffs N] [--file SUBSTR] [--only NAME|ADDR ...] [--seconds S]
                      [--per-func S] [-w WORKERS] [--seed N]
   cpp_permute.py report
-  cpp_permute.py apply [--matches] [NAME|ADDR ...]
+  cpp_permute.py apply [--matches] NAME|ADDR ... | --all
   cpp_permute.py simplify [-w WORKERS] [NAME|ADDR ...]
 
 `run` takes the functions of rank_nonmatching.py, fewest differing words first, and rewrites each body at random
@@ -871,6 +871,8 @@ def cmd_simplify(args):
 
 
 def cmd_apply(args):
+    if not args.names and not args.all:
+        raise SystemExit('apply: name the functions, or pass --all to write every stored result of every search into src/')
     n = 0
     for r in results():
         if r['score'] >= r['first_score'] or args.matches and r['score'] or not wanted(r, args.names):
@@ -909,6 +911,7 @@ def main():
     sub.add_parser('report', help='what the searches improved')
     p = sub.add_parser('apply', help='write improved bodies into src/')
     p.add_argument('--matches', action='store_true', help='only exact matches')
+    p.add_argument('--all', action='store_true', help='every stored result, old searches included (needed when no name is given)')
     p.add_argument('names', nargs='*')
     p = sub.add_parser('simplify', help='clean the exact matches that apply wrote into src/')
     p.add_argument('names', nargs='*')

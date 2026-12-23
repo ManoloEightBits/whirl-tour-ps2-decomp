@@ -298,15 +298,12 @@ void func_0019F088(int);      // 0x0019F088
 struct Unk2B2530
 {
     char field_0x0[0x1038];
-    u64 mArr1038[13]; // 0x1038
+    struct { u64 mBase : 9; u64 mRest : 55; } mArr1038[13]; // 0x1038
     int mField10A0;   // 0x10A0
 };
 extern Unk2B2530 data_002B2530;
 extern u64 data_002B3578;
 
-#ifdef NON_MATCHING
-// 2 of 30 instructions differ: addu/ld uses $v0 instead of $v1 for mArr1038[idx] (the game adds idx*8 + base).
-// Tried byte offsets both ways, pointer arithmetic, a local array pointer, an unsigned index, a u64 local and a switch.
 void glClear(unsigned int mask)
 {
     if (mask != GL_DEPTH_BUFFER_BIT)
@@ -314,7 +311,7 @@ void glClear(unsigned int mask)
         if (mask == GL_COLOR_BUFFER_BIT)
         {
             int idx = data_002B2530.mField10A0;
-            func_0019F088((int)(data_002B2530.mArr1038[idx] & 0x1FF));
+            func_0019F088(data_002B2530.mArr1038[idx].mBase);
         }
     }
     else
@@ -322,7 +319,6 @@ void glClear(unsigned int mask)
         func_0019EEB8((int)(data_002B3578 & 0x1FF));
     }
 }
-#endif
 
 void glTexImage2D(int target, int level, int internalformat, int width, int height,
                   int border, int format, int type, const void *pixels)

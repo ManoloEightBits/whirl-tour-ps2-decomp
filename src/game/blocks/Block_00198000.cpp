@@ -1052,7 +1052,15 @@ void func_001983F0(UnkList1986D8 *arg0, int arg1, int arg2)
 }
 #endif
 
-struct UnkBuf2670A0 { int a; int b; u64 *mPtr08; };
+struct UnkBuf2670A0
+{
+    unsigned int mBegin00; // 0x00: the chain
+    unsigned int mLimit04; // 0x04
+    u64 *mPtr08;   // 0x08: next word of the chain being written
+    u64 *mStart0C; // 0x0C: packet sent at once
+    void *mEnd10;  // 0x10
+    u64 *mCur14;   // 0x14
+};
 extern UnkBuf2670A0 data_002670A0;
 
 void func_0019F2B8()
@@ -1065,4 +1073,896 @@ void func_0019F2B8()
     *data_002670A0.mPtr08++ = 0x44ULL;
     *data_002670A0.mPtr08++ = 1ULL;
     *data_002670A0.mPtr08++ = 0x45ULL;
+}
+
+// FRAME and ZBUF registers of the GS
+struct GsFrame
+{
+    u64 mBase : 9; // buffer address / 0x2000
+    u64 mPad9 : 7;
+    u64 mWidth : 6; // buffer width / 64
+    u64 mPad22 : 2;
+    u64 mFormat : 6;
+    u64 mPad30 : 2;
+    u64 mMask : 32;
+};
+
+// DISPLAY1 and DISPLAY2 registers of the GS
+struct GsDisplay
+{
+    u64 mX : 12;
+    u64 mY : 11;
+    u64 mScaleX : 4; // minus one
+    u64 mScaleY : 2; // minus one
+    u64 mPad29 : 3;
+    u64 mWidth : 12; // minus one
+    u64 mHeight : 11; // minus one
+    u64 mPad55 : 9;
+};
+
+// The GS buffer: a small packet that is sent at once, the frame and display registers of both buffers and the screen size.
+struct GsState2B2530
+{
+    u64 mPacket[0x200]; // 0x0000
+    int mField1000;
+    int mField1004;
+    int mField1008;
+    int mField100C;
+    int mField1010;
+    int mField1014;
+    int mField1018;
+    int pad101C;
+    int mField1020;
+    int mField1024;
+    unsigned int mChains1028[2]; // where the chain of each buffer goes
+    unsigned int mChain1030;
+    int pad1034;
+    GsFrame mFrame1038[2];
+    GsFrame mZBuf1048;
+    u64 field_1050;
+    u64 mDispFb1058[2];
+    u64 mDispFb1068[2];
+    GsDisplay mDisplay1078[2];
+    char pad1088[0x10];
+    int mField1098;
+    int pad109C;
+    int mBack10A0;      // which of the two buffers is drawn
+    int mField10A4;     // which of the two chains is written
+    char pad10A8[0x30];
+    int mField10D8;
+    int mField10DC;
+    int mField10E0;
+    int mField10E4;
+    int mField10E8;
+    int mProgram10EC;
+    char pad10F0[0x14];
+    int mField1104;
+    int mMode1108;
+    int mWidth110C;
+    int mHeight1110;
+    char pad1114[8];
+    int mOffsetX111C;   // of the picture on the screen
+    int mOffsetY1120;
+    int mField1124;
+    int mField1128;
+};
+extern GsState2B2530 data_002B2530;
+extern int data_00265FB4;
+void func_001A0AA8(unsigned int, int);
+extern "C" int func_00246AB8(int);
+void func_0019C0B0(int, int);
+void func_0019DAC0(int);
+#define GIF_CTRL (*(volatile int *)0x1000A000)
+
+void func_0019C7B0(int fbp, int fbw, int psm, int high)
+{
+    do
+    {
+    } while (GIF_CTRL & 0x100);
+    u64 *start = data_002B2530.mPacket;
+    u64 *p = start;
+    data_002670A0.mStart0C = start;
+    data_002670A0.mEnd10 = start + 0x200;
+    *p++ = 0x1000000000008002ULL;
+    *p++ = 0xE;
+    *p++ = (s64)fbp | ((s64)fbw << 16) | ((s64)psm << 24) | ((s64)high << 32);
+    *p++ = 0x4C;
+    *p++ = (s64)((0x800 - data_002B2530.mWidth110C / 2) << 4) | ((s64)((0x800 - data_002B2530.mHeight1110 / 2) << 4) << 32);
+    *p++ = 0x18;
+    data_002670A0.mCur14 = p;
+    func_001A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
+    do
+    {
+    } while (GIF_CTRL & 0x100);
+}
+
+void func_0019C8B8()
+{
+    do
+    {
+    } while (GIF_CTRL & 0x100);
+    u64 *start = data_002B2530.mPacket;
+    u64 *p = start;
+    data_002670A0.mStart0C = start;
+    data_002670A0.mEnd10 = start + 0x200;
+    *p++ = 0x1000000000008009ULL;
+    *p++ = 0xE;
+    *p++ = 0x8000000000ULL;
+    *p++ = 0x3B;
+    *p++ = 0;
+    *p++ = 0x45;
+    *p++ = 0x400010;
+    *p++ = 0x3D;
+    *p++ = 0x8000000068ULL;
+    *p++ = 0x42;
+    *p++ = 0;
+    *p++ = 0x49;
+    *p++ = 1;
+    *p++ = 0x46;
+    *p++ = 0;
+    *p++ = 0x4A;
+    *p++ = 0;
+    *p++ = 0x3F;
+    *p++ = 0x60;
+    *p++ = 0x14;
+    data_002670A0.mCur14 = p;
+    func_001A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
+}
+
+// 0x0019ED60: fills a buffer of the size of the screen with zero, with a packet of its own
+void func_0019ED60(int fbp)
+{
+    do
+    {
+    } while (GIF_CTRL & 0x100);
+    u64 *start = data_002B2530.mPacket;
+    u64 *p = start;
+    data_002670A0.mStart0C = start;
+    data_002670A0.mEnd10 = start + 0x200;
+    *p++ = 0x1000000000008009ULL;
+    *p++ = 0xE;
+    *p++ = 1;
+    *p++ = 0x1A;
+    *p++ = (s64)fbp | ((s64)(data_002B2530.mWidth110C / 64) << 16);
+    *p++ = 0x4D;
+    *p++ = 0;
+    *p++ = 0x19;
+    *p++ = 0x0400000004000000ULL;
+    *p++ = 0x41;
+    *p++ = 0;
+    *p++ = 0x48;
+    *p++ = 0x206;
+    *p++ = 0;
+    *p++ = 0x3F80000000000000ULL;
+    *p++ = 1;
+    *p++ = 0;
+    *p++ = 4;
+    *p++ = (s64)(data_002B2530.mWidth110C << 4) | ((s64)(data_002B2530.mHeight1110 << 4) << 16);
+    *p++ = 4;
+    data_002670A0.mCur14 = p;
+    func_001A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
+}
+
+// 0x0019EC08: fills the 1024 x 1024 area of the first context with a color
+void func_0019EC08(u8 r, u8 g, u8 b, u8 a)
+{
+    do
+    {
+    } while (GIF_CTRL & 0x100);
+    u64 *start = data_002B2530.mPacket;
+    u64 *p = start;
+    data_002670A0.mStart0C = start;
+    data_002670A0.mEnd10 = start + 0x200;
+    *p++ = 0x1000000000008009ULL;
+    *p++ = 0xE;
+    *p++ = 1;
+    *p++ = 0x1A;
+    *p++ = 0x100000;
+    *p++ = 0x4C;
+    *p++ = 0;
+    *p++ = 0x18;
+    *p++ = 0x0400000004000000ULL;
+    *p++ = 0x40;
+    *p++ = 0;
+    *p++ = 0x47;
+    *p++ = 6;
+    *p++ = 0;
+    *p++ = (s64)r | ((s64)g << 8) | ((s64)b << 16) | ((s64)a << 24) | 0x3F80000000000000LL;
+    *p++ = 1;
+    *p++ = 0;
+    *p++ = 4;
+    *p++ = 0x40004000;
+    *p++ = 4;
+    data_002670A0.mCur14 = p;
+    func_001A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
+}
+
+// 0x0019C678: end of the drawing of a frame: clears the depth buffer and the next frame buffer, shows the finished one and swaps them
+void func_0019C678()
+{
+    func_00246AB8(0);
+    data_002B2530.mField1104 = 0;
+    if (data_002B2530.mField1020 == 0)
+    {
+        func_0019C7B0(data_002B2530.mFrame1038[data_002B2530.mBack10A0].mBase, data_002B2530.mFrame1038[data_002B2530.mBack10A0].mWidth, data_002B2530.mFrame1038[data_002B2530.mBack10A0].mFormat, data_002B2530.mFrame1038[data_002B2530.mBack10A0].mMask);
+        if (data_002B2530.mField1098 != 0)
+            func_0019ED60(data_002B2530.mFrame1038[data_002B2530.mBack10A0].mBase);
+        func_0019ED60(data_002B2530.mZBuf1048.mBase);
+        *(volatile u64 *)0x12000070 = data_002B2530.mDispFb1058[data_002B2530.mBack10A0];
+        *(volatile u64 *)0x12000090 = data_002B2530.mDispFb1068[data_002B2530.mBack10A0];
+        do
+        {
+        } while (GIF_CTRL & 0x100);
+        data_002B2530.mBack10A0 ^= 1;
+    }
+    data_002B2530.mField1020 = 0;
+}
+
+void func_0019CA00()
+{
+    data_00265FB4++;
+    *data_002670A0.mPtr08++ = 0x1000000BULL;
+    *data_002670A0.mPtr08++ = 0x5000000B00000000ULL | 0x13000000ULL;
+    *data_002670A0.mPtr08++ = 0x100000000000800AULL;
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x45ULL;
+    *data_002670A0.mPtr08++ = 0x8000000000ULL;
+    *data_002670A0.mPtr08++ = 0x3BULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x49ULL;
+    *data_002670A0.mPtr08++ = 1ULL;
+    *data_002670A0.mPtr08++ = 0x46ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x4AULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x3FULL;
+    *data_002670A0.mPtr08++ = 0x60ULL;
+    *data_002670A0.mPtr08++ = 0x14ULL;
+    *data_002670A0.mPtr08++ = 1ULL;
+    *data_002670A0.mPtr08++ = 0x1AULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 8ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x22ULL;
+}
+
+// 0x0019EEB8: puts in the chain the clear of the depth buffer
+void func_0019EEB8(int fbp)
+{
+    *data_002670A0.mPtr08++ = 0x1000000AULL;
+    *data_002670A0.mPtr08++ = 0x5000000A13000000ULL;
+    *data_002670A0.mPtr08++ = 0x1000000000008009ULL;
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = 1ULL;
+    *data_002670A0.mPtr08++ = 0x1AULL;
+    *data_002670A0.mPtr08++ = (s64)fbp | ((s64)(data_002B2530.mWidth110C / 64) << 16);
+    *data_002670A0.mPtr08++ = 0x4DULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x19ULL;
+    *data_002670A0.mPtr08++ = 0x0400000004000000ULL;
+    *data_002670A0.mPtr08++ = 0x41ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x48ULL;
+    *data_002670A0.mPtr08++ = 0x206ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x3F80000000000000ULL;
+    *data_002670A0.mPtr08++ = 1ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 4ULL;
+    *data_002670A0.mPtr08++ = (s64)(data_002B2530.mWidth110C << 4) | ((s64)(data_002B2530.mHeight1110 << 4) << 16);
+    *data_002670A0.mPtr08++ = 4ULL;
+}
+
+#ifdef NON_MATCHING
+// 0x0019C0B0: sets the display registers of both buffers for the video mode and the width of the picture
+// NON_MATCHING: 138 of 141 instructions. The game copies each masked position to a second register (andi, daddu) before it writes both
+// DISPLAY registers; ours uses the masked value twice. Tried chains, inlines, pointers, types and do-while groups; everything after the positions is right.
+void func_0019C0B0(int mode, int width)
+{
+    if (mode == 0)
+    {
+        data_002B2530.mDisplay1078[0].mX = data_002B2530.mDisplay1078[1].mX = data_002B2530.mOffsetX111C + 0x288;
+        data_002B2530.mDisplay1078[0].mY = data_002B2530.mDisplay1078[1].mY = data_002B2530.mOffsetY1120 + 0x34;
+    }
+    else if (width == 0x200)
+    {
+        data_002B2530.mDisplay1078[0].mX = data_002B2530.mDisplay1078[1].mX = data_002B2530.mOffsetX111C + 0x2AC;
+        data_002B2530.mDisplay1078[0].mY = data_002B2530.mDisplay1078[1].mY = data_002B2530.mOffsetY1120 + 0x44;
+    }
+    else
+    {
+        data_002B2530.mDisplay1078[0].mX = data_002B2530.mDisplay1078[1].mX = data_002B2530.mOffsetX111C + 0x2B4;
+        data_002B2530.mDisplay1078[0].mY = data_002B2530.mDisplay1078[1].mY = data_002B2530.mOffsetY1120 + 0x46;
+    }
+    if (width == 0x200)
+        data_002B2530.mDisplay1078[0].mScaleX = data_002B2530.mDisplay1078[1].mScaleX = 4;
+    else
+        data_002B2530.mDisplay1078[0].mScaleX = data_002B2530.mDisplay1078[1].mScaleX = 3;
+    data_002B2530.mDisplay1078[0].mScaleY = data_002B2530.mDisplay1078[1].mScaleY = 0;
+    data_002B2530.mDisplay1078[0].mWidth = data_002B2530.mDisplay1078[1].mWidth = 0x9FF;
+    if (mode == 0)
+        data_002B2530.mDisplay1078[0].mHeight = data_002B2530.mDisplay1078[1].mHeight = 0x1FF;
+    else
+        data_002B2530.mDisplay1078[0].mHeight = data_002B2530.mDisplay1078[1].mHeight = 0x1FC;
+    *(volatile u64 *)0x12000080 = *(u64 *)&data_002B2530.mDisplay1078[0];
+    *(volatile u64 *)0x120000A0 = *(u64 *)&data_002B2530.mDisplay1078[1];
+}
+#endif
+
+// 0x0019F088: puts in the chain the clear of the viewport
+void func_0019F088(int fbp)
+{
+    *data_002670A0.mPtr08++ = 0x1000000AULL;
+    *data_002670A0.mPtr08++ = 0x5000000A13000000ULL;
+    *data_002670A0.mPtr08++ = 0x1000000000008009ULL;
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = 1ULL;
+    *data_002670A0.mPtr08++ = 0x1AULL;
+    *data_002670A0.mPtr08++ = (s64)fbp | ((s64)(data_002B2530.mWidth110C / 64) << 16);
+    *data_002670A0.mPtr08++ = 0x4DULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x19ULL;
+    *data_002670A0.mPtr08++ = 0x0400000004000000ULL;
+    *data_002670A0.mPtr08++ = 0x41ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x48ULL;
+    *data_002670A0.mPtr08++ = 0x206ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x3F80000000000000ULL;
+    *data_002670A0.mPtr08++ = 1ULL;
+    *data_002670A0.mPtr08++ = (s64)(data_00267140.mViewportX << 4) |
+        ((s64)((data_002B2530.mHeight1110 - data_00267140.mViewportY - data_00267140.mViewportHeight) << 4) << 16);
+    *data_002670A0.mPtr08++ = 4ULL;
+    *data_002670A0.mPtr08++ = (s64)((data_00267140.mViewportX + data_00267140.mViewportWidth) << 4) |
+        ((s64)((data_002B2530.mHeight1110 - data_00267140.mViewportY) << 4) << 16);
+    *data_002670A0.mPtr08++ = 4ULL;
+}
+
+// A program of the VU1: where it starts and ends
+struct VuProgram265D10
+{
+    int mStart00;
+    int mEnd04;
+    int mField08;
+};
+extern VuProgram265D10 data_00265D10[];
+
+// 0x0019F458: puts in the chain the upload of a VU1 program, in pieces of 0x800 bytes
+void func_0019F458(int program)
+{
+    VuProgram265D10 *p = &data_00265D10[program];
+    int left = p->mEnd04 - p->mStart00;
+    int addr = p->mStart00;
+    int done = 0;
+    while (left != 0)
+    {
+        int size;
+        if (left >= 0x800)
+            size = 0x800;
+        else
+            size = left;
+        *data_002670A0.mPtr08++ = 0x10000000ULL;
+        *data_002670A0.mPtr08++ = 0x020001EF03000000ULL;
+        *data_002670A0.mPtr08++ = ((s64)(addr & 0x0FFFFFFF) << 32) | (s64)(size / 16 | 0x30000000);
+        *data_002670A0.mPtr08++ = ((s64)(done / 8 | ((size & 0x7FF) / 8 << 16) | 0x4A000000) << 32) | 0x01000404;
+        addr += ((unsigned int)size >> 4) * 16;
+        left -= size;
+        done += size;
+    }
+}
+
+// 0x0019F5A0: a rectangle of one color, 2 lines high
+void func_0019F5A0(u8 r, u8 g, u8 b, u8 a, int x, int y, int width)
+{
+    *data_002670A0.mPtr08++ = 0x10000007ULL;
+    *data_002670A0.mPtr08++ = 0x5000000700000000ULL;
+    *data_002670A0.mPtr08++ = 0x1000000000008006ULL;
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = 1ULL;
+    *data_002670A0.mPtr08++ = 0x1AULL;
+    *data_002670A0.mPtr08++ = 0x30000ULL;
+    *data_002670A0.mPtr08++ = 0x47ULL;
+    *data_002670A0.mPtr08++ = 0x106ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = (s64)r | ((s64)g << 8) | ((s64)b << 16) | 0x3F800000FF000000LL;
+    *data_002670A0.mPtr08++ = 1ULL;
+    *data_002670A0.mPtr08++ = (s64)(x << 4) | ((s64)(y << 4) << 16) | 0xFFFFFFFF00000000LL;
+    *data_002670A0.mPtr08++ = 4ULL;
+    *data_002670A0.mPtr08++ = (s64)((x + width) << 4) | ((s64)((y + 2) << 4) << 16) | 0xFFFFFFFF00000000LL;
+    *data_002670A0.mPtr08++ = 4ULL;
+}
+
+#ifdef NON_MATCHING
+// 0x0019F738: a scale of 25 columns of marks, white each fourth one
+// NON_MATCHING: 21 aligned lines of 144 instructions, all by register: the game hoists the constants 0xFFFFFFFF00000000 and 4 after the others.
+// The color and the word after it are written in each arm of the if. Tried the forms of the loops, of the mask and more words in the arms.
+void func_0019F738(u8 r, u8 g, u8 b, u8 a, int x, int y, int step)
+{
+    for (int i = 0; i < 25; i++)
+    {
+        for (int j = 0; j < 10; j += 5)
+        {
+            *data_002670A0.mPtr08++ = 0x10000007ULL;
+            *data_002670A0.mPtr08++ = 0x5000000700000000ULL;
+            *data_002670A0.mPtr08++ = 0x1000000000008006ULL;
+            *data_002670A0.mPtr08++ = 0xEULL;
+            *data_002670A0.mPtr08++ = 1ULL;
+            *data_002670A0.mPtr08++ = 0x1AULL;
+            *data_002670A0.mPtr08++ = 0x30000ULL;
+            *data_002670A0.mPtr08++ = 0x47ULL;
+            *data_002670A0.mPtr08++ = 0x106ULL;
+            *data_002670A0.mPtr08++ = 0ULL;
+            if (i & 3)
+            {
+                *data_002670A0.mPtr08++ = (s64)r | ((s64)g << 8) | ((s64)b << 16) | 0x3F80000080000000LL;
+                *data_002670A0.mPtr08++ = 1ULL;
+            }
+            else
+            {
+                *data_002670A0.mPtr08++ = 0x3F80000080FFFFFFULL;
+                *data_002670A0.mPtr08++ = 1ULL;
+            }
+            *data_002670A0.mPtr08++ = (s64)(x << 4) | ((s64)((y + j) << 4) << 16) | 0xFFFFFFFF00000000LL;
+            *data_002670A0.mPtr08++ = 4ULL;
+            *data_002670A0.mPtr08++ = (s64)((x + 2) << 4) | ((s64)((y + j + 4) << 4) << 16) | 0xFFFFFFFF00000000LL;
+            *data_002670A0.mPtr08++ = 4ULL;
+        }
+        x += step;
+    }
+}
+#endif
+
+extern u64 data_002B3578; // data_002B2530.mZBuf1048
+
+#ifdef NON_MATCHING
+// 0x0019DAC0: puts in the chain the blending, the alpha and depth tests and the depth buffer of the render state
+// NON_MATCHING: 2 of 88 instructions change places: the or of mAlphaRef and the or of 0x10000. Tried the orders of the locals and of the terms.
+void func_0019DAC0(int blend)
+{
+    s64 ate = data_00267140.mAlphaTestEnabled != 0;
+    u32 zmsk = data_00267140.mDepthMask == 0;
+    s64 func = (s64)data_00267140.mAlphaFunc << 1;
+    s64 ref = (s64)data_00267140.mAlphaRef << 4;
+    u64 depth = ((u64)(u32)(data_00267140.mDepthTestEnabled + 1) << 17) | 0x10000;
+    u64 zbuf = 0x1000000 | (s64)(int)(data_002B3578 & 0x1FF) | ((s64)zmsk << 32);
+    u64 test = ((u64)ate | func | ref) | depth;
+    u64 alpha;
+    switch ((u32)blend)
+    {
+    case 0:
+        alpha = 0x44;
+        break;
+    case 1:
+        alpha = 0x8000000068ULL;
+        break;
+    case 2:
+        alpha = 0x44;
+        break;
+    default:
+        alpha = 0x44;
+        break;
+    }
+    *data_002670A0.mPtr08++ = 0x10000004ULL;
+    *data_002670A0.mPtr08++ = 0x5000000400000000ULL;
+    *data_002670A0.mPtr08++ = 0x1000000000008003ULL;
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = alpha;
+    *data_002670A0.mPtr08++ = 0x42ULL;
+    *data_002670A0.mPtr08++ = test;
+    *data_002670A0.mPtr08++ = 0x47ULL;
+    *data_002670A0.mPtr08++ = zbuf;
+    *data_002670A0.mPtr08++ = 0x4EULL;
+}
+#endif
+
+struct UnkObj19DC20
+{
+    char pad00[0xC];
+    int mField0C;
+    char pad10[0x38];
+    int mBase48;     // where the data is; the addresses in the chains count from it
+    int *mChains4C[32];
+    int mCountCC;
+    char padD0[8];
+    int mBlendD8;
+    int mAlphaDC;
+    int mTexturesE0[32];
+};
+struct UnkFlags265D30
+{
+    u64 mLow : 32;
+    u64 mBit32 : 1;
+    u64 mHigh : 31;
+};
+extern UnkFlags265D30 data_00265D30;
+
+// 0x0019DC20: the state of a mesh: an opaque one writes depth and is not tested for alpha unless the mode asks for it
+void func_0019DC20(UnkObj19DC20 *mesh)
+{
+    UnkFlags265D30 *p = &data_00265D30;
+    if (mesh->mField0C != 0)
+        p->mBit32 = 1;
+    else
+        p->mBit32 = 0;
+    int alphaTest = data_00267140.mAlphaTestEnabled;
+    int depthMask = data_00267140.mDepthMask;
+    int alphaRef = data_00267140.mAlphaRef;
+    int alphaFunc = data_00267140.mAlphaFunc;
+    if (data_002B2530.mField1024 == 1)
+    {
+        data_00267140.mAlphaTestEnabled = 0;
+    }
+    else if (data_002B2530.mField1024 == 2)
+    {
+        data_00267140.mAlphaTestEnabled = 1;
+        data_00267140.mAlphaRef = 0xFE;
+        data_00267140.mAlphaFunc = 6;
+    }
+    else
+    {
+        data_00267140.mAlphaTestEnabled = mesh->mAlphaDC == 0xFF;
+    }
+    data_00267140.mDepthMask = mesh->mAlphaDC == 0xFF;
+    if (data_00267140.mDepthMask)
+        func_0019DAC0(mesh->mBlendD8);
+    else
+        func_0019DAC0(mesh->mBlendD8);
+    data_00267140.mDepthMask = depthMask;
+    data_00267140.mAlphaTestEnabled = alphaTest;
+    data_00267140.mAlphaRef = alphaRef;
+    data_00267140.mAlphaFunc = alphaFunc;
+    data_002B2530.mField1000 = mesh->mCountCC;
+    if (data_002B2530.mField1000 > 0x10)
+        data_002B2530.mField1000 = 0x10;
+}
+
+// A piece of the video memory for textures, in a ring (see func_001A0778)
+struct Ent266090
+{
+    u64 mField00;
+    u32 mField08; // texture, -1 when free
+    u16 mField0C; // first block
+    u16 mField0E; // blocks
+};
+extern Ent266090 data_00266090[];
+extern u32 data_00266080; // oldest entry
+extern u32 data_00266084; // next entry
+extern u32 data_00266088; // entries
+
+#ifdef NON_MATCHING
+// 0x0019DD98: gives the blocks to a texture; frees the entries that overlap them
+// NON_MATCHING: 93 of 93 instructions, 14 lines: the game loads mField0C and mField0E before it compares mField08 with -1, and does not hoist a
+// zero for the check of the division.
+Ent266090 *func_0019DD98(Ent266090 *old, u32 id, u64 value, u32 start, u32 count)
+{
+    if (old != 0 && old->mField08 == id)
+        old->mField08 = 0xFFFFFFFF;
+    u32 i = data_00266080;
+    while (i != data_00266084)
+    {
+        Ent266090 *e = &data_00266090[i];
+        u32 first = e->mField0C;
+        if (e->mField08 == 0xFFFFFFFF)
+        {
+            if (data_00266080 == i)
+                data_00266080 = (i + 1) % data_00266088;
+        }
+        else
+        {
+            if (start >= first + e->mField0E)
+                break;
+            if (first < start + count)
+            {
+                e->mField08 = 0xFFFFFFFF;
+                if (data_00266080 == i)
+                    data_00266080 = (i + 1) % data_00266088;
+            }
+        }
+        i = (i + 1) % data_00266088;
+    }
+    Ent266090 *e = &data_00266090[data_00266084];
+    e->mField00 = value;
+    e->mField08 = id;
+    e->mField0C = start;
+    e->mField0E = count;
+    data_00266084 = (data_00266084 + 1) % data_00266088;
+    if (data_00266084 == data_00266080)
+    {
+        data_00266090[data_00266084].mField08 = 0xFFFFFFFF;
+        data_00266080 = (data_00266084 + 1) % data_00266088;
+    }
+    return e;
+}
+#endif
+
+void func_0019D588();
+void func_0019DF10(int);
+void func_0019E558();
+void func_0019F370();
+int func_001A0BE8();
+void func_001A0B78(int);
+void func_001A0210(int, int);
+void ClearCounters1A5800();
+extern int data_00279190[];
+struct GsPair { u64 mLow; u64 mHigh; };
+extern GsPair data_00265D40[3];
+extern int data_00265FB0;
+extern int data_00265FBC;
+
+// 0x0019F370: the chain is full: sends it, waits for it and starts it again
+void func_0019F370()
+{
+    *data_002670A0.mPtr08++ = 0x70000000ULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    asm volatile(".set noreorder\n1:\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tbc0f 1b\n\tnop\n\t.set reorder");
+    func_0019C678();
+    func_001A0B78(data_002670A0.mBegin00);
+    asm volatile(".set noreorder\n1:\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tbc0f 1b\n\tnop\n\t.set reorder");
+    asm volatile("nop");
+    data_002670A0.mBegin00 = data_002B2530.mChain1030 & 0x0FFFFFFF;
+    data_002B2530.mField10DC = data_002B2530.mField10D8 = 1;
+    data_002B2530.mField1020 = data_002B2530.mField10E0 = 1;
+    data_002670A0.mPtr08 = (u64 *)data_002670A0.mBegin00;
+    data_002670A0.mLimit04 = (data_002B2530.mChain1030 + 0x140000) & 0x0FFFFFFF;
+    data_002B2530.mField1004 = 0;
+}
+
+// 0x0019C2E8: end of the frame: sends the chain and starts the one of the other buffer
+void func_0019C2E8()
+{
+    if (data_00265FB0 == 0)
+    {
+        data_00279190[0] += *(volatile int *)0x10000000;
+        asm volatile(".set noreorder\n1:\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tbc0f 1b\n\tnop\n\t.set reorder");
+        func_0019C678();
+        ClearCounters1A5800();
+        *data_002670A0.mPtr08++ = 0x70000000ULL;
+        *data_002670A0.mPtr08++ = 0x8000000000000000ULL;
+        *data_002670A0.mPtr08++ = 0x70000000ULL;
+        *data_002670A0.mPtr08++ = 0ULL;
+        func_001A0B78(data_002670A0.mBegin00);
+        *(volatile int *)0x10000000 = 0;
+        *(volatile int *)0x10000800 = 0;
+    }
+    data_00265FB0 = 0;
+    func_0019F458(data_002B2530.mProgram10EC);
+    data_002B2530.mField10A4 ^= 1;
+    data_002B2530.mChain1030 = data_002B2530.mChains1028[data_002B2530.mField10A4];
+    data_002670A0.mBegin00 = data_002B2530.mChain1030 & 0x0FFFFFFF;
+    data_002670A0.mLimit04 = (data_002B2530.mChain1030 + 0x140000) & 0x0FFFFFFF;
+    data_002670A0.mPtr08 = (u64 *)data_002670A0.mBegin00;
+    data_002670A0.mStart0C = (u64 *)(data_002B2530.mChain1030 + 0x140000);
+    data_002670A0.mCur14 = data_002670A0.mStart0C;
+    data_002670A0.mEnd10 = (void *)(data_002B2530.mChain1030 + 0x140800);
+    data_002B2530.mField1004 = 0;
+    data_002B2530.mField1008 = 0;
+    data_002B2530.mField100C = 0;
+    data_002B2530.mField1010 = 0;
+    data_002B2530.mField1014 = 0;
+    data_002B2530.mField1018 = -1;
+    data_002B2530.mField10D8 = 1;
+    data_002B2530.mField10DC = 1;
+    data_002B2530.mField10E0 = 1;
+    data_002B2530.mField10E4 = 0;
+    data_002B2530.mField10E8 = 0;
+    *data_002670A0.mPtr08++ = 0x10000002ULL;
+    *data_002670A0.mPtr08++ = 0x5000000200000000ULL;
+    *data_002670A0.mPtr08++ = 0x1000000000008001ULL;
+    *data_002670A0.mPtr08++ = 0xEULL;
+    *data_002670A0.mPtr08++ = 0ULL;
+    *data_002670A0.mPtr08++ = 0x51ULL;
+    *data_002670A0.mPtr08++ = 0x10000003ULL;
+    *data_002670A0.mPtr08++ = 0x6C0301D8040001D7ULL;
+    *data_002670A0.mPtr08++ = (data_00265D40 + 0)->mLow;
+    *data_002670A0.mPtr08++ = (data_00265D40 + 0)->mHigh;
+    *data_002670A0.mPtr08++ = (data_00265D40 + 1)->mLow;
+    *data_002670A0.mPtr08++ = (data_00265D40 + 1)->mHigh;
+    *data_002670A0.mPtr08++ = (data_00265D40 + 2)->mLow;
+    *data_002670A0.mPtr08++ = (data_00265D40 + 2)->mHigh;
+    *data_002670A0.mPtr08++ = 0x10000003ULL;
+    *data_002670A0.mPtr08++ = 0x6C0303C7040003C6ULL;
+    *data_002670A0.mPtr08++ = (data_00265D40 + 0)->mLow;
+    *data_002670A0.mPtr08++ = (data_00265D40 + 0)->mHigh;
+    *data_002670A0.mPtr08++ = (data_00265D40 + 1)->mLow;
+    *data_002670A0.mPtr08++ = (data_00265D40 + 1)->mHigh;
+    *data_002670A0.mPtr08++ = (data_00265D40 + 2)->mLow;
+    *data_002670A0.mPtr08++ = (data_00265D40 + 2)->mHigh;
+    func_0019C0B0(data_002B2530.mMode1108, data_002B2530.mWidth110C);
+    func_001A0210(8, 0);
+    data_002B2530.mField1124 = 0;
+    data_00265FBC = 0;
+    data_002B2530.mField1128 = 0;
+}
+
+// 0x0019CBC8: draws a mesh; when its data has moved to another place, corrects the addresses in its chains and copies them
+void func_0019CBC8(UnkObj19DC20 *mesh, int base)
+{
+    int sizes[32];
+    func_0019DC20(mesh);
+    if (base != 0)
+    {
+        int i;
+        for (i = 0; i < mesh->mCountCC; i++)
+        {
+            char *tag = (char *)mesh->mChains4C[i];
+            while ((*(int *)tag & 0x70000000) != 0x60000000)
+            {
+                if ((*(int *)tag & 0x70000000) == 0x10000000)
+                    tag += (*(int *)tag & 0x7FFF) * 16 + 16;
+                else
+                    tag += 16;
+            }
+            sizes[i] = tag - (char *)mesh->mChains4C[i];
+        }
+        for (i = 0; i < mesh->mCountCC; i++)
+        {
+            char *tag = (char *)mesh->mChains4C[i];
+            int delta = base - mesh->mBase48;
+            int ref = 0;
+            while ((*(int *)tag & 0x70000000) != 0x60000000)
+            {
+                if ((*(int *)tag & 0x70000000) == 0x30000000)
+                {
+                    if (ref == 0)
+                        *(int *)(tag + 4) += delta;
+                    ref++;
+                    if (ref == 3)
+                        ref = 0;
+                }
+                if ((*(int *)tag & 0x70000000) == 0x10000000)
+                    tag += (*(int *)tag & 0x7FFF) * 16 + 16;
+                else
+                    tag += 16;
+            }
+        }
+        mesh->mBase48 = base;
+        func_0019D588();
+        for (i = 0; i < mesh->mCountCC; i++)
+        {
+            func_0019DF10(mesh->mTexturesE0[i]);
+            memcpy(data_002670A0.mPtr08, mesh->mChains4C[i], sizes[i]);
+            data_002670A0.mPtr08 += sizes[i] / 16 * 2;
+            *data_002670A0.mPtr08++ = 0x10000000ULL;
+            *data_002670A0.mPtr08++ = 0x1300000017000000ULL;
+        }
+    }
+    else
+    {
+        int j;
+        func_0019D588();
+        if (data_002B2530.mField1024 == 2)
+        {
+            *data_002670A0.mPtr08++ = 0x10000004ULL;
+            *data_002670A0.mPtr08++ = 0x5000000400000000ULL;
+            *data_002670A0.mPtr08++ = 0x1000000000008003ULL;
+            *data_002670A0.mPtr08++ = 0xEULL;
+            *data_002670A0.mPtr08++ = 0x40000000A9ULL;
+            *data_002670A0.mPtr08++ = 0x42ULL;
+            *data_002670A0.mPtr08++ = 0ULL;
+            *data_002670A0.mPtr08++ = 0x1AULL;
+            *data_002670A0.mPtr08++ = 0x58ULL;
+            *data_002670A0.mPtr08++ = 0x1BULL;
+            j = 0;
+            func_0019E558();
+            for (; j < mesh->mCountCC; j++)
+            {
+                *data_002670A0.mPtr08++ = ((s64)((int)mesh->mChains4C[j] & 0x0FFFFFFF) << 32) | 0x50000000;
+                *data_002670A0.mPtr08++ = 0x0100040400000000ULL;
+                *data_002670A0.mPtr08++ = 0x10000000ULL;
+                *data_002670A0.mPtr08++ = 0x1300000017000000ULL;
+            }
+        }
+        else
+        {
+            for (j = 0; j < mesh->mCountCC; j++)
+            {
+                func_0019DF10(mesh->mTexturesE0[j]);
+                *data_002670A0.mPtr08++ = ((s64)((int)mesh->mChains4C[j] & 0x0FFFFFFF) << 32) | 0x50000000;
+                *data_002670A0.mPtr08++ = 0x0100040400000000ULL;
+                *data_002670A0.mPtr08++ = 0x10000000ULL;
+                *data_002670A0.mPtr08++ = 0x1300000017000000ULL;
+            }
+        }
+    }
+    *(u64 *)&data_00265D30 &= 0xFFFFFFFF;
+    glDepthMask((u8)data_00267140.mDepthMask);
+    if (func_001A0BE8() != 0)
+        func_0019F370();
+}
+
+// 0x0019D0A8: the same for the other half of the data, with another blending
+void func_0019D0A8(UnkObj19DC20 *mesh, int base)
+{
+    int sizes[32];
+    func_0019DC20(mesh);
+    if (base != 0)
+    {
+        int i;
+        for (i = 0; i < mesh->mCountCC; i++)
+        {
+            char *tag = (char *)mesh->mChains4C[i];
+            while ((*(int *)tag & 0x70000000) != 0x60000000)
+            {
+                if ((*(int *)tag & 0x70000000) == 0x10000000)
+                    tag += (*(int *)tag & 0x7FFF) * 16 + 16;
+                else
+                    tag += 16;
+            }
+            sizes[i] = tag - (char *)mesh->mChains4C[i];
+        }
+        for (i = 0; i < mesh->mCountCC; i++)
+        {
+            char *tag = (char *)mesh->mChains4C[i];
+            int delta = base - mesh->mBase48;
+            int ref = 0;
+            while ((*(int *)tag & 0x70000000) != 0x60000000)
+            {
+                if ((*(int *)tag & 0x70000000) == 0x30000000)
+                {
+                    if (ref == 1)
+                        *(int *)(tag + 4) += delta;
+                    ref++;
+                    if (ref == 3)
+                        ref = 0;
+                }
+                if ((*(int *)tag & 0x70000000) == 0x10000000)
+                    tag += (*(int *)tag & 0x7FFF) * 16 + 16;
+                else
+                    tag += 16;
+            }
+        }
+        mesh->mBase48 = base;
+        func_0019D588();
+        for (i = 0; i < mesh->mCountCC; i++)
+        {
+            func_0019DF10(mesh->mTexturesE0[i]);
+            memcpy(data_002670A0.mPtr08, mesh->mChains4C[i], sizes[i]);
+            data_002670A0.mPtr08 += sizes[i] / 16 * 2;
+            *data_002670A0.mPtr08++ = 0x10000000ULL;
+            *data_002670A0.mPtr08++ = 0x1300000017000000ULL;
+        }
+    }
+    else
+    {
+        int j;
+        func_0019D588();
+        if (data_002B2530.mField1024 == 2)
+        {
+            *data_002670A0.mPtr08++ = 0x10000004ULL;
+            *data_002670A0.mPtr08++ = 0x5000000400000000ULL;
+            *data_002670A0.mPtr08++ = 0x1000000000008003ULL;
+            *data_002670A0.mPtr08++ = 0xEULL;
+            *data_002670A0.mPtr08++ = 0x1000000062ULL;
+            *data_002670A0.mPtr08++ = 0x42ULL;
+            *data_002670A0.mPtr08++ = 0ULL;
+            *data_002670A0.mPtr08++ = 0x1AULL;
+            *data_002670A0.mPtr08++ = 0x58ULL;
+            *data_002670A0.mPtr08++ = 0x1BULL;
+            j = 0;
+            func_0019E558();
+            for (; j < mesh->mCountCC; j++)
+            {
+                *data_002670A0.mPtr08++ = ((s64)((int)mesh->mChains4C[j] & 0x0FFFFFFF) << 32) | 0x50000000;
+                *data_002670A0.mPtr08++ = 0x0100040400000000ULL;
+                *data_002670A0.mPtr08++ = 0x10000000ULL;
+                *data_002670A0.mPtr08++ = 0x1300000017000000ULL;
+            }
+        }
+        else
+        {
+            for (j = 0; j < mesh->mCountCC; j++)
+            {
+                func_0019DF10(mesh->mTexturesE0[j]);
+                *data_002670A0.mPtr08++ = ((s64)((int)mesh->mChains4C[j] & 0x0FFFFFFF) << 32) | 0x50000000;
+                *data_002670A0.mPtr08++ = 0x0100040400000000ULL;
+                *data_002670A0.mPtr08++ = 0x10000000ULL;
+                *data_002670A0.mPtr08++ = 0x1300000017000000ULL;
+            }
+        }
+    }
+    *(u64 *)&data_00265D30 &= 0xFFFFFFFF;
+    glDepthMask((u8)data_00267140.mDepthMask);
+    if (func_001A0BE8() != 0)
+        func_0019F370();
 }

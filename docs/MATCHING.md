@@ -994,6 +994,14 @@ False positives: a register read before it is written inside the callee, such as
 - **`v < f(s) ? v : f(s)` where `f` is an inline with branches:** the ternary inverts the compare; `if (v < f(s)) a = v; else a = f(s);` keeps `c.lt.s` (`0x00174C88`).
 - **A product in both arms of an `if`** (`mul.s` before the join and again after it): write the whole product in each arm, `x = turn * (a * v)` (`0x00174C88`).
 - **`sw $v0, 0x220` before `sw $v0, 0x218` for the same constant:** a chain, `s->m218 = s->m220 = -1` (`0x00177BB8`).
+- **`andi 0x1FF`, `dsll32`, `dsra32` on a doubleword (or `lwu` of its upper half) before a call:** the value is a `u64` bit field passed as `int`; declare the
+  register as a struct of bit fields (`GsFrame`, `GsDisplay` in `Block_00198000.cpp`). Masks and shifts by hand give another address form (`glClear`, `0x0019C678`).
+- **`addiu $t9, $a1, 0x10` and `ld 8($t9)`** (the second field of a row through a pointer to the row): `(table + 1)->mHigh`; `table[1].mHigh` folds to one offset
+  (`0x0019C2E8`).
+- **A global doubleword loaded before the constant it is combined with** (`ld`, then `ori`/`dsll` of the mask): through a local pointer, `p->mBit32 = 1` (`0x0019DC20`).
+- **Both arms of an `if` end in different stores and the join goes on without reading the pointer again:** more words than the different one were written in each arm
+  and GCC merged the equal tail (`0x0019F738`: the color and the word after it).
+- **Loop that waits for a hardware bit with one copy of the test:** `do { } while (REG & BIT);`, not `while` (`0x0019C7B0`).
 - **`lwc1 $f0` then `mov.s $f4, $f0` some instructions later** (a value read early and copied into a variable that later branches change): two locals, the read
   before the stores and the copy after them: `f32 none = v.x; CopyVec(...); f32 lean = none;` (`0x0017C960`).
 - **`$f20` holds a constant across two `new` calls:** a local set before both (`f32 life = 30.0f;`); as a literal argument it is loaded twice (`0x0017C960`).
