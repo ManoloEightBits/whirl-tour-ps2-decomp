@@ -1184,3 +1184,16 @@ void func_002193B8(char *arg0, f32 *arg1)
     }
 }
 #endif
+
+struct UnkObj21A110
+{
+    int mField00;
+    char pad04[0x0C];
+    VuVec mVec10;
+};
+
+void func_0021A110(UnkObj21A110 *arg0, int arg1, const VuVec *arg2)
+{
+    arg0->mField00 = arg1;
+    arg0->mVec10 = *arg2;
+}

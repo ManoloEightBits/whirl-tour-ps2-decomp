@@ -17,6 +17,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+import legal_c  # noqa: E402
 import loop_forms
 import m2c_sweep
 import near_causes
@@ -70,7 +71,27 @@ def indexes(text):
         yield out
 
 
-RULES = {f.__name__: f for f in (goto_loops, guarded_do, typed_steps, indexes, empty_macro)}
+def narrowed(text):
+    """`((s64) (X << 0x18) >> 0x20)` as `(s32) (X >> 8)`: GCC's two shifts for a 64-bit value cut to a word."""
+    out, pos = text, 0
+    while True:
+        m = re.compile(r'\(([su])64\) \(').search(out, pos)
+        if not m:
+            break
+        pos = m.end()
+        end = legal_c.close_of(out, m.end() - 1)
+        shift = re.match(r' >> 0x20\b', out[end:]) if end > 0 else None
+        inner = re.fullmatch(r'(.*) << (0x[0-9A-F]+|\d+)', out[m.end():end - 1], re.S) if shift else None
+        if not inner or int(inner[2], 0) > 32 or inner[1].count('(') != inner[1].count(')'):
+            continue
+        by = 32 - int(inner[2], 0)
+        out = '%s(%s32) %s%s' % (out[:m.start()], m[1], '(%s >> %d)' % (inner[1], by) if by else '(%s)' % inner[1],
+                                 out[end + shift.end():])
+    if out != text:
+        yield out
+
+
+RULES = {f.__name__: f for f in (goto_loops, guarded_do, typed_steps, indexes, empty_macro, narrowed)}
 
 
 def forms_of(text, rules, most):

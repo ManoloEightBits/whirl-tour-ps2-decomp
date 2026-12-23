@@ -302,15 +302,22 @@ int func_001D17F8(UnkObj1D17F8 *arg0)
     return arg0->mField9C;
 }
 
+struct PairFlags1D0A48
+{
+    char pad00[0x10];
+    unsigned long mLow10 : 40;  // 0x10
+    unsigned long mSwap10 : 2;  // bits 40 and 41
+};
+
 extern "C" void (*data_002BCAB0[4][4])();
 extern "C" void data_001CFF08();
 extern "C" void data_001D01E8();
 extern "C" void data_001D0408();
-extern "C" void data_001D0A48();
-extern "C" void data_001D0AA0();
-extern "C" void data_001D0AF8();
-extern "C" void data_001D0B50();
-extern "C" void data_001D0BA0();
+extern "C" void func_001D0A48(PairFlags1D0A48 **);
+extern "C" void func_001D0AA0(PairFlags1D0A48 **);
+extern "C" void func_001D0AF8(PairFlags1D0A48 **);
+extern "C" void func_001D0B50(PairFlags1D0A48 **);
+extern "C" int func_001D0BA0();
 
 void func_001D0808()
 {
@@ -318,21 +325,21 @@ void func_001D0808()
     {
         for (int j = 0; j < 4; j++)
         {
-            data_002BCAB0[i][j] = data_001D0BA0;
+            data_002BCAB0[i][j] = (void (*)())func_001D0BA0;
         }
     }
     data_002BCAB0[0][0] = data_001CFF08;
     data_002BCAB0[0][1] = data_001CFF08;
     data_002BCAB0[0][2] = data_001CFF08;
-    data_002BCAB0[0][3] = data_001D0A48;
-    data_002BCAB0[1][0] = data_001D0B50;
+    data_002BCAB0[0][3] = (void (*)())func_001D0A48;
+    data_002BCAB0[1][0] = (void (*)())func_001D0B50;
     data_002BCAB0[1][1] = data_001CFF08;
-    data_002BCAB0[1][2] = data_001D0BA0;
-    data_002BCAB0[1][3] = data_001D0AA0;
-    data_002BCAB0[2][0] = data_001D0B50;
-    data_002BCAB0[2][1] = data_001D0BA0;
+    data_002BCAB0[1][2] = (void (*)())func_001D0BA0;
+    data_002BCAB0[1][3] = (void (*)())func_001D0AA0;
+    data_002BCAB0[2][0] = (void (*)())func_001D0B50;
+    data_002BCAB0[2][1] = (void (*)())func_001D0BA0;
     data_002BCAB0[2][2] = data_001CFF08;
-    data_002BCAB0[2][3] = data_001D0AF8;
+    data_002BCAB0[2][3] = (void (*)())func_001D0AF8;
     data_002BCAB0[3][0] = data_001D01E8;
     data_002BCAB0[3][1] = data_001D01E8;
     data_002BCAB0[3][2] = data_001D01E8;
@@ -1032,4 +1039,37 @@ void RayTreeWalk1D2DD8(void *arg0, void *arg1)
             RayTreeWalk1D2DD8(arg0, (char *)ball + ball->mRight);
         }
     }
+}
+
+extern "C" void func_001D0A48(PairFlags1D0A48 **arg0)
+{
+    *(int *)0 = 0;
+    (*arg0)->mSwap10 ^= 1;
+    ((void (*)(PairFlags1D0A48 **))data_001D01E8)(arg0);
+}
+
+extern "C" void func_001D0AA0(PairFlags1D0A48 **arg0)
+{
+    *(int *)0 = 0;
+    (*arg0)->mSwap10 ^= 1;
+    ((void (*)(PairFlags1D0A48 **))data_001D01E8)(arg0);
+}
+
+extern "C" void func_001D0AF8(PairFlags1D0A48 **arg0)
+{
+    *(int *)0 = 0;
+    (*arg0)->mSwap10 ^= 1;
+    ((void (*)(PairFlags1D0A48 **))data_001D01E8)(arg0);
+}
+
+extern "C" void func_001D0B50(PairFlags1D0A48 **arg0)
+{
+    (*arg0)->mSwap10 ^= 1;
+    ((void (*)(PairFlags1D0A48 **))data_001CFF08)(arg0);
+}
+
+extern "C" int func_001D0BA0()
+{
+    *(int *)0 = 0;
+    return 5;
 }

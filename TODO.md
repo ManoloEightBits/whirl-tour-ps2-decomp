@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-23)
 
-- **`.text` matched:** 563,700 / 1,401,448 B (**40.223%**, relink SHA-1 match, 4,937 linked).
-  - Without runtime (`0x100000..0x228F2F`): 522,468 / 1,216,304 B (**42.955%**).
-  - Game (`0x100000..0x1C62CF`): 331,128 / 811,728 B (**40.793%**).
-  - Physics (`0x1C62D0..0x228F2F`): 191,340 / 404,576 B (**47.294%**).
+- **`.text` matched:** 567,152 / 1,401,448 B (**40.469%**, relink SHA-1 match, 4,984 linked).
+  - Without runtime (`0x100000..0x228F2F`): 525,920 / 1,216,304 B (**43.239%**).
+  - Game (`0x100000..0x1C62CF`): 332,268 / 811,728 B (**40.933%**).
+  - Physics (`0x1C62D0..0x228F2F`): 193,652 / 404,576 B (**47.865%**).
   - Runtime (`0x228F30..0x256267`): 41,232 / 185,144 B (**22.270%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **4,943 / ~7,125 (69.375%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **533 / ~889**.
-- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **470** `#ifdef NON_MATCHING` occurrences.
-  About 2,040 of the 4,943 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 206 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+- **Functions (`verify.py`):** **4,990 / ~7,125 (70.035%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 85 `Block_*` files in `src/game/`; **477** `#ifdef NON_MATCHING` occurrences.
+  About 2,040 of the 4,990 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 253 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -110,7 +110,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    - Parked: `0x00175358` (28 of 216, one block of FP registers),
      `0x001771D8` (7 of 250, the delay slot of one branch), `0x0017D310` (2 of 115), `0x001733A0` (29 of 72 at best: the game aligns each case and copies the state pointer),
      `0x00174448` (27 of 121; the permuter reached 18).
-6. **Move code out of the address blocks:** 3,074 of the matched functions are in `Block_*` files and `src/` has about 1,550
+6. **Move code out of the address blocks:** 3,117 of the matched functions are in `Block_*` files and `src/` has about 1,550
    `Unk*` types, many of them partial views of one structure. Joining them gives m2c better types for the big functions.
 
 **Tools to add or improve**, most useful first:
@@ -146,7 +146,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `AI_AttackType`), `0x001ABE90`, `0x0019AE90`, `0x00172060`, `0x00191578`, `0x001A5818`, `0x0019AB00`.
      Parked in that round, closest first: `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001C0840`, `0x001360F8`.
-   - **470** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **477** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Until later that day it
      skipped, without saying so, 12 bodies with the same local name in two blocks; searched since (60 s each, no match; `0x0022F9A0` went from 11 words to 2),
      and a body it cannot search is now an `ERROR` line (13 left). Before it, `rank_nonmatching.py` measured 545 (159,072 B):
@@ -162,9 +162,10 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      by hand, turn what repeats into a rule for the drafts, test it on all of them (`draft_rules.py test`) before using it, pass again. First
      round: 1,809 functions unmatched at the start (834 KB; 1,329 with no C++ of ours), 16 matched: 5 by hand, 4 with `cpp_permute.py run --loops`,
      7 written from drafts that the loop rule brought close. Next, in this order:
-     1. Drafts that do not compile: 211 (216 KB, 26% of what is left). 53 for `*` of something that is not a pointer, 29 for `void` used as a value, 18 for undeclared stack slots.
-     2. A converter from the saved forms to C++ for fields of any pointer: today `synth_struct_batch.py` only knows those of `arg0`, and 1,339
-        drafts read fields. The forms close to the game and not written yet are the first to try: `0x001E1E40`, `0x001304E8`; `0x00249F30` (2 away) is parked with a worse body.
+     1. Done (second round, 2026-12-23): `legal_c.py` repairs the drafts that did not compile: 210 before, 29 after the sweep, most of them broken `switch`
+        structures. 47 functions matched, nearly all of them small, written from those drafts and from the other near ones.
+     2. Dropped for now: a converter from the drafts to C++ for fields of any pointer. After this round only 13 drafts with no C++ of ours are
+        within 20 instructions of the game (and over 40 B), so it would have little to convert. Look again when a rule brings more of them close.
      3. The permuter on drafts, which has never run on them (`cpp_permute.py` only takes parked functions).
      4. `cpp_permute.py run --loops --groups` over the 140 parked functions the first pass had no time for, and variants of the runtime blocks again.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of

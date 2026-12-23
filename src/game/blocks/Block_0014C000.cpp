@@ -1694,3 +1694,12 @@ void func_0014D2E0(char *arg0)
     }
 }
 #endif
+
+int func_0014FAD0(int arg0)
+{
+    unsigned long f = (arg0 & 1) ? 0 : 8;
+    f = (int)f;
+    if (arg0 & 8)
+        f |= 2;
+    return (int)f;
+}

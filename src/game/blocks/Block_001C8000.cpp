@@ -989,3 +989,58 @@ void FindTimeOfPointAndFace1CB910(Contact1CBED0 *arg0, const char *arg1, const u
         e = NextAround1CB910(e, data_0027C0E8);
     }
 }
+
+struct UnkObj1CA358
+{
+    char pad00[0x10];
+    int mField10;
+    int mField14;
+    s16 mOffset18; // to the object that holds this one
+    s16 mField1A;
+};
+
+void func_001CA358(UnkObj1CA358 *arg0, char *arg1)
+{
+    arg0->mOffset18 = arg1 - (char *)arg0;
+}
+
+void func_001CA368(UnkObj1CA358 *arg0, char *arg1, int arg2)
+{
+    arg0->mOffset18 = arg1 - (char *)arg0;
+    arg0->mField10 = arg2;
+}
+
+void func_001CA6B8(UnkObj1CA358 *arg0, char *arg1, int arg2, int arg3, s16 arg4)
+{
+    arg0->mOffset18 = arg1 - (char *)arg0;
+    arg0->mField10 = arg2;
+    arg0->mField14 = arg3;
+    arg0->mField1A = arg4;
+}
+
+// The ledge an edge belongs to: its triangle is the 16 byte block it is in, and the first 12 bits count the blocks
+// back to the ledge.
+extern "C" char *func_001CADE8(void *arg0)
+{
+    int *tri = (int *)(*(int *)((char *)arg0 + 0x14) & 0xFFFFFFF0);
+    return (char *)tri - (*tri & 0xFFF) * 0x10 - 0x10;
+}
+
+struct UnkSide1CA7B0
+{
+    char pad00[0x1C];
+};
+
+struct UnkPair1CA7B0
+{
+    char pad00[0x10];
+    unsigned long mLow10 : 40;  // 0x10
+    unsigned long mSwap10 : 2;  // bits 40 and 41
+    unsigned long mHigh10 : 22;
+    UnkSide1CA7B0 mSides18[2];
+};
+
+UnkSide1CA7B0 *func_001CA7B0(UnkPair1CA7B0 *arg0, int arg1)
+{
+    return &arg0->mSides18[((int)(*(unsigned long *)((char *)arg0 + 0x10) >> 40) & 3) ^ arg1];
+}

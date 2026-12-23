@@ -4,6 +4,12 @@
 
 extern "C" void __builtin_delete(void *);
 
+// Every event has its own slot 1: this one stops the game.
+void IVP_Time_Event::Slot1_001FBBC8(IVP_Time_Event_Env *env)
+{
+    *(int *)0 = 0;
+}
+
 void IVP_Time_Event_N::Slot1_001FBBC8(IVP_Time_Event_Env *env)
 {
     delete env->mBlock04->mManager04;

@@ -1072,6 +1072,9 @@ Measured with `draft_rules.py test`, on every draft each rule changes (drafts th
 | `goto_loops`: `goto loop_N;` back as a loop | 285 | 3 | 44 | 60 | one more form |
 | `goto_loops` + `guarded_do` + `indexes` | 356 | 3 | 106 | 105 | one more form; the best are saved in `<sweep>/forms/` |
 | `empty_macro`: `do { } while (0);` at an end of a loop | 54 | 1 | 341 | 22 | one more form |
+| `narrowed`: `((s64) (X << 24) >> 32)` as `(s32) (X >> 8)` | 51 | 2 | 23 | 20 | one more form |
+| word tables: `*((i * 4) + &D_X)` read as a word | 5 | 0 | 4 | 5 | dropped |
+| far globals in `.data`, against `$gp` | 0 | 0 | 330 | 0 | dropped: the build has no small data already |
 | `guarded_do`: `if (C) { do ... while (C); }` as `while (C)` | 65 | 0 | 95 | 63 | only with `goto_loops` |
 | `indexes`: a stepping pointer as an index | 47 | 0 | 15 | 124 | only with `goto_loops` |
 
@@ -1087,3 +1090,11 @@ They are m2c's C; most need C++ types before they can go into `src/`. What the f
 - **One instruction out of place looks like a function far away** word by word: `0x001771D8` was listed at 84 and is about 3 to 7 away.
 - **Variants of runtime blocks tried before this date say nothing**: `file_variants.py` (and `fn_variants.py`) built the copies of
   `Block_00228F30.cpp` and later with the game's compiler and not the runtime's (`sq` for `sd` in the prologue). `cpp_permute.py` was right.
+- **A range test that is not folded** (`bltz`, `slti 2`, `slti 7` one after the other) is a `switch` with every value listed, `default:`
+  first (`0x0018B7E8`, `0x0018B818`, `0x0018B848`).
+- **A 2-bit field of a 64-bit word that comes out with an extra `andi 0xFF`**: write the shift, `((int)(v >> 40) & 3)`, not a bitfield
+  (`0x001CA7B0`). For `field ^= 1` the bitfield is right (`0x001D0A48`).
+- **Floats printed with `%g`**: a `double` variable for each one before the call, when the frame has a slot more (`0x002069C0`).
+- **A walk through an array by index with the sum the other way round** (`addu base, index`): take the address first, `p = &a[i]` in the body, and read `p->next` in the step (`0x0020B378`).
+- **Three `lq` and three `sq`** are one assignment of a structure of three `VuVec` (`0x001D5268`).
+- **`*NULL = 0`** in a draft is the library's own stop: `*(int *)0 = 0;`.

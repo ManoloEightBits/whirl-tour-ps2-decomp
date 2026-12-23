@@ -1135,3 +1135,113 @@ void func_0018B9C0(void *arg0)
     }
     MemFree1BD978(obj);
 }
+
+struct UnkState18B558
+{
+    char pad00[0x560];
+    int mKind560;
+    char pad564[0x04];
+    int mLast568;
+    int mState56C;
+};
+
+// Leaves state 0x32 for `next`, and says whether it was in it.
+static inline int LeaveState18B558(UnkState18B558 *arg0, int next)
+{
+    int ok;
+    if (arg0->mState56C == 0x32)
+    {
+        arg0->mLast568 = arg0->mState56C;
+        arg0->mState56C = next;
+        ok = 1;
+    }
+    else
+    {
+        ok = 0;
+    }
+    return ok;
+}
+
+#ifdef NON_MATCHING
+// 0x0018B558: 0x0018B558: 6 of 10 words. The game keeps the result in $v1 and copies it to $v0 at one exit; ours returns from both branches. Tried: the types of the result, switch, do/while (0), each order.
+int func_0018B558(UnkState18B558 *arg0)
+{
+    return LeaveState18B558(arg0, 0x64);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0018B580: 0x0018B580: 6 of 10 words. The game keeps the result in $v1 and copies it to $v0 at one exit; ours returns from both branches. Tried: the types of the result, switch, do/while (0), each order.
+int func_0018B580(UnkState18B558 *arg0)
+{
+    return LeaveState18B558(arg0, 0xC8);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0018B5A8: 0x0018B5A8: 6 of 10 words. The game keeps the result in $v1 and copies it to $v0 at one exit; ours returns from both branches. Tried: the types of the result, switch, do/while (0), each order.
+int func_0018B5A8(UnkState18B558 *arg0)
+{
+    return LeaveState18B558(arg0, 0x12C);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0018B5D0: 0x0018B5D0: 6 of 10 words. The game keeps the result in $v1 and copies it to $v0 at one exit; ours returns from both branches. Tried: the types of the result, switch, do/while (0), each order.
+int func_0018B5D0(UnkState18B558 *arg0)
+{
+    return LeaveState18B558(arg0, 0x384);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0018B5F8: 0x0018B5F8: 6 of 10 words. The game keeps the result in $v1 and copies it to $v0 at one exit; ours returns from both branches. Tried: the types of the result, switch, do/while (0), each order.
+int func_0018B5F8(UnkState18B558 *arg0)
+{
+    return LeaveState18B558(arg0, 0x3E8);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0018B620: 0x0018B620: 6 of 10 words. The game keeps the result in $v1 and copies it to $v0 at one exit; ours returns from both branches. Tried: the types of the result, switch, do/while (0), each order.
+int func_0018B620(UnkState18B558 *arg0)
+{
+    return LeaveState18B558(arg0, 0x190);
+}
+#endif
+
+int func_0018B7E8(UnkState18B558 *arg0)
+{
+    switch (arg0->mKind560)
+    {
+        default:
+        case 0: case 1:
+            return 0;
+        case 2: case 3: case 4: case 5: case 6:
+            return 1;
+    }
+}
+
+int func_0018B818(UnkState18B558 *arg0)
+{
+    switch (arg0->mKind560)
+    {
+        default:
+        case 0: case 1: case 2:
+            return 0;
+        case 3: case 4: case 5: case 6:
+            return 1;
+    }
+}
+
+int func_0018B848(UnkState18B558 *arg0)
+{
+    switch (arg0->mKind560)
+    {
+        default:
+        case 0: case 1: case 2: case 3: case 4: case 5:
+            return 0;
+        case 6:
+            return 1;
+    }
+}

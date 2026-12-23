@@ -1768,3 +1768,22 @@ void InitCoreFromTemplate1F2820(Obj1F2820 *arg0, char *arg1, char *arg2)
     Step1F2820 step(arg1, Since1F2820(*(Time1F2820 *)(arg1 + 0x10C), *(Time1F2820 *)(arg1 + 0x104)));
     func_001D9788__FPcPCf(core, &step);
 }
+
+extern "C" unsigned int strlen(const char *);
+
+void SetName1F33D0(char *arg0, const char *arg1)
+{
+    if (arg1 == 0)
+    {
+        arg0[0x88] = 0;
+        return;
+    }
+    if (strlen(arg1) > 8)
+        *(int *)0 = 0;
+    strncpy(arg0 + 0x88, arg1, 8);
+}
+
+int func_001F3250(char *arg0)
+{
+    return (int)(*(long *)(arg0 + 0x78) >> 8) & 3;
+}

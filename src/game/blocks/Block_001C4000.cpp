@@ -1048,3 +1048,12 @@ void func_001C7348(UnkObj1C7348 *arg0)
         printf("\n");
     }
 }
+
+// A 3x3 matrix with arg1 on its diagonal.
+void SetDiagonal1C5BA8(f32 *arg0, const f32 *arg1)
+{
+    arg0[0] = arg1[0];
+    arg0[4] = arg1[1];
+    arg0[8] = arg1[2];
+    arg0[1] = arg0[2] = arg0[3] = arg0[5] = arg0[6] = arg0[7] = 0.0f;
+}

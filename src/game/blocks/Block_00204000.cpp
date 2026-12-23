@@ -1540,3 +1540,34 @@ int SolveNullVector205870(Rows205870 *arg0, Vec205870 *arg1, f32 arg2)
         return 1;
     }
 }
+
+void func_00206ED8()
+{
+    *(int *)0 = 0;
+}
+
+void func_00207120()
+{
+    *(int *)0 = 0;
+}
+
+void func_00207168()
+{
+    *(int *)0 = 0;
+}
+
+extern "C" int func_0022E7F0(int, const char *, ...);
+
+// Writes a transform as text, after its name if it has one.
+int WriteTransform2069C0(const f32 *arg0, int arg1, const char *arg2)
+{
+    if (arg2)
+        func_0022E7F0(arg1, "\t\t%s\n", arg2);
+    else
+        func_0022E7F0(arg1, "\t\tMATRIX_START\n");
+    double a = arg0[0], b = arg0[1], c = arg0[2], d = arg0[4], e = arg0[5], f = arg0[6], g = arg0[8], h = arg0[9], i = arg0[10];
+    func_0022E7F0(arg1, "\t\t\tMATRIX_ROT %g %g %g %g %g %g %g %g %g\n", a, b, c, d, e, f, g, h, i);
+    func_0022E7F0(arg1, "\t\t\tMATRIX_POS %g %g %g\n", (double)arg0[12], (double)arg0[13], (double)arg0[14]);
+    func_0022E7F0(arg1, "\t\tMATRIX_END\n");
+    return 0;
+}

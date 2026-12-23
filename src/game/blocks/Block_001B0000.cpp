@@ -1078,3 +1078,9 @@ void func_001B3218(Mat4x4f *dst, const Mat4x4f *src)
     dst->row[3].w = 1.0f;
 }
 #endif
+
+void func_001B0DC8(char *arg0, char *arg1)
+{
+    char *p = arg1 - 0x60;
+    *(int *)(arg0 + 0x5C) = (int *)p - (int *)arg0;
+}

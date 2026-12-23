@@ -1534,3 +1534,18 @@ void IVP_Anomaly_Manager_Slot3_001FC9F8(char *arg0, char *arg1, char *arg2, char
         func_001F4700__FP15UnkIVPObj1F48A0P5Vec3f(other, &push);
     }
 }
+
+extern "C" unsigned int strlen(const char *);
+extern "C" char *strncpy(char *, const char *, unsigned int);
+
+void SetName1FEBA8(char *arg0, const char *arg1)
+{
+    if (arg1 == 0)
+    {
+        arg0[4] = 0;
+        return;
+    }
+    if (strlen(arg1) > 8)
+        *(int *)0 = 0;
+    strncpy(arg0 + 4, arg1, 8);
+}

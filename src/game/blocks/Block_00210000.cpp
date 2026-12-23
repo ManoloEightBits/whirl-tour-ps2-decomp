@@ -1702,3 +1702,63 @@ int NearestPointsOfEdges212FB0(EdgePair212C00 *arg0, f32 *arg1)
     }
     return 0;
 }
+
+// The ledge an edge belongs to (as func_001CADE8).
+char *EdgeLedge212210(int arg0)
+{
+    int *tri = (int *)(arg0 & 0xFFFFFFF0);
+    return (char *)tri - (*tri & 0xFFF) * 0x10 - 0x10;
+}
+
+struct UnkVec211BB0;
+void func_00211BB0(void *, UnkVec211BB0 *); // 0x00211BB0
+
+// Walks a tree of nodes: the first child follows its parent, mField00 is the offset of the second one.
+void func_00212498(int *arg0, UnkVec211BB0 *arg1)
+{
+    if (arg0[0] != 0)
+    {
+        func_00212498(arg0 + 7, arg1);
+        func_00212498((int *)((char *)arg0 + arg0[0]), arg1);
+    }
+    void *ledge = (arg0[1] != 0) ? (char *)arg0 + arg0[1] : 0;
+    if (ledge != 0)
+        func_00211BB0(ledge, arg1);
+}
+
+f32 func_00212ED8(EdgePair212C00 *arg0)
+{
+    const VuVec *n = &arg0->mCross;
+    f32 len = n->x * n->x + n->y * n->y + n->z * n->z;
+    if (len > 1e-12f)
+    {
+        const f32 *from = arg0->mFrom;
+        const f32 *at = &arg0->mAt[0].x;
+        f32 d = (n->x * at[0] + n->y * at[1] + n->z * at[2]) - (n->x * from[0] + n->y * from[1] + n->z * from[2]);
+        return d * d / len;
+    }
+    int *tri = (int *)((int)arg0->mEdgeB & 0xFFFFFFF0);
+    return PointEdgeDistanceSq2137E8(&arg0->mAt[0].x, (int *)((char *)tri - (*tri & 0xFFF) * 0x10 - 0x10), arg0->mEdgeB);
+}
+
+int Exponent210D18(f32 arg0)
+{
+    u32 bits = *(u32 *)&arg0;
+    return ((bits >> 23) & 0xFF) - 0x7F;
+}
+
+struct Vec4_208C38;
+struct PhysVec3;
+void func_00208CC8(Vec4_208C38 *, const PhysVec3 *, const PhysVec3 *, const PhysVec3 *); // 0x00208CC8
+void func_00208D58(f32 *);                                                               // 0x00208D58
+
+// The plane of the triangle an edge belongs to.
+void TrianglePlane214158(const u16 *arg0, int *arg1, f32 *arg2)
+{
+    const u16 *next = (const u16 *)((char *)arg0 + *(int *)(((int)arg0 & 0xC) + &data_0027C0D8));
+    const u16 *prev = (const u16 *)((char *)arg0 + *(int *)(((int)arg0 & 0xC) + &data_0027C0E8));
+    char *points = (char *)arg1 + *arg1;
+    func_00208CC8((Vec4_208C38 *)arg2, (PhysVec3 *)(points + *arg0 * 0x10), (PhysVec3 *)(points + *prev * 0x10),
+                  (PhysVec3 *)(points + *next * 0x10));
+    func_00208D58(arg2);
+}

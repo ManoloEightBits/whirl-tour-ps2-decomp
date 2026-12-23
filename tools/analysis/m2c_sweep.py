@@ -62,6 +62,7 @@ from whirl_paths import REPO, WORK, COMPILERS  # noqa: E402,F401
 import whirl_paths  # noqa: E402
 import extract_rtti as e  # noqa: E402
 import inspect_tu as itu  # noqa: E402
+import legal_c  # noqa: E402
 import loop_forms  # noqa: E402
 import m2c_ee  # noqa: E402
 import verify  # noqa: E402
@@ -210,7 +211,7 @@ def run_quiet(tool_dir, exe, args):
                            capture_output=True, text=True, errors='replace', timeout=verify.TOOL_TIMEOUT)
     except subprocess.TimeoutExpired:
         return False, '%s timed out' % exe
-    ok = p.returncode == 0 and 'error' not in p.stderr.lower()
+    ok = p.returncode == 0 and not re.search(r'\berror\b', p.stderr, re.I)  # a word: MpegError is a callee
     return ok, p.stderr
 
 
@@ -234,7 +235,7 @@ def fix_draft(draft, err, stderr):
       GCC reports, read through an s32 pointer, the most common load;
     - stack slots m2c names but does not declare (`sp14`; a bare `sp` is the address of a local
       array at offset 0): declared as s32, and `sp` as a char array so offsets stay in bytes."""
-    undeclared = sorted(set(re.findall(r"`((?:unk)?sp[0-9A-F]*)' undeclared", stderr)))
+    undeclared = sorted(set(re.findall(r"`((?:(?:unk)?sp|subroutine_arg)[0-9A-F]*)' undeclared", stderr)))
     if undeclared:
         decl = ''.join('    %s;\n' % ('char sp[0x40]' if v == 'sp' else 's32 ' + v) for v in undeclared)
         new = re.sub(r'(?m)^\{\n', lambda m: m.group(0) + decl, draft, count=1)
@@ -485,10 +486,12 @@ class Sweep:
             return row, draft
         ours, relocs, err, stderr = self.compile(addr, draft)
         notes = [filled] if filled else []
-        for _ in range(6):
+        for _ in range(12):
             if ours is not None:
                 break
-            fixed, what = fix_draft(draft, err, stderr)
+            fixed, what = legal_c.repair(draft, stderr, prelude(draft).count('\n'))
+            if fixed is None or fixed == draft:
+                fixed, what = fix_draft(draft, err, stderr)
             if fixed is None:
                 break
             draft = fixed

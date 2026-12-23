@@ -1231,3 +1231,19 @@ const char *GetEntryTrickName187428(int arg0, void *arg1)
         return p + 0x10;
     return 0;
 }
+
+// "air" 0, "rail" 1, "manual" 2, "wallride" 3, "any" 4, anything else 0.
+int ParseMoveType184238(const char *arg0)
+{
+    if (strcmp(arg0, "air") == 0)
+        return 0;
+    if (strcmp(arg0, "rail") == 0)
+        return 1;
+    if (strcmp(arg0, "manual") == 0)
+        return 2;
+    if (strcmp(arg0, "wallride") == 0)
+        return 3;
+    if (strcmp(arg0, "any") == 0)
+        return 4;
+    return 0;
+}

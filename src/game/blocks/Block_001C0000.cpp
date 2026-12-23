@@ -1344,3 +1344,14 @@ int func_001C0840(void *arg0)
     return ok;
 }
 #endif
+
+// Swaps the bytes of arg1 floats.
+void ByteSwapFloats1C1510(f32 *arg0, int arg1)
+{
+    for (int i = 0; i < arg1; i++)
+    {
+        u32 v = *(u32 *)&arg0[i];
+        u32 w = ((v & 0xFF000000) >> 24) | ((v & 0xFF0000) >> 8) | ((v & 0xFF00) << 8) | (v << 24);
+        arg0[i] = *(f32 *)&w;
+    }
+}

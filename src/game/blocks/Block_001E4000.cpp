@@ -821,3 +821,54 @@ void func_001E4770(char *arg0)
         }
     }
 }
+
+struct UnkNode1E4688
+{
+    UnkNode1E4688 *mNext00;
+    UnkNode1E4688 *mPrev04;
+    char pad08[0x58];
+    int mKey60;
+};
+
+struct UnkList1E4688
+{
+    char pad00[0x20];
+    UnkNode1E4688 *mFirst20;
+
+    // Exchanges two neighbors.
+    void Swap(UnkNode1E4688 *a, UnkNode1E4688 *b)
+    {
+        if (mFirst20 == a)
+            mFirst20 = b;
+        if (a->mPrev04 != 0)
+            a->mPrev04->mNext00 = b;
+        if (b->mNext00 != 0)
+            b->mNext00->mPrev04 = a;
+        a->mNext00 = b->mNext00;
+        b->mPrev04 = a->mPrev04;
+        a->mPrev04 = b;
+        b->mNext00 = a;
+    }
+};
+
+// Sorts a list by mKey60, the smallest first.
+void SortList1E4688(UnkList1E4688 *arg0)
+{
+    UnkNode1E4688 *a = arg0->mFirst20;
+    if (a == 0)
+        return;
+    UnkNode1E4688 *b;
+    while ((b = a->mNext00) != 0)
+    {
+        if (a->mKey60 > b->mKey60)
+        {
+            arg0->Swap(a, b);
+            UnkNode1E4688 *p;
+            while ((p = b->mPrev04) != 0 && p->mKey60 > b->mKey60)
+                arg0->Swap(p, b);
+            b = a;
+        }
+        a = b;
+    }
+    do { } while (0);
+}

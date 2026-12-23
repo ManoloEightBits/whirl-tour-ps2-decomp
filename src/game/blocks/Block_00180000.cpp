@@ -1901,3 +1901,15 @@ int func_00182CF0(int arg0, int which, int level)
     }
     return total;
 }
+
+// "startup" 1, "trigger" 2, "once" 3, anything else 0.
+int ParseEventType182130(const char *arg0)
+{
+    if (strcmp(arg0, "startup") == 0)
+        return 1;
+    if (strcmp(arg0, "trigger") == 0)
+        return 2;
+    if (strcmp(arg0, "once") == 0)
+        return 3;
+    return 0;
+}

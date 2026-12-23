@@ -1353,3 +1353,78 @@ void MatFromAxisAndDirection2094D0(char *arg0, const Quad2094D0 *arg1, int arg2,
     VuCopy(arg0 + order.axis[j] * 0x10, &c);
     VuCopy(arg0 + order.axis[k] * 0x10, &b);
 }
+
+int func_00209EE0(int arg0, int arg1)
+{
+    return ((long)arg1 + 0x1F) & 0xFFFFFFE0UL;
+}
+
+struct UnkNode20ABC8
+{
+    UnkNode20ABC8 *mNext00;
+    char pad04[0x08];
+    int mKey0C;
+};
+
+struct UnkHash20ABC8
+{
+    int mSize00;
+    char pad04[0x08];
+    UnkNode20ABC8 **mSlots0C;
+};
+
+static inline u32 Hash20ABC8(int key)
+{
+    return ((u32)(key * 0x65) >> 8) + key * 0x3E9;
+}
+
+static inline int ChainHas20ABC8(UnkNode20ABC8 *n, int key)
+{
+    for (; n != 0; n = n->mNext00)
+    {
+        if (n->mKey0C == key)
+            return 1;
+    }
+    return 0;
+}
+
+#ifdef NON_MATCHING
+// 0x0020ABC8: 2 of 26 words: the game compares with a copy of arg1 made after the hash. Tried: inlines for the hash, the chain and both, their types, a local copy.
+int HashHas20ABC8(UnkHash20ABC8 *arg0, int arg1)
+{
+    for (UnkNode20ABC8 *n = arg0->mSlots0C[Hash20ABC8(arg1) & (arg0->mSize00 - 1)]; n != 0; n = n->mNext00)
+    {
+        if (n->mKey0C == arg1)
+            return 1;
+    }
+    return 0;
+}
+#endif
+
+struct UnkLink20B378
+{
+    u16 mNext00;
+    char pad02[0x02];
+    u16 mPrev04;
+    char pad06[0x0A];
+};
+
+struct UnkList20B378
+{
+    int mField00;
+    UnkLink20B378 *mLinks04;
+    char pad08[0x04];
+    u16 mHead0C;
+    u16 mTail0E;
+};
+
+// Walks the list both ways and does nothing with it.
+void func_0020B378(UnkList20B378 *arg0)
+{
+    int i;
+    UnkLink20B378 *p;
+    for (i = arg0->mTail0E; i != 0xFFFF; i = p->mPrev04)
+        p = &arg0->mLinks04[i];
+    for (i = arg0->mHead0C; i != 0xFFFF; i = p->mNext00)
+        p = &arg0->mLinks04[i];
+}

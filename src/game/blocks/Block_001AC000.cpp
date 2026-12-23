@@ -1293,3 +1293,71 @@ int func_001AD1B8(int dst, void *src, int size)
         ;
     return size;
 }
+
+struct UnkBuf1AC540
+{
+    char pad00[0x08];
+    char *mData08;
+    u32 mSize0C;
+};
+
+// Copies a block into the ring at arg2 + 0x90, in two parts when it wraps; its first 4 bytes are skipped.
+int func_001AC540(int arg0, UnkBuf1AC540 *arg1, char *arg2)
+{
+    char *p0;
+    int n0;
+    char *p1;
+    int n1;
+    func_001ACC10((UnkObj1ACC10 *)(arg2 + 0x90), &p0, &n0, &p1, &n1);
+    arg1->mSize0C -= 4;
+    arg1->mData08 += 4;
+    if ((u32)(n0 + n1) < arg1->mSize0C)
+        return 0;
+    int rest = arg1->mSize0C - n0;
+    if (rest > 0)
+    {
+        memcpy(p0, arg1->mData08, arg1->mSize0C - rest);
+        memcpy(p1, arg1->mData08 + (arg1->mSize0C - rest), rest);
+    }
+    else
+    {
+        memcpy(p0, arg1->mData08, arg1->mSize0C);
+    }
+    func_001ACCC0((UnkObj1ACCC0 *)(arg2 + 0x90), arg1->mSize0C);
+    return 1;
+}
+
+struct UnkRing1AC420
+{
+    char pad00[0x104];
+    int mStart104;
+    int mSize108;
+    int mWrite10C;
+    int mRead110;
+    int mCount114;
+};
+
+// Copies a block into a ring buffer, through the uncached addresses; 0 when it does not fit.
+int func_001AC420(int arg0, UnkBuf1AC540 *arg1, UnkRing1AC420 *arg2)
+{
+    int room = arg2->mRead110 - arg2->mWrite10C;
+    if (room < 0)
+        room += arg2->mSize108;
+    if (room == 0 && arg2->mRead110 == arg2->mCount114)
+        room = arg2->mSize108;
+    if ((u32)room < arg1->mSize0C)
+        return 0;
+    int rest = arg2->mWrite10C - arg2->mStart104 + arg1->mSize0C - arg2->mSize108;
+    if (rest > 0)
+    {
+        memcpy((void *)((arg2->mWrite10C & 0x0FFFFFFF) | 0x20000000), arg1->mData08, arg1->mSize0C - rest);
+        memcpy((void *)((arg2->mStart104 & 0x0FFFFFFF) | 0x20000000), arg1->mData08 + (arg1->mSize0C - rest), rest);
+        arg2->mWrite10C = arg2->mStart104 + rest;
+    }
+    else
+    {
+        memcpy((void *)((arg2->mWrite10C & 0x0FFFFFFF) | 0x20000000), arg1->mData08, arg1->mSize0C);
+        arg2->mWrite10C += arg1->mSize0C;
+    }
+    return 1;
+}

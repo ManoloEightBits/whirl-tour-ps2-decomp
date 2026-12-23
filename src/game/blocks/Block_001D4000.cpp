@@ -1251,3 +1251,54 @@ void func_001D4560(char *arg0, char *arg1, char *arg2, char *arg3, int arg4, int
     *(int *)(arg0 + 0x104) = arg5 - 2 > 0;
 }
 #endif
+
+struct Rows1D5268
+{
+    VuVec mRow[3];
+};
+
+struct UnkObj1D5268
+{
+    char pad00[0x10];
+    Rows1D5268 mRows10;
+    char pad40[0x10];
+    Rows1D5268 *mCur50;
+};
+
+void func_001D5268(UnkObj1D5268 *arg0, const Rows1D5268 *arg1)
+{
+    arg0->mCur50 = &arg0->mRows10;
+    arg0->mRows10 = *arg1;
+}
+
+struct UnkObj1D5308
+{
+    char pad00[0x60];
+    Rows1D5268 mRows60;
+    Rows1D5268 *mCur90;
+    char pad94[0x0C];
+    Rows1D5268 mRowsA0;
+    char padD0[0x10];
+    Rows1D5268 *mCurE0;
+    char padE4[0x54];
+    int mArr138[6];
+    f32 mArr150[6];
+};
+
+void func_001D5308(UnkObj1D5308 *arg0, int arg1, int arg2, f32 arg3)
+{
+    arg0->mArr150[arg1] = arg3;
+    arg0->mArr138[arg1] = arg2;
+}
+
+void func_001D5320(UnkObj1D5308 *arg0, const Rows1D5268 *arg1)
+{
+    arg0->mCur90 = &arg0->mRows60;
+    arg0->mRows60 = *arg1;
+}
+
+void func_001D53E8(UnkObj1D5308 *arg0, const Rows1D5268 *arg1)
+{
+    arg0->mCurE0 = &arg0->mRowsA0;
+    arg0->mRowsA0 = *arg1;
+}

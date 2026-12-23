@@ -18,6 +18,8 @@ import add_funcs  # noqa: E402
 import auto_variants  # noqa: E402
 import cpp_permute  # noqa: E402
 import diff_func  # noqa: E402
+import draft_rules  # noqa: E402
+import legal_c  # noqa: E402
 import try_returns
 import helper_variants  # noqa: E402
 import loop_forms  # noqa: E402
@@ -136,6 +138,16 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual((found['distance'], dict(found['causes'])), (1, {'loop+': 1}))
         cut = near_causes.compare(0x100000, game[:3], {}, game)
         self.assertEqual(cut['distance'], 3)  # what is missing counts
+
+    def test_legal_c_repairs_the_reported_lines(self):
+        self.assertEqual(legal_c.typed_loads('    *var_a1 = (f32) (x * y);'), '    *(f32 *)var_a1 = (f32) (x * y);')
+        self.assertEqual(legal_c.typed_loads('    if (**(s32 *)((i * 4) + p) != q)'), '    if (**(s32 **)((i * 4) + p) != q)')
+        self.assertEqual(legal_c.called_tables('    v = *(a + &T)(b);'), '    v = (*(s32 (**)())(a + &T))(b);')
+        fixed, _ = legal_c.repair('void f(void)\n{\n    *NULL = 0;\n}\n', 'x.c:3: invalid use of void expression', 0)
+        self.assertIn('*(s32 *)0 = 0;', fixed)
+
+    def test_draft_rule_narrowed(self):
+        self.assertEqual(list(draft_rules.narrowed('a = ((s64) (x << 0x18) >> 0x20) & 3;')), ['a = ((s32) (x >> 8)) & 3;'])
 
     def test_loop_forms(self):
         text = ('void f(s32 *arg0)\n{\n    s32 *var_v1;\n\n    var_v1 = arg0;\nloop_1:\n    *var_v1 = 0;\n    var_v1 += 4;\n'
