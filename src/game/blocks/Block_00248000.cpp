@@ -70,15 +70,16 @@ unsigned finitef(float x)
     return ((a.u & 0x7FFFFFFF) + 0x80800000) >> 31;
 }
 
-#ifdef NON_MATCHING
 // 0x00249378: 7 of 9 words differ (game moves the bits mfc1 $v1 then daddu $v0; union, pointer cast and asm forms tried)
 unsigned isnanf(float x)
 {
     UnkFloatBits249330 a;
-    a.f = x;
-    return (0x7F800000 - (a.u & 0x7FFFFFFF)) >> 31;
+    do { a.f = x; } while (0);
+    int i = a.u;
+    i &= 0x7FFFFFFF;
+    i = 0x7F800000 - i;
+    return (unsigned)i >> 31;
 }
-#endif
 
 int func_002499C8(int arg0, int arg1, int arg2)
 {

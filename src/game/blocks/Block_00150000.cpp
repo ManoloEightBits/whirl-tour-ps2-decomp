@@ -1053,7 +1053,6 @@ extern "C" void PhysicsRelease1F3A70__FPv(void *);
 extern "C" void Destroy194EC0__12UnkObj194EC0(void *);
 extern "C" void EnvObjCleanup14FB70__FP6EnvObj(void *);
 
-#ifdef NON_MATCHING
 // 20/43 diffs: $v0/$v1 register swap and u32 flag mask
 void func_00152278(char *arg0)
 {
@@ -1092,12 +1091,11 @@ void func_00152278(char *arg0)
         Destroy194EC0__12UnkObj194EC0(obj->mField7C);
     }
     EnvObjCleanup14FB70__FP6EnvObj(obj);
-    if (obj->mFlags04 & 0x80000000)
+    if (obj->mFlags04 & (int)0x80000000)
     {
         MemFree1BD978(obj);
     }
 }
-#endif
 
 f32 func_00152B58()
 {

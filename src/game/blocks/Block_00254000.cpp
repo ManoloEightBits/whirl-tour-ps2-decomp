@@ -568,10 +568,8 @@ int func_00254CD8(char *arg0, int fmt, int ap)
     return ret;
 }
 
-#ifdef NON_MATCHING
 void func_002543A0(u64 *arg0)
 {
     struct S8 { char d[8]; };
     *(S8 *)&data_002809F0 = *(S8 *)arg0;
 }
-#endif

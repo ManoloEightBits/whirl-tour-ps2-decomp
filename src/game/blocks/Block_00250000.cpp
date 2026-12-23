@@ -211,7 +211,9 @@ void func_00251B40()
 
 struct UnkPadPort253218
 {
-    char pad00[0x10];
+    int mField00;
+    int *mBuf04;
+    char pad08[0x08];
     int mField10;
     char pad14[0x08];
 };
@@ -874,13 +876,14 @@ void func_00252708(UnkBit252760 *arg0, int arg1, int arg2, int arg3)
 
 int func_00252918(int, int, void *); // 0x00252918
 
-#ifdef NON_MATCHING
 // 0x00253648: 8 of 46 words differ
+#ifdef NON_MATCHING
+// 0x00253648: 2 of 46 differ: the constants 1 and 6 of the two stores are loaded in the other order.
 int func_00253648(int arg0, int arg1, char *arg2)
 {
     if (func_00252F48(arg0, arg1)->mField72 == 1)
     {
-        int *p = ((int **)((char *)data_002BAF90 + arg1 * 0x1C + arg0 * 0x70))[1];
+        int *p = data_002BAF90[arg0][arg1].mBuf04;
         u8 *dst = (u8 *)(p + 3);
         for (int i = 0; i < 6; i++)
             dst[i] = arg2[i];

@@ -73,7 +73,7 @@ RUNTIME_ASSEMBLER_DIR = 'ee/bin'
 RUNTIME_ASSEMBLER = 'as'
 RUNTIME_ASFLAGS = ['-G0', '-O2', '-mcpu=5900', '-mabi=eabi', '-EL']  # what its gcc driver passes
 
-BUILD_KEY = (CPPFLAGS + CFLAGS + [ASSEMBLER_COMPILER, ASSEMBLER] + ASFLAGS + ['mtc1-pair-nops', 'compare-label-nops', 'mfc1-nops']
+BUILD_KEY = (CPPFLAGS + CFLAGS + [ASSEMBLER_COMPILER, ASSEMBLER] + ASFLAGS + ['mtc1-pair-nops', 'compare-label-nops', 'mfc1-nops', 'runtime-slots']
              + [RUNTIME_ASSEMBLER] + RUNTIME_ASFLAGS)
 TOOL_TIMEOUT = 120
 JOBS = min(8, os.cpu_count() or 1)
@@ -602,11 +602,57 @@ def double_constants(text):
     return ''.join(out + (['\t.rdata\n\t.align\t3\n'] + literals if literals else []))
 
 
+# The runtime's retail assembler fills the slot of a jump that GCC left to it (".set reorder") with the instruction before
+# it, as GNU as does; our build of its `as` always writes a nop there. GCC leaves the slot after an access to a volatile
+# (the 0x1000xxxx registers), an unaligned store and inline code. Evidence: the `as` of ee-gcc2.96, which swaps, gives three
+# more functions of the runtime and breaks none for this reason. mtc1 and mfc1 are never moved.
+MOVABLE = re.compile(r'\t(?:l[bhw]u?|ld|lq|s[bhwdq]|[ls][dw][lr]|addu|daddu|subu|addiu|and|andi|or|ori|xor|move|sll|srl|sra)\t')
+RUNTIME_JUMP = re.compile(r'\t(?:j\t\$31|jal\t[A-Za-z_]\w*|[jb]\t\$L\d+)\s*(?:#.*)?$')
+
+
+def runtime_slots(text):
+    """Swap each jump the runtime's assembler has to fill with the movable instruction before it."""
+    out, last, reorder = [], None, True  # last: index in `out` of the instruction right before
+    for line in text.split('\n'):
+        body = line.strip()
+        if body.startswith('.set'):
+            word = body.split()[1] if len(body.split()) > 1 else ''
+            if word in ('reorder', 'noreorder'):
+                reorder, last = word == 'reorder', None
+        elif not body or body.startswith(('#', '.loc', '.file')):
+            pass  # comments
+        elif body.startswith('.') or body.split('#')[0].strip().endswith(':'):
+            last = None
+        elif reorder and last is not None and RUNTIME_JUMP.match(line):
+            moved = out[last]
+            out[last] = '\t.set\tnoreorder\n%s\n%s\n\t.set\treorder' % (line, moved)
+            last = None
+            continue
+        else:
+            last = len(out) if reorder and MOVABLE.match(line) and '$31' not in line and one_word(line) else None
+        out.append(line)
+    return '\n'.join(out)
+
+
+def one_word(line):
+    """Whether an instruction of cc1's output takes one machine word (its immediate fits and it names no symbol)."""
+    operands = line.split('#')[0].split(None, 1)[1]
+    last = operands.replace(' ', '').split(',')[-1]
+    if re.fullmatch(r'\$\w+', last):
+        return True
+    m = re.fullmatch(r'(-?(?:0x[0-9a-fA-F]+|\d+))(?:\(\$\w+\))?', last)
+    if not m:
+        return False
+    value = int(m.group(1), 0)
+    logical = line.split()[0] in ('andi', 'ori', 'xori')
+    return 0 <= value <= 0xFFFF if logical else -0x8000 <= value <= 0x7FFF
+
+
 def assembler_input(text, compiler):
     """Compiler output as its assembler must get it: ps2eeas needs the nops of mtc1, mfc1 and mfc0, the filled
-    slots of cop2_slots and the constants of wide_constants and double_constants, GNU as nothing."""
+    slots of cop2_slots and the constants of wide_constants and double_constants, GNU as only runtime_slots."""
     if compiler == RUNTIME_COMPILER:
-        return text
+        return runtime_slots(text)
     return cop2_slots(mfc_nops(compare_label_nops(mtc1_pair_nops(wide_constants(double_constants(text))))))
 
 

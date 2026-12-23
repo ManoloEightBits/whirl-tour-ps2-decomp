@@ -409,12 +409,12 @@ int UpdateDialog130760(void *arg0Void, FEPad *arg1Void, int arg2)
             int i = 0;
             char *arr = *(char **)(arg0 + 0x10);
             int idx;
-            do
-            {
-                idx = (*(int *)(arg0 + 8) + 1) % n;
+        loop2:
+            idx = (*(int *)(arg0 + 8) + 1) % n;
             *(int *)(arg0 + 8) = idx;
             i++;
-            } while ((*(int *)(arr + idx * 0x10) & 6) != 0 && i < n);
+            if ((*(int *)(arr + idx * 0x10) & 6) != 0 && i < n)
+                goto loop2;
         }
     }
     int buttons = *(int *)(arg1 + 0x20);
@@ -686,37 +686,6 @@ void func_001323D8(char *arg0)
     obj->m4 = 0;
     obj->m0 = 9;
 }
-
-struct UnkRingEntry130AD0
-{
-    int mFlags00;
-    char pad04[0xC];
-};
-
-struct UnkRing130A00
-{
-    char pad00[0x8];
-    int mHead08;
-    int mCap0C;
-    UnkRingEntry130AD0 *mElems10;
-};
-
-#ifdef NON_MATCHING
-// 0x00130AD0: 5/31 diffs — $t1 = 0 hoisted before beql $a1, $zero.
-void func_00130AD0(UnkRing130A00 *arg0, int arg1)
-{
-    arg0->mElems10[arg1].mFlags00 |= 2;
-    if (arg0->mHead08 == arg1)
-    {
-        int count = 0;
-        do
-        {
-            arg0->mHead08 = (arg0->mHead08 + 1) % arg0->mCap0C;
-            count++;
-        } while ((arg0->mElems10[arg0->mHead08].mFlags00 & 6) != 0 && count < arg0->mCap0C);
-    }
-}
-#endif
 
 extern "C" {
 int Action17F718__6Player(void *);

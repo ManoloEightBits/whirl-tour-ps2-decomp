@@ -589,7 +589,6 @@ int func_0012F1F0(UnkObj12F248 *arg0, int arg1)
 }
 
 // 3/31: GCC keeps the zero that the division check compares with in $t1, outside the loop; the game uses $zero. Loop forms, hoisted n and locals tried.
-#ifdef NON_MATCHING
 void func_00130AD0(UnkRing130A00 *arg0, int arg1)
 {
     do { arg0->mEntries10[arg1].mFlags0 |= 2; } while (0);
@@ -597,14 +596,14 @@ void func_00130AD0(UnkRing130A00 *arg0, int arg1)
     {
         int i = 0;
         int n = arg0->mCountC;
-        do
-        {
-            arg0->mIndex8 = (arg0->mIndex8 + 1) % n;
-            i++;
-        } while ((arg0->mEntries10[arg0->mIndex8].mFlags0 & 6) && i < n);
+        UnkRing130A00Entry *entries = arg0->mEntries10;
+    again:
+        arg0->mIndex8 = (arg0->mIndex8 + 1) % n;
+        i++;
+        if ((entries[arg0->mIndex8].mFlags0 & 6) && i < n)
+            goto again;
     }
 }
-#endif
 
 struct UnkObj12F398
 {

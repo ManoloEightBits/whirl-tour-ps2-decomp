@@ -1360,24 +1360,6 @@ void func_001FA198(char *arg0, int arg1)
     func_001F8B88(*(int *)(arg0 + 0x16C), arg0, arg1);
 }
 
-#ifdef NON_MATCHING
-// 0x001F99F0: the count goes through $a2 instead of $v0 (2 of 43).
-void func_001F99F0(char *arg0, int arg1, int arg2)
-{
-    UnkVec1FA198 *v = (UnkVec1FA198 *)(arg0 + 0x1C);
-    int i = v->mCount02;
-    do
-    {
-        i--;
-    } while (i >= 0 && *(int *)v->mData04[i] != arg1);
-    UnkVec1FA198 *to = (UnkVec1FA198 *)(((UnkVec1FA198 *)(arg0 + 0x1C))->mData04[i] + 4);
-    if (to->mCount02 >= to->mCap00)
-        GrowPtrVec20D0B0(to);
-    to->mData04[to->mCount02] = arg2;
-    to->mCount02++;
-}
-#endif
-
 static inline int FindKey1F89E8(char *arg0, int key)
 {
     int i;
@@ -1387,6 +1369,12 @@ static inline int FindKey1F89E8(char *arg0, int key)
             break;
     }
     return i;
+}
+
+void func_001F99F0(char *arg0, int arg1, int arg2)
+{
+    int i = FindKey1F89E8(arg0, arg1);
+    ((UnkElem1F9AA0 *)((UnkVec1F9AA0 *)(arg0 + 0x1C))->at(i))->mVec04.push((void *)arg2);
 }
 
 static inline int HasKey1F89E8(char *arg0, int key)

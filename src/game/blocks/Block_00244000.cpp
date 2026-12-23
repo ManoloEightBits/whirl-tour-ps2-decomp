@@ -69,7 +69,6 @@ u16 func_002453C8()
     return sp0;
 }
 
-#ifdef NON_MATCHING
 // 0x002456C8: 2 of 10 words differ (the game has the last sw in the delay slot of jr). GCC leaves `j $31` in reorder
 // mode after a volatile store and ps2eeas does not fill the slot, with or without the `#.set volatile` comments;
 // plain stores use $at addressing (8 diffs). ee-gcc2.96 cannot run here to test.
@@ -77,7 +76,6 @@ void func_002456C8()
 {
 volatile int *a = (volatile int *)0x10003810; *a = 1; volatile int *b = (volatile int *)0x10003820; *b = 6;
 }
-#endif
 
 int func_002456F0(int arg0)
 {
@@ -109,21 +107,17 @@ int func_00245758()
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 0x00245798: 5 of 8 words differ (lui/ori address; with volatile, the sw stays out of the delay slot of jr)
-void func_00245798(int arg0, int arg1, int arg2)
+int func_00245798(int arg0, int arg1, int arg2)
 {
-    *(int *)0x10003820 = arg0 | (arg1 * 2) | (arg2 * 4);
+    int v = arg0 | (arg1 * 2) | (arg2 * 4);
+    *(volatile int *)0x10003820 = v;
+    return v;
 }
-#endif
 
-#ifdef NON_MATCHING
-// 0x002457B8: 3 of 4 words differ (lui/ori address; with volatile, the lw stays out of the delay slot of jr)
 int func_002457B8()
 {
-    return *(int *)0x10003820;
+    return *(volatile int *)0x10003820;
 }
-#endif
 
 int func_002457C8()
 {
@@ -587,12 +581,12 @@ int func_00246140(int arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-void func_00245AC8(int arg0, int arg1, int arg2)
+int func_00245AC8(int arg0, int arg1, int arg2)
 {
-    *(int *)0x10003C20 = arg0 | (arg1 << 1) | (arg2 << 2);
+    int v = arg0 | (arg1 << 1) | (arg2 << 2);
+    *(volatile int *)0x10003C20 = v;
+    return v;
 }
-#endif
 
 #ifdef NON_MATCHING
 int func_00245D80(s128 *arg0, int arg1)
@@ -724,7 +718,6 @@ double func_002472E8(double arg0)
     return v0;
 }
 
-#ifdef NON_MATCHING
 // 5/19 diffs at +0x034 (sw $zero, 0($a0) in jr $ra delay slot)
 void func_00246850(volatile int *arg0)
 {
@@ -735,7 +728,6 @@ void func_00246850(volatile int *arg0)
     *arg0 = mask;
     *(volatile int *)0x1000F590 = 0;
 }
-#endif
 
 f32 func_00246EC8(f32 x)
 {

@@ -54,6 +54,12 @@ that follows an `mtc1` breaks 11 matched functions). It moved `func_0019A2E8` an
 The label of a loop comes after a `.p2align 3`: the retail assembler aligns first and then puts the `nop`, so the label ends at `...4` or `...C`
 (`0x00177134`). Until 2026-12-22 the alignment made `mtc1_pair_nops()` forget the `mtc1`; the fix moved `func_00177050` out of `NON_MATCHING`.
 
+In the runtime region (2026-12-23) the retail assembler fills the slot of a `jr`, `jal`, `b` or `j` that GCC left to it with the instruction before the jump, as
+GNU as does; our build of its `as` writes a `nop`, with any option. GCC leaves the slot after a `volatile` access, an unaligned store and inline code.
+`mtc1` never moves. `runtime_slots()` in `verify.py` does it. No matched function speaks against it, and the `as` of ee-gcc2.96, which swaps by itself,
+gives the same functions (`compare_assemblers.py`; it is not used because it omits a `nop` after `mfc1` in `0x00248F68`). Six functions matched with it:
+`0x002456C8`, `0x002457B8`, `0x00245798`, `0x00245AC8`, `0x00246850`, `0x002543A0`.
+
 The same happens between `c.lt.s` and its `bc1f`/`bc1t`: when a label comes between them the retail assembler puts the `nop` before the label (8 branches in game and
 physics code land on such a `bc1`, none on its `nop`); `compare_label_nops()` writes it (2026-12-22, found in `0x00174C88`).
 
@@ -433,9 +439,8 @@ file with `diff_func.py <file.cpp> <symbol> --variants <json>`. That command onl
 - **m2c arguments.** m2c drops pass-through argument registers: `callee(K)` with K in `$a1`/`$a3`/`$t0` means
   the function takes the earlier arguments and forwards them (15+ runtime wrappers). Do not trust its
   argument counts for wrappers. A `__Fi` placeholder symbol can be defined as `(int arg0)` with a cast.
-- **No form found yet.** Accesses to the `0x1000xxxx` hardware registers with the address in `lui`/`ori` and the
-  `lw`/`sw` in the delay slot of `jr` (`0x002457B8`, `0x00245798`, `0x002456C8`): without `volatile` the address is
-  folded, with it the access stays out of the delay slot.
+- **Hardware registers.** An access to a `0x1000xxxx` register with the address in `lui`/`ori` is `volatile`, also when the `lw`/`sw` is in the
+  slot of `jr`: the assembler puts it there (next section). A writer whose value is built in `$v0` returns it (`0x00245798`).
 - **Tool pitfalls.** `diff_func --bodies` takes only the text between the braces. `add_funcs.py` adds an alias
   symbol when a declaration differs from an existing one.
 
@@ -1272,3 +1277,14 @@ From the fourteenth round:
 - **Counted `do { i--; } while (i != -1);` loops:** a separate variable for the last one changes the registers of all of them (`0x0021EAE8`).
 - **After `cpp_permute.py apply`, take the function out of its `#ifdef`:** `verify.py` does not count a parked function, even with 0 differences.
   `rank_nonmatching.py` lists those first.
+
+From the fifteenth round:
+
+- **A result in `$v0` that the next instructions do not need** (`addu $v1,$v0,$a0` where ours reuses `$v0`): the function returns that value (`0x001BF530`).
+- **`beql $a1,$zero` before a division, where ours keeps a zero in a register:** a loop written with a label and `goto`, with the array pointer in a local
+  (`0x00130AD0`). In `0x00130760` the same form removes the zero but loses the `nop` before the loop.
+- **`lwu`, `lui 0x8000`, `and`, `beqz` instead of a sign test:** on a `u64 : 32` bitfield the mask is a signed constant, `& (int)0x80000000` (`0x00152278`).
+- **An index found by a loop and used once:** the inline search function that its siblings use gives the registers (`0x001F99F0`).
+- **A byte read back after a call:** test `buf[i]` again instead of keeping it in a `char` (`0x0023A7F8`).
+- **Three groups of stores that do not mix:** each is a `do { } while (0)` block (`0x001049B0`, 28 to 17).
+- **Read the whole line of `sibling.py diff`:** the counts are at its end, and `ours 11 instructions, game 11` alone does not mean a match.

@@ -1,6 +1,6 @@
 #include "common/types.h"
 
-void SleepThread(int);  // 0x00239880
+void SleepThread();  // 0x00239880
 void SignalSema(int);  // 0x00239980
 void WaitSema(int);  // 0x002399A0
 int func_0023C000(int);   // 0x0023C000
@@ -12,23 +12,18 @@ extern int data_0027E2D4;
 
 extern int data_0027E2D8;
 
-#ifdef NON_MATCHING
 // 0x0023C220: 12 of 16 words differ
 void func_0023C220(int arg0)
 {
-    int temp_v0;
-
-loop_3:
-    temp_v0 = func_0023C000(arg0);
-    if (temp_v0 != 0)
+    while (1)
     {
-        func_0023C058(temp_v0);
-        goto loop_3;
+        int n;
+        while ((n = func_0023C000(arg0)) != 0)
+            func_0023C058(n);
+        SleepThread();
     }
-    SleepThread(temp_v0);
-    goto loop_3;
 }
-#endif
+
 
 #ifdef NON_MATCHING
 // 0x0023C348: 20 of 27 words differ

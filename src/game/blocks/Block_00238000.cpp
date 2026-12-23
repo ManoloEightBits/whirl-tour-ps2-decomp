@@ -575,7 +575,6 @@ struct UnkTty23A7F8
 };
 extern UnkTty23A7F8 data_002B4E10;
 
-#ifdef NON_MATCHING
 // 0x0023A7F8: 23 of 51 words differ (reload buf[i] instead of c)
 int func_0023A7F8(char *buf, int maxLen)
 {
@@ -584,15 +583,13 @@ int func_0023A7F8(char *buf, int maxLen)
     {
         while (*(volatile int *)&data_002B4E10.mRing18->mCount04 == 0)
             ;
-        char c = *data_002B4E10.mRing18->mHead08;
-        do { buf[i] = c; } while (0);
+        buf[i] = *data_002B4E10.mRing18->mHead08;
         RingAdvanceHead23A4D0(data_002B4E10.mRing18);
-        if (c == '\n' || c == '\r')
+        if (buf[i] == '\n' || buf[i] == '\r')
             return i + 1;
     }
     return i;
 }
-#endif
 
 extern int data_002B4D00[];
 

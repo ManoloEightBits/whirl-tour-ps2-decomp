@@ -330,26 +330,42 @@ void AI_Pedestrian::VirtSlot4()
 extern "C" void GetObjectTransformNow1F3F30__FiPvT1(void *, void *, void *);
 
 #ifdef NON_MATCHING
-// 38/40 diffs: Vec3f inline operator+/operator* stack layout (-0x60 vs -0x50)
+// 0x001049B0: 17 of 47, all one rotation of registers: up->y takes $f6 in the game and $f3 here.
 void AI_Pedestrian::VirtSlot3()
 {
-    Vec3f sp10;
-    Vec4f sp20;
-    Vec3f sp30;
+    Vec3f p;
+    Vec3f at;
+    Vec4f rot;
+    Vec3f off;
 
-    GetObjectTransformNow1F3F30__FiPvT1(mField154, &sp20, &sp10);
-    do { sp30.x = 0.0f; } while (0);
-    sp30.y = 0.0f;
-    sp30.z = 0.0f;
-    f32 s = -*(f32 *)(*(char **)((char *)this + 8) + 0x3C);
-    sp30.x = s * mMatrixD0.row[1].x;
-    sp30.y = s * mMatrixD0.row[1].y;
-    sp30.z = s * mMatrixD0.row[1].z;
-    mMatrixD0.row[3].x = sp10.x + sp30.x;
-    mMatrixD0.row[3].w = 1.0f;
-    mMatrixD0.row[3].y = sp10.y + sp30.y;
-    mMatrixD0.row[3].z = sp10.z + sp30.z;
+    GetObjectTransformNow1F3F30__FiPvT1(mField154, &rot, &at);
+    do
+    {
+        p.x = at.x;
+        p.y = at.y;
+        p.z = at.z;
+    } while (0);
+    do
+    {
+        off.x = 0.0f;
+        off.y = 0.0f;
+        off.z = 0.0f;
+        Vec4f *up = &mMatrixD0.row[1];
+        f32 s = -*(f32 *)(*(char **)((char *)this + 8) + 0x3C);
+        off.x = s * up->x;
+        off.y = s * up->y;
+        off.z = s * up->z;
+        p.x += off.x;
+        p.y += off.y;
+        p.z += off.z;
+    } while (0);
+    Mat4x4f *m = &mMatrixD0;
+    m->row[3].x = p.x;
+    m->row[3].w = 1.0f;
+    m->row[3].y = p.y;
+    m->row[3].z = p.z;
 }
+
 #endif
 
 extern "C" int Action1B89A0__9AnimModel(void *);

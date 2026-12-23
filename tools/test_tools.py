@@ -62,6 +62,13 @@ class ToolsUnitTests(unittest.TestCase):
         label = '\tsqc2 $vf4, 0x0($4)\n$L2:\n\tj\t$31\n'
         self.assertEqual(verify.cop2_slots(label), label)
 
+    def test_runtime_slots(self):
+        body = lambda text: [l.split()[0] for l in verify.runtime_slots(text).splitlines() if not l.strip().startswith(('.', '#'))]
+        self.assertEqual(body('\tsw\t$2,0($3)\n\t#.set\tnovolatile\n\tj\t$31\n'), ['j', 'sw'])
+        for kept in ('\tmtc1\t$3,$f0\n\tj\t$31\n', '\tli\t$2,0x12345\n\tj\t$31\n', '\tsw\t$2,0($3)\n$L2:\n\tj\t$31\n',
+                     '\tld\t$31,0($sp)\n\tj\t$31\n', '\t.set\tnoreorder\n\tjal\tf\n\tsw\t$2,0($3)\n\t.set\treorder\n\tj\t$31\n'):
+            self.assertEqual(verify.runtime_slots(kept), kept)
+
     def test_double_constants(self):
         out = verify.double_constants('\tli.d\t$4,8.99999976158142089844e-1\n\tli.d\t$5,1.00000000000000000000e0\n')
         self.assertIn('ld\t$4,%lo($LID0)($1)', out)

@@ -1644,7 +1644,7 @@ void func_001BC800(f32 arg0)
 }
 
 #ifdef NON_MATCHING
-// 0x001BF288: 1 of 57 differs: addiu $s2, $s2, 0x14 for the $s2, $s1 of the game (p and arg0 hold the same value).
+// 0x001BF288: 1 of 57 differs: the game adds 0x14 to arg0 itself, not to the pointer copied from it. Tried three forms of the pointer.
 void func_001BF288(u32 *arg0)
 {
     int ver = arg0[1];
@@ -1837,10 +1837,8 @@ void func_001BC338(UnkObj1BC338 *arg0, int arg1, int arg2)
 
 void *MemAlloc1BD958(int);
 
-#ifdef NON_MATCHING
-// 0x001BF530: still differs from the game.
 // 2026-12-23: the body was rewritten; 2 of 41 words differ (counts above are older).
-void func_001BF530(int arg0)
+u32 func_001BF530(int arg0)
 {
     if (data_0027B6D0 == 0)
     {
@@ -1864,9 +1862,10 @@ void func_001BF530(int arg0)
         }
     } while (0);
     o->mField0C = sz;
-    o->mField08 += sz;
+    u32 at = o->mField08;
+    o->mField08 = at + sz;
+    return at;
 }
-#endif
 
 int func_001BECE0(char *arg0, int arg1, int arg2)
 {
