@@ -817,3 +817,187 @@ void func_0024D180()
     MpegGetBits2507D0(1);
     data_002800F4 = MpegGetBits2507D0(0xE);
 }
+
+extern int data_00280088;
+extern "C" int func_0024F3A0(); // 0x0024F3A0
+extern "C" int func_0024F010(); // 0x0024F010
+extern "C" int func_0024D280(int, int, int, int, int *, int *, int *); // 0x0024D280
+extern "C" int func_0024F9D0(int *, int *, int *, int *, int *, int *); // 0x0024F9D0
+void func_00250938(); // 0x00250938
+int func_00250580(int); // 0x00250580
+void func_002506B8(int); // 0x002506B8
+int func_002509A0(); // 0x002509A0
+
+int func_0024F5D8(int arg0, int *arg1, int *arg2, int *arg3)
+{
+    data_00280088 = 0;
+    func_00250938();
+    int code = func_00250580(0x20);
+    if (code < 0x101 || code > 0x1AF)
+    {
+        func_0024C850("slice_start_code(0x%08x) out of range", code);
+        return 2;
+    }
+    func_002506B8(0x20);
+    int ext = func_002509A0();
+    int inc = func_0024F3A0();
+    *arg2 = inc;
+    if (data_00280088 != 0)
+    {
+        MpegError24C880("_sliceA0(): error happens");
+        return 1;
+    }
+    *arg1 = ((ext << 7) + (code & 0xFF) - 1) * data_002800A8 + inc - 1;
+    *arg2 = 1;
+    data_002801BC = 1;
+    arg3[5] = 0;
+    arg3[4] = 0;
+    arg3[1] = 0;
+    arg3[0] = 0;
+    arg3[7] = 0;
+    arg3[6] = 0;
+    arg3[3] = 0;
+    arg3[2] = 0;
+    return 0;
+}
+
+int func_0024F700(int arg0, int arg1)
+{
+    int pmv[8];
+    int select[4];
+    int dmv[4];
+    int pos = 0;
+    int inc = 0;
+    int type;
+    int motion;
+    int dct;
+    int r = func_0024F5D8(arg1, &pos, &inc, pmv);
+    if (r != 0)
+        return r;
+    data_00280088 = 0;
+    while (1)
+    {
+        if (pos >= arg1)
+            return 0;
+        data_00280578.mBlocks[data_00280578.mIdx280].mSkip13C = 0;
+        if (func_0024F010() == 0)
+            return 2;
+        if (inc == 0)
+        {
+            if (func_00250580(0x17) == 0 || data_00280088 != 0)
+            {
+                data_00280088 = 0;
+                return 3;
+            }
+            inc = func_0024F3A0();
+            if (data_00280088 != 0)
+            {
+                data_00280088 = 0;
+                return 1;
+            }
+        }
+        if (pos >= arg1)
+        {
+            MpegError24C880("Too many macroblocks in picture");
+            return 2;
+        }
+        if (inc == 1)
+        {
+            if (func_0024F9D0(&type, &motion, &dct, pmv, select, dmv) == 0)
+            {
+                data_00280088 = 0;
+                return 1;
+            }
+        }
+        else if (MpegSkippedMacroblock24F900(pmv, &motion, select, &type) == 0)
+        {
+            data_00280088 = 0;
+            return 2;
+        }
+        if (func_0024D280(pos, inc, type, motion, pmv, select, dmv) == 0)
+        {
+            data_00280088 = 0;
+            return 2;
+        }
+        if (pos != 0)
+            MpegRunMacroblock24E088(data_00280578.mIdx280 ^ 1);
+        pos++;
+        inc--;
+        data_00280578.mIdx280 ^= 1;
+    }
+}
+
+extern int data_00280818;
+extern int data_0028081C;
+extern int data_002800C4;
+extern int data_002800C8;
+extern int data_002800CC;
+extern int data_002800D0;
+extern int data_002800D4;
+extern int data_002800D8;
+
+int func_0024F010()
+{
+    int notice[8];
+    int event[8];
+    int ok = 1;
+    func_00250270();
+    while (*(volatile int *)0x1000B020 != 0 && !(*(volatile int *)0x10002010 & 0x4000))
+    {
+        if (*(volatile int *)0x1000B420 == 0 && !(*(volatile int *)0x1000B400 & 0x100))
+        {
+            notice[0] = 1;
+            MpegRunCallback24BFE8((int)data_0027FF54, notice);
+        }
+    }
+    int bitPos = *(volatile int *)0x10002020;
+    s64 top = *(s64 *)0x10002030;
+    data_00280818 = (int)top;
+    if (top < 0)
+        data_0028081C = (bitPos & 0x1F) ? 0x20 - (bitPos & 0x1F) : 0;
+    else
+        data_0028081C = 0x20;
+    if (*(volatile int *)0x10002010 & 0x4000)
+    {
+        ok = 0;
+        MpegError24C880("Error code detected(BDEC)");
+        event[0] = 2;
+        MpegRunCallback24BFE8((int)data_0027FF54, event);
+        *(int *)0x10002010 = 0x40000000;
+        event[0] = 3;
+        MpegRunCallback24BFE8((int)data_0027FF54, event);
+        DIntr();
+        *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 | 0x10000;
+        *(volatile int *)0x1000B000 = 0;
+        *(volatile int *)0x1000F590 = *(volatile int *)0x1000F520 & ~0x10000;
+        EIntr();
+        *(volatile int *)0x1000B020 = 0;
+    }
+    return ok;
+}
+
+void func_0024D018()
+{
+    data_00280830 = 1;
+    func_0024EFE8(0);
+    u32 bits = MpegGetBits2507D0(0x1C);
+    int rate = (bits >> 1) & 0xFFF;
+    int vsize = (bits >> 13) & 3;
+    int hsize = (bits >> 15) & 3;
+    data_002800CC = (bits >> 17) & 3;
+    if (data_002800CC != 1)
+        MpegError24C880("_chroma_format needs to be 1: 420");
+    data_002800C8 = (bits >> 19) & 1;
+    data_002800C4 = bits >> 20;
+    bits = MpegGetBits2507D0(0x10);
+    data_002800D8 = bits & 0x1F;
+    data_002800D4 = (bits >> 5) & 3;
+    data_002800D0 = (bits >> 7) & 1;
+    int buffer = bits >> 8;
+    if (data_002800C4 != 0x48 && data_002800C4 != 0x58)
+        MpegError24C880("Unsupported profile/level");
+    data_002800A0 = (hsize << 12) | (data_002800A0 & 0xFFF);
+    data_002800A4 = (vsize << 12) | (data_002800A4 & 0xFFF);
+    data_002800B8 += rate << 18;
+    data_002800BC += buffer << 10;
+}

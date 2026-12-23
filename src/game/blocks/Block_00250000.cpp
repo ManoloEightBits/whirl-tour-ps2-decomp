@@ -1268,3 +1268,46 @@ int func_00253458(int port, int slot, int term, int offs)
     }
     return 0;
 }
+
+int func_00239670(int, void *, int); // 0x00239670
+void func_00239690(int, int); // 0x00239690
+void func_0023A1D8(int); // 0x0023A1D8
+void func_0023A240(int); // 0x0023A240
+extern "C" int func_002520D0(int); // 0x002520D0
+extern int data_00280938;
+extern volatile int data_00280940;
+extern int data_002BAF10;
+extern int data_002BAF14;
+extern int data_002BAF18;
+
+// 0x00252218: 45 lines of 112: values and addresses take each other's registers, and the first stores are in another order.
+#ifdef NON_MATCHING
+// 0x00252218: same 112 instructions in the same order but one; the register writes in the middle use other registers.
+void func_00252218(int arg0, int arg1)
+{
+    data_002BAF18 = arg1 / 1023 + 1;
+    data_002BAF10 = arg1;
+    data_002BAF14 = (arg0 + 0xFFC00) & 0xFFFFFFF;
+    data_00280938 = data_00280940 = 0;
+    while (*(volatile int *)0x10002010 < 0)
+        ;
+    int event[8];
+    int handler = func_00239670(3, (void *)func_002520D0, 0);
+    *(volatile int *)0x1000E010 = 8;
+    func_0023A240(3);
+    *(volatile int *)0x1000B010 = arg0 & 0xFFFFFFF;
+    *(volatile int *)0x1000B020 = 0xFFC0;
+    *(volatile int *)0x1000B000 = 0x100;
+    *(volatile int *)0x10002000 = 0x700003FF;
+    event[0] = 4;
+    MpegRunCallback24BFE8((int)data_0027FF54, event);
+    while (data_00280940 < data_002BAF18)
+        ;
+    if (data_00280938 != 0)
+        MpegError24C880("CSC handler error\n");
+    while (*(volatile int *)0x10002010 < 0)
+        ;
+    func_0023A1D8(3);
+    func_00239690(3, handler);
+}
+#endif

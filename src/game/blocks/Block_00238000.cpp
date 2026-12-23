@@ -1390,3 +1390,97 @@ int func_00239F00(int arg0, int arg1, int arg2)
     }
     return -1;
 }
+
+struct UnkBig238300
+{
+    int mField00;
+    int mField04;
+    int mCapacity08;
+    int mField0C;
+    int mCount10;
+    u32 mWords14[1];
+};
+
+UnkBig238300 *func_00237E48(void *, int); // 0x00237E48
+
+UnkBig238300 *func_00238300(void *arg0, UnkBig238300 *longer, UnkBig238300 *shorter)
+{
+    UnkBig238300 *result;
+    int sizeClass;
+    int longCount;
+    int shortCount;
+    int count;
+    u32 over;
+    u32 factor;
+    u32 sum;
+    u32 nextSum;
+    u32 *p;
+    u32 *longWords;
+    u32 *longEnd;
+    u32 *shortWord;
+    u32 *shortEnd;
+    u32 *dst;
+    u32 *dstStart;
+    if (longer->mCount10 < shorter->mCount10)
+    {
+        result = longer;
+        longer = shorter;
+        shorter = result;
+    }
+    sizeClass = longer->mField04;
+    longCount = longer->mCount10;
+    shortCount = shorter->mCount10;
+    count = longCount + shortCount;
+    if (count > longer->mCapacity08)
+        sizeClass++;
+    result = func_00237E48(arg0, sizeClass);
+    for (p = result->mWords14, longWords = p + count; p < longWords; p++)
+        *p = 0;
+    longWords = longer->mWords14;
+    longEnd = longWords + longCount;
+    shortWord = shorter->mWords14;
+    shortEnd = shortWord + shortCount;
+    dstStart = result->mWords14;
+    for (; shortWord < shortEnd; shortWord++, dstStart++)
+    {
+        if ((factor = *shortWord & 0xFFFF) != 0)
+        {
+            p = longWords;
+            dst = dstStart;
+            over = 0;
+            do
+            {
+                sum = (*p & 0xFFFF) * factor + (*dst & 0xFFFF) + over;
+                over = sum >> 16;
+                nextSum = (*p++ >> 16) * factor + (*dst >> 16) + over;
+                over = nextSum >> 16;
+                ((u16 *)dst)[1] = nextSum;
+                ((u16 *)dst)[0] = sum;
+                dst++;
+            } while (p < longEnd);
+            *dst = over;
+        }
+        if ((factor = *shortWord >> 16) != 0)
+        {
+            p = longWords;
+            dst = dstStart;
+            over = 0;
+            nextSum = *dst;
+            do
+            {
+                sum = (*p & 0xFFFF) * factor + (*dst >> 16) + over;
+                over = sum >> 16;
+                ((u16 *)dst)[1] = sum;
+                ((u16 *)dst)[0] = nextSum;
+                dst++;
+                nextSum = (*p++ >> 16) * factor + (*dst & 0xFFFF) + over;
+                over = nextSum >> 16;
+            } while (p < longEnd);
+            *dst = nextSum;
+        }
+    }
+    for (dstStart = result->mWords14, dst = dstStart + count; count > 0 && !*--dst; --count)
+        ;
+    result->mCount10 = count;
+    return result;
+}

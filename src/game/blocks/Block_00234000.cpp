@@ -248,3 +248,183 @@ const char *func_00237A68(char *arg0, int arg1, const char *arg2)
     }
     return "C";
 }
+
+union UnkDouble234AB0
+{
+    double d;
+    s64 q;
+    int w[2];
+};
+
+extern "C" char *func_00235E08(void *, double, int, int, int *, int *, char **); // 0x00235E08
+
+char *func_00234AB0(void *arg0, double value, int precision, int flags, char *signOut, int *pointPos, int format, int *lengthOut)
+{
+    int isNegative;
+    char *end;
+    int kind;
+    if (format == 'f')
+    {
+        kind = 3;
+    }
+    else
+    {
+        if (format == 'e' || format == 'E')
+            precision++;
+        kind = 2;
+    }
+    UnkDouble234AB0 bits;
+    bits.d = value;
+    if (bits.w[1] < 0)
+    {
+        value = -value;
+        *signOut = '-';
+    }
+    else
+    {
+        *signOut = 0;
+    }
+    char *digits = func_00235E08(arg0, value, kind, precision, pointPos, &isNegative, &end);
+    if ((format != 'g' && format != 'G') || (flags & 1))
+    {
+        char *padEnd = digits + precision;
+        if (format == 'f')
+        {
+            if (*digits == '0' && value != 0)
+                *pointPos = -precision + 1;
+            padEnd += *pointPos;
+        }
+        if (value == 0)
+            end = padEnd;
+        while (end < padEnd)
+            *end++ = '0';
+    }
+    *lengthOut = end - digits;
+    return digits;
+}
+
+int func_00234C60(char *arg0, int value, int first)
+{
+    char buf[308];
+    char *p = arg0;
+    *p++ = first;
+    if (value < 0)
+    {
+        value = -value;
+        *p++ = '-';
+    }
+    else
+    {
+        *p++ = '+';
+    }
+    char *t = buf + 308;
+    if (value > 9)
+    {
+        do
+        {
+            *--t = value % 10 + '0';
+        } while ((value /= 10) > 9);
+        *--t = value + '0';
+        if (t < buf + 308)
+        {
+            do
+            {
+                *p++ = *t++;
+            } while (t < buf + 308);
+        }
+    }
+    else
+    {
+        *p++ = '0';
+        *p++ = value + '0';
+    }
+    return p - arg0;
+}
+
+struct UnkBig238300
+{
+    int mField00;
+    int mField04;
+    int mCapacity08;
+    int mField0C;
+    int mCount10;
+    u32 mWords14[1];
+};
+
+extern "C" int func_002387A8(UnkBig238300 *, UnkBig238300 *); // 0x002387A8
+
+int func_00235BF0(UnkBig238300 *rest, UnkBig238300 *divisor)
+{
+    int last = divisor->mCount10;
+    if (rest->mCount10 < last)
+        return 0;
+    u32 *src = divisor->mWords14;
+    u32 *srcLast = src + --last;
+    u32 *dst = rest->mWords14;
+    u32 *dstLast = dst + last;
+    u32 quotient = *dstLast / (*srcLast + 1);
+    int under;
+    int lowPart;
+    int highPart;
+    u32 over;
+    u32 lowProduct;
+    u32 highProduct;
+    u32 word;
+    if (quotient)
+    {
+        under = 0;
+        over = 0;
+        do
+        {
+            word = *src++;
+            lowProduct = (word & 0xFFFF) * quotient + over;
+            highProduct = (word >> 16) * quotient + (lowProduct >> 16);
+            over = highProduct >> 16;
+            lowPart = (*dst & 0xFFFF) - (lowProduct & 0xFFFF) + under;
+            under = lowPart >> 16;
+            highPart = (*dst >> 16) - (highProduct & 0xFFFF) + under;
+            under = highPart >> 16;
+            ((u16 *)dst)[1] = highPart;
+            ((u16 *)dst)[0] = lowPart;
+            dst++;
+        } while (src <= srcLast);
+        if (!*dstLast)
+        {
+            dst = rest->mWords14;
+            while (--dstLast > dst && !*dstLast)
+                --last;
+            rest->mCount10 = last;
+        }
+    }
+    if (func_002387A8(rest, divisor) >= 0)
+    {
+        quotient++;
+        under = 0;
+        over = 0;
+        dst = rest->mWords14;
+        src = divisor->mWords14;
+        do
+        {
+            word = *src++;
+            lowProduct = (word & 0xFFFF) + over;
+            highProduct = (word >> 16) + (lowProduct >> 16);
+            over = highProduct >> 16;
+            lowPart = (*dst & 0xFFFF) - (lowProduct & 0xFFFF) + under;
+            under = lowPart >> 16;
+            highPart = (*dst >> 16) - (highProduct & 0xFFFF) + under;
+            under = highPart >> 16;
+            ((u16 *)dst)[1] = highPart;
+            ((u16 *)dst)[0] = lowPart;
+            dst++;
+        } while (src <= srcLast);
+        dst = rest->mWords14;
+        dstLast = dst + last;
+        if (!*dstLast)
+        {
+            while (--dstLast > dst && !*dstLast)
+                --last;
+            rest->mCount10 = last;
+        }
+    }
+    return quotient;
+}

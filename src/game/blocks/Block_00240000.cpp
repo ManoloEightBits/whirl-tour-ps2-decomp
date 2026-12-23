@@ -733,3 +733,41 @@ int func_00241628(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
     return SendSifCmd2414B0(arg0, 1, arg1, arg2, arg3, arg4, arg5);
 }
+
+extern "C" int printf(const char *, ...);
+extern "C" int func_00240838(char *, int); // 0x00240838
+void func_0023B4A0(); // 0x0023B4A0
+
+int sceSifRebootIop(char *path)
+{
+    char command[0x50];
+    const char *prefix = "rom0:UDNL ";
+    const char *end = path;
+    int base;
+    if (*end)
+    {
+        base = (int)path - 11;
+        do
+        {
+            end++;
+        } while (*end);
+    }
+    else
+    {
+        base = (int)path - 11;
+    }
+    if ((u32)((int)end - base) > 0x50)
+    {
+        printf("too long parameter '%s'\n", path);
+        return 0;
+    }
+    sceSifInitRpc(0);
+    func_0023B4A0();
+    char *out = command;
+    while (*prefix)
+        *out++ = *prefix++;
+    while (*path)
+        *out++ = *path++;
+    *out = 0;
+    return func_00240838(command, 0);
+}

@@ -1288,3 +1288,16 @@ From the fifteenth round:
 - **A byte read back after a call:** test `buf[i]` again instead of keeping it in a `char` (`0x0023A7F8`).
 - **Three groups of stores that do not mix:** each is a `do { } while (0)` block (`0x001049B0`, 28 to 17).
 - **Read the whole line of `sibling.py diff`:** the counts are at its end, and `ours 11 instructions, game 11` alone does not mean a match.
+
+From the sixteenth round:
+
+- **The same subtraction computed on both sides of a loop guard** (`addiu $v1,$s0,-11` twice): write the guard as `if (*p) { base = ...; do ... while } else { base = ...; }`
+  (`0x002409D8`).
+- **`lbu` of the first byte before the loop, then a `bnel` back:** the copy is a `for` with the assignment inside an `if (... == 0) break;`, not a `do` (`0x0023F200`).
+- **A buffer that several stores fill (RPC packet):** one local pointer to a struct, not offsets from the array (`0x0023F200`, 36 lines to 0).
+- **`ld` for the result after a call:** the function returns `s64` (`0x0023EFC8`).
+- **Two hardware registers read in a row, first value in the wrong register:** swap the two declarations (`0x0024F010`). Two event buffers at different
+  stack offsets are two arrays of the function, not one per block.
+- **The end of a local buffer copied to a register before a loop:** write `buf + 308` in both tests, without a pointer variable (`0x00234C60`).
+- **Check the order of the hardware register writes after `cpp_permute.py`:** it moved three of them in `0x00252218` to get closer, and that is not what the game does.
+- **Never run two searches on functions of the same file at once:** each writes the file back, and the first result is lost (`0x0024F010`; `verify.py` caught it).
