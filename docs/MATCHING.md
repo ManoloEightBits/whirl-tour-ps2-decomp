@@ -969,7 +969,7 @@ False positives: a register read before it is written inside the callee, such as
 - **Flags changed with a mask: `int`, not `u32`.** On a `u32` field `& ~2` loads `0xFFFFFFFD` with `lui`/`ori` instead of `addiu -3`.
 - **The declared return type of a callee changes the order of the argument moves, even if the result is not used.** `0x00175AD0` stayed at 2 of 200 after
   500 forms of the call; declaring `func_001734C0` as `int` instead of `void` (another caller tests its result) matched it. When only two argument moves
-  are swapped, look for a caller that uses `$v0`.
+  are swapped, look for a caller that uses `$v0`, or run `try_returns.py`.
 - **A local vector written through a pointer in `$v0` and read again from memory** (`swc1 $f2, 0x10($sp)`, `swc1 $f0, 0x4($v0)`, then `lwc1` of the same places):
   the address went through an inline that returns it (`Vec3f *d = IdP(&v); CopyVec(d, up); NegateVec(d);`, `0x00178D10`). With `&v` GCC reuses the values. The same
   inline on a member (`IdP(up)->y`) keeps `addiu $v0, $s1, 0xD4` / `0x4($v0)` instead of folding the offset.
@@ -978,5 +978,10 @@ False positives: a register read before it is written inside the callee, such as
   `__asm__ volatile("");` at the end of the body and try N = 0..40 with `diff_func.py --bodies`; if some N matches, take them out and look for an expression of the
   same meaning with more or fewer steps. In `0x001785D0` it was `SetVecSub(&acc, a, b); SetVecTimes(&acc, &acc, 10.0f);` instead of one inline that does both.
   The probe never stays in the source.
+- **A limit where the value is loaded before the limit** (`lwc1 $f0, 0x4($a0)`, `lw $v0, 0x1C0`, `lwc1 $f1, 0xF4($v0)`): the load of the value in its own
+  `do { } while (0)` and the result in another local (`if (v < -max) r = -max; else if (v > max) r = max; else r = v;`). Changing `v` itself leaves a copy (`0x0017A0A0`).
+- **`-x` computed after a store that comes before it in the source:** the store goes in `do { } while (0)`, or the scheduler moves the `neg.s` up (`0x0017A0A0`).
+- **A comparison that loads the left value first and then computes a long right side:** put the left value in a local on the line before
+  (`speed = s->mSpeed; if (speed > top * 0.9f)`, `0x00179320`). The same with a constant loaded before the field: `f32 min = 5.0f;`.
 - **The first load of a loop (`lw $v0, 0($s0)`) after the saved addresses, not before:** a separate iterator, `for (int *it = list; *it != 0; it++)`, when
   `list` was set in both branches of an `if` (`0x001785D0`).

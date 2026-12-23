@@ -2857,3 +2857,575 @@ void func_001785D0(void *arg0, Scooter *arg1)
         AddVec((Vec3f *)((char *)arg1->mField1CC + 8), (Vec3f *)&p);
     }
 }
+
+void func_00172748(void *);           // 0x00172748
+extern "C" int rand();
+extern "C" void Action1B89E0__9AnimModeli(void *, int);
+extern "C" void SetAnimTimeFraction11A338__9AnimModelf(void *, f32);
+int GetTrickPrev125A88(int);
+int GetTrickNext125AB8(int);
+void func_00173710(void *, int, int); // 0x00173710
+void func_00174C88(Scooter *, int, f32, f32); // 0x00174C88
+extern "C" void func_0017FF40__FP10Obj17FF40AP10Obj17FF40B();
+
+// The balance of the scooter (0x544): 1 or -1 is a fall.
+struct UnkBalance544
+{
+    f32 mPos00;
+    f32 mSpeed04;
+    f32 mAcc08;
+
+    void Push(f32 d) { mAcc08 += d; }
+};
+
+static inline int FindFastTrick(Scooter *s)
+{
+    f32 min = 5.0f;
+    int trick = -1;
+    if (*(f32 *)((char *)s + 0x90) > min)
+    {
+        if (func_001850D0(s->mField20C, GetTrickSeq1258F8(0x27)) != 0)
+            trick = 0x4F;
+        else if (func_001850D0(s->mField20C, GetTrickSeq1258F8(0x26)) != 0)
+            trick = 0x50;
+    }
+    return trick;
+}
+
+static inline f32 BalanceFactor(Scooter *s)
+{
+    f32 f = 1.0f;
+    if (*(f32 *)((char *)s + 0x648) > 0.0f)
+        f = *(f32 *)((char *)s + 0x658);
+    return f;
+}
+
+// 0x0017A0A0: the manual: the stick moves the balance ("acc", "accmax", "speedmax", "difficulty"); 1 or -1 is a fall, and a sequence switches it for the other manual
+void func_0017A0A0(void *arg0, Scooter *arg1)
+{
+    if (*(int *)((char *)arg0 + 0x10) == 0)
+    {
+        do { *(int *)((char *)arg0 + 4) &= ~0x4000000; } while (0);
+        do { *(int *)((char *)arg0 + 4) &= ~0x20000; } while (0);
+        if (*(int *)((char *)arg1 + 0x218) != -1)
+        {
+            arg1->mField210 = *(int *)((char *)arg1 + 0x218);
+            *(int *)((char *)arg1 + 0x218) = -1;
+        }
+        *(int **)((char *)arg1 + 0x550) = (int *)func_00125AE8(arg1->mField210);
+        QueueAnimById11A3E0(arg1->mField1A0, (*(int **)((char *)arg1 + 0x550))[0]);
+        QueueAnimById11A3E0(arg1->mField1A0, (*(int **)((char *)arg1 + 0x550))[1]);
+        do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0017FF40__FP10Obj17FF40AP10Obj17FF40B; } while (0);
+        AddTrickScore(arg1, arg1->mField210);
+        *(int *)((char *)arg1 + 0x568) = *(int *)((char *)arg1 + 0x1AC) & 0x50000000;
+        UnkBalance544 *start = (UnkBalance544 *)((char *)arg1 + 0x544);
+        start->mSpeed04 = 0.0f;
+        f32 acc = arg1->mParams1C0->mStartAcc100;
+        if ((rand() % 101 - 50) * 0.02f < 0.0f)
+            acc = -acc;
+        start->mAcc08 = acc;
+        *(f32 *)((char *)arg1 + 0x574) = 0.0f;
+        *(f32 *)((char *)arg1 + 0x554) = *(f32 *)((char *)arg1 + 0x90);
+    }
+    func_00172748(arg1);
+    *(f32 *)((char *)arg1 + 0x574) += *(f32 *)((char *)arg0 + 8);
+    int keys = *(int *)((char *)arg1 + 0x1AC);
+    int held = *(int *)((char *)arg1 + 0x568) & keys;
+    int pad = keys & ~held;
+    f32 fall = 1.0f;
+    f32 stick = *(f32 *)((char *)arg1 + 0x1BC);
+    f32 dt = *(f32 *)((char *)arg0 + 8);
+    *(int *)((char *)arg1 + 0x568) = held;
+    if (pad & 0x40000000)
+        ((UnkBalance544 *)((char *)arg1 + 0x544))->Push(arg1->mParams1C0->mAccEC * dt);
+    else if (pad & 0x10000000)
+        ((UnkBalance544 *)((char *)arg1 + 0x544))->Push(-arg1->mParams1C0->mAccEC * dt);
+    else
+        ((UnkBalance544 *)((char *)arg1 + 0x544))->Push(-arg1->mParams1C0->mAccEC * dt * stick);
+    UnkBalance544 *bal = (UnkBalance544 *)((char *)arg1 + 0x544);
+    f32 t = dt + arg1->mParams1C0->mDifficultyF8 * *(f32 *)((char *)arg1 + 0x56C) * dt;
+    bal->mSpeed04 += t * bal->mAcc08;
+    f32 pos;
+    do { pos = bal->mPos00 += t * bal->mSpeed04; } while (0);
+    f32 *to = (f32 *)((char *)arg1 + 0x544);
+    f32 r;
+    if (pos < -fall)
+        r = -fall;
+    else if (pos <= fall)
+        r = pos;
+    else
+        r = 1.0f;
+    *to = r;
+    do
+    {
+        f32 v;
+        do { v = bal->mSpeed04; } while (0);
+        f32 max = arg1->mParams1C0->mSpeedMaxF4;
+        f32 r;
+        if (v < -max)
+            r = -max;
+        else if (v > max)
+            r = max;
+        else
+            r = v;
+        bal->mSpeed04 = r;
+    } while (0);
+    do
+    {
+        f32 v;
+        do { v = bal->mAcc08; } while (0);
+        f32 max = arg1->mParams1C0->mAccMaxF0;
+        f32 r;
+        if (v < -max)
+            r = -max;
+        else if (v > max)
+            r = max;
+        else
+            r = v;
+        bal->mAcc08 = r;
+    } while (0);
+    *(f32 *)((char *)arg1 + 0x56C) += dt;
+    *(f32 *)((char *)arg1 + 0x56C) /= BalanceFactor(arg1);
+    if (Action1B89A0__9AnimModel(arg1->mField1A0) == ((*(int **)((char *)arg1 + 0x550))[1] & 0xFFF))
+    {
+        Action1B89E0__9AnimModeli(arg1->mField1A0, 1);
+        SetAnimTimeFraction11A338__9AnimModelf(arg1->mField1A0, (Sin1B1910(*(f32 *)((char *)arg1 + 0x544) * 1.5707964f) + 1.0f) * 0.45f);
+    }
+    else
+        Action1B89E0__9AnimModeli(arg1->mField1A0, 0);
+    *(int *)((char *)arg1 + 0x21C) = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x4AC), 0);
+    *(int *)((char *)arg1 + 0x220) = FindFastTrick(arg1);
+    int left = func_00178D10(arg0, arg1);
+    if (*(int *)((char *)arg1 + 0x21C) >= 0)
+    {
+        arg1->mField210 = *(int *)((char *)arg1 + 0x21C);
+        func_001733A0(arg1, arg1->mField210);
+        left = 1;
+    }
+    else if (*(int *)((char *)arg1 + 0x220) >= 0)
+    {
+        arg1->mField210 = *(int *)((char *)arg1 + 0x220);
+        func_001733A0(arg1, arg1->mField210);
+        left = 1;
+    }
+    if (*(int *)((char *)arg1 + 0x21C) == -1)
+    {
+        if (left != 0 || func_001756B8((char *)arg1) != 0)
+            return;
+    }
+    if (left != 0)
+        return;
+    if (fabsf(*(f32 *)((char *)arg1 + 0x544)) >= 1.0f)
+    {
+        switch (func_00125968(arg1->mField210))
+        {
+        case 0:
+            if (*(f32 *)((char *)arg1 + 0x544) >= 1.0f)
+                break;
+            if (*(f32 *)((char *)arg1 + 0x544) <= -1.0f)
+            {
+                do { *(int *)((char *)arg0 + 4) |= 0x2000000; } while (0);
+                *(int *)((char *)arg0 + 0x24) = 1;
+            }
+            break;
+        case 1:
+            if (*(f32 *)((char *)arg1 + 0x544) >= 1.0f)
+            {
+                do { *(int *)((char *)arg0 + 4) |= 0x2000000; } while (0);
+                *(int *)((char *)arg0 + 0x24) = 2;
+            }
+            break;
+        }
+        *(int *)((char *)arg0 + 4) &= ~0x80000000;
+        return;
+    }
+    if (*(f32 *)((char *)arg1 + 0x574) > arg1->mParams1C0->mSwitchDelayFC)
+    {
+        int prev[5] = {0, 3, 0x20000000, 0x20000000, 0x100000};
+        int next[5] = {0, 3, (int)0x80000000, (int)0x80000000, 0x100000};
+        int trick = -1;
+        if (func_001850D0(arg1->mField20C, (UnkTrickSeq *)prev) != 0)
+            trick = GetTrickPrev125A88(arg1->mField210);
+        else if (func_001850D0(arg1->mField20C, (UnkTrickSeq *)next) != 0)
+            trick = GetTrickNext125AB8(arg1->mField210);
+        if (trick >= 0)
+        {
+            func_00185918(arg1->mCombo500);
+            *(f32 *)((char *)arg1 + 0x574) = 0.0f;
+            arg1->mField210 = trick;
+            AddTrickScore(arg1, trick);
+            *(int **)((char *)arg1 + 0x550) = (int *)func_00125AE8(arg1->mField210);
+            func_0011A590(arg1->mField1A0);
+            QueueAnimById11A3E0(arg1->mField1A0, (*(int **)((char *)arg1 + 0x550))[1]);
+        }
+    }
+    if ((arg1->mFlags18 & 0x40) && fabsf(*(f32 *)((char *)arg1 + 0x60)) < 0.1f
+        && fabsf(DotVec((Vec3f *)((char *)arg1 + 0x20), (Vec3f *)((char *)arg1 + 0xF0))) < 0.1f)
+    {
+        *(int *)((char *)arg0 + 4) &= ~0x80000000;
+        func_0011A590(arg1->mField1A0);
+        func_00173710(arg1, 1, 0);
+    }
+    f32 dec = arg1->mParams1C0->mDecelerationE8 * *(f32 *)((char *)arg1 + 0x90);
+    f32 top = *(f32 *)((char *)arg1->mParams1C0 + 0x6C);
+    Vec4f p;
+    do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
+    do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
+    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    func_00174C88(arg1, 0, dec, top);
+}
+
+void func_0017FE38(char *, char *);   // 0x0017FE38
+void func_0012FB30(void *, f32, f32); // 0x0012FB30
+extern "C" int Action1B8820__9AnimModel(void *);
+int func_0011A470(void *);
+
+#define KEYS188 (*(int *)((char *)arg1 + 0x188))
+#define MOVE184 (*(u32 *)((char *)arg1 + 0x184))
+#define SPEED90 (*(f32 *)((char *)arg1 + 0x90))
+#define TOP(field) (*(f32 *)((char *)arg1 + 0xC8) * SpeedFactor(arg1) * arg1->mParams1C0->field)
+
+// 0x00179320: the scooter on the ground: the pad and the speed choose its movement (0x184), and that the top speed, the acceleration and the animation
+void func_00179320(void *arg0, Scooter *arg1)
+{
+    if (*(int *)((char *)arg0 + 0x10) == 0)
+    {
+        do { *(int *)((char *)arg0 + 4) &= ~0x20000; } while (0);
+        do { *(int *)((char *)arg0 + 4) |= 0x40000000; } while (0);
+        do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0017FE38; } while (0);
+        *(int *)((char *)arg1 + 0x184) = -1;
+        arg1->mField210 = -1;
+        *(int *)((char *)arg1 + 0x218) = -1;
+        *(int *)((char *)arg1 + 0x220) = -1;
+        *(int *)((char *)arg1 + 0x520) = -1;
+        do { KEYS188 = -1; } while (0);
+        *(int *)((char *)arg1 + 0x628) = 0;
+        *(f32 *)((char *)arg1 + 0x62C) = 0.0f;
+        *(f32 *)((char *)arg1 + 0x630) = 0.0f;
+        *(f32 *)((char *)arg1 + 0x634) = 0.0f;
+    }
+    Action1B88F0__9AnimModel(arg1->mField1A0);
+    func_00173950(arg1, 1);
+    func_00172748(arg1);
+    *(int *)((char *)arg1 + 0x21C) = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x374), 0);
+    if ((func_00125968(*(int *)((char *)arg1 + 0x21C)) == 1 || func_00125968(*(int *)((char *)arg1 + 0x21C)) == 0) && SPEED90 < 1.0f)
+        *(int *)((char *)arg1 + 0x21C) = -1;
+    *(int *)((char *)arg1 + 0x220) = FindFastTrick(arg1);
+    int left = func_00178D10(arg0, arg1);
+    if (*(int *)((char *)arg1 + 0x21C) >= 0)
+    {
+        arg1->mField210 = *(int *)((char *)arg1 + 0x21C);
+        func_001733A0(arg1, arg1->mField210);
+    }
+    else if (*(int *)((char *)arg1 + 0x220) >= 0)
+    {
+        arg1->mField210 = *(int *)((char *)arg1 + 0x220);
+        func_001733A0(arg1, arg1->mField210);
+    }
+    if (arg1->mField210 == -1 && left == 0)
+        func_001756B8((char *)arg1);
+    if (arg1->mField210 >= 0 || left != 0)
+        return;
+
+    int pad = *(int *)((char *)arg1 + 0x1AC);
+    int oldKeys = KEYS188;
+    if (pad & 0x80000)
+        KEYS188 = oldKeys | 0x10;
+    else
+        KEYS188 = oldKeys & ~0x10;
+    KEYS188 &= ~3;
+    if (pad & 0x80000000)
+        KEYS188 |= 1;
+    else if (pad & 0x20000000)
+        KEYS188 |= 2;
+    KEYS188 &= ~0xC;
+    if (!(pad & 0x4000))
+    {
+        if (*(f32 *)((char *)arg1 + 0x62C) > 0.0f && *(int *)((char *)arg1 + 0x628) == 0)
+        {
+            *(f32 *)((char *)arg1 + 0x634) = *(f32 *)((char *)arg1 + 0x62C);
+            KEYS188 |= 4;
+        }
+        *(f32 *)((char *)arg1 + 0x62C) = 0.0f;
+    }
+    if (!(pad & 0x20000))
+    {
+        if (*(f32 *)((char *)arg1 + 0x630) > 0.0f && *(int *)((char *)arg1 + 0x628) == 0)
+        {
+            *(f32 *)((char *)arg1 + 0x634) = *(f32 *)((char *)arg1 + 0x630);
+            KEYS188 |= 8;
+        }
+        *(f32 *)((char *)arg1 + 0x630) = 0.0f;
+    }
+    if (Action1B89A0__9AnimModel(arg1->mField1A0) == 6)
+        *(int *)((char *)arg1 + 0x628) = -1;
+    else if (Action1B89A0__9AnimModel(arg1->mField1A0) == 7)
+        *(int *)((char *)arg1 + 0x628) = 1;
+    else
+        *(int *)((char *)arg1 + 0x628) = 0;
+
+    u32 oldMove = MOVE184;
+    int brake = 0;
+    if (pad & 0x10000000)
+    {
+        int side = KEYS188 & 3;
+        brake = side == 0;
+    }
+    f32 speed;
+    switch (oldMove)
+    {
+    case 3:
+        speed = SPEED90;
+        if (speed > TOP(mField68) * 0.9f)
+            MOVE184 = 0;
+    case 0:
+        if (brake)
+        {
+            speed = SPEED90;
+            if (speed > TOP(mField7C) * 0.5f)
+                MOVE184 = 2;
+            else
+                MOVE184 = 1;
+        }
+        else
+        {
+            speed = SPEED90;
+            if (speed < TOP(mField68) * 0.9f)
+                MOVE184 = 3;
+        }
+        break;
+    case 1:
+    case 2:
+        if (brake)
+        {
+            if (SPEED90 < arg1->mParams1C0->mMinSpeed64)
+                MOVE184 = 8;
+        }
+        else
+            MOVE184 = 0;
+        break;
+    case 8:
+        if (pad & 0x10000000)
+        {
+            if (*(f32 *)((char *)arg0 + 0xC) > IntToFloat(*(int *)((char *)arg0 + 0x24)))
+                MOVE184 = 7;
+        }
+        else
+            MOVE184 = 5;
+        break;
+    case 7:
+        if ((pad & 0x50000000) == 0x40000000)
+            MOVE184 = 5;
+        else if (*(f32 *)((char *)arg0 + 0xC) > IntToFloat(*(int *)((char *)arg0 + 0x24)))
+            MOVE184 = 9;
+        break;
+    case 5:
+        if (brake)
+            MOVE184 = 1;
+        else if (Action1B8820__9AnimModel(arg1->mField1A0) & 0x40000000)
+            MOVE184 = 6;
+        break;
+    case 6:
+        if (brake)
+        {
+            speed = SPEED90;
+            if (speed > TOP(mField7C) * 0.5f)
+                MOVE184 = 2;
+            else
+                MOVE184 = 1;
+        }
+        else if (func_0011A470(arg1->mField1A0) != 0)
+            MOVE184 = 0;
+        break;
+    case 9:
+        if ((pad & 0x50000000) == 0x40000000)
+            MOVE184 = 5;
+        else if (func_0011A470(arg1->mField1A0) != 0)
+            MOVE184 = 7;
+        break;
+    default:
+        if (SPEED90 < arg1->mParams1C0->mMinSpeed64)
+            MOVE184 = 8;
+        else
+            MOVE184 = 0;
+        break;
+    }
+
+    f32 top;
+    f32 acc;
+    switch (MOVE184)
+    {
+    case 0:
+    case 3:
+    case 4:
+    case 6:
+        if (arg1->mFlags18 & 0x20)
+        {
+            do { *(int *)&arg1->mFlags18 &= ~0x20; } while (0);
+            func_0011A590(arg1->mField1A0);
+        }
+        if (KEYS188 & 0x10)
+        {
+            if (SPEED90 < TOP(mField68) * 0.9f)
+            {
+                top = TOP(mField68);
+                acc = *(f32 *)((char *)arg1->mParams1C0 + 0x6C);
+            }
+            else
+            {
+                top = TOP(mField7C);
+                acc = *(f32 *)((char *)arg1->mParams1C0 + 0x80);
+            }
+        }
+        else
+        {
+            top = TOP(mField68);
+            acc = *(f32 *)((char *)arg1->mParams1C0 + 0x6C);
+        }
+        break;
+    case 5:
+    case 7:
+    case 8:
+        arg1->mFlags18 |= 0x20;
+    case 1:
+    case 2:
+        top = 0.0f;
+        acc = arg1->mParams1C0->mAcc90;
+        break;
+    default:
+        top = 0.0f;
+        acc = arg1->mParams1C0->mAcc90;
+        break;
+    }
+
+    if (oldMove != MOVE184 || oldKeys != KEYS188)
+    {
+        switch (MOVE184)
+        {
+        case 0:
+            if (KEYS188 & 0x10)
+            {
+                if (KEYS188 & 4)
+                    QueueAnimById11A3E0(arg1->mField1A0, 0x11006);
+                else if (KEYS188 & 8)
+                    QueueAnimById11A3E0(arg1->mField1A0, 0x11007);
+                else if (KEYS188 & 1)
+                    QueueAnimById11A3E0(arg1->mField1A0, 0x10068);
+                else if (KEYS188 & 2)
+                    QueueAnimById11A3E0(arg1->mField1A0, 0x10069);
+                else
+                    QueueAnimById11A3E0(arg1->mField1A0, 0x10067);
+            }
+            else
+            {
+                if (KEYS188 & 4)
+                    QueueAnimById11A3E0(arg1->mField1A0, 0x11006);
+                else if (KEYS188 & 8)
+                    QueueAnimById11A3E0(arg1->mField1A0, 0x11007);
+                else if (KEYS188 & 1)
+                    QueueAnimById11A3E0(arg1->mField1A0, 0x100E8);
+                else if (KEYS188 & 2)
+                    QueueAnimById11A3E0(arg1->mField1A0, 0x100E9);
+                else
+                    QueueAnimById11A3E0(arg1->mField1A0, 0x100E6);
+            }
+            break;
+        case 1:
+            func_0011A590(arg1->mField1A0);
+            if (KEYS188 & 0x10)
+                QueueAnimById11A3E0(arg1->mField1A0, 0x10066);
+            else
+                QueueAnimById11A3E0(arg1->mField1A0, 0x100F7);
+            break;
+        case 2:
+            func_0011A590(arg1->mField1A0);
+            if (KEYS188 & 0x10)
+                QueueAnimById11A3E0(arg1->mField1A0, 0x10066);
+            else
+                QueueAnimById11A3E0(arg1->mField1A0, 0x100F8);
+            break;
+        case 8:
+            if (oldMove != MOVE184)
+            {
+                do { *(int *)((char *)arg0 + 0x24) = 0; } while (0);
+                do { *(f32 *)((char *)arg0 + 0xC) = 0.0f; } while (0);
+            }
+            break;
+        case 7:
+            if (KEYS188 & 4)
+                QueueAnimById11A3E0(arg1->mField1A0, 0x11006);
+            else if (KEYS188 & 8)
+                QueueAnimById11A3E0(arg1->mField1A0, 0x11007);
+            else
+                QueueAnimById11A3E0(arg1->mField1A0, 0x100FA);
+            if (oldMove != MOVE184)
+            {
+                do { *(int *)((char *)arg0 + 0x24) = rand() % 4 + 4; } while (0);
+                do { *(f32 *)((char *)arg0 + 0xC) = 0.0f; } while (0);
+            }
+            break;
+        case 9:
+            if (oldMove != MOVE184)
+            {
+                int snd = ((int (*)(void *, int))func_0011A940)(arg1->mField368, 7);
+                if (snd != 0)
+                {
+                    arg1->mField370->Release141A18();
+                    arg1->mField370->SetSoundId(snd);
+                    arg1->mField370->Start1419A0(0);
+                }
+                switch (rand() % 2)
+                {
+                case 0:
+                    QueueAnimById11A3E0(arg1->mField1A0, 0x110F9);
+                    break;
+                case 1:
+                    QueueAnimById11A3E0(arg1->mField1A0, 0x110FB);
+                    break;
+                }
+            }
+            break;
+        case 3:
+            if (KEYS188 & 4)
+                QueueAnimById11A3E0(arg1->mField1A0, 0x11006);
+            else if (KEYS188 & 8)
+                QueueAnimById11A3E0(arg1->mField1A0, 0x11007);
+            else
+                QueueAnimById11A3E0(arg1->mField1A0, 0x100DD);
+            break;
+        case 5:
+            if (oldMove != MOVE184)
+            {
+                func_0011A590(arg1->mField1A0);
+                QueueAnimById11A3E0(arg1->mField1A0, 0x110DE);
+            }
+            break;
+        }
+    }
+    if (MOVE184 == 5 || MOVE184 == 6)
+    {
+        func_0012FB30(*(void **)((char *)arg1 + 0x1A4), SPEED90, *(f32 *)((char *)arg1->mState208 + 8));
+        SetField54__9AnimModelf(arg1->mField1A0, *(f32 *)(*(char **)((char *)arg1 + 0x1A4) + 0x28));
+    }
+    else
+        SetField54__9AnimModelf(arg1->mField1A0, 1.0f);
+    Vec4f p;
+    do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
+    do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
+    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    int turn = 0;
+    if (pad & 0x10000000)
+    {
+        turn = brake;
+        turn ^= 1;
+    }
+    func_00174C88(arg1, turn, top, acc);
+    if ((arg1->mFlags18 & 0x40) && fabsf(*(f32 *)((char *)arg1 + 0x60)) < 0.1f
+        && fabsf(DotVec((Vec3f *)((char *)arg1 + 0x20), (Vec3f *)((char *)arg1 + 0xF0))) < 0.1f)
+        func_00173710(arg1, 1, 0);
+}
+
+#undef KEYS188
+#undef MOVE184
+#undef SPEED90
+#undef TOP

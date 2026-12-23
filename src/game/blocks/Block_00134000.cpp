@@ -1637,7 +1637,7 @@ void func_00126198(int, void (*)(), void *);
 void func_00137230();
 void func_00137000(void *);
 void func_00137730(UnkObj137730 *);
-void func_00142320();
+void *func_00142320(); // makes the object at 0x0025E5DC the first time and returns it
 int func_0014CDC0(int);
 void func_0014D2E0(int);
 int func_0014EB68(int);
@@ -1645,10 +1645,7 @@ void func_001712D0();
 void func_00198330(void *, int);
 int func_001B6218(int, int, int);
 
-#ifdef NON_MATCHING
-// 0x00136A68: 2 of 74 differ: the last load of the level goes to $v1 in the game, here to $v0. Tried: locals for the level and
-// the function, do-while(0) around each part, inline methods.
-// Starts the level: its timer, two pools for as many things as options 7 and 13 ask, and the level's own start function.
+// 0x00136A68: starts the level: its timer, two pools for as many things as options 7 and 13 ask, and the level's own start function.
 void func_00136A68(void *arg0)
 {
     Game136A68 *game = (Game136A68 *)arg0;
@@ -1672,4 +1669,3 @@ void func_00136A68(void *arg0)
         do { game->mLevel00->mStart18D4(game->mField6C, arg0); } while (0);
     }
 }
-#endif
