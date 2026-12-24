@@ -415,3 +415,162 @@ void *AnimModelDefClone1232C0(UnkCopy1232C0 *arg0, char *arg1)
     }
     return def;
 }
+
+struct EnvObj;
+struct UnkCameraCfg11F138;
+extern "C" {
+int FindPickupDef__FPCc(const char *);
+void func_0014FB08__FPvii(void *, int, int);
+void *MemAlloc1BD958__Fi(int);
+int FindFont1264A8__FPCc(const char *);
+int CreateTextObj198E48__FPvPCcfff(int, const char *, f32, f32, f32);
+int CreateObjCamera11F138__FP18UnkCameraCfg11F138fff(int, f32, f32, f32);
+f32 *GetPtr130__7Scooter(int);
+f32 *GetPtr78__7Scooter(int);
+char *GetField1D0__7Scooter(int);
+void SetVec194__7ScooterP5Vec3f(int, void *);
+void SetActorAndClear1D8__7ScooterPv(int, void *);
+int func_001713F0(void *, int, void *, int, int, void *, int, int, int, int);
+}
+
+struct UnkVec122790
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    void Set(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
+    void Copy(const UnkVec122790 &v) { x = v.x; y = v.y; z = v.z; }
+    void Scale(f32 k) { x *= k; y *= k; z *= k; }
+};
+
+struct UnkSlot122790
+{
+    int mField00;
+    UnkVec122790 mPos04;
+    int mField10;
+    int mField14;
+};
+
+struct UnkList122790
+{
+    UnkVec122790 mPos00;
+    int mField0C;
+};
+
+struct UnkPlayer122790
+{
+    char mObj00[0x18];
+    int mField18;
+    f32 mField1C;
+    int mField20;
+    int mField24;
+    int mCamera28;
+    int mScooter2C;
+    int mPad30;
+    int mNumber34;
+    int mField38;
+    int mField3C;
+    int mField40;
+    UnkList122790 mList44;
+    int mPad54;
+    UnkSlot122790 mSlots58[3];
+    int mFieldA0;
+    int mFieldA4;
+    int mFieldA8;
+    int mPadAC[3];
+    int mFieldB8;
+    int mFieldBC;
+    UnkVec122790 mPosC0;
+    int mFieldCC;
+    char mFieldD0;
+    char mFieldD1;
+    char mFieldD2;
+    char mFieldD3;
+    int mFieldD4;
+    int mFieldD8;
+    int mTextDC;
+    void *mModelE0;
+};
+
+static inline void *CloneModel122790(UnkCopy1232C0 *arg0, char *arg1)
+{
+    UnkCopy1232C0 *def = (UnkCopy1232C0 *)func_001BD558(0x520, 4);
+    if (def != 0)
+    {
+        *def = *arg0;
+        ClearCounts80_C8__12AnimModelDef(def);
+        for (u32 i = 0; i < *(u32 *)(arg1 + 0x184); i++)
+        {
+            char *entry = arg1 + 0x188 + i * 8;
+            int id = FindResourceOfType3_1262E0(*(int *)(entry + 4));
+            if (id != 0)
+                AddEntry84__12AnimModelDefiSc(def, id, *(u8 *)entry);
+        }
+        for (u32 i = 0; i < *(u32 *)(arg1 + 0x1D8); i++)
+        {
+            AddEntryCC__12AnimModelDefi(def, *(int *)(arg1 + 0x1DC + i * 4));
+        }
+    }
+    return def;
+}
+
+// Makes a player: its copy of the model definition, its scooter, its camera and its text.
+void *func_00122790(int number, char *actor, int arg2, UnkCopy1232C0 *model, int camera, f32 *pos, int pad, int arg7, int arg8, int arg9, void *tricks, int arg11)
+{
+    UnkPlayer122790 *player = (UnkPlayer122790 *)MemAlloc1BD958__Fi(0xE4);
+    if (player != 0)
+    {
+        func_0014FB08__FPvii(player, FindPickupDef__FPCc("objplayercollision"), 0);
+        player->mModelE0 = CloneModel122790(model, actor);
+        player->mNumber34 = number;
+        player->mScooter2C = func_001713F0(actor, arg2, player->mModelE0, pad, arg7, pos, arg8, arg9, (int)tricks, arg11);
+        player->mField18 = 0;
+        player->mField1C = 5.0f;
+        player->mField20 = 0;
+        player->mField24 = 0;
+        if (camera != 0)
+            player->mCamera28 = CreateObjCamera11F138__FP18UnkCameraCfg11F138fff(camera, pos[0], pos[1], pos[2]);
+        else
+            player->mCamera28 = 0;
+        player->mPad30 = pad;
+        player->mList44.mPos00.Set(0.0f, 0.0f, 0.0f);
+        player->mField40 = -1;
+        player->mList44.mField0C = 0;
+        for (u8 i = 0; i < 3; i++)
+        {
+            player->mSlots58[i].mPos04.Set(0.0f, 0.0f, 0.0f);
+            player->mSlots58[i].mField00 = -1;
+            player->mSlots58[i].mField10 = 0;
+        }
+        player->mField38 = 0;
+        player->mField3C = 0;
+        player->mFieldA0 = 0;
+        player->mFieldD2 = 0;
+        player->mFieldA4 = 0;
+        player->mFieldA8 = 0;
+        player->mFieldD3 = 0;
+        player->mFieldD4 = 0;
+        player->mFieldCC = 0;
+        player->mFieldD0 = 0;
+        player->mFieldD1 = 0;
+        player->mFieldD8 = 0;
+        player->mFieldB8 = -1;
+        UnkVec122790 dir;
+        f32 *front = GetPtr130__7Scooter(player->mScooter2C);
+        dir.Copy(*(UnkVec122790 *)front);
+        UnkVec122790 *pdir = &dir;
+        pdir->y = 0.0f;
+        f32 length = sqrtf(pdir->x * pdir->x + pdir->z * pdir->z);
+        f32 zero = pdir->y;
+        if (length > 0.00001f)
+            dir.Scale(1.0f / length);
+        SetVec194__7ScooterP5Vec3f(player->mScooter2C, &dir);
+        f32 *at = GetPtr78__7Scooter(player->mScooter2C);
+        player->mPosC0.Copy(*(UnkVec122790 *)at);
+        player->mFieldBC = 1;
+        *(int *)(GetField1D0__7Scooter(player->mScooter2C) + 0xA8) = 0;
+        SetActorAndClear1D8__7ScooterPv(player->mScooter2C, player);
+        player->mTextDC = CreateTextObj198E48__FPvPCcfff(FindFont1264A8__FPCc("font_body"), 0, zero, zero, zero);
+    }
+    return player;
+}

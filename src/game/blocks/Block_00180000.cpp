@@ -2124,3 +2124,174 @@ extern "C" void func_001834A0(UnkQueue1834A0 *queue, int id, const char *name, i
     }
 }
 #endif
+
+extern "C" {
+void *FindInTable9__14AssetBundle1B9i(void *, int);
+int FindInTable0__14AssetBundle1B9i(void *, int);
+void func_001A0460__FPii(int, void *);
+void *func_001B07C8(void *, int);
+}
+
+struct UnkTexUser1838D0
+{
+    char mPad00[8];
+    int mCount08;
+    int *mUsers0C[1];
+};
+
+struct UnkMesh1838D0
+{
+    char mPad00[8];
+    char *mField08;
+    char *mField0C;
+    char *mField10;
+    char *mField14;
+    char mPad18[0x30];
+    char *mField48;
+    int mParts4C[32];
+    int mCountCC;
+    char mPadD0[0x10];
+    int mTexturesE0[1];
+};
+
+struct UnkGlobals277140
+{
+    char mPad0000[0x1FFC];
+    int mDefault1FFC;
+};
+
+extern UnkGlobals277140 data_00277140;
+
+// Prepares a loaded mesh: turns its offsets into pointers and its texture numbers into textures.
+int func_001838D0(char *data, int arg1, int arg2, void *bundle)
+{
+    int i;
+    UnkMesh1838D0 *mesh = (UnkMesh1838D0 *)data;
+    int count = mesh->mCountCC;
+    mesh->mField48 = data + (int)mesh->mField48;
+    mesh->mField08 = data + (int)mesh->mField08;
+    mesh->mField14 = data + (int)mesh->mField14;
+    if (mesh->mField10 != 0)
+        mesh->mField10 = data + (int)mesh->mField10;
+    if (mesh->mField0C != 0)
+        mesh->mField0C = data + (int)mesh->mField0C;
+    for (i = 0; i < count; i++)
+    {
+        UnkTexUser1838D0 *user = (UnkTexUser1838D0 *)FindInTable9__14AssetBundle1B9i(bundle, mesh->mTexturesE0[i]);
+        if (user != 0)
+            user->mUsers0C[user->mCount08++] = &mesh->mTexturesE0[i];
+    }
+    for (i = 0; i < count; i++)
+    {
+        mesh->mParts4C[i] = (int)data + mesh->mParts4C[i];
+        func_001A0460__FPii(mesh->mParts4C[i], mesh->mField48);
+    }
+    mesh->mField08 = mesh->mField48;
+    for (i = 0; i < count; i++)
+        mesh->mTexturesE0[i] = FindInTable0__14AssetBundle1B9i(bundle, mesh->mTexturesE0[i]);
+    for (i = 0; i < count; i++)
+    {
+        if (mesh->mTexturesE0[i] == 0)
+            mesh->mTexturesE0[i] = data_00277140.mDefault1FFC;
+        ((int *)mesh->mTexturesE0[i])[4] = 0;
+    }
+    return 1;
+}
+
+struct UnkShape180968
+{
+    Vec3f mPos00;
+    char mPad0C[0xC];
+    f32 mWidth18;
+    f32 mHeight1C;
+    char mPad20[0x10];
+};
+
+struct UnkEntry180968
+{
+    int mType00;
+    int mSize04;
+    int mData08[1];
+};
+
+struct UnkStream180968
+{
+    char mPad00[0x18];
+    f32 mPos18[3];
+    f32 mRot24[4];
+    char mPad34[0xC];
+    f32 mRadius40;
+    char mPad44[0x18];
+    int mWords5C;
+    int mEntries60[1];
+};
+
+struct UnkGroup180968
+{
+    f32 mMat00[12];
+    Vec3f mPos30;
+    f32 mField3C;
+    int mField40;
+    void *mField44;
+    int mCount48;
+    UnkShape180968 *mShapes4C;
+    Vec3f mCentre50;
+    f32 mRadius5C;
+};
+
+static inline void Set180968(Vec3f *v, f32 x, f32 y, f32 z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+static inline f32 Distance180968(Vec3f *diff, const Vec3f *a, const Vec3f *b)
+{
+    Set180968(diff, a->x - b->x, a->y - b->y, a->z - b->z);
+    return sqrtf(diff->x * diff->x + diff->y * diff->y + diff->z * diff->z);
+}
+
+// Makes a group of shapes from its stream: counts the entries of type 8, makes one shape from each and finds the radius of
+// the sphere that holds them all.
+UnkGroup180968 *func_00180968(UnkStream180968 *stream, int arg1)
+{
+    int count = 0;
+    for (UnkEntry180968 *entry = (UnkEntry180968 *)stream->mEntries60; entry < (UnkEntry180968 *)&stream->mEntries60[stream->mWords5C];
+         entry = (UnkEntry180968 *)SkipStreamEntry1B0310(entry))
+    {
+        if (entry->mType00 == 8)
+            count++;
+    }
+    UnkGroup180968 *group = (UnkGroup180968 *)func_001BD558(0x60, 4);
+    if (group != 0)
+    {
+        Mat4x4FromQuat1B3BE8(group, stream->mRot24, stream->mPos18);
+        group->mField44 = func_001B07C8(stream, 0);
+        group->mField40 = 0;
+        group->mCount48 = count;
+        group->mShapes4C = (UnkShape180968 *)MemAlloc1BD958(count * sizeof(UnkShape180968));
+        UnkShape180968 *shape = group->mShapes4C;
+        f32 radius = stream->mRadius40;
+        for (UnkEntry180968 *entry = (UnkEntry180968 *)stream->mEntries60; entry < (UnkEntry180968 *)&stream->mEntries60[stream->mWords5C];
+             entry = (UnkEntry180968 *)SkipStreamEntry1B0310(entry))
+        {
+            if (entry->mType00 == 8)
+            {
+                int *data = entry->mData08;
+                func_00180880(shape, data, (int)group);
+                if (group->mField40 == 0)
+                    group->mField40 = data[3];
+                Vec3f diff;
+                f32 reach = Distance180968(&diff, &shape->mPos00, &group->mPos30) + sqrtf(shape->mHeight1C * shape->mHeight1C + shape->mWidth18 * shape->mWidth18);
+                if (reach > radius)
+                    radius = reach;
+                shape++;
+            }
+        }
+        const Vec3f *pos = &group->mPos30;
+        Set180968(&group->mCentre50, pos->x, pos->y, pos->z);
+        group->mRadius5C = radius;
+    }
+    return group;
+}

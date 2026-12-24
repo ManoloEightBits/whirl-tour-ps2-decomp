@@ -2970,3 +2970,259 @@ int func_001BDEB0(int arg0, int key, void *data, int size)
     }
     return ok;
 }
+
+extern "C" {
+int strncmp(const char *, const char *, unsigned int);
+char *FindCdFile1C0E88__FPcPCc(int, const char *);
+int func_001C0E78__FPi(int);
+int GetCapacity04__16ByteBuffer1C0E80(int);
+int func_001C0300__Fi(int);
+void func_001C0F40__FP12UnkObj1C0F40iiiii(int, int, int *, int *, void *, void *);
+int func_001C4FE8__Fi(int);
+int func_001C4D20__FPvPUcUi(int, void *, u32);
+void func_001C5020__FP9Obj1C5020(int);
+void AddBytes1BFB60__15StreamReq1BFAF0i();
+}
+
+// Starts the reading of a file: takes a free entry of the twenty of data_002B4660, and opens the file in the CD archive
+// or, without one, by its path. Returns 0 when the file is not there.
+UnkEntry1BF9D0 *func_001BF6E8(const char *path)
+{
+    UnkEntry1BF9D0 *slot = 0;
+    for (int i = 0; i < 20; i++)
+    {
+        if (data_002B4660[i].mField00 == 0)
+        {
+            slot = &data_002B4660[i];
+            break;
+        }
+    }
+    UnkEntry1BF9D0 *req = slot;
+    data_0027B6D4++;
+    req->mField00 = 1;
+    req->mField10 = 0;
+    req->mField0C = 0;
+    if (data_0027B6D8 != 0)
+    {
+        req->mField04 = (int)FindCdFile1C0E88__FPcPCc(data_0027B6DC, path);
+        if (req->mField04 == 0)
+            goto fail;
+        req->mField10 = func_001C0E78__FPi(req->mField04);
+        req->mField08 = GetCapacity04__16ByteBuffer1C0E80(req->mField04);
+    }
+    else
+    {
+        req->mField04 = FileOpen1BFF40(path);
+        if (req->mField04 == 0)
+            goto fail;
+        req->mField08 = func_001C0300__Fi(req->mField04);
+    }
+    if (slot->mField04 == 0)
+    {
+    fail:
+        data_0027B6D4--;
+        slot->mField00 = 0;
+        slot->mField04 = 0;
+        slot->mField08 = 0;
+        slot->mField0C = 0;
+        slot->mField14 = 0;
+        slot->mField18 = 0;
+        req = 0;
+    }
+    return req;
+}
+
+// Reads the whole file of a request into new memory, and unpacks it if it begins with "PACK"; with the CD archive it only
+// queues the reading.
+#ifdef NON_MATCHING
+// 0x001BF820: only the minimum of the size of a read and 0x5000 (constant in $fp in the game).
+void func_001BF820(UnkEntry1BF9D0 *req, int *data, int *size)
+{
+    req->mField00 = 2;
+    req->mField14 = 0;
+    if (data_0027B6D8 != 0)
+    {
+        *data = 0;
+        *size = 0;
+        func_001C0F40__FP12UnkObj1C0F40iiiii(data_0027B6DC, req->mField04, data, size, (void *)AddBytes1BFB60__15StreamReq1BFAF0i, req);
+        return;
+    }
+    u32 left = req->mField08;
+    int first = 1;
+    u32 chunk = 0x5000;
+    while (left != 0)
+    {
+        int buf[0x1400];
+        u32 want = chunk;
+        if (left < 0x5001)
+            want = left;
+        u32 got = FileRead1C0088(req->mField04, (int)buf, want);
+        if (got == want)
+        {
+            if (first)
+            {
+                u32 total;
+                first = 0;
+                if (strncmp((char *)buf, "PACK", 4) == 0)
+                {
+                    total = buf[1];
+                    req->mField14 = (int)func_001BD558(total, 8);
+                    req->mField18 = func_001C4FE8__Fi(req->mField14);
+                }
+                else
+                {
+                    total = req->mField08;
+                    req->mField14 = (int)func_001BD558(total, 7);
+                }
+                *data = req->mField14;
+                *size = total;
+            }
+            if (req->mField18 != 0)
+            {
+                if (func_001C4D20__FPvPUcUi(req->mField18, buf, got) != 0)
+                {
+                    func_001C5020__FP9Obj1C5020(req->mField18);
+                    req->mField18 = 0;
+                }
+            }
+            else
+            {
+                memcpy((void *)req->mField14, buf, got);
+                req->mField14 += got;
+            }
+        }
+        else
+        {
+            left = got;
+        }
+        left -= got;
+        req->mField0C += got;
+    }
+    req->mField00 = 3;
+}
+#endif
+
+// Writes a vector stream ("vaps") to new memory: header, table of entries, padding to its alignment and data.
+#ifdef NON_MATCHING
+// 0x001BE268: the game keeps the constants 1, 0xC and 0x10001 in saved registers.
+void *func_001BE268(int stream, int *size)
+{
+    UnkObj1BE0C8 *obj = (UnkObj1BE0C8 *)stream;
+    char *out = 0;
+    int magic;
+    int version = 0x10002;
+    int head = obj->mCount08 * 0xC + 0x18;
+    int aligned = (head - 1 + (1 << obj->mAlign18)) & -(1 << obj->mAlign18);
+    int total = (head < aligned ? aligned - head : 0) + 0x18 + obj->mCount08 * 0xC + obj->mUsed10;
+    *size = 0;
+    if (obj->mCount08 != 0)
+    {
+        out = (char *)MemAlloc1BD958(total);
+        if (out != 0)
+        {
+            magic = 0x76617073;
+            memcpy(out, &magic, 4);
+            memcpy(out + 4, &version, 4);
+            memcpy(out + 8, &obj->mCount08, 4);
+            memcpy(out + 0xC, &obj->mAlign18, 4);
+            memcpy(out + 0x10, &obj->mUsed10, 4);
+            char *p = out + 0x14;
+            int words = 5;
+            if (version > 0x10001)
+            {
+                memcpy(p, obj, 4);
+                words = 6;
+                p = out + 0x18;
+            }
+            int bytes = obj->mCount08 * 0xC;
+            memcpy(p, obj->mArr1C, bytes);
+            p += bytes;
+            if (version > 0x10000)
+            {
+                int used = obj->mCount08 * 0xC + words * 4;
+                int next = (used - 1 + (1 << obj->mAlign18)) & -(1 << obj->mAlign18);
+                int pad = next - used;
+                if (used < next)
+                {
+                    memcpy(p, obj->mBuf20, pad);
+                    p += pad;
+                }
+            }
+            memcpy(p, obj->mBuf20, obj->mUsed10);
+            *size = total;
+        }
+    }
+    return out;
+}
+#endif
+
+struct Heap1BD558
+{
+    Heap1BD558 *mNext00;
+    int mFlags04;
+    Heap1BD558 *mBase08;
+    int mSize0C;
+    int mUsed10;
+    int mAlignShift14;
+    int *mRover18;
+    int *mFirst1C;
+    int mFree20;
+};
+
+extern Heap1BD558 *data_0027B6CC;
+
+// Allocates aligned memory from the first heap of the list with room; when none has it, adds a new heap.
+#ifdef NON_MATCHING
+// 0x001BD558: only $s0 and $s1 are exchanged (the heap and the size of the new one).
+int MemAllocAligned1BD558(u32 size, int shift)
+{
+    int extra = (2 << shift) + 8;
+    u32 need = size + extra;
+    Heap1BD558 *last = 0;
+    int mem = 0;
+    Heap1BD558 *heap = data_0027B6CC;
+    do
+    {
+        while (heap != 0 && mem == 0)
+        {
+            if (size < (u32)(heap->mSize0C - heap->mUsed10 - extra))
+                mem = ((int (*)(void *, int, int))HeapAllocAligned1BD418)(heap, size, shift);
+            last = heap;
+            heap = heap->mNext00;
+        }
+        if (mem == 0)
+        {
+            if (last != 0 && (last->mFlags04 & 2))
+                return 0;
+            if ((u32)data_0027B6C4 < need)
+                data_0027B6C4 = size * 2 + extra;
+            int bytes = data_0027B6C4;
+            int whole = bytes + 0x24;
+            Heap1BD558 *made = (Heap1BD558 *)malloc(whole);
+            made->mSize0C = whole;
+            made->mRover18 = (int *)&made->mFirst1C;
+            made->mFirst1C = (int *)&made->mFirst1C;
+            made->mFree20 = bytes;
+            made->mAlignShift14 = 3;
+            made->mNext00 = 0;
+            made->mBase08 = made;
+            made->mUsed10 = 0;
+            made->mFlags04 = 1;
+            heap = made;
+            if (data_0027B6CC != 0)
+            {
+                Heap1BD558 *tail = data_0027B6CC;
+                Heap1BD558 *next;
+                for (next = tail->mNext00; next != 0; next = tail->mNext00)
+                    tail = next;
+                tail->mNext00 = made;
+            }
+            else
+            {
+                data_0027B6CC = made;
+            }
+        }
+    } while (mem == 0);
+    return mem;
+}
+#endif

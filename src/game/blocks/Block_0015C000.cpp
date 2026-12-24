@@ -1509,3 +1509,80 @@ void func_0015C590(char *arg0)
     int mover = *(int *)(arg0 + 0x1E0);
     func_00160ED8(mover, TargetVec15C590(arg0));
 }
+
+struct UnkVec15E7E0
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    void Set(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
+};
+
+struct UnkParams15E7E0
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    f32 mField0C;
+    int mField10;
+    f32 mField14;
+    f32 mField18;
+    f32 mField1C;
+    f32 mField20;
+    int mField24;
+    f32 mField28;
+    int mField2C;
+    f32 mField30;
+    f32 mField34;
+    int mField38;
+    f32 mField3C;
+    f32 mField40;
+    f32 mField44;
+    f32 mField48;
+    f32 mField4C;
+    int mCounts50[17];
+    int mLists94[17][5];
+    int mField1E8;
+    int mField1EC;
+    UnkVec15E7E0 mField1F0;
+    char mField1FC;
+    int mField200[3];
+};
+
+// Default parameters of an enemy.
+void func_0015E7E0(void *arg0)
+{
+    UnkParams15E7E0 *par = (UnkParams15E7E0 *)arg0;
+    par->mField00 = 0;
+    par->mField04 = 0;
+    par->mField08 = 0;
+    par->mField0C = 1.0f;
+    par->mField10 = 0;
+    par->mField14 = Cos1B19E8__Ff(1.0471977f);
+    par->mField18 = Cos1B19E8__Ff(1.0471977f);
+    par->mField20 = 5.0f;
+    par->mField1C = 25.0f;
+    par->mField28 = 500.0f;
+    par->mField24 = 0;
+    par->mField2C = 0xE1;
+    par->mField38 = 0;
+    par->mField3C = 0.5f;
+    par->mField34 = 3.0f;
+    par->mField30 = 3.0f;
+    par->mField40 = 0.1f;
+    par->mField44 = 1.0f;
+    par->mField48 = 4.0f;
+    par->mField4C = 25.0f;
+    par->mField1EC = 0;
+    par->mField1E8 = 0;
+    par->mField1F0.Set(0.0f, 0.0f, 0.0f);
+    for (u32 i = 0; i < 17; i++)
+    {
+        for (u32 j = 0; j < 5; j++)
+            par->mLists94[i][j] = 0;
+        par->mCounts50[i] = 0;
+    }
+    par->mField1FC = 0;
+    for (u8 k = 0; k < 3; k++)
+        par->mField200[k] = 0;
+}

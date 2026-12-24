@@ -853,3 +853,68 @@ void func_00164F28(char *arg0)
 }
 #endif
 
+#include "common/ftoi.h"
+
+extern "C" void *__builtin_vec_new(u32);
+
+struct UnkVertex165100
+{
+    f32 mX00;
+    f32 mY04;
+    f32 mZ08;
+    char mPad0C[0x34];
+};
+
+struct UnkDome165100
+{
+    f32 mX00;
+    f32 mY04;
+    f32 mZ08;
+    f32 mField0C;
+    int mSides10;
+    int mRings14;
+    UnkVertex165100 *mVertices18;
+    int mField1C;
+};
+
+// Makes the rings of vertices around a centre, wider at each ring, and the five layers over them.
+void *func_00165100(void *arg0, f32 x, f32 y, f32 z)
+{
+    UnkDome165100 *dome = (UnkDome165100 *)arg0;
+    int n = 0;
+    dome->mSides10 = 0x20;
+    dome->mRings14 = 0x14;
+    dome->mX00 = x;
+    dome->mY04 = y;
+    dome->mZ08 = z;
+    dome->mVertices18 = new UnkVertex165100[0x280];
+    dome->mField0C = 0.0f;
+    f32 radius = 30.0f;
+    f32 grow[9] = { 15.0f, 50.0f, 400.0f, 2000.0f, 200.0f, 500.0f, 1000.0f, 5000.0f, 10000.0f };
+    f32 step[9] = { 0.1f, 0.2f, 0.5f, 0.2f, 0.2f, 0.2f, 0.2f, 0.2f, 0.2f };
+    f32 level = dome->mField0C;
+    for (int i = 0; i < dome->mRings14; i++)
+    {
+        radius += grow[FloatToInt(level)];
+        f32 angle = 0.0f;
+        for (int j = 0; j < dome->mSides10; j++)
+        {
+            f32 px = radius * Cos1B19E8__Ff(angle);
+            f32 pz = radius * Sin1B1910__Ff(angle);
+            UnkVertex165100 *vertex = (UnkVertex165100 *)(n * sizeof(UnkVertex165100) + (int)dome->mVertices18);
+            n++;
+            vertex->mX00 = px;
+            vertex->mY04 = 0.0f;
+            vertex->mZ08 = pz;
+            angle += 6.2831855f / (f32)dome->mSides10;
+        }
+        level += step[FloatToInt(level)];
+    }
+    dome->mField1C = 0;
+    func_00165D70((UnkObj165D70 *)dome, 1.0f, -1.0f, 300.0f, 3.0f, 0.0f);
+    func_00165D70((UnkObj165D70 *)dome, 1.0f, 0.0f, 250.0f, 2.0f, 1.0f);
+    func_00165D70((UnkObj165D70 *)dome, -0.53f, -0.83f, 100.0f, 1.0f, 0.5f);
+    func_00165D70((UnkObj165D70 *)dome, 4.0f, 1.04f, 30.0f, 0.5f, 0.1f);
+    func_00165D70((UnkObj165D70 *)dome, -3.0f, 2.0f, 25.0f, 0.3f, 0.175f);
+    return dome;
+}

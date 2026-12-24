@@ -1441,3 +1441,60 @@ UnkState129370 *CreateGameTask129370(DynArray1BB0D0 *arg0, int arg1, int arg2)
     }
     return state;
 }
+
+void UnlockAllLevels155238();
+void UnlockBonusLevels155250();
+void UnlockRaceLevels155280();
+void func_00153AD8();
+void UnlockAllScooters156158();
+void SetLevelBit1553E0(int);
+void SetLevelFlag155368();
+void func_00152C28(int);
+void func_00155658();
+void func_00126708(void *, int);
+
+struct UnkNames129A58
+{
+    const char *mNames00[5];
+};
+extern const UnkNames129A58 data_00287100; // "action_geomod1".."action_geomod5"
+
+// The cheat codes: each key sequence calls it with its number.
+extern "C" void func_00129A58(u32 code)
+{
+    switch (code)
+    {
+    case 0:
+        UnlockAllLevels155238();
+        break;
+    case 1:
+        UnlockBonusLevels155250();
+        break;
+    case 2:
+        UnlockRaceLevels155280();
+        break;
+    case 3:
+        func_00153AD8();
+        break;
+    case 4:
+        UnlockAllScooters156158();
+        break;
+    case 5:
+    {
+        UnkNames129A58 names = data_00287100;
+        for (int i = 0; i < 5; i++)
+        {
+            SetLevelBit1553E0(i);
+            func_00126708((void *)HashStringCRC32(names.mNames00[i]), 0);
+        }
+        for (int j = 0; j < 7; j++)
+            func_00152C28(j);
+        SetLevelFlag155368();
+        func_00126708((void *)HashStringCRC32("secret_open"), 0);
+        break;
+    }
+    case 6:
+        func_00155658();
+        break;
+    }
+}

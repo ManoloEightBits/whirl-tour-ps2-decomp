@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/ftoi.h"
 #include "game/GL.h"
 #include "common/libc.h"
 
@@ -1659,4 +1660,229 @@ void CopyStruct195A30(void *arg0, void *arg1)
 {
     struct Unk44 { f32 data[0x11]; };
     *(Unk44 *)arg0 = *(Unk44 *)arg1;
+}
+
+// Default values of the state of the scene: fog, ambient light and the depth range.
+#ifdef NON_MATCHING
+// 0x00195810: only the place of the first store and of the two addresses of the vectors.
+void func_00195810(UnkObj195810 *obj)
+{
+    obj->mField00 = 0;
+    obj->mField134 = 1.0f;
+    obj->mField138 = 0;
+    obj->mField13C = 30.0f;
+    obj->mField170 = 1.0f;
+    obj->mField174 = 1.0f;
+    obj->mField178 = 0;
+    obj->mField17C = 0;
+    obj->mField130 = 1.0f;
+    ((Vec3f *)&obj->mField124)->Set(1.0f, 0.7f, 0.0f);
+    ((Vec3f *)&obj->mField118)->Set(0.0f, 0.0f, 0.0f);
+    do
+    {
+        obj->mField140 = 0;
+        obj->mField148 = 1.0f;
+        obj->mField144 = -1.0f;
+        obj->mField14C = 0;
+    } while (0);
+    do
+    {
+        obj->mField150 = -0.5f;
+        obj->mField154 = 0.5f;
+        obj->mField158 = 0;
+        obj->mField15C = 0;
+        obj->mField160 = 0;
+        obj->mField164 = 0;
+    } while (0);
+    do
+    {
+        obj->mField16C = 1.0f;
+        obj->mField168 = 0;
+    } while (0);
+    obj->mField100 = 1;
+}
+#endif
+
+static inline void CopyVec197F60(Vec3f *dst, const Vec3f *src)
+{
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
+struct UnkLight197F60
+{
+    int mFlags00;
+    Vec3f mDir04;
+    f32 mField10;
+    Vec3f mVec14;
+    f32 mField20;
+    Vec3f mColour24;
+    f32 mField30;
+    Vec3f mVec34;
+    f32 mField40;
+};
+
+struct UnkScene197F60
+{
+    char mPad00[0xD0];
+    UnkLight197F60 mLightsD0[3];
+};
+
+struct UnkVecs197F60
+{
+    Vec3f mV[3];
+};
+
+// Turns on the three default lights of a scene, grey and from three directions.
+#ifdef NON_MATCHING
+// 0x00197F60: the game walks both arrays with one pointer; ours uses one per component.
+void func_00197F60(UnkScene197F60 *scene)
+{
+    Vec3f colours[3] = { { 0.75f, 0.75f, 0.75f }, { 0.75f, 0.75f, 0.75f }, { 0.75f, 0.75f, 0.75f } };
+    Vec3f dirs[3] = { { 0.707f, 0.707f, 0.0f }, { -0.707f, 0.707f, 0.0f }, { 0.0f, 1.0f, 0.0f } };
+    for (int i = 0; i < 3; i++)
+    {
+        UnkLight197F60 *light = &scene->mLightsD0[i];
+        light->mVec14.x = 0.0f;
+        light->mVec14.y = 0.0f;
+        light->mVec14.z = 0.0f;
+        light->mVec34.x = 0.0f;
+        light->mVec34.y = 0.0f;
+        light->mVec34.z = 0.0f;
+        light->mColour24.Set(colours[i].x, colours[i].y, colours[i].z);
+        light->mDir04.Set(dirs[i].x, dirs[i].y, dirs[i].z);
+        light->mField10 = 0.0f;
+        light->mFlags00 |= 1;
+    }
+}
+#endif
+
+struct UnkFrame196E38
+{
+    int mField00;
+    int mColumns04;
+    int mWidth08;
+    char mPad0C[0x18];
+    char *mPixels24;
+};
+
+struct UnkMovie196E38
+{
+    int mWidth00;
+    int mHeight04;
+    UnkFrame196E38 *mFrame08;
+    char mPad0C[0x10];
+    f32 mX1C;
+    f32 mY20;
+    f32 mWidth24;
+    f32 mHeight28;
+};
+
+void DrawBegin19A640();
+void DrawEnd19A6B0();
+
+// Draws the frame of a movie: one textured strip for each column of 16 pixels.
+#ifdef NON_MATCHING
+// 0x00196E38: only the constant 0xFACC0000, which the game keeps in $s3 outside the loop.
+void func_00196E38(void *arg0)
+{
+    UnkMovie196E38 *movie = (UnkMovie196E38 *)arg0;
+    DrawBegin19A640();
+    glEnable(GL_TEXTURE_2D);
+    f32 v = IntToFloat(movie->mHeight04) / IntToFloat(0x200);
+    f32 step = movie->mWidth24 / (IntToFloat(movie->mWidth00) * 0.0625f);
+    f32 x = movie->mX1C;
+    for (int i = 0; i < movie->mFrame08->mColumns04; i++)
+    {
+        f32 next = x + step;
+        char *pixels = movie->mFrame08->mPixels24 + i * movie->mFrame08->mWidth08 * 1024;
+        glColor3f(1.0f, 1.0f, 1.0f);
+        glBindTexture(GL_TEXTURE_2D, (i << 8) | 0xFACC0000);
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 0x10, 0x200, 4, 0x1401, pixels);
+        glBegin(5);
+        glTexCoord2f(0.0f, v);
+        glVertex3f(x, movie->mY20, 0.0f);
+        glTexCoord2f(1.0f, v);
+        glVertex3f(next, movie->mY20, 0.0f);
+        glTexCoord2f(0.0f, 0.0f);
+        glVertex3f(x, movie->mY20 + movie->mHeight28, 0.0f);
+        glTexCoord2f(1.0f, 0.0f);
+        glVertex3f(next, movie->mY20 + movie->mHeight28, 0.0f);
+        glEnd();
+        x = next;
+    }
+    glDisable(GL_TEXTURE_2D);
+    DrawEnd19A6B0();
+}
+#endif
+
+struct UnkCam197D98
+{
+    int mField00;
+    Vec3f mPos04;
+    Vec3f mTarget10;
+    f32 mField1C;
+    f32 mField20;
+    f32 mField24;
+    f32 mField28;
+    f32 mField2C;
+    f32 mField30;
+    f32 mFov34;
+    f32 mAspect38;
+};
+
+struct UnkScene197D98
+{
+    char mPad00[0x68];
+    int mWidth68;
+    int mHeight6C;
+    f32 mNear70;
+    UnkCam197D98 *mCam74;
+    UnkCam197D98 mOwnCam78;
+};
+
+extern f32 data_00265778;
+extern f32 data_0026577C;
+extern f32 data_00265780;
+extern f32 data_00265784;
+extern f32 data_00265788;
+extern f32 data_0026578C;
+extern f32 data_00265790;
+extern Vec3f data_00265798;
+extern Vec3f data_002657A8;
+extern f32 data_002657C0[16];
+extern f32 data_00265800[16];
+extern f32 data_00265840[16];
+extern char data_00265880[];
+extern char data_00265910[];
+extern "C" {
+void func_00191F80__FPvP7Mat4x4fT1(void *, void *, void *);
+void func_00191FD0__FPvP7Mat4x4f(void *, void *);
+f32 func_00247260__Ff(f32);
+void func_001B51C8(void *, void *, f32, f32, f32);
+}
+
+// Copies the camera of a scene to the globals the drawing uses, with its matrices and its two sets of clipping planes.
+void func_00197D98(UnkScene197D98 *scene)
+{
+    UnkCam197D98 *cam = scene->mCam74;
+    if (cam == 0)
+        cam = &scene->mOwnCam78;
+    data_00265778 = cam->mField24;
+    data_0026577C = cam->mField28;
+    data_00265780 = cam->mField1C;
+    data_0026578C = cam->mField2C;
+    data_00265790 = cam->mField30;
+    data_00265784 = cam->mFov34;
+    data_00265788 = cam->mFov34 * cam->mAspect38;
+    func_00191FD0__FPvP7Mat4x4f(cam, data_00265800);
+    func_00191F80__FPvP7Mat4x4fT1(cam, data_00265840, data_002657C0);
+    CopyVec197F60(&data_00265798, &cam->mTarget10);
+    CopyVec197F60(&data_002657A8, &cam->mPos04);
+    f32 dist = scene->mNear70;
+    f32 w = dist * func_00247260__Ff(cam->mFov34 * cam->mAspect38 * 0.008726647f);
+    f32 h = dist * func_00247260__Ff(cam->mFov34 * 0.008726647f);
+    func_001B51C8(data_00265880, data_002657C0, dist, w, h);
+    func_001B51C8(data_00265910, data_002657C0, dist, w * (1632.0f / IntToFloat(scene->mWidth68)), h * (1632.0f / IntToFloat(scene->mHeight6C)));
 }

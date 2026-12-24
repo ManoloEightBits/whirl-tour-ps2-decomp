@@ -1,9 +1,10 @@
 #include "common/types.h"
+#include "game/FEMovSub198.h"
 
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-void func_00115908(f32);  // 0x00115908
+void *func_00115908(f32); // 0x00115908
 void func_00115BB0();     // 0x00115BB0
 extern f32 data_00259F40;
 
@@ -386,3 +387,426 @@ void func_00115F80(void *arg0, f32 *arg1)
     func_001DC350__FPcP13UnkTime1DC3B0(arg0, &copy);
     func_00115700();
 }
+
+extern UnkVec116150 data_00259F20;
+extern void *data_00259F34;
+extern void *data_00259F38;
+extern void *data_00259F3C;
+extern char data_00283F68[];
+extern char data_00283F70[];
+extern char data_00284090[];
+extern char data_002840B8[];
+extern char data_002840F0[];
+
+struct UnkEnv115908
+{
+    char mPad00[0x1C];
+    void **mObj1C;
+    char mPad20[4];
+    f32 *mLimits24;
+};
+
+struct UnkApp115908
+{
+    char mPad00[0xC];
+    void *mMaterials0C;
+    void *mFilter10;
+    char mPad14[0x18];
+    void *mRanges2C;
+};
+
+struct UnkTune115908
+{
+    int mField00;
+    int mField04;
+    f32 mF08;
+    f32 mF0C;
+    f32 mF10;
+    f32 mF14;
+    char mPad18[0x18];
+    void *mVtbl30;
+};
+
+extern "C" {
+void func_001F5340__FPi(void *);
+void *func_001DC340__Fv();
+void *InitMaterialManager1FE318__FPvi(void *, int);
+void *__8CollFilt(void *);
+void func_001D1FA0__FP13UnkTune1D1FA0ii(void *, int, int);
+void *NewEnvironment1DC2D8__Fiiii(void *, void *, const char *, int);
+void func_001DBEB0__FPcPCv(void *, void *);
+void SetValueAndInverse1DBE20__FP12UnkObj1DBE20f(void *, f32);
+void PushBack1DC8A8__FP10UnkObjV130i(void *, void *);
+void PushBack1DCED0__FP9UnkObjVD4i(void *, void *);
+void ActionFree20A0E8__FPv(void *);
+void func_001DA978(void *, int);
+void __builtin_delete(void *);
+void *IVP_Material_Simple_Init1FE3D8__FP19IVP_Material_Simpleff(void *, f32, f32);
+}
+
+// Empties a vector of pointers; its elements start inside it (+0x08) until it grows.
+static inline void ClearVec115908(UnkVec116150 *vec)
+{
+    if (vec->mData04 != (void **)(vec + 1))
+    {
+        if (vec->mData04 != 0)
+            ActionFree20A0E8__FPv(vec->mData04);
+        vec->mCap00 = 0;
+        vec->mData04 = 0;
+    }
+    vec->mCount02 = 0;
+}
+
+// The three listeners of the environment (vtables of DD_Event_Listener, DD_Collision_Listener and Global_Phantom_Listener).
+struct UnkEvents115908
+{
+    void *mVtbl00;
+    UnkEvents115908() { mVtbl00 = data_002840F0; }
+};
+
+struct UnkCollisions115908
+{
+    int mField00;
+    void *mVtbl04;
+    UnkCollisions115908() { mField00 = 1; mVtbl04 = data_002840B8; }
+};
+
+struct UnkPhantoms115908
+{
+    void *mVtbl00;
+    UnkPhantoms115908() { mVtbl00 = data_00284090; }
+};
+
+// Creates the physics environment (gravity -9.81, steps of 1/60 s) with its materials, collision filter and listeners.
+void *func_00115908(f32 time)
+{
+    UnkApp115908 app;
+    Vec3f gravity;
+    func_001F5340__FPi(&app);
+    gravity.Set(0.0f, -9.81f, 0.0f);
+    data_00259F40 = time;
+    data_00259F44 = 0;
+    data_0025A158 = 0;
+    data_00259FC8 = 0;
+    data_0025A050 = 0;
+    void *manager = func_001DC340__Fv();
+    app.mMaterials0C = InitMaterialManager1FE318__FPvi(__builtin_new(8), 1);
+    app.mFilter10 = __8CollFilt(__builtin_new(4));
+    UnkTune115908 *ranges = (UnkTune115908 *)__builtin_new(0x34);
+    func_001D1FA0__FP13UnkTune1D1FA0ii(ranges, 0, 1);
+    ranges->mVtbl30 = data_00283F70;
+    ranges->mF08 = 0.3f;
+    ranges->mF0C = 0.9f;
+    ranges->mF10 = 0.8f;
+    ranges->mF14 = 4.0f;
+    app.mRanges2C = ranges;
+    data_00259F30 = NewEnvironment1DC2D8__Fiiii(manager, &app, data_00283F68, 0);
+    func_001DBEB0__FPcPCv(data_00259F30, &gravity);
+    UnkEnv115908 *env = (UnkEnv115908 *)data_00259F30;
+    env->mObj1C[1] = env;
+    SetValueAndInverse1DBE20__FP12UnkObj1DBE20f(env, 1.0f / 60.0f);
+    data_00259F38 = new UnkEvents115908;
+    PushBack1DC8A8__FP10UnkObjV130i(data_00259F30, data_00259F38);
+    data_00259F3C = new UnkCollisions115908;
+    data_00259F34 = new UnkPhantoms115908;
+    PushBack1DCED0__FP9UnkObjVD4i(data_00259F30, data_00259F3C);
+    f32 *limits = ((UnkEnv115908 *)data_00259F30)->mLimits24;
+    if (limits != 0)
+    {
+        limits[1] = 90.0f;
+        limits[3] = 3.1415927f;
+    }
+    ClearVec115908(&data_00259F20);
+    ClearVec115908(&data_00259F28);
+    return data_00259F30;
+}
+
+struct UnkVirt115BB0
+{
+    s16 mDelta;
+    s16 mPad;
+    void (*mFunc)(void *, int);
+};
+
+#define DELETE_115BB0(obj, table, slot) \
+    ((UnkVirt115BB0 *)(table))[slot].mFunc((char *)(obj) + ((UnkVirt115BB0 *)(table))[slot].mDelta, 3)
+
+// Deletes the physics environment and everything func_00115908 and the materials made.
+void func_00115BB0(void *env)
+{
+    data_00259F30 = 0;
+    func_00115700();
+    if (env != 0)
+        func_001DA978(env, 3);
+    if (data_00259F38 != 0)
+        DELETE_115BB0(data_00259F38, *(char **)data_00259F38, 5);
+    __builtin_delete(data_00259F34);
+    if (data_00259F3C != 0)
+        DELETE_115BB0(data_00259F3C, ((char **)data_00259F3C)[1], 5);
+    int i;
+    for (i = 0; i < data_00259F20.mCount02; i++)
+    {
+        void *obj = data_00259F20.mData04[i];
+        if (obj != 0)
+            DELETE_115BB0(obj, ((char **)obj)[2], 6);
+    }
+    ClearVec115908(&data_00259F20);
+    for (i = 0; i < data_00259F28.mCount02; i++)
+    {
+        void *obj = data_00259F28.mData04[i];
+        if (obj != 0)
+            DELETE_115BB0(obj, *(char **)obj, 10);
+    }
+    ClearVec115908(&data_00259F28);
+}
+
+struct UnkMat116050
+{
+    char mPad00[0xC];
+    f32 mFriction0C;
+    char mPad10[4];
+    f32 mRestitution14;
+};
+
+// The material with these two values: one already made, or a new one that joins the list.
+void *FindMaterial116050(f32 friction, f32 restitution)
+{
+    for (int i = 0; i < data_00259F20.mCount02; i++)
+    {
+        UnkMat116050 *mat = (UnkMat116050 *)data_00259F20.mData04[i];
+        if (mat->mFriction0C == friction && mat->mRestitution14 == restitution)
+            return mat;
+    }
+    void *made = IVP_Material_Simple_Init1FE3D8__FP19IVP_Material_Simpleff(__builtin_new(0x1C), friction, restitution);
+    if (data_00259F20.mCount02 >= data_00259F20.mCap00)
+        GrowPtrVec20D0B0(&data_00259F20);
+    data_00259F20.mData04[data_00259F20.mCount02] = made;
+    data_00259F20.mCount02++;
+    return made;
+}
+
+extern "C" {
+void func_00191F80__FPvP7Mat4x4fT1(void *, void *, void *);
+void func_00191FD0__FPvP7Mat4x4f(void *, void *);
+void GetObjectTransformNow1F3F30__FiPvT1(void *, void *, void *);
+void Mat4x4FromQuat1B3BE8(void *, void *, void *);
+void DrawModel196110__FPv(void *);
+void glMatrixMode(int);
+void glPushMatrix();
+void glPopMatrix();
+void glLoadMatrixf(void *);
+void glMultMatrixf(void *);
+void glTranslatef(f32, f32, f32);
+}
+
+// Draws the ten physics objects of a menu movie screen, each with the two models of its kind.
+#ifdef NON_MATCHING
+// 0x00114178: the operands of the two addu that index the models.
+void FEMovSub198::Draw114178()
+{
+    f32 view[16];
+    f32 other[16];
+    f32 proj[16];
+    func_00191F80__FPvP7Mat4x4fT1(mCam54, view, other);
+    func_00191FD0__FPvP7Mat4x4f(mCam54, proj);
+    glMatrixMode(0x1701);
+    glPushMatrix();
+    glLoadMatrixf(proj);
+    glMatrixMode(0x1700);
+    glPushMatrix();
+    glLoadMatrixf(view);
+    void **models = mModels04;
+    void **glass = mModels2C;
+    int *kind = mKinds8C;
+    for (int i = 0; i < 10; i++, kind++)
+    {
+        if (((void **)kind)[-10] != 0)
+        {
+            Vec4f quat;
+            Vec4f pos;
+            Vec3f outPos;
+            Vec4f outQuat;
+            f32 mtx[16];
+            GetObjectTransformNow1F3F30__FiPvT1(((void **)kind)[-10], &quat, &pos);
+            do
+            {
+                outPos.Set(pos.x, pos.y, pos.z);
+            } while (0);
+            do
+            {
+                outQuat.x = quat.x;
+                outQuat.y = quat.y;
+                outQuat.z = quat.z;
+                outQuat.w = -quat.w;
+            } while (0);
+            Mat4x4FromQuat1B3BE8(mtx, &outQuat, &outPos);
+            glPushMatrix();
+            glMultMatrixf(mtx);
+            DrawModel196110__FPv(models[*kind]);
+            glTranslatef(0.0f, 0.46f, 0.3f);
+            DrawModel196110__FPv(glass[*kind]);
+            glPopMatrix();
+        }
+    }
+    glPopMatrix();
+    glMatrixMode(0x1701);
+    glPopMatrix();
+    glMatrixMode(0x1700);
+}
+#endif
+
+#include "game/ObjDef.h"
+
+extern "C" {
+void *CreateBall1DC7A0__FP12UnkObj1DC7A0iiii(void *, void *, void *, void *, void *);
+void *func_001DC718__FPciiii(void *, void *, void *, void *, void *);
+void PushBack1D6540__FP13UnkObjV1D6540i(void *, void *);
+void func_001D6500__FP12UnkObj1D6500(void *);
+void func_001F4560__FP12UnkObj1F4560i(void *, void *);
+void MatSetIdentity2090B0__FPv(void *);
+void func_00209BC0__FPfPCv(void *, const void *);
+void PhysicsClear1F34B0__FPvi(void *, int);
+}
+
+struct UnkVec116560
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+    UnkVec116560() {}
+};
+
+struct UnkMat116560
+{
+    UnkVec116560 mRows00[3];
+    UnkVec116560 mPos30;
+};
+
+struct UnkMasks116560
+{
+    int mFriends00;
+    int mEnemies04;
+} __attribute__((aligned(8)));
+
+union UnkTemp116560
+{
+    Vec3f mCentre00;
+    UnkMasks116560 mMasks00;
+};
+
+struct UnkTemplate116560
+{
+    char pad00[0xC];
+    int mStatic0C;
+    int m10;
+    void *mMaterial14;
+    f32 mMass18;
+    int mInertiaFlag1C;
+    Vec3f mInertia20;
+    char pad2C[0x8];
+    f32 mVelDamp34;
+    char pad38[0x8];
+    Vec3f mRotDamp40;
+    char pad4C[0x8];
+    void *mMassCenter54;
+    char pad58[0x8];
+};
+
+struct UnkPhysObj116560
+{
+    char pad00[0x1C];
+    void *mCore1C;
+    char pad20[0x68];
+    UnkMasks116560 mMasks88;
+    char pad90[0x18];
+    int mA8;
+};
+
+struct UnkBall116560
+{
+    int mRadius00;
+    int mPad04[3];
+};
+
+struct UnkPhantomDef116560
+{
+    int mManage00;
+    int mPad04[7];
+};
+
+// Makes the physics object of a definition at a position: a ball, or the collision model given.
+#ifdef NON_MATCHING
+// 0x00116560: registers of the two vector pointers and of the flags.
+void *func_00116560(UnkObjDef *def, const Vec3f *pos, const Vec4f *quat, int model)
+{
+    UnkTemplate116560 tpl;
+    func_001FEAB8(&tpl);
+    UnkVec116560 rot;
+    UnkVec116560 place;
+    UnkMat116560 mat;
+    do
+    {
+        place.x = pos->x;
+        place.y = pos->y;
+        place.z = pos->z;
+    } while (0);
+    do
+    {
+        rot.x = quat->x;
+        rot.y = quat->y;
+        rot.z = quat->z;
+        rot.w = -quat->w;
+    } while (0);
+    tpl.mStatic0C = (def->mFlags28 & 3) != 0;
+    tpl.mMass18 = def->mMass2C;
+    tpl.mVelDamp34 = def->mVelDamp38;
+    int flag = (def->mFlags28 >> 2) & 1;
+    const Vec3f *damp = &def->mRotDamp40;
+    const Vec3f *inertia = &def->mInertia4C;
+    do
+    {
+        SetVec3(&tpl.mRotDamp40, damp->x, damp->y, damp->z);
+    } while (0);
+    SetVec3(&tpl.mInertia20, inertia->x, inertia->y, inertia->z);
+    tpl.mInertiaFlag1C = flag;
+    tpl.mMaterial14 = (void *)func_00116050(def->mFriction30, def->mRestitution34);
+    UnkTemp116560 temp;
+    UnkPhantomDef116560 phantom;
+    UnkBall116560 ball;
+    if (def->mFlags28 & 0x80)
+    {
+        const Vec3f *centre = &def->mMassCenter58;
+        SetVec3(&temp.mCentre00, centre->x, centre->y, centre->z);
+        MatSetIdentity2090B0__FPv(&mat);
+        func_00209BC0__FPfPCv(&mat, &temp.mCentre00);
+        tpl.mMassCenter54 = &mat;
+    }
+    UnkPhysObj116560 *obj;
+    if (model == 0)
+    {
+        ball.mRadius00 = *(int *)&def->mRadius3C;
+        obj = (UnkPhysObj116560 *)CreateBall1DC7A0__FP12UnkObj1DC7A0iiii(data_00259F30, &ball, &tpl, &rot, &place);
+    }
+    else
+    {
+        obj = (UnkPhysObj116560 *)func_001DC718__FPciiii(data_00259F30, func_00116150(model), &tpl, &rot, &place);
+    }
+    temp.mMasks00.mFriends00 = def->mFriends64;
+    temp.mMasks00.mEnemies04 = def->mEnemies68;
+    obj->mA8 = 0;
+    obj->mMasks88 = temp.mMasks00;
+    if (def->mFlags28 & 2)
+    {
+        func_001D6500__FP12UnkObj1D6500(&phantom);
+        phantom.mManage00 = (def->mFlags28 >> 5) & 1;
+        func_001F4560__FP12UnkObj1F4560i(obj, &phantom);
+        PushBack1D6540__FP13UnkObjV1D6540i(obj->mCore1C, data_00259F34);
+    }
+    func_00116300((int)obj, (Vec3f *)pos, (int)quat, (char *)def);
+    if (def->mFlags28 & 0x40)
+        PhysicsClear1F34B0__FPvi(obj, 1);
+    Destroy1FEB50((void **)&tpl, 2);
+    return obj;
+}
+#endif

@@ -1786,3 +1786,220 @@ int func_001AD4B8(UnkObj1AD4B8 *stream, int buffer, int size)
     return done;
 }
 #endif
+
+struct UnkTrack1AFA08
+{
+    u8 mField00;
+    u8 mStride01;
+    char mPad02[0xA];
+    u16 mCount0C;
+    char mPad0E[2];
+    f32 mTime10;
+    int mFlags14;
+};
+
+// Collects the flags of the keys of a track between two times (the second before the first when it has gone round) and
+// gives the number of the first of those keys.
+f32 func_001AFA08(UnkTrack1AFA08 *track, u16 *first, int *flags, f32 end, f32 start)
+{
+    u16 found = 0xFFFF;
+    *flags = 0;
+    if (end < start)
+    {
+        f32 t0 = track->mTime10;
+        end += (*(f32 *)((char *)((track->mCount0C - 1) * track->mStride01 * 4 + (int)track) + 0x10) - t0) + t0;
+    }
+    for (u32 i = 0; i < track->mCount0C; i++)
+    {
+        f32 *key = (f32 *)((char *)track + (i * track->mStride01 * 4 + 0x10));
+        if (key[0] >= start && key[0] < end)
+        {
+            if (found == 0xFFFF)
+                found = i;
+            *flags |= ((int *)key)[1];
+        }
+    }
+    if (found != 0xFFFF)
+        *first = found;
+    else
+        *first = 0;
+    return 0.0f;
+}
+
+struct UnkMovie1AC198
+{
+    int mFlags00;
+    int mWidth04;
+    int mHeight08;
+    char mPad0C[0x18];
+    int mField24;
+    char mPad28[0x18];
+    int mStarted40;
+    int mField44;
+    int mField48;
+    int mField4C;
+    int mField50;
+    char mPad54[0x3C];
+    char mSound90[0x68];
+    f32 mVolumeF8;
+    int *mFileFC;
+};
+
+extern "C" {
+int func_0024BDE0__FP12UnkObj24BDE0ii(void *, int, int);
+void func_001AC8E0(void *, f32);
+}
+
+#define T0_COUNT (*(volatile u32 *)0x10000000)
+#define T0_MODE (*(volatile u32 *)0x10000010)
+
+// Decodes the next frame of a movie, starts its sound when it is ready, and reads more data until timer 0 counts 300.
+#ifdef NON_MATCHING
+// 0x001AC198: the compare before the last loop is a beql that takes the load after the loop; ours a beqz. mStarted40 is loaded into $v1.
+void func_001AC198(UnkMovie1AC198 *movie, f32 time)
+{
+    T0_MODE = 0x83;
+    T0_COUNT = 0;
+    while (func_0024BDE0__FP12UnkObj24BDE0ii(&movie->mField48, movie->mField24, movie->mWidth04 * movie->mHeight08) < 0)
+    {
+        for (;;)
+        {
+        }
+    }
+    if (movie->mField50 == 0)
+        movie->mField44 = (int)((f32)movie->mField48 * (f32)movie->mField4C * 0.000151f);
+    func_001AC8E0(movie->mSound90, time);
+    if (movie->mStarted40 == 0 && ((UnkObj1ACD40 *)movie->mSound90)->Method1ACD40() != 0)
+    {
+        func_001ACD58((int *)movie->mSound90);
+        SetStreamVolume1ACF28(movie->mSound90, 0, movie->mVolumeF8);
+        movie->mStarted40 = 1;
+    }
+    if (T0_COUNT < 300)
+    {
+        do
+        {
+            func_001AC7F8((UnkObj1AC7F8 *)movie, &movie->mField48, 0);
+        } while (T0_COUNT < 300);
+    }
+    if (*movie->mFileFC != 0)
+        movie->mFlags00 |= 1;
+}
+#endif
+
+extern "C" {
+void MpegCreate24BB60__FP13UnkMpeg24BB60UiUi(void *, void *, int);
+void MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(void *, int, void *, void *);
+void func_0024B280__FP12UnkObj24B280iiii(void *, int, int, void *, void *);
+void StopIpuDma24BAC0__Fv();
+int func_001AD230__Fi(int);
+void *func_001BD558__Fii(int, int);
+int func_0023F860__Fi(int);
+}
+int func_001AD4B8(UnkObj1AD4B8 *stream, int buffer, int size);
+
+struct UnkMovie1ABE90
+{
+    int mField00;
+    int mMbWidth04;
+    int mMbHeight08;
+    int mWorkSize0C;
+    void *mWork10;
+    int mField14;
+    void *mBuf18;
+    int mRingSize1C;
+    char *mRing20;
+    void *mImage24;
+    int mAudioSize28;
+    void *mAudio2C;
+    int mIopSize30;
+    int mIopBuf34;
+    void *mBuf38;
+    int mIopBuf3C;
+    int mField40;
+    int mField44;
+    int mMpeg48[18];
+    int mAudio90[26];
+    f32 mFieldF8;
+    int mFileFC;
+    int (*mRead100)(UnkObj1AD4B8 *, int, int);
+    char *mField104;
+    int mField108;
+    char *mField10C;
+    char *mField110;
+    char *mField114;
+    int mField118;
+    int mField11C;
+    int mField120;
+    char mPad124[0xA04];
+};
+
+// Opens a movie: its file, the buffers of the decoder, of the image and of the sound, and the callbacks of the stream.
+#ifdef NON_MATCHING
+// 0x001ABE90: order of the first group of stores and registers of the ring group.
+void *func_001ABE90(int file, int width, int height)
+{
+    UnkMovie1ABE90 *movie = (UnkMovie1ABE90 *)func_001BD558__Fii(sizeof(UnkMovie1ABE90), 6);
+    if (movie != 0)
+    {
+        movie->mFileFC = func_001AD230__Fi(file);
+        if (movie->mFileFC != 0)
+        {
+            int w = (width + 0x1F) / 32 * 32;
+            int h = (height + 0x1F) / 32 * 32;
+            movie->mField00 = 0;
+            movie->mMbWidth04 = w >> 4;
+            movie->mMbHeight08 = h >> 4;
+            movie->mField40 = 0;
+            movie->mField44 = 0;
+            movie->mRead100 = func_001AD4B8;
+            movie->mWorkSize0C = (w * h * 9 >> 1) + 0x800;
+            movie->mWork10 = func_001BD558__Fii(movie->mWorkSize0C, 6);
+            memset(movie->mWork10, 0, movie->mWorkSize0C);
+            movie->mField14 = 0;
+            movie->mBuf18 = func_001BD558__Fii(0x4000, 6);
+            memset(movie->mBuf18, 0, 0x4000);
+            movie->mRingSize1C = 0x30000;
+            movie->mRing20 = (char *)func_001BD558__Fii(movie->mRingSize1C, 6);
+            memset(movie->mRing20, 0, movie->mRingSize1C);
+            int bytes = movie->mMbWidth04 * movie->mMbHeight08 * 1024;
+            movie->mImage24 = func_001BD558__Fii(bytes, 6);
+            memset(movie->mImage24, 0, bytes);
+            movie->mAudioSize28 = 0xC000;
+            movie->mAudio2C = func_001BD558__Fii(movie->mAudioSize28, 6);
+            memset(movie->mAudio2C, 0, movie->mAudioSize28);
+            movie->mIopSize30 = 0x6000;
+            movie->mIopBuf34 = func_0023F860__Fi(movie->mIopSize30);
+            movie->mIopBuf3C = func_0023F860__Fi(0x800);
+            movie->mBuf38 = func_001BD558__Fii(0x800, 6);
+            memset(movie->mBuf38, 0, 0x800);
+            MpegCreate24BB60__FP13UnkMpeg24BB60UiUi(movie->mMpeg48, movie->mWork10, movie->mWorkSize0C);
+            func_0024B280__FP12UnkObj24B280iiii(movie->mMpeg48, 0, 0, (void *)WriteRingBuffer1AC420, movie);
+            func_0024B280__FP12UnkObj24B280iiii(movie->mMpeg48, 2, 0, (void *)func_001AC540, movie);
+            MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(movie->mMpeg48, 1, (void *)func_001AC610, movie);
+            MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(movie->mMpeg48, 4, (void *)func_001AC738, movie);
+            MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(movie->mMpeg48, 0, (void *)PushName1AC7C0, movie);
+            movie->mField104 = movie->mRing20;
+            movie->mField108 = movie->mRingSize1C;
+            movie->mField10C = movie->mRing20 + 0x10;
+            movie->mField110 = movie->mRing20;
+            movie->mField114 = movie->mRing20 + 0x10;
+            movie->mField118 = 0;
+            movie->mField11C = 0;
+            movie->mField120 = 0;
+            movie->mFieldF8 = 1.0f;
+            StopIpuDma24BAC0__Fv();
+            func_001ACB58((UnkObj1ACB58 *)movie->mAudio90, (int)movie->mAudio2C, movie->mAudioSize28, movie->mIopBuf34, movie->mIopSize30, movie->mBuf38,
+                          movie->mIopBuf3C, 0x800);
+            while (func_001AC7F8((UnkObj1AC7F8 *)movie, movie->mMpeg48, 1) != 0)
+                ;
+        }
+        else
+        {
+            MemFree1BD978(movie);
+            movie = 0;
+        }
+    }
+    return movie;
+}
+#endif

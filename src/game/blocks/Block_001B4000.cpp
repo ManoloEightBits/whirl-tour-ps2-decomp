@@ -1612,3 +1612,131 @@ void QuatSquad1B4B40(f32 *out, f32 *a, f32 *b, f32 *c, f32 *d, f32 t)
     QuatSlerp1B4390(q, b, c, t);
     QuatSlerp1B4390(out, p, q, k);
 }
+
+extern "C" int ArrayCreate1BB0E0__Fii(int);
+
+struct UnkText1B6218
+{
+    int mSize00;
+    int mLength04;
+    char *mText08;
+    char mData0C[1];
+};
+
+struct UnkLog1B6218
+{
+    int mField00;
+    int mCount04;
+    int mSize08;
+    UnkText1B6218 **mLines0C;
+    UnkText1B6218 *mLast10;
+    int mArray14;
+    int mField18;
+    int mNumRows1C;
+    int mField20;
+    int mField24;
+    char **mRows28;
+};
+
+static inline UnkText1B6218 *NewText1B6218(int size)
+{
+    UnkText1B6218 *text = (UnkText1B6218 *)MemAlloc1BD958(size + 0xD);
+    if (text != 0)
+    {
+        text->mSize00 = size;
+        text->mText08 = text->mData0C;
+        text->mLength04 = 0;
+        text->mData0C[0] = 0;
+    }
+    return text;
+}
+
+// Makes a text console: count lines of size characters, and rows of the history.
+int func_001B6218(int count, int size, int rows)
+{
+    UnkLog1B6218 *log = (UnkLog1B6218 *)MemAlloc1BD958(0x2C);
+    if (log != 0)
+    {
+        int i;
+        log->mField00 = 0;
+        log->mCount04 = count;
+        log->mSize08 = size;
+        log->mNumRows1C = rows;
+        log->mField20 = 0;
+        log->mField24 = 0;
+        log->mLines0C = (UnkText1B6218 **)MemAlloc1BD958(count * 0xC);
+        log->mArray14 = ArrayCreate1BB0E0__Fii(0x80);
+        log->mRows28 = (char **)MemAlloc1BD958(rows * 4);
+        for (i = 0; i < count; i++)
+            log->mLines0C[i] = NewText1B6218(size);
+        for (i = 0; i < rows; i++)
+        {
+            log->mRows28[i] = (char *)MemAlloc1BD958(size);
+            *log->mRows28[i] = 0;
+        }
+        log->mLast10 = log->mLines0C[count - 1];
+    }
+    return (int)log;
+}
+
+extern "C" void Mat4x4Copy1B3900__FPvT0(void *, void *);
+
+struct UnkModel1B7938
+{
+    char mMatrix00[0x40];
+    s16 mCount40;
+    s16 mUsed42;
+    char *mData44;
+    s16 mCount48;
+    s16 mUsed4A;
+    char *mData4C;
+    s16 mCount50;
+    s16 mUsed52;
+    char *mData54;
+    s16 mCount58;
+    s16 mUsed5A;
+    char *mData5C;
+    s16 mUsed60;
+    s16 mCount62;
+    char *mData64;
+    int mPad68[2];
+};
+
+// Makes an empty mesh with room for the five lists it is given the sizes of, all in one block.
+void *func_001B7938(void *matrix, int count1, int count2, int count3, int count4, int count5)
+{
+    int size1 = count1 * 0x10;
+    int size2 = count2 * 0x14;
+    int size3 = count3 * 4;
+    int size5 = count5 * 0x20;
+    int total = size2 + 0x70;
+    UnkModel1B7938 *model = (UnkModel1B7938 *)func_001BD558(size1 + total + size3 + count4 * 0x10 + size5, 4);
+    if (model != 0)
+    {
+        char *data5 = (char *)model + 0x70;
+        char *data1 = data5 + size5;
+        char *data2 = data1 + size1;
+        char *data3 = data2 + size2;
+        char *data4 = data3 + size3;
+        if (matrix != 0)
+            Mat4x4Copy1B3900__FPvT0(model, matrix);
+        else
+            Mat4x4Identity1B38D0(model);
+        model->mCount40 = count1;
+        model->mCount48 = count2;
+        model->mCount50 = count3;
+        model->mCount58 = count4;
+        model->mData44 = data1;
+        model->mData4C = data2;
+        model->mData54 = data3;
+        model->mData5C = data4;
+        model->mCount62 = count5;
+        model->mData64 = data5;
+        model->mUsed42 = 0;
+        model->mUsed4A = 0;
+        model->mUsed52 = 0;
+        model->mUsed5A = 0;
+        model->mUsed60 = 0;
+    }
+    return model;
+}

@@ -59,8 +59,12 @@ struct UnkRes126250
 struct FESub08
 {
     char field_0x00[0x4];
-    int mField04;                           // 0x04
-    char field_0x08[0x38];
+    int mField04;                           // 0x04: tracks in mTracks08
+    void *mTracks08[3];                     // 0x08
+    u16 mKeys14[3];                         // 0x14: the last key found in each track
+    Vec3f mPos1C;                           // 0x1C
+    f32 mRot28[4];                          // 0x28: quaternion
+    char field_0x38[0x8];
     Mat4x4f mMatrix40;                      // 0x40: where its menu item is drawn
     u32 mFlags80;                           // 0x80: 0x100 plays mSound84 (FEMenu::Update)
     u32 mSound84;                           // 0x84

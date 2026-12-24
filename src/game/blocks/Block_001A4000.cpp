@@ -658,3 +658,145 @@ void SetFogColor1A4B68(int pname, const f32 *params)
         SendGsReg1A0210__FiUl(0x3D, (u64)data_00267140.mFogR | ((u64)data_00267140.mFogG << 8) | ((u64)data_00267140.mFogB << 16));
     }
 }
+
+extern "C" {
+void sceSifInitRpc__Fi(int);
+int sceSifBindRpc__FPvii(void *, int, int);
+}
+extern s16 data_00279420[];
+extern s16 data_00279480[];
+extern int data_002794E0[];
+extern s16 data_002795A0[];
+extern s16 data_002795A8[];
+extern s8 data_002795C8[];
+extern s8 data_002795F8[];
+extern s8 data_00279658[];
+extern s8 data_00279270[];
+extern u8 data_00279240[];
+extern int data_0027B400;
+extern int data_0027B410[];
+
+// Starts the sound: clears the 48 voices and the four volumes, and binds to the sound program of the IOP.
+#ifdef NON_MATCHING
+// 0x001A5818: registers of the addresses of the first loop.
+int func_001A5818()
+{
+    int i;
+    data_0027B400 = 0;
+    for (i = 0; i < 0x30; i++)
+    {
+        data_00279420[i] = 0;
+        data_00279480[i] = 0;
+        data_002792A0[i] = 0;
+        data_00279360[i] = 0;
+        data_002794E0[i] = 0;
+        data_002795C8[i] = 0;
+        data_00279658[i] = 0;
+        data_002795F8[i] = 0;
+        data_00279270[i] = 0;
+        data_00279240[i] = 0xFF;
+    }
+    for (i = 0; i < 4; i++)
+    {
+        data_002795A0[i] = 0x1000;
+        data_002795A8[i] = 0x1000;
+    }
+    sceSifInitRpc__Fi(0);
+    do
+    {
+        if (sceSifBindRpc__FPvii(data_0027B410, 0x12345, 0) < 0)
+        {
+            printf("error: sceSifBindRpc \n");
+            while (1)
+                ;
+        }
+        i = 10000;
+        while (i--)
+            ;
+    } while (data_0027B410[9] == 0);
+    return 1;
+}
+#endif
+
+extern int data_0027920C;
+extern u8 data_002791E0;
+extern u8 data_002791DC;
+extern u8 data_002791CC;
+extern u8 data_002791F8;
+extern u8 data_002791FA;
+extern u8 data_002791F9;
+extern int data_0027921C;
+extern int data_00279220;
+extern u32 data_00279214;
+extern int data_0027B240[];
+extern int data_00279950[];
+extern u8 data_00279628[];
+extern int data_00279688[];
+extern int data_00279748[];
+extern u8 data_00279808[];
+extern u16 data_00279838[];
+extern int data_0027B300[];
+
+struct UnkStreamInfo1A7BD0
+{
+    int mField00;
+    u8 mField04;
+    u8 mField05;
+    u8 mField06;
+    u8 mField07;
+    u8 mField08;
+    u8 mField09;
+    int mField0C;
+    u8 mField10;
+    u8 mPlaying11;
+    u8 mField12;
+    u8 mField13;
+    u8 mField14;
+    u16 mField16;
+    int mField18;
+    int mField1C;
+    int mField20;
+    int mField24;
+    int mField28;
+    int mField2C;
+    int mField30;
+};
+
+// SOUND_GetStreamInfo (name from its error text): copies the state of the CD and of one stream; -1 if there is no such stream.
+int SOUND_GetStreamInfo1A7BD0(u32 stream, UnkStreamInfo1A7BD0 *info)
+{
+    info->mField00 = data_0027920C;
+    info->mField09 = data_002791E0;
+    info->mField07 = data_002791DC;
+    info->mField08 = data_002791CC;
+    info->mField04 = data_002791F8;
+    info->mField05 = data_002791FA;
+    info->mField06 = data_002791F9;
+    info->mField24 = data_0027921C;
+    info->mField28 = data_00279220;
+    if (stream >= data_00279214)
+    {
+        printf(">>>>>ERROR: SOUND_GetStreamInfo\n");
+        printf("Stream (%d) out of range\n", stream);
+        printf("Call SOUND_SetMaxStreamLimit to allow more\n");
+        printf("Only NON-STREAM related info is valid\n");
+        printf("(such as CD status etc..)\n");
+        return -1;
+    }
+    if (data_002795C8[stream] == 0 || data_002795C8[stream] == 3)
+        info->mPlaying11 = 0;
+    else
+        info->mPlaying11 = 1;
+    info->mField30 = data_0027B240[stream];
+    info->mField0C = data_00279950[stream];
+    info->mField10 = data_002795F8[stream];
+    info->mField12 = data_00279658[stream];
+    info->mField13 = data_00279628[stream];
+    info->mField18 = data_00279688[stream];
+    info->mField1C = data_00279748[stream];
+    info->mField20 = data_00279748[stream];
+    info->mField14 = data_00279808[stream];
+    info->mField16 = data_00279838[stream];
+    info->mField2C = data_0027B300[stream];
+    return 0;
+}

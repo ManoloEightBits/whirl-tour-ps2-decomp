@@ -1403,3 +1403,25 @@ From the twenty-fifth round:
 - **A flag stored late, after the next load:** `do { x |= bit; } while (0);` (`0x001AEC78`).
 - **A pointer to a member array one register off:** declare it inside the loop body (`0x001304E8`).
 - **A chain of `strcmp` with `bnel` where the game has `bnez`:** write the last test as `!= 0` with the final `return` after it (`0x00181B18`).
+
+From the twenty-sixth round:
+
+- **`do { } while (0)` around single statements stops the scheduler.** When the game keeps a run of stores in source order, with a constant loaded just before each
+  one (`lw`, `lui`, `mtc1`, `nop`, `swc1`), wrap each statement or the group (`0x00113FA0`, `0x00195810`). Around `i = 0;` it keeps the zero of a loop counter from being shared
+  with other zeros and hoisted to the prologue (`0x00100C68`); an empty one before a loop gives that loop's index its own order (`0x00191578`).
+- **The last store of a group of equal constants comes out first:** write the group in reverse and rotate it until it fits (`0x00115908`, `0x001594C8`, `0x00152770`).
+- **`x` through the object and `y`, `z` through a pointer:** an inline method of the vector, `Set(x, y, z)` for constants or `Copy(const V &)` when each load is followed by its
+  store (`0x00180968`, `0x00122790`). The stack slots with the addresses of members (`&a->mSlots[0]`) follow from it.
+- **A float constant 0 taken from a field:** the game loads `v.y`, just set to zero, into `$f20` and passes it later as `0.0f`: `f32 zero = v->y;` (`0x00122790`).
+- **Loop counters:** one `for (int i ...)` per loop against one shared variable decides the registers and whether `i * 5` is strength reduced (`0x00152770`, `0x00153AD8`).
+  A pointer advanced in the `for` (`to++, i++`) together with `[i]` accesses gives two parallel registers (`0x00158AC8`).
+- **Clamp with `min.s`:** `d >= -1.0f ? (d < 1.0f ? d : 1.0f) : -1.0f` (`0x00158AC8`). A clamp that tests the default (`c.lt.s $f2, $f20`, `bc1tl`):
+  `f32 step = 0.0f; if (dt < K) step = dt; else if (dt > step) step = K;` (`0x00102338`).
+- **A sum of sizes in the wrong order:** put the part the game adds first in a local (`int total = size2 + 0x70;`) and declare the pointer after the test of the
+  allocation (`0x001B7938`).
+- **An element taken as `&arr[n++]`** needs the offset first when the registers are exchanged: `int offset = n++ * sizeof(T);` and the base added after (`0x00165100`).
+- **A global's address loaded before the call of `new`:** `data = new T;` with a constructor that sets the vtable (`0x00115908`).
+- **`goto fail` from two inline tests, and a second pointer variable for the same slot,** give the failure block its place (`0x001BF6E8`).
+- **`lw` and `mtc1` where a conversion is expected:** `IntToFloat()` of `common/ftoi.h` (`0x00197D98`).
+- **A local array of pointers to strings** compiles the same but `rebuild.py` cannot confirm it: copy a `const` struct declared at the game's address (`0x00129A58`). A `case` with
+  only `break;` is seen there too (`0x00152DA8`, case 4).

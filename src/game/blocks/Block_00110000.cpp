@@ -693,3 +693,92 @@ s16 ParseScreenItemCommand113238(const char *arg0)
         return 7;
     return -1;
 }
+
+extern "C" {
+char *FindPickupDef__FPCc(const char *);
+int FindResourceOfType5_1262B0__Fi(int);
+int FindResourceOfType3_1262E0__Fi(int);
+int GetScooterModels1561B8__Fv();
+void func_001918A0__FPvP7Mat4x4fT1(void *);
+}
+
+struct UnkVec113FA0
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    void Set(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
+};
+
+struct UnkQuat113FA0
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+};
+
+struct UnkCamera113FA0
+{
+    int mField00;
+    UnkVec113FA0 mPos04;
+    char mPad10[0x10];
+    f32 mField20;
+    int mField24;
+    f32 mField28;
+};
+extern "C" UnkCamera113FA0 *CreateObj3C191DD8__Ffff(f32, f32, f32);
+extern "C" int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(void *, UnkVec113FA0 *, UnkQuat113FA0 *, int);
+
+struct UnkStat113FA0
+{
+    char *mDef00;
+    int mBodies04[10];
+    int mBoards2C[10];
+    UnkCamera113FA0 *mCamera54;
+    f32 mField58;
+    int mFloor5C;
+    int mField60;
+    int mField64[10];
+    int mPad8C[10];
+};
+
+// Makes the screen that compares the scooters: a flat floor, the ten models and a camera.
+void *CreateObjStat113FA0()
+{
+    UnkStat113FA0 *stat = (UnkStat113FA0 *)MemAlloc1BD958(0xB4);
+    if (stat != 0)
+    {
+        char *def = FindPickupDef__FPCc("objstat");
+        int shape = FindResourceOfType5_1262B0__Fi(HashStringCRC32("ics | convex | flatground"));
+        UnkVec113FA0 pos;
+        UnkQuat113FA0 rot;
+        f32 h = -2.0f;
+        do { pos.x = 0.0f; pos.y = h; pos.z = 0.0f; } while (0);
+        do {
+        rot.x = 0.0f;
+        rot.y = 0.0f;
+        rot.z = 0.0f;
+        rot.w = 1.0f;
+        } while (0);
+        stat->mFloor5C = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, &pos, &rot, shape);
+        stat->mDef00 = FindPickupDef__FPCc("scootdummybouncy");
+        stat->mField60 = 0;
+        for (int i = 0; i < 10; i++)
+            stat->mField64[i] = 0;
+        for (int i = 0; i < 10; i++)
+        {
+            char *model = FindPickupDef__FPCc(((const char **)GetScooterModels1561B8__Fv())[i]);
+            stat->mBodies04[i] = FindResourceOfType3_1262E0__Fi(*(int *)(model + 0x18C));
+            stat->mBoards2C[i] = FindResourceOfType3_1262E0__Fi(*(int *)(model + 0x194));
+        }
+        stat->mCamera54 = CreateObj3C191DD8__Ffff(0.0f, -0.3f, -10.0f);
+        stat->mCamera54->mField00 = 0;
+        stat->mCamera54->mPos04.Set(0.0f, -0.3f, 0.0f);
+        do { stat->mCamera54->mField20 = 7.0f; } while (0);
+        stat->mCamera54->mField28 = 1.2566372f;
+        func_001918A0__FPvP7Mat4x4fT1(stat->mCamera54);
+        stat->mField58 = 0.0f;
+    }
+    return stat;
+}

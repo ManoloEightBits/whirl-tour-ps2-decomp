@@ -656,3 +656,320 @@ f32 func_00147280(void *arg0Void)
     }
     return best;
 }
+
+#include "game/GL.h"
+extern "C" f32 fmodf(f32, f32);
+
+// Draws nine vertical bands that move from side to side, each with its width and colour.
+#ifdef NON_MATCHING
+// 0x00144768: 664 B, 9 lines: the game loads widths[i] first in the loop, ours after the multiplication.
+void func_00144768(f32 time)
+{
+    f32 widths[9] = {10.0f, 30.0f, 100.0f, 45.0f, 15.0f, 25.0f, 55.0f, 37.0f, 70.0f};
+    f32 colors[9][3] = {
+        {0.8941177f, 0.83921576f, 0.6f},
+        {0.6f, 0.8941177f, 0.6f},
+        {0.34509805f, 0.7803922f, 0.882353f},
+        {0.10196079f, 0.69411767f, 0.34509805f},
+        {0.10980393f, 0.58431375f, 0.69411767f},
+        {0.72156864f, 0.60784316f, 0.8980393f},
+        {0.882353f, 0.34509805f, 0.7803922f},
+        {0.023529414f, 0.5254902f, 0.227451f},
+        {0.89019614f, 0.59607846f, 0.59607846f},
+    };
+    glDepthMask(0);
+    glDisable(0xB71);
+    for (u32 i = 0; i < 9; i++)
+    {
+        f32 width = widths[i];
+        f32 wave = Sin1B1910(time + fmodf((f32)(int)i * 0.2f, 6.2831855f));
+        f32 half = width * 0.5f;
+        f32 left = (500.0f - half) + (half + 500.0f) * wave;
+        f32 right = left + width;
+        glColor3fv(colors[i % 9]);
+        glBegin(5);
+        glVertex3f(left, 0.0f, 0.0f);
+        glVertex3f(right, 0.0f, 0.0f);
+        glVertex3f(left, 1000.0f, 0.0f);
+        glVertex3f(right, 1000.0f, 0.0f);
+        glEnd();
+    }
+}
+#endif
+
+struct UnkMovie288E08
+{
+    int mName;
+    int mWidth;
+    int mHeight;
+};
+
+struct UnkDialogItem145220
+{
+    int m00;
+    int mType04;
+    int m08;
+    int mValue0C;
+};
+
+struct UnkDialog145220
+{
+    char pad00[0xC];
+    int mCount0C;
+    UnkDialogItem145220 *mItems10;
+};
+
+struct UnkObj1972B0
+{
+    void Method1972B0(f32); // 0x001972B0
+    int Method1972F8();     // 0x001972F8
+};
+
+struct UnkObj145220
+{
+    char pad00[0x94];
+    u32 mMovie94;
+    UnkObj1972B0 *mPlayer98;
+    UnkDialog145220 *mDialog9C;
+    int mStateA0;
+};
+
+extern UnkMovie288E08 data_00288E08[26];
+void Action1974D8At1456E8(); // 0x001456E8
+UnkObj1972B0 *func_00197038(int, int, int, f32, f32, f32, f32, f32, f32, f32, f32); // 0x00197038
+void DeleteMovieTextures197200(void *); // 0x00197200
+
+static inline UnkObj1972B0 *PlayMovie145220(int name, int width, int height)
+{
+    return func_00197038(name, width, height, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1000.0f, 1000.0f);
+}
+
+// States of the movie viewer: the menu that chooses a movie, one movie, or all of them one after another.
+#ifdef NON_MATCHING
+// 0x00145220: 888 B: the order of the table address of the movie in two cases (fields 4 and 8 before the name).
+void func_00145220(UnkObj145220 *obj)
+{
+    switch (obj->mStateA0)
+    {
+    case 0x100:
+        obj->mStateA0 = 0x200;
+        break;
+    case 0x200:
+        obj->mStateA0 = UpdateDialog130760(obj->mDialog9C, (struct FEPad *)gFEPad2659B0, 0x80000);
+        for (int i = 0; i < obj->mDialog9C->mCount0C; i++)
+        {
+            UnkDialogItem145220 *item = (UnkDialogItem145220 *)(i * 16 + (int)obj->mDialog9C->mItems10);
+            if (item->mType04 == 1)
+            {
+                item->mValue0C = item->mValue0C >= 0 ? (item->mValue0C < 26 ? item->mValue0C : 25) : 0;
+                obj->mMovie94 = obj->mDialog9C->mItems10[i].mValue0C;
+            }
+        }
+        if (obj->mStateA0 == -1)
+            obj->mStateA0 = 0x200;
+        break;
+    case 0xD000:
+        obj->mPlayer98 = func_00197038(((int (*)[3])data_00288E08)[obj->mMovie94][0], ((int (*)[3])data_00288E08)[obj->mMovie94][1], ((int (*)[3])data_00288E08)[obj->mMovie94][2], 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1000.0f, 1000.0f);
+        obj->mStateA0 = 0xE000;
+        break;
+    case 0xE000:
+        if (obj->mPlayer98 != 0)
+        {
+            obj->mPlayer98->Method1972B0(0.016666668f);
+            if (obj->mPlayer98->Method1972F8() != 0 || (gFEPad2659B0->mField1C & 0x80000))
+                obj->mStateA0++;
+        }
+        else
+        {
+            obj->mStateA0 = 0x200;
+        }
+        break;
+    case 0x300:
+        obj->mMovie94 = (obj->mMovie94 + 1) % 26;
+        obj->mPlayer98 = func_00197038(((int (*)[3])data_00288E08)[obj->mMovie94][0], ((int (*)[3])data_00288E08)[obj->mMovie94][1], ((int (*)[3])data_00288E08)[obj->mMovie94][2], 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1000.0f, 1000.0f);
+        obj->mStateA0++;
+        break;
+    case 0x301:
+        if (obj->mPlayer98 == 0)
+        {
+            obj->mStateA0 = 0x300;
+        }
+        else
+        {
+            obj->mPlayer98->Method1972B0(0.016666668f);
+            if (obj->mPlayer98->Method1972F8() != 0)
+                obj->mStateA0++;
+            else if (gFEPad2659B0->mField1C & 0x80000)
+                obj->mStateA0++;
+            else if (gFEPad2659B0->mField1C & 0x100000)
+                obj->mStateA0 += 2;
+        }
+        break;
+    case 0x302:
+        DeleteMovieTextures197200(obj->mPlayer98);
+        obj->mPlayer98 = 0;
+        obj->mStateA0 = 0x300;
+        break;
+    case 0x303:
+    case 0xE001:
+        DeleteMovieTextures197200(obj->mPlayer98);
+        obj->mPlayer98 = 0;
+        obj->mStateA0 = 0x200;
+        break;
+    case 0xF000:
+        ((void (*)(UnkObj145220 *))Action1974D8At1456E8)(obj);
+        break;
+    }
+}
+#endif
+
+struct UnkObj145708
+{
+    char pad00[0x94];
+    u32 mSelection94;
+    void *mFonts98[3];
+    char *mTextA4;
+};
+
+void DrawText19B758(void *); // 0x0019B758
+
+// Draws the font test screen: the chosen text in the three fonts over an orange background.
+void func_00145708(UnkObj145708 *obj)
+{
+    {
+        DrawBegin19A640();
+        glColor3f(1.0f, 0.5f, 0.0f);
+        glBegin(5);
+        glVertex3f(0.0f, 0.0f, 0.0f);
+        glVertex3f(1000.0f, 0.0f, 0.0f);
+        glVertex3f(0.0f, 1000.0f, 0.0f);
+        glVertex3f(1000.0f, 1000.0f, 0.0f);
+        glEnd();
+    }
+    f32 heights[3] = {990.0f, 890.0f, 600.0f};
+    char buttons[] = {'\x80', '\x00', '\x80', '\x01', '\x80', '\x02', '\x80', '\x03', '\n', '\x80', '\x04', '\x80', '\x05', '\x80', '\x06', '\x80', '\x07', '\n', '\x80', '\x08', '\x80', '\x09', '\x80', '\x0A', '\x80', '\x0B', '\n', '\x80', '\x0C', '\x80', '\x0D', '\x80', '\x0E', '\x80', '\x0F', '\n'};
+    const char *texts[5] = {
+        "abcdefghijklm\nnopqrstuvw\n0123456789!\"#$%\n&'[]*+,-./:;<=>?@",
+        "\xA1\xAE\xBF\xC0\xC1\xC2\xC3\xC4\xC5\xC6\xC7\xC8\xC9\xCA\xCB\xCC\n\xCD\xCE\xCF\xD0\xD1\xD2\xD3\xD4\xD5\xD6\xD8\xD9\xDA\xDB\xDC\xDD\n\xDE\xDF\xE0\xE1\xE2\xE3\xE4\xE5\xE6\xE7\xE8\xE9\xEA\xEB\xEC\xED\n\xEE\xEF\xF0\xF1\xF2\xF3\xF4\xF5\xF6\xF8\xF9\xFA\xFB\xFC\xFD\xFE\n\xFF",
+        buttons,
+        "press \x80\x19\x80\x1A \x80\x1D\x80\x1E \x80\x1B\x80\x1C \x80\x1F\x80  to continue.",
+        "trick \x80\x01\x80\x02\x80\x03 : troll",
+    };
+    do
+    {
+        *(const char **)(obj->mTextA4 + 0x30) = texts[obj->mSelection94 % 5];
+    } while (0);
+    for (u32 i = 0; i < 3; i++)
+    {
+        do
+        {
+            *(void **)(obj->mTextA4 + 0x2C) = obj->mFonts98[i];
+        } while (0);
+        ((Vec3f *)(obj->mTextA4 + 4))->Set(10.0f, heights[i], 0.0f);
+        DrawText19B758(obj->mTextA4);
+    }
+    DrawEnd19A6B0();
+}
+
+struct UnkMenuItem144A00
+{
+    const char *mName00;
+    int (*mCreate04)(void *);
+};
+
+struct UnkMenu144A00
+{
+    char *mContext00;
+    void *mFirst04;
+    int m08[2];
+    u32 mCount10;
+    UnkMenuItem144A00 *mItems14;
+    u32 mSelection18;
+};
+
+extern f32 gMaxFrameRate25E72C;
+extern f32 data_0025E724;
+extern f32 data_0025E728;
+int GetVideoModeField14150A90(); // 0x00150A90
+extern "C" void func_00136C20__Fif(void *, f32); // 0x00136C20
+extern "C" void func_00115F80__FPvPf(void *, void *); // 0x00115F80
+void func_001980E8(void *, f32); // 0x001980E8
+void func_00197998(void *, f32); // 0x00197998
+extern "C" void func_0019AB00(void *); // 0x0019AB00
+void SceneNodeListDraw197A70(void **); // 0x00197A70
+void SetTwoFloats2659E0199458(f32, f32); // 0x00199458
+void SetClearColor1994D0(f32, f32, f32, f32); // 0x001994D0
+void PrintTextAt199358(f32, f32, const char *, ...); // 0x00199358
+extern "C" void ListAddTail1BD240__FiP11LNode1BD260(void *, int); // 0x001BD240
+
+static inline int IsPressed144A00(UnkPad145930 *pad, int buttons)
+{
+    return (pad->mField1C & buttons) != 0;
+}
+
+// Task of the test menu: draws the scene and, while no screen is open, the list of screens; opens the chosen one.
+#ifdef NON_MATCHING
+// 0x00144A00: 864 B, 2 lines: the load of mContext00 goes one instruction earlier.
+void func_00144A00(char *task, UnkMenu144A00 *menu)
+{
+    f32 rate = GetVideoModeField14150A90() == 0 ? 60.0f : 50.0f;
+    do
+    {
+        gMaxFrameRate25E72C = rate;
+    } while (0);
+    void **list = &menu->mFirst04;
+    char *context = menu->mContext00;
+    func_00136C20__Fif(context, *(f32 *)(task + 0x1C));
+    func_00115F80__FPvPf(*(void **)(context + 0x18), context + 0xC);
+    func_001980E8(*(void **)(context + 0x1C), *(f32 *)(context + 0x14));
+    func_00197998(list, *(f32 *)(context + 0x14));
+    glViewport(0, 0, FloatToInt(data_0025E724), FloatToInt(data_0025E728));
+    func_0019AB00(*(void **)(context + 0x1C));
+    SceneNodeListDraw197A70(list);
+    if (menu->mFirst04 == menu->m08)
+    {
+        f32 dt = *(f32 *)(context + 0x14);
+        DrawBegin19A640();
+        data_0025E618 = data_0025E618 + dt;
+        func_00144768(data_0025E618);
+        data_0025E61C = data_0025E61C + dt * 0.1f;
+        func_001444C8(800.0f, 800.0f, 100.0f, data_0025E61C);
+        if (data_0025E61C >= 1.0f)
+            data_0025E61C = 0.0f;
+        DrawEnd19A6B0();
+        if (gFEPad2659B0->mField1C & 0x40000000)
+        {
+            u32 last = menu->mCount10 - 1;
+            menu->mSelection18 = (menu->mSelection18 + last) % menu->mCount10;
+        }
+        if (gFEPad2659B0->mField1C & 0x10000000)
+            menu->mSelection18 = (menu->mSelection18 + 1) % menu->mCount10;
+        int chosen = IsPressed144A00(gFEPad2659B0, 0x80000);
+        u32 i = 0;
+        f32 y = 900.0f;
+        f32 step = 30.0f;
+        SetTwoFloats2659E0199458(25.0f, 25.0f);
+        DrawBegin19A640();
+        for (; i < menu->mCount10; i++)
+        {
+            UnkMenuItem144A00 *item = &menu->mItems14[i];
+            if (menu->mSelection18 == i)
+                SetClearColor1994D0(1.0f, 1.0f, 1.0f, 1.0f);
+            else
+                SetClearColor1994D0(0.3f, 0.3f, 0.3f, 0.3f);
+            PrintTextAt199358(100.0f, y, "%s", item->mName00);
+            y -= step;
+        }
+        DrawEnd19A6B0();
+        if (chosen)
+        {
+            UnkMenuItem144A00 *item = &menu->mItems14[menu->mSelection18];
+            int (*create)(void *) = item->mCreate04;
+            if (create != 0)
+                ListAddTail1BD240__FiP11LNode1BD260(&menu->mFirst04, create(context));
+            else
+                func_00144FC0((int)task, (UnkObj144FC0 *)menu->mContext00);
+        }
+    }
+}
+#endif

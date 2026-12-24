@@ -1207,3 +1207,225 @@ int func_001586D0(UnkObj158860 *arg0)
     }
     return 0;
 }
+
+extern "C" {
+int Method12F1E0__12UnkObj12F1E0i(void *, int);
+void *GetPlayer12F248__12UnkObj12F248i(void *, int);
+int func_0012F1F0__FP12UnkObj12F248i(void *, int);
+Vec3f *func_00122DC8__FP6Player(void *);
+int GetScooterField508__6Player(void *);
+int GetScooterField504__6Player(void *);
+int GetScooterField50C__6Player(void *);
+f32 func_001B1850__Fv(f32);
+f32 func_001B18B8__Fv(f32);
+void *ArrayGetElement1BB098__FPvi__FPvi(void *, int);
+int GetCount__14UnkArray1BB0D0(void *);
+}
+
+struct UnkVtblEntry158AC8
+{
+    s16 mDelta00;
+    s16 mIndex02;
+    void *mFunc04;
+};
+
+// What an enemy knows of a player.
+struct UnkTarget158AC8
+{
+    Vec3f mDir00;
+    f32 mDistance0C;
+    f32 mAngle10;
+    f32 mPitch14;
+    s8 mField18;
+    s8 mFast19;
+    s8 mField1A;
+};
+
+struct UnkEnemy158AC8
+{
+    char mPad00[0x28];
+    UnkTarget158AC8 mTargets28[4];
+    void *mPlayers98;
+    UnkVtblEntry158AC8 *mVtbl9C;
+};
+
+typedef Vec3f *(*UnkGetVec158AC8)(void *);
+#define VIRT_158AC8(obj, n) (((UnkGetVec158AC8)(obj)->mVtbl9C[n].mFunc04)((char *)(obj) + (obj)->mVtbl9C[n].mDelta00))
+
+static inline void Normalize158AC8(Vec3f *v)
+{
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+    f32 len = sqrtf(x * x + y * y + z * z);
+    if (len > 0.00001f)
+    {
+        len = 1.0f / len;
+        v->x = x * len;
+        v->y = y * len;
+        v->z = z * len;
+    }
+}
+
+// Updates what an enemy knows of each player: direction, squared distance, angle to its own direction and pitch.
+void func_00158AC8(UnkEnemy158AC8 *enemy)
+{
+    UnkTarget158AC8 *to = enemy->mTargets28;
+    for (int i = 0; i < GetField98__12UnkObj12F188((int)enemy->mPlayers98) && enemy->mPlayers98 != 0; to++, i++)
+    {
+        if (Method12F1E0__12UnkObj12F1E0i(enemy->mPlayers98, i) == 0)
+        {
+            void *player = GetPlayer12F248__12UnkObj12F248i(enemy->mPlayers98, i);
+            Vec3f *pos = func_00122DC8__FP6Player(player);
+            Vec3f *own = VIRT_158AC8(enemy, 5);
+            f32 dx = pos->x - own->x;
+            f32 dy = pos->y - own->y;
+            f32 dz = pos->z - own->z;
+            to->mDir00.x = dx;
+            to->mDir00.y = dy;
+            to->mDir00.z = dz;
+            enemy->mTargets28[i].mDistance0C = dx * dx + dy * dy + dz * dz;
+            Normalize158AC8(&to->mDir00);
+            enemy->mTargets28[i].mField18 = func_0012F1F0__FP12UnkObj12F248i(enemy->mPlayers98, i);
+            enemy->mTargets28[i].mFast19 = GetScooterField508__6Player(player) != 0 && (f32)GetScooterField504__6Player(player) > 5000.0f;
+            to->mField1A = GetScooterField50C__6Player(player);
+            Vec3f flat;
+            flat.x = to->mDir00.x;
+            flat.y = 0.0f;
+            flat.z = to->mDir00.z;
+            Normalize158AC8(&flat);
+            Vec3f *dir = VIRT_158AC8(enemy, 6);
+            f32 dot = dir->x * flat.x + dir->y * flat.y + dir->z * flat.z;
+            f32 cosine = dot >= -1.0f ? (dot < 1.0f ? dot : 1.0f) : -1.0f;
+            enemy->mTargets28[i].mAngle10 = func_001B1850__Fv(cosine);
+            enemy->mTargets28[i].mPitch14 = 2.0f * func_001B18B8__Fv(to->mDir00.y);
+        }
+    }
+}
+
+struct UnkObj1594C8
+{
+    s8 mFlag00;
+    s8 mFlag01;
+    s8 mFlag02;
+    int mField04;
+    f32 mField08;
+    f32 mField0C;
+    f32 mField10;
+    f32 mField14;
+    int mField18;
+    int mField1C;
+    f32 mField20;
+    f32 mField24;
+    f32 mField28;
+    int mArr2C[3];
+    int mArr38[3];
+    int mArr44[5];
+};
+
+// Default values of an object.
+extern "C" void func_001594C8(void *arg0)
+{
+    UnkObj1594C8 *obj = (UnkObj1594C8 *)arg0;
+    obj->mFlag00 = 0;
+    obj->mFlag01 = 0;
+    obj->mFlag02 = 0;
+    obj->mField0C = 5.0f;
+    obj->mField10 = 1.0f;
+    obj->mField18 = 0;
+    obj->mField1C = 0;
+    obj->mField20 = 1.0f;
+    obj->mField04 = 0;
+    obj->mField08 = 1.0f;
+    obj->mField24 = 1.0f;
+    obj->mField28 = 1.0f;
+    obj->mField14 = 1.0f;
+    for (u8 i = 0; i < 5; i++)
+        obj->mArr44[i] = 0;
+    for (u8 j = 0; j < 3; j++)
+    {
+        obj->mArr38[j] = 0;
+        obj->mArr2C[j] = 0;
+    }
+}
+
+struct UnkPath15B230
+{
+    u8 mField00;
+    u8 mWords01;
+    char mPad02[0xA];
+    u16 mCount0C;
+    char mPad0E[2];
+    int mPoints10[1];
+};
+
+struct UnkPathPoint15B230
+{
+    int mField00;
+    Vec3f mPos04;
+};
+
+struct UnkDef15B230
+{
+    char mPad00[0x4C];
+    f32 mRange4C;
+};
+
+struct UnkEnemy15B230
+{
+    char mPad00[0x9C];
+    UnkVtblEntry158AC8 *mVtbl9C;
+    char mPadA0[0x94];
+    int mState134;
+    char mPad138[0x50];
+    void *mPaths188;
+    int mPath18C;
+    u32 mPoint190;
+    char mPad194[0x44];
+    UnkDef15B230 *mDef1D8;
+};
+
+// Looks for the nearest point of the other paths within range, and goes on to that path if there is one.
+#ifdef NON_MATCHING
+// 0x0015B230: the game folds the first test of the inner loop and spills the flag.
+void func_0015B230(UnkEnemy15B230 *enemy)
+{
+    int found = 0;
+    f32 best = enemy->mDef1D8->mRange4C;
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(enemy->mPaths188); i++)
+    {
+        if (i != enemy->mPath18C)
+        {
+            UnkPath15B230 *path = *(UnkPath15B230 **)ArrayGetElement1BB098__FPvi__FPvi(enemy->mPaths188, i);
+            u32 near = 0xFFFFFFFF;
+            u32 j = 0;
+            while (j % path->mCount0C != near && (near != 0xFFFFFFFF || j != path->mCount0C))
+            {
+                UnkPathPoint15B230 *point = (UnkPathPoint15B230 *)&path->mPoints10[j * path->mWords01];
+                Vec3f *own = VIRT_158AC8(enemy, 5);
+                Vec3f diff;
+                diff.x = point->mPos04.x - own->x;
+                diff.y = point->mPos04.y - own->y;
+                diff.z = point->mPos04.z - own->z;
+                f32 dist = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
+                if (dist <= best)
+                {
+                    best = dist;
+                    near = j % path->mCount0C;
+                }
+                j++;
+            }
+            if (near != 0xFFFFFFFF)
+            {
+                enemy->mPoint190 = near;
+                found = 1;
+                enemy->mPath18C = i;
+            }
+        }
+    }
+    if (found)
+        enemy->mState134 = (enemy->mState134 & ~0x10 & ~0x40) | 0x80;
+    else
+        enemy->mState134 = (enemy->mState134 & ~0x10 & ~0x40) | 0x100;
+}
+#endif

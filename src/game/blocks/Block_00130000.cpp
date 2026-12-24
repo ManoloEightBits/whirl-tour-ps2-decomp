@@ -1059,12 +1059,12 @@ f32 FESub08::Method1304E8(int arg1)
 {
     f32 value = 0.0f;
     f32 longest = value;
-    if (((UnkTrack1304E8 **)field_0x08)[0] != 0)
-        longest = ((UnkTrack1304E8 **)field_0x08)[0]->LastTime();
+    if (((UnkTrack1304E8 **)mTracks08)[0] != 0)
+        longest = ((UnkTrack1304E8 **)mTracks08)[0]->LastTime();
     u16 key = 0;
     for (int i = 0; i < mField04; i++)
     {
-        UnkTrack1304E8 **tracks = (UnkTrack1304E8 **)field_0x08;
+        UnkTrack1304E8 **tracks = (UnkTrack1304E8 **)mTracks08;
         if (tracks[i]->mType00 == 0xA)
             func_001AFAE0((char *)tracks[i], &key, arg1, &value);
         f32 length = tracks[i]->LastTime();
@@ -1072,3 +1072,398 @@ f32 FESub08::Method1304E8(int arg1)
     }
     return value / longest;
 }
+
+int func_00126430(int, int, int); // 0x00126430
+void func_001AFB60(char *, f32, f32); // 0x001AFB60
+void Mat4x4FromQuat1B3BE8(void *, int, int); // 0x001B3BE8
+f32 EvalCurve1AF368(u8 *, u16 *, int, int); // 0x001AF368
+void func_001AFA08(int, u16 *, int *, f32, f32); // 0x001AFA08
+void func_001AFD38(void *, f32); // 0x001AFD38
+
+// Loads the tracks of an animation and places it; it repeats if one of the tracks does.
+#ifdef NON_MATCHING
+// 0x00130138: 528 B, 44 lines: order of the saved registers; one more instruction in the game (+0x190).
+FESub08::FESub08(int id, Vec3f *pos, Vec3f *rot)
+{
+    f32 start = 0.0f;
+    f32 end = 0.0f;
+    for (int i = 0; i < 3; i++)
+    {
+        mTracks08[i] = 0;
+        mKeys14[i] = 0;
+    }
+    mField04 = func_00126430(id, 3, (int)mTracks08);
+    int repeats = 0;
+    for (int i = 0; i < mField04; i++)
+    {
+        UnkTrack1304E8 *track = (UnkTrack1304E8 *)mTracks08[i];
+        start = start < track->mKeys10[0] ? start : track->mKeys10[0];
+        f32 last = track->LastTime();
+        end = end > last ? end : last;
+        if ((track->mFlags02 & 0xC) >> 2 == 1 || (track->mFlags02 & 3) == 1)
+            repeats = 1;
+    }
+    func_001AFB60((char *)&mField88, start, end);
+    mField88 &= ~1;
+    if (repeats)
+        *(f32 *)((char *)this + 0xA4) = 0.0f;
+    else
+        *(f32 *)((char *)this + 0xA4) = 1.0f;
+    if (pos != 0)
+    {
+        mPos1C.x = pos->x;
+        mPos1C.y = pos->y;
+        mPos1C.z = pos->z;
+    }
+    else
+    {
+        mPos1C.x = 0.0f;
+        mPos1C.y = 0.0f;
+        mPos1C.z = 0.0f;
+    }
+    if (rot != 0)
+    {
+        mRot28[0] = ((f32 *)rot)[0];
+        mRot28[1] = ((f32 *)rot)[1];
+        mRot28[2] = ((f32 *)rot)[2];
+        mRot28[3] = ((f32 *)rot)[3];
+    }
+    else
+    {
+        mRot28[0] = 0.0f;
+        mRot28[1] = 0.0f;
+        mRot28[2] = 0.0f;
+        mRot28[3] = 1.0f;
+    }
+    Mat4x4FromQuat1B3BE8(&mMatrix40, (int)mRot28, (int)&mPos1C);
+    *(int *)field_0x00 = 0;
+    mFlags80 = 0;
+    Update130348(0.0f);
+}
+#endif
+
+// Takes the tracks to the current time (position, rotation and events), advances it and builds the matrix.
+#ifdef NON_MATCHING
+// 0x00130348: 416 B, 23 lines: the game keeps &mKeys14 in a register for keys[i] of type 0xA, and not the constant 7.
+void FESub08::Update130348(f32 dt)
+{
+    f32 time = *(f32 *)((char *)this + 0x8C);
+    *(int *)field_0x00 = 0;
+    for (int i = 0; i < mField04; i++)
+    {
+        u16 *keys = mKeys14;
+        int type = ((UnkTrack1304E8 *)mTracks08[i])->mType00;
+        if (type == 1 || type == 5 || type == 7)
+        {
+            EvalCurve1AF368((u8 *)mTracks08[i], &mKeys14[i], (int)&time, (int)&mPos1C);
+            *(int *)field_0x00 = 1;
+        }
+        else if (type == 2 || type == 0xB || type == 3 || type == 8)
+        {
+            EvalCurve1AF368((u8 *)mTracks08[i], &mKeys14[i], (int)&time, (int)mRot28);
+            *(int *)field_0x00 = 1;
+        }
+        else if (type == 0xA)
+        {
+            func_001AFA08((int)mTracks08[i], &mKeys14[i], (int *)&mFlags80, time, *(f32 *)((char *)this + 0x90));
+            UnkTrack1304E8 *track = (UnkTrack1304E8 *)mTracks08[i];
+            mSound84 = *(int *)((char *)(mKeys14[i] * track->mStride01 * 4 + (int)track) + 0x18);
+        }
+    }
+    func_001AFD38(&mField88, dt);
+    if (*(int *)field_0x00 != 0)
+        Mat4x4FromQuat1B3BE8(&mMatrix40, (int)mRot28, (int)&mPos1C);
+}
+#endif
+
+struct UnkScene131490
+{
+    char mPad00[0x28];
+    u32 mFlags28;
+    char mPad2C[0x28];
+    int mField54;
+    char mPad58[0x2B0];
+    int mField308;
+    int mField30C;
+    int mField310;
+    f32 mField314;
+};
+
+struct UnkLevel131490
+{
+    char *mBase00;
+    int mFlags04;
+    char mPad08[0x14];
+    UnkScene131490 *mScene1C;
+    void *mTasks20;
+    char mPad24[0x10];
+    int mField34;
+    int mField38;
+};
+
+struct UnkObj131490
+{
+    int mState00;
+    int mStep04;
+    UnkLevel131490 *mLevel08;
+    char *mAgents0C;
+    int mField10;
+    void *mPlayers14;
+    UnkScene131490 *mScene18;
+    int mField1C;
+    char mClock20[0x60];
+    int mField80;
+    char mPad84[0x9C];
+    int mFade120;
+};
+
+extern "C" {
+int func_0012F1B8__FPvi(void *, int);
+int GetSubField1813FDD0__FP12UnkObj13FEB8(int);
+void func_0013FD80__FiPf(int, void *);
+void *GetScooterPtr78__6Player(void *);
+int func_00123208__6Player(void *);
+void func_001982D0__Fii(UnkScene131490 *, int);
+void SetViewport19AE48__Fiiiii(UnkScene131490 *, int, int, int, int);
+void func_0012F120__FP13UnkList12F120(void *);
+void func_0012EB98__Fv();
+void DrawListAddQuadArray168E20__Fv();
+void AddToDrawList150FD0__FiPvN21(int, void *, void *, void *);
+void func_0014FD78__Fi(int);
+void func_00150278__Fi(int);
+void func_0019AB00(void *);
+void func_0019AE90__Fv();
+void func_001223A0(void *);
+void func_001BDE60__FPvf(void *, f32);
+f32 func_00153960();
+void Action17E4A0__6Player(void *);
+void Action17E490__6Player(void *);
+void AddFlags12F190__12UnkObj12F188i(void *, int);
+void RemoveFlags12F1A0__12UnkObj12F188i(void *, int);
+UnkElem102D68 *func_00106F28__FP14UnkAgent106F28PfT1PcN33P5Vec3ffiiPi(void *, int *, int, int *, int *, int *, char *, char *, f32, int, void *, char *);
+void func_001B61D8__FP9Obj1B61D8PCcii(void *, const char *, void *, void *);
+void func_0010C108__FiPCcPv();
+}
+
+extern int data_002659D4;
+
+// Creates the scooter rider number `index` of the level that the game drives, with the model of the chosen difficulty,
+// and gives them the path to follow.
+void func_00130D98(UnkObj131490 *game, int index)
+{
+    char model[0x100];
+    char name[0x20];
+    char script[0x40];
+    int off = index * 0x58 + 0xD74;
+    if (strcmp(game->mLevel08->mBase00 + off, "") != 0)
+    {
+        switch (gGameCtx262250->mField360)
+        {
+        case 1:
+        default:
+            sprintf(model, "%s", (char *)(index * 0x58 + (int)game->mLevel08->mBase00) + 0xD94);
+            break;
+        case 0:
+            sprintf(model, "%s_easy", game->mLevel08->mBase00 + off + 0x20);
+            break;
+        case 2:
+            sprintf(model, "%s_hard", game->mLevel08->mBase00 + off + 0x20);
+            break;
+        }
+        int *def = FindPickupDef(model);
+        if (def != 0)
+        {
+            int off2 = index * 0x58;
+            int off3 = off2 + 0xD74;
+            sprintf(name, "%s_evil", game->mLevel08->mBase00 + off3);
+            int *evil = FindPickupDef(name);
+            int *rider = FindPickupDef(game->mLevel08->mBase00 + off3);
+            if (rider != 0)
+            {
+                if (evil == 0)
+                    evil = rider;
+                sprintf(script, "scooter_ai_%s", game->mLevel08->mBase00 + off3);
+                int *ai = FindPickupDef(script);
+                if (ai != 0)
+                {
+                    int mdl = Action182F88(def[0]);
+                    if (mdl != 0)
+                    {
+                        void *mem = __builtin_new(0x154);
+                        char *target = game->mAgents0C + 0x14;
+                        UnkElem102D68 *agent = func_00106F28__FP14UnkAgent106F28PfT1PcN33P5Vec3ffiiPi(mem, def, mdl, evil, rider, ai, game->mLevel08->mBase00 + off3, game->mLevel08->mBase00 + off3 + 0x48, *(f32 *)(game->mLevel08->mBase00 + off2 + 0xDC8), game->mField10, game->mPlayers14, target);
+                        if (agent != 0)
+                        {
+                            func_00102D68((UnkObj102D68 *)game->mAgents0C, agent, 2);
+                            AddPlayer12F2A8((UnkObj12F2A8 *)game->mPlayers14, *(int *)((char *)agent + 0x110), 1);
+                            func_001B61D8__FP9Obj1B61D8PCcii(game->mLevel08->mTasks20, "aiusepath", (void *)func_0010C108__FiPCcPv, agent);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+static inline void ClearFlags131490(UnkScene131490 *scene, u32 flags)
+{
+    scene->mFlags28 &= ~flags;
+}
+
+// Draws the game: one viewport of the screen for each player in it, and the common scene over the whole screen.
+#ifdef NON_MATCHING
+// 0x00131490: 744 B, 23 lines: order of the stores of the cell size, and registers of the flags mask.
+void func_00131490(UnkObj131490 *game, int width, int height)
+{
+    UnkLevel131490 *level = game->mLevel08;
+    int columns = 0;
+    int rows;
+    int i;
+    for (i = 0; i < GetField98__12UnkObj12F188(game->mPlayers14); i++)
+    {
+        if (func_0012F1B8__FPvi(game->mPlayers14, i) != 0)
+            columns++;
+    }
+    if (columns == 0)
+        columns = 1;
+    if (columns < 3)
+    {
+        rows = 1;
+    }
+    else if (columns < 5)
+    {
+        columns = 2;
+        rows = 2;
+    }
+    else
+    {
+        columns = 1;
+        rows = 1;
+    }
+    int w = width / columns;
+    int h = height / rows;
+    int stepX = w;
+    int stepY = h;
+    level->mScene1C->mFlags28 |= 0x700;
+    do
+    {
+    } while (0);
+    int cell = 0;
+    for (i = 0; i < GetField98__12UnkObj12F188(game->mPlayers14); i++)
+    {
+        if (func_0012F1B8__FPvi(game->mPlayers14, i) != 0)
+        {
+            void *player = GetPlayer12F248__12UnkObj12F248i(game->mPlayers14, i);
+            if (GetSubField1813FDD0__FP12UnkObj13FEB8(game->mFade120) != 0 && GetField98__12UnkObj12F188(game->mPlayers14) == 1)
+            {
+                func_001982D0__Fii(level->mScene1C, GetSubField1813FDD0__FP12UnkObj13FEB8(game->mFade120));
+                func_0013FD80__FiPf(game->mFade120, GetScooterPtr78__6Player(player));
+            }
+            else
+            {
+                func_001982D0__Fii(level->mScene1C, func_00123208__6Player(player));
+            }
+            int row = cell / columns + 1;
+            SetViewport19AE48__Fiiiii(level->mScene1C, stepX * (cell % columns), stepY * (rows - row), w, h);
+            Vec3f pos;
+            func_0012F120__FP13UnkList12F120(game->mPlayers14);
+            func_0012EB98__Fv();
+            DrawListAddQuadArray168E20__Fv();
+            UnkScene131490 *scene = game->mLevel08->mScene1C;
+            if (scene != 0 && (scene->mFlags28 & 1))
+            {
+                char *sky = (char *)scene + 0x2C;
+                if (*(int *)(sky + 0x28) != 0)
+                {
+                    pos.x = 0.0f;
+                    pos.y = 0.0f;
+                    pos.z = 0.0f;
+                    AddToDrawList150FD0__FiPvN21(0x400, (void *)func_0019AE90__Fv, sky, &pos);
+                }
+            }
+            func_0014FD78__Fi(game->mLevel08->mField38);
+            func_00150278__Fi(game->mLevel08->mField34);
+            func_0019AB00(level->mScene1C);
+            func_001223A0(player);
+            level->mScene1C->mFlags28 = level->mScene1C->mFlags28 & 0xFFFFF8FF;
+            data_002659D4 = 1;
+        }
+        cell++;
+    }
+    SetViewport19AE48__Fiiiii(game->mScene18, 0, 0, width, height);
+    game->mScene18->mFlags28 = game->mScene18->mFlags28 & 0xFFFFF8FF;
+    func_0019AB00(game->mScene18);
+}
+#endif
+
+struct UnkIds131778
+{
+    int mIds[5];
+};
+
+static inline void SetState131778(UnkObj131490 *game, int state)
+{
+    game->mState00 = state;
+    game->mStep04 = 0;
+}
+
+// Starts a game: prepares the players, switches off the objects of the level already collected, and sets the clock.
+#ifdef NON_MATCHING
+// 0x00131778: 696 B, 44 lines: the three branches share only the stores of the state.
+void func_00131778(UnkObj131490 *game)
+{
+    UnkLevel131490 *level = game->mLevel08;
+    if (gGameCtx262250->mMode00 == 5)
+        func_001311B0((char *)game, game->mField80);
+    if (func_001556F8__Fv() != 0)
+    {
+        for (int i = 0; i < GetField98__12UnkObj12F188(game->mPlayers14); i++)
+            Action17E4A0__6Player(GetPlayer12F248__12UnkObj12F248i(game->mPlayers14, i));
+    }
+    else
+    {
+        for (int i = 0; i < GetField98__12UnkObj12F188(game->mPlayers14); i++)
+            Action17E490__6Player(GetPlayer12F248__12UnkObj12F248i(game->mPlayers14, i));
+    }
+    if (GetLevelFlag1553C0__Fv() != 0)
+        func_00126708__FPvi(0x92BC6117, 0);
+    if (GetGoalDone155070__Fii(5, gGameCtx262250->mLevel14) != 0)
+        func_00126708__FPvi(0xE18F5057, 0);
+    if (GetGoalDone155070__Fii(1, gGameCtx262250->mLevel14) != 0)
+        func_00126708__FPvi(0xEE7B45FF, 0);
+    int ids[5] = { 0x0DF0F2AF, 0xB03A9E61, 0x6DAC47E4, 0x10DF41BC, 0xCD499839 };
+    for (int i = 0; i < 5; i++)
+    {
+        if (GetLevelBit155438__Fi(i) != 0)
+            func_00126708__FPvi(ids[i], 0);
+    }
+    if (func_00155768__Fv() != 0)
+        func_001BDE60__FPvf(game->mClock20, func_00153960());
+    else
+        func_001BDE60__FPvf(game->mClock20, 0.0f);
+    if (game->mAgents0C != 0)
+        *(u32 *)(game->mAgents0C + 0x24) &= ~1;
+    if (gGameCtx262250->mMode00 == 5)
+    {
+        AddFlags12F190__12UnkObj12F188i(game->mPlayers14, 1);
+        SET_STATE_131A30(game, 3);
+    }
+    else if (level->mFlags04 & 0x10000000)
+    {
+        level->mFlags04 &= ~0x10000000;
+        AddFlags12F190__12UnkObj12F188i(game->mPlayers14, 1);
+        SET_STATE_131A30(game, 3);
+    }
+    else
+    {
+        RemoveFlags12F1A0__12UnkObj12F188i(game->mPlayers14, 1);
+        SET_STATE_131A30(game, 2);
+    }
+    game->mScene18->mFlags28 |= 4;
+    UnkScene131490 *scene = game->mScene18;
+    scene->mField308 = 0;
+    scene->mField30C = 0;
+    scene->mField310 = 0;
+    scene->mField314 = 1.0f;
+}
+#endif

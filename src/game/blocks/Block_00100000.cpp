@@ -1368,3 +1368,120 @@ void *func_00101AA0(void *arg0, int parent, int local, int arg3, int arg4, void 
     } while (0);
     return result;
 }
+
+extern "C" void func_001BB348__Fii(int, int);
+void func_00100E40(char *, f32);
+void func_00102488(char *, int *, f32);
+void func_00102648(char *, int *, f32);
+
+// Advances every object of the list by at most a sixtieth of a second, and frees the ones marked as finished.
+void func_00102338(int list, f32 dt)
+{
+    char *arg0 = (char *)list;
+    if ((*(int *)(arg0 + 0x24) & 1) == 0 && dt != 0.0f)
+    {
+        f32 step = 0.0f;
+        if (dt < 0.016666668f)
+            step = dt;
+        else if (dt > step)
+            step = 0.016666668f;
+        int cycles = (int)(step * *(f32 *)(arg0 + 0x20) * 294912000.0f);
+        func_00102488(arg0, &cycles, dt);
+        func_00102648(arg0, &cycles, dt);
+        for (int i = 0; i < (*(DynArray1BB0D0 **)(arg0 + 0x1C))->GetCount(); i++)
+        {
+            char *elem = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0x1C), i);
+            if (*(int *)(elem + 0x18) & 0x80000000)
+            {
+                if (elem != 0)
+                    FreeObjectPhysicsAndNodes101670(elem, 3);
+                func_001BB348__Fii(*(int *)(arg0 + 0x1C), i);
+                i = 0;
+            }
+            else
+            {
+                func_00100E40(elem, dt);
+            }
+        }
+    }
+}
+
+extern "C" {
+int MemAlloc1BD958__Fi(int);
+int func_00194DE0__Fi(int);
+void func_001F3450__FP12UnkObj1F3450(char *, f32);
+void func_001F3470__FP22IVP_Real_Object_Fields(char *);
+void func_001F48A0__Fi(char *);
+void *memset(void *, int, unsigned int);
+}
+
+struct UnkThrow100C68
+{
+    char mObj00[0x10];
+    f32 mField10;
+    int mPad14;
+    int mFlags18;
+    char mKind1C;
+    char mPad1D[0x43];
+    char *mParams60;
+    char *mOwner64;
+    char *mBall68;
+    int *mParts6C;
+    SoundEffect *mSound70;
+    f32 mField74;
+    f32 mField78;
+};
+
+struct UnkThrowParams100C68
+{
+    char mPad00[2];
+    u8 mNumParts02;
+    char mPad03[5];
+    f32 mField08;
+    char mPad0C[8];
+    f32 mField14;
+    f32 mField18;
+    char mPad1C[0x1C];
+    int mShapes38[3];
+    int mParts44[1];
+};
+
+// Prepares an object that a boss throws: its physics, its particles and its sound.
+void *func_00100C68(void *arg0, void *matrix, void *params, void *owner, int kind)
+{
+    UnkThrow100C68 *obj = (UnkThrow100C68 *)arg0;
+    UnkThrowParams100C68 *par = (UnkThrowParams100C68 *)params;
+    u8 k = kind;
+    obj->mFlags18 = 0;
+    obj->mKind1C = k;
+    obj->mField74 = par->mField08;
+    obj->mParams60 = (char *)par;
+    obj->mOwner64 = (char *)owner;
+    char *def = FindPickupDef__FPCc("objbossattackthrow");
+    func_0014FB08__FPvii((char *)obj, def, 0);
+    obj->mField10 = par->mField18;
+    u8 i;
+    do { i = 0; } while (0);
+    Vec4f rot;
+    MatToQuat1B2DF0__FP5Vec4fPv(&rot, matrix);
+    obj->mBall68 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, (Vec3f *)((char *)matrix + 0x30), &rot, par->mShapes38[k]);
+    func_001F3450__FP12UnkObj1F3450(obj->mBall68, par->mField14);
+    func_001F3470__FP22IVP_Real_Object_Fields(obj->mBall68);
+    *(void **)(obj->mBall68 + 0xA8) = obj;
+    PhysicsClear1F34B0(obj->mBall68, 1);
+    func_001F48A0__Fi(obj->mBall68);
+    int size = par->mNumParts02 * 4;
+    obj->mParts6C = (int *)MemAlloc1BD958__Fi(size);
+    memset(obj->mParts6C, 0, size);
+    obj->mField78 = 0.0f;
+    for (; i < par->mNumParts02; i++)
+    {
+        obj->mParts6C[i] = func_00194DE0__Fi(par->mParts44[i]);
+        f32 *times = (f32 *)par->mParts44[i];
+        obj->mField78 += times[0x44 / 4] + times[0x48 / 4];
+    }
+    obj->mSound70 = new SoundEffect(0, *(f32 *)((char *)owner + 4), (Vec3f *)((char *)matrix + 0x30), 0, 1.0f, 1.0f);
+    obj->mSound70->mFlags2C |= 1;
+    Action103068((int)obj);
+    return obj;
+}

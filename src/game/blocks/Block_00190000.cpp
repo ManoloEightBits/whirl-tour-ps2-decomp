@@ -1075,3 +1075,41 @@ void func_001914A8(char *arg0, int *arg1)
     }
 }
 #endif
+
+void func_001BAE08(u8 *, signed char *);
+
+struct UnkSave191578
+{
+    s16 mField00[3];
+    s16 mField06;
+    char mPad08[0xB8];
+    signed char mTitleC0[0x44];
+    char mIcon104[0x40];
+    char mIcon144[0x40];
+    char mIcon184[0x40];
+    int mPad1C4[0x80];
+};
+extern "C" void *func_001BD558__Fii(int, int);
+extern UnkSave191578 data_002A5660;
+
+// Makes the header of a saved game: the default one with the title and the names of the three icons.
+int func_00191578(UnkSub190C88 *sub, const char *icon1, const char *icon2, const char *icon3)
+{
+    UnkSave191578 *save = (UnkSave191578 *)func_001BD558__Fii(sizeof(UnkSave191578), 6);
+    if (save != 0)
+    {
+        *save = data_002A5660;
+        func_001BAE08((u8 *)func_00190DB8((int)sub), save->mTitleC0);
+        save->mField06 = ((UnkObj190DB0 *)sub)->GetField2C();
+        do { for (u32 i = 0; i < 0x40; i++)
+            save->mIcon104[i] = 0; } while (0);
+        for (u32 i = 0; i < 0x40; i++)
+            save->mIcon144[i] = 0;
+        for (u32 i = 0; i < 0x40; i++)
+            save->mIcon184[i] = 0;
+        strcpy(save->mIcon104, icon1);
+        strcpy(save->mIcon144, icon2);
+        strcpy(save->mIcon184, icon3);
+    }
+    return (int)save;
+}

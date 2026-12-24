@@ -1374,3 +1374,81 @@ void RunTransformation13A118(char *arg0, char *arg1, f32 fparg0)
         }
     }
 }
+
+extern "C" {
+void GetTrickSequenceText1244D0__FPci(char *, int);
+int func_00125E50__FPScUi(int, u32);
+int GetTrickName125940__Fi(int);
+void DrawText19B758__FPv(void *);
+}
+
+struct UnkVec13ACC0
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    void Set(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
+};
+
+struct UnkText13ACC0
+{
+    int mFlags00;
+    UnkVec13ACC0 mPos04;
+    char mPad10[0xC];
+    UnkVec13ACC0 mScale1C;
+    char mPad28[8];
+    char *mText30;
+};
+
+struct UnkScreen13ACC0
+{
+    char mPad00[0x1C];
+    int mTrick1C;
+    UnkText13ACC0 *mText20;
+};
+
+// Draws the panel of a trick: a tinted rectangle, the keys of the trick and its name.
+#ifdef NON_MATCHING
+// 0x0013ACC0: 43 lines: order of the prologue saves and registers of the text pointers and of the position constants.
+void func_0013ACC0(void *arg0)
+{
+    UnkScreen13ACC0 *screen = (UnkScreen13ACC0 *)arg0;
+    char text[0x40];
+    DrawBegin19A640();
+    f32 x = 55.0f;
+    f32 y = 155.0f;
+    glDisable(0xB44);
+    glEnable(0xBE2);
+    glEnable(0xDE1);
+    glColor4f(0.0f, 0.0f, 1.0f, 0.5f);
+    glBindTexture(0xDE1, 0xCB3C4813);
+    glBegin(5);
+    glTexCoord2f(0.0f, 0.0f);
+    glVertex3f(25.0f, 25.0f, 0.0f);
+    glTexCoord2f(1.0f, 0.0f);
+    glVertex3f(825.0f, 25.0f, 0.0f);
+    glTexCoord2f(0.0f, 1.0f);
+    glVertex3f(25.0f, 273.88885f, 0.0f);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex3f(825.0f, 273.88885f, 0.0f);
+    glEnd();
+    glDisable(0xDE1);
+    glDisable(0xBE2);
+    glEnable(0xB44);
+    GetTrickSequenceText1244D0__FPci(text, func_00125E50__FPScUi(*(int *)((char *)gGameCtx262250 + 0x334), screen->mTrick1C));
+    screen->mText20->mPos04.Set(x, y, 0.0f);
+    screen->mText20->mScale1C.Set(1.5f, 1.5f, 1.5f);
+    screen->mText20->mText30 = text;
+    DrawText19B758__FPv(screen->mText20);
+    f32 x2 = 50.0f;
+    f32 y2 = 248.88885f;
+    const char *format = (const char *)GetText151D40(0x10C);
+    sprintf(text, format, GetTrickName125940__Fi(screen->mTrick1C));
+    screen->mText20->mFlags00 &= ~2;
+    screen->mText20->mPos04.Set(x, y, 0.0f);
+    screen->mText20->mScale1C.Set(0.5f, 0.5f, 0.5f);
+    screen->mText20->mText30 = text;
+    DrawText19B758__FPv(screen->mText20);
+    DrawEnd19A6B0();
+}
+#endif

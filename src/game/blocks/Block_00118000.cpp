@@ -678,3 +678,314 @@ void func_0011A608(void *arg0, int part)
     }
 }
 #endif
+
+struct UnkObj119350
+{
+    char mPad00[0x50];
+    int mPlayer50;
+};
+
+struct UnkBone119350
+{
+    char mPad00[0x1D];
+    u8 mFlags1D;
+};
+
+extern "C" {
+int GetField44__13AnimPlayer1B8(int);
+int GetField3C__13AnimPlayer1B8(int);
+int Action1B6958__13AnimPlayer1B8i(int);
+UnkBone119350 *SkelGetEntryA1B6960__FPvi(int, int);
+f32 sqrtf(f32);
+}
+
+// Centre of the bones of an animated model (all of them, or only those without the flags 0xE0) and the distance from it
+// to the furthest one.
+#ifdef NON_MATCHING
+// 0x00119350: only the scale: register of the count and order of the division.
+void func_00119350(int model, f32 *centre, f32 *radius, int all)
+{
+    UnkObj119350 *obj = (UnkObj119350 *)model;
+    int count = 0;
+    int i;
+    centre[0] = 0.0f;
+    centre[1] = 0.0f;
+    centre[2] = 0.0f;
+    f32 *pos = (f32 *)(GetField44__13AnimPlayer1B8(obj->mPlayer50) + 0x30);
+    for (i = 0; i < Action1B6958__13AnimPlayer1B8i(obj->mPlayer50); i++)
+    {
+        if (all != 0 || (SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(obj->mPlayer50), i)->mFlags1D & 0xE0) != 0xE0)
+        {
+            ((Vec3f *)centre)->Set(centre[0] + pos[0], centre[1] + pos[1], centre[2] + pos[2]);
+            count++;
+            pos += 16;
+        }
+    }
+    f32 scale = 1.0f / (f32)count;
+    centre[0] *= scale;
+    centre[1] *= scale;
+    centre[2] *= scale;
+    f32 *bone = (f32 *)(GetField44__13AnimPlayer1B8(obj->mPlayer50) + 0x30);
+    *radius = 0.0f;
+    for (i = 0; i < Action1B6958__13AnimPlayer1B8i(obj->mPlayer50); i++)
+    {
+        if (all != 0 || (SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(obj->mPlayer50), i)->mFlags1D & 0xE0) != 0xE0)
+        {
+            Vec3f d;
+            d.Set(bone[0] - centre[0], bone[1] - centre[1], bone[2] - centre[2]);
+            f32 dist = d.x * d.x + d.y * d.y + d.z * d.z;
+            if (*radius < dist)
+                *radius = dist;
+            bone += 16;
+        }
+    }
+    *radius = sqrtf(*radius);
+}
+#endif
+
+struct UnkPart1B9260
+{
+    f32 mMtx00[16];
+    int mModel40;
+    u16 mBone44;
+};
+
+struct UnkExtra1198B8
+{
+    u8 mBone;
+    char mPad01[3];
+    int mModel;
+};
+
+struct UnkDef1198B8
+{
+    char mPad00[0x80];
+    u32 mCount80;
+    UnkExtra1198B8 mExtras84[2];
+    int mHas94;
+    UnkSlot11A608 mStates98[6];
+    int mHasC8;
+    UnkSlot11A608 mStatesCC[1];
+};
+
+struct UnkObj1198B8
+{
+    UnkDef1198B8 *mDef00;
+    void *mModels04[3];
+    int mHas10[6];
+    int mParts28[6];
+    int mTexture40;
+    int mTextures44[2];
+    int mFlags4C;
+    int mPlayer50;
+    char mPad54[0x2C];
+    int mState80;
+    int mState84;
+};
+
+extern "C" {
+void func_00196160__Fv(int);
+void func_001961B0__Fv(void *, int);
+int GetField2__12UnkObj1B91D8(int);
+UnkPart1B9260 *func_001B9260__Fii(int, int);
+}
+
+// Draws an animated model at a level of detail: its materials, its skin, the parts fixed to bones and the extra models.
+void func_001198B8(UnkObj1198B8 *obj, u32 part)
+{
+    if (obj->mDef00->mHas94 != 0)
+    {
+        void *model = obj->mModels04[part];
+        if (model != 0)
+        {
+            void *entries = obj->mDef00->mStates98[obj->mState80].mSecond;
+            if (entries != 0)
+                SetAllEntries196430(model, entries);
+        }
+    }
+    if (obj->mDef00->mHasC8 != 0)
+    {
+        for (u32 i = 0; i < obj->mDef00->mCount80; i++)
+        {
+            void *model = (void *)obj->mDef00->mExtras84[i].mModel;
+            if (model != 0)
+            {
+                void *entries = obj->mDef00->mStatesCC[obj->mState84].mSecond;
+                if (entries != 0)
+                    SetAllEntries196430(model, entries);
+            }
+        }
+    }
+    int bones = GetField44__13AnimPlayer1B8(obj->mPlayer50);
+    u32 lod = part < 4 ? part : 3;
+    if (obj->mModels04[lod] != 0 && obj->mHas10[lod] != 0)
+        func_001961B0__Fv(obj->mModels04[lod], obj->mTextures44[obj->mTexture40]);
+    int parts = obj->mParts28[part];
+    if (parts != 0)
+    {
+        for (int i = 0; i < GetField2__12UnkObj1B91D8(parts); i++)
+        {
+            UnkPart1B9260 *p = func_001B9260__Fii(parts, i);
+            if (p->mModel40 != 0)
+            {
+                glPushMatrix();
+                glMultMatrixf((f32 *)(bones + p->mBone44 * 64));
+                glMultMatrixf(p->mMtx00);
+                func_00196160__Fv(p->mModel40);
+                glPopMatrix();
+            }
+        }
+    }
+    if (obj->mFlags4C & 1)
+    {
+        for (u32 i = 0; i < obj->mDef00->mCount80; i++)
+        {
+            UnkExtra1198B8 *extra = &obj->mDef00->mExtras84[i];
+            glPushMatrix();
+            glMultMatrixf((f32 *)(bones + extra->mBone * 64));
+            func_00196160__Fv(extra->mModel);
+            glPopMatrix();
+        }
+    }
+}
+
+struct UnkPair118478
+{
+    int mFirst;
+    int mSecond;
+};
+
+struct UnkModel118478
+{
+    char mPad00[2];
+    u16 mFlags02;
+    char mPad04[0xC];
+    f32 mField10;
+};
+
+struct UnkDef118478
+{
+    int mField00;
+    UnkPair118478 mIds04[2];
+};
+
+struct UnkModels118478
+{
+    UnkModel118478 *mFirst;
+    UnkModel118478 *mSecond;
+};
+
+struct UnkObj118478
+{
+    char mPad00[0x18];
+    int *mNode18;
+    UnkDef118478 *mDef1C;
+    int mField20;
+    int mField24;
+    Vec3f mVec28;
+    UnkModels118478 mModels34[2];
+    UnkModel118478 *mModel44;
+    u8 mField48;
+    u8 mField49;
+    u16 mFlags4A;
+    u16 mField4C;
+    u16 mField4E;
+    f32 mField50;
+    int mField54;
+    int mPhys58;
+    int mCtrl5C;
+};
+
+struct UnkParams118478
+{
+    Vec3f mVec00;
+    f32 mPad0C;
+    Vec3f mVec10;
+    f32 mPad1C;
+    f32 mField20;
+    f32 mField24;
+    f32 mPad28[2];
+    Vec3f mVec30;
+    f32 mPad3C;
+    f32 mField40;
+    f32 mPad44[3];
+};
+
+struct UnkObjDef;
+extern "C" {
+UnkModel118478 *FindResourceOfType8_1263D0__Fi(int);
+int *CreateObj3C191DD8__Ffff(f32, f32, f32);
+void func_00118C78(void *, int);
+UnkObjDef *FindPickupDef__FPCc(const char *);
+void func_0014FB08__FPvii(void *, UnkObjDef *, int);
+int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(UnkObjDef *, void *, void *, int);
+void func_00117D30__FP21UnkMotionParams117D30(void *);
+int InitMotionCtrl117DC0__FPcT0PCc(void *, int, void *);
+void *__builtin_new(u32);
+}
+
+// Constructor of the attack object of the bosses (0x60 bytes): its two models, its physics object and the controller that
+// moves it.
+#ifdef NON_MATCHING
+// 0x00118478: order of the stores of three groups.
+UnkObj118478 *func_00118478(UnkObj118478 *obj, UnkDef118478 *def, int arg2, int arg3)
+{
+    Vec4f quat;
+    UnkParams118478 params;
+    obj->mPhys58 = 0;
+    obj->mCtrl5C = 0;
+    obj->mFlags4A = 0;
+    obj->mField54 = 0;
+    obj->mVec28.Set(0.0f, 0.0f, 0.0f);
+    obj->mField49 = 0;
+    for (u8 i = 0; i < 2; i++)
+    {
+        obj->mModels34[i].mFirst = FindResourceOfType8_1263D0__Fi(def->mIds04[i].mFirst);
+        obj->mModels34[i].mSecond = FindResourceOfType8_1263D0__Fi(def->mIds04[i].mSecond);
+    }
+    if (obj->mModels34[0].mFirst == 0 && obj->mModels34[0].mSecond == 0)
+        obj->mFlags4A |= 0x40;
+    obj->mField20 = arg2;
+    obj->mDef1C = def;
+    obj->mField24 = arg3;
+    obj->mField48 = 0;
+    obj->mField4C = 0;
+    obj->mField4E = 0;
+    obj->mField50 = 0.0f;
+    obj->mModel44 = 0;
+    UnkModel118478 *model = obj->mModels34[0].mFirst;
+    if (model != 0 || (model = obj->mModels34[0].mSecond) != 0)
+    {
+        obj->mModel44 = model;
+        obj->mField50 = model->mField10;
+    }
+    obj->mNode18 = CreateObj3C191DD8__Ffff(0.0f, 0.0f, 0.0f);
+    *obj->mNode18 = 2;
+    func_00118C78(obj, 0);
+    func_00118E40(obj, 0);
+    UnkObjDef *phys = FindPickupDef__FPCc("objanimcam");
+    func_0014FB08__FPvii(obj, phys, 0);
+    do
+    {
+        quat.x = 0.0f;
+        quat.y = 0.0f;
+        quat.z = 0.0f;
+        quat.w = 1.0f;
+    } while (0);
+    obj->mPhys58 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(phys, obj->mNode18 + 4, &quat, 0);
+    func_00117D30__FP21UnkMotionParams117D30(&params);
+    params.mVec00.Set(0.15f, 0.15f, 0.15f);
+    do
+    {
+        params.mField20 = 1.0f;
+        params.mField24 = 1.0f;
+        params.mField40 = 1.0f;
+    } while (0);
+    params.mVec10.Set(1.0f, 1.0f, 1.0f);
+    params.mVec30.Set(120000.0f, 120000.0f, 120000.0f);
+    obj->mCtrl5C = InitMotionCtrl117DC0__FPcT0PCc(__builtin_new(0x90), obj->mPhys58, &params);
+    if (obj->mModel44 != 0 && ((obj->mModel44->mFlags02 & 0xC) >> 2) == 1)
+        obj->mFlags4A |= 0x10;
+    return obj;
+}
+#endif

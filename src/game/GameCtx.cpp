@@ -1292,3 +1292,240 @@ int LoadGame154400(GameSave *save)
     gGameCtx262250->mField5A8 = save->mField1348;
     return 1;
 }
+
+void ResetAllTrickStates154FD8();
+void SaveOptions156200();
+void SetPlayerPad155F80(int, int);
+const int *GetCharacterTextIds155F30();
+
+// What BGMInfo::mName00 points to, only the field that says that the track is locked at the start.
+struct UnkTrackDef152770
+{
+    char mPad00[0x70];
+    int mLocked70;
+};
+
+// Starts a new game for a player: nothing unlocked but the first character, scooter and costume, and the default options.
+void func_00152770(const char *name)
+{
+    int i;
+    int player;
+    strcpy(gGameCtx262250->mName1E8, name);
+    ResetAllTrickStates154FD8();
+    gGameCtx262250->mMaxLevel39C = 0;
+    gGameCtx262250->mCharacterCount50C = 0;
+    for (int i = 0; i < 8; i++)
+    {
+        gGameCtx262250->mLevelFlags3A0[i] = 0;
+        gGameCtx262250->mLevels228[i].mGoals00 = 0;
+        for (int j = 0; j < 7; j++)
+            gGameCtx262250->mLevels228[i].mGoalDone04[j] = 0;
+        for (int j = 0; j < 5; j++)
+            gGameCtx262250->mLevelBits3C0[i][j] = 0;
+        for (int j = 0; j < 20; j++)
+            gGameCtx262250->mScooterParts3E8[i][j] = 0;
+        gGameCtx262250->mScooterPartsTotal488 = 0;
+        gGameCtx262250->mBonusOpen4B4[i] = 0;
+        gGameCtx262250->mBonusWon4D4[i] = 0;
+        gGameCtx262250->mRaceOpen52C[i] = 0;
+    }
+    gGameCtx262250->mField54C = 0;
+    for (i = 0; i < 1; i++)
+        gGameCtx262250->mCharacterOpen510[i] = 1;
+    for (i = 1; i < 7; i++)
+        gGameCtx262250->mCharacterOpen510[i] = 0;
+    for (i = 0; i < 7; i++)
+    {
+        for (int j = 0; j < 5; j++)
+            gGameCtx262250->mCostumeOpen550[i][j] = 0;
+        gGameCtx262250->mCostumeOpen550[i][0] = 1;
+    }
+    for (int i = 0; i < 10; i++)
+    {
+        gGameCtx262250->mScootersUnlocked48C[i] = 0;
+        for (int j = 0; j < 5; j++)
+            gGameCtx262250->mScooterColors573[i][j] = 0;
+        gGameCtx262250->mScooterColors573[i][0] = 1;
+    }
+    gGameCtx262250->mScootersUnlocked48C[0] = 1;
+    for (i = 0; i < gGameCtx262250->mNumTracks50; i++)
+    {
+        gGameCtx262250->mBGMTable384[i].mUnlocked05 = ((UnkTrackDef152770 *)gGameCtx262250->mBGMTable384[i].mName00)->mLocked70 == 0;
+        gGameCtx262250->mBGMTable384[i].mFlag04 = gGameCtx262250->mBGMTable384[i].mUnlocked05;
+    }
+    gGameCtx262250->mTrack4C = -1;
+    gGameCtx262250->mField120 = 0;
+    for (int i = 0; i < 7; i++)
+        gGameCtx262250->mArr104[i] = 0;
+    for (int i = 0; i < 6; i++)
+    {
+        gGameCtx262250->mArr4F4[i] = 0;
+        gGameCtx262250->mArr1C4[i] = 0;
+    }
+    gGameCtx262250->mArr4F4[0] = 1;
+    for (player = 0; player < 10; player++)
+    {
+        gGameCtx262250->mCharacter288[player] = 0;
+        gGameCtx262250->mScooterModel2D8[player] = 0;
+        gGameCtx262250->mArr2B0[player] = 0;
+        gGameCtx262250->mArr2E4[player] = 0;
+        gGameCtx262250->mArr30C[player] = 0;
+    }
+    gGameCtx262250->mField360 = 1;
+    gGameCtx262250->mField364 = 1;
+    SetPadFlags154E00(1);
+    gGameCtx262250->mVersusTime = 4;
+    gGameCtx262250->mField36C = 1;
+    gGameCtx262250->mVersusDegradation = 0;
+    gGameCtx262250->mFxVolume = 1.0f;
+    gGameCtx262250->mMusicVolume = 1.0f;
+    gGameCtx262250->mInGameMusic = 1;
+    SaveOptions156200();
+    for (int i = 0; i < 5; i++)
+        gGameCtx262250->mFlags388[i] = 0;
+    for (player = 0; player < 10; player++)
+        SetPlayerPad155F80(player, player % 4);
+    gGameCtx262250->mField5A8 = 0;
+}
+
+struct GameCtxEvents152DA8
+{
+    GameCtxEvent124 mEvents[9];
+};
+
+// Writes the two lines of the next message to show (what was unlocked, or the next event) and removes it from the list.
+// Returns 0 when there is none.
+extern "C" int func_00152DA8(char *title, char *text)
+{
+    int i = 0;
+    int found = 0;
+    while (i < 7 && !found)
+    {
+        if (gGameCtx262250->mArr104[i] != 0)
+            found = 1;
+        else
+            i++;
+    }
+    if (found)
+    {
+        gGameCtx262250->mArr104[i] = 0;
+        switch (i)
+        {
+        case 0:
+            strcpy(title, GetText151D40(0x8A));
+            break;
+        case 1:
+            strcpy(title, GetText151D40(0x8B));
+            break;
+        case 2:
+            strcpy(title, GetText151D40(0x8C));
+            break;
+        case 3:
+            strcpy(title, GetText151D40(0x8D));
+            break;
+        case 4:
+            break;
+        case 5:
+            strcpy(title, GetText151D40(0x8E));
+            break;
+        case 6:
+            strcpy(title, GetText151D40(0x92));
+            break;
+        default:
+            strcpy(title, "This is a bug!");
+            break;
+        }
+        *text = 0;
+        return 1;
+    }
+    if (gGameCtx262250->mField120 != 0)
+    {
+        sprintf(title, GetText151D40(0x8F), gGameCtx262250->mEvents124[0].mField0C);
+        if (gGameCtx262250->mEvents124[0].mField00 != 0)
+            sprintf(text, GetText151D40(0x90), GetText151D40(GetCharacterTextIds155F30()[gGameCtx262250->mEvents124[0].mField04]));
+        else
+            sprintf(text, GetText151D40(0x91), gGameCtx262250->mEvents124[0].mField04 + 1);
+        *(GameCtxEvents152DA8 *)&gGameCtx262250->mEvents124[0] = *(GameCtxEvents152DA8 *)&gGameCtx262250->mEvents124[1];
+        gGameCtx262250->mField120--;
+        return 1;
+    }
+    return 0;
+}
+
+// Goes to the next track of the playlist that is on and returns its name, or 0 if there is none.
+#ifdef NON_MATCHING
+// 0x00153360: same shape as 0x00153408; the game keeps a zero in a register for the division test.
+const char *func_00153360()
+{
+    if (gGameCtx262250->mNumTracks50 == 0)
+        return 0;
+    GameCtx *ctx = gGameCtx262250;
+    int count = ctx->mNumTracks50;
+    BGMInfo *table = ctx->mBGMTable384;
+    int tries = 0;
+    while (tries <= count)
+    {
+        ctx->mTrack4C = (ctx->mTrack4C + 1) % count;
+        tries++;
+        if (table[ctx->mTrack4C].mFlag04 != 0)
+        {
+            if (tries <= gGameCtx262250->mNumTracks50)
+                return gGameCtx262250->mBGMTable384[gGameCtx262250->mTrack4C].mName00;
+            break;
+        }
+    }
+    return 0;
+}
+#endif
+
+// The same, going back.
+#ifdef NON_MATCHING
+// 0x00153408: 8 lines: the first exit of the loop goes to the last return in the game, and a zero is kept in a register.
+const char *func_00153408()
+{
+    if (gGameCtx262250->mNumTracks50 == 0)
+        return 0;
+    do
+    {
+    } while (0);
+    GameCtx *ctx = gGameCtx262250;
+    int count = ctx->mNumTracks50;
+    BGMInfo *table = ctx->mBGMTable384;
+    int back = count - 1;
+    int tries = 0;
+    goto next;
+    do
+    {
+        if (tries > count)
+            return 0;
+    next:
+        ctx->mTrack4C = (ctx->mTrack4C + back) % count;
+        tries++;
+    } while (table[ctx->mTrack4C].mFlag04 == 0);
+    if (tries > gGameCtx262250->mNumTracks50)
+        return 0;
+    return gGameCtx262250->mBGMTable384[gGameCtx262250->mTrack4C].mName00;
+}
+#endif
+
+// Unlocks all the characters with their costumes, and the tricks of each level for the ten players.
+void func_00153AD8()
+{
+    for (int i = 0; i < 7; i++)
+    {
+        gGameCtx262250->mCharacterOpen510[i] = 1;
+        for (int j = 0; j < 5; j++)
+            gGameCtx262250->mCostumeOpen550[i][j] = 1;
+    }
+    gGameCtx262250->mCharacterCount50C = 6;
+    for (int i = 0; i < 10; i++)
+        gGameCtx262250->mArr30C[i] = gGameCtx262250->mCharacterCount50C;
+    for (int i = 0; i < 8; i++)
+    {
+        if (data_002A2C98[i] >= 0)
+        {
+            for (int j = 0; j < 10; j++)
+                gGameCtx262250->mObjs334[j]->Action124A28(data_002A2C98[i]);
+        }
+    }
+}
