@@ -1663,8 +1663,6 @@ void CopyStruct195A30(void *arg0, void *arg1)
 }
 
 // Default values of the state of the scene: fog, ambient light and the depth range.
-#ifdef NON_MATCHING
-// 0x00195810: only the place of the first store and of the two addresses of the vectors.
 void func_00195810(UnkObj195810 *obj)
 {
     obj->mField00 = 0;
@@ -1701,7 +1699,6 @@ void func_00195810(UnkObj195810 *obj)
     } while (0);
     obj->mField100 = 1;
 }
-#endif
 
 static inline void CopyVec197F60(Vec3f *dst, const Vec3f *src)
 {

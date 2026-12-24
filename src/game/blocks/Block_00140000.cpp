@@ -1420,15 +1420,13 @@ int PlayVagStream142EB8(const char *name, int, f32 left, f32 right)
 
 int func_001420E0(UnkObj1420E0 *, SoundEffect *); // 0x001420E0
 
-#ifdef NON_MATCHING
-// 0x001423A0: $s2/$s0 register allocation on inlined data_0025E5DC check.
 int func_001423A0(void *arg0)
 {
     if (data_0025E5DC == 0)
         data_0025E5DC = func_00142260(__builtin_new(0x210));
+    do { } while (0);
     return func_001420E0((UnkObj1420E0 *)data_0025E5DC, (SoundEffect *)arg0);
 }
-#endif
 
 void LoadSound141148(int arg0, UnkSrc143438 *arg1, int arg2)
 {

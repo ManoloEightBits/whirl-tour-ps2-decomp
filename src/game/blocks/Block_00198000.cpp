@@ -1436,19 +1436,16 @@ void func_0019F738(u8 r, u8 g, u8 b, u8 a, int x, int y, int step)
 
 extern u64 data_002B3578; // data_002B2530.mZBuf1048
 
-#ifdef NON_MATCHING
-// 0x0019DAC0: puts in the chain the blending, the alpha and depth tests and the depth buffer of the render state
-// NON_MATCHING: 2 of 88 instructions change places: the or of mAlphaRef and the or of 0x10000. Tried the orders of the locals and of the terms.
 void func_0019DAC0(int blend)
 {
     s64 ate = data_00267140.mAlphaTestEnabled != 0;
-    u32 zmsk = data_00267140.mDepthMask == 0;
-    s64 func = (s64)data_00267140.mAlphaFunc << 1;
     s64 ref = (s64)data_00267140.mAlphaRef << 4;
+    u32 zmsk = data_00267140.mDepthMask == 0;
+    u64 alphaTest = (u64)ate | ((s64)data_00267140.mAlphaFunc << 1) | ref;
     u64 depth = ((u64)(u32)(data_00267140.mDepthTestEnabled + 1) << 17) | 0x10000;
-    u64 zbuf = 0x1000000 | (s64)(int)(data_002B3578 & 0x1FF) | ((s64)zmsk << 32);
-    u64 test = ((u64)ate | func | ref) | depth;
+    u64 test = alphaTest | depth;
     u64 alpha;
+    u64 zbuf = 0x1000000 | (s64)(int)(data_002B3578 & 0x1FF) | ((s64)zmsk << 32);
     switch ((u32)blend)
     {
     case 0:
@@ -1475,7 +1472,6 @@ void func_0019DAC0(int blend)
     *data_002670A0.mPtr08++ = zbuf;
     *data_002670A0.mPtr08++ = 0x4EULL;
 }
-#endif
 
 struct UnkObj19DC20
 {

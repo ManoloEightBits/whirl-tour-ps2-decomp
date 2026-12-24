@@ -1423,8 +1423,6 @@ inline void PointSpeed1D8760(const char *core, const void *p, f32 *out)
     out[2] = z;
 }
 
-#ifdef NON_MATCHING
-// 0x001D8760: still differs from the game.
 void func_001D8760(const char *arg0, const char *arg1, const void *arg2, const void *arg3, f32 *arg4)
 {
     if (arg0 != 0 && !IsFixed1D8760(arg0))
@@ -1440,14 +1438,14 @@ void func_001D8760(const char *arg0, const char *arg1, const void *arg2, const v
         VuCross(&c, spin, arg3);
         VuDotRows(arg1 + 0x100, &c, out);
         v.x += speed[0];
+        f32 z = speed[2];
         v.y += speed[1];
-        v.z += speed[2];
+        v.z += z;
         arg4[0] -= v.x;
         arg4[1] -= v.y;
         arg4[2] -= v.z;
     }
 }
-#endif
 
 void func_001D88F0(const char *arg0, const char *arg1, const void *arg2, const void *arg3, const f32 *arg4, const void *arg5, const f32 *arg6, const void *arg7, f32 *arg8)
 {

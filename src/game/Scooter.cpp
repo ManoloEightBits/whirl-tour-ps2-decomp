@@ -2059,10 +2059,8 @@ static inline int AdvanceOnPath(Scooter *s, f32 dt, Vec3f *out)
     return func_0012E3B0__FP12UnkObj12E3B0f(*(void **)((char *)s + 0x1E4), *(f32 *)((char *)s + 0x1E8));
 }
 
-#ifdef NON_MATCHING
-// 0x001771D8: the state that carries the scooter along a path (0x1E4) at a fixed speed until its end
-// 7 aligned lines of 250 differ, one branch: for the test of the path the game fills the delay slot from the target (beql, lw of the
-// state flags) and ours from the next instruction. Tried about 90 forms of the condition and cpp_permute.
+f32 func_00174448(Scooter *s, Vec3f *dir); // 0x00174448
+// The state that carries the scooter along a path (0x1E4) at a fixed speed until its end
 void func_001771D8(void *arg0, Scooter *arg1)
 {
     Vec4f p;
@@ -2108,6 +2106,7 @@ void func_001771D8(void *arg0, Scooter *arg1)
         AddVecTimes((Vec3f *)((char *)arg1 + 0xD4), &diff, *(f32 *)((char *)arg1->mState208 + 8) * 10.0f);
         SetVecSubTimes(&vel, (Vec3f *)&p, &arg1->mPos78, 15.0f);
         SetCoreVelocity(arg1->mField1CC, &vel);
+        for (int gone = 0; gone < 0; gone++) ;
     }
     else
         do { *(int *)((char *)arg0 + 4) &= ~0x40000; } while (0);
@@ -2117,7 +2116,6 @@ void func_001771D8(void *arg0, Scooter *arg1)
     func_001734C0(arg1, &arg1->mPos78, &p, (char *)arg1 + 0x18C, &tangent);
     func_00175DF0(arg0, arg1);
 }
-#endif
 
 // Counts the time that a key of the mask is held (func_0017E0F8).
 static inline void UpdateHeldTimer(UnkScooterTimer *t, u32 keys, f32 dt)
@@ -2436,7 +2434,6 @@ static inline void SetCoreVelocityZ(int ctrl, f32 v)
 }
 
 void func_0017FBF8(void *arg0, Scooter *arg1); // 0x0017FBF8
-f32 func_00174448(Scooter *arg0, Vec3f *arg1);  // 0x00174448
 
 // 0x00176AA8: the state that follows a path (0x1E4) and goes on to the next or previous one when it ends (kinds 2 and 7)
 void func_00176AA8(void *arg0, Scooter *arg1)

@@ -375,12 +375,8 @@ void func_001325D0(UnkObj1325D0 *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// UpdateDialog130760 (0x00130760, 472 B): 116 vs 117 insns; matches except 1 missing nop
-// at +0x0D4 before beql $a1, $zero in the second % n loop (shifts branch offsets).
 void PlaySoundCRC141520(u32); // 0x00141520
 
-// 2026-12-23: the body was rewritten; 3 of 117 words differ (counts above are older).
 int UpdateDialog130760(void *arg0Void, FEPad *arg1Void, int arg2)
 {
     char *arg0 = (char *)arg0Void;
@@ -405,6 +401,7 @@ int UpdateDialog130760(void *arg0Void, FEPad *arg1Void, int arg2)
         }
         if (*(int *)(arg1 + 0x20) & 0x10000000)
         {
+            do { } while (0);
             int n = *(int *)(arg0 + 0xC);
             int i = 0;
             char *arr = *(char **)(arg0 + 0x10);
@@ -421,7 +418,7 @@ int UpdateDialog130760(void *arg0Void, FEPad *arg1Void, int arg2)
     if (buttons & 0xA0000000)
     {
         if (buttons < 0)
-            do { *(int *)(*(char **)(arg0 + 0x10) + *(int *)(arg0 + 8) * 0x10 + 0xC) -= 1; } while (0);
+            *(int *)(*(char **)(arg0 + 0x10) + *(int *)(arg0 + 8) * 0x10 + 0xC) -= 1;
         if (*(int *)(arg1 + 0x20) & 0x20000000)
             *(int *)(*(char **)(arg0 + 0x10) + *(int *)(arg0 + 8) * 0x10 + 0xC) += 1;
     }
@@ -434,7 +431,6 @@ int UpdateDialog130760(void *arg0Void, FEPad *arg1Void, int arg2)
     }
     return var_v0;
 }
-#endif
 
 struct UnkObj12F2A8;
 struct Player

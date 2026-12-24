@@ -1661,8 +1661,6 @@ void func_001BBBE8()
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x001B99C8: 17/51 diffs — double NULL check after MemAlloc1BD958(0xC) (new + caller check).
 void func_001B99C8(int arg0, int arg1, void *arg2)
 {
     Table1B9978 *t = (Table1B9978 *)arg0;
@@ -1678,7 +1676,8 @@ void func_001B99C8(int arg0, int arg1, void *arg2)
         n = n->mNext;
     }
     Node1B9978 *node = (Node1B9978 *)MemAlloc1BD958(0xC);
-    if (node != NULL)
+    int failed = node == NULL;
+    if (!failed)
     {
         node->mKey = (unsigned int)arg1;
         node->mValue = (int)arg2;
@@ -1690,7 +1689,6 @@ void func_001B99C8(int arg0, int arg1, void *arg2)
         t->mBuckets[idx] = node;
     }
 }
-#endif
 
 int func_001BB778(const char *arg0)
 {

@@ -677,23 +677,21 @@ extern int data_0027B400;
 extern int data_0027B410[];
 
 // Starts the sound: clears the 48 voices and the four volumes, and binds to the sound program of the IOP.
-#ifdef NON_MATCHING
-// 0x001A5818: registers of the addresses of the first loop.
 int func_001A5818()
 {
     int i;
     data_0027B400 = 0;
     for (i = 0; i < 0x30; i++)
     {
+        data_002795C8[i] = 0;
         data_00279420[i] = 0;
         data_00279480[i] = 0;
         data_002792A0[i] = 0;
-        data_00279360[i] = 0;
-        data_002794E0[i] = 0;
-        data_002795C8[i] = 0;
         data_00279658[i] = 0;
         data_002795F8[i] = 0;
         data_00279270[i] = 0;
+        data_00279360[i] = 0;
+        data_002794E0[i] = 0;
         data_00279240[i] = 0xFF;
     }
     for (i = 0; i < 4; i++)
@@ -710,13 +708,14 @@ int func_001A5818()
             while (1)
                 ;
         }
-        i = 10000;
+        do {
+            i = 10000;
+        } while (0);
         while (i--)
             ;
     } while (data_0027B410[9] == 0);
     return 1;
 }
-#endif
 
 extern int data_0027920C;
 extern u8 data_002791E0;

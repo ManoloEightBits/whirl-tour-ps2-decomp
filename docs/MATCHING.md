@@ -1425,3 +1425,13 @@ From the twenty-sixth round:
 - **`lw` and `mtc1` where a conversion is expected:** `IntToFloat()` of `common/ftoi.h` (`0x00197D98`).
 - **A local array of pointers to strings** compiles the same but `rebuild.py` cannot confirm it: copy a `const` struct declared at the game's address (`0x00129A58`). A `case` with
   only `break;` is seen there too (`0x00152DA8`, case 4).
+
+From the twenty-seventh round (forms the overnight search found):
+
+- **A mask in a local:** `int mask = 0xFEFFFFFF; mFlags20 &= mask;` changes the order of the load of the constant (`0x00106D10`).
+- **An empty `do { } while (0);`** before a loop, after an inlined test or at the end of a branch moves a `nop`, a register or a delay slot
+  (`0x00130760`, `0x001423A0`); in two functions only an empty loop with a variable works (`0x001771D8`, `0x00135D98`).
+- **One pointer variable for two uses:** the vertex read before the loop and the one read inside it are the same variable (`0x00212508`).
+- **Chained zeros** (`a = b = 0;`) with the group in `do { } while (0)` where a run of stores had two saved registers exchanged (`0x001BC6A8`).
+- **A value used twice, read again from memory:** `arg0[0] *= s;` with `x` already in a local (`0x0020C0D0`).
+- **Reused temporaries** instead of one per swapped pair (`0x001C5C68`).

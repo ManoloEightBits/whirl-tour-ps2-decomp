@@ -2523,8 +2523,6 @@ struct UnkObj1BC6A8
     char pad38[0x8];
 };
 
-#ifdef NON_MATCHING
-// 0x001BC6A8: 16/85 diffs — $s4/$s5 reg swap and constructor field store scheduling.
 void *func_001BC6A8(void (*arg0)(), int arg1)
 {
     if (data_0027B6BC == 0)
@@ -2544,23 +2542,21 @@ void *func_001BC6A8(void (*arg0)(), int arg1)
     UnkObj1BC6A8 *obj = (UnkObj1BC6A8 *)MemAllocAligned1BD558(arg1 + 0x40, 6);
     if (obj != NULL)
     {
-        obj->mField04 = 0;
-        obj->mField00 = 0;
-        obj->mField10 = 0;
-        obj->mField1C = 0;
-        obj->mField24 = 0;
-        obj->mField14 = (arg1 == 0) ? NULL : (void *)((char *)obj + 0x40);
-        obj->mField18 = 0x7D0;
-        ListInit1BD228(obj->mField2C);
-        obj->mFunc08 = arg0;
-        obj->mField0C = 0;
-        obj->mField20 = 0;
+        obj->mField00 = obj->mField04 = 0;
+        do {
+            obj->mField14 = (!arg1) ? NULL : (void *)((char *)obj + 0x40);
+            obj->mField18 = 0x7D0;
+            obj->mField10 = 0;
+            obj->mField24 = obj->mField1C = 0;
+            ListInit1BD228(obj->mField2C);
+            obj->mFunc08 = arg0;
+            obj->mField20 = obj->mField0C = 0;
+        } while (0);
         func_001BCF10(data_0027B6B8, obj);
     }
     func_001BCF08((int *)data_0027B6B8, prev);
     return obj;
 }
-#endif
 
 struct PathDevice1BB8B8
 {
@@ -3172,8 +3168,6 @@ struct Heap1BD558
 extern Heap1BD558 *data_0027B6CC;
 
 // Allocates aligned memory from the first heap of the list with room; when none has it, adds a new heap.
-#ifdef NON_MATCHING
-// 0x001BD558: only $s0 and $s1 are exchanged (the heap and the size of the new one).
 int MemAllocAligned1BD558(u32 size, int shift)
 {
     int extra = (2 << shift) + 8;
@@ -3199,12 +3193,12 @@ int MemAllocAligned1BD558(u32 size, int shift)
             int bytes = data_0027B6C4;
             int whole = bytes + 0x24;
             Heap1BD558 *made = (Heap1BD558 *)malloc(whole);
+            made->mNext00 = 0;
             made->mSize0C = whole;
             made->mRover18 = (int *)&made->mFirst1C;
             made->mFirst1C = (int *)&made->mFirst1C;
             made->mFree20 = bytes;
             made->mAlignShift14 = 3;
-            made->mNext00 = 0;
             made->mBase08 = made;
             made->mUsed10 = 0;
             made->mFlags04 = 1;
@@ -3225,4 +3219,3 @@ int MemAllocAligned1BD558(u32 size, int shift)
     } while (mem == 0);
     return mem;
 }
-#endif

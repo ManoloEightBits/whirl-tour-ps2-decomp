@@ -441,8 +441,6 @@ int func_00135CE8(UnkObj135CE8 *arg0)
     return r;
 }
 
-#ifdef NON_MATCHING
-// 2026-12-23: the body was rewritten; 30 of 41 words differ (counts above are older).
 void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
 {
     if (arg0->mField2C != 0)
@@ -460,15 +458,15 @@ void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
     else
     {
         char *buf = arg0->mBuf3C;
+        { int gone = 0; do { } while (gone); }
         strcpy(buf, arg0->mField28->mName10);
         name = buf;
     }
     void *snd = PlayVagStream143138(name, 4, rand(), 1);
-    do { arg0->mField2C = snd; } while (0);
+    arg0->mField2C = snd;
     if (snd != 0)
         SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
 }
-#endif
 
 void func_00135E48(UnkObj135E48 *arg0, int arg1)
 {

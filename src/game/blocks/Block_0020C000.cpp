@@ -688,12 +688,9 @@ char *func_0020CCB8(const char *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 2026-12-23: the body was rewritten; 3 of 39 words differ (counts above are older).
 char *func_0020F148(char *arg0, char *arg1)
 {
     char *a3 = *(char **)(arg1 + 8);
-    void *a5 = arg1 + 0x20;
     for (int i = 20; i != -1; i--)
     {
         for (int j = 2; j != -1; j--)
@@ -708,22 +705,20 @@ char *func_0020F148(char *arg0, char *arg1)
     int kind = *(u8 *)(a3 + 0x78);
     if (kind >= 8)
     {
-        char *b = arg1 + 0x20;
         void **p = &arr[0x14];
         for (int k = 0x14; k >= 0; k--, p--)
-            *p = b;
+            *p = arg1 + 0x20;
     }
     else
     {
         void **p = &arr[0x14];
         for (int k = 0x14; k > 0; k--, p--)
             *p = 0;
-        *(void **)(arg0 + 0x14) = a5;
+        *(void **)(arg0 + 0x14) = arg1 + 0x20;
     }
     *(int *)(arg0 + 0x10) = *(int *)(arg1 + 0);
     return arg0;
 }
-#endif
 
 void func_0020D890(UnkHash20D9E0 *arg0, int arg1)
 {
@@ -800,8 +795,6 @@ void func_0020E2E8(VHash20DF80 *arg0, int arg1, int arg2)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x0020C0D0: 14/57 diffs; float register allocation.
 void func_0020C0D0(f32 *arg0)
 {
     f32 x = arg0[0];
@@ -814,15 +807,14 @@ void func_0020C0D0(f32 *arg0)
         f32 s = 1.5f - len2 * 0.5f;
         do
         {
-            do { s += (1.0f - (s * s * len2)) * 0.5f; } while (0);
+            s += (1.0f - (s * s * len2)) * 0.5f;
         } while (__builtin_fabsf(1.0f - (s * s * len2)) > 0.000001f);
-        arg0[0] = x * s;
+        arg0[0] *= s;
         arg0[1] *= s;
         arg0[2] *= s;
         arg0[3] *= s;
     }
 }
-#endif
 
 extern "C" unsigned int strlen(const char *);
 

@@ -472,8 +472,6 @@ void SetCrossMatrix1C5C18(Mat3_1C5C18 *a, Mat3_1C5C18 *b)
     a->m[8] = 0;
 }
 
-#ifdef NON_MATCHING
-// 0x001C5C68: 0x001C5C68: 8/19 differ, FP register numbers in the swapped pairs; temporaries in several orders and do/while tried
 void func_001C5C68(Mat3_1C5C18 *a, Mat3_1C5C18 *b)
 {
     a->m[0] = b->m[0];
@@ -483,16 +481,17 @@ void func_001C5C68(Mat3_1C5C18 *a, Mat3_1C5C18 *b)
     f32 t1 = b->m[3];
     a->m[3] = t0;
     a->m[1] = t1;
-    f32 t2 = b->m[6];
-    f32 t3 = b->m[2];
-    a->m[2] = t2;
-    a->m[6] = t3;
+    t1 = b->m[6];
+    t0 = b->m[2];
+    a->m[2] = t1;
+    do {
+        a->m[6] = t0;
+    } while (0);
     f32 t4 = b->m[7];
     f32 t5 = b->m[5];
-    do { a->m[5] = t4; } while (0);
+    a->m[5] = t4;
     a->m[7] = t5;
 }
-#endif
 
 void MulRows3x3Vec3f1C5CB8(f32 *arg0, f32 *arg1, f32 *arg2)
 {

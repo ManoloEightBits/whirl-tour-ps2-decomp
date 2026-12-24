@@ -505,9 +505,6 @@ static inline void SetVec147AC8(Vec3f *v, f32 x, f32 y, f32 z)
     v->z = z;
 }
 
-#ifdef NON_MATCHING
-// 27/54 diffs: Vec3f store scheduling
-// 2026-12-23: the body was rewritten; 6 of 57 words differ (counts above are older).
 void func_00147AC8(char *arg0)
 {
     Vec3f sp0;
@@ -528,10 +525,10 @@ void func_00147AC8(char *arg0)
     {
         **(int **)(arg0 + 0x9C) = 2;
     } while (0);
-    SetVec147AC8((Vec3f *)(*(char **)(arg0 + 0x9C) + 4), sp0.x, sp0.y, sp0.z);
+    f32 x = sp0.x;
+    SetVec147AC8((Vec3f *)(*(char **)(arg0 + 0x9C) + 4), x, sp0.y, sp0.z);
     SetVec147AC8((Vec3f *)(*(char **)(arg0 + 0x9C) + 0x10), sp0.x, sp0.y, sp0.z + *(f32 *)(arg0 + 0xA0));
 }
-#endif
 
 struct UnkVtbl147398
 {

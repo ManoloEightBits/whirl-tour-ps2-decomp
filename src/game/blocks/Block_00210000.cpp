@@ -1266,41 +1266,41 @@ void TransformPointToOther213FA8(const u16 *arg0, char *arg1, char *arg2, void *
     VuRowsMulPoint(*(char **)(arg2 + 8) + 0x20, &v, arg3);
 }
 
-#ifdef NON_MATCHING
-// 0x00212508: still differs from the game.
 void func_00212508(char *arg0, void *arg1, void *arg2)
 {
-    char *tri = arg0 + 0x10;
     VuVec lo, hi;
-    const VuVec *first = (VuVec *)(arg0 + *(int *)arg0) + *(u16 *)(arg0 + 0x14);
+    u16 index = *(u16 *)(arg0 + 0x14);
+    char *tri = arg0 + 0x10;
+    const VuVec *first = (VuVec *)(arg0 + *(int *)arg0) + index;
     VuCopy(&lo, first);
     VuCopy(&hi, first);
     for (int i = *(short *)(arg0 + 0xC) - 1; i >= 0; i--)
     {
+        int j = 2;
         char *edge = tri + 4;
-        for (int j = 2; j >= 0; j--)
+        while (j >= 0)
         {
-            const VuVec *p = (VuVec *)(arg0 + *(int *)arg0) + *(u16 *)edge;
-            if (p->x < lo.x)
-                lo.x = p->x;
-            else if (p->x > hi.x)
-                hi.x = p->x;
-            if (p->y < lo.y)
-                lo.y = p->y;
-            else if (p->y > hi.y)
-                hi.y = p->y;
-            if (p->z < lo.z)
-                lo.z = p->z;
-            else if (p->z > hi.z)
-                hi.z = p->z;
+            first = (VuVec *)(arg0 + *(int *)arg0) + *(u16 *)edge;
+            if (first->x < lo.x)
+                lo.x = first->x;
+            else if (first->x > hi.x)
+                hi.x = first->x;
+            if (first->y < lo.y)
+                lo.y = first->y;
+            else if (first->y > hi.y)
+                hi.y = first->y;
+            if (first->z < lo.z)
+                lo.z = first->z;
+            else if (first->z > hi.z)
+                hi.z = first->z;
             edge += *(int *)(&data_0027C0D8 + ((int)edge & 0xC));
+            j--;
         }
         tri += 0x10;
     }
     VuCopy(arg1, &lo);
     VuCopy(arg2, &hi);
 }
-#endif
 
 extern "C" void func_00212988(int *, u16 *, const f32 *, f32 *);
 extern "C" char data_0027C0D8;

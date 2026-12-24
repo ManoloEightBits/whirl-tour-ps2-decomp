@@ -196,8 +196,6 @@ void *__6MBCtrlP10UnkCtrlObj(void *, int);
 }
 extern char data_002A3970[];
 
-#ifdef NON_MATCHING
-// 0x0015F6F0: still differs from the game.
 char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
 {
     char *obj = (char *)func_001BD558__Fii(0x110, 4);
@@ -208,10 +206,12 @@ char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
         f32 half = arg2 * 0.5f;
         Vec4f q;
         f32 s = Sin1B1910__Ff(half);
-        do { q.x = 0.0f; } while (0);
-        q.y = s;
-        q.z = 0.0f;
-        q.w = Cos1B19E8__Ff(half);
+        q.x = 0.0f;
+        do {
+            q.y = s;
+            q.z = 0.0f;
+            q.w = Cos1B19E8__Ff(half);
+        } while (0);
         int ivp = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, arg0, &q, 0);
         *(int *)(obj + 0xF8) = ivp;
         int *mbcl = (int *)__builtin_new(0x1C);
@@ -242,8 +242,8 @@ char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
         *(int *)(obj + 0x4C) = 0;
         *(int *)(obj + 0x3C) = 0;
         *(int *)(obj + 0x40) = 0;
-        list[2] = 0;
         list[1] = 0;
+        list[2] = 0;
         for (int j = 0; j < 3; j++)
         {
             ((Vec3f *)(obj + 0xB4))[j].x = 0.0f;
@@ -254,7 +254,6 @@ char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
     }
     return obj;
 }
-#endif
 
 extern UnkKeyword data_00262398[];
 extern "C" int strcmp(const char *, const char *);
