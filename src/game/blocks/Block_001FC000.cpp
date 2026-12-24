@@ -10,7 +10,7 @@ struct UnkObj1FE830
     int mField4;              // 0x4
 };
 
-void func_0020B298(void *, int); // 0x0020B298
+void RemoveSorted20B298(void *, int); // 0x0020B298
 
 struct UnkSubElem1FC588
 {
@@ -52,7 +52,7 @@ struct UnkVec1FF038
     f32 x, y, z;
 };
 
-void func_0020B298(void *, int); // 0x0020B298
+void RemoveSorted20B298(void *, int); // 0x0020B298
 void CollectTreeLeaves213F08(void *); // 0x00213F08
 
 struct UnkObj1FC4A0
@@ -241,7 +241,7 @@ int func_0020AD18(int, f32);
 
 int func_0020AD18_3(int, int *, f32) __asm__("func_0020AD18__Fif");
 
-void func_0020B298(int, int) __asm__("func_0020B298__FPvi");
+void RemoveSorted20B298(int, int) __asm__("RemoveSorted20B298__FPvi");
 
 extern "C" void __builtin_delete(void *);
 
@@ -352,14 +352,14 @@ void func_001FC458(void *arg0, int *arg1, void *arg2)
 
 void RemoveEvent1FC4A0(UnkObj1FC4A0 *arg0, int *arg1)
 {
-    func_0020B298(arg0->mPtr08, *arg1);
+    RemoveSorted20B298(arg0->mPtr08, *arg1);
 }
 
 void func_001FC4C0(void *arg0, int *arg1, void *arg2)
 {
     f32 v = ((*(f32 *)arg2 - *(f32 *)((char *)arg0 + 0x14)) + *(f32 *)((char *)arg2 + 4)) - *(f32 *)((char *)arg0 + 0x18);
     int a = *(int *)((char *)arg0 + 8);
-    func_0020B298(a, *arg1);
+    RemoveSorted20B298(a, *arg1);
     *arg1 = func_0020AD18_3(*(int *)((char *)arg0 + 8), arg1, v);
 }
 
@@ -372,7 +372,7 @@ int *TakeFirstEvent1FC530(UnkObj1FC588 *arg0)
     if (sub->mCount10 != 0)
     {
         int *ret = sub->mArr04[sub->mIdx0E].mPtr0C;
-        func_0020B298(sub, *ret);
+        RemoveSorted20B298(sub, *ret);
         return ret;
     }
     return 0;
@@ -384,7 +384,7 @@ int *TakeEventBefore1FC588(UnkObj1FC588 *arg0, const f32 *arg1)
     if (sub->mField08 < ((arg1[0] - arg0->mField14) + arg1[1]) - arg0->mField18)
     {
         int *ret = sub->mArr04[sub->mIdx0E].mPtr0C;
-        func_0020B298(sub, *ret);
+        RemoveSorted20B298(sub, *ret);
         return ret;
     }
     return 0;

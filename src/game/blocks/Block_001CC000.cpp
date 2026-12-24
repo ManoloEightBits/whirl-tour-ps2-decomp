@@ -78,7 +78,7 @@ void func_001CE900(UnkObj1CE900 *arg0)
 }
 
 extern "C" void (*data_002BC9F0[4][4])();
-extern "C" void data_001CE6E0();
+extern "C" void FindTimeOfBallAndLedge1CE6E0();
 extern "C" void data_001CEA38();
 extern "C" void func_001CF4B0();
 
@@ -103,9 +103,9 @@ void FillFuncTable4x41CED08()
     data_002BC9F0[2][1] = func_001CF4B0;
     data_002BC9F0[2][2] = func_001CF4B0;
     data_002BC9F0[2][3] = func_001CF4B0;
-    data_002BC9F0[3][0] = data_001CE6E0;
-    data_002BC9F0[3][1] = data_001CE6E0;
-    data_002BC9F0[3][2] = data_001CE6E0;
+    data_002BC9F0[3][0] = FindTimeOfBallAndLedge1CE6E0;
+    data_002BC9F0[3][1] = FindTimeOfBallAndLedge1CE6E0;
+    data_002BC9F0[3][2] = FindTimeOfBallAndLedge1CE6E0;
     data_002BC9F0[3][3] = (void (*)())func_001CE900;
 }
 
@@ -533,3 +533,82 @@ f32 func_001CF038(char *arg0, void *arg1, void *arg2)
     return sqrtf(l);
 }
 #endif
+
+extern "C" void func_001CE150(UnkObj1CE900 *, Obj1CD0A0 *, const char *, const char *, Hull1CD0A0 *);
+extern "C" void FindTimeOfPointFace1CBED0__FP13Contact1CBED0PCUsPCcPC10Hull1CBED0(UnkObj1CE900 *, const char *, const char *, Hull1CD0A0 *);
+
+struct UnkSynapse1CE6E0
+{
+    char pad00[0x10];
+    UnkObj1FDA70 *mObj10;
+    const char *mEdge14;
+    char pad18[0x2];
+    s16 mKind1A;
+};
+
+struct UnkSearchHull1CE6E0
+{
+    char *mPoints00;
+    char *mLedge04;
+    UnkCache1FDA70 *mCache08;
+    UnkObj1FDA70 *mObj0C;
+    int mField10;
+};
+
+static inline char *LedgeOf1CE6E0(const char *edge)
+{
+    u32 *p = (u32 *)((u32)edge & 0xFFFFFFF0);
+    return (char *)p - ((*p & 0xFFF) * 0x10) - 0x10;
+}
+
+static inline UnkCache1FDA70 *HoldCache1CE6E0(UnkObj1FDA70 *o)
+{
+    if (o->mCache40 == 0)
+        o->mCache40 = GetCacheEntry1FDD40(o->mSub14->mField94, o);
+    o->mCache40->mRef04++;
+    if (o->mFlags78 < 8)
+    {
+        int limit = o->mSub14->mField11C;
+        UnkCache1FDA70 *c = o->mCache40;
+        if (c->mField00 < limit)
+            UpdatePositionCache1FD848(c, c);
+    }
+    return o->mCache40;
+}
+
+// Finds when a ball touches a ledge of the other object: a point, an edge or a face, by what is closest now.
+extern "C" void FindTimeOfBallAndLedge1CE6E0(UnkObj1CE900 *arg0)
+{
+    char *pair = *(char **)((char *)arg0 + 0x10);
+    UnkObj1FDA70 *ball = *(UnkObj1FDA70 **)(pair + 0x28);
+    UnkSynapse1CE6E0 *syn = (UnkSynapse1CE6E0 *)(pair + 0x34);
+    const char *edge = syn->mEdge14;
+    UnkCache1FDA70 *cache = HoldCache1CE6E0(ball);
+    UnkObj1FDA70 *obj = syn->mObj10;
+    UnkSearchHull1CE6E0 hull;
+    char *ledge = LedgeOf1CE6E0(edge);
+    hull.mLedge04 = ledge;
+    UnkSearchHull1CE6E0 *h = &hull;
+    UnkCache1FDA70 *other = HoldCache1CE6E0(obj);
+    h->mObj0C = obj;
+    h->mCache08 = other;
+    h->mPoints00 = ledge + *(int *)ledge;
+    arg0->mField28 = 0;
+    switch (syn->mKind1A)
+    {
+        case 0:
+            FindTimeOfPointAndEdges1CD0A0(arg0, (Obj1CD0A0 *)ball, edge, (const char *)cache, (Hull1CD0A0 *)&hull);
+            break;
+        case 1:
+            func_001CE150(arg0, (Obj1CD0A0 *)ball, edge, (const char *)cache, (Hull1CD0A0 *)&hull);
+            break;
+        case 2:
+            FindTimeOfPointFace1CBED0__FP13Contact1CBED0PCUsPCcPC10Hull1CBED0(arg0, edge, (const char *)cache, (Hull1CD0A0 *)&hull);
+            break;
+        default:
+            *(int *)0 = 0;
+            break;
+    }
+    cache->mRef04--;
+    hull.mCache08->mRef04--;
+}

@@ -167,7 +167,7 @@ f32 PhysVec3::Length208178()
     return sqrtf(x * x + y * y + z * z);
 }
 
-void func_0020A620(int, int, f32); // 0x0020A620
+void AddKeyValue20A620(int, int, f32); // 0x0020A620
 void func_0020AAE8();              // 0x0020AAE8
 
 // Component-wise minimum / maximum of two three-float vectors (walked from the last element).
@@ -439,7 +439,7 @@ int func_0020A408(int arg0)
 void func_0020A760(int a, int b, f32 f)
 {
     func_0020AAE8();
-    func_0020A620(a, b, f);
+    AddKeyValue20A620(a, b, f);
 }
 
 float func_0020A7D0(UnkObj20A7D0 *a) { return a->mField04->mField04->mField04; }
@@ -1496,3 +1496,114 @@ void Vec3Lerp208120(Vec3f *arg0, const Vec3f *arg1, const Vec3f *arg2, f32 t)
     arg0->Set(arg1->x * s + arg2->x * t, arg1->y * s + arg2->y * t, arg1->z * s + arg2->z * t);
 }
 #endif
+
+struct UnkEntry20B298
+{
+    u16 mPrevGroup00;
+    u16 mNextGroup02;
+    u16 mNext04;
+    u16 mPrev06;
+    f32 mValue08;
+    int mField0C;
+};
+
+struct UnkMinList20B298
+{
+    u16 mField00;
+    u16 mFree02;
+    UnkEntry20B298 *mEntries04;
+    f32 mMin08;
+    u16 mGroups0C;
+    u16 mFirst0E;
+    u16 mCount10;
+};
+
+// Takes an entry out of a sorted list: unlinks it, keeps the smallest value and gives the entry back to the free ones.
+void RemoveSorted20B298(void *list, int index)
+{
+    UnkMinList20B298 *arg0 = (UnkMinList20B298 *)list;
+    UnkEntry20B298 *e = &arg0->mEntries04[index];
+    int prev = e->mPrev06;
+    int next = e->mNext04;
+    if (prev != 0xFFFF)
+    {
+        arg0->mEntries04[prev].mNext04 = next;
+        if (next != 0xFFFF)
+            arg0->mEntries04[next].mPrev06 = prev;
+    }
+    else
+    {
+        arg0->mFirst0E = next;
+        if (next != prev)
+        {
+            arg0->mEntries04[next].mPrev06 = prev;
+            arg0->mMin08 = arg0->mEntries04[next].mValue08;
+        }
+        else
+        {
+            arg0->mMin08 = 1e10f;
+        }
+    }
+    int prevGroup = e->mPrevGroup00;
+    if (prevGroup != 0xFFFE)
+    {
+        int nextGroup = e->mNextGroup02;
+        if (prevGroup != 0xFFFF)
+            arg0->mEntries04[prevGroup].mNextGroup02 = nextGroup;
+        if (nextGroup == 0xFFFF)
+            arg0->mGroups0C = prevGroup;
+        else
+            arg0->mEntries04[nextGroup].mPrevGroup00 = prevGroup;
+    }
+    arg0->mCount10--;
+    e->mNext04 = arg0->mFree02;
+    arg0->mFree02 = index;
+}
+
+struct UnkEntry20A620
+{
+    UnkEntry20A620 *mNext00;
+    f32 mValue04;
+    int mSerial08;
+    int mKey0C;
+};
+
+struct UnkHash20A620
+{
+    u32 mSize00;
+    UnkEntry20A620 **mTree04;
+    UnkEntry20A620 **mBest08;
+    UnkEntry20A620 **mFirst0C;
+    int mCount10;
+};
+
+extern int data_0027C0BC;
+
+// Adds a key with its value to the hash and puts it in the tree of smallest values as far up as it wins.
+void AddKeyValue20A620(int self, int key, f32 value)
+{
+    UnkHash20A620 *arg0 = (UnkHash20A620 *)self;
+    int slot = (((u32)(key * 0x65) >> 8) + key * 0x3E9) & (arg0->mSize00 - 1);
+    UnkEntry20A620 *e = new UnkEntry20A620;
+    UnkEntry20A620 **link = (UnkEntry20A620 **)(slot * 4 + (int)arg0->mFirst0C);
+    e->mSerial08 = data_0027C0BC++;
+    e->mKey0C = key;
+    e->mNext00 = *link;
+    *link = e;
+    e->mValue04 = value;
+    arg0->mCount10++;
+    UnkEntry20A620 *best = arg0->mBest08[slot];
+    if (best == 0 || best->mValue04 > value)
+    {
+        int pos = slot + arg0->mSize00;
+        arg0->mTree04[pos] = e;
+        for (u32 n = arg0->mSize00 >> 1; n != 0; n >>= 1)
+        {
+            pos >>= 1;
+            UnkEntry20A620 *cur = arg0->mTree04[pos];
+            if (cur != 0 && cur->mValue04 <= value)
+                break;
+            arg0->mTree04[pos] = e;
+        }
+    }
+}

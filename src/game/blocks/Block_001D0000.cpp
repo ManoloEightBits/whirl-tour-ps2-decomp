@@ -35,7 +35,7 @@ struct UnkObj1D2058_A
 
 extern "C" void __builtin_delete(void *);
 
-void func_001D1858(int); // 0x001D1858
+void CheckWatcher1D1858(int); // 0x001D1858
 void func_001D1E60(int); // 0x001D1E60
 
 extern char data_002A9D28[];
@@ -627,7 +627,7 @@ int SphereNearPoint1D3EC0(f32 *arg0, f32 *arg1, f32 fparg0)
 
 #include "common/vu0.h"
 
-void func_0020A620(int, int, f32);
+void AddKeyValue20A620(int, int, f32);
 
 struct Entry1D3D98 { VuVec pos; int a, b, c; f32 key; };
 
@@ -642,7 +642,7 @@ void IVP_Ray_Solver_Min_Hash_Slot1_001D3D98(char *arg0, int arg1, int arg2, int 
         e->c = arg3;
         VuCopy(e, arg4);
         e->key = arg5;
-        func_0020A620((int)(arg0 + 0x60), (int)e, arg5);
+        AddKeyValue20A620((int)(arg0 + 0x60), (int)e, arg5);
     }
 }
 
@@ -1176,4 +1176,234 @@ void func_001D1BC8(char *arg0, int arg1)
     *(void **)(arg0 + 4) = data_002ACED8;
     if (arg1 & 1)
         __builtin_delete(arg0);
+}
+
+extern "C" void func_001C76A8(void *, void *, void *, int, int, int, int, void *, f32);
+extern "C" void func_001D1160(void *, f32);
+extern "C" int func_001CF4C0__FPv(void *);
+extern "C" void func_001C9B90__FPvT0(void *, void *);
+extern "C" void func_001CAE70__FPcT0(void *, void *);
+extern "C" void func_001C9F90__FPcf(void *, f32);
+extern "C" void RemoveSorted20B298__FPvi(void *, int);
+extern "C" void *ActionMalloc20A060__Fi(int);
+extern char data_002A9878[];
+extern f32 data_0027B834;
+extern int data_0027B854;
+
+struct UnkRanger1D1858
+{
+    char pad00[0x30];
+    virtual void Slot0(void *a, void *b, f32 *distA, f32 *distB);
+};
+
+struct UnkEnv1D1858
+{
+    char pad00[0x1C];
+    UnkRanger1D1858 *mRanger1C;
+    char pad20[0x14];
+    char mStats34[0x44];
+    int mCount78;
+    char pad7C[0x88];
+    UnkTime1D1DC8 mNow104;
+};
+
+struct UnkObj1D1858
+{
+    char pad00[0x14];
+    UnkEnv1D1858 *mEnv14;
+};
+
+static inline void CountCheck1D1858(char *stats) { (*(int *)(stats + 0x44))++; }
+
+// Where the hull of an object will be at a time.
+static inline f32 HullAt1D1858(const f32 *h, const UnkTime1D1DC8 &t)
+{
+    return h[4] + h[2] * (((t.a - h[0]) + t.b) - h[1]);
+}
+
+static inline void Requeue1D1858(int *side, char *queue, const f32 *hull, const UnkTime1D1DC8 &now, const f32 &dist)
+{
+    UnkTime1D1DC8 t = now;
+    f32 d = dist;
+    RemoveSorted20B298__FPvi(queue, *side);
+    *side = func_0020AD18(queue, side, HullAt1D1858(hull, t) + d);
+}
+
+#ifdef NON_MATCHING
+// 0x001D1858: 10 lines: the order of the two arguments of the first insert and of the second copy of the time.
+// Looks for close pairs between the two objects of a watcher and queues its next check on both hulls.
+void CheckWatcher1D1858(int self)
+{
+    char *arg0 = (char *)self;
+    int *a = (int *)(arg0 + 0x18);
+    int *b = (int *)(arg0 + 0x28);
+    char *objA = (char *)a[2];
+    char *objB = (char *)b[2];
+    UnkEnv1D1858 *env = ((UnkObj1D1858 *)objA)->mEnv14;
+    char *queueA = objA + 0x64;
+    char *queueB = objB + 0x64;
+    f32 *hullA = (f32 *)(objA + 0x44);
+    f32 *hullB = (f32 *)(objB + 0x44);
+    f32 distA;
+    f32 distB;
+    CountCheck1D1858(env->mStats34);
+    env->mRanger1C->Slot0(objA, objB, &distA, &distB);
+    func_001C76A8(objA, objB, arg0 + 0x38, 0, 0, 0, 0, arg0 + 0x14, distA + distB);
+    UnkTime1D1DC8 now = env->mNow104;
+    Requeue1D1858(a, queueA, hullA, now, distA);
+    Requeue1D1858(b, queueB, hullB, now, distB);
+}
+#endif
+
+struct UnkSide1D1A20
+{
+    int mSlot00;
+    void *mVt04;
+    char *mObj08;
+    void *mOwner0C;
+};
+
+struct UnkVec1D1A20
+{
+    u16 mCap00;
+    u16 mCount02;
+    void *mData04;
+};
+
+struct UnkWatcher1D1A20
+{
+    int mField00;
+    void *mVt04;
+    int mField08;
+    int mField0C;
+    int mField10;
+    void *mVt14;
+    UnkSide1D1A20 mSides18[2];
+    UnkVec1D1A20 mPairs38;
+};
+
+static inline void Watch1D1A20(UnkSide1D1A20 *side, void *owner, char *obj)
+{
+    f32 *hull = (f32 *)(obj + 0x44);
+    side->mObj08 = obj;
+    f32 start = *(f32 *)(obj + 0x44);
+    UnkTime1D1DC8 t = *(UnkTime1D1DC8 *)(*(char **)(obj + 0x14) + 0x104);
+    side->mSlot00 = func_0020AD18(obj + 0x64, side, hull[4] + hull[2] * (((t.a - start) + t.b) - hull[1]) + 1e20f);
+    side->mOwner0C = owner;
+}
+
+// Constructor of IVP_OO_Watcher: follows two objects and makes the first check.
+extern "C" void *CreateWatcher1D1A20(void *self, int arg1, char *objA, char *objB)
+{
+    UnkWatcher1D1A20 *arg0 = (UnkWatcher1D1A20 *)self;
+    arg0->mField08 = arg1;
+    arg0->mField10 = -1;
+    arg0->mField0C = -1;
+    arg0->mVt14 = data_002A9810;
+    arg0->mVt04 = data_002A9840;
+    UnkSide1D1A20 *p = arg0->mSides18;
+    int k = 1;
+    do
+    {
+        p->mVt04 = data_002A9878;
+        k--;
+        p++;
+    } while (k != -1);
+    UnkVec1D1A20 *v = &arg0->mPairs38;
+    v->mCap00 = 8;
+    v->mCount02 = 0;
+    v->mData04 = ActionMalloc20A060__Fi(0x20);
+    Watch1D1A20(&arg0->mSides18[0], arg0, objA);
+    Watch1D1A20(&arg0->mSides18[1], arg0, objB);
+    CheckWatcher1D1858((int)arg0);
+    return arg0;
+}
+
+static inline u64 State1D13E8(void *o) { return (*(u64 *)((char *)o + 0x10) >> 46) & 3; }
+
+struct UnkMode1D13E8
+{
+    u64 mPad00 : 46;
+    u64 mMode : 2;
+    u64 mPad48 : 16;
+};
+
+// Checks a pair again: splits it when it is far enough, or queues its next check on both hulls.
+void CheckPair1D13E8(char *arg0)
+{
+    func_001CF4C0__FPv(arg0);
+    if (((*(u64 *)(arg0 + 0x10) >> 46) & 3) == 0 && *(f32 *)(arg0 + 0x54) > data_0027B834)
+    {
+        func_001D12D0(arg0);
+        return;
+    }
+    int *a = (int *)(arg0 + 0x18);
+    int *b = (int *)(arg0 + 0x34);
+    char *objA = (char *)a[4];
+    char *objB = (char *)b[4];
+    UnkEnv1D1858 *env = ((UnkObj1D1858 *)objA)->mEnv14;
+    char *queueA = objA + 0x64;
+    char *queueB = objB + 0x64;
+    f32 *hullA = (f32 *)(objA + 0x44);
+    f32 *hullB = (f32 *)(objB + 0x44);
+    f32 distA;
+    f32 distB;
+    env->mRanger1C->Slot0(objA, objB, &distA, &distB);
+    CountCheck1D1858(env->mStats34);
+    func_001D1160(arg0, distA + distB);
+    UnkTime1D1DC8 now = env->mNow104;
+    Requeue1D1858(a, queueA, hullA, now, distA);
+    Requeue1D1858(b, queueB, hullB, now, distB);
+}
+
+struct UnkCounter1D0E70
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual int Slot3();
+};
+
+static inline char *LedgeOf1D0E70(const void *edge)
+{
+    u32 *p = (u32 *)((u32)edge & 0xFFFFFFF0);
+    return (char *)p - ((*p & 0xFFF) * 0x10) - 0x10;
+}
+
+static inline f32 LedgeRadius1D0E70(char *ledge)
+{
+    return *(f32 *)(ledge + *(int *)(ledge + 4) + 0x14);
+}
+
+struct UnkState1D0E70
+{
+    u64 mPad00 : 50;
+    u64 mState : 4;
+    u64 mPad54 : 10;
+};
+
+// Opens a pair of ledges: picks the side to split and checks its parts, or gives up when it is too deep.
+void SplitPair1D0E70(char *arg0, char *arg1)
+{
+    int *a = (int *)(arg0 + 0x18);
+    int *b = (int *)(arg0 + 0x34);
+    if (((UnkCounter1D0E70 *)(arg0 + 0x80))->Slot3() > data_0027B854)
+    {
+        func_001C9B90__FPvT0(arg1, arg0);
+        func_001CAE70__FPcT0(arg1, arg0);
+        return;
+    }
+    char *ledgeA = LedgeOf1D0E70((void *)a[5]);
+    char *ledgeB = LedgeOf1D0E70((void *)b[5]);
+    if ((*(int *)(ledgeA + 8) & 3) != 0 && ((*(int *)(ledgeB + 8) & 3) == 0 || LedgeRadius1D0E70(ledgeA) > LedgeRadius1D0E70(ledgeB)))
+        *(int *)(arg0 + 0x90) = 0;
+    else
+        *(int *)(arg0 + 0x90) = 1;
+    func_001C9B90__FPvT0(arg1, arg0);
+    f32 dist[2];
+    UnkObj1D1858 *objA = (UnkObj1D1858 *)a[4];
+    objA->mEnv14->mRanger1C->Slot0(objA, (void *)b[4], &dist[0], &dist[1]);
+    func_001C9F90__FPcf(arg0, dist[0] + dist[1]);
+    ((UnkState1D0E70 *)(arg0 + 0x10))->mState = 4;
+    func_001D1160(arg0, dist[0] + dist[1]);
 }

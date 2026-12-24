@@ -197,7 +197,7 @@ void SetValueAndInverse1DBE20(UnkObj1DBE20 *arg0, f32 fparg0)
     arg0->mFieldB0 = 1.0f / fparg0;
 }
 
-void func_0020B298(void *, int); // 0x0020B298
+void RemoveSorted20B298(void *, int); // 0x0020B298
 struct UnkSub1CB310
 {
     int mField00;  // 0x00 (0x34)
@@ -216,8 +216,8 @@ struct UnkObj1CB310
 void func_001CB310(void *, UnkObj1CB310 *arg1)
 {
     UnkSub1CB310 *s1 = &arg1->mSub34;
-    func_0020B298(arg1->mSub28 + 0x64, arg1->mField18);
-    func_0020B298(s1->mSub10 + 0x64, s1->mField00);
+    RemoveSorted20B298(arg1->mSub28 + 0x64, arg1->mField18);
+    RemoveSorted20B298(s1->mSub10 + 0x64, s1->mField00);
 }
 
 extern "C" void RemoveEvent1FC4A0__FP12UnkObj1FC4A0Pi(void *);

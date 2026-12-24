@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-24)
 
-- **`.text` matched:** 728,396 / 1,401,448 B (**51.975%**, relink SHA-1 match, 5,450 linked).
-  - Without runtime (`0x100000..0x228F2F`): 653,108 / 1,216,304 B (**53.696%**).
+- **`.text` matched:** 732,236 / 1,401,448 B (**52.249%**, relink SHA-1 match, 5,459 linked).
+  - Without runtime (`0x100000..0x228F2F`): 656,948 / 1,216,304 B (**54.012%**).
   - Game (`0x100000..0x1C62CF`): 425,972 / 811,728 B (**52.477%**).
-  - Physics (`0x1C62D0..0x228F2F`): 227,136 / 404,576 B (**56.142%**).
+  - Physics (`0x1C62D0..0x228F2F`): 230,976 / 404,576 B (**57.091%**).
   - Runtime (`0x228F30..0x256267`): 75,288 / 185,144 B (**40.665%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,454 / ~7,125 (76.547%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **397** `#ifdef NON_MATCHING` occurrences.
-  About 1687 of the 5,454 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 407 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+- **Functions (`verify.py`):** **5,463 / ~7,125 (76.674%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **399** `#ifdef NON_MATCHING` occurrences.
+  About 1687 of the 5,463 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 416 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -146,7 +146,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `AI_AttackType`), `0x001ABE90`, `0x0019AE90`, `0x00172060`, `0x00191578`, `0x001A5818`, `0x0019AB00`.
      Parked in that round, closest first: `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001360F8`.
-   - **397** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **399** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Until later that day it
      skipped, without saying so, 12 bodies with the same local name in two blocks; searched since (60 s each, no match; `0x0022F9A0` went from 11 words to 2),
      and a body it cannot search is now an `ERROR` line (13 left). Before it, `rank_nonmatching.py` measured 545 (159,072 B):
@@ -337,9 +337,14 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
          Also `0x001F2610` (deletes an `IVP_Real_Object`), `0x001D5878`, `0x001C8020`, `0x001C6EE8` and `0x001E5DA8`. Parked before and matched now by a prototype that
          `callee_sigs.py` reports: `0x001EF1E8` and `0x0020AC30`. `try_wraps.py --signatures` over every parked function matched none by itself, but the ones it brings much
          closer are worth a look by hand: next `0x001ABE90` (30 to 24), `0x00116560` (21 to 17), `0x00138B30` (111 to 106).
-         - Next in physics, same filter (`m2c_sweep.py report --region physics --unwritten`): `0x001CE6E0`, `0x001D1858`, `0x001D1A20`, `0x001D13E8`, `0x001D0E70` (alike),
-           `0x001E29F0`, `0x0020B298`, `0x001DF0C8`, `0x0021C640`, `0x0020A620`, `0x001E10D8`.
-     34. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
+     34. **Thirty-fourth round (2026-12-24, 52.249%), physics:** nine functions, all named: `0x001D1A20` (creates the watcher of a pair of objects), `0x001D13E8` and `0x001D0E70`
+         (check a pair again, take it apart), `0x001E29F0` (stores the solution), `0x0020B298` (takes an entry out of the sorted queue), `0x001DF0C8` (limits the stretch of the
+         contacts to what friction holds), `0x0020A620` (adds a key to the hash with a tree of smallest values), `0x001E10D8` (turns close pairs into contacts) and `0x001CE6E0`
+         (when a ball touches a ledge). Parked: `0x001D1858` (10 lines; 36 more forms and 45 seconds of permuter gave nothing) and `0x0021C640` (8 lines, registers of two pointers;
+         the permuter does not take it). The three parked ones of the round before stay parked, closer: `0x001ABE90` (26 lines) and `0x00116560` (17) with `int` returns,
+         `0x00138B30` (94).
+         - Next in physics: `0x0021C588`, `0x001F39D0`, `0x001F8720`, `0x001EE070`, `0x001E2D48`, `0x001EB550`, `0x001DA978`, `0x002205C0`.
+     35. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
         `0x0022A7D8` and `0x0023B4C8`, so it does not search them. Cause unknown.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer

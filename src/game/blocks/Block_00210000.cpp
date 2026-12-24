@@ -583,7 +583,7 @@ struct UnkObj210938
 };
 
 extern char data_002ACE48[];
-void func_0020B298(void *, int);
+void RemoveSorted20B298(void *, int);
 extern "C" {
 void func_001DBE38(void *, void *);
 void func_002106D8(int, UnkObj210938 *);
@@ -596,7 +596,7 @@ void IVP_OV_Element_Slot5_00210938(UnkObj210938 *arg0, int arg1)
     arg0->mVt04 = data_002ACE48;
     if (arg0->mField0C != 0)
     {
-        func_0020B298((char *)arg0->mField0C + 0x20, arg0->mField00);
+        RemoveSorted20B298((char *)arg0->mField0C + 0x20, arg0->mField00);
         arg0->mField0C = 0;
     }
     void *sub = arg0->mField24;
@@ -654,7 +654,7 @@ extern "C" {
 void *__builtin_new(unsigned int);
 int func_001C7010(void *, int, int);
 void func_001C7468(int, UnkArg211470 *, UnkArg211470 *, void *, void *);
-int func_001D1A20(void *, int, UnkArg211470 *, UnkArg211470 *);
+int CreateWatcher1D1A20(void *, int, UnkArg211470 *, UnkArg211470 *);
 }
 struct UnkObj1D16B8;
 int func_001D16B8(UnkObj1D16B8 *, int, int);
@@ -686,7 +686,7 @@ int IVP_Collision_Delegator_Root_Mindist_Slot6_00211470(int arg0, UnkArg211470 *
     }
     else
     {
-        res = func_001D1A20(__builtin_new(0x40), arg0, arg1, arg2);
+        res = CreateWatcher1D1A20(__builtin_new(0x40), arg0, arg1, arg2);
     }
     void *f94 = arg2->mField94;
     func_00210B58(arg1->mField94, (void *)res);
@@ -1157,7 +1157,7 @@ static inline f32 Eval2109F0(char *seg, UnkTime2109F0 t)
     return *(f32 *)(seg + 0x10) + *(f32 *)(seg + 8) * ((t.a - *(f32 *)(seg + 0)) + t.b - *(f32 *)(seg + 4));
 }
 int func_0020AD18(void *, void *, f32); // 0x0020AD18
-void func_0020B298(void *, int, void *); // 0x0020B298
+void RemoveSorted20B298(void *, int, void *); // 0x0020B298
 // 2026-12-23: the body was rewritten; 14 of 63 words differ (counts above are older).
 void func_002109F0(char *arg0, char *arg1, f32 fparg0)
 {
@@ -1165,7 +1165,7 @@ void func_002109F0(char *arg0, char *arg1, f32 fparg0)
     UnkTime2109F0 t = *(UnkTime2109F0 *)(*(char **)(*(char **)(arg0 + 0x24) + 0x14) + 0x104);
     if (seg != 0)
     {
-        func_0020B298(seg + 0x20, *(int *)arg0, arg1);
+        RemoveSorted20B298(seg + 0x20, *(int *)arg0, arg1);
         *(int *)arg0 = func_0020AD18(seg + 0x20, arg0, Eval2109F0(seg, t) + fparg0);
     }
     else

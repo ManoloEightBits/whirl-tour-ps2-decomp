@@ -1508,3 +1508,13 @@ From the thirty-third round (sixteen physics functions, two parked ones):
 - **A constant of the start used again after a loop** (`$f3` alive across it): a local, `f32 base = 0.01f;` (`0x001C6EE8`).
 - **One loop counter in `$t0` where ours uses `$a3`:** the two loops share one `i` declared before them (`0x001E5DA8`).
 - **`missing` in `callee_sigs.py` with registers off by one through the whole function:** pass the argument and swap the order of the zeroed locals (`0x001EF1E8`).
+
+From the thirty-fourth round (nine physics functions):
+
+- **A time passed by value to an inline function:** pass it by reference, copy it into a local first and copy the distance into another (`0x001D13E8`).
+- **Registers `$v0`/`$v1` swapped after a call whose result is not used:** the callee returns `int`, not `void` (`0x001D13E8`, `0x001E10D8`; it also brings `0x001ABE90` and `0x00116560` closer).
+- **`addu base,index` with the operands swapped, or a slot computed once:** index a local copy of the base pointer (`first[slot]`) instead of `&obj->mFirst[slot]` (`0x0020A620`).
+- **A constant kept in a saved register for a compare in a loop:** a local set inside the loop body, `int made = 1;`; before the loop it is not the same code (`0x001E10D8`).
+  A float constant loaded once goes in a local inside the outer loop (`0x001DF0C8`).
+- **`sll 16`/`sra 16` on a counter where ours shifts 24:** the counter is `short`, not `s8` (`0x0021C640`).
+- **Only the stack size differs, by 0x10, with a local structure:** the structure has one field more (`0x001CE6E0`).

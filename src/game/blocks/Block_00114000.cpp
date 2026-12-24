@@ -661,7 +661,7 @@ extern "C" {
 void *CreateBall1DC7A0__FP12UnkObj1DC7A0iiii(void *, void *, void *, void *, void *);
 void *func_001DC718__FPciiii(void *, void *, void *, void *, void *);
 void PushBack1D6540__FP13UnkObjV1D6540i(void *, void *);
-void func_001D6500__FP12UnkObj1D6500(void *);
+int func_001D6500__FP12UnkObj1D6500(void *);
 void func_001F4560__FP12UnkObj1F4560i(void *, void *);
 void MatSetIdentity2090B0__FPv(void *);
 void func_00209BC0__FPfPCv(void *, const void *);
@@ -737,7 +737,7 @@ struct UnkPhantomDef116560
 
 // Makes the physics object of a definition at a position: a ball, or the collision model given.
 #ifdef NON_MATCHING
-// 0x00116560: registers of the two vector pointers and of the flags.
+// 0x00116560: 17 lines: registers of the two vector pointers and of the flags.
 void *func_00116560(UnkObjDef *def, const Vec3f *pos, const Vec4f *quat, int model)
 {
     UnkTemplate116560 tpl;

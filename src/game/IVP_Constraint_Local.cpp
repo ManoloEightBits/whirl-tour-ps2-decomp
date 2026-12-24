@@ -5,7 +5,7 @@
 
 extern "C" void *__builtin_new(u32);
 void func_001F48A0(int); // 0x001F48A0
-void func_0021C640(void *); // 0x0021C640
+void SortAxes21C640(void *); // 0x0021C640
 extern "C" void func_0021C7D0__FPvT0i(void *); // 0x0021C7D0
 void GetLocalMatrix1F3E90(int, void *); // 0x001F3E90
 void MatSetIdentity2090B0(void *); // 0x002090B0
@@ -301,7 +301,7 @@ void IVP_Constraint_Local::FixTranslationAxis(int idx)
     else
         func_001F48A0(mField110);
     mFlags24[idx] = 1;
-    func_0021C640(this);
+    SortAxes21C640(this);
 }
 
 void IVP_Constraint_Local::FreeTranslationAxis(int idx)
@@ -312,7 +312,7 @@ void IVP_Constraint_Local::FreeTranslationAxis(int idx)
     else
         func_001F48A0(mField110);
     mFlags24[idx] = 0;
-    func_0021C640(this);
+    SortAxes21C640(this);
 }
 
 void IVP_Constraint_Local::LimitTranslationAxis(int idx, f32 minVal, f32 maxVal)
@@ -325,7 +325,7 @@ void IVP_Constraint_Local::LimitTranslationAxis(int idx, f32 minVal, f32 maxVal)
     mFlags24[idx] = 2;
     mTransMin3C[idx] = minVal;
     mTransMax54[idx] = maxVal;
-    func_0021C640(this);
+    SortAxes21C640(this);
 }
 
 void IVP_Constraint_Local::ChangeMaxForce(int arg1, f32 val)

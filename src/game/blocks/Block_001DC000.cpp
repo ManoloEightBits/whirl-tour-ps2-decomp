@@ -1419,3 +1419,97 @@ void func_001DCB50(char *arg0, int arg1)
     for (int i = ((UnkVec1DCAD8_2 *)(arg0 + 0x130))->len() - 1; i >= 0; i--)
         ((UnkListener1DBE38 *)((UnkVec1DCAD8_2 *)(arg0 + 0x130))->at(i))->Slot3(arg1);
 }
+
+extern "C" f32 InvSqrt208100__Ff(f32);
+extern "C" f32 func_001DE498(void *, void *);
+extern "C" void func_001DEC80(void *, void *);
+
+struct UnkContact1DF0C8
+{
+    char pad00[0x30];
+    f32 mFriction30;
+    u8 mKind34;
+    char pad35[0x3];
+    f32 mSpanA38;
+    f32 mSpanB3C;
+    char pad40[0x4];
+    f32 mField44;
+    f32 mEnergy48;
+    char pad4C[0x8];
+    f32 mField54;
+    char pad58[0x6];
+    s8 mSlid5E;
+};
+
+struct UnkContactVec1DF0C8
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkContact1DF0C8 **mData04;
+
+    int Count() { return mCount02; }
+    UnkContact1DF0C8 *At(int i) { return mData04[i]; }
+};
+
+struct UnkPair1DF0C8
+{
+    UnkContactVec1DF0C8 mContacts00;
+    char pad08[0x24];
+    f32 mEnergy2C;
+};
+
+struct UnkPairVec1DF0C8
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkPair1DF0C8 **mData04;
+
+    int Count() { return mCount02; }
+    UnkPair1DF0C8 *At(int i) { return mData04[i]; }
+};
+
+struct UnkSystem1DF0C8
+{
+    char pad00[0x34];
+    UnkPairVec1DF0C8 mPairs34;
+};
+
+// Limits the stretch of every contact to what the friction of its pair can hold and adds up the energy it takes.
+extern "C" void LimitContacts1DF0C8(UnkSystem1DF0C8 *arg0, f32 *arg1)
+{
+    for (int i = arg0->mPairs34.Count() - 1; i >= 0; i--)
+    {
+        f32 epsilon = 0.000001f;
+        UnkPair1DF0C8 *pair = arg0->mPairs34.At(i);
+        f32 force = 0.0f;
+        f32 dt = *arg1;
+        for (int j = pair->mContacts00.Count() - 1; j >= 0; j--)
+        {
+            UnkContact1DF0C8 *c = pair->mContacts00.At(j);
+            force += c->mField54 * c->mField44 * c->mFriction30;
+        }
+        f32 limit = force * dt * dt;
+        f32 energy = 0.0f;
+        for (int k = pair->mContacts00.Count() - 1; k >= 0; k--)
+        {
+            UnkContact1DF0C8 *c = pair->mContacts00.At(k);
+            f32 len2 = c->mSpanA38 * c->mSpanA38 + c->mSpanB3C * c->mSpanB3C;
+            if (len2 > limit * limit + epsilon)
+            {
+                f32 inv = InvSqrt208100__Ff(len2);
+                f32 over = len2 * inv - limit;
+                c->mEnergy48 += over * c->mField44 * c->mField54;
+                f32 scale = limit * inv;
+                c->mSpanA38 *= scale;
+                c->mSpanB3C *= scale;
+                c->mSlid5E = 1;
+            }
+            if (c->mKind34 != 1)
+                energy += func_001DE498(c, arg1);
+            else
+                func_001DEC80(c, arg1);
+        }
+        if (energy > 0.0f)
+            pair->mEnergy2C += energy;
+    }
+}

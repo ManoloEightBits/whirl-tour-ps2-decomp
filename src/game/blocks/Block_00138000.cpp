@@ -537,7 +537,7 @@ struct Entry138B30
 };
 
 #ifdef NON_MATCHING
-// 138/142 diffs: register shift ($s0..$s6 vs $s1..$s7) and arr08 pointer hoisting
+// 0x00138B30: 94 lines: the game keeps one more saved register, so $s1..$s7 against our $s0..$s6 through the whole function.
 void *func_00138B30(char *arg0, int arg1)
 {
     arg0[0] = 0;
@@ -572,7 +572,7 @@ void *func_00138B30(char *arg0, int arg1)
             {
                 if (obj != 0)
                 {
-                    do { Destroy1190B8(obj, 3); } while (0);
+                    Destroy1190B8(obj, 3);
                 }
                 (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = 0;
                 (*(Entry138B30 **)(arg0 + 0x1C))[i].mPtr00 = 0;

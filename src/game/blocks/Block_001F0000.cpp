@@ -1135,7 +1135,7 @@ struct UnkObj1F3C28
 void func_001C82E0(int, void *); // 0x001C82E0
 void func_001D6AC8(void *); // 0x001D6AC8
 void func_001DA308(void *); // 0x001DA308
-void func_001E10D8(void *); // 0x001E10D8
+void MakeContacts1E10D8(void *); // 0x001E10D8
 void func_001F3C28(UnkObj1F3C28 *arg0)
 {
     UnkSub1F3C28 *sub = arg0->mSub9C;
@@ -1145,7 +1145,7 @@ void func_001F3C28(UnkObj1F3C28 *arg0)
         sub->mField70 = 0x21;
         func_001C82E0(*(int *)(arg0->mSub9C->mField0C + 0x10), arg0);
         arg0->mSub9C->mField70 = old;
-        func_001E10D8(arg0->mSub9C);
+        MakeContacts1E10D8(arg0->mSub9C);
         func_001D6AC8(arg0->mSub9C);
         return;
     }

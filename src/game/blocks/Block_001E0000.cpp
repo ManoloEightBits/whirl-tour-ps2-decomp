@@ -475,7 +475,7 @@ void ClearListMarks1E4A68(void *self, UnkList1E4A68 *l)
 }
 
 extern "C" {
-void func_001DF0C8(void *, void *);
+void LimitContacts1DF0C8(void *, void *);
 void func_001DF588(void *, int);
 }
 
@@ -505,7 +505,7 @@ struct UnkObj1E1B98
 
 void func_001E1B98(UnkObj1E1B98 *arg0, void *arg1)
 {
-    func_001DF0C8(arg0, arg1);
+    LimitContacts1DF0C8(arg0, arg1);
     for (int i = arg0->mVec34.len() - 1; i >= 0; i--)
     {
         UnkCore1E1B98 *c = arg0->mVec34.at(i);
@@ -1310,4 +1310,157 @@ int func_001E2828(char *arg0, char *arg1)
     if (*(int *)(a1 + 8) == *(int *)(b0 + 0x10) && *(int *)(a0 + 8) == *(int *)(b1 + 0x10) && func_001E15A0(a1, b0) && func_001E15A0(a0, b1))
         return 1;
     return 0;
+}
+
+extern "C" void *Malloc20A2E8__FPvi(void *, int);
+extern "C" int func_001E98D8__FPvi(void *, int);
+extern "C" void *memset(void *, int, unsigned int);
+
+static inline void *Alloc1E29F0(char *arena, int size)
+{
+    char *cur = *(char **)(arena + 8);
+    char *next = (char *)(((u64)(cur + size) + 0x1F) & 0xFFFFFFE0ULL);
+    if ((u32)next >= *(u32 *)(arena + 0xC))
+        return Malloc20A2E8__FPvi(arena, size);
+    *(char **)(arena + 8) = next;
+    return cur;
+}
+
+struct UnkVec1E29F0
+{
+    u16 mCap00;
+    u16 mCount02;
+    char **mData04;
+
+    char *At(int i) { return mData04[i]; }
+};
+
+struct UnkSystem1E29F0
+{
+    int mField00;
+    int mCount04;
+    int mStride08;
+    f32 *mMatrix0C;
+    char pad10[0x4];
+    f32 *mResult14;
+    f32 mScale18;
+    char *mEnv1C;
+    char pad20[0x4];
+    UnkVec1E29F0 mItems24;
+};
+
+// Takes the values solved for some of the rows; false if one is too small or a row without value is not met.
+int StoreSolution1E29F0(UnkSystem1E29F0 *arg0, const f32 *values, const int *rows, int count, char *arena)
+{
+    int *used = (int *)Alloc1E29F0(arena, arg0->mCount04 * 4);
+    bool bad = false;
+    memset(used, 0, arg0->mCount04 * 4);
+    for (int i = 0; i < count; i++)
+    {
+        int row = rows[i];
+        f32 value = values[i];
+        if (value * arg0->mScale18 * *(f32 *)(arg0->mItems24.At(row) + 0x6C) < *(f32 *)(arg0->mEnv1C + 0xD0) * 0.01f)
+            bad = true;
+        used[row] = 1;
+        arg0->mResult14[row] = value;
+    }
+    for (int i = 0; i < arg0->mCount04; i++)
+    {
+        if (used[i] == 0 && func_001E98D8__FPvi(arg0, i) == 0)
+            return 0;
+    }
+    return !bad;
+}
+
+extern "C" int func_001DA148__FP12UnkObj1DA148(void *);
+extern "C" int func_001CF698__FPvT0(void *);
+extern "C" int func_001EB550(void *, void *, void *, int, int);
+extern "C" void Free20A250__FP12UnkObj209EB8(void *);
+extern "C" void func_001D9AD8__FPv(void *);
+extern char data_0027B728[];
+
+struct UnkMindist1E10D8
+{
+    int mField00;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual ~UnkMindist1E10D8();
+};
+
+struct UnkSynapse1E10D8
+{
+    char pad00[0x8];
+    UnkSynapse1E10D8 *mNext08;
+    char pad0C[0xC];
+    s16 mOffset18;
+};
+
+struct UnkTol1E10D8
+{
+    char pad00[0x11C];
+    f32 mField11C;
+};
+
+struct UnkObjects1E10D8
+{
+    u16 mCap00;
+    u16 mCount02;
+    char **mData04;
+
+    int Count() { return mCount02; }
+    char *At(int i) { return mData04[i]; }
+};
+
+static inline int CoreState1E10D8(char *core) { return (int)(*(s64 *)core << 30 >> 32) & 3; }
+
+// Checks the pairs of every object of a core: makes contacts of the ones that are close enough. True if there is a new one.
+int MakeContacts1E10D8(void *self)
+{
+    char *arg0 = (char *)self;
+    int found = 0;
+    for (int i = ((UnkObjects1E10D8 *)(arg0 + 0x5C))->Count() - 1; i >= 0; i--)
+    {
+        UnkSynapse1E10D8 *s = *(UnkSynapse1E10D8 **)(((UnkObjects1E10D8 *)(arg0 + 0x5C))->At(i) + 0x20);
+        while (s != 0)
+        {
+            int made = 1;
+            char *pair = (char *)s + s->mOffset18;
+            UnkSynapse1E10D8 *next = s->mNext08;
+            if (((*(u64 *)(pair + 0x10) >> 44) & 3) == 0)
+            {
+                char *other = *(char **)(*(char **)(pair + 0x28) + 0x9C);
+                if (other == arg0)
+                    other = *(char **)(*(char **)(pair + 0x44) + 0x9C);
+                if (CoreState1E10D8(other) != 0)
+                {
+                    if (CoreState1E10D8(arg0) != 0)
+                        delete (UnkMindist1E10D8 *)pair;
+                }
+                else if (func_001DA148__FP12UnkObj1DA148(other) == 0)
+                {
+                    func_001CF698__FPvT0(pair);
+                    if (((*(u64 *)(pair + 0x10) >> 46) & 3) == 0 && *(f32 *)(pair + 0x54) < ((UnkTol1E10D8 *)data_0027B728)->mField11C)
+                    {
+                        int unused[4];
+                        int friction;
+                        int isNew;
+                        (*(u16 *)(*(char **)(*(char **)(arg0 + 0xC) + 0xA4) + 0x10))++;
+                        func_001EB550(pair, &friction, &isNew, *(int *)(arg0 + 0x16C), 1);
+                        char *arena = *(char **)(*(char **)(arg0 + 0xC) + 0xA4);
+                        (*(u16 *)(arena + 0x10))--;
+                        Free20A250__FP12UnkObj209EB8(arena);
+                        if (isNew == made)
+                        {
+                            func_001D9AD8__FPv(other);
+                            found = 1;
+                        }
+                    }
+                }
+            }
+            s = next;
+        }
+    }
+    return found;
 }

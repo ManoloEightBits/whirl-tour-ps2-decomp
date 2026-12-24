@@ -5,9 +5,9 @@
 extern "C" void __builtin_delete(void *);
 void func_001CB258(void *); // 0x001CB258
 void func_001C93E8(void *); // 0x001C93E8
-void func_001D1858(int);    // 0x001D1858
+void CheckWatcher1D1858(int);    // 0x001D1858
 void func_001D1E60(int);    // 0x001D1E60
-void func_0020B298(void *, int); // 0x0020B298
+void RemoveSorted20B298(void *, int); // 0x0020B298
 
 int IVP_Synapse::Slot1()
 {
@@ -106,7 +106,7 @@ void *IVP_Synapse_Real::GetObject1CA700()
 
 void IVP_Synapse_OO::Slot2()
 {
-    func_001D1858(mField0C);
+    CheckWatcher1D1858(mField0C);
 }
 
 void IVP_Synapse_OO::Slot3()
@@ -116,7 +116,7 @@ void IVP_Synapse_OO::Slot3()
 
 IVP_Synapse_OO::~IVP_Synapse_OO()
 {
-    func_0020B298(mField08 + 0x64, mField00);
+    RemoveSorted20B298(mField08 + 0x64, mField00);
 }
 
 extern "C" int printf(const char *, ...);

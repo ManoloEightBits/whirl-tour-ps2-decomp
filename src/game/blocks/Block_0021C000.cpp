@@ -16,7 +16,7 @@ struct UnkObj21C0E8
 extern "C" void *__builtin_new(u32);
 
 void func_001F48A0(int); // 0x001F48A0
-void func_0021C640(void *); // 0x0021C640
+void SortAxes21C640(void *); // 0x0021C640
 
 extern "C" void __builtin_delete(void *);
 
@@ -321,3 +321,56 @@ void ApplyFluidDrag21F680(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 *arg
         turn[2] = z;
     }
 }
+
+struct UnkAxes21C640
+{
+    char pad00[0x24];
+    int mKind24[3];
+    char pad30[0xF0];
+    s8 mOrder120[6];
+    u8 mFixed126;
+    u8 mFixed127;
+    u8 mLimited128;
+    u8 mLimited129;
+    s8 mTotal12A;
+};
+
+#ifdef NON_MATCHING
+// 0x0021C640: 8 lines: registers of the two pointers of the first loop.
+// Sorts the three axes by kind and counts the fixed and the limited ones.
+void SortAxes21C640(void *self)
+{
+    UnkAxes21C640 *arg0 = (UnkAxes21C640 *)self;
+    s8 *out = arg0->mOrder120 - 1;
+    for (short i = 0; i < 3; i++)
+    {
+        if (arg0->mKind24[i] == 1)
+            *++out = i;
+    }
+    for (short i = 0; i < 3; i++)
+    {
+        if (arg0->mKind24[i] == 2)
+            arg0->mOrder120[i] = i;
+    }
+    for (short i = 0; i < 3; i++)
+    {
+        if (arg0->mKind24[i] == 0)
+            arg0->mOrder120[i] = i;
+    }
+    arg0->mLimited128 = 0;
+    arg0->mFixed126 = 0;
+    if (arg0->mKind24[0] == 1)
+        arg0->mFixed126 = 1;
+    if (arg0->mKind24[0] & 2)
+        arg0->mLimited128++;
+    if (arg0->mKind24[1] == 1)
+        arg0->mFixed126++;
+    if (arg0->mKind24[1] & 2)
+        arg0->mLimited128++;
+    if (arg0->mKind24[2] == 1)
+        arg0->mFixed126++;
+    if (arg0->mKind24[2] & 2)
+        arg0->mLimited128++;
+    arg0->mTotal12A = arg0->mFixed126 + arg0->mFixed127 + arg0->mLimited128 + arg0->mLimited129;
+}
+#endif

@@ -1888,9 +1888,9 @@ void func_001AC198(UnkMovie1AC198 *movie, f32 time)
 #endif
 
 extern "C" {
-void MpegCreate24BB60__FP13UnkMpeg24BB60UiUi(void *, void *, int);
-void MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(void *, int, void *, void *);
-void func_0024B280__FP12UnkObj24B280iiii(void *, int, int, void *, void *);
+int MpegCreate24BB60__FP13UnkMpeg24BB60UiUi(void *, void *, int);
+int MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(void *, int, void *, void *);
+int func_0024B280__FP12UnkObj24B280iiii(void *, int, int, void *, void *);
 void StopIpuDma24BAC0__Fv();
 int func_001AD230__Fi(int);
 void *func_001BD558__Fii(int, int);
@@ -1936,7 +1936,7 @@ struct UnkMovie1ABE90
 
 // Opens a movie: its file, the buffers of the decoder, of the image and of the sound, and the callbacks of the stream.
 #ifdef NON_MATCHING
-// 0x001ABE90: order of the first group of stores and registers of the ring group.
+// 0x001ABE90: 26 lines: order of the first group of stores and registers of the ring group.
 void *func_001ABE90(int file, int width, int height)
 {
     UnkMovie1ABE90 *movie = (UnkMovie1ABE90 *)func_001BD558__Fii(sizeof(UnkMovie1ABE90), 6);

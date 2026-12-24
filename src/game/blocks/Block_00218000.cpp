@@ -1227,7 +1227,7 @@ void SetIndexAndVec21A110(UnkObj21A110 *arg0, int arg1, const VuVec *arg2)
     arg0->mVec10 = *arg2;
 }
 
-void func_0020B298(void *, int); // 0x0020B298
+void RemoveSorted20B298(void *, int); // 0x0020B298
 struct UnkVec218048
 {
     u16 mCap00;
@@ -1279,7 +1279,7 @@ void func_00218048(char *arg0, int arg1)
         ((UnkListener218048 *)((UnkVec218048 *)(arg0 + 0x44))->At(i))->Slot2(arg0);
     UnkPart218048 *parts = (UnkPart218048 *)arg0;
     for (int i = 0; i < 2; i++)
-        func_0020B298(parts[i].mField08 + 0x64, parts[i].mField00);
+        RemoveSorted20B298(parts[i].mField08 + 0x64, parts[i].mField00);
     ((UnkVec218048 *)(arg0 + 0x44))->Clear();
     if (parts != 0)
     {

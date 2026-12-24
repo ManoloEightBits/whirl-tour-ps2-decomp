@@ -157,7 +157,7 @@ extern "C" {
 f32 InvSqrt208100(f32);
 void func_001DE498(UnkPair1E13F8 *, void *);
 void func_001DEC80(UnkPair1E13F8 *, void *);
-void func_001DF0C8(void *, void *);
+void LimitContacts1DF0C8(void *, void *);
 void func_001DF588(UnkCore1E13F8 *, int);
 }
 
@@ -188,7 +188,7 @@ void IVP_Friction_System::Slot5(void *arg0, void *arg1)
             func_001DEC80(s0, arg0);
         return;
     }
-    func_001DF0C8(this, arg0);
+    LimitContacts1DF0C8(this, arg0);
     for (int i = sys->mVec34.Count() - 1; i >= 0; i--)
     {
         UnkCore1E13F8 *c = sys->mVec34.At(i);
