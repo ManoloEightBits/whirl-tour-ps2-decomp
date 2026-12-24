@@ -2891,3 +2891,116 @@ extern "C" void func_0019AB00(UnkScene19AB00 *scene)
     glPopMatrix();
     glMatrixMode(0x1700);
 }
+
+extern "C" void SetFlagBit0__10Heap1BD870(void *);
+void *HeapInit1BD7D8(void *memory, int size);
+void *HeapAllocAligned1BD418(void *heap, int size, int align);
+void FlushCache(int);
+void func_002468B0(s16, s16, s16, s16);
+extern "C" void func_0019BD28(int width, int height, int arg2, int arg3, int arg4); // 0x0019BD28
+extern "C" void func_0019BB30(); // 0x0019BB30
+void func_001A57D8();
+extern "C" void func_001A52D8(void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32); // 0x001A52D8
+extern "C" void func_001A5590(int); // 0x001A5590
+void InitVramBlocks1A0568();
+extern "C" void func_001A0298();
+void func_0023A1D8(int);
+extern char data_00265FC0[];
+
+// Starts the graphics: the heap of GL with the chains of the two frames, the video mode and size, the program of VU1 and the
+// first chain.
+#ifdef NON_MATCHING
+// 0x0019B798: 230 of 230 instructions, 2 differ: two stores of the last group (+0x08 and +0x14 of data_002670A0) are exchanged. Tried about 60 orders
+// of that group by hand and 3,500 with cpp_permute.py --orders. The do/while(0) keeps 0x3400 in $a0.
+void InitGraphics19B798(int mode, int width, int height, int heapSize)
+{
+    if (mode == 1)
+        data_002B2530.mWidth110C = 0x200;
+    else
+        data_002B2530.mWidth110C = 0x200;
+    data_002B2530.mHeight1110 = height;
+    data_002B2530.mLeft1114 = (0x1000 - data_002B2530.mWidth110C) / 2 * 16;
+    data_002B2530.mOffsetX111C = 0;
+    data_002B2530.mOffsetY1120 = 0;
+    data_002B2530.mMode1108 = mode;
+    data_00267140.mHeapSize12010 = heapSize;
+    data_002B2530.mTop1118 = (0x1000 - height) / 2 * 16;
+    data_00267140.mHeapMemory12014 = (void *)MemAlloc1BD958(heapSize);
+    data_00267140.mHeap12018 = HeapInit1BD7D8(data_00267140.mHeapMemory12014, data_00267140.mHeapSize12010);
+    SetFlagBit0__10Heap1BD870(data_00267140.mHeap12018);
+    FlushCache(0);
+    data_002B2530.mChains1028[0] = (unsigned int)HeapAllocAligned1BD418(data_00267140.mHeap12018, 0x1BDE00, 7);
+    data_002B2530.mChains1028[1] = (unsigned int)HeapAllocAligned1BD418(data_00267140.mHeap12018, 0x1BDE00, 7);
+    FlushCache(0);
+    *(volatile int *)0x1000E020 = 2;
+    asm("sync");
+    while (func_00246AB8(0) == 0)
+        ;
+    if (mode == 0)
+        func_002468B0(0, 1, 2, 0);
+    else
+        func_002468B0(0, 1, 3, 0);
+    func_0019BD28(data_002B2530.mWidth110C, data_002B2530.mHeight1110, 0, 1, 1);
+    func_0019EC08(0, 0, 0, 0);
+    *(volatile int *)0x10003010 = 4;
+    func_0019C8B8();
+    func_0019BB30();
+    do
+    {
+    } while (*(volatile int *)0x10009000 & 0x100);
+    u64 *start = data_002B2530.mPacket;
+    data_002670A0.mPtr08 = (u64 *)((unsigned int)start & 0x0FFFFFFF);
+    data_002670A0.mBegin00 = (unsigned int)start & 0x0FFFFFFF;
+    data_002670A0.mLimit04 = (unsigned int)(start + 0x200) & 0x0FFFFFFF;
+    UploadVu1Program19F458(data_002B2530.mProgram10EC);
+    *data_002670A0.mPtr08++ = 0x70000000;
+    *data_002670A0.mPtr08++ = 0;
+    StartVif1Dma1A0B78(data_002670A0.mBegin00);
+    *(volatile int *)0x10003C20 = 2;
+    *(volatile int *)0x1000E010 = 2;
+    asm("sync");
+    func_001A57D8();
+    *(volatile int *)0x1000E020 = 2;
+    asm("sync");
+    while (func_00246AB8(0) == 0)
+        ;
+    Mat4x4f matrix;
+    func_001A52D8(data_00265FC0, &matrix, 512.0f, 1.0f, 0.47f, 2048.0f, 2048.0f, 1.0f, 16777216.0f, 1.0f, 16777216.0f);
+    data_002B2530.mField1018 = -1;
+    data_002B2530.mField10D8 = 1;
+    data_002B2530.mField10DC = 1;
+    data_002B2530.mField101C = -1;
+    data_002B2530.mField10E0 = 1;
+    data_002B2530.mTexStart10CC = 0x3400;
+    data_002B2530.mTexNext10D0 = 0x3400;
+    data_002B2530.mField1004 = 0;
+    data_002B2530.mField1008 = 0;
+    data_002B2530.mField100C = 0;
+    data_002B2530.mField1010 = 0;
+    data_002B2530.mField1014 = 0;
+    data_002B2530.mField10E4 = 0;
+    data_002B2530.mField10E8 = 0;
+    data_002B2530.mField1020 = 0;
+    data_002B2530.mField10D4 = 0;
+    data_002B2530.mBack10A0 = 0;
+    data_002B2530.mField10A4 = 0;
+    data_002B2530.mProgram10EC = 0;
+    do
+    {
+        data_002B2530.mField1024 = 0;
+    } while (0);
+    func_001A5590(0x3400);
+    unsigned int chain = data_002B2530.mChains1028[0];
+    data_002670A0.mBegin00 = chain & 0x0FFFFFFF;
+    data_002B2530.mField1104 = 0;
+    data_002670A0.mStart0C = (u64 *)(chain + 0x140000);
+    data_002B2530.mChain1030 = chain;
+    data_002670A0.mCur14 = (u64 *)(chain + 0x140000);
+    data_002670A0.mLimit04 = (chain + 0x140000) & 0x0FFFFFFF;
+    data_002670A0.mPtr08 = (u64 *)(chain & 0x0FFFFFFF);
+    data_002670A0.mEnd10 = (void *)(chain + 0x140800);
+    InitVramBlocks1A0568();
+    func_001A0298();
+    func_0023A1D8(2);
+}
+#endif

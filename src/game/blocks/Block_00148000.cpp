@@ -426,7 +426,7 @@ int func_001495D0(char *arg0, int arg1, int arg2, char *arg3)
 }
 
 extern int gGameCtx262250;
-extern char data_001474A8[];
+void UpdateLunarScene1474A8(char *); // 0x001474A8
 extern char data_00147BB0[];
 
 // 21/93 diffs: scheduling of gGameCtx262250 and 0x94/0x98 stores
@@ -439,7 +439,7 @@ void *CreateLunarSceneObj148C68(int arg0)
     if (v0 != 0)
     {
         func_001973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
-        do { *(void **)(v0 + 0x18) = data_001474A8; } while (0);
+        do { *(void **)(v0 + 0x18) = (void *)UpdateLunarScene1474A8; } while (0);
         do { *(void **)(v0 + 0x20) = data_00147BB0; } while (0);
         do { *(void **)(v0 + 0x1C) = (void *)DestroyScene1491D8; } while (0);
         *(int *)(v0 + 0x94) = 0x100;

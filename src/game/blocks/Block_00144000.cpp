@@ -970,3 +970,187 @@ void func_00144A00(char *task, UnkMenu144A00 *menu)
     }
 }
 #endif
+
+struct UnkOption1474A8
+{
+    int m00;
+    int mKind04;
+    int m08;
+    int mValue0C;
+};
+extern UnkOption1474A8 data_0025E6B0[3];
+
+struct UnkAct1474A8
+{
+    char pad00[0x1C];
+    int mScore1C;
+    char pad20[0x20];
+    int mTarget40;
+};
+
+struct UnkScene1474A8
+{
+    char pad00[0x10];
+    f32 mStep10;
+    char pad14[0x80];
+    int mState94;
+    char pad98[8];
+    f32 mCamera0A0;
+    char padA4[4];
+    int mLevelCrcA8;
+    int mLevelAC;
+    int mLevelsOpenB0;
+    int mUnlockedB4;
+    char padB8[4];
+    int mPlayersBC;
+    f32 mWaitC0;
+    int mActsC4;
+    int mTargetsC8;
+    char padCC[4];
+    int mBlinkD0;
+    f32 mTimeD4;
+    void *mDialogD8;
+    void *mTablesDC[3];
+};
+
+int func_00126068();                       // 0x00126068
+int func_00147158(char *);                 // 0x00147158
+extern "C" void func_00126198__Fiii(int, int, int); // 0x00126198
+void Action1974D8At149258();
+int func_0014CAF8(void *, u32);
+int func_0014C720(char *, char *);
+
+// The states of the Lunar minigame: loads its files, asks for the level and the players, plays, and shows the table of scores.
+void UpdateLunarScene1474A8(char *arg0)
+{
+    UnkScene1474A8 *scene = (UnkScene1474A8 *)arg0;
+    f32 left = scene->mWaitC0 - scene->mStep10;
+    scene->mWaitC0 = left > 0.0f ? left : 0.0f;
+    scene->mTimeD4 += scene->mStep10;
+    scene->mBlinkD0 = FloatToInt(scene->mTimeD4 * 2.0f) & 1;
+    switch (scene->mState94)
+    {
+    case 0x100:
+        QueueAssetLoad125FA8(0x1388, "SCRIPTS:objects.ddf", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "SCRIPTS:obj_luna.ddf", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "SCRIPTS:lvl_luna.ddf", 0, 0);
+        QueueAssetLoad125FA8(0x1388, "DATA:mg_lunar", 0, 0);
+        scene->mState94 = 0x300;
+        break;
+    case 0x300:
+        if (func_00126068() == 0)
+            scene->mState94 = 0x500;
+        break;
+    case 0x500:
+        scene->mLevelCrcA8 = HashStringCRC32__FPCc("00");
+        func_00126198__Fiii(0xD, (int)&func_00146FD8, (int)scene);
+        scene->mState94 = 0x580;
+        break;
+    case 0x580:
+        scene->mState94 = UpdateDialog130760(scene->mDialogD8, (struct FEPad *)gFEPad2659B0, 0x80000);
+        if (scene->mState94 == -1)
+        {
+            UnkOption1474A8 *option = data_0025E6B0;
+            for (u32 i = 0; i < 3; i++, option++)
+            {
+                if (option->mKind04 == 0)
+                {
+                    int value = option->mValue0C;
+                    int level = value > 0 ? (scene->mLevelsOpenB0 < value ? scene->mLevelsOpenB0 : value) : 1;
+                    option->mValue0C = level;
+                    scene->mLevelAC = level;
+                }
+                else if (option->mKind04 == 1)
+                {
+                    int value = option->mValue0C;
+                    int players = value > 0 ? (value < 4 ? value : 3) : 1;
+                    option->mValue0C = players;
+                    scene->mPlayersBC = players - 1;
+                }
+            }
+            scene->mState94 = 0x580;
+        }
+        if (gFEPad2659B0->mField1C & 0x08000000)
+            scene->mState94 = 0x581;
+        break;
+    case 0x581:
+        DestroyAllActs147398(arg0);
+        scene->mState94++;
+        break;
+    case 0x582:
+        scene->mState94 = 0x400;
+        break;
+    case 0xF000:
+        DestroyAllActs147398(arg0);
+        ((void (*)(void *))Action1974D8At149258)(scene);
+        break;
+    case 0x400:
+    {
+        char name[0x80];
+        sprintf(name, "%02d", scene->mLevelAC);
+        scene->mLevelCrcA8 = HashStringCRC32__FPCc(name);
+        scene->mCamera0A0 = 150.0f;
+        func_00126198__Fiii(0xD, (int)&func_00146FD8, (int)scene);
+        scene->mState94 = 0x600;
+        break;
+    }
+    case 0x600:
+        if (gFEPad2659B0->mField1C & 0x08000000)
+            scene->mState94 = 0x200;
+        break;
+    case 0x200:
+    {
+        int done = func_00147158(arg0);
+        int landed = 0;
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(scene->mActsC4); i++)
+        {
+            UnkAct1474A8 *act = *(UnkAct1474A8 **)ArrayGetElement1BB098((void *)scene->mActsC4, i);
+            int target = act->mTarget40;
+            if (target >= GetCount__14UnkArray1BB0D0(scene->mTargetsC8))
+                landed++;
+        }
+        if (done + landed == GetCount__14UnkArray1BB0D0(scene->mActsC4))
+        {
+            scene->mWaitC0 = 3.0f;
+            UnkAct1474A8 *act = *(UnkAct1474A8 **)ArrayGetElement1BB098((void *)scene->mActsC4, 0);
+            int target = act->mTarget40;
+            if (target == GetCount__14UnkArray1BB0D0(scene->mTargetsC8))
+            {
+                scene->mLevelsOpenB0 = scene->mLevelsOpenB0 + 1 < 3 ? scene->mLevelsOpenB0 + 1 : 2;
+                if (scene->mLevelAC != (scene->mLevelsOpenB0 < scene->mLevelAC + 1 ? scene->mLevelsOpenB0 : scene->mLevelAC + 1))
+                    scene->mUnlockedB4 = 1;
+            }
+            if (func_0014CAF8(scene->mTablesDC[scene->mLevelAC - 1], act->mScore1C))
+                scene->mState94 = 0x800;
+            else
+                scene->mState94 = 0x700;
+        }
+        break;
+    }
+    case 0x800:
+        if (scene->mWaitC0 > 0.0f)
+            func_00147158(arg0);
+        if (func_0014C720((char *)scene->mTablesDC[scene->mLevelAC - 1], (char *)gFEPad2659B0))
+            scene->mState94 = 0x700;
+        break;
+    case 0x700:
+        if (scene->mWaitC0 > 0.0f)
+            func_00147158(arg0);
+        if (gFEPad2659B0->mField1C & 0x08000000)
+            scene->mState94 = 0xE000;
+        break;
+    case 0xE000:
+        DestroyAllActs147398(arg0);
+        if (scene->mUnlockedB4 != 0)
+        {
+            scene->mState94 = 0x400;
+            scene->mUnlockedB4 = 0;
+            scene->mLevelAC = scene->mLevelsOpenB0 < scene->mLevelAC + 1 ? scene->mLevelsOpenB0 : scene->mLevelAC + 1;
+        }
+        else
+        {
+            scene->mState94 = 0x500;
+        }
+        break;
+    }
+}

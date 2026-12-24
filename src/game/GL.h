@@ -175,7 +175,8 @@ struct GLState
     int mTexGenT;  // 0x12004
     int mTexGenR;  // 0x12008
     int mTexGenQ;  // 0x1200C
-    char field_0x12010[8];
+    int mHeapSize12010;     // 0x12010
+    void *mHeapMemory12014; // 0x12014
     void *mHeap12018; // 0x12018
 };
 

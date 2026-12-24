@@ -1073,7 +1073,7 @@ struct UnkObj195C78
 };
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
-void *func_00196850(UnkObj195C78 *);
+void *BuildTriangleList196850(UnkObj195C78 *);
 
 #ifdef NON_MATCHING
 // 0x00195C78: still differs from the game.
@@ -1121,7 +1121,7 @@ void func_00195C78(UnkObj195C78 *arg0, char *arg1, const void *arg2, const void 
     memcpy(arg0->mPtr20, arg2, arg0->mCount18 * 2);
     if (arg0->mPtr28 != 0)
     {
-        UnkObj196630 *res = (UnkObj196630 *)func_00196850(arg0);
+        UnkObj196630 *res = (UnkObj196630 *)BuildTriangleList196850(arg0);
         if (res != 0)
         {
             memcpy(arg0->mPtr28, res, res->Method196630());
@@ -1883,3 +1883,69 @@ void ApplySceneCamera197D98(UnkScene197D98 *scene)
     func_001B51C8(data_00265880, data_002657C0, dist, w, h);
     func_001B51C8(data_00265910, data_002657C0, dist, w * (1632.0f / IntToFloat(scene->mWidth68)), h * (1632.0f / IntToFloat(scene->mHeight6C)));
 }
+
+struct UnkGroup196850
+{
+    char pad00[0x10];
+    u16 mFirst10;
+    u16 mCount12;
+};
+
+struct UnkTriangle196850
+{
+    u16 mVertices00[3];
+    u16 mNeighbours06[3];
+};
+
+extern "C" void func_00196660(int); // 0x00196660
+
+static inline int IsSamePoint196850(const Vec3f *a, const Vec3f *b)
+{
+    return __builtin_fabsf(a->x - b->x) < 0.01f && __builtin_fabsf(a->y - b->y) < 0.01f && __builtin_fabsf(a->z - b->z) < 0.01f;
+}
+
+static inline u16 FirstSamePoint196850(const UnkObj195C78 *model, u16 index)
+{
+    const Vec3f *point = (Vec3f *)model->mPtr08 + index;
+    for (u32 i = 0; i < model->mCount04; i++)
+    {
+        if (IsSamePoint196850(point, (Vec3f *)model->mPtr08 + i))
+            return i;
+    }
+    return index;
+}
+
+// Builds the list of the triangles of a model with the neighbours of each one; the vertices in the same place count as one.
+#ifdef NON_MATCHING
+// 0x00196850: 220 of 220 instructions, 32 lines differ: the two counters change places ($a3 and $s7), and the first coordinate is read one
+// instruction early in the three searches. Tried about 500 forms of the comparison, the search and the loop.
+void *BuildTriangleList196850(UnkObj195C78 *model)
+{
+    int list = ((int (*)(int))AllocWithCount1965B8)((u32)model->mCount18 / 3U);
+    if (list != 0)
+    {
+        int n = 0;
+        UnkGroup196850 *group = (UnkGroup196850 *)model->mPtr24;
+        for (u32 i = 0; i < (u32)model->mCount1C; i++, group++)
+        {
+            u16 count = group->mCount12 / 3U;
+            for (int j = 0; j < count; j++)
+            {
+                u16 a = ((u16 *)model->mPtr20)[group->mFirst10 + j * 3];
+                u16 b = ((u16 *)model->mPtr20)[group->mFirst10 + j * 3 + 1];
+                u16 c = ((u16 *)model->mPtr20)[group->mFirst10 + j * 3 + 2];
+                a = FirstSamePoint196850(model, a);
+                b = FirstSamePoint196850(model, b);
+                c = FirstSamePoint196850(model, c);
+                UnkTriangle196850 *triangle = (UnkTriangle196850 *)GetElemAddr196618(list, n++);
+                triangle->mVertices00[0] = a;
+                triangle->mVertices00[1] = b;
+                triangle->mVertices00[2] = c;
+                triangle->mNeighbours06[1] = triangle->mNeighbours06[0] = triangle->mNeighbours06[2] = 0x7FFF;
+            }
+        }
+        func_00196660(list);
+    }
+    return (void *)list;
+}
+#endif

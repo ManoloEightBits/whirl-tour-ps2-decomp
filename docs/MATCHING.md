@@ -1447,3 +1447,15 @@ From the twenty-eighth round (the closest forms of the search, finished by hand)
 - **A list walked with two variables** (`do { v = next; next = v->next; } while (next != 0);`) where a plain `while` tests the link twice (`0x001E1EC0`).
 - **A form that comes closer can be wrong:** for `0x001B29B0` and `0x001E1EC0` the search had moved statements so that the function did something else. Read what it does
   before going on from it.
+
+From the twenty-ninth round (four game functions of 600 to 1,400 B):
+
+- **A constant loaded and never used before a store** (`li $v0, 1` at the entry of `0x0019B798`) is what is left of an `if (mode == 1) x = A; else x = A;`: both
+  branches are the same, so GCC merges them after it has already loaded the constant of the comparison.
+- **`x = v > 0 ? (a < v ? a : v) : 1;` with `v` in its own local** gives the copy (`move $a0, $v0`) before the comparison; reusing one variable for the value and the
+  result gives a `blezl` instead (`0x001474A8`). Write the minimum as `a < b ? a : b`: `<?` compares the other way round.
+- **A field compared with the result of a call** (`if (act->target >= Count(list))`): read it into a local first when the game loads it before the call.
+- **The state after the call in a big `switch`:** when the last call before `state = N` is declared `void`, `N` goes in `$v0` and all the cases share the final store.
+- **`do { } while (cond);` for a wait loop** that the game tests only once; `while (cond) ;` tests it twice (`0x0019B798` has one of each).
+- **A long run of stores of constants before a call that takes one of them** (`0x3400` in `0x0019B798`): a `do { } while (0)` around the last store leaves the constant in the
+  register of the argument; without it GCC loads it again. It is worth trying before the order of the stores.

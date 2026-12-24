@@ -11,13 +11,13 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 <!-- progress:begin -->
 | Metric | Matched / Confirmed | Total in `.text` | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **Total `.text` bytes** | **710,576 B** | 1,401,448 B | **50.703%** | `███████████░░░░░░░░░` |
-| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **635,436 B** | 1,216,304 B | **52.243%** | `███████████░░░░░░░░░` |
-| **Game logic bytes** (`0x100000..0x1C62CF`) | **414,120 B** | 811,728 B | **51.017%** | `███████████░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **5415** | ~7,125 | **76.000%** | `████████████████░░░░` |
+| **Total `.text` bytes** | **712,544 B** | 1,401,448 B | **50.843%** | `███████████░░░░░░░░░` |
+| **`.text` without the runtime region** (`0x100000..0x228F2F`) | **637,404 B** | 1,216,304 B | **52.405%** | `███████████░░░░░░░░░` |
+| **Game logic bytes** (`0x100000..0x1C62CF`) | **416,088 B** | 811,728 B | **51.260%** | `███████████░░░░░░░░░` |
+| **Matched functions (`verify.py`)** | **5417** | ~7,125 | **76.028%** | `████████████████░░░░` |
 | **Confirmed vtable slots (`verify_vtables.py`)** | **534** | ~889 | **60.067%** | `█████████████░░░░░░░` |
 | **Confirmed RTTI classes (`vtables.txt`)** | **138** | 193 | **71.503%** | `███████████████░░░░░` |
-| **Full binary relink (`rebuild.py`)** | **5409 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
+| **Full binary relink (`rebuild.py`)** | **5411 linked** | `02f39f20...0744` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ### Binary `.text` Map (`0x00100000..0x00256268`)
@@ -43,8 +43,8 @@ A hobby reverse-engineering project for the US PS2 release of *Whirl Tour* (`SLU
 | **Tricks System (`Tricks`)** | `UnkTrickScores`, `UnkTrickDef`, `UnkTrickSeq`, `UnkTrickState`, `UnkObj125F` (no RTTI) | 58 / 59 | — | `██████████` **98%** (`0x00123CD0..0x00125FF0`: script parsers, score tables, trick lookup and definitions, sequences, the tricks of each character and their saved copy; `ParseTrickList1240F8` in `NON_MATCHING`) |
 | **Motion & Interpolation Controllers** | `MotionCtrl`, `IP_PosCtrl`, `IP_RotCtrl`, `IP_AnimCtrl`, `MBCtrl`, `ScootCtrl` (+ IVP bases `IVP_Controller`, `IVP_Controller_Independent`) | 55 / ~65 | 36 / 42 | `████████░░` **85%** (all vtables confirmed; `IP_PosCtrl`, `MBCtrl` and `ScootCtrl` 100% including constructors and accessors; `IP_RotCtrl::Slot5` matched with inline VU0 code; the simulation steps of `MotionCtrl` and `IP_AnimCtrl` left) |
 | **Collision & Event Listeners** | `DD_Event_Listener`, `DD_Collision_Listener`, `Global_Phantom_Listener`, `ScootCL`, `MBCL`, `LunActCL`, `MarActCL`, `AI_PedestrianCL` | 57 / ~67 | 31 / 40 | `█████████░` **85%** (all 8 listeners 100%, `LunActCL`/`MarActCL` constructors and `LunAct`/`MarAct`/`ActBody` accessors matched, and the whole `DD_Event_Listener` TU `0x00116B00..0x00117727`; IVP base classes `IVP_Listener_Object`, `IVP_Listener_Collision` & `IVP_Listener_Phantom` also 100%) |
-| **AI & Boss Attacks** | `AI_Agent`, `AI_Pedestrian`, `AI_Race`, `AI_Vehicle`, `AI_Boss`, `AI_Attack*` | 214 / ~340 | 39 / 73 | `██████░░░░` **63%** (RTTI `__tf` matched; the vtables of `AI_Agent` and its four subclasses confirmed; the non-virtual accessors of `AI_Pedestrian` (43), `AI_Race` (43), `AI_Vehicle` (21) and `AI_Boss` (40), plus 14 short `AI_Race`/`AI_Vehicle` methods) |
-| **Address blocks (`src/game/blocks/`)** | about 120 `UnkObj<addr>` classes with methods (no RTTI; layout = the fields their methods use) | 2,167 | — | Matched game functions still filed by address, one file per 16 KB block, to be moved to their TUs (3,279 counting physics and runtime) |
+| **AI & Boss Attacks** | `AI_Agent`, `AI_Pedestrian`, `AI_Race`, `AI_Vehicle`, `AI_Boss`, `AI_Attack*` | 215 / ~340 | 39 / 73 | `██████░░░░` **63%** (RTTI `__tf` matched; the vtables of `AI_Agent` and its four subclasses confirmed; the non-virtual accessors of `AI_Pedestrian` (43), `AI_Race` (43), `AI_Vehicle` (21) and `AI_Boss` (40), plus 14 short `AI_Race`/`AI_Vehicle` methods) |
+| **Address blocks (`src/game/blocks/`)** | about 120 `UnkObj<addr>` classes with methods (no RTTI; layout = the fields their methods use) | 2,168 | — | Matched game functions still filed by address, one file per 16 KB block, to be moved to their TUs (3,279 counting physics and runtime) |
 | **Single-inheritance RTTI (`src/rtti/`)** | 77 polymorphic classes | 77 / 77 | — | `██████████` **100%** (probe-generated `__tf*` functions) |
 
 For a block-by-block view of the whole binary (what each area holds, how much is matched), see
