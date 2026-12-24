@@ -625,14 +625,25 @@ def double_constants(text):
 # it, as GNU as does; our build of its `as` always writes a nop there. GCC leaves the slot after an access to a volatile
 # (the 0x1000xxxx registers), an unaligned store and inline code. Evidence: the `as` of ee-gcc2.96, which swaps, gives three
 # more functions of the runtime and breaks none for this reason. mtc1 and mfc1 are never moved.
-MOVABLE = re.compile(r'\t(?:l[bhw]u?|ld|lq|s[bhwdq]|[ls][dw][lr]|addu|daddu|subu|addiu|and|andi|or|ori|xor|move|sll|srl|sra)\t')
-RUNTIME_JUMP = re.compile(r'\t(?:j\t\$31|jal\t[A-Za-z_]\w*|[jb]\t\$L\d+)\s*(?:#.*)?$')
+MOVABLE = re.compile(r'\t(?:l[bhw]u?|ld|lq|s[bhwdq]|[ls][dw][lr]|addu|daddu|subu|addiu|and|andi|or|ori|xor|move|li|sll|srl|sra)\t')
+RUNTIME_JUMP = re.compile(r'\t(?:j\t\$31|jal\t[A-Za-z_]\w*|[jb]\t\$L\d+|jal\t\$31,(?P<to>\$\w+)|'
+                          r'b(?:eq|ne)\t(?P<a>\$\w+),(?P<b>\$\w+),\$L\d+)\s*(?:#.*)?$')
+STORE = re.compile(r'\ts(?:[bhwdq]|[dw][lr])\t')
+
+
+def can_fill(moved, jump):
+    """Whether `moved` may go to the slot of the jump: it must not write a register the jump reads."""
+    if STORE.match(moved):
+        return True
+    written = moved.split(None, 1)[1].split(',')[0].strip()
+    return written not in jump.groupdict().values()
 
 
 def runtime_slots(text):
-    """Swap each jump the runtime's assembler has to fill with the movable instruction before it."""
-    out, last, reorder = [], None, True  # last: index in `out` of the instruction right before
-    for line in text.split('\n'):
+    """Swap each jump the runtime's assembler has to fill with the movable instruction before it. That one stays where it
+    is when the instruction before it is in a part that GCC ordered itself (.set noreorder), as in 0x00243880."""
+    out, last, reorder, before = [], None, True, True  # last: index in `out` of the instruction right before
+    for line in text.split('\n'):  # before: whether the last instruction seen was left to the assembler
         body = line.strip()
         if body.startswith('.set'):
             word = body.split()[1] if len(body.split()) > 1 else ''
@@ -642,22 +653,25 @@ def runtime_slots(text):
             pass  # comments
         elif body.startswith('.') or body.split('#')[0].strip().endswith(':'):
             last = None
-        elif reorder and last is not None and RUNTIME_JUMP.match(line):
+        elif reorder and last is not None and (jump := RUNTIME_JUMP.match(line)) and can_fill(out[last], jump):
             moved = out[last]
             out[last] = '\t.set\tnoreorder\n%s\n%s\n\t.set\treorder' % (line, moved)
-            last = None
+            last, before = None, True
             continue
         else:
-            last = len(out) if reorder and MOVABLE.match(line) and '$31' not in line and one_word(line) else None
+            fits = MOVABLE.match(line) and '$31' not in line and one_word(line)
+            last = len(out) if reorder and before and fits else None
+            before = reorder
         out.append(line)
     return '\n'.join(out)
 
 
 def one_word(line):
-    """Whether an instruction of cc1's output takes one machine word (its immediate fits and it names no symbol)."""
+    """Whether an instruction of cc1's output takes one machine word: its immediate fits, and a symbol only gives its
+    low half (`%lo(x)($2)`)."""
     operands = line.split('#')[0].split(None, 1)[1]
     last = operands.replace(' ', '').split(',')[-1]
-    if re.fullmatch(r'\$\w+', last):
+    if re.fullmatch(r'\$\w+|%lo\([\w.$+-]+\)(?:\(\$\w+\))?', last):
         return True
     m = re.fullmatch(r'(-?(?:0x[0-9a-fA-F]+|\d+))(?:\(\$\w+\))?', last)
     if not m:

@@ -203,7 +203,7 @@ struct UnkOut2453F0
 int func_00245170(); // 0x00245170
 
 #ifdef NON_MATCHING
-// 0x002453F0: 90 of 105 words differ
+// 0x002453F0: the game copies $s3 to $s0 and sets $a0 before the second call; ours does it in and after its slot.
 int func_002453F0(UnkOut2453F0 *arg0)
 {
     if (func_00245170() != 0)
@@ -1235,3 +1235,65 @@ int func_00245B48(UnkVifState245B48 *out)
     out->mField3F = *(volatile u32 *)0x10003C50;
     return 1;
 }
+
+struct UnkDmaOptions245F30
+{
+    u8 mClock00;
+    u8 mClock01;
+    u8 mClock02;
+    u8 mClock03;
+    u16 mField04;
+    u16 mField06;
+    u16 mField08;
+    u16 mField0A;
+    int mField0C;
+    int mField10;
+};
+
+extern u8 data_0027FDE0[];
+extern u8 data_0027FDF0[];
+extern u8 data_0027FE00[];
+
+// Sets the registers of the DMA controller's common options and keeps a copy; a negative number tells the bad field.
+#ifdef NON_MATCHING
+// 0x00245F30: 9 lines of 118 differ, only the registers of two of the registers read at the entry and the place of two loads.
+int func_00245F30(UnkDmaOptions245F30 *in)
+{
+    u32 control = *(volatile u32 *)0x1000E000;
+    u32 priority = *(volatile u32 *)0x1000E020;
+    u32 skip = *(volatile u32 *)0x1000E030;
+    u32 ring = *(volatile u32 *)0x1000E050;
+    u32 size = *(volatile u32 *)0x1000E040;
+    if (in->mClock00 >= 10)
+        return -1;
+    if (in->mClock01 >= 10)
+        return -2;
+    if (in->mClock02 >= 10)
+        return -3;
+    if (in->mClock03 >= 7)
+        return -4;
+    control = (control & 0xFFFFFFCF) | (data_0027FDE0[in->mClock00] << 4);
+    control = (control & 0xFFFFFF3F) | (data_0027FDF0[in->mClock01] << 6);
+    control = (control & 0xFFFFFFF3) | (data_0027FE00[in->mClock02] << 2);
+    if (in->mClock03)
+    {
+        control |= 2;
+        control = (control & 0xFFFFFCFF) | ((in->mClock03 - 1) << 8);
+    }
+    else
+    {
+        control &= 0xFFFFFFFD;
+    }
+    skip = (in->mField0A << 16) | in->mField08;
+    ring = in->mField0C;
+    size = in->mField10;
+    *(volatile u32 *)0x1000E000 = control;
+    priority = (in->mField04 << 16) | in->mField06;
+    *(volatile u32 *)0x1000E020 = priority;
+    *(volatile u32 *)0x1000E030 = skip;
+    *(volatile u32 *)0x1000E050 = ring;
+    *(volatile u32 *)0x1000E040 = size;
+    *(UnkDmaOptions245F30 *)&data_0027FE10 = *in;
+    return 0;
+}
+#endif

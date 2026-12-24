@@ -570,12 +570,11 @@ extern "C" void sceSifInitCmd()
 }
 #endif
 
-#ifdef NON_MATCHING
 // 0x00243650: 5 of 37 diffs
 extern int data_0027E320;
 extern int data_0027E328;
 extern int data_0027E32C;
-extern int data_0027E330;
+extern volatile int data_0027E330;
 extern "C" void func_00243650()
 {
     int sp[6];
@@ -584,14 +583,13 @@ extern "C" void func_00243650()
         sp[5] = 0;
         sp[2] = 1;
         sp[1] = 1;
-        data_0027E328 = CreateSema(sp);
-        data_0027E32C = CreateSema(sp);
+        *(volatile int *)&data_0027E328 = CreateSema(sp);
+        *(volatile int *)&data_0027E32C = CreateSema(sp);
         sp[2] = 0;
-        data_0027E320 = CreateSema(sp);
-        do { data_0027E330 = 0; } while (0);
+        *(volatile int *)&data_0027E320 = CreateSema(sp);
+        data_0027E330 = 0;
     }
 }
-#endif
 
 void func_002437D8()
 {
@@ -902,3 +900,81 @@ void func_00240BB8(UnkQueue240BB8 *queue)
         }
     }
 }
+
+struct UnkThread2434D8
+{
+    int mField00;
+    void (*mEntry04)();
+    void *mStack08;
+    int mStackSize0C;
+    void *mGlobals10;
+    int mPriority14;
+};
+
+extern int data_0027E310;
+extern int data_0027E314;
+extern int data_0027E320;
+extern volatile int data_0027E330;
+extern int data_0027E354;
+extern volatile int data_0027E358;
+extern int data_002B8C4C;
+extern UnkThread2434D8 data_002B8C88;
+extern char data_002B8E70[];
+extern char data_002AF878[];
+extern "C" int GetThreadId(); // 0x00239850
+extern "C" int func_00239760(void *); // 0x00239760
+extern "C" int func_00239780(int, int); // 0x00239780
+extern "C" void func_002397A0(); // 0x002397A0
+extern "C" int ChangeThreadPriority(int, int); // 0x002397F0
+
+// Body of the thread that runs the callback of the CD each time its semaphore is signalled.
+void func_00243418()
+{
+    while (1)
+    {
+        WaitSema(data_0027E320);
+        if (data_0027E354 == -1)
+        {
+            data_0027E330 = 0;
+            data_0027E354 = 0;
+            data_0027E314 = 0;
+            data_002B8C4C = 0;
+            func_002397A0();
+        }
+        if (data_0027E310 > 0)
+            ((void (*)(void *, int, int))func_0023B2A0)(data_002AF878, data_002B8C40, data_0027E358);
+        if (data_002B8C40 != 0 && data_0027E358 != 0)
+            ((void (*)(int))data_002B8C40)(data_0027E358);
+        data_0027E330 = 0;
+    }
+}
+
+// Starts that thread, or changes its priority if it runs already (and returns 0).
+#ifdef NON_MATCHING
+// 0x002434D8: only $v0 and $v1 swapped in the addresses of the thread parameters and of data_002B8E70.
+int func_002434D8(int priority, void *stack, int size)
+{
+    int started = 1;
+    if (data_0027E314 == 0)
+    {
+        data_002B8C50 = GetThreadId();
+        ReferThreadStatus(data_002B8C50, data_002B8C58);
+        void *globals = data_002B8E70;
+        void (*entry)() = func_00243418;
+        UnkThread2434D8 *thread = &data_002B8C88;
+        thread->mStackSize0C = size;
+        thread->mGlobals10 = globals;
+        thread->mEntry04 = entry;
+        thread->mStack08 = stack;
+        thread->mPriority14 = priority;
+        data_0027E314 = func_00239760(thread);
+        func_00239780(data_0027E314, 0);
+    }
+    else
+    {
+        ChangeThreadPriority(data_0027E314, priority);
+        started = 0;
+    }
+    return started;
+}
+#endif

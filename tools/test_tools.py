@@ -69,6 +69,16 @@ class ToolsUnitTests(unittest.TestCase):
                      '\tld\t$31,0($sp)\n\tj\t$31\n', '\t.set\tnoreorder\n\tjal\tf\n\tsw\t$2,0($3)\n\t.set\treorder\n\tj\t$31\n'):
             self.assertEqual(verify.runtime_slots(kept), kept)
 
+        # A symbol's low half, a call through a pointer, a conditional branch and a short constant.
+        self.assertEqual(body('\tsw\t$2,%lo(x)($3)\n\tjal\tf\n'), ['jal', 'sw'])
+        self.assertEqual(body('\tlw\t$4,%lo(x)($3)\n\tjal\t$31,$2\n'), ['jal', 'lw'])
+        self.assertEqual(body('\tsw\t$2,0($3)\n\tbne\t$2,$0,$L4\n'), ['bne', 'sw'])
+        self.assertEqual(body('\tli\t$4,1\n\tjal\tf\n'), ['jal', 'li'])
+        # Not if the jump reads the register, or if GCC ordered what comes before.
+        for kept in ('\tlw\t$2,0($3)\n\tbne\t$2,$0,$L4\n', '\tlw\t$2,0($3)\n\tjal\t$31,$2\n',
+                     '\t.set\tnoreorder\n\tjal\tf\n\tnop\n\t.set\treorder\n\tlw\t$4,%lo(x)($3)\n\tjal\tg\n'):
+            self.assertEqual(verify.runtime_slots(kept), kept)
+
     def test_double_constants(self):
         out = verify.double_constants('\tli.d\t$4,8.99999976158142089844e-1\n\tli.d\t$5,1.00000000000000000000e0\n')
         self.assertIn('ld\t$4,%lo($LID0)($1)', out)

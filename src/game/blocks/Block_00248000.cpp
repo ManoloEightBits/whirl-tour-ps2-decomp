@@ -1058,3 +1058,128 @@ int func_00249D40(int arg0, const u8 *arg1, int arg2)
         SignalSema(data_0027FE84);
     return r;
 }
+
+struct UnkStreamKind24AD70
+{
+    u64 mValue00;
+    u64 mMask08;
+};
+
+// Finds the kind of a packet from its start code and the number of its stream; 0 if it is none of the ten.
+int func_0024AD70(u32 *kind, int *number, u64 code)
+{
+    UnkStreamKind24AD70 *entry = (UnkStreamKind24AD70 *)data_0027FE88;
+    int found = 0;
+    u64 masked;
+    u64 bits;
+    for (u32 i = 0; i < 10 && !found; i++, entry++)
+    {
+        switch (entry->mMask08)
+        {
+        case 0xFFFFFFFFFF:
+            masked = code & 0xFFFFFF0000;
+            if (masked == entry->mValue00)
+            {
+                *kind = i;
+                *number = code & 0xFFFF;
+                found = 1;
+            }
+            break;
+        case 0xFFFF000000:
+            switch (entry->mValue00)
+            {
+            case 0xBD20000000:
+                masked = code & 0xFFE0000000;
+                bits = 0x1F;
+                break;
+            case 0xBD80000000:
+            case 0xBD88000000:
+            case 0xBD90000000:
+            case 0xBDA0000000:
+                masked = code & 0xFFF8000000;
+                bits = 7;
+                break;
+            default:
+                masked = code & 0xFFFF000000;
+                bits = 0;
+                break;
+            }
+            if (masked == entry->mValue00)
+            {
+                *kind = i;
+                *number = (code >> 24) & bits;
+                found = 1;
+            }
+            break;
+        case 0xFF00000000:
+            if (entry->mValue00 == 0xE000000000)
+            {
+                masked = code & 0xF000000000;
+                bits = 0xF;
+            }
+            else if (entry->mValue00 == 0xC000000000)
+            {
+                masked = code & 0xE000000000;
+                bits = 0x1F;
+            }
+            else
+            {
+                masked = code & entry->mMask08;
+                bits = 0;
+            }
+            if (masked == entry->mValue00)
+            {
+                *kind = i;
+                *number = (code >> 32) & bits;
+                found = 1;
+            }
+            break;
+        }
+    }
+    return found;
+}
+
+float func_00249500(float, float); // 0x00249500
+
+// The bits of a float and back; the loop keeps the copy between the registers that the game has.
+#define GET_BITS_2493A0(bits, x) do { UnkFloatBits249330 word; word.f = (x); (bits) = word.u; } while (0)
+#define SET_BITS_2493A0(x, bits) do { UnkFloatBits249330 word; word.u = (bits); (x) = word.f; } while (0)
+
+// value * 2 ^ power
+float func_002493A0(float x, int power)
+{
+    int bits;
+    int exponent;
+    GET_BITS_2493A0(bits, x);
+    exponent = (bits & 0x7F800000) >> 23;
+    if (exponent == 0)
+    {
+        if ((bits & 0x7FFFFFFF) == 0)
+            return x;
+        x *= 33554432.0f;
+        GET_BITS_2493A0(bits, x);
+        exponent = ((bits & 0x7F800000) >> 23) - 25;
+        if (power < -50000)
+            return 1e-30f * x;
+    }
+    if (exponent == 0xFF)
+        return x + x;
+    exponent = exponent + power;
+    if (exponent > 0xFE)
+        return 1e30f * func_00249500(1e30f, x);
+    if (exponent > 0)
+    {
+        SET_BITS_2493A0(x, (bits & 0x807FFFFF) | (exponent << 23));
+        return x;
+    }
+    if (exponent < -24)
+    {
+        if (power > 50000)
+            return 1e30f * func_00249500(1e30f, x);
+        else
+            return 1e-30f * func_00249500(1e-30f, x);
+    }
+    exponent += 25;
+    SET_BITS_2493A0(x, (bits & 0x807FFFFF) | (exponent << 23));
+    return x * 2.98023224e-8f;
+}

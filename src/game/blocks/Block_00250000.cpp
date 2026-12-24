@@ -1443,3 +1443,57 @@ int func_002514D0(int second)
     pic->mField60 = data_002800F4;
     return result;
 }
+
+extern int data_00280118[4];
+extern int data_00280128;
+extern int data_00280138;
+extern int data_0028013C;
+extern int data_00280144;
+extern int data_0028014C;
+extern int data_00280150;
+extern int data_00280154;
+extern int data_00280158;
+extern int data_0028015C;
+extern int data_00280160;
+extern int data_00280834;
+extern int data_00280838;
+extern int data_00280134;
+extern int data_00280148;
+
+// Reads the picture coding extension of an MPEG header; the decoder registers get the fields they need.
+void func_00250CB8()
+{
+    char *sub = data_0027FF54->mSub40;
+    data_00280118[0] = MpegGetBits2507D0(4);
+    data_00280118[1] = MpegGetBits2507D0(4);
+    data_00280118[2] = MpegGetBits2507D0(4);
+    data_00280118[3] = MpegGetBits2507D0(4);
+    data_00280128 = MpegGetBits2507D0(2);
+    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFFCFFFF) | (data_00280128 << 16);
+    int type;
+    data_0028012C = type = MpegGetBits2507D0(2);
+    // Not an int for the compiler, which reads the field before it stores the global.
+    if (*(void **)(sub + 0xD4) == 0)
+        *(void **)(sub + 0xD4) = (void *)type;
+    data_00280130 = MpegGetBits2507D0(1);
+    data_00280134 = MpegGetBits2507D0(1);
+    data_00280138 = MpegGetBits2507D0(1);
+    data_00280834 = MpegGetBits2507D0(1);
+    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFBFFFFF) | (data_00280834 << 22);
+    data_0028013C = MpegGetBits2507D0(1);
+    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFDFFFFF) | (data_0028013C << 21);
+    data_00280838 = MpegGetBits2507D0(1);
+    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFEFFFFF) | (data_00280838 << 20);
+    data_00280140 = MpegGetBits2507D0(1);
+    data_00280144 = MpegGetBits2507D0(1);
+    data_00280148 = MpegGetBits2507D0(1);
+    data_0028014C = MpegGetBits2507D0(1);
+    if (data_0028014C != 0)
+    {
+        data_00280150 = MpegGetBits2507D0(1);
+        data_00280154 = MpegGetBits2507D0(3);
+        data_00280158 = MpegGetBits2507D0(1);
+        data_0028015C = MpegGetBits2507D0(7);
+        data_00280160 = MpegGetBits2507D0(8);
+    }
+}

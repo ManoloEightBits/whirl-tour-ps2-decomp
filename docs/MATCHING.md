@@ -1355,3 +1355,15 @@ From the twenty-first round:
 - **A run of hardware registers copied to a structure:** `volatile` reads in field order; the compiler moves only the stores (`0x00245818`, first try).
 - **`ld` + `dsll32` + `dsra32` to get a pointer from a 64-bit slot:** read it into an `s64` local inside an inline helper, then cast (`0x002297C8`).
 - **An argument register left over from an earlier path** means the callee takes one argument less, and the extra one also swaps two saved registers (`0x002297C8`).
+
+From the twenty-second round:
+
+- **What the runtime's assembler moves into a slot** (`runtime_slots()`, tested on the 558 matched functions of the region, none lost): also a load or store with `%lo(x)($r)` and a
+  short `li`, also into `jal $31,$r`, `beq` and `bne` if they do not read the register it writes. It leaves the `nop` when the instruction before the one it would move is in a
+  `.set noreorder` part (`0x00243880`).
+- **A `nop` in the slot of a branch with a plain `lw` or `sw` near:** the variable is `volatile` (`0x00243418`: `data_0027E330` and `data_0027E358`).
+- **Bits of a float through `mfc1 $a1` and a copy `daddu $a2,$a1`:** `do { union word; word.f = x; bits = word.u; } while (0)` for every read, and the same for the
+  way back (`0x002493A0`, 59 lines to 0). A union that lives in the whole function, or a pointer cast, does not give it.
+- **A field read before a store to a global that the source has first:** the field has another type than the global (a pointer, an enum); two `int` keep their order (`0x00250CB8`).
+- **`global = local = call();`** computes the address of the global before the call, `local = call(); global = local;` after it (`0x00250CB8`).
+- **Nested `switch` on 64-bit constants** gives the tree of `beq` and `sltu`; the masked value goes to a variable first, or the mask is applied outside the loop (`0x0024AD70`).

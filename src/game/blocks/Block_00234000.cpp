@@ -77,9 +77,6 @@ int func_00237B30()
     return func_00237AF0(_impure_ptr);
 }
 
-#ifdef NON_MATCHING
-// 0x00237D08: the 15 instructions match, but the game goes on at 0x00237D44, which is not a multiple of 8: another
-// function that verify.py cannot tell from the rest of this one. The first argument is unused (callee_sigs.py).
 int func_00237D08(void *arg0, int *arg1, u8 *arg2, int arg3)
 {
     int sp0;
@@ -96,7 +93,6 @@ int func_00237D08(void *arg0, int *arg1, u8 *arg2, int arg3)
     *arg1 = *arg2;
     return *arg2 != 0;
 }
-#endif
 
 extern int data_002B1018;
 int ReturnNeg1_239FB0(); // 0x00239FB0
