@@ -622,7 +622,7 @@ struct UnkSidePair1CFF08
 };
 
 extern "C" int ClosestPointPair215F98__FPPcPcN31(void *, const char *, const char *, void *, void *);
-extern "C" int func_002175A0(void *, const char *, const char *, void *, void *);
+extern "C" int ClosestPointAndEdge2175A0(void *, const char *, const char *, void *, void *);
 extern "C" int func_00217368__FiiiiP12UnkArg217368(void *, const char *, const char *, void *, void *);
 extern "C" int func_00214ED8(void *, const char *, const char *, void *, void *);
 extern "C" int func_001CF890(void *, const char *, const char *, void *, void *);
@@ -666,7 +666,7 @@ extern "C" int UpdateTwoLedges1CFF08(UnkSidePair1CFF08 **arg0)
         result = ClosestPointPair215F98__FPPcPcN31(arg0, edgeA, edgeB, &hullA, &hullB);
         break;
     case 1:
-        result = func_002175A0(arg0, edgeA, edgeB, &hullA, &hullB);
+        result = ClosestPointAndEdge2175A0(arg0, edgeA, edgeB, &hullA, &hullB);
         break;
     case 2:
         result = func_00217368__FiiiiP12UnkArg217368(arg0, edgeA, edgeB, &hullA, &hullB);

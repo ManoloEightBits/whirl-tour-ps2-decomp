@@ -1875,3 +1875,81 @@ extern "C" void AddObjectPair1D5A78(char *arg0, int arg1)
     for (int i = ((UnkVec1D5D50 *)(arg0 + 8))->len() - 1; i >= 0; i--)
         ((UnkListener1D5D50 *)((UnkVec1D5D50 *)(arg0 + 8))->at(i))->Slot0((int)arg0, arg1);
 }
+
+extern "C" void MatSetIdentity2090F0__FP12UnkObj2090F0(void *);
+
+struct Mat1D4410
+{
+    f32 mRows[3][4];
+    f32 mAt[4];
+};
+
+struct UnkTemplate1D4410
+{
+    int mField00;
+    int mField04;
+    char pad08[8];
+    Mat1D4410 mMat10;
+    int mField50;
+    char pad54[0xC];
+    char mMat60[0x30];
+    int mField90;
+    int mField94;
+    char pad98[8];
+    Mat1D4410 mMatA0;
+    int mFieldE0;
+    f32 mFieldE4;
+    f32 mFieldE8;
+    f32 mFieldEC;
+    int mFieldF0;
+    int mFieldF4;
+    int mFieldF8;
+    int mFieldFC[3];
+    f32 mField108[6];
+    f32 mField120[6];
+    int mField138[6];
+    f32 mField150[6];
+};
+
+// Defaults of the template of a constraint: three identity matrices, no limits.
+extern "C" void *InitConstraintTemplate1D4410(char *arg0)
+{
+    int k = 2;
+    do
+    {
+        k--;
+    } while (k != -1);
+    int k2 = 2;
+    char *m10 = arg0 + 0x10;
+    char *m60 = arg0 + 0x60;
+    char *mA0 = arg0 + 0xA0;
+    do
+    {
+        k2--;
+    } while (k2 != -1);
+    int k3 = 2;
+    do
+    {
+        k3--;
+    } while (k3 != -1);
+    UnkTemplate1D4410 *t = (UnkTemplate1D4410 *)arg0;
+    t->mField04 = 0;
+    t->mField94 = 0;
+    t->mField50 = 0;
+    t->mField90 = 0;
+    t->mFieldE0 = 0;
+    t->mFieldE8 = t->mFieldE4 = 1.0f;
+    MatSetIdentity2090B0(m10);
+    MatSetIdentity2090F0__FP12UnkObj2090F0(m60);
+    MatSetIdentity2090B0(mA0);
+    t->mFieldF8 = 1;
+    t->mFieldF4 = 1;
+    t->mFieldF0 = 1;
+    t->mFieldFC[0] = t->mFieldFC[1] = t->mFieldFC[2] = 0;
+    t->mField108[0] = t->mField108[1] = t->mField108[2] = t->mField108[3] = t->mField108[4] = t->mField108[5] = 0.0f;
+    t->mField120[0] = t->mField120[1] = t->mField120[2] = t->mField120[3] = t->mField120[4] = t->mField120[5] = 0.0f;
+    t->mField150[0] = t->mField150[1] = t->mField150[2] = t->mField150[3] = t->mField150[4] = t->mField150[5] = 0.0f;
+    t->mFieldEC = 0.3f;
+    t->mField138[0] = t->mField138[1] = t->mField138[2] = t->mField138[3] = t->mField138[4] = t->mField138[5] = 0;
+    return arg0;
+}

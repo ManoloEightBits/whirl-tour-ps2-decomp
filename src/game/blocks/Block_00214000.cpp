@@ -37,7 +37,7 @@ void TransformPointToOther213FA8(int, int, UnkArg217368 *, f32 *);
 void func_00212A70(int, int, f32 *, int *);
 void ClosestPointToTriangle214958(int, int, f32 *, int, int, UnkArg217368 *);
 f32 PointEdgeDistanceSq2137E8(f32 *, int, int);
-void func_002175A0(int, int, int, int, UnkArg217368 *);
+int ClosestPointAndEdge2175A0(int, int, int, int, UnkArg217368 *);
 }
 
 void func_00217368(int arg0, int arg1, int arg2, int arg3, UnkArg217368 *arg4)
@@ -63,7 +63,7 @@ void func_00217368(int arg0, int arg1, int arg2, int arg3, UnkArg217368 *arg4)
         }
         arg2 += *(int *)((char *)data_0027C0D8 + (arg2 & 0xC));
     }
-    func_002175A0(arg0, arg1, bestIdx, arg3, arg4);
+    ClosestPointAndEdge2175A0(arg0, arg1, bestIdx, arg3, arg4);
 }
 
 extern "C" void func_001FDF58__FP14UnkCache1FDA70iPv(void *, void *);
@@ -917,4 +917,20 @@ far:
     }
     (*(Pair215F98 **)arg0)->Choose(keptSide);
     return func_00216A38(arg0, kept, pick, keptSide, pickSide);
+}
+
+extern "C" int ClosestPointPair215F98__FPPcPcN31(int, int, int, int, UnkArg217368 *);
+
+// What is closest between a point and an edge: the edge itself, or one of its two ends.
+int ClosestPointAndEdge2175A0(int arg0, int arg1, int arg2, int arg3, UnkArg217368 *arg4)
+{
+    f32 point[4];
+    f32 along[2];
+    TransformPointToOther213FA8(arg1, arg3, arg4, point);
+    func_00212988((int *)arg4->mField04, (u16 *)arg2, point, along);
+    if (along[0] < 0.0f)
+        return ClosestPointPair215F98__FPPcPcN31(arg0, arg1, arg2, arg3, arg4);
+    if (along[1] < 0.0f)
+        return ClosestPointPair215F98__FPPcPcN31(arg0, arg1, arg2 + *(int *)((char *)data_0027C0D8 + (arg2 & 0xC)), arg3, arg4);
+    return func_00216A38((char **)arg0, (char *)arg1, (char *)arg2, (char *)arg3, (char *)arg4);
 }

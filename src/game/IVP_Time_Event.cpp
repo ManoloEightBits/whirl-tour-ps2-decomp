@@ -109,7 +109,7 @@ struct UnkBlock1FB9B0
     char pad00[0x8];
     UnkList1FB9B0 *mList08;
     int mField0C;
-    int mField10;
+    f32 mLast10;
     Time1FB9B0 mBase14;
 };
 
@@ -152,7 +152,7 @@ static inline void MoveBase1FB9B0(UnkBlock1FB9B0 *block, UnkEnv1FB9B0 *env)
         e->mTime08 -= sum;
     block->mList08->mMin08 -= sum;
     block->mBase14 = env->mBase114;
-    block->mField10 = 0;
+    block->mLast10 = 0.0f;
 }
 
 static inline int Queue1FB9B0(UnkBlock1FB9B0 *block, void *event, Time1FB9B0 at)
@@ -171,4 +171,32 @@ void IVP_Time_Event_PSI::Slot1_001FBBC8(IVP_Time_Event_Env *arg0)
     MoveBase1FB9B0(block, env);
     StepEnvironment1DB860(env, env->mBase114);
     mField00 = Queue1FB9B0(env->mBlock04, this, env->mNext10C);
+}
+
+extern "C" void func_001FC7A0__FPvT0P11Unk8_1FC7A0(void *, void *, Time1FB9B0);
+extern "C" void RemoveSorted20B298__FPvi(void *, int);
+extern "C" void SetValueAndInverse1DBE20__FP12UnkObj1DBE20f(void *, f32);
+
+// Runs the events of the queue in order until the given one comes up for the second time; the first time the step changes.
+void IVP_Event_Manager::Slot2_001FC1B0(UnkBlock1FB9B0 *block, UnkEnv1FB9B0 *env, IVP_Time_Event *event, f32 step)
+{
+    int seen = 0;
+    for (;;)
+    {
+        UnkList1FB9B0 *list = block->mList08;
+        IVP_Time_Event *next = (IVP_Time_Event *)list->mEntries04[list->mFirst0E].mItem0C;
+        f32 at = list->mMin08;
+        func_001FC7A0__FPvT0P11Unk8_1FC7A0(block, env, Later1FB9B0(block->mBase14, at));
+        if (next == event)
+        {
+            seen++;
+            if (seen == 2)
+                return;
+            SetValueAndInverse1DBE20__FP12UnkObj1DBE20f(env, step);
+        }
+        block->mLast10 = at;
+        RemoveSorted20B298__FPvi(block->mList08, next->mField00);
+        next->mField00 = 0xFFFF;
+        next->Slot1_001FBBC8((IVP_Time_Event_Env *)env);
+    }
 }

@@ -1024,7 +1024,7 @@ extern void *data_00259F30;
 int func_00116560(UnkObjDef *, const Vec3f *, const Vec4f *, int);
 void *CreateConstraintLocal1D5430(void *, UnkObj1D5430 *);
 extern "C" {
-int func_001D4410(UnkObj1D5430 *);
+int InitConstraintTemplate1D4410(UnkObj1D5430 *);
 void func_001D4560(UnkObj1D5430 *, int, Vec3f *, Vec3f *, int, int, int, int);
 }
 
@@ -1039,7 +1039,7 @@ UnkObj1803C8 *func_001803C8(UnkObjDef *arg0, const Vec3f *arg1, const Vec4f *arg
         obj->mField00 = 1.0f;
         obj->mField04 = func_00116560(arg0, arg1, arg2, arg5);
         obj->mField08 = func_00116560(arg0, arg3, arg4, arg6);
-        func_001D4410(&sp0);
+        InitConstraintTemplate1D4410(&sp0);
         Vec3f *p2 = &sp180;
         *(int *)&sp170.x = 0;
         *(int *)&sp170.y = 0;

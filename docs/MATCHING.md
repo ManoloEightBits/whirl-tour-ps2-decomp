@@ -1591,3 +1591,21 @@ From the fortieth round (six physics functions and two parked ones):
 - **The address of a global inside a loop is not kept in a register:** read its field through a structure, not with `*(f32 *)(data + 0x11C)` (`0x001C8A20`).
 - **The vtable of the base class written again at the end of a destructor, with a loop over two members:** an inline empty destructor of the base class in the file of
   the derived one (`0x001C7170`).
+
+From the forty-first round (eight physics functions, all match):
+
+- **A long run of zeros that differs by one store moved early:** look for the element that belongs to the next group. Here the first of six floats
+  (`0x150`) was written apart from the other five; one chained assignment for the six, `a[0] = a[1] = ... = a[5] = 0.0f;`, fixed 18 lines, and a constant that
+  comes out among the first stores can be written much later, before the last group (`0x001D4410`).
+- **`daddu $a2, $v0, $zero` and a `nop` before an inner loop that writes with a moving pointer:** index the pointer, `to[j] = from[idx[j]];`; with `*to++` the
+  copy is missing (`0x001EA5C0`).
+- **`movz $v1, $a0` that keeps the first of two members when a flag is 0:** an inline function, `if (side->mSecond == 0) return side; return &sides[1];`
+  (`0x001E44C0`).
+- **The address of a local vector in a saved register (`addiu $s1, $sp, 0x20`) with the first store through `$sp`:** an inline `Set(&v, x, y, z)` (`0x001E44C0`).
+- **`dsubu`, `dsll 30`, `dsra32` in a difference of pointers rounded to 16 bytes:** the addresses are `s64`: `s64 at = (int)p; s64 start = at & 0xFFFFFFF0ULL;
+  int skip = (int)((at - start) >> 2);`. The second address reuses the variable (`at = (int)q; at &= 0xFFFFFFF0ULL;`) and the sum gets a new one,
+  `int left = count + skip;`: with one variable for each address, or `count += skip` before the second, 40 to 67 lines differ (`0x001E83E8`).
+- **A copy of rows where the registers of both pointers are exchanged:** compute the source pointer before the destination one, in two locals, and call the inline copy
+  with them; inside, `to[k] = from[k]` (`0x001E50F0`, 47 lines to 0).
+- **An argument passed on in its register to a call that seems to have none:** declare the callee with its real parameters and pass them; the code of the caller
+  does not change (`0x0020A760` calls `0x0020AAE8`).

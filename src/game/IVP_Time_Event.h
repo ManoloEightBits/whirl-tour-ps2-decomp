@@ -16,13 +16,18 @@ struct PhysTime1DD7C8
     PhysTime1DD7C8(const PhysTime1DD7C8 &o) { *this = o; }
 };
 
+class IVP_Time_Event;
+struct UnkBlock1FB9B0;
+struct UnkEnv1FB9B0;
+
 // Event managers: two virtual slots, slot 1 pure (the subclasses override it, slot 2 is shared).
 class IVP_Event_Manager
 {
 public:
     int mField00; // 0x00
     virtual void Slot1() = 0;           // slot 1: pure here
-    virtual void Slot2_001FC1B0();      // slot 2: 0x001FC1B0
+    // slot 2: 0x001FC1B0
+    virtual void Slot2_001FC1B0(UnkBlock1FB9B0 *block, UnkEnv1FB9B0 *env, IVP_Time_Event *event, float step);
     IVP_Event_Manager() {}
 };
 

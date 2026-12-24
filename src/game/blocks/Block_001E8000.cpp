@@ -518,7 +518,7 @@ int func_001E8090(UnkObj1E9E78 *arg0, int *arg1)
 }
 #endif
 
-extern "C" void func_001E83E8__FP12UnkMat1EAED0ii(UnkMat1EAED0 *, int, int);
+extern "C" void SwapRows1E83E8__FP12UnkMat1EAED0ii(UnkMat1EAED0 *, int, int);
 
 void func_001EAA70(UnkMat1EAED0 *arg0, int arg1)
 {
@@ -538,7 +538,7 @@ void func_001EAA70(UnkMat1EAED0 *arg0, int arg1)
     }
     if (best != arg1)
     {
-        func_001E83E8__FP12UnkMat1EAED0ii(arg0, arg1, best);
+        SwapRows1E83E8__FP12UnkMat1EAED0ii(arg0, arg1, best);
     }
 }
 
@@ -994,3 +994,83 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
     return contact;
 }
 #endif
+
+extern "C" void func_001E8558(void *);
+
+struct UnkSmall1EA5C0
+{
+    char pad00[8];
+    f32 *mData08;
+    char pad0C[8];
+    f32 *mRight14;
+    char pad18[0xC];
+    int mStride24;
+};
+
+struct UnkSolver1EA5C0
+{
+    char pad00[0x10];
+    f32 *mData10;
+    f32 *mRight14;
+    char pad18[0x1C];
+    int *mActive34;
+    char pad38[8];
+    int mStride40;
+    int mCount44;
+    char pad48[0x24];
+    UnkSmall1EA5C0 mSmall6C;
+};
+
+// Fills the smaller system with the active rows and columns and works out its factors.
+extern "C" void FactorActiveRows1EA5C0(UnkSolver1EA5C0 *arg0)
+{
+    for (int i = 0; i < arg0->mCount44; i++)
+    {
+        int row = arg0->mActive34[i];
+        arg0->mSmall6C.mRight14[i] = arg0->mRight14[row];
+        f32 *from = &arg0->mData10[row * arg0->mStride40];
+        f32 *to = &arg0->mSmall6C.mData08[i * arg0->mSmall6C.mStride24];
+        for (int j = 0; j < arg0->mCount44; j++)
+            to[j] = from[arg0->mActive34[j]];
+    }
+    func_001E8558(&arg0->mSmall6C);
+}
+
+static inline void SwapFloats1E83E8(f32 *a, f32 *b, int count)
+{
+    s64 at = (int)a;
+    s64 start = at & 0xFFFFFFF0ULL;
+    int skip = (int)((at - start) >> 2);
+    at = (int)b;
+    at &= 0xFFFFFFF0ULL;
+    int left = count + skip;
+    f32 *p = (f32 *)(int)start;
+    f32 *q = (f32 *)(int)at;
+    while (left > 0)
+    {
+        f32 t = p[0];
+        p[0] = q[0];
+        q[0] = t;
+        t = p[1];
+        p[1] = q[1];
+        q[1] = t;
+        t = p[2];
+        p[2] = q[2];
+        q[2] = t;
+        t = p[3];
+        p[3] = q[3];
+        q[3] = t;
+        p += 4;
+        q += 4;
+        left -= 4;
+    }
+}
+
+// Swaps two rows of both halves of a factored matrix; of the first half only from the diagonal on.
+void SwapRows1E83E8(UnkMat1EAED0 *arg0, int a, int b)
+{
+    int rowA = a * arg0->mStride24;
+    int rowB = b * arg0->mStride24;
+    SwapFloats1E83E8(&arg0->mData08[rowA + a], &arg0->mData08[rowB + a], arg0->mRows28 - a);
+    SwapFloats1E83E8(&(*(f32 **)((char *)arg0 + 4))[rowA], &(*(f32 **)((char *)arg0 + 4))[rowB], arg0->mRows28);
+}

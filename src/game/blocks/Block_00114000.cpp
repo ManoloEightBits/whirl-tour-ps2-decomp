@@ -207,7 +207,7 @@ void Mat4x4FromQuat1B3BE8(Mat4x4f *, int, Vec3f *);
 void Mat4x4RotateVec1B39A8(u8 *, Vec4f *, int);
 extern "C" {
 void SetFieldEC__12UnkObj1D5238f(UnkObj1D5430 *, f32);
-int func_001D4410(UnkObj1D5430 *);
+int InitConstraintTemplate1D4410(UnkObj1D5430 *);
 void func_001D4560(UnkObj1D5430 *, int, Vec3f *, Vec3f *, int, int, int, int);
 void func_001D5118(UnkObj1D5430 *, int, Vec3f *, int, int, int, int, int);
 }
@@ -235,7 +235,7 @@ void func_00116300(int arg0, Vec3f *arg1, int arg2, char *arg3)
                 UnkObj1D5430 sp50;
                 Vec3f sp1C0;
                 Vec3f sp1D0;
-                func_001D4410(&sp50);
+                InitConstraintTemplate1D4410(&sp50);
                 Mat4x4FromQuat1B3BE8(&sp0, arg2, arg1);
                 ((void (*)(Mat4x4f *, Vec3f *, Vec3f *))Mat4x4RotateVec1B39A8)(&sp0, &s->mVec08, &sp40);
                 sp1C0.x = arg1->x;
@@ -253,7 +253,7 @@ void func_00116300(int arg0, Vec3f *arg1, int arg2, char *arg3)
             {
                 UnkObj1D5430 sp0;
                 Vec3f sp170;
-                func_001D4410(&sp0);
+                InitConstraintTemplate1D4410(&sp0);
                 sp170.x = arg1->x;
                 sp170.y = arg1->y;
                 sp170.z = arg1->z;
@@ -266,7 +266,7 @@ void func_00116300(int arg0, Vec3f *arg1, int arg2, char *arg3)
             {
                 UnkObj1D5430 sp0;
                 Vec3f sp170;
-                func_001D4410(&sp0);
+                InitConstraintTemplate1D4410(&sp0);
                 sp170.x = arg1->x;
                 sp170.y = arg1->y;
                 sp170.z = arg1->z;

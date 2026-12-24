@@ -1468,7 +1468,7 @@ int MakeContacts1E10D8(void *self)
 extern "C" int InitMatrix1E9EF8__FP12UnkObj1E9EF8(void *);
 extern "C" void func_001E2B88__FP12UnkMat1E2B88(void *);
 extern "C" void AlignPtr0C1E9BA8__FPv(void *);
-extern "C" void func_001E50F0(void *, void *, const int *, int);
+extern "C" void CopyChosenRows1E50F0(void *, void *, const int *, int);
 extern "C" int func_001E9AE0__Fi(void *);
 extern "C" int func_001E5BE0__FP12UnkObj1E5BE0iPfPiiii(void *, void *, void *, void *, int, int, void *);
 extern "C" f32 func_001E4B70__FPc(void *);
@@ -1542,7 +1542,7 @@ void SolveContacts1E2D48(UnkSystem1E29F0 *arg0, char *group, const int *rows, in
     m.mData0C = (f32 *)Alloc1E29F0(arena, count * m.mStride08 * 4 + 0xC);
     AlignPtr0C1E9BA8__FPv(&m);
     memset(arg0->mResult14, 0, arg0->mStride08 * 4);
-    func_001E50F0(&m, arg0, rows, count);
+    CopyChosenRows1E50F0(&m, arg0, rows, count);
     UnkSolver1E2D48 solver;
     int ok = func_001E9AE0__Fi(&m);
     if ((ok == 1 && StoreSolution1E29F0(arg0, m.mResult14, rows, count, arena) == ok)

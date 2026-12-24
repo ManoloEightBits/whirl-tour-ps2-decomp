@@ -168,7 +168,7 @@ f32 PhysVec3::Length208178()
 }
 
 void AddKeyValue20A620(int, int, f32); // 0x0020A620
-void func_0020AAE8();              // 0x0020AAE8
+void RemoveKey20AAE8(void *, int); // 0x0020AAE8
 
 // Component-wise minimum / maximum of two three-float vectors (walked from the last element).
 void Vec3Min208848(f32 *a, f32 *b)
@@ -438,7 +438,7 @@ int func_0020A408(int arg0)
 
 void func_0020A760(int a, int b, f32 f)
 {
-    func_0020AAE8();
+    RemoveKey20AAE8((void *)a, b);
     AddKeyValue20A620(a, b, f);
 }
 
@@ -1734,4 +1734,33 @@ void *InitSortedList20B198(void *list, int size)
     arg0->mGroups0C = arg0->mFirst0E = 0xFFFF;
     arg0->mMin08 = 1e10f;
     return arg0;
+}
+
+static inline int Slot20AAE8(UnkHash20AC30 *hash, int key)
+{
+    return (((u32)(key * 0x65) >> 8) + key * 0x3E9) & (hash->mSize00 - 1);
+}
+
+// Takes the entry of a key out of its chain and deletes it.
+void RemoveKey20AAE8(void *hash, int key)
+{
+    UnkHash20AC30 *arg0 = (UnkHash20AC30 *)hash;
+    int slot = Slot20AAE8(arg0, key);
+    UnkNode20AC30 *prev = 0;
+    for (UnkNode20AC30 *node = arg0->mFirst0C[slot]; node != 0; node = node->next)
+    {
+        if (node->key == key)
+        {
+            if (prev != 0)
+                prev->next = node->next;
+            else
+                arg0->mFirst0C[slot] = node->next;
+            if (node == arg0->mBest08[slot])
+                func_0020A4C8(arg0, node, slot);
+            delete node;
+            arg0->mCount10--;
+            return;
+        }
+        prev = node;
+    }
 }

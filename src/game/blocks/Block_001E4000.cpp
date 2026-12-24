@@ -1062,3 +1062,109 @@ extern "C" void SolveGroup1E4860(char *arg0, void *arg1)
     vec->~UnkInlineVec1E4860();
 }
 #endif
+
+struct UnkSide1E44C0
+{
+    char pad00[8];
+    char *mObj08;
+    char pad0C[2];
+    s8 mSecond0E;
+    char pad0F[5];
+};
+
+struct UnkContact1E44C0
+{
+    UnkContact1E44C0 *mNext00;
+    int pad04;
+    UnkSide1E44C0 mSides08[2];
+};
+
+struct UnkMatRow1E50F0
+{
+    int mField00;
+    int mCount04;
+    int mStride08;
+    f32 *mData0C;
+    f32 *mRight10;
+};
+
+extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
+extern "C" int VecNormalize208288__FP5Vec3f(void *);
+
+struct Vec1E44C0
+{
+    f32 x, y, z, w;
+};
+
+static inline void Set1E44C0(Vec1E44C0 *v, f32 x, f32 y, f32 z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+static inline UnkSide1E44C0 *Side1E44C0(UnkContact1E44C0 *c)
+{
+    UnkSide1E44C0 *side = c->mSides08;
+    if (side->mSecond0E == 0)
+        return side;
+    return &c->mSides08[1];
+}
+
+// Walks the contacts of a group: the point of each one in the world and a push down of 10 (the game stops here).
+extern "C" void WalkContactPoints1E44C0(char *arg0)
+{
+    for (UnkContact1E44C0 *c = *(UnkContact1E44C0 **)(arg0 + 0x20); c != 0; c = c->mNext00)
+    {
+        Vec1E44C0 out;
+        Vec1E44C0 point;
+        Vec1E44C0 push;
+        UnkSide1E44C0 *side = Side1E44C0(c);
+        *(int *)0 = 0;
+        MatTransformPoint209AD8(*(char **)(side->mObj08 + 0x9C) + 0x100, &point, &out);
+        Set1E44C0(&push, 0.0f, -1.0f, 0.0f);
+        VecNormalize208288__FP5Vec3f(&push);
+        push.x *= 10.0f;
+        push.y *= 10.0f;
+        push.z *= 10.0f;
+    }
+}
+
+static inline void CopyRow1E50F0(f32 *to, const f32 *from, int count)
+{
+    for (int i = count - 1; i >= 0; i -= 4)
+    {
+        for (int k = 0; k < 4; k++)
+            to[k] = from[k];
+        to += 4;
+        from += 4;
+    }
+}
+
+// Makes a smaller system with the rows and columns of the list; whole rows when they are the first ones.
+extern "C" void CopyChosenRows1E50F0(UnkMatRow1E50F0 *arg0, UnkMatRow1E50F0 *arg1, const int *rows, int count)
+{
+    if (count == 0)
+        return;
+    if (rows[count - 1] == count - 1)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            const f32 *from = &arg1->mData0C[rows[i] * arg1->mStride08];
+            f32 *to = &arg0->mData0C[i * arg0->mStride08];
+            CopyRow1E50F0(to, from, arg0->mStride08);
+            arg0->mRight10[i] = arg1->mRight10[rows[i]];
+        }
+    }
+    else
+    {
+        for (int i = 0; i < count; i++)
+        {
+            f32 *to = &arg0->mData0C[i * arg0->mStride08];
+            f32 *from = &arg1->mData0C[rows[i] * arg1->mStride08];
+            for (int j = 0; j < count; j++)
+                *to++ = from[rows[j]];
+            arg0->mRight10[i] = arg1->mRight10[rows[i]];
+        }
+    }
+}
