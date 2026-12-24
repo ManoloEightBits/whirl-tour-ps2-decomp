@@ -723,10 +723,10 @@ void func_001D7710(char *arg0)
 extern "C" void func_0020E130__FiPv(int, int, int);
 extern "C" void func_0020E2E8__FP11VHash20DF80ii(int, int, int);
 extern "C" int func_0020E1E8__FP16VHashStore20DD48i(int, int);
-extern "C" void func_0020D328__Fiii(int, int, int);
+extern "C" int func_0020D328__Fiii(int, int, int);
 struct UnkListener1D5D50
 {
-    virtual void Slot0();
+    virtual void Slot0(int, int);
     virtual void Slot1(int, int);
 };
 
@@ -740,8 +740,8 @@ struct UnkVec1D5D50
     void *at(int i) { return mElems04[i]; }
 };
 
-// Adds a key to a table and tells its listeners.
-static inline void AddKey1D5D50(int table, int key)
+// Takes a key out of a table and tells its listeners.
+static inline void RemoveKey1D5D50(int table, int key)
 {
     func_0020D328__Fiii(table, key, (((key * 0x3E9) >> 16) + (key * 0x4B)) | 0x80000000);
     for (int i = ((UnkVec1D5D50 *)(table + 0x10))->len() - 1; i >= 0; i--)
@@ -749,21 +749,34 @@ static inline void AddKey1D5D50(int table, int key)
 }
 
 // The object of a pair that is not `self`.
+struct UnkSide1D5D50
+{
+    char pad00[0x10];
+    int mObj10;
+    char pad14[0x8];
+};
+
+struct UnkPair1D5D50
+{
+    char pad00[0x18];
+    UnkSide1D5D50 mSides18[2];
+
+    UnkSide1D5D50 *Side(int i) { return &mSides18[i]; }
+    int Obj(int i) { return mSides18[i].mObj10; }
+};
+
 static inline int Other1D5D50(int pair, int *self)
 {
-    int first = *(int *)(pair + 0x28);
-    int other = first;
-    if (first == *self)
-        other = *(int *)(pair + 0x44);
-    return other;
+    UnkPair1D5D50 *p = (UnkPair1D5D50 *)pair;
+    if (p->Obj(0) == *self)
+        return p->Obj(1);
+    return p->Obj(0);
 }
 
-#ifdef NON_MATCHING
-// 0x001D5D50: 177 instructions against 181: the test that chooses the object of the pair, and $s6 set twice in the game.
-// Tried: four forms of Other1D5D50, locals for the tables, cpp_permute.
-void func_001D5D50(char *arg0, int arg1)
+// Takes a pair out: one less for the object that is not this one and for its core; the last time takes them out of their tables.
+void RemoveObjectPair1D5D50(char *arg0, int arg1)
 {
-    AddKey1D5D50((int)(arg0 + 0x10), arg1);
+    RemoveKey1D5D50((int)(arg0 + 0x10), arg1);
     if (*(int *)(arg0 + 0x28) != 0)
     {
         int key = Other1D5D50(arg1, (int *)arg0);
@@ -775,7 +788,7 @@ void func_001D5D50(char *arg0, int arg1)
         else
         {
             func_0020E130__FiPv(*(int *)(arg0 + 0x2C), key, count);
-            AddKey1D5D50(*(int *)(arg0 + 0x28), key);
+            RemoveKey1D5D50(*(int *)(arg0 + 0x28), key);
         }
     }
     if (*(int *)(arg0 + 0x34) != 0)
@@ -789,13 +802,12 @@ void func_001D5D50(char *arg0, int arg1)
         else
         {
             func_0020E130__FiPv(*(int *)(arg0 + 0x30), key, count);
-            AddKey1D5D50(*(int *)(arg0 + 0x34), key);
+            RemoveKey1D5D50(*(int *)(arg0 + 0x34), key);
         }
     }
     for (int i = ((UnkVec1D5D50 *)(arg0 + 8))->len() - 1; i >= 0; i--)
         ((UnkListener1D5D50 *)((UnkVec1D5D50 *)(arg0 + 8))->at(i))->Slot1((int)arg0, arg1);
 }
-#endif
 
 void func_001D53C8(char *arg0, int arg1, int arg2, f32 fparg0)
 {
@@ -1815,4 +1827,51 @@ extern "C" void RefreshCore1D6C90(void *arg0)
                 ;
         }
     }
+}
+
+extern "C" void HashInsert20D160__Fiii(int, int, int);
+extern "C" void func_0020DF10__FPvN20i(int, int, int);
+
+// Puts a key in a table and tells its listeners.
+static inline void InsertKey1D5A78(int table, int key)
+{
+    HashInsert20D160__Fiii(table, key, (((key * 0x3E9) >> 16) + (key * 0x4B)) | 0x80000000);
+    for (int i = ((UnkVec1D5D50 *)(table + 0x10))->len() - 1; i >= 0; i--)
+        ((UnkListener1D5D50 *)((UnkVec1D5D50 *)(table + 0x10))->at(i))->Slot0(table, key);
+}
+
+// Counts a pair for the object that is not this one, and for its core; the first time puts them in their tables.
+extern "C" void AddObjectPair1D5A78(char *arg0, int arg1)
+{
+    InsertKey1D5A78((int)(arg0 + 0x10), arg1);
+    if (*(int *)(arg0 + 0x28) != 0)
+    {
+        int key = Other1D5D50(arg1, (int *)arg0);
+        int count = func_0020E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x2C), key);
+        if (count != 0)
+        {
+            func_0020E2E8__FP11VHash20DF80ii(*(int *)(arg0 + 0x2C), key, count + 1);
+        }
+        else
+        {
+            func_0020DF10__FPvN20i(*(int *)(arg0 + 0x2C), key, 1);
+            InsertKey1D5A78(*(int *)(arg0 + 0x28), key);
+        }
+    }
+    if (*(int *)(arg0 + 0x34) != 0)
+    {
+        int key = *(int *)(Other1D5D50(arg1, (int *)arg0) + 0x9C);
+        int count = func_0020E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x30), key);
+        if (count != 0)
+        {
+            func_0020E2E8__FP11VHash20DF80ii(*(int *)(arg0 + 0x30), key, count + 1);
+        }
+        else
+        {
+            func_0020DF10__FPvN20i(*(int *)(arg0 + 0x30), key, 1);
+            InsertKey1D5A78(*(int *)(arg0 + 0x34), key);
+        }
+    }
+    for (int i = ((UnkVec1D5D50 *)(arg0 + 8))->len() - 1; i >= 0; i--)
+        ((UnkListener1D5D50 *)((UnkVec1D5D50 *)(arg0 + 8))->at(i))->Slot0((int)arg0, arg1);
 }

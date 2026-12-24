@@ -559,7 +559,7 @@ void func_001E7050(void *);
 void func_001E7188__FP12UnkObj1E7188(void *);
 int func_001E7998__FP12UnkObj1E5BE0(void *);
 int func_001E8558(void *);
-void func_001E8FB0(void *);
+void SolveFactored1E8FB0(void *);
 }
 
 void func_0020CAD0(const char *, ...);
@@ -927,3 +927,138 @@ void AddLastActive1E5DA8(UnkSolver1E5DA8 *arg0)
         arg0->mSub6C.mCount28++;
     }
 }
+
+struct UnkFactored1E8FB0
+{
+    int pad00;
+    f32 *mLower04;
+    f32 *mUpper08;
+    char pad0C[0x8];
+    f32 *mRight14;
+    f32 *mResult18;
+    f32 *mTemp1C;
+    f32 *mInput20;
+    int mStride24;
+    int mCount28;
+};
+
+// Solves a system whose matrix is already split in two: multiplies by the first part, then goes back through the triangle.
+static inline f32 Dot1E8FB0(f32 *a, f32 *b, int n)
+{
+    f32 sum = 0.0f;
+    for (int i = n - 1; i >= 0; i--)
+        sum += a[i] * b[i];
+    return sum;
+}
+
+extern "C" void SolveFactored1E8FB0(void *self)
+{
+    UnkFactored1E8FB0 *arg0 = (UnkFactored1E8FB0 *)self;
+    for (int i = arg0->mCount28 - 1; i >= 0; i--)
+        arg0->mInput20[i] = arg0->mRight14[i];
+    for (int i = arg0->mCount28 - 1; i >= 0; i--)
+        arg0->mTemp1C[i] = Dot1E8FB0(&arg0->mLower04[i * arg0->mStride24], arg0->mInput20, arg0->mCount28);
+    for (int i = arg0->mCount28 - 1; i >= 0; i--)
+    {
+        f32 sum = 0.0f;
+        for (int j = arg0->mCount28 - 1; j > i; j--)
+            sum += arg0->mUpper08[i * arg0->mStride24 + j] * arg0->mTemp1C[j];
+        f32 value = arg0->mTemp1C[i] - sum;
+        arg0->mTemp1C[i] = value;
+        arg0->mResult18[i] = value;
+    }
+}
+
+extern "C" void ActionFree20A0E8__FPv(void *);
+
+struct UnkInlineVec1E4860
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+    void *mInline08[1];
+
+    ~UnkInlineVec1E4860()
+    {
+        if (mData04 != mInline08)
+        {
+            if (mData04 != 0)
+                ActionFree20A0E8__FPv(mData04);
+            mData04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct UnkSystem1E4860
+{
+    char pad00[0x24];
+    UnkInlineVec1E4860 mVec24;
+    char pad30[0x800];
+
+    UnkSystem1E4860(void *group, void *env);
+};
+
+struct UnkArena1E4860
+{
+    char pad00[0x8];
+    char *mCur08;
+    char *mEnd0C;
+    u16 mUsers10;
+};
+
+extern int data_0027B86C;
+void func_001E4580(char *);
+extern "C" void func_001DFA70(void *, void *, void *);
+extern "C" void func_001E3E50__FP13UnkSelf1E3E50P12UnkArg1E3E50(void *, void *);
+extern "C" int func_001E3F68(void *, void *, void *);
+extern "C" void *Malloc20A2E8__FPvi(void *, int);
+extern "C" void SolveContacts1E2D48__FP15UnkSystem1E29F0PcPCiiT1(void *, void *, void *, int, void *);
+extern "C" void Free20A250__FP12UnkObj209EB8(void *);
+
+static inline void *Alloc1E4860(UnkArena1E4860 *arena, int size)
+{
+    char *cur = arena->mCur08;
+    char *next = (char *)(((u64)(cur + size) + 0x1F) & 0xFFFFFFE0ULL);
+    if ((u32)next >= (u32)arena->mEnd0C)
+        return Malloc20A2E8__FPvi(arena, size);
+    arena->mCur08 = next;
+    return cur;
+}
+
+#ifdef NON_MATCHING
+// 0x001E4860: 16 lines of 97: only where the block that counts the rows goes; the game has it after the call that uses the count.
+// Tried 30 forms (loops, goto, inline functions) and the permuter.
+// Solves the contacts of a group for one step; a group with too many of them is stopped instead.
+extern "C" void SolveGroup1E4860(char *arg0, void *arg1)
+{
+    UnkArena1E4860 *arena = *(UnkArena1E4860 **)(*(char **)(arg0 + 4) + 0xA0);
+    arena->mUsers10++;
+    data_0027B86C++;
+    SortList1E4688((UnkList1E4688 *)arg0);
+    func_001E4580(arg0);
+    if (*(s16 *)(arg0 + 0x3E) - *(s16 *)(arg0 + 0x40) > 150)
+    {
+        func_001E4770(arg0);
+        arena->mUsers10--;
+        Free20A250__FP12UnkObj209EB8(arena);
+        return;
+    }
+    char system[0x830];
+    func_001DFA70(system, arg0, arg1);
+    func_001E3E50__FP13UnkSelf1E3E50P12UnkArg1E3E50(system, arg0);
+    void *rows = Alloc1E4860(arena, *(s16 *)(arg0 + 0x3E) * 4);
+    int count;
+    for (;;)
+    {
+        count = func_001E3F68(system, arg0, rows);
+        break;
+    }
+    SolveContacts1E2D48__FP15UnkSystem1E29F0PcPCiiT1(system, arg0, rows, count, arena);
+    arena->mUsers10--;
+    Free20A250__FP12UnkObj209EB8(arena);
+    UnkInlineVec1E4860 *vec = (UnkInlineVec1E4860 *)(system + 0x24);
+    vec->~UnkInlineVec1E4860();
+}
+#endif

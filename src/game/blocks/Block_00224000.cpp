@@ -592,3 +592,41 @@ int func_00228588(char *arg0, char *arg1, char *arg2, f32 *arg3)
     return ret;
 }
 #endif
+
+// Tells the listeners whose time has come, a hundred at most, and every ten seconds calls func_001EB3B8.
+static inline f32 Late224860(UnkSub224860 *sub, UnkObj224860 *obj)
+{
+    return sub->mVal08 - obj->mTime18;
+}
+
+static inline UnkListener224860 *First224860(UnkSub224860 *sub)
+{
+    return sub->mEntries04[sub->mIdx0E].mListener0C;
+}
+
+extern "C" void RunDueEvents224860(int arg0, void *vec)
+{
+    UnkVec224860 *arg1 = (UnkVec224860 *)vec;
+    if (arg1->mCount != 0)
+    {
+        UnkObj224860 *obj = arg1->mData[0];
+        int left = 100;
+        f32 late = Late224860(&obj->mSub20, obj);
+        if (late < 0.0f)
+        {
+            do
+            {
+            UnkListener224860 *listener = First224860(&obj->mSub20);
+            listener->Slot1(obj, late);
+            if (left-- < 0)
+                break;
+            late = Late224860(&obj->mSub20, obj);
+            } while (late < 0.0f);
+        }
+        if (obj->mNext1C < obj->mTime00)
+        {
+            func_001EB3B8(obj);
+            obj->mNext1C = (int)(obj->mTime00 + 10.0f);
+        }
+    }
+}

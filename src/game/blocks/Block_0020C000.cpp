@@ -988,6 +988,15 @@ struct UnkVec20F7D0
     u16 mCap00;
     u16 mCount02;
     void **mData04;
+
+    void Init()
+    {
+        mCap00 = 0;
+        mData04 = 0;
+        mCount02 = 0;
+    }
+
+    UnkVec20F7D0() : mCap00(0), mCount02(0), mData04(0) {}
 };
 
 struct UnkNode20F7D0
@@ -1000,6 +1009,8 @@ struct UnkNode20F7D0
     UnkNode20F7D0 *mParent14;
     UnkVec20F7D0 mVec18;
     UnkVec20F7D0 mVec20;
+
+    UnkNode20F7D0() { mParent14 = 0; }
 };
 
 struct UnkMgr20F7D0
@@ -1381,4 +1392,143 @@ void PrintError20CAD0(const char *fmt, ...)
     va_start(ap, fmt);
     func_00235950(buf, fmt, ap);
     printf("%s", buf);
+}
+
+static inline void AddChild20F7D0(UnkNode20F7D0 *parent, UnkNode20F7D0 *node)
+{
+    UnkVec20F7D0 *v = &parent->mVec18;
+    if (v->mCount02 >= v->mCap00)
+        GrowPtrVec20D0B0(v);
+    v->mData04[v->mCount02] = node;
+    v->mCount02++;
+}
+
+// The coordinate, one level below `up`, of the half of its cell that holds `down`.
+#define HALF20F7D0(out, up, down)                     \
+    if (down >= ((up + 1) << levels))                 \
+        out = (up + 1) * 2;                           \
+    else if (down >= ((up * 2 + 1) << (levels - 1)))  \
+        out = up * 2 + 1;                             \
+    else                                              \
+        out = up * 2;
+
+static inline void Add20F7D0(UnkVec20F7D0 *v, UnkNode20F7D0 *node)
+{
+    if (v->mCount02 >= v->mCap00)
+        GrowPtrVec20D0B0(v);
+    v->mData04[v->mCount02] = node;
+    v->mCount02++;
+}
+
+// Puts a cell of the tree under another one, and makes the cells of the levels between them.
+extern "C" void InsertGridNode20F7D0(UnkMgr20F7D0 *arg0, UnkNode20F7D0 *top, UnkNode20F7D0 *node)
+{
+    int levels = top->mLevel10 - node->mLevel10;
+    if (levels == 1)
+    {
+        node->mParent14 = top;
+        AddChild20F7D0(top, node);
+        if (top->mVec18.mCount02 >= 28)
+            printf(data_002ACD98, top->mVec18.mCount02);
+        return;
+    }
+    UnkNode20F7D0 *mid = new UnkNode20F7D0;
+    HALF20F7D0(mid->mX00, top->mX00, node->mX00)
+    HALF20F7D0(mid->mY04, top->mY04, node->mY04)
+    HALF20F7D0(mid->mZ08, top->mZ08, node->mZ08)
+    UnkVec20F7D0 *v = &top->mVec18;
+    mid->mField0C = top->mField0C - 1;
+    mid->mLevel10 = top->mLevel10 - 1;
+    mid->mParent14 = top;
+    Add20F7D0(&top->mVec18, mid);
+    int table = arg0->mTbl170;
+    HashInsert20D160(table, (int)mid, func_002113D0__Fv(table, mid));
+    if (top->mVec18.mCount02 >= 28)
+        printf(data_002ACD98, top->mVec18.mCount02);
+    InsertGridNode20F7D0(arg0, mid, node);
+}
+
+struct Time20E500
+{
+    f32 mWhole00;
+    f32 mFraction04;
+
+    Time20E500() {}
+    Time20E500(const Time20E500 &o) { *this = o; }
+    f32 Since(const Time20E500 &then) const { return mWhole00 - then.mWhole00 + mFraction04 - then.mFraction04; }
+    void Add(f32 t)
+    {
+        mFraction04 += t;
+        while (mFraction04 > 1.0f)
+        {
+            mWhole00 += 1.0f;
+            mFraction04 -= 1.0f;
+        }
+    }
+};
+
+struct Vec20E500
+{
+    f32 v[4];
+    Vec20E500() {}
+};
+
+struct Mat20E500
+{
+    Vec20E500 mRows[3];
+    f32 mPlace[4];
+    Mat20E500() {}
+};
+
+struct UnkMeasure20E500
+{
+    char pad00[0x10];
+    virtual f32 Slot0(Mat20E500 *, Mat20E500 *);
+};
+
+static inline void MatrixAt20E500(void *obj, Time20E500 *t, Mat20E500 *m)
+{
+    Time20E500 copy = *t;
+    GetObjectMatrixAt1F4148(obj, &copy, m);
+}
+
+// Looks between two times for the one when a measure of two objects reaches `target`, going from its values at both ends.
+extern "C" Time20E500 FindCrossingTime20E500(UnkMeasure20E500 *measure, Time20E500 *low, Time20E500 *high, void *objA, void *objB,
+                                              f32 target, f32 lowValue, f32 highValue)
+{
+    Mat20E500 a;
+    Mat20E500 b;
+    int tries = 0;
+    for (;;)
+    {
+        Time20E500 t = *low;
+        t.Add((target - lowValue) * high->Since(*low) / (highValue - lowValue));
+        if ((tries & 3) == 3)
+        {
+            if (tries > 64)
+            {
+                return *low;
+            }
+            t.Add((low->Since(t) + high->Since(t)) * 0.375f);
+        }
+        MatrixAt20E500(objA, &t, &a);
+        Mat20E500 *pb = &b;
+        MatrixAt20E500(objB, &t, pb);
+        f32 value = measure->Slot0(&a, pb);
+        if (__builtin_fabsf(value - target) < 0.003f)
+        {
+            return t;
+        }
+        tries++;
+        if (value >= target)
+        {
+            *low = t;
+            lowValue = value;
+        }
+        else
+        {
+            *high = t;
+            highValue = value;
+        }
+    }
 }

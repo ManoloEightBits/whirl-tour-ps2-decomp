@@ -644,7 +644,7 @@ void func_001CAE70(char *arg0, char *arg1)
     *(char **)(*(char **)(temp_a1 + 0x10) + 0x24) = temp_a1;
 }
 
-extern "C" void func_001D5D50__FPci(int, void *);
+extern "C" void RemoveObjectPair1D5D50__FPci(int, void *);
 
 void func_001CB4E0(void *arg0)
 {
@@ -655,10 +655,10 @@ void func_001CB4E0(void *arg0)
         *(u64 *)((char *)arg0 + 0x10) &= ~((u64)3 << 0x2A);
         int a = *(int *)(*(char **)((char *)arg0 + 0x28) + 0x1C);
         if (a != 0)
-            func_001D5D50__FPci(a, arg0);
+            RemoveObjectPair1D5D50__FPci(a, arg0);
         int b = *(int *)(*(char **)((char *)arg0 + 0x44) + 0x1C);
         if (b != 0)
-            func_001D5D50__FPci(b, arg0);
+            RemoveObjectPair1D5D50__FPci(b, arg0);
     }
 }
 
@@ -1066,7 +1066,7 @@ f32 IVP_3D_Solver_PK_COLL_Slot1_001CB800(const char *arg0, const void *arg1, con
     return len;
 }
 
-extern "C" void func_001D5A78(int, void *); // 0x001D5A78
+extern "C" void AddObjectPair1D5A78(int, void *); // 0x001D5A78
 
 void func_001CB428(void *arg0)
 {
@@ -1077,10 +1077,10 @@ void func_001CB428(void *arg0)
         *(u64 *)((char *)arg0 + 0x10) = (*(u64 *)((char *)arg0 + 0x10) & ~((u64)3 << 0x30)) | ((u64)1 << 0x30);
         int a = *(int *)(*(char **)((char *)arg0 + 0x28) + 0x1C);
         if (a != 0)
-            func_001D5A78(a, arg0);
+            AddObjectPair1D5A78(a, arg0);
         int b = *(int *)(*(char **)((char *)arg0 + 0x44) + 0x1C);
         if (b != 0)
-            func_001D5A78(b, arg0);
+            AddObjectPair1D5A78(b, arg0);
     }
 }
 
@@ -1193,4 +1193,60 @@ extern "C" void QueueMovingHulls1C9CF8(void *arg0, f32 distA, f32 distB)
     f32 left = QueueMovingSide1C9CF8(a, distA);
     left += QueueMovingSide1C9CF8(b, distB);
     *(f32 *)(self + 0x5C) = left;
+}
+
+extern "C" int func_001CF698__FPvT0(void *);
+
+struct UnkClosePair1C8140
+{
+    int pad00;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6(void *);
+};
+
+// The same as AddClosePair1C8020, and then tells the pair at once or works out when its objects can touch.
+static inline UnkSide1C8020 *Side1C8140(UnkPair1C8020 *p, int i)
+{
+    return &p->mSides18[i];
+}
+
+extern "C" void AddClosePairAndUpdate1C8140(void *list, void *item)
+{
+    UnkPairs1C8020 *arg0 = (UnkPairs1C8020 *)list;
+    UnkPair1C8020 *arg1 = (UnkPair1C8020 *)item;
+    arg1->mState10 = 3;
+    arg1->mNext74 = arg0->mFirst08;
+    arg1->mPrev78 = 0;
+    if (arg1->mNext74 != 0)
+        arg1->mNext74->mPrev78 = arg1;
+    UnkSide1C8020 *b = Side1C8140(arg1, 1);
+    Side1C8140(arg1, 0)->Link();
+    b->Link();
+    arg0->mFirst08 = arg1;
+    func_001CF698__FPvT0(arg1);
+    if (*(int *)(*(char **)(Side1C8140(arg1, 0)->mObj10 + 0x9C) + 0x10) != 0 || *(int *)(*(char **)(b->mObj10 + 0x9C) + 0x10) != 0)
+    {
+        UnkPairVec1C8020 *v = &arg0->mVec0C;
+        if (v->mCount02 >= v->mCap00)
+            GrowPtrVec20D0B0(v);
+        v->mData04[v->mCount02] = arg1;
+        v->mCount02++;
+    }
+    if (!((*(u64 *)((char *)arg1 + 0x10) >> 46) & 3))
+    {
+        u8 *coreA = *(u8 **)(Side1C8140(arg1, 0)->mObj10 + 0x9C);
+        u8 *coreB = *(u8 **)(b->mObj10 + 0x9C);
+        int both = coreA[0x70];
+        both |= coreB[0x70];
+        func_001C8B90(arg1, both < 0x21, 0);
+    }
+    else
+    {
+        ((UnkClosePair1C8140 *)arg1)->Slot6(arg0);
+    }
 }

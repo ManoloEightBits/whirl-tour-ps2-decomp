@@ -1560,3 +1560,19 @@ From the thirty-eighth round (seven physics functions):
 - **`dsll32` then `dsrl` of an argument that goes into a 64-bit field:** the parameter is `u32`; with `int` there is only the mask (`0x001D7950`).
 - **The address of a second part computed before the work on the first:** two locals at the top, `a = self + 0x18; b = self + 0x34;` (`0x001C9CF8`).
 - **Three stores where the first and the last hold the same constant:** a chained assignment, `a = b = 0xFFFF;`, before the one in the middle (`0x0020B198`).
+
+From the thirty-ninth round (eight physics functions):
+
+- **The game copies a value to another register right after a test (`bne $a1, $v0; daddu $s1, $a1, $zero`) and ours keeps one register:** the
+  source asks for the value again through an inline accessor, `if (p->Obj(0) == self) return p->Obj(1); return p->Obj(0);`. A local
+  variable for it joins the two registers (`0x001D5A78`, `0x001D5D50`, 17 lines to 0). The same for the address of a member: an inline function that takes
+  `&obj->mSub20`, called at each use and with no local pointer (`0x00224860`, `0x001C8140`).
+- **`lhu $v1` where ours has `lhu $v0` after a call:** the callee returns `int`, even if nobody uses it (`0x001D5D50`).
+- **`movn`/`movz` with a 1 kept in a register:** `if (a != b) return 0; return 1;` gives `movn` and `if (a == b) return 1; return 0;` gives `movz`;
+  `return a == b;` gives `sltiu` (`0x001E15A0`).
+- **The address of a local array computed once before a loop, after another one:** a local pointer declared inside the loop, after the first call (`0x0020E500`).
+- **`daddu $v0, $s5, $zero` only at the common exit of a function that fills `*arg0`:** it returns a structure with a copy constructor by value (`0x0020E500`).
+- **Members set to zero in the order capacity, data, count:** real constructors of the vector (capacity, count, data) and of its owner with `new`; an
+  `Init()` called by hand leaves two stores in another order (`0x0020F7D0`).
+- **A row pointer and a vector loaded before the inner loop:** a small inline dot product (or local pointers); indexing the members gives them inside the
+  test (`0x001E8FB0`).

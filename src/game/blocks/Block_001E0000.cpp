@@ -1296,7 +1296,7 @@ void *FindPairEntry1E1E40(Obj1E1DA8 *arg0, int arg1, int arg2)
     return 0;
 }
 
-int func_001E15A0(void *, void *); // 0x001E15A0
+int SameContactPart1E15A0(void *, void *); // 0x001E15A0
 
 // 1 when the two ends of arg0 agree with the two of arg1, in either order.
 int func_001E2828(char *arg0, char *arg1)
@@ -1305,9 +1305,9 @@ int func_001E2828(char *arg0, char *arg1)
     char *a1 = arg0 + 0x1C;
     char *b0 = arg1 + 0x18;
     char *b1 = arg1 + 0x34;
-    if (*(int *)(a0 + 8) == *(int *)(b0 + 0x10) && *(int *)(a1 + 8) == *(int *)(b1 + 0x10) && func_001E15A0(a0, b0) && func_001E15A0(a1, b1))
+    if (*(int *)(a0 + 8) == *(int *)(b0 + 0x10) && *(int *)(a1 + 8) == *(int *)(b1 + 0x10) && SameContactPart1E15A0(a0, b0) && SameContactPart1E15A0(a1, b1))
         return 1;
-    if (*(int *)(a1 + 8) == *(int *)(b0 + 0x10) && *(int *)(a0 + 8) == *(int *)(b1 + 0x10) && func_001E15A0(a1, b0) && func_001E15A0(a0, b1))
+    if (*(int *)(a1 + 8) == *(int *)(b0 + 0x10) && *(int *)(a0 + 8) == *(int *)(b1 + 0x10) && SameContactPart1E15A0(a1, b0) && SameContactPart1E15A0(a0, b1))
         return 1;
     return 0;
 }
@@ -1590,4 +1590,84 @@ extern "C" void SetContactMass1E0F80(void *arg0, char **)
         inv = each[0] * each[1] / (each[0] + each[1]);
     }
     *(f32 *)(self + 0x30) = 1.0f / inv;
+}
+
+struct UnkEdge1E15A0
+{
+    u32 mPoint00 : 16;
+    int mTwin10 : 15;
+    u32 mFlag1F : 1;
+};
+
+struct UnkTriangle1E15A0
+{
+    u32 mIndex00 : 12;
+    u32 pad0C : 20;
+    int pad04[3];
+};
+
+static inline UnkTriangle1E15A0 *Triangle1E15A0(UnkEdge1E15A0 *e)
+{
+    return (UnkTriangle1E15A0 *)((int)e & 0xFFFFFFF0);
+}
+
+static inline char *Ledge1E15A0(UnkEdge1E15A0 *e)
+{
+    UnkTriangle1E15A0 *t = Triangle1E15A0(e);
+    return (char *)(t - t->mIndex00) - 0x10;
+}
+
+struct UnkPartA1E15A0
+{
+    char pad00[0xE];
+    s8 mKind0E;
+    UnkEdge1E15A0 *mEdge10;
+};
+
+struct UnkPartB1E15A0
+{
+    char pad00[0x14];
+    UnkEdge1E15A0 *mEdge14;
+    s16 pad18;
+    s16 mKind1A;
+};
+
+// 1 when two sides of a contact touch with the same part: a point, an edge or a triangle.
+int SameContactPart1E15A0(void *arg0, void *arg1)
+{
+    UnkPartA1E15A0 *a = (UnkPartA1E15A0 *)arg0;
+    UnkPartB1E15A0 *b = (UnkPartB1E15A0 *)arg1;
+    int kind = a->mKind0E;
+    if (kind != b->mKind1A)
+        return 0;
+    switch (kind)
+    {
+    case 0:
+    {
+        UnkEdge1E15A0 *e = a->mEdge10;
+        UnkEdge1E15A0 *f = b->mEdge14;
+        if (Ledge1E15A0(e) != Ledge1E15A0(f))
+            return 0;
+        if (e->mPoint00 != f->mPoint00)
+            return 0;
+        return 1;
+    }
+    case 2:
+        if (Triangle1E15A0(a->mEdge10) == Triangle1E15A0(b->mEdge14))
+            return 1;
+        return 0;
+    case 3:
+        return 1;
+    case 1:
+    {
+        UnkEdge1E15A0 *e = a->mEdge10;
+        UnkEdge1E15A0 *f = b->mEdge14;
+        if (e == f || e + e->mTwin10 == f)
+            return 1;
+        return 0;
+    }
+    default:
+        *(int *)0 = 0;
+        return 0;
+    }
 }
