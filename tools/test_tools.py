@@ -4,9 +4,13 @@
 Usage:
   tools/py tools/test_tools.py
 """
+import contextlib
+import io
 import subprocess
 import sys
+import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -124,6 +128,18 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(lines[1:4], ['.p2align 3', 'nop', '$L428:'])
         other = verify.mtc1_pair_nops('\tli.s\t$f3,-3.5e0\n\t.p2align 3\n$L428:\n\tc.lt.s\t$f0,$f1\n')
         self.assertNotIn('nop', other)
+
+    def test_permuter_keeps_the_better_result(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(cpp_permute, 'OUT', Path(folder)), \
+                contextlib.redirect_stdout(io.StringIO()):
+            res = dict(addr=0x100000, sym='f', file='a.cpp', nwords=9, tries=1, errors=0, old='x', first=8, best=3, first_score=8)
+            done = []
+            for score, body in ((3, 'good'), (5, 'worse')):
+                cpp_permute.note(dict(res, score=score, body=body), done)
+            self.assertEqual(cpp_permute.stored(0x100000)['body'], 'good')
+            self.assertEqual([r['new'] for r in done], [True, False])
+            cpp_permute.note(dict(res, score=5, body='other', old='y'), done)
+            self.assertEqual(cpp_permute.stored(0x100000)['body'], 'other')
 
     def test_permuter_accepts_the_same_name_in_two_blocks(self):
         body = ['    {', '        f32 t = a();', '        b(t);', '    }', '    {', '        f32 t;', '        t = c();', '        b(t);', '    }']

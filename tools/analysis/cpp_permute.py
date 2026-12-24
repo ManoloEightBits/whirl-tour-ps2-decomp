@@ -3,7 +3,7 @@
 
 Usage:
   cpp_permute.py run [--min-diffs N] [--max-diffs N] [--file SUBSTR] [--only NAME|ADDR ...] [--seconds S]
-                     [--per-func S] [--groups] [--loops] [-w WORKERS] [--seed N]
+                     [--per-func S] [--groups] [--loops] [--resume] [-w WORKERS] [--seed N]
   cpp_permute.py report
   cpp_permute.py apply [--matches] NAME|ADDR ... | --all
   cpp_permute.py simplify [-w WORKERS] [NAME|ADDR ...]
@@ -625,6 +625,13 @@ def search(row, args, game, base, addresses, work, stop_at):
     size = args.batch if bench.name else 1
     pool, seen, tries, errors = [(first[0], body)], {body}, 0, 0
     best = (first[0], first[1], body)
+    saved = stored(row['addr']) if args.resume else None
+    if saved and saved['old'] == body and saved['score'] < first[0] and scoped(saved['body'].split('\n')):
+        again = bench.whole(saved['body'])
+        if again[0] < first[0]:
+            best = (again[0], again[1], saved['body'])
+            pool.insert(0, (again[0], saved['body']))
+            seen.add(saved['body'])
     end = min(stop_at, time.time() + args.per_func)
     while best[0] and time.time() < end:
         cands, spins = [], 0
@@ -912,20 +919,36 @@ def one(row, args, game, base, addresses, root, stop_at):
         return dict(row, error='%s: %s' % (type(exc).__name__, exc))
 
 
+def stored(address):
+    """The result kept for the function at `address`, or None (none, or a file cut short by a power loss)."""
+    path = OUT / ('%08X.json' % address)
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+
+
 def note(res, done):
-    """Save a result unless a better one for the same body is there, and print it when it improved."""
+    """Save a result unless a better one for the same body is there, and print it when it improved.
+
+    `new` marks one that beats what was stored."""
     if 'error' in res:
         print('ERROR  %08X %s: %s' % (res['addr'], res['sym'], res['error'].splitlines()[0][:120]), flush=True)
         return
-    path = OUT / ('%08X.json' % res['addr'])
-    old = json.loads(path.read_text()) if path.is_file() else None
-    if not old or old.get('old') != res['old'] or res['score'] <= old['score']:
-        path.write_text(json.dumps(res, indent=1))
+    old = stored(res['addr'])
+    if old and old.get('old') != res['old']:
+        old = None
+    if not old or res['score'] <= old['score']:
+        path = OUT / ('%08X.json' % res['addr'])
+        part = path.with_suffix('.tmp%d' % os.getpid())
+        part.write_text(json.dumps(res, indent=1))
+        os.replace(part, path)
+    res['new'] = res['score'] < min(res['first_score'], old['score'] if old else res['first_score'])
     done.append(res)
     if res['score'] < res['first_score']:
-        print('%-6s %08X %3d -> %3d of %3d (%d tries, %d did not build) %s %s'
+        print('%-6s %08X %3d -> %3d of %3d (%d tries, %d did not build) %s %s%s'
               % ('MATCH' if res['score'] == 0 else 'better', res['addr'], res['first'], res['best'], res['nwords'], res['tries'],
-                 res['errors'], res['file'].split('/')[-1], res['sym']), flush=True)
+                 res['errors'], res['file'].split('/')[-1], res['sym'], ' new' if res['new'] else ''), flush=True)
 
 
 def cmd_run(args):
@@ -956,8 +979,8 @@ def cmd_run(args):
                     note(res, done)
     finally:
         shutil.rmtree(root, ignore_errors=True)
-    print('%d of %d searched, %d tries (%d did not build), %d better, %d match (%d B)'
-          % (len(done), len(rows), sum(r['tries'] for r in done), sum(r['errors'] for r in done), sum(r['score'] < r['first_score'] for r in done),
+    print('%d of %d searched, %d tries (%d did not build), %d better, %d new, %d match (%d B)'
+          % (len(done), len(rows), sum(r['tries'] for r in done), sum(r['errors'] for r in done), sum(r['score'] < r['first_score'] for r in done), sum(r['new'] for r in done),
              sum(r['score'] == 0 for r in done), sum(r['bytes'] for r in done if r['score'] == 0)))
 
 
@@ -1139,6 +1162,8 @@ def main():
                    help='only the order of the statements, in long runs of stores such as constructors')
     p.add_argument('--loops', action='store_true',
                    help='the same with loops: ones that never repeat at every place, and each loop in its other forms (with --groups, both)')
+    p.add_argument('--resume', action='store_true',
+                   help='random search only: start from the body in src/ and from the best one stored for it')
     p.add_argument('--per-func', type=int, default=20, help='seconds per function (default 20)')
     p.add_argument('-w', '--workers', type=int, default=max(2, (os.cpu_count() or 4) * 5 // 8))
     p.add_argument('--batch', type=int, default=40, help='candidates per compilation (default 40; methods always go one by one)')
