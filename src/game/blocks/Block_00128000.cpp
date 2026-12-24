@@ -452,7 +452,7 @@ void UnkObj129CD8::EndTaskField18129CD8()
 
 int CreateSceneRoot198090(int);                // 0x00198090
 void AddSceneEntryKey7F_1983F0(int, void *, int);  // 0x001983F0
-extern "C" void DrawUniverseDebugMenu129658();       // 0x00129658
+extern "C" void DrawUniverseDebugMenu129658(int, void *);       // 0x00129658
 
 void CreateUniverseDebugMenu129CF8(int arg0)
 {
@@ -1498,3 +1498,61 @@ extern "C" void func_00129A58(u32 code)
         break;
     }
 }
+
+extern "C" {
+char *strstr(const char *, const char *);
+void DrawBegin19A640__Fv();
+void DrawEnd19A6B0__Fv();
+void SetTwoFloats2659E0199458__Fff(f32, f32);
+void SetClearColor1994D0__Fffff(f32, f32, f32, f32);
+void PrintTextAt199358__FffPCce(f32, f32, const char *, ...);
+void glColor4f(f32, f32, f32, f32);
+void glBegin(int);
+void glVertex3f(f32, f32, f32);
+void glEnd();
+}
+
+struct UnkMenu129658
+{
+    char pad00[0x10];
+    DynArray1BB0D0 *mWorlds10; // 0x10
+};
+
+#ifdef NON_MATCHING
+// 0x00129658: 185 instructions against 183
+// Draws the list of universes, with a bar behind the chosen one.
+extern "C" void DrawUniverseDebugMenu129658(int, void *arg1)
+{
+    UnkMenu129658 *menu = (UnkMenu129658 *)arg1;
+    DrawBegin19A640__Fv();
+    SetTwoFloats2659E0199458__Fff(20.0f, 20.0f);
+    SetClearColor1994D0__Fffff(1.0f, 1.0f, 1.0f, 1.0f);
+    PrintTextAt199358__FffPCce(125.0f, 950.0f, "universe debug menu rev.0.5");
+    f32 low = (gUniverseDebugMenuIndex25DE24 + 1) * -30.0f + 850.0f + -5.0f;
+    f32 high = low - -30.0f;
+    glColor4f(0.2f, 0.3f, 0.4f, 0.4f);
+    glBegin(4);
+    glVertex3f(85.0f, low, 0.0f);
+    glVertex3f(885.0f, low, 0.0f);
+    glVertex3f(85.0f, high, 0.0f);
+    glVertex3f(885.0f, low, 0.0f);
+    glVertex3f(885.0f, high, 0.0f);
+    glVertex3f(85.0f, high, 0.0f);
+    glEnd();
+    f32 y = 850.0f;
+    int count = menu->mWorlds10->GetCount();
+    for (int i = 0; i < count; i++)
+    {
+        char *world = (char *)ArrayGetElement1BB098(menu->mWorlds10, i);
+        if (i == gUniverseDebugMenuIndex25DE24)
+            SetClearColor1994D0__Fffff(1.0f, 1.0f, 1.0f, 1.0f);
+        else
+            SetClearColor1994D0__Fffff(0.5f, 0.5f, 0.5f, 1.0f);
+        if (strstr(world + 4, "------------") != 0)
+            PrintTextAt199358__FffPCce(50.0f, y += -30.0f, "  ------------------------", " ");
+        else
+            PrintTextAt199358__FffPCce(50.0f, y += -30.0f, "  %s - %s", world + 4, world + 0x24);
+    }
+    DrawEnd19A6B0__Fv();
+}
+#endif

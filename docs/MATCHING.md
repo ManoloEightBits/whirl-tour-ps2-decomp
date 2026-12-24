@@ -1471,3 +1471,14 @@ From the thirtieth round (six game functions of 460 to 800 B):
 - **A local struct as large as what the callee reads,** not only the fields that are set: the frame of `0x00111C00` was 0x10 short.
 - **`{ field = x; call(); }` in both arms of an `if`** and not once before it, when the game has the store in both (`0x00111C00`).
 - **`a = b = -1;`** stores `b` first; it fixed two stores that no order of two statements next to each other did.
+
+From the thirty-first round (six game functions of 420 to 620 B, two parked ones):
+
+- **The return type of a parked function that extends its result (`dsll32`, `dsra32`):** try `int` where the draft says `s64`. The extension is then where the game has it,
+  also in only one of the two returns (`0x00246AB8`, `0x001DDA10`). The type the callers declare is a clue.
+- **`sltiu` before the cases of a parser's `switch`:** the keyword is unsigned and there are empty `case 0: case 1: break;` (`0x00184668`). Without the cast to `u32` it does not come out.
+- **A value written to a field and used again afterwards** (`-m[0].x`): in a local, the game does not read it back (`0x00163698`).
+- **Two arrays read with one pointer and a negative offset** (`-0x20($s0)`): the source keeps the address of an element, `void **slot = &p->mB[i];`, and GCC gives
+  the other array the same pointer (`0x0013E9A8`).
+- **A `nop` before a label after an inline function with two returns:** `do { } while (0)` around the line that calls it (`0x00187160`).
+- **A constant loaded before the loop and kept in a saved register:** a local set before the loop; inside a macro GCC leaves it in the loop (`0x0013E9A8`).

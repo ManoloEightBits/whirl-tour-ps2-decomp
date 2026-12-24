@@ -817,25 +817,21 @@ struct UnkObj246AB8
 void func_00239DE0(void);
 s64 func_00239E20(void);
 
-#ifdef NON_MATCHING
-s64 func_00246AB8(void)
+int func_00246AB8(void)
 {
     UnkObj246AB8 *p = (UnkObj246AB8 *)func_00246A40();
     if (p->mField08 == 0)
     {
         func_00239DE0();
-        s64 v0 = 1;
         if (p->mField00 == 1)
-            return ((u64)*(volatile u64 *)0x12001000 >> 13) & 1;
-        return v0;
+            return (*(volatile u64 *)0x12001000 >> 13) & 1;
+        return 1;
     }
-    s64 a0 = (func_00239E20() >> 13) & 1;
-    s64 v0 = 1;
+    s64 field = (func_00239E20() >> 13) & 1;
     if (p->mField00 == 1)
-        v0 = a0;
-    return v0;
+        return field;
+    return 1;
 }
-#endif
 
 int func_002480E0(f32 *, f32 *);
 f32 CosKernel2484C0(f32, f32);

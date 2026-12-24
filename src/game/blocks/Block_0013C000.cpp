@@ -455,7 +455,7 @@ extern "C" void func_0013D8F0(void *); // 0x0013D8F0
 extern "C" void func_0013E068(void *); // 0x0013E068
 extern "C" void func_0013E420(void *, int, void *, f32, f32); // 0x0013E420
 extern "C" void func_0013E638(void *, int, void *, f32, f32); // 0x0013E638
-extern "C" void func_0013E9A8(void *); // 0x0013E9A8
+extern "C" void DrawCharacters13E9A8(void *); // 0x0013E9A8
 extern "C" void func_0013EBD0(void *); // 0x0013EBD0
 extern "C" void func_0013F938(void *); // 0x0013F938
 extern "C" void func_00140038(int); // 0x00140038
@@ -520,7 +520,7 @@ void func_0013DCE8(char *arg0, f32 fparg0, f32 fparg1)
         func_0013E068(arg0);
         break;
     case 4:
-        func_0013E9A8(arg0);
+        DrawCharacters13E9A8(arg0);
         break;
     case 5:
         func_0013EBD0(arg0);
@@ -747,3 +747,74 @@ int func_0013FD80(int arg0, f32 *arg1)
     } while (0);
     return ClassifySpherePlanes1B5A68((int)&data_00265880, &s);
 }
+
+extern "C" {
+void func_001982D0__Fii(int, int);
+void DrawAnimModel119560__FPvii(void *, int, int);
+u16 *GetCharacterTextIds155F30__Fv();
+}
+extern f32 data_00265800[];
+extern f32 data_00265840[];
+
+struct UnkObj13E9A8
+{
+    char pad00[0x74];
+    u32 mCount74;          // 0x74
+    char pad78[0x30];
+    u16 mCharacters[0x24]; // 0xA8
+    int mListsF0[8];       // 0xF0
+    void *mModels110[4];   // 0x110
+    int mField120;         // 0x120
+    char pad124[0xA4];
+    TextObj *mText1C8;     // 0x1C8
+};
+
+#ifdef NON_MATCHING
+// 0x0013E9A8: 137 instructions, as the game; only the order of two loads before the loop differs
+// Draws the title of the screen and, for each player, the model and the name of the character.
+extern "C" void DrawCharacters13E9A8(void *arg0Void)
+{
+    UnkObj13E9A8 *arg0 = (UnkObj13E9A8 *)arg0Void;
+    DrawBegin19A640();
+    TextObj *text = arg0->mText1C8;
+    TEXT_ADD_ALIGN(text, 0x22);
+    TEXT_SET_RGBA(text, 0x80808080);
+    text->mPos04.Set(500.0f, 900.0f, 0.0f);
+    text->mScale1C.Set(1.5f, 1.5f, 1.0f);
+    TEXT_SET_STRING(text, GetText151D40(0x59));
+    DrawText19B758(text);
+    DrawEnd19A6B0();
+    glMatrixMode(0x1701);
+    glPushMatrix();
+    glMatrixMode(0x1700);
+    glPushMatrix();
+    int i = 0;
+    if (arg0->mCount74 != 0)
+    {
+        u32 colour = 0x80808080;
+        do
+        {
+            void **slot = &arg0->mModels110[i];
+            u16 *who = &arg0->mCharacters[i];
+            func_001982D0__Fii(arg0->mField120, *(int *)(slot - 8));
+            glMatrixMode(0x1701);
+            glLoadMatrixf(data_00265800);
+            glMatrixMode(0x1700);
+            glLoadMatrixf(data_00265840);
+            if (*slot != 0)
+                DrawAnimModel119560__FPvii(*slot, 0, 1);
+            arg0->mText1C8->mAlign00 |= 0x22;
+            arg0->mText1C8->mColor28 = colour;
+            arg0->mText1C8->mPos04.Set(0.0f, 0.3f, 1.0f);
+            arg0->mText1C8->mScale1C.Set(0.003f, 0.003f, 1.0f);
+            TEXT_SET_STRING(arg0->mText1C8, GetText151D40(GetCharacterTextIds155F30__Fv()[*who * 2]));
+            DrawText19B758(arg0->mText1C8);
+            i++;
+        } while (i < arg0->mCount74);
+    }
+    glMatrixMode(0x1701);
+    glPopMatrix();
+    glMatrixMode(0x1700);
+    glPopMatrix();
+}
+#endif

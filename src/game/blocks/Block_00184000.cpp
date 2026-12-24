@@ -549,7 +549,7 @@ void TakeBetterEntry1862A8(int unused, UnkObj1862A8 *arg1, const UnkObj1862A8 *a
     }
 }
 
-void func_00187160(void *); // 0x00187160: reads the object it is given
+void PlaceLastTrick187160(void *); // 0x00187160: reads the object it is given
 
 struct UnkEntry1875A0
 {
@@ -571,7 +571,7 @@ struct UnkObj1875A0
 
 void func_001875A0(UnkObj1875A0 *arg0, int arg1)
 {
-    func_00187160(arg0);
+    PlaceLastTrick187160(arg0);
     UnkEntry1875A0 *e = arg0->mArr00 + ((arg0->mField10 + arg0->mField08) % 20);
     e->mField20 = 100.0f;
     e->mField00 = arg1;
@@ -730,7 +730,7 @@ struct UnkObj187650
 
 void func_00187650(UnkObj187650 *arg0, int arg1)
 {
-    func_00187160(arg0);
+    PlaceLastTrick187160(arg0);
     UnkElem187650 *e = &arg0->mArr00[(arg0->mHead10 + arg0->mCount08) % 20];
     e->mField00 = -1;
     e->mField04 = arg1;
@@ -1041,12 +1041,12 @@ void EndCombo185B78(TrickCombo *combo, int landed)
 }
 
 struct Unk48_187790 { int a[12]; };
-void func_00187160(void *); // 0x00187160: reads the object it is given
+void PlaceLastTrick187160(void *); // 0x00187160: reads the object it is given
 void func_00187790(char *arg0, int arg1, int arg2)
 {
     *(int *)(arg0 + 0x2C) = arg2;
     *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x28) >= 2);
-    func_00187160(arg0);
+    PlaceLastTrick187160(arg0);
     int tmp = *(int *)(arg0 + 4);
     *(int *)(arg0 + 4) = *(int *)(arg0 + 0);
     *(int *)(arg0 + 0) = tmp;
@@ -1238,4 +1238,175 @@ int ParseMoveType184238(const char *arg0)
     if (strcmp(arg0, "any") == 0)
         return 4;
     return 0;
+}
+
+extern "C" void MeasureText19B138__FP7TextObj(void *);
+
+struct UnkText187160
+{
+    char pad00[0x1C];
+    Vec3f mScale1C;       // 0x1C
+    char pad28[8];
+    const char *mText30;  // 0x30
+    f32 mWidth34;         // 0x34
+};
+
+struct UnkLayout187160
+{
+    f32 mTop00;        // 0x00
+    f32 mBottom04;     // 0x04
+    f32 mLine08;       // 0x08
+    f32 mScaleX0C;     // 0x0C
+    f32 mScaleY10;     // 0x10
+};
+
+struct UnkEntry187160
+{
+    int mTrick00;      // 0x00: negative: the name comes from mOther04
+    char *mOther04;    // 0x04
+    char pad08[8];
+    Vec3f mPos10;      // 0x10
+    f32 mField1C;      // 0x1C
+    f32 mWidth20;      // 0x20
+    int mState24;      // 0x24
+};
+
+struct UnkObj187160
+{
+    UnkEntry187160 *mEntries00; // 0x00: a ring of 20
+    int mField04;               // 0x04
+    int mCount08;               // 0x08
+    int mField0C;               // 0x0C
+    int mFirst10;               // 0x10
+    int mField14;               // 0x14
+    int mField18;               // 0x18
+    char pad1C[8];
+    f32 mField24;               // 0x24
+    char pad28[0x60];
+    UnkText187160 *mText88;     // 0x88
+    f32 mGap8C;                 // 0x8C
+    UnkLayout187160 *mLayout90; // 0x90
+};
+
+static inline const char *EntryName187160(UnkEntry187160 *e)
+{
+    if (e->mTrick00 >= 0)
+        return GetTrickName125940(e->mTrick00);
+    return e->mOther04 != 0 ? e->mOther04 + 0x10 : 0;
+}
+
+static inline void SetScale187160(UnkText187160 *text, f32 x, f32 y)
+{
+    Vec3f *scale = &text->mScale1C;
+    scale->x = x;
+    scale->y = y;
+    scale->z = 1.0f;
+}
+
+// Places the last trick of the list after the one before it, on a new line when it does not fit; the lines move up when there
+// is no room below.
+void PlaceLastTrick187160(void *arg0)
+{
+    UnkObj187160 *list = (UnkObj187160 *)arg0;
+    if (list->mCount08 > 0)
+    {
+        UnkEntry187160 *e = &list->mEntries00[(list->mFirst10 + list->mCount08 - 1) % 20];
+        SetScale187160(list->mText88, list->mLayout90->mScaleX0C, list->mLayout90->mScaleY10);
+        do { list->mText88->mText30 = EntryName187160(e); } while (0);
+        MeasureText19B138__FP7TextObj(list->mText88);
+        e->mWidth20 = list->mText88->mWidth34;
+        if (list->mCount08 > 1)
+            e->mWidth20 += list->mGap8C;
+        f32 y = list->mLayout90->mTop00;
+        f32 line = list->mLayout90->mLine08;
+        f32 bottom = list->mLayout90->mBottom04;
+        f32 x = 100.0f;
+        if (list->mCount08 > 1)
+        {
+            UnkEntry187160 *last = &list->mEntries00[(list->mFirst10 + list->mCount08 - 2) % 20];
+            x = last->mPos10.x + last->mWidth20;
+            y = last->mPos10.y;
+            if (x + e->mWidth20 > 900.0f)
+            {
+                x = 100.0f;
+                y -= line;
+                if (y < bottom)
+                {
+                    f32 back = y + line;
+                    for (int i = 0; i < list->mCount08; i++)
+                    {
+                        UnkEntry187160 *p = &list->mEntries00[(list->mFirst10 + i) % 20];
+                        p->mPos10.y += list->mLayout90->mLine08;
+                        if (p->mPos10.y > list->mLayout90->mTop00 && p->mState24 == 2)
+                            p->mState24 = 1;
+                    }
+                    y = back;
+                }
+            }
+        }
+        e->mPos10.x = x;
+        e->mPos10.y = y;
+        e->mPos10.z = 1.0f;
+        e->mField1C = list->mField24;
+        e->mState24 = 2;
+    }
+    list->mField24 = 0.0f;
+    list->mField18 = 1;
+}
+
+extern "C" int strcmp(const char *, const char *);
+extern const UnkKeyword data_00265538[];
+
+struct UnkTrack184668
+{
+    char mBand00[0x20];  // 0x00
+    char mSong20[0x20];  // 0x20
+    char mLabel40[0x20]; // 0x40
+    char mFile60[0x10];  // 0x60
+    int mLocked70;       // 0x70
+};
+
+struct UnkTrackList184668
+{
+    int mCount00;               // 0x00
+    UnkTrack184668 mTracks04[100]; // 0x04
+};
+
+void ParseTrackList184668(UnkTrackList184668 *list, char *name, UnkParser1844B0 *parser)
+{
+    char lock[0x40];
+    int done = 0;
+    parser->ReadString1C2C78("name", name);
+    list->mCount00 = 0;
+    while (parser->mDone102C == 0 && !done)
+    {
+        parser->NextKeyword1C1D28(data_00265538);
+        switch ((u32)parser->mKeyword14)
+        {
+        case 0:
+        case 1:
+            break;
+        case 2:
+            if (list->mCount00 < 100)
+            {
+                parser->ReadString1C2C78("band", list->mTracks04[list->mCount00].mBand00);
+                parser->ReadString1C2C78("song", list->mTracks04[list->mCount00].mSong20);
+                parser->ReadString1C2C78("label", list->mTracks04[list->mCount00].mLabel40);
+                parser->ReadString1C2C78("filename", list->mTracks04[list->mCount00].mFile60);
+                parser->ReadString1C2C78("lock", lock);
+                if (strcmp(lock, "yes") == 0)
+                    list->mTracks04[list->mCount00].mLocked70 = 1;
+                else if (strcmp(lock, "no") == 0)
+                    list->mTracks04[list->mCount00].mLocked70 = 0;
+                list->mCount00++;
+            }
+            break;
+        case 3:
+            done = 1;
+            break;
+        default:
+            parser->SkipKeyword1C2C10();
+            break;
+        }
+    }
 }

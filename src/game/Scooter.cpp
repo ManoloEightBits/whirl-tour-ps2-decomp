@@ -11,7 +11,7 @@
 #include "game/GameCtx.h"
 
 #include "game/SoundEffect.h"
-#include "game/IVP_Ray_Solver.h"
+#include "game/IVP_Ray_Cast.h"
 #include "game/GL.h"
 #include "game/Controllers.h"
 
@@ -4536,32 +4536,14 @@ void DoFall177BB8(void *arg0, Scooter *arg1)
 #undef DT208
 #undef SLIDELIST
 
-// The parameters of a ray for the solver.
-struct UnkRay1734C0
-{
-    Vec3f mFrom00;    // 0x00
-    char pad0C[4];
-    Vec3f mDir10;     // 0x10
-    char pad1C[4];
-    f32 mLength20;    // 0x20
-    int mFlags24;     // 0x24
-};
-
 inline IVP_Ray_Solver_Min_Hash::~IVP_Ray_Solver_Min_Hash() {}
-
-extern "C" int CollGroupsCollide__FPC9CollGroupT0(const void *, const void *);
-extern "C" void Run1D4388__14UnkOwner1D4388P12UnkObj1D43B0(void *, int);
-extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
-extern "C" int *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
-extern "C" void CacheDotRows1FE030__FPCcPCvPv(const void *, const void *, void *);
-extern "C" void func_0020AC30__FPv(void *);
 
 // Casts a ray of 25 units against what collides with the scooter; gives the distance and the normal of the first hit.
 int CastScooterRay1734C0(void *arg0, void *from, void *dir, void *dist, void *normal)
 {
     char *s = (char *)arg0;
     int hit = 0;
-    UnkRay1734C0 ray;
+    UnkRay1D3CF8 ray;
     ray.mFlags24 = 1;
     ray.mLength20 = 25.0f;
     CopyVec(&ray.mFrom00, (Vec3f *)from);
@@ -4577,17 +4559,7 @@ int CastScooterRay1734C0(void *arg0, void *from, void *dir, void *dist, void *no
         if (CollGroupsCollide__FPC9CollGroupT0(o + 0x88, *(char **)(s + 0x1D0) + 0x88) && o != *(char **)(s + 0x1D0) && !hit)
         {
             Vec3f v;
-            if (*(int **)(o + 0x40) == 0)
-                *(int **)(o + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
-            (*(int **)(o + 0x40))[1]++;
-            if (*(u8 *)(o + 0x78) < 8)
-            {
-                if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
-                    UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
-            }
-            int *cache = *(int **)(o + 0x40);
-            CacheDotRows1FE030__FPCcPCvPv(cache, info, &v);
-            cache[1]--;
+            GetRayNormal(o, info, &v);
             do {
             do { CopyVec((Vec3f *)normal, &v); } while (0);
             *(f32 *)dist = *(f32 *)(info + 0x1C);
@@ -4647,4 +4619,45 @@ void AlignToSlope173710(void *arg0, int move, int place)
         s->mField98 = angle;
         SetCoreVelocity(s->mField1CC, &vel);
     }
+}
+
+// Throws the scooter away from a point: how hard and how much health it takes depends on whether it was going towards it.
+void KnockBack1724E0(Scooter *s, const Vec3f *from, const Vec3f *dir, f32 speed)
+{
+    Vec3f away;
+    do {
+    s->mState208->mFlags04 |= 0x02000000;
+    s->mState208->mField24 = 0;
+    } while (0);
+    SetVecSub(&away, (Vec3f *)s->GetPtr78(), from);
+    f32 length = sqrtf(away.x * away.x + away.y * away.y + away.z * away.z);
+    if (length > 0.00001f)
+    {
+        f32 inv = 1.0f / length;
+        SetVec(&away, away.x * inv, away.y * inv, away.z * inv);
+    }
+    f32 facing = DotVec(dir, &away);
+    f32 damage;
+    if (facing < -0.8f)
+    {
+        f32 k = speed - s->GetField90();
+        damage = 0.01f;
+        SetVec(&away, away.x * k, away.y * k, away.z * k);
+    }
+    else if (facing > 0.8f)
+    {
+        f32 k = speed + s->GetField90();
+        damage = 0.05f;
+        SetVec(&away, away.x * k, away.y * k, away.z * k);
+    }
+    else
+    {
+        f32 k = speed * 0.25f;
+        damage = 0.025f;
+        SetVec(&away, away.x * k, away.y * k, away.z * k);
+    }
+    if (!(s->mFlags18 & 8))
+        s->mHealth -= damage * 100.0f;
+    SetCoreVelocity(s->mField1CC, &away);
+    SetFieldsACB01BC438(s->mField1A8, 0.1f, 1.0f);
 }

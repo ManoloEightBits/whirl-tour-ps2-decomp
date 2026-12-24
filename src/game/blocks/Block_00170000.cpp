@@ -806,7 +806,7 @@ void func_00171090(UnkObj171090 *arg0, int flags)
 }
 
 extern "C" void *func_00170230(f32, f32, f32, f32, f32, f32);
-extern "C" void *func_00170070(f32, f32, f32, f32, f32);
+extern "C" void *CreateDisc170070(f32, f32, f32, f32, f32);
 
 struct UnkObj170508
 {
@@ -853,7 +853,7 @@ void func_00170508(void *arg0Void, void *arg1Void, f32 fparg0, f32 fparg1, f32 f
         arg0->mField90 = func_00170230(s1->z, arg0->mVec10.x, s1->y, arg0->mVec1C.x, s2->y, s2->z);
         break;
     case 1:
-        arg0->mField90 = func_00170070(s1->z, arg0->mVec10.x, arg0->mVec1C.x, s2->y, s2->z);
+        arg0->mField90 = CreateDisc170070(s1->z, arg0->mVec10.x, arg0->mVec1C.x, s2->y, s2->z);
         break;
     }
 }
@@ -966,4 +966,60 @@ void DestroyGlobalArrays171178()
         __builtin_delete(g);
     }
     data_00262CB8 = 0;
+}
+
+#include "common/ftoi.h"
+f32 Sin1B1910(f32); // 0x001B1910
+f32 Cos1B19E8(f32); // 0x001B19E8
+
+struct UnkFan170070
+{
+    int mKind00;       // 0x00
+    int mCount04;      // 0x04
+    Vec3f *mPoints08;  // 0x08
+    void *mField0C;    // 0x0C
+    int *mColours10;   // 0x10
+};
+
+static inline UnkFan170070 *NewFan170070(int kind, int count)
+{
+    UnkFan170070 *fan = (UnkFan170070 *)MemAlloc1BD958(0x14);
+    if (fan != 0)
+    {
+        fan->mKind00 = kind;
+        fan->mCount04 = count;
+        fan->mPoints08 = (Vec3f *)MemAllocAligned1BD558(count * 0xC, 4);
+        fan->mField0C = 0;
+        fan->mColours10 = (int *)MemAllocAligned1BD558(count * 4, 4);
+    }
+    return fan;
+}
+
+static inline void SetPoint170070(Vec3f *d, f32 x, f32 y, f32 z)
+{
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+// Makes a disc of `sides` triangles: the given colour in the middle, black at the edge.
+extern "C" void *CreateDisc170070(f32 sides, f32 radius, f32 r, f32 g, f32 b)
+{
+    f32 step = 6.2831855f / sides;
+    UnkFan170070 *fan = NewFan170070(6, FloatToInt(sides) + 2);
+    int i = 1;
+    if (fan != 0)
+    {
+        fan->mColours10[0] = (int)(b * 128.0f) << 16 | (int)(g * 128.0f) << 8 | (int)(r * 128.0f);
+        SetPoint170070(fan->mPoints08, 0.0f, 0.0f, 0.0f);
+        for (f32 a = 0.0f; a < 6.2831855f + step * 0.5f; a += step)
+        {
+            f32 x = radius * Sin1B1910(a);
+            f32 y = radius * Cos1B19E8(a);
+            fan->mColours10[i] = 0;
+            SetPoint170070(&fan->mPoints08[i], x, y, 0.0f);
+            i++;
+        }
+    }
+    return fan;
 }

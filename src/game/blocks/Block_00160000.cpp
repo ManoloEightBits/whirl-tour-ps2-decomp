@@ -615,11 +615,12 @@ void func_00163A08(Obj163A08 *arg0, int arg1, int arg2, UnkArg130638 *arg3)
 // Functions of 0x00160000..0x00163FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_00163698(); // 0x00163698
+struct UnkObj163698;
+void DrawModelsAtPlaces163698(UnkObj163698 *); // 0x00163698
 
-void func_00163A30()
+void func_00163A30(UnkObj163698 *arg0)
 {
-    func_00163698();
+    DrawModelsAtPlaces163698(arg0);
 }
 
 extern UnkKeyword data_00262438[]; // "sound", "/aisound"
@@ -1021,3 +1022,71 @@ void func_00161978(char *arg0, Vec3f *arg1, f32 arg2)
     arg1->Set(pos->x + d * dir->x, pos->y + d * dir->y, pos->z + d * dir->z);
 }
 #endif
+
+extern "C" {
+void glPushMatrix();
+void glPopMatrix();
+void glMultMatrixf(const f32 *);
+void DrawModel196110__FPv(void *);
+char *ScratchpadRingAlloc1BF530__Fi(int);
+void Vec3NormalizeScaled1B5158__FP5Vec3fPC5Vec3ff(void *, const void *, f32);
+}
+
+struct UnkPlace163698
+{
+    Vec3f mPos00;     // 0x00
+    char pad0C[4];
+    Vec3f mDir10;     // 0x10
+    u32 mKind1C;      // 0x1C
+};
+
+struct UnkObj163698
+{
+    int mCount00;             // 0x00
+    UnkPlace163698 *mItems04; // 0x04
+    char pad08[0x18];
+    f32 mMatrix20[16];        // 0x20
+    u32 mNumModels60;         // 0x60
+    char pad64[4];
+    void **mModels68;         // 0x68
+    char pad6C[0x20];
+    int mDrawn8C;             // 0x8C
+};
+
+#define SET_ROW163698(d, a, b, c) do { (d)->x = (a); (d)->y = (b); (d)->z = (c); } while (0)
+
+static inline void SetRow163698(Vec4f *d, f32 x, f32 y, f32 z)
+{
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+// Draws one of the models at each place of the list, turned to its direction.
+void DrawModelsAtPlaces163698(UnkObj163698 *arg0)
+{
+    arg0->mDrawn8C = 1;
+    glPushMatrix();
+    glMultMatrixf(arg0->mMatrix20);
+    Vec4f *m = (Vec4f *)ScratchpadRingAlloc1BF530__Fi(0x40);
+    Mat4x4Identity1B38D0(m);
+    for (int i = 0; i < arg0->mCount00; i++)
+    {
+        u32 kind = arg0->mItems04[i].mKind1C % arg0->mNumModels60;
+        glPushMatrix();
+        Vec3NormalizeScaled1B5158__FP5Vec3fPC5Vec3ff(m, &arg0->mItems04[i].mDir10, 1.0f);
+        f32 z = -m[0].x;
+        SetRow163698(&m[2], m[0].z, 0.0f, z);
+        SetRow163698(&m[1], m[0].y * z, m[0].z * m[2].x - m[0].x * z, -(m[0].y * m[2].x));
+        do {
+        m[3].x = arg0->mItems04[i].mPos00.x;
+        m[3].y = arg0->mItems04[i].mPos00.y;
+        m[3].z = arg0->mItems04[i].mPos00.z;
+        m[3].w = 1.0f;
+        } while (0);
+        glMultMatrixf(&m[0].x);
+        DrawModel196110__FPv(arg0->mModels68[kind]);
+        glPopMatrix();
+    }
+    glPopMatrix();
+}

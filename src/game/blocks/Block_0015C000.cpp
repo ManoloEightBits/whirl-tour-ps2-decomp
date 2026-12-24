@@ -640,7 +640,7 @@ extern "C" {
 int GetField1C__12UnkObj1618D0(int);
 void Action1B88F0__9AnimModel(int);
 void Action1B8908__9AnimModel(int);
-void func_0015D938(void *, void *, void *, float *, void *, float);
+int CastWorldRay15D938(void *, void *, void *, float *, void *, float);
 }
 
 void func_0015CA30(char *arg0)
@@ -668,11 +668,11 @@ void func_0015CA30(char *arg0)
         if (*(int *)(arg0 + 0x130) != 0)
         {
             Mat4x4Mul1B3EC8(&mat, *(const Mat4x4f **)(arg0 + 0x130), (const Mat4x4f *)(arg0 + 0xB0));
-            func_0015D938(arg0, (char *)&mat + 0x30, (char *)&mat + 0x20, &sp50, sp0, *(float *)(*(char **)(arg0 + 0x1D8) + 0x20));
+            CastWorldRay15D938(arg0, (char *)&mat + 0x30, (char *)&mat + 0x20, &sp50, sp0, *(float *)(*(char **)(arg0 + 0x1D8) + 0x20));
         }
         else
         {
-            func_0015D938(arg0, arg0 + 0xE0, arg0 + 0xD0, &sp50, sp0, *(float *)(*(char **)(arg0 + 0x1D8) + 0x20));
+            CastWorldRay15D938(arg0, arg0 + 0xE0, arg0 + 0xD0, &sp50, sp0, *(float *)(*(char **)(arg0 + 0x1D8) + 0x20));
         }
         if (sp50 > 0.0f)
         {
@@ -799,7 +799,7 @@ void func_0015F158(char *arg0)
     u8 idx2 = *(u8 *)(arg0 + 0x13C);
     f32 d = (idx2 < 4U) ? *(f32 *)(arg0 + idx2 * 0x1C + 0x34) : 1e7f;
     f32 r = sqrtf(d);
-    func_0015D938(arg0, pos, a2, (f32 *)&sp50, &sp0, r);
+    CastWorldRay15D938(arg0, pos, a2, (f32 *)&sp50, &sp0, r);
 }
 #endif
 
@@ -964,12 +964,12 @@ void RunAgentState2_15CBF0(char *arg0, f32 fparg0)
                 sp20.y *= inv;
                 sp20.z *= inv;
             }
-            func_0015D938(arg0, &sp30.row[3], &sp20, &sp70, sp0, *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x20));
+            CastWorldRay15D938(arg0, &sp30.row[3], &sp20, &sp70, sp0, *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x20));
         }
         else
         {
             Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(arg0 + 0xB0, &sp10, &sp20);
-            func_0015D938(arg0, arg0 + 0xE0, &sp20, &sp70, sp0, *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x20));
+            CastWorldRay15D938(arg0, arg0 + 0xE0, &sp20, &sp70, sp0, *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x20));
         }
         if (*(int *)(arg0 + 0x20) & 0x20)
         {
@@ -1584,4 +1584,64 @@ void SetDefaultBossParams15E7E0(void *arg0)
     par->mField1FC = 0;
     for (u8 k = 0; k < 3; k++)
         par->mField200[k] = 0;
+}
+
+#include "game/IVP_Ray_Cast.h"
+
+inline IVP_Ray_Solver_Min_Hash::~IVP_Ray_Solver_Min_Hash() {}
+
+extern int data_00259F30;
+
+static inline void CopyRayVec15D938(Vec3f *d, const Vec3f *s)
+{
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+}
+
+struct UnkGroup15D938
+{
+    int mField00; // 0x00
+    int mField04; // 0x04
+};
+
+// Casts a ray against the world and gives the distance and the normal of the first hit; marks arg0 (+0x20, bit 2) when it
+// goes through an object of the group with bit 0x200.
+extern "C" int CastWorldRay15D938(void *arg0, void *from, void *dir, float *dist, void *normal, float length)
+{
+    int hit = 0;
+    UnkRay1D3CF8 ray;
+    ray.mLength20 = length;
+    ray.mFlags24 = 1;
+    CopyRayVec15D938(&ray.mFrom00, (Vec3f *)from);
+    CopyRayVec15D938(&ray.mDir10, (Vec3f *)dir);
+    IVP_Ray_Solver_Min_Hash solver(&ray);
+    IVP_Ray_Solver_Hash60 *hash = &solver.mHash60;
+    Run1D4388__14UnkOwner1D4388P12UnkObj1D43B0(&solver, data_00259F30);
+    int n = hash->mCount10;
+    UnkGroup15D938 group;
+    do {
+        group.mField00 = 0;
+        group.mField04 = 6;
+    } while (0);
+    while (n--)
+    {
+        char *top = *(char **)((char *)hash->mTop04 + 4);
+        char *info = top != 0 ? *(char **)(top + 0xC) : 0;
+        char *o = *(char **)(info + 0x10);
+        if (CollGroupsCollide__FPC9CollGroupT0(o + 0x88, &group) && !hit)
+        {
+            Vec3f v;
+            GetRayNormal(o, info, &v);
+            do {
+            CopyRayVec15D938((Vec3f *)normal, &v);
+            } while (0);
+            *dist = *(f32 *)(info + 0x1C);
+            hit = 1;
+        }
+        if (*(int *)(o + 0x88) & 0x200)
+            *(int *)((char *)arg0 + 0x20) |= 2;
+        func_0020AC30__FPv(hash);
+    }
+    return hit;
 }
