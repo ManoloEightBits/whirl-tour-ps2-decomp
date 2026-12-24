@@ -1367,3 +1367,14 @@ From the twenty-second round:
 - **A field read before a store to a global that the source has first:** the field has another type than the global (a pointer, an enum); two `int` keep their order (`0x00250CB8`).
 - **`global = local = call();`** computes the address of the global before the call, `local = call(); global = local;` after it (`0x00250CB8`).
 - **Nested `switch` on 64-bit constants** gives the tree of `beq` and `sltu`; the masked value goes to a variable first, or the mask is applied outside the loop (`0x0024AD70`).
+
+From the twenty-third round:
+
+- **`throw`, `try` and `catch` in the C++ support library** (`Block_0022ABF0.cpp`): write them as such; the compiler makes the calls (`__throw`, `__start_cp_handler`,
+  `__cp_push_exception`...), which have their address in `config/symbols.txt` beside the older name. Inside a `catch` the variable `__exception_info` is the current
+  exception: use it instead of another call (`0x0022AF10`).
+- **`throw Class();`** needs a class with inline constructor and destructor. `#pragma interface` before the classes keeps the compiler from writing their
+  destructors and vtables in the file, where they would be defined twice.
+- **A call at the end of a `try` with no jump over the handler:** the function called is `noreturn`.
+- **A function at an address that is not a multiple of 8** can come from another compiler: `0x00237D44` has the `nop`s of the game's assembler in its short loops.
+- **`do { union ... } while (0)`** (`GET_BITS_249330`, `SET_BITS_249330`) also gave the cosine kernel (`0x002484C0`), with the polynomial in one expression.

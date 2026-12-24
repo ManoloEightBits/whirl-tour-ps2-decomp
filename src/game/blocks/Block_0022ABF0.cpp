@@ -130,6 +130,101 @@ int *func_0022B308()
     return (int *)data_002B1008;
 }
 
+// The classes of the exceptions that the library throws. The names of the first two and `__exception_info` (the variable of
+// a `catch`) are in the compiler; the other two are those of the destructors at 0x0022D478 and 0x0022D510.
+// With the pragma the compiler does not write their destructors here.
+#pragma interface
+class exception
+{
+public:
+    exception() {}
+    virtual ~exception() {}
+    virtual const char *what() const;
+};
+
+class bad_exception : public exception
+{
+public:
+    bad_exception() {}
+    virtual ~bad_exception() {}
+};
+
+class bad_cast : public exception
+{
+public:
+    bad_cast() {}
+    virtual ~bad_cast() {}
+};
+
+class bad_typeid : public exception
+{
+public:
+    bad_typeid() {}
+    virtual ~bad_typeid() {}
+};
+
+struct UnkException22AF10
+{
+    int m00;
+    int m04;
+    int mValue08;
+    int mType0C;
+};
+
+void ActionCall22AC38() __asm__("func_0022AC38__Fv") __attribute__((noreturn));
+
+// Calls the handler of an exception that a function does not allow. What that one throws goes on if the list allows it;
+// if not, it becomes a bad_exception when the list has that one, or the program ends.
+void func_0022AF10(int count, int *allowed)
+{
+    UnkException22AF10 *info = *(UnkException22AF10 **)func_00229040();
+    for (int i = 0; i < count; i++)
+    {
+        if (func_0022D650(allowed[i], info->mType0C, info->mValue08))
+            throw;
+    }
+    try
+    {
+        ActionCall22AC38();
+    }
+    catch (...)
+    {
+        UnkException22AF10 *thrown = (UnkException22AF10 *)__exception_info;
+        if (info != thrown)
+        {
+            info = thrown;
+            for (int i = 0; i < count; i++)
+            {
+                if (func_0022D650(allowed[i], thrown->mType0C, thrown->mValue08))
+                    throw;
+            }
+        }
+        int type = (int)func_0022B270();
+        for (int i = 0; i < count; i++)
+        {
+            if (func_0022D650(allowed[i], type, info->mValue08))
+                throw bad_exception();
+        }
+        func_0022ABF0();
+    }
+}
+
+void func_0022B0C8()
+{
+    throw bad_cast();
+}
+
+void func_0022B148()
+{
+    throw bad_typeid();
+}
+
+int func_0022B1C8()
+{
+    int *p = (int *)*func_00229040();
+    return p != 0 && p[5] == 0;
+}
+
 #ifdef NON_MATCHING
 // 0x0022AC38: 7 of 13 diffs
 int func_0022AC38()

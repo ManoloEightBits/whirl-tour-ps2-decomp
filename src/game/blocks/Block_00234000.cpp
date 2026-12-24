@@ -475,3 +475,48 @@ const char *func_00235848(char *table, const char *format)
         }
     }
 }
+
+typedef int s128_237D44 __attribute__((mode(TI)));
+
+// Copies a block of memory that may overlap the place it goes to. The game has it at an address that is not a multiple of 8.
+#ifdef NON_MATCHING
+// 0x00237D44: not from the compiler of the runtime. The game's one (2.95.3-107) with -fno-gcse gives the same 65 instructions with its two loop nops; only registers differ (the first argument is copied to $t0 and -1 is copied from $v0).
+void *func_00237D44(void *to, const void *from, int count)
+{
+    u8 *out = (u8 *)to;
+    const u8 *in = (const u8 *)from;
+    if (in < out && out < in + count)
+    {
+        in += count;
+        out += count;
+        while (count--)
+            *--out = *--in;
+    }
+    else
+    {
+        if ((u32)count >= 32 && (((int)in | (int)out) & 15) == 0)
+        {
+            s128_237D44 *wideOut = (s128_237D44 *)out;
+            const s128_237D44 *wideIn = (const s128_237D44 *)in;
+            while ((u32)count >= 32)
+            {
+                *wideOut++ = *wideIn++;
+                *wideOut++ = *wideIn++;
+                count -= 32;
+            }
+            while ((u32)count >= 8)
+            {
+                *(long *)wideOut = *(const long *)wideIn;
+                wideOut = (s128_237D44 *)((long *)wideOut + 1);
+                wideIn = (const s128_237D44 *)((const long *)wideIn + 1);
+                count -= 8;
+            }
+            out = (u8 *)wideOut;
+            in = (const u8 *)wideIn;
+        }
+        while (count--)
+            *out++ = *in++;
+    }
+    return to;
+}
+#endif

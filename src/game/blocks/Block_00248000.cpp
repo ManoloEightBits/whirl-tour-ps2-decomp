@@ -51,6 +51,10 @@ extern int data_0027FE80;
 
 union UnkFloatBits249330 { float f; unsigned u; };
 
+// The bits of a float and back; the loop keeps the copy between the registers that the game has.
+#define GET_BITS_249330(bits, x) do { UnkFloatBits249330 word; word.f = (x); (bits) = word.u; } while (0)
+#define SET_BITS_249330(x, bits) do { UnkFloatBits249330 word; word.u = (bits); (x) = word.f; } while (0)
+
 // |x| through the integer register, as the game does; plain unions and pointer casts add a register copy.
 float FloatAbs249330(float x)
 {
@@ -70,7 +74,7 @@ unsigned finitef(float x)
     return ((a.u & 0x7FFFFFFF) + 0x80800000) >> 31;
 }
 
-// 0x00249378: 7 of 9 words differ (game moves the bits mfc1 $v1 then daddu $v0; union, pointer cast and asm forms tried)
+// 0x00249378
 unsigned isnanf(float x)
 {
     UnkFloatBits249330 a;
@@ -855,39 +859,38 @@ f32 func_00248F68(int arg0, f32 x, f32 y)
     return x - ((z * (y * 0.5f - v * r) - y) - v * -0.16666667f);
 }
 
-#ifdef NON_MATCHING
-// 73/83 diffs: __kernel_cosf register/branch scheduling
 f32 func_002484C0(f32 x, f32 y)
 {
-    union { f32 f; s32 i; } u;
-    u.f = x;
-    s32 ix = u.i & 0x7FFFFFFF;
-    if (ix < 0x32000000)
+    int bits;
+    f32 z;
+    f32 r;
+    GET_BITS_249330(bits, x);
+    bits &= 0x7FFFFFFF;
+    if (bits < 0x32000000)
     {
         if ((int)x == 0)
             return 1.0f;
     }
-    f32 z = x * x;
-    f32 r = z * (-1.1359648e-11f * z + 2.0875723e-9f);
-    r = z * (r + -2.7557314e-7f);
-    r = z * (r + 2.4801588e-5f);
-    r = z * (r + -1.3888889e-3f);
-    r = z * (r + 4.1666668e-2f);
-    if (ix < 0x3E99999A)
+    z = x * x;
+    r = z * (4.1666668e-2f + z * (-1.3888889e-3f + z * (2.4801588e-5f + z * (-2.7557314e-7f + z * (2.0875723e-9f + z * -1.1359648e-11f)))));
+    if (bits < 0x3E99999A)
     {
         return 1.0f - (0.5f * z - (z * r - x * y));
     }
     else
     {
-        union { f32 f; s32 i; } q;
-        if (ix > 0x3F480000)
-            q.i = 0x3E900000;
+        f32 part;
+        f32 half;
+        f32 rest;
+        if (bits > 0x3F480000)
+            part = 0.28125f;
         else
-            q.i = ix - 0x01000000;
-        return (1.0f - q.f) - ((0.5f * z - q.f) - (z * r - x * y));
+            SET_BITS_249330(part, bits - 0x01000000);
+        half = 0.5f * z - part;
+        rest = 1.0f - part;
+        return rest - (half - (z * r - x * y));
     }
 }
-#endif
 
 struct Unk64_24A7C8
 {
@@ -1141,23 +1144,19 @@ int func_0024AD70(u32 *kind, int *number, u64 code)
 
 float func_00249500(float, float); // 0x00249500
 
-// The bits of a float and back; the loop keeps the copy between the registers that the game has.
-#define GET_BITS_2493A0(bits, x) do { UnkFloatBits249330 word; word.f = (x); (bits) = word.u; } while (0)
-#define SET_BITS_2493A0(x, bits) do { UnkFloatBits249330 word; word.u = (bits); (x) = word.f; } while (0)
-
 // value * 2 ^ power
 float func_002493A0(float x, int power)
 {
     int bits;
     int exponent;
-    GET_BITS_2493A0(bits, x);
+    GET_BITS_249330(bits, x);
     exponent = (bits & 0x7F800000) >> 23;
     if (exponent == 0)
     {
         if ((bits & 0x7FFFFFFF) == 0)
             return x;
         x *= 33554432.0f;
-        GET_BITS_2493A0(bits, x);
+        GET_BITS_249330(bits, x);
         exponent = ((bits & 0x7F800000) >> 23) - 25;
         if (power < -50000)
             return 1e-30f * x;
@@ -1169,7 +1168,7 @@ float func_002493A0(float x, int power)
         return 1e30f * func_00249500(1e30f, x);
     if (exponent > 0)
     {
-        SET_BITS_2493A0(x, (bits & 0x807FFFFF) | (exponent << 23));
+        SET_BITS_249330(x, (bits & 0x807FFFFF) | (exponent << 23));
         return x;
     }
     if (exponent < -24)
@@ -1180,6 +1179,6 @@ float func_002493A0(float x, int power)
             return 1e-30f * func_00249500(1e-30f, x);
     }
     exponent += 25;
-    SET_BITS_2493A0(x, (bits & 0x807FFFFF) | (exponent << 23));
+    SET_BITS_249330(x, (bits & 0x807FFFFF) | (exponent << 23));
     return x * 2.98023224e-8f;
 }
