@@ -15,7 +15,6 @@ extern "C" int *__tf19__pointer_type_info();         // 0x0022E338
 int strcmp(const char *, const char *);             // 0x002317B4
 extern "C" void __builtin_delete(void *);
 
-extern char _vt$17__class_type_info[];
 extern char _vt$19__builtin_type_info[];
 extern int __ti17__class_type_info;
 extern int __ti14__si_type_info;
@@ -92,7 +91,7 @@ int func_0022D030(int a, int b, int c, int d) { return type_info_equal(a, b) == 
 void *func_0022D2D0(void *arg0, int arg1, int arg2, int arg3)
 {
     *(int *)arg0 = arg1;
-    *(void **)((char *)arg0 + 4) = _vt$17__class_type_info;
+    *(void **)((char *)arg0 + 4) = data_002AE490;
     *(int *)((char *)arg0 + 8) = arg2;
     *(int *)((char *)arg0 + 0xC) = arg3;
     return arg0;
@@ -390,71 +389,215 @@ extern "C" int *__tf19__pointer_type_info()
 
 void pointer_type_info_dtor() { type_info_dtor(); }
 
-#ifdef NON_MATCHING
-// 0x0022D0F8: 109 of 112 words differ
-int func_0022D0F8(char *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5)
+// The classes of the type descriptors (names from their own descriptors). With the pragma the compiler does not write
+// their destructors and vtables here.
+#pragma interface
+class type_info
 {
-    int sp0 = arg3;
-    int ret = sp0;
-    if (type_info_equal((int)arg0, (int)arg1) == 0)
-    {
-        int var_s3 = 0;
-        u32 i = 0;
-        if (*(u32 *)(arg0 + 0xC) != 0)
-        {
-            do
-            {
-                char *temp_a6 = *(char **)(arg0 + 8) + i * 8;
-                u32 temp_v1 = *(u32 *)(temp_a6 + 4);
-                if (arg2 == 0 || (temp_v1 >> 0x1E) == 1)
-                {
-                    int var_s0 = sp0 + (temp_v1 & 0x1FFFFFFF);
-                    if ((temp_v1 >> 0x1D) & 1)
-                    {
-                        var_s0 = *(int *)var_s0;
-                    }
-                    char *temp_a6_2 = *(char **)temp_a6;
-                    char *temp_v1_2 = *(char **)(temp_a6_2 + 4);
-                    int temp_v0 = ((int (*)(char *, char *, int, int, int, int, char *))*(void **)(temp_v1_2 + 0x14))(temp_a6_2 + *(s16 *)(temp_v1_2 + 0x10), arg1, arg2, var_s0, arg4, arg5, temp_a6_2);
-                    if (temp_v0 != 0)
-                    {
-                        if (var_s3 == 0)
-                        {
-                            var_s3 = temp_v0;
-                        }
-                        else if (var_s3 != temp_v0)
-                        {
-                            if (arg4 == 0)
-                            {
-                                return 0;
-                            }
-                            char *temp_v1_3 = *(char **)(arg1 + 4);
-                            char *temp_v1_4 = *(char **)(arg1 + 4);
-                            int temp_s1 = ((int (*)(char *, int, int, int, int, int))*(void **)(temp_v1_3 + 0x14))(arg1 + *(s16 *)(temp_v1_3 + 0x10), arg4, 1, var_s3, 0, 0);
-                            int temp_v0_2 = ((int (*)(char *, int, int, int, int, int))*(void **)(temp_v1_4 + 0x14))(arg1 + *(s16 *)(temp_v1_4 + 0x10), arg4, 1, temp_v0, 0, 0);
-                            if (temp_s1 == temp_v0_2)
-                            {
-                                return 0;
-                            }
-                            if (temp_s1 != arg5)
-                            {
-                                var_s3 = temp_v0;
-                                if (temp_v0_2 != arg5)
-                                {
-                                    return 0;
-                                }
-                            }
-                        }
-                    }
-                }
-                i++;
-            } while (i < *(u32 *)(arg0 + 0xC));
-        }
-        ret = var_s3;
-    }
-    return ret;
+public:
+    const char *mName00;
+    virtual ~type_info();
+};
+
+class __user_type_info : public type_info
+{
+public:
+    // Address of the `target` part of the object, or 0; `part` and `partAddress` settle which one if there are several.
+    virtual void *Slot1(const type_info *target, int needPublic, void *object, const type_info *part, void *partAddress) const;
+};
+
+class __si_type_info : public __user_type_info
+{
+public:
+    const __user_type_info *mBase08;
+    virtual void *Slot1(const type_info *target, int needPublic, void *object, const type_info *part, void *partAddress) const;
+};
+
+struct UnkBase22D0F8
+{
+    const __user_type_info *mType00;
+    u32 mOffset04 : 29;
+    u32 mVirtual04 : 1;
+    u32 mAccess04 : 2;
+};
+
+class __class_type_info : public __user_type_info
+{
+public:
+    const UnkBase22D0F8 *mBases08;
+    u32 mCount0C;
+    virtual void *Slot1(const type_info *target, int needPublic, void *object, const type_info *part, void *partAddress) const;
+};
+
+class __pointer_type_info : public type_info
+{
+public:
+    const type_info *mType08;
+};
+
+class __attr_type_info : public type_info
+{
+public:
+    const type_info *mType08;
+    int mAttr0C;
+};
+
+class __func_type_info : public type_info
+{
+};
+
+int type_info_equal(const type_info *, const type_info *); // 0x0022CF88
+
+void *__si_type_info::Slot1(const type_info *target, int needPublic, void *object, const type_info *part, void *partAddress) const
+{
+    if (type_info_equal(this, target))
+        return object;
+    return mBase08->Slot1(target, needPublic, object, part, partAddress);
 }
-#endif
+
+void *__class_type_info::Slot1(const type_info *target, int needPublic, void *object, const type_info *part, void *partAddress) const
+{
+    if (type_info_equal(this, target))
+        return object;
+    void *found = 0;
+    for (u32 i = 0; i < mCount0C; i++)
+    {
+        if (needPublic && mBases08[i].mAccess04 != 1)
+            continue;
+        void *base = (char *)object + mBases08[i].mOffset04;
+        if (mBases08[i].mVirtual04)
+            base = *(void **)base;
+        base = mBases08[i].mType00->Slot1(target, needPublic, base, part, partAddress);
+        if (base != 0)
+        {
+            if (found == 0)
+            {
+                found = base;
+            }
+            else if (found != base)
+            {
+                if (part != 0)
+                {
+                    const __user_type_info *type = (const __user_type_info *)target;
+                    void *oldPart = type->Slot1(part, 1, found, 0, 0);
+                    void *newPart = type->Slot1(part, 1, base, 0, 0);
+                    if (oldPart == newPart)
+                        return 0;
+                    else if (oldPart == partAddress)
+                        ;
+                    else if (newPart == partAddress)
+                        found = base;
+                    else
+                        return 0;
+                }
+                else
+                {
+                    return 0;
+                }
+            }
+        }
+    }
+    return found;
+}
+
+const type_info *VoidType22D650() __asm__("__tfv"); // 0x0022DCE0
+
+// Address of a thrown object for a `catch` of another type, or 0 if that one does not take it.
+void *func_0022D650(const type_info *caught, const type_info *thrown, void *object)
+{
+    if (type_info_equal(caught, thrown))
+        return object;
+    void *result = 0;
+    if (const __user_type_info *user = dynamic_cast<const __user_type_info *>(thrown))
+    {
+        result = user->Slot1(caught, 1, object, 0, 0);
+    }
+    else if (const __pointer_type_info *from = dynamic_cast<const __pointer_type_info *>(thrown))
+    {
+        const __pointer_type_info *to = dynamic_cast<const __pointer_type_info *>(caught);
+        if (to == 0)
+            goto done;
+        const type_info *fromType = from->mType08;
+        const type_info *toType = to->mType08;
+        int fromAttr;
+        int toAttr;
+        const __attr_type_info *fromQualified = dynamic_cast<const __attr_type_info *>(fromType);
+        fromAttr = 0;
+        if (fromQualified != 0)
+        {
+            fromAttr = fromQualified->mAttr0C;
+            fromType = fromQualified->mType08;
+        }
+        const __attr_type_info *toQualified = dynamic_cast<const __attr_type_info *>(toType);
+        toAttr = 0;
+        if (toQualified != 0)
+        {
+            toAttr = toQualified->mAttr0C;
+            toType = toQualified->mType08;
+        }
+        int toConst;
+        if ((fromAttr & 1) > (toConst = toAttr & 1) || (fromAttr & 2) > (toAttr & 2))
+            goto done;
+        if (type_info_equal(toType, fromType))
+        {
+            result = object;
+        }
+        else if (type_info_equal(toType, VoidType22D650()) && dynamic_cast<const __func_type_info *>(fromType) == 0)
+        {
+            result = object;
+        }
+        else if (const __user_type_info *user = dynamic_cast<const __user_type_info *>(fromType))
+        {
+            result = user->Slot1(toType, 1, object, 0, 0);
+        }
+        else if (const __pointer_type_info *from = dynamic_cast<const __pointer_type_info *>(fromType))
+        {
+            const __pointer_type_info *to = dynamic_cast<const __pointer_type_info *>(toType);
+            if (to == 0)
+                goto done;
+            int allConst = toConst;
+            toType = to->mType08;
+            fromType = from->mType08;
+            for (;;)
+            {
+                fromQualified = dynamic_cast<const __attr_type_info *>(fromType);
+                fromAttr = 0;
+                if (fromQualified != 0)
+                {
+                    fromAttr = fromQualified->mAttr0C;
+                    fromType = fromQualified->mType08;
+                }
+                toQualified = dynamic_cast<const __attr_type_info *>(toType);
+                toAttr = 0;
+                if (toQualified != 0)
+                {
+                    toAttr = toQualified->mAttr0C;
+                    toType = toQualified->mType08;
+                }
+                if ((fromAttr & 1) > (toAttr & 1) || (fromAttr & 2) > (toAttr & 2))
+                    goto done;
+                if (!allConst && ((toAttr & 1) > (fromAttr & 1) || (toAttr & 2) > (fromAttr & 2)))
+                    goto done;
+                if (type_info_equal(toType, fromType))
+                {
+                    result = object;
+                    break;
+                }
+                to = dynamic_cast<const __pointer_type_info *>(toType);
+                from = dynamic_cast<const __pointer_type_info *>(fromType);
+                if (to == 0 || from == 0)
+                    goto done;
+                toType = to->mType08;
+                if (!(toAttr & 1))
+                    allConst = 0;
+                fromType = from->mType08;
+            }
+        }
+    }
+done:
+    return result;
+}
+
 
 int *func_0022D360(int *a, int b, int c)
 {

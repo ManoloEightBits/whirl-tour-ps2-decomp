@@ -1378,3 +1378,14 @@ From the twenty-third round:
 - **A call at the end of a `try` with no jump over the handler:** the function called is `noreturn`.
 - **A function at an address that is not a multiple of 8** can come from another compiler: `0x00237D44` has the `nop`s of the game's assembler in its short loops.
 - **`do { union ... } while (0)`** (`GET_BITS_249330`, `SET_BITS_249330`) also gave the cosine kernel (`0x002484C0`), with the polynomial in one expression.
+
+From the twenty-fourth round:
+
+- **`func_0022DC30` with a `__tf` function, 1, an address, another `__tf` and the object** is a `dynamic_cast`: declare the classes (names from the `__ti` strings) after
+  `#pragma interface` and write `dynamic_cast<const X *>(p)`; the null test and the six arguments come from the compiler (`0x0022D650`).
+- **An internal compiler error at the end of a class** means that the file already declares its `_vt$...` by hand: use the `data_` name there.
+- **`srl 30` compared with 1, `srl 29` with `andi 1` and a mask `0x1FFFFFFF` on one word** are bit fields (`0x0022D0F8`).
+- **A loop entered in its middle, with addresses taken out of it:** `for (;;) { A; if (c) { result = x; break; } B }`. With a `goto` into a `do ... while` the order is the same but
+  the compiler takes nothing out of the loop. The assignment before the `break` goes inside, which gives its variable more weight.
+- **A flag set before a loop and changed in it, one register off:** give it a variable of its own just before the loop (`int allConst = toConst;`).
+- **A function that ends in a call with no epilogue** calls something `noreturn`; for a pointer use a `typedef` with the attribute. What follows is another function (`0x0022AC50`).

@@ -225,14 +225,57 @@ int func_0022B1C8()
     return p != 0 && p[5] == 0;
 }
 
-#ifdef NON_MATCHING
-// 0x0022AC38: 7 of 13 diffs
-int func_0022AC38()
+typedef void (*UnkHandler22AC38)() __attribute__((noreturn));
+
+// Calls the handler in data_0027C700, which does not return.
+void func_0022AC38()
 {
-    ((void (*)())data_0027C700)();
+    ((UnkHandler22AC38)data_0027C700)();
+}
+
+int func_0022AC50()
+{
     return *func_00229040() + 8;
 }
-#endif
+
+struct UnkException22AE18
+{
+    int m00;
+    int m04;
+    int mValue08;
+    u8 *mType0C;
+    void (*mDestroy10)(int, int);
+    int mCaught14;
+    UnkException22AE18 *mNext18;
+    int m1C;
+    long mUses20;
+    int mMemory28;
+};
+
+int func_0022DB18(u8 *);                            // 0x0022DB18
+void ActionFree22ACF8(int);                         // 0x0022ACF8
+
+// One user of an exception less; the last one takes it out of the list, destroys it and frees it.
+void func_0022AE18(UnkException22AE18 *thrown)
+{
+    UnkException22AE18 **link = (UnkException22AE18 **)func_00229040();
+    if (--thrown->mUses20 == 0 && (thrown != *link || thrown->mCaught14 != 0))
+    {
+        for (; *link != 0; link = &(*link)->mNext18)
+        {
+            if (*link == thrown)
+                break;
+        }
+        if (*link == 0)
+            func_0022ABF0();
+        *link = thrown->mNext18;
+        if (thrown->mDestroy10 != 0)
+            thrown->mDestroy10(thrown->mValue08, 2);
+        if (func_0022DB18(thrown->mType0C) == 0)
+            ActionFree22ACF8(thrown->mMemory28);
+        ActionFree22ACF8((int)thrown);
+    }
+}
 
 #ifdef NON_MATCHING
 // 0x0022BFC0: 48 of 48 words differ
