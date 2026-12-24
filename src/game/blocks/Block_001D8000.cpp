@@ -635,10 +635,13 @@ struct UnkVec1D9C18
     }
 };
 
-#ifdef NON_MATCHING
-// 0x001D9C18: 5 of 53 instructions on one side: the game loads the constant 8 again after the call, ours keeps it in $s0.
-// Tried: do-while(0) around each store, byte bit-fields, an inline init, cpp_permute.
-void func_001D9C18(void *arg0Void, void *arg1Void)
+static inline void SetState1D9C18(char *unit, int state)
+{
+    *unit = state;
+}
+
+// Constructor of a core for one object: empties it, puts the object in its list and gives it a unit of its own, asleep.
+void InitCoreOfObject1D9C18(void *arg0Void, void *arg1Void)
 {
     char *arg0 = (char *)arg0Void;
     char *arg1 = (char *)arg1Void;
@@ -651,14 +654,10 @@ void func_001D9C18(void *arg0Void, void *arg1Void)
     void *v0 = (void *)func_001F9E20(__builtin_new(0x24));
     *(void **)(arg0 + 0x16C) = v0;
     PushBack1F9E80__FP12UnkObj1F9E80i(v0, arg0);
-    do
-    {
-        **(char **)(arg0 + 0x16C) = 8;
-        PushBack1FA248__FP12UnkObj1FA248i(arg0, **(int **)(arg0 + 0xC));
-    } while (0);
+    SetState1D9C18(*(char **)(arg0 + 0x16C), 8);
+    PushBack1FA248__FP12UnkObj1FA248i(arg0, **(int **)(arg0 + 0xC));
     *(char *)(arg0 + 0x70) = 8;
 }
-#endif
 
 #include "game/PtrVec.h"
 
@@ -2168,3 +2167,127 @@ void *InitMergedCoreLinked1D9EC8(char *self, char *a, char *b)
     *(int *)(self + 0x210) = 0;
     return self;
 }
+
+struct UnkStages1DB860
+{
+    virtual void Slot0();
+    virtual void Begin(int);
+};
+
+struct UnkManager1DB860
+{
+    char pad00[0x24];
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10(void *);
+};
+
+struct UnkStepEvent1DB860
+{
+    char *mEnv00;
+};
+
+struct UnkListener1DB860
+{
+    virtual void Slot0(UnkStepEvent1DB860 *);
+};
+
+struct UnkListeners1DB860
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkListener1DB860 **mData04;
+
+    int len() { return mCount02; }
+    UnkListener1DB860 *at(int i) { return mData04[i]; }
+};
+
+
+struct UnkBigVec1DB860
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+    void *mInline08[128];
+
+    UnkBigVec1DB860()
+    {
+        mData04 = mInline08;
+        mCap00 = 128;
+        mCount02 = 0;
+    }
+    ~UnkBigVec1DB860()
+    {
+        if (mData04 != mInline08)
+        {
+            if (mData04 != 0)
+                ActionFree20A0E8(mData04);
+            mData04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+extern "C" void func_001F7BB0__FPc(void *);
+extern "C" void func_001F5E48__FPcPPc(int, int);
+extern "C" void RefreshBallFacePairs1C8A20(int);
+extern "C" void func_001F9700__FP12UnkObj1F9700P14UnkArg1F9700_1i(int, void *, void *);
+extern "C" void func_002242D8(void *, void *, void *);
+extern "C" void func_002243F0(void *, void *);
+extern "C" void func_001CB188__FPv(int);
+extern "C" void func_001CB140__FP12UnkObj1CB140(int);
+
+static inline void Stage1DB860(char *arg0, int stage)
+{
+    (*(UnkStages1DB860 **)(arg0 + 0x28))->Begin(stage);
+}
+
+#ifdef NON_MATCHING
+// 0x001DB860: 1 instruction: the game loads the argument of the first call ($a1 = 1) after the prologue, this before it.
+// Tried: an extra time parameter, the stage in a local, other inlines, other forms of the unused 0x20 bytes.
+// One step of the physics: cores that changed, listeners, close pairs, groups and contacts, telling each stage.
+extern "C" void StepEnvironment1DB860(char *arg0)
+{
+    char unused[0x20];
+    Stage1DB860(arg0, 1);
+    *(int *)(arg0 + 0x128) = 0;
+    if (*(u16 *)(arg0 + 0xE6) != 0)
+        func_001F7BB0__FPc(arg0);
+    if (*(int *)(arg0 + 0x2C) != 0)
+        func_001F5E48__FPcPPc(*(int *)(arg0 + 0xC), *(int *)(arg0 + 0x2C));
+    (*(UnkManager1DB860 **)(arg0 + 0x98))->Slot10(arg0);
+    {
+        UnkStepEvent1DB860 event;
+        event.mEnv00 = arg0;
+        for (int i = ((UnkListeners1DB860 *)(arg0 + 0xDC))->len() - 1; i >= 0; i--)
+            ((UnkListeners1DB860 *)(arg0 + 0xDC))->at(i)->Slot0(&event);
+    }
+    RefreshBallFacePairs1C8A20(*(int *)(arg0 + 0x10));
+    Stage1DB860(arg0, 2);
+    UnkBigVec1DB860 units;
+    func_001F9700__FP12UnkObj1F9700P14UnkArg1F9700_1i(*(int *)(arg0 + 8), arg0, &units);
+    Stage1DB860(arg0, 3);
+    UnkBigVec1DB860 systems;
+    func_002242D8(arg0, &units, &systems);
+    Stage1DB860(arg0, 4);
+    *(int *)(arg0 + 0x128) = 2;
+    func_002243F0(arg0, &systems);
+    Stage1DB860(arg0, 5);
+    *(int *)(arg0 + 0x128) = 3;
+    func_001CB188__FPv(*(int *)(arg0 + 0x10));
+    Stage1DB860(arg0, 6);
+    *(int *)(arg0 + 0x128) = 4;
+    func_001CB140__FP12UnkObj1CB140(*(int *)(arg0 + 0x10));
+    Stage1DB860(arg0, 7);
+    *(int *)(arg0 + 0x128) = 5;
+}
+#endif

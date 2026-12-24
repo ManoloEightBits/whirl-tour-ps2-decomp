@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-24)
 
-- **`.text` matched:** 746,540 / 1,401,448 B (**53.269%**, relink SHA-1 match, 5,491 linked).
-  - Without runtime (`0x100000..0x228F2F`): 671,252 / 1,216,304 B (**55.188%**).
+- **`.text` matched:** 749,932 / 1,401,448 B (**53.511%**, relink SHA-1 match, 5,498 linked).
+  - Without runtime (`0x100000..0x228F2F`): 674,644 / 1,216,304 B (**55.467%**).
   - Game (`0x100000..0x1C62CF`): 425,972 / 811,728 B (**52.477%**).
-  - Physics (`0x1C62D0..0x228F2F`): 245,280 / 404,576 B (**60.626%**).
+  - Physics (`0x1C62D0..0x228F2F`): 248,672 / 404,576 B (**61.465%**).
   - Runtime (`0x228F30..0x256267`): 75,288 / 185,144 B (**40.665%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,495 / ~7,125 (77.123%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Functions (`verify.py`):** **5,503 / ~7,125 (77.235%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
 - **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **406** `#ifdef NON_MATCHING` occurrences.
-  About 1687 of the 5,495 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 448 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+  About 1687 of the 5,503 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 456 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -361,9 +361,14 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
          `0x001E8FB0` (solves with a matrix split in two), `0x001E15A0` (same part of a contact) and `0x00224860` (tells the events that are due). `0x001D5D50`,
          parked before, matches too with the helper of `0x001D5A78`. Parked: `0x001E4860` (16 lines, only the place of a block; 30 forms and the permuter).
          - `try_returns.py --max-diffs 8`: one closer of 100 (`0x00170B30`, 6 to 4 with `int Mat4x4TransformPoint1B3928`), not applied.
-         - To try on parked functions that differ in a register copy: an inline accessor called again at each use (`docs/MATCHING.md`, thirty-ninth round).
-         - Next in physics: `0x001C8A20`, `0x001FB9B0`, `0x001C7170`, `0x00228C08`, `0x001D01E8`, `0x001D0408`, `0x001DB860`, `0x001CFF08`.
-     40. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
+     40. **Fortieth round (2026-12-24, 53.511%), physics:** eight functions written, six match: `0x001CFF08` (what is closest between two ledges, 732 B), `0x001D01E8`
+         (the same for a ball and a ledge), `0x001C7170` (destructor of `IVP_Mindist`), `0x001FB9B0` (slot 1 of `IVP_Time_Event_PSI`), `0x001C8A20` (works out
+         the close pairs of balls and faces again) and `0x00228C08` (the line of two planes). Parked: `0x001D0408` (23 lines, `$s1`/`$s2`; about 40 forms) and
+         `0x001DB860` (1 instruction in another place; 16 forms). The permuter searched only one of the two, 9 tries, 6 of which did not build.
+         - Parked functions tried with inline methods: `0x001C9B90` (removes a queued pair) and `0x001D9C18` (constructor of a core) match. No gain in
+           `0x001E4B70`, `0x0021C588` and `Slot7` of `IVP_Mindist`. Not tried: `0x001DFE48`, `0x001EFB70`, `0x001F39D0`, `0x001E2D48`.
+         - Next in physics: `0x001E44C0`, `0x0020AAE8`, `0x001EA5C0`, `0x002175A0`, `0x001D4410`, `0x001E83E8`, `0x001FC1B0`, `0x001E50F0`.
+     41. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
         `0x0022A7D8` and `0x0023B4C8`, so it does not search them. Cause unknown.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer
@@ -371,7 +376,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    - **Lists read through inline methods** (`try_lists.py`, 2026-12-22; docs/MATCHING.md "Lists read through inline methods"): with it and the forms next to it, 34 parked
      functions of the physics matched. A second round by hand matched 8 more (`0x001E4770`,
      `0x001EDD00`, `0x001F1E40`, `0x001F21A8`, `0x001F8138`, `0x001FF2D0`, `0x0020F308`, `0x00210F28`). Still parked, each with a note of what was
-     tried: `0x001C9B90` (order of two loads), `0x001D9C18` (5 of 53), `0x001DFE48` (only `$s0..$s3`), `0x001E4B70`, `0x001EFB70`;
+     tried: `0x001DFE48` (only `$s0..$s3`), `0x001E4B70`, `0x001EFB70`;
      and `0x001F9260`, looked at but not reworked. `try_lists.py` cannot build `IVP_Friction_System::Slot4`
      nor `func_002106D8` (their symbol names differ from the declaration): do those by hand.
    - All 259 files compile with `-D NON_MATCHING`; `check_all.py` checks it since 2026-12-22 (`check_nonmatching_build.py -q`). `rank_nonmatching.py` also lists parked functions missing in

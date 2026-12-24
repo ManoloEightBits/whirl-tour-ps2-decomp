@@ -1576,3 +1576,18 @@ From the thirty-ninth round (eight physics functions):
   `Init()` called by hand leaves two stores in another order (`0x0020F7D0`).
 - **A row pointer and a vector loaded before the inner loop:** a small inline dot product (or local pointers); indexing the members gives them inside the
   test (`0x001E8FB0`).
+
+From the fortieth round (six physics functions and two parked ones):
+
+- **`lw owner` before `lw next` in `owner->mHead = next`, and ours the other way:** a method of the node that takes the value as a parameter and reads its own
+  member into a local, `void SetHead(void *head) { Owner *owner = mOwner; owner->mHead = head; }`, called as `SetHead(mNext)` (`0x001C9B90`, 5 lines to 0 after every
+  other form had failed).
+- **A constant loaded again after a call (`li $v0, 8` twice) and ours keeps it in a saved register:** one of the two stores goes through an inline function with an
+  `int` parameter, `SetState(unit, 8)` (`0x001D9C18`, 37 lines to 0).
+- **After a `switch` the scratch register is `$v1` or `$a1` and ours is `$v0`:** `$v0` is in use: the function returns the result of the call of each case
+  (`0x001CFF08`, `0x001D01E8`). A `daddu $v0, $zero, $zero; sw $zero, 0($v0)` in the default is `result = 0; *(int *)0 = 0;`.
+- **`andi` of a bit-field without `dsll32`/`dsra32`:** `(int)(flags >> 40) & 3` instead of an `int` from the bit-field; also for a `switch` (`0x001C7170`, `0x001C8A20`).
+- **Swapping two pointers so that the first is of some kind:** `t = a; if (a->kind != 3) { a = b; b = t; }`, with the copy before the test (`0x001C8A20`).
+- **The address of a global inside a loop is not kept in a register:** read its field through a structure, not with `*(f32 *)(data + 0x11C)` (`0x001C8A20`).
+- **The vtable of the base class written again at the end of a destructor, with a loop over two members:** an inline empty destructor of the base class in the file of
+  the derived one (`0x001C7170`).

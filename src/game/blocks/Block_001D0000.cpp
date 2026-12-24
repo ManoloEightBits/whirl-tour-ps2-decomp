@@ -310,9 +310,10 @@ struct PairFlags1D0A48
 };
 
 extern "C" void (*data_002BCAB0[4][4])();
-extern "C" void data_001CFF08();
-extern "C" void data_001D01E8();
-extern "C" void data_001D0408();
+extern "C" int UpdateTwoLedges1CFF08(PairFlags1D0A48 **);
+extern "C" int UpdateBallAndLedge1D01E8(PairFlags1D0A48 **);
+struct UnkBallPair1D0408;
+extern "C" int UpdateTwoBalls1D0408(UnkBallPair1D0408 **);
 extern "C" void func_001D0A48(PairFlags1D0A48 **);
 extern "C" void func_001D0AA0(PairFlags1D0A48 **);
 extern "C" void func_001D0AF8(PairFlags1D0A48 **);
@@ -328,22 +329,22 @@ void FillFuncTable4x41D0808()
             data_002BCAB0[i][j] = (void (*)())func_001D0BA0;
         }
     }
-    data_002BCAB0[0][0] = data_001CFF08;
-    data_002BCAB0[0][1] = data_001CFF08;
-    data_002BCAB0[0][2] = data_001CFF08;
+    data_002BCAB0[0][0] = (void (*)())UpdateTwoLedges1CFF08;
+    data_002BCAB0[0][1] = (void (*)())UpdateTwoLedges1CFF08;
+    data_002BCAB0[0][2] = (void (*)())UpdateTwoLedges1CFF08;
     data_002BCAB0[0][3] = (void (*)())func_001D0A48;
     data_002BCAB0[1][0] = (void (*)())func_001D0B50;
-    data_002BCAB0[1][1] = data_001CFF08;
+    data_002BCAB0[1][1] = (void (*)())UpdateTwoLedges1CFF08;
     data_002BCAB0[1][2] = (void (*)())func_001D0BA0;
     data_002BCAB0[1][3] = (void (*)())func_001D0AA0;
     data_002BCAB0[2][0] = (void (*)())func_001D0B50;
     data_002BCAB0[2][1] = (void (*)())func_001D0BA0;
-    data_002BCAB0[2][2] = data_001CFF08;
+    data_002BCAB0[2][2] = (void (*)())UpdateTwoLedges1CFF08;
     data_002BCAB0[2][3] = (void (*)())func_001D0AF8;
-    data_002BCAB0[3][0] = data_001D01E8;
-    data_002BCAB0[3][1] = data_001D01E8;
-    data_002BCAB0[3][2] = data_001D01E8;
-    data_002BCAB0[3][3] = data_001D0408;
+    data_002BCAB0[3][0] = (void (*)())UpdateBallAndLedge1D01E8;
+    data_002BCAB0[3][1] = (void (*)())UpdateBallAndLedge1D01E8;
+    data_002BCAB0[3][2] = (void (*)())UpdateBallAndLedge1D01E8;
+    data_002BCAB0[3][3] = (void (*)())UpdateTwoBalls1D0408;
 }
 
 extern "C" void func_001CB310__FPvP12UnkObj1CB310(void *, void *);
@@ -1037,27 +1038,27 @@ extern "C" void func_001D0A48(PairFlags1D0A48 **arg0)
 {
     *(int *)0 = 0;
     (*arg0)->mSwap10 ^= 1;
-    ((void (*)(PairFlags1D0A48 **))data_001D01E8)(arg0);
+    UpdateBallAndLedge1D01E8(arg0);
 }
 
 extern "C" void func_001D0AA0(PairFlags1D0A48 **arg0)
 {
     *(int *)0 = 0;
     (*arg0)->mSwap10 ^= 1;
-    ((void (*)(PairFlags1D0A48 **))data_001D01E8)(arg0);
+    UpdateBallAndLedge1D01E8(arg0);
 }
 
 extern "C" void func_001D0AF8(PairFlags1D0A48 **arg0)
 {
     *(int *)0 = 0;
     (*arg0)->mSwap10 ^= 1;
-    ((void (*)(PairFlags1D0A48 **))data_001D01E8)(arg0);
+    UpdateBallAndLedge1D01E8(arg0);
 }
 
 extern "C" void func_001D0B50(PairFlags1D0A48 **arg0)
 {
     (*arg0)->mSwap10 ^= 1;
-    ((void (*)(PairFlags1D0A48 **))data_001CFF08)(arg0);
+    UpdateTwoLedges1CFF08(arg0);
 }
 
 extern "C" int func_001D0BA0()
@@ -1181,7 +1182,7 @@ void func_001D1BC8(char *arg0, int arg1)
 extern "C" void func_001C76A8(void *, void *, void *, int, int, int, int, void *, f32);
 extern "C" void func_001D1160(void *, f32);
 extern "C" int func_001CF4C0__FPv(void *);
-extern "C" void func_001C9B90__FPvT0(void *, void *);
+extern "C" void RemoveQueuedPair1C9B90__FPvT0(void *, void *);
 extern "C" void func_001CAE70__FPcT0(void *, void *);
 extern "C" void func_001C9F90__FPcf(void *, f32);
 extern "C" void RemoveSorted20B298__FPvi(void *, int);
@@ -1389,7 +1390,7 @@ void SplitPair1D0E70(char *arg0, char *arg1)
     int *b = (int *)(arg0 + 0x34);
     if (((UnkCounter1D0E70 *)(arg0 + 0x80))->Slot3() > data_0027B854)
     {
-        func_001C9B90__FPvT0(arg1, arg0);
+        RemoveQueuedPair1C9B90__FPvT0(arg1, arg0);
         func_001CAE70__FPcT0(arg1, arg0);
         return;
     }
@@ -1399,7 +1400,7 @@ void SplitPair1D0E70(char *arg0, char *arg1)
         *(int *)(arg0 + 0x90) = 0;
     else
         *(int *)(arg0 + 0x90) = 1;
-    func_001C9B90__FPvT0(arg1, arg0);
+    RemoveQueuedPair1C9B90__FPvT0(arg1, arg0);
     f32 dist[2];
     UnkObj1D1858 *objA = (UnkObj1D1858 *)a[4];
     objA->mEnv14->mRanger1C->Slot0(objA, (void *)b[4], &dist[0], &dist[1]);
@@ -1407,3 +1408,165 @@ void SplitPair1D0E70(char *arg0, char *arg1)
     ((UnkState1D0E70 *)(arg0 + 0x10))->mState = 4;
     func_001D1160(arg0, dist[0] + dist[1]);
 }
+
+struct UnkCache1D01E8
+{
+    int mTime00;
+    int mRef04;
+    char pad08[0x48];
+    f32 mCentre50[4];
+    f32 mPlace60[4];
+};
+
+struct UnkObj1D01E8
+{
+    char pad00[0x14];
+    char *mEnv14;
+    char pad18[0x28];
+    UnkCache1D01E8 *mCache40;
+    char pad44[0x34];
+    u8 mState78;
+};
+
+struct UnkSide1D01E8
+{
+    char pad00[0x10];
+    UnkObj1D01E8 *mObj10;
+    const char *mEdge14;
+    s16 pad18;
+    s16 mKind1A;
+};
+
+struct UnkHull1D01E8
+{
+    char *mPoints00;
+    char *mLedge04;
+    UnkCache1D01E8 *mCache08;
+    UnkObj1D01E8 *mObj0C;
+    UnkSide1D01E8 *mSide10;
+};
+
+struct UnkBall1D01E8
+{
+    UnkCache1D01E8 *mCache00;
+    UnkObj1D01E8 *mObj04;
+    UnkSide1D01E8 *mSide08;
+};
+
+static inline UnkCache1D01E8 *HoldCache1D01E8(UnkObj1D01E8 *o)
+{
+    if (o->mCache40 == 0)
+        o->mCache40 = (UnkCache1D01E8 *)GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(o->mEnv14 + 0x94), o);
+    o->mCache40->mRef04++;
+    if (o->mState78 < 8)
+    {
+        int limit = *(int *)(o->mEnv14 + 0x11C);
+        UnkCache1D01E8 *c = o->mCache40;
+        if (c->mTime00 < limit)
+            UpdatePositionCache1FD848__FP14UnkCache1FDA70T0((int *)c, (int *)c);
+    }
+    return o->mCache40;
+}
+
+static inline void DropCache1D01E8(UnkCache1D01E8 *c)
+{
+    c->mRef04--;
+}
+
+extern "C" int ClosestPointToPoint215BF0__FPPcT0PcT2(void *, void *, const char *, void *);
+extern "C" int func_002174B0(void *, void *, const char *, void *);
+extern "C" int ClosestFaceToPoint2146D0__FPPcT0PUsPc(void *, void *, const char *, void *);
+
+// Finds what part of a ledge is closest now to a ball: a point, an edge or a face.
+extern "C" int UpdateBallAndLedge1D01E8(PairFlags1D0A48 **arg0)
+{
+    UnkBall1D01E8 ball;
+    UnkHull1D01E8 hull;
+    UnkSide1D01E8 *a = (UnkSide1D01E8 *)((char *)*arg0 + 0x18);
+    UnkObj1D01E8 *objA = a->mObj10;
+    ball.mObj04 = objA;
+    ball.mCache00 = HoldCache1D01E8(objA);
+    ball.mSide08 = a;
+    UnkSide1D01E8 *b = (UnkSide1D01E8 *)((char *)*arg0 + 0x34);
+    const char *edge = b->mEdge14;
+    UnkObj1D01E8 *objB = b->mObj10;
+    char *ledge = LedgeOf1D0E70(edge);
+    hull.mLedge04 = ledge;
+    UnkCache1D01E8 *cache = HoldCache1D01E8(objB);
+    hull.mObj0C = objB;
+    hull.mCache08 = cache;
+    hull.mPoints00 = ledge + *(int *)ledge;
+    hull.mSide10 = b;
+    int result;
+    switch (b->mKind1A)
+    {
+    case 0:
+        result = ClosestPointToPoint215BF0__FPPcT0PcT2(arg0, &ball, edge, &hull);
+        break;
+    case 1:
+        result = func_002174B0(arg0, &ball, edge, &hull);
+        break;
+    case 2:
+        result = ClosestFaceToPoint2146D0__FPPcT0PUsPc(arg0, &ball, edge, &hull);
+        break;
+    default:
+        result = 0;
+        *(int *)0 = 0;
+        break;
+    }
+    DropCache1D01E8(hull.mCache08);
+    DropCache1D01E8(ball.mCache00);
+    return result;
+}
+
+struct UnkBallPair1D0408
+{
+    char pad00[0x28];
+    UnkObj1D01E8 *mObj28;
+    char pad2C[0x18];
+    UnkObj1D01E8 *mObj44;
+    char pad48[0x8];
+    f32 mRadii50;
+    f32 mDist54;
+    f32 mSpeed58;
+    f32 pad5C;
+    Vec1D2DD8 mNormal60;
+};
+
+static inline f32 Dot1D0408(const f32 *a, const f32 *b)
+{
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+
+#ifdef NON_MATCHING
+// 0x001D0408: 23 lines: $s1 and $s2 change places (the argument and the first cache) and the return value is set one
+// place later. Tried: early result, holder classes, order of the releases, inline scale and dot, locals for the objects.
+// The distance between two balls, the direction between their centres and how fast they come together.
+extern "C" int UpdateTwoBalls1D0408(UnkBallPair1D0408 **arg0)
+{
+    UnkCache1D01E8 *a = HoldCache1D01E8((*arg0)->mObj28);
+    UnkCache1D01E8 *b = HoldCache1D01E8((*arg0)->mObj44);
+    (*arg0)->mNormal60.Sub((Vec1D2DD8 *)a->mCentre50, b->mCentre50);
+    UnkBallPair1D0408 *pair = *arg0;
+    f32 len2 = Dot1D0408((f32 *)&pair->mNormal60, (f32 *)&pair->mNormal60);
+    f32 inv;
+    if (__builtin_fabsf(len2) > 1e-10f)
+        inv = 1.0f / sqrtf(len2);
+    else
+        inv = 1.0f;
+    pair->mDist54 = len2 * inv - pair->mRadii50;
+    f32 *n = (f32 *)&(*arg0)->mNormal60;
+    f32 x = n[0] * inv;
+    f32 y = n[1] * inv;
+    f32 z = n[2] * inv;
+    n[0] = x;
+    n[1] = y;
+    n[2] = z;
+    Vec1D2DD8 d;
+    d.Sub((Vec1D2DD8 *)a->mPlace60, b->mPlace60);
+    (*arg0)->mSpeed58 = Dot1D0408((f32 *)&d, (f32 *)&(*arg0)->mNormal60);
+    DropCache1D01E8(a);
+    DropCache1D01E8(b);
+    return 1;
+}
+#endif

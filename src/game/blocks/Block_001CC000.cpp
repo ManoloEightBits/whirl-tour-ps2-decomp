@@ -612,3 +612,73 @@ extern "C" void FindTimeOfBallAndLedge1CE6E0(UnkObj1CE900 *arg0)
     cache->mRef04--;
     hull.mCache08->mRef04--;
 }
+
+struct UnkSidePair1CFF08
+{
+    char pad00[0x10];
+    unsigned long mLow10 : 40;
+    unsigned long mSwap10 : 2;
+    UnkSynapse1CE6E0 mSides18[2];
+};
+
+extern "C" int ClosestPointPair215F98__FPPcPcN31(void *, const char *, const char *, void *, void *);
+extern "C" int func_002175A0(void *, const char *, const char *, void *, void *);
+extern "C" int func_00217368__FiiiiP12UnkArg217368(void *, const char *, const char *, void *, void *);
+extern "C" int func_00214ED8(void *, const char *, const char *, void *, void *);
+extern "C" int func_001CF890(void *, const char *, const char *, void *, void *);
+
+static inline void DropCache1CFF08(UnkCache1FDA70 *c)
+{
+    c->mRef04--;
+}
+
+static inline void SetHull1CFF08(UnkSearchHull1CE6E0 *h, UnkObj1FDA70 *obj, const char *edge)
+{
+    char *ledge = LedgeOf1CE6E0(edge);
+    h->mLedge04 = ledge;
+    UnkCache1FDA70 *cache = HoldCache1CE6E0(obj);
+    h->mObj0C = obj;
+    h->mCache08 = cache;
+    h->mPoints00 = ledge + *(int *)ledge;
+}
+
+// Finds what is closest now between two ledges, by the kind of part of each one: points, edges and faces.
+extern "C" int UpdateTwoLedges1CFF08(UnkSidePair1CFF08 **arg0)
+{
+    UnkSidePair1CFF08 *pair = *arg0;
+    int side = (int)(*(u64 *)((char *)pair + 0x10) >> 40) & 3;
+    UnkSynapse1CE6E0 *a = &pair->mSides18[side];
+    UnkSynapse1CE6E0 *b = &pair->mSides18[side ^ 1];
+    UnkObj1FDA70 *objA = a->mObj10;
+    const char *edgeA = a->mEdge14;
+    UnkObj1FDA70 *objB = b->mObj10;
+    const char *edgeB = b->mEdge14;
+    UnkSearchHull1CE6E0 hullA;
+    UnkSearchHull1CE6E0 hullB;
+    SetHull1CFF08(&hullA, objA, edgeA);
+    SetHull1CFF08(&hullB, objB, edgeB);
+    hullA.mField10 = (int)a;
+    hullB.mField10 = (int)b;
+    int result;
+    switch (a->mKind1A * 4 + b->mKind1A)
+    {
+    case 0:
+        result = ClosestPointPair215F98__FPPcPcN31(arg0, edgeA, edgeB, &hullA, &hullB);
+        break;
+    case 1:
+        result = func_002175A0(arg0, edgeA, edgeB, &hullA, &hullB);
+        break;
+    case 2:
+        result = func_00217368__FiiiiP12UnkArg217368(arg0, edgeA, edgeB, &hullA, &hullB);
+        break;
+    case 5:
+        result = func_00214ED8(arg0, edgeA, edgeB, &hullA, &hullB);
+        break;
+    default:
+        result = func_001CF890(arg0, edgeA, edgeB, &hullA, &hullB);
+        break;
+    }
+    DropCache1CFF08(hullA.mCache08);
+    DropCache1CFF08(hullB.mCache08);
+    return result;
+}

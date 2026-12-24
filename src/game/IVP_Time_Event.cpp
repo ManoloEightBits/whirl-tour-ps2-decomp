@@ -1,5 +1,6 @@
 // IVP time events: the slot of IVP_Time_Event_N. The constructors (0x001FBBB0, 0x001FBC50, 0x001DD970,
 // 0x001DD988) stay free functions: their symbol names collide with the RTTI stubs' probe constructors.
+#include "common/types.h"
 #include "game/IVP_Time_Event.h"
 
 extern "C" void __builtin_delete(void *);
@@ -53,4 +54,121 @@ void StartEvents1DD8E8(IVP_Time_Event_Env *env)
         ev->mField08 = 7;
         func_001FC458__FPvPiT0(env->mBlock04, ev, *(PhysTime1DD7C8 *)((char *)env + 0x104));
     }
+}
+
+struct Time1FB9B0
+{
+    f32 whole;
+    f32 part;
+    Time1FB9B0() {}
+    Time1FB9B0(const Time1FB9B0 &o) { *this = o; }
+};
+
+struct UnkEntry1FB9B0
+{
+    int mField00;
+    u16 mNext04;
+    u16 mPrev06;
+    f32 mTime08;
+    void *mItem0C;
+};
+
+struct UnkList1FB9B0
+{
+    int mField00;
+    UnkEntry1FB9B0 *mEntries04;
+    f32 mMin08;
+    u16 mGroups0C;
+    u16 mFirst0E;
+};
+
+struct UnkIter1FB9B0
+{
+    UnkList1FB9B0 *mList;
+    int mIndex;
+
+    UnkIter1FB9B0(UnkList1FB9B0 *list)
+    {
+        mList = list;
+        mIndex = list->mFirst0E;
+    }
+    UnkEntry1FB9B0 *Next()
+    {
+        if (mIndex != 0xFFFF)
+        {
+            UnkEntry1FB9B0 *e = &mList->mEntries04[mIndex];
+            mIndex = e->mNext04;
+            return e;
+        }
+        return 0;
+    }
+};
+
+struct UnkBlock1FB9B0
+{
+    char pad00[0x8];
+    UnkList1FB9B0 *mList08;
+    int mField0C;
+    int mField10;
+    Time1FB9B0 mBase14;
+};
+
+struct UnkEnv1FB9B0
+{
+    int mField00;
+    UnkBlock1FB9B0 *mBlock04;
+    char pad08[0xA4];
+    f32 mStepAC;
+    char padB0[0x54];
+    Time1FB9B0 mNow104;
+    Time1FB9B0 mNext10C;
+    Time1FB9B0 mBase114;
+};
+
+extern "C" int func_001CA2A0__Fi(void *);
+extern "C" void StepEnvironment1DB860(void *, Time1FB9B0);
+extern "C" int AddSorted20AD18__Fif(UnkList1FB9B0 *, void *, f32);
+
+static inline Time1FB9B0 Later1FB9B0(const Time1FB9B0 &from, f32 dt)
+{
+    Time1FB9B0 t;
+    func_001CA2A0__Fi(&t);
+    t.whole = from.whole;
+    t.part = from.part + dt;
+    while (t.part > 1.0f)
+    {
+        t.whole += 1.0f;
+        t.part -= 1.0f;
+    }
+    return t;
+}
+
+static inline void MoveBase1FB9B0(UnkBlock1FB9B0 *block, UnkEnv1FB9B0 *env)
+{
+    f32 sum = env->mBase114.whole + env->mBase114.part;
+    UnkIter1FB9B0 it(block->mList08);
+    UnkEntry1FB9B0 *e;
+    while ((e = it.Next()) != 0)
+        e->mTime08 -= sum;
+    block->mList08->mMin08 -= sum;
+    block->mBase14 = env->mBase114;
+    block->mField10 = 0;
+}
+
+static inline int Queue1FB9B0(UnkBlock1FB9B0 *block, void *event, Time1FB9B0 at)
+{
+    return AddSorted20AD18__Fif(block->mList08, event, at.whole - block->mBase14.whole + at.part - block->mBase14.part);
+}
+
+// The step of the physics: moves the base of the times, runs the environment and queues itself for the next step.
+void IVP_Time_Event_PSI::Slot1_001FBBC8(IVP_Time_Event_Env *arg0)
+{
+    UnkEnv1FB9B0 *env = (UnkEnv1FB9B0 *)arg0;
+    f32 step = env->mStepAC;
+    UnkBlock1FB9B0 *block = env->mBlock04;
+    env->mBase114 = Time1FB9B0(env->mNow104);
+    env->mNext10C = Later1FB9B0(env->mBase114, step);
+    MoveBase1FB9B0(block, env);
+    StepEnvironment1DB860(env, env->mBase114);
+    mField00 = Queue1FB9B0(env->mBlock04, this, env->mNext10C);
 }

@@ -245,10 +245,37 @@ struct UnkVec1C9B90
     }
 };
 
-#ifdef NON_MATCHING
-// 0x001C9B90: 5 differ: order of the two loads in the else of the two unlinks ([0x10] before [8] in the game).
-// Tried: a local for the owner, typed structs, an inline unlink, the test inverted, cpp_permute.
-void func_001C9B90(void *arg0Void, void *arg1Void)
+struct UnkOwner1C9B90
+{
+    char pad00[0x20];
+    void *mHead20;
+};
+
+struct UnkSide1C9B90
+{
+    char pad00[8];
+    UnkSide1C9B90 *mNext08;
+    UnkSide1C9B90 *mPrev0C;
+    UnkOwner1C9B90 *mOwner10;
+
+    void SetHead(void *head)
+    {
+        UnkOwner1C9B90 *owner = mOwner10;
+        owner->mHead20 = head;
+    }
+    void Unlink()
+    {
+        if (mNext08 != 0)
+            mNext08->mPrev0C = mPrev0C;
+        if (mPrev0C != 0)
+            mPrev0C->mNext08 = mNext08;
+        else
+            SetHead(mNext08);
+    }
+};
+
+// Takes a pair out of the list of queued pairs, out of the lists of its two objects and out of the vector.
+void RemoveQueuedPair1C9B90(void *arg0Void, void *arg1Void)
 {
     char *arg0 = (char *)arg0Void;
     char *arg1 = (char *)arg1Void;
@@ -271,39 +298,12 @@ void func_001C9B90(void *arg0Void, void *arg1Void)
     {
         *(void **)(arg0 + 8) = *(void **)(arg1 + 0x74);
     }
-    char *a0 = arg1 + 0x18;
-    char *v1 = *(char **)(a0 + 8);
-    if (v1 != 0)
-    {
-        *(void **)(v1 + 0xC) = *(void **)(a0 + 0xC);
-    }
-    char *v1_4 = *(char **)(a0 + 0xC);
-    if (v1_4 != 0)
-        *(void **)(v1_4 + 8) = *(void **)(a0 + 8);
-    else
-    {
-        char *owner = *(char **)(a0 + 0x10);
-        do { *(void **)(owner + 0x20) = *(void **)(a0 + 8); } while (0);
-    }
-    char *a0_2 = arg1 + 0x34;
-    char *v1_5 = *(char **)(a0_2 + 8);
-    if (v1_5 != 0)
-    {
-        *(void **)(v1_5 + 0xC) = *(void **)(a0_2 + 0xC);
-    }
-    char *v1_6 = *(char **)(a0_2 + 0xC);
-    if (v1_6 != 0)
-        *(void **)(v1_6 + 8) = *(void **)(a0_2 + 8);
-    else
-    {
-        char *owner = *(char **)(a0_2 + 0x10);
-        do { *(void **)(owner + 0x20) = *(void **)(a0_2 + 8); } while (0);
-    }
+    ((UnkSide1C9B90 *)(arg1 + 0x18))->Unlink();
+    ((UnkSide1C9B90 *)(arg1 + 0x34))->Unlink();
     int idx = ((UnkVec1C9B90 *)(arg0 + 0xC))->find(arg1);
     if (idx >= 0)
         ((UnkVec1C9B90 *)(arg0 + 0xC))->removeSwap(idx);
 }
-#endif
 
 void func_001CB270(void *arg0Void, void *arg1Void)
 {
@@ -1248,5 +1248,74 @@ extern "C" void AddClosePairAndUpdate1C8140(void *list, void *item)
     else
     {
         ((UnkClosePair1C8140 *)arg1)->Slot6(arg0);
+    }
+}
+
+struct UnkSide1C8A20
+{
+    char pad00[0x10];
+    char *mObj10;
+    int mEdge14;
+    s16 pad18;
+    s16 mKind1A;
+};
+
+struct UnkBallPair1C8A20
+{
+    char pad00[0x10];
+    unsigned long mLow10 : 40;
+    unsigned long mSwap10 : 2;
+    UnkSide1C8A20 mSides18[2];
+    int pad50;
+    f32 mDist54;
+    char pad58[0x24];
+    int mFace7C;
+};
+
+struct UnkVec1C8A20
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkBallPair1C8A20 **mData04;
+
+    int len() { return mCount02; }
+    UnkBallPair1C8A20 *at(int i) { return mData04[i]; }
+};
+
+static inline char *LedgeOf1C8A20(int edge)
+{
+    u32 *p = (u32 *)((u32)edge & 0xFFFFFFF0);
+    return (char *)p - ((*p & 0xFFF) * 0x10) - 0x10;
+}
+
+// Works out the queued pairs again; a ball that is close to a new face of the other object starts a second contact.
+struct Limits1C8A20 { char pad00[0x11C]; f32 mGap11C; };
+struct UnkLedge1C8A20 { char pad00[8]; u32 mFlags08 : 2; u32 pad08 : 30; };
+static inline f32 Gap1C8A20(char *p) { return *(f32 *)(p + 0x11C); }
+static inline int LedgeFlags1C8A20(UnkSide1C8A20 *s) { return *(int *)(LedgeOf1C8A20(s->mEdge14) + 8) & 3; }
+extern "C" void RefreshBallFacePairs1C8A20(char *arg0)
+{
+    for (int i = ((UnkVec1C8A20 *)(arg0 + 0xC))->len() - 1; i >= 0; i--)
+    {
+        UnkBallPair1C8A20 *pair = ((UnkVec1C8A20 *)(arg0 + 0xC))->at(i);
+        func_001CA068(arg0, pair);
+        int side = (int)(*(u64 *)((char *)pair + 0x10) >> 40) & 3;
+        UnkSide1C8A20 *ball = &pair->mSides18[side];
+        UnkSide1C8A20 *face = &pair->mSides18[side ^ 1];
+        UnkSide1C8A20 *t = ball;
+        if (ball->mKind1A != 3)
+        {
+            ball = face;
+            face = t;
+        }
+        if (face->mEdge14 != pair->mFace7C && face->mKind1A == 2 && ball->mKind1A == 3)
+        {
+            f32 dist = pair->mDist54;
+            if (dist < Gap1C8A20(data_0027B728) && (*(int *)(LedgeOf1C8A20(face->mEdge14) + 8) & 3) == 0)
+            {
+                func_001C98C8((int)pair, ball->mObj10, dist);
+                pair->mFace7C = face->mEdge14;
+            }
+        }
     }
 }

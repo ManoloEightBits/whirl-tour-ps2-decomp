@@ -385,7 +385,7 @@ void func_00227000(f32 *arg0, int arg1, char *arg2, const f32 *arg3, int arg4, i
 #endif
 
 extern "C" void func_00228A28__FPfPCf(f32 *, const f32 *);
-extern "C" int func_00228C08(void *, const void *, void *);
+extern "C" int IntersectPlanes228C08(void *, const void *, void *);
 extern "C" void func_00208500(f32 *, const f32 *);
 
 struct Basis226C88 { VuVec a, b, c, d; };
@@ -405,7 +405,7 @@ int IntersectPlanesWithSphere226C88(int arg0, const f32 *arg1, const f32 *arg2, 
     func_00228A28__FPfPCf((f32 *)&basis, (f32 *)&plane);
     VuCopy(&other, arg1);
     other.w = arg1[3];
-    if (func_00228C08(&basis, &other, &line) == 0)
+    if (IntersectPlanes228C08(&basis, &other, &line) == 0)
         return 0;
     VuCopy(&at, &line.at);
     VuCopy(&dir, &line.dir);

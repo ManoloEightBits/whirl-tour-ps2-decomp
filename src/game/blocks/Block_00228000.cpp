@@ -239,3 +239,40 @@ int func_00228D18(const f32 *arg0, const char *arg1, void *arg2)
     return 1;
 }
 #endif
+
+struct UnkLine228C08
+{
+    VuVec dir;
+    VuVec at;
+};
+
+extern "C" int VecParallel2085D8__FPCvT0f(const void *, const void *, f32);
+extern "C" int func_00228D18__FPCfPCcPv(const void *, const void *, void *);
+extern "C" int printf(const char *, ...);
+
+// The line where two planes meet: its direction and a point of it; 0 when they are parallel.
+extern "C" int IntersectPlanes228C08(char *arg0, char *arg1, char *arg2)
+{
+    if (VecParallel2085D8__FPCvT0f(arg0, arg1, 1e-9f))
+        return 0;
+    f32 *base = (f32 *)(arg0 + 0x10);
+    VuVec p;
+    VuVec q;
+    UnkLine228C08 line;
+    VecCross208410(arg2, arg0, arg1);
+    VecNormalize208288(arg2);
+    ProjectOnPlane208B58(arg1, base, &p);
+    ProjectOnPlane208B58(arg0, &p, &q);
+    *(Quad228BC8 *)&line.at = *(const Quad228BC8 *)(arg0 + 0x10);
+    line.dir.x = q.x - base[0];
+    line.dir.y = q.y - base[1];
+    line.dir.z = q.z - base[2];
+    VecNormalize208288(&line);
+    int found = func_00228D18__FPCfPCcPv(arg1, &line, arg2 + 0x10);
+    if (found == 0)
+    {
+        printf("Merkwuerden.\n");
+        *(int *)found = 0;
+    }
+    return 1;
+}

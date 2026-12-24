@@ -94,13 +94,13 @@ struct UnkArg1CAF08
     IVP_Mindist *mHead14; // 0x14
 };
 
-extern "C" void func_001C9B90__FPvT0(void *, void *);
+extern "C" void RemoveQueuedPair1C9B90__FPvT0(void *, void *);
 
 #ifdef NON_MATCHING
 // 41/51 diffs (1 real diff at +0x028: lui vs ori for 64-bit bitfield mask 0xFFC3FFFFFFFFFFFF)
 void IVP_Mindist::Slot7(void *arg1)
 {
-    func_001C9B90__FPvT0(arg1, this);
+    RemoveQueuedPair1C9B90__FPvT0(arg1, this);
     *(u64 *)((char *)this + 0x10) = (*(u64 *)((char *)this + 0x10) & 0xFFC3FFFFFFFFFFFFULL) | (0x8000ULL << 36);
     IVP_Mindist *head = ((UnkArg1CAF08 *)arg1)->mHead14;
     *(IVP_Mindist **)((char *)this + 0x78) = 0;
@@ -132,3 +132,74 @@ void IVP_Mindist::Slot7(void *arg1)
     s1->mOwner10->mHead24 = s1;
 }
 #endif
+
+struct UnkCounts1C7170
+{
+    char pad00[0x38];
+    int mAlive38;
+    int pad3C;
+    int mDead40;
+};
+
+struct UnkFilter1C7170
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8(int);
+};
+
+struct UnkOwner1C7170
+{
+    virtual void Slot0(void *);
+};
+
+extern "C" void func_001CB4E0__FPv(void *);
+extern "C" void func_001CB310__FPvP12UnkObj1CB310(void *, void *);
+extern "C" void func_001CB270__FPvT0(void *, void *);
+extern "C" int func_001CADE8(void *);
+
+inline IVP_Mindist_Base::~IVP_Mindist_Base()
+{
+}
+
+static inline void TellSide1C7170(IVP_Synapse_Real *side)
+{
+    (*(UnkFilter1C7170 **)(side->mOwner10 + 0x84))->Slot8(func_001CADE8(side));
+}
+
+// Takes the pair out of the list for its state and tells both objects and its owner.
+IVP_Mindist::~IVP_Mindist()
+{
+    char *env = *(char **)(mSynapses[0].mOwner10 + 0x14);
+    UnkCounts1C7170 *counts = (UnkCounts1C7170 *)(env + 0x34);
+    counts->mAlive38--;
+    counts->mDead40++;
+    void *pairs = *(void **)(env + 0x10);
+    if ((*(u64 *)((char *)this + 0x10) >> 42) & 3)
+        func_001CB4E0__FPv(this);
+    switch ((int)(*(u64 *)((char *)this + 0x10) >> 50) & 0xF)
+    {
+    case 3:
+        RemoveQueuedPair1C9B90__FPvT0(pairs, this);
+        break;
+    case 4:
+    case 5:
+        func_001CB310__FPvP12UnkObj1CB310(pairs, this);
+        break;
+    case 2:
+        func_001CB270__FPvT0(pairs, this);
+        break;
+    case 0:
+    case 1:
+        break;
+    }
+    TellSide1C7170(&mSynapses[0]);
+    TellSide1C7170(&mSynapses[1]);
+    (*(UnkOwner1C7170 **)((char *)this + 8))->Slot0(this);
+}
