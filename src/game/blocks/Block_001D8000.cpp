@@ -170,7 +170,7 @@ struct UnkHolder1D9900
 };
 
 void func_0020B8F0(int, void *, void *, f32); // 0x0020B8F0
-f32 func_001D8CA0(int, void *, void *); // 0x001D8CA0
+f32 KineticEnergy1D8CA0(int, void *, void *); // 0x001D8CA0
 
 struct UnkObj1D83A0
 {
@@ -2242,7 +2242,7 @@ extern "C" void func_001F5E48__FPcPPc(int, int);
 extern "C" void RefreshBallFacePairs1C8A20(int);
 extern "C" void func_001F9700__FP12UnkObj1F9700P14UnkArg1F9700_1i(int, void *, void *);
 extern "C" void func_002242D8(void *, void *, void *);
-extern "C" void func_002243F0(void *, void *);
+extern "C" void RunAllDueEvents2243F0(void *, void *);
 extern "C" void func_001CB188__FPv(int);
 extern "C" void func_001CB140__FP12UnkObj1CB140(int);
 
@@ -2280,7 +2280,7 @@ extern "C" void StepEnvironment1DB860(char *arg0)
     func_002242D8(arg0, &units, &systems);
     Stage1DB860(arg0, 4);
     *(int *)(arg0 + 0x128) = 2;
-    func_002243F0(arg0, &systems);
+    RunAllDueEvents2243F0(arg0, &systems);
     Stage1DB860(arg0, 5);
     *(int *)(arg0 + 0x128) = 3;
     func_001CB188__FPv(*(int *)(arg0 + 0x10));
@@ -2291,3 +2291,40 @@ extern "C" void StepEnvironment1DB860(char *arg0)
     *(int *)(arg0 + 0x128) = 5;
 }
 #endif
+
+struct UnkVec1D8CA0
+{
+    f32 x, y, z, w;
+};
+
+// The energy of a core that moves at `speed` and turns at `spin`: half of the mass and the inertia by the squares.
+f32 KineticEnergy1D8CA0(int core, void *speed, void *spin)
+{
+    const UnkVec1D8CA0 *v = (const UnkVec1D8CA0 *)speed;
+    const UnkVec1D8CA0 *w = (const UnkVec1D8CA0 *)spin;
+    const UnkVec1D8CA0 *inertia = (const UnkVec1D8CA0 *)(core + 0x20); // and the mass in w
+    UnkVec1D8CA0 squares;
+    f32 vx = v->x;
+    vx *= vx;
+    f32 vy = v->y;
+    vy *= vy;
+    f32 x = w->x * w->x;
+    f32 vz = v->z;
+    vz *= vz;
+    f32 y = w->y * w->y;
+    f32 z = w->z * w->z;
+    f32 turnX = x * inertia->x;
+    f32 turnY = y * inertia->y;
+    f32 turnZ = z * inertia->z;
+    f32 energy = vx + vy;
+    f32 turning = turnX + turnY;
+    energy += vz;
+    energy *= *(f32 *)(core + 0x2C);
+    squares.x = x;
+    turning += turnZ;
+    squares.y = y;
+    squares.z = z;
+    energy += turning;
+    energy *= 0.5f;
+    return energy;
+}

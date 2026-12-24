@@ -26,7 +26,7 @@ struct UnkObj1E9EF8
     s32 mField14; // 0x14
 };
 
-f32 func_001D8CA0(int, void *, void *); // 0x001D8CA0
+f32 KineticEnergy1D8CA0(int, void *, void *); // 0x001D8CA0
 
 struct UnkObj1EB958
 {
@@ -56,7 +56,7 @@ struct UnkObj1EADF0
     int mField28; // 0x28
 };
 
-f32 func_001D8CA0(int, void *, void *);
+f32 KineticEnergy1D8CA0(int, void *, void *);
 
 struct UnkMat1EAFE0
 {
@@ -224,8 +224,8 @@ void Destroy1EB2F0(u8 *arg0, int arg1)
 f32 UnkObj1EB958::Sum1EB958()
 {
     f32 unused[4];
-    f32 a = func_001D8CA0(mField100, (char *)this + 0x50, (char *)this + 0x30);
-    return a + func_001D8CA0(mField104, (char *)this + 0x60, (char *)this + 0x40);
+    f32 a = KineticEnergy1D8CA0(mField100, (char *)this + 0x50, (char *)this + 0x30);
+    return a + KineticEnergy1D8CA0(mField104, (char *)this + 0x60, (char *)this + 0x40);
 }
 
 extern "C" int printf(const char *, ...);
@@ -640,7 +640,7 @@ void SetMatrixElem1E9FC0(UnkObj1E9CF0 *arg0, int arg1, int arg2, f32 arg3)
     ((f32 *)((arg1 * 4) + (int)arg0->mMat0C))[arg0->mCols04 * arg2] = arg3;
 }
 
-f32 func_001D8CA0(int, void *, void *); // 0x001D8CA0
+f32 KineticEnergy1D8CA0(int, void *, void *); // 0x001D8CA0
 
 void func_001EA290(u8 *arg0, int arg1)
 {

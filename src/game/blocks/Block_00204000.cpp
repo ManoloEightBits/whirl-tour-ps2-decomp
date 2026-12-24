@@ -1722,3 +1722,30 @@ int NormalizeRows205728(int arg0)
         return 0;
     return 1;
 }
+
+// The four bytes of a word the other way round.
+struct UnkBytes209FD8
+{
+    u32 a : 8;
+    u32 b : 8;
+    u32 c : 8;
+    u32 d : 8;
+};
+
+union UnkWord209FD8
+{
+    u32 word;
+    UnkBytes209FD8 bytes;
+};
+
+void ByteSwap32_209FD8(int *arg0)
+{
+    UnkWord209FD8 in;
+    UnkWord209FD8 out;
+    in.word = *arg0;
+    out.bytes.a = in.bytes.d;
+    out.bytes.b = in.bytes.c;
+    out.bytes.c = in.bytes.b;
+    out.bytes.d = in.bytes.a;
+    *arg0 = out.word;
+}

@@ -1623,3 +1623,19 @@ From the forty-second round (four physics functions and four parked ones):
   `switch` has that `default` too (`0x001CEA38`, 27 lines to 13).
 - **`li -1` in `$v1` and ours in `$v0` around `if (a == x) a = -1; else b = -1;`:** an inline `Move(item, from, to)` called with `-1`, the same one that the
   other swap of the function uses (`0x001D1718`).
+
+From the forty-third round (seven physics functions and one parked):
+
+- **Float code that differs only by registers and by the place of the stores:** write one statement for each operation and permute them. Here
+  `f32 vx = v->x; vx *= vx;` in place of `v->x * v->x` for one vector only, then the order of the rest (`0x001D8CA0`, 21 lines to 0 after about 350 forms).
+- **A sum in `$f3` and ours in `$f1`:** one `f32 sum` declared at the top and reused by the later loops, also for the value that a rotation removes
+  (`0x00222868`, 7 lines to 0). The limit reuses the maximum: `most = sqrtf(most) * eps;`.
+- **`addu $v0, $s3, $v0` and ours with the operands exchanged, for `base[i]`:** an inline that returns `*(const f32 *)((int)base + (i << 2))`
+  (`0x0020FA48`); indexing, `char *` arithmetic and `i * 4` all keep the other order.
+- **A count stored, then read again from memory to round it up:** store the member through the owner and call a method that only rounds,
+  `m.mCount04 = n; m.SetStride();`; a `SetSize(n)` reuses the value (`0x001E7670`).
+- **`$t2` for `i + 1` and ours `$t1` in one of several loops:** give that loop its own `int i` and let the others share one (`0x001E7670`, 2 lines to 0).
+- **A function that calls itself at the end, `if (Again(x) > 0) return F(x);`,** comes out as a jump to its start: do not write it as a loop (`0x001E7670`).
+- **A saved copy of the stack pointer or of an address that the scheduler moves among the register saves:** `do { } while (0)` around the statement that follows
+  it keeps the saves in order (`0x001EE940`, 18 lines to 9).
+- **The four bytes of a word turned around:** two unions of a word and four bytes, copied member by member (`0x00209FD8`).

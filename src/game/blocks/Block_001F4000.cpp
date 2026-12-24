@@ -1296,7 +1296,7 @@ extern "C" void InitCoreFromTemplate1F2820__FP9Obj1F2820PcT1(void *, void *, voi
 extern "C" void WakeAllCores1F7668__FP12UnkObj1F7668(void *);
 extern "C" void func_001F3570__FP12UnkObj1F37A0(void *);
 extern "C" void func_00223670(void *, void *, void *);
-extern "C" void func_002243F0(void *, void *);
+extern "C" void RunAllDueEvents2243F0(void *, void *);
 extern "C" void func_001F3B48__FPc(void *);
 extern "C" void func_001F3708__FPv(void *);
 
@@ -1441,7 +1441,7 @@ void GiveObjectOwnCore1F4B80(int objInt, void *arg1Ptr)
             void *cores = own;
             func_00223670(&cores, &step, &list);
             *(int *)(own + 0x1C4) = 0;
-            func_002243F0(env, &list);
+            RunAllDueEvents2243F0(env, &list);
             func_001F3B48__FPc(arg0);
             func_001F3708__FPv(arg0);
         }

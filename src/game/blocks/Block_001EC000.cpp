@@ -512,7 +512,7 @@ struct UnkVec1EDD00
 };
 
 int SolveWorstContact1EE070(void *);
-void func_001EE940(void *);
+void FinishCores1EE940(void *);
 
 void func_001EDD00(char *arg0, char *arg1, int arg2, char *arg3, char *arg4)
 {
@@ -570,7 +570,7 @@ void func_001EDD00(char *arg0, char *arg1, int arg2, char *arg3, char *arg4)
     char *temp_v1 = *(char **)arg0 + 0x34;
     *(int *)(temp_v1 + 0x1C) += 1;
     *(int *)(temp_v1 + 0x1C) += var_s0;
-    func_001EE940(arg0);
+    FinishCores1EE940(arg0);
 }
 
 void ClearPair1EEED8(char *arg0)
@@ -1376,3 +1376,138 @@ void FillContactInfo1ED8F0(void *self, void *out)
     info->mValue60 = m->Slot2(info);
     *(f32 *)(arg0 + 0x44) = m->Slot1(info);
 }
+
+#ifdef NON_MATCHING
+// 0x001EE940: 9 of 155 lines differ, all before the first loop: the game copies the address of mTouched10 to $s3 at once and
+// ours in the delay slot of the loop's branch, so the four addresses come out in another order. Tried: a pointer for that list (its
+// address goes straight to $s3), do/while (0) around other groups of statements, an inline for the loop, `while`.
+extern "C" void func_001D9B50__FPc(void *);
+extern "C" void func_001D9FC8__FPv(void *);
+extern "C" void func_00223670(void *, void *, void *);
+extern "C" void RunAllDueEvents2243F0(void *, void *);
+extern "C" void ActionFree20A0E8__FPv(void *);
+
+struct Time1EE940
+{
+    f32 mWhole;
+    f32 mPart;
+};
+
+static inline f32 Between1EE940(const Time1EE940 *now, const Time1EE940 *then)
+{
+    Time1EE940 a = *now;
+    Time1EE940 b = *then;
+    return a.mWhole - b.mWhole + a.mPart - b.mPart;
+}
+
+struct Step1EE940
+{
+    f32 mDt00;
+    f32 mInv04;
+    void *mEnv08;
+
+    Step1EE940(void *env, f32 dt)
+    {
+        mEnv08 = env;
+        mDt00 = dt;
+        if (dt > 1e-10f)
+            mInv04 = 1.0f / dt;
+        else
+            mInv04 = 1e10f;
+    }
+};
+
+// A list with room for 256 pointers inside it.
+struct List1EE940
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mElems04;
+    void *mInline08[0x100];
+
+    List1EE940()
+    {
+        mElems04 = mInline08;
+        mCap00 = 0x100;
+        mCount02 = 0;
+    }
+    ~List1EE940()
+    {
+        if (mElems04 != mInline08)
+        {
+            if (mElems04 != 0)
+                ActionFree20A0E8__FPv(mElems04);
+            mElems04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct UnkGroup1EE940
+{
+    void *mEnv00;
+    int mSteps04;
+    UnkVec1EDD00 mCores08;
+    UnkVec1EDD00 mTouched10;
+    char pad18[8];
+    int mSystem20;
+};
+
+static inline void ClearFlags1EE940(int core, int system)
+{
+    UnkObj1EF620List *l = func_001DA0E0(core, system);
+    int i = l->mCount - 1;
+    while (i >= 0)
+    {
+        l->mData[i]->mField40->mField54 = 0;
+        i--;
+    }
+}
+
+// Ends the work on a group of contacts: moves its cores to the end of the step and tells the listeners of their objects.
+void FinishCores1EE940(void *self)
+{
+    UnkGroup1EE940 *arg0 = (UnkGroup1EE940 *)self;
+    UnkVec1EDD00 *cores08;
+    {
+        int i;
+        do
+        {
+            i = arg0->mTouched10.len() - 1;
+        } while (0);
+        cores08 = &arg0->mCores08;
+        for (; i >= 0; i--)
+        {
+            char *core = (char *)arg0->mTouched10.at(i);
+            if (*(int *)(*(char **)(core + 0x1C4) + 0x20) == 0)
+                func_001D9B50__FPc(core);
+            *(int *)(core + 0x1C4) = 0;
+        }
+    }
+    {
+        char *env = (char *)arg0->mEnv00;
+        f32 dt = Between1EE940((Time1EE940 *)(env + 0x10C), (Time1EE940 *)(env + 0x104));
+        List1EE940 list;
+        for (int i = cores08->len() - 1; i >= 0; i--)
+        {
+            char *core = (char *)cores08->at(i);
+            if (!((int)(*(u64 *)core >> 2) & 3))
+            {
+                Step1EE940 step(arg0->mEnv00, dt);
+                void *cores = core;
+                func_00223670(&cores, &step, &list);
+                *(int *)(core + 0x1C4) = 0;
+                ClearFlags1EE940((int)core, arg0->mSystem20);
+            }
+        }
+        RunAllDueEvents2243F0(arg0->mEnv00, &list);
+    }
+    for (int i = cores08->len() - 1; i >= 0; i--)
+    {
+        char *core = (char *)cores08->at(i);
+        if (!((int)(*(u64 *)core >> 2) & 3))
+            func_001D9FC8__FPv(core);
+    }
+}
+#endif

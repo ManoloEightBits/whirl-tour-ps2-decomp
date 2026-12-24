@@ -1532,3 +1532,65 @@ extern "C" Time20E500 FindCrossingTime20E500(UnkMeasure20E500 *measure, Time20E5
         }
     }
 }
+
+extern char data_002ACDC8[];
+extern char data_002ACE00[];
+
+struct UnkGrid20FA48
+{
+    char pad00[0xA0];
+    f32 mSizes[0x34];
+    int mTable170;
+    int pad174;
+    UnkNode20F7D0 *mTop178;
+};
+
+static inline int Half20FA48(int x)
+{
+    if (x < 0)
+        return -(-x >> 1);
+    return x >> 1;
+}
+
+static inline f32 At20FA48(const UnkGrid20FA48 *grid, int i)
+{
+    return *(const f32 *)((int)grid + (i << 2));
+}
+
+// Puts a new cell above the top one of the tree, moved to the side where `node` is.
+extern "C" void AddTopCell20FA48(UnkGrid20FA48 *arg0, UnkNode20F7D0 *node)
+{
+    if (arg0->mTop178->mLevel10 > 40)
+        printf(data_002ACDC8, arg0->mTop178->mLevel10);
+    UnkNode20F7D0 *top = arg0->mTop178;
+    UnkNode20F7D0 *cell = new UnkNode20F7D0;
+    int restX = top->mX00 % 2;
+    int restY = top->mY04 % 2;
+    int restZ = top->mZ08 % 2;
+    cell->mX00 = Half20FA48(top->mX00);
+    cell->mY04 = Half20FA48(top->mY04);
+    cell->mZ08 = Half20FA48(top->mZ08);
+    cell->mField0C = top->mField0C + 1;
+    f32 size = At20FA48(arg0, cell->mField0C + 0x28);
+    f32 nodeSize = At20FA48(arg0, node->mField0C + 0x28);
+    cell->mLevel10 = top->mLevel10 + 1;
+    if (restX == -1)
+        cell->mX00--;
+    else if (restX == 0 && node->mX00 * nodeSize < size * cell->mX00)
+        cell->mX00--;
+    if (restY == -1)
+        cell->mY04--;
+    else if (restY == 0 && node->mY04 * nodeSize < size * cell->mY04)
+        cell->mY04--;
+    if (restZ == -1)
+        cell->mZ08--;
+    else if (restZ == 0 && node->mZ08 * nodeSize < size * cell->mZ08)
+        cell->mZ08--;
+    if (cell->mVec18.mCount02 >= 27)
+        printf(data_002ACE00);
+    AddChild20F7D0(cell, top);
+    top->mParent14 = cell;
+    int table = arg0->mTable170;
+    HashInsert20D160(table, (int)cell, func_002113D0__Fv(table, cell));
+    arg0->mTop178 = cell;
+}

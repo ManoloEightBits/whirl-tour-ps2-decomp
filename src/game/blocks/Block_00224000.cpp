@@ -630,3 +630,41 @@ extern "C" void RunDueEvents224860(int arg0, void *vec)
         }
     }
 }
+
+static inline void RunDue2243F0(UnkObj224860 *obj)
+{
+    int left = 100;
+    f32 late = Late224860(&obj->mSub20, obj);
+    if (late < 0.0f)
+    {
+        do
+        {
+            UnkListener224860 *listener = First224860(&obj->mSub20);
+            listener->Slot1(obj, late);
+            if (left-- < 0)
+                break;
+            late = Late224860(&obj->mSub20, obj);
+        } while (late < 0.0f);
+    }
+    if (obj->mNext1C < obj->mTime00)
+    {
+        func_001EB3B8(obj);
+        obj->mNext1C = (int)(obj->mTime00 + 10.0f);
+    }
+}
+
+// The same for every object of a list, from the last one.
+extern "C" void RunAllDueEvents2243F0(int arg0, void *vec)
+{
+    UnkVec224860 *arg1 = (UnkVec224860 *)vec;
+    int i = arg1->mCount - 1;
+    for (; i >= 2; i--)
+        RunDue2243F0(arg1->mData[i]);
+    if (i == 1)
+    {
+        RunDue2243F0(arg1->mData[1]);
+        i--;
+    }
+    if (i == 0)
+        RunDue2243F0(arg1->mData[0]);
+}

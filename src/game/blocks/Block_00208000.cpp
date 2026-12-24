@@ -154,7 +154,7 @@ f32 CosSeries2079B8(f32 arg0)
 }
 
 void ActionFree20A0E8(void *); // 0x0020A0E8
-void func_0020A450(void *); // 0x0020A450
+void FreeArenaBlocks20A450(void *); // 0x0020A450
 
 f32 QuatDist208078(const f32 *arg0, const f32 *arg1)
 {
@@ -423,7 +423,7 @@ void ActionFree20A160(void *p)
 
 void func_0020A180(void *arg0, int arg1)
 {
-    func_0020A450(arg0);
+    FreeArenaBlocks20A450(arg0);
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
@@ -1832,4 +1832,27 @@ void QuatFromMatrix20B6F0(f32 *arg0, const f32 (*m)[4])
         arg0[2] = q[2];
         arg0[3] = q[3];
     }
+}
+
+static inline void FreeBlock20A450(void *block)
+{
+    if (block != 0)
+        free(block);
+}
+
+// Gives back the blocks of an arena, up to the first one if that one was given to it.
+void FreeArenaBlocks20A450(void *self)
+{
+    UnkArena20A1C8 *arg0 = (UnkArena20A1C8 *)self;
+    void *block = arg0->mBlocks04;
+    void *next;
+    while (block != 0 && (next = *(void **)block, arg0->mSize12 == 0 || block != arg0->mFirst00))
+    {
+        FreeBlock20A450(block);
+        block = next;
+    }
+    arg0->mCur08 = 0;
+    arg0->mEnd0C = 0;
+    arg0->mBlocks04 = 0;
+    arg0->mFirst00 = 0;
 }

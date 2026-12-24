@@ -767,7 +767,7 @@ void func_001E4580(char *arg0)
 }
 #endif
 
-extern "C" f32 func_001D8CA0__FiPvT1(void *, f32 *, f32 *, void *, void *, void *);
+extern "C" f32 KineticEnergy1D8CA0__FiPvT1(void *, f32 *, f32 *, void *, void *, void *);
 
 #ifdef NON_MATCHING
 // 0x001E4B70: 61 instructions against 58: the game has the three pointers in the argument registers from the start, ours copies them.
@@ -796,7 +796,7 @@ f32 func_001E4B70(char *arg0)
         sp10[2] = c2;
         sp10[0] = c0;
         sp10[1] = c1;
-        sum += func_001D8CA0__FiPvT1(v1, sp0, sp10, pB0, p80, pA0);
+        sum += KineticEnergy1D8CA0__FiPvT1(v1, sp0, sp10, pB0, p80, pA0);
     }
     return sum;
 }
@@ -1167,4 +1167,100 @@ extern "C" void CopyChosenRows1E50F0(UnkMatRow1E50F0 *arg0, UnkMatRow1E50F0 *arg
             arg0->mRight10[i] = arg1->mRight10[rows[i]];
         }
     }
+}
+
+struct UnkSmall1E7670
+{
+    char pad00[8];
+    f32 *mData08;
+    char pad0C[8];
+    f32 *mRight14;
+    f32 *mOut18;
+    char pad1C[8];
+    int mStride24;
+    int mCount28;
+};
+
+struct UnkMat1E7670
+{
+    int pad00;
+    int mCount04;
+    int mStride08;
+    f32 *mData0C;
+    f32 *mRight10;
+    f32 *mOut14;
+
+    void SetStride()
+    {
+        mStride08 = (mCount04 + 3) & 0xFFFFFFFC;
+    }
+};
+
+struct UnkSolver1E7670
+{
+    char pad00[0x10];
+    f32 *mData10;
+    f32 *mRight14;
+    char pad18[0x14];
+    f32 *mOut2C;
+    int pad30;
+    int *mActive34;
+    char pad38[8];
+    int mStride40;
+    int mCount44;
+    char pad48[0x20];
+    int mState68;
+    UnkSmall1E7670 mSmall6C;
+    UnkMat1E7670 mMat98;
+};
+
+// Solves the active rows, with the factors or, if they fail, with the whole matrix, until no row has to change.
+extern "C" int SolveActiveRows1E7670(UnkSolver1E7670 *arg0)
+{
+    int i, j;
+    arg0->mSmall6C.mCount28 = arg0->mCount44;
+    for (i = 0; i < arg0->mStride40; i++)
+        arg0->mOut2C[i] = 0.0f;
+    func_001E5EE0__FP12UnkObj1E5EE0(arg0);
+    for (int i = 0; i < arg0->mCount44; i++)
+    {
+        int row = arg0->mActive34[i];
+        arg0->mSmall6C.mRight14[i] = arg0->mRight14[row];
+        f32 *from = &arg0->mData10[row * arg0->mStride40];
+        f32 *to = &arg0->mSmall6C.mData08[i * arg0->mSmall6C.mStride24];
+        for (j = 0; j < arg0->mCount44; j++)
+            to[j] = from[arg0->mActive34[j]];
+    }
+    if (func_001E8558(&arg0->mSmall6C) == 1)
+    {
+        arg0->mState68 = 0;
+        SolveFactored1E8FB0(&arg0->mSmall6C);
+        for (i = 0; i < arg0->mCount44; i++)
+            arg0->mOut2C[arg0->mActive34[i]] = arg0->mSmall6C.mOut18[i];
+    }
+    else
+    {
+        arg0->mState68 = 2;
+        func_001E7050(arg0);
+        func_001E5EE0__FP12UnkObj1E5EE0(arg0);
+        arg0->mMat98.mCount04 = arg0->mCount44;
+        arg0->mMat98.SetStride();
+        for (i = 0; i < arg0->mCount44; i++)
+        {
+            int row = arg0->mActive34[i];
+            arg0->mMat98.mRight10[i] = arg0->mRight14[row];
+            for (j = 0; j < arg0->mCount44; j++)
+                arg0->mMat98.mData0C[i * arg0->mMat98.mStride08 + j] = arg0->mData10[row * arg0->mStride40 + arg0->mActive34[j]];
+        }
+        func_001E4D80__Fv(&arg0->mMat98);
+        int ok = func_001E4F98__Fi(&arg0->mMat98);
+        if (ok != 1)
+            return ok;
+        for (i = 0; i < arg0->mCount44; i++)
+            arg0->mOut2C[arg0->mActive34[i]] = arg0->mMat98.mOut14[i];
+    }
+    func_001E7188__FP12UnkObj1E7188(arg0);
+    if (func_001E7998__FP12UnkObj1E5BE0(arg0) > 0)
+        return SolveActiveRows1E7670(arg0);
+    return 1;
 }

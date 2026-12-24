@@ -1279,3 +1279,69 @@ UnkAttacher2205C0 *InitAttacherBuoyancy2205C0(UnkAttacher2205C0 *arg0, const Unk
     return arg0;
 }
 #endif
+
+extern "C" f32 sqrtf(f32);
+
+struct UnkColumn222868
+{
+    char pad00[0x10];
+    f32 mData10[1];
+};
+
+struct UnkFit222868
+{
+    char pad00[0xC];
+    f32 mEps0C;
+};
+
+// Least squares: turns the columns into a triangle with rotations, solves it for the last column and gives the error left.
+extern "C" int SolveLeastSquares222868(UnkFit222868 *arg0, int rows, int cols, UnkColumn222868 **a, f32 *out, f32 *error)
+{
+    f32 most = 0.0f;
+    f32 sum;
+    for (int i = 0; i < cols; i++)
+    {
+        sum = 0.0f;
+        for (int j = 0; j < rows; j++)
+            sum += a[i]->mData10[j] * a[i]->mData10[j];
+        if (sum > most)
+            most = sum;
+    }
+    most = sqrtf(most) * arg0->mEps0C;
+    for (int i = 0; i < cols; i++)
+    {
+        for (int j = i + 1; j < rows; j++)
+        {
+            sum = a[i]->mData10[j];
+            if (__builtin_fabsf(sum) > arg0->mEps0C)
+            {
+                f32 x = a[i]->mData10[i];
+                f32 len = sqrtf(sum * sum + x * x);
+                f32 c = x / len;
+                f32 s = -sum / len;
+                a[i]->mData10[i] = len;
+                for (int k = i + 1; k <= cols; k++)
+                {
+                    f32 t = a[k]->mData10[i];
+                    a[k]->mData10[i] = c * t - s * a[k]->mData10[j];
+                    a[k]->mData10[j] = c * a[k]->mData10[j] + s * t;
+                }
+            }
+        }
+        if (__builtin_fabsf(a[i]->mData10[i]) <= most)
+            return 0;
+    }
+    out[cols - 1] = a[cols]->mData10[cols - 1] / a[cols - 1]->mData10[cols - 1];
+    for (int i = cols - 2; i >= 0; i--)
+    {
+        out[i] = a[cols]->mData10[i] - out[cols - 1] * a[cols - 1]->mData10[i];
+        for (int j = i + 1; j <= cols - 2; j++)
+            out[i] -= a[j]->mData10[i] * out[j];
+        out[i] /= a[i]->mData10[i];
+    }
+    sum = 0.0f;
+    for (int i = cols; i < rows; i++)
+        sum += a[cols]->mData10[i] * a[cols]->mData10[i];
+    *error = sqrtf(sum);
+    return 1;
+}
