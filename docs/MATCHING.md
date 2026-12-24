@@ -1482,3 +1482,14 @@ From the thirty-first round (six game functions of 420 to 620 B, two parked ones
   the other array the same pointer (`0x0013E9A8`).
 - **A `nop` before a label after an inline function with two returns:** `do { } while (0)` around the line that calls it (`0x00187160`).
 - **A constant loaded before the loop and kept in a saved register:** a local set before the loop; inside a macro GCC leaves it in the loop (`0x0013E9A8`).
+
+From the thirty-second round (game functions of 480 to 1,030 B):
+
+- **Check the prototypes a parked function calls.** `0x00119210` was parked at 46 of 79 with a callee declared with one argument less; writing that callee (`0x001B8408`)
+  showed it takes `(object, dt, speed)`.
+- **A saved register that is used again for another value** (`$s1`: first the test, then an argument loaded before a nested call): a local for that argument,
+  `int dst = p->mField10; f(dst, ..., g(x));` (`0x00119210`).
+- **The order of the constants of a struct filled before a call** follows the order of the stores: move the scalar stores before or after the vectors; in `0x0010AE68`
+  the direction, the length, the flags and last the position.
+- **A local struct copied whole from a table with `ldl`/`ldr` in one branch and `ld` in the other:** `Defs defs = data;` with a struct whose alignment is 4 (`0x00127460`).
+- **A frame larger than ours with everything else right:** an unused `Vec3f` local (`0x0010AE68`).

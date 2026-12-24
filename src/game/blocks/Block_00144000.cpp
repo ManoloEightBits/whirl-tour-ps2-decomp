@@ -480,7 +480,7 @@ void *CreateState146050()
 }
 
 #include "game/GL.h"
-extern "C" void func_00143B70(f32, f32, f32);
+extern "C" void DrawShadedCube143B70(f32, f32, f32);
 
 void func_00144D60(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
 {
@@ -489,7 +489,7 @@ void func_00144D60(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32
         glTranslatef(2.25f, 0.0f, 0.0f);
         glRotatef(fparg0, 0.0f, 1.0f, 0.0f);
         glRotatef(fparg1, 1.0f, 0.0f, 0.0f);
-        func_00143B70(fparg2, fparg3, fparg4);
+        DrawShadedCube143B70(fparg2, fparg3, fparg4);
         glScalef(0.9f, 0.9f, 0.9f);
         func_00144D60(arg0 + 1, fparg0, fparg1, fparg2 * 0.9f, fparg3 * 0.9f, fparg4 * 0.9f);
     }

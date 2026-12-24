@@ -160,12 +160,13 @@ struct UnkObj11A940
     int mItems78[1];
 };
 
-extern "C" int GetField44__10UnkAnim1B8(int);
+extern "C" int GetField44__13AnimPlayer1B8(int);
 
 extern "C" int GetFieldC__12UnkObj196000(int);
 
 void func_001B7128(int, int, int, int); // 0x001B7128
-void func_001B8408(int, f32); // 0x001B8408
+struct UnkModel1B8408;
+void UpdateAnim1B8408(UnkModel1B8408 *, f32, f32); // 0x001B8408
 void func_001BA680(int, int, int, int); // 0x001BA680
 
 struct UnkObj119210
@@ -247,11 +248,10 @@ void CopyVec24ToSubPos04119198(UnkObj119120 *arg0)
     }
 }
 
-#ifdef NON_MATCHING
-// 46/79 diffs at 0x00119210: register/scheduling differences
-void func_00119210(UnkObj119210 *arg0, f32 dt)
+// Moves a model's animation on and hands the new pose over to the buffer that is not being drawn.
+void UpdateAnimModel119210(UnkObj119210 *arg0, f32 dt)
 {
-    func_001B8408(arg0->mField50, arg0->mField54);
+    UpdateAnim1B8408((UnkModel1B8408 *)arg0->mField50, dt, arg0->mField54);
     if (arg0->mField7C != 0.0f)
     {
         f32 v = arg0->mField7C - arg0->mField6C * dt;
@@ -263,15 +263,17 @@ void func_00119210(UnkObj119210 *arg0, f32 dt)
     if (f4 != 0)
     {
         arg0->mField40 = (arg0->mField40 + arg0->mField38) & 1;
-        int f44 = GetField44__10UnkAnim1B8(arg0->mField50);
+        int f44 = GetField44__13AnimPlayer1B8(arg0->mField50);
         if (arg0->mField1C != 0)
             func_001BA680(arg0->mField1C, f44, arg0->mArr44[arg0->mField40], GetFieldC__12UnkObj196000(f4));
         else
-            do { func_001B7128(arg0->mField10, f44, arg0->mArr44[arg0->mField40], GetFieldC__12UnkObj196000(f4)); } while (0);
+        {
+            int dst = arg0->mField10;
+            func_001B7128(dst, f44, arg0->mArr44[arg0->mField40], GetFieldC__12UnkObj196000(f4));
+        }
         arg0->mField40 = (arg0->mField40 + arg0->mField3C) & 1;
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00119AF8: 153 of 216 diffs — register shift ($s4-$s7/$fp) and 5 insns in loops/tail.

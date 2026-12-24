@@ -759,7 +759,7 @@ void SetStr27B638__FPCc(const char *);
 void QueueAssetLoad125FA8__FiPCcii(int, const char *, void *, void *);
 void func_00183A70__FPc();
 void func_00183AF8__FPc();
-void func_00127460();
+void CreateFonts127460();
 }
 
 void InitWorldDb1285B0(char *arg0, int *arg1)
@@ -774,7 +774,7 @@ void InitWorldDb1285B0(char *arg0, int *arg1)
     else
         SetStr27B538__FPCc("host0:");
     do { QueueAssetLoad125FA8__FiPCcii(0, "data/scripts/system.ddf", (void *)Action127848, arg1); } while (0);
-    *(void **)(arg0 + 8) = (void *)func_00127460;
+    *(void **)(arg0 + 8) = (void *)CreateFonts127460;
 }
 
 #ifdef NON_MATCHING

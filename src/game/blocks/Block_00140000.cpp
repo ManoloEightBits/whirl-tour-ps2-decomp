@@ -658,7 +658,7 @@ void UpdateSoundTask142B80(int unused, UnkObj142B80 *arg1)
 
 int FindElemIndex1425E8();                                                 // 0x001425E8
 int GetSoundField08ByCRC141750(u32);                                              // 0x00141750
-void func_00141D38(void *, void *, int *, f32 *, f32 *, f32 *, f32 *); // 0x00141D38
+void PlaceSound141D38(void *, void *, int *, f32 *, f32 *, f32 *, f32 *); // 0x00141D38
 extern "C" void SetOwnedBuffer141A38__11SoundEffecti(SoundEffect *, int);         // 0x00141A38
 void Nop1416B0();                                                // 0x001416B0
 void Nop1416B8();                                                // 0x001416B8
@@ -699,7 +699,7 @@ int func_001420E0(UnkObj1420E0 *arg0, SoundEffect *arg1)
                 spC = 1.0f;
                 sp4 = 0.0f;
                 sp10 = 1.0f;
-                func_00141D38(arg0, sp14, &sp0, &sp4, &sp8, &spC, &sp10);
+                PlaceSound141D38(arg0, sp14, &sp0, &sp4, &sp8, &spC, &sp10);
                 if (sp4 > 0.0f)
                 {
                     int id = func_00141028(sp14->mSoundId28, sp4 * sp8, sp4 * spC);
@@ -1472,7 +1472,7 @@ void *func_00140EC8(UnkObj140EC8 *arg0, int arg1)
 
 f32 Sin1B1910(f32);
 f32 Cos1B19E8(f32);
-extern "C" void func_00143B70(f32, f32, f32);
+extern "C" void DrawShadedCube143B70(f32, f32, f32);
 void func_00144D60(int, f32, f32, f32, f32, f32);
 
 #ifdef NON_MATCHING
@@ -1481,7 +1481,7 @@ void func_00143F78(f32 fparg0)
 {
     glPushMatrix();
     glScalef(30.0f, 30.0f, 30.0f);
-    func_00143B70(1.0f, 1.0f, 1.0f);
+    DrawShadedCube143B70(1.0f, 1.0f, 1.0f);
     glScalef(0.9f, 0.9f, 0.9f);
     f32 t0 = fparg0 * 0.00125f;
     f32 a0 = Sin1B1910(t0) * 25.0f;
@@ -1491,7 +1491,7 @@ void func_00143F78(f32 fparg0)
     glTranslatef(2.25f, 0.0f, 0.0f);
     glRotatef(a0, 0.0f, 1.0f, 0.0f);
     glRotatef(b0, 1.0f, 0.0f, 0.0f);
-    func_00143B70(1.0f, 0.0f, 0.0f);
+    DrawShadedCube143B70(1.0f, 0.0f, 0.0f);
     glScalef(0.9f, 0.9f, 0.9f);
     func_00144D60(1, a0, b0, 0.9f, 0.0f, 0.0f);
     glPopMatrix();
@@ -1503,7 +1503,7 @@ void func_00143F78(f32 fparg0)
     glTranslatef(2.25f, 0.0f, 0.0f);
     glRotatef(a1, 0.0f, 1.0f, 0.0f);
     glRotatef(b1, 1.0f, 0.0f, 0.0f);
-    func_00143B70(0.0f, 1.0f, 0.0f);
+    DrawShadedCube143B70(0.0f, 1.0f, 0.0f);
     glScalef(0.9f, 0.9f, 0.9f);
     func_00144D60(1, a1, b1, 0.0f, 0.9f, 0.0f);
     glPopMatrix();
@@ -1514,7 +1514,7 @@ void func_00143F78(f32 fparg0)
     glTranslatef(2.25f, 0.0f, 0.0f);
     glRotatef(a2, 0.0f, 1.0f, 0.0f);
     glRotatef(b2, 1.0f, 0.0f, 0.0f);
-    func_00143B70(0.0f, 0.0f, 1.0f);
+    DrawShadedCube143B70(0.0f, 0.0f, 1.0f);
     glScalef(0.9f, 0.9f, 0.9f);
     func_00144D60(1, a2, b2, 0.0f, 0.0f, 0.9f);
     glPopMatrix();
@@ -1526,7 +1526,7 @@ void func_00143F78(f32 fparg0)
     glTranslatef(2.25f, 0.0f, 0.0f);
     glRotatef(a3, 0.0f, 1.0f, 0.0f);
     glRotatef(b3, 1.0f, 0.0f, 0.0f);
-    func_00143B70(1.0f, 1.0f, 0.0f);
+    DrawShadedCube143B70(1.0f, 1.0f, 0.0f);
     glScalef(0.9f, 0.9f, 0.9f);
     func_00144D60(1, a3, b3, 0.9f, 0.9f, 0.0f);
     glPopMatrix();
@@ -1537,7 +1537,7 @@ void func_00143F78(f32 fparg0)
     glTranslatef(2.25f, 0.0f, 0.0f);
     glRotatef(a4, 0.0f, 1.0f, 0.0f);
     glRotatef(b4, 1.0f, 0.0f, 0.0f);
-    func_00143B70(0.0f, 1.0f, 1.0f);
+    DrawShadedCube143B70(0.0f, 1.0f, 1.0f);
     glScalef(0.9f, 0.9f, 0.9f);
     func_00144D60(1, a4, b4, 0.0f, 0.9f, 0.9f);
     glPopMatrix();
@@ -1548,7 +1548,7 @@ void func_00143F78(f32 fparg0)
     glTranslatef(2.25f, 0.0f, 0.0f);
     glRotatef(a5, 0.0f, 1.0f, 0.0f);
     glRotatef(b5, 1.0f, 0.0f, 0.0f);
-    func_00143B70(1.0f, 0.0f, 1.0f);
+    DrawShadedCube143B70(1.0f, 0.0f, 1.0f);
     glScalef(0.9f, 0.9f, 0.9f);
     func_00144D60(1, a5, b5, 0.9f, 0.0f, 0.9f);
     glPopMatrix();
@@ -1705,3 +1705,164 @@ void DestroySoundPool142660(int *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(arg0);
 }
+
+// Draws a cube of side 2 with the six faces in darker and darker shades of the colour.
+extern "C" void DrawShadedCube143B70(f32 r, f32 g, f32 b)
+{
+    glColor3f(r, g, b);
+    glBegin(5);
+    glTexCoord2f(0.0f, 0.0f); glVertex3f(-1.0f, -1.0f, 1.0f);
+    glTexCoord2f(1.0f, 0.0f); glVertex3f(1.0f, -1.0f, 1.0f);
+    glTexCoord2f(0.0f, 1.0f); glVertex3f(-1.0f, 1.0f, 1.0f);
+    glTexCoord2f(1.0f, 1.0f); glVertex3f(1.0f, 1.0f, 1.0f);
+    glEnd();
+    glColor3f(r * 0.9f, g * 0.9f, b * 0.9f);
+    glBegin(5);
+    glTexCoord2f(1.0f, 0.0f); glVertex3f(-1.0f, -1.0f, -1.0f);
+    glTexCoord2f(1.0f, 1.0f); glVertex3f(-1.0f, 1.0f, -1.0f);
+    glTexCoord2f(0.0f, 0.0f); glVertex3f(1.0f, -1.0f, -1.0f);
+    glTexCoord2f(0.0f, 1.0f); glVertex3f(1.0f, 1.0f, -1.0f);
+    glEnd();
+    glColor3f(r * 0.8f, g * 0.8f, b * 0.8f);
+    glBegin(5);
+    glTexCoord2f(0.0f, 1.0f); glVertex3f(-1.0f, 1.0f, -1.0f);
+    glTexCoord2f(0.0f, 0.0f); glVertex3f(-1.0f, 1.0f, 1.0f);
+    glTexCoord2f(1.0f, 1.0f); glVertex3f(1.0f, 1.0f, -1.0f);
+    glTexCoord2f(1.0f, 0.0f); glVertex3f(1.0f, 1.0f, 1.0f);
+    glEnd();
+    glColor3f(r * 0.7f, g * 0.7f, b * 0.7f);
+    glBegin(5);
+    glTexCoord2f(1.0f, 1.0f); glVertex3f(-1.0f, -1.0f, -1.0f);
+    glTexCoord2f(0.0f, 1.0f); glVertex3f(1.0f, -1.0f, -1.0f);
+    glTexCoord2f(1.0f, 0.0f); glVertex3f(-1.0f, -1.0f, 1.0f);
+    glTexCoord2f(0.0f, 0.0f); glVertex3f(1.0f, -1.0f, 1.0f);
+    glEnd();
+    glColor3f(r * 0.6f, g * 0.6f, b * 0.6f);
+    glBegin(5);
+    glTexCoord2f(1.0f, 0.0f); glVertex3f(1.0f, -1.0f, -1.0f);
+    glTexCoord2f(1.0f, 1.0f); glVertex3f(1.0f, 1.0f, -1.0f);
+    glTexCoord2f(0.0f, 0.0f); glVertex3f(1.0f, -1.0f, 1.0f);
+    glTexCoord2f(0.0f, 1.0f); glVertex3f(1.0f, 1.0f, 1.0f);
+    glEnd();
+    glColor3f(r * 0.5f, g * 0.5f, b * 0.5f);
+    glBegin(5);
+    glTexCoord2f(0.0f, 0.0f); glVertex3f(-1.0f, -1.0f, -1.0f);
+    glTexCoord2f(1.0f, 0.0f); glVertex3f(-1.0f, -1.0f, 1.0f);
+    glTexCoord2f(0.0f, 1.0f); glVertex3f(-1.0f, 1.0f, -1.0f);
+    glTexCoord2f(1.0f, 1.0f); glVertex3f(-1.0f, 1.0f, 1.0f);
+    glEnd();
+}
+
+extern "C" f32 sqrtf(f32);
+
+#ifdef NON_MATCHING
+// 0x00141D38: 166 instructions against 167, 28 lines differ (registers of the volume and of the constant 1.0)
+struct UnkEar141D38
+{
+    Vec4f mPos00;     // 0x00
+    char pad10[0x20];
+    Vec3f mRight30;   // 0x30
+    int mId3C;        // 0x3C
+};
+
+struct UnkEars141D38
+{
+    char pad00[4];
+    UnkEar141D38 mEars04[8]; // 0x04
+    u32 mCount204;           // 0x204
+};
+
+struct UnkSound141D38
+{
+    Vec3f mPos00;     // 0x00
+    char pad0C[0x0C];
+    f32 mRange18;     // 0x18: squared
+    f32 mVolume1C;    // 0x1C
+};
+
+static inline void SubVec141D38(Vec3f *d, const Vec3f *a, const Vec3f *b)
+{
+    d->x = a->x - b->x;
+    d->y = a->y - b->y;
+    d->z = a->z - b->z;
+}
+
+static inline f32 Dot141D38(const Vec3f *a, const Vec3f *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline void Normalize141D38(Vec3f *v)
+{
+    f32 len = sqrtf(Dot141D38(v, v));
+    if (len > 0.00001f)
+    {
+        f32 k = 1.0f / len;
+        v->x *= k;
+        v->y *= k;
+        v->z *= k;
+    }
+}
+
+static inline f32 Min141D38(f32 a, f32 b)
+{
+    if (a <= b)
+        return a;
+    return b;
+}
+
+static inline f32 Fade141D38(f32 t)
+{
+    return (Cos1B19E8(Min141D38(t, 1.0f) * 3.1415927f) + 1.0f) * 0.5f;
+}
+
+static inline f32 Max141D38(f32 a, f32 b)
+{
+    return a >? b;
+}
+
+// How loud a sound is for the nearest listener and, with only one listener, how much goes to each side.
+void PlaceSound141D38(void *arg0, void *arg1, int *id, f32 *volume, f32 *left, f32 *right, f32 *)
+{
+    UnkEars141D38 *ears = (UnkEars141D38 *)arg0;
+    UnkSound141D38 *sound = (UnkSound141D38 *)arg1;
+    for (u32 i = 0; i < ears->mCount204; i++)
+    {
+        UnkEar141D38 *ear = &ears->mEars04[i];
+        Vec3f d;
+        *id = ear->mId3C;
+        SubVec141D38(&d, (Vec3f *)&ear->mPos00, &sound->mPos00);
+        f32 dist = Dot141D38(&d, &d);
+        if (dist <= sound->mRange18)
+        {
+            *volume = *volume >? Fade141D38(dist / sound->mRange18) * sound->mVolume1C * gGameCtx262250->mField378;
+            if (ears->mCount204 == 1)
+            {
+                Normalize141D38(&d);
+                f32 side = Dot141D38(&d, &ear->mRight30) * 0.49f;
+                f32 pan = side * (1.0f - *volume * 0.8f);
+                if (pan > 0.05f)
+                {
+                    *left = pan + 0.5f;
+                    *right -= *left;
+                }
+                else if (pan < -0.05f)
+                {
+                    *right = 0.5f - pan;
+                    *left -= *right;
+                }
+                else
+                {
+                    *left = 0.5f;
+                    *right = 0.5f;
+                }
+            }
+            else
+            {
+                *left = 0.5f;
+                *right = 0.5f;
+            }
+        }
+    }
+}
+#endif

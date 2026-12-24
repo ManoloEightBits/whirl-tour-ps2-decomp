@@ -1911,3 +1911,174 @@ void func_001B88B0(char *arg0)
         } while (0);
     } while (0);
 }
+
+extern "C" {
+f32 GetDuration44_40__11AnimClip1B7(int);
+f32 GetStartTime40__11AnimClip1B7(int);
+void ClearBuffer1B6F00__12UnkObj1B6F00(int);
+f32 fmodf(f32, f32);
+void func_001B6BE0__FP12UnkObj1B6F58T0(int, int);
+void ActionMemcpy1B6F30__FP12UnkObj1B6F58T0(int, int);
+void func_001B69B8__FP10Pose1B6830P11AnimClip1B7ff(int, int, f32, f32);
+void func_001B6AD8__FP12UnkArr1B6AD8N20f(int, int, int, f32);
+void func_001B6D30__FP14Skeleton1B7058P7Mat4x4fT1(int, int, int);
+}
+
+// What the queue of an AnimModel holds: the next animation to play.
+struct UnkRequest1B8408
+{
+    int mField00;   // 0x00
+    int mClip04;    // 0x04
+    int mFlags08;   // 0x08
+    f32 mLoops0C;   // 0x0C
+    f32 mSpeed10;   // 0x10
+    f32 mField14;   // 0x14
+    int mField18;   // 0x18
+};
+
+// The animation being played.
+struct UnkPlaying1B8408
+{
+    int mPose00;    // 0x00
+    int mClip04;    // 0x04
+    int mFlags08;   // 0x08: bit 0 once it has ended
+    f32 mLoops0C;   // 0x0C: how many times to play it, 0 for no end
+    f32 mSpeed10;   // 0x10
+    f32 mField14;   // 0x14
+    int mField18;   // 0x18
+    f32 mPlayed1C;  // 0x1C
+    f32 mTime20;    // 0x20
+    f32 mLast24;    // 0x24
+
+    void Start(int clip, int flags, f32 loops, f32 speed, f32 f14, int f18)
+    {
+        mClip04 = clip;
+        mFlags08 = flags;
+        mLoops0C = loops;
+        mSpeed10 = speed;
+        mField14 = f14;
+        mField18 = f18;
+        mPlayed1C = 0.0f;
+        mTime20 = 0.00001f;
+        mLast24 = 0.0f;
+    }
+};
+
+struct UnkModel1B8408
+{
+    int mFlags00;             // 0x00
+    f32 mRate04;              // 0x04
+    f32 mBlend08;             // 0x08
+    UnkPlaying1B8408 mPlay0C; // 0x0C
+    int mQueue34;             // 0x34
+    int mPose38;              // 0x38
+    int mPose3C;              // 0x3C
+    char pad40[4];
+    int mMatrices44;          // 0x44
+    int mMatrices48;          // 0x48
+    void (*mCallback4C)(UnkModel1B8408 *, int, f32); // 0x4C
+    int mArg50;               // 0x50
+};
+
+#ifdef NON_MATCHING
+// 0x001B8408: 205 instructions against 207, 20 lines differ
+static inline int HasFlag1B8408(UnkModel1B8408 *arg0, int flag)
+{
+    return (arg0->mFlags00 & flag) != 0;
+}
+
+static inline f32 Mod1B8408(f32 a, f32 b)
+{
+    return b != 0.0f ? fmodf(a, b) : 0.0f;
+}
+
+// Moves the animation on by dt; gives 1 at its end.
+static inline int Advance1B8408(UnkPlaying1B8408 *play, f32 dt)
+{
+    int done = 0;
+    if ((play->mFlags08 & 1) == 0)
+    {
+        f32 length = GetDuration44_40__11AnimClip1B7(play->mClip04);
+        f32 step = dt * 4800.0f;
+        play->mTime20 += play->mSpeed10 * step;
+        if (play->mTime20 >= length)
+        {
+            play->mTime20 = 0.0f;
+            play->mPlayed1C += 1.0f;
+            ClearBuffer1B6F00__12UnkObj1B6F00(play->mPose00);
+        }
+        if (play->mLoops0C == 0.0f)
+        {
+            done = 1;
+            play->mTime20 = length == 0.0f ? 0.0f : fmodf(play->mTime20, length);
+        }
+        else if (play->mPlayed1C >= play->mLoops0C)
+        {
+            done = 1;
+            play->mTime20 = length;
+            play->mFlags08 = done;
+        }
+    }
+    return done;
+}
+
+// Updates a model's animation: moves it on, takes the next one from the queue at its end, and blends the pose.
+void UpdateAnim1B8408(UnkModel1B8408 *arg0, f32 dt, f32 speed)
+{
+    UnkPlaying1B8408 *play = &arg0->mPlay0C;
+    UnkRequest1B8408 next;
+    f32 unused[2];
+    if (Advance1B8408(play, speed * arg0->mRate04 * dt))
+    {
+        if (arg0->mFlags00 & 4)
+            arg0->mFlags00 |= 8;
+        else
+            do { arg0->mFlags00 |= 1; } while (0);
+    }
+    if ((HasFlag1B8408(arg0, 1) || HasFlag1B8408(arg0, 2)) && RingPop1BDB20__FP15RingQueue1BDB20Pv((RingQueue1BDB20 *)arg0->mQueue34, &next))
+    {
+        int clip = next.mClip04;
+        int flags = next.mFlags08;
+        f32 loops = next.mLoops0C;
+        f32 rate = next.mSpeed10;
+        f32 f14 = next.mField14;
+        int f18 = next.mField18;
+        func_001B6BE0__FP12UnkObj1B6F58T0(arg0->mPose38, arg0->mPose3C);
+        ActionMemcpy1B6F30__FP12UnkObj1B6F58T0(arg0->mPose38, arg0->mPose3C);
+        play->Start(clip, flags, loops, rate, f14, f18);
+        ClearBuffer1B6F00__12UnkObj1B6F00(arg0->mPlay0C.mPose00);
+        arg0->mBlend08 = 0.0f;
+        arg0->mFlags00 &= ~0xB;
+        if (flags & 0x100)
+            do { arg0->mFlags00 |= 4; } while (0);
+        else
+            arg0->mFlags00 &= ~4;
+    }
+    arg0->mBlend08 = (arg0->mBlend08 + arg0->mPlay0C.mField14 * dt) <? 1.0f;
+    if (arg0->mPlay0C.mLast24 != arg0->mPlay0C.mTime20)
+    {
+        if (arg0->mFlags00 & 0x20)
+        {
+            f32 now = play->mTime20 + GetStartTime40__11AnimClip1B7(play->mClip04);
+            f32 last = play->mLast24 + GetStartTime40__11AnimClip1B7(play->mClip04);
+            func_001B69B8__FP10Pose1B6830P11AnimClip1B7ff(arg0->mPlay0C.mPose00, arg0->mPlay0C.mClip04, now, last);
+            if (arg0->mBlend08 < 1.0f)
+                func_001B6AD8__FP12UnkArr1B6AD8N20f(arg0->mPose3C, arg0->mPose38, arg0->mPlay0C.mPose00, arg0->mBlend08);
+            else
+                func_001B6BE0__FP12UnkObj1B6F58T0(arg0->mPose3C, arg0->mPlay0C.mPose00);
+        }
+        else
+        {
+            f32 now = play->mTime20 + GetStartTime40__11AnimClip1B7(play->mClip04);
+            f32 last = play->mLast24 + GetStartTime40__11AnimClip1B7(play->mClip04);
+            func_001B69B8__FP10Pose1B6830P11AnimClip1B7ff(arg0->mPlay0C.mPose00, arg0->mPlay0C.mClip04, now, last);
+            func_001B6BE0__FP12UnkObj1B6F58T0(arg0->mPose3C, arg0->mPlay0C.mPose00);
+        }
+        f32 passed = play->mTime20 - play->mLast24;
+        play->mLast24 = play->mTime20;
+        if (arg0->mCallback4C != 0)
+            arg0->mCallback4C(arg0, arg0->mArg50, passed);
+        func_001B6D30__FP14Skeleton1B7058P7Mat4x4fT1(arg0->mPose3C, arg0->mMatrices44, arg0->mMatrices48);
+    }
+}
+#endif

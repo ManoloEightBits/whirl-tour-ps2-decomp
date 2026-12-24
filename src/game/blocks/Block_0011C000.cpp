@@ -876,3 +876,52 @@ void func_0011FAA0(void *arg0, u32 crc)
     par->mField50C = 0;
     par->mField514 = 0.97f;
 }
+
+#include "game/IVP_Ray_Cast.h"
+extern "C" f32 Vec3Normalize1B50D8__FP5Vec3f(Vec3f *);
+inline IVP_Ray_Solver_Min_Hash::~IVP_Ray_Solver_Min_Hash() {}
+
+static inline void CopyVec11EEF8(Vec3f *d, const Vec3f *s)
+{
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+}
+
+static inline void SubVec11EEF8(Vec3f *d, const Vec3f *a, const Vec3f *b)
+{
+    d->x = a->x - b->x;
+    d->y = a->y - b->y;
+    d->z = a->z - b->z;
+}
+
+// Whether something the object at +0x70 collides with is between two points.
+int IsLineBlocked11EEF8(char *arg0, Vec3f *from, Vec3f *to)
+{
+    int hit = 0;
+    UnkRay1D3CF8 ray;
+    Vec3f dir;
+    SubVec11EEF8(&dir, to, from);
+    ray.mLength20 = Vec3Normalize1B50D8__FP5Vec3f(&dir);
+    ray.mFlags24 = 1;
+    CopyVec11EEF8(&ray.mFrom00, from);
+    CopyVec11EEF8(&ray.mDir10, &dir);
+    IVP_Ray_Solver_Min_Hash solver(&ray);
+    IVP_Ray_Solver_Hash60 *hash = &solver.mHash60;
+    Run1D4388__14UnkOwner1D4388P12UnkObj1D43B0(&solver, *(int *)(*(char **)(arg0 + 0x70) + 0x14));
+    int n = hash->mCount10;
+    while (n--)
+    {
+        char *top = *(char **)((char *)hash->mTop04 + 4);
+        char *info = top != 0 ? *(char **)(top + 0xC) : 0;
+        char *o = *(char **)(info + 0x10);
+        if (CollGroupsCollide__FPC9CollGroupT0(o + 0x88, *(char **)(arg0 + 0x70) + 0x88) && o != *(char **)(arg0 + 0x70) && !hit)
+        {
+            Vec3f v;
+            GetRayNormal(o, info, &v);
+            hit = 1;
+        }
+        func_0020AC30__FPv(hash);
+    }
+    return hit;
+}

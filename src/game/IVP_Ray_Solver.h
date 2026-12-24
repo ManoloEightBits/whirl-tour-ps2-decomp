@@ -58,6 +58,7 @@ public:
     char pad64[0x0C];
     u8 mField70;                   // 0x70
     IVP_Ray_Solver_Min();          // 0x001D3C80
+    IVP_Ray_Solver_Min(void *params) : IVP_Ray_Solver(params) { mField60 = 1e20f; }
     void *GetHit1D3C48();          // 0x001D3C48: &mField70 once something was hit
     f32 GetField60();              // 0x001D3C78
     virtual void Slot1();          // 0x001D43D8

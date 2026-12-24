@@ -660,7 +660,9 @@ extern "C" void SetStr27B638__FPCc(const char *);
 extern "C" void *func_001BC9D0__FPvi(void *, int);
 extern "C" int CreateAssetTable1BEB60__Fi(int);
 extern "C" int func_001BECE0(int, int, int);
-extern "C" void func_00127460();
+struct UnkTask127460;
+struct UnkWorldDb127460;
+extern "C" void CreateFonts127460(UnkTask127460 *, UnkWorldDb127460 *);
 extern "C" void InitWorldDb1285B0__FPcPi();
 extern "C" void Action127848__Fiiii();
 extern "C" void func_00183A70__FPc();
@@ -760,7 +762,7 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
         script = "data/scripts/system.ddf";
     }
     QueueAssetLoad125FA8__FiPCcii(0, script, (int)Action127848__Fiiii, db);
-    obj->mFn08 = (void *)func_00127460;
+    obj->mFn08 = (void *)CreateFonts127460;
     obj->mFn0C = (void *)CleanupWorldDb128678__FiP12UnkObj128678;
 }
 #endif
@@ -772,3 +774,81 @@ void func_00126540(int arg0, int arg1, int arg2)
     func_00183018(data_0025DC60, arg0, arg1, arg2, arg0);
 }
 #endif
+
+extern "C" {
+int FontCreate1BAAB0__FPCciiiiii(const char *, int, int, int, int, int, int);
+void FontSetPage1BABF8__FP10Font1BAB90iiiiiii(int, int, int, int, int, int, int, int);
+int CreateGameTask129370__FP14DynArray1BB0D0ii(int, int, int);
+void Nop1285A8__Fv();
+}
+
+struct UnkFontPage127460
+{
+    u16 mFirst00; // 0x00
+    u8 mField02;  // 0x02
+    u8 mField03;  // 0x03
+    int mRes04;   // 0x04
+    int mField08; // 0x08
+    int mField0C; // 0x0C
+};
+
+struct UnkFontDef127460
+{
+    char mName00[0x20];            // 0x00
+    u32 mNumPages20;               // 0x20
+    UnkFontPage127460 mPages24[2]; // 0x24
+};
+
+struct UnkFontDefs127460
+{
+    UnkFontDef127460 mDefs00[3];
+};
+
+extern const UnkFontDefs127460 data_002853A0; // "font_background", ...
+
+struct UnkWorldDb127460
+{
+    int mFlags00;   // 0x00
+    u32 mFrames04;  // 0x04
+    int mField08;   // 0x08
+    int mTask0C;    // 0x0C
+    int mField10;   // 0x10
+};
+
+struct UnkTask127460
+{
+    char pad00[8];
+    void *mFn08; // 0x08
+};
+
+// Waits until nothing is left to load and 36 frames have gone by; then creates the three fonts and the game's task.
+extern "C" void CreateFonts127460(UnkTask127460 *task, UnkWorldDb127460 *db)
+{
+    db->mFrames04++;
+    if (func_00126068() == 0 && db->mFrames04 >= 0x24)
+    {
+        UnkFontDefs127460 defs = data_002853A0;
+        int fonts[3];
+        for (u32 i = 0; i < 3; i++)
+        {
+            UnkFontDef127460 *def = &defs.mDefs00[i];
+            for (u32 j = 0; j < def->mNumPages20; j++)
+            {
+                UnkFontPage127460 *page = &def->mPages24[j];
+                if (j == 0)
+                    fonts[i] = FontCreate1BAAB0__FPCciiiiii(def->mName00, FindResourceOfType0_126280(page->mRes04), page->mRes04, page->mField02, page->mField03, page->mField08, page->mField0C);
+                else
+                    FontSetPage1BABF8__FP10Font1BAB90iiiiiii(fonts[i], page->mFirst00, FindResourceOfType0_126280(page->mRes04), page->mRes04, page->mField02, page->mField03, page->mField08, page->mField0C);
+            }
+        }
+        for (u32 k = 0; k < 3; k++)
+        {
+            if (fonts[k] != 0)
+                RequestFontSet126470(0x2710, fonts[k]);
+        }
+        db->mTask0C = CreateGameTask129370__FP14DynArray1BB0D0ii(db->mField10, db->mField08, 0);
+        do {
+            task->mFn08 = (void *)Nop1285A8__Fv;
+        } while (0);
+    }
+}

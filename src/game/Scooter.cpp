@@ -1307,7 +1307,7 @@ void func_00185458(UnkObj185458 *, int, f32);          // 0x00185458
 void TransposeMat4x41B3490(Mat4x4f_1B3490 *, const Mat4x4f_1B3490 *); // 0x001B3490
 void Mat4x4TransformPoint1B3928(void *, f32 *, int);   // 0x001B3928
 void UpdateStateMachine18FA38(void *, f32);                       // 0x0018FA38
-void func_00119210(UnkObj119210 *, f32);               // 0x00119210
+void UpdateAnimModel119210(UnkObj119210 *, f32);               // 0x00119210
 void func_001F48A0(int);                               // 0x001F48A0
 f32 GetSickMeterDec1255D8();                           // 0x001255D8
 f32 GetAdrenalineMeterDec1255F8();                     // 0x001255F8
@@ -1386,7 +1386,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
     sp44 = (f32 *)arg0->GetPtr130();
     UpdateStateMachine18FA38(arg0->mState208, fparg0);
     func_00174630((char *)arg0, fparg0);
-    func_00119210(*(UnkObj119210 **)((char *)arg0 + 0x1A0), *(f32 *)((char *)arg0 + 0x51C) * fparg0);
+    UpdateAnimModel119210(*(UnkObj119210 **)((char *)arg0 + 0x1A0), *(f32 *)((char *)arg0 + 0x51C) * fparg0);
     func_001F48A0(arg0->mField1D0);
     ((IP_RotCtrl *)arg0->mField1DC)->SetQuatFromMatrix118300(sp44);
     arg0->mAdrenaline -= GetSickMeterDec1255D8() * fparg0;

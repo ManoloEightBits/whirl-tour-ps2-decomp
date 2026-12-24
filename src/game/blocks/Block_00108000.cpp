@@ -670,3 +670,60 @@ void ParseRacer10B338(UnkParser *p, UnkRaceParams *out, char *name)
         }
     }
 }
+
+#include "game/IVP_Ray_Cast.h"
+inline IVP_Ray_Solver_Min::~IVP_Ray_Solver_Min() {}
+extern int data_00259F30;
+
+// Brings the position cache of an object up to date.
+static inline void TouchCache10AE68(char *o)
+{
+    if (*(int **)(o + 0x40) == 0)
+        *(int **)(o + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
+    (*(int **)(o + 0x40))[1]++;
+    if (*(u8 *)(o + 0x78) < 8)
+    {
+        if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
+            UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
+    }
+    int *cache = *(int **)(o + 0x40);
+    cache[1]--;
+}
+
+static inline char *GetHit10AE68(IVP_Ray_Solver_Min *solver)
+{
+    if (solver->mField60 == 1e20f)
+        return 0;
+    return (char *)&solver->mField70;
+}
+
+static inline void SetVec10AE68(Vec3f *v, f32 x, f32 y, f32 z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+// Puts a point on the ground: casts a ray down from 6.25 above it.
+int DropToGround10AE68(int, Vec3f *out, Vec3f *pos)
+{
+    UnkRay1D3CF8 ray;
+    ray.mLength20 = 25.0f;
+    ray.mFlags24 = 1;
+    SetVec10AE68(&ray.mDir10, 0.0f, -1.0f, 0.0f);
+    SetVec10AE68(&ray.mFrom00, pos->x + 0.001f, pos->y + 6.25f, pos->z + 0.0002f);
+    IVP_Ray_Solver_Min solver(&ray);
+    Run1D4388__14UnkOwner1D4388P12UnkObj1D43B0(&solver, data_00259F30);
+    Vec3f normal; // not used
+    char *hit = GetHit10AE68(&solver);
+    if (hit != 0)
+    {
+        TouchCache10AE68(*(char **)(hit + 0x10));
+        out->x = pos->x;
+        out->y = pos->y;
+        out->z = pos->z;
+        out->y += 0.25f - (*(f32 *)(hit + 0x1C) - 6.25f);
+        return 1;
+    }
+    return 0;
+}
