@@ -1221,3 +1221,18 @@ void func_0024D5B8(int x, int y, int type, int motion, int (*mv)[2][2], int (*se
     }
 }
 #endif
+
+int func_0024BE70(UnkObj24BDE0 *a, int b, int width, int height)
+{
+    UnkSub24BDE0 *s = a->mSub40;
+    int count = width * height;
+    width *= 16;
+    int v = (b & 0x0FFFFFFF) | 0x20000000;
+    height *= 16;
+    s->mFieldE0 = height;
+    s->mFieldD8 = v;
+    s->mFieldE4 = count;
+    s->mFieldDC = width;
+    s->mFieldB0 = 0;
+    return MpegDecodePicture24C1C0(a);
+}

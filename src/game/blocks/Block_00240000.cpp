@@ -476,10 +476,7 @@ void func_002435B0(u32 arg0)
     func_00243378(&data_0027E354);
 }
 
-#ifdef NON_MATCHING
-// 0x00241170: 14 of 160 words differ: the first store of the group at +0x84 comes one slot early, and the last
-// packet has its address in $v1 and the buffer in $v0 (swapped here). 1,200 store orders and the loop and pointer
-// forms of both loops and of the packet were tried. sceSifGetReg takes a u32: 0x80000000 as an int would fill
+// sceSifGetReg takes a u32: 0x80000000 as an int would fill
 // the delay slot of the call, which the game leaves empty.
 struct UnkHandler241170
 {
@@ -515,6 +512,8 @@ extern "C" void EnableDmac(int); // 0x0023A240
 extern "C" int sceSifGetReg(u32); // 0x00239D70
 extern "C" int sceSifSetReg(u32, int); // 0x00239D60
 
+#ifdef NON_MATCHING
+// 0x00241170: 7 lines of 160 differ: the order of the stores to the command block (56 moves tried).
 extern "C" void sceSifInitCmd()
 {
     int i;
@@ -525,11 +524,11 @@ extern "C" void sceSifInitCmd()
         return;
     }
     data_0027E2FC = 1;
+    ((UnkCmd241170 *)data_002B8A98)->mField10 = 0x20;
     ((UnkCmd241170 *)data_002B8A98)->mField00 = (void *)((u32)data_002B89C0 | 0x20000000);
     ((UnkCmd241170 *)data_002B8A98)->mField04 = (void *)((u32)data_002B8A40 | 0x20000000);
     ((UnkCmd241170 *)data_002B8A98)->mField08 = 0;
     ((UnkCmd241170 *)data_002B8A98)->mField0C = data_002B8AC0;
-    ((UnkCmd241170 *)data_002B8A98)->mField10 = 0x20;
     ((UnkCmd241170 *)data_002B8A98)->mField14 = 0;
     ((UnkCmd241170 *)data_002B8A98)->mField18 = 0;
     ((UnkCmd241170 *)data_002B8A98)->mField1C = data_002B8BC0;

@@ -1607,3 +1607,35 @@ void func_0023A510(int event, int size, UnkTty23A510 *tty)
         break;
     }
 }
+
+s64 func_002389A0(s64 value)
+{
+    union { s64 whole; int half[2]; } out;
+    int high = ((int)(value >> 32) & 0x7FF00000) - 0x3400000;
+    if (high > 0)
+    {
+        out.half[1] = high;
+        out.half[0] = 0;
+    }
+    else
+    {
+        high = -high >> 20;
+        if (high < 20)
+        {
+            out.half[1] = 0x80000 >> high;
+            out.half[0] = 0;
+        }
+        else
+        {
+            int low;
+            out.half[1] = 0;
+            high -= 20;
+            if (high < 31)
+                low = 1 << (31 - high);
+            else
+                low = 1;
+            out.half[0] = low;
+        }
+    }
+    return out.whole;
+}

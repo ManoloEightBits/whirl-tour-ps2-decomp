@@ -773,6 +773,13 @@ def build_all(function, sources):
         return list(pool.map(function, sources))
 
 
+def cut_short(tail, end, function_starts):
+    """True if the game has code between the end of a function and the next 8-byte boundary that is not its own.
+
+    An assembler function may start there without the compiler's alignment (0x00231624), so a known start is fine."""
+    return any(tail) and end not in function_starts
+
+
 def compare(obj_path, game, game_base, addresses, verbose, found=None):
     """Compare each function in the object with the game. Returns (bytes, functions, problems, unchecked_total).
 
@@ -787,6 +794,7 @@ def compare(obj_path, game, game_base, addresses, verbose, found=None):
     funcs = sorted((value, size, name) for name, value, size, kind, shndx in symbols
                    if shndx == text_index and kind == STT_FUNC)
     starts = [value for value, _, _ in funcs] + [len(code)]
+    function_starts = set(addresses.values())
     matched, count, problems, unchecked_total = 0, 0, [], 0
     for i, (start, size, name) in enumerate(funcs):
         end = start + size if size else starts[i + 1]
@@ -830,7 +838,7 @@ def compare(obj_path, game, game_base, addresses, verbose, found=None):
                 diffs.append('    +0x%03x  ours %08X  game %08X' % (pos - start, ours, theirs))
         note = ', %d linker fields unchecked' % unchecked if unchecked else ''
         tail = game[offset + end - start:offset + ((end - start + 7) & ~7)]
-        if not diffs and any(tail):
+        if not diffs and cut_short(tail, address + end - start, function_starts):
             problems.append('%s: matches as far as it goes, but the game has more code after 0x%08X'
                             % (name, address + end - start))
             continue

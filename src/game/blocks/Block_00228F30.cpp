@@ -76,10 +76,10 @@ short func_00229400(UnkObj2293F8 *arg0)
 
 struct UnkFloatInfo22B458
 {
-    int mKind00;   // 0x00
+    u32 mKind00;   // 0x00: 0 and 1 not a number, 2 zero, 3 number, 4 infinity
     u32 mSign04;   // 0x04
     int mExp08;    // 0x08
-    int mMant0C;   // 0x0C
+    u32 mMant0C;   // 0x0C
 };
 
 void UnpackFloat22B458(u32 *arg0, UnkFloatInfo22B458 *arg1)
@@ -132,29 +132,6 @@ void PackDoubleParts22AB68(int arg0, int arg1, int arg2, s64 arg3)
 
 void *malloc(unsigned int);
 
-#ifdef NON_MATCHING
-// 0x0022BD58: 25 of 33 words differ
-int __fixsfsi(float arg0)
-{
-    UnkFloatInfo22B458 info;
-    float in = arg0;
-    UnpackFloat22B458((u32 *)&in, &info);
-    if (info.mKind00 <= 2)
-        return 0;
-    if (info.mKind00 != 4)
-    {
-        if (info.mExp08 >= 0)
-        {
-            if (info.mExp08 >= 0x1F)
-                return info.mSign04 != 0 ? 0x80000000 : 0x7FFFFFFF;
-            int t = info.mMant0C >> (0x1E - info.mExp08);
-            return info.mSign04 != 0 ? -t : t;
-        }
-        return 0;
-    }
-    return info.mSign04 != 0 ? 0x80000000 : 0x7FFFFFFF;
-}
-#endif
 
 extern void (*data_0027C108)();
 extern char *(*data_0027C10C)();
@@ -318,7 +295,15 @@ int func_00229408(u32 arg0, UnkRange229408 *arg1)
 }
 #endif
 
-int func_0022A0C8(UnkFloatInfo22B458 *, UnkFloatInfo22B458 *, UnkFloatInfo22B458 *);
+struct UnkDoubleInfo22A028
+{
+    u32 mKind00; // 0 and 1 not a number, 2 zero, 3 number, 4 infinity
+    u32 mSign04;
+    int mExp08;
+    u64 mMant10;
+};
+
+UnkDoubleInfo22A028 *func_0022A0C8(UnkDoubleInfo22A028 *, UnkDoubleInfo22A028 *, UnkDoubleInfo22A028 *); // 0x0022A0C8
 
 double func_0022A308(double arg0, double arg1)
 {
@@ -343,46 +328,749 @@ double func_0022A360(double arg0, double arg1)
     return ((double (*)(int *))PackDouble229EF8)(((int *(*)(DblInfo *, DblInfo *, DblInfo *))func_0022A0C8)(&a, &b, &c));
 }
 
-struct DblCmpInfo22A7D8
-{
-    u32 cls;
-    int sign;
-    int exp;
-    int pad;
-    u64 frac;
-};
+static inline int IsNanKind22A028(u32 kind) { return kind == 0 || kind == 1; }
+static inline int IsZeroKind22A028(u32 kind) { return kind == 2; }
+static inline int IsInfinityKind22A028(u32 kind) { return kind == 4; }
 
-#ifdef NON_MATCHING
-int func_0022A7D8(DblCmpInfo22A7D8 *a, DblCmpInfo22A7D8 *b)
+#define UNPACK_DOUBLE_22A028(value, info) ((void (*)(double *, UnkDoubleInfo22A028 *))UnpackDouble22A028)(value, info)
+
+int __fixsfsi(float arg0)
 {
-    if (a->cls < 2U || b->cls < 2U)
-        return 1;
-    if ((a->cls ^ 4) == 0)
-    {
-        if ((b->cls ^ 4) == 0)
-            return b->sign - a->sign;
-        return (a->sign != 0) ? -1 : 1;
-    }
-    if ((b->cls ^ 4) == 0)
-        return (b->sign != 0) ? 1 : -1;
-    if ((a->cls ^ 2) == 0)
-    {
-        if ((b->cls ^ 2) != 0)
-            return (b->sign != 0) ? 1 : -1;
+    UnkFloatInfo22B458 info;
+    float in = arg0;
+    UnpackFloat22B458((u32 *)&in, &info);
+    if (IsZeroKind22A028(info.mKind00))
         return 0;
+    if (IsNanKind22A028(info.mKind00))
+        return 0;
+    if (IsInfinityKind22A028(info.mKind00))
+        return info.mSign04 ? 0x80000000 : 0x7FFFFFFF;
+    if (info.mExp08 < 0)
+        return 0;
+    if (info.mExp08 > 30)
+        return info.mSign04 ? 0x80000000 : 0x7FFFFFFF;
+    int value = info.mMant0C >> (30 - info.mExp08);
+    return info.mSign04 ? -value : value;
+}
+
+u32 func_0022BDE8(float arg0)
+{
+    UnkFloatInfo22B458 info;
+    float in = arg0;
+    UnpackFloat22B458((u32 *)&in, &info);
+    if (IsZeroKind22A028(info.mKind00))
+        return 0;
+    if (IsNanKind22A028(info.mKind00))
+        return 0;
+    if (info.mSign04)
+        return 0;
+    if (IsInfinityKind22A028(info.mKind00))
+        return 0xFFFFFFFF;
+    if (info.mExp08 < 0)
+        return 0;
+    if (info.mExp08 > 31)
+        return 0xFFFFFFFF;
+    else if (info.mExp08 > 30)
+        return info.mMant0C << (info.mExp08 - 30);
+    else
+        return info.mMant0C >> (30 - info.mExp08);
+}
+
+int func_0022A9F8(double arg0)
+{
+    UnkDoubleInfo22A028 info;
+    double in = arg0;
+    UNPACK_DOUBLE_22A028(&in, &info);
+    if (IsZeroKind22A028(info.mKind00))
+        return 0;
+    if (IsNanKind22A028(info.mKind00))
+        return 0;
+    if (IsInfinityKind22A028(info.mKind00))
+        return info.mSign04 ? 0x80000000 : 0x7FFFFFFF;
+    if (info.mExp08 < 0)
+        return 0;
+    if (info.mExp08 > 30)
+        return info.mSign04 ? 0x80000000 : 0x7FFFFFFF;
+    int value = info.mMant10 >> (60 - info.mExp08);
+    return info.mSign04 ? -value : value;
+}
+
+u32 func_0022AA90(double arg0)
+{
+    UnkDoubleInfo22A028 info;
+    double in = arg0;
+    UNPACK_DOUBLE_22A028(&in, &info);
+    if (IsZeroKind22A028(info.mKind00))
+        return 0;
+    if (IsNanKind22A028(info.mKind00))
+        return 0;
+    if (info.mSign04)
+        return 0;
+    if (IsInfinityKind22A028(info.mKind00))
+        return 0xFFFFFFFF;
+    if (info.mExp08 < 0)
+        return 0;
+    if (info.mExp08 > 31)
+        return 0xFFFFFFFF;
+    else if (info.mExp08 > 60)
+        return info.mMant10 << (info.mExp08 - 60);
+    else
+        return info.mMant10 >> (60 - info.mExp08);
+}
+
+float func_0022BEB8(int, int, int, int); // 0x0022BEB8
+
+extern "C" float dptofp(double arg0)
+{
+    UnkDoubleInfo22A028 info;
+    double in = arg0;
+    UNPACK_DOUBLE_22A028(&in, &info);
+    int mant = info.mMant10 >> 30;
+    if (info.mMant10 & 0x3FFFFFFF)
+        mant |= 1;
+    return func_0022BEB8(info.mKind00, info.mSign04, info.mExp08, mant);
+}
+
+extern "C" double fptodp(float arg0)
+{
+    UnkFloatInfo22B458 info;
+    float in = arg0;
+    UnpackFloat22B458((u32 *)&in, &info);
+    return ((double (*)(int, int, int, s64))PackDoubleParts22AB68)(info.mKind00, info.mSign04, info.mExp08, (u64)info.mMant0C << 30);
+}
+
+extern UnkDoubleInfo22A028 data_002B4CD0;
+
+static inline UnkDoubleInfo22A028 *Multiply22A3C8(UnkDoubleInfo22A028 *a, UnkDoubleInfo22A028 *b, UnkDoubleInfo22A028 *out)
+{
+    u64 low = 0;
+    u64 high = 0;
+    if (IsNanKind22A028(a->mKind00))
+    {
+        a->mSign04 = a->mSign04 != b->mSign04;
+        return a;
     }
-    if ((b->cls ^ 2) == 0)
-        return (a->sign == 0) ? 1 : -1;
-    if (a->sign != b->sign)
-        return (a->sign != 0) ? -1 : 1;
-    if (a->exp > b->exp)
-        return (a->sign != 0) ? -1 : 1;
-    if (a->exp < b->exp)
-        return (a->sign != 0) ? 1 : -1;
-    if (a->frac > b->frac)
-        return (a->sign != 0) ? -1 : 1;
-    if (a->frac < b->frac)
-        return (a->sign != 0) ? 1 : -1;
+    if (IsNanKind22A028(b->mKind00))
+    {
+        b->mSign04 = a->mSign04 != b->mSign04;
+        return b;
+    }
+    if (IsInfinityKind22A028(a->mKind00))
+    {
+        if (IsZeroKind22A028(b->mKind00))
+            return &data_002B4CD0;
+        a->mSign04 = a->mSign04 != b->mSign04;
+        return a;
+    }
+    if (IsInfinityKind22A028(b->mKind00))
+    {
+        if (IsZeroKind22A028(a->mKind00))
+            return &data_002B4CD0;
+        b->mSign04 = a->mSign04 != b->mSign04;
+        return b;
+    }
+    if (IsZeroKind22A028(a->mKind00))
+    {
+        a->mSign04 = a->mSign04 != b->mSign04;
+        return a;
+    }
+    if (IsZeroKind22A028(b->mKind00))
+    {
+        b->mSign04 = a->mSign04 != b->mSign04;
+        return b;
+    }
+    {
+        u64 aLow = a->mMant10 & 0xFFFFFFFF;
+        u64 aHigh = a->mMant10 >> 32;
+        u64 bLow = b->mMant10 & 0xFFFFFFFF;
+        u64 bHigh = b->mMant10 >> 32;
+        u64 lowLow = bLow * aLow;
+        u64 highLow = bHigh * aLow;
+        u64 lowHigh = bLow * aHigh;
+        u64 highHigh = bHigh * aHigh;
+        u64 carry = 0;
+        u64 middle = highLow + lowHigh;
+        if (middle < highLow)
+            carry += (u64)1 << 32;
+        u64 shifted = middle << 32;
+        u64 sum = lowLow + shifted;
+        if (sum < lowLow)
+            carry += 1;
+        carry += ((middle >> 32) & 0xFFFFFFFF) + highHigh;
+        high = carry;
+        low = sum;
+    }
+    out->mExp08 = a->mExp08 + b->mExp08;
+    out->mSign04 = a->mSign04 != b->mSign04;
+    out->mExp08 += 4;
+    while (high >= (u64)1 << 61)
+    {
+        out->mExp08++;
+        if (high & 1)
+        {
+            low >>= 1;
+            low |= (u64)1 << 63;
+        }
+        high >>= 1;
+    }
+    while (high < (u64)1 << 60)
+    {
+        out->mExp08--;
+        high <<= 1;
+        if (low & ((u64)1 << 63))
+            high |= 1;
+        low <<= 1;
+    }
+    if ((high & 0xFF) == 0x80)
+    {
+        if (high & 0x100)
+            high += 0x80;
+        else if (low)
+            high += 0x80;
+    }
+    do { out->mMant10 = high; } while (0);
+    out->mKind00 = 3;
+    return out;
+}
+
+extern "C" double dpmul(double arg0, double arg1)
+{
+    UnkDoubleInfo22A028 a;
+    UnkDoubleInfo22A028 b;
+    UnkDoubleInfo22A028 out;
+    double x = arg0;
+    double y = arg1;
+    UNPACK_DOUBLE_22A028(&x, &a);
+    UNPACK_DOUBLE_22A028(&y, &b);
+    return ((double (*)(UnkDoubleInfo22A028 *))PackDouble229EF8)(Multiply22A3C8(&a, &b, &out));
+}
+
+static inline UnkDoubleInfo22A028 *Divide22A670(UnkDoubleInfo22A028 *a, UnkDoubleInfo22A028 *b)
+{
+    u64 bit;
+    u64 numerator;
+    u64 denominator;
+    u64 quotient;
+    if (IsNanKind22A028(a->mKind00))
+        return a;
+    if (IsNanKind22A028(b->mKind00))
+        return b;
+    a->mSign04 = a->mSign04 ^ b->mSign04;
+    if (IsInfinityKind22A028(a->mKind00) || IsZeroKind22A028(a->mKind00))
+    {
+        if (a->mKind00 == b->mKind00)
+            return &data_002B4CD0;
+        return a;
+    }
+    if (IsInfinityKind22A028(b->mKind00))
+    {
+        a->mMant10 = 0;
+        a->mExp08 = 0;
+        return a;
+    }
+    if (IsZeroKind22A028(b->mKind00))
+    {
+        a->mKind00 = 4;
+        return a;
+    }
+    a->mExp08 = a->mExp08 - b->mExp08;
+    numerator = a->mMant10;
+    denominator = b->mMant10;
+    if (numerator < denominator)
+    {
+        numerator *= 2;
+        a->mExp08--;
+    }
+    bit = (u64)1 << 60;
+    quotient = 0;
+    while (bit)
+    {
+        if (numerator >= denominator)
+        {
+            quotient |= bit;
+            numerator -= denominator;
+        }
+        bit >>= 1;
+        numerator *= 2;
+    }
+    if ((quotient & 0xFF) == 0x80)
+    {
+        if (quotient & 0x100)
+            quotient += 0x80;
+        else if (numerator)
+            quotient += 0x80;
+    }
+    a->mMant10 = quotient;
+    return a;
+}
+
+extern "C" double dpdiv(double arg0, double arg1)
+{
+    UnkDoubleInfo22A028 a;
+    UnkDoubleInfo22A028 b;
+    double x = arg0;
+    double y = arg1;
+    UNPACK_DOUBLE_22A028(&x, &a);
+    UNPACK_DOUBLE_22A028(&y, &b);
+    return ((double (*)(UnkDoubleInfo22A028 *))PackDouble229EF8)(Divide22A670(&a, &b));
+}
+
+extern UnkFloatInfo22B458 data_002B4CE8;
+int func_0022B348(UnkFloatInfo22B458 *); // 0x0022B348
+
+static inline UnkFloatInfo22B458 *Multiply22B7E0(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b, UnkFloatInfo22B458 *out)
+{
+    u32 low = 0;
+    u32 high = 0;
+    if (IsNanKind22A028(a->mKind00))
+    {
+        a->mSign04 = a->mSign04 != b->mSign04;
+        return a;
+    }
+    if (IsNanKind22A028(b->mKind00))
+    {
+        b->mSign04 = a->mSign04 != b->mSign04;
+        return b;
+    }
+    if (IsInfinityKind22A028(a->mKind00))
+    {
+        if (IsZeroKind22A028(b->mKind00))
+            return &data_002B4CE8;
+        a->mSign04 = a->mSign04 != b->mSign04;
+        return a;
+    }
+    if (IsInfinityKind22A028(b->mKind00))
+    {
+        if (IsZeroKind22A028(a->mKind00))
+            return &data_002B4CE8;
+        b->mSign04 = a->mSign04 != b->mSign04;
+        return b;
+    }
+    if (IsZeroKind22A028(a->mKind00))
+    {
+        a->mSign04 = a->mSign04 != b->mSign04;
+        return a;
+    }
+    if (IsZeroKind22A028(b->mKind00))
+    {
+        b->mSign04 = a->mSign04 != b->mSign04;
+        return b;
+    }
+    u64 product = (u64)a->mMant0C * b->mMant0C;
+    high = product >> 32;
+    low = product;
+    out->mExp08 = a->mExp08 + b->mExp08;
+    out->mSign04 = a->mSign04 != b->mSign04;
+    out->mExp08 += 2;
+    while (high >= (u32)1 << 31)
+    {
+        out->mExp08++;
+        if (high & 1)
+        {
+            low >>= 1;
+            low |= (u32)1 << 31;
+        }
+        high >>= 1;
+    }
+    while (high < (u32)1 << 30)
+    {
+        out->mExp08--;
+        high <<= 1;
+        if (low & ((u32)1 << 31))
+            high |= 1;
+        low <<= 1;
+    }
+    if ((high & 0x7F) == 0x40)
+    {
+        if (high & 0x80)
+            high += 0x40;
+        else if (low)
+            high += 0x40;
+    }
+    out->mMant0C = high;
+    out->mKind00 = 3;
+    return out;
+}
+
+float func_0022B7E0(float arg0, float arg1)
+{
+    UnkFloatInfo22B458 a;
+    UnkFloatInfo22B458 b;
+    UnkFloatInfo22B458 out;
+    float x = arg0;
+    float y = arg1;
+    UnpackFloat22B458((u32 *)&x, &a);
+    UnpackFloat22B458((u32 *)&y, &b);
+    return ((float (*)(UnkFloatInfo22B458 *))func_0022B348)(Multiply22B7E0(&a, &b, &out));
+}
+
+static inline UnkFloatInfo22B458 *Divide22B9D8(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b)
+{
+    u32 bit;
+    u32 numerator;
+    u32 denominator;
+    u32 quotient;
+    if (IsNanKind22A028(a->mKind00))
+        return a;
+    if (IsNanKind22A028(b->mKind00))
+        return b;
+    a->mSign04 = a->mSign04 ^ b->mSign04;
+    if (IsInfinityKind22A028(a->mKind00) || IsZeroKind22A028(a->mKind00))
+    {
+        if (a->mKind00 == b->mKind00)
+            return &data_002B4CE8;
+        return a;
+    }
+    if (IsInfinityKind22A028(b->mKind00))
+    {
+        a->mMant0C = 0;
+        a->mExp08 = 0;
+        return a;
+    }
+    if (IsZeroKind22A028(b->mKind00))
+    {
+        a->mKind00 = 4;
+        return a;
+    }
+    a->mExp08 = a->mExp08 - b->mExp08;
+    numerator = a->mMant0C;
+    denominator = b->mMant0C;
+    if (numerator < denominator)
+    {
+        numerator *= 2;
+        a->mExp08--;
+    }
+    bit = (u32)1 << 30;
+    quotient = 0;
+    while (bit)
+    {
+        if (numerator >= denominator)
+        {
+            quotient |= bit;
+            numerator -= denominator;
+        }
+        bit >>= 1;
+        numerator *= 2;
+    }
+    if ((quotient & 0x7F) == 0x40)
+    {
+        if (quotient & 0x80)
+            quotient += 0x40;
+        else if (numerator)
+            quotient += 0x40;
+    }
+    a->mMant0C = quotient;
+    return a;
+}
+
+float func_0022B9D8(float arg0, float arg1)
+{
+    UnkFloatInfo22B458 a;
+    UnkFloatInfo22B458 b;
+    float x = arg0;
+    float y = arg1;
+    UnpackFloat22B458((u32 *)&x, &a);
+    UnpackFloat22B458((u32 *)&y, &b);
+    return ((float (*)(UnkFloatInfo22B458 *))func_0022B348)(Divide22B9D8(&a, &b));
+}
+
+UnkFloatInfo22B458 *func_0022B4E8(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b, UnkFloatInfo22B458 *out)
+{
+    int aExp;
+    int bExp;
+    u32 aMant;
+    u32 bMant;
+    if (IsNanKind22A028(a->mKind00))
+        return a;
+    if (IsNanKind22A028(b->mKind00))
+        return b;
+    if (IsInfinityKind22A028(a->mKind00))
+    {
+        if (IsInfinityKind22A028(b->mKind00) && a->mSign04 != b->mSign04)
+            return &data_002B4CE8;
+        return a;
+    }
+    if (IsInfinityKind22A028(b->mKind00))
+        return b;
+    if (IsZeroKind22A028(b->mKind00))
+    {
+        if (IsZeroKind22A028(a->mKind00))
+        {
+            *out = *a;
+            out->mSign04 = a->mSign04 & b->mSign04;
+            return out;
+        }
+        return a;
+    }
+    if (IsZeroKind22A028(a->mKind00))
+        return b;
+    aExp = a->mExp08;
+    bExp = b->mExp08;
+    aMant = a->mMant0C;
+    bMant = b->mMant0C;
+    int distance = aExp - bExp;
+    if (distance < 0)
+        distance = -distance;
+    if (distance < 32)
+    {
+        while (aExp > bExp)
+        {
+            bExp++;
+            bMant = (bMant & 1) | (bMant >> 1);
+        }
+        while (bExp > aExp)
+        {
+            aExp++;
+            aMant = (aMant & 1) | (aMant >> 1);
+        }
+    }
+    else
+    {
+        if (aExp > bExp)
+        {
+            bMant = 0;
+        }
+        else
+        {
+            aExp = bExp;
+            aMant = 0;
+        }
+    }
+    if (a->mSign04 != b->mSign04)
+    {
+        int sum;
+        if (a->mSign04)
+            sum = -aMant + bMant;
+        else
+            sum = aMant - bMant;
+        if (sum >= 0)
+        {
+            out->mSign04 = 0;
+            out->mExp08 = aExp;
+            out->mMant0C = sum;
+        }
+        else
+        {
+            out->mSign04 = 1;
+            out->mExp08 = aExp;
+            out->mMant0C = -sum;
+        }
+        while (out->mMant0C < 0x40000000 && out->mMant0C)
+        {
+            out->mMant0C <<= 1;
+            out->mExp08--;
+        }
+    }
+    else
+    {
+        out->mSign04 = a->mSign04;
+        out->mExp08 = aExp;
+        out->mMant0C = aMant + bMant;
+    }
+    out->mKind00 = 3;
+    if (out->mMant0C >= 0x80000000)
+    {
+        out->mMant0C = (out->mMant0C & 1) | (out->mMant0C >> 1);
+        out->mExp08++;
+    }
+    return out;
+}
+
+UnkDoubleInfo22A028 *func_0022A0C8(UnkDoubleInfo22A028 *a, UnkDoubleInfo22A028 *b, UnkDoubleInfo22A028 *out)
+{
+    int aExp;
+    int bExp;
+    u64 aMant;
+    u64 bMant;
+    if (IsNanKind22A028(a->mKind00))
+        return a;
+    if (IsNanKind22A028(b->mKind00))
+        return b;
+    if (IsInfinityKind22A028(a->mKind00))
+    {
+        if (IsInfinityKind22A028(b->mKind00) && a->mSign04 != b->mSign04)
+            return &data_002B4CD0;
+        return a;
+    }
+    if (IsInfinityKind22A028(b->mKind00))
+        return b;
+    if (IsZeroKind22A028(b->mKind00))
+    {
+        if (IsZeroKind22A028(a->mKind00))
+        {
+            *out = *a;
+            out->mSign04 = a->mSign04 & b->mSign04;
+            return out;
+        }
+        return a;
+    }
+    if (IsZeroKind22A028(a->mKind00))
+        return b;
+    aExp = a->mExp08;
+    bExp = b->mExp08;
+    aMant = a->mMant10;
+    bMant = b->mMant10;
+    int distance = aExp - bExp;
+    if (distance < 0)
+        distance = -distance;
+    if (distance < 64)
+    {
+        while (aExp > bExp)
+        {
+            bExp++;
+            bMant = (bMant & 1) | (bMant >> 1);
+        }
+        while (bExp > aExp)
+        {
+            aExp++;
+            aMant = (aMant & 1) | (aMant >> 1);
+        }
+    }
+    else
+    {
+        if (aExp > bExp)
+        {
+            bMant = 0;
+        }
+        else
+        {
+            aExp = bExp;
+            aMant = 0;
+        }
+    }
+    if (a->mSign04 != b->mSign04)
+    {
+        s64 sum;
+        if (a->mSign04)
+            sum = -aMant + bMant;
+        else
+            sum = aMant - bMant;
+        if (sum >= 0)
+        {
+            out->mSign04 = 0;
+            out->mExp08 = aExp;
+            out->mMant10 = sum;
+        }
+        else
+        {
+            out->mSign04 = 1;
+            out->mExp08 = aExp;
+            out->mMant10 = -sum;
+        }
+        while (out->mMant10 < ((u64)1 << 60) && out->mMant10)
+        {
+            out->mMant10 <<= 1;
+            out->mExp08--;
+        }
+    }
+    else
+    {
+        out->mSign04 = a->mSign04;
+        out->mExp08 = aExp;
+        out->mMant10 = aMant + bMant;
+    }
+    out->mKind00 = 3;
+    if (out->mMant10 >= ((u64)1 << 61))
+    {
+        out->mMant10 = (out->mMant10 & 1) | (out->mMant10 >> 1);
+        out->mExp08++;
+    }
+    return out;
+}
+
+int func_0022BB38(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b)
+{
+    if (IsNanKind22A028(a->mKind00) || IsNanKind22A028(b->mKind00))
+        return 1;
+    if (IsInfinityKind22A028(a->mKind00))
+    {
+        if (IsInfinityKind22A028(b->mKind00))
+            return b->mSign04 - a->mSign04;
+        return a->mSign04 ? -1 : 1;
+    }
+    if (IsInfinityKind22A028(b->mKind00))
+        return b->mSign04 ? 1 : -1;
+    if (IsZeroKind22A028(a->mKind00))
+    {
+        if (IsZeroKind22A028(b->mKind00))
+            return 0;
+        return !b->mSign04 ? -1 : 1;
+    }
+    if (IsZeroKind22A028(b->mKind00))
+        return a->mSign04 ? -1 : 1;
+    if (a->mSign04 != b->mSign04)
+        return a->mSign04 ? -1 : 1;
+    if (a->mExp08 > b->mExp08)
+        return a->mSign04 ? -1 : 1;
+    if (a->mExp08 < b->mExp08)
+        return a->mSign04 ? 1 : -1;
+    if (a->mMant0C > b->mMant0C)
+        return a->mSign04 ? -1 : 1;
+    if (a->mMant0C < b->mMant0C)
+        return a->mSign04 ? 1 : -1;
     return 0;
 }
-#endif
+
+int func_0022A7D8(UnkDoubleInfo22A028 *a, UnkDoubleInfo22A028 *b)
+{
+    if (IsNanKind22A028(a->mKind00) || IsNanKind22A028(b->mKind00))
+        return 1;
+    if (IsInfinityKind22A028(a->mKind00))
+    {
+        if (IsInfinityKind22A028(b->mKind00))
+            return b->mSign04 - a->mSign04;
+        return a->mSign04 ? -1 : 1;
+    }
+    if (IsInfinityKind22A028(b->mKind00))
+        return b->mSign04 ? 1 : -1;
+    if (IsZeroKind22A028(a->mKind00))
+    {
+        if (IsZeroKind22A028(b->mKind00))
+            return 0;
+        return !b->mSign04 ? -1 : 1;
+    }
+    if (IsZeroKind22A028(b->mKind00))
+        return a->mSign04 ? -1 : 1;
+    if (a->mSign04 != b->mSign04)
+        return a->mSign04 ? -1 : 1;
+    if (a->mExp08 > b->mExp08)
+        return a->mSign04 ? -1 : 1;
+    if (a->mExp08 < b->mExp08)
+        return a->mSign04 ? 1 : -1;
+    if (a->mMant10 > b->mMant10)
+        return a->mSign04 ? -1 : 1;
+    if (a->mMant10 < b->mMant10)
+        return a->mSign04 ? 1 : -1;
+    return 0;
+}
+
+float func_0022BCA0(int value)
+{
+    UnkFloatInfo22B458 info;
+    info.mKind00 = 3;
+    info.mSign04 = value < 0;
+    if (value == 0)
+    {
+        info.mKind00 = 2;
+    }
+    else
+    {
+        info.mExp08 = 30;
+        if (info.mSign04)
+        {
+            if (value == (int)0x80000000)
+                return -2147483648.0f;
+            info.mMant0C = -value;
+        }
+        else
+        {
+            info.mMant0C = value;
+        }
+        while (info.mMant0C < 0x40000000)
+        {
+            info.mMant0C <<= 1;
+            info.mExp08--;
+        }
+    }
+    return ((float (*)(UnkFloatInfo22B458 *))func_0022B348)(&info);
+}

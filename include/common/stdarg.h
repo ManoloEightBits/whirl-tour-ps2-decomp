@@ -5,7 +5,7 @@
 typedef char *va_list;
 
 #define va_start(AP, LASTARG) \
-    ((AP) = (va_list)((char *)__builtin_next_arg(LASTARG) - ((8 - __builtin_args_info(0)) * 8)))
+    ((AP) = (va_list)((char *)__builtin_next_arg(LASTARG) - ((8 - __builtin_args_info(2)) * 8)))
 
 #define va_end(AP) ((void)0)
 

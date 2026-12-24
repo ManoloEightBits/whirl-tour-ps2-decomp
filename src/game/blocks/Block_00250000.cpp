@@ -1293,8 +1293,8 @@ extern int data_002BAF10;
 extern int data_002BAF14;
 extern int data_002BAF18;
 
-// 0x00252218: 11 lines of 112 differ since func_0023A240 returns int.
 #ifdef NON_MATCHING
+// 0x00252218: 11 lines of 112 differ, only registers and one store.
 void func_00252218(int arg0, int arg1)
 {
     data_002BAF18 = arg1 / 1023 + 1;

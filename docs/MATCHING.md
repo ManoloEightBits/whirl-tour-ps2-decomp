@@ -1334,3 +1334,15 @@ From the nineteenth round:
   A constant set in the slot of a plain `bne` and used on one path only is a variable set before the `if` (`int field = 1;`, 91 lines to 19).
 - **`movz x,$zero,cond` with a 1 already in a register:** `x = cond ? 1 : 0;`; `x = cond != 0;` gives `sltu` (`0x0024D5B8`).
 - **Changing the type of a global in a file changes the functions already matched there:** `cond ? (int)a : (int)b` is not `(int)(cond ? a : b)` (`0x00251418`).
+
+From the twentieth round:
+
+- **Software floating point (`0x00229EF8`..`0x0022BEE8`):** write it with small inline helpers that test the kind (`kind == 0 || kind == 1` gives `sltiu 2`, `== 2` and `== 4`
+  give `xori`), unsigned fields, early returns, and an inline worker that returns the result struct to a wrapper that packs it. One text serves both precisions.
+- **Nest the second test (`if (a) { if (b) return x; return y; }`)**, not `if (a && b) return x; if (a) return y;`: the second form tests `a` again (`0x0022BB38`).
+- **`return v ? 1 : -1` merged with an identical one elsewhere:** `return !v ? -1 : 1` keeps the copy (`movn` instead of `movz`, `0x0022A7D8`).
+- **Two halves of a product with their registers swapped:** store the high half first (`high = p >> 32; low = p;`, `0x0022B7E0`, 23 lines to 0).
+- **`do { x = y; } while (0);` around one store** moves it before the constant of the next one (`dpmul`, last 4 lines).
+- **A 128-bit store to a hardware register without `volatile`** goes in the delay slot of the loop (`0x00245998`).
+- **Two functions of one named argument matched with a wrong `va_start`:** with two or three the address is 8 or 16 bytes off; the count is `__builtin_args_info(2)`.
+- **Do not run `check_nonmatching_build.py` beside `check_all.py`:** the second already runs the first, both write `build/NON_MATCHING/`, and files fail at random with parse errors.

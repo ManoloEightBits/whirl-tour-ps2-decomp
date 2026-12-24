@@ -134,6 +134,11 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(verify.li64_steps(0xffff0000), [('ori', 0xffff), ('dsll', 16)])
         self.assertEqual(verify.li64_steps(0xffffffff), [('ori', 0xffff), ('dsll', 16), ('ori', 0xffff)])
 
+    def test_code_after_a_function_is_its_own_unless_another_starts_there(self):
+        self.assertTrue(verify.cut_short(b'\x07\x00\x82\x30', 0x100004, {0x100000}))
+        self.assertFalse(verify.cut_short(b'\x07\x00\x82\x30', 0x100004, {0x100000, 0x100004}))
+        self.assertFalse(verify.cut_short(b'\0\0\0\0', 0x100004, set()))
+
     def test_helper_variants_split_and_rename(self):
         self.assertEqual(helper_variants.split_bodies('    a;\n---\n    b;\n    c;\n'), ['    a;', '    b;\n    c;'])
         self.assertEqual(helper_variants.rename('Near(x) + NearBy(y)', 'Near', 2), 'Near_2(x) + NearBy(y)')

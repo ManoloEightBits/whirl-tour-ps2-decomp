@@ -1094,3 +1094,34 @@ f32 func_00247E90(f32 x, f32 y)
     return x;
 }
 #endif
+
+int func_00245998(s128 *data, int count)
+{
+    int sent = 0;
+    while (count--)
+    {
+        if (*(volatile int *)0x10003800 & 0x10000000)
+            return sent;
+        *(s128 *)0x10004000 = *data++;
+        sent++;
+    }
+    return sent;
+}
+
+int func_00245D20(s128 *data, int count)
+{
+    int sent = 0;
+    while (count--)
+    {
+        if (*(volatile int *)0x10003C00 & 0x10000000)
+            return sent;
+        *(s128 *)0x10005000 = *data++;
+        sent++;
+    }
+    return sent;
+}
+
+int func_00245AE8()
+{
+    return *(volatile int *)0x10003C20;
+}

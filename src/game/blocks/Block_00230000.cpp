@@ -374,3 +374,55 @@ again:
         } while (sc != 0);
     }
 }
+
+extern char data_002AE741[]; // the character classes, from character 0
+
+static inline int Lower231570(int c)
+{
+    return (data_002AE741[c] & 1) ? c + 0x20 : c;
+}
+
+int func_00231570(const char *first, const char *second)
+{
+    while (*first != 0 && Lower231570(*first) == Lower231570(*second))
+    {
+        first++;
+        second++;
+    }
+    return Lower231570(*(const u8 *)first) - Lower231570(*(const u8 *)second);
+}
+#include "common/stdarg.h"
+
+int func_0022FC38(UnkReent *reent, const char *format, ...)
+{
+    va_list ap;
+    va_start(ap, format);
+    return func_00233598(reent, *(void **)((char *)reent + 8), (int)format, (int)ap);
+}
+
+struct UnkStringFile231298
+{
+    char *mNext00;
+    int mField04;
+    int mRoom08;
+    s16 mFlags0C;
+    s16 mField0E;
+    char *mBuffer10;
+    int mSize14;
+    char pad18[0x3C];
+    int mReent54;
+};
+
+int func_00231298(int reent, char *out, const char *format, ...)
+{
+    UnkStringFile231298 file;
+    va_list ap;
+    file.mReent54 = reent;
+    file.mFlags0C = 0x208;
+    file.mBuffer10 = file.mNext00 = out;
+    file.mSize14 = file.mRoom08 = 0x7FFFFFFF;
+    va_start(ap, format);
+    int length = vfprintf(&file, (int)format, (int)ap);
+    *file.mNext00 = 0;
+    return length;
+}
