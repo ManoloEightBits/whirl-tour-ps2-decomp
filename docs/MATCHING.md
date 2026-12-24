@@ -1609,3 +1609,17 @@ From the forty-first round (eight physics functions, all match):
   with them; inside, `to[k] = from[k]` (`0x001E50F0`, 47 lines to 0).
 - **An argument passed on in its register to a call that seems to have none:** declare the callee with its real parameters and pass them; the code of the caller
   does not change (`0x0020A760` calls `0x0020AAE8`).
+
+From the forty-second round (four physics functions and four parked ones):
+
+- **An index copied to `$a2` and decremented before the loop that closes the gap, then copied back:** an inline that returns where to go on,
+  `int prev = i - 1; while (i < count - 1) ...; count--; return prev;`, called as `i = Remove(vec, i)`; `Remove(vec, i--)` keeps another copy
+  (`0x001F7D88`, 17 lines to 0). The usual case goes in the first branch: `if (last != other) { if (left != 0) { if (last != left) more = 1; }
+  else left = last; } else ...`.
+- **Two results of `sqrtf` in different registers from the game's:** one variable declared at the top and used in both branches (`0x0020B6F0`).
+- **Small constants loaded in another order for a group of byte stores:** permute the stores inside the inline setter; `[0], [1], [2]` gives the game's
+  `[2]` before `[1]` (`0x0021C4C8`).
+- **An empty branch of an inner `switch` that jumps with a `nop`:** look at its exact target. It was the `*(int *)0 = 0` of the outer `default`, so the inner
+  `switch` has that `default` too (`0x001CEA38`, 27 lines to 13).
+- **`li -1` in `$v1` and ours in `$v0` around `if (a == x) a = -1; else b = -1;`:** an inline `Move(item, from, to)` called with `-1`, the same one that the
+  other swap of the function uses (`0x001D1718`).

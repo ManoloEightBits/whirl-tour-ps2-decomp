@@ -79,7 +79,7 @@ void func_001CE900(UnkObj1CE900 *arg0)
 
 extern "C" void (*data_002BC9F0[4][4])();
 extern "C" void FindTimeOfBallAndLedge1CE6E0();
-extern "C" void data_001CEA38();
+extern "C" void FindTimeOfLedges1CEA38(UnkObj1CE900 *);
 extern "C" void func_001CF4B0();
 
 void FillFuncTable4x41CED08()
@@ -91,12 +91,12 @@ void FillFuncTable4x41CED08()
             data_002BC9F0[i][j] = func_001CF4B0;
         }
     }
-    data_002BC9F0[0][0] = data_001CEA38;
-    data_002BC9F0[0][1] = data_001CEA38;
-    data_002BC9F0[0][2] = data_001CEA38;
+    data_002BC9F0[0][0] = (void (*)())FindTimeOfLedges1CEA38;
+    data_002BC9F0[0][1] = (void (*)())FindTimeOfLedges1CEA38;
+    data_002BC9F0[0][2] = (void (*)())FindTimeOfLedges1CEA38;
     data_002BC9F0[0][3] = func_001CF4B0;
     data_002BC9F0[1][0] = func_001CF4B0;
-    data_002BC9F0[1][1] = data_001CEA38;
+    data_002BC9F0[1][1] = (void (*)())FindTimeOfLedges1CEA38;
     data_002BC9F0[1][2] = func_001CF4B0;
     data_002BC9F0[1][3] = func_001CF4B0;
     data_002BC9F0[2][0] = func_001CF4B0;
@@ -682,3 +682,57 @@ extern "C" int UpdateTwoLedges1CFF08(UnkSidePair1CFF08 **arg0)
     DropCache1CFF08(hullB.mCache08);
     return result;
 }
+
+extern "C" void func_001CC288(UnkObj1CE900 *, const char *, const char *, void *, void *);
+extern "C" void func_001CD878(UnkObj1CE900 *, const char *, const char *, void *, void *);
+extern "C" void FindTimeOfPointAndFace1CB910__FP13Contact1CBED0PCcPCUsPC10Hull1CBED0T3(UnkObj1CE900 *, const char *, const char *, void *, void *);
+
+#ifdef NON_MATCHING
+// 0x001CEA38: 13 lines, all from two registers swapped: the second side goes in $s4 and its edge in $s6.
+// Finds when two ledges touch, by the parts of each one that are closest now: points, edges or a face.
+extern "C" void FindTimeOfLedges1CEA38(UnkObj1CE900 *arg0)
+{
+    UnkSidePair1CFF08 *pair = *(UnkSidePair1CFF08 **)((char *)arg0 + 0x10);
+    int side = (int)(*(u64 *)((char *)pair + 0x10) >> 40) & 3;
+    UnkSynapse1CE6E0 *a = &pair->mSides18[side];
+    UnkSynapse1CE6E0 *b = &pair->mSides18[side ^ 1];
+    const char *edgeB = b->mEdge14;
+    const char *edgeA = a->mEdge14;
+    UnkSearchHull1CE6E0 hullA;
+    UnkSearchHull1CE6E0 hullB;
+    SetHull1CFF08(&hullA, a->mObj10, edgeA);
+    SetHull1CFF08(&hullB, b->mObj10, edgeB);
+    arg0->mField28 = 0;
+    switch (a->mKind1A)
+    {
+    case 0:
+        switch (b->mKind1A)
+        {
+        case 0:
+            FindTimeOfPoints1CCA40(arg0, edgeA, edgeB, (Hull1CD0A0 *)&hullA, (Hull1CD0A0 *)&hullB);
+            break;
+        case 1:
+            func_001CD878(arg0, edgeA, edgeB, &hullA, &hullB);
+            break;
+        case 2:
+            FindTimeOfPointAndFace1CB910__FP13Contact1CBED0PCcPCUsPC10Hull1CBED0T3(arg0, edgeA, edgeB, &hullA, &hullB);
+            break;
+        default:
+            *(int *)0 = 0;
+            break;
+        }
+        break;
+    case 1:
+        if (b->mKind1A == 1)
+        {
+            func_001CC288(arg0, edgeA, edgeB, &hullA, &hullB);
+            break;
+        }
+    default:
+        *(int *)0 = 0;
+        break;
+    }
+    DropCache1CFF08(hullA.mCache08);
+    DropCache1CFF08(hullB.mCache08);
+}
+#endif

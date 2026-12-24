@@ -790,7 +790,7 @@ int FindKeyIndex1F9DE8(char *arg0, int arg1)
 
 void func_001F9C60(char *);
 int FindSeparateChain1F7FC8(void *);
-void func_001F7D88(char *, int);
+void SplitUnit1F7D88(char *, int);
 
 void func_001F9B48(char *arg0)
 {
@@ -798,7 +798,7 @@ void func_001F9B48(char *arg0)
     if (v0 != 0)
     {
         func_001F9C60(arg0);
-        func_001F7D88(arg0, v0);
+        SplitUnit1F7D88(arg0, v0);
         for (int a0 = ((IntVec1F9C60 *)(arg0 + 0xC))->len() - 1; a0 >= 0; a0--)
         {
             char *s3 = (char *)((IntVec1F9C60 *)(arg0 + 0xC))->at(a0);
@@ -1292,7 +1292,7 @@ void func_001F8E98(char *arg0)
     if (v0 != 0)
     {
         func_001F9C60(arg0);
-        func_001F7D88(arg0, v0);
+        SplitUnit1F7D88(arg0, v0);
         for (int a0 = ((IntVec1F9C60 *)(arg0 + 0xC))->len() - 1; a0 >= 0; a0--)
         {
             char *s3 = (char *)((IntVec1F9C60 *)(arg0 + 0xC))->at(a0);
@@ -1650,4 +1650,66 @@ extern "C" int TrySleepUnit1F9100(char *unit, char *env)
     n->mKind00 = 8;
     PushFront1FA430(n, &(*(UnkObj1FA390 **)(env + 8))->mHead1A4);
     return 1;
+}
+
+extern "C" char *func_001F9E20(void *);
+extern "C" char *GetLastInChain1E1EC0__FPv(void *);
+
+// Takes an entry out keeping the order, and returns the index to go on from.
+static inline int RemovePrev1F7D88(UnkVec1F9AA0 *v, int i)
+{
+    int prev = i - 1;
+    while (i < v->mCount02 - 1)
+    {
+        v->mData04[i] = v->mData04[i + 1];
+        i++;
+    }
+    v->mCount02--;
+    return prev;
+}
+
+// Moves the cores of one chain from a unit to a new one, with their controllers; if two more chains are left, goes on.
+void SplitUnit1F7D88(char *arg0, int chain)
+{
+    char *other = (char *)chain;
+    int more = 0;
+    char *left = 0;
+    char *unit = func_001F9E20(__builtin_new(0x24));
+    *unit = 1;
+    func_001FA390(*(UnkObj1FA390 **)(*(char **)(other + 0xC) + 8), (UnkNode1FA390 *)unit);
+    for (int i = 0; i < ((UnkVec1F9AA0 *)(arg0 + 0xC))->len(); i++)
+    {
+        char *core = (char *)((UnkVec1F9AA0 *)(arg0 + 0xC))->at(i);
+        char *last = GetLastInChain1E1EC0__FPv(core);
+        if (last != other)
+        {
+            if (left != 0)
+            {
+                if (last != left)
+                    more = 1;
+            }
+            else
+                left = last;
+        }
+        else
+        {
+            i = RemovePrev1F7D88(((UnkVec1F9AA0 *)(arg0 + 0xC)), i);
+            ((UnkVec1F9AA0 *)(unit + 0xC))->push(core);
+            *(char **)(core + 0x16C) = unit;
+        }
+    }
+    for (int i = ((UnkVec1F9AA0 *)(unit + 0xC))->len() - 1; i >= 0; i--)
+    {
+        char *core = (char *)((UnkVec1F9AA0 *)(unit + 0xC))->at(i);
+        for (int j = ((UnkVec1F9AA0 *)(core + 0x160))->len() - 1; j >= 0; j--)
+        {
+            int key = (int)((UnkVec1F9AA0 *)(core + 0x160))->at(j);
+            if (ContainsElemValue1F99A8((UnkObj1F99A8 *)unit, key) == 0)
+                AddKeyEntry1F9AA0(unit, key);
+            PushObjectForKey1F99F0(unit, key, core);
+        }
+    }
+    func_001F8D40(unit);
+    if (more == 1)
+        SplitUnit1F7D88(arg0, (int)left);
 }

@@ -1764,3 +1764,72 @@ void RemoveKey20AAE8(void *hash, int key)
         prev = node;
     }
 }
+
+struct UnkArena20A1C8
+{
+    void *mFirst00;
+    void *mBlocks04;
+    u32 mCur08;
+    u32 mEnd0C;
+    s16 mUsers10;
+    u16 mSize12;
+};
+
+// Gives an arena its first block, or lets it take one of its own.
+extern "C" void StartArena20A1C8(UnkArena20A1C8 *arg0, u8 *block, int size)
+{
+    arg0->mUsers10 = 0;
+    if (block != 0)
+    {
+        arg0->mSize12 = size - 0x20;
+        *(void **)block = arg0->mBlocks04;
+        arg0->mBlocks04 = block;
+        arg0->mCur08 = (u32)(((u64)(block + 4) + 0x1F) & 0xFFFFFFE0ULL);
+        arg0->mEnd0C = arg0->mCur08 + arg0->mSize12;
+    }
+    else
+    {
+        arg0->mSize12 = 0;
+        Malloc20A2E8(arg0, 0);
+    }
+    arg0->mFirst00 = arg0->mBlocks04;
+}
+
+// The quaternion of a rotation matrix.
+void QuatFromMatrix20B6F0(f32 *arg0, const f32 (*m)[4])
+{
+    f32 root;
+    f32 trace = m[0][0] + m[1][1] + m[2][2];
+    if (trace > 0.0f)
+    {
+        root = sqrtf(trace + 1.0f);
+        arg0[3] = root * 0.5f;
+        root = 0.5f / root;
+        arg0[0] = (m[1][2] - m[2][1]) * root;
+        arg0[1] = (m[2][0] - m[0][2]) * root;
+        arg0[2] = (m[0][1] - m[1][0]) * root;
+    }
+    else
+    {
+        f32 q[4];
+        int next[3] = {1, 2, 0};
+        int i = 0;
+        if (m[1][1] > m[0][0])
+            i = 1;
+        if (m[2][2] > m[i][i])
+            i = 2;
+        int j = next[i];
+        int k = next[j];
+        root = sqrtf(m[i][i] - (m[j][j] + m[k][k]) + 1.0f);
+        q[i] = root * 0.5f;
+        if (root != 0.0f)
+            root = 0.5f / root;
+        q[3] = (m[j][k] - m[k][j]) * root;
+        q[j] = (m[i][j] + m[j][i]) * root;
+        q[k] = (m[i][k] + m[k][i]) * root;
+        arg0[0] = q[0];
+        arg0[1] = q[1];
+        arg0[2] = q[2];
+        arg0[3] = q[3];
+    }
+}

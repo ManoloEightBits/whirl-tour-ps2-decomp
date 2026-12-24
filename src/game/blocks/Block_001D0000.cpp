@@ -507,9 +507,11 @@ struct UnkObj1D09C8
     u64 mPad10_1 : 22;
     char pad18[0x38];
 };
+extern "C" const char *WalkToFace1D0678(const char *, void *);
+
 #ifdef NON_MATCHING
 // 0x001D09C8: 24 of 32 diffs
-int func_001D0678(int, void *, void *, int, int); // 0x001D0678
+
 // 2026-12-23: the body was rewritten; 23 of 33 words differ (counts above are older).
 void func_001D09C8(UnkObj1D09C8 **arg0)
 {
@@ -521,7 +523,7 @@ void func_001D09C8(UnkObj1D09C8 **arg0)
         s = (char *)a2 + ((a3 ^ 1) * 0x1C + 0x18);
     else
         s = v1;
-    *(int *)(s + 0x14) = func_001D0678(*(int *)(s + 0x14), arg0 + 4, a2, a3, 0x1C);
+    *(const char **)(s + 0x14) = WalkToFace1D0678(*(const char **)(s + 0x14), arg0 + 4);
     *(s16 *)(s + 0x1A) = 2;
 }
 #endif
@@ -1568,5 +1570,104 @@ extern "C" int UpdateTwoBalls1D0408(UnkBallPair1D0408 **arg0)
     DropCache1D01E8(a);
     DropCache1D01E8(b);
     return 1;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001D1718: 5 lines: the choice of the index. The game keeps both branches (the second index is also loaded in the
+// delay slot of the last test); here the copy goes to the delay slot. Tried: goto, nested ifs, helpers, long, do/while(0).
+static inline void MoveItem1D1718(UnkItem1D1718 *item, int from, int to)
+{
+    if (item->mIdxC == from)
+        item->mIdxC = to;
+    else
+        item->mIdx10 = to;
+}
+
+static inline void RemoveFrom1D1718(UnkVec1D1718 *vec, UnkItem1D1718 *item)
+{
+    int first = item->mIdxC;
+    int at;
+    if (first < 0 || first >= vec->mCount || vec->mData[first] != item)
+        at = item->mIdx10;
+    else
+        at = first;
+    vec->mCount--;
+    if (at < vec->mCount)
+    {
+        UnkItem1D1718 *last = vec->mData[vec->mCount];
+        vec->mData[at] = last;
+        MoveItem1D1718(last, vec->mCount, at);
+    }
+    MoveItem1D1718(item, at, -1);
+}
+
+// Takes an item out of the list: the last one goes to its place, and each item knows its place in two lists.
+void RemoveItem1D1718(UnkObj1D1718 *arg0, UnkItem1D1718 *item)
+{
+    RemoveFrom1D1718(&arg0->mVec94, item);
+}
+#endif
+
+extern "C" void *memset(void *, int, unsigned int);
+extern "C" void func_00212A70(void *, const void *, const void *, f32 *);
+extern "C" int data_0027C0D8[];
+
+#ifdef NON_MATCHING
+// 0x001D0678: 3 instructions short: the game works out the opposite edge again when it takes it, here it is kept from
+// the test, and that swaps two registers. Tried: goto, nested ifs, switch, helpers, bit-field and shift forms.
+struct UnkLedge1D0678
+{
+    char pad00[0xC];
+    u16 mCount0C;
+    char pad0E[2];
+};
+
+struct UnkEdge1D0678
+{
+    u32 mPoint : 16;
+    int mOpposite : 15;
+    u32 mLast : 1;
+};
+
+static inline int FaceOf1D0678(const char *edge)
+{
+    return *(int *)((u32)edge & 0xFFFFFFF0) & 0xFFF;
+}
+
+static inline const char *Opposite1D0678(const char *edge)
+{
+    return edge + ((UnkEdge1D0678 *)edge)->mOpposite * 4;
+}
+
+// Walks over the faces of a ledge, always to one not visited before, until the point is over the face.
+extern "C" const char *WalkToFace1D0678(const char *edge, void *point)
+{
+    u8 visited[0x2000];
+    f32 side[4];
+    u32 *tri = (u32 *)((u32)edge & 0xFFFFFFF0);
+    char *first = (char *)tri - (*tri & 0xFFF) * 0x10;
+    UnkLedge1D0678 *ledge = (UnkLedge1D0678 *)(first - 0x10);
+    memset(visited, 0, (s16)ledge->mCount0C);
+    const char *at = first + ((*tri >> 8) & 0xFFF0) + 4;
+    int moved;
+    do
+    {
+        visited[FaceOf1D0678(at)] = 1;
+        func_00212A70(ledge, at, point, side);
+        moved = 0;
+        const char *e = at;
+        for (int i = 0; i < 3; i++)
+        {
+            if (!(side[i] > 0.0f) && visited[FaceOf1D0678(Opposite1D0678(e))] == 0)
+            {
+                moved = 1;
+                at = Opposite1D0678(e);
+                break;
+            }
+            e += *(int *)(((int)e & 0xC) + (char *)data_0027C0D8);
+        }
+    } while (moved);
+    return at;
 }
 #endif

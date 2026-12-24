@@ -434,3 +434,32 @@ void *InitConstraintLocal21C588(void *self, void *tpl)
     return arg0;
 }
 #endif
+
+struct UnkFlags21C4C8
+{
+    u64 pad00 : 32;
+    u64 mState : 2;
+    u64 pad22 : 30;
+};
+
+static inline void SetAxes21C4C8(UnkAxes21C588 *axes, int x, int y, int z)
+{
+    axes->mAxis[0] = x;
+    axes->mAxis[1] = y;
+    axes->mAxis[2] = z;
+}
+
+// Constructor of IVP_Constraint_Local without a template: the axes in their order and nothing fixed.
+void *InitConstraintLocal21C4C8(void *self)
+{
+    UnkConstraint21C588 *arg0 = (UnkConstraint21C588 *)self;
+    Init228200__14IVP_Constraint(arg0);
+    arg0->mVt00 = data_002AD9F0;
+    arg0->mMat80.Init();
+    arg0->mMatD0.Init();
+    SetAxes21C4C8(&arg0->mAxes120, 0, 1, 2);
+    SetAxes21C4C8(&arg0->mAxes123, 0, 1, 2);
+    ((UnkFlags21C4C8 *)arg0)->mState = 0;
+    Method228260__14IVP_Constraint(arg0);
+    return arg0;
+}

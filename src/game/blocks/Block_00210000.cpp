@@ -1020,7 +1020,7 @@ void func_00211120(f32 *arg0, void *arg1Void, f32 *arg2, f32 *arg3)
 }
 #endif
 
-extern "C" void func_00210BD8(void *, void *);
+extern "C" void RemoveItem210BD8(void *, void *);
 
 struct UnkSub2118B8
 {
@@ -1034,8 +1034,8 @@ void IVP_Collision_Delegator_Root_Mindist_Slot1_002118B8(void *unused, UnkSub211
     char *sp[2];
     arg1->GetPair(sp);
     void *s0 = *(void **)(sp[1] + 0x94);
-    func_00210BD8(*(void **)(sp[0] + 0x94), arg1);
-    func_00210BD8(s0, arg1);
+    RemoveItem210BD8(*(void **)(sp[0] + 0x94), arg1);
+    RemoveItem210BD8(s0, arg1);
 }
 
 int func_00210DC0(void *self, int *arg1, int *arg2, int arg3)
@@ -1796,3 +1796,53 @@ void GetMeshCenterAndRadius213E58(char *arg0, void *arg1, f32 *arg2)
     f32 z = a[2] - b[2];
     *arg2 = sqrtf(x * x + y * y + z * z) * 0.5f;
 }
+
+#ifdef NON_MATCHING
+// 0x00210BD8: 5 lines: the choice of the index. The game keeps both branches (the second index is also loaded in the
+// delay slot of the last test); here the copy goes to the delay slot. Tried: goto, nested ifs, helpers, long, do/while(0).
+struct UnkItem210BD8
+{
+    char pad00[0x0C];
+    int mIdxC;
+    int mIdx10;
+};
+
+struct UnkVec210BD8
+{
+    u16 mCap;
+    u16 mCount;
+    UnkItem210BD8 **mData;
+};
+
+static inline void MoveItem210BD8(UnkItem210BD8 *item, int from, int to)
+{
+    if (item->mIdxC == from)
+        item->mIdxC = to;
+    else
+        item->mIdx10 = to;
+}
+
+static inline void RemoveFrom210BD8(UnkVec210BD8 *vec, UnkItem210BD8 *item)
+{
+    int first = item->mIdxC;
+    int at;
+    if (first < 0 || first >= vec->mCount || vec->mData[first] != item)
+        at = item->mIdx10;
+    else
+        at = first;
+    vec->mCount--;
+    if (at < vec->mCount)
+    {
+        UnkItem210BD8 *last = vec->mData[vec->mCount];
+        vec->mData[at] = last;
+        MoveItem210BD8(last, vec->mCount, at);
+    }
+    MoveItem210BD8(item, at, -1);
+}
+
+// Takes an item out of the list: the last one goes to its place, and each item knows its place in two lists.
+extern "C" void RemoveItem210BD8(void *arg0, void *item)
+{
+    RemoveFrom210BD8((UnkVec210BD8 *)((char *)arg0 + 0x28), (UnkItem210BD8 *)item);
+}
+#endif
