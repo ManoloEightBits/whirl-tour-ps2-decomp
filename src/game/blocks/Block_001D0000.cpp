@@ -1183,7 +1183,7 @@ void func_001D1BC8(char *arg0, int arg1)
 
 extern "C" void func_001C76A8(void *, void *, void *, int, int, int, int, void *, f32);
 extern "C" void func_001D1160(void *, f32);
-extern "C" int func_001CF4C0__FPv(void *);
+extern "C" int UpdatePair1CF4C0__FPv(void *);
 extern "C" void RemoveQueuedPair1C9B90__FPvT0(void *, void *);
 extern "C" void func_001CAE70__FPcT0(void *, void *);
 extern "C" void func_001C9F90__FPcf(void *, f32);
@@ -1334,7 +1334,7 @@ struct UnkMode1D13E8
 // Checks a pair again: splits it when it is far enough, or queues its next check on both hulls.
 void CheckPair1D13E8(char *arg0)
 {
-    func_001CF4C0__FPv(arg0);
+    UpdatePair1CF4C0__FPv(arg0);
     if (((*(u64 *)(arg0 + 0x10) >> 46) & 3) == 0 && *(f32 *)(arg0 + 0x54) > data_0027B834)
     {
         func_001D12D0(arg0);

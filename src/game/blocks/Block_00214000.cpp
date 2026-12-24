@@ -469,7 +469,7 @@ extern "C" int func_001D08E0(void *, int, int, int, void *);
 extern "C" void func_00214408__FPUsPv(const void *, void *, void *);
 extern "C" f32 InvSqrt208100__Ff(f32);
 extern "C" f32 VecNormalize2081A0__FP5Vec3f(void *);
-extern "C" void func_00212988(int *, u16 *, const f32 *, f32 *);
+extern "C" void ProjectOnEdge212988(int *, u16 *, const f32 *, f32 *);
 
 // The edge before this one in its triangle.
 static inline char *Prev215BF0(char *e)
@@ -558,7 +558,7 @@ int ClosestPointToPoint215BF0(char **arg0, char **arg1, char *arg2, char *arg3)
         *(s16 *)(res + 0x1A) = 0;
         return 1;
     }
-    func_00212988(*(int **)(arg3 + 4), (u16 *)pick, &at.x, &rel.x);
+    ProjectOnEdge212988(*(int **)(arg3 + 4), (u16 *)pick, &at.x, &rel.x);
     if (rel.y <= 0.0f)
         goto none;
     if (rel.x < 0.0f)
@@ -907,7 +907,7 @@ far:
         *(s16 *)(other + 0x1A) = 0;
         return 1;
     }
-    func_00212988(*(int **)(pickSide + 4), (u16 *)pick, &at->x, &rel.x);
+    ProjectOnEdge212988(*(int **)(pickSide + 4), (u16 *)pick, &at->x, &rel.x);
     if (rel.y <= 0.0f)
         goto none;
     if (rel.x < 0.0f)
@@ -927,7 +927,7 @@ int ClosestPointAndEdge2175A0(int arg0, int arg1, int arg2, int arg3, UnkArg2173
     f32 point[4];
     f32 along[2];
     TransformPointToOther213FA8(arg1, arg3, arg4, point);
-    func_00212988((int *)arg4->mField04, (u16 *)arg2, point, along);
+    ProjectOnEdge212988((int *)arg4->mField04, (u16 *)arg2, point, along);
     if (along[0] < 0.0f)
         return ClosestPointPair215F98__FPPcPcN31(arg0, arg1, arg2, arg3, arg4);
     if (along[1] < 0.0f)

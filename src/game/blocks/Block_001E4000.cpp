@@ -43,7 +43,7 @@ struct UnkObj1E5EE0
 
 void func_001E5578(void *, int); // 0x001E5578
 void func_001E6020(void *); // 0x001E6020
-void func_001E7310(void *, int); // 0x001E7310
+void StartActiveRows1E7310(void *, int); // 0x001E7310
 
 struct UnkObj1E5BE0
 {
@@ -183,7 +183,7 @@ void func_001E5BE0(UnkObj1E5BE0 *arg0, int arg1, f32 *arg2, int *arg3, int arg4,
     arg0->mField64 = 0;
     arg0->mField54 = 0;
     arg0->mField50 = 0;
-    func_001E7310(arg0, arg5);
+    StartActiveRows1E7310(arg0, arg5);
     func_001E6020(arg0);
     do {
         arg0->mFieldC4 = 0;
@@ -553,7 +553,7 @@ void PrintSolverState1E6C38(UnkObj1E6C38 *arg0)
 
 extern "C" {
 void func_001E4D80__Fv(void *);
-int func_001E4F98__Fi(void *);
+int BackSubstitute1E4F98__Fi(void *);
 void func_001E5EE0__FP12UnkObj1E5EE0(void *);
 void func_001E7050(void *);
 void func_001E7188__FP12UnkObj1E7188(void *);
@@ -1201,14 +1201,21 @@ struct UnkSolver1E7670
     char pad00[0x10];
     f32 *mData10;
     f32 *mRight14;
-    char pad18[0x14];
+    int pad18;
+    f32 *mForce1C;
+    int pad20;
+    f32 *mAccel24;
+    int pad28;
     f32 *mOut2C;
     int pad30;
     int *mActive34;
-    char pad38[8];
+    int *mPlace38;
+    int mCount3C;
     int mStride40;
     int mCount44;
-    char pad48[0x20];
+    int mStride48;
+    int mCount4C;
+    char pad50[0x18];
     int mState68;
     UnkSmall1E7670 mSmall6C;
     UnkMat1E7670 mMat98;
@@ -1253,7 +1260,7 @@ extern "C" int SolveActiveRows1E7670(UnkSolver1E7670 *arg0)
                 arg0->mMat98.mData0C[i * arg0->mMat98.mStride08 + j] = arg0->mData10[row * arg0->mStride40 + arg0->mActive34[j]];
         }
         func_001E4D80__Fv(&arg0->mMat98);
-        int ok = func_001E4F98__Fi(&arg0->mMat98);
+        int ok = BackSubstitute1E4F98__Fi(&arg0->mMat98);
         if (ok != 1)
             return ok;
         for (i = 0; i < arg0->mCount44; i++)
@@ -1263,4 +1270,215 @@ extern "C" int SolveActiveRows1E7670(UnkSolver1E7670 *arg0)
     if (func_001E7998__FP12UnkObj1E5BE0(arg0) > 0)
         return SolveActiveRows1E7670(arg0);
     return 1;
+}
+
+struct UnkSystem1E4F98
+{
+    f32 mEps00;
+    int mCount04;
+    int mStride08;
+    f32 *mData0C;
+    f32 *mRight10;
+    f32 *mOut14;
+};
+
+// Solves a triangular system from its last row up; returns 0 and clears the result when a row has no solution.
+extern "C" int BackSubstitute1E4F98__Fi(void *self)
+{
+    UnkSystem1E4F98 *arg0 = (UnkSystem1E4F98 *)self;
+    int i;
+    for (i = arg0->mCount04 - 1; i >= 0; i--)
+    {
+        f32 *row = &arg0->mData0C[i * arg0->mStride08 + arg0->mCount04 - 1];
+        f32 sum = arg0->mRight10[i];
+        for (int j = arg0->mCount04 - 1; j > i; j--)
+        {
+            sum -= arg0->mRight10[j] * *row;
+            row--;
+        }
+        if (__builtin_fabsf(*row) < arg0->mEps00)
+        {
+            if (__builtin_fabsf(sum) < arg0->mEps00 * 1000.0f)
+                arg0->mRight10[i] = 0.0f;
+            else
+            {
+                for (i = arg0->mCount04 - 1; i >= 0; i--)
+                    arg0->mOut14[i] = 0.0f;
+                return 0;
+            }
+        }
+        else
+            arg0->mRight10[i] = sum / *row;
+    }
+    for (i = 0; i < arg0->mCount04; i++)
+        arg0->mOut14[i] = arg0->mRight10[i];
+    return 1;
+}
+
+struct UnkFactor1E7D48
+{
+    f32 mEps00;
+    int mCount04;
+    int pad08;
+    f32 *mData0C;
+    f32 *mScale10;
+};
+
+// Turns a matrix into its two triangles, with the rows exchanged so that the largest scaled element leads; returns 0 when it
+// cannot be inverted. `sign` changes with each exchange.
+extern "C" int FactorWithPivots1E7D48(UnkFactor1E7D48 *arg0, int *pivots, f32 *sign)
+{
+    f32 v;
+    f32 most;
+    int pivot = 0;
+    int bad = 0;
+    int n = arg0->mCount04;
+    int i, j, k;
+    *sign = 1.0f;
+    for (i = 0; i < n; i++)
+    {
+        most = 0.0f;
+        for (j = 0; j < n; j++)
+        {
+            v = __builtin_fabsf(arg0->mData0C[i * n + j]);
+            if (v > most)
+                most = v;
+        }
+        f32 *to = (f32 *)(i * 4 + (int)arg0->mScale10);
+        if (most != 0.0f)
+            *to = 1.0f / most;
+        else
+            *to = 0.0f;
+    }
+    for (j = 0; j < n; j++)
+    {
+        for (i = 0; i < j; i++)
+        {
+            f32 sum = arg0->mData0C[i * n + j];
+            for (k = 0; k < i; k++)
+                sum -= arg0->mData0C[i * n + k] * arg0->mData0C[k * n + j];
+            arg0->mData0C[i * n + j] = sum;
+        }
+        most = 0.0f;
+        for (i = j; i < n; i++)
+        {
+            f32 sum = arg0->mData0C[i * n + j];
+            for (k = 0; k < j; k++)
+                sum -= arg0->mData0C[i * n + k] * arg0->mData0C[k * n + j];
+            arg0->mData0C[i * n + j] = sum;
+            v = __builtin_fabsf(sum);
+            f32 p = arg0->mScale10[i] * v;
+            v = p;
+            if (v >= most)
+            {
+                most = v;
+                pivot = i;
+            }
+        }
+        if (j != pivot)
+        {
+            for (k = 0; k < n; k++)
+            {
+                f32 t = arg0->mData0C[pivot * n + k];
+                arg0->mData0C[pivot * n + k] = arg0->mData0C[j * n + k];
+                arg0->mData0C[j * n + k] = t;
+            }
+            *sign = -*sign;
+            arg0->mScale10[pivot] = arg0->mScale10[j];
+        }
+        pivots[j] = pivot;
+        f32 lead = arg0->mData0C[j * n + j];
+        if (__builtin_fabsf(lead) < arg0->mEps00)
+            bad++;
+        else if (j != n - 1)
+        {
+            f32 inv = 1.0f / lead;
+            for (i = j + 1; i < n; i++)
+                arg0->mData0C[i * n + j] *= inv;
+        }
+    }
+    return bad == 0;
+}
+
+extern "C" int func_001E8B50(void *, int);
+
+// Starts with the first `count` rows active, solves them, and takes out one by one those whose result is negative.
+void StartActiveRows1E7310(void *self, int count)
+{
+    UnkSolver1E7670 *arg0 = (UnkSolver1E7670 *)self;
+    int i, j;
+    int *at;
+    arg0->mStride48 = (count + 3) & 0xFFFFFFFC;
+    arg0->mCount44 = count;
+    arg0->mCount4C = count;
+    arg0->mSmall6C.mCount28 = count;
+    for (i = 0; i < arg0->mStride40; i++)
+        arg0->mOut2C[i] = 0.0f;
+    for (int i = 0; i < arg0->mCount44; i++)
+    {
+        int row = arg0->mActive34[i];
+        arg0->mSmall6C.mRight14[i] = arg0->mRight14[row];
+        f32 *from = &arg0->mData10[row * arg0->mStride40];
+        f32 *to = &arg0->mSmall6C.mData08[i * arg0->mSmall6C.mStride24];
+        for (j = 0; j < arg0->mCount44; j++)
+            to[j] = from[arg0->mActive34[j]];
+    }
+    if (func_001E8558(&arg0->mSmall6C) == 1)
+    {
+        arg0->mState68 = 0;
+        for (;;)
+        {
+            SolveFactored1E8FB0(&arg0->mSmall6C);
+            for (i = 0; i < arg0->mCount44; i++)
+                arg0->mOut2C[arg0->mActive34[i]] = arg0->mSmall6C.mOut18[i];
+            func_001E7188__FP12UnkObj1E7188(arg0);
+            for (i = arg0->mCount44 - 1; i >= 0; i--)
+            {
+                at = (int *)(i * 4 + (int)arg0->mActive34);
+                int row = *at;
+                if (arg0->mForce1C[row] < 0.0f)
+                {
+                    arg0->mForce1C[row] = 0.0f;
+                    arg0->mOut2C[row] = 0.0f;
+                    int last = arg0->mCount44 - 1;
+                    arg0->mCount44 = last;
+                    arg0->mCount4C--;
+                    int a = arg0->mActive34[i];
+                    int b = arg0->mActive34[last];
+                    arg0->mActive34[last] = a;
+                    arg0->mActive34[i] = b;
+                    arg0->mPlace38[a] = last;
+                    arg0->mPlace38[b] = i;
+                    if (arg0->mState68 == 0)
+                    {
+                        if (func_001E8B50(&arg0->mSmall6C, i) != 1)
+                            arg0->mState68 = 2;
+                    }
+                    else
+                        arg0->mSmall6C.mCount28--;
+                    if (arg0->mState68 > 0)
+                    {
+                        for (i = 0; i < arg0->mCount3C; i++)
+                        {
+                            arg0->mAccel24[i] = 0.0f;
+                            arg0->mForce1C[i] = 0.0f;
+                        }
+                        goto none;
+                    }
+                    for (i = 0; i < arg0->mCount44; i++)
+                    {
+                        at = (int *)(i * 4 + (int)arg0->mActive34);
+                        arg0->mSmall6C.mRight14[i] = arg0->mRight14[*at];
+                    }
+                    goto next;
+                }
+            }
+            return;
+        next:;
+        }
+    }
+none:
+    arg0->mCount44 = 0;
+    arg0->mCount4C = 0;
+    arg0->mSmall6C.mCount28 = 0;
 }

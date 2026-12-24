@@ -1639,3 +1639,16 @@ From the forty-third round (seven physics functions and one parked):
 - **A saved copy of the stack pointer or of an address that the scheduler moves among the register saves:** `do { } while (0)` around the statement that follows
   it keeps the saves in order (`0x001EE940`, 18 lines to 9).
 - **The four bytes of a word turned around:** two unions of a word and four bytes, copied member by member (`0x00209FD8`).
+
+From the forty-fourth round (six physics functions and two parked):
+
+- **`addu $v0, $a0, $v0` with the index first, or registers exchanged around an indexed load or store:** write the address as index plus base,
+  `int *at = (int *)(i * 4 + (int)arg0->mActive34);`. It fixed `0x001E9568` (26 lines to 0; the store and the load of the inner index both need it) and
+  `0x001E7310` (17 to 0, with one `int *at` declared at the top and shared by two loops).
+- **Float registers shifted by one in the whole function:** declare the value and the maximum once at the top and reuse them in every loop
+  (`f32 v; f32 most;`, `0x001E7D48`, 9 lines to 1).
+- **`mul.s $f1, $f0, $f1` and ours with the operands exchanged, whatever the order in the source:** put the product in a new local and copy it back,
+  `f32 p = scale[i] * v; v = p;` (`0x001E7D48`, 1 line to 0).
+- **A loop that starts again from inside an inner loop:** `for (;;) { ... goto next; ... return; next:; }` instead of a label before it (`0x001E7310`).
+- **A `switch` on a result whose `default` stores through address 0:** case 3 does its work and falls into case 2, which returns (`0x001CF4C0`).
+- **Two points of an edge read in the wrong order:** take the pointer to the next edge before computing either point (`0x00212988`).

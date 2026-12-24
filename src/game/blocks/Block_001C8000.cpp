@@ -858,7 +858,7 @@ extern "C" int data_0027C0E8[];
 extern "C" f32 InvSqrt208100(f32);
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
 extern "C" void MatTransposeMulVec209B60(const void *, const void *, void *);
-extern "C" int func_0020E7F8__FPvT0(Search1CBED0 *, Time1CBED0 *, f32, Time1CBED0 *, f32 *, Side1CBED0 *, Side1CBED0 *, f32 *, Time1CBED0 *);
+extern "C" int FindTimeBelow20E7F8__FPvT0(Search1CBED0 *, Time1CBED0 *, f32, Time1CBED0 *, f32 *, Side1CBED0 *, Side1CBED0 *, f32 *, Time1CBED0 *);
 
 struct Limits1CB910
 {
@@ -978,7 +978,7 @@ void FindTimeOfPointAndFace1CB910(Contact1CBED0 *arg0, const char *arg1, const u
             VuScale(&t.mDir, &d, inv);
             Time1CBED0 from = arg0->mFrom;
             Time1CBED0 to = arg0->mAt;
-            if (func_0020E7F8__FPvT0(&t, &from, least, &to, 0, &a, &b, &dot, &arg0->mAt))
+            if (FindTimeBelow20E7F8__FPvT0(&t, &from, least, &to, 0, &a, &b, &dot, &arg0->mAt))
             {
                 int kind = 0x21;
                 arg0->mFound = kind;

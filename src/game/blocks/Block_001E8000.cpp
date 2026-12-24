@@ -82,12 +82,12 @@ void Nop1E99B0()
 }
 
 void func_001E4D80();    // 0x001E4D80
-void func_001E4F98(int); // 0x001E4F98
+void BackSubstitute1E4F98(int); // 0x001E4F98
 
 void func_001E9AE0(int arg0)
 {
     func_001E4D80();
-    func_001E4F98(arg0);
+    BackSubstitute1E4F98(arg0);
 }
 
 int Return0_1E9E70()
@@ -1073,4 +1073,95 @@ void SwapRows1E83E8(UnkMat1EAED0 *arg0, int a, int b)
     int rowB = b * arg0->mStride24;
     SwapFloats1E83E8(&arg0->mData08[rowA + a], &arg0->mData08[rowB + a], arg0->mRows28 - a);
     SwapFloats1E83E8(&(*(f32 **)((char *)arg0 + 4))[rowA], &(*(f32 **)((char *)arg0 + 4))[rowB], arg0->mRows28);
+}
+
+struct UnkSystem1E9568
+{
+    int pad00;
+    int mCount04;
+    int mStride08;
+    f32 *mData0C;
+    f32 *mRight10;
+    f32 *mOut14;
+
+    void SetStride()
+    {
+        mStride08 = (mCount04 + 3) & 0xFFFFFFFC;
+    }
+};
+
+struct UnkSolver1E9568
+{
+    char pad00[0x34];
+    int *mActive34;
+    int *mPlace38;
+    int pad3C;
+    int mStride40;
+    int mCount44;
+    char pad48[0x50];
+    UnkSystem1E9568 mSystem98;
+    char padB0[0xC];
+    f32 *mMatrixBC;
+};
+
+extern "C" void func_001E4D80__Fv(void *);
+extern "C" int BackSubstitute1E4F98__Fi(void *);
+
+// Prints of which other active rows a row is a combination.
+extern "C" void PrintDependency1E9568(UnkSolver1E9568 *arg0, int row)
+{
+    int place = arg0->mPlace38[row];
+    int k = 0;
+    int i, j;
+    if (place >= arg0->mCount44)
+    {
+        printf("works_only_with_active\n");
+        return;
+    }
+    arg0->mSystem98.mCount04 = arg0->mCount44;
+    arg0->mSystem98.SetStride();
+    for (i = 0; i < place; i++)
+    {
+        for (j = 0; j < arg0->mCount44; j++)
+        {
+            int *col34 = (int *)(i * 4 + (int)arg0->mActive34);
+            f32 *to = (f32 *)((j * arg0->mSystem98.mStride08 + k) * 4 + (int)arg0->mSystem98.mData0C);
+            *to = arg0->mMatrixBC[arg0->mActive34[j] * arg0->mStride40 + *col34];
+        }
+        k++;
+    }
+    for (i = place + 1; i < arg0->mCount44; i++)
+    {
+        for (j = 0; j < arg0->mCount44; j++)
+        {
+            int *col34 = (int *)(i * 4 + (int)arg0->mActive34);
+            f32 *to = (f32 *)((j * arg0->mSystem98.mStride08 + k) * 4 + (int)arg0->mSystem98.mData0C);
+            *to = arg0->mMatrixBC[arg0->mActive34[j] * arg0->mStride40 + *col34];
+        }
+        k++;
+    }
+    for (j = 0; j < arg0->mCount44; j++)
+    {
+        arg0->mSystem98.mData0C[j * arg0->mCount44 + arg0->mCount44 - 1] = 0.0f;
+        arg0->mSystem98.mRight10[j] = arg0->mMatrixBC[arg0->mActive34[j] * arg0->mStride40 + arg0->mActive34[place]];
+    }
+    func_001E4D80__Fv(&arg0->mSystem98);
+    if (BackSubstitute1E4F98__Fi(&arg0->mSystem98) == 1)
+    {
+        printf("dependency %d is ", row);
+        k = 0;
+        for (i = 0; i < place; i++)
+        {
+            printf("%d:%f ", arg0->mActive34[i], (double)arg0->mSystem98.mOut14[k]);
+            k++;
+        }
+        for (i = place + 1; i < arg0->mCount44; i++)
+        {
+            printf("%d:%f ", arg0->mActive34[i], (double)arg0->mSystem98.mOut14[k]);
+            k++;
+        }
+        printf("\n");
+    }
+    else
+        printf("variable %d is independent\n", row);
 }

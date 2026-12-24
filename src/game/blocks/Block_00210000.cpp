@@ -1302,7 +1302,7 @@ void GetMeshBounds212508(char *arg0, void *arg1, void *arg2)
     VuCopy(arg2, &hi);
 }
 
-extern "C" void func_00212988(int *, u16 *, const f32 *, f32 *);
+extern "C" void ProjectOnEdge212988(int *, u16 *, const f32 *, f32 *);
 extern "C" char data_0027C0D8;
 
 static inline const f32 *Point2137E8(int *mesh, int i)
@@ -1320,7 +1320,7 @@ static inline u16 *Next2137E8(u16 *e)
 f32 PointEdgeDistanceSq2137E8(const f32 *arg0, int *arg1, u16 *arg2)
 {
     f32 side[2];
-    func_00212988(arg1, arg2, arg0, side);
+    ProjectOnEdge212988(arg1, arg2, arg0, side);
     if ((((int *)side)[0] | ((int *)side)[1]) >= 0)
     {
         const f32 *a = Point2137E8(arg1, *arg2);
@@ -1441,7 +1441,7 @@ f32 PointTriangleDistanceSq2134C8(int *arg0, char *arg1, const f32 *arg2)
     for (; i >= 0; i--, e -= 2)
     {
         f32 s[2];
-        func_00212988(arg0, e, arg2, s);
+        ProjectOnEdge212988(arg0, e, arg2, s);
         f32 dist;
         if (s[0] < zero)
             dist = Corner2134C8(arg0, e, arg2);
@@ -1671,7 +1671,7 @@ int NearestPointsOfEdges212FB0(EdgePair212C00 *arg0, f32 *arg1)
                 best = dist;
                 arg1[0] = f;
                 arg1[1] = 1.0f - f;
-                func_00212988(mesh, arg0->mEdgeB, &p.x, side);
+                ProjectOnEdge212988(mesh, arg0->mEdgeB, &p.x, side);
                 arg1[2] = side[0];
                 arg1[3] = side[1];
             }
@@ -1694,7 +1694,7 @@ int NearestPointsOfEdges212FB0(EdgePair212C00 *arg0, f32 *arg1)
                 best = dist;
                 arg1[2] = f;
                 arg1[3] = 1.0f - f;
-                func_00212988(mesh, arg0->mEdgeA, &p.x, side);
+                ProjectOnEdge212988(mesh, arg0->mEdgeA, &p.x, side);
                 arg1[0] = side[0];
                 arg1[1] = side[1];
             }
@@ -1846,3 +1846,38 @@ extern "C" void RemoveItem210BD8(void *arg0, void *item)
     RemoveFrom210BD8((UnkVec210BD8 *)((char *)arg0 + 0x28), (UnkItem210BD8 *)item);
 }
 #endif
+
+struct Vec212988
+{
+    f32 x, y, z, w;
+};
+
+static inline void Sub212988(Vec212988 *d, const Vec212988 *a, const Vec212988 *b)
+{
+    d->x = a->x - b->x;
+    d->y = a->y - b->y;
+    d->z = a->z - b->z;
+}
+
+static inline f32 Dot212988(const Vec212988 *a, const Vec212988 *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+// On which side of both ends of an edge a point is, along the edge: both numbers are positive when it is between them.
+extern "C" void ProjectOnEdge212988(int *mesh, u16 *edge, const f32 *point, f32 *out)
+{
+    const Vec212988 *p = (const Vec212988 *)point;
+    const Vec212988 *points = (const Vec212988 *)((char *)mesh + *mesh);
+    u16 *next = Next2137E8(edge);
+    const Vec212988 *a = &points[*edge];
+    const Vec212988 *b = &points[*next];
+    Vec212988 along;
+    Vec212988 fromA;
+    Vec212988 fromB;
+    Sub212988(&along, b, a);
+    Sub212988(&fromA, a, p);
+    Sub212988(&fromB, b, p);
+    out[0] = -Dot212988(&along, &fromA);
+    out[1] = Dot212988(&along, &fromB);
+}

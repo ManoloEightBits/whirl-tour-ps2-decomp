@@ -1172,7 +1172,7 @@ void func_001F0650(char *arg0)
 
 void AddClosePair1C8020(int, void *); // 0x001C8020
 extern "C" void func_001CB270__FPvT0(int, void *);
-int func_001CF4C0(void *); // 0x001CF4C0
+int UpdatePair1CF4C0(void *); // 0x001CF4C0
 struct UnkElem1F3AA8
 {
     char pad00[0x10];
@@ -1192,7 +1192,7 @@ void func_001F3AA8(char *arg0)
     {
         char *next = *(char **)(cur + 8);
         UnkElem1F3AA8 *s1 = (UnkElem1F3AA8 *)(cur + *(s16 *)(cur + 0x18));
-        func_001CF4C0(s1);
+        UpdatePair1CF4C0(s1);
         if (State1F3AA8(s1) != 1)
         {
             int s0 = *(int *)(*(char **)(arg0 + 0x14) + 0x10);

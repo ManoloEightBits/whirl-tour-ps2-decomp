@@ -534,7 +534,7 @@ void QuatToMat44_20BE90(f32 *q, f32 *m)
     m[15] = 1.0f;
 }
 
-extern "C" void func_0020A4C8(void *, void *, int);
+extern "C" void RefreshBest20A4C8(void *, void *, int);
 
 struct UnkNode20AC30
 {
@@ -574,7 +574,7 @@ void RemoveOwnerEntry20AC30(void *hash)
             else
                 arg0->mFirst0C[slot] = node->next;
             if (node == arg0->mBest08[slot])
-                func_0020A4C8(arg0, node, slot);
+                RefreshBest20A4C8(arg0, node, slot);
             delete node;
             arg0->mCount10--;
             return;
@@ -1756,7 +1756,7 @@ void RemoveKey20AAE8(void *hash, int key)
             else
                 arg0->mFirst0C[slot] = node->next;
             if (node == arg0->mBest08[slot])
-                func_0020A4C8(arg0, node, slot);
+                RefreshBest20A4C8(arg0, node, slot);
             delete node;
             arg0->mCount10--;
             return;
@@ -1856,3 +1856,57 @@ void FreeArenaBlocks20A450(void *self)
     arg0->mBlocks04 = 0;
     arg0->mFirst00 = 0;
 }
+
+#ifdef NON_MATCHING
+// 0x0020A4C8: 21 of 86 lines differ, all in the second loop: the game works out i * 2 again for the last branch and ours keeps
+// i * 8 from the first load. Tried: a local for i * 2 (it changes the registers of the first loop), a pointer to the pair, an inline.
+struct UnkNode20A4C8
+{
+    UnkNode20A4C8 *mNext00;
+    f32 mValue04;
+    int mOrder08;
+};
+
+struct UnkHash20A4C8
+{
+    u32 mSize00;
+    UnkNode20A4C8 **mTree04;
+    UnkNode20A4C8 **mBest08;
+    UnkNode20A4C8 **mFirst0C;
+};
+
+// Finds the least node of a slot again and carries it up the tree of winners, as far as `old` was the winner.
+extern "C" void RefreshBest20A4C8(void *hash, void *old, int slot)
+{
+    UnkHash20A4C8 *arg0 = (UnkHash20A4C8 *)hash;
+    UnkNode20A4C8 *best = arg0->mFirst0C[slot];
+    if (best != 0)
+    {
+        for (UnkNode20A4C8 *node = best->mNext00; node != 0; node = node->mNext00)
+        {
+            if (node->mValue04 < best->mValue04 || (node->mValue04 == best->mValue04 && node->mOrder08 < best->mOrder08))
+                best = node;
+        }
+    }
+    arg0->mBest08[slot] = best;
+    int i = slot + arg0->mSize00;
+    for (u32 level = arg0->mSize00 >> 1; level != 0; level >>= 1)
+    {
+        i >>= 1;
+        if (old != arg0->mTree04[i])
+            break;
+        UnkNode20A4C8 **tree = arg0->mTree04;
+        UnkNode20A4C8 *left = tree[i * 2];
+        if (left == 0)
+            tree[i] = tree[i * 2 + 1];
+        else
+        {
+            UnkNode20A4C8 *right = tree[i * 2 + 1];
+            if (right == 0 || left->mValue04 < right->mValue04 || (left->mValue04 == right->mValue04 && left->mOrder08 < right->mOrder08))
+                tree[i] = left;
+            else
+                tree[i] = tree[i * 2 + 1];
+        }
+    }
+}
+#endif

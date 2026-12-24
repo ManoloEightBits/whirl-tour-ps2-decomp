@@ -229,7 +229,7 @@ extern "C" int data_0027C0D8[];
 extern "C" int data_0027C0E8[];
 extern "C" f32 Vec3Len208690__FP5Vec3f(const void *);
 extern "C" f32 InvSqrt208100(f32);
-extern "C" int func_0020E7F8__FPvT0(Search1CD5D0 *, Time1CD5D0 *, f32, Time1CD5D0 *, f32 *, Side1CD5D0 *, Side1CD5D0 *, f32 *, Time1CD5D0 *);
+extern "C" int FindTimeBelow20E7F8__FPvT0(Search1CD5D0 *, Time1CD5D0 *, f32, Time1CD5D0 *, f32 *, Side1CD5D0 *, Side1CD5D0 *, f32 *, Time1CD5D0 *);
 
 struct Core1CD0A0
 {
@@ -340,7 +340,7 @@ void FindTimeOfPointAndEdges1CD0A0(UnkObj1CE900 *arg0, Obj1CD0A0 *arg1, const ch
             s.mDir.z *= inv;
             Time1CD5D0 from = arg0->mFrom18;
             Time1CD5D0 to = arg0->mFound2C;
-            if (func_0020E7F8__FPvT0(&s, &from, least * len * inv, &to, 0, &a, &b, 0, &arg0->mFound2C))
+            if (FindTimeBelow20E7F8__FPvT0(&s, &from, least * len * inv, &to, 0, &a, &b, 0, &arg0->mFound2C))
             {
                 int kind = 0x11;
                 arg0->mField28 = kind;
@@ -438,7 +438,7 @@ void FindTimeOfPoints1CCA40(UnkObj1CE900 *arg0, const char *arg1, const char *ar
             s.mDir.z *= inv;
             Time1CD5D0 from = arg0->mFrom18;
             Time1CD5D0 to = arg0->mFound2C;
-            if (func_0020E7F8__FPvT0(vals, &from, least * len * inv, &to, 0, *mine, *other, 0, &arg0->mFound2C))
+            if (FindTimeBelow20E7F8__FPvT0(vals, &from, least * len * inv, &to, 0, *mine, *other, 0, &arg0->mFound2C))
             {
                 int kind = 0x11;
                 arg0->mField28 = kind;
@@ -736,3 +736,90 @@ extern "C" void FindTimeOfLedges1CEA38(UnkObj1CE900 *arg0)
     DropCache1CFF08(hullB.mCache08);
 }
 #endif
+
+extern "C" int (*data_002BCAB0[4][4])(void *);
+extern "C" const char *WalkToFace1D0678(const char *, void *);
+
+struct UnkBase1CF4C0
+{
+    int mField00;
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+};
+
+struct UnkOwner1CF4C0 : UnkBase1CF4C0
+{
+    u64 mPad08;
+    u64 mPad10_0 : 44;
+    u64 mKind10 : 2;
+    u64 mState10 : 2;
+    u64 mPad10_1 : 2;
+    u64 mMode10 : 4;
+    u64 mPad10_2 : 10;
+};
+
+struct UnkWalk1CF4C0
+{
+    UnkSidePair1CFF08 *mPair00;
+    int mCount04;
+    char pad08[8];
+    char mPoint10[0x810];
+    int mField820;
+};
+
+static inline void WalkToFace1CF4C0(UnkWalk1CF4C0 *walk)
+{
+    UnkSidePair1CFF08 *pair = walk->mPair00;
+    int side = (int)(*(u64 *)((char *)pair + 0x10) >> 40) & 3;
+    UnkSynapse1CE6E0 *face = &pair->mSides18[side];
+    UnkSynapse1CE6E0 *walked;
+    if (face->mKind1A != 5)
+        walked = &pair->mSides18[side ^ 1];
+    else
+        walked = face;
+    walked->mEdge14 = WalkToFace1D0678(walked->mEdge14, walk->mPoint10);
+    walked->mKind1A = 2;
+}
+
+// Brings a pair up to date once per step: runs the function for the two kinds of part that are closest until it settles.
+extern "C" int UpdatePair1CF4C0__FPv(void *self)
+{
+    UnkOwner1CF4C0 *arg0 = (UnkOwner1CF4C0 *)self;
+    int step = *(int *)(*(char **)(*(char **)((char *)self + 0x28) + 0x14) + 0x11C);
+    if (*(int *)((char *)self + 0x70) == step)
+        return 4;
+    *(int *)((char *)self + 0x70) = step;
+    UnkWalk1CF4C0 walk;
+    walk.mPair00 = (UnkSidePair1CFF08 *)self;
+    walk.mField820 = 0;
+    walk.mCount04 = 0;
+    for (;;)
+    {
+        int side = (int)(*(u64 *)((char *)walk.mPair00 + 0x10) >> 40) & 3;
+        int result = data_002BCAB0[walk.mPair00->mSides18[side].mKind1A][walk.mPair00->mSides18[side ^ 1].mKind1A](&walk);
+        if (result == 1)
+        {
+            arg0->mState10 = 0;
+            return 1;
+        }
+        arg0->mState10 = 1;
+        switch (result)
+        {
+        case 3:
+            WalkToFace1CF4C0(&walk);
+        case 2:
+            {
+                u64 bits = *(u64 *)((char *)self + 0x10);
+                if (((int)(bits >> 44) & 3) != 1 && ((int)(bits >> 50) & 0xF) != 4)
+                    arg0->V5();
+                return result;
+            }
+        default:
+            *(int *)0 = 0;
+        }
+    }
+}

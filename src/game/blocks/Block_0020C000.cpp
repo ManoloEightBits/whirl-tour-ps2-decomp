@@ -1080,12 +1080,12 @@ void QuatFromAngles20BDF0(UnkQuat20C1B8 *q, f32 x, f32 y, f32 z)
 }
 
 struct Unk8_20F2C8 { int a, b; };
-void func_0020E7F8(void *, void *, void *); // 0x0020E7F8
+void FindTimeBelow20E7F8(void *, void *, void *); // 0x0020E7F8
 void func_0020F2C8(void *arg0, Unk8_20F2C8 *arg1, Unk8_20F2C8 *arg2)
 {
     Unk8_20F2C8 a = *arg1;
     Unk8_20F2C8 b = *arg2;
-    func_0020E7F8(arg0, &a, &b);
+    FindTimeBelow20E7F8(arg0, &a, &b);
 }
 
 void QuatNormalize20C048(f32 *arg0)
@@ -1482,7 +1482,9 @@ struct Mat20E500
 
 struct UnkMeasure20E500
 {
-    char pad00[0x10];
+    int pad00;
+    f32 mInvSpeed04;
+    char pad08[8];
     virtual f32 Slot0(Mat20E500 *, Mat20E500 *);
 };
 
@@ -1493,7 +1495,7 @@ static inline void MatrixAt20E500(void *obj, Time20E500 *t, Mat20E500 *m)
 }
 
 // Looks between two times for the one when a measure of two objects reaches `target`, going from its values at both ends.
-extern "C" Time20E500 FindCrossingTime20E500(UnkMeasure20E500 *measure, Time20E500 *low, Time20E500 *high, void *objA, void *objB,
+extern "C" Time20E500 FindCrossingTime20E500(UnkMeasure20E500 *measure, Time20E500 low, Time20E500 high, void *objA, void *objB,
                                               f32 target, f32 lowValue, f32 highValue)
 {
     Mat20E500 a;
@@ -1501,15 +1503,15 @@ extern "C" Time20E500 FindCrossingTime20E500(UnkMeasure20E500 *measure, Time20E5
     int tries = 0;
     for (;;)
     {
-        Time20E500 t = *low;
-        t.Add((target - lowValue) * high->Since(*low) / (highValue - lowValue));
+        Time20E500 t = low;
+        t.Add((target - lowValue) * high.Since(low) / (highValue - lowValue));
         if ((tries & 3) == 3)
         {
             if (tries > 64)
             {
-                return *low;
+                return low;
             }
-            t.Add((low->Since(t) + high->Since(t)) * 0.375f);
+            t.Add((low.Since(t) + high.Since(t)) * 0.375f);
         }
         MatrixAt20E500(objA, &t, &a);
         Mat20E500 *pb = &b;
@@ -1522,12 +1524,12 @@ extern "C" Time20E500 FindCrossingTime20E500(UnkMeasure20E500 *measure, Time20E5
         tries++;
         if (value >= target)
         {
-            *low = t;
+            low = t;
             lowValue = value;
         }
         else
         {
-            *high = t;
+            high = t;
             highValue = value;
         }
     }
@@ -1594,3 +1596,80 @@ extern "C" void AddTopCell20FA48(UnkGrid20FA48 *arg0, UnkNode20F7D0 *node)
     HashInsert20D160(table, (int)cell, func_002113D0__Fv(table, cell));
     arg0->mTop178 = cell;
 }
+
+#ifdef NON_MATCHING
+// 0x0020E7F8: 236 instructions against 239, 80 lines differ. The game keeps the addresses of both lists of matrices and of the time
+// it passes in registers inside the loop, so `found` goes to the stack. Tried: the lists as pointers (55 lines, but they are
+// worked out before the loop), a list object, the two matrices as arguments of the measure.
+struct Side20E7F8
+{
+    void *mObj00;
+    char pad04[0x10];
+    Mat20E500 *mAt14[21];
+    char pad68[8];
+    Mat20E500 mMat70[21];
+
+    Mat20E500 *First(Time20E500) { return mAt14[0]; }
+    Mat20E500 *At(int i, Time20E500 t)
+    {
+        if (mAt14[i] == 0)
+        {
+            mAt14[i] = &mMat70[i];
+            MatrixAt20E500(mObj00, &t, mAt14[i]);
+        }
+        return mAt14[i];
+    }
+};
+
+// Steps from one time towards another until a measure of two bodies goes below `target`, and stores the time when it does.
+extern "C" int FindTimeBelow20E7F8__FPvT0(UnkMeasure20E500 *measure, Time20E500 *from, Time20E500 *until, int step, Side20E7F8 *a, Side20E7F8 *b,
+                                          f32 *start, Time20E500 *found, f32 target)
+{
+    f32 value;
+    if (start != 0)
+        value = *start;
+    else
+    {
+        Mat20E500 *matA = a->First(*from);
+        Mat20E500 *matB = b->First(*from);
+        value = measure->Slot0(matA, matB);
+    }
+    if (value <= target)
+    {
+        *found = *from;
+        return 1;
+    }
+    int i = step;
+    Time20E500 now = *from;
+    for (;;)
+    {
+        f32 way = (value - target) * measure->mInvSpeed04;
+        f32 late = now.Since(*until);
+        if (late + way > 0.0f)
+            return 0;
+        way *= 2.0f;
+        if (late + way > 0.0f)
+            way = until->Since(now) + 0.003f;
+        Time20E500 next = now;
+        int n = (int)(way * 200.0f);
+        n = n > 0 ? n : 1;
+        i += n;
+        next.Add(n * 0.005f);
+        Mat20E500 *matA = a->At(i, next);
+        Mat20E500 *matB = b->At(i, next);
+        f32 reached = measure->Slot0(matA, matB);
+        if (reached <= target)
+        {
+            Time20E500 t = FindCrossingTime20E500(measure, now, next, a->mObj00, b->mObj00, target, value, reached);
+            if (t.Since(*until) > 0.0f)
+                return 0;
+            *found = t;
+            return 1;
+        }
+        value = reached;
+        if (i == 20)
+            return 0;
+        now = next;
+    }
+}
+#endif
