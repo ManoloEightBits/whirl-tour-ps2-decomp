@@ -1323,3 +1323,14 @@ From the eighteenth round:
 - **`for (n = a - b; n--;)` and `while (n--)` differ:** the second duplicated the test, the first did not (`0x00247E90`, 20 lines to 8).
 - **A search loop that reads the array again and stores through the full address:** the array is `volatile` (`0x0023C3B8`, a table that an interrupt changes).
 - **64-bit subtraction kept (`dsubu`, `dsll32`, `dsra32`) on the way to an `int`:** a cast is narrowed to `subu`; reading the low half of a `u64` local keeps it (`0x0022E918`).
+
+From the nineteenth round:
+
+- **Run `try_returns.py` at the end of every round** (20 s): three parked functions matched only because a callee was declared `void`, one of them 1,136 B that had resisted
+  the permuter (`0x00106F28`, 5 lines of 284 that were two registers swapped).
+- **Pointers swapped through one temporary:** save the global that is overwritten first, in the order the game loads them; one variable reused for the three swaps, not three
+  (`0x002514D0`, 78 lines to 0).
+- **`li $s7,1` at the entry, before it is needed:** a variable that starts at 1 and gets its real value later (`int bottom = 1;`, `0x0024D5B8`, 122 lines to 91).
+  A constant set in the slot of a plain `bne` and used on one path only is a variable set before the `if` (`int field = 1;`, 91 lines to 19).
+- **`movz x,$zero,cond` with a 1 already in a register:** `x = cond ? 1 : 0;`; `x = cond != 0;` gives `sltu` (`0x0024D5B8`).
+- **Changing the type of a global in a file changes the functions already matched there:** `cond ? (int)a : (int)b` is not `(int)(cond ? a : b)` (`0x00251418`).

@@ -1116,3 +1116,108 @@ int func_0024F9D0(int *type, int *motion, int *dct, int (*vectors)[2][2], int *s
     }
     return 1;
 }
+
+void func_0024DC68(UnkObj24BF58 *, int, int, int, int, int, int, int, int, int, int); // 0x0024DC68
+void func_0024F218(int *, int *, int, int); // 0x0024F218
+extern int data_0028009C;
+
+#ifdef NON_MATCHING
+// 0x0024D5B8: same length (428); 19 lines differ: the registers of the four picture loads and of the reload of `type`.
+void func_0024D5B8(int x, int y, int type, int motion, int (*mv)[2][2], int (*select)[2], int *dual)
+{
+    int bottom = 1;
+    int average = 0;
+    int out[2][2];
+    data_00280578.mBlocks[data_00280578.mIdx280].mCount12C = 0;
+    if ((type & 8) || data_002800FC == 2)
+    {
+        if (data_0028012C == 3)
+        {
+            if (motion == 2 || !(type & 8))
+            {
+                func_0024DC68(data_0027FF80, 0, 0, 0, 0x10, x, y, mv[0][0][0], mv[0][0][1], 0, 0);
+            }
+            else if (motion == 1)
+            {
+                func_0024DC68(data_0027FF80, select[0][0], 0, 0, 8, x, y, mv[0][0][0], mv[0][0][1] >> 1, 1, 0);
+                func_0024DC68(data_0027FF80, select[1][0], 1, 0, 8, x, y, mv[1][0][0], mv[1][0][1] >> 1, 1, 0);
+            }
+            else if (motion == 3)
+            {
+                func_0024F218(out[0], dual, mv[0][0][0], mv[0][0][1] >> 1);
+                func_0024DC68(data_0027FF80, 0, 0, 0, 8, x, y, mv[0][0][0], mv[0][0][1] >> 1, 1, 0);
+                func_0024DC68(data_0027FF80, 1, 0, 0, 8, x, y, out[0][0], out[0][1], 1, 1);
+                func_0024DC68(data_0027FF80, 1, 1, 0, 8, x, y, mv[0][0][0], mv[0][0][1] >> 1, 1, 0);
+                func_0024DC68(data_0027FF80, 0, 1, 0, 8, x, y, out[1][0], out[1][1], 1, 1);
+            }
+            else
+            {
+                MpegErrorFmt24C850("(a) invalid motion_type(%d)-0", motion);
+            }
+        }
+        else
+        {
+            UnkObj24BF58 *pics[2][2];
+            pics[0][0] = data_0027FF8C;
+            pics[0][1] = data_0027FF98;
+            pics[1][0] = data_0027FF90;
+            pics[1][1] = data_0027FF9C;
+            bottom = data_0028012C == 2;
+            int newer = data_002800FC == 2 && data_0028009C != 0 && bottom != select[0][0];
+            if (motion == 1 || !(type & 8))
+            {
+                func_0024DC68(pics[newer][select[0][0]], 0, 0, 0, 0x10, x, y, mv[0][0][0], mv[0][0][1], 0, 0);
+            }
+            else if (motion == 2)
+            {
+                func_0024DC68(pics[newer][select[0][0]], 0, 0, 0, 8, x, y, mv[0][0][0], mv[0][0][1], 0, 0);
+                newer = data_002800FC == 2 && data_0028009C != 0 && bottom != select[1][0];
+                func_0024DC68(pics[newer][select[1][0]], 0, 0, 8, 8, x, y, mv[1][0][0], mv[1][0][1], 0, 0);
+            }
+            else if (motion == 3)
+            {
+                newer = 0;
+                if (data_0028009C != 0)
+                    newer = 1;
+                func_0024F218(out[0], dual, mv[0][0][0], mv[0][0][1]);
+                func_0024DC68(pics[0][bottom], 0, 0, 0, 0x10, x, y, mv[0][0][0], mv[0][0][1], 0, 0);
+                func_0024DC68(pics[newer][!bottom], 0, 0, 0, 0x10, x, y, out[0][0], out[0][1], 0, 1);
+            }
+            else
+            {
+                MpegErrorFmt24C850("(b) invalid motion_type(%d)-1", motion);
+            }
+        }
+        average = 1;
+    }
+    if (type & 4)
+    {
+        if (data_0028012C == 3)
+        {
+            int field = 1;
+            if (motion == 2)
+            {
+                func_0024DC68(data_0027FF84, 0, 0, 0, 0x10, x, y, mv[0][1][0], mv[0][1][1], 0, average);
+            }
+            else
+            {
+                func_0024DC68(data_0027FF84, select[0][1], 0, 0, 8, x, y, mv[0][1][0], mv[0][1][1] >> 1, field, average);
+                func_0024DC68(data_0027FF84, select[1][1], 1, 0, 8, x, y, mv[1][1][0], mv[1][1][1] >> 1, field, average);
+            }
+        }
+        else if (motion == 1)
+        {
+            func_0024DC68(select[0][1] ? data_0027FF9C : data_0027FF90, 0, 0, 0, 0x10, x, y, mv[0][1][0], mv[0][1][1], 0, average);
+        }
+        else if (motion == 2)
+        {
+            func_0024DC68(select[0][1] ? data_0027FF9C : data_0027FF90, 0, 0, 0, 8, x, y, mv[0][1][0], mv[0][1][1], 0, average);
+            func_0024DC68(select[1][1] ? data_0027FF9C : data_0027FF90, 0, 0, 8, 8, x, y, mv[1][1][0], mv[1][1][1], 0, average);
+        }
+        else
+        {
+            MpegErrorFmt24C850("(c) invalid motion_type(%d)-2", motion);
+        }
+    }
+}
+#endif

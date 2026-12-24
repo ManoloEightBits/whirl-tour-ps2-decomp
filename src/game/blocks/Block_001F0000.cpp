@@ -1172,7 +1172,7 @@ void func_001F0650(char *arg0)
 
 void func_001C8020(int, void *); // 0x001C8020
 extern "C" void func_001CB270__FPvT0(int, void *);
-void func_001CF4C0(void *); // 0x001CF4C0
+int func_001CF4C0(void *); // 0x001CF4C0
 struct UnkElem1F3AA8
 {
     char pad00[0x10];
@@ -1185,9 +1185,6 @@ static inline u64 State1F3AA8(void *o)
     return (*(u64 *)((char *)o + 0x10) >> 46) & 3;
 }
 
-#ifdef NON_MATCHING
-// 0x001F3AA8: 44 of 46 diffs
-// 2026-12-23: the body was rewritten; 4 of 40 words differ (counts above are older).
 void func_001F3AA8(char *arg0)
 {
     char *cur = *(char **)(arg0 + 0x24);
@@ -1205,7 +1202,6 @@ void func_001F3AA8(char *arg0)
         cur = next;
     }
 }
-#endif
 
 void func_001F1CD0(char *arg0, UnkTime1F0650 *arg1)
 {

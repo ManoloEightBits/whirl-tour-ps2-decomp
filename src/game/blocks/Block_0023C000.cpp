@@ -2,7 +2,7 @@
 
 void SleepThread();  // 0x00239880
 void SignalSema(int);  // 0x00239980
-void WaitSema(int);  // 0x002399A0
+int WaitSema(int);  // 0x002399A0
 int func_0023C000(int);   // 0x0023C000
 void func_0023C058(int);  // 0x0023C058
 void InitFileSlotSemas23C260();     // 0x0023C260

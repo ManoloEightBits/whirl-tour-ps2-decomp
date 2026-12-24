@@ -341,7 +341,7 @@ int func_00243CF0()
 int CreateSema(void *); // 0x00239960
 void SetAlarm(u16, void (*)(void), int); // 0x002396E0
 void func_00243290(); // 0x00243290
-void WaitSema(int); // 0x002399A0
+int WaitSema(int); // 0x002399A0
 int DeleteSema(int); // 0x00239970
 
 void func_002432B8(int arg0)
@@ -513,7 +513,7 @@ extern "C" void func_00239D40(); // 0x00239D40
 extern "C" int func_00239670(int, void (*)(), int); // 0x00239670
 extern "C" void EnableDmac(int); // 0x0023A240
 extern "C" int sceSifGetReg(u32); // 0x00239D70
-extern "C" void sceSifSetReg(u32, int); // 0x00239D60
+extern "C" int sceSifSetReg(u32, int); // 0x00239D60
 
 extern "C" void sceSifInitCmd()
 {
@@ -879,8 +879,6 @@ struct UnkQueue240BB8
     UnkRequest240BB8 mRequests08[0x200];
 };
 
-#ifdef NON_MATCHING
-// 0x00240BB8: one nop too many and the index in $v0, not $v1.
 void func_00240BB8(UnkQueue240BB8 *queue)
 {
     for (;;)
@@ -905,4 +903,3 @@ void func_00240BB8(UnkQueue240BB8 *queue)
         }
     }
 }
-#endif

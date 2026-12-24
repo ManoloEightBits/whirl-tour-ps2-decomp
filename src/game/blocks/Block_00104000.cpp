@@ -843,7 +843,7 @@ extern "C" {
 void *__builtin_new(unsigned int);
 void *__13UnkTrickStatePCc(void *, const char *);
 void *__11SoundEffectifPC5Vec3fiff(void *, int, f32, const Vec3f *, int, f32, f32);
-void AIAgentInit158D88__FP12UnkObj158D88iSc(void *, int, int);
+void *AIAgentInit158D88__FP12UnkObj158D88iSc(void *, int, int);
 int func_001BC2B8__Fii(int, int);
 int func_001BDC30__Fii(int, int);
 int Action182F88__Fi(int);
@@ -859,9 +859,6 @@ void func_00122EC8__FP6Player(void *);
 void SetScooterFieldCC__6Playeri(void *, int);
 }
 
-#ifdef NON_MATCHING
-// 0x00106F28: 5 of 284 differ: the vtable's address and the 10 of +0xA0 swap $v0 and $v1. Every position of both
-// stores, locals and do { } while (0) tried, and the permuter.
 // Constructor of a race agent (vtable of AI_Race): its tricks, its own copies of the character's statistics (+0x118)
 // and model (+0x114), its player (+0x110) and its sound.
 UnkAgent106F28 *func_00106F28(UnkAgent106F28 *arg0, f32 *arg1, f32 *arg2, char *arg3, char *arg4, char *arg5, char *arg6,
@@ -959,7 +956,6 @@ UnkAgent106F28 *func_00106F28(UnkAgent106F28 *arg0, f32 *arg1, f32 *arg2, char *
     arg0->mSound144 = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *arg2, &arg0->mField128, 0, 1.0f, 1.0f);
     return arg0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // The same choice with the flags of the next entry of the list when the racer has none of its own (flag 0x02000000).

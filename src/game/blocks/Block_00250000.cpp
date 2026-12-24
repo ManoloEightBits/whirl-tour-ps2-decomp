@@ -409,12 +409,29 @@ int func_002539F8(int port, int slot)
 }
 
 extern int data_0028012C;
-extern int data_0027FF88;
-extern int data_0027FF94;
-extern int data_0027FF98;
-extern int data_0027FFA0;
-extern int data_0027FF80;
-extern int data_0027FF8C;
+struct UnkPic251338
+{
+    char pad00[0x18];
+    s64 mField18;
+    s64 mField20;
+    int mField28;
+    int mPictureType2C;
+    int mStructure30;
+    int mField34;
+    int mField38;
+    int mField3C;
+    int mField40;
+    int mField44[3];
+    int mField50[3];
+    int mField5C;
+    int mField60;
+};
+extern UnkPic251338 *data_0027FF88;
+extern UnkPic251338 *data_0027FF94;
+extern UnkPic251338 *data_0027FF98;
+extern UnkPic251338 *data_0027FFA0;
+extern UnkPic251338 *data_0027FF80;
+extern UnkPic251338 *data_0027FF8C;
 void func_00251D10(int, int);      // 0x00251D10
 void func_00251E28(int, int, int); // 0x00251E28
 
@@ -425,12 +442,13 @@ void func_00251418(int arg0, int arg1)
     {
         if (data_0028012C == 3)
         {
-            int a0 = (data_002800FC == 3) ? data_0027FF88 : data_0027FF80;
-            func_00251D10(a0, arg0 - 1);
+            UnkPic251338 *a0 = (data_002800FC == 3) ? data_0027FF88 : data_0027FF80;
+            func_00251D10((int)a0, arg0 - 1);
         }
         else
         {
-            int a0, a1;
+            UnkPic251338 *a0;
+            UnkPic251338 *a1;
             if (data_002800FC == 3)
             {
                 a0 = data_0027FF94;
@@ -441,7 +459,7 @@ void func_00251418(int arg0, int arg1)
                 a0 = data_0027FF8C;
                 a1 = data_0027FF98;
             }
-            func_00251E28(a0, a1, arg0 - 1);
+            func_00251E28((int)a0, (int)a1, arg0 - 1);
         }
     }
     if (*(int *)(s + 0xF8) == 1)
@@ -481,11 +499,6 @@ int func_00253DF0(int arg0, int arg1, int arg2, int arg3)
 }
 
 extern int data_0028009C;
-struct UnkPic251338
-{
-    char pad00[0x28];
-    int mField28;
-};
 extern UnkPic251338 *data_002801C4;
 extern UnkPic251338 *data_002801C8;
 extern UnkPic251338 *data_002801CC;
@@ -1272,7 +1285,7 @@ int func_00253458(int port, int slot, int term, int offs)
 int func_00239670(int, void *, int); // 0x00239670
 void func_00239690(int, int); // 0x00239690
 void func_0023A1D8(int); // 0x0023A1D8
-void func_0023A240(int); // 0x0023A240
+int func_0023A240(int); // 0x0023A240
 extern "C" int func_002520D0(int); // 0x002520D0
 extern int data_00280938;
 extern volatile int data_00280940;
@@ -1280,9 +1293,8 @@ extern int data_002BAF10;
 extern int data_002BAF14;
 extern int data_002BAF18;
 
-// 0x00252218: 45 lines of 112: values and addresses take each other's registers, and the first stores are in another order.
+// 0x00252218: 11 lines of 112 differ since func_0023A240 returns int.
 #ifdef NON_MATCHING
-// 0x00252218: same 112 instructions in the same order but one; the register writes in the middle use other registers.
 void func_00252218(int arg0, int arg1)
 {
     data_002BAF18 = arg1 / 1023 + 1;
@@ -1311,3 +1323,123 @@ void func_00252218(int arg0, int arg1)
     func_00239690(3, handler);
 }
 #endif
+
+struct UnkSub2514D0
+{
+    char pad00[0xA0];
+    int mFieldA0;
+    int mFieldA4;
+    char padA8[0x40];
+    int mFieldE8;
+};
+
+extern UnkPic251338 *data_0027FF84;
+extern UnkPic251338 *data_0027FF90;
+extern UnkPic251338 *data_0027FF9C;
+extern int data_002800F0;
+extern int data_002800F4;
+extern int data_00280130;
+extern int data_00280140;
+extern int data_00280148;
+extern s64 data_00280808;
+extern s64 data_00280810;
+
+int func_002514D0(int second)
+{
+    UnkSub2514D0 *sub = (UnkSub2514D0 *)data_0027FF54->mSub40;
+    UnkPic251338 *pic = 0;
+    int result = 0;
+    int limit = data_0028012C == 3 ? 2 : 4;
+    if (data_002800FC == 3)
+    {
+        data_002801C4 = data_0027FF88;
+        data_002801C8 = data_0027FF94;
+        data_002801CC = data_0027FFA0;
+        if (sub->mFieldA0 + sub->mFieldA4 >= limit)
+        {
+            sub->mFieldE8 = 0;
+            data_002801B4 = 0;
+            data_002801B0 = 0;
+        }
+        if ((sub->mFieldE8 != 0 || data_002801B4 != 0) && data_002801B0 == 0)
+        {
+            data_0027FF80->mField28 = 0;
+            data_0027FF8C->mField28 = 0;
+            data_0027FF98->mField28 = 0;
+        }
+        sub->mFieldE8 = 0;
+        data_002801B4 = 0;
+        if (data_0028012C == 3)
+        {
+            if ((data_0027FF80->mField28 == 1 || data_002801B0 != 0) && data_0027FF84->mField28 == 1)
+                result = 1;
+        }
+        else
+        {
+            if (((data_0027FF8C->mField28 == 1 && data_0027FF98->mField28 == 1) || data_002801B0 != 0)
+                && data_0027FF90->mField28 == 1 && data_0027FF9C->mField28 == 1)
+                result = 1;
+        }
+    }
+    else
+    {
+        if (second == 0)
+        {
+            UnkPic251338 *swap;
+            swap = data_0027FF80;
+            data_0027FF80 = data_0027FF84;
+            data_0027FF84 = swap;
+            swap = data_0027FF8C;
+            data_0027FF8C = data_0027FF90;
+            data_0027FF90 = swap;
+            swap = data_0027FF98;
+            data_0027FF98 = data_0027FF9C;
+            data_0027FF9C = swap;
+        }
+        data_002801C4 = data_0027FF84;
+        data_002801C8 = data_0027FF90;
+        data_002801CC = data_0027FF9C;
+        if (data_0028012C == 3)
+        {
+            if (data_002800FC != 2 || data_0027FF80->mField28 == 1)
+                result = 1;
+        }
+        else
+        {
+            UnkPic251338 *other = data_0028012C == 1 ? data_0027FF9C : data_0027FF90;
+            if (data_002800FC != 2 || (second != 0 && other->mField28 == 1)
+                || (data_0027FF8C->mField28 == 1 && data_0027FF98->mField28 == 1))
+                result = 1;
+        }
+    }
+    switch (data_0028012C)
+    {
+    case 3:
+        pic = data_002801C4;
+        break;
+    case 1:
+        pic = data_002801C8;
+        break;
+    case 2:
+        pic = data_002801CC;
+        break;
+    }
+    pic->mPictureType2C = data_002800FC;
+    pic->mStructure30 = data_0028012C;
+    pic->mField34 = data_002800C8;
+    pic->mField38 = data_00280148;
+    pic->mField3C = data_00280130;
+    pic->mField40 = data_00280140;
+    pic->mField18 = data_00280808;
+    pic->mField20 = data_00280810;
+    pic->mField28 = 0;
+    pic->mField44[0] = data_00280168[0];
+    pic->mField44[1] = data_00280168[1];
+    pic->mField44[2] = data_00280168[2];
+    pic->mField50[0] = data_00280178[0];
+    pic->mField50[1] = data_00280178[1];
+    pic->mField50[2] = data_00280178[2];
+    pic->mField5C = data_002800F0;
+    pic->mField60 = data_002800F4;
+    return result;
+}
