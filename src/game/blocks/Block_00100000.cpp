@@ -1485,3 +1485,65 @@ void *InitBossThrownObject100C68(void *arg0, void *matrix, void *params, void *o
     Action103068((int)obj);
     return obj;
 }
+
+struct UnkTable280FC0
+{
+    int mWords[0x60];
+};
+extern const UnkTable280FC0 data_00280FC0;
+extern f32 data_0025E724;
+extern f32 data_0025E728;
+extern int data_002B11E0;
+extern int data_002B11E4;
+void func_00228F30();
+void SetHeapSize1BD998(int);
+void func_001508C8(int);
+void func_00150928(int);
+int func_00150948();
+void func_00151D20(int);
+u32 ScratchpadRingAlloc1BF530(int);
+void CreateWorldDb1276B8(int, int *);
+void func_00100928();
+
+static inline void StartSystem1006C0(int arg0, int arg1, f32 width, f32 height)
+{
+    func_00129DB0();
+    ChangeThreadPriority(GetThreadId(), 13);
+    func_001BBBE8();
+    func_001BB570("MODULES:", "/modules/");
+    LoadIopModules1AD650(1, 1, "MODULES:", data_00258F08);
+    data_00258F30 = 0x11940000;
+    for (int i = 0; i < 4; i++)
+        func_001C1B50(&data_00258F40[i], i, 0, 0x20);
+    func_001A4D78(GetVideoModeField14150A90(), FloatToInt(width), FloatToInt(height));
+    CreateSoundTask142C78(arg0, arg1, data_00258F2C);
+}
+
+static inline void RunForever1006C0(void (*turn)())
+{
+    while (1)
+    {
+        if (turn != 0)
+            turn();
+    }
+}
+
+// The start of the game: heap, language, system, world, and then a turn of the main loop for ever.
+void RunGame1006C0()
+{
+    func_00228F30();
+    SetHeapSize1BD998(0x19C0000);
+    UnkTable280FC0 table = data_00280FC0;
+    func_001508C8(1);
+    data_002B11E0 = 0;
+    data_00258F2C = 1;
+    data_002B11E4 = 0;
+    func_00150928(1);
+    func_00151D20(func_00150948());
+    StartSystem1006C0(1, 1, data_0025E724, data_0025E728);
+    func_00151D20(func_00150948());
+    ScratchpadRingAlloc1BF530(0);
+    CreateWorldDb1276B8(1, table.mWords);
+    func_00100928();
+    RunForever1006C0(RunMainLoopTurn100B78);
+}

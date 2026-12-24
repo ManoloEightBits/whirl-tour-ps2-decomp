@@ -11,6 +11,7 @@
 #include "game/GameCtx.h"
 
 #include "game/SoundEffect.h"
+#include "game/IVP_Ray_Solver.h"
 #include "game/GL.h"
 #include "game/Controllers.h"
 
@@ -1536,7 +1537,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
 }
 #endif
 
-int func_001734C0(void *, void *, void *, void *, void *); // 0x001734C0
+int CastScooterRay1734C0(void *, void *, void *, void *, void *); // 0x001734C0
 struct UnkObj180198;
 void func_00180198(int, UnkObj180198 *);                     // 0x00180198
 
@@ -1571,7 +1572,7 @@ void func_0017D310(void *arg0, Scooter *arg1)
     sp0.y = -1.0f;
     sp0.x = 0.0f;
     sp0.z = 0.0f;
-    func_001734C0(arg1, &arg1->mPos78, &sp0, (char *)arg1 + 0x18C, (char *)arg1 + 0xD4);
+    CastScooterRay1734C0(arg1, &arg1->mPos78, &sp0, (char *)arg1 + 0x18C, (char *)arg1 + 0xD4);
     Vec3f *vel = (Vec3f *)((char *)arg1 + 0x84);
     f32 x = *(f32 *)((char *)arg1 + 0x84) * sp20.x;
     f32 y = vel->y * sp20.y;
@@ -1616,7 +1617,7 @@ void func_0017D4E0(void *arg0, Scooter *arg1)
     sp0.y = -1.0f;
     sp0.x = 0.0f;
     sp0.z = 0.0f;
-    func_001734C0(arg1, &arg1->mPos78, &sp0, (char *)arg1 + 0x18C, (char *)arg1 + 0xD4);
+    CastScooterRay1734C0(arg1, &arg1->mPos78, &sp0, (char *)arg1 + 0x18C, (char *)arg1 + 0xD4);
     Vec3f *p10 = &sp10;
     sp10.x = 0.0f;
     p10->y = -9.8f;
@@ -1854,7 +1855,7 @@ static inline void CastAlongDown(Scooter *s, Vec3f *down)
 {
     CopyVec(down, (Vec3f *)((char *)s + 0xD4));
     NegateVec(down);
-    func_001734C0(s, &s->mPos78, down, (char *)s + 0xD0, (Vec3f *)((char *)s + 0xD4));
+    CastScooterRay1734C0(s, &s->mPos78, down, (char *)s + 0xD0, (Vec3f *)((char *)s + 0xD4));
 }
 
 // 0x00175AD0: a jump: its speed depends on the trick (0, 1 or another) and the boost
@@ -1954,10 +1955,10 @@ void UpdateAirState176768(void *arg0, Scooter *arg1)
         }
     }
     SetVec(&dir, 0.0f, -1.0f, 0.0f);
-    func_001734C0(arg1, &arg1->mPos78, &dir, (char *)arg1 + 0x18C, hit);
+    CastScooterRay1734C0(arg1, &arg1->mPos78, &dir, (char *)arg1 + 0x18C, hit);
     CopyVec(&dir, (Vec3f *)((char *)arg1 + 0xD4));
     NegateVec(&dir);
-    func_001734C0(arg1, &arg1->mPos78, &dir, (char *)arg1 + 0xD0, hit);
+    CastScooterRay1734C0(arg1, &arg1->mPos78, &dir, (char *)arg1 + 0xD0, hit);
     SetVec(&target, 0.0f, 1.0f, 0.0f);
     do {
     f32 t = arg1->mParams1C0->mSpeedB0 * *(f32 *)((char *)arg0 + 8);
@@ -2113,7 +2114,7 @@ void ScooterFollowPathState1771D8(void *arg0, Scooter *arg1)
     } while (0);
     func_00175358(arg1);
     SetVec((Vec3f *)&p, 0.0f, -1.0f, 0.0f);
-    func_001734C0(arg1, &arg1->mPos78, &p, (char *)arg1 + 0x18C, &tangent);
+    CastScooterRay1734C0(arg1, &arg1->mPos78, &p, (char *)arg1 + 0x18C, &tangent);
     func_00175DF0(arg0, arg1);
 }
 
@@ -2518,11 +2519,11 @@ void func_00176AA8(void *arg0, Scooter *arg1)
     }
     dist = 100.0f;
     SetVec(&dir, 0.0f, -1.0f, 0.0f);
-    func_001734C0(arg1, &arg1->mPos78, &dir, &dist, hit);
+    CastScooterRay1734C0(arg1, &arg1->mPos78, &dir, &dist, hit);
     *(f32 *)((char *)arg1 + 0x18C) = dist;
     dist2 = 100.0f;
     SetVecNeg(&dir, (Vec3f *)((char *)arg1 + 0xD4));
-    func_001734C0(arg1, &arg1->mPos78, &dir, &dist2, hit2);
+    CastScooterRay1734C0(arg1, &arg1->mPos78, &dir, &dist2, hit2);
     func_00175DF0(arg0, arg1);
 }
 
@@ -2561,10 +2562,10 @@ void func_001775C0(void *arg0, Scooter *arg1)
     Vec3f *pp = IdP(&p);
     CopyVec(pp, (Vec3f *)((char *)arg1 + 0xD4));
     NegateVec(pp);
-    func_001734C0(arg1, &arg1->mPos78, pp, (char *)arg1 + 0xD0, (Vec3f *)((char *)arg1 + 0xD4));
+    CastScooterRay1734C0(arg1, &arg1->mPos78, pp, (char *)arg1 + 0xD0, (Vec3f *)((char *)arg1 + 0xD4));
     SetVec(&down, 0.01f, -1.0f, 0.01f);
     Vec3Normalize1B50D8(&down);
-    func_001734C0(arg1, &arg1->mPos78, &down, &dist, &normal);
+    CastScooterRay1734C0(arg1, &arg1->mPos78, &down, &dist, &normal);
     SetVecSubTimesOf(&flat, vel, &normal, DotVec(vel, &normal));
     f32 speed = Vec3Normalize1B50D8(&flat);
     f32 vy = vel->y;
@@ -2638,7 +2639,7 @@ int LeaveSurface178D10(void *arg0, Scooter *arg1)
     Vec3f *down = IdP(&v);
     CopyVec(down, (Vec3f *)((char *)arg1 + 0xD4));
     NegateVec(down);
-    int hit = func_001734C0(arg1, &arg1->mPos78, down, (char *)arg1 + 0xD0, (Vec3f *)((char *)arg1 + 0xD4));
+    int hit = CastScooterRay1734C0(arg1, &arg1->mPos78, down, (char *)arg1 + 0xD0, (Vec3f *)((char *)arg1 + 0xD4));
     *(f32 *)((char *)arg1 + 0x18C) = *(f32 *)((char *)arg1 + 0xD0);
     f32 rate = (*(f32 *)((char *)arg1 + 0xD0) - before) / *(f32 *)((char *)arg1->mState208 + 8);
     f32 turn = DotVec(&old, (Vec3f *)((char *)arg1 + 0xD4));
@@ -2783,7 +2784,7 @@ void UpdateWallRide1785D0(void *arg0, Scooter *arg1)
     }
     StopTrail(arg1);
     dist = 0.0f;
-    int hit = func_001734C0(arg1, &arg1->mPos78, (Vec3f *)((char *)arg1 + 0x5FC), &dist, &p);
+    int hit = CastScooterRay1734C0(arg1, &arg1->mPos78, (Vec3f *)((char *)arg1 + 0x5FC), &dist, &p);
     f32 sign = 1.0f;
     f32 side = DotVec((Vec3f *)((char *)arg1 + 0x5FC), (Vec3f *)((char *)arg1 + 0xE0));
     if (side >= 0.0f)
@@ -2810,7 +2811,7 @@ void UpdateWallRide1785D0(void *arg0, Scooter *arg1)
     SetVec((Vec3f *)((char *)arg1->mField1CC + 0x14), acc.x, fall, acc.z);
     CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4));
     NegateVec((Vec3f *)&p);
-    func_001734C0(arg1, &arg1->mPos78, &p, (char *)arg1 + 0xD0, &normal);
+    CastScooterRay1734C0(arg1, &arg1->mPos78, &p, (char *)arg1 + 0xD0, &normal);
     *(f32 *)((char *)arg1 + 0x18C) = *(f32 *)((char *)arg1 + 0xD0);
     int touch = 0;
     if (arg1->mFlags18 & 0x40)
@@ -2842,7 +2843,7 @@ extern "C" void Action1B89E0__9AnimModeli(void *, int);
 extern "C" void SetAnimTimeFraction11A338__9AnimModelf(void *, f32);
 int GetTrickPrev125A88(int);
 int GetTrickNext125AB8(int);
-void func_00173710(void *, int, int); // 0x00173710
+void AlignToSlope173710(void *, int, int); // 0x00173710
 void func_00174C88(Scooter *, int, f32, f32); // 0x00174C88
 extern "C" void func_0017FF40__FP10Obj17FF40AP10Obj17FF40B();
 
@@ -3041,7 +3042,7 @@ void UpdateManual17A0A0(void *arg0, Scooter *arg1)
     {
         *(int *)((char *)arg0 + 4) &= ~0x80000000;
         func_0011A590(arg1->mField1A0);
-        func_00173710(arg1, 1, 0);
+        AlignToSlope173710(arg1, 1, 0);
     }
     f32 dec = arg1->mParams1C0->mDecelerationE8 * *(f32 *)((char *)arg1 + 0x90);
     f32 top = *(f32 *)((char *)arg1->mParams1C0 + 0x6C);
@@ -3399,7 +3400,7 @@ void UpdateGround179320(void *arg0, Scooter *arg1)
     func_00174C88(arg1, turn, top, acc);
     if ((arg1->mFlags18 & 0x40) && fabsf(*(f32 *)((char *)arg1 + 0x60)) < 0.1f
         && fabsf(DotVec((Vec3f *)((char *)arg1 + 0x20), (Vec3f *)((char *)arg1 + 0xF0))) < 0.1f)
-        func_00173710(arg1, 1, 0);
+        AlignToSlope173710(arg1, 1, 0);
 }
 
 #undef KEYS188
@@ -3963,7 +3964,7 @@ void func_0017A910(void *arg0, Scooter *arg1)
                     do { FLAGS04 &= ~0x200000; } while (0);
                     SetVecAdd(&at, me, (Vec3f *)((char *)arg1 + 0x84));
                     SetVec(&down, 0.0f, -1.0f, 0.0f);
-                    func_001734C0(arg1, &at, &down, &dist, hit);
+                    CastScooterRay1734C0(arg1, &at, &down, &dist, hit);
                     if (dist > 0.5f)
                     {
                         do { FLAGS04 |= 0x10000000; } while (0);
@@ -4028,7 +4029,7 @@ void func_0017A910(void *arg0, Scooter *arg1)
             char hit[0x10];
             Vec3f down;
             SetVec(&down, 0.0f, -1.0f, 0.0f);
-            func_001734C0(arg1, &arg1->mPos78, &down, (char *)arg1 + 0x18C, hit);
+            CastScooterRay1734C0(arg1, &arg1->mPos78, &down, (char *)arg1 + 0x18C, hit);
         }
     }
 }
@@ -4194,7 +4195,7 @@ void UpdateSlide17C960(void *arg0, Scooter *arg1)
             do { *(int *)((char *)arg0 + 4) &= ~0x20000; } while (0);
     }
     SetVec(&down, 0.0f, -1.0f, 0.0f);
-    func_001734C0(arg1, &arg1->mPos78, &down, (char *)arg1 + 0x18C, &v);
+    CastScooterRay1734C0(arg1, &arg1->mPos78, &down, (char *)arg1 + 0x18C, &v);
 }
 
 static inline f32 TopSpeed(Scooter *s)
@@ -4458,7 +4459,7 @@ void DoFall177BB8(void *arg0, Scooter *arg1)
     }
     func_00172748(arg1);
     SetVec((Vec3f *)&p, 0.0f, -1.0f, 0.0f);
-    if (func_001734C0(arg1, &arg1->mPos78, &p, &dist, (char *)arg1 + 0xD4) == 0)
+    if (CastScooterRay1734C0(arg1, &arg1->mPos78, &p, &dist, (char *)arg1 + 0xD4) == 0)
         dist = 0.0f;
     FIELD(f32, 0x18C) = dist;
     Vec3f *up = (Vec3f *)((char *)arg1 + 0x84);
@@ -4534,3 +4535,116 @@ void DoFall177BB8(void *arg0, Scooter *arg1)
 #undef FLAGS04
 #undef DT208
 #undef SLIDELIST
+
+// The parameters of a ray for the solver.
+struct UnkRay1734C0
+{
+    Vec3f mFrom00;    // 0x00
+    char pad0C[4];
+    Vec3f mDir10;     // 0x10
+    char pad1C[4];
+    f32 mLength20;    // 0x20
+    int mFlags24;     // 0x24
+};
+
+inline IVP_Ray_Solver_Min_Hash::~IVP_Ray_Solver_Min_Hash() {}
+
+extern "C" int CollGroupsCollide__FPC9CollGroupT0(const void *, const void *);
+extern "C" void Run1D4388__14UnkOwner1D4388P12UnkObj1D43B0(void *, int);
+extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
+extern "C" int *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" void CacheDotRows1FE030__FPCcPCvPv(const void *, const void *, void *);
+extern "C" void func_0020AC30__FPv(void *);
+
+// Casts a ray of 25 units against what collides with the scooter; gives the distance and the normal of the first hit.
+int CastScooterRay1734C0(void *arg0, void *from, void *dir, void *dist, void *normal)
+{
+    char *s = (char *)arg0;
+    int hit = 0;
+    UnkRay1734C0 ray;
+    ray.mFlags24 = 1;
+    ray.mLength20 = 25.0f;
+    CopyVec(&ray.mFrom00, (Vec3f *)from);
+    CopyVec(&ray.mDir10, (Vec3f *)dir);
+    IVP_Ray_Solver_Min_Hash solver(&ray);
+    IVP_Ray_Solver_Hash60 *hash = &solver.mHash60;
+    Run1D4388__14UnkOwner1D4388P12UnkObj1D43B0(&solver, *(int *)(*(char **)(s + 0x1D0) + 0x14));
+    for (int n = hash->mCount10; n--;)
+    {
+        char *top = *(char **)((char *)hash->mTop04 + 4);
+        char *info = top != 0 ? *(char **)(top + 0xC) : 0;
+        char *o = *(char **)(info + 0x10);
+        if (CollGroupsCollide__FPC9CollGroupT0(o + 0x88, *(char **)(s + 0x1D0) + 0x88) && o != *(char **)(s + 0x1D0) && !hit)
+        {
+            Vec3f v;
+            if (*(int **)(o + 0x40) == 0)
+                *(int **)(o + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
+            (*(int **)(o + 0x40))[1]++;
+            if (*(u8 *)(o + 0x78) < 8)
+            {
+                if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
+                    UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
+            }
+            int *cache = *(int **)(o + 0x40);
+            CacheDotRows1FE030__FPCcPCvPv(cache, info, &v);
+            cache[1]--;
+            do {
+            do { CopyVec((Vec3f *)normal, &v); } while (0);
+            *(f32 *)dist = *(f32 *)(info + 0x1C);
+            } while (0);
+            char *owner = *(char **)(o + 0xA8);
+            hit = 1;
+            if (owner != 0)
+                *(int *)(s + 0x190) = *(int *)(owner + 8);
+        }
+        func_0020AC30__FPv(hash);
+    }
+    return hit;
+}
+
+// Turns the scooter towards the slope it is on and, with move set, sends it that way.
+void AlignToSlope173710(void *arg0, int move, int place)
+{
+    Scooter *s = (Scooter *)arg0;
+    Vec3f *n = (Vec3f *)((char *)s + 0x20);
+    Vec3f *side = (Vec3f *)((char *)s + 0xE0);
+    Vec4f p;
+    Vec3f vel;
+    f32 sign = 1.0f;
+    f32 dot = DotVec(n, side);
+    if (dot >= 0.0f)
+        sign = -1.0f;
+    f32 angle = FastAtan2_1B1048(n->x, n->z);
+    f32 amount = fabsf(dot);
+    angle += sign * *(f32 *)((char *)s->mParams1C0 + 0x14C);
+    s->mField9C = 0.0f;
+    SetFieldsACB01BC438(s->mField1A8, 0.2f, fabsf(amount - 1.0f));
+    if (place)
+    {
+        s->mField98 = angle;
+        do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)s + 0xD4)); } while (0);
+        do { p.w = fmodf(angle, 6.2831855f); } while (0);
+        func_00184858(side, &p, &s->mPos78);
+        if (move)
+        {
+            f32 speed = s->mField90 * *(f32 *)((char *)s->mParams1C0 + 0x150) * amount;
+            SetVec(&vel, speed * *(f32 *)((char *)s + 0x100), *(f32 *)((char *)s + 0x88), speed * *(f32 *)((char *)s + 0x108));
+            SetCoreVelocity(s->mField1CC, &vel);
+        }
+    }
+    else
+    {
+        Vec3f *old = (Vec3f *)s->mBlock84;
+        f32 speed = sqrtf(old->x * old->x + old->z * old->z);
+        if (move)
+            speed *= *(f32 *)((char *)s->mParams1C0 + 0x150) * amount;
+        if (speed < 0.55f)
+            speed = 0.55f;
+        f32 x = speed * Sin1B1910(angle);
+        f32 y = old->y;
+        f32 z = speed * Cos1B19E8(angle);
+        SetVec(&vel, x, y, z);
+        s->mField98 = angle;
+        SetCoreVelocity(s->mField1CC, &vel);
+    }
+}

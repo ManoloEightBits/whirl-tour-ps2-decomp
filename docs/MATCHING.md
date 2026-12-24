@@ -977,7 +977,7 @@ False positives: a register read before it is written inside the callee, such as
 - **`addu` with the index first (`addu $v0, $v0, $v1`) in `keys[i * stride]`:** a function that returns the address of the row (`PathRow`), dereferenced by the caller.
 - **Flags changed with a mask: `int`, not `u32`.** On a `u32` field `& ~2` loads `0xFFFFFFFD` with `lui`/`ori` instead of `addiu -3`.
 - **The declared return type of a callee changes the order of the argument moves, even if the result is not used.** `0x00175AD0` stayed at 2 of 200 after
-  500 forms of the call; declaring `func_001734C0` as `int` instead of `void` (another caller tests its result) matched it. When only two argument moves
+  500 forms of the call; declaring `CastScooterRay1734C0` as `int` instead of `void` (another caller tests its result) matched it. When only two argument moves
   are swapped, look for a caller that uses `$v0`, or run `try_returns.py`.
 - **A local vector written through a pointer in `$v0` and read again from memory** (`swc1 $f2, 0x10($sp)`, `swc1 $f0, 0x4($v0)`, then `lwc1` of the same places):
   the address went through an inline that returns it (`Vec3f *d = IdP(&v); CopyVec(d, up); NegateVec(d);`, `0x00178D10`). With `&v` GCC reuses the values. The same
@@ -1459,3 +1459,15 @@ From the twenty-ninth round (four game functions of 600 to 1,400 B):
 - **`do { } while (cond);` for a wait loop** that the game tests only once; `while (cond) ;` tests it twice (`0x0019B798` has one of each).
 - **A long run of stores of constants before a call that takes one of them** (`0x3400` in `0x0019B798`): a `do { } while (0)` around the last store leaves the constant in the
   register of the argument; without it GCC loads it again. It is worth trying before the order of the stores.
+
+From the thirtieth round (six game functions of 460 to 800 B):
+
+- **Bytes joined into an int step by step** (`int v = p[3] << 24; v |= p[2] << 16; ...`) instead of one expression: the order of the loads and their registers change.
+  It matched `0x001C0528` and, with the same inline helper, brought `0x001C0840` out of the parked ones.
+- **`same = type;` where `type` is known to be 1:** the game copies the register of the value it has just compared; a literal `1` loads a constant (`0x001C0840`).
+- **One exit instead of an early `return ok;`:** with the early return GCC knows that `ok` is 0 and returns `$zero`; with `if (p != 0) { ... } return ok;` it copies the register.
+- **A solver object on the stack** (`0x001734C0`): its class with inline constructor and destructor gives the vtable stores, the empty loop over the 256 entries (an array
+  of a type with an empty constructor) and the last store of the base vtable. Do not write them by hand.
+- **A local struct as large as what the callee reads,** not only the fields that are set: the frame of `0x00111C00` was 0x10 short.
+- **`{ field = x; call(); }` in both arms of an `if`** and not once before it, when the game has the store in both (`0x00111C00`).
+- **`a = b = -1;`** stores `b` first; it fixed two stores that no order of two statements next to each other did.

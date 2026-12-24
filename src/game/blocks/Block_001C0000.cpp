@@ -51,7 +51,7 @@ void ActionStrcpy1C38D0(char *arg0, char *arg1)
 }
 
 void ArrayClear1BB128(int);         // 0x001BB128
-int func_001C0840(void *);       // 0x001C0840
+int OpenDisc1C0840(void *);       // 0x001C0840
 int ByteSwap32_1C13A8(unsigned int); // 0x001C13A8
 int ByteSwap16_1C13D0(int);          // 0x001C13D0
 
@@ -83,7 +83,7 @@ int ByteBuffer1C0E80::GetCapacity04()
 void ByteBuffer1C0E80::Method1C0F58()
 {
     ArrayClear1BB128(mArray70);
-    mField20 = func_001C0840(this);
+    mField20 = OpenDisc1C0840(this);
 }
 
 void ByteBuffer1C0E80::ClearUsed1C0FF0()
@@ -797,7 +797,7 @@ UnkObj1C0A10 *func_001C0A10(const char *arg0)
             strcpy(obj->mStr00, arg0);
         }
         ArrayClear1BB128(obj->mArray70);
-        obj->mField20 = func_001C0840(obj);
+        obj->mField20 = OpenDisc1C0840(obj);
     }
     return obj;
 }
@@ -1246,7 +1246,7 @@ void func_001C3A48(char *arg0)
 
 extern "C" void func_002442E8(int);
 extern "C" int strncmp(const char *, const char *, unsigned int);
-int func_001C0528(void *, int, char *, int);
+int ReadDiscDir1C0528(void *, int, char *, int);
 
 struct UnkPack1C0840
 {
@@ -1259,7 +1259,11 @@ struct UnkPack1C0840
 
 static inline int Le32_1C0840(const u8 *p)
 {
-    return (p[3] << 24) | (p[2] << 16) | (p[1] << 8) | p[0];
+    int v = p[3] << 24;
+    v |= p[2] << 16;
+    v |= p[1] << 8;
+    v |= p[0];
+    return v;
 }
 
 static inline int IsVolume1C0840(UnkPack1C0840 *self, const char *sector)
@@ -1286,50 +1290,47 @@ static inline int SetSectorSize1C0840(UnkPack1C0840 *self, const u8 *sector)
     return error;
 }
 
-#ifdef NON_MATCHING
-// 0x001C0840: 114 instructions against 115: the game keeps the type byte in $s2 and uses it as the 1 of the name test.
-// Tried: the byte as int and u8, the test inline and written out.
 // Reads the volume descriptor of the disc, checks its name and reads the path table.
-int func_001C0840(void *arg0)
+int OpenDisc1C0840(void *arg0)
 {
     UnkPack1C0840 *self = (UnkPack1C0840 *)arg0;
     int ok = 0;
     char *sector = (char *)func_001BD558(self->mSectorSize24, 7);
-    if (sector == 0)
-        return ok;
-    func_002442E8(0);
-    while (func_002445A8(0x10, 1, sector, &self->mMode28) != 0)
-        ;
-    while (func_00243D88(1) != 0)
-        ;
-    int type = *(u8 *)sector;
-    if (type == 1 && strncmp(sector + 1, "CD001", 5) == 0)
+    if (sector != 0)
     {
-        const char *name = sector + 0x28;
-        int same;
-        if (strlen(self->mPath00) != 0)
-            same = strncmp(name, self->mPath00, 0x20) != 0 ? 0 : 1;
-        else
-            same = 1;
-        if (same)
+        func_002442E8(0);
+        while (func_002445A8(0x10, 1, sector, &self->mMode28) != 0)
+            ;
+        while (func_00243D88(1) != 0)
+            ;
+        int type = *(u8 *)sector;
+        if (type == 1 && strncmp(sector + 1, "CD001", 5) == 0)
         {
-            if (SetSectorSize1C0840(self, (u8 *)sector) == 0)
+            const char *name = sector + 0x28;
+            int same;
+            if (strlen(self->mPath00) != 0)
+                same = strncmp(name, self->mPath00, 0x20) != 0 ? 0 : type;
+            else
+                same = type;
+            if (same)
             {
-                int lba = Le32_1C0840((u8 *)sector + 0x8C);
-                while (func_002445A8(lba, 1, sector, &self->mMode28) != 0)
-                    ;
-                while (func_00243D88(1) != 0)
-                    ;
-                char path[0x40];
-                strcpy(path, "");
-                ok = func_001C0528(self, Le32_1C0840((u8 *)sector + 2), path, 0) != 0;
+                if (SetSectorSize1C0840(self, (u8 *)sector) == 0)
+                {
+                    int lba = Le32_1C0840((u8 *)sector + 0x8C);
+                    while (func_002445A8(lba, 1, sector, &self->mMode28) != 0)
+                        ;
+                    while (func_00243D88(1) != 0)
+                        ;
+                    char path[0x40];
+                    strcpy(path, "");
+                    ok = ReadDiscDir1C0528(self, Le32_1C0840((u8 *)sector + 2), path, 0) != 0;
+                }
             }
         }
+        MemFree1BD978(sector);
     }
-    MemFree1BD978(sector);
     return ok;
 }
-#endif
 
 // Swaps the bytes of arg1 floats.
 void ByteSwapFloats1C1510(f32 *arg0, int arg1)
@@ -1425,4 +1426,118 @@ void LookUpKeyword1C2B80(char *arg0, UnkKeyword1C2B80 *table)
             table++;
         }
     }
+}
+
+extern "C" void *memcpy(void *, const void *, unsigned int);
+void MemFree1BD978(void *);
+
+struct UnkDisc1C0528
+{
+    char pad00[0x24];
+    u32 mSectorSize24; // 0x24
+    int mMode28;       // 0x28
+    char pad2C[0x44];
+    int mFiles70;      // 0x70: the array of files found
+};
+
+struct UnkFile1C0528
+{
+    int mSector00;     // 0x00
+    int mSize04;       // 0x04
+    char mName08[0x38]; // 0x08
+};
+
+static inline int ReadShort1C0528(const u8 *p)
+{
+    return p[0] | (p[1] << 8);
+}
+
+static inline void AddFile1C0528(UnkDisc1C0528 *self, int sector, int size, const char *name)
+{
+    UnkFile1C0528 file;
+    file.mSector00 = sector;
+    file.mSize04 = size;
+    strcpy(file.mName08, name);
+    strlwr__FPc(file.mName08);
+    func_001BB250__FiPi(self->mFiles70, &file);
+}
+
+// Reads a directory of the disc and those inside it; adds each file to the array with its path in lower case.
+int ReadDiscDir1C0528(void *arg0, int sector, char *path, int depth)
+{
+    char name[0x50];
+    char full[0x40];
+    UnkDisc1C0528 *self = (UnkDisc1C0528 *)arg0;
+    while (func_00243D88(1) != 0)
+        ;
+    int ok = 0;
+    u8 *buf = (u8 *)func_001BD558(self->mSectorSize24, 7);
+    if (buf != 0)
+    {
+        ok = 1;
+        u32 left = 0;
+        int *mode = &self->mMode28;
+        do
+        {
+            int next = sector + 1;
+            while (func_002445A8(sector, 1, buf, mode) == 0)
+                ;
+            while (func_00243D88(1) != 0)
+                ;
+            u8 *rec = buf;
+            int len;
+            while ((len = ReadShort1C0528(rec)) != 0)
+            {
+                int start = Le32_1C0840(rec + 2);
+                int size = Le32_1C0840(rec + 0xA);
+                int isDir = rec[0x19] & 2;
+                int nameLen = rec[0x20];
+                if (rec[0x21] != 1)
+                {
+                    if (nameLen == 1)
+                    {
+                        strcpy(name, ".");
+                        left = (size + self->mSectorSize24 - 1) / self->mSectorSize24 - 1;
+                    }
+                    else
+                    {
+                        memcpy(name, rec + 0x21, nameLen);
+                        name[nameLen] = 0;
+                        if (isDir)
+                        {
+                            StrCat151D70__FPcPCc(path, name);
+                            depth++;
+                            StrCat151D70__FPcPCc(path, "\\");
+                            ReadDiscDir1C0528(self, start, path, depth);
+                        }
+                        else
+                        {
+                            strcpy(full, path);
+                            func_00231BA0(full, name, nameLen - 2);
+                            AddFile1C0528(self, start, size, full);
+                        }
+                    }
+                }
+                rec += len;
+            }
+            sector = next;
+        } while (left-- != 0);
+        MemFree1BD978(buf);
+    }
+    if (depth != 0)
+    {
+        int n = strlen(path);
+        if (n != 0)
+        {
+            char *end = path + n;
+            char *p = end[-1] == '\\' ? end - 2 : end - 1;
+            while (p > path && *p != '\\')
+                p--;
+            if (*p == '\\')
+                p[1] = 0;
+            else
+                *p = 0;
+        }
+    }
+    return ok;
 }

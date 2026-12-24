@@ -110,7 +110,7 @@ struct Obj1C6C10
 
 void *MemAlloc1BD958(int); // 0x001BD958
 void MemFree1BD978(void *); // 0x001BD978
-void func_001C55E0(void *, void *, int, void *, int *); // 0x001C55E0
+void UnpackBlock1C55E0(void *, void *, int, void *, int *); // 0x001C55E0
 
 extern f32 Cos1B19E8(f32);
 
@@ -384,7 +384,7 @@ void func_001C4EE0(void (*arg0)(void *, void *, int), void *arg1, char *arg2)
     while (n != 0)
     {
         arg0(arg1, s1, n + 4);
-        func_001C55E0(s5, s1, n, arg2, &sp10);
+        UnpackBlock1C55E0(s5, s1, n, arg2, &sp10);
         n = *(int *)(s1 + n);
         arg2 += sp10;
     }
@@ -754,7 +754,7 @@ int func_001C4D20(void *arg0Void, u8 *arg1, u32 arg2)
             if (Fill1C50A0((UnkObj1C50A0 *)arg0, &arg1, &arg2, s3 + 4) == 0)
                 break;
             int sp0;
-            func_001C55E0(*(void **)(arg0 + 4), *(char **)(arg0 + 0xC) + 4, s3, *(void **)(arg0 + 8), &sp0);
+            UnpackBlock1C55E0(*(void **)(arg0 + 4), *(char **)(arg0 + 0xC) + 4, s3, *(void **)(arg0 + 8), &sp0);
             *(u32 *)(arg0 + 0x10) = 0;
             *(int *)(arg0 + 8) += sp0;
         }
@@ -1082,3 +1082,93 @@ void func_001C4238(void *arg0Void, u32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
         break;
     }
 }
+
+extern "C" void *memcpy(void *, const void *, unsigned int);
+
+#ifdef NON_MATCHING
+// 0x001C55E0: 206 instructions against 210: the game takes the constants 16 and 0xFFFF out of the outer loop, GCC leaves them in it.
+#define HASH1C55E0(p) (((((p)[0] << 8) ^ ((p)[1] << 4) ^ (p)[2]) * 40543 >> 4) & 0xFFF)
+
+// Unpacks a block. A first byte of 1: it is stored as it is after 4 bytes. Otherwise 16 flags at a time tell a byte from a
+// copy of 3 to 18 bytes, whose address comes from a table of 4096 pointers that is filled in on the way.
+void UnpackBlock1C55E0(void *work, void *srcVoid, int size, void *dstVoid, int *outSize)
+{
+    u8 *src = (u8 *)srcVoid;
+    u8 *dst = (u8 *)dstVoid;
+    u8 *in = src + 4;
+    u8 *out = dst;
+    u8 *end = src + size;
+    u8 *safe = end - 32;
+    u8 **table = (u8 **)(((u32)work + 3) & ~3);
+    u32 flags = 1;
+    u16 literals = 0;
+    if (*src == 1)
+    {
+        memcpy(dst, src + 4, size - 4);
+        *outSize = size - 4;
+        return;
+    }
+    {
+        u16 i;
+        u8 **p = table;
+#define FILL1C55E0 *p++ = (u8 *)"123456789012345678";
+#define FILL4_1C55E0 FILL1C55E0 FILL1C55E0 FILL1C55E0 FILL1C55E0
+        for (i = 0; i < 256; i++)
+        {
+            FILL4_1C55E0 FILL4_1C55E0 FILL4_1C55E0 FILL4_1C55E0
+        }
+    }
+    while (in != end)
+    {
+        u16 left;
+        if (flags == 1)
+        {
+            flags = 0x10000 | *in++;
+            flags |= *in++ << 8;
+        }
+        left = 16;
+        if (in > safe)
+            left = 1;
+        while (left--)
+        {
+            if (flags & 1)
+            {
+                u8 *start = out;
+                u16 count = *in++;
+                u8 **slot = &table[((count & 0xF0) << 4) | *in++];
+                u8 *p = *slot;
+                count &= 0xF;
+                *out++ = *p++;
+                *out++ = *p++;
+                *out++ = *p++;
+                while (count--)
+                    *out++ = *p++;
+                if (literals > 0)
+                {
+                    u8 *r = start - literals;
+                    table[HASH1C55E0(r)] = r;
+                    if (literals == 2)
+                    {
+                        r++;
+                        table[HASH1C55E0(r)] = r;
+                    }
+                    literals = 0;
+                }
+                *slot = start;
+            }
+            else
+            {
+                *out++ = *in++;
+                if (++literals == 3)
+                {
+                    u8 *p = out - 3;
+                    table[HASH1C55E0(p)] = p;
+                    literals = 2;
+                }
+            }
+            flags >>= 1;
+        }
+    }
+    *outSize = out - dst;
+}
+#endif

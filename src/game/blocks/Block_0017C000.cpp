@@ -178,7 +178,7 @@ void func_00141A18__9UnkEffect(void *); // 0x00141A18
 void Action1B88F0__11UnkActor11A(void *);         // 0x001B88F0
 void QueueAnimById11A3E0(void *, int);                   // 0x0011A3E0
 void func_0011A590__FPv(void *);                   // 0x0011A590
-int func_001734C0(void *, void *, void *, void *, void *); // 0x001734C0
+int CastScooterRay1734C0(void *, void *, void *, void *, void *); // 0x001734C0
 struct TrickCombo;
 void EndCombo185B78(TrickCombo *, int);            // 0x00185B78
 void ResetNode194F90(void *);                        // 0x00194F90
@@ -279,7 +279,7 @@ void func_0017F510(char *arg0)
     Vec3f down;
     CopyVec(&down, (Vec3f *)(arg0 + 0xD4));
     NegateVec(&down);
-    func_001734C0(arg0, arg0 + 0x78, &down, arg0 + 0xD0, (Vec3f *)(arg0 + 0xD4));
+    CastScooterRay1734C0(arg0, arg0 + 0x78, &down, arg0 + 0xD0, (Vec3f *)(arg0 + 0xD4));
 }
 
 void func_0017E0F8(char *arg0, int arg1, f32 fparg0)

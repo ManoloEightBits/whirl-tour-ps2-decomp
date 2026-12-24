@@ -133,7 +133,7 @@ struct UnkObj112160
     UnkLink112160 *mField70;
 };
 
-void func_00111C00();
+void InitFrontEnd111C00(void *, void *);
 
 UnkLink112160 *CreateTask1BC6A8(void (*)(), int);
 
@@ -274,7 +274,7 @@ void Nop112158()
 
 void func_00112160(int arg0, UnkObj112160 *arg1)
 {
-    UnkLink112160 *p = CreateTask1BC6A8(func_00111C00, 0xB8);
+    UnkLink112160 *p = CreateTask1BC6A8((void (*)())InitFrontEnd111C00, 0xB8);
     arg1->mField70 = p;
     if (p != 0)
         *p->mField14 = arg1;
@@ -781,4 +781,143 @@ void *CreateObjStat113FA0()
         stat->mField58 = 0.0f;
     }
     return stat;
+}
+
+extern "C" void *__builtin_new(unsigned int);
+void func_00111930(int, void *);
+extern "C" void AddSceneEntryKey7F_1983F0__FiPvi(int, void *, void *);
+extern "C" char *FindPickupDef__FPCc(const char *);
+extern "C" char *FindResourceOfType13126250__Fi(int);
+extern "C" void *func_001B07C8(void *, int);
+extern "C" void *InitAnimCamObject118478__FPviii(void *, void *, int, int);
+extern "C" void *func_001585F8__FP12UnkObj158860(void *);
+extern "C" void *FindFont1264A8__FPCc(const char *);
+extern "C" void *CreateTextObj198E48__FPvPCcffi(void *, const char *, f32, f32, f32);
+extern "C" int AnyFieldSet1C41555C0__Fv();
+extern "C" void CreateScreen1101A8__FPvi(void *);
+extern "C" void SetField3C_1__8FEScreen(void *);
+extern "C" void UpdateFrontEnd110B60__FPv(void *);
+
+struct UnkTask111C00
+{
+    char pad00[8];
+    void *mUpdate08;  // 0x08
+    void *mDestroy0C; // 0x0C
+};
+
+struct UnkFrontDef111C00;
+struct UnkFront111C00
+{
+    void *mOwner00;           // 0x00
+    int mField04;             // 0x04
+    char pad08[0x50];
+    int mField58;             // 0x58
+    void *mScreen5C;          // 0x5C
+    int mField60;             // 0x60
+    UnkFrontDef111C00 *mDef64; // 0x64
+    int mField68;             // 0x68
+    int mStream6C;            // 0x6C
+    int mField70;             // 0x70
+    int mNumItems74;          // 0x74
+    UnkItem112028 *mItems78;  // 0x78
+    void *mCamera7C;          // 0x7C
+    void *mField80;           // 0x80
+    void *mText84;            // 0x84
+    int mField88;             // 0x88
+    int mField8C;             // 0x8C
+    f32 mField90;             // 0x90
+    f32 mField94;             // 0x94
+    char pad98[0x1C];
+    int mFieldB4;             // 0xB4
+};
+
+struct UnkFrontDef111C00
+{
+    int mField00;     // 0x00
+    int mField04;     // 0x04
+    int mCount08;     // 0x08
+    int mModels0C[1]; // 0x0C
+};
+
+struct UnkCamDef111C00
+{
+    char mKind00;  // 0x00
+    int mField04;  // 0x04
+    int mField08;  // 0x08
+    int mPair0C[2]; // 0x0C
+};
+
+static inline void OpenScreen111C00(UnkFront111C00 *front, int which)
+{
+    if (front->mScreen5C != 0 && front->mField58 > 0)
+    {
+        front->mField60 = which;
+        front->mField04 = 0x17;
+        SetField3C_1__8FEScreen(front->mScreen5C);
+    }
+    else
+    {
+        front->mField60 = which;
+        CreateScreen1101A8__FPvi(front);
+    }
+}
+
+// Sets up the front end: its models, the camera, the text object, and the first screen.
+void InitFrontEnd111C00(void *arg0, void *arg1)
+{
+    UnkTask111C00 *task = (UnkTask111C00 *)arg0;
+    UnkFront111C00 *front = (UnkFront111C00 *)arg1;
+    AddSceneEntryKey7F_1983F0__FiPvi(*(int *)((char *)front->mOwner00 + 0x1C), (void *)func_00111930, front);
+    do {
+    task->mUpdate08 = (void *)UpdateFrontEnd110B60__FPv;
+    } while (0);
+    do {
+    task->mDestroy0C = (void *)func_00112028;
+    } while (0);
+    front->mField58 = 0;
+    front->mScreen5C = 0;
+    front->mFieldB4 = 0;
+    front->mDef64 = (UnkFrontDef111C00 *)FindPickupDef__FPCc("frontend");
+    front->mField68 = 1;
+    front->mStream6C = 0;
+    front->mField70 = 0;
+    front->mNumItems74 = front->mDef64->mCount08;
+    if (front->mNumItems74 > 0)
+    {
+        front->mItems78 = new UnkItem112028[front->mNumItems74];
+        for (int i = 0; i < front->mNumItems74; i++)
+        {
+            char *model = FindResourceOfType13126250__Fi(front->mDef64->mModels0C[i]);
+            if (model != 0)
+            {
+                front->mItems78[i].mField00 = (int)func_001B07C8(model, 0);
+                front->mItems78[i].mSub04 = new FESub08(front->mDef64->mModels0C[i], (Vec3f *)(model + 0x18), (Vec3f *)(model + 0x24));
+                front->mItems78[i].mField08 = 0;
+            }
+        }
+    }
+    UnkCamDef111C00 cam;
+    cam.mKind00 = 1;
+    cam.mField04 = front->mDef64->mField00;
+    cam.mField08 = front->mDef64->mField04;
+    front->mCamera7C = InitAnimCamObject118478__FPviii(__builtin_new(0x60), &cam, 0, 0);
+    front->mField80 = func_001585F8__FP12UnkObj158860(__builtin_new(0x50));
+    front->mText84 = CreateTextObj198E48__FPvPCcffi(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
+    front->mField88 = -1;
+    front->mField8C = -1;
+    front->mField90 = 1000.0f;
+    front->mField94 = 1.0f;
+    switch (*(int *)((char *)gGameCtx262250 + 0xC))
+    {
+    case 0:
+    default:
+        OpenScreen111C00(front, 0);
+        break;
+    case 1:
+        if (AnyFieldSet1C41555C0__Fv())
+            OpenScreen111C00(front, 3);
+        else
+            OpenScreen111C00(front, 9);
+        break;
+    }
 }
