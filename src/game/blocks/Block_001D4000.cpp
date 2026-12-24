@@ -1683,3 +1683,136 @@ void ActivateCore1D73A8(char *arg0)
         Run1F3BA0__12UnkObj1F3BA0(obj);
     }
 }
+
+extern "C" void QuatNormalize20C048__FPf(void *);
+
+struct UnkBits1D7950
+{
+    u64 mKind : 2;
+    u64 mFixed : 2;
+    u64 rest : 60;
+};
+
+#ifdef NON_MATCHING
+// 0x001D7950: 2 lines of 143: the stack slot where the address of the matrix is kept (0x4 in the game, 0x14 in ours).
+// Constructor of a core from a place: its object, rotation, position and two values of its flags.
+extern "C" void *InitFixedCore1D7950(char *self, char *obj, const Quat1D7520 *rot, const void *pos, u32 fixed, u32 kind)
+{
+    UnkCore1D7B90 *arg0 = (UnkCore1D7B90 *)self;
+    Init1D8298__15UnkHolder1D9900(arg0);
+    arg0->mListeners160.Clear();
+    int k = 1;
+    do
+    {
+        k--;
+    } while (k != -1);
+    int k2 = 1;
+    do
+    {
+        k2--;
+    } while (k2 != -1);
+    int k3 = 1;
+    do
+    {
+        k3--;
+    } while (k3 != -1);
+    memset(arg0, 0, 0x1D0);
+    UnkVec1D7B90 *v = &arg0->mObjects5C;
+    v->mData04 = v->mInline08;
+    v->mCap00 = 1;
+    v->Add(obj);
+    arg0->mEnv0C = *(int *)(obj + 0x14);
+    arg0->mUnit16C = (s8 *)func_001F9E20(__builtin_new(0x24));
+    PushBack1F9E80__FP12UnkObj1F9E80i(arg0->mUnit16C, arg0);
+    *arg0->mUnit16C = 8;
+    PushBack1FA248__FP12UnkObj1FA248i(arg0, *(int *)arg0->mEnv0C);
+    SetState1D7800(&arg0->mState70, 8);
+    ((UnkBits1D7950 *)self)->mFixed = fixed;
+    func_001FA390__FP12UnkObj1FA390P13UnkNode1FA390(*(int *)(arg0->mEnv0C + 8), arg0->mUnit16C);
+    f32 *matrix = (f32 *)(self + 0x100);
+    *(Quat1D7520 *)(self + 0xE0) = *rot;
+    QuatNormalize20C048__FPf(self + 0xE0);
+    *(Quat1D7520 *)(self + 0xF0) = *(Quat1D7520 *)(self + 0xE0);
+    VuCopy(self + 0xC0, pos);
+    VuSetZero(self + 0xD0);
+    QuatToMatrix20B428((f32 *)(self + 0xE0), matrix);
+    VuCopy(self + 0x130, pos);
+    *(f32 *)(self + 4) = 1000.0f;
+    *(f32 *)(self + 8) = 1000.0f;
+    ((UnkBits1D7950 *)self)->mKind = kind;
+    return arg0;
+}
+#endif
+
+extern "C" void func_001DA308__FPv(void *);
+void func_001D7710(char *);
+extern "C" void func_001DFE48__FPvPc(void *, void *);
+extern "C" void func_001D9A48__FPc(char *);
+
+static inline void Hold1D6C90(char *mem) { (*(u16 *)(mem + 0x10))++; }
+static inline void Release1D6C90(char *mem)
+{
+    (*(u16 *)(mem + 0x10))--;
+    Free20A250__FP12UnkObj209EB8(mem);
+}
+static inline int IsFixed1D6C90(char *core) { return (int)(*(s64 *)core >> 2) & 3; }
+
+// Works out a core again after a change: its mass, the state of its objects and all its contacts.
+extern "C" void RefreshCore1D6C90(void *arg0)
+{
+    char *self = (char *)arg0;
+    Hold1D6C90(*(char **)(*(char **)(self + 0xC) + 0xA4));
+    func_001D7710(self);
+    Release1D6C90(*(char **)(*(char **)(self + 0xC) + 0xA4));
+    int state;
+    int i;
+    if (IsFixed1D6C90(self))
+    {
+        *(u8 *)(self + 0x70) = 8;
+        state = 0x10;
+    }
+    else
+    {
+        if (*(u8 *)(self + 0x70) > 8)
+            *(u8 *)(self + 0x70) = 8;
+        state = *(u8 *)(self + 0x70);
+    }
+    for (i = ((UnkVec1D6AC8 *)(self + 0x5C))->len() - 1; i >= 0; i--)
+        *(u8 *)(((UnkVec1D6AC8 *)(self + 0x5C))->at(i) + 0x78) = state;
+    if (!IsFixed1D6C90(self))
+    {
+        func_001DA308__FPv(self);
+        Hold1D6C90(*(char **)(*(char **)(self + 0xC) + 0xA4));
+        for (i = ((UnkVec1D6AC8 *)(self + 0x5C))->len() - 1; i >= 0; i--)
+        {
+            char *node = *(char **)(((UnkVec1D6AC8 *)(self + 0x5C))->at(i) + 0x28);
+            char *contact;
+            if (node == 0)
+                continue;
+            contact = node + *(s16 *)(node + 0xC);
+            char *system = *(char **)(contact + 0x6C);
+            for (; node != 0; node = *(char **)node)
+            {
+                contact = node + *(s16 *)(node + 0xC);
+                char *other = *(char **)(contact + 0x6C);
+                if (other != system)
+                    func_001DFE48__FPvPc(system, other);
+                UnkInfo1D6AC8 info;
+                func_001F1220__FPv(contact);
+                FillContactInfo1ED8F0__FPvT0(contact, &info);
+                SetContactMass1E0F80(contact);
+            }
+        }
+        Release1D6C90(*(char **)(*(char **)(self + 0xC) + 0xA4));
+    }
+    else
+    {
+        func_001D9A48__FPc(self);
+        RefreshContacts1D6AC8(self);
+        for (i = ((UnkVec1D6AC8 *)(self + 0x5C))->len() - 1; i >= 0; i--)
+        {
+            for (char *node = *(char **)(((UnkVec1D6AC8 *)(self + 0x5C))->at(i) + 0x28); node != 0; node = *(char **)node)
+                ;
+        }
+    }
+}

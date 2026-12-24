@@ -805,13 +805,13 @@ void func_001EA128(char *arg0)
 }
 #endif
 
-extern "C" void func_0020B198__FPvi(void *, int); // 0x0020B198
+extern "C" void InitSortedList20B198__FPvi(void *, int); // 0x0020B198
 
 char *func_001EB298(char *arg0)
 {
     *(int *)arg0 = 0;
     *(int *)(arg0 + 4) = 0;
-    func_0020B198__FPvi(arg0 + 0x20, 8);
+    InitSortedList20B198__FPvi(arg0 + 0x20, 8);
     *(int *)(arg0 + 0x1C) = 0;
     f32 *b = (f32 *)(arg0 + 0x14);
     *(f32 *)(arg0 + 0x10) = *(f32 *)(arg0 + 8) = *(f32 *)(arg0 + 0xC) = 0.0f;

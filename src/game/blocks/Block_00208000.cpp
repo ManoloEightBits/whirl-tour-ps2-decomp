@@ -1719,3 +1719,19 @@ linked:
     }
     return index;
 }
+
+// Constructor of a sorted list with room for some entries, all of them free.
+void *InitSortedList20B198(void *list, int size)
+{
+    UnkMinList20B298 *arg0 = (UnkMinList20B298 *)list;
+    arg0->mField00 = size;
+    arg0->mCount10 = 0;
+    arg0->mEntries04 = (UnkEntry20B298 *)ActionMalloc20A060(arg0->mField00 * 16);
+    arg0->mFree02 = 0;
+    for (u32 i = 0; i < arg0->mField00; i++)
+        arg0->mEntries04[i].mNext04 = i + 1;
+    arg0->mEntries04[arg0->mField00 - 1].mNext04 = 0xFFFF;
+    arg0->mGroups0C = arg0->mFirst0E = 0xFFFF;
+    arg0->mMin08 = 1e10f;
+    return arg0;
+}

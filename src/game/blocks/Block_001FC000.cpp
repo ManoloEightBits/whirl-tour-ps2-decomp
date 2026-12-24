@@ -308,7 +308,7 @@ extern "C" void *memset(void *, int, unsigned int);
 
 extern "C" void *__builtin_new(unsigned int);
 
-int func_0020B198(void *, int);
+int InitSortedList20B198(void *, int);
 
 extern char _vt$26IVP_Event_Manager_Standard[];
 
@@ -334,7 +334,7 @@ void *func_001FC338(char *arg0)
     *(void **)(v0 + 4) = _vt$26IVP_Event_Manager_Standard;
     *(void **)(arg0 + 4) = v0;
     *(int *)(v0 + 0) = 0;
-    *(int *)(arg0 + 8) = func_0020B198(__builtin_new(0x14), 0x10);
+    *(int *)(arg0 + 8) = InitSortedList20B198(__builtin_new(0x14), 0x10);
     int *v1 = (int *)__builtin_new(8);
     *(void **)(v1 + 1) = data_002ABC40;
     *(void **)(arg0 + 0xC) = v1;

@@ -43,7 +43,7 @@ int func_001F30B8(int arg0)
     return arg0 + 0x30;
 }
 
-extern "C" void func_001D6C90(void *);           // 0x001D6C90
+extern "C" void RefreshCore1D6C90(void *);           // 0x001D6C90
 extern "C" void func_001F6148(void *, void *, int); // 0x001F6148
 extern "C" void func_001CB0C8(void *, void *);   // 0x001CB0C8
 extern "C" void func_001F2768(void *, int);      // 0x001F2768
@@ -57,7 +57,7 @@ extern "C" void func_001FA390(void *, void *); // 0x001FA390
 extern "C" void PushBack1FA248(void *, void *);   // 0x001FA248
 extern "C" void func_001F7A68(void *, void *);   // 0x001F7A68
 extern "C" void func_001F8E98(void *);           // 0x001F8E98
-extern "C" void func_001F9100(void *, void *);   // 0x001F9100
+extern "C" void TrySleepUnit1F9100(void *, void *);   // 0x001F9100
 
 struct UnkIVPTime
 {
@@ -124,7 +124,7 @@ void PhysicsClear1F34B0(void *objVoid, int enable)
 
 void func_001F3470(IVP_Real_Object_Fields *obj)
 {
-    func_001D6C90(obj->mCore9C);
+    RefreshCore1D6C90(obj->mCore9C);
 }
 
 void func_001F3620(IVP_Real_Object_Fields *obj, int listener)
@@ -286,7 +286,7 @@ int PhysicsDestroy1F21A8(void *arg0)
             t.frac = since - whole;
             *(Time1F21A8 *)(core + 0x170) = t;
             func_001F8E98(*(void **)(core + 0x16C));
-            return ((int (*)(void *, void *))func_001F9100)(*(void **)(core + 0x16C), *(void **)(core + 0xC));
+            return ((int (*)(void *, void *))TrySleepUnit1F9100)(*(void **)(core + 0x16C), *(void **)(core + 0xC));
         }
     }
     return 1;
@@ -480,7 +480,7 @@ void func_001F3450(UnkObj1F3450 *arg0)
 
 void func_001F3490(UnkObj1F3450 *arg0)
 {
-    func_001D6C90(arg0->mField9C);
+    RefreshCore1D6C90(arg0->mField9C);
 }
 
 struct UnkNode1F36C0
@@ -980,7 +980,7 @@ void *func_001F0590(char *arg0, int arg1, int arg2, int arg3)
     return arg0;
 }
 
-void *func_001DDCE8(void *, UnkObj1F1B28 *);
+void *InitContact1DDCE8(void *, UnkObj1F1B28 *);
 
 #ifdef NON_MATCHING
 // 2/21 diffs: sq $s1 / daddu $s0, $a0 prologue order. Tried if/else, early return on != 0, a pointer local, a
@@ -989,7 +989,7 @@ void func_001F1DE8(UnkObj1F1B28 *arg0, int *arg1)
 {
     if (func_001F1B28(arg0) == 0)
     {
-        func_001DDCE8(__builtin_new(0x70), arg0);
+        InitContact1DDCE8(__builtin_new(0x70), arg0);
         *arg1 = 1;
         return;
     }
@@ -1348,7 +1348,7 @@ void GetLocalMatrix1F3E90(int arg0, void *arg1)
 }
 
 extern "C" int func_001F3D58__FP13UnkLink1F3D58P15UnkTarget1F3D58Pi(void *, int, int);
-extern "C" void *func_001D7950(void *, void *, void *, int, int, int);
+extern "C" void *InitFixedCore1D7950(void *, void *, void *, int, int, int);
 extern "C" void IncrementField141F7658__FP12UnkObj1F7358(int, void *);
 extern "C" char *strncpy(char *, const char *, unsigned int);
 extern char D_002AB568;
@@ -1374,7 +1374,7 @@ char *func_001F37D8(char *arg0, int arg1, int arg2, int arg3, void *arg4, int ar
     VuSetZero(arg0 + 0x30);
     *(int *)(arg0 + 0x1C) = *(int *)(arg0 + 0x40) = 0;
     strncpy(arg0 + 0x88, (char *)(arg3 + 4), 8);
-    core = (char *)func_001D7950(__builtin_new(0x1D0), arg0, arg4, arg5, *(int *)(arg3 + 0xC), *(int *)(0x10 + arg3));
+    core = (char *)InitFixedCore1D7950(__builtin_new(0x1D0), arg0, arg4, arg5, *(int *)(arg3 + 0xC), *(int *)(0x10 + arg3));
     *(char **)(0x9C + arg0) = core;
     *(char **)(0xA4 + arg0) = *(char **)(arg0 + 0xA0) = core;
     if (*(int *)(arg3 + 0xC))

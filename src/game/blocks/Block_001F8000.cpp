@@ -1093,7 +1093,7 @@ extern "C" void AddCoreToConstraint1FA958(char *arg0, const f32 *arg1, char *arg
 extern "C" f32 RandomFloat20B3D8__Fv();
 extern "C" void func_001F3AA8__FPc(void *);
 extern "C" void func_001F8E98(char *);
-extern "C" void func_001F9100(char *, char *);
+extern "C" int TrySleepUnit1F9100(char *, char *);
 extern "C" void Free20A250__FP12UnkObj209EB8(void *);
 
 struct Time1F9260 { f32 base, frac; };
@@ -1200,7 +1200,7 @@ extern "C" void func_001F9260(void *arg0, void *arg1, int arg2)
     for (int i = unit->mCores0C.len() - 1; i >= 0; i--)
         ((List1F9260 *)arg2)->add(unit->mCores0C.at(i));
     if (due == 1)
-        func_001F9100((char *)unit, *(char **)(event + 8));
+        TrySleepUnit1F9100((char *)unit, *(char **)(event + 8));
     for (int i = unit->mCores0C.len() - 1; i >= 0; i--)
     {
         Core1F9260 *core = (Core1F9260 *)unit->mCores0C.at(i);
@@ -1622,4 +1622,32 @@ void InitStaticVec1F97E0(int arg0, int arg1)
         else
             data_0027B878.release();
     }
+}
+
+extern "C" int CheckCoreAtRest1D7D10__FPcPC10Time1D7520(char *, void *);
+extern "C" void func_001F69B8__FPc(char *);
+
+struct Time1F9100 { f32 whole, part; };
+
+// Puts a unit to sleep if all its cores have rested long enough. Returns 1 if it did.
+extern "C" int TrySleepUnit1F9100(char *unit, char *env)
+{
+    Time1F9100 now = *(Time1F9100 *)(env + 0x104);
+    int state = 3;
+    for (int i = ((UnkCores1FA430 *)(unit + 0xC))->len() - 1; i >= 0; i--)
+    {
+        char *core = ((UnkCores1FA430 *)(unit + 0xC))->at(i);
+        Time1F9100 t = now;
+        *(u8 *)(core + 0x70) = CheckCoreAtRest1D7D10__FPcPC10Time1D7520(core, &t);
+        state &= *(u8 *)(core + 0x70);
+    }
+    if (state != 3)
+        return 0;
+    for (int i = ((UnkCores1FA430 *)(unit + 0xC))->len() - 1; i >= 0; i--)
+        func_001F69B8__FPc(((UnkCores1FA430 *)(unit + 0xC))->at(i));
+    UnkNode1FA390 *n = (UnkNode1FA390 *)unit;
+    Unlink1FA430(*(UnkObj1FA390 **)(env + 8), n);
+    n->mKind00 = 8;
+    PushFront1FA430(n, &(*(UnkObj1FA390 **)(env + 8))->mHead1A4);
+    return 1;
 }

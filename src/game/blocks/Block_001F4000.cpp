@@ -132,7 +132,7 @@ extern "C" void UpdatePositionCache1FD848(void *, void *);                    //
 extern "C" void func_001D9968(void *, void *, f32);               // 0x001D9968
 extern "C" void func_001D9900(void *, void *);                    // 0x001D9900
 extern "C" void func_001F4EB0(int, void *, void *, void *, int);  // 0x001F4EB0
-extern "C" void func_001D6C90(void *);                            // 0x001D6C90
+extern "C" void RefreshCore1D6C90(void *);                            // 0x001D6C90
 
 extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int arg2, int arg4, f32 dt)
 {
@@ -178,7 +178,7 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
     func_001D9900(core0, arg1);
     arg1->mFlags78 = arg0->mFlags78;
     func_001F4EB0(0, arg1, sp0, sp10, 0);
-    do { func_001D6C90(core0); } while (0);
+    do { RefreshCore1D6C90(core0); } while (0);
 }
 #endif
 
@@ -759,7 +759,7 @@ void func_001F6AE8(UnkObj1F6AE8 *arg0, int arg1)
     }
 }
 
-extern "C" void *func_001F5D88(void *, void *); // 0x001F5D88
+extern "C" void *NextObject1F5D88(void *, void *); // 0x001F5D88
 extern "C" int func_001F4448(void *); // 0x001F4448
 
 void func_001F5E48(char *arg0, char **arg1)
@@ -773,7 +773,7 @@ void func_001F5E48(char *arg0, char **arg1)
     while (cnt >= 0)
     {
         void *node = *(void **)(arg0 + 0x10);
-        *(void **)(arg0 + 0x10) = func_001F5D88(arg0, node);
+        *(void **)(arg0 + 0x10) = NextObject1F5D88(arg0, node);
         if (node == 0)
             return;
         if (func_001F4448(node) == 0)
@@ -794,7 +794,7 @@ void func_001F5E48(char *arg0, char **arg1)
             void *node = *(void **)(arg0 + 0x10);
             if (node == 0)
                 return;
-            *(void **)(arg0 + 0x10) = func_001F5D88(arg0, node);
+            *(void **)(arg0 + 0x10) = NextObject1F5D88(arg0, node);
             if (func_001F4448(node) == 1)
             {
                 char *vt2 = *(char **)arg1;
@@ -1289,9 +1289,9 @@ extern "C" void func_001D8690__FPcPCfPf(void *, const void *, void *);
 extern "C" f32 Length208178__8PhysVec3(const void *);
 extern "C" char *strncpy(char *, const char *, unsigned int);
 extern "C" void func_001D9968__FPci(void *, void *);
-extern "C" void func_001D6C90(void *);
+extern "C" void RefreshCore1D6C90(void *);
 extern "C" void func_001F2768(void *, int);
-extern "C" void *func_001D7950(void *, void *, void *, void *, int, int);
+extern "C" void *InitFixedCore1D7950(void *, void *, void *, void *, int, int);
 extern "C" void InitCoreFromTemplate1F2820__FP9Obj1F2820PcT1(void *, void *, void *);
 extern "C" void WakeAllCores1F7668__FP12UnkObj1F7668(void *);
 extern "C" void func_001F3570__FP12UnkObj1F37A0(void *);
@@ -1415,9 +1415,9 @@ void GiveObjectOwnCore1F4B80(int objInt, void *arg1Ptr)
     func_001D9968__FPci(core, arg0);
     core = count > 1 ? core : 0;
     if (core != 0)
-        func_001D6C90(core);
+        RefreshCore1D6C90(core);
     *(u8 *)(arg0 + 0x78) = 8;
-    void *made = func_001D7950(__builtin_new(0x1D0), arg0, &quat, &pos, 0, *(int *)(arg1 + 0x10));
+    void *made = InitFixedCore1D7950(__builtin_new(0x1D0), arg0, &quat, &pos, 0, *(int *)(arg1 + 0x10));
     *(void **)(arg0 + 0xA4) = *(void **)(arg0 + 0xA0) = *(void **)(arg0 + 0x9C) = made;
     if (*(int *)(arg1 + 0x14) != 0)
         *(int *)(arg0 + 0x90) = *(int *)(arg1 + 0x14);
@@ -2202,7 +2202,7 @@ extern "C" void RemoveObjectListeners1F6610(int arg0, void *obj)
     }
     if (key == self->mField10)
     {
-        self->mField10 = (int)func_001F5D88(self, obj);
+        self->mField10 = (int)NextObject1F5D88(self, obj);
         if (key == self->mField10)
             self->mField10 = 0;
     }
@@ -2242,3 +2242,74 @@ void PushContact1F7A30(void *self, void *obj)
         first->mPrev04 = c;
     arg0->mCount3E++;
 }
+
+struct UnkNode1F5D88
+{
+    int mKind00;
+    UnkNode1F5D88 *mNext04;
+    int pad08;
+    UnkNode1F5D88 *mParent0C;
+    int pad10[3];
+    UnkNode1F5D88 *mFirst1C;
+};
+
+struct UnkTree1F5D88
+{
+    UnkNode1F5D88 *mRoot00;
+    int pad04[4];
+    int mCount14;
+};
+
+#ifdef NON_MATCHING
+// 0x001F5D88: 29 lines of 48: the loop that goes down the groups is rotated in ours, and three registers.
+// Tried 55 forms of the two loops and 333 of the permuter.
+// The object after another one in the tree of groups (kind 1 is a group), or the first one.
+extern "C" void *NextObject1F5D88(void *self, void *node)
+{
+    UnkTree1F5D88 *arg0 = (UnkTree1F5D88 *)self;
+    UnkNode1F5D88 *cur = (UnkNode1F5D88 *)node;
+    UnkNode1F5D88 *next;
+    if (arg0->mCount14 == 0)
+        return 0;
+    if (cur != 0)
+        next = cur->mNext04;
+    else
+    {
+        cur = arg0->mRoot00->mFirst1C;
+        next = cur;
+        if (cur == 0)
+            return 0;
+    }
+    if (cur->mKind00 == 1)
+    {
+        for (;;)
+        {
+            UnkNode1F5D88 *child = cur->mFirst1C;
+            cur = child;
+            if (child == 0)
+                break;
+            if (child->mKind00 == 1)
+                continue;
+            return child;
+        }
+    }
+    while (next == 0)
+    {
+        UnkNode1F5D88 *before = cur;
+        cur = cur->mParent0C;
+        if (cur == 0)
+        {
+            cur = arg0->mRoot00;
+            if (cur == before)
+                return 0;
+            cur = cur->mFirst1C;
+            if (cur == 0)
+                return 0;
+        }
+        next = cur->mNext04;
+    }
+    if (next->mKind00 == 1)
+        return NextObject1F5D88(arg0, next);
+    return next;
+}
+#endif

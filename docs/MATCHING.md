@@ -1551,3 +1551,12 @@ From the thirty-seventh round (eight physics functions):
 - **A value loaded before a group of stores that do not need it:** a local declared before the stores (`char *env = objA->env;`), not at its use (`0x001ED8F0`).
 - **Temporaries of inlined functions share a stack slot, locals do not:** if the game uses new slots for two copied times, copy them into locals of the caller (`0x001DAE18`).
 - **A time reset twice with the same values stored twice to the same slot:** an inline `SetTime(to, sum)` called twice; the sum is joined, the stores are not (`0x001D9AD8`).
+
+From the thirty-eighth round (seven physics functions):
+
+- **A global constant that the game loads late, after stores to other fields, and ours loads first:** read it through a local pointer in its own block,
+  `{ f32 *grip = &data; ... x = *grip; }`; the type of the stores around it changes nothing (`0x001DDCE8`).
+- **The index of several loops in the same register (`$a1`) and ours in different ones:** one `int i;` for all the loops of the function (`0x001D6C90`).
+- **`dsll32` then `dsrl` of an argument that goes into a 64-bit field:** the parameter is `u32`; with `int` there is only the mask (`0x001D7950`).
+- **The address of a second part computed before the work on the first:** two locals at the top, `a = self + 0x18; b = self + 0x34;` (`0x001C9CF8`).
+- **Three stores where the first and the last hold the same constant:** a chained assignment, `a = b = 0xFFFF;`, before the one in the middle (`0x0020B198`).

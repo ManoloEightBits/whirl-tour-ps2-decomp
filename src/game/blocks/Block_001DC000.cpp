@@ -1594,3 +1594,111 @@ void DestroyContact1DF8A8(void *arg0, int arg1)
     if (arg1 & 1)
         __builtin_delete(self);
 }
+
+struct UnkObj1F1B28;
+extern "C" void TriangleNormal2141E8__FPCcT0Pv(const void *, const void *, void *);
+extern f32 data_0027B834;
+
+struct UnkEnd1DDCE8 // one end of a pair of close objects
+{
+    int pad00[4];
+    char *mObj10;
+    int mEdge14;
+    s16 pad18;
+    s16 mStatus1A;
+};
+
+struct UnkPair1DDCE8
+{
+    int pad00[4];
+    u64 mBits10;
+    UnkEnd1DDCE8 mEnds18[2];
+
+    int which() { return (int)(mBits10 >> 40) & 3; }
+    UnkEnd1DDCE8 *end(int i) { return &mEnds18[i]; }
+};
+
+struct UnkContactSide1DDCE8
+{
+    UnkContactSide1DDCE8 *mNext00;
+    UnkContactSide1DDCE8 *mPrev04;
+    char *mObj08;
+    s16 mToContact0C;
+    s8 mStatus0E;
+    int mEdge10;
+
+    void init(void *contact, char *obj, int edge, int status)
+    {
+        mToContact0C = (char *)contact - (char *)this;
+        mObj08 = obj;
+        mNext00 = *(UnkContactSide1DDCE8 **)(obj + 0x28);
+        mPrev04 = 0;
+        if (mNext00 != 0)
+            mNext00->mPrev04 = this;
+        *(UnkContactSide1DDCE8 **)(obj + 0x28) = this;
+        mStatus0E = status;
+        mEdge10 = edge;
+    }
+};
+
+struct UnkContact1DDCE8
+{
+    int pad00[2];
+    UnkContactSide1DDCE8 mSide08;
+    UnkContactSide1DDCE8 mSide1C;
+    int pad30;
+    s8 mField34;
+    f32 mField38;
+    f32 mField3C;
+    int pad40[2];
+    f32 mField48;
+    f32 mField4C;
+    f32 mField50;
+    f32 mField54;
+    f32 mField58;
+    s16 mField5C;
+    s8 mField5E;
+    int mField60;
+    UnkTime1DC3B0 mTime64;
+    int mField6C;
+};
+
+static inline char *LedgeOfEdge1DDCE8(int edge)
+{
+    int tri = edge & 0xFFFFFFF0;
+    return (char *)(tri - (*(int *)tri & 0xFFF) * 0x10 - 0x10);
+}
+
+// Constructor of a contact from a pair of close objects.
+void *InitContact1DDCE8(void *self, UnkObj1F1B28 *from)
+{
+    UnkContact1DDCE8 *arg0 = (UnkContact1DDCE8 *)self;
+    UnkPair1DDCE8 *pair = (UnkPair1DDCE8 *)from;
+    UnkEnd1DDCE8 *a = pair->end(pair->which());
+    arg0->mSide08.init(arg0, a->mObj10, a->mEdge14, a->mStatus1A);
+    UnkEnd1DDCE8 *b = pair->end(pair->which() ^ 1);
+    arg0->mSide1C.init(arg0, b->mObj10, b->mEdge14, b->mStatus1A);
+    UnkTime1DC3B0 now = *(UnkTime1DC3B0 *)(*(char **)(pair->mEnds18[0].mObj10 + 0x14) + 0x104);
+    arg0->mTime64 = now;
+    if (b->mStatus1A == 2)
+    {
+        VuVec normal;
+        TriangleNormal2141E8__FPCcT0Pv((void *)b->mEdge14, LedgeOfEdge1DDCE8(b->mEdge14), &normal);
+        arg0->mField4C = 1.0f / Length208178__8PhysVec3(&normal);
+    }
+    {
+    f32 *grip = &data_0027B834;
+    arg0->mField50 = 0.0f;
+    arg0->mField5E = 1;
+    arg0->mField54 = 0.0f;
+    arg0->mField48 = 0.0f;
+    arg0->mField38 = 0.0f;
+    arg0->mField3C = 0.0f;
+    arg0->mField58 = *grip;
+    arg0->mField5C = 0x14;
+    arg0->mField60 = 0;
+    arg0->mField6C = 0;
+    arg0->mField34 = 0;
+    }
+    return arg0;
+}

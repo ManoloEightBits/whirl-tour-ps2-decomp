@@ -357,7 +357,7 @@ void func_001CB270(void *arg0Void, void *arg1Void)
     }
 }
 
-extern "C" void func_001C9CF8(void *, f32, f32);
+extern "C" void QueueMovingHulls1C9CF8(void *, f32, f32);
 
 void func_001CB360(void *arg0Void, f32 fparg0)
 {
@@ -366,11 +366,11 @@ void func_001CB360(void *arg0Void, f32 fparg0)
     char *a1 = *(char **)(arg0 + 0x44);
     if ((*(u8 *)(v1 + 0x78) & 7) == 0)
     {
-        func_001C9CF8(arg0, 0.0f, fparg0);
+        QueueMovingHulls1C9CF8(arg0, 0.0f, fparg0);
     }
     else if ((*(u8 *)(a1 + 0x78) & 7) == 0)
     {
-        func_001C9CF8(arg0, fparg0, 0.0f);
+        QueueMovingHulls1C9CF8(arg0, fparg0, 0.0f);
     }
     else
     {
@@ -381,7 +381,7 @@ void func_001CB360(void *arg0Void, f32 fparg0)
         f32 f13_2 = f13 + (f12 * 0.1f);
         f32 f12_2 = f12 + (f13 * 0.1f);
         f32 f0 = fparg0 / (f12_2 + f13_2);
-        func_001C9CF8(arg0, f0 * f12_2, f0 * f13_2);
+        QueueMovingHulls1C9CF8(arg0, f0 * f12_2, f0 * f13_2);
     }
 }
 
@@ -1170,4 +1170,27 @@ extern "C" void QueueBothHulls1C9EA8(void *arg0, float distA, float distB)
     *(u64 *)(self + 0x10) = (*(u64 *)(self + 0x10) & 0xFFC3FFFFFFFFFFFFULL) | (0xA000ULL << 37);
     QueueSide1C9EA8(self + 0x18, distA);
     QueueSide1C9EA8(self + 0x34, distB);
+}
+
+static inline f32 QueueMovingSide1C9CF8(void *side, f32 dist)
+{
+    char *obj = *(char **)((char *)side + 0x10);
+    f32 *hull = (f32 *)(obj + 0x44);
+    UnkTime1CA988 t = *(UnkTime1CA988 *)(*(char **)(obj + 0x14) + 0x104);
+    UnkTime1CA988 u = t;
+    f32 dt = (u.a - hull[0]) + u.b - hull[1];
+    *(int *)side = AddSorted20AD18(obj + 0x64, side, hull[4] + hull[2] * dt + dist);
+    return (hull[4] - hull[5]) + (hull[2] - hull[3]) * dt;
+}
+
+// Puts both sides of a pair in the hull queues, at where the hulls are now, and keeps how much both have left.
+extern "C" void QueueMovingHulls1C9CF8(void *arg0, f32 distA, f32 distB)
+{
+    char *self = (char *)arg0;
+    char *a = self + 0x18;
+    char *b = self + 0x34;
+    *(u64 *)(self + 0x10) = (*(u64 *)(self + 0x10) & 0xFFC3FFFFFFFFFFFFULL) | (0xA000ULL << 37);
+    f32 left = QueueMovingSide1C9CF8(a, distA);
+    left += QueueMovingSide1C9CF8(b, distB);
+    *(f32 *)(self + 0x5C) = left;
 }
