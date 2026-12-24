@@ -354,7 +354,7 @@ int func_001EEBB8(int arg0)
 }
 
 struct UnkObj1DA148;
-extern "C" void *func_001DA148__FP12UnkObj1DA148();
+extern "C" void *func_001DA148__FP12UnkObj1DA148(int);
 struct UnkObj1E1700
 {
     int mField00;
@@ -1128,16 +1128,15 @@ struct UnkObjVec1EF1E8
     UnkObj1E1700 *At(int i) { return mData04[i]; }
 };
 
-#ifdef NON_MATCHING
-// 0x001EF1E8: 18 of 68 differ, all of them registers: arg0 goes to $fp here and to $s4 in the game.
-int func_001EF1E8(int arg0, int arg1, int arg2)
+// Of two objects, the one the friction data of arg0 gives the higher two-bit priority (arg1 when they are equal).
+int PickByPriority1EF1E8(int arg0, int arg1, int arg2)
 {
-    char *v = (char *)func_001DA148__FP12UnkObj1DA148();
+    char *v = (char *)func_001DA148__FP12UnkObj1DA148(arg0);
     if (v == 0)
         return arg1;
     char *owner = *(char **)(v + 8);
-    int second = 0;
     int first = 0;
+    int second = 0;
     for (int i = ((UnkObjVec1EF1E8 *)(owner + 0x34))->Count() - 1; i >= 0; i--)
     {
         UnkObj1E1700 *o = ((UnkObjVec1EF1E8 *)(owner + 0x34))->At(i);
@@ -1155,7 +1154,6 @@ int func_001EF1E8(int arg0, int arg1, int arg2)
         return arg2;
     return arg1;
 }
-#endif
 
 struct UnkSolver1EF020
 {

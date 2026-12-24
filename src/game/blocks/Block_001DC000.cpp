@@ -5,9 +5,9 @@
 extern "C" void *__builtin_new(unsigned int);
 
 void *func_0021B008(void *, int, void *);      // 0x0021B008
-void func_00218B58(void *, int, void *);      // 0x00218B58
-void func_0021B570(void *, int, void *);      // 0x0021B570
-void func_0021BFE8(void *, int, void *, int); // 0x0021BFE8
+void InitTorque218B58(void *, int, void *);      // 0x00218B58
+void CreateSpringActive21B570(void *, int, void *);      // 0x0021B570
+void CreateSpring21BFE8(void *, int, void *, int); // 0x0021BFE8
 
 struct UnkArg1DC018
 {
@@ -218,11 +218,11 @@ void func_001DC018(int arg0, UnkArg1DC018 *arg1)
         func_0021B008(__builtin_new(0xF0), arg0, arg1);
         return;
     }
-    func_00218B58(__builtin_new(0xD0), arg0, arg1);
+    InitTorque218B58(__builtin_new(0xD0), arg0, arg1);
 }
 
 void func_0021AA90(void *, int, void *); // 0x0021AA90
-void func_0021AB38(void *, int, void *); // 0x0021AB38
+void InitForceActive21AB38(void *, int, void *); // 0x0021AB38
 
 void func_001DC0D8(int arg0, UnkArg1DC018 *arg1)
 {
@@ -231,17 +231,17 @@ void func_001DC0D8(int arg0, UnkArg1DC018 *arg1)
         func_0021AA90(__builtin_new(0xB0), arg0, arg1);
         return;
     }
-    func_0021AB38(__builtin_new(0xD0), arg0, arg1);
+    InitForceActive21AB38(__builtin_new(0xD0), arg0, arg1);
 }
 
 void func_001DC148(int arg0, UnkArg1DC018 *arg1)
 {
     if (arg1->mField28 != 0 || arg1->mField2C != 0 || arg1->mField30 != 0 || arg1->mField34 != 0)
     {
-        func_0021B570(__builtin_new(0xF0), arg0, arg1);
+        CreateSpringActive21B570(__builtin_new(0xF0), arg0, arg1);
         return;
     }
-    func_0021BFE8(__builtin_new(0xD0), arg0, arg1, 1);
+    CreateSpring21BFE8(__builtin_new(0xD0), arg0, arg1, 1);
 }
 
 void func_001DC2B8(UnkObj1DC2B8 *arg0)
@@ -652,7 +652,7 @@ void func_001F7958(void *, void *);
 s8 func_001F78C8(void *, void *);
 Vec1DFC08 *func_001DA0E0(void *, void *);
 void func_001DA280(void *, void *);
-void func_001F6CD8(void *, void *);
+void RemoveCore1F6CD8(void *, void *);
 void func_001DF8A8(void *, int);
 
 static inline void VecRemove1DFC08(Vec1DFC08 *v, int val)
@@ -686,7 +686,7 @@ void func_001DFC08(Obj1DFC08_Arg0 *arg0, Obj1DFC08_Arg1 *arg1)
     if (v0->mCount == 0)
     {
         func_001DA280(a0, v0);
-        func_001F6CD8(arg0, a0);
+        RemoveCore1F6CD8(arg0, a0);
         *a0->mPtr16C = (*a0->mPtr16C & ~0x300) | 0x100;
     }
     int i1 = v1->mCount - 1;
@@ -698,7 +698,7 @@ void func_001DFC08(Obj1DFC08_Arg0 *arg0, Obj1DFC08_Arg1 *arg1)
     if (v1->mCount == 0)
     {
         func_001DA280(a1, v1);
-        func_001F6CD8(arg0, a1);
+        RemoveCore1F6CD8(arg0, a1);
         *a1->mPtr16C = (*a1->mPtr16C & ~0x300) | 0x100;
     }
     if (arg1 != 0)
@@ -797,7 +797,7 @@ void func_001DFE48(void *arg0, char *arg1)
             func_001DA238(elem, v1);
             v1->mObj08 = arg0;
             func_001DA150(elem, v1);
-            func_001F6CD8(arg0, (void *)elem);
+            RemoveCore1F6CD8(arg0, (void *)elem);
             func_001F6BE0(arg0, elem);
         }
     }
@@ -872,7 +872,7 @@ void *func_001DC090(void *unused, int arg1, int arg2)
 }
 
 extern "C" void *func_0021B400__FPvN20(void *, int, int);
-extern "C" void *func_0021B9D0(void *, int, int);
+extern "C" void *CreateSuspension21B9D0(void *, int, int);
 
 struct Unk130_1DC228 { char pad[0x130]; };
 struct UnkE0_1DC1E0 { char pad[0xE0]; };
@@ -884,7 +884,7 @@ void *func_001DC228(int arg0, int arg1)
 
 void *func_001DC1E0(int arg0, int arg1)
 {
-    return func_0021B9D0(new UnkE0_1DC1E0, arg0, arg1);
+    return CreateSuspension21B9D0(new UnkE0_1DC1E0, arg0, arg1);
 }
 
 extern "C" void *memset(void *, int, unsigned int);

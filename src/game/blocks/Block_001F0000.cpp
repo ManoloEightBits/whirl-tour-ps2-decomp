@@ -1170,7 +1170,7 @@ void func_001F0650(char *arg0)
     }
 }
 
-void func_001C8020(int, void *); // 0x001C8020
+void AddClosePair1C8020(int, void *); // 0x001C8020
 extern "C" void func_001CB270__FPvT0(int, void *);
 int func_001CF4C0(void *); // 0x001CF4C0
 struct UnkElem1F3AA8
@@ -1197,7 +1197,7 @@ void func_001F3AA8(char *arg0)
         {
             int s0 = *(int *)(*(char **)(arg0 + 0x14) + 0x10);
             func_001CB270__FPvT0(s0, s1);
-            func_001C8020(s0, s1);
+            AddClosePair1C8020(s0, s1);
         }
         cur = next;
     }
@@ -1821,4 +1821,59 @@ void func_001F3CB0(char *arg0)
         if (l != 0)
             l->Slot5(3);
     }
+}
+
+extern "C" void DeleteRanges1D5878__Fii(int, int);
+extern "C" void func_001EB340__FPv(void *);
+extern "C" void func_001DCAD8__FPci(int, void *);
+extern "C" void func_001F59C0__FPci(int, void *);
+extern "C" void func_001F5378__FP13UnkObj1F5378AP13UnkObj1F5378B(int, void *);
+extern "C" void func_001F6610(int, void *);
+extern "C" void DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(void *);
+extern "C" void func_001D9968__FPci(int, void *);
+extern "C" void Destroy1EB2F0__FPUci(void *, int);
+extern char data_002AB568;
+
+struct UnkEvent1F2610
+{
+    int mEnv00;
+    char *mObj04;
+};
+
+// Deleting destructor of IVP_Real_Object: tells the listeners and takes the object out of its core and its lists.
+void DeleteRealObject1F2610(char *arg0, int arg1)
+{
+    *(void **)(arg0 + 0x18) = &data_002AB568;
+    if (*(int *)(arg0 + 0x1C) != 0)
+        DeleteRanges1D5878__Fii(*(int *)(arg0 + 0x1C), 3);
+    *(int *)(arg0 + 0x1C) = 0;
+    func_001EB340__FPv(arg0 + 0x44);
+    func_001F3CB0(arg0);
+    {
+        UnkEvent1F2610 ev;
+        ev.mObj04 = arg0;
+        ev.mEnv00 = *(int *)(arg0 + 0x14);
+        func_001DCAD8__FPci(ev.mEnv00, &ev);
+    }
+    if (*(u64 *)(arg0 + 0x78) & 0x2000)
+        func_001F59C0__FPci(*(int *)(*(char **)(arg0 + 0x14) + 0xC), arg0);
+    if (*(u64 *)(arg0 + 0x78) & 0x1000)
+    {
+        UnkEvent1F2610 ev;
+        ev.mObj04 = arg0;
+        ev.mEnv00 = *(int *)(arg0 + 0x14);
+        func_001F5378__FP13UnkObj1F5378AP13UnkObj1F5378B(*(int *)(*(char **)(arg0 + 0x14) + 0xC), &ev);
+    }
+    func_001F6610(*(int *)(*(char **)(*(char **)(arg0 + 0x9C) + 0xC) + 0xC), arg0);
+    if (*(int *)(arg0 + 0x40) != 0)
+        DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(arg0);
+    func_001D9968__FPci(*(int *)(arg0 + 0x9C), arg0);
+    if (*(int *)(arg0 + 0xA4) != *(int *)(arg0 + 0x9C))
+        func_001D9968__FPci(*(int *)(arg0 + 0xA4), arg0);
+    if (*(int *)(arg0 + 0xA0) != *(int *)(arg0 + 0xA4) && *(int *)(arg0 + 0xA0) != *(int *)(arg0 + 0x9C))
+        func_001D9968__FPci(*(int *)(arg0 + 0xA0), arg0);
+    __builtin_delete(*(void **)(arg0 + 0x2C));
+    *(int *)(arg0 + 0x2C) = 0;
+    Destroy1EB2F0__FPUci(arg0 + 0x44, 2);
+    IVP_Object_Slot1_001F3E18((u8 *)arg0, arg1);
 }

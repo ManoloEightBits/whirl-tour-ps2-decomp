@@ -1172,3 +1172,48 @@ void UnpackBlock1C55E0(void *work, void *srcVoid, int size, void *dstVoid, int *
     *outSize = out - dst;
 }
 #endif
+
+extern "C" f32 sqrtf(f32);
+
+struct UnkTolerances1C6EE8
+{
+    f32 mField00;
+    f32 mField04;
+    f32 mSteps08[65];   // 0x8..0x108
+    f32 mField10C;
+    f32 mField110;
+    f32 mField114;
+    f32 mField118;
+    f32 mField11C;
+    f32 mField120;
+    f32 mField124;
+    f32 mField128;
+    int mField12C;
+    f32 mField130;
+};
+
+// Constructor: 64 even steps between two distances, and the margins and the speed that follow from them.
+UnkTolerances1C6EE8 *InitTolerances1C6EE8(char *self)
+{
+    UnkTolerances1C6EE8 *arg0 = (UnkTolerances1C6EE8 *)self;
+    f32 base = 0.01f;
+    arg0->mField04 = base;
+    arg0->mField00 = 0.001f;
+    arg0->mSteps08[64] = base;
+    for (int i = 63; i >= 0; i--)
+    {
+        f32 step = (arg0->mSteps08[64] - arg0->mField04) * 0.015625f;
+        arg0->mSteps08[i] = arg0->mField04 + i * step;
+    }
+    arg0->mField10C = arg0->mSteps08[64] + base;
+    arg0->mField110 = arg0->mField10C + 0.003f;
+    arg0->mField114 = sqrtf(2.0f * (arg0->mField110 - arg0->mField04) * 9.81f);
+    arg0->mField118 = 0.0001f;
+    arg0->mField11C = arg0->mField10C + 0.024999999f;
+    arg0->mField120 = arg0->mField10C + 0.19999999f;
+    arg0->mField128 = 0.02f;
+    arg0->mField124 = arg0->mField04 * 0.1f;
+    arg0->mField130 = 1.0f;
+    arg0->mField12C = 1000;
+    return arg0;
+}

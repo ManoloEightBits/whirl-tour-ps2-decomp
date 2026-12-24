@@ -76,8 +76,8 @@ extern "C" void *__builtin_new(unsigned int);
 extern "C" void __builtin_delete(void *);
 
 void ActionFree20A0E8(void *);              // 0x0020A0E8
-void func_002185C0(void *, int, void *); // 0x002185C0
-void func_0021ADE0(void *, int, void *); // 0x0021ADE0
+void InitRotMotActive2185C0(void *, int, void *); // 0x002185C0
+void InitRotMot21ADE0(void *, int, void *); // 0x0021ADE0
 
 struct UnkSub1DBF20
 {
@@ -518,10 +518,10 @@ void func_001DBF90(int arg0, UnkArg1DBF90 *arg1)
 {
     if (arg1->mField20 != 0 || arg1->mField18 != 0 || arg1->mField1C != 0)
     {
-        func_002185C0(__builtin_new(0xF0), arg0, arg1);
+        InitRotMotActive2185C0(__builtin_new(0xF0), arg0, arg1);
         return;
     }
-    func_0021ADE0(__builtin_new(0xD0), arg0, arg1);
+    InitRotMot21ADE0(__builtin_new(0xD0), arg0, arg1);
 }
 
 struct Vec1D9CF0
@@ -531,11 +531,11 @@ struct Vec1D9CF0
     int *mData;
 };
 
-void func_001D7800();
+void *InitCore1D7800(char *, char *);
 
 int func_001D9CF0(char *arg0, int arg1)
 {
-    func_001D7800();
+    InitCore1D7800(arg0, (char *)arg1);
     int k = 2;
     do
     {
@@ -847,7 +847,7 @@ static inline void RemoveAt1D9968(char *v, int i)
 }
 
 void PutCoreToSleep1D71F8(void *); // 0x001D71F8
-void func_001D7B90(void *, int); // 0x001D7B90
+void DeleteCore1D7B90(void *, int); // 0x001D7B90
 void func_001D9968(char *arg0, int arg1)
 {
     char *v = arg0 + 0x5C;
@@ -859,7 +859,7 @@ void func_001D9968(char *arg0, int arg1)
         if (*(u8 *)(arg0 + 0x70) < 8)
             PutCoreToSleep1D71F8(arg0);
         if (arg0 != 0)
-            func_001D7B90(arg0, 3);
+            DeleteCore1D7B90(arg0, 3);
     }
 }
 

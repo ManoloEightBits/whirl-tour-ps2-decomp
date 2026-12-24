@@ -21,7 +21,7 @@ extern "C" void Run1D4388__14UnkOwner1D4388P12UnkObj1D43B0(void *, int);
 extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(void *, void *);
 extern "C" int *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void CacheDotRows1FE030__FPCcPCvPv(const void *, const void *, void *);
-extern "C" void func_0020AC30__FPv(void *);
+extern "C" void RemoveOwnerEntry20AC30__FPv(void *);
 
 // The direction of the surface that was hit, through the position cache of the object.
 static inline void GetRayNormal(char *o, char *info, Vec3f *v)

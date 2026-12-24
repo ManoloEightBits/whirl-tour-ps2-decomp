@@ -347,7 +347,7 @@ void FillFuncTable4x41D0808()
 }
 
 extern "C" void func_001CB310__FPvP12UnkObj1CB310(void *, void *);
-extern "C" void func_001C8020(void *, void *);
+extern "C" void AddClosePair1C8020__FiPv(void *, void *);
 
 struct UnkChild1D12D0
 {
@@ -401,7 +401,7 @@ void func_001D12D0(void *arg0Void)
     v->mCount02 = 0;
     void *s0_2 = *(void **)(*(char **)(*(char **)(arg0 + 0x28) + 0x14) + 0x10);
     func_001CB310__FPvP12UnkObj1CB310(s0_2, arg0);
-    func_001C8020(s0_2, arg0);
+    AddClosePair1C8020__FiPv(s0_2, arg0);
     *(u64 *)(arg0 + 0x10) &= ~((u64)0x3000 << 32);
 }
 

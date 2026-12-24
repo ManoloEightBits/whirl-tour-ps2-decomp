@@ -91,7 +91,7 @@ extern char data_002AD2C8[];
 
 extern char data_002AD2E0[];
 
-void func_00218B58(void *, int, void *); // 0x00218B58
+void InitTorque218B58(void *, int, void *); // 0x00218B58
 void AddListenerAndRetain203058(void *, int); // 0x00203058
 
 struct UnkRef21B008
@@ -486,7 +486,7 @@ void SetValueA421B0E8(UnkObj218740 *, f32);
 UnkObj21B008 *func_0021B008(UnkObj21B008 *self, int a, UnkSrc21B008 *src)
 {
     int sub = (int)self + 0xD0;
-    func_00218B58(self, a, src);
+    InitTorque218B58(self, a, src);
     void *v0 = data_002AD2E0;
     self->mVtblD0 = data_002AD2C8;
     do { self->mVtbl00 = v0; } while (0);
@@ -1292,4 +1292,221 @@ void func_00218048(char *arg0, int arg1)
     }
     if (arg1 & 1)
         __builtin_delete(arg0);
+}
+
+extern "C" f32 func_001D6F40__FPcPCvT1(void *, const void *, const void *);
+extern "C" int printf(const char *, ...);
+extern "C" void VecNormalize208288__FP5Vec3f(void *);
+extern char data_002AD3E8;
+extern char data_002AD380;
+extern char data_002AD398;
+extern char data_002AD860;
+extern char data_002AD7F8;
+extern char data_002AD810;
+extern char data_002AD7A8;
+extern const char data_002AD0F0[];
+
+struct UnkRef2185C0
+{
+    int mField00;
+    int mCount04;
+};
+
+static inline void SubVec2185C0(f32 *d, const f32 *a, const f32 *b)
+{
+    f32 x = a[0] - b[0];
+    f32 y = a[1] - b[1];
+    f32 z = a[2] - b[2];
+    d[0] = x;
+    d[1] = y;
+    d[2] = z;
+}
+
+static inline void InitRotMot2185C0(char *arg0, int arg1, char *arg2, int kind)
+{
+    func_002176A8(arg0, arg1, (int)arg2, kind);
+    *(void **)arg0 = &data_002AD3E8;
+    *(f32 *)(arg0 + 0xA0) = *(f32 *)(arg2 + 0xC);
+    *(f32 *)(arg0 + 0xA4) = *(f32 *)(arg2 + 0x10);
+    *(f32 *)(arg0 + 0xA8) = *(f32 *)(arg2 + 0x14);
+    *(int *)(arg0 + 0xC8) = 0;
+    UnkRef2185C0 *ref = *(UnkRef2185C0 **)(arg2 + 0x24);
+    *(UnkRef2185C0 **)(arg0 + 0xC4) = ref;
+    if (ref != 0)
+        ref->mCount04++;
+    if (*(int *)(*(char **)(arg0 + 0x18) + 0xA4) != *(int *)(*(char **)(arg0 + 0x58) + 0xA4))
+        printf(data_002AD0F0);
+    SubVec2185C0((f32 *)(arg0 + 0xB0), (f32 *)(arg0 + 0x70), (f32 *)(arg0 + 0x30));
+    VecNormalize208288__FP5Vec3f(arg0 + 0xB0);
+}
+
+// Constructor of IVP_Actuator_Rot_Mot_Active: takes its three values from the template and listens to them.
+char *InitRotMotActive2185C0(char *arg0, int arg1, char *arg2)
+{
+    InitRotMot2185C0(arg0, arg1, arg2, 5);
+    int link = (int)(arg0 + 0xD0);
+    void *vt = &data_002AD398;
+    *(void **)(arg0 + 0xD0) = &data_002AD380;
+    do { *(void **)arg0 = vt; } while (0);
+    *(char **)(arg0 + 0xE0) = *(char **)(arg2 + 0x18);
+    *(char **)(arg0 + 0xE4) = *(char **)(arg2 + 0x1C);
+    *(char **)(arg0 + 0xE8) = *(char **)(arg2 + 0x20);
+    if (*(char **)(arg0 + 0xE0) != 0)
+    {
+        AddListenerAndRetain203058(*(char **)(arg0 + 0xE0), link);
+        SetValueA021AEC0((UnkObj218740 *)arg0, *(f32 *)(*(char **)(arg0 + 0xE0) + 0x1C));
+    }
+    if (*(char **)(arg0 + 0xE4) != 0)
+    {
+        AddListenerAndRetain203058(*(char **)(arg0 + 0xE4), link);
+        SetValueA421AF00((UnkObj218740 *)arg0, *(f32 *)(*(char **)(arg0 + 0xE4) + 0x1C));
+    }
+    if (*(char **)(arg0 + 0xE8) != 0)
+    {
+        AddListenerAndRetain203058(*(char **)(arg0 + 0xE8), link);
+        SetValueA821AF40((UnkObj218740 *)arg0, *(f32 *)(*(char **)(arg0 + 0xE8) + 0x1C));
+    }
+    return arg0;
+}
+
+static inline void SetUpSpring21BFE8(char *arg0, int arg1, char *arg2, int kind)
+{
+    func_002176A8(arg0, arg1, (int)arg2, kind);
+    *(void **)arg0 = &data_002AD860;
+    *(s16 *)(arg0 + 0xC0) = 0;
+    char *vec = arg0 + 0xC0;
+    *(s16 *)(vec + 2) = 0;
+    *(int *)(vec + 4) = 0;
+    *(f32 *)(arg0 + 0xA4) = *(f32 *)(arg2 + 0xC);
+    *(f32 *)(arg0 + 0xB8) = *(f32 *)(arg2 + 0x24);
+    *(int *)(arg0 + 0xBC) = *(int *)(arg2 + 0x20);
+    *(int *)(arg0 + 0xA0) = arg1;
+    char *a = *(char **)(*(char **)(arg0 + 0x18) + 0x9C);
+    char *b = *(char **)(*(char **)(arg0 + 0x58) + 0x9C);
+    *(f32 *)(arg0 + 0xA8) = 1.0f;
+    if (*(int *)(arg2 + 0x10) != 0)
+    {
+        f32 x = func_001D6F40__FPcPCvT1(a, arg0 + 0x30, 0);
+        f32 y = func_001D6F40__FPcPCvT1(b, arg0 + 0x70, 0);
+        *(f32 *)(arg0 + 0xA8) = x * y / (x + y);
+    }
+    *(f32 *)(arg0 + 0xAC) = *(f32 *)(arg2 + 0x14) * *(f32 *)(arg0 + 0xA8);
+    *(f32 *)(arg0 + 0xB0) = *(f32 *)(arg2 + 0x18) * *(f32 *)(arg0 + 0xA8);
+    *(f32 *)(arg0 + 0xB4) = *(f32 *)(arg2 + 0x1C) * *(f32 *)(arg0 + 0xA8);
+}
+
+// Constructor of IVP_Actuator_Spring: its constants, weighed with the mass of both objects when the template asks for it.
+char *CreateSpring21BFE8(char *arg0, int arg1, char *arg2, int kind)
+{
+    SetUpSpring21BFE8(arg0, arg1, arg2, kind);
+    return arg0;
+}
+
+// Constructor of IVP_Actuator_Suspension: a spring with two more values.
+extern "C" char *CreateSuspension21B9D0(char *arg0, int arg1, char *arg2)
+{
+    SetUpSpring21BFE8(arg0, arg1, arg2, 3);
+    *(void **)arg0 = &data_002AD7A8;
+    *(f32 *)(arg0 + 0xD0) = *(f32 *)(arg2 + 0x38) * *(f32 *)(arg0 + 0xA8);
+    *(f32 *)(arg0 + 0xD4) = *(f32 *)(arg2 + 0x3C);
+    return arg0;
+}
+
+// Constructor of IVP_Actuator_Spring_Active: a spring that listens to four values.
+char *CreateSpringActive21B570(char *arg0, int arg1, char *arg2)
+{
+    SetUpSpring21BFE8(arg0, arg1, arg2, 1);
+    int link = (int)(arg0 + 0xD0);
+    *(void **)(arg0 + 0xD0) = &data_002AD7F8;
+    *(void **)arg0 = &data_002AD810;
+    *(char **)(arg0 + 0xE0) = *(char **)(arg2 + 0x28);
+    *(char **)(arg0 + 0xE4) = *(char **)(arg2 + 0x2C);
+    *(char **)(arg0 + 0xE8) = *(char **)(arg2 + 0x30);
+    *(char **)(arg0 + 0xEC) = *(char **)(arg2 + 0x34);
+    if (*(char **)(arg0 + 0xE0) != 0)
+    {
+        AddListenerAndRetain203058(*(char **)(arg0 + 0xE0), link);
+        *(f32 *)(arg0 + 0xA4) = *(f32 *)(*(char **)(arg0 + 0xE0) + 0x1C);
+    }
+    if (*(char **)(arg0 + 0xE4) != 0)
+    {
+        AddListenerAndRetain203058(*(char **)(arg0 + 0xE4), link);
+        *(f32 *)(arg0 + 0xAC) = *(f32 *)(*(char **)(arg0 + 0xE4) + 0x1C);
+    }
+    if (*(char **)(arg0 + 0xE8) != 0)
+    {
+        AddListenerAndRetain203058(*(char **)(arg0 + 0xE8), link);
+        *(f32 *)(arg0 + 0xB0) = *(f32 *)(*(char **)(arg0 + 0xE8) + 0x1C);
+    }
+    if (*(char **)(arg0 + 0xEC) != 0)
+    {
+        AddListenerAndRetain203058(*(char **)(arg0 + 0xEC), link);
+        *(f32 *)(arg0 + 0xB4) = *(f32 *)(*(char **)(arg0 + 0xEC) + 0x1C);
+    }
+    return arg0;
+}
+
+extern char data_002AD330;
+extern char data_002AD4A0;
+extern char data_002AD438;
+extern char data_002AD450;
+extern const char data_002AD170[];
+
+// Constructor of IVP_Actuator_Rot_Mot.
+char *InitRotMot21ADE0(char *arg0, int arg1, char *arg2)
+{
+    InitRotMot2185C0(arg0, arg1, arg2, 5);
+    return arg0;
+}
+
+// Constructor of IVP_Actuator_Torque: the axis goes from one anchor to the other.
+char *InitTorque218B58(char *arg0, int arg1, char *arg2)
+{
+    func_002176A8(arg0, arg1, (int)arg2, 7);
+    *(void **)arg0 = &data_002AD330;
+    *(f32 *)(arg0 + 0xA0) = *(f32 *)(arg2 + 0x14);
+    *(int *)(arg0 + 0xC8) = 0;
+    UnkRef2185C0 *ref = *(UnkRef2185C0 **)(arg2 + 0x1C);
+    *(UnkRef2185C0 **)(arg0 + 0xC4) = ref;
+    if (ref != 0)
+        ref->mCount04++;
+    char *from = arg0 + 0x10;
+    if (*(int *)(*(char **)(from + 8) + 0xA4) != *(int *)(*(char **)(arg0 + 0x58) + 0xA4))
+    {
+        printf(data_002AD170);
+        *(int *)0 = 0;
+    }
+    SubVec2185C0((f32 *)(arg0 + 0xB0), (f32 *)(arg0 + 0x70), (f32 *)(arg0 + 0x30));
+    VecNormalize208288__FP5Vec3f(arg0 + 0xB0);
+    *(f32 *)(arg0 + 0xA4) = *(f32 *)(arg2 + 0xC);
+    if (*(f32 *)(arg0 + 0xA4) != 0.0f)
+        func_001FA0D0(*(int *)(*(char **)(*(char **)(from + 8) + 0x14) + 0x90), arg0);
+    return arg0;
+}
+
+struct UnkFlags21AB38
+{
+    u64 mValue : 32;
+    u64 mBit32 : 1;
+    u64 mBit33 : 1;
+};
+
+// Constructor of IVP_Actuator_Force_Active: a force that listens to one value.
+char *InitForceActive21AB38(char *arg0, int arg1, char *arg2)
+{
+    func_002176A8(arg0, arg1, (int)arg2, 4);
+    *(void **)arg0 = &data_002AD4A0;
+    *(f32 *)(arg0 + 0xA0) = *(f32 *)(arg2 + 0xC);
+    ((UnkFlags21AB38 *)(arg0 + 0xA0))->mBit32 = *(unsigned int *)(arg2 + 0x14);
+    ((UnkFlags21AB38 *)(arg0 + 0xA0))->mBit33 = *(unsigned int *)(arg2 + 0x18);
+    int link = (int)(arg0 + 0xB0);
+    *(void **)(arg0 + 0xB0) = &data_002AD438;
+    *(void **)arg0 = &data_002AD450;
+    *(char **)(arg0 + 0xC0) = *(char **)(arg2 + 0x10);
+    if (*(char **)(arg0 + 0xC0) != 0)
+    {
+        AddListenerAndRetain203058(*(char **)(arg0 + 0xC0), link);
+        func_0021AC60((UnkObj21AC60 *)arg0, ((UnkObj21AC60 *)arg0)->mKeyC0);
+    }
+    return arg0;
 }

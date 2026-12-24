@@ -1493,3 +1493,18 @@ From the thirty-second round (game functions of 480 to 1,030 B):
   the direction, the length, the flags and last the position.
 - **A local struct copied whole from a table with `ldl`/`ldr` in one branch and `ld` in the other:** `Defs defs = data;` with a struct whose alignment is 4 (`0x00127460`).
 - **A frame larger than ours with everything else right:** an unused `Vec3f` local (`0x0010AE68`).
+
+From the thirty-third round (sixteen physics functions, two parked ones):
+
+- **A small vector inside an object (`Count()`, `At(i)`, `Release()`):** call the methods on the member each time, `arg0->mVec.At(i)`. With a local `Vec *v` GCC keeps other
+  registers and writes the capacity through the wrong pointer (`0x001D5878`, `0x001D7B90`, `0x001F7FC8`).
+- **Several constructors with the same first half:** one `static inline` that takes the number that changes; solving it for one matches them all (`0x0021BFE8` and three more).
+- **The two vtables of a class with a second base:** `void *vt = &first; second = &b; do { first = vt; } while (0);`, or plain stores in the order second, first, with the
+  pointer to the second base computed before (`0x002185C0`, `0x0021AB38`).
+- **The same small constant stored twice around a call:** if the game loads it twice and ours keeps it in a saved register, write one of the stores through an inline setter
+  that takes `int` (`0x001D7800`).
+- **A search that ends in `break` and then removes by index** is `IndexOf` with one exit; `return i` inside the loop gives other code (`0x001F6CD8`). A removal from a chained list
+  may want the opposite, `return` inside the loop (`0x0020AC30`).
+- **A constant of the start used again after a loop** (`$f3` alive across it): a local, `f32 base = 0.01f;` (`0x001C6EE8`).
+- **One loop counter in `$t0` where ours uses `$a3`:** the two loops share one `i` declared before them (`0x001E5DA8`).
+- **`missing` in `callee_sigs.py` with registers off by one through the whole function:** pass the argument and swap the order of the zeroed locals (`0x001EF1E8`).

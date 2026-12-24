@@ -921,7 +921,7 @@ int IsLineBlocked11EEF8(char *arg0, Vec3f *from, Vec3f *to)
             GetRayNormal(o, info, &v);
             hit = 1;
         }
-        func_0020AC30__FPv(hash);
+        RemoveOwnerEntry20AC30__FPv(hash);
     }
     return hit;
 }

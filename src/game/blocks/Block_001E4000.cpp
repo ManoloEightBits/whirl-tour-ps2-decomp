@@ -880,3 +880,50 @@ void SortList1E4688(UnkList1E4688 *arg0)
     }
     do { } while (0);
 }
+
+extern "C" int func_001E8868(void *);
+
+struct UnkMatrix1E5DA8
+{
+    char pad00[0x8];
+    f32 *mData08;
+    char pad0C[0x8];
+    f32 *mRow14;
+    char pad18[0xC];
+    int mStride24;
+    int mCount28;
+};
+
+struct UnkSolver1E5DA8
+{
+    char pad00[0x10];
+    f32 *mFull10;
+    char pad14[0x20];
+    int *mActive34;
+    char pad38[0x8];
+    int mStride40;
+    int mCount44;
+    char pad48[0x20];
+    int mField68;
+    UnkMatrix1E5DA8 mSub6C;
+};
+
+// Adds the row and the column of the last active variable to the reduced matrix.
+void AddLastActive1E5DA8(UnkSolver1E5DA8 *arg0)
+{
+    int last = arg0->mActive34[arg0->mCount44 - 1];
+    if (arg0->mField68 == 0)
+    {
+        int i;
+        for (i = 0; i < arg0->mCount44; i++)
+            arg0->mSub6C.mData08[arg0->mSub6C.mCount28 * arg0->mSub6C.mStride24 + i] = arg0->mFull10[last * arg0->mStride40 + arg0->mActive34[i]];
+        for (i = 0; i < arg0->mCount44 - 1; i++)
+            arg0->mSub6C.mRow14[i] = arg0->mFull10[arg0->mStride40 * arg0->mActive34[i] + last];
+        if (func_001E8868(&arg0->mSub6C) != 1)
+            arg0->mField68 = 2;
+    }
+    else
+    {
+        arg0->mSub6C.mCount28++;
+    }
+}

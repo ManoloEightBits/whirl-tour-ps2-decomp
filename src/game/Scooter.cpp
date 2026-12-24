@@ -4569,7 +4569,7 @@ int CastScooterRay1734C0(void *arg0, void *from, void *dir, void *dist, void *no
             if (owner != 0)
                 *(int *)(s + 0x190) = *(int *)(owner + 8);
         }
-        func_0020AC30__FPv(hash);
+        RemoveOwnerEntry20AC30__FPv(hash);
     }
     return hit;
 }

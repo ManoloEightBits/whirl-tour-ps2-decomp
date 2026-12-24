@@ -1641,7 +1641,7 @@ extern "C" int CastWorldRay15D938(void *arg0, void *from, void *dir, float *dist
         }
         if (*(int *)(o + 0x88) & 0x200)
             *(int *)((char *)arg0 + 0x20) |= 2;
-        func_0020AC30__FPv(hash);
+        RemoveOwnerEntry20AC30__FPv(hash);
     }
     return hit;
 }

@@ -534,7 +534,7 @@ void QuatToMat44_20BE90(f32 *q, f32 *m)
     m[15] = 1.0f;
 }
 
-extern "C" void func_0020A4C8(void *, void *);
+extern "C" void func_0020A4C8(void *, void *, int);
 
 struct UnkNode20AC30
 {
@@ -544,48 +544,44 @@ struct UnkNode20AC30
     int key;
 };
 
-#ifdef NON_MATCHING
-// 2026-12-23: the body was rewritten; 45 of 56 words differ (counts above are older).
-void func_0020AC30(void *arg0Void)
+struct UnkHash20AC30
 {
-    char *arg0 = (char *)arg0Void;
-    char *v0 = *(char **)(*(char **)(arg0 + 4) + 4);
-    int a5 = 0;
-    if (v0 != 0)
+    int mSize00;
+    char *mOwner04;
+    UnkNode20AC30 **mBest08;
+    UnkNode20AC30 **mFirst0C;
+    int mCount10;
+};
+
+// Takes the entry of the hash's current owner out of its chain and deletes it.
+void RemoveOwnerEntry20AC30(void *hash)
+{
+    UnkHash20AC30 *arg0 = (UnkHash20AC30 *)hash;
+    char *owner = *(char **)(arg0->mOwner04 + 4);
+    int key = 0;
+    if (owner != 0)
+        key = *(int *)(owner + 0xC);
+    if (key == 0)
+        return;
+    int slot = (((u32)(key * 0x65) >> 8) + key * 0x3E9) & (arg0->mSize00 - 1);
+    UnkNode20AC30 *prev = 0;
+    for (UnkNode20AC30 *node = arg0->mFirst0C[slot]; node != 0; node = node->next)
     {
-        a5 = *(int *)(v0 + 0xC);
-    }
-    if (a5 != 0)
-    {
-        int a2 = ((((u32)(a5 * 0x65) >> 8) + a5 * 0x3E9) & (*(int *)(arg0 + 0) - 1));
-        UnkNode20AC30 **v1 = *(UnkNode20AC30 ***)(arg0 + 0xC) + a2;
-        UnkNode20AC30 *s0 = *v1;
-        do
+        if (node->key == key)
         {
-            UnkNode20AC30 *a3 = 0;
-            while (s0 != 0)
-            {
-                if (s0->key == a5)
-                {
-                    if (a3 != 0)
-                        a3->next = s0->next;
-                    else
-                        *v1 = s0->next;
-                    if (s0 == (*(UnkNode20AC30 ***)(arg0 + 8))[a2])
-                    {
-                        do { func_0020A4C8(arg0, s0); } while (0);
-                    }
-                    delete s0;
-                    (*(int *)(arg0 + 0x10))--;
-                    break;
-                }
-                a3 = s0;
-                s0 = s0->next;
-            }
-        } while (0);
+            if (prev != 0)
+                prev->next = node->next;
+            else
+                arg0->mFirst0C[slot] = node->next;
+            if (node == arg0->mBest08[slot])
+                func_0020A4C8(arg0, node, slot);
+            delete node;
+            arg0->mCount10--;
+            return;
+        }
+        prev = node;
     }
 }
-#endif
 
 extern char data_002ACA78[];
 extern char data_002ACA80[];

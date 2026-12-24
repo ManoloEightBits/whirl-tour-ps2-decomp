@@ -789,12 +789,12 @@ int FindKeyIndex1F9DE8(char *arg0, int arg1)
 
 
 void func_001F9C60(char *);
-int func_001F7FC8(void *);
+int FindSeparateChain1F7FC8(void *);
 void func_001F7D88(char *, int);
 
 void func_001F9B48(char *arg0)
 {
-    int v0 = func_001F7FC8(arg0);
+    int v0 = FindSeparateChain1F7FC8(arg0);
     if (v0 != 0)
     {
         func_001F9C60(arg0);
@@ -1288,7 +1288,7 @@ void func_001F8E98(char *arg0)
         }
     }
     func_001F8D40(arg0);
-    int v0 = func_001F7FC8(arg0);
+    int v0 = FindSeparateChain1F7FC8(arg0);
     if (v0 != 0)
     {
         func_001F9C60(arg0);

@@ -188,7 +188,7 @@ extern char data_002AA060[];
 
 struct UnkObj1D68A0 { char pad00[0xC]; void *mVptr0C; };
 
-extern "C" void func_001F2610__Fv(...);
+extern "C" void DeleteRealObject1F2610__FPci(...);
 
 extern char data_002A9F40[];
 
@@ -347,7 +347,7 @@ f32 UnkObj1D5238::GetField98() { return mField98; }
 void IVP_Ball_Slot1_001D5620(UnkObj1D5620 *arg0)
 {
     arg0->mVptr18 = data_002A9F40;
-    func_001F2610__Fv(arg0);
+    DeleteRealObject1F2610__FPci(arg0);
 }
 
 void IVP_SurfaceManager_Ball_Slot10_001D57D8(void *arg0, int arg1)
@@ -1355,4 +1355,211 @@ char *func_001D5570(char *arg0, char *arg1, f32 *arg2, char *arg3, void *arg4, i
     p.a = *(char **)(*(char **)(arg0 + 0x9C) + 0xC);
     func_001DCA60(*(char **)(*(char **)(arg0 + 0x9C) + 0xC), (int)&p);
     return arg0;
+}
+
+extern "C" void Init1D8298__15UnkHolder1D9900(void *);
+extern "C" void *memset(void *, int, unsigned int);
+extern "C" void ActionFree20A0E8__FPv(void *);
+extern "C" void *func_001F9E20(void *);
+extern "C" void PushBack1F9E80__FP12UnkObj1F9E80i(void *, void *);
+extern "C" void PushBack1FA248__FP12UnkObj1FA248i(void *, int);
+extern "C" void func_001FA390__FP12UnkObj1FA390P13UnkNode1FA390(int, void *);
+extern "C" void func_001F7A68__FPcPUl(int, void *);
+extern "C" void __builtin_delete(void *);
+extern "C" void func_001EF7A8(int, int);
+extern "C" void func_001F8328(int, void *);
+
+struct UnkVec1D7B90
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+    void *mInline08[1];
+
+    int Count() { return mCount02; }
+    void *At(int i) { return mData04[i]; }
+    void Add(void *val)
+    {
+        if (mCount02 >= mCap00)
+            GrowPtrVec20D0B0(this);
+        mData04[mCount02] = val;
+        mCount02++;
+    }
+    void Clear()
+    {
+        mCap00 = 0;
+        mCount02 = 0;
+        mData04 = 0;
+    }
+    void SetInline(int n)
+    {
+        mData04 = mInline08;
+        mCap00 = n;
+    }
+    void Release()
+    {
+        if (mData04 != mInline08)
+        {
+            if (mData04 != 0)
+                ActionFree20A0E8__FPv(mData04);
+            mData04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct UnkListener1D7B90
+{
+    virtual void Slot0(void *core);
+};
+
+struct UnkCore1D7B90
+{
+    s64 mFlags00;
+    char pad08[0x4];
+    int mEnv0C;
+    char pad10[0x48];
+    void *mField58;
+    UnkVec1D7B90 mObjects5C;
+    int mField68;
+    char pad6C[0x4];
+    s8 mState70;
+    char pad71[0xEF];
+    UnkVec1D7B90 mListeners160;
+    s8 *mUnit16C;
+};
+
+static inline void SetState1D7800(s8 *p, int v) { *p = v; }
+
+// Constructor of a core with one object: starts its lists and makes the simulation unit that will move it.
+void *InitCore1D7800(char *self, char *obj)
+{
+    UnkCore1D7B90 *arg0 = (UnkCore1D7B90 *)self;
+    Init1D8298__15UnkHolder1D9900(arg0);
+    arg0->mListeners160.Clear();
+    int k = 1;
+    do
+    {
+        k--;
+    } while (k != -1);
+    int k2 = 1;
+    do
+    {
+        k2--;
+    } while (k2 != -1);
+    int k3 = 1;
+    do
+    {
+        k3--;
+    } while (k3 != -1);
+    memset(arg0, 0, 0x1D0);
+    UnkVec1D7B90 *v = &arg0->mObjects5C;
+    v->mData04 = v->mInline08;
+    v->mCap00 = 1;
+    v->Add(obj);
+    arg0->mEnv0C = *(int *)(obj + 0x14);
+    arg0->mUnit16C = (s8 *)func_001F9E20(__builtin_new(0x24));
+    PushBack1F9E80__FP12UnkObj1F9E80i(arg0->mUnit16C, arg0);
+    *arg0->mUnit16C = 8;
+    PushBack1FA248__FP12UnkObj1FA248i(arg0, *(int *)arg0->mEnv0C);
+    SetState1D7800(&arg0->mState70, 8);
+    func_001FA390__FP12UnkObj1FA390P13UnkNode1FA390(*(int *)(arg0->mEnv0C + 8), arg0->mUnit16C);
+    return arg0;
+}
+
+// Destructor of a core: tells its listeners, leaves its simulation unit and frees its lists.
+void DeleteCore1D7B90(void *self, int flags)
+{
+    UnkCore1D7B90 *arg0 = (UnkCore1D7B90 *)self;
+    func_001F7A68__FPcPUl(arg0->mEnv0C, arg0);
+    if (((int)(arg0->mFlags00 << 30 >> 32) & 3) == 1)
+    {
+        if (arg0->mField68 != 0)
+        {
+            func_001EF7A8(arg0->mField68, 3);
+            arg0->mField68 = 0;
+        }
+    }
+    else
+    {
+        for (int i = arg0->mListeners160.Count() - 1; i >= 0; i--)
+            ((UnkListener1D7B90 *)arg0->mListeners160.At(i))->Slot0(arg0);
+    }
+    if (arg0->mUnit16C != 0)
+        func_001F8328((int)arg0->mUnit16C, arg0);
+    __builtin_delete(arg0->mField58);
+    arg0->mField58 = 0;
+    arg0->mListeners160.Release();
+    arg0->mObjects5C.Release();
+    if (flags & 1)
+        __builtin_delete(arg0);
+}
+extern "C" void func_0020DDB0__FP12UnkObj20DDB0i(int, int);
+extern "C" void IVP_VHash_Slot2_0020D930__FPv(void *, int);
+
+struct UnkSet1D5878
+{
+    int mFields00[3];
+    virtual void Slot0();
+    virtual ~UnkSet1D5878();
+};
+
+struct UnkListener1D5878
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2(void *sender);
+};
+
+struct UnkActiveSet1D5878
+{
+    int mFields00[3];
+    void *mVt0C;
+    UnkVec1D7B90 mListeners10;
+
+    void Destroy()
+    {
+        mVt0C = data_002AA040;
+        for (int i = mListeners10.Count() - 1; i >= 0; i--)
+            ((UnkListener1D5878 *)mListeners10.At(i))->Slot2(this);
+        mListeners10.Release();
+        mVt0C = data_002AA060;
+        IVP_VHash_Slot2_0020D930__FPv(this, 2);
+    }
+};
+
+struct UnkRanges1D5878
+{
+    char *mObj00;
+    int mField04;
+    UnkVec1D7B90 mListeners08; // its inline slot is the start of the set at 0x10
+    char pad14[0x14];
+    UnkSet1D5878 *mSet28;
+    int mField2C;
+    int mField30;
+    UnkSet1D5878 *mSet34;
+};
+
+// Destructor: tells the listeners, clears the pointer of the object that owns it and frees its sets.
+void DeleteRanges1D5878(int self, int flags)
+{
+    UnkRanges1D5878 *arg0 = (UnkRanges1D5878 *)self;
+    for (int i = arg0->mListeners08.Count() - 1; i >= 0; i--)
+        ((UnkListener1D5878 *)arg0->mListeners08.At(i))->Slot2(arg0);
+    *(int *)(arg0->mObj00 + 0x1C) = 0;
+    if (arg0->mField30 != 0)
+        func_0020DDB0__FP12UnkObj20DDB0i(arg0->mField30, 3);
+    arg0->mField30 = 0;
+    if (arg0->mField2C != 0)
+        func_0020DDB0__FP12UnkObj20DDB0i(arg0->mField2C, 3);
+    arg0->mField2C = 0;
+    delete arg0->mSet28;
+    arg0->mSet28 = 0;
+    delete arg0->mSet34;
+    arg0->mSet34 = 0;
+    ((UnkActiveSet1D5878 *)((char *)arg0 + 0x10))->Destroy();
+    arg0->mListeners08.Release();
+    if (flags & 1)
+        __builtin_delete(arg0);
 }

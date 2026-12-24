@@ -697,7 +697,7 @@ extern "C" void *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void func_001FE030(void *, void *, Vec3f *);
 extern "C" void func_0020A910__FPvi(void *, int);
 extern "C" void func_0020A9A0__FPvi(void *, int);
-extern "C" void func_0020AC30__FPv(void *);
+extern "C" void RemoveOwnerEntry20AC30__FPv(void *);
 extern int data_002A9E78[];
 extern int data_002A9EB8[];
 

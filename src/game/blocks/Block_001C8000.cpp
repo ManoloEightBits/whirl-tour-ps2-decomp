@@ -37,7 +37,7 @@ struct UnkObj1CB140 { char pad00[0x8]; UnkNode1CB140 *mField08; };
 
 extern char data_0027B728[];
 
-void func_001C6EE8(char *);
+void InitTolerances1C6EE8(char *);
 
 extern "C" void __builtin_delete(void *);
 
@@ -78,7 +78,7 @@ struct UnkObj1CB5D0
 void func_001CA270(int arg0, int arg1)
 {
     if (arg1 == 0xFFFF && arg0 != 0)
-        func_001C6EE8(data_0027B728);
+        InitTolerances1C6EE8(data_0027B728);
 }
 
 // Functions of 0x001C8000..0x001CBFFF whose class and translation unit are not known yet.
@@ -1081,5 +1081,75 @@ void func_001CB428(void *arg0)
         int b = *(int *)(*(char **)((char *)arg0 + 0x44) + 0x1C);
         if (b != 0)
             func_001D5A78(b, arg0);
+    }
+}
+
+void GrowPtrVec20D0B0(void *);
+
+struct UnkSide1C8020
+{
+    char pad00[0x8];
+    UnkSide1C8020 *mNext08;
+    UnkSide1C8020 *mPrev0C;
+    char *mObj10;
+    char pad14[0x8];
+
+    void Link()
+    {
+        mNext08 = *(UnkSide1C8020 **)(mObj10 + 0x20);
+        if (mNext08 != 0)
+            mNext08->mPrev0C = this;
+        mPrev0C = 0;
+        *(UnkSide1C8020 **)(mObj10 + 0x20) = this;
+    }
+};
+
+struct UnkPair1C8020
+{
+    char pad00[0x10];
+    u64 mPad10 : 50;
+    u64 mState10 : 4;
+    UnkSide1C8020 mSides18[2];
+    char pad50[0x24];
+    UnkPair1C8020 *mNext74;
+    UnkPair1C8020 *mPrev78;
+};
+
+struct UnkPairVec1C8020
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkPair1C8020 **mData04;
+};
+
+struct UnkPairs1C8020
+{
+    char pad00[0x8];
+    UnkPair1C8020 *mFirst08;
+    UnkPairVec1C8020 mVec0C;
+};
+
+// Puts a pair of objects in the list of close pairs and in the lists of both objects, and queues it if either can move.
+void AddClosePair1C8020(int list, void *item)
+{
+    UnkPairs1C8020 *arg0 = (UnkPairs1C8020 *)list;
+    UnkPair1C8020 *arg1 = (UnkPair1C8020 *)item;
+    arg1->mState10 = 3;
+    arg1->mNext74 = arg0->mFirst08;
+    arg1->mPrev78 = 0;
+    if (arg1->mNext74 != 0)
+        arg1->mNext74->mPrev78 = arg1;
+    arg0->mFirst08 = arg1;
+    UnkSide1C8020 *a = &arg1->mSides18[0];
+    UnkSide1C8020 *b = &arg1->mSides18[1];
+    a->Link();
+    b->Link();
+    if (*(int *)(*(char **)(a->mObj10 + 0x9C) + 0x10) != 0 || *(int *)(*(char **)(b->mObj10 + 0x9C) + 0x10) != 0)
+    {
+        UnkPairVec1C8020 *v = &arg0->mVec0C;
+        if (v->mCount02 >= v->mCap00)
+            GrowPtrVec20D0B0(v);
+        v->mData04[v->mCount02] = arg1;
+        v->mCount02++;
     }
 }

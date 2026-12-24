@@ -239,7 +239,7 @@ void Destroy1F74D0(UnkObj1F7540 *arg0, int arg1)
 }
 
 extern "C" void *__builtin_new(unsigned int);
-void func_001D5878(int, int);             // 0x001D5878
+void DeleteRanges1D5878(int, int);             // 0x001D5878
 int func_001D6028(void *, void *, int);   // 0x001D6028
 
 struct UnkObj1F4560
@@ -251,7 +251,7 @@ struct UnkObj1F4560
 void func_001F4560(UnkObj1F4560 *arg0, int arg1)
 {
     if (arg0->mField1C != 0)
-        func_001D5878(arg0->mField1C, 3);
+        DeleteRanges1D5878(arg0->mField1C, 3);
     arg0->mField1C = 0;
     arg0->mField1C = func_001D6028(__builtin_new(0x40), arg0, arg1);
 }
@@ -2009,4 +2009,113 @@ char *func_001F7D00(char *arg0, char *arg1, int arg2, char *arg3, void *arg4, in
     p.a = *(char **)(*(char **)(arg0 + 0x9C) + 0xC);
     func_001DCA60(*(char **)(*(char **)(arg0 + 0x9C) + 0xC), (int)&p);
     return arg0;
+}
+
+extern "C" void func_001FA198__FPci(void *, void *);
+
+struct UnkVec1F6CD8
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    int Count() { return mCount02; }
+    void *At(int i) { return mData04[i]; }
+    int IndexOf(void *val)
+    {
+        int i;
+        for (i = mCount02 - 1; i >= 0; i--)
+        {
+            if (mData04[i] == val)
+                break;
+        }
+        return i;
+    }
+    void RemoveAt(int i)
+    {
+        mCount02--;
+        for (; i < mCount02; i++)
+            mData04[i] = mData04[i + 1];
+    }
+    void Remove(void *val)
+    {
+        int i = IndexOf(val);
+        RemoveAt(i);
+    }
+};
+
+struct UnkOwner1F6CD8
+{
+    char mCtrl00[0x8];
+    char mCtrl08[0x8];
+    char mCtrl10[0x14];
+    UnkVec1F6CD8 mAll24;
+    UnkVec1F6CD8 mMoving2C;
+    char pad34[0x8];
+    u16 mCount3C;
+};
+
+// Takes a core out of the two lists of its owner; one that can move also leaves the three controllers.
+void RemoveCore1F6CD8(void *owner, void *core)
+{
+    UnkOwner1F6CD8 *arg0 = (UnkOwner1F6CD8 *)owner;
+    if (((int)(*(s64 *)core << 30 >> 32) & 3) == 0)
+    {
+        arg0->mMoving2C.Remove(core);
+        func_001FA198__FPci(core, arg0->mCtrl10);
+        func_001FA198__FPci(core, arg0->mCtrl00);
+        func_001FA198__FPci(core, arg0->mCtrl08);
+    }
+    char unused[8];
+    arg0->mAll24.Remove(core);
+    arg0->mCount3C--;
+}
+
+extern "C" char *GetLastInChain1E1EC0__FPv(void *);
+
+struct UnkController1F7FC8
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual UnkVec1F6CD8 *Slot2();
+};
+
+struct UnkUnit1F7FC8
+{
+    char pad00[0xC];
+    UnkVec1F6CD8 mCores0C;
+    char pad14[0x8];
+    UnkVec1F6CD8 mControllers1C;
+};
+
+// Chains the cores that share a controller (field 0x1C0) and returns the end of a chain that is not the first
+// core's, or 0 when all the cores are in one chain.
+int FindSeparateChain1F7FC8(void *self)
+{
+    UnkUnit1F7FC8 *arg0 = (UnkUnit1F7FC8 *)self;
+    for (int i = arg0->mCores0C.Count() - 1; i >= 0; i--)
+        *(int *)((char *)arg0->mCores0C.At(i) + 0x1C0) = 0;
+    for (int i = arg0->mControllers1C.Count() - 1; i >= 0; i--)
+    {
+        UnkVec1F6CD8 *v = (*(UnkController1F7FC8 **)arg0->mControllers1C.At(i))->Slot2();
+        int j = v->mCount02 - 1;
+        if (j >= 0)
+        {
+            char *first = GetLastInChain1E1EC0__FPv(v->mData04[0]);
+            for (; j >= 0; j--)
+            {
+                char *last = GetLastInChain1E1EC0__FPv(v->mData04[j]);
+                if (first != last)
+                    *(char **)(last + 0x1C0) = first;
+            }
+        }
+    }
+    char *first = GetLastInChain1E1EC0__FPv(arg0->mCores0C.At(0));
+    for (int k = 0; k < arg0->mCores0C.Count(); k++)
+    {
+        char *last = GetLastInChain1E1EC0__FPv(arg0->mCores0C.At(k));
+        if (last != first)
+            return (int)last;
+    }
+    return 0;
 }
