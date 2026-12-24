@@ -1738,3 +1738,81 @@ int HashRemove20D328(int hash, int key, int code)
     return key;
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x0020EBB8: 49 lines of 298: the game keeps the 1.0 of the carry test in a saved register during the whole search, ours loads it
+// each time, and that moves the other float registers. Tried about 100 forms of the carry, the inverse and the first value.
+extern "C" void func_001CA2A0__Fi(void *);
+
+extern "C" int FindTimeBelow20E7F8__FPvT0(UnkMeasure20E500 *measure, Time20E500 *from, Time20E500 *until, int step, Side20E7F8 *a, Side20E7F8 *b,
+                                          f32 *start, Time20E500 *found, f32 target);
+
+static inline int Find20EBB8(UnkMeasure20E500 *measure, Time20E500 from, Time20E500 until, int step, Side20E7F8 *a, Side20E7F8 *b, f32 *start,
+                             Time20E500 *found, f32 target)
+{
+    return FindTimeBelow20E7F8__FPvT0(measure, &from, &until, step, a, b, start, found, target);
+}
+
+static inline Time20E500 Later20EBB8(const Time20E500 &from, f32 t)
+{
+    Time20E500 r;
+    func_001CA2A0__Fi(&r);
+    r.mWhole00 = from.mWhole00;
+    r.mFraction04 = from.mFraction04 + t;
+    while (r.mFraction04 > 1.0f)
+    {
+        r.mWhole00 += 1.0f;
+        r.mFraction04 -= 1.0f;
+    }
+    return r;
+}
+
+// Like FindTimeBelow20E7F8 for a measure that may start below `target`: first waits until it stops going down.
+extern "C" int SearchTimeBelow20EBB8(UnkMeasure20E500 *measure, Time20E500 *from, Time20E500 *until, Side20E7F8 *a, Side20E7F8 *b,
+                                     f32 *start, Time20E500 *found, f32 target, f32 low)
+{
+    f32 value;
+    Mat20E500 *matA = a->First(*from);
+    Mat20E500 *matB = b->First(*from);
+    if (start == 0)
+        value = measure->Slot0(matA, matB);
+    else
+        value = *start;
+    if (value > target)
+        return Find20EBB8(measure, *from, *until, 0, a, b, &value, found, target);
+    f32 reached = value;
+    Time20E500 now = *from;
+    int i = 0;
+    f32 inv = 1.0f / *(f32 *)measure;
+    while (now.Since(*until) < 0.0f)
+    {
+        f32 way = (reached - low) * inv;
+        if (now.Since(*until) + way > 0.0f)
+            way = until->Since(now) + 0.003f;
+        else if (way < 0.0f)
+            way = 0.0f;
+        int n = (int)(way * 200.0f);
+        n = n > 0 ? n : 1;
+        Time20E500 next;
+        next = Later20EBB8(now, n * 0.005f);
+        i += n;
+        Mat20E500 *matA = a->At(i, next);
+        Mat20E500 *matB = b->At(i, next);
+        reached = measure->Slot0(matA, matB);
+        if (reached > target)
+        {
+            if (next.Since(*until) > 0.0f)
+                return 0;
+            f32 first = reached;
+            return Find20EBB8(measure, next, *until, i, a, b, &first, found, target);
+        }
+        if (reached <= value)
+        {
+            *found = now;
+            return 1;
+        }
+        now = next;
+    }
+    return 0;
+}
+#endif

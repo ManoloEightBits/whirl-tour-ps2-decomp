@@ -1010,7 +1010,7 @@ struct UnkArena1E4860
 
 extern int data_0027B86C;
 void func_001E4580(char *);
-extern "C" void func_001DFA70(void *, void *, void *);
+extern "C" void InitContactSystem1DFA70(void *, void *, void *);
 extern "C" void func_001E3E50__FP13UnkSelf1E3E50P12UnkArg1E3E50(void *, void *);
 extern "C" int BuildContactRows1E3F68(void *, void *, void *);
 extern "C" void *Malloc20A2E8__FPvi(void *, int);
@@ -1046,7 +1046,7 @@ extern "C" void SolveGroup1E4860(char *arg0, void *arg1)
         return;
     }
     char system[0x830];
-    func_001DFA70(system, arg0, arg1);
+    InitContactSystem1DFA70(system, arg0, arg1);
     func_001E3E50__FP13UnkSelf1E3E50P12UnkArg1E3E50(system, arg0);
     void *rows = Alloc1E4860(arena, *(s16 *)(arg0 + 0x3E) * 4);
     int count;

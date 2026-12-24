@@ -661,7 +661,7 @@ extern "C" void func_00208218(void *);
 extern "C" void CacheRowsMulVec1FDFA0__FPCcPCvPv(const char *, const void *, void *);
 extern "C" void TransformPointToOther213FA8__FPCUsPcT1Pv(const void *, char *, char *, void *);
 extern "C" f32 EdgeEdgeDistanceSq2139D8(char *, char *, char *, char *);
-extern "C" int func_00214ED8(char **, char *, char *, char *, char *);
+extern "C" int ClosestEdgePair214ED8(char **, char *, char *, char *, char *);
 
 // The mesh that an edge belongs to: the triangle holds its number in the mesh.
 static inline int Mesh214958(const char *e)
@@ -770,7 +770,7 @@ int ClosestPointToTriangle214958(char **arg0, char *arg1, const f32 *arg2, char 
                 t = Next216568(t);
                 continue;
             }
-            return func_00214ED8(arg0, pick, t, arg4, arg5);
+            return ClosestEdgePair214ED8(arg0, pick, t, arg4, arg5);
         }
     }
     f32 best = 1e20f;
@@ -787,7 +787,7 @@ int ClosestPointToTriangle214958(char **arg0, char *arg1, const f32 *arg2, char 
             near = t;
         }
     }
-    return func_00214ED8(arg0, pick, near, arg4, arg5);
+    return ClosestEdgePair214ED8(arg0, pick, near, arg4, arg5);
 }
 
 extern "C" f32 sqrtf(f32);
@@ -933,4 +933,80 @@ int ClosestPointAndEdge2175A0(int arg0, int arg1, int arg2, int arg3, UnkArg2173
     if (along[1] < 0.0f)
         return ClosestPointPair215F98__FPPcPcN31(arg0, arg1, arg2 + *(int *)((char *)data_0027C0D8 + (arg2 & 0xC)), arg3, arg4);
     return func_00216A38((char **)arg0, (char *)arg1, (char *)arg2, (char *)arg3, (char *)arg4);
+}
+
+struct EdgePair214ED8 { char pad00[0x70]; };
+extern "C" void __14EdgePair212C00PUsT1P10Side212C00T3(void *, char *, char *, char *, char *);
+extern "C" int NearestPointsOfEdges212FB0__FP14EdgePair212C00Pf(void *, f32 *);
+extern "C" int func_00215350(char **, char *, char *, void *, f32 *, char *, char *);
+
+// Closest features of two edges: both edges when they pass each other, or an end of one of them with the other or with an end of it.
+extern "C" int ClosestEdgePair214ED8(char **arg0, char *arg1, char *arg2, char *arg3, char *arg4)
+{
+    EdgePair214ED8 pair;
+    __14EdgePair212C00PUsT1P10Side212C00T3(&pair, arg1, arg2, arg3, arg4);
+    f32 s[4];
+    NearestPointsOfEdges212FB0__FP14EdgePair212C00Pf(&pair, s);
+    if ((*(int *)&s[2] | *(int *)&s[3]) >= 0)
+    {
+        if (s[0] < 0.0f)
+            return ClosestPointAndEdge2175A0((int)arg0, (int)arg1, (int)arg2, (int)arg3, (UnkArg217368 *)arg4);
+        if (s[1] < 0.0f)
+            return ClosestPointAndEdge2175A0((int)arg0, (int)Next216568(arg1), (int)arg2, (int)arg3, (UnkArg217368 *)arg4);
+        return func_00215350(arg0, arg1, arg2, &pair, s, arg3, arg4);
+    }
+    if ((*(int *)&s[0] | *(int *)&s[1]) >= 0)
+    {
+        (*(Pair215F98 **)arg0)->Choose(arg4);
+        if (s[2] < 0.0f)
+            return ClosestPointAndEdge2175A0((int)arg0, (int)arg2, (int)arg1, (int)arg4, (UnkArg217368 *)arg3);
+        return ClosestPointAndEdge2175A0((int)arg0, (int)Next216568(arg2), (int)arg1, (int)arg4, (UnkArg217368 *)arg3);
+    }
+    char *nearA;
+    char *farA;
+    char *nearB;
+    char *farB;
+    if (s[0] < s[1])
+    {
+        nearA = arg1;
+        farA = Next216568(nearA);
+    }
+    else
+    {
+        nearA = Next216568(arg1);
+        farA = arg1;
+    }
+    if (s[2] < s[3])
+    {
+        nearB = arg2;
+        farB = Next216568(nearB);
+    }
+    else
+    {
+        nearB = Next216568(arg2);
+        farB = arg2;
+    }
+    VuVec point;
+    f32 sideA[4];
+    TransformPointToOther213FA8__FPCUsPcT1Pv(nearA, arg3, arg4, &point);
+    ProjectOnEdge212988(*(int **)(arg4 + 4), (u16 *)arg2, &point.x, sideA);
+    if ((*(int *)&sideA[0] | *(int *)&sideA[1]) >= 0)
+        return ClosestPointAndEdge2175A0((int)arg0, (int)nearA, (int)arg2, (int)arg3, (UnkArg217368 *)arg4);
+    VuVec other;
+    f32 sideB[4];
+    TransformPointToOther213FA8__FPCUsPcT1Pv(nearB, arg4, arg3, &other);
+    ProjectOnEdge212988(*(int **)(arg3 + 4), (u16 *)arg1, &other.x, sideB);
+    if ((*(int *)&sideB[0] | *(int *)&sideB[1]) >= 0)
+    {
+        (*(Pair215F98 **)arg0)->Choose(arg4);
+        return ClosestPointAndEdge2175A0((int)arg0, (int)nearB, (int)arg1, (int)arg4, (UnkArg217368 *)arg3);
+    }
+    if (sideA[0] * s[2] < 0.0f)
+        return ClosestPointPair215F98(arg0, nearA, farB, arg3, arg4);
+    if (sideB[0] * s[0] < 0.0f)
+    {
+        (*(Pair215F98 **)arg0)->Choose(arg4);
+        return ClosestPointPair215F98(arg0, nearB, farA, arg4, arg3);
+    }
+    return ClosestPointPair215F98(arg0, nearA, nearB, arg3, arg4);
 }

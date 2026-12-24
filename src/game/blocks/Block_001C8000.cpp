@@ -824,7 +824,7 @@ struct Face1CBED0 : Search1CBED0
     Face1CBED0() { mVt = data_002A9B20; }
 };
 
-extern "C" int func_0020EBB8(Search1CBED0 *, Time1CBED0 *, Time1CBED0 *, Side1CBED0 *, Side1CBED0 *, f32 *, Time1CBED0 *, f32, f32);
+extern "C" int SearchTimeBelow20EBB8(Search1CBED0 *, Time1CBED0 *, Time1CBED0 *, Side1CBED0 *, Side1CBED0 *, f32 *, Time1CBED0 *, f32, f32);
 
 // Finds the time at which the centre of a body comes close enough to a face of another one, and stores 0x20 when
 // there is one.
@@ -848,7 +848,7 @@ void FindTimeOfPointFace1CBED0(Contact1CBED0 *arg0, const u16 *arg1, const char 
     most += gap;
     Time1CBED0 from = arg0->mFrom;
     Time1CBED0 to = arg0->mTo;
-    if (func_0020EBB8(&s, &from, &to, &a, &b, &most, &arg0->mAt, limit + gap, low))
+    if (SearchTimeBelow20EBB8(&s, &from, &to, &a, &b, &most, &arg0->mAt, limit + gap, low))
         arg0->mFound = 0x20;
 }
 
@@ -935,7 +935,7 @@ void FindTimeOfPointAndFace1CB910(Contact1CBED0 *arg0, const char *arg1, const u
         wide += gap;
         Time1CBED0 from = arg0->mFrom;
         Time1CBED0 to = arg0->mAt;
-        if (func_0020EBB8(&s, &from, &to, &a, &b, &most, &arg0->mAt, wide, low))
+        if (SearchTimeBelow20EBB8(&s, &from, &to, &a, &b, &most, &arg0->mAt, wide, low))
             arg0->mFound = 0x20;
     }
     Edge1CB910 t;

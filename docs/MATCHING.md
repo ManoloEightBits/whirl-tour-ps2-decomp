@@ -1668,3 +1668,16 @@ From the forty-fifth round (seven physics functions and two parked):
   `if (a < b || !Holds(...)) { Add(); continue; } break;`, not in an inline that returns 0 (`0x002102D0`).
 - **`swc1` of a zero that a register keeps, and ours `sw $zero`:** chain the stores, `a = b = 0.0f;` (`0x001F4EB0`).
 - **A virtual table pointer in the middle of a class (`+0x18`):** the members before it go in a base class that declares the virtual methods (`0x001F4EB0`).
+
+From the forty-sixth round (five physics functions and three parked):
+
+- **`addu $v0, $m, $v0` after `(c << 2) + (r << 4)` for an element of a matrix, ours `mult` by 0x14 when row and column are the same:** an inline that
+  works out the address, `*(f32 *)((int)m + ((c << 2) + (r << 4)))`, base first (`0x0020B4D0`, 70 lines to 0).
+- **A pointer in a saved register all through a loop, and ours in `$v1`:** the variable is an earlier one used again (`obj` for the first item and then for each
+  item; the same for the counter of two loops) (`0x001DAF78`, 69 lines to 22).
+- **`sw` of a local before the constructor of the next object:** declare it before that object (`0x001DAF78`, 22 lines to 0).
+- **Two branches that choose which of two values goes to which variable:** try the order of both assignments in each branch; only one of 16 matched
+  (`0x00214ED8`, 66 lines to 0).
+- **`or` + `bltz` for "neither is negative", ours `nor` + `bgez`:** write the test in the `if`, not in an inline that returns it (`0x00214ED8`).
+- **`lui`/`ori` for a mask of `~3`, ours `addiu -4`:** write `0xFFFFFFFC` (`0x001DFA70`).
+- **One `daddu` too many for a parameter that is cast:** cast the parameter at each use, without a local (`0x00226E88`, 11 lines to 0).

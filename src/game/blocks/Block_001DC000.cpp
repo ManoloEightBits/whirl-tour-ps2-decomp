@@ -1702,3 +1702,94 @@ void *InitContact1DDCE8(void *self, UnkObj1F1B28 *from)
     }
     return arg0;
 }
+
+extern "C" void InitMatrix1E9EF8__FP12UnkObj1E9EF8(void *);
+extern "C" void AlignPtr0C1E9BA8__FPv(void *);
+extern "C" void *Malloc20A2E8__FPvi(void *, int);
+
+struct UnkArena1DFA70
+{
+    char pad00[0x8];
+    char *mCur08;
+    char *mEnd0C;
+};
+
+static inline void *Alloc1DFA70(UnkArena1DFA70 *arena, int size)
+{
+    char *cur = arena->mCur08;
+    char *next = (char *)(((u64)(cur + size) + 0x1F) & 0xFFFFFFE0ULL);
+    if ((u32)next >= (u32)arena->mEnd0C)
+        return Malloc20A2E8__FPvi(arena, size);
+    arena->mCur08 = next;
+    return cur;
+}
+
+struct UnkContacts1DFA70
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+    void *mInline08[0x200];
+
+    void Init()
+    {
+        mData04 = mInline08;
+        mCap00 = 0x200;
+        mCount02 = 0;
+    }
+};
+
+struct UnkEnv1DFA70
+{
+    char pad00[0xA0];
+    UnkArena1DFA70 *mArenaA0;
+};
+
+struct UnkGroup1DFA70
+{
+    int pad00;
+    UnkEnv1DFA70 *mEnv04;
+    char pad08[0x36];
+    s16 mContacts3E;
+    s16 mSleeping40;
+};
+
+struct UnkMatrix1DFA70
+{
+    int pad00;
+    int mRows04;
+    int mStride08;
+    void *mData0C;
+    void *mRight10;
+    void *mResult14;
+    int pad18;
+
+};
+
+struct UnkSystem1DFA70 : UnkMatrix1DFA70
+{
+    UnkEnv1DFA70 *mEnv1C;
+    void *mStep20;
+    UnkContacts1DFA70 mContacts24;
+};
+
+// Makes the system of equations of the contacts of a group; its arrays come from the arena of the step.
+extern "C" void *InitContactSystem1DFA70(void *self, void *from, void *step)
+{
+    UnkSystem1DFA70 *arg0 = (UnkSystem1DFA70 *)self;
+    InitMatrix1E9EF8__FP12UnkObj1E9EF8(arg0);
+    arg0->mContacts24.Init();
+    UnkGroup1DFA70 *group = (UnkGroup1DFA70 *)from;
+    arg0->mEnv1C = group->mEnv04;
+    arg0->mStep20 = step;
+    int rows = group->mContacts3E - group->mSleeping40;
+    UnkArena1DFA70 *arena = group->mEnv04->mArenaA0;
+    int stride = (rows + 3) & 0xFFFFFFFC;
+    arg0->mRows04 = rows;
+    arg0->mStride08 = stride;
+    arg0->mData0C = Alloc1DFA70(arena, stride * rows * 4 + 0xC);
+    arg0->mRight10 = Alloc1DFA70(arena, arg0->mStride08 * 4);
+    arg0->mResult14 = Alloc1DFA70(arena, arg0->mStride08 * 4);
+    AlignPtr0C1E9BA8__FPv(arg0);
+    return arg0;
+}

@@ -1910,3 +1910,49 @@ extern "C" void RefreshBest20A4C8(void *hash, void *old, int slot)
     }
 }
 #endif
+
+struct Axes20B4D0 { int mNext[3]; };
+extern "C" const Axes20B4D0 data_002ACC60;
+extern "C" void QuatNormalize20C048__FPf(void *);
+extern "C" f32 sqrtf(f32);
+
+static inline f32 El20B4D0(const f32 (*m)[4], int r, int c) { return *(const f32 *)((int)m + ((c << 2) + (r << 4))); }
+
+// The quaternion of a rotation matrix, from its trace or from its largest diagonal element.
+extern "C" void MatrixToQuat20B4D0(f32 *out, const f32 (*m)[4])
+{
+    f32 trace = m[0][0] + m[1][1] + m[2][2];
+    if (trace > 0.0f)
+    {
+        f32 s = sqrtf(trace + 1.0f);
+        out[3] = s * 0.5f;
+        s = 0.5f / s;
+        out[0] = (m[2][1] - m[1][2]) * s;
+        out[1] = (m[0][2] - m[2][0]) * s;
+        out[2] = (m[1][0] - m[0][1]) * s;
+    }
+    else
+    {
+        f32 q[4];
+        Axes20B4D0 axes = data_002ACC60;
+        int i = 0;
+        if (m[1][1] > m[0][0])
+            i = 1;
+        if (m[2][2] > El20B4D0(m, i, i))
+            i = 2;
+        int j = axes.mNext[i];
+        int k = axes.mNext[j];
+        f32 s = sqrtf(El20B4D0(m, i, i) - (El20B4D0(m, j, j) + El20B4D0(m, k, k)) + 1.0f);
+        q[i] = s * 0.5f;
+        if (s != 0.0f)
+            s = 0.5f / s;
+        q[3] = (El20B4D0(m, k, j) - El20B4D0(m, j, k)) * s;
+        q[j] = (El20B4D0(m, j, i) + El20B4D0(m, i, j)) * s;
+        q[k] = (El20B4D0(m, k, i) + El20B4D0(m, i, k)) * s;
+        out[0] = q[0];
+        out[1] = q[1];
+        out[2] = q[2];
+        out[3] = q[3];
+    }
+    QuatNormalize20C048__FPf(out);
+}

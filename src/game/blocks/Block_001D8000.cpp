@@ -1389,14 +1389,14 @@ void func_001D9248(char *arg0, const f32 *arg1, const void *arg2)
 }
 #endif
 
-extern "C" void func_0020B4D0__Fv(void *, void *);
+extern "C" void MatrixToQuat20B4D0__Fv(void *, void *);
 extern "C" void MatMul209708__FPvN20(void *, void *, void *);
 
 void func_001D9BB8(char *arg0, void *arg1)
 {
     MatMul209708__FPvN20(arg0 + 0x100, arg1, arg0 + 0x100);
     VuCopy(arg0 + 0xC0, arg0 + 0x130);
-    func_0020B4D0__Fv(arg0 + 0xE0, arg0 + 0x100);
+    MatrixToQuat20B4D0__Fv(arg0 + 0xE0, arg0 + 0x100);
     do {
         *(Quad1D8D40 *)(arg0 + 0xF0) = *(Quad1D8D40 *)(arg0 + 0xE0);
     } while (0);
@@ -2327,4 +2327,147 @@ f32 KineticEnergy1D8CA0(int core, void *speed, void *spin)
     energy += turning;
     energy *= 0.5f;
     return energy;
+}
+
+extern "C" void func_001F0560__Fi(void *);
+extern "C" void Destroy1F0600__FP12UnkObj1F0600i(void *, int);
+extern "C" void *func_001D9CF0__FPci(void *, void *);
+extern "C" void *ActionMalloc20A060__Fi(int);
+extern "C" void Push1D9900__15UnkHolder1D9900i(void *, void *);
+extern "C" void MergeCores1EFCF0__FPv(void *);
+extern "C" void func_001D9788__FPcPCf(void *, const void *);
+extern "C" void ActivateCore1D73A8__FPc(void *);
+extern "C" void func_00223670(void *, void *, void *);
+extern "C" void RunDueEvents224860(void *, void *);
+
+struct Time1DAF78
+{
+    f32 mWhole;
+    f32 mPart;
+};
+
+static inline f32 Between1DAF78(const Time1DAF78 *now, const Time1DAF78 *then)
+{
+    Time1DAF78 a = *now;
+    Time1DAF78 b = *then;
+    return a.mWhole - b.mWhole + a.mPart - b.mPart;
+}
+
+struct Step1DAF78
+{
+    f32 mDt00;
+    f32 mInv04;
+    void *mEnv08;
+
+    Step1DAF78(void *env, f32 dt)
+    {
+        mEnv08 = env;
+        mDt00 = dt;
+        if (dt > 1e-10f)
+            mInv04 = 1.0f / dt;
+        else
+            mInv04 = 1e10f;
+    }
+};
+
+struct List1DAF78
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mElems04;
+    void *mInline08[1];
+
+    List1DAF78()
+    {
+        mElems04 = mInline08;
+        mCap00 = 1;
+        mCount02 = 0;
+    }
+    ~List1DAF78()
+    {
+        if (mElems04 != mInline08)
+        {
+            if (mElems04 != 0)
+                ActionFree20A0E8(mElems04);
+            mElems04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct UnkMerge1DAF78
+{
+    void *mOld00[6];
+    int mCount18;
+    void **mCores1C;
+    void *mFixed20;
+    int mLevel24;
+    void *mCore28;
+
+    UnkMerge1DAF78() { func_001F0560__Fi(this); }
+    ~UnkMerge1DAF78() { Destroy1F0600__FP12UnkObj1F0600i(this, 2); }
+};
+
+struct UnkObj1DAF78
+{
+    char pad00[0x9C];
+    void *mCore9C;
+    void *mCoreA0;
+    void *mCoreA4;
+};
+
+struct UnkObjects1DAF78
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkObj1DAF78 **mData04;
+
+    int Count() { return mCount02; }
+    UnkObj1DAF78 *At(int i) { return mData04[i]; }
+};
+
+// Gives a list of objects one core made from the cores they have, which are deleted, and goes on with the step in course.
+extern "C" void JoinObjects1DAF78(char *env, UnkObjects1DAF78 *arg1)
+{
+    int i;
+    UnkMerge1DAF78 merge;
+    int count = arg1->Count();
+    merge.mCount18 = count;
+    UnkObj1DAF78 *obj = arg1->At(0);
+    void *core = func_001D9CF0__FPci(__builtin_new(0x210), obj);
+    merge.mCore28 = core;
+    merge.mCores1C = (void **)ActionMalloc20A060__Fi(count * 4);
+    for (i = 0; i < arg1->Count(); i++)
+    {
+        obj = arg1->At(i);
+        merge.mCores1C[i] = obj->mCore9C;
+        merge.mOld00[i] = obj->mCore9C;
+        obj->mCore9C = core;
+        obj->mCoreA0 = core;
+        obj->mCoreA4 = core;
+        Push1D9900__15UnkHolder1D9900i(core, obj);
+    }
+    MergeCores1EFCF0__FPv(&merge);
+    Step1DAF78 step(env, Between1DAF78((Time1DAF78 *)(env + 0x10C), (Time1DAF78 *)(env + 0x104)));
+    if (merge.mLevel24 >= 8)
+        func_001D9788__FPcPCf(core, &step);
+    else
+    {
+        ActivateCore1D73A8__FPc(core);
+        void *cores = core;
+        List1DAF78 list;
+        func_00223670(&cores, &step, &list);
+        RunDueEvents224860(env, &list);
+    }
+    for (i = 0; i < count; i++)
+    {
+        if (merge.mCores1C[i] != 0)
+            DeleteCore1D7B90(merge.mCores1C[i], 3);
+    }
+    if (merge.mCores1C != 0)
+    {
+        ActionFree20A0E8(merge.mCores1C);
+        merge.mCores1C = 0;
+    }
 }

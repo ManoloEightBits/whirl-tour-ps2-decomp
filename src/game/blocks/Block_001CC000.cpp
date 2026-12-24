@@ -194,7 +194,7 @@ struct Distance1CD5D0 : Search1CD5D0
     Distance1CD5D0() { mVt = data_002A9AF0; }
 };
 
-extern "C" int func_0020EBB8(Search1CD5D0 *, Time1CD5D0 *, Time1CD5D0 *, Side1CD5D0 *, Side1CD5D0 *, f32 *, Time1CD5D0 *, f32, f32);
+extern "C" int SearchTimeBelow20EBB8(Search1CD5D0 *, Time1CD5D0 *, Time1CD5D0 *, Side1CD5D0 *, Side1CD5D0 *, f32 *, Time1CD5D0 *, f32, f32);
 
 // Finds the time at which the centres of two bodies come close enough, and stores 0x10 when there is one.
 void FindTimeOfCenters1CD5D0(UnkObj1CE900 *arg0, UnkCache1FDA70 *arg1Cache, UnkCache1FDA70 *arg2Cache)
@@ -220,7 +220,7 @@ void FindTimeOfCenters1CD5D0(UnkObj1CE900 *arg0, UnkCache1FDA70 *arg1Cache, UnkC
     Time1CD5D0 to = arg0->mTo20;
     f32 high = data_0027B728.mGap[(u8)(*(u64 *)(pair + 0x10) >> 0x36)] + gap;
     f32 low = data_0027B728.mStep + gap * 0.5f;
-    if (func_0020EBB8(&s, &from, &to, &a, &b, 0, &arg0->mFound2C, high, low))
+    if (SearchTimeBelow20EBB8(&s, &from, &to, &a, &b, 0, &arg0->mFound2C, high, low))
         arg0->mField28 = 0x10;
 }
 
@@ -312,7 +312,7 @@ void FindTimeOfPointAndEdges1CD0A0(UnkObj1CE900 *arg0, Obj1CD0A0 *arg1, const ch
         Time1CD5D0 to = arg0->mTo20;
         f32 high = data_0027B728.mGap[(u8)(pair->mFlags10 >> 0x36)] + gap;
         f32 low = data_0027B728.mStep + gap * 0.5f;
-        if (func_0020EBB8(&s, &from, &to, &a, &b, 0, &arg0->mFound2C, high, low))
+        if (SearchTimeBelow20EBB8(&s, &from, &to, &a, &b, 0, &arg0->mFound2C, high, low))
             arg0->mField28 = 0x10;
     }
     f32 way = arg0->mSub10->mField54 + arg0->mField0C * arg0->mFound2C.Since(&arg0->mFrom18);
@@ -383,7 +383,7 @@ void FindTimeOfPoints1CCA40(UnkObj1CE900 *arg0, const char *arg1, const char *ar
         Time1CD5D0 to = arg0->mTo20;
         f32 high = data_0027B728.mGap[(u8)(pair->mFlags10 >> 0x36)] + gap;
         f32 low = data_0027B728.mStep + gap * 0.5f;
-        if (func_0020EBB8(&s, &from, &to, &a, &b, 0, &arg0->mFound2C, high, low))
+        if (SearchTimeBelow20EBB8(&s, &from, &to, &a, &b, 0, &arg0->mFound2C, high, low))
             arg0->mField28 = 0x10;
     }
     f32 way = arg0->mSub10->mField54;
@@ -624,7 +624,7 @@ struct UnkSidePair1CFF08
 extern "C" int ClosestPointPair215F98__FPPcPcN31(void *, const char *, const char *, void *, void *);
 extern "C" int ClosestPointAndEdge2175A0(void *, const char *, const char *, void *, void *);
 extern "C" int func_00217368__FiiiiP12UnkArg217368(void *, const char *, const char *, void *, void *);
-extern "C" int func_00214ED8(void *, const char *, const char *, void *, void *);
+extern "C" int ClosestEdgePair214ED8(void *, const char *, const char *, void *, void *);
 extern "C" int func_001CF890(void *, const char *, const char *, void *, void *);
 
 static inline void DropCache1CFF08(UnkCache1FDA70 *c)
@@ -672,7 +672,7 @@ extern "C" int UpdateTwoLedges1CFF08(UnkSidePair1CFF08 **arg0)
         result = func_00217368__FiiiiP12UnkArg217368(arg0, edgeA, edgeB, &hullA, &hullB);
         break;
     case 5:
-        result = func_00214ED8(arg0, edgeA, edgeB, &hullA, &hullB);
+        result = ClosestEdgePair214ED8(arg0, edgeA, edgeB, &hullA, &hullB);
         break;
     default:
         result = func_001CF890(arg0, edgeA, edgeB, &hullA, &hullB);

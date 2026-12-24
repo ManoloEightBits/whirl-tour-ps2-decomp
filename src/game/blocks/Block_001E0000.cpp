@@ -1671,3 +1671,256 @@ int SameContactPart1E15A0(void *arg0, void *arg1)
         return 0;
     }
 }
+
+#ifdef NON_MATCHING
+// 0x001E0278: 45 lines of 388, nearly all registers: the game reads the count of the list of pairs again after looking for the pair in it,
+// ours keeps it. Tried about 130 forms: both lists as pointers or as members in each place, the removal in one or two steps, groups.
+extern "C" void *__builtin_new(unsigned int);
+extern "C" void *func_001F6A68__FP12UnkObj1F6A68i(void *, void *);
+extern "C" void func_001F6BE0__FPvi(void *, void *);
+extern "C" void func_001DA150__FiPv(void *, void *);
+extern "C" void RemoveCore1F6CD8__FPvT0(void *, void *);
+extern "C" void *func_001DA0E0__FPvT0(void *, void *);
+extern "C" void func_001F7958__FPvT0i(void *, void *);
+extern "C" void PushContact1F7A30__FPvT0(void *, void *);
+extern "C" void func_001DA280__FPvT0(void *, void *);
+extern "C" void *func_001E00A8(void *);
+
+struct UnkVec1E0278
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    int Count() { return mCount02; }
+    void *At(int i) { return mData04[i]; }
+    void Add(void *x)
+    {
+        if (mCount02 >= mCap00)
+            GrowPtrVec20D0B0(this);
+        mData04[mCount02] = x;
+        mCount02++;
+    }
+    int IndexOf(void *x)
+    {
+        int i;
+        for (i = mCount02 - 1; i >= 0; i--)
+        {
+            if (mData04[i] == x)
+                break;
+        }
+        return i;
+    }
+    void RemoveAt(int i)
+    {
+        mCount02--;
+        for (; i < mCount02; i++)
+            mData04[i] = mData04[i + 1];
+    }
+    void Remove(void *x)
+    {
+        int i = IndexOf(x);
+        RemoveAt(i);
+    }
+};
+
+struct UnkCore1E0278
+{
+    u64 mFlags00;
+    char pad08[0x1B8];
+    UnkCore1E0278 *mNext1C0;
+
+    int Fixed() { return (int)(mFlags00 >> 2) & 3; }
+    UnkCore1E0278 *Last()
+    {
+        UnkCore1E0278 *next = this;
+        UnkCore1E0278 *last = this;
+        while (next != 0)
+        {
+            last = next;
+            next = last->mNext1C0;
+        }
+        return last;
+    }
+};
+
+struct UnkGroup1E0278;
+
+// The contacts that a core that cannot move has with one group.
+struct UnkInfo1E0278 : UnkVec1E0278
+{
+    UnkGroup1E0278 *mGroup08;
+
+    UnkInfo1E0278(UnkGroup1E0278 *group)
+    {
+        mCap00 = 0;
+        mCount02 = 0;
+        mData04 = 0;
+        mGroup08 = group;
+    }
+    ~UnkInfo1E0278()
+    {
+        if (mData04 != (void **)&mGroup08)
+        {
+            if (mData04 != 0)
+                ActionFree20A0E8(mData04);
+            mData04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct UnkPair1E0278
+{
+    UnkVec1E0278 mContacts00;
+    char pad08[0x28];
+    UnkCore1E0278 *mCores30[2];
+};
+
+struct UnkGroupBase1E0278
+{
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+    virtual ~UnkGroupBase1E0278();
+};
+
+struct UnkGroup1E0278 : UnkGroupBase1E0278
+{
+    void *mEnv04;
+    char pad08[0x18];
+    void **mFirst20;
+    UnkVec1E0278 mCores24;
+    UnkVec1E0278 mMoving2C;
+    UnkVec1E0278 mPairs34;
+    s16 mCount3C;
+
+    UnkInfo1E0278 *InfoOf(UnkCore1E0278 *core) { return (UnkInfo1E0278 *)func_001DA0E0__FPvT0(core, this); }
+    int Has(void *contact)
+    {
+        int found = 0;
+        for (void **c = mFirst20; c != 0; c = (void **)*c)
+        {
+            if (c == contact)
+                found = 1;
+        }
+        return found;
+    }
+};
+
+static inline void Drop1E0278(UnkGroup1E0278 *group)
+{
+    UnkCore1E0278 *core = (UnkCore1E0278 *)group->mCores24.At(0);
+    UnkInfo1E0278 *info = group->InfoOf(core);
+    func_001DA280__FPvT0(core, info);
+    delete info;
+    delete (UnkGroupBase1E0278 *)group;
+}
+
+// Moves to a new group everything in a group that hangs from one core, and goes on while there is something else to split.
+extern "C" void SplitGroup1E0278(UnkGroup1E0278 *arg0, UnkCore1E0278 *root)
+{
+    UnkGroup1E0278 *made = (UnkGroup1E0278 *)func_001F6A68__FP12UnkObj1F6A68i(__builtin_new(0x48), arg0->mEnv04);
+    char unused[8];
+    UnkVec1E0278 *cores;
+    UnkVec1E0278 *pairs;
+    do
+    {
+        cores = &arg0->mCores24;
+        pairs = &arg0->mPairs34;
+    } while (0);
+    for (int i = cores->Count() - 1; i >= 0; i--)
+    {
+        UnkCore1E0278 *core = (UnkCore1E0278 *)cores->At(i);
+        if (core->Fixed())
+        {
+            UnkInfo1E0278 *info = new UnkInfo1E0278(made);
+            func_001F6BE0__FPvi(made, core);
+            func_001DA150__FiPv(core, info);
+        }
+        else if (core->Last() == root)
+        {
+            RemoveCore1F6CD8__FPvT0(arg0, core);
+            func_001F6BE0__FPvi(made, core);
+            arg0->InfoOf(core)->mGroup08 = made;
+        }
+    }
+    for (int i = pairs->Count() - 1; i >= 0; i--)
+    {
+        UnkInfo1E0278 *from = 0;
+        UnkInfo1E0278 *to = 0;
+        UnkPair1E0278 *pair = (UnkPair1E0278 *)pairs->At(i);
+        UnkCore1E0278 *core = pair->mCores30[0];
+        UnkCore1E0278 *other = pair->mCores30[1];
+        if (core->Fixed())
+        {
+            UnkCore1E0278 *t = other;
+            other = core;
+            core = t;
+            goto fixed;
+        }
+        if (other->Fixed())
+        {
+        fixed:
+            from = arg0->InfoOf(other);
+            to = made->InfoOf(other);
+        }
+        if (core->Last() != root)
+            continue;
+        pairs->Remove(pair);
+        made->mPairs34.Add(pair);
+        for (int j = pair->mContacts00.Count() - 1; j >= 0; j--)
+        {
+            void *contact = pair->mContacts00.At(j);
+            if (!arg0->Has(contact))
+                *(int *)0 = 0;
+            func_001F7958__FPvT0i(arg0, contact);
+            PushContact1F7A30__FPvT0(made, contact);
+            if (from != 0)
+            {
+                from->Remove(contact);
+                to->Add(contact);
+            }
+        }
+    }
+    for (int i = cores->Count() - 1; i >= 0; i--)
+    {
+        UnkCore1E0278 *core = (UnkCore1E0278 *)cores->At(i);
+        if (core->Fixed())
+        {
+            UnkInfo1E0278 *to = made->InfoOf(core);
+            UnkInfo1E0278 *from = arg0->InfoOf(core);
+            if (to->Count() == 0)
+            {
+                func_001DA280__FPvT0(core, to);
+                RemoveCore1F6CD8__FPvT0(made, core);
+            }
+            if (from->Count() == 0)
+            {
+                func_001DA280__FPvT0(core, from);
+                RemoveCore1F6CD8__FPvT0(arg0, core);
+            }
+        }
+    }
+    if (made->mCount3C < 2)
+        Drop1E0278(made);
+    else if (arg0->mCount3C < 2)
+    {
+        UnkCore1E0278 *core = (UnkCore1E0278 *)cores->At(0);
+        UnkInfo1E0278 *info = arg0->InfoOf(core);
+        func_001DA280__FPvT0(core, info);
+        delete info;
+        delete (UnkGroupBase1E0278 *)arg0;
+    }
+    else
+    {
+        UnkCore1E0278 *next = (UnkCore1E0278 *)func_001E00A8(arg0);
+        if (next != 0)
+            SplitGroup1E0278(arg0, next);
+    }
+}
+#endif

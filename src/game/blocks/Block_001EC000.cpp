@@ -1511,3 +1511,191 @@ void FinishCores1EE940(void *self)
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001EFCF0: 5 lines of 330: the register that holds the fixed core for its last copy, and the address of the sum, which the game takes
+// from $sp in the loop and ours from a copy. Tried about 130 forms: the types copied, groups of the copies, the loop with do, for and goto.
+extern "C" void func_001D7710__FPc(void *);
+void func_001EFB70(char *);
+
+struct Time1EFCF0
+{
+    f32 mWhole;
+    f32 mPart;
+};
+
+struct Quat1EFCF0
+{
+    f32 x, y, z, w;
+} __attribute__((aligned(16)));
+
+struct UnkCore1EFCF0
+{
+    unsigned long mState00 : 2;
+    unsigned long mFixed00 : 2;
+    unsigned long mRest00 : 28;
+    f32 mRadius04;
+    f32 mRadius08;
+    char *mEnv0C;
+    char pad10[0x1C];
+    f32 mMass2C;
+    VuVec mCenter30;
+    char pad40[0x10];
+    f32 mSize50;
+    char pad54[0x1C];
+    u8 mLevel70;
+    char pad71[0x4F];
+    VuVec mPlaceC0;
+    VuVec mSpeedD0;
+    Quat1EFCF0 mTurnE0;
+    char padF0[0x10];
+    VuMat mMatrix100;
+    char pad140[0x90];
+    VuMat mMatrix1D0;
+
+    int State() const { return *(int *)this & 3; }
+    int Fixed() const { return (int)(*(u64 *)this >> 2) & 3; }
+};
+
+struct UnkMerge1EFCF0
+{
+    int mOld00[6];
+    int mCount18;
+    UnkCore1EFCF0 **mCores1C;
+    UnkCore1EFCF0 *mFixed20;
+    int mLevel24;
+    UnkCore1EFCF0 *mCore28;
+};
+
+static inline f32 Late1EFCF0(const UnkCore1EFCF0 *core)
+{
+    Time1EFCF0 now = *(Time1EFCF0 *)(core->mEnv0C + 0x104);
+    Time1EFCF0 then = *(Time1EFCF0 *)(core->mEnv0C + 0x114);
+    return now.mWhole - then.mWhole + now.mPart - then.mPart;
+}
+
+static inline f32 Distance1EFCF0(const VuVec *a, const VuVec *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    return sqrtf(x * x + y * y + z * z);
+}
+
+// Fills the core that takes the place of several: where it is, its mass and its size. A core that cannot move gives its place.
+void MergeCores1EFCF0(void *self)
+{
+    UnkMerge1EFCF0 *arg0 = (UnkMerge1EFCF0 *)self;
+    arg0->mFixed20 = 0;
+    arg0->mCore28->mState00 = 1;
+    arg0->mLevel24 = 8;
+    for (int i = 0; i < arg0->mCount18; i++)
+    {
+        UnkCore1EFCF0 *core = arg0->mCores1C[i];
+        if (core->State() == 0)
+            arg0->mCore28->mState00 = 0;
+        if (core->Fixed() == 1)
+            arg0->mFixed20 = core;
+        else if (core->mLevel70 < 8)
+            arg0->mLevel24 = core->mLevel70;
+    }
+    arg0->mCore28->mLevel70 = 8;
+    if (arg0->mFixed20 != 0)
+    {
+        arg0->mCore28->mLevel70 = 0x10;
+        arg0->mCore28->mFixed00 = 1;
+    }
+    else
+        arg0->mCore28->mFixed00 = 0;
+    if (Late1EFCF0(arg0->mCore28) > 0.0f)
+    {
+        for (int i = 0; i < arg0->mCount18; i++)
+        {
+            UnkCore1EFCF0 *core = arg0->mCores1C[i];
+            if (core->mLevel70 < 8)
+                func_001D7520(core);
+        }
+    }
+    if (arg0->mFixed20 != 0)
+    {
+        do
+        {
+            arg0->mCore28->mMatrix100 = arg0->mFixed20->mMatrix100;
+        } while (0);
+        arg0->mCore28->mTurnE0 = arg0->mFixed20->mTurnE0;
+        arg0->mCore28->mPlaceC0 = arg0->mFixed20->mPlaceC0;
+    }
+    else
+    {
+        f32 most = 0.0f;
+        int best = 0;
+        UnkCore1EFCF0 *to = arg0->mCore28;
+        for (int i = 0; i < arg0->mCount18; i++)
+        {
+            f32 mass = arg0->mCores1C[i]->mMass2C;
+            if (mass > most)
+            {
+                most = mass;
+                best = i;
+            }
+        }
+        UnkCore1EFCF0 *core = arg0->mCores1C[best];
+        to->mMatrix100 = core->mMatrix100;
+        arg0->mCore28->mTurnE0 = core->mTurnE0;
+        arg0->mCore28->mPlaceC0 = core->mPlaceC0;
+    }
+    VuSetZero(&arg0->mCore28->mSpeedD0);
+    if (arg0->mFixed20 != 0)
+        VuCopy(&arg0->mCore28->mMatrix100.pos, &arg0->mFixed20->mMatrix100.pos);
+    else
+    {
+        VuVec sum;
+        VuSetZero(&sum);
+        f32 mass = 1e-10f;
+        for (int i = 0; i < arg0->mCount18; i++)
+        {
+            UnkCore1EFCF0 *core = arg0->mCores1C[i];
+            f32 m = core->mMass2C;
+            VuAddScaled(&sum, &sum, &core->mMatrix100.pos, m);
+            mass += m;
+        }
+        VuScale(&arg0->mCore28->mMatrix100.pos, &sum, 1.0f / mass);
+    }
+    func_001EFB70((char *)arg0);
+    UnkCore1EFCF0 *made = arg0->mCore28;
+    made->mMatrix1D0 = made->mMatrix100;
+    if (arg0->mFixed20 == 0)
+    {
+        f32 mass = 1e-10f;
+        for (int i = 0; i < arg0->mCount18; i++)
+        {
+            UnkCore1EFCF0 *core = arg0->mCores1C[i];
+            f32 m = core->mMass2C;
+            arg0->mCore28->mSize50 += core->mSize50 * m;
+            VuAddScaled(&arg0->mCore28->mCenter30, &arg0->mCore28->mCenter30, &core->mCenter30, m);
+            mass += core->mMass2C;
+        }
+        f32 inv = 1.0f / mass;
+        arg0->mCore28->mSize50 *= inv;
+        VuVec *center = &arg0->mCore28->mCenter30;
+        f32 x = center->x * inv;
+        f32 y = center->y * inv;
+        f32 z = center->z * inv;
+        center->x = x;
+        center->y = y;
+        center->z = z;
+    }
+    ComputeGroupMass1EF7C8((char *)arg0);
+    f32 radius = 0.0f;
+    for (int i = 0; i < arg0->mCount18; i++)
+    {
+        UnkCore1EFCF0 *core = arg0->mCores1C[i];
+        f32 r = Distance1EFCF0(&core->mMatrix100.pos, &arg0->mCore28->mMatrix100.pos) + core->mRadius04;
+        if (r > radius)
+            radius = r;
+    }
+    arg0->mCore28->mRadius04 = radius;
+    arg0->mCore28->mRadius08 = radius;
+    func_001D7710__FPc(arg0->mCore28);
+}
+#endif

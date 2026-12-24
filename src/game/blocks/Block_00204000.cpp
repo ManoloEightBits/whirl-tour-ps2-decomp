@@ -435,11 +435,11 @@ int func_00207178(int arg0)
     return arg0;
 }
 
-void func_0020B4D0(); // 0x0020B4D0
+void MatrixToQuat20B4D0(); // 0x0020B4D0
 
 int func_002071B0(int arg0)
 {
-    func_0020B4D0();
+    MatrixToQuat20B4D0();
     return arg0;
 }
 

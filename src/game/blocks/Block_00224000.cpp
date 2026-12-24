@@ -28,7 +28,7 @@ struct UnkObj224D50
 
 void CacheRotateVec1FDFC8(UnkCache1FDA70 *, void *, void *);              // 0x001FDFC8
 void func_00226970(UnkObj224D50 *, UnkObj1FDA70 *, int, int);      // 0x00226970
-void func_00226E88(UnkObj224D50 *, UnkObj1FDA70 *, int);           // 0x00226E88
+void SumLedges226E88(UnkObj224D50 *, UnkObj1FDA70 *, int);           // 0x00226E88
 
 struct UnkObj224AC8 { char pad[0xC]; void *mVptr0C; };
 
@@ -105,7 +105,7 @@ int func_00224D50(UnkObj224D50 *arg0, int arg1, int arg2, UnkObj1FDA70 *arg3)
     }
     else
     {
-        func_00226E88(arg0, arg3, arg2);
+        SumLedges226E88(arg0, arg3, arg2);
     }
 
     if (arg0->mField90 > arg0->mField00 || LengthSquared224D50(arg0->mVec60) > arg0->mField00)
@@ -667,4 +667,93 @@ extern "C" void RunAllDueEvents2243F0(int arg0, void *vec)
     }
     if (i == 0)
         RunDue2243F0(arg1->mData[0]);
+}
+
+extern "C" void func_002280D0__FiiP12UnkObj2280D0iPv(void *, void *, void *, const void *, void *);
+
+struct UnkLedges226E88
+{
+    int mCap00;
+    int mCount04;
+    void **mData08;
+    void *mInline0C[1];
+
+    UnkLedges226E88(int cap)
+    {
+        mCap00 = cap;
+        mCount04 = 0;
+        mData08 = (void **)ActionMalloc20A060(cap * 4);
+    }
+    ~UnkLedges226E88()
+    {
+        if (mData08 != mInline0C)
+        {
+            if (mData08 != 0)
+                ActionFree20A0E8(mData08);
+            mData08 = 0;
+            mCap00 = 0;
+        }
+        mCount04 = 0;
+    }
+};
+
+struct UnkSurface226E88
+{
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5(UnkLedges226E88 *);
+};
+
+struct UnkManager226E88
+{
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual UnkSurface226E88 *V5(UnkObj1FDA70 *);
+};
+
+struct UnkEnv226E88
+{
+    int pad00;
+    UnkManager226E88 *mManager04;
+};
+
+struct UnkSum226E88
+{
+    f32 mLeast00;
+    UnkEnv226E88 *mEnv04;
+    char pad08[0x88];
+    f32 mArea90;
+    char pad94[0xC];
+    VuVec mSumA0;
+};
+
+// Adds up what every ledge of an object gives for a plane, and scales the total by the area found.
+void SumLedges226E88(UnkObj224D50 *self, UnkObj1FDA70 *obj, int plane)
+{
+    UnkSum226E88 *arg0 = (UnkSum226E88 *)self;
+    arg0->mArea90 = 0.0f;
+    VuSetZero(&arg0->mSumA0);
+    VuVec center;
+    VuScale(&center, (const VuVec *)plane, -((const VuVec *)plane)->w);
+    UnkLedges226E88 ledges(0x100);
+    arg0->mEnv04->mManager04->V5(obj)->V5(&ledges);
+    for (int i = ledges.mCount04 - 1; i >= 0; i--)
+        func_002280D0__FiiP12UnkObj2280D0iPv(arg0, obj, ledges.mData08[i], (const VuVec *)plane, &center);
+    if (arg0->mArea90 > arg0->mLeast00)
+    {
+        f32 scale = 0.25f / arg0->mArea90;
+        VuVec *sum = &arg0->mSumA0;
+        f32 x = sum->x * scale;
+        f32 y = sum->y * scale;
+        f32 z = sum->z * scale;
+        sum->x = x;
+        sum->y = y;
+        sum->z = z;
+    }
 }

@@ -1036,7 +1036,7 @@ void func_001F3908(UnkObj1F2338 *arg0, f32 fparg0)
     }
 }
 
-void func_001EFCF0(void *);
+void MergeCores1EFCF0(void *);
 extern "C" void __builtin_delete(void *);
 
 void func_001F0828(int arg0, int arg1, int arg2)
@@ -1056,7 +1056,7 @@ void func_001F0828(int arg0, int arg1, int arg2)
     sp0.f0 = arg1;
     sp0.f4 = arg2;
     sp0.f1C = &sp0;
-    func_001EFCF0(&sp0);
+    MergeCores1EFCF0(&sp0);
     if (sp0.f1C != &sp0)
     {
         __builtin_delete(sp0.f1C);
@@ -1392,7 +1392,7 @@ extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
 extern "C" void QuatNormalize20C048__FPf(void *);
 extern "C" void __builtin_delete(void *);
 extern "C" void DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(void *);
-extern "C" void func_0020B4D0__Fv(void *, void *);
+extern "C" void MatrixToQuat20B4D0__Fv(void *, void *);
 
 struct Node1F2010 { Node1F2010 *next; char pad[0xC]; VuVec local, world; };
 
@@ -1421,7 +1421,7 @@ void IVP_Real_Object_Slot3_001F2010(char *arg0, f32 *arg1)
     {
         if (*(void **)(arg0 + 0x2C) == 0)
             *(void **)(arg0 + 0x2C) = __builtin_new(0x10);
-        func_0020B4D0__Fv(*(void **)(arg0 + 0x2C), &m);
+        MatrixToQuat20B4D0__Fv(*(void **)(arg0 + 0x2C), &m);
         QuatNormalize20C048__FPf(*(void **)(arg0 + 0x2C));
     }
     if (*(int *)(arg0 + 0x40) != 0)
