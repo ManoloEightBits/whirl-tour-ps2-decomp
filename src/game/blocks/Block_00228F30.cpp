@@ -1074,3 +1074,144 @@ float func_0022BCA0(int value)
     }
     return ((float (*)(UnkFloatInfo22B458 *))func_0022B348)(&info);
 }
+
+struct UnkFrame2297C8
+{
+    char *mFrame00;
+    int *mField04;
+    s64 mField08[82];
+    s16 mField298;
+    u16 mColumn29A;
+    s8 mKind29C[0x54];
+};
+
+struct UnkContext2297C8
+{
+    void *mHandler00;
+    void *mField04;
+    void *mField08;
+    void *mValue0C;
+};
+
+struct UnkRange229408;
+int func_00229408(u32, UnkRange229408 *); // 0x00229408
+void *func_002294E0(void *, int *, void *, int, int *); // 0x002294E0
+
+typedef void *(*FindRange2297C8)(char *, int *);
+static inline int IsTypedTable2297C8(int *table)
+{
+    if (table == 0)
+        return 0;
+    return *(u32 *)table == 0xFFFFFFFE;
+}
+
+typedef s64 *(*FindColumn2297C8)(u32, UnkFrame2297C8 *, UnkFrame2297C8 *);
+typedef void (*CopyColumn2297C8)(int, UnkFrame2297C8 *, UnkFrame2297C8 *);
+static inline char *ReturnAddress2297C8(UnkFrame2297C8 *frame, UnkFrame2297C8 *previous)
+{
+    s64 value = *((FindColumn2297C8)func_00229628)(frame->mColumn29A, frame, previous);
+    return (char *)value;
+}
+
+typedef UnkFrame2297C8 *(*NextFrame2297C8)(char *, UnkFrame2297C8 *, UnkFrame2297C8 *);
+
+#ifdef NON_MATCHING
+// 0x002297C8: only the last branch differs: the game keeps the load of the kind and the 2 it is compared with, but no branch.
+void *func_002297C8(UnkContext2297C8 *context, char *pc, UnkFrame2297C8 *mine, UnkFrame2297C8 **current)
+{
+    UnkFrame2297C8 first;
+    UnkFrame2297C8 saved;
+    int cleanup;
+    UnkFrame2297C8 **out = current;
+    char *start = pc;
+    void *savedHandler;
+    char *savedPc;
+    int rethrow;
+    int haveSaved;
+    void *info = context->mField08;
+    int check = context->mValue0C != 0;
+    void *handler = 0;
+    UnkFrame2297C8 *frame = *current;
+    UnkFrame2297C8 *inner = &first;
+    UnkFrame2297C8 *previous;
+    rethrow = 0;
+    haveSaved = 0;
+    cleanup = 0;
+    while (previous = frame, frame = ((NextFrame2297C8)func_00229730)(pc, previous, inner), inner = previous, frame != 0)
+    {
+        int typed = IsTypedTable2297C8(frame->mField04);
+        if (check)
+        {
+            check = 0;
+            handler = func_002294E0(context->mValue0C, frame->mField04, info, 1, &cleanup);
+            context->mValue0C = 0;
+        }
+        else if (typed)
+        {
+            handler = func_002294E0(pc, frame->mField04, info, 0, &cleanup);
+        }
+        else
+        {
+            handler = ((FindRange2297C8)func_00229408)(pc, frame->mField04);
+        }
+        if (handler)
+        {
+            if (cleanup)
+            {
+                if (!haveSaved)
+                {
+                    saved = *frame;
+                    savedPc = pc;
+                    savedHandler = handler;
+                    haveSaved = 1;
+                    rethrow = 1;
+                }
+            }
+            else
+            {
+                rethrow = 0;
+                break;
+            }
+        }
+        pc = ReturnAddress2297C8(frame, previous) - 1;
+    }
+    if (haveSaved)
+    {
+        frame = &saved;
+        handler = savedHandler;
+        pc = savedPc;
+        if (rethrow)
+            Nop2297C0();
+    }
+    if (handler == 0)
+        func_00228F60();
+    context->mHandler00 = handler;
+    if (pc == start)
+    {
+        frame = mine;
+    }
+    else
+    {
+        char *end = pc;
+        pc = start;
+        *frame = *mine;
+        while (pc != end)
+        {
+            previous = frame;
+            frame = ((NextFrame2297C8)func_00229730)(pc, previous, inner);
+            inner = previous;
+            for (int i = 0; i < 0x4F; i++)
+            {
+                if (i != frame->mColumn29A && frame->mKind29C[i])
+                    ((CopyColumn2297C8)func_002296B0)(i, frame, mine);
+            }
+            pc = ReturnAddress2297C8(frame, previous) - 1;
+        }
+    }
+    if (frame->mKind29C[frame->mColumn29A] == 2)
+        *out = frame;
+    else
+        *out = frame;
+    return handler;
+}
+#endif

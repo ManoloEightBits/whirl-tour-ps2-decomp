@@ -52,7 +52,8 @@ RUNTIME_COMPILER = 'ee-gcc2.9-991111-01'
 # Except the C++ support library (the exception and type_info classes), built with exceptions on: there a
 # void function that ends in a call keeps `jal` (without exceptions it becomes `j`), and the unwind label
 # after `sd $ra` stops the assembler from moving it into the delay slot of the next `jal`.
-RUNTIME_EH_RANGES = ((0x0022ABF0, 0x0022B348), (0x0022CF58, 0x0022E3A8))
+# compiler's own unwinder, two functions written in C (Block_00229AF8.c), is built with them on too.
+RUNTIME_EH_RANGES = ((0x00229AF8, 0x00229EC0), (0x0022ABF0, 0x0022B348), (0x0022CF58, 0x0022E3A8))
 # The retail compiler is a 2.95.3 build without `leasi`, an instruction pattern that SN added in 2.95.2-274 and that only shows in
 # `arr[n++]` with a u8 or u16 counter: with it the zero extension (andi) after the load becomes a move. No public 2.95.3 build lacks it, so
 # the 16 KB blocks that hold such code are built with 2.95.2-273a, which gives the same code as -107 for everything else in
@@ -289,6 +290,21 @@ def cflags_for_compiler(compiler):
     return CFLAGS + ['-frtti'] if compiler.startswith('ee-gcc2.95.2') else CFLAGS  # off by default before 2.95.3
 
 
+def source_files():
+    """Every source file of the repository. The .c files hold code that needs the C compiler (its unwinding builtins
+    do not exist in C++)."""
+    return sorted([*SRC.rglob('*.cpp'), *SRC.rglob('*.c')])
+
+
+def front_end(source):
+    """The compiler proper for a source file: cc1 for C, cc1plus for C++."""
+    return 'cc1.exe' if Path(source).suffix == '.c' else 'cc1plus.exe'
+
+
+def cppflags_for(source):
+    return [f for f in CPPFLAGS if f != '-lang-c++'] if Path(source).suffix == '.c' else CPPFLAGS
+
+
 def block_addr(source):
     """Address in the name of a Block_<address>.cpp file, or of a copy file_variants.py makes of one, else None."""
     m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})(?:_variant_\d+)?', Path(source).stem)
@@ -307,7 +323,10 @@ def block_start(addr):
 
 def cflags_for(source):
     addr = block_addr(source)
-    return CFLAGS if addr is None else cflags_for_addr(addr)
+    flags = CFLAGS if addr is None else cflags_for_addr(addr)
+    if Path(source).suffix == '.c' and '-fno-exceptions' not in flags:
+        return flags + ['-fexceptions']  # off by default in C
+    return flags
 
 
 def compiler_for(source):
@@ -683,8 +702,8 @@ def build(compilers_dir, source, defines):
         return obj
     stamp.unlink(missing_ok=True)
     r = lambda p: p.relative_to(ROOT).as_posix()
-    run_tool(tool_dir, 'cpp.exe', CPPFLAGS + ['-D' + d for d in defines] + [rel.as_posix(), r(ii)])
-    run_tool(tool_dir, 'cc1plus.exe', cflags_for(source) + [r(ii), '-o', r(asm)])
+    run_tool(tool_dir, 'cpp.exe', cppflags_for(source) + ['-D' + d for d in defines] + [rel.as_posix(), r(ii)])
+    run_tool(tool_dir, front_end(source), cflags_for(source) + [r(ii), '-o', r(asm)])
     assemble(compilers_dir, asm, obj, compiler=comp)
     stamp.write_text(key)
     return obj
@@ -726,9 +745,9 @@ def build_text(compilers_dir, source, text, defines, work, times=None):
     ii, asm, obj = (out.with_suffix(e) for e in ('.ii', '.s', '.o'))
     r = lambda p: p.relative_to(work).as_posix()
     t0 = time.perf_counter()
-    run_tool(tool_dir, 'cpp.exe', CPPFLAGS + ['-D' + d for d in defines] + [rel.as_posix(), r(ii)], cwd=work)
+    run_tool(tool_dir, 'cpp.exe', cppflags_for(source) + ['-D' + d for d in defines] + [rel.as_posix(), r(ii)], cwd=work)
     t1 = time.perf_counter()
-    run_tool(tool_dir, 'cc1plus.exe', cflags_for(source) + [r(ii), '-o', r(asm)], cwd=work)
+    run_tool(tool_dir, front_end(source), cflags_for(source) + [r(ii), '-o', r(asm)], cwd=work)
     t2 = time.perf_counter()
     assemble(compilers_dir, asm, obj, root=work, compiler=comp)
     t3 = time.perf_counter()
@@ -867,7 +886,7 @@ def main():
                     help='preprocessor define, e.g. NON_MATCHING')
     ap.add_argument('-v', '--verbose', action='store_true', help='list every matching function')
     ap.add_argument('-q', '--quiet', action='store_true', help='only print files with failures and the final summary')
-    ap.add_argument('sources', nargs='*', type=Path, help='default: every .cpp under src/')
+    ap.add_argument('sources', nargs='*', type=Path, help='default: every .cpp and .c under src/')
     args = ap.parse_args()
     try:
         if not args.compilers or not args.slus:
@@ -881,7 +900,7 @@ def main():
         _, text = slus.section('.text')
         game, game_base = slus.contents(text), text['addr']
         addresses = load_symbols()
-        sources = [p.resolve() for p in args.sources] or sorted(SRC.rglob('*.cpp'))
+        sources = [p.resolve() for p in args.sources] or source_files()
         failed, unchecked = 0, 0
         found = []
         objects = build_all(lambda source: build(args.compilers, source, args.defines), sources)

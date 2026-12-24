@@ -58,13 +58,13 @@ def strip_comments(text):
 
 def source_files():
     out = []
-    for pat in ('src/**/*.cpp', 'src/**/*.h', 'include/**/*.h'):
+    for pat in ('src/**/*.cpp', 'src/**/*.c', 'src/**/*.h', 'include/**/*.h'):
         out += glob.glob(str(ROOT / pat), recursive=True)
     return sorted(out)
 
 
 def is_runtime(path):
-    m = re.search(r'Block_([0-9A-F]{8})\.cpp$', path)
+    m = re.search(r'Block_([0-9A-F]{8})\.c(?:pp)?$', path)
     return bool(m) and int(m.group(1), 16) >= RUNTIME_START
 
 

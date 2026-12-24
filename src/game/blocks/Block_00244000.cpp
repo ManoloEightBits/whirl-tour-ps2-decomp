@@ -1125,3 +1125,113 @@ int func_00245AE8()
 {
     return *(volatile int *)0x10003C20;
 }
+
+struct UnkVifState245818
+{
+    u32 mField00;
+    u32 mField04;
+    u32 mField08;
+    u32 mField0C;
+    u32 mField10;
+    u32 mField14;
+    u32 mField18;
+    u32 mField1C;
+    u32 mField20;
+    u32 mField24;
+    u32 mField28;
+    u16 mField2C;
+    u16 mField2E;
+    u16 mField30;
+    u16 mField32;
+    u8 mField34;
+    u8 mField35;
+    u8 mField36;
+    u8 mField37;
+};
+
+// Copies the registers of the video interface; 0 if it is busy.
+int func_00245818(UnkVifState245818 *out)
+{
+    u32 code = *(volatile u32 *)0x10003840;
+    if (((u32 (*)())func_002457C8)() >= 2)
+        return 0;
+    out->mField00 = *(volatile u32 *)0x10003900;
+    out->mField04 = *(volatile u32 *)0x10003910;
+    out->mField08 = *(volatile u32 *)0x10003920;
+    out->mField0C = *(volatile u32 *)0x10003930;
+    out->mField10 = *(volatile u32 *)0x10003940;
+    out->mField14 = *(volatile u32 *)0x10003950;
+    out->mField18 = *(volatile u32 *)0x10003960;
+    out->mField1C = *(volatile u32 *)0x10003970;
+    out->mField20 = *(volatile u32 *)0x10003870;
+    out->mField24 = *(volatile u32 *)0x10003880;
+    out->mField28 = *(volatile u32 *)0x10003800;
+    out->mField2C = *(volatile u32 *)0x100038D0;
+    out->mField2E = *(volatile u32 *)0x10003890;
+    out->mField30 = *(volatile u32 *)0x10003830;
+    out->mField32 = *(volatile u32 *)0x10003860;
+    out->mField34 = *(volatile u32 *)0x10003820;
+    out->mField35 = code;
+    out->mField36 = code >> 8;
+    out->mField37 = *(volatile u32 *)0x10003850;
+    return 1;
+}
+
+struct UnkVifState245B48
+{
+    u32 mField00;
+    u32 mField04;
+    u32 mField08;
+    u32 mField0C;
+    u32 mField10;
+    u32 mField14;
+    u32 mField18;
+    u32 mField1C;
+    u32 mField20;
+    u32 mField24;
+    u32 mField28;
+    u16 mField2C;
+    u16 mField2E;
+    u16 mField30;
+    u16 mField32;
+    u16 mField34;
+    u16 mField36;
+    u16 mField38;
+    u16 mField3A;
+    u8 mField3C;
+    u8 mField3D;
+    u8 mField3E;
+    u8 mField3F;
+};
+
+// Copies the registers of the video interface; 0 if it is busy.
+int func_00245B48(UnkVifState245B48 *out)
+{
+    u32 code = *(volatile u32 *)0x10003C40;
+    if (((u32 (*)())func_00245AF8)() >= 2)
+        return 0;
+    out->mField00 = *(volatile u32 *)0x10003D00;
+    out->mField04 = *(volatile u32 *)0x10003D10;
+    out->mField08 = *(volatile u32 *)0x10003D20;
+    out->mField0C = *(volatile u32 *)0x10003D30;
+    out->mField10 = *(volatile u32 *)0x10003D40;
+    out->mField14 = *(volatile u32 *)0x10003D50;
+    out->mField18 = *(volatile u32 *)0x10003D60;
+    out->mField1C = *(volatile u32 *)0x10003D70;
+    out->mField20 = *(volatile u32 *)0x10003C70;
+    out->mField24 = *(volatile u32 *)0x10003C80;
+    out->mField28 = *(volatile u32 *)0x10003C00;
+    out->mField2C = *(volatile u32 *)0x10003CD0;
+    out->mField2E = *(volatile u32 *)0x10003C90;
+    out->mField30 = *(volatile u32 *)0x10003CA0;
+    out->mField32 = *(volatile u32 *)0x10003CB0;
+    out->mField34 = *(volatile u32 *)0x10003CE0;
+    out->mField36 = *(volatile u32 *)0x10003CC0;
+    out->mField38 = *(volatile u32 *)0x10003C30;
+    out->mField3A = *(volatile u32 *)0x10003C60;
+    out->mField3C = *(volatile u32 *)0x10003C20;
+    out->mField3D = code;
+    out->mField3E = code >> 8;
+    out->mField3F = *(volatile u32 *)0x10003C50;
+    return 1;
+}

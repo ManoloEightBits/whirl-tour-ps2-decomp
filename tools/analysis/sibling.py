@@ -25,7 +25,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent)]
 
 
 def sources():
-    return sorted((REPO / 'src').rglob('*.cpp'))
+    return sorted([*(REPO / 'src').rglob('*.cpp'), *(REPO / 'src').rglob('*.c')])
 
 
 def find_source(addr):

@@ -147,6 +147,14 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(verify.compiler_for(Path('src/game/blocks/Block_00250000_variant_3.cpp')), verify.RUNTIME_COMPILER)
         self.assertEqual(verify.compiler_for(Path('src/game/blocks/Block_00250000.cpp')), verify.RUNTIME_COMPILER)
 
+    def test_c_files_use_the_c_compiler_with_exceptions(self):
+        c, cpp = Path('src/game/blocks/Block_00229AF8.c'), Path('src/game/blocks/Block_00228F30.cpp')
+        self.assertEqual((verify.front_end(c), verify.front_end(cpp)), ('cc1.exe', 'cc1plus.exe'))
+        self.assertIn('-fexceptions', verify.cflags_for(c))
+        self.assertNotIn('-lang-c++', verify.cppflags_for(c))
+        self.assertEqual(verify.block_start(0x229CD8), 0x229AF8)
+        self.assertIn(verify.ROOT / c, verify.source_files())
+
     def test_near_causes_lines_up_a_shifted_function(self):
         game = [0x27BDFFF0, 0x00000000, 0x24020001, 0x24030002, 0x03E00008, 0x27BD0010]  # a nop at ...4: the start of a loop
         found = near_causes.compare(0x100000, game[:1] + game[2:], {}, game)

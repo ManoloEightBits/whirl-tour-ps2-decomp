@@ -58,7 +58,7 @@ def run_verify(compilers, slus_path):
     _, text = slus.section('.text')
     game, base = slus.contents(text), text['addr']
     addresses = verify.load_symbols()
-    sources = sorted(verify.SRC.rglob('*.cpp'))
+    sources = verify.source_files()
     objects = verify.build_all(lambda s: verify.build(compilers, s, []), sources)
     found, problems = [], 0
     for obj in objects:

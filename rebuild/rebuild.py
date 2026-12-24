@@ -224,8 +224,8 @@ def compile_functions(compilers_dir, source, addresses, slus):
     key = verify.source_key(source, verify.BUILD_KEY + ['-ffunction-sections'])
     if not (raw.is_file() and stamp.is_file() and stamp.read_text() == key):
         stamp.unlink(missing_ok=True)
-        verify.run_tool(tool_dir, 'cpp.exe', verify.CPPFLAGS + [rel(source), rel(ii)])
-        verify.run_tool(tool_dir, 'cc1plus.exe', verify.cflags_for(source) + ['-ffunction-sections', rel(ii), '-o', rel(asm)])
+        verify.run_tool(tool_dir, 'cpp.exe', verify.cppflags_for(source) + [rel(source), rel(ii)])
+        verify.run_tool(tool_dir, verify.front_end(source), verify.cflags_for(source) + ['-ffunction-sections', rel(ii), '-o', rel(asm)])
         assemble(asm, raw)
         stamp.write_text(key)
     resolve_local_data(raw, settled, addresses, slus)
@@ -352,7 +352,7 @@ def main():
             tool_dir = Path(args.compilers).resolve() / verify.COMPILER / verify.TOOL_DIR
             if not (tool_dir / 'cc1plus.exe').is_file():
                 raise verify.VerifyError('no cc1plus.exe in %s' % tool_dir)
-            sources = sorted(verify.SRC.rglob('*.cpp'))
+            sources = verify.source_files()
             results = verify.build_all(lambda source: compile_functions(args.compilers, source, addresses, slus), sources)
             owner = {}
             for obj, linked, kept in results:

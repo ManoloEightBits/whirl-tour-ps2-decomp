@@ -1346,3 +1346,12 @@ From the twentieth round:
 - **A 128-bit store to a hardware register without `volatile`** goes in the delay slot of the loop (`0x00245998`).
 - **Two functions of one named argument matched with a wrong `va_start`:** with two or three the address is 8 or 16 bytes off; the count is `__builtin_args_info(2)`.
 - **Do not run `check_nonmatching_build.py` beside `check_all.py`:** the second already runs the first, both write `build/NON_MATCHING/`, and files fail at random with parse errors.
+
+From the twenty-first round:
+
+- **A function that saves every register and jumps through a stub that moves `$sp`** uses `__builtin_unwind_init` and `__builtin_eh_return`. This compiler has them in C only and stops
+  with an internal error (`mark_jump_label`) unless `-fexceptions` is on: put it in a `.c` file in a range of `RUNTIME_EH_RANGES` (`Block_00229AF8.c`).
+- **A C file calls a C++ function** by its symbol: `void f(void) __asm__("func_00228F60__Fv");`.
+- **A run of hardware registers copied to a structure:** `volatile` reads in field order; the compiler moves only the stores (`0x00245818`, first try).
+- **`ld` + `dsll32` + `dsra32` to get a pointer from a 64-bit slot:** read it into an `s64` local inside an inline helper, then cast (`0x002297C8`).
+- **An argument register left over from an earlier path** means the callee takes one argument less, and the extra one also swaps two saved registers (`0x002297C8`).

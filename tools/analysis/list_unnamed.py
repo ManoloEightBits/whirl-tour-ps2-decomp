@@ -35,7 +35,7 @@ def shorten(body):
 
 
 def unnamed(lo, hi):
-    for path in sorted((ROOT / "src").rglob("*.cpp")):
+    for path in sorted([*(ROOT / "src").rglob("*.cpp"), *(ROOT / "src").rglob("*.c")]):
         text = path.read_text()
         parked = [m.span() for m in re.finditer(r"#ifdef NON_MATCHING.*?#endif", text, re.S)]
         for m in FUNC.finditer(text):

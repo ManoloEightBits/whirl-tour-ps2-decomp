@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile every C++ file under src/ with -DNON_MATCHING and report the ones that fail.
+"""Compile every C++ and C file under src/ with -DNON_MATCHING and report the ones that fail.
 
   check_nonmatching_build.py [--compilers DIR] [-q|-v] [NAME ...]
 
@@ -28,7 +28,7 @@ def main():
     ap.add_argument('-v', '--verbose', action='store_true', help='also print the files that compile')
     ap.add_argument('names', nargs='*')
     args = ap.parse_args()
-    files = sorted((Path(verify.ROOT) / 'src').rglob('*.cpp'))
+    files = verify.source_files()
     if args.names:
         files = [f for f in files if any(n in f.as_posix() for n in args.names)]
     def one(f):
