@@ -594,10 +594,36 @@ def load_skip_list():
     return addrs
 
 
+DEFINITION = re.compile(r'^[A-Za-z_][^\n;=]*?([~\w]+)[ ]?\([^;{}]*?\)[^;(){}\n]*\n?\{', re.M)
+
+
+def defined_names(text):
+    """Names of the functions that have a body in a C++ text; a declaration or a call does not count."""
+    return DEFINITION.findall(text)
+
+
+def written_addresses():
+    """Addresses of the functions that have a body in src/, active or parked: the address at the end of the name, or the
+    ones config/symbols.txt gives to it. A name that is only declared or called is not a written function. The
+    constructors of a class count together: the text does not say which one has the body."""
+    symbols = collections.defaultdict(set)
+    for symbol, address in verify.load_symbols().items():
+        constructor = re.match(r'__(\d+)(\w+)', symbol)
+        name = constructor.group(2)[:int(constructor.group(1))] if constructor else re.split(r'__(?=[A-Z0-9])', symbol)[0]
+        symbols[name].add(address)
+    found = set()
+    for path in verify.source_files():
+        for name in defined_names(path.read_text(errors='ignore')):
+            m = re.search(r'([0-9A-F]{6,8})$', name)
+            found |= {int(m.group(1), 16)} if m else symbols.get(name, set())
+    return found
+
+
 def cmd_report(args):
     sweep = Sweep(args)
     wanted = set(sweep.selected())
     rows = [r for a, r in load_results().items() if a in wanted]
+    missing = len(wanted) - len(rows)
     skipped = 0
     if not args.include_skipped:
         skip = load_skip_list()
@@ -606,15 +632,8 @@ def cmd_report(args):
             skipped = len(rows) - len(kept)
             rows = kept
     if args.unwritten or args.only_non_matching:
-        src_text = '\n'.join(
-            p.read_text(errors='ignore')
-            for p in (verify.ROOT / 'src').rglob('*')
-            if p.is_file() and p.suffix in ('.cpp', '.c', '.h')
-        ).upper()
-        if args.unwritten:
-            rows = [r for r in rows if r['addr'][2:].upper() not in src_text]
-        else:
-            rows = [r for r in rows if r['addr'][2:].upper() in src_text]
+        written = written_addresses()
+        rows = [r for r in rows if (int(r['addr'], 16) in written) != args.unwritten]
     if args.min_size:
         rows = [r for r in rows if int(r['size']) >= args.min_size]
     if not rows:
@@ -625,7 +644,7 @@ def cmd_report(args):
     for r in rows:
         bytes_[r['status']] += int(r['size'])
     print('%d unmatched functions with results (%d not swept yet%s)' % (
-        len(rows), len(wanted) - len(rows) - skipped,
+        len(rows), missing,
         ', %d skipped' % skipped if skipped else ''))
     print('  ' + '  '.join('%s %d (%d B)' % (s, counts[s], bytes_[s]) for s in STATUS_ORDER if counts[s]))
     for lo, hi in ((0.9, 1.01), (0.75, 0.9), (0.5, 0.75)):
@@ -714,7 +733,7 @@ def main():
             p.add_argument('--min-size', type=int, default=0, help='only functions at least this many bytes')
             p.add_argument('--include-skipped', action='store_true', help='include addresses listed in config/sweep_skip.txt')
             g = p.add_mutually_exclusive_group()
-            g.add_argument('--unwritten', action='store_true', help='exclude functions whose address already appears in src/')
+            g.add_argument('--unwritten', action='store_true', help='only functions with no body in src/ (one that is only declared or called counts as unwritten)')
             g.add_argument('--only-non-matching', action='store_true', help='only functions whose address already appears in src/')
     p = sub.add_parser('show')
     p.add_argument('addr')

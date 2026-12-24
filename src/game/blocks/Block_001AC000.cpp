@@ -377,7 +377,7 @@ int GetTrackSize1AF350(Obj1AF350 *arg0)
 }
 
 UnkCurveFn GetTrackTypeFn001C47B8(int);                               // 0x001C47B8
-u16 func_001AD8E8(u8 *, u16, int, f32 *, int *, int *);      // 0x001AD8E8
+u32 func_001AD8E8(u8 *, u32, int, f32 *, int *, int *);      // 0x001AD8E8
 
 f32 EvalCurve1AF368(u8 *arg0, u16 *arg1, int arg2, int arg3)
 {
@@ -1433,3 +1433,356 @@ void func_001ACD58(int *arg0)
     func_00253E88__Fiii(1, 0x80E0, 0, 0x13, arg0[0x11], arg0[0x12] / 0x400 * 0x400, arg0[0x11] + arg0[0x14]);
     arg0[0] = 2;
 }
+
+struct UnkTrack1AD8E8
+{
+    u8 mType00;
+    u8 mStride01;
+    u16 mFlags02;
+    char pad04[8];
+    u16 mCount0C;
+    char pad0E[2];
+    f32 mKeys10[1];
+
+    f32 Value(int offset) { return *(f32 *)((char *)(offset * 4 + (int)this) + 0x10); }
+    f32 *Key(int offset) { return (f32 *)((char *)this + (offset * 4 + 0x10)); }
+};
+
+// Finds the two keys of a track around a time, from the key found the last time, and how far between them it is.
+// The flags say whether the time repeats before the first key (3) and after the last one (0xC).
+u32 func_001AD8E8(u8 *arg0, u32 key, int arg2, f32 *fraction, int *from, int *to)
+{
+    UnkTrack1AD8E8 *track = (UnkTrack1AD8E8 *)arg0;
+    f32 *time = (f32 *)arg2;
+    f32 t = *time;
+    f32 length = track->Value((track->mCount0C - 1) * track->mStride01) - track->mKeys10[0];
+    switch ((u32)track->mCount0C)
+    {
+    case 0:
+        break;
+    case 1:
+        *from = (int)track->mKeys10;
+        *to = (int)track->mKeys10;
+        *fraction = 0.0f;
+        break;
+    case 2:
+    {
+        *from = (int)track->mKeys10;
+        *to = (int)track->Key(track->mStride01);
+        f32 second = *(f32 *)*to;
+        f32 first = *(f32 *)*from;
+        if (t < track->mKeys10[0])
+        {
+            if (track->mFlags02 & 3)
+                t = fmodf(t + length, length);
+            else
+                t = first;
+        }
+        else if (t >= track->Value((track->mCount0C - 1) * track->mStride01))
+        {
+            if (track->mFlags02 & 0xC)
+                t = fmodf(t, length);
+            else
+                t = second;
+        }
+        *fraction = (t - first) / (second - first);
+        break;
+    }
+    default:
+    {
+        int outside = 0;
+        if (t < track->mKeys10[0])
+        {
+            if (!(track->mFlags02 & 3))
+            {
+                key = 0;
+                *from = (int)track->mKeys10;
+                *to = (int)track->mKeys10;
+                *fraction = 0.0f;
+                outside = 1;
+            }
+            else
+            {
+                t = fmodf(t + length, length);
+            }
+        }
+        else if (t >= track->Value((track->mCount0C - 1) * track->mStride01))
+        {
+            if (track->mFlags02 & 0xC)
+            {
+                t = fmodf(t + length, length);
+            }
+            else
+            {
+                *from = (int)track->Key((track->mCount0C - 1) * track->mStride01);
+                *to = (int)track->Key((track->mCount0C - 1) * track->mStride01);
+                *fraction = 1.0f;
+                key = track->mCount0C - 1;
+                outside = 1;
+            }
+        }
+        if (!outside)
+        {
+            if (key >= (u32)(track->mCount0C - 1))
+                key = track->mCount0C - 2;
+            f32 *a = track->Key(key * track->mStride01);
+            f32 *b = track->Key((key + 1) * track->mStride01);
+            if (*a <= t)
+            {
+                while (*b < t && key < (u32)(track->mCount0C - 1))
+                {
+                    b += track->mStride01;
+                    key++;
+                    a += track->mStride01;
+                }
+            }
+            else
+            {
+                while (t < *a && key != 0)
+                {
+                    a -= track->mStride01;
+                    key--;
+                    b -= track->mStride01;
+                }
+            }
+            *from = (int)a;
+            *to = (int)b;
+            f32 start = *(f32 *)*from;
+            *fraction = (t - start) / (*b - start);
+        }
+        break;
+    }
+    }
+    if (track->mFlags02 & 0x20)
+        *time = t;
+    return key;
+}
+
+struct UnkKey1AF060
+{
+    f32 mTime00;
+    f32 mQuat04[4];
+};
+
+struct UnkPackedKey1AF060
+{
+    f32 mTime00;
+    s16 mQuat04[4];
+};
+
+static inline void PackQuat1AF060(s16 *out, const f32 *in)
+{
+    out[0] = (s16)(int)(in[1] * 32767.0f);
+    out[1] = (s16)(int)(in[2] * 32767.0f);
+    out[2] = (s16)(int)(in[3] * 32767.0f);
+    out[3] = (s16)(int)(in[4] * 32767.0f);
+}
+
+// Copies a track of quaternions to one of type 0xB, with the quaternions in 16 bits.
+// 0x001AF060: only an andi of the old key count and the nop at the end of the loop are missing.
+#ifdef NON_MATCHING
+// 0x001AF060: two instructions; the key count is read with lh, the game reads it with lhu and still keeps the andi.
+char *func_001AF060(char *track)
+{
+    char *packed = Alloc1AF250(0xB, *(u16 *)(track + 0xC));
+    if (packed != 0)
+    {
+        for (u32 i = 0; i < *(u16 *)(track + 0xC); i++)
+        {
+            s16 last = *(u16 *)(packed + 0xC);
+            *(u16 *)(packed + 0xC) = last + 1;
+            UnkPackedKey1AF060 *to = (UnkPackedKey1AF060 *)(packed + ((u16)last * *(u8 *)(packed + 1) * 4 + 0x10));
+            f32 *from = (f32 *)(track + (i * *(u8 *)(track + 1) * 4 + 0x10));
+            to->mTime00 = from[0];
+            do
+            {
+                PackQuat1AF060(to->mQuat04, from);
+            } while (0);
+        }
+        *(f32 *)(packed + 4) = *(f32 *)(track + 4);
+        *(f32 *)(packed + 8) = *(f32 *)(track + 8);
+        *(u16 *)(packed + 2) = *(u16 *)(track + 2);
+    }
+    return packed;
+}
+#endif
+
+void ReduceQuatKeys1ADEB0(UnkObj1AEB00 *, f32); // 0x001ADEB0
+void func_001AE2E0(char *); // 0x001AE2E0
+
+// Removes the keys a track does not need, once, and writes down its first and last times.
+void func_001AEC78(char *track, f32 tolerance)
+{
+    if (*(u16 *)(track + 2) & 0x10)
+        return;
+    do
+    {
+        *(u16 *)(track + 2) |= 0x10;
+    } while (0);
+    switch (*(u8 *)track)
+    {
+    case 0:
+        if (*(u16 *)(track + 0xC) >= 2)
+        {
+            for (u32 i = 0; i < (u32)(*(u16 *)(track + 0xC) - 1); i++)
+            {
+                u32 next = i + 1;
+                u8 stride = *(u8 *)(track + 1);
+                if (NearlyEqual1C4508((Obj1C4508 *)(track + (i * stride * 4 + 0x10)), (Obj1C4508 *)(track + (next * stride * 4 + 0x10))) != 0)
+                {
+                    *(u16 *)(track + 0xC) = *(u16 *)(track + 0xC) - 1;
+                    int rem = *(u16 *)(track + 0xC) - next;
+                    if (rem != 0)
+                    {
+                        int bytes = rem * 4;
+                        u8 size = *(u8 *)(track + 1);
+                        int to = next * size * 4 + 0x10;
+                        int from = (i + 2) * size * 4 + 0x10;
+                        memcpy(track + to, track + from, bytes * size);
+                    }
+                    i--;
+                }
+            }
+        }
+        break;
+    case 1:
+    case 12:
+        ReduceVecKeys1ADC38((UnkObj1AEB00 *)track, tolerance);
+        break;
+    case 2:
+        ReduceQuatKeys1ADEB0((UnkObj1AEB00 *)track, tolerance);
+        break;
+    case 3:
+        RemoveEqualQuatKeys1AE198((UnkObj1AEB00 *)track);
+        break;
+    case 4:
+        if (*(u16 *)(track + 0xC) >= 2)
+        {
+            for (u32 i = 0; i < (u32)(*(u16 *)(track + 0xC) - 1); i++)
+            {
+                u32 next = i + 1;
+                u8 stride = *(u8 *)(track + 1);
+                if (Vec3NearEqual1C4540((f32 *)(track + (i * stride * 4 + 0x10)), (f32 *)(track + (next * stride * 4 + 0x10))) != 0)
+                {
+                    *(u16 *)(track + 0xC) = *(u16 *)(track + 0xC) - 1;
+                    int rem = *(u16 *)(track + 0xC) - next;
+                    if (rem != 0)
+                    {
+                        int bytes = rem * 4;
+                        u8 size = *(u8 *)(track + 1);
+                        int to = next * size * 4 + 0x10;
+                        int from = (i + 2) * size * 4 + 0x10;
+                        memcpy(track + to, track + from, bytes * size);
+                    }
+                    i--;
+                }
+            }
+        }
+        break;
+    case 5:
+    case 13:
+        if (*(u16 *)(track + 0xC) >= 2 && tolerance != 0.0f)
+        {
+            for (u32 i = 0; i < (u32)(*(u16 *)(track + 0xC) - 1); i++)
+            {
+                u32 next = i + 1;
+                u8 stride = *(u8 *)(track + 1);
+                if (func_001C3C08((UnkObj1C3C08 *)(track + (i * stride * 4 + 0x10)), (UnkObj1C3C08 *)(track + (next * stride * 4 + 0x10))) != 0)
+                {
+                    *(u16 *)(track + 0xC) = *(u16 *)(track + 0xC) - 1;
+                    int rem = *(u16 *)(track + 0xC) - next;
+                    if (rem != 0)
+                    {
+                        int bytes = rem * 4;
+                        u8 size = *(u8 *)(track + 1);
+                        int to = next * size * 4 + 0x10;
+                        int from = (i + 2) * size * 4 + 0x10;
+                        memcpy(track + to, track + from, bytes * size);
+                    }
+                    i--;
+                }
+            }
+        }
+        break;
+    case 8:
+    {
+        struct F4 { float x, y, z, w; };
+        for (u32 i = 0; i < *(u16 *)(track + 0xC); i++)
+        {
+            char *key = track + (i * *(u8 *)(track + 1) * 4 + 0x10);
+            F4 *quat = (F4 *)(key + 0x18);
+            F4 axis;
+            do
+            {
+                axis.x = quat->x;
+                axis.y = quat->y;
+                axis.z = quat->z;
+            } while (0);
+            axis.w = quat->w;
+            QuatFromAxisAngle1B48C8((float *)quat, &axis.x);
+            if (i != 0)
+            {
+                u32 offset = (i - 1) * *(u8 *)(track + 1) * 4;
+                func_001B42D8(quat, (Vec4f *)(offset + (u32)track + 0x28), quat);
+            }
+        }
+        break;
+    }
+    case 9:
+        func_001AE2E0(track);
+        break;
+    case 10:
+        func_001AEB00((UnkObj1AEB00 *)track);
+        break;
+    }
+    *(f32 *)(track + 4) = *(f32 *)(track + 0x10);
+    *(f32 *)(track + 8) = *(f32 *)((*(u16 *)(track + 0xC) - 1) * *(u8 *)(track + 1) * 4 + (int)track + 0x10);
+}
+
+// Reads from the disc or from the host; returns the bytes read when it is done.
+#ifdef NON_MATCHING
+// 0x001AD4B8: the game keeps the compares of a switch over the error whose cases do nothing (0x10, 0x14, 0x21, 0x30, 0x32 and others between them); ours loses the whole switch with empty cases, with a dead variable and with an inline function.
+int func_001AD4B8(UnkObj1AD4B8 *stream, int buffer, int size)
+{
+    int done = 0;
+    if (stream->mField04 != 0 && stream->mField00 == 0)
+    {
+        int ready = func_00244BB0__Fv();
+        FlushCache(0);
+        int sectors = size >> 11;
+        if (ready >= sectors)
+        {
+            u32 error;
+            done = func_00244980(sectors, buffer, 0, &error) << 11;
+            stream->mField00 = error;
+            switch (error)
+            {
+            case 0x14:
+            case 0x30:
+                break;
+            case 0x10:
+                break;
+            case 0x21:
+                break;
+            }
+        }
+    }
+    else
+    {
+        int busy;
+        if (stream->mField18 == 0)
+        {
+            sceRead__Fiii(stream->mField14, buffer, size);
+            stream->mField18 = 1;
+        }
+        func_0023D5E0(stream->mField14, 1, &busy);
+        done = 0;
+        if (busy == 0)
+        {
+            done = size;
+            stream->mField18 = 0;
+        }
+    }
+    return done;
+}
+#endif

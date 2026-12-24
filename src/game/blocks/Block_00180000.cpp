@@ -2018,3 +2018,109 @@ void func_00182D98(char *arg0, int arg1, int arg2, int arg3)
         next = *(char **)next;
     }
 }
+
+int strcmp(const char *, const char *);
+
+// Number of a command of the "switch" objects of the world scripts; 0x14 if the word is not one.
+int func_00181B18(const char *word)
+{
+    if (strcmp(word, "timer") == 0)
+        return 1;
+    else if (strcmp(word, "die") == 0)
+        return 2;
+    else if (strcmp(word, "toggle") == 0)
+        return 3;
+    else if (strcmp(word, "on") == 0)
+        return 4;
+    else if (strcmp(word, "off") == 0)
+        return 5;
+    else if (strcmp(word, "open") == 0)
+        return 6;
+    else if (strcmp(word, "close") == 0)
+        return 7;
+    else if (strcmp(word, "start") == 0)
+        return 8;
+    else if (strcmp(word, "stop") == 0)
+        return 9;
+    else if (strcmp(word, "setat") == 0)
+        return 0xA;
+    else if (strcmp(word, "playfwd") == 0)
+        return 0xC;
+    else if (strcmp(word, "playbwd") == 0)
+        return 0xD;
+    else if (strcmp(word, "playto") == 0)
+        return 0xB;
+    else if (strcmp(word, "switch1") == 0)
+        return 0xE;
+    else if (strcmp(word, "switch2") == 0)
+        return 0xF;
+    else if (strcmp(word, "switch3") == 0)
+        return 0x10;
+    else if (strcmp(word, "switch4") == 0)
+        return 0x11;
+    else if (strcmp(word, "switch5") != 0)
+        return strcmp(word, "grindtype") != 0 ? 0x14 : 0x13;
+    return 0x12;
+}
+
+extern "C" int RingPush1BDB20__FP15RingQueue1BDB20Pv(void *, void *); // 0x001BDBA0
+
+struct UnkRequest1834A0
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    int mSize0C;
+    int mField10;
+    int mField14;
+    int mField18;
+    int mField1C;
+    char mName20[0x400];
+
+    bool Init(int id, const char *name, int arg3, int arg4)
+    {
+        bool ret = true;
+        mField04 = id;
+        mField00 = 0;
+        mSize0C = 0;
+        mField10 = 0;
+        mField08 = 0;
+        mField14 = 0;
+        mField18 = arg3;
+        mField1C = arg4;
+        strcpy(mName20, name);
+        strlwr(mName20);
+        StreamReq1BFAF0 *req = (StreamReq1BFAF0 *)func_001BF6E8(name);
+        if (req != 0)
+        {
+            mSize0C = req->GetSize08();
+            CloseFileRequest1BFB00((int)req);
+        }
+        return ret;
+    }
+};
+
+struct UnkQueue1834A0
+{
+    char pad00[8];
+    int mCount08;
+    int mBytes0C;
+    void *mRing10;
+};
+
+// Queues a file to load and adds its size to the total.
+#ifdef NON_MATCHING
+// 0x001834A0: 48 of 53 instructions; the game keeps the 1 that Init returns in $s3 and tests it (same problem as 0x00182C00).
+extern "C" void func_001834A0(UnkQueue1834A0 *queue, int id, const char *name, int arg3, int arg4)
+{
+    UnkRequest1834A0 request;
+    if (request.Init(id, name, arg3, arg4))
+    {
+        if (RingPush1BDB20__FP15RingQueue1BDB20Pv(queue->mRing10, &request))
+        {
+            queue->mCount08++;
+            queue->mBytes0C += request.mSize0C;
+        }
+    }
+}
+#endif

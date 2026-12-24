@@ -1302,3 +1302,69 @@ void func_00101250(char *arg0)
     DrawModel196110((*(UnkModels101250 **)(arg0 + 0x60))->mModels2C[*(u8 *)(arg0 + 0x1C)]);
     glPopMatrix();
 }
+
+void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *); // 0x001B3EC8
+
+struct UnkObj101AA0
+{
+    char pad00[0x10];
+    f32 mField10;
+    int mField14;
+    int mField18;
+    int mField1C;
+    int mField20;
+    int mField24;
+    int mField28;
+    char *mDef2C;
+    void *mBody30;
+    int mField34;
+    int mField38;
+    int mField3C;
+    int mField40;
+    char pad44[0x10];
+    void *mVt54;
+};
+
+// Sets an attack object up and, if its definition has a shape, creates its body at the product of the two matrices.
+void *func_00101AA0(void *arg0, int parent, int local, int arg3, int arg4, void *def, int makeBody)
+{
+    UnkObj101AA0 *obj = (UnkObj101AA0 *)arg0;
+    obj->mField18 = 0;
+    obj->mField24 = 0;
+    obj->mField28 = 0;
+    obj->mField3C = 0;
+    obj->mField40 = 0;
+    obj->mBody30 = 0;
+    obj->mField34 = parent;
+    obj->mField38 = local;
+    obj->mDef2C = (char *)def;
+    obj->mField1C = arg3;
+    obj->mField20 = arg4;
+    obj->mVt54 = &data_00281500;
+    char *objDef = FindPickupDef__FPCc("objbossattack");
+    func_0014FB08__FPvii((char *)obj, objDef, 0);
+    obj->mField10 = *(f32 *)((char *)def + 0x18);
+    if (*(int *)((char *)def + 0x38) != 0 && makeBody != 0)
+    {
+        Vec3f pos;
+        Vec4f rot;
+        Mat4x4f mat;
+        Mat4x4Mul1B3EC8(&mat, (Mat4x4f *)parent, (Mat4x4f *)local);
+        f32 x = ((f32 *)&mat)[12];
+        f32 y = ((f32 *)&mat)[13];
+        f32 z = ((f32 *)&mat)[14];
+        pos.x = x;
+        pos.y = y;
+        pos.z = z;
+        MatToQuat1B2DF0__FP5Vec4fPv(&rot, &mat);
+        obj->mBody30 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(objDef, &pos, &rot, *(int *)((char *)def + 0x38));
+        *(void **)((char *)obj->mBody30 + 0xA8) = obj;
+        PhysicsDestroy1F21A8(obj->mBody30);
+        PhysicsClear1F34B0(obj->mBody30, 0);
+    }
+    void *result = obj;
+    do
+    {
+    } while (0);
+    return result;
+}

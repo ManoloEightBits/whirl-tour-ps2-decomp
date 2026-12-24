@@ -1389,3 +1389,17 @@ From the twenty-fourth round:
   the compiler takes nothing out of the loop. The assignment before the `break` goes inside, which gives its variable more weight.
 - **A flag set before a loop and changed in it, one register off:** give it a variable of its own just before the loop (`int allConst = toConst;`).
 - **A function that ends in a call with no epilogue** calls something `noreturn`; for a pointer use a `typedef` with the attribute. What follows is another function (`0x0022AC50`).
+
+From the twenty-fifth round:
+
+- **The key of a track:** `(f32 *)((char *)track + (n * stride * 4 + 0x10))` for its address and `*(f32 *)((char *)(n * stride * 4 + (int)track) + 0x10)` for its
+  value; an array member takes `track + 0x10` out into a register of its own (`0x001AD8E8`, `0x001304E8`).
+- **A `nop` before the epilogue, or `i++` moved up among the stores of the loop,** asks for a loop note: an empty `do { } while (0)` before the return
+  (`0x00101AA0`), or one around the call of the inline function (`0x001AF060`).
+- **A comparison chain `== 1`, `== 0`, `== 2` with no `slti`** is a `switch` over an unsigned value: cast it to `u32`.
+- **`movn` against `movz` in `x ? x : constant`:** `int v = constant; if (x) v = x;` gives `movn`, `if (x == 0) x = constant;` gives `movz`. A conditional inside a sum is
+  folded into both arms: give it a variable (`0x001BDEB0`).
+- **A bound copied to a second register before a loop** (`daddu $v1, $a3`): write the bound again in the condition, not a local for it (`0x001AD8E8`).
+- **A flag stored late, after the next load:** `do { x |= bit; } while (0);` (`0x001AEC78`).
+- **A pointer to a member array one register off:** declare it inside the loop body (`0x001304E8`).
+- **A chain of `strcmp` with `bnel` where the game has `bnez`:** write the last test as `!= 0` with the final `return` after it (`0x00181B18`).

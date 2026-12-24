@@ -2613,3 +2613,285 @@ void func_00199578(int count, int alignBits, void **outA, void **outB, void **ou
         memset((void *)(ptrD + count * 2), 0, (padded - count) * 2);
     }
 }
+
+void EmptyStub1A4EA0(int); // 0x001A4EA0
+void SetFogColor1A4B68(int, const f32 *); // 0x001A4B68
+void SetFogFloat1A4C28(u32, f32); // 0x001A4C28
+void SetFogInt1A4CC8(u32, int); // 0x001A4CC8
+void DrawModel196110(void *); // 0x00196110
+void Mat4x4Copy1B3900(void *, const void *); // 0x001B3900
+void func_00197D98(int); // 0x00197D98
+void func_0019A7A8(int); // 0x0019A7A8
+
+// Takes a shadow map out of the table and frees it.
+void func_00198B30(int map)
+{
+    int i = 0;
+    while (data_002B2500[i] != map && i < data_002659D0)
+        i++;
+    if (i < 0xA)
+    {
+        for (i++; i < data_002659D0; i++)
+            data_002B2500[i - 1] = data_002B2500[i];
+        data_002659D0--;
+    }
+    MemFree1BD978((void *)map);
+}
+
+struct UnkTexHeader19A370
+{
+    u32 mFormat00;
+    u16 mFlags04;
+    u16 mWidth06;
+    u16 mHeight08;
+    char pad0A[0x16];
+    u8 mPixels20[1];
+};
+
+// Gives the pixels of a texture file to a texture, with the wrap modes of its flags.
+void func_0019A370(UnkTexHeader19A370 *file, unsigned int texture)
+{
+    glBindTexture(0xDE1, texture);
+    glTexParameteri(0xDE1, 0x2800, 0x2601);
+    glTexParameteri(0xDE1, 0x2802, !(file->mFlags04 & 8) ? 0x2900 : 0x2901);
+    glTexParameteri(0xDE1, 0x2803, !(file->mFlags04 & 0x10) ? 0x2900 : 0x2901);
+    glTexParameteri(0xDE1, 0x2801, 0x2601);
+    int format;
+    switch (file->mFormat00 & 0xF0000000)
+    {
+    case 0x10000000:
+        format = 0x1909;
+        break;
+    case 0x20000000:
+        format = 0x190A;
+        break;
+    case 0x30000000:
+        format = 0x1900;
+        break;
+    case 0x50000000:
+        format = 0x1908;
+        break;
+    case 0x40000000:
+    default:
+        format = 0x1907;
+        break;
+    }
+    int type = 0x1401;
+    switch (file->mFormat00 & 0x0FFFFFFF)
+    {
+    case 0x1044444:
+        type = 0x8033;
+        break;
+    case 0x1045551:
+        type = 0x8034;
+        break;
+    case 0x1035650:
+        type = 0xDEADBEEF;
+        break;
+    }
+    glTexImage2D(0xDE1, 0, (file->mFormat00 >> 16) & 0xF, file->mWidth06, file->mHeight08, 0, format, type, file->mPixels20);
+}
+
+static inline void DrawFace19AE90(int idx, unsigned int texture)
+{
+    int i = 3;
+    glBindTexture(0xDE1, texture);
+    glBegin(5);
+    f32 *uv = (f32 *)((char *)data_002A7158 + (idx * 0x30));
+    f32 *xyz = (f32 *)((char *)data_002A7038 + (idx * 0x30));
+    f32 *st = uv;
+    do
+    {
+        i--;
+        glTexCoord2fv(st);
+        st += 3;
+        glVertex3fv(xyz);
+        xyz += 3;
+    } while (i >= 0);
+    glEnd();
+}
+
+struct UnkSky19AE90
+{
+    unsigned int mFaces00[6];
+    f32 mColor18[4];
+    u32 mModelCount28;
+    void *mModels2C[1];
+};
+
+// Draws the sky around the camera: its models, or the six faces of a box.
+#ifdef NON_MATCHING
+// 0x0019AE90: only the order of the operands of two addu (table + face * 0x30).
+void func_0019AE90(UnkSky19AE90 *sky)
+{
+    f32 view[16];
+    int fog;
+    glGetIntegerv(0xB60, &fog);
+    if (fog)
+        glDisable(0xB60);
+    glPushMatrix();
+    Mat4x4Copy1B3900(view, data_00265840);
+    do
+    {
+        view[12] = 0.0f;
+        view[13] = 0.0f;
+        view[14] = 0.0f;
+        view[15] = 1.0f;
+    } while (0);
+    glLoadMatrixf(view);
+    glScalef(4.0f, 4.0f, 4.0f);
+    if (sky->mModelCount28 != 0)
+    {
+        for (u32 i = 0; i < sky->mModelCount28; i++)
+        {
+            glDisable(0xB71);
+            glDepthMask(0);
+            DrawModel196110(sky->mModels2C[i]);
+            glEnable(0xB71);
+            glDepthMask(1);
+        }
+    }
+    else
+    {
+        glDisable(0xB71);
+        glDepthMask(0);
+        glEnable(0xDE1);
+        glDisable(0xBC0);
+        glDisable(0xB44);
+        glColor4fv(sky->mColor18);
+        for (int i = 0; i < 6; i++)
+        {
+            if (sky->mFaces00[i] != 0)
+                DrawFace19AE90(i, sky->mFaces00[i]);
+        }
+        glEnable(0xB71);
+        glDepthMask(1);
+        glDisable(0xDE1);
+        glEnable(0xB44);
+    }
+    glPopMatrix();
+    if (fog)
+        glEnable(0xB60);
+}
+#endif
+
+struct UnkNode19AB00
+{
+    UnkNode19AB00 *mNext00;
+    int m04;
+    int m08;
+    void (*mDraw0C)(void *, int);
+    int mArg10;
+};
+
+struct UnkScene19AB00
+{
+    UnkNode19AB00 *mNodes00;
+    int m04;
+    int m08;
+    UnkNode19AB00 *mNodes0C;
+    int m10;
+    int m14;
+    UnkNode19AB00 *mCalls18;
+    int m1C[3];
+    int mFlags28;
+    int m2C[15];
+    int mWidth68;
+    int mHeight6C;
+    char pad70[0x44];
+    f32 mClearB4[3];
+    char padC0[0x230];
+    f32 mFogColor2F0[4];
+    f32 mFogStart300;
+    f32 mFogEnd304;
+    f32 mFade308[4];
+};
+
+extern f32 data_00265770;
+extern f32 data_00265774;
+extern f32 data_00265800[];
+
+// Draws a scene: clears the screen, sets the fog, draws its two lists of nodes, runs its calls and draws the fade.
+extern "C" void func_0019AB00(UnkScene19AB00 *scene)
+{
+    int mask = 0;
+    func_00197D98((int)scene);
+    data_00265770 = (f32)scene->mWidth68;
+    data_00265774 = (f32)scene->mHeight6C;
+    if (scene->mFlags28 & 0x100)
+        mask |= 0x4000;
+    if (scene->mFlags28 & 0x200)
+        mask |= 0x100;
+    if (scene->mFlags28 & 0x400)
+        mask |= 0x400;
+    if (mask != 0)
+    {
+        glClearColor(scene->mClearB4[0], scene->mClearB4[1], scene->mClearB4[2], 1.0f);
+        glClear(mask);
+    }
+    glEnable(0xB44);
+    glEnable(0xB71);
+    glDepthMask(1);
+    glDisable(0xBA1);
+    glAlphaFunc(0x204, 0.5f);
+    glDisable(0xBC0);
+    EmptyStub1A4EA0(0x203);
+    if (scene->mFlags28 & 2)
+    {
+        SetFogColor1A4B68(0xB66, scene->mFogColor2F0);
+        SetFogFloat1A4C28(0xB63, scene->mFogStart300);
+        SetFogFloat1A4C28(0xB64, scene->mFogEnd304);
+        SetFogInt1A4CC8(0xB65, 0x2601);
+        glEnable(0xB60);
+    }
+    else
+    {
+        glDisable(0xB60);
+    }
+    glMatrixMode(0x1701);
+    glLoadMatrixf(data_00265800);
+    glMatrixMode(0x1700);
+    glLoadMatrixf(data_00265840);
+    func_0019A7A8((int)scene);
+    UnkNode19AB00 *next;
+    for (UnkNode19AB00 *first = scene->mNodes00; (next = first->mNext00) != 0; first = next)
+        SceneNodeDraw19A6F0(first);
+    for (UnkNode19AB00 *second = scene->mNodes0C; (next = second->mNext00) != 0; second = next)
+        SceneNodeDraw19A6F0(second);
+    glDisable(0xB50);
+    for (UnkNode19AB00 *node = scene->mCalls18; (next = node->mNext00) != 0; node = next)
+        node->mDraw0C(scene, node->mArg10);
+    glMatrixMode(0x1701);
+    glPushMatrix();
+    glLoadIdentity();
+    glOrtho(0.0f, 1000.0f, 0.0f, 1000.0f, -1000.0f, 1000.0f);
+    glMatrixMode(0x1700);
+    if (scene->mFlags28 & 4)
+    {
+        glPushMatrix();
+        glLoadIdentity();
+        glDisable(0xB71);
+        glDisable(0xBC0);
+        glDisable(0xDE1);
+        glDisable(0xB44);
+        glDisable(0xB60);
+        glDepthMask(0);
+        glEnable(0xBE2);
+        glBlendFunc(0x302, 0x303);
+        glColor4fv(scene->mFade308);
+        glBegin(5);
+        glVertex3f(0.0f, 0.0f, 0.0f);
+        glVertex3f(1000.0f, 0.0f, 0.0f);
+        glVertex3f(0.0f, 1000.0f, 0.0f);
+        glVertex3f(1000.0f, 1000.0f, 0.0f);
+        glEnd();
+        glDisable(0xBE2);
+        glEnable(0xB44);
+        glEnable(0xB71);
+        glDepthMask(1);
+        glPopMatrix();
+    }
+    glMatrixMode(0x1701);
+    glPopMatrix();
+    glMatrixMode(0x1700);
+}

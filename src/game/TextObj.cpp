@@ -66,6 +66,58 @@ void Release198F38(void *text)
     MemFree1BD978(text);
 }
 
+// Width of the longest line of a text and height of all of them.
+#ifdef NON_MATCHING
+// 0x0019B138: only $f22 and $f23 swapped (height of a line and of the text).
+void MeasureText19B138(TextObj *text)
+{
+    const u8 *str = (const u8 *)text->mString30;
+    Font1BAB90 *font = (Font1BAB90 *)text->mFont2C;
+    if (str != 0 && font != 0)
+    {
+        f32 widest = 0.0f;
+        f32 width = 0.0f;
+        f32 lineHeight = font->mLineScale04 * (f32)font->mBasePage08->GetCellHeight18() * data_00265D04 * text->mScale1C.y;
+        f32 height = lineHeight;
+        while (*str != 0)
+        {
+            int c = *str++;
+            if (c == 0x80)
+                c = *str++ | 0x8000;
+            width += FontGetCharWidth1BACA8(text->mFont2C, c) * data_00265D00 * text->mScale1C.x;
+            if (c == '\\')
+            {
+                c = *str++;
+                if (c == 'n')
+                {
+                    c = '\n';
+                }
+                else if (c == 'c')
+                {
+                    int skipped;
+                    do
+                    {
+                        skipped = *str++;
+                    } while (skipped != '}');
+                }
+            }
+            if (c == '\n')
+            {
+                widest = widest > width ? widest : width;
+                height += lineHeight;
+                width = 0.0f;
+            }
+        }
+        widest = widest > width ? widest : width;
+        do
+        {
+            text->mWidth34 = widest;
+        } while (0);
+        text->mHeight38 = height;
+    }
+}
+#endif
+
 #ifdef NON_MATCHING
 // 209/296 diffs: prologue/strlen/MeasureText19B138/GetField18/switch-binary-tree/loop structure match;
 // remaining differences are Vec3f pos/offset pointer CSE, constant hoisting (0xA in $s4, "%x" in $s5),

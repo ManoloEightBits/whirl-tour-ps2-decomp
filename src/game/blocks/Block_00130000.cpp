@@ -1038,3 +1038,37 @@ void UpdateGameGoals131A30(UnkGame131A30 *arg0, char *arg1)
             arg0->mTimer74 = 2.0f;
     }
 }
+
+void func_001AFAE0(char *, u16 *, int, f32 *); // 0x001AFAE0
+
+struct UnkTrack1304E8
+{
+    u8 mType00;
+    u8 mStride01;
+    u16 mFlags02;
+    char pad04[8];
+    u16 mCount0C;
+    char pad0E[2];
+    f32 mKeys10[1];
+
+    f32 LastTime() { return *(f32 *)((char *)this + ((mCount0C - 1) * mStride01 * 4 + 0x10)); }
+};
+
+// Value of the last track of type 0xA, divided by the length of the longest track.
+f32 FESub08::Method1304E8(int arg1)
+{
+    f32 value = 0.0f;
+    f32 longest = value;
+    if (((UnkTrack1304E8 **)field_0x08)[0] != 0)
+        longest = ((UnkTrack1304E8 **)field_0x08)[0]->LastTime();
+    u16 key = 0;
+    for (int i = 0; i < mField04; i++)
+    {
+        UnkTrack1304E8 **tracks = (UnkTrack1304E8 **)field_0x08;
+        if (tracks[i]->mType00 == 0xA)
+            func_001AFAE0((char *)tracks[i], &key, arg1, &value);
+        f32 length = tracks[i]->LastTime();
+        longest = longest > length ? longest : length;
+    }
+    return value / longest;
+}

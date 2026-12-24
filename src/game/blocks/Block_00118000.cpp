@@ -625,3 +625,56 @@ void func_0011AB00(char *arg0, int arg1, const char *arg2, const char *arg3, con
     ((UnkObj11AB00 *)arg0)->mArr2C[arg1] = HashStringCRC32(arg3);
     ((UnkObj11AB00 *)arg0)->mArr38[arg1] = HashStringCRC32(arg4);
 }
+
+void SetAllEntries196430(void *, void *); // 0x00196430
+
+// Gives the materials of a state to the model of a part and those of the other state to all the extra models.
+struct UnkSlot11A608
+{
+    void *mFirst;
+    void *mSecond;
+};
+
+struct UnkDef11A608
+{
+    char pad00[0x80];
+    u32 mCount80;
+    int pad84;
+    UnkSlot11A608 mModels88[1];
+    int pad90;
+    int mHas94;
+    UnkSlot11A608 mStates98[6];
+    int mHasC8;
+    UnkSlot11A608 mStatesCC[1];
+};
+
+#ifdef NON_MATCHING
+// 0x0011A608: one instruction, the order of the operands of an addu (obj + part * 4).
+void func_0011A608(void *arg0, int part)
+{
+    char *obj = (char *)arg0;
+    if (*(int *)(*(char **)obj + 0x94) != 0)
+    {
+        void *model = *&((void **)(obj + 4))[part];
+        if (model != 0)
+        {
+            void *entries = (*(UnkDef11A608 **)obj)->mStates98[*(int *)(obj + 0x80)].mSecond;
+            if (entries != 0)
+                SetAllEntries196430(model, entries);
+        }
+    }
+    if (*(int *)(*(char **)obj + 0xC8) != 0)
+    {
+        for (u32 i = 0; i < *(u32 *)(*(char **)obj + 0x80); i++)
+        {
+            void *model = (*(UnkDef11A608 **)obj)->mModels88[i].mFirst;
+            if (model != 0)
+            {
+                void *entries = (*(UnkDef11A608 **)obj)->mStatesCC[*(int *)(obj + 0x84)].mSecond;
+                if (entries != 0)
+                    SetAllEntries196430(model, entries);
+            }
+        }
+    }
+}
+#endif

@@ -182,6 +182,11 @@ class ToolsUnitTests(unittest.TestCase):
     def test_draft_rule_narrowed(self):
         self.assertEqual(list(draft_rules.narrowed('a = ((s64) (x << 0x18) >> 0x20) & 3;')), ['a = ((s32) (x >> 8)) & 3;'])
 
+    def test_only_a_body_makes_a_function_written(self):
+        text = ('int func_00100010(int); // 0x00100010\n\nint func_00100020(int a)\n{\n    if (func_00100010(a))\n    {\n'
+                '        return 1;\n    }\n    return func_00100030(a);\n}\nvoid Obj1::Get100040() { x = 0; }\n')
+        self.assertEqual(m2c_sweep.defined_names(text), ['func_00100020', 'Get100040'])
+
     def test_loop_forms(self):
         text = ('void f(s32 *arg0)\n{\n    s32 *var_v1;\n\n    var_v1 = arg0;\nloop_1:\n    *var_v1 = 0;\n    var_v1 += 4;\n'
                 '    if (*var_v1 != 0)\n    {\n        goto loop_1;\n    }\n}')

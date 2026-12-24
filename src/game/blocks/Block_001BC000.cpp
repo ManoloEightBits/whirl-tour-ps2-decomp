@@ -2885,3 +2885,88 @@ void *func_001BC2B8(u32 arg0, int arg1)
         func_001BC338((UnkObj1BC338 *)obj, arg0, arg1);
     return obj;
 }
+
+struct UnkEntry1BDEB0
+{
+    int mKey00;
+    int mSize04;
+    int mOffset08;
+};
+
+struct UnkTable1BDEB0
+{
+    int m00;
+    int m04;
+    int mCount08;
+    int mCapacity0C;
+    int mUsed10;
+    int mSize14;
+    int mAlignBits18;
+    UnkEntry1BDEB0 *mEntries1C;
+    char *mData20;
+    char *mNext24;
+};
+
+
+// Adds a block of data with a key to a table; both of its arrays grow when they are full. Returns 0 if there is no memory.
+int func_001BDEB0(int arg0, int key, void *data, int size)
+{
+    UnkTable1BDEB0 *table = (UnkTable1BDEB0 *)arg0;
+    int ok = 0;
+    if (table->mCount08 >= table->mCapacity0C)
+    {
+        int grow = table->mCapacity0C;
+        if (grow == 0)
+            grow = 5;
+        int capacity = table->mCapacity0C + grow;
+        UnkEntry1BDEB0 *entries = (UnkEntry1BDEB0 *)MemAlloc1BD958(capacity * sizeof(UnkEntry1BDEB0));
+        if (entries != 0)
+        {
+            if (table->mEntries1C != 0)
+            {
+                memcpy(entries, table->mEntries1C, table->mCount08 * sizeof(UnkEntry1BDEB0));
+                MemFree1BD978(table->mEntries1C);
+            }
+            table->mEntries1C = entries;
+            table->mCapacity0C = capacity;
+        }
+    }
+    if (table->mUsed10 + size >= table->mSize14)
+    {
+        int extra = size * 2 + table->mSize14 / 2;
+        int more = 0x400;
+        if (extra != 0)
+            more = extra;
+        int total = table->mUsed10 + more;
+        char *block = (char *)func_001BD558(total, table->mAlignBits18);
+        if (block != 0)
+        {
+            if (table->mData20 != 0)
+            {
+                memcpy(block, table->mData20, table->mUsed10);
+                MemFree1BD978(table->mData20);
+            }
+            table->mSize14 = total;
+            table->mData20 = block;
+            table->mNext24 = block + table->mUsed10;
+        }
+    }
+    if (table->mUsed10 + size < table->mSize14)
+    {
+        table->mEntries1C[table->mCount08].mKey00 = key;
+        table->mEntries1C[table->mCount08].mSize04 = size;
+        table->mEntries1C[table->mCount08].mOffset08 = table->mNext24 - table->mData20;
+        table->mCount08++;
+        memcpy(table->mNext24, data, size);
+        int align = 1 << table->mAlignBits18;
+        char *next = table->mNext24 + size;
+        int pad = align - ((int)next & (align - 1));
+        if (pad == align)
+            pad = 0;
+        next += pad;
+        table->mNext24 = next;
+        table->mUsed10 = next - table->mData20;
+        ok = 1;
+    }
+    return ok;
+}

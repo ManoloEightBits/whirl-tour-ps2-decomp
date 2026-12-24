@@ -1297,3 +1297,130 @@ void func_0023C3B8()
         iSignalSema(sema);
     }
 }
+
+int func_0023FCA0(int arg0, int size, void *in, int *out)
+{
+    if (func_0023FAD8() < 0)
+        return -0x10000;
+    if (func_0023FBD8() != 0)
+        return -0x10004;
+    data_002B7EC0.mField00 = arg0;
+    if (in != 0)
+    {
+        if (size > 0xFC)
+        {
+            data_002B7EC0.mBlock104 = *(UnkBlock23FEA8 *)in;
+            data_002B7EC0.mSize04 = 0xFC;
+        }
+        else
+        {
+            memcpy(&data_002B7EC0.mBlock104, in, size);
+            data_002B7EC0.mSize04 = size;
+        }
+    }
+    else
+    {
+        data_002B7EC0.mSize04 = 0;
+    }
+    if (sceSifCallRpc(data_002B80C0, 6, 0, &data_002B7EC0, 0x200, &data_002B7EC0, 8, 0, 0) < 0)
+        return -0x10001;
+    int code = data_002B7EC0.mField00;
+    *out = data_002B7EC0.mSize04;
+    return code;
+}
+
+struct UnkPacket23DB08
+{
+    int mSema00;
+    int *mResult04;
+    int mResultSize08;
+    char mPath0C[0x400];
+};
+
+int func_0023DB08(int arg0, int request)
+{
+    const char *path = (const char *)arg0;
+    int result;
+    UnkPacket23DB08 *packet = (UnkPacket23DB08 *)data_002B69C0;
+    SemaParam23E110 sema;
+    ((void (*)(int))WaitFileSema23C7C8)(request);
+    if (data_0027E2D0 == 0)
+        InitFileRpc23C808();
+    int i;
+    for (i = 0; i < 0x400; i++)
+    {
+        if ((packet->mPath0C[i] = path[i]) == 0)
+            break;
+    }
+    if (i == 0x400)
+    {
+        packet->mPath0C[0x3FF] = 0;
+        i = 0x3FF;
+    }
+    sema.maxCount = 1;
+    sema.initCount = 0;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    packet->mResult04 = &result;
+    packet->mSema00 = id;
+    packet->mResultSize08 = 4;
+    if (sceSifCallRpc(data_002B7C80, request, 0, data_002B69C0, i + 0xD, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    return result;
+}
+
+struct UnkPacket2402B0
+{
+    int mSize00;
+    int mResult04;
+    char mPath08[0xFC];
+    UnkBlock23FEA8 mBlock104;
+};
+
+extern "C" char *strncpy(char *, const char *, unsigned int);
+
+int func_002402B0(int path, int size, int in, int out, int request)
+{
+    if (func_0023FAD8() < 0)
+        return -0x10000;
+    if (func_0023FBD8() != 0)
+        return -0x10004;
+    strncpy(((UnkPacket2402B0 *)&data_002B7EC0)->mPath08, (const char *)path, 0xFC);
+    ((UnkPacket2402B0 *)&data_002B7EC0)->mPath08[0xFB] = 0;
+    if (in != 0)
+    {
+        if (size > 0xFC)
+        {
+            ((UnkPacket2402B0 *)&data_002B7EC0)->mBlock104 = *(UnkBlock23FEA8 *)in;
+            ((UnkPacket2402B0 *)&data_002B7EC0)->mSize00 = 0xFC;
+        }
+        else
+        {
+            memcpy(&((UnkPacket2402B0 *)&data_002B7EC0)->mBlock104, (void *)in, size);
+            ((UnkPacket2402B0 *)&data_002B7EC0)->mSize00 = size;
+        }
+    }
+    else
+    {
+        ((UnkPacket2402B0 *)&data_002B7EC0)->mBlock104.mBytes[0] = 0;
+        ((UnkPacket2402B0 *)&data_002B7EC0)->mSize00 = 0;
+    }
+    if (sceSifCallRpc(data_002B80C0, request, 0, &data_002B7EC0, 0x200, &data_002B7EC0, 8, 0, 0) < 0)
+        return -0x10001;
+    int code = ((UnkPacket2402B0 *)&data_002B7EC0)->mSize00;
+    *(int *)out = ((UnkPacket2402B0 *)&data_002B7EC0)->mResult04;
+    return code;
+}
