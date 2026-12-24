@@ -511,7 +511,7 @@ struct UnkVec1EDD00
     }
 };
 
-int func_001EE070(void *);
+int SolveWorstContact1EE070(void *);
 void func_001EE940(void *);
 
 void func_001EDD00(char *arg0, char *arg1, int arg2, char *arg3, char *arg4)
@@ -552,7 +552,7 @@ void func_001EDD00(char *arg0, char *arg1, int arg2, char *arg3, char *arg4)
         }
     }
     int var_s0 = 0;
-    while (func_001EE070(arg0) == 1)
+    while (SolveWorstContact1EE070(arg0) == 1)
     {
         var_s0++;
         int temp_v0 = *(int *)(arg0 + 4) + 1;
@@ -951,7 +951,7 @@ void func_001EE408(char *arg0, char *arg1)
 #ifdef NON_MATCHING
 // 0x001ED398: about 200 of 342 words differ, nearly all in the two inlined energy sums (order of the float loads and products); the
 // `volatile` store in the list constructor gives the game's address registers, its natural form is not known.
-extern "C" char *func_001EB550(int, int *, int *, int, int);
+extern "C" char *MakeContact1EB550(int, int *, int *, int, int);
 extern "C" char *func_001E25E0__FP9Obj1E1DA8ii(int, void *, void *);
 extern "C" void func_001EDB18(char *, void *, void *, f32);
 extern "C" void func_001EDD00__FPcT0iT0T0(void *, void *, int, void *, void *);
@@ -1035,7 +1035,7 @@ void func_001ED398(void *arg0Ptr, void *arg1Ptr, void *arg2Ptr)
     else
         near = *(int *)(b + 0x16C);
     int handle, made;
-    char *next = func_001EB550((int)arg0, &handle, &made, near, 1);
+    char *next = MakeContact1EB550((int)arg0, &handle, &made, near, 1);
     char *contact = *(char **)(next + 0x40);
     char *group = func_001E25E0__FP9Obj1E1DA8ii(handle, a, b);
     char *side = arg0 + 0x18;
@@ -1235,4 +1235,93 @@ void func_001EEC20(char *arg0)
     func_001D8600(*(char **)(arg0 + 0x100), *(void **)(arg0 + 0x108), (f32 *)(arg0 + 0x50), arg0 + 0x30, (f32 *)&a);
     func_001D8600(*(char **)(arg0 + 0x104), *(void **)(arg0 + 0x10C), (f32 *)(arg0 + 0x60), arg0 + 0x40, (f32 *)&b);
     SubXyz1EEC20((VuVec *)(arg0 + 0xB0), &b, &a);
+}
+
+extern "C" f32 data_0027B830;
+extern "C" void func_001EDB18(char *, void *, void *, f32);
+
+struct UnkState1EE070
+{
+    char pad00[0x52];
+    u16 mTimes52;
+    char pad54[0x4];
+    f32 mPush58;
+    char pad5C[0x14];
+    char *mCores70[2];
+};
+
+// Applies the impulse of the contact that is worst off and adds the pairs of the cores it moves. False if none is left.
+int SolveWorstContact1EE070(void *self)
+{
+    char *arg0 = (char *)self;
+    char *worst = 0;
+    char *worstPair = 0;
+    char *core;
+    f32 least = data_0027B830;
+    for (int i = ((UnkVec1EDD00 *)(arg0 + 0x18))->len() - 1; i >= 0; i--)
+    {
+        char *pair = (char *)((UnkVec1EDD00 *)(arg0 + 0x18))->at(i);
+        char *a = *(char **)(pair + 0x30);
+        char *b = *(char **)(pair + 0x34);
+        if ((((int)(*(s64 *)a >> 2) & 3) | *(u8 *)(a + 0x71)) & (((int)(*(s64 *)b >> 2) & 3) | *(u8 *)(b + 0x71)))
+            continue;
+        for (int j = ((UnkVec1EDD00 *)pair)->len() - 1; j >= 0; j--)
+        {
+            char *c = (char *)((UnkVec1EDD00 *)pair)->at(j);
+            if (*(u8 *)(*(char **)(c + 0x40) + 0x54) != 1)
+            {
+                char *stats = *(char **)arg0 + 0x34;
+                *(int *)(stats + 0x2C) += 1;
+                func_001EE7B0(c);
+            }
+            f32 v = *(f32 *)(*(char **)(c + 0x40) + 0x5C);
+            if (v < least)
+            {
+                least = v;
+                worst = c;
+                worstPair = pair;
+            }
+        }
+    }
+    if (worst != 0)
+    {
+    for (int i = 1; i >= 0; i--)
+    {
+        core = ((UnkState1EE070 *)*(char **)(worst + 0x40))->mCores70[i];
+        if (core != 0 && *(int *)(core + 0x1C4) == 0)
+        {
+            ((UnkVec1EDD00 *)(arg0 + 0x10))->add(core);
+            if (*(u8 *)(core + 0x70) < 8)
+                func_001D7520(core);
+        }
+    }
+    char *cores[2];
+    int one = 1;
+    (*(u16 *)(*(char **)(worst + 0x40) + 0x52))++;
+    func_001EDB18(*(char **)(worst + 0x40), cores, worst, *(f32 *)(*(char **)(worst + 0x40) + 0x58));
+    for (int i = 1; i >= 0; i--)
+    {
+        core = cores[i];
+        if (core != 0 && ((int)(*(s64 *)core >> 2) & 3) == 0)
+        {
+            if (*(int *)(*(char **)(core + 0x1C4) + 0x20) == 0)
+            {
+                ((UnkVec1EDD00 *)(arg0 + 8))->add(core);
+                *(int *)(*(char **)(core + 0x1C4) + 0x20) = one;
+                for (int j = ((UnkVec1EDD00 *)(*(char **)(arg0 + 0x20) + 0x34))->len() - 1; j >= 0; j--)
+                {
+                    char *pair = (char *)((UnkVec1EDD00 *)(*(char **)(arg0 + 0x20) + 0x34))->at(j);
+                    if ((*(char **)(pair + 0x30) == core || *(char **)(pair + 0x34) == core) && pair != worstPair
+                        && ContainsPtr1EF5B0((UnkObj1EF5B0 *)arg0, (int)pair) == 0
+                        && func_001E1FA0(pair, *(char **)(arg0 + 0x20)) > 0)
+                        ((UnkVec1EDD00 *)(arg0 + 0x18))->add(pair);
+                }
+            }
+            else
+                func_001EF620((UnkObj1EF620 *)arg0, (int)core);
+        }
+    }
+    return 1;
+    }
+    return 0;
 }

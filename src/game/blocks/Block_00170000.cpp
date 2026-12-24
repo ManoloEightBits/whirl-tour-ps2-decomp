@@ -449,7 +449,7 @@ extern "C" void Destroy__12UnkObj1804E8(void *);
 extern "C" void Destroy194EC0__12UnkObj194EC0(void *);
 extern "C" void func_00141A18__9UnkEffect(void *);
 extern "C" void DestroySoundEffect141950__FPvi(void *, int);
-extern "C" void func_001F39D0__FPv(void *);
+extern "C" void DeleteObject1F39D0__FPv(void *);
 
 void DestroyScooter171DE0(Scooter *arg0)
 {
@@ -523,7 +523,7 @@ void DestroyScooter171DE0(Scooter *arg0)
     {
         DestroySoundEffect141950__FPvi(*(void **)(p + 0x370), 3);
     }
-    func_001F39D0__FPv(*(void **)(p + 0x1D0));
+    DeleteObject1F39D0__FPv(*(void **)(p + 0x1D0));
     MemFree1BD978(p);
 }
 

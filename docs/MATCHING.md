@@ -1518,3 +1518,13 @@ From the thirty-fourth round (nine physics functions):
   A float constant loaded once goes in a local inside the outer loop (`0x001DF0C8`).
 - **`sll 16`/`sra 16` on a counter where ours shifts 24:** the counter is `short`, not `s8` (`0x0021C640`).
 - **Only the stack size differs, by 0x10, with a local structure:** the structure has one field more (`0x001CE6E0`).
+
+From the thirty-fifth round (three physics functions):
+
+- **`p->x` read again at the top of a loop where ours loads it once more at the bottom (`bgezl`):** declare the pointed structure with its fields and index the array in it,
+  `state->mCores70[i]`, instead of adding offsets to a `char *` (`0x001EE070`).
+- **Two loops that hold the same kind of object in the same saved register:** one variable declared before both (`char *core;`), not one in each loop (`0x001EE070`).
+- **A destructor full of virtual calls to parts of other classes:** one local class per part with the vptr at its offset and as many dummy virtuals as the slot needs, and one
+  `Release(inlineBuffer)` per vector, last member first; it matched at once (`0x001DA978`).
+- **`dsll32`/`dsra32` after a 2-bit field of a 64-bit word:** cast before the mask, `(int)(x >> 40) & 3`, not after (`0x001EB550`).
+- **An iterator inlined in a `while`:** `for (;;)` with the index in a local, `continue` when the slot is empty and `return` last keeps the order of the game (`0x002205C0`).

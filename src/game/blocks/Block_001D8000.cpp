@@ -1801,3 +1801,249 @@ void func_001DA238(char *arg0, char *arg1)
     else
         *(int *)(arg0 + 0x68) = 0;
 }
+
+extern "C" void PhysicsRelease1F3A70__FPv(void *);
+extern "C" void func_001F75B0__FPci(void *, int);
+extern "C" void func_001FC3D0__FPvi(void *, int);
+extern "C" void func_001CB5D0__FP12UnkObj1CB5D0i(void *, int);
+extern "C" void func_00210CA8__FP12UnkObj210CA8i(void *, int);
+extern "C" void Destroy1FD7A8__FP12UnkObj1FD7A8i(void *, int);
+extern "C" void func_0020A180__FPvi(void *, int);
+extern "C" void Destroy1FDE50__FP12UnkObj1FDE50i(void *, int);
+extern "C" void func_001DC688__FP12UnkObj1DC688(void *);
+
+struct UnkFirst1DA978
+{
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual ~UnkFirst1DA978();
+};
+
+struct UnkPart28_1DA978
+{
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4(void *env);
+};
+
+struct UnkPart18_1DA978
+{
+    virtual void Slot1();
+    virtual void Slot2(void *env);
+};
+
+struct UnkPart20_1DA978
+{
+    char pad00[0x4];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5(void *env);
+};
+
+struct UnkPart24_1DA978
+{
+    char pad00[0x10];
+    virtual void Slot1(void *env);
+};
+
+struct UnkPart98_1DA978
+{
+    char pad00[0x24];
+    virtual void Slot1();
+    virtual void Slot2(void *env);
+};
+
+struct UnkPart9C_1DA978
+{
+    char pad00[0x4];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6(void *env);
+};
+
+struct UnkPart1C_1DA978
+{
+    char pad00[0x30];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3(void *env);
+};
+
+struct UnkListener1DA978
+{
+    virtual void Slot1();
+    virtual void Slot2(void *env);
+};
+
+struct UnkUser1DA978
+{
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7(void *env);
+};
+
+struct UnkVec1DA978
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    int Count() { return mCount02; }
+    void *At(int i) { return mData04[i]; }
+    int IndexOf(void *x)
+    {
+        int i;
+        for (i = mCount02 - 1; i >= 0; i--)
+        {
+            if (mData04[i] == x)
+                break;
+        }
+        return i;
+    }
+    void RemoveAt(int i)
+    {
+        mCount02--;
+        for (; i < mCount02; i++)
+            mData04[i] = mData04[i + 1];
+    }
+    void Release(void **inlineBuf)
+    {
+        if (mData04 != inlineBuf)
+        {
+            if (mData04 != 0)
+                ActionFree20A0E8(mData04);
+            mData04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+
+struct UnkManager1DA978
+{
+    int mField00;
+    UnkVec1DA978 mEnvs04;
+};
+
+struct UnkEnv1DA978
+{
+    UnkFirst1DA978 *mPart00;
+    void *mPart04;
+    void *mPart08;
+    void *mPart0C;
+    void *mPart10;
+    void *mPart14;
+    UnkPart18_1DA978 *mPart18;
+    UnkPart1C_1DA978 *mPart1C;
+    UnkPart20_1DA978 *mPart20;
+    UnkPart24_1DA978 *mPart24;
+    UnkPart28_1DA978 *mPart28;
+    int mField2C;
+    void *mPart30;
+    char pad34[0x58];
+    void *mPart8C;
+    void *mPart90;
+    void *mPart94;
+    UnkPart98_1DA978 *mPart98;
+    UnkPart9C_1DA978 *mPart9C;
+    void *mPartA0;
+    void *mPartA4;
+    char padA8[0x2C];
+    UnkVec1DA978 mVecD4;
+    UnkVec1DA978 mListenersDC;
+    UnkVec1DA978 mVecE4;
+    UnkVec1DA978 mVecEC;
+    void *mNameF4;
+    char padF8[0x8];
+    UnkManager1DA978 *mManager100;
+    char pad104[0x2C];
+    UnkVec1DA978 mVec130;
+    UnkVec1DA978 mUsers138;
+    void *mInline140[4];
+    int mMagic150;
+};
+
+// Destroys the environment of the physics: tells its listeners, deletes its parts and takes it out of the manager.
+extern "C" void DestroyEnvironment1DA978(UnkEnv1DA978 *arg0, int flags)
+{
+    if (arg0->mMagic150 == 123456)
+    {
+        for (int i = arg0->mListenersDC.Count() - 1; i >= 0; i--)
+            ((UnkListener1DA978 *)arg0->mListenersDC.At(i))->Slot2(arg0);
+        PhysicsRelease1F3A70__FPv(arg0->mPart30);
+        arg0->mPart30 = 0;
+        if (arg0->mPart0C != 0)
+            func_001F75B0__FPci(arg0->mPart0C, 3);
+        arg0->mPart0C = 0;
+        delete arg0->mPart00;
+        arg0->mPart00 = 0;
+        __builtin_delete(arg0->mPart90);
+        arg0->mPart90 = 0;
+        if (arg0->mPart04 != 0)
+            func_001FC3D0__FPvi(arg0->mPart04, 3);
+        arg0->mPart04 = 0;
+        __builtin_delete(arg0->mPart08);
+        arg0->mPart08 = 0;
+        if (arg0->mPart10 != 0)
+            func_001CB5D0__FP12UnkObj1CB5D0i(arg0->mPart10, 3);
+        arg0->mPart10 = 0;
+        if (arg0->mPart14 != 0)
+            func_00210CA8__FP12UnkObj210CA8i(arg0->mPart14, 3);
+        arg0->mPart14 = 0;
+        if (arg0->mPart8C != 0)
+            Destroy1FD7A8__FP12UnkObj1FD7A8i(arg0->mPart8C, 3);
+        arg0->mPart8C = 0;
+        arg0->mPart28->Slot4(arg0);
+        arg0->mPart18->Slot2(arg0);
+        arg0->mPart18 = 0;
+        arg0->mPart20->Slot5(arg0);
+        arg0->mPart20 = 0;
+        arg0->mPart24->Slot1(arg0);
+        arg0->mPart24 = 0;
+        arg0->mPart98->Slot2(arg0);
+        arg0->mPart98 = 0;
+        arg0->mPart9C->Slot6(arg0);
+        arg0->mPart9C = 0;
+        arg0->mPart1C->Slot3(arg0);
+        arg0->mPart1C = 0;
+        for (int i = arg0->mUsers138.Count() - 1; i >= 0; i--)
+            ((UnkUser1DA978 *)arg0->mUsers138.At(i))->Slot7(arg0);
+        arg0->mUsers138.Release(arg0->mInline140);
+        if (arg0->mPartA0 != 0)
+            func_0020A180__FPvi(arg0->mPartA0, 3);
+        arg0->mPartA0 = 0;
+        if (arg0->mPartA4 != 0)
+            func_0020A180__FPvi(arg0->mPartA4, 3);
+        arg0->mPartA4 = 0;
+        if (arg0->mPart94 != 0)
+            Destroy1FDE50__FP12UnkObj1FDE50i(arg0->mPart94, 3);
+        arg0->mPart94 = 0;
+        __builtin_delete(arg0->mNameF4);
+        arg0->mNameF4 = 0;
+        UnkVec1DA978 *envs = &arg0->mManager100->mEnvs04;
+        envs->RemoveAt(envs->IndexOf(arg0));
+        func_001DC688__FP12UnkObj1DC688(arg0);
+    }
+    arg0->mUsers138.Release(arg0->mInline140);
+    arg0->mVec130.Release((void **)&arg0->mUsers138);
+    arg0->mVecEC.Release(&arg0->mNameF4);
+    arg0->mVecE4.Release((void **)&arg0->mVecEC);
+    arg0->mListenersDC.Release((void **)&arg0->mVecE4);
+    arg0->mVecD4.Release((void **)&arg0->mListenersDC);
+    if (flags & 1)
+        __builtin_delete(arg0);
+}

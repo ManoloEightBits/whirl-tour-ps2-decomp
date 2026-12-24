@@ -246,7 +246,7 @@ extern "C" int *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(int *, int *);
 extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
 extern "C" void LinkNode1F36C0__FP12UnkObj1F36C0P13UnkNode1F36C0(char *, void *);
-extern "C" void func_001F8720__FiP12UnkObj228260(int, void *);
+extern "C" void MergeUnits1F8720__FiP12UnkObj228260(int, void *);
 void GrowPtrVec20D0B0(void *);
 
 struct Cores2179C0
@@ -396,7 +396,7 @@ TwoPoint2176A8::TwoPoint2176A8(int env, char **def)
         mCores.Add(a);
     if (((int)(*(s64 *)b << 30 >> 32) & 3) == 0 && b != a)
         mCores.Add(b);
-    func_001F8720__FiP12UnkObj228260(*(int *)(*(char **)(a + 0xC) + 0x90), this);
+    MergeUnits1F8720__FiP12UnkObj228260(*(int *)(*(char **)(a + 0xC) + 0x90), this);
 }
 
 extern "C" char data_002AD270[];

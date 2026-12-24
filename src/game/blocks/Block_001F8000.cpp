@@ -1450,3 +1450,79 @@ void DeleteKeyEntry1F8628(char *arg0, int key)
     }
     ((UnkVec1F9AA0 *)(arg0 + 0x1C))->removeAtShift(i);
 }
+
+struct UnkObj228260;
+
+struct UnkController1F8720
+{
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual IntVec1F9C60 *Slot3();
+};
+
+// Puts the cores of a controller in one unit: the first unit takes the cores of the others, then lists its controllers again.
+void MergeUnits1F8720(int env, UnkObj228260 *ctrl)
+{
+    char *unit = 0;
+    int merged = 0;
+    int state = 8;
+    IntVec1F9C60 *cores = ((UnkController1F8720 *)ctrl)->Slot3();
+    for (int i = cores->len() - 1; i >= 0; i--)
+    {
+        char *core = (char *)cores->at(i);
+        if (((int)(*(s64 *)core >> 2) & 3) == 0)
+        {
+            char *other = *(char **)(core + 0x16C);
+            state &= *(u8 *)(core + 0x70);
+            if (unit != 0)
+            {
+                if (other != unit)
+                {
+                    char *last = 0;
+                    for (int j = 0; j < ((IntVec1F9C60 *)(other + 0xC))->len(); j++)
+                    {
+                        char *c = (char *)((IntVec1F9C60 *)(other + 0xC))->at(j);
+                        PushBack1F9E80((UnkObj1F9E80 *)unit, (int)c);
+                        *(char **)(c + 0x16C) = unit;
+                        last = *(char **)(c + 0xC);
+                    }
+                    func_001FA3F0(*(int *)(last + 8), (int)other);
+                    if (other != 0)
+                        func_001F84D8(other, 3);
+                    merged = 1;
+                }
+            }
+            else
+                unit = other;
+            PushBack1FA248((UnkObj1FA248 *)core, (int)ctrl);
+        }
+    }
+    bool awake = state < 8;
+    if (merged == 1)
+    {
+        for (int i = ((IntVec1F9C60 *)(unit + 0x1C))->len() - 1; i >= 0; i--)
+        {
+            Elem1F9C60 *el = (Elem1F9C60 *)((IntVec1F9C60 *)(unit + 0x1C))->at(i);
+            if (el != 0)
+            {
+                el->mVec04.release((void **)((char *)el + 0xC));
+                __builtin_delete(el);
+            }
+        }
+        ((IntVec1F9C60 *)(unit + 0x1C))->release((void **)(unit + 0x24));
+        for (int i = ((IntVec1F9C60 *)(unit + 0xC))->len() - 1; i >= 0; i--)
+        {
+            char *c = (char *)((IntVec1F9C60 *)(unit + 0xC))->at(i);
+            for (int j = ((IntVec1F9C60 *)(c + 0x160))->len() - 1; j >= 0; j--)
+            {
+                int key = (int)((IntVec1F9C60 *)(c + 0x160))->at(j);
+                if (ContainsElemValue1F99A8((UnkObj1F99A8 *)unit, key) == 0)
+                    AddKeyEntry1F9AA0(unit, key);
+                PushObjectForKey1F99F0(unit, key, c);
+            }
+        }
+        func_001F8D40(unit);
+    }
+    if (awake)
+        func_001FA430((int)unit, *(int *)env);
+}

@@ -231,7 +231,7 @@ void Action126620(int arg0, int arg1, int arg2)
 }
 
 struct EnvObj;
-void func_001F39D0(void *);      // 0x001F39D0
+void DeleteObject1F39D0(void *);      // 0x001F39D0
 void DrawModel196110(void *);    // 0x00196110
 
 // Empty in this build (the EnvObj delete helpers call it before freeing).
@@ -264,7 +264,7 @@ int ActBody::GetField8()
 void ActBody::Destroy14CC78()
 {
     EnvObjCleanup14FB70((EnvObj *)this);
-    func_001F39D0(mPhysics70);
+    DeleteObject1F39D0(mPhysics70);
     MemFree1BD978(this);
 }
 

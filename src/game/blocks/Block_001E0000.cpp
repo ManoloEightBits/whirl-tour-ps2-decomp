@@ -1374,7 +1374,7 @@ int StoreSolution1E29F0(UnkSystem1E29F0 *arg0, const f32 *values, const int *row
 
 extern "C" int func_001DA148__FP12UnkObj1DA148(void *);
 extern "C" int func_001CF698__FPvT0(void *);
-extern "C" int func_001EB550(void *, void *, void *, int, int);
+extern "C" int MakeContact1EB550(void *, void *, void *, int, int);
 extern "C" void Free20A250__FP12UnkObj209EB8(void *);
 extern "C" void func_001D9AD8__FPv(void *);
 extern char data_0027B728[];
@@ -1447,7 +1447,7 @@ int MakeContacts1E10D8(void *self)
                         int friction;
                         int isNew;
                         (*(u16 *)(*(char **)(*(char **)(arg0 + 0xC) + 0xA4) + 0x10))++;
-                        func_001EB550(pair, &friction, &isNew, *(int *)(arg0 + 0x16C), 1);
+                        MakeContact1EB550(pair, &friction, &isNew, *(int *)(arg0 + 0x16C), 1);
                         char *arena = *(char **)(*(char **)(arg0 + 0xC) + 0xA4);
                         (*(u16 *)(arena + 0x10))--;
                         Free20A250__FP12UnkObj209EB8(arena);
@@ -1464,3 +1464,99 @@ int MakeContacts1E10D8(void *self)
     }
     return found;
 }
+
+extern "C" int InitMatrix1E9EF8__FP12UnkObj1E9EF8(void *);
+extern "C" void func_001E2B88__FP12UnkMat1E2B88(void *);
+extern "C" void AlignPtr0C1E9BA8__FPv(void *);
+extern "C" void func_001E50F0(void *, void *, const int *, int);
+extern "C" int func_001E9AE0__Fi(void *);
+extern "C" int func_001E5BE0__FP12UnkObj1E5BE0iPfPiiii(void *, void *, void *, void *, int, int, void *);
+extern "C" f32 func_001E4B70__FPc(void *);
+extern "C" void ApplyContactPushes1E3C40__FPcT0(void *, void *);
+extern "C" f32 func_001E4D08__FPc(void *);
+extern "C" void AddVecs80And90ToAll1E4C58__Fi(void *);
+extern "C" void ClearVecs80And90OfAll1E4CB0__Fi(void *);
+
+struct UnkMatrix1E2D48
+{
+    int mField00;
+    int mCount04;
+    u32 mStride08;
+    f32 *mData0C;
+    f32 *mRight10;
+    f32 *mResult14;
+
+    UnkMatrix1E2D48() { InitMatrix1E9EF8__FP12UnkObj1E9EF8(this); }
+};
+
+struct UnkOwnMatrix1E2D48 : UnkMatrix1E2D48
+{
+    ~UnkOwnMatrix1E2D48()
+    {
+        mRight10 = 0;
+        mResult14 = 0;
+        mData0C = 0;
+    }
+};
+
+struct UnkSolver1E2D48
+{
+    char pad00[0x98];
+    UnkMatrix1E2D48 mA98;
+    UnkMatrix1E2D48 mB0;
+    UnkMatrix1E2D48 mC8;
+    UnkMatrix1E2D48 mE0;
+} __attribute__((aligned(16)));
+
+struct UnkContact1E2D48
+{
+    UnkContact1E2D48 *mNext00;
+    char pad04[0x5C];
+    int mActive60;
+};
+
+static inline int CountActive1E2D48(char *group)
+{
+    int n = 0;
+    for (UnkContact1E2D48 *c = *(UnkContact1E2D48 **)(group + 0x20); c != 0; c = c->mNext00)
+    {
+        if (c->mActive60 >= 0)
+            return n;
+        n++;
+    }
+    return n;
+}
+
+#ifdef NON_MATCHING
+// 0x001E2D48: 4 lines: the order of the zeroed counter and the address of the solver.
+// Solves the pushes of a group of contacts: first the rows given at once, else step by step; takes them only if the energy
+// does not grow.
+void SolveContacts1E2D48(UnkSystem1E29F0 *arg0, char *group, const int *rows, int count, char *arena)
+{
+    UnkOwnMatrix1E2D48 m;
+    m.mCount04 = count;
+    m.mStride08 = (count + 3) & 0xFFFFFFFC;
+    func_001E2B88__FP12UnkMat1E2B88(arg0);
+    m.mRight10 = (f32 *)Alloc1E29F0(arena, m.mStride08 * 4);
+    m.mResult14 = (f32 *)Alloc1E29F0(arena, m.mStride08 * 4);
+    m.mData0C = (f32 *)Alloc1E29F0(arena, count * m.mStride08 * 4 + 0xC);
+    AlignPtr0C1E9BA8__FPv(&m);
+    memset(arg0->mResult14, 0, arg0->mStride08 * 4);
+    func_001E50F0(&m, arg0, rows, count);
+    UnkSolver1E2D48 solver;
+    int ok = func_001E9AE0__Fi(&m);
+    if ((ok == 1 && StoreSolution1E29F0(arg0, m.mResult14, rows, count, arena) == ok)
+        || func_001E5BE0__FP12UnkObj1E5BE0iPfPiiii(&solver, arg0->mMatrix0C, *(void **)arg0->pad10, arg0->mResult14, arg0->mCount04, CountActive1E2D48(group), arena) == 1)
+    {
+        for (int i = arg0->mCount04 - 1; i >= 0; i--)
+            arg0->mResult14[i] *= arg0->mScale18;
+        f32 before = func_001E4B70__FPc(group);
+        ApplyContactPushes1E3C40__FPcT0(arg0, group);
+        f32 after = func_001E4B70__FPc(group);
+        if (after <= before + func_001E4D08__FPc(group))
+            AddVecs80And90ToAll1E4C58__Fi(group);
+        else
+            ClearVecs80And90OfAll1E4CB0__Fi(group);
+    }
+}
+#endif

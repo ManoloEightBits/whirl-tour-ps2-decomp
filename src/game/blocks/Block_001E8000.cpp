@@ -819,3 +819,178 @@ char *func_001EB298(char *arg0)
     b[1] = 0.0f;
     return arg0;
 }
+
+extern "C" int func_001DA148__FP12UnkObj1DA148(void *);
+extern "C" char *func_001F1DE8__FP12UnkObj1F1B28Pi(void *, int *);
+extern "C" int func_001F1220__FPv(void *);
+extern "C" int func_001ED8F0__FPvT0(void *, void *);
+extern "C" void CallItemsFlagged1DCCD0__FP12UnkObj1DCCD0i(void *, void *);
+extern "C" int func_001F5AF8__FPciPv(void *, void *, void *);
+extern "C" int func_001DA0E0__Fii(void *, void *);
+extern "C" int func_001F7A30__FPvT0(void *, void *);
+extern "C" int func_001DFE48__FPvPc(void *, void *);
+extern "C" void *__builtin_new(u32);
+extern "C" int func_001DA150__FiPv(void *, void *);
+extern "C" int func_001F6BE0__FPvi(void *, void *);
+extern "C" int func_001F7990__FiPc(void *, void *);
+extern "C" char *func_001F6A68__FP12UnkObj1F6A68i(void *, int);
+extern "C" int PushBack1E1A90__FP6UnkVeci(void *, void *);
+extern "C" int func_001E0F80(void *, char **);
+extern "C" int func_001F8138__FPvPc(void *, void *);
+extern "C" int func_001F84D8__FPci(void *, int);
+
+struct UnkInfo1EB550
+{
+    u16 mCap00;
+    u16 mCount02;
+    void *mData04;
+    char *mSystem08;
+
+    UnkInfo1EB550()
+    {
+        mCap00 = 0;
+        mCount02 = 0;
+        mData04 = 0;
+    }
+};
+
+struct UnkEvent1EB550
+{
+    char *mEnv00;
+    void *mState04;
+    char *mContact08;
+};
+
+static inline int State1EB550(char *core) { return (int)(*(s64 *)core >> 2) & 3; }
+
+#ifdef NON_MATCHING
+// 0x001EB550: 54 lines: the game keeps three copies of the call to func_001F7A30, ours joins two.
+// Makes the contact of a pair, or finds it, and puts it in the friction system of its two cores, joining the two if both had one.
+extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, char *keep, int apply)
+{
+    int made;
+    int side = (int)(*(u64 *)(pair + 0x10) >> 40) & 3;
+    char *objA = *(char **)(pair + side * 0x1C + 0x28);
+    char *objB = *(char **)(pair + (side ^ 1) * 0x1C + 0x28);
+    char *coreA = *(char **)(objA + 0xA0);
+    char *coreB = *(char **)(objB + 0xA0);
+    if (State1EB550(coreA) != 0)
+    {
+        char *t = coreA;
+        coreA = coreB;
+        coreB = t;
+    }
+    UnkInfo1EB550 *infoA = (UnkInfo1EB550 *)func_001DA148__FP12UnkObj1DA148(coreA);
+    int env = *(int *)(coreA + 0xC);
+    char *contact = func_001F1DE8__FP12UnkObj1F1B28Pi(pair, &made);
+    int isNew = made;
+    if (isNew != 1)
+    {
+        *systemOut = infoA->mSystem08;
+        *madeOut = 0;
+        if (apply != 0)
+        {
+            func_001F1220__FPv(contact);
+            func_001ED8F0__FPvT0(contact, *(void **)(contact + 0x40));
+        }
+        return contact;
+    }
+    if (apply != 0)
+    {
+        func_001F1220__FPv(contact);
+        func_001ED8F0__FPvT0(contact, *(void **)(contact + 0x40));
+    }
+    char *cluster = *(char **)(objA + 0x14);
+    UnkEvent1EB550 event;
+    event.mEnv00 = cluster;
+    event.mState04 = *(void **)(contact + 0x40);
+    event.mContact08 = contact;
+    CallItemsFlagged1DCCD0__FP12UnkObj1DCCD0i(cluster, &event);
+    if (*(s64 *)(objA + 0x78) & 0x2000)
+        func_001F5AF8__FPciPv(*(void **)(cluster + 0xC), objA, &event);
+    if (*(u64 *)(objB + 0x78) & 0x2000)
+        func_001F5AF8__FPciPv(*(void **)(cluster + 0xC), objB, &event);
+    *madeOut = isNew;
+    UnkInfo1EB550 *infoB;
+    char *result;
+    char *system;
+    if (infoA != 0)
+    {
+        system = infoA->mSystem08;
+        infoB = (UnkInfo1EB550 *)func_001DA0E0__Fii(coreB, system);
+        if (infoB != 0)
+        {
+            func_001F7A30__FPvT0(system, contact);
+            result = system;
+            func_001F7990__FiPc(system, contact);
+        }
+        else
+        {
+            if (State1EB550(coreB) == 0 && (infoB = (UnkInfo1EB550 *)func_001DA148__FP12UnkObj1DA148(coreB)) != 0)
+            {
+                func_001DFE48__FPvPc(system, infoB->mSystem08);
+            }
+            else
+            {
+                infoB = new UnkInfo1EB550;
+                infoB->mSystem08 = system;
+                func_001DA150__FiPv(coreB, infoB);
+                func_001F6BE0__FPvi(system, coreB);
+            }
+            func_001F7A30__FPvT0(system, contact);
+            result = system;
+            func_001F7990__FiPc(system, contact);
+        }
+    }
+    else
+    {
+        infoA = new UnkInfo1EB550;
+        if (State1EB550(coreB) == 0 && (infoB = (UnkInfo1EB550 *)func_001DA148__FP12UnkObj1DA148(coreB)) != 0)
+        {
+            system = infoB->mSystem08;
+            infoA->mSystem08 = system;
+            result = system;
+            func_001DA150__FiPv(coreA, infoA);
+            func_001F6BE0__FPvi(system, coreA);
+            func_001F7A30__FPvT0(system, contact);
+            func_001F7990__FiPc(system, contact);
+        }
+        else
+        {
+            system = func_001F6A68__FP12UnkObj1F6A68i(__builtin_new(0x48), env);
+            result = system;
+            infoA->mSystem08 = system;
+            infoB = new UnkInfo1EB550;
+            infoB->mSystem08 = system;
+            func_001DA150__FiPv(coreB, infoB);
+            func_001DA150__FiPv(coreA, infoA);
+            func_001F7A30__FPvT0(system, contact);
+            func_001F7990__FiPc(system, contact);
+            func_001F6BE0__FPvi(system, coreA);
+            func_001F6BE0__FPvi(system, coreB);
+        }
+    }
+    PushBack1E1A90__FP6UnkVeci(infoA, contact);
+    PushBack1E1A90__FP6UnkVeci(infoB, contact);
+    *systemOut = result;
+    func_001E0F80(contact, systemOut);
+    char *unitA = *(char **)(coreA + 0x16C);
+    char *unitB = *(char **)(coreB + 0x16C);
+    if ((((int)(*(s64 *)coreA >> 2) | (int)(*(s64 *)coreB >> 2)) & 3) == 0 && unitA != unitB)
+    {
+        if (unitB == keep)
+        {
+            func_001F8138__FPvPc(unitB, unitA);
+            if (unitA != 0)
+                func_001F84D8__FPci(unitA, 3);
+        }
+        else
+        {
+            func_001F8138__FPvPc(unitA, unitB);
+            if (unitB != 0)
+                func_001F84D8__FPci(unitB, 3);
+        }
+    }
+    return contact;
+}
+#endif

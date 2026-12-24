@@ -1877,3 +1877,41 @@ void DeleteRealObject1F2610(char *arg0, int arg1)
     Destroy1EB2F0__FPUci(arg0 + 0x44, 2);
     IVP_Object_Slot1_001F3E18((u8 *)arg0, arg1);
 }
+
+extern "C" void func_001FA538__FP12UnkObj1F9E80(void *);
+
+struct UnkUnit1F39D0
+{
+    u8 mState00;
+    char pad01[0xF];
+    char **mCores10;
+};
+
+struct UnkObj1F39D0
+{
+    char pad00[0x18];
+    virtual ~UnkObj1F39D0();
+};
+
+#ifdef NON_MATCHING
+// 0x001F39D0: 38 of 39: the game copies the object to $a2 before the delete.
+// Deletes an object of the physics, after waking its unit.
+void DeleteObject1F39D0(void *self)
+{
+    char *arg0 = (char *)self;
+    if (arg0 != 0)
+    {
+        char *core = *(char **)(arg0 + 0x9C);
+        if (((int)(*(s64 *)core >> 2) & 3) == 0)
+        {
+            UnkUnit1F39D0 *unit = *(UnkUnit1F39D0 **)(core + 0x16C);
+            if (unit->mState00 >= 8)
+                func_001FA430((int)unit, *(int *)(unit->mCores10[0] + 0xC));
+            else
+                func_001FA538__FP12UnkObj1F9E80(unit);
+        }
+        func_001F3C28((UnkObj1F3C28 *)arg0);
+        delete (UnkObj1F39D0 *)arg0;
+    }
+}
+#endif

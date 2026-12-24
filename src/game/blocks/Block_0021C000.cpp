@@ -374,3 +374,63 @@ void SortAxes21C640(void *self)
     arg0->mTotal12A = arg0->mFixed126 + arg0->mFixed127 + arg0->mLimited128 + arg0->mLimited129;
 }
 #endif
+
+extern "C" void Init228200__14IVP_Constraint(void *);
+extern "C" void Method228260__14IVP_Constraint(void *);
+extern "C" void func_0021C948(void *, void *, void *, void *);
+extern "C" char data_002AD9F0[];
+
+struct UnkMat21C588
+{
+    f32 mRows00[4][4];
+    int mField40;
+    int mField44;
+    char pad48[0x8];
+
+    void Init()
+    {
+        for (int i = 2; i != -1; i--)
+            ;
+        mField44 = 0;
+    }
+};
+
+struct UnkAxes21C588
+{
+    s8 mAxis[3];
+
+    void Set(int x, int y, int z)
+    {
+        mAxis[0] = x;
+        mAxis[2] = z;
+        mAxis[1] = y;
+    }
+};
+
+struct UnkConstraint21C588
+{
+    void *mVt00;
+    char pad04[0x7C];
+    UnkMat21C588 mMat80;
+    UnkMat21C588 mMatD0;
+    UnkAxes21C588 mAxes120;
+    UnkAxes21C588 mAxes123;
+};
+
+#ifdef NON_MATCHING
+// 0x0021C588: 5 lines: the pointer to the second axes is copied to $a3, the game computes it there.
+// Constructor of IVP_Constraint_Local: the axes in their order, then what the template says.
+void *InitConstraintLocal21C588(void *self, void *tpl)
+{
+    UnkConstraint21C588 *arg0 = (UnkConstraint21C588 *)self;
+    Init228200__14IVP_Constraint(arg0);
+    arg0->mVt00 = data_002AD9F0;
+    arg0->mMat80.Init();
+    arg0->mMatD0.Init();
+    arg0->mAxes120.Set(0, 1, 2);
+    arg0->mAxes123.Set(0, 1, 2);
+    func_0021C948(arg0, tpl, &arg0->mAxes120, &arg0->mAxes123);
+    Method228260__14IVP_Constraint(arg0);
+    return arg0;
+}
+#endif

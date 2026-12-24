@@ -1087,3 +1087,195 @@ void MoveCoreTo223DC8(char **arg0, const Quad223DC8 *arg1, const f32 *arg2, int 
     *(f32 *)(*arg0 + 0x154) = 0.0f;
     *(f32 *)(*arg0 + 0x158) = 0.0f;
 }
+
+extern "C" void *InitHashStore20DD48__FP16VHashStore20DD48i(void *, int);
+extern "C" int func_0020DF10__FPvN20i(void *, void *, void *);
+extern "C" void GrowPtrVec20D0B0__FPv(void *);
+extern "C" void AddControllerToCore1FA148__FP14IVP_ControllerPv(void *, void *);
+extern "C" char data_002AA2F8[];
+extern "C" char data_002ADBB0[];
+extern "C" char data_002ADC20[];
+
+struct UnkTemplate2205C0
+{
+    int mField00;
+    f32 mField04;
+    f32 mField08;
+    f32 mField0C;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+    f32 mField1C;
+    f32 mField20;
+    int mField24;
+    int mField28;
+    int mField2C;
+    int mField30;
+    int mField34;
+    f32 mField38;
+    f32 mField3C;
+    f32 mField40;
+    f32 mField44;
+    int mField48;
+
+    void Init()
+    {
+        mField00 = 0;
+        mField08 = 0.1f;
+        mField0C = 0.05f;
+        mField04 = 0.3f;
+        mField14 = 1e-10f;
+        mField20 = 2.0f;
+        mField28 = 10;
+        mField2C = 15;
+        mField10 = 1.0f;
+        mField1C = 0.01f;
+        mField18 = 0.01f;
+        mField24 = 0;
+        mField30 = 1;
+        mField34 = 1;
+        mField38 = 1.0f;
+        mField3C = 1.0f;
+        mField40 = 1.0f;
+        mField44 = 0.01f;
+        mField48 = 1;
+    }
+};
+
+struct UnkVec2205C0
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    void Add(void *x)
+    {
+        if (mCount02 >= mCap00)
+            GrowPtrVec20D0B0__FPv(this);
+        mData04[mCount02] = x;
+        mCount02++;
+    }
+};
+
+struct UnkSlot2205C0
+{
+    int mField00;
+    UnkSub221158_8 *mCore04;
+};
+
+// The active cores: a hash and the listeners of the set.
+struct UnkSet2205C0
+{
+    int mLast00;
+    int mField04;
+    UnkSlot2205C0 *mSlots08;
+    int mField0C;
+    UnkVec2205C0 mListeners10;
+
+    UnkSub221158_8 *Next(int *at)
+    {
+        for (;;)
+        {
+            int i = *at;
+            if (i < 0)
+                return 0;
+            *at = i - 1;
+            UnkSub221158_8 *core = mSlots08[i].mCore04;
+            if (core == 0)
+                continue;
+            return core;
+        }
+    }
+};
+
+struct UnkFace2205C0
+{
+    int mField00;
+    char pad04[0xC];
+    int mField10;
+    int mField14;
+    int mField18;
+};
+
+struct UnkBuoyancy2205C0
+{
+    void *mVt00;
+    void *mOwner04;
+    UnkSub221158_8 *mCore08;
+    int mField0C;
+    int mBlk10[3];
+    int mField1C;
+    int mField20;
+    int mField24;
+    UnkFace2205C0 *mFaces28;
+    int mField2C;
+    int mField30;
+    char pad34[0xC];
+};
+
+struct UnkAttacher2205C0
+{
+    void *mVt00;
+    char mHash04[0x14];
+    UnkSet2205C0 *mSet18;
+    UnkTemplate2205C0 mTemplate1C;
+    UnkSet2205C0 *mSet68;
+    void *mMedium6C;
+};
+
+static inline UnkBuoyancy2205C0 *NewBuoyancy2205C0(UnkAttacher2205C0 *owner, UnkSub221158_8 *core)
+{
+    UnkBuoyancy2205C0 *b = (UnkBuoyancy2205C0 *)__builtin_new(0x40);
+    b->mVt00 = data_002ADC20;
+    b->mOwner04 = owner;
+    b->mCore08 = core;
+    AddControllerToCore1FA148__FP14IVP_ControllerPv(b, core);
+    int *blk = b->mBlk10;
+    blk[0] = 0;
+    blk[1] = 0;
+    blk[2] = 0;
+    b->mField24 = 0;
+    b->mField20 = 0;
+    int n = b->mCore08->mCount5E;
+    b->mFaces28 = (UnkFace2205C0 *)__builtin_vec_new(n * sizeof(UnkFace2205C0));
+    for (int i = 0; i < n; i++)
+    {
+        b->mFaces28[i].mField00 = b->mCore08->mArr60[i];
+        b->mFaces28[i].mField10 = 0;
+        b->mFaces28[i].mField14 = 0;
+        b->mFaces28[i].mField18 = 0;
+    }
+    b->mField2C = 0;
+    b->mField30 = 0;
+    return b;
+}
+
+static inline void InitAttacher2205C0(UnkAttacher2205C0 *arg0, UnkSet2205C0 *set)
+{
+    arg0->mVt00 = data_002AA2F8;
+    InitHashStore20DD48__FP16VHashStore20DD48i(arg0->mHash04, 16);
+    arg0->mSet18 = set;
+    int at = set->mLast00;
+    UnkSub221158_8 *core;
+    while ((core = arg0->mSet18->Next(&at)) != 0)
+    {
+        UnkBuoyancy2205C0 *b = NewBuoyancy2205C0(arg0, core);
+        func_0020DF10__FPvN20i(arg0->mHash04, core, b);
+    }
+    arg0->mSet18->mListeners10.Add(arg0);
+}
+
+#ifdef NON_MATCHING
+// 0x002205C0: 38 lines: registers of the copy of the template.
+// Constructor of IVP_Attacher_To_Cores_Buoyancy: one controller for each core of the set, then its template and medium.
+UnkAttacher2205C0 *InitAttacherBuoyancy2205C0(UnkAttacher2205C0 *arg0, const UnkTemplate2205C0 *tpl, UnkSet2205C0 *set, void *medium)
+{
+    InitAttacher2205C0(arg0, set);
+    arg0->mVt00 = data_002ADBB0;
+    arg0->mTemplate1C.Init();
+    arg0->mTemplate1C = *tpl;
+    arg0->mSet68 = set;
+    arg0->mMedium6C = medium;
+    return arg0;
+}
+#endif

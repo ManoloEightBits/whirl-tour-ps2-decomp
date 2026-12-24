@@ -683,7 +683,7 @@ f32 IVP_3D_Solver_PK_KK_Slot1_001CB6E0(const char *arg0, const void *arg1, const
 }
 
 struct Time1C98C8 { f32 whole, part; };
-extern "C" char *func_001EB550(int, int *, int *, int, int);
+extern "C" char *MakeContact1EB550(int, int *, int *, int, int);
 extern "C" void func_001F1220__FPv(void *);
 extern "C" void Free20A250__FP12UnkObj209EB8(void *);
 
@@ -696,7 +696,7 @@ void func_001C98C8(int arg0, char *arg1, f32 arg2)
     (*(u16 *)(*(char **)(*(char **)(arg1 + 0x14) + 0xA4) + 0x10))++;
     int handle, made;
     int one = 1;
-    char *next = func_001EB550(arg0, &handle, &made, 0, 1);
+    char *next = MakeContact1EB550(arg0, &handle, &made, 0, 1);
     if (made == one)
     {
         char *old = link + *(s16 *)(link + 0xC);

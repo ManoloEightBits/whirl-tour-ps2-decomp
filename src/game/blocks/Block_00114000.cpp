@@ -439,7 +439,7 @@ void SetValueAndInverse1DBE20__FP12UnkObj1DBE20f(void *, f32);
 void PushBack1DC8A8__FP10UnkObjV130i(void *, void *);
 void PushBack1DCED0__FP9UnkObjVD4i(void *, void *);
 void ActionFree20A0E8__FPv(void *);
-void func_001DA978(void *, int);
+void DestroyEnvironment1DA978(void *, int);
 void __builtin_delete(void *);
 void *IVP_Material_Simple_Init1FE3D8__FP19IVP_Material_Simpleff(void *, f32, f32);
 }
@@ -537,7 +537,7 @@ void DestroyPhysicsEnv115BB0(void *env)
     data_00259F30 = 0;
     func_00115700();
     if (env != 0)
-        func_001DA978(env, 3);
+        DestroyEnvironment1DA978(env, 3);
     if (data_00259F38 != 0)
         DELETE_115BB0(data_00259F38, *(char **)data_00259F38, 5);
     __builtin_delete(data_00259F34);

@@ -10,7 +10,7 @@ extern char data_002AE268[]; // vtable of IVP_Constraint
 
 struct UnkObj228260;
 
-void func_001F8720(int, UnkObj228260 *); // 0x001F8720
+void MergeUnits1F8720(int, UnkObj228260 *); // 0x001F8720
 
 struct UnkSub228260_C_C
 {
@@ -72,7 +72,7 @@ void IVP_Constraint::Method228260()
     if (!(flags & 3))
     {
         mFlags04 = (flags & ~3) | 1;
-        func_001F8720((*(UnkSub228260_C **)mVec08.mData)->mSub0C->mField90, (UnkObj228260 *)this);
+        MergeUnits1F8720((*(UnkSub228260_C **)mVec08.mData)->mSub0C->mField90, (UnkObj228260 *)this);
     }
 }
 
