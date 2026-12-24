@@ -28,7 +28,7 @@ public:
     virtual void Slot2(IVP_SurfaceManager_Vec3 *out) = 0;      // slot 2
     virtual void Slot3(IVP_SurfaceManager_Vec3 *v, f32 *out0, f32 *out1) = 0; // slot 3
     virtual void Slot4(IVP_SurfaceManager_Vec3 *out) = 0;      // slot 4
-    virtual void Slot5(IVP_SurfaceManager_Vec3 *v, void *arg2, int arg3, f32 r) = 0; // slot 5
+    virtual void Slot5(IVP_SurfaceManager_Vec3 *v, void *arg2, int arg3, int arg4, UnkVec1D5760 *out, f32 r) = 0; // slot 5
     virtual void Slot6(UnkVec1D5760 *v) = 0;           // slot 6
     virtual void Slot7() = 0;                          // slot 7
     virtual void Slot8_001FE978();                     // slot 8: 0x001FE978
@@ -56,7 +56,7 @@ public:
     virtual void Slot2(IVP_SurfaceManager_Vec3 *out);          // slot 2: 0x001FF018
     virtual void Slot3(IVP_SurfaceManager_Vec3 *v, f32 *out0, f32 *out1); // slot 3: 0x001FF060
     virtual void Slot4(IVP_SurfaceManager_Vec3 *out);          // slot 4: 0x001FF038
-    virtual void Slot5(IVP_SurfaceManager_Vec3 *v, void *arg2, int arg3, f32 r); // slot 5: 0x001FEF08
+    virtual void Slot5(IVP_SurfaceManager_Vec3 *v, void *arg2, int arg3, int arg4, UnkVec1D5760 *out, f32 r); // slot 5: 0x001FEF08
     virtual void Slot6(UnkVec1D5760 *v);               // slot 6: 0x001FEFF8
     virtual void Slot7();                              // slot 7: 0x001FEED0
     virtual void Slot8_001FE978();                     // slot 8: 0x001FF160
@@ -74,7 +74,7 @@ public:
     virtual void Slot2(IVP_SurfaceManager_Vec3 *out);          // 0x001D56A0
     virtual void Slot3(IVP_SurfaceManager_Vec3 *v, f32 *out0, f32 *out1); // 0x001D56A8
     virtual void Slot4(IVP_SurfaceManager_Vec3 *out);          // 0x001D56B8
-    virtual void Slot5(IVP_SurfaceManager_Vec3 *v, void *arg2, int arg3, f32 r); // 0x001D56C8
+    virtual void Slot5(IVP_SurfaceManager_Vec3 *v, void *arg2, int arg3, int arg4, UnkVec1D5760 *out, f32 r); // 0x001D56C8
     virtual void Slot6(UnkVec1D5760 *v);               // 0x001D5760
     virtual void Slot7();                              // 0x001D57C8
     virtual void Slot10();                             // 0x001D57D8

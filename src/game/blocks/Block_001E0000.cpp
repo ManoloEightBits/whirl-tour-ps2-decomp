@@ -950,7 +950,7 @@ void func_001E2448(char *arg0)
 
 #include "common/vu0.h"
 
-extern "C" void VecNormalize2081A0__FP5Vec3f(void *);
+extern "C" f32 VecNormalize2081A0__FP5Vec3f(void *);
 extern "C" void LimitContactSlide1DDE90(void *, void *);
 
 void func_001E1868(char *arg0, void *arg1)
@@ -1924,3 +1924,127 @@ extern "C" void SplitGroup1E0278(UnkGroup1E0278 *arg0, UnkCore1E0278 *root)
     }
 }
 #endif
+
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+extern "C" void MatTransposeMulVec209B60(const void *, const void *, void *);
+
+struct UnkVec1E0890
+{
+    f32 x, y, z, w;
+};
+
+struct UnkCore1E0890
+{
+    char pad00[0x20];
+    UnkVec1E0890 mInertia20;
+    char pad30[0x1C];
+    f32 mInvMass4C;
+    char pad50[0x50];
+    UnkVec1E0890 mTurnA0;
+    UnkVec1E0890 mSpeedB0;
+    char padC0[0x40];
+    char mMatrix100[0x40];
+
+    int Fixed() { return (int)(*(s64 *)this >> 2) & 3; }
+};
+
+struct UnkMotion1E0890
+{
+    UnkVec1E0890 mWay00;
+    UnkVec1E0890 mTurnA10;
+    UnkVec1E0890 mTurnB20;
+    f32 mSpeed30;
+    f32 mMassA34;
+    f32 mMassB38;
+    f32 mInvMassA3C;
+    f32 mInvMassB40;
+    f32 mTurnSpeed44;
+    f32 mInertiaA48;
+    f32 mInertiaB4C;
+    f32 mInvInertiaA50;
+    f32 mInvInertiaB54;
+    int pad58[2];
+    UnkCore1E0890 *mCoreA60;
+    UnkCore1E0890 *mCoreB64;
+};
+
+static inline void Sub1E0890(UnkVec1E0890 *d, const UnkVec1E0890 *a, const UnkVec1E0890 *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+static inline void Mul1E0890(UnkVec1E0890 *d, const UnkVec1E0890 *a, const UnkVec1E0890 *b)
+{
+    f32 x = a->x * b->x;
+    f32 y = a->y * b->y;
+    f32 z = a->z * b->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+static inline void Inertia1E0890(const UnkVec1E0890 *turn, UnkCore1E0890 *core, f32 *inertia, f32 *inv)
+{
+    UnkVec1E0890 v;
+    Mul1E0890(&v, turn, &core->mInertia20);
+    f32 len = Length208178__8PhysVec3(&v);
+    *inertia = len;
+    if (len < 1e-10f)
+    {
+        *inertia = 1.0f;
+        *inv = 1.0f;
+    }
+    else
+        *inv = 1.0f / len;
+}
+
+// Works out how two cores move against each other: the way and the speed, the axis and the speed of the turn, and the mass and
+// the inertia that each one puts against that. A core that cannot move goes first and counts as 10000 times heavier.
+extern "C" void InitPairMotion1E0890(UnkMotion1E0890 *arg0, UnkCore1E0890 *one, UnkCore1E0890 *other)
+{
+    if (other->Fixed())
+    {
+        arg0->mCoreA60 = other;
+        arg0->mCoreB64 = one;
+    }
+    else
+    {
+        arg0->mCoreB64 = other;
+        arg0->mCoreA60 = one;
+    }
+    Sub1E0890(&arg0->mWay00, &arg0->mCoreB64->mSpeedB0, &arg0->mCoreA60->mSpeedB0);
+    arg0->mSpeed30 = VecNormalize2081A0__FP5Vec3f(&arg0->mWay00);
+    UnkVec1E0890 turnA;
+    MatMulVec209B20__FPvN20(arg0->mCoreA60->mMatrix100, &arg0->mCoreA60->mTurnA0, &turnA);
+    UnkVec1E0890 turnB;
+    MatMulVec209B20__FPvN20(arg0->mCoreB64->mMatrix100, &arg0->mCoreB64->mTurnA0, &turnB);
+    UnkVec1E0890 turn;
+    Sub1E0890(&turn, &turnB, &turnA);
+    arg0->mTurnSpeed44 = VecNormalize2081A0__FP5Vec3f(&turn);
+    MatTransposeMulVec209B60(arg0->mCoreA60->mMatrix100, &turn, &arg0->mTurnA10);
+    turn.x = -turn.x;
+    turn.y = -turn.y;
+    turn.z = -turn.z;
+    MatTransposeMulVec209B60(arg0->mCoreB64->mMatrix100, &turn, &arg0->mTurnB20);
+    Inertia1E0890(&arg0->mTurnA10, arg0->mCoreA60, &arg0->mInertiaA48, &arg0->mInvInertiaA50);
+    Inertia1E0890(&arg0->mTurnB20, arg0->mCoreB64, &arg0->mInertiaB4C, &arg0->mInvInertiaB54);
+    arg0->mMassB38 = arg0->mCoreB64->mInertia20.w;
+    arg0->mInvMassB40 = arg0->mCoreB64->mInvMass4C;
+    if (arg0->mCoreA60->Fixed())
+    {
+        arg0->mMassA34 = arg0->mMassB38 * 10000.0f;
+        arg0->mInvMassA3C = arg0->mInvMassB40 * 0.0001f;
+        arg0->mInertiaA48 = arg0->mInertiaB4C * 10000.0f;
+        arg0->mInvInertiaA50 = arg0->mInvInertiaB54 * 0.0001f;
+    }
+    else
+    {
+        arg0->mMassA34 = arg0->mCoreA60->mInertia20.w;
+        arg0->mInvMassA3C = arg0->mCoreA60->mInvMass4C;
+    }
+}

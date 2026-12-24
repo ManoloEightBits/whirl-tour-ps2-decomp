@@ -1550,7 +1550,7 @@ extern "C" void func_001F7A68(void *, void *);
 extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(const char *, const void *, void *);
 extern "C" void CacheDotRows1FDFF0__FPCcPCvPv(const char *, const void *, void *);
 extern "C" void CacheDotRows1FE030__FPCcPCvPv(const char *, const void *, void *);
-extern "C" void func_00212A70(int, u16 *, f32 *, int *);
+extern "C" void ProjectOnTriangle212A70(int, u16 *, f32 *, int *);
 extern "C" void TriangleNormal2141E8__FPCcT0Pv(const void *, const void *, void *);
 extern "C" char data_0027C0D8;
 
@@ -1566,7 +1566,7 @@ void FillPointFaceContact1F08A8(char *arg0, const void *arg1, u16 *arg2, char *a
     {
 
         *(u8 *)(arg0 + 0x5E) = 0;
-        func_00212A70(*(int *)(arg3 + 4), arg2, &at.x, (int *)&n);
+        ProjectOnTriangle212A70(*(int *)(arg3 + 4), arg2, &at.x, (int *)&n);
         if ((((int *)&n)[0] | ((int *)&n)[1] | ((int *)&n)[2]) < 0)
             ((Flags1F08A8 *)(arg4 + 0x50))->state = 1;
     }
@@ -1915,3 +1915,155 @@ void DeleteObject1F39D0(void *self)
     }
 }
 #endif
+
+extern "C" int UpdatePairBounded1CF698__FPvT0(void *);
+
+struct UnkSide1F2BE0
+{
+    char pad00[0x10];
+    void *mObj10;
+    char pad14[8];
+};
+
+struct UnkPair1F2BE0
+{
+    char pad00[0x18];
+    UnkSide1F2BE0 mSides18[2];
+    char pad50[4];
+    f32 mDistance54;
+};
+
+struct UnkFound1F2BE0
+{
+    void *mSelf00;
+    void *mOther04;
+    f32 mDistance08;
+};
+
+struct UnkSearch1F2BE0
+{
+    f32 mRadius00;
+    int pad04;
+    virtual void V0(UnkFound1F2BE0 *);
+};
+
+struct UnkOwnerBase1F2BE0
+{
+    int pad00;
+    virtual int V0();
+};
+
+struct UnkOwner1F2BE0 : UnkOwnerBase1F2BE0
+{
+    char pad08[0x10];
+    s16 mOffset18;
+};
+
+struct UnkNode1F2BE0
+{
+    char pad00[8];
+    UnkNode1F2BE0 *mNext08;
+    char pad0C[0xC];
+    s16 mOffset18;
+};
+
+struct UnkEntry1F2BE0
+{
+    int pad00;
+    u16 mNext04;
+    u16 mPrev06;
+    f32 mValue08;
+    UnkOwner1F2BE0 *mOwner0C;
+};
+
+struct UnkHeap1F2BE0
+{
+    int pad00;
+    UnkEntry1F2BE0 *mEntries04;
+    f32 mLeast08;
+    u16 mGroups0C;
+    u16 mFirst0E;
+};
+
+struct UnkIter1F2BE0
+{
+    UnkHeap1F2BE0 *mList;
+    int mIndex;
+
+    UnkIter1F2BE0(UnkHeap1F2BE0 *list)
+    {
+        int first = list->mFirst0E;
+        mList = list;
+        mIndex = first;
+    }
+    UnkOwner1F2BE0 *Next(int none)
+    {
+        if (mIndex != none)
+        {
+            UnkEntry1F2BE0 *e = &mList->mEntries04[mIndex];
+            mIndex = e->mNext04;
+            return e->mOwner0C;
+        }
+        return 0;
+    }
+    UnkOwner1F2BE0 *NextBelow(f32 limit, int none)
+    {
+        if (mIndex != none)
+        {
+            UnkEntry1F2BE0 *e = &mList->mEntries04[mIndex];
+            if (limit <= e->mValue08)
+                return 0;
+        }
+        return Next(none);
+    }
+};
+
+struct UnkObj1F2BE0
+{
+    char pad00[0x20];
+    UnkNode1F2BE0 *mPairs20;
+    char pad24[0x30];
+    f32 mField54;
+    char pad58[0xC];
+    UnkHeap1F2BE0 mHeap64;
+};
+
+static inline void Report1F2BE0(UnkObj1F2BE0 *arg0, UnkSearch1F2BE0 *search, UnkPair1F2BE0 *pair, UnkFound1F2BE0 *found, f32 limit)
+{
+    int side = 0;
+    if (pair->mSides18[1].mObj10 == arg0)
+        side = 1;
+    found->mSelf00 = (&pair->mSides18[side])->mObj10;
+    found->mOther04 = (&pair->mSides18[1 - side])->mObj10;
+    if (pair->mDistance54 <= limit)
+    {
+        found->mDistance08 = pair->mDistance54;
+        search->V0(found);
+    }
+}
+
+// Tells a search the objects that are nearer to this one than a distance: those of the exact pairs, and those of the hull
+// list, whose pairs are brought up to date first.
+extern "C" void FindNearObjects1F2BE0(void *self, void *with)
+{
+    UnkObj1F2BE0 *arg0 = (UnkObj1F2BE0 *)self;
+    UnkSearch1F2BE0 *search = (UnkSearch1F2BE0 *)with;
+    UnkFound1F2BE0 found;
+    f32 limit = search->mRadius00;
+    for (UnkNode1F2BE0 *n = arg0->mPairs20; n != 0; n = n->mNext08)
+        Report1F2BE0(arg0, search, (UnkPair1F2BE0 *)((char *)n + n->mOffset18), &found, limit);
+    f32 reach = arg0->mField54;
+    limit = search->mRadius00 + reach;
+    UnkIter1F2BE0 it(&arg0->mHeap64);
+    int none = 0xFFFF;
+    UnkOwner1F2BE0 *o;
+    while ((o = it.NextBelow(limit, none)) != 0)
+    {
+        if (o->V0() != 0)
+            continue;
+        UnkPair1F2BE0 *pair = (UnkPair1F2BE0 *)((char *)o + o->mOffset18);
+        UpdatePairBounded1CF698__FPvT0(pair);
+        if (State1F3AA8(pair) == 0)
+            Report1F2BE0(arg0, search, pair, &found, limit);
+    }
+}

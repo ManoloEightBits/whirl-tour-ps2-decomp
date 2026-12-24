@@ -950,7 +950,7 @@ extern "C" void DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(void *);
 extern "C" void func_001F3B48__FPc(void *);
 extern "C" void func_001F3AA8__FPc(void *);
 extern "C" void func_001C82E0__FiPv(int, void *);
-extern "C" void func_001EB3B8(void *);
+extern "C" void RebaseHull1EB3B8(void *);
 
 // The turn axis and speed of a core for the rotation arg1 (as func_00224728).
 static inline void SetTurn223DC8(char **arg0, const f32 *arg1)
@@ -1079,7 +1079,7 @@ void MoveCoreTo223DC8(char **arg0, const Quad223DC8 *arg1, const f32 *arg2, int 
         if (q->mField1C < q->mNow)
         {
             f32 wait = 10.0f;
-            func_001EB3B8(q);
+            RebaseHull1EB3B8(q);
             q->mField1C = (int)(q->mNow + wait);
         }
     }

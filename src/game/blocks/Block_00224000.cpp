@@ -136,7 +136,7 @@ int VHashFind224A68(int arg0, int arg1)
     return res;
 }
 
-extern "C" void func_001EB3B8(void *);
+extern "C" void RebaseHull1EB3B8(void *);
 
 struct UnkListener224860
 {
@@ -593,7 +593,7 @@ int func_00228588(char *arg0, char *arg1, char *arg2, f32 *arg3)
 }
 #endif
 
-// Tells the listeners whose time has come, a hundred at most, and every ten seconds calls func_001EB3B8.
+// Tells the listeners whose time has come, a hundred at most, and every ten seconds calls RebaseHull1EB3B8.
 static inline f32 Late224860(UnkSub224860 *sub, UnkObj224860 *obj)
 {
     return sub->mVal08 - obj->mTime18;
@@ -625,7 +625,7 @@ extern "C" void RunDueEvents224860(int arg0, void *vec)
         }
         if (obj->mNext1C < obj->mTime00)
         {
-            func_001EB3B8(obj);
+            RebaseHull1EB3B8(obj);
             obj->mNext1C = (int)(obj->mTime00 + 10.0f);
         }
     }
@@ -648,7 +648,7 @@ static inline void RunDue2243F0(UnkObj224860 *obj)
     }
     if (obj->mNext1C < obj->mTime00)
     {
-        func_001EB3B8(obj);
+        RebaseHull1EB3B8(obj);
         obj->mNext1C = (int)(obj->mTime00 + 10.0f);
     }
 }

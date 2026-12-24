@@ -1095,7 +1095,7 @@ int CheckCoreAtRest1D7D10(char *arg0, const Time1D7520 *arg1)
 }
 
 extern "C" void func_001C82E0__FiPv(int, void *);
-extern "C" void func_001EB3B8(void *);
+extern "C" void RebaseHull1EB3B8(void *);
 extern "C" void DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(void *);
 struct Times1D71F8 { f32 now, step; char *env; };
 
@@ -1143,7 +1143,7 @@ static inline void Stop1D71F8(char *hull, Time1D7520 now)
     h[5] += h[3] * (now.whole - h[0] + now.part - h[1]);
     h[2] = 0.0f;
     h[3] = 0.0f;
-    func_001EB3B8(hull);
+    RebaseHull1EB3B8(hull);
 }
 
 // Puts a core and all its objects to sleep.

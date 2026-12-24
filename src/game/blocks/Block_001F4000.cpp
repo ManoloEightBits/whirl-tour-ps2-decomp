@@ -2403,7 +2403,7 @@ extern "C" void func_00206660__FPvN20(void *, void *, void *);
 extern "C" void DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(void *);
 extern "C" void func_001F3B48__FPc(void *);
 extern "C" void func_001F3AA8__FPc(void *);
-extern "C" void func_001EB3B8(void *);
+extern "C" void RebaseHull1EB3B8(void *);
 
 static inline f32 Since1F4EB0(const UnkTime1F4EB0 &t, const UnkTime1F4EB0 &from)
 {
@@ -2472,7 +2472,7 @@ extern "C" int PlaceObject1F4EB0(void *from, void *self, const void *turn, const
     }
     if (hull->mNext1C < hull->mNow00)
     {
-        func_001EB3B8(hull);
+        RebaseHull1EB3B8(hull);
         hull->mNext1C = (int)(hull->mNow00 + 10.0f);
     }
     return 1;

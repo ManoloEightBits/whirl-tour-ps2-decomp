@@ -539,7 +539,7 @@ void func_001F84D8(char *arg0, int arg1)
 extern "C" {
 void AddKeyEntry1F9AA0(void *, int);
 void PushObjectForKey1F99F0(void *, int, void *);
-void func_001F8D40(void *);
+void SortControllers1F8D40(void *);
 }
 
 void func_001F8138(void *arg0Void, char *arg1)
@@ -577,7 +577,7 @@ void func_001F8138(void *arg0Void, char *arg1)
             PushObjectForKey1F99F0(arg0, s0, s2);
         }
     }
-    func_001F8D40(arg0);
+    SortControllers1F8D40(arg0);
 }
 
 void *__builtin_new(u32);
@@ -722,7 +722,7 @@ void func_001F98B8(char *arg0)
             PushObjectForKey1F99F0(arg0, s0, s3);
         }
     }
-    func_001F8D40(arg0);
+    SortControllers1F8D40(arg0);
 }
 
 extern "C" void *memset(void *, int, u32);
@@ -812,7 +812,7 @@ void func_001F9B48(char *arg0)
                 PushObjectForKey1F99F0(arg0, s0, s3);
             }
         }
-        func_001F8D40(arg0);
+        SortControllers1F8D40(arg0);
     }
 }
 
@@ -1287,7 +1287,7 @@ void func_001F8E98(char *arg0)
             PushObjectForKey1F99F0(arg0, s0, s2);
         }
     }
-    func_001F8D40(arg0);
+    SortControllers1F8D40(arg0);
     int v0 = FindSeparateChain1F7FC8(arg0);
     if (v0 != 0)
     {
@@ -1306,7 +1306,7 @@ void func_001F8E98(char *arg0)
                 PushObjectForKey1F99F0(arg0, s0, s3);
             }
         }
-        func_001F8D40(arg0);
+        SortControllers1F8D40(arg0);
     }
     *(int *)arg0 &= ~0x300;
 }
@@ -1394,7 +1394,7 @@ void AddObjectToKey1F89E8(int arg0, void *arg1, int key)
         ((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->push(NewElem1F9AA0(key));
     int i = FindKey1F89E8((char *)arg0, key);
     ((UnkElem1F9AA0 *)((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->at(i))->mVec04.push(arg1);
-    func_001F8D40((void *)arg0);
+    SortControllers1F8D40((void *)arg0);
 }
 
 // Takes arg1 out of the element with that key, and the element too when it is left empty.
@@ -1521,7 +1521,7 @@ void MergeUnits1F8720(int env, UnkObj228260 *ctrl)
                 PushObjectForKey1F99F0(unit, key, c);
             }
         }
-        func_001F8D40(unit);
+        SortControllers1F8D40(unit);
     }
     if (awake)
         WakeUnit1FA430((int)unit, *(int *)env);
@@ -1709,7 +1709,61 @@ void SplitUnit1F7D88(char *arg0, int chain)
             PushObjectForKey1F99F0(unit, key, core);
         }
     }
-    func_001F8D40(unit);
+    SortControllers1F8D40(unit);
     if (more == 1)
         SplitUnit1F7D88(arg0, (int)left);
+}
+
+struct UnkController1F8D40
+{
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual int V5();
+};
+
+struct UnkElem1F8D40
+{
+    UnkController1F8D40 *mKey00;
+};
+
+struct UnkVec1F8D40
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkElem1F8D40 **mData04;
+
+    int Priority(int i) { return mData04[i]->mKey00->V5(); }
+};
+
+struct UnkUnit1F8D40
+{
+    char pad00[0x1C];
+    UnkVec1F8D40 mVec1C;
+};
+
+extern "C" void SwapElems1FA2C8__FP12UnkObj1FA2C8ii(void *, int, int);
+
+// Sorts the controllers of a unit by the number each one gives, the least first.
+extern "C" void SortControllers1F8D40(void *self)
+{
+    UnkUnit1F8D40 *arg0 = (UnkUnit1F8D40 *)self;
+    UnkVec1F8D40 *v = &arg0->mVec1C;
+    int count = v->mCount02;
+    int i = 0;
+    int j = 1;
+    while (j < count)
+    {
+        int p = arg0->mVec1C.Priority(j);
+        if (p < arg0->mVec1C.Priority(i))
+        {
+            SwapElems1FA2C8__FP12UnkObj1FA2C8ii(arg0, i, j);
+            for (int k = i; k > 0 && p < arg0->mVec1C.Priority(k - 1); k--)
+                SwapElems1FA2C8__FP12UnkObj1FA2C8ii(arg0, k - 1, k);
+        }
+        i = j;
+        j++;
+    }
 }

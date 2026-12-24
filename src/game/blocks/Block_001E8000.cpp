@@ -1257,3 +1257,124 @@ extern "C" void PrintOriginalMatrix1E9110(UnkSystem1E9110 *arg0)
     PrintMatrixAndDesired1E5290__FPcPCc(result, "orig_A");
 }
 #endif
+
+struct UnkListener1EB3B8
+{
+    int pad00;
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3(f32, f32);
+};
+
+struct UnkEntry1EB3B8
+{
+    int pad00;
+    u16 mNext04;
+    u16 mPrev06;
+    f32 mValue08;
+    UnkListener1EB3B8 *mOwner0C;
+};
+
+struct UnkHeap1EB3B8
+{
+    int pad00;
+    UnkEntry1EB3B8 *mEntries04;
+    f32 mLeast08;
+    u16 mGroups0C;
+    u16 mFirst0E;
+};
+
+struct UnkIter1EB3B8
+{
+    UnkHeap1EB3B8 *mList;
+    int mIndex;
+
+    UnkIter1EB3B8(UnkHeap1EB3B8 *list)
+    {
+        mList = list;
+        mIndex = list->mFirst0E;
+    }
+    UnkEntry1EB3B8 *Next()
+    {
+        if (mIndex != 0xFFFF)
+        {
+            UnkEntry1EB3B8 *e = &mList->mEntries04[mIndex];
+            mIndex = e->mNext04;
+            return e;
+        }
+        return 0;
+    }
+};
+
+struct UnkHull1EB3B8
+{
+    char pad00[0x10];
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+    int pad1C;
+    UnkHeap1EB3B8 mHeap20;
+};
+
+// Takes what a hull has moved out of its two counters, of every value of its list and of the least of them, and tells the owners.
+extern "C" void RebaseHull1EB3B8(void *self)
+{
+    UnkHull1EB3B8 *arg0 = (UnkHull1EB3B8 *)self;
+    f32 moved = -arg0->mField10;
+    f32 moved2 = -arg0->mField14;
+    UnkIter1EB3B8 it(&arg0->mHeap20);
+    UnkEntry1EB3B8 *e;
+    while ((e = it.Next()) != 0)
+    {
+        e->mValue08 += moved;
+        e->mOwner0C->V3(moved, moved2);
+    }
+    arg0->mHeap20.mLeast08 += moved;
+    arg0->mField18 += moved;
+    arg0->mField14 = 0.0f;
+    arg0->mField10 = 0.0f;
+}
+
+struct UnkMat1E8278
+{
+    f32 mEps00;
+    f32 *mData04;
+    f32 *mData08;
+    char pad0C[0x18];
+    int mStride24;
+    int mRows28;
+};
+
+static inline void ScaleFloats1E8278(f32 *a, f32 f, int count)
+{
+    s64 at = (int)a;
+    s64 start = at & 0xFFFFFFF0ULL;
+    int left = count + (int)((at - start) >> 2);
+    f32 *p = (f32 *)(int)start;
+    while (left > 0)
+    {
+        p[0] *= f;
+        p[1] *= f;
+        p[2] *= f;
+        p[3] *= f;
+        p += 4;
+        left -= 4;
+    }
+}
+
+// Divides a row of both halves of a matrix by its element of the diagonal, which becomes 1. Returns 0 when that is too small.
+extern "C" int DivideByPivot1E8278(void *self, int row)
+{
+    UnkMat1E8278 *arg0 = (UnkMat1E8278 *)self;
+    int start = row * arg0->mStride24;
+    int pivot = start + row;
+    f32 v = arg0->mData08[pivot];
+    if (__builtin_fabsf(v) < arg0->mEps00)
+        return 0;
+    f32 inv = 1.0f / v;
+    ScaleFloats1E8278(&arg0->mData04[start], inv, arg0->mRows28);
+    ScaleFloats1E8278(&arg0->mData08[start + row + 1], inv, arg0->mRows28 - row - 1);
+    arg0->mData08[start + row] = 1.0f;
+    return 1;
+}

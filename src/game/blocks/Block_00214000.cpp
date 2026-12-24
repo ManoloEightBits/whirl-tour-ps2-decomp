@@ -34,7 +34,7 @@ struct UnkArg217368
 extern int data_0027C0D8[];
 extern "C" {
 void TransformPointToOther213FA8(int, int, UnkArg217368 *, f32 *);
-void func_00212A70(int, int, f32 *, int *);
+void ProjectOnTriangle212A70(int, int, f32 *, int *);
 void ClosestPointToTriangle214958(int, int, f32 *, int, int, UnkArg217368 *);
 f32 PointEdgeDistanceSq2137E8(f32 *, int, int);
 int ClosestPointAndEdge2175A0(int, int, int, int, UnkArg217368 *);
@@ -45,7 +45,7 @@ void func_00217368(int arg0, int arg1, int arg2, int arg3, UnkArg217368 *arg4)
     f32 sp0[4];
     int sp10[3];
     TransformPointToOther213FA8(arg1, arg3, arg4, sp0);
-    func_00212A70(arg4->mField04, arg2, sp0, sp10);
+    ProjectOnTriangle212A70(arg4->mField04, arg2, sp0, sp10);
     if ((sp10[0] | sp10[1] | sp10[2]) >= 0)
     {
         ClosestPointToTriangle214958(arg0, arg1, sp0, arg2, arg3, arg4);
@@ -188,7 +188,7 @@ int ClosestFaceToPoint2146D0(char **arg0, char **arg1, u16 *arg2, char *arg3)
     int side[4];
     VuVec n, world, d;
     CacheRowsMulPoint1FDEF8__FPCcPCvPv(*(char **)(arg3 + 8), *arg1 + 0x50, &at);
-    func_00212A70(*(int *)(arg3 + 4), (int)arg2, &at.x, side);
+    ProjectOnTriangle212A70(*(int *)(arg3 + 4), (int)arg2, &at.x, side);
     if ((side[0] | side[1] | side[2]) >= 0)
     {
         f32 *p = *(f32 **)arg3 + *arg2 * 4;
@@ -621,8 +621,8 @@ int ClosestPointToEdge216568(char **arg0, char **arg1, char *arg2, char *arg3)
     VecCross208410(&n2, &second, &dir);
     over[0] = Dot216568(&rel, &n1);
     over[1] = Dot216568(&rel, &n2);
-    func_00212A70(*(int *)(arg3 + 4), (int)arg2, &at.x, (int *)s1);
-    func_00212A70(*(int *)(arg3 + 4), (int)Twin215BF0(arg2), &at.x, (int *)s2);
+    ProjectOnTriangle212A70(*(int *)(arg3 + 4), (int)arg2, &at.x, (int *)s1);
+    ProjectOnTriangle212A70(*(int *)(arg3 + 4), (int)Twin215BF0(arg2), &at.x, (int *)s2);
     if (s1[0] > 0.0f)
     {
         if (s2[0] > 0.0f && over[1] > 0.0f)
@@ -756,7 +756,7 @@ int ClosestPointToTriangle214958(char **arg0, char *arg1, const f32 *arg2, char 
         return 1;
     }
     TransformPointToOther213FA8__FPCUsPcT1Pv(pick, arg4, arg5, &world);
-    func_00212A70(Mesh214958(arg3), (int)arg3, &world.x, (int *)&n);
+    ProjectOnTriangle212A70(Mesh214958(arg3), (int)arg3, &world.x, (int *)&n);
     if ((*(int *)&n.x | *(int *)&n.y | *(int *)&n.z) >= 0)
         return ClosestPointToTriangle214958(arg0, pick, &world.x, arg3, arg4, arg5);
     f32 *side = &n.x;

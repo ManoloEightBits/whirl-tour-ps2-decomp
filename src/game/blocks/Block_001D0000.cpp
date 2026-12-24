@@ -1610,7 +1610,7 @@ void RemoveItem1D1718(UnkObj1D1718 *arg0, UnkItem1D1718 *item)
 #endif
 
 extern "C" void *memset(void *, int, unsigned int);
-extern "C" void func_00212A70(void *, const void *, const void *, f32 *);
+extern "C" void ProjectOnTriangle212A70(void *, const void *, const void *, f32 *);
 extern "C" int data_0027C0D8[];
 
 #ifdef NON_MATCHING
@@ -1654,7 +1654,7 @@ extern "C" const char *WalkToFace1D0678(const char *edge, void *point)
     do
     {
         visited[FaceOf1D0678(at)] = 1;
-        func_00212A70(ledge, at, point, side);
+        ProjectOnTriangle212A70(ledge, at, point, side);
         moved = 0;
         const char *e = at;
         for (int i = 0; i < 3; i++)

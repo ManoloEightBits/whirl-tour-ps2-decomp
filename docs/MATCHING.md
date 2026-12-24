@@ -1681,3 +1681,19 @@ From the forty-sixth round (five physics functions and three parked):
 - **`or` + `bltz` for "neither is negative", ours `nor` + `bgez`:** write the test in the `if`, not in an inline that returns it (`0x00214ED8`).
 - **`lui`/`ori` for a mask of `~3`, ours `addiu -4`:** write `0xFFFFFFFC` (`0x001DFA70`).
 - **One `daddu` too many for a parameter that is cast:** cast the parameter at each use, without a local (`0x00226E88`, 11 lines to 0).
+
+From the forty-seventh round (nine physics functions and one parked):
+
+- **All the loads and operations of x, y, z first and the stores after, in another order:** the helper works out `f32 x, y, z` and then stores them; with
+  `d->x = a->x - b->x;` per line ours stores each one before the next load (`0x001E0890`, 119 words to 18 lines).
+- **The same few lines twice, each time with the stack address worked out again and `mov.s` of the result:** an inline function with its own local
+  vector and pointers for the results; the same text in two blocks leaves 4 lines (`0x001E0890`).
+- **A constant such as `0xFFFF` in a saved register, ours loaded inside the loop:** a variable set before the loop and passed to the inline methods
+  (`0x001F2BE0`, 24 lines to 0). A loop over the same list in a shorter function hoists it alone (`0x001EB3B8`).
+- **`movn` for `side = (a == b)`, ours `sltiu`:** `int side = 0; if (a == b) side = 1;` together with `(&p->mSides[side])->mObj` (`0x001F2BE0`).
+- **"Next below a limit" of a list:** look at the value first and return 0, then call the plain `Next()`; one method that does both gives other jumps.
+- **`addiu $v1, $s, off` and later `mov $s2, $v1`:** the count is read through a pointer and the loop uses the member itself (`0x001F8D40`, 11 lines to 0).
+- **The index shifted again after a loop, ours kept in a register:** write the sum again (`start + row + 1`) instead of the variable (`0x001E8278`).
+- **Two registers swapped in some of several equal loops:** declare the counter in each `for` (`0x0021C7D0`).
+- **`bltz`/`srl`/`or` around the conversion of a byte to float:** a `u32` variable, converted in its own statement (`0x001FF060`).
+- **After writing a function, try its parked callers:** the order of its parameters (here a float before the last pointer) was all that they lacked.

@@ -1597,3 +1597,112 @@ UnkTemplate1FEAB8 *func_001FEAB8(UnkTemplate1FEAB8 *arg0)
     arg0->mVec40.Set(0.01f, 0.01f, 0.01f);
     return arg0;
 }
+
+#ifdef NON_MATCHING
+// 0x001FEC08: 8 lines of 150: the game keeps the ledge in $a0 as well as in $s2 while it looks at its triangles, ours uses $s2 for both.
+// Tried about 110 forms: the ledge read again, as a copy, as an integer, through helpers, and the test as a switch, a loop or a helper.
+extern "C" void GrowVec204AE8__FP12UnkVec204AE8(void *);
+extern "C" f32 PointTriangleDistanceSq2134C8__FPiPcPCf(void *, void *, const void *);
+
+struct UnkVec1FEC08
+{
+    int mCap00;
+    int mCount04;
+    void **mData08;
+
+    void Add(void *x)
+    {
+        if (mCount04 >= mCap00)
+            GrowVec204AE8__FP12UnkVec204AE8(this);
+        mData08[mCount04] = x;
+        mCount04++;
+    }
+};
+
+struct UnkPoint1FEC08
+{
+    f32 x, y, z;
+};
+
+struct UnkLedge1FEC08
+{
+    char pad00[0xC];
+    s16 mTriangles0C;
+    s16 pad0E;
+    char mFirst10[0x10];
+};
+
+struct UnkNode1FEC08
+{
+    int mRight00;
+    int mLedge04;
+    UnkPoint1FEC08 mCenter08;
+    f32 mRadius14;
+    u8 mBox18[3];
+
+    UnkLedge1FEC08 *Ledge() { return (UnkLedge1FEC08 *)((char *)this + mLedge04); }
+    UnkLedge1FEC08 *Whole() { return mLedge04 != 0 ? Ledge() : 0; }
+};
+
+static inline void Copy1FEC08(UnkPoint1FEC08 *d, const UnkPoint1FEC08 *s)
+{
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+}
+
+static inline void Sub1FEC08(UnkPoint1FEC08 *d, const UnkPoint1FEC08 *a, const UnkPoint1FEC08 *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+// Adds to a list the ledges of a tree that a ball touches; a node with a ledge of its own ends the search there.
+extern "C" void CollectLedgesNear1FEC08(void *self, UnkNode1FEC08 *node, const UnkPoint1FEC08 *point, f32 radius, UnkVec1FEC08 *out)
+{
+    UnkPoint1FEC08 d;
+    UnkPoint1FEC08 center;
+    Copy1FEC08(&center, &node->mCenter08);
+    f32 x = center.x - point->x;
+    f32 y = center.y - point->y;
+    f32 z = center.z - point->z;
+    d.x = x;
+    d.y = y;
+    d.z = z;
+    f32 reach = radius + node->mRadius14;
+    if (reach * reach < d.x * d.x + d.y * d.y + d.z * d.z)
+        return;
+    f32 unit = node->mRadius14 * 0.004f;
+    if (__builtin_fabsf(d.x) >= node->mBox18[0] * unit + radius)
+        return;
+    if (__builtin_fabsf(d.y) >= node->mBox18[1] * unit + radius)
+        return;
+    if (__builtin_fabsf(d.z) >= node->mBox18[2] * unit + radius)
+        return;
+    UnkLedge1FEC08 *ledge = node->Ledge();
+    UnkLedge1FEC08 *whole = 0;
+    if (node->mLedge04 != 0)
+        whole = ledge;
+    if (whole != 0)
+        out->Add(whole);
+    else if (node->mRight00 == 0)
+    {
+        if (ledge->mTriangles0C == 2)
+        {
+            f32 far = PointTriangleDistanceSq2134C8__FPiPcPCf(ledge, ledge->mFirst10, point);
+            if (radius * radius < far)
+                return;
+        }
+        out->Add(ledge);
+    }
+    else
+    {
+        CollectLedgesNear1FEC08(self, node + 1, point, radius, out);
+        CollectLedgesNear1FEC08(self, (UnkNode1FEC08 *)((char *)node + node->mRight00), point, radius, out);
+    }
+}
+#endif

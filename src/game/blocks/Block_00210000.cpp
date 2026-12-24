@@ -1338,7 +1338,7 @@ void GetMeshRadii212640(char *arg0, const f32 *arg1, f32 *arg2, f32 *arg3)
 }
 
 extern "C" char data_0027C0E8;
-extern "C" void func_00212A70(int *, u16 *, const f32 *, int *);
+extern "C" void ProjectOnTriangle212A70(int *, u16 *, const f32 *, int *);
 
 static inline f32 Line2134C8(int *mesh, u16 *e, const f32 *p)
 {
@@ -1367,7 +1367,7 @@ f32 PointTriangleDistanceSq2134C8(int *arg0, char *arg1, const f32 *arg2)
 {
     int side[4];
     u16 *first = (u16 *)(arg1 + 4);
-    func_00212A70(arg0, first, arg2, side);
+    ProjectOnTriangle212A70(arg0, first, arg2, side);
     if ((side[0] | side[1] | side[2]) >= 0)
     {
         VuVec n;
@@ -1997,4 +1997,36 @@ extern "C" f32 AddToGrid2102D0(UnkGrid2102D0 *arg0, UnkItem2102D0 *item, int fou
 extern "C" UnkCell2102D0 *FindDeepestCell210E50(void *, UnkCell2102D0 *top, const UnkCell2102D0 *cell)
 {
     return Deepest2102D0(top, cell);
+}
+
+extern "C" s8 data_0027C0F8[];
+
+// Where a point falls in a triangle of the mesh: one number for each edge, positive inside, and after them their sum.
+extern "C" void ProjectOnTriangle212A70(int *mesh, u16 *edge, const f32 *point, int *out)
+{
+    const Vec212988 *p = (const Vec212988 *)point;
+    const u16 *tri = (const u16 *)((int)edge & 0xFFFFFFF0);
+    const Vec212988 *points = (const Vec212988 *)((char *)mesh + *mesh);
+    const Vec212988 *a = &points[tri[2]];
+    const Vec212988 *b = &points[tri[4]];
+    const Vec212988 *c = &points[tri[6]];
+    Vec212988 toC;
+    Vec212988 toA;
+    Vec212988 toP;
+    Sub212988(&toA, a, b);
+    Sub212988(&toC, c, b);
+    Sub212988(&toP, p, b);
+    f32 aa = Dot212988(&toA, &toA);
+    f32 cc = Dot212988(&toC, &toC);
+    f32 ca = Dot212988(&toC, &toA);
+    f32 pa = Dot212988(&toP, &toA);
+    f32 pc = Dot212988(&toP, &toC);
+    f32 whole = aa * cc - ca * ca;
+    f32 first = cc * pa - pc * ca;
+    f32 second = aa * pc - pa * ca;
+    ((f32 *)out)[3] = whole;
+    int side = ((int)edge & 0xC) >> 2;
+    *(f32 *)((char *)out + data_0027C0F8[side - 1]) = second;
+    *(f32 *)((char *)out + data_0027C0F8[side]) = whole - first - second;
+    *(f32 *)((char *)out + data_0027C0F8[side + 1]) = first;
 }

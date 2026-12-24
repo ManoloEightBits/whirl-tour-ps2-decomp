@@ -78,7 +78,7 @@ struct UnkObj21F3D0 { char pad00[0xC0]; int mFieldC0; char padC4[0x4C]; int mFie
 
 void func_001F48A0(int);
 
-void func_0021C7D0(void *, void *, int);
+void SortRotationAxes21C7D0(void *);
 
 struct UnkSlot21F3D0 { char pad00[0x24]; int mField24; char pad28[0x14]; float mField3C; char pad40[0x14]; float mField54; };
 
@@ -633,7 +633,6 @@ extern "C" void MulMatrixRows209800__FPviT0(const void *, const void *, void *);
 extern "C" void Matrix3Transpose209A50__FPf(void *);
 extern "C" void func_00209908__FPC5VuVecPCvPc(const void *, const void *, void *);
 extern "C" void func_002067A0__FPCfPCvPc(const void *, const void *, void *);
-extern "C" void func_0021C7D0__FPvT0i(void *);
 
 struct UnkRows21C948
 {
@@ -820,7 +819,7 @@ extern "C" void ReadTemplate21C948(void *self, void *from, void *, void *)
     arg0->mKind24[5] = tpl->mKindF0[5];
     arg0->mFixed126 = arg0->mFixed127 = arg0->mLimited128 = arg0->mLimited129 = 0;
     SortAxes21C640(arg0);
-    func_0021C7D0__FPvT0i(arg0);
+    SortRotationAxes21C7D0(arg0);
     arg0->mField1C = tpl->mFieldE4;
     arg0->mField20 = tpl->mFieldE8 / arg0->mField1C;
     arg0->mField6C = tpl->mFieldEC;
@@ -844,4 +843,55 @@ extern "C" void ReadTemplate21C948(void *self, void *from, void *, void *)
     else
         arg0->mBreak70 = 0;
     arg0->mState = 0;
+}
+
+struct UnkAxes21C7D0
+{
+    char pad00[0x24];
+    int mKind24[6];
+    char pad3C[0xE7];
+    s8 mOrder123[3];
+    u8 mFixed126;
+    u8 mFixed127;
+    u8 mLimited128;
+    u8 mLimited129;
+    s8 mTotal12A;
+};
+
+// Sorts the three axes of rotation by kind, the fixed first and the free last, and counts the fixed and the limited ones.
+void SortRotationAxes21C7D0(void *self)
+{
+    UnkAxes21C7D0 *arg0 = (UnkAxes21C7D0 *)self;
+    int n = 0;
+    int *kind = arg0->mKind24;
+    for (int i = 0; i < 3; i++)
+    {
+        if (kind[i + 3] == 1)
+            arg0->mOrder123[n++] = i;
+    }
+    for (int i = 0; i < 3; i++)
+    {
+        if (kind[i + 3] == 2)
+            arg0->mOrder123[n++] = i;
+    }
+    for (int i = 0; i < 3; i++)
+    {
+        if (kind[i + 3] == 0)
+            arg0->mOrder123[n++] = i;
+    }
+    arg0->mLimited129 = 0;
+    arg0->mFixed127 = 0;
+    if (arg0->mKind24[3] == 1)
+        arg0->mFixed127 = 1;
+    if (arg0->mKind24[3] & 2)
+        arg0->mLimited129++;
+    if (arg0->mKind24[4] == 1)
+        arg0->mFixed127++;
+    if (arg0->mKind24[4] & 2)
+        arg0->mLimited129++;
+    if (arg0->mKind24[5] == 1)
+        arg0->mFixed127++;
+    if (arg0->mKind24[5] & 2)
+        arg0->mLimited129++;
+    arg0->mTotal12A = arg0->mFixed126 + arg0->mFixed127 + arg0->mLimited128 + arg0->mLimited129;
 }
