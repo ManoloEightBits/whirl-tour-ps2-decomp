@@ -319,7 +319,7 @@ void IVP_Object_Slot1_001F3E18(u8 *, int); // 0x001F3E18
 extern "C" int HashIntKey1F44F0__Fii(); // 0x001F44F0
 #define HashIntKey1F44F0 HashIntKey1F44F0__Fii
 void HashInsert20D160(int, int, int);  // 0x0020D160
-void func_0020D328(int, int, int);  // 0x0020D328
+void HashRemove20D328(int, int, int);  // 0x0020D328
 void func_0020DB00(int, int, int);  // 0x0020DB00
 
 void HashInsertInt1F32C8(int arg0, int arg1)
@@ -329,7 +329,7 @@ void HashInsertInt1F32C8(int arg0, int arg1)
 
 void HashRemoveInt1F3308(int arg0, int arg1)
 {
-    func_0020D328(arg0, arg1, HashIntKey1F44F0());
+    HashRemove20D328(arg0, arg1, HashIntKey1F44F0());
 }
 
 void HashFindInt1F3348(int arg0, int arg1)
@@ -1273,7 +1273,7 @@ extern "C" void func_001F2768(void *arg0, int arg1)
     }
 }
 
-int func_001CF698(void *, void *); // 0x001CF698
+int UpdatePairBounded1CF698(void *, void *); // 0x001CF698
 void func_001C8B90(void *, int, int); // 0x001C8B90
 
 struct UnkNode1F3708
@@ -1305,7 +1305,7 @@ void func_001F3708(void *arg0)
         char *a1 = *(char **)(s0->mField44 + 0x9C);
         if (*(int *)(p28 + 0x1C8) != *(int *)(a1 + 0x1C8))
         {
-            func_001CF698(s0, a1);
+            UpdatePairBounded1CF698(s0, a1);
             if (((s0->mBits10 >> 0x2E) & 3) == 0)
             {
                 func_001C8B90(s0, 0, 2);

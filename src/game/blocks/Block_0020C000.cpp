@@ -1673,3 +1673,68 @@ extern "C" int FindTimeBelow20E7F8__FPvT0(UnkMeasure20E500 *measure, Time20E500 
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x0020D328: 3 of 117 lines differ: where the mask and the index are copied, between the two loops. Tried about 300 forms: the order
+// of the four variables, the address of the last entry, the test of its value, both loops as `for` with inline steps.
+struct UnkHash20D328
+{
+    int mMask00;
+    unsigned int mSize04 : 24;
+    unsigned int mFlag07 : 8;
+    UnkEntry20D9E0 *mEntries08;
+    virtual int KeysEqual(int, int);
+};
+
+// Takes a key out of the hash and returns its value; the entries after it that were pushed on by it move back.
+int HashRemove20D328(int hash, int key, int code)
+{
+    UnkHash20D328 *arg0 = (UnkHash20D328 *)hash;
+    int i = code & arg0->mMask00;
+    UnkEntry20D9E0 *at;
+    for (;;)
+    {
+        at = &arg0->mEntries08[i];
+        if (at->mField04 == 0)
+            *(int *)0 = 0;
+        if ((at->mField00 | 0x80000000) == code && arg0->KeysEqual(at->mField04, key) == 1)
+            break;
+        i = (i + 1) & arg0->mMask00;
+    }
+    key = at->mField04;
+    arg0->mSize04--;
+    int mask = arg0->mMask00;
+    int first = mask;
+    UnkEntry20D9E0 *last = (UnkEntry20D9E0 *)(first * 8 + (int)arg0->mEntries08);
+    if (last->mField04 != 0)
+        first = last->mField00 & mask;
+    int hole = i;
+    for (i = (hole + 1) & mask;; i = (i + 1) & arg0->mMask00)
+    {
+        UnkEntry20D9E0 *e = &arg0->mEntries08[i];
+        if (e->mField04 == 0)
+            break;
+        int home = e->mField00 & arg0->mMask00;
+        if (hole < i)
+        {
+            if (home < first || (home == first && i >= home))
+            {
+                if (hole < home)
+                    continue;
+            }
+        }
+        else
+        {
+            if (hole != arg0->mMask00)
+                break;
+            if (home < first)
+                continue;
+        }
+        arg0->mEntries08[hole] = *e;
+        hole = i;
+    }
+    arg0->mEntries08[hole].mField04 = 0;
+    arg0->mEntries08[hole].mField00 = 0;
+    return key;
+}
+#endif

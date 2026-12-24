@@ -847,7 +847,7 @@ void func_001C4C58(UnkKey1C4C58 *arg0, UnkKey1C4C58 *arg1, f32 *arg2, f32 t)
 
 extern u32 data_0027B890[];
 void HashInsert20D160(int, int, int);
-void func_0020D328(int, int, int);
+void HashRemove20D328(int, int, int);
 int func_0020DB00(int, int, int);
 
 static inline u32 Crc4_1C6650(const u8 *p)
@@ -869,7 +869,7 @@ void VHashInsertStr1C6650(int arg0, const u8 *arg1)
 void VHashRemoveStr1C66C0(int arg0, const u8 *arg1)
 {
     u32 crc = Crc4_1C6650(arg1);
-    func_0020D328(arg0, (int)arg1, crc | 0x80000000U);
+    HashRemove20D328(arg0, (int)arg1, crc | 0x80000000U);
 }
 
 int VHashFindStr1C6730(int arg0, const u8 *arg1)
@@ -937,7 +937,7 @@ void QuatPosLerp1C4B90(char *arg0, char *arg1, char *arg2, f32 t)
 }
 
 extern "C" {
-void *VHashRemovePtr1C61C8(int, int, int) __asm__("func_0020D328__Fiii");
+void *VHashRemovePtr1C61C8(int, int, int) __asm__("HashRemove20D328__Fiii");
 void __builtin_delete(void *);
 }
 

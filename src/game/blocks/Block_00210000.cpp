@@ -258,7 +258,7 @@ void func_00210CA8(UnkObj210CA8 *arg0, int flags)
 
 int func_002113D0();                // 0x002113D0
 void HashInsert20D160(int, int, int);  // 0x0020D160
-void func_0020D328(int, int, int);  // 0x0020D328
+void HashRemove20D328(int, int, int);  // 0x0020D328
 void func_0020DB00(int, int, int);  // 0x0020DB00
 
 void HashInsertKey2112B0(int arg0, int arg1)
@@ -268,7 +268,7 @@ void HashInsertKey2112B0(int arg0, int arg1)
 
 void HashRemoveKey2112F0(int arg0, int arg1)
 {
-    func_0020D328(arg0, arg1, func_002113D0());
+    HashRemove20D328(arg0, arg1, func_002113D0());
 }
 
 void HashFindKey211330(int arg0, int arg1)
@@ -729,7 +729,7 @@ struct UnkArg2106D8_0
 };
 
 int func_002113D0(int, UnkNode2106D8 *);
-void func_0020D328(int, int, int);
+void HashRemove20D328(int, int, int);
 void func_0020F308(void *, int);
 
 void func_002106D8(UnkArg2106D8_0 *arg0, UnkArg2106D8_1 *arg1)
@@ -756,7 +756,7 @@ void func_002106D8(UnkArg2106D8_0 *arg0, UnkArg2106D8_1 *arg1)
                 if (n->mParent14 == 0)
                     arg0->mField178 = 0;
                 int tbl = arg0->mField170;
-                func_0020D328(tbl, (int)n, func_002113D0(tbl, n));
+                HashRemove20D328(tbl, (int)n, func_002113D0(tbl, n));
                 UnkNode2106D8 *p = n->mParent14;
                 if (n != 0)
                     func_0020F308(n, 3);
@@ -869,59 +869,6 @@ void func_00210F28(UnkArg210F28_0 *arg0, UnkSphere210F28 *arg1, UnkTree210F28 *a
     }
 }
 
-struct UnkOctNode210E50
-{
-    int mX00;
-    int mY04;
-    int mZ08;
-    int mLevel0C;
-    char mPad10[0x08];
-    Vec2106D8 mChildren18;
-};
-
-#ifdef NON_MATCHING
-// 0x00210E50: still differs from the game.
-UnkOctNode210E50 *func_00210E50(void *, UnkOctNode210E50 *arg1, UnkOctNode210E50 *arg2)
-{
-restart:
-    Vec2106D8 *ch = &arg1->mChildren18;
-    int n = ch->mCount;
-    int shift = arg1->mLevel0C - (arg2->mLevel0C + 1);
-    if (n != 0)
-    {
-        UnkOctNode210E50 **p = (UnkOctNode210E50 **)ch->mData;
-        int ax = arg2->mX00;
-        int span = (2 << shift) - 2;
-        for (int i = 0; i < n; i++)
-        {
-            UnkOctNode210E50 *c = p[i];
-            int cx = c->mX00 << shift;
-            int cy = c->mY04 << shift;
-            int cz = c->mZ08 << shift;
-            int inside = 0;
-            if (ax >= cx)
-            {
-                int ay = arg2->mY04;
-                if (ay >= cy)
-                {
-                    int az = arg2->mZ08;
-                    if (az >= cz && cx + span >= ax && cy + span >= ay && cz + span >= az)
-                    {
-                        inside = 1;
-                    }
-                }
-            }
-            if (inside == 1)
-            {
-                arg1 = c;
-                goto restart;
-            }
-        }
-    }
-    return arg1;
-}
-#endif
-
 UnkNode2106D8 *func_00211098(UnkArg2106D8_0 *arg0, UnkNode2106D8 *arg1)
 {
     if (arg1->mVec20.mCount != 0)
@@ -931,7 +878,7 @@ UnkNode2106D8 *func_00211098(UnkArg2106D8_0 *arg0, UnkNode2106D8 *arg1)
     if (arg1->mParent14 == 0)
         arg0->mField178 = 0;
     int tbl = arg0->mField170;
-    func_0020D328(tbl, (int)arg1, func_002113D0(tbl, arg1));
+    HashRemove20D328(tbl, (int)arg1, func_002113D0(tbl, arg1));
     UnkNode2106D8 *p = arg1->mParent14;
     if (arg1 != 0)
         func_0020F308(arg1, 3);
@@ -1880,4 +1827,174 @@ extern "C" void ProjectOnEdge212988(int *mesh, u16 *edge, const f32 *point, f32 
     Sub212988(&fromB, b, p);
     out[0] = -Dot212988(&along, &fromA);
     out[1] = Dot212988(&along, &fromB);
+}
+
+struct UnkVec2102D0
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    UnkVec2102D0() : mCap00(0), mCount02(0), mData04(0) {}
+    void Add(void *item)
+    {
+        if (mCount02 >= mCap00)
+            GrowPtrVec20D0B0((void *)this);
+        mData04[mCount02] = item;
+        mCount02++;
+    }
+};
+
+struct UnkCell2102D0
+{
+    int mX00;
+    int mY04;
+    int mZ08;
+    int mLevel0C;
+    int mDepth10;
+    UnkCell2102D0 *mParent14;
+    UnkVec2102D0 mChildren18;
+    UnkVec2102D0 mItems20;
+
+    UnkCell2102D0() { mParent14 = 0; }
+};
+
+struct UnkItem2102D0
+{
+    char pad00[8];
+    UnkCell2102D0 *mCell08;
+    char pad0C[0x14];
+    f32 mSize20;
+};
+
+struct UnkGrid2102D0
+{
+    char pad00[0x144];
+    int mX144;
+    int mY148;
+    int mZ14C;
+    int mLevel150;
+    int mDepth154;
+    char pad158[0x14];
+    int mFound16C;
+    int mTable170;
+    int pad174;
+    UnkCell2102D0 *mTop178;
+};
+
+extern "C" f32 func_0020F538(UnkGrid2102D0 *, UnkItem2102D0 *);
+extern "C" int func_002113D0__Fv(int, void *);
+extern "C" int func_0020DB00__Fiii(int, void *, int);
+extern "C" void AddTopCell20FA48(UnkGrid2102D0 *, UnkCell2102D0 *);
+extern "C" void InsertGridNode20F7D0(UnkGrid2102D0 *, UnkCell2102D0 *, UnkCell2102D0 *);
+extern "C" void func_0020FD30(UnkGrid2102D0 *, UnkItem2102D0 *, UnkCell2102D0 *, UnkCell2102D0 *);
+extern "C" void *__builtin_new(u32);
+
+// Whether a cell `levels` above another one holds it.
+static inline int Holds2102D0(const UnkCell2102D0 *big, const UnkCell2102D0 *cell, int levels)
+{
+    int x = big->mX00 << levels;
+    int y = big->mY04 << levels;
+    int z = big->mZ08 << levels;
+    int size = (2 << levels) - 2;
+    if (cell->mX00 < x)
+        return 0;
+    if (cell->mY04 < y)
+        return 0;
+    if (cell->mZ08 < z)
+        return 0;
+    if (x + size < cell->mX00)
+        return 0;
+    if (y + size < cell->mY04)
+        return 0;
+    if (z + size < cell->mZ08)
+        return 0;
+    return 1;
+}
+
+static inline UnkCell2102D0 *Deepest2102D0(UnkCell2102D0 *top, const UnkCell2102D0 *cell)
+{
+again:
+    UnkVec2102D0 *children = &top->mChildren18;
+    int up = cell->mLevel0C + 1;
+    int levels = top->mLevel0C - up;
+    for (int i = 0; i < children->mCount02; i++)
+    {
+        UnkCell2102D0 *child = (UnkCell2102D0 *)children->mData04[i];
+        if (Holds2102D0(child, cell, levels) == 1)
+        {
+            top = child;
+            goto again;
+        }
+    }
+    return top;
+}
+
+// Puts an item in the cell of the grid that its place and its size give, which is made if it does not exist, and returns the size.
+extern "C" f32 AddToGrid2102D0(UnkGrid2102D0 *arg0, UnkItem2102D0 *item, int found)
+{
+    if (item == 0)
+        return 0.0f;
+    f32 size = func_0020F538(arg0, item);
+    item->mSize20 = size;
+    int table = arg0->mTable170;
+    UnkCell2102D0 *cell = (UnkCell2102D0 *)func_0020DB00__Fiii(table, &arg0->mX144, func_002113D0__Fv(table, &arg0->mX144));
+    if (cell != 0)
+    {
+        cell->mItems20.Add(item);
+        item->mCell08 = cell;
+    }
+    else
+    {
+        UnkCell2102D0 *made = new UnkCell2102D0;
+        cell = made;
+        cell->mX00 = arg0->mX144;
+        cell->mY04 = arg0->mY148;
+        cell->mZ08 = arg0->mZ14C;
+        cell->mLevel0C = arg0->mLevel150;
+        cell->mDepth10 = arg0->mDepth154;
+        cell->mItems20.Add(item);
+        item->mCell08 = cell;
+        if (arg0->mTop178 == 0)
+        {
+            arg0->mTop178 = cell;
+            int table = arg0->mTable170;
+            HashInsert20D160(table, (int)cell, func_002113D0__Fv(table, cell));
+            return size;
+        }
+        for (;;)
+        {
+            if (arg0->mTop178->mLevel0C < made->mLevel0C || !Holds2102D0(arg0->mTop178, made, arg0->mTop178->mLevel0C - made->mLevel0C))
+            {
+                AddTopCell20FA48(arg0, made);
+                continue;
+            }
+            break;
+        }
+        UnkCell2102D0 *top = arg0->mTop178;
+        if (top->mLevel0C == made->mLevel0C)
+        {
+            top->mItems20.Add(item);
+            item->mCell08 = arg0->mTop178;
+            if (made != 0)
+                func_0020F308((void *)made, 3);
+            cell = arg0->mTop178;
+        }
+        else
+        {
+            int table = arg0->mTable170;
+            HashInsert20D160(table, (int)made, func_002113D0__Fv(table, made));
+            InsertGridNode20F7D0(arg0, Deepest2102D0(arg0->mTop178, made), made);
+        }
+    }
+    arg0->mFound16C = found;
+    if (found != 0)
+        func_0020FD30(arg0, item, arg0->mTop178, cell);
+    return size;
+}
+
+// The smallest cell under `top` that holds another one.
+extern "C" UnkCell2102D0 *FindDeepestCell210E50(void *, UnkCell2102D0 *top, const UnkCell2102D0 *cell)
+{
+    return Deepest2102D0(top, cell);
 }

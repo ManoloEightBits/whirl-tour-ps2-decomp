@@ -823,3 +823,46 @@ extern "C" int UpdatePair1CF4C0__FPv(void *self)
         }
     }
 }
+
+// The same as UpdatePair1CF4C0 with a limit: after two walks to another face the pair counts as settled.
+int UpdatePairBounded1CF698(void *self, void *)
+{
+    UnkOwner1CF4C0 *arg0 = (UnkOwner1CF4C0 *)self;
+    int step = *(int *)(*(char **)(*(char **)((char *)self + 0x28) + 0x14) + 0x11C);
+    if (*(int *)((char *)self + 0x70) == step)
+        return 4;
+    *(int *)((char *)self + 0x70) = step;
+    UnkWalk1CF4C0 walk;
+    int walks = 0;
+    walk.mCount04 = 20;
+    walk.mPair00 = (UnkSidePair1CFF08 *)self;
+    walk.mField820 = 0;
+    for (;;)
+    {
+        int side = (int)(*(u64 *)((char *)walk.mPair00 + 0x10) >> 40) & 3;
+        int result = data_002BCAB0[walk.mPair00->mSides18[side].mKind1A][walk.mPair00->mSides18[side ^ 1].mKind1A](&walk);
+        if (result == 1)
+        {
+            arg0->mState10 = 0;
+            return 1;
+        }
+        arg0->mState10 = 1;
+        switch (result)
+        {
+        case 3:
+            WalkToFace1CF4C0(&walk);
+            walks++;
+            if (walks < 2)
+                break;
+        case 2:
+            {
+                u64 bits = *(u64 *)((char *)self + 0x10);
+                if (((int)(bits >> 44) & 3) != 1 && ((int)(bits >> 50) & 0xF) != 4)
+                    arg0->V5();
+                return result;
+            }
+        default:
+            *(int *)0 = 0;
+        }
+    }
+}

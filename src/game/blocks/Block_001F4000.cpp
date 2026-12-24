@@ -131,7 +131,7 @@ extern "C" void *GetCacheEntry1FDD40(void *, void *);                  // 0x001F
 extern "C" void UpdatePositionCache1FD848(void *, void *);                    // 0x001FD848
 extern "C" void func_001D9968(void *, void *, f32);               // 0x001D9968
 extern "C" void func_001D9900(void *, void *);                    // 0x001D9900
-extern "C" void func_001F4EB0(int, void *, void *, void *, int);  // 0x001F4EB0
+extern "C" int PlaceObject1F4EB0(void *, void *, const void *, const void *); // 0x001F4EB0
 extern "C" void RefreshCore1D6C90(void *);                            // 0x001D6C90
 
 extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int arg2, int arg4, f32 dt)
@@ -177,7 +177,7 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
     *(void **)((u8 *)arg1 + 0xA4) = core0;
     func_001D9900(core0, arg1);
     arg1->mFlags78 = arg0->mFlags78;
-    func_001F4EB0(0, arg1, sp0, sp10, 0);
+    PlaceObject1F4EB0(0, arg1, sp0, sp10);
     do { RefreshCore1D6C90(core0); } while (0);
 }
 #endif
@@ -939,7 +939,7 @@ int *func_001F72A0(int *arg0, int arg1)
 
 int HashKeyCRC32_214658(int, int);
 extern "C" void *func_0020DB00__Fiii(int, void *, int);
-extern "C" void func_0020D328__Fiii(int, void *, int);
+extern "C" void HashRemove20D328__Fiii(int, void *, int);
 extern "C" void Destroy1F74D0__FP12UnkObj1F7540i(void *, int);
 extern "C" void Destroy1F7540__FP12UnkObj1F7540i(void *, int);
 extern "C" void __builtin_delete(void *);
@@ -1746,7 +1746,7 @@ inline UnkListeners1F5FE0 *KeyFind224B88(int tbl, UnkObj1F7540 *k)
 
 inline void KeyRemove224B88(int tbl, UnkObj1F7540 *k)
 {
-    func_0020D328__Fiii(tbl, k, HashKeyCRC32_224B88(tbl, k->mField00));
+    HashRemove20D328__Fiii(tbl, k, HashKeyCRC32_224B88(tbl, k->mField00));
 }
 
 inline UnkListeners1F5FE0 *KeyFind214658(int tbl, UnkObj1F7540 *k)
@@ -1756,7 +1756,7 @@ inline UnkListeners1F5FE0 *KeyFind214658(int tbl, UnkObj1F7540 *k)
 
 inline void KeyRemove214658(int tbl, UnkObj1F7540 *k)
 {
-    func_0020D328__Fiii(tbl, k, HashKeyCRC32_214658(tbl, k->mField00));
+    HashRemove20D328__Fiii(tbl, k, HashKeyCRC32_214658(tbl, k->mField00));
 }
 
 #ifdef NON_MATCHING
@@ -2120,16 +2120,16 @@ int FindSeparateChain1F7FC8(void *self)
     return 0;
 }
 
-int func_0020D328(int, UnkObj1F7540 *, int); // 0x0020D328
+int HashRemove20D328(int, UnkObj1F7540 *, int); // 0x0020D328
 
 static inline int RemoveKeyA1F6610(int tbl, UnkObj1F7540 *k)
 {
-    return func_0020D328(tbl, k, HashKeyCRC32_224B88(tbl, k->mField00));
+    return HashRemove20D328(tbl, k, HashKeyCRC32_224B88(tbl, k->mField00));
 }
 
 static inline int RemoveKeyB1F6610(int tbl, UnkObj1F7540 *k)
 {
-    return func_0020D328(tbl, k, HashKeyCRC32_214658(tbl, k->mField00));
+    return HashRemove20D328(tbl, k, HashKeyCRC32_214658(tbl, k->mField00));
 }
 
 // Forgets the listeners of an object in both tables and tells the environment's listener that it is gone.
@@ -2313,3 +2313,167 @@ extern "C" void *NextObject1F5D88(void *self, void *node)
     return next;
 }
 #endif
+
+struct UnkTime1F4EB0
+{
+    f32 mWhole00;
+    f32 mFraction04;
+};
+
+struct UnkCore1F4EB0
+{
+    char pad00[0x74];
+    UnkTime1F4EB0 mTime74;
+    f32 mInvStep7C;
+    char pad80[0x40];
+    VuVec mPlaceC0;
+    VuVec mSpeedD0;
+    f32 mTurnE0[4];
+    f32 mTurnF0[4];
+};
+
+struct UnkCache1F4EB0
+{
+    int mStep00;
+    char pad04[0x1C];
+    VuMat mMatrix20;
+};
+
+struct UnkListener1F4EB0
+{
+    int pad00;
+    virtual void V0();
+    virtual void V1(void *, f32);
+};
+
+struct UnkEntry1F4EB0
+{
+    char pad00[0xC];
+    UnkListener1F4EB0 *mOwner0C;
+};
+
+struct UnkHeap1F4EB0
+{
+    int pad00;
+    UnkEntry1F4EB0 *mEntries04;
+    f32 mLeast08;
+    char pad0C[2];
+    u16 mFirst0E;
+};
+
+struct UnkHull1F4EB0
+{
+    f32 mNow00;
+    int pad04;
+    f32 mField08;
+    f32 mField0C;
+    f32 mField10;
+    int pad14;
+    f32 mField18;
+    int mNext1C;
+    UnkHeap1F4EB0 mHeap20;
+};
+
+struct UnkObjBase1F4EB0
+{
+    char pad00[0x14];
+    char *mEnv14;
+    virtual void V0();
+    virtual void V1();
+    virtual void V2(VuMat *);
+};
+
+struct UnkObj1F4EB0 : UnkObjBase1F4EB0
+{
+    char pad1C[0x24];
+    UnkCache1F4EB0 *mCache40;
+    UnkHull1F4EB0 mHull44;
+    char pad74[4];
+    u8 mState78;
+    char pad79[0x23];
+    UnkCore1F4EB0 *mCore9C;
+};
+
+extern "C" void *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" void MatSetIdentity2090B0__FPv(void *);
+extern "C" void QuatToMatrix20B428__FPCfPf(const void *, void *);
+extern "C" void MatMul209708__FPvN20(void *, void *, void *);
+extern "C" void func_0020B8F0__FiPvT1f(void *, void *, void *, f32);
+extern "C" void func_00206660__FPvN20(void *, void *, void *);
+extern "C" void DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(void *);
+extern "C" void func_001F3B48__FPc(void *);
+extern "C" void func_001F3AA8__FPc(void *);
+extern "C" void func_001EB3B8(void *);
+
+static inline f32 Since1F4EB0(const UnkTime1F4EB0 &t, const UnkTime1F4EB0 &from)
+{
+    return t.mWhole00 - from.mWhole00 + t.mFraction04 - from.mFraction04;
+}
+
+static inline void TurnAt1F4EB0(UnkCore1F4EB0 *core, UnkTime1F4EB0 t, void *out)
+{
+    func_0020B8F0__FiPvT1f(out, core->mTurnE0, core->mTurnF0, Since1F4EB0(t, core->mTime74) * core->mInvStep7C);
+}
+
+static inline void PlaceAt1F4EB0(UnkCore1F4EB0 *core, UnkTime1F4EB0 t, VuVec *out)
+{
+    VuAddScaled(out, &core->mPlaceC0, &core->mSpeedD0, Since1F4EB0(t, core->mTime74));
+}
+
+// Moves an object of a core to a turn and a place that are given from another object, or from the world when there is none.
+extern "C" int PlaceObject1F4EB0(void *from, void *self, const void *turn, const void *place)
+{
+    UnkObj1F4EB0 *base = (UnkObj1F4EB0 *)from;
+    UnkObj1F4EB0 *arg0 = (UnkObj1F4EB0 *)self;
+    VuMat world;
+    if (base != 0)
+    {
+        if (base->mCache40 == 0)
+            base->mCache40 = (UnkCache1F4EB0 *)GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(base->mEnv14 + 0x94), base);
+        if (base->mState78 < 8)
+        {
+            if (*(int *)(base->mEnv14 + 0x11C) > base->mCache40->mStep00)
+                UpdatePositionCache1FD848__FPc(base->mCache40, base->mCache40);
+        }
+        world = base->mCache40->mMatrix20;
+    }
+    else
+        MatSetIdentity2090B0__FPv(&world);
+    VuMat wanted;
+    UnkHull1F4EB0 *hull = &arg0->mHull44;
+    QuatToMatrix20B428__FPCfPf(turn, &wanted);
+    VuCopy(&wanted.pos, place);
+    VuMat target;
+    MatMul209708__FPvN20(&world, &wanted, &target);
+    VuMat now;
+    UnkTime1F4EB0 time = *(UnkTime1F4EB0 *)(arg0->mEnv14 + 0x104);
+    VuVec quat;
+    TurnAt1F4EB0(arg0->mCore9C, time, &quat);
+    QuatToMatrix20B428__FPCfPf(&quat, &now);
+    PlaceAt1F4EB0(arg0->mCore9C, time, &now.pos);
+    VuMat change;
+    func_00206660__FPvN20(&target, &now, &change);
+    arg0->V2(&change);
+    f32 next = hull->mField18 + 0.01f;
+    hull->mField0C = hull->mField08 = 0.0f;
+    hull->mField10 = hull->mField18 = next;
+    DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(arg0);
+    func_001F3B48__FPc(arg0);
+    func_001F3AA8__FPc(arg0);
+    int tries = 100;
+    UnkHeap1F4EB0 *heap = &arg0->mHull44.mHeap20;
+    f32 left;
+    while ((left = heap->mLeast08 - hull->mField18) < 0.0f)
+    {
+        heap = &hull->mHeap20;
+        heap->mEntries04[heap->mFirst0E].mOwner0C->V1(hull, left);
+        if (tries-- < 0)
+            break;
+    }
+    if (hull->mNext1C < hull->mNow00)
+    {
+        func_001EB3B8(hull);
+        hull->mNext1C = (int)(hull->mNow00 + 10.0f);
+    }
+    return 1;
+}

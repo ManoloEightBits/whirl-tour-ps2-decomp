@@ -377,7 +377,7 @@ void SortAxes21C640(void *self)
 
 extern "C" void Init228200__14IVP_Constraint(void *);
 extern "C" void Method228260__14IVP_Constraint(void *);
-extern "C" void func_0021C948(void *, void *, void *, void *);
+extern "C" void ReadTemplate21C948(void *, void *, void *, void *);
 extern "C" char data_002AD9F0[];
 
 struct UnkMat21C588
@@ -429,7 +429,7 @@ void *InitConstraintLocal21C588(void *self, void *tpl)
     arg0->mMatD0.Init();
     arg0->mAxes120.Set(0, 1, 2);
     arg0->mAxes123.Set(0, 1, 2);
-    func_0021C948(arg0, tpl, &arg0->mAxes120, &arg0->mAxes123);
+    ReadTemplate21C948(arg0, tpl, &arg0->mAxes120, &arg0->mAxes123);
     Method228260__14IVP_Constraint(arg0);
     return arg0;
 }
@@ -462,4 +462,386 @@ void *InitConstraintLocal21C4C8(void *self)
     ((UnkFlags21C4C8 *)arg0)->mState = 0;
     Method228260__14IVP_Constraint(arg0);
     return arg0;
+}
+
+#include "../IVPUtil.h"
+
+struct UnkPair21FA08
+{
+    f32 mWhole00;
+    f32 mFraction04;
+
+    UnkPair21FA08() {}
+    UnkPair21FA08(f32 t)
+    {
+        mWhole00 = (f32)(int)t;
+        mFraction04 = t - mWhole00;
+    }
+    f32 Since(const UnkPair21FA08 &o) const { return mWhole00 - o.mWhole00 + mFraction04 - o.mFraction04; }
+    f32 Total() const { return mWhole00 + mFraction04; }
+};
+
+extern "C" void func_00223658__FPcP13UnkPair223658(void *, UnkPair21FA08 *);
+extern "C" void func_00222C90__FPcN20(void *, FloatArray *, FloatArray *);
+extern "C" void func_00222E28__FPcN20(void *, FloatArray *, FloatArray *);
+
+static inline FloatArray *Init21FA08(FloatArray *values, int count)
+{
+    values->mCount00 = count;
+    for (int i = count - 1; i >= 0; i--)
+        values->mData10[i] = 0.0f;
+    values->pad04[0] = 0;
+    return values;
+}
+
+static inline void SetTime21FA08(FloatArray *values, UnkPair21FA08 t)
+{
+    func_00223658__FPcP13UnkPair223658(values, &t);
+}
+
+struct UnkLast21FA08
+{
+    FloatArray *mPlace00;
+    FloatArray *mSpeed04;
+    f32 mTime08;
+};
+
+struct UnkRing21FA08
+{
+    char pad00[8];
+    s8 mRoom08;
+    char pad09[0xB];
+    int mCount14;
+
+    int Count() const { return mCount14; }
+    int Room() const { return mRoom08; }
+};
+
+struct UnkTrack21FA08
+{
+    int pad00;
+    UnkRing21FA08 *mRing04;
+    UnkLast21FA08 mLast08;
+};
+
+struct UnkSettings21FA08
+{
+    char pad00[0x4C];
+    int mMode4C;
+    char pad50[0x14];
+    int mSteps64;
+};
+
+struct UnkOwner21FA08
+{
+    int pad00;
+    UnkSettings21FA08 *mSettings04;
+};
+
+struct UnkState21FA08
+{
+    char pad00[0x34];
+    int mQuiet34;
+};
+
+// Follows the line from the last values to the new ones up to a time ahead of now.
+static inline int Follow21FA08(UnkOwner21FA08 *owner, UnkLast21FA08 *last, FloatArray *place, FloatArray *speed, UnkPair21FA08 now, f32 step,
+                               FloatArray *outPlace, FloatArray *outSpeed)
+{
+    f32 ahead = now.Total() + owner->mSettings04->mSteps64 * step;
+    UnkPair21FA08 then(last->mTime08);
+    f32 passed = now.Since(then);
+    if (passed > 1e-6f)
+    {
+        f32 scale = (ahead - last->mTime08) / passed;
+        outPlace->Copy2233D8(place);
+        outPlace->Sub223420(last->mPlace00);
+        outPlace->Scale223500(scale);
+        outPlace->Add223468(last->mPlace00);
+        outSpeed->Copy2233D8(speed);
+        outSpeed->Sub223420(last->mSpeed04);
+        outSpeed->Scale223500(scale);
+        outSpeed->Add223468(last->mSpeed04);
+        return 1;
+    }
+    return 0;
+}
+
+// Stores new values of a track, and values guessed for a later time, in the way that the settings ask for.
+extern "C" void StoreAndGuess21FA08(UnkOwner21FA08 *arg0, UnkTrack21FA08 *track, UnkState21FA08 *state, FloatArray *place, FloatArray *speed,
+                                    UnkPair21FA08 *now, f32 step)
+{
+    // Both rooms are smaller than the elements written to them, as in the game: 0x10 + 12 * 4 and 0x10 + 18 * 4 bytes.
+    char roomPlace[0x30];
+    char roomSpeed[0x50];
+    FloatArray *outPlace = (FloatArray *)roomPlace;
+    FloatArray *outSpeed = (FloatArray *)roomSpeed;
+    Init21FA08(outPlace, 12);
+    Init21FA08(outSpeed, 18);
+    switch (arg0->mSettings04->mMode4C)
+    {
+    case 1:
+    {
+        UnkRing21FA08 *ring = track->mRing04;
+        int count = ring->mCount14;
+        if (count < ring->mRoom08)
+        {
+            if (state->mQuiet34 == 0)
+                func_00222C90__FPcN20(track->mRing04, place, speed);
+            if (Follow21FA08(arg0, &track->mLast08, place, speed, *now, step, outPlace, outSpeed) != 0)
+            {
+                SetTime21FA08(outPlace, *now);
+                SetTime21FA08(outSpeed, *now);
+                func_00222C90__FPcN20(track->mRing04, outPlace, outSpeed);
+            }
+        }
+        else
+        {
+            if (state->mQuiet34 == 0)
+                func_00222E28__FPcN20(track->mRing04, place, speed);
+            if (Follow21FA08(arg0, &track->mLast08, place, speed, *now, step, outPlace, outSpeed) != 0)
+            {
+                SetTime21FA08(outPlace, *now);
+                SetTime21FA08(outSpeed, *now);
+                func_00222E28__FPcN20(track->mRing04, outPlace, outSpeed);
+            }
+        }
+        break;
+    }
+    case 0:
+        if (state->mQuiet34 == 0)
+            func_00222C90__FPcN20(track->mRing04, place, speed);
+        if (Follow21FA08(arg0, &track->mLast08, place, speed, *now, step, outPlace, outSpeed) != 0)
+        {
+            SetTime21FA08(outPlace, *now);
+            SetTime21FA08(outSpeed, *now);
+            func_00222C90__FPcN20(track->mRing04, outPlace, outSpeed);
+        }
+        break;
+    }
+}
+
+extern "C" void GrowPtrVec20D0B0__FPv(void *);
+extern "C" void func_001F48A0__Fi(void *);
+extern "C" void GetObjectMatrixNow1F3EF8__FPvT0(void *, void *);
+extern "C" void GetLocalMatrix1F3E90__FiPv(void *, void *);
+extern "C" void func_00206660__FPvN20(const void *, const void *, void *);
+extern "C" void MatMul209708__FPvN20(const void *, const void *, void *);
+extern "C" void func_00209880(const void *, const void *, void *);
+extern "C" void Mat3x4Invert205C00__FPff(void *, f32);
+extern "C" void MulMatrixRows209800__FPviT0(const void *, const void *, void *);
+extern "C" void Matrix3Transpose209A50__FPf(void *);
+extern "C" void func_00209908__FPC5VuVecPCvPc(const void *, const void *, void *);
+extern "C" void func_002067A0__FPCfPCvPc(const void *, const void *, void *);
+extern "C" void func_0021C7D0__FPvT0i(void *);
+
+struct UnkRows21C948
+{
+    VuVec mRows00[3];
+
+    UnkRows21C948() {}
+};
+
+struct UnkCore21C948
+{
+    u64 pad00 : 2;
+    u64 mFixed : 2;
+    u64 pad04 : 60;
+};
+
+struct UnkObj21C948
+{
+    char pad00[0x9C];
+    UnkCore21C948 *mCore9C;
+};
+
+struct UnkVec21C948
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    void Add(void *item)
+    {
+        if (mCount02 >= mCap00)
+            GrowPtrVec20D0B0__FPv(this);
+        mData04[mCount02] = item;
+        mCount02++;
+    }
+};
+
+struct UnkBreak21C948
+{
+    f32 mLimit00[6];
+    int mKind18[6];
+};
+
+struct UnkSide21C948
+{
+    VuMat mMatrix00;
+    UnkObj21C948 *mObj40;
+    UnkRows21C948 *mAxes44;
+    char pad48[8];
+};
+
+struct UnkConstraint21C948
+{
+    u64 pad00 : 32;
+    u64 mState : 2;
+    u64 pad22 : 30;
+    UnkVec21C948 mCores08;
+    char pad10[0xC];
+    f32 mField1C;
+    f32 mField20;
+    int mKind24[6];
+    f32 mLow3C[6];
+    f32 mHigh54[6];
+    f32 mField6C;
+    UnkBreak21C948 *mBreak70;
+    char pad74[0xC];
+    UnkSide21C948 mSide80;
+    UnkSide21C948 mSideD0;
+    char pad120[6];
+    s8 mFixed126;
+    s8 mFixed127;
+    s8 mLimited128;
+    s8 mLimited129;
+    s8 pad12A;
+    s8 mField12B;
+};
+
+struct UnkTemplate21C948
+{
+    int pad00;
+    UnkObj21C948 *mObj04;
+    char pad08[0x48];
+    VuMat *mMatrix50;
+    char pad54[0x3C];
+    void *mAxes90;
+    UnkObj21C948 *mObj94;
+    char pad98[0x48];
+    VuMat *mMatrixE0;
+    f32 mFieldE4;
+    f32 mFieldE8;
+    f32 mFieldEC;
+    int mKindF0[6];
+    f32 mLow108[6];
+    f32 mHigh120[6];
+    int mBreakKind138[6];
+    f32 mBreakLimit150[6];
+};
+
+extern "C" void ReadTemplate21C948(void *self, void *from, void *, void *)
+{
+    UnkConstraint21C948 *arg0 = (UnkConstraint21C948 *)self;
+    UnkTemplate21C948 *tpl = (UnkTemplate21C948 *)from;
+    arg0->mField12B = 2;
+    UnkObj21C948 *objA = tpl->mObj04;
+    UnkObj21C948 *objB = tpl->mObj94;
+    if (objA != 0)
+    {
+        UnkCore21C948 *core = objA->mCore9C;
+        if (((int)(*(u64 *)core >> 2) & 3) == 0)
+            arg0->mCores08.Add(core);
+    }
+    if (objB != 0)
+    {
+        UnkCore21C948 *core = objB->mCore9C;
+        if (((int)(*(u64 *)core >> 2) & 3) == 0)
+            arg0->mCores08.Add(core);
+    }
+    if (tpl->mMatrixE0 != 0)
+        func_001F48A0__Fi(objA != 0 ? objA : objB);
+    VuMat worldA;
+    if (objA != 0)
+        GetObjectMatrixNow1F3EF8__FPvT0(objA, &worldA);
+    else
+        MatSetIdentity2090B0(&worldA);
+    VuMat worldB;
+    if (objB != 0)
+        GetObjectMatrixNow1F3EF8__FPvT0(objB, &worldB);
+    else
+        MatSetIdentity2090B0(&worldB);
+    VuMat between;
+    func_00206660__FPvN20(&worldA, &worldB, &between);
+    VuMat localA;
+    if (objA != 0)
+        GetLocalMatrix1F3E90__FiPv(objA, &localA);
+    else
+        MatSetIdentity2090B0(&localA);
+    VuMat localB;
+    if (objB != 0)
+        GetLocalMatrix1F3E90__FiPv(objB, &localB);
+    else
+        MatSetIdentity2090B0(&localB);
+    VuMat half;
+    MatMul209708__FPvN20(&localA, &between, &half);
+    VuMat whole;
+    func_00209880(&half, &localB, &whole);
+    if (tpl->mMatrix50 != 0)
+    {
+        MatMul209708__FPvN20(&localA, tpl->mMatrix50, &arg0->mSide80.mMatrix00);
+        Mat3x4Invert205C00__FPff(&arg0->mSide80.mMatrix00, 1e-10f);
+    }
+    else
+    {
+        *(VuMat *)((char *)self + 0x80) = localA;
+        Mat3x4Invert205C00__FPff(&arg0->mSide80.mMatrix00, 1e-10f);
+    }
+    if (tpl->mMatrixE0 != 0)
+    {
+        MatMul209708__FPvN20(&localB, tpl->mMatrixE0, &arg0->mSideD0.mMatrix00);
+        Mat3x4Invert205C00__FPff(&arg0->mSideD0.mMatrix00, 1e-10f);
+    }
+    else
+        MatMul209708__FPvN20(&arg0->mSide80.mMatrix00, &whole, &arg0->mSideD0.mMatrix00);
+    if (tpl->mAxes90 != 0)
+    {
+        arg0->mSide80.mAxes44 = new UnkRows21C948;
+        MulMatrixRows209800__FPviT0(&localA, tpl->mAxes90, arg0->mSide80.mAxes44);
+        Matrix3Transpose209A50__FPf(arg0->mSide80.mAxes44);
+        UnkRows21C948 turned;
+        func_00209908__FPC5VuVecPCvPc(&arg0->mSide80.mMatrix00, arg0->mSide80.mAxes44, &turned);
+        arg0->mSideD0.mAxes44 = new UnkRows21C948;
+        func_002067A0__FPCfPCvPc(&turned, &arg0->mSideD0.mMatrix00, arg0->mSideD0.mAxes44);
+    }
+    else
+    {
+        arg0->mSide80.mAxes44 = 0;
+        arg0->mSideD0.mAxes44 = 0;
+    }
+    arg0->mSide80.mObj40 = objA;
+    arg0->mSideD0.mObj40 = objB;
+    arg0->mKind24[0] = tpl->mKindF0[0];
+    arg0->mKind24[1] = tpl->mKindF0[1];
+    arg0->mKind24[2] = tpl->mKindF0[2];
+    arg0->mKind24[3] = tpl->mKindF0[3];
+    arg0->mKind24[4] = tpl->mKindF0[4];
+    arg0->mKind24[5] = tpl->mKindF0[5];
+    arg0->mFixed126 = arg0->mFixed127 = arg0->mLimited128 = arg0->mLimited129 = 0;
+    SortAxes21C640(arg0);
+    func_0021C7D0__FPvT0i(arg0);
+    arg0->mField1C = tpl->mFieldE4;
+    arg0->mField20 = tpl->mFieldE8 / arg0->mField1C;
+    arg0->mField6C = tpl->mFieldEC;
+    int breaks = 0;
+    for (int i = 0; i < 6; i++)
+    {
+        arg0->mHigh54[i] = tpl->mHigh120[i];
+        arg0->mLow3C[i] = tpl->mLow108[i];
+        if (tpl->mBreakKind138[i] != 0)
+            breaks = 1;
+    }
+    if (breaks != 0)
+    {
+        arg0->mBreak70 = (UnkBreak21C948 *)__builtin_new(0x30);
+        for (s16 i = 0; i < 6; i++)
+        {
+            arg0->mBreak70->mLimit00[i] = tpl->mBreakLimit150[i];
+            arg0->mBreak70->mKind18[i] = tpl->mBreakKind138[i];
+        }
+    }
+    else
+        arg0->mBreak70 = 0;
+    arg0->mState = 0;
 }

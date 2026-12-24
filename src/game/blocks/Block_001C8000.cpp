@@ -1195,7 +1195,7 @@ extern "C" void QueueMovingHulls1C9CF8(void *arg0, f32 distA, f32 distB)
     *(f32 *)(self + 0x5C) = left;
 }
 
-extern "C" int func_001CF698__FPvT0(void *);
+extern "C" int UpdatePairBounded1CF698__FPvT0(void *);
 
 struct UnkClosePair1C8140
 {
@@ -1228,7 +1228,7 @@ extern "C" void AddClosePairAndUpdate1C8140(void *list, void *item)
     Side1C8140(arg1, 0)->Link();
     b->Link();
     arg0->mFirst08 = arg1;
-    func_001CF698__FPvT0(arg1);
+    UpdatePairBounded1CF698__FPvT0(arg1);
     if (*(int *)(*(char **)(Side1C8140(arg1, 0)->mObj10 + 0x9C) + 0x10) != 0 || *(int *)(*(char **)(b->mObj10 + 0x9C) + 0x10) != 0)
     {
         UnkPairVec1C8020 *v = &arg0->mVec0C;

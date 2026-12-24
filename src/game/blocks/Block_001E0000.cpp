@@ -1373,7 +1373,7 @@ int StoreSolution1E29F0(UnkSystem1E29F0 *arg0, const f32 *values, const int *row
 }
 
 extern "C" int func_001DA148__FP12UnkObj1DA148(void *);
-extern "C" int func_001CF698__FPvT0(void *);
+extern "C" int UpdatePairBounded1CF698__FPvT0(void *);
 extern "C" int MakeContact1EB550(void *, void *, void *, int, int);
 extern "C" void Free20A250__FP12UnkObj209EB8(void *);
 extern "C" void ResetRestTimes1D9AD8__FPv(void *);
@@ -1440,7 +1440,7 @@ int MakeContacts1E10D8(void *self)
                 }
                 else if (func_001DA148__FP12UnkObj1DA148(other) == 0)
                 {
-                    func_001CF698__FPvT0(pair);
+                    UpdatePairBounded1CF698__FPvT0(pair);
                     if (((*(u64 *)(pair + 0x10) >> 46) & 3) == 0 && *(f32 *)(pair + 0x54) < ((UnkTol1E10D8 *)data_0027B728)->mField11C)
                     {
                         int unused[4];

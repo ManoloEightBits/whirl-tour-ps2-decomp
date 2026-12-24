@@ -1012,7 +1012,7 @@ extern int data_0027B86C;
 void func_001E4580(char *);
 extern "C" void func_001DFA70(void *, void *, void *);
 extern "C" void func_001E3E50__FP13UnkSelf1E3E50P12UnkArg1E3E50(void *, void *);
-extern "C" int func_001E3F68(void *, void *, void *);
+extern "C" int BuildContactRows1E3F68(void *, void *, void *);
 extern "C" void *Malloc20A2E8__FPvi(void *, int);
 extern "C" void SolveContacts1E2D48__FP15UnkSystem1E29F0PcPCiiT1(void *, void *, void *, int, void *);
 extern "C" void Free20A250__FP12UnkObj209EB8(void *);
@@ -1052,7 +1052,7 @@ extern "C" void SolveGroup1E4860(char *arg0, void *arg1)
     int count;
     for (;;)
     {
-        count = func_001E3F68(system, arg0, rows);
+        count = BuildContactRows1E3F68(system, arg0, rows);
         break;
     }
     SolveContacts1E2D48__FP15UnkSystem1E29F0PcPCiiT1(system, arg0, rows, count, arena);
@@ -1481,4 +1481,168 @@ none:
     arg0->mCount44 = 0;
     arg0->mCount4C = 0;
     arg0->mSmall6C.mCount28 = 0;
+}
+
+extern char data_0027B728[];
+
+struct Vec1E3F68
+{
+    f32 x, y, z, w;
+};
+
+struct UnkCore1E3F68
+{
+    char pad00[0x40];
+    Vec1E3F68 mInvInertia40;
+    char pad50[0x50];
+    Vec1E3F68 mSpinA0;
+    Vec1E3F68 mSpeedB0;
+};
+
+struct UnkLink1E3F68
+{
+    UnkLink1E3F68 *mNext00;
+    char pad04[0x3C];
+    struct UnkContact1E3F68 *mContact40;
+};
+
+struct UnkVec1E3F68
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    int Count() const { return mCount02; }
+    void *At(int i) const { return mData04[i]; }
+};
+
+struct UnkContact1E3F68
+{
+    Vec1E3F68 mNormal00;
+    char pad10[0x40];
+    s16 mIndex50;
+    char pad52[6];
+    UnkVec1E3F68 *mLinks58[2];
+    int mActive60;
+    f32 mGap64;
+    char pad68[8];
+    UnkCore1E3F68 *mCores70[2];
+    char pad78[0x48];
+    Vec1E3F68 mArmsC0[2];
+};
+
+struct UnkSystem1E3F68
+{
+    int pad00;
+    int mCount04;
+    int mStride08;
+    f32 *mData0C;
+    f32 *mRight10;
+    char pad14[0x10];
+    UnkVec1E3F68 mContacts24;
+};
+
+static inline f32 Dot1E3F68(const Vec1E3F68 *a, const Vec1E3F68 *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline void Set1E3F68(Vec1E3F68 *v, f32 x, f32 y, f32 z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+struct UnkTol1E3F68
+{
+    char pad00[0x10C];
+    f32 mGap10C;
+};
+
+// Adds to the column of a contact what a push on one of its two cores does to the other contacts of that core.
+static inline void AddColumn1E3F68(UnkSystem1E3F68 *system, UnkVec1E3F68 *links, UnkCore1E3F68 *core, int column,
+                                   const Vec1E3F68 *spin, const Vec1E3F68 *push)
+{
+    for (int i = 0; i < links->mCount02; i++)
+    {
+        int row = ((UnkLink1E3F68 *)links->mData04[i])->mContact40->mIndex50;
+        if (row < 0)
+            continue;
+        UnkContact1E3F68 *other = (UnkContact1E3F68 *)system->mContacts24.At(row);
+        int side;
+        f32 sign;
+        if (other->mCores70[0] == core)
+        {
+            sign = -1.0f;
+            side = 0;
+        }
+        else
+        {
+            sign = 1.0f;
+            side = 1;
+        }
+        if (other->mCores70[side] != 0)
+            system->mData0C[row * system->mStride08 + column] += sign * (Dot1E3F68(push, &other->mNormal00) + Dot1E3F68(spin, &other->mArmsC0[side]));
+    }
+}
+
+// Fills the system of equations of the contacts of a group; returns how many of them start active and writes which ones.
+extern "C" int BuildContactRows1E3F68(void *self, void *group, void *out)
+{
+    UnkSystem1E3F68 *arg0 = (UnkSystem1E3F68 *)self;
+    int *rows = (int *)out;
+    for (int i = arg0->mStride08 * arg0->mCount04 - 1; i >= 0; i--)
+        arg0->mData0C[i] = 0.0f;
+    int count = 0;
+    for (int i = 0; i < arg0->mContacts24.Count(); i++)
+    {
+        UnkContact1E3F68 *contact = (UnkContact1E3F68 *)arg0->mContacts24.At(i);
+        f32 speed = 0.0f;
+        UnkCore1E3F68 *core = contact->mCores70[0];
+        if (core != 0)
+            speed = Dot1E3F68(&core->mSpeedB0, &contact->mNormal00) + Dot1E3F68(&core->mSpinA0, &contact->mArmsC0[0]);
+        core = contact->mCores70[1];
+        if (core != 0)
+            speed -= Dot1E3F68(&core->mSpeedB0, &contact->mNormal00) + Dot1E3F68(&core->mSpinA0, &contact->mArmsC0[1]);
+        f32 gap = ((UnkTol1E3F68 *)data_0027B728)->mGap10C - contact->mGap64;
+        f32 scale = 1.0f;
+        if (gap < 0.0f)
+            scale = 20.0f;
+        arg0->mRight10[i] = gap * scale + speed;
+        if (contact->mActive60 != 0)
+        {
+            *rows++ = i;
+            count++;
+        }
+        Vec1E3F68 spin;
+        VuVec push;
+        UnkCore1E3F68 *side = contact->mCores70[0];
+        if (side != 0)
+        {
+            const Vec1E3F68 *inertia = &side->mInvInertia40;
+            const Vec1E3F68 *arm = &contact->mArmsC0[0];
+            Set1E3F68(&spin, -(arm->x * inertia->x), -(arm->y * inertia->y), -(arm->z * inertia->z));
+            VuScale(&push, &contact->mNormal00, -side->mInvInertia40.w);
+            AddColumn1E3F68(arg0, contact->mLinks58[0], contact->mCores70[0], i, &spin, (const Vec1E3F68 *)&push);
+        }
+        side = contact->mCores70[1];
+        if (side != 0)
+        {
+            const Vec1E3F68 *inertia = &side->mInvInertia40;
+            const Vec1E3F68 *arm = &contact->mArmsC0[1];
+            Set1E3F68(&spin, arm->x * inertia->x, arm->y * inertia->y, arm->z * inertia->z);
+            VuScale(&push, &contact->mNormal00, side->mInvInertia40.w);
+            AddColumn1E3F68(arg0, contact->mLinks58[1], contact->mCores70[1], i, &spin, (const Vec1E3F68 *)&push);
+        }
+    }
+    int at = 0;
+    for (UnkLink1E3F68 *link = *(UnkLink1E3F68 **)((char *)group + 0x20); link != 0; link = link->mNext00)
+    {
+        int index = link->mContact40->mIndex50;
+        if (index >= 0 && index != at)
+            *(int *)0 = 0;
+        at++;
+    }
+    return count;
 }

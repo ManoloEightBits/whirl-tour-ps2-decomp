@@ -207,11 +207,11 @@ void HashInsertAndRef201F10(int arg0, UnkCount201F10 *arg1)
     do { HashInsert20D160(arg0, (int)arg1, func_002020F8()); arg1->mCount04 = arg1->mCount04 + 1; } while (0);
 }
 
-int func_0020D328(int, int, int); // 0x0020D328
+int HashRemove20D328(int, int, int); // 0x0020D328
 
 UnkObj201F60 *func_00201F60(int arg0, int arg1)
 {
-    UnkObj201F60 *obj = (UnkObj201F60 *)func_0020D328(arg0, arg1, func_002020F8());
+    UnkObj201F60 *obj = (UnkObj201F60 *)HashRemove20D328(arg0, arg1, func_002020F8());
     if (--obj->mRef04 == 0 && obj != 0)
     {
         UnkVtblSlot201F60 *vt = obj->mVtbl08;
@@ -247,7 +247,7 @@ unsigned int Crc2020F8(int arg0, char **arg1)
 void Release2024B0(Obj2024B0 *arg0, char **arg1)
 {
     int h = arg0->mField04;
-    Res2024B0 *r = (Res2024B0 *)func_0020D328(h, (int)arg1, Crc2020F8(h, arg1));
+    Res2024B0 *r = (Res2024B0 *)HashRemove20D328(h, (int)arg1, Crc2020F8(h, arg1));
     if (--r->mRef == 0 && r != 0)
         r->mVt->mFn((char *)r + r->mVt->mDelta, 3);
 }
@@ -255,7 +255,7 @@ void Release2024B0(Obj2024B0 *arg0, char **arg1)
 void Release202528(Obj202528 *arg0, char **arg1)
 {
     int h = arg0->mField08;
-    Res2024B0 *r = (Res2024B0 *)func_0020D328(h, (int)arg1, Crc2020F8(h, arg1));
+    Res2024B0 *r = (Res2024B0 *)HashRemove20D328(h, (int)arg1, Crc2020F8(h, arg1));
     if (--r->mRef == 0 && r != 0)
         r->mVt->mFn((char *)r + r->mVt->mDelta, 3);
 }

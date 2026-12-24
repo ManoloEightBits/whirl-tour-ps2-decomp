@@ -1165,3 +1165,95 @@ extern "C" void PrintDependency1E9568(UnkSolver1E9568 *arg0, int row)
     else
         printf("variable %d is independent\n", row);
 }
+
+#ifdef NON_MATCHING
+// 0x001E9110: 13 lines of 278 differ, all in the loop of the inverse: the game keeps the count that the inner loop read last for the
+// outer one, ours reads it again. Tried about 200 forms: the loops as inline functions, `while` and `do`, shared counters, a local count.
+struct UnkMatrix1E9110
+{
+    f32 mEps00;
+    int mCount04;
+    int mStride08;
+    f32 *mData0C;
+    f32 *mIn10;
+    f32 *mOut14;
+
+    UnkMatrix1E9110(int count)
+    {
+        mEps00 = 1e-9f;
+        mCount04 = count;
+        mStride08 = (count + 3) & 0xFFFFFFFC;
+        mData0C = (f32 *)ActionMalloc20A060(count * mStride08 * 4);
+        mIn10 = (f32 *)ActionMalloc20A060(mStride08 * 4);
+        mOut14 = (f32 *)ActionMalloc20A060(mStride08 * 4);
+    }
+};
+
+struct UnkSystem1E9110
+{
+    int pad00;
+    f32 *mData04;
+    f32 *mData08;
+    char pad0C[0x18];
+    int mStride24;
+    int mCount28;
+};
+
+extern "C" int FactorWithPivots1E7D48(UnkMatrix1E9110 *, int *, f32 *);
+extern "C" int func_001E8090__FP12UnkObj1E9E78Pi(UnkMatrix1E9110 *, int *);
+extern "C" int PrintMatrixAndDesired1E5290__FPcPCc(UnkMatrix1E9110 *, const char *);
+
+static inline void Invert1E9110(UnkMatrix1E9110 *m, UnkMatrix1E9110 *out)
+{
+    int pivots[2048];
+    f32 sign;
+    if (FactorWithPivots1E7D48(m, pivots, &sign) == 0)
+        return;
+    int *at = pivots;
+    {
+        for (int i = 0; i < m->mCount04; i++)
+        {
+            int j;
+            for (j = 0; j < m->mCount04; j++)
+                m->mIn10[j] = 0.0f;
+            m->mIn10[i] = 1.0f;
+            if (func_001E8090__FP12UnkObj1E9E78Pi(m, at) != 1)
+                break;
+            for (j = 0; j < m->mCount04; j++)
+                out->mData0C[j * m->mCount04 + i] = m->mOut14[j];
+        }
+    }
+}
+
+static inline void Multiply1E9110(UnkMatrix1E9110 *out, UnkMatrix1E9110 *left, UnkMatrix1E9110 *right)
+{
+    f32 *a = left->mData0C;
+    f32 *b = right->mData0C;
+    for (int i = 0; i < out->mCount04; i++)
+        for (int j = 0; j < out->mCount04; j++)
+        {
+            f32 sum = 0.0f;
+            for (int k = 0; k < out->mCount04; k++)
+                sum += a[i * out->mCount04 + k] * b[k * out->mCount04 + j];
+            out->mData0C[i * out->mCount04 + j] = sum;
+        }
+}
+
+// Prints the matrix that the second table of a system came from: the inverse of the first one times the second one.
+extern "C" void PrintOriginalMatrix1E9110(UnkSystem1E9110 *arg0)
+{
+    UnkMatrix1E9110 *first = new UnkMatrix1E9110(arg0->mCount28);
+    UnkMatrix1E9110 *second = new UnkMatrix1E9110(arg0->mCount28);
+    for (int i = 0; i < arg0->mCount28; i++)
+        for (int j = 0; j < arg0->mCount28; j++)
+        {
+            first->mData0C[i * arg0->mCount28 + j] = arg0->mData04[i * arg0->mStride24 + j];
+            second->mData0C[i * arg0->mCount28 + j] = arg0->mData08[i * arg0->mStride24 + j];
+        }
+    UnkMatrix1E9110 *inverse = new UnkMatrix1E9110(arg0->mCount28);
+    Invert1E9110(first, inverse);
+    UnkMatrix1E9110 *result = new UnkMatrix1E9110(arg0->mCount28);
+    Multiply1E9110(result, inverse, second);
+    PrintMatrixAndDesired1E5290__FPcPCc(result, "orig_A");
+}
+#endif

@@ -1652,3 +1652,19 @@ From the forty-fourth round (six physics functions and two parked):
 - **A loop that starts again from inside an inner loop:** `for (;;) { ... goto next; ... return; next:; }` instead of a label before it (`0x001E7310`).
 - **A `switch` on a result whose `default` stores through address 0:** case 3 does its work and falls into case 2, which returns (`0x001CF4C0`).
 - **Two points of an edge read in the wrong order:** take the pointer to the next edge before computing either point (`0x00212988`).
+
+From the forty-fifth round (seven physics functions and two parked):
+
+- **Several copies of the address of a member (`daddu $a1, $v0`, `$s2, $a1`, `$t7, $a1`), one before each loop:** no local pointer; call inline methods on
+  the member in every place, `arg0->mContacts24.Count()`, `.At(i)` (`0x001E3F68`, 59 lines to 11).
+- **A pointer that takes `$a3` where the game has `$a0`, after a first use of the same variable:** give the second use its own variable (`0x001E3F68`).
+- **`arg0` saved to the stack only to copy a matrix into it:** make that one copy through the untyped parameter, `*(VuMat *)((char *)self + 0x80) = m;`
+  (`0x0021C948`, 77 lines to 0).
+- **An array with a count on the stack whose address stays in a saved register:** a `char` room, a pointer to it, and an inline that fills it through the pointer
+  (`0x0021FA08`, 93 lines to 3).
+- **`lw count` before `lb room` in a comparison, ours the other way round:** read the count into a local first (`0x0021FA08`).
+- **`count` copied to another register before an inner loop:** do not keep it in a local; test `i < children->mCount02` (`0x002102D0`, 9 lines to 0).
+- **A test whose failure jumps with the argument of the next call in the delay slot, not with `$v0 = 0`:** write both conditions in the loop,
+  `if (a < b || !Holds(...)) { Add(); continue; } break;`, not in an inline that returns 0 (`0x002102D0`).
+- **`swc1` of a zero that a register keeps, and ours `sw $zero`:** chain the stores, `a = b = 0.0f;` (`0x001F4EB0`).
+- **A virtual table pointer in the middle of a class (`+0x18`):** the members before it go in a base class that declares the virtual methods (`0x001F4EB0`).

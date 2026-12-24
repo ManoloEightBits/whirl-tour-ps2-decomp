@@ -723,7 +723,7 @@ void func_001D7710(char *arg0)
 extern "C" void func_0020E130__FiPv(int, int, int);
 extern "C" void func_0020E2E8__FP11VHash20DF80ii(int, int, int);
 extern "C" int func_0020E1E8__FP16VHashStore20DD48i(int, int);
-extern "C" int func_0020D328__Fiii(int, int, int);
+extern "C" int HashRemove20D328__Fiii(int, int, int);
 struct UnkListener1D5D50
 {
     virtual void Slot0(int, int);
@@ -743,7 +743,7 @@ struct UnkVec1D5D50
 // Takes a key out of a table and tells its listeners.
 static inline void RemoveKey1D5D50(int table, int key)
 {
-    func_0020D328__Fiii(table, key, (((key * 0x3E9) >> 16) + (key * 0x4B)) | 0x80000000);
+    HashRemove20D328__Fiii(table, key, (((key * 0x3E9) >> 16) + (key * 0x4B)) | 0x80000000);
     for (int i = ((UnkVec1D5D50 *)(table + 0x10))->len() - 1; i >= 0; i--)
         ((UnkListener1D5D50 *)((UnkVec1D5D50 *)(table + 0x10))->at(i))->Slot1(table, key);
 }

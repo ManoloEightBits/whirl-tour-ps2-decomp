@@ -10,7 +10,7 @@ int ActionMalloc20A060(int size);       // 0x0020A060
 void ActionFree20A0E8(void *ptr);     // 0x0020A0E8
 void ByteSwap32_209FD8(int *ptr);      // 0x00209FD8
 void HashInsert20D160(int, int, int); // 0x0020D160
-void func_0020D328(int, int, int); // 0x0020D328
+void HashRemove20D328(int, int, int); // 0x0020D328
 void func_0020DB00(int, int, int); // 0x0020DB00
 void func_001FA0D0(int, void *);   // 0x001FA0D0
 
