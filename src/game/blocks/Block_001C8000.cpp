@@ -517,7 +517,7 @@ void func_001CA690(u8 *arg0, int arg1, s16 arg2)
 }
 
 struct UnkTime1CA988 { f32 a, b; };
-int func_0020AD18(void *, void *, f32); // 0x0020AD18
+int AddSorted20AD18(void *, void *, f32); // 0x0020AD18
 
 f32 func_001CA988(void *arg0, f32 fparg0)
 {
@@ -526,7 +526,7 @@ f32 func_001CA988(void *arg0, f32 fparg0)
     UnkTime1CA988 t = *(UnkTime1CA988 *)(*(char **)(v0 + 0x14) + 0x104);
     UnkTime1CA988 u = t;
     f32 dt = (u.a - s0[0]) + u.b - s0[1];
-    *(int *)arg0 = func_0020AD18(v0 + 0x64, arg0, s0[4] + s0[2] * dt + fparg0);
+    *(int *)arg0 = AddSorted20AD18(v0 + 0x64, arg0, s0[4] + s0[2] * dt + fparg0);
     return (s0[4] - s0[5]) + (s0[2] - s0[3]) * dt;
 }
 
@@ -538,7 +538,7 @@ f32 func_001CAA48(void *arg0, f32 fparg0)
     f32 *s0 = (f32 *)(v0 + 0x44);
     UnkTime1CA988 t = *(UnkTime1CA988 *)(*(char **)(v0 + 0x14) + 0x104);
     UnkTime1CA988 t2 = t;
-    *(int *)arg0 = func_0020AD18(v0 + 0x64, arg0, s0[6] + fparg0);
+    *(int *)arg0 = AddSorted20AD18(v0 + 0x64, arg0, s0[6] + fparg0);
     return s0[5];
 }
 
@@ -1160,7 +1160,7 @@ static inline void QueueSide1C9EA8(void *side, f32 dist)
     f32 *hull = (f32 *)(obj + 0x44);
     UnkTime1CA988 t = *(UnkTime1CA988 *)(*(char **)(obj + 0x14) + 0x104);
     UnkTime1CA988 t2 = t;
-    *(int *)side = func_0020AD18(obj + 0x64, side, hull[6] + dist);
+    *(int *)side = AddSorted20AD18(obj + 0x64, side, hull[6] + dist);
 }
 
 // Puts both sides of a pair in the hull queues of their objects, each at its own distance.

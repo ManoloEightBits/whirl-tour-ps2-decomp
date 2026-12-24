@@ -402,7 +402,7 @@ TwoPoint2176A8::TwoPoint2176A8(int env, char **def)
 extern "C" char data_002AD270[];
 extern "C" void GetObjectMatrixNow1F3EF8__FPvT0(char *, void *);
 extern "C" void MatRowsMulPoint209AA8__FPviT0(const void *, const void *, void *);
-extern "C" int func_0020AD18__Fif(void *, void *, f32);
+extern "C" int AddSorted20AD18__Fif(void *, void *, f32);
 extern "C" void func_00217D90__FPv(void *);
 
 struct Time217C00 { int whole, part; };
@@ -431,7 +431,7 @@ struct Side217C00
         Time217C00 t;
         t.whole = 0;
         t.part = 0;
-        mSlot = func_0020AD18__Fif(obj + 0x64, this, *(f32 *)(hull + 0x18));
+        mSlot = AddSorted20AD18__Fif(obj + 0x64, this, *(f32 *)(hull + 0x18));
     }
 };
 

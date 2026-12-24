@@ -109,7 +109,7 @@ struct UnkObj1FB3A0
     f32 mField104; // 0x104
 };
 
-void func_001D9AD8(void *); // 0x001D9AD8
+void ResetRestTimes1D9AD8(void *); // 0x001D9AD8
 
 void WakeUnit1FA430(int, int); // 0x001FA430
 struct UnkObj1F9E80;
@@ -379,7 +379,7 @@ void func_001FA538(UnkObj1F9E80 *arg0)
     for (int i = new_var; i >= 0; i--)
     {
         new_var = vec;
-        func_001D9AD8((void *)*(int *)(*(int *)(new_var + 4) + i * 4));
+        ResetRestTimes1D9AD8((void *)*(int *)(*(int *)(new_var + 4) + i * 4));
     }
 }
 
@@ -664,7 +664,7 @@ void AddKeyEntry1F9AA0(void *arg0, int arg1)
     ((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->push(NewElem1F9AA0(arg1));
 }
 
-void func_001D9AD8(void *);
+void ResetRestTimes1D9AD8(void *);
 
 void func_001FA648(int arg0)
 {
@@ -674,7 +674,7 @@ void func_001FA648(int arg0)
     for (int i = new_var; i >= 0; i--)
     {
         new_var = vec;
-        func_001D9AD8((void *)*(int *)(*(int *)(new_var + 4) + i * 4));
+        ResetRestTimes1D9AD8((void *)*(int *)(*(int *)(new_var + 4) + i * 4));
     }
 }
 
@@ -1185,7 +1185,7 @@ extern "C" void func_001F9260(void *arg0, void *arg1, int arg2)
         if ((unit->mFlags00 >> 12) & 3)
         {
             for (int i = unit->mCores0C.len() - 1; i >= 0; i--)
-                func_001D9AD8(unit->mCores0C.at(i));
+                ResetRestTimes1D9AD8(unit->mCores0C.at(i));
         }
         *(int *)&unit->mFlags00 &= ~0xC00;
         due = Due1F9260(event);

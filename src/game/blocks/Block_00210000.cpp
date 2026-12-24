@@ -1156,7 +1156,7 @@ static inline f32 Eval2109F0(char *seg, UnkTime2109F0 t)
 {
     return *(f32 *)(seg + 0x10) + *(f32 *)(seg + 8) * ((t.a - *(f32 *)(seg + 0)) + t.b - *(f32 *)(seg + 4));
 }
-int func_0020AD18(void *, void *, f32); // 0x0020AD18
+int AddSorted20AD18(void *, void *, f32); // 0x0020AD18
 void RemoveSorted20B298(void *, int, void *); // 0x0020B298
 // 2026-12-23: the body was rewritten; 14 of 63 words differ (counts above are older).
 void func_002109F0(char *arg0, char *arg1, f32 fparg0)
@@ -1166,12 +1166,12 @@ void func_002109F0(char *arg0, char *arg1, f32 fparg0)
     if (seg != 0)
     {
         RemoveSorted20B298(seg + 0x20, *(int *)arg0, arg1);
-        *(int *)arg0 = func_0020AD18(seg + 0x20, arg0, Eval2109F0(seg, t) + fparg0);
+        *(int *)arg0 = AddSorted20AD18(seg + 0x20, arg0, Eval2109F0(seg, t) + fparg0);
     }
     else
     {
         *(char **)(arg0 + 0xC) = arg1;
-        *(int *)arg0 = func_0020AD18(arg1 + 0x20, arg0, Eval2109F0(arg1, t) + fparg0);
+        *(int *)arg0 = AddSorted20AD18(arg1 + 0x20, arg0, Eval2109F0(arg1, t) + fparg0);
     }
 }
 #endif

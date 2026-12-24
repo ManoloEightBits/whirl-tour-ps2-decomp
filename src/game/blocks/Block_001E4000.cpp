@@ -732,7 +732,7 @@ int func_001E4AE8(char *arg0, void *arg1)
 extern char data_0027B728[];
 extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(void *, void *);
 void func_001F7958(void *, void *, int); // 0x001F7958
-void func_001F7A30(void *, void *);      // 0x001F7A30
+void PushContact1F7A30(void *, void *);      // 0x001F7A30
 
 #ifdef NON_MATCHING
 // 67/67 diffs: loop & bitfield scheduling
@@ -757,7 +757,7 @@ void func_001E4580(char *arg0)
                 if (**(int **)(*(char **)(s0 + 0x24) + 0xA0) & a2 & 3)
                 {
                     func_001F7958(arg0, s0, a2);
-                    func_001F7A30(arg0, s0);
+                    PushContact1F7A30(arg0, s0);
                 }
             }
             s0 = s1;

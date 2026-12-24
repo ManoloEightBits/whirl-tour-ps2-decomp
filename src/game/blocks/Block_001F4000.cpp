@@ -12,7 +12,7 @@ int func_001F73F8(int *arg0)
 }
 
 extern "C" void func_001F7B18(void *, void *); // 0x001F7B18
-extern "C" void func_001D9AD8(void *);         // 0x001D9AD8
+extern "C" void ResetRestTimes1D9AD8(void *);         // 0x001D9AD8
 extern "C" void func_001D8D40(void *, void *, void *); // 0x001D8D40
 extern "C" void MatRowsMulPoint209AA8(void *, void *, void *); // 0x00209AA8
 extern "C" void MatTransposeMulVec209B60(void *, void *, void *); // 0x00209B60
@@ -70,7 +70,7 @@ void func_001F48A0(int objInt)
     UnkIVPObj1F48A0 *obj = (UnkIVPObj1F48A0 *)objInt;
     if (obj->mType78 != 8)
     {
-        func_001D9AD8(obj->mCore9C);
+        ResetRestTimes1D9AD8(obj->mCore9C);
     }
     else
     {
@@ -2209,4 +2209,36 @@ extern "C" void RemoveObjectListeners1F6610(int arg0, void *obj)
     UnkListener1F6610 *l = self->mSub04->mListener2C;
     if (l != 0)
         l->Slot2(key);
+}
+
+struct UnkContact1F7A30
+{
+    UnkContact1F7A30 *mNext00;
+    UnkContact1F7A30 *mPrev04;
+    char pad08[0x64];
+    void *mSystem6C;
+};
+
+struct UnkSystem1F7A30
+{
+    char pad00[0x20];
+    UnkContact1F7A30 *mFirst20;
+    char pad24[0x1A];
+    u16 mCount3E;
+};
+
+// Puts a contact at the front of the list of its system.
+void PushContact1F7A30(void *self, void *obj)
+{
+    UnkSystem1F7A30 *arg0 = (UnkSystem1F7A30 *)self;
+    UnkContact1F7A30 *c = (UnkContact1F7A30 *)obj;
+    char unused[8];
+    c->mSystem6C = arg0;
+    UnkContact1F7A30 *first = arg0->mFirst20;
+    c->mPrev04 = 0;
+    c->mNext00 = first;
+    arg0->mFirst20 = c;
+    if (first != 0)
+        first->mPrev04 = c;
+    arg0->mCount3E++;
 }

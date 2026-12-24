@@ -647,7 +647,7 @@ struct Obj1DFC08_Arg0
     s8 mFlag42;
 };
 
-void func_001D9AD8(void *);
+void ResetRestTimes1D9AD8(void *);
 void func_001F7958(void *, void *);
 s8 func_001F78C8(void *, void *);
 Vec1DFC08 *func_001DA0E0(void *, void *);
@@ -669,8 +669,8 @@ void func_001DFC08(Obj1DFC08_Arg0 *arg0, Obj1DFC08_Arg1 *arg1)
 {
     Obj1DFC08_A *a0 = arg1->mObj10->mObj9C;
     Obj1DFC08_A *a1 = arg1->mObj24->mObj9C;
-    func_001D9AD8(a0);
-    func_001D9AD8(a1);
+    ResetRestTimes1D9AD8(a0);
+    ResetRestTimes1D9AD8(a1);
     func_001F7958(arg0, arg1);
     s8 res = func_001F78C8(arg0, arg1);
     if (res == 1)
@@ -752,7 +752,7 @@ struct UnkVtbl1DFE48
     virtual ~UnkVtbl1DFE48() = 0;
 };
 
-void func_001F7A30(void *, void *);
+void PushContact1F7A30(void *, void *);
 void func_001F7990(void *, void *);
 void GrowPtrVec20D0B0(void *);
 void func_001DA238(int, void *);
@@ -772,7 +772,7 @@ void func_001DFE48(void *arg0, char *arg1)
         void **next = (void **)*cur;
         func_001F7958(arg1, cur);
         func_001F78C8(arg1, cur);
-        func_001F7A30(arg0, cur);
+        PushContact1F7A30(arg0, cur);
         func_001F7990(arg0, cur);
         cur = next;
     }

@@ -861,7 +861,7 @@ void IVP_Controller_Dtor_001E1710(void **arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-void func_001ED8F0(void *, void *); // 0x001ED8F0
+void FillContactInfo1ED8F0(void *, void *); // 0x001ED8F0
 
 int func_001E1FA0(void *arg0, void *arg1)
 {
@@ -871,7 +871,7 @@ int func_001E1FA0(void *arg0, void *arg1)
         void *s1 = (*(void ***)((char *)arg0 + 4))[i];
         func_001F1220(s1);
         void *s0 = *(void **)((char *)s1 + 0x40);
-        func_001ED8F0(s1, s0);
+        FillContactInfo1ED8F0(s1, s0);
         if (((*(u64 *)((char *)s0 + 0x50) >> 0x28) & 3) == 1)
         {
             res--;
@@ -1376,7 +1376,7 @@ extern "C" int func_001DA148__FP12UnkObj1DA148(void *);
 extern "C" int func_001CF698__FPvT0(void *);
 extern "C" int MakeContact1EB550(void *, void *, void *, int, int);
 extern "C" void Free20A250__FP12UnkObj209EB8(void *);
-extern "C" void func_001D9AD8__FPv(void *);
+extern "C" void ResetRestTimes1D9AD8__FPv(void *);
 extern char data_0027B728[];
 
 struct UnkMindist1E10D8
@@ -1453,7 +1453,7 @@ int MakeContacts1E10D8(void *self)
                         Free20A250__FP12UnkObj209EB8(arena);
                         if (isNew == made)
                         {
-                            func_001D9AD8__FPv(other);
+                            ResetRestTimes1D9AD8__FPv(other);
                             found = 1;
                         }
                     }

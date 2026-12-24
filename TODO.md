@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-24)
 
-- **`.text` matched:** 737,768 / 1,401,448 B (**52.643%**, relink SHA-1 match, 5,470 linked).
-  - Without runtime (`0x100000..0x228F2F`): 662,480 / 1,216,304 B (**54.467%**).
+- **`.text` matched:** 740,352 / 1,401,448 B (**52.828%**, relink SHA-1 match, 5,478 linked).
+  - Without runtime (`0x100000..0x228F2F`): 665,064 / 1,216,304 B (**54.679%**).
   - Game (`0x100000..0x1C62CF`): 425,972 / 811,728 B (**52.477%**).
-  - Physics (`0x1C62D0..0x228F2F`): 236,508 / 404,576 B (**58.458%**).
+  - Physics (`0x1C62D0..0x228F2F`): 239,092 / 404,576 B (**59.097%**).
   - Runtime (`0x228F30..0x256267`): 75,288 / 185,144 B (**40.665%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,474 / ~7,125 (76.828%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Functions (`verify.py`):** **5,482 / ~7,125 (76.940%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
 - **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **404** `#ifdef NON_MATCHING` occurrences.
-  About 1687 of the 5,474 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 427 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+  About 1687 of the 5,482 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 435 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -350,8 +350,11 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      36. **Thirty-sixth round (2026-12-24, 52.643%), physics:** eight functions written and named, all eight match: `0x001DF8A8` (destroys a contact), `0x001D6AC8` (goes
          through the contacts of a core again), `0x001E0F80` (the mass a contact sees), `0x001FA430` (wakes a unit), `0x001F6610` (forgets the listeners of an object),
          `0x001C9EA8` (puts both sides of a pair in the hull queues), `0x00205728` (normalizes the rows of a matrix) and `0x001F97E0` (static list at `0x0027B878`).
-         - Next in physics: `0x001ED8F0`, `0x001D9AD8`, `0x001D9DC0`, `0x001D9EC8`, `0x001F7A30`, `0x001D73A8`, `0x001DAE18`, `0x0020AD18`.
-     37. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
+     37. **Thirty-seventh round (2026-12-24, 52.828%), physics:** eight functions written and named, all eight match: `0x0020AD18` (adds to the sorted list that
+         the hull queues use, 872 B), `0x001D73A8` (activates a core), `0x001DAE18` (sets the clock of the environment back), `0x001ED8F0` (fills the data of a contact),
+         `0x001D9DC0` and `0x001D9EC8` (constructors of a core made of two), `0x001D9AD8` (rest times) and `0x001F7A30` (puts a contact in its system).
+         - Next in physics: `0x0020B198`, `0x001F5D88`, `0x001F9100`, `0x001DDCE8`, `0x001C9CF8`, `0x001D7950`, `0x001D6C90`; all are called from matched code.
+     38. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
         `0x0022A7D8` and `0x0023B4C8`, so it does not search them. Cause unknown.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer

@@ -237,9 +237,9 @@ struct UnkObj1FD1E0
     int *mField0C; // 0x0C
 };
 
-int func_0020AD18(int, f32);
+int AddSorted20AD18(int, f32);
 
-int func_0020AD18_3(int, int *, f32) __asm__("func_0020AD18__Fif");
+int AddSorted20AD18_3(int, int *, f32) __asm__("AddSorted20AD18__Fif");
 
 void RemoveSorted20B298(int, int) __asm__("RemoveSorted20B298__FPvi");
 
@@ -346,7 +346,7 @@ void *func_001FC338(char *arg0)
 
 void func_001FC458(void *arg0, int *arg1, void *arg2)
 {
-    *arg1 = func_0020AD18(*(int *)((char *)arg0 + 8),
+    *arg1 = AddSorted20AD18(*(int *)((char *)arg0 + 8),
         ((*(f32 *)arg2 - *(f32 *)((char *)arg0 + 0x14)) + *(f32 *)((char *)arg2 + 4)) - *(f32 *)((char *)arg0 + 0x18));
 }
 
@@ -360,7 +360,7 @@ void func_001FC4C0(void *arg0, int *arg1, void *arg2)
     f32 v = ((*(f32 *)arg2 - *(f32 *)((char *)arg0 + 0x14)) + *(f32 *)((char *)arg2 + 4)) - *(f32 *)((char *)arg0 + 0x18);
     int a = *(int *)((char *)arg0 + 8);
     RemoveSorted20B298(a, *arg1);
-    *arg1 = func_0020AD18_3(*(int *)((char *)arg0 + 8), arg1, v);
+    *arg1 = AddSorted20AD18_3(*(int *)((char *)arg0 + 8), arg1, v);
 }
 
 void ActionFree20A0E8(void *);    // 0x0020A0E8

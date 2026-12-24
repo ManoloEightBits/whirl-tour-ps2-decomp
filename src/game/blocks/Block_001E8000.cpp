@@ -823,11 +823,11 @@ char *func_001EB298(char *arg0)
 extern "C" int func_001DA148__FP12UnkObj1DA148(void *);
 extern "C" char *func_001F1DE8__FP12UnkObj1F1B28Pi(void *, int *);
 extern "C" int func_001F1220__FPv(void *);
-extern "C" int func_001ED8F0__FPvT0(void *, void *);
+extern "C" int FillContactInfo1ED8F0__FPvT0(void *, void *);
 extern "C" void CallItemsFlagged1DCCD0__FP12UnkObj1DCCD0i(void *, void *);
 extern "C" int func_001F5AF8__FPciPv(void *, void *, void *);
 extern "C" int func_001DA0E0__Fii(void *, void *);
-extern "C" int func_001F7A30__FPvT0(void *, void *);
+extern "C" int PushContact1F7A30__FPvT0(void *, void *);
 extern "C" int func_001DFE48__FPvPc(void *, void *);
 extern "C" void *__builtin_new(u32);
 extern "C" int func_001DA150__FiPv(void *, void *);
@@ -864,7 +864,7 @@ struct UnkEvent1EB550
 static inline int State1EB550(char *core) { return (int)(*(s64 *)core >> 2) & 3; }
 
 #ifdef NON_MATCHING
-// 0x001EB550: 54 lines: the game keeps three copies of the call to func_001F7A30, ours joins two.
+// 0x001EB550: 54 lines: the game keeps three copies of the call to PushContact1F7A30, ours joins two.
 // Makes the contact of a pair, or finds it, and puts it in the friction system of its two cores, joining the two if both had one.
 extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, char *keep, int apply)
 {
@@ -891,14 +891,14 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
         if (apply != 0)
         {
             func_001F1220__FPv(contact);
-            func_001ED8F0__FPvT0(contact, *(void **)(contact + 0x40));
+            FillContactInfo1ED8F0__FPvT0(contact, *(void **)(contact + 0x40));
         }
         return contact;
     }
     if (apply != 0)
     {
         func_001F1220__FPv(contact);
-        func_001ED8F0__FPvT0(contact, *(void **)(contact + 0x40));
+        FillContactInfo1ED8F0__FPvT0(contact, *(void **)(contact + 0x40));
     }
     char *cluster = *(char **)(objA + 0x14);
     UnkEvent1EB550 event;
@@ -920,7 +920,7 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
         infoB = (UnkInfo1EB550 *)func_001DA0E0__Fii(coreB, system);
         if (infoB != 0)
         {
-            func_001F7A30__FPvT0(system, contact);
+            PushContact1F7A30__FPvT0(system, contact);
             result = system;
             func_001F7990__FiPc(system, contact);
         }
@@ -937,7 +937,7 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
                 func_001DA150__FiPv(coreB, infoB);
                 func_001F6BE0__FPvi(system, coreB);
             }
-            func_001F7A30__FPvT0(system, contact);
+            PushContact1F7A30__FPvT0(system, contact);
             result = system;
             func_001F7990__FiPc(system, contact);
         }
@@ -952,7 +952,7 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
             result = system;
             func_001DA150__FiPv(coreA, infoA);
             func_001F6BE0__FPvi(system, coreA);
-            func_001F7A30__FPvT0(system, contact);
+            PushContact1F7A30__FPvT0(system, contact);
             func_001F7990__FiPc(system, contact);
         }
         else
@@ -964,7 +964,7 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
             infoB->mSystem08 = system;
             func_001DA150__FiPv(coreB, infoB);
             func_001DA150__FiPv(coreA, infoA);
-            func_001F7A30__FPvT0(system, contact);
+            PushContact1F7A30__FPvT0(system, contact);
             func_001F7990__FiPc(system, contact);
             func_001F6BE0__FPvi(system, coreA);
             func_001F6BE0__FPvi(system, coreB);

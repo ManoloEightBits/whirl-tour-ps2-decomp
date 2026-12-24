@@ -1567,7 +1567,7 @@ void DeleteRanges1D5878(int self, int flags)
 void DestroyContact1DF8A8(void *, int); // 0x001DF8A8
 void func_001DA360(int); // 0x001DA360
 extern "C" void func_001F1220__FPv(void *);
-extern "C" void func_001ED8F0__FPvT0(void *, void *);
+extern "C" void FillContactInfo1ED8F0__FPvT0(void *, void *);
 extern "C" void SetContactMass1E0F80(void *);
 extern "C" void Free20A250__FP12UnkObj209EB8(void *);
 
@@ -1632,7 +1632,7 @@ void RefreshContacts1D6AC8(void *arg0)
                 func_001DA360((int)other);
                 func_001F1220__FPv(contact);
                 UnkInfo1D6AC8 info;
-                func_001ED8F0__FPvT0(contact, &info);
+                FillContactInfo1ED8F0__FPvT0(contact, &info);
                 SetContactMass1E0F80(contact);
             }
         }
@@ -1640,4 +1640,46 @@ void RefreshContacts1D6AC8(void *arg0)
     char *mem = *(char **)(*(char **)(self + 0xC) + 0xA4);
     (*(u16 *)(mem + 0x10))--;
     Free20A250__FP12UnkObj209EB8(mem);
+}
+
+extern "C" void Run1F3BA0__12UnkObj1F3BA0(void *);
+
+static inline void SetTime1D73A8(Time1D7520 *to, f32 sum)
+{
+    Time1D7520 t;
+    t.whole = (f32)(int)sum;
+    t.part = sum - t.whole;
+    *to = t;
+}
+
+static inline void ResetRest1D73A8(char *core)
+{
+    Time1D7520 now = *(Time1D7520 *)(*(char **)(core + 0xC) + 0x104);
+    SetTime1D73A8((Time1D7520 *)(core + 0x170), now.whole + now.part);
+    SetTime1D73A8((Time1D7520 *)(core + 0x178), now.whole + now.part);
+}
+
+// Makes a core active from now on, with its objects.
+void ActivateCore1D73A8(char *arg0)
+{
+    *(s8 *)(arg0 + 0x70) = 1;
+    char *env = *(char **)(arg0 + 0xC);
+    Time1D7520 now = *(Time1D7520 *)(env + 0x104);
+    Time1D7520 before;
+    Time1D7520 step;
+    f32 dt = *(f32 *)(env + 0xAC);
+    step.whole = (f32)(int)dt;
+    step.part = dt - step.whole;
+    f32 since = now.whole - step.whole + now.part - step.part;
+    before.whole = (f32)(int)since;
+    before.part = since - before.whole;
+    *(Time1D7520 *)(arg0 + 0x74) = before;
+    ResetRest1D73A8(arg0);
+    *(Time1D7520 *)(arg0 + 0x74) = now;
+    for (int i = ((UnkVec1D6AC8 *)(arg0 + 0x5C))->len() - 1; i >= 0; i--)
+    {
+        char *obj = ((UnkVec1D6AC8 *)(arg0 + 0x5C))->at(i);
+        *(s8 *)(obj + 0x78) = 1;
+        Run1F3BA0__12UnkObj1F3BA0(obj);
+    }
 }

@@ -434,7 +434,7 @@ f32 func_001EF680(void *arg0)
 }
 
 extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(int, void *);
-void func_001ED8F0(void *, void *); // 0x001ED8F0
+void FillContactInfo1ED8F0(void *, void *); // 0x001ED8F0
 void func_001F1220(void *); // 0x001F1220
 struct UnkSub1EF2F8
 {
@@ -452,7 +452,7 @@ void func_001EF2F8(char *arg0, char *arg1, void *arg2)
         {
             func_001F1220(s1);
             char *s0 = *(char **)((char *)s1 + 0x40);
-            func_001ED8F0(s1, s0);
+            FillContactInfo1ED8F0(s1, s0);
             if (((*(u64 *)(s0 + 0x50) >> 0x28) & 3) == 1)
             {
                 func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(*(int *)(arg0 + 0x20), s1);
@@ -544,7 +544,7 @@ void func_001EDD00(char *arg0, char *arg1, int arg2, char *arg3, char *arg4)
         {
             func_001F1220(temp_s1_3);
             char *temp_s0_3 = *(char **)(temp_s1_3 + 0x40);
-            func_001ED8F0(temp_s1_3, temp_s0_3);
+            FillContactInfo1ED8F0(temp_s1_3, temp_s0_3);
             if (((*(u64 *)(temp_s0_3 + 0x50) >> 0x28) & 3) == 1)
             {
                 func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(*(int *)(arg0 + 0x20), temp_s1_3);
@@ -1324,4 +1324,55 @@ int SolveWorstContact1EE070(void *self)
     return 1;
     }
     return 0;
+}
+
+struct UnkMaterials1ED8F0 // at 0x9C of the environment, with its vptr at 4
+{
+    int mField00;
+    virtual int Slot0(int, int);
+    virtual f32 Slot1(void *);
+    virtual f32 Slot2(void *);
+};
+
+struct UnkInfo1ED8F0
+{
+    char pad00[0x30];
+    char *mObjs30[2];
+    int mEdges38[2];
+    int mMaterials40[2];
+    char pad48[0x18];
+    f32 mValue60;
+};
+
+struct UnkContact1ED8F0
+{
+    int pad00[2];
+    UnkEnd1EF020 mEnds08[2];
+    UnkEnd1EF020 *End(int i) { return &mEnds08[i]; }
+};
+
+// Fills the objects, edges and materials of a contact and asks the materials for its two factors.
+void FillContactInfo1ED8F0(void *self, void *out)
+{
+    char *arg0 = (char *)self;
+    UnkInfo1ED8F0 *info = (UnkInfo1ED8F0 *)out;
+    char *objA = ((UnkContact1ED8F0 *)arg0)->End(0)->mField08;
+    char *objB = ((UnkContact1ED8F0 *)arg0)->End(1)->mField08;
+    for (int i = 0; i < 2; i++)
+    {
+        UnkEnd1EF020 *end = ((UnkContact1ED8F0 *)arg0)->End(i);
+        int found = func_001E2808__FP12UnkObj1E2808(end);
+        if (found == 0)
+            info->mMaterials40[i] = *(int *)(end->mField08 + 0x90);
+        else
+            info->mMaterials40[i] = (*(UnkMaterials1ED8F0 **)(*(char **)(((UnkContact1ED8F0 *)arg0)->End(0)->mField08 + 0x14) + 0x9C))->Slot0(0, found);
+    }
+    char *env = *(char **)(objA + 0x14);
+    info->mObjs30[0] = objA;
+    info->mObjs30[1] = objB;
+    info->mEdges38[0] = ((UnkContact1ED8F0 *)arg0)->End(0)->pad0C[1];
+    info->mEdges38[1] = ((UnkContact1ED8F0 *)arg0)->End(1)->pad0C[1];
+    UnkMaterials1ED8F0 *m = *(UnkMaterials1ED8F0 **)(env + 0x9C);
+    info->mValue60 = m->Slot2(info);
+    *(f32 *)(arg0 + 0x44) = m->Slot1(info);
 }

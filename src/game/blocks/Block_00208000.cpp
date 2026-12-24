@@ -1607,3 +1607,115 @@ void AddKeyValue20A620(int self, int key, f32 value)
         }
     }
 }
+
+// Puts an element in a sorted list and returns its entry. Long walks add the entry to a second list of groups, which
+// the next searches go through first.
+int AddSorted20AD18(void *list, void *elem, f32 value)
+{
+    UnkMinList20B298 *arg0 = (UnkMinList20B298 *)list;
+    UnkEntry20B298 *e;
+    int index;
+    arg0->mCount10++;
+    if (arg0->mFree02 != 0xFFFF)
+    {
+        index = arg0->mFree02;
+        e = &arg0->mEntries04[index];
+        arg0->mFree02 = e->mNext04;
+    }
+    else
+    {
+        u32 i;
+        UnkEntry20B298 *more = (UnkEntry20B298 *)ActionMalloc20A060((arg0->mField00 + 1) * 2 * 16);
+        for (i = 0; i < arg0->mField00; i++)
+            more[i] = arg0->mEntries04[i];
+        arg0->mField00 = arg0->mField00 * 2 + 1;
+        if (arg0->mEntries04 != 0)
+        {
+            ActionFree20A0E8(arg0->mEntries04);
+            arg0->mEntries04 = 0;
+        }
+        index = i;
+        arg0->mEntries04 = more;
+        e = &more[index];
+        i = index + 1;
+        arg0->mFree02 = i;
+        for (; i < arg0->mField00; i++)
+            arg0->mEntries04[i].mNext04 = i + 1;
+        arg0->mEntries04[arg0->mField00 - 1].mNext04 = 0xFFFF;
+    }
+    e->mField0C = (int)elem;
+    e->mPrevGroup00 = 0xFFFE;
+    e->mValue08 = value;
+    if (value <= arg0->mMin08)
+    {
+        arg0->mMin08 = value;
+        e->mNext04 = arg0->mFirst0E;
+        if (arg0->mFirst0E != 0xFFFF)
+            arg0->mEntries04[arg0->mFirst0E].mPrev06 = index;
+        arg0->mFirst0E = index;
+        e->mPrev06 = 0xFFFF;
+        return index;
+    }
+    int groups = 3;
+    int group = arg0->mGroups0C;
+    int cur = arg0->mFirst0E;
+    while (group != 0xFFFF)
+    {
+        UnkEntry20B298 *g = &arg0->mEntries04[group];
+        if (value <= g->mValue08)
+            break;
+        cur = group;
+        group = g->mPrevGroup00;
+        groups++;
+    }
+    int start = cur;
+    int steps = 0;
+    UnkEntry20B298 *at = &arg0->mEntries04[start];
+    int next = at->mNext04;
+    while (next != 0xFFFF)
+    {
+        at = &arg0->mEntries04[next];
+        steps++;
+        if (at->mValue08 < value)
+        {
+            cur = next;
+            next = at->mNext04;
+            continue;
+        }
+        UnkEntry20B298 *before = &arg0->mEntries04[cur];
+        e->mNext04 = before->mNext04;
+        arg0->mEntries04[next].mPrev06 = index;
+        e->mPrev06 = cur;
+        before->mNext04 = index;
+        goto linked;
+    }
+    e->mNext04 = next;
+    e->mPrev06 = cur;
+    at->mNext04 = index;
+linked:
+    if (steps > groups)
+    {
+        int mid = start;
+        for (int i = 2; i < groups; i++)
+            mid = arg0->mEntries04[mid].mNext04;
+        UnkEntry20B298 *to = &arg0->mEntries04[mid];
+        int prev = arg0->mEntries04[start].mPrevGroup00;
+        if (prev != 0xFFFE)
+        {
+            to->mNextGroup02 = start;
+            to->mPrevGroup00 = prev;
+            if (prev != 0xFFFF)
+                arg0->mEntries04[prev].mNextGroup02 = mid;
+            arg0->mEntries04[start].mPrevGroup00 = mid;
+        }
+        else
+        {
+            to->mPrevGroup00 = arg0->mGroups0C;
+            to->mNextGroup02 = 0xFFFF;
+            if (arg0->mGroups0C != 0xFFFF)
+                arg0->mEntries04[arg0->mGroups0C].mNextGroup02 = mid;
+            arg0->mGroups0C = mid;
+        }
+    }
+    return index;
+}

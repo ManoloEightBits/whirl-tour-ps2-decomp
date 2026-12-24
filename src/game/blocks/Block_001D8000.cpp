@@ -2047,3 +2047,124 @@ extern "C" void DestroyEnvironment1DA978(UnkEnv1DA978 *arg0, int flags)
     if (flags & 1)
         __builtin_delete(arg0);
 }
+
+struct Time1D9AD8 { f32 whole, part; };
+
+static inline void SetTime1D9AD8(Time1D9AD8 *to, f32 sum)
+{
+    Time1D9AD8 t;
+    t.whole = (f32)(int)sum;
+    t.part = sum - t.whole;
+    *to = t;
+}
+
+// Both times since when a core has not moved start again now.
+void ResetRestTimes1D9AD8(void *self)
+{
+    char *arg0 = (char *)self;
+    Time1D9AD8 now = *(Time1D9AD8 *)(*(char **)(arg0 + 0xC) + 0x104);
+    SetTime1D9AD8((Time1D9AD8 *)(arg0 + 0x170), now.whole + now.part);
+    SetTime1D9AD8((Time1D9AD8 *)(arg0 + 0x178), now.whole + now.part);
+}
+
+extern "C" void func_001FC7D0__FPcPf(int, void *);
+extern "C" void func_001FA808__FPcP14UnkEvent1FA720(int, void *);
+extern "C" void func_001DC540__FPvT0(void *, void *);
+extern "C" int func_001CA2A0__Fi(void *);
+
+static inline void Later1DAE18(Time1D9AD8 *to, const Time1D9AD8 &from, f32 dt)
+{
+    to->whole = from.whole;
+    to->part = from.part + dt;
+    while (to->part > 1.0f)
+    {
+        to->whole += 1.0f;
+        to->part -= 1.0f;
+    }
+}
+
+// Moves the clock of the environment back to 0: tells both managers the base time and takes it from the current one.
+void RestartClock1DAE18(char *arg0)
+{
+    Time1D9AD8 t;
+    t = *(Time1D9AD8 *)(arg0 + 0x114);
+    func_001FC7D0__FPcPf(*(int *)(arg0 + 4), &t);
+    t = *(Time1D9AD8 *)(arg0 + 0x114);
+    func_001FA808__FPcP14UnkEvent1FA720(*(int *)(arg0 + 8), &t);
+    Time1D9AD8 now = *(Time1D9AD8 *)(arg0 + 0x104);
+    Time1D9AD8 base = *(Time1D9AD8 *)(arg0 + 0x114);
+    f32 since = now.whole - base.whole + now.part - base.part;
+    t.whole = (f32)(int)since;
+    t.part = since - t.whole;
+    func_001DC540__FPvT0(arg0, &t);
+    t.whole = 0.0f;
+    t.part = 0.0f;
+    *(Time1D9AD8 *)(arg0 + 0x114) = t;
+    Time1D9AD8 zero;
+    zero.whole = 0.0f;
+    zero.part = 0.0f;
+    f32 step = *(f32 *)(arg0 + 0xAC);
+    Time1D9AD8 next;
+    func_001CA2A0__Fi(&next);
+    Later1DAE18(&next, zero, step);
+    t = next;
+    *(Time1D9AD8 *)(arg0 + 0x10C) = t;
+}
+
+extern "C" void InitCore1D7800__FPcT0(void *, void *);
+extern "C" void func_001F0828__Fiii(void *, void *, void *);
+extern "C" void func_00223670(void *, void *, void *);
+
+struct Empty1D9DC0 { int a; Empty1D9DC0() {} };
+
+struct Bits1D9DC0
+{
+    s64 pad00 : 2;
+    s64 mFixed : 2;
+    s64 rest : 60;
+};
+
+struct Step1D9DC0
+{
+    f32 mStep00;
+    f32 mRate04;
+    char *mEnv08;
+    Step1D9DC0(char *env)
+    {
+        mEnv08 = env;
+        mStep00 = *(f32 *)(env + 0xAC);
+        mRate04 = *(f32 *)(env + 0xB0);
+    }
+};
+
+struct Pair1D9DC0 { Empty1D9DC0 mCores[3]; void *operator new(u32, void *p) { return p; } };
+
+static inline void *InitMerged1D9DC0(char *self, char *a, char *b)
+{
+    InitCore1D7800__FPcT0(self, **(void ***)(a + 0x60));
+    new ((void *)(self + 0x208)) Pair1D9DC0;
+    memset(self, 0, 0x210);
+    int fixed = (int)(*(s64 *)a >> 2);
+    ((Bits1D9DC0 *)self)->mFixed = (int)(*(s64 *)b >> 2) | fixed;
+    *(char **)(self + 0xC) = *(char **)(a + 0xC);
+    *(s8 *)(self + 0x70) = 1;
+    func_001F0828__Fiii(self, a, b);
+    Step1D9DC0 step(*(char **)(self + 0xC));
+    void *core = self;
+    func_00223670(&core, &step, 0);
+    return self;
+}
+
+// Constructor of a core made of two others: it is fixed if one of them is.
+void *InitMergedCore1D9DC0(char *self, char *a, char *b)
+{
+    return InitMerged1D9DC0(self, a, b);
+}
+
+// The same for a core with one more field at 0x210.
+void *InitMergedCoreLinked1D9EC8(char *self, char *a, char *b)
+{
+    InitMerged1D9DC0(self, a, b);
+    *(int *)(self + 0x210) = 0;
+    return self;
+}

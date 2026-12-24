@@ -1540,3 +1540,14 @@ From the thirty-sixth round (eight physics functions):
 - **Three loops that only count down from 1 to -1:** a local structure with three arrays `[2]` of a class with an empty constructor (`0x001D6AC8`).
 - **`lui`/`ori` of `0xFFFFFFF0` instead of `addiu -0x10`:** write the unsigned constant, not `~0xF` (`0x001DF8A8`).
 - **Normalizing a row without loading `y` and `z` again:** read `x`, `y`, `z` into locals first and store `v[0] = x * inv` (`0x00205728`).
+
+From the thirty-seventh round (eight physics functions):
+
+- **A long function where only registers differ (41 lines), with an early exit out of a search loop:** write the last store in both exits (`before->mNext04 = index;` with its own
+  pointer inside the loop, `at->mNext04 = index;` after it) and let the compiler join them; one shared pointer changes every register after it (`0x0020AD18`).
+- **`a | b` where the game loads `a` first but the result stays in the register of `b`:** put the first in a local, `int x = a;` and then `b | x` (`0x001D9DC0`).
+- **Empty countdown loop that starts at `n` (`li $v0, 2`):** the array of a class with an empty constructor has `n + 1` elements; placement `new` without `throw()` leaves
+  no null test (`0x001D9DC0`).
+- **A value loaded before a group of stores that do not need it:** a local declared before the stores (`char *env = objA->env;`), not at its use (`0x001ED8F0`).
+- **Temporaries of inlined functions share a stack slot, locals do not:** if the game uses new slots for two copied times, copy them into locals of the caller (`0x001DAE18`).
+- **A time reset twice with the same values stored twice to the same slot:** an inline `SetTime(to, sum)` called twice; the sum is joined, the stores are not (`0x001D9AD8`).

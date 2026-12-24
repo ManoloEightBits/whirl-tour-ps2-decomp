@@ -526,14 +526,14 @@ void func_001D09C8(UnkObj1D09C8 **arg0)
 #endif
 
 struct UnkTime1D1DC8 { f32 a, b; };
-int func_0020AD18(void *, void *, f32); // 0x0020AD18
+int AddSorted20AD18(void *, void *, f32); // 0x0020AD18
 void func_001D1DC8(void **arg0, void *arg1, char *arg2)
 {
     f32 *v0 = (f32 *)(arg2 + 0x44);
     arg0[2] = arg2;
     f32 f3 = *(f32 *)(arg2 + 0x44);
     UnkTime1D1DC8 t = *(UnkTime1D1DC8 *)(*(char **)(arg2 + 0x14) + 0x104);
-    arg0[0] = (void *)func_0020AD18(arg2 + 0x64, arg0, v0[4] + v0[2] * (((t.a - f3) + t.b) - v0[1]) + 1e20f);
+    arg0[0] = (void *)AddSorted20AD18(arg2 + 0x64, arg0, v0[4] + v0[2] * (((t.a - f3) + t.b) - v0[1]) + 1e20f);
     arg0[3] = arg1;
 }
 
@@ -1226,7 +1226,7 @@ static inline void Requeue1D1858(int *side, char *queue, const f32 *hull, const 
     UnkTime1D1DC8 t = now;
     f32 d = dist;
     RemoveSorted20B298__FPvi(queue, *side);
-    *side = func_0020AD18(queue, side, HullAt1D1858(hull, t) + d);
+    *side = AddSorted20AD18(queue, side, HullAt1D1858(hull, t) + d);
 }
 
 #ifdef NON_MATCHING
@@ -1288,7 +1288,7 @@ static inline void Watch1D1A20(UnkSide1D1A20 *side, void *owner, char *obj)
     side->mObj08 = obj;
     f32 start = *(f32 *)(obj + 0x44);
     UnkTime1D1DC8 t = *(UnkTime1D1DC8 *)(*(char **)(obj + 0x14) + 0x104);
-    side->mSlot00 = func_0020AD18(obj + 0x64, side, hull[4] + hull[2] * (((t.a - start) + t.b) - hull[1]) + 1e20f);
+    side->mSlot00 = AddSorted20AD18(obj + 0x64, side, hull[4] + hull[2] * (((t.a - start) + t.b) - hull[1]) + 1e20f);
     side->mOwner0C = owner;
 }
 
