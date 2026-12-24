@@ -880,7 +880,7 @@ struct UnkDome165100
 };
 
 // Makes the rings of vertices around a centre, wider at each ring, and the five layers over them.
-void *func_00165100(void *arg0, f32 x, f32 y, f32 z)
+void *InitDome165100(void *arg0, f32 x, f32 y, f32 z)
 {
     UnkDome165100 *dome = (UnkDome165100 *)arg0;
     int n = 0;

@@ -170,7 +170,7 @@ void func_00100AE0()
 // Functions of 0x00100000..0x00103FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_00101250();       // 0x00101250
+void DrawBossThrownObject101250();       // 0x00101250
 void DrawNodes1017A8(void *); // 0x001017A8
 void func_001A4DA8();       // 0x001A4DA8
 void MemFree1BD978(void *); // 0x001BD978
@@ -230,7 +230,7 @@ void FreeObjectPhysicsAndNodes101670(char *arg0, int arg1)
 
 void Action101250()
 {
-    func_00101250();
+    DrawBossThrownObject101250();
 }
 
 void Action1017A8(void *arg0)
@@ -1116,8 +1116,7 @@ static inline void Set103750(Vec3f *v, f32 x, f32 y, f32 z)
 }
 
 #ifdef NON_MATCHING
-// 0x00103750: 6 of 264 words differ: only the registers around the flags at +0x2C of the second sound (or the store of
-// +0x160 instead, depending on the form). Tried: helpers for both, barriers, the last position through a helper.
+// 0x00103750: 4 of 264 differ: the store of the second sound comes after its flags, which the game keeps in $a0.
 // Builds the parts of the object: its animated model (+0x13C), the sphere that rolls (+0x154) with its position
 // controller, the solid body (+0x150) with its rotation controller, and its two sounds.
 void func_00103750(char *arg0, int arg1)
@@ -1157,8 +1156,8 @@ void func_00103750(char *arg0, int arg1)
     *(int *)(arg0 + 0x158) = __10IP_PosCtrlP10UnkCtrlObj(__builtin_new(0x18), *(char **)(arg0 + 0x154));
     *(int *)(arg0 + 0x130) = 0;
     UnkListener103750 *l = new UnkListener103750(*(char **)(arg0 + 0x154));
-    *(UnkListener103750 **)(arg0 + 0x160) = l;
     Set103750(&l->mUp0C, 0.0f, 1.0f, 0.0f);
+    *(UnkListener103750 **)(arg0 + 0x160) = l;
     {
         int shape = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc("ics|convex|pedestrian"));
         char *def = FindPickupDef__FPCc("objpedestriancollision");
@@ -1232,13 +1231,13 @@ void AddToCoreVec901F4700(struct UnkIVPObj1F48A0 *, Vec3f *);      // 0x001F4700
 
 // Pushes the object against its own velocity, at a quarter of the unit.
 #ifdef NON_MATCHING
-// 0x001018A0: 4 of 43 differ: $f0 and $f1 are swapped in the copy of dir to v. Tried Vec3f::Set, locals, the order of the stores and
-// a struct copy.
+// 0x001018A0: 2 of 43 differ: the loads of y and z of dir are exchanged. Tried every order of loads and stores with and without locals.
 void func_001018A0(char *arg0, int arg1, int arg2, char *arg3)
 {
+    char *owner;
     Vec3f vel, dir;
-    char *owner = *(char **)(arg0 + 0xA8);
-    if (arg3 != 0)
+    owner = *(char **)(arg0 + 0xA8);
+    if (arg3)
         func_00101310(owner, *(char **)(arg3 + 8) + 0x20, *(char **)(arg3 + 8));
     VuVec v = *(VuVec *)(*(char **)(arg0 + 0x9C) + 0xB0);
     vel.Set(v.x, v.y, v.z);
@@ -1246,8 +1245,9 @@ void func_001018A0(char *arg0, int arg1, int arg2, char *arg3)
     {
         Vec3NormalizeScaled1B5158(&dir, &vel, -0.25f);
         v.x = dir.x;
+        f32 z = dir.z;
         v.y = dir.y;
-        v.z = dir.z;
+        v.z = z;
     } while (0);
     AddToCoreVec901F4700((struct UnkIVPObj1F48A0 *)arg0, (Vec3f *)&v);
     *(int *)(owner + 0x18) |= 1;
@@ -1272,7 +1272,7 @@ struct UnkQuat101250
 };
 
 // Draws the model of the object, taking its transform once a frame.
-void func_00101250(char *arg0)
+void DrawBossThrownObject101250(char *arg0)
 {
     if ((*(int *)(arg0 + 0x18) & 0x400) == 0)
     {
@@ -1326,7 +1326,7 @@ struct UnkObj101AA0
 };
 
 // Sets an attack object up and, if its definition has a shape, creates its body at the product of the two matrices.
-void *func_00101AA0(void *arg0, int parent, int local, int arg3, int arg4, void *def, int makeBody)
+void *InitBossAttackObject101AA0(void *arg0, int parent, int local, int arg3, int arg4, void *def, int makeBody)
 {
     UnkObj101AA0 *obj = (UnkObj101AA0 *)arg0;
     obj->mField18 = 0;
@@ -1447,7 +1447,7 @@ struct UnkThrowParams100C68
 };
 
 // Prepares an object that a boss throws: its physics, its particles and its sound.
-void *func_00100C68(void *arg0, void *matrix, void *params, void *owner, int kind)
+void *InitBossThrownObject100C68(void *arg0, void *matrix, void *params, void *owner, int kind)
 {
     UnkThrow100C68 *obj = (UnkThrow100C68 *)arg0;
     UnkThrowParams100C68 *par = (UnkThrowParams100C68 *)params;

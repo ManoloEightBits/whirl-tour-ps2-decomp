@@ -53,7 +53,7 @@ struct UnkVec1FF038
 };
 
 void func_0020B298(void *, int); // 0x0020B298
-void func_00213F08(void *); // 0x00213F08
+void CollectTreeLeaves213F08(void *); // 0x00213F08
 
 struct UnkObj1FC4A0
 {

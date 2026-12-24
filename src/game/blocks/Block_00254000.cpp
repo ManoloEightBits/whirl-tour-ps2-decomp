@@ -290,7 +290,7 @@ extern "C" int GetThreadId();
 void sceSifInitRpc(int);
 extern "C" void sceSifSetRpcQueue(void *, int);
 extern "C" void sceSifRegisterRpc(void *, int, void *, void *, int, int, void *);
-void func_0023C220(void *);
+void RpcServeLoop23C220(void *);
 extern char data_00254180[];
 extern char data_002BC5C0[];
 
@@ -300,7 +300,7 @@ void func_00254118() {
     sceSifInitRpc(0);
     sceSifSetRpcQueue(sp0, GetThreadId());
     sceSifRegisterRpc(sp20, 0x80000704, data_00254180, data_002BC5C0, 0, 0, sp0);
-    func_0023C220(sp0);
+    RpcServeLoop23C220(sp0);
 }
 
 
@@ -527,7 +527,7 @@ u8 func_00254340(int)
 
 extern "C" int func_00236FD8__FPv(void *);
 
-int func_00254CD8(char *arg0, int fmt, int ap)
+int PrintUnbuffered254CD8(char *arg0, int fmt, int ap)
 {
     struct UnkBuf {
         u8 *p;
@@ -601,7 +601,7 @@ extern int data_002809DC;
 extern char data_002B8E70[];
 extern char data_002BB4C0[];
 
-int func_00254040(int priority)
+int StartStreamingThread254040(int priority)
 {
     UnkThread254040 thread;
     int id[4];

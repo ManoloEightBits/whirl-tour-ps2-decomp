@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-24)
 
-- **`.text` matched:** 708,772 / 1,401,448 B (**50.574%**, relink SHA-1 match, 5,402 linked).
-  - Without runtime (`0x100000..0x228F2F`): 633,632 / 1,216,304 B (**52.095%**).
-  - Game (`0x100000..0x1C62CF`): 412,592 / 811,728 B (**50.829%**).
-  - Physics (`0x1C62D0..0x228F2F`): 221,040 / 404,576 B (**54.635%**).
+- **`.text` matched:** 710,576 / 1,401,448 B (**50.703%**, relink SHA-1 match, 5,409 linked).
+  - Without runtime (`0x100000..0x228F2F`): 635,436 / 1,216,304 B (**52.243%**).
+  - Game (`0x100000..0x1C62CF`): 414,120 / 811,728 B (**51.017%**).
+  - Physics (`0x1C62D0..0x228F2F`): 221,316 / 404,576 B (**54.703%**).
   - Runtime (`0x228F30..0x256267`): 75,140 / 185,144 B (**40.585%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,408 / ~7,125 (75.902%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **403** `#ifdef NON_MATCHING` occurrences.
-  About 1804 of the 5,408 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 392 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+- **Functions (`verify.py`):** **5,415 / ~7,125 (76.000%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **396** `#ifdef NON_MATCHING` occurrences.
+  About 1685 of the 5,415 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 399 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -146,7 +146,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `AI_AttackType`), `0x001ABE90`, `0x0019AE90`, `0x00172060`, `0x00191578`, `0x001A5818`, `0x0019AB00`.
      Parked in that round, closest first: `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001C0840`, `0x001360F8`.
-   - **403** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **396** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Until later that day it
      skipped, without saying so, 12 bodies with the same local name in two blocks; searched since (60 s each, no match; `0x0022F9A0` went from 11 words to 2),
      and a body it cannot search is now an `ERROR` line (13 left). Before it, `rank_nonmatching.py` measured 545 (159,072 B):
@@ -307,9 +307,13 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
            `0x0019B138`, `0x0019DAC0`, `0x001A5818`, `0x001B99C8`, `0x001BC6A8`, `0x001BD558`, `0x001C5C68`, `0x001D8760`, `0x0020C0D0`, `0x0020F148`,
            `0x00212508`, `0x00247E90`. `0x00195810` matched already and was still parked. Notes on them further up are older.
          - The search does not compare the addresses of data: `0x001A5818` came out with five arrays exchanged; `verify.py` shows it.
-         - Closest now (stored forms, not written into `src/`): `0x0013FEB8` (1), `0x001BC9D0`, `0x001018A0`, `0x00118478` and `0x00220938` (2),
-           `0x00142720` and `0x001461E0` (3), `0x001B29B0`, `0x001E1EC0`, `0x0017F0E8`, `0x001E21C0`, `0x00103750` and `0x001BF9D0` (4).
-     28. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
+     28. Twenty-eighth round (2026-12-24): the closest forms of the search finished by hand, 7 matches (1,804 B): `0x001E1EC0`, `0x001B29B0`,
+           `0x0017F0E8`, `0x00220938`, `0x001E21C0`, `0x00142720` (starts the sound) and `0x00118478`.
+         - Still parked, with the closest form written in `src/`: `0x0013FEB8` (1: `lb` for `lw`), `0x001018A0` (2: two loads exchanged), `0x001BC9D0` (2: a `movz`
+           before a store), `0x001461E0` (3: order of three addresses before a loop), `0x001BF9D0` (4: two `lui` exchanged) and `0x00103750` (4: the flags in
+           `$v1`, not `$a0`). Tried on each: 30 to 130 forms by hand and a search of its own from the closest form (52,480 tries, nothing better).
+           `cpp_permute.py` cannot search `0x00103750` (`scoped()` rejects the body) and times out on `0x001461E0`.
+     29. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
         `0x0022A7D8` and `0x0023B4C8`, so it does not search them. Cause unknown.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer
@@ -444,9 +448,13 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
      a field or size (`GetTrickField28`, `AllocWithCount1B0E58`) says only that: the meaning is still unknown. Not read: the runtime
      region `0x00228F30..0x00256267` and bodies over 45 lines without a comment. Left alone because the code does not say enough:
      constructors that only set fields, and calls into unnamed code.
+   - Sweep of 2026-12-24 (the 269 functions matched since the last one that had an address name, runtime included): 125 named after what the code does:
+     boss attacks, physics set-up, unlocks, tracks, matrices, hash tables, software floats, C++ exceptions, number formatting, VIF registers and the MPEG parser
+     (after its own messages). Left alone: the `Slot`-calling loops and constraint maths of the physics, the file RPC calls (only a command number is known)
+     and constructors that only set fields.
    - Next: remaining helpers in `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers,
      block `0x00244000`, the 8 address-named functions left among the level-loader parsers (`0x00127848..0x0012BBB0`), the
-     most-called helpers without a name (`name_evidence.py callers`; `func_001F48A0` has 61), 1,603 matched functions with an address name. `QueueAnimById11A3E0`
+     most-called helpers without a name (`name_evidence.py callers`; `func_001F48A0` has 61), 1,685 matched functions with an address name. `QueueAnimById11A3E0`
      (123 callers, parked: 19 of 35 instructions differ after some 650 variants) and `AddToDrawList150FD0` (64, matched) have a name now. `name_evidence.py strings` also lists
      pointers into the middle of another string ("catapulted away (d)", "fer (d)"): those are not evidence.
 2. **Keyword parsers (`tools/analysis/keyword_fields.py`):**

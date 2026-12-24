@@ -472,7 +472,7 @@ void SetCrossMatrix1C5C18(Mat3_1C5C18 *a, Mat3_1C5C18 *b)
     a->m[8] = 0;
 }
 
-void func_001C5C68(Mat3_1C5C18 *a, Mat3_1C5C18 *b)
+void MatTransposed3x31C5C68(Mat3_1C5C18 *a, Mat3_1C5C18 *b)
 {
     a->m[0] = b->m[0];
     a->m[4] = b->m[4];

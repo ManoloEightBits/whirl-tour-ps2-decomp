@@ -807,7 +807,7 @@ extern f32 data_00262130[];
 extern f32 data_00262190[];
 extern f32 data_002621F0[];
 
-int func_001B5A68(void *, void *); // 0x001B5A68
+int ClassifySpherePlanes1B5A68(void *, void *); // 0x001B5A68
 int GetTotalGoals1550F8();         // 0x001550F8
 extern int gUnlockGoals261CB8[];
 
@@ -824,7 +824,7 @@ int func_00150758(char *arg0, void *arg1)
     do {
         sp[3] = *(f32 *)(arg0 + 0x64);
     } while (0);
-    switch (func_001B5A68(arg1, sp))
+    switch (ClassifySpherePlanes1B5A68(arg1, sp))
     {
     case 0:
         return 0;

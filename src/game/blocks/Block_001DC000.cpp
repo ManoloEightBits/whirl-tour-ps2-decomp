@@ -57,8 +57,8 @@ struct UnkObj1F3648;
 
 void func_001F5FE0(int, UnkObj1F3648 *, int); // 0x001F5FE0
 extern "C" void func_001F6148(int, UnkObj1F3648 *, int); // 0x001F6148
-void func_001F62B0(int, UnkObj1F3648 *, int); // 0x001F62B0
-void func_001F6460(int, UnkObj1F3648 *, int); // 0x001F6460
+void RemoveListenerForKey1F62B0(int, UnkObj1F3648 *, int); // 0x001F62B0
+void RemoveListenerForKey1F6460(int, UnkObj1F3648 *, int); // 0x001F6460
 void func_001DBAE0(int, int); // 0x001DBAE0
 
 struct UnkObj1DC828
@@ -325,7 +325,7 @@ void func_001DC828(UnkObj1DC828 *arg0, UnkObj1F3648 *arg1, int arg2)
 
 void func_001DC848(UnkObj1DC828 *arg0, UnkObj1F3648 *arg1, int arg2)
 {
-    func_001F62B0(arg0->mField0C, arg1, arg2);
+    RemoveListenerForKey1F62B0(arg0->mField0C, arg1, arg2);
 }
 
 void func_001DC868(UnkObj1DC828 *arg0, UnkObj1F3648 *arg1, int arg2)
@@ -335,7 +335,7 @@ void func_001DC868(UnkObj1DC828 *arg0, UnkObj1F3648 *arg1, int arg2)
 
 void func_001DC888(UnkObj1DC828 *arg0, UnkObj1F3648 *arg1, int arg2)
 {
-    func_001F6460(arg0->mField0C, arg1, arg2);
+    RemoveListenerForKey1F6460(arg0->mField0C, arg1, arg2);
 }
 
 void PushBack1DC8A8(UnkObjV130 *arg0, int arg1)

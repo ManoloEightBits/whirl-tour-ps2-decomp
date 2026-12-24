@@ -1838,7 +1838,7 @@ void func_001BC338(UnkObj1BC338 *arg0, int arg1, int arg2)
 void *MemAlloc1BD958(int);
 
 // 2026-12-23: the body was rewritten; 2 of 41 words differ (counts above are older).
-u32 func_001BF530(int arg0)
+u32 ScratchpadRingAlloc1BF530(int arg0)
 {
     if (data_0027B6D0 == 0)
     {
@@ -2523,7 +2523,7 @@ struct UnkObj1BC6A8
     char pad38[0x8];
 };
 
-void *func_001BC6A8(void (*arg0)(), int arg1)
+void *CreateTask1BC6A8(void (*arg0)(), int arg1)
 {
     if (data_0027B6BC == 0)
         data_0027B6BC = (int)ListHolderNew1BD038();
@@ -2717,33 +2717,30 @@ struct Task1BC9D0
 void func_001BD228(void *);
 
 #ifdef NON_MATCHING
-// 0x001BC9D0: the order of 5 of 59: the priority constant is loaded after the first stores. Tried: every place for the data
-// pointer and the priority, do-while(0) around each group.
+// 0x001BC9D0: 2 of 59 differ: the game clears the first link before the movz of the data pointer. Tried the form of CreateTask1BC6A8
+// and every order of the group.
 // Makes a task that calls a function, with room for its data after it, and puts it in the current list.
 void *func_001BC9D0(void *run, int size)
 {
-    if (data_0027B6BC == 0)
+    if (!data_0027B6BC)
         data_0027B6BC = (int)ListHolderNew1BD038();
-    if (data_0027B6C0 == 0)
+    if (0 == data_0027B6C0)
         data_0027B6C0 = (int)ListHolderNew1BD038();
     if (data_0027B6B8 == 0)
         data_0027B6B8 = data_0027B6BC;
     Task1BC9D0 *task = (Task1BC9D0 *)func_001BD558(size + 0x40, 6);
-    if (task != 0)
+    if (0 != task)
     {
-        task->mPrev04 = 0;
-        task->mNext00 = 0;
-        task->mField10 = 0;
-        task->mField1C = 0;
+        { int gone = 0; do { } while (gone); }
+        task->mNext00 = task->mPrev04 = 0;
+        task->mField1C = task->mField10 = 0;
+        task->mData14 = 0 == size ? 0 : task + 1;
         task->mField24 = 0;
-        task->mData14 = size == 0 ? 0 : task + 1;
         task->mPriority18 = 2000;
         func_001BD228(task->mList2C);
-        do
-        {
+        do {
             task->mRun08 = run;
-            task->mField0C = 0;
-            task->mField20 = 0;
+            task->mField20 = task->mField0C = 0;
         } while (0);
         func_001BCF10(data_0027B6B8, task);
     }
@@ -2809,23 +2806,26 @@ struct UnkEntry1BF9D0
 extern UnkEntry1BF9D0 data_002B4660[20];
 
 #ifdef NON_MATCHING
-// 0x001BF9D0: 9 of 36 differ: the game does not test the count before the loop. Tried the index and the pointer forms.
+// 0x001BF9D0: 4 of 36 differ: the address of the table is computed between those of data_0027B6DC and data_0027B6D8. Tried the index and
+// the pointer forms with every order of the stores.
 void func_001BF9D0(int arg0)
 {
-    if (data_0027B6D4 == -1)
+    if (-1 == data_0027B6D4)
     {
         int h = func_001C0A10("");
+        while (1) { break; }
+        data_0027B6DC = h;
         data_0027B6D4 = 0;
         data_0027B6D8 = arg0;
-        data_0027B6DC = h;
-        for (UnkEntry1BF9D0 *p = data_002B4660; (int)p < (int)(data_002B4660 + 20); p++)
         {
-            (*p).mField00 = 0;
-            (*p).mField04 = 0;
-            (*p).mField08 = 0;
-            (*p).mField0C = 0;
-            (*p).mField14 = 0;
-            (*p).mField18 = 0;
+            UnkEntry1BF9D0 *p = data_002B4660;
+            do
+            {
+                (*p).mField04 = (*p).mField00 = 0;
+                (*p).mField0C = (*p).mField08 = 0;
+                (*p).mField18 = (*p).mField14 = 0;
+                p++;
+            } while ((int)p < (int)(data_002B4660 + 20));
         }
     }
 }
@@ -2982,7 +2982,7 @@ void AddBytes1BFB60__15StreamReq1BFAF0i();
 
 // Starts the reading of a file: takes a free entry of the twenty of data_002B4660, and opens the file in the CD archive
 // or, without one, by its path. Returns 0 when the file is not there.
-UnkEntry1BF9D0 *func_001BF6E8(const char *path)
+UnkEntry1BF9D0 *OpenFileRequest1BF6E8(const char *path)
 {
     UnkEntry1BF9D0 *slot = 0;
     for (int i = 0; i < 20; i++)

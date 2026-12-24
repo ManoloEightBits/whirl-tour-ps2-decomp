@@ -795,7 +795,7 @@ void func_0020E2E8(VHash20DF80 *arg0, int arg1, int arg2)
     }
 }
 
-void func_0020C0D0(f32 *arg0)
+void QuatNormalize20C0D0(f32 *arg0)
 {
     f32 x = arg0[0];
     f32 y = arg0[1];
@@ -1012,16 +1012,16 @@ int func_0020C4F8(const char *, const char *, int); // 0x0020C4F8
 extern const u8 data_002AE741[];
 
 extern "C" f32 sqrtf(f32);
-extern "C" f32 func_00247170__Fv(f32); // 0x00247170: the sine
+extern "C" f32 SinFloat247170__Fv(f32); // 0x00247170: the sine
 
 // Quaternion of the rotation of angular velocity v during t: the sine of each half angle, clamped so that the square
 // root of w stays real.
 extern "C" void QuatFromRotation20BBB8(UnkQuat20C1B8 *q, UnkObj20BB58 *v, f32 t)
 {
     t *= 0.5f;
-    q->mX00 = func_00247170__Fv(v->mField00 * t);
-    q->mY04 = func_00247170__Fv(v->mField04 * t);
-    q->mZ08 = func_00247170__Fv(v->mField08 * t);
+    q->mX00 = SinFloat247170__Fv(v->mField00 * t);
+    q->mY04 = SinFloat247170__Fv(v->mField04 * t);
+    q->mZ08 = SinFloat247170__Fv(v->mField08 * t);
     q->mW0C = sqrtf(1.0f - (q->mX00 * q->mX00 + q->mY04 * q->mY04 + q->mZ08 * q->mZ08 <? 1.0f));
 }
 
@@ -1045,9 +1045,9 @@ void QuatFromSmallRotation20BC60(UnkQuat20C1B8 *q, UnkObj20BB58 *v, f32 t)
 void QuatFromRotationScaled20BCF8(UnkQuat20C1B8 *q, UnkObj20BB58 *v, f32 t)
 {
     t *= 0.5f;
-    q->mX00 = func_00247170__Fv(v->mField00 * t);
-    q->mY04 = func_00247170__Fv(v->mField04 * t);
-    q->mZ08 = func_00247170__Fv(v->mField08 * t);
+    q->mX00 = SinFloat247170__Fv(v->mField00 * t);
+    q->mY04 = SinFloat247170__Fv(v->mField04 * t);
+    q->mZ08 = SinFloat247170__Fv(v->mField08 * t);
     f32 len = q->mX00 * q->mX00 + q->mY04 * q->mY04 + q->mZ08 * q->mZ08;
     if (len > 1.0f)
     {
@@ -1062,9 +1062,9 @@ void QuatFromRotationScaled20BCF8(UnkQuat20C1B8 *q, UnkObj20BB58 *v, f32 t)
 
 void QuatFromAngles20BDF0(UnkQuat20C1B8 *q, f32 x, f32 y, f32 z)
 {
-    q->mX00 = func_00247170__Fv(x * 0.5f);
-    q->mY04 = func_00247170__Fv(y * 0.5f);
-    q->mZ08 = func_00247170__Fv(z * 0.5f);
+    q->mX00 = SinFloat247170__Fv(x * 0.5f);
+    q->mY04 = SinFloat247170__Fv(y * 0.5f);
+    q->mZ08 = SinFloat247170__Fv(z * 0.5f);
     q->mW0C = sqrtf(1.0f - (q->mX00 * q->mX00 + q->mY04 * q->mY04 + q->mZ08 * q->mZ08));
 }
 

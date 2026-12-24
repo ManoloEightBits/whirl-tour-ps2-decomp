@@ -12,7 +12,7 @@
 
 void *MemAlloc1BD958(int size); // 0x001BD958
 void MemFree1BD978(void *p);    // 0x001BD978
-void func_00199858(int count, int alignBits, void **outPtr); // 0x00199858
+void RingAllocVectors199858(int count, int alignBits, void **outPtr); // 0x00199858
 extern "C" f32 FontGetCharWidth1BACA8(void *, int); // 0x001BACA8
 extern "C" void FontGetGlyph1BAD18(void *, int, void *); // 0x001BAD18
 
@@ -210,7 +210,7 @@ void DrawTextEx19B2C0(TextObj *text, f32 maxWidth)
                 f32 gh = glyph.mAdvance08 * data_00265D00 * text->mScale1C.x;
                 glBindTexture(0xDE1, glyph.mTexId00);
                 Vec3f *verts;
-                func_00199858(6, 6, (void **)&verts);
+                RingAllocVectors199858(6, 6, (void **)&verts);
                 glVertexPointer(3, 0x1406, 0, verts);
                 glTexCoordPointer(2, 0x1406, 0, glyph.mUV0C);
                 f32 y0 = y - lineH;

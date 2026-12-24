@@ -630,14 +630,14 @@ struct UnkVec;
 struct UnkObjV34;
 void PushBack1E1C40(UnkVec *, int);
 void PushBack1E1D40(UnkObjV34 *, int);
-void *func_001E1E40(int, int, int);
+void *FindPairEntry1E1E40(int, int, int);
 void *func_001E2328(void *);
 
 void func_001F7990(int arg0, char *arg1)
 {
     int s2 = *(int *)(*(char **)(arg1 + 0x10) + 0x9C);
     int s3 = *(int *)(*(char **)(arg1 + 0x24) + 0x9C);
-    char *v = (char *)func_001E1E40(arg0, s2, s3);
+    char *v = (char *)FindPairEntry1E1E40(arg0, s2, s3);
     if (v == 0)
     {
         v = (char *)func_001E2328(__builtin_new(0x40));
@@ -657,7 +657,7 @@ void func_001E22C0(UnkObj1E22C0 *, int);
 
 int func_001F78C8(int arg0, char *arg1)
 {
-    int *v0 = (int *)func_001E1E40(arg0, *(int *)(*(char **)(arg1 + 0x10) + 0x9C), *(int *)(*(char **)(arg1 + 0x24) + 0x9C));
+    int *v0 = (int *)FindPairEntry1E1E40(arg0, *(int *)(*(char **)(arg1 + 0x10) + 0x9C), *(int *)(*(char **)(arg1 + 0x24) + 0x9C));
     if (v0 == 0)
         *v0 = 0;
     RemoveElem1E1CA8(v0, arg1);
@@ -1293,7 +1293,7 @@ extern "C" void func_001D6C90(void *);
 extern "C" void func_001F2768(void *, int);
 extern "C" void *func_001D7950(void *, void *, void *, void *, int, int);
 extern "C" void InitCoreFromTemplate1F2820__FP9Obj1F2820PcT1(void *, void *, void *);
-extern "C" void func_001F7668__FP12UnkObj1F7668(void *);
+extern "C" void WakeAllCores1F7668__FP12UnkObj1F7668(void *);
 extern "C" void func_001F3570__FP12UnkObj1F37A0(void *);
 extern "C" void func_00223670(void *, void *, void *);
 extern "C" void func_002243F0(void *, void *);
@@ -1427,7 +1427,7 @@ void GiveObjectOwnCore1F4B80(int objInt, void *arg1Ptr)
     InitCoreFromTemplate1F2820__FP9Obj1F2820PcT1(arg0, env, arg1);
     if (*(u8 *)(core + 0x70) < 8)
     {
-        func_001F7668__FP12UnkObj1F7668(*(void **)(arg0 + 0x9C));
+        WakeAllCores1F7668__FP12UnkObj1F7668(*(void **)(arg0 + 0x9C));
         func_001F3570__FP12UnkObj1F37A0(arg0);
         VuCopy(*(char **)(arg0 + 0x9C) + 0xB0, &speed);
         VuCopy(*(char **)(arg0 + 0x9C) + 0xA0, &spin);
@@ -1796,7 +1796,7 @@ void func_001F5FE0(int arg0, int key, int listener)
 }
 #endif
 
-void func_001F62B0(int arg0, int key, int listener)
+void RemoveListenerForKey1F62B0(int arg0, int key, int listener)
 {
     UnkListeners1F5FE0 *res;
     {
@@ -1874,7 +1874,7 @@ void func_001F6148(int arg0, int key, int listener)
 }
 #endif
 
-void func_001F6460(int arg0, int key, int listener)
+void RemoveListenerForKey1F6460(int arg0, int key, int listener)
 {
     UnkListeners1F5FE0 *res;
     {
@@ -1967,7 +1967,7 @@ static inline void WakeAll1F7668(char *arg0)
     }
 }
 
-void func_001F7668(char *arg0)
+void WakeAllCores1F7668(char *arg0)
 {
     WakeAll1F7668(arg0);
 }

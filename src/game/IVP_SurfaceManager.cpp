@@ -2,7 +2,7 @@
 
 #include "game/IVP_SurfaceManager.h"
 
-void func_00213F08(void *); // 0x00213F08
+void CollectTreeLeaves213F08(void *); // 0x00213F08
 void func_001D41A8(void *); // 0x001D41A8
 void func_001D4188(void *, char *); // 0x001D4188
 extern "C" f32 sqrtf(f32);
@@ -25,7 +25,7 @@ void IVP_SurfaceManager_Polygon::Slot7()
 
 void IVP_SurfaceManager_Polygon::Slot6(UnkVec1D5760 *)
 {
-    func_00213F08(mPoly04);
+    CollectTreeLeaves213F08(mPoly04);
 }
 
 void IVP_SurfaceManager_Polygon::Slot2(IVP_SurfaceManager_Vec3 *out)

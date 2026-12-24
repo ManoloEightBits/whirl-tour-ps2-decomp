@@ -803,7 +803,7 @@ extern int data_002800E8;
 extern int data_002800F0;
 extern int data_002800F4;
 
-void func_0024D180()
+void MpegReadSequenceDisplay24D180()
 {
     data_002800DC = MpegGetBits2507D0(3);
     data_002800E0 = MpegGetBits2507D0(1);
@@ -822,13 +822,13 @@ extern int data_00280088;
 extern "C" int func_0024F3A0(); // 0x0024F3A0
 extern "C" int func_0024F010(); // 0x0024F010
 extern "C" int func_0024D280(int, int, int, int, int *, int *, int *); // 0x0024D280
-int func_0024F9D0(int *, int *, int *, int (*)[2][2], int *, int *); // 0x0024F9D0
+int MpegReadMacroblockModes24F9D0(int *, int *, int *, int (*)[2][2], int *, int *); // 0x0024F9D0
 void func_00250938(); // 0x00250938
 int func_00250580(int); // 0x00250580
 void func_002506B8(int); // 0x002506B8
 int func_002509A0(); // 0x002509A0
 
-int func_0024F5D8(int arg0, int *arg1, int *arg2, int *arg3)
+int MpegReadSliceHeader24F5D8(int arg0, int *arg1, int *arg2, int *arg3)
 {
     data_00280088 = 0;
     func_00250938();
@@ -861,7 +861,7 @@ int func_0024F5D8(int arg0, int *arg1, int *arg2, int *arg3)
     return 0;
 }
 
-int func_0024F700(int arg0, int arg1)
+int MpegDecodeSlice24F700(int arg0, int arg1)
 {
     int pmv[8];
     int select[4];
@@ -871,7 +871,7 @@ int func_0024F700(int arg0, int arg1)
     int type;
     int motion;
     int dct;
-    int r = func_0024F5D8(arg1, &pos, &inc, pmv);
+    int r = MpegReadSliceHeader24F5D8(arg1, &pos, &inc, pmv);
     if (r != 0)
         return r;
     data_00280088 = 0;
@@ -903,7 +903,7 @@ int func_0024F700(int arg0, int arg1)
         }
         if (inc == 1)
         {
-            if (func_0024F9D0(&type, &motion, &dct, (int (*)[2][2])pmv, select, dmv) == 0)
+            if (MpegReadMacroblockModes24F9D0(&type, &motion, &dct, (int (*)[2][2])pmv, select, dmv) == 0)
             {
                 data_00280088 = 0;
                 return 1;
@@ -976,7 +976,7 @@ int func_0024F010()
     return ok;
 }
 
-void func_0024D018()
+void MpegReadSequenceExtension24D018()
 {
     data_00280830 = 1;
     func_0024EFE8(0);
@@ -1017,7 +1017,7 @@ extern int data_002801C0;
 extern int data_00280830;
 
 // 0x0024F9D0: one store (vectors[4] = 0) comes three instructions later than in the game.
-int func_0024F9D0(int *type, int *motion, int *dct, int (*vectors)[2][2], int *select, int *out)
+int MpegReadMacroblockModes24F9D0(int *type, int *motion, int *dct, int (*vectors)[2][2], int *select, int *out)
 {
     int count;
     int format;

@@ -576,7 +576,7 @@ struct UnkTty23A7F8
 extern UnkTty23A7F8 data_002B4E10;
 
 // 0x0023A7F8: 23 of 51 words differ (reload buf[i] instead of c)
-int func_0023A7F8(char *buf, int maxLen)
+int ReadTtyLine23A7F8(char *buf, int maxLen)
 {
     int i;
     for (i = 0; i < maxLen; i++)
@@ -1374,7 +1374,7 @@ void func_00239DE0()
 }
 #endif
 
-extern "C" int func_0023A7F8__FPci(int, int);
+extern "C" int ReadTtyLine23A7F8__FPci(int, int);
 
 int func_00239F00(int arg0, int arg1, int arg2)
 {
@@ -1386,7 +1386,7 @@ int func_00239F00(int arg0, int arg1, int arg2)
                 return -1;
             do { data_0027DA90 = 1; } while (0);
         }
-        return func_0023A7F8__FPci(arg1, arg2);
+        return ReadTtyLine23A7F8__FPci(arg1, arg2);
     }
     return -1;
 }
@@ -1403,7 +1403,7 @@ struct UnkBig238300
 
 UnkBig238300 *func_00237E48(void *, int); // 0x00237E48
 
-UnkBig238300 *func_00238300(void *arg0, UnkBig238300 *longer, UnkBig238300 *shorter)
+UnkBig238300 *BigMultiply238300(void *arg0, UnkBig238300 *longer, UnkBig238300 *shorter)
 {
     UnkBig238300 *result;
     int sizeClass;
@@ -1486,7 +1486,7 @@ UnkBig238300 *func_00238300(void *arg0, UnkBig238300 *longer, UnkBig238300 *shor
 }
 
 extern int data_002AF0A0[];
-UnkBigint238038 *func_00238300(int, UnkBigint238038 *, UnkBigint238038 *); // 0x00238300
+UnkBigint238038 *BigMultiply238300(int, UnkBigint238038 *, UnkBigint238038 *); // 0x00238300
 
 UnkBigint238038 *func_00238530(int reent, UnkBigint238038 *value, int power)
 {
@@ -1506,7 +1506,7 @@ UnkBigint238038 *func_00238530(int reent, UnkBigint238038 *value, int power)
     {
         if (power & 1)
         {
-            UnkBigint238038 *product = func_00238300(reent, value, square);
+            UnkBigint238038 *product = BigMultiply238300(reent, value, square);
             PushFreeBlock237EF0((UnkPool237EF0 *)reent, (UnkLink237EF0 *)value);
             value = product;
         }
@@ -1516,7 +1516,7 @@ UnkBigint238038 *func_00238530(int reent, UnkBigint238038 *value, int power)
         UnkBigint238038 *next = *(UnkBigint238038 **)square;
         if (next == 0)
         {
-            next = *(UnkBigint238038 **)square = func_00238300(reent, square, square);
+            next = *(UnkBigint238038 **)square = BigMultiply238300(reent, square, square);
             *(UnkBigint238038 **)next = 0;
         }
         square = next;
@@ -1527,7 +1527,7 @@ UnkBigint238038 *func_00238530(int reent, UnkBigint238038 *value, int power)
 extern "C" double dpmul(double, double);
 extern double data_002AF0B0[];
 
-double func_00238DF8(int power)
+double PowerOfTen238DF8(int power)
 {
     double value = 1.0;
     if (power < 24)
@@ -1558,7 +1558,7 @@ struct UnkTty23A510
 int func_00240FE0(int, int, u16); // 0x00240FE0
 int func_00241018(int, int, u16); // 0x00241018
 
-void func_0023A510(int event, int size, UnkTty23A510 *tty)
+void HandleTtyEvent23A510(int event, int size, UnkTty23A510 *tty)
 {
     switch (event)
     {
@@ -1608,7 +1608,7 @@ void func_0023A510(int event, int size, UnkTty23A510 *tty)
     }
 }
 
-s64 func_002389A0(s64 value)
+s64 GetDoubleUlp2389A0(s64 value)
 {
     union { s64 whole; int half[2]; } out;
     int high = ((int)(value >> 32) & 0x7FF00000) - 0x3400000;

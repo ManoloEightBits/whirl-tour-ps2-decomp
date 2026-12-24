@@ -859,7 +859,7 @@ f32 func_00248F68(int arg0, f32 x, f32 y)
     return x - ((z * (y * 0.5f - v * r) - y) - v * -0.16666667f);
 }
 
-f32 func_002484C0(f32 x, f32 y)
+f32 CosKernel2484C0(f32 x, f32 y)
 {
     int bits;
     f32 z;
@@ -1145,7 +1145,7 @@ int func_0024AD70(u32 *kind, int *number, u64 code)
 float func_00249500(float, float); // 0x00249500
 
 // value * 2 ^ power
-float func_002493A0(float x, int power)
+float ScaleByPowerOfTwo2493A0(float x, int power)
 {
     int bits;
     int exponent;

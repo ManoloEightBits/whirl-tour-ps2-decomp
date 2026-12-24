@@ -739,7 +739,7 @@ void RemoveListenerAndRelease2030D8(void *arg0Void, void *arg1)
         delete arg0;
 }
 
-f32 func_00247170(f32); // 0x00247170
+f32 SinFloat247170(f32); // 0x00247170
 
 // A wave: sine of the time by the frequency plus the phase, by the amplitude, plus the offset.
 void func_002037B0(void *arg0Void)
@@ -749,7 +749,7 @@ void func_002037B0(void *arg0Void)
     {
         *(int *)(arg0 + 0x18) = data_0027B888;
         char *sub24 = *(char **)(arg0 + 0x24);
-        f32 f1 = func_00247170(*(f32 *)(sub24 + 0x1C) * *(f32 *)(arg0 + 0x28) + *(f32 *)(arg0 + 0x34)) * *(f32 *)(arg0 + 0x2C) + *(f32 *)(arg0 + 0x30);
+        f32 f1 = SinFloat247170(*(f32 *)(sub24 + 0x1C) * *(f32 *)(arg0 + 0x28) + *(f32 *)(arg0 + 0x34)) * *(f32 *)(arg0 + 0x2C) + *(f32 *)(arg0 + 0x30);
         if (f1 != *(f32 *)(arg0 + 0x1C))
         {
             *(f32 *)(arg0 + 0x1C) = f1;

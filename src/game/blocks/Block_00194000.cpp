@@ -1663,7 +1663,7 @@ void CopyStruct195A30(void *arg0, void *arg1)
 }
 
 // Default values of the state of the scene: fog, ambient light and the depth range.
-void func_00195810(UnkObj195810 *obj)
+void SetDefaultSceneState195810(UnkObj195810 *obj)
 {
     obj->mField00 = 0;
     obj->mField134 = 1.0f;
@@ -1861,7 +1861,7 @@ void func_001B51C8(void *, void *, f32, f32, f32);
 }
 
 // Copies the camera of a scene to the globals the drawing uses, with its matrices and its two sets of clipping planes.
-void func_00197D98(UnkScene197D98 *scene)
+void ApplySceneCamera197D98(UnkScene197D98 *scene)
 {
     UnkCam197D98 *cam = scene->mCam74;
     if (cam == 0)

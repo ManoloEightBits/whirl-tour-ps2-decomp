@@ -240,7 +240,7 @@ void Destroy12FE80(UnkObj12FE80 *, int);
 void DestroySoundEffect141950(void *, int);
 void ActionMemFree151608(void *);
 void DestroySoundsAndItems18C720(int, int);
-void func_00198B30(int);
+void DestroyShadowMap198B30(int);
 extern void *data_002A3620;
 
 void AI_Boss_Slot1_00159B48(char *arg0, int arg1)
@@ -270,7 +270,7 @@ void AI_Boss_Slot1_00159B48(char *arg0, int arg1)
     MemFree1BD978(*(void **)(arg0 + 0x208));
     (*(UnkObj161708 **)(arg0 + 0x1E0))->Destroy161708();
     Destroy11A820(*(void **)(arg0 + 0x15C));
-    func_00198B30(*(int *)(arg0 + 0x20C));
+    DestroyShadowMap198B30(*(int *)(arg0 + 0x20C));
     ActionMemFree151608(*(void **)(arg0 + 0x210));
     EnvObjCleanup14FB70((EnvObj *)arg0);
     int pA0 = *(int *)(arg0 + 0xA0);
@@ -1268,7 +1268,7 @@ static inline void Normalize158AC8(Vec3f *v)
 }
 
 // Updates what an enemy knows of each player: direction, squared distance, angle to its own direction and pitch.
-void func_00158AC8(UnkEnemy158AC8 *enemy)
+void UpdatePlayerTargets158AC8(UnkEnemy158AC8 *enemy)
 {
     UnkTarget158AC8 *to = enemy->mTargets28;
     for (int i = 0; i < GetField98__12UnkObj12F188((int)enemy->mPlayers98) && enemy->mPlayers98 != 0; to++, i++)

@@ -311,7 +311,7 @@ void RemoveControllerFromCore1FA170(IVP_Controller *controller, void *core)
     func_001FA198(core, controller);
 }
 
-void func_001F89E8(int, void *, int); // 0x001F89E8
+void AddObjectToKey1F89E8(int, void *, int); // 0x001F89E8
 
 void PushBack1FA248(UnkObj1FA248 *arg0, int arg1)
 {
@@ -322,7 +322,7 @@ void PushBack1FA248(UnkObj1FA248 *arg0, int arg1)
     }
     v->mData[v->mCount] = arg1;
     v->mCount = v->mCount + 1;
-    func_001F89E8(arg0->mField16C, arg0, arg1);
+    AddObjectToKey1F89E8(arg0->mField16C, arg0, arg1);
 }
 
 void SwapElems1FA2C8(UnkObj1FA2C8 *arg0, int arg1, int arg2)
@@ -537,8 +537,8 @@ void func_001F84D8(char *arg0, int arg1)
 }
 
 extern "C" {
-void func_001F9AA0(void *, int);
-void func_001F99F0(void *, int, void *);
+void AddKeyEntry1F9AA0(void *, int);
+void PushObjectForKey1F99F0(void *, int, void *);
 void func_001F8D40(void *);
 }
 
@@ -572,9 +572,9 @@ void func_001F8138(void *arg0Void, char *arg1)
             int s0 = (int)((IntVec1F9C60 *)(s2 + 0x160))->at(j);
             if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
             {
-                func_001F9AA0(arg0, s0);
+                AddKeyEntry1F9AA0(arg0, s0);
             }
-            func_001F99F0(arg0, s0, s2);
+            PushObjectForKey1F99F0(arg0, s0, s2);
         }
     }
     func_001F8D40(arg0);
@@ -659,7 +659,7 @@ static inline UnkElem1F9AA0 *NewElem1F9AA0(int key)
 }
 
 // Adds an empty element with that key.
-void func_001F9AA0(void *arg0, int arg1)
+void AddKeyEntry1F9AA0(void *arg0, int arg1)
 {
     ((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->push(NewElem1F9AA0(arg1));
 }
@@ -717,9 +717,9 @@ void func_001F98B8(char *arg0)
             int s0 = (int)((IntVec1F9C60 *)(s3 + 0x160))->at(j);
             if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
             {
-                func_001F9AA0(arg0, s0);
+                AddKeyEntry1F9AA0(arg0, s0);
             }
-            func_001F99F0(arg0, s0, s3);
+            PushObjectForKey1F99F0(arg0, s0, s3);
         }
     }
     func_001F8D40(arg0);
@@ -776,7 +776,7 @@ struct UnkVec1F9DE8
 };
 
 // Index of the entry whose first word is arg1, or -1.
-int func_001F9DE8(char *arg0, int arg1)
+int FindKeyIndex1F9DE8(char *arg0, int arg1)
 {
     int i;
     for (i = ((UnkVec1F9DE8 *)(arg0 + 0x1C))->len() - 1; i >= 0; i--)
@@ -807,9 +807,9 @@ void func_001F9B48(char *arg0)
                 int s0 = (int)((IntVec1F9C60 *)(s3 + 0x160))->at(s1);
                 if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
                 {
-                    func_001F9AA0(arg0, s0);
+                    AddKeyEntry1F9AA0(arg0, s0);
                 }
-                func_001F99F0(arg0, s0, s3);
+                PushObjectForKey1F99F0(arg0, s0, s3);
             }
         }
         func_001F8D40(arg0);
@@ -1282,9 +1282,9 @@ void func_001F8E98(char *arg0)
             int s0 = (int)((IntVec1F9C60 *)(s2 + 0x160))->at(j);
             if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
             {
-                func_001F9AA0(arg0, s0);
+                AddKeyEntry1F9AA0(arg0, s0);
             }
-            func_001F99F0(arg0, s0, s2);
+            PushObjectForKey1F99F0(arg0, s0, s2);
         }
     }
     func_001F8D40(arg0);
@@ -1301,9 +1301,9 @@ void func_001F8E98(char *arg0)
                 int s0 = (int)((IntVec1F9C60 *)(s3 + 0x160))->at(s1);
                 if (ContainsElemValue1F99A8((UnkObj1F99A8 *)arg0, s0) == 0)
                 {
-                    func_001F9AA0(arg0, s0);
+                    AddKeyEntry1F9AA0(arg0, s0);
                 }
-                func_001F99F0(arg0, s0, s3);
+                PushObjectForKey1F99F0(arg0, s0, s3);
             }
         }
         func_001F8D40(arg0);
@@ -1345,7 +1345,7 @@ struct UnkVec1FA198
     int *mData04;
 };
 
-void func_001F8B88(int, void *, int); // 0x001F8B88
+void RemoveObjectFromKey1F8B88(int, void *, int); // 0x001F8B88
 
 void func_001FA198(char *arg0, int arg1)
 {
@@ -1357,7 +1357,7 @@ void func_001FA198(char *arg0, int arg1)
     v->mCount02 = v->mCount02 - 1;
     for (; j < v->mCount02; j++)
         v->mData04[j] = v->mData04[j + 1];
-    func_001F8B88(*(int *)(arg0 + 0x16C), arg0, arg1);
+    RemoveObjectFromKey1F8B88(*(int *)(arg0 + 0x16C), arg0, arg1);
 }
 
 static inline int FindKey1F89E8(char *arg0, int key)
@@ -1371,7 +1371,7 @@ static inline int FindKey1F89E8(char *arg0, int key)
     return i;
 }
 
-void func_001F99F0(char *arg0, int arg1, int arg2)
+void PushObjectForKey1F99F0(char *arg0, int arg1, int arg2)
 {
     int i = FindKey1F89E8(arg0, arg1);
     ((UnkElem1F9AA0 *)((UnkVec1F9AA0 *)(arg0 + 0x1C))->at(i))->mVec04.push((void *)arg2);
@@ -1388,7 +1388,7 @@ static inline int HasKey1F89E8(char *arg0, int key)
 }
 
 // Lists arg1 under the key, adding the element when it is new.
-void func_001F89E8(int arg0, void *arg1, int key)
+void AddObjectToKey1F89E8(int arg0, void *arg1, int key)
 {
     if (!HasKey1F89E8((char *)arg0, key))
         ((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->push(NewElem1F9AA0(key));
@@ -1398,7 +1398,7 @@ void func_001F89E8(int arg0, void *arg1, int key)
 }
 
 // Takes arg1 out of the element with that key, and the element too when it is left empty.
-void func_001F8B88(int arg0, void *arg1, int key)
+void RemoveObjectFromKey1F8B88(int arg0, void *arg1, int key)
 {
     int i = FindKey1F89E8((char *)arg0, key);
     UnkElem1F9AA0 *el = (UnkElem1F9AA0 *)((UnkVec1F9AA0 *)((char *)arg0 + 0x1C))->at(i);
@@ -1415,7 +1415,7 @@ void func_001F8B88(int arg0, void *arg1, int key)
     }
 }
 
-void func_001F8628(char *, int); // 0x001F8628
+void DeleteKeyEntry1F8628(char *, int); // 0x001F8628
 
 // Takes arg1 out of the object and out of every element whose key it lists; the object goes when it is left empty.
 extern "C" void func_001F8328(int arg0, char *arg1)
@@ -1428,7 +1428,7 @@ extern "C" void func_001F8328(int arg0, char *arg1)
         UnkVec1F9AA0 *v = &el->mVec04;
         v->removeAt(v->find(arg1));
         if (el->mVec04.len() == 0)
-            func_001F8628((char *)arg0, key);
+            DeleteKeyEntry1F8628((char *)arg0, key);
     }
     if (((UnkVec1F9AA0 *)((char *)arg0 + 0xC))->len() == 0)
     {
@@ -1439,7 +1439,7 @@ extern "C" void func_001F8328(int arg0, char *arg1)
 }
 
 // Takes the element with that key out of the table and deletes it.
-void func_001F8628(char *arg0, int key)
+void DeleteKeyEntry1F8628(char *arg0, int key)
 {
     int i = FindKey1F89E8(arg0, key);
     UnkElem1F9AA0 *el = (UnkElem1F9AA0 *)((UnkVec1F9AA0 *)(arg0 + 0x1C))->at(i);

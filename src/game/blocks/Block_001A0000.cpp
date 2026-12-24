@@ -1231,7 +1231,7 @@ void GLInitState1A0C10()
 
 extern u32 data_00265D30;
 void func_0019D588();
-void func_0019DAC0(int);
+void SendBlendAndTestState19DAC0(int);
 void FlushChain19F370();
 void func_0019E558();
 
@@ -1278,7 +1278,7 @@ extern "C" void glEnd(void)
         *(int *)(vert + 0x10) |= 1;
     }
     data_002B2530.mField1000 = 0;
-    func_0019DAC0(data_00267140.mBlendMode);
+    SendBlendAndTestState19DAC0(data_00267140.mBlendMode);
     *(u64 *)&data_00265D30 &= 0xFFFFFFFF;
     func_0019D588();
     char *verts = (char *)data_00267140.mBeginVerts;
@@ -1371,7 +1371,7 @@ extern "C" void glEnd(void)
 }
 #endif
 
-void func_001B3218(Mat4x4f *, const Mat4x4f *);
+void MatInverseAffine1B3218(Mat4x4f *, const Mat4x4f *);
 void MulMat4x4Vec4_1A4F80(Mat4x4f *m, Vec4f *v, Mat4x4f *out);
 
 // 0x001A29D8: the plane of one texture coordinate; a new matrix is started in the chain for each draw
@@ -1419,19 +1419,19 @@ extern "C" void glTexGenfv(unsigned int coord, unsigned int pname, const f32 *pa
         switch (coord)
         {
         case GL_S:
-            func_001B3218(&inverse, data_00267140.mModelviewTop);
+            MatInverseAffine1B3218(&inverse, data_00267140.mModelviewTop);
             MulMat4x4Vec4_1A4F80(&inverse, (Vec4f *)params, (Mat4x4f *)&CHAIN->mTexGen19EA00[data_002B2530.mField1018].row[0].x);
             break;
         case GL_T:
-            func_001B3218(&inverse, data_00267140.mModelviewTop);
+            MatInverseAffine1B3218(&inverse, data_00267140.mModelviewTop);
             MulMat4x4Vec4_1A4F80(&inverse, (Vec4f *)params, (Mat4x4f *)&CHAIN->mTexGen19EA00[data_002B2530.mField1018].row[0].y);
             break;
         case GL_R:
-            func_001B3218(&inverse, data_00267140.mModelviewTop);
+            MatInverseAffine1B3218(&inverse, data_00267140.mModelviewTop);
             MulMat4x4Vec4_1A4F80(&inverse, (Vec4f *)params, (Mat4x4f *)&CHAIN->mTexGen19EA00[data_002B2530.mField1018].row[0].z);
             break;
         case GL_Q:
-            func_001B3218(&inverse, data_00267140.mModelviewTop);
+            MatInverseAffine1B3218(&inverse, data_00267140.mModelviewTop);
             MulMat4x4Vec4_1A4F80(&inverse, (Vec4f *)params, (Mat4x4f *)&CHAIN->mTexGen19EA00[data_002B2530.mField1018].row[0].w);
             break;
         }

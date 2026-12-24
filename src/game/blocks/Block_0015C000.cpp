@@ -196,7 +196,7 @@ void *__6MBCtrlP10UnkCtrlObj(void *, int);
 }
 extern char data_002A3970[];
 
-char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
+char *CreateBossObject15F6F0(int arg0, int *arg1, f32 arg2)
 {
     char *obj = (char *)func_001BD558__Fii(0x110, 4);
     if (obj != 0)
@@ -258,7 +258,7 @@ char *func_0015F6F0(int arg0, int *arg1, f32 arg2)
 extern UnkKeyword data_00262398[];
 extern "C" int strcmp(const char *, const char *);
 extern "C" void *memset(void *, int, unsigned int);
-void func_0015E7E0(void *); // 0x0015E7E0
+void SetDefaultBossParams15E7E0(void *); // 0x0015E7E0
 int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
 u32 HashStringCRC32(const char *); // 0x001B1CD0
 f32 Cos1B19E8(f32); // 0x001B19E8
@@ -294,7 +294,7 @@ void ParseBoss15DD70(UnkParser *arg0, char *arg1, char *arg2)
     f32 sp2D8;
 
     arg0->ReadString1C2C78("name", arg2);
-    func_0015E7E0(arg1);
+    SetDefaultBossParams15E7E0(arg1);
     sp0[0] = 0;
     sp80[0] = 0;
     sp100[0] = 0;
@@ -1549,7 +1549,7 @@ struct UnkParams15E7E0
 };
 
 // Default parameters of an enemy.
-void func_0015E7E0(void *arg0)
+void SetDefaultBossParams15E7E0(void *arg0)
 {
     UnkParams15E7E0 *par = (UnkParams15E7E0 *)arg0;
     par->mField00 = 0;

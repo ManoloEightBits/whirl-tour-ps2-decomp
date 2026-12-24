@@ -303,7 +303,7 @@ struct UnkDoubleInfo22A028
     u64 mMant10;
 };
 
-UnkDoubleInfo22A028 *func_0022A0C8(UnkDoubleInfo22A028 *, UnkDoubleInfo22A028 *, UnkDoubleInfo22A028 *); // 0x0022A0C8
+UnkDoubleInfo22A028 *AddUnpackedDoubles22A0C8(UnkDoubleInfo22A028 *, UnkDoubleInfo22A028 *, UnkDoubleInfo22A028 *); // 0x0022A0C8
 
 double func_0022A308(double arg0, double arg1)
 {
@@ -313,7 +313,7 @@ double func_0022A308(double arg0, double arg1)
     double y = arg1;
     ((void (*)(double *, DblInfo *))UnpackDouble22A028)(&x, &a);
     ((void (*)(double *, DblInfo *))UnpackDouble22A028)(&y, &b);
-    return ((double (*)(int *))PackDouble229EF8)(((int *(*)(DblInfo *, DblInfo *, DblInfo *))func_0022A0C8)(&a, &b, &c));
+    return ((double (*)(int *))PackDouble229EF8)(((int *(*)(DblInfo *, DblInfo *, DblInfo *))AddUnpackedDoubles22A0C8)(&a, &b, &c));
 }
 
 double func_0022A360(double arg0, double arg1)
@@ -325,7 +325,7 @@ double func_0022A360(double arg0, double arg1)
     ((void (*)(double *, DblInfo *))UnpackDouble22A028)(&x, &a);
     ((void (*)(double *, DblInfo *))UnpackDouble22A028)(&y, &b);
     b.f[1] ^= 1;
-    return ((double (*)(int *))PackDouble229EF8)(((int *(*)(DblInfo *, DblInfo *, DblInfo *))func_0022A0C8)(&a, &b, &c));
+    return ((double (*)(int *))PackDouble229EF8)(((int *(*)(DblInfo *, DblInfo *, DblInfo *))AddUnpackedDoubles22A0C8)(&a, &b, &c));
 }
 
 static inline int IsNanKind22A028(u32 kind) { return kind == 0 || kind == 1; }
@@ -353,7 +353,7 @@ int __fixsfsi(float arg0)
     return info.mSign04 ? -value : value;
 }
 
-u32 func_0022BDE8(float arg0)
+u32 FloatToUInt22BDE8(float arg0)
 {
     UnkFloatInfo22B458 info;
     float in = arg0;
@@ -376,7 +376,7 @@ u32 func_0022BDE8(float arg0)
         return info.mMant0C >> (30 - info.mExp08);
 }
 
-int func_0022A9F8(double arg0)
+int DoubleToInt22A9F8(double arg0)
 {
     UnkDoubleInfo22A028 info;
     double in = arg0;
@@ -395,7 +395,7 @@ int func_0022A9F8(double arg0)
     return info.mSign04 ? -value : value;
 }
 
-u32 func_0022AA90(double arg0)
+u32 DoubleToUInt22AA90(double arg0)
 {
     UnkDoubleInfo22A028 info;
     double in = arg0;
@@ -692,7 +692,7 @@ static inline UnkFloatInfo22B458 *Multiply22B7E0(UnkFloatInfo22B458 *a, UnkFloat
     return out;
 }
 
-float func_0022B7E0(float arg0, float arg1)
+float MultiplyFloats22B7E0(float arg0, float arg1)
 {
     UnkFloatInfo22B458 a;
     UnkFloatInfo22B458 b;
@@ -763,7 +763,7 @@ static inline UnkFloatInfo22B458 *Divide22B9D8(UnkFloatInfo22B458 *a, UnkFloatIn
     return a;
 }
 
-float func_0022B9D8(float arg0, float arg1)
+float DivideFloats22B9D8(float arg0, float arg1)
 {
     UnkFloatInfo22B458 a;
     UnkFloatInfo22B458 b;
@@ -774,7 +774,7 @@ float func_0022B9D8(float arg0, float arg1)
     return ((float (*)(UnkFloatInfo22B458 *))func_0022B348)(Divide22B9D8(&a, &b));
 }
 
-UnkFloatInfo22B458 *func_0022B4E8(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b, UnkFloatInfo22B458 *out)
+UnkFloatInfo22B458 *AddUnpackedFloats22B4E8(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b, UnkFloatInfo22B458 *out)
 {
     int aExp;
     int bExp;
@@ -876,7 +876,7 @@ UnkFloatInfo22B458 *func_0022B4E8(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b, 
     return out;
 }
 
-UnkDoubleInfo22A028 *func_0022A0C8(UnkDoubleInfo22A028 *a, UnkDoubleInfo22A028 *b, UnkDoubleInfo22A028 *out)
+UnkDoubleInfo22A028 *AddUnpackedDoubles22A0C8(UnkDoubleInfo22A028 *a, UnkDoubleInfo22A028 *b, UnkDoubleInfo22A028 *out)
 {
     int aExp;
     int bExp;
@@ -978,7 +978,7 @@ UnkDoubleInfo22A028 *func_0022A0C8(UnkDoubleInfo22A028 *a, UnkDoubleInfo22A028 *
     return out;
 }
 
-int func_0022BB38(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b)
+int CompareUnpackedFloats22BB38(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b)
 {
     if (IsNanKind22A028(a->mKind00) || IsNanKind22A028(b->mKind00))
         return 1;
@@ -1011,7 +1011,7 @@ int func_0022BB38(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b)
     return 0;
 }
 
-int func_0022A7D8(UnkDoubleInfo22A028 *a, UnkDoubleInfo22A028 *b)
+int CompareUnpackedDoubles22A7D8(UnkDoubleInfo22A028 *a, UnkDoubleInfo22A028 *b)
 {
     if (IsNanKind22A028(a->mKind00) || IsNanKind22A028(b->mKind00))
         return 1;
@@ -1044,7 +1044,7 @@ int func_0022A7D8(UnkDoubleInfo22A028 *a, UnkDoubleInfo22A028 *b)
     return 0;
 }
 
-float func_0022BCA0(int value)
+float IntToFloatInSoftware22BCA0(int value)
 {
     UnkFloatInfo22B458 info;
     info.mKind00 = 3;

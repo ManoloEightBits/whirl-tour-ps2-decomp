@@ -355,11 +355,11 @@ f32 ActionFabsf206EE8(f32 fparg0)
     return fabsf(fparg0);
 }
 
-void func_00247170(); // 0x00247170
+void SinFloat247170(); // 0x00247170
 
 void func_00206F00()
 {
-    func_00247170();
+    SinFloat247170();
 }
 
 void func_00246FA0(); // 0x00246FA0
@@ -371,7 +371,7 @@ f32 FastAtan2_1B1048(f32, f32); // 0x001B1048
 
 void func_00206F20() { func_00246FA0(); }
 
-void func_00206F40() { func_00247170(); }
+void func_00206F40() { SinFloat247170(); }
 
 void func_00206F60() { func_00246FA0(); }
 
@@ -623,7 +623,7 @@ f32 SinSeries207978(f32 x)
     return (x - (x * (x * x)) * (1.0f / 6.0f)) + x5 * (1.0f / 120.0f);
 }
 
-void func_00204D68(void *arg0Void, u8 *arg1, int arg2)
+void HashTableInsert204D68(void *arg0Void, u8 *arg1, int arg2)
 {
     char *arg0 = (char *)arg0Void;
     u8 *p = arg1;
@@ -650,7 +650,7 @@ f32 func_00207A78(f32 fparg0)
     return res + fparg0 * 0.76f;
 }
 
-f32 func_002079F8(f32 x)
+f32 ApproxAsinSmall2079F8(f32 x)
 {
     f32 x2 = x * x;
     f32 x5 = (x * x2) * x2;
@@ -953,7 +953,7 @@ extern "C" int printf(const char *, ...);
 extern char data_002ACB98[];
 extern char data_002ACBA0[];
 extern char data_002ACBC8[];
-void func_00206B40(f32 *arg0, char *arg1)
+void PrintMatrix206B40(f32 *arg0, char *arg1)
 {
     if (arg1 != 0)
         printf(data_002ACB98, arg1);
@@ -1238,7 +1238,7 @@ int Mat3Invert205D80(f32 *arg0, f32 arg1)
 }
 
 extern "C" f32 func_00246FA0__Ff(f32);
-extern "C" f32 func_00247170__Ff(f32);
+extern "C" f32 SinFloat247170__Ff(f32);
 
 // Writes the rotation matrix of three angles scaled by a factor (an angle of zero skips its sine and cosine).
 void MatFromScaledAngles2064C0(f32 *arg0, const f32 *arg1, f32 arg2)
@@ -1247,7 +1247,7 @@ void MatFromScaledAngles2064C0(f32 *arg0, const f32 *arg1, f32 arg2)
     if (arg1[0] != 0.0f)
     {
         cx = func_00246FA0__Ff(arg1[0] * arg2);
-        sx = func_00247170__Ff(arg1[0] * arg2);
+        sx = SinFloat247170__Ff(arg1[0] * arg2);
     }
     else
     {
@@ -1257,7 +1257,7 @@ void MatFromScaledAngles2064C0(f32 *arg0, const f32 *arg1, f32 arg2)
     if (arg1[1] != 0.0f)
     {
         cy = func_00246FA0__Ff(arg1[1] * arg2);
-        sy = func_00247170__Ff(arg1[1] * arg2);
+        sy = SinFloat247170__Ff(arg1[1] * arg2);
     }
     else
     {
@@ -1267,7 +1267,7 @@ void MatFromScaledAngles2064C0(f32 *arg0, const f32 *arg1, f32 arg2)
     if (arg1[2] != 0.0f)
     {
         cz = func_00246FA0__Ff(arg1[2] * arg2);
-        sz = func_00247170__Ff(arg1[2] * arg2);
+        sz = SinFloat247170__Ff(arg1[2] * arg2);
     }
     else
     {

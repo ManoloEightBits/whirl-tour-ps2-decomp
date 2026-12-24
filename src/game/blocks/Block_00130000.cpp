@@ -442,7 +442,7 @@ const char *GetCharacterName155EF0(int); // 0x00155EF0
 int GetPlayerPad155F98(int);            // 0x00155F98
 int Action182F88(int);                   // 0x001264F0
 int func_00184F38(void *, void *, void *, int); // 0x00184F38
-Player *func_00122790(int, void *, void *, void *, int, int, int, int, int, int, UnkTrickState *, int); // 0x00122790
+Player *CreatePlayer122790(int, void *, void *, void *, int, int, int, int, int, int, UnkTrickState *, int); // 0x00122790
 void AddPlayer12F2A8(UnkObj12F2A8 *, int, int); // 0x0012F2A8
 void func_00122EC8(Player *);          // 0x00122EC8
 void func_001982D0(int, int);            // 0x001982D0
@@ -472,7 +472,7 @@ void func_001311B0(char *arg0, int arg1)
             int v2b0 = gGameCtx262250->mArr2B0[arg1];
             int v2e4 = gGameCtx262250->mArr2E4[arg1];
             UnkTrickState *v334 = gGameCtx262250->mObjs334[arg1];
-            Player *pl = func_00122790(
+            Player *pl = CreatePlayer122790(
                 arg1, sp20, sp540, def, r, pos,
                 pad, *(int *)(arg0 + 0x10),
                 v2b0, v2e4, v334, 0);
@@ -1073,7 +1073,7 @@ int func_00126430(int, int, int); // 0x00126430
 void func_001AFB60(char *, f32, f32); // 0x001AFB60
 void Mat4x4FromQuat1B3BE8(void *, int, int); // 0x001B3BE8
 f32 EvalCurve1AF368(u8 *, u16 *, int, int); // 0x001AF368
-void func_001AFA08(int, u16 *, int *, f32, f32); // 0x001AFA08
+void CollectTrackFlags1AFA08(int, u16 *, int *, f32, f32); // 0x001AFA08
 void func_001AFD38(void *, f32); // 0x001AFD38
 
 // Loads the tracks of an animation and places it; it repeats if one of the tracks does.
@@ -1161,7 +1161,7 @@ void FESub08::Update130348(f32 dt)
         }
         else if (type == 0xA)
         {
-            func_001AFA08((int)mTracks08[i], &mKeys14[i], (int *)&mFlags80, time, *(f32 *)((char *)this + 0x90));
+            CollectTrackFlags1AFA08((int)mTracks08[i], &mKeys14[i], (int *)&mFlags80, time, *(f32 *)((char *)this + 0x90));
             UnkTrack1304E8 *track = (UnkTrack1304E8 *)mTracks08[i];
             mSound84 = *(int *)((char *)(mKeys14[i] * track->mStride01 * 4 + (int)track) + 0x18);
         }
@@ -1245,7 +1245,7 @@ extern int data_002659D4;
 
 // Creates the scooter rider number `index` of the level that the game drives, with the model of the chosen difficulty,
 // and gives them the path to follow.
-void func_00130D98(UnkObj131490 *game, int index)
+void CreateAIScooterRider130D98(UnkObj131490 *game, int index)
 {
     char model[0x100];
     char name[0x20];

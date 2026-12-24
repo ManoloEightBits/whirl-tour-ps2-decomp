@@ -198,7 +198,7 @@ struct UnkObj182BC8
     int mField1C; // 0x1C
 };
 
-int func_00181B18(const char *);   // 0x00181B18
+int ParseSwitchCommand181B18(const char *);   // 0x00181B18
 int func_0012E848(int);            // 0x0012E848
 extern UnkKeyword data_002635B0[]; // 0x002635B0
 
@@ -320,7 +320,7 @@ void DeleteTexture19A618(int arg0);
 
 void DestroySoundByCRC141220(int arg0);
 
-void func_001AEC78(float);
+void RemoveDuplicateTrackKeys1AEC78(float);
 
 struct AnimModel
 {
@@ -360,7 +360,7 @@ int GetTableCount12CE38(int, int);
 
 int GetTableDataAt12CE68(int, int, int);
 
-int func_0012CDA0(int, int, int, int);
+int CopyAssetTableEntries12CDA0(int, int, int, int);
 
 #include "common/libc.h"
 
@@ -436,7 +436,7 @@ void UnkObj180EA8::Destroy180EA8()
 // Names are address based; move each function to its file once its TU is identified.
 
 void LoadSound141148(int, int); // 0x00141148
-void func_0019A370();         // 0x0019A370
+void UploadTexture19A370();         // 0x0019A370
 f32 Sin1B1910(f32);           // 0x001B1910
 f32 Cos1B19E8(f32);           // 0x001B19E8
 
@@ -595,7 +595,7 @@ int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
             parser->ReadFloat1C3270("data", &dataVal);
             if (strlen(objName) != 0 && strlen(cmdStr) != 0)
             {
-                int cmd = func_00181B18(cmdStr);
+                int cmd = ParseSwitchCommand181B18(cmdStr);
                 if (cmd == 0x13)
                 {
                     parser->ReadString1C2C78("data", dataStr);
@@ -765,11 +765,11 @@ void func_00182B40(Resource1829B8 *arg0, int arg1, int arg2, int arg3)
     }
 }
 
-StreamReq1BFAF0 *func_001BF6E8(void *); // 0x001BF6E8
+StreamReq1BFAF0 *OpenFileRequest1BF6E8(void *); // 0x001BF6E8
 
 int OpenStream182B80(UnkObj182B80 *arg0)
 {
-    StreamReq1BFAF0 *p = func_001BF6E8(arg0->mSub20);
+    StreamReq1BFAF0 *p = OpenFileRequest1BF6E8(arg0->mSub20);
     arg0->mField08 = p;
     arg0->mField0C = p->GetSize08();
     arg0->mField10 = 0;
@@ -802,11 +802,11 @@ void FindInEitherBundle182FD0(UnkObj182F88 *arg0, const char *arg1)
 
 int func_00183018(int arg0, int arg1, int arg2, int arg3)
 {
-    int n = func_0012CDA0(*(int *)(arg0 + 0x440), arg1, arg2, arg3);
+    int n = CopyAssetTableEntries12CDA0(*(int *)(arg0 + 0x440), arg1, arg2, arg3);
     int m = 0;
     if (n < arg3)
     {
-        m = func_0012CDA0(*(int *)(arg0 + 0x444), arg1, arg2 + n * 4, arg3 - n);
+        m = CopyAssetTableEntries12CDA0(*(int *)(arg0 + 0x444), arg1, arg2 + n * 4, arg3 - n);
     }
     return n + m;
 }
@@ -940,7 +940,7 @@ void func_00183AF8(char *arg0)
 
 int func_00183B80()
 {
-    func_0019A370();
+    UploadTexture19A370();
     return 1;
 }
 
@@ -979,7 +979,7 @@ int Return1_183C88()
 
 int func_00183C90()
 {
-    func_001AEC78(0.0f);
+    RemoveDuplicateTrackKeys1AEC78(0.0f);
     return 1;
 }
 
@@ -1054,7 +1054,7 @@ UnkObj1803C8 *func_001803C8(UnkObjDef *arg0, const Vec3f *arg1, const Vec4f *arg
 }
 
 void strlwr(char *); // 0x00231B48
-int func_001BF6E8(const char *); // 0x001BF6E8
+int OpenFileRequest1BF6E8(const char *); // 0x001BF6E8
 void CloseFileRequest1BFB00(int); // 0x001BFB00
 
 struct UnkObj182C00
@@ -1085,7 +1085,7 @@ int func_00182C00(UnkObj182C00 *arg0, int arg1, const char *arg2, int arg3, int 
     arg0->mField1C = arg4;
     strcpy(arg0->mName20, arg2);
     strlwr(arg0->mName20);
-    StreamReq1BFAF0 *req = (StreamReq1BFAF0 *)func_001BF6E8(arg2);
+    StreamReq1BFAF0 *req = (StreamReq1BFAF0 *)OpenFileRequest1BF6E8(arg2);
     if (req != 0)
     {
         arg0->mField0C = req->GetSize08();
@@ -1541,7 +1541,7 @@ void *func_00182258(int arg0, int arg1)
         *(int *)(s3 + 0x1C) = 0;
         strcpy((char *)s1, data_002A4C80);
         strlwr((char *)s1);
-        void *req = (void *)func_001BF6E8(data_002A4C80);
+        void *req = (void *)OpenFileRequest1BF6E8(data_002A4C80);
         if (req != 0)
         {
             *(int *)(s3 + 0xC) = GetSize08__15StreamReq1BFAF0(req);
@@ -2022,7 +2022,7 @@ void func_00182D98(char *arg0, int arg1, int arg2, int arg3)
 int strcmp(const char *, const char *);
 
 // Number of a command of the "switch" objects of the world scripts; 0x14 if the word is not one.
-int func_00181B18(const char *word)
+int ParseSwitchCommand181B18(const char *word)
 {
     if (strcmp(word, "timer") == 0)
         return 1;
@@ -2090,7 +2090,7 @@ struct UnkRequest1834A0
         mField1C = arg4;
         strcpy(mName20, name);
         strlwr(mName20);
-        StreamReq1BFAF0 *req = (StreamReq1BFAF0 *)func_001BF6E8(name);
+        StreamReq1BFAF0 *req = (StreamReq1BFAF0 *)OpenFileRequest1BF6E8(name);
         if (req != 0)
         {
             mSize0C = req->GetSize08();
@@ -2163,7 +2163,7 @@ struct UnkGlobals277140
 extern UnkGlobals277140 data_00277140;
 
 // Prepares a loaded mesh: turns its offsets into pointers and its texture numbers into textures.
-int func_001838D0(char *data, int arg1, int arg2, void *bundle)
+int FixupMeshPointers1838D0(char *data, int arg1, int arg2, void *bundle)
 {
     int i;
     UnkMesh1838D0 *mesh = (UnkMesh1838D0 *)data;

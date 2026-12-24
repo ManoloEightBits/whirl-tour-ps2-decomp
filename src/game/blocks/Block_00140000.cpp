@@ -851,7 +851,7 @@ void DestroySoundEntry141370(int arg0, int *arg1)
     }
 }
 
-void func_001B99C8(int, int, void *); // 0x001B99C8
+void HashTableInsert1B99C8(int, int, void *); // 0x001B99C8
 
 // NON_MATCHING 4/35: the game keeps the name in $s1 and the int in $s0, ours the other way round (locals, hoisted entry, early return, wrapper tried).
 #ifdef NON_MATCHING
@@ -861,7 +861,7 @@ void func_00141280(int arg0, const char *arg1, int arg2, f32 fparg0)
     if (e == 0)
     {
         UnkEntry143078 *n = CreateNamedEntry143078(arg1, arg2, fparg0);
-        func_001B99C8(data_0025E5E0[3], arg0, n);
+        HashTableInsert1B99C8(data_0025E5E0[3], arg0, n);
     }
 }
 #endif
@@ -1064,7 +1064,7 @@ extern "C" {
 void *HashTableCreate1B9B60__Fi(int);
 void func_002333C8__FPc(char *);
 int func_002404D8__FPcii(char *, int, int);
-void func_001A5818();
+void InitSoundRpc1A5818();
 void func_001A90D0__Fv();
 void SOUND_InitCD1A9698__Fi(int);
 void SOUND_InitStreamData1A8FF0__Fiii(int, int, int);
@@ -1073,7 +1073,6 @@ int SOUND_SetMaxStreamLimit__FUi(u32);
 void SOUND_AllocateSpotFXMemory1AB390__Fi(int);
 }
 
-#ifdef NON_MATCHING
 void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
 {
     char sp0[0x100];
@@ -1081,93 +1080,80 @@ void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
     *(int *)(arg0 + 0x4) = arg3;
     void *ht = HashTableCreate1B9B60__Fi(0x71);
     *(int *)(arg0 + 0x10) = 2;
-    *(int *)(arg0 + 0x2C) = 0x45010;
     *(void **)(arg0 + 0xC) = ht;
     *(int *)(arg0 + 0x14) = 1;
     int a5 = 0;
     *(int *)(arg0 + 0x18) = 1;
     int a4 = 0;
-    *(int *)(arg0 + 0x28) = 0x78;
     int a3 = 0x5010;
+    *(int *)(arg0 + 0x2C) = 0x45010;
     *(int *)(arg0 + 0x1C) = 0;
     *(int *)(arg0 + 0x24) = 0;
     *(int *)(arg0 + 0x20) = 0;
-    u32 i = 0;
-    char *p1 = arg0 + 0x30;
-    do
+    *(int *)(arg0 + 0x28) = 0x78;
+    for (u32 i = 0; i < 3U; i++)
     {
-        *(s16 *)(p1 + 0x0) = 0;
-        *(s16 *)(p1 + 0x2) = 0;
-        *(int *)(p1 + 0x4) = a5;
-        *(int *)(p1 + 0x8) = 0;
-        *(int *)(p1 + 0xC) = a4;
-        *(int *)(p1 + 0x10) = a3;
+        char *p = arg0 + 0x30 + i * 0x14;
+        *(s16 *)(p + 0x0) = 0;
+        *(s16 *)(p + 0x2) = 0;
+        *(int *)(p + 0x4) = a5;
+        *(int *)(p + 0x8) = 0;
+        *(int *)(p + 0xC) = a4;
+        *(int *)(p + 0x10) = a3;
         if (i != 0)
         {
             a3 += 0x10000;
             a4 += 1;
             a5 += 1;
         }
-        i += 1;
-        p1 += 0x14;
-    } while (i < 3U);
-    asm("");
-    char *p2 = arg0 + 0x6C;
-    u32 j = 0;
-    do
+    }
+    for (u32 j = 0; j < 2U; j++)
     {
-        *(s16 *)(p2 + 0x0) = 0;
-        *(s16 *)(p2 + 0x2) = 0;
-        *(int *)(p2 + 0x4) = a5;
-        *(int *)(p2 + 0x8) = 0;
-        *(int *)(p2 + 0xC) = a4;
-        *(int *)(p2 + 0x10) = a3;
+        char *p = arg0 + 0x6C + j * 0x14;
+        *(s16 *)(p + 0x0) = 0;
+        *(s16 *)(p + 0x2) = 0;
+        *(int *)(p + 0x4) = a5;
+        *(int *)(p + 0x8) = 0;
+        *(int *)(p + 0xC) = a4;
+        *(int *)(p + 0x10) = a3;
         if (j != 0)
         {
-            do { a3 += 0x10000; } while (0);
+            a3 += 0x10000;
             a4 += 1;
             a5 += 1;
         }
-        j += 1;
-        p2 += 0x14;
-    } while (j < 2U);
-    asm("");
-    u32 k;
-    do { k = 0; } while (0);
-    char *p3 = arg0 + 0x94;
-    do
+    }
+    for (u32 k = 0; k < 2U; k++)
     {
-        *(s16 *)(p3 + 0x0) = 0;
-        *(s16 *)(p3 + 0x2) = 0;
-        *(int *)(p3 + 0x4) = a5;
-        *(int *)(p3 + 0x8) = 0;
-        *(int *)(p3 + 0xC) = a4;
-        *(int *)(p3 + 0x10) = a3;
+        char *p = arg0 + 0x94 + k * 0x14;
+        *(s16 *)(p + 0x0) = 0;
+        *(s16 *)(p + 0x2) = 0;
+        *(int *)(p + 0x4) = a5;
+        *(int *)(p + 0x8) = 0;
+        *(int *)(p + 0xC) = a4;
+        *(int *)(p + 0x10) = a3;
         if (k != 0)
         {
             a3 += 0x10000;
             a4 += 1;
             a5 += 1;
         }
-        k += 1;
-        p3 += 0x14;
-    } while (k < 2U);
+    }
     func_001BB8B8("MODULES:multistr.irx", sp0);
     func_002333C8__FPc(sp0 + 6);
     while (func_002404D8__FPcii(sp0, 0, 0) < 0)
         ;
-    func_001A5818();
+    InitSoundRpc1A5818();
     func_001A90D0__Fv();
-    SOUND_InitCD1A9698__Fi((arg2 != 0) ? 2 : 1);
+    SOUND_InitCD1A9698__Fi(arg2 != 0 ? 2 : 1);
     SOUND_InitStreamData1A8FF0__Fiii(0, 7, 0);
     func_001A8C80__FUi(0x45010);
     SOUND_SetMaxStreamLimit__FUi(7);
     SOUND_AllocateSpotFXMemory1AB390__Fi(*(int *)(arg0 + 0x28));
     SOUND_GetStatus1A7018(0);
 }
-#endif
 
-void func_001417B0(void *arg0Void)
+void PauseSoundVoice1417B0(void *arg0Void)
 {
     UnkObj1415B0 *arg0 = (UnkObj1415B0 *)arg0Void;
     ((int *)arg0)[1] = 1;
@@ -1181,7 +1167,7 @@ void func_001417B0(void *arg0Void)
     }
 }
 
-void func_00141808(void *arg0Void)
+void ResumeSoundVoice141808(void *arg0Void)
 {
     UnkObj1415B0 *arg0 = (UnkObj1415B0 *)arg0Void;
     ((int *)arg0)[1] = 0;
@@ -1368,7 +1354,7 @@ struct UnkMusic142EB8
 };
 
 extern "C" int func_00142A00(int *);                             // 0x00142A00
-void *func_001BF6E8(void *);                                     // 0x001BF6E8
+void *OpenFileRequest1BF6E8(void *);                                     // 0x001BF6E8
 void CloseFileRequest1BFB00(int);                                         // 0x001BFB00
 void SOUND_SetFileInfo1A7488(int, unsigned int, unsigned int, int, unsigned int); // 0x001A7488
 void SOUND_CreateFileInfo1A75F0(int, const char *, unsigned int);             // 0x001A75F0
@@ -1393,7 +1379,7 @@ int PlayVagStream142EB8(const char *name, int, f32 left, f32 right)
             int volumeR = FloatToInt(right * 16383.0f);
             if (data_0025E5E0[2] != 0)
             {
-                void *req = func_001BF6E8(path);
+                void *req = OpenFileRequest1BF6E8(path);
                 if (req != 0)
                 {
                     int data = ((StreamReq1BFAD0 *)req)->GetField10();
@@ -1436,7 +1422,7 @@ void LoadSound141148(int arg0, UnkSrc143438 *arg1, int arg2)
         u32 s1 = data_0025E5E0[0x24 / 4];
         int adv = ((UnkObj142D38 *)data_0025E5E0)->Advance142D38(s0);
         UnkRes143438 *res = CreateSoundRes143438(arg1, s1, s0, adv);
-        func_001B99C8(data_0025E5E0[3], arg0, res);
+        HashTableInsert1B99C8(data_0025E5E0[3], arg0, res);
         data_0025E5E0[0x24 / 4] = (u32)(data_0025E5E0[0x24 / 4] + 1) % (u32)data_0025E5E0[0x28 / 4];
     }
 }
@@ -1613,7 +1599,7 @@ struct Pool142260
 };
 
 int ArrayCreate1BB0E0(int);
-void **func_001BC6A8(void (*)(), int);
+void **CreateTask1BC6A8(void (*)(), int);
 void func_00141AD8();
 
 Pool142260::Pool142260()
@@ -1628,7 +1614,7 @@ Pool142260::Pool142260()
         mEntries04[i].mField3C = 0;
     }
     mArray20C = ArrayCreate1BB0E0(4);
-    mThread00 = func_001BC6A8(func_00141AD8, 0x210);
+    mThread00 = CreateTask1BC6A8(func_00141AD8, 0x210);
     mThread00[5] = this;
     do
     {
@@ -1643,8 +1629,8 @@ struct DynArray1BB0D0
 {
     int GetCount(); // 0x001BB0D0
 };
-void func_001417B0(void *); // 0x001417B0
-void func_00141808(void *); // 0x00141808
+void PauseSoundVoice1417B0(void *); // 0x001417B0
+void ResumeSoundVoice141808(void *); // 0x00141808
 void *ArrayGetElement1BB098(void *, int);
 
 struct UnkObj1424C8
@@ -1669,7 +1655,7 @@ void func_001424C8(int arg0)
     {
         UnkElem1424C8 *e = *(UnkElem1424C8 **)ArrayGetElement1BB098(o->mSounds20C, i);
         if (e->mFlags2C & 0x20)
-            func_001417B0(e->mField24);
+            PauseSoundVoice1417B0(e->mField24);
     }
     o->mPaused208 = 1;
 }
@@ -1681,7 +1667,7 @@ void func_00142568(int arg0)
     {
         UnkElem1424C8 *e = *(UnkElem1424C8 **)ArrayGetElement1BB098(o->mSounds20C, i);
         if (e->mFlags2C & 0x20)
-            func_00141808(e->mField24);
+            ResumeSoundVoice141808(e->mField24);
     }
     o->mPaused208 = 0;
 }

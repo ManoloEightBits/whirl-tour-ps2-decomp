@@ -1093,7 +1093,7 @@ extern "C" void *func_001BD558__Fii(int, int);
 extern UnkSave191578 data_002A5660;
 
 // Makes the header of a saved game: the default one with the title and the names of the three icons.
-int func_00191578(UnkSub190C88 *sub, const char *icon1, const char *icon2, const char *icon3)
+int CreateSaveIconHeader191578(UnkSub190C88 *sub, const char *icon1, const char *icon2, const char *icon3)
 {
     UnkSave191578 *save = (UnkSave191578 *)func_001BD558__Fii(sizeof(UnkSave191578), 6);
     if (save != 0)

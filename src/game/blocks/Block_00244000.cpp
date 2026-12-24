@@ -72,7 +72,7 @@ u16 func_002453C8()
 // 0x002456C8: 2 of 10 words differ (the game has the last sw in the delay slot of jr). GCC leaves `j $31` in reorder
 // mode after a volatile store and ps2eeas does not fill the slot, with or without the `#.set volatile` comments;
 // plain stores use $at addressing (8 diffs). ee-gcc2.96 cannot run here to test.
-void func_002456C8()
+void ResetVif02456C8()
 {
 volatile int *a = (volatile int *)0x10003810; *a = 1; volatile int *b = (volatile int *)0x10003820; *b = 6;
 }
@@ -107,14 +107,14 @@ int func_00245758()
     return 1;
 }
 
-int func_00245798(int arg0, int arg1, int arg2)
+int SetVif0ErrorMask245798(int arg0, int arg1, int arg2)
 {
     int v = arg0 | (arg1 * 2) | (arg2 * 4);
     *(volatile int *)0x10003820 = v;
     return v;
 }
 
-int func_002457B8()
+int GetVif0ErrorMask2457B8()
 {
     return *(volatile int *)0x10003820;
 }
@@ -578,7 +578,7 @@ int func_00246140(int arg0)
 }
 #endif
 
-int func_00245AC8(int arg0, int arg1, int arg2)
+int SetVif1ErrorMask245AC8(int arg0, int arg1, int arg2)
 {
     int v = arg0 | (arg1 << 1) | (arg2 << 2);
     *(volatile int *)0x10003C20 = v;
@@ -838,7 +838,7 @@ s64 func_00246AB8(void)
 #endif
 
 int func_002480E0(f32 *, f32 *);
-f32 func_002484C0(f32, f32);
+f32 CosKernel2484C0(f32, f32);
 f32 func_00248F68(int, f32, f32);
 
 f32 func_00246FA0(f32 x)
@@ -848,24 +848,24 @@ f32 func_00246FA0(f32 x)
     do { union { f32 f; int i; } u; u.f = x; ix = u.i; } while (0);
     ix &= 0x7FFFFFFF;
     if (ix <= 0x3F490FD8)
-        return func_002484C0(x, 0.0f);
+        return CosKernel2484C0(x, 0.0f);
     if (ix > 0x7F7FFFFF)
         return x - x;
     int n = ((int (*)(f32, f32 *))func_002480E0)(x, y);
     switch (n & 3)
     {
     case 0:
-        return func_002484C0(y[0], y[1]);
+        return CosKernel2484C0(y[0], y[1]);
     case 1:
         return -func_00248F68(1, y[0], y[1]);
     case 2:
-        return -func_002484C0(y[0], y[1]);
+        return -CosKernel2484C0(y[0], y[1]);
     default:
         return func_00248F68(1, y[0], y[1]);
     }
 }
 
-f32 func_00247170(f32 x)
+f32 SinFloat247170(f32 x)
 {
     f32 y[2];
     int ix;
@@ -881,11 +881,11 @@ f32 func_00247170(f32 x)
     case 0:
         return func_00248F68(1, y[0], y[1]);
     case 1:
-        return func_002484C0(y[0], y[1]);
+        return CosKernel2484C0(y[0], y[1]);
     case 2:
         return -func_00248F68(1, y[0], y[1]);
     default:
-        return -func_002484C0(y[0], y[1]);
+        return -CosKernel2484C0(y[0], y[1]);
     }
 }
 
@@ -996,7 +996,7 @@ int func_00244008(int mode)
 extern const f32 data_002AFF10[];
 
 // 0x00247E90: only $t1 and $t2 swapped (the sign of x and the test of iy < -126).
-f32 func_00247E90(f32 x, f32 y)
+f32 FloatRemainder247E90(f32 x, f32 y)
 {
     int n;
     int hx;
@@ -1096,7 +1096,7 @@ f32 func_00247E90(f32 x, f32 y)
     return x;
 }
 
-int func_00245998(s128 *data, int count)
+int WriteVif0Fifo245998(s128 *data, int count)
 {
     int sent = 0;
     while (count--)
@@ -1109,7 +1109,7 @@ int func_00245998(s128 *data, int count)
     return sent;
 }
 
-int func_00245D20(s128 *data, int count)
+int WriteVif1Fifo245D20(s128 *data, int count)
 {
     int sent = 0;
     while (count--)
@@ -1122,7 +1122,7 @@ int func_00245D20(s128 *data, int count)
     return sent;
 }
 
-int func_00245AE8()
+int GetVif1ErrorMask245AE8()
 {
     return *(volatile int *)0x10003C20;
 }
@@ -1151,7 +1151,7 @@ struct UnkVifState245818
 };
 
 // Copies the registers of the video interface; 0 if it is busy.
-int func_00245818(UnkVifState245818 *out)
+int ReadVif0State245818(UnkVifState245818 *out)
 {
     u32 code = *(volatile u32 *)0x10003840;
     if (((u32 (*)())func_002457C8)() >= 2)
@@ -1206,7 +1206,7 @@ struct UnkVifState245B48
 };
 
 // Copies the registers of the video interface; 0 if it is busy.
-int func_00245B48(UnkVifState245B48 *out)
+int ReadVif1State245B48(UnkVifState245B48 *out)
 {
     u32 code = *(volatile u32 *)0x10003C40;
     if (((u32 (*)())func_00245AF8)() >= 2)

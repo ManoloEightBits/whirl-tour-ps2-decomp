@@ -1423,7 +1423,7 @@ inline void PointSpeed1D8760(const char *core, const void *p, f32 *out)
     out[2] = z;
 }
 
-void func_001D8760(const char *arg0, const char *arg1, const void *arg2, const void *arg3, f32 *arg4)
+void GetRelativeSpeedAt1D8760(const char *arg0, const char *arg1, const void *arg2, const void *arg3, f32 *arg4)
 {
     if (arg0 != 0 && !IsFixed1D8760(arg0))
         PointSpeed1D8760(arg0, arg2, arg4);

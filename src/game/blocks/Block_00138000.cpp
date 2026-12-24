@@ -524,7 +524,7 @@ extern "C" void *__builtin_new(u32);               // 0x00100BE8
 int Action1830A0(int);                             // 0x00126578
 int func_00126540(int, int, int);                 // 0x00126540
 int Action182F88(int);                             // 0x001264F0
-UnkObj1190B8 *func_00118478(void *, int, int, int); // 0x00118478
+UnkObj1190B8 *InitAnimCamObject118478(void *, int, int, int); // 0x00118478
 s8 GetGoalDone155070(int, int);                    // 0x00155070
 s8 GetLevelFlag1553C0();                                // 0x001553C0
 void *FindFont1264A8(const char *);                // 0x001264A8
@@ -562,7 +562,7 @@ void *func_00138B30(char *arg0, int arg1)
         int r = Action182F88(*(int *)((char *)arr[i] + 4));
         if (r != 0)
         {
-            UnkObj1190B8 *obj = func_00118478(__builtin_new(0x60), r, 0, 0);
+            UnkObj1190B8 *obj = InitAnimCamObject118478(__builtin_new(0x60), r, 0, 0);
             (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = obj;
             if (!(*(u16 *)((char *)obj + 0x4A) & 0x40))
             {
@@ -1025,12 +1025,12 @@ void *SetupTransformation1399F8(char *arg0, char *arg1, int arg2, int arg3)
             {
                 if (arg3 != 0)
                 {
-                    *(UnkObj1190B8 **)(arg0 + 0x40) = func_00118478(__builtin_new(0x60), model, 0, 0);
+                    *(UnkObj1190B8 **)(arg0 + 0x40) = InitAnimCamObject118478(__builtin_new(0x60), model, 0, 0);
                     *(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) |= 1;
                 }
                 else
                 {
-                    *(UnkObj1190B8 **)(arg0 + 0x40) = func_00118478(__builtin_new(0x60), model, 0, (int)GetPos1399F8(arg1));
+                    *(UnkObj1190B8 **)(arg0 + 0x40) = InitAnimCamObject118478(__builtin_new(0x60), model, 0, (int)GetPos1399F8(arg1));
                     *(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) |= 2;
                     *(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) |= 0x100;
                     *(u16 *)(*(char **)(arg0 + 0x40) + 0x4A) |= 0x400;
@@ -1118,7 +1118,7 @@ extern "C" void SetScooterField180__6Playerf(int, f32);
 extern "C" void Action17EDF0__6Playeri(int, int);
 extern "C" void Action17EE28__6Playeri(int, int);
 extern "C" void EvalCurve1AF368__FPUcPUsii(int, void *, void *, Vec3f *);
-extern "C" void func_001AFA08__FiPUsPiff(int, void *, int *, f32, f32);
+extern "C" void CollectTrackFlags1AFA08__FiPUsPiff(int, void *, int *, f32, f32);
 extern "C" void Start1419A0__11SoundEffecti(int, int);
 extern "C" void SetVec70__9AnimModelfff(int, f32, f32, f32);
 extern "C" void SetField6C__9AnimModelf(int, f32);
@@ -1227,7 +1227,7 @@ void RunTransformation13A118(char *arg0, char *arg1, f32 fparg0)
         }
         if (*(int *)(arg0 + 0x38) != 0)
         {
-            func_001AFA08__FiPUsPiff(*(int *)(arg0 + 0x38), arg0 + 6, &events, *(f32 *)(arg0 + 8), *(f32 *)(arg0 + 0xC));
+            CollectTrackFlags1AFA08__FiPUsPiff(*(int *)(arg0 + 0x38), arg0 + 6, &events, *(f32 *)(arg0 + 8), *(f32 *)(arg0 + 0xC));
         }
         *(f32 *)(arg0 + 0xC) = *(f32 *)(arg0 + 8);
         *(f32 *)(arg0 + 8) += fparg0 * 4800.0f;

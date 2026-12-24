@@ -81,7 +81,7 @@ extern f32 data_0025E61C;
 void func_00144A00();                      // 0x00144A00
 void Action197AB8At144F20(int, int);       // 0x00144F20
 void ListInit1BD228(void *);                // 0x001BD228
-void *func_001BC6A8(void (*)(), int);      // 0x001BC6A8
+void *CreateTask1BC6A8(void (*)(), int);      // 0x001BC6A8
 extern char data_00288BD8[];               // 0x00288BD8
 
 struct UnkSub144F40
@@ -168,7 +168,7 @@ void Action197AB8At144F20(int arg0, int arg1)
 
 void func_00144F40(int unused, UnkObj144F40 *arg1)
 {
-    UnkLink144F40 *p = (UnkLink144F40 *)func_001BC6A8(func_00144A00, 0x1C);
+    UnkLink144F40 *p = (UnkLink144F40 *)CreateTask1BC6A8(func_00144A00, 0x1C);
     arg1->mField70 = p;
     if (p != 0)
     {
@@ -426,7 +426,7 @@ int func_00146FD8(char *arg0, int arg1, int arg2, char *arg3)
 }
 
 extern const char *data_0025E660[];
-void func_00145708();
+void DrawFontTest145708();
 void *FindFont1264A8(const char *);
 void *CreateTextObj198E48(void *, const char *, f32, f32, f32);
 
@@ -437,7 +437,7 @@ void *func_00145A30()
     {
         func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);
         do { *(void **)(obj + 0x18) = (void *)UpdateSelectionState145930; } while (0);
-        do { *(void **)(obj + 0x20) = (void *)func_00145708; } while (0);
+        do { *(void **)(obj + 0x20) = (void *)DrawFontTest145708; } while (0);
         do { *(void **)(obj + 0x1C) = (void *)DestroyWithRelease145A00; } while (0);
         *(int *)(obj + 0xA8) = 0x100;
         *(int *)(obj + 0x94) = 0;
@@ -496,7 +496,7 @@ void func_00144D60(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32
 }
 
 void func_001479E0(Vec3f *); // 0x001479E0
-f32 func_00147280(void *);   // 0x00147280
+f32 GetClosestActorDistance147280(void *);   // 0x00147280
 
 static inline void SetVec147AC8(Vec3f *v, f32 x, f32 y, f32 z)
 {
@@ -509,7 +509,7 @@ void func_00147AC8(char *arg0)
 {
     Vec3f sp0;
     ((void (*)(void *, Vec3f *))func_001479E0)(arg0, &sp0);
-    f32 d = func_00147280(arg0);
+    f32 d = GetClosestActorDistance147280(arg0);
     f32 target;
     if (d < 20.0f)
     {
@@ -632,7 +632,7 @@ void func_001444C8(f32 x, f32 y, f32 radius, f32 fraction)
 extern "C" Vec3f *GetPtr50__7ActBody(void *); // 0x0014CB40
 
 // The shortest distance in x and y between the elements of the lists at 0xC4 and 0xC8.
-f32 func_00147280(void *arg0Void)
+f32 GetClosestActorDistance147280(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     f32 best = 1e7f;
@@ -831,7 +831,7 @@ struct UnkObj145708
 void DrawText19B758(void *); // 0x0019B758
 
 // Draws the font test screen: the chosen text in the three fonts over an orange background.
-void func_00145708(UnkObj145708 *obj)
+void DrawFontTest145708(UnkObj145708 *obj)
 {
     {
         DrawBegin19A640();

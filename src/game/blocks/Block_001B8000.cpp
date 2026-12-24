@@ -1661,7 +1661,7 @@ void func_001BBBE8()
 }
 #endif
 
-void func_001B99C8(int arg0, int arg1, void *arg2)
+void HashTableInsert1B99C8(int arg0, int arg1, void *arg2)
 {
     Table1B9978 *t = (Table1B9978 *)arg0;
     unsigned int idx = (unsigned int)arg1 % t->mSize;

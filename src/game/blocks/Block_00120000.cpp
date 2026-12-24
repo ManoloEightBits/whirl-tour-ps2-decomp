@@ -515,7 +515,7 @@ static inline void *CloneModel122790(UnkCopy1232C0 *arg0, char *arg1)
 }
 
 // Makes a player: its copy of the model definition, its scooter, its camera and its text.
-void *func_00122790(int number, char *actor, int arg2, UnkCopy1232C0 *model, int camera, f32 *pos, int pad, int arg7, int arg8, int arg9, void *tricks, int arg11)
+void *CreatePlayer122790(int number, char *actor, int arg2, UnkCopy1232C0 *model, int camera, f32 *pos, int pad, int arg7, int arg8, int arg9, void *tricks, int arg11)
 {
     UnkPlayer122790 *player = (UnkPlayer122790 *)MemAlloc1BD958__Fi(0xE4);
     if (player != 0)

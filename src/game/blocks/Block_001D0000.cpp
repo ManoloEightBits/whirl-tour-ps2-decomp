@@ -725,7 +725,7 @@ int func_001D3DF0(char *arg0, const f32 *arg1, f32 arg2)
 
 #include "common/vu0.h"
 
-int func_001D3F30(char *arg0, const f32 *arg1, f32 arg2)
+int SphereHitsSegment1D3F30(char *arg0, const f32 *arg1, f32 arg2)
 {
     f32 *start = (f32 *)(arg0 + 0x10);
     VuVec d, c;

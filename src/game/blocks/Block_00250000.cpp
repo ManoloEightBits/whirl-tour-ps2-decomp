@@ -1461,7 +1461,7 @@ extern int data_00280134;
 extern int data_00280148;
 
 // Reads the picture coding extension of an MPEG header; the decoder registers get the fields they need.
-void func_00250CB8()
+void MpegReadPictureCoding250CB8()
 {
     char *sub = data_0027FF54->mSub40;
     data_00280118[0] = MpegGetBits2507D0(4);

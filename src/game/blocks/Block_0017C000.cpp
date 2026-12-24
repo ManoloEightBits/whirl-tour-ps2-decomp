@@ -148,19 +148,22 @@ void func_00184858(void *, void *, void *);
 extern "C" void Mat4x4Identity1B38D0__FPv(void *);
 extern "C" void func_0011A6E0__FPcP12UnkObj198D20i(void *, int, Mat4x4f *);
 
-#ifdef NON_MATCHING
-// 38/49 diffs: $s0/$s1 swap between arg0 and &sp40
 void func_0017F0E8(char *arg0, int arg1)
 {
     Mat4x4f sp0;
     Mat4x4f sp40;
     Mat4x4Identity1B38D0__FPv(&sp40);
     Mat4x4f *m = &sp40;
-    do { m->row[3].x = 0.0f; } while (0);
-    m->row[3].y = *(f32 *)(arg0 + 0x180) + -0.4f;
-    m->row[3].z = 0.0f;
-    m->row[3].w = 1.0f;
-    if (*(int *)(arg0 + 0x170) != 0)
+    f32 off;
+    do { m->row[3].x = 0.0f; off = -0.4f; } while (0);
+    m->row[3].y = *(f32 *)(arg0 + 0x180) + off;
+    while (1)
+    {
+        m->row[3].z = 0.0f;
+        m->row[3].w = 1.0f;
+        break;
+    }
+    if (*(int *)(arg0 + 0x170))
     {
         sp40.row[0].x *= *(f32 *)(arg0 + 0x174);
         m->row[1].y *= *(f32 *)(arg0 + 0x178);
@@ -169,7 +172,6 @@ void func_0017F0E8(char *arg0, int arg1)
     Mat4x4Mul1B3EC8(&sp0, &sp40, (const Mat4x4f *)(arg0 + 0x130));
     func_0011A6E0__FPcP12UnkObj198D20i(*(void **)(arg0 + 0x1A0), arg1, &sp0);
 }
-#endif
 
 void func_00141A18__9UnkEffect(void *); // 0x00141A18
 

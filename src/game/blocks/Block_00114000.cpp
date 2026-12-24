@@ -4,8 +4,8 @@
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-void *func_00115908(f32); // 0x00115908
-void func_00115BB0();     // 0x00115BB0
+void *CreatePhysicsEnv115908(f32); // 0x00115908
+void DestroyPhysicsEnv115BB0();     // 0x00115BB0
 extern f32 data_00259F40;
 
 extern int data_00259F44;
@@ -68,8 +68,8 @@ void IVP_Range_Manager_Papaya_Slot3_00115F38(void *arg0)
 
 void func_00115F58()
 {
-    func_00115BB0();
-    func_00115908(data_00259F40);
+    DestroyPhysicsEnv115BB0();
+    CreatePhysicsEnv115908(data_00259F40);
 }
 
 void Action115D70At1161E0()
@@ -478,7 +478,7 @@ struct UnkPhantoms115908
 };
 
 // Creates the physics environment (gravity -9.81, steps of 1/60 s) with its materials, collision filter and listeners.
-void *func_00115908(f32 time)
+void *CreatePhysicsEnv115908(f32 time)
 {
     UnkApp115908 app;
     Vec3f gravity;
@@ -531,8 +531,8 @@ struct UnkVirt115BB0
 #define DELETE_115BB0(obj, table, slot) \
     ((UnkVirt115BB0 *)(table))[slot].mFunc((char *)(obj) + ((UnkVirt115BB0 *)(table))[slot].mDelta, 3)
 
-// Deletes the physics environment and everything func_00115908 and the materials made.
-void func_00115BB0(void *env)
+// Deletes the physics environment and everything CreatePhysicsEnv115908 and the materials made.
+void DestroyPhysicsEnv115BB0(void *env)
 {
     data_00259F30 = 0;
     func_00115700();

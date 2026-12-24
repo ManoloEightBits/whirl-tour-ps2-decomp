@@ -884,14 +884,14 @@ void NormalizePlane208F20(f32 *arg0)
 }
 
 f32 func_00246FA0(f32); // 0x00246FA0
-f32 func_00247170(f32); // 0x00247170
+f32 SinFloat247170(f32); // 0x00247170
 
 void func_00208998(f32 *arg0, int arg1, f32 angle)
 {
     const int idx[5] = { 0, 1, 2, 0, 1 };
     const int *p = &idx[arg1];
     f32 c = func_00246FA0(angle);
-    f32 s = func_00247170(angle);
+    f32 s = SinFloat247170(angle);
     f32 *p1 = &arg0[p[1]];
     f32 *p2 = &arg0[p[2]];
     f32 v1 = *p1;
@@ -905,7 +905,7 @@ void func_00208A60(f32 *arg0, int arg1, f32 angle)
     const int idx[5] = { 0, 1, 2, 0, 1 };
     const int *p = &idx[arg1];
     f32 c = func_00246FA0(angle);
-    f32 s = func_00247170(angle);
+    f32 s = SinFloat247170(angle);
     f32 *p1 = &arg0[p[1]];
     f32 *p2 = &arg0[p[2]];
     f32 v1 = *p1;
@@ -1453,8 +1453,8 @@ void QuatInterpolate20B8F0(f32 *out, const f32 *a, const f32 *b, f32 t)
     {
         f32 angle = func_001B1850(dot);
         f32 inv = 1.0f / sqrtf(1.0f - dot * dot);
-        f32 wa = func_00247170((1.0f - t) * angle) * inv;
-        f32 wb = func_00247170(t * angle) * inv * sign;
+        f32 wa = SinFloat247170((1.0f - t) * angle) * inv;
+        f32 wb = SinFloat247170(t * angle) * inv * sign;
         out[0] = wa * a[0] + wb * b[0];
         out[1] = wa * a[1] + wb * b[1];
         out[2] = wa * a[2] + wb * b[2];

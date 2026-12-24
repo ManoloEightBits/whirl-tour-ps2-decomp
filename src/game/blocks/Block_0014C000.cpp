@@ -355,12 +355,12 @@ struct UnkObj14FA78
 };
 
 void *__builtin_new(u32);                        // 0x00100BE8
-void *func_00165100(void *, f32, f32, f32);      // 0x00165100
+void *InitDome165100(void *, f32, f32, f32);      // 0x00165100
 
 void func_0014FA78(UnkObj14FA78 *arg0, UnkVec14FA78 *arg1)
 {
     if (arg0->mFieldC0 == 0)
-        arg0->mFieldC0 = func_00165100(__builtin_new(0x138), arg1->x, arg1->y, arg1->z);
+        arg0->mFieldC0 = InitDome165100(__builtin_new(0x138), arg1->x, arg1->y, arg1->z);
 }
 
 struct UnkSub14EB20
@@ -896,7 +896,7 @@ void func_0014C2D8(UnkArg14C2D8 *, UnkSub14C2D8 *); // 0x0014C2D8
 void Action197AB8At14C3C0(int, int);           // 0x0014C3C0
 void ListInit1BD228(void *);                    // 0x001BD228
 extern "C" void ListAddTail1BD240__FiP11LNode1BD260(void *, int);
-void *func_001BC6A8(void (*)(), int);          // 0x001BC6A8
+void *CreateTask1BC6A8(void (*)(), int);          // 0x001BC6A8
 
 struct UnkTbl289700
 {
@@ -931,7 +931,7 @@ struct UnkObj14C3E0
 
 void func_0014C3E0(int unused, UnkObj14C3E0 *arg1)
 {
-    UnkLink14C3E0 *p = (UnkLink14C3E0 *)func_001BC6A8((void (*)())func_0014C2D8, 0x1C);
+    UnkLink14C3E0 *p = (UnkLink14C3E0 *)CreateTask1BC6A8((void (*)())func_0014C2D8, 0x1C);
     arg1->mField70 = p;
     if (p != 0)
     {
@@ -1408,7 +1408,7 @@ void AddEntryAndSort14C970(void *arg0, int arg1, void *arg2)
 }
 
 int func_001B5980(void *, void *); // 0x001B5980
-int func_001B5A68(void *, void *); // 0x001B5A68
+int ClassifySpherePlanes1B5A68(void *, void *); // 0x001B5A68
 extern char data_00265880[];
 extern char data_00265910[];
 
@@ -1426,7 +1426,7 @@ int func_0014FB78(char *arg0)
     do {
         sp[3] = *(f32 *)(arg0 + 0x60);
     } while (0);
-    switch (func_001B5A68(data_00265880, sp))
+    switch (ClassifySpherePlanes1B5A68(data_00265880, sp))
     {
     case 0:
         return 0;
@@ -1588,7 +1588,7 @@ int func_0014FC90(char *arg0, void *arg1)
     do {
         sp[3] = *(f32 *)(arg0 + 0x60);
     } while (0);
-    switch (func_001B5A68(arg1, sp))
+    switch (ClassifySpherePlanes1B5A68(arg1, sp))
     {
     case 0:
         return 0;

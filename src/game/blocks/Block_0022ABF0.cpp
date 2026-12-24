@@ -7,7 +7,7 @@
 
 int *func_00229040();                               // 0x00229040
 void func_0022ABF0() __attribute__((noreturn));     // 0x0022ABF0
-int func_0022D650(int, int, int);                   // 0x0022D650
+int CatchAcceptsType22D650(int, int, int);                   // 0x0022D650
 void func_0022CFF0(int *, int *, void *);           // 0x0022CFF0
 void func_0022D010(int *, void *);                  // 0x0022D010
 void free();                                        // 0x0022E908
@@ -62,7 +62,7 @@ int func_0022AD18(int *arg0, int (*arg1)(), int *arg2)
         return 0;
     if (arg1 == (int (*)())-1)
         return arg0[2];
-    int v = func_0022D650(arg1(), arg0[3], arg0[10]);
+    int v = CatchAcceptsType22D650(arg1(), arg0[3], arg0[10]);
     if (v != 0)
         arg0[2] = v;
     return v;
@@ -175,12 +175,12 @@ void ActionCall22AC38() __asm__("func_0022AC38__Fv") __attribute__((noreturn));
 
 // Calls the handler of an exception that a function does not allow. What that one throws goes on if the list allows it;
 // if not, it becomes a bad_exception when the list has that one, or the program ends.
-void func_0022AF10(int count, int *allowed)
+void CheckAllowedExceptions22AF10(int count, int *allowed)
 {
     UnkException22AF10 *info = *(UnkException22AF10 **)func_00229040();
     for (int i = 0; i < count; i++)
     {
-        if (func_0022D650(allowed[i], info->mType0C, info->mValue08))
+        if (CatchAcceptsType22D650(allowed[i], info->mType0C, info->mValue08))
             throw;
     }
     try
@@ -195,31 +195,31 @@ void func_0022AF10(int count, int *allowed)
             info = thrown;
             for (int i = 0; i < count; i++)
             {
-                if (func_0022D650(allowed[i], thrown->mType0C, thrown->mValue08))
+                if (CatchAcceptsType22D650(allowed[i], thrown->mType0C, thrown->mValue08))
                     throw;
             }
         }
         int type = (int)func_0022B270();
         for (int i = 0; i < count; i++)
         {
-            if (func_0022D650(allowed[i], type, info->mValue08))
+            if (CatchAcceptsType22D650(allowed[i], type, info->mValue08))
                 throw bad_exception();
         }
         func_0022ABF0();
     }
 }
 
-void func_0022B0C8()
+void ThrowBadCast22B0C8()
 {
     throw bad_cast();
 }
 
-void func_0022B148()
+void ThrowBadTypeid22B148()
 {
     throw bad_typeid();
 }
 
-int func_0022B1C8()
+int HasUncaughtException22B1C8()
 {
     int *p = (int *)*func_00229040();
     return p != 0 && p[5] == 0;
@@ -256,7 +256,7 @@ int func_0022DB18(u8 *);                            // 0x0022DB18
 void ActionFree22ACF8(int);                         // 0x0022ACF8
 
 // One user of an exception less; the last one takes it out of the list, destroys it and frees it.
-void func_0022AE18(UnkException22AE18 *thrown)
+void ReleaseCaughtException22AE18(UnkException22AE18 *thrown)
 {
     UnkException22AE18 **link = (UnkException22AE18 **)func_00229040();
     if (--thrown->mUses20 == 0 && (thrown != *link || thrown->mCaught14 != 0))
@@ -329,7 +329,7 @@ void func_0022BFC0(UnkArr22BFC0 *arg0, UnkArr22BFC0 *arg1)
 struct UnkFloatInfo22B458 { int cls; int sign; int exp; int frac; };
 void UnpackFloat22B458(u32 *, UnkFloatInfo22B458 *);
 int func_0022B348(UnkFloatInfo22B458 *);
-int func_0022BB38(UnkFloatInfo22B458 *, UnkFloatInfo22B458 *);
+int CompareUnpackedFloats22BB38(UnkFloatInfo22B458 *, UnkFloatInfo22B458 *);
 
 int func_0022BE80(f32 fparg0)
 {
@@ -347,7 +347,7 @@ int func_0022BC50(f32 fparg0, f32 fparg1)
     f32 y = fparg1;
     UnpackFloat22B458((u32 *)&x, &a);
     UnpackFloat22B458((u32 *)&y, &b);
-    return func_0022BB38(&a, &b);
+    return CompareUnpackedFloats22BB38(&a, &b);
 }
 
 int func_0022BEB8(int a0, int a1, int a2, int a3)
@@ -360,7 +360,7 @@ int func_0022BEB8(int a0, int a1, int a2, int a3)
     return func_0022B348(&info);
 }
 
-UnkFloatInfo22B458 *func_0022B4E8(UnkFloatInfo22B458 *, UnkFloatInfo22B458 *, UnkFloatInfo22B458 *);
+UnkFloatInfo22B458 *AddUnpackedFloats22B4E8(UnkFloatInfo22B458 *, UnkFloatInfo22B458 *, UnkFloatInfo22B458 *);
 
 f32 func_0022B720(f32 x, f32 y)
 {
@@ -369,7 +369,7 @@ f32 func_0022B720(f32 x, f32 y)
     f32 fy = y;
     UnpackFloat22B458((u32 *)&fx, &a);
     UnpackFloat22B458((u32 *)&fy, &b);
-    return ((f32 (*)(UnkFloatInfo22B458 *))func_0022B348)(func_0022B4E8(&a, &b, &c));
+    return ((f32 (*)(UnkFloatInfo22B458 *))func_0022B348)(AddUnpackedFloats22B4E8(&a, &b, &c));
 }
 
 f32 func_0022B778(f32 x, f32 y)
@@ -380,7 +380,7 @@ f32 func_0022B778(f32 x, f32 y)
     UnpackFloat22B458((u32 *)&fx, &a);
     UnpackFloat22B458((u32 *)&fy, &b);
     b.sign ^= 1;
-    return ((f32 (*)(UnkFloatInfo22B458 *))func_0022B348)(func_0022B4E8(&a, &b, &c));
+    return ((f32 (*)(UnkFloatInfo22B458 *))func_0022B348)(AddUnpackedFloats22B4E8(&a, &b, &c));
 }
 
 extern UnkFloatInfo22B458 data_002B4CE8;

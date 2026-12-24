@@ -351,8 +351,6 @@ struct UnkObj220938
     int mField48;
 };
 
-#ifdef NON_MATCHING
-// 16/43 diffs (float constant scheduling in constructor)
 UnkObj220938 *func_00220938(UnkObj220938 *arg0)
 {
     arg0->mField08 = 0.1f;
@@ -362,24 +360,20 @@ UnkObj220938 *func_00220938(UnkObj220938 *arg0)
     arg0->mField20 = 2.0f;
     arg0->mField28 = 10;
     arg0->mField2C = 15;
+    arg0->mField00 = 0;
+    arg0->mField10 = 1.0f;
+    arg0->mField1C = 0.01f;
+    arg0->mField18 = 0.01f;
+    arg0->mField24 = 0;
+    arg0->mField30 = 1;
+    arg0->mField34 = 1;
+    arg0->mField38 = 1.0f;
+    arg0->mField3C = 1.0f;
     arg0->mField40 = 1.0f;
     arg0->mField44 = 0.01f;
     arg0->mField48 = 1;
-    do
-    {
-        arg0->mField00 = 0;
-        arg0->mField10 = 1.0f;
-        arg0->mField1C = 0.01f;
-        arg0->mField18 = 0.01f;
-        arg0->mField24 = 0;
-        arg0->mField30 = 1;
-        arg0->mField34 = 1;
-        arg0->mField38 = 1.0f;
-        arg0->mField3C = 1.0f;
-    } while (0);
     return arg0;
 }
-#endif
 
 extern "C" void __builtin_delete(void *);
 

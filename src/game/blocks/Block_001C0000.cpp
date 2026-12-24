@@ -735,7 +735,7 @@ struct UnkObj1C0A10
 };
 
 int ArrayCreate1BB0E0(int, int); // 0x001BB0E0
-UnkSub1C0A10_2C *func_001BC6A8(void (*)(void), int); // 0x001BC6A8
+UnkSub1C0A10_2C *CreateTask1BC6A8(void (*)(void), int); // 0x001BC6A8
 int func_001BD558(int, int); // 0x001BD558
 int func_0023F860(int);
 int func_00244880(int, int, int);
@@ -756,7 +756,7 @@ UnkObj1C0A10 *func_001C0A10(const char *arg0)
         obj->mField24 = 0x800;
         obj->mField28 = 0xFF;
         obj->mArray70 = ArrayCreate1BB0E0(0x3C, 0x800);
-        UnkSub1C0A10_2C *s2c = func_001BC6A8(func_001C0B88, 0);
+        UnkSub1C0A10_2C *s2c = CreateTask1BC6A8(func_001C0B88, 0);
         obj->mField30 = 0;
         obj->mField34 = 0;
         obj->mField38 = 0;

@@ -503,7 +503,7 @@ void *__class_type_info::Slot1(const type_info *target, int needPublic, void *ob
 const type_info *VoidType22D650() __asm__("__tfv"); // 0x0022DCE0
 
 // Address of a thrown object for a `catch` of another type, or 0 if that one does not take it.
-void *func_0022D650(const type_info *caught, const type_info *thrown, void *object)
+void *CatchAcceptsType22D650(const type_info *caught, const type_info *thrown, void *object)
 {
     if (type_info_equal(caught, thrown))
         return object;

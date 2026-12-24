@@ -876,7 +876,7 @@ struct UnkQueue240BB8
     UnkRequest240BB8 mRequests08[0x200];
 };
 
-void func_00240BB8(UnkQueue240BB8 *queue)
+void ThreadRequestLoop240BB8(UnkQueue240BB8 *queue)
 {
     for (;;)
     {

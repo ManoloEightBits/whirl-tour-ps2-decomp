@@ -134,7 +134,7 @@ void DrawEnd19A6B0()
     glPopMatrix();
 }
 
-void func_00197D98();                                       // 0x00197D98
+void ApplySceneCamera197D98();                                       // 0x00197D98
 void func_001A3410(int);                                    // 0x001A3410
 
 // UnkObj1982D0 (0x001982D0): no RTTI; its layout is the fields these methods use.
@@ -149,7 +149,7 @@ struct UnkObj1982D0
 void UnkObj1982D0::Method1982D0(int arg1)
 {
     mField74 = arg1;
-    func_00197D98();
+    ApplySceneCamera197D98();
 }
 
 // UnkObj198C78 (0x00198C78): no RTTI; its layout is the fields these methods use.
@@ -303,10 +303,10 @@ u32 AllocAligned161997D0(int size)
     return cur;
 }
 
-// AllocAligned161997D0: register differences; func_00199858: 52/55 match (slt count < padded hoisted
+// AllocAligned161997D0: register differences; RingAllocVectors199858: 52/55 match (slt count < padded hoisted
 // before ptr + bytes).
 
-void func_00199858(int count, int alignBits, void **outPtr)
+void RingAllocVectors199858(int count, int alignBits, void **outPtr)
 {
     UnkObj199C88 *p = &data_00265CE8;
     u32 align = 1 << alignBits;
@@ -476,14 +476,14 @@ void DeleteTexture19A618(int arg0)
     glDeleteTextures(1, &sp0);
 }
 
-// The front end's start-up and shut-down: a memory pool of the given size (func_001996F8 prepares it),
+// The front end's start-up and shut-down: a memory pool of the given size (InitRingBuffer1996F8 prepares it),
 // the four pads (func_001BC2B8(1, n)), their copies at 0x002659B0, a pad of type 2 over all four and
 // a 0x101-byte buffer (CreateCharTable1BC448).
 FEPad *func_001BC2B8(int type, int index); // 0x001BC2B8
 void ActionMemFree1BC318(void *pad);             // 0x001BC318
 s8 *CreateCharTable1BC448();                       // 0x001BC448
 void ActionMemFree1BC490(void *buffer);          // 0x001BC490
-void func_001996F8(int pool, int size);    // 0x001996F8
+void InitRingBuffer1996F8(int pool, int size);    // 0x001996F8
 extern FEPad *gFEPads2659A0[4];
 extern FEPad *data_002659B8;
 extern FEPad *data_002659BC;
@@ -496,7 +496,7 @@ void InitPads198F58(int size)
 {
     data_002659DC = size;
     data_002659D8 = MemAlloc1BD958(size);
-    func_001996F8(data_002659D8, data_002659DC);
+    InitRingBuffer1996F8(data_002659D8, data_002659DC);
     for (int i = 0; i < 4; i++)
         gFEPads2659A0[i] = func_001BC2B8(1, i);
     gFEPad2659B0 = gFEPads2659A0[0];
@@ -797,7 +797,7 @@ void SceneNodeDraw19A6F0(void *arg0)
     }
 }
 
-void func_00197D98();            // 0x00197D98
+void ApplySceneCamera197D98();            // 0x00197D98
 void func_00197998(void *, f32); // 0x00197998
 extern f32 data_002659C8;
 extern f32 data_002659CC;
@@ -812,7 +812,7 @@ struct UnkObj1980E8
 void func_001980E8(UnkObj1980E8 *arg0, f32 arg1)
 {
     arg0->mField24 = arg1;
-    func_00197D98();
+    ApplySceneCamera197D98();
     data_002659C8 = -1.0f;
     data_002659CC = 1.0f;
     func_00197998(arg0, arg1);
@@ -1072,7 +1072,7 @@ extern int data_00265FB4;
 void SendGifDma1A0AA8(unsigned int, int);
 extern "C" int func_00246AB8(int);
 void func_0019C0B0(int, int);
-void func_0019DAC0(int);
+void SendBlendAndTestState19DAC0(int);
 #define GIF_CTRL (*(volatile int *)0x1000A000)
 
 void func_0019C7B0(int fbp, int fbw, int psm, int high)
@@ -1436,7 +1436,7 @@ void func_0019F738(u8 r, u8 g, u8 b, u8 a, int x, int y, int step)
 
 extern u64 data_002B3578; // data_002B2530.mZBuf1048
 
-void func_0019DAC0(int blend)
+void SendBlendAndTestState19DAC0(int blend)
 {
     s64 ate = data_00267140.mAlphaTestEnabled != 0;
     s64 ref = (s64)data_00267140.mAlphaRef << 4;
@@ -1522,9 +1522,9 @@ void func_0019DC20(UnkObj19DC20 *mesh)
     }
     data_00267140.mDepthMask = mesh->mAlphaDC == 0xFF;
     if (data_00267140.mDepthMask)
-        func_0019DAC0(mesh->mBlendD8);
+        SendBlendAndTestState19DAC0(mesh->mBlendD8);
     else
-        func_0019DAC0(mesh->mBlendD8);
+        SendBlendAndTestState19DAC0(mesh->mBlendD8);
     data_00267140.mDepthMask = depthMask;
     data_00267140.mAlphaTestEnabled = alphaTest;
     data_00267140.mAlphaRef = alphaRef;
@@ -2026,7 +2026,7 @@ struct Quad19D588
 extern int data_00265FB8; // which half of the memory of the VU1 is used
 void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
 void TransposeMat4x4_1B3F40(Mat4x4f *, Mat4x4f *);
-void func_001B3218(Mat4x4f *, const Mat4x4f *);
+void MatInverseAffine1B3218(Mat4x4f *, const Mat4x4f *);
 
 // 0x0019D588: puts in the chain the matrices of the next mesh
 void func_0019D588()
@@ -2063,7 +2063,7 @@ void func_0019D588()
     *data_002670A0.mPtr08++ = 0x6C02801001000404ULL;
     if (lit != 0)
     {
-        func_001B3218(&inverse, data_00267140.mModelviewTop);
+        MatInverseAffine1B3218(&inverse, data_00267140.mModelviewTop);
         Mat4x4Mul1B3EC8(&normals, (Mat4x4f *)&data_00267140, &inverse);
         TransposeMat4x4_1B3F40(&CHAIN->mLightDirs15FC00[data_002B2530.mField1008], &normals);
         ((Quad19D588 *)&CHAIN->mLightColors17F000[data_002B2530.mField100C])[0] = ((Quad19D588 *)&data_00267140)[4];
@@ -2561,7 +2561,7 @@ void func_00199A50(int count, int alignBits, void **outA, void **outB, void **ou
 
 extern "C" void ResetCursor199D60__12UnkObj199C88(); // 0x00199D60
 
-void func_001996F8(u32 arg0, u32 arg1)
+void InitRingBuffer1996F8(u32 arg0, u32 arg1)
 {
     data_00265CE8.mField0 = arg0;
     data_00265CE8.mField4 = arg1;
@@ -2616,11 +2616,11 @@ void SetFogFloat1A4C28(u32, f32); // 0x001A4C28
 void SetFogInt1A4CC8(u32, int); // 0x001A4CC8
 void DrawModel196110(void *); // 0x00196110
 void Mat4x4Copy1B3900(void *, const void *); // 0x001B3900
-void func_00197D98(int); // 0x00197D98
+void ApplySceneCamera197D98(int); // 0x00197D98
 void func_0019A7A8(int); // 0x0019A7A8
 
 // Takes a shadow map out of the table and frees it.
-void func_00198B30(int map)
+void DestroyShadowMap198B30(int map)
 {
     int i = 0;
     while (data_002B2500[i] != map && i < data_002659D0)
@@ -2645,7 +2645,7 @@ struct UnkTexHeader19A370
 };
 
 // Gives the pixels of a texture file to a texture, with the wrap modes of its flags.
-void func_0019A370(UnkTexHeader19A370 *file, unsigned int texture)
+void UploadTexture19A370(UnkTexHeader19A370 *file, unsigned int texture)
 {
     glBindTexture(0xDE1, texture);
     glTexParameteri(0xDE1, 0x2800, 0x2601);
@@ -2811,7 +2811,7 @@ extern f32 data_00265800[];
 extern "C" void func_0019AB00(UnkScene19AB00 *scene)
 {
     int mask = 0;
-    func_00197D98((int)scene);
+    ApplySceneCamera197D98((int)scene);
     data_00265770 = (f32)scene->mWidth68;
     data_00265774 = (f32)scene->mHeight6C;
     if (scene->mFlags28 & 0x100)

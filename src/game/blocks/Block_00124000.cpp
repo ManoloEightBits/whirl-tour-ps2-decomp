@@ -25,7 +25,7 @@ extern int data_0025DC60;
 extern int data_0025DC64;
 
 void func_0012CEA8(int, void *, int);              // 0x0012CEA8
-void func_0012D2F0(int, u32, int, void *);         // 0x0012D2F0
+void CallMatchingEntries12D2F0(int, u32, int, void *);         // 0x0012D2F0
 void func_0012D398(int);                  // 0x0012D398
 struct UnkObj182F88;
 
@@ -321,13 +321,13 @@ void AddNameTableEntry126620(int arg0, int arg1, int arg2, int arg3)
     PushFourWords12D248(data_0025DC64, arg0, arg1, arg2, arg3);
 }
 
-void func_0012D278(int, int);             // 0x0012D278
+void RemoveMatchingEntries12D278(int, int);             // 0x0012D278
 
 void func_001266A0(int arg0)
 {
     if (data_0025DC64 != 0)
     {
-        func_0012D278(data_0025DC64, arg0);
+        RemoveMatchingEntries12D278(data_0025DC64, arg0);
     }
 }
 
@@ -335,7 +335,7 @@ void SendScriptEvent(u32 eventCrc, int arg1, void *arg2)
 {
     if (data_0025DC64 != 0)
     {
-        func_0012D2F0(data_0025DC64, eventCrc, arg1, arg2);
+        CallMatchingEntries12D2F0(data_0025DC64, eventCrc, arg1, arg2);
     }
 }
 

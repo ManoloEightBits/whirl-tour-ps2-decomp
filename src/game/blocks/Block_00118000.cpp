@@ -200,7 +200,7 @@ struct UnkObj11AB00
     int mArr38[3];
 };
 
-void func_0011AB00(void *, u32, int, int, int);
+void SetSlotNameHashes11AB00(void *, u32, int, int, int);
 
 void Destroy1190B8(UnkObj1190B8 *arg0, int arg1)
 {
@@ -412,7 +412,7 @@ void func_0011AA28(char *arg0, int arg1, int arg2, int arg3, const char *arg4)
     u32 i = 0;
     arg0[0] = 0;
     for (i = 0; i < 3; i++)
-        func_0011AB00(arg0, i, arg1, arg2, arg3);
+        SetSlotNameHashes11AB00(arg0, i, arg1, arg2, arg3);
     *(int *)(arg0 + 0x44) = HashStringCRC32(arg4);
     *(int *)(arg0 + 0x48) = 0;
     *(int *)(arg0 + 0x4C) = 0;
@@ -619,7 +619,7 @@ void QueueAnimById11A3E0(void *arg0, int arg1)
 }
 #endif
 
-void func_0011AB00(char *arg0, int arg1, const char *arg2, const char *arg3, const char *arg4)
+void SetSlotNameHashes11AB00(char *arg0, int arg1, const char *arg2, const char *arg3, const char *arg4)
 {
     ((UnkObj11AB00 *)arg0)->mArr20[arg1] = HashStringCRC32(arg2);
     ((UnkObj11AB00 *)arg0)->mArr2C[arg1] = HashStringCRC32(arg3);
@@ -919,48 +919,49 @@ void func_00118C78(void *, int);
 UnkObjDef *FindPickupDef__FPCc(const char *);
 void func_0014FB08__FPvii(void *, UnkObjDef *, int);
 int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(UnkObjDef *, void *, void *, int);
-void func_00117D30__FP21UnkMotionParams117D30(void *);
+void *func_00117D30__FP21UnkMotionParams117D30(void *);
 int InitMotionCtrl117DC0__FPcT0PCc(void *, int, void *);
 void *__builtin_new(u32);
 }
 
 // Constructor of the attack object of the bosses (0x60 bytes): its two models, its physics object and the controller that
 // moves it.
-#ifdef NON_MATCHING
-// 0x00118478: order of the stores of three groups.
-UnkObj118478 *func_00118478(UnkObj118478 *obj, UnkDef118478 *def, int arg2, int arg3)
+UnkObj118478 *InitAnimCamObject118478(UnkObj118478 *obj, UnkDef118478 *def, int arg2, int arg3)
 {
     Vec4f quat;
+    u8 i;
+    UnkModel118478 *model;
     UnkParams118478 params;
-    obj->mPhys58 = 0;
-    obj->mCtrl5C = 0;
-    obj->mFlags4A = 0;
-    obj->mField54 = 0;
+    obj->mCtrl5C = obj->mPhys58 = 0;
+    obj->mField54 = obj->mFlags4A = 0;
+    i = 0;
     obj->mVec28.Set(0.0f, 0.0f, 0.0f);
     obj->mField49 = 0;
-    for (u8 i = 0; i < 2; i++)
+    for (; i < 2; i++)
     {
         obj->mModels34[i].mFirst = FindResourceOfType8_1263D0__Fi(def->mIds04[i].mFirst);
         obj->mModels34[i].mSecond = FindResourceOfType8_1263D0__Fi(def->mIds04[i].mSecond);
     }
+    int number = arg2;
     if (obj->mModels34[0].mFirst == 0 && obj->mModels34[0].mSecond == 0)
         obj->mFlags4A |= 0x40;
-    obj->mField20 = arg2;
-    obj->mDef1C = def;
+    obj->mField20 = number;
     obj->mField24 = arg3;
+    obj->mDef1C = def;
     obj->mField48 = 0;
-    obj->mField4C = 0;
-    obj->mField4E = 0;
+    obj->mField4E = obj->mField4C = 0;
     obj->mField50 = 0.0f;
     obj->mModel44 = 0;
-    UnkModel118478 *model = obj->mModels34[0].mFirst;
+    model = obj->mModels34[0].mFirst;
     if (model != 0 || (model = obj->mModels34[0].mSecond) != 0)
     {
-        obj->mModel44 = model;
         obj->mField50 = model->mField10;
+        obj->mModel44 = model;
     }
     obj->mNode18 = CreateObj3C191DD8__Ffff(0.0f, 0.0f, 0.0f);
-    *obj->mNode18 = 2;
+    do {
+        *obj->mNode18 = 2;
+    } while (0);
     func_00118C78(obj, 0);
     func_00118E40(obj, 0);
     UnkObjDef *phys = FindPickupDef__FPCc("objanimcam");
@@ -968,19 +969,14 @@ UnkObj118478 *func_00118478(UnkObj118478 *obj, UnkDef118478 *def, int arg2, int 
     do
     {
         quat.x = 0.0f;
-        quat.y = 0.0f;
-        quat.z = 0.0f;
+        quat.z = quat.y = 0.0f;
         quat.w = 1.0f;
     } while (0);
     obj->mPhys58 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(phys, obj->mNode18 + 4, &quat, 0);
     func_00117D30__FP21UnkMotionParams117D30(&params);
+    params.mField24 = params.mField20 = 1.0f;
+    params.mField40 = 1.0f;
     params.mVec00.Set(0.15f, 0.15f, 0.15f);
-    do
-    {
-        params.mField20 = 1.0f;
-        params.mField24 = 1.0f;
-        params.mField40 = 1.0f;
-    } while (0);
     params.mVec10.Set(1.0f, 1.0f, 1.0f);
     params.mVec30.Set(120000.0f, 120000.0f, 120000.0f);
     obj->mCtrl5C = InitMotionCtrl117DC0__FPcT0PCc(__builtin_new(0x90), obj->mPhys58, &params);
@@ -988,4 +984,3 @@ UnkObj118478 *func_00118478(UnkObj118478 *obj, UnkDef118478 *def, int arg2, int 
         obj->mFlags4A |= 0x10;
     return obj;
 }
-#endif

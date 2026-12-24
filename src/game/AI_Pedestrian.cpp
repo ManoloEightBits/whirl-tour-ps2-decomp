@@ -303,7 +303,7 @@ void AI_Pedestrian::VirtSlot10()
 
 extern "C" void AddToDrawList150FD0(int, void *, void *, Vec3f *);
 extern "C" void func_00158970__FPvP5Vec3fT0(void *, Vec3f *, void *);
-extern "C" int func_001B5A68__FPvT0(void *, void *);
+extern "C" int ClassifySpherePlanes1B5A68__FPvT0(void *, void *);
 extern "C" void Action105F18__FP12UnkObj105F18();
 extern char data_00265798[];
 extern char data_00265880[];
@@ -314,7 +314,7 @@ void AI_Pedestrian::VirtSlot4()
     {
         Vec3f *pos = GetPosition();
         func_00158970__FPvP5Vec3fT0(this, pos, data_00265798);
-        int v = func_001B5A68__FPvT0(data_00265880, field_0x18C);
+        int v = ClassifySpherePlanes1B5A68__FPvT0(data_00265880, field_0x18C);
         if (v != 0)
         {
             if (v >= 0)
@@ -375,7 +375,7 @@ extern "C" void QueueAnimById11A3E0__FPvi(void *, int);
 extern "C" int Action1B8980__9AnimModel(void *);
 extern "C" void Action1B88F0__9AnimModel(void *);
 extern "C" void Action1B8908__9AnimModel(void *);
-extern "C" void func_00106178__FPc(void *);
+extern "C" void PlayRandomPedestrianSound106178__FPc(void *);
 
 void AI_Pedestrian::func_00104A70(f32 dt)
 {
@@ -485,7 +485,7 @@ void AI_Pedestrian::func_00105DF0(f32 dt)
     {
         func_0011A590__FPv((void *)mField13C);
         QueueAnimById11A3E0__FPvi((void *)mField13C, 0x9001);
-        func_00106178__FPc(this);
+        PlayRandomPedestrianSound106178__FPc(this);
     }
     else if (Action1B8980__9AnimModel((void *)mField13C) != 0)
     {

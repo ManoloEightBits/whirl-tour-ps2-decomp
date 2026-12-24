@@ -12,13 +12,13 @@ void ResetTrickState125D00(UnkTrickState *); // 0x00125D00
 void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
 void func_00126138(int);        // 0x00126138
 const char *GetText151D40(u16); // 0x00151D40
-void func_00153AD8();           // 0x00153AD8
+void UnlockAllCharacters153AD8();           // 0x00153AD8
 void UnlockAllLevels155238();   // 0x00155238
 void UnlockBonusLevels155250();           // 0x00155250
 void UnlockRaceLevels155280();           // 0x00155280
 void UnlockAllScooters156158();           // 0x00156158
 void ResetGameSetup152610();           // 0x00152610
-void func_00152770(const char *); // 0x00152770
+void ResetGameProgress152770(const char *); // 0x00152770
 int func_00150948();            // 0x00150948
 void func_0014C4E8(int);        // 0x0014C4E8
 void AddEntryAndSort14C970(void *, int, void *); // 0x0014C970
@@ -121,7 +121,7 @@ void ResetGameSetup152610()
     gGameCtx262250->mLevelKind18 = 0;
     gGameCtx262250->mCharacterCount50C = 0;
     gGameCtx262250->mField0C = 0;
-    func_00152770("NONAME");
+    ResetGameProgress152770("NONAME");
     func_00154E80(func_00150948());
     for (u32 i = 0; i < 8U; i++)
     {
@@ -182,7 +182,7 @@ void UnlockAll155030()
     UnlockAllLevels155238();
     UnlockBonusLevels155250();
     UnlockRaceLevels155280();
-    func_00153AD8();
+    UnlockAllCharacters153AD8();
     UnlockAllScooters156158();
 }
 
@@ -1306,7 +1306,7 @@ struct UnkTrackDef152770
 };
 
 // Starts a new game for a player: nothing unlocked but the first character, scooter and costume, and the default options.
-void func_00152770(const char *name)
+void ResetGameProgress152770(const char *name)
 {
     int i;
     int player;
@@ -1509,7 +1509,7 @@ const char *func_00153408()
 #endif
 
 // Unlocks all the characters with their costumes, and the tricks of each level for the ten players.
-void func_00153AD8()
+void UnlockAllCharacters153AD8()
 {
     for (int i = 0; i < 7; i++)
     {

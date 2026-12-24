@@ -11,7 +11,7 @@ void PhysicsRelease1F3A70(void *);          // 0x001F3A70
 void DestroySoundEffect141950(void *, int);            // 0x00141950
 void ActionMemFree151608(void *);                 // 0x00151608
 void func_00158970(void *, Vec3f *, void *);
-int func_001B5A68(void *, void *);
+int ClassifySpherePlanes1B5A68(void *, void *);
 extern "C" void AddToDrawList150FD0(int, void *, void *, Vec3f *);
 extern "C" void Action10D1A0__10AI_Vehicle();
 extern "C" void Action10E468__10AI_Vehicle();
@@ -217,7 +217,7 @@ void AI_Vehicle::VirtSlot4()
         return;
     }
     func_00158970(this, GetPosition(), &data_00265798);
-    int r = func_001B5A68(&data_00265880, field_0x128);
+    int r = ClassifySpherePlanes1B5A68(&data_00265880, field_0x128);
     if (r == 0)
     {
         return;

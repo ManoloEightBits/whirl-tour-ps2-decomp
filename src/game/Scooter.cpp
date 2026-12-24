@@ -2061,7 +2061,7 @@ static inline int AdvanceOnPath(Scooter *s, f32 dt, Vec3f *out)
 
 f32 func_00174448(Scooter *s, Vec3f *dir); // 0x00174448
 // The state that carries the scooter along a path (0x1E4) at a fixed speed until its end
-void func_001771D8(void *arg0, Scooter *arg1)
+void ScooterFollowPathState1771D8(void *arg0, Scooter *arg1)
 {
     Vec4f p;
     Vec3f tangent;

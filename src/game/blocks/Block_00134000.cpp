@@ -199,7 +199,7 @@ struct UnkObj135FE8
 
 void func_00134678();
 
-UnkLink135FE8 *func_001BC6A8(void (*)(), int);
+UnkLink135FE8 *CreateTask1BC6A8(void (*)(), int);
 
 struct UnkObj1360C0
 {
@@ -441,7 +441,7 @@ int func_00135CE8(UnkObj135CE8 *arg0)
     return r;
 }
 
-void func_00135D98(UnkObj135D98 *arg0, const char *arg1)
+void PlayMusicStream135D98(UnkObj135D98 *arg0, const char *arg1)
 {
     if (arg0->mField2C != 0)
     {
@@ -521,7 +521,7 @@ void func_00135F78(UnkObj135F78 *arg0, int arg1, int arg2)
 
 void func_00135FE8(int arg0, UnkObj135FE8 *arg1)
 {
-    UnkLink135FE8 *p = func_001BC6A8(func_00134678, 0x824);
+    UnkLink135FE8 *p = CreateTask1BC6A8(func_00134678, 0x824);
     arg1->mField70 = p;
     if (p != 0)
         p->mField14[2] = (int)arg1;
@@ -734,7 +734,7 @@ void func_001515B8(int, f32, f32); // 0x001515B8
 void StopAndDestroyAllSounds141470(); // 0x00141470
 void func_00126138(int); // 0x00126138
 void SceneRootDestroy198210(SceneRoot198158 *); // 0x00198210
-extern "C" void func_00115BB0__Fv(int); // 0x00115BB0
+extern "C" void DestroyPhysicsEnv115BB0__Fv(int); // 0x00115BB0
 
 struct UnkSub136EC0
 {
@@ -787,7 +787,7 @@ extern "C" void func_00136EC0__FP12UnkObj136EC0(void *, UnkObj136EC0 *arg0)
     StopAndDestroyAllSounds141470();
     func_00126138(0);
     SceneRootDestroy198210(arg0->mRoot1C);
-    func_00115BB0__Fv(arg0->mField18);
+    DestroyPhysicsEnv115BB0__Fv(arg0->mField18);
 }
 
 int FindResourceOfType3_1262E0(int); // 0x001262E0
@@ -1154,7 +1154,7 @@ u32 HashStringCRC32(const char *);
 int FindResourceOfType3_1262E0(int);
 int CreateSceneRoot198090(int);
 f32 GetVideoModeField18150AB8();
-int func_00115908(f32);
+int CreatePhysicsEnv115908(f32);
 
 #ifdef NON_MATCHING
 // 0x00136910: 2 of 85 differ: one store one place away. Tried every place for it and the do/while groups at the end.
@@ -1197,7 +1197,7 @@ void *func_00136910(int arg0)
         *(int *)(s0 + 0x70) = 0;
         *(int *)(s0 + 0x1C) = CreateSceneRoot198090(0);
         do {
-            *(int *)(s0 + 0x18) = func_00115908(GetVideoModeField18150AB8());
+            *(int *)(s0 + 0x18) = CreatePhysicsEnv115908(GetVideoModeField18150AB8());
             do {
                 *(char **)(s0 + 0x6C) = v0;
             } while (0);
@@ -1648,7 +1648,7 @@ void func_0014D2E0(int);
 int CreateDynamicEnvNode14EB68(int);
 void func_001712D0();
 void func_00198330(void *, int);
-int func_001B6218(int, int, int);
+int CreateTextLog1B6218(int, int, int);
 
 // 0x00136A68: starts the level: its timer, two pools for as many things as options 7 and 13 ask, and the level's own start function.
 void func_00136A68(void *arg0)
@@ -1658,7 +1658,7 @@ void func_00136A68(void *arg0)
     func_00137730((UnkObj137730 *)arg0);
     int count = 10 > CountResourcesOfType126168(7) ? 10 : CountResourcesOfType126168(7);
     count = count > CountResourcesOfType126168(13) ? count : CountResourcesOfType126168(13);
-    game->mField20 = func_001B6218(20, 80, 20);
+    game->mField20 = CreateTextLog1B6218(20, 80, 20);
     Nop138918(arg0);
     game->mField38 = CreateStaticEnvNode14CDC0(count);
     game->mField34 = CreateDynamicEnvNode14EB68(count);

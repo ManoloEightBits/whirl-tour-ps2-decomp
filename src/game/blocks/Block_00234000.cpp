@@ -6,7 +6,7 @@
 // Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
 // are literals, variables are data_<addr> in config/symbols.txt.
 
-int func_00237A68(int, int, int); // 0x00237A68
+int SetLocaleName237A68(int, int, int); // 0x00237A68
 int func_00237AF0(int);           // 0x00237AF0
 extern int _impure_ptr;
 
@@ -69,7 +69,7 @@ block_5:
 
 int func_00237B00(int arg0, int arg1)
 {
-    return func_00237A68(_impure_ptr, arg0, arg1);
+    return SetLocaleName237A68(_impure_ptr, arg0, arg1);
 }
 
 int func_00237B30()
@@ -77,7 +77,7 @@ int func_00237B30()
     return func_00237AF0(_impure_ptr);
 }
 
-int func_00237D08(void *arg0, int *arg1, u8 *arg2, int arg3)
+int ByteToWideChar237D08(void *arg0, int *arg1, u8 *arg2, int arg3)
 {
     int sp0;
     if (arg1 == NULL)
@@ -233,7 +233,7 @@ u32 func_002370E0(char *arg0, u32 arg1, u32 arg2, UnkFile2370E0 *arg3)
 
 extern "C" int strcmp(const char *, const char *);
 
-const char *func_00237A68(char *arg0, int arg1, const char *arg2)
+const char *SetLocaleName237A68(char *arg0, int arg1, const char *arg2)
 {
     if (arg2 != 0)
     {
@@ -254,7 +254,7 @@ union UnkDouble234AB0
 
 extern "C" char *func_00235E08(void *, double, int, int, int *, int *, char **); // 0x00235E08
 
-char *func_00234AB0(void *arg0, double value, int precision, int flags, char *signOut, int *pointPos, int format, int *lengthOut)
+char *DoubleToDigits234AB0(void *arg0, double value, int precision, int flags, char *signOut, int *pointPos, int format, int *lengthOut)
 {
     int isNegative;
     char *end;
@@ -299,7 +299,7 @@ char *func_00234AB0(void *arg0, double value, int precision, int flags, char *si
     return digits;
 }
 
-int func_00234C60(char *arg0, int value, int first)
+int FormatExponent234C60(char *arg0, int value, int first)
 {
     char buf[308];
     char *p = arg0;
@@ -349,7 +349,7 @@ struct UnkBig238300
 
 extern "C" int func_002387A8(UnkBig238300 *, UnkBig238300 *); // 0x002387A8
 
-int func_00235BF0(UnkBig238300 *rest, UnkBig238300 *divisor)
+int BigDivideStep235BF0(UnkBig238300 *rest, UnkBig238300 *divisor)
 {
     int last = divisor->mCount10;
     if (rest->mCount10 < last)
@@ -425,7 +425,7 @@ int func_00235BF0(UnkBig238300 *rest, UnkBig238300 *divisor)
     return quotient;
 }
 
-const char *func_00235848(char *table, const char *format)
+const char *ParseScanSet235848(char *table, const char *format)
 {
     int c;
     int n;

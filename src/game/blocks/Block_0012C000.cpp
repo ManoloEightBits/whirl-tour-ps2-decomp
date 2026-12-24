@@ -589,7 +589,7 @@ int func_0012F1F0(UnkObj12F248 *arg0, int arg1)
 }
 
 // 3/31: GCC keeps the zero that the division check compares with in $t1, outside the loop; the game uses $zero. Loop forms, hoisted n and locals tried.
-void func_00130AD0(UnkRing130A00 *arg0, int arg1)
+void DisableRingEntry130AD0(UnkRing130A00 *arg0, int arg1)
 {
     do { arg0->mEntries10[arg1].mFlags0 |= 2; } while (0);
     if (arg0->mIndex8 == arg1)
@@ -927,7 +927,7 @@ void UpdateKeySequences12FF60(void)
 }
 
 void func_0012F8D8(UnkRay12F8D8 *, Vec3f *, Vec3f *);
-int func_0012F718(int, UnkRay12F8D8 *);
+int RayHitsSphere12F718(int, UnkRay12F8D8 *);
 f32 func_00184A98(Vec3f *, Vec3f *, int, f32 *);
 
 int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
@@ -945,7 +945,7 @@ int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
         Vec3f *v0 = (Vec3f *)(p3 + 1);
         Vec3f *v1 = (Vec3f *)(p4 + 1);
         func_0012F8D8(&sp0, v0, v1);
-        if (func_0012F718(arg1, &sp0) != 0)
+        if (RayHitsSphere12F718(arg1, &sp0) != 0)
         {
             hit = 1;
             *arg3 = func_00184A98(v0, v1, arg1, &sp20);
@@ -1390,7 +1390,7 @@ void DeleteGlobalElems12EAF8()
     }
 }
 
-int func_0012F718(f32 *arg0, f32 *arg1)
+int RayHitsSphere12F718(f32 *arg0, f32 *arg1)
 {
     Vec3f sp0;
     sp0.x = arg0[0] - arg1[0];
@@ -1412,7 +1412,7 @@ int func_0012F718(f32 *arg0, f32 *arg1)
     return 0;
 }
 
-extern "C" int func_001B5A68__FPvT0(void *, int); // 0x001B5A68
+extern "C" int ClassifySpherePlanes1B5A68__FPvT0(void *, int); // 0x001B5A68
 extern "C" int GetPos50__6Pickup(void *);
 extern "C" int GetPos44__6Pickup(void *);
 extern "C" void Call11B2A0__6Pickup();
@@ -1424,7 +1424,7 @@ void DrawListAddPickups12EBF8(int *arg0)
     for (int i = 0; i < GetCount__14UnkArray1BB0D0((void *)*arg0); i++)
     {
         void *pickup = *(void **)ArrayGetElement1BB098((void *)*arg0, i);
-        int side = func_001B5A68__FPvT0(data_00265880, GetPos50__6Pickup(pickup));
+        int side = ClassifySpherePlanes1B5A68__FPvT0(data_00265880, GetPos50__6Pickup(pickup));
         if (side != 0)
             if (side >= 0)
                 if (side < 3)
@@ -1445,7 +1445,7 @@ void func_0012D398(char *arg0)
     }
 }
 
-void func_0012D2F0(char *arg0, int arg1, int arg2, int arg3)
+void CallMatchingEntries12D2F0(char *arg0, int arg1, int arg2, int arg3)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(void **)arg0); i++)
     {
@@ -1455,7 +1455,7 @@ void func_0012D2F0(char *arg0, int arg1, int arg2, int arg3)
     }
 }
 
-int func_0012CDA0(char *arg0, int arg1, int *arg2, int arg3)
+int CopyAssetTableEntries12CDA0(char *arg0, int arg1, int *arg2, int arg3)
 {
     AssetTable1BEAD0 *p = *(AssetTable1BEAD0 **)(arg0 + (arg1 << 2) + 8);
     int i = 0;
@@ -1471,7 +1471,7 @@ int func_0012CDA0(char *arg0, int arg1, int *arg2, int arg3)
 }
 
 // Removes every element equal to arg1.
-void func_0012D278(char *arg0, int arg1)
+void RemoveMatchingEntries12D278(char *arg0, int arg1)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(void **)arg0); i++)
     {

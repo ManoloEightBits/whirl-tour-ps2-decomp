@@ -677,7 +677,7 @@ extern int data_0027B400;
 extern int data_0027B410[];
 
 // Starts the sound: clears the 48 voices and the four volumes, and binds to the sound program of the IOP.
-int func_001A5818()
+int InitSoundRpc1A5818()
 {
     int i;
     data_0027B400 = 0;

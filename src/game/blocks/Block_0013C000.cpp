@@ -271,7 +271,7 @@ void func_0013FE68(UnkObj13FDF0 *arg0)
 struct UnkObj1190B8;
 extern "C" void *__builtin_new(unsigned int);
 void *MemAlloc1BD958(int);
-void *func_00118478(void *, int, int, int);
+void *InitAnimCamObject118478(void *, int, int, int);
 void Destroy1190B8(UnkObj1190B8 *, int);
 int Action182F88(int);
 void func_00126540(int, int, int);
@@ -302,7 +302,7 @@ void *func_0013FA80(char *arg0)
         int id = Action182F88(*(int *)((char *)item + 4));
         if (id != 0)
         {
-            void *obj = func_00118478(__builtin_new(0x60), id, 0, 0);
+            void *obj = InitAnimCamObject118478(__builtin_new(0x60), id, 0, 0);
             (*(void ***)(arg0 + 8))[i] = obj;
             char *cur = (char *)(*(void ***)(arg0 + 8))[i];
             if (!(*(u16 *)(cur + 0x4A) & 0x40))
@@ -395,34 +395,33 @@ struct UnkObj13FEB8
 };
 
 #ifdef NON_MATCHING
-// 0x0013FEB8: still differs from the game.
-// 2026-12-23: the body was rewritten; 47 of 48 words differ (counts above are older).
+// 0x0013FEB8: 1 of 50 differs: `lb` for the `lw` of the state. With an int the compiler loads the pointer once and the rest changes.
 void func_0013FEB8(UnkObj13FEB8 *arg0, UnkSub13FEB8 *arg1)
 {
-    int v;
-    if (arg0->mField04 != 0)
+    s8 v;
+    if (arg0->mField04)
         v = (int)arg0->mField04->mField18;
     else
         v = 0;
-    if (v != 0)
+    if (v)
     {
-        if (arg0->mField04 != 0)
+        if (arg0->mField04)
         {
             func_00118B50((int)arg0->mField04);
             ActionPhysicsClear119140((UnkObj1397E0B *)arg0->mField04);
             arg0->mField04 = 0;
-            if (data_0025E5DC != 0)
+            if (data_0025E5DC)
                 data_0025E5DC->mField20A = 0;
         }
     }
     else
     {
-        if (gGameCtx262250->mField364 != 0 && func_00155508() != 0)
+        if (gGameCtx262250->mField364 && func_00155508())
         {
             arg0->mField04 = arg1;
             ActionPhysicsClear119120((int)arg1);
             MarkFlag388If0155558(1);
-            if (data_0025E5DC != 0)
+            if (data_0025E5DC)
                 data_0025E5DC->mField20A = 1;
         }
     }
@@ -591,7 +590,7 @@ int GetSubField1813FDD0(UnkObj13FEB8 *arg0)
 }
 
 extern int data_00265880;
-int func_001B5A68(int, void *);
+int ClassifySpherePlanes1B5A68(int, void *);
 
 #ifdef NON_MATCHING
 // 0x0013EED8: 201 of 242 diffs (static global base $s1)
@@ -746,5 +745,5 @@ int func_0013FD80(int arg0, f32 *arg1)
     {
     s.r = 2.5f;
     } while (0);
-    return func_001B5A68((int)&data_00265880, &s);
+    return ClassifySpherePlanes1B5A68((int)&data_00265880, &s);
 }

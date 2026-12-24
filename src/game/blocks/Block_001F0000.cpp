@@ -426,14 +426,14 @@ struct UnkObj1F3BF8
     UnkSub1F3BF8_9C *mSub9C;  // 0x9C
 };
 
-void func_001F6460(int, UnkObj1F3648 *, int); // 0x001F6460
+void RemoveListenerForKey1F6460(int, UnkObj1F3648 *, int); // 0x001F6460
 void func_001F5FE0(int, UnkObj1F3648 *, int); // 0x001F5FE0
-void func_001F62B0(int, UnkObj1F3648 *, int); // 0x001F62B0
+void RemoveListenerForKey1F62B0(int, UnkObj1F3648 *, int); // 0x001F62B0
 void func_001C82E0(int, UnkObj1F3BF8 *);      // 0x001C82E0
 
 void func_001F3648(UnkObj1F3648 *arg0, int arg1)
 {
-    func_001F6460(arg0->mSub14->mField0C, arg0, arg1);
+    RemoveListenerForKey1F6460(arg0->mSub14->mField0C, arg0, arg1);
 }
 
 void func_001F3670(UnkObj1F3648 *arg0, int arg1)
@@ -443,7 +443,7 @@ void func_001F3670(UnkObj1F3648 *arg0, int arg1)
 
 void func_001F3698(UnkObj1F3648 *arg0, int arg1)
 {
-    func_001F62B0(arg0->mSub14->mField0C, arg0, arg1);
+    RemoveListenerForKey1F62B0(arg0->mSub14->mField0C, arg0, arg1);
 }
 
 void UnlinkNode1F36E0(UnkObj1F3648 *arg0, UnkNode1F36E0 *arg1)

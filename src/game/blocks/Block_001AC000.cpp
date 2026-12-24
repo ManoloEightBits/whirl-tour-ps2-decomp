@@ -377,7 +377,7 @@ int GetTrackSize1AF350(Obj1AF350 *arg0)
 }
 
 UnkCurveFn GetTrackTypeFn001C47B8(int);                               // 0x001C47B8
-u32 func_001AD8E8(u8 *, u32, int, f32 *, int *, int *);      // 0x001AD8E8
+u32 FindTrackKeys1AD8E8(u8 *, u32, int, f32 *, int *, int *);      // 0x001AD8E8
 
 f32 EvalCurve1AF368(u8 *arg0, u16 *arg1, int arg2, int arg3)
 {
@@ -385,7 +385,7 @@ f32 EvalCurve1AF368(u8 *arg0, u16 *arg1, int arg2, int arg3)
     int sp4;
     int sp8;
     UnkCurveFn fn = GetTrackTypeFn001C47B8(*arg0);
-    *arg1 = func_001AD8E8(arg0, *arg1, arg2, &sp0, &sp4, &sp8);
+    *arg1 = FindTrackKeys1AD8E8(arg0, *arg1, arg2, &sp0, &sp4, &sp8);
     fn(sp4, sp8, arg3, sp0);
     return sp0;
 }
@@ -703,7 +703,7 @@ int sceFsReset();
 void strlwr(char *);
 int strstr(const char *, const char *);
 int func_002404D8(char *, int, int);
-void func_002456C8();
+void ResetVif02456C8();
 void func_002459F8();
 void func_00244D78();
 void func_00245228();
@@ -772,7 +772,7 @@ void LoadIopModules1AD650(int arg0, int arg1, const char *arg2, const char **arg
             while (func_002404D8(sp180, 0, 0) < 0) {}
         } while (*arg3 != 0);
     }
-    func_002456C8();
+    ResetVif02456C8();
     func_002459F8();
     func_00244D78();
     func_00245228();
@@ -1181,7 +1181,7 @@ f32 SampleTrackQuat281AF508(u8 *arg0, u16 *arg1, int arg2, f32 arg3)
     f32 sp4;
     int sp8;
     int spC;
-    *arg1 = func_001AD8E8(arg0, *arg1, (int)&arg3, &sp4, &sp8, &spC);
+    *arg1 = FindTrackKeys1AD8E8(arg0, *arg1, (int)&arg3, &sp4, &sp8, &spC);
     func_001B4F38(arg2, sp8 + 0x28, spC + 0x28, sp4);
     return sp4;
 }
@@ -1245,7 +1245,7 @@ f32 SampleTrackFn041AF3F8(u8 *track, u16 *key, int out, f32 time)
     int from;
     int to;
     Mix1AF3F8 mix = (Mix1AF3F8)GetTrackTypeFn041C47D8(*track);
-    *key = func_001AD8E8(track, *key, (int)&time, &fraction, &from, &to);
+    *key = FindTrackKeys1AD8E8(track, *key, (int)&time, &fraction, &from, &to);
     mix(fraction, from, to, out);
     return fraction;
 }
@@ -1256,7 +1256,7 @@ f32 SampleTrackFn081AF480(u8 *track, u16 *key, int out, f32 time)
     int from;
     int to;
     Mix1AF3F8 mix = (Mix1AF3F8)GetTrackTypeFn081C47F8(*track);
-    *key = func_001AD8E8(track, *key, (int)&time, &fraction, &from, &to);
+    *key = FindTrackKeys1AD8E8(track, *key, (int)&time, &fraction, &from, &to);
     mix(fraction, from, to, out);
     return fraction;
 }
@@ -1450,7 +1450,7 @@ struct UnkTrack1AD8E8
 
 // Finds the two keys of a track around a time, from the key found the last time, and how far between them it is.
 // The flags say whether the time repeats before the first key (3) and after the last one (0xC).
-u32 func_001AD8E8(u8 *arg0, u32 key, int arg2, f32 *fraction, int *from, int *to)
+u32 FindTrackKeys1AD8E8(u8 *arg0, u32 key, int arg2, f32 *fraction, int *from, int *to)
 {
     UnkTrack1AD8E8 *track = (UnkTrack1AD8E8 *)arg0;
     f32 *time = (f32 *)arg2;
@@ -1611,7 +1611,7 @@ void ReduceQuatKeys1ADEB0(UnkObj1AEB00 *, f32); // 0x001ADEB0
 void func_001AE2E0(char *); // 0x001AE2E0
 
 // Removes the keys a track does not need, once, and writes down its first and last times.
-void func_001AEC78(char *track, f32 tolerance)
+void RemoveDuplicateTrackKeys1AEC78(char *track, f32 tolerance)
 {
     if (*(u16 *)(track + 2) & 0x10)
         return;
@@ -1800,7 +1800,7 @@ struct UnkTrack1AFA08
 
 // Collects the flags of the keys of a track between two times (the second before the first when it has gone round) and
 // gives the number of the first of those keys.
-f32 func_001AFA08(UnkTrack1AFA08 *track, u16 *first, int *flags, f32 end, f32 start)
+f32 CollectTrackFlags1AFA08(UnkTrack1AFA08 *track, u16 *first, int *flags, f32 end, f32 start)
 {
     u16 found = 0xFFFF;
     *flags = 0;

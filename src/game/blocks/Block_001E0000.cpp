@@ -912,29 +912,31 @@ void *func_001E2328(UnkObj1E2328 *arg0)
     return arg0;
 }
 
-#ifdef NON_MATCHING
-// 8/17 diffs: float expression order & temp registers
 f32 func_001E21C0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
 {
     f32 t = fparg0 / (fparg3 + fparg4);
-    f32 a = fparg0 - t * fparg4;
-    f32 b = t * fparg3;
-    return ((fparg2 * fparg0 * fparg0 - fparg1 * b * b) - fparg2 * a * a) * 0.5f;
+    f32 a = fparg2 * fparg0 * fparg0;
+    f32 x = fparg0 - t * fparg4;
+    f32 c = fparg2 * x * x;
+    x = t * fparg3;
+    f32 b = fparg1 * x * x;
+    return (a - b - c) * 0.5f;
 }
-#endif
 
-#ifdef NON_MATCHING
-void *func_001E1EC0(void *arg0)
+void *GetLastInChain1E1EC0(void *arg0)
 {
     void *v = arg0;
     if (v != 0)
     {
-        while (*(void **)((char *)v + 0x1C0) != 0)
-            v = *(void **)((char *)v + 0x1C0);
+        void *next = v;
+        do
+        {
+            v = next;
+            next = *(void **)((char *)v + 0x1C0);
+        } while (next != 0);
     }
     return v;
 }
-#endif
 
 #include "common/vu0.h"
 
@@ -1282,7 +1284,7 @@ f32 RelaxContacts1E3340(char *arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4)
 }
 
 // The element that joins arg1 and arg2.
-void *func_001E1E40(Obj1E1DA8 *arg0, int arg1, int arg2)
+void *FindPairEntry1E1E40(Obj1E1DA8 *arg0, int arg1, int arg2)
 {
     UnkPtrVec *v = &arg0->mVec34;
     for (int i = v->mCount02 - 1; i >= 0; i--)

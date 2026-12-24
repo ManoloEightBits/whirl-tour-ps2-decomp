@@ -135,7 +135,7 @@ struct UnkObj112160
 
 void func_00111C00();
 
-UnkLink112160 *func_001BC6A8(void (*)(), int);
+UnkLink112160 *CreateTask1BC6A8(void (*)(), int);
 
 struct UnkObj1190B8;
 
@@ -274,7 +274,7 @@ void Nop112158()
 
 void func_00112160(int arg0, UnkObj112160 *arg1)
 {
-    UnkLink112160 *p = func_001BC6A8(func_00111C00, 0xB8);
+    UnkLink112160 *p = CreateTask1BC6A8(func_00111C00, 0xB8);
     arg1->mField70 = p;
     if (p != 0)
         *p->mField14 = arg1;

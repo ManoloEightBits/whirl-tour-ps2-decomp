@@ -1266,7 +1266,7 @@ void TransformPointToOther213FA8(const u16 *arg0, char *arg1, char *arg2, void *
     VuRowsMulPoint(*(char **)(arg2 + 8) + 0x20, &v, arg3);
 }
 
-void func_00212508(char *arg0, void *arg1, void *arg2)
+void GetMeshBounds212508(char *arg0, void *arg1, void *arg2)
 {
     VuVec lo, hi;
     u16 index = *(u16 *)(arg0 + 0x14);
@@ -1763,7 +1763,7 @@ void TrianglePlane214158(const u16 *arg0, int *arg1, f32 *arg2)
     NormalizePlane208D58(arg2);
 }
 
-void func_00213F08(char *arg0, char *arg1)
+void CollectTreeLeaves213F08(char *arg0, char *arg1)
 {
     arg0 += *(int *)(arg0 + 0x20);
     int off = *(int *)(arg0 + 0);
@@ -1783,13 +1783,13 @@ void func_00213F08(char *arg0, char *arg1)
     func_00213DC0(next, arg1);
 }
 
-extern "C" void func_00212508__FPcPvT1(void *, void *, void *); // 0x00212508
+extern "C" void GetMeshBounds212508__FPcPvT1(void *, void *, void *); // 0x00212508
 
-void func_00213E58(char *arg0, void *arg1, f32 *arg2)
+void GetMeshCenterAndRadius213E58(char *arg0, void *arg1, f32 *arg2)
 {
     f32 a[4];
     f32 b[4];
-    func_00212508__FPcPvT1(arg0, a, b);
+    GetMeshBounds212508__FPcPvT1(arg0, a, b);
     func_00208120(arg1, a, b, 0.5f);
     f32 x = a[0] - b[0];
     f32 y = a[1] - b[1];

@@ -435,7 +435,7 @@ void func_00170B30(char *arg0, f32 fparg0)
 #endif
 
 struct Scooter;
-extern "C" void func_00198B30(void *);
+extern "C" void DestroyShadowMap198B30(void *);
 extern "C" void func_00151608__FPv(void *);
 extern "C" void Destroy12FE80__FP12UnkObj12FE80i(void *, int);
 extern "C" void Destroy18F8D8__FPPvi(void *, int);
@@ -454,7 +454,7 @@ extern "C" void func_001F39D0__FPv(void *);
 void DestroyScooter171DE0(Scooter *arg0)
 {
     char *p = (char *)arg0;
-    func_00198B30(*(void **)(p + 0x10));
+    DestroyShadowMap198B30(*(void **)(p + 0x10));
     func_00151608__FPv(*(void **)(p + 0x14));
     if (*(void **)(p + 0x1A4) != 0)
     {

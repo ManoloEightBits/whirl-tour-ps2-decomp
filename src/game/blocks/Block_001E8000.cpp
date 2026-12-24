@@ -765,7 +765,7 @@ void SubTime1EB498(UnkTime1EB498 *arg0, UnkTime1EB498 dt)
 }
 
 // Copies the rows and columns that arg3 lists.
-void func_001E9F20(char *arg0, f32 *arg1, char *arg2, int *arg3)
+void CopySubMatrix1E9F20(char *arg0, f32 *arg1, char *arg2, int *arg3)
 {
     for (int i = 0; i < *(int *)(arg2 + 4); i++)
     {
@@ -774,7 +774,7 @@ void func_001E9F20(char *arg0, f32 *arg1, char *arg2, int *arg3)
     }
 }
 
-void func_001EA098(char *arg0)
+void MultiplyMatVec1EA098(char *arg0)
 {
     for (int i = 0; i < *(int *)(arg0 + 4); i++)
     {

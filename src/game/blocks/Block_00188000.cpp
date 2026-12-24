@@ -346,7 +346,7 @@ const char *GetVideoModeField00150A18(); // 0x00150A18
 const char *GetVideoModeField04150A40(); // 0x00150A40
 int GetVideoModeField08150A68(); // 0x00150A68
 void func_00190DC8(UnkSub190C88 *, const char *, const char *, int); // 0x00190DC8
-int func_00191578(UnkSub190C88 *, const char *, const char *, const char *); // 0x00191578
+int CreateSaveIconHeader191578(UnkSub190C88 *, const char *, const char *, const char *); // 0x00191578
 int func_00156300(); // 0x00156300
 int func_00156308(); // 0x00156308
 struct RecordsSave;
@@ -411,7 +411,7 @@ UnkObj18B200 *CreateMemCard18B200()
         const char *a = GetVideoModeField00150A18();
         const char *b = GetVideoModeField04150A40();
         func_00190DC8(obj->mField94, a, b, GetVideoModeField08150A68());
-        int v = func_00191578(obj->mField94, "list.ico", "list.ico", "list.ico");
+        int v = CreateSaveIconHeader191578(obj->mField94, "list.ico", "list.ico", "list.ico");
         obj->mField564 = 0;
         obj->mField56C = 0;
         obj->mField560 = 0;
@@ -546,7 +546,7 @@ f32 GetProgress18B760(void *arg0Void)
 
 int func_001AFD38(void *, f32);
 f32 EvalCurve1AF368(u8 *, u16 *, int, int);
-void func_001AFA08(int, u16 *, int *, f32, f32);
+void CollectTrackFlags1AFA08(int, u16 *, int *, f32, f32);
 void func_00126708(void *, int);
 void Mat4x4FromQuat1B3BE8(void *, int, int);
 
@@ -625,7 +625,7 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
         if (arg0->mTrackEv4C != 0)
         {
             int evFlags;
-            func_001AFA08((int)arg0->mTrackEv4C, &arg0->mKeyEv42, &evFlags, arg0->mTime04, arg0->mPrevTime08);
+            CollectTrackFlags1AFA08((int)arg0->mTrackEv4C, &arg0->mKeyEv42, &evFlags, arg0->mTime04, arg0->mPrevTime08);
             if (evFlags & 0x100)
             {
                 u8 *trk = arg0->mTrackEv4C;

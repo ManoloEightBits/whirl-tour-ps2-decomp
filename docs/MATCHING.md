@@ -1435,3 +1435,15 @@ From the twenty-seventh round (forms the overnight search found):
 - **Chained zeros** (`a = b = 0;`) with the group in `do { } while (0)` where a run of stores had two saved registers exchanged (`0x001BC6A8`).
 - **A value used twice, read again from memory:** `arg0[0] *= s;` with `x` already in a local (`0x0020C0D0`).
 - **Reused temporaries** instead of one per swapped pair (`0x001C5C68`).
+
+From the twenty-eighth round (the closest forms of the search, finished by hand):
+
+- **The return type of a function whose result is not used** still decides the order before the call: `func_00117D30` returns its argument; declared `void`, the store
+  before it does not go to the delay slot (`0x00118478`). `try_returns.py` must be run again after every change of a body.
+- **`&a[j]` declared inside the loop** (`const f32 *plane = base + j * 4;`) with the count read from memory in the condition gives the copy of the count and the pointer set
+  after the first loads (`0x001B29B0`). Three equal loops written with `p = base + i * size` need no barrier between them (`0x00142720`).
+- **A constant loaded one instruction early:** put it in a local set in the `do { } while (0)` of the store before (`0x0017F0E8`).
+- **One local for two products** (`x = a - t * e;` ... `x = t * d;`) when the game reuses the register of the first (`0x001E21C0`).
+- **A list walked with two variables** (`do { v = next; next = v->next; } while (next != 0);`) where a plain `while` tests the link twice (`0x001E1EC0`).
+- **A form that comes closer can be wrong:** for `0x001B29B0` and `0x001E1EC0` the search had moved statements so that the function did something else. Read what it does
+  before going on from it.

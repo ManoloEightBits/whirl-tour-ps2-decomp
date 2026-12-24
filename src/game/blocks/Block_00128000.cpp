@@ -860,7 +860,7 @@ struct AnimModelDef
 
 char *StrCat151D70(char *, const char *);                  // 0x00151D70
 void func_0011AA28(char *, int, int, int, const char *);  // 0x0011AA28
-void func_0011AB00(void *, u32, int, int, int);           // 0x0011AB00
+void SetSlotNameHashes11AB00(void *, u32, int, int, int);           // 0x0011AB00
 UnkTable8 *FindPickupDef(const char *);                   // 0x00126518
 
 int ParseAnimModel129FD0(UnkParser *arg0, AnimModelDef *arg1, char *arg2)
@@ -891,7 +891,7 @@ int ParseAnimModel129FD0(UnkParser *arg0, AnimModelDef *arg1, char *arg2)
     {
         sprintf(buf1, "%s_lod%d", mesh, i);
         sprintf(buf2, "%s_lod%d", limbs, i);
-        func_0011AB00(arg1, i, (int)buf1, (int)buf1, (int)buf2);
+        SetSlotNameHashes11AB00(arg1, i, (int)buf1, (int)buf1, (int)buf2);
     }
 
     int done = 0;
@@ -1445,7 +1445,7 @@ UnkState129370 *CreateGameTask129370(DynArray1BB0D0 *arg0, int arg1, int arg2)
 void UnlockAllLevels155238();
 void UnlockBonusLevels155250();
 void UnlockRaceLevels155280();
-void func_00153AD8();
+void UnlockAllCharacters153AD8();
 void UnlockAllScooters156158();
 void SetLevelBit1553E0(int);
 void SetLevelFlag155368();
@@ -1474,7 +1474,7 @@ extern "C" void func_00129A58(u32 code)
         UnlockRaceLevels155280();
         break;
     case 3:
-        func_00153AD8();
+        UnlockAllCharacters153AD8();
         break;
     case 4:
         UnlockAllScooters156158();

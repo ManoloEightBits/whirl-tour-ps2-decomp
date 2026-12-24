@@ -992,7 +992,7 @@ void IVP_Actuator_Force_Slot5_00218ED8(char *arg0, const f32 *arg1)
     }
 }
 
-extern "C" void func_001D8760__FPCcT0PCvT2Pf(const char *, const char *, const void *, const void *, void *);
+extern "C" void GetRelativeSpeedAt1D8760__FPCcT0PCvT2Pf(const char *, const char *, const void *, const void *, void *);
 extern "C" f32 VecNormalize2081A0__FP5Vec3f(void *);
 
 // Spring between two anchors: a force along the line that joins them, with damping and a limit on one side.
@@ -1013,7 +1013,7 @@ void IVP_Actuator_Suspension_Slot5_0021BAF0(char *arg0, const f32 *arg1)
     if (len < 1e-10f)
         return;
     f32 force = (len - *(f32 *)(arg0 + 0xA4)) * *(f32 *)(arg0 + 0xAC);
-    func_001D8760__FPCcT0PCvT2Pf(b, a, at1, at0, &vel);
+    GetRelativeSpeedAt1D8760__FPCcT0PCvT2Pf(b, a, at1, at0, &vel);
     f32 speed = vel.x * dir.x + vel.y * dir.y + vel.z * dir.z;
     f32 damp;
     if (speed < 0.0f)
@@ -1122,7 +1122,7 @@ void IVP_Actuator_Spring_Slot5_0021B728(char *arg0, const f32 *arg1)
         return;
     }
     f32 force = (len - *(f32 *)(arg0 + 0xA4)) * *(f32 *)(arg0 + 0xAC);
-    func_001D8760__FPCcT0PCvT2Pf(b, a, end1 + 0x20, end0 + 0x20, &vel);
+    GetRelativeSpeedAt1D8760__FPCcT0PCvT2Pf(b, a, end1 + 0x20, end0 + 0x20, &vel);
     f32 speed = dir.x * vel.x + dir.y * vel.y + dir.z * vel.z;
     force -= *(f32 *)(arg0 + 0xB0) * speed;
     f32 drag = *(f32 *)(arg0 + 0xB4);

@@ -13,7 +13,7 @@ extern int data_0027E2D4;
 extern int data_0027E2D8;
 
 // 0x0023C220: 12 of 16 words differ
-void func_0023C220(int arg0)
+void RpcServeLoop23C220(int arg0)
 {
     while (1)
     {

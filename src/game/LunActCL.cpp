@@ -103,7 +103,7 @@ static inline void CopyVec1461E0(Vec3f *to, const Vec3f *from)
 }
 
 #ifdef NON_MATCHING
-// 0x001461E0: 9 lines of 114 differ: the order of the arguments of the LunActCL constructor and of the loop that clears 0x48.
+// 0x001461E0: 3 of 114 differ: before the loop that clears 0x48 the game computes the two addresses of the copy and then the start of the loop.
 LunAct *func_001461E0(int arg0, int arg1, ActBody *arg2, UnkArg1461E0 *arg3, int arg4)
 {
     LunAct *obj = (LunAct *)MemAllocAligned1BD558(0xF0, 4);
@@ -129,12 +129,15 @@ LunAct *func_001461E0(int arg0, int arg1, ActBody *arg2, UnkArg1461E0 *arg3, int
         func_001F3620((IVP_Real_Object_Fields *)phys, *(int *)((char *)obj + 0x34));
         *(int *)((char *)obj + 0x38) = arg4;
         obj->mField44 = 1;
-        obj->mField40 = 0;
-        u8 *p = (u8 *)obj + 0x48;
-        for (u32 i = 0; i < 0x80U; i++)
+        do
         {
-            p[i] = 0;
-        }
+            obj->mField40 = 0;
+            u8 *p = (u8 *)obj + 0x48;
+            for (u32 i = 0; i < 0x80U; i++)
+            {
+                p[i] = 0;
+            }
+        } while (0);
         *(int *)((char *)obj + 0xD0) = 0;
         *(int *)((char *)obj + 0xC8) = 0;
         obj->field_0xCC = 0.0f;

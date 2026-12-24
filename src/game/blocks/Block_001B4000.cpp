@@ -217,7 +217,7 @@ void func_001C14F0(int);
 void Mat4x4FromQuat1B3BE8(Mat4x4f *, Vec3f *, Vec3f *);               // 0x001B3BE8
 void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *); // 0x001B3EC8
 void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *);             // 0x001B3900
-void func_001B3218(Mat4x4f *, const Mat4x4f *);                // 0x001B3218
+void MatInverseAffine1B3218(Mat4x4f *, const Mat4x4f *);                // 0x001B3218
 
 struct BoneState1B6830
 {
@@ -521,12 +521,12 @@ void func_001B6830(Pose1B6830 *arg0, Mat4x4f *arg1)
     }
     for (int i = 0; i < (int)arg0->mCount02; i++)
     {
-        func_001B3218(&sp0, &arg1[i]);
+        MatInverseAffine1B3218(&sp0, &arg1[i]);
         Mat4x4Copy1B3900(&arg1[i], &sp0);
     }
 }
 
-void func_001AFA08(int, u16 *, int *, f32, f32); // 0x001AFA08
+void CollectTrackFlags1AFA08(int, u16 *, int *, f32, f32); // 0x001AFA08
 f32 EvalCurve1AF368(u8 *, u16 *, int, int);      // 0x001AF368
 
 int func_001B69B8(Pose1B6830 *arg0, AnimClip1B7 *arg1, f32 arg2, f32 arg3)
@@ -534,7 +534,7 @@ int func_001B69B8(Pose1B6830 *arg0, AnimClip1B7 *arg1, f32 arg2, f32 arg3)
     f32 sp0 = arg2;
     u16 *p = arg0->mData08;
     if (arg1->GetField50() != 0)
-        func_001AFA08(arg1->GetField50(), p, &arg0->mField0C, sp0, arg3);
+        CollectTrackFlags1AFA08(arg1->GetField50(), p, &arg0->mField0C, sp0, arg3);
     else
         arg0->mField0C = 0;
 
@@ -782,7 +782,7 @@ struct UnkMat1B4130
 };
 
 // 35/78 diffs at 0x001B4130: float callee-saved register allocation around Sin/Cos calls.
-void func_001B4130(UnkMat1B4130 *arg0, f32 f0, f32 f1, f32 f2)
+void MatFromEulerAngles1B4130(UnkMat1B4130 *arg0, f32 f0, f32 f1, f32 f2)
 {
     f32 c0 = Cos1B19E8(f0);
     f32 s0 = Sin1B1910(f0);
@@ -1547,7 +1547,7 @@ void func_001B7868(char *arg0, const Mat4x4f *mat, int a, int b, int c, int d, i
     *(int *)(arg0 + 0x64) = j;
 }
 
-int func_001B5A68(char *arg0, Vec4f *arg1)
+int ClassifySpherePlanes1B5A68(char *arg0, Vec4f *arg1)
 {
     int res = 0;
     for (u32 i = 0; i < 5; i++)
@@ -1652,7 +1652,7 @@ static inline UnkText1B6218 *NewText1B6218(int size)
 }
 
 // Makes a text console: count lines of size characters, and rows of the history.
-int func_001B6218(int count, int size, int rows)
+int CreateTextLog1B6218(int count, int size, int rows)
 {
     UnkLog1B6218 *log = (UnkLog1B6218 *)MemAlloc1BD958(0x2C);
     if (log != 0)

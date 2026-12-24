@@ -382,7 +382,7 @@ static inline int Lower231570(int c)
     return (data_002AE741[c] & 1) ? c + 0x20 : c;
 }
 
-int func_00231570(const char *first, const char *second)
+int CompareIgnoringCase231570(const char *first, const char *second)
 {
     while (*first != 0 && Lower231570(*first) == Lower231570(*second))
     {
@@ -413,7 +413,7 @@ struct UnkStringFile231298
     int mReent54;
 };
 
-int func_00231298(int reent, char *out, const char *format, ...)
+int FormatToString231298(int reent, char *out, const char *format, ...)
 {
     UnkStringFile231298 file;
     va_list ap;

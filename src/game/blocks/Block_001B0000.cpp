@@ -679,26 +679,19 @@ int FindStreamEntry9_1B0C48(void *arg0Void)
     return s2;
 }
 
-#ifdef NON_MATCHING
-int func_001B29B0(u32 *arg0, u32 arg1, f32 *arg2)
+int PointsInsidePlanes1B29B0(u32 *arg0, u32 arg1, f32 *arg2)
 {
-    for (u32 i = 0; i < arg1; i++)
+    for (u32 i = 0; i < arg1; i++, arg2 += 3)
     {
-        u32 n = *arg0;
-        f32 *v1 = (f32 *)(arg0 + 1);
-        for (u32 j = 0; j < n; j++)
+        for (u32 j = 0; j < *arg0; j++)
         {
-            if (v1[0] * arg2[0] + v1[1] * arg2[1] + v1[2] * arg2[2] + v1[3] >= 0.0f)
-            {
+            const f32 *plane = (const f32 *)(arg0 + 1) + j * 4;
+            if (plane[0] * arg2[0] + plane[1] * arg2[1] + plane[2] * arg2[2] + plane[3] >= 0.0f)
                 return 0;
-            }
-            v1 += 4;
         }
-        arg2 += 3;
     }
     return 1;
 }
-#endif
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
 
@@ -1019,7 +1012,7 @@ void func_001B0DE0(UnkCmd1B05C8 *arg0, int arg1)
 }
 
 // 0x001B3218: 46/158 diffs — $f8/$f9/$f11/$f12 register assignment and w=0.0f scheduling.
-void func_001B3218(Mat4x4f *dst, const Mat4x4f *src)
+void MatInverseAffine1B3218(Mat4x4f *dst, const Mat4x4f *src)
 {
     f32 c00 = src->row[1].y * src->row[2].z - src->row[1].z * src->row[2].y;
     dst->row[0].x = c00;

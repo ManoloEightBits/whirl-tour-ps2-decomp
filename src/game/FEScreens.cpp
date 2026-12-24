@@ -52,7 +52,7 @@ void DestroyFrameList192248(void *);
 const int *GetLevelMenuIds155228();
 const char *GetText151D40(u16 id);
 char *StrCat151D70(char *dst, const char *src);
-void func_00152770(const char *);
+void ResetGameProgress152770(const char *);
 void *CreateDialog130960(int, int, int, void *, int);
 int UpdateDialog130760(void *, FEPad *, int);
 extern "C" void SetField18__12UnkObj130AC0i(void *, int);
@@ -1467,7 +1467,7 @@ void FENameSelectScreen::VirtSlot2(f32 dt)
                     if (strlen(&mField188) != 0)
                     {
                         PlaySoundCRC141520(HashStringCRC32("mnu_selectitem"));
-                        func_00152770(&mField188);
+                        ResetGameProgress152770(&mField188);
                         mField390 = 1;
                     }
                 }

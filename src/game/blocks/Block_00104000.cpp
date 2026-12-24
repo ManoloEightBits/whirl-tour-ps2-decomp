@@ -125,7 +125,7 @@ extern "C" int rand();
 
 extern s8 data_00262338;
 
-void func_00106178(char *arg0)
+void PlayRandomPedestrianSound106178(char *arg0)
 {
     if (*(u8 *)(*(char **)(arg0 + 0x180) + 0xF) != 0 && data_00262338 == -1)
     {
@@ -387,7 +387,7 @@ void ParsePed1062A8(UnkParser *arg0, UnkObj106DF8 *arg1, char *arg2)
 extern "C" int Action1B89A0__9AnimModel(void *);
 void func_0011A590(void *);
 void QueueAnimById11A3E0(void *, int);
-void func_00106178(char *);
+void PlayRandomPedestrianSound106178(char *);
 extern "C" int Action1B8980__9AnimModel(void *);
 extern "C" void Action1B88F0__9AnimModel(void *);
 extern "C" void Action1B8908__9AnimModel(void *);
@@ -401,7 +401,7 @@ void func_00105C90(char *arg0, f32 dt)
         func_0011A590(*(void **)(arg0 + 0x13C));
         QueueAnimById11A3E0(*(void **)(arg0 + 0x13C), 0x9001);
         *(f32 *)(arg0 + 0x138) = 1.0f;
-        func_00106178(arg0);
+        PlayRandomPedestrianSound106178(arg0);
     }
     else if (Action1B8980__9AnimModel(*(void **)(arg0 + 0x13C)) != 0)
     {
@@ -854,7 +854,7 @@ f32 Sin1B1910__Ff(f32);
 void ClearCounts80_C8__12AnimModelDef(void *);
 void AddEntry84__12AnimModelDefiSc(void *, int, int);
 void AddEntryCC__12AnimModelDefi(void *, int);
-void *func_00122790__FiPvN21iiiiiiP13UnkTrickStatei(int, void *, void *, void *, int, void *, int, int, int, int, void *, int);
+void *CreatePlayer122790__FiPvN21iiiiiiP13UnkTrickStatei(int, void *, void *, void *, int, void *, int, int, int, int, void *, int);
 void func_00122EC8__FP6Player(void *);
 void SetScooterFieldCC__6Playeri(void *, int);
 }
@@ -935,7 +935,7 @@ UnkAgent106F28 *func_00106F28(UnkAgent106F28 *arg0, f32 *arg1, f32 *arg2, char *
     arg0->mField140 = *(f32 *)(arg5 + 0x5C);
     arg0->mField134 = 1.0f / arg1[2];
     arg0->mField138 = 1.0f - arg0->mField134;
-    arg0->mPlayer110 = func_00122790__FiPvN21iiiiiiP13UnkTrickStatei(0, arg5, arg5, arg3, skin, &place, arg0->mPadDC, arg9, 0, 0,
+    arg0->mPlayer110 = CreatePlayer122790__FiPvN21iiiiiiP13UnkTrickStatei(0, arg5, arg5, arg3, skin, &place, arg0->mPadDC, arg9, 0, 0,
                                                                     arg0->mTricks148, 1);
     func_00122EC8__FP6Player(arg0->mPlayer110);
     SetScooterFieldCC__6Playeri(arg0->mPlayer110, 0);

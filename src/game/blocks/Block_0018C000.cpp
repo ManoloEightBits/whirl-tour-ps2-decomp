@@ -285,7 +285,7 @@ void AI_AttackThrow_Slot1_0018E4E0(Obj18E4E0 *arg0)
 }
 
 extern "C" void AddToDrawList150FD0(int, void *, void *, void *); // 0x00150FD0
-int func_001B5A68(void *, void *);
+int ClassifySpherePlanes1B5A68(void *, void *);
 extern int data_00265880;
 void func_0018D1E8(); // 0x0018D1E8
 void func_0018D990(); // 0x0018D990
@@ -301,7 +301,7 @@ void AI_AttackQuake_Slot5_0018D208(Obj18D208 *arg0)
 {
     if (arg0->mField18 & 0x20)
     {
-        int r = func_001B5A68(&data_00265880, arg0->mField44);
+        int r = ClassifySpherePlanes1B5A68(&data_00265880, arg0->mField44);
         if (r != 0)
             if (r >= 0)
                 if (r < 3)
@@ -312,7 +312,7 @@ void AI_AttackSpray_Slot5_0018D9B0(Obj18D208 *arg0)
 {
     if (arg0->mField18 & 0x20)
     {
-        int r = func_001B5A68(&data_00265880, arg0->mField44);
+        int r = ClassifySpherePlanes1B5A68(&data_00265880, arg0->mField44);
         if (r != 0)
             if (r >= 0)
                 if (r < 3)
@@ -560,7 +560,7 @@ void AI_AttackSpray_Slot6_0018DA18(UnkObj18DA18 *arg0)
     PhysicsClear1F34B0(arg0->mField30, 1);
 }
 
-void func_00101AA0(void *, int, int, int, int, void *, int);
+void InitBossAttackObject101AA0(void *, int, int, int, int, void *, int);
 void *MemAlloc1BD958(int);
 extern "C" void *memset(void *, int, unsigned int);
 void *CreateParticleNode194DE0(int);
@@ -571,7 +571,7 @@ extern char _vt$14AI_AttackSpray[];
 
 static inline void *InitAttackBase(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5, char *vtbl)
 {
-    func_00101AA0(arg0, arg1, arg2, arg3, arg4, arg5, 1);
+    InitBossAttackObject101AA0(arg0, arg1, arg2, arg3, arg4, arg5, 1);
     *(char **)(arg0 + 0x54) = vtbl;
     int sz = *(u8 *)(arg5 + 2) * 4;
     void *arr = MemAlloc1BD958(sz);
@@ -612,7 +612,7 @@ extern "C" int rand();
 void func_0018E260(char *, Vec3f *);
 extern "C" float sqrtf(float);
 extern "C" void *__builtin_new(unsigned int);
-char *func_00100C68(void *, Mat4x4f *, void *, int, int);
+char *InitBossThrownObject100C68(void *, Mat4x4f *, void *, int, int);
 void func_001F47D0(int, Vec3f *, Vec3f *);
 
 #ifdef NON_MATCHING
@@ -679,7 +679,7 @@ void func_0018DB78(char *arg0)
     sp70.x = sp60.x;
     sp70.y = sp60.y;
     sp70.z = sp60.z;
-    char *proj = func_00100C68(__builtin_new(0xC0), (Mat4x4f *)sp0, *(void **)(arg0 + 0x2C), *(int *)(arg0 + 0x60), *(int *)(arg0 + 0x58));
+    char *proj = InitBossThrownObject100C68(__builtin_new(0xC0), (Mat4x4f *)sp0, *(void **)(arg0 + 0x2C), *(int *)(arg0 + 0x60), *(int *)(arg0 + 0x58));
     sp80.x = sp30.x;
     sp80.y = sp30.y;
     sp80.z = sp30.z;
@@ -756,7 +756,7 @@ void func_0018E260(char *arg0, Vec3f *arg1)
 
 char *AI_AttackThrow_Ctor_0018E470(char *arg0, void *arg1, void *arg2, int arg3, int arg4, void *arg5, int arg6)
 {
-    func_00101AA0(arg0, (int)arg1, (int)arg2, arg3, arg4, arg5, 0);
+    InitBossAttackObject101AA0(arg0, (int)arg1, (int)arg2, arg3, arg4, arg5, 0);
     *(int *)(arg0 + 0x60) = arg6;
     *(u8 *)(arg0 + 0x58) = 0;
     *(void **)(arg0 + 0x54) = data_002A54A0;
@@ -1068,7 +1068,7 @@ void AI_AttackThrow_Slot5_0018E6E0(void *arg0Void)
     {
         if ((v1 ^ 1) & 1)
         {
-            int v0 = func_001B5A68(&data_00265880, arg0 + 0x44);
+            int v0 = ClassifySpherePlanes1B5A68(&data_00265880, arg0 + 0x44);
             if (v0 == 0)
                 return;
             if (v0 < 0)
