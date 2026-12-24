@@ -1696,3 +1696,29 @@ void MatInverseRigid2068E8(f32 *arg0, f32 *arg1)
     to[1] = -sp0[1];
     to[2] = -sp0[2];
 }
+
+static inline int Normalize205728(f32 *v)
+{
+    f32 x = v[0], y = v[1], z = v[2];
+    f32 len = x * x + y * y + z * z;
+    if (len < 1e-10f)
+        return 0;
+    f32 inv = 1.0f / sqrtf(len);
+    v[0] = x * inv;
+    v[1] = y * inv;
+    v[2] = z * inv;
+    return 1;
+}
+
+// Normalizes the three rows of a matrix. Returns 0 at the first one that has no length.
+int NormalizeRows205728(int arg0)
+{
+    f32 *m = (f32 *)arg0;
+    if (!Normalize205728(m))
+        return 0;
+    if (!Normalize205728(m + 4))
+        return 0;
+    if (!Normalize205728(m + 8))
+        return 0;
+    return 1;
+}

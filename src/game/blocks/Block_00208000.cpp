@@ -204,12 +204,12 @@ void Vec3Max208888(f32 *a, f32 *b)
 }
 
 void func_002056A8();    // 0x002056A8
-void func_00205728(int); // 0x00205728
+void NormalizeRows205728(int); // 0x00205728
 
 void func_00208B28(int arg0)
 {
     func_002056A8();
-    func_00205728(arg0);
+    NormalizeRows205728(arg0);
 }
 
 void SetPlaneThroughPoint208BC8(f32 *arg0, const f32 *arg1)

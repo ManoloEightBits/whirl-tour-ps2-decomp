@@ -1528,3 +1528,15 @@ From the thirty-fifth round (three physics functions):
   `Release(inlineBuffer)` per vector, last member first; it matched at once (`0x001DA978`).
 - **`dsll32`/`dsra32` after a 2-bit field of a 64-bit word:** cast before the mask, `(int)(x >> 40) & 3`, not after (`0x001EB550`).
 - **An iterator inlined in a `while`:** `for (;;)` with the index in a local, `continue` when the slot is empty and `return` last keeps the order of the game (`0x002205C0`).
+
+From the thirty-sixth round (eight physics functions):
+
+- **Order of the argument moves of a call whose result nobody uses (`$a2, $a1, $a0` in ours, `$a1, $a0, $a2` in the game):** the callee returns `int` and the inline
+  wrapper returns it too; with `void` the moves come out in the other order (`0x001F6610`).
+- **A counter decremented late, with its load at the top of the function:** split it, `int left = p->n;` first and `p->n = left - 1;` after the stores that the game does before (`0x001F6610`).
+- **A pointer to a member computed in `$v1` or `$a1` and then copied to a saved register for the loop:** write the cast at each use with inline methods,
+  `((Vec *)(self + 0x5C))->len()` and `((Vec *)(self + 0x5C))->at(i)`; one local pointer loses the copy, and reading the fields without the methods folds the offset (`0x001D6AC8`, `0x001FA430`).
+- **An extra saved register that starts at a constant such as `0xA0` and grows by the stride:** put the constant inside the index, `p + (i * 0x10 + 0xA0)` (`0x001E0F80`).
+- **Three loops that only count down from 1 to -1:** a local structure with three arrays `[2]` of a class with an empty constructor (`0x001D6AC8`).
+- **`lui`/`ori` of `0xFFFFFFF0` instead of `addiu -0x10`:** write the unsigned constant, not `~0xF` (`0x001DF8A8`).
+- **Normalizing a row without loading `y` and `z` again:** read `x`, `y`, `z` into locals first and store `v[0] = x * inv` (`0x00205728`).

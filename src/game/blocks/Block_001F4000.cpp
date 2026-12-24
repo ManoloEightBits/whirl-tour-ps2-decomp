@@ -2119,3 +2119,94 @@ int FindSeparateChain1F7FC8(void *self)
     }
     return 0;
 }
+
+int func_0020D328(int, UnkObj1F7540 *, int); // 0x0020D328
+
+static inline int RemoveKeyA1F6610(int tbl, UnkObj1F7540 *k)
+{
+    return func_0020D328(tbl, k, HashKeyCRC32_224B88(tbl, k->mField00));
+}
+
+static inline int RemoveKeyB1F6610(int tbl, UnkObj1F7540 *k)
+{
+    return func_0020D328(tbl, k, HashKeyCRC32_214658(tbl, k->mField00));
+}
+
+// Forgets the listeners of an object in both tables and tells the environment's listener that it is gone.
+extern "C" void RemoveObjectListeners1F6610(int arg0, void *obj)
+{
+    UnkObj1F6610 *self = (UnkObj1F6610 *)arg0;
+    int key = (int)obj;
+    UnkListeners1F5FE0 *res;
+    int left = self->mField14;
+    {
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        int tbl = self->mTbl08;
+        sub->mPtr04 = 0;
+        self->mField14 = left - 1;
+        tmp.mField00 = key;
+        res = KeyFind224B88(tbl, &tmp);
+        Destroy1F74D0(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        {
+            int tbl = self->mTbl08;
+            UnkObj1F7540 tmp;
+            UnkSub1F7540 *sub = &tmp.mSub04;
+            tmp.mSub04.mField00 = 0;
+            tmp.mSub04.mField02 = 0;
+            sub->mPtr04 = 0;
+            tmp.mField00 = key;
+            RemoveKeyA1F6610(tbl, &tmp);
+            Destroy1F74D0(&tmp, 2);
+        }
+        if (res != 0)
+        {
+            res->mVec04.release((void **)(res + 1));
+            __builtin_delete(res);
+        }
+    }
+    {
+        int tbl = self->mTbl0C;
+        UnkObj1F7540 tmp;
+        UnkSub1F7540 *sub = &tmp.mSub04;
+        tmp.mSub04.mField00 = 0;
+        tmp.mSub04.mField02 = 0;
+        sub->mPtr04 = 0;
+        tmp.mField00 = key;
+        res = KeyFind214658(tbl, &tmp);
+        Destroy1F7540(&tmp, 2);
+    }
+    if (res != 0)
+    {
+        {
+            int tbl = self->mTbl0C;
+            UnkObj1F7540 tmp;
+            UnkSub1F7540 *sub = &tmp.mSub04;
+            tmp.mSub04.mField00 = 0;
+            tmp.mSub04.mField02 = 0;
+            sub->mPtr04 = 0;
+            tmp.mField00 = key;
+            RemoveKeyB1F6610(tbl, &tmp);
+            Destroy1F7540(&tmp, 2);
+        }
+        if (res != 0)
+        {
+            res->mVec04.release((void **)(res + 1));
+            __builtin_delete(res);
+        }
+    }
+    if (key == self->mField10)
+    {
+        self->mField10 = (int)func_001F5D88(self, obj);
+        if (key == self->mField10)
+            self->mField10 = 0;
+    }
+    UnkListener1F6610 *l = self->mSub04->mListener2C;
+    if (l != 0)
+        l->Slot2(key);
+}

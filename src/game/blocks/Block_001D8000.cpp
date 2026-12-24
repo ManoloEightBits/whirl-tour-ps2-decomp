@@ -1737,7 +1737,7 @@ Env1DA410::Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, i
     mField150 = 123456;
 }
 
-void func_001FA430(int, int);  // 0x001FA430
+void WakeUnit1FA430(int, int);  // 0x001FA430
 void func_001FA538(struct UnkObj1F9E80 *); // 0x001FA538
 
 void func_001DA308(char *arg0)
@@ -1745,7 +1745,7 @@ void func_001DA308(char *arg0)
     if (((int)(*(long *)arg0 >> 2) & 3) == 0)
     {
         if (*(u8 *)(arg0 + 0x70) == 8)
-            func_001FA430(*(int *)(arg0 + 0x16C), *(int *)(arg0 + 0xC));
+            WakeUnit1FA430(*(int *)(arg0 + 0x16C), *(int *)(arg0 + 0xC));
         else
             func_001FA538(*(UnkObj1F9E80 **)(arg0 + 0x16C));
     }

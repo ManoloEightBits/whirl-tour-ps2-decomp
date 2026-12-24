@@ -835,7 +835,7 @@ extern "C" int func_001F6BE0__FPvi(void *, void *);
 extern "C" int func_001F7990__FiPc(void *, void *);
 extern "C" char *func_001F6A68__FP12UnkObj1F6A68i(void *, int);
 extern "C" int PushBack1E1A90__FP6UnkVeci(void *, void *);
-extern "C" int func_001E0F80(void *, char **);
+extern "C" int SetContactMass1E0F80(void *, char **);
 extern "C" int func_001F8138__FPvPc(void *, void *);
 extern "C" int func_001F84D8__FPci(void *, int);
 
@@ -973,7 +973,7 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
     PushBack1E1A90__FP6UnkVeci(infoA, contact);
     PushBack1E1A90__FP6UnkVeci(infoB, contact);
     *systemOut = result;
-    func_001E0F80(contact, systemOut);
+    SetContactMass1E0F80(contact, systemOut);
     char *unitA = *(char **)(coreA + 0x16C);
     char *unitB = *(char **)(coreB + 0x16C);
     if ((((int)(*(s64 *)coreA >> 2) | (int)(*(s64 *)coreB >> 2)) & 3) == 0 && unitA != unitB)

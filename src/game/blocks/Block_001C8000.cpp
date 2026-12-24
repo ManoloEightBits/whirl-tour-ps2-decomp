@@ -457,7 +457,7 @@ void *GetElem1C1CA798(char *arg0, int arg1)
     return arg0 + (arg1 * 0x1C + 0x18);
 }
 
-extern "C" void func_001C9EA8(void *, float, float);
+extern "C" void QueueBothHulls1C9EA8(void *, float, float);
 
 void func_001C9F90(char *arg0, float fparg0)
 {
@@ -465,12 +465,12 @@ void func_001C9F90(char *arg0, float fparg0)
     char *a1 = *(char **)(arg0 + 0x44);
     if ((*(u8 *)(v1 + 0x78) & 7) == 0)
     {
-        func_001C9EA8(arg0, 1e-10f, fparg0);
+        QueueBothHulls1C9EA8(arg0, 1e-10f, fparg0);
         return;
     }
     if ((*(u8 *)(a1 + 0x78) & 7) == 0)
     {
-        func_001C9EA8(arg0, fparg0, 1e-10f);
+        QueueBothHulls1C9EA8(arg0, fparg0, 1e-10f);
         return;
     }
     char *p1 = *(char **)(v1 + 0x9C);
@@ -480,7 +480,7 @@ void func_001C9F90(char *arg0, float fparg0)
     float b = m2 + m1 * 0.1f;
     float a = m1 + m2 * 0.1f;
     float s = fparg0 / (a + b);
-    func_001C9EA8(arg0, s * a, s * b);
+    QueueBothHulls1C9EA8(arg0, s * a, s * b);
 }
 
 void *func_001CB580(char *arg0, int arg1)
@@ -1152,4 +1152,22 @@ void AddClosePair1C8020(int list, void *item)
         v->mData04[v->mCount02] = arg1;
         v->mCount02++;
     }
+}
+
+static inline void QueueSide1C9EA8(void *side, f32 dist)
+{
+    char *obj = *(char **)((char *)side + 0x10);
+    f32 *hull = (f32 *)(obj + 0x44);
+    UnkTime1CA988 t = *(UnkTime1CA988 *)(*(char **)(obj + 0x14) + 0x104);
+    UnkTime1CA988 t2 = t;
+    *(int *)side = func_0020AD18(obj + 0x64, side, hull[6] + dist);
+}
+
+// Puts both sides of a pair in the hull queues of their objects, each at its own distance.
+extern "C" void QueueBothHulls1C9EA8(void *arg0, float distA, float distB)
+{
+    char *self = (char *)arg0;
+    *(u64 *)(self + 0x10) = (*(u64 *)(self + 0x10) & 0xFFC3FFFFFFFFFFFFULL) | (0xA000ULL << 37);
+    QueueSide1C9EA8(self + 0x18, distA);
+    QueueSide1C9EA8(self + 0x34, distB);
 }

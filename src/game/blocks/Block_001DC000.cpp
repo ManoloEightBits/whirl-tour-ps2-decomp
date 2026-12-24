@@ -653,7 +653,7 @@ s8 func_001F78C8(void *, void *);
 Vec1DFC08 *func_001DA0E0(void *, void *);
 void func_001DA280(void *, void *);
 void RemoveCore1F6CD8(void *, void *);
-void func_001DF8A8(void *, int);
+void DestroyContact1DF8A8(void *, int);
 
 static inline void VecRemove1DFC08(Vec1DFC08 *v, int val)
 {
@@ -702,7 +702,7 @@ void func_001DFC08(Obj1DFC08_Arg0 *arg0, Obj1DFC08_Arg1 *arg1)
         *a1->mPtr16C = (*a1->mPtr16C & ~0x300) | 0x100;
     }
     if (arg1 != 0)
-        func_001DF8A8(arg1, 3);
+        DestroyContact1DF8A8(arg1, 3);
 }
 
 struct Vec1DFE48
@@ -1512,4 +1512,85 @@ extern "C" void LimitContacts1DF0C8(UnkSystem1DF0C8 *arg0, f32 *arg1)
         if (energy > 0.0f)
             pair->mEnergy2C += energy;
     }
+}
+
+void func_001F5C40(char *, int, void *); // 0x001F5C40
+
+struct UnkSurface1DF8A8
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8(char *);
+};
+
+struct UnkSide1DF8A8 // one of the two ends of a contact, linked in the list of its object
+{
+    UnkSide1DF8A8 *mNext00;
+    UnkSide1DF8A8 *mPrev04;
+    char *mObj08;
+    int pad0C;
+    int mEdge10;
+
+    void leave()
+    {
+        UnkSurface1DF8A8 *s = *(UnkSurface1DF8A8 **)(mObj08 + 0x84);
+        int tri = mEdge10 & 0xFFFFFFF0;
+        s->Slot8((char *)(tri - (*(int *)tri & 0xFFF) * 0x10 - 0x10));
+    }
+    void unlink()
+    {
+        if (mNext00 != 0)
+            mNext00->mPrev04 = mPrev04;
+        if (mPrev04 != 0)
+            mPrev04->mNext00 = mNext00;
+        else
+            *(UnkSide1DF8A8 **)(mObj08 + 0x28) = mNext00;
+    }
+};
+
+struct UnkContact1DF8A8
+{
+    int pad00[2];
+    UnkSide1DF8A8 mSide08;
+    UnkSide1DF8A8 mSide1C;
+};
+
+struct UnkSituation1DF8A8 { char pad00[0x30]; char *mObjs30[2]; int mEdges38[2]; int pad40[4]; } __attribute__((aligned(16)));
+struct UnkEvent1DF8A8 { char *mEnv00; void *mSituation04; void *mContact08; };
+
+// Destroys a contact: tells both surfaces and the listeners, and takes it out of the lists of its two objects.
+void DestroyContact1DF8A8(void *arg0, int arg1)
+{
+    UnkContact1DF8A8 *self = (UnkContact1DF8A8 *)arg0;
+    UnkSide1DF8A8 *a = &self->mSide08;
+    UnkSide1DF8A8 *b = &self->mSide1C;
+    char *env = *(char **)(a->mObj08 + 0x14);
+    a->leave();
+    b->leave();
+    UnkEvent1DF8A8 event;
+    UnkSituation1DF8A8 where;
+    char *objA = a->mObj08;
+    char *objB = b->mObj08;
+    event.mEnv00 = env;
+    where.mObjs30[0] = objA;
+    where.mObjs30[1] = objB;
+    where.mEdges38[0] = a->mEdge10;
+    where.mEdges38[1] = b->mEdge10;
+    event.mSituation04 = &where;
+    event.mContact08 = self;
+    func_001DCD58((UnkObj1DCCD0 *)env, (int)&event);
+    if (*(u64 *)(objA + 0x78) & 0x2000)
+        func_001F5C40(*(char **)(env + 0xC), (int)objA, &event);
+    if (*(u64 *)(objB + 0x78) & 0x2000)
+        func_001F5C40(*(char **)(env + 0xC), (int)objB, &event);
+    self->mSide08.unlink();
+    self->mSide1C.unlink();
+    if (arg1 & 1)
+        __builtin_delete(self);
 }

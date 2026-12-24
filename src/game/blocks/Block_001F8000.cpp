@@ -111,7 +111,7 @@ struct UnkObj1FB3A0
 
 void func_001D9AD8(void *); // 0x001D9AD8
 
-void func_001FA430(int, int); // 0x001FA430
+void WakeUnit1FA430(int, int); // 0x001FA430
 struct UnkObj1F9E80;
 
 void func_001FA538(UnkObj1F9E80 *); // 0x001FA538
@@ -292,7 +292,7 @@ void func_001FA0D0(int unused, UnkObj1FA0D0 *arg1)
         UnkSub1FA0D0_A0 *a0 = v->mArr04[0]->mSub16C;
         if (a0->mField00 >= 8)
         {
-            func_001FA430((int)a0, (*a0->mSub10)->mField0C);
+            WakeUnit1FA430((int)a0, (*a0->mSub10)->mField0C);
         }
         else
         {
@@ -383,16 +383,16 @@ void func_001FA538(UnkObj1F9E80 *arg0)
     }
 }
 
-void func_001F97E0(int, int); // 0x001F97E0
+void InitStaticVec1F97E0(int, int); // 0x001F97E0
 
 void func_001FA918()
 {
-    func_001F97E0(1, 0xFFFF);
+    InitStaticVec1F97E0(1, 0xFFFF);
 }
 
 void func_001FA938()
 {
-    func_001F97E0(0, 0xFFFF);
+    InitStaticVec1F97E0(0, 0xFFFF);
 }
 
 void func_001FB3A0(UnkObj1FB3A0 *arg0)
@@ -451,7 +451,7 @@ void func_001F9FE8(UnkVtbl1F9FE8 **arg0, int arg1)
         {
             if ((u8)last->mFlags00 >= 8)
             {
-                func_001FA430((int)last, (*last->mSub10)->mField0C);
+                WakeUnit1FA430((int)last, (*last->mSub10)->mField0C);
             }
             else
             {
@@ -701,7 +701,7 @@ void func_001F9870(UnkSub1FA0D0_A0 *arg0)
 {
     if (arg0->mField00 >= 8)
     {
-        func_001FA430((int)arg0, (*arg0->mSub10)->mField0C);
+        WakeUnit1FA430((int)arg0, (*arg0->mSub10)->mField0C);
         return;
     }
     func_001FA538((UnkObj1F9E80 *)arg0);
@@ -1524,5 +1524,102 @@ void MergeUnits1F8720(int env, UnkObj228260 *ctrl)
         func_001F8D40(unit);
     }
     if (awake)
-        func_001FA430((int)unit, *(int *)env);
+        WakeUnit1FA430((int)unit, *(int *)env);
+}
+
+extern "C" int func_001F6828(void *); // 0x001F6828
+
+static inline void Unlink1FA430(UnkObj1FA390 *lists, UnkNode1FA390 *n)
+{
+    int k = n->mKind00;
+    UnkNode1FA390 **head = (k < 8) ? &lists->mHead14 : &lists->mHead1A4;
+    UnkNode1FA390 *prev = n->mPrev04;
+    UnkNode1FA390 *next = n->mNext08;
+    if (prev != 0)
+        prev->mNext08 = next;
+    else
+        *head = next;
+    if (next != 0)
+        next->mPrev04 = prev;
+}
+
+static inline void PushFront1FA430(UnkNode1FA390 *n, UnkNode1FA390 **head)
+{
+    UnkNode1FA390 *h = *head;
+    n->mNext08 = h;
+    if (h != 0)
+        h->mPrev04 = n;
+    n->mPrev04 = 0;
+    *head = n;
+}
+
+struct UnkCores1FA430
+{
+    u16 mCap00;
+    u16 mCount02;
+    char **mElems04;
+    int len() { return mCount02; }
+    char *at(int i) { return mElems04[i]; }
+};
+
+// Wakes the sleeping cores of a unit and moves the unit back to the list of the active ones.
+void WakeUnit1FA430(int arg0, int arg1)
+{
+    char *unit = (char *)arg0;
+again:
+    for (int i = ((UnkCores1FA430 *)(unit + 0xC))->len() - 1; i >= 0; i--)
+    {
+        char *core = ((UnkCores1FA430 *)(unit + 0xC))->at(i);
+        if (*(u8 *)(core + 0x70) >= 8)
+        {
+            if (func_001F6828(core) == 1)
+                goto again;
+        }
+    }
+    UnkNode1FA390 *n = (UnkNode1FA390 *)unit;
+    if (n->mKind00 == 8)
+    {
+        Unlink1FA430(*(UnkObj1FA390 **)(arg1 + 8), n);
+        n->mKind00 = 1;
+        PushFront1FA430(n, &(*(UnkObj1FA390 **)(arg1 + 8))->mHead14);
+    }
+}
+
+struct UnkStaticVec1F97E0
+{
+    s16 mCap00;
+    u16 mCount02;
+    void **mElems04;
+    void *mInline08[1];
+
+    void init()
+    {
+        mCap00 = 0;
+        mCount02 = 0;
+        mElems04 = 0;
+    }
+    void release()
+    {
+        if (mElems04 != mInline08)
+        {
+            if (mElems04 != 0)
+                ActionFree20A0E8(mElems04);
+            mElems04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+};
+extern UnkStaticVec1F97E0 data_0027B878;
+
+// Creates (arg0 not 0) or destroys the static list at 0x0027B878.
+void InitStaticVec1F97E0(int arg0, int arg1)
+{
+    if (arg1 == 0xFFFF)
+    {
+        if (arg0 != 0)
+            data_0027B878.init();
+        else
+            data_0027B878.release();
+    }
 }

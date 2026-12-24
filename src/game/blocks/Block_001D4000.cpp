@@ -1563,3 +1563,81 @@ void DeleteRanges1D5878(int self, int flags)
     if (flags & 1)
         __builtin_delete(arg0);
 }
+
+void DestroyContact1DF8A8(void *, int); // 0x001DF8A8
+void func_001DA360(int); // 0x001DA360
+extern "C" void func_001F1220__FPv(void *);
+extern "C" void func_001ED8F0__FPvT0(void *, void *);
+extern "C" void SetContactMass1E0F80(void *);
+extern "C" void Free20A250__FP12UnkObj209EB8(void *);
+
+struct Point1D6AC8
+{
+    f32 x, y, z, w;
+    Point1D6AC8() {}
+} __attribute__((aligned(16)));
+
+struct UnkInfo1D6AC8 // what 0x001ED8F0 fills for a contact
+{
+    char pad00[0x50];
+    u64 pad50 : 40;
+    u64 mState55 : 2;
+    u64 rest50 : 22;
+    char pad58[0x28];
+    Point1D6AC8 mSpan80[2];
+    Point1D6AC8 mCrossA0[2];
+    Point1D6AC8 mCrossC0[2];
+
+    UnkInfo1D6AC8()
+    {
+        *(s16 *)((char *)this + 0x52) = 0;
+        *(s8 *)((char *)this + 0x54) = 0;
+        mState55 = 0;
+    }
+};
+
+struct UnkVec1D6AC8
+{
+    u16 mCap00;
+    u16 mCount02;
+    char **mElems04;
+    int len() { return mCount02; }
+    char *at(int i) { return mElems04[i]; }
+};
+
+// Goes through the contacts of every object of a core: those with a fixed core are destroyed and the rest are
+// computed again.
+void RefreshContacts1D6AC8(void *arg0)
+{
+    char *self = (char *)arg0;
+    (*(u16 *)(*(char **)(*(char **)(self + 0xC) + 0xA4) + 0x10))++;
+    for (int i = ((UnkVec1D6AC8 *)(self + 0x5C))->len() - 1; i >= 0; i--)
+    {
+        char *next;
+        for (char *node = *(char **)(((UnkVec1D6AC8 *)(self + 0x5C))->at(i) + 0x28); node != 0; node = next)
+        {
+            char *contact = node + *(s16 *)(node + 0xC);
+            next = *(char **)node;
+            *(s8 *)(*(char **)(contact + 0x6C) + 0x42) = 1;
+            char *other = *(char **)(*(char **)(contact + 0x10) + 0x9C);
+            if (other == self)
+                other = *(char **)(*(char **)(contact + 0x24) + 0x9C);
+            if ((int)(*(s64 *)other >> 2) & 3)
+            {
+                if (contact != 0)
+                    DestroyContact1DF8A8(contact, 3);
+            }
+            else
+            {
+                func_001DA360((int)other);
+                func_001F1220__FPv(contact);
+                UnkInfo1D6AC8 info;
+                func_001ED8F0__FPvT0(contact, &info);
+                SetContactMass1E0F80(contact);
+            }
+        }
+    }
+    char *mem = *(char **)(*(char **)(self + 0xC) + 0xA4);
+    (*(u16 *)(mem + 0x10))--;
+    Free20A250__FP12UnkObj209EB8(mem);
+}

@@ -337,7 +337,7 @@ void HashFindInt1F3348(int arg0, int arg1)
     func_0020DB00(arg0, arg1, HashIntKey1F44F0());
 }
 
-void func_001FA430(int, int); // 0x001FA430
+void WakeUnit1FA430(int, int); // 0x001FA430
 
 struct UnkSub1F37A0
 {
@@ -367,7 +367,7 @@ void func_001F37A0(UnkObj1F37A0 *arg0)
     if (arg0->mFlag78 == 8)
     {
         UnkSub1F37A0 *sub = arg0->mSubA0;
-        func_001FA430(sub->mField16C, sub->mField0C);
+        WakeUnit1FA430(sub->mField16C, sub->mField0C);
     }
 }
 
@@ -677,7 +677,7 @@ UnkObj1F3388 *func_001F3388(UnkObj1F3388 *arg0, int arg1, void *arg2)
     return arg0;
 }
 
-void func_001DF8A8(void *, int);
+void DestroyContact1DF8A8(void *, int);
 struct Obj1F1D98
 {
     char pad00[0x28];
@@ -690,7 +690,7 @@ void func_001F1D98(Obj1F1D98 *arg0)
     {
         p = p + *(short *)(p + 0xC);
         if (p != 0)
-            func_001DF8A8(p, 3);
+            DestroyContact1DF8A8(p, 3);
     }
 }
 
@@ -1133,7 +1133,7 @@ struct UnkObj1F3C28
     UnkSub1F3C28 *mSub9C;
 };
 void func_001C82E0(int, void *); // 0x001C82E0
-void func_001D6AC8(void *); // 0x001D6AC8
+void RefreshContacts1D6AC8(void *); // 0x001D6AC8
 void func_001DA308(void *); // 0x001DA308
 void MakeContacts1E10D8(void *); // 0x001E10D8
 void func_001F3C28(UnkObj1F3C28 *arg0)
@@ -1146,7 +1146,7 @@ void func_001F3C28(UnkObj1F3C28 *arg0)
         func_001C82E0(*(int *)(arg0->mSub9C->mField0C + 0x10), arg0);
         arg0->mSub9C->mField70 = old;
         MakeContacts1E10D8(arg0->mSub9C);
-        func_001D6AC8(arg0->mSub9C);
+        RefreshContacts1D6AC8(arg0->mSub9C);
         return;
     }
     func_001DA308(sub);
@@ -1828,7 +1828,7 @@ extern "C" void func_001EB340__FPv(void *);
 extern "C" void func_001DCAD8__FPci(int, void *);
 extern "C" void func_001F59C0__FPci(int, void *);
 extern "C" void func_001F5378__FP13UnkObj1F5378AP13UnkObj1F5378B(int, void *);
-extern "C" void func_001F6610(int, void *);
+extern "C" void RemoveObjectListeners1F6610(int, void *);
 extern "C" void DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(void *);
 extern "C" void func_001D9968__FPci(int, void *);
 extern "C" void Destroy1EB2F0__FPUci(void *, int);
@@ -1864,7 +1864,7 @@ void DeleteRealObject1F2610(char *arg0, int arg1)
         ev.mEnv00 = *(int *)(arg0 + 0x14);
         func_001F5378__FP13UnkObj1F5378AP13UnkObj1F5378B(*(int *)(*(char **)(arg0 + 0x14) + 0xC), &ev);
     }
-    func_001F6610(*(int *)(*(char **)(*(char **)(arg0 + 0x9C) + 0xC) + 0xC), arg0);
+    RemoveObjectListeners1F6610(*(int *)(*(char **)(*(char **)(arg0 + 0x9C) + 0xC) + 0xC), arg0);
     if (*(int *)(arg0 + 0x40) != 0)
         DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(arg0);
     func_001D9968__FPci(*(int *)(arg0 + 0x9C), arg0);
@@ -1906,7 +1906,7 @@ void DeleteObject1F39D0(void *self)
         {
             UnkUnit1F39D0 *unit = *(UnkUnit1F39D0 **)(core + 0x16C);
             if (unit->mState00 >= 8)
-                func_001FA430((int)unit, *(int *)(unit->mCores10[0] + 0xC));
+                WakeUnit1FA430((int)unit, *(int *)(unit->mCores10[0] + 0xC));
             else
                 func_001FA538__FP12UnkObj1F9E80(unit);
         }

@@ -1560,3 +1560,34 @@ void SolveContacts1E2D48(UnkSystem1E29F0 *arg0, char *group, const int *rows, in
     }
 }
 #endif
+
+extern "C" void func_001EF020(char *, char **);
+extern "C" f32 InvInertiaMax1D8A80__FP12UnkObj1D8A80P5Vec3f(void *, void *);
+
+static inline int IsFixed1E0F80(void *core) { return (int)(*(s64 *)core >> 2) & 3; }
+
+// Computes the mass that a contact sees from the inertia of its two cores; a fixed core does not count.
+extern "C" void SetContactMass1E0F80(void *arg0, char **)
+{
+    char *self = (char *)arg0;
+    char *mat[2];
+    func_001EF020(self, mat);
+    if (*(int *)(mat[0] + 4) != 0 || *(int *)(mat[1] + 4) != 0)
+        *(s8 *)(self + 0x34) = 1;
+    char *cores[2];
+    for (int i = 0; i < 2; i++)
+        cores[i] = *(char **)(*(char **)(self + i * 0x14 + 0x10) + 0x9C);
+    f32 inv;
+    if (IsFixed1E0F80(cores[0]))
+        inv = InvInertiaMax1D8A80__FP12UnkObj1D8A80P5Vec3f(cores[1], *(char **)(self + 0x40) + 0xB0);
+    else if (IsFixed1E0F80(cores[1]))
+        inv = InvInertiaMax1D8A80__FP12UnkObj1D8A80P5Vec3f(cores[0], *(char **)(self + 0x40) + 0xA0);
+    else
+    {
+        f32 each[2];
+        for (int i = 0; i < 2; i++)
+            each[i] = InvInertiaMax1D8A80__FP12UnkObj1D8A80P5Vec3f(cores[i], *(char **)(self + 0x40) + (i * 0x10 + 0xA0));
+        inv = each[0] * each[1] / (each[0] + each[1]);
+    }
+    *(f32 *)(self + 0x30) = 1.0f / inv;
+}
