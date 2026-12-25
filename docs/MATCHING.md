@@ -1738,3 +1738,20 @@ From the forty-ninth round (seven physics functions and one parked):
 - **`c.le.s` + `bc1t`, ours `c.lt.s` + `bc1f`:** `if (a <= b) return b; else { ... }`; without the `else` the comparison is turned round (`0x0020F538`).
 - **Two argument registers swapped in the whole function:** a `do { } while (0)` around the first loop gives its variables more weight
   (`0x0020D500`, 12 lines to 0). `cpp_permute.py` showed the place: it had put a group at the end.
+
+From the fiftieth round (four physics functions and one parked):
+
+- **`$v1` where ours takes `$v0` for the first load after a call:** the callee is a constructor and returns its object. Declare it `void *`, not `void`,
+  even when nothing uses the result (`0x001EDB18`, 2 lines to 0; `0x001DB200`, 8 to 0). It applies to every `func_...__FPvi` that fills a hash or a list.
+- **A list whose address is kept in a register by its constructor and used again in its destructor:** two classes, a base that sets the size and the
+  count and a derived one that sets the data (`0x001DB200`, 31 lines to 8). A `volatile` store had the same effect on the registers but not on the order.
+- **The table of a class stored before its list is set up:** a middle class stores it in its constructor (and the base's table in its destructor),
+  because GCC builds the members before the body of the constructor (`0x001DB200`).
+- **A walk over a hash kept in memory and read again on each turn:** `int at = mAt00; if (at < 0) return 0; mAt00 = at - 1;` inside `while (1)`, not
+  `while (mAt00 >= 0)` with `mAt00--` in the index (`0x001DB200`, 36 lines to 14).
+- **`bne` over a `b` at the end of a `switch`'s tests, ours a direct `beq`:** the case that jumps there goes first in the source (`0x001D0BB0`).
+- **`c.lt.s` with its operands in each other's registers:** work out the two values in the other order, in locals before the test (`0x001D0BB0`).
+- **Returns shared by the cases of a `switch`, ours a `movz` in each one:** `if (*q == 0) return text; break;` in every case and one `return 0;` after the
+  `switch` (`0x0020C4F8`, 21 lines to 0). The upper-case letter goes in an inline with `int` in and out; with `char` GCC extends the sign again.
+- **Constants of an inline loaded into saved registers before a call:** write them as literals after the call inside the inline; as arguments they are all
+  worked out first (`0x001EDB18`).

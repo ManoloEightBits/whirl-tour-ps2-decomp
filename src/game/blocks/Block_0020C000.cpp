@@ -1019,7 +1019,7 @@ struct UnkMgr20F7D0
     int mTbl170;
 };
 
-int func_0020C4F8(const char *, const char *, int); // 0x0020C4F8
+int FindText20C4F8(const char *, const char *, int); // 0x0020C4F8
 extern const u8 data_002AE741[];
 
 extern "C" f32 sqrtf(f32);
@@ -1221,7 +1221,7 @@ s8 func_0020C708(const char *arg0, const char *arg1, int arg2)
                 if (*s0 == '*')
                 {
                     *a1 = 0;
-                    int v0 = func_0020C4F8(s1, sp0, arg2 + 2);
+                    int v0 = FindText20C4F8(s1, sp0, arg2 + 2);
                     if (v0 == 0)
                     {
                         return -1;
@@ -1906,4 +1906,113 @@ extern "C" f32 FindGridCell20F538(UnkGrid20F538 *arg0, UnkItem20F538 *item, f32 
         }
     }
     return least;
+}
+
+static inline int Upper20C4F8(int c) { return !(data_002AE741[c] & 2) ? c : c - 0x20; }
+#define UPPER_20C4F8 Upper20C4F8
+
+// Looks for a text inside another one. The kinds: 0 exact, 1 without case, 2 with '?' for any character, 3 both.
+int FindText20C4F8(const char *text, const char *find, int kind)
+{
+    if (text == 0)
+        return 0;
+    char c;
+    const char *p;
+    const char *q;
+    switch (kind)
+    {
+    case 1:
+        p = text;
+        q = find;
+        while (*p != 0)
+        {
+            c = *q;
+            if (c == 0)
+                return (int)text;
+            if (UPPER_20C4F8(*p) == UPPER_20C4F8(c))
+            {
+                p++;
+                q++;
+            }
+            else
+            {
+                text++;
+                q = find;
+                p = text;
+            }
+        }
+        if (*q == 0)
+            return (int)text;
+        break;
+    case 0:
+        p = text;
+        q = find;
+        while (*p != 0)
+        {
+            c = *q;
+            if (c == 0)
+                return (int)text;
+            if (c == *p)
+            {
+                p++;
+                q++;
+            }
+            else
+            {
+                text++;
+                q = find;
+                p = text;
+            }
+        }
+        if (*q == 0)
+            return (int)text;
+        break;
+    case 2:
+        p = text;
+        q = find;
+        while (*p != 0)
+        {
+            c = *q;
+            if (c == 0)
+                return (int)text;
+            if (c == *p || c == '?')
+            {
+                p++;
+                q++;
+            }
+            else
+            {
+                text++;
+                q = find;
+                p = text;
+            }
+        }
+        if (*q == 0)
+            return (int)text;
+        break;
+    default:
+        p = text;
+        q = find;
+        while (*p != 0)
+        {
+            c = *q;
+            if (c == 0)
+                return (int)text;
+            if (UPPER_20C4F8(*p) == UPPER_20C4F8(c) || c == '?')
+            {
+                p++;
+                q++;
+            }
+            else
+            {
+                text++;
+                q = find;
+                p = text;
+            }
+        }
+        if (*q == 0)
+            return (int)text;
+        break;
+    }
+    return 0;
 }

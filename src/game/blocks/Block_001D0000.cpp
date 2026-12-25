@@ -1706,3 +1706,118 @@ extern "C" void FindPartPairs1D1160(void *self, f32 dist)
     ((UnkCounter1D1160 *)counter)->Slot2(*(u16 *)(found + 2) - before);
 }
 #endif
+
+extern "C" void Slot8__11IVP_Mindist(void *);
+
+struct UnkSide1D0BB0
+{
+    char pad00[0x10];
+    UnkObj1D1858 *mObj10;
+    int *mEdge14;
+    s16 mOffset18;
+    s16 mKind1A;
+};
+
+struct UnkPair1D0BB0
+{
+    char pad00[0x10];
+    u64 mLow : 50;
+    u64 mState : 4;
+    u64 mHigh : 10;
+    UnkSide1D0BB0 mSides18[2];
+    char pad50[0x30];
+    int mCounter80;
+    char pad84[0xC];
+    int mSplit90;
+};
+
+static inline int EdgeOpens1D0BB0(UnkSide1D0BB0 *side) { return *side->mEdge14 < 0; }
+static inline int FaceOpens1D0BB0(UnkSide1D0BB0 *side) { return *(int *)((u32)side->mEdge14 & 0xFFFFFFF0) < 0; }
+
+// IVP_Mindist_Recursive, slot 8: looks at the closest features of a pair of ledges: when one of them belongs to a ledge with parts, splits that side and
+// checks the parts; if not, goes on as any other pair.
+extern "C" void IVP_Mindist_Recursive_Slot8_001D0BB0(UnkPair1D0BB0 *arg0)
+{
+    UnkSide1D0BB0 *a = &arg0->mSides18[0];
+    UnkSide1D0BB0 *b = &arg0->mSides18[1];
+    UnkEnv1D1858 *env = a->mObj10->mEnv14;
+    if (((UnkCounter1D0E70 *)&arg0->mCounter80)->Slot3() > data_0027B854)
+        goto plain;
+    switch (a->mKind1A)
+    {
+    case 3:
+    case 0:
+        switch (b->mKind1A)
+        {
+        case 3:
+        case 0:
+            goto plain;
+        case 1:
+            if (!EdgeOpens1D0BB0(b))
+                goto plain;
+            arg0->mSplit90 = 1;
+            break;
+        case 2:
+            if (!FaceOpens1D0BB0(b))
+                goto plain;
+            arg0->mSplit90 = 1;
+            break;
+        default:
+            *(int *)0 = 0;
+            break;
+        }
+        break;
+    case 1:
+        switch (b->mKind1A)
+        {
+        case 3:
+        case 0:
+            if (!FaceOpens1D0BB0(a))
+                goto plain;
+            arg0->mSplit90 = 0;
+            break;
+        case 1:
+            if (!EdgeOpens1D0BB0(b))
+            {
+                if (!EdgeOpens1D0BB0(a))
+                    goto plain;
+                arg0->mSplit90 = 0;
+            }
+            else if (!EdgeOpens1D0BB0(a))
+            {
+                arg0->mSplit90 = 1;
+            }
+            else
+            {
+                char *ledgeA = LedgeOf1D0E70(a->mEdge14);
+                char *ledgeB = LedgeOf1D0E70(b->mEdge14);
+                if (LedgeRadius1D0E70(ledgeB) < LedgeRadius1D0E70(ledgeA))
+                    arg0->mSplit90 = 0;
+                else
+                    arg0->mSplit90 = 1;
+            }
+            break;
+        default:
+            *(int *)0 = 0;
+            break;
+        }
+        break;
+    case 2:
+        if (!FaceOpens1D0BB0(a))
+            goto plain;
+        arg0->mSplit90 = 0;
+        break;
+    default:
+        *(int *)0 = 0;
+        break;
+    }
+    f32 dist[2];
+    RemoveQueuedPair1C9B90__FPvT0(*(void **)((char *)env + 0x10), arg0);
+    env->mRanger1C->Slot0(a->mObj10, b->mObj10, &dist[0], &dist[1]);
+    QueuePair1C9F90__FPcf(arg0, dist[0] + dist[1]);
+    arg0->mState = 4;
+    FindPartPairs1D1160(arg0, dist[0] + dist[1]);
+    return;
+plain:
+    Slot8__11IVP_Mindist(arg0);
+}

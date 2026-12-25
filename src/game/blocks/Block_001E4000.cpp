@@ -42,7 +42,7 @@ struct UnkObj1E5EE0
 };
 
 void func_001E5578(void *, int); // 0x001E5578
-void func_001E6020(void *); // 0x001E6020
+int SolveRows1E6020(void *); // 0x001E6020
 void StartActiveRows1E7310(void *, int); // 0x001E7310
 
 struct UnkObj1E5BE0
@@ -184,7 +184,7 @@ void func_001E5BE0(UnkObj1E5BE0 *arg0, int arg1, f32 *arg2, int *arg3, int arg4,
     arg0->mField54 = 0;
     arg0->mField50 = 0;
     StartActiveRows1E7310(arg0, arg5);
-    func_001E6020(arg0);
+    SolveRows1E6020(arg0);
     do {
         arg0->mFieldC4 = 0;
         arg0->mFieldEC = 0;
@@ -1775,3 +1775,265 @@ void SortActive1E7050(void *self)
         prev = i;
     }
 }
+
+extern "C" int func_001E5410(void *);
+extern "C" int FactorRows1E6020(void *) __asm__("FactorActiveRows1EA5C0");
+
+struct UnkSolver1E6020
+{
+    f32 mEps00;
+    char pad04[8];
+    f32 mLimit0C;
+    char pad10[0xC];
+    f32 *mForce1C;
+    f32 *mChange20;
+    f32 *mAccel24;
+    f32 *mStep28;
+    char pad2C[8];
+    int *mOrder34;
+    char pad38[4];
+    int mCount3C;
+    int mStride40;
+    int mActive44;
+    char pad48[4];
+    int mDone4C;
+    char pad50[0x18];
+    int mBroken68;
+    char mSmall6C[0x28];
+    int mRows94;
+    char pad98[0x24];
+    f32 *mMatrixBC;
+
+    void DropActive(int i)
+    {
+        mActive44--;
+        if (mBroken68 == 0)
+        {
+            if (func_001E8B50(mSmall6C, i) != 1)
+                mBroken68 = 2;
+        }
+        else
+            mRows94--;
+    }
+    void DropWeak()
+    {
+        for (int i = 0; i < mActive44; i++)
+        {
+            f32 *force = &mForce1C[mOrder34[i]];
+            if (*force < mEps00)
+            {
+                *force = 0.0f;
+                SwapIndices1EA3E0((UnkObj1E5EE0 *)this, i, mActive44 - 1);
+                DropActive(i);
+                i--;
+            }
+        }
+    }
+};
+
+#ifdef NON_MATCHING
+// 0x001E6020: 185 lines of 516, ours has 2 more: the saved registers of the three counters are in another order and the game keeps the
+// count of active rows of the loop that clears the steps for the next two. Tried 27 forms: order of the locals, tests as jumps, the count as a local.
+// Solves the rows one after another: pushes the next row until its acceleration is gone, moving the others between the
+// active ones and the ones at rest as they reach zero. Says if it got to the end.
+int SolveRows1E6020(void *self)
+{
+    UnkSolver1E6020 *arg0 = (UnkSolver1E6020 *)self;
+    int wait = 7;
+    int same = 0;
+    int tries = 0;
+    f32 eps = arg0->mEps00;
+    int small = 0;
+    while (1)
+    {
+        if (same != 0)
+            tries++;
+        if (tries > 250)
+            return 0;
+        if (wait != 0)
+        {
+            wait--;
+        }
+        else if (func_001E5410(arg0) != 0)
+        {
+            wait = 7;
+        }
+        else
+        {
+        again:
+            tries++;
+            if (tries > 250)
+                return 0;
+            small = 0;
+            if (SolveActiveRows1E7670((UnkSolver1E7670 *)arg0) == 0)
+                return 0;
+            wait = 7;
+        }
+        if (arg0->mDone4C >= arg0->mCount3C)
+            return 1;
+        int row = arg0->mOrder34[arg0->mDone4C];
+        int broken = arg0->mBroken68;
+        if (broken > 0)
+        {
+            if (broken != 1 || same == 0)
+            {
+                arg0->mBroken68 = 1;
+            }
+            else
+            {
+                func_001E5EE0((UnkObj1E5EE0 *)arg0);
+                if (FactorRows1E6020(arg0) == broken)
+                    arg0->mBroken68 = 0;
+            }
+        }
+        int hit;
+        f32 accel = arg0->mAccel24[row];
+        if (fabsf(accel) < eps)
+        {
+            f32 force = fabsf(arg0->mForce1C[row]);
+            hit = arg0->mDone4C;
+            if (force < eps)
+                goto rest;
+            goto join;
+        }
+        if (accel < 0.0f)
+            goto push;
+        goto rest;
+    push:
+        if (SolveChange1E6960((UnkSolver1E6960 *)arg0) == 0)
+            goto again;
+        {
+            arg0->mChange20[row] = 1.0f;
+            int i;
+            for (i = arg0->mActive44; i < arg0->mCount3C; i++)
+            {
+                int *order = arg0->mOrder34;
+                int at = order[i];
+                f32 *line = arg0->mMatrixBC + at * arg0->mStride40;
+                f32 sum = 0.0f;
+                for (int j = 0; j < arg0->mActive44; j++)
+                    sum += arg0->mChange20[order[j]] * line[order[j]];
+                arg0->mStep28[at] = sum + line[order[arg0->mDone4C]];
+            }
+            for (i = 0; i < arg0->mActive44; i++)
+                arg0->mStep28[arg0->mOrder34[i]] = 0.0f;
+            int active = arg0->mActive44;
+            f32 step;
+            f32 limit = arg0->mLimit0C;
+            f32 need = -arg0->mAccel24[row];
+            f32 rate = arg0->mStep28[row];
+            hit = -1;
+            if (need < rate * limit)
+            {
+                step = need / rate;
+                hit = arg0->mDone4C;
+            }
+            else
+                step = 1e20f;
+            for (i = 0; i < active; i++)
+            {
+                int at = arg0->mOrder34[i];
+                f32 change = arg0->mChange20[at];
+                if (change < -eps)
+                {
+                    f32 force = arg0->mForce1C[at];
+                    f32 t = -force / change;
+                    if (fabsf(t) < eps && force < eps)
+                    {
+                        hit = i;
+                        step = t;
+                        goto found;
+                    }
+                    if (t < step + eps)
+                    {
+                        step = t;
+                        hit = i;
+                    }
+                }
+            }
+            for (i = active; i < arg0->mDone4C; i++)
+            {
+                int at = arg0->mOrder34[i];
+                f32 rate = arg0->mStep28[at];
+                if (rate < -arg0->mEps00)
+                {
+                    f32 t = -arg0->mAccel24[at] / rate;
+                    if (t < step - eps)
+                    {
+                        step = t;
+                        hit = i;
+                    }
+                }
+            }
+            if (step < 0.0f)
+                step = 0.0f;
+            if (hit < 0)
+                return 0;
+        found:
+            if (step > limit)
+                goto again;
+            if (step < arg0->mEps00)
+            {
+                small++;
+                if (small > (arg0->mCount3C >> 1) + 2)
+                    goto again;
+            }
+            else
+                small = 0;
+            func_001E6830((UnkObj1E6830 *)arg0, step);
+            same = 1;
+            if (hit < arg0->mActive44)
+            {
+                arg0->mForce1C[arg0->mOrder34[hit]] = 0.0f;
+                arg0->mActive44--;
+                SwapIndices1EA3E0((UnkObj1E5EE0 *)arg0, arg0->mActive44, hit);
+                if (arg0->mBroken68 == 0)
+                {
+                    if (func_001E8B50(arg0->mSmall6C, hit) != 1)
+                        arg0->mBroken68 = 2;
+                }
+                else
+                    arg0->mRows94--;
+                continue;
+            }
+            if (hit < arg0->mDone4C)
+            {
+                if (step > arg0->mEps00)
+                    arg0->DropWeak();
+                arg0->mAccel24[arg0->mOrder34[hit]] = 0.0f;
+                SwapIndices1EA3E0((UnkObj1E5EE0 *)arg0, arg0->mActive44, hit);
+                arg0->mActive44++;
+                AddLastActive1E5DA8((UnkSolver1E5DA8 *)arg0);
+                continue;
+            }
+        }
+    join:
+        arg0->DropWeak();
+        {
+            int at = arg0->mOrder34[hit];
+            arg0->mAccel24[at] = 0.0f;
+            if (arg0->mForce1C[at] < arg0->mAccel24[at])
+                arg0->mForce1C[at] = arg0->mAccel24[at];
+            SwapIndices1EA3E0((UnkObj1E5EE0 *)arg0, arg0->mActive44, hit);
+            arg0->mDone4C++;
+            arg0->mActive44++;
+            if (arg0->mDone4C < arg0->mCount3C)
+                AddLastActive1E5DA8((UnkSolver1E5DA8 *)arg0);
+            else
+                wait = 0;
+        }
+        continue;
+    rest:
+        {
+            int at = arg0->mOrder34[arg0->mDone4C];
+            arg0->mForce1C[at] = 0.0f;
+            same = 0;
+            if (arg0->mAccel24[at] < arg0->mForce1C[at])
+                arg0->mAccel24[at] = arg0->mForce1C[at];
+            arg0->mDone4C++;
+            if (arg0->mDone4C >= arg0->mCount3C)
+                wait = 0;
+        }
+    }
+}
+#endif

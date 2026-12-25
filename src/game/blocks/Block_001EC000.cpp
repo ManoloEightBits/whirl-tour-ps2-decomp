@@ -953,7 +953,7 @@ void func_001EE408(char *arg0, char *arg1)
 // `volatile` store in the list constructor gives the game's address registers, its natural form is not known.
 extern "C" char *MakeContact1EB550(int, int *, int *, int, int);
 extern "C" char *func_001E25E0__FP9Obj1E1DA8ii(int, void *, void *);
-extern "C" void func_001EDB18(char *, void *, void *, f32);
+extern "C" void SolveImpact1EDB18(char *, void *, void *, f32);
 extern "C" void func_001EDD00__FPcT0iT0T0(void *, void *, int, void *, void *);
 extern "C" void ActionFree20A0E8__FPv(void *);
 extern "C" void func_001DCC40__FP12UnkObj1DCC40i(void *, void *);
@@ -1051,7 +1051,7 @@ void func_001ED398(void *arg0Ptr, void *arg1Ptr, void *arg2Ptr)
     VuVec t;
     f32 beforeA = Energy1ED398(ca, t);
     f32 beforeB = Energy1ED398(cb, t);
-    func_001EDB18(contact, &start, next, speed);
+    SolveImpact1EDB18(contact, &start, next, speed);
     VuVec dir;
     VuCopy(&dir, contact + 0x10);
     if ((int)(*(u64 *)b >> 2) & 3)
@@ -1238,7 +1238,7 @@ void func_001EEC20(char *arg0)
 }
 
 extern "C" f32 data_0027B830;
-extern "C" void func_001EDB18(char *, void *, void *, f32);
+extern "C" void SolveImpact1EDB18(char *, void *, void *, f32);
 
 struct UnkState1EE070
 {
@@ -1298,7 +1298,7 @@ int SolveWorstContact1EE070(void *self)
     char *cores[2];
     int one = 1;
     (*(u16 *)(*(char **)(worst + 0x40) + 0x52))++;
-    func_001EDB18(*(char **)(worst + 0x40), cores, worst, *(f32 *)(*(char **)(worst + 0x40) + 0x58));
+    SolveImpact1EDB18(*(char **)(worst + 0x40), cores, worst, *(f32 *)(*(char **)(worst + 0x40) + 0x58));
     for (int i = 1; i >= 0; i--)
     {
         core = cores[i];
@@ -1740,4 +1740,83 @@ extern "C" void PushSide1EED38(UnkPush1EED38 *arg0, const void *push, int side)
     func_001D9490__FPcPCvN21PvP5VuVec(arg0->mCore100[side], arg0->mAt108[side], &local, push, &arg0->mTurnStep90[side], &arg0->mSpeedStep70[side]);
     AddTo1EED38(&arg0->mSpeed30[side], &arg0->mSpeedStep70[side]);
     AddTo1EED38(&arg0->mTurn50[side], &arg0->mTurnStep90[side]);
+}
+
+extern "C" int func_001EEBB8__Fi(void *);
+extern "C" void func_001EE408__FPcT0(void *, void *);
+extern "C" void func_001EC270(void *, void *, int, int, f32);
+
+static inline f32 Cos1EDB18(f32 x)
+{
+    f32 one = 1.0f;
+    f32 a = func_001B1750__Fff(x);
+    f32 s = a * a;
+    return one - s * 0.5f + s * 0.041666668f * s;
+}
+
+struct UnkImpact1EDB18
+{
+    char pad00[0xE0];
+    int mSlidesE0;
+    char padE4[0x1C];
+    char *mCoreA100;
+    char *mCoreB104;
+    void *mMatrixA108;
+    void *mMatrixB10C;
+    f32 mBounce110;
+    f32 mCos114;
+    f32 mSin118;
+    const f32 *mNormal11C;
+    const void *mAt120;
+    char pad124[0xC];
+};
+
+// Solves the impact at a contact: sets up its two cores, the normal seen from the first one and the cone of the friction.
+extern "C" void SolveImpact1EDB18(char *arg0, void *start, void *next, f32 speed)
+{
+    UnkImpact1EDB18 s;
+    f32 normal[4];
+    func_001EEBB8__Fi(&s);
+    if (*(char **)(arg0 + 0x74) == 0)
+    {
+        s.mCoreA100 = *(char **)(*(char **)(arg0 + 0x34) + 0x9C);
+        s.mCoreB104 = *(char **)(arg0 + 0x70);
+        s.mMatrixA108 = arg0 + 0xB0;
+        s.mMatrixB10C = arg0 + 0xA0;
+        f32 x = -*(f32 *)arg0;
+        f32 y = -*(f32 *)(arg0 + 4);
+        f32 z = -*(f32 *)(arg0 + 8);
+        normal[0] = x;
+        normal[1] = y;
+        normal[2] = z;
+        s.mNormal11C = normal;
+    }
+    else
+    {
+        s.mCoreA100 = *(char **)(arg0 + 0x70);
+        if (s.mCoreA100 == 0)
+            s.mCoreA100 = *(char **)(*(char **)(arg0 + 0x30) + 0x9C);
+        s.mCoreB104 = *(char **)(arg0 + 0x74);
+        s.mMatrixA108 = arg0 + 0xA0;
+        s.mMatrixB10C = arg0 + 0xB0;
+        s.mNormal11C = (const f32 *)arg0;
+    }
+    s.mAt120 = arg0 + 0x10;
+    s.mBounce110 = *(f32 *)(arg0 + 0x60);
+    s.mSlidesE0 = 0;
+    if (*(int *)(s.mCoreA100 + 0x10) != 0 || *(int *)(s.mCoreB104 + 0x10) != 0)
+    {
+        f32 f = 0.0f;
+        s.mCos114 = Cos1EDB18(f);
+        s.mSin118 = f;
+    }
+    else
+    {
+        f32 f = *(f32 *)((char *)next + 0x44) * (sqrtf(s.mBounce110) + 1.0f);
+        s.mCos114 = Cos1EDB18(f);
+        s.mSin118 = s.mCos114 * f;
+        if (*(u8 *)((char *)next + 0x34) != 0)
+            func_001EE408__FPcT0(&s, next);
+    }
+    func_001EC270(&s, start, 1, *(s16 *)(arg0 + 0x52), speed);
 }

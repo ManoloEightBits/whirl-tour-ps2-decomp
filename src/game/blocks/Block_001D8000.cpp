@@ -2636,3 +2636,155 @@ void DampCore1D8E40(int core, f32 time)
     }
 }
 #endif
+
+extern "C" void *func_0020D790__FPvi(void *, int);
+extern "C" void *InitHashStore20DD48__FP16VHashStore20DD48i(void *, int);
+extern "C" void *InitBuoyancyController221158__FP12UnkObj221158iP14UnkSub221158_8(void *, void *, void *);
+extern "C" void func_0020DF10__FPvN20i(void *, void *, void *);
+extern "C" void IVP_VHash_Slot2_0020D930__FPv(void *, int);
+extern "C" char data_002AA000[], data_002AA020[], data_002AA040[], data_002AA060[], data_002AA150[], data_002AA170[], data_002AA2F8[];
+
+struct UnkSetListener1DB200
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2(void *set);
+};
+
+struct UnkVecBase1DB200
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    UnkVecBase1DB200()
+    {
+        mCap00 = 0;
+        mCount02 = 0;
+    }
+};
+
+struct UnkVec1DB200 : UnkVecBase1DB200
+{
+    UnkVec1DB200() { mData04 = 0; }
+    ~UnkVec1DB200()
+    {
+        if (mData04 != (void **)(this + 1))
+        {
+            if (mData04 != 0)
+                ActionFree20A0E8__FPv(mData04);
+            mData04 = 0;
+            mCap00 = 0;
+        }
+        mCount02 = 0;
+    }
+    int Count() { return mCount02; }
+    void *At(int i) { return mData04[i]; }
+    void Add(void *item)
+    {
+        if (mCount02 >= mCap00)
+            GrowPtrVec20D0B0(this);
+        mData04[mCount02] = item;
+        mCount02++;
+    }
+};
+
+struct UnkEntry1DB200
+{
+    int mKey00;
+    void *mItem04;
+};
+
+struct UnkHash1DB200
+{
+    int mMask00;
+    int mCount04;
+    UnkEntry1DB200 *mTable08;
+    void *mVt0C;
+
+    UnkHash1DB200(int size) { func_0020D790__FPvi(this, size); }
+    ~UnkHash1DB200() { IVP_VHash_Slot2_0020D930__FPv(this, 2); }
+};
+
+struct UnkWalk1DB200
+{
+    int mAt00;
+
+    UnkWalk1DB200(UnkHash1DB200 *set) { mAt00 = set->mMask00; }
+    void *Next(UnkHash1DB200 *set)
+    {
+        while (1)
+        {
+            int at = mAt00;
+            if (at < 0)
+                return 0;
+            mAt00 = at - 1;
+            void *item = set->mTable08[at].mItem04;
+            if (item != 0)
+                return item;
+        }
+    }
+};
+
+#define SET_1DB200(NAME, BASE, ACTIVE)                                                                        \
+    struct NAME##Hash : UnkHash1DB200                                                                         \
+    {                                                                                                         \
+        NAME##Hash(int size) : UnkHash1DB200(size) { mVt0C = ACTIVE; }                                        \
+        ~NAME##Hash() { mVt0C = BASE; }                                                                       \
+    };                                                                                                        \
+    struct NAME : NAME##Hash                                                                                  \
+    {                                                                                                         \
+        UnkVec1DB200 mListeners10;                                                                            \
+                                                                                                              \
+        NAME(int size) : NAME##Hash(size) {}                                                                  \
+        ~NAME()                                                                                               \
+        {                                                                                                     \
+            mVt0C = ACTIVE;                                                                                   \
+            for (int i = mListeners10.Count() - 1; i >= 0; i--)                                               \
+                ((UnkSetListener1DB200 *)mListeners10.At(i))->Slot2(this);                                    \
+        }                                                                                                     \
+    }
+
+SET_1DB200(UnkCoreSet1DB200, data_002AA150, data_002AA000);
+SET_1DB200(UnkObjectSet1DB200, data_002AA170, data_002AA020);
+SET_1DB200(UnkMindistSet1DB200, data_002AA060, data_002AA040);
+
+struct UnkStore1DB200
+{
+    char pad00[0x14];
+
+    UnkStore1DB200(int size) { InitHashStore20DD48__FP16VHashStore20DD48i(this, size); }
+};
+
+// The attacher that gives every core of a set its buoyancy controller.
+struct UnkAttacherBase1DB200
+{
+    void *mVt00;
+
+    UnkAttacherBase1DB200() { mVt00 = data_002AA2F8; }
+};
+
+struct UnkAttacher1DB200 : UnkAttacherBase1DB200
+{
+    UnkStore1DB200 mStore04;
+    UnkCoreSet1DB200 *mSet18;
+
+    UnkAttacher1DB200(UnkCoreSet1DB200 *set) : mStore04(16)
+    {
+        mSet18 = set;
+        UnkWalk1DB200 walk(mSet18);
+        void *core;
+        while ((core = walk.Next(mSet18)) != 0)
+            func_0020DF10__FPvN20i(&mStore04, core, InitBuoyancyController221158__FP12UnkObj221158iP14UnkSub221158_8(__builtin_new(0x40), this, core));
+        mSet18->mListeners10.Add(this);
+    }
+};
+
+// Uses one of each kind of set, and an attacher over no set at all. Nothing calls it.
+extern "C" void UseSets1DB200()
+{
+    UnkCoreSet1DB200 cores(16);
+    UnkObjectSet1DB200 objects(16);
+    UnkMindistSet1DB200 pairs(16);
+    new UnkAttacher1DB200(0);
+}
