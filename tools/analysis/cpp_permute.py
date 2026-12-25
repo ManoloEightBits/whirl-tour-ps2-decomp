@@ -3,7 +3,7 @@
 
 Usage:
   cpp_permute.py run [--min-diffs N] [--max-diffs N] [--file SUBSTR] [--only NAME|ADDR ...] [--seconds S]
-                     [--per-func S] [--groups] [--loops] [--resume] [-w WORKERS] [--seed N]
+                     [--per-func S] [--groups] [--loops] [--resume] [--patience S] [-w WORKERS] [--seed N]
   cpp_permute.py report
   cpp_permute.py apply [--matches] NAME|ADDR ... | --all
   cpp_permute.py simplify [-w WORKERS] [NAME|ADDR ...]
@@ -14,12 +14,14 @@ brings the code closer to the game. Unlike decomp-permuter it works on the repos
 references) with the exact build of verify.py. The file is cut down to the function and the declarations it needs,
 and many candidates (renamed copies) go in one compilation: thousands per second instead of tens. Nothing in src/ changes: the best body of each function goes to
 <work>/cpp_permute/<ADDR>.json. `apply` writes the bodies that beat the current one into src/ (--matches: only the exact
-ones); then run unwrap_nonmatching.py on the matches. A rewrite may change what the code does until it matches,
+ones); then run unwrap_nonmatching.py on the matches. A body that drops a call, a store or an operation that the one in src/ has
+scores worse (missing()), but a rewrite may still change what the code does until it matches,
 so read a body that is only "better" before keeping it. `simplify` cleans the exact matches that were applied: it undoes
 every change that the match does not need (temporaries, do/while(0), reversed operands, moved lines) and writes the
 result into src/. What is left (`tmpN`, `__typeof__`) needs a name and a type by hand.
 """
 import argparse
+import collections
 import concurrent.futures
 import difflib
 import json
@@ -36,6 +38,7 @@ import rank_nonmatching
 import verify
 
 OUT = wp.WORK / 'cpp_permute'
+METRIC = 2  # of the scores stored: 2 since missing() counts; a result of an older one gives way
 IDENT = r'[A-Za-z_]\w*'
 TYPE = r'(?:(?:const|unsigned|signed|volatile|struct) )*%s(?: (?:int|long|short|char))?(?: ?\*+)? ?' % IDENT
 DECL = re.compile(r'^(\s*)(%s)(?<![\w])(%s) = (.+);$' % (TYPE, IDENT))
@@ -57,8 +60,12 @@ def cut_source(text, symbol):
                 and i + 1 < len(lines) and lines[i + 1].rstrip() == '{'
                 and not re.match(r'(inline|static|template|struct|class|union|typedef|asm|enum|DEFINE)', line)
                 and ' inline ' not in line):
-            j = i + 2
-            while j < len(lines) and lines[j].rstrip() != '}':
+            j, depth = i + 1, 0  # count the braces: a block of the body may close in the first column
+            while j < len(lines):
+                code = re.sub(r"'(?:\\.|[^'\\])'|\"(?:\\.|[^\"\\])*\"|//.*", '', lines[j])
+                depth += code.count('{') - code.count('}')
+                if depth <= 0:
+                    break
                 j += 1
             if j < len(lines) and not any(l.startswith('#') for l in lines[i:j]):
                 if '::' not in line.split('(')[0] and ' : ' not in line:
@@ -74,6 +81,10 @@ def cut_source(text, symbol):
             opened += 1
         elif re.match(r'\s*#\s*endif', line):
             opened -= 1
+    signature, body = func.split('{', 1)
+    name = diff_func.qualified_name(symbol)
+    if '::' not in name and re.search(r'\b%s\(' % re.escape(name), body) and ' : ' not in signature:
+        head += signature.rstrip() + ';\n'  # it calls itself, and the candidates have other names
     return head, func, '\n' + '#endif\n' * opened
 
 
@@ -436,9 +447,116 @@ def m_chain(lines, rng):
     return lines[:i] + new + lines[j:]
 
 
+def m_empty_loop(lines, rng):
+    """A loop that never repeats, what is left of some inline functions, before a statement."""
+    st = statements(lines)
+    if not st:
+        return None
+    i = rng.choice(st)[0]
+    if BARE_DECL.match(lines[i]):
+        return None
+    return lines[:i] + [indent_of(lines[i]) + rng.choice(EMPTY_LOOPS)] + lines[i:]
+
+
+def m_sink(lines, rng):
+    """`T p = v;` before a loop that uses p -> `T p;` and `p = v;` as the first statement of the loop."""
+    hits = []
+    for i, l in enumerate(lines):
+        m = DECL.match(l)
+        if not m or m.group(2).split()[0] in KEYWORDS:
+            continue
+        for k in range(i + 1, min(len(lines) - 1, i + 9)):
+            if re.match(r'\s*(for|while) \(.*\)$', lines[k]) and lines[k + 1].strip() == '{' and re.search(r'\b%s\b' % m.group(3), '\n'.join(lines[k + 2:])):
+                hits.append((i, m, k))
+                break
+    if not hits:
+        return None
+    i, m, k = rng.choice(hits)
+    word = re.compile(r'\b%s\b' % m.group(3))
+    if any(word.search(l) for l in lines[i + 1:k + 1]) or re.search(r'\b%s\s*(=[^=]|\+\+|--|[-+]=)|(\+\+|--)%s\b' % (m.group(3), m.group(3)), '\n'.join(lines[i + 1:])):
+        return None
+    return (lines[:i] + ['%s%s%s;' % (m.group(1), m.group(2), m.group(3))] + lines[i + 1:k + 2]
+            + ['%s    %s = %s;' % (indent_of(lines[k + 1]), m.group(3), m.group(4))] + lines[k + 2:])
+
+
+def m_index(lines, rng):
+    """A pointer that is only read or written through `*p++` or `*++p` -> an index into the array."""
+    hits = []
+    for i, l in enumerate(lines):
+        m = DECL.match(l)
+        if not m or not m.group(2).rstrip().endswith('*'):
+            continue
+        rest, name = '\n'.join(lines[i + 1:]), m.group(3)
+        steps = len(re.findall(r'\*%s\+\+|\*\+\+%s\b' % (name, name), rest))
+        if steps and steps == len(re.findall(r'\b%s\b' % name, rest)):
+            hits.append((i, m))
+    if not hits:
+        return None
+    i, m = rng.choice(hits)
+    n, base = fresh(lines), '((%s)(%s))' % (m.group(2).strip(), m.group(4))
+    rest = '\n'.join(lines[i + 1:])
+    rest = re.sub(r'\*%s\+\+' % m.group(3), lambda _: '%s[%s++]' % (base, n), rest)
+    rest = re.sub(r'\*\+\+%s\b' % m.group(3), lambda _: '%s[++%s]' % (base, n), rest)
+    return lines[:i] + ['%s%s %s = 0;' % (m.group(1), rng.choice(('int', 'short')), n)] + rest.split('\n')
+
+
+def m_inline_one(lines, rng):
+    """Repeat the value of a local in one of its uses, the local stays."""
+    decl = [(i, DECL.match(l)) for i, l in enumerate(lines)]
+    decl = [(i, m) for i, m in decl if m and m.group(2).split()[0] not in KEYWORDS and not re.search(r'\w\(|\+\+|--', m.group(4))]
+    if not decl:
+        return None
+    i, m = rng.choice(decl)
+    name = m.group(3)
+    if re.search(r'(?<!&)&%s\b|\b%s\s*(=[^=]|\+\+|--|[-+*/&|]=)|(\+\+|--)%s\b' % (name, name, name), '\n'.join(lines[i + 1:])):
+        return None
+    uses = [k for k in range(i + 1, len(lines)) if re.search(r'\b%s\b' % name, lines[k])]
+    if len(uses) < 2:
+        return None
+    k = rng.choice(uses)
+    return lines[:k] + [re.sub(r'\b%s\b' % name, lambda _: '(%s)' % m.group(4), lines[k], count=1)] + lines[k + 1:]
+
+
+def m_shift(lines, rng):
+    """`a * 8` <-> `a << 3`."""
+    pat = re.compile(r'(%s) (\*|<<) (\d+)(?![\w.])' % ATOM)
+    hits = [(i, m) for i, l in enumerate(lines) for m in pat.finditer(l)
+            if m.group(2) == '<<' and int(m.group(3)) < 16 or int(m.group(3)) in (2, 4, 8, 16, 32, 64)]
+    if not hits:
+        return None
+    i, m = rng.choice(hits)
+    n = int(m.group(3))
+    text = '(%s * %d)' % (m.group(1), 1 << n) if m.group(2) == '<<' else '(%s << %d)' % (m.group(1), n.bit_length() - 1)
+    return lines[:i] + [lines[i][:m.start()] + text + lines[i][m.end():]] + lines[i + 1:]
+
+
+def m_ternary(lines, rng):
+    """`if (c) x = a; else x = b;` <-> `x = (c) ? a : b;`"""
+    hits = []
+    for i, l in enumerate(lines):
+        m = re.match(r'^(\s*)([^=;?]+?) = \((.+?)\) \? (.+?) : (.+);$', l)
+        if m and not DECL.match(l) and m[3].count('(') == m[3].count(')') and '?' not in m[4] + m[5]:
+            ind = m[1]
+            hits.append((i, i + 1, ['%sif (%s)' % (ind, m[3]), '%s    %s = %s;' % (ind, m[2], m[4]), ind + 'else', '%s    %s = %s;' % (ind, m[2], m[5])]))
+        m = re.match(r'^(\s*)if \((.+)\)$', l)
+        if not m:
+            continue
+        flat = [x for x in lines[i + 1:i + 9] if x.strip() not in ('{', '}')][:3]
+        if len(flat) == 3 and flat[1].strip() == 'else':
+            a, b = (re.match(r'^\s*([^=;]+?) = ([^=;]+);$', x) for x in (flat[0], flat[2]))
+            end = block_end(lines, i)
+            if a and b and a[1] == b[1] and end and len([x for x in lines[i + 1:end] if x.strip() not in ('{', '}')]) == 3:
+                hits.append((i, end, ['%s%s = (%s) ? %s : %s;' % (m[1], a[1], m[2], a[2], b[2])]))
+    if not hits:
+        return None
+    i, j, text = rng.choice(hits)
+    return lines[:i] + text + lines[j:]
+
+
 MUTATORS = [(m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
             (m_split_decl, 3), (m_type, 2), (m_commute, 4), (m_compare, 3), (m_if_else, 2), (m_loop, 2), (m_compound, 2),
-            (m_paren, 2), (m_chain, 1)]
+            (m_paren, 2), (m_chain, 1), (m_empty_loop, 1), (m_sink, 2), (m_index, 1), (m_inline_one, 2), (m_shift, 1),
+            (m_ternary, 2)]
 
 
 def block_of(lines, i):
@@ -479,12 +597,12 @@ def scoped(lines):
     return True
 
 
-def mutate(body, rng):
+def mutate(body, rng, check=scoped):
     lines = body.split('\n')
     for _ in range(rng.choice([1, 1, 1, 2, 2, 3])):
         for _ in range(12):
             new = rng.choices([m for m, _ in MUTATORS], [w for _, w in MUTATORS])[0](lines, rng)
-            if new and new != lines and scoped(new):
+            if new and new != lines and check(new):
                 lines = new
                 break
     return '\n'.join(lines)
@@ -512,6 +630,28 @@ def score_words(ours, diffs, length, theirs):
         else:
             cost += 3 * max(i2 - i1, j2 - j1)
     return max(1, min(straight, cost + 2))
+
+
+STORES = {40, 41, 43, 57, 63, 31}  # sb, sh, sw, swc1, sd, sq
+
+
+def work_of(words):
+    """How often the code calls each function, stores (not in the stack) and does each float or multiply operation."""
+    out = collections.Counter()
+    for w in words:
+        op = w >> 26
+        if op == 3:
+            out[w] += 1
+        elif op == 0 and w & 63 in (9, 24, 25, 26, 27) or op == 17 and w >> 21 & 31 == 16 and w & 63 in (0, 1, 2, 3, 4, 5, 7, 22, 28, 29):
+            out['f', op, w & 63] += 1
+        elif op in STORES and w >> 21 & 31 != 29:
+            out['store'] += 1
+    return out
+
+
+def missing(ours, theirs):
+    """Calls, stores and operations of the game that our code does not do."""
+    return sum((work_of(theirs) - work_of(ours)).values())
 
 
 def words_of(obj_path, wanted_names, address, game, base, addresses):
@@ -561,13 +701,21 @@ class Bench:
         self.body = self.text[self.open + 1:self.close].strip('\n')
         self.signature = self.text[self.start:self.open]
         self.head, _, self.tail = cut_source(self.text, self.symbol)
+        self.lost = None
         name = diff_func.qualified_name(self.symbol)
         # Several candidates fit in one compilation when the function can be renamed: a free function.
-        self.name = name if '::' not in name and '__F' in self.symbol and 'extern "C"' not in self.signature else None
+        self.name = name if '::' not in name and ('__F' in self.symbol and 'extern "C"' not in self.signature or name == self.symbol) else None
+        if self.name == self.symbol and 'extern "C"' not in self.signature:
+            self.signature = 'extern "C" ' + self.signature
 
     def score(self, words):
         ours, diffs = words
-        return score_words(ours, diffs, self.length, self.theirs), len(diffs) + abs(len(ours) - self.length)
+        lost = missing(ours, self.theirs)
+        if self.lost is None:
+            self.lost = lost  # the body in src/, scored first
+        # A body that comes closer by dropping a call, a store or an operation leads nowhere.
+        fine = 4 * max(0, lost - self.lost) if diffs or len(ours) != self.length else 0
+        return score_words(ours, diffs, self.length, self.theirs) + fine, len(diffs) + abs(len(ours) - self.length)
 
     def whole(self, body):
         """Score in the complete file, the build that counts."""
@@ -617,8 +765,8 @@ def search(row, args, game, base, addresses, work, stop_at):
     rng = random.Random('%s/%s' % (args.seed, row['sym']))
     bench = Bench(row, args, game, base, addresses, work)
     body, first = bench.body, bench.whole(bench.body)
-    if not scoped(body.split('\n')):
-        return dict(row, error='scoped() rejects the body itself, so no rewrite of it would be tried')
+    # A body that scoped() already rejects (a local set only in a branch) is searched without that check.
+    check = scoped if scoped(body.split('\n')) else lambda lines: True
     cut = bench.batch([body])[0]
     if cut is None or cut != first:
         return dict(row, error='the cut-down file gives other code (%s, whole file %s)' % (cut, first))
@@ -626,19 +774,20 @@ def search(row, args, game, base, addresses, work, stop_at):
     pool, seen, tries, errors = [(first[0], body)], {body}, 0, 0
     best = (first[0], first[1], body)
     saved = stored(row['addr']) if args.resume else None
-    if saved and saved['old'] == body and saved['score'] < first[0] and scoped(saved['body'].split('\n')):
+    if saved and saved['old'] == body and saved['body'] != body and check(saved['body'].split('\n')):
         again = bench.whole(saved['body'])
         if again[0] < first[0]:
             best = (again[0], again[1], saved['body'])
             pool.insert(0, (again[0], saved['body']))
             seen.add(saved['body'])
     end = min(stop_at, time.time() + args.per_func)
-    while best[0] and time.time() < end:
+    last = time.time()
+    while best[0] and time.time() < min(end, last + args.patience):
         cands, spins = [], 0
         while len(cands) < size and spins < size * 20:
             spins += 1
             try:
-                cand = mutate(rng.choice(pool)[1], rng)
+                cand = mutate(rng.choice(pool)[1], rng, check)
             except (IndexError, ValueError):
                 continue
             if cand not in seen and len(cand) < 3 * len(body) + 400:
@@ -653,6 +802,7 @@ def search(row, args, game, base, addresses, work, stop_at):
                 continue
             if s[0] < best[0] or s[0] == best[0] and len(cand) < len(best[2]):
                 if s[0] or bench.whole(cand)[0] == 0:
+                    last = time.time() if s[0] < best[0] else last
                     best = (s[0], s[1], cand)
             if s[0] <= pool[0][0] + 1 or rng.random() < 0.02 and s[0] <= pool[0][0] + 6:
                 pool.append((s[0], cand))
@@ -804,6 +954,12 @@ def group_search(row, args, game, base, addresses, work, stop_at):
     end = min(stop_at, time.time() + args.per_func)
     best, seen, tries, errors = (first[0], first[1], body), {body}, 0, 0
     beam, todo = [(first[0], body)], ['\n'.join(unwrap_all(body.split('\n')))]
+    saved = stored(row['addr']) if args.resume else None
+    if saved and saved['old'] == body and saved['body'] != body:
+        again = bench.whole(saved['body'])
+        if again[0] < first[0]:
+            best = (again[0], again[1], saved['body'])
+            beam.append((again[0], saved['body']))
     while best[0] and time.time() < end:
         for _, b in beam:
             todo += (loop_candidates(b) if args.loops else []) + (group_candidates(b) if args.groups else [])
@@ -938,10 +1094,10 @@ def note(res, done):
     old = stored(res['addr'])
     if old and old.get('old') != res['old']:
         old = None
-    if not old or res['score'] <= old['score']:
+    if not old or old.get('metric') != METRIC or res['score'] <= old['score']:
         path = OUT / ('%08X.json' % res['addr'])
         part = path.with_suffix('.tmp%d' % os.getpid())
-        part.write_text(json.dumps(res, indent=1))
+        part.write_text(json.dumps(dict(res, metric=METRIC), indent=1))
         os.replace(part, path)
     res['new'] = res['score'] < min(res['first_score'], old['score'] if old else res['first_score'])
     done.append(res)
@@ -1163,7 +1319,9 @@ def main():
     p.add_argument('--loops', action='store_true',
                    help='the same with loops: ones that never repeat at every place, and each loop in its other forms (with --groups, both)')
     p.add_argument('--resume', action='store_true',
-                   help='random search only: start from the body in src/ and from the best one stored for it')
+                   help='start from the body in src/ and from the best one stored for it')
+    p.add_argument('--patience', type=int, default=10 ** 6, metavar='S',
+                   help='random search: leave a function after S seconds without a better body, so that --per-func can be long')
     p.add_argument('--per-func', type=int, default=20, help='seconds per function (default 20)')
     p.add_argument('-w', '--workers', type=int, default=max(2, (os.cpu_count() or 4) * 5 // 8))
     p.add_argument('--batch', type=int, default=40, help='candidates per compilation (default 40; methods always go one by one)')

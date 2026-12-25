@@ -7,6 +7,7 @@ Usage:
 import contextlib
 import io
 import subprocess
+import random
 import sys
 import tempfile
 import unittest
@@ -137,6 +138,25 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(lines[1:4], ['.p2align 3', 'nop', '$L428:'])
         other = verify.mtc1_pair_nops('\tli.s\t$f3,-3.5e0\n\t.p2align 3\n$L428:\n\tc.lt.s\t$f0,$f1\n')
         self.assertNotIn('nop', other)
+
+    def test_permuter_cut_counts_braces(self):
+        """A block that closes in the first column does not end the function, and a function that calls itself is declared."""
+        text = 'int f(int a)\n{\n{\n    a++;\n}\n    return a;\n}\n\nvoid g(int b)\n{\n    g(b - 1);\n}\n'
+        head, func, _ = cpp_permute.cut_source(text, 'g__Fi')
+        self.assertEqual(head.split(), 'int f(int a); void g(int b);'.split())
+        self.assertIn('g(b - 1);', func)
+
+    def test_permuter_counts_lost_work(self):
+        call, store, stack, add = 0x0C040000, 0xAC820000, 0xAFA20000, 0x46010000
+        self.assertEqual(cpp_permute.missing([call, store, add], [call, store, add]), 0)
+        self.assertEqual(cpp_permute.missing([store], [call, store, add, stack]), 2)
+
+    def test_permuter_new_rewrites(self):
+        rng = random.Random(1)
+        body = ['    s8 *out = a->m;', '    for (int i = 0; i < 3; i++)', '    {', '        *out++ = i;', '    }']
+        self.assertIn('((s8 *)(a->m))[tmp1++] = i;', cpp_permute.m_index(body, rng)[3])
+        body = ['    u8 *p = (u8 *)a + 8;', '    while (n--)', '    {', '        p[n] = 0;', '    }']
+        self.assertEqual(cpp_permute.m_sink(body, rng)[3], '        p = (u8 *)a + 8;')
 
     def test_permuter_keeps_the_better_result(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(cpp_permute, 'OUT', Path(folder)), \

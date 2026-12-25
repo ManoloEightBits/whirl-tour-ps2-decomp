@@ -436,8 +436,14 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
          - `0x0019F738` and `0x00150AE0` have the same cause: the game takes more constants out of the loop, so its loop has fewer instructions before that pass.
          - Name sweep the same day: 94 functions named from their bodies (1,684 to 1,599 matched ones left with an address name).
          - Next: the big physics functions `0x00223670`, `0x001EC270`, `0x001D47F0` and `0x00216A38`.
-     54. `cpp_permute.py` says "the cut-down file gives other code (None, ...)" for `0x001521C8`, `0x00239168`, `0x00239DE0`,
-        `0x0022A7D8` and `0x0023B4C8`, so it does not search them. Cause unknown.
+     54. **Look back at the long searches (2026-12-25):** the first one gave 19 new matches, the second 3 in 5.4 hours: the same rewrites on the same functions.
+         Matches come from every distance up to 45 lines; over that, 1 or 2. Changes made before the third search:
+         - `cut_source()` counts braces and declares a function that calls itself: 15 functions left out until now are searched, and 7 more that `scoped()` refused.
+         - Bodies that come closer by dropping a call or a store score worse: `0x00148C68`, `0x00150AE0` and `0x0015F158` had such a stored body.
+         - Six rewrites taken from functions solved by hand: an empty loop, a pointer set inside the loop, an index for a pointer, `<<` for `*`, `?:` for `if`,
+           the value of a local repeated in one use.
+         - On 13 functions that both versions searched for 12 seconds the new one is not clearly better (3 better, 2 worse, 8 equal): expect the gain from the
+           functions that were left out and from `--patience`.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer
      `0x00170B30` (6 to 4). `0x00136A68` matched this way later (`func_00142320` returns the object it makes).

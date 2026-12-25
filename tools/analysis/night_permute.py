@@ -2,7 +2,7 @@
 """Leave cpp_permute.py running for hours, away from the terminal and from src/.
 
 Usage:
-  night_permute.py start [--hours H] [-w WORKERS] [--per-func S] [--max-diffs N]
+  night_permute.py start [--hours H] [-w WORKERS] [--per-func S] [--patience S] [--max-diffs N]
   night_permute.py status
   night_permute.py stop
 
@@ -10,7 +10,9 @@ Usage:
 meanwhile. The process is detached from the terminal (closing it does not matter), has the lowest priority, is held to as
 many processors as workers (one per physical core when there are enough) and asks the system not to sleep on idle; closing
 the lid of a laptop may still suspend it. It repeats passes until the time is over: random rewrites from the body in
-src/ and from the best one stored, then groups and loops, with another seed each time. Every function is saved when its search
+src/ and from the best one stored, groups and loops from the same two, and random ones
+from src/ alone, with another seed each time. Most functions run dry in seconds, so one is left after --patience seconds without
+a better body. Every function is saved when its search
 ends, in <work>/cpp_permute/ as always, and never over a better one, so a power cut loses only the searches under way.
 
 `status` prints the state, the passes and what is new. Afterwards: `cpp_permute.py apply --matches ADDR...`,
@@ -31,7 +33,8 @@ import whirl_paths as wp
 NIGHT = wp.WORK / 'night'
 LOG, STATE = NIGHT / 'log.txt', NIGHT / 'state.json'
 # Options of each pass, repeated in this order until the time is over.
-PASSES = [['--resume'], [], ['--groups', '--loops']]
+PASSES = [['--resume'], ['--groups', '--loops', '--resume'], []]
+GROUP_SECONDS = 60  # per function at most in a pass of groups and loops, which has no --patience
 
 
 def running():
@@ -85,7 +88,7 @@ def cmd_start(args):
     if LOG.is_file():
         os.replace(LOG, LOG.with_suffix('.old'))
     command = [sys.executable, str(repo / 'tools' / 'analysis' / 'night_permute.py'), 'loop', '--hours', str(args.hours),
-               '-w', str(args.workers), '--per-func', str(args.per_func), '--max-diffs', str(args.max_diffs)]
+               '-w', str(args.workers), '--per-func', str(args.per_func), '--patience', str(args.patience), '--max-diffs', str(args.max_diffs)]
     if shutil.which('systemd-inhibit'):
         command = ['systemd-inhibit', '--what=idle:sleep', '--who=night_permute', '--why=search under way', *command]
     with open(LOG, 'w') as log:
@@ -109,8 +112,9 @@ def cmd_loop(args):
         number += 1
         began = time.time()
         print('== pass %d %s at %s' % (number, ' '.join(extra) or '(from src/)', time.strftime('%d %b %H:%M')), flush=True)
+        per_func = min(args.per_func, GROUP_SECONDS) if '--groups' in extra else args.per_func
         subprocess.run([sys.executable, str(wp.REPO / 'tools' / 'analysis' / 'cpp_permute.py'), 'run', '--max-diffs', str(args.max_diffs),
-                        '--per-func', str(args.per_func), '--seconds', str(int(end - time.time())), '-w', str(args.workers),
+                        '--per-func', str(per_func), '--patience', str(args.patience), '--seconds', str(int(end - time.time())), '-w', str(args.workers),
                         '--seed', str(seed + number), *extra], stdin=subprocess.DEVNULL)
         if time.time() - began < 60:
             print('the pass ended too soon; stopping', flush=True)
@@ -156,7 +160,8 @@ def main():
         p = sub.add_parser(name)
         p.add_argument('--hours', type=float, default=6)
         p.add_argument('-w', '--workers', type=int, default=4)
-        p.add_argument('--per-func', type=int, default=60, help='seconds per function and pass (default 60)')
+        p.add_argument('--per-func', type=int, default=180, help='seconds per function and pass at most (default 180)')
+        p.add_argument('--patience', type=int, default=30, help='leave a function after this many seconds without a better body (default 30)')
         p.add_argument('--max-diffs', type=int, default=45, help='only functions at most N instructions from the game (default 45)')
     sub.add_parser('status')
     sub.add_parser('stop')
