@@ -77,7 +77,7 @@ struct UnkObj21AA68
 
 void func_00218048(int, int); // 0x00218048
 
-void func_00217D90(void *); // 0x00217D90
+void UpdateDistance217D90(void *); // 0x00217D90
 
 struct UnkObj21A8D0
 {
@@ -1508,5 +1508,33 @@ char *InitForceActive21AB38(char *arg0, int arg1, char *arg2)
         AddListenerAndRetain203058(*(char **)(arg0 + 0xC0), link);
         func_0021AC60((UnkObj21AC60 *)arg0, ((UnkObj21AC60 *)arg0)->mKeyC0);
     }
+    return arg0;
+}
+
+struct UnkBits21AA90
+{
+    u64 mLow : 32;
+    u64 mBit32 : 1;
+    u64 mBit33 : 1;
+    u64 mHigh : 30;
+};
+
+struct UnkForceDef21AA90
+{
+    char pad00[0xC];
+    f32 mForce0C;
+    int pad10;
+    u32 mPushFirst14;
+    u32 mPushSecond18;
+};
+
+// Starts an IVP_Actuator_Force from its template.
+extern "C" void *InitForce21AA90(char *arg0, int env, const UnkForceDef21AA90 *def)
+{
+    func_002176A8(arg0, env, (int)def, 4);
+    *(void **)arg0 = &data_002AD4A0;
+    *(f32 *)(arg0 + 0xA0) = def->mForce0C;
+    ((UnkBits21AA90 *)(arg0 + 0xA0))->mBit32 = def->mPushFirst14;
+    ((UnkBits21AA90 *)(arg0 + 0xA0))->mBit33 = def->mPushSecond18;
     return arg0;
 }

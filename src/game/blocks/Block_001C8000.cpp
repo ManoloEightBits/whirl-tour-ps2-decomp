@@ -385,7 +385,7 @@ void func_001CB360(void *arg0Void, f32 fparg0)
     }
 }
 
-extern "C" void func_001CA068(void *, void *);
+extern "C" void RecheckPair1CA068(void *, void *);
 
 void func_001CB188(void *arg0Void)
 {
@@ -395,7 +395,7 @@ void func_001CB188(void *arg0Void)
     {
         char *a1 = s0;
         s0 = *(char **)(s0 + 0x74);
-        func_001CA068(arg0, a1);
+        RecheckPair1CA068(arg0, a1);
     }
 }
 
@@ -459,7 +459,7 @@ void *GetElem1C1CA798(char *arg0, int arg1)
 
 extern "C" void QueueBothHulls1C9EA8(void *, float, float);
 
-void func_001C9F90(char *arg0, float fparg0)
+void QueuePair1C9F90(char *arg0, float fparg0)
 {
     char *v1 = *(char **)(arg0 + 0x28);
     char *a1 = *(char **)(arg0 + 0x44);
@@ -646,7 +646,7 @@ void func_001CAE70(char *arg0, char *arg1)
 
 extern "C" void RemoveObjectPair1D5D50__FPci(int, void *);
 
-void func_001CB4E0(void *arg0)
+void UnlinkObjects1CB4E0(void *arg0)
 {
     u64 v = *(u64 *)((char *)arg0 + 0x10);
     if ((v >> 0x2A) & 3)
@@ -1068,7 +1068,7 @@ f32 IVP_3D_Solver_PK_COLL_Slot1_001CB800(const char *arg0, const void *arg1, con
 
 extern "C" void AddObjectPair1D5A78(int, void *); // 0x001D5A78
 
-void func_001CB428(void *arg0)
+void LinkObjects1CB428(void *arg0)
 {
     u64 v = *(u64 *)((char *)arg0 + 0x10);
     if (((v >> 0x2A) & 3) == 0)
@@ -1298,7 +1298,7 @@ extern "C" void RefreshBallFacePairs1C8A20(char *arg0)
     for (int i = ((UnkVec1C8A20 *)(arg0 + 0xC))->len() - 1; i >= 0; i--)
     {
         UnkBallPair1C8A20 *pair = ((UnkVec1C8A20 *)(arg0 + 0xC))->at(i);
-        func_001CA068(arg0, pair);
+        RecheckPair1CA068(arg0, pair);
         int side = (int)(*(u64 *)((char *)pair + 0x10) >> 40) & 3;
         UnkSide1C8A20 *ball = &pair->mSides18[side];
         UnkSide1C8A20 *face = &pair->mSides18[side ^ 1];
@@ -1318,4 +1318,206 @@ extern "C" void RefreshBallFacePairs1C8A20(char *arg0)
             }
         }
     }
+}
+
+extern "C" void UpdatePair1CF4C0__FPv(void *);
+
+struct UnkObj1CAFD0
+{
+    char pad00[0x1C];
+    f32 *mExtra1C;
+};
+
+struct UnkSide1CAFD0
+{
+    char pad00[0x10];
+    UnkObj1CAFD0 *mObj10;
+    char pad14[8];
+};
+
+struct UnkPairBase1CAFD0
+{
+    int pad00;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6(void *);
+};
+
+struct UnkPair1CAFD0 : UnkPairBase1CAFD0
+{
+    int pad08[2];
+    u64 mState10;
+    UnkSide1CAFD0 mSides18[2];
+    f32 mLeft50;
+    f32 mGap54;
+
+    UnkSide1CAFD0 *Side(int i) { return &mSides18[i]; }
+    f32 *Extra()
+    {
+        f32 *extra = Side(0)->mObj10->mExtra1C;
+        if (extra == 0)
+            extra = Side(1)->mObj10->mExtra1C;
+        return extra;
+    }
+    void Link()
+    {
+        if (((int)(mState10 >> 0x2A) & 3) == 0)
+        {
+            mState10 = (mState10 & ~((u64)3 << 0x2A)) | ((u64)1 << 0x2A);
+            mState10 = (mState10 & ~((u64)3 << 0x30)) | ((u64)1 << 0x30);
+            void *a = Side(0)->mObj10->mExtra1C;
+            if (a != 0)
+                AddObjectPair1D5A78((int)a, this);
+            void *b = Side(1)->mObj10->mExtra1C;
+            if (b != 0)
+                AddObjectPair1D5A78((int)b, this);
+        }
+    }
+    void Unlink()
+    {
+        if ((int)(mState10 >> 0x2A) & 3)
+        {
+            mState10 &= ~((u64)3 << 0x30);
+            mState10 &= ~((u64)3 << 0x2A);
+            void *a = Side(0)->mObj10->mExtra1C;
+            if (a != 0)
+                RemoveObjectPair1D5D50__FPci((int)a, this);
+            void *b = Side(1)->mObj10->mExtra1C;
+            if (b != 0)
+                RemoveObjectPair1D5D50__FPci((int)b, this);
+        }
+    }
+};
+
+// Updates a new pair and either puts it in the list of the close ones or queues it for when it can be close.
+extern "C" void PlacePair1CAFD0(void *list, UnkPair1CAFD0 *pair)
+{
+    UpdatePair1CF4C0__FPv(pair);
+    f32 left;
+    if (!((int)(pair->mState10 >> 0x2E) & 3))
+    {
+        if (pair->mGap54 > 0.0f)
+        {
+            if ((int)(int)(pair->mState10 >> 0x2A) & 3)
+                UnlinkObjects1CB4E0(pair);
+            AddClosePair1C8020((int)list, pair);
+            func_001C8B90(pair, 1, 2);
+            return;
+        }
+        left = -pair->mGap54;
+    }
+    else
+    {
+        left = pair->mLeft50;
+    }
+    if (((int)(pair->mState10 >> 0x2A) & 3) == 0)
+        LinkObjects1CB428(pair);
+    f32 *extra = pair->Extra();
+    if (extra != 0)
+        left += extra[1];
+    QueuePair1C9F90((char *)pair, left);
+}
+
+// Updates a pair that is already close: it stays, or goes back to the queues when there is room between the two.
+extern "C" void RecheckPair1CA068(void *list, void *item)
+{
+    UnkPair1CAFD0 *pair = (UnkPair1CAFD0 *)item;
+    UpdatePairBounded1CF698__FPvT0(pair);
+    if (((int)(pair->mState10 >> 0x2C) & 3) == 0)
+    {
+        if ((int)(int)(pair->mState10 >> 0x2E) & 3)
+            pair->Slot6(list);
+        return;
+    }
+    f32 left;
+    if (!((int)(int)(pair->mState10 >> 0x2E) & 3))
+    {
+        if (pair->mGap54 > 0.0f)
+        {
+            pair->Unlink();
+            return;
+        }
+        left = -pair->mGap54;
+    }
+    else
+    {
+        left = pair->mLeft50;
+    }
+    pair->Link();
+    f32 *extra = pair->Extra();
+    if (extra != 0)
+        left += extra[1];
+    RemoveQueuedPair1C9B90(list, pair);
+    QueuePair1C9F90((char *)pair, left);
+}
+
+extern "C" char D_002A98F8[]; // vtable of IVP_Mindist_Base
+extern "C" char D_002A9930[]; // vtable of IVP_Synapse
+
+struct UnkSynapse1CABD8
+{
+    int pad00;
+    void *mVt04;
+    char pad08[0x14];
+};
+
+struct UnkMindist1CABD8
+{
+    int mField00;
+    void *mVt04;
+    int mField08;
+    int mField0C;
+    union
+    {
+        struct
+        {
+            int mField10;
+            u8 mField14;
+        } s;
+        struct
+        {
+            u64 mLow : 40;
+            u64 mBits40 : 2;
+            u64 mBits42 : 2;
+            u64 mBits44 : 2;
+            u64 mBits46 : 2;
+            u64 mBits48 : 2;
+            u64 mBits50 : 4;
+            u64 mBits54 : 8;
+            u64 mBits62 : 2;
+        } b;
+    } mAt10;
+    UnkSynapse1CABD8 mSynapses18[2];
+    char pad50[0xC];
+    int mField5C;
+};
+
+// Starts the base part of an IVP_Mindist with its two synapses.
+extern "C" void *InitMindistBase1CABD8(UnkMindist1CABD8 *arg0, int arg1)
+{
+    arg0->mField08 = arg1;
+    arg0->mAt10.s.mField10 = -1;
+    arg0->mField0C = -1;
+    arg0->mVt04 = D_002A98F8;
+    UnkSynapse1CABD8 *synapse = arg0->mSynapses18;
+    for (int i = 1; i != -1; i--)
+    {
+        synapse->mVt04 = D_002A9930;
+        synapse++;
+    }
+    arg0->mAt10.s.mField14 = 0;
+    arg0->mAt10.b.mBits40 = 0;
+    arg0->mAt10.b.mBits46 = 0;
+    arg0->mAt10.b.mBits42 = 0;
+    arg0->mAt10.b.mBits50 = 0;
+    arg0->mAt10.b.mBits44 = 0;
+    arg0->mAt10.b.mBits54 = 63;
+    arg0->mAt10.b.mBits48 = 0;
+    arg0->mField00 = 0xFFFF;
+    arg0->mField5C = 0;
+    return arg0;
 }

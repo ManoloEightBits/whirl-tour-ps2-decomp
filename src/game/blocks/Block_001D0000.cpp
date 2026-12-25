@@ -80,7 +80,7 @@ struct UnkDtor1D1E60
     virtual ~UnkDtor1D1E60();
 };
 
-extern "C" int func_001C7010();
+extern "C" int InitMindist1C7010();
 
 extern char data_002A9700[];
 
@@ -156,7 +156,7 @@ void IVP_Mindist_Recursive_Slot6_001D15D8()
 // 0x001D16B8: game loads the two vtable addresses into $v1/$v0 in the opposite order and keeps -1 in $v1; local pointers, store order, asm barrier tried
 UnkObj1D16B8 *func_001D16B8(UnkObj1D16B8 *arg0)
 {
-    func_001C7010();
+    InitMindist1C7010();
     arg0->mVptr80 = data_002A9700;
     UnkSmall1D16B8 *v = &arg0->mVec94;
     arg0->mVptr04 = data_002A9730;
@@ -749,7 +749,7 @@ int SphereHitsSegment1D3F30(char *arg0, const f32 *arg1, f32 arg2)
 }
 
 extern "C" int VecNormalize208288__FP5Vec3f(void *);
-extern "C" void func_00208500(f32 *, const f32 *);
+extern "C" void SolveQuadratic208500(f32 *, const f32 *);
 extern "C" int *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(int *, int *);
 
@@ -790,7 +790,7 @@ void func_001D2F48(char *arg0, char *arg1)
     f32 *dir = (f32 *)(arg0 + 0x40);
     eq[1] = 2.0f * (d.x * dir[0] + d.y * dir[1] + d.z * dir[2]);
     eq[2] = dist - r;
-    func_00208500(root, eq);
+    SolveQuadratic208500(root, eq);
     if (root[0] < 0.0f)
         return;
     f32 t = root[1];
@@ -1186,7 +1186,7 @@ extern "C" void func_001D1160(void *, f32);
 extern "C" int UpdatePair1CF4C0__FPv(void *);
 extern "C" void RemoveQueuedPair1C9B90__FPvT0(void *, void *);
 extern "C" void func_001CAE70__FPcT0(void *, void *);
-extern "C" void func_001C9F90__FPcf(void *, f32);
+extern "C" void QueuePair1C9F90__FPcf(void *, f32);
 extern "C" void RemoveSorted20B298__FPvi(void *, int);
 extern "C" void *ActionMalloc20A060__Fi(int);
 extern char data_002A9878[];
@@ -1406,7 +1406,7 @@ void SplitPair1D0E70(char *arg0, char *arg1)
     f32 dist[2];
     UnkObj1D1858 *objA = (UnkObj1D1858 *)a[4];
     objA->mEnv14->mRanger1C->Slot0(objA, (void *)b[4], &dist[0], &dist[1]);
-    func_001C9F90__FPcf(arg0, dist[0] + dist[1]);
+    QueuePair1C9F90__FPcf(arg0, dist[0] + dist[1]);
     ((UnkState1D0E70 *)(arg0 + 0x10))->mState = 4;
     func_001D1160(arg0, dist[0] + dist[1]);
 }

@@ -386,7 +386,7 @@ void func_00227000(f32 *arg0, int arg1, char *arg2, const f32 *arg3, int arg4, i
 
 extern "C" void func_00228A28__FPfPCf(f32 *, const f32 *);
 extern "C" int IntersectPlanes228C08(void *, const void *, void *);
-extern "C" void func_00208500(f32 *, const f32 *);
+extern "C" void SolveQuadratic208500(f32 *, const f32 *);
 
 struct Basis226C88 { VuVec a, b, c, d; };
 struct Line226C88 { VuVec dir, at; };
@@ -416,7 +416,7 @@ int IntersectPlanesWithSphere226C88(int arg0, const f32 *arg1, const f32 *arg2, 
     eq[0] = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
     eq[1] = 2.0f * d.x * dir.x + 2.0f * d.y * dir.y + 2.0f * d.z * dir.z;
     eq[2] = d.x * d.x + d.y * d.y + d.z * d.z - r * r;
-    func_00208500(root, eq);
+    SolveQuadratic208500(root, eq);
     if (root[0] >= 0.0f)
     {
         VuCopy(arg5, &at);

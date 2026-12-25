@@ -1217,3 +1217,89 @@ UnkTolerances1C6EE8 *InitTolerances1C6EE8(char *self)
     arg0->mField12C = 1000;
     return arg0;
 }
+
+extern "C" char D_002A98F8[]; // vtable of IVP_Mindist_Base
+extern "C" char D_002A9930[]; // vtable of IVP_Synapse
+
+struct UnkSynapse1C7010
+{
+    int pad00;
+    void *mVt04;
+    char pad08[0x14];
+};
+
+struct UnkMindist1C7010
+{
+    int mField00;
+    void *mVt04;
+    int mField08;
+    int mField0C;
+    union
+    {
+        struct
+        {
+            int mField10;
+            u8 mField14;
+        } s;
+        struct
+        {
+            u64 mLow : 40;
+            u64 mBits40 : 2;
+            u64 mBits42 : 2;
+            u64 mBits44 : 2;
+            u64 mBits46 : 2;
+            u64 mBits48 : 2;
+            u64 mBits50 : 4;
+            u64 mBits54 : 8;
+            u64 mBits62 : 2;
+        } b;
+    } mAt10;
+    UnkSynapse1C7010 mSynapses18[2];
+    char pad50[0xC];
+    int mField5C;
+    char pad60[0x10];
+    int mField70;
+    char pad74[8];
+    int mField7C;
+};
+
+struct UnkManager1C7010
+{
+    char pad00[0x38];
+    int mCount38;
+    int mTotal3C;
+};
+
+extern "C" char D_002A9780[]; // vtable of IVP_Mindist
+
+// Starts an IVP_Mindist with its two synapses and counts it.
+extern "C" void *InitMindist1C7010(UnkMindist1C7010 *arg0, char *env, int arg1)
+{
+    arg0->mField08 = arg1;
+    arg0->mAt10.s.mField10 = -1;
+    arg0->mField0C = -1;
+    arg0->mVt04 = D_002A98F8;
+    UnkSynapse1C7010 *synapse = arg0->mSynapses18;
+    for (int i = 1; i != -1; i--)
+    {
+        synapse->mVt04 = D_002A9930;
+        synapse++;
+    }
+    arg0->mAt10.s.mField14 = 0;
+    arg0->mAt10.b.mBits40 = 0;
+    arg0->mAt10.b.mBits46 = 0;
+    arg0->mAt10.b.mBits42 = 0;
+    arg0->mAt10.b.mBits50 = 0;
+    arg0->mAt10.b.mBits44 = 0;
+    arg0->mAt10.b.mBits54 = 63;
+    arg0->mAt10.b.mBits48 = 0;
+    arg0->mField00 = 0xFFFF;
+    arg0->mField5C = 0;
+    arg0->mVt04 = D_002A9780;
+    UnkManager1C7010 *manager = (UnkManager1C7010 *)(env + 0x34);
+    arg0->mField70 = 0;
+    arg0->mField7C = 0;
+    manager->mCount38++;
+    manager->mTotal3C++;
+    return arg0;
+}

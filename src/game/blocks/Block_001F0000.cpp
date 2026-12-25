@@ -51,7 +51,7 @@ extern "C" void func_001EF7A8(void *, int);      // 0x001EF7A8
 extern "C" void func_001F69B8(void *);           // 0x001F69B8
 extern "C" void func_001F8328(void *, void *);   // 0x001F8328
 extern "C" void *__builtin_new(int);             // 0x00100BE8
-extern "C" void *func_001F9E20(void *);          // 0x001F9E20
+extern "C" void *InitUnit1F9E20(void *);          // 0x001F9E20
 extern "C" void PushBack1F9E80(void *, void *);   // 0x001F9E80
 extern "C" void func_001FA390(void *, void *); // 0x001FA390
 extern "C" void PushBack1FA248(void *, void *);   // 0x001FA248
@@ -238,7 +238,7 @@ extern "C" void func_001F1E40(IVP_Real_Object_Fields *obj, int arg1)
         if (arg1 == 1 && core->mField16C != 0)
         {
             func_001F8328(core->mField16C, core);
-            u8 *p = (u8 *)func_001F9E20(__builtin_new(0x24));
+            u8 *p = (u8 *)InitUnit1F9E20(__builtin_new(0x24));
             core->mField16C = p;
             PushBack1F9E80(p, core);
             *core->mField16C = 8;
@@ -1003,7 +1003,7 @@ int func_001F0560(int arg0)
     return arg0;
 }
 
-extern "C" void func_001CA068(int, void *);
+extern "C" void RecheckPair1CA068(int, void *);
 
 void func_001F3B48(char *arg0)
 {
@@ -1012,7 +1012,7 @@ void func_001F3B48(char *arg0)
     while (v1 != NULL)
     {
         char *s0 = *(char **)(v1 + 8);
-        func_001CA068(s1, v1 + *(s16 *)(v1 + 0x18));
+        RecheckPair1CA068(s1, v1 + *(s16 *)(v1 + 0x18));
         v1 = s0;
     }
 }

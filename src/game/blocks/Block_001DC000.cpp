@@ -221,14 +221,14 @@ void func_001DC018(int arg0, UnkArg1DC018 *arg1)
     InitTorque218B58(__builtin_new(0xD0), arg0, arg1);
 }
 
-void func_0021AA90(void *, int, void *); // 0x0021AA90
+void InitForce21AA90(void *, int, void *); // 0x0021AA90
 void InitForceActive21AB38(void *, int, void *); // 0x0021AB38
 
 void func_001DC0D8(int arg0, UnkArg1DC018 *arg1)
 {
     if (arg1->mField10 == 0)
     {
-        func_0021AA90(__builtin_new(0xB0), arg0, arg1);
+        InitForce21AA90(__builtin_new(0xB0), arg0, arg1);
         return;
     }
     InitForceActive21AB38(__builtin_new(0xD0), arg0, arg1);
@@ -648,9 +648,9 @@ struct Obj1DFC08_Arg0
 };
 
 void ResetRestTimes1D9AD8(void *);
-void func_001F7958(void *, void *);
+void UnlinkContact1F7958(void *, void *);
 s8 func_001F78C8(void *, void *);
-Vec1DFC08 *func_001DA0E0(void *, void *);
+Vec1DFC08 *FindInfo1DA0E0(void *, void *);
 void func_001DA280(void *, void *);
 void RemoveCore1F6CD8(void *, void *);
 void DestroyContact1DF8A8(void *, int);
@@ -671,12 +671,12 @@ void func_001DFC08(Obj1DFC08_Arg0 *arg0, Obj1DFC08_Arg1 *arg1)
     Obj1DFC08_A *a1 = arg1->mObj24->mObj9C;
     ResetRestTimes1D9AD8(a0);
     ResetRestTimes1D9AD8(a1);
-    func_001F7958(arg0, arg1);
+    UnlinkContact1F7958(arg0, arg1);
     s8 res = func_001F78C8(arg0, arg1);
     if (res == 1)
         arg0->mFlag42 = res;
-    Vec1DFC08 *v0 = func_001DA0E0(a0, arg0);
-    Vec1DFC08 *v1 = func_001DA0E0(a1, arg0);
+    Vec1DFC08 *v0 = FindInfo1DA0E0(a0, arg0);
+    Vec1DFC08 *v1 = FindInfo1DA0E0(a1, arg0);
     int i0 = v0->mCount - 1;
     while (i0 >= 0 && v0->mData[i0] != (int)arg1)
         i0--;
@@ -770,7 +770,7 @@ void func_001DFE48(void *arg0, char *arg1)
     while (cur != 0)
     {
         void **next = (void **)*cur;
-        func_001F7958(arg1, cur);
+        UnlinkContact1F7958(arg1, cur);
         func_001F78C8(arg1, cur);
         PushContact1F7A30(arg0, cur);
         func_001F7990(arg0, cur);
@@ -779,11 +779,11 @@ void func_001DFE48(void *arg0, char *arg1)
     for (int i = vec->len() - 1; i >= 0; i--)
     {
         int elem = vec->at(i);
-        Vec1DFE48 *v1 = (Vec1DFE48 *)func_001DA0E0((void *)elem, arg1);
-        Vec1DFE48 *v0 = (Vec1DFE48 *)func_001DA0E0((void *)elem, arg0);
+        Vec1DFE48 *v1 = (Vec1DFE48 *)FindInfo1DA0E0((void *)elem, arg1);
+        Vec1DFE48 *v0 = (Vec1DFE48 *)FindInfo1DA0E0((void *)elem, arg0);
         if (v0 != 0)
         {
-            Vec1DFE48 *v1b = (Vec1DFE48 *)func_001DA0E0((void *)elem, arg1);
+            Vec1DFE48 *v1b = (Vec1DFE48 *)FindInfo1DA0E0((void *)elem, arg1);
             for (int j = v1b->len() - 1; j >= 0; j--)
             {
                 int val = v1b->at(j);
@@ -1033,13 +1033,13 @@ void func_001DC3B0(char *arg0, f32 fparg0)
 void func_001FC638(int, void *, UnkTime1DC3B0 *); // 0x001FC638
 
 struct UnkBuf1DDA10 { int mWords[12]; };
-void func_001DB588(UnkBuf1DDA10 *); // 0x001DB588
+void ReadClock1DB588(UnkBuf1DDA10 *); // 0x001DB588
 s64 func_0022F9A0(UnkBuf1DDA10 *);  // 0x0022F9A0
 
 int func_001DDA10()
 {
     UnkBuf1DDA10 sp0;
-    func_001DB588(&sp0);
+    ReadClock1DB588(&sp0);
     return func_0022F9A0(&sp0);
 }
 

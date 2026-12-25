@@ -1706,3 +1706,24 @@ extern "C" void CollectLedgesNear1FEC08(void *self, UnkNode1FEC08 *node, const U
     }
 }
 #endif
+
+extern "C" char data_002AC008[]; // vtable of IVP_PerformanceCounter
+extern "C" char data_002AC088[]; // vtable of IVP_SurfaceManager
+
+// The destructor of IVP_PerformanceCounter_Simple.
+extern "C" void DestroyCounter1FE7C0(void *self, int flags)
+{
+    int t = flags & 1;
+    *(void **)self = data_002AC008;
+    if (t != 0)
+        __builtin_delete(self);
+}
+
+// The destructor of IVP_SurfaceManager.
+extern "C" void DestroySurfaceManager1FE988(void *self, int flags)
+{
+    int t = flags & 1;
+    *(void **)self = data_002AC088;
+    if (t != 0)
+        __builtin_delete(self);
+}

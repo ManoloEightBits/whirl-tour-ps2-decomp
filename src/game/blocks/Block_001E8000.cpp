@@ -826,7 +826,7 @@ extern "C" int func_001F1220__FPv(void *);
 extern "C" int FillContactInfo1ED8F0__FPvT0(void *, void *);
 extern "C" void CallItemsFlagged1DCCD0__FP12UnkObj1DCCD0i(void *, void *);
 extern "C" int func_001F5AF8__FPciPv(void *, void *, void *);
-extern "C" int func_001DA0E0__Fii(void *, void *);
+extern "C" int FindInfo1DA0E0__Fii(void *, void *);
 extern "C" int PushContact1F7A30__FPvT0(void *, void *);
 extern "C" int func_001DFE48__FPvPc(void *, void *);
 extern "C" void *__builtin_new(u32);
@@ -917,7 +917,7 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
     if (infoA != 0)
     {
         system = infoA->mSystem08;
-        infoB = (UnkInfo1EB550 *)func_001DA0E0__Fii(coreB, system);
+        infoB = (UnkInfo1EB550 *)FindInfo1DA0E0__Fii(coreB, system);
         if (infoB != 0)
         {
             PushContact1F7A30__FPvT0(system, contact);
@@ -1378,3 +1378,169 @@ extern "C" int DivideByPivot1E8278(void *self, int row)
     arg0->mData08[start + row] = 1.0f;
     return 1;
 }
+
+struct UnkMat1E9DA8
+{
+    f32 mEps00;
+    int mSize04;
+    int pad08;
+    f32 *mResult0C;
+};
+
+// Multiplies two square matrices.
+extern "C" void MulSquare1E9DA8(UnkMat1E9DA8 *arg0, const f32 *a, const f32 *b)
+{
+    for (int i = 0; i < arg0->mSize04; i++)
+    {
+        for (int j = 0; j < arg0->mSize04; j++)
+        {
+            f32 sum = 0.0f;
+            for (int k = 0; k < arg0->mSize04; k++)
+                sum += a[i * arg0->mSize04 + k] * b[k * arg0->mSize04 + j];
+            arg0->mResult0C[i * arg0->mSize04 + j] = sum;
+        }
+    }
+}
+
+// Divides a row of the matrix by its element of the diagonal, which becomes 1. Returns 0 when that is too small.
+extern "C" int DivideRow1EA998(void *self, int row)
+{
+    UnkMat1E8278 *arg0 = (UnkMat1E8278 *)self;
+    f32 *start = arg0->mData04 + row * arg0->mStride24;
+    f32 v = start[row];
+    if (__builtin_fabsf(v) < arg0->mEps00)
+        return 0;
+    ScaleFloats1E8278(start, 1.0f / v, arg0->mRows28);
+    start[row] = 1.0f;
+    return 1;
+}
+
+extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
+extern "C" void MatTransposeMulVec209B60(const void *, const void *, void *);
+extern "C" void func_001D9490__FPcPCvN21PvP5VuVec(void *, const void *, const void *, const void *, void *, void *);
+extern "C" void func_001D8600__FPcPCvPCfT1Pf(void *, const void *, const void *, const void *, void *);
+
+struct UnkPush1EBC88
+{
+    f32 mWanted00;
+    char pad04[0x18];
+    void *mMatrix1C[2];
+    char pad24[0xC];
+    VuVec mSpeed30[2];
+    VuVec mTurn50[2];
+    VuVec mSpeedStep70[2];
+    VuVec mTurnStep90[2];
+    char padB0[0x50];
+    s64 *mCore100[2];
+    void *mAt108[2];
+
+    int IsFixed(int side) { return (int)(*mCore100[side] >> 2) & 3; }
+};
+
+static inline void SubFrom1EBC88(VuVec *d, const VuVec *a)
+{
+    f32 x = d->x - a->x;
+    f32 y = d->y - a->y;
+    f32 z = d->z - a->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+static inline void AddTo1EBDA8(VuVec *d, const VuVec *a)
+{
+    f32 x = d->x + a->x;
+    f32 y = d->y + a->y;
+    f32 z = d->z + a->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+// Takes the last push back from the speeds of the two cores that can move.
+extern "C" void UndoPush1EBC88(UnkPush1EBC88 *arg0)
+{
+    if (!arg0->IsFixed(0))
+    {
+        SubFrom1EBC88(&arg0->mSpeed30[0], &arg0->mSpeedStep70[0]);
+        SubFrom1EBC88(&arg0->mTurn50[0], &arg0->mTurnStep90[0]);
+    }
+    if (!arg0->IsFixed(1))
+    {
+        SubFrom1EBC88(&arg0->mSpeed30[1], &arg0->mSpeedStep70[1]);
+        SubFrom1EBC88(&arg0->mTurn50[1], &arg0->mTurnStep90[1]);
+    }
+}
+
+static inline void Push1EBDA8(UnkPush1EBC88 *arg0, const VuVec *dir, f32 size, int side)
+{
+    VuVec local;
+    VuVec push;
+    const void *m = arg0->mMatrix1C[side];
+    VuVec *to = &local;
+    VuScale(&push, dir, size);
+    MatTransposeMulVec209B60(m, &push, to);
+    func_001D9490__FPcPCvN21PvP5VuVec(arg0->mCore100[side], arg0->mAt108[side], to, &push, &arg0->mTurnStep90[side], &arg0->mSpeedStep70[side]);
+    AddTo1EBDA8(&arg0->mSpeed30[side], &arg0->mSpeedStep70[side]);
+    AddTo1EBDA8(&arg0->mTurn50[side], &arg0->mTurnStep90[side]);
+}
+
+#ifdef NON_MATCHING
+// 0x001EBDA8: 26 lines of 306; two registers swapped in the negation of `push`, and the address of the local vector taken
+// later in the game in both inlined pushes; tried about 50 forms (locals, inlines, pointers, order of the vectors).
+// Pushes both cores along a direction until they move apart at the wanted speed. With `keep`, the speed that they already
+// have apart is not taken away.
+extern "C" void PushToSpeed1EBDA8(UnkPush1EBC88 *arg0, const VuVec *normal, int keep)
+{
+    VuVec atA, atB;
+    MatTransformPoint209AD8(arg0->mMatrix1C[0], arg0->mAt108[0], &atA);
+    MatTransformPoint209AD8(arg0->mMatrix1C[1], arg0->mAt108[1], &atB);
+    VuVec dir;
+    VuScale(&dir, normal, -1.0f);
+    VuVec turn, speed;
+    VuVec speedA, speedB;
+    VuCopy(&speed, &arg0->mSpeed30[0]);
+    VuCopy(&turn, &arg0->mTurn50[0]);
+    func_001D8600__FPcPCvPCfT1Pf(arg0->mCore100[0], arg0->mAt108[0], &turn, &speed, &speedA);
+    VuCopy(&speed, &arg0->mSpeed30[1]);
+    VuCopy(&turn, &arg0->mTurn50[1]);
+    func_001D8600__FPcPCvPCfT1Pf(arg0->mCore100[1], arg0->mAt108[1], &turn, &speed, &speedB);
+    VuVec apart;
+    apart.x = speedB.x - speedA.x;
+    apart.y = speedB.y - speedA.y;
+    apart.z = speedB.z - speedA.z;
+    f32 now = apart.x * dir.x + apart.y * dir.y + apart.z * dir.z;
+    if (keep == 1 && now > 0.0f)
+        now = 0.0f;
+    f32 more = arg0->mWanted00 - now;
+    if (more < 0.0f)
+        return;
+    f32 gain = 0.0f;
+    VuVec local, push, turnStep, speedStep, change;
+    VuCopy(&push, &dir);
+    if (!arg0->IsFixed(1))
+    {
+        MatTransposeMulVec209B60(arg0->mMatrix1C[1], &push, &local);
+        func_001D9490__FPcPCvN21PvP5VuVec(arg0->mCore100[1], arg0->mAt108[1], &local, &push, &speedStep, &turnStep);
+        func_001D8600__FPcPCvPCfT1Pf(arg0->mCore100[1], arg0->mAt108[1], &speedStep, &turnStep, &change);
+        gain = push.x * change.x + push.y * change.y + push.z * change.z;
+    }
+    if (!arg0->IsFixed(0))
+    {
+        push.x = -push.x;
+        push.y = -push.y;
+        push.z = -push.z;
+        MatTransposeMulVec209B60(arg0->mMatrix1C[0], &push, &local);
+        func_001D9490__FPcPCvN21PvP5VuVec(arg0->mCore100[0], arg0->mAt108[0], &local, &push, &speedStep, &turnStep);
+        func_001D8600__FPcPCvPCfT1Pf(arg0->mCore100[0], arg0->mAt108[0], &speedStep, &turnStep, &change);
+        gain += push.x * change.x + push.y * change.y + push.z * change.z;
+    }
+    f32 size = more / gain;
+    if (size < 0.0f)
+        return;
+    if (!arg0->IsFixed(0))
+        Push1EBDA8(arg0, &dir, -size, 0);
+    if (!arg0->IsFixed(1))
+        Push1EBDA8(arg0, &dir, size, 1);
+}
+#endif

@@ -403,7 +403,7 @@ extern "C" char data_002AD270[];
 extern "C" void GetObjectMatrixNow1F3EF8__FPvT0(char *, void *);
 extern "C" void MatRowsMulPoint209AA8__FPviT0(const void *, const void *, void *);
 extern "C" int AddSorted20AD18__Fif(void *, void *, f32);
-extern "C" void func_00217D90__FPv(void *);
+extern "C" void UpdateDistance217D90__FPv(void *);
 
 struct Time217C00 { int whole, part; };
 
@@ -462,7 +462,7 @@ Pair217C00::Pair217C00(int env, char *def)
     char *hull = b + 0x44;
     mSide[0].Queue(a, a + 0x44);
     other->Queue(b, hull);
-    func_00217D90__FPv(this);
+    UpdateDistance217D90__FPv(this);
 }
 
 extern "C" int func_001D08E0(void *, int, int, int, void *);
@@ -1009,4 +1009,115 @@ extern "C" int ClosestEdgePair214ED8(char **arg0, char *arg1, char *arg2, char *
         return ClosestPointPair215F98(arg0, nearB, farA, arg4, arg3);
     }
     return ClosestPointPair215F98(arg0, nearA, nearB, arg3, arg4);
+}
+
+extern "C" void MatTransformPoint209AD8(const void *, const void *, void *);
+extern "C" void RemoveSorted20B298__FPvi(void *, int);
+
+struct UnkVec217D90
+{
+    f32 x, y, z, w;
+
+    UnkVec217D90() {}
+};
+
+struct UnkMat217D90
+{
+    UnkVec217D90 mRows00[3];
+    f32 mPos30[4];
+
+    UnkMat217D90() {}
+};
+
+struct UnkEnd217D90
+{
+    int mSlot00;
+    void *mTable04;
+    char *mObj08;
+    void *mOwner0C;
+    f32 mAt10[4];
+
+    void Queue(char *obj, Time217C00 now, f32 more)
+    {
+        void *heap = obj + 0x64;
+        char *hull = obj + 0x44;
+        RemoveSorted20B298__FPvi(heap, mSlot00);
+        mSlot00 = AddSorted20AD18__Fif(heap, this, *(f32 *)(hull + 0x18) + more);
+    }
+};
+
+struct UnkListener217D90
+{
+    virtual void V0(void *, int);
+};
+
+struct UnkOwner217D90
+{
+    int pad00[2];
+    virtual void V0();
+    virtual void V1();
+    virtual void V2(int, int);
+};
+
+struct UnkList217D90
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkListener217D90 **mData04;
+
+    int Count() { return mCount02; }
+    UnkListener217D90 *At(int i) { return mData04[i]; }
+};
+
+struct UnkCheck217D90
+{
+    UnkEnd217D90 mEnds00[2];
+    f32 mLength40;
+    UnkList217D90 mList44;
+    UnkOwner217D90 *mOwner4C;
+    int mField50;
+    int mFar54;
+};
+
+// Measures how far the two ends of a check are, tells the listeners when that crosses the length, and queues both ends for
+// when half of what is left has been moved.
+void UpdateDistance217D90(void *self)
+{
+    UnkCheck217D90 *arg0 = (UnkCheck217D90 *)self;
+    UnkVec217D90 at[2];
+    for (int i = 0; i < 2; i++)
+    {
+        UnkMat217D90 m;
+        UnkEnd217D90 *end = &arg0->mEnds00[i];
+        GetObjectMatrixNow1F3EF8__FPvT0(end->mObj08, &m);
+        MatTransformPoint209AD8(&m, end->mAt10, &at[i]);
+    }
+    f32 x = at[0].x - at[1].x;
+    f32 y = at[0].y - at[1].y;
+    f32 z = at[0].z - at[1].z;
+    f32 dist = sqrtf(x * x + y * y + z * z);
+    if (dist < arg0->mLength40)
+    {
+        if (arg0->mFar54 != 0)
+        {
+            arg0->mFar54 = 0;
+            for (int i = arg0->mList44.Count() - 1; i >= 0; i--)
+                arg0->mList44.At(i)->V0(arg0, 0);
+        }
+    }
+    else if (arg0->mFar54 == 0)
+    {
+        arg0->mFar54 = 1;
+        for (int i = arg0->mList44.Count() - 1; i >= 0; i--)
+            arg0->mList44.At(i)->V0(arg0, 1);
+    }
+    if (arg0->mOwner4C != 0)
+        arg0->mOwner4C->V2(arg0->mFar54, 1);
+    f32 left = __builtin_fabsf(dist - arg0->mLength40) * 0.5f;
+    char *a = arg0->mEnds00[0].mObj08;
+    Time217C00 now = *(Time217C00 *)(*(char **)(a + 0x14) + 0x104);
+    UnkEnd217D90 *other = &arg0->mEnds00[1];
+    char *b = other->mObj08;
+    arg0->mEnds00[0].Queue(a, now, left);
+    other->Queue(b, now, left);
 }

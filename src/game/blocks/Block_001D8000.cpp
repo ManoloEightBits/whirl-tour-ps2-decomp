@@ -615,7 +615,7 @@ void func_001DA3B8(UnkObj1DA3B8 *arg0)
 extern "C" void *memset(void *, int, u32);
 void *__builtin_new(u32);
 extern "C" {
-void *func_001F9E20(void *);
+void *InitUnit1F9E20(void *);
 void PushBack1F9E80__FP12UnkObj1F9E80i(void *, void *);
 void PushBack1FA248__FP12UnkObj1FA248i(void *, int);
 }
@@ -651,7 +651,7 @@ void InitCoreOfObject1D9C18(void *arg0Void, void *arg1Void)
     v->mCap00 = 1;
     ((UnkVec1D9C18 *)(arg0 + 0x5C))->add(arg1);
     *(int **)(arg0 + 0xC) = *(int **)(arg1 + 0x14);
-    void *v0 = (void *)func_001F9E20(__builtin_new(0x24));
+    void *v0 = (void *)InitUnit1F9E20(__builtin_new(0x24));
     *(void **)(arg0 + 0x16C) = v0;
     PushBack1F9E80__FP12UnkObj1F9E80i(v0, arg0);
     SetState1D9C18(*(char **)(arg0 + 0x16C), 8);
@@ -2471,3 +2471,168 @@ extern "C" void JoinObjects1DAF78(char *env, UnkObjects1DAF78 *arg1)
         merge.mCores1C = 0;
     }
 }
+
+extern "C" void func_00244788__FP11Unk8_244788(void *);
+
+struct UnkClock1DB588
+{
+    u8 pad00;
+    u8 mSecond01;
+    u8 mMinute02;
+    u8 mHour03;
+    u8 pad04;
+    u8 mDay05;
+    u8 mMonth06;
+    u8 mYear07;
+};
+
+struct UnkDate1DB588
+{
+    int mSecond00;
+    int mMinute04;
+    int mHour08;
+    int mDay0C;
+    int mMonth10;
+    int mYear14;
+    int mField18;
+    int mField1C;
+    int mField20;
+};
+
+// The number that the decimal digits of a byte of the clock stand for.
+static inline int FromDigits1DB588(int v)
+{
+    int sign = v < 0 ? -1 : 1;
+    int sum = 0;
+    int unit = 1;
+    while (v != 0)
+    {
+        int digit = v % 16;
+        int next = v / 16;
+        sum += unit * digit;
+        v = next;
+        unit *= 10;
+    }
+    return sum * sign;
+}
+
+// Reads the clock of the console as a date: the month from 0 and the years from 1900.
+UnkDate1DB588 ReadClock1DB588()
+{
+    UnkClock1DB588 clock;
+    func_00244788__FP11Unk8_244788(&clock);
+    UnkDate1DB588 date;
+    date.mSecond00 = FromDigits1DB588(clock.mSecond01);
+    date.mMinute04 = FromDigits1DB588(clock.mMinute02);
+    date.mHour08 = FromDigits1DB588(clock.mHour03);
+    date.mDay0C = FromDigits1DB588(clock.mDay05);
+    date.mMonth10 = FromDigits1DB588(clock.mMonth06) - 1;
+    int year = FromDigits1DB588(clock.mYear07);
+    date.mYear14 = year > 69 ? year : year + 100;
+    date.mField20 = -1;
+    return date;
+}
+
+extern "C" void *func_0020E1E8__FP16VHashStore20DD48i(void *, void *);
+
+struct UnkInfo1DA0E0
+{
+    int pad00[2];
+    void *mOwner08;
+};
+
+struct UnkCore1DA0E0
+{
+    s64 mFlags00;
+    char pad08[0x60];
+    void *mInfo68;
+};
+
+// What a core keeps for one owner: its only entry, or the one of its table.
+extern "C" void *FindInfo1DA0E0(UnkCore1DA0E0 *arg0, void *owner)
+{
+    if (((int)(arg0->mFlags00 >> 2) & 3) == 1)
+    {
+        void *store = arg0->mInfo68;
+        return store != 0 ? func_0020E1E8__FP16VHashStore20DD48i(store, owner) : 0;
+    }
+    else
+    {
+        UnkInfo1DA0E0 *info = (UnkInfo1DA0E0 *)arg0->mInfo68;
+        if (info != 0 && info->mOwner08 == owner)
+            return info;
+        return 0;
+    }
+}
+
+struct UnkPtrs1DBF00
+{
+    u16 mCap00;
+    u16 mCount02;
+    void *mData04;
+};
+
+struct UnkSet1DBF00
+{
+    int mField00;
+    UnkPtrs1DBF00 mVec04;
+};
+
+// Starts an empty vector and the field before it.
+extern "C" UnkSet1DBF00 *InitSet1DBF00(UnkSet1DBF00 *arg0)
+{
+    UnkPtrs1DBF00 *v = &arg0->mVec04;
+    v->mCap00 = 0;
+    v->mCount02 = 0;
+    v->mData04 = 0;
+    arg0->mVec04.mData04 = 0;
+    arg0->mField00 = 0;
+    return arg0;
+}
+
+extern "C" void func_001D7070__FPcPCvff(char *, const void *, f32, f32);
+
+struct UnkVec1D8E40
+{
+    f32 x, y, z, w;
+
+    UnkVec1D8E40() {}
+};
+
+static inline void Sum1D8E40(UnkVec1D8E40 *d, const UnkVec1D8E40 *a, const UnkVec1D8E40 *b)
+{
+    f32 x = a->x + b->x;
+    f32 y = a->y + b->y;
+    f32 z = a->z + b->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+#ifdef NON_MATCHING
+// 0x001D8E40: 9 lines of 35; the game reads the width after the first component and stores each sum at once; tried about
+// 45 forms (branch order, inlines, locals, where the width is read).
+// Slows a core down for a step, more when its kind of movement is 2 or more.
+void DampCore1D8E40(int core, f32 time)
+{
+    char *arg0 = (char *)core;
+    if (*(u8 *)(arg0 + 0x70) >= 2)
+    {
+        UnkVec1D8E40 more;
+        UnkVec1D8E40 sum;
+        f32 wide = *(f32 *)(arg0 + 0x50) + 0.1f;
+        more.x = 0.1f;
+        more.y = 0.1f;
+        more.z = 0.1f;
+        const UnkVec1D8E40 *v = (const UnkVec1D8E40 *)(arg0 + 0x30);
+        sum.x = v->x + more.x;
+        sum.y = v->y + more.y;
+        sum.z = v->z + more.z;
+        func_001D7070__FPcPCvff(arg0, &sum, time, wide);
+    }
+    else
+    {
+        func_001D7070__FPcPCvff(arg0, arg0 + 0x30, time, *(f32 *)(arg0 + 0x50));
+    }
+}
+#endif

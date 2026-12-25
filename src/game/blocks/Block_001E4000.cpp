@@ -555,7 +555,7 @@ extern "C" {
 void func_001E4D80__Fv(void *);
 int BackSubstitute1E4F98__Fi(void *);
 void func_001E5EE0__FP12UnkObj1E5EE0(void *);
-void func_001E7050(void *);
+void SortActive1E7050(void *);
 void func_001E7188__FP12UnkObj1E7188(void *);
 int func_001E7998__FP12UnkObj1E5BE0(void *);
 int func_001E8558(void *);
@@ -731,7 +731,7 @@ int func_001E4AE8(char *arg0, void *arg1)
 
 extern char data_0027B728[];
 extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(void *, void *);
-void func_001F7958(void *, void *, int); // 0x001F7958
+void UnlinkContact1F7958(void *, void *, int); // 0x001F7958
 void PushContact1F7A30(void *, void *);      // 0x001F7A30
 
 #ifdef NON_MATCHING
@@ -756,7 +756,7 @@ void func_001E4580(char *arg0)
                 int a2 = **(int **)(*(char **)(s0 + 0x10) + 0xA0);
                 if (**(int **)(*(char **)(s0 + 0x24) + 0xA0) & a2 & 3)
                 {
-                    func_001F7958(arg0, s0, a2);
+                    UnlinkContact1F7958(arg0, s0, a2);
                     PushContact1F7A30(arg0, s0);
                 }
             }
@@ -1248,7 +1248,7 @@ extern "C" int SolveActiveRows1E7670(UnkSolver1E7670 *arg0)
     else
     {
         arg0->mState68 = 2;
-        func_001E7050(arg0);
+        SortActive1E7050(arg0);
         func_001E5EE0__FP12UnkObj1E5EE0(arg0);
         arg0->mMat98.mCount04 = arg0->mCount44;
         arg0->mMat98.SetStride();
@@ -1645,4 +1645,133 @@ extern "C" int BuildContactRows1E3F68(void *self, void *group, void *out)
         at++;
     }
     return count;
+}
+
+struct UnkSystem1E6960
+{
+    f32 mEps00;
+    int mCount04;
+    int mStride08;
+    f32 *mData0C;
+    f32 *mRight10;
+    f32 *mResult14;
+
+    void Align() { mStride08 = (mCount04 + 3) & 0xFFFFFFFC; }
+};
+
+struct UnkSmall1E6960
+{
+    char pad00[0x14];
+    f32 *mRight14;
+    f32 *mResult18;
+    char pad1C[0x10];
+};
+
+struct UnkSolver1E6960
+{
+    char pad00[0x10];
+    f32 *mData10;
+    char pad14[0xC];
+    f32 *mChange20;
+    char pad24[0x10];
+    int *mActive34;
+    char pad38[8];
+    int mStride40;
+    int mCount44;
+    int pad48;
+    int mNew4C;
+    int pad50;
+    int mSlow54;
+    char pad58[0x10];
+    int mBroken68;
+    UnkSmall1E6960 mSmall6C;
+    UnkSystem1E6960 mSystem98;
+};
+
+// How the active rows change when the new one goes up by 1. Uses the factors that are kept, or a system of its own when they
+// are not good any more.
+extern "C" int SolveChange1E6960(UnkSolver1E6960 *arg0)
+{
+    int i, j;
+    int ok;
+    for (i = 0; i < arg0->mStride40; i++)
+        arg0->mChange20[i] = 0.0f;
+    if (arg0->mCount44 == 0)
+        return 1;
+    if (arg0->mBroken68 == 0)
+    {
+        int col = arg0->mActive34[arg0->mNew4C];
+        for (j = 0; j < arg0->mCount44; j++)
+            arg0->mSmall6C.mRight14[j] = -arg0->mData10[arg0->mActive34[j] * arg0->mStride40 + col];
+        SolveFactored1E8FB0(&arg0->mSmall6C);
+        do
+        {
+        } while (0);
+        ok = 1;
+    }
+    else
+    {
+        arg0->mSlow54++;
+        arg0->mSystem98.mCount04 = arg0->mCount44;
+        arg0->mSystem98.Align();
+        int col = arg0->mActive34[arg0->mNew4C];
+        for (i = 0; i < arg0->mCount44; i++)
+        {
+            int row = arg0->mActive34[i];
+            arg0->mSystem98.mRight10[i] = -arg0->mData10[row * arg0->mStride40 + col];
+            for (j = 0; j < arg0->mCount44; j++)
+                arg0->mSystem98.mData0C[i * arg0->mSystem98.mStride08 + j] = arg0->mData10[row * arg0->mStride40 + arg0->mActive34[j]];
+        }
+        func_001E4D80__Fv(&arg0->mSystem98);
+        ok = BackSubstitute1E4F98__Fi(&arg0->mSystem98);
+        for (i = 0; i < arg0->mCount44; i++)
+            arg0->mSmall6C.mResult18[i] = arg0->mSystem98.mResult14[i];
+    }
+    for (i = 0; i < arg0->mCount44; i++)
+        arg0->mChange20[arg0->mActive34[i]] = arg0->mSmall6C.mResult18[i];
+    arg0->mChange20[arg0->mActive34[arg0->mNew4C]] = 1.0f;
+    return ok;
+}
+
+struct UnkOrder1E7050
+{
+    char pad00[0x1C];
+    f32 *mValue1C;
+    char pad20[0x14];
+    int *mActive34;
+    int *mPlace38;
+    char pad3C[8];
+    int mCount44;
+};
+
+// Sorts the active rows by their value, the biggest first, and keeps the place of each.
+void SortActive1E7050(void *self)
+{
+    UnkOrder1E7050 *arg0 = (UnkOrder1E7050 *)self;
+    int prev = 0;
+    for (int i = 1; i < arg0->mCount44; i++)
+    {
+        int a = arg0->mActive34[prev];
+        int b = arg0->mActive34[i];
+        if (arg0->mValue1C[a] < arg0->mValue1C[b])
+        {
+            arg0->mActive34[prev] = b;
+            arg0->mActive34[i] = a;
+            arg0->mPlace38[b] = prev;
+            arg0->mPlace38[a] = i;
+            int k = prev;
+            while (k > 0 && arg0->mValue1C[arg0->mActive34[k]] > arg0->mValue1C[arg0->mActive34[k - 1]])
+            {
+                int before = k - 1;
+                int own = arg0->mActive34[k];
+                int other = arg0->mActive34[before];
+                arg0->mActive34[k] = other;
+                arg0->mActive34[before] = own;
+                arg0->mPlace38[other] = k;
+                arg0->mPlace38[own] = before;
+                k = before;
+            }
+        }
+        prev = i;
+    }
 }

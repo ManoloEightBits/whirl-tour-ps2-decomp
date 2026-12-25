@@ -1773,6 +1773,8 @@ struct UnkArena20A1C8
     u32 mEnd0C;
     s16 mUsers10;
     u16 mSize12;
+
+    int IsLast(void *block) { return block == 0 || block == (void *)mFirst00; }
 };
 
 // Gives an arena its first block, or lets it take one of its own.
@@ -1955,4 +1957,199 @@ extern "C" void MatrixToQuat20B4D0(f32 *out, const f32 (*m)[4])
         out[3] = q[3];
     }
     QuatNormalize20C048__FPf(out);
+}
+
+extern "C" f32 SinFloat247170__Fv(f32);
+extern "C" f32 func_00246FA0__Fv(f32);
+extern "C" void *memset(void *, int, u32);
+extern "C" void MatMul209708__FPvN20(const void *, const void *, void *);
+extern "C" void func_00209880(const void *, const void *, void *);
+extern "C" int data_0027C090[];
+extern "C" int data_002ACB10[];
+extern "C" int data_0027C0A8[];
+
+struct UnkRow209170
+{
+    f32 mAt00[4];
+
+    UnkRow209170() {}
+};
+
+struct UnkMat209170
+{
+    UnkRow209170 mRows00[3];
+    f32 mPos30[4];
+
+    UnkMat209170() {}
+};
+
+static inline f32 *El209170(void *m, int r, int c) { return (f32 *)((int)m + ((c << 2) + (r << 4))); }
+
+// Turns a matrix by an angle about one of the three axes, with the turn on the left.
+extern "C" void TurnMatrixLeft209170(const void *from, int axis, void *to, f32 angle)
+{
+    const int *next = &data_0027C090[axis];
+    f32 s = SinFloat247170__Fv(angle);
+    f32 c = func_00246FA0__Fv(angle);
+    UnkMat209170 turn;
+    memset(&turn, 0, 0x40);
+    int a = next[0];
+    int b = next[1];
+    int own = next[2];
+    *El209170(&turn, own, own) = 1.0f;
+    *El209170(&turn, a, a) = c;
+    *El209170(&turn, b, b) = c;
+    *El209170(&turn, a, b) = -s;
+    *El209170(&turn, b, a) = s;
+    MatMul209708__FPvN20(&turn, from, to);
+}
+
+// The same with the turn on the right and the angle the other way.
+extern "C" void TurnMatrixRight209280(const void *from, int axis, void *to, f32 angle)
+{
+    const int *next = &data_002ACB10[axis];
+    f32 s = SinFloat247170__Fv(angle);
+    f32 c = func_00246FA0__Fv(angle);
+    UnkMat209170 turn;
+    memset(&turn, 0, 0x40);
+    int a = next[0];
+    int b = next[1];
+    int own = next[2];
+    *El209170(&turn, own, own) = 1.0f;
+    *El209170(&turn, a, a) = c;
+    *El209170(&turn, a, b) = s;
+    *El209170(&turn, b, a) = -s;
+    *El209170(&turn, b, b) = c;
+    func_00209880(from, &turn, to);
+}
+
+// Makes the matrix of a turn by an angle about one of the three axes.
+extern "C" void SetTurnMatrix209390(void *m, int axis, f32 angle)
+{
+    const int *next = &data_0027C0A8[axis];
+    f32 s = SinFloat247170__Fv(angle);
+    f32 c = func_00246FA0__Fv(angle);
+    memset(m, 0, 0x30);
+    *El209170(m, next[2], next[2]) = 1.0f;
+    *El209170(m, next[0], next[0]) = c;
+    *El209170(m, next[1], next[1]) = c;
+    *El209170(m, next[0], next[1]) = -s;
+    *El209170(m, next[1], next[0]) = s;
+}
+
+extern "C" void *malloc(u32);
+extern "C" void free__Fv(void *);
+
+// The roots of a second degree equation: the discriminant and both roots, the smaller one first.
+extern "C" void SolveQuadratic208428(f32 *root, const f32 *eq)
+{
+    if (__builtin_fabsf(eq[0]) < 1e-10f)
+    {
+        root[0] = 0.0f;
+        if (__builtin_fabsf(eq[1]) > 1e-10f)
+        {
+            root[0] = -1.0f;
+            return;
+        }
+        root[1] = root[2] = -eq[2] / eq[1];
+    }
+    else
+    {
+        root[0] = eq[1] * eq[1] - eq[0] * eq[2] * 4.0f;
+        if (root[0] > 0.0f)
+        {
+            f32 r = sqrtf(root[0]);
+            f32 b = -eq[1];
+            f32 inv = 0.5f / eq[0];
+            root[1] = (b - r) * inv;
+            root[2] = (b + r) * inv;
+        }
+    }
+}
+
+// The same for a discriminant that may be 0.
+extern "C" void SolveQuadratic208500(f32 *root, const f32 *eq)
+{
+    if (__builtin_fabsf(eq[0]) < 1e-10f)
+    {
+        root[0] = 0.0f;
+        if (__builtin_fabsf(eq[1]) < 1e-10f)
+        {
+            root[0] = -1.0f;
+            return;
+        }
+        root[1] = root[2] = -eq[2] / eq[1];
+    }
+    else
+    {
+        root[0] = eq[1] * eq[1] - eq[0] * eq[2] * 4.0f;
+        if (root[0] >= 0.0f)
+        {
+            f32 r = sqrtf(root[0]);
+            f32 b = -eq[1];
+            f32 inv = 0.5f / eq[0];
+            root[1] = (b - r) * inv;
+            root[2] = (b + r) * inv;
+        }
+    }
+}
+
+// Gives back every block of an arena but the first, which is used again from its start.
+void Free20A250(UnkObj209EB8 *self)
+{
+    UnkArena20A1C8 *arg0 = (UnkArena20A1C8 *)self;
+    void **block = (void **)arg0->mBlocks04;
+    while (1)
+    {
+        if (block == 0)
+            break;
+        void **next = (void **)*block;
+        if (block == (void **)arg0->mFirst00)
+            break;
+        free__Fv(block);
+        block = next;
+    }
+    u8 *first = (u8 *)arg0->mFirst00;
+    int size = 0x7FE0;
+    arg0->mCur08 = (u32)(((u64)(first + 4) + 0x1F) & 0xFFFFFFE0ULL);
+    if (arg0->mSize12 != 0)
+        size = arg0->mSize12;
+    arg0->mBlocks04 = first;
+    arg0->mEnd0C = arg0->mCur08 + size;
+}
+
+// Takes memory from an arena that has no room left: adds a block with room for at least that much.
+void *Malloc20A2E8(void *self, int bytes)
+{
+    UnkArena20A1C8 *arg0 = (UnkArena20A1C8 *)self;
+    u32 size = (bytes + 0x1F) & 0xFFFFFFE0;
+    u32 total = 0x7FD8;
+    if (total < size)
+        total = size;
+    u8 *block = (u8 *)malloc(total + 0x28);
+    *(void **)block = arg0->mBlocks04;
+    arg0->mBlocks04 = block;
+    u32 start = (u32)(((u64)(block + 4) + 0x1F) & 0xFFFFFFE0ULL);
+    arg0->mCur08 = start + size;
+    arg0->mEnd0C = start + total;
+    return (void *)start;
+}
+
+// Memory whose address is a multiple of a power of two; what malloc gave is kept in the word before it.
+void *AlignedMalloc20A108(int size, int align)
+{
+    size += 8;
+    int *block = (int *)malloc(size + align);
+    int at = (int)((long)(int)block + align + 7) & -align;
+    block[0] = 0x65981234;
+    ((int **)at)[-1] = block;
+    return (void *)at;
+}
+
+extern "C" f32 AtofOrZero20D048__Fi(int);
+
+// The next word of the text being read, as a number.
+extern "C" f32 NextNumber2080D0()
+{
+    return AtofOrZero20D048__Fi(NextToken20CFF0__FPcPCc(0, data_002ACA78));
 }

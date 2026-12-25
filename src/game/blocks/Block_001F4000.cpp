@@ -240,7 +240,7 @@ void Destroy1F74D0(UnkObj1F7540 *arg0, int arg1)
 
 extern "C" void *__builtin_new(unsigned int);
 void DeleteRanges1D5878(int, int);             // 0x001D5878
-int func_001D6028(void *, void *, int);   // 0x001D6028
+int InitListenerObject1D6028(void *, void *, int);   // 0x001D6028
 
 struct UnkObj1F4560
 {
@@ -253,7 +253,7 @@ void func_001F4560(UnkObj1F4560 *arg0, int arg1)
     if (arg0->mField1C != 0)
         DeleteRanges1D5878(arg0->mField1C, 3);
     arg0->mField1C = 0;
-    arg0->mField1C = func_001D6028(__builtin_new(0x40), arg0, arg1);
+    arg0->mField1C = InitListenerObject1D6028(__builtin_new(0x40), arg0, arg1);
 }
 
 struct UnkNode1F4110
@@ -760,7 +760,7 @@ void func_001F6AE8(UnkObj1F6AE8 *arg0, int arg1)
 }
 
 extern "C" void *NextObject1F5D88(void *, void *); // 0x001F5D88
-extern "C" int func_001F4448(void *); // 0x001F4448
+extern "C" int GetField2A1F4448(void *); // 0x001F4448
 
 void func_001F5E48(char *arg0, char **arg1)
 {
@@ -776,7 +776,7 @@ void func_001F5E48(char *arg0, char **arg1)
         *(void **)(arg0 + 0x10) = NextObject1F5D88(arg0, node);
         if (node == 0)
             return;
-        if (func_001F4448(node) == 0)
+        if (GetField2A1F4448(node) == 0)
         {
             char *vt2 = *(char **)arg1;
             typedef void (*DoFn)(void *, void *);
@@ -795,7 +795,7 @@ void func_001F5E48(char *arg0, char **arg1)
             if (node == 0)
                 return;
             *(void **)(arg0 + 0x10) = NextObject1F5D88(arg0, node);
-            if (func_001F4448(node) == 1)
+            if (GetField2A1F4448(node) == 1)
             {
                 char *vt2 = *(char **)arg1;
                 typedef void (*DoFn)(void *, void *);
@@ -2476,4 +2476,64 @@ extern "C" int PlaceObject1F4EB0(void *from, void *self, const void *turn, const
         hull->mNext1C = (int)(hull->mNow00 + 10.0f);
     }
     return 1;
+}
+
+struct UnkContact1F7958
+{
+    UnkContact1F7958 *mPrev00;
+    UnkContact1F7958 *mNext04;
+};
+
+struct UnkContacts1F7958
+{
+    char pad00[0x20];
+    UnkContact1F7958 *mFirst20;
+    char pad24[0x1A];
+    u16 mCount3E;
+};
+
+// Takes a contact out of the list of its system.
+extern "C" void UnlinkContact1F7958(UnkContacts1F7958 *arg0, UnkContact1F7958 *contact)
+{
+    char unused[8];
+    UnkContact1F7958 *next = contact->mNext04;
+    UnkContact1F7958 *prev = contact->mPrev00;
+    if (prev != 0)
+        prev->mNext04 = next;
+    if (next != 0)
+        next->mPrev00 = prev;
+    else
+        arg0->mFirst20 = prev;
+    arg0->mCount3E--;
+}
+
+extern "C" char data_002AB9D8[]; // vtable of IVP_Controller
+
+// The destructor of IVP_Standard_Gravity_Controller.
+extern "C" void DestroyGravity1F7268(void *self, int flags)
+{
+    int t = flags & 1;
+    *(void **)self = data_002AB9D8;
+    if (t != 0)
+        __builtin_delete(self);
+}
+
+struct UnkInner1F4448
+{
+    char pad00[0x2A];
+    u16 mField2A;
+};
+
+struct UnkOuter1F4448
+{
+    char pad00[0x94];
+    UnkInner1F4448 *mInner94;
+};
+
+int GetField2A1F4448(void *self)
+{
+    UnkOuter1F4448 *arg0 = (UnkOuter1F4448 *)self;
+    if (arg0->mInner94 == 0)
+        return -1;
+    return arg0->mInner94->mField2A;
 }

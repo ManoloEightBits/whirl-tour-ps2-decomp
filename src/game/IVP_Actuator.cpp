@@ -14,7 +14,7 @@ extern char data_002AB9D8[]; // vtable of IVP_Controller (the base of the whole 
 
 void ActionFree20A0E8(void *);                    // 0x0020A0E8
 void RemoveListenerAndRelease2030D8(void *, void *);            // 0x002030D8: removes a listener from an active value
-void func_00217D90(void *);                    // 0x00217D90
+void UpdateDistance217D90(void *);                    // 0x00217D90
 void func_00218048(int, int);                  // 0x00218048
 
 void IVP_Actuator::Slot1(void *)
@@ -161,7 +161,7 @@ int IVP_Anchor_Check_Dist::Slot1()
 
 void IVP_Anchor_Check_Dist::Slot2()
 {
-    func_00217D90((void *)mField0C);
+    UpdateDistance217D90((void *)mField0C);
 }
 
 void IVP_Anchor_Check_Dist::Slot3()
@@ -187,7 +187,7 @@ void IVP_Anchor_Check_Dist::Dtor21AA38(int flags)
 void IVP_Anchor_Check_Dist::Method21A8F0(f32 v)
 {
     mField40 = v;
-    func_00217D90(this);
+    UpdateDistance217D90(this);
 }
 
 extern char data_002AD540[]; // vtable of IVP_Actuator_Two_Point

@@ -652,7 +652,7 @@ struct UnkArg211470
 
 extern "C" {
 void *__builtin_new(unsigned int);
-int func_001C7010(void *, int, int);
+int InitMindist1C7010(void *, int, int);
 void func_001C7468(int, UnkArg211470 *, UnkArg211470 *, void *, void *);
 int CreateWatcher1D1A20(void *, int, UnkArg211470 *, UnkArg211470 *);
 }
@@ -679,7 +679,7 @@ int IVP_Collision_Delegator_Root_Mindist_Slot6_00211470(int arg0, UnkArg211470 *
         }
         else
         {
-            r = func_001C7010(__builtin_new(0x80), f14, arg0);
+            r = InitMindist1C7010(__builtin_new(0x80), f14, arg0);
         }
         func_001C7468(r, arg1, arg2, p1 + 4, p2 + 4);
         res = r;
@@ -2029,4 +2029,49 @@ extern "C" void ProjectOnTriangle212A70(int *mesh, u16 *edge, const f32 *point, 
     *(f32 *)((char *)out + data_0027C0F8[side - 1]) = second;
     *(f32 *)((char *)out + data_0027C0F8[side]) = whole - first - second;
     *(f32 *)((char *)out + data_0027C0F8[side + 1]) = first;
+}
+
+extern "C" void ByteSwap1620A040__FPUs(void *);
+
+struct UnkBits211B10
+{
+    u8 mBits0 : 2;
+    u32 mBits2 : 2;
+    u32 mBits4 : 4;
+    u32 mBits8 : 24;
+};
+
+struct UnkLedge211B10
+{
+    int mField00;
+    int mField04;
+    UnkBits211B10 mBits08;
+    u16 mField0C;
+    u16 mField0E;
+};
+
+// Turns the bytes of the head of a ledge the other way round.
+extern "C" void SwapLedgeHead211B10(UnkLedge211B10 *arg0)
+{
+    ByteSwap32_209FD8__FPi(&arg0->mField00);
+    ByteSwap32_209FD8__FPi(&arg0->mField04);
+    u32 bits = *(u32 *)&arg0->mBits08;
+    ByteSwap32_209FD8__FPi(&bits);
+    arg0->mBits08.mBits0 = *(u8 *)&bits & 3;
+    arg0->mBits08.mBits2 = (bits >> 2) & 3;
+    arg0->mBits08.mBits4 = *(u8 *)&bits >> 4;
+    arg0->mBits08.mBits8 = bits >> 8;
+    ByteSwap1620A040__FPUs(&arg0->mField0C);
+    ByteSwap1620A040__FPUs(&arg0->mField0E);
+}
+
+extern "C" char data_002ACF58[]; // vtable of IVP_Collision_Delegator
+
+// The destructor of IVP_Collision_Delegator_Root.
+extern "C" void DestroyDelegatorRoot211648(void *self, int flags)
+{
+    int t = flags & 1;
+    *(void **)self = data_002ACF58;
+    if (t != 0)
+        __builtin_delete(self);
 }

@@ -159,7 +159,7 @@ struct UnkOwner1C7170
     virtual void Slot0(void *);
 };
 
-extern "C" void func_001CB4E0__FPv(void *);
+extern "C" void UnlinkObjects1CB4E0__FPv(void *);
 extern "C" void func_001CB310__FPvP12UnkObj1CB310(void *, void *);
 extern "C" void func_001CB270__FPvT0(void *, void *);
 extern "C" int func_001CADE8(void *);
@@ -182,7 +182,7 @@ IVP_Mindist::~IVP_Mindist()
     counts->mDead40++;
     void *pairs = *(void **)(env + 0x10);
     if ((*(u64 *)((char *)this + 0x10) >> 42) & 3)
-        func_001CB4E0__FPv(this);
+        UnlinkObjects1CB4E0__FPv(this);
     switch ((int)(*(u64 *)((char *)this + 0x10) >> 50) & 0xF)
     {
     case 3:

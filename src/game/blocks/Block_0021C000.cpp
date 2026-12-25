@@ -895,3 +895,55 @@ void SortRotationAxes21C7D0(void *self)
         arg0->mLimited129++;
     arg0->mTotal12A = arg0->mFixed126 + arg0->mFixed127 + arg0->mLimited128 + arg0->mLimited129;
 }
+
+extern "C" void func_0021A910__FP12UnkObj218740(void *);
+
+struct UnkValue21C238
+{
+    char pad00[0x1C];
+    f32 mValue1C;
+};
+
+struct UnkActuator21C238
+{
+    char pad00[0xA4];
+    f32 mFieldA4;
+    f32 mScaleA8;
+    f32 mFieldAC;
+    f32 mFieldB0;
+    f32 mFieldB4;
+    char padB8[0x28];
+    UnkValue21C238 *mValuesE0[4];
+};
+
+// One of the four values that an actuator follows has changed: takes it. Stops the game for any other one.
+extern "C" void TakeValue21C238(UnkActuator21C238 *arg0, UnkValue21C238 *value)
+{
+    if (value == arg0->mValuesE0[0])
+    {
+        if (arg0->mFieldA4 != value->mValue1C)
+        {
+            arg0->mFieldA4 = value->mValue1C;
+            func_0021A910__FP12UnkObj218740(arg0);
+        }
+    }
+    else if (value == arg0->mValuesE0[1])
+    {
+        arg0->mFieldAC = value->mValue1C * arg0->mScaleA8;
+        func_0021A910__FP12UnkObj218740(arg0);
+    }
+    else if (value == arg0->mValuesE0[2])
+    {
+        arg0->mFieldB0 = value->mValue1C * arg0->mScaleA8;
+        func_0021A910__FP12UnkObj218740(arg0);
+    }
+    else if (value == arg0->mValuesE0[3])
+    {
+        arg0->mFieldB4 = value->mValue1C * arg0->mScaleA8;
+        func_0021A910__FP12UnkObj218740(arg0);
+    }
+    else
+    {
+        *(int *)0 = 0;
+    }
+}

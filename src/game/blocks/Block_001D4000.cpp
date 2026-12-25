@@ -270,7 +270,7 @@ extern char data_002A9F78[];
 
 void ActionFree20A160(void *);
 
-void func_001FE988(void *, int);
+void DestroySurfaceManager1FE988(void *, int);
 
 extern "C" void *__builtin_new(unsigned int);
 
@@ -359,7 +359,7 @@ void IVP_SurfaceManager_Ball_Slot10_001D57D8(void *arg0, int arg1)
         ActionFree20A160(p);
         *(void **)((char *)arg0 + 4) = 0;
     }
-    func_001FE988(arg0, arg1);
+    DestroySurfaceManager1FE988(arg0, arg1);
 }
 
 void func_001D5480(int, int); // 0x001D5480
@@ -461,10 +461,10 @@ struct UnkStatic1D5480
 
 extern UnkStatic1D5480 data_002B4898;
 extern char data_002A9F78[];
-void *func_0020A108(int, int);
+void *AlignedMalloc20A108(int, int);
 extern "C" void *memset(void *, int, unsigned int);
 void ActionFree20A160(void *);
-void func_001FE988(void *, int);
+void DestroySurfaceManager1FE988(void *, int);
 
 void func_001D5480(int arg0, int arg1)
 {
@@ -473,7 +473,7 @@ void func_001D5480(int arg0, int arg1)
         if (arg0 != 0)
         {
             data_002B4898.mVt00 = data_002A9F78;
-            void *p = func_0020A108(0x20, 0x10);
+            void *p = AlignedMalloc20A108(0x20, 0x10);
             data_002B4898.mPtr04 = p;
             memset(p, 0, 0x20);
             return;
@@ -484,7 +484,7 @@ void func_001D5480(int arg0, int arg1)
             ActionFree20A160(data_002B4898.mPtr04);
             data_002B4898.mPtr04 = 0;
         }
-        func_001FE988(&data_002B4898, 2);
+        DestroySurfaceManager1FE988(&data_002B4898, 2);
     }
 }
 
@@ -1372,7 +1372,7 @@ char *func_001D5570(char *arg0, char *arg1, f32 *arg2, char *arg3, void *arg4, i
 extern "C" void Init1D8298__15UnkHolder1D9900(void *);
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" void ActionFree20A0E8__FPv(void *);
-extern "C" void *func_001F9E20(void *);
+extern "C" void *InitUnit1F9E20(void *);
 extern "C" void PushBack1F9E80__FP12UnkObj1F9E80i(void *, void *);
 extern "C" void PushBack1FA248__FP12UnkObj1FA248i(void *, int);
 extern "C" void func_001FA390__FP12UnkObj1FA390P13UnkNode1FA390(int, void *);
@@ -1471,7 +1471,7 @@ void *InitCore1D7800(char *self, char *obj)
     v->mCap00 = 1;
     v->Add(obj);
     arg0->mEnv0C = *(int *)(obj + 0x14);
-    arg0->mUnit16C = (s8 *)func_001F9E20(__builtin_new(0x24));
+    arg0->mUnit16C = (s8 *)InitUnit1F9E20(__builtin_new(0x24));
     PushBack1F9E80__FP12UnkObj1F9E80i(arg0->mUnit16C, arg0);
     *arg0->mUnit16C = 8;
     PushBack1FA248__FP12UnkObj1FA248i(arg0, *(int *)arg0->mEnv0C);
@@ -1734,7 +1734,7 @@ extern "C" void *InitFixedCore1D7950(char *self, char *obj, const Quat1D7520 *ro
     v->mCap00 = 1;
     v->Add(obj);
     arg0->mEnv0C = *(int *)(obj + 0x14);
-    arg0->mUnit16C = (s8 *)func_001F9E20(__builtin_new(0x24));
+    arg0->mUnit16C = (s8 *)InitUnit1F9E20(__builtin_new(0x24));
     PushBack1F9E80__FP12UnkObj1F9E80i(arg0->mUnit16C, arg0);
     *arg0->mUnit16C = 8;
     PushBack1FA248__FP12UnkObj1FA248i(arg0, *(int *)arg0->mEnv0C);
@@ -1952,4 +1952,281 @@ extern "C" void *InitConstraintTemplate1D4410(char *arg0)
     t->mFieldEC = 0.3f;
     t->mField138[0] = t->mField138[1] = t->mField138[2] = t->mField138[3] = t->mField138[4] = t->mField138[5] = 0;
     return arg0;
+}
+
+struct UnkCorner1D4020
+{
+    f32 mAt00[4];
+};
+
+struct UnkBox1D4020
+{
+    char pad00[0x10];
+    f32 mCentre10[4];
+    char pad20[0x20];
+    f32 mHalf40[4];
+    f32 mScale50;
+};
+
+// Says if a box is between two corners along two of the axes.
+extern "C" int IsBoxInside1D4020(const UnkBox1D4020 *arg0, const UnkCorner1D4020 *low, const UnkCorner1D4020 *high, int axisA, int axisB, f32 size, f32 room)
+{
+    short axes[2];
+    axes[1] = axisB;
+    axes[0] = axisA;
+    f32 scale = size * arg0->mScale50;
+    for (int i = 1; i >= 0; i--)
+    {
+        int k = axes[i];
+        f32 half = scale * arg0->mHalf40[k];
+        if ((low->mAt00[k] - arg0->mCentre10[k]) * room > half)
+            return 0;
+        if ((high->mAt00[k] - arg0->mCentre10[k]) * room < half)
+            return 0;
+    }
+    return 1;
+}
+
+extern "C" void *func_0020D790__FPvi(void *, int);
+extern "C" void *InitHashStore20DD48__FP16VHashStore20DD48i(void *, int);
+extern "C" void func_001C82E0__FiPv(int, void *);
+extern "C" char data_002AA040[]; // vtable of IVP_U_Set_Active<IVP_Mindist_Base>
+extern "C" char data_002AA020[]; // vtable of IVP_U_Set_Active<IVP_Real_Object>
+extern "C" char data_002AA000[]; // vtable of IVP_U_Set_Active<IVP_Core>
+
+struct UnkVec1D6028
+{
+    u16 mCap00;
+    u16 mCount02;
+    void *mData04;
+
+    UnkVec1D6028()
+    {
+        mCap00 = 0;
+        mCount02 = 0;
+        mData04 = 0;
+    }
+};
+
+struct UnkHash1D6028
+{
+    int pad00[3];
+    void *mVt0C;
+
+    UnkHash1D6028(int size) { func_0020D790__FPvi(this, size); }
+};
+
+struct UnkPairSet1D6028 : UnkHash1D6028
+{
+    UnkPairSet1D6028(int size) : UnkHash1D6028(size) { mVt0C = data_002AA040; }
+};
+
+struct UnkObjectHash1D6028 : UnkHash1D6028
+{
+    UnkObjectHash1D6028(int size) : UnkHash1D6028(size) { mVt0C = data_002AA020; }
+};
+
+struct UnkObjectSet1D6028 : UnkObjectHash1D6028
+{
+    UnkVec1D6028 mListeners10;
+
+    UnkObjectSet1D6028(int size) : UnkObjectHash1D6028(size) {}
+};
+
+struct UnkCoreHash1D6028 : UnkHash1D6028
+{
+    UnkCoreHash1D6028(int size) : UnkHash1D6028(size) { mVt0C = data_002AA000; }
+};
+
+struct UnkCoreSet1D6028 : UnkCoreHash1D6028
+{
+    UnkVec1D6028 mListeners10;
+
+    UnkCoreSet1D6028(int size) : UnkCoreHash1D6028(size) {}
+};
+
+struct UnkStore1D6028
+{
+    char pad00[0x14];
+};
+
+struct UnkBits1D6028
+{
+    u64 mLow : 42;
+    u64 mLinked : 2;
+    u64 mKind : 2;
+    u64 mHigh : 18;
+};
+
+struct UnkPair1D6028
+{
+    char pad00[0x10];
+    u64 mState10;
+    char pad18[0x3C];
+    f32 mGap54;
+
+    UnkBits1D6028 *Bits() { return (UnkBits1D6028 *)&mState10; }
+    void SetKind(u64 v) { mState10 = (mState10 & ~((u64)3 << 0x2C)) | (v << 0x2C); }
+    void SetLinked(u64 v) { mState10 = (mState10 & ~((u64)3 << 0x2A)) | (v << 0x2A); }
+};
+
+struct UnkSideBase1D6028
+{
+    int pad00;
+    virtual int Slot0();
+};
+
+struct UnkSide1D6028 : UnkSideBase1D6028
+{
+    UnkSide1D6028 *mNext08;
+    char pad0C[0xC];
+    s16 mOffset18;
+
+    UnkPair1D6028 *Pair() { return (UnkPair1D6028 *)((char *)this + mOffset18); }
+};
+
+struct UnkEntry1D6028
+{
+    int pad00;
+    u16 mNext04;
+    int pad08;
+    UnkSide1D6028 *mItem0C;
+};
+
+struct UnkHeap1D6028
+{
+    int pad00;
+    UnkEntry1D6028 *mItems04;
+    char pad08[6];
+    u16 mFirst0E;
+};
+
+struct UnkObject1D6028
+{
+    char pad00[0x14];
+    char *mEnv14;
+    char pad18[8];
+    UnkSide1D6028 *mFar20;
+    UnkSide1D6028 *mClose24;
+    char pad28[0x3C];
+    UnkHeap1D6028 mHeap64;
+    char pad74[4];
+    u8 mKind78;
+};
+
+struct UnkWalk1D6028
+{
+    UnkHeap1D6028 *mHeap00;
+    int mAt04;
+
+    UnkWalk1D6028(UnkHeap1D6028 *heap)
+    {
+        mHeap00 = heap;
+        mAt04 = heap->mFirst0E;
+    }
+    UnkSide1D6028 *Next()
+    {
+        UnkSide1D6028 *item;
+        if (mAt04 != 0xFFFF)
+        {
+            UnkEntry1D6028 *entry = (UnkEntry1D6028 *)(mAt04 * 0x10 + (int)mHeap00->mItems04);
+            item = entry->mItem0C;
+            mAt04 = entry->mNext04;
+        }
+        else
+        {
+            item = 0;
+        }
+        return item;
+    }
+};
+
+struct UnkOptions1D6028
+{
+    int mObjects00;
+    int mCores04;
+    int mSolid08;
+    f32 mExtra0C;
+};
+
+struct UnkWatch1D6028
+{
+    UnkObject1D6028 *mObj00;
+    f32 mExtra04;
+    UnkVec1D6028 mVec08;
+    UnkPairSet1D6028 mPairs10;
+    UnkVec1D6028 mVec20;
+    UnkObjectSet1D6028 *mObjects28;
+    void *mObjectCounts2C;
+    void *mCoreCounts30;
+    UnkCoreSet1D6028 *mCores34;
+
+    UnkWatch1D6028(UnkObject1D6028 *obj, const UnkOptions1D6028 *options);
+};
+
+// Makes an object one that only watches what comes near: the sets of what is inside, and the pairs that it already has.
+UnkWatch1D6028::UnkWatch1D6028(UnkObject1D6028 *obj, const UnkOptions1D6028 *options)
+    : mPairs10(0x10)
+{
+    mObj00 = obj;
+    if (options->mObjects00 != 0)
+    {
+        mObjects28 = new UnkObjectSet1D6028(0x10);
+        mObjectCounts2C = InitHashStore20DD48__FP16VHashStore20DD48i(__builtin_new(0x14), 0x10);
+    }
+    else
+    {
+        mObjects28 = 0;
+        mObjectCounts2C = 0;
+    }
+    if (options->mCores04 != 0)
+    {
+        mCores34 = new UnkCoreSet1D6028(0x10);
+        mCoreCounts30 = InitHashStore20DD48__FP16VHashStore20DD48i(__builtin_new(0x14), 0x10);
+    }
+    else
+    {
+        mCores34 = 0;
+        mCoreCounts30 = 0;
+    }
+    if (options->mSolid08 == 0)
+    {
+        if (mObj00->mKind78 == 0x10)
+        {
+            mObj00->mKind78 = 9;
+            func_001C82E0__FiPv(*(int *)(mObj00->mEnv14 + 0x10), mObj00);
+        }
+    }
+    mExtra04 = options->mExtra0C;
+    for (UnkSide1D6028 *side = mObj00->mClose24; side != 0; side = side->mNext08)
+    {
+        UnkPair1D6028 *pair = side->Pair();
+        pair->SetKind(1);
+        AddObjectPair1D5A78((char *)this, (int)pair);
+        pair->SetLinked(1);
+    }
+    for (UnkSide1D6028 *side = mObj00->mFar20; side != 0; side = side->mNext08)
+    {
+        UnkPair1D6028 *pair = side->Pair();
+        pair->Bits()->mKind = 1;
+        if (pair->mGap54 < 0.0f)
+        {
+            AddObjectPair1D5A78((char *)this, (int)pair);
+            pair->SetLinked(1);
+        }
+        else
+        {
+            pair->SetLinked(0);
+        }
+    }
+    UnkWalk1D6028 walk(&mObj00->mHeap64);
+    while (UnkSide1D6028 *side = walk.Next())
+    {
+        if (side->Slot0() == 0)
+        {
+            UnkPair1D6028 *pair = side->Pair();
+            if (((pair->mState10 >> 0x2C) & 3) == 0)
+                pair->SetKind(1);
+        }
+    }
 }

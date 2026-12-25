@@ -121,7 +121,7 @@ struct UnkElem1E25E0
     int mField34;
 };
 
-f32 func_001E0D08(f32); // 0x001E0D08
+f32 TakeEnergy1E0D08(f32); // 0x001E0D08
 
 struct UnkSub1E20F8_34
 {
@@ -244,7 +244,7 @@ struct UnkSelf1E3E50
     UnkVec1E3E50 mVec24; // 0x24
 };
 
-int func_001DA0E0(int, UnkArg1E3E50 *);
+int FindInfo1DA0E0(int, UnkArg1E3E50 *);
 
 void GrowPtrVec20D0B0(void *);
 
@@ -357,7 +357,7 @@ void func_001E20F8(UnkObj1E20F8 *arg0)
         return;
     if (s30->mField10 == 0 && arg0->mSub34->mField10 == 0)
     {
-        f32 d = func_001E0D08(f);
+        f32 d = TakeEnergy1E0D08(f);
         arg0->mSub30->mSub0C->mSub34.Add(d);
         arg0->mField2C -= d;
     }
@@ -442,8 +442,8 @@ void func_001E3E50(UnkSelf1E3E50 *arg0, UnkArg1E3E50 *arg1)
         {
             UnkVec1E3E50 *vec = &arg0->mVec24;
             count += 1;
-            target->mField58 = func_001DA0E0(cur->mObj10->mField9C, arg1);
-            target->mField5C = func_001DA0E0(cur->mObj24->mField9C, arg1);
+            target->mField58 = FindInfo1DA0E0(cur->mObj10->mField9C, arg1);
+            target->mField5C = FindInfo1DA0E0(cur->mObj24->mField9C, arg1);
             target->mField64 = cur->mField58;
             target->mField60 = cur->mField60;
             if (vec->mCount02 >= vec->mCap00)
@@ -1680,8 +1680,8 @@ extern "C" void *func_001F6A68__FP12UnkObj1F6A68i(void *, void *);
 extern "C" void func_001F6BE0__FPvi(void *, void *);
 extern "C" void func_001DA150__FiPv(void *, void *);
 extern "C" void RemoveCore1F6CD8__FPvT0(void *, void *);
-extern "C" void *func_001DA0E0__FPvT0(void *, void *);
-extern "C" void func_001F7958__FPvT0i(void *, void *);
+extern "C" void *FindInfo1DA0E0__FPvT0(void *, void *);
+extern "C" void UnlinkContact1F7958__FPvT0i(void *, void *);
 extern "C" void PushContact1F7A30__FPvT0(void *, void *);
 extern "C" void func_001DA280__FPvT0(void *, void *);
 extern "C" void *func_001E00A8(void *);
@@ -1799,7 +1799,7 @@ struct UnkGroup1E0278 : UnkGroupBase1E0278
     UnkVec1E0278 mPairs34;
     s16 mCount3C;
 
-    UnkInfo1E0278 *InfoOf(UnkCore1E0278 *core) { return (UnkInfo1E0278 *)func_001DA0E0__FPvT0(core, this); }
+    UnkInfo1E0278 *InfoOf(UnkCore1E0278 *core) { return (UnkInfo1E0278 *)FindInfo1DA0E0__FPvT0(core, this); }
     int Has(void *contact)
     {
         int found = 0;
@@ -1878,7 +1878,7 @@ extern "C" void SplitGroup1E0278(UnkGroup1E0278 *arg0, UnkCore1E0278 *root)
             void *contact = pair->mContacts00.At(j);
             if (!arg0->Has(contact))
                 *(int *)0 = 0;
-            func_001F7958__FPvT0i(arg0, contact);
+            UnlinkContact1F7958__FPvT0i(arg0, contact);
             PushContact1F7A30__FPvT0(made, contact);
             if (from != 0)
             {
@@ -2047,4 +2047,76 @@ extern "C" void InitPairMotion1E0890(UnkMotion1E0890 *arg0, UnkCore1E0890 *one, 
         arg0->mMassA34 = arg0->mCoreA60->mInertia20.w;
         arg0->mInvMassA3C = arg0->mCoreA60->mInvMass4C;
     }
+}
+
+extern "C" char data_002AB9D8[]; // vtable of IVP_Controller
+
+// The destructor of IVP_Friction_Sys_Static.
+extern "C" void DestroyFriction1E17A8(void *self, int flags)
+{
+    int t = flags & 1;
+    *(void **)self = data_002AB9D8;
+    if (t != 0)
+        __builtin_delete(self);
+}
+
+struct UnkVec1E0D08
+{
+    f32 mAt00[4];
+
+    UnkVec1E0D08() {}
+};
+
+struct UnkMotion1E0D08
+{
+    UnkVec1E0D08 mTurn00[2];
+    char pad20[0x10];
+    f32 mTurnSpeed30;
+    f32 mTurnMassA34;
+    f32 mTurnMassB38;
+    f32 mTurnInvA3C;
+    f32 mTurnInvB40;
+    f32 mSpeed44;
+    f32 mMassA48;
+    f32 mMassB4C;
+    f32 mInvA50;
+    f32 mInvB54;
+    f32 mEnergy58;
+    f32 mTurnEnergy5C;
+    char pad60[8];
+    f32 mTotal68;
+    int pad6C;
+};
+
+struct UnkContact1E0D08
+{
+    char pad00[0x30];
+    void *mCoreA30;
+    void *mCoreB34;
+};
+
+static inline f32 Lost1E0D08(f32 speed, f32 massA, f32 massB, f32 invA, f32 invB)
+{
+    f32 e = massB * speed * speed;
+    f32 push = speed / (invA + invB);
+    speed -= push * invB;
+    f32 b = massB * speed * speed;
+    speed = push * invA;
+    return (e - massA * speed * speed - b) * 0.5f;
+}
+
+// Takes some of the energy of the movement of two cores against each other, up to a tenth of it. Returns how much.
+extern "C" f32 TakeEnergy1E0D08(UnkContact1E0D08 *arg0, f32 most)
+{
+    UnkMotion1E0D08 m;
+    InitPairMotion1E0890((UnkMotion1E0890 *)&m, (UnkCore1E0890 *)arg0->mCoreA30, (UnkCore1E0890 *)arg0->mCoreB34);
+    m.mEnergy58 = Lost1E0D08(m.mSpeed44, m.mMassA48, m.mMassB4C, m.mInvA50, m.mInvB54);
+    m.mTurnEnergy5C = Lost1E0D08(m.mTurnSpeed30, m.mTurnMassA34, m.mTurnMassB38, m.mTurnInvA3C, m.mTurnInvB40);
+    m.mTotal68 = m.mTurnEnergy5C + m.mEnergy58;
+    if (m.mTotal68 * 0.1f < most)
+        most = m.mTotal68 * 0.1f;
+    if (m.mTotal68 < 1e-10f)
+        return 0.0f;
+    func_001E0B98((char *)&m, most / m.mTotal68);
+    return most;
 }

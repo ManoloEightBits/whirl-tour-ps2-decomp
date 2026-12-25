@@ -848,7 +848,7 @@ void func_001FB3E8(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
         AddCoreToConstraint1FA958(arg0, (const f32 *)arg3, (char *)arg2, (f32 *)(arg0 + 0x40), (f32 *)(arg0 + 0xB0), -1.0f);
 }
 
-void func_001D8E40(int, f32);
+void DampCore1D8E40(int, f32);
 void AddVecs80And901D9708(int);
 
 void IVP_Standard_Gravity_Controller_Slot5_001FA5A0(char *arg0, f32 *arg1, char *arg2)
@@ -856,7 +856,7 @@ void IVP_Standard_Gravity_Controller_Slot5_001FA5A0(char *arg0, f32 *arg1, char 
     for (int i = *(u16 *)(arg2 + 2) - 1; i >= 0; i--)
     {
         int obj = *(int *)(i * 4 + *(int *)(arg2 + 4));
-        func_001D8E40(obj, *arg1);
+        DampCore1D8E40(obj, *arg1);
         AddVecs80And901D9708(obj);
         VuAddScaled((char *)obj + 0xB0, (char *)obj + 0xB0, arg0 + 0x10, *arg1);
     }
@@ -1652,7 +1652,7 @@ extern "C" int TrySleepUnit1F9100(char *unit, char *env)
     return 1;
 }
 
-extern "C" char *func_001F9E20(void *);
+extern "C" char *InitUnit1F9E20(void *);
 extern "C" char *GetLastInChain1E1EC0__FPv(void *);
 
 // Takes an entry out keeping the order, and returns the index to go on from.
@@ -1674,7 +1674,7 @@ void SplitUnit1F7D88(char *arg0, int chain)
     char *other = (char *)chain;
     int more = 0;
     char *left = 0;
-    char *unit = func_001F9E20(__builtin_new(0x24));
+    char *unit = InitUnit1F9E20(__builtin_new(0x24));
     *unit = 1;
     func_001FA390(*(UnkObj1FA390 **)(*(char **)(other + 0xC) + 8), (UnkNode1FA390 *)unit);
     for (int i = 0; i < ((UnkVec1F9AA0 *)(arg0 + 0xC))->len(); i++)
@@ -1766,4 +1766,42 @@ extern "C" void SortControllers1F8D40(void *self)
         i = j;
         j++;
     }
+}
+
+struct UnkVec1F9E20
+{
+    u16 mCap00;
+    u16 mCount02;
+    void *mData04;
+};
+
+struct UnkUnit1F9E20
+{
+    u32 mKind00 : 8;
+    u32 mBits8 : 2;
+    u32 mBits10 : 2;
+    u32 mBits12 : 2;
+    int pad04[2];
+    UnkVec1F9E20 mCores0C;
+    int mRoom14[2];
+    UnkVec1F9E20 mControllers1C;
+};
+
+// Starts a unit with room for two cores and without controllers.
+extern "C" char *InitUnit1F9E20(void *self)
+{
+    UnkUnit1F9E20 *arg0 = (UnkUnit1F9E20 *)self;
+    UnkVec1F9E20 *cores = &arg0->mCores0C;
+    cores->mData04 = arg0->mRoom14;
+    cores->mCap00 = 2;
+    cores->mCount02 = 0;
+    UnkVec1F9E20 *controllers = &arg0->mControllers1C;
+    controllers->mCap00 = 0;
+    controllers->mCount02 = 0;
+    controllers->mData04 = 0;
+    arg0->mBits8 = 0;
+    arg0->mKind00 = 8;
+    arg0->mBits12 = 0;
+    arg0->mBits10 = 0;
+    return (char *)arg0;
 }

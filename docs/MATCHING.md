@@ -1697,3 +1697,28 @@ From the forty-seventh round (nine physics functions and one parked):
 - **Two registers swapped in some of several equal loops:** declare the counter in each `for` (`0x0021C7D0`).
 - **`bltz`/`srl`/`or` around the conversion of a byte to float:** a `u32` variable, converted in its own statement (`0x001FF060`).
 - **After writing a function, try its parked callers:** the order of its parameters (here a float before the last pointer) was all that they lacked.
+
+From the forty-eighth round (40 physics functions and two parked):
+
+- **`bc1fl` or a filled slot in the game, ours `bc1f` or a `nop`, near a test of bits of a 64-bit word:** cast the shifted word before the mask,
+  `(int)(x >> 0x2E) & 3`, not `(x >> 0x2E) & 3` (`0x001CAFD0`, 4 lines to 0; `0x001CA068`, 11 to 0). Each test may need its own form: try them all.
+- **Setting two bits of a 64-bit word, one register off:** a bit field (`u64 mKind : 2`) instead of `(x & ~mask) | (v << n)` (`0x001D6028`). The order of
+  the `and` masks of a constructor is the order of the bit field assignments (`0x001CABD8`, `0x001C7010`).
+- **`$v0` and `$v1` swapped after a constructor call:** declare the called constructor as returning `void *` (`0x001D6028`, 14 lines to 2).
+- **Store of the vtable between stores of a base and of a member:** a base class whose constructor stores it, and the member in the derived one
+  (`0x001D6028`).
+- **A float parameter that changes twice:** reuse the parameter for the second result, with the other product in a local in between
+  (`speed -= push * invB; f32 b = ...; speed = push * invA;`, `0x001E0D08`, 33 words to 0).
+- **The far branch of an `else if` chain is the one written last:** test `!= 0` and put the chain that goes on inside it (`0x00206C88`, 29 lines to 0).
+- **First stores of a constructor in another order:** run all the orders; two of 24 match (`0x001CABD8`, `0x001C7010`).
+- **An extra `move` in a loop that takes digits:** `int digit = v % 16; int next = v / 16; sum += unit * digit; v = next;` (`0x001DB588`, 43 lines to 0).
+- **The pointer to the element taken after the constructor of a local of the loop:** declare it after that object (`0x00217D90`, 17 lines to 0).
+- **Registers of the counters of several loops:** one `i` for most of them and `j` only for the inner loop and the loop of the short branch; and an empty
+  `do { } while (0);` after the last call of a branch gives the alignment `nop` before the `else` (`0x001E6960`, 30 lines to 0).
+- **`addu` with the base first for an array parameter:** a pointer to a struct that holds the array (`0x001D4020`).
+- **Two roots:** store the lower one first, with `-b` in a local (`0x00208428`, `0x00208500`).
+- **A list freed with a jump to the test at the bottom:** `while (1) { if (p == 0) break; next = *p; if (p == first) break; free(p); p = next; }`
+  (`0x0020A250`, 13 lines to 0).
+- **Swapped bytes of a word kept in a register:** a `u32` local whose low byte is read through `*(u8 *)&bits` (`0x00211B10`, 16 lines to 0).
+- **Empty vector:** write capacity, count, data where the game shows capacity, data, count (`0x001DBF00`, `0x001F9E20`).
+- **`lq`/`sq` copies grouped together:** a plain struct assignment (`0x00205378`, `0x00207140`).

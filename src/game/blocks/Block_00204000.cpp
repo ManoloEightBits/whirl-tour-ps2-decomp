@@ -1749,3 +1749,146 @@ void ByteSwap32_209FD8(int *arg0)
     out.bytes.d = in.bytes.a;
     *arg0 = out.word;
 }
+
+extern "C" int func_00208B28__Fi(void *);
+extern "C" void TurnMatrixLeft209170(const void *, int, void *, f32);
+extern "C" int printf(const char *, ...);
+extern "C" void MatSetIdentity2090B0__FPv(void *);
+extern "C" char data_002ACAC0[];
+extern "C" char data_002ACAE0[];
+
+struct __attribute__((aligned(16))) UnkVec205378
+{
+    f32 x, y, z, w;
+
+    UnkVec205378() {}
+    int Normalize()
+    {
+        f32 len2 = x * x + y * y + z * z;
+        if (len2 < 1e-10f)
+            return 0;
+        f32 inv = 1.0f / sqrtf(len2);
+        x *= inv;
+        y *= inv;
+        z *= inv;
+        return 1;
+    }
+};
+
+struct UnkMat205378
+{
+    UnkVec205378 mRows00[3];
+
+    UnkMat205378() {}
+    void Copy(const UnkMat205378 *from)
+    {
+        VuCopy(&mRows00[0], &from->mRows00[0]);
+        VuCopy(&mRows00[1], &from->mRows00[1]);
+        VuCopy(&mRows00[2], &from->mRows00[2]);
+    }
+};
+
+struct UnkPlace205378 : UnkMat205378
+{
+    f32 mPos30[4];
+
+    UnkPlace205378() {}
+};
+
+// The three angles that a rotation is made of, one about each axis. Returns 0 when the matrix is not a rotation.
+extern "C" int AnglesOfMatrix205378(const UnkMat205378 *from, f32 *angleZ, f32 *angleX, f32 *angleY)
+{
+    UnkMat205378 m;
+    m = *from;
+    if (func_00208B28__Fi(&m) == 0)
+    {
+        printf(data_002ACAC0);
+        return 0;
+    }
+    UnkVec205378 v;
+    UnkPlace205378 same;
+    UnkPlace205378 turn;
+    UnkPlace205378 noY;
+    UnkPlace205378 noX;
+    MatSetIdentity2090B0__FPv(&same);
+    v.x = m.mRows00[0].z;
+    v.y = 0.0f;
+    v.z = m.mRows00[2].z;
+    if (!v.Normalize())
+        *angleY = 0.0f;
+    else
+        *angleY = FastAtan2_1B1048(v.x, v.z);
+    TurnMatrixLeft209170(&same, 1, &turn, *angleY);
+    func_002067A0((f32 *)&turn, &m, (char *)&noY);
+    v.x = 0.0f;
+    v.y = noY.mRows00[1].z;
+    v.z = noY.mRows00[2].z;
+    if (!v.Normalize())
+        *angleX = 0.0f;
+    else
+        *angleX = -FastAtan2_1B1048(v.y, v.z);
+    TurnMatrixLeft209170(&same, 0, &turn, *angleX);
+    func_002067A0((f32 *)&turn, &noY, (char *)&noX);
+    v.x = noX.mRows00[0].x;
+    v.y = noX.mRows00[1].x;
+    v.z = 0.0f;
+    if (!v.Normalize())
+    {
+        *angleZ = 0.0f;
+        printf(data_002ACAE0);
+    }
+    else
+    {
+        *angleZ = FastAtan2_1B1048(v.y, v.x);
+    }
+    TurnMatrixLeft209170(&same, 2, &turn, *angleZ);
+    return 1;
+}
+
+// Copies a matrix of four rows.
+extern "C" void MatCopy207140(void *to, const void *from)
+{
+    *(VuMat *)to = *(const VuMat *)from;
+}
+
+extern "C" int CompareIgnoringCase231570__FPCcT0(const char *, const char *);
+extern "C" char *NextToken20CFF0__FPcPCc(char *, const char *);
+extern "C" f32 func_0020D048__Fi(char *);
+extern "C" char *func_0020CDF0__Fi(int);
+extern "C" int printf(const char *, ...);
+
+// Reads a matrix from a text file: its rotation, its position and the end mark. Returns 0, or an error text.
+extern "C" const char *ReadMatrix206C88(f32 (*arg0)[4], int file)
+{
+    char *token;
+    while ((token = func_0020CDF0__Fi(file)) != 0)
+    {
+        if (CompareIgnoringCase231570__FPCcT0("MATRIX_START", token) == 0)
+            continue;
+        if (CompareIgnoringCase231570__FPCcT0("MATRIX_ROT", token) == 0)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < 3; j++)
+                    arg0[i][j] = func_0020D048__Fi(NextToken20CFF0__FPcPCc(0, " \t,;\n"));
+            }
+        }
+        else if (CompareIgnoringCase231570__FPCcT0("MATRIX_POS", token) != 0)
+        {
+            if (CompareIgnoringCase231570__FPCcT0("MATRIX_END", token) != 0)
+            {
+                printf("Load IVP_U_Matrix: Unknown Command\n'%s'!\n", token);
+                *(int *)0 = 0;
+                return "ERROR in read Matrix";
+            }
+            return 0;
+        }
+        else
+        {
+            arg0[3][0] = func_0020D048__Fi(NextToken20CFF0__FPcPCc(0, " \t,;\n"));
+            arg0[3][1] = func_0020D048__Fi(NextToken20CFF0__FPcPCc(0, " \t,;\n"));
+            arg0[3][2] = func_0020D048__Fi(NextToken20CFF0__FPcPCc(0, " \t,;\n"));
+        }
+    }
+    return 0;
+}

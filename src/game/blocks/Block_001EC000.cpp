@@ -207,11 +207,11 @@ void ClearField40InList1EF5F8(UnkObj1EF5F8 *arg0)
     }
 }
 
-UnkObj1EF620List *func_001DA0E0(int, int); // 0x001DA0E0
+UnkObj1EF620List *FindInfo1DA0E0(int, int); // 0x001DA0E0
 
 void func_001EF620(UnkObj1EF620 *arg0, int arg1)
 {
-    UnkObj1EF620List *l = func_001DA0E0(arg1, arg0->mField20);
+    UnkObj1EF620List *l = FindInfo1DA0E0(arg1, arg0->mField20);
     int i = l->mCount - 1;
     while (i >= 0)
     {
@@ -1456,7 +1456,7 @@ struct UnkGroup1EE940
 
 static inline void ClearFlags1EE940(int core, int system)
 {
-    UnkObj1EF620List *l = func_001DA0E0(core, system);
+    UnkObj1EF620List *l = FindInfo1DA0E0(core, system);
     int i = l->mCount - 1;
     while (i >= 0)
     {
@@ -1699,3 +1699,45 @@ void MergeCores1EFCF0(void *self)
     func_001D7710__FPc(arg0->mCore28);
 }
 #endif
+
+void MatTransposeMulVec1EED38(const void *, const void *, void *) __asm__("MatTransposeMulVec209B60"); // 0x00209B60
+extern "C" void func_001D9490__FPcPCvN21PvP5VuVec(void *, const void *, const void *, const void *, void *, void *);
+
+struct UnkVec1EED38
+{
+    f32 x, y, z, w;
+};
+
+struct UnkPush1EED38
+{
+    char pad00[0x1C];
+    void *mMatrix1C[2];
+    char pad24[0xC];
+    UnkVec1EED38 mSpeed30[2];
+    UnkVec1EED38 mTurn50[2];
+    UnkVec1EED38 mSpeedStep70[2];
+    UnkVec1EED38 mTurnStep90[2];
+    char padB0[0x50];
+    void *mCore100[2];
+    void *mAt108[2];
+};
+
+static inline void AddTo1EED38(UnkVec1EED38 *d, const UnkVec1EED38 *a)
+{
+    f32 x = d->x + a->x;
+    f32 y = d->y + a->y;
+    f32 z = d->z + a->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+// Pushes one of the two cores of a pair and adds what that changes to its speed and its turn.
+extern "C" void PushSide1EED38(UnkPush1EED38 *arg0, const void *push, int side)
+{
+    UnkVec1EED38 local;
+    MatTransposeMulVec1EED38(arg0->mMatrix1C[side], push, &local);
+    func_001D9490__FPcPCvN21PvP5VuVec(arg0->mCore100[side], arg0->mAt108[side], &local, push, &arg0->mTurnStep90[side], &arg0->mSpeedStep70[side]);
+    AddTo1EED38(&arg0->mSpeed30[side], &arg0->mSpeedStep70[side]);
+    AddTo1EED38(&arg0->mTurn50[side], &arg0->mTurnStep90[side]);
+}

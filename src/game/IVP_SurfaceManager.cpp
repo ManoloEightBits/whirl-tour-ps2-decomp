@@ -58,12 +58,12 @@ void IVP_SurfaceManager_Polygon::Slot9_001FE980()
 }
 
 extern char data_002AC118[];
-extern "C" void func_001FE988__FPvi(void *);
+extern "C" void DestroySurfaceManager1FE988__FPvi(void *);
 
 void IVP_SurfaceManager_Polygon::Slot10()
 {
     *(void **)this = data_002AC118;
-    func_001FE988__FPvi(this);
+    DestroySurfaceManager1FE988__FPvi(this);
 }
 
 int IVP_SurfaceManager_Polygon::Slot1()
