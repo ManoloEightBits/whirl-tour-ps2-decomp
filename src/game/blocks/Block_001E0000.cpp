@@ -942,7 +942,7 @@ void *GetLastInChain1E1EC0(void *arg0)
 
 void AverageOfPoints1E0E58(char *arg0, void *arg1);
 
-void func_001E2448(char *arg0)
+void SetAverageOfPoints1E2448(char *arg0)
 {
     VuSetZero(arg0 + 0x10);
     AverageOfPoints1E0E58(arg0, arg0 + 0x10);

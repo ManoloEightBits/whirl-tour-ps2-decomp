@@ -240,8 +240,8 @@ void func_0011F408(UnkObj11F408 *arg0, int arg1, const Mat4x4f *arg2, const Vec3
 #endif
 
 extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
-extern "C" f32 func_001B1850__Fv(f32); // 0x001B1850
-f32 func_001B18B8(f32);                // 0x001B18B8
+extern "C" f32 Acos1B1850__Fv(f32); // 0x001B1850
+f32 Asin1B18B8(f32);                // 0x001B18B8
 f32 Cos1B19E8(f32);                    // 0x001B19E8
 f32 Sin1B1910(f32);                    // 0x001B1910
 
@@ -270,26 +270,26 @@ void func_0011FE08(char *arg0, char *arg1)
     *(f32 *)(arg0 + 0x8C) += *(f32 *)(arg1 + 0x8C);
     *(f32 *)(arg0 + 0x90) += *(f32 *)(arg1 + 0x90);
     *(f32 *)(arg0 + 0x94) += *(f32 *)(arg1 + 0x94);
-    *(f32 *)(arg0 + 0x98) = Cos1B19E8(func_001B1850__Fv(*(f32 *)(arg1 + 0x98)) + func_001B1850__Fv(*(f32 *)(arg0 + 0x98)));
-    *(f32 *)(arg0 + 0x9C) = Cos1B19E8(func_001B1850__Fv(*(f32 *)(arg1 + 0x9C)) + func_001B1850__Fv(*(f32 *)(arg0 + 0x9C)));
+    *(f32 *)(arg0 + 0x98) = Cos1B19E8(Acos1B1850__Fv(*(f32 *)(arg1 + 0x98)) + Acos1B1850__Fv(*(f32 *)(arg0 + 0x98)));
+    *(f32 *)(arg0 + 0x9C) = Cos1B19E8(Acos1B1850__Fv(*(f32 *)(arg1 + 0x9C)) + Acos1B1850__Fv(*(f32 *)(arg0 + 0x9C)));
     *(f32 *)(arg0 + 0xA0) += *(f32 *)(arg1 + 0xA0);
-    *(f32 *)(arg0 + 0xA4) = Cos1B19E8(func_001B1850__Fv(*(f32 *)(arg1 + 0xA4)) + func_001B1850__Fv(*(f32 *)(arg0 + 0xA4)));
-    *(f32 *)(arg0 + 0xA8) = Cos1B19E8(func_001B1850__Fv(*(f32 *)(arg1 + 0xA8)) + func_001B1850__Fv(*(f32 *)(arg0 + 0xA8)));
+    *(f32 *)(arg0 + 0xA4) = Cos1B19E8(Acos1B1850__Fv(*(f32 *)(arg1 + 0xA4)) + Acos1B1850__Fv(*(f32 *)(arg0 + 0xA4)));
+    *(f32 *)(arg0 + 0xA8) = Cos1B19E8(Acos1B1850__Fv(*(f32 *)(arg1 + 0xA8)) + Acos1B1850__Fv(*(f32 *)(arg0 + 0xA8)));
     *(f32 *)(arg0 + 0xAC) += *(f32 *)(arg1 + 0xAC);
     *(f32 *)(arg0 + 0xB0) += *(f32 *)(arg1 + 0xB0);
-    *(f32 *)(arg0 + 0xB4) = Sin1B1910(func_001B18B8(*(f32 *)(arg1 + 0xB4)) + func_001B18B8(*(f32 *)(arg0 + 0xB4)));
+    *(f32 *)(arg0 + 0xB4) = Sin1B1910(Asin1B18B8(*(f32 *)(arg1 + 0xB4)) + Asin1B18B8(*(f32 *)(arg0 + 0xB4)));
     *(f32 *)(arg0 + 0xC8) += *(f32 *)(arg1 + 0xC8);
-    *(f32 *)(arg0 + 0xCC) = Cos1B19E8(func_001B1850__Fv(*(f32 *)(arg1 + 0xCC)) + func_001B1850__Fv(*(f32 *)(arg0 + 0xCC)));
+    *(f32 *)(arg0 + 0xCC) = Cos1B19E8(Acos1B1850__Fv(*(f32 *)(arg1 + 0xCC)) + Acos1B1850__Fv(*(f32 *)(arg0 + 0xCC)));
     *(f32 *)(arg0 + 0xB8) += *(f32 *)(arg1 + 0xB8);
     *(f32 *)(arg0 + 0xBC) += *(f32 *)(arg1 + 0xBC);
     *(f32 *)(arg0 + 0xC0) += *(f32 *)(arg1 + 0xC0);
-    *(f32 *)(arg0 + 0xC4) = Cos1B19E8(func_001B1850__Fv(*(f32 *)(arg1 + 0xC4)) + func_001B1850__Fv(*(f32 *)(arg0 + 0xC4)));
+    *(f32 *)(arg0 + 0xC4) = Cos1B19E8(Acos1B1850__Fv(*(f32 *)(arg1 + 0xC4)) + Acos1B1850__Fv(*(f32 *)(arg0 + 0xC4)));
     *(f32 *)(arg0 + 0xD0) += *(f32 *)(arg1 + 0xD0);
     *(f32 *)(arg0 + 0xD4) += *(f32 *)(arg1 + 0xD4);
     *(f32 *)(arg0 + 0xD8) += *(f32 *)(arg1 + 0xD8);
     *(f32 *)(arg0 + 0xDC) += *(f32 *)(arg1 + 0xDC);
     *(f32 *)(arg0 + 0xE0) += *(f32 *)(arg1 + 0xE0);
-    *(f32 *)(arg0 + 0xE4) = Sin1B1910(func_001B18B8(*(f32 *)(arg1 + 0xE4)) + func_001B18B8(*(f32 *)(arg0 + 0xE4)));
+    *(f32 *)(arg0 + 0xE4) = Sin1B1910(Asin1B18B8(*(f32 *)(arg1 + 0xE4)) + Asin1B18B8(*(f32 *)(arg0 + 0xE4)));
     *(f32 *)(arg0 + 0xE8) += *(f32 *)(arg1 + 0xE8);
     *(f32 *)(arg0 + 0xEC) += *(f32 *)(arg1 + 0xEC);
     *(f32 *)(arg0 + 0xF0) += *(f32 *)(arg1 + 0xF0);
@@ -312,7 +312,7 @@ void func_0011FE08(char *arg0, char *arg1)
     *(f32 *)(arg0 + 0x134) += *(f32 *)(arg1 + 0x134);
     *(f32 *)(arg0 + 0x138) += *(f32 *)(arg1 + 0x138);
     *(f32 *)(arg0 + 0x13C) += *(f32 *)(arg1 + 0x13C);
-    *(f32 *)(arg0 + 0x140) = Sin1B1910(func_001B18B8(*(f32 *)(arg1 + 0x140)) + func_001B18B8(*(f32 *)(arg0 + 0x140)));
+    *(f32 *)(arg0 + 0x140) = Sin1B1910(Asin1B18B8(*(f32 *)(arg1 + 0x140)) + Asin1B18B8(*(f32 *)(arg0 + 0x140)));
     *(f32 *)(arg0 + 0x144) += *(f32 *)(arg1 + 0x144);
     *(f32 *)(arg0 + 0x148) += *(f32 *)(arg1 + 0x148);
     *(f32 *)(arg0 + 0x14C) += *(f32 *)(arg1 + 0x14C);
@@ -513,7 +513,7 @@ void func_0011EE30(char *arg0, const f32 *arg1)
 
 extern "C" void PhysicsClear1F34B0__FPvi(int, int);
 extern "C" void func_00117B30(int, int, void *, void *);
-extern "C" void func_001F3570__FP12UnkObj1F37A0(int);
+extern "C" void WakeObjectIfAsleep1F3570__FP12UnkObj1F37A0(int);
 extern "C" void GetObjectTransformNow1F3F30__FiPvT1(int, void *, void *);
 
 void func_0011F5C0(char *arg0)
@@ -523,7 +523,7 @@ void func_0011F5C0(char *arg0)
     VuSetZero(&rot);
     func_00117B30(*(int *)(arg0 + 0x78), *(int *)(arg0 + 0x70), &rot, &pos);
     func_001F45C0__FiP5Vec4fP5Vec3fi(GetPhysics70__9ObjCamera(arg0), &rot, &pos, 0);
-    func_001F3570__FP12UnkObj1F37A0(*(int *)(arg0 + 0x70));
+    WakeObjectIfAsleep1F3570__FP12UnkObj1F37A0(*(int *)(arg0 + 0x70));
     PhysicsClear1F34B0__FPvi(*(int *)(arg0 + 0x70), 0);
     PhysicsClear1F34B0__FPvi(*(int *)(arg0 + 0x70), 1);
 }

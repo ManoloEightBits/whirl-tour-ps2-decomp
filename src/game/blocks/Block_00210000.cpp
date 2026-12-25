@@ -199,7 +199,7 @@ UnkObj20B0C0 *func_0020B0C0(UnkObj20B0C0 *a, UnkSrc20B0C0 *s)
 
 int func_0020F0D0(UnkObj20F0D0 *a) { return a->mField14; }
 
-void func_00210858()
+void PrintIndent210858()
 {
     int var_s0;
 

@@ -7,7 +7,7 @@
 // Names are address based; move each function to its file once its TU is identified.
 
 #include "common/libc.h"
-void func_00126138(int);    // 0x00126138
+void ReleaseResources126138(int);    // 0x00126138
 void func_0014C4E8(int);    // 0x0014C4E8
 void func_001974D8();       // 0x001974D8
 int MemAlloc1BD958(int);     // 0x001BD958
@@ -25,7 +25,7 @@ void Nop14C200()
 void func_0014C208(void *arg0)
 {
     MemFree1BD978(arg0);
-    func_00126138(0);
+    ReleaseResources126138(0);
 }
 
 void Action1974D8At14C2B8()
@@ -97,7 +97,7 @@ void func_0016F630(int); // 0x0016F630
 struct UnkObj18BFA0;
 void func_0018BFA0(int, int, UnkObj18BFA0 *); // 0x0018BFA0
 int func_0018C018(int);  // 0x0018C018
-void func_001F48A0(int); // 0x001F48A0
+void KeepObjectAwake1F48A0(int); // 0x001F48A0
 
 // UnkObj14C1B8 (0x0014C1B8): no RTTI; its layout is the fields these methods use.
 struct UnkObj14C1B8
@@ -200,7 +200,7 @@ void UnkObj14F5D8::Method14F5D8()
     if (tmp != 0)
     {
         func_0016F630(tmp);
-        func_001F48A0(mField18);
+        KeepObjectAwake1F48A0(mField18);
     }
 }
 
@@ -338,7 +338,7 @@ void DestroyScene14C128(UnkObj14C128 *arg0)
     CleanupDialog1309E0(arg0->mFieldCC);
     FreeMem14CAC8(arg0->mFieldD4);
     MemFree1BD978(arg0);
-    func_00126138(0);
+    ReleaseResources126138(0);
 }
 
 struct UnkVec14FA78
@@ -357,7 +357,7 @@ struct UnkObj14FA78
 void *__builtin_new(u32);                        // 0x00100BE8
 void *InitDome165100(void *, f32, f32, f32);      // 0x00165100
 
-void func_0014FA78(UnkObj14FA78 *arg0, UnkVec14FA78 *arg1)
+void CreateDome14FA78(UnkObj14FA78 *arg0, UnkVec14FA78 *arg1)
 {
     if (arg0->mFieldC0 == 0)
         arg0->mFieldC0 = InitDome165100(__builtin_new(0x138), arg1->x, arg1->y, arg1->z);
@@ -662,7 +662,7 @@ struct UnkObj14C488
     int mField70;
 };
 
-void func_0014C488(int, UnkObj14C488 *arg1)
+void EndOwnTask14C488(int, UnkObj14C488 *arg1)
 {
     if (arg1->mField70 != 0)
     {
@@ -1043,11 +1043,11 @@ void func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(UnkObj14F298 *, i
 int func_0016F768(void *, int, int, int, int);
 void func_0016F8D0__FPv(int, int);
 void func_001F1E40(int, int);
-void func_001F3470__FP22IVP_Real_Object_Fields(int);
+void RefreshObjectCore1F3470__FP22IVP_Real_Object_Fields(int);
 void AddNameTableEntry126620__Fiiii(int, UnkObj14F298 *, int *, int);
 }
 int func_00184E28(int, int, int *);
-void func_001F48A0(int);
+void KeepObjectAwake1F48A0(int);
 
 UnkObj14F298 *func_0014F298(UnkMgr14F298 *arg0, int *arg1, int arg2)
 {
@@ -1063,9 +1063,9 @@ UnkObj14F298 *func_0014F298(UnkMgr14F298 *arg0, int *arg1, int arg2)
         {
             phys = func_0016F768(__builtin_new(0x58), field68, sp[0], sp[1], sp[2]);
             func_0016F8D0__FPv(phys, 0);
-            func_001F48A0(field68);
+            KeepObjectAwake1F48A0(field68);
             func_001F1E40(field68, 0);
-            func_001F3470__FP22IVP_Real_Object_Fields(field68);
+            RefreshObjectCore1F3470__FP22IVP_Real_Object_Fields(field68);
         }
         obj->mField6C = phys;
         if (phys != 0)
@@ -1131,9 +1131,9 @@ UnkObj14F298 *func_0014DCF0(UnkMgr14F298 *arg0, int *arg1, int arg2)
         {
             phys = func_0016F768(__builtin_new(0x58), field68, sp[0], sp[1], sp[2]);
             func_0016F8D0__FPv(phys, 0);
-            func_001F48A0(field68);
+            KeepObjectAwake1F48A0(field68);
             func_001F1E40(field68, 0);
-            func_001F3470__FP22IVP_Real_Object_Fields(field68);
+            RefreshObjectCore1F3470__FP22IVP_Real_Object_Fields(field68);
         }
         do { obj->mField6C = phys; } while (0);
         if (phys != 0)
@@ -1258,9 +1258,9 @@ void *func_0014F618(int *arg0, UnkObjDef *arg1, int arg2)
         {
             var_s2 = func_0016F768(__builtin_new(0x58), arg2, sp[0], sp[1], sp[2]);
             func_0016F8D0__FPv(var_s2, 0);
-            func_001F48A0(arg2);
+            KeepObjectAwake1F48A0(arg2);
             func_001F1E40(arg2, 0);
-            func_001F3470__FP22IVP_Real_Object_Fields(arg2);
+            RefreshObjectCore1F3470__FP22IVP_Real_Object_Fields(arg2);
         }
         *(int *)(temp_v0 + 0x1C) = var_s2;
         if (var_s2 != 0)
@@ -1524,9 +1524,9 @@ int func_0014F010(int arg0, int *arg1)
     {
         res = func_0016F768(__builtin_new(0x58), arg0, sp[0], sp[1], sp[2]);
         func_0016F8D0__FPv(res, 0);
-        func_001F48A0(arg0);
+        KeepObjectAwake1F48A0(arg0);
         func_001F1E40(arg0, 0);
-        func_001F3470__FP22IVP_Real_Object_Fields(arg0);
+        RefreshObjectCore1F3470__FP22IVP_Real_Object_Fields(arg0);
     }
     return res;
 }
@@ -1635,7 +1635,7 @@ void func_00136C20(int, f32);                    // 0x00136C20
 extern "C" void func_00115F80(int, void *);      // 0x00115F80
 void func_001980E8(void *, f32);                 // 0x001980E8
 void func_00197998(void *, f32);                 // 0x00197998
-extern "C" void func_0019AB00(int);              // 0x0019AB00
+extern "C" void DrawScene19AB00(int);              // 0x0019AB00
 void SceneNodeListDraw197A70(void **);           // 0x00197A70
 extern f32 data_0025E724;
 extern f32 data_0025E728;
@@ -1649,10 +1649,10 @@ void func_0014C2D8(UnkArg14C2D8 *arg0, UnkSub14C2D8 *arg1)
     func_001980E8((void *)obj->mField1C, obj->mField14);
     func_00197998(list, obj->mField14);
     glViewport(0, 0, FloatToInt(data_0025E724), FloatToInt(data_0025E728));
-    func_0019AB00(obj->mField1C);
+    DrawScene19AB00(obj->mField1C);
     SceneNodeListDraw197A70(list);
     if (arg1->mHead04 == &arg1->mEnd08)
-        func_0014C488((int)arg0, (UnkObj14C488 *)arg1->mField00);
+        EndOwnTask14C488((int)arg0, (UnkObj14C488 *)arg1->mField00);
 }
 
 struct UnkObj1BB3E0

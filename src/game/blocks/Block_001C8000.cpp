@@ -122,7 +122,7 @@ void Nop1CADE0()
 
 }
 
-void func_001CB140(UnkObj1CB140 *arg0)
+void DropPairList1CB140(UnkObj1CB140 *arg0)
 {
     UnkNode1CB140 *p = arg0->mField08;
     while (p != 0)

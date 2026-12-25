@@ -519,7 +519,7 @@ void func_00135F78(UnkObj135F78 *arg0, int arg1, int arg2)
     arg0->mField08->mField04 |= 0x20000000;
 }
 
-void func_00135FE8(int arg0, UnkObj135FE8 *arg1)
+void StartTask135FE8(int arg0, UnkObj135FE8 *arg1)
 {
     UnkLink135FE8 *p = CreateTask1BC6A8(func_00134678, 0x824);
     arg1->mField70 = p;
@@ -608,7 +608,7 @@ void UnkObj136D98::PushBack3_136D98(int arg1)
 }
 
 void StopAndDestroyAllSounds141470();   // 0x00141470
-void func_00126138(int); // 0x00126138
+void ReleaseResources126138(int); // 0x00126138
 
 void func_00136E80(UnkObj136E80 *arg0)
 {
@@ -616,7 +616,7 @@ void func_00136E80(UnkObj136E80 *arg0)
     if (cb != 0)
         cb(arg0->mField6C, arg0);
     StopAndDestroyAllSounds141470();
-    func_00126138(0);
+    ReleaseResources126138(0);
 }
 
 void Nop136FB8()
@@ -729,10 +729,10 @@ void DestroySoundEffects142368(); // 0x00142368
 void SilenceAllChannels141420(); // 0x00141420
 void DestroyNameTables1265D0(); // 0x001265D0
 void SceneRootClear198158(SceneRoot198158 *); // 0x00198158
-extern "C" int func_00115F58__Fv(int); // 0x00115F58
+extern "C" int ResetPhysicsEnv115F58__Fv(int); // 0x00115F58
 void func_001515B8(int, f32, f32); // 0x001515B8
 void StopAndDestroyAllSounds141470(); // 0x00141470
-void func_00126138(int); // 0x00126138
+void ReleaseResources126138(int); // 0x00126138
 void SceneRootDestroy198210(SceneRoot198158 *); // 0x00198210
 extern "C" void DestroyPhysicsEnv115BB0__Fv(int); // 0x00115BB0
 
@@ -775,7 +775,7 @@ extern "C" void func_00136EC0__FP12UnkObj136EC0(void *, UnkObj136EC0 *arg0)
     SilenceAllChannels141420();
     DestroyNameTables1265D0();
     SceneRootClear198158(arg0->mRoot1C);
-    int v = func_00115F58__Fv(arg0->mField18);
+    int v = ResetPhysicsEnv115F58__Fv(arg0->mField18);
     arg0->mField34 = 0;
     arg0->mField38 = 0;
     arg0->mField18 = v;
@@ -785,7 +785,7 @@ extern "C" void func_00136EC0__FP12UnkObj136EC0(void *, UnkObj136EC0 *arg0)
         arg0->mSub00->mCb18E0(arg0->mObj6C, arg0);
     }
     StopAndDestroyAllSounds141470();
-    func_00126138(0);
+    ReleaseResources126138(0);
     SceneRootDestroy198210(arg0->mRoot1C);
     DestroyPhysicsEnv115BB0__Fv(arg0->mField18);
 }
@@ -863,7 +863,7 @@ void EndGameTaskChildren136DC0(UnkObj136EC0 *arg0)
     SilenceAllChannels141420();
     DestroyNameTables1265D0();
     SceneRootClear198158(arg0->mRoot1C);
-    int v = func_00115F58__Fv(arg0->mField18);
+    int v = ResetPhysicsEnv115F58__Fv(arg0->mField18);
     arg0->mField38 = 0;
     arg0->mField34 = 0;
     arg0->mField18 = v;
@@ -1419,7 +1419,7 @@ extern f32 data_0025E724;
 extern f32 data_0025E728;
 extern "C" f32 fmodf(f32, f32);
 void SetViewport19AE48(int, int, int, int, int);
-extern "C" void func_0019AB00(void *);
+extern "C" void DrawScene19AB00(void *);
 void func_001980E8(void *, f32);
 void DrawModel196110(void *);
 void DrawBegin19A640();
@@ -1515,7 +1515,7 @@ void func_001360F8(void *arg0)
 {
     UnkObj1360F8 *self = (UnkObj1360F8 *)arg0;
     SetViewport19AE48((int)self->mScene1C, 0, 0, FloatToInt(data_0025E724), FloatToInt(data_0025E728));
-    func_0019AB00(self->mScene1C);
+    DrawScene19AB00(self->mScene1C);
     func_001980E8(self->mScene1C, self->mDelta14);
     if (self->mState08 != 2)
         return;

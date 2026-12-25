@@ -5,7 +5,7 @@ struct UnkObj186040
 {
     char pad00[0x298];
     int mField298; // 0x298
-    void Method186040(); // 0x00186040
+    void AddSpinSwitchBonus186040(); // 0x00186040
 };
 
 struct UnkObj17F578
@@ -35,7 +35,7 @@ void func_0017F578(UnkObj17F578 *arg0)
         {
             if (arg0->mField514 != 0 && arg0->mField514 != s1)
             {
-                arg0->mField500->Method186040();
+                arg0->mField500->AddSpinSwitchBonus186040();
             }
             arg0->mField514 = s1;
         }
@@ -182,7 +182,7 @@ int CastScooterRay1734C0(void *, void *, void *, void *, void *); // 0x001734C0
 struct TrickCombo;
 void EndCombo185B78(TrickCombo *, int);            // 0x00185B78
 void ResetNode194F90(void *);                        // 0x00194F90
-void func_00180198(int, void *);                   // 0x00180198
+void ResetFourArrays180198(int, void *);                   // 0x00180198
 
 extern "C" f32 fmodf(f32, f32);
 

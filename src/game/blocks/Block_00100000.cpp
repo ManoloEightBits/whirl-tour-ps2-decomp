@@ -5,7 +5,7 @@
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-void func_00103068(int, int); // 0x00103068
+void PushInt103068(int, int); // 0x00103068
 void func_00103198(int);      // 0x00103198
 extern int data_00259540;
 
@@ -353,10 +353,10 @@ void func_00102EE8(void *arg0, int arg1)
 
 void Action103068(int arg0)
 {
-    func_00103068(data_00259540, arg0);
+    PushInt103068(data_00259540, arg0);
 }
 
-void func_00103068(UnkObj101C60 *arg0, int arg1)
+void PushInt103068(UnkObj101C60 *arg0, int arg1)
 {
     int sp0 = arg1;
     ArrayPushBack1BB250(arg0->mField1C, &sp0);
@@ -1410,8 +1410,8 @@ extern "C" {
 int MemAlloc1BD958__Fi(int);
 int func_00194DE0__Fi(int);
 void func_001F3450__FP12UnkObj1F3450(char *, f32);
-void func_001F3470__FP22IVP_Real_Object_Fields(char *);
-void func_001F48A0__Fi(char *);
+void RefreshObjectCore1F3470__FP22IVP_Real_Object_Fields(char *);
+void KeepObjectAwake1F48A0__Fi(char *);
 void *memset(void *, int, unsigned int);
 }
 
@@ -1466,10 +1466,10 @@ void *InitBossThrownObject100C68(void *arg0, void *matrix, void *params, void *o
     MatToQuat1B2DF0__FP5Vec4fPv(&rot, matrix);
     obj->mBall68 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, (Vec3f *)((char *)matrix + 0x30), &rot, par->mShapes38[k]);
     func_001F3450__FP12UnkObj1F3450(obj->mBall68, par->mField14);
-    func_001F3470__FP22IVP_Real_Object_Fields(obj->mBall68);
+    RefreshObjectCore1F3470__FP22IVP_Real_Object_Fields(obj->mBall68);
     *(void **)(obj->mBall68 + 0xA8) = obj;
     PhysicsClear1F34B0(obj->mBall68, 1);
-    func_001F48A0__Fi(obj->mBall68);
+    KeepObjectAwake1F48A0__Fi(obj->mBall68);
     int size = par->mNumParts02 * 4;
     obj->mParts6C = (int *)MemAlloc1BD958__Fi(size);
     memset(obj->mParts6C, 0, size);

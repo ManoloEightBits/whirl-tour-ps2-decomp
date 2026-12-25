@@ -16,7 +16,7 @@ struct UnkObj110020
     char field_0x0[0xA8];
     int mFieldA8;         // 0xA8
 
-    void Method110020();  // 0x00110020
+    void SpawnGlassSounds110020();  // 0x00110020
 };
 
 // UnkObj111EB8 (0x00111EB8..0x00111ED0): no RTTI; its layout is the fields these methods use.
@@ -164,7 +164,7 @@ void Action10EF48()
     func_0010EF48();
 }
 
-void UnkObj110020::Method110020()
+void UnkObj110020::SpawnGlassSounds110020()
 {
     SpawnGlassImpactSounds10F550(mFieldA8);
 }

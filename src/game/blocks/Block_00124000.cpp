@@ -18,7 +18,7 @@ int CountResources182CF0(int, int, int);            // 0x00182CF0
 void func_00182D98(int, int, int, int);      // 0x00182D98
 int FindResource182E20(int, int, int);            // 0x00182E20
 int func_00182E98(int, int, int, int, int);  // 0x00182E98
-void func_001832A8(int, int);                // 0x001832A8
+void ReleaseResourcesByTag1832A8(int, int);                // 0x001832A8
 int GetRemaining183580(int);                      // 0x00183580
 extern int data_0025DC60;
 
@@ -73,11 +73,11 @@ int func_001260A0()
     return var_v1;
 }
 
-void func_00126138(int arg0)
+void ReleaseResources126138(int arg0)
 {
     if (data_0025DC60 != 0)
     {
-        func_001832A8(data_0025DC60, arg0);
+        ReleaseResourcesByTag1832A8(data_0025DC60, arg0);
     }
 }
 

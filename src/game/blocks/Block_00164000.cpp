@@ -514,7 +514,7 @@ void func_00167640(UnkObj167640 *arg0, int arg1)
 
 extern "C" f32 Cos1B19E8__Ff(f32); // 0x001B19E8
 extern "C" f32 Sin1B1910__Ff(f32); // 0x001B1910
-extern "C" f32 func_001B1850__Fv(); // 0x001B1850
+extern "C" f32 Acos1B1850__Fv(); // 0x001B1850
 extern "C" void func_001B42D8__FPvP5Vec4fT0(void *, Vec4f *, Vec4f *); // 0x001B42D8
 extern "C" void func_001B4820(void *, void *, void *); // 0x001B4820
 
@@ -543,7 +543,7 @@ void func_00166588(char *arg0, int arg1)
             clamped = ratio;
         }
     }
-    f32 ang = ((f32 (*)(f32))func_001B1850__Fv)(clamped);
+    f32 ang = ((f32 (*)(f32))Acos1B1850__Fv)(clamped);
     p58 = *(char **)(arg0 + 0x58);
     f32 f2C = *(f32 *)(p58 + 0x2C);
     f32 a1 = ang * f2C;

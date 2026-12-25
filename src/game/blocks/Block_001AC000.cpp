@@ -692,7 +692,7 @@ void func_001BBBE8();
 extern "C" char *strcpy(char *, const char *);
 char *StrCat151D70(char *, const char *); // 0x00151D70
 void SetStr27B538(const char *); // 0x001BBB58
-void func_001BB8B8(const char *, char *); // 0x001BB8B8
+void MakeMachinePath1BB8B8(const char *, char *); // 0x001BB8B8
 void sceSifInitRpc(int);
 void sceCdInit(int);
 void sceCdMmode(int);
@@ -712,7 +712,7 @@ void func_00245E40(int);
 void func_0023F7D8();
 int func_00253D48();
 void func_00253E88(int, int, int);
-void func_001B4F10();
+void SeedRandZero1B4F10();
 void func_001BF9D0(int);
 
 #ifdef NON_MATCHING
@@ -735,7 +735,7 @@ void LoadIopModules1AD650(int arg0, int arg1, const char *arg2, const char **arg
     {
         int s1 = (arg1 != 0) ? 2 : 1;
         SetStr27B538("cdrom0:");
-        func_001BB8B8(sp80, sp0);
+        MakeMachinePath1BB8B8(sp80, sp0);
         sceSifInitRpc(0);
         sceCdInit(0);
         sceCdMmode(s1);
@@ -750,7 +750,7 @@ void LoadIopModules1AD650(int arg0, int arg1, const char *arg2, const char **arg
     else
     {
         SetStr27B538("host0:");
-        func_001BB8B8(sp80, sp0);
+        MakeMachinePath1BB8B8(sp80, sp0);
         sceSifInitRpc(0);
         while (sceSifRebootIop(sp0) == 0) {}
         while (sceSifSyncIop() == 0) {}
@@ -764,7 +764,7 @@ void LoadIopModules1AD650(int arg0, int arg1, const char *arg2, const char **arg
             do { strcpy(sp100, arg2); } while (0);
             StrCat151D70(sp100, *arg3);
             strlwr(sp100);
-            func_001BB8B8(sp100, sp180);
+            MakeMachinePath1BB8B8(sp100, sp180);
             s7 = (strstr(sp100, "sdrdrv") != 0) ? 1 : s7;
             s6 = (strstr(sp100, "libsd") != 0) ? 1 : s6;
             func_002333C8(sp186);
@@ -784,7 +784,7 @@ void LoadIopModules1AD650(int arg0, int arg1, const char *arg2, const char **arg
         func_00253D48();
         func_00253E88(1, 0x8000, 0);
     }
-    func_001B4F10();
+    SeedRandZero1B4F10();
     func_001BF9D0(arg0);
 }
 #endif

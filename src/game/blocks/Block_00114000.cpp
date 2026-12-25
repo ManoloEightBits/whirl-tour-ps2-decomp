@@ -66,7 +66,7 @@ void IVP_Range_Manager_Papaya_Slot3_00115F38(void *arg0)
     __builtin_delete(arg0);
 }
 
-void func_00115F58()
+void ResetPhysicsEnv115F58()
 {
     DestroyPhysicsEnv115BB0();
     CreatePhysicsEnv115908(data_00259F40);
@@ -119,7 +119,7 @@ struct IVP_Real_Object_Fields;
 void PhysicsRelease1F3A70(void *);                 // 0x001F3A70
 int func_00116050(f32, f32);                       // 0x00116050
 extern "C" void func_001F1E40(int, int);           // 0x001F1E40
-void func_001F3470(IVP_Real_Object_Fields *);      // 0x001F3470
+void RefreshObjectCore1F3470(IVP_Real_Object_Fields *);      // 0x001F3470
 void GiveObjectOwnCore1F4B80(int, void *);                   // 0x001F4B80
 void func_001FEAB8(void *);                        // 0x001FEAB8
 void Destroy1FEB50(void **, int);                  // 0x001FEB50
@@ -187,7 +187,7 @@ void func_00115700()
     {
         int obj = data_00259FD0[i];
         func_001F1E40(obj, 0);
-        func_001F3470((IVP_Real_Object_Fields *)obj);
+        RefreshObjectCore1F3470((IVP_Real_Object_Fields *)obj);
     }
     data_00259FC8 = 0;
 }
@@ -319,7 +319,7 @@ char *InitMotionCtrl117DC0(char *arg0, char *arg1, const char *arg2)
 }
 
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
-extern "C" void func_001F9FC8__Fii(int, int);
+extern "C" void QueueOwnerToWake1F9FC8__Fii(int, int);
 extern "C" void QuatToMatrix20B428__FPCfPf(const void *, void *);
 struct Quad117B30 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
@@ -332,7 +332,7 @@ inline void SetTarget117B30(char *arg0, const f32 *pos)
     if (x * x + y * y + z * z != 0.0f)
     {
         *(Quad117B30 *)target = *(const Quad117B30 *)pos;
-        func_001F9FC8__Fii(*(int *)(*(char **)(arg0 + 0x78) + 0x90), *(int *)(arg0 + 0x80));
+        QueueOwnerToWake1F9FC8__Fii(*(int *)(*(char **)(arg0 + 0x78) + 0x90), *(int *)(arg0 + 0x80));
     }
 }
 
@@ -434,7 +434,7 @@ void *InitMaterialManager1FE318__FPvi(void *, int);
 void *__8CollFilt(void *);
 void func_001D1FA0__FP13UnkTune1D1FA0ii(void *, int, int);
 void *NewEnvironment1DC2D8__Fiiii(void *, void *, const char *, int);
-void func_001DBEB0__FPcPCv(void *, void *);
+void SetVecAndLength1DBEB0__FPcPCv(void *, void *);
 void SetValueAndInverse1DBE20__FP12UnkObj1DBE20f(void *, f32);
 void PushBack1DC8A8__FP10UnkObjV130i(void *, void *);
 void PushBack1DCED0__FP9UnkObjVD4i(void *, void *);
@@ -501,7 +501,7 @@ void *CreatePhysicsEnv115908(f32 time)
     ranges->mF14 = 4.0f;
     app.mRanges2C = ranges;
     data_00259F30 = NewEnvironment1DC2D8__Fiiii(manager, &app, data_00283F68, 0);
-    func_001DBEB0__FPcPCv(data_00259F30, &gravity);
+    SetVecAndLength1DBEB0__FPcPCv(data_00259F30, &gravity);
     UnkEnv115908 *env = (UnkEnv115908 *)data_00259F30;
     env->mObj1C[1] = env;
     SetValueAndInverse1DBE20__FP12UnkObj1DBE20f(env, 1.0f / 60.0f);
@@ -737,7 +737,7 @@ struct UnkPhantomDef116560
 
 // Makes the physics object of a definition at a position: a ball, or the collision model given.
 #ifdef NON_MATCHING
-// 0x00116560: 17 lines: registers of the two vector pointers and of the flags.
+// 0x00116560: 6 lines: the order of three stores in the template and how its flag is taken out.
 void *func_00116560(UnkObjDef *def, const Vec3f *pos, const Vec4f *quat, int model)
 {
     UnkTemplate116560 tpl;
@@ -758,12 +758,17 @@ void *func_00116560(UnkObjDef *def, const Vec3f *pos, const Vec4f *quat, int mod
         rot.z = quat->z;
         rot.w = -quat->w;
     } while (0);
+    const Vec3f *inertia;
+    int flag;
     tpl.mStatic0C = (def->mFlags28 & 3) != 0;
     tpl.mMass18 = def->mMass2C;
     tpl.mVelDamp34 = def->mVelDamp38;
-    int flag = (def->mFlags28 >> 2) & 1;
     const Vec3f *damp = &def->mRotDamp40;
-    const Vec3f *inertia = &def->mInertia4C;
+    do
+    {
+        inertia = &def->mInertia4C;
+        flag = (def->mFlags28 & 4) >> 2;
+    } while (0);
     do
     {
         SetVec3(&tpl.mRotDamp40, damp->x, damp->y, damp->z);
@@ -794,8 +799,8 @@ void *func_00116560(UnkObjDef *def, const Vec3f *pos, const Vec4f *quat, int mod
     }
     temp.mMasks00.mFriends00 = def->mFriends64;
     temp.mMasks00.mEnemies04 = def->mEnemies68;
-    obj->mA8 = 0;
     obj->mMasks88 = temp.mMasks00;
+    obj->mA8 = 0;
     if (def->mFlags28 & 2)
     {
         func_001D6500__FP12UnkObj1D6500(&phantom);

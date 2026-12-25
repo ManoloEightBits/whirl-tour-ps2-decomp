@@ -391,7 +391,7 @@ void Destroy11A820(void *arg0)
 #ifdef NON_MATCHING
 // 5/57 diffs at 0x0011A940: operand order on +0x50 and +0x78 pointer arithmetic
 // 2026-12-23: the body was rewritten; 2 of 57 words differ (counts above are older).
-int func_0011A940(UnkObj11A940 *arg0, int arg1)
+int PickRandomEntry11A940(UnkObj11A940 *arg0, int arg1)
 {
     if (arg0 != 0)
     {

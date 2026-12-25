@@ -878,8 +878,7 @@ void func_0013A9E8(char *arg0)
 #endif
 
 #ifdef NON_MATCHING
-// 0x0013AAC8: 32 of 67 words differ
-// 2026-12-23: the body was rewritten; 17 of 67 words differ (counts above are older).
+// 0x0013AAC8: 11 of 67 lines: the game loads the three parts of the offset before it adds any of them. Tried 60 forms.
 void func_0013AAC8(char *arg0, u8 arg1)
 {
     Mat4x4f sp0;
@@ -894,12 +893,16 @@ void func_0013AAC8(char *arg0, u8 arg1)
     sp0.row[3].y = temp_f3;
     f32 temp_f1 = temp_v0[2];
     sp0.row[3].w = 1.0f;
-    sp0.row[3].z = temp_f1;
+    do
+    {
+        sp0.row[3].z = temp_f1;
+    } while (0);
     char *temp_v1_2 = *(char **)(arg0 + 0x3C);
     f32 *temp_v0_2 = (f32 *)(temp_v1_2 + 0x18);
+    f32 dy = temp_v0_2[1];
     sp0.row[3].x = temp_f2 + temp_v0_2[0];
     sp0.row[3].z = temp_f1 + temp_v0_2[2];
-    sp0.row[3].y = temp_f3 + temp_v0_2[1];
+    sp0.row[3].y = temp_f3 + dy;
     if ((u32)arg1 < *(u8 *)(temp_v1_2 + 0x3C))
     {
         char *temp_v0_3 = ((char **)*(int *)(arg0 + 0x48))[arg1];

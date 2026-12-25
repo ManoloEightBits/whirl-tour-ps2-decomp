@@ -2808,7 +2808,7 @@ extern f32 data_00265774;
 extern f32 data_00265800[];
 
 // Draws a scene: clears the screen, sets the fog, draws its two lists of nodes, runs its calls and draws the fade.
-extern "C" void func_0019AB00(UnkScene19AB00 *scene)
+extern "C" void DrawScene19AB00(UnkScene19AB00 *scene)
 {
     int mask = 0;
     ApplySceneCamera197D98((int)scene);
@@ -2899,7 +2899,7 @@ void FlushCache(int);
 void func_002468B0(s16, s16, s16, s16);
 extern "C" void func_0019BD28(int width, int height, int arg2, int arg3, int arg4); // 0x0019BD28
 extern "C" void func_0019BB30(); // 0x0019BB30
-void func_001A57D8();
+void StartTimers1A57D8();
 extern "C" void func_001A52D8(void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32); // 0x001A52D8
 extern "C" void func_001A5590(int); // 0x001A5590
 void InitVramBlocks1A0568();
@@ -2959,7 +2959,7 @@ void InitGraphics19B798(int mode, int width, int height, int heapSize)
     *(volatile int *)0x10003C20 = 2;
     *(volatile int *)0x1000E010 = 2;
     asm("sync");
-    func_001A57D8();
+    StartTimers1A57D8();
     *(volatile int *)0x1000E020 = 2;
     asm("sync");
     while (func_00246AB8(0) == 0)

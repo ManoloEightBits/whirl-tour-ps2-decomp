@@ -12,7 +12,7 @@ void ByteSwap32_209FD8(int *ptr);      // 0x00209FD8
 void HashInsert20D160(int, int, int); // 0x0020D160
 void HashRemove20D328(int, int, int); // 0x0020D328
 void func_0020DB00(int, int, int); // 0x0020DB00
-void func_001FA0D0(int, void *);   // 0x001FA0D0
+void WakeFirstCoreUnit1FA0D0(int, void *);   // 0x001FA0D0
 
 struct PhysVec3
 {

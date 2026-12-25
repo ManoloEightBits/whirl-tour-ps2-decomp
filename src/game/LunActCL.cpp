@@ -102,9 +102,7 @@ static inline void CopyVec1461E0(Vec3f *to, const Vec3f *from)
     to->z = from->z;
 }
 
-#ifdef NON_MATCHING
-// 0x001461E0: 3 of 114 differ: before the loop that clears 0x48 the game computes the two addresses of the copy and then the start of the loop.
-LunAct *func_001461E0(int arg0, int arg1, ActBody *arg2, UnkArg1461E0 *arg3, int arg4)
+LunAct *CreateLunAct1461E0(int arg0, int arg1, ActBody *arg2, UnkArg1461E0 *arg3, int arg4)
 {
     LunAct *obj = (LunAct *)MemAllocAligned1BD558(0xF0, 4);
     if (obj != 0)
@@ -132,9 +130,10 @@ LunAct *func_001461E0(int arg0, int arg1, ActBody *arg2, UnkArg1461E0 *arg3, int
         do
         {
             obj->mField40 = 0;
-            u8 *p = (u8 *)obj + 0x48;
+            u8 *p;
             for (u32 i = 0; i < 0x80U; i++)
             {
+                p = (u8 *)obj + 0x48;
                 p[i] = 0;
             }
         } while (0);
@@ -149,4 +148,3 @@ LunAct *func_001461E0(int arg0, int arg1, ActBody *arg2, UnkArg1461E0 *arg3, int
     }
     return obj;
 }
-#endif

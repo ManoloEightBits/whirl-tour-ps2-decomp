@@ -108,7 +108,7 @@ struct UnkObj20F2B0
 {
     f32 mField00; // 0x00
     f32 mField04; // 0x04
-    void Method20F2B0(f32 fparg0);
+    void SetValueAndInverse20F2B0(f32 fparg0);
 };
 
 struct UnkObj20B0A8 { int mField00; int mField04; float mField08; };
@@ -125,7 +125,7 @@ extern char data_002ACCC0;
 
 void *AllocZeroed20A080(int, int);
 
-float func_001B18B8(float);
+float Asin1B18B8(float);
 
 struct UnkObj20BB58 { float mField00; float mField04; float mField08; };
 
@@ -225,9 +225,9 @@ UnkNode20B0D8 *func_0020B110(UnkPool20B0D8 *p)
 
 void func_0020BB58(UnkObj20BB58 *a, UnkObj20BB58 *b)
 {
-    b->mField00 = 2.0f * func_001B18B8(a->mField00);
-    b->mField04 = 2.0f * func_001B18B8(a->mField04);
-    b->mField08 = 2.0f * func_001B18B8(a->mField08);
+    b->mField00 = 2.0f * Asin1B18B8(a->mField00);
+    b->mField04 = 2.0f * Asin1B18B8(a->mField04);
+    b->mField08 = 2.0f * Asin1B18B8(a->mField08);
 }
 
 void UnkQuat20C1B8::Invert20C1B8()
@@ -436,7 +436,7 @@ void func_0020F1E8(char *arg0, char *arg1)
     }
 }
 
-void UnkObj20F2B0::Method20F2B0(f32 fparg0)
+void UnkObj20F2B0::SetValueAndInverse20F2B0(f32 fparg0)
 {
     this->mField00 = fparg0;
     this->mField04 = (f32) (1.0f / fparg0);

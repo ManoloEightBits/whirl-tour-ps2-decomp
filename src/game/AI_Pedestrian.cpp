@@ -256,11 +256,11 @@ AI_Pedestrian::~AI_Pedestrian()
 
 #include "game/Controllers.h"
 
-void func_001F48A0(int); // 0x001F48A0
+void KeepObjectAwake1F48A0(int); // 0x001F48A0
 
 void AI_Pedestrian::VirtSlot9()
 {
-    func_001F48A0((int)mField154);
+    KeepObjectAwake1F48A0((int)mField154);
     if (mFlags20 & 0x01000000)
     {
         do

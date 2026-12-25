@@ -68,7 +68,7 @@ void ActionMemFree191E40(void *);  // 0x00191E40
 void ArrayDestroy1BB168(int); // 0x001BB168
 void CleanupDialog1309E0(void *); // 0x001309E0
 void MemFree1BD978(void *);  // 0x001BD978
-void func_00126138(int);     // 0x00126138
+void ReleaseResources126138(int);     // 0x00126138
 
 void DestroyScene1491D8(UnkObj1491D8 *arg0)
 {
@@ -81,7 +81,7 @@ void DestroyScene1491D8(UnkObj1491D8 *arg0)
     CleanupDialog1309E0(arg0->mFieldD8);
     *arg0->mFieldDC = arg0->mFieldB0;
     MemFree1BD978(arg0);
-    func_00126138(0);
+    ReleaseResources126138(0);
 }
 
 extern "C" void func_00149478(); // 0x00149478
@@ -270,7 +270,7 @@ struct UnkVtbl14BE88
 void Destroy14CC78(void *);               // 0x0014CC78
 void Release198F38(void *);               // 0x00198F38
 void MemFree1BD978(void *);               // 0x001BD978
-void *func_00115F58(void *);              // 0x00115F58
+void *ResetPhysicsEnv115F58(void *);              // 0x00115F58
 void func_00136C70(void *, f32);          // 0x00136C70
 void func_001BB348(int, int);             // 0x001BB348
 
@@ -309,7 +309,7 @@ void func_0014BE88(char *arg0)
         func_001BB348(*(int *)(arg0 + 0xBC), i);
         i--;
     }
-    *(void **)(*(char **)(arg0 + 0x98) + 0x18) = func_00115F58(*(void **)(*(char **)(arg0 + 0x98) + 0x18));
+    *(void **)(*(char **)(arg0 + 0x98) + 0x18) = ResetPhysicsEnv115F58(*(void **)(*(char **)(arg0 + 0x98) + 0x18));
     func_00136C70(*(void **)(arg0 + 0x98), 0.0f);
 }
 
@@ -432,7 +432,8 @@ extern char data_00147BB0[];
 // 21/93 diffs: scheduling of gGameCtx262250 and 0x94/0x98 stores
 // 2026-12-23: the body was rewritten; 15 of 93 words differ (counts above are older).
 #ifdef NON_MATCHING
-// 0x00148C68: 13 lines of 93 differ: the loop that fills 0xDC (the game goes down from 0xE0 with a pointer).
+// 0x00148C68: 13 lines of 93 differ, by register and order: the game gives the base of the table $v0 and the counter $a0. The loop takes
+// two entries of 0x98 bytes. Tried 60 forms (the base read before and after the dialog is stored, one variable for both, groups of stores).
 void *CreateLunarSceneObj148C68(int arg0)
 {
     char *v0 = (char *)func_001BD558__Fii(0xF0, 4);
@@ -455,15 +456,14 @@ void *CreateLunarSceneObj148C68(int arg0)
         *(int *)(v0 + 0xCC) = ArrayCreate1BB0E0__Fi(4);
         *(int *)(v0 + 0xC4) = ArrayCreate1BB0E0__Fi(4);
         *(int *)(v0 + 0xC8) = ArrayCreate1BB0E0__Fi(4);
-        *(int *)(v0 + 0xD8) = CreateDialog130960__FiiiPvi(0, 0, 3, data_0025E6F0, 0);
+        int dialog = CreateDialog130960__FiiiPvi(0, 0, 3, data_0025E6F0, 0);
+        int from = gGameCtx262250 + 0x5B0;
+        *(int *)(v0 + 0xD8) = dialog;
         *(f32 *)(v0 + 0xD4) = 0.0f;
         *(int *)(v0 + 0xD0) = 0;
         *(int *)(v0 + 0xB4) = 0;
-        int *slots = (int *)(v0 + 0xDC);
         for (int i = 0; i < 2; i++)
-        {
-            slots[i] = gGameCtx262250 + 0x5B0;
-        }
+            ((int *)(v0 + 0xDC))[i] = from + i * 0x98;
         *(int *)(v0 + 0xB0) = **(int **)(v0 + 0xDC);
     }
     return v0;

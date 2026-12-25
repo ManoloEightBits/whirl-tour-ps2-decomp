@@ -347,7 +347,7 @@ void func_00109BC8(char *arg0, f32 fparg0)
 }
 
 extern "C" void *GetScooterPtr130__6Player(void *);
-extern "C" f32 func_001B1850__Fv(f32);
+extern "C" f32 Acos1B1850__Fv(f32);
 extern "C" int rand();
 
 void func_001098E8(char *arg0, f32 fparg0)
@@ -406,7 +406,7 @@ void func_001098E8(char *arg0, f32 fparg0)
             {
                 sign = -1.0f;
             }
-            f32 t = sign * (3.141593f - 2.0f * func_001B1850__Fv(v0[0x24 / 4]));
+            f32 t = sign * (3.141593f - 2.0f * Acos1B1850__Fv(v0[0x24 / 4]));
             *(f32 *)(arg0 + 0xB4) = t;
             if (t > 0.0f)
             {

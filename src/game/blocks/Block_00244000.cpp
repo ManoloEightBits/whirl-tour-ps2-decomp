@@ -260,7 +260,7 @@ int func_00244B58()
     return func_00244BF8(0, 0, 0, 8, data_002B8ED8);
 }
 
-void func_00245DE0(s8 *arg0, int arg1)
+void ClearBytes245DE0(s8 *arg0, int arg1)
 {
     while (arg1-- != 0)
         *arg0++ = 0;
@@ -268,7 +268,7 @@ void func_00245DE0(s8 *arg0, int arg1)
 
 extern "C" int GsPutIMR(int); // 0x00239CA0
 
-int func_00246E68(int arg0)
+int SwapGsIMR246E68(int arg0)
 {
     int old = GsGetIMR();
     GsPutIMR(arg0);

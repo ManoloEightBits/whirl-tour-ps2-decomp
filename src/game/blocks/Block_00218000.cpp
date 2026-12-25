@@ -64,9 +64,9 @@ struct UnkObj21A140
     int mField10;         // 0x10
 };
 
-void func_0021A910(UnkObj218740 *arg0)
+void WakeAnchorUnit21A910(UnkObj218740 *arg0)
 {
-    func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+    WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
 }
 
 struct UnkObj21AA68
@@ -284,7 +284,7 @@ void func_00218740(UnkObj218740 *arg0, UnkArg218740 *arg1)
         if (v != arg0->mValA0[0])
         {
             arg0->mValA0[0] = v;
-            func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+            WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
         }
     }
     if (arg1 == arg0->mKeysE0[1])
@@ -293,7 +293,7 @@ void func_00218740(UnkObj218740 *arg0, UnkArg218740 *arg1)
         if (v != arg0->mValA0[1])
         {
             arg0->mValA0[1] = v;
-            func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+            WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
         }
     }
     if (arg1 == arg0->mKeysE0[2])
@@ -302,7 +302,7 @@ void func_00218740(UnkObj218740 *arg0, UnkArg218740 *arg1)
         if (v != arg0->mValA0[2])
         {
             arg0->mValA0[2] = v;
-            func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+            WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
         }
     }
 }
@@ -347,7 +347,7 @@ float func_00219C58(UnkObj219C58 *a) { return a->mFieldA4; }
 float func_00219D18(UnkObj219D18 *a) { return a->mFieldA4; }
 
 int Clear1421A0B0();     // 0x0021A0B0
-void func_001F48A0(int);  // 0x001F48A0
+void KeepObjectAwake1F48A0(int);  // 0x001F48A0
 
 void *func_00219F40(void *arg0)
 {
@@ -424,7 +424,7 @@ void SetValueA021AC20(UnkObj218740 *arg0, f32 arg1)
     if (arg1 != arg0->mValA0[0])
     {
         arg0->mValA0[0] = arg1;
-        func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+        WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
     }
 }
 
@@ -436,7 +436,7 @@ void func_0021AC60(UnkObj21AC60 *arg0, UnkArg218740 *arg1)
         if (v != arg0->mValA0)
         {
             arg0->mValA0 = v;
-            func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+            WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
         }
     }
 }
@@ -457,7 +457,7 @@ void SetValueA021AEC0(UnkObj218740 *arg0, f32 arg1)
     if (arg1 != arg0->mValA0[0])
     {
         arg0->mValA0[0] = arg1;
-        func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+        WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
     }
 }
 
@@ -466,7 +466,7 @@ void SetValueA421AF00(UnkObj218740 *arg0, f32 arg1)
     if (arg1 != arg0->mValA0[1])
     {
         arg0->mValA0[1] = arg1;
-        func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+        WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
     }
 }
 
@@ -475,7 +475,7 @@ void SetValueA821AF40(UnkObj218740 *arg0, f32 arg1)
     if (arg1 != arg0->mValA0[2])
     {
         arg0->mValA0[2] = arg1;
-        func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+        WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
     }
 }
 
@@ -512,7 +512,7 @@ void SetValueA021B0A8(UnkObj218740 *arg0, f32 arg1)
     if (arg1 != arg0->mValA0[0])
     {
         arg0->mValA0[0] = arg1;
-        func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+        WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
     }
 }
 
@@ -521,7 +521,7 @@ void SetValueA421B0E8(UnkObj218740 *arg0, f32 arg1)
     if (arg1 != arg0->mValA0[1])
     {
         arg0->mValA0[1] = arg1;
-        func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+        WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
     }
 }
 
@@ -533,7 +533,7 @@ void func_0021B128(UnkObj218740 *arg0, UnkArg218740 *arg1)
         if (v != arg0->mValA0[0])
         {
             arg0->mValA0[0] = v;
-            func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+            WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
         }
     }
     if (arg1 == arg0->mKeysE0[1])
@@ -542,7 +542,7 @@ void func_0021B128(UnkObj218740 *arg0, UnkArg218740 *arg1)
         if (v != arg0->mValA0[1])
         {
             arg0->mValA0[1] = v;
-            func_001FA0D0(arg0->mSub18->mSub14->mField90, arg0);
+            WakeFirstCoreUnit1FA0D0(arg0->mSub18->mSub14->mField90, arg0);
         }
     }
 }
@@ -559,12 +559,12 @@ void Nop21B2C8()
 
 }
 
-void func_0021B538(UnkObj21B538 *arg0, f32 arg1)
+void SetValue124AndWake21B538(UnkObj21B538 *arg0, f32 arg1)
 {
     if (arg1 != arg0->mVal124)
     {
         arg0->mVal124 = arg1;
-        func_001F48A0(arg0->mField18);
+        KeepObjectAwake1F48A0(arg0->mField18);
     }
 }
 
@@ -898,7 +898,7 @@ char *func_002182A8(char *arg0, int arg1, int arg2)
     *(int *)&p[2] = 0;
     VuSetZero(arg0 + 0x100);
     *(int *)(arg0 + 0x110) = 0;
-    func_001FA0D0(*(int *)(*(char **)(*(char **)(arg0 + 0x18) + 0x14) + 0x90), arg0);
+    WakeFirstCoreUnit1FA0D0(*(int *)(*(char **)(*(char **)(arg0 + 0x18) + 0x14) + 0x90), arg0);
     return arg0;
 }
 
@@ -1050,7 +1050,7 @@ void func_00219198(char *arg0, f32 arg1)
     {
         char *obj = (*(char ***)(list + 4))[i];
         if (!((int)(*(u64 *)obj >> 2) & 3))
-            func_001F48A0(**(int **)(obj + 0x60));
+            KeepObjectAwake1F48A0(**(int **)(obj + 0x60));
     }
     char *at = arg0 + 0xF0;
     f32 up = *(f32 *)(*(char **)(arg0 + 0xC0) + 0x1C);
@@ -1480,7 +1480,7 @@ char *InitTorque218B58(char *arg0, int arg1, char *arg2)
     VecNormalize208288__FP5Vec3f(arg0 + 0xB0);
     *(f32 *)(arg0 + 0xA4) = *(f32 *)(arg2 + 0xC);
     if (*(f32 *)(arg0 + 0xA4) != 0.0f)
-        func_001FA0D0(*(int *)(*(char **)(*(char **)(from + 8) + 0x14) + 0x90), arg0);
+        WakeFirstCoreUnit1FA0D0(*(int *)(*(char **)(*(char **)(from + 8) + 0x14) + 0x90), arg0);
     return arg0;
 }
 

@@ -38,7 +38,7 @@ struct UnkIn1EDA28
     int mField120;                // 0x120
 };
 
-void func_001F37A0(UnkObj1F37A0 *);        // 0x001F37A0
+void WakeObjectUnit1F37A0(UnkObj1F37A0 *);        // 0x001F37A0
 void func_001D7520(void *);                // 0x001D7520
 void func_001ED398(void *, void *, void *); // 0x001ED398
 void Free20A250(UnkObj209EB8 *);        // 0x0020A250
@@ -56,7 +56,7 @@ void IVP_Mindist::Slot8()
         i--;
         src = (UnkObj1F37A0 **)((u8 *)src + 0x1C);
         *dst = v;
-        func_001F37A0(v);
+        WakeObjectUnit1F37A0(v);
         dst++;
     } while (i >= 0);
 
@@ -96,8 +96,16 @@ struct UnkArg1CAF08
 
 extern "C" void RemoveQueuedPair1C9B90__FPvT0(void *, void *);
 
-#ifdef NON_MATCHING
-// 41/51 diffs (1 real diff at +0x028: lui vs ori for 64-bit bitfield mask 0xFFC3FFFFFFFFFFFF)
+static inline void Link1CAF08(UnkSyn1CAF08 *s)
+{
+    UnkSyn1CAF08 *head = s->mOwner10->mHead24;
+    s->mNext08 = head;
+    if (head != 0)
+        head->mPrev0C = s;
+    s->mPrev0C = 0;
+    s->mOwner10->mHead24 = s;
+}
+
 void IVP_Mindist::Slot7(void *arg1)
 {
     RemoveQueuedPair1C9B90__FPvT0(arg1, this);
@@ -111,27 +119,9 @@ void IVP_Mindist::Slot7(void *arg1)
     }
     ((UnkArg1CAF08 *)arg1)->mHead14 = this;
 
-    UnkSyn1CAF08 *s0 = (UnkSyn1CAF08 *)((char *)this + 0x18);
-    UnkSyn1CAF08 *h0 = s0->mOwner10->mHead24;
-    s0->mNext08 = h0;
-    if (h0 != 0)
-    {
-        h0->mPrev0C = s0;
-    }
-    s0->mPrev0C = 0;
-    s0->mOwner10->mHead24 = s0;
-
-    UnkSyn1CAF08 *s1 = (UnkSyn1CAF08 *)((char *)this + 0x34);
-    UnkSyn1CAF08 *h1 = s1->mOwner10->mHead24;
-    s1->mNext08 = h1;
-    if (h1 != 0)
-    {
-        h1->mPrev0C = s1;
-    }
-    do { s1->mPrev0C = 0; } while (0);
-    s1->mOwner10->mHead24 = s1;
+    Link1CAF08((UnkSyn1CAF08 *)((char *)this + 0x18));
+    Link1CAF08((UnkSyn1CAF08 *)((char *)this + 0x34));
 }
-#endif
 
 struct UnkCounts1C7170
 {

@@ -217,7 +217,7 @@ int func_001A9738(unsigned arg0)
 
 extern int data_002795B0;
 extern short data_0027A240[];
-void func_001AA158(unsigned int arg0)
+void PushSoundWord1AA158(unsigned int arg0)
 {
     int i = data_002795B0;
     data_0027A240[i++] = arg0 >> 16;
@@ -227,7 +227,7 @@ void func_001AA158(unsigned int arg0)
 extern int data_002795BC;
 extern int data_0027B440;
 int sceSifDmaStat(int);
-int func_001AB928()
+int IsSifDmaPending1AB928()
 {
     if (data_002795BC != 0)
     {
@@ -245,7 +245,7 @@ extern int data_0027B410;
 extern int data_0027AA40;
 void func_001ABD60(); // 0x001ABD60
 int sceSifCallRpc(void *, int, int, int, int, void *, int, void (*)(), int);
-int func_001A8798(int arg0, int arg1, int arg2)
+int CallSoundRpc1A8798(int arg0, int arg1, int arg2)
 {
     sceSifCallRpc(&data_0027B410, arg0, arg2, arg1, 0x800, &data_0027AA40, 0x800, func_001ABD60, 0);
     return 0;
@@ -566,17 +566,17 @@ extern int data_0027922C;
 extern int data_00279230;
 extern int data_00279234;
 
-void func_001AB510()
+void StoreCounter1AB510()
 {
     data_002791C4 = *(int *)((u32)&data_0027B400 | 0x20000000);
 }
 
-void func_001AA198(s16 arg0)
+void PushSoundHalf1AA198(s16 arg0)
 {
     SOUND_PUSH(arg0);
 }
 
-int func_001AB530()
+int HasCounterChanged1AB530()
 {
     volatile int *p = (volatile int *)((u32)&data_0027B400 | 0x20000000);
     if (*p != data_002791C4)

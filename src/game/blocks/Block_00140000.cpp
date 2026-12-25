@@ -790,7 +790,7 @@ int TickCountdown142DB0(UnkObj142DB0 *arg0)
 }
 
 int PlayVagStream142EB8(const char *, int, f32, f32); // 0x00142EB8
-void func_001BB8B8(const char *, char *);              // 0x001BB8B8
+void MakeMachinePath1BB8B8(const char *, char *);              // 0x001BB8B8
 
 int PlayVagStream143138(const char *arg0, int arg1, int arg2, int arg3)
 {
@@ -1139,7 +1139,7 @@ void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
             a5 += 1;
         }
     }
-    func_001BB8B8("MODULES:multistr.irx", sp0);
+    MakeMachinePath1BB8B8("MODULES:multistr.irx", sp0);
     func_002333C8__FPc(sp0 + 6);
     while (func_002404D8__FPcii(sp0, 0, 0) < 0)
         ;
@@ -1389,7 +1389,7 @@ int PlayVagStream142EB8(const char *name, int, f32 left, f32 right)
             }
             else
             {
-                func_001BB8B8(path, path);
+                MakeMachinePath1BB8B8(path, path);
                 SOUND_CreateFileInfo1A75F0(music->mStream0C, path, 0x30);
             }
             SOUND_AllocateStreamBuffer1A6670(music->mVoice04, music->mSize10, 0x10000);

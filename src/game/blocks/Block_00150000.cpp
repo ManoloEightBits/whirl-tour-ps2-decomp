@@ -7,7 +7,7 @@
 #include "game/GL.h"
 
 void func_0016F630(int); // 0x0016F630
-void func_001F48A0(int); // 0x001F48A0
+void KeepObjectAwake1F48A0(int); // 0x001F48A0
 
 // UnkObj151900 (0x00151900..0x00151938): no RTTI; its layout is the fields these methods use.
 struct UnkObj151900
@@ -594,7 +594,7 @@ void UnkObj152498::Method152498()
     if (tmp != 0)
     {
         func_0016F630(tmp);
-        func_001F48A0(mField68);
+        KeepObjectAwake1F48A0(mField68);
     }
 }
 
@@ -1224,16 +1224,15 @@ void DrawModel196110(void *);   // 0x00196110
 
 #ifdef NON_MATCHING
 // Draws a list, and keeps the count of each kind and the cycles it took.
-// 123 of 127 instructions: the game keeps the 1 and the 2 of the switch in $s4 and $s3 during the whole loop, which moves
-// every other instruction. Tried: the constants as locals, both orders of the flag test, the two function kinds sharing
-// their end, the counter read without the 64-bit variable.
+// 0x00150AE0: 21 of 127 lines, all from one cause: the game keeps the 1 and the 2 of the switch in $s4 and $s3 during the loop. GCC does that
+// only when the loop has fewer instructions; ours has up to three too many (it does it without one of the counters). Tried 40 forms.
 void func_00150AE0(UnkObj151978 *arg0)
 {
     arg0->mCycles18 = GetCpuCount();
     arg0->mField1C = 0;
     arg0->mField20 = 0;
     arg0->mField28 = 0;
-    do { arg0->mField2C = 0; } while (0);
+    arg0->mField2C = 0;
     arg0->mField24 = 0;
     if ((arg0->mFlags00 & 4) && (arg0->mCount06 != 0 || (arg0->mFlags00 & 2)))
     {
@@ -1266,12 +1265,11 @@ void func_00150AE0(UnkObj151978 *arg0)
             case 1:
                 GetCpuCount();
                 ((void (*)(int))item->mModel08)(item->mArg0C);
-                GetCpuCount();
-                arg0->mField24++;
-                break;
+                goto counted;
             case 2:
                 GetCpuCount();
                 ((void (*)(int, int))item->mModel08)(item->mArg0C, item->mArg10);
+            counted:
                 GetCpuCount();
                 arg0->mField24++;
                 break;

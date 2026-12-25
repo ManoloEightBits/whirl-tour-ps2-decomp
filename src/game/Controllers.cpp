@@ -4,7 +4,7 @@
 
 extern "C" float sqrtf(float);
 extern "C" float fabsf(float);
-extern "C" void func_001F9FC8(void *, void *); // 0x001F9FC8
+extern "C" void QueueOwnerToWake1F9FC8(void *, void *); // 0x001F9FC8
 extern "C" void QuatConjugate20C228__FP11Vec4_20C228T0(void *, void *);
 extern "C" void func_0020C3E0(void *, void *, void *);
 extern "C" void func_0020BB58__FP12UnkObj20BB58T0(void *, void *);
@@ -543,7 +543,7 @@ void MotionCtrl::SetVec10IfChanged117F68(const Vec4f *v)
     if (dx * dx + dy * dy + dz * dz != 0.0f)
     {
         *(Vec4f16 *)&mVec10 = *(const Vec4f16 *)v;
-        func_001F9FC8(mField78->mField90, mCore80);
+        QueueOwnerToWake1F9FC8(mField78->mField90, mCore80);
     }
 }
 
@@ -554,5 +554,5 @@ void MotionCtrl::SetVec20IfChanged117FE8(const Vec4f *v)
     if (fabsf(dot - 1.0f) < 1e-10f)
         return;
     *(Vec4f16 *)&mVec20 = *(const Vec4f16 *)v;
-    func_001F9FC8(mField78->mField90, mCore80);
+    QueueOwnerToWake1F9FC8(mField78->mField90, mCore80);
 }

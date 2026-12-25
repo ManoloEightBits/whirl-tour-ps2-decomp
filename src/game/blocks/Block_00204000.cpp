@@ -363,8 +363,8 @@ void func_00206F00()
 }
 
 void func_00246FA0(); // 0x00246FA0
-void func_001B1850(); // 0x001B1850
-void func_001B18B8(); // 0x001B18B8
+void Acos1B1850(); // 0x001B1850
+void Asin1B18B8(); // 0x001B18B8
 void func_001B1750(); // 0x001B1750
 void expf(); // 0x00247430
 f32 FastAtan2_1B1048(f32, f32); // 0x001B1048
@@ -375,13 +375,13 @@ void func_00206F40() { SinFloat247170(); }
 
 void func_00206F60() { func_00246FA0(); }
 
-void func_00206F80() { func_001B1850(); }
+void AcosWrapper206F80() { Acos1B1850(); }
 
-void func_00206FA0() { func_001B18B8(); }
+void AsinWrapper206FA0() { Asin1B18B8(); }
 
 void func_00206FC0() { func_001B1750(); }
 
-void func_00206FE0() { expf(); }
+void ExpWrapper206FE0() { expf(); }
 
 f32 ActionFastAtan2_207000(f32 y, f32 x)
 {
@@ -859,11 +859,11 @@ void MatSetElem207108(f32 (*arg0)[4], int arg1, int arg2, f32 arg3)
     *(f32 *)((int)arg0 + off) = arg3;
 }
 
-f32 func_002078D8(f32 arg0)
+f32 AcosOrZero2078D8(f32 arg0)
 {
     if (arg0 < 1.0f)
     {
-        return ((f32 (*)(f32))func_001B1850)(arg0);
+        return ((f32 (*)(f32))Acos1B1850)(arg0);
     }
     return 0.0f;
 }

@@ -865,7 +865,7 @@ char *func_001C0158(int arg0, char *arg1, int arg2)
 }
 #endif
 
-void func_001BB8B8(const char *, char *);
+void MakeMachinePath1BB8B8(const char *, char *);
 int sceOpen(char *, int);
 int sceClose(int);
 
@@ -879,7 +879,7 @@ int func_001C03C0(const char *arg0, void *arg1, int arg2, int arg3)
         int s0;
         if (*arg0 != 0)
         {
-            func_001BB8B8(arg0, sp0);
+            MakeMachinePath1BB8B8(arg0, sp0);
             FlushCache(0);
             int t = sceOpen(sp0, 1);
             FlushCache(0);
@@ -907,7 +907,7 @@ int func_001C03C0(const char *arg0, void *arg1, int arg2, int arg3)
         s2 = 0;
         if (*arg0 != 0)
         {
-            func_001BB8B8(arg0, sp0);
+            MakeMachinePath1BB8B8(arg0, sp0);
             FlushCache(0);
             int t = sceOpen(sp0, 0x602);
             FlushCache(0);
@@ -1177,7 +1177,7 @@ extern "C" char *ArrayGetElement1BB098__FPvi(int, int);
 char *FindCdFile1C0E88(char *arg0, const char *arg1)
 {
     char sp0[0x40];
-    func_001BB8B8(arg1, sp0);
+    MakeMachinePath1BB8B8(arg1, sp0);
     char *name = strstr__FPScT0(sp0, "cdrom0:");
     if (name != 0)
     {

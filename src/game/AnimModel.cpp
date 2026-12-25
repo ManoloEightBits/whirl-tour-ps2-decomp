@@ -156,7 +156,7 @@ struct AnimPlayer1B8
     int GetEntry48(int idx);          // 0x001B87A8
     int GetField48();                 // 0x001B87B8
     int Action1B6978(int a);          // 0x001B87C0
-    int func_001B87E0();              // 0x001B87E0
+    int GetFirstSkelEntryB1B87E0();              // 0x001B87E0
     void Action1B6950();              // 0x001B8820
     void ClearFlags00_C();            // 0x001B88F0
     void SetFlag00_2();               // 0x001B8908
@@ -224,7 +224,7 @@ int AnimPlayer1B8::Action1B6978(int a)
     return SkelGetEntryB1B6978(mField0C, a);
 }
 
-int AnimPlayer1B8::func_001B87E0()
+int AnimPlayer1B8::GetFirstSkelEntryB1B87E0()
 {
     if (SkelGetCount05_1B6970(mField0C) != 0)
         return SkelGetEntryB1B6978(mField0C, 0);

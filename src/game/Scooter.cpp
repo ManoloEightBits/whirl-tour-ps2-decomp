@@ -15,7 +15,7 @@
 #include "game/GL.h"
 #include "game/Controllers.h"
 
-int func_0011A940(void *obj); // 0x0011A940
+int PickRandomEntry11A940(void *obj); // 0x0011A940
 
 int func_001850D0(void *obj, UnkTrickSeq *seq); // 0x001850D0: nonzero when obj accepts seq
 
@@ -649,7 +649,7 @@ void Scooter::ResetAllNodes17EE60()
 
 void Scooter::PlayRandomSound17EF30()
 {
-    int v = func_0011A940(mField368);
+    int v = PickRandomEntry11A940(mField368);
     if (v != 0)
     {
         mField370->Release141A18();
@@ -831,7 +831,7 @@ struct UnkScooterSub368_173950
     int mField30;
 };
 
-int func_0011A940(void *, int);
+int PickRandomEntry11A940(void *, int);
 
 void func_00173950(Scooter *arg0, int arg1)
 {
@@ -849,7 +849,7 @@ void func_00173950(Scooter *arg0, int arg1)
             arg0->mField508 = 1;
             if (arg0->mField368 != 0 && GetComboScore1860F0(arg0->mCombo500) >= ((UnkScooterSub368_173950 *)arg0->mField368)->mField30)
             {
-                int snd = func_0011A940(arg0->mField368, 2);
+                int snd = PickRandomEntry11A940(arg0->mField368, 2);
                 if (snd != 0)
                 {
                     arg0->mField370->Release141A18();
@@ -923,12 +923,12 @@ void func_00174348(Scooter *arg0, f32) // the callers pass the time step; the bo
 }
 
 f32 Vec3Normalize1B50D8(Vec3f *);
-extern "C" f32 func_001B1850__Fv(f32);
+extern "C" f32 Acos1B1850__Fv(f32);
 f32 FastAtan2_1B1048(f32, f32);
 
 #ifdef NON_MATCHING
-// 0x00174448: the order of the loads of the cross product and of the projection differs. Tried: every order of the three
-// components, locals for them and for the up vector, do { } while (0), two permuter runs (best 18 of 121).
+// 0x00174448: 24 lines of 121: the order of the loads of the cross product and of the projection. Tried: the six orders of the three
+// components with both orders of the factors, locals, the inlines SetVecCross and DotVec, do { } while (0), four permuter runs (best 16).
 f32 func_00174448(Scooter *arg0, Vec3f *arg1)
 {
     Vec3f sp0;
@@ -942,9 +942,9 @@ f32 func_00174448(Scooter *arg0, Vec3f *arg1)
     sp10.x = -d4->z;
     Vec3Normalize1B50D8(&sp10);
 
-    sp0.x = sp10.y * d4->z - d4->y * sp10.z;
-    sp0.y = sp10.z * d4->x - d4->z * sp10.x;
-    sp0.z = sp10.x * d4->y - d4->x * sp10.y;
+    sp0.z = d4->y * sp10.x - d4->x * sp10.y;
+    sp0.y = d4->x * sp10.z - d4->z * sp10.x;
+    sp0.x = d4->z * sp10.y - d4->y * sp10.z;
     Vec3Normalize1B50D8(&sp0);
 
     f32 dot = arg1->x * d4->x + arg1->y * d4->y + arg1->z * d4->z;
@@ -958,7 +958,7 @@ f32 func_00174448(Scooter *arg0, Vec3f *arg1)
         c = 1.0f;
     else if (c < -1.0f)
         c = -1.0f;
-    f32 ang = func_001B1850__Fv(c);
+    f32 ang = Acos1B1850__Fv(c);
     if (sp20.x * sp10.x + sp20.y * sp10.y + sp20.z * sp10.z < 0.0f)
         ang = -ang;
     sp30.y = 0.0f;
@@ -973,7 +973,7 @@ extern "C" {
 void Action1B88F0__9AnimModel(void *);
 void Action1B8908__9AnimModel(void *);
 void SetField54__9AnimModelf(void *, f32);
-void Method186040__12UnkObj186040(void *);
+void AddSpinSwitchBonus186040__12UnkObj186040(void *);
 }
 
 void func_00177050(char *arg0, char *arg1)
@@ -1001,7 +1001,7 @@ void func_00177050(char *arg0, char *arg1)
         {
             int cur514 = *(int *)(arg1 + 0x514);
             if (cur514 != 0 && cur514 != dir)
-                Method186040__12UnkObj186040(*(void **)(arg1 + 0x500));
+                AddSpinSwitchBonus186040__12UnkObj186040(*(void **)(arg1 + 0x500));
             *(int *)(arg1 + 0x514) = dir;
         }
     }
@@ -1014,7 +1014,7 @@ void MakeRotationZ1B3F80__FP14Mat4x4f_1B3490f(void *, f32);
 void MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(Mat4x4f *, Vec3f *, Vec3f *);
 void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(u8 *, Vec4f *, int);
 f32 fmodf(f32, f32);
-void func_001733A0(void *, int);
+void SetTrickKindFlags1733A0(void *, int);
 }
 void func_00184858(void *, void *, void *); // 0x00184858
 
@@ -1122,7 +1122,7 @@ int func_001756B8(char *arg0)
                 int trick = FindEnteredTrick(s, (s8 *)(arg0 + 0x45E), (int *)(arg0 + 0x4FC));
                 if (trick >= 0)
                 {
-                    func_001733A0(arg0, trick);
+                    SetTrickKindFlags1733A0(arg0, trick);
                     ret = 1;
                     s->mField210 = trick;
                 }
@@ -1132,7 +1132,7 @@ int func_001756B8(char *arg0)
                 int trick = FindEnteredTrick(s, (s8 *)(arg0 + 0x410), 0);
                 if (trick >= 0)
                 {
-                    func_001733A0(arg0, trick);
+                    SetTrickKindFlags1733A0(arg0, trick);
                     ret = 1;
                     s->mField210 = trick;
                 }
@@ -1308,7 +1308,7 @@ void TransposeMat4x41B3490(Mat4x4f_1B3490 *, const Mat4x4f_1B3490 *); // 0x001B3
 void Mat4x4TransformPoint1B3928(void *, f32 *, int);   // 0x001B3928
 void UpdateStateMachine18FA38(void *, f32);                       // 0x0018FA38
 void UpdateAnimModel119210(UnkObj119210 *, f32);               // 0x00119210
-void func_001F48A0(int);                               // 0x001F48A0
+void KeepObjectAwake1F48A0(int);                               // 0x001F48A0
 f32 GetSickMeterDec1255D8();                           // 0x001255D8
 f32 GetAdrenalineMeterDec1255F8();                     // 0x001255F8
 void SetVec2418F920(UnkObj18F920 *, const Vec3f *);     // 0x0018F920
@@ -1387,7 +1387,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
     UpdateStateMachine18FA38(arg0->mState208, fparg0);
     func_00174630((char *)arg0, fparg0);
     UpdateAnimModel119210(*(UnkObj119210 **)((char *)arg0 + 0x1A0), *(f32 *)((char *)arg0 + 0x51C) * fparg0);
-    func_001F48A0(arg0->mField1D0);
+    KeepObjectAwake1F48A0(arg0->mField1D0);
     ((IP_RotCtrl *)arg0->mField1DC)->SetQuatFromMatrix118300(sp44);
     arg0->mAdrenaline -= GetSickMeterDec1255D8() * fparg0;
     if (arg0->mAdrenaline > GetSickMeterMax1255C8())
@@ -1539,7 +1539,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
 
 int CastScooterRay1734C0(void *, void *, void *, void *, void *); // 0x001734C0
 struct UnkObj180198;
-void func_00180198(int, UnkObj180198 *);                     // 0x00180198
+void ResetFourArrays180198(int, UnkObj180198 *);                     // 0x00180198
 
 void func_0017D310(void *arg0, Scooter *arg1)
 {
@@ -1548,7 +1548,7 @@ void func_0017D310(void *arg0, Scooter *arg1)
 
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
-        int snd = ((int (*)(void *, int))func_0011A940)(arg1->mField368, 3);
+        int snd = ((int (*)(void *, int))PickRandomEntry11A940)(arg1->mField368, 3);
         if (snd != 0)
         {
             arg1->mField370->Release141A18();
@@ -1593,7 +1593,7 @@ void func_0017D4E0(void *arg0, Scooter *arg1)
 
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
-        *(void **)((char *)arg1->mState208 + 0x1C) = (void *)&func_00180198;
+        *(void **)((char *)arg1->mState208 + 0x1C) = (void *)&ResetFourArrays180198;
         Action1B88F0__9AnimModel(arg1->mField1A0);
         func_0011A590(arg1->mField1A0);
         if (arg1->mHealth > 0.0f)
@@ -1702,7 +1702,7 @@ void func_0017FA90(void *arg0, Scooter *arg1)
         {
             if (arg1->mField514 != 0 && arg1->mField514 != dir)
             {
-                Method186040__12UnkObj186040(arg1->mCombo500);
+                AddSpinSwitchBonus186040__12UnkObj186040(arg1->mCombo500);
             }
             arg1->mField514 = dir;
         }
@@ -1734,7 +1734,7 @@ void func_0017FBF8(void *arg0, Scooter *arg1)
         {
             if (arg1->mField514 != 0 && arg1->mField514 != dir)
             {
-                Method186040__12UnkObj186040(arg1->mCombo500);
+                AddSpinSwitchBonus186040__12UnkObj186040(arg1->mCombo500);
             }
             arg1->mField514 = dir;
         }
@@ -1946,7 +1946,7 @@ void UpdateAirState176768(void *arg0, Scooter *arg1)
     {
         *(int *)((char *)arg1 + 0x520) = 0x6E;
         QueueAnimById11A3E0(arg1->mField1A0, 0x1006E);
-        int snd = ((int (*)(void *, int))func_0011A940)(arg1->mField368, 5);
+        int snd = ((int (*)(void *, int))PickRandomEntry11A940)(arg1->mField368, 5);
         if (snd != 0)
         {
             arg1->mField370->Release141A18();
@@ -2366,7 +2366,7 @@ void func_00175DF0(void *arg0, Scooter *arg1)
         if (WithinLandTime(arg1, arg1->mField210) && seq != -1 && *(int *)((char *)arg1 + 0x5F8) != 0 && DotVec(&dir, (Vec3f *)((char *)arg1 + 0x100)) > 0.707f
             && fabsf(DotVec(&dir, (Vec3f *)((char *)arg1 + 0x20))) < limit && fabsf(p.y) < arg1->mParams1C0->mWallA8)
         {
-            func_001733A0(arg1, seq);
+            SetTrickKindFlags1733A0(arg1, seq);
             arg1->mField210 = seq;
             *(int *)((char *)arg1 + 0x5F8) = 0;
         }
@@ -2603,7 +2603,7 @@ void func_001775C0(void *arg0, Scooter *arg1)
         else if (*(int *)((char *)arg1 + 0x520) == 0x6E)
         {
             QueueAnimById11A3E0(arg1->mField1A0, 0x110A0);
-            int snd = ((int (*)(void *, int))func_0011A940)(arg1->mField368, 6);
+            int snd = ((int (*)(void *, int))PickRandomEntry11A940)(arg1->mField368, 6);
             if (snd != 0)
             {
                 arg1->mField370->Release141A18();
@@ -2615,7 +2615,7 @@ void func_001775C0(void *arg0, Scooter *arg1)
             QueueAnimById11A3E0(arg1->mField1A0, 0x110A1);
         int trick = *(int *)((char *)arg1 + 0x218);
         if (trick >= 0 || (trick = *(int *)((char *)arg1 + 0x220)) >= 0)
-            func_001733A0(arg1, trick);
+            SetTrickKindFlags1733A0(arg1, trick);
     }
     else
     {
@@ -2828,7 +2828,7 @@ void UpdateWallRide1785D0(void *arg0, Scooter *arg1)
     int trick = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x4AC), 0);
     if (trick >= 0)
     {
-        func_001733A0(arg1, trick);
+        SetTrickKindFlags1733A0(arg1, trick);
         arg1->mField210 = trick;
         f32 push = sign * 0.5f;
         SetVecTimes((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xE0), push);
@@ -2977,13 +2977,13 @@ void UpdateManual17A0A0(void *arg0, Scooter *arg1)
     if (*(int *)((char *)arg1 + 0x21C) >= 0)
     {
         arg1->mField210 = *(int *)((char *)arg1 + 0x21C);
-        func_001733A0(arg1, arg1->mField210);
+        SetTrickKindFlags1733A0(arg1, arg1->mField210);
         left = 1;
     }
     else if (*(int *)((char *)arg1 + 0x220) >= 0)
     {
         arg1->mField210 = *(int *)((char *)arg1 + 0x220);
-        func_001733A0(arg1, arg1->mField210);
+        SetTrickKindFlags1733A0(arg1, arg1->mField210);
         left = 1;
     }
     if (*(int *)((char *)arg1 + 0x21C) == -1)
@@ -3093,12 +3093,12 @@ void UpdateGround179320(void *arg0, Scooter *arg1)
     if (*(int *)((char *)arg1 + 0x21C) >= 0)
     {
         arg1->mField210 = *(int *)((char *)arg1 + 0x21C);
-        func_001733A0(arg1, arg1->mField210);
+        SetTrickKindFlags1733A0(arg1, arg1->mField210);
     }
     else if (*(int *)((char *)arg1 + 0x220) >= 0)
     {
         arg1->mField210 = *(int *)((char *)arg1 + 0x220);
-        func_001733A0(arg1, arg1->mField210);
+        SetTrickKindFlags1733A0(arg1, arg1->mField210);
     }
     if (arg1->mField210 == -1 && left == 0)
         func_001756B8((char *)arg1);
@@ -3345,7 +3345,7 @@ void UpdateGround179320(void *arg0, Scooter *arg1)
         case 9:
             if (oldMove != MOVE184)
             {
-                int snd = ((int (*)(void *, int))func_0011A940)(arg1->mField368, 7);
+                int snd = ((int (*)(void *, int))PickRandomEntry11A940)(arg1->mField368, 7);
                 if (snd != 0)
                 {
                     arg1->mField370->Release141A18();
@@ -3652,7 +3652,7 @@ void UpdateLip17BC88(void *arg0, Scooter *arg1)
             if (((UnkPath12E408 *)FIELD(void *, 0x1E4))->mKind0BC == 1)
                 do { *(int *)((char *)arg0 + 4) |= 0x8000000; } while (0);
             else if (FIELD(int, 0x218) >= 0)
-                func_001733A0(arg1, FIELD(int, 0x218));
+                SetTrickKindFlags1733A0(arg1, FIELD(int, 0x218));
         }
     }
     else if (LIPSTATE == 3)
@@ -3982,7 +3982,7 @@ void func_0017A910(void *arg0, Scooter *arg1)
                 int next[5] = {0, 3, 0x10000000, 0x10000000, 0x100000};
                 int trick = -1;
                 int found = FindEnteredTrick(arg1, (s8 *)((char *)arg1 + 0x4AC), 0);
-                func_001733A0(arg1, found);
+                SetTrickKindFlags1733A0(arg1, found);
                 if (found >= 0)
                 {
                     Vec3f v;
@@ -4094,7 +4094,7 @@ void UpdateSlide17C960(void *arg0, Scooter *arg1)
     if (FIELD(int, 0x21C) >= 0)
     {
         arg1->mField210 = FIELD(int, 0x21C);
-        func_001733A0(arg1, arg1->mField210);
+        SetTrickKindFlags1733A0(arg1, arg1->mField210);
         gone = 1;
     }
     if (FIELD(int, 0x21C) == -1)
@@ -4152,7 +4152,7 @@ void UpdateSlide17C960(void *arg0, Scooter *arg1)
         if (found >= 0)
         {
             arg1->mField210 = found;
-            func_001733A0(arg1, found);
+            SetTrickKindFlags1733A0(arg1, found);
         }
         if (FIELD(int, 0x1B0) & 0x40000)
             FIELD(f32, 0x678) = FIELD(f32, 0x678) + (arg1->mParams1C0->mIncrease174 - arg1->mParams1C0->mIncreaseRate178 * FIELD(f32, 0x67C) >? 0.0f) <? 1.0f;
@@ -4315,7 +4315,7 @@ void func_0017FD70(int, Obj17FD70 *);
 
 static inline void PlayVoice(Scooter *s, int kind) // PlayRandomSound17EF30
 {
-    int id = ((int (*)(void *, int))func_0011A940)(s->mField368, kind);
+    int id = ((int (*)(void *, int))PickRandomEntry11A940)(s->mField368, kind);
     if (id != 0)
     {
         s->mField370->Release141A18();

@@ -1227,7 +1227,7 @@ void DrawListAddQuadArray168E20__Fv();
 void AddToDrawList150FD0__FiPvN21(int, void *, void *, void *);
 void func_0014FD78__Fi(int);
 void func_00150278__Fi(int);
-void func_0019AB00(void *);
+void DrawScene19AB00(void *);
 void func_0019AE90__Fv();
 void func_001223A0(void *);
 void func_001BDE60__FPvf(void *, f32);
@@ -1379,7 +1379,7 @@ void func_00131490(UnkObj131490 *game, int width, int height)
             }
             func_0014FD78__Fi(game->mLevel08->mField38);
             func_00150278__Fi(game->mLevel08->mField34);
-            func_0019AB00(level->mScene1C);
+            DrawScene19AB00(level->mScene1C);
             func_001223A0(player);
             level->mScene1C->mFlags28 = level->mScene1C->mFlags28 & 0xFFFFF8FF;
             data_002659D4 = 1;
@@ -1388,7 +1388,7 @@ void func_00131490(UnkObj131490 *game, int width, int height)
     }
     SetViewport19AE48__Fiiiii(game->mScene18, 0, 0, width, height);
     game->mScene18->mFlags28 = game->mScene18->mFlags28 & 0xFFFFF8FF;
-    func_0019AB00(game->mScene18);
+    DrawScene19AB00(game->mScene18);
 }
 #endif
 

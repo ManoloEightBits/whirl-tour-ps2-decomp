@@ -48,8 +48,8 @@ extern "C" void func_001F6148(void *, void *, int); // 0x001F6148
 extern "C" void func_001CB0C8(void *, void *);   // 0x001CB0C8
 extern "C" void func_001F2768(void *, int);      // 0x001F2768
 extern "C" void func_001EF7A8(void *, int);      // 0x001EF7A8
-extern "C" void func_001F69B8(void *);           // 0x001F69B8
-extern "C" void func_001F8328(void *, void *);   // 0x001F8328
+extern "C" void PutCoreObjectsToSleep1F69B8(void *);           // 0x001F69B8
+extern "C" void RemoveCoreFromUnit1F8328(void *, void *);   // 0x001F8328
 extern "C" void *__builtin_new(int);             // 0x00100BE8
 extern "C" void *InitUnit1F9E20(void *);          // 0x001F9E20
 extern "C" void PushBack1F9E80(void *, void *);   // 0x001F9E80
@@ -122,7 +122,7 @@ void PhysicsClear1F34B0(void *objVoid, int enable)
     }
 }
 
-void func_001F3470(IVP_Real_Object_Fields *obj)
+void RefreshObjectCore1F3470(IVP_Real_Object_Fields *obj)
 {
     RefreshCore1D6C90(obj->mCore9C);
 }
@@ -233,11 +233,11 @@ extern "C" void func_001F1E40(IVP_Real_Object_Fields *obj, int arg1)
         }
         do { core->mField68 = 0; } while (0);
         if (core->mField70 < 8)
-            func_001F69B8(core);
+            PutCoreObjectsToSleep1F69B8(core);
         core->mFlags00 = (core->mFlags00 & ~0xCULL) | (((u64)(u32)arg1 << 2) & 0xC);
         if (arg1 == 1 && core->mField16C != 0)
         {
-            func_001F8328(core->mField16C, core);
+            RemoveCoreFromUnit1F8328(core->mField16C, core);
             u8 *p = (u8 *)InitUnit1F9E20(__builtin_new(0x24));
             core->mField16C = p;
             PushBack1F9E80(p, core);
@@ -362,7 +362,7 @@ struct UnkObj1F37A0
     UnkSub1F37A0 *mSubA0; // 0xA0
 };
 
-void func_001F37A0(UnkObj1F37A0 *arg0)
+void WakeObjectUnit1F37A0(UnkObj1F37A0 *arg0)
 {
     if (arg0->mFlag78 == 8)
     {
@@ -371,10 +371,10 @@ void func_001F37A0(UnkObj1F37A0 *arg0)
     }
 }
 
-void func_001F3570(UnkObj1F37A0 *arg0)
+void WakeObjectIfAsleep1F3570(UnkObj1F37A0 *arg0)
 {
     if (arg0->mSub9C->mFlag70 == 8)
-        func_001F37A0(arg0);
+        WakeObjectUnit1F37A0(arg0);
 }
 
 int func_001F3230(int arg0)
@@ -431,7 +431,7 @@ void func_001F5FE0(int, UnkObj1F3648 *, int); // 0x001F5FE0
 void RemoveListenerForKey1F62B0(int, UnkObj1F3648 *, int); // 0x001F62B0
 void func_001C82E0(int, UnkObj1F3BF8 *);      // 0x001C82E0
 
-void func_001F3648(UnkObj1F3648 *arg0, int arg1)
+void RemoveObjectListener1F3648(UnkObj1F3648 *arg0, int arg1)
 {
     RemoveListenerForKey1F6460(arg0->mSub14->mField0C, arg0, arg1);
 }
@@ -441,7 +441,7 @@ void func_001F3670(UnkObj1F3648 *arg0, int arg1)
     func_001F5FE0(arg0->mSub14->mField0C, arg0, arg1);
 }
 
-void func_001F3698(UnkObj1F3648 *arg0, int arg1)
+void RemoveObjectListener1F3698(UnkObj1F3648 *arg0, int arg1)
 {
     RemoveListenerForKey1F62B0(arg0->mSub14->mField0C, arg0, arg1);
 }
@@ -478,7 +478,7 @@ void func_001F3450(UnkObj1F3450 *arg0)
     func_001DA030(arg0->mField9C);
 }
 
-void func_001F3490(UnkObj1F3450 *arg0)
+void RefreshObjectCore1F3490(UnkObj1F3450 *arg0)
 {
     RefreshCore1D6C90(arg0->mField9C);
 }
@@ -683,7 +683,7 @@ struct Obj1F1D98
     char pad00[0x28];
     char *mField28;
 };
-void func_001F1D98(Obj1F1D98 *arg0)
+void DestroyObjectContacts1F1D98(Obj1F1D98 *arg0)
 {
     char *p;
     while ((p = arg0->mField28) != 0)
@@ -997,7 +997,7 @@ void func_001F1DE8(UnkObj1F1B28 *arg0, int *arg1)
 }
 #endif
 
-int func_001F0560(int arg0)
+int ClearStruct1F0560(int arg0)
 {
     memset((void *)arg0, 0, 0x2C);
     return arg0;
@@ -1134,7 +1134,7 @@ struct UnkObj1F3C28
 };
 void func_001C82E0(int, void *); // 0x001C82E0
 void RefreshContacts1D6AC8(void *); // 0x001D6AC8
-void func_001DA308(void *); // 0x001DA308
+void WakeOrResetCore1DA308(void *); // 0x001DA308
 void MakeContacts1E10D8(void *); // 0x001E10D8
 void func_001F3C28(UnkObj1F3C28 *arg0)
 {
@@ -1149,7 +1149,7 @@ void func_001F3C28(UnkObj1F3C28 *arg0)
         RefreshContacts1D6AC8(arg0->mSub9C);
         return;
     }
-    func_001DA308(sub);
+    WakeOrResetCore1DA308(sub);
 }
 
 struct UnkTime1F0650 { f32 a, b; };
@@ -1221,7 +1221,7 @@ void func_001F1CD0(char *arg0, UnkTime1F0650 *arg1)
     }
 }
 
-void func_001DA308(void *); // 0x001DA308
+void WakeOrResetCore1DA308(void *); // 0x001DA308
 extern "C" void func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(void *, void *);
 
 struct UnkVtbl1F2768
@@ -1261,8 +1261,8 @@ extern "C" void func_001F2768(void *arg0, int arg1)
         void *s2 = *(void **)((char *)s0->mField24 + 0xA0);
         if (arg1 == 0)
         {
-            func_001DA308(s3);
-            func_001DA308(s2);
+            WakeOrResetCore1DA308(s3);
+            WakeOrResetCore1DA308(s2);
         }
         func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(s1, s0);
         if (s1->mCount3E == 0 && s1 != 0)
@@ -1878,7 +1878,7 @@ void DeleteRealObject1F2610(char *arg0, int arg1)
     IVP_Object_Slot1_001F3E18((u8 *)arg0, arg1);
 }
 
-extern "C" void func_001FA538__FP12UnkObj1F9E80(void *);
+extern "C" void ResetUnitRestTimes1FA538__FP12UnkObj1F9E80(void *);
 
 struct UnkUnit1F39D0
 {
@@ -1908,7 +1908,7 @@ void DeleteObject1F39D0(void *self)
             if (unit->mState00 >= 8)
                 WakeUnit1FA430((int)unit, *(int *)(unit->mCores10[0] + 0xC));
             else
-                func_001FA538__FP12UnkObj1F9E80(unit);
+                ResetUnitRestTimes1FA538__FP12UnkObj1F9E80(unit);
         }
         func_001F3C28((UnkObj1F3C28 *)arg0);
         delete (UnkObj1F39D0 *)arg0;

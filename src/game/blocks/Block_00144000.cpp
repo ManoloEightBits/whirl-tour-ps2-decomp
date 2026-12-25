@@ -39,7 +39,7 @@ struct UnkObj145A00
 
 void ActionMemFree191E40(void *);  // 0x00191E40
 void Destroy11A820(void *);  // 0x0011A820
-void func_00126138(int);     // 0x00126138
+void ReleaseResources126138(int);     // 0x00126138
 
 struct UnkObj146148
 {
@@ -186,7 +186,7 @@ void func_00144F40(int unused, UnkObj144F40 *arg1)
     }
 }
 
-void func_00144FC0(int, UnkObj144FC0 *arg1)
+void EndOwnTask144FC0(int, UnkObj144FC0 *arg1)
 {
     if (arg1->mField70 != 0)
     {
@@ -352,7 +352,7 @@ void DestroyScreen146148(UnkObj146148 *arg0)
     }
     CleanupDialog1309E0(arg0->mFieldD4);
     MemFree1BD978(arg0);
-    func_00126138(0);
+    ReleaseResources126138(0);
 }
 
 void Action1974D8At1461C0()
@@ -365,7 +365,7 @@ int HashStringCRC32__FPCc(const char *);
 int func_0014CB88__FPcP9UnkObjDef(void *, int);
 void func_001BB250__FiPi(int, int *);
 int GetCount__14UnkArray1BB0D0(int);
-int func_001461E0__FiiP7ActBodyP12UnkArg1461E0i(int, int, int, void *, int);
+int CreateLunAct1461E0__FiiP7ActBodyP12UnkArg1461E0i(int, int, int, void *, int);
 int sprintf(char *, const char *, ...);
 extern int gFEPads2659A0[];
 }
@@ -399,7 +399,7 @@ int func_00146FD8(char *arg0, int arg1, int arg2, char *arg3)
                     if (isLander)
                     {
                         int c = GetCount__14UnkArray1BB0D0(*(int *)(arg3 + 0xC4));
-                        int r = func_001461E0__FiiP7ActBodyP12UnkArg1461E0i(c, gFEPads2659A0[c], v, arg0, *(int *)(arg3 + 0xBC));
+                        int r = CreateLunAct1461E0__FiiP7ActBodyP12UnkArg1461E0i(c, gFEPads2659A0[c], v, arg0, *(int *)(arg3 + 0xBC));
                         func_001BB250__FiPi(*(int *)(arg3 + 0xC4), &r);
                     }
                     if (*(u32 *)(arg0 + 8) == (u32)HashStringCRC32__FPCc("landingpad"))
@@ -549,7 +549,7 @@ void *ArrayGetElement1BB098(void *, int); // 0x001BB098
 void Destroy14CC78(void *);               // 0x0014CC78
 void func_001BB348(int, int);             // 0x001BB348
 void ArrayClear1BB128(int);               // 0x001BB128
-void *func_00115F58(void *);              // 0x00115F58
+void *ResetPhysicsEnv115F58(void *);              // 0x00115F58
 void func_00136C70(void *, f32);          // 0x00136C70
 
 void DestroyAllActs147398(char *arg0)
@@ -577,7 +577,7 @@ void DestroyAllActs147398(char *arg0)
         i--;
     }
     ArrayClear1BB128(*(int *)(arg0 + 0xC8));
-    *(void **)(*(char **)(arg0 + 0x98) + 0x18) = func_00115F58(*(void **)(*(char **)(arg0 + 0x98) + 0x18));
+    *(void **)(*(char **)(arg0 + 0x98) + 0x18) = ResetPhysicsEnv115F58(*(void **)(*(char **)(arg0 + 0x98) + 0x18));
     func_00136C70(*(void **)(arg0 + 0x98), 0.0f);
 }
 
@@ -892,7 +892,7 @@ extern "C" void func_00136C20__Fif(void *, f32); // 0x00136C20
 extern "C" void func_00115F80__FPvPf(void *, void *); // 0x00115F80
 void func_001980E8(void *, f32); // 0x001980E8
 void func_00197998(void *, f32); // 0x00197998
-extern "C" void func_0019AB00(void *); // 0x0019AB00
+extern "C" void DrawScene19AB00(void *); // 0x0019AB00
 void SceneNodeListDraw197A70(void **); // 0x00197A70
 void SetTwoFloats2659E0199458(f32, f32); // 0x00199458
 void SetClearColor1994D0(f32, f32, f32, f32); // 0x001994D0
@@ -921,7 +921,7 @@ void func_00144A00(char *task, UnkMenu144A00 *menu)
     func_001980E8(*(void **)(context + 0x1C), *(f32 *)(context + 0x14));
     func_00197998(list, *(f32 *)(context + 0x14));
     glViewport(0, 0, FloatToInt(data_0025E724), FloatToInt(data_0025E728));
-    func_0019AB00(*(void **)(context + 0x1C));
+    DrawScene19AB00(*(void **)(context + 0x1C));
     SceneNodeListDraw197A70(list);
     if (menu->mFirst04 == menu->m08)
     {
@@ -965,7 +965,7 @@ void func_00144A00(char *task, UnkMenu144A00 *menu)
             if (create != 0)
                 ListAddTail1BD240__FiP11LNode1BD260(&menu->mFirst04, create(context));
             else
-                func_00144FC0((int)task, (UnkObj144FC0 *)menu->mContext00);
+                EndOwnTask144FC0((int)task, (UnkObj144FC0 *)menu->mContext00);
         }
     }
 }

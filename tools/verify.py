@@ -74,7 +74,7 @@ RUNTIME_ASSEMBLER_DIR = 'ee/bin'
 RUNTIME_ASSEMBLER = 'as'
 RUNTIME_ASFLAGS = ['-G0', '-O2', '-mcpu=5900', '-mabi=eabi', '-EL']  # what its gcc driver passes
 
-BUILD_KEY = (CPPFLAGS + CFLAGS + [ASSEMBLER_COMPILER, ASSEMBLER] + ASFLAGS + ['mtc1-pair-nops', 'compare-label-nops', 'mfc1-nops', 'runtime-slots']
+BUILD_KEY = (CPPFLAGS + CFLAGS + [ASSEMBLER_COMPILER, ASSEMBLER] + ASFLAGS + ['mtc1-pair-nops', 'sqrt-no-nops', 'compare-label-nops', 'mfc1-nops', 'runtime-slots']
              + [RUNTIME_ASSEMBLER] + RUNTIME_ASFLAGS)
 TOOL_TIMEOUT = 120
 JOBS = min(8, os.cpu_count() or 1)
@@ -463,6 +463,27 @@ def mtc1_pair_nops(text):
     return ''.join(out)
 
 
+# The retail assembler does not see that "sqrt.s fd,ft" reads ft: right after the li.s that loads ft it puts no nop, also with a label
+# between them. ps2eeas puts one. The binary has one such pair (0x0015F1D8, without the nop) and none with it.
+SQRT = re.compile(r'sqrt\.s\s+\$f(\d+)\s*,\s*\$f(\d+)')
+
+
+def sqrt_no_nops(text):
+    """Write as a word a sqrt.s that reads the register of the mtc1 before it, so that ps2eeas adds no nop."""
+    out, pending = [], None
+    for line in text.splitlines(keepends=True):
+        s = line.strip()
+        if s and not s.startswith(('#', '.')) and not s.endswith(':'):
+            m = SQRT.match(s)
+            if m and pending == int(m.group(2)):
+                word = 0x46000004 | pending << 16 | int(m.group(1)) << 6
+                line = '\t.word\t0x%08x\t\t# %s (verify.sqrt_no_nops)\n' % (word, s.split('#')[0].strip())
+            m = MTC1_TARGET.match(s)
+            pending = int(m.group(1)) if m else None
+        out.append(line)
+    return ''.join(out)
+
+
 # Between "c.lt.s" and the bc1f or bc1t that reads it both assemblers put a nop. When a label comes between them (two
 # compares that share the branch), the retail one puts the nop before the label, so a branch to it skips the nop; ps2eeas
 # puts it after. In game and physics code 8 branches land on such a bc1 and none on its nop.
@@ -686,7 +707,7 @@ def assembler_input(text, compiler):
     slots of cop2_slots and the constants of wide_constants and double_constants, GNU as only runtime_slots."""
     if compiler == RUNTIME_COMPILER:
         return runtime_slots(text)
-    return cop2_slots(mfc_nops(compare_label_nops(mtc1_pair_nops(wide_constants(double_constants(text))))))
+    return cop2_slots(mfc_nops(compare_label_nops(mtc1_pair_nops(sqrt_no_nops(wide_constants(double_constants(text)))))))
 
 
 def assemble(compilers_dir, asm, obj, root=ROOT, compiler=COMPILER):

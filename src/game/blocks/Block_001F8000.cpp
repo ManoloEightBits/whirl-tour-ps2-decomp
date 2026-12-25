@@ -4,7 +4,7 @@
 
 #include "game/Controllers.h"
 
-extern "C" void func_001F7B18(void *);         // 0x001F7B18
+extern "C" void QueueCoreToWake1F7B18(void *);         // 0x001F7B18
 extern "C" void func_001FA198(void *, void *); // 0x001FA198
 extern "C" void PushBack1FA248(void *, void *); // 0x001FA248
 
@@ -14,9 +14,9 @@ struct UnkIVP1F9FC8
     void *mField0C; // 0x0C
 };
 
-extern "C" void func_001F9FC8(void *, UnkIVP1F9FC8 *arg1)
+extern "C" void QueueOwnerToWake1F9FC8(void *, UnkIVP1F9FC8 *arg1)
 {
-    func_001F7B18(arg1->mField0C);
+    QueueCoreToWake1F7B18(arg1->mField0C);
 }
 
 extern char data_002ABFC8[];
@@ -114,7 +114,7 @@ void ResetRestTimes1D9AD8(void *); // 0x001D9AD8
 void WakeUnit1FA430(int, int); // 0x001FA430
 struct UnkObj1F9E80;
 
-void func_001FA538(UnkObj1F9E80 *); // 0x001FA538
+void ResetUnitRestTimes1FA538(UnkObj1F9E80 *); // 0x001FA538
 
 struct UnkSub1FA0D0_10
 {
@@ -283,7 +283,7 @@ int ContainsElem1F9F80(UnkObj1F9E80 *arg0, int arg1)
     return 0;
 }
 
-void func_001FA0D0(int unused, UnkObj1FA0D0 *arg1)
+void WakeFirstCoreUnit1FA0D0(int unused, UnkObj1FA0D0 *arg1)
 {
     UnkSub1FA0D0_V *v = arg1->GetVec();
     int n = v->mCount02;
@@ -296,7 +296,7 @@ void func_001FA0D0(int unused, UnkObj1FA0D0 *arg1)
         }
         else
         {
-            func_001FA538((UnkObj1F9E80 *)a0);
+            ResetUnitRestTimes1FA538((UnkObj1F9E80 *)a0);
         }
     }
 }
@@ -371,7 +371,7 @@ void ListUnlink1FA3C8(void *self, UnkNode1FA370 *n, UnkNode1FA370 **head)
         next->mPrev04 = prev;
 }
 
-void func_001FA538(UnkObj1F9E80 *arg0)
+void ResetUnitRestTimes1FA538(UnkObj1F9E80 *arg0)
 {
     int new_var;
     int vec = (int)arg0 + 0xC;
@@ -455,7 +455,7 @@ void func_001F9FE8(UnkVtbl1F9FE8 **arg0, int arg1)
             }
             else
             {
-                func_001FA538((UnkObj1F9E80 *)last);
+                ResetUnitRestTimes1FA538((UnkObj1F9E80 *)last);
             }
         }
     }
@@ -697,14 +697,14 @@ void RemoveElem1F9EE8(UnkObj1F9EE8 *arg0, int arg1)
         v->mData04[j] = v->mData04[j + 1];
 }
 
-void func_001F9870(UnkSub1FA0D0_A0 *arg0)
+void WakeOrResetUnit1F9870(UnkSub1FA0D0_A0 *arg0)
 {
     if (arg0->mField00 >= 8)
     {
         WakeUnit1FA430((int)arg0, (*arg0->mSub10)->mField0C);
         return;
     }
-    func_001FA538((UnkObj1F9E80 *)arg0);
+    ResetUnitRestTimes1FA538((UnkObj1F9E80 *)arg0);
 }
 
 void func_001F98B8(char *arg0)
@@ -1418,7 +1418,7 @@ void RemoveObjectFromKey1F8B88(int arg0, void *arg1, int key)
 void DeleteKeyEntry1F8628(char *, int); // 0x001F8628
 
 // Takes arg1 out of the object and out of every element whose key it lists; the object goes when it is left empty.
-extern "C" void func_001F8328(int arg0, char *arg1)
+extern "C" void RemoveCoreFromUnit1F8328(int arg0, char *arg1)
 {
     RemoveElem1F9EE8((UnkObj1F9EE8 *)arg0, (int)arg1);
     for (int i = ((UnkVec1F9AA0 *)(arg1 + 0x160))->len() - 1; i >= 0; i--)
@@ -1625,7 +1625,7 @@ void InitStaticVec1F97E0(int arg0, int arg1)
 }
 
 extern "C" int CheckCoreAtRest1D7D10__FPcPC10Time1D7520(char *, void *);
-extern "C" void func_001F69B8__FPc(char *);
+extern "C" void PutCoreObjectsToSleep1F69B8__FPc(char *);
 
 struct Time1F9100 { f32 whole, part; };
 
@@ -1644,7 +1644,7 @@ extern "C" int TrySleepUnit1F9100(char *unit, char *env)
     if (state != 3)
         return 0;
     for (int i = ((UnkCores1FA430 *)(unit + 0xC))->len() - 1; i >= 0; i--)
-        func_001F69B8__FPc(((UnkCores1FA430 *)(unit + 0xC))->at(i));
+        PutCoreObjectsToSleep1F69B8__FPc(((UnkCores1FA430 *)(unit + 0xC))->at(i));
     UnkNode1FA390 *n = (UnkNode1FA390 *)unit;
     Unlink1FA430(*(UnkObj1FA390 **)(env + 8), n);
     n->mKind00 = 8;

@@ -509,7 +509,7 @@ int func_0018FC48(UnkObj18FC48 *arg0, const char *arg1, int arg2, int arg3)
 }
 #endif
 
-void func_001F48A0(int); // 0x001F48A0
+void KeepObjectAwake1F48A0(int); // 0x001F48A0
 void PhysicsClear1F34B0(void *, int); // 0x001F34B0
 
 struct UnkSub18DA18_10
@@ -556,7 +556,7 @@ void AI_AttackSpray_Slot6_0018DA18(UnkObj18DA18 *arg0)
         UnkElem18DA18 *e = arg0->mArr58[i];
         e->mField70 = e->mSub10->mField4C;
     }
-    func_001F48A0((int)arg0->mField30);
+    KeepObjectAwake1F48A0((int)arg0->mField30);
     PhysicsClear1F34B0(arg0->mField30, 1);
 }
 
@@ -1368,7 +1368,7 @@ void AI_AttackQuake_Slot6_0018CD68(char *self)
         rot.w = -quat.w;
     } while (0);
     func_001F45C0((int)arg0->mPhysics30, (Vec4f *)&rot, (Vec3f *)&pos, 0);
-    func_001F48A0((int)arg0->mPhysics30);
+    KeepObjectAwake1F48A0((int)arg0->mPhysics30);
     PhysicsClear1F34B0(arg0->mPhysics30, 1);
     Mat4x4RotX1B40A0(&turn, -1.5707964f);
     Mat4x4Mul1B3EC8(&mat, &turn, (const Mat4x4f *)base);

@@ -309,7 +309,7 @@ void *func_00237AF0(int)
 }
 
 void _iEnableIntc();
-void func_0023A2A8()
+void EnableIntcSync23A2A8()
 {
     _iEnableIntc();
     asm("sync");
@@ -318,17 +318,17 @@ void func_0023A2A8()
 void _iDisableIntc();
 void _iEnableDmac();
 void _iDisableDmac();
-void func_0023A2C8()
+void DisableIntcSync23A2C8()
 {
     _iDisableIntc();
     asm("sync");
 }
-void func_0023A2E8()
+void EnableDmacSync23A2E8()
 {
     _iEnableDmac();
     asm("sync");
 }
-void func_0023A308()
+void DisableDmacSync23A308()
 {
     _iDisableDmac();
     asm("sync");

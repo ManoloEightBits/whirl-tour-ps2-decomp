@@ -344,7 +344,7 @@ void func_00243290(); // 0x00243290
 int WaitSema(int); // 0x002399A0
 int DeleteSema(int); // 0x00239970
 
-void func_002432B8(int arg0)
+void SleepForAlarm2432B8(int arg0)
 {
     int sp[6];
     u16 a = arg0;
@@ -370,7 +370,7 @@ int func_00243E28(int arg0)
         if (data_0027E310 > 0)
             func_0023B2A0(&data_002AF960);
         while (IsHandleValid23BD30(&data_0027FD48) != 0)
-            func_002432B8(0x3C);
+            SleepForAlarm2432B8(0x3C);
         return 0;
     }
     return IsHandleValid23BD30(&data_0027FD48);

@@ -10,7 +10,7 @@
 
 void ResetTrickState125D00(UnkTrickState *); // 0x00125D00
 void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
-void func_00126138(int);        // 0x00126138
+void ReleaseResources126138(int);        // 0x00126138
 const char *GetText151D40(u16); // 0x00151D40
 void UnlockAllCharacters153AD8();           // 0x00153AD8
 void UnlockAllLevels155238();   // 0x00155238
@@ -203,12 +203,12 @@ int func_00156308()
 
 void func_001566B8(int arg0)
 {
-    func_00126138(arg0 + 0x65);
+    ReleaseResources126138(arg0 + 0x65);
 }
 
 void func_001566D8(int arg0)
 {
-    func_00126138(arg0 + 0x3E9);
+    ReleaseResources126138(arg0 + 0x3E9);
 }
 
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are

@@ -16,13 +16,13 @@ void EmptyStub1A0408()
 {
 }
 
-void func_001A0410()
+void ClearPrimMode1A0410()
 {
     SendGsReg1A0210(0x1A, 0);
     SendGsReg1A0210(0x1B, 0);
 }
 
-void func_001A0440()
+void EnablePrimModeCont1A0440()
 {
     SendGsReg1A0210(0x1A, 1);
 }
@@ -31,7 +31,7 @@ void EmptyStub1A3610()
 {
 }
 
-void func_001A3618()
+void FlushChain1A3618()
 {
     FlushChain19F370();
 }

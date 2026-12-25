@@ -710,11 +710,11 @@ void func_001EB9A8(char *arg0)
 }
 
 extern "C" f32 VecNormalize2081A0__FP5Vec3f(void *);
-extern "C" f32 func_001B18B8__Fv(f32);
+extern "C" f32 Asin1B18B8__Fv(f32);
 
 inline f32 Cos1EBAF0(f32 x)
 {
-    f32 a = func_001B18B8__Fv(x);
+    f32 a = Asin1B18B8__Fv(x);
     f32 sq = a * a;
     return (1.0f - sq * 0.5f) + (sq * 0.041666668f) * sq;
 }

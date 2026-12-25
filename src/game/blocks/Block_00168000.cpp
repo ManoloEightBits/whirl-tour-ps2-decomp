@@ -70,7 +70,7 @@ void UnkObj168A20::DrawQuadArray168A40()
 
 int ArrayCreate1BB0E0(int); // 0x001BB0E0
 
-int *func_00168BE0(int *arg0)
+int *CreateArray168BE0(int *arg0)
 {
     *arg0 = ArrayCreate1BB0E0(4);
     return arg0;

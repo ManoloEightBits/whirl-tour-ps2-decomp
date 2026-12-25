@@ -54,6 +54,10 @@ that follows an `mtc1` breaks 11 matched functions). It moved `func_0019A2E8` an
 The label of a loop comes after a `.p2align 3`: the retail assembler aligns first and then puts the `nop`, so the label ends at `...4` or `...C`
 (`0x00177134`). Until 2026-12-22 the alignment made `mtc1_pair_nops()` forget the `mtc1`; the fix moved `func_00177050` out of `NON_MATCHING`.
 
+A fourth difference (2026-12-25): the retail assembler does not see that `sqrt.s $f12,$f12` reads `$f12`, so there is no `nop` after the `li.s $f12` before
+it, nor before a label between them. `sqrt_no_nops()` writes that `sqrt.s` as a word. The binary has one such pair, `0x0015F1D8`, and none with
+the `nop`; it matched `CastRayFromPose15F158`.
+
 In the runtime region (2026-12-23) the retail assembler fills the slot of a `jr`, `jal`, `b` or `j` that GCC left to it with the instruction before the jump, as
 GNU as does; our build of its `as` writes a `nop`, with any option. GCC leaves the slot after a `volatile` access, an unaligned store and inline code.
 `mtc1` never moves. `runtime_slots()` in `verify.py` does it. No matched function speaks against it, and the `as` of ee-gcc2.96, which swaps by itself,
@@ -760,9 +764,9 @@ code reads in the game. These were its findings that held:
   opener `FileOpen1BFF40`. The analysis follows the calls (two levels), so a register only passed through still counts.
 - **An unused first parameter.** A body that reads `$a1` and never `$a0` has an unused first argument: with it missing, every
   argument is one register off (`func_0015F078`, `func_00237D08`, whose parameters were already named `arg1..`).
-- **`$a0` copied to `$v0` at entry, then a call with `$a0` untouched.** The callee takes the object: `func_0021A910` was
-  declared `()` (with an `extern "C" __Fv` definition that took a pointer); passed the object, `func_0021C148` and
-  `func_0021C3E0` match and so do its other callers.
+- **`$a0` copied to `$v0` at entry, then a call with `$a0` untouched.** The callee takes the object: `WakeAnchorUnit21A910` was
+  declared `()` (with an `extern "C" __Fv` definition that took a pointer); passed the object, `SetScaledACAndWake21C148` and
+  `SetScaledD0AndWake21C3E0` match and so do its other callers.
 - **Float parameters first.** `DrawNumber138458(f32, f32, f32, f32, int, int)`: with the ints first, the caller evaluated the
   arguments in the other order (`func_00187A28`).
 
@@ -947,7 +951,7 @@ False positives: a register read before it is written inside the callee, such as
   The same for the state in `func_001756B8`: `mState208->mState00 == 5 || mState208->mState00 == 7 || ...`. Symptom: a `daddu` that copies a value just loaded.
 - **The same store in the delay slot of several `bnel`/`beql` is one store in the source**, at the join: the branches steal it from their target.
 - **An inline search returns `int`, not `s8`,** even when it reads `s8` elements (`FindEnteredTrick`): with `s8` each result has an extra copy.
-- **No `sll`/`sra` 24 before a call means that the callee takes `int`** (`func_001733A0`).
+- **No `sll`/`sra` 24 before a call means that the callee takes `int`** (`SetTrickKindFlags1733A0`).
 - **A float register set before a call whose callee ignores it is still a parameter** (`func_00174348(Scooter *, f32)`): the callee matches either way,
   its callers only with it.
 - **A draft can be wrong and not only different.** The parked `func_00174630` leaned the scooter in state 5; the game does it in 7 and 5
@@ -1764,3 +1768,11 @@ From the six-hour search of 2026-12-25 (three physics functions):
   last use of that local; an empty `do { } while (0)` is not enough (`0x001D7950`, 2 lines to 0).
 - **A run of float stores in another order and with other registers:** a local for the step inside the loop, one local for each sum used more than once,
   and the stores in the order in which the game works out their values, not that of the fields (`0x001CAAB8`, 44 lines to 0).
+- **An address before a loop worked out after others that the source writes later:** set the pointer inside the loop, `p = base + 0x48; p[i] = 0;`; GCC takes
+  it out of the loop and puts it last (`0x001461E0`, 3 lines to 0).
+- **A pointer that starts one before an array and steps before each store:** not a pointer but an index, `order[n++] = i` (`0x0021C640`, 8 lines to 0).
+- **`li` of the constants of a `switch` before its loop, ours inside it:** GCC takes a constant out only when the loop is short enough. Removing any one
+  counter from the loop shows whether that is the cause (`0x00150AE0`, still open).
+- **The same few stores written twice, and only the second copy off by one load:** a small inline called twice (`Link1CAF08`, `0x001CAF08`, 9 lines to 0).
+- **A loop over two entries whose value goes down by 0x98:** not one value stored twice but the address of each entry, `base + i * 0x98`; GCC turns
+  the loop round (`0x00148C68`, still open by registers).

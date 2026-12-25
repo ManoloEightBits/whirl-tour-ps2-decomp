@@ -978,7 +978,7 @@ extern "C" void *Malloc20A2E8__FPvi(void *, int);
 extern "C" void QuatConjMul20C488__FPvPCfPCv(void *, const f32 *, const void *);
 extern "C" void func_0020B8F0__FiPvT1f(void *, void *, void *, f32);
 void QuatToMatrix20B428(const f32 *, f32 *);
-float func_001B18B8(float);
+float Asin1B18B8(float);
 
 struct Time1D7520 { f32 whole, part; };
 struct Quat1D7520 { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -1016,9 +1016,9 @@ void func_001D7520(char *arg0)
     if (((int)(*(s64 *)arg0 << 26 >> 32) & 3) == 0)
     {
         f32 rate = *(f32 *)(arg0 + 0x7C) * 2.0f;
-        f32 x = rate * func_001B18B8(turn.x);
-        f32 y = rate * func_001B18B8(turn.y);
-        f32 z = rate * func_001B18B8(turn.z);
+        f32 x = rate * Asin1B18B8(turn.x);
+        f32 y = rate * Asin1B18B8(turn.y);
+        f32 z = rate * Asin1B18B8(turn.z);
         f32 *spin = (f32 *)(arg0 + 0xA0);
         spin[0] = x;
         spin[1] = y;
@@ -1379,7 +1379,7 @@ extern "C" void func_001FA390__FP12UnkObj1FA390P13UnkNode1FA390(int, void *);
 extern "C" void func_001F7A68__FPcPUl(int, void *);
 extern "C" void __builtin_delete(void *);
 extern "C" void func_001EF7A8(int, int);
-extern "C" void func_001F8328(int, void *);
+extern "C" void RemoveCoreFromUnit1F8328(int, void *);
 
 struct UnkVec1D7B90
 {
@@ -1499,7 +1499,7 @@ void DeleteCore1D7B90(void *self, int flags)
             ((UnkListener1D7B90 *)arg0->mListeners160.At(i))->Slot0(arg0);
     }
     if (arg0->mUnit16C != 0)
-        func_001F8328((int)arg0->mUnit16C, arg0);
+        RemoveCoreFromUnit1F8328((int)arg0->mUnit16C, arg0);
     __builtin_delete(arg0->mField58);
     arg0->mField58 = 0;
     arg0->mListeners160.Release();
@@ -1755,7 +1755,7 @@ extern "C" void *InitFixedCore1D7950(char *self, char *obj, const Quat1D7520 *ro
     return arg0;
 }
 
-extern "C" void func_001DA308__FPv(void *);
+extern "C" void WakeOrResetCore1DA308__FPv(void *);
 void func_001D7710(char *);
 extern "C" void func_001DFE48__FPvPc(void *, void *);
 extern "C" void func_001D9A48__FPc(char *);
@@ -1792,7 +1792,7 @@ extern "C" void RefreshCore1D6C90(void *arg0)
         *(u8 *)(((UnkVec1D6AC8 *)(self + 0x5C))->at(i) + 0x78) = state;
     if (!IsFixed1D6C90(self))
     {
-        func_001DA308__FPv(self);
+        WakeOrResetCore1DA308__FPv(self);
         Hold1D6C90(*(char **)(*(char **)(self + 0xC) + 0xA4));
         for (i = ((UnkVec1D6AC8 *)(self + 0x5C))->len() - 1; i >= 0; i--)
         {

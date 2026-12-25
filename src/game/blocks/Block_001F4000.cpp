@@ -11,7 +11,7 @@ int func_001F73F8(int *arg0)
     return *arg0;
 }
 
-extern "C" void func_001F7B18(void *, void *); // 0x001F7B18
+extern "C" void QueueCoreToWake1F7B18(void *, void *); // 0x001F7B18
 extern "C" void ResetRestTimes1D9AD8(void *);         // 0x001D9AD8
 extern "C" void func_001D8D40(void *, void *, void *); // 0x001D8D40
 extern "C" void MatRowsMulPoint209AA8(void *, void *, void *); // 0x00209AA8
@@ -65,7 +65,7 @@ struct UnkIVPObj1F48A0
     void *mFieldA0;       // 0xA0
 };
 
-void func_001F48A0(int objInt)
+void KeepObjectAwake1F48A0(int objInt)
 {
     UnkIVPObj1F48A0 *obj = (UnkIVPObj1F48A0 *)objInt;
     if (obj->mType78 != 8)
@@ -74,13 +74,13 @@ void func_001F48A0(int objInt)
     }
     else
     {
-        func_001F7B18(obj->mEnv14, obj->mFieldA0);
+        QueueCoreToWake1F7B18(obj->mEnv14, obj->mFieldA0);
     }
 }
 
 extern "C" void func_001F47D0(UnkIVPObj1F48A0 *obj, void *arg1, void *arg2)
 {
-    func_001F48A0((int)obj);
+    KeepObjectAwake1F48A0((int)obj);
     void *core = obj->mCore9C;
     UnkIVPMat1F4 m;
     UnkIVPTime1F4 t = obj->mEnv14->mTime104;
@@ -126,7 +126,7 @@ extern "C" void func_001F45C0(UnkIVPObj1F48A0 *obj, const UnkIVPPoint16 *arg1, c
 
 #ifdef NON_MATCHING
 // Uses VU0 inline asm (lqc2/qmtc2.ni/vmulx.xyz/vadd.xyz/sqc2) and IVP_Time unaligned copy.
-extern "C" void func_001F37A0(void *, void *, int, int);          // 0x001F37A0
+extern "C" void WakeObjectUnit1F37A0(void *, void *, int, int);          // 0x001F37A0
 extern "C" void *GetCacheEntry1FDD40(void *, void *);                  // 0x001FDD40
 extern "C" void UpdatePositionCache1FD848(void *, void *);                    // 0x001FD848
 extern "C" void func_001D9968(void *, void *, f32);               // 0x001D9968
@@ -147,11 +147,11 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
     if ((s8)arg0->mType78 < 8)
     {
         if ((s8)arg1->mType78 >= 8)
-            func_001F37A0(arg1, arg1, arg2, arg4);
+            WakeObjectUnit1F37A0(arg1, arg1, arg2, arg4);
     }
     else if ((s8)arg1->mType78 < 8)
     {
-        func_001F37A0(arg0, arg1, arg2, arg4);
+        WakeObjectUnit1F37A0(arg0, arg1, arg2, arg4);
     }
     void *core1 = arg1->mCore9C;
     if (*(void **)((u8 *)arg1 + 0x40) == 0)
@@ -825,7 +825,7 @@ int *func_001F5340(int *arg0)
     return arg0;
 }
 
-int func_001F5310(int arg0)
+int ClearStruct1F5310(int arg0)
 {
     memset((void *)arg0, 0, 0x54);
     return arg0;
@@ -890,7 +890,7 @@ UnkObj1F6A68 *func_001F6A68(UnkObj1F6A68 *arg0, int arg1)
 
 void AddToCoreVec901F4700(UnkIVPObj1F48A0 *arg0, Vec3f *arg1)
 {
-    func_001F48A0((int)arg0);
+    KeepObjectAwake1F48A0((int)arg0);
     Vec3f *v = (Vec3f *)((char *)arg0->mCore9C + 0x90);
     f32 x = v->x + arg1->x;
     f32 y = v->y + arg1->y;
@@ -903,7 +903,7 @@ void AddToCoreVec901F4700(UnkIVPObj1F48A0 *arg0, Vec3f *arg1)
 void AddToCoreVec901F4768(int arg0Int, f32 *arg1)
 {
     UnkIVPObj1F48A0 *arg0 = (UnkIVPObj1F48A0 *)arg0Int;
-    func_001F48A0((int)arg0);
+    KeepObjectAwake1F48A0((int)arg0);
     Vec3f *v = (Vec3f *)((char *)arg0->mCore9C + 0x80);
     f32 x = v->x + arg1[0];
     f32 y = v->y + arg1[1];
@@ -981,7 +981,7 @@ struct UnkObj1F6610
 };
 
 void ActionFree20A0E8(void *); // 0x0020A0E8
-void func_001DA308(void *); // 0x001DA308
+void WakeOrResetCore1DA308(void *); // 0x001DA308
 struct UnkVec1F7BB0
 {
     s16 mCap00;
@@ -1007,7 +1007,7 @@ void func_001F7BB0(char *arg0)
     for (int i = ((UnkVec1F7BB0 *)(arg0 + 0xE4))->len() - 1; i >= 0; i--)
     {
         u64 *s0 = ((UnkVec1F7BB0 *)(arg0 + 0xE4))->at(i);
-        func_001DA308(s0);
+        WakeOrResetCore1DA308(s0);
         *s0 &= ~0x30ULL;
     }
     ((UnkVec1F7BB0 *)(arg0 + 0xE4))->release(arg0 + 0xEC);
@@ -1074,7 +1074,7 @@ struct UnkBits1F7B18
 
 extern "C" void PushBack1FA248(void *, int); // 0x001FA248
 
-extern "C" void func_001F7B18(void *arg0, void *arg1Void)
+extern "C" void QueueCoreToWake1F7B18(void *arg0, void *arg1Void)
 {
     u64 *arg1 = (u64 *)arg1Void;
     if (((int)(*arg1 >> 4) & 3) != 1)
@@ -1294,7 +1294,7 @@ extern "C" void func_001F2768(void *, int);
 extern "C" void *InitFixedCore1D7950(void *, void *, void *, void *, int, int);
 extern "C" void InitCoreFromTemplate1F2820__FP9Obj1F2820PcT1(void *, void *, void *);
 extern "C" void WakeAllCores1F7668__FP12UnkObj1F7668(void *);
-extern "C" void func_001F3570__FP12UnkObj1F37A0(void *);
+extern "C" void WakeObjectIfAsleep1F3570__FP12UnkObj1F37A0(void *);
 extern "C" void func_00223670(void *, void *, void *);
 extern "C" void RunAllDueEvents2243F0(void *, void *);
 extern "C" void func_001F3B48__FPc(void *);
@@ -1428,7 +1428,7 @@ void GiveObjectOwnCore1F4B80(int objInt, void *arg1Ptr)
     if (*(u8 *)(core + 0x70) < 8)
     {
         WakeAllCores1F7668__FP12UnkObj1F7668(*(void **)(arg0 + 0x9C));
-        func_001F3570__FP12UnkObj1F37A0(arg0);
+        WakeObjectIfAsleep1F3570__FP12UnkObj1F37A0(arg0);
         VuCopy(*(char **)(arg0 + 0x9C) + 0xB0, &speed);
         VuCopy(*(char **)(arg0 + 0x9C) + 0xA0, &spin);
         char *own = *(char **)(arg0 + 0x9C);
@@ -1974,7 +1974,7 @@ void WakeAllCores1F7668(char *arg0)
 
 void PutCoreToSleep1D71F8(char *); // 0x001D71F8
 
-void func_001F69B8(char *arg0)
+void PutCoreObjectsToSleep1F69B8(char *arg0)
 {
     PutCoreToSleep1D71F8(arg0);
     UnkPairA1F7668 p;

@@ -436,7 +436,7 @@ int func_0020A408(int arg0)
     return arg0;
 }
 
-void func_0020A760(int a, int b, f32 f)
+void ReplaceKeyValue20A760(int a, int b, f32 f)
 {
     RemoveKey20AAE8((void *)a, b);
     AddKeyValue20A620(a, b, f);
@@ -1429,7 +1429,7 @@ int VecNormalize208218(Vec3f *arg0)
     return 1;
 }
 
-f32 func_001B1850(f32); // 0x001B1850
+f32 Acos1B1850(f32); // 0x001B1850
 
 // Interpolates between two rotations; when they are close, a normalized straight line is enough.
 void QuatInterpolate20B8F0(f32 *out, const f32 *a, const f32 *b, f32 t)
@@ -1447,7 +1447,7 @@ void QuatInterpolate20B8F0(f32 *out, const f32 *a, const f32 *b, f32 t)
     }
     if (dot < 0.999f)
     {
-        f32 angle = func_001B1850(dot);
+        f32 angle = Acos1B1850(dot);
         f32 inv = 1.0f / sqrtf(1.0f - dot * dot);
         f32 wa = SinFloat247170((1.0f - t) * angle) * inv;
         f32 wb = SinFloat247170(t * angle) * inv * sign;
@@ -1861,7 +1861,8 @@ void FreeArenaBlocks20A450(void *self)
 
 #ifdef NON_MATCHING
 // 0x0020A4C8: 21 of 86 lines differ, all in the second loop: the game works out i * 2 again for the last branch and ours keeps
-// i * 8 from the first load. Tried: a local for i * 2 (it changes the registers of the first loop), a pointer to the pair, an inline.
+// i * 8 from the first load. Tried: a local for i * 2 (it changes the registers of the first loop), a pointer to the pair, an inline,
+// i * 8 written as such, and i * 2 in a local only for the last branch (25 lines: GCC keeps i * 8 whenever i * 2 has a name).
 struct UnkNode20A4C8
 {
     UnkNode20A4C8 *mNext00;

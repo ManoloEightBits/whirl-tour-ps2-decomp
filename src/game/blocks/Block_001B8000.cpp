@@ -383,7 +383,7 @@ void MemFree1BD978(void *); // 0x001BD978
 void ByteSwap4Words1C11D8();       // 0x001C11D8
 void ByteSwap3Words1C1450(int);    // 0x001C1450
 
-void func_001B81C8(int arg0)
+void ByteSwapHeader1B81C8(int arg0)
 {
     ByteSwap4Words1C11D8();
     ByteSwap3Words1C1450(arg0 + 0x10);
@@ -518,7 +518,7 @@ void func_001B8F40(UnkObj1B8F40 *arg0, int arg1, UnkObj1B6F00 *arg2, int arg3, i
     arg0->mSub0C->ClearBuffer1B6F00();
 }
 
-void func_001B9160(int arg0)
+void ByteSwapHeader1B9160(int arg0)
 {
     ByteSwap4Words1C11D8();
     ByteSwap3Words1C1450(arg0 + 0x10);

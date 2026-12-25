@@ -299,7 +299,7 @@ void func_0024A348(char *arg0)
 }
 
 int IsHandleValid23BD30(void *); // 0x0023BD30
-void func_00249EE8(int); // 0x00249EE8
+void SleepUntilAlarm249EE8(int); // 0x00249EE8
 void SignalSema(int); // 0x00239980
 
 #ifdef NON_MATCHING
@@ -314,7 +314,7 @@ int func_00249F30(int arg0, int *arg1, int *arg2)
     {
         while (busy != 0)
         {
-            func_00249EE8(0x3C);
+            SleepUntilAlarm249EE8(0x3C);
             busy = IsHandleValid23BD30(data_002B8F00);
         }
     }
@@ -767,7 +767,7 @@ void SleepThread();                     // 0x00239880
 extern "C" int GetThreadId();           // 0x00239850
 void func_00249EC0();                     // 0x00249EC0
 
-void func_00249EE8(int arg0)
+void SleepUntilAlarm249EE8(int arg0)
 {
     SetAlarm(arg0, func_00249EC0, GetThreadId());
     SleepThread();

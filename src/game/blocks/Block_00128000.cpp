@@ -118,7 +118,7 @@ struct UnkGlobal128700
 
 struct DynArray1BB0D0 { void Destroy(); int GetCount(); };    // 0x001BB168, 0x001BB0D0
 struct AssetTable1BEC48 { void Destroy1BEC48(); }; // 0x001BEC48
-void func_00126138(int);                      // 0x00126138
+void ReleaseResources126138(int);                      // 0x00126138
 void ShutdownPads199030();                         // 0x00199030
 void func_001BBC50();                         // 0x001BBC50
 
@@ -182,7 +182,7 @@ void CleanupWorldDb128678(int unused, UnkObj128678 *arg1)
     arg1->mField0C->EndTaskField18129CD8();
     arg1->mField10->Destroy();
     arg1->mField14->Destroy1BEC48();
-    func_00126138(0x2710);
+    ReleaseResources126138(0x2710);
     ShutdownPads199030();
     func_001BBC50();
 }
@@ -1068,7 +1068,7 @@ extern "C" int func_001BB570__FPCcT0(const char *, const char *);
 extern int gUniverseDebugMenuIndex25DE24; // 0x0025DE24
 extern f32 data_0025E724;
 extern f32 data_0025E728;
-extern "C" void func_0019AB00(int);              // 0x0019AB00
+extern "C" void DrawScene19AB00(int);              // 0x0019AB00
 void SetViewport19AE48(int, int, int, int, int); // 0x0019AE48
 
 struct UniverseDebugMenu129938
@@ -1084,7 +1084,7 @@ int UpdateUniverseDebugMenu129938(UniverseDebugMenu129938 *arg0)
 {
     int ret = 0;
     SetViewport19AE48(data_0025DE20, 0, 0, FloatToInt(data_0025E724), FloatToInt(data_0025E728));
-    func_0019AB00(data_0025DE20);
+    DrawScene19AB00(data_0025DE20);
     int count = GetCount__14UnkArray1BB0D0(arg0->mWorlds10);
     int buttons = gFEPad2659B0->mButtons1C;
     if (buttons & 0x40000000)

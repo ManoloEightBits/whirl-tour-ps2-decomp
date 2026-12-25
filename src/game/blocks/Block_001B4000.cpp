@@ -98,8 +98,8 @@ struct StrHistory1B60C8
     const char **mEntries28;  // 0x28
 };
 
-void func_001B81C8(int);  // 0x001B81C8
-void func_001B9160(int);  // 0x001B9160
+void ByteSwapHeader1B81C8(int);  // 0x001B81C8
+void ByteSwapHeader1B9160(int);  // 0x001B9160
 int ByteSwap16_1C13D0(int);   // 0x001C13D0
 u32 ByteSwap32_1C13A8(u32);   // 0x001C13A8
 
@@ -324,7 +324,7 @@ void func_001B4F08()
 {
 }
 
-void func_001B4F10()
+void SeedRandZero1B4F10()
 {
     srand(0);
 }
@@ -333,7 +333,7 @@ void func_001B4F30()
 {
 }
 
-void func_001B6050(UnkObj1B6050 *arg0)
+void ClearEntries1B6050(UnkObj1B6050 *arg0)
 {
     for (int i = 0; i < arg0->mCount04; i++)
     {
@@ -606,7 +606,7 @@ void SkeletonByteSwap1B7058(Skeleton1B7058 *arg0)
         do
         {
             i++;
-            func_001B81C8((int)p);
+            ByteSwapHeader1B81C8((int)p);
             p += 0x20;
         } while (i < (int)arg0->mCount02);
     }
@@ -615,7 +615,7 @@ void SkeletonByteSwap1B7058(Skeleton1B7058 *arg0)
         int i = 0;
         do
         {
-            func_001B9160((int)(((u8 *)arg0 + (arg0->mCount00 << 5) + 0x10) + (i << 5)));
+            ByteSwapHeader1B9160((int)(((u8 *)arg0 + (arg0->mCount00 << 5) + 0x10) + (i << 5)));
             i++;
         } while (i < (int)arg0->mCount05);
     }
@@ -763,11 +763,11 @@ void SkeletonByteSwap1B7058(Skeleton1B7058 *arg0)
 {
     for (int i = 0; i < arg0->mCount02; i++)
     {
-        func_001B81C8((int)((char *)arg0 + 0x10 + i * 0x20));
+        ByteSwapHeader1B81C8((int)((char *)arg0 + 0x10 + i * 0x20));
     }
     for (int i = 0; i < arg0->mCount05; i++)
     {
-        func_001B9160((int)((char *)arg0 + 0x10 + (arg0->mCount00 * 0x20) + i * 0x20));
+        ByteSwapHeader1B9160((int)((char *)arg0 + 0x10 + (arg0->mCount00 * 0x20) + i * 0x20));
     }
     arg0->mCount02 = ByteSwap16_1C13D0(arg0->mCount02);
     arg0->mCount00 = ByteSwap16_1C13D0(arg0->mCount00);
@@ -1481,7 +1481,7 @@ void DestroyItemLists1B6358(int arg0)
     MemFree1BD978(obj);
 }
 
-f32 func_001B1850(f32);
+f32 Acos1B1850(f32);
 
 void QuatSlerp1B4390(f32 *out, f32 *a, f32 *b, f32 t)
 {
@@ -1492,7 +1492,7 @@ void QuatSlerp1B4390(f32 *out, f32 *a, f32 *b, f32 t)
     {
         if (1.0f - dot > 0.000001f)
         {
-            f32 angle = func_001B1850(dot < -1.0f ? -1.0f : dot <? 1.0f);
+            f32 angle = Acos1B1850(dot < -1.0f ? -1.0f : dot <? 1.0f);
             f32 inv = 1.0f / Sin1B1910(angle);
             wa = Sin1B1910((1.0f - t) * angle) * inv;
             wb = Sin1B1910(t * angle) * inv;

@@ -1505,7 +1505,7 @@ void SubtractTime1BDD78(void *arg0, f32 dt)
     }
 }
 
-void func_001BB8B8(const char *, char *); // 0x001BB8B8
+void MakeMachinePath1BB8B8(const char *, char *); // 0x001BB8B8
 int sceOpen(char *, int);           // 0x0023CA70
 int sceLseek(int, int, int);         // 0x0023CE78
 void *MemAllocAligned1BD558(int, int);    // 0x001BD558
@@ -1516,7 +1516,7 @@ static inline int FileOpen1BFB98(const char *arg0)
     char buf[0x400];
     if (*arg0 != 0)
     {
-        func_001BB8B8(arg0, buf);
+        MakeMachinePath1BB8B8(arg0, buf);
         FlushCache(0);
         int fd = sceOpen(buf, 1);
         FlushCache(0);
@@ -2256,7 +2256,7 @@ int FileExists1BFFF0(const char *arg0)
     if (*arg0 != 0)
     {
         char path[1024];
-        func_001BB8B8(arg0, path);
+        MakeMachinePath1BB8B8(arg0, path);
         FlushCache(0);
         int fd = sceOpen(path, 1);
         FlushCache(0);
@@ -2477,7 +2477,7 @@ int FileCreate1BFEE0(const char *arg0)
     char buf[0x400];
     if (*arg0 != 0)
     {
-        func_001BB8B8(arg0, buf);
+        MakeMachinePath1BB8B8(arg0, buf);
         FlushCache(0);
         int fd = sceOpen(buf, 0x602);
         FlushCache(0);
@@ -2493,7 +2493,7 @@ int FileOpen1BFF40(const char *arg0)
     char buf[0x400];
     if (*arg0 != 0)
     {
-        func_001BB8B8(arg0, buf);
+        MakeMachinePath1BB8B8(arg0, buf);
         FlushCache(0);
         int fd = sceOpen(buf, 1);
         FlushCache(0);
@@ -2613,7 +2613,7 @@ static inline int GetDevice1BB8B8(const char *path, char *out)
 #ifdef NON_MATCHING
 // 0x001BB8B8: 4 of 167: the order in which four addresses are loaded. Tried: the orders of the four stores.
 // Turns a path of the game into one of the machine: replaces its device and the slashes.
-void func_001BB8B8(const char *path, char *out)
+void MakeMachinePath1BB8B8(const char *path, char *out)
 {
     char device[0x80];
     InitDevices1BB8B8();

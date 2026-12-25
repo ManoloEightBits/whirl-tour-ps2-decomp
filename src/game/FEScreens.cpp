@@ -1525,7 +1525,8 @@ void FENameSelectScreen::VirtSlot2(f32 dt)
 }
 
 #ifdef NON_MATCHING
-// 52 of 257 instructions differ: mText164->mScale1C store scheduling and loop div/charset addressing.
+// 0x0016C0D8: 3 of 257 lines: the game works out the address of the letter (&mCharset288[i]) before the division, ours next to its load.
+// A pointer to the letter taken first turns into a pointer that steps with the loop.
 void FENameSelectScreen::VirtSlot3()
 {
     FEScreen::VirtSlot3();
@@ -1538,29 +1539,35 @@ void FENameSelectScreen::VirtSlot3()
         StrCat151D70(buf, ".");
     mText164->mAlign00 &= ~0x22;
     TEXT_SET_POS(mText164, 350.0f, 720.0f, 0.0f);
-    TEXT_SET_SCALE(mText164, 1.0f, 1.0f, 1.0f);
+    {
+        f32 one = 1.0f;
+        mText164->mScale1C.Set(one, one, one);
+    }
     TEXT_SET_RGBA(mText164, 0x80808080);
     TEXT_SET_STRING(mText164, buf);
     DrawText19B758(mText164);
     do { mText164->mAlign00 |= 0x22; } while (0);
-    for (int i = 0; i < mField174; i++)
+    do
     {
-        TEXT_SET_POS(mText164, 255.0f + (i % mField178) * mField394, 590.0f - (i / mField178) * mField398, 0.0f);
-        buf[1] = 0;
-        buf[0] = mCharset288[i];
-        TEXT_SET_STRING(mText164, buf);
-        if (i == mField168)
+        for (int i = 0; i < mField174; i++)
         {
-            TEXT_SET_RGBA(mText164, 0x80808080);
-            TEXT_SET_SCALE(mText164, 1.3f, 1.3f, 1.0f);
+            TEXT_SET_POS(mText164, 255.0f + (i % mField178) * mField394, 590.0f - (i / mField178) * mField398, 0.0f);
+            buf[1] = 0;
+            buf[0] = mCharset288[i];
+            TEXT_SET_STRING(mText164, buf);
+            if (i == mField168)
+            {
+                TEXT_SET_RGBA(mText164, 0x80808080);
+                TEXT_SET_SCALE(mText164, 1.3f, 1.3f, 1.0f);
+            }
+            else
+            {
+                TEXT_SET_RGBA(mText164, 0x80595959);
+                TEXT_SET_SCALE(mText164, 0.9f, 0.9f, 1.0f);
+            }
+            DrawText19B758(mText164);
         }
-        else
-        {
-            TEXT_SET_RGBA(mText164, 0x80595959);
-            TEXT_SET_SCALE(mText164, 0.9f, 0.9f, 1.0f);
-        }
-        DrawText19B758(mText164);
-    }
+    } while (0);
     f32 cx = 255.0f + (mField168 % mField178) * mField394;
     f32 cy = 590.0f - (mField168 / mField178) * mField398;
     glColor4f(0.6f, 0.3f, 0.2f, 1.0f);

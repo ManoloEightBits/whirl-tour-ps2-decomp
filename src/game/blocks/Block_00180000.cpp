@@ -73,7 +73,7 @@ struct UnkObj183480
     int mField4;         // 0x4
     int mField8;         // 0x8
 
-    void Method183480(); // 0x00183480
+    void EndOwnTask183480(); // 0x00183480
     int GetField8();     // 0x00183578
 };
 
@@ -394,7 +394,7 @@ void func_00180130(Obj180130A *arg0, Obj180130B *arg1)
     arg1->mField358->Release141A18();
 }
 
-void func_00180198(int unused, UnkObj180198 *arg1)
+void ResetFourArrays180198(int unused, UnkObj180198 *arg1)
 {
     ResetFourArrays185578(arg1->mField20C);
 }
@@ -830,7 +830,7 @@ int UnkObj1832A0::GetField444()
     return mField444;
 }
 
-void func_001832A8(int arg0, int arg1)
+void ReleaseResourcesByTag1832A8(int arg0, int arg1)
 {
     Resource1829B8 *cur = *(Resource1829B8 **)(arg0 + 0x434);
     Resource1829B8 *next = (Resource1829B8 *)cur->mNext00;
@@ -880,7 +880,7 @@ void func_001832A8(int arg0, int arg1)
     }
 }
 
-void UnkObj183480::Method183480()
+void UnkObj183480::EndOwnTask183480()
 {
     EndTask1BCAC0(mField4);
 }
@@ -938,7 +938,7 @@ void func_00183AF8(char *arg0)
     }
 }
 
-int func_00183B80()
+int UploadTextureStep183B80()
 {
     UploadTexture19A370();
     return 1;
@@ -977,7 +977,7 @@ int Return1_183C88()
     return 1;
 }
 
-int func_00183C90()
+int RemoveDuplicateKeysStep183C90()
 {
     RemoveDuplicateTrackKeys1AEC78(0.0f);
     return 1;

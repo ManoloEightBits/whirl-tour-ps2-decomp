@@ -244,7 +244,7 @@ void func_00171390(int arg0, int arg1, int arg2, UnkObj18BFA0 *arg3)
     func_0018BFA0(arg0, arg2, arg3);
 }
 
-void func_001713C0()
+void AddToDrawList1713C0()
 {
     int sp0;
     AddToDrawList150FD0(8, (void *)func_001713B0, data_00262CB8, &sp0);
@@ -548,13 +548,13 @@ struct Scooter1733A0
     ScooterState1733A0 *mState208; // 0x208
 };
 
-void func_001733A0(void *, int);
+void SetTrickKindFlags1733A0(void *, int);
 
 #ifdef NON_MATCHING
 // 0x001733A0: sets the state flag of the kind of the trick that starts
 // The switch and its case order match. In cases 3 to 8 the game loads mState208 in $v1, copies it to $a0 and aligns the next
 // case, so less of the tails is joined. Tried: inline setters on both classes, do { } while (0), a local pointer.
-void func_001733A0(void *arg0, int trick)
+void SetTrickKindFlags1733A0(void *arg0, int trick)
 {
     Scooter1733A0 *s = (Scooter1733A0 *)arg0;
     if (trick >= 0)
@@ -643,7 +643,7 @@ void func_00173E60(void *arg0Void, void *arg1Void)
     {
         if (s->mField210 == -1)
         {
-            func_001733A0(s, trick);
+            SetTrickKindFlags1733A0(s, trick);
             started = 1;
             s->mField210 = trick;
             s->mField4FC = step;
@@ -658,7 +658,7 @@ void func_00173E60(void *arg0Void, void *arg1Void)
     {
         s->mField210 = s->mQueued228[0];
         s->mField4FC = s->mQueuedSteps250[0];
-        func_001733A0(s, s->mField210);
+        SetTrickKindFlags1733A0(s, s->mField210);
         for (int i = 0; i < s->mNumQueued224 - 1; i++)
         {
             s->mQueued228[i] = s->mQueued228[i + 1];

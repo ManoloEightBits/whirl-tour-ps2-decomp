@@ -770,10 +770,10 @@ static inline void AppendCmd1B05C8(UnkCmd1B05C8 *arg0, int tag, const void *src,
     arg0->mCount5C = p - arg0->mBuf60;
 }
 
-void func_001B05C8(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 4, src, size); }
-void func_001B0648(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 5, src, size); }
-void func_001B06C8(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 6, src, size); }
-void func_001B0748(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 7, src, size); }
+void AppendCmd4Data1B05C8(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 4, src, size); }
+void AppendCmd5Data1B0648(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 5, src, size); }
+void AppendCmd6Data1B06C8(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 6, src, size); }
+void AppendCmd7Data1B0748(UnkCmd1B05C8 *arg0, const void *src, u32 size) { AppendCmd1B05C8(arg0, 7, src, size); }
 
 int func_001B2A48(u32 *arg0, Vec4f *arg1)
 {
@@ -851,7 +851,7 @@ void *FindStreamEntry7_1B0B70(void *arg0Void, int arg1)
     return s1;
 }
 
-void func_001B04E0(UnkCmd1B05C8 *arg0, int arg1) { AppendCmd1B05C8(arg0, 0, &arg1, 4); }
+void AppendCmd0Int1B04E0(UnkCmd1B05C8 *arg0, int arg1) { AppendCmd1B05C8(arg0, 0, &arg1, 4); }
 
 int FindStreamEntry2_1B08A0(void *arg0Void)
 {
@@ -1001,12 +1001,12 @@ void RotateVecMat31B3158(Vec3f *arg0, Vec3f *arg1, f32 *arg2)
     arg0->y = y;
 }
 
-void func_001B0550(UnkCmd1B05C8 *arg0, int arg1)
+void AppendCmd2Int1B0550(UnkCmd1B05C8 *arg0, int arg1)
 {
     AppendCmd1B05C8(arg0, 2, &arg1, 4);
 }
 
-void func_001B0DE0(UnkCmd1B05C8 *arg0, int arg1)
+void AppendCmd1Int1B0DE0(UnkCmd1B05C8 *arg0, int arg1)
 {
     AppendCmd1B05C8(arg0, 1, &arg1, 4);
 }

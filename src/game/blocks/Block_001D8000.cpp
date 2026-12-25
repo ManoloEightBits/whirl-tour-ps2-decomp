@@ -134,7 +134,7 @@ int func_001D9B80(int arg0, int arg1, int arg2)
     return arg0;
 }
 
-extern "C" void func_001F7B18(int, void *); // 0x001F7B18
+extern "C" void QueueCoreToWake1F7B18(int, void *); // 0x001F7B18
 
 struct UnkVec1D8238
 {
@@ -299,9 +299,9 @@ void PushBackTo1D8300(int arg0, UnkVec *arg1)
     arg1->mCount = arg1->mCount + 1;
 }
 
-void func_001D8368(UnkObj1D8368 *arg0)
+void QueueCoreToWake1D8368(UnkObj1D8368 *arg0)
 {
-    func_001F7B18(arg0->mField0C, arg0);
+    QueueCoreToWake1F7B18(arg0->mField0C, arg0);
 }
 
 int UnkObj1D8278::GetFieldC() { return mFieldC; }
@@ -486,15 +486,15 @@ UnkVec1D8238 *InitInlineVec1DBD68(UnkVec1D8238 *arg0)
     return arg0;
 }
 
-void func_001DBE08(f32 *); // 0x001DBE08
+void SetPointThree1DBE08(f32 *); // 0x001DBE08
 
 f32 *func_001DBDE0(f32 *arg0)
 {
-    func_001DBE08(arg0);
+    SetPointThree1DBE08(arg0);
     return arg0;
 }
 
-void func_001DBE08(f32 *arg0)
+void SetPointThree1DBE08(f32 *arg0)
 {
     *arg0 = 0.3f;
 }
@@ -588,7 +588,7 @@ void func_001DA1E0(UnkObj1DA1E0 *arg0)
 }
 
 struct UnkObj1F37A0;
-void func_001F3570(UnkObj1F37A0 *); // 0x001F3570
+void WakeObjectIfAsleep1F3570(UnkObj1F37A0 *); // 0x001F3570
 struct UnkVec1DA3B8
 {
     u16 mCap;
@@ -608,7 +608,7 @@ void func_001DA3B8(UnkObj1DA3B8 *arg0)
     for (int i = n; i >= 0; i--)
     {
         n = vec;
-        func_001F3570(((UnkVec1DA3B8 *)n)->mData[i]);
+        WakeObjectIfAsleep1F3570(((UnkVec1DA3B8 *)n)->mData[i]);
     }
 }
 
@@ -673,7 +673,7 @@ void func_001D9FC8(void *arg0Void)
     }
 }
 
-void func_001F48A0(int);
+void KeepObjectAwake1F48A0(int);
 
 void func_001DA360(int arg0)
 {
@@ -683,7 +683,7 @@ void func_001DA360(int arg0)
     for (int i = new_var; i >= 0; i--)
     {
         new_var = vec;
-        func_001F48A0(*(int *)(*(int *)(new_var + 4) + i * 4));
+        KeepObjectAwake1F48A0(*(int *)(*(int *)(new_var + 4) + i * 4));
     }
 }
 
@@ -1080,7 +1080,7 @@ void func_001D8F30(char *arg0, const void *arg1)
 
 void SetVec1FA590(char *, const void *);
 
-void func_001DBEB0(char *arg0, const void *arg1)
+void SetVecAndLength1DBEB0(char *arg0, const void *arg1)
 {
     VuCopy(arg0 + 0xC0, arg1);
     *(f32 *)(arg0 + 0xD0) = Length208178__8PhysVec3(arg1);
@@ -1478,8 +1478,8 @@ void func_001D88F0(const char *arg0, const char *arg1, const void *arg2, const v
     arg8[2] = a.z - b.z;
 }
 
-extern "C" void func_001F5310__Fi(void *);
-extern "C" void func_001DBE08__FPf(void *);
+extern "C" void ClearStruct1F5310__Fi(void *);
+extern "C" void SetPointThree1DBE08__FPf(void *);
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" void *InitMaterialManager1FE318__FPvi(void *, int);
 extern "C" void *InitActiveValueManager202198__FP12UnkObj202198i(void *, int);
@@ -1537,14 +1537,14 @@ struct Sub1DA410_34
     int mOwner00;
     char pad04[0x50];
 
-    Sub1DA410_34() { func_001F5310__Fi(this); }
+    Sub1DA410_34() { ClearStruct1F5310__Fi(this); }
 };
 
 struct Sub1DA410_88
 {
     f32 mField00;
 
-    Sub1DA410_88() { func_001DBE08__FPf(this); }
+    Sub1DA410_88() { SetPointThree1DBE08__FPf(this); }
 };
 
 struct Time1DA410 { f32 base, frac; };
@@ -1667,7 +1667,7 @@ Env1DA410::Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, i
         g.x = 0.0f;
         g.y = 9.83f;
         g.z = 0.0f;
-        func_001DBEB0((char *)this, &g);
+        SetVecAndLength1DBEB0((char *)this, &g);
         VuCopy((char *)mGravity00 + 0x10, &g);
     }
     arg1->mEnvs04.Add(this);
@@ -1737,16 +1737,16 @@ Env1DA410::Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, i
 }
 
 void WakeUnit1FA430(int, int);  // 0x001FA430
-void func_001FA538(struct UnkObj1F9E80 *); // 0x001FA538
+void ResetUnitRestTimes1FA538(struct UnkObj1F9E80 *); // 0x001FA538
 
-void func_001DA308(char *arg0)
+void WakeOrResetCore1DA308(char *arg0)
 {
     if (((int)(*(long *)arg0 >> 2) & 3) == 0)
     {
         if (*(u8 *)(arg0 + 0x70) == 8)
             WakeUnit1FA430(*(int *)(arg0 + 0x16C), *(int *)(arg0 + 0xC));
         else
-            func_001FA538(*(UnkObj1F9E80 **)(arg0 + 0x16C));
+            ResetUnitRestTimes1FA538(*(UnkObj1F9E80 **)(arg0 + 0x16C));
     }
 }
 
@@ -2244,7 +2244,7 @@ extern "C" void func_001F9700__FP12UnkObj1F9700P14UnkArg1F9700_1i(int, void *, v
 extern "C" void func_002242D8(void *, void *, void *);
 extern "C" void RunAllDueEvents2243F0(void *, void *);
 extern "C" void func_001CB188__FPv(int);
-extern "C" void func_001CB140__FP12UnkObj1CB140(int);
+extern "C" void DropPairList1CB140__FP12UnkObj1CB140(int);
 
 static inline void Stage1DB860(char *arg0, int stage)
 {
@@ -2285,7 +2285,7 @@ extern "C" void StepEnvironment1DB860(char *arg0)
     func_001CB188__FPv(*(int *)(arg0 + 0x10));
     Stage1DB860(arg0, 6);
     *(int *)(arg0 + 0x128) = 4;
-    func_001CB140__FP12UnkObj1CB140(*(int *)(arg0 + 0x10));
+    DropPairList1CB140__FP12UnkObj1CB140(*(int *)(arg0 + 0x10));
     Stage1DB860(arg0, 7);
     *(int *)(arg0 + 0x128) = 5;
 }
@@ -2327,7 +2327,7 @@ f32 KineticEnergy1D8CA0(int core, void *speed, void *spin)
     return energy;
 }
 
-extern "C" void func_001F0560__Fi(void *);
+extern "C" void ClearStruct1F0560__Fi(void *);
 extern "C" void Destroy1F0600__FP12UnkObj1F0600i(void *, int);
 extern "C" void *func_001D9CF0__FPci(void *, void *);
 extern "C" void *ActionMalloc20A060__Fi(int);
@@ -2403,7 +2403,7 @@ struct UnkMerge1DAF78
     int mLevel24;
     void *mCore28;
 
-    UnkMerge1DAF78() { func_001F0560__Fi(this); }
+    UnkMerge1DAF78() { ClearStruct1F0560__Fi(this); }
     ~UnkMerge1DAF78() { Destroy1F0600__FP12UnkObj1F0600i(this, 2); }
 };
 

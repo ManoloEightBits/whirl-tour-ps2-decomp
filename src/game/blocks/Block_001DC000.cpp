@@ -531,7 +531,7 @@ void func_001DD668(UnkObj1DD2A8 *arg0)
     IVP_VHash_Slot2_0020D930(arg0);
 }
 
-void func_001DDA40()
+void InitGlobalDistances1DDA40()
 {
     InitDistances1CAAB8(data_0027B728);
 }
@@ -889,19 +889,19 @@ void *func_001DC1E0(int arg0, int arg1)
 
 extern "C" void *memset(void *, int, unsigned int);
 
-void func_001DC620(void *arg0)
+void ClearStruct1DC620(void *arg0)
 {
     memset(arg0, 0, 0x58);
     *(int *)((char *)arg0 + 0x48) = 0;
 }
 
-int func_001DC568(int arg0)
+int ClearStruct1DC568(int arg0)
 {
     memset((void *)arg0, 0, 0x40);
     return arg0;
 }
 
-void *func_001DC650(void *arg0)
+void *InitStruct1DC650(void *arg0)
 {
     memset(arg0, 0, 0x58);
     *(int *)((char *)arg0 + 0x48) = 0;
@@ -1036,7 +1036,7 @@ struct UnkBuf1DDA10 { int mWords[12]; };
 void ReadClock1DB588(UnkBuf1DDA10 *); // 0x001DB588
 s64 func_0022F9A0(UnkBuf1DDA10 *);  // 0x0022F9A0
 
-int func_001DDA10()
+int ReadClockValue1DDA10()
 {
     UnkBuf1DDA10 sp0;
     ReadClock1DB588(&sp0);

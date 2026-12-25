@@ -39,10 +39,10 @@ struct UnkObj186040
     char field_0x4[0x298];
     int mField29C;         // 0x29C
 
-    void Method186040();   // 0x00186040
+    void AddSpinSwitchBonus186040();   // 0x00186040
 };
 
-void UnkObj186040::Method186040()
+void UnkObj186040::AddSpinSwitchBonus186040()
 {
     mField29C = (int) (mField29C + GetSpinSwitchBonus125630(1));
     SetField44AndTimer187750(mField0);

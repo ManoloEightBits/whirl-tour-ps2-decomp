@@ -1,7 +1,7 @@
 #include "common/types.h"
 
 struct UnkObj218740;
-void func_0021A910(UnkObj218740 *); // 0x0021A910
+void WakeAnchorUnit21A910(UnkObj218740 *); // 0x0021A910
 
 struct UnkObj21C0E8
 {
@@ -15,7 +15,7 @@ struct UnkObj21C0E8
 
 extern "C" void *__builtin_new(u32);
 
-void func_001F48A0(int); // 0x001F48A0
+void KeepObjectAwake1F48A0(int); // 0x001F48A0
 void SortAxes21C640(void *); // 0x0021C640
 
 extern "C" void __builtin_delete(void *);
@@ -76,7 +76,7 @@ struct UnkObj21C3E0 { char pad00[0xA8]; float mFieldA8; char padAC[0x24]; float 
 
 struct UnkObj21F3D0 { char pad00[0xC0]; int mFieldC0; char padC4[0x4C]; int mField110; };
 
-void func_001F48A0(int);
+void KeepObjectAwake1F48A0(int);
 
 void SortRotationAxes21C7D0(void *);
 
@@ -116,12 +116,12 @@ float func_0021BD90(UnkObj21BD88 *a) { return a->mFieldB0; }
 
 float func_0021BD98(UnkObj21BD88 *a) { return a->mFieldA4; }
 
-void func_0021C0E8(UnkObj21C0E8 *arg0, f32 val)
+void SetValueA4AndWake21C0E8(UnkObj21C0E8 *arg0, f32 val)
 {
     if (arg0->mFieldA4 != val)
     {
         arg0->mFieldA4 = val;
-        func_0021A910((UnkObj218740 *)arg0);
+        WakeAnchorUnit21A910((UnkObj218740 *)arg0);
     }
 }
 
@@ -130,27 +130,27 @@ void SetValueB821C118(UnkObj21C0E8 *arg0, f32 val)
     if (arg0->mFieldB8 != val)
     {
         arg0->mFieldB8 = val;
-        func_0021A910((UnkObj218740 *)arg0);
+        WakeAnchorUnit21A910((UnkObj218740 *)arg0);
     }
 }
 
 // The callee takes the object: passing it makes GCC copy $a0 to a pseudo ($v0) at entry.
-void func_0021C148(UnkObj21C148 *a, float f)
+void SetScaledACAndWake21C148(UnkObj21C148 *a, float f)
 {
     a->mFieldAC = f * a->mFieldA8;
-    func_0021A910((UnkObj218740 *)a);
+    WakeAnchorUnit21A910((UnkObj218740 *)a);
 }
 
-void func_0021C170(UnkObj21C148 *a, float f)
+void SetScaledB0AndWake21C170(UnkObj21C148 *a, float f)
 {
     a->mFieldB0 = f * a->mFieldA8;
-    func_0021A910((UnkObj218740 *)a);
+    WakeAnchorUnit21A910((UnkObj218740 *)a);
 }
 
-void func_0021C198(UnkObj21C148 *a, float f)
+void SetScaledB4AndWake21C198(UnkObj21C148 *a, float f)
 {
     a->mFieldB4 = f * a->mFieldA8;
-    func_0021A910((UnkObj218740 *)a);
+    WakeAnchorUnit21A910((UnkObj218740 *)a);
 }
 
 void IVP_Actuator_Spring_Active_Slot7_0021C300(UnkObj21C300 *arg0, int flags)
@@ -178,12 +178,12 @@ void IVP_Actuator_Spring_Active_Slot7_0021C300(UnkObj21C300 *arg0, int flags)
     IVP_Actuator_Two_Point_Slot7_0021A680(arg0, flags);
 }
 
-void func_0021C3E0(UnkObj21C3E0 *a, float v)
+void SetScaledD0AndWake21C3E0(UnkObj21C3E0 *a, float v)
 {
     if (a->mFieldD0 != v)
     {
         a->mFieldD0 = v * a->mFieldA8;
-        func_0021A910((UnkObj218740 *)a);
+        WakeAnchorUnit21A910((UnkObj218740 *)a);
     }
 }
 
@@ -192,7 +192,7 @@ void SetValueD421C420(UnkObj21C0E8 *arg0, f32 val)
     if (arg0->mFieldD4 != val)
     {
         arg0->mFieldD4 = val;
-        func_0021A910((UnkObj218740 *)arg0);
+        WakeAnchorUnit21A910((UnkObj218740 *)arg0);
     }
 }
 
@@ -335,17 +335,14 @@ struct UnkAxes21C640
     s8 mTotal12A;
 };
 
-#ifdef NON_MATCHING
-// 0x0021C640: 8 lines: registers of the two pointers of the first loop.
-// Sorts the three axes by kind and counts the fixed and the limited ones.
 void SortAxes21C640(void *self)
 {
     UnkAxes21C640 *arg0 = (UnkAxes21C640 *)self;
-    s8 *out = arg0->mOrder120 - 1;
+    short n = 0;
     for (short i = 0; i < 3; i++)
     {
         if (arg0->mKind24[i] == 1)
-            *++out = i;
+            arg0->mOrder120[n++] = i;
     }
     for (short i = 0; i < 3; i++)
     {
@@ -373,7 +370,6 @@ void SortAxes21C640(void *self)
         arg0->mLimited128++;
     arg0->mTotal12A = arg0->mFixed126 + arg0->mFixed127 + arg0->mLimited128 + arg0->mLimited129;
 }
-#endif
 
 extern "C" void Init228200__14IVP_Constraint(void *);
 extern "C" void Method228260__14IVP_Constraint(void *);
@@ -622,7 +618,7 @@ extern "C" void StoreAndGuess21FA08(UnkOwner21FA08 *arg0, UnkTrack21FA08 *track,
 }
 
 extern "C" void GrowPtrVec20D0B0__FPv(void *);
-extern "C" void func_001F48A0__Fi(void *);
+extern "C" void KeepObjectAwake1F48A0__Fi(void *);
 extern "C" void GetObjectMatrixNow1F3EF8__FPvT0(void *, void *);
 extern "C" void GetLocalMatrix1F3E90__FiPv(void *, void *);
 extern "C" void func_00206660__FPvN20(const void *, const void *, void *);
@@ -750,7 +746,7 @@ extern "C" void ReadTemplate21C948(void *self, void *from, void *, void *)
             arg0->mCores08.Add(core);
     }
     if (tpl->mMatrixE0 != 0)
-        func_001F48A0__Fi(objA != 0 ? objA : objB);
+        KeepObjectAwake1F48A0__Fi(objA != 0 ? objA : objB);
     VuMat worldA;
     if (objA != 0)
         GetObjectMatrixNow1F3EF8__FPvT0(objA, &worldA);
@@ -896,7 +892,7 @@ void SortRotationAxes21C7D0(void *self)
     arg0->mTotal12A = arg0->mFixed126 + arg0->mFixed127 + arg0->mLimited128 + arg0->mLimited129;
 }
 
-extern "C" void func_0021A910__FP12UnkObj218740(void *);
+extern "C" void WakeAnchorUnit21A910__FP12UnkObj218740(void *);
 
 struct UnkValue21C238
 {
@@ -924,23 +920,23 @@ extern "C" void TakeValue21C238(UnkActuator21C238 *arg0, UnkValue21C238 *value)
         if (arg0->mFieldA4 != value->mValue1C)
         {
             arg0->mFieldA4 = value->mValue1C;
-            func_0021A910__FP12UnkObj218740(arg0);
+            WakeAnchorUnit21A910__FP12UnkObj218740(arg0);
         }
     }
     else if (value == arg0->mValuesE0[1])
     {
         arg0->mFieldAC = value->mValue1C * arg0->mScaleA8;
-        func_0021A910__FP12UnkObj218740(arg0);
+        WakeAnchorUnit21A910__FP12UnkObj218740(arg0);
     }
     else if (value == arg0->mValuesE0[2])
     {
         arg0->mFieldB0 = value->mValue1C * arg0->mScaleA8;
-        func_0021A910__FP12UnkObj218740(arg0);
+        WakeAnchorUnit21A910__FP12UnkObj218740(arg0);
     }
     else if (value == arg0->mValuesE0[3])
     {
         arg0->mFieldB4 = value->mValue1C * arg0->mScaleA8;
-        func_0021A910__FP12UnkObj218740(arg0);
+        WakeAnchorUnit21A910__FP12UnkObj218740(arg0);
     }
     else
     {

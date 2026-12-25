@@ -4,7 +4,7 @@
 // IVP library TU (0x0021EDB8..0x0021F5FF): IVP_Constraint_Local.
 
 extern "C" void *__builtin_new(u32);
-void func_001F48A0(int); // 0x001F48A0
+void KeepObjectAwake1F48A0(int); // 0x001F48A0
 void SortAxes21C640(void *); // 0x0021C640
 extern "C" void SortRotationAxes21C7D0__FPv(void *); // 0x0021C7D0
 void GetLocalMatrix1F3E90(int, void *); // 0x001F3E90
@@ -57,9 +57,9 @@ void IVP_Constraint_Local::ChangeRotationAxes_Slot17(int arg)
     char sp40[0x30];
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     if (mPtrC4 == 0)
     {
         void *mem = __builtin_new(0x30);
@@ -98,9 +98,9 @@ void IVP_Constraint_Local::ChangeTranslationAxes_Slot10(int arg)
     char spA0[0x30];
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     int b = mFieldC0;
     int i = 2;
     do
@@ -144,9 +144,9 @@ void IVP_Constraint_Local::ChangeRotationAxes_Slot16(int arg)
     char spD0[0x30];
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     if (mPtrC4 == 0)
     {
         void *mem = __builtin_new(0x30);
@@ -203,9 +203,9 @@ void IVP_Constraint_Local::ChangeFixingPoint_Slot8(const void *point)
     Vec4f sp50;
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     int b = mFieldC0;
     int i = 2;
     do
@@ -241,9 +241,9 @@ void IVP_Constraint_Local::ChangeFixingPoint_Slot9(const void *point)
     Vec4f sp50;
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     int b = mFieldC0;
     int i = 2;
     do
@@ -271,9 +271,9 @@ void IVP_Constraint_Local::ChangeTranslationAxes_Slot11(int arg)
     char sp40[0x30];
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     int b = mFieldC0;
     int i = 2;
     do
@@ -297,9 +297,9 @@ void IVP_Constraint_Local::FixTranslationAxis(int idx)
 {
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     mFlags24[idx] = 1;
     SortAxes21C640(this);
 }
@@ -308,9 +308,9 @@ void IVP_Constraint_Local::FreeTranslationAxis(int idx)
 {
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     mFlags24[idx] = 0;
     SortAxes21C640(this);
 }
@@ -319,9 +319,9 @@ void IVP_Constraint_Local::LimitTranslationAxis(int idx, f32 minVal, f32 maxVal)
 {
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     mFlags24[idx] = 2;
     mTransMin3C[idx] = minVal;
     mTransMax54[idx] = maxVal;
@@ -331,9 +331,9 @@ void IVP_Constraint_Local::LimitTranslationAxis(int idx, f32 minVal, f32 maxVal)
 void IVP_Constraint_Local::ChangeMaxForce(int arg1, f32 val)
 {
     if (mFieldC0 != 0)
-        func_001F48A0(mFieldC0);
+        KeepObjectAwake1F48A0(mFieldC0);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
 
     if (mPtr70 == 0)
     {
@@ -358,9 +358,9 @@ void IVP_Constraint_Local::ChangeMaxForce(int arg1, f32 val)
 void IVP_Constraint_Local::ChangeMaxTorque(int arg1, f32 val)
 {
     if (mFieldC0 != 0)
-        func_001F48A0(mFieldC0);
+        KeepObjectAwake1F48A0(mFieldC0);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
 
     if (mPtr70 == 0)
     {
@@ -386,9 +386,9 @@ void IVP_Constraint_Local::FixRotationAxis(int idx)
 {
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     mFlags24[idx + 3] = 1;
     SortRotationAxes21C7D0__FPv(this);
 }
@@ -397,9 +397,9 @@ void IVP_Constraint_Local::FreeRotationAxis(int idx)
 {
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     mFlags24[idx + 3] = 0;
     SortRotationAxes21C7D0__FPv(this);
 }
@@ -408,9 +408,9 @@ void IVP_Constraint_Local::LimitRotationAxis(int idx, f32 minVal, f32 maxVal)
 {
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     mFlags24[idx + 3] = 2;
     mTransMin3C[idx + 3] = minVal;
     mTransMax54[idx + 3] = maxVal;
@@ -425,9 +425,9 @@ void IVP_Constraint_Local::Reposition_Slot22()
     char sp0[0x40];
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     char *from = *(char **)(mFieldC0 + 0x9C) + 0x100;
     char *to = *(char **)(mField110 + 0x9C) + 0x100;
     int i = 2;
@@ -448,9 +448,9 @@ void IVP_Constraint_Local::Reposition_Slot23()
     char sp0[0x40];
     int a = mFieldC0;
     if (a != 0)
-        func_001F48A0(a);
+        KeepObjectAwake1F48A0(a);
     else
-        func_001F48A0(mField110);
+        KeepObjectAwake1F48A0(mField110);
     char *to = *(char **)(mFieldC0 + 0x9C) + 0x100;
     char *from = *(char **)(mField110 + 0x9C) + 0x100;
     int i = 2;

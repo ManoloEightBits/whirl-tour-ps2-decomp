@@ -1377,10 +1377,6 @@ void FillContactInfo1ED8F0(void *self, void *out)
     *(f32 *)(arg0 + 0x44) = m->Slot1(info);
 }
 
-#ifdef NON_MATCHING
-// 0x001EE940: 9 of 155 lines differ, all before the first loop: the game copies the address of mTouched10 to $s3 at once and
-// ours in the delay slot of the loop's branch, so the four addresses come out in another order. Tried: a pointer for that list (its
-// address goes straight to $s3), do/while (0) around other groups of statements, an inline for the loop, `while`.
 extern "C" void func_001D9B50__FPc(void *);
 extern "C" void func_001D9FC8__FPv(void *);
 extern "C" void func_00223670(void *, void *, void *);
@@ -1469,14 +1465,11 @@ static inline void ClearFlags1EE940(int core, int system)
 void FinishCores1EE940(void *self)
 {
     UnkGroup1EE940 *arg0 = (UnkGroup1EE940 *)self;
-    UnkVec1EDD00 *cores08;
     {
-        int i;
-        do
+        for (int i = 0; i < 0; i++) // an empty loop of an inline: it only moves two addresses
         {
-            i = arg0->mTouched10.len() - 1;
-        } while (0);
-        cores08 = &arg0->mCores08;
+        }
+        int i = arg0->mTouched10.len() - 1;
         for (; i >= 0; i--)
         {
             char *core = (char *)arg0->mTouched10.at(i);
@@ -1489,9 +1482,9 @@ void FinishCores1EE940(void *self)
         char *env = (char *)arg0->mEnv00;
         f32 dt = Between1EE940((Time1EE940 *)(env + 0x10C), (Time1EE940 *)(env + 0x104));
         List1EE940 list;
-        for (int i = cores08->len() - 1; i >= 0; i--)
+        for (int i = arg0->mCores08.len() - 1; i >= 0; i--)
         {
-            char *core = (char *)cores08->at(i);
+            char *core = (char *)arg0->mCores08.at(i);
             if (!((int)(*(u64 *)core >> 2) & 3))
             {
                 Step1EE940 step(arg0->mEnv00, dt);
@@ -1503,14 +1496,13 @@ void FinishCores1EE940(void *self)
         }
         RunAllDueEvents2243F0(arg0->mEnv00, &list);
     }
-    for (int i = cores08->len() - 1; i >= 0; i--)
+    for (int i = arg0->mCores08.len() - 1; i >= 0; i--)
     {
-        char *core = (char *)cores08->at(i);
+        char *core = (char *)arg0->mCores08.at(i);
         if (!((int)(*(u64 *)core >> 2) & 3))
             func_001D9FC8__FPv(core);
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x001EFCF0: 5 lines of 330: the register that holds the fixed core for its last copy, and the address of the sum, which the game takes

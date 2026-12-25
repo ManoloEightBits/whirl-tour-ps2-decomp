@@ -546,7 +546,7 @@ void func_0015D188(char *arg0)
     }
 }
 
-extern "C" void func_0015F158(void *); // 0x0015F158
+extern "C" void CastRayFromPose15F158(void *); // 0x0015F158
 
 void func_0015C0D8(char *arg0)
 {
@@ -556,7 +556,7 @@ void func_0015C0D8(char *arg0)
         goto set_flag;
     if (v1 == 0)
         goto set_flag;
-    func_0015F158(arg0);
+    CastRayFromPose15F158(arg0);
     {
         u8 idx = *(u8 *)(arg0 + 0x13C);
         f32 d = (idx < 4) ? *(f32 *)(arg0 + idx * 0x1C + 0x34) : 1e7f;
@@ -781,11 +781,7 @@ f32 GetHorizontalSpeed15EC10(void *arg0)
     f32 z = *(f32 *)(p + 0xB8);
     return sqrtf(x * x + z * z);
 }
-
-#ifdef NON_MATCHING
-// 0x0015F158: 25/44 diffs — u8 index CSE into Sub28 array.
-// 2026-12-23: the body was rewritten; 11 of 43 words differ (counts above are older).
-void func_0015F158(char *arg0)
+void CastRayFromPose15F158(char *arg0)
 {
     Vec3f sp0;
     Mat4x4f mat;
@@ -801,7 +797,6 @@ void func_0015F158(char *arg0)
     f32 r = sqrtf(d);
     CastWorldRay15D938(arg0, pos, a2, (f32 *)&sp50, &sp0, r);
 }
-#endif
 
 struct IP_RotCtrl
 {
@@ -885,7 +880,7 @@ void func_0015F010(char *arg0, f32 fparg0)
 #endif
 
 void func_0015F010(char *, f32); // 0x0015F010
-extern "C" f32 func_001B1850__Ff(f32);
+extern "C" f32 Acos1B1850__Ff(f32);
 extern "C" f32 FastAtan2_1B1048__Fff(f32, f32);
 extern "C" void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(const void *, const Vec4f *, void *);
 
@@ -937,7 +932,7 @@ void RunAgentState2_15CBF0(char *arg0, f32 fparg0)
         f32 sp70;
         char *cfg = *(char **)(arg0 + 0x1D8);
         sp70 = 0.0f;
-        f32 a = func_001B1850__Ff(*(f32 *)(cfg + 0x14));
+        f32 a = Acos1B1850__Ff(*(f32 *)(cfg + 0x14));
         f32 angle;
         if (*(int *)(arg0 + 0x20) & 0x20)
         {
@@ -1105,7 +1100,7 @@ void func_0015C1C8(char *arg0)
 {
     if ((*(int *)(*(char **)(arg0 + 0xA0) + 0x18) & 1) && (*(int *)(arg0 + 0x134) & 8))
     {
-        func_0015F158(arg0);
+        CastRayFromPose15F158(arg0);
         f32 d = TargetDistSq15C1C8(arg0);
         char *cfg = *(char **)(arg0 + 0x1D8);
         if (d <= *(f32 *)(cfg + 0x34) * *(f32 *)(cfg + 0x3C) || (*(int *)(arg0 + 0x20) & 2))
@@ -1124,7 +1119,7 @@ void func_0015C1C8(char *arg0)
     }
     else if ((*(int *)(*(char **)(arg0 + 0xA0) + 0x18) & 0x100) || Action1B89A0__9AnimModel(*(int *)(arg0 + 0x15C)) == 6)
     {
-        func_0015F158(arg0);
+        CastRayFromPose15F158(arg0);
         f32 d = TargetDistSq15C1C8(arg0);
         char *cfg = *(char **)(arg0 + 0x1D8);
         if (d <= *(f32 *)(cfg + 0x34) * *(f32 *)(cfg + 0x3C) || (*(int *)(arg0 + 0x20) & 2))
@@ -1470,7 +1465,7 @@ void func_0015C590(char *arg0)
 {
     if ((*(int *)(*(char **)(arg0 + 0xA0) + 0x18) & 1) && (*(int *)(arg0 + 0x134) & 8))
     {
-        func_0015F158(arg0);
+        CastRayFromPose15F158(arg0);
         if ((Kind15C590(arg0) == 1 || Kind15C590(arg0) == 2) && TargetDistSq15C1C8(arg0) > *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x34) * *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x3C) && !(*(int *)(arg0 + 0x20) & 2))
         {
             *(int *)(arg0 + 0x134) = (*(int *)(arg0 + 0x134) | 0x2000) & ~0x4000;
@@ -1487,7 +1482,7 @@ void func_0015C590(char *arg0)
     }
     else if ((*(int *)(*(char **)(arg0 + 0xA0) + 0x18) & 0x100) || Action1B89A0__9AnimModel(*(int *)(arg0 + 0x15C)) == 1)
     {
-        func_0015F158(arg0);
+        CastRayFromPose15F158(arg0);
         if ((Kind15C590(arg0) == 1 || Kind15C590(arg0) == 2) && TargetDistSq15C1C8(arg0) > *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x34) * *(f32 *)(*(char **)(arg0 + 0x1D8) + 0x3C) && !(*(int *)(arg0 + 0x20) & 2))
         {
             QueueAnimById11A3E0__FPvi(*(int *)(arg0 + 0x15C), 0x10006);

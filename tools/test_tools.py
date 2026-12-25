@@ -122,6 +122,15 @@ class ToolsUnitTests(unittest.TestCase):
         syms = verify.load_symbols()
         self.assertGreater(len(syms), 5000)
 
+    def test_sqrt_no_nops(self):
+        """0x0015F1D8: no nop between the li.s and the sqrt.s that reads its register, also across a label."""
+        text = '\tli.s\t$f12,1.0e7\n$L249:\n\tsqrt.s\t$f12,$f12\n'
+        out = verify.mtc1_pair_nops(verify.sqrt_no_nops(text))
+        self.assertIn('.word\t0x460c0304', out)
+        self.assertNotIn('nop\t', out)
+        plain = '\tli.s\t$f3,1.0e7\n\tmul.s\t$f0,$f1,$f2\n\tsqrt.s\t$f0,$f0\n'
+        self.assertEqual(verify.sqrt_no_nops(plain), plain)
+
     def test_mtc1_pair_nop_goes_after_the_alignment_of_a_loop(self):
         out = verify.mtc1_pair_nops('\tli.s\t$f3,-3.5e0\n\t.p2align 3\n$L428:\n\tc.lt.s\t$f1,$f2\n')
         lines = [l.split('#')[0].strip() for l in out.splitlines()]

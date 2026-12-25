@@ -605,7 +605,7 @@ void func_00222C90(char *arg0, char *arg1, char *arg2)
 #endif
 
 typedef int s128_222800 __attribute__((mode(TI)));
-void func_001F9FC8(int, int); // 0x001F9FC8
+void QueueOwnerToWake1F9FC8(int, int); // 0x001F9FC8
 
 #ifdef NON_MATCHING
 // 9/26 diffs: lq/sq scheduling before beqz
@@ -623,7 +623,7 @@ void func_00222800(char *arg0, s128_222800 *arg1, UnkPair223658 *arg2, s128_2228
         *(int *)(arg0 + 0x88) = 0;
     }
     *(UnkPair223658 *)(arg0 + 0x7C) = *arg2;
-    func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
+    QueueOwnerToWake1F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
 }
 #endif
 
@@ -638,7 +638,7 @@ void SetVec10IfChanged222490(char *arg0, char *arg1)
     if (dx * dx + dy * dy + dz * dz != 0.0f)
     {
         *(UnkQuad222490 *)(arg0 + 0x10) = *(UnkQuad222490 *)arg1;
-        func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
+        QueueOwnerToWake1F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
     }
 }
 
@@ -654,7 +654,7 @@ void SetVec20IfChanged222510(char *arg0, char *arg1)
         return;
     }
     *(UnkQuad222490 *)(arg0 + 0x20) = *(UnkQuad222490 *)arg1;
-    func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
+    QueueOwnerToWake1F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
 }
 
 #include "common/vu0.h"
@@ -666,7 +666,7 @@ void func_002226E8(char *arg0, const void *arg1, const void *arg2, Pair2226E8 *a
     *(Pair2226E8 *)(arg0 + 0x74) = *arg3;
     VuCopy(arg0 + 0xB0, arg1);
     VuCopy(arg0 + 0xC0, arg2);
-    func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
+    QueueOwnerToWake1F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
 }
 
 #include "common/vu0.h"
@@ -793,7 +793,7 @@ inline void SetTarget221970(char *arg0, const f32 *pos)
     if (x * x + y * y + z * z != 0.0f)
     {
         *(Quad221970 *)target = *(const Quad221970 *)pos;
-        func_001F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
+        QueueOwnerToWake1F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
     }
 }
 

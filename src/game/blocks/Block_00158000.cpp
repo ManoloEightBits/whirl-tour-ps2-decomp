@@ -1216,8 +1216,8 @@ Vec3f *func_00122DC8__FP6Player(void *);
 int GetScooterField508__6Player(void *);
 int GetScooterField504__6Player(void *);
 int GetScooterField50C__6Player(void *);
-f32 func_001B1850__Fv(f32);
-f32 func_001B18B8__Fv(f32);
+f32 Acos1B1850__Fv(f32);
+f32 Asin1B18B8__Fv(f32);
 void *ArrayGetElement1BB098__FPvi__FPvi(void *, int);
 int GetCount__14UnkArray1BB0D0(void *);
 }
@@ -1297,8 +1297,8 @@ void UpdatePlayerTargets158AC8(UnkEnemy158AC8 *enemy)
             Vec3f *dir = VIRT_158AC8(enemy, 6);
             f32 dot = dir->x * flat.x + dir->y * flat.y + dir->z * flat.z;
             f32 cosine = dot >= -1.0f ? (dot < 1.0f ? dot : 1.0f) : -1.0f;
-            enemy->mTargets28[i].mAngle10 = func_001B1850__Fv(cosine);
-            enemy->mTargets28[i].mPitch14 = 2.0f * func_001B18B8__Fv(to->mDir00.y);
+            enemy->mTargets28[i].mAngle10 = Acos1B1850__Fv(cosine);
+            enemy->mTargets28[i].mPitch14 = 2.0f * Asin1B18B8__Fv(to->mDir00.y);
         }
     }
 }

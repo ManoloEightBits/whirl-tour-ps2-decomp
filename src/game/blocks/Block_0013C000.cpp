@@ -462,12 +462,12 @@ extern "C" void func_00140038(int); // 0x00140038
 extern "C" void func_00140B98(int); // 0x00140B98
 const char *GetText151D40(u16); // 0x00151D40
 extern "C" void func_00158330__FPvi(int, int); // 0x00158330
-extern "C" void func_0019AB00(int); // 0x0019AB00
+extern "C" void DrawScene19AB00(int); // 0x0019AB00
 
 void func_0013DCE8(char *arg0, f32 fparg0, f32 fparg1)
 {
     char sp0[0x80];
-    func_0019AB00(*(int *)(arg0 + 0x120));
+    DrawScene19AB00(*(int *)(arg0 + 0x120));
     DrawBegin19A640();
     func_0013D8F0(arg0);
     DrawEnd19A6B0();
