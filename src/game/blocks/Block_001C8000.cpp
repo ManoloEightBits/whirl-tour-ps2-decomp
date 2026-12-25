@@ -542,34 +542,29 @@ f32 func_001CAA48(void *arg0, f32 fparg0)
     return s0[5];
 }
 
-#ifdef NON_MATCHING
-void func_001CAAB8(f32 *arg0, f32 fparg0)
+// Fills the distances the contacts work with from one of them: a table of 64 steps, the limits above it and a falling speed.
+void InitDistances1CAAB8(f32 *arg0, f32 fparg0)
 {
     f32 a = fparg0 * 0.1f;
     arg0[0] = a;
-    f32 b = a + fparg0 * 0.9f;
-    arg0[1] = b;
-    arg0[0x108 / 4] = b;
-    f32 *p = arg0 + 0x104 / 4;
-    int i = 0x3F;
-    do
+    arg0[1] = a + fparg0 * 0.9f;
+    arg0[0x108 / 4] = arg0[1];
+    for (int i = 0x3F; i >= 0; i--)
     {
-        *p-- = arg0[1] + (f32)i * ((arg0[0x108 / 4] - arg0[1]) * 0.015625f);
-        i--;
-    } while (i >= 0);
+        f32 step = (arg0[0x108 / 4] - arg0[1]) * 0.015625f;
+        arg0[2 + i] = arg0[1] + (f32)i * step;
+    }
     f32 c = arg0[0x108 / 4] + fparg0;
-    f32 d = arg0[1];
     f32 e = c + fparg0 * 0.3f;
-    arg0[0x10C / 4] = c;
     arg0[0x128 / 4] = 2.0f * fparg0;
     arg0[0x110 / 4] = e;
     arg0[0x120 / 4] = c + fparg0 * 20.0f;
-    arg0[0x124 / 4] = d * 0.1f;
-    arg0[0x118 / 4] = fparg0 * 0.01f;
+    arg0[0x118 / 4] = 0.01f * fparg0;
     arg0[0x11C / 4] = c + fparg0 * 2.5f;
-    arg0[0x114 / 4] = sqrtf(2.0f * (e - d) * 9.81f);
+    arg0[0x10C / 4] = c;
+    arg0[0x114 / 4] = sqrtf(2.0f * (e - arg0[1]) * 9.81f);
+    arg0[0x124 / 4] = arg0[1] * 0.1f;
 }
-#endif
 
 extern "C" void *__builtin_new(u32);
 void *func_002108B8(void *, void *); // 0x002108B8

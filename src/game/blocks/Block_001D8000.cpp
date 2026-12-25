@@ -2251,17 +2251,16 @@ static inline void Stage1DB860(char *arg0, int stage)
     (*(UnkStages1DB860 **)(arg0 + 0x28))->Begin(stage);
 }
 
-#ifdef NON_MATCHING
-// 0x001DB860: 1 instruction: the game loads the argument of the first call ($a1 = 1) after the prologue, this before it.
-// Tried: an extra time parameter, the stage in a local, other inlines, other forms of the unused 0x20 bytes.
-// One step of the physics: cores that changed, listeners, close pairs, groups and contacts, telling each stage.
 extern "C" void StepEnvironment1DB860(char *arg0)
 {
     char unused[0x20];
-    Stage1DB860(arg0, 1);
-    *(int *)(arg0 + 0x128) = 0;
-    if (*(u16 *)(arg0 + 0xE6) != 0)
-        func_001F7BB0__FPc(arg0);
+    do
+    {
+        Stage1DB860(arg0, 1);
+        *(int *)(arg0 + 0x128) = 0;
+        if (*(u16 *)(arg0 + 0xE6) != 0)
+            func_001F7BB0__FPc(arg0);
+    } while (0);
     if (*(int *)(arg0 + 0x2C) != 0)
         func_001F5E48__FPcPPc(*(int *)(arg0 + 0xC), *(int *)(arg0 + 0x2C));
     (*(UnkManager1DB860 **)(arg0 + 0x98))->Slot10(arg0);
@@ -2290,7 +2289,6 @@ extern "C" void StepEnvironment1DB860(char *arg0)
     Stage1DB860(arg0, 7);
     *(int *)(arg0 + 0x128) = 5;
 }
-#endif
 
 struct UnkVec1D8CA0
 {

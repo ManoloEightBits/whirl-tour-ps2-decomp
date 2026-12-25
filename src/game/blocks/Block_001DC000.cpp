@@ -79,7 +79,7 @@ extern "C" void __builtin_delete(void *);
 
 extern "C" void *__builtin_new(unsigned int);
 
-extern "C" void func_001CAAB8(char *);
+extern "C" void InitDistances1CAAB8(char *);
 
 extern char data_0027B728[];
 
@@ -533,7 +533,7 @@ void func_001DD668(UnkObj1DD2A8 *arg0)
 
 void func_001DDA40()
 {
-    func_001CAAB8(data_0027B728);
+    InitDistances1CAAB8(data_0027B728);
 }
 
 int UnkCmp1DDA60::Equals1DDA60(int a, int b)

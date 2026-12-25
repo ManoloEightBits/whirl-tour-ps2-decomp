@@ -1755,3 +1755,12 @@ From the fiftieth round (four physics functions and one parked):
   `switch` (`0x0020C4F8`, 21 lines to 0). The upper-case letter goes in an inline with `int` in and out; with `char` GCC extends the sign again.
 - **Constants of an inline loaded into saved registers before a call:** write them as literals after the call inside the inline; as arguments they are all
   worked out first (`0x001EDB18`).
+
+From the six-hour search of 2026-12-25 (three physics functions):
+
+- **The argument of the first call loaded after the prologue, ours in the middle of it:** a `do { } while (0)` around the first call and what follows it,
+  with the unused local outside (`0x001DB860`, 1 instruction to 0).
+- **One stack slot of difference where the address of a local is kept:** an inline left an empty loop, `for (int i = 0; i < 0; i++) { }`, after the
+  last use of that local; an empty `do { } while (0)` is not enough (`0x001D7950`, 2 lines to 0).
+- **A run of float stores in another order and with other registers:** a local for the step inside the loop, one local for each sum used more than once,
+  and the stores in the order in which the game works out their values, not that of the fields (`0x001CAAB8`, 44 lines to 0).

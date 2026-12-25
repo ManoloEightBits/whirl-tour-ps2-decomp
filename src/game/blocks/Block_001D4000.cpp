@@ -1705,9 +1705,6 @@ struct UnkBits1D7950
     u64 rest : 60;
 };
 
-#ifdef NON_MATCHING
-// 0x001D7950: 2 lines of 143: the stack slot where the address of the matrix is kept (0x4 in the game, 0x14 in ours).
-// Constructor of a core from a place: its object, rotation, position and two values of its flags.
 extern "C" void *InitFixedCore1D7950(char *self, char *obj, const Quat1D7520 *rot, const void *pos, u32 fixed, u32 kind)
 {
     UnkCore1D7B90 *arg0 = (UnkCore1D7B90 *)self;
@@ -1748,13 +1745,15 @@ extern "C" void *InitFixedCore1D7950(char *self, char *obj, const Quat1D7520 *ro
     VuCopy(self + 0xC0, pos);
     VuSetZero(self + 0xD0);
     QuatToMatrix20B428((f32 *)(self + 0xE0), matrix);
+    for (int i = 0; i < 0; i++) // an empty loop of an inline: it only moves a stack slot
+    {
+    }
     VuCopy(self + 0x130, pos);
     *(f32 *)(self + 4) = 1000.0f;
     *(f32 *)(self + 8) = 1000.0f;
     ((UnkBits1D7950 *)self)->mKind = kind;
     return arg0;
 }
-#endif
 
 extern "C" void func_001DA308__FPv(void *);
 void func_001D7710(char *);
