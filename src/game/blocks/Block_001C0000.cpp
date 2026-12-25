@@ -740,7 +740,7 @@ int func_001BD558(int, int); // 0x001BD558
 int func_0023F860(int);
 int func_00244880(int, int, int);
 extern "C" char *strcpy(char *, const char *);
-void func_001C0B88(); // 0x001C0B88
+void UpdateDiscRead1C0B88(); // 0x001C0B88
 extern char data_002A8C40;
 
 #ifdef NON_MATCHING
@@ -756,7 +756,7 @@ UnkObj1C0A10 *func_001C0A10(const char *arg0)
         obj->mField24 = 0x800;
         obj->mField28 = 0xFF;
         obj->mArray70 = ArrayCreate1BB0E0(0x3C, 0x800);
-        UnkSub1C0A10_2C *s2c = CreateTask1BC6A8(func_001C0B88, 0);
+        UnkSub1C0A10_2C *s2c = CreateTask1BC6A8(UpdateDiscRead1C0B88, 0);
         obj->mField30 = 0;
         obj->mField34 = 0;
         obj->mField38 = 0;
@@ -1541,3 +1541,155 @@ int ReadDiscDir1C0528(void *arg0, int sector, char *path, int depth)
     }
     return ok;
 }
+
+#include "common/cpu_count.h"
+extern "C" {
+int func_002448B0__Fii(int, void *);
+int func_00244BB0__Fv();
+int func_00244980(int, void *, int, u32 *);
+void func_00244948__Fv();
+int func_001C4FE8__Fi(int);
+int func_001C4D20__FPvPUcUi(int, void *, u32);
+void func_001C5020__FP9Obj1C5020(int);
+}
+extern int data_0027B6E0;
+extern u32 data_0027B6E4;
+extern int data_002B4890;
+
+struct UnkBuffer1C0B88
+{
+    int mField00;
+    u32 mSize04;
+    u32 mUsed08;
+    char *mData0C;
+
+    char *Free() { return mSize04 != mUsed08 ? mData0C + mUsed08 : 0; }
+    void Add(u32 bytes)
+    {
+        u32 used = mUsed08 + bytes;
+        mUsed08 = used < mSize04 ? used : mSize04;
+    }
+};
+
+struct UnkRead1C0B88
+{
+    char pad00[0x24];
+    u32 mSector24;
+    int mMode28[2];
+    int mState30;
+    int *mFile34;
+    int *mOutData38;
+    int *mOutSize3C;
+    int mUnpacker40;
+    void (*mProgress44)(int, int);
+    int mProgressArg48;
+    f32 mTime4C;
+    int mLeft50;
+    int mDest54;
+    char pad58[4];
+    int mBuffer5C;
+    UnkBuffer1C0B88 *mBuffers60[2];
+};
+
+// Goes on with the reading of a file from the disc: starts it, reads the sectors that are ready into the buffer, and each time it
+// fills copies or unpacks it ("PACK") into memory.
+static inline int MinInt1C0B88(int a, int b) { return a < b ? a : b; }
+
+#ifdef NON_MATCHING
+// 0x001C0B88: 187 instructions, as the game; 15 aligned lines, all the order of the loads for the two sector counts (the game loads
+// the buffer pointer first). Tried: a local for the sector size, inline helpers, the counts in both orders, do-while around the buffer
+void UpdateDiscRead1C0B88(char *arg0, UnkRead1C0B88 *arg1)
+{
+    arg1->mTime4C += *(f32 *)(arg0 + 0x1C);
+    switch (arg1->mState30)
+    {
+    case 0:
+        arg1->mState30 = 1;
+        break;
+    case 1:
+    {
+        int *file = arg1->mFile34;
+        if (file != 0)
+        {
+            arg1->mDest54 = 0;
+            arg1->mLeft50 = file[1];
+            arg1->mState30 = 2;
+            arg1->mTime4C = 0.0f;
+            *arg1->mOutData38 = 0;
+            *arg1->mOutSize3C = 0;
+            int now = GetCpuCount();
+            data_002B4890 = now;
+            while (func_002448B0__Fii(file[0], arg1->mMode28) == 0)
+                ;
+            data_0027B6E0 = 1;
+        }
+        break;
+    }
+    case 2:
+    {
+        int ready = func_00244BB0__Fv();
+        if (ready > 0)
+        {
+            UnkBuffer1C0B88 *buf = arg1->mBuffers60[arg1->mBuffer5C];
+            u32 count = (arg1->mLeft50 - 1 + arg1->mSector24) / arg1->mSector24;
+            if ((buf->mSize04 - buf->mUsed08) / arg1->mSector24 < count)
+                count = (buf->mSize04 - buf->mUsed08) / arg1->mSector24;
+            else
+                count = (arg1->mLeft50 - 1 + arg1->mSector24) / arg1->mSector24;
+            if (ready < (int)count)
+                count = ready;
+            buf->Add(func_00244980(count, buf->Free(), 0, &data_0027B6E4) * arg1->mSector24);
+            if (buf->mSize04 == buf->mUsed08 || (int)buf->mUsed08 >= arg1->mLeft50)
+            {
+                if (data_0027B6E0 != 0)
+                {
+                    int size;
+                    data_0027B6E0 = 0;
+                    if (strncmp(buf->mData0C, "PACK", 4) == 0)
+                    {
+                        size = *(int *)(buf->mData0C + 4);
+                        arg1->mDest54 = func_001BD558(size, 7);
+                        arg1->mUnpacker40 = func_001C4FE8__Fi(arg1->mDest54);
+                    }
+                    else
+                    {
+                        size = arg1->mFile34[1];
+                        arg1->mDest54 = func_001BD558(size, 7);
+                    }
+                    *arg1->mOutData38 = arg1->mDest54;
+                    *arg1->mOutSize3C = size;
+                }
+                int bytes = MinInt1C0B88(buf->mUsed08, arg1->mLeft50);
+                if (arg1->mProgress44 != 0)
+                    arg1->mProgress44(arg1->mProgressArg48, bytes);
+                if (arg1->mUnpacker40 != 0)
+                {
+                    if (func_001C4D20__FPvPUcUi(arg1->mUnpacker40, buf->mData0C, bytes) != 0)
+                    {
+                        func_001C5020__FP9Obj1C5020(arg1->mUnpacker40);
+                        arg1->mUnpacker40 = 0;
+                    }
+                }
+                else
+                {
+                    memcpy((void *)arg1->mDest54, buf->mData0C, bytes);
+                    {
+                        int used = buf->mUsed08;
+                        arg1->mDest54 += used;
+                    }
+                }
+                buf->mUsed08 = 0;
+                arg1->mLeft50 -= bytes;
+                if (arg1->mLeft50 <= 0)
+                {
+                    arg1->mFile34 = 0;
+                    arg1->mState30 = 1;
+                    func_00244948__Fv();
+                }
+            }
+        }
+        break;
+    }
+    }
+}
+#endif

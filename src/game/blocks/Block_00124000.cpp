@@ -24,7 +24,7 @@ extern int data_0025DC60;
 
 extern int data_0025DC64;
 
-void func_0012CEA8(int, void *, int);              // 0x0012CEA8
+void StepSequence12CEA8(int, void *, int);              // 0x0012CEA8
 void CallMatchingEntries12D2F0(int, u32, int, void *);         // 0x0012D2F0
 void func_0012D398(int);                  // 0x0012D398
 struct UnkObj182F88;
@@ -343,7 +343,7 @@ void func_00126708(void *arg0, int arg1)
 {
     if (data_0025DC64 != 0)
     {
-        func_0012CEA8(data_0025DC64, arg0, arg1);
+        StepSequence12CEA8(data_0025DC64, arg0, arg1);
     }
 }
 

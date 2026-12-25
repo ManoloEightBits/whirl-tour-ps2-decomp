@@ -84,11 +84,11 @@ void DestroyScene1491D8(UnkObj1491D8 *arg0)
     ReleaseResources126138(0);
 }
 
-extern "C" void func_00149478(); // 0x00149478
+extern "C" void DrawMarkerAndNumbers149478(); // 0x00149478
 
 void DrawListAddMarAct14BCC0(UnkObj148F58 *arg0)
 {
-    AddToDrawList150FD0(0x8000, (void *)func_00149478, arg0, arg0->mField08->GetPtr50());
+    AddToDrawList150FD0(0x8000, (void *)DrawMarkerAndNumbers149478, arg0, arg0->mField08->GetPtr50());
 }
 
 struct UnkObj194EC0
@@ -348,7 +348,7 @@ void DrawListAddMarActs14BFD8(char *arg0)
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
     {
         UnkObj148F58 *elem = *(UnkObj148F58 **)ArrayGetElement1BB098(*(void **)(arg0 + 0xBC), i);
-        AddToDrawList150FD0(0x8000, (void *)func_00149478, elem, elem->mField08->GetPtr50());
+        AddToDrawList150FD0(0x8000, (void *)DrawMarkerAndNumbers149478, elem, elem->mField08->GetPtr50());
     }
 }
 
@@ -549,4 +549,62 @@ int func_00147158(char *arg0)
             done++;
     }
     return done;
+}
+
+#include "common/libc.h"
+#include "game/GL.h"
+void DrawBegin19A640(); // 0x0019A640
+void DrawEnd19A6B0();   // 0x0019A6B0
+extern "C" f32 *GetPtr50__7ActBody(int);
+extern "C" void DrawModel196110__FPv(void *);
+
+extern "C" void DrawText19B758__FPv(void *);
+
+struct UnkText149478
+{
+    int mAlign00;
+    Vec3f mPos04;
+    Vec3f mOffset10;
+    Vec3f mScale1C;
+    u32 mColor28;
+};
+
+struct UnkHud149478
+{
+    char pad00[8];
+    int mBody08;
+    UnkText149478 *mText0C;
+    char pad10[8];
+    int mScore18;
+    int mTime1C;
+    char pad20[8];
+    void *mModel28;
+};
+
+// Draws the marker over a body and the two numbers of the screen.
+void DrawMarkerAndNumbers149478(UnkHud149478 *arg0)
+{
+    char buf[0x80];
+    if (arg0->mModel28 != 0)
+    {
+        glPushMatrix();
+        f32 *pos = GetPtr50__7ActBody(arg0->mBody08);
+        glTranslatef(pos[0], pos[1], pos[2]);
+        DrawModel196110__FPv(arg0->mModel28);
+        glPopMatrix();
+    }
+    DrawBegin19A640();
+    do { arg0->mText0C->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
+    arg0->mText0C->mColor28 = 0x80808080;
+    do { arg0->mText0C->mAlign00 &= ~0xFF; } while (0);
+    do { arg0->mText0C->mAlign00 |= 1; } while (0);
+    sprintf(buf, "\\c{ff3232ff}score\n\\c{ffffffff}%05d", arg0->mTime1C);
+    arg0->mText0C->mPos04.Set(950.0f, 950.0f, 0.0f);
+    DrawText19B758__FPv(arg0->mText0C);
+    do { arg0->mText0C->mAlign00 &= ~0xFF; } while (0);
+    do { arg0->mText0C->mAlign00 |= 0; } while (0);
+    sprintf(buf, "\\c{ff3232ff}hi-score\n\\c{ffffffff}%05d", arg0->mScore18);
+    arg0->mText0C->mPos04.Set(50.0f, 950.0f, 0.0f);
+    DrawText19B758__FPv(arg0->mText0C);
+    DrawEnd19A6B0();
 }

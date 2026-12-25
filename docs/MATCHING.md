@@ -1800,3 +1800,10 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **Three pointers in the wrong saved registers after a loop that fills them:** the order of the stores that use them at the end, here `list[2]` last, with the
   three set to 0 before the call (`0x00184E28`, 15 lines to 0).
 - **A local array of a function that lands before a big struct in the stack:** the part that uses it is an inline with the array inside (`0x0014F4B0`, 20 lines to 3).
+- **`sll` of an index kept in a caller-saved register and the address of the element worked out before an inner loop:** the inner loop is an inline that takes
+  the fields and the address as arguments (`Send(arg0, e[j].a, e[j].b, &e[j])`); a local pointer in the function does not give it (`0x0012CEA8`, 27 lines to 0).
+- **A flag word read, masked and written, with the registers of a second change that is not there:** the macro has a `|= 0` after the `&= ~0xFF`, removed later
+  (`0x00149478`, 3 lines to 0).
+- **`f20`/`f21` swapped among the constants of several `Set`:** one of the `Set` is the method alone and the others go in `do { } while (0)`; try each of them (`0x0013EBD0`).
+- **Only the order of the arguments of a call in an inline differs:** `do { } while (0)` around the call, in a copy of the inline (`0x0016F9A0`, 5 lines to 0).
+- **`beql divisor, zero` / `break 7` in both arms of a minimum of two divisions:** each arm repeats the division, `if (a / n < b / n) count = a / n; else count = b / n;` (`0x001C0B88`).

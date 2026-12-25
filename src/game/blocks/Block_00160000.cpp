@@ -21,7 +21,7 @@ void func_0016FCC8(void *, int);   // 0x0016FCC8
 void EnvObjCleanup14FB70(EnvObj *); // 0x0014FB70
 void MemFree1BD978(void *);        // 0x001BD978
 
-// The result of func_0016F9A0: the normal at the point the ray hits and the distance to it.
+// The result of CastCachedRay16F9A0: the normal at the point the ray hits and the distance to it.
 struct UnkRes161758
 {
     int mField00;
@@ -199,7 +199,7 @@ void func_00162400(UnkObj163918 *);
 
 void func_001625C8(UnkObj163918 *);
 
-int func_0016F9A0(void *ray, Vec3f *start, Vec3f *dir, f32 length);
+int CastCachedRay16F9A0(void *ray, Vec3f *start, Vec3f *dir, f32 length);
 
 struct UnkObj1621F8
 {
@@ -283,7 +283,7 @@ static inline f32 CastRay(UnkObj161708 *arg0, Vec3f *normal, Vec3f *dir, const V
     CopyVec3(AddressOf(&from), start);
     from.y += dy;
     f32 dist = -1.0f;
-    if (func_0016F9A0(arg0->mFieldF4, &from, dir, length))
+    if (CastCachedRay16F9A0(arg0->mFieldF4, &from, dir, length))
     {
         CopyVec3(normal, &arg0->Result()->mNormal04);
         dist = arg0->Result()->mDist10;

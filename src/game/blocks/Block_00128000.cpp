@@ -1556,3 +1556,57 @@ extern "C" void DrawUniverseDebugMenu129658(int, void *arg1)
     DrawEnd19A6B0__Fv();
 }
 #endif
+
+extern "C" void ClearCount00__12UnkTable11A8(void *);
+extern "C" void AddEntry__12UnkTable11A8if(void *, int, f32);
+extern "C" int FindResourceOfType12_126370__Fi(int);
+
+static inline int ReadFloatOr129E40(UnkParser *p, const char *key, f32 *out, f32 other)
+{
+    int ok = p->ReadFloat1C3270(key, out);
+    if (ok == 0)
+        *out = other;
+    return ok;
+}
+
+#ifdef NON_MATCHING
+// 0x00129E40: 99 instructions in the game; it moves three more constants out of the loop (1.0f, 31 and 38) and spills the first ones.
+// Tried: inline helpers for the name, the number and the keyword, UnkString80, the 1.0f in a local, other case orders
+// Reads the list of animations of a table, each with its speed.
+int ParseAnimTable129E40(UnkParser *arg0, void *table, char *owner)
+{
+    char name[0x80];
+    f32 speed;
+    int done = 0;
+    arg0->ReadString1C2C78("name", owner);
+    ClearCount00__12UnkTable11A8(table);
+    while (arg0->mEof102C == 0 && done == 0)
+    {
+        arg0->NextKeyword1C1D28(data_0025DE30);
+        switch ((u32)arg0->mToken14)
+        {
+        case 38:
+        {
+            strcpy(name, "");
+            arg0->ReadString1C2C78("name", name + strlen(name));
+            ReadFloatOr129E40(arg0, "speed", &speed, 1.0f);
+            int anim = FindResourceOfType12_126370__Fi(HashStringCRC32(name));
+            if (anim != 0)
+                AddEntry__12UnkTable11A8if(table, anim, speed);
+            else
+                printf("** Could not find skelanim '%s' for character '%s'\n", name, owner);
+            break;
+        }
+        case 37:
+            break;
+        case 31:
+            done = 1;
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+    return 1;
+}
+#endif

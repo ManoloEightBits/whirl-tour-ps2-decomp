@@ -5,19 +5,19 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-25)
 
-- **`.text` matched:** 805,468 / 1,401,448 B (**57.474%**, relink SHA-1 match, 5,627 linked).
-  - Without runtime (`0x100000..0x228F2F`): 729,568 / 1,216,304 B (**59.982%**).
-  - Game (`0x100000..0x1C62CF`): 431,796 / 811,728 B (**53.195%**).
+- **`.text` matched:** 807,820 / 1,401,448 B (**57.642%**, relink SHA-1 match, 5,631 linked).
+  - Without runtime (`0x100000..0x228F2F`): 731,920 / 1,216,304 B (**60.176%**).
+  - Game (`0x100000..0x1C62CF`): 434,148 / 811,728 B (**53.484%**).
   - Physics (`0x1C62D0..0x228F2F`): 297,772 / 404,576 B (**73.601%**).
   - Runtime (`0x228F30..0x256267`): 75,900 / 185,144 B (**40.995%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,632 / ~7,125 (79.046%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **407** `#ifdef NON_MATCHING` occurrences.
-  About 1,599 of the 5,632 matched functions still have an address name (`func_`/`Method`).
-- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 585 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
+- **Functions (`verify.py`):** **5,636 / ~7,125 (79.102%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **410** `#ifdef NON_MATCHING` occurrences.
+  About 1,599 of the 5,636 matched functions still have an address name (`func_`/`Method`).
+- **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 589 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
   - The constant rule (`wide_constants`) changed almost nothing in the sweep: 4 functions better, none of them close. Of 17 high-scoring drafts
@@ -145,7 +145,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `AI_AttackType`), `0x001ABE90`, `0x0019AE90`, `0x00172060`, `0x00191578`, `0x001A5818`, `0x0019AB00`.
      Parked in that round, closest first: `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001360F8`.
-   - **407** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
+   - **410** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Until later that day it
      skipped, without saying so, 12 bodies with the same local name in two blocks; searched since (60 s each, no match; `0x0022F9A0` went from 11 words to 2),
      and a body it cannot search is now an `ERROR` line (13 left). Before it, `rank_nonmatching.py` measured 545 (159,072 B):
@@ -465,6 +465,11 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
          (`FindResourcesByKind`), `0x001B9D98` (`CreateModelBatch`), `0x00102488` (`UpdateAgents`), `0x001B2FC0` (`QuatToAxisAngle`) and `0x00141FD8`
          (`MoveTrailPoint`). Parked: `0x0014F4B0` (3 aligned lines, a `lui` that goes to a delay slot). Next: the rest of the list,
          `m2c_sweep.py report --region game --unwritten --min-size 257 --max-size 1024`, 118 left.
+     59. **Fifty-fifth round (2026-12-25, 57.642%), medium game functions:** seven written, four match (2,352 B), all named: `0x00149478`
+         (`DrawMarkerAndNumbers`), `0x0013EBD0` (`DrawScooters`), `0x0012CEA8` (`StepSequence`) and `0x0016F9A0` (`CastCachedRay`). Parked, with a note of
+         what was tried: `0x00192478` (`InitParticleNode`, one `andi` too many), `0x001C0B88` (`UpdateDiscRead`, 15 aligned lines, the order of a
+         few loads) and `0x00129E40` (`ParseAnimTable`, 36, constants moved out of the loop). The twin of `DrawScooters`, `0x0013E9A8`, does not
+         match with the same loop: its 2 lines stay. Next: `0x0010AB00`, `0x0012FB30`, `0x001B2DF0`, `0x001B5B10`, `0x001137A0`, `0x001393F8`.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer
      `0x00170B30` (6 to 4). `0x00136A68` matched this way later (`func_00142320` returns the object it makes).

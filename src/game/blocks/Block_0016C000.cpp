@@ -298,3 +298,98 @@ void PlayStateClip16F630(UnkMover16F630 *arg0, int state, void *arg2)
         func_001F45C0__FiP5Vec4fP5Vec3fi(arg0->mCore08, &turn, &place, 0);
     }
 }
+
+#include "game/IVP_Ray_Cast.h"
+inline IVP_Ray_Solver_Min::~IVP_Ray_Solver_Min() {}
+extern int data_00259F30;
+extern "C" void Method1D42D8__11Unk1D42D8_0P11Unk1D42D8_1(void *, void *);
+
+struct UnkRayCache16F9A0
+{
+    u8 mCount00;
+    u8 mLast01;
+    u8 mNext02;
+    char pad03;
+    Vec3f mNormal04;
+    f32 mDistance10;
+    char *mObjects14[10];
+};
+
+static inline void GetNormal16F9A0(char *o, char *info, Vec3f *v)
+{
+    if (*(int **)(o + 0x40) == 0)
+        *(int **)(o + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(o + 0x14) + 0x94), o);
+    (*(int **)(o + 0x40))[1]++;
+    if (*(u8 *)(o + 0x78) < 8)
+    {
+        if (*(int *)(*(char **)(o + 0x14) + 0x11C) > **(int **)(o + 0x40))
+            UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(*(int **)(o + 0x40), *(int **)(o + 0x40));
+    }
+    int *cache = *(int **)(o + 0x40);
+    do { CacheDotRows1FE030__FPCcPCvPv(cache, info, v); } while (0);
+    cache[1]--;
+}
+
+// Casts a ray, first against the ten objects hit last and then against the world, and keeps the distance and the normal of the hit.
+int CastCachedRay16F9A0(UnkRayCache16F9A0 *arg0, Vec3f *from, Vec3f *dir, f32 length)
+{
+    int cached = 0;
+    int found = 0;
+    char *hit = 0;
+    UnkRay1D3CF8 ray;
+    ray.mLength20 = length;
+    ray.mFlags24 = 1;
+    ray.mFrom00.Set(from->x, from->y, from->z);
+    ray.mDir10.Set(dir->x, dir->y, dir->z);
+    IVP_Ray_Solver_Min solver(&ray);
+    for (u16 i = 0; i < arg0->mCount00 && cached == 0; i++)
+    {
+        Method1D42D8__11Unk1D42D8_0P11Unk1D42D8_1(&solver, arg0->mObjects14[i]);
+        hit = (char *)&solver.mField70;
+        if (solver.mField60 == 1e20f)
+            hit = 0;
+        if (hit != 0)
+        {
+            arg0->mLast01 = i;
+            cached = 1;
+            found = 1;
+        }
+    }
+    if (cached == 0 && data_00259F30 != 0)
+    {
+        Run1D4388__14UnkOwner1D4388P12UnkObj1D43B0(&solver, data_00259F30);
+        hit = (char *)&solver.mField70;
+        if (solver.mField60 == 1e20f)
+            hit = 0;
+        if (hit != 0)
+        {
+            char *o = *(char **)(hit + 0x10);
+            if (*(int *)(o + 0x88) & 0x204)
+            {
+                arg0->mObjects14[arg0->mNext02] = o;
+                arg0->mLast01 = arg0->mNext02;
+                arg0->mNext02 = (arg0->mNext02 + 1) % 10;
+                if (arg0->mCount00 < 10)
+                    arg0->mCount00++;
+            }
+            found = 1;
+        }
+    }
+    if (found != 0)
+    {
+        Vec3f unused;
+        Vec3f normal;
+        if (cached != 0)
+            GetNormal16F9A0(arg0->mObjects14[arg0->mLast01], hit, &normal);
+        else
+            GetNormal16F9A0(*(char **)(hit + 0x10), hit, &normal);
+        do
+        {
+            arg0->mNormal04.x = normal.x;
+            arg0->mNormal04.y = normal.y;
+            arg0->mNormal04.z = normal.z;
+        } while (0);
+        arg0->mDistance10 = *(f32 *)(hit + 0x1C);
+    }
+    return found;
+}

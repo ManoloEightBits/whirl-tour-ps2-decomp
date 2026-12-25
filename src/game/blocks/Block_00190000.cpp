@@ -1231,3 +1231,159 @@ int MakePerspective191FD0(UnkCamera191FD0 *arg0, f32 (*mat)[4])
         scale = 1;
     return scale;
 }
+
+#include "common/ftoi.h"
+extern "C" {
+void Mat4x4Identity1B38D0__FPv(void *);
+void Mat4x4Copy1B3900__FPvT0(void *, void *);
+void func_00194F40__FP7UnkNode(void *);
+void *memset(void *, int, unsigned int);
+}
+
+struct UnkDef192478
+{
+    u16 mFlags00;
+    u32 mCount04;
+    f32 mField08;
+    char pad0C[0x34];
+    f32 mField40;
+    char pad44[8];
+    f32 mField4C;
+    f32 mField50;
+    f32 mColor54[4];
+    char pad64[0x14];
+    f32 mField78;
+};
+
+struct UnkCoord192478
+{
+    union
+    {
+        f32 mS00;
+        u32 mBits00;
+    };
+    f32 mT04;
+
+    void Set(f32 s, f32 t)
+    {
+        mS00 = s;
+        mT04 = t;
+        mBits00 &= ~1;
+    }
+};
+
+struct UnkNode192478
+{
+    char pad00[0xC];
+    int mField0C;
+    UnkDef192478 *mDef10;
+    int mField14;
+    f32 mField18;
+    u16 mFlags1C;
+    u16 mField1E;
+    int mField20;
+    int mField24;
+    int mField28;
+    int mField2C;
+    char mMat30[0x40];
+    f32 mField70;
+    char pad74[4];
+    UnkCoord192478 *mCoords78[2];
+    u8 *mColors80[2];
+    int mField88;
+    int mField8C;
+    int mField90;
+};
+
+#ifdef NON_MATCHING
+// 0x00192478: 233 instructions + 1; the game ORs the two flag words without the last andi 0xFFFF. Tried: |=, a u16, s16, int or u32 copy
+// of either word in both orders, the word as a bit field, one local for both steps
+// Starts a particle node from its definition: its flags, the two copies of its texture coordinates and of its colours, and its matrix.
+void InitParticleNode192478(UnkNode192478 *arg0, int arg1, int arg2)
+{
+    arg0->mFlags1C = arg0->mDef10->mFlags00;
+    arg0->mField18 = arg0->mDef10->mField40;
+    if (arg0->mDef10->mField08 > 0.0f)
+        do { arg0->mFlags1C |= 8; } while (0);
+    if (arg0->mDef10->mField50 != 0.0f)
+        do { arg0->mFlags1C |= 2; } while (0);
+    if (arg0->mDef10->mField78 == 0.0f)
+        do { arg0->mFlags1C |= 0x10; } while (0);
+    int corners = arg0->mDef10->mCount04 * 6;
+    for (int i = 1; i >= 0; i--)
+    {
+        int bytes = corners * sizeof(UnkCoord192478) * 2;
+        UnkCoord192478 *st = (UnkCoord192478 *)func_001BD558__Fii(bytes, 4);
+        arg0->mCoords78[i] = st;
+        if (arg0->mFlags1C & 8)
+            memset(st, 0, bytes);
+        else
+        {
+            for (u32 j = 0; j < arg0->mDef10->mCount04; j++)
+            {
+                do { st->mS00 = 1.0f; } while (0); do { st->mT04 = 1.0f; st->mBits00 &= ~1; } while (0);
+                st++;
+                do { st->mS00 = 0.0f; } while (0); do { st->mT04 = 1.0f; st->mBits00 &= ~1; } while (0);
+                st++;
+                do { st->mS00 = 1.0f; } while (0); do { st->mT04 = 0.0f; st->mBits00 &= ~1; } while (0);
+                st++;
+                do { st->mS00 = 0.0f; } while (0); do { st->mT04 = 1.0f; st->mBits00 &= ~1; } while (0);
+                st++;
+                do { st->mS00 = 0.0f; } while (0); do { st->mT04 = 0.0f; st->mBits00 &= ~1; } while (0);
+                st++;
+                do { st->mS00 = 1.0f; } while (0);
+                do { st->mT04 = 0.0f; } while (0);
+                st->mBits00 &= ~1;
+                st++;
+            }
+        }
+        bytes = corners * 4;
+        u8 *color = (u8 *)func_001BD558__Fii(bytes, 4);
+        arg0->mColors80[i] = color;
+        if (arg0->mFlags1C & 0x10)
+        {
+            for (u32 j = 0; j < arg0->mDef10->mCount04; j++)
+            {
+                for (int k = 0; k < 6; k++)
+                {
+                    do
+                    {
+                        color[0] = (int)(arg0->mDef10->mColor54[0] * 255.0f);
+                    } while (0);
+                    do
+                    {
+                        color[1] = (int)(arg0->mDef10->mColor54[1] * 255.0f);
+                    } while (0);
+                    do
+                    {
+                        color[2] = (int)(arg0->mDef10->mColor54[2] * 255.0f);
+                    } while (0);
+                    do { color[3] = (int)(arg0->mDef10->mColor54[3] * 255.0f); } while (0);
+                    color += 4;
+                }
+            }
+        }
+        else
+            memset(color, 0, bytes);
+    }
+    arg0->mField1E = 0;
+    arg0->mField28 = arg2;
+    arg0->mField2C = MemAlloc1BD958(arg0->mDef10->mCount04 * 4);
+    do
+    {
+        arg0->mField20 = 0;
+        arg0->mField24 = 0;
+        arg0->mField0C = 0;
+        arg0->mField70 = arg0->mDef10->mField4C;
+    } while (0);
+    f32 mat[16];
+    Mat4x4Identity1B38D0__FPv(mat);
+    Mat4x4Copy1B3900__FPvT0(arg0->mMat30, mat);
+    do { arg0->mField14 = 0; arg0->mField8C = arg1; } while (0);
+    do { arg0->mField88 = 1; } while (0);
+    do { arg0->mFlags1C &= 0xFE7F; } while (0);
+    do { int more = arg0->mDef10->mFlags00; int flags = arg0->mFlags1C; arg0->mFlags1C = flags | more; } while (0);
+    arg0->mField90 = 0;
+    func_00194F40__FP7UnkNode(arg0);
+}
+#endif

@@ -1297,7 +1297,7 @@ int func_0015F8C8(char *arg0, int arg1, int arg2)
 
 extern "C" void ClearFlags1618E8__12UnkObj1618D0i(char *, int);
 extern "C" void SetFlags1618D8__12UnkObj1618D0i(char *, int);
-extern "C" int func_0016F9A0__FPvP5Vec3fT1f(char *, Vec3f *, Vec3f *, f32);
+extern "C" int CastCachedRay16F9A0__FPvP5Vec3fT1f(char *, Vec3f *, Vec3f *, f32);
 extern "C" void func_001B4F38__Fiiif(void *, const void *, const void *, f32);
 extern "C" int GetField1C__12UnkObj1618D0(int);
 
@@ -1388,7 +1388,7 @@ void AlignToGround15FC78(char *arg0)
     start->y = from.y;
     start->z = from.z;
     f32 dist = -1.0f;
-    if (func_0016F9A0__FPvP5Vec3fT1f(*(char **)(arg0 + 0xF4), start, &dir, 2.0f) != 0)
+    if (CastCachedRay16F9A0__FPvP5Vec3fT1f(*(char **)(arg0 + 0xF4), start, &dir, 2.0f) != 0)
     {
         char *hit = *(char **)(arg0 + 0xF4);
         Copy15FC78(&normal, (Vec3f *)(hit + 4));

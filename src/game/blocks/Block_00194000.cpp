@@ -325,7 +325,7 @@ struct UnkRes194DE0
     void *mArg10; // 0x10
 };
 
-void func_00192478(void *, int, void *); // 0x00192478
+void InitParticleNode192478(void *, int, void *); // 0x00192478
 
 void *CreateParticleNode194DE0(int arg0Int)
 {
@@ -334,7 +334,7 @@ void *CreateParticleNode194DE0(int arg0Int)
     if (res != 0)
     {
         res->mArg10 = arg0;
-        func_00192478(res, arg0->mFieldC8, (u8 *)res + 0xA0);
+        InitParticleNode192478(res, arg0->mFieldC8, (u8 *)res + 0xA0);
     }
     return res;
 }
@@ -1139,7 +1139,7 @@ void *CreateParticleNodeAt194E40(int arg0Int, const void *arg1)
     if (res != 0)
     {
         res->mArg10 = arg0;
-        func_00192478(res, arg0->mFieldC8, (u8 *)res + 0xA0);
+        InitParticleNode192478(res, arg0->mFieldC8, (u8 *)res + 0xA0);
     }
     asm("");
     if (res != 0)

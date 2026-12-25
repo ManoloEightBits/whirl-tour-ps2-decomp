@@ -1433,7 +1433,7 @@ void DrawListAddPickups12EBF8(int *arg0)
 }
 
 void *ArrayGetElement1BB098(void *, int);
-void func_0012CEA8(int, void *, int); // 0x0012CEA8
+void StepSequence12CEA8(int, void *, int); // 0x0012CEA8
 
 void func_0012D398(char *arg0)
 {
@@ -1441,7 +1441,7 @@ void func_0012D398(char *arg0)
     {
         char *e = (char *)ArrayGetElement1BB098(*(void **)(arg0 + 4), i);
         if (e != 0 && *(char **)e != 0 && *(u16 *)(*(char **)e + 0x20) == 1)
-            func_0012CEA8((int)arg0, *(void **)(e + 4), 0);
+            StepSequence12CEA8((int)arg0, *(void **)(e + 4), 0);
     }
 }
 
@@ -1629,4 +1629,98 @@ void UpdateSpinningItems12ED40(UnkSpin12ED40 *arg0, f32 dt)
         for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mItems00); i++)
             (*(UnkItem12ED40 **)ArrayGetElement1BB098(arg0->mItems00, i))->Slot1(dt);
     } while (0);
+}
+
+struct UnkEvent12CEA8
+{
+    int mTarget00;
+    int mWhat04;
+    int mField08;
+    int mFrame0C;
+};
+
+struct UnkCall12CEA8
+{
+    int mId00;
+    int mFrame04;
+};
+
+struct UnkSequence12CEA8
+{
+    char pad00[0x20];
+    u16 mMode20;
+    char pad22[2];
+    int mFrames24;
+    u16 mEventCount28;
+    u16 mCallCount2A;
+    UnkEvent12CEA8 mEvents2C[0x2C];
+    UnkCall12CEA8 mCalls2EC[1];
+};
+
+struct UnkPlaying12CEA8
+{
+    UnkSequence12CEA8 *mSequence00;
+    int mId04;
+    int mFrame08;
+};
+
+struct UnkListener12CEA8
+{
+    int mTarget00;
+    int mArg04;
+    void (*mCall08)(int, int, int, UnkEvent12CEA8 *);
+    int mArg0C;
+};
+
+struct UnkSequencer12CEA8
+{
+    void *mListeners00;
+    void *mPlaying04;
+};
+
+// Tells every listener of the target (0 = all of them) about one event.
+static inline void SendEvent12CEA8(UnkSequencer12CEA8 *arg0, int target, int what, UnkEvent12CEA8 *event)
+{
+    for (int k = 0; k < GetCount__14UnkArray1BB0D0(arg0->mListeners00); k++)
+    {
+        UnkListener12CEA8 *to = (UnkListener12CEA8 *)ArrayGetElement1BB098(arg0->mListeners00, k);
+        if (target == 0 || to->mTarget00 == target)
+            to->mCall08(to->mArg04, to->mArg0C, what, event);
+    }
+}
+
+// Moves a sequence one frame on: calls the listeners of the events of the frame and moves on the sequences that hang from it.
+void StepSequence12CEA8(UnkSequencer12CEA8 *arg0, int id, int arg2)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mPlaying04); i++)
+    {
+        UnkPlaying12CEA8 *play = (UnkPlaying12CEA8 *)ArrayGetElement1BB098(arg0->mPlaying04, i);
+        if (play->mId04 == id)
+        {
+            UnkSequence12CEA8 *seq = play->mSequence00;
+            if (seq == 0)
+                return;
+            if (seq->mMode20 == 3)
+            {
+                if (play->mFrame08 != 0)
+                    return;
+            }
+            else
+                play->mFrame08 %= seq->mFrames24;
+            for (int j = 0; j < seq->mEventCount28; j++)
+            {
+                if (seq->mEvents2C[j].mFrame0C == play->mFrame08)
+                {
+                    SendEvent12CEA8(arg0, seq->mEvents2C[j].mTarget00, seq->mEvents2C[j].mWhat04, &seq->mEvents2C[j]);
+                }
+            }
+            for (int n = 0; n < seq->mCallCount2A; n++)
+            {
+                if (seq->mCalls2EC[n].mFrame04 == play->mFrame08)
+                    StepSequence12CEA8(arg0, seq->mCalls2EC[n].mId00, 0);
+            }
+            play->mFrame08++;
+            return;
+        }
+    }
 }
