@@ -653,7 +653,7 @@ struct UnkArg211470
 extern "C" {
 void *__builtin_new(unsigned int);
 int InitMindist1C7010(void *, int, int);
-void func_001C7468(int, UnkArg211470 *, UnkArg211470 *, void *, void *);
+void SetObjects1C7468(int, UnkArg211470 *, UnkArg211470 *, void *, void *);
 int CreateWatcher1D1A20(void *, int, UnkArg211470 *, UnkArg211470 *);
 }
 struct UnkObj1D16B8;
@@ -681,7 +681,7 @@ int IVP_Collision_Delegator_Root_Mindist_Slot6_00211470(int arg0, UnkArg211470 *
         {
             r = InitMindist1C7010(__builtin_new(0x80), f14, arg0);
         }
-        func_001C7468(r, arg1, arg2, p1 + 4, p2 + 4);
+        SetObjects1C7468(r, arg1, arg2, p1 + 4, p2 + 4);
         res = r;
     }
     else
@@ -1882,7 +1882,7 @@ struct UnkGrid2102D0
     UnkCell2102D0 *mTop178;
 };
 
-extern "C" f32 func_0020F538(UnkGrid2102D0 *, UnkItem2102D0 *);
+extern "C" f32 FindGridCell20F538(UnkGrid2102D0 *, UnkItem2102D0 *);
 extern "C" int func_002113D0__Fv(int, void *);
 extern "C" int func_0020DB00__Fiii(int, void *, int);
 extern "C" void AddTopCell20FA48(UnkGrid2102D0 *, UnkCell2102D0 *);
@@ -1935,7 +1935,7 @@ extern "C" f32 AddToGrid2102D0(UnkGrid2102D0 *arg0, UnkItem2102D0 *item, int fou
 {
     if (item == 0)
         return 0.0f;
-    f32 size = func_0020F538(arg0, item);
+    f32 size = FindGridCell20F538(arg0, item);
     item->mSize20 = size;
     int table = arg0->mTable170;
     UnkCell2102D0 *cell = (UnkCell2102D0 *)func_0020DB00__Fiii(table, &arg0->mX144, func_002113D0__Fv(table, &arg0->mX144));

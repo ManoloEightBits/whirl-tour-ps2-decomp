@@ -2537,3 +2537,108 @@ int GetField2A1F4448(void *self)
         return -1;
     return arg0->mInner94->mField2A;
 }
+
+extern "C" void ActivateCore1D73A8__FPc(void *);
+extern "C" void func_001D9788__FPcPCf(void *, const void *);
+extern "C" int MakeContacts1E10D8__FPv(void *);
+extern "C" void func_001F5738__FPcPi(void *, void *);
+extern "C" void func_001DCBC8__FPci(void *, void *);
+
+struct UnkTime1F6828
+{
+    f32 a, b;
+};
+
+struct UnkEnv1F6828
+{
+    char pad00[0xC];
+    void *mField0C;
+    char pad10[0xF4];
+    UnkTime1F6828 mNow104;
+    UnkTime1F6828 mNext10C;
+};
+
+struct UnkObjects1F6828
+{
+    u16 mCap00;
+    u16 mCount02;
+    char **mData04;
+
+    int Count() { return mCount02; }
+    char *At(int i) { return mData04[i]; }
+};
+
+struct UnkCore1F6828
+{
+    char pad00[0xC];
+    UnkEnv1F6828 *mEnv0C;
+    char pad10[0x4C];
+    UnkObjects1F6828 mObjects5C;
+};
+
+struct UnkStep1F6828
+{
+    f32 mTime00;
+    f32 mInv04;
+    UnkEnv1F6828 *mEnv08;
+
+    UnkStep1F6828(UnkEnv1F6828 *env, f32 time)
+    {
+        mEnv08 = env;
+        mTime00 = time;
+        if (time > 1e-10f)
+            mInv04 = 1.0f / time;
+        else
+            mInv04 = 1e10f;
+    }
+};
+
+struct UnkEvent1F6828
+{
+    UnkEnv1F6828 *mEnv00;
+    char *mObj04;
+};
+
+static inline f32 Since1F6828(UnkTime1F6828 a, UnkTime1F6828 b) { return ((a.a - b.a) + a.b) - b.b; }
+
+static inline void TellEnv1F6828(UnkEnv1F6828 *env, char *obj)
+{
+    UnkEvent1F6828 event;
+    event.mEnv00 = env;
+    event.mObj04 = obj;
+    func_001F5738__FPcPi(env->mField0C, &event);
+}
+
+static inline void TellListeners1F6828(UnkEnv1F6828 *env, char *obj)
+{
+    UnkEvent1F6828 event;
+    event.mEnv00 = env;
+    event.mObj04 = obj;
+    func_001DCBC8__FPci(env, &event);
+}
+
+// Wakes a sleeping core: marks its objects, makes it active for the step in course, finds its contacts and tells the listeners.
+extern "C" int WakeCore1F6828(void *self)
+{
+    UnkCore1F6828 *arg0 = (UnkCore1F6828 *)self;
+    for (int i = arg0->mObjects5C.Count() - 1; i >= 0; i--)
+        *(u8 *)(arg0->mObjects5C.At(i) + 0x78) = 1;
+    ActivateCore1D73A8__FPc(arg0);
+    UnkEnv1F6828 *env = arg0->mEnv0C;
+    UnkStep1F6828 step(env, Since1F6828(env->mNext10C, env->mNow104));
+    func_001D9788__FPcPCf(arg0, &step);
+    int res = MakeContacts1E10D8__FPv(arg0);
+    for (int i = arg0->mObjects5C.Count() - 1; i >= 0; i--)
+    {
+        char *obj = arg0->mObjects5C.At(i);
+        UnkEvent1F6828 event;
+        f32 unused[8];
+        event.mEnv00 = arg0->mEnv0C;
+        event.mObj04 = obj;
+        func_001F5738__FPcPi(event.mEnv00->mField0C, &event);
+        event.mEnv00 = arg0->mEnv0C;
+        event.mObj04 = obj;
+        func_001DCBC8__FPci(event.mEnv00, &event);
+    }
+    return res;
+}

@@ -1722,3 +1722,19 @@ From the forty-eighth round (40 physics functions and two parked):
 - **Swapped bytes of a word kept in a register:** a `u32` local whose low byte is read through `*(u8 *)&bits` (`0x00211B10`, 16 lines to 0).
 - **Empty vector:** write capacity, count, data where the game shows capacity, data, count (`0x001DBF00`, `0x001F9E20`).
 - **`lq`/`sq` copies grouped together:** a plain struct assignment (`0x00205378`, `0x00207140`).
+
+From the forty-ninth round (seven physics functions and one parked):
+
+- **Two copies (`move`) before a loop that follows links to the last one:** set the result to the start and pass it to the inline, `top = a; top = Top(top);`
+  (`0x001E00A8`, 21 lines to 0).
+- **Address of an event kept in a saved register, ours worked out for each call:** one local for both calls, filled again before the second, not an
+  inline per call (`0x001F6828`). Its frame also needed `f32 unused[8];` next to that local.
+- **Stores of a branch in another order than the same stores of the next one:** two inline methods, each with its own order (`0x001C7468`, 8 lines to 0).
+- **Swap of two pointers with a copy of the first one made at the start:** `t = a;` before the test (`0x001C7468`).
+- **A value kept in a saved register over a call only to be compared after it, `x + 2 < High(...)`:** put the result of the call in a local first
+  (`0x0020F538`, 77 lines to 9).
+- **A counter less one used as an index and stored later:** `scale[41 - depth]` in the loop, where the pointer is stepped, and `scale[-level + 40]`
+  outside it (`0x0020F538`).
+- **`c.le.s` + `bc1t`, ours `c.lt.s` + `bc1f`:** `if (a <= b) return b; else { ... }`; without the `else` the comparison is turned round (`0x0020F538`).
+- **Two argument registers swapped in the whole function:** a `do { } while (0)` around the first loop gives its variables more weight
+  (`0x0020D500`, 12 lines to 0). `cpp_permute.py` showed the place: it had put a group at the end.

@@ -1303,3 +1303,128 @@ extern "C" void *InitMindist1C7010(UnkMindist1C7010 *arg0, char *env, int arg1)
     manager->mTotal3C++;
     return arg0;
 }
+
+extern "C" void PlacePair1CAFD0(void *, void *);
+extern "C" void AddClosePairAndUpdate1C8140(void *, void *);
+
+struct UnkShape1C7468
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7(char *ledge);
+};
+
+struct UnkObj1C7468
+{
+    int mType00;
+    char pad04[0x10];
+    char *mEnv14;
+    int pad18;
+    int mField1C;
+    char pad20[0x64];
+    UnkShape1C7468 *mShape84;
+    char pad88[0x10];
+    f32 mExtra98;
+    char pad9C[0xC];
+    u32 mFieldA8;
+};
+
+struct UnkPair1C7468;
+
+struct UnkSide1C7468
+{
+    char pad00[0x10];
+    UnkObj1C7468 *mObj10;
+    void *mEdge14;
+    s16 mOffset18;
+    s16 mKind1A;
+
+    void Set(UnkPair1C7468 *pair, UnkObj1C7468 *obj, void *edge, int kind)
+    {
+        mObj10 = obj;
+        mOffset18 = (char *)pair - (char *)this;
+        mEdge14 = edge;
+        mKind1A = kind;
+    }
+
+    void SetBall(UnkPair1C7468 *pair, UnkObj1C7468 *obj, void *edge)
+    {
+        mEdge14 = edge;
+        mKind1A = 3;
+        mOffset18 = (char *)pair - (char *)this;
+        mObj10 = obj;
+    }
+};
+
+struct UnkPair1C7468
+{
+    char pad00[0x10];
+    u64 mLow : 44;
+    u64 mBits44 : 2;
+    u64 mHigh : 18;
+    UnkSide1C7468 mSides18[2];
+    f32 mExtra50;
+};
+
+static inline char *LedgeOf1C7468(const void *edge)
+{
+    u32 *p = (u32 *)((u32)edge & 0xFFFFFFF0);
+    return (char *)p - ((*p & 0xFFF) * 0x10) - 0x10;
+}
+
+// Gives a pair its two objects, a ball always second, and puts it in the list of pairs.
+extern "C" void SetObjects1C7468(UnkPair1C7468 *arg0, UnkObj1C7468 *objA, UnkObj1C7468 *objB, void *edgeA, void *edgeB)
+{
+    UnkSide1C7468 *a = &arg0->mSides18[0];
+    UnkSide1C7468 *t = a;
+    UnkSide1C7468 *b = &arg0->mSides18[1];
+    switch (objB->mType00)
+    {
+    case 2:
+        b->Set(arg0, objB, edgeB, 0);
+        objB->mShape84->Slot7(LedgeOf1C7468(edgeB));
+        break;
+    case 3:
+        if (objA->mType00 != objB->mType00 || objA->mFieldA8 < objB->mFieldA8)
+        {
+            a = b;
+            b = t;
+        }
+        b->SetBall(arg0, objB, edgeB);
+        break;
+    default:
+        *(int *)0 = 0;
+        break;
+    }
+    switch (objA->mType00)
+    {
+    case 2:
+        a->Set(arg0, objA, edgeA, 0);
+        objA->mShape84->Slot7(LedgeOf1C7468(edgeA));
+        break;
+    case 3:
+        a->SetBall(arg0, objA, edgeA);
+        break;
+    default:
+        *(int *)0 = 0;
+        break;
+    }
+    a->mOffset18 = (char *)arg0 - (char *)a;
+    b->mOffset18 = (char *)arg0 - (char *)b;
+    arg0->mExtra50 = objA->mExtra98 + objB->mExtra98;
+    void *list = *(void **)(objA->mEnv14 + 0x10);
+    if (objA->mField1C != 0 || objB->mField1C != 0)
+    {
+        arg0->mBits44 = 1;
+        PlacePair1CAFD0(list, arg0);
+    }
+    else
+    {
+        AddClosePairAndUpdate1C8140(list, arg0);
+    }
+}

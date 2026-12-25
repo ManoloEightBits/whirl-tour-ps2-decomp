@@ -1816,3 +1816,94 @@ extern "C" int SearchTimeBelow20EBB8(UnkMeasure20E500 *measure, Time20E500 *from
     return 0;
 }
 #endif
+
+extern "C" f32 func_00246EC8__Ff(f32);
+extern "C" f32 func_00247088__Ff(f32);
+
+struct UnkItem20F538
+{
+    char pad00[0x10];
+    f32 mCenter10[3];
+};
+
+struct UnkGrid20F538
+{
+    f32 mScale00[81];
+    int mX144;
+    int mY148;
+    int mZ14C;
+    int mLevel150;
+    int mDepth154;
+};
+
+static inline int Low20F538(f32 at, f32 size, f32 scale) { return (int)func_00247088__Ff((at - size) * scale); }
+static inline int High20F538(f32 at, f32 size, f32 scale) { return (int)func_00246EC8__Ff((at + size) * scale); }
+
+// Finds the smallest cell of the grid that holds a ball, or the one for a larger ball if it is just the next level.
+// Returns the size of the ball that was used.
+extern "C" f32 FindGridCell20F538(UnkGrid20F538 *arg0, UnkItem20F538 *item, f32 least, f32 wanted)
+{
+    union
+    {
+        f32 f;
+        u32 u;
+    } bits;
+    bits.f = 2.0f * least;
+    int depth = (int)((bits.u >> 23) & 0xFF) - 0x7E;
+    if (depth < -40)
+        depth = -40;
+    int x, y, z, level;
+    for (;; depth++)
+    {
+        level = depth - 1;
+        f32 scale = arg0->mScale00[41 - depth];
+        x = Low20F538(item->mCenter10[0], least, scale);
+        int topx = High20F538(item->mCenter10[0], least, scale);
+        if (x + 2 < topx)
+            continue;
+        y = Low20F538(item->mCenter10[1], least, scale);
+        int topy = High20F538(item->mCenter10[1], least, scale);
+        if (y + 2 < topy)
+            continue;
+        z = Low20F538(item->mCenter10[2], least, scale);
+        int topz = High20F538(item->mCenter10[2], least, scale);
+        if (z + 2 < topz)
+            continue;
+        break;
+    }
+    arg0->mX144 = x;
+    arg0->mY148 = y;
+    arg0->mZ14C = z;
+    arg0->mLevel150 = level;
+    arg0->mDepth154 = depth;
+    if (wanted <= least)
+        return least;
+    else
+    {
+        depth++;
+        level = depth - 1;
+        f32 scale = arg0->mScale00[-level + 40];
+        int x = Low20F538(item->mCenter10[0], wanted, scale);
+        int topx = High20F538(item->mCenter10[0], wanted, scale);
+        if (x + 2 >= topx)
+        {
+            int y = Low20F538(item->mCenter10[1], wanted, scale);
+            int topy = High20F538(item->mCenter10[1], wanted, scale);
+            if (y + 2 >= topy)
+            {
+                int z = Low20F538(item->mCenter10[2], wanted, scale);
+                int topz = High20F538(item->mCenter10[2], wanted, scale);
+                if (z + 2 >= topz)
+                {
+                    arg0->mX144 = x;
+                    arg0->mY148 = y;
+                    arg0->mZ14C = z;
+                    arg0->mLevel150 = level;
+                    arg0->mDepth154 = depth;
+                    return wanted;
+                }
+            }
+        }
+    }
+    return least;
+}

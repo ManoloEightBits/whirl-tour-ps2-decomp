@@ -276,3 +276,39 @@ extern "C" int IntersectPlanes228C08(char *arg0, char *arg1, char *arg2)
     }
     return 1;
 }
+
+extern "C" void PlaneFromPoints208C38__FP11Vec4_208C38PC8PhysVec3N21(void *, const void *, const void *, const void *);
+
+struct UnkVec228A98
+{
+    f32 x, y, z, w;
+};
+
+
+struct UnkPlane228A98
+{
+    UnkVec228A98 mPlane00;
+    UnkVec228A98 mBase10;
+    UnkVec228A98 mEdgeA20;
+    UnkVec228A98 mEdgeB30;
+};
+
+static inline void Sub228A98(UnkVec228A98 *d, const UnkVec228A98 *a, const UnkVec228A98 *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+// The plane through three points, with the first point and the edges from it to the other two.
+extern "C" void *PlaneWithEdges228A98(UnkPlane228A98 *arg0, const UnkVec228A98 *a, const UnkVec228A98 *b, const UnkVec228A98 *c)
+{
+    PlaneFromPoints208C38__FP11Vec4_208C38PC8PhysVec3N21(arg0, a, b, c);
+    *(Quad228BC8 *)&arg0->mBase10 = *(const Quad228BC8 *)a;
+    Sub228A98(&arg0->mEdgeA20, b, a);
+    Sub228A98(&arg0->mEdgeB30, c, a);
+    return arg0;
+}

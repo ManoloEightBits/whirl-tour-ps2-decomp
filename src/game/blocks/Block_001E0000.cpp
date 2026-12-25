@@ -1684,7 +1684,7 @@ extern "C" void *FindInfo1DA0E0__FPvT0(void *, void *);
 extern "C" void UnlinkContact1F7958__FPvT0i(void *, void *);
 extern "C" void PushContact1F7A30__FPvT0(void *, void *);
 extern "C" void func_001DA280__FPvT0(void *, void *);
-extern "C" void *func_001E00A8(void *);
+extern "C" void *FindOtherGroup1E00A8(void *);
 
 struct UnkVec1E0278
 {
@@ -1918,7 +1918,7 @@ extern "C" void SplitGroup1E0278(UnkGroup1E0278 *arg0, UnkCore1E0278 *root)
     }
     else
     {
-        UnkCore1E0278 *next = (UnkCore1E0278 *)func_001E00A8(arg0);
+        UnkCore1E0278 *next = (UnkCore1E0278 *)FindOtherGroup1E00A8(arg0);
         if (next != 0)
             SplitGroup1E0278(arg0, next);
     }
@@ -2119,4 +2119,101 @@ extern "C" f32 TakeEnergy1E0D08(UnkContact1E0D08 *arg0, f32 most)
         return 0.0f;
     func_001E0B98((char *)&m, most / m.mTotal68);
     return most;
+}
+
+struct UnkCore1E00A8
+{
+    s64 mState00;
+    char pad08[0x1B8];
+    UnkCore1E00A8 *mUp1C0;
+
+    int IsFixed() { return (int)(mState00 >> 2) & 3; }
+};
+
+struct UnkContact1E00A8
+{
+    char pad00[0x30];
+    UnkCore1E00A8 *mCoreA30;
+    UnkCore1E00A8 *mCoreB34;
+};
+
+struct UnkCores1E00A8
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkCore1E00A8 **mData04;
+
+    int Count() { return mCount02; }
+    UnkCore1E00A8 *At(int i) { return mData04[i]; }
+};
+
+struct UnkContacts1E00A8
+{
+    u16 mCap00;
+    u16 mCount02;
+    UnkContact1E00A8 **mData04;
+
+    int Count() { return mCount02; }
+    UnkContact1E00A8 *At(int i) { return mData04[i]; }
+};
+
+struct UnkGroup1E00A8
+{
+    char pad00[0x24];
+    UnkCores1E00A8 mCores24;
+    char pad2C[8];
+    UnkContacts1E00A8 mContacts34;
+};
+
+static inline UnkCore1E00A8 *Top1E00A8(UnkCore1E00A8 *core)
+{
+    UnkCore1E00A8 *last = core;
+    while (core != 0)
+    {
+        last = core;
+        core = core->mUp1C0;
+    }
+    return last;
+}
+
+// Joins the cores of a group that touch each other. If they make more than one group, returns the top core of another one.
+extern "C" void *FindOtherGroup1E00A8(void *self)
+{
+    UnkGroup1E00A8 *arg0 = (UnkGroup1E00A8 *)self;
+    for (int i = arg0->mCores24.Count() - 1; i >= 0; i--)
+        arg0->mCores24.At(i)->mUp1C0 = 0;
+    for (int i = arg0->mContacts34.Count() - 1; i >= 0; i--)
+    {
+        UnkContact1E00A8 *contact = arg0->mContacts34.At(i);
+        UnkCore1E00A8 *a = contact->mCoreA30;
+        UnkCore1E00A8 *b = contact->mCoreB34;
+        if (!a->IsFixed() && !b->IsFixed())
+        {
+            UnkCore1E00A8 *topA = a;
+            topA = Top1E00A8(topA);
+            UnkCore1E00A8 *topB = b;
+            topB = Top1E00A8(topB);
+            if (topA != topB)
+                topB->mUp1C0 = topA;
+        }
+    }
+    UnkCore1E00A8 *first = 0;
+    UnkCore1E00A8 *other = 0;
+    for (int i = arg0->mCores24.Count() - 1; i >= 0; i--)
+    {
+        UnkCore1E00A8 *core = arg0->mCores24.At(i);
+        if (!core->IsFixed())
+            first = Top1E00A8(core);
+    }
+    for (int i = arg0->mCores24.Count() - 1; i >= 0; i--)
+    {
+        UnkCore1E00A8 *core = arg0->mCores24.At(i);
+        if (!core->IsFixed())
+        {
+            UnkCore1E00A8 *top = Top1E00A8(core);
+            if (top != first)
+                other = top;
+        }
+    }
+    return other;
 }

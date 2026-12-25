@@ -1182,7 +1182,7 @@ void func_001D1BC8(char *arg0, int arg1)
 }
 
 extern "C" void func_001C76A8(void *, void *, void *, int, int, int, int, void *, f32);
-extern "C" void func_001D1160(void *, f32);
+extern "C" void FindPartPairs1D1160(void *, f32);
 extern "C" int UpdatePair1CF4C0__FPv(void *);
 extern "C" void RemoveQueuedPair1C9B90__FPvT0(void *, void *);
 extern "C" void func_001CAE70__FPcT0(void *, void *);
@@ -1353,7 +1353,7 @@ void CheckPair1D13E8(char *arg0)
     f32 distB;
     env->mRanger1C->Slot0(objA, objB, &distA, &distB);
     CountCheck1D1858(env->mStats34);
-    func_001D1160(arg0, distA + distB);
+    FindPartPairs1D1160(arg0, distA + distB);
     UnkTime1D1DC8 now = env->mNow104;
     Requeue1D1858(a, queueA, hullA, now, distA);
     Requeue1D1858(b, queueB, hullB, now, distB);
@@ -1408,7 +1408,7 @@ void SplitPair1D0E70(char *arg0, char *arg1)
     objA->mEnv14->mRanger1C->Slot0(objA, (void *)b[4], &dist[0], &dist[1]);
     QueuePair1C9F90__FPcf(arg0, dist[0] + dist[1]);
     ((UnkState1D0E70 *)(arg0 + 0x10))->mState = 4;
-    func_001D1160(arg0, dist[0] + dist[1]);
+    FindPartPairs1D1160(arg0, dist[0] + dist[1]);
 }
 
 struct UnkCache1D01E8
@@ -1669,5 +1669,40 @@ extern "C" const char *WalkToFace1D0678(const char *edge, void *point)
         }
     } while (moved);
     return at;
+}
+#endif
+
+struct UnkCounter1D1160
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2(int found);
+    virtual int Slot3();
+};
+
+#ifdef NON_MATCHING
+// 0x001D1160: 22 lines of 92, all from one load: the game reads the count of the pairs after it stores the parts, ours before it,
+// and five registers change. Tried about 60 forms (where the count is read, inlines, unions, groups) and the permuter.
+// Looks for the pairs between the parts of the side that a pair of ledges has split and the other side, and counts them.
+extern "C" void FindPartPairs1D1160(void *self, f32 dist)
+{
+    char *arg0 = (char *)self;
+    char *partsA[2];
+    char *partsB[2];
+    UnkCounter1D0E70 *counter = (UnkCounter1D0E70 *)(arg0 + 0x80);
+    void *objA = *(void **)(arg0 + 0x28);
+    void *objB = *(void **)(arg0 + 0x44);
+    if (counter->Slot3() > data_0027B854)
+        return;
+    memset(partsA, 0, 8);
+    memset(partsB, 0, 8);
+    int split = *(int *)(arg0 + 0x90);
+    int other = 1 - split;
+    partsA[other] = LedgeOf1D0E70(*(void **)(arg0 + other * 0x1C + 0x2C));
+    partsB[split] = LedgeOf1D0E70(*(void **)(arg0 + split * 0x1C + 0x2C));
+    char *found = arg0 + 0x94;
+    int before = *(u16 *)(found + 2);
+    func_001C76A8(objA, objB, found, (int)partsA[0], (int)partsA[1], (int)partsB[0], (int)partsB[1], counter, dist);
+    ((UnkCounter1D1160 *)counter)->Slot2(*(u16 *)(found + 2) - before);
 }
 #endif

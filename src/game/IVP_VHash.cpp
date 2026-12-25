@@ -189,7 +189,54 @@ int func_0020E1E8(VHashStore20DD48 *arg0, int arg1)
     return func_0020E258(arg0, arg1, hash | 0x80000000);
 }
 
-int func_0020D500(VHashStore20DD48 *arg0, int arg1, u32 arg2); // 0x0020D500
+// Takes a key out of the table and moves back the entries after it that its place would hide. Returns its value.
+int RemoveKey20D500(VHashStore20DD48 *arg0, int key, u32 hash)
+{
+    int at = hash & arg0->mMask04;
+    VHashElem20DD48 *e = &arg0->mElems0C[at];
+    do
+    {
+        while ((e->mHash00 | 0x80000000) != hash || e->mKey04 != key)
+        {
+            at = (at + 1) & arg0->mMask04;
+            e = &arg0->mElems0C[at];
+        }
+    } while (0);
+    int value = e->mVal08;
+    int hole = at;
+    arg0->mCount08--;
+    int first = arg0->mMask04;
+    int mask = first;
+    if (arg0->mElems0C[first].mKey04 != 0)
+        first = arg0->mElems0C[first].mHash00 & mask;
+    for (at = (hole + 1) & mask;; at = (at + 1) & arg0->mMask04)
+    {
+        VHashElem20DD48 *next = &arg0->mElems0C[at];
+        if (next->mKey04 == 0)
+            break;
+        int home = next->mHash00 & arg0->mMask04;
+        if (hole < at)
+        {
+            if (home < first || (home == first && at >= home))
+            {
+                if (hole < home)
+                    continue;
+            }
+        }
+        else
+        {
+            if (hole != arg0->mMask04)
+                break;
+            if (home < first)
+                continue;
+        }
+        arg0->mElems0C[hole] = *next;
+        hole = at;
+    }
+    arg0->mElems0C[hole].mKey04 = 0;
+    arg0->mElems0C[hole].mHash00 = 0;
+    return value;
+}
 
 int func_0020E130(VHashStore20DD48 *arg0, int arg1)
 {
@@ -200,7 +247,7 @@ int func_0020E130(VHashStore20DD48 *arg0, int arg1)
     {
         hash = data_0027B890[(hash ^ *p++) & 0xFF] ^ (hash >> 8);
     }
-    return func_0020D500(arg0, arg1, hash | 0x80000000);
+    return RemoveKey20D500(arg0, arg1, hash | 0x80000000);
 }
 
 struct VHash20DF80;

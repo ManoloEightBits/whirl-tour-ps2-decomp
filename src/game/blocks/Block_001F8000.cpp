@@ -149,7 +149,7 @@ struct UnkObj1FA0D0
     virtual UnkSub1FA0D0_V *GetVec() = 0;
 };
 
-void func_001FA3F0(int, int);
+void UnlinkUnit1FA3F0(int, int);
 
 void ActionFree20A0E8(void *); // 0x0020A0E8
 void __builtin_delete(void *);
@@ -256,7 +256,7 @@ void func_001F9D48(int arg0, char *arg1)
         *(int *)(item + 0x16C) = arg0;
         v1 = *(char **)(item + 0xC);
     }
-    func_001FA3F0(*(int *)(v1 + 8), (int)arg1);
+    UnlinkUnit1FA3F0(*(int *)(v1 + 8), (int)arg1);
 }
 
 void PushBack1F9E80(UnkObj1F9E80 *arg0, int arg1)
@@ -563,7 +563,7 @@ void func_001F8138(void *arg0Void, char *arg1)
         *(void **)(s0 + 0x16C) = arg0;
         v1 = *(char **)(s0 + 0xC);
     }
-    func_001FA3F0(*(int *)(v1 + 8), (int)arg1);
+    UnlinkUnit1FA3F0(*(int *)(v1 + 8), (int)arg1);
     for (int i = ((IntVec1F9C60 *)(arg0 + 0xC))->len() - 1; i >= 0; i--)
     {
         char *s2 = (char *)((IntVec1F9C60 *)(arg0 + 0xC))->at(i);
@@ -1432,7 +1432,7 @@ extern "C" void func_001F8328(int arg0, char *arg1)
     }
     if (((UnkVec1F9AA0 *)((char *)arg0 + 0xC))->len() == 0)
     {
-        func_001FA3F0(*(int *)(*(char **)(arg1 + 0xC) + 8), arg0);
+        UnlinkUnit1FA3F0(*(int *)(*(char **)(arg1 + 0xC) + 8), arg0);
         if (arg0 != 0)
             func_001F84D8((char *)arg0, 3);
     }
@@ -1486,7 +1486,7 @@ void MergeUnits1F8720(int env, UnkObj228260 *ctrl)
                         *(char **)(c + 0x16C) = unit;
                         last = *(char **)(c + 0xC);
                     }
-                    func_001FA3F0(*(int *)(last + 8), (int)other);
+                    UnlinkUnit1FA3F0(*(int *)(last + 8), (int)other);
                     if (other != 0)
                         func_001F84D8(other, 3);
                     merged = 1;
@@ -1527,7 +1527,7 @@ void MergeUnits1F8720(int env, UnkObj228260 *ctrl)
         WakeUnit1FA430((int)unit, *(int *)env);
 }
 
-extern "C" int func_001F6828(void *); // 0x001F6828
+extern "C" int WakeCore1F6828(void *); // 0x001F6828
 
 static inline void Unlink1FA430(UnkObj1FA390 *lists, UnkNode1FA390 *n)
 {
@@ -1572,7 +1572,7 @@ again:
         char *core = ((UnkCores1FA430 *)(unit + 0xC))->at(i);
         if (*(u8 *)(core + 0x70) >= 8)
         {
-            if (func_001F6828(core) == 1)
+            if (WakeCore1F6828(core) == 1)
                 goto again;
         }
     }
@@ -1804,4 +1804,9 @@ extern "C" char *InitUnit1F9E20(void *self)
     arg0->mBits12 = 0;
     arg0->mBits10 = 0;
     return (char *)arg0;
+}
+
+void UnlinkUnit1FA3F0(int lists, int unit)
+{
+    Unlink1FA430((UnkObj1FA390 *)lists, (UnkNode1FA390 *)unit);
 }
