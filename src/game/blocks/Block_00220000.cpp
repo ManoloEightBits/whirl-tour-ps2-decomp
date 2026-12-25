@@ -1345,3 +1345,216 @@ extern "C" int SolveLeastSquares222868(UnkFit222868 *arg0, int rows, int cols, U
     *error = sqrtf(sum);
     return 1;
 }
+
+struct Step223670
+{
+    f32 mStep00;
+    f32 mRate04;
+    char *mEnv08;
+};
+
+struct Reach223670
+{
+    Time223DC8 mNow00;
+    f32 mField08;
+    f32 mField0C;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+};
+
+struct Limits223670
+{
+    int field_0x0;
+    virtual void Slot0(void *arg0, void *arg1, f32 *arg2);
+    virtual void Slot1(void *arg0, void *arg1, f32 *arg2);
+};
+
+struct Vec223670
+{
+    u16 mCap00;
+    u16 mCount02;
+    void **mData04;
+
+    void Add(void *x)
+    {
+        if (mCount02 >= mCap00)
+            GrowPtrVec20D0B0__FPv(this);
+        mData04[mCount02] = x;
+        mCount02++;
+    }
+};
+
+extern "C" f32 SinFloat247170__Fv(f32);
+extern "C" void QuatFromRotationScaled20BCF8__FP13UnkQuat20C1B8P12UnkObj20BB58f(void *, void *, f32);
+extern "C" void QuatFromSmallRotation20BC60__FP13UnkQuat20C1B8P12UnkObj20BB58f(void *, void *, f32);
+extern "C" void QuatNormalize20C0D0__FPf(void *);
+extern "C" void func_00224728__FPPcPCf(char **, const void *);
+
+static inline f32 LenSq223670(const f32 *v)
+{
+    return v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+}
+
+static inline void Set223670(f32 *o, f32 x, f32 y, f32 z)
+{
+    o[0] = x;
+    o[1] = y;
+    o[2] = z;
+}
+
+static inline void Clamp223670(f32 *v, f32 most)
+{
+    if (*v > most)
+        *v = most;
+    else if (*v < -most)
+        *v = -most;
+}
+
+// Keeps the turn speed of a core under the limits of its axes or of the environment, and its speed under the latter's.
+static inline void LimitSpeeds223670(char *core)
+{
+    if (*(void **)(core + 0x10) != 0 && *(f32 *)(core + 8) == 0.0f)
+        return;
+    f32 *speed = (f32 *)(core + 0xB0);
+    f32 *turn = (f32 *)(core + 0xA0);
+    char *env = *(char **)(core + 0xC);
+    f32 *most = *(f32 **)(env + 0x24);
+    if (*(f32 **)(core + 0x58) != 0)
+    {
+        Clamp223670(&turn[0], (*(f32 **)(core + 0x58))[0]);
+        Clamp223670(&turn[1], (*(f32 **)(core + 0x58))[1]);
+        Clamp223670(&turn[2], (*(f32 **)(core + 0x58))[2]);
+    }
+    else if (*(void **)(core + 0x10) == 0 || *(f32 *)(core + 8) != 0.0f)
+    {
+        f32 len2 = turn[0] * turn[0] + turn[1] * turn[1] + turn[2] * turn[2];
+        f32 m = most[3] * *(f32 *)(env + 0xB0);
+        if (len2 > m * m)
+            (*(Limits223670 **)(env + 0x20))->Slot1(most, core, turn);
+    }
+    if (speed[0] * speed[0] + speed[1] * speed[1] + speed[2] * speed[2] > most[1] * most[1])
+        (*(Limits223670 **)(*(char **)(core + 0xC) + 0x20))->Slot0(most, core, speed);
+}
+
+static inline f32 &Axis223670(void *v, int k)
+{
+    return ((f32 *)v)[k];
+}
+
+// The rotation of a core in a step: at once, or in small parts that let the turn axis drift as the inertia asks.
+static inline void Turn223670(char *core, VuVec *q, f32 step)
+{
+    VuVec d;
+    f32 *o = (f32 *)&d;
+    if (((int)(*(s64 *)core >> 6) & 3) || *(int *)(*(char **)(core + 0xC) + 0x128) == 5)
+    {
+        char *fixed = *(char **)(core + 0x10);
+        if (fixed != 0 && *(f32 *)(core + 8) == 0.0f)
+        {
+            int axis = *(int *)(*(char **)(fixed + 4) + 0x74);
+            f32 speed = Axis223670(core + 0xA0, axis);
+            *(Quad223DC8 *)&d = *(Quad223DC8 *)(core + 0xA0);
+            Axis223670(&d, axis) = 0.0f;
+            VuVec a;
+            QuatFromRotationScaled20BCF8__FP13UnkQuat20C1B8P12UnkObj20BB58f(&a, &d, step);
+            VuSetZero(&d);
+            f32 half = step * 0.5f;
+            f32 s = SinFloat247170__Fv(speed * half);
+            Axis223670(&d, axis) = s;
+            VuVec b;
+            f32 c = sqrtf(1.0f - s * s);
+            b.x = d.x;
+            b.y = d.y;
+            b.z = d.z;
+            b.w = c;
+            VuQuatMul(q, &a, &b);
+        }
+        else
+            QuatFromRotationScaled20BCF8__FP13UnkQuat20C1B8P12UnkObj20BB58f(q, core + 0xA0, step);
+    }
+    else
+    {
+        f32 *was = (f32 *)(core + 0xA0);
+        f32 part = step;
+        f32 len2 = LenSq223670(was) * part * part;
+        f32 *turn = was;
+        was = 0; // without it the compiler keeps one pointer for both
+        int n = 1;
+        if (len2 > 0.02777778f)
+        {
+            n = (int)sqrtf(len2 * 143.99998f) + 1;
+            part /= (f32)n;
+        }
+        QuatFromSmallRotation20BC60__FP13UnkQuat20C1B8P12UnkObj20BB58f(q, turn, part);
+        f32 *in = (f32 *)(core + 0x20);
+        f32 *inv = (f32 *)(core + 0x40);
+        f32 x = (in[1] - in[2]) * inv[0];
+        f32 y = (in[2] - in[0]) * inv[1];
+        f32 z = (in[0] - in[1]) * inv[2];
+        o[0] = x;
+        o[1] = y;
+        o[2] = z;
+        for (int i = 1;; i++)
+        {
+            VuVec e;
+            Set223670((f32 *)&e, *(f32 *)(core + 0xA4) * *(f32 *)(core + 0xA8) * d.x, *(f32 *)(core + 0xA8) * *(f32 *)(core + 0xA0) * d.y, *(f32 *)(core + 0xA0) * *(f32 *)(core + 0xA4) * d.z);
+            VuAddScaled(turn, turn, &e, part);
+            if (i >= n)
+                break;
+            VuVec more;
+            QuatFromSmallRotation20BC60__FP13UnkQuat20C1B8P12UnkObj20BB58f(&more, turn, part);
+            VuQuatMul(q, &more, q);
+        }
+    }
+}
+
+static inline int IsOver223670(char *obj, Reach223670 *q)
+{
+    int over = 0;
+    if (*(f32 *)(obj + 0x6C) - q->mField18 < 0.0f)
+        over = 1;
+    return over;
+}
+
+// Moves a core one step on and lists in arg2 the reaches of its objects that have an event due.
+void StepCore223670(char **arg0, Step223670 *arg1, Vec223670 *arg2)
+{
+    Time223DC8 now;
+    LimitSpeeds223670(*arg0);
+    *(f32 *)(*arg0 + 0x150) = Length208178__8PhysVec3(*arg0 + 0xB0);
+    f32 step = arg1->mStep00;
+    *(f32 *)(*arg0 + 0x7C) = arg1->mRate04;
+    VuVec q;
+    Turn223670(*arg0, &q, step);
+    now = *(Time223DC8 *)(*(char **)(*arg0 + 0xC) + 0x104);
+    f32 dt = now.whole - *(f32 *)(*arg0 + 0x74) + now.part - *(f32 *)(*arg0 + 0x78);
+    now = *(Time223DC8 *)(*(char **)(*arg0 + 0xC) + 0x104);
+    *(Time223DC8 *)(*arg0 + 0x74) = now;
+    VuAddScaled(*arg0 + 0xC0, *arg0 + 0xC0, *arg0 + 0xD0, dt);
+    VuCopy(*arg0 + 0xD0, *arg0 + 0xB0);
+    *(Quad223DC8 *)(*arg0 + 0xE0) = *(Quad223DC8 *)(*arg0 + 0xF0);
+    VuQuatMul(*arg0 + 0xF0, *arg0 + 0xF0, &q);
+    QuatNormalize20C0D0__FPf(*arg0 + 0xF0);
+    func_00224728__FPPcPCf(arg0, &q);
+    f32 sum = *(f32 *)(*arg0 + 0x158) + *(f32 *)(*arg0 + 0x150);
+    for (int i = *(u16 *)(*arg0 + 0x5E) - 1; i >= 0; i--)
+    {
+        char *core = *arg0;
+        char *obj = (*(char ***)(core + 0x60))[i];
+        f32 speed = sum * 1.00001f;
+        f32 more = arg1->mStep00 * speed;
+        now = *(Time223DC8 *)(arg1->mEnv08 + 0x104);
+        Reach223670 *r = (Reach223670 *)(obj + 0x44);
+        f32 late = now.whole - r->mNow00.whole + now.part - r->mNow00.part;
+        f32 way = *(f32 *)(core + 0x150);
+        r->mField10 += r->mField08 * late;
+        r->mField14 += r->mField0C * late;
+        r->mNow00 = now;
+        r->mField0C = way;
+        r->mField08 = speed;
+        r->mField18 = r->mField10 + more;
+        if (IsOver223670(obj, r))
+            arg2->Add(r);
+    }
+}

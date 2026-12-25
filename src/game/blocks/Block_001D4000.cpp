@@ -2229,3 +2229,166 @@ UnkWatch1D6028::UnkWatch1D6028(UnkObject1D6028 *obj, const UnkOptions1D6028 *opt
         }
     }
 }
+
+// A template for a joint: up to three frames and, for each axis, its kind and its limits.
+struct Joint1D47F0
+{
+    char pad00[0x10];
+    f32 mFrame10[16];
+    f32 *mUsed50;
+    char pad54[0xC];
+    f32 mFrame60[12];
+    f32 *mUsed90;
+    char pad94[0xC];
+    f32 mFrameA0[16];
+    f32 *mUsedE0;
+    char padE4[0xC];
+    int mKindF0[6]; // the last three of each are of the turns
+    f32 mField108[6];
+    f32 mField120[6];
+    int mField138[6];
+    f32 mField150[6];
+};
+
+static inline f32 &At1D47F0(f32 *m, int row, int column)
+{
+    return m[row * 4 + column];
+}
+
+static inline void GetColumn1D47F0(f32 *m, int k, VuVec &v)
+{
+    v.x = At1D47F0(m, 0, k);
+    v.y = At1D47F0(m, 1, k);
+    v.z = At1D47F0(m, 2, k);
+}
+
+static inline void SetColumn1D47F0(f32 *m, int k, const VuVec &v)
+{
+    At1D47F0(m, 0, k) = v.x;
+    At1D47F0(m, 1, k) = v.y;
+    At1D47F0(m, 2, k) = v.z;
+}
+
+static inline void CopyMove1D47F0(Joint1D47F0 *d, const Joint1D47F0 *s, int n, int i, VuVec &v)
+{
+    if (s->mUsed50 != 0)
+    {
+        GetColumn1D47F0(s->mUsed50, i, v);
+        SetColumn1D47F0(d->mUsed50, n, v);
+    }
+    if (s->mUsedE0 != 0)
+    {
+        GetColumn1D47F0(s->mUsedE0, i, v);
+        SetColumn1D47F0(d->mUsedE0, n, v);
+    }
+    d->mField108[n] = s->mField108[i];
+    d->mField120[n] = s->mField120[i];
+    d->mKindF0[n] = s->mKindF0[i];
+    d->mField150[n] = s->mField150[i];
+    d->mField138[n] = s->mField138[i];
+    d->mField108[3 + n] = s->mField108[3 + i];
+    d->mField120[3 + n] = s->mField120[3 + i];
+    d->mKindF0[3 + n] = s->mKindF0[3 + i];
+    d->mField150[3 + n] = s->mField150[3 + i];
+    d->mField138[3 + n] = s->mField138[3 + i];
+}
+
+static inline void CopyTurn1D47F0(Joint1D47F0 *d, const Joint1D47F0 *s, int n, int i, VuVec &v)
+{
+    GetColumn1D47F0(s->mUsed90, i, v);
+    SetColumn1D47F0(d->mUsed90, n, v);
+    d->mField108[3 + n] = s->mField108[3 + i];
+    d->mField120[3 + n] = s->mField120[3 + i];
+    d->mKindF0[3 + n] = s->mKindF0[3 + i];
+    d->mField150[3 + n] = s->mField150[3 + i];
+    d->mField138[3 + n] = s->mField138[3 + i];
+}
+
+// Copies a joint's template with its axes in order: first those of kind 1, then those of kind 2 and last those of kind 0.
+void CopySortedJoint1D47F0(Joint1D47F0 *arg0, const Joint1D47F0 *arg1)
+{
+    VuVec a, b, c;
+    arg0->mUsed50 = arg0->mFrame10;
+    arg0->mUsedE0 = arg0->mFrameA0;
+    arg0->mUsed90 = arg0->mFrame60;
+    int i;
+    int n = 0;
+    for (i = 0; i < 3; i++)
+    {
+        if (arg1->mKindF0[i] == 1)
+        {
+            CopyMove1D47F0(arg0, arg1, n, i, a);
+            n++;
+        }
+    }
+    for (i = 0; i < 3; i++)
+    {
+        if (arg1->mKindF0[i] == 2)
+        {
+            CopyMove1D47F0(arg0, arg1, n, i, a);
+            n++;
+        }
+    }
+    for (i = 0; i < 3; i++)
+    {
+        if (arg1->mKindF0[i] == 0)
+        {
+            CopyMove1D47F0(arg0, arg1, n, i, a);
+            n++;
+        }
+    }
+    if (arg1->mUsed50 != 0)
+    {
+        GetColumn1D47F0(arg0->mUsed50, 0, a);
+        GetColumn1D47F0(arg0->mUsed50, 1, b);
+        VecCross208410(&c, &a, &b);
+        SetColumn1D47F0(arg0->mUsed50, 2, c);
+        VuCopy(arg0->mUsed50 + 12, arg1->mUsed50 + 12);
+    }
+    else
+        arg0->mUsed50 = 0;
+    if (arg1->mUsedE0 != 0)
+    {
+        GetColumn1D47F0(arg0->mUsedE0, 0, a);
+        GetColumn1D47F0(arg0->mUsedE0, 1, b);
+        VecCross208410(&c, &a, &b);
+        SetColumn1D47F0(arg0->mUsedE0, 2, c);
+        VuCopy(arg0->mUsedE0 + 12, arg1->mUsedE0 + 12);
+    }
+    else
+        arg0->mUsedE0 = 0;
+    if (arg1->mUsed90 != 0)
+    {
+        n = 0;
+        for (i = 0; i < 3; i++)
+        {
+            if (arg1->mKindF0[3 + i] == 1)
+            {
+                CopyTurn1D47F0(arg0, arg1, n, i, a);
+                n++;
+            }
+        }
+        for (i = 0; i < 3; i++)
+        {
+            if (arg1->mKindF0[3 + i] == 2)
+            {
+                CopyTurn1D47F0(arg0, arg1, n, i, a);
+                n++;
+            }
+        }
+        for (i = 0; i < 3; i++)
+        {
+            if (arg1->mKindF0[3 + i] == 0)
+            {
+                CopyTurn1D47F0(arg0, arg1, n, i, a);
+                n++;
+            }
+        }
+        GetColumn1D47F0(arg0->mUsed90, 0, a);
+        GetColumn1D47F0(arg0->mUsed90, 1, b);
+        VecCross208410(&c, &a, &b);
+        SetColumn1D47F0(arg0->mUsed90, 2, c);
+    }
+    else
+        arg0->mUsed90 = 0;
+}

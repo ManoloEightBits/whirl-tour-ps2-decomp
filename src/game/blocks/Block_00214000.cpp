@@ -175,7 +175,7 @@ void func_00214268(const char *arg0, const char *arg1, void *arg2)
 }
 
 extern "C" void TriangleNormal2141E8__FPCcT0Pv(const void *, const void *, void *);
-extern "C" void VecNormalize208288__FP5Vec3f(void *);
+extern "C" int VecNormalize208288__FP5Vec3f(void *);
 extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(const char *, const void *, void *);
 extern "C" void CacheDotRows1FDFF0__FPCcPCvPv(const char *, const void *, void *);
 extern "C" f32 PointEdgeDistanceSq2137E8__FPCfPiPUs(const f32 *, int, u16 *);
@@ -791,7 +791,11 @@ int ClosestPointToTriangle214958(char **arg0, char *arg1, const f32 *arg2, char 
 }
 
 extern "C" f32 sqrtf(f32);
-extern "C" int func_00216A38(char **, char *, char *, char *, char *);
+extern "C" int ClosestPointEdgePair216A38(char **, char *, char *, char *, char *);
+
+struct EdgePair214ED8 { char pad00[0x70]; };
+extern "C" void __14EdgePair212C00PUsT1P10Side212C00T3(void *, char *, char *, char *, char *);
+extern "C" int NearestPointsOfEdges212FB0__FP14EdgePair212C00Pf(void *, f32 *);
 
 // The pair of features that a search works on. The two ends are in mEnd; mCurrent is the one that counts as the first.
 struct Pair215F98
@@ -916,7 +920,7 @@ far:
         return ClosestPointPair215F98(arg0, pick, kept, pickSide, keptSide);
     }
     (*(Pair215F98 **)arg0)->Choose(keptSide);
-    return func_00216A38(arg0, kept, pick, keptSide, pickSide);
+    return ClosestPointEdgePair216A38(arg0, kept, pick, keptSide, pickSide);
 }
 
 extern "C" int ClosestPointPair215F98__FPPcPcN31(int, int, int, int, UnkArg217368 *);
@@ -932,12 +936,150 @@ int ClosestPointAndEdge2175A0(int arg0, int arg1, int arg2, int arg3, UnkArg2173
         return ClosestPointPair215F98__FPPcPcN31(arg0, arg1, arg2, arg3, arg4);
     if (along[1] < 0.0f)
         return ClosestPointPair215F98__FPPcPcN31(arg0, arg1, arg2 + *(int *)((char *)data_0027C0D8 + (arg2 & 0xC)), arg3, arg4);
-    return func_00216A38((char **)arg0, (char *)arg1, (char *)arg2, (char *)arg3, (char *)arg4);
+    return ClosestPointEdgePair216A38((char **)arg0, (char *)arg1, (char *)arg2, (char *)arg3, (char *)arg4);
 }
 
-struct EdgePair214ED8 { char pad00[0x70]; };
-extern "C" void __14EdgePair212C00PUsT1P10Side212C00T3(void *, char *, char *, char *, char *);
-extern "C" int NearestPointsOfEdges212FB0__FP14EdgePair212C00Pf(void *, f32 *);
+extern "C" void func_00209E08__FPfPCv(void *, const void *);
+
+// As func_00217368: goes on with the triangle when the point is over it, or else with its nearest edge.
+static inline int ToTriangle216A38(char **arg0, char *arg1, char *arg2, char *arg3, char *arg4)
+{
+    VuVec at;
+    int side[4];
+    TransformPointToOther213FA8__FPCUsPcT1Pv(arg1, arg3, arg4, &at);
+    ProjectOnTriangle212A70(*(int *)(arg4 + 4), (int)arg2, &at.x, side);
+    if ((side[0] | side[1] | side[2]) >= 0)
+        return ClosestPointToTriangle214958(arg0, arg1, &at.x, arg2, arg3, arg4);
+    f32 best = 1e20f;
+    char *pick = 0;
+    char *e = arg2;
+    for (int i = 2; i >= 0; i--)
+    {
+        f32 dist = PointEdgeDistanceSq2137E8__FPCfPiPUs(&at.x, *(int *)(arg4 + 4), (u16 *)e);
+        if (dist < best)
+        {
+            best = dist;
+            pick = e;
+        }
+        e = Next216568(e);
+    }
+    return ClosestPointAndEdge2175A0((int)arg0, (int)arg1, (int)pick, (int)arg3, (UnkArg217368 *)arg4);
+}
+
+// Closest feature of a point of a mesh and an edge of another: goes on with one of the two triangles of the edge when the point
+// is over it, reports a point inside the mesh, or stores the distance and the direction to the edge. Then it walks the edges
+// that leave the point and goes on with the one that comes nearest to the other edge, or keeps this pair when none does.
+extern "C" int ClosestPointEdgePair216A38(char **arg0, char *arg1, char *arg2, char *arg3, char *arg4)
+{
+    if (--*(int *)((char *)arg0 + 4) < 0)
+    {
+        if (func_001D08E0(arg0, 0, (int)arg1, 1, arg2) != 0)
+            return 2;
+    }
+    VuVec at, dir, rel, first, second, n1, n2;
+    f32 over[4];
+    f32 s1[4], s2[4];
+    TransformPointToOther213FA8__FPCUsPcT1Pv(arg1, arg3, arg4, &at);
+    const f32 *p = Point216568(arg4, arg2);
+    const f32 *q = Point216568(arg4, Next216568(arg2));
+    const f32 *a = Point216568(arg4, Prev215BF0(arg2));
+    const f32 *b = Point216568(arg4, Prev215BF0(Twin215BF0(arg2)));
+    Sub216568(&dir, q, p);
+    Sub216568(&rel, &at.x, p);
+    Sub216568(&first, a, p);
+    Sub216568(&second, b, p);
+    VecCross208410(&n1, &dir, &first);
+    VecCross208410(&n2, &second, &dir);
+    over[0] = Dot216568(&rel, &n1);
+    over[1] = Dot216568(&rel, &n2);
+    ProjectOnTriangle212A70(*(int *)(arg4 + 4), (int)arg2, &at.x, (int *)s1);
+    ProjectOnTriangle212A70(*(int *)(arg4 + 4), (int)Twin215BF0(arg2), &at.x, (int *)s2);
+    if (s1[0] > 0.0f)
+    {
+        if (s2[0] > 0.0f && over[1] > 0.0f)
+            return ToTriangle216A38(arg0, arg1, Twin215BF0(arg2), arg3, arg4);
+        return ToTriangle216A38(arg0, arg1, arg2, arg3, arg4);
+    }
+    if (s2[0] > 0.0f)
+        return ToTriangle216A38(arg0, arg1, Twin215BF0(arg2), arg3, arg4);
+    if (over[0] < 0.0f && over[1] < 0.0f)
+    {
+        char *res = *(char **)(arg3 + 0x10);
+        *(char **)(res + 0x14) = arg1;
+        *(s16 *)(res + 0x1A) = 0;
+        char *other = *(char **)(arg4 + 0x10);
+        *(char **)(other + 0x14) = arg2;
+        *(s16 *)(other + 0x1A) = 5;
+        VuCopy((char *)arg0 + 0x10, &at);
+        return 3;
+    }
+    VuVec c, v;
+    VecCross208410(&c, &dir, &rel);
+    f32 inv = 1.0f / (dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+    f32 dist = (c.x * c.x + c.y * c.y + c.z * c.z) * inv;
+    if (dist > 1e-10f)
+    {
+        f32 k = InvSqrt208110__Ff(dist);
+        *(f32 *)(*arg0 + 0x54) = dist * k - *(f32 *)(*arg0 + 0x50);
+        VecCross208410(&c, &dir, &c);
+        CacheDotRows1FDFF0__FPCcPCvPv(*(char **)(arg4 + 8), &c, &c);
+        VuScale(*arg0 + 0x60, &c, -k * inv);
+    }
+    else
+    {
+        *(f32 *)(*arg0 + 0x54) = -*(f32 *)(*arg0 + 0x50);
+        func_00209E08__FPfPCv(&v, &dir);
+        VecNormalize208288__FP5Vec3f(&v);
+        VuCopy(*arg0 + 0x60, &v);
+    }
+    Sub216568(&v, (f32 *)(*(char **)(arg3 + 8) + 0x60), (f32 *)(*(char **)(arg4 + 8) + 0x60));
+    char *o = *arg0;
+    f32 *w = (f32 *)(o + 0x60);
+    *(f32 *)(o + 0x58) = v.x * w[0] + v.y * w[1] + v.z * w[2];
+    CacheRowsMulVec1FDFA0__FPCcPCvPv(*(char **)(arg3 + 8), &c, &c);
+    f32 most = dist * 1e-06f;
+    char *pick = 0;
+    const f32 *from = Point216568(arg3, arg1);
+    char *stop = Prev215BF0(arg1);
+    char *e = Prev215BF0(Twin215BF0(stop));
+    while (1)
+    {
+        const f32 *to = Point216568(arg3, e);
+        Sub216568(&v, to, from);
+        f32 way = v.x * c.x + v.y * c.y + v.z * c.z;
+        if (way > 0.0f)
+        {
+            f32 slope = way * InvSqrt208100__Ff(v.x * v.x + v.y * v.y + v.z * v.z);
+            if (slope > most)
+            {
+                most = slope;
+                pick = e;
+            }
+        }
+        if (e == stop)
+            break;
+        e = Prev215BF0(Twin215BF0(e));
+    }
+    while (pick != 0)
+    {
+        if (most < 0.003f)
+        {
+            EdgePair214ED8 pair;
+            __14EdgePair212C00PUsT1P10Side212C00T3(&pair, arg2, pick, arg4, arg3);
+            if (NearestPointsOfEdges212FB0__FP14EdgePair212C00Pf(&pair, &v.x) == 0 || v.z < 0.0f)
+                break;
+        }
+        return ClosestEdgePair214ED8(arg0, pick, arg2, arg3, arg4);
+    }
+    char *res = *(char **)(arg3 + 0x10);
+    *(char **)(res + 0x14) = arg1;
+    *(s16 *)(res + 0x1A) = 0;
+    char *other = *(char **)(arg4 + 0x10);
+    *(char **)(other + 0x14) = arg2;
+    *(s16 *)(other + 0x1A) = 1;
+    return 1;
+}
+
 extern "C" int func_00215350(char **, char *, char *, void *, f32 *, char *, char *);
 
 // Closest features of two edges: both edges when they pass each other, or an end of one of them with the other or with an end of it.

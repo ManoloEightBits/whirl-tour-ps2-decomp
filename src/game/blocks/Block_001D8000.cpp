@@ -2112,7 +2112,7 @@ void RestartClock1DAE18(char *arg0)
 
 extern "C" void InitCore1D7800__FPcT0(void *, void *);
 extern "C" void func_001F0828__Fiii(void *, void *, void *);
-extern "C" void func_00223670(void *, void *, void *);
+extern "C" void StepCore223670__FPPcP10Step223670P9Vec223670(void *, void *, void *);
 
 struct Empty1D9DC0 { int a; Empty1D9DC0() {} };
 
@@ -2150,7 +2150,7 @@ static inline void *InitMerged1D9DC0(char *self, char *a, char *b)
     func_001F0828__Fiii(self, a, b);
     Step1D9DC0 step(*(char **)(self + 0xC));
     void *core = self;
-    func_00223670(&core, &step, 0);
+    StepCore223670__FPPcP10Step223670P9Vec223670(&core, &step, 0);
     return self;
 }
 
@@ -2335,7 +2335,7 @@ extern "C" void Push1D9900__15UnkHolder1D9900i(void *, void *);
 extern "C" void MergeCores1EFCF0__FPv(void *);
 extern "C" void func_001D9788__FPcPCf(void *, const void *);
 extern "C" void ActivateCore1D73A8__FPc(void *);
-extern "C" void func_00223670(void *, void *, void *);
+extern "C" void StepCore223670__FPPcP10Step223670P9Vec223670(void *, void *, void *);
 extern "C" void RunDueEvents224860(void *, void *);
 
 struct Time1DAF78
@@ -2455,7 +2455,7 @@ extern "C" void JoinObjects1DAF78(char *env, UnkObjects1DAF78 *arg1)
         ActivateCore1D73A8__FPc(core);
         void *cores = core;
         List1DAF78 list;
-        func_00223670(&cores, &step, &list);
+        StepCore223670__FPPcP10Step223670P9Vec223670(&cores, &step, &list);
         RunDueEvents224860(env, &list);
     }
     for (i = 0; i < count; i++)

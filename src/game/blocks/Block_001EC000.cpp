@@ -1379,7 +1379,7 @@ void FillContactInfo1ED8F0(void *self, void *out)
 
 extern "C" void func_001D9B50__FPc(void *);
 extern "C" void func_001D9FC8__FPv(void *);
-extern "C" void func_00223670(void *, void *, void *);
+extern "C" void StepCore223670__FPPcP10Step223670P9Vec223670(void *, void *, void *);
 extern "C" void RunAllDueEvents2243F0(void *, void *);
 extern "C" void ActionFree20A0E8__FPv(void *);
 
@@ -1489,7 +1489,7 @@ void FinishCores1EE940(void *self)
             {
                 Step1EE940 step(arg0->mEnv00, dt);
                 void *cores = core;
-                func_00223670(&cores, &step, &list);
+                StepCore223670__FPPcP10Step223670P9Vec223670(&cores, &step, &list);
                 *(int *)(core + 0x1C4) = 0;
                 ClearFlags1EE940((int)core, arg0->mSystem20);
             }
@@ -1736,7 +1736,6 @@ extern "C" void PushSide1EED38(UnkPush1EED38 *arg0, const void *push, int side)
 
 extern "C" int func_001EEBB8__Fi(void *);
 extern "C" void func_001EE408__FPcT0(void *, void *);
-extern "C" void func_001EC270(void *, void *, int, int, f32);
 
 static inline f32 Cos1EDB18(f32 x)
 {
@@ -1745,6 +1744,178 @@ static inline f32 Cos1EDB18(f32 x)
     f32 s = a * a;
     return one - s * 0.5f + s * 0.041666668f * s;
 }
+
+extern "C" void PushApart1EC270(char *, char **, int, int, f32);
+
+#ifdef NON_MATCHING
+extern "C" f32 data_0027B850;
+extern "C" void PushToSpeed1EBDA8(void *, const void *, int);
+extern "C" void UndoPush1EBC88(void *);
+extern "C" void func_001EB9A8__FPc(void *);
+
+struct Limits1EC270
+{
+    int field_0x0;
+    virtual void Slot0(void *arg0, void *arg1, f32 *arg2);
+    virtual void Slot1(void *arg0, void *arg1, f32 *arg2);
+};
+
+static inline void SumXyz1EC270(VuVec *d, const VuVec *a, const VuVec *b)
+{
+    f32 x = a->x + b->x;
+    f32 y = a->y + b->y;
+    f32 z = a->z + b->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+static inline void Clamp1EC270(f32 *v, f32 most)
+{
+    if (*v > most)
+        *v = most;
+    else if (*v < -most)
+        *v = -most;
+}
+
+// Keeps a turn speed under the limits of the axes of a core or of its environment, and a speed under the latter's.
+static inline void LimitSpeeds1EC270(char *core, f32 *turn, f32 *speed)
+{
+    char *env = *(char **)(core + 0xC);
+    f32 *most = *(f32 **)(env + 0x24);
+    if (*(f32 **)(core + 0x58) != 0)
+    {
+        Clamp1EC270(&turn[0], (*(f32 **)(core + 0x58))[0]);
+        Clamp1EC270(&turn[1], (*(f32 **)(core + 0x58))[1]);
+        Clamp1EC270(&turn[2], (*(f32 **)(core + 0x58))[2]);
+    }
+    else if (*(void **)(core + 0x10) == 0 || *(f32 *)(core + 8) != 0.0f)
+    {
+        f32 len2 = turn[0] * turn[0] + turn[1] * turn[1] + turn[2] * turn[2];
+        f32 m = most[3] * *(f32 *)(env + 0xB0);
+        if (len2 > m * m)
+            (*(Limits1EC270 **)(env + 0x20))->Slot1(most, core, turn);
+    }
+    if (speed[0] * speed[0] + speed[1] * speed[1] + speed[2] * speed[2] > most[1] * most[1])
+        (*(Limits1EC270 **)(*(char **)(core + 0xC) + 0x20))->Slot0(most, core, speed);
+}
+
+// The speed of the second core seen from the first at the contact (as func_001EEC20).
+static inline void Relative1EC270(char *arg0, VuVec &a, VuVec &b)
+{
+    func_001D8600(*(char **)(arg0 + 0x100), *(void **)(arg0 + 0x108), (f32 *)(arg0 + 0x50), arg0 + 0x30, (f32 *)&a);
+    func_001D8600(*(char **)(arg0 + 0x104), *(void **)(arg0 + 0x10C), (f32 *)(arg0 + 0x60), arg0 + 0x40, (f32 *)&b);
+    SubXyz1EEC20((VuVec *)(arg0 + 0xB0), &b, &a);
+}
+
+static inline f32 Along1EC270(char *arg0)
+{
+    f32 *n = *(f32 **)(arg0 + 0x11C);
+    f32 *v = (f32 *)(arg0 + 0xB0);
+    return n[0] * v[0] + n[1] * v[1] + n[2] * v[2];
+}
+
+// Adds to the speeds of a core their steps, which are over.
+static inline void TakeSteps1EC270(char *core)
+{
+    u8 kind = *(u64 *)core >> 2;
+    *(u8 *)(core + 0x71) = 1 - (kind & 3);
+    SumXyz1EC270((VuVec *)(core + 0x90), (VuVec *)(core + 0x90), (VuVec *)(core + 0xB0));
+    SumXyz1EC270((VuVec *)(core + 0x80), (VuVec *)(core + 0x80), (VuVec *)(core + 0xA0));
+    VuSetZero(core + 0xB0);
+    VuSetZero(core + 0xA0);
+}
+
+// 0x001EC270: the same instructions but one (659 against 658). What is left are saved registers (`arg0` in $s0 where the game has $s5,
+// the addresses of its vectors in $s0 to $s4) and the 0.0f of `arg0 + 0x18`, which the game keeps in $f22. Tried: the order of the first
+// statements, the group ended at each later statement, the vectors in the function or in the inline and the zero as a variable.
+// Pushes the two cores of a contact until they part: small pushes while they close, then one of the size that is left.
+extern "C" void PushApart1EC270(char *arg0, char **arg1, int arg2, int arg3, f32 speed)
+{
+    VuVec spare, a, b;
+    *(f32 *)arg0 = (data_0027B850 + speed) * 1.2f;
+    f32 count = (f32)arg3;
+    f32 keep = 1.0f - 1.0f / (count * 0.5f + 1.0f) * (1.0f - *(f32 *)(arg0 + 0x110));
+    *(int *)(arg0 + 0xC) = arg2;
+    arg1[0] = *(char **)(arg0 + 0x100);
+    arg1[1] = *(char **)(arg0 + 0x104);
+    char *stats = *(char **)(*(char **)(arg0 + 0x100) + 0xC) + 0x34;
+    (*(int *)(stats + 0x18))++;
+    *(char **)(arg0 + 0x1C) = *(char **)(arg0 + 0x100) + 0x100;
+    *(char **)(arg0 + 0x20) = *(char **)(arg0 + 0x104) + 0x100;
+    f32 wanted = 0.0f;
+    do
+    {
+        SumXyz1EC270((VuVec *)(arg0 + 0x30), (VuVec *)(*(char **)(arg0 + 0x100) + 0xA0), (VuVec *)(*(char **)(arg0 + 0x100) + 0x80));
+        SumXyz1EC270((VuVec *)(arg0 + 0x50), (VuVec *)(*(char **)(arg0 + 0x100) + 0xB0), (VuVec *)(*(char **)(arg0 + 0x100) + 0x90));
+        SumXyz1EC270((VuVec *)(arg0 + 0x40), (VuVec *)(*(char **)(arg0 + 0x104) + 0xA0), (VuVec *)(*(char **)(arg0 + 0x104) + 0x80));
+        SumXyz1EC270((VuVec *)(arg0 + 0x60), (VuVec *)(*(char **)(arg0 + 0x104) + 0xB0), (VuVec *)(*(char **)(arg0 + 0x104) + 0x90));
+        *(f32 *)(arg0 + 0x18) = wanted;
+        Relative1EC270(arg0, a, b);
+        VuCopy(*(void **)(arg0 + 0x120), arg0 + 0xB0);
+    } while (0);
+    f32 step = func_001ED228(arg0) * 0.1f;
+    int times = 0;
+    f32 *n = *(f32 **)(arg0 + 0x11C);
+    f32 *v = (f32 *)(arg0 + 0xB0);
+    if (v[0] * n[0] + v[1] * n[1] + v[2] * n[2] > -0.0001f)
+    {
+        VuVec &back = a;
+        f32 x = -n[0];
+        f32 y = -n[1];
+        f32 z = -n[2];
+        back.x = x;
+        back.y = y;
+        back.z = z;
+        PushToSpeed1EBDA8(arg0, &back, 1);
+        if (arg3 > 10)
+            *(int *)(arg0 + 0xC) = 0;
+    }
+    else
+    {
+        func_001EB9A8__FPc(arg0);
+        VuSetZero(arg0 + 0xD0);
+        f32 left = -Along1EC270(arg0);
+        wanted = left * sqrtf(keep) + sqrtf(count) * 0.01f;
+        while (left > 0.0f && times < 100)
+        {
+            PushContactBodies1ED000(arg0, step);
+            times++;
+            Relative1EC270(arg0, a, b);
+            left = -Along1EC270(arg0);
+            func_001EB9A8__FPc(arg0);
+        }
+        wanted += left;
+        VuScale(arg0 + 0xC0, *(void **)(arg0 + 0x11C), -1.0f);
+        if (wanted > 0.0f && times != 100)
+        {
+            f32 push = 0.0f;
+            PushContactBodies1ED000(arg0, 1.0f);
+            Relative1EC270(arg0, a, b);
+            f32 gain = Along1EC270(arg0) + left;
+            if (__builtin_fabsf(gain) > 0.0001f)
+                push = wanted / gain;
+            UndoPush1EBC88(arg0);
+            PushContactBodies1ED000(arg0, push);
+        }
+        PushToSpeed1EBDA8(arg0, arg0 + 0xC0, 0);
+    }
+    LimitSpeeds1EC270(*(char **)(arg0 + 0x100), (f32 *)(arg0 + 0x30), (f32 *)(arg0 + 0x50));
+    LimitSpeeds1EC270(*(char **)(arg0 + 0x104), (f32 *)(arg0 + 0x40), (f32 *)(arg0 + 0x60));
+    RestoreCoreSpeeds1ECCB8(arg0, arg1);
+    if ((*(u8 *)(*(char **)(arg0 + 0x100) + 0x71) | *(u8 *)(*(char **)(arg0 + 0x104) + 0x71)) != 0)
+    {
+        char *all = *(char **)(*(char **)(arg0 + 0x100) + 0xC) + 0x34;
+        (*(int *)(all + 0x30))++;
+        char *core = *(char **)(arg0 + 0x100);
+        TakeSteps1EC270(core);
+        arg1[0] = core;
+        core = *(char **)(arg0 + 0x104);
+        TakeSteps1EC270(core);
+        arg1[1] = core;
+    }
+}
+#endif
 
 struct UnkImpact1EDB18
 {
@@ -1810,5 +1981,5 @@ extern "C" void SolveImpact1EDB18(char *arg0, void *start, void *next, f32 speed
         if (*(u8 *)((char *)next + 0x34) != 0)
             func_001EE408__FPcT0(&s, next);
     }
-    func_001EC270(&s, start, 1, *(s16 *)(arg0 + 0x52), speed);
+    PushApart1EC270((char *)&s, (char **)start, 1, *(s16 *)(arg0 + 0x52), speed);
 }

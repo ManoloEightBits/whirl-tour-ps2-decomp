@@ -1776,3 +1776,14 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **The same few stores written twice, and only the second copy off by one load:** a small inline called twice (`Link1CAF08`, `0x001CAF08`, 9 lines to 0).
 - **A loop over two entries whose value goes down by 0x98:** not one value stored twice but the address of each entry, `base + i * 0x98`; GCC turns
   the loop round (`0x00148C68`, still open by registers).
+- **Only `$v0`/`$v1` differ after a call whose result is not used:** the callee is declared `void` and really returns `int`; look at its definition
+  (`VecNormalize208288__FP5Vec3f`, the last line of `0x00216A38`).
+- **Two tables of three next to each other read as one of six:** `t[3 + n]` instead of a second array makes GCC walk all of them from one base pointer (`0x001D47F0`).
+- **A counter that goes on through several loops:** write the loops in the function and put in the inline only the body, with the counter by value.
+  An inline that returns the counter leaves a copy between loops, and one that takes it by reference keeps it in memory (`0x001D47F0`, 429 lines to 60).
+- **Local vectors `0x10($sp)` apart from the game's in a function with several inlines:** declare the vectors once in the function and pass them by reference to
+  the inlines; the last lines went when the inline that made the third column was written out in place (`0x001D47F0`, 60 lines to 0).
+- **`m[row * 4 + column]` through an inline with `row` and `column`** keeps one index for each row; a pointer to the row does not (`0x001D47F0`).
+- **A pointer copied and both copies kept:** clear the first one after the copy (`was = 0`), or GCC uses one register for the two (`0x00223670`).
+- **A block of address calculations hoisted to the prologue, the game's next to their first use:** a `do { } while (0)` around the statements from the first use to
+  the last one before the next call (`0x001EC270`, 432 lines to 372); then the order of the statements before it (372 to 329).
