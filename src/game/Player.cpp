@@ -13,7 +13,7 @@ void func_00174198(Scooter *, void *);    // 0x00174198
 void func_0011F8F8(void *obj, Vec3f *out);           // 0x0011F8F8
 int SelectNode11F650(void *obj);                        // 0x0011F650
 int func_00175970(Scooter *s, Vec3f *pos, f32 heading);  // 0x00175970
-void func_0011EE30(void *obj, void *p);              // 0x0011EE30
+void FaceCameraAlongMatrix11EE30(void *obj, void *p);              // 0x0011EE30
 void func_0017E2A0(Scooter *s, f32 val);             // 0x0017E2A0
 void func_00172060(Scooter *s);                      // 0x00172060
 void DrawListAddScooter17F288(Scooter *s, void *a, void *b);    // 0x0017F288
@@ -461,7 +461,7 @@ int Player::func_00123488(Vec3f *newPos, f32 heading)
         return 0;
     if (mField28 == NULL)
         return 0;
-    func_0011EE30(mField28, mScooter->GetPtr130());
+    FaceCameraAlongMatrix11EE30(mField28, mScooter->GetPtr130());
     return 1;
 }
 

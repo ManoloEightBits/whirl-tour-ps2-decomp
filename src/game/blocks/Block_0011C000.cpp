@@ -479,18 +479,13 @@ extern "C" f32 FastAtan2_1B1048__Fff(f32, f32);
 extern "C" int GetPhysics70__9ObjCamera(void *);
 extern "C" void func_001918A0__FPvP7Mat4x4fT1(void *);
 
-#ifdef NON_MATCHING
-// 0x0011EE30: 3 of 50 instructions differ: the game loads the two arguments of FastAtan2 before `cam`. Tried: locals
-// for the arguments, `cam` declared later or read in the expression, the order of the declarations.
-void func_0011EE30(char *arg0, const f32 *arg1)
+void FaceCameraAlongMatrix11EE30(char *arg0, const f32 *arg1)
 {
-    char *anim = *(char **)(arg0 + 0x50);
     char *cam = *(char **)(arg0 + 0x6C);
     const f32 *pos = arg1 + 12;
-    do
-    {
-        *(f32 *)(anim + 0x24) = *(f32 *)(cam + 0xD0) + FastAtan2_1B1048__Fff(arg1[8], arg1[10]);
-    } while (0);
+    char *anim = *(char **)(arg0 + 0x50);
+    *(f32 *)(anim + 0x24) = *(f32 *)(cam + 0xD0) + FastAtan2_1B1048__Fff(arg1[8], arg1[10]);
+    do { } while (0);
     f32 *p = (f32 *)(anim + 4);
     p[0] = pos[0];
     p[1] = pos[1];
@@ -507,7 +502,6 @@ void func_0011EE30(char *arg0, const f32 *arg1)
     } while (0);
     func_001F45C0__FiP5Vec4fP5Vec3fi(GetPhysics70__9ObjCamera(arg0), &zero, &v, 0);
 }
-#endif
 
 #include "common/vu0.h"
 

@@ -359,9 +359,7 @@ struct UnkBigint238038
 UnkBigint238038 *func_00237E48(int, int);                  // 0x00237E48
 UnkBigint238038 *func_00237F20(int, UnkBigint238038 *, int, int); // 0x00237F20
 
-#ifdef NON_MATCHING
-// 0x00238038: 22 of 82 words differ ($s0..$s5 register assignment)
-UnkBigint238038 *func_00238038(int reent, const char *s, int nd0, int nd, int y9)
+UnkBigint238038 *BigintFromDigits238038(int reent, const char *s, int nd0, int nd, int y9)
 {
     int k = 0;
     int i = (nd + 8) / 9;
@@ -374,22 +372,26 @@ UnkBigint238038 *func_00238038(int reent, const char *s, int nd0, int nd, int y9
     UnkBigint238038 *b = func_00237E48(reent, k);
     b->mWds14 = y9;
     b->mSign10 = 1;
-    i = 9;
     const char *p;
-    if (9 < nd0)
-    {
-        do { p = s + 9; } while (0);
-        do
-        {
-            b = func_00237F20(reent, b, 10, *p++ - '0');
-            i++;
-        } while (i < nd0);
-        p++;
-    }
-    else
-    {
-        p = s + 10;
-    }
+    i = 9;
+    do {
+        do {
+            if (nd0 > 9)
+            {
+                do { p = s + 9; } while (0);
+                do
+                {
+                    i++;
+                    b = func_00237F20(reent, b, 10, *p++ - '0');
+                } while (i < nd0);
+                p++;
+            }
+            else
+            {
+                p = s + 10;
+            }
+        } while (0);
+    } while (0);
     while (i < nd)
     {
         b = func_00237F20(reent, b, 10, *p++ - '0');
@@ -397,7 +399,6 @@ UnkBigint238038 *func_00238038(int reent, const char *s, int nd0, int nd, int y9
     }
     return b;
 }
-#endif
 
 int DIntr(); // 0x00240AE8
 int EIntr(); // 0x00240B30

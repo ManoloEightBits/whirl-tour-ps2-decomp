@@ -1787,3 +1787,8 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A pointer copied and both copies kept:** clear the first one after the copy (`was = 0`), or GCC uses one register for the two (`0x00223670`).
 - **A block of address calculations hoisted to the prologue, the game's next to their first use:** a `do { } while (0)` around the statements from the first use to
   the last one before the next call (`0x001EC270`, 432 lines to 372); then the order of the statements before it (372 to 329).
+- **`x`, `y`, `z` loaded in one order and stored in another:** three locals in the order of the loads (`y`, `z`, `x`), then the stores, all in one `do { } while (0)`;
+  an empty `do { } while (0)` before the address of the source keeps it out of the prologue (`0x00160138`, from 86 lines to 0, after moving its two normalizations to an inline).
+- **Only the float registers of a `Set(a + d * x, ...)` differ:** read the first sum's base into a local before it (`f32 px = pos->x`, `0x00161978`).
+- **A total that goes down in the register of the product:** the product is the variable that goes down, and the copy is the one kept for later
+  (`rem = n * size; ... total = rem;`), not the other way round (`0x002370E0`, 52 lines to 0).

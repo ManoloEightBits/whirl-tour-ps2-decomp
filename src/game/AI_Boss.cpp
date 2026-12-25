@@ -9,7 +9,7 @@ struct AnimModel
     int Action1B8980(); // 0x0011A4B0
 };
 
-void func_00161978(void *);    // 0x00161978
+void PointAhead161978(void *);    // 0x00161978
 f32 FastAtan2_1B1048(f32, f32);   // 0x001B1048
 int func_0012F258(void *, int); // 0x0012F258
 int GetPlayerScooterPtr8412F280(void *, int); // 0x0012F280
@@ -75,7 +75,7 @@ Vec3f *AI_Boss::GetPosition()
 
 void AI_Boss::Action161978()
 {
-    func_00161978(mObj1E0);
+    PointAhead161978(mObj1E0);
 }
 
 Vec4f *AI_Boss::GetObj1E0Row1()

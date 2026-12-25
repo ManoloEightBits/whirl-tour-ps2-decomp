@@ -1376,18 +1376,17 @@ static inline int ChainHas20ABC8(UnkNode20ABC8 *n, int key)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 0x0020ABC8: 2 of 26 words: the game compares with a copy of arg1 made after the hash. Tried: inlines for the hash, the chain and both, their types, a local copy.
 int HashHas20ABC8(UnkHash20ABC8 *arg0, int arg1)
 {
     for (UnkNode20ABC8 *n = arg0->mSlots0C[Hash20ABC8(arg1) & (arg0->mSize00 - 1)]; n != 0; n = n->mNext00)
     {
-        if (n->mKey0C == arg1)
+        int key = arg1;
+        do { } while (0);
+        if (n->mKey0C == key)
             return 1;
     }
     return 0;
 }
-#endif
 
 struct UnkLink20B378
 {

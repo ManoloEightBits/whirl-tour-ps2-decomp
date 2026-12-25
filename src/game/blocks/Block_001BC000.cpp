@@ -2391,22 +2391,21 @@ struct UnkObj1BD700
     UnkNode1BD700 *mHead18;
 };
 
-#ifdef NON_MATCHING
-void *func_001BD280(ListHead1BD308 *arg0)
+void *TakeFirst1BD280(ListHead1BD308 *arg0)
 {
-    ListNode1BD228 *n = arg0->mHead00;
-    if (n != (ListNode1BD228 *)&arg0->mNull04)
+    for (int gone = 0; gone; gone = 0) ; // the loops that never run keep the head in its own register
+    if (arg0->mHead00 != (ListNode1BD228 *)&arg0->mNull04)
     {
-        ListNode1BD228 *next = n->mNext00;
+        for (int gone = 0; gone; gone = 0) ;
+        ListNode1BD228 *next = arg0->mHead00->mNext00;
+        ListNode1BD228 *n = arg0->mHead00;
         arg0->mHead00 = next;
         next->mPrev04 = (ListNode1BD228 *)arg0;
-        n->mPrev04 = 0;
-        n->mNext00 = 0;
+        n->mNext00 = n->mPrev04 = 0;
         return n;
     }
     return 0;
 }
-#endif
 
 int *GetFirstNode1BD3C8(int **arg0)
 {

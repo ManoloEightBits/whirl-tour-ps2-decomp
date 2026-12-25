@@ -1156,19 +1156,17 @@ int CreateSceneRoot198090(int);
 f32 GetVideoModeField18150AB8();
 int CreatePhysicsEnv115908(f32);
 
-#ifdef NON_MATCHING
-// 0x00136910: 2 of 85 differ: one store one place away. Tried every place for it and the do/while groups at the end.
-void *func_00136910(int arg0)
+void *CreateGlobeScene136910(int arg0)
 {
     char *v0 = (char *)func_001BC9D0__FPvi((int)&func_00136628, 0x74);
-    char *s0 = 0;
+    char *s0;
+    s0 = 0;
     if (v0)
     {
         SetNodeKey1BCD80(v0, 0xBB8);
         s0 = *(char **)(v0 + 0x14);
         *(int *)(s0 + 0x0) = arg0;
-        *(int *)(s0 + 0x4) = 0;
-        *(int *)(s0 + 0x8) = 0;
+        *(int *)(s0 + 0x8) = *(int *)(s0 + 0x4) = 0;
         SplitWholeAndFraction1BDE60__Fi(s0 + 0xC, 0.0f);
         do { *(f32 *)(s0 + 0x14) = 0.016666668f; } while (0);
         *(int *)(s0 + 0x24) = 0;
@@ -1183,13 +1181,12 @@ void *func_00136910(int arg0)
         v[0] = zero;
         *(int *)(s0 + 0x34) = 0;
         *(int *)(s0 + 0x20) = *(int *)(s0 + 0x38) = 0;
-        v[5] = zero;
         v[2] = v[1] = zero;
         v[4] = zero;
-        *(int *)(s0 + 0x3C) = 0;
         v[3] = zero;
-        *(int *)(s0 + 0x5C) = 0;
-        *(int *)(s0 + 0x60) = 0;
+        v[5] = zero;
+        *(int *)(s0 + 0x3C) = 0;
+        *(int *)(s0 + 0x60) = *(int *)(s0 + 0x5C) = 0;
         *(f32 *)(s0 + 0x58) = zero;
         *(int *)(s0 + 0x64) = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | ls_globe"));
         *(int *)(s0 + 0x68) = FindResourceOfType3_1262E0(HashStringCRC32("mesh | data | ls_ring"));
@@ -1206,7 +1203,6 @@ void *func_00136910(int arg0)
     }
     return s0;
 }
-#endif
 
 struct UnkObj134EB0
 {

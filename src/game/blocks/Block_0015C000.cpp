@@ -1160,7 +1160,7 @@ void func_0015C1C8(char *arg0)
 }
 
 #include "common/cpu_count.h"
-extern "C" void func_00160138__FPc(char *);
+extern "C" void TurnSideDirections160138__FPc(char *);
 extern "C" void func_00160308__FP12UnkObj161708(char *);
 extern "C" void func_00160778__FPc(char *);
 extern "C" void Vec3Normalize1B50D8__FP5Vec3f(Vec3f *);
@@ -1263,7 +1263,7 @@ int func_0015F8C8(char *arg0, int arg1, int arg2)
                 *(u8 *)(arg0 + 0x20) = 3;
                 break;
             case 3:
-                func_00160138__FPc(arg0);
+                TurnSideDirections160138__FPc(arg0);
                 *(u8 *)(arg0 + 0x20) = 4;
                 break;
             case 4:

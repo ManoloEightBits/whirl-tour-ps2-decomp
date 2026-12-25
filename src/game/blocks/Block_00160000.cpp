@@ -771,56 +771,56 @@ void func_00160ED8(int arg0, Vec3f *arg1)
 extern "C" void QuatFromAxisAngle1B48C8__FPfT0(void *, void *);
 extern "C" void func_001B4820(void *, void *, void *);
 
-#ifdef NON_MATCHING
-// 0x00160138: 86 of 115 words differ
-void func_00160138(char *arg0)
+static inline void Normalize160138(Vec3f *v)
 {
-    f32 sp0[4];
-    f32 sp10[4];
-    Vec3f *v0 = (Vec3f *)(arg0 + 0x70);
-    Vec3f *s4 = (Vec3f *)(arg0 + 0xB4);
-    s4->x = v0->x;
-    s4->y = v0->y;
-    s4->z = v0->z;
-    Vec3f *s2 = (Vec3f *)(arg0 + 0x60);
-    sp0[1] = s2->y;
-    sp0[0] = s2->x;
-    sp0[2] = s2->z;
-    sp0[3] = *(f32 *)(*(char **)(arg0 + 0x18) + 0x30);
-    QuatFromAxisAngle1B48C8__FPfT0(sp10, sp0);
-    Vec3f *s1 = (Vec3f *)(arg0 + 0xC0);
-    func_001B4820(sp10, s4, s1);
-    f32 x = s1->x;
-    f32 y = s1->y;
-    f32 z = s1->z;
-    f32 len = sqrtf(x * x + y * y + z * z);
+    f32 len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (len > 0.00001f)
     {
-        f32 inv = 1.0f / len;
-        s1->x = x * inv;
-        s1->y = s1->y * inv;
-        s1->z = s1->z * inv;
-    }
-    sp0[1] = s2->y;
-    sp0[0] = s2->x;
-    sp0[2] = s2->z;
-    sp0[3] = -*(f32 *)(*(char **)(arg0 + 0x18) + 0x30);
-    Vec3f *s1_2 = (Vec3f *)(arg0 + 0xCC);
-    QuatFromAxisAngle1B48C8__FPfT0(sp10, sp0);
-    func_001B4820(sp10, s4, s1_2);
-    f32 x2 = s1_2->x;
-    f32 y2 = s1_2->y;
-    f32 z2 = s1_2->z;
-    f32 len2 = sqrtf(x2 * x2 + y2 * y2 + z2 * z2);
-    if (len2 > 0.00001f)
-    {
-        f32 inv2 = 1.0f / len2;
-        s1_2->x = x2 * inv2;
-        s1_2->y = s1_2->y * inv2;
-        s1_2->z = s1_2->z * inv2;
+        v->x *= 1.0f / len;
+        v->y *= 1.0f / len;
+        v->z *= 1.0f / len;
     }
 }
-#endif
+
+void TurnSideDirections160138(char *arg0)
+{
+    f32 axis[4];
+    f32 quat[4];
+    Vec3f *side = (Vec3f *)(arg0 + 0x70);
+    Vec3f *from = (Vec3f *)(arg0 + 0xB4);
+    from->x = side->x;
+    from->y = side->y;
+    from->z = side->z;
+    do { } while (0);
+    Vec3f *up = (Vec3f *)(arg0 + 0x60);
+    do {
+        f32 y_ = up->y;
+        f32 z_ = up->z;
+        f32 x_ = up->x;
+        axis[1] = y_;
+        axis[0] = x_;
+        axis[2] = z_;
+    } while (0);
+    do {
+        axis[3] = *(f32 *)(*(char **)(arg0 + 0x18) + 0x30);
+    } while (0);
+    QuatFromAxisAngle1B48C8__FPfT0(quat, axis);
+    Vec3f *left = (Vec3f *)(arg0 + 0xC0);
+    func_001B4820(quat, from, left);
+    Normalize160138(left);
+    do {
+        axis[1] = up->y;
+        axis[0] = up->x;
+        axis[2] = up->z;
+    } while (0);
+    do {
+        axis[3] = -*(f32 *)(*(char **)(arg0 + 0x18) + 0x30);
+    } while (0);
+    QuatFromAxisAngle1B48C8__FPfT0(quat, axis);
+    Vec3f *right = (Vec3f *)(arg0 + 0xCC);
+    func_001B4820(quat, from, right);
+    Normalize160138(right);
+}
 
 struct Mat4x4f_1B3490;
 extern "C" void TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(void *, void *);
@@ -1011,17 +1011,15 @@ UnkGrid163A50 *func_00163A50(UnkGrid163A50 *arg0, UnkArg1622F8 *arg1, UnkDef163A
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x00161978: 12 of 27 differ, all float registers. Tried 24 forms of the sum.
-void func_00161978(char *arg0, Vec3f *arg1, f32 arg2)
+void PointAhead161978(char *arg0, Vec3f *arg1, f32 arg2)
 {
     Vec3f *v = (Vec3f *)(*(char **)(*(char **)(arg0 + 0x100) + 0x24) + 0xB0);
     Vec3f *dir = (Vec3f *)(arg0 + 0x70);
     Vec3f *pos = (Vec3f *)(arg0 + 0x80);
+    f32 px = pos->x;
     f32 d = SPEED_XZ(*v) * arg2;
-    arg1->Set(pos->x + d * dir->x, pos->y + d * dir->y, pos->z + d * dir->z);
+    arg1->Set(px + d * dir->x, pos->y + d * dir->y, pos->z + d * dir->z);
 }
-#endif
 
 extern "C" {
 void glPushMatrix();

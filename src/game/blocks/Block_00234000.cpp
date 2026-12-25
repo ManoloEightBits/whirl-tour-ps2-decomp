@@ -199,37 +199,32 @@ struct UnkFile2370E0
 extern "C" void *memcpy(void *, const void *, u32);
 int func_00230CF0(UnkFile2370E0 *); // 0x00230CF0
 
-#ifdef NON_MATCHING
-// 0x002370E0: 52 of 69 words differ
-u32 func_002370E0(char *arg0, u32 arg1, u32 arg2, UnkFile2370E0 *arg3)
+u32 ReadItems2370E0(char *arg0, u32 arg1, u32 arg2, UnkFile2370E0 *arg3)
 {
-    u32 total = arg2 * arg1;
-    if (total == 0)
+    u32 rem = arg2 * arg1;
+    if (rem == 0)
         return 0;
     int left = arg3->mLeft04;
     if (left < 0)
-    {
-        arg3->mLeft04 = 0;
-        left = 0;
-    }
+        left = arg3->mLeft04 = 0;
+    u32 total = rem;
     char *dst = arg0;
-    u32 rem = total;
-    while ((u32)left < rem)
+    u32 n = left;
+    while (n < rem)
     {
-        rem -= left;
-        do { memcpy(dst, arg3->mPtr00, left); } while (0);
-        dst += left;
-        arg3->mPtr00 += left;
+        memcpy(dst, arg3->mPtr00, n);
+        rem -= n;
+        dst += n;
+        arg3->mPtr00 += n;
         if (func_00230CF0(arg3) != 0)
             return (total - rem) / arg1;
-        left = arg3->mLeft04;
+        n = arg3->mLeft04;
     }
     memcpy(dst, arg3->mPtr00, rem);
     arg3->mLeft04 -= rem;
     arg3->mPtr00 += rem;
     return arg2;
 }
-#endif
 
 extern "C" int strcmp(const char *, const char *);
 
