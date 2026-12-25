@@ -2082,3 +2082,95 @@ void UpdateAnim1B8408(UnkModel1B8408 *arg0, f32 dt, f32 speed)
     }
 }
 #endif
+
+extern "C" {
+u32 GetCount62__12ModelData1B7(void *);
+u8 GetCount60__12ModelData1B7(void *);
+void *GetSelf__12ModelData1B7(void *);
+int GetField64__12ModelData1B7(void *);
+void *GetField3C__13AnimPlayer1B8(void *);
+int GetField40__13AnimPlayer1B8(void *);
+int SkelGetCount02_1B6958__FPvi(void *);
+void Mat4x4Copy1B3900__FPvT0(void *, void *);
+void func_001BA2E0(void);
+void func_001BA388(void);
+void func_001BA460(void);
+void func_001BA510(void);
+}
+
+struct UnkBatch1B9D98
+{
+    char mMat00[0x40];
+    u8 mKind40;
+    int mBones44;
+    int mField48;
+    int mSpace4C;
+    int mSpace50;
+    int mSpace54;
+    int mStep58;
+    void (*mDraw5C)(void);
+    u32 mCount60;
+    u32 mPairs64;
+    int mField68;
+};
+
+static inline void SetBatch1B9D98(UnkBatch1B9D98 *p, int a, int b, int c, int step, void (*draw)(void))
+{
+    p->mSpace4C = a;
+    p->mSpace50 = b;
+    p->mSpace54 = c;
+    p->mStep58 = step;
+    p->mDraw5C = draw;
+}
+
+// Makes the drawing data of a model for an animation: its matrix, its counts and the routine and sizes of its kind.
+UnkBatch1B9D98 *CreateModelBatch1B9D98(void *model, void *anim)
+{
+    u32 count = GetCount62__12ModelData1B7(model);
+    u32 pairs;
+    switch ((u32)GetCount60__12ModelData1B7(model))
+    {
+    default:
+        pairs = count;
+        break;
+    case 0:
+        pairs = count;
+        break;
+    case 1:
+        pairs = count;
+        break;
+    case 2:
+        pairs = (count + 1) >> 1;
+        break;
+    case 3:
+        pairs = (count + 1) >> 1;
+        break;
+    }
+    UnkBatch1B9D98 *p = (UnkBatch1B9D98 *)func_001BD558(0x70, 4);
+    if (p != 0)
+    {
+        Mat4x4Copy1B3900__FPvT0(p, GetSelf__12ModelData1B7(model));
+        p->mKind40 = GetCount60__12ModelData1B7(model);
+        p->mBones44 = SkelGetCount02_1B6958__FPvi(GetField3C__13AnimPlayer1B8(anim));
+        p->mCount60 = count;
+        p->mPairs64 = pairs;
+        p->mField48 = GetField40__13AnimPlayer1B8(anim);
+        p->mField68 = GetField64__12ModelData1B7(model);
+        switch (p->mKind40)
+        {
+        case 0:
+            SetBatch1B9D98(p, 0xFE, 0x7F, 0x7F, 4, func_001BA2E0);
+            break;
+        case 1:
+            SetBatch1B9D98(p, 0xFC, 0x54, 0x7E, 6, func_001BA388);
+            break;
+        case 2:
+            SetBatch1B9D98(p, 0xFF, 0xAA, 0xAA, 3, func_001BA460);
+            break;
+        case 3:
+            SetBatch1B9D98(p, 0xFF, 0x66, 0x99, 5, func_001BA510);
+            break;
+        }
+    }
+    return p;
+}

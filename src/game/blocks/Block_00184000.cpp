@@ -1410,3 +1410,144 @@ void ParseTrackList184668(UnkTrackList184668 *list, char *name, UnkParser1844B0 
         }
     }
 }
+
+struct UnkBest185918
+{
+    f32 mTime00;
+    int mTrick04;
+    int mScore08;
+};
+
+struct UnkHold185918
+{
+    char pad00[0x29C];
+    int mTotal29C;
+    char pad2A0[4];
+    f32 mTime2A4;
+    int mField2A8;
+    int mScore2AC;
+    int mTrick2B0;
+    char pad2B4[0xC];
+    UnkBest185918 mBest2C0;
+    UnkBest185918 mBest2CC;
+    UnkBest185918 mBest2D8;
+    UnkBest185918 mBest2E4;
+};
+
+static inline void Keep185918(UnkHold185918 *p, UnkBest185918 *best)
+{
+    f32 time = p->mTime2A4;
+    if (best->mTime00 < time)
+    {
+        best->mTime00 = time;
+        best->mTrick04 = p->mTrick2B0;
+        best->mScore08 = p->mScore2AC + CalcHoldBonus125718(p->mTime2A4, p->mScore2AC);
+    }
+}
+
+// Ends a trick that is held: keeps it if it is the longest of its kind and adds its bonus to the total.
+void EndHeldTrick185918(UnkHold185918 *arg0)
+{
+    switch (GetTrickField20125968(arg0->mTrick2B0))
+    {
+    case 0:
+    case 1:
+        Keep185918(arg0, &arg0->mBest2CC);
+        break;
+    case 5:
+        Keep185918(arg0, &arg0->mBest2C0);
+        break;
+    case 6:
+        Keep185918(arg0, &arg0->mBest2D8);
+        break;
+    case 8:
+        Keep185918(arg0, &arg0->mBest2E4);
+        break;
+    }
+    arg0->mTotal29C += CalcHoldBonus125718(arg0->mTime2A4, arg0->mScore2AC);
+    arg0->mScore2AC = 0;
+    arg0->mField2A8 = 0;
+}
+
+extern "C" int FindFont1264A8__FPCc(const char *);
+extern "C" char *CreateTextObj198E48__FPvPCcffi(int, const char *, f32, f32, f32);
+extern char data_00265560[];
+extern char data_002655C0[];
+
+struct UnkCombo1862F8
+{
+    void *mBuf00;
+    void *mBuf04;
+    int mField08, mField0C, mField10, mField14, mField18, mField1C, mField20;
+    char pad24[0x10];
+    int mField34;
+    f32 mField38;
+    int mField3C;
+    f32 mField40;
+    int mField44;
+    f32 mField48;
+    int mField4C, mField50;
+    f32 mField54;
+    char pad58[0x30];
+    char *mText88;
+    f32 mPlusWidth8C;
+    char *mStyle90;
+};
+
+// Prepares the text of a combo: its two buffers, its text object and the width of the " + " between tricks.
+UnkCombo1862F8 *InitComboText1862F8(UnkCombo1862F8 *arg0)
+{
+    arg0->mBuf00 = operator new[](0x320);
+    arg0->mField08 = 0;
+    arg0->mField10 = 0;
+    arg0->mBuf04 = operator new[](0x320);
+    arg0->mField0C = 0;
+    arg0->mField14 = 0;
+    arg0->mField18 = 0;
+    arg0->mField34 = 0;
+    arg0->mField38 = 1.0f;
+    arg0->mField3C = 0;
+    arg0->mField40 = 1.0f;
+    arg0->mField44 = 0;
+    arg0->mField48 = 1.0f;
+    arg0->mField4C = 0;
+    arg0->mField50 = 0;
+    arg0->mField54 = 1.0f;
+    arg0->mField1C = 0;
+    arg0->mField20 = 0;
+    arg0->mText88 = CreateTextObj198E48__FPvPCcffi(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
+    if (*(int *)gGameCtx262250 == 5 || ((int *)gGameCtx262250)[7] == 1)
+        arg0->mStyle90 = data_00265560;
+    else
+        arg0->mStyle90 = data_002655C0;
+    ((Vec3f *)(arg0->mText88 + 0x1C))->Set(*(f32 *)(arg0->mStyle90 + 0xC), *(f32 *)(arg0->mStyle90 + 0x10), 1.0f);
+    do { *(const char **)(arg0->mText88 + 0x30) = " + "; } while (0);
+    MeasureText19B138__FP7TextObj(arg0->mText88);
+    arg0->mPlusWidth8C = *(f32 *)(arg0->mText88 + 0x34);
+    return arg0;
+}
+
+extern "C" int func_00126430__Fiii(int, int, u8 **);
+
+// Finds the resources of a name and sorts them by kind: a model (1, 5, 7), a shape (2, 11, 3, 8) and kind 10.
+int FindResourcesByKind184E28(int name, int max, int *out)
+{
+    u8 **list = (u8 **)out;
+    u8 *shape = 0;
+    u8 *model = 0;
+    u8 *other = 0;
+    int count = func_00126430__Fiii(name, max, list);
+    for (int i = 0; i < count; i++)
+    {
+        if (model == 0 && (*list[i] == 1 || *list[i] == 5 || *list[i] == 7))
+            model = list[i];
+        if (shape == 0 && (*list[i] == 2 || *list[i] == 11 || *list[i] == 3 || *list[i] == 8))
+            shape = list[i];
+        if (other == 0)
+            other = *list[i] == 10 ? list[i] : 0;
+    }
+    list[0] = model;
+    list[1] = shape;
+    list[2] = other;
+    return count;
+}

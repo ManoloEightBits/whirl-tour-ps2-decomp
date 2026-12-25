@@ -1371,7 +1371,7 @@ void *InitBossAttackObject101AA0(void *arg0, int parent, int local, int arg3, in
 
 extern "C" void func_001BB348__Fii(int, int);
 void func_00100E40(char *, f32);
-void func_00102488(char *, int *, f32);
+void UpdateAgents102488(char *, int *, f32);
 void func_00102648(char *, int *, f32);
 
 // Advances every object of the list by at most a sixtieth of a second, and frees the ones marked as finished.
@@ -1386,7 +1386,7 @@ void func_00102338(int list, f32 dt)
         else if (dt > step)
             step = 0.016666668f;
         int cycles = (int)(step * *(f32 *)(arg0 + 0x20) * 294912000.0f);
-        func_00102488(arg0, &cycles, dt);
+        UpdateAgents102488(arg0, &cycles, dt);
         func_00102648(arg0, &cycles, dt);
         for (int i = 0; i < (*(DynArray1BB0D0 **)(arg0 + 0x1C))->GetCount(); i++)
         {
@@ -1546,4 +1546,59 @@ void RunGame1006C0()
     CreateWorldDb1276B8(1, table.mWords);
     func_00100928();
     RunForever1006C0(RunMainLoopTurn100B78);
+}
+
+extern "C" void func_00158AC8(void *);
+extern "C" void **ArrayGetElement1BB098__FPvi__FPvi(int, int);
+
+struct UnkAgent102488
+{
+    char pad00[0x1E];
+    u8 mPriority1E;
+    char pad1F;
+    int mState20;
+    f32 mTime24;
+    char pad28[0x74];
+    virtual ~UnkAgent102488();
+    virtual int Think(int cycles, f32 dt);
+    virtual void Update();
+};
+
+// Runs the agents of a list: each gets a share of the cycles left by its priority, and the dead ones are deleted.
+void UpdateAgents102488(char *arg0, int *cycles, f32 dt)
+{
+    int count = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 4));
+    for (int i = 0; i < count; i++)
+    {
+        UnkAgent102488 *agent = (UnkAgent102488 *)*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 4), i);
+        if (agent->mState20 < 0)
+        {
+            func_001BB348__Fii(*(int *)(arg0 + 4), i);
+            i = 0;
+            count = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 4));
+            delete agent;
+        }
+        else
+        {
+            int share = 0;
+            switch (agent->mPriority1E)
+            {
+            case 1:
+            case 4:
+                share = (int)(*cycles * 0.75f) / (count - i);
+                break;
+            case 2:
+                share = *cycles / (count - i);
+                break;
+            }
+            agent->mTime24 += dt;
+            if (share > 0)
+            {
+                func_00158AC8(agent);
+                *cycles -= share - agent->Think(share, agent->mTime24);
+                agent->mTime24 = 0.0f;
+            }
+            agent->Update();
+        }
+    }
 }

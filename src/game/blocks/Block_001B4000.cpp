@@ -1740,3 +1740,58 @@ void *func_001B7938(void *matrix, int count1, int count2, int count3, int count4
     }
     return model;
 }
+
+struct UnkItems1B6728
+{
+    u16 mSize00;
+    u16 mCount02;
+    u8 mSize04;
+    u8 mCount05;
+    u16 mField06;
+    void *mField08;
+    int mField0C;
+    char mItems10[1][0x20];
+};
+
+static inline void InitItems1B6728(UnkItems1B6728 *p, u16 size, u8 more)
+{
+    p->mSize00 = size;
+    p->mSize04 = more;
+    p->mCount02 = 0;
+    p->mCount05 = 0;
+    p->mField0C = 0;
+    p->mField06 = 0;
+    p->mField08 = 0;
+}
+
+static inline UnkItems1B6728 *NewItems1B6728(u16 size, u8 more)
+{
+    int bytes = more * 0x20 + 0x30;
+    int first = (size - 1) * 0x20;
+    UnkItems1B6728 *p = (UnkItems1B6728 *)func_001BD558(first + bytes, 4);
+    if (p != 0)
+        InitItems1B6728(p, size, more);
+    return p;
+}
+
+// Makes a copy of a block of items of 0x20 bytes, with its second list and, if asked, with a new buffer.
+UnkItems1B6728 *CopyItems1B6728(UnkItems1B6728 *arg0, int buffer)
+{
+    UnkItems1B6728 *p = NewItems1B6728(arg0->mSize00, arg0->mSize04);
+    if (p != 0)
+    {
+        p->mCount02 = arg0->mCount02;
+        p->mCount05 = arg0->mCount05;
+        p->mField0C = arg0->mField0C;
+        memcpy(p->mItems10, arg0->mItems10, arg0->mCount02 * 0x20);
+        if (arg0->mCount05 != 0)
+        {
+            int to = p->mSize00 * 0x20 + 0x10;
+            int from = arg0->mSize00 * 0x20 + 0x10;
+            memcpy((char *)p + to, (char *)arg0 + from, arg0->mCount05 * 0x20);
+        }
+        if (buffer)
+            AllocBuffer1B6F98((UnkObj1B6F58 *)p);
+    }
+    return p;
+}

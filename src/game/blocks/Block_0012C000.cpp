@@ -1592,3 +1592,41 @@ void func_0012DE00(int arg0, f32 dt)
     }
 }
 #endif
+
+extern "C" void RemoveElemsInState412EEE0__FPPv(void *);
+extern "C" void MatFromEulerAngles1B4130__FP12UnkMat1B4130fff(void *, f32, f32, f32);
+
+struct UnkItem12ED40
+{
+    char pad00[0x7C];
+    virtual void Slot0();
+    virtual void Slot1(f32 dt);
+};
+
+struct UnkSpin12ED40
+{
+    void *mItems00;
+    char pad04[0xC];
+    char mMat10[0x40];
+    f32 mAngle50;
+};
+
+// Turns the matrix of a group of items and updates each of them.
+void UpdateSpinningItems12ED40(UnkSpin12ED40 *arg0, f32 dt)
+{
+    RemoveElemsInState412EEE0__FPPv(arg0);
+    f32 angle = arg0->mAngle50 + dt * 2.5f;
+    if (angle < 0.0f)
+        angle += 6.2831855f;
+    else if (angle <= 6.2831855f)
+        ;
+    else
+        angle -= 6.2831855f;
+    do
+    {
+        arg0->mAngle50 = angle;
+        MatFromEulerAngles1B4130__FP12UnkMat1B4130fff(arg0->mMat10, angle + 1.5707964f, 0.0f, 1.5707964f);
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mItems00); i++)
+            (*(UnkItem12ED40 **)ArrayGetElement1BB098(arg0->mItems00, i))->Slot1(dt);
+    } while (0);
+}

@@ -1202,3 +1202,42 @@ void Mat4FromAxisAngleAndPos1B3DA0(f32 *arg0, f32 *arg1, Vec3f *arg2)
     arg0[13] = arg2->y;
     arg0[14] = arg2->z;
 }
+
+extern "C" f32 Acos1B1850__Fv(f32);
+extern "C" f32 sqrtf(f32);
+struct UnkQuat1B2FC0
+{
+    f32 x, y, z, w;
+};
+
+// Turns a quaternion into an axis and an angle; without a turn the axis is Y.
+void QuatToAxisAngle1B2FC0(UnkQuat1B2FC0 *out, UnkQuat1B2FC0 *q)
+{
+    if (fabsf_in(q->x) < 0.00001f && fabsf_in(q->y) < 0.00001f && fabsf_in(q->z) < 0.00001f && fabsf_in(q->w) > 0.99999f)
+    {
+        do
+        {
+            out->x = 0.0f;
+            out->y = 1.0f;
+            out->z = 0.0f;
+            out->w = 0.0f;
+        } while (0);
+    }
+    else
+    {
+        f32 scale;
+        f32 half;
+        do
+        {
+            half = Acos1B1850__Fv(q->w);
+            scale = 1.0f / sqrtf(1.0f - q->w * q->w);
+        } while (0);
+        do
+        {
+            out->x = q->x * scale;
+            out->y = q->y * scale;
+            out->z = q->z * scale;
+            out->w = 2.0f * half;
+        } while (0);
+    }
+}

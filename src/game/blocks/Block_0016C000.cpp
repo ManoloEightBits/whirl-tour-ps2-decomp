@@ -213,3 +213,88 @@ char *func_0016F768(char *arg0, char *arg1, UnkKey16F768 *arg2, UnkKey16F768 *ar
     AddControllerToCore1FA148__FP14IVP_ControllerPv(arg0, *(void **)(arg0 + 0xC));
     return arg0;
 }
+
+extern "C" void func_001AFC18__Fiif(void *, int, f32);
+extern "C" f32 EvalCurve1AF368__FPUcPUsii(void *, u16 *, f32 *, void *);
+extern "C" void func_001F45C0__FiP5Vec4fP5Vec3fi(int, void *, void *, int);
+
+struct UnkQuat16F630
+{
+    f32 x, y, z, w;
+};
+
+struct UnkMover16F630
+{
+    char pad00[8];
+    int mCore08;
+    char pad0C[4];
+    void *mPlaceCurve10;
+    void *mTurnCurve14;
+    char pad18[4];
+    Vec3f mPlace1C;
+    UnkQuat16F630 mTurn28;
+    char mAnim38[4];
+    f32 mTime3C;
+};
+
+// Plays the clip of a state; in state 10 it also puts the core where the curves of the clip say.
+void PlayStateClip16F630(UnkMover16F630 *arg0, int state, void *arg2)
+{
+    int clip;
+    switch (state)
+    {
+    default:
+        clip = 5;
+        break;
+    case 8:
+        clip = 0;
+        break;
+    case 11:
+        clip = 1;
+        break;
+    case 12:
+        clip = 2;
+        break;
+    case 13:
+        clip = 3;
+        break;
+    case 10:
+        clip = 4;
+        break;
+    }
+    func_001AFC18__Fiif(arg0->mAnim38, clip, *(f32 *)((char *)arg2 + 8));
+    if (state == 10)
+    {
+        u16 keys[2];
+        Vec4f place;
+        UnkQuat16F630 turn;
+        f32 time = arg0->mTime3C;
+        Vec3f *p = &arg0->mPlace1C;
+        if (arg0->mPlaceCurve10 != 0)
+        {
+            keys[0] = 0;
+            EvalCurve1AF368__FPUcPUsii(arg0->mPlaceCurve10, &keys[0], &time, p);
+        }
+        if (arg0->mTurnCurve14 != 0)
+        {
+            keys[1] = 0;
+            EvalCurve1AF368__FPUcPUsii(arg0->mTurnCurve14, &keys[1], &time, &arg0->mTurn28);
+            do { arg0->mTurn28.w = -arg0->mTurn28.w; } while (0);
+        }
+        f32 x = p->x;
+        f32 y = p->y;
+        f32 z = p->z;
+        place.x = x;
+        place.y = y;
+        place.z = z;
+        f32 qx = arg0->mTurn28.x;
+        f32 qy = arg0->mTurn28.y;
+        f32 qz = arg0->mTurn28.z;
+        f32 qw = arg0->mTurn28.w;
+        turn.x = qx;
+        turn.y = qy;
+        turn.z = qz;
+        turn.w = qw;
+        func_001F45C0__FiP5Vec4fP5Vec3fi(arg0->mCore08, &turn, &place, 0);
+    }
+}

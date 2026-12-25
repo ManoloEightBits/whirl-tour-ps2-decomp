@@ -1113,3 +1113,121 @@ int CreateSaveIconHeader191578(UnkSub190C88 *sub, const char *icon1, const char 
     }
     return (int)save;
 }
+
+extern "C" void DrawText19B758__FPv(void *);
+
+struct UnkLine192350
+{
+    f32 mX00, mY04;
+    int mColor08;
+    int mText0C;
+};
+
+struct UnkText192350
+{
+    char pad00[4];
+    Vec3f mPos04;
+    char pad10[0xC];
+    Vec3f mScale1C;
+    int mColor28;
+    char pad2C[4];
+    int mText30;
+    char pad34[4];
+    f32 mHeight38;
+};
+
+struct UnkLines192350
+{
+    char pad00[8];
+    u32 mCount08;
+    UnkLine192350 *mLines0C;
+    u32 mFirst10;
+    u32 mShown14;
+    UnkText192350 **mTexts18;
+    f32 mTop1C;
+};
+
+// Draws the lines of a list that fit in its window, from the top down, with the text objects of the window in turn.
+void DrawVisibleLines192350(UnkLines192350 *arg0)
+{
+    f32 y = arg0->mTop1C;
+    if (arg0->mFirst10 < arg0->mCount08)
+    {
+        u32 end = arg0->mFirst10 + arg0->mShown14;
+        u32 i = arg0->mFirst10;
+        if (end > arg0->mCount08)
+            end = arg0->mCount08;
+        for (; i < end; i++)
+        {
+            UnkLine192350 *line = &arg0->mLines0C[i];
+            UnkText192350 *text = arg0->mTexts18[i % arg0->mShown14];
+            do
+            {
+            text->mText30 = line->mText0C;
+            text->mColor28 = line->mColor08;
+            } while (0);
+            text->mScale1C.Set(line->mX00, line->mY04, 1.0f);
+            text->mPos04.Set(500.0f, y, 0.0f);
+            DrawText19B758__FPv(text);
+            y -= text->mHeight38;
+        }
+    }
+}
+
+extern "C" f32 Cos1B19E8__Ff(f32);
+extern "C" f32 Sin1B1910__Ff(f32);
+
+struct UnkCamera191FD0
+{
+    char pad00[0x2C];
+    f32 mNear2C;
+    f32 mFar30;
+    f32 mAngle34;
+    f32 mAspect38;
+};
+
+// Builds the perspective matrix of a camera and returns the scale that turns its depth into 16 bits.
+int MakePerspective191FD0(UnkCamera191FD0 *arg0, f32 (*mat)[4])
+{
+    f32 nearZ = arg0->mNear2C;
+    f32 half = arg0->mAngle34 * 0.008726647f;
+    f32 farZ = arg0->mFar30;
+    f32 c = Cos1B19E8__Ff(half);
+    f32 cot = c / Sin1B1910__Ff(half);
+    f32 inv = 1.0f / (nearZ - farZ);
+    do
+    {
+        mat[0][0] = cot / arg0->mAspect38;
+        mat[0][1] = 0.0f;
+        mat[0][2] = 0.0f;
+        mat[0][3] = 0.0f;
+    } while (0);
+    do
+    {
+        mat[1][0] = 0.0f;
+        mat[1][1] = cot;
+        mat[1][2] = 0.0f;
+        mat[1][3] = 0.0f;
+    } while (0);
+    do
+    {
+        mat[2][0] = 0.0f;
+        mat[2][1] = 0.0f;
+        mat[2][2] = inv * (nearZ + farZ);
+        mat[2][3] = -1.0f;
+    } while (0);
+    do
+    {
+        mat[3][0] = 0.0f;
+        mat[3][1] = 0.0f;
+        mat[3][2] = 2.0f * inv * nearZ * farZ;
+        mat[3][3] = 0.0f;
+    } while (0);
+    f32 sum = arg0->mNear2C + arg0->mFar30;
+    if (sum <= 2.0f)
+        return 0xFFFF;
+    int scale = (int)(131072.0f / sum) & 0xFFFF;
+    if ((f32)scale <= mat[0][1])
+        scale = 1;
+    return scale;
+}

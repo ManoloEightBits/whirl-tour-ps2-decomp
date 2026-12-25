@@ -1792,3 +1792,11 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **Only the float registers of a `Set(a + d * x, ...)` differ:** read the first sum's base into a local before it (`f32 px = pos->x`, `0x00161978`).
 - **A total that goes down in the register of the product:** the product is the variable that goes down, and the copy is the one kept for later
   (`rem = n * size; ... total = rem;`), not the other way round (`0x002370E0`, 52 lines to 0).
+- **`switch` whose tests come as 1, 0, 2, 3 with a jump to the end after them:** one `case` with its own statement for each value (`case 0` and `case 1` apart, each with
+  `pairs = count`), and `default` first; two `case` labels together, or an `if` with `||`, become a range test (`0x001B9D98`, 27 lines to 0).
+- **Only the float register of a `neg.s` after a call differs (`$f1`, ours `$f0`):** the callee returns `f32` although its result is not used (`0x0016F630`, 3 lines to 0).
+- **Two offsets worked out before the addresses (`addiu` of each, then `addu`):** a local for each offset, `to = n * 0x20 + 0x10`, then `(char *)p + to` (`0x001B6728`).
+- **Matrix stores in the order of the rows, ours mixed:** a `do { } while (0)` for each row, not one around all (`0x00191FD0`, 49 lines to 0).
+- **Three pointers in the wrong saved registers after a loop that fills them:** the order of the stores that use them at the end, here `list[2]` last, with the
+  three set to 0 before the call (`0x00184E28`, 15 lines to 0).
+- **A local array of a function that lands before a big struct in the stack:** the part that uses it is an inline with the array inside (`0x0014F4B0`, 20 lines to 3).

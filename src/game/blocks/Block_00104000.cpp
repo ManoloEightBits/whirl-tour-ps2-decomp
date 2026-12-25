@@ -1016,3 +1016,46 @@ void func_00107A20(char *arg0)
         *(int *)(arg0 + 0x20) |= 0x4000;
 }
 #endif
+
+extern char data_00281740[]; // vtable of AI_Pedestrian
+extern "C" void func_00106A20__FP12UnkObj106A20iiii(void *, int, int, int, int);
+extern "C" void Mat4x4Identity1B38D0__FPv(void *);
+extern "C" void Mat4x4RotY1B4010__FP14Mat4x4f_1B4010f(void *, f32);
+extern "C" void func_00103750__FPci(void *, int);
+
+struct UnkMat106918
+{
+    f32 m[3][4];
+    f32 x, y, z, w;
+};
+
+struct UnkAgent106918
+{
+    char pad00[0x20];
+    int mFlags20;
+    char pad24[0x78];
+    char *mVtable9C;
+    char padA0[0x30];
+    UnkMat106918 mMatD0;
+};
+
+// Constructor of a pedestrian (vtable of AI_Pedestrian): its fields, its matrix from an angle and a place, and its state.
+UnkAgent106918 *InitPedestrian106918(UnkAgent106918 *arg0, int arg1, int arg2, int state, int arg4, int arg5, Vec3f *place, f32 angle)
+{
+    AIAgentInit158D88__FP12UnkObj158D88iSc(arg0, arg4, 3);
+    arg0->mVtable9C = data_00281740;
+    func_00106A20__FP12UnkObj106A20iiii(arg0, arg1, arg2, arg4, arg5);
+    UnkMat106918 *mat = &arg0->mMatD0;
+    arg0->mFlags20 = 0x200010;
+    Mat4x4Identity1B38D0__FPv(mat);
+    Mat4x4RotY1B4010__FP14Mat4x4f_1B4010f(mat, angle);
+    do
+    {
+        mat->x = place->x;
+        mat->y = place->y;
+        mat->z = place->z;
+        mat->w = 1.0f;
+    } while (0);
+    func_00103750__FPci(arg0, state);
+    return arg0;
+}

@@ -777,7 +777,7 @@ void func_0014EAA8(UnkObj14EAA8 *arg0, UnkBlob14EAA8 *arg1)
 }
 #endif
 
-int func_00184E28(int, int, int *); // 0x00184E28
+int FindResourcesByKind184E28(int, int, int *); // 0x00184E28
 int func_0018BE68(int, int, int);   // 0x0018BE68
 
 int func_0014F0C0(int arg0)
@@ -786,7 +786,7 @@ int func_0014F0C0(int arg0)
     int r;
     memset(sp, 0, 0xC);
     r = 0;
-    if (func_00184E28(arg0, 3, sp) != 0)
+    if (FindResourcesByKind184E28(arg0, 3, sp) != 0)
         r = func_0018BE68(sp[0], sp[1], sp[2]);
     return r;
 }
@@ -1046,7 +1046,7 @@ void func_001F1E40(int, int);
 void RefreshObjectCore1F3470__FP22IVP_Real_Object_Fields(int);
 void AddNameTableEntry126620__Fiiii(int, UnkObj14F298 *, int *, int);
 }
-int func_00184E28(int, int, int *);
+int FindResourcesByKind184E28(int, int, int *);
 void KeepObjectAwake1F48A0(int);
 
 UnkObj14F298 *func_0014F298(UnkMgr14F298 *arg0, int *arg1, int arg2)
@@ -1059,7 +1059,7 @@ UnkObj14F298 *func_0014F298(UnkMgr14F298 *arg0, int *arg1, int arg2)
         int phys = 0;
         int field68 = obj->mField68;
         memset(sp, 0, 0xC);
-        if (func_00184E28(*arg1, 3, sp) != 0)
+        if (FindResourcesByKind184E28(*arg1, 3, sp) != 0)
         {
             phys = func_0016F768(__builtin_new(0x58), field68, sp[0], sp[1], sp[2]);
             func_0016F8D0__FPv(phys, 0);
@@ -1127,7 +1127,7 @@ UnkObj14F298 *func_0014DCF0(UnkMgr14F298 *arg0, int *arg1, int arg2)
         func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(obj, arg1, arg2);
         int field68 = obj->mField68;
         memset(sp, 0, 0xC);
-        if (func_00184E28(*arg1, 3, sp) != 0)
+        if (FindResourcesByKind184E28(*arg1, 3, sp) != 0)
         {
             phys = func_0016F768(__builtin_new(0x58), field68, sp[0], sp[1], sp[2]);
             func_0016F8D0__FPv(phys, 0);
@@ -1254,7 +1254,7 @@ void *func_0014F618(int *arg0, UnkObjDef *arg1, int arg2)
         int var_s2 = 0;
         int sp[3];
         memset(sp, 0, 0xC);
-        if (func_00184E28(*arg0, 3, sp) != 0)
+        if (FindResourcesByKind184E28(*arg0, 3, sp) != 0)
         {
             var_s2 = func_0016F768(__builtin_new(0x58), arg2, sp[0], sp[1], sp[2]);
             func_0016F8D0__FPv(var_s2, 0);
@@ -1520,7 +1520,7 @@ int func_0014F010(int arg0, int *arg1)
     int sp[3];
     memset(sp, 0, 0xC);
     int res = 0;
-    if (func_00184E28(*arg1, 3, sp) != 0)
+    if (FindResourcesByKind184E28(*arg1, 3, sp) != 0)
     {
         res = func_0016F768(__builtin_new(0x58), arg0, sp[0], sp[1], sp[2]);
         func_0016F8D0__FPv(res, 0);
@@ -1699,3 +1699,52 @@ int func_0014FAD0(int arg0)
         f |= 2;
     return (int)f;
 }
+
+struct UnkMgr14F4B0
+{
+    char pad00[0x98];
+    int mCount98;
+    UnkEntry14F4B0 *mPool9C;
+};
+
+struct UnkObj14F4B0
+{
+    char pad00[0x14];
+    int *mMethod14;
+    char pad18[0x54];
+    int mBody6C;
+    int mStream70;
+};
+
+#ifdef NON_MATCHING
+// 0x0014F4B0: 3 aligned lines left. The game keeps the lui of 0x80000000 in the else branch (a nop after the beqz); here it goes
+// to the delay slot. Tried: ?:, if/else with one or two stores, do-while around each branch, an inline for the value.
+static inline int FindBody14F4B0(int id)
+{
+    int found[3];
+    int body = 0;
+    memset(found, 0, 0xC);
+    if (FindResourcesByKind184E28(id, 3, found) != 0)
+        body = func_0018BE68(found[0], found[1], found[2]);
+    return body;
+}
+
+// Takes the next object of the pool, fills it from its definition and gives it its stream and its physics body.
+UnkObj14F4B0 *AddPoolObject14F4B0(UnkMgr14F4B0 *arg0, int *def, int arg2)
+{
+    UnkEntry14F4B0 fresh;
+    func_0014D950((char *)&fresh, (char *)def, arg2);
+    UnkEntry14F4B0 *slot = &arg0->mPool9C[arg0->mCount98++];
+    *slot = fresh;
+    UnkObj14F4B0 *obj = (UnkObj14F4B0 *)slot;
+    obj->mStream70 = func_001B0D08(def) != 0 ? func_001B0D08(def) : 0x80000000;
+    int body = FindBody14F4B0(*def);
+    obj->mBody6C = body;
+    if (body != 0)
+    {
+        AddNameTableEntry126620__Fiiii(*def, (UnkObj14F298 *)obj, CallIfSet14F128__17UnkCallback14F128iii, 0);
+        obj->mMethod14 = Method14F3A8__12UnkObj14F3A8;
+    }
+    return obj;
+}
+#endif

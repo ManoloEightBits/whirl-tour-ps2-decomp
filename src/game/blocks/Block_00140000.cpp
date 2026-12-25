@@ -1866,3 +1866,47 @@ void PlaceSound141D38(void *arg0, void *arg1, int *id, f32 *volume, f32 *left, f
     }
 }
 #endif
+
+struct UnkPoint141FD8
+{
+    Vec3f mPos04;
+    Vec3f mLast10;
+    Vec3f mMove1C;
+    Vec3f mField28;
+    Vec3f mField34;
+    int mField40;
+};
+
+struct UnkTrail141FD8
+{
+    int mField00;
+    UnkPoint141FD8 mPoints04[8];
+    char pad204[6];
+    u16 mLocked20A;
+};
+
+static inline void Copy141FD8(Vec3f *out, const Vec3f *v)
+{
+    out->x = v->x;
+    out->y = v->y;
+    out->z = v->z;
+}
+
+static inline void Sub141FD8(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->Set(a->x - b->x, a->y - b->y, a->z - b->z);
+}
+
+// Moves a point of a trail to a new place, keeping the last one and the step between them.
+void MoveTrailPoint141FD8(UnkTrail141FD8 *arg0, int i, Vec3f *pos, Vec3f *arg3, Vec3f *arg4, int arg5, int force)
+{
+    if (arg0->mLocked20A == 0 || force != 0)
+    {
+        Copy141FD8(&arg0->mPoints04[i].mLast10, &arg0->mPoints04[i].mPos04);
+        Copy141FD8(&arg0->mPoints04[i].mPos04, pos);
+        Copy141FD8(&arg0->mPoints04[i].mField28, arg3);
+        Copy141FD8(&arg0->mPoints04[i].mField34, arg4);
+        Sub141FD8(&arg0->mPoints04[i].mMove1C, &arg0->mPoints04[i].mPos04, &arg0->mPoints04[i].mLast10);
+        arg0->mPoints04[i].mField40 = arg5;
+    }
+}
