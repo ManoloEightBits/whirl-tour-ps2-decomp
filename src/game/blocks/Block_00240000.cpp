@@ -978,3 +978,77 @@ int func_002434D8(int priority, void *stack, int size)
     return started;
 }
 #endif
+
+extern char data_002AF950[];
+extern int data_0027E310;
+
+#ifdef NON_MATCHING
+// 0x00243D88: still differs from the game.
+int func_00243D88(int arg0)
+{
+    if (arg0 == 0)
+    {
+        if (data_0027E310 > 0)
+            func_0023B2A0(data_002AF950);
+        while (data_0027E330 != 0 || IsHandleValid23BD30(&data_0027F4D0) != 0)
+            SleepForAlarm2432B8(0x3C);
+        return 0;
+    }
+    if (data_0027E330 != 0)
+        return 1;
+    if (IsHandleValid23BD30(&data_0027F4D0) != 0)
+        return 1;
+    return 0;
+}
+#endif
+
+extern "C" int func_00239D30(void *, int);
+extern "C" int sceSifSetDma(void *, int);
+extern int data_002B8AA0;
+
+struct DmaDesc2414B0
+{
+    void *mSrc00;
+    int mDst04;
+    int mSize08;
+    int mAttr0C;
+};
+
+#ifdef NON_MATCHING
+// still differs from the game.
+int SendSifCmd2414B0(int arg0, int arg1, void *arg2, int arg3, void *arg4, int arg5, int arg6)
+{
+    DmaDesc2414B0 sp[4];
+    if ((u32)(arg3 - 0x10) >= 0x61U)
+        return 0;
+    int n = 0;
+    if (arg6 > 0)
+    {
+        *(int *)((char *)arg2 + 4) = arg5;
+        n = 1;
+        sp[0].mSrc00 = arg4;
+        *(int *)arg2 |= arg6 << 8;
+        sp[0].mDst04 = arg5;
+        sp[0].mSize08 = arg6;
+        sp[0].mAttr0C = 0;
+        if (arg1 & 4)
+            sceSifWriteBackDCache(arg4, arg6);
+    }
+    else
+    {
+        *(int *)((char *)arg2 + 4) = 0;
+        *(int *)arg2 = *(int *)arg2;
+    }
+    sp[n].mSrc00 = arg2;
+    sp[n].mDst04 = data_002B8AA0;
+    sp[n].mSize08 = arg3;
+    *(int *)((char *)arg2 + 8) = arg0;
+    *(u8 *)arg2 = (u8)arg3;
+    sp[n].mAttr0C = 0x44;
+    n++;
+    sceSifWriteBackDCache(arg2, arg3);
+    if (arg1 & 1)
+        return func_00239D30(sp, n);
+    return sceSifSetDma(sp, n);
+}
+#endif

@@ -1640,3 +1640,55 @@ s64 GetDoubleUlp2389A0(s64 value)
     }
     return out.whole;
 }
+
+extern "C" int func_0023A468(int, int, int);
+extern "C" int func_00240F18(u16, void *, void *);
+extern char data_0023A510[];
+extern char data_002B4F80[];
+extern char data_002B4E40[];
+
+#ifdef NON_MATCHING
+// 0x0023A8C8: still differs from the game.
+int func_0023A8C8()
+{
+    FlushCache(0);
+    int *tty = (int *)&data_002B4E10;
+    tty[0] = func_00240F18(0x210, tty, data_0023A510);
+    if (tty[0] < 0)
+        return 0;
+    tty[3] = 0;
+    char *p = (char *)((u32)data_002B4E40 | 0x20000000);
+    tty[1] = 0;
+    tty[2] = 0;
+    tty[5] = (u32)data_002B4F80 | 0x20000000;
+    tty[4] = (int)p;
+    *(s16 *)(p + 4) = 0x210;
+    *(s8 *)(p + 6) = 0x45;
+    *(s8 *)(p + 7) = 0x48;
+    *(int *)(p + 8) = 0;
+    *(s16 *)(p + 2) = 0;
+    tty[6] = func_0023A468(0x100, 0x45, 0x210);
+    return 1;
+}
+#endif
+
+extern "C" void func_0023ACA0(s64 *);
+
+#ifdef NON_MATCHING
+// 0x0023B2A0: still differs from the game.
+void func_0023B2A0(void *arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s64 arg5, s64 arg6, s64 arg7)
+{
+    s64 sp[7];
+    void (*old)(int) = data_0027E244;
+    sp[0] = arg1;
+    data_0027E244 = func_0023A9C0;
+    sp[1] = arg2;
+    sp[2] = arg3;
+    sp[3] = arg4;
+    sp[4] = arg5;
+    sp[5] = arg6;
+    sp[6] = arg7;
+    func_0023ACA0(sp);
+    data_0027E244 = old;
+}
+#endif

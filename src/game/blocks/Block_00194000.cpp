@@ -2078,3 +2078,38 @@ void func_00197680(SceneNode1974D8 *arg0)
     }
     arg0->mFlags14 |= 0xC000;
 }
+
+#ifdef NON_MATCHING
+// 0x00194F40: still differs from the game.
+void func_00194F40(void *arg0)
+{
+    for (u32 i = 0; i < *(u32 *)(*(char **)((char *)arg0 + 0x10) + 4); i++)
+        (*(f32 **)((char *)arg0 + 0x2C))[i] = 1.0f;
+    *(int *)((char *)arg0 + 0xC) = 0;
+    *(int *)((char *)arg0 + 0x20) = 0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001959B8: still differs from the game.
+void func_001959B8(void *arg0, f32 f0, f32 f1, f32 f2, f32 f3)
+{
+    *(int *)arg0 = 0;
+    *(f32 *)((char *)arg0 + 4) = f1;
+    *(f32 *)((char *)arg0 + 8) = f2;
+    *(f32 *)((char *)arg0 + 0xC) = f3;
+    *(f32 *)((char *)arg0 + 0x10) = f0;
+    *(f32 *)((char *)arg0 + 0x24) = 1.0f;
+    *(f32 *)((char *)arg0 + 0x28) = 1.0f;
+    *(f32 *)((char *)arg0 + 0x2C) = 1.0f;
+    *(f32 *)((char *)arg0 + 0x14) = 1.0f;
+    *(f32 *)((char *)arg0 + 0x18) = 1.0f;
+    *(f32 *)((char *)arg0 + 0x1C) = 1.0f;
+    *(f32 *)((char *)arg0 + 0x34) = 1.0f;
+    *(f32 *)((char *)arg0 + 0x38) = 1.0f;
+    *(f32 *)((char *)arg0 + 0x3C) = 1.0f;
+    *(f32 *)((char *)arg0 + 0x20) = 1.0f;
+    *(f32 *)((char *)arg0 + 0x40) = 1.0f;
+    *(f32 *)((char *)arg0 + 0x30) = 1.0f;
+}
+#endif

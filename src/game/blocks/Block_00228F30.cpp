@@ -1215,3 +1215,14 @@ void *func_002297C8(UnkContext2297C8 *context, char *pc, UnkFrame2297C8 *mine, U
     return handler;
 }
 #endif
+
+extern "C" int func_0022A7D8(UnkFloatInfo22B458 *, UnkFloatInfo22B458 *);
+
+int func_0022A8F0(double arg0, double arg1)
+{
+    struct { UnkFloatInfo22B458 a; int pad[2]; } sp0;
+    struct { UnkFloatInfo22B458 a; int pad[2]; } sp20;
+    UnpackDouble22A028(&arg0, &sp0.a);
+    UnpackDouble22A028(&arg1, &sp20.a);
+    return func_0022A7D8(&sp0.a, &sp20.a);
+}

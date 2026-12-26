@@ -1428,3 +1428,31 @@ int HashStringCRC32(const char *arg0)
     }
     return ~crc;
 }
+
+f32 func_001B1750(f32);
+
+#ifdef NON_MATCHING
+// 0x001B18B8: still differs from the game.
+f32 func_001B18B8(f32 x)
+{
+    if (x >= 0.0f)
+        return func_001B1750(x / sqrtf(1.0f - x * x));
+    return -func_001B18B8(-x);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001B2810: still differs from the game.
+int func_001B2810(void *arg0, void *arg1)
+{
+    f32 *a = (f32 *)arg0;
+    f32 *b = (f32 *)arg1;
+    if (b[3] < a[0] || a[3] < b[0])
+        return 0;
+    if (b[4] < a[1] || a[4] < b[1])
+        return 0;
+    if (b[5] < a[2] || a[5] < b[2])
+        return 0;
+    return 1;
+}
+#endif

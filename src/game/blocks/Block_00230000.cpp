@@ -426,3 +426,62 @@ int FormatToString231298(int reent, char *out, const char *format, ...)
     *file.mNext00 = 0;
     return length;
 }
+
+extern char data_002AE741[];
+
+#ifdef NON_MATCHING
+// 0x00231B48: still differs from the game.
+char *func_00231B48(char *arg0)
+{
+    char *p = arg0;
+    while (*p != 0)
+    {
+        if (data_002AE741[(u8)*p] & 1)
+            *p += 0x20;
+        p++;
+    }
+    return arg0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x002333C8: still differs from the game.
+char *func_002333C8(char *arg0)
+{
+    char *p = arg0;
+    while (*p != 0)
+    {
+        if (data_002AE741[(u8)*p] & 2)
+            *p -= 0x20;
+        p++;
+    }
+    return arg0;
+}
+#endif
+
+extern "C" int func_00238E68(int, s16, int, int);
+extern "C" int func_002359A8(int, s16, int, int);
+
+#ifdef NON_MATCHING
+// 0x00231400: still differs from the game.
+int func_00231400(void *arg0, int arg1, int arg2)
+{
+    int ret = func_00238E68(*(int *)((char *)arg0 + 0x54), *(s16 *)((char *)arg0 + 0xE), arg1, arg2);
+    if (ret < 0)
+        *(u16 *)((char *)arg0 + 0xC) &= ~0x1000;
+    else
+        *(int *)((char *)arg0 + 0x50) += ret;
+    return ret;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00231468: still differs from the game.
+int func_00231468(void *arg0, int arg1, int arg2)
+{
+    if (*(u16 *)((char *)arg0 + 0xC) & 0x100)
+        func_00237B58(*(int *)((char *)arg0 + 0x54), *(s16 *)((char *)arg0 + 0xE), 0, 2);
+    *(u16 *)((char *)arg0 + 0xC) &= ~0x1000;
+    return func_002359A8(*(int *)((char *)arg0 + 0x54), *(s16 *)((char *)arg0 + 0xE), arg1, arg2);
+}
+#endif

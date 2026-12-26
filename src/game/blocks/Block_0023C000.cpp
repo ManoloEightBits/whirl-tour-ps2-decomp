@@ -1424,3 +1424,53 @@ int func_002402B0(int path, int size, int in, int out, int request)
     *(int *)out = ((UnkPacket2402B0 *)&data_002B7EC0)->mResult04;
     return code;
 }
+
+void DIntr();
+void EIntr();
+
+void *func_0023C000(void *arg0)
+{
+    DIntr();
+    void *res = *(void **)((char *)arg0 + 0xC);
+    if (res == 0)
+    {
+        *(int *)((char *)arg0 + 4) = 0;
+    }
+    else
+    {
+        *(int *)((char *)arg0 + 4) = 1;
+        *(void **)((char *)arg0 + 0xC) = *(void **)((char *)res + 0x3C);
+    }
+    EIntr();
+    return res;
+}
+
+extern "C" int sceSifBindRpc(void *, int, int);
+extern int data_0027E2E8;
+extern int data_002B80E8;
+
+#ifdef NON_MATCHING
+// 0x0023FAD8: still differs from the game.
+int func_0023FAD8()
+{
+    if (data_0027E2E8 < 0)
+    {
+        while (1)
+        {
+            if (sceSifBindRpc(data_002B80C0, 0x80000006, 0) < 0)
+                return -1;
+            if (*(int *)((char *)data_002B80C0 + 0x24) != 0)
+                break;
+            int wait = 0x100000;
+            do {
+                wait--;
+            } while (wait != -1);
+        }
+        data_0027E2E8 = 0;
+        if (sceSifCallRpc(data_002B80C0, 0xFF, 0, 0, 0, &data_002B7EC0, 4, 0, 0) < 0)
+            return -0x10001;
+        data_002B80E8 = *(int *)((char *)&data_002B7EC0);
+    }
+    return 0;
+}
+#endif

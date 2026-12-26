@@ -515,3 +515,23 @@ void func_0022CDE0(UnkList22CDE0 *list, UnkList22CDE0 *moved)
     }
     list->mCount04 = j;
 }
+
+extern "C" void vfprintf(void *, const char *, s64 *);
+
+#ifdef NON_MATCHING
+// 0x0022FC78: still differs from the game.
+void func_0022FC78(const char *arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s64 arg5, s64 arg6, s64 arg7)
+{
+    s64 sp[7];
+    sp[0] = arg1;
+    sp[1] = arg2;
+    sp[2] = arg3;
+    sp[3] = arg4;
+    sp[4] = arg5;
+    sp[5] = arg6;
+    sp[6] = arg7;
+    void *out = *(void **)((char *)_impure_ptr + 8);
+    *(void **)((char *)out + 0x54) = _impure_ptr;
+    vfprintf(out, arg0, sp);
+}
+#endif

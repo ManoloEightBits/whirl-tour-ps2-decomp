@@ -1497,3 +1497,40 @@ void MpegReadPictureCoding250CB8()
         data_00280160 = MpegGetBits2507D0(8);
     }
 }
+
+extern "C" s64 func_0022E3A8(s64, s64);
+
+#ifdef NON_MATCHING
+// 0x00251B78: still differs from the game.
+void func_00251B78(void *arg0, s64 *arg1, s64 *arg2, s64 *arg3)
+{
+    char *s = *(char **)((char *)data_0027FF54 + 0x40);
+    if (*(int *)(s + 0x70) != 0 && *(s64 *)((char *)arg0 + 0x18) < 0 && *(int *)(s + 0x80) >= 0)
+    {
+        s64 a = *(int *)(s + 0x88);
+        s64 b = a & 1;
+        int c = *(int *)(s + 0x90);
+        s64 d = (s64)(func_0022E3A8(func_0022E3A8(b, *(s64 *)(s + 0x78) & 1), c & 1) << 0x20) >> 0x20;
+        *arg1 = *(int *)(s + 0x80) + (((s64)(func_0022E3A8(*(s64 *)(s + 0x78), a) << 0x1F) >> 0x20) + d);
+        if (func_0022E3A8(b, *(s64 *)(s + 0x78) & 1) != 0)
+            *(int *)(s + 0x90) = c + 1;
+    }
+    else
+    {
+        *arg1 = *(s64 *)((char *)arg0 + 0x18);
+    }
+    if (*(int *)(s + 0xF8) == 2 && *(s64 *)(s + 0xF0) >= 0)
+    {
+        *arg1 = *(s64 *)(s + 0xF0);
+        *(int *)(s + 0xF8) = 0;
+        *(s64 *)(s + 0xF0) = -1;
+    }
+    *arg2 = *(s64 *)((char *)arg0 + 0x20);
+    *arg3 = ((s64)*(int *)((char *)arg0 + 0x34) << 8)
+          | *(int *)((char *)arg0 + 0x2C)
+          | ((s64)*(int *)((char *)arg0 + 0x40) << 5)
+          | ((s64)*(int *)((char *)arg0 + 0x3C) << 6)
+          | ((s64)*(int *)((char *)arg0 + 0x38) << 7)
+          | (*(int *)((char *)arg0 + 0x30) * 8);
+}
+#endif

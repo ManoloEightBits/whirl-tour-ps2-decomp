@@ -515,3 +515,83 @@ void *func_00237D44(void *to, const void *from, int count)
     return to;
 }
 #endif
+
+extern "C" void *func_00239418(void *, int, int);
+
+#ifdef NON_MATCHING
+// 0x00237E48: still differs from the game.
+void *func_00237E48(void *arg0, int arg1)
+{
+    void **table = *(void ***)((char *)arg0 + 0x4C);
+    if (table == 0)
+    {
+        table = (void **)func_00239418((void *)4, 0x10, 0);
+        *(void ***)((char *)arg0 + 0x4C) = table;
+        if (table == 0)
+            return 0;
+    }
+    void **slot = &table[arg1];
+    void *blk = *slot;
+    if (blk != 0)
+    {
+        *slot = *(void **)blk;
+    }
+    else
+    {
+        int n = 1 << arg1;
+        blk = func_00239418(arg0, 1, n * 4 + 0x14);
+        if (blk == 0)
+            return 0;
+        *(int *)((char *)blk + 4) = arg1;
+        *(int *)((char *)blk + 8) = n;
+    }
+    *(int *)((char *)blk + 0x10) = 0;
+    *(int *)((char *)blk + 0xC) = 0;
+    return blk;
+}
+#endif
+
+extern "C" void InitStdio22E760(void *);
+extern "C" int func_0022E828(void *, void *);
+
+#ifdef NON_MATCHING
+// 0x00236FD8: still differs from the game.
+int func_00236FD8(void *arg0)
+{
+    if (arg0 == 0)
+        return func_0022E828((void *)_impure_ptr, (void *)func_00236FD8);
+    void *p = *(void **)((char *)arg0 + 0x54);
+    if (p == 0)
+    {
+        p = (void *)_impure_ptr;
+        *(void **)((char *)arg0 + 0x54) = p;
+    }
+    if (*(int *)((char *)p + 0x38) == 0)
+        InitStdio22E760(p);
+    s16 flags = *(s16 *)((char *)arg0 + 0xC);
+    if (flags & 8)
+    {
+        char *buf = *(char **)((char *)arg0 + 0x10);
+        if (buf != 0)
+        {
+            char *cur = *(char **)((char *)arg0 + 0);
+            *(char **)((char *)arg0 + 0) = buf;
+            int rem = cur - buf;
+            *(int *)((char *)arg0 + 8) = (flags & 3) ? 0 : *(int *)((char *)arg0 + 0x14);
+            int (*writefn)(int, char *, int) = *(int (**)(int, char *, int))((char *)arg0 + 0x24);
+            while (rem > 0)
+            {
+                int n = writefn(*(int *)((char *)arg0 + 0x1C), buf, rem);
+                if (n <= 0)
+                {
+                    *(u16 *)((char *)arg0 + 0xC) |= 0x40;
+                    return -1;
+                }
+                buf += n;
+                rem -= n;
+            }
+        }
+    }
+    return 0;
+}
+#endif

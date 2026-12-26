@@ -3218,3 +3218,23 @@ int MemAllocAligned1BD558(u32 size, int shift)
     } while (mem == 0);
     return mem;
 }
+
+#ifdef NON_MATCHING
+// 0x001BEE68: still differs from the game.
+int func_001BEE68(void *arg0, int arg1, int *arg2)
+{
+    int count = *(int *)((char *)arg0 + 8);
+    int res = 0;
+    for (int i = 0; i < count; i++)
+    {
+        char *entry = *(char **)((char *)arg0 + 0x1C) + i * 0xC;
+        if (*(int *)entry == arg1)
+        {
+            res = *(int *)((char *)arg0 + 0x20) + *(int *)(entry + 8);
+            if (arg2 != 0)
+                *arg2 = *(int *)(entry + 4);
+        }
+    }
+    return res;
+}
+#endif

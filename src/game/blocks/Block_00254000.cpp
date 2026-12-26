@@ -628,3 +628,34 @@ int StartStreamingThread254040(int priority)
     }
     return id[0];
 }
+
+extern char data_002B0B68[];
+extern char data_002B0B90[];
+
+#ifdef NON_MATCHING
+// still differs from the game.
+void RtcNextDay2547F8(void *arg0)
+{
+    const s8 days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+    if (arg0 == 0)
+        __assert(data_002B0B68, 0x150, data_002B0B90);
+    u8 *p = (u8 *)arg0;
+    p[5]++;
+    int maxd = days[p[6] - 1];
+    if ((p[7] & 3) == 0 && p[6] == 2)
+        maxd = 29;
+    if (p[5] > maxd)
+    {
+        p[5] = 1;
+        p[6]++;
+        if (p[6] == 0xD)
+        {
+            if (p[7] == 0x63)
+                p[7] = 0;
+            else
+                p[7]++;
+            p[6] = 1;
+        }
+    }
+}
+#endif

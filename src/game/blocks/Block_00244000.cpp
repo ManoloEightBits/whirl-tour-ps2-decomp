@@ -1296,3 +1296,54 @@ int func_00245F30(UnkDmaOptions245F30 *in)
     return 0;
 }
 #endif
+
+extern char data_002AFBE8[];
+
+#ifdef NON_MATCHING
+// 0x002466B8: still differs from the game.
+int func_002466B8(u32 *arg0, int arg1, int arg2)
+{
+    if (arg1 == 1)
+        return (*arg0 >> 8) & 1;
+    if (*arg0 & 0x100)
+    {
+        int wait = ((arg2 == 0) ? 0x1000000 : arg2) - 1;
+        do
+        {
+            if (wait < 0)
+            {
+                printf(data_002AFBE8);
+                if (*arg0 & 0x100)
+                    *arg0 &= ~0x100;
+            }
+            wait--;
+        } while (*arg0 & 0x100);
+    }
+    return 0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00246168: still differs from the game.
+void func_00246168(volatile u32 *arg0, int arg1)
+{
+    if (*arg0 & 0x100)
+    {
+        int wait = 0xFFFFFF;
+        do
+        {
+            if (wait < 0)
+            {
+                printf(data_002AFBE8);
+                if (*arg0 & 0x100)
+                    *arg0 &= ~0x100;
+            }
+            wait--;
+        } while (*arg0 & 0x100);
+    }
+    if (arg0[0xC] != (u32)-1)
+        arg0[0xC] = arg1;
+    arg0[8] = 0;
+    *arg0 = (*arg0 & ~0xC) | 0x105;
+}
+#endif

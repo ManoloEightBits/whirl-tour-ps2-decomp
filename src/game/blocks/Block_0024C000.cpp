@@ -1236,3 +1236,156 @@ int func_0024BE70(UnkObj24BDE0 *a, int b, int width, int height)
     s->mFieldB0 = 0;
     return MpegDecodePicture24C1C0(a);
 }
+
+#ifdef NON_MATCHING
+// still differs from the game.
+int MpegRunCallback24BFE8(UnkObj24BFC0 *arg0, int *arg1)
+{
+    int ret = 0;
+    if (arg0 != 0)
+    {
+        char *s = (char *)arg0->mSub40;
+        if (s != 0)
+        {
+            int off = *arg1 * 8;
+            int (*fn)(UnkObj24BFC0 *, int *, int) = *(int (**)(UnkObj24BFC0 *, int *, int))(s + 0xC + off);
+            if (fn != 0)
+                ret = fn(arg0, arg1, *(int *)(s + 0x10 + off));
+        }
+    }
+    return ret;
+}
+#endif
+
+extern char data_002B04F8[];
+extern "C" void func_00251D10(UnkObj24BF58 *, int);
+extern "C" void func_00251E28(UnkObj24BF58 *, UnkObj24BF58 *, int);
+
+void func_0024C6A0(int arg0)
+{
+    if (data_0028009C != 0)
+    {
+        MpegError24C880(data_002B04F8, (int *)arg0);
+    }
+    else if (data_0028012C == 3)
+    {
+        func_00251D10(data_0027FF84, arg0 - 1);
+    }
+    else
+    {
+        func_00251E28(data_0027FF90, data_0027FF9C, arg0 - 1);
+    }
+    data_0028009C = 0;
+}
+
+extern "C" void func_00250240(int);
+
+void func_0024CF58(int arg0, int arg1)
+{
+    int sp[5];
+    sp[0] = 2;
+    MpegRunCallback24BFE8((int)data_0027FF54, sp);
+    func_00250270();
+    *(volatile int *)0x10002000 = 0;
+    func_00250270();
+    *(volatile int *)0x1000B410 = arg1 & 0x0FFFFFFF;
+    *(volatile int *)0x1000B420 = 4;
+    *(volatile int *)0x1000B400 = 0x101;
+    func_00250240(arg0);
+    func_00250270();
+    sp[0] = 3;
+    MpegRunCallback24BFE8((int)data_0027FF54, sp);
+}
+
+extern "C" int func_00251338(int, int);
+extern "C" void func_00251418(int, int);
+extern "C" int func_002514D0(int);
+
+#ifdef NON_MATCHING
+// 0x0024C348: still differs from the game.
+int func_0024C348(void *arg0, int arg1, int arg2)
+{
+    char *s = *(char **)((char *)arg0 + 0x40);
+    int flag = 0;
+    int *p;
+    int ret;
+    if (arg2 == -1 || arg1 < arg2)
+    {
+        if (*(int *)(s + 8) == 0)
+        {
+            *(int *)((char *)arg0 + 8) = 0;
+            *(int *)(s + 8) = 1;
+        }
+        ret = 0;
+        if (func_002514D0(0) != 0)
+        {
+            p = &data_00280084;
+            ret = func_00251338(data_00280084, *(int *)(s + 4)) != 0;
+        }
+        else
+        {
+            p = (int *)0x280000;
+        }
+    }
+    else
+    {
+        flag = 1;
+        p = &data_00280084;
+        ret = func_002514D0(0);
+        func_0024C038((int)arg0);
+    }
+    func_00251418(*p, *(int *)(s + 4));
+    int *q = (int *)0x280000;
+    if (data_0028012C != 3 && flag == 0)
+    {
+        q = &data_0028009C;
+        data_0028009C = (data_0028009C == 0);
+    }
+    *(int *)((char *)arg0 + 8) = *p - *(int *)(s + 0xAC);
+    if (*q == 0)
+    {
+        (*p)++;
+        (*(int *)(s + 4))++;
+    }
+    return ret;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0024C4B0: still differs from the game.
+int func_0024C4B0(void *arg0, int arg1, int arg2)
+{
+    char *s = *(char **)((char *)arg0 + 0x40);
+    int flag = 0;
+    data_0028009C = 0;
+    if (arg2 == -1 || arg1 < arg2)
+        flag = 1;
+    if (*(int *)(s + 8) == 0)
+    {
+        *(int *)((char *)arg0 + 8) = 0;
+        *(int *)(s + 8) = 1;
+    }
+    if (func_002514D0(0) != 0 && flag != 0)
+        func_00251338(data_00280084, *(int *)(s + 4));
+    data_0028009C = 1;
+    if (func_00250A10() != 0)
+    {
+        if (data_0028012C != ((*(int *)(s + 0xD4) ^ 1) != 0 ? 1 : 2))
+            return -1;
+        int ret = 0;
+        if (func_002514D0(1) != 0 && flag != 0)
+            ret = func_00251338(data_00280084, *(int *)(s + 4)) != 0;
+        func_00251418(data_00280084, *(int *)(s + 4));
+        data_0028009C = 0;
+        *(int *)((char *)arg0 + 8) = data_00280084 - *(int *)(s + 0xAC);
+        data_00280084++;
+        (*(int *)(s + 4))++;
+        if (flag == 0)
+            func_0024C038((int)arg0);
+        return ret;
+    }
+    func_0024C620((UnkObj24C620 *)arg0);
+    *(int *)s = 1;
+    return 0;
+}
+#endif
