@@ -1402,3 +1402,136 @@ int func_00244980(int arg0, int arg1, int arg2, u32 *arg3)
     return done;
 }
 #endif
+
+extern "C" void func_00245DE0(void *, int, int);
+extern "C" void func_00245F30(void *);
+extern int data_0027FDB8[];
+
+#ifdef NON_MATCHING
+// 0x00245E40: still differs from the game.
+int func_00245E40(int arg0)
+{
+    int sp0;
+    int ret = *(volatile int *)0x1000E000 & 1;
+    for (int i = 0; i < 10; i++)
+    {
+        if (data_0027FDB8[i] != 0)
+        {
+            char *p = (char *)data_0027FD78[i];
+            *(int *)(p + 0x80) = 0;
+            *(int *)(p + 0) = 0;
+            *(int *)(p + 0x30) = 0;
+            *(int *)(p + 0x10) = 0;
+            *(int *)(p + 0x50) = 0;
+            *(int *)(p + 0x40) = 0;
+        }
+    }
+    *(volatile int *)0x1000E010 = 0xFF1F;
+    *(volatile int *)0x1000E010 &= 0xFF1F0000;
+    func_00245DE0(&sp0, 0x14, 0xFF1F0000);
+    func_00245F30(&sp0);
+    if (arg0 == 1)
+        *(volatile int *)0x1000E000 |= 1;
+    return ret;
+}
+#endif
+
+extern "C" int func_00243B80(int);
+extern "C" int func_00243CF0();
+extern "C" int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
+extern char data_0027E400[];
+extern char data_0027F400[];
+extern int data_0027F4C0;
+extern int data_0027E334;
+extern int data_0027E330;
+extern int data_0027E354;
+extern char data_0027E380[];
+extern char data_0027F4D0[];
+extern char data_002AFB70[];
+extern char data_002AFB88[];
+extern char data_002AFBA0[];
+extern char data_002AFA28[];
+extern char data_002AFA40[];
+extern "C" void func_002435B0(u32);
+
+#ifdef NON_MATCHING
+// 0x00244BF8: still differs from the game.
+int func_00244BF8(int arg0, int arg1, int arg2, int arg3, void *arg4)
+{
+    if (func_00243B80(0xF) == 0)
+        return 0;
+    int dbg = data_0027E310;
+    if (dbg > 0)
+        func_0023B2A0(data_002AFB70);
+    *(int *)(data_0027E400 + 0) = arg0;
+    *(int *)(data_0027E400 + 4) = arg1;
+    *(int *)(data_0027E400 + 8) = arg2;
+    *(int *)(data_0027E400 + 0xC) = arg3;
+    if (arg4 != 0)
+    {
+        *(u8 *)(data_0027E400 + 0x10) = ((u8 *)arg4)[0];
+        *(u8 *)(data_0027E400 + 0x11) = ((u8 *)arg4)[1];
+        *(u8 *)(data_0027E400 + 0x12) = ((u8 *)arg4)[2];
+    }
+    if (dbg > 0)
+        func_0023B2A0(data_002AFB88);
+    sceSifWriteBackDCache((int)data_0027E400, 0x14);
+    if (sceSifCallRpc(data_0027F4D0, 9, 0, data_0027E400, 0x14, data_0027E380, 4, 0, 0) >= 0)
+    {
+        if (data_0027E310 > 0)
+            func_0023B2A0(data_002AFBA0);
+        int res = *(int *)((u32)data_0027E380 | 0x20000000);
+        SignalSema(data_0027E328);
+        return res;
+    }
+    SignalSema(data_0027E328);
+    return 0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x002445A8: still differs from the game.
+int func_002445A8(int arg0, int arg1, int *arg2, void *arg3)
+{
+    if (!(data_0027E334 & 1) && func_00243CF0() == 6)
+        return 0;
+    if (func_00243B80(4) == 0)
+        return 0;
+    *(int *)(data_0027E400 + 0) = arg0;
+    *(int *)(data_0027E400 + 4) = arg1;
+    *(int **)(data_0027E400 + 8) = arg2;
+    u8 *mode = (u8 *)arg3;
+    *(u8 *)(data_0027E400 + 0xC) = mode[0];
+    *(u8 *)(data_0027E400 + 0xD) = mode[1];
+    *(char **)(data_0027E400 + 0x10) = data_0027F400;
+    *(u8 *)(data_0027E400 + 0xE) = mode[2];
+    *(int **)(data_0027E400 + 0x14) = &data_0027F4C0;
+    int sz;
+    if (mode[2] == 1)
+        sz = arg1 * 0x918;
+    else if (mode[2] == 2)
+        sz = arg1 * 0x924;
+    else
+        sz = arg1 << 0xB;
+    data_0027F4C0 = 0;
+    if (!(data_0027E334 & 2))
+        sceSifWriteBackDCache((int)arg2, sz);
+    sceSifWriteBackDCache((int)data_0027F400, 0x90);
+    sceSifWriteBackDCache((int)data_0027E400, 0x18);
+    sceSifWriteBackDCache((int)&data_0027F4C0, 4);
+    if (data_0027E310 > 0)
+        func_0023B2A0(data_002AFA28);
+    data_0027E354 = 1;
+    data_0027E330 = 1;
+    if (sceSifCallRpc(data_0027F4D0, 1, 1, data_0027E400, 0x18, 0, 0, (void *)func_002435B0, data_0027F400) >= 0)
+    {
+        if (data_0027E310 > 0)
+            func_0023B2A0(data_002AFA40);
+        return 1;
+    }
+    data_0027E354 = 0;
+    data_0027E330 = 0;
+    SignalSema(data_0027E328);
+    return 0;
+}
+#endif

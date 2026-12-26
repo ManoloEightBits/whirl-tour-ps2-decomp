@@ -535,3 +535,48 @@ void func_0022FC78(const char *arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s64
     vfprintf(out, arg0, sp);
 }
 #endif
+
+extern "C" u32 func_0022C620(void *, s8 **);
+extern "C" u32 func_0022C728(u32, void *, s8 **, u32 *);
+extern "C" char *read_uleb128(void *, int *);
+
+#ifdef NON_MATCHING
+// 0x0022CC08: still differs from the game.
+void *func_0022CC08(u32 arg0, void *arg1)
+{
+    s8 *sp0;
+    int sp4;
+    int sp10;
+    u8 sp20[0x2F8];
+    int sp320;
+    u32 sp324;
+    void *fde = func_0022C538(arg0);
+    u32 aug;
+    if (fde == 0 || (aug = func_0022C620(fde, &sp0)) == 0)
+        return 0;
+    memset(sp20, 0, 0x2F8);
+    *(u16 *)(sp20 + 0x29A) = (u16)sp10;
+    int *cie = (int *)((char *)fde - (*(int *)((char *)fde + 4) - 4));
+    char *cie_end = (char *)cie + *cie + 4;
+    *(int *)(sp20 + 4) = sp4;
+    char *p = (char *)fde + 0x10;
+    u32 cur = aug;
+    while (cur < (u32)cie_end)
+        cur = func_0022C728(cur, sp20, &sp0, 0);
+    if (*sp0 == 'z')
+        p = read_uleb128(p, &sp320) + sp320;
+    u32 pc = *(u32 *)((char *)fde + 8);
+    char *fde_end = (char *)fde + *(int *)fde + 4;
+    sp324 = pc;
+    if ((u32)p < (u32)fde_end && arg0 >= pc)
+    {
+        u32 ins = (u32)p;
+        do
+        {
+            ins = func_0022C728(ins, sp20, &sp0, &sp324);
+        } while (ins < (u32)fde_end && arg0 >= sp324);
+    }
+    memcpy(arg1, sp20, 0x2E0);
+    return arg1;
+}
+#endif

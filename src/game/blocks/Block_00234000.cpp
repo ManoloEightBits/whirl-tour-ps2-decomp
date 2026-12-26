@@ -595,3 +595,67 @@ int func_00236FD8(void *arg0)
     return 0;
 }
 #endif
+
+extern "C" int func_002394D8(void *, s16, void *);
+extern "C" void *malloc_r(void *, int);
+extern "C" int Return1_23A068(s16, void *);
+extern "C" void func_0022E740(u8 *);
+extern "C" void func_002314E8();
+
+#ifdef NON_MATCHING
+// 0x00237BB8: still differs from the game.
+void func_00237BB8(void *arg0)
+{
+    int sp[30];
+    u16 flags = *(u16 *)((char *)arg0 + 0xC);
+    if (flags & 2)
+    {
+        char *buf = (char *)arg0 + 0x43;
+        *(int *)((char *)arg0 + 0x14) = 1;
+        *(char **)((char *)arg0 + 0x10) = buf;
+        *(char **)((char *)arg0 + 0) = buf;
+    }
+    else
+    {
+        s16 fd = *(s16 *)((char *)arg0 + 0xE);
+        int is_tty = 0;
+        if (fd >= 0 && func_002394D8(*(void **)((char *)arg0 + 0x54), fd, sp) >= 0)
+        {
+            int mode = sp[1] & 0xF000;
+            is_tty = (mode == 0x2000);
+            if (mode == 0x8000 && *(void **)((char *)arg0 + 0x28) == (void *)func_002314E8)
+            {
+                *(int *)((char *)arg0 + 0x4C) = 0x400;
+                *(u16 *)((char *)arg0 + 0xC) |= 0x400;
+            }
+            else
+            {
+                *(u16 *)((char *)arg0 + 0xC) |= 0x800;
+            }
+        }
+        else
+        {
+            *(u16 *)((char *)arg0 + 0xC) = flags | 0x800;
+        }
+        void *buf = malloc_r(*(void **)((char *)arg0 + 0x54), 0x400);
+        if (buf == 0)
+        {
+            char *p = (char *)arg0 + 0x43;
+            *(char **)((char *)arg0 + 0x10) = p;
+            *(int *)((char *)arg0 + 0x14) = 1;
+            *(u16 *)((char *)arg0 + 0xC) |= 2;
+            *(char **)((char *)arg0 + 0) = p;
+        }
+        else
+        {
+            *(void **)((char *)arg0 + 0x10) = buf;
+            *(void **)(*(char **)((char *)arg0 + 0x54) + 0x3C) = (void *)func_0022E740;
+            *(u16 *)((char *)arg0 + 0xC) |= 0x80;
+            *(int *)((char *)arg0 + 0x14) = 0x400;
+            *(void **)((char *)arg0 + 0) = buf;
+            if (is_tty != 0 && Return1_23A068(*(s16 *)((char *)arg0 + 0xE), buf) != 0)
+                *(u16 *)((char *)arg0 + 0xC) |= 1;
+        }
+    }
+}
+#endif

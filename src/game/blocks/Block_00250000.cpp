@@ -1534,3 +1534,189 @@ void func_00251B78(void *arg0, s64 *arg1, s64 *arg2, s64 *arg3)
           | (*(int *)((char *)arg0 + 0x30) * 8);
 }
 #endif
+
+extern int data_00280964;
+extern char data_002B0988[];
+extern char data_002B09B8[];
+extern char data_002B08F0[];
+extern char data_002BB080[];
+extern "C" void *memset(void *, int, unsigned int);
+extern "C" int printf(const char *, ...);
+extern "C" int sceSifSetDma(void *, int);
+
+#ifdef NON_MATCHING
+// 0x00252CA8: still differs from the game.
+int func_00252CA8(int arg0, int arg1, int arg2)
+{
+    if (arg2 & 0x3F)
+    {
+        if (data_00280964 != 0)
+            printf(data_002B0988, arg2);
+        return 0;
+    }
+    int off = arg1 * 0x1C + arg0 * 0x70;
+    char *base = (char *)data_002BAF90;
+    if (*(int *)(base + off + 0x10) == 1)
+    {
+        if (data_00280964 != 0)
+            printf(data_002B09B8, arg0, arg1);
+        return 0;
+    }
+    char *p = (char *)arg2;
+    for (int i = 1; i >= 0; i--)
+    {
+        *(int *)(p + 0x58) = 0;
+        *(s8 *)(p + 0x70) = 5;
+        *(s8 *)(p + 0x71) = 2;
+        *(s8 *)(p + 0x67) = 0;
+        memset(p, 0xFF, 0x20);
+        *(int *)(p + 0x60) = 0;
+        p += 0x80;
+    }
+    data_002BB280[0] = 1;
+    data_002BB280[1] = arg0;
+    data_002BB280[2] = arg1;
+    data_002BB280[4] = arg2;
+    if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+        return 0;
+    char *entry = base + off;
+    int *buf = (int *)((arg0 << 8) + (arg1 << 6) + data_002BB080);
+    *(int *)(entry + 0x10) = 1;
+    *buf = 0;
+    *(int *)(entry + 0xC) = 0;
+    *(int *)(entry + 8) = data_002BB280[5];
+    *(int *)entry = arg2;
+    *(int **)(entry + 4) = buf;
+    return data_002BB280[3];
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00252918: still differs from the game.
+int func_00252918(int arg0, int arg1, void *arg2)
+{
+    int off = arg1 * 0x1C + arg0 * 0x70;
+    char *base = (char *)data_002BAF90;
+    char *entry = base + off;
+    int *buf = *(int **)(entry + 4);
+    if (sceSifDmaStat(*(int *)(entry + 0xC)) >= 0)
+    {
+        if (data_00280964 != 0)
+            printf(data_002B08F0);
+    }
+    else
+    {
+        int idx = *buf + 1;
+        *buf = idx;
+        int dst = *(int *)(entry + 8) + ((idx & 1) << 5);
+        func_00255A80(buf, buf + 0x20);
+        int sp[4];
+        sp[0] = (int)buf;
+        sp[1] = dst;
+        sp[2] = 0x20;
+        sp[3] = 0;
+        int id = sceSifSetDma(sp, 1);
+        if (id == 0 && data_00280964 != 0)
+            printf(data_002B08F0);
+        *(int *)(base + off + 0xC) = id;
+    }
+    return 0;
+}
+#endif
+
+extern "C" void DisableDmac(int);
+extern "C" void RemoveDmacHandler(int, int);
+extern "C" void func_00250240(int);
+extern u32 data_002BAF20;
+extern int data_002BAF24;
+
+#ifdef NON_MATCHING
+// 0x002524B0: still differs from the game.
+void func_002524B0(void *arg0)
+{
+    int sp0 = 2;
+    int w = *(int *)((char *)arg0 + 0xC);
+    char *s = *(char **)((char *)data_0027FF54 + 0x40);
+    int px = w * *(int *)((char *)arg0 + 0x10);
+    MpegRunCallback24BFE8((int)data_0027FF54, &sp0);
+    if (*(volatile int *)0x10002010 & 0x4000)
+        *(volatile int *)0x10002010 = 0x40000000;
+    int small = px < 0x400;
+    while (*(volatile int *)0x10002010 < 0)
+        ;
+    func_00250240(0);
+    while (*(volatile int *)0x10002010 < 0)
+        ;
+    u32 bytes = px * 0x18;
+    int addr = *(int *)arg0 & 0x0FFFFFFF;
+    data_002BAF24 = addr;
+    data_002BAF20 = bytes;
+    if (bytes > 0xFFFFU)
+    {
+        int h = func_00239670(4, (void *)&func_002523D8, 0);
+        *(volatile int *)0x1000E010 = 0x10;
+        func_0023A240(4);
+        *(volatile int *)0x1000B410 = data_002BAF24;
+        *(volatile u32 *)0x1000B420 = 0xFFFF;
+        *(volatile int *)0x1000B400 = 0x101;
+        data_002BAF24 = (data_002BAF24 + 0xFFFF0) & 0x0FFFFFFF;
+        data_002BAF20 -= 0xFFFF;
+        if (small)
+            func_00251FE8(*(int *)(s + 0xD8), px);
+        else
+            func_00252218(*(int *)(s + 0xD8), px);
+        DisableDmac(4);
+        RemoveDmacHandler(4, h);
+    }
+    else
+    {
+        *(volatile int *)0x1000B410 = addr;
+        *(volatile int *)0x1000B420 = bytes;
+        *(volatile int *)0x1000B400 = 0x101;
+        data_002BAF20 = 0;
+        if (small)
+            func_00251FE8(*(int *)(s + 0xD8), px);
+        else
+            func_00252218(*(int *)(s + 0xD8), px);
+    }
+    sp0 = 3;
+    MpegRunCallback24BFE8((int)data_0027FF54, &sp0);
+}
+#endif
+
+extern void (*data_002809BC)();
+extern void (*data_002809C0)();
+extern void (*data_002809C4)();
+extern void (*data_002809C8)(int, int);
+extern void (*data_002809CC)(int, int);
+extern void (*data_002809D0)(int, int);
+extern int data_002809D4;
+extern int data_002809D8;
+extern int data_002809DC;
+
+int func_00254180(int arg0, void *arg1)
+{
+    int cmd = *(int *)arg1;
+    switch (cmd)
+    {
+    case 1:
+        if (data_002809BC) data_002809BC();
+        break;
+    case 2:
+        if (data_002809C0) data_002809C0();
+        break;
+    case 3:
+        if (data_002809C4) data_002809C4();
+        break;
+    case 11:
+        if (data_002809C8) data_002809C8(0, data_002809D4);
+        break;
+    case 12:
+        if (data_002809CC) data_002809CC(1, data_002809D8);
+        break;
+    case 13:
+        if (data_002809D0) data_002809D0(*(int *)((char *)arg1 + 4), data_002809DC);
+        break;
+    }
+    return 0;
+}
