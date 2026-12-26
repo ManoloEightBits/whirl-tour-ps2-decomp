@@ -248,7 +248,7 @@ int GetVideoModeField101509F0();
 
 int sprintf(char *, const char *, ...);
 
-void func_001918A0_1(void *) __asm__("func_001918A0__FPvP7Mat4x4fT1");
+void PlaceCamera1918A0_1(void *) __asm__("PlaceCamera1918A0__FPvP7Mat4x4fT1");
 
 void func_00191A10(void *, Mat4x4f *, Mat4x4f *);
 
@@ -690,7 +690,7 @@ void ActionMemFree191E40(void *arg0)
 
 void func_00191F80(void *arg0, Mat4x4f *arg1, Mat4x4f *arg2)
 {
-    func_001918A0_1(arg0);
+    PlaceCamera1918A0_1(arg0);
     func_00191A10(arg0, arg1, arg2);
 }
 
@@ -1385,5 +1385,65 @@ void InitParticleNode192478(UnkNode192478 *arg0, int arg1, int arg2)
     do { int more = arg0->mDef10->mFlags00; int flags = arg0->mFlags1C; arg0->mFlags1C = flags | more; } while (0);
     arg0->mField90 = 0;
     func_00194F40__FP7UnkNode(arg0);
+}
+#endif
+
+extern "C" f32 Sin1B1910__Ff(f32);
+extern "C" f32 Cos1B19E8__Ff(f32);
+
+struct UnkCamera1918A0
+{
+    int mKind00;
+    Vec3f mTarget04;
+    Vec3f mPos10;
+    int mPad1C;
+    f32 mDistance20;
+    f32 mTurn24;
+    f32 mTilt28;
+};
+
+#ifdef NON_MATCHING
+// Places a camera around its target: at its distance (kind 0) or right in front of it (kind 1).
+// 33 lines: order of the loads of the target and of the copies of the position. Tried: Set or plain stores, pointers to target and position, groups in do/while.
+void PlaceCamera1918A0(void *camera)
+{
+    UnkCamera1918A0 *arg0 = (UnkCamera1918A0 *)camera;
+    Vec3f offset;
+    Vec3f pos;
+    switch (arg0->mKind00)
+    {
+    case 0:
+    {
+        f32 sinTilt = Sin1B1910__Ff(arg0->mTilt28);
+        f32 cosTilt = Cos1B19E8__Ff(arg0->mTilt28);
+        f32 sinTurn = Sin1B1910__Ff(arg0->mTurn24);
+        f32 cosTurn = Cos1B19E8__Ff(arg0->mTurn24);
+        do { offset.Set(arg0->mDistance20 * sinTilt * sinTurn, arg0->mDistance20 * cosTilt, arg0->mDistance20 * sinTilt * cosTurn); } while (0);
+        Vec3f *target = &arg0->mTarget04;
+        Vec3f *to = &arg0->mPos10;
+        pos.Set(offset.x + target->x, offset.y + target->y, offset.z + target->z);
+        to->x = pos.x;
+        to->y = pos.y;
+        to->z = pos.z;
+        break;
+    }
+    case 2:
+        break;
+    case 1:
+    {
+        f32 sinTilt = Sin1B1910__Ff(arg0->mTilt28);
+        f32 cosTilt = Cos1B19E8__Ff(arg0->mTilt28);
+        f32 sinTurn = Sin1B1910__Ff(arg0->mTurn24);
+        f32 cosTurn = Cos1B19E8__Ff(arg0->mTurn24);
+        do { offset.Set(sinTilt * (sinTurn * -0.2f), cosTilt * -0.2f, sinTilt * (cosTurn * -0.2f)); } while (0);
+        Vec3f *target = &arg0->mTarget04;
+        Vec3f *to = &arg0->mPos10;
+        pos.Set(offset.x + target->x, offset.y + target->y, offset.z + target->z);
+        to->x = pos.x;
+        to->y = pos.y;
+        to->z = pos.z;
+        break;
+    }
+    }
 }
 #endif

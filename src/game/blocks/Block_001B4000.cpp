@@ -1795,3 +1795,132 @@ UnkItems1B6728 *CopyItems1B6728(UnkItems1B6728 *arg0, int buffer)
     }
     return p;
 }
+
+extern "C" void func_001B5F18(int, const char *);
+extern "C" int strncmp(const char *, const char *, unsigned int);
+
+struct UnkText1B5B10
+{
+    int mCap00;
+    int mLen04;
+    char *mChars08;
+};
+
+struct UnkConsole1B5B10
+{
+    char pad00[0x10];
+    UnkText1B5B10 *mLine10;
+    void *mCommands14;
+};
+
+static inline void SetText1B5B10(UnkText1B5B10 *text, const char *chars)
+{
+    strncpy(text->mChars08, chars, text->mCap00);
+    text->mLen04 = strlen(text->mChars08);
+}
+
+#ifdef NON_MATCHING
+// Completes the line with the commands that start like it, up to where they differ; with several it lists them.
+// 8 lines: next = found + 1 is computed in each arm. Tried: several places for it.
+void CompleteLine1B5B10(UnkConsole1B5B10 *arg0)
+{
+    char match[0x100];
+    char line[0x100];
+    int same = 0;
+    int found = 0;
+    strcpy(line, arg0->mLine10->mChars08);
+    SetText1B5B10(arg0->mLine10, "");
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mCommands14); i++)
+    {
+        char *name = (char *)ArrayGetElement1BB098__FPvi(arg0->mCommands14, i) + 8;
+        if (strncmp(line, name, strlen(line)) == 0)
+        {
+            int next;
+            if (found > 0)
+            {
+                next = found + 1;
+                for (u32 j = 0; j < strlen(name) && j < same; j++)
+                {
+                    if (name[j] != match[j])
+                        same = j;
+                }
+                func_001B5F18((int)arg0, match);
+                func_001B5F18((int)arg0, "\n");
+            }
+            else
+            {
+                same = strlen(name);
+                next = found + 1;
+            }
+            strcpy(match, name);
+            found = next;
+        }
+    }
+    if (found > 1)
+    {
+        func_001B5F18((int)arg0, match);
+        func_001B5F18((int)arg0, "\n");
+    }
+    if (found > 0)
+    {
+        match[same] = 0;
+        SetText1B5B10(arg0->mLine10, match);
+    }
+    else
+        SetText1B5B10(arg0->mLine10, line);
+}
+#endif
+
+struct UnkArray1B72E0
+{
+    u16 mCapacity00;
+    u16 mCount02;
+    void *mData04;
+};
+
+struct UnkModel1B72E0
+{
+    char pad00[0x40];
+    UnkArray1B72E0 mArrays40[5];
+};
+
+// Copies the arrays of a model over those of another, as many elements as fit.
+void CopyModelArrays1B72E0(UnkModel1B72E0 *to, UnkModel1B72E0 *from)
+{
+    to->mArrays40[0].mCount02 = to->mArrays40[0].mCapacity00 < from->mArrays40[0].mCount02 ? to->mArrays40[0].mCapacity00 : from->mArrays40[0].mCount02;
+    to->mArrays40[1].mCount02 = to->mArrays40[1].mCapacity00 < from->mArrays40[1].mCount02 ? to->mArrays40[1].mCapacity00 : from->mArrays40[1].mCount02;
+    to->mArrays40[2].mCount02 = to->mArrays40[2].mCapacity00 < from->mArrays40[2].mCount02 ? to->mArrays40[2].mCapacity00 : from->mArrays40[2].mCount02;
+    to->mArrays40[3].mCount02 = to->mArrays40[3].mCapacity00 < from->mArrays40[3].mCount02 ? to->mArrays40[3].mCapacity00 : from->mArrays40[3].mCount02;
+    to->mArrays40[4].mCount02 = from->mArrays40[4].mCount02;
+    memcpy(to->mArrays40[0].mData04, from->mArrays40[0].mData04, to->mArrays40[0].mCount02 * 0x10);
+    memcpy(to->mArrays40[1].mData04, from->mArrays40[1].mData04, to->mArrays40[1].mCount02 * (u32)0x14);
+    memcpy(to->mArrays40[2].mData04, from->mArrays40[2].mData04, to->mArrays40[2].mCount02 * 4);
+    memcpy(to->mArrays40[3].mData04, from->mArrays40[3].mData04, to->mArrays40[3].mCount02 * 0x10);
+    memcpy(to->mArrays40[4].mData04, from->mArrays40[4].mData04, to->mArrays40[4].mCount02 * 0x20);
+}
+
+extern "C" int func_001B20C0__FP9Box1B20C0P11Plane1B20C0(void *, void *);
+
+// Tests a box against the five planes of a view: 0 is outside, 1 inside and 2 cut by one of the first four.
+int TestBoxInView1B5980(void *planes, void *box)
+{
+    char *plane = (char *)planes;
+    int flags = 0;
+    for (u32 i = 0; i < 5; i++)
+    {
+        switch (func_001B20C0__FP9Box1B20C0P11Plane1B20C0(box, plane))
+        {
+        case 0:
+            if (i <= 3)
+                flags |= 2;
+            break;
+        case 1:
+            flags |= 1;
+            break;
+        case 2:
+            return 0;
+        }
+        plane += 0x1C;
+    }
+    return flags & 2 ? 2 : 1;
+}

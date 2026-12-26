@@ -571,3 +571,21 @@ void UnkObj168A20::FadeQuadArrayColors168B38()
         color += 8;
     }
 }
+
+extern "C" void Vec3Normalize1B50D8__FP5Vec3f(Vec3f *);
+
+#ifdef NON_MATCHING
+// Adds to the trail a pair of points at 0.08 on each side of a position, across the two directions.
+// 6 lines: order of z and x of the cross product. Tried: every order, swapped operands, inline cross.
+void AddTrailPoints1686B0(UnkObj168900 *arg0, const Vec3f *at, const Vec3f *a, const Vec3f *b, f32 width)
+{
+    Vec3f side;
+    Vec3f left;
+    Vec3f right;
+    side.Set(a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x);
+    Vec3Normalize1B50D8__FP5Vec3f(&side);
+    left.Set(at->x + side.x * -0.08f, at->y + side.y * -0.08f, at->z + side.z * -0.08f);
+    right.Set(at->x + side.x * 0.08f, at->y + side.y * 0.08f, at->z + side.z * 0.08f);
+    func_00168428((UnkObj168428 *)arg0, (Vec3f_168428 *)&left, (Vec3f_168428 *)&right, width, width);
+}
+#endif

@@ -453,7 +453,7 @@ const char *GetScooterModel1561D8(int player);
 void *FindPickupDef(const char *name);
 void *CreateAnimModel119AF8(void *def);
 void *CreateObj3C191DD8(f32 x, f32 y, f32 z);
-void func_001918A0(void *cam);
+void PlaceCamera1918A0(void *cam);
 
 struct UnkFECam
 {
@@ -518,7 +518,7 @@ FEChooseScreen::FEChooseScreen(FEOwner *owner)
     cam->mField0C = 0.0f;
     cam->mField20 = 5.0f;
     cam->mField28 = 1.7278761f;
-    func_001918A0(mCam208);
+    PlaceCamera1918A0(mCam208);
     mClosing20C = 0;
 }
 #endif

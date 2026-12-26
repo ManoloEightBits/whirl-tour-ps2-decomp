@@ -365,7 +365,7 @@ void func_00206F00()
 void func_00246FA0(); // 0x00246FA0
 void Acos1B1850(); // 0x001B1850
 void Asin1B18B8(); // 0x001B18B8
-void func_001B1750(); // 0x001B1750
+void ArcTangent1B1750(); // 0x001B1750
 void expf(); // 0x00247430
 f32 FastAtan2_1B1048(f32, f32); // 0x001B1048
 
@@ -379,7 +379,7 @@ void AcosWrapper206F80() { Acos1B1850(); }
 
 void AsinWrapper206FA0() { Asin1B18B8(); }
 
-void func_00206FC0() { func_001B1750(); }
+void func_00206FC0() { ArcTangent1B1750(); }
 
 void ExpWrapper206FE0() { expf(); }
 

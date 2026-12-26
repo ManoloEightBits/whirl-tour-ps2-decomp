@@ -143,7 +143,7 @@ extern "C" void func_00141A18__9UnkEffect(int);
 extern "C" void ResetNode194F90__FP7UnkNode(int);
 
 extern "C" f32 fmodf(f32, f32);
-void func_00184858(void *, void *, void *);
+void MatFromUpAndHeading184858(void *, void *, void *);
 
 extern "C" void Mat4x4Identity1B38D0__FPv(void *);
 extern "C" void func_0011A6E0__FPcP12UnkObj198D20i(void *, int, Mat4x4f *);
@@ -194,7 +194,7 @@ void func_0017F7B8(char *arg0)
     Vec3f *v = (Vec3f *)(arg0 + 0xD4);
     sp.v = *v;
     sp.a = fmodf(*(f32 *)(arg0 + 0x98), 6.2831855f);
-    func_00184858(arg0 + 0xE0, &sp, arg0 + 0x78);
+    MatFromUpAndHeading184858(arg0 + 0xE0, &sp, arg0 + 0x78);
 }
 #endif
 
@@ -209,7 +209,7 @@ void func_0017FF90(char *arg0, char *arg1)
     sp[1] = *(f32 *)(arg1 + 0xD8);
     sp[2] = *(f32 *)(arg1 + 0xDC);
     sp[3] = fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f);
-    func_00184858(arg1 + 0xE0, sp, arg1 + 0x78);
+    MatFromUpAndHeading184858(arg1 + 0xE0, sp, arg1 + 0x78);
     *(int *)(*(char **)(arg1 + 0x1F0) + 0x1C) = 0;
     *(int *)(*(char **)(arg1 + 0x1CC) + 4) &= ~7;
     *(int *)(arg0 + 4) &= ~0x200000;

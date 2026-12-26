@@ -917,7 +917,7 @@ struct UnkObjDef;
 extern "C" {
 UnkModel118478 *FindResourceOfType8_1263D0__Fi(int);
 int *CreateObj3C191DD8__Ffff(f32, f32, f32);
-void func_00118C78(void *, int);
+void MoveOnTrack118C78(void *, int);
 UnkObjDef *FindPickupDef__FPCc(const char *);
 void func_0014FB08__FPvii(void *, UnkObjDef *, int);
 int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(UnkObjDef *, void *, void *, int);
@@ -964,7 +964,7 @@ UnkObj118478 *InitAnimCamObject118478(UnkObj118478 *obj, UnkDef118478 *def, int 
     do {
         *obj->mNode18 = 2;
     } while (0);
-    func_00118C78(obj, 0);
+    MoveOnTrack118C78(obj, 0);
     func_00118E40(obj, 0);
     UnkObjDef *phys = FindPickupDef__FPCc("objanimcam");
     func_0014FB08__FPvii(obj, phys, 0);
@@ -985,4 +985,150 @@ UnkObj118478 *InitAnimCamObject118478(UnkObj118478 *obj, UnkDef118478 *def, int 
     if (obj->mModel44 != 0 && ((obj->mModel44->mFlags02 & 0xC) >> 2) == 1)
         obj->mFlags4A |= 0x10;
     return obj;
+}
+
+#include "game/Parser.h"
+extern UnkKeyword data_0025A1E0[]; // 0x0025A1E0
+int HashStringCRC32(const char *);
+
+struct UnkAnimCam118F30 { int mEye00; int mTarget04; };
+struct UnkAnimCams118F30
+{
+    u8 mCount00;
+    char pad01[3];
+    UnkAnimCam118F30 mCams04[2];
+};
+
+#ifdef NON_MATCHING
+// Reads an "animcams" block: its name and, for each camera, the hashes of its eye and target.
+// 17 lines: arg1 + 4 is kept in a register and the table address is loaded again each turn.
+extern "C" void ParseAnimCams118F30(UnkParser *arg0, UnkAnimCams118F30 *arg1, char *name)
+{
+    char eye[0x80];
+    char target[0x80];
+    int done = 0;
+    func_001191D0((s8 *)arg1);
+    arg0->ReadString1C2C78("name", name);
+    while (arg0->mEof102C == 0 && done == 0)
+    {
+        arg0->NextKeyword1C1D28(data_0025A1E0);
+        switch (arg0->mToken14)
+        {
+        case 3:
+            done = 1;
+            break;
+        case 2:
+            if (arg0->ReadString1C2C78("eye", eye) != 0)
+                arg1->mCams04[arg1->mCount00].mEye00 = HashStringCRC32(eye);
+            if (arg0->ReadString1C2C78("target", target) != 0)
+                arg1->mCams04[arg1->mCount00].mTarget04 = HashStringCRC32(target);
+            if (arg1->mCams04[arg1->mCount00].mEye00 != 0 || arg1->mCams04[arg1->mCount00].mTarget04 != 0)
+                arg1->mCount00++;
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+#endif
+
+extern "C" void func_00117B30__FPcPCcPCvPCf(int, int, void *, void *);
+extern "C" void GetObjectTransformNow1F3F30__FiPvT1(int, void *, void *);
+
+struct UnkNode118C78
+{
+    char pad00[4];
+    Vec3f mPos04;
+    Vec3f mPos10;
+};
+
+struct UnkAnimated118C78
+{
+    char pad00[0x18];
+    UnkNode118C78 *mNode18;
+    int mPad1C;
+    Vec3f *mPlace20;
+    int mPad24;
+    Vec3f mStep28;
+    Track118B50 mTracks34[2];
+    int mPad44;
+    u8 mTrack48;
+    u8 mPad49;
+    u16 mFlags4A;
+    u16 mKey4C;
+    u16 mKey4E;
+    f32 mTime50;
+    int mPad54;
+    int mPhysics58;
+    int mMotion5C;
+};
+
+// Moves an object along its track, or to its place when it has none, and copies the position of its physics object to its node.
+void MoveOnTrack118C78(void *object, int moving)
+{
+    UnkAnimated118C78 *arg0 = (UnkAnimated118C78 *)object;
+    if (arg0->mTracks34[arg0->mTrack48].first != 0)
+    {
+        Vec3f pos;
+        EvalCurve1AF368__FPUcPUsii(arg0->mTracks34[arg0->mTrack48].first, &arg0->mKey4C, &arg0->mTime50, &pos);
+        if (arg0->mPhysics58 != 0)
+        {
+            VuVec zero;
+            VuVec to;
+            VuSetZero(&zero);
+            do { to.x = pos.x; to.y = pos.y; to.z = pos.z; } while (0);
+            func_00117B30__FPcPCcPCvPCf(arg0->mMotion5C, arg0->mPhysics58, &zero, &to);
+        }
+        else
+        {
+            Vec3f *at = &arg0->mNode18->mPos10;
+            at->x = pos.x;
+            at->y = pos.y;
+            at->z = pos.z;
+        }
+    }
+    else if (arg0->mPlace20 != 0 && (moving == 0 || (arg0->mFlags4A & 0x80)))
+    {
+        Vec3f *place = arg0->mPlace20;
+        if (arg0->mPhysics58 != 0)
+        {
+            VuVec zero;
+            VuVec to;
+            VuSetZero(&zero);
+            do
+            {
+            f32 *from = &arg0->mPlace20->x;
+            to.x = *from++;
+            to.y = *from++;
+            to.z = *from;
+            } while (0);
+            func_00117B30__FPcPCcPCvPCf(arg0->mMotion5C, arg0->mPhysics58, &zero, &to);
+        }
+        else
+        {
+            Vec3f *at = &arg0->mNode18->mPos10;
+            at->x = place->x;
+            at->y = place->y;
+            at->z = place->z;
+        }
+    }
+    if (arg0->mFlags4A & 0x200)
+    {
+        Vec3f *at = &arg0->mNode18->mPos04;
+        Vec3f *step = &arg0->mStep28;
+        at->Set(at->x + step->x, at->y + step->y, at->z + step->z);
+    }
+    if (arg0->mPhysics58 != 0)
+    {
+        Vec3f pos;
+        Vec4f to;
+        Vec4f rot;
+        GetObjectTransformNow1F3F30__FiPvT1(arg0->mPhysics58, &rot, &to);
+        do { pos.x = to.x; pos.y = to.y; pos.z = to.z; } while (0);
+        Vec3f *at = &arg0->mNode18->mPos10;
+        at->x = pos.x;
+        at->y = pos.y;
+        at->z = pos.z;
+    }
 }

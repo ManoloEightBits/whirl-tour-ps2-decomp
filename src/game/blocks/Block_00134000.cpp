@@ -101,7 +101,7 @@ void FreePlayerList12F470(void *);       // 0x0012F470
 struct UnkObj12E7D8 { void EndTaskField1412E7D8(); }; // 0x0012E7D8
 void func_0013C000(void *);       // 0x0013C000
 void SceneRootDestroy198210(int);          // 0x00198210
-void func_00101E58(void *, int);  // 0x00101E58
+void DestroyAgentLists101E58(void *, int);  // 0x00101E58
 void DestroyItems139730(void *, int);  // 0x00139730
 void func_00139FB8(void *, int);  // 0x00139FB8
 void DestroyItems13FC20(void *, int);  // 0x0013FC20
@@ -307,7 +307,7 @@ void func_00134530(int unused, UnkObj134530 *arg1)
     if (arg1->mField1C != 0)
         SceneRootDestroy198210(arg1->mField1C);
     if (arg1->mField0C != 0)
-        func_00101E58(arg1->mField0C, 3);
+        DestroyAgentLists101E58(arg1->mField0C, 3);
     if (arg1->mField78 != 0)
         DestroyItems139730(arg1->mField78, 3);
     if (arg1->mFieldBC != 0)
@@ -1677,7 +1677,7 @@ int GetField98__12UnkObj12F188(void *);
 const char *GetText151D40__FUs(u16);
 int GetFieldC4At12F1E0__12UnkObj12F1E0i(void *, int);
 f32 *func_0012F258__FPvi(void *, int);
-void func_001393F8(void *);
+void DrawGoal1393F8(void *);
 void func_0013ABD8__FP12UnkObj13ABD8(void *);
 int func_00155740__Fv();
 int func_00155A28__Fv();
@@ -1883,7 +1883,7 @@ void func_00135000(int arg0, void *arg1)
     case 2:
     case 9:
         func_00134EB0((UnkObj134EB0 *)arg1);
-        func_001393F8(HUD(void *, 0x78));
+        DrawGoal1393F8(HUD(void *, 0x78));
         break;
     case 6:
         func_0013ABD8__FP12UnkObj13ABD8(HUD(void *, 0xBC));

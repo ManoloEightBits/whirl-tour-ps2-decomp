@@ -632,7 +632,7 @@ void func_00166588(char *, int);
 void func_00166C18(char *, int);
 void func_00167640(UnkObj167640 *, int);
 extern "C" {
-void func_00166A28(void *, void *, int);
+void WriteTrailPoint166A28(void *, void *, int);
 void func_00166CC8(void *, f32);
 void func_001676B0(void *);
 void func_00167728(void *, int, f32);
@@ -680,7 +680,7 @@ void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
             if (arg0->mCount08 == 0)
             {
                 func_00166588((char *)arg0, 0);
-                func_00166A28(arg0, arg0->mPos34, arg0->mCount08);
+                WriteTrailPoint166A28(arg0, arg0->mPos34, arg0->mCount08);
                 func_00167640((UnkObj167640 *)arg0, arg0->mCount08);
                 if (arg0->mCount08 >= 2)
                 {
@@ -700,13 +700,13 @@ void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
                     {
                         prev = half - 1;
                         func_00166588((char *)arg0, prev);
-                        func_00166A28(arg0, arg0->mPos34, prev);
+                        WriteTrailPoint166A28(arg0, arg0->mPos34, prev);
                     }
                     else
                     {
                         func_00166588((char *)arg0, (u8)(arg0->mCount08 - 1));
                         prev = (u8)-1;
-                        func_00166A28(arg0, arg0->mPos34, arg0->mCount08 - 1);
+                        WriteTrailPoint166A28(arg0, arg0->mPos34, arg0->mCount08 - 1);
                     }
                     func_00167640((UnkObj167640 *)arg0, half);
                     func_00167640((UnkObj167640 *)arg0, prev);
@@ -734,7 +734,7 @@ void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
             else
             {
                 func_00166588((char *)arg0, arg0->mCount08);
-                func_00166A28(arg0, arg0->mPos34, arg0->mCount08);
+                WriteTrailPoint166A28(arg0, arg0->mPos34, arg0->mCount08);
                 func_00167640((UnkObj167640 *)arg0, arg0->mCount08);
                 if (arg0->mCount08 >= 2)
                 {
@@ -920,3 +920,74 @@ void *InitDome165100(void *arg0, f32 x, f32 y, f32 z)
     func_00165D70((UnkObj165D70 *)dome, -3.0f, 2.0f, 25.0f, 0.3f, 0.175f);
     return dome;
 }
+
+struct UnkTrailPoint166A28
+{
+    f32 mWidth00;
+    f32 mStep04;
+    char pad08[0xC];
+    Vec3f mDir14;
+    Vec3f mSide20;
+    char pad2C[0xC];
+};
+
+struct UnkTrail166A28
+{
+    char pad00[9];
+    u8 mRow09;
+    char pad0A[2];
+    f32 *mVertices0C;
+    f32 *mTexCoords10;
+    char pad14[0x10];
+    UnkTrailPoint166A28 *mPoints24;
+};
+
+#ifdef NON_MATCHING
+// Writes the two border vertices of a point of a trail and their texture coordinates, and moves the position on to the next one.
+// 15 lines: only $v0 and $v1 are swapped in the first point. Tried: named byte offsets, one shared index, every declaration order.
+void WriteTrailPoint166A28(UnkTrail166A28 *arg0, Vec3f *pos, int index)
+{
+    int row = index + 2;
+    int offset = index * sizeof(UnkTrailPoint166A28);
+    int quad = row * 4;
+    int n = quad + row * 2;
+    int left = n * 4;
+    n += 3;
+    int right = n * 4;
+    n = quad + 2;
+    int second = n * 4;
+    Vec3f at;
+    {
+        UnkTrailPoint166A28 *point = (UnkTrailPoint166A28 *)(offset + (int)arg0->mPoints24);
+        f32 width = point->mWidth00;
+        Vec3f *side = &point->mSide20;
+        at.Set(pos->x + width * side->x, pos->y + width * side->y, pos->z + width * side->z);
+        *(f32 *)(left + (int)arg0->mVertices0C) = at.x;
+        ((f32 *)(left + (int)arg0->mVertices0C))[1] = at.y;
+        ((f32 *)(left + (int)arg0->mVertices0C))[2] = at.z;
+    }
+    {
+        UnkTrailPoint166A28 *point = (UnkTrailPoint166A28 *)(offset + (int)arg0->mPoints24);
+        f32 width = -point->mWidth00;
+        Vec3f *side = &point->mSide20;
+        at.Set(pos->x + width * side->x, pos->y + width * side->y, pos->z + width * side->z);
+        *(f32 *)(right + (int)arg0->mVertices0C) = at.x;
+        ((f32 *)(right + (int)arg0->mVertices0C))[1] = at.y;
+        ((f32 *)(right + (int)arg0->mVertices0C))[2] = at.z;
+    }
+    {
+        UnkTrailPoint166A28 *point = (UnkTrailPoint166A28 *)(offset + (int)arg0->mPoints24);
+        f32 step = point->mStep04;
+        Vec3f *dir = &point->mDir14;
+        pos->Set(pos->x + step * dir->x, pos->y + step * dir->y, pos->z + step * dir->z);
+    }
+    int next = arg0->mRow09 + 1;
+    int step5 = next % 5;
+    arg0->mRow09 = next;
+    arg0->mTexCoords10[quad] = 0.0f;
+    f32 v = (f32)step5 * 0.25f;
+    arg0->mTexCoords10[quad + 1] = v;
+    *(f32 *)(second + (int)arg0->mTexCoords10) = 1.0f;
+    ((f32 *)(second + (int)arg0->mTexCoords10))[1] = v;
+}
+#endif

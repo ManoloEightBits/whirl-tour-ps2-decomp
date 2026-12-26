@@ -1016,7 +1016,7 @@ void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(u8 *, Vec4f *, int);
 f32 fmodf(f32, f32);
 void SetTrickKindFlags1733A0(void *, int);
 }
-void func_00184858(void *, void *, void *); // 0x00184858
+void MatFromUpAndHeading184858(void *, void *, void *); // 0x00184858
 
 // 0x00174630: eases the drawn up vector (+0x120) towards the real one (+0xD4), leans it in states 5 and 7, and builds the
 // matrix at +0x130 from it, the heading and the position
@@ -1071,7 +1071,7 @@ void func_00174630(char *arg0, f32 fparg0)
     sp0.z = sp10.z;
     } while (0);
     do { sp0.w = fmodf(yaw, 6.2831855f); } while (0);
-    func_00184858(arg0 + 0x130, &sp0, arg0 + 0x78);
+    MatFromUpAndHeading184858(arg0 + 0x130, &sp0, arg0 + 0x78);
 }
 
 
@@ -2072,7 +2072,7 @@ void ScooterFollowPathState1771D8(void *arg0, Scooter *arg1)
 
     do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
     do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
-    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    MatFromUpAndHeading184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
         *(void **)((char *)arg0 + 0x1C) = (void *)&func_00177050;
@@ -2280,7 +2280,7 @@ void func_00175DF0(void *arg0, Scooter *arg1)
     func_00174888(arg1);
     do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
     do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
-    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    MatFromUpAndHeading184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
     if (arg1->mField210 >= 0)
     {
         if (func_0011A470(arg1->mField1A0) != 0 && func_0011A570(arg1->mField1A0) == 0)
@@ -2765,7 +2765,7 @@ void UpdateWallRide1785D0(void *arg0, Scooter *arg1)
     arg1->mField98 = func_00174448(arg1, (Vec3f *)((char *)arg1 + 0x84));
     do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
     do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
-    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    MatFromUpAndHeading184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
         CopyVec((Vec3f *)((char *)arg1 + 0x5FC), (Vec3f *)((char *)arg1 + 0x20));
@@ -2796,7 +2796,7 @@ void UpdateWallRide1785D0(void *arg0, Scooter *arg1)
     SetVec((Vec3f *)((char *)arg1 + 0xD4), 0.0f, 1.0f, 0.0f);
     do { CopyVec((Vec3f *)&q, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
     do { q.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
-    func_00184858((char *)arg1 + 0xE0, &q, &arg1->mPos78);
+    MatFromUpAndHeading184858((char *)arg1 + 0xE0, &q, &arg1->mPos78);
     MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1((Mat4x4f *)((char *)arg1 + 0xE0), (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)&local);
     local.x = sign * -0.1f;
     f32 fall;
@@ -3049,12 +3049,12 @@ void UpdateManual17A0A0(void *arg0, Scooter *arg1)
     Vec4f p;
     do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
     do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
-    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    MatFromUpAndHeading184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
     func_00174C88(arg1, 0, dec, top);
 }
 
 void func_0017FE38(char *, char *);   // 0x0017FE38
-void func_0012FB30(void *, f32, f32); // 0x0012FB30
+void UpdateStepSpeed12FB30(void *, f32, f32); // 0x0012FB30
 extern "C" int Action1B8820__9AnimModel(void *);
 int func_0011A470(void *);
 
@@ -3382,7 +3382,7 @@ void UpdateGround179320(void *arg0, Scooter *arg1)
     }
     if (MOVE184 == 5 || MOVE184 == 6)
     {
-        func_0012FB30(*(void **)((char *)arg1 + 0x1A4), SPEED90, *(f32 *)((char *)arg1->mState208 + 8));
+        UpdateStepSpeed12FB30(*(void **)((char *)arg1 + 0x1A4), SPEED90, *(f32 *)((char *)arg1->mState208 + 8));
         SetField54__9AnimModelf(arg1->mField1A0, *(f32 *)(*(char **)((char *)arg1 + 0x1A4) + 0x28));
     }
     else
@@ -3390,7 +3390,7 @@ void UpdateGround179320(void *arg0, Scooter *arg1)
     Vec4f p;
     do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
     do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
-    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    MatFromUpAndHeading184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
     int turn = 0;
     if (pad & 0x10000000)
     {
@@ -3451,7 +3451,7 @@ void UpdateLip17BC88(void *arg0, Scooter *arg1)
     Vec4f p;
     do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
     do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
-    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    MatFromUpAndHeading184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
         do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_00180060__FiPc; } while (0);
@@ -3738,7 +3738,7 @@ void func_0017A910(void *arg0, Scooter *arg1)
         Vec3f *pp;
         do { pp = (Vec3f *)&p; CopyVec(pp, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
         do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
-        func_00184858((char *)arg1 + 0xE0, pp, &arg1->mPos78);
+        MatFromUpAndHeading184858((char *)arg1 + 0xE0, pp, &arg1->mPos78);
     }
     SetFieldsACB01BC438(arg1->mField1A8, 0.1f, 0.4f);
     if (*(int *)((char *)arg0 + 0x10) == 0)
@@ -4040,7 +4040,7 @@ struct UnkObj168900
     char mData00[0x2C];
 };
 UnkObj168900 *InitQuadArray168900(UnkObj168900 *, int, f32);
-void func_001686B0(UnkObj168900 *, const Vec3f *, const Vec3f *, const Vec3f *, f32);
+void AddTrailPoints1686B0(UnkObj168900 *, const Vec3f *, const Vec3f *, const Vec3f *, f32);
 struct Obj180130A;
 struct Obj180130B;
 void func_00180130(Obj180130A *, Obj180130B *);
@@ -4062,7 +4062,7 @@ void UpdateSlide17C960(void *arg0, Scooter *arg1)
     Vec3f down;
     do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
     do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
-    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    MatFromUpAndHeading184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
     SetFieldsACB01BC438(arg1->mField1A8, 0.1f, 0.4f);
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
@@ -4114,8 +4114,8 @@ void UpdateSlide17C960(void *arg0, Scooter *arg1)
         if (arg1->mParams1C0->mWheels180 != 0)
         {
             f32 wide = (FIELD(f32, 0x674) * 3.3333333f <? 1.0f) * 0.4f;
-            func_001686B0(FIELD(UnkObj168900 *, 0x66C), &right, (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xD4), wide);
-            func_001686B0(FIELD(UnkObj168900 *, 0x670), &left, (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xD4), wide);
+            AddTrailPoints1686B0(FIELD(UnkObj168900 *, 0x66C), &right, (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xD4), wide);
+            AddTrailPoints1686B0(FIELD(UnkObj168900 *, 0x670), &left, (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xD4), wide);
         }
         Vec3f turn;
         Vec3f spin;
@@ -4188,8 +4188,8 @@ void UpdateSlide17C960(void *arg0, Scooter *arg1)
         if (arg1->mParams1C0->mWheels180 != 0)
         {
             f32 wide = (1.0f - (FIELD(f32, 0x674) / dur <? 1.0f)) * 0.4f;
-            func_001686B0(FIELD(UnkObj168900 *, 0x66C), &right, (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xD4), wide);
-            func_001686B0(FIELD(UnkObj168900 *, 0x670), &left, (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xD4), wide);
+            AddTrailPoints1686B0(FIELD(UnkObj168900 *, 0x66C), &right, (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xD4), wide);
+            AddTrailPoints1686B0(FIELD(UnkObj168900 *, 0x670), &left, (Vec3f *)((char *)arg1 + 0x84), (Vec3f *)((char *)arg1 + 0xD4), wide);
         }
         if (func_0011A470(arg1->mField1A0) != 0)
             do { *(int *)((char *)arg0 + 4) &= ~0x20000; } while (0);
@@ -4355,7 +4355,7 @@ void DoFall177BB8(void *arg0, Scooter *arg1)
     f32 dist;
     do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
     do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
-    func_00184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
+    MatFromUpAndHeading184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
         do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0017FD70; } while (0);
@@ -4596,7 +4596,7 @@ void AlignToSlope173710(void *arg0, int move, int place)
         s->mField98 = angle;
         do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)s + 0xD4)); } while (0);
         do { p.w = fmodf(angle, 6.2831855f); } while (0);
-        func_00184858(side, &p, &s->mPos78);
+        MatFromUpAndHeading184858(side, &p, &s->mPos78);
         if (move)
         {
             f32 speed = s->mField90 * *(f32 *)((char *)s->mParams1C0 + 0x150) * amount;

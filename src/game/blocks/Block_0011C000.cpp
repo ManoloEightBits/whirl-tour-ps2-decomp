@@ -477,7 +477,7 @@ void func_0011F8F8(char *arg0, Vec3f *arg1)
 
 extern "C" f32 FastAtan2_1B1048__Fff(f32, f32);
 extern "C" int GetPhysics70__9ObjCamera(void *);
-extern "C" void func_001918A0__FPvP7Mat4x4fT1(void *);
+extern "C" void PlaceCamera1918A0__FPvP7Mat4x4fT1(void *);
 
 void FaceCameraAlongMatrix11EE30(char *arg0, const f32 *arg1)
 {
@@ -490,7 +490,7 @@ void FaceCameraAlongMatrix11EE30(char *arg0, const f32 *arg1)
     p[0] = pos[0];
     p[1] = pos[1];
     p[2] = pos[2];
-    func_001918A0__FPvP7Mat4x4fT1(anim);
+    PlaceCamera1918A0__FPvP7Mat4x4fT1(anim);
     VuVec v;
     VuVec zero;
     VuSetZero(&zero);
@@ -918,4 +918,40 @@ int IsLineBlocked11EEF8(char *arg0, Vec3f *from, Vec3f *to)
         RemoveOwnerEntry20AC30__FPv(hash);
     }
     return hit;
+}
+
+struct UnkPart11F6A0
+{
+    char pad00[0x38];
+    f32 mSize38;
+};
+
+struct UnkOwner11F6A0
+{
+    char pad00[0x4C];
+    UnkPart11F6A0 *mPart4C;
+    UnkPart11F6A0 *mPart50;
+    UnkPart11F6A0 *mPart54;
+    UnkPart11F6A0 *mPart58;
+};
+
+static inline void SetSize11F6A0(UnkPart11F6A0 *part, f32 size)
+{
+    if (size > 0.0f)
+        part->mSize38 = size;
+    else
+        part->mSize38 = 0.0001f;
+}
+
+// Sets the same value (at least 0.0001) in the four parts.
+void SetPartsField38_11F6A0(UnkOwner11F6A0 *arg0, f32 size)
+{
+    SetSize11F6A0(arg0->mPart50, size);
+    SetSize11F6A0(arg0->mPart54, size);
+    SetSize11F6A0(arg0->mPart58, size);
+    SetSize11F6A0(arg0->mPart54, size);
+    if (size > 0.0f)
+        arg0->mPart4C->mSize38 = size;
+    else
+        arg0->mPart4C->mSize38 = 0.0001f;
 }

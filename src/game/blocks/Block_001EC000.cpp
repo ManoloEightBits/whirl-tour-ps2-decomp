@@ -385,12 +385,12 @@ struct UnkTop1EF1E8
 extern "C" void MatTransposeMulVec209B60(int, void *);
 extern "C" void func_001D9490(int, int, void *, int, char *, char *);
 
-f32 func_001B1750(f32, f32); // 0x001B1750
+f32 ArcTangent1B1750(f32, f32); // 0x001B1750
 void func_001EF0C0(void *arg0, f32 *arg1, f32 *arg2, f32 fparg0, f32 fparg1)
 {
     f32 t = sqrtf(fparg1) + 1.0f;
     f32 x = fparg0 * t;
-    f32 r = func_001B1750(x, t);
+    f32 r = ArcTangent1B1750(x, t);
     f32 r2 = r * r;
     f32 c = (1.0f - r2 * 0.5f) + (r2 * 0.041666668f) * r2;
     *arg1 = c;
@@ -867,7 +867,7 @@ void RestoreCoreSpeeds1ECCB8(char *arg0, char **arg1)
 
 extern "C" f32 sqrtf(f32);
 extern "C" int func_001E2808__FP12UnkObj1E2808(void *);
-extern "C" f32 func_001B1750__Fff(f32);
+extern "C" f32 ArcTangent1B1750__Fff(f32);
 extern "C" void VecSubProjected2083C0__FPvPCfT1(void *, const f32 *, const f32 *);
 extern "C" f32 Length208178__8PhysVec3(const void *);
 extern "C" void VecNormalize208288__FP5Vec3f(void *);
@@ -883,7 +883,7 @@ static inline f32 Call1EE408(char *o, int slot)
 
 static inline f32 Cos1EE408(f32 x, f32 one, f32 half, f32 sixth)
 {
-    f32 a = func_001B1750__Fff(x);
+    f32 a = ArcTangent1B1750__Fff(x);
     f32 s = a * a;
     return one - s * half + s * (s * sixth);
 }
@@ -1740,7 +1740,7 @@ extern "C" void func_001EE408__FPcT0(void *, void *);
 static inline f32 Cos1EDB18(f32 x)
 {
     f32 one = 1.0f;
-    f32 a = func_001B1750__Fff(x);
+    f32 a = ArcTangent1B1750__Fff(x);
     f32 s = a * a;
     return one - s * 0.5f + s * 0.041666668f * s;
 }

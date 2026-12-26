@@ -1807,3 +1807,13 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **`f20`/`f21` swapped among the constants of several `Set`:** one of the `Set` is the method alone and the others go in `do { } while (0)`; try each of them (`0x0013EBD0`).
 - **Only the order of the arguments of a call in an inline differs:** `do { } while (0)` around the call, in a copy of the inline (`0x0016F9A0`, 5 lines to 0).
 - **`beql divisor, zero` / `break 7` in both arms of a minimum of two divisions:** each arm repeats the division, `if (a / n < b / n) count = a / n; else count = b / n;` (`0x001C0B88`).
+- **The first test of a loop uses `$v1`, ours `$v0`, right after a call:** the callee returns a value that is not used; declare it with a return type
+  (`0x001287D8`, with a pointer to the local parser used in the whole loop).
+- **Same instructions with the `nop` before a `case` in another place:** `do { } while (0)` around the last statement of the previous `case` (`0x00129140`).
+- **A vtable pointer in the middle of an object:** it is the end of the base class; put the later fields in a derived one (`0x0010D868`).
+- **`addu` of an index and a base in the other order:** write the sum in bytes, `(T *)(i * sizeof(T) + (int)base)` (`0x001990E8`, `0x00166A28`).
+- **`movn`/`movz` where the game branches:** `if`/`else` in place of the ternary (`0x00129140`).
+- **A run of stores that the game leaves almost in the order of the source:** `do { } while (0)` around each statement, and only the `Set` calls whose addresses
+  are mixed go in one group; a constant loaded before the group is a local of it, `int on = 1;` (`0x00194FA0`, 98 lines to 0).
+- **Two saved registers swapped and `switch` with one compare more:** switch on `(u32)` of the value, and the stores without `do { } while (0)` (`0x001613C0`, 68 lines to 0).
+- **The counter of a second loop set before the call that precedes it:** declare it before the call, `u8 n = 0xF0; list.Create(); for (; ...)` (`0x0010B1A8`).

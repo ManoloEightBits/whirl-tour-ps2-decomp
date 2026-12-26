@@ -29,7 +29,7 @@ extern "C" void __builtin_delete(void *);
 // Functions of 0x00114000..0x00117FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_00115D70(int, int); // 0x00115D70
+void InitOrFreeVectors115D70(int, int); // 0x00115D70
 
 int ReturnZero115E38()
 {
@@ -74,12 +74,12 @@ void ResetPhysicsEnv115F58()
 
 void Action115D70At1161E0()
 {
-    func_00115D70(1, 0xFFFF);
+    InitOrFreeVectors115D70(1, 0xFFFF);
 }
 
 void Action115D70At116200()
 {
-    func_00115D70(0, 0xFFFF);
+    InitOrFreeVectors115D70(0, 0xFFFF);
 }
 
 extern "C" void *__builtin_new(u32);
@@ -813,5 +813,106 @@ void *func_00116560(UnkObjDef *def, const Vec3f *pos, const Vec4f *quat, int mod
         PhysicsClear1F34B0__FPvi(obj, 1);
     Destroy1FEB50((void **)&tpl, 2);
     return obj;
+}
+#endif
+
+extern "C" {
+char *GetText151D40__FUs(u16);
+void DrawText19B758__FPv(void *);
+}
+
+struct UnkItem114F10
+{
+    char pad00[4];
+    u16 mText04;
+    char pad06[0xA];
+};
+
+struct UnkDialog114F10
+{
+    u16 mTitle00;
+    char pad02[6];
+    int mSelected08;
+    int mCount0C;
+    UnkItem114F10 *mItems10;
+};
+
+struct UnkText114F10
+{
+    int mAlign00;
+    Vec3f mPos04;
+    Vec3f mOffset10;
+    Vec3f mScale1C;
+    u32 mColor28;
+    int mPad2C;
+    char *mString30;
+    int mPad34;
+    f32 mHeight38;
+};
+
+// Draws a dialog: its title and, under it, its items, with the ones not selected darker.
+void DrawDialog114F10(void *dialogVoid, void *textVoid, f32 x, f32 y)
+{
+    UnkDialog114F10 *dialog = (UnkDialog114F10 *)dialogVoid;
+    UnkText114F10 *text = (UnkText114F10 *)textVoid;
+    f32 step = -40.0f;
+    text->mScale1C.Set(0.65f, 0.65f, 1.0f);
+    do { text->mColor28 = 0x80808080; } while (0);
+    do { text->mAlign00 &= ~0x22; } while (0);
+    text->mPos04.Set(x, y, 0.0f);
+    text->mString30 = GetText151D40__FUs(dialog->mTitle00);
+    do { } while (0);
+    UnkDialog114F10 *shown = dialog;
+    DrawText19B758__FPv(text);
+    y -= text->mHeight38;
+    y += step;
+    int i = 0;
+    while (i < shown->mCount0C)
+    {
+        do {
+            if (i == shown->mSelected08)
+                text->mColor28 = 0x80808080;
+            else
+                text->mColor28 = 0x26262626;
+        } while (0);
+        text->mPos04.Set(x, y, 0.0f);
+        do { text->mString30 = GetText151D40__FUs(shown->mItems10[i].mText04); } while (0);
+        DrawText19B758__FPv(text);
+        i++;
+        y += step;
+    }
+}
+
+extern "C" void ActionFree20A0E8__FPv(void *);
+
+static inline void InitVec115D70(UnkVec116150 *vec)
+{
+    vec->mCap00 = 0;
+    vec->mData04 = 0;
+}
+
+#ifdef NON_MATCHING
+// Constructor and destructor calls of the two global vectors of this file.
+// 4 lines: order of a store and of the address of the second vector. Tried: groups in do/while, pointers, inline init, counts next to each vector.
+void InitOrFreeVectors115D70(int init, int priority)
+{
+    if (priority == 0xFFFF)
+    {
+        if (init != 0)
+        {
+            do
+            {
+                InitVec115D70(&data_00259F20);
+                InitVec115D70(&data_00259F28);
+            } while (0);
+            data_00259F20.mCount02 = 0;
+            data_00259F28.mCount02 = 0;
+        }
+        else
+        {
+            ClearVec115908(&data_00259F28);
+            ClearVec115908(&data_00259F20);
+        }
+    }
 }
 #endif

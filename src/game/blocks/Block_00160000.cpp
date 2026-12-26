@@ -1088,3 +1088,78 @@ void DrawModelsAtPlaces163698(UnkObj163698 *arg0)
     }
     glPopMatrix();
 }
+
+struct UnkBossMove1613C0
+{
+    int mName00;
+    f32 mWalkSpeed04;
+    f32 mRunSpeed08;
+    f32 mMaxAcc0C;
+    f32 mMaxDeacc10;
+    f32 mMaxTurn14;
+    Vec3f mLength18;
+    Vec3f mOffset24;
+    f32 mAngle30;
+    f32 mStepSize34;
+    f32 mDistFact38;
+};
+extern "C" int ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(UnkParser *, const char *, f32 *, f32 *, f32 *);
+extern UnkKeyword data_00262418[]; // 0x00262418
+
+// Reads a "bossmovement" block: its speeds and its rays.
+void ParseBossMovement1613C0(UnkParser *arg0, UnkBossMove1613C0 *arg1, char *name)
+{
+    int done = 0;
+    arg0->ReadString1C2C78("name", name);
+    InitDefaults161A88((UnkObj161A88 *)arg1);
+    arg1->mName00 = HashStringCRC32(name);
+    while (arg0->mEof102C == 0 && done == 0)
+    {
+        arg0->NextKeyword1C1D28(data_00262418);
+        switch ((u32)arg0->mToken14)
+        {
+        case 0:
+        {
+            f32 walkSpeed, runSpeed, maxAcc, maxDeacc, maxTurn;
+            arg0->ReadFloat1C3270("walkspeed", &walkSpeed);
+            arg0->ReadFloat1C3270("runspeed", &runSpeed);
+            arg0->ReadFloat1C3270("maxacc", &maxAcc);
+            arg0->ReadFloat1C3270("maxdeacc", &maxDeacc);
+            arg0->ReadFloat1C3270("maxturn", &maxTurn);
+            arg1->mWalkSpeed04 = walkSpeed;
+            arg1->mRunSpeed08 = runSpeed;
+            arg1->mMaxAcc0C = maxAcc;
+            arg1->mMaxDeacc10 = maxDeacc;
+            arg1->mMaxTurn14 = maxTurn;
+            break;
+        }
+        case 1:
+        {
+            f32 l0, l1, l2, o0, o1, o2, angle, stepSize, distFact;
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, "length", &l0, &l1, &l2);
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, "loffset", &o0, &o1, &o2);
+            arg0->ReadFloat1C3270("angle", &angle);
+            arg0->ReadFloat1C3270("stepsize", &stepSize);
+            arg0->ReadFloat1C3270("distfact", &distFact);
+            f32 factor = distFact < 1.0f ? distFact : 1.0f;
+            f32 radians = angle * 0.017453294f;
+            arg1->mLength18.x = l0;
+            arg1->mLength18.y = l1;
+            arg1->mLength18.z = l2;
+            arg1->mOffset24.x = o0;
+            arg1->mOffset24.y = o1;
+            arg1->mOffset24.z = o2;
+            arg1->mAngle30 = radians;
+            arg1->mStepSize34 = stepSize;
+            arg1->mDistFact38 = factor;
+            break;
+        }
+        case 2:
+            done = 1;
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}

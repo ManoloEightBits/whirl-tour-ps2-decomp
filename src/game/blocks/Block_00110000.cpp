@@ -699,7 +699,7 @@ char *FindPickupDef__FPCc(const char *);
 int FindResourceOfType5_1262B0__Fi(int);
 int FindResourceOfType3_1262E0__Fi(int);
 int GetScooterModels1561B8__Fv();
-void func_001918A0__FPvP7Mat4x4fT1(void *);
+void PlaceCamera1918A0__FPvP7Mat4x4fT1(void *);
 }
 
 struct UnkVec113FA0
@@ -777,7 +777,7 @@ void *CreateObjStat113FA0()
         stat->mCamera54->mPos04.Set(0.0f, -0.3f, 0.0f);
         do { stat->mCamera54->mField20 = 7.0f; } while (0);
         stat->mCamera54->mField28 = 1.2566372f;
-        func_001918A0__FPvP7Mat4x4fT1(stat->mCamera54);
+        PlaceCamera1918A0__FPvP7Mat4x4fT1(stat->mCamera54);
         stat->mField58 = 0.0f;
     }
     return stat;
@@ -921,3 +921,79 @@ void InitFrontEnd111C00(void *arg0, void *arg1)
         break;
     }
 }
+
+struct UnkFrontEnd1137A0
+{
+    u32 mEye00;
+    u32 mTarget04;
+    int mCount08;
+    u32 mAnims0C[0x46];
+    int mCount124;
+};
+
+#ifdef NON_MATCHING
+// Reads the front end file: the camera and the animations of the background, and the screens.
+// 18 lines: registers and order of the last stores.
+void ParseFrontEnd1137A0(UnkFrontEnd1137A0 *arg0, UnkParser *arg1)
+{
+    char name[0x80];
+    UnkString80 target;
+    int done = 0;
+    arg0->mCount124 = 0;
+    arg0->mCount08 = 0;
+    arg0->mEye00 = 0;
+    arg0->mTarget04 = 0;
+    while (arg1->mEof102C == 0 && done == 0)
+    {
+        arg1->NextKeyword1C1D28(data_00259E78);
+        switch ((u32)arg1->mToken14)
+        {
+        case 1:
+        {
+            int end = 0;
+            while (arg1->mEof102C == 0 && end == 0)
+            {
+                arg1->NextKeyword1C1D28(data_00259E78);
+                switch ((u32)arg1->mToken14)
+                {
+                case 3:
+                    if (arg0->mCount08 < 0x46)
+                    {
+                        arg1->ReadString1C2C78("name", name);
+                        u32 *anims = arg0->mAnims0C;
+                        anims[arg0->mCount08] = HashStringCRC32(name);
+                        arg0->mCount08++;
+                    }
+                    break;
+                case 2:
+                    arg1->ReadString1C2C78("eye", name);
+                    arg1->ReadString1C2C78("target", target);
+                    arg0->mEye00 = HashStringCRC32(name);
+                    arg0->mTarget04 = HashStringCRC32(target);
+                    break;
+                case 4:
+                    end = 1;
+                    break;
+                default:
+                    arg1->SkipKeyword1C2C10();
+                    break;
+                }
+            }
+            break;
+        }
+        case 5:
+            arg1->ReadString1C2C78("name", name);
+            ParseScreenItem113338((UnkObj113338 *)arg0, arg1, name);
+            break;
+        case 13:
+            done = 1;
+            break;
+        case 0:
+            break;
+        default:
+            arg1->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+#endif

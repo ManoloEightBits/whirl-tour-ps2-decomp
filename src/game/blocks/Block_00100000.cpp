@@ -33,7 +33,7 @@ struct DynArray1BB0D0
 };
 
 void *ArrayGetElement1BB098(void *list, int i); // 0x001BB098
-void func_0015DB90(void *);                      // 0x0015DB90
+void ActInFront15DB90(void *);                      // 0x0015DB90
 
 struct UnkObj102EE8
 {
@@ -346,7 +346,7 @@ void func_00102EE8(void *arg0, int arg1)
         UnkElem102EE8 *elem = *(UnkElem102EE8 **)ArrayGetElement1BB098(obj->mArr04, idx);
         if (elem->mField1E == 1)
         {
-            func_0015DB90(elem);
+            ActInFront15DB90(elem);
         }
     }
 }
@@ -642,7 +642,7 @@ extern s8 data_00262338;
 extern "C" int ArrayCreate1BB0E0__Fi(int);
 extern "C" void Destroy__14DynArray1BB0D0(int);
 extern "C" int GetCount__14UnkArray1BB0D0(int);
-extern "C" void func_0010B1A8(void *);
+extern "C" void GroupActionPoints10B1A8(void *);
 extern "C" void SetField50ToOwnField6010BE20__Fv();
 extern "C" void func_00126198__FiPvT1(int, void *, int);
 extern "C" int func_0010BD68__FP12UnkMsg10BD68();
@@ -720,14 +720,14 @@ void ClearElemsFlag20102F58(UnkObj102EE8 *arg0)
         *(int *)(elem + 0x20) &= 0xBFFFFFFF;
     }
 }
-void func_0010D868(void *);
+void PlaceOnTrack10D868(void *);
 void func_00102FC8(UnkObj102EE8 *arg0)
 {
     for (int i = 0; i < arg0->mArr04->GetCount(); i++)
     {
         char *elem = *(char **)ArrayGetElement1BB098(arg0->mArr04, i);
         if (*(u8 *)(elem + 0x1E) == 4)
-            func_0010D868(elem);
+            PlaceOnTrack10D868(elem);
     }
 }
 
@@ -912,7 +912,7 @@ void *func_00101D08(char *arg0, f32 fparg0)
         *(int *)(arg0 + 0x18) = ArrayCreate1BB0E0__Fi(4);
         func_00126198__FiPvT1(0xD, (void *)func_0010BD68__FP12UnkMsg10BD68, 0);
         SetField50ToOwnField6010BE20__Fv();
-        func_0010B1A8(arg0 + 0x14);
+        GroupActionPoints10B1A8(arg0 + 0x14);
         if (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0x14)) == 0)
         {
             Destroy__14DynArray1BB0D0(*(int *)(arg0 + 0x14));
@@ -1372,7 +1372,7 @@ void *InitBossAttackObject101AA0(void *arg0, int parent, int local, int arg3, in
 extern "C" void func_001BB348__Fii(int, int);
 void func_00100E40(char *, f32);
 void UpdateAgents102488(char *, int *, f32);
-void func_00102648(char *, int *, f32);
+void UpdateAgentsInTurn102648(char *, int *, f32);
 
 // Advances every object of the list by at most a sixtieth of a second, and frees the ones marked as finished.
 void func_00102338(int list, f32 dt)
@@ -1387,7 +1387,7 @@ void func_00102338(int list, f32 dt)
             step = 0.016666668f;
         int cycles = (int)(step * *(f32 *)(arg0 + 0x20) * 294912000.0f);
         UpdateAgents102488(arg0, &cycles, dt);
-        func_00102648(arg0, &cycles, dt);
+        UpdateAgentsInTurn102648(arg0, &cycles, dt);
         for (int i = 0; i < (*(DynArray1BB0D0 **)(arg0 + 0x1C))->GetCount(); i++)
         {
             char *elem = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0x1C), i);
@@ -1601,4 +1601,134 @@ void UpdateAgents102488(char *arg0, int *cycles, f32 dt)
             agent->Update();
         }
     }
+}
+
+extern "C" void func_00102858__FPcT0i(char *, void *, int);
+
+struct UnkAgent102648
+{
+    char pad00[0x1B];
+    u8 mField1B;
+    char pad1C[2];
+    u8 mPriority1E;
+    char pad1F;
+    int mState20;
+    f32 mTime24;
+    char pad28[0x74];
+    virtual ~UnkAgent102648();
+    virtual int Think(int cycles, f32 dt);
+    virtual void Update();
+    virtual void Virt4();
+    virtual void Virt5();
+    virtual void Virt6();
+    virtual void Virt7();
+    virtual void Virt8();
+    virtual void Virt9();
+    virtual void Virt10();
+};
+
+// Runs the agents of the second list from the one where the last call stopped; each gets an equal share of the cycles left, and the dead
+// ones are deleted.
+void UpdateAgentsInTurn102648(char *arg0, int *cycles, f32 dt)
+{
+    int done = 0;
+    int count = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 8));
+    if (count > 0)
+    {
+        int i = *(u16 *)(arg0 + 2);
+        int last = i == 0 ? count - 1 : i - 1;
+        do
+        {
+            UnkAgent102648 *agent = (UnkAgent102648 *)*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 8), i);
+            if (agent->mField1B == 0 && agent->mPriority1E == 3)
+                func_00102858__FPcT0i(arg0, agent, i);
+            if (agent->mState20 < 0)
+            {
+                func_001BB348__Fii(*(int *)(arg0 + 8), i);
+                count = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 8));
+                if (*(u16 *)(arg0 + 2) < count)
+                    i = *(u16 *)(arg0 + 2);
+                else
+                    *(u16 *)(arg0 + 2) = 0;
+                delete agent;
+                if (count == 0)
+                    break;
+            }
+            else
+            {
+                int share = *cycles / (count - done);
+                done++;
+                agent->mTime24 += dt;
+                agent->Update();
+                if (share > 0)
+                {
+                    func_00158AC8(agent);
+                    agent->Virt9();
+                    *cycles -= share - agent->Think(share, agent->mTime24);
+                    agent->mTime24 = 0.0f;
+                    *(u16 *)(arg0 + 2) = (i + 1) % count;
+                }
+                else
+                    agent->Virt10();
+            }
+            i = (i + 1) % count;
+        } while (i != (last + 1) % count);
+    }
+}
+
+extern int data_00259540;
+
+struct UnkAgentLists101E58
+{
+    int mPad00;
+    int mAgents04;
+    int mTurnAgents08;
+    int mPad0C;
+    int mArray10;
+    int mArrays14;
+    int mArrays18;
+    int mObjects1C;
+};
+
+// Destroys the lists of agents and objects with all they hold (bit 0 of the flags also frees the owner).
+void DestroyAgentLists101E58(void *lists, int flags)
+{
+    UnkAgentLists101E58 *arg0 = (UnkAgentLists101E58 *)lists;
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mAgents04); i++)
+    {
+        UnkAgent102488 *agent = (UnkAgent102488 *)*ArrayGetElement1BB098__FPvi__FPvi(arg0->mAgents04, i);
+        delete agent;
+    }
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mTurnAgents08); i++)
+    {
+        UnkAgent102488 *agent = (UnkAgent102488 *)*ArrayGetElement1BB098__FPvi__FPvi(arg0->mTurnAgents08, i);
+        delete agent;
+    }
+    Destroy__14UnkArray1BB0D0(arg0->mAgents04);
+    Destroy__14UnkArray1BB0D0(arg0->mTurnAgents08);
+    if (arg0->mArray10 != 0)
+        Destroy__14UnkArray1BB0D0(arg0->mArray10);
+    if (arg0->mArrays14 != 0)
+    {
+        for (u32 i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mArrays14); i++)
+            Destroy__14UnkArray1BB0D0((int)*ArrayGetElement1BB098__FPvi__FPvi(arg0->mArrays14, i));
+        Destroy__14UnkArray1BB0D0(arg0->mArrays14);
+    }
+    if (arg0->mArrays18 != 0)
+    {
+        for (u32 i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mArrays18); i++)
+            Destroy__14UnkArray1BB0D0((int)*ArrayGetElement1BB098__FPvi__FPvi(arg0->mArrays18, i));
+        Destroy__14UnkArray1BB0D0(arg0->mArrays18);
+    }
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mObjects1C); i++)
+    {
+        char *object = (char *)*ArrayGetElement1BB098__FPvi__FPvi(arg0->mObjects1C, i);
+        if (object != 0)
+            FreeObjectPhysicsAndNodes101670(object, 3);
+    }
+    Destroy__14UnkArray1BB0D0(arg0->mObjects1C);
+    if (data_00259540 != 0)
+        data_00259540 = 0;
+    if (flags & 1)
+        __builtin_delete(arg0);
 }

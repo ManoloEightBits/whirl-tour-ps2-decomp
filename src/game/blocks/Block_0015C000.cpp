@@ -75,7 +75,7 @@ void func_0015F3C8(void *arg0)
     glPopMatrix();
 }
 
-int func_0012E848(int);            // 0x0012E848
+int KindFromHash12E848(int);            // 0x0012E848
 int FindResourceOfType8_1263D0(int);            // 0x001263D0
 void ArrayPushBack1BB250(int, int *);    // 0x001BB250
 
@@ -88,7 +88,7 @@ struct UnkObj15F580
 
 int func_0015F580(UnkObj15F580 *arg0, int unused1, int unused2, int arg3)
 {
-    if (arg0->mField04 == 3 && func_0012E848(arg0->mField08) == 0xA)
+    if (arg0->mField04 == 3 && KindFromHash12E848(arg0->mField08) == 0xA)
     {
         int sp0 = FindResourceOfType8_1263D0(arg0->mField00);
         if (sp0 != 0)
@@ -744,7 +744,7 @@ f32 GetTargetField3C15EAC0(char *arg0)
     return *(f32 *)(arg0 + (idx * 0x1C + 0x3C));
 }
 
-void func_00184858(void *, void *, void *);
+void MatFromUpAndHeading184858(void *, void *, void *);
 void Mat4x4Copy1B3900(void *, const void *);
 
 // Type descriptor functions that the compiler emitted again in other source files. The names without an address
@@ -864,7 +864,7 @@ void func_0015D618(char *arg0, f32 fparg0)
 #endif
 
 void Mat4x4Copy1B3900(void *, const void *);
-void func_00184858(void *, f32 *, void *, f32);
+void MatFromUpAndHeading184858(void *, f32 *, void *, f32);
 
 #ifdef NON_MATCHING
 void func_0015F010(char *arg0, f32 fparg0)
@@ -874,7 +874,7 @@ void func_0015F010(char *arg0, f32 fparg0)
     Vec4 sp40;
     sp40.v = *(Vec3f *)(arg0 + 0xC0);
     sp40.w = fparg0 + *(f32 *)(arg0 + 0x170);
-    func_00184858(sp0, (f32 *)&sp40, arg0 + 0xE0, sp40.w);
+    MatFromUpAndHeading184858(sp0, (f32 *)&sp40, arg0 + 0xE0, sp40.w);
     Mat4x4Copy1B3900(arg0 + 0xB0, sp0);
 }
 #endif
@@ -1639,4 +1639,51 @@ extern "C" int CastWorldRay15D938(void *arg0, void *from, void *dir, float *dist
         RemoveOwnerEntry20AC30__FPv(hash);
     }
     return hit;
+}
+
+struct UnkBossBase15DB90
+{
+    char pad00[0x9C];
+    virtual ~UnkBossBase15DB90();
+    virtual void Virt2();
+    virtual void Virt3();
+    virtual void Virt4();
+    virtual Vec3f *GetPos();
+    virtual Vec3f *GetDir();
+};
+
+struct UnkBossTarget15DB90
+{
+    char pad00[0x18];
+    int mFlags18;
+};
+
+struct UnkBoss15DB90 : UnkBossBase15DB90
+{
+    UnkBossTarget15DB90 *mTargetA0;
+    char padA4[0x99];
+    u8 mFlag13D;
+    char pad13E[2];
+    Vec3f mAt140;
+    Vec3f mSpeed14C;
+    int mPad158;
+    int mAnim15C;
+};
+
+// When the flag of its target is set, the boss changes animation and acts on the point ten units in front of it.
+void ActInFront15DB90(void *boss)
+{
+    UnkBoss15DB90 *arg0 = (UnkBoss15DB90 *)boss;
+    if (arg0->mTargetA0->mFlags18 & 1)
+    {
+        func_0011A590__FPv(arg0->mAnim15C);
+        QueueAnimById11A3E0__FPvi(arg0->mAnim15C, 0x11009);
+        QueueAnimById11A3E0__FPvi(arg0->mAnim15C, 0x10001);
+        arg0->mFlag13D = 1;
+        Vec3f *pos = arg0->GetPos();
+        Vec3f *dir = arg0->GetDir();
+        arg0->mAt140.Set(pos->x + dir->x * 10.0f, pos->y + dir->y * 10.0f, pos->z + dir->z * 10.0f);
+        arg0->mSpeed14C.Set(0.0f, 0.0f, 0.0f);
+        PlayRandomSoundArr8815C890__7AI_Bossii((char *)arg0, &arg0->mAt140, &arg0->mSpeed14C);
+    }
 }

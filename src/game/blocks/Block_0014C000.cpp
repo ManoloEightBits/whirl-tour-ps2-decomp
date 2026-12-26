@@ -1407,7 +1407,7 @@ void AddEntryAndSort14C970(void *arg0, int arg1, void *arg2)
     qsort((char *)arg0 + 0x14, 0xB, 0xC, (int (*)(const void *, const void *))CompareIntsDescending14C910);
 }
 
-int func_001B5980(void *, void *); // 0x001B5980
+int TestBoxInView1B5980(void *, void *); // 0x001B5980
 int ClassifySpherePlanes1B5A68(void *, void *); // 0x001B5A68
 extern char data_00265880[];
 extern char data_00265910[];
@@ -1434,14 +1434,14 @@ int func_0014FB78(char *arg0)
         return 1;
     case 2:
         func_001B28B0(sp10, arg0 + 0x8C, arg0 + 0x20);
-        switch (func_001B5980(data_00265880, sp10))
+        switch (TestBoxInView1B5980(data_00265880, sp10))
         {
         case 0:
             return 0;
         case 1:
             return 1;
         case 2:
-            switch (func_001B5980(data_00265910, sp10))
+            switch (TestBoxInView1B5980(data_00265910, sp10))
             {
             case 0:
                 return 0;
@@ -1469,7 +1469,7 @@ int func_001524D8(void *);           // 0x001524D8
 void SceneNodeSetName197468(void *, const char *); // 0x00197468
 extern "C" void func_0014CF08();                    // 0x0014CF08
 extern "C" void func_0014D440();                    // 0x0014D440
-extern "C" void func_0014D788__FPc();               // 0x0014D788
+extern "C" void UpdateSceneNodes14D788__FPc();               // 0x0014D788
 extern "C" void func_0014FD78__Fi();                // 0x0014FD78
 extern "C" void func_00150278__Fi();                // 0x00150278
 
@@ -1505,7 +1505,7 @@ void InitDynamicEnvNode14EBE0(UnkObj14EB68 *arg0, int arg1, void *arg2)
     func_001973A0__Fifff(arg0, 0.0f, 0.0f, 0.0f);
     SceneNodeSetName197468(arg0, "dynamic env");
     do { *(void **)((char *)arg0 + 0x20) = (void *)&func_00150278__Fi; } while (0);
-    do { *(void **)((char *)arg0 + 0x18) = (void *)&func_0014D788__FPc; } while (0);
+    do { *(void **)((char *)arg0 + 0x18) = (void *)&UpdateSceneNodes14D788__FPc; } while (0);
     do { *(u16 *)((char *)arg0 + 0x14) |= 0x40; } while (0);
     do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0014ECA0; } while (0);
     *(int *)((char *)arg0 + 0x94) = 0;
@@ -1539,7 +1539,7 @@ void CopyEntryTable14CA00(void *arg0, void *arg1)
 
 // 4/48 diffs at +0x090..+0x0A0 (lwc1/swc1 scheduling of y/z in second Vec3 copy).
 extern "C" void func_0014FB08__FP6EnvObjP9UnkObjDefi(void *, int, int); // 0x0014FB08
-void func_001B2640(void *, void *);                          // 0x001B2640
+void MakeOrientedBox1B2640(void *, void *);                          // 0x001B2640
 
 void func_0014D950(char *arg0, char *arg1, int arg2)
 {
@@ -1571,7 +1571,7 @@ void func_0014D950(char *arg0, char *arg1, int arg2)
         dst2[1] = y;
         dst2[2] = z;
     } while (0);
-    func_001B2640(arg0 + 0x8C, arg0 + 0x74);
+    MakeOrientedBox1B2640(arg0 + 0x8C, arg0 + 0x74);
 }
 
 int func_0014FC90(char *arg0, void *arg1)
@@ -1596,7 +1596,7 @@ int func_0014FC90(char *arg0, void *arg1)
         return 1;
     case 2:
         func_001B28B0(sp10, arg0 + 0x8C, arg0 + 0x20);
-        switch (func_001B5980(arg1, sp10))
+        switch (TestBoxInView1B5980(arg1, sp10))
         {
         case 0:
             return 0;
@@ -1746,5 +1746,101 @@ UnkObj14F4B0 *AddPoolObject14F4B0(UnkMgr14F4B0 *arg0, int *def, int arg2)
         obj->mMethod14 = Method14F3A8__12UnkObj14F3A8;
     }
     return obj;
+}
+#endif
+
+extern "C" {
+void Mat4x4FromQuat1B3BE8__FPvii(void *, void *, void *);
+void func_00192820__FPvf(void *, f32);
+void func_00152278__FPc(void *);
+void func_00170B30__Fif(void *, f32);
+void *ArrayGetElement1BB098__FPvi__FPvi(void *, int);
+void GetObjectTransformNow1F3F30__FiPvT1(int, void *, void *);
+void Mat4x4Copy1B3900__FPvT0(void *, void *);
+}
+
+struct UnkNode14D788
+{
+    int mPad00;
+    int mFlags04;
+    char pad08[0x18];
+    f32 mMat20[16];
+    f32 mTime60;
+    int mPad64;
+    int mPhysics68;
+    char pad6C[8];
+    UnkNode14D788 *mNext74;
+    int mPad78;
+    char *mParticles7C;
+};
+
+struct UnkScene14D788
+{
+    char pad00[0x10];
+    f32 mStep10;
+    char pad14[0x88];
+    int mCount9C;
+    UnkNode14D788 *mNodesA0;
+    void *mListA4;
+};
+
+#ifdef NON_MATCHING
+// Moves the nodes of the scene to their physics objects, runs their particles and deletes the ones whose time is over.
+// About 40 lines: the game takes 0.0f and the flag mask out of the inner loop.
+void UpdateSceneNodes14D788(UnkScene14D788 *arg0)
+{
+    func_0014EE98((UnkObj14EE98 *)arg0);
+    UnkNode14D788 *list = arg0->mNodesA0;
+    for (int i = 0; i < arg0->mCount9C; i++, list++)
+    {
+        UnkNode14D788 *node = list;
+        while (node != 0)
+        {
+            if ((node->mFlags04 & 0x40) == 0)
+            {
+                if (node->mPhysics68 != 0 && func_001524D8(node) != 0)
+                {
+                    Vec4f q;
+                    Vec3f at;
+                    Vec3f pos;
+                    Vec4f rot;
+                    GetObjectTransformNow1F3F30__FiPvT1(node->mPhysics68, &q, &at);
+                    pos = at;
+                    do
+                    {
+                        rot.x = q.x;
+                        rot.y = q.y;
+                        rot.z = q.z;
+                        rot.w = -q.w;
+                    } while (0);
+                    Mat4x4FromQuat1B3BE8__FPvii(node->mMat20, &rot, &pos);
+                }
+                if (node->mParticles7C != 0)
+                {
+                    Mat4x4Copy1B3900__FPvT0(node->mParticles7C + 0x30, node->mMat20);
+                    func_00192820__FPvf(node->mParticles7C, arg0->mStep10);
+                }
+            }
+            if (node->mFlags04 & 0x200)
+            {
+                if (node->mTime60 <= 0.0f)
+                {
+                    if ((node->mFlags04 & 3) == 0)
+                    {
+                        node->mFlags04 &= 0xFFFFFDFF;
+                        func_00152278__FPc(node);
+                        node = 0;
+                    }
+                }
+                else
+                    node->mTime60 -= arg0->mStep10;
+            }
+            if (node == 0)
+                break;
+            node = node->mNext74;
+        }
+    }
+    for (int j = 0; j < GetCount__14UnkArray1BB0D0(arg0->mListA4); j++)
+        func_00170B30__Fif(ArrayGetElement1BB098__FPvi__FPvi(arg0->mListA4, j), arg0->mStep10);
 }
 #endif

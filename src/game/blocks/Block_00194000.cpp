@@ -864,7 +864,7 @@ UnkObj195AD0 *func_001962D8(int arg0, int arg1, u32 arg2, int arg3)
 }
 
 int MemAllocAligned1BD558(int, int); // 0x001BD558
-void func_00194FA0(int, int, int, int, f32, f32, f32); // 0x00194FA0
+void InitFountain194FA0(int, int, int, int, f32, f32, f32); // 0x00194FA0
 
 #ifdef NON_MATCHING
 // 0x00195758: 10 diffs — arg0/arg1 swapped in $s1/$s2.
@@ -873,7 +873,7 @@ int func_00195758(int arg0, int arg1, f32 f0, f32 f1, f32 f2)
     int n = arg1;
     int p = MemAllocAligned1BD558(n * 0x34 + 0x150, 4);
     if (p != 0)
-        func_00194FA0(p, arg0, n, p + 0x150, f0, f1, f2);
+        InitFountain194FA0(p, arg0, n, p + 0x150, f0, f1, f2);
     return p;
 }
 #endif
@@ -1949,3 +1949,105 @@ void *BuildTriangleList196850(UnkObj195C78 *model)
     return (void *)list;
 }
 #endif
+
+extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
+extern "C" void SceneNodeSetName197468__Fii(void *, const char *);
+extern "C" void ResetItemScales195900__FPc(void *);
+extern "C" void DrawParticles199DB8__FP12UnkObj199DB8();
+struct UnkEmitter195170;
+void UpdateParticles195170(UnkEmitter195170 *); // 0x00195170
+
+struct UnkFountain194FA0
+{
+    char pad00[0x14];
+    u16 mFlags14;
+    u16 mPad16;
+    void (*mDraw18)();
+    int mPad1C;
+    void (*mUpdate20)();
+    char pad24[0x70];
+    int mField94;
+    Vec3f mField98;
+    int mFlagsA4;
+    int mFieldA8;
+    int mFieldAC;
+    int mFieldB0;
+    Vec3f mFieldB4;
+    Vec3f mFieldC0;
+    Vec3f mFieldCC;
+    Vec3f mFieldD8;
+    Vec3f mFieldE4;
+    f32 mFieldF0;
+    int mFieldF4;
+    f32 mFieldF8;
+    int mFieldFC;
+    f32 mField100;
+    int mField104;
+    f32 mField108;
+    f32 mField10C;
+    int mField110;
+    f32 mField114;
+    f32 mField118;
+    int mField11C;
+    int mField120;
+    int mField124;
+    int mField128;
+    int mField12C;
+    f32 mField130;
+    f32 mField134;
+    f32 mField138;
+    int mField13C;
+    int mField140;
+    int mField144;
+    int mField148;
+    int mField14C;
+};
+
+// Prepares the scene node of a fountain of particles with its default values.
+void InitFountain194FA0(int node, int kind, int count, int items, f32 x, f32 y, f32 z)
+{
+    UnkFountain194FA0 *arg0 = (UnkFountain194FA0 *)node;
+    func_001973A0__Fifff(arg0, x, y, z);
+    SceneNodeSetName197468__Fii(arg0, "Fountain");
+    do { arg0->mUpdate20 = DrawParticles199DB8__FP12UnkObj199DB8; } while (0);
+    do { arg0->mDraw18 = (void (*)())UpdateParticles195170; } while (0);
+    do { arg0->mFlags14 |= 0x40; } while (0);
+    int on = 1;
+    arg0->mFieldAC = count;
+    arg0->mFieldB0 = items;
+    arg0->mFlagsA4 = on;
+    do { arg0->mFieldA8 = 0; } while (0);
+    do { arg0->mField94 = 0; } while (0);
+    do { arg0->mFieldF4 = 0; } while (0);
+    do { arg0->mFieldF8 = 1.0f; } while (0);
+    do { arg0->mFieldFC = 0; } while (0);
+    arg0->mFieldC0.Set(0.0f, 10.0f, 0.0f);
+    arg0->mFieldCC.Set(3.5f, 0.0f, 3.5f);
+    arg0->mFieldD8.Set(0.7f, 0.7f, 0.7f);
+    do { arg0->mField100 = 30.0f; } while (0);
+    do { arg0->mField134 = 1.0f; } while (0);
+    do { arg0->mField138 = 1.0f; } while (0);
+    do { arg0->mField13C = 0; } while (0);
+    do { arg0->mField140 = 0; } while (0);
+    arg0->mField98.Set(0.0f, 0.0f, 0.0f);
+    arg0->mFieldB4.Set(0.0f, -15.0f, 0.0f);
+    arg0->mFieldE4.Set(1.0f, 0.7f, 0.0f);
+    do { arg0->mFieldF0 = 1.0f; } while (0);
+    arg0->mField104 = 0;
+    arg0->mField108 = -1.0f;
+    arg0->mField10C = 1.0f;
+    do { arg0->mField110 = 0; } while (0);
+    arg0->mField114 = -0.5f;
+    arg0->mField118 = 0.5f;
+    do { arg0->mField11C = 0; } while (0);
+    do { arg0->mField120 = 0; } while (0);
+    do { arg0->mField124 = 0; } while (0);
+    do { arg0->mField128 = 0; } while (0);
+    do { arg0->mField130 = 1.0f; } while (0);
+    do { arg0->mField12C = 0; } while (0);
+    do { arg0->mField148 = kind; } while (0);
+    do { arg0->mField144 = 1; } while (0);
+    do { arg0->mFlagsA4 = (arg0->mFlagsA4 & ~0xC) | 8; } while (0);
+    do { arg0->mField14C = 0; } while (0);
+    ResetItemScales195900__FPc(arg0);
+}

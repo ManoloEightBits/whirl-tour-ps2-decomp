@@ -1003,7 +1003,7 @@ int GetFormatFromTexKind19A518(int arg0)
 #include "common/stdarg.h"
 extern "C" {
 void func_00235950(char *, const char *, va_list);
-void func_001990E8(const char *, f32, f32, f32);
+void DrawLineText1990E8(const char *, f32, f32, f32);
 }
 
 void PrintTextAt199358(f32 x, f32 y, const char *fmt, ...)
@@ -1012,7 +1012,7 @@ void PrintTextAt199358(f32 x, f32 y, const char *fmt, ...)
     va_list ap;
     va_start(ap, fmt);
     func_00235950(buf, fmt, ap);
-    func_001990E8(buf, x, y, 0.0f);
+    DrawLineText1990E8(buf, x, y, 0.0f);
 }
 
 int GetTypeFromTexKind19A598(int arg0)
@@ -2520,7 +2520,7 @@ void PrintTextAt1993D0(f32 x, f32 y, f32 z, const char *fmt, ...)
     va_list ap;
     va_start(ap, fmt);
     func_00235950(buf, fmt, ap);
-    func_001990E8(buf, x, y, z);
+    DrawLineText1990E8(buf, x, y, z);
 }
 
 // Like 0x00199858, for two arrays of vectors and one of words.
@@ -3004,3 +3004,70 @@ void InitGraphics19B798(int mode, int width, int height, int heapSize)
     func_0023A1D8(2);
 }
 #endif
+
+extern f32 data_002659E0;
+extern f32 data_002659E4;
+extern f32 data_002659E8;
+extern int data_002B2528;
+
+struct UnkGlyph1990E8
+{
+    int mCount00;
+    Vec3f *mPoints04;
+};
+extern UnkGlyph1990E8 data_002658F0[];
+
+// Draws a text with lines, a list of points for each character.
+void DrawLineText1990E8(const char *text, f32 x, f32 y, f32 z)
+{
+    int length = strlen(text);
+    int size = length * 0x90;
+    Vec3f scale;
+    Vec3f pos;
+    scale.Set(data_002659E0, data_002659E4, data_002659E8);
+    pos.Set(x, y, z);
+    Vec3f *points = (Vec3f *)AllocFromPool199740(size + length * 0x30, 7);
+    int *colors = (int *)((char *)points + size);
+    glDisable(0xB44);
+    while (*text != 0)
+    {
+        u8 c = *text++;
+        if (c >= 0x20 && c < 0x80)
+        {
+            UnkGlyph1990E8 *glyph = &data_002658F0[c];
+            int count = glyph->mCount00;
+            if (count != 0)
+            {
+                Vec3f *firstPoint = points;
+                int *firstColor = colors;
+                for (int i = 0; i < count; i++)
+                {
+                    *colors++ = data_002B2528;
+                    Vec3f *from = (Vec3f *)(i * sizeof(Vec3f) + (int)glyph->mPoints04);
+                    Vec3f *point = points++;
+                    point->Set(pos.x + scale.x * from->x, pos.y + scale.y * from->y, pos.z + scale.z * from->z);
+                }
+                while ((int)points & 0xF)
+                {
+                    Vec3f *point = points++;
+                    point->Set(0.0f, 0.0f, 0.0f);
+                    *colors++ = 0;
+                }
+                glVertexPointer(3, 0x1406, 0, firstPoint);
+                glColorPointer(4, 0x1401, 0, firstColor);
+                glEnableClientState(0x8074);
+                glEnableClientState(0x8076);
+                glDrawArrays(3, 0, count);
+                glDisableClientState(0x8074);
+                glDisableClientState(0x8076);
+            }
+            pos.x += scale.x * 1.3f;
+        }
+        else if (c == '\n')
+        {
+            pos.x = x;
+            pos.y -= scale.y * 1.3f;
+        }
+    }
+    glEnable(0xB44);
+}

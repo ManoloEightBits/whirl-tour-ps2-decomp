@@ -221,7 +221,7 @@ void ParseObjective138930(UnkParser *parser, UnkObj139720 *arg1, char *arg2)
         *(int *)arg1 = HashStringCRC32(sp80);
 }
 
-void func_00139640(char *arg0)
+int GetGoalText139640(char *arg0)
 {
     int idx = 0;
     UnkElem139640 *arr = *(UnkElem139640 **)(arg0 + 0x1C);
@@ -239,7 +239,7 @@ void func_00139640(char *arg0)
     case 9: idx = 8; break;
     case 10: idx = 9; break;
     }
-    GetText151D40(data_0025E1A8[gGameCtx262250->mField14].r[gGameCtx262250->mLevelKind18].v[idx]);
+    return GetText151D40(data_0025E1A8[gGameCtx262250->mField14].r[gGameCtx262250->mLevelKind18].v[idx]);
 }
 
 void UnkObj139720::ClearFields0_4_8_139720()
@@ -1455,3 +1455,96 @@ void func_0013ACC0(void *arg0)
     DrawEnd19A6B0();
 }
 #endif
+
+extern "C" f32 fmodf(f32, f32);
+
+struct UnkText1393F8
+{
+    int mAlign00;
+    Vec3f mPos04;
+    Vec3f mOffset10;
+    Vec3f mScale1C;
+    u8 mRed28;
+    u8 mGreen29;
+    u8 mBlue2A;
+    s8 mAlpha2B;
+    int mPad2C;
+    const char *mString30;
+};
+
+struct UnkGoal1393F8
+{
+    int mCount00;
+    int mLeft04;
+    f32 mTime08;
+};
+
+struct UnkHud1393F8
+{
+    u8 mFlags00;
+    s8 mIndex01;
+    char pad02[0x12];
+    UnkGoal1393F8 *mGoal14;
+    int mPad18;
+    UnkElem139640 *mItems1C;
+    UnkText1393F8 *mText20;
+};
+
+// Draws the text of the current goal, with its number or its time, and a second text over it when the flag 0x40 is set.
+void DrawGoal1393F8(UnkHud1393F8 *arg0)
+{
+    char number[0x40];
+    char text[0x100];
+    if (arg0->mIndex01 != -1)
+    {
+        DrawBegin19A640();
+        arg0->mText20->mPos04.Set(500.0f, 700.0f, 0.0f);
+        arg0->mText20->mScale1C.Set(1.0f, 1.0f, 1.0f);
+        switch (arg0->mItems1C[arg0->mIndex01].mPtr00[2])
+        {
+        case 0:
+            sprintf(number, (const char *)GetGoalText139640((char *)arg0), arg0->mGoal14->mCount00);
+            do { arg0->mText20->mString30 = number; } while (0);
+            break;
+        case 10:
+            if (arg0->mGoal14->mLeft04 > 0)
+                sprintf(text, (const char *)GetGoalText139640((char *)arg0), arg0->mGoal14->mLeft04);
+            else
+            {
+                int minutes = (int)(arg0->mGoal14->mTime08 / 60.0f);
+                int seconds = (int)fmodf(arg0->mGoal14->mTime08, 60.0f);
+                sprintf(text, (const char *)GetGoalText139640((char *)arg0), minutes, seconds);
+            }
+            do { arg0->mText20->mString30 = text; } while (0);
+            break;
+        default:
+            do { arg0->mText20->mString30 = (const char *)GetGoalText139640((char *)arg0); } while (0);
+            break;
+        }
+        DrawText19B758((TextObj *)arg0->mText20);
+        if (arg0->mFlags00 & 0x40)
+        {
+            s8 red, green, blue;
+            do
+            {
+                red = (s8)arg0->mText20->mRed28;
+                green = (s8)arg0->mText20->mGreen29;
+                blue = (s8)arg0->mText20->mBlue2A;
+            } while (0);
+            do
+            {
+                arg0->mText20->mRed28 = 0xFF;
+                arg0->mText20->mGreen29 = 0;
+                arg0->mText20->mBlue2A = 0;
+            } while (0);
+            arg0->mText20->mPos04.Set(500.0f, 500.0f, 0.0f);
+            arg0->mText20->mScale1C.Set(2.0f, 2.0f, 2.0f);
+            do { arg0->mText20->mString30 = (const char *)GetText151D40(0x96); } while (0);
+            DrawText19B758((TextObj *)arg0->mText20);
+            arg0->mText20->mRed28 = red;
+            arg0->mText20->mGreen29 = green;
+            arg0->mText20->mBlue2A = blue;
+        }
+        DrawEnd19A6B0();
+    }
+}

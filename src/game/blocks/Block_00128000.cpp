@@ -1062,7 +1062,7 @@ int *FindEntryByNameCRC129C30(UnkObj129C30 *arg0, const char *arg1)
 }
 
 extern UnkKeyword data_0025DD48[];
-extern "C" void func_001C2B30(UnkParser *, f32);
+extern "C" UnkParser *func_001C2B30(UnkParser *, f32);
 extern "C" int func_001BB570__FPCcT0(const char *, const char *);
 
 extern int gUniverseDebugMenuIndex25DE24; // 0x0025DE24
@@ -1101,34 +1101,45 @@ int UpdateUniverseDebugMenu129938(UniverseDebugMenu129938 *arg0)
     return ret;
 }
 
-extern "C" void func_001C2B30__FP12UnkObj1C3A00iif(void *, int, int, f32);
+extern "C" UnkParser *func_001C2B30__FP12UnkObj1C3A00iif(void *, int, int, f32);
+
+struct UnkParserMem1287D8 : UnkParser
+{
+    char mRest[0x4030 - sizeof(UnkParser)];
+};
 
 #ifdef NON_MATCHING
-// 57/79 diffs: UnkParser stack size (0x3430 vs 0x4030)
-void func_00128950(const char *arg0)
+// Reads a script of file paths and loads each path under its name.
+// Close (43 lines): the game does not keep the address of path in a register; its sibling ParsePaths1287D8 matches with this form. Tried: two calls, a struct for both texts, labels, nested ifs.
+void ParsePaths128950(const char *text)
 {
-    UnkParser sp0;
-    char sp4030[0x100];
-    char sp4130[0x100];
-    func_001C2B30(&sp0, 1.0f);
-    while (*(int *)((char *)&sp0 + 0x102C) == 0)
+    UnkParserMem1287D8 parser;
+    UnkParserMem1287D8 *p = &parser;
+    char name[0x100];
+    char path[0x200];
+    func_001C2B30(p, 1.0f);
+    while (p->mEof102C == 0)
     {
-        sp0.NextKeyword1C1D28(data_0025DD48);
-        switch (*(u32 *)((char *)&sp0 + 0x14))
+        p->NextKeyword1C1D28(data_0025DD48);
+        switch ((u32)p->mToken14)
         {
         case 1:
             break;
         case 2:
-            sp0.ReadString1C2C78("name", sp4030);
+            p->ReadString1C2C78("name", name);
             break;
         case 3:
-            if (sp0.ReadString1C2C78("path_ps2", sp4130) != 0 || sp0.ReadString1C2C78("path_all", sp4130) != 0)
+            if (p->ReadString1C2C78("path_ps2", path) == 0)
             {
-                func_001BB570__FPCcT0(sp4030, sp4130);
+                do { } while (0);
+                if (p->ReadString1C2C78("path_all", path) == 0)
+                    break;
             }
+            do { } while (0);
+            func_001BB570__FPCcT0(name, path);
             break;
         default:
-            sp0.SkipKeyword1C2C10();
+            p->SkipKeyword1C2C10();
             break;
         }
     }
@@ -1376,7 +1387,7 @@ void CreateGameCtx154C10();
 UnkTask129370 *func_001BC9D0(void *, int);
 void StartKeySequenceTask1300F8();
 void AddKeySequence130090(int, int, int, const int *, int, int);
-extern "C" void func_00129140();
+extern "C" void UpdateUniverseTask129140();
 extern "C" void func_00129A58();
 
 static inline int *FindLevel129370(UnkState129370 *state, int id)
@@ -1406,7 +1417,7 @@ static inline void SetMusic129370(int on)
 UnkState129370 *CreateGameTask129370(DynArray1BB0D0 *arg0, int arg1, int arg2)
 {
     UnkState129370 *state = 0;
-    UnkTask129370 *task = func_001BC9D0((void *)func_00129140, 0x20);
+    UnkTask129370 *task = func_001BC9D0((void *)UpdateUniverseTask129140, 0x20);
     if (task != 0)
     {
         state = task->mState14;
@@ -1610,3 +1621,129 @@ int ParseAnimTable129E40(UnkParser *arg0, void *table, char *owner)
     return 1;
 }
 #endif
+
+extern "C" {
+int GetCount__14UnkArray1BB0D0(void *);
+void *ArrayGetElement1BB098__FPvi__FPvi(void *, int);
+void ResetGroupNames16EF60__Fv();
+int CreateGlobeScene136910__Fi(int *);
+int func_00155EC0__Fv();
+void CreateUniverseDebugMenu129CF8__Fi(void *);
+int UpdateUniverseDebugMenu129938__FP23UniverseDebugMenu129938(void *);
+void DestroyUniverseDebugMenu129D40__Fv(void *);
+}
+
+struct UnkUniverseTask129140
+{
+    u32 mState00;
+    int *mUniverse04;
+    int mScene08;
+    int mWanted0C;
+    void *mUniverses10;
+    char pad14[8];
+    int mMenu1C;
+};
+
+struct UnkUniverseInput129140
+{
+    char pad00[0x24];
+    int mFlags24;
+    u32 mWanted28;
+};
+
+static inline int *FindUniverse129140(UnkUniverseTask129140 *task, int id)
+{
+    int *found = 0;
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(task->mUniverses10); i++)
+    {
+        int *universe = (int *)ArrayGetElement1BB098__FPvi__FPvi(task->mUniverses10, i);
+        if (*universe == id)
+        {
+            found = universe;
+            break;
+        }
+    }
+    return found;
+}
+
+// Task that chooses the universe: looks it up, creates its scene, attends to the requests for another one and runs its debug menu.
+extern "C" void UpdateUniverseTask129140(UnkUniverseInput129140 *arg0, UnkUniverseTask129140 *arg1)
+{
+    switch (arg1->mState00)
+    {
+    case 0:
+        arg1->mUniverse04 = FindUniverse129140(arg1, arg1->mWanted0C);
+        if (arg1->mMenu1C != 0)
+            arg1->mState00 = 3;
+        else
+            arg1->mState00 = 2;
+        break;
+    case 2:
+        ResetGroupNames16EF60__Fv();
+        arg1->mScene08 = CreateGlobeScene136910__Fi(arg1->mUniverse04);
+        arg1->mState00 = 1;
+        break;
+    case 1:
+        if (arg0->mFlags24 & 1)
+        {
+            if (arg0->mFlags24 & 2)
+            {
+                u32 id = arg0->mWanted28;
+                if (id < 2)
+                    arg1->mUniverse04 = FindUniverse129140(arg1, arg1->mWanted0C);
+                else
+                    arg1->mUniverse04 = FindUniverse129140(arg1, id);
+            }
+            else
+                arg1->mUniverse04 = FindUniverse129140(arg1, arg1->mWanted0C);
+            if (func_00155EC0__Fv() != 0)
+                arg1->mState00 = 3;
+            else
+                arg1->mState00 = 2;
+            do { arg0->mFlags24 &= ~3; } while (0);
+        }
+        break;
+    case 3:
+        CreateUniverseDebugMenu129CF8__Fi(arg1);
+        arg1->mState00 = 4;
+        break;
+    case 4:
+        if (UpdateUniverseDebugMenu129938__FP23UniverseDebugMenu129938(arg1) != 0)
+        {
+            DestroyUniverseDebugMenu129D40__Fv(arg1);
+            arg1->mState00 = 2;
+        }
+        break;
+    }
+}
+
+extern UnkKeyword data_0025DD48[]; // 0x0025DD48
+
+// Reads a script of file paths and loads each path under its name.
+void ParsePaths1287D8(int text, int size)
+{
+    UnkParserMem1287D8 parser;
+    UnkParserMem1287D8 *p = &parser;
+    char name[0x100];
+    char path[0x200];
+    func_001C2B30__FP12UnkObj1C3A00iif(p, text, size, 1.0f);
+    while (p->mEof102C == 0)
+    {
+        p->NextKeyword1C1D28(data_0025DD48);
+        switch ((u32)p->mToken14)
+        {
+        case 1:
+            break;
+        case 2:
+            p->ReadString1C2C78("name", name);
+            break;
+        case 3:
+            if (p->ReadString1C2C78("path_ps2", path) != 0 || p->ReadString1C2C78("path_all", path) != 0)
+                func_001BB570__FPCcT0(name, path);
+            break;
+        default:
+            p->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}

@@ -199,7 +199,7 @@ struct UnkObj182BC8
 };
 
 int ParseSwitchCommand181B18(const char *);   // 0x00181B18
-int func_0012E848(int);            // 0x0012E848
+int KindFromHash12E848(int);            // 0x0012E848
 extern UnkKeyword data_002635B0[]; // 0x002635B0
 
 struct ActionObjEntry
@@ -599,7 +599,7 @@ int ActionDesc_ParseXML(ActionDesc *desc, const char *name, UnkParser *parser)
                 if (cmd == 0x13)
                 {
                     parser->ReadString1C2C78("data", dataStr);
-                    dataVal = (f32)func_0012E848(HashStringCRC32(dataStr));
+                    dataVal = (f32)KindFromHash12E848(HashStringCRC32(dataStr));
                 }
                 u32 crc = HashStringCRC32(objName);
                 ActionObjEntry *e = &desc->mObjs2C[desc->mNumObjs28++];
@@ -1428,7 +1428,7 @@ int func_00183670(char *arg0, int unused1, int unused2, AssetBundle1B9 *arg3)
     }
     if (*(int *)(arg0 + 4) == 3)
     {
-        int t = func_0012E848(*(int *)(arg0 + 8));
+        int t = KindFromHash12E848(*(int *)(arg0 + 8));
         if (t == 0xC || t == 0xA || t == 0xB)
         {
             u8 *trk = (u8 *)arg3->FindInTable8(*(int *)(arg0 + 0));
@@ -1563,7 +1563,7 @@ void *func_00182258(int arg0, int arg1)
 
 void QueueAnimById11A3E0(void *, int);     // 0x0011A3E0
 f32 func_00174448(void *, void *);   // 0x00174448
-void func_00184858(void *, void *, void *); // 0x00184858
+void MatFromUpAndHeading184858(void *, void *, void *); // 0x00184858
 extern "C" f32 fmodf(f32, f32); // 0x002475A8
 
 struct UnkItem180E70
@@ -1738,7 +1738,7 @@ void func_00180060(int arg0, char *arg1)
     sp10_4.y = sp10.y;
     sp10_4.z = sp10.z;
     sp10_4.w = w;
-    func_00184858(arg1 + 0xE0, &sp10_4, arg1 + 0x78);
+    MatFromUpAndHeading184858(arg1 + 0xE0, &sp10_4, arg1 + 0x78);
     func_00185918(*(void **)(arg1 + 0x500));
     *(int *)(arg1 + 0x5DC) = 0;
 }
@@ -2294,4 +2294,66 @@ UnkGroup180968 *func_00180968(UnkStream180968 *stream, int arg1)
         group->mRadius5C = radius;
     }
     return group;
+}
+
+extern "C" {
+void GetObjectTransformNow1F3F30__FiPvT1(int, void *, void *);
+void Mat4x4FromQuat1B3BE8__FPvii(void *, void *, void *);
+void DrawModel196110__FPv(void *);
+}
+
+struct UnkPair180280
+{
+    int mPad00;
+    int mObjects04[2];
+};
+
+// Draws a model at each of the two physics objects of a pair.
+void DrawPairModels180280(UnkPair180280 *arg0, void *first, void *second)
+{
+    Vec3f pos;
+    Vec4f rot;
+    f32 mat[16];
+    Vec4f q0;
+    Vec3f at0;
+    GetObjectTransformNow1F3F30__FiPvT1(arg0->mObjects04[0], &q0, &at0);
+    do
+    {
+        pos.x = at0.x;
+        pos.y = at0.y;
+        pos.z = at0.z;
+    } while (0);
+    do
+    {
+        rot.x = q0.x;
+        rot.y = q0.y;
+        rot.z = q0.z;
+        rot.w = -q0.w;
+    } while (0);
+    Mat4x4FromQuat1B3BE8__FPvii(mat, &rot, &pos);
+    glPushMatrix();
+    glMultMatrixf(mat);
+    DrawModel196110__FPv(first);
+    glPopMatrix();
+    Vec4f q1;
+    Vec3f at1;
+    GetObjectTransformNow1F3F30__FiPvT1(arg0->mObjects04[1], &q1, &at1);
+    do
+    {
+        pos.x = at1.x;
+        pos.y = at1.y;
+        pos.z = at1.z;
+    } while (0);
+    do
+    {
+        rot.x = q1.x;
+        rot.y = q1.y;
+        rot.z = q1.z;
+        rot.w = -q1.w;
+    } while (0);
+    Mat4x4FromQuat1B3BE8__FPvii(mat, &rot, &pos);
+    glPushMatrix();
+    glMultMatrixf(mat);
+    DrawModel196110__FPv(second);
+    glPopMatrix();
 }

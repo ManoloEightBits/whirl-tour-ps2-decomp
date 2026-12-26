@@ -446,7 +446,7 @@ extern "C" int Action17E4D0__6Player(void *);
 extern "C" void SetScooterGrindBalance__6Playerf(void *, f32);
 extern "C" int RingPop1BDB20__FP15RingQueue1BDB20Pv(void *, void *);
 extern "C" int RingPush1BDB20__FP15RingQueue1BDB20Pv(void *, void *);
-extern "C" void func_0010AB00__FPc(char *);
+extern "C" void ChooseOtherBranch10AB00__FPc(char *);
 extern "C" void func_0010A160(void *, char *);
 extern void (*data_00281C48)(char *, f32);
 extern void (*data_00281C64)(char *, f32);
@@ -596,7 +596,7 @@ void UpdateGrindBalance1091C0(char *arg0, f32 dt)
     {
         *(f32 *)(arg0 + 0xF0) = 0.0f;
         *(f32 *)(arg0 + 0xAC) = 0.0f;
-        func_0010AB00__FPc(arg0);
+        ChooseOtherBranch10AB00__FPc(arg0);
         *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x400) | 0x4020;
         RingReset1BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
         *(int *)(arg0 + 0x20) |= 0x100000;
@@ -726,4 +726,281 @@ int DropToGround10AE68(int, Vec3f *out, Vec3f *pos)
         return 1;
     }
     return 0;
+}
+
+extern "C" char *GetListEntry10BE90__7AI_Racei(void *, int);
+extern "C" char *GetSubEntry10BF08__7AI_Racei(void *, int);
+extern "C" char *GetSubListEntry10BF50__7AI_RaceiPPv(void *, int, int *);
+
+static inline void SetVec10AB00(Vec3f *v, f32 x, f32 y, f32 z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+static inline void Normalize10AB00(Vec3f *dir)
+{
+    f32 length = sqrtf(dir->x * dir->x + dir->y * dir->y + dir->z * dir->z);
+    if (length > 0.00001f)
+    {
+        f32 inv = 1.0f / length;
+        dir->x *= inv;
+        dir->y *= inv;
+        dir->z *= inv;
+    }
+}
+
+static inline void DirectionXZ10AB00(Vec3f *dir, const Vec3f *to, const Vec3f *from)
+{
+    SetVec10AB00(dir, to->x - from->x, 0.0f, to->z - from->z);
+    Normalize10AB00(dir);
+}
+
+struct UnkNode10AB00
+{
+    Vec3f mNormal00;
+    char pad0C[0x24];
+    Vec3f mPos30;
+};
+
+// Takes another branch of the path at random, among those on the same side of the current one and not higher than the racer.
+void ChooseOtherBranch10AB00(char *arg0)
+{
+    int choices[0x20];
+    Vec3f dir;
+    int behind = 0;
+    u32 count = 0;
+    int *list = Action10BE90__7AI_Race(arg0);
+    GetListEntry10BE90__7AI_Racei(arg0, *(u8 *)(arg0 + 0xC9));
+    UnkNode10AB00 *node = (UnkNode10AB00 *)Action10BF08__7AI_Race(arg0);
+    GetSubListEntry10BF50__7AI_RaceiPPv(arg0, *(u8 *)(arg0 + 0xCB), list);
+    Vec3f *at = &node->mPos30;
+    Vec3f *pos = Pos1091C0(arg0);
+    SetVec10AB00(&dir, node->mPos30.x - pos->x, at->y - pos->y, at->z - pos->z);
+    DirectionXZ10AB00(&dir, at, Pos1091C0(arg0));
+    if (Dot1091C0(&node->mNormal00, &dir) < 0.0f)
+        behind = 1;
+    for (int i = 0; i < GetCount__14DynArray1BB0D0(*list); i++)
+    {
+        if (i != *(u8 *)(arg0 + 0xCA))
+        {
+            UnkNode10AB00 *other = (UnkNode10AB00 *)GetSubEntry10BF08__7AI_Racei(arg0, i);
+            Vec3f *there = &other->mPos30;
+            DirectionXZ10AB00(&dir, there, &node->mPos30);
+            if (behind)
+            {
+                if (Dot1091C0(&node->mNormal00, &dir) > 0.0f)
+                {
+                    f32 height = there->y;
+                    if (height <= Pos1091C0(arg0)->y + 0.1f)
+                        choices[count++] = i;
+                }
+            }
+            else
+            {
+                if (Dot1091C0(&node->mNormal00, &dir) < 0.0f)
+                {
+                    f32 height = there->y;
+                    if (height <= Pos1091C0(arg0)->y + 0.1f)
+                        choices[count++] = i;
+                }
+            }
+        }
+    }
+    if (count != 0)
+    {
+        u8 pick = rand() % count;
+        *(u8 *)(arg0 + 0xCB) = *(u8 *)(arg0 + 0xCA);
+        *(u8 *)(arg0 + 0xCA) = choices[pick];
+        func_0010A160(arg0, Action10BF08__7AI_Race(arg0));
+    }
+}
+
+struct UnkAction10B5C8
+{
+    int mName00;
+    f32 mProbability04;
+    f32 mHoldTime08;
+    f32 mHoldVariation0C;
+    u8 mSpin10;
+    u8 mSpinVariation11;
+    u8 mTrick12;
+    u8 mPad13;
+};
+
+struct UnkActionPoint10B5C8
+{
+    f32 mMat00[16];
+    f32 mAlignedDistance40;
+    int mMarker44;
+    u8 mCheckpoint48;
+    u8 mMaxActions49;
+    u8 mCount4A;
+    u8 mPad4B;
+    int mPaths4C;
+    UnkAction10B5C8 *mActions50;
+    char pad54[0xC];
+};
+extern UnkKeyword data_00259D30[]; // 0x00259D30
+extern "C" void Mat4x4Identity1B38D0__FPv(void *);
+
+// Reads a "trickactionpoint" or "raceactionpoint" block: its marker and checkpoint, the paths it is for and its list of actions.
+void ParseActionPoint10B5C8(UnkParser *arg0, UnkActionPoint10B5C8 *arg1, int *size, char *name, int isTrick)
+{
+    UnkActionPoint10B5C8 init;
+    char cmd[0x100];
+    char full[0x100];
+    UnkAction10B5C8 action;
+    int marker;
+    int checkpoint;
+    int maxActions;
+    f32 distance;
+    arg0->ReadInt1C2D90("markerid", (u8 *)&marker);
+    arg0->ReadInt1C2D90("checkpointid", (u8 *)&checkpoint);
+    arg0->ReadInt1C2D90("maxexecactions", (u8 *)&maxActions);
+    arg0->ReadFloat1C3270("aligneddistance", &distance);
+    Mat4x4Identity1B38D0__FPv(&init);
+    init.mCheckpoint48 = 0;
+    init.mMaxActions49 = 0;
+    init.mCount4A = 0;
+    init.mPaths4C = 0;
+    init.mActions50 = 0;
+    *size += sizeof(UnkActionPoint10B5C8);
+    memcpy(arg1, &init, *size);
+    arg1->mActions50 = (UnkAction10B5C8 *)(arg1 + 1);
+    sprintf(name, "ActionPoint_%i", marker);
+    arg1->mMarker44 = marker;
+    if (isTrick != 0)
+        arg1->mCheckpoint48 = checkpoint - 0x10;
+    else
+        arg1->mCheckpoint48 = checkpoint;
+    arg1->mMaxActions49 = maxActions;
+    arg1->mAlignedDistance40 = fabsf(distance);
+    int done = 0;
+    while (arg0->mEof102C == 0 && done == 0)
+    {
+        arg0->NextKeyword1C1D28(data_00259D30);
+        switch (arg0->mToken14)
+        {
+        case 9:
+        {
+            int path;
+            arg0->ReadInt1C2D90("value", (u8 *)&path);
+            arg1->mPaths4C |= 1 << (path - 1);
+            break;
+        }
+        case 12:
+        {
+            f32 probability;
+            f32 holdTime;
+            f32 holdVariation;
+            int spin;
+            int spinVariation;
+            int trick;
+            action.mName00 = 0;
+            action.mProbability04 = 0.0f;
+            action.mHoldTime08 = 0.0f;
+            action.mHoldVariation0C = 0.0f;
+            action.mSpin10 = 0;
+            action.mSpinVariation11 = 0;
+            action.mTrick12 = 0;
+            action.mPad13 = 0;
+            arg0->ReadString1C2C78("cmd", cmd);
+            arg0->ReadFloat1C3270("probability", &probability);
+            arg0->ReadFloat1C3270("holdtime", &holdTime);
+            arg0->ReadFloat1C3270("holdvariation", &holdVariation);
+            arg0->ReadInt1C2D90("spin", (u8 *)&spin);
+            arg0->ReadInt1C2D90("spinvariation", (u8 *)&spinVariation);
+            if (arg0->ReadInt1C2D90("tricknumber", (u8 *)&trick) == 0)
+                trick = 1;
+            sprintf(full, "ai_race_%s", cmd);
+            action.mName00 = HashStringCRC32(full);
+            action.mProbability04 = probability;
+            action.mHoldTime08 = holdTime;
+            action.mHoldVariation0C = holdVariation;
+            action.mSpin10 = spin;
+            action.mSpinVariation11 = spinVariation;
+            action.mTrick12 = trick - 1;
+            UnkAction10B5C8 *to = &arg1->mActions50[arg1->mCount4A];
+            *to = action;
+            arg1->mCount4A++;
+            *size += sizeof(UnkAction10B5C8);
+            break;
+        }
+        case 8:
+        case 10:
+        case 11:
+        case 13:
+            break;
+        case 14:
+        case 15:
+            done = 1;
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+
+extern "C" u32 func_00126540__Fiii(int, void *, int);
+extern "C" void func_001BB250__FiPv(int, void *);
+
+struct UnkLists10B1A8
+{
+    int mPaths00;
+    int mSpecials04;
+};
+
+// Groups the action points by their checkpoint, a list for each: 1 to 0xEF in the first array, from 0xF0 in the second.
+extern "C" void GroupActionPoints10B1A8(UnkLists10B1A8 *arg0)
+{
+    UnkActionPoint10B5C8 *points[0x400];
+    u32 count = func_00126540__Fiii(15, points, 0x400);
+    {
+        UnkPtrList10C058 list;
+        list.Create();
+        for (u8 number = 1; number < 0xF0; number++)
+        {
+            int found = 0;
+            for (u32 i = 0; i < count; i++)
+            {
+                if (number == points[i]->mCheckpoint48)
+                {
+                    func_001BB250__FiPv(*(int *)&list, &points[i]);
+                    found = 1;
+                }
+            }
+            if (found != 0)
+            {
+                func_001BB250__FiPv(arg0->mPaths00, &list);
+                list.Create();
+            }
+        }
+        list.Destroy();
+    }
+    {
+        UnkPtrList10C058 list;
+        u8 number = 0xF0;
+        list.Create();
+        for (; number < 0xFF; number++)
+        {
+            int found = 0;
+            for (u32 i = 0; i < count; i++)
+            {
+                if (number == points[i]->mCheckpoint48)
+                {
+                    func_001BB250__FiPv(*(int *)&list, &points[i]);
+                    found = 1;
+                }
+            }
+            if (found != 0)
+            {
+                func_001BB250__FiPv(arg0->mSpecials04, &list);
+                list.Create();
+            }
+        }
+        list.Destroy();
+    }
 }

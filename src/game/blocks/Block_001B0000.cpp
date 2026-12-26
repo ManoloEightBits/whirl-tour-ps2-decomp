@@ -1241,3 +1241,173 @@ void QuatToAxisAngle1B2FC0(UnkQuat1B2FC0 *out, UnkQuat1B2FC0 *q)
         } while (0);
     }
 }
+
+extern "C" f32 sqrtf(f32);
+extern int data_0027B478[]; // 0x0027B478: 1, 2, 0
+
+struct UnkMat1B2DF0
+{
+    f32 m[4][4];
+};
+
+// The rotation of a matrix as a quaternion.
+void MatToQuat1B2DF0(Vec4f *out, void *matrix)
+{
+    UnkMat1B2DF0 *mat = (UnkMat1B2DF0 *)matrix;
+    f32 *m = (f32 *)matrix;
+    f32 *q = (f32 *)out;
+    f32 s;
+    f32 trace = m[0] + m[5] + m[10];
+    if (trace > 0.0f)
+    {
+        s = sqrtf(trace + 1.0f);
+        q[3] = s * 0.5f;
+        s = 0.5f / s;
+        q[0] = (m[9] - m[6]) * s;
+        q[1] = (m[2] - m[8]) * s;
+        q[2] = (m[4] - m[1]) * s;
+    }
+    else
+    {
+        int i = 0;
+        if (m[5] > m[0])
+            i = 1;
+        if (m[10] > mat->m[i][i])
+            i = 2;
+        int j = data_0027B478[i];
+        int k = data_0027B478[j];
+        s = sqrtf(mat->m[i][i] - (mat->m[j][j] + mat->m[k][k]) + 1.0f);
+        q[i] = s * 0.5f;
+        if (s != 0.0f)
+            s = 0.5f / s;
+        q[3] = (mat->m[k][j] - mat->m[j][k]) * s;
+        q[j] = (mat->m[j][i] + mat->m[i][j]) * s;
+        q[k] = (mat->m[k][i] + mat->m[i][k]) * s;
+    }
+}
+
+// Says whether a sphere (centre and radius) touches a box with its own axes.
+int SphereTouchesBox1B21D0(Box1B20C0 *box, f32 *sphere)
+{
+    Vec3f p;
+    Vec3f lo;
+    Vec3f hi;
+    p.x = Dot1B20C0(box->mAxisX, *(Vec3f *)sphere);
+    p.y = Dot1B20C0(box->mAxisY, *(Vec3f *)sphere);
+    p.z = Dot1B20C0(box->mAxisZ, *(Vec3f *)sphere);
+    lo.x = box->mCenter.x - box->mExtX;
+    lo.y = box->mCenter.y - box->mExtY;
+    lo.z = box->mCenter.z - box->mExtZ;
+    hi.x = box->mCenter.x + box->mExtX;
+    hi.y = box->mCenter.y + box->mExtY;
+    hi.z = box->mCenter.z + box->mExtZ;
+    f32 d2 = 0.0f;
+    if (p.x < lo.x)
+    {
+        f32 d = p.x - lo.x;
+        d2 = d * d;
+    }
+    else if (p.x > hi.x)
+    {
+        f32 d = p.x - hi.x;
+        d2 = d * d;
+    }
+    if (p.y < lo.y)
+    {
+        f32 d = p.y - lo.y;
+        d2 += d * d;
+    }
+    else if (p.y > hi.y)
+    {
+        f32 d = p.y - hi.y;
+        d2 += d * d;
+    }
+    if (p.z < lo.z)
+    {
+        f32 d = p.z - lo.z;
+        d2 += d * d;
+    }
+    else if (p.z > hi.z)
+    {
+        f32 d = p.z - hi.z;
+        d2 += d * d;
+    }
+    f32 r = sphere[3];
+    if (r * r < d2)
+        return 0;
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// Arc tangent, by its series after reducing the argument.
+// 11 lines, float registers only. Tried: every order of the three locals with three loop forms.
+f32 ArcTangent1B1750(f32 x)
+{
+    f32 square = x * x;
+    if (square > 1.0f)
+    {
+        f32 rest = ArcTangent1B1750(1.0f / x);
+        if (x > 0.0f)
+            return 1.5707964f - rest;
+        return -1.5707964f - rest;
+    }
+    if (square > 0.17157288f)
+        return 2.0f * ArcTangent1B1750((sqrtf(square + 1.0f) - 1.0f) / x);
+    f32 divisor = 1.0f;
+    f32 sum = 1.0f;
+    f32 power = 1.0f;
+    f32 last;
+    do
+    {
+        power *= -square;
+        last = sum;
+        divisor += 2.0f;
+        sum = last + power / divisor;
+    } while (sum != last);
+    sum = x * last;
+    return sum;
+}
+#endif
+
+extern "C" void Vec3Normalize1B50D8__FP5Vec3f(Vec3f *);
+
+struct UnkAxis1B2640
+{
+    Vec3f mDir00;
+    f32 mHalf0C;
+};
+
+struct UnkOrientedBox1B2640
+{
+    Vec3f mCenter00;
+    UnkAxis1B2640 mAxes0C[3];
+};
+
+#ifdef NON_MATCHING
+// Makes an oriented box from the two corners of an aligned one: centre, axes and half sizes.
+// 23 lines, float registers only (the game computes the middle in the order z, y, x). Tried: every order of sizes and centre, named halves.
+void MakeOrientedBox1B2640(void *box, void *corners)
+{
+    UnkOrientedBox1B2640 *arg0 = (UnkOrientedBox1B2640 *)box;
+    Vec3f *lo = (Vec3f *)corners;
+    Vec3f size;
+    Vec3f *hi = lo + 1;
+    size.Set(hi->x - lo->x, hi->y - lo->y, hi->z - lo->z);
+    arg0->mCenter00.Set(size.x * 0.5f + lo->x, size.y * 0.5f + lo->y, size.z * 0.5f + lo->z);
+    arg0->mAxes0C[0].mDir00.x = size.x;
+    arg0->mAxes0C[0].mDir00.y = 0.0f;
+    arg0->mAxes0C[0].mDir00.z = 0.0f;
+    arg0->mAxes0C[0].mHalf0C = size.x * 0.5f;
+    Vec3Normalize1B50D8__FP5Vec3f(&arg0->mAxes0C[0].mDir00);
+    arg0->mAxes0C[1].mDir00.x = 0.0f;
+    arg0->mAxes0C[1].mDir00.y = size.y;
+    arg0->mAxes0C[1].mDir00.z = 0.0f;
+    arg0->mAxes0C[1].mHalf0C = size.y * 0.5f;
+    Vec3Normalize1B50D8__FP5Vec3f(&arg0->mAxes0C[1].mDir00);
+    arg0->mAxes0C[2].mDir00.x = 0.0f;
+    arg0->mAxes0C[2].mDir00.y = 0.0f;
+    arg0->mAxes0C[2].mDir00.z = size.z;
+    arg0->mAxes0C[2].mHalf0C = size.z * 0.5f;
+    Vec3Normalize1B50D8__FP5Vec3f(&arg0->mAxes0C[2].mDir00);
+}
+#endif

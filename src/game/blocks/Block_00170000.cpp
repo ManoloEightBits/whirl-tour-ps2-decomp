@@ -362,7 +362,7 @@ void SetLightsScaled1517C0(f32); // 0x001517C0
 struct UnkPair84_172D10 { int mField00; void *mField04; };
 extern "C" UnkPair84_172D10 *GetDefPair84__9AnimModeli(void *, int);
 void func_0011A608(void *, int); // 0x0011A608
-void func_00180280(void *, void *, void *); // 0x00180280
+void DrawPairModels180280(void *, void *, void *); // 0x00180280
 void func_00119560(void *, u8, int); // 0x00119560
 void SetDiffuseLights151768(); // 0x00151768
 
@@ -392,7 +392,7 @@ extern "C" void func_00172D10__Fv(UnkObj172D10 *arg0)
         UnkPair84_172D10 *p0 = GetDefPair84__9AnimModeli(arg0->mModel1A0, 0);
         UnkPair84_172D10 *p1 = GetDefPair84__9AnimModeli(arg0->mModel1A0, 1);
         func_0011A608(arg0->mModel1A0, 0);
-        func_00180280(arg0->mField1FC, p0->mField04, p1->mField04);
+        DrawPairModels180280(arg0->mField1FC, p0->mField04, p1->mField04);
     }
     glPushMatrix();
     glMultMatrixf(arg0->mMat130);
@@ -746,7 +746,7 @@ void func_001712D0(void)
 }
 
 void func_001B28B0(void *, void *, void *);
-int func_001B21D0(void *, void *);
+int SphereTouchesBox1B21D0(void *, void *);
 
 int func_00170F50(f32 *arg0)
 {
@@ -772,7 +772,7 @@ int func_00170F50(f32 *arg0)
     {
         char *elem = (char *)ArrayGetElement1BB098(((void **)data_00262CB8)[1], i);
         func_001B28B0(sp10, elem, elem + 0x40);
-        if (func_001B21D0(sp10, &sp0) != 0)
+        if (SphereTouchesBox1B21D0(sp10, &sp0) != 0)
         {
             ret = 1;
             break;

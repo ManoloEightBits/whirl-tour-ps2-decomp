@@ -629,7 +629,7 @@ int func_00126068();             // 0x00126068
 void SOUND_GetStatus1A8E18(int, int);    // 0x001A8E18
 extern "C" int SOUND_GetStatus1A7018(int); // 0x001A7018
 int func_001A7FB0();            // 0x001A7FB0
-void func_00142908(void *);      // 0x00142908
+void CountDownSlots142908(void *);      // 0x00142908
 extern int data_002791E4;
 extern int data_002791EC;
 
@@ -653,7 +653,7 @@ void UpdateSoundTask142B80(int unused, UnkObj142B80 *arg1)
     SOUND_GetStatus1A7018(0);
     arg1->mField20 = 0;
     func_001A7FB0();
-    func_00142908(arg1);
+    CountDownSlots142908(arg1);
 }
 
 int FindElemIndex1425E8();                                                 // 0x001425E8
@@ -1224,7 +1224,7 @@ void DrawTexturedQuad140A90(f32 x0, f32 y0, f32 x1, f32 y1)
 
 extern "C" int FindResourceOfType3_1262E0__Fi(int);
 extern "C" int *CreateObj3C191DD8__Ffff(f32, f32, f32);
-extern "C" void func_001918A0__FPvP7Mat4x4fT1(void *);
+extern "C" void PlaceCamera1918A0__FPvP7Mat4x4fT1(void *);
 
 void InitThreeFields143A98(void *arg0)
 {
@@ -1353,7 +1353,7 @@ struct UnkMusic142EB8
     int mSize10;    // 0x10
 };
 
-extern "C" int func_00142A00(int *);                             // 0x00142A00
+extern "C" int TakeSlot142A00(int *);                             // 0x00142A00
 void *OpenFileRequest1BF6E8(void *);                                     // 0x001BF6E8
 void CloseFileRequest1BFB00(int);                                         // 0x001BFB00
 void SOUND_SetFileInfo1A7488(int, unsigned int, unsigned int, int, unsigned int); // 0x001A7488
@@ -1366,7 +1366,7 @@ int SOUND_PlayStream(int, int, int, int, int, int, int, int, int); // 0x001A5AC8
 int PlayVagStream142EB8(const char *name, int, f32 left, f32 right)
 {
     char path[0x400];
-    int handle = func_00142A00(data_0025E5E0);
+    int handle = TakeSlot142A00(data_0025E5E0);
     if (handle != 0)
     {
         strcpy(path, name);
@@ -1465,7 +1465,7 @@ void *func_00140EC8(UnkObj140EC8 *arg0, int arg1)
     v[2] = z;
     do { arg0->mSub04->mField20 = 60.0f; } while (0);
     arg0->mSub04->mField28 = 1.7278761f;
-    func_001918A0__FPvP7Mat4x4fT1(arg0->mSub04);
+    PlaceCamera1918A0__FPvP7Mat4x4fT1(arg0->mSub04);
     arg0->mText00 = CreateTextObj198E48(FindFont1264A8("font_body"), 0, z, z, z);
     return arg0;
 }
@@ -1600,7 +1600,7 @@ struct Pool142260
 
 int ArrayCreate1BB0E0(int);
 void **CreateTask1BC6A8(void (*)(), int);
-void func_00141AD8();
+void UpdatePlacedSounds141AD8();
 
 Pool142260::Pool142260()
 {
@@ -1614,11 +1614,11 @@ Pool142260::Pool142260()
         mEntries04[i].mField3C = 0;
     }
     mArray20C = ArrayCreate1BB0E0(4);
-    mThread00 = CreateTask1BC6A8(func_00141AD8, 0x210);
+    mThread00 = CreateTask1BC6A8(UpdatePlacedSounds141AD8, 0x210);
     mThread00[5] = this;
     do
     {
-        mThread00[2] = (void *)func_00141AD8;
+        mThread00[2] = (void *)UpdatePlacedSounds141AD8;
     } while (0);
     data_0025E5DC = (int)this;
     mField208 = 0;
@@ -1908,5 +1908,294 @@ void MoveTrailPoint141FD8(UnkTrail141FD8 *arg0, int i, Vec3f *pos, Vec3f *arg3, 
         Copy141FD8(&arg0->mPoints04[i].mField34, arg4);
         Sub141FD8(&arg0->mPoints04[i].mMove1C, &arg0->mPoints04[i].mPos04, &arg0->mPoints04[i].mLast10);
         arg0->mPoints04[i].mField40 = arg5;
+    }
+}
+
+struct UnkEffect143898
+{
+    f32 mFeedback00;
+    f32 mDelay04;
+    int mEcho08;
+};
+extern UnkKeyword data_0025E5E8[]; // 0x0025E5E8
+
+// Reads an "effect" block: its name, whether it is an echo, and its feedback and delay.
+extern "C" void ParseEffects143898(UnkParser *arg0, UnkEffect143898 *arg1, char *name)
+{
+    char type[0x40];
+    f32 feedback;
+    f32 delay;
+    arg1->mFeedback00 = 0.5f;
+    arg1->mDelay04 = 0.01f;
+    arg0->ReadString1C2C78("name", name);
+    if (arg0->ReadString1C2C78("type", type) != 0)
+    {
+        if (strcmp(type, "echo") == 0)
+            arg1->mEcho08 = 1;
+        else
+            arg1->mEcho08 = 0;
+    }
+    int done = 0;
+    while (arg0->mEof102C == 0 && done == 0)
+    {
+        arg0->NextKeyword1C1D28(data_0025E5E8);
+        switch (arg0->mToken14)
+        {
+        case 2:
+            if (arg0->ReadFloat1C3270("feedback", &feedback) != 0)
+                arg1->mFeedback00 = feedback;
+            if (arg0->ReadFloat1C3270("delay", &delay) != 0)
+                arg1->mDelay04 = delay;
+            break;
+        case 3:
+            done = 1;
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+
+struct UnkSlot142908
+{
+    u16 mUsed00;
+    u16 mFrames02;
+    char pad04[0x10];
+};
+
+struct UnkSlots142908
+{
+    char pad00[0x10];
+    int mFree10;
+    int mFree14;
+    int mFree18;
+    char pad1C[0x14];
+    UnkSlot142908 mSlots30[3];
+    UnkSlot142908 mSlots6C[2];
+    UnkSlot142908 mSlots94[2];
+};
+
+static inline int CountDown142908(UnkSlot142908 *slot)
+{
+    int over = 0;
+    if (slot->mFrames02 != 0)
+    {
+        slot->mFrames02--;
+        if (slot->mFrames02 == 0)
+        {
+            slot->mUsed00 = 0;
+            over = 1;
+            slot->mFrames02 = 0;
+        }
+    }
+    return over;
+}
+
+// Counts down the frames of the slots of the three kinds and frees those whose time is over.
+void CountDownSlots142908(void *slots)
+{
+    UnkSlots142908 *arg0 = (UnkSlots142908 *)slots;
+    u32 i;
+    for (i = 0; i < 3; i++)
+    {
+        UnkSlot142908 *slot = &arg0->mSlots30[i];
+        int over = 0;
+        if (slot->mFrames02 != 0)
+        {
+            slot->mFrames02--;
+            if (slot->mFrames02 == 0)
+            {
+                slot->mUsed00 = 0;
+                over = 1;
+                slot->mFrames02 = 0;
+            }
+        }
+        if (over != 0)
+            arg0->mFree10++;
+    }
+    for (i = 0; i < 2; i++)
+    {
+        UnkSlot142908 *slot = &arg0->mSlots6C[i];
+        int over = 0;
+        if (slot->mFrames02 != 0)
+        {
+            slot->mFrames02--;
+            if (slot->mFrames02 == 0)
+            {
+                slot->mUsed00 = 0;
+                over = 1;
+                slot->mFrames02 = 0;
+            }
+        }
+        if (over != 0)
+            arg0->mFree14++;
+    }
+    for (i = 0; i < 2; i++)
+    {
+        UnkSlot142908 *slot = &arg0->mSlots94[i];
+        int over = 0;
+        if (slot->mFrames02 != 0)
+        {
+            slot->mFrames02--;
+            if (slot->mFrames02 == 0)
+            {
+                slot->mUsed00 = 0;
+                over = 1;
+                slot->mFrames02 = 0;
+            }
+        }
+        if (over != 0)
+            arg0->mFree18++;
+    }
+}
+
+// Takes a free slot of a kind; the handle has the kind in its high half and the index in the low one, 0 when there is none.
+int TakeSlot142A00(UnkSlots142908 *arg0, u32 kind)
+{
+    u32 found = 0;
+    switch (kind)
+    {
+    case 2:
+    default:
+        if (arg0->mFree10 != 0)
+        {
+            for (u32 i = 1; i < 3; i++)
+            {
+                char *slot = (char *)arg0 + i * sizeof(UnkSlot142908);
+                if (*(u16 *)(slot + 0x30) == 0)
+                {
+                    *(u16 *)(slot + 0x30) = 1;
+                    found = i;
+                    arg0->mFree10--;
+                    break;
+                }
+            }
+        }
+        break;
+    case 3:
+        if (arg0->mFree14 != 0)
+        {
+            for (u32 i = 1; i < 2; i++)
+            {
+                char *slot = (char *)arg0 + i * sizeof(UnkSlot142908);
+                if (*(u16 *)(slot + 0x6C) == 0)
+                {
+                    *(u16 *)(slot + 0x6C) = 1;
+                    found = i;
+                    arg0->mFree14--;
+                    break;
+                }
+            }
+        }
+        break;
+    case 4:
+        if (arg0->mFree18 != 0)
+        {
+            for (u32 i = 1; i < 2; i++)
+            {
+                char *slot = (char *)arg0 + i * sizeof(UnkSlot142908);
+                if (*(u16 *)(slot + 0x94) == 0)
+                {
+                    *(u16 *)(slot + 0x94) = 1;
+                    found = i;
+                    arg0->mFree18--;
+                    break;
+                }
+            }
+        }
+        break;
+    }
+    if (found != 0)
+        found |= kind << 16;
+    return found;
+}
+
+struct UnkSounds141AD8
+{
+    char pad00[0x208];
+    u16 mStopped208;
+    u16 mPad20A;
+    int mList20C;
+};
+
+extern "C" {
+void **ArrayGetElement1BB098__FPvi__FPvi(int, int);
+int GetCount__14UnkArray1BB0D0(void *);
+void func_001BB348__Fii(int, int);
+int IsSoundBusy1416C0__FP12UnkObj1415B0(int, f32);
+int GetFirstField08141728__FPP12UnkObj141728(int);
+int IsStreamKind141738__FPPi(int);
+void SetSoundVolumes141608__FP12UnkObj1415B0ff(int, f32, f32);
+}
+
+// Goes through the placed sounds: starts those that are heard, stops those that are not and removes the ones that are over.
+void UpdatePlacedSounds141AD8(void *unused, UnkSounds141AD8 *arg1)
+{
+    int list = ((UnkSounds141AD8 *)data_0025E5DC)->mList20C;
+    if (arg1->mStopped208 != 0)
+        return;
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0((void *)list); i++)
+    {
+        SoundEffect *sound = (SoundEffect *)*ArrayGetElement1BB098__FPvi__FPvi(list, i);
+        int paused;
+        f32 volume = 0.0f;
+        f32 left = 1.0f;
+        f32 right = 1.0f;
+        f32 pitch = 1.0f;
+        PlaceSound141D38(arg1, sound, &paused, &volume, &left, &right, &pitch);
+        if (volume > 0.0001f)
+        {
+            if (sound->mFlags2C & 0x20)
+            {
+                if (IsSoundBusy1416C0__FP12UnkObj1415B0((int)sound->mBuffer24, left) != 0)
+                {
+                    func_001BB348__Fii(list, i);
+                    if (IsStreamKind141738__FPPi((int)sound->mBuffer24) != 0)
+                        StopSound141860((int)sound->mBuffer24);
+                    ReleaseBuffer141A50(sound);
+                    if (GetSoundField08ByCRC141750(sound->mSoundId28) != 0)
+                        sound->Start1419A0(0);
+                }
+                else
+                {
+                    SetSoundVolumes141608__FP12UnkObj1415B0ff((int)sound->mBuffer24, volume * left, volume * right);
+                    if (sound->mFlags2C & 1)
+                        ((void (*)(int, f32))func_00141670)((int)sound->mBuffer24, *(f32 *)((char *)sound + 0x20));
+                    if (paused != 0)
+                        ((void (*)(int))Nop1416B0)((int)sound->mBuffer24);
+                    else
+                        ((void (*)(int))Nop1416B8)((int)sound->mBuffer24);
+                }
+            }
+            else
+            {
+                int id = func_00141028(sound->mSoundId28, volume * left, volume * right);
+                if (id != 0)
+                {
+                    SetOwnedBuffer141A38__11SoundEffecti(sound, id);
+                    if (sound->mFlags2C & 1)
+                        ((void (*)(int, f32))func_00141670)((int)sound->mBuffer24, *(f32 *)((char *)sound + 0x20));
+                    if (paused != 0)
+                        ((void (*)(int))Nop1416B0)((int)sound->mBuffer24);
+                    else
+                        ((void (*)(int))Nop1416B8)((int)sound->mBuffer24);
+                }
+                else
+                {
+                    if (GetSoundField08ByCRC141750(sound->mSoundId28) == 0)
+                        func_001BB348__Fii(list, i);
+                    ReleaseBuffer141A50(sound);
+                }
+            }
+        }
+        else if (sound->mBuffer24 != 0)
+        {
+            ((void (*)(int))Nop1416B8)((int)sound->mBuffer24);
+            if (GetFirstField08141728__FPP12UnkObj141728((int)sound->mBuffer24) == 0)
+                func_001BB348__Fii(list, i);
+            StopSound141860((int)sound->mBuffer24);
+            ReleaseBuffer141A50(sound);
+        }
     }
 }

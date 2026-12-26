@@ -477,3 +477,132 @@ void func_0010EF48(void *arg0)
         glPopMatrix();
     }
 }
+
+extern "C" {
+void EvalCurve1AF368__FPUcPUsii(void *, void *, void *, void *);
+void func_001AF3F8__FPUciP5Vec4f(void *, void *, void *, f32);
+void SampleTrackQuat281AF508__FPUciP5Vec4f(void *, void *, void *, f32);
+void MatToQuat1B2DF0__FP5Vec4fPv(void *, void *);
+void SetVec20IfChanged117FE8__10MotionCtrlPC5Vec4f(void *, void *);
+void func_00117B30__FPcPCcPCvPCf(void *, int, void *, void *);
+void func_001F45C0__FiP5Vec4fP5Vec3fi(int, void *, void *, int);
+}
+
+struct UnkTrack10D868
+{
+    u8 mPad00;
+    u8 mStride01;
+    char pad02[0xA];
+    u16 mCount0C;
+    u16 mPad0E;
+    f32 mKeys10[1];
+};
+
+struct UnkShape10D868
+{
+    char pad00[0x6C];
+    f32 mHeight6C;
+};
+
+struct UnkMoverBase10D868
+{
+    char pad00[0x20];
+    int mFlags20;
+    char pad24[0x78];
+    virtual ~UnkMoverBase10D868();
+    virtual void Virt2();
+    virtual void Virt3();
+    virtual void Virt4();
+    virtual void Virt5();
+    virtual void Virt6();
+    virtual Vec3f *GetPos();
+};
+
+struct UnkMover10D868 : UnkMoverBase10D868
+{
+    f32 mMatA0[16];
+    Vec3f mPosE0;
+    int mPadEC;
+    int mPhysicsF0;
+    void *mMotionF4;
+    int mF8;
+    char padFC[8];
+    UnkTrack10D868 *mTrack104;
+    u16 mKey108;
+    u16 mPad10A;
+    f32 mTime10C;
+    u16 mStart110;
+    char pad112[0xA];
+    UnkShape10D868 *mShape11C;
+};
+
+static inline void SetRow10D868(f32 *mat, int row, f32 x, f32 y, f32 z, f32 w)
+{
+    mat[row * 4 + 0] = x;
+    mat[row * 4 + 1] = y;
+    mat[row * 4 + 2] = z;
+    mat[row * 4 + 3] = w;
+}
+
+// Puts a vehicle at its start point of the track: position, direction and up vector, then its physics object.
+void PlaceOnTrack10D868(void *mover)
+{
+    UnkMover10D868 *arg0 = (UnkMover10D868 *)mover;
+    Vec4f pos;
+    Vec4f dir;
+    Vec3f up;
+    Vec3f side;
+    arg0->mFlags20 |= 0x40000;
+    arg0->mKey108 = 0;
+    arg0->mTime10C = 0.0f;
+    arg0->mF8 = 0;
+    UnkTrack10D868 *track = arg0->mTrack104;
+    u16 key = arg0->mStart110 - 1;
+    if (key < track->mCount0C)
+        arg0->mTime10C = *(f32 *)((char *)track + key * track->mStride01 * 4 + 0x10);
+    EvalCurve1AF368__FPUcPUsii(arg0->mTrack104, &arg0->mKey108, &arg0->mTime10C, &pos);
+    func_001AF3F8__FPUciP5Vec4f(arg0->mTrack104, &arg0->mKey108, &dir, arg0->mTime10C);
+    f32 length = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+    if (length > 0.00001f)
+    {
+        f32 scale = 1.0f / length;
+        dir.x *= scale;
+        dir.y *= scale;
+        dir.z *= scale;
+    }
+    SampleTrackQuat281AF508__FPUciP5Vec4f(arg0->mTrack104, &arg0->mKey108, &up, arg0->mTime10C);
+    side.Set(up.y * dir.z - up.z * dir.y, up.z * dir.x - up.x * dir.z, up.x * dir.y - up.y * dir.x);
+    f32 *mat = arg0->mMatA0;
+    Mat4x4Identity1B38D0(mat);
+    do { mat[8] = dir.x; mat[9] = dir.y; mat[10] = dir.z; mat[11] = 0.0f; } while (0);
+    do { SetRow10D868(mat, 0, side.x, side.y, side.z, 0.0f); } while (0);
+    do { SetRow10D868(mat, 1, up.x, up.y, up.z, 0.0f); } while (0);
+    f32 height = arg0->mShape11C->mHeight6C;
+    pos.x += height * up.x;
+    pos.y += height * up.y;
+    pos.z += height * up.z;
+    do
+    {
+        mat[12] = pos.x;
+        mat[13] = pos.y;
+        mat[14] = pos.z;
+        mat[15] = 1.0f;
+    } while (0);
+    Vec3f *to = &arg0->mPosE0;
+    Vec3f *from = arg0->GetPos();
+    to->x = from->x;
+    to->y = from->y;
+    to->z = from->z;
+    MatToQuat1B2DF0__FP5Vec4fPv(&pos, mat);
+    do
+    {
+        dir.x = pos.x;
+        dir.y = pos.y;
+        dir.z = pos.z;
+        dir.w = -pos.w;
+    } while (0);
+    do { up.Set(arg0->mMatA0[12], arg0->mMatA0[13], arg0->mMatA0[14]); } while (0);
+    SetVec20IfChanged117FE8__10MotionCtrlPC5Vec4f(arg0->mMotionF4, &dir);
+    func_00117B30__FPcPCcPCvPCf(arg0->mMotionF4, arg0->mPhysicsF0, &dir, &up);
+    func_001F45C0__FiP5Vec4fP5Vec3fi(arg0->mPhysicsF0, &dir, &up, 0);
+}

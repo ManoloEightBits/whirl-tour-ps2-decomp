@@ -1551,3 +1551,73 @@ int FindResourcesByKind184E28(int name, int max, int *out)
     list[2] = other;
     return count;
 }
+
+extern "C" {
+f32 FastAtan2_1B1048__Fff(f32, f32);
+f32 Sin1B1910__Ff(f32);
+f32 Cos1B19E8__Ff(f32);
+void func_001B4820(void *, void *, void *);
+}
+
+static inline void SetRow184858(f32 *mat, int row, f32 x, f32 y, f32 z, f32 w)
+{
+    mat[row * 4 + 0] = x;
+    mat[row * 4 + 1] = y;
+    mat[row * 4 + 2] = z;
+    mat[row * 4 + 3] = w;
+}
+
+// Builds a matrix from an up vector with a heading angle (in its fourth component) and a position.
+void MatFromUpAndHeading184858(void *out, void *upHeading, void *at)
+{
+    f32 *mat = (f32 *)out;
+    Vec4f *up = (Vec4f *)upHeading;
+    Vec3f *pos = (Vec3f *)at;
+    Vec3f forward;
+    Vec3f side;
+    Vec3f flat;
+    Vec3f base;
+    Vec3f back;
+    Vec3f unused;
+    Vec4f turn;
+    flat.Set(-up->z, 0.0f, up->x);
+    base.Set(flat.y * up->z - flat.z * up->y, flat.z * up->x - flat.x * up->z, flat.x * up->y - flat.y * up->x);
+    f32 flatY = flat.y;
+    back.Set(-up->x, flatY, -up->z);
+    f32 half = up->w - FastAtan2_1B1048__Fff(back.x, back.z);
+    do { half *= 0.5f; } while (0);
+    f32 s = Sin1B1910__Ff(half);
+    do
+    {
+        turn.x = up->x * s;
+        turn.y = up->y * s;
+        turn.z = up->z * s;
+        turn.w = Cos1B19E8__Ff(half);
+    } while (0);
+    func_001B4820(&turn, &base, &forward);
+    f32 length = sqrtf(forward.x * forward.x + forward.y * forward.y + forward.z * forward.z);
+    if (length < 0.05f)
+    {
+        f32 sine = Sin1B1910__Ff(up->w);
+        f32 cosine = Cos1B19E8__Ff(up->w);
+        forward.Set(sine, flatY, cosine);
+    }
+    else
+    {
+        f32 scale = 1.0f / length;
+        forward.x *= scale;
+        forward.y *= scale;
+        forward.z *= scale;
+    }
+    side.Set(up->y * forward.z - up->z * forward.y, up->z * forward.x - up->x * forward.z, up->x * forward.y - up->y * forward.x);
+    do { SetRow184858(mat, 0, side.x, side.y, side.z, 0.0f); } while (0);
+    mat[4] = up->x;
+    mat[5] = up->y;
+    mat[6] = up->z;
+    mat[7] = 0.0f;
+    do { SetRow184858(mat, 2, forward.x, forward.y, forward.z, 0.0f); } while (0);
+    mat[12] = pos->x;
+    mat[13] = pos->y;
+    mat[14] = pos->z;
+    mat[15] = 1.0f;
+}

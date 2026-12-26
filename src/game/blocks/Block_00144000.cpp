@@ -495,7 +495,7 @@ void func_00144D60(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32
     }
 }
 
-void func_001479E0(Vec3f *); // 0x001479E0
+void GetActorsCenter1479E0(Vec3f *); // 0x001479E0
 f32 GetClosestActorDistance147280(void *);   // 0x00147280
 
 static inline void SetVec147AC8(Vec3f *v, f32 x, f32 y, f32 z)
@@ -508,7 +508,7 @@ static inline void SetVec147AC8(Vec3f *v, f32 x, f32 y, f32 z)
 void func_00147AC8(char *arg0)
 {
     Vec3f sp0;
-    ((void (*)(void *, Vec3f *))func_001479E0)(arg0, &sp0);
+    ((void (*)(void *, Vec3f *))GetActorsCenter1479E0)(arg0, &sp0);
     f32 d = GetClosestActorDistance147280(arg0);
     f32 target;
     if (d < 20.0f)
@@ -1154,3 +1154,38 @@ void UpdateLunarScene1474A8(char *arg0)
         break;
     }
 }
+
+extern "C" {
+void **ArrayGetElement1BB098__FPvi__FPvi(int, int);
+int GetCount__14UnkArray1BB0D0(int);
+Vec3f *GetPtr50__7ActBody(void *);
+}
+
+struct UnkGroup1479E0
+{
+    char pad00[0xC4];
+    int mActorsC4;
+};
+
+#ifdef NON_MATCHING
+// Average position of the actors of a group.
+// 10 lines: the last division is placed one load later and the count goes to $f4 instead of $f0. Tried: every order of the products, named counts, inline scale.
+void GetActorsCenter1479E0(UnkGroup1479E0 *arg0, Vec3f *out)
+{
+    Vec3f sum;
+    int i = 0;
+    sum.x = 0.0f;
+    sum.y = 0.0f;
+    sum.z = 0.0f;
+    while (i < GetCount__14UnkArray1BB0D0(arg0->mActorsC4))
+    {
+        Vec3f *pos = GetPtr50__7ActBody(((void **)*ArrayGetElement1BB098__FPvi__FPvi(arg0->mActorsC4, i++))[2]);
+        sum.Set(sum.x + pos->x, sum.y + pos->y, sum.z + pos->z);
+    }
+    f32 count = (f32)GetCount__14UnkArray1BB0D0(arg0->mActorsC4);
+    f32 scale = 1.0f / count;
+    out->x = sum.x * scale;
+    out->y = sum.y * scale;
+    out->z = sum.z * scale;
+}
+#endif

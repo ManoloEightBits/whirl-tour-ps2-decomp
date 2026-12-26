@@ -38,7 +38,7 @@ struct AnimClip1B7
 void MemFree1BD978(void *);       // 0x001BD978
 struct ModelData1B7;
 void *func_001B7938(ModelData1B7 *, int, int, int, int, int); // 0x001B7938
-void func_001B72E0(void *, ModelData1B7 *);                  // 0x001B72E0
+void CopyModelArrays1B72E0(void *, ModelData1B7 *);                  // 0x001B72E0
 int SkelGetPtr0C1B6950(void *);        // 0x001B6950
 int SkelGetCount02_1B6958(void *, int);   // 0x001B6958
 int SkelGetEntryA1B6960(void *, int);   // 0x001B6960
@@ -944,7 +944,7 @@ void *ModelData1B7::Clone1B7A68()
     int b = GetCount4A();
     void *p = func_001B7938(this, a, b, GetCount52(), mCount5A, mCount62);
     if (p != NULL)
-        func_001B72E0(p, this);
+        CopyModelArrays1B72E0(p, this);
     return p;
 }
 

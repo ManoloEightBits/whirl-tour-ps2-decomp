@@ -1724,3 +1724,130 @@ void StepSequence12CEA8(UnkSequencer12CEA8 *arg0, int id, int arg2)
         }
     }
 }
+
+extern "C" {
+int Action1B8820__9AnimModel(void *);
+void *GetField50__9AnimModel(void *);
+char *GetField44__13AnimPlayer1B8(void *);
+}
+extern "C" f32 sqrtf(f32);
+
+struct UnkSteps12FB30
+{
+    int mFlags00;
+    void *mModel04;
+    u8 mBones08[2];
+    u8 mIndexA;
+    u8 mCountB;
+    Vec3f mPos0C;
+    Vec3f mPos18;
+    f32 mSpeed24;
+    f32 mAvg28;
+};
+
+static inline void SetVec12FB30(Vec3f *v, f32 x, f32 y, f32 z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+static inline f32 Distance12FB30(const Vec3f *a, const Vec3f *b)
+{
+    Vec3f diff;
+    SetVec12FB30(&diff, a->x - b->x, a->y - b->y, a->z - b->z);
+    return sqrtf(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+}
+
+static inline void CopyVec12FB30(Vec3f *to, const Vec3f *from)
+{
+    to->x = from->x;
+    to->y = from->y;
+    to->z = from->z;
+}
+
+static inline Vec3f *BonePos12FB30(char *bones, int index)
+{
+    int at = index * 0x40;
+    at += (int)bones;
+    at += 0x30;
+    return (Vec3f *)at;
+}
+
+// Measures how far the two bones that touch the ground moved since the last call and adds the speed the animation needs to the average.
+void UpdateStepSpeed12FB30(UnkSteps12FB30 *arg0, f32 speed, f32 dt)
+{
+    f32 rate = 0.0f;
+    arg0->mFlags00 &= ~0x80;
+    if (Action1B8820__9AnimModel(arg0->mModel04) & 0x80000000)
+    {
+        arg0->mFlags00 = (arg0->mFlags00 | 0xA0) & ~8;
+    }
+    if (Action1B8820__9AnimModel(arg0->mModel04) & 0x20000000)
+    {
+        arg0->mFlags00 = (arg0->mFlags00 & ~0x20) | 8;
+    }
+    if (Action1B8820__9AnimModel(arg0->mModel04) & 0x40000000)
+    {
+        arg0->mFlags00 = (arg0->mFlags00 | 0xC0) & ~0x10;
+    }
+    if (Action1B8820__9AnimModel(arg0->mModel04) & 0x10000000)
+    {
+        arg0->mFlags00 = (arg0->mFlags00 & ~0x40) | 0x10;
+    }
+    if (arg0->mFlags00 & 0x60)
+    {
+        f32 first = 0.0f;
+        f32 second = 0.0f;
+        char *bones = GetField44__13AnimPlayer1B8(GetField50__9AnimModel(arg0->mModel04));
+        if (arg0->mFlags00 & 0x20)
+            first = Distance12FB30(&arg0->mPos0C, BonePos12FB30(bones, arg0->mBones08[0]));
+        if (arg0->mFlags00 & 0x40)
+            second = Distance12FB30(&arg0->mPos18, BonePos12FB30(bones, arg0->mBones08[1]));
+        if (arg0->mFlags00 & 0x20)
+        {
+            if (arg0->mFlags00 & 0x40)
+                rate = (first + second) / (2.0f * arg0->mSpeed24) / arg0->mAvg28;
+            else
+                rate = first / arg0->mSpeed24 / arg0->mAvg28;
+        }
+        else
+            rate = second / arg0->mSpeed24 / arg0->mAvg28;
+        if (rate > 0.0f && (first > 0.005f || second > 0.005f) && speed > 0.0f)
+            AddToAverage12FEC8((UnkAvg12FEC8 *)arg0, speed / rate);
+        else
+            AddToAverage12FEC8((UnkAvg12FEC8 *)arg0, 1.0f);
+        if (arg0->mFlags00 & 0x20)
+        {
+            CopyVec12FB30(&arg0->mPos0C, BonePos12FB30(bones, arg0->mBones08[0]));
+        }
+        if (arg0->mFlags00 & 0x40)
+        {
+            CopyVec12FB30(&arg0->mPos18, BonePos12FB30(bones, arg0->mBones08[1]));
+        }
+        arg0->mSpeed24 = dt;
+    }
+    else
+        AddToAverage12FEC8((UnkAvg12FEC8 *)arg0, 1.0f);
+}
+
+// Number of an object kind from the hash of its name (13 when the name is not known).
+int KindFromHash12E848(int hash)
+{
+    switch (hash)
+    {
+    case 0x595CEB81: return 0;
+    case 0x5AB64A84: return 1;
+    case 0x293172CA: return 2;
+    case (int)0xCEA2612B: return 3;
+    case (int)0xD992C7B8: return 4;
+    case 0x6106BBE7: return 5;
+    case 0x79B757F5: return 6;
+    case 0x1B33E492: return 7;
+    case (int)0x8543B5E3: return 8;
+    case 0x3EFE663A: return 10;
+    case (int)0xF9E58BE1: return 11;
+    case (int)0xF4DEBB78: return 12;
+    default: return 13;
+    }
+}
