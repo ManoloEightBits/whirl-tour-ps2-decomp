@@ -1226,3 +1226,52 @@ int func_0022A8F0(double arg0, double arg1)
     UnpackDouble22A028(&arg1, &sp20.a);
     return func_0022A7D8(&sp0.a, &sp20.a);
 }
+
+#ifdef NON_MATCHING
+// 0x002294E0: still differs from the game.
+int func_002294E0(void *arg0, int arg1, int (**arg2)(void *, int, int), int arg3, int *arg4)
+{
+    int res = 0;
+    *arg4 = 1;
+    if (arg1 != 0)
+    {
+        int idx = 0;
+        char *base = (char *)arg1 + 8;
+        char *pc;
+        if (arg3 != 0)
+        {
+            int off = ((int)arg0 - (int)base) >> 4;
+            pc = *(char **)((char *)arg0 + 4) - 1;
+            idx = (~*(int *)(off * 0x10 + base) != 0) ? (off + 1) : off;
+        }
+        else
+        {
+            pc = (char *)arg0 - 1;
+        }
+        u32 *p = (u32 *)(idx * 0x10 + base);
+        while (*p != 0xFFFFFFFF)
+        {
+            if ((u32)pc >= p[0] && (u32)pc < p[1])
+            {
+                int fde = (int)p[3];
+                if (fde != 0)
+                {
+                    int (*fn)(void *, int, int) = *arg2;
+                    if (fn != 0 && fn(arg2, fde, arg1) != 0)
+                    {
+                        if (res == 0)
+                            res = (int)p[2];
+                        *arg4 = 0;
+                    }
+                }
+                else if (res == 0)
+                {
+                    res = (int)p[2];
+                }
+            }
+            p += 4;
+        }
+    }
+    return res;
+}
+#endif

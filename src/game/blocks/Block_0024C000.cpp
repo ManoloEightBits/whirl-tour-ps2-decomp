@@ -1389,3 +1389,35 @@ int func_0024C4B0(void *arg0, int arg1, int arg2)
     return 0;
 }
 #endif
+
+extern "C" int func_0024F010();
+extern "C" int func_0024F700(int, int);
+extern char data_002B0738[];
+extern int data_002800A8;
+extern int data_002800AC;
+
+#ifdef NON_MATCHING
+// 0x0024F4B0: still differs from the game.
+int func_0024F4B0(int arg0)
+{
+    int n = data_002800A8 * data_002800AC;
+    *(int *)((char *)&data_00280578 + 0x284) = 0;
+    data_00280578.mIdx280 = 0;
+    int half = (data_0028012C != 3) ? (n >> 1) : n;
+    int st;
+    do
+    {
+        st = func_0024F700(arg0, half);
+    } while (st == 1 || st == 3);
+    func_00250270();
+    int s = (func_0024F010() == 0) ? 2 : st;
+    int ret = (s == 0);
+    while ((*(volatile u32 *)0x1000D400 >> 8) & 1)
+        ;
+    if (s == 0)
+        MpegRunMacroblock24E088(data_00280578.mIdx280 == 0);
+    if ((u32)(s - 1) < 2U)
+        MpegError24C880(data_002B0738);
+    return ret;
+}
+#endif

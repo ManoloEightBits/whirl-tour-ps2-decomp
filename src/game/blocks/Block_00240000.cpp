@@ -1052,3 +1052,80 @@ int SendSifCmd2414B0(int arg0, int arg1, void *arg2, int arg3, void *arg4, int a
     return sceSifSetDma(sp, n);
 }
 #endif
+
+extern int data_0027E314;
+extern int data_0027E320;
+extern int data_0027E328;
+extern int data_0027E354;
+extern int data_002B8C40;
+
+#ifdef NON_MATCHING
+// 0x00243378: still differs from the game.
+void func_00243378(int *arg0)
+{
+    *(volatile int *)&data_0027E354 = *arg0;
+    data_0027E358 = *(volatile int *)&data_0027E354;
+    if (*(volatile int *)&data_0027E354 == 0xB)
+    {
+        *(volatile int *)&data_0027E354 = 0;
+        data_0027E330 = 0;
+        return;
+    }
+    iSignalSema(*(volatile int *)&data_0027E328);
+    if (data_0027E314 != 0 && data_002B8C40 != 0)
+        iSignalSema(*(volatile int *)&data_0027E320);
+    else
+        data_0027E330 = 0;
+    *(volatile int *)&data_0027E354 = 0;
+}
+#endif
+
+extern int data_0027E338;
+extern char data_002AF910[];
+extern char data_002AF938[];
+
+#ifdef NON_MATCHING
+// 0x00243B80: still differs from the game.
+int func_00243B80(int arg0)
+{
+    func_00243650();
+    if (data_0027E328 != PollSema(data_0027E328))
+    {
+        if (data_0027E310 > 0)
+            ((void (*)(const char *, int, int))func_0023B2A0)(data_002AF910, arg0, data_0027E31C);
+        return 0;
+    }
+    data_0027E31C = arg0;
+    ReferThreadStatus(data_002B8C50, data_002B8C58);
+    if (func_00243D88(1) != 0)
+    {
+        SignalSema(data_0027E328);
+        return 0;
+    }
+    sceSifInitRpc(0);
+    if (data_0027E338 < 0)
+    {
+        while (1)
+        {
+            if (sceSifBindRpc(&data_0027F4D0, 0x80000595, 0) < 0)
+            {
+                if (data_0027E310 > 0)
+                    func_0023B2A0(data_002AF938);
+                int wait = 0x100000;
+                do {
+                    wait--;
+                } while (wait != -1);
+                continue;
+            }
+            if ((&data_0027F4D0)[9] != 0)
+                break;
+            int wait = 0x100000;
+            do {
+                wait--;
+            } while (wait != -1);
+        }
+        data_0027E338 = 0;
+    }
+    return 1;
+}
+#endif

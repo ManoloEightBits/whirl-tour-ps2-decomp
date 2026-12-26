@@ -1692,3 +1692,52 @@ void func_0023B2A0(void *arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s64 arg5,
     data_0027E244 = old;
 }
 #endif
+
+extern "C" int func_00240F88(int, s8, void *, int, int);
+extern "C" void func_00240FB8(int);
+
+#ifdef NON_MATCHING
+// 0x0023A6A8: still differs from the game.
+int func_0023A6A8(const char *arg0, int arg1)
+{
+    int count = 0;
+    int rem = arg1;
+    int len = 0;
+    const char *src = arg0;
+    int *tty = (int *)&data_002B4E10;
+    if (tty[3] != 0)
+        return -1;
+    DIntr();
+    char *pkt = (char *)((u32)data_002B4E40 | 0x20000000);
+    tty[3] = 1;
+    tty[4] = (int)pkt;
+    u8 *dst = (u8 *)(pkt + 0xC);
+    while (--rem != -1)
+    {
+        if (*src == '\n')
+        {
+            *dst++ = '\r';
+            len++;
+            if (len >= 0x100)
+                break;
+        }
+        *dst++ = (u8)*src++;
+        len++;
+        count++;
+        if (len >= 0x100)
+            break;
+    }
+    tty[1] = len + 0xC;
+    *(s16 *)pkt = (s16)tty[1];
+    if (func_00240F88(tty[0], pkt[7], pkt, 0xA, -1) < 0)
+    {
+        tty[3] = 0;
+        EIntr();
+        return -1;
+    }
+    while (tty[3] != 0)
+        func_00240FB8(tty[0]);
+    EIntr();
+    return count;
+}
+#endif

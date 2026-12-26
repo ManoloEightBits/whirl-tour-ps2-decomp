@@ -179,7 +179,7 @@ int sceSifCallRpc(void *, int, int, void *, int, void *, int, void (*)(void), in
 int GetFileSlot23C348(u32);           // 0x0023C348
 int WaitFileSema23C7C8();              // 0x0023C7C8
 void SignalFileSema23C7F8();             // 0x0023C7F8
-void InitFileRpc23C808();             // 0x0023C808
+int InitFileRpc23C808();              // 0x0023C808
 void sceSifWriteBackDCache(void *, int);  // 0x00241790
 extern "C" void *memcpy(void *, const void *, unsigned int); // 0x002307E0
 extern u8 data_002B69C0[];
@@ -1472,5 +1472,87 @@ int func_0023FAD8()
         data_002B80E8 = *(int *)((char *)&data_002B7EC0);
     }
     return 0;
+}
+#endif
+
+extern "C" void sceSifInitRpc(int);
+extern "C" void sceSifAddCmdHandler(int, void *, void *);
+extern "C" int sceSifBindRpc(void *, int, int);
+extern char data_002B7640[];
+extern char data_002B7CC0[];
+extern int data_0027E2D0;
+extern int data_0027E2D8;
+extern int data_002B7CA8;
+
+#ifdef NON_MATCHING
+// still differs from the game.
+int InitFileRpc23C808()
+{
+    sceSifInitRpc(0);
+    DIntr();
+    sceSifAddCmdHandler(0x80000011, (void *)func_0023C3B8, data_002B7CC0);
+    EIntr();
+    while (1)
+    {
+        if (sceSifBindRpc(&data_002B7C80, 0x80000001, 0) < 0)
+            return -1;
+        if (*(int *)((char *)&data_002B7C80 + 0x24) != 0)
+            break;
+        int wait = 0x100000;
+        do {
+            wait--;
+        } while (wait != -1);
+    }
+    InitFileSlotSemas23C260();
+    WaitSema(data_0027E2D8);
+    char *p = (char *)data_002B7A80;
+    while (p < (char *)data_002B7A80 + 0x200)
+    {
+        *(int *)(p + 4) = 0;
+        p += 0x10;
+    }
+    SignalSema(data_0027E2D8);
+    void *sp10 = data_002B7640;
+    if (sceSifCallRpc(&data_002B7C80, 0xFF, 0, &sp10, 4, &data_002B7600, 4, 0, 0) < 0)
+        return -0x10001;
+    struct Unaligned4 { char b[4]; };
+    *(Unaligned4 *)&data_002B7CA8 = *(Unaligned4 *)((u32)&data_002B7600 | 0x20000000);
+    data_0027E2D0 = 1;
+    return 0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x0023E110: still differs from the game.
+int func_0023E110(int arg0)
+{
+    int sp[25];
+    WaitFileSema23C7C8_2(0xF);
+    if (data_0027E2D0 == 0)
+        InitFileRpc23C808();
+    *(int *)(data_002B69C0 + 0xC) = arg0;
+    sp[5] = 1;
+    sp[6] = 0;
+    sp[9] = 0;
+    int sema = CreateSema(&sp[4]);
+    *(int *)(data_002B69C0 + 0) = sema;
+    *(int **)(data_002B69C0 + 4) = &sp[12];
+    *(int *)(data_002B69C0 + 8) = 4;
+    if (sceSifCallRpc(&data_002B7C80, 0xF, 0, data_002B69C0, 0x10, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(sema);
+        SignalFileSema23C7F8();
+        return -1;
+    }
+    int res = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (res == 0)
+    {
+        DeleteSema(sema);
+        return -1;
+    }
+    WaitSema(sema);
+    DeleteSema(sema);
+    return sp[12];
 }
 #endif

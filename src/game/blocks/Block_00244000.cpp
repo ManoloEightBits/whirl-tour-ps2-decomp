@@ -1347,3 +1347,58 @@ void func_00246168(volatile u32 *arg0, int arg1)
     *arg0 = (*arg0 & ~0xC) | 0x105;
 }
 #endif
+
+extern int data_0027E310;
+extern int data_0027FD70;
+extern char data_002AFA90[];
+extern char data_002AFAC0[];
+extern char data_002AFB08[];
+extern char data_002B8ED8[];
+extern "C" void func_002432B8(int);
+extern "C" void sceSifWriteBackDCache(int, int);
+
+#ifdef NON_MATCHING
+// 0x00244980: still differs from the game.
+int func_00244980(int arg0, int arg1, int arg2, u32 *arg3)
+{
+    if (data_0027E310 > 0)
+        ((void (*)(void *, int))func_0023B2A0)(data_002AFA90, arg0);
+    u32 err = 0;
+    if (data_0027FD70 == 0)
+        return 0;
+    int done = 0;
+    sceSifWriteBackDCache(arg1, arg0 << 0xB);
+    if (arg2 != 0)
+    {
+        for (;;)
+        {
+            u32 r = (u32)func_00244BF8(0, arg0 - done, arg1 + (done << 0xB), 2, data_002B8ED8);
+            int n = r & 0xFFFF;
+            u32 e = r >> 0x10;
+            done += n;
+            if (e != 0)
+            {
+                err = e;
+                if (data_0027E310 > 0)
+                    ((void (*)(void *, int, int, int, u32))func_0023B2A0)(data_002AFAC0, done, n, arg0, e);
+            }
+            else if (n == 0)
+            {
+                func_002432B8(8);
+            }
+            if (done == arg0 || (e != 0 && n == 0))
+                break;
+        }
+        if (data_0027E310 > 0)
+            func_0023B2A0(data_002AFB08);
+        *arg3 = err;
+    }
+    else
+    {
+        u32 r = (u32)func_00244BF8(0, arg0, arg1, 2, data_002B8ED8);
+        done = r & 0xFFFF;
+        *arg3 = r >> 0x10;
+    }
+    return done;
+}
+#endif
