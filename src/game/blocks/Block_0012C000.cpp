@@ -1530,12 +1530,9 @@ static inline int ParentMoved12DE00(UnkAnim12DE00 *obj)
 }
 
 // Moves every object along its curves and marks and reports the ones that changed.
-#ifdef NON_MATCHING
-// 0x0012DE00: 15 of 184 differ: the game keeps the count of the first loop for the second one, and a copy of the position's address.
-// Tried a local count in both loops, a second pointer, the forms of its sibling 0x0018BAB8.
 void func_0012DE00(int arg0, f32 dt)
 {
-    if (dt != 0.0f)
+    if (0.0f != dt)
     {
         int i;
         UnkAnims12DE00 *list = (UnkAnims12DE00 *)arg0;
@@ -1545,7 +1542,7 @@ void func_0012DE00(int arg0, f32 dt)
             Vec3f oldPos;
             Vec4f oldRot;
             obj->mFlagsD0 &= ~0x10;
-            obj->mTimeA0 += dt * 4800.0f;
+            obj->mTimeA0 += 4800.0f * dt;
             Vec3f *pos = &obj->mPos84;
             oldPos.x = pos->x;
             oldPos.y = pos->y;
@@ -1553,17 +1550,15 @@ void func_0012DE00(int arg0, f32 dt)
             oldRot.x = obj->mRot90.x;
             oldRot.y = obj->mRot90.y;
             oldRot.z = obj->mRot90.z;
+            for (u8 gone = 0; gone < 0; gone++) ;
             oldRot.w = obj->mRot90.w;
             if (obj->mTrackPosC4 != 0)
             {
-                do
-                {
-                    EvalCurve1AF368(obj->mTrackPosC4, &obj->mKeyPosCC, (int)&obj->mTimeA0, (int)pos);
-                } while (0);
+                EvalCurve1AF368(obj->mTrackPosC4, &obj->mKeyPosCC, (int)&obj->mTimeA0, (int)pos);
             }
             if (obj->mTrackRotC8 != 0)
                 EvalCurve1AF368(obj->mTrackRotC8, &obj->mKeyRotCE, (int)&obj->mTimeA0, (int)&obj->mRot90);
-            if (IsNear12DE00(oldPos, *pos) == 0 ||
+            if (IsNear12DE00(oldPos, *(&obj->mPos84)) == 0 ||
                 fabsf(oldRot.x - obj->mRot90.x) >= 0.0001f ||
                 fabsf(oldRot.y - obj->mRot90.y) >= 0.0001f ||
                 fabsf(oldRot.z - obj->mRot90.z) >= 0.0001f ||
@@ -1572,26 +1567,26 @@ void func_0012DE00(int arg0, f32 dt)
                 obj->mFlagsD0 |= 0x10;
                 Mat4x4FromQuat1B3BE8__FPvN20(obj, &obj->mRot90, &obj->mPos84);
             }
-            if (obj->mParent80 != 0 &&
-                ParentMoved12DE00(obj))
+            if (obj->mParent80 != 0)
             {
-                obj->mFlagsD0 |= 0x10;
-                Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(obj->mWorld40, obj, obj->mParent80 + 0x20);
+                if (ParentMoved12DE00(obj))
+                {
+                    obj->mFlagsD0 |= 0x10;
+                    Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(obj->mWorld40, obj, obj->mParent80 + 0x20);
+                }
             }
             else
             {
                 Mat4x4Copy1B3900__FP7Mat4x4fPC7Mat4x4f(obj->mWorld40, obj);
             }
         }
-        for (i = 0; i < list->len(); i++)
+        for (i = 0; i < ((UnkAnims12DE00 *)arg0)->len(); i++)
         {
-            UnkAnim12DE00 *obj = list->mItems08[i];
-            if (obj->mFlagsD0 & 0x10)
-                func_0012DA38(list, obj);
+            if (0x10 & (list->mItems08[i])->mFlagsD0)
+                func_0012DA38(list, (list->mItems08[i]));
         }
     }
 }
-#endif
 
 extern "C" void RemoveElemsInState412EEE0__FPPv(void *);
 extern "C" void MatFromEulerAngles1B4130__FP12UnkMat1B4130fff(void *, f32, f32, f32);

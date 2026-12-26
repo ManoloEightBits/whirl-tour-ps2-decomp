@@ -870,10 +870,13 @@ void InitFountain194FA0(int, int, int, int, f32, f32, f32); // 0x00194FA0
 // 0x00195758: 10 diffs — arg0/arg1 swapped in $s1/$s2.
 int func_00195758(int arg0, int arg1, f32 f0, f32 f1, f32 f2)
 {
-    int n = arg1;
-    int p = MemAllocAligned1BD558(n * 0x34 + 0x150, 4);
-    if (p != 0)
-        InitFountain194FA0(p, arg0, n, p + 0x150, f0, f1, f2);
+    int p = MemAllocAligned1BD558(0x34 * (arg1) + 0x150, 4);
+    do {
+        do {
+            if (!(!p))
+                InitFountain194FA0(p, arg0, (arg1), p + 0x150, f0, f1, f2);
+        } while (0);
+    } while (0);
     return p;
 }
 #endif
@@ -2052,9 +2055,6 @@ void InitFountain194FA0(int node, int kind, int count, int items, f32 x, f32 y, 
     ResetItemScales195900__FPc(arg0);
 }
 
-#ifdef NON_MATCHING
-// 0x00197680: 35/36 instructions match; only a dead nop at +0x064 after the break delay slot is missing.
-// Updates the local transform matrix of a scene node from its rotation and position.
 void func_00197680(SceneNode1974D8 *arg0)
 {
     switch (arg0->mFlags14 & 0xC000)
@@ -2063,8 +2063,9 @@ void func_00197680(SceneNode1974D8 *arg0)
         break;
     case 0x8000:
     {
-        Vec3f *pos = (Vec3f *)((char *)arg0 + 0x24);
+        while (1) { break; }
         Mat4x4f *mat = (Mat4x4f *)((char *)arg0 + 0x50);
+        Vec3f *pos = (Vec3f *)((char *)arg0 + 0x24);
         mat->row[3].x = pos->x;
         mat->row[3].y = pos->y;
         mat->row[3].z = pos->z;
@@ -2077,4 +2078,3 @@ void func_00197680(SceneNode1974D8 *arg0)
     }
     arg0->mFlags14 |= 0xC000;
 }
-#endif

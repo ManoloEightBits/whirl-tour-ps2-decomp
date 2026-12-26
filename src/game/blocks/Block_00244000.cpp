@@ -585,20 +585,22 @@ int SetVif1ErrorMask245AC8(int arg0, int arg1, int arg2)
     return v;
 }
 
-#ifdef NON_MATCHING
 int func_00245D80(s128 *arg0, int arg1)
 {
     int count = 0;
-    for (int i = arg1 - 1; i != -1; i--)
+    int i = arg1 - 1;
+    if (i != -1)
     {
-        if (!(*(volatile int *)0x10003C00 & 0x1F000000))
-            break;
-        count++;
-        *arg0++ = *(volatile s128 *)0x10005000;
+        do {
+            if (!(*(volatile int *)0x10003C00 & 0x1F000000))
+                return count;
+            count++;
+            *arg0++ = *(volatile s128 *)0x10005000;
+            i--;
+        } while (i != -1);
     }
     return count;
 }
-#endif
 
 int func_002480E0(f32 *, f32 *);
 f32 func_00249070(int, f32, f32);

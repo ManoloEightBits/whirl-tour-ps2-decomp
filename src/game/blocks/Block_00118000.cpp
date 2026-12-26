@@ -650,14 +650,12 @@ struct UnkDef11A608
     UnkSlot11A608 mStatesCC[1];
 };
 
-#ifdef NON_MATCHING
-// 0x0011A608: one instruction, the order of the operands of an addu (obj + part * 4).
 void func_0011A608(void *arg0, int part)
 {
     char *obj = (char *)arg0;
     if (*(int *)(*(char **)obj + 0x94) != 0)
     {
-        void *model = *&((void **)(obj + 4))[part];
+        void *model = *(void **)(obj + (part << 2) + 4);
         if (model != 0)
         {
             void *entries = (*(UnkDef11A608 **)obj)->mStates98[*(int *)(obj + 0x80)].mSecond;
@@ -679,7 +677,6 @@ void func_0011A608(void *arg0, int part)
         }
     }
 }
-#endif
 
 struct UnkObj119350
 {

@@ -600,10 +600,11 @@ void glTranslatef(f32, f32, f32);
 }
 
 // Draws the ten physics objects of a menu movie screen, each with the two models of its kind.
-#ifdef NON_MATCHING
-// 0x00114178: the operands of the two addu that index the models.
 void FEMovSub198::Draw114178()
 {
+    int *kind;
+    void **glass;
+    int i;
     f32 view[16];
     f32 other[16];
     f32 proj[16];
@@ -611,49 +612,50 @@ void FEMovSub198::Draw114178()
     func_00191FD0__FPvP7Mat4x4f(mCam54, proj);
     glMatrixMode(0x1701);
     glPushMatrix();
+    glass = mModels2C;
     glLoadMatrixf(proj);
     glMatrixMode(0x1700);
     glPushMatrix();
     glLoadMatrixf(view);
-    void **models = mModels04;
-    void **glass = mModels2C;
-    int *kind = mKinds8C;
-    for (int i = 0; i < 10; i++, kind++)
+    i = 0;
+    kind = mKinds8C;
+    if (!(i > 9))
     {
-        if (((void **)kind)[-10] != 0)
-        {
-            Vec4f quat;
-            Vec4f pos;
-            Vec3f outPos;
-            Vec4f outQuat;
-            f32 mtx[16];
-            GetObjectTransformNow1F3F30__FiPvT1(((void **)kind)[-10], &quat, &pos);
-            do
+        __typeof__(kind) tmp1 = kind;
+        do {
+            if (((void **)tmp1)[-10] != 0)
             {
+                Vec4f quat;
+                Vec4f pos;
+                Vec3f outPos;
+                Vec4f outQuat;
+                f32 mtx[16];
+                GetObjectTransformNow1F3F30__FiPvT1(((void **)tmp1)[-10], &quat, &pos);
                 outPos.Set(pos.x, pos.y, pos.z);
-            } while (0);
-            do
-            {
-                outQuat.x = quat.x;
-                outQuat.y = quat.y;
-                outQuat.z = quat.z;
-                outQuat.w = -quat.w;
-            } while (0);
-            Mat4x4FromQuat1B3BE8(mtx, &outQuat, &outPos);
-            glPushMatrix();
-            glMultMatrixf(mtx);
-            DrawModel196110__FPv(models[*kind]);
-            glTranslatef(0.0f, 0.46f, 0.3f);
-            DrawModel196110__FPv(glass[*kind]);
-            glPopMatrix();
-        }
+                do
+                {
+                    outQuat.x = quat.x;
+                    outQuat.y = quat.y;
+                    outQuat.z = quat.z;
+                    outQuat.w = -quat.w;
+                } while (0);
+                Mat4x4FromQuat1B3BE8(mtx, &outQuat, &outPos);
+                glPushMatrix();
+                glMultMatrixf(mtx);
+                DrawModel196110__FPv((mModels04)[*tmp1]);
+                glTranslatef(0.0f, 0.46f, 0.3f);
+                DrawModel196110__FPv(*(void **)((char *)glass + (*tmp1 << 2)));
+                glPopMatrix();
+            }
+            i = (1) + i;
+            tmp1 += (1);
+        } while (i < 10);
     }
     glPopMatrix();
     glMatrixMode(0x1701);
     glPopMatrix();
     glMatrixMode(0x1700);
 }
-#endif
 
 #include "game/ObjDef.h"
 
@@ -891,22 +893,16 @@ static inline void InitVec115D70(UnkVec116150 *vec)
     vec->mData04 = 0;
 }
 
-#ifdef NON_MATCHING
-// Constructor and destructor calls of the two global vectors of this file.
-// 4 lines: order of a store and of the address of the second vector. Tried: groups in do/while, pointers, inline init, counts next to each vector.
 void InitOrFreeVectors115D70(int init, int priority)
 {
     if (priority == 0xFFFF)
     {
         if (init != 0)
         {
-            do
-            {
-                InitVec115D70(&data_00259F20);
-                InitVec115D70(&data_00259F28);
-            } while (0);
             data_00259F20.mCount02 = 0;
+            InitVec115D70(&data_00259F20);
             data_00259F28.mCount02 = 0;
+            InitVec115D70(&data_00259F28);
         }
         else
         {
@@ -915,4 +911,3 @@ void InitOrFreeVectors115D70(int init, int priority)
         }
     }
 }
-#endif

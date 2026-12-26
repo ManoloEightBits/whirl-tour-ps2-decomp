@@ -794,7 +794,11 @@ extern "C" void *func_001585F8__FP12UnkObj158860(void *);
 extern "C" void *FindFont1264A8__FPCc(const char *);
 extern "C" void *CreateTextObj198E48__FPvPCcffi(void *, const char *, f32, f32, f32);
 extern "C" int AnyFieldSet1C41555C0__Fv();
+#ifndef NON_MATCHING
 extern "C" void CreateScreen1101A8__FPvi(void *);
+#else
+void CreateScreen1101A8(void *, int = 0);
+#endif
 extern "C" void SetField3C_1__8FEScreen(void *);
 extern "C" void UpdateFrontEnd110B60__FPv(void *);
 
@@ -994,6 +998,383 @@ void ParseFrontEnd1137A0(UnkFrontEnd1137A0 *arg0, UnkParser *arg1)
             arg1->SkipKeyword1C2C10();
             break;
         }
+    }
+}
+#endif
+
+extern "C" {
+int GetVideoModeField14150A90__Fv();
+int TakeFirstField1C41555F8__Fv();
+void *__10FEMcScreenP7FEOwneriPv(void *, void *, int, void *);
+void *__12FEQuitScreenP7FEOwner(void *, void *);
+void *__11FEMovScreenP7FEOwneriii(void *, void *, int, int, int);
+void *__13FEStartScreenP7FEOwner(void *, void *);
+void *__8FEScreeniiP7FEOwner(void *, int, int, void *);
+void CreateMenuA__8FEScreenPCii(void *, const int *, int);
+void *__17FELoadStateScreenP7FEOwnerPvi(void *, void *, void *, int);
+void *__18FENameSelectScreenP7FEOwneri(void *, void *, void *);
+void *__14FEChooseScreenP7FEOwner(void *, void *);
+void *__15FEMonsterScreenP7FEOwner(void *, void *);
+void *__13FELevelScreenP7FEOwner(void *, void *);
+void *__17FECharacterScreenP7FEOwner(void *, void *);
+void *__15FEScooterScreenP7FEOwner(void *, void *);
+void *__13FETrickScreenP7FEOwner(void *, void *);
+void *__15FEOptionsScreenP7FEOwnerii(void *, void *, void *, int);
+void *__16FEPlaylistScreenP7FEOwneri(void *, void *, void *);
+}
+
+extern int gNewLoadMenuIds259E00[];
+extern int gMainMenuIds259E08[];
+extern int gPlayLevelMenuIds259E28[];
+extern int data_00259E38[];
+extern int data_00259E48;
+extern int data_00259E4C;
+extern int data_00259E50;
+extern int data_00259E54;
+extern int data_00259E58;
+extern int data_00259E5C;
+extern int data_00259E60;
+extern char data_00282030[];
+extern char data_00282040[];
+extern char data_00282050[];
+extern char data_00282058[];
+extern char data_00282070[];
+extern char data_00282078[];
+extern char data_00282080[];
+extern char data_00282088[];
+extern char data_00282090[];
+extern char data_00282098[];
+extern char data_002820A0[];
+extern char data_002820B0[];
+extern char data_002820B8[];
+extern char data_002820C0[];
+extern char data_002820C8[];
+extern char data_002820D8[];
+extern char data_002820E0[];
+extern char data_002820F0[];
+extern char data_002820F8[];
+
+#ifdef NON_MATCHING
+// 0x001101A8: 25 of 570 diffs (570/570 instructions); only the initial screen == 0x16 register, mField88/8C store order,
+// and case 15 addu/beqz offsets differ.
+// Creates the next frontend screen from the queued screen ID and updates menu music/state.
+void CreateScreen1101A8(void *arg0Void, int arg1)
+{
+    char *arg0 = (char *)arg0Void;
+    int screen = *(int *)(arg0 + 0x60);
+    if (screen == 0x16)
+    {
+        int n = *(int *)(arg0 + 0x58) - 1;
+        if (*(int *)(arg0 + 0x58) <= 0)
+            return;
+        *(int *)(arg0 + 0x58) = n;
+        screen = *(int *)(arg0 + n * 4 + 8);
+    }
+    *(int *)(arg0 + 4) = screen;
+    if (screen != 0x18)
+    {
+        FEScreen *cur = *(FEScreen **)(arg0 + 0x5C);
+        if (cur != 0)
+            delete cur;
+    }
+    switch (screen)
+    {
+    case 0:
+    case 22:
+    case 23:
+    case 24:
+    default:
+    {
+        void *mem = __builtin_new(0x174);
+        *(void **)(arg0 + 0x5C) = __10FEMcScreenP7FEOwneriPv(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282040), 0x64, *(void **)(arg0 + 0x80));
+        *(int *)(arg0 + 0x88) = -1;
+        *(int *)(arg0 + 0x8C) = -1;
+        break;
+    }
+    case 20:
+    {
+        void *mem = __builtin_new(0x174);
+        *(void **)(arg0 + 0x5C) = __10FEMcScreenP7FEOwneriPv(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282050), 0xC8, *(void **)(arg0 + 0x80));
+        *(int *)(arg0 + 0x88) = -1;
+        *(int *)(arg0 + 0x8C) = -1;
+        break;
+    }
+    case 21:
+    {
+        void *mem = __builtin_new(0x174);
+        *(void **)(arg0 + 0x5C) = __12FEQuitScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282058));
+        *(int *)(arg0 + 0x8C) = -1;
+        break;
+    }
+    case 1:
+    {
+        void *s = *(void **)(arg0 + 0x6C);
+        if (s != 0)
+        {
+            StopSoundStream143270(s);
+            StopStream143170(*(void **)(arg0 + 0x6C), 4);
+            *(void **)(arg0 + 0x6C) = 0;
+        }
+        void *mem = __builtin_new(0x19C);
+        void *def = FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282070);
+        *(void **)(arg0 + 0x5C) = __11FEMovScreenP7FEOwneriii(mem, def, 0, 0, GetVideoModeField14150A90__Fv());
+        *(int *)(arg0 + 0x88) = -1;
+        *(int *)(arg0 + 0x8C) = -1;
+        break;
+    }
+    case 2:
+    {
+        void *s = *(void **)(arg0 + 0x6C);
+        if (s != 0)
+        {
+            StopSoundStream143270(s);
+            StopStream143170(*(void **)(arg0 + 0x6C), 4);
+            *(void **)(arg0 + 0x6C) = 0;
+        }
+        void *mem = __builtin_new(0x19C);
+        void *def = FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282070);
+        int idx = (*(int *)(arg0 + 0x70))++;
+        *(void **)(arg0 + 0x5C) = __11FEMovScreenP7FEOwneriii(mem, def, 1, idx, GetVideoModeField14150A90__Fv());
+        *(int *)(arg0 + 0x88) = -1;
+        *(int *)(arg0 + 0x8C) = -1;
+        break;
+    }
+    case 3:
+    {
+        void *s = *(void **)(arg0 + 0x6C);
+        if (s != 0)
+        {
+            StopSoundStream143270(s);
+            StopStream143170(*(void **)(arg0 + 0x6C), 4);
+            *(void **)(arg0 + 0x6C) = 0;
+        }
+        void *mem = __builtin_new(0x19C);
+        void *def = FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282070);
+        int f = TakeFirstField1C41555F8__Fv();
+        *(void **)(arg0 + 0x5C) = __11FEMovScreenP7FEOwneriii(mem, def, 2, f, GetVideoModeField14150A90__Fv());
+        *(int *)(arg0 + 0x88) = -1;
+        *(int *)(arg0 + 0x8C) = -1;
+        break;
+    }
+    case 4:
+    {
+        if (*(int *)(arg0 + 0x68) != 0)
+        {
+            void *s = *(void **)(arg0 + 0x6C);
+            if (s != 0)
+            {
+                if (func_001433F8(s) != 0)
+                    PlayStreamAtOptionVolume1431D8(*(void **)(arg0 + 0x6C));
+            }
+            else
+            {
+                void *snd = PlayVagStream143100(data_00282030, 4);
+                *(void **)(arg0 + 0x6C) = snd;
+                if (snd != 0)
+                    SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
+            }
+        }
+        void *mem = __builtin_new(0x170);
+        *(void **)(arg0 + 0x5C) = __13FEStartScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282078));
+        *(int *)(arg0 + 0x88) = -1;
+        *(int *)(arg0 + 0x8C) = -1;
+        break;
+    }
+    case 5:
+    {
+        void *mem = __builtin_new(0x164);
+        void *scr = __8FEScreeniiP7FEOwner(mem, 4, 0, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282080));
+        *(void **)(arg0 + 0x5C) = scr;
+        CreateMenuA__8FEScreenPCii(scr, gNewLoadMenuIds259E00, 2);
+        *(int *)(arg0 + 0x8C) = 5;
+        break;
+    }
+    case 7:
+    {
+        void *mem = __builtin_new(0x3E4);
+        *(void **)(arg0 + 0x5C) = __17FELoadStateScreenP7FEOwnerPvi(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282088), *(void **)(arg0 + 0x80), 0);
+        *(int *)(arg0 + 0x8C) = 0x23;
+        break;
+    }
+    case 6:
+    {
+        void *mem = __builtin_new(0x3E4);
+        *(void **)(arg0 + 0x5C) = __17FELoadStateScreenP7FEOwnerPvi(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282088), *(void **)(arg0 + 0x80), 1);
+        *(int *)(arg0 + 0x8C) = 0x21;
+        break;
+    }
+    case 8:
+    {
+        void *mem = __builtin_new(0x3A0);
+        *(void **)(arg0 + 0x5C) = __18FENameSelectScreenP7FEOwneri(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282090), *(void **)(arg0 + 0x80));
+        *(int *)(arg0 + 0x8C) = 0x1F;
+        break;
+    }
+    case 9:
+    {
+        void *s = *(void **)(arg0 + 0x6C);
+        *(int *)(arg0 + 0x68) = 1;
+        if (s != 0)
+        {
+            if (func_001433F8(s) != 0)
+                PlayStreamAtOptionVolume1431D8(*(void **)(arg0 + 0x6C));
+        }
+        else
+        {
+            void *snd = PlayVagStream143100(data_00282030, 4);
+            *(void **)(arg0 + 0x6C) = snd;
+            if (snd != 0)
+                SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
+        }
+        void *mem = __builtin_new(0x164);
+        void *scr = __8FEScreeniiP7FEOwner(mem, 0xA, 2, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282098));
+        *(void **)(arg0 + 0x5C) = scr;
+        CreateMenuA__8FEScreenPCii(scr, gMainMenuIds259E08, 8);
+        *(int *)(arg0 + 0x8C) = -1;
+        break;
+    }
+    case 10:
+    {
+        void *mem = __builtin_new(0x214);
+        void *scr = __14FEChooseScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820A0));
+        *(void **)(arg0 + 0x5C) = scr;
+        CreateMenuA__8FEScreenPCii(scr, gPlayLevelMenuIds259E28, 4);
+        *(int *)(arg0 + 0x8C) = -1;
+        break;
+    }
+    case 11:
+    {
+        void *mem = __builtin_new(0x164);
+        void *scr = __8FEScreeniiP7FEOwner(mem, 0xE, 2, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820B0));
+        *(void **)(arg0 + 0x5C) = scr;
+        CreateMenuA__8FEScreenPCii(scr, data_00259E38, 3);
+        *(int *)(arg0 + 0x8C) = -1;
+        break;
+    }
+    case 12:
+    {
+        void *mem = __builtin_new(0x168);
+        *(void **)(arg0 + 0x5C) = __15FEMonsterScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820B8));
+        *(int *)(arg0 + 0x8C) = 0x6A;
+        break;
+    }
+    case 16:
+    {
+        void *mem = __builtin_new(0x180);
+        *(void **)(arg0 + 0x5C) = __13FELevelScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820C0));
+        *(int *)(arg0 + 0x8C) = 0x41;
+        break;
+    }
+    case 17:
+    {
+        void *mem = __builtin_new(0x354);
+        *(void **)(arg0 + 0x5C) = __17FECharacterScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820C8));
+        *(int *)(arg0 + 0x8C) = 0x4E;
+        break;
+    }
+    case 18:
+    {
+        void *mem = __builtin_new(0x2B8);
+        *(void **)(arg0 + 0x5C) = __15FEScooterScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820D8));
+        *(int *)(arg0 + 0x8C) = 0x53;
+        break;
+    }
+    case 19:
+    {
+        void *mem = __builtin_new(0x178);
+        *(void **)(arg0 + 0x5C) = __13FETrickScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820E0));
+        *(int *)(arg0 + 0x8C) = 0x5B;
+        break;
+    }
+    case 13:
+    {
+        void *s = *(void **)(arg0 + 0x6C);
+        *(int *)(arg0 + 0x68) = 1;
+        if (s != 0)
+        {
+            if (func_001433F8(s) != 0)
+                PlayStreamAtOptionVolume1431D8(*(void **)(arg0 + 0x6C));
+        }
+        else
+        {
+            void *snd = PlayVagStream143100(data_00282030, 4);
+            *(void **)(arg0 + 0x6C) = snd;
+            if (snd != 0)
+                SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
+        }
+        void *mem = __builtin_new(0x270);
+        *(void **)(arg0 + 0x5C) = __15FEOptionsScreenP7FEOwnerii(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820F0), *(void **)(arg0 + 0x6C), *(int *)(arg0 + 0xB4));
+        *(int *)(arg0 + 0x8C) = -1;
+        *(int *)(arg0 + 0xB4) = 0;
+        break;
+    }
+    case 14:
+    {
+        void *s = *(void **)(arg0 + 0x6C);
+        *(int *)(arg0 + 0x68) = 0;
+        if (s != 0)
+        {
+            StopSoundStream143270(s);
+            StopStream143170(*(void **)(arg0 + 0x6C), 4);
+            *(void **)(arg0 + 0x6C) = 0;
+        }
+        void *mem = __builtin_new(0x198);
+        *(void **)(arg0 + 0x5C) = __16FEPlaylistScreenP7FEOwneri(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820F8), *(void **)(arg0 + 0x6C));
+        *(int *)(arg0 + 0x8C) = 0x68;
+        break;
+    }
+    case 15:
+    {
+        int items[7];
+        void *mem = __builtin_new(0x164);
+        *(void **)(arg0 + 0x5C) = __8FEScreeniiP7FEOwner(mem, 0x10, 2, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820B0));
+        int n = 0;
+        if (gGameCtx262250->mArr4F4[0] != 0)
+        {
+            *(int *)(arg0 + 0x98) = 0;
+            items[0] = data_00259E48;
+            n = 1;
+        }
+        if (gGameCtx262250->mArr4F4[4] != 0)
+        {
+            *(int *)(arg0 + n * 4 + 0x98) = 1;
+            items[n] = data_00259E4C;
+            n++;
+        }
+        if (gGameCtx262250->mArr4F4[1] != 0)
+        {
+            *(int *)(arg0 + n * 4 + 0x98) = 2;
+            items[n] = data_00259E50;
+            n++;
+        }
+        if (gGameCtx262250->mArr4F4[2] != 0)
+        {
+            *(int *)(arg0 + n * 4 + 0x98) = 3;
+            items[n] = data_00259E54;
+            n++;
+        }
+        if (gGameCtx262250->mArr4F4[3] != 0)
+        {
+            *(int *)(arg0 + n * 4 + 0x98) = 4;
+            items[n] = data_00259E58;
+            n++;
+        }
+        if (gGameCtx262250->mArr4F4[5] != 0)
+        {
+            *(int *)(arg0 + n * 4 + 0x98) = 5;
+            items[n] = data_00259E5C;
+            n++;
+        }
+        if (gGameCtx262250->mField5A8 != 0)
+        {
+            *(int *)(arg0 + n * 4 + 0x98) = 6;
+            items[n] = data_00259E60;
+            n++;
+        }
+        CreateMenuA__8FEScreenPCii(*(void **)(arg0 + 0x5C), items, n);
+        *(int *)(arg0 + 0x8C) = -1;
+        break;
+    }
     }
 }
 #endif

@@ -948,17 +948,17 @@ struct UnkTrail166A28
 void WriteTrailPoint166A28(UnkTrail166A28 *arg0, Vec3f *pos, int index)
 {
     int row = index + 2;
-    int offset = index * sizeof(UnkTrailPoint166A28);
     int quad = row * 4;
     int n = quad + row * 2;
     int left = n * 4;
-    n += 3;
-    int right = n * 4;
-    n = quad + 2;
-    int second = n * 4;
+    int tmp1 = n;
+    tmp1 += 3;
+    int right = tmp1 * 4;
+    tmp1 = quad + 2;
+    int second = 4 * tmp1;
     Vec3f at;
     {
-        UnkTrailPoint166A28 *point = (UnkTrailPoint166A28 *)(offset + (int)arg0->mPoints24);
+        UnkTrailPoint166A28 *point = (UnkTrailPoint166A28 *)((index * sizeof(UnkTrailPoint166A28)) + (int)arg0->mPoints24);
         f32 width = point->mWidth00;
         Vec3f *side = &point->mSide20;
         at.Set(pos->x + width * side->x, pos->y + width * side->y, pos->z + width * side->z);
@@ -967,7 +967,7 @@ void WriteTrailPoint166A28(UnkTrail166A28 *arg0, Vec3f *pos, int index)
         ((f32 *)(left + (int)arg0->mVertices0C))[2] = at.z;
     }
     {
-        UnkTrailPoint166A28 *point = (UnkTrailPoint166A28 *)(offset + (int)arg0->mPoints24);
+        UnkTrailPoint166A28 *point = (UnkTrailPoint166A28 *)((index * sizeof(UnkTrailPoint166A28)) + (int)arg0->mPoints24);
         f32 width = -point->mWidth00;
         Vec3f *side = &point->mSide20;
         at.Set(pos->x + width * side->x, pos->y + width * side->y, pos->z + width * side->z);
@@ -976,7 +976,7 @@ void WriteTrailPoint166A28(UnkTrail166A28 *arg0, Vec3f *pos, int index)
         ((f32 *)(right + (int)arg0->mVertices0C))[2] = at.z;
     }
     {
-        UnkTrailPoint166A28 *point = (UnkTrailPoint166A28 *)(offset + (int)arg0->mPoints24);
+        UnkTrailPoint166A28 *point = (UnkTrailPoint166A28 *)((index * sizeof(UnkTrailPoint166A28)) + (int)arg0->mPoints24);
         f32 step = point->mStep04;
         Vec3f *dir = &point->mDir14;
         pos->Set(pos->x + step * dir->x, pos->y + step * dir->y, pos->z + step * dir->z);
