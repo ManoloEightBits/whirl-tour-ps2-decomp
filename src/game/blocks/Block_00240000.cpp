@@ -1129,3 +1129,97 @@ int func_00243B80(int arg0)
     return 1;
 }
 #endif
+
+extern char func_00240BB8[];
+extern char data_002B8170[];
+extern char data_002B8E70[];
+extern int data_0027E2F8;
+extern int data_002B8570;
+
+#ifdef NON_MATCHING
+// 0x00240C90: still differs from the game.
+int func_00240C90()
+{
+    if (data_0027E2F8 <= 0)
+    {
+        int sema_p[4];
+        sema_p[2] = 0;
+        sema_p[1] = 0xFF;
+        data_002B8570 = CreateSema(sema_p);
+        if (data_002B8570 >= 0)
+        {
+            struct { int a; void *b; void *c; int d; void *e; int f; } th;
+            th.b = (void *)func_00240BB8;
+            th.c = data_002B8170;
+            th.d = 0x400;
+            th.e = data_002B8E70;
+            th.f = 0;
+            data_0027E2F8 = func_00239760(&th);
+            if (data_0027E2F8 < 0)
+            {
+                DeleteSema(data_002B8570);
+                return -1;
+            }
+            ((int *)data_002B8578)[0] = 0;
+            ((int *)data_002B8578)[1] = 0;
+            func_00239780(data_0027E2F8, (int)data_002B8578);
+            ChangeThreadPriority(GetThreadId(), 1);
+            return data_0027E2F8;
+        }
+    }
+    return -1;
+}
+#endif
+
+extern int data_0027E318;
+extern int data_0027E32C;
+extern int data_0027E348;
+extern int data_0027FD48;
+extern char data_002AF970[];
+extern char data_002AF998[];
+
+#ifdef NON_MATCHING
+// 0x00243E98: still differs from the game.
+int func_00243E98(int arg0)
+{
+    func_00243650();
+    if (data_0027E32C != PollSema(data_0027E32C))
+    {
+        if (data_0027E310 > 0)
+            ((void (*)(const char *, int, int))func_0023B2A0)(data_002AF970, arg0, data_0027E318);
+        return 0;
+    }
+    data_0027E318 = arg0;
+    ReferThreadStatus(data_002B8C50, data_002B8C58);
+    if (func_00243E28(1) != 0)
+    {
+        SignalSema(data_0027E32C);
+        return 0;
+    }
+    sceSifInitRpc(0);
+    if (data_0027E348 < 0)
+    {
+        while (1)
+        {
+            if (sceSifBindRpc(&data_0027FD48, 0x80000593, 0) < 0)
+            {
+                if (data_0027E310 > 0)
+                    func_0023B2A0(data_002AF998);
+                int wait = 0x100000;
+                do {
+                    wait--;
+                } while (wait != -1);
+                continue;
+            }
+            if ((&data_0027FD48)[9] != 0)
+                break;
+            int wait = 0x100000;
+            do {
+                wait--;
+            } while (wait != -1);
+        }
+        data_0027E348 = 0;
+    }
+    return 1;
+}
+#endif

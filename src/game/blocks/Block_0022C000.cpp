@@ -580,3 +580,18 @@ void *func_0022CC08(u32 arg0, void *arg1)
     return arg1;
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x0022C328: still differs from the game.
+int func_0022C328(u8 *arg0)
+{
+    int count = 0;
+    while (*(int *)arg0 != 0)
+    {
+        if (*(int *)(arg0 + 4) != 0 && *(int *)(arg0 + 8) != 0)
+            count++;
+        arg0 += *(int *)arg0 + 4;
+    }
+    return count;
+}
+#endif

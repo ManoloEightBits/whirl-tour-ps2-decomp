@@ -659,3 +659,49 @@ void RtcNextDay2547F8(void *arg0)
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x00255F60: 17 of 21 differ.
+u32 func_00255F60(int arg0, int arg1)
+{
+    switch (arg0)
+    {
+    case 0:
+        while (*(volatile int *)0x10002010 < 0)
+            ;
+        return 0;
+    case 1:
+        return *(volatile u32 *)0x10002010 >> 0x1F;
+    default:
+        return 0U;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// still differs from the game.
+void RtcPrevDay2548E0(void *arg0)
+{
+    const u8 days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+    if (arg0 == 0)
+        __assert(data_002B0B68, 0x168, data_002B0B90);
+    u8 *p = (u8 *)arg0;
+    p[5]--;
+    if (p[5] == 0)
+    {
+        p[6]--;
+        if (p[6] == 0)
+        {
+            if (p[7] == 0)
+                p[7] = 0x63;
+            else
+                p[7]--;
+            p[6] = 0xC;
+        }
+        int maxd = days[p[6] - 1];
+        if ((p[7] & 3) == 0 && p[6] == 2)
+            maxd = 29;
+        p[5] = (u8)maxd;
+    }
+}
+#endif

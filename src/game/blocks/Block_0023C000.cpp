@@ -1556,3 +1556,22 @@ int func_0023E110(int arg0)
     return sp[12];
 }
 #endif
+
+UnkNode23E250 *func_0023C2C0()
+{
+    InitFileSlotSemas23C260();
+    WaitSema(data_0027E2D8);
+    char *p = (char *)data_002B7A80;
+    while (p < (char *)data_002B7A80 + 0x200)
+    {
+        if (*(int *)(p + 4) == 0)
+        {
+            *(int *)(p + 4) = 0x10000000;
+            SignalSema(data_0027E2D8);
+            return (UnkNode23E250 *)p;
+        }
+        p += 0x10;
+    }
+    SignalSema(data_0027E2D8);
+    return 0;
+}

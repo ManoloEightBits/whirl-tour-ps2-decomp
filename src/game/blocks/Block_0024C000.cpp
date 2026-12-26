@@ -1421,3 +1421,27 @@ int func_0024F4B0(int arg0)
     return ret;
 }
 #endif
+
+extern char data_002BA700[];
+
+#ifdef NON_MATCHING
+// 0x0024C8D8: still differs from the game.
+void func_0024C8D8(int arg0, int arg1)
+{
+    char *dst = (char *)(((u32)data_002BA700 & 0x0FFFFFFF) | 0x20000000);
+    int rem = arg1;
+    int src = arg0;
+    while (rem > 0)
+    {
+        int chunk = (rem <= 0xFFF40) ? rem : 0xFFF40;
+        rem -= chunk;
+        u64 tag = ((u64)(src & 0x0FFFFFFF) << 32) | (((rem != 0) ? 3 : 0) << 28) | ((chunk + 0xF) >> 4);
+        src += chunk;
+        *(u64 *)dst = tag;
+        dst += 0x10;
+    }
+    *(volatile int *)0x1000B430 = (u32)data_002BA700 & 0x0FFFFFFF;
+    *(volatile int *)0x1000B420 = 0;
+    *(volatile int *)0x1000B400 = 0x105;
+}
+#endif

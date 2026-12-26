@@ -1720,3 +1720,37 @@ int func_00254180(int arg0, void *arg1)
     }
     return 0;
 }
+
+extern int data_00280888[];
+extern int data_0027FFA4;
+
+void func_00250240(u32 arg0)
+{
+    *(volatile u32 *)0x10002000 = arg0;
+    data_0027FFA4 = data_00280888[arg0 >> 0x1C];
+}
+
+extern int data_00280818;
+extern int data_0028081C;
+extern "C" void func_0024C038(int);
+
+#ifdef NON_MATCHING
+// 0x002506B8: still differs from the game.
+void func_002506B8(int arg0)
+{
+    int cnt = 0;
+    while ((*(volatile u32 *)0x10002010 & 0x80004000) == 0x80000000)
+    {
+        if (cnt++ >= 0x1389)
+        {
+            func_0024C038((int)data_0027FF54);
+            cnt = 0;
+        }
+    }
+    u32 v = arg0 | 0x40000000;
+    *(volatile u32 *)0x10002000 = v;
+    data_0027FFA4 = data_00280888[v >> 0x1C];
+    data_00280818 = func_00250318();
+    data_0028081C = 0x20;
+}
+#endif
