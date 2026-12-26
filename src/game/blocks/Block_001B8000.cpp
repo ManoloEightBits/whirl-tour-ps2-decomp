@@ -2174,3 +2174,136 @@ UnkBatch1B9D98 *CreateModelBatch1B9D98(void *model, void *anim)
     }
     return p;
 }
+
+#define D8_CHCR_1B9F60 (*(volatile int *)0x1000D000)
+#define D8_MADR_1B9F60 (*(volatile int *)0x1000D010)
+#define D8_QWC_1B9F60 (*(volatile int *)0x1000D020)
+#define D8_SADR_1B9F60 (*(volatile int *)0x1000D080)
+#define D9_CHCR_1B9F60 (*(volatile int *)0x1000D400)
+#define D9_MADR_1B9F60 (*(volatile int *)0x1000D410)
+#define D9_QWC_1B9F60 (*(volatile int *)0x1000D420)
+#define D9_SADR_1B9F60 (*(volatile int *)0x1000D480)
+
+struct UnkStream1B9F60
+{
+    char pad00[0x4C];
+    int mInQuads4C;
+    int mChunk50;
+    int mOutQuads54;
+    int mItemQuads58;
+    void (*mWork5C)(int, int);
+    int mCount60;
+    int mPad64;
+    int mSource68;
+};
+
+#ifdef NON_MATCHING
+// Works on a list of items in the scratchpad by chunks: while one chunk is worked on, the next one comes in and the last one goes out.
+// NON_MATCHING: 16 of 223 instructions differ: D8_CHCR ($v1/$s0) and D9_CHCR ($a0/$s1) are swapped in the three nested wait loops (the game checks D9 inside D8 while keeping D8 in $v1/$s0).
+void RunThroughScratchpad1B9F60(UnkStream1B9F60 *arg0, int target)
+{
+    int chunk = arg0->mChunk50;
+    int inQuads = arg0->mInQuads4C;
+    int outQuads = arg0->mOutQuads54;
+    int next = 0x2000;
+    int spare = 0x1000;
+    int current = 0;
+    int left = arg0->mCount60;
+    do
+    {
+        do
+        {
+        } while (D8_CHCR_1B9F60 & 0x100);
+    } while (D9_CHCR_1B9F60 & 0x100);
+    D8_MADR_1B9F60 = target;
+    D9_MADR_1B9F60 = arg0->mSource68;
+    D9_QWC_1B9F60 = inQuads;
+    D9_SADR_1B9F60 = 0;
+    D9_CHCR_1B9F60 = 0x100;
+    asm("sync");
+    left -= chunk;
+    do
+    {
+    } while (D9_CHCR_1B9F60 & 0x100);
+    D9_QWC_1B9F60 = inQuads;
+    D9_SADR_1B9F60 = 0x1000;
+    D9_CHCR_1B9F60 = 0x100;
+    asm("sync");
+    arg0->mWork5C(0x70000000, chunk);
+    left -= chunk;
+    while (chunk < left)
+    {
+        do
+        {
+            do
+            {
+            } while (D8_CHCR_1B9F60 & 0x100);
+        } while (D9_CHCR_1B9F60 & 0x100);
+        D8_QWC_1B9F60 = outQuads;
+        D8_SADR_1B9F60 = current;
+        D9_SADR_1B9F60 = next;
+        D9_QWC_1B9F60 = inQuads;
+        D8_CHCR_1B9F60 = 0x100;
+        D9_CHCR_1B9F60 = 0x100;
+        asm("sync");
+        left -= chunk;
+        int done = current;
+        current = spare;
+        spare = next;
+        next = done;
+        arg0->mWork5C(current | 0x70000000, chunk);
+    }
+    inQuads = (u32)(left * arg0->mItemQuads58) >> 1;
+    do
+    {
+        do
+        {
+        } while (D8_CHCR_1B9F60 & 0x100);
+    } while (D9_CHCR_1B9F60 & 0x100);
+    D8_QWC_1B9F60 = outQuads;
+    D8_SADR_1B9F60 = current;
+    D9_SADR_1B9F60 = next;
+    D9_QWC_1B9F60 = inQuads;
+    D8_CHCR_1B9F60 = 0x100;
+    D9_CHCR_1B9F60 = 0x100;
+    asm("sync");
+    current = spare;
+    arg0->mWork5C(current | 0x70000000, chunk);
+    D8_QWC_1B9F60 = outQuads;
+    D8_SADR_1B9F60 = current;
+    D8_CHCR_1B9F60 = 0x100;
+    asm("sync");
+    arg0->mWork5C(next | 0x70000000, left);
+    do
+    {
+    } while (D8_CHCR_1B9F60 & 0x100);
+    D8_QWC_1B9F60 = left;
+    D8_SADR_1B9F60 = next;
+    D8_CHCR_1B9F60 = 0x100;
+    asm("sync");
+    do
+    {
+    } while (D8_CHCR_1B9F60 & 0x100);
+}
+#endif
+
+static inline void *GetElem1BB348(DynArray1BB0D0 *arr, int idx)
+{
+    if (idx < 0 || idx >= arr->mCount08)
+        return 0;
+    return (char *)arr->mData0C + idx * arr->mStride00;
+}
+
+// Removes an element from a dynamic array by swapping the last element into its slot.
+void func_001BB348(void *arg0Void, int arg1)
+{
+    DynArray1BB0D0 *arg0 = (DynArray1BB0D0 *)arg0Void;
+    if (arg1 != arg0->mCount08 - 1)
+    {
+        void *dst = GetElem1BB348(arg0, arg1);
+        int stride = arg0->mStride00;
+        void *src = GetElem1BB348(arg0, arg0->mCount08 - 1);
+        memcpy(dst, src, stride);
+    }
+    arg0->mCount08--;
+}

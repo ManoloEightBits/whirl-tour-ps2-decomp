@@ -2051,3 +2051,30 @@ void InitFountain194FA0(int node, int kind, int count, int items, f32 x, f32 y, 
     do { arg0->mField14C = 0; } while (0);
     ResetItemScales195900__FPc(arg0);
 }
+
+#ifdef NON_MATCHING
+// 0x00197680: 35/36 instructions match; only a dead nop at +0x064 after the break delay slot is missing.
+// Updates the local transform matrix of a scene node from its rotation and position.
+void func_00197680(SceneNode1974D8 *arg0)
+{
+    switch (arg0->mFlags14 & 0xC000)
+    {
+    case 0xC000:
+        break;
+    case 0x8000:
+    {
+        Vec3f *pos = (Vec3f *)((char *)arg0 + 0x24);
+        Mat4x4f *mat = (Mat4x4f *)((char *)arg0 + 0x50);
+        mat->row[3].x = pos->x;
+        mat->row[3].y = pos->y;
+        mat->row[3].z = pos->z;
+        mat->row[3].w = 1.0f;
+        break;
+    }
+    default:
+        Mat4x4FromQuat1B3BE8((Mat4x4f *)((char *)arg0 + 0x50), (Vec3f *)((char *)arg0 + 0x30), (Vec3f *)((char *)arg0 + 0x24));
+        break;
+    }
+    arg0->mFlags14 |= 0xC000;
+}
+#endif

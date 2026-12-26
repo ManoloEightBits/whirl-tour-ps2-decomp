@@ -1411,3 +1411,20 @@ void MakeOrientedBox1B2640(void *box, void *corners)
     Vec3Normalize1B50D8__FP5Vec3f(&arg0->mAxes0C[2].mDir00);
 }
 #endif
+
+extern "C" unsigned int strlen(const char *);
+
+// Computes the CRC32 hash of a null-terminated string.
+int HashStringCRC32(const char *arg0)
+{
+    int len = strlen(arg0);
+    if (arg0 == 0)
+        return 0;
+    int crc = -1;
+    while (len != 0)
+    {
+        crc = data_002A83E8[((u32)crc ^ (u8)*arg0++) & 0xFF] ^ ((u32)crc >> 8);
+        len--;
+    }
+    return ~crc;
+}

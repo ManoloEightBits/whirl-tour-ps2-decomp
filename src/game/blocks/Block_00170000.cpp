@@ -1023,3 +1023,113 @@ extern "C" void *CreateDisc170070(f32 sides, f32 radius, f32 r, f32 g, f32 b)
     }
     return fan;
 }
+
+extern "C" {
+void SetSoundId__11SoundEffecti(void *, int);
+void Start1419A0__11SoundEffecti(void *, int);
+void ResetNode194F90__FP7UnkNode(void *);
+void Mat4x4Copy1B3900__FPvT0(void *, void *);
+}
+
+struct UnkKinds172748
+{
+    char pad00[0x7C];
+    f32 mFullSpeed7C;
+    char pad80[0x244];
+    int mSoundCounts2C4[24];
+    int mSoundIds324[24][1];
+};
+
+struct UnkGround172748
+{
+    char pad00[0x6F];
+    u8 mKind6F;
+};
+
+struct UnkSound172748
+{
+    char pad00[0x1C];
+    f32 mVolume1C;
+};
+
+struct UnkTrail172748
+{
+    char pad00[0x10];
+    struct { char pad00[0x4C]; f32 mSize4C; } *mParams10;
+    char pad14[0x1C];
+    Mat4x4f mMatrix30;
+    f32 mSize70;
+};
+
+struct UnkRider172748
+{
+    char pad00[0x90];
+    f32 mSpeed90;
+    char pad94[0x4C];
+    Vec4f mMatrixE0[4];
+    char pad120[0x70];
+    UnkGround172748 *mGround190;
+    char pad194[0x2C];
+    UnkKinds172748 *mParams1C0;
+    char pad1C4[0xC0];
+    int mTrailCounts284[24];
+    UnkTrail172748 *mTrails2E4[24][1];
+    UnkSound172748 *mSounds344[1];
+    char pad348[0x14];
+    int mKind35C;
+};
+
+#ifdef NON_MATCHING
+// Rolling sounds and trails of the ground a scooter is on: their volume and size follow its speed, and they change with the kind of ground.
+// NON_MATCHING: 164 of 172 words differ (registers, &mTrailCounts284 spilled to 0x54($sp), and &at at 0x40($sp) taken into $s1).
+void UpdateGroundEffects172748(void *rider)
+{
+    UnkRider172748 *arg0 = (UnkRider172748 *)rider;
+    f32 level = 1.0f;
+    f32 speed = arg0->mSpeed90 / arg0->mParams1C0->mFullSpeed7C;
+    if (speed < 1.0f)
+        level = speed;
+    for (int i = 0; i < 1; i++)
+        arg0->mSounds344[i]->mVolume1C = level;
+    int kind = -1;
+    if (arg0->mGround190 != 0)
+        kind = arg0->mGround190->mKind6F;
+    if (kind != arg0->mKind35C)
+    {
+        for (int i = 0; i < 1; i++)
+            func_00141A18__9UnkEffect(arg0->mSounds344[i]);
+        arg0->mKind35C = kind;
+        for (int i = 0; i < arg0->mParams1C0->mSoundCounts2C4[kind]; i++)
+        {
+            SetSoundId__11SoundEffecti(arg0->mSounds344[i], arg0->mParams1C0->mSoundIds324[kind][i]);
+            Start1419A0__11SoundEffecti(arg0->mSounds344[i], 0);
+        }
+    }
+    for (int k = 0; k < 24; k++)
+    {
+        if (kind == k)
+        {
+            for (int i = 0; i < arg0->mTrailCounts284[k]; i++)
+            {
+                Vec4f matrix[4];
+                Vec3f at;
+                Mat4x4Copy1B3900__FPvT0(matrix, arg0->mMatrixE0);
+                Vec4f *up = &arg0->mMatrixE0[1];
+                Vec4f *pos = &arg0->mMatrixE0[3];
+                at.Set(pos->x + up->x * -0.4f, pos->y + up->y * -0.4f, pos->z + up->z * -0.4f);
+                matrix[3].x = at.x;
+                matrix[3].y = at.y;
+                matrix[3].z = at.z;
+                matrix[3].w = 1.0f;
+                Mat4x4Copy1B3900__FPvT0(&arg0->mTrails2E4[k][i]->mMatrix30, matrix);
+                arg0->mTrails2E4[k][i]->mSize70 = arg0->mTrails2E4[k][i]->mParams10->mSize4C * level;
+            }
+        }
+        else
+        {
+            for (int i = 0; i < arg0->mTrailCounts284[k]; i++)
+                ResetNode194F90__FP7UnkNode(arg0->mTrails2E4[k][i]);
+        }
+    }
+}
+#endif

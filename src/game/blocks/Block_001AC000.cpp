@@ -2003,3 +2003,10 @@ void *func_001ABE90(int file, int width, int height)
     return movie;
 }
 #endif
+
+// Sets the volume of a movie and updates its audio stream.
+void SetMovieVolume1AC3F0(UnkMovie1AC198 *movie, f32 volume)
+{
+    movie->mVolumeF8 = volume;
+    SetStreamVolume1ACF28(movie->mSound90, 0, volume);
+}

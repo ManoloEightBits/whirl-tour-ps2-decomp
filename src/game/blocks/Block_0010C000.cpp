@@ -606,3 +606,205 @@ void PlaceOnTrack10D868(void *mover)
     func_00117B30__FPcPCcPCvPCf(arg0->mMotionF4, arg0->mPhysicsF0, &dir, &up);
     func_001F45C0__FiP5Vec4fP5Vec3fi(arg0->mPhysicsF0, &dir, &up, 0);
 }
+
+#include "game/Parser.h"
+
+extern const UnkKeyword data_00259DB0[];
+extern char data_00281DE0[];
+extern char data_00281DE8[];
+extern char data_00281DF0[];
+extern char data_00281DF8[];
+extern char data_00281E08[];
+extern char data_00281E10[];
+extern char data_00281E18[];
+extern char data_00281E20[];
+extern char data_00281E28[];
+extern char data_00281E38[];
+extern char data_00281E48[];
+extern char data_00281E50[];
+extern char data_00281E58[];
+extern char data_00281E60[];
+extern char data_00281E70[];
+extern char data_00281E80[];
+extern char data_00281E88[];
+extern char data_00281E98[];
+extern char data_00281EA8[];
+extern char data_00281EB8[];
+extern char data_00281EC0[];
+extern char data_00281EC8[];
+extern char data_00281ED8[];
+
+int HashStringCRC32(const char *);
+int FindResourceOfType3_1262E0(int);
+int FindResourceOfType5_1262B0(int);
+int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *);
+
+extern "C" int ReadString1C2C78__9UnkParserPCcPc(UnkParser *, const char *, ...);
+#ifdef NON_MATCHING
+// 0x0010DB48: 0 diffs in diff_func.py (373/373 instructions); kept by rebuild.py only because `char[128] = ""` emits a local .rodata literal instead of `data_00281E48`.
+// Parses a /vehicle script block into a vehicle definition struct.
+void ParseVehicle10DB48(UnkParser *arg0, char *arg1)
+{
+    struct UnkVeh10DB48
+    {
+        int mEngine00;
+        int mHonkA04;
+        int mHonkB08;
+        int mName0C;
+        f32 mRadius10;
+        f32 mHonkProb14;
+        f32 mHonkInterval18;
+        f32 mSpeed1C;
+        f32 mAccel20;
+        int mCarLods24[3];
+        int mWheelLods30[3];
+        int mCol3C;
+        int mGrinds40[2];
+        int mId48;
+        Vec3f mPos4C;
+        int mPsys58;
+        f32 mWbf5C;
+        f32 mWbr60;
+        f32 mTf64;
+        f32 mTr68;
+        f32 mWr6C;
+    };
+    UnkVeh10DB48 *veh = (UnkVeh10DB48 *)arg1;
+    char name[256];
+    int grindCount = 0;
+    ReadString1C2C78__9UnkParserPCcPc(arg0, data_00281DE0);
+    ReadString1C2C78__9UnkParserPCcPc(arg0, data_00281DE8, name);
+    func_0010E120(arg1);
+    veh->mName0C = HashStringCRC32(name);
+    f32 speed;
+    if (arg0->ReadFloat1C3270(data_00281DF0, &speed) != 0)
+        veh->mSpeed1C = speed;
+    f32 accel;
+    if (arg0->ReadFloat1C3270(data_00281DF8, &accel) != 0)
+        veh->mAccel20 = accel;
+    int done = 0;
+    while (arg0->mEof102C == 0 && done == 0)
+    {
+        arg0->NextKeyword1C1D28(data_00259DB0);
+        switch (arg0->mToken14)
+        {
+        case 0:
+        {
+            f32 radius;
+            if (arg0->ReadFloat1C3270(data_00281E08, &radius) != 0)
+                veh->mRadius10 = radius;
+            char engine[128];
+            if (arg0->ReadString1C2C78(data_00281E10, engine) != 0)
+                veh->mEngine00 = HashStringCRC32(engine);
+            char honka[128];
+            if (arg0->ReadString1C2C78(data_00281E18, honka) != 0)
+                veh->mHonkA04 = HashStringCRC32(honka);
+            char honkb[128];
+            if (arg0->ReadString1C2C78(data_00281E20, honkb) != 0)
+                veh->mHonkB08 = HashStringCRC32(honkb);
+            f32 honkprob;
+            if (arg0->ReadFloat1C3270(data_00281E28, &honkprob) != 0)
+                veh->mHonkProb14 = honkprob;
+            f32 honkinterval;
+            if (arg0->ReadFloat1C3270(data_00281E38, &honkinterval) != 0)
+                veh->mHonkInterval18 = honkinterval;
+            break;
+        }
+        case 1:
+        {
+            char col[128] = "";
+            char car[128] = "";
+            char lod[128] = "";
+            char wheel[128] = "";
+            char wlod[128] = "";
+            arg0->ReadString1C2C78(data_00281E50, car);
+            arg0->ReadString1C2C78(data_00281E58, wheel);
+            arg0->ReadString1C2C78(data_00281E60, col);
+            veh->mCarLods24[0] = FindResourceOfType3_1262E0(HashStringCRC32(car));
+            veh->mWheelLods30[0] = FindResourceOfType3_1262E0(HashStringCRC32(wheel));
+            veh->mCol3C = FindResourceOfType5_1262B0(HashStringCRC32(col));
+            if (veh->mCarLods24[0] != 0)
+            {
+                for (u8 i = 1; i < 3U; i++)
+                {
+                    sprintf(lod, data_00281E70, car, i);
+                    int r = FindResourceOfType3_1262E0(HashStringCRC32(lod));
+                    veh->mCarLods24[i] = r;
+                    if (r == 0)
+                    {
+                        int prev = i - 1;
+                        veh->mCarLods24[i] = veh->mCarLods24[prev];
+                    }
+                }
+            }
+            if (veh->mWheelLods30[0] != 0)
+            {
+                for (u8 i = 1; i < 3U; i++)
+                {
+                    sprintf(wlod, data_00281E70, wheel, i);
+                    int r = FindResourceOfType3_1262E0(HashStringCRC32(wlod));
+                    veh->mWheelLods30[i] = r;
+                    if (r == 0)
+                    {
+                        int prev = i - 1;
+                        veh->mWheelLods30[i] = veh->mWheelLods30[prev];
+                    }
+                }
+            }
+            break;
+        }
+        case 2:
+        {
+            char psys[128] = "";
+            if (arg0->ReadString1C2C78(data_00281E80, psys) != 0)
+                veh->mPsys58 = HashStringCRC32(psys);
+            f32 px, py, pz;
+            if (ReadFloat3_1C34C8(arg0, data_00281E88, &px, &py, &pz) != 0)
+                veh->mPos4C.Set(px, py, pz);
+            break;
+        }
+        case 7:
+        {
+            f32 wbf, wbr, tf, tr, wr;
+            if (arg0->ReadFloat1C3270(data_00281E98, &wbf) != 0)
+                veh->mWbf5C = wbf;
+            if (arg0->ReadFloat1C3270(data_00281EA8, &wbr) != 0)
+                veh->mWbr60 = wbr;
+            if (arg0->ReadFloat1C3270(data_00281EB8, &tf) != 0)
+                veh->mTf64 = tf;
+            if (arg0->ReadFloat1C3270(data_00281EC0, &tr) != 0)
+                veh->mTr68 = tr;
+            if (arg0->ReadFloat1C3270(data_00281EC8, &wr) != 0)
+                veh->mWr6C = wr;
+            break;
+        }
+        case 4:
+        {
+            char grind[256] = "";
+            if (arg0->ReadString1C2C78(data_00281DE0, grind) != 0)
+            {
+                veh->mGrinds40[grindCount] = HashStringCRC32(grind);
+                grindCount++;
+            }
+            break;
+        }
+        case 6:
+        {
+            int id;
+            if (arg0->ReadInt1C2D90(data_00281ED8, (u8 *)&id) != 0)
+            {
+                if (id >= 0x3E8)
+                    veh->mId48 = id;
+            }
+            break;
+        }
+        case 8:
+            done = 1;
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+#endif

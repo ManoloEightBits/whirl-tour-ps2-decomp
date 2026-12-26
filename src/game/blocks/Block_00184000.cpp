@@ -1621,3 +1621,45 @@ void MatFromUpAndHeading184858(void *out, void *upHeading, void *at)
     mat[14] = pos->z;
     mat[15] = 1.0f;
 }
+
+#include "game/GL.h"
+
+struct UnkSliderBar187AB8
+{
+    u8 mFrom00[4];
+    u8 mTo04[4];
+    f32 mWidth08;
+    f32 mHeight0C;
+    f32 mValue10;
+};
+
+// Draws the bar: a strip up to its value with a colour between its two ends, the frame, and a line at the value.
+void FESlider::Draw187AB8(f32 x, f32 y)
+{
+    UnkSliderBar187AB8 *bar = (UnkSliderBar187AB8 *)this;
+    glBegin(5);
+    glColor3f(bar->mFrom00[0] * 0.0078125f, bar->mFrom00[1] * 0.0078125f, bar->mFrom00[2] * 0.0078125f);
+    glVertex3f(x, y, 0.0f);
+    glVertex3f(x, y - bar->mHeight0C, 0.0f);
+    f32 v = bar->mValue10;
+    f32 w1 = v * 0.0078125f;
+    f32 w0 = (1.0f - v) * 0.0078125f;
+    glColor3f(bar->mTo04[0] * w1 + bar->mFrom00[0] * w0,
+              bar->mTo04[1] * w1 + bar->mFrom00[1] * w0,
+              bar->mTo04[2] * w1 + bar->mFrom00[2] * w0);
+    glVertex3f(x + bar->mWidth08 * bar->mValue10, y, 0.0f);
+    glVertex3f(x + bar->mWidth08 * bar->mValue10, y - bar->mHeight0C, 0.0f);
+    glEnd();
+    glColor3f(1.0f, 1.0f, 1.0f);
+    glBegin(3);
+    glVertex3f(x, y, 0.0f);
+    glVertex3f(x + bar->mWidth08, y, 0.0f);
+    glVertex3f(x + bar->mWidth08, y - bar->mHeight0C, 0.0f);
+    glVertex3f(x, y - bar->mHeight0C, 0.0f);
+    glVertex3f(x, y, 0.0f);
+    glEnd();
+    glBegin(1);
+    glVertex3f(x + bar->mValue10 * bar->mWidth08, y, 0.0f);
+    glVertex3f(x + bar->mValue10 * bar->mWidth08, y - bar->mHeight0C, 0.0f);
+    glEnd();
+}

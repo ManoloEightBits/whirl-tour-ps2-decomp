@@ -1494,3 +1494,173 @@ void RunAgentReturnHome15B9F0(char *arg0, f32 fparg0)
         func_001619E8__FiP5Vec3f(*(int *)(arg0 + 0x1E0), &dir);
     }
 }
+
+extern "C" {
+void *CreateBossObject15F6F0__FiPif(int, int, f32);
+int CreateAnimModel119AF8__Fi(int);
+void SetField54__9AnimModelf(int, f32);
+void SetVec70__9AnimModelfff(int, f32, f32, f32);
+void SetField6C__9AnimModelf(int, f32);
+int GetField50__9AnimModel(int);
+int GetFirstSkelEntryB1B87E0__13AnimPlayer1B8(int);
+int GetField48__13AnimPlayer1B8(int);
+u32 Action1B6970__13AnimPlayer1B8(int);
+void Mat4x4Identity1B38D0__FPv(void *);
+void Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(void *, const void *, const void *);
+int GetField3C__13AnimPlayer1B8(int);
+int Action1B6958__13AnimPlayer1B8i(int);
+char *SkelGetEntryA1B6960__FPvi(int, int);
+void SetFields4C_50__13AnimPlayer1B8ii(int, void *, void *);
+void *__builtin_new(int);
+void *func_0012F978__FPcPvUcUcUc(void *, int, u8, u8, u8);
+void *memset(void *, int, unsigned int);
+int sprintf(char *, const char *, ...);
+void *FindPickupDef__FPCc(const char *);
+void func_0014FB08__FPvii(void *, void *, int);
+void MatToQuat1B2DF0__FP5Vec4fPv(void *, void *);
+void *func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(void *, const void *, const void *, int);
+void *__10IP_RotCtrlP10UnkCtrlObjf(void *, void *, f32);
+void func_001F48E0(void *, void *, f32);
+void *func_0018C028__FPcPvT0iT0N20(void *, int, void *, u32, int, int, void *);
+void *__11SoundEffectifPC5Vec3fiff(void *, int, f32, void *, int, f32, f32);
+void *MemAlloc1BD958__Fi(int);
+int func_00194DE0__Fi(int);
+void ResetNode194F90__FP7UnkNode(int);
+int func_001987B0__Fv();
+int func_001515D8__Fv();
+void func_0015F4D0__FPc(void *);
+void func_0015F078__FPvT0();
+}
+
+extern char data_002A32D8[];
+extern char data_002A32E0[];
+extern char data_002A32F0[];
+
+#ifdef NON_MATCHING
+// 0x00159570: Constructor of AI_Boss.
+// NON_MATCHING: 77 aligned diffs (371 vs 373 insns); frame size (-0x210) and structure match, only register allocation
+// (&quat in $fp vs 0x148($sp), shifting buf/v1F8/p194) and minor scheduling around pos.Set and the final node loop differ.
+void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int *arg7, f32 fparg0, int arg8, int arg9)
+{
+    AIAgentInit158D88((UnkObj158D88 *)arg0, arg9, 1);
+    *(void **)(arg0 + 0x9C) = &data_002A3620;
+    *(f32 *)(arg0 + 0x180) = 1e7f;
+    *(u8 *)(arg0 + 0x13C) = 0xFF;
+    *(int *)(arg0 + 0x20) = 0x40000000;
+    *(char **)(arg0 + 0x1D8) = arg1;
+    *(int **)(arg0 + 0x1DC) = arg7;
+    *(int *)(arg0 + 0x134) = 0;
+    *(f32 *)(arg0 + 0x138) = 1.0f;
+    *(int *)(arg0 + 0x168) = 0;
+    *(int *)(arg0 + 0x16C) = 0;
+    *(int *)(arg0 + 0x170) = 0;
+    ((Vec3f *)(arg0 + 0x174))->Set(0.0f, 0.0f, 0.0f);
+    arg0[0x13D] = 0x11;
+    *(void **)(arg0 + 0x1E0) = CreateBossObject15F6F0__FiPif(arg2, arg5, fparg0);
+    int anim = CreateAnimModel119AF8__Fi(arg4);
+    *(int *)(arg0 + 0x15C) = anim;
+    SetField54__9AnimModelf(anim, 1.0f);
+    Vec3f *v1F0 = (Vec3f *)(arg1 + 0x1F0);
+    SetVec70__9AnimModelfff(*(int *)(arg0 + 0x15C), v1F0->x, v1F0->y, v1F0->z);
+    SetField6C__9AnimModelf(*(int *)(arg0 + 0x15C), 5.0f);
+    int skelB = GetFirstSkelEntryB1B87E0__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
+    int field48 = GetField48__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
+    u32 count = Action1B6970__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
+    {
+        Mat4x4f sp0;
+        Mat4x4Identity1B38D0__FPv(&sp0);
+        char *bossObj = *(char **)(arg0 + 0x1E0);
+        sp0.row[3].x = 0.0f;
+        sp0.row[3].y = -*(f32 *)(*(char **)(bossObj + 0x8) + 0x3C);
+        sp0.row[3].z = 0.0f;
+        sp0.row[3].w = 1.0f;
+        Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(arg0 + 0xB0, &sp0, bossObj + 0x50);
+    }
+    Mat4x4Identity1B38D0__FPv(arg0 + 0xF0);
+    *(int *)(arg0 + 0x130) = 0;
+    for (u32 i = 0; i < count; i++)
+    {
+        if (*(u8 *)(skelB + i * 0x20 + 0x1D) == 0x81)
+            *(int *)(arg0 + 0x130) = field48 + i * 0x40;
+    }
+    if (*(int *)(arg1 + 0x2C) != 0xE1)
+    {
+        *(int *)(arg0 + 0x158) = -1;
+        int skel = GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
+        for (int i = 0; i < Action1B6958__13AnimPlayer1B8i(GetField50__9AnimModel(*(int *)(arg0 + 0x15C))); i++)
+        {
+            if (*(u8 *)(SkelGetEntryA1B6960__FPvi(skel, i) + 0x1D) == *(int *)(arg1 + 0x2C))
+            {
+                *(int *)(arg0 + 0x158) = i;
+                break;
+            }
+        }
+        if (*(int *)(arg0 + 0x158) != -1)
+            SetFields4C_50__13AnimPlayer1B8ii(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)), (void *)&func_0015F078__FPvT0, arg0);
+    }
+    *(void **)(arg0 + 0x160) = func_0012F978__FPcPvUcUcUc(__builtin_new(0x30), *(int *)(arg0 + 0x15C), 2, 0x84, 0xA4);
+    char buf[256] = "";
+    sprintf(buf, data_002A32E0, arg3);
+    int res = FindResourceOfType5_1262B0__Fi(HashStringCRC32(buf));
+    void *def = FindPickupDef__FPCc(data_002A32F0);
+    func_0014FB08__FPvii(arg0, def, 0);
+    *(f32 *)(arg0 + 0x10) = *(f32 *)(arg1 + 0x10);
+    Vec3f *vE0 = (Vec3f *)(arg0 + 0xE0);
+    {
+        Vec3f pos;
+        Vec4f quat;
+        pos.Set(*(f32 *)(arg0 + 0xE0), vE0->y, vE0->z);
+        MatToQuat1B2DF0__FP5Vec4fPv(&quat, arg0 + 0xB0);
+        char *actor = (char *)func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, &pos, &quat, res);
+        *(char **)(arg0 + 0x1E4) = actor;
+        *(char **)(actor + 0xA8) = arg0;
+    }
+    *(void **)(arg0 + 0x1E8) = __10IP_RotCtrlP10UnkCtrlObjf(__builtin_new(0x30), *(void **)(*(char **)(arg0 + 0x1E0) + 0xF8), 0.8f);
+    func_001F48E0(*(void **)(*(char **)(arg0 + 0x1E0) + 0xF8), *(void **)(arg0 + 0x1E4), 1.0f);
+    int skelB2 = GetFirstSkelEntryB1B87E0__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
+    int field48_2 = GetField48__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
+    u32 count2 = Action1B6970__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
+    *(void **)(arg0 + 0xA0) = func_0018C028__FPcPvT0iT0N20(__builtin_new(0x3C), arg6, arg7, count2, skelB2, field48_2, arg0 + 0xB0);
+    *(int *)(arg0 + 0x164) = 0;
+    *(int *)(arg0 + 0x184) = 0;
+    *(int *)(arg0 + 0x1EC) = 0;
+    for (u32 i = 0; i < 0x11U; i++)
+        *(int *)(arg0 + 0x194 + i * 4) = 0;
+    *(int *)(arg0 + 0x18C) = 0;
+    do { *(int *)(arg0 + 0x188) = arg8; } while (0);
+    *(int *)(arg0 + 0x190) = 0;
+    if (arg8 == 0)
+        *(int *)(arg0 + 0x20) |= 0x400;
+    u8 idx = 0;
+    *(void **)(arg0 + 0x1F0) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, ((f32 *)arg7)[0], vE0, 0, 1.0f, 1.0f);
+    char *snd = (char *)__11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, ((f32 *)arg7)[1], vE0, 0, 1.0f, 1.0f);
+    *(char **)(arg0 + 0x1F4) = snd;
+    *(int *)(snd + 0x2C) |= 1;
+    int arrSize = *(u8 *)(arg1 + 0x1FC) * 4;
+    int *arr = (int *)MemAlloc1BD958__Fi(arrSize);
+    *(int **)(arg0 + 0x208) = arr;
+    memset(arr, 0, arrSize);
+    if (*(u8 *)(arg1 + 0x1FC) != 0)
+    {
+        int *ids = (int *)(arg1 + 0x200);
+        if (ids[0] != 0)
+        {
+            do
+            {
+                (*(int **)(arg0 + 0x208))[idx] = func_00194DE0__Fi(ids[idx]);
+                ResetNode194F90__FP7UnkNode((*(int **)(arg0 + 0x208))[idx]);
+                idx++;
+            } while (idx < *(u8 *)(arg1 + 0x1FC) && ids[idx] != 0);
+        }
+    }
+    Vec3f *v1F8 = (Vec3f *)(arg0 + 0x1F8);
+    *(f32 *)(arg0 + 0x1F8) = *(f32 *)(arg0 + 0xE0);
+    v1F8->z = vE0->z;
+    v1F8->y = vE0->y;
+    *(f32 *)(arg0 + 0x204) = 10.0f;
+    *(int *)(arg0 + 0x20C) = func_001987B0__Fv();
+    *(int *)(arg0 + 0x210) = func_001515D8__Fv();
+    func_0015F4D0__FPc(arg0);
+    return arg0;
+}
+#endif
