@@ -1759,11 +1759,16 @@ extern "C" void func_001C5158(u32 work, u8 *src, int srcLen, u8 *dst, int *outLe
     ctrlPtr[1] = (u8)(ctrl >> 8);
     *outLen = ((ctrlPtr + 2 == out) ? (out - 2) : out) - dst;
 }
+#endif
 
 extern "C" void func_001C4B50(f32 *arg0, f32 *arg1, f32 *arg2)
 {
-    arg2[0] = arg1[1] - arg0[1];
-    arg2[2] = arg1[3] - arg0[3];
-    arg2[1] = arg1[2] - arg0[2];
+    f32 *b = arg1 + 1;
+    f32 *a = arg0 + 1;
+    f32 dx = b[0] - a[0];
+    f32 dy = b[1] - a[1];
+    f32 dz = b[2] - a[2];
+    arg2[0] = dx;
+    arg2[2] = dz;
+    arg2[1] = dy;
 }
-#endif

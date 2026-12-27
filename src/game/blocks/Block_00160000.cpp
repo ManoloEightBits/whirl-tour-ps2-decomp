@@ -938,8 +938,9 @@ UnkGrid163A50 *func_00163A50(UnkGrid163A50 *arg0, UnkArg1622F8 *arg1, UnkDef163A
     do
     {
         arg0->mStepXE4 = arg0->mSizeXD0 / (f32)cols;
+        rows = arg0->mRowsE0 - 1;
     } while (0);
-    arg0->mStepZE8 = arg0->mSizeZD4 / (f32)(arg0->mRowsE0 - 1);
+    arg0->mStepZE8 = arg0->mSizeZD4 / (f32)rows;
     int count = arg0->mColsDC * arg0->mRowsE0;
     arg0->mNormalsEC = (UnkVec163A50 *)MemAllocAligned1BD558(count * sizeof(UnkVec163A50), 5);
     int size = (count * 4 + 0x1F) & ~0x1Fu;

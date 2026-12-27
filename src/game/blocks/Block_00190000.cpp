@@ -1295,10 +1295,6 @@ struct UnkNode192478
     int mField90;
 };
 
-#ifdef NON_MATCHING
-// 0x00192478: 233 instructions + 1; the game ORs the two flag words without the last andi 0xFFFF. Tried: |=, a u16, s16, int or u32 copy
-// of either word in both orders, the word as a bit field, one local for both steps
-// Starts a particle node from its definition: its flags, the two copies of its texture coordinates and of its colours, and its matrix.
 void InitParticleNode192478(UnkNode192478 *arg0, int arg1, int arg2)
 {
     arg0->mFlags1C = arg0->mDef10->mFlags00;
@@ -1380,13 +1376,12 @@ void InitParticleNode192478(UnkNode192478 *arg0, int arg1, int arg2)
     Mat4x4Identity1B38D0__FPv(mat);
     Mat4x4Copy1B3900__FPvT0(arg0->mMat30, mat);
     do { arg0->mField14 = 0; arg0->mField8C = arg1; } while (0);
-    do { arg0->mField88 = 1; } while (0);
+    arg0->mField88 = 1;
     do { arg0->mFlags1C &= 0xFE7F; } while (0);
-    do { int more = arg0->mDef10->mFlags00; int flags = arg0->mFlags1C; arg0->mFlags1C = flags | more; } while (0);
-    arg0->mField90 = 0;
+    arg0->mFlags1C |= arg0->mDef10->mFlags00;
+    do { arg0->mField90 = 0; } while (0);
     func_00194F40__FP7UnkNode(arg0);
 }
-#endif
 
 extern "C" f32 Sin1B1910__Ff(f32);
 extern "C" f32 Cos1B19E8__Ff(f32);

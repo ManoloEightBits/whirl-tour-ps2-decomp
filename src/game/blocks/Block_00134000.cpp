@@ -823,15 +823,14 @@ struct UnkObj137730
     UnkSub137730_1C *mSub1C; // 0x1C
 };
 
-#ifdef NON_MATCHING
-// 0x00137730: still differs from the game.
-// 2026-12-23: the body was rewritten; 2 of 58 words differ (counts above are older).
 void func_00137730(UnkObj137730 *arg0)
 {
     UnkSub137730_00 *s2 = arg0->mSub00;
-    do { arg0->mSub1C->mFieldB4 = s2->mField1890; } while (0);
-    arg0->mSub1C->mFieldB8 = s2->mField1894;
-    arg0->mSub1C->mFieldBC = s2->mField1898;
+    do {
+        arg0->mSub1C->mFieldB4 = s2->mField1890;
+        arg0->mSub1C->mFieldB8 = s2->mField1894;
+        arg0->mSub1C->mFieldBC = s2->mField1898;
+    } while (0);
     do { arg0->mSub1C->mFlags28 &= ~1; } while (0);
     for (u32 i = 0; i < s2->mCount18A8; i++)
     {
@@ -844,7 +843,6 @@ void func_00137730(UnkObj137730 *arg0)
         }
     }
 }
-#endif
 
 void EndGameTaskChildren136DC0(UnkObj136EC0 *arg0)
 {

@@ -943,9 +943,6 @@ struct UnkTrail166A28
     UnkTrailPoint166A28 *mPoints24;
 };
 
-#ifdef NON_MATCHING
-// Writes the two border vertices of a point of a trail and their texture coordinates, and moves the position on to the next one.
-// 15 lines: only $v0 and $v1 are swapped in the first point. Tried: named byte offsets, one shared index, every declaration order.
 void WriteTrailPoint166A28(UnkTrail166A28 *arg0, Vec3f *pos, int index)
 {
     int row = index + 2;
@@ -991,7 +988,6 @@ void WriteTrailPoint166A28(UnkTrail166A28 *arg0, Vec3f *pos, int index)
     *(f32 *)(second + (int)arg0->mTexCoords10) = 1.0f;
     ((f32 *)(second + (int)arg0->mTexCoords10))[1] = v;
 }
-#endif
 
 struct UnkLightning167188
 {

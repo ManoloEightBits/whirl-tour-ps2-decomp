@@ -2079,16 +2079,16 @@ void func_00197680(SceneNode1974D8 *arg0)
     arg0->mFlags14 |= 0xC000;
 }
 
-#ifdef NON_MATCHING
-// 0x00194F40: still differs from the game.
 void func_00194F40(void *arg0)
 {
-    for (u32 i = 0; i < *(u32 *)(*(char **)((char *)arg0 + 0x10) + 4); i++)
-        (*(f32 **)((char *)arg0 + 0x2C))[i] = 1.0f;
+    for (u32 i = 0; i < *(u32 *)(*(char **)((char *)arg0 + 0x10) + 4); ++i)
+    {
+        f32 *arr = *(f32 **)((char *)arg0 + 0x2C);
+        do { arr[i] = 1.0f; } while (0);
+    }
     *(int *)((char *)arg0 + 0xC) = 0;
     *(int *)((char *)arg0 + 0x20) = 0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x001959B8: still differs from the game.
