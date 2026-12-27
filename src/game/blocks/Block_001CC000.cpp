@@ -866,3 +866,450 @@ int UpdatePairBounded1CF698(void *self, void *)
         }
     }
 }
+
+#ifdef NON_MATCHING
+extern "C" char data_002A9A60[];
+extern "C" char data_002A9A78[];
+extern "C" char data_002A9AA8[];
+extern "C" char data_002A9AC0[];
+extern "C" char data_002A9B08[];
+extern "C" char data_002A9B20[];
+extern "C" void CacheDotRowsAdd1FDF58__FPCcPCvPv(const void *, const void *, void *);
+extern "C" void CacheRowsMulVec1FDFA0__FPCcPCvPv(const void *, const void *, void *);
+extern "C" void CacheDotRows1FDFF0__FPCcPCvPv(const void *, const void *, void *);
+extern "C" void VecNormalize208218__FP5Vec3f(void *);
+extern "C" void TriangleNormal2141E8__FPCcT0Pv(const void *, const void *, void *);
+extern "C" void TrianglePlane214158__FPCUsPiPf(const void *, const void *, void *);
+extern "C" void ProjectOnTriangle212A70(const void *, const void *, const void *, void *);
+extern "C" void ProjectOnEdge212988(const void *, const void *, const void *, void *);
+extern "C" void TransformPointToOther213FA8__FPCUsPcT1Pv(const void *, const void *, const void *, void *);
+extern "C" f32 func_002142E8__FPcT0PCf(const void *, const void *, const void *);
+extern "C" void func_00214408__FPUsPv(const void *, const void *, void *);
+extern "C" void __14EdgePair212C00PUsT1P10Side212C00T3(void *, const void *, const void *, const void *, const void *);
+extern "C" void NearestPointsOfEdges212FB0__FP14EdgePair212C00Pf(void *, void *);
+extern "C" f32 func_00212ED8__FP14EdgePair212C00(void *);
+
+extern "C" void func_001CE150(UnkObj1CE900 *arg0, Obj1CD0A0 *, const char *arg2, const char *arg3, Hull1CD0A0 *arg4)
+{
+    Side1CD5D0 a(*(const char **)(arg3 + 8));
+    Side1CD5D0 b(*(const char **)((const char *)arg4 + 8));
+    arg0->mFound2C = arg0->mTo20;
+
+    Search1CD5D0 s;
+    VuVec v0, v1, v2, v3, v4, v5, v6, v7, v8;
+    VuSetZero(&v0);
+    s.mVt = data_002A9AA8;
+
+    const char *verts = *(const char **)arg4;
+    const f32 *e0 = (const f32 *)(verts + *(const u16 *)arg2 * 0x10);
+    const f32 *e1 = (const f32 *)(verts + *(const u16 *)(arg2 + data_0027C0D8[((int)arg2 & 0xC) >> 2]) * 0x10);
+    VuCopy(&v1, &v0);
+    VuCopy(&v2, e0);
+    v3.x = e1[0] - e0[0];
+    v3.y = e1[1] - e0[1];
+    v3.z = e1[2] - e0[2];
+    VecNormalize208218__FP5Vec3f(&v3);
+
+    s.SetSpeed(arg0->mField08);
+    char *pair = (char *)arg0->mSub10;
+    f32 gap = *(f32 *)(pair + 0x50);
+    f32 low = (data_0027B728.mGap[(u8)(*(u64 *)(pair + 0x10) >> 0x36)] + gap) * 0.5f;
+    f32 high = data_0027B728.mGap[(u8)(*(u64 *)(pair + 0x10) >> 0x36)] + gap;
+
+    CacheDotRowsAdd1FDF58__FPCcPCvPv(*(const void **)((const char *)arg4 + 8), &v2, &v4);
+    CacheDotRows1FDFF0__FPCcPCvPv(*(const void **)((const char *)arg4 + 8), &v3, &v5);
+    const f32 *pos3 = (const f32 *)(arg3 + 0x50);
+    v6.x = v4.x - pos3[0];
+    v6.y = v4.y - pos3[1];
+    v6.z = v4.z - pos3[2];
+    VecCross208410(&v7, &v6, &v5);
+    CacheRowsMulVec1FDFA0__FPCcPCvPv(*(const void **)((const char *)arg4 + 8), &v7, &v8);
+    VecNormalize208288__FP5Vec3f(&v8);
+
+    Time1CD5D0 from = arg0->mFrom18;
+    Time1CD5D0 to = arg0->mTo20;
+    (void)low;
+    if (SearchTimeBelow20EBB8(&s, &from, &to, &a, &b, 0, &arg0->mFound2C, high, data_0027B728.mStep + gap * 0.9f))
+        arg0->mField28 = 0x30;
+
+    s.mVt = data_002A9B20;
+    s.SetSpeed(arg0->mField0C);
+    VuCopy(&v1, &v0);
+    const char *edges[2];
+    edges[0] = arg2;
+    edges[1] = arg2 + (((int)*(const int *)arg2 * 2) >> 17) * 4;
+    for (int i = 0; i < 2; i++)
+    {
+        const char *e = edges[i];
+        int slot = ((int)e & 0xC) >> 2;
+        const char *vb = *(const char **)arg4;
+        const f32 *p0 = (const f32 *)(vb + *(const u16 *)e * 0x10);
+        const f32 *p1 = (const f32 *)(vb + *(const u16 *)(e + data_0027C0D8[slot]) * 0x10);
+        const f32 *p2 = (const f32 *)(vb + *(const u16 *)(e + data_0027C0E8[slot]) * 0x10);
+        VuVec d, n, c;
+        d.x = p1[0] - p0[0];
+        d.y = p1[1] - p0[1];
+        d.z = p1[2] - p0[2];
+        VuCrossFrom(&n, p0, p2, p1);
+        VecCross208410(&c, &d, &n);
+        VecNormalize208288__FP5Vec3f(&c);
+        VuCopy(&v3, p0);
+        Time1CD5D0 t0 = arg0->mFrom18;
+        Time1CD5D0 t1 = arg0->mFound2C;
+        f32 lim = -data_0027B728.mGap[0x47];
+        if (FindTimeBelow20E7F8__FPvT0(&s, &t0, lim, &t1, 0, &a, &b, 0, &arg0->mFound2C))
+            arg0->mField28 = 0x31;
+    }
+}
+
+extern "C" int func_001CF890(void *arg0, const char *arg1, const char *arg2, void *arg3v, void *arg4v)
+{
+    char *arg3 = (char *)arg3v;
+    char *arg4 = (char *)arg4v;
+    f32 best = 1e20f;
+    const char *e1 = arg1;
+    for (int i = 0; i < 3; i++)
+    {
+        const char *e2 = arg2;
+        for (int j = 0; j < 3; j++)
+        {
+            f32 p0[4], p1[4];
+            func_00214408__FPUsPv(e2, arg4, p0);
+            func_00214408__FPUsPv(e1, arg3, p1);
+            f32 dx = p1[0] - p0[0];
+            f32 dy = p1[1] - p0[1];
+            f32 dz = p1[2] - p0[2];
+            f32 d2 = dx * dx + dy * dy + dz * dz;
+            if (d2 < best)
+            {
+                best = d2;
+                char *s3 = *(char **)(arg3 + 0x10);
+                *(s16 *)(s3 + 0x1A) = 0;
+                *(const char **)(s3 + 0x14) = e1;
+                char *s4 = *(char **)(arg4 + 0x10);
+                *(s16 *)(s4 + 0x1A) = 0;
+                *(const char **)(s4 + 0x14) = e2;
+            }
+            e2 += data_0027C0D8[((int)e2 & 0xC) >> 2];
+        }
+        e1 += data_0027C0D8[((int)e1 & 0xC) >> 2];
+    }
+
+    char *hA[2] = { arg3, arg4 };
+    char *hB[2] = { arg4, arg3 };
+    const char *triA[2] = { arg1, arg2 };
+    const char *triB[2] = { arg2, arg1 };
+
+    for (int pass = 0; pass < 2; pass++)
+    {
+        f32 plane[4];
+        TrianglePlane214158__FPCUsPiPf(triB[pass], *(const void **)(hB[pass] + 4), plane);
+        const char *v = triA[pass];
+        for (int i = 0; i < 3; i++)
+        {
+            f32 pt[4], bary[4];
+            TransformPointToOther213FA8__FPCUsPcT1Pv(v, hA[pass], hB[pass], pt);
+            ProjectOnTriangle212A70(*(const void **)(hB[pass] + 4), triB[pass], pt, bary);
+            if ((*(int *)&bary[0] | *(int *)&bary[1] | *(int *)&bary[2]) >= 0)
+            {
+                f32 dist = plane[0] * pt[0] + plane[1] * pt[1] + plane[2] * pt[2] + plane[3];
+                f32 d2 = dist * dist;
+                if (d2 * 1.000001f < best)
+                {
+                    best = d2;
+                    char *sA = *(char **)(hA[pass] + 0x10);
+                    *(s16 *)(sA + 0x1A) = 0;
+                    *(const char **)(sA + 0x14) = v;
+                    char *sB = *(char **)(hB[pass] + 0x10);
+                    *(s16 *)(sB + 0x1A) = 2;
+                    *(const char **)(sB + 0x14) = triB[pass];
+                }
+            }
+            v += data_0027C0D8[((int)v & 0xC) >> 2];
+        }
+    }
+
+    for (int pass = 0; pass < 2; pass++)
+    {
+        const char *v = triB[pass];
+        for (int i = 0; i < 3; i++)
+        {
+            f32 pt[4], bary[4];
+            TransformPointToOther213FA8__FPCUsPcT1Pv(v, hB[pass], hA[pass], pt);
+            const char *e = triA[pass];
+            for (int j = 0; j < 3; j++)
+            {
+                ProjectOnEdge212988(*(const void **)(hA[pass] + 4), e, pt, bary);
+                if ((*(int *)&bary[0] | *(int *)&bary[1]) >= 0)
+                {
+                    f32 d2 = func_002142E8__FPcT0PCf(*(const void **)(hA[pass] + 4), e, pt);
+                    if (d2 * 1.000001f < best)
+                    {
+                        best = d2;
+                        char *sA = *(char **)(hA[pass] + 0x10);
+                        *(s16 *)(sA + 0x1A) = 1;
+                        *(const char **)(sA + 0x14) = e;
+                        char *sB = *(char **)(hB[pass] + 0x10);
+                        *(s16 *)(sB + 0x1A) = 0;
+                        *(const char **)(sB + 0x14) = v;
+                    }
+                }
+                e += data_0027C0D8[((int)e & 0xC) >> 2];
+            }
+            v += data_0027C0D8[((int)v & 0xC) >> 2];
+        }
+    }
+
+    e1 = arg1;
+    for (int i = 0; i < 3; i++)
+    {
+        const char *e2 = arg2;
+        for (int j = 0; j < 3; j++)
+        {
+            char ep[0x70];
+            f32 params[4];
+            __14EdgePair212C00PUsT1P10Side212C00T3(ep, e1, e2, arg3, arg4);
+            NearestPointsOfEdges212FB0__FP14EdgePair212C00Pf(ep, params);
+            if ((*(int *)&params[0] | *(int *)&params[1]) >= 0 &&
+                (*(int *)&params[2] | *(int *)&params[3]) >= 0)
+            {
+                f32 d2 = func_00212ED8__FP14EdgePair212C00(ep);
+                if (d2 * 1.000001f < best)
+                {
+                    best = d2;
+                    char *s3 = *(char **)(arg3 + 0x10);
+                    *(s16 *)(s3 + 0x1A) = 1;
+                    *(const char **)(s3 + 0x14) = e1;
+                    char *s4 = *(char **)(arg4 + 0x10);
+                    *(s16 *)(s4 + 0x1A) = 1;
+                    *(const char **)(s4 + 0x14) = e2;
+                }
+            }
+            e2 += data_0027C0D8[((int)e2 & 0xC) >> 2];
+        }
+        e1 += data_0027C0D8[((int)e1 & 0xC) >> 2];
+    }
+
+    char *outA = arg3;
+    char *outB = arg4;
+    char *sA = *(char **)(arg3 + 0x10);
+    char *sB = *(char **)(arg4 + 0x10);
+    if (*(s16 *)(sB + 0x1A) == 0 && *(s16 *)(sA + 0x1A) != 0)
+    {
+        outA = arg4;
+        outB = arg3;
+        char *tmp = sA;
+        sA = sB;
+        sB = tmp;
+    }
+
+    char *pair = *(char **)arg0;
+    u64 flags = *(u64 *)(pair + 0x10);
+    int idx = (int)(flags >> 40) & 3;
+    if (*(char **)(outA + 0x10) != pair + idx * 0x1C + 0x18)
+        *(u64 *)(pair + 0x10) = (flags & ~(3ULL << 40)) | ((u64)(idx ^ 1) << 40);
+
+    const char *fA = *(const char **)(sA + 0x14);
+    const char *fB = *(const char **)(sB + 0x14);
+    switch (*(s16 *)(sA + 0x1A))
+    {
+    case 1:
+        if (*(s16 *)(sB + 0x1A) == 1)
+            return ClosestEdgePair214ED8(arg0, fA, fB, outA, outB);
+        *(int *)0 = 0;
+        return 0;
+    case 0:
+        switch (*(s16 *)(sB + 0x1A))
+        {
+        case 0:
+            return ClosestPointPair215F98__FPPcPcN31(arg0, fA, fB, outA, outB);
+        case 1:
+            return ClosestPointAndEdge2175A0(arg0, fA, fB, outA, outB);
+        case 2:
+            return func_00217368__FiiiiP12UnkArg217368(arg0, fA, fB, outA, outB);
+        }
+        return 0;
+    default:
+        *(int *)0 = 0;
+        return 0;
+    }
+}
+
+extern "C" void func_001CC288(UnkObj1CE900 *arg0, const char *arg1, const char *arg2, void *arg3v, void *arg4v)
+{
+    const char *arg3 = (const char *)arg3v;
+    const char *arg4 = (const char *)arg4v;
+    Side1CD5D0 a(*(const char **)(arg3 + 8));
+    Side1CD5D0 b(*(const char **)(arg4 + 8));
+    arg0->mFound2C = arg0->mTo20;
+
+    Search1CD5D0 s;
+    s.mVt = data_002A9A78;
+    f32 rA = (*(Core1CD0A0 **)(*(const char **)(arg3 + 0xC) + 0x9C))->field_0x154;
+    f32 rB = (*(Core1CD0A0 **)(*(const char **)(arg4 + 0xC) + 0x9C))->field_0x154;
+    f32 radSum = rA + rB;
+
+    const char *vbA = *(const char **)arg3;
+    const f32 *a0 = (const f32 *)(vbA + *(const u16 *)arg1 * 0x10);
+    const f32 *a1 = (const f32 *)(vbA + *(const u16 *)(arg1 + data_0027C0D8[((int)arg1 & 0xC) >> 2]) * 0x10);
+    const char *vbB = *(const char **)arg4;
+    const f32 *b0 = (const f32 *)(vbB + *(const u16 *)arg2 * 0x10);
+    const f32 *b1 = (const f32 *)(vbB + *(const u16 *)(arg2 + data_0027C0D8[((int)arg2 & 0xC) >> 2]) * 0x10);
+
+    VuVec dirA, dirB, posA, posB, wA, wB, cross;
+    dirA.x = a1[0] - a0[0]; dirA.y = a1[1] - a0[1]; dirA.z = a1[2] - a0[2];
+    VecNormalize208218__FP5Vec3f(&dirA);
+    dirB.x = b1[0] - b0[0]; dirB.y = b1[1] - b0[1]; dirB.z = b1[2] - b0[2];
+    VecNormalize208218__FP5Vec3f(&dirB);
+    VuCopy(&posA, a0);
+    VuCopy(&posB, b0);
+    s.SetSpeed(arg0->mField08);
+
+    MatMulVec209B20__FPvN20(*(const char **)(arg4 + 8) + 0x20, &dirB, &wB);
+    MatMulVec209B20__FPvN20(*(const char **)(arg3 + 8) + 0x20, &dirA, &wA);
+    VecCross208410(&cross, &wA, &wB);
+
+    f32 *pairNorm = arg0->mSub10->mNormal60;
+    int flip = (-(cross.x * pairNorm[0] + cross.y * pairNorm[1] + cross.z * pairNorm[2]) > 0.0f) ? 0 : 1;
+
+    Time1CD5D0 from = arg0->mFrom18;
+    Time1CD5D0 to = arg0->mFound2C;
+    f32 high = data_0027B728.mGap[(u8)(arg0->mSub10->mFlags10 >> 0x36)];
+    if (SearchTimeBelow20EBB8(&s, &from, &to, &a, &b, 0, &arg0->mFound2C, high, data_0027B728.mStep))
+    {
+        arg0->mField28 = 0x40;
+        s.mVt = data_002A9A60;
+    }
+
+    s.SetSpeed(radSum * 2.0f + 1e-10f);
+    from = arg0->mFrom18;
+    to = arg0->mFound2C;
+    if (FindTimeBelow20E7F8__FPvT0(&s, &from, 1e-10f, &to, 0, &a, &b, 0, &arg0->mFound2C))
+        arg0->mField28 = 0x41;
+
+    const char *edges[4] = {
+        arg1 + (((int)*(const int *)arg1 * 2) >> 17) * 4,
+        arg1,
+        arg2 + (((int)*(const int *)arg2 * 2) >> 17) * 4,
+        arg2
+    };
+    const char *hulls[4] = { arg4, arg4, arg3, arg3 };
+    Side1CD5D0 *sides[4] = { &a, &a, &b, &b };
+    int flips[4] = { flip, 1 - flip, flip, 1 - flip };
+    VuVec *dirs[4] = { &dirB, &dirB, &dirA, &dirA };
+    s.mVt = data_002A9B08;
+    s.SetSpeed(radSum + 1e-10f);
+    for (int i = 0; i < 4; i++)
+    {
+        VuVec d, n;
+        if (flips[i] == 0)
+            VuScale(&d, dirs[i], -1.0f);
+        else
+            VuCopy(&d, dirs[i]);
+        TriangleNormal2141E8__FPCcT0Pv(edges[i], hulls[3 - i], &n);
+        VecNormalize208218__FP5Vec3f(&n);
+        f32 lim = -data_0027B728.mGap[0x47] * (*(Core1CD0A0 **)(*(const char **)(hulls[i] + 4) + 0x9C))->field_0x54;
+        from = arg0->mFrom18;
+        to = arg0->mFound2C;
+        if (FindTimeBelow20E7F8__FPvT0(&s, &from, lim, &to, 0, sides[i], sides[3 - i], 0, &arg0->mFound2C))
+            arg0->mField28 = 0x42;
+    }
+}
+
+extern "C" void func_001CD878(UnkObj1CE900 *arg0, const char *arg1, const char *arg2, void *arg3v, void *arg4v)
+{
+    const char *arg3 = (const char *)arg3v;
+    const char *arg4 = (const char *)arg4v;
+    Side1CD5D0 a(*(const char **)(arg3 + 8));
+    Side1CD5D0 b(*(const char **)(arg4 + 8));
+    Core1CD0A0 *core3 = *(Core1CD0A0 **)(*(const char **)(arg3 + 0xC) + 0x9C);
+    Core1CD0A0 *core4 = *(Core1CD0A0 **)(*(const char **)(arg4 + 0xC) + 0x9C);
+    f32 rSum = core3->field_0x154 + core4->field_0x154;
+    arg0->mFound2C = arg0->mTo20;
+
+    Search1CD5D0 s;
+    s.mVt = data_002A9AA8;
+    const char *vb4 = *(const char **)arg4;
+    const char *vb3 = *(const char **)arg3;
+    const f32 *e0 = (const f32 *)(vb4 + *(const u16 *)arg2 * 0x10);
+    const f32 *e1 = (const f32 *)(vb4 + *(const u16 *)(arg2 + data_0027C0D8[((int)arg2 & 0xC) >> 2]) * 0x10);
+    const f32 *p3 = (const f32 *)(vb3 + *(const u16 *)arg1 * 0x10);
+
+    VuVec v0, v1, v2, v3, v4, v5, v6, v7;
+    VuCopy(&v0, p3);
+    VuCopy(&v1, e0);
+    v2.x = e1[0] - e0[0]; v2.y = e1[1] - e0[1]; v2.z = e1[2] - e0[2];
+    VecNormalize208218__FP5Vec3f(&v2);
+    s.SetSpeed(arg0->mField08);
+    f32 gap = arg0->mSub10->mGap50;
+    f32 high = data_0027B728.mGap[(u8)(arg0->mSub10->mFlags10 >> 0x36)] + gap;
+
+    CacheDotRowsAdd1FDF58__FPCcPCvPv(*(const void **)(arg3 + 8), &v0, &v3);
+    CacheDotRowsAdd1FDF58__FPCcPCvPv(*(const void **)(arg4 + 8), &v1, &v4);
+    CacheDotRows1FDFF0__FPCcPCvPv(*(const void **)(arg4 + 8), &v2, &v5);
+    v6.x = v4.x - v3.x; v6.y = v4.y - v3.y; v6.z = v4.z - v3.z;
+    VecCross208410(&v7, &v6, &v5);
+    CacheRowsMulVec1FDFA0__FPCcPCvPv(*(const void **)(arg4 + 8), &v7, &v6);
+    VecNormalize208288__FP5Vec3f(&v6);
+
+    Time1CD5D0 from = arg0->mFrom18;
+    Time1CD5D0 to = arg0->mTo20;
+    if (SearchTimeBelow20EBB8(&s, &from, &to, &a, &b, 0, &arg0->mFound2C, high, data_0027B728.mStep + gap * 0.9f))
+        arg0->mField28 = 0x30;
+
+    s.mVt = data_002A9B20;
+    s.SetSpeed(arg0->mField0C);
+    VuCopy(&v0, p3);
+    const char *edges[2] = { arg2, arg2 + (((int)*(const int *)arg2 * 2) >> 17) * 4 };
+    for (int i = 0; i < 2; i++)
+    {
+        const char *e = edges[i];
+        int slot = ((int)e & 0xC) >> 2;
+        const f32 *a0 = (const f32 *)(vb4 + *(const u16 *)e * 0x10);
+        const f32 *a1 = (const f32 *)(vb4 + *(const u16 *)(e + data_0027C0D8[slot]) * 0x10);
+        const f32 *a2 = (const f32 *)(vb4 + *(const u16 *)(e + data_0027C0E8[slot]) * 0x10);
+        VuVec d, n, c;
+        d.x = a1[0] - a0[0]; d.y = a1[1] - a0[1]; d.z = a1[2] - a0[2];
+        VuCrossFrom(&n, a0, a2, a1);
+        VecCross208410(&c, &d, &n);
+        VecNormalize208288__FP5Vec3f(&c);
+        VuCopy(&v2, a0);
+        from = arg0->mFrom18;
+        to = arg0->mFound2C;
+        if (FindTimeBelow20E7F8__FPvT0(&s, &from, -data_0027B728.mGap[0x47], &to, 0, &a, &b, 0, &arg0->mFound2C))
+            arg0->mField28 = 0x31;
+    }
+
+    f32 dt = arg0->mFound2C.Since(&arg0->mFrom18);
+    f32 denom = arg0->mSub10->mField54 - arg0->mField0C * dt;
+    if (denom < 0.003f)
+        denom = 0.003f;
+    f32 num = (Vec3Len208690__FP5Vec3f(p3) * core3->field_0x154 + core3->field_0x150) +
+              (core4->field_0x154 * (*(f32 *)((char *)core4 + 0x158)) + core4->field_0x150);
+    s.mVt = data_002A9AC0;
+    s.SetSpeed(num / denom + rSum);
+
+    f32 gapLim = data_0027B728.mGap[(u8)(arg0->mSub10->mFlags10 >> 0x36)];
+    if (arg0->mSub10->mField54 < gapLim)
+        gapLim = arg0->mSub10->mField54;
+    f32 lim = gapLim * (2.0f * core4->field_0x54 * -0.3f);
+    const char *start = arg1 + data_0027C0E8[((int)arg1 & 0xC) >> 2];
+    const char *cur = start + (((int)*(const int *)start * 2) >> 17) * 4;
+    for (;;)
+    {
+        int slot = ((int)cur & 0xC) >> 2;
+        const f32 *q = (const f32 *)(vb3 + *(const u16 *)(cur + data_0027C0D8[slot]) * 0x10);
+        VuVec d;
+        d.x = q[0] - p3[0]; d.y = q[1] - p3[1]; d.z = q[2] - p3[2];
+        VecNormalize208218__FP5Vec3f(&d);
+        from = arg0->mFrom18;
+        to = arg0->mFound2C;
+        if (FindTimeBelow20E7F8__FPvT0(&s, &from, lim, &to, 0, &a, &b, 0, &arg0->mFound2C))
+            arg0->mField28 = 0x32;
+        if (cur == arg1)
+            break;
+        const char *nxt = cur + data_0027C0E8[slot];
+        cur = nxt + (((int)*(const int *)nxt * 2) >> 17) * 4;
+    }
+}
+#endif

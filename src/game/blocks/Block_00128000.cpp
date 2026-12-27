@@ -1144,6 +1144,7 @@ void ParsePaths128950(const char *text)
         }
     }
 }
+
 #endif
 
 extern "C" int ParseGoal1844B0__FP13UnkGoal1844B0PcP15UnkParser1844B0(void *, char *, UnkParser *);
@@ -1747,3 +1748,323 @@ void ParsePaths1287D8(int text, int size)
         }
     }
 }
+
+#ifdef NON_MATCHING
+extern "C" {
+int GetByteSize11A8D0__12UnkTable11A8(void *);
+void NextKeyword1C1D28__9UnkParserPC10UnkKeyword(void *, void *);
+void ParseAISound161AE8__FP9UnkParserP12UnkObj161EE8Pc(void *, void *, char *);
+int ParseAnimModel129FD0__FP9UnkParserP12AnimModelDefPc(void *, void *, char *);
+void ParseAttack158FD0__FP9UnkParserPcT1(void *, void *, char *);
+void ParseBoss15DD70__FP9UnkParserPcT1(void *, void *, char *);
+void ParseDef11AD28__9PickupDefPcP9UnkParser(void *, char *, void *);
+void ParsePed1062A8__FP9UnkParserP12UnkObj106DF8Pc(void *, void *, char *);
+void ParseScooter1206F8__FP9UnkParserPcT1(void *, void *, char *);
+void ParseTrickList1240F8__FP9UnkParserP12UnkTrickListPc(void *, void *, char *);
+void ParseTricks124750__FP9UnkParser(void *);
+int ReadFloat1C3270__9UnkParserPCcPf(void *, const char *, f32 *);
+void ReadString1C2C78__9UnkParserPCcPc(void *, const char *, char *);
+void SkipKeyword1C2C10__9UnkParser(void *);
+void func_0010B338(void *, void *, char *);
+void func_0010B5C8(void *, void *, int *, char *, int);
+void func_0010DB48(void *, void *, char *);
+void func_0010E558__10AI_VehicleP8UnkObj58(void *, void *);
+void func_001137A0(void *, void *);
+void func_00118F30(void *, void *, char *);
+int func_00119FB0(void *, void *, char *);
+int func_00129E40(void *, void *, char *);
+void func_0012A3A0__FP9UnkParserPcT1(void *, void *, char *);
+void func_0012AB58(void *, void *, char *);
+void func_0012B000(void *, void *);
+void func_0012B9C8__FPcP9UnkParser(void *, void *);
+void func_00141280__FiPCcif(int, const char *, int, f32);
+void func_00159458__FP10AI_VehicleP12UnkObj159458(void *, void *);
+void func_0015F5F0__FP10AI_VehicleP12UnkObj15F5F0(void *, void *);
+void func_001613C0(void *, void *, char *);
+void func_00167188(void *, void *, char *);
+void func_00184668(void *, char *, void *);
+void func_001945A8(void *, void *, char *);
+void *func_001BD558__Fii(int, int);
+int func_001BEB60__Fi(int);
+struct UnkParser *func_001C2B30__FP12UnkObj1C3A00iif(void *, int, int, f32);
+void *memcpy(void *, const void *, unsigned int);
+void *memset(void *, int, unsigned int);
+int strcmp(const char *, const char *);
+extern char data_00287418[];
+extern char data_002878E0[];
+extern char data_00287D58[];
+extern char data_00287D60[];
+extern char data_00287D68[];
+extern char data_00287D78[];
+extern char data_00287D80[];
+}
+
+static inline void StoreEntry12BBB0(char *db, int tableOff, int hash, void *buf, int size)
+{
+    SelectHeap1BD9A8(*(int *)(db + 0x94));
+    *(int *)db += 1;
+    *(int *)(db + 4) += size;
+    void *mem = func_001BD558__Fii(size, 6);
+    if (mem)
+    {
+        memcpy(mem, buf, size);
+        int tbl = *(int *)(db + tableOff);
+        if (!tbl)
+        {
+            tbl = func_001BEB60__Fi(3);
+            *(int *)(db + tableOff) = tbl;
+        }
+        func_001BDEB0(tbl, hash, &mem, 4);
+    }
+    SelectHeap1BD9A8(0);
+}
+
+extern "C" void LoadLevelData12BBB0__Fiii(char *db, int data, int size)
+{
+    char parser[0x4030];
+    char name[0x80];
+    char buf[0x8000];
+    func_001C2B30__FP12UnkObj1C3A00iif(parser, data, size, 1.0f);
+    while (!*(int *)(parser + 0x102C))
+    {
+        NextKeyword1C1D28__9UnkParserPC10UnkKeyword(parser, data_0025DE30);
+        switch (*(u32 *)(parser + 0x14))
+        {
+        case 0x17: func_0012B9C8__FPcP9UnkParser(db, parser); break;
+        case 0x4:
+            ParseTrickList1240F8__FP9UnkParserP12UnkTrickListPc(parser, buf, name);
+            StoreEntry12BBB0(db, 0x78, HashStringCRC32(name), buf, 0x288);
+            break;
+        case 0x5: ParseTricks124750__FP9UnkParser(parser); break;
+        case 0x7:
+            func_00184668(buf, name, parser);
+            StoreEntry12BBB0(db, 0x74, HashStringCRC32(name), buf, 0x2D54);
+            break;
+        case 0x9:
+            ParseDef11AD28__9PickupDefPcP9UnkParser(buf, name, parser);
+            StoreEntry12BBB0(db, 0x70, HashStringCRC32(name), buf, 0xA0);
+            break;
+        case 0xE: func_0012B000(db, parser); break;
+        case 0x1C:
+            ParseScooter1206F8__FP9UnkParserPcT1(parser, buf, name);
+            StoreEntry12BBB0(db, 0xC, HashStringCRC32(name), buf, 0x518);
+            break;
+        case 0x1E:
+            if (func_00129E40(parser, buf, name))
+                StoreEntry12BBB0(db, 0x14, HashStringCRC32(name), buf, GetByteSize11A8D0__12UnkTable11A8(buf));
+            break;
+        case 0x20:
+            if (func_00119FB0(parser, buf, name))
+                StoreEntry12BBB0(db, 0x18, HashStringCRC32(name), buf, 0x140);
+            break;
+        case 0x22:
+            if (ParseAnimModel129FD0__FP9UnkParserP12AnimModelDefPc(parser, buf, name))
+                StoreEntry12BBB0(db, 0x10, HashStringCRC32(name), buf, 0x520);
+            break;
+        case 0x2D:
+            func_0012A3A0__FP9UnkParserPcT1(parser, buf, name);
+            StoreEntry12BBB0(db, 0x1C, HashStringCRC32(name), buf, 0x1E8);
+            break;
+        case 0x3C:
+            func_00118F30(parser, buf, name);
+            StoreEntry12BBB0(db, 0x20, HashStringCRC32(name), buf, 0x14);
+            break;
+        case 0x44:
+            ParseBoss15DD70__FP9UnkParserPcT1(parser, buf, name);
+            func_0015F5F0__FP10AI_VehicleP12UnkObj15F5F0(db, buf);
+            StoreEntry12BBB0(db, 0x30, HashStringCRC32(name), buf, 0x20C);
+            break;
+        case 0x46:
+            func_0010B338(parser, buf, name);
+            StoreEntry12BBB0(db, 0x34, HashStringCRC32(name), buf, 0x28);
+            break;
+        case 0x49:
+        {
+            int sz = 0;
+            memset(buf, 0x58, 0x1000);
+            func_0010B5C8(parser, buf, &sz, name, 0);
+            StoreEntry12BBB0(db, 0x44, HashStringCRC32(name), buf, sz);
+            break;
+        }
+        case 0x48:
+        {
+            int sz = 0;
+            memset(buf, 0x58, 0x1000);
+            func_0010B5C8(parser, buf, &sz, name, 1);
+            StoreEntry12BBB0(db, 0x44, HashStringCRC32(name), buf, sz);
+            break;
+        }
+        case 0x4B:
+            ParseAttack158FD0__FP9UnkParserPcT1(parser, buf, name);
+            func_00159458__FP10AI_VehicleP12UnkObj159458(db, buf);
+            StoreEntry12BBB0(db, 0x48, HashStringCRC32(name), buf, 0x58);
+            break;
+        case 0x4D:
+            func_001613C0(parser, buf, name);
+            StoreEntry12BBB0(db, 0x4C, HashStringCRC32(name), buf, 0x3C);
+            break;
+        case 0x4F:
+            ParseAISound161AE8__FP9UnkParserP12UnkObj161EE8Pc(parser, buf, name);
+            StoreEntry12BBB0(db, 0x50, HashStringCRC32(name), buf, 0xC4);
+            break;
+        case 0x51:
+            ParsePed1062A8__FP9UnkParserP12UnkObj106DF8Pc(parser, buf, name);
+            StoreEntry12BBB0(db, 0x38, HashStringCRC32(name), buf, 0x38);
+            break;
+        case 0x53:
+            func_0010DB48(parser, buf, name);
+            func_0010E558__10AI_VehicleP8UnkObj58(db, buf);
+            StoreEntry12BBB0(db, 0x3C, HashStringCRC32(name), buf, 0x70);
+            break;
+        case 0x57:
+            func_0012AB58(parser, buf, name);
+            StoreEntry12BBB0(db, 0x54, HashStringCRC32(name), buf, 0x184);
+            break;
+        case 0x5C:
+            func_001945A8(parser, buf, name);
+            StoreEntry12BBB0(db, 0x58, HashStringCRC32(name), buf, 0xCC);
+            break;
+        case 0x0:
+            func_001137A0(buf, parser);
+            StoreEntry12BBB0(db, 0x8C, HashStringCRC32(data_00287418), buf, 0x4FE8);
+            break;
+        case 0x5F:
+            func_00167188(parser, buf, name);
+            StoreEntry12BBB0(db, 0x5C, HashStringCRC32(name), buf, 0x38);
+            break;
+        case 0x65:
+        {
+            char kind[0x80];
+            f32 vol;
+            ReadString1C2C78__9UnkParserPCcPc(parser, data_002878E0, name);
+            ReadString1C2C78__9UnkParserPCcPc(parser, data_00287D58, buf);
+            ReadString1C2C78__9UnkParserPCcPc(parser, data_00287D60, kind);
+            if (!ReadFloat1C3270__9UnkParserPCcPf(parser, data_00287D68, &vol))
+                vol = 1.0f;
+            if (name[0] && buf[0])
+            {
+                if (!strcmp(kind, data_00287D78))
+                    func_00141280__FiPCcif(HashStringCRC32(name), buf, 2, vol);
+                else if (!strcmp(kind, data_00287D80))
+                    func_00141280__FiPCcif(HashStringCRC32(name), buf, 3, vol);
+            }
+            break;
+        }
+        default:
+            SkipKeyword1C2C10__9UnkParser(parser);
+            break;
+        }
+    }
+}
+
+extern "C" {
+void ReadFloat2_1C3390__FPcT0PfT2(void *, const char *, f32 *, f32 *);
+void ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(void *, const char *, f32 *, f32 *, f32 *);
+void ReadInt1C2D90__9UnkParserPCcPUc(void *, const char *, int *);
+void ReadString1C2C78__9UnkParserPCcPc(void *, const char *, char *);
+void func_00195810(void *);
+void *memset(void *, int, unsigned int);
+int strcmp(const char *, const char *);
+char *strcpy(char *, const char *);
+extern char data_00287640[];
+extern char data_002878E0[];
+extern char data_002878F0[];
+extern u8 data_00287930;
+extern char data_00287A08[];
+extern char data_00287AC8[];
+extern char data_00287AD8[];
+extern char data_00287AE8[];
+extern char data_00287AF0[];
+extern char data_00287AF8[];
+extern char data_00287B00[];
+extern char data_00287B08[];
+extern char data_00287B10[];
+extern char data_00287B18[];
+extern char data_00287B20[];
+extern char data_00287B30[];
+extern char data_00287B40[];
+extern char data_00287B50[];
+extern char data_00287B60[];
+extern char data_00287B70[];
+extern char data_00287B78[];
+extern char data_00287B88[];
+}
+
+extern "C" void func_0012AB58(void *arg0_, void *arg1_, char *arg2) __asm__("ParseFountain12AB58");
+extern "C" void func_0012AB58(void *arg0_, void *arg1_, char *arg2)
+{
+    char *arg0 = (char *)arg0_;
+    char *arg1 = (char *)arg1_;
+    int done = 0;
+    char buf[0x100];
+    ReadString1C2C78__9UnkParserPCcPc(arg0, data_002878E0, buf);
+    func_00195810(arg1);
+    strcpy(arg1, arg2);
+    while (!done && !*(int *)(arg0 + 0x102C))
+    {
+        NextKeyword1C1D28__9UnkParserPC10UnkKeyword(arg0, data_0025DE30);
+        switch (*(u32 *)(arg0 + 0x14))
+        {
+        case 0x5B:
+            done = 1;
+            break;
+        case 0x58:
+            buf[0] = data_00287930;
+            memset(buf + 1, 0, 0xFF);
+            ReadString1C2C78__9UnkParserPCcPc(arg0, data_002878E0, buf);
+            *(int *)(arg1 + 0x180) = HashStringCRC32(buf);
+            break;
+        case 0x59:
+        {
+            int i0;
+            f32 f0, f1, a[3], b[3], c[2], d[2], e0, e1;
+            ReadInt1C2D90__9UnkParserPCcPUc(arg0, data_00287A08, &i0);
+            ReadFloat1C3270__9UnkParserPCcPf(arg0, data_00287AC8, &f0);
+            ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002878F0, &f1);
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287AD8, &a[0], &a[1], &a[2]);
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287AE8, &b[0], &b[1], &b[2]);
+            ReadFloat2_1C3390__FPcT0PfT2(arg0, data_00287AF0, &c[0], &c[1]);
+            ReadFloat2_1C3390__FPcT0PfT2(arg0, data_00287AF8, &d[0], &d[1]);
+            ReadFloat1C3270__9UnkParserPCcPf(arg0, data_00287B00, &e0);
+            ReadFloat1C3270__9UnkParserPCcPf(arg0, data_00287B08, &e1);
+            *(int *)(arg1 + 0x104) = i0;
+            *(f32 *)(arg1 + 0x108) = f1;
+            *(f32 *)(arg1 + 0x10C) = a[0]; *(f32 *)(arg1 + 0x110) = a[1]; *(f32 *)(arg1 + 0x114) = a[2];
+            *(f32 *)(arg1 + 0x118) = b[0]; *(f32 *)(arg1 + 0x11C) = b[1]; *(f32 *)(arg1 + 0x120) = b[2];
+            *(f32 *)(arg1 + 0x13C) = f0;
+            *(f32 *)(arg1 + 0x170) = c[0]; *(f32 *)(arg1 + 0x174) = c[1];
+            *(f32 *)(arg1 + 0x178) = d[0]; *(f32 *)(arg1 + 0x17C) = d[1];
+            *(f32 *)(arg1 + 0x134) = e0; *(f32 *)(arg1 + 0x138) = e1;
+            break;
+        }
+        case 0x5A:
+        {
+            f32 p[3], r, q0[3], q1[3], q2[3], q3[3];
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287B10, &p[0], &p[1], &p[2]);
+            ReadFloat1C3270__9UnkParserPCcPf(arg0, data_00287B18, &r);
+            ReadString1C2C78__9UnkParserPCcPc(arg0, data_00287B20, buf);
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287B30, &q0[0], &q0[1], &q0[2]);
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287B40, &q1[0], &q1[1], &q1[2]);
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287B50, &q2[0], &q2[1], &q2[2]);
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287B60, &q3[0], &q3[1], &q3[2]);
+            *(f32 *)(arg1 + 0x124) = p[0]; *(f32 *)(arg1 + 0x128) = p[1]; *(f32 *)(arg1 + 0x12C) = p[2];
+            *(f32 *)(arg1 + 0x140) = q0[0]; *(f32 *)(arg1 + 0x144) = q0[1]; *(f32 *)(arg1 + 0x148) = q0[2];
+            *(f32 *)(arg1 + 0x14C) = q1[0]; *(f32 *)(arg1 + 0x150) = q1[1]; *(f32 *)(arg1 + 0x154) = q1[2];
+            *(f32 *)(arg1 + 0x158) = q2[0]; *(f32 *)(arg1 + 0x15C) = q2[1]; *(f32 *)(arg1 + 0x160) = q2[2];
+            *(f32 *)(arg1 + 0x164) = q3[0]; *(f32 *)(arg1 + 0x168) = q3[1]; *(f32 *)(arg1 + 0x16C) = q3[2];
+            *(f32 *)(arg1 + 0x130) = r;
+            int flags = *(int *)(arg1 + 0x100) & ~0xC;
+            if (!strcmp(buf, data_00287B70)) *(int *)(arg1 + 0x100) = flags;
+            else if (!strcmp(buf, data_00287640)) *(int *)(arg1 + 0x100) = flags | 4;
+            else if (!strcmp(buf, data_00287B78)) *(int *)(arg1 + 0x100) = flags | 8;
+            else if (!strcmp(buf, data_00287B88)) *(int *)(arg1 + 0x100) = flags | 0xC;
+            else *(int *)(arg1 + 0x100) = flags;
+            break;
+        }
+        default:
+            SkipKeyword1C2C10__9UnkParser(arg0);
+            break;
+        }
+    }
+}
+#endif

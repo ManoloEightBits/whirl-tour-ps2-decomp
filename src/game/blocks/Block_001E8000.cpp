@@ -1544,3 +1544,278 @@ extern "C" void PushToSpeed1EBDA8(UnkPush1EBC88 *arg0, const VuVec *normal, int 
         Push1EBDA8(arg0, &dir, size, 1);
 }
 #endif
+
+static inline void VuRowSub1EB088(f32 *a, f32 *b, int n, f32 factor)
+{
+    f32 neg = -factor;
+    unsigned long pa = (unsigned long)a & 0xFFFFFFF0UL;
+    unsigned int pai = (unsigned int)pa;
+    int pbi = (int)b & -0x10;
+    int count = n + (int)(((unsigned long)a - pa) >> 2);
+    asm volatile(
+        ".set noreorder\n\t"
+        "mfc1 $t0, %3\n\t"
+        "qmtc2.ni $t0, $vf5\n\t"
+        "1:\n\t"
+        "lqc2 $vf4, 0x0(%0)\n\t"
+        "vmulx.xyzw $vf6, $vf4, $vf5x\n\t"
+        "lqc2 $vf4, 0x0(%1)\n\t"
+        "addi %1, %1, 0x10\n\t"
+        "vadd.xyzw $vf6, $vf4, $vf6\n\t"
+        "addi %2, %2, -4\n\t"
+        "addi %0, %0, 0x10\n\t"
+        "bgtz %2, 1b\n\t"
+        "sqc2 $vf6, -0x10(%1)\n\t"
+        ".set reorder"
+        : "+r"(pai), "+r"(pbi), "+r"(count)
+        : "f"(neg)
+        : "$8", "memory"
+    );
+}
+
+void func_001EB088(char *arg0, int arg1, int arg2, f32 arg3)
+{
+    int stride = *(int *)(arg0 + 0x24);
+    f32 *base = *(f32 **)(arg0 + 4);
+    int n = *(int *)(arg0 + 0x28);
+    f32 *a = (f32 *)(arg1 * stride * 4 + (int)base);
+    f32 *b = (f32 *)(arg2 * stride * 4 + (int)base);
+    VuRowSub1EB088(a, b, n, arg3);
+}
+
+#ifdef NON_MATCHING
+// 0x001EAD48: 18/41 diffs (exact VU0 loop; only register assignment choices).
+void func_001EAD48(char *arg0, int arg1, int arg2, f32 arg3)
+{
+    int stride = *(int *)(arg0 + 0x24);
+    f32 *base = *(f32 **)(arg0 + 4);
+    int n = *(int *)(arg0 + 0x28);
+    f32 *a = base + arg1 * stride;
+    f32 *b = base + arg2 * stride;
+    VuRowSub1EB088(a, b, n, arg3);
+    b[arg1] = 0.0f;
+}
+#endif
+
+static inline void VuRowAdd1E99B8(f32 *a, f32 *b, int n, f32 factor)
+{
+    unsigned long pa = (unsigned long)a & 0xFFFFFFF0UL;
+    unsigned int pai = (unsigned int)pa;
+    int pbi = (int)b & -0x10;
+    int count = n + (int)(((unsigned long)a - pa) >> 2);
+    asm volatile(
+        ".set noreorder\n\t"
+        "mfc1 $t0, %3\n\t"
+        "qmtc2.ni $t0, $vf5\n\t"
+        "1:\n\t"
+        "lqc2 $vf4, 0x0(%0)\n\t"
+        "vmulx.xyzw $vf6, $vf4, $vf5x\n\t"
+        "lqc2 $vf4, 0x0(%1)\n\t"
+        "addi %1, %1, 0x10\n\t"
+        "vadd.xyzw $vf6, $vf4, $vf6\n\t"
+        "addi %2, %2, -4\n\t"
+        "addi %0, %0, 0x10\n\t"
+        "bgtz %2, 1b\n\t"
+        "sqc2 $vf6, -0x10(%1)\n\t"
+        ".set reorder"
+        : "+r"(pai), "+r"(pbi), "+r"(count)
+        : "f"(factor)
+        : "$8", "memory"
+    );
+}
+
+static inline void VuRowAddAligned1EAB18(f32 *a, f32 *b, int n, f32 factor)
+{
+    asm volatile(
+        ".set noreorder\n\t"
+        "mfc1 $t0, %3\n\t"
+        "qmtc2.ni $t0, $vf5\n\t"
+        "1:\n\t"
+        "lqc2 $vf4, 0x0(%0)\n\t"
+        "vmulx.xyzw $vf6, $vf4, $vf5x\n\t"
+        "lqc2 $vf4, 0x0(%1)\n\t"
+        "addi %1, %1, 0x10\n\t"
+        "vadd.xyzw $vf6, $vf4, $vf6\n\t"
+        "addi %2, %2, -4\n\t"
+        "addi %0, %0, 0x10\n\t"
+        "bgtz %2, 1b\n\t"
+        "sqc2 $vf6, -0x10(%1)\n\t"
+        ".set reorder"
+        : "+r"(a), "+r"(b), "+r"(n)
+        : "f"(factor)
+        : "$8", "memory"
+    );
+}
+
+#ifdef NON_MATCHING
+// 0x001E99B8: 19/46 diffs (exact VU0 loop; only $t0/$t2 register swap).
+void func_001E99B8(char *arg0, int arg1, int arg2, f32 arg3)
+{
+    int stride = *(int *)(arg0 + 0x08);
+    f32 *base = *(f32 **)(arg0 + 0x0C);
+    f32 *a = (f32 *)((arg1 * stride + arg1) * 4 + (int)base);
+    f32 *b = (f32 *)((arg2 * stride + arg1) * 4 + (int)base);
+    int n = *(int *)(arg0 + 0x04) - arg1;
+    VuRowAdd1E99B8(a, b, n, arg3);
+    f32 *vec = *(f32 **)(arg0 + 0x10);
+    vec[arg2] += vec[arg1] * arg3;
+}
+
+void func_001EAB18(char *arg0, int arg1, int arg2, f32 arg3)
+{
+    int stride = *(int *)(arg0 + 0x24);
+    f32 *base8 = *(f32 **)(arg0 + 0x08);
+    int n = *(int *)(arg0 + 0x28);
+    f32 neg = -arg3;
+    f32 *a8 = (f32 *)(arg1 * 4 + (int)base8 + arg1 * stride * 4) + 1;
+    f32 *b8 = (f32 *)(arg1 * 4 + (int)base8 + arg2 * stride * 4) + 1;
+    VuRowAdd1E99B8(a8, b8, n - arg1 - 1, neg);
+    int stride2 = *(int *)(arg0 + 0x24);
+    f32 *base4 = *(f32 **)(arg0 + 0x04);
+    f32 *a4 = base4 + arg1 * stride2;
+    f32 *b4 = base4 + arg2 * stride2;
+    int n2 = *(int *)(arg0 + 0x28);
+    VuRowAddAligned1EAB18(a4, b4, n2, neg);
+    b4[arg1] = 0.0f;
+}
+
+void func_001EAC20(char *arg0, int arg1, int arg2, f32 arg3)
+{
+    int stride = *(int *)(arg0 + 0x24);
+    f32 *base8 = *(f32 **)(arg0 + 0x08);
+    int n = *(int *)(arg0 + 0x28);
+    f32 neg = -arg3;
+    int off_a = arg1 * stride;
+    f32 *a8 = (f32 *)((off_a + arg1) * 4 + (int)base8) + 1;
+    f32 *b8 = (f32 *)((arg2 * stride + arg1) * 4 + (int)base8) + 1;
+    VuRowAdd1E99B8(a8, b8, n - arg1 - 1, neg);
+    f32 *base4 = *(f32 **)(arg0 + 0x04);
+    int n2 = *(int *)(arg0 + 0x28);
+    f32 *a4 = (f32 *)(off_a * 4 + (int)base4);
+    f32 *b4 = (f32 *)(arg2 * stride * 4 + (int)base4);
+    VuRowAdd1E99B8(a4, b4, n2, neg);
+    b8[-1] = 0.0f;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x001E8558: draft of matrix inversion using VU0 row update.
+int func_001E8558(char *arg0)
+{
+    int n = *(int *)(arg0 + 0x28);
+    if (n == 0)
+        return 1;
+    for (int i = n - 1; i >= 0; i--)
+    {
+        int stride = *(int *)(arg0 + 0x24);
+        f32 *inv = *(f32 **)(arg0 + 0x04) + i * stride;
+        int len = *(int *)(arg0 + 0x28);
+        for (int j = 0; j < len; j++)
+            inv[j] = 0.0f;
+        inv[i] = 1.0f;
+    }
+    for (int k = 1; k < *(int *)(arg0 + 0x28); k++)
+    {
+        int i = k - 1;
+        int stride = *(int *)(arg0 + 0x24);
+        f32 *mat = *(f32 **)(arg0 + 0x08);
+        int best = i;
+        f32 maxv = mat[i * stride + i];
+        if (maxv < 0.0f) maxv = -maxv;
+        for (int j = *(int *)(arg0 + 0x28) - 1; j > i; j--)
+        {
+            f32 v = mat[j * stride + i];
+            if (v < 0.0f) v = -v;
+            if (v > maxv) { maxv = v; best = j; }
+        }
+        if (best != i)
+            SwapRows1E83E8__FP12UnkMat1EAED0ii((UnkMat1EAED0 *)arg0, i, best);
+        f32 pivot = mat[i * stride + i];
+        for (int j = *(int *)(arg0 + 0x28) - 1; j >= k; j--)
+        {
+            f32 v = mat[j * stride + i];
+            if (v != 0.0f)
+            {
+                f32 f = -(v / pivot);
+                VuRowAdd1E99B8(mat + i * stride + i + 1, mat + j * stride + i + 1, *(int *)(arg0 + 0x28) - i - 1, f);
+                f32 *inv = *(f32 **)(arg0 + 0x04);
+                VuRowAdd1E99B8(inv + i * stride, inv + j * stride, *(int *)(arg0 + 0x28), f);
+                mat[j * stride + i] = 0.0f;
+            }
+        }
+    }
+    return DivideByPivot1E8278(arg0, *(int *)(arg0 + 0x28) - 1) != 0;
+}
+
+// 0x001E8868: draft of LU/pivot setup using VU0 row update.
+void func_001E8868(char *arg0)
+{
+    int n = *(int *)(arg0 + 0x28);
+    f32 *src = *(f32 **)(arg0 + 0x14);
+    f32 *dst = *(f32 **)(arg0 + 0x20);
+    for (int i = n - 1; i >= 0; i--)
+        dst[i] = src[i];
+    MatrixMulVec1EAF50(arg0);
+    int stride = *(int *)(arg0 + 0x24);
+    f32 *mat = *(f32 **)(arg0 + 0x08);
+    f32 *col = *(f32 **)(arg0 + 0x1C);
+    n = *(int *)(arg0 + 0x28);
+    for (int i = n - 1; i >= 0; i--)
+        mat[i * stride + n] = col[i];
+    f32 *inv = *(f32 **)(arg0 + 0x04);
+    for (int i = n - 1; i >= 0; i--)
+        inv[i * stride + n] = 0.0f;
+    f32 *lastInv = inv + n * stride;
+    for (int i = 0; i < n; i++)
+        lastInv[i] = 0.0f;
+    lastInv[n] = 1.0f;
+    for (int i = 0; i < n - 1; i++)
+    {
+        f32 v = mat[i * stride + n];
+        if (v != 0.0f)
+        {
+            f32 f = -v;
+            VuRowAdd1E99B8(mat + i * stride + i + 1, mat + n * stride + i + 1, n - i - 1, f);
+            VuRowAdd1E99B8(inv + i * stride, inv + n * stride, n, f);
+            mat[n * stride + i] = 0.0f;
+        }
+    }
+    DivideByPivot1E8278(arg0, *(int *)(arg0 + 0x28) - 1);
+}
+
+// 0x001E8B50: draft of column removal/update using VU0 row update.
+int func_001E8B50(char *arg0, int arg1)
+{
+    int n = *(int *)(arg0 + 0x28);
+    SwapMatrixColumns1EAE50(arg0, arg1, n - 1);
+    MatSwapCols1EAED0((UnkMat1EAED0 *)arg0, arg1, *(int *)(arg0 + 0x28) - 1);
+    int stride = *(int *)(arg0 + 0x24);
+    f32 *mat = *(f32 **)(arg0 + 0x08);
+    for (int i = *(int *)(arg0 + 0x28) - 2; i > arg1; i--)
+    {
+        f32 v = mat[i * stride + arg1];
+        if (v != 0.0f)
+        {
+            func_001EB088(arg0, *(int *)(arg0 + 0x28) - 1, i, v);
+            mat[i * stride + arg1] = 0.0f;
+        }
+    }
+    if (DivideByPivot1E8278(arg0, arg1) != 1)
+    {
+        func_001EB088(arg0, *(int *)(arg0 + 0x28) - 1, arg1, -1.0f);
+        mat[arg1 * stride + arg1] = 1.0f;
+    }
+    f32 *inv = *(f32 **)(arg0 + 0x04);
+    for (int i = *(int *)(arg0 + 0x28) - 2; i >= 0; i--)
+    {
+        f32 v = inv[i * stride + arg1];
+        if (v != 0.0f)
+        {
+            VuRowAdd1E99B8(inv + arg1 * stride, inv + i * stride, *(int *)(arg0 + 0x28), -v);
+            inv[i * stride + arg1] = 0.0f;
+        }
+    }
+    *(int *)(arg0 + 0x28) = *(int *)(arg0 + 0x28) - 1;
+    return 1;
+}
+#endif

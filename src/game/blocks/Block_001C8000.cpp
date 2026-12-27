@@ -1516,3 +1516,420 @@ extern "C" void *InitMindistBase1CABD8(UnkMindist1CABD8 *arg0, int arg1)
     arg0->mField5C = 0;
     return arg0;
 }
+
+#include "common/vu0.h"
+
+void func_001C8020(int, void *); // 0x001C8020
+void func_001C8140(int, void *); // 0x001C8140
+void func_001C9F90(char *, f32); // 0x001C9F90
+void func_001CB428(void *); // 0x001CB428
+void func_001CB4E0(void *, f32); // 0x001CB4E0
+void func_001CF4C0(void *); // 0x001CF4C0
+void func_001D13E8(void *, void *); // 0x001D13E8
+int func_0020AD18(void *, void *, f32); // 0x0020AD18
+void func_0020B298(void *, int); // 0x0020B298
+
+struct UnkTime1C93E8 { f32 a, b; };
+
+#ifdef NON_MATCHING
+// 0x001C93E8: draft of mindist update / event dispatch (1248 B).
+void func_001C93E8(char *arg0, f32 fparg0, f32 fparg1)
+{
+    f32 d = fparg1;
+    u64 flags = *(u64 *)(arg0 + 0x10);
+    VuVec tmp;
+    if (((flags >> 0x32) & 0xF) == 4)
+    {
+        func_001D13E8(arg0, &tmp);
+        return;
+    }
+    int idx = (int)((flags >> 0x28) & 3);
+    char *s0 = arg0 + idx * 0x1C + 0x18;
+    char *s1 = arg0 + (idx ^ 1) * 0x1C + 0x18;
+    char *p0 = *(char **)(s0 + 0x10);
+    char *p1 = *(char **)(s1 + 0x10);
+    f32 *r0 = (f32 *)(p0 + 0x44);
+    f32 *r1 = (f32 *)(p1 + 0x44);
+    char *c0 = *(char **)(p0 + 0x9C);
+    char *c1 = *(char **)(p1 + 0x9C);
+    UnkTime1C93E8 t = *(UnkTime1C93E8 *)(*(char **)(p0 + 0x14) + 0x104);
+    VuVec pos0, pos1, diff;
+    VuAddScaled(&pos0, c0 + 0xC0, c0 + 0xD0, (t.a - *(f32 *)(c0 + 0x74)) + t.b - *(f32 *)(c0 + 0x78));
+    VuAddScaled(&pos1, c1 + 0xC0, c1 + 0xD0, (t.a - *(f32 *)(c1 + 0x74)) + t.b - *(f32 *)(c1 + 0x78));
+    diff.x = pos0.x - pos1.x;
+    diff.y = pos0.y - pos1.y;
+    diff.z = pos0.z - pos1.z;
+    f32 v0 = *(f32 *)(c0 + 0x150) + *(f32 *)(c0 + 0x158) + 1e-10f;
+    f32 v1 = *(f32 *)(c1 + 0x150) + *(f32 *)(c1 + 0x158) + 1e-10f;
+    f32 vsum = v0 + v1;
+    if ((*(u16 *)(arg0 + 0x16) & 3) == 0)
+    {
+        f32 *n = (f32 *)(arg0 + 0x60);
+        d = diff.x * n[0] + diff.y * n[1] + diff.z * n[2];
+        f32 dt0 = (t.a - r0[0]) + t.b - r0[1];
+        f32 dt1 = (t.a - r1[0]) + t.b - r1[1];
+        f32 shift = dt0 * (r0[2] - r0[3]) + (r0[4] - r0[5]) + dt1 * (r1[2] - r1[3]) + (r1[4] - r1[5]);
+        f32 gap = (*(f32 *)(arg0 + 0x54) - (shift - *(f32 *)(arg0 + 0x5C))) - (*(f32 *)(arg0 + 0x58) - d) + fparg0;
+        if (vsum * *(f32 *)(*(char **)(p0 + 0x14) + 0xAC) * 6.0f < gap)
+        {
+            *(f32 *)(arg0 + 0x58) = d;
+            f32 inv = gap / vsum;
+            *(f32 *)(arg0 + 0x5C) = shift;
+            *(f32 *)(arg0 + 0x54) = gap - fparg0;
+            func_0020B298(p0 + 0x64, *(int *)s0);
+            *(int *)s0 = func_0020AD18(p0 + 0x64, s0, r0[4] + r0[2] * dt0 + inv * v0);
+            func_0020B298(p1 + 0x64, *(int *)s1);
+            *(int *)s1 = func_0020AD18(p1 + 0x64, s1, r1[4] + r1[2] * dt1 + inv * v1);
+            return;
+        }
+    }
+    int env = *(int *)(*(char **)(p0 + 0x14) + 0x10);
+    func_001CB310((void *)env, (UnkObj1CB310 *)arg0);
+    if (((*(u64 *)(arg0 + 0x10) >> 0x2C) & 3) != 1)
+    {
+        func_001C8140(env, arg0);
+        return;
+    }
+    func_001CF4C0(arg0);
+    flags = *(u64 *)(arg0 + 0x10);
+    f32 nextD;
+    if ((flags >> 0x2E) & 3)
+    {
+        nextD = *(f32 *)(arg0 + 0x50);
+    }
+    else
+    {
+        f32 dist = *(f32 *)(arg0 + 0x54);
+        if (dist > 0.0f)
+        {
+            if ((flags >> 0x2A) & 3)
+                func_001CB4E0(arg0, dist);
+            func_001C8020(env, arg0);
+            func_001C8B90(arg0, 1, 2);
+            return;
+        }
+        nextD = -dist;
+    }
+    if (!((*(u64 *)(arg0 + 0x10) >> 0x2A) & 3))
+        func_001CB428(arg0);
+    void *ext = *(void **)(*(char **)(arg0 + 0x28) + 0x1C);
+    if (ext != 0 || (ext = *(void **)(*(char **)(arg0 + 0x44) + 0x1C)) != 0)
+        nextD += *(f32 *)((char *)ext + 4);
+    func_001C9F90(arg0, nextD);
+}
+
+extern "C" void *ActionMalloc20A060__Fi(int);
+extern "C" f32 func_002102D0(void *, void *, void *, f32, f32);
+extern "C" void func_002106D8__FP14UnkArg2106D8_0P14UnkArg2106D8_1(void *, void *);
+extern "C" void func_002109F0__FPcT0f(void *, void *, f32);
+extern "C" void func_001C9B90__FPvT0(void *, void *);
+extern "C" void func_001FC4A0__FP12UnkObj1FC4A0Pi(void *, void *, int, int);
+extern "C" int func_0020AD18__Fif(void *, void *, f32);
+extern "C" void (*data_002BC9F0[4][4])(void *, void *, void *);
+extern "C" int data_0027B85C;
+extern "C" f32 sqrtf(f32);
+
+extern "C" void func_001C82E0(char *arg0, char *arg1)
+{
+    char *node = *(char **)(arg1 + 0x94);
+    if (node == 0)
+        return;
+
+    struct { u16 cap, count; char **data; char *inl[0x80]; } hits;
+    hits.cap = 0x80; hits.count = 0; hits.data = hits.inl;
+
+    char *core = *(char **)(arg1 + 0x9C);
+    char *mgr = *(char **)(arg0 + 4);
+    func_002106D8__FP14UnkArg2106D8_0P14UnkArg2106D8_1(*(void **)(mgr + 0x14), node);
+    *(int *)(mgr + 0x7C) += 1;
+    f32 *dst = (f32 *)(node + 0x10);
+    f32 *src = (f32 *)(core + 0x130);
+    dst[0] = src[0]; dst[1] = src[1]; dst[2] = src[2]; dst[3] = src[3];
+
+    if (*(int *)arg0 != 0)
+    {
+        f32 r = *(f32 *)(core + 4);
+        func_002102D0(*(void **)(mgr + 0x14), node, 0, r, r);
+        func_002109F0__FPcT0f(node, arg1 + 0x44, 1e-10f);
+        if (hits.data != hits.inl && hits.data)
+            ActionFree20A0E8(hits.data);
+        return;
+    }
+
+    char *filtObj = *(char **)(mgr + 0x1C);
+    char *fvt = *(char **)(filtObj + 0x30);
+    f32 (*getRad)(void *, void *) = *(f32 (**)(void *, void *))(fvt + 0x14);
+    f32 rad = getRad(filtObj + *(s16 *)(fvt + 0x10), arg1) + *(f32 *)(core + 4);
+    char **hook = *(char ***)(mgr + 0x2C);
+    if (hook && (*(u8 *)(arg1 + 0x78) & 7))
+    {
+        *(int *)arg0 = 1;
+        char *hvt = *hook;
+        void (*cb)(void *, void *, void *, f32) = *(void (**)(void *, void *, void *, f32))(hvt + 0xC);
+        cb((char *)hook + *(s16 *)(hvt + 8), arg1, dst, rad);
+        *(int *)arg0 = 0;
+    }
+    f32 dist = func_002102D0(*(void **)(mgr + 0x14), node, &hits, rad, rad);
+    func_002109F0__FPcT0f(node, arg1 + 0x44, dist - *(f32 *)(core + 4));
+
+    struct Vec1C82E0 { u16 cap, count; char **data; };
+    Vec1C82E0 *existing = (Vec1C82E0 *)(node + 0x28);
+    char **collFilter = *(char ***)(mgr + 0x18);
+
+    int cap = 0x400;
+    int need = (existing->count + hits.count + 1) * 4;
+    while (cap > 1 && need < cap)
+        cap >>= 1;
+    s16 inlHash[0x400];
+    s16 *hash;
+    int mask, heapHash = 0;
+    if ((int)existing->count >= cap)
+    {
+        int hcap = cap;
+        while (existing->count * 2 >= hcap)
+            hcap *= 2;
+        mask = hcap - 1;
+        hash = (s16 *)ActionMalloc20A060__Fi(hcap * 2);
+        heapHash = 1;
+    }
+    else
+    {
+        hash = inlHash;
+        mask = cap - 1;
+    }
+    for (int i = mask >> 1; i >= 0; i--)
+        ((int *)hash)[i] = -1;
+
+    for (int i = (int)existing->count - 1; i >= 0; i--)
+    {
+        char *p = existing->data[i];
+        char *vt = *(char **)(p + 4);
+        int key[2];
+        void (*gk)(void *, int *) = *(void (**)(void *, int *))(vt + 0x14);
+        gk(p + *(s16 *)(vt + 0x10), key);
+        int h = key[0] ^ key[1] ^ (int)arg1;
+        int idx = (h + (h >> 8) * 0x3FF) & mask;
+        while (hash[idx] != -1)
+            idx = (idx + 1) & mask;
+        hash[idx] = (s16)i;
+    }
+
+    struct { u16 cap, count; char **data; char *inl[0x80]; } added;
+    added.cap = 0x80; added.count = 0; added.data = added.inl;
+    int kept = 0;
+    for (int i = (int)hits.count - 1; i >= 0; i--)
+    {
+        char *other = *(char **)(hits.data[i] + 0x24);
+        if (!((*(u8 *)(arg1 + 0x78) & 7) || (*(u8 *)(other + 0x78) & 7)))
+            continue;
+        if (*(int *)(arg1 + 0xA0) == *(int *)(other + 0xA0))
+            continue;
+        char *cvt = *collFilter;
+        int (*check)(void *, void *, void *) = *(int (**)(void *, void *, void *))(cvt + 0xC);
+        if (!check((char *)collFilter + *(s16 *)(cvt + 8), arg1, other))
+            continue;
+        int h = (int)other + ((int)other >> 8) * 0x3FF;
+        char *found = 0;
+        for (;;)
+        {
+            int idx = h & mask;
+            s16 slot = hash[idx];
+            if (slot == -1)
+                break;
+            char *p = existing->data[slot];
+            char *vt = *(char **)(p + 4);
+            int key[2];
+            void (*gk)(void *, int *) = *(void (**)(void *, int *))(vt + 0x14);
+            gk(p + *(s16 *)(vt + 0x10), key);
+            if (key[0] == (int)other || key[1] == (int)other)
+            {
+                if (kept < slot)
+                {
+                    char *sw = existing->data[kept];
+                    char *svt = *(char **)(sw + 4);
+                    int skey[2];
+                    void (*sg)(void *, int *) = *(void (**)(void *, int *))(svt + 0x14);
+                    sg(sw + *(s16 *)(svt + 0x10), skey);
+                    int sh = skey[0] ^ skey[1] ^ (int)arg1;
+                    int sidx = sh + (sh >> 8) * 0x3FF;
+                    while (hash[sidx & mask] != kept)
+                        sidx = (sidx & mask) + 1;
+                    hash[sidx & mask] = slot;
+                    hash[idx] = (s16)kept;
+                    existing->data[kept] = p;
+                    existing->data[slot] = sw;
+                    if (*(int *)(sw + 0xC) == kept) *(int *)(sw + 0xC) = slot;
+                    else *(int *)(sw + 0x10) = slot;
+                    if (*(int *)(p + 0xC) == slot) *(int *)(p + 0xC) = kept;
+                    else *(int *)(p + 0x10) = kept;
+                }
+                found = p;
+                kept++;
+                break;
+            }
+            h = idx + 1;
+        }
+        if (!found)
+        {
+            if (added.count >= added.cap)
+                GrowPtrVec20D0B0(&added);
+            added.data[added.count++] = other;
+        }
+    }
+
+    for (int i = (int)existing->count - 1; i >= kept; i--)
+    {
+        char *p = existing->data[i];
+        if (p)
+        {
+            char *vt = *(char **)(p + 4);
+            void (*dtor)(void *, int) = *(void (**)(void *, int))(vt + 0x2C);
+            dtor(p + *(s16 *)(vt + 0x28), 3);
+        }
+    }
+    for (int i = (int)added.count - 1; i >= 0; i--)
+    {
+        char *other = added.data[i];
+        for (int j = (int)*(u16 *)(mgr + 0x13A) - 1; j >= 0; j--)
+        {
+            char **lst = *(char ***)(*(char **)(mgr + 0x13C) + j * 4);
+            char *vt = *lst;
+            int (*cb)(void *, void *, void *) = *(int (**)(void *, void *, void *))(vt + 0x34);
+            if (cb((char *)lst + *(s16 *)(vt + 0x30), arg1, other))
+                break;
+        }
+    }
+    if (added.data != added.inl && added.data)
+        ActionFree20A0E8(added.data);
+    if (heapHash && hash)
+        ActionFree20A0E8(hash);
+    if (hits.data != hits.inl && hits.data)
+        ActionFree20A0E8(hits.data);
+}
+
+static inline void AdvanceTime1C8B90(f32 *t, f32 whole, f32 part, f32 add)
+{
+    part += add;
+    while (part > 1.0f)
+    {
+        part -= 1.0f;
+        whole += 1.0f;
+    }
+    t[0] = whole;
+    t[1] = part;
+}
+
+extern "C" void func_001C8B90(void *arg0v, int arg1, int arg2)
+{
+    char *arg0 = (char *)arg0v;
+    int slot = *(int *)arg0;
+    char *env = *(char **)(*(char **)(arg0 + 0x28) + 0x14);
+    int side = (int)(*(u64 *)(arg0 + 0x10) >> 0x28) & 3;
+    char *c0 = *(char **)(*(char **)(arg0 + side * 0x1C + 0x28) + 0x9C);
+    char *c1 = *(char **)(*(char **)(arg0 + (side ^ 1) * 0x1C + 0x28) + 0x9C);
+    f32 rotSum = *(f32 *)(c0 + 0x158) + *(f32 *)(c1 + 0x158);
+    f32 speedSum = rotSum + *(f32 *)(c0 + 0x150) + *(f32 *)(c1 + 0x150);
+
+    if (slot != 0xFFFF)
+    {
+        func_001FC4A0__FP12UnkObj1FC4A0Pi(*(void **)(env + 4), arg0, slot, 0x1C);
+        *(int *)arg0 = 0xFFFF;
+    }
+    u64 flags = *(u64 *)(arg0 + 0x10);
+    int gapIdx = (int)(flags >> 0x36) & 0xFF;
+    f32 dist = *(f32 *)(arg0 + 0x54);
+    f32 gap = *(f32 *)(data_0027B728 + 8 + gapIdx * 4);
+    if (gap + *(f32 *)(env + 0xAC) * speedSum * 2.1f < dist)
+    {
+        if (arg1 != 0)
+        {
+            func_001C9B90__FPvT0(*(void **)(env + 0x10), arg0);
+            func_001CB360(arg0, dist - gap);
+        }
+        return;
+    }
+
+    f32 *n = (f32 *)(arg0 + 0x60);
+    f32 *v0 = (f32 *)(c0 + 0xB0);
+    f32 *v1 = (f32 *)(c1 + 0xB0);
+    f32 rel = (v1[0] * n[0] + v1[1] * n[1] + v1[2] * n[2]) -
+              (v0[0] * n[0] + v0[1] * n[1] + v0[2] * n[2]);
+    f32 *a0 = (f32 *)(c0 + 0x140);
+    f32 *a1 = (f32 *)(c1 + 0x140);
+    f32 d0 = n[0] * a0[0] + n[1] * a0[1] + n[2] * a0[2];
+    f32 d1 = n[0] * a1[0] + n[1] * a1[1] + n[2] * a1[2];
+    f32 maxSpd = sqrtf(1.001f - d0 * d0) * *(f32 *)(c0 + 0x158) +
+                 sqrtf(1.001f - d1 * d1) * *(f32 *)(c1 + 0x158) + rel;
+    f32 tNow[2], tEnd[2];
+    *(u64 *)tNow = *(u64 *)(env + 0x104);
+    *(u64 *)tEnd = *(u64 *)(env + 0x10C);
+    f32 minSpd = *(f32 *)(data_0027B728 + 0x114);
+    if (maxSpd < minSpd && maxSpd < 1e-10f)
+        return;
+    if (gap + ((tEnd[0] - tNow[0]) + (tEnd[1] - tNow[1])) * maxSpd <= dist)
+        return;
+    if (((int)(flags >> 0x2C) & 3) == 1)
+        return;
+
+    if (flags & (0xFF00ULL << 0x2E))
+    {
+        data_0027B85C++;
+        if (data_0027B85C >= 3)
+        {
+            *(u64 *)(arg0 + 0x10) = (flags & ~(0xFFULL << 0x36)) | ((u64)((gapIdx - 1) & 0xFF) << 0x36);
+            data_0027B85C = 0;
+        }
+    }
+
+    struct { f32 sp10, sp14, sp18, sp1C; void *p; void *e; f32 t0[2]; f32 t1[2]; int hit; f32 tf[2]; } st;
+    st.sp10 = rotSum; st.sp1C = speedSum; st.p = arg0; st.e = env;
+    *(u64 *)st.t0 = *(u64 *)tNow;
+    *(u64 *)st.t1 = *(u64 *)tEnd;
+    st.hit = 0;
+    int s = (int)(*(u64 *)(arg0 + 0x10) >> 0x28) & 3;
+    char *sideA = arg0 + s * 0x1C;
+    char *sideB = arg0 + (s ^ 1) * 0x1C;
+    data_002BC9F0[*(s16 *)(sideA + 0x32)][*(s16 *)(sideB + 0x32)](&st.sp10, sideB, sideA);
+    if (st.hit == 0)
+        return;
+
+    if ((st.tf[0] - tNow[0]) + (st.tf[1] - tNow[1]) < 0.000001f)
+    {
+        if (arg2 == 0)
+        {
+            st.tf[0] = tNow[0];
+            st.tf[1] = tNow[1];
+        }
+        else
+        {
+            f32 drem = dist - *(f32 *)data_0027B728;
+            f32 stepMul = *(f32 *)(data_0027B728 + 0x130) * *(f32 *)(env + 0xAC);
+            if (arg2 == 2 || (st.hit & 0xF))
+            {
+                if (drem >= 0.000001f)
+                {
+                    AdvanceTime1C8B90(st.tf, tNow[0], tNow[1], drem / speedSum);
+                    AdvanceTime1C8B90(st.tf, st.tf[0], st.tf[1], stepMul * 0.0001f);
+                }
+                else
+                    AdvanceTime1C8B90(st.tf, tNow[0], tNow[1], stepMul * 0.001f);
+            }
+            else
+            {
+                if (drem >= 0.000001f)
+                {
+                    AdvanceTime1C8B90(st.tf, tNow[0], tNow[1], drem * 0.1f / speedSum);
+                    AdvanceTime1C8B90(st.tf, st.tf[0], st.tf[1], stepMul * 1e-7f);
+                }
+                else
+                    AdvanceTime1C8B90(st.tf, tNow[0], tNow[1], stepMul * 0.00001f);
+            }
+            if ((st.tf[0] - tEnd[0]) + (st.tf[1] - tEnd[1]) >= 0.0f)
+                return;
+        }
+    }
+    char *q = *(char **)(env + 4);
+    *(int *)arg0 = func_0020AD18__Fif(q + 8, arg0, (st.tf[0] - *(f32 *)(q + 0x14)) + (st.tf[1] - *(f32 *)(q + 0x18)));
+    *(u8 *)(arg0 + 0x14) = (u8)st.hit;
+}
+#endif

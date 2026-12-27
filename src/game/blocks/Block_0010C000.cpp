@@ -807,4 +807,258 @@ void ParseVehicle10DB48(UnkParser *arg0, char *arg1)
         }
     }
 }
+
+extern "C" {
+int __11SoundEffectiPC5Vec3fifff(void *, int, const void *, int, f32, f32, f32);
+void func_0010F100(void *, int, f32 *, f32 *, f32 *);
+void Start1419A0__11SoundEffecti(int, int);
+void Vec3Normalize1B50D8__FP5Vec3f(f32 *);
+void *__builtin_new(unsigned int);
+void *__builtin_vec_new(unsigned int);
+int rand();
+f32 sqrtf(f32);
+extern char data_00281FD0[];
+extern char data_00281FE0[];
+}
+
+extern "C" void SpawnGlassImpactSounds10F550__Fi(char *arg0)
+{
+    if (*(int *)(arg0 + 0xF0))
+        return;
+    *(int *)(arg0 + 0xF0) = 1;
+    int sndHash = HashStringCRC32((rand() & 1) ? data_00281FE0 : data_00281FD0);
+    Start1419A0__11SoundEffecti(__11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), sndHash, arg0 + 0xC0, 0, 25.0f, 1.0f, 1.0f), 1);
+
+    f32 *p18 = (f32 *)(arg0 + 0x18);
+    f32 *p24 = (f32 *)(arg0 + 0x24);
+    f32 *p30 = (f32 *)(arg0 + 0x30);
+    f32 lenA = sqrtf(p24[0] * p24[0] + p24[1] * p24[1] + p24[2] * p24[2]);
+    f32 lenB = sqrtf(p30[0] * p30[0] + p30[1] * p30[1] + p30[2] * p30[2]);
+
+    f32 cutsA[20], cutsB[20];
+    int nA = 0, nB = 0;
+    f32 cur = 0.0f;
+    int done = 0;
+    while (!done && nA < 20)
+    {
+        cur += (f32)((rand() % 101) - 50) * 0.003f + 0.4f;
+        if (cur > lenA) { cur = lenA; done = 1; }
+        cutsA[nA++] = cur;
+    }
+    cur = 0.0f; done = 0;
+    while (!done && nB < 20)
+    {
+        cur += (f32)((rand() % 101) - 50) * 0.003f + 0.4f;
+        if (cur > lenB) { cur = lenB; done = 1; }
+        cutsB[nB++] = cur;
+    }
+
+    int quads = nA * nB;
+    int tris = quads * 2;
+    *(void **)(arg0 + 0xFC) = __builtin_vec_new(tris * 0x58);
+    *(void **)(arg0 + 0x180) = __builtin_vec_new(quads * 6 * 0xC);
+    *(void **)(arg0 + 0x184) = __builtin_vec_new(quads * 6 * 0xC);
+    *(void **)(arg0 + 0x188) = __builtin_vec_new(tris * 6 * 4);
+    *(int *)(arg0 + 0xF8) = 0;
+
+    f32 nrm[3];
+    nrm[0] = p24[1] * p30[2] - p24[2] * p30[1];
+    nrm[1] = p24[2] * p30[0] - p24[0] * p30[2];
+    nrm[2] = p24[0] * p30[1] - p24[1] * p30[0];
+    Vec3Normalize1B50D8__FP5Vec3f(nrm);
+
+    f32 prevA = 0.0f;
+    for (int i = 0; i < nA; i++)
+    {
+        f32 tA0 = prevA / lenA;
+        f32 tA1 = cutsA[i] / lenA;
+        f32 row0[3], row1[3];
+        for (int k = 0; k < 3; k++)
+        {
+            row0[k] = p18[k] + tA0 * p24[k];
+            row1[k] = p18[k] + tA1 * p24[k];
+        }
+        f32 prevB = 0.0f;
+        for (int j = 0; j < nB; j++)
+        {
+            f32 tB0 = prevB / lenB;
+            f32 tB1 = cutsB[j] / lenB;
+            f32 u0, u1;
+            f32 *rA, *rB;
+            if ((f32)((rand() % 101) - 50) * 0.02f > 0.0f)
+            {
+                rA = row0; rB = row1; u0 = tA0; u1 = tA1;
+            }
+            else
+            {
+                rA = row1; rB = row0; u0 = tA1; u1 = tA0;
+            }
+            f32 q0[3], q1[3], q2[3], q3[3];
+            for (int k = 0; k < 3; k++)
+            {
+                q0[k] = rA[k] + tB0 * p30[k];
+                q1[k] = rB[k] + tB0 * p30[k];
+                q2[k] = rA[k] + tB1 * p30[k];
+                q3[k] = rB[k] + tB1 * p30[k];
+            }
+            f32 v0 = 1.0f - tB0, v1 = 1.0f - tB1;
+            for (int t = 0; t < 2; t++)
+            {
+                int idx = *(int *)(arg0 + 0xF8);
+                if (t == 0) func_0010F100(arg0, idx, q0, q1, q2);
+                else func_0010F100(arg0, idx, q1, q3, q2);
+                f32 *ns = (f32 *)(*(char **)(arg0 + 0x184) + idx * 0x24);
+                for (int m = 0; m < 3; m++) { ns[m * 3] = nrm[0]; ns[m * 3 + 1] = nrm[1]; ns[m * 3 + 2] = nrm[2]; }
+                f32 *uv = (f32 *)(*(char **)(arg0 + 0x188) + idx * 0x18);
+                if (t == 0) { uv[0] = u0; uv[1] = v0; uv[2] = u1; uv[3] = v0; uv[4] = u0; uv[5] = v1; }
+                else { uv[0] = u1; uv[1] = v0; uv[2] = u1; uv[3] = v1; uv[4] = u0; uv[5] = v1; }
+                *(int *)&uv[0] &= ~1;
+                *(int *)&uv[2] &= ~1;
+                *(int *)&uv[4] &= ~1;
+                *(int *)(arg0 + 0xF8) = idx + 1;
+            }
+            prevB = cutsB[j];
+        }
+        prevA = cutsA[i];
+    }
+}
+
+extern "C" {
+f32 Cos1B19E8__Ff(f32);
+void Mat4x4Copy1B3900__FPvT0(void *, const void *);
+void Mat4x4TransformPoint1B3928__FPvPfi(const void *, const void *, void *);
+void QuatToMat1B3B48__FP7Mat4x4fPCf(void *, const void *);
+f32 Sin1B1910__Ff(f32);
+void __builtin_vec_delete(void *);
+}
+
+extern "C" void func_0010EA50(char *arg0, f32 dt)
+{
+    switch (*(int *)(arg0 + 0xF0))
+    {
+    case 1:
+    {
+        f32 *p24 = (f32 *)(arg0 + 0x24);
+        f32 *p30 = (f32 *)(arg0 + 0x30);
+        f32 nrm[3];
+        nrm[0] = p24[1] * p30[2] - p24[2] * p30[1];
+        nrm[1] = p24[2] * p30[0] - p24[0] * p30[2];
+        nrm[2] = p24[0] * p30[1] - p24[1] * p30[0];
+        Vec3Normalize1B50D8__FP5Vec3f(nrm);
+        f32 grav[3] = { 0.0f, -9.8f, 0.0f };
+        int alive = 0;
+        for (int i = 0; i < *(int *)(arg0 + 0xF8); i++)
+        {
+            char *s = *(char **)(arg0 + 0xFC) + i * 0x58;
+            if (*(int *)(s + 0x54))
+                continue;
+            alive = 1;
+            f32 *pos = (f32 *)(s + 0x24);
+            f32 *vel = (f32 *)(s + 0x30);
+            for (int k = 0; k < 3; k++) { pos[k] += dt * vel[k]; vel[k] += dt * grav[k]; }
+            f32 half = *(f32 *)(s + 0x48) * 0.5f;
+            f32 sn = Sin1B1910__Ff(half);
+            f32 *axis = (f32 *)(s + 0x3C);
+            f32 q[4] = { axis[0] * sn, axis[1] * sn, axis[2] * sn, Cos1B19E8__Ff(half) };
+            f32 ang = *(f32 *)(s + 0x48) + *(f32 *)(s + 0x4C) * dt;
+            if (ang > 6.2831855f) ang -= 6.2831855f;
+            if (ang < 0.0f) ang += 6.2831855f;
+            *(f32 *)(s + 0x48) = ang;
+            f32 rot[16], xf[16];
+            QuatToMat1B3B48__FP7Mat4x4fPCf(rot, q);
+            Mat4x4Copy1B3900__FPvT0(xf, rot);
+            xf[12] = pos[0]; xf[13] = pos[1]; xf[14] = pos[2]; xf[15] = 1.0f;
+            for (int v = 0; v < 3; v++)
+            {
+                int off = (i * 3 + v) * 0xC;
+                Mat4x4TransformPoint1B3928__FPvPfi(xf, s + v * 0xC, *(char **)(arg0 + 0x180) + off);
+                Mat4x4TransformPoint1B3928__FPvPfi(rot, nrm, *(char **)(arg0 + 0x184) + off);
+            }
+            if (pos[1] < *(f32 *)(arg0 + 0xDC) + *(f32 *)(s + 0x50))
+            {
+                vel[0] *= 0.95f;
+                vel[2] *= 0.95f;
+                vel[1] = -vel[1] * 0.6f;
+                pos[1] = *(f32 *)(arg0 + 0xDC) + *(f32 *)(s + 0x50);
+                axis[0] *= 0.4f;
+                axis[1] *= 0.4f;
+                Vec3Normalize1B50D8__FP5Vec3f(axis);
+                *(f32 *)(s + 0x4C) = 1.5707964f - *(f32 *)(s + 0x48);
+                if (vel[0] * vel[0] + vel[1] * vel[1] + vel[2] * vel[2] < 1.0f)
+                    *(int *)(s + 0x54) = 1;
+            }
+        }
+        if (!alive)
+        {
+            *(f32 *)(arg0 + 0xF4) = 0.0f;
+            *(int *)(arg0 + 0xF0) = 2;
+        }
+        break;
+    }
+    case 2:
+        *(f32 *)(arg0 + 0xF4) += dt;
+        if (*(f32 *)(arg0 + 0xF4) >= *(f32 *)(arg0 + 0xE8))
+        {
+            *(f32 *)(arg0 + 0xF4) = 0.0f;
+            *(int *)(arg0 + 0xF0) = 3;
+        }
+        break;
+    case 3:
+        *(f32 *)(arg0 + 0xF4) += dt;
+        if (*(f32 *)(arg0 + 0xF4) >= *(f32 *)(arg0 + 0xEC))
+        {
+            *(int *)(arg0 + 0xF0) = 4;
+            if (*(void **)(arg0 + 0xFC)) __builtin_vec_delete(*(void **)(arg0 + 0xFC));
+            if (*(void **)(arg0 + 0x180)) __builtin_vec_delete(*(void **)(arg0 + 0x180));
+            if (*(void **)(arg0 + 0x184)) __builtin_vec_delete(*(void **)(arg0 + 0x184));
+            if (*(void **)(arg0 + 0x188)) __builtin_vec_delete(*(void **)(arg0 + 0x188));
+            *(void **)(arg0 + 0xFC) = 0;
+            *(void **)(arg0 + 0x180) = 0;
+            *(void **)(arg0 + 0x184) = 0;
+            *(void **)(arg0 + 0x188) = 0;
+        }
+        break;
+    }
+}
+
+extern "C" {
+int rand();
+f32 sqrtf(f32);
+}
+
+extern "C" void func_0010F100(void *arg0_, int arg1, f32 *arg2, f32 *arg3, f32 *arg4)
+{
+    char *arg0 = (char *)arg0_;
+    f32 cx = (arg2[0] + arg3[0] + arg4[0]) * 0.33333334f;
+    f32 cy = (arg2[1] + arg3[1] + arg4[1]) * 0.33333334f;
+    f32 cz = (arg2[2] + arg3[2] + arg4[2]) * 0.33333334f;
+    f32 v0[3] = { arg2[0] - cx, arg2[1] - cy, arg2[2] - cz };
+    f32 v1[3] = { arg3[0] - cx, arg3[1] - cy, arg3[2] - cz };
+    f32 v2[3] = { arg4[0] - cx, arg4[1] - cy, arg4[2] - cz };
+    char *s = *(char **)(arg0 + 0xFC) + arg1 * 0x58;
+    f32 *orig = (f32 *)(*(char **)(arg0 + 0x180) + arg1 * 0x24);
+    *(f32 *)(s + 0x24) = cx; *(f32 *)(s + 0x28) = cy; *(f32 *)(s + 0x2C) = cz;
+    orig[0] = arg2[0]; orig[1] = arg2[1]; orig[2] = arg2[2];
+    orig[3] = arg3[0]; orig[4] = arg3[1]; orig[5] = arg3[2];
+    orig[6] = arg4[0]; orig[7] = arg4[1]; orig[8] = arg4[2];
+    *(f32 *)(s + 0) = v0[0]; *(f32 *)(s + 4) = v0[1]; *(f32 *)(s + 8) = v0[2];
+    *(f32 *)(s + 0xC) = v1[0]; *(f32 *)(s + 0x10) = v1[1]; *(f32 *)(s + 0x14) = v1[2];
+    *(f32 *)(s + 0x18) = v2[0]; *(f32 *)(s + 0x1C) = v2[1]; *(f32 *)(s + 0x20) = v2[2];
+    *(f32 *)(s + 0x30) = (f32)((rand() % 101) - 0x32) * 0.01f;
+    *(f32 *)(s + 0x34) = (f32)(rand() % 10001) * 0.0001f;
+    *(f32 *)(s + 0x38) = (f32)((rand() % 101) - 0x32) * 0.01f;
+    *(f32 *)(s + 0x3C) = (f32)((rand() % 101) - 0x32) * 0.02f;
+    *(f32 *)(s + 0x40) = (f32)((rand() % 101) - 0x32) * 0.02f;
+    *(f32 *)(s + 0x44) = (f32)((rand() % 101) - 0x32) * 0.02f;
+    Vec3Normalize1B50D8__FP5Vec3f((f32 *)(s + 0x3C));
+    *(int *)(s + 0x48) = 0;
+    *(f32 *)(s + 0x4C) = (f32)((rand() % 101) - 0x32) * 0.099999994f;
+    f32 m = v0[0] * v0[0] + v0[1] * v0[1] + v0[2] * v0[2];
+    f32 m1 = v1[0] * v1[0] + v1[1] * v1[1] + v1[2] * v1[2];
+    if (m < m1) m = m1;
+    f32 m2 = v2[0] * v2[0] + v2[1] * v2[1] + v2[2] * v2[2];
+    if (m < m2) m = m2;
+    *(f32 *)(s + 0x50) = sqrtf(m);
+    *(int *)(s + 0x54) = 0;
+}
 #endif

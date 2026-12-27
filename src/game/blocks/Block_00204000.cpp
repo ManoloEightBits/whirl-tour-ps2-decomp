@@ -1892,3 +1892,12 @@ extern "C" const char *ReadMatrix206C88(f32 (*arg0)[4], int file)
     }
     return 0;
 }
+
+void func_002073C0(void *arg0, void *arg1)
+{
+    asm volatile(
+        "lqc2 $vf4, 0x0(%1)\n\t"
+        "sqc2 $vf4, 0x0(%0)"
+        : : "r"(arg0), "r"(arg1) : "memory"
+    );
+}

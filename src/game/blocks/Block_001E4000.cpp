@@ -2037,3 +2037,113 @@ int SolveRows1E6020(void *self)
     }
 }
 #endif
+
+struct UnkObj1E9CF0;
+void func_001E9CF0(UnkObj1E9CF0 *, int, int); // 0x001E9CF0
+
+static inline void VuRowAdd1E4D80(f32 *a, f32 *b, int n, f32 factor)
+{
+    unsigned long pa = (unsigned long)a & 0xFFFFFFF0UL;
+    unsigned int pai = (unsigned int)pa;
+    int pbi = (int)b & -0x10;
+    int count = n + (int)(((unsigned long)a - pa) >> 2);
+    asm volatile(
+        ".set noreorder\n\t"
+        "mfc1 $t0, %3\n\t"
+        "qmtc2.ni $t0, $vf5\n\t"
+        "1:\n\t"
+        "lqc2 $vf4, 0x0(%0)\n\t"
+        "vmulx.xyzw $vf6, $vf4, $vf5x\n\t"
+        "lqc2 $vf4, 0x0(%1)\n\t"
+        "addi %1, %1, 0x10\n\t"
+        "vadd.xyzw $vf6, $vf4, $vf6\n\t"
+        "addi %2, %2, -4\n\t"
+        "addi %0, %0, 0x10\n\t"
+        "bgtz %2, 1b\n\t"
+        "sqc2 $vf6, -0x10(%1)\n\t"
+        ".set reorder"
+        : "+r"(pai), "+r"(pbi), "+r"(count)
+        : "f"(factor)
+        : "$8", "memory"
+    );
+}
+
+#ifdef NON_MATCHING
+// 0x001E4D80: draft of Gaussian elimination with VU0 row update.
+void func_001E4D80(char *arg0)
+{
+    f32 eps = *(f32 *)(arg0 + 0x00);
+    for (int i = 0; i < *(int *)(arg0 + 0x04); i++)
+    {
+        int stride = *(int *)(arg0 + 0x08);
+        f32 *mat = *(f32 **)(arg0 + 0x0C);
+        int best = -1;
+        f32 maxv = mat[i * stride + i];
+        if (maxv < 0.0f) maxv = -maxv;
+        for (int j = *(int *)(arg0 + 0x04) - 1; j > i; j--)
+        {
+            f32 v = mat[j * stride + i];
+            if (v < 0.0f) v = -v;
+            if (v > maxv) { maxv = v; best = j; }
+        }
+        if (best >= 0)
+            func_001E9CF0((UnkObj1E9CF0 *)arg0, i, best);
+        stride = *(int *)(arg0 + 0x08);
+        mat = *(f32 **)(arg0 + 0x0C);
+        f32 diag = mat[i * stride + i];
+        f32 adiag = diag < 0.0f ? -diag : diag;
+        if (adiag < eps)
+            continue;
+        f32 inv = -1.0f / diag;
+        for (int j = i + 1; j < *(int *)(arg0 + 0x04); j++)
+        {
+            stride = *(int *)(arg0 + 0x08);
+            mat = *(f32 **)(arg0 + 0x0C);
+            f32 elem = mat[j * stride + i];
+            f32 aelem = elem < 0.0f ? -elem : elem;
+            if (aelem > eps)
+            {
+                f32 f = elem * inv;
+                VuRowAdd1E4D80(mat + i * stride + i, mat + j * stride + i, *(int *)(arg0 + 0x04) - i, f);
+                f32 *vec = *(f32 **)(arg0 + 0x10);
+                vec[j] += vec[i] * f;
+            }
+        }
+    }
+}
+#endif
+
+void *func_0020A2E8(void *, int); // 0x0020A2E8
+
+static inline void *AllocAligned32_1E5578(char *pool, int size)
+{
+    char *cur = *(char **)(pool + 8);
+    char *next = (char *)(((unsigned long)(cur + size) + 0x1F) & 0xFFFFFFE0UL);
+    if (next >= *(char **)(pool + 0xC))
+        return func_0020A2E8(pool, size);
+    *(char **)(pool + 8) = next;
+    return cur;
+}
+
+void func_001E5578(char *arg0, char *arg1)
+{
+    *(void **)(arg0 + 0x34) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0x38) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0x24) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0x28) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0x20) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0x2C) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0x30) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0x70) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * (*(int *)(arg0 + 0x3C) << 2));
+    *(void **)(arg0 + 0x74) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * (*(int *)(arg0 + 0x3C) << 2));
+    *(void **)(arg0 + 0x80) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0x84) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0x88) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0x8C) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0xA4) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * (*(int *)(arg0 + 0x3C) << 2));
+    *(void **)(arg0 + 0xA8) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0xAC) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0xEC) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * (*(int *)(arg0 + 0x3C) << 2));
+    *(void **)(arg0 + 0xF0) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+    *(void **)(arg0 + 0xF4) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
+}

@@ -1455,4 +1455,46 @@ int func_001B2810(void *arg0, void *arg1)
         return 0;
     return 1;
 }
+
+extern "C" void func_001B35A0(f32 *arg0, f32 *arg1, f32 *arg2)
+{
+    f32 dot = arg1[0] * arg2[0] + arg1[1] * arg2[1] + arg1[2] * arg2[2];
+    if (fabsf(dot) > 0.999999f)
+    {
+        f32 ax = fabsf(arg1[0]), ay = fabsf(arg1[1]), az = fabsf(arg1[2]);
+        f32 x[3] = { 0.0f, 0.0f, 0.0f };
+        if (ax < ay)
+        {
+            if (ax < az) x[0] = 1.0f;
+            else x[2] = 1.0f;
+        }
+        else if (ay < az) x[1] = 1.0f;
+        else x[2] = 1.0f;
+        f32 u[3] = { x[0] - arg1[0], x[1] - arg1[1], x[2] - arg1[2] };
+        f32 v[3] = { x[0] - arg2[0], x[1] - arg2[1], x[2] - arg2[2] };
+        f32 c1 = 2.0f / (u[0] * u[0] + u[1] * u[1] + u[2] * u[2]);
+        f32 c2 = 2.0f / (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+        f32 c3 = c1 * c2 * (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]);
+        for (int i = 0; i < 3; i++)
+        {
+            for (int j = 0; j < 3; j++)
+                arg0[i * 4 + j] = (-c1 * u[i] * u[j] - c2 * v[i] * v[j]) + c3 * v[i] * u[j];
+            arg0[i * 4 + i] += 1.0f;
+        }
+        arg0[3] = 0.0f; arg0[7] = 0.0f; arg0[11] = 0.0f;
+        arg0[12] = 0.0f; arg0[13] = 0.0f; arg0[14] = 0.0f; arg0[15] = 1.0f;
+        return;
+    }
+    arg0[3] = 0.0f; arg0[7] = 0.0f; arg0[11] = 0.0f;
+    arg0[12] = 0.0f; arg0[13] = 0.0f; arg0[14] = 0.0f; arg0[15] = 1.0f;
+    f32 vx = arg1[1] * arg2[2] - arg1[2] * arg2[1];
+    f32 vy = arg1[2] * arg2[0] - arg1[0] * arg2[2];
+    f32 vz = arg1[0] * arg2[1] - arg1[1] * arg2[0];
+    f32 h = (1.0f - dot) / (vx * vx + vy * vy + vz * vz);
+    f32 hvx = h * vx, hvz = h * vz;
+    f32 hvxy = hvx * vy, hvxz = hvx * vz, hvyz = hvz * vy;
+    arg0[0] = dot + hvx * vx; arg0[1] = hvxy - vz; arg0[2] = hvxz + vy;
+    arg0[4] = hvxy + vz; arg0[5] = dot + h * vy * vy; arg0[6] = hvyz - vx;
+    arg0[8] = hvxz - vy; arg0[9] = hvyz + vx; arg0[10] = dot + hvz * vz;
+}
 #endif

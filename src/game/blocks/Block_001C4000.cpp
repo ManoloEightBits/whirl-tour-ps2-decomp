@@ -1428,3 +1428,342 @@ extern "C" void SetObjects1C7468(UnkPair1C7468 *arg0, UnkObj1C7468 *objA, UnkObj
         AddClosePairAndUpdate1C8140(list, arg0);
     }
 }
+
+#ifdef NON_MATCHING
+extern "C" void ActionFree20A0E8__FPv(void *);
+extern "C" void *ActionMalloc20A060__Fi(int);
+extern "C" void GrowPtrVec20D0B0__FPv(void *);
+extern "C" void GrowVec204AE8__FP12UnkVec204AE8(void *);
+extern "C" void MatRowsMulPoint209AA8__FPviT0(const void *, const void *, void *);
+extern "C" void UpdatePositionCache1FD848__FPc(void *, void *);
+extern "C" void *func_001C7010(void *, void *, int);
+extern "C" void func_001C7468(void *, void *, void *, void *, void *);
+extern "C" void *func_001D16B8__FP12UnkObj1D16B8ii(void *, void *, int);
+extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+
+struct PtrVec1C76A8
+{
+    u16 mCap;
+    u16 mCount;
+    char **mData;
+};
+
+struct Vec4_1C76A8
+{
+    int mCap;
+    int mCount;
+    char **mData;
+    char *mInline[0x100];
+};
+
+static inline void CollectObjectPairs1C76A8(char *obj, char *other, char *env, int flags, char *filter, Vec4_1C76A8 *out, f32 extra)
+{
+    if (filter != 0)
+    {
+        if (out->mCount >= out->mCap)
+            GrowVec204AE8__FP12UnkVec204AE8(out);
+        out->mData[out->mCount++] = filter;
+        return;
+    }
+    char *core = *(char **)(other + 0x9C);
+    f32 t[2];
+    *(u64 *)t = *(u64 *)(env + 0x104);
+    f32 dt = (t[0] - *(f32 *)(core + 0x74)) + (t[1] - *(f32 *)(core + 0x78));
+    f32 pos[4], local[4];
+    f32 *c0 = (f32 *)(core + 0xC0);
+    f32 *c1 = (f32 *)(core + 0xD0);
+    pos[0] = c0[0] + c1[0] * dt;
+    pos[1] = c0[1] + c1[1] * dt;
+    pos[2] = c0[2] + c1[2] * dt;
+    f32 rad = *(f32 *)(core + 4) + *(f32 *)(obj + 0x98) + extra;
+    int **cachePtr = (int **)(obj + 0x40);
+    if (*cachePtr == 0)
+        *cachePtr = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(obj + 0x14) + 0x94), obj);
+    if (*(u8 *)(obj + 0x78) < 8)
+    {
+        int *c = *cachePtr;
+        if (*c < *(int *)(*(char **)(obj + 0x14) + 0x11C))
+            UpdatePositionCache1FD848__FPc(c, c);
+    }
+    MatRowsMulPoint209AA8__FPviT0((char *)(*cachePtr) + 0x20, pos, local);
+    char **mgr = *(char ***)(obj + 0x84);
+    char *vt = *mgr;
+    void (*fn)(void *, f32 *, int, int, void *, void *, f32) =
+        *(void (**)(void *, f32 *, int, int, void *, void *, f32))(vt + 0x2C);
+    fn((char *)mgr + *(s16 *)(vt + 0x28), local, flags, 0, filter, out, rad);
+}
+
+extern "C" void func_001C76A8(char *arg0, char *arg1, PtrVec1C76A8 *arg2, char *arg3, char *arg4, int arg5, int arg6, int arg7, f32 fparg0)
+{
+    Vec4_1C76A8 listA, listB;
+    listA.mCap = 0x100; listA.mCount = 0; listA.mData = listA.mInline;
+    listB.mCap = 0x100; listB.mCount = 0; listB.mData = listB.mInline;
+    char *env = *(char **)(arg0 + 0x14);
+
+    CollectObjectPairs1C76A8(arg0, arg1, env, arg5, arg3, &listA, fparg0);
+    CollectObjectPairs1C76A8(arg1, arg0, env, arg6, arg4, &listB, fparg0);
+
+    int cap = 0x400;
+    int need = (listA.mCount * listB.mCount + arg2->mCount + 1) * 2;
+    while (cap > 1 && need < cap)
+        cap >>= 1;
+    s16 inlineHash[0x400];
+    s16 *hash;
+    int mask;
+    int heapHash = 0;
+    if ((int)arg2->mCount >= cap)
+    {
+        int hcap = cap;
+        while (arg2->mCount * 2 >= hcap)
+            hcap *= 2;
+        mask = hcap - 1;
+        hash = (s16 *)ActionMalloc20A060__Fi(hcap * 2);
+        heapHash = 1;
+    }
+    else
+    {
+        hash = inlineHash;
+        mask = cap - 1;
+    }
+    for (int i = mask >> 1; i >= 0; i--)
+        ((int *)hash)[i] = -1;
+
+    for (int i = (int)arg2->mCount - 1; i >= 0; i--)
+    {
+        char *pair = arg2->mData[i];
+        char *vt = *(char **)(pair + 4);
+        int key[2];
+        void (*getKey)(void *, int *) = *(void (**)(void *, int *))(vt + 0x1C);
+        getKey(pair + *(s16 *)(vt + 0x18), key);
+        int h = key[0] ^ (key[1] * 0x4B);
+        int idx = (h + (h >> 8) * 0x3FF) & mask;
+        while (hash[idx] != -1)
+            idx = (idx + 1) & mask;
+        hash[idx] = (s16)i;
+    }
+
+    char *inlineNew[0x80];
+    u16 newCap = 0x80, newCount = 0;
+    char **newList = inlineNew;
+    int kept = 0;
+
+    for (int i = listA.mCount - 1; i >= 0; i--)
+    {
+        char *a = listA.mData[i];
+        for (int j = listB.mCount - 1; j >= 0; j--)
+        {
+            char *b = listB.mData[j];
+            int h = (int)a ^ ((int)b * 0x4B);
+            int idx = h + (h >> 8) * 0x3FF;
+            char *found = 0;
+            for (;;)
+            {
+                idx &= mask;
+                s16 slot = hash[idx];
+                if (slot == -1)
+                    break;
+                char *pair = arg2->mData[slot];
+                char *vt = *(char **)(pair + 4);
+                int key[2];
+                void (*getKey)(void *, int *) = *(void (**)(void *, int *))(vt + 0x1C);
+                getKey(pair + *(s16 *)(vt + 0x18), key);
+                if (key[0] == (int)a && key[1] == (int)b)
+                {
+                    if (kept < slot)
+                    {
+                        char *sw = arg2->mData[kept];
+                        char *svt = *(char **)(sw + 4);
+                        int skey[2];
+                        void (*sget)(void *, int *) = *(void (**)(void *, int *))(svt + 0x1C);
+                        sget(sw + *(s16 *)(svt + 0x18), skey);
+                        int sh = skey[0] ^ (skey[1] * 0x4B);
+                        int sidx = sh + (sh >> 8) * 0x3FF;
+                        while (hash[sidx & mask] != kept)
+                            sidx = (sidx & mask) + 1;
+                        hash[sidx & mask] = slot;
+                        hash[idx] = (s16)kept;
+                        arg2->mData[kept] = pair;
+                        arg2->mData[slot] = sw;
+                        if (*(int *)(sw + 0xC) == kept) *(int *)(sw + 0xC) = slot;
+                        else *(int *)(sw + 0x10) = slot;
+                        if (*(int *)(pair + 0xC) == slot) *(int *)(pair + 0xC) = kept;
+                        else *(int *)(pair + 0x10) = kept;
+                    }
+                    found = pair;
+                    kept++;
+                    break;
+                }
+                idx++;
+            }
+            if (!found)
+            {
+                void *obj;
+                if ((*(int *)(a + 8) & 3) || (*(int *)(b + 8) & 3))
+                    obj = func_001D16B8__FP12UnkObj1D16B8ii(__builtin_new(0xA0), env, arg7);
+                else
+                    obj = func_001C7010(__builtin_new(0x80), env, arg7);
+                func_001C7468(obj, arg0, arg1, a + 0x14, b + 0x14);
+                if (newCount >= newCap)
+                {
+                    struct { u16 c, n; char **d; } tmp = { newCap, newCount, newList };
+                    GrowPtrVec20D0B0__FPv(&tmp);
+                    newCap = tmp.c; newCount = tmp.n; newList = tmp.d;
+                }
+                newList[newCount++] = (char *)obj;
+            }
+        }
+    }
+
+    for (int i = (int)arg2->mCount - 1; i >= kept; i--)
+    {
+        char *p = arg2->mData[i];
+        if (p)
+        {
+            char *vt = *(char **)(p + 4);
+            void (*dtor)(void *, int) = *(void (**)(void *, int))(vt + 0x2C);
+            dtor(p + *(s16 *)(vt + 0x28), 3);
+        }
+    }
+    for (int i = (int)newCount - 1; i >= 0; i--)
+    {
+        char *p = newList[i];
+        if (arg2->mCount >= arg2->mCap)
+            GrowPtrVec20D0B0__FPv(arg2);
+        arg2->mData[arg2->mCount] = p;
+        if (*(int *)(p + 0xC) == -1) *(int *)(p + 0xC) = arg2->mCount;
+        else *(int *)(p + 0x10) = arg2->mCount;
+        arg2->mCount++;
+    }
+    if (newList != inlineNew && newList)
+        ActionFree20A0E8__FPv(newList);
+    if (heapHash && hash)
+        ActionFree20A0E8__FPv(hash);
+    if (listB.mData != listB.mInline && listB.mData)
+        ActionFree20A0E8__FPv(listB.mData);
+    if (listA.mData != listA.mInline && listA.mData)
+        ActionFree20A0E8__FPv(listA.mData);
+}
+
+extern "C" void *memcpy(void *, const void *, unsigned int);
+extern char data_002A9278[];
+
+extern "C" void func_001C5158(u32 work, u8 *src, int srcLen, u8 *dst, int *outLen)
+{
+    u8 *srcEnd = src + srcLen;
+    u8 *dstEnd = dst + srcLen;
+    u8 *srcLim18 = srcEnd - 0x12;
+    u8 *srcLim288 = srcEnd - 0x120;
+    u8 **table = (u8 **)((work + 3) & ~3U);
+
+    dst[0] = 0;
+    for (int i = 1; i < 5; i++)
+        dst[i] = 0;
+    u8 *ctrlPtr = dst + 5;
+    u8 *out = dst + 7;
+    u32 ctrl = 0xFFFF0000U;
+    u8 **prev0 = 0;
+    u8 **prev1 = 0;
+
+    for (int i = 0; i < 0x1000; i++)
+        table[i] = (u8 *)data_002A9278;
+
+    u8 *in = src;
+    while (out <= dstEnd)
+    {
+        u16 run;
+        if (in <= srcLim288)
+            run = 16;
+        else if (in <= srcLim18)
+            run = 1;
+        else if (in != srcEnd)
+        {
+            while (in != srcEnd)
+            {
+                *out++ = *in++;
+                ctrl &= ~0x10000U;
+                ctrl >>= 1;
+                if (prev1)
+                {
+                    *prev1 = in - 3;
+                }
+                prev1 = prev0;
+                prev0 = 0;
+                if (!(ctrl & 0xFFFF0000U))
+                {
+                    ctrlPtr[0] = (u8)ctrl;
+                    ctrlPtr[1] = (u8)(ctrl >> 8);
+                    ctrl = 0xFFFF0000U;
+                    ctrlPtr = out;
+                    out += 2;
+                }
+            }
+            break;
+        }
+        else
+            break;
+
+        while (run--)
+        {
+            u32 h = (((u32)in[0] << 8) ^ ((u32)in[1] << 4) ^ (u32)in[2]) * 0x9E5FU;
+            u32 idx = (h >> 4) & 0xFFF;
+            u8 **slot = &table[idx];
+            u8 *ref = *slot;
+            if (ref[0] == in[0] && ref[1] == in[1] && ref[2] == in[2])
+            {
+                int len = 3;
+                while (len < 18 && ref[len] == in[len])
+                    len++;
+                out[0] = (u8)(((idx & 0xF00) >> 4) | (len - 3));
+                out[1] = (u8)idx;
+                out += 2;
+                if (prev0)
+                {
+                    if (prev1) { *prev1 = in - 2; prev1 = 0; }
+                    *prev0 = in - 1;
+                    prev0 = 0;
+                }
+                *slot = in;
+                in += len;
+            }
+            else
+            {
+                *out++ = *in;
+                ctrl &= ~0x10000U;
+                if (prev1) *prev1 = in - 2;
+                prev1 = prev0;
+                prev0 = slot;
+                in++;
+            }
+            ctrl >>= 1;
+        }
+        if (!(ctrl & 0xFFFF0000U))
+        {
+            ctrlPtr[0] = (u8)ctrl;
+            ctrlPtr[1] = (u8)(ctrl >> 8);
+            ctrl = 0xFFFF0000U;
+            ctrlPtr = out;
+            out += 2;
+        }
+    }
+
+    if (out > dstEnd)
+    {
+        dst[0] = 1;
+        memcpy(dst + 4, src, srcLen);
+        *outLen = srcLen + 4;
+        return;
+    }
+    while (ctrl & 0xFFFF0000U)
+        ctrl >>= 1;
+    ctrlPtr[0] = (u8)ctrl;
+    ctrlPtr[1] = (u8)(ctrl >> 8);
+    *outLen = ((ctrlPtr + 2 == out) ? (out - 2) : out) - dst;
+}
+
+extern "C" void func_001C4B50(f32 *arg0, f32 *arg1, f32 *arg2)
+{
+    arg2[0] = arg1[1] - arg0[1];
+    arg2[2] = arg1[3] - arg0[3];
+    arg2[1] = arg1[2] - arg0[2];
+}
+#endif

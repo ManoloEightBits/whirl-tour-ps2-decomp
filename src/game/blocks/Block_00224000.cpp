@@ -757,3 +757,408 @@ void SumLedges226E88(UnkObj224D50 *self, UnkObj1FDA70 *obj, int plane)
         sum->z = z;
     }
 }
+
+#ifdef NON_MATCHING
+extern "C" f32 VecNormalize2081A0__FP5Vec3f(f32 *);
+extern "C" int VecNormalize208288__FP5Vec3f(f32 *);
+extern "C" void VecSubProjected2083C0__FPvPCfT1(f32 *, const f32 *, const f32 *);
+extern "C" void func_00214268__FPCcT0Pv(const char *, const char *, f32 *);
+extern "C" f32 func_001B1850__Fv(f32);
+extern "C" void ProjectPointOnPlane208DE8__FPCfT0Pv(const f32 *, const f32 *, f32 *);
+extern "C" f32 Length208178__8PhysVec3(const f32 *);
+extern "C" f32 sqrtf(f32);
+extern "C" f32 fabsf(f32);
+
+extern "C" void func_00227458(f32 *arg0, int, VuVec **arg2, f32 *arg3, int *arg4, int *arg5, int *arg6, int arg7i)
+{
+    const f32 *arg7 = (const f32 *)arg7i;
+    VuVec *sum = (VuVec *)((char *)arg0 + 0xA0);
+    f32 *area = (f32 *)((char *)arg0 + 0x90);
+    switch (*arg4)
+    {
+    case 0:
+    {
+        VuVec n, d;
+        VuCrossFrom(&n, arg2[0], arg2[1], arg2[2]);
+        d.x = arg2[0]->x - arg7[0];
+        d.y = arg2[0]->y - arg7[1];
+        d.z = arg2[0]->z - arg7[2];
+        f32 a = (n.x * d.x + n.y * d.y + n.z * d.z) * -0.16666667f;
+        *area += a;
+        sum->x += (arg2[0]->x + arg2[1]->x + arg2[2]->x + arg7[0]) * a;
+        sum->y += (arg2[0]->y + arg2[1]->y + arg2[2]->y + arg7[1]) * a;
+        sum->z += (arg2[0]->z + arg2[1]->z + arg2[2]->z + arg7[2]) * a;
+        return;
+    }
+    case 2:
+    {
+        f32 *ds = arg3 + *arg5;
+        f32 t2 = ds[0] / (ds[0] - ds[2]);
+        f32 t1 = ds[0] / (ds[0] - ds[1]);
+        VuVec n, d, p;
+        VuCrossFrom(&n, arg2[0], arg2[1], arg2[2]);
+        d.x = arg2[0]->x - arg7[0];
+        d.y = arg2[0]->y - arg7[1];
+        d.z = arg2[0]->z - arg7[2];
+        f32 a = t1 * t2 * ((n.x * d.x + n.y * d.y + n.z * d.z) * -0.16666667f);
+        *area += a;
+        VuVec **vs = arg2 + *arg5;
+        VuScale(&p, vs[0], (3.0f - t1) - t2);
+        VuAddScaled(&p, &p, vs[1], t1);
+        VuAddScaled(&p, &p, vs[2], t2);
+        sum->x += (p.x + arg7[0]) * a;
+        sum->y += (p.y + arg7[1]) * a;
+        sum->z += (p.z + arg7[2]) * a;
+        return;
+    }
+    case 1:
+    {
+        f32 *ds = arg3 + *arg6;
+        f32 neg0 = -ds[0];
+        f32 t2 = neg0 / (ds[2] - ds[0]);
+        f32 t1 = neg0 / (ds[1] - ds[0]);
+        VuVec n, d, s, p;
+        VuCrossFrom(&n, arg2[0], arg2[1], arg2[2]);
+        d.x = arg2[0]->x - arg7[0];
+        d.y = arg2[0]->y - arg7[1];
+        d.z = arg2[0]->z - arg7[2];
+        f32 full = (n.x * d.x + n.y * d.y + n.z * d.z) * -0.16666667f;
+        f32 a = full - full * t1 * t2;
+        *area += a;
+        s.x = arg2[0]->x + arg2[1]->x + arg2[2]->x;
+        s.y = arg2[0]->y + arg2[1]->y + arg2[2]->y;
+        s.z = arg2[0]->z + arg2[1]->z + arg2[2]->z;
+        VuVec **vs = arg2 + *arg6;
+        VuScale(&p, vs[0], (3.0f - t1) - t2);
+        VuAddScaled(&p, &p, vs[1], t1);
+        VuAddScaled(&p, &p, vs[2], t2);
+        f32 f = t1 * t2;
+        p.x *= f; p.y *= f; p.z *= f;
+        f32 rem = 1.0f - f;
+        s.x -= p.x; s.y -= p.y; s.z -= p.z;
+        if (rem < arg0[0])
+        {
+            sum->x = 0.0f; sum->y = 0.0f; sum->z = 0.0f;
+            *area = 0.0f;
+            return;
+        }
+        f32 inv = 1.0f / rem;
+        sum->x += (s.x * inv + arg7[0]) * a;
+        sum->y += (s.y * inv + arg7[1]) * a;
+        sum->z += (s.z * inv + arg7[2]) * a;
+        return;
+    }
+    }
+}
+
+extern "C" void func_00227A58(f32 *arg0, int arg1, char *arg2, VuVec **arg3, int *arg4, f32 *arg5, int *arg6, int *arg7, int *arg8)
+{
+    VuVec pt;
+    f32 w = 1.0f;
+    switch (*arg6)
+    {
+    case 0:
+        pt.x = (arg3[0]->x + arg3[1]->x + arg3[2]->x) * 0.33333334f;
+        pt.y = (arg3[0]->y + arg3[1]->y + arg3[2]->y) * 0.33333334f;
+        pt.z = (arg3[0]->z + arg3[1]->z + arg3[2]->z) * 0.33333334f;
+        break;
+    case 1:
+    {
+        f32 *ds = arg5 + *arg8;
+        f32 neg0 = -ds[0];
+        f32 t1 = neg0 / (ds[1] - ds[0]);
+        f32 t2 = neg0 / (ds[2] - ds[0]);
+        VuVec full, cut;
+        full.x = (arg3[0]->x + arg3[1]->x + arg3[2]->x) * 0.33333334f;
+        full.y = (arg3[0]->y + arg3[1]->y + arg3[2]->y) * 0.33333334f;
+        full.z = (arg3[0]->z + arg3[1]->z + arg3[2]->z) * 0.33333334f;
+        VuVec **vs = arg3 + *arg8;
+        VuScale(&cut, vs[0], ((3.0f - t1) - t2) * 0.33333334f);
+        VuAddScaled(&cut, &cut, vs[1], t1 * 0.33333334f);
+        VuAddScaled(&cut, &cut, vs[2], t2 * 0.33333334f);
+        f32 f = t1 * t2;
+        cut.x *= f; cut.y *= f; cut.z *= f;
+        f32 rem = 1.0f - f;
+        if (rem < arg0[0])
+            return;
+        f32 inv = 1.0f / rem;
+        pt.x = (full.x - cut.x) * inv;
+        pt.y = (full.y - cut.y) * inv;
+        pt.z = (full.z - cut.z) * inv;
+        w = rem;
+        break;
+    }
+    case 2:
+    {
+        f32 *ds = arg5 + *arg7;
+        f32 t1 = ds[0] / (ds[0] - ds[1]);
+        f32 t2 = ds[0] / (ds[0] - ds[2]);
+        VuVec **vs = arg3 + *arg7;
+        VuScale(&pt, vs[0], ((3.0f - t1) - t2) * 0.33333334f);
+        VuAddScaled(&pt, &pt, vs[1], t1 * 0.33333334f);
+        VuAddScaled(&pt, &pt, vs[2], t2 * 0.33333334f);
+        w = t1 * t2;
+        break;
+    }
+    default:
+        return;
+    }
+
+    VuVec nrm;
+    func_00214268__FPCcT0Pv(arg2 + 4, (const char *)arg4, &nrm.x);
+    if (nrm.x * nrm.x + nrm.y * nrm.y + nrm.z * nrm.z < arg0[0])
+        return;
+    VuVec vel, rel;
+    func_00224C00__FPcT0PCvPv(*(char **)((char *)arg0 + 0xC), (char *)arg1, &pt, &vel);
+    f32 *p40 = (f32 *)((char *)arg0 + 0x40);
+    rel.x = p40[0] - vel.x;
+    rel.y = p40[1] - vel.y;
+    rel.z = p40[2] - vel.z;
+    f32 v2 = rel.x * rel.x + rel.y * rel.y + rel.z * rel.z;
+    if (v2 < arg0[0])
+    {
+        v2 = 0.0f;
+        rel.x = 0.0f; rel.y = 1.0f; rel.z = 0.0f;
+    }
+    if (nrm.x * rel.x + nrm.y * rel.y + nrm.z * rel.z > arg0[0])
+        return;
+
+    VecNormalize208288__FP5Vec3f(&rel.x);
+    VuVec dir = nrm;
+    f32 halfArea = VecNormalize2081A0__FP5Vec3f(&dir.x) * 0.5f;
+    f32 proj = -(dir.x * rel.x + dir.y * rel.y + dir.z * rel.z) * w * halfArea;
+    f32 mag = proj * v2 * arg0[0x1C / 4] + halfArea * v2 * arg0[0x20 / 4];
+    VuVec force;
+    if (*(int *)((char *)arg0 + 0x14) != 0)
+        VuScale(&force, &dir, -mag);
+    else
+        VuScale(&force, &rel, mag);
+
+    arg0[0x5C / 4] += fabsf(proj);
+    VuVec t0, projDir, t1;
+    VuCross(&t0, &pt, &force);
+    f32 *p70 = (f32 *)((char *)arg0 + 0x70);
+    f32 *p80 = (f32 *)((char *)arg0 + 0x80);
+    f32 *p60 = (f32 *)((char *)arg0 + 0x60);
+    p70[0] += t0.x; p70[1] += t0.y; p70[2] += t0.z;
+    VecSubProjected2083C0__FPvPCfT1(&projDir.x, &rel.x, &dir.x);
+    VuCross(&t1, &projDir, &force);
+    p80[0] += t1.x; p80[1] += t1.y; p80[2] += t1.z;
+    p60[0] += force.x; p60[1] += force.y; p60[2] += force.z;
+}
+
+static inline f32 SegArea224EC0(f32 chord, f32 r, f32 h)
+{
+    f32 t = chord / (2.0f * r);
+    f32 t2 = t * t;
+    f32 t3 = t * t2;
+    return fabsf(((2.0f * (t + t3 * 0.12f + t3 * t2 * 0.29f) * r * r) - chord * (r - h)) * 0.5f);
+}
+
+extern "C" void func_00224EC0(char *arg0, int *arg1, f32 *arg2, f32 *arg3, f32 *arg4, const f32 *arg5, f32 *arg6, const f32 *arg7, f32 *arg8, f32 *arg9)
+{
+    VuVec com, force, vel, plane;
+    VuSetZero(&com);
+    VuSetZero(&force);
+    VuCopy(&vel, arg5);
+    VuCopy(&plane, arg6);
+    f32 area = 0.0f;
+    f32 eps = *(f32 *)arg0;
+
+    switch (*arg1)
+    {
+    case 0:
+        area = (*arg3) * (*arg3) * 3.1415927f;
+        VuCopy(&com, arg4);
+        break;
+    case 1:
+    {
+        VuVec dir, chord, mid, pA, pB, proj, p0, p1;
+        ProjectPointOnPlane208DE8__FPCfT0Pv(&plane.x, arg7, &dir.x);
+        if (dir.x * dir.x + dir.y * dir.y + dir.z * dir.z < eps)
+            goto case2_body;
+        VecNormalize208288__FP5Vec3f(&dir.x);
+        chord.x = arg9[0] - arg8[0];
+        chord.y = arg9[1] - arg8[1];
+        chord.z = arg9[2] - arg8[2];
+        VuCopy(&mid, arg8);
+        VuAddScaled(&mid, &mid, &chord, 0.5f);
+        f32 clen = Length208178__8PhysVec3(&chord.x);
+        if (clen < eps)
+        {
+            area = 0.0f;
+            break;
+        }
+        VuVec cutPlane;
+        VuCopy(&cutPlane, &chord);
+        SetPlaneThroughPoint208EE8__FPfPCf(&cutPlane.x, &mid.x);
+        NormalizePlane208F20__FPf(&cutPlane.x);
+        IntersectPlanesWithSphere226C88__FiPCfN31PfT5((int)arg0, arg7, &cutPlane.x, arg4, arg3, &pA.x, &pB.x);
+        VuVec span;
+        span.x = pB.x - pA.x; span.y = pB.y - pA.y; span.z = pB.z - pA.z;
+        if (plane.x * span.x + plane.y * span.y + plane.z * span.z >= 0.0f)
+            ProjectPointOnPlane208DE8__FPCfT0Pv(&plane.x, &pA.x, &proj.x);
+        else
+            ProjectPointOnPlane208DE8__FPCfT0Pv(&plane.x, &pB.x, &proj.x);
+        f32 pdot = arg7[0] * plane.x + arg7[1] * plane.y + arg7[2] * plane.z;
+        ProjectPointOnPlane208DE8__FPCfT0Pv(arg7, arg4, &p0.x);
+        ProjectPointOnPlane208DE8__FPCfT0Pv(&plane.x, &p0.x, &p1.x);
+        VuVec dp0, dp1;
+        dp0.x = p1.x - proj.x; dp0.y = p1.y - proj.y; dp0.z = p1.z - proj.z;
+        dp1.x = p1.x - mid.x; dp1.y = p1.y - mid.y; dp1.z = p1.z - mid.z;
+        f32 r = *arg3;
+        f32 d = *arg2;
+        f32 r2 = sqrtf(fabsf(r * r - d * d));
+        f32 rad = Length208178__8PhysVec3(&dp0.x);
+        f32 dm = Length208178__8PhysVec3(&dp1.x);
+        f32 a1 = SegArea224EC0(clen, r, dm);
+        f32 a2 = 0.0f;
+        if (rad >= eps)
+        {
+            f32 ratio = dm / rad;
+            f32 ang = (ratio < 1.0f) ? func_001B1850__Fv(ratio) : 0.0f;
+            a2 = fabsf(r2 * rad * ang - dm * 0.5f * clen);
+        }
+        if (pdot <= eps)
+        {
+            VuVec c1;
+            if (a1 < eps)
+                VuSetZero(&c1);
+            else
+            {
+                VuCopy(&c1, arg4);
+                VuAddScaled(&c1, &c1, (pdot > -eps) ? arg7 : &dir.x, (clen * clen * clen) / (a1 * 12.0f));
+            }
+            area = a1 + a2;
+            if (area >= eps)
+            {
+                VuScale(&com, &c1, a1);
+                VuAddScaled(&com, &com, &p1, a2);
+                f32 inv = 1.0f / area;
+                com.x *= inv; com.y *= inv; com.z *= inv;
+            }
+            else
+                area = 0.0f;
+        }
+        else
+        {
+            area = fabsf(a1 - a2);
+            if (area >= eps)
+            {
+                VuCopy(&com, arg4);
+                VuAddScaled(&com, &com, &dir.x, (clen * clen * clen) / (a1 * 12.0f));
+            }
+            else
+                area = 0.0f;
+        }
+        break;
+    }
+    case 2:
+    case2_body:
+    {
+        f32 pdot = arg7[0] * plane.x + arg7[1] * plane.y + arg7[2] * plane.z;
+        if (pdot < 0.0f)
+        {
+            VuVec p0;
+            ProjectPointOnPlane208DE8__FPCfT0Pv(arg7, arg4, &p0.x);
+            ProjectPointOnPlane208DE8__FPCfT0Pv(&plane.x, &p0.x, &com.x);
+            area = fabsf(pdot * ((*arg3) * (*arg3) - (*arg2) * (*arg2)) * 3.1415927f);
+        }
+        break;
+    }
+    case 3:
+    {
+        VuVec dir, chord, mid, pA, pB, proj, p0, p1;
+        ProjectPointOnPlane208DE8__FPCfT0Pv(&plane.x, arg7, &dir.x);
+        dir.x = -dir.x; dir.y = -dir.y; dir.z = -dir.z;
+        if (dir.x * dir.x + dir.y * dir.y + dir.z * dir.z < eps)
+            goto case4_body;
+        VecNormalize208288__FP5Vec3f(&dir.x);
+        chord.x = arg9[0] - arg8[0];
+        chord.y = arg9[1] - arg8[1];
+        chord.z = arg9[2] - arg8[2];
+        VuCopy(&mid, arg8);
+        VuAddScaled(&mid, &mid, &chord, 0.5f);
+        f32 clen = Length208178__8PhysVec3(&chord.x);
+        if (clen < eps)
+        {
+            area = (*arg3) * (*arg3) * 3.1415927f;
+            VuCopy(&com, arg4);
+            break;
+        }
+        VuVec cutPlane;
+        VuCopy(&cutPlane, &chord);
+        SetPlaneThroughPoint208EE8__FPfPCf(&cutPlane.x, &mid.x);
+        NormalizePlane208F20__FPf(&cutPlane.x);
+        IntersectPlanesWithSphere226C88__FiPCfN31PfT5((int)arg0, arg7, &cutPlane.x, arg4, arg3, &pA.x, &pB.x);
+        VuVec span;
+        span.x = pB.x - pA.x; span.y = pB.y - pA.y; span.z = pB.z - pA.z;
+        if (plane.x * span.x + plane.y * span.y + plane.z * span.z >= 0.0f)
+            ProjectPointOnPlane208DE8__FPCfT0Pv(&plane.x, &pA.x, &proj.x);
+        else
+            ProjectPointOnPlane208DE8__FPCfT0Pv(&plane.x, &pB.x, &proj.x);
+        ProjectPointOnPlane208DE8__FPCfT0Pv(arg7, arg4, &p0.x);
+        ProjectPointOnPlane208DE8__FPCfT0Pv(&plane.x, &p0.x, &p1.x);
+        f32 r = *arg3;
+        f32 full = r * r * 3.1415927f;
+        VuVec dp;
+        dp.x = mid.x - arg4[0]; dp.y = mid.y - arg4[1]; dp.z = mid.z - arg4[2];
+        f32 a1 = SegArea224EC0(clen, r, Length208178__8PhysVec3(&dp.x));
+        area = fabsf(full - a1);
+        VuCopy(&com, arg4);
+        break;
+    }
+    case 4:
+    case4_body:
+    {
+        f32 pdot = arg7[0] * plane.x + arg7[1] * plane.y + arg7[2] * plane.z;
+        f32 full = (*arg3) * (*arg3) * 3.1415927f;
+        if (pdot <= 0.0f)
+        {
+            area = full;
+            VuCopy(&com, arg4);
+        }
+        else
+        {
+            f32 sub = pdot * ((*arg3) * (*arg3) - (*arg2) * (*arg2)) * 3.1415927f;
+            area = fabsf(full - sub);
+            if (area >= eps)
+            {
+                VuVec p0, p1;
+                ProjectPointOnPlane208DE8__FPCfT0Pv(arg7, arg4, &p0.x);
+                ProjectPointOnPlane208DE8__FPCfT0Pv(&plane.x, &p0.x, &p1.x);
+                VuScale(&com, &p1, -sub);
+                VuAddScaled(&com, &com, arg4, full);
+                f32 inv = 1.0f / area;
+                com.x *= inv; com.y *= inv; com.z *= inv;
+            }
+            else
+                area = 0.0f;
+        }
+        break;
+    }
+    }
+
+    f32 v2 = vel.x * vel.x + vel.y * vel.y + vel.z * vel.z;
+    if (v2 < eps)
+    {
+        v2 = 0.0f;
+        vel.x = 0.0f; vel.y = 1.0f; vel.z = 0.0f;
+    }
+    f32 f1 = area * v2 * *(f32 *)(arg0 + 0x1C);
+    f32 f2 = area * (v2 * 3.0f) * *(f32 *)(arg0 + 0x20);
+    VecNormalize208288__FP5Vec3f(&vel.x);
+    VuScale(&force, &vel, f1 + f2);
+    *(f32 *)(arg0 + 0x5C) += area;
+    VuVec t0, zero, t1;
+    VuCross(&t0, &com, &force);
+    f32 *p70 = (f32 *)(arg0 + 0x70);
+    f32 *p80 = (f32 *)(arg0 + 0x80);
+    f32 *p60 = (f32 *)(arg0 + 0x60);
+    p70[0] += t0.x; p70[1] += t0.y; p70[2] += t0.z;
+    VuSetZero(&zero);
+    VuCross(&t1, &zero, &force);
+    p80[0] += t1.x; p80[1] += t1.y; p80[2] += t1.z;
+    p60[0] += force.x; p60[1] += force.y; p60[2] += force.z;
+}
+#endif

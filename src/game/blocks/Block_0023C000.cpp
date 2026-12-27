@@ -1575,3 +1575,259 @@ UnkNode23E250 *func_0023C2C0()
     SignalSema(data_0027E2D8);
     return 0;
 }
+
+int sceClose(int arg0)
+{
+    int *pkt = (int *)data_002B69C0;
+    SemaParam23E110 sema;
+    int result;
+    int *file = (int *)GetFileSlot23C348(arg0);
+    ((int (*)(int))WaitFileSema23C7C8)(1);
+    if (data_0027E2D0 == 0)
+    {
+        SignalFileSema23C7F8();
+        return -1;
+    }
+    if (file == 0 || file[1] == 0)
+    {
+        SignalFileSema23C7F8();
+        return -9;
+    }
+    pkt[3] = file[0];
+    pkt[4] = (int)((UnkNode23E250 *)file - data_002B7A80);
+    sema.maxCount = 1;
+    sema.initCount = 0;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    pkt[0] = id;
+    pkt[1] = (int)&result;
+    pkt[2] = 4;
+    if (sceSifCallRpc(data_002B7C80, 1, 0, data_002B69C0, 0x14, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    file[1] = 0;
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    if (result < 0)
+        return result;
+    return 0;
+}
+
+#ifdef NON_MATCHING
+// 0x0023CE78: 94/143 diffs (bnez vs bnel on file[1], loop register/delay slot).
+int sceLseek(int arg0, int arg1, int arg2)
+{
+    int *pkt = (int *)data_002B69C0;
+    SemaParam23E110 sema;
+    int result;
+    int *file = (int *)GetFileSlot23C348(arg0);
+    ((int (*)(int))WaitFileSema23C7C8)(4);
+    if (data_0027E2D0 == 0)
+    {
+        SignalFileSema23C7F8();
+        return -1;
+    }
+    if (file == 0 || file[1] == 0)
+    {
+        SignalFileSema23C7F8();
+        return -9;
+    }
+    int flags = file[1];
+    pkt[4] = arg1;
+    pkt[3] = file[0];
+    pkt[5] = arg2;
+    pkt[6] = (int)((UnkNode23E250 *)file - data_002B7A80);
+    sema.maxCount = 1;
+    sema.initCount = 0;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    pkt[2] = 4;
+    pkt[1] = (int)&result;
+    pkt[0] = id;
+    if (flags & 0x8000)
+    {
+        WaitSema(data_0027E2DC);
+        for (int i = 0; i < 0x20; i++)
+        {
+            if (data_0027E250[i] == -1)
+            {
+                data_0027E250[i] = pkt[0];
+                pkt[0] = -pkt[0];
+                break;
+            }
+        }
+        SignalSema(data_0027E2DC);
+    }
+    if (sceSifCallRpc(data_002B7C80, 4, 0, data_002B69C0, 0x1C, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    if (flags & 0x8000)
+    {
+        DeleteSema(id);
+        return 0;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    return result;
+}
+#endif
+
+extern char data_002B7640[];
+
+#ifdef NON_MATCHING
+// 0x0023D0B0: 89/155 diffs (WaitFileSema23C7C8_2 / flags & 0x8000 CSE).
+int sceRead(int arg0, int arg1, int arg2)
+{
+    int *pkt = (int *)data_002B69C0;
+    SemaParam23E110 sema;
+    int result;
+    int *file = (int *)GetFileSlot23C348(arg0);
+    ((void (*)(int))WaitFileSema23C7C8)(2);
+    if (data_0027E2D0 == 0)
+    {
+        SignalFileSema23C7F8();
+        return -1;
+    }
+    int flags;
+    if (file == 0 || (flags = file[1]) == 0)
+    {
+        SignalFileSema23C7F8();
+        return -9;
+    }
+    pkt[3] = file[0];
+    pkt[7] = (int)((UnkNode23E250 *)file - data_002B7A80);
+    pkt[4] = arg1;
+    pkt[5] = arg2;
+    sema.maxCount = 1;
+    sema.initCount = 0;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    pkt[2] = 4;
+    pkt[1] = (int)&result;
+    pkt[0] = id;
+    if (flags & 0x8000)
+    {
+        WaitSema(data_0027E2DC);
+        for (int i = 0; i < 0x20; i++)
+        {
+            if (data_0027E250[i] == -1)
+            {
+                data_0027E250[i] = pkt[0];
+                pkt[0] = -pkt[0];
+                break;
+            }
+        }
+        SignalSema(data_0027E2DC);
+    }
+    if (!(flags & 0x20000000))
+        sceSifWriteBackDCache((void *)arg1, arg2);
+    sceSifWriteBackDCache(data_002B7640, 0xA4);
+    sceSifWriteBackDCache(data_002B69C0, 0x20);
+    if (sceSifCallRpc(data_002B7C80, 2, 0, data_002B69C0, 0x20, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    if (flags & 0x8000)
+    {
+        DeleteSema(id);
+        return 0;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    return result;
+}
+#endif
+
+void *func_0023B590(char *); // 0x0023B590
+void *func_0023B5C0(void *, int); // 0x0023B5C0
+int sceSifSendCmd(int, int, int, int, int, int); // 0x002415E8
+int sceSifSetDma(int *, int); // 0x00239D20
+extern char data_002B6940[];
+
+#ifdef NON_MATCHING
+// 0x0023C058: 28/111 diffs (sceSifSetDma loop rotation / beql).
+void func_0023C058(int arg0)
+{
+    int *p = (int *)arg0;
+    struct { int a, b, c, d; } sp[2];
+    int n = 0;
+    int (*cb)(int, int, int) = (int (*)(int, int, int))p[1];
+    int res = cb(p[9], p[2], p[3]);
+    if (res != 0)
+        n = p[11];
+    if (p[3] > 0)
+        sceSifWriteBackDCache((void *)p[2], p[3]);
+    if (n > 0)
+        sceSifWriteBackDCache((void *)res, n);
+    DIntr();
+    u32 flags = (u32)p[13];
+    void *pkt;
+    if (flags & 4)
+        pkt = func_0023B5C0(data_002B6940, flags >> 16);
+    else
+        pkt = func_0023B590(data_002B6940);
+    EIntr();
+    int *qp = (int *)pkt;
+    qp[8] = 0x8000000A;
+    qp[7] = p[7];
+    if (p[12] != 0)
+    {
+        while (sceSifSendCmd(0x80000008, (int)pkt, 0x40, res, p[10], n) == 0)
+            ;
+        return;
+    }
+    qp[6] = 0;
+    qp[4] = 0;
+    int cnt = 0;
+    if (n > 0)
+    {
+        cnt = 1;
+        sp[0].a = res;
+        sp[0].b = p[10];
+        sp[0].c = n;
+        sp[0].d = 0;
+    }
+    sp[cnt].a = (int)pkt;
+    sp[cnt].b = p[8];
+    sp[cnt].c = 0x40;
+    sp[cnt].d = 0;
+    cnt++;
+    while (sceSifSetDma((int *)sp, cnt) == 0)
+    {
+        int i = 0x100000;
+        do
+        {
+            i--;
+        } while (i != -1);
+    }
+}
+#endif

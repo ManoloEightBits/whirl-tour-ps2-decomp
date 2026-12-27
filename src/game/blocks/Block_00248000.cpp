@@ -1182,3 +1182,58 @@ float ScaleByPowerOfTwo2493A0(float x, int power)
     SET_BITS_249330(x, (bits & 0x807FFFFF) | (exponent << 23));
     return x * 2.98023224e-8f;
 }
+
+extern f32 data_002B0370[];
+
+#ifdef NON_MATCHING
+// 0x00249070: 158/165 diffs ($f14/$f15 copy of x, y in prologue).
+f32 func_00249070(int arg0, f32 x, f32 y)
+{
+    UnkFloatBits249330 hx;
+    do { hx.f = x; } while (0);
+    int ix = hx.u & 0x7FFFFFFF;
+    if (ix <= 0x317FFFFF)
+    {
+        if ((int)x == 0)
+        {
+            if ((ix | (arg0 + 1)) == 0)
+                return 1.0f / FloatAbs249330(x);
+            if (arg0 != 1)
+                return -1.0f / x;
+            return x;
+        }
+    }
+    if (ix > 0x3F2CA13F)
+    {
+        if ((int)hx.u < 0)
+        {
+            x = -x;
+            y = -y;
+        }
+        f32 t = 3.7748947e-8f - y;
+        y = 0.0f;
+        x = (0.7853981f - x) + t;
+    }
+    f32 z = x * x;
+    f32 z2 = z * z;
+    f32 x3 = z * x;
+    f32 p = data_002B0370[1] + z2 * (data_002B0370[3] + z2 * (data_002B0370[5] + z2 * (data_002B0370[7] + z2 * (data_002B0370[9] + z2 * data_002B0370[11]))));
+    f32 q = data_002B0370[2] + z2 * (data_002B0370[4] + z2 * (data_002B0370[6] + z2 * (data_002B0370[8] + z2 * (data_002B0370[10] + z2 * data_002B0370[12]))));
+    f32 r = y + z * (x3 * p + z * q + y) + data_002B0370[0] * x3;
+    f32 w = x + r;
+    if (ix > 0x3F2CA13F)
+    {
+        f32 a = (f32)arg0;
+        return (f32)(1 - (((int)hx.u >> 30) & 2)) * (a - 2.0f * (x - ((w * w) / (w + a) - r)));
+    }
+    if (arg0 == 1)
+        return w;
+    UnkFloatBits249330 wb, tb;
+    do { wb.f = w; } while (0);
+    wb.u &= 0xFFFFF000;
+    f32 t = -1.0f / w;
+    do { tb.f = t; } while (0);
+    tb.u &= 0xFFFFF000;
+    return tb.f + t * (tb.f * wb.f + 1.0f + tb.f * (r - (wb.f - x)));
+}
+#endif

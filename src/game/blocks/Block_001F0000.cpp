@@ -2067,3 +2067,267 @@ extern "C" void FindNearObjects1F2BE0(void *self, void *with)
             Report1F2BE0(arg0, search, pair, &found, limit);
     }
 }
+
+void VecCross208410(void *, void *, void *); // 0x00208410
+void func_00208120(void *, void *, void *, f32); // 0x00208120
+void func_00208218(void *); // 0x00208218
+extern f32 data_0027B838;
+extern "C" f32 sqrtf(f32);
+
+#ifdef NON_MATCHING
+// 0x001F0D18: draft of edge-edge distance and normal calculation (1288 B).
+void func_001F0D18(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5, void *arg6)
+{
+    VuVec a0, a1, b0, b1, da, db, cross, pa, pb, c0, c1, diff;
+    func_00214408__FPUsPv((const void *)arg1, arg3, &a0);
+    func_00214408__FPUsPv((const void *)(arg1 + *(int *)((arg1 & 0xC) + &data_0027C0D8)), arg3, &a1);
+    func_00214408__FPUsPv((const void *)arg2, arg4, &b0);
+    func_00214408__FPUsPv((const void *)(arg2 + *(int *)((arg2 & 0xC) + &data_0027C0D8)), arg4, &b1);
+    db.x = b1.x - b0.x; db.y = b1.y - b0.y; db.z = b1.z - b0.z;
+    func_00208218(&db);
+    da.x = a1.x - a0.x; da.y = a1.y - a0.y; da.z = a1.z - a0.z;
+    func_00208218(&da);
+    VecCross208410(&cross, &da, &db);
+    f32 len2 = cross.x * cross.x + cross.y * cross.y + cross.z * cross.z;
+    if (len2 > 1e-12f)
+    {
+        VecCross208410(&pa, &da, &cross);
+        VecCross208410(&pb, &db, &cross);
+        f32 dpb = pa.x * b0.x + pa.y * b0.y + pa.z * b0.z;
+        f32 dpa = pb.x * a0.x + pb.y * a0.y + pb.z * a0.z;
+        f32 tb = (dpb - (pa.x * a0.x + pa.y * a0.y + pa.z * a0.z)) * (1.0f / (dpb - (pa.x * b1.x + pa.y * b1.y + pa.z * b1.z)));
+        f32 ta = (dpa - (pb.x * b0.x + pb.y * b0.y + pb.z * b0.z)) * (1.0f / (dpa - (pb.x * a1.x + pb.y * a1.y + pb.z * a1.z)));
+        func_00208120(&c0, &a0, &a1, ta);
+        func_00208120(&c1, &b0, &b1, tb);
+        diff.x = c1.x - c0.x; diff.y = c1.y - c0.y; diff.z = c1.z - c0.z;
+        f32 dist = Length208178__8PhysVec3((Vec3f *)&diff);
+        if (dist > 1e-10f)
+        {
+            *(f32 *)(arg0 + 0x58) = dist;
+            VuScale(arg5, &diff, 1.0f / dist);
+        }
+        else
+        {
+            *(f32 *)(arg0 + 0x58) = 0.0f;
+            VuScale(arg5, &cross, 1.0f / sqrtf(len2));
+        }
+        VuCopy(arg5 + 0x80, &da);
+        VuCopy(arg5 + 0x20, &c0);
+        if (*(u8 *)(arg0 + 0x5E) == 1)
+        {
+            *(u8 *)(arg0 + 0x5E) = 0;
+            if (tb < 0.0f || tb > 1.0f || ta < 0.0f || ta > 1.0f)
+                *(u64 *)(arg5 + 0x50) = (*(u64 *)(arg5 + 0x50) & ~0x301000000000000ULL) | 0x100000000000000ULL;
+        }
+    }
+    else
+    {
+        *(u64 *)(arg5 + 0x50) = (*(u64 *)(arg5 + 0x50) & ~0x301000000000000ULL) | 0x100000000000000ULL;
+        VuSetZero(arg6);
+        *(f32 *)(arg0 + 0x58) = data_0027B838;
+        VuCopy(arg5 + 0x20, &a0);
+        *(f32 *)(arg5 + 0x00) = 1.0f;
+        *(int *)(arg5 + 0x04) = 0;
+        *(int *)(arg5 + 0x08) = 0;
+        *(int *)(arg5 + 0x80) = 0;
+        *(f32 *)(arg5 + 0x84) = 1.0f;
+        *(int *)(arg5 + 0x88) = 0;
+    }
+}
+
+extern "C" void FillPointEdgeContact1F0AB8__FPcPCfT0iT0(void *, const void *, void *, void *, void *, void *);
+extern "C" void FillPointFaceContact1F08A8__FPcPCvPUsT0T0(void *, const void *, void *, void *, void *, void *);
+extern "C" void UpdatePositionCache1FD848__FPc(void *, void *);
+extern "C" f32 VecNormalize2081A0__FP5Vec3f(void *);
+extern "C" int VecNormalize208288__FP5Vec3f(void *);
+extern "C" void func_001D8600__FPcPCvPCfT1Pf(void *, void *, void *, void *, void *);
+extern "C" void func_001F0D18(void *, void *, void *, void *, void *, void *, void *);
+extern "C" int *func_001FDD40__FiP12UnkObj1FDA70(int, void *);
+extern "C" void *func_0020A2E8__FPvi(void *, int);
+extern "C" void func_00214408__FPUsPv(const void *, int, void *);
+
+static inline int *AcquireCache1F1220(char *obj)
+{
+    int **slot = (int **)(obj + 0x40);
+    if (*slot == 0)
+        *slot = func_001FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(obj + 0x14) + 0x94), obj);
+    (*slot)[1]++;
+    if (*(u8 *)(obj + 0x78) < 8)
+    {
+        int *c = *slot;
+        if (*c < *(int *)(*(char **)(obj + 0x14) + 0x11C))
+            UpdatePositionCache1FD848__FPc(c, c);
+    }
+    return *slot;
+}
+
+extern "C" void func_001F1220(char *arg0)
+{
+    char *env = *(char **)(*(char **)(arg0 + 0x10) + 0x14);
+    char *pool = *(char **)(env + 0xA4);
+    char *cur = *(char **)(pool + 8);
+    char *next = (char *)(((unsigned long)(cur + 0xE0) + 0x1F) & 0xFFFFFFE0UL);
+    char *res;
+    if (next < *(char **)(pool + 0xC))
+    {
+        *(char **)(pool + 8) = next;
+        res = cur;
+    }
+    else
+        res = (char *)func_0020A2E8__FPvi(pool, 0xE0);
+
+    *(s16 *)(res + 0x52) = 0;
+    *(s8 *)(res + 0x54) = 0;
+    *(u64 *)(res + 0x50) &= ~(3ULL << 40);
+    *(char **)(arg0 + 0x40) = res;
+    *(int *)(env + 0x80) += 1;
+
+    char *s0 = arg0 + 8;
+    char *s1 = arg0 + 0x1C;
+    int kind0 = *(s8 *)(s0 + 0xE);
+    int kind1 = *(s8 *)(s1 + 0xE);
+
+    VuVec zero;
+    VuSetZero(&zero);
+
+    struct Side1F1220 { char *verts; char *hdr; int *cache; char *obj; char *syn; };
+    Side1F1220 side1, side0;
+    char *f1 = *(char **)(s1 + 0x10);
+    char *o1 = *(char **)(s1 + 8);
+    unsigned long h1 = (unsigned long)f1 & 0xFFFFFFF0UL;
+    side1.hdr = (char *)(h1 - (*(int *)h1 & 0xFFF) * 0x10 - 0x10);
+    side1.verts = side1.hdr + *(int *)side1.hdr;
+    side1.cache = AcquireCache1F1220(o1);
+    side1.obj = o1;
+    side1.syn = s1;
+
+    char *f0 = *(char **)(s0 + 0x10);
+    char *o0 = *(char **)(s0 + 8);
+    unsigned long h0 = (unsigned long)f0 & 0xFFFFFFF0UL;
+    side0.hdr = (char *)(h0 - (*(int *)h0 & 0xFFF) * 0x10 - 0x10);
+    side0.verts = side0.hdr + *(int *)side0.hdr;
+    side0.cache = AcquireCache1F1220(o0);
+    side0.obj = o0;
+    side0.syn = s0;
+
+    VuVec p0, p1;
+    VuVec *nrm = (VuVec *)res;
+    VuVec *pos = (VuVec *)(res + 0x20);
+    VuVec *tan = (VuVec *)(res + 0x80);
+
+    switch (kind0)
+    {
+    case 3:
+        VuCopy(&p0, (char *)side0.cache + 0x50);
+        *(s8 *)(arg0 + 0x5E) = 1;
+        goto do_kind1;
+    case 0:
+        func_00214408__FPUsPv(f0, (int)&side0, &p0);
+    do_kind1:
+        switch (kind1)
+        {
+        case 3:
+        case 0:
+        {
+            if (kind1 == 3)
+                VuCopy(&p1, (char *)side1.cache + 0x50);
+            else
+                func_00214408__FPUsPv(f1, (int)&side1, &p1);
+            VuVec d;
+            d.x = p1.x - p0.x; d.y = p1.y - p0.y; d.z = p1.z - p0.z;
+            *(f32 *)(arg0 + 0x58) = VecNormalize2081A0__FP5Vec3f(&d);
+            VuCopy(nrm, &d);
+            VuVec ref;
+            if (nrm->x * nrm->x < 0.9f) { ref.x = 1.0f; ref.y = 0.0f; ref.z = 0.0f; }
+            else { ref.x = 0.0f; ref.y = 0.0f; ref.z = 1.0f; }
+            VuCrossNormal(tan, nrm, &ref);
+            VuCopy(pos, &p0);
+            break;
+        }
+        case 1:
+            FillPointEdgeContact1F0AB8__FPcPCfT0iT0(arg0, &p0, f1, &side1, res, &zero);
+            break;
+        case 2:
+            FillPointFaceContact1F08A8__FPcPCvPUsT0T0(arg0, &p0, f1, &side1, res, &zero);
+            break;
+        }
+        break;
+    case 1:
+        func_001F0D18(arg0, f0, f1, &side0, &side1, res, &zero);
+        break;
+    default:
+        *(int *)0 = 0;
+        break;
+    }
+
+    f32 r0 = *(f32 *)(*(char **)(s0 + 8) + 0x98);
+    f32 r1 = *(f32 *)(*(char **)(s1 + 8) + 0x98);
+    VuAddScaled(pos, pos, nrm, r0);
+    f32 dist = *(f32 *)(arg0 + 0x58) - (r0 + r1);
+    *(f32 *)(arg0 + 0x58) = (dist < 0.0f) ? 0.0f : dist;
+    side0.cache[1]--;
+    side1.cache[1]--;
+
+    VecNormalize208288__FP5Vec3f(tan);
+    VuVec *bi = (VuVec *)(res + 0x90);
+    VuCross(bi, nrm, tan);
+
+    VuVec dv0, dv1;
+    char *c0 = *(char **)(*(char **)(s0 + 8) + 0x9C);
+    if (!((*(int *)c0) & 3))
+    {
+        char *m0 = c0 + 0x100;
+        VuVec *lpos = (VuVec *)(res + 0xA0);
+        VuVec lnrm;
+        VuRowsMulPoint(m0, pos, lpos);
+        VuRowsMulVec(m0, nrm, &lnrm);
+        VuVec *lc = (VuVec *)(res + 0xC0);
+        VuCross(lc, lpos, &lnrm);
+        func_001D8600__FPcPCvPCfT1Pf(c0, lpos, c0 + 0xB0, c0 + 0xA0, &dv0);
+        f32 *inv = (f32 *)(c0 + 0x40);
+        *(f32 *)(res + 0x6C) = lc->x * lc->x * inv[0] + lc->y * lc->y * inv[1] + lc->z * lc->z * inv[2] + inv[3];
+    }
+    else
+    {
+        c0 = 0;
+        VuSetZero(&dv0);
+        *(f32 *)(res + 0x6C) = 0.0f;
+        VuSetZero(res + 0xA0);
+        VuSetZero(res + 0xC0);
+    }
+    *(char **)(res + 0x70) = c0;
+
+    char *c1 = *(char **)(*(char **)(s1 + 8) + 0x9C);
+    if (!((*(int *)c1) & 3))
+    {
+        char *m1 = c1 + 0x100;
+        VuVec *lpos = (VuVec *)(res + 0xB0);
+        VuVec lnrm;
+        VuRowsMulPoint(m1, pos, lpos);
+        VuRowsMulVec(m1, nrm, &lnrm);
+        VuVec *lc = (VuVec *)(res + 0xD0);
+        VuCross(lc, lpos, &lnrm);
+        func_001D8600__FPcPCvPCfT1Pf(c1, lpos, c1 + 0xB0, c1 + 0xA0, &dv1);
+        dv0.x -= dv1.x; dv0.y -= dv1.y; dv0.z -= dv1.z;
+        f32 *inv = (f32 *)(c1 + 0x40);
+        *(f32 *)(res + 0x6C) += lc->x * lc->x * inv[0] + lc->y * lc->y * inv[1] + lc->z * lc->z * inv[2] + inv[3];
+    }
+    else
+    {
+        VuSetZero(res + 0xB0);
+        VuSetZero(res + 0xD0);
+        c1 = 0;
+    }
+    *(char **)(res + 0x74) = c1;
+    *(f32 *)(res + 0x68) = 1.0f / *(f32 *)(res + 0x6C);
+
+    f32 prev0 = *(f32 *)(arg0 + 0x64);
+    f32 prev1 = *(f32 *)(arg0 + 0x68);
+    f32 now[2];
+    *(u64 *)now = *(u64 *)(*(char **)(*(char **)(s0 + 8) + 0x14) + 0x104);
+    *(u64 *)(arg0 + 0x64) = *(u64 *)now;
+    f32 dt = (now[0] - prev0) + (now[1] - prev1);
+    *(f32 *)(arg0 + 0x38) -= (dv0.x * tan->x + dv0.y * tan->y + dv0.z * tan->z) * dt;
+    *(f32 *)(arg0 + 0x3C) -= (dv0.x * bi->x + dv0.y * bi->y + dv0.z * bi->z) * dt;
+}
+#endif

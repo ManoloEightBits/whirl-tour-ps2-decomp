@@ -1692,4 +1692,142 @@ void UpdateDiscRead1C0B88(char *arg0, UnkRead1C0B88 *arg1)
     }
     }
 }
+
+extern "C" {
+int func_00252FF8__FiiPv(int, int, u8 *);
+int func_00253078__Fii(int, int);
+int func_00253190__Fii(int, int);
+int func_00253218__Fiiii(int, int, int, int);
+int func_00253458__Fiiii(int, int, int, int);
+int func_00253590__Fiiii(int, int, int, int);
+int func_00253700__FiiPCUc(int, int, const void *);
+int func_00253940__Fii(int, int);
+int func_002539A0__Fii(int, int);
+}
+
+extern "C" int func_001C15B0(char *arg0, int *arg1, s8 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, u8 *arg6, s16 *arg7)
+{
+    s8 lx = 0, ly = 0, rx = 0, ry = 0;
+    u8 rdata[0x20];
+    *(int *)(arg0 + 0x12C) += 1;
+    int port = *(int *)(arg0 + 0x110);
+    int slot = *(int *)(arg0 + 0x114);
+    int state = func_00253078__Fii(port, slot);
+    if (state == 0)
+    {
+        *(int *)(arg0 + 0x11C) = 0;
+        *(int *)(arg0 + 0x124) = 0;
+    }
+    switch (*(u32 *)(arg0 + 0x11C))
+    {
+    case 0:
+        if (state == 6 || state == 2)
+        {
+            int id = func_00253458__Fiiii(port, slot, 1, 0);
+            if (id)
+            {
+                int id2 = func_00253458__Fiiii(port, slot, 2, 0);
+                int kind = (id2 >= 1) ? id2 : id;
+                if (kind == 4) { *(int *)(arg0 + 0x124) = 1; *(u32 *)(arg0 + 0x11C) = 0x28; }
+                else if (kind == 7) *(u32 *)(arg0 + 0x11C) = 0x46;
+                else *(u32 *)(arg0 + 0x11C) = 0x63;
+            }
+        }
+        break;
+    case 0x28:
+        if (!func_00253458__Fiiii(port, slot, 2, 0))
+        {
+            *(u32 *)(arg0 + 0x11C) = 0x63;
+            break;
+        }
+        *(u32 *)(arg0 + 0x11C) += 1;
+    case 0x29:
+        if (func_00253590__Fiiii(port, slot, 1, 3) == 1)
+            *(u32 *)(arg0 + 0x11C) += 1;
+        break;
+    case 0x2A:
+        if (func_00253190__Fii(port, slot) == 1) *(u32 *)(arg0 + 0x11C) -= 1;
+        if (func_00253190__Fii(port, slot) == 0) { *(u32 *)(arg0 + 0x11C) = 0; *(int *)(arg0 + 0x124) = 2; }
+        break;
+    case 0x46:
+        if (!func_00253218__Fiiii(port, slot, -1, 0))
+            *(u32 *)(arg0 + 0x11C) = 0x63;
+        else if (func_00253700__FiiPCUc(port, slot, arg0 + 0x14E))
+        {
+            *(u32 *)(arg0 + 0x11C) += 1;
+            func_00253190__Fii(port, slot);
+        }
+        break;
+    case 0x47:
+        if (func_00253190__Fii(port, slot) == 1) *(u32 *)(arg0 + 0x11C) -= 1;
+        if (func_00253190__Fii(port, slot) == 0) *(u32 *)(arg0 + 0x11C) += 1;
+        break;
+    case 0x48:
+        if (func_00253940__Fii(port, slot) == 1) *(u32 *)(arg0 + 0x11C) = 0x4C;
+        else *(u32 *)(arg0 + 0x11C) = 0x63;
+        break;
+    case 0x4C:
+        if (func_002539A0__Fii(port, slot) == 1) *(u32 *)(arg0 + 0x11C) += 1;
+        break;
+    case 0x4D:
+        if (func_00253190__Fii(port, slot) == 1) *(u32 *)(arg0 + 0x11C) -= 1;
+        if (func_00253190__Fii(port, slot) == 0) { *(u32 *)(arg0 + 0x11C) = 0x63; *(int *)(arg0 + 0x124) = 3; }
+        break;
+    }
+
+    if (state != 6 && state != 2)
+    {
+        if (arg1) *arg1 = *(int *)(arg0 + 0x100);
+        if (arg2) *arg2 = 0;
+        if (arg3) *arg3 = 0;
+        if (arg4) *arg4 = 0;
+        if (arg5) *arg5 = 0;
+        return 0;
+    }
+    if (*(int *)(arg0 + 0x124) > 0)
+    {
+        *(int *)(arg0 + 0x10C) = *(int *)(arg0 + 0x100);
+        if (!func_00252FF8__FiiPv(port, slot, rdata))
+            return 0;
+        u16 btns = (u16)(~((rdata[2] << 8) | rdata[3]));
+        u16 prev = *(u16 *)(arg0 + 0x118);
+        *(u16 *)(arg0 + 0x118) = btns;
+        *(int *)(arg0 + 0x108) ^= (btns & (u16)(~prev));
+        *(int *)(arg0 + 0x104) |= btns;
+        *(int *)(arg0 + 0x100) = btns;
+    }
+    if (*(int *)(arg0 + 0x124) >= 2)
+    {
+        s8 r0 = (s8)(rdata[4] - 0x80);
+        s8 r1 = (s8)(rdata[5] - 0x80);
+        s8 l0 = (s8)(rdata[6] - 0x80);
+        s8 l1 = (s8)(rdata[7] - 0x80);
+        int dz = *(int *)(arg0 + 0x128);
+        *(s16 *)(arg0 + 0x134) = (s16)(l0 - (s8)arg0[0x130]);
+        *(s16 *)(arg0 + 0x136) = (s16)(l1 - (s8)arg0[0x131]);
+        *(s16 *)(arg0 + 0x138) = (s16)(r0 - (s8)arg0[0x132]);
+        *(s16 *)(arg0 + 0x13A) = (s16)(r1 - (s8)arg0[0x133]);
+        arg0[0x130] = (char)l0; arg0[0x131] = (char)l1; arg0[0x132] = (char)r0; arg0[0x133] = (char)r1;
+        lx = ((l0 < 0 ? -l0 : l0) < dz) ? 0 : l0;
+        ly = ((l1 < 0 ? -l1 : l1) < dz) ? 0 : l1;
+        rx = ((r0 < 0 ? -r0 : r0) < dz) ? 0 : r0;
+        ry = ((r1 < 0 ? -r1 : r1) < dz) ? 0 : r1;
+    }
+    if (arg1) *arg1 = *(int *)(arg0 + 0x100);
+    if (arg2) *arg2 = lx;
+    if (arg3) *arg3 = ly;
+    if (arg4) *arg4 = rx;
+    if (arg5) *arg5 = ry;
+    if (rdata[0] == 0 && *(int *)(arg0 + 0x124) == 3)
+    {
+        for (int i = 0; i < 12; i++)
+        {
+            if (arg7) arg7[i] = (s16)(rdata[8 + i] - (u8)arg0[0x13C + i]);
+            if (arg6) arg6[i] = rdata[8 + i];
+            arg0[0x13C + i] = (char)rdata[8 + i];
+        }
+    }
+    *(int *)(arg0 + 0x120) = rdata[1];
+    return *(int *)(arg0 + 0x124);
+}
 #endif

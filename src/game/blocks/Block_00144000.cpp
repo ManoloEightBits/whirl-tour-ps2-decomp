@@ -1188,4 +1188,261 @@ void GetActorsCenter1479E0(UnkGroup1479E0 *arg0, Vec3f *out)
     out->y = sum.y * scale;
     out->z = sum.z * scale;
 }
+
+extern "C" {
+void AddToDrawList150FD0__FiPvN21(int, void *, void *, void *);
+void DrawListAddActBody14CCF0__FPv(void *);
+int GetField8__7ActBody(int);
+u32 Return10_14C920__Fv(int);
+void func_00147AC8__FPc(void *);
+int func_0014C900__FPi(int);
+int func_0014C908__Fi(int);
+int func_0014C928__Fii(int, int);
+u8 *func_0014CAE8__Fi(int);
+void func_001982D0__Fii(int, void *);
+void glColor4f(f32, f32, f32, f32);
+void glEnd();
+void glVertex3f(f32, f32, f32);
+int rand();
+int sprintf(char *, const char *, ...);
+u32 strlen(const char *);
+extern char data_0025E6A0[];
+extern char data_00289380[];
+extern char data_00289388[];
+extern char data_00289390[];
+extern char data_002893A8[];
+extern char data_002893B8[];
+extern char data_002893D8[];
+extern char data_002893E8[];
+extern char data_00289400[];
+extern char data_00289410[];
+extern char data_00289420[];
+extern char data_00289428[];
+extern char func_00193100__FP7UnkNode[];
+}
+
+extern "C" void UpdateLunAct146CA8(char *arg0);
+
+static void DrawScene147BB0(char *arg0, int withActors)
+{
+    func_00147AC8__FPc(arg0);
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
+        DrawListAddActBody14CCF0__FPv(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xCC), i));
+    if (withActors)
+    {
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC4)); i++)
+        {
+            char *act = (char *)*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC4), i);
+            void *p50 = GetPtr50__7ActBody(*(void **)(act + 8));
+            AddToDrawList150FD0__FiPvN21(0x8000, (void *)UpdateLunAct146CA8, act, p50);
+            AddToDrawList150FD0__FiPvN21(1, func_00193100__FP7UnkNode, *(void **)(act + 0x28), p50);
+            AddToDrawList150FD0__FiPvN21(1, func_00193100__FP7UnkNode, *(void **)(act + 0x2C), p50);
+            AddToDrawList150FD0__FiPvN21(1, func_00193100__FP7UnkNode, *(void **)(act + 0x30), p50);
+        }
+    }
+}
+
+extern "C" void func_00147BB0(char *arg0) __asm__("data_00147BB0");
+extern "C" void func_00147BB0(char *arg0)
+{
+    char buf[0x40];
+    rand(); rand(); rand();
+    func_001982D0__Fii(*(int *)(*(char **)(arg0 + 0x98) + 0x1C), *(void **)(arg0 + 0x9C));
+    switch (*(int *)(arg0 + 0x94))
+    {
+    case 0x200:
+        DrawScene147BB0(arg0, 1);
+        return;
+    case 0x580:
+    {
+        f32 t = *(f32 *)(arg0 + 0xD4);
+        char *cam = *(char **)(arg0 + 0x9C);
+        *(int *)cam = 2;
+        *(f32 *)(cam + 4) = 0.0f; *(f32 *)(cam + 8) = 0.0f; *(f32 *)(cam + 0xC) = 0.0f;
+        *(f32 *)(cam + 0x10) = Sin1B1910(t) * 3.0f - 20.0f;
+        *(f32 *)(cam + 0x14) = Sin1B1910(t * 0.33f) * 3.5f;
+        *(f32 *)(cam + 0x18) = Cos1B19E8(t) * 3.0f;
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
+            DrawListAddActBody14CCF0__FPv(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xCC), i));
+        DrawBegin19A640();
+        char *txt = *(char **)(arg0 + 0xA4);
+        *(f32 *)(txt + 0x1C) = 0.65f; *(f32 *)(txt + 0x20) = 0.65f; *(f32 *)(txt + 0x24) = 1.0f;
+        *(int *)(txt + 0x28) = 0x80808080;
+        *(int *)txt = (*(int *)txt & ~0xFF) | 0x22;
+        if (*(int *)(arg0 + 0xD0))
+        {
+            *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 160.0f; *(f32 *)(txt + 0xC) = 0.0f;
+            *(char **)(txt + 0x30) = data_00289390;
+            DrawText19B758(txt);
+        }
+        char *menu = *(char **)(arg0 + 0xD8);
+        *(char **)(txt + 0x30) = buf;
+        f32 y = 310.0f;
+        for (int i = 0; i < *(int *)(menu + 0xC); i++)
+        {
+            *(int *)(txt + 0x28) = (i == *(int *)(menu + 8)) ? 0x80808080 : 0x26808080;
+            char *item = *(char **)(menu + 0x10) + i * 0x10;
+            if (*(int *)item & 1)
+                sprintf(buf, data_00289380, ((char **)data_0025E6A0)[*(int *)(item + 4)], *(int *)(item + 0xC));
+            else
+                sprintf(buf, data_00289388, ((char **)data_0025E6A0)[*(int *)(item + 4)]);
+            *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = y; *(f32 *)(txt + 0xC) = 0.0f;
+            y -= 45.0f;
+            DrawText19B758(txt);
+        }
+        DrawEnd19A6B0();
+        break;
+    }
+    case 0x600:
+    {
+        DrawScene147BB0(arg0, 1);
+        DrawBegin19A640();
+        glEnable(0xBE2); glBlendFunc(0x302, 0x303); glBegin(5);
+        glColor4f(0.0f, 0.0f, 0.0f, 0.75f);
+        glVertex3f(0.0f, 0.0f, 0.0f); glVertex3f(1000.0f, 0.0f, 0.0f);
+        glVertex3f(0.0f, 1000.0f, 0.0f); glVertex3f(1000.0f, 1000.0f, 0.0f);
+        glEnd();
+        char *txt = *(char **)(arg0 + 0xA4);
+        *(f32 *)(txt + 0x1C) = 0.65f; *(f32 *)(txt + 0x20) = 0.65f; *(f32 *)(txt + 0x24) = 1.0f;
+        *(int *)(txt + 0x28) = 0x80808080;
+        *(int *)txt = (*(int *)txt & ~0xFF) | 0x22;
+        *(char **)(txt + 0x30) = buf;
+        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 800.0f; *(f32 *)(txt + 0xC) = 0.0f;
+        sprintf(buf, data_002893A8); DrawText19B758(txt);
+        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 700.0f; *(f32 *)(txt + 0xC) = 0.0f;
+        sprintf(buf, data_002893B8, GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC8))); DrawText19B758(txt);
+        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 600.0f; *(f32 *)(txt + 0xC) = 0.0f;
+        sprintf(buf, data_002893D8); DrawText19B758(txt);
+        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 550.0f; *(f32 *)(txt + 0xC) = 0.0f;
+        sprintf(buf, data_002893E8); DrawText19B758(txt);
+        if (*(int *)(arg0 + 0xD0))
+        {
+            *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 160.0f; *(f32 *)(txt + 0xC) = 0.0f;
+            sprintf(buf, data_00289390); DrawText19B758(txt);
+        }
+        DrawEnd19A6B0();
+        break;
+    }
+    case 0x700:
+    {
+        DrawScene147BB0(arg0, 1);
+        DrawBegin19A640();
+        glEnable(0xBE2); glBlendFunc(0x302, 0x303); glBegin(5);
+        glColor4f(0.0f, 0.0f, 0.0f, 0.75f);
+        glVertex3f(0.0f, 0.0f, 0.0f); glVertex3f(1000.0f, 0.0f, 0.0f);
+        glVertex3f(0.0f, 1000.0f, 0.0f); glVertex3f(1000.0f, 1000.0f, 0.0f);
+        glEnd();
+        char *txt = *(char **)(arg0 + 0xA4);
+        *(f32 *)(txt + 0x1C) = 0.65f; *(f32 *)(txt + 0x20) = 0.65f; *(f32 *)(txt + 0x24) = 1.0f;
+        *(int *)(txt + 0x28) = 0x80808080;
+        *(int *)txt = (*(int *)txt & ~0xFF) | 0x22;
+        *(char **)(txt + 0x30) = buf;
+        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 800.0f; *(f32 *)(txt + 0xC) = 0.0f;
+        sprintf(buf, data_00289388, *(int *)(arg0 + 0xB4) ? data_00289400 : data_00289410);
+        DrawText19B758(txt);
+        if (*(int *)(arg0 + 0xD0))
+        {
+            *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 160.0f; *(f32 *)(txt + 0xC) = 0.0f;
+            sprintf(buf, data_00289390); DrawText19B758(txt);
+        }
+        int tbl = *(int *)(arg0 + 0xDC + (*(int *)(arg0 + 0xAC) - 1) * 4);
+        f32 y = 700.0f, g = 1.0f;
+        for (u32 i = 0; i < Return10_14C920__Fv(tbl); i++)
+        {
+            int e = func_0014C928__Fii(tbl, i);
+            *(int *)(txt + 0x28) = (i == 0) ? 0x80808080 : (0x80000000 | ((int)(0.2f * 128.0f) << 16) | ((int)(g * 128.0f) << 8) | (int)(1.0f * 128.0f));
+            *(int *)txt = (*(int *)txt & ~0xFF) | 0x20;
+            sprintf(buf, data_00289388, func_0014C908__Fi(e));
+            *(f32 *)(txt + 4) = 300.0f; *(f32 *)(txt + 8) = y; *(f32 *)(txt + 0xC) = 0.0f;
+            DrawText19B758(txt);
+            *(int *)txt = (*(int *)txt & ~0xFF) | 0x21;
+            sprintf(buf, data_00289420, func_0014C900__FPi(e));
+            *(f32 *)(txt + 4) = 700.0f; *(f32 *)(txt + 8) = y; *(f32 *)(txt + 0xC) = 0.0f;
+            DrawText19B758(txt);
+            g -= 0.080000006f;
+            y -= 45.0f;
+        }
+        *(int *)txt &= ~0xFF;
+        DrawEnd19A6B0();
+        break;
+    }
+    case 0x800:
+    {
+        DrawScene147BB0(arg0, 1);
+        DrawBegin19A640();
+        glEnable(0xBE2); glBlendFunc(0x302, 0x303); glBegin(5);
+        glColor4f(0.0f, 0.0f, 0.0f, 0.75f);
+        glVertex3f(0.0f, 0.0f, 0.0f); glVertex3f(1000.0f, 0.0f, 0.0f);
+        glVertex3f(0.0f, 1000.0f, 0.0f); glVertex3f(1000.0f, 1000.0f, 0.0f);
+        glEnd();
+        char *txt = *(char **)(arg0 + 0xA4);
+        *(f32 *)(txt + 0x1C) = 0.65f; *(f32 *)(txt + 0x20) = 0.65f; *(f32 *)(txt + 0x24) = 1.0f;
+        *(int *)(txt + 0x28) = 0x80808080;
+        *(int *)txt = (*(int *)txt & ~0xFF) | 0x22;
+        *(char **)(txt + 0x30) = buf;
+        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 800.0f; *(f32 *)(txt + 0xC) = 0.0f;
+        sprintf(buf, data_00289428); DrawText19B758(txt);
+        if (*(int *)(arg0 + 0xD0))
+        {
+            *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 160.0f; *(f32 *)(txt + 0xC) = 0.0f;
+            sprintf(buf, data_00289390); DrawText19B758(txt);
+        }
+        *(f32 *)(txt + 0x1C) = 1.3f; *(f32 *)(txt + 0x20) = 1.3f; *(f32 *)(txt + 0x24) = 1.0f;
+        int tbl = *(int *)(arg0 + 0xDC + (*(int *)(arg0 + 0xAC) - 1) * 4);
+        u8 *name = func_0014CAE8__Fi(tbl);
+        int cur = GetField8__7ActBody(tbl);
+        u32 len = strlen((const char *)name);
+        for (u32 i = 0; i < len; i++)
+        {
+            buf[0] = name[i]; buf[1] = 0;
+            *(int *)(txt + 0x28) = (i == (u32)cur) ? 0x80008080 : 0x80808080;
+            *(f32 *)(txt + 4) = (500.0f - (f32)len * 50.0f) + 50.0f + (f32)i * 100.0f;
+            *(f32 *)(txt + 8) = 500.0f; *(f32 *)(txt + 0xC) = 0.0f;
+            DrawText19B758(txt);
+        }
+        *(f32 *)(txt + 0x1C) = 0.65f; *(f32 *)(txt + 0x20) = 0.65f; *(f32 *)(txt + 0x24) = 1.0f;
+        DrawEnd19A6B0();
+        break;
+    }
+    }
+}
+
+extern "C" {
+extern char data_00289258[];
+extern char data_00289268[];
+extern char data_00289278[];
+extern char data_00289288[];
+extern char data_002892B0[];
+}
+
+extern "C" void UpdateLunAct146CA8(char *arg0)
+{
+    char buf[0x40];
+    DrawBegin19A640();
+    char *txt = *(char **)(arg0 + 0xC);
+    *(f32 *)(txt + 0x1C) = 0.65f; *(f32 *)(txt + 0x20) = 0.65f; *(f32 *)(txt + 0x24) = 1.0f;
+    *(int *)txt = (*(int *)txt & ~0xFF) | 0x20;
+    *(char **)(txt + 0x30) = buf;
+    sprintf(buf, data_00289258, (int)(*(f32 *)(arg0 + 0x24) * 100.0f));
+    *(int *)(txt + 0x28) = ((int)(*(f32 *)(arg0 + 0xD0) * 4.0f) & 1) ? 0x80198080 : 0x80666666;
+    *(f32 *)(txt + 4) = 50.0f; *(f32 *)(txt + 8) = 170.0f; *(f32 *)(txt + 0xC) = 0.0f;
+    DrawText19B758(txt);
+    sprintf(buf, data_00289268, (int)(*(f32 *)(arg0 + 0x20) * 100.0f));
+    *(int *)(txt + 0x28) = ((int)(*(f32 *)(arg0 + 0xCC) * 16.0f) & 1) ? 0x80191980 : 0x80666666;
+    *(f32 *)(txt + 4) = 50.0f; *(f32 *)(txt + 8) = 120.0f; *(f32 *)(txt + 0xC) = 0.0f;
+    DrawText19B758(txt);
+    sprintf(buf, data_00289278, *(int *)(arg0 + 0x40), *(int *)(arg0 + 0x44));
+    *(int *)(txt + 0x28) = ((int)(*(f32 *)(arg0 + 0xC8) * 4.0f) & 1) ? 0x80802619 : 0x80666666;
+    *(f32 *)(txt + 4) = 50.0f; *(f32 *)(txt + 8) = 70.0f; *(f32 *)(txt + 0xC) = 0.0f;
+    DrawText19B758(txt);
+    *(int *)txt = (*(int *)txt & ~0xFF) | 1;
+    sprintf(buf, data_00289288, *(int *)(arg0 + 0x1C));
+    *(f32 *)(txt + 4) = 950.0f; *(f32 *)(txt + 8) = 950.0f; *(f32 *)(txt + 0xC) = 0.0f;
+    DrawText19B758(txt);
+    *(int *)txt &= ~0xFF;
+    sprintf(buf, data_002892B0, *(int *)(arg0 + 0x18));
+    *(f32 *)(txt + 4) = 50.0f; *(f32 *)(txt + 8) = 950.0f; *(f32 *)(txt + 0xC) = 0.0f;
+    DrawText19B758(txt);
+    DrawEnd19A6B0();
+}
 #endif

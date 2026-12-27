@@ -574,3 +574,245 @@ void *CreatePlayer122790(int number, char *actor, int arg2, UnkCopy1232C0 *model
     }
     return player;
 }
+
+#ifdef NON_MATCHING
+extern "C" {
+void AddAdrenaline__6Playerf(void *, f32);
+f32 ConsumeAdrenaline__6Playerf(void *, f32);
+f32 FastAtan2_1B1048__Fff(f32, f32);
+int GetField18__7Scooter(int);
+f32 GetField28__9ObjCamera(int);
+f32 GetField2C__9ObjCamera(int);
+f32 GetMaxConstant1000__6Player(void *);
+void *GetPtr194__7Scooter(int);
+f32 *GetPtr84__7Scooter(int);
+int GetScooterState17E4B8__7Scooter(int);
+f32 GetStatFactor__6Player(void *);
+int IsBoostInactive__6Player(void *);
+int IsBoostUnavailable__6Player(void *);
+int IsRaceLevel155828__Fv();
+void QuatToMat1B3B48__FP7Mat4x4fPCf(f32 *, const void *);
+void SetField28__9ObjCameraf(int, f32);
+void SetField2C__9ObjCameraf(int, f32);
+f32 fmodf(f32, f32);
+void func_0011F408__FP12UnkObj11F408iPC7Mat4x4fPC12Vec3f_11F408if(int, int, void *, f32 *, void *, f32);
+void func_00123488__6PlayerP5Vec3ff(void *, void *, f32);
+f32 *func_00170E28__FP5Vec3f(void *);
+int func_00170F50__FPf(void *);
+void func_0017D6D0__FP7Scooterf(int, f32);
+f32 sqrtf(f32);
+extern char *data_002659C4;
+extern char *gGameCtx262250;
+}
+
+extern "C" void func_00121B88(char *arg0, f32 dt)
+{
+    if (dt != 0.0f)
+    {
+        int sc = *(int *)(arg0 + 0x2C);
+        if (func_00170F50__FPf(GetPtr78__7Scooter(sc)))
+            *(int *)(arg0 + 0xD8) = 1;
+        if (*(int *)(arg0 + 0xD8))
+        {
+            *(int *)(arg0 + 0xD8) = 0;
+            f32 *pt = func_00170E28__FP5Vec3f(GetPtr78__7Scooter(sc));
+            if (pt)
+            {
+                f32 mat[16];
+                QuatToMat1B3B48__FP7Mat4x4fPCf(mat, pt + 3);
+                func_00123488__6PlayerP5Vec3ff(arg0, pt, FastAtan2_1B1048__Fff(mat[8], mat[10]));
+            }
+        }
+        func_0017D6D0__FP7Scooterf(sc, dt);
+        f32 t1c = *(f32 *)(arg0 + 0x1C) - dt;
+        *(f32 *)(arg0 + 0x1C) = (t1c > 0.0f) ? t1c : 0.0f;
+        int st = GetScooterState17E4B8__7Scooter(sc);
+        if (*(int *)(gGameCtx262250 + 0x18) == 1 && (st == 5 || st == 0xA || st == 0xD || st == 7))
+        {
+            f32 *vel = GetPtr84__7Scooter(sc);
+            f32 *dir = (vel[0] * vel[0] + vel[1] * vel[1] + vel[2] * vel[2] > 1.0f) ? vel : (GetPtr130__7Scooter(sc) + 8);
+            f32 dx = dir[0], dz = dir[2];
+            f32 len = sqrtf(dx * dx + dz * dz);
+            if (len > 0.00001f)
+            {
+                f32 inv = 1.0f / len;
+                dx *= inv; dz *= inv;
+            }
+            f32 *fwd = (f32 *)GetPtr194__7Scooter(sc);
+            int back = (fwd[0] * dx + fwd[2] * dz < -0.4f);
+            if (back && *(f32 *)(arg0 + 0xCC) < 0.5f)
+                *(f32 *)(arg0 + 0xCC) += dt;
+            else if (!*(u8 *)(arg0 + 0xD0) || *(f32 *)(arg0 + 0xCC) <= 0.0f)
+            {
+                *(f32 *)(arg0 + 0xCC) = 0.0f;
+                *(u8 *)(arg0 + 0xD0) = 0;
+            }
+            else
+                *(f32 *)(arg0 + 0xCC) -= dt * 5.0f;
+            if (*(f32 *)(arg0 + 0xCC) > 0.5f && !*(u8 *)(arg0 + 0xD0))
+            {
+                *(u8 *)(arg0 + 0xD0) = 1;
+                *(u8 *)(arg0 + 0xD1) += 1;
+            }
+        }
+        if (*(int *)(arg0 + 0x40) == -1 && *(int *)(arg0 + 0x24) == 1)
+            *(int *)(arg0 + 0x24) = 0;
+        char *opp = *(char **)(arg0 + 0x38);
+        if (opp && IsRaceLevel155828__Fv())
+        {
+            f32 *pOpp = GetPtr78__7Scooter(*(int *)(opp + 0x2C));
+            f32 *pMe = GetPtr78__7Scooter(sc);
+            f32 dx = pOpp[0] - pMe[0], dy = pOpp[1] - pMe[1], dz = pOpp[2] - pMe[2];
+            f32 *m = GetPtr130__7Scooter(sc) + 8;
+            f32 dot = m[0] * (-dz) + m[1] * dy + m[2] * dx;
+            if (sqrtf(dx * dx + dy * dy + dz * dz) <= 5.0f)
+            {
+                if (GetStatFactor__6Player(arg0) > 0.0f &&
+                    ((IsBoostInactive__6Player(arg0) && dot >= 0.0f) || (IsBoostUnavailable__6Player(arg0) && dot <= 0.0f)))
+                {
+                    f32 mx = GetMaxConstant1000__6Player(arg0);
+                    AddAdrenaline__6Playerf(arg0, ConsumeAdrenaline__6Playerf(opp, mx * GetStatFactor__6Player(arg0) * dt));
+                }
+                else if (GetStatFactor__6Player(opp) <= 0.0f)
+                    ConsumeAdrenaline__6Playerf(opp, GetMaxConstant1000__6Player(opp) * dt);
+            }
+        }
+    }
+    if ((*(int *)(*(char **)(arg0 + 0x30) + 0x1C) & 0x04000000))
+    {
+        *(f32 *)(arg0 + 0x1C) = 5.0f;
+        int m = (*(int *)(arg0 + 0x24) + 1) % 2;
+        *(int *)(arg0 + 0x24) = m;
+        if (m == 1)
+        {
+            int next = *(int *)(arg0 + 0x58);
+            if (next == -1)
+            {
+                *(int *)(arg0 + 0x40) = -1;
+                *(int *)(arg0 + 0x24) = 0;
+            }
+            else if (*(f32 *)(arg0 + 0x68) < *(f32 *)(arg0 + 0x50) || *(int *)(arg0 + 0x40) == -1)
+            {
+                for (int i = 0; i < 6; i++)
+                    ((int *)(arg0 + 0x40))[i] = ((int *)(arg0 + 0x58))[i];
+            }
+        }
+    }
+    if (*(u8 *)(data_002659C4 + 0x5D) & 4)
+        *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) + 1) % 3;
+    int cam = *(int *)(arg0 + 0x28);
+    if (cam)
+    {
+        int sc = *(int *)(arg0 + 0x2C);
+        int flags = (GetField18__7Scooter(sc) >> 7) & 1;
+        if (GetField18__7Scooter(sc) & 0x800)
+            flags |= 0x80;
+        f32 t18 = *(f32 *)(arg0 + 0x18) - dt;
+        if (t18 < 0.0f) t18 = 0.0f;
+        else if (t18 > 2.0f) t18 = 2.0f;
+        *(f32 *)(arg0 + 0x18) = t18;
+        if (t18 != 0.0f)
+            flags |= 0x100;
+        char *pad = *(char **)(arg0 + 0x30);
+        f32 yaw = dt * (*(f32 *)(pad + 0x78) * 3.0f);
+        f32 pitch = dt * (*(f32 *)(pad + 0x84) * 3.0f);
+        if (yaw != 0.0f || pitch != 0.0f)
+        {
+            flags |= 0x100;
+            *(f32 *)(arg0 + 0x18) = 2.0f;
+        }
+        if (flags & 0x100)
+        {
+            f32 ny = fmodf(GetField28__9ObjCamera(cam) + yaw + 6.2831855f, 6.2831855f);
+            f32 np = GetField2C__9ObjCamera(cam) + pitch;
+            if (np < 0.1f) np = 0.1f;
+            else if (np > 1.9420351f) np = 1.9420351f;
+            SetField28__9ObjCameraf(cam, ny);
+            SetField2C__9ObjCameraf(cam, np);
+        }
+        switch (*(int *)(arg0 + 0x20))
+        {
+        case 2: flags |= 8; break;
+        case 1: flags |= 0x10; break;
+        case 0:
+            if (*(int *)(arg0 + 0x24) == 1) flags |= 0x40;
+            else { *(int *)(arg0 + 0x24) = 0; flags |= 4; }
+            break;
+        }
+        if (GetScooterState17E4B8__7Scooter(sc) == 0xC || *(u8 *)(arg0 + 0xD3))
+            flags |= 0x200;
+        func_0011F408__FP12UnkObj11F408iPC7Mat4x4fPC12Vec3f_11F408if(cam, flags, GetPtr130__7Scooter(sc), GetPtr84__7Scooter(sc), arg0 + 0x44, dt);
+    }
+}
+
+extern "C" {
+void DrawBegin19A640__Fv();
+void DrawEnd19A6B0__Fv();
+void DrawFillBox137838__FPCcifffffffffffff(int, int, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void DrawText19B758__FPv(void *);
+const char *GetText151D40__FUs(u16);
+void func_00172EE8(int, int);
+int sprintf(char *, const char *, ...);
+extern char data_00284D00[];
+extern char data_00284D10[];
+}
+
+extern "C" void func_001223A0(char *arg0)
+{
+    func_00172EE8(*(int *)(arg0 + 0x2C), *(int *)(arg0 + 0x34));
+    DrawBegin19A640__Fv();
+    char *ctx = (char *)gGameCtx262250;
+    if (*(int *)(ctx + 0x18) == 1 && !*(u8 *)(arg0 + 0xD3))
+    {
+        f32 x = (*(int *)ctx != 5 && *(int *)(ctx + 0x1C) != 1 && *(int *)(arg0 + 0x34) == 0) ? 100.0f : 800.0f;
+        char *txt = *(char **)(arg0 + 0xDC);
+        *(int *)(txt + 0x28) = 0x80808080;
+        *(int *)txt = (*(int *)txt | 0x10) & ~0x20;
+        *(f32 *)(txt + 0x1C) = 2.0f; *(f32 *)(txt + 0x20) = 2.0f; *(f32 *)(txt + 0x24) = 1.0f;
+        *(f32 *)(txt + 4) = x; *(f32 *)(txt + 8) = 800.0f; *(f32 *)(txt + 0xC) = 0.0f;
+        int ids[3];
+        for (int i = 0; i < 3; i++)
+            ids[i] = ((int *)data_00284D00)[i];
+        char buf[0x40];
+        sprintf(buf, data_00284D10, *(int *)(arg0 + 0xD4) + 1);
+        *(char **)(txt + 0x30) = buf;
+        DrawText19B758__FPv(txt);
+        txt = *(char **)(arg0 + 0xDC);
+        *(f32 *)(txt + 4) = x + *(f32 *)(txt + 0x34);
+        *(f32 *)(txt + 8) = 800.0f; *(f32 *)(txt + 0xC) = 0.0f;
+        *(f32 *)(txt + 0x1C) = 1.0f; *(f32 *)(txt + 0x20) = 1.0f; *(f32 *)(txt + 0x24) = 1.0f;
+        *(const char **)(txt + 0x30) = GetText151D40__FUs((u16)ids[*(int *)(arg0 + 0xD4)]);
+        DrawText19B758__FPv(txt);
+    }
+    if (*(int *)(arg0 + 0x24) == 1)
+    {
+        char *txt = *(char **)(arg0 + 0xDC);
+        *(int *)(txt + 0x28) = 0x80808080;
+        *(int *)txt |= 0x10;
+        *(f32 *)(txt + 0x1C) = 0.6f; *(f32 *)(txt + 0x20) = 0.6f; *(f32 *)(txt + 0x24) = 1.0f;
+        *(f32 *)(txt + 4) = 50.0f; *(f32 *)(txt + 8) = 715.0f; *(f32 *)(txt + 0xC) = 0.0f;
+        *(const char **)(txt + 0x30) = GetText151D40__FUs(0x89U);
+        DrawText19B758__FPv(txt);
+        DrawFillBox137838__FPCcifffffffffffff(0, 0, 50.0f, 700.0f, 150.0f, 15.0f, *(f32 *)(arg0 + 0x54), 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 30.0f);
+    }
+    if (*(u8 *)(arg0 + 0xD0))
+    {
+        char *txt = *(char **)(arg0 + 0xDC);
+        *(int *)(txt + 0x28) = 0xFF;
+        *(char *)(txt + 0x29) = 0; *(char *)(txt + 0x2A) = 0; *(char *)(txt + 0x2B) = (char)0x80;
+        *(int *)txt |= 0x22;
+        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 500.0f; *(f32 *)(txt + 0xC) = 0.0f;
+        u8 v = *(u8 *)(arg0 + 0xD1);
+        u16 id;
+        f32 sc;
+        if (v < 5U) { id = 0x1CD; sc = 2.0f; }
+        else if (v < 10U) { id = 0x1CE; sc = 1.4f; }
+        else if (v < 20U) { id = 0x1CF; sc = 1.3f; }
+        else { id = 0x1D0; sc = 1.3f; }
+        *(f32 *)(txt + 0x1C) = sc; *(f32 *)(txt + 0x20) = sc; *(f32 *)(txt + 0x24) = sc;
+        *(const char **)(txt + 0x30) = GetText151D40__FUs(id);
+        DrawText19B758__FPv(txt);
+    }
+    DrawEnd19A6B0__Fv();
+}
+#endif

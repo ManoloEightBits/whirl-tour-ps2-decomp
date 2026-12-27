@@ -2,6 +2,7 @@
 #include "common/libc.h"
 #include "game/FEScreen.h"
 #include "game/GL.h"
+#include "game/Parser.h"
 
 // Functions of 0x00164000..0x00167FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -989,5 +990,234 @@ void WriteTrailPoint166A28(UnkTrail166A28 *arg0, Vec3f *pos, int index)
     arg0->mTexCoords10[quad + 1] = v;
     *(f32 *)(second + (int)arg0->mTexCoords10) = 1.0f;
     ((f32 *)(second + (int)arg0->mTexCoords10))[1] = v;
+}
+#endif
+
+struct UnkLightning167188
+{
+    u32 mTextureCrc00;
+    f32 mSegWidthMax04;
+    f32 mSegWidthMin08;
+    f32 mGrowthSpeed0C;
+    f32 mLength10;
+    f32 mGrowthAdd14;
+    f32 mShrinkSpeed18;
+    f32 mJitterUpDn1C;
+    f32 mJitterLfRt20;
+    f32 mJitterWidth24;
+    f32 mLife28;
+    f32 mUpDnToLfRtPercent2C;
+    s16 mFadeSpeed30;
+    u8 mSegMax32;
+    u8 mFlags33;
+    s8 mR34;
+    s8 mG35;
+    s8 mB36;
+    s8 mA37;
+};
+
+signed char *strstr(signed char *, signed char *); // 0x00232DF0
+u32 HashStringCRC32(const char *); // 0x001BA9B8
+int ReadInt4_1C3120(char *, char *, int *, int *, int *, int *); // 0x001C3120
+extern const UnkKeyword data_00262478[];
+
+#ifdef NON_MATCHING
+// 0x00167188: 159/275 diffs (switch sltiu vs slti, string hoisting out of loop).
+void ParseLightning167188(UnkParser *arg0, UnkLightning167188 *arg1, char *arg2)
+{
+    char settings[0x80];
+    char tex[0x80];
+    int segMax;
+    f32 growthAdd;
+    f32 growthSpeed;
+    f32 shrinkSpeed;
+    f32 updnToLfrt;
+    f32 segWidthMax;
+    f32 segWidthMin;
+    f32 jitterUpDn;
+    f32 jitterLfRt;
+    f32 jitterWidth;
+    f32 life;
+    f32 fadeTime;
+    f32 length;
+    int r, g, b, a;
+
+    arg0->ReadString1C2C78("name", arg2);
+    func_001677E8((char *)arg1);
+    if (arg0->ReadString1C2C78("settings", settings) != 0)
+    {
+        if (strstr((signed char *)settings, (signed char *)"jitter") != 0)
+            arg1->mFlags33 |= 1;
+        if (strstr((signed char *)settings, (signed char *)"jitterend") != 0)
+            arg1->mFlags33 |= 2;
+        if (strstr((signed char *)settings, (signed char *)"travel") != 0)
+            arg1->mFlags33 |= 4;
+        if (strstr((signed char *)settings, (signed char *)"fade") != 0)
+            arg1->mFlags33 |= 0x10;
+        if (strstr((signed char *)settings, (signed char *)"arcshape") != 0)
+            arg1->mFlags33 |= 0x20;
+    }
+    if (arg0->ReadString1C2C78("texture", tex) != 0)
+        arg1->mTextureCrc00 = HashStringCRC32(tex);
+    int done = 0;
+    while (arg0->mEof102C == 0 && done == 0)
+    {
+        arg0->NextKeyword1C1D28(data_00262478);
+        switch (arg0->mToken14)
+        {
+        case 4:
+            done = 1;
+            break;
+        case 2:
+            if (arg0->ReadInt1C2D90("segmentmax", (u8 *)&segMax) != 0 && segMax > 0)
+                arg1->mSegMax32 = (u8)(segMax + 1);
+            if (arg0->ReadFloat1C3270("growthadd", &growthAdd) != 0)
+                arg1->mGrowthAdd14 = growthAdd;
+            if (arg0->ReadFloat1C3270("growthspeed", &growthSpeed) != 0)
+                arg1->mGrowthSpeed0C = growthSpeed;
+            if (arg0->ReadFloat1C3270("shrinkspeed", &shrinkSpeed) != 0)
+                arg1->mShrinkSpeed18 = shrinkSpeed;
+            if (arg0->ReadFloat1C3270("updntolfrtpercent", &updnToLfrt) != 0)
+                arg1->mUpDnToLfRtPercent2C = updnToLfrt;
+            if (arg0->ReadFloat1C3270("segmentwidthmax", &segWidthMax) != 0)
+                arg1->mSegWidthMax04 = segWidthMax;
+            if (arg0->ReadFloat1C3270("segmentwidthmin", &segWidthMin) != 0)
+                arg1->mSegWidthMin08 = segWidthMin;
+            if (arg0->ReadFloat1C3270("jitterupdn", &jitterUpDn) != 0)
+                arg1->mJitterUpDn1C = jitterUpDn;
+            if (arg0->ReadFloat1C3270("jitterlfrt", &jitterLfRt) != 0)
+                arg1->mJitterLfRt20 = jitterLfRt;
+            if (arg0->ReadFloat1C3270("jitterwidth", &jitterWidth) != 0)
+                arg1->mJitterWidth24 = jitterWidth;
+            if (arg0->ReadFloat1C3270("life", &life) != 0)
+                arg1->mLife28 = life;
+            if (arg0->ReadFloat1C3270("fadetime", &fadeTime) != 0)
+            {
+                int v = 0;
+                if (fadeTime > 0.0f)
+                    v = (int)((1.0f / fadeTime) * 255.0f);
+                arg1->mFadeSpeed30 = (s16)v;
+            }
+            if (arg0->ReadFloat1C3270("length", &length) != 0)
+                arg1->mLength10 = length / (f32)(arg1->mSegMax32 - 1);
+            break;
+        case 3:
+            if (ReadInt4_1C3120((char *)arg0, "rgba", &r, &g, &b, &a) != 0)
+            {
+                arg1->mR34 = (s8)(r / 2);
+                arg1->mG35 = (s8)(g / 2);
+                arg1->mB36 = (s8)(b / 2);
+                arg1->mA37 = (s8)(a / 2);
+            }
+            break;
+        default:
+            arg0->SkipKeyword1C2C10();
+            break;
+        }
+    }
+}
+
+extern "C" int rand();
+
+extern "C" void func_00166CC8(void *arg0_, f32 fparg0)
+{
+    char *arg0 = (char *)arg0_;
+    int startOff = (*(u16 *)arg0 & 2) == 0;
+    int i = 1;
+    while (i < *(u8 *)(arg0 + 8) - startOff)
+    {
+        char *seg = *(char **)(arg0 + 0x24) + i * 0x38;
+        char *cfg = *(char **)(arg0 + 0x58);
+        f32 r0 = (f32)((rand() % 101) - 0x32) * (*(f32 *)(cfg + 0x20) * 0.02f) * fparg0;
+        *(f32 *)(seg + 8) += r0 * *(f32 *)(seg + 0x2C);
+        *(f32 *)(seg + 0xC) += r0 * *(f32 *)(seg + 0x30);
+        *(f32 *)(seg + 0x10) += r0 * *(f32 *)(seg + 0x34);
+        f32 r1 = (f32)((rand() % 101) - 0x32) * (*(f32 *)(cfg + 0x1C) * 0.02f) * fparg0;
+        *(f32 *)(seg + 8) += r1 * *(f32 *)(seg + 0x20);
+        *(f32 *)(seg + 0xC) += r1 * *(f32 *)(seg + 0x24);
+        *(f32 *)(seg + 0x10) += r1 * *(f32 *)(seg + 0x28);
+        f32 val = *(f32 *)seg + (f32)((rand() % 101) - 0x32) * (*(f32 *)(cfg + 0x24) * 0.02f) * fparg0;
+        f32 lo = *(f32 *)(cfg + 4), hi = *(f32 *)(cfg + 8);
+        if (val < hi)
+        {
+            if (val < lo) val = lo;
+        }
+        else
+        {
+            val = (lo < hi) ? hi : lo;
+        }
+        *(f32 *)seg = val;
+        f32 w = r1 + val;
+        f32 *v = (f32 *)(*(char **)(arg0 + 0xC) + (i + 2) * 0x18);
+        v[0] = *(f32 *)(seg + 8) + w * *(f32 *)(seg + 0x20);
+        v[1] = *(f32 *)(seg + 0xC) + w * *(f32 *)(seg + 0x24);
+        v[2] = *(f32 *)(seg + 0x10) + w * *(f32 *)(seg + 0x28);
+        v[3] = *(f32 *)(seg + 8) - w * *(f32 *)(seg + 0x20);
+        v[4] = *(f32 *)(seg + 0xC) - w * *(f32 *)(seg + 0x24);
+        v[5] = *(f32 *)(seg + 0x10) - w * *(f32 *)(seg + 0x28);
+        i = (i + 1) & 0xFF;
+    }
+}
+
+extern "C" {
+f32 Cos1B19E8__Ff(f32);
+f32 Sin1B1910__Ff(f32);
+void Vec3Normalize1B50D8__FP5Vec3f(f32 *);
+extern f32 data_002657F0[3];
+}
+
+extern "C" void func_00165828(char *arg0, f32 fparg0)
+{
+    *(f32 *)(arg0 + 0xC) += fparg0;
+    int total = *(int *)(arg0 + 0x14) * *(int *)(arg0 + 0x10);
+    for (int i = 0; i < total; i++)
+    {
+        char *v = *(char **)(arg0 + 0x18) + (i << 6);
+        f32 *p = (f32 *)(v + 0xC);
+        p[0] = *(f32 *)v; p[1] = *(f32 *)(v + 4); p[2] = *(f32 *)(v + 8);
+        f32 *n = (f32 *)(v + 0x18);
+        n[0] = 0.0f; n[1] = 1.0f; n[2] = 0.0f;
+        int nWaves = *(int *)(arg0 + 0x1C);
+        for (int w = 0; w < nWaves; w++)
+        {
+            char *wv = arg0 + 0x20 + w * 0x1C;
+            f32 kx = *(f32 *)wv, kz = *(f32 *)(wv + 4);
+            f32 ph = (kx * *(f32 *)v + kz * *(f32 *)(v + 8)) - *(f32 *)(wv + 0x14) * *(f32 *)(arg0 + 0xC) + *(f32 *)(wv + 0x18);
+            f32 s = Sin1B1910__Ff(ph);
+            f32 amp = *(f32 *)(wv + 0x10);
+            p[0] -= *(f32 *)(wv + 8) * amp * s;
+            p[1] += amp * Cos1B19E8__Ff(ph);
+            p[2] -= *(f32 *)(wv + 0xC) * amp * s;
+            n[0] += amp * kx * s;
+            n[2] += amp * kz * s;
+        }
+        Vec3Normalize1B50D8__FP5Vec3f(n);
+        f32 eye[3] = { data_002657F0[0] - p[0], data_002657F0[1] - p[1], data_002657F0[2] - p[2] };
+        Vec3Normalize1B50D8__FP5Vec3f(eye);
+        f32 ndv = n[0] * eye[0] + n[1] * eye[1] + n[2] * eye[2];
+        f32 t2 = 2.0f * ndv;
+        f32 rx = n[0] * t2 - eye[0];
+        f32 rz = n[2] * t2 - eye[2];
+        f32 g2 = ndv * ndv + 1.7768888f - 1.0f;
+        f32 gmn = g2 - ndv;
+        f32 gpn = g2 + ndv;
+        f32 f1 = ndv * gpn - 1.0f;
+        f32 f2 = ndv * gmn + 1.0f;
+        *(f32 *)(v + 0x24) = rx * 0.5f + 0.5f;
+        *(f32 *)(v + 0x28) = rz * 0.5f + 0.5f;
+        f32 fr = ((gmn * gmn * 0.5f) / (gpn * gpn)) * (((f1 * f1) / (f2 * f2)) + 1.0f);
+        f32 inv = 1.0f - fr;
+        *(f32 *)(v + 0x3C) = (inv > 0.8f) ? inv : 0.8f;
+        f32 l[3] = { 1.0f, 0.2f, 0.0f };
+        Vec3Normalize1B50D8__FP5Vec3f(l);
+        f32 h[3] = { l[0] + eye[0], l[1] + eye[1], l[2] + eye[2] };
+        Vec3Normalize1B50D8__FP5Vec3f(h);
+        f32 ndh = h[0] * n[0] + h[1] * n[1] + h[2] * n[2];
+        f32 spec = (ndh > 0.0f) ? (2.0f * (ndh * ndh * ndh)) : 0.0f;
+        *(f32 *)(v + 0x2C) = spec;
+        *(f32 *)(v + 0x30) = (spec < 1.0f) ? spec : 1.0f;
+        *(f32 *)(v + 0x34) = (spec + 0.2f < 1.0f) ? (spec + 0.2f) : 1.0f;
+        *(f32 *)(v + 0x38) = (spec + 0.3f < 1.0f) ? (spec + 0.3f) : 1.0f;
+    }
 }
 #endif

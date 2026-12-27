@@ -1275,3 +1275,34 @@ int func_002294E0(void *arg0, int arg1, int (**arg2)(void *, int, int), int arg3
     return res;
 }
 #endif
+
+extern void (**data_0027C104)();
+extern void (*data_00258E98[])();
+
+#ifdef NON_MATCHING
+// 0x00228E28: 5/21 diffs (only $v0/$v1/$a0 register choice in the loop).
+void func_00228E28()
+{
+    for (; *data_0027C104; )
+    {
+        void (*fn)() = *data_0027C104;
+        data_0027C104++;
+        fn();
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00228E80: 10/44 diffs (exact shape; only $s0/$s1 swap and bnez vs bgtzl).
+void func_00228E80()
+{
+    unsigned long n = (unsigned long)(long)data_00258E98[0];
+    if (n == (unsigned long)-1)
+    {
+        for (n = 0; data_00258E98[n + 1] != 0; n++)
+            ;
+    }
+    for (int i = n; i >= 1; i--)
+        data_00258E98[i]();
+}
+#endif

@@ -1663,3 +1663,234 @@ void FESlider::Draw187AB8(f32 x, f32 y)
     glVertex3f(x + bar->mValue10 * bar->mWidth08, y - bar->mHeight0C, 0.0f);
     glEnd();
 }
+
+#ifdef NON_MATCHING
+extern "C" {
+void DrawText19B758__FPv(void *);
+void MeasureText19B138__FP7TextObj(void *);
+int func_001259C8__Fi(int);
+int sprintf(char *, const char *, ...);
+extern char data_002A50E8[];
+extern char data_002A50F0[];
+extern char data_002A50F8[];
+extern char data_002A5100[];
+}
+
+extern "C" void func_00186680__Fi(char *arg0)
+{
+    int state = *(int *)(arg0 + 0x18);
+    int total, count, start;
+    char *arr, *info;
+    if (state == 1)
+    {
+        total = *(int *)(arg0 + 8);
+        count = total - 1;
+        start = *(int *)(arg0 + 0x10);
+        arr = *(char **)arg0;
+        info = arg0 + 0x28;
+    }
+    else
+    {
+        total = *(int *)(arg0 + 0xC);
+        count = total;
+        start = *(int *)(arg0 + 0x14);
+        arr = *(char **)(arg0 + 4);
+        info = arg0 + 0x58;
+    }
+    char *txt = *(char **)(arg0 + 0x88);
+    char *cfg = *(char **)(arg0 + 0x90);
+    if ((u32)(state - 1) < 3U)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            char *item = arr + ((start + i) % 20) * 0x28;
+            if (!*(int *)(item + 0x24))
+                continue;
+            f32 dx = 0.0f, dy = 0.0f, ox = 0.0f;
+            txt = *(char **)(arg0 + 0x88);
+            *(int *)txt &= ~0x22;
+            if (*(int *)(arg0 + 0x18) == 3)
+            {
+                f32 t = *(f32 *)(arg0 + 0x1C);
+                dx = (*(f32 *)(item + 8) - 400.0f) * t;
+                dy = t * t * -1440.0f + t * 720.0f;
+                *(int *)(txt + 0x28) = ((int)(*(f32 *)(item + 0x18) * 128.0f) << 24) | 0x808080;
+            }
+            *(f32 *)(txt + 4) = *(f32 *)(item + 8) + dx;
+            *(f32 *)(txt + 8) = *(f32 *)(item + 0xC) + dy;
+            *(f32 *)(txt + 0xC) = 0.0f;
+            f32 sc = *(f32 *)(item + 0x1C);
+            *(f32 *)(txt + 0x1C) = sc;
+            *(f32 *)(txt + 0x20) = sc * (*(f32 *)(cfg + 0x10) / *(f32 *)(cfg + 0xC));
+            *(f32 *)(txt + 0x24) = 1.0f;
+            if (i != 0)
+            {
+                *(int *)(txt + 0x28) = ((int)(*(f32 *)(item + 0x18) * 128.0f) << 24) | 0x808080;
+                *(char **)(txt + 0x30) = data_002A50E8;
+                DrawText19B758__FPv(txt);
+                ox = *(f32 *)(txt + 0x34);
+            }
+            txt = *(char **)(arg0 + 0x88);
+            *(f32 *)(txt + 4) = *(f32 *)(item + 8) + ox + dx;
+            *(f32 *)(txt + 8) = *(f32 *)(item + 0xC) + dy;
+            *(f32 *)(txt + 0xC) = 0.0f;
+            int id = *(int *)item;
+            f32 alpha = *(f32 *)(item + 0x18);
+            *(int *)(txt + 0x28) = (id >= 0)
+                ? (((int)(alpha * 128.0f) << 24) | (func_001259C8__Fi(id) ? 0x408080 : 0x808080))
+                : (((int)(alpha * 128.0f) << 24) | 0x80);
+            *(const char **)(txt + 0x30) = (id < 0) ? (*(char **)(item + 4) ? *(char **)(item + 4) + 0x10 : 0) : GetTrickName125940(id);
+            DrawText19B758__FPv(txt);
+        }
+    }
+    char buf[0x80], buf2[0x80];
+    if ((u32)(*(int *)(arg0 + 0x18) - 1) < 2U)
+    {
+        if (*(int *)(info + 0xC) > 0)
+        {
+            sprintf(buf, data_002A50F0, *(int *)(info + 0xC) * 180, GetText151D40__FUs(0x84));
+            txt = *(char **)(arg0 + 0x88);
+            *(int *)txt |= 2;
+            *(int *)(txt + 0x28) = 0x80808080;
+            *(f32 *)(txt + 4) = *(f32 *)(cfg + 0x2C);
+            *(f32 *)(txt + 8) = *(f32 *)(cfg + 0x30);
+            *(f32 *)(txt + 0xC) = 0.0f;
+            *(char **)(txt + 0x30) = buf;
+            f32 s = *(f32 *)(cfg + 0x34);
+            *(f32 *)(txt + 0x1C) = s; *(f32 *)(txt + 0x20) = s; *(f32 *)(txt + 0x24) = 1.0f;
+            MeasureText19B138__FP7TextObj(txt);
+            f32 w = *(f32 *)(txt + 0x34);
+            f32 s2 = *(f32 *)(info + 0x10);
+            *(f32 *)(txt + 0x1C) = s2; *(f32 *)(txt + 0x20) = s2; *(f32 *)(txt + 0x24) = 1.0f;
+            DrawText19B758__FPv(txt);
+            if (*(int *)(info + 0x1C))
+            {
+                txt = *(char **)(arg0 + 0x88);
+                *(const char **)(txt + 0x30) = GetText151D40(0x85);
+                f32 s3 = *(f32 *)(cfg + 0x4C);
+                *(f32 *)(txt + 0x1C) = s3; *(f32 *)(txt + 0x20) = s3; *(f32 *)(txt + 0x24) = 1.0f;
+                MeasureText19B138__FP7TextObj(txt);
+                *(f32 *)(txt + 4) = *(f32 *)(cfg + 0x2C) + w * 0.5f + *(f32 *)(txt + 0x34) * 0.5f;
+                *(f32 *)(txt + 8) = *(f32 *)(cfg + 0x30);
+                *(f32 *)(txt + 0xC) = 1.0f;
+                f32 s4 = *(f32 *)(info + 0x20);
+                *(f32 *)(txt + 0x1C) = s4; *(f32 *)(txt + 0x20) = s4; *(f32 *)(txt + 0x24) = 1.0f;
+                DrawText19B758__FPv(txt);
+            }
+        }
+        if (*(int *)(info + 0x14) >= 2)
+        {
+            sprintf(buf, data_002A50F0, *(int *)(info + 0x14), GetText151D40__FUs(0x86));
+            txt = *(char **)(arg0 + 0x88);
+            *(int *)txt |= 2;
+            *(int *)(txt + 0x28) = 0x80808080;
+            *(char **)(txt + 0x30) = buf;
+            *(f32 *)(txt + 4) = *(f32 *)(cfg + 0x38);
+            *(f32 *)(txt + 8) = *(f32 *)(cfg + 0x3C);
+            *(f32 *)(txt + 0xC) = 0.0f;
+            f32 s = *(f32 *)(info + 0x18);
+            *(f32 *)(txt + 0x1C) = s; *(f32 *)(txt + 0x20) = s; *(f32 *)(txt + 0x24) = 1.0f;
+            DrawText19B758__FPv(txt);
+        }
+        if (*(int *)(info + 0x24) || *(int *)(info + 0x28))
+        {
+            txt = *(char **)(arg0 + 0x88);
+            *(int *)txt |= 2;
+            *(int *)(txt + 0x28) = 0x80808080;
+            *(const char **)(txt + 0x30) = GetText151D40(*(int *)(info + 0x28) ? 0x87 : 0x88);
+            *(f32 *)(txt + 4) = *(f32 *)(cfg + 0x50);
+            *(f32 *)(txt + 8) = *(f32 *)(cfg + 0x54);
+            *(f32 *)(txt + 0xC) = 0.0f;
+            f32 s = *(f32 *)(info + 0x2C);
+            *(f32 *)(txt + 0x1C) = s; *(f32 *)(txt + 0x20) = s; *(f32 *)(txt + 0x24) = 1.0f;
+            DrawText19B758__FPv(txt);
+        }
+    }
+    if (*(int *)(arg0 + 0x18) == 1 && *(int *)(arg0 + 8) > 0)
+    {
+        char *item = arr + ((start + total - 1) % 20) * 0x28;
+        txt = *(char **)(arg0 + 0x88);
+        f32 y = *(f32 *)(cfg + 0x14);
+        *(f32 *)(txt + 4) = 500.0f;
+        *(f32 *)(txt + 8) = y;
+        *(f32 *)(txt + 0xC) = 0.0f;
+        *(int *)txt = (*(int *)txt & ~0x22) | 2;
+        f32 sc = *(f32 *)(arg0 + 0x24);
+        *(f32 *)(txt + 0x1C) = sc;
+        *(f32 *)(txt + 0x20) = sc * (*(f32 *)(cfg + 0x1C) / *(f32 *)(cfg + 0x18));
+        *(f32 *)(txt + 0x24) = 1.0f;
+        int id = *(int *)item;
+        *(int *)(txt + 0x28) = (id >= 0) ? (func_001259C8__Fi(id) ? 0x80408080 : 0x80808080) : 0x80000080;
+        *(const char **)(txt + 0x30) = (id < 0) ? (*(char **)(item + 4) ? *(char **)(item + 4) + 0x10 : 0) : GetTrickName125940(id);
+        DrawText19B758__FPv(txt);
+        *(f32 *)(item + 0xC) = y;
+        *(f32 *)(item + 8) = 500.0f - *(f32 *)(txt + 0x34) * 0.5f;
+    }
+    state = *(int *)(arg0 + 0x18);
+    if ((u32)(state - 1) < 3U)
+    {
+        buf2[0] = 0;
+        if (state == 1)
+        {
+            sprintf(buf, data_002A50F8, *(int *)(info + 8));
+            if (*(int *)info >= 2)
+                sprintf(buf2, data_002A5100, *(int *)info);
+            txt = *(char **)(arg0 + 0x88);
+            *(int *)(txt + 0x28) = 0x80808080;
+            *(int *)txt = (*(int *)txt & ~0x22) | 2;
+            *(f32 *)(txt + 4) = *(f32 *)(cfg + 0x20);
+            *(f32 *)(txt + 8) = *(f32 *)(cfg + 0x24);
+            *(f32 *)(txt + 0xC) = 0.0f;
+            *(f32 *)(txt + 0x1C) = 1.0f; *(f32 *)(txt + 0x20) = 1.0f; *(f32 *)(txt + 0x24) = 1.0f;
+            *(char **)(txt + 0x30) = buf;
+            DrawText19B758__FPv(txt);
+            txt = *(char **)(arg0 + 0x88);
+            *(int *)txt &= ~0x22;
+            *(f32 *)(txt + 4) = *(f32 *)(cfg + 0x20) + *(f32 *)(txt + 0x34) * 0.5f;
+            *(f32 *)(txt + 8) = *(f32 *)(cfg + 0x24);
+            *(f32 *)(txt + 0xC) = 0.0f;
+            f32 s = *(f32 *)(cfg + 0x28);
+            *(f32 *)(txt + 0x1C) = s; *(f32 *)(txt + 0x20) = s; *(f32 *)(txt + 0x24) = 1.0f;
+            *(char **)(txt + 0x30) = buf2;
+            MeasureText19B138__FP7TextObj(txt);
+            DrawText19B758__FPv(txt);
+        }
+        else
+        {
+            f32 timer = *(f32 *)(arg0 + 0x1C);
+            f32 alpha = 1.0f, px, py;
+            if (timer < 0.75f && *(int *)(arg0 + 0x20) != 0)
+            {
+                sprintf(buf, data_002A50F8, (int)((f32)*(int *)(info + 4) * 1.3333334f * timer));
+                px = *(f32 *)(cfg + 0x20);
+                py = *(f32 *)(cfg + 0x24);
+            }
+            else
+            {
+                sprintf(buf, data_002A50F8, *(int *)(info + 4));
+                if (timer >= 1.5f)
+                {
+                    f32 tx = (state == 2) ? 800.0f : *(f32 *)(cfg + 0x20);
+                    f32 ty = (state == 2) ? 900.0f : -100.0f;
+                    f32 k = (timer - 1.5f) * 1.3333334f;
+                    alpha = 1.0f - k;
+                    px = *(f32 *)(cfg + 0x20) + (tx - *(f32 *)(cfg + 0x20)) * k;
+                    py = *(f32 *)(cfg + 0x24) + (ty - *(f32 *)(cfg + 0x24)) * k;
+                }
+                else
+                {
+                    px = *(f32 *)(cfg + 0x20);
+                    py = *(f32 *)(cfg + 0x24);
+                }
+            }
+            txt = *(char **)(arg0 + 0x88);
+            *(int *)(txt + 0x28) = ((int)(alpha * 128.0f) << 24) | 0x808080;
+            *(int *)txt = (*(int *)txt & ~0x22) | 2;
+            *(f32 *)(txt + 4) = px; *(f32 *)(txt + 8) = py; *(f32 *)(txt + 0xC) = 0.0f;
+            *(f32 *)(txt + 0x1C) = 1.0f; *(f32 *)(txt + 0x20) = 1.0f; *(f32 *)(txt + 0x24) = 1.0f;
+            *(char **)(txt + 0x30) = buf;
+            DrawText19B758__FPv(txt);
+        }
+    }
+}
+#endif

@@ -1263,6 +1263,7 @@ void func_0018ABF8(char *arg0)
     }
 }
 
+
 void func_0018A188(char *arg0)
 {
     if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
@@ -1327,6 +1328,7 @@ void func_0018A980(char *arg0)
     }
 }
 
+
 void func_001890E0(char *arg0)
 {
     if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
@@ -1352,6 +1354,7 @@ void func_001890E0(char *arg0)
         }
     }
 }
+
 
 int func_00156300__Fv(); // 0x00156300
 extern "C" void func_0018FAF0__FPci(int, int); // 0x0018FAF0
@@ -1422,3 +1425,145 @@ void SaveFiles1895C8(char *arg0)
         }
     }
 }
+
+#ifdef NON_MATCHING
+extern "C" {
+void glColor4f(f32, f32, f32, f32);
+void glVertex3f(f32, f32, f32);
+void glBegin(int);
+void glDisable(int);
+void glEnable(int);
+void glEnd();
+void DrawText19B758__FPv(void *);
+const char *GetTrickName125940__Fi(int);
+void GetTrickSequenceText1244D0__FPci(char *, int);
+int *func_00125BB8__Fi(int);
+int *func_00125BE8__Fi(int);
+int func_00125C00__Fi(int);
+extern char data_002A51C8[];
+extern char data_002A51F0[];
+extern char data_002A51F8[];
+extern char data_002A5200[];
+}
+
+extern "C" void Draw188930__13FETrickSub164(char *arg0)
+{
+    u16 textIds[10];
+    for (int i = 0; i < 10; i++)
+        textIds[i] = ((u16 *)data_002A51C8)[i];
+    int split = *(int *)(arg0 + 0x244);
+    f32 titleY = split ? 750.0f : 950.0f;
+    f32 startY = split ? 620.0f : 780.0f;
+    f32 upY = split ? 680.0f : 830.0f;
+    f32 downY = split ? 300.0f : 290.0f;
+    int vis = split ? 7 : 11;
+    DrawBegin19A640();
+    int count = *(int *)arg0;
+    for (int col = 0; col < count; col++)
+    {
+        char *txt = *(char **)(arg0 + 0x240);
+        f32 cx = (500.0f / (f32)count) + (f32)col * 500.0f;
+        *(int *)(txt + 0x28) = 0x80808080;
+        *(int *)txt |= 2;
+        *(f32 *)(txt + 4) = cx;
+        *(f32 *)(txt + 8) = titleY;
+        *(f32 *)(txt + 0xC) = 0.0f;
+        *(f32 *)(txt + 0x1C) = 1.0f;
+        *(f32 *)(txt + 0x20) = 1.0f;
+        *(f32 *)(txt + 0x24) = 1.0f;
+        int cat = *(int *)(arg0 + 0xC + col * 4);
+        *(const char **)(txt + 0x30) = (const char *)GetText151D40(textIds[cat]);
+        DrawText19B758__FPv(txt);
+
+        txt = *(char **)(arg0 + 0x240);
+        *(f32 *)(txt + 0x1C) = 0.5f;
+        *(f32 *)(txt + 0x20) = 0.6f;
+        *(f32 *)(txt + 0x24) = 1.0f;
+        *(int *)txt &= ~2;
+
+        int total = func_00125C00__Fi(cat);
+        int sel = *(int *)(arg0 + 0x34 + col * 4);
+        int first = sel - (vis >> 1);
+        if (first > total - vis) first = total - vis;
+        if (first < 0) first = 0;
+        int last = first + vis;
+        if (last > total) last = total;
+        f32 y = startY;
+        for (int row = first; row < last; row++, y -= 45.0f)
+        {
+            if (row == sel)
+            {
+                glColor4f(0.0f, 0.0f, 0.0f, 0.3f);
+                f32 x0 = cx - 220.0f;
+                f32 y1 = y - 45.0f;
+                glEnable(0xBE2);
+                glBegin(5);
+                glVertex3f(x0, y, 0.0f);
+                glVertex3f(x0, y1, 0.0f);
+                glVertex3f(x0 + 430.0f, y, 0.0f);
+                glVertex3f(x0 + 430.0f, y1, 0.0f);
+                glEnd();
+                glDisable(0xBE2);
+            }
+            char seq[0x100];
+            GetTrickSequenceText1244D0__FPci(seq, func_00125BE8__Fi(cat)[row]);
+            txt = *(char **)(arg0 + 0x240);
+            *(f32 *)(txt + 4) = cx - 220.0f;
+            *(f32 *)(txt + 8) = y;
+            *(f32 *)(txt + 0xC) = 0.0f;
+            *(int *)(txt + 0x28) = 0x80808080;
+            *(char **)(txt + 0x30) = seq;
+            DrawText19B758__FPv(txt);
+
+            int trickIdx = (*(int **)(arg0 + 0x5C + col * 0x28 + cat * 4))[row];
+            txt = *(char **)(arg0 + 0x240);
+            *(const char **)(txt + 0x30) = (trickIdx == -1) ? data_002A51F0 : GetTrickName125940__Fi(func_00125BB8__Fi(cat)[trickIdx]);
+            *(f32 *)(txt + 4) = cx - 130.0f;
+            *(f32 *)(txt + 8) = y;
+            *(f32 *)(txt + 0xC) = 0.0f;
+            *(int *)(txt + 0x28) = (row == sel) ? 0x80007080 : 0x80808080;
+            DrawText19B758__FPv(txt);
+        }
+        if (first > 0)
+        {
+            txt = *(char **)(arg0 + 0x240);
+            *(int *)(txt + 0x28) = 0x80808080;
+            *(f32 *)(txt + 4) = cx;
+            *(f32 *)(txt + 8) = upY;
+            *(f32 *)(txt + 0xC) = 0.0f;
+            *(f32 *)(txt + 0x1C) = 0.8f;
+            *(f32 *)(txt + 0x20) = 0.8f;
+            *(f32 *)(txt + 0x24) = 1.0f;
+            *(const char **)(txt + 0x30) = data_002A51F8;
+            DrawText19B758__FPv(txt);
+        }
+        if (last < total)
+        {
+            txt = *(char **)(arg0 + 0x240);
+            *(int *)(txt + 0x28) = 0x80808080;
+            *(f32 *)(txt + 4) = cx;
+            *(f32 *)(txt + 8) = downY;
+            *(f32 *)(txt + 0xC) = 0.0f;
+            *(f32 *)(txt + 0x1C) = 0.8f;
+            *(f32 *)(txt + 0x20) = 0.8f;
+            *(f32 *)(txt + 0x24) = 1.0f;
+            *(const char **)(txt + 0x30) = data_002A5200;
+            DrawText19B758__FPv(txt);
+        }
+    }
+    if (!split)
+    {
+        char *txt = *(char **)(arg0 + 0x240);
+        *(int *)(txt + 0x28) = 0x80808080;
+        *(f32 *)(txt + 0x1C) = 0.6f;
+        *(f32 *)(txt + 0x20) = 0.6f;
+        *(f32 *)(txt + 0x24) = 1.0f;
+        *(f32 *)(txt + 4) = 80.0f;
+        *(f32 *)(txt + 8) = 190.0f;
+        *(f32 *)(txt + 0xC) = 0.0f;
+        *(const char **)(txt + 0x30) = (const char *)GetText151D40(0x5C);
+        DrawText19B758__FPv(txt);
+    }
+    DrawEnd19A6B0();
+}
+#endif

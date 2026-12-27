@@ -2642,3 +2642,9 @@ extern "C" int WakeCore1F6828(void *self)
     }
     return res;
 }
+
+void func_001F6A58()
+{
+    char buf[0x20];
+    (void)buf;
+}

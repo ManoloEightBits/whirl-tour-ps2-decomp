@@ -500,6 +500,7 @@ void ParseFlock161F38(UnkParser *arg0, FlockDef161F38 *arg1, char *arg2)
     }
 }
 
+
 void InitFlock163918(UnkObj163918 *arg0, FlockDef161F38 *arg1);
 
 #ifdef NON_MATCHING
@@ -1163,3 +1164,108 @@ void ParseBossMovement1613C0(UnkParser *arg0, UnkBossMove1613C0 *arg1, char *nam
         }
     }
 }
+
+#ifdef NON_MATCHING
+extern "C" {
+void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(u8 *, void *, int);
+void Vec3NormalizeScaled1B5158__FP5Vec3fT0f(void *, const void *, f32);
+void func_00161900(void *, int);
+void func_001F48A0__Fi(int);
+f32 sqrtf(f32);
+}
+
+void func_00160778(char *arg0)
+{
+    char *s100 = *(char **)(arg0 + 0x100);
+    char *core = *(char **)(s100 + 0x24);
+    f32 vx = *(f32 *)(core + 0xB0);
+    f32 vz = *(f32 *)(core + 0xB8);
+    if (sqrtf(vx * vx + vz * vz) < 0.75f && *(f32 *)(arg0 + 0x28) == 0.0f)
+    {
+        *(int *)(arg0 + 0x1C) |= 0x10200;
+    }
+    else if (*(int *)(arg0 + 0x1C) & 0x4000)
+    {
+        f32 *p14 = (f32 *)(s100 + 0x14);
+        f32 *n = (f32 *)(*(char **)(arg0 + 0xFC) + 0xC);
+        f32 d = p14[0] * n[0] + p14[1] * n[1] + p14[2] * n[2];
+        p14[0] -= d * n[0]; p14[1] -= d * n[1]; p14[2] -= d * n[2];
+        s100[4] |= 1;
+        f32 *p08 = (f32 *)(s100 + 8);
+        p08[0] = 0.0f; p08[1] = 0.0f; p08[2] = 0.0f;
+        *(f32 *)(core + 0xB0) = 0.0f; *(f32 *)(core + 0xB4) = 0.0f; *(f32 *)(core + 0xB8) = 0.0f;
+        *(int *)(arg0 + 0x1C) &= ~0x6000;
+    }
+    else if (!(*(int *)(arg0 + 0x1C) & 0x2000))
+    {
+        f32 in[3] = { 0.0f, 0.0f, *(f32 *)(arg0 + 0x28) };
+        f32 out[3];
+        Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)(arg0 + 0x50), in, (int)out);
+        f32 *p14 = (f32 *)(s100 + 0x14);
+        f32 diff[3] = { out[0] - p14[0], out[1] - p14[1], out[2] - p14[2] };
+        f32 *acc = (f32 *)(arg0 + 0xA8);
+        if (diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2] < 0.040000003f)
+        {
+            acc[0] = diff[0] * 0.5f; acc[1] = diff[1] * 0.5f; acc[2] = diff[2] * 0.5f;
+        }
+        else
+            Vec3NormalizeScaled1B5158__FP5Vec3fT0f(acc, diff, *(f32 *)(*(char **)(arg0 + 0x18) + 0xC));
+
+        in[0] = 0.0f; in[1] = *(f32 *)(arg0 + 0x3C) * -20.0f; in[2] = 0.0f;
+        Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)(arg0 + 0x50), in, (int)out);
+        acc[0] += out[0]; acc[1] += out[1]; acc[2] += out[2];
+        f32 *u = (f32 *)(arg0 + 0x60);
+        f32 gd = u[1] * -9.81f;
+        acc[0] += gd * u[0];
+        acc[1] += gd * u[1] - (-9.81f);
+        acc[2] += gd * u[2];
+        if (!(*(int *)(arg0 + 0x1C) & 0x200))
+        {
+            f32 *m50 = (f32 *)(arg0 + 0x50);
+            f32 *m40 = (f32 *)(arg0 + 0x40);
+            f32 dot = m50[0] * m40[0] + m50[1] * m40[1] + m50[2] * m40[2];
+            f32 steer = 0.0f, mul = 1.0f;
+            int flags = *(int *)(arg0 + 0x1C);
+            if (flags & 1) { steer = *(f32 *)(arg0 + 0x30); mul = 1.0f - *(f32 *)(arg0 + 0xD8); }
+            if (flags & 2)
+            {
+                steer += (flags & 0x40) ? -*(f32 *)(arg0 + 0x34) : *(f32 *)(arg0 + 0x34);
+                if (dot > 0.0f) mul -= *(f32 *)(arg0 + 0xDC);
+            }
+            if (flags & 4)
+            {
+                steer += (flags & 0x80) ? -*(f32 *)(arg0 + 0x38) : *(f32 *)(arg0 + 0x38);
+                if (dot < 0.0f) mul -= *(f32 *)(arg0 + 0xE0);
+            }
+            f32 val = steer + dot * ((mul > 0.0f) ? mul : 0.0f);
+            if (val > 0.01f && !(flags & 2)) func_00161900(arg0, 0x40);
+            else if (val < -0.01f && !(flags & 4)) func_00161900(arg0, 0x80);
+            else func_00161900(arg0, 0x20);
+            if (val < -1.0f) val = -1.0f;
+            else if (val > 1.0f) val = 1.0f;
+            *(f32 *)(arg0 + 0x4C) = val;
+            f32 sp = *(f32 *)(arg0 + 0x28);
+            f32 f = 2.0f * (val * sp * sp);
+            u64 bits = (u64)(unsigned long)*(void **)(arg0 + 0x18);
+            if ((bits & 0x700000000ULL) == 0x700000000ULL)
+            {
+                acc[0] = m50[0] * f; acc[1] = m50[1] * f; acc[2] = m50[2] * f;
+            }
+            else
+            {
+                acc[0] += m50[0] * f; acc[1] += m50[1] * f; acc[2] += m50[2] * f;
+            }
+        }
+        f32 *p08 = (f32 *)(s100 + 8);
+        p08[0] = acc[0]; p08[1] = acc[1]; p08[2] = acc[2];
+    }
+    else if (sqrtf(vx * vx + vz * vz) < 0.75f)
+        *(int *)(arg0 + 0x1C) &= ~0x2000;
+    else
+    {
+        f32 *p08 = (f32 *)(s100 + 8);
+        p08[0] = 0.0f; p08[1] = -9.81f; p08[2] = 0.0f;
+    }
+    func_001F48A0__Fi(*(int *)(arg0 + 0xF8));
+}
+#endif

@@ -393,3 +393,93 @@ int CastCachedRay16F9A0(UnkRayCache16F9A0 *arg0, Vec3f *from, Vec3f *dir, f32 le
     }
     return found;
 }
+
+#ifdef NON_MATCHING
+extern "C" {
+int CreateTextObj198E48__FPvPCcffi(int, const char *, f32, f32, f32);
+int FindFont1264A8__FPCc(const char *);
+void *FindPickupDef__FPCc(int);
+int *FindResourceOfType3_1262E0__Fi(int);
+int GetPlayerPad155F98__Fi(int);
+int GetPlayerScooter155F68__Fi(int);
+int *GetScooterModels1561B8__Fv();
+void __8FEScreeniiP7FEOwner(char *, int, int, void *);
+void func_001918A0__FPvP7Mat4x4fT1(int *);
+int *func_00191DD8__Ffff(f32, f32, f32);
+extern char data_002A41A0[];
+extern char data_002A41F8[];
+extern int gFEPad2659B0;
+extern int gFEPad2659B4;
+extern int data_002659B8;
+extern int data_002659BC;
+extern char *gGameCtx262250;
+}
+
+extern "C" char *func_0016D388(char *arg0, void *arg1) __asm__("__15FEScooterScreenP7FEOwner");
+extern "C" char *func_0016D388(char *arg0, void *arg1)
+{
+    __8FEScreeniiP7FEOwner(arg0, 0x50, 2, arg1);
+    *(void **)(arg0 + 0x160) = data_002A41F8;
+    const char *fontName;
+    if (*(int *)gGameCtx262250 != 5)
+    {
+        fontName = data_002A41A0;
+        int n = *(int *)(gGameCtx262250 + 0x1C);
+        *(int *)(arg0 + 0x164) = n;
+        for (int i = 0; i < n; i++)
+        {
+            *(int *)(arg0 + 0x168 + i * 4) = i;
+            switch (i)
+            {
+            case 0: *(int *)(arg0 + 0x190) = gFEPad2659B0; break;
+            case 1: *(int *)(arg0 + 0x194) = gFEPad2659B4; break;
+            case 2: *(int *)(arg0 + 0x198) = data_002659B8; break;
+            case 3: *(int *)(arg0 + 0x19C) = data_002659BC; break;
+            }
+        }
+    }
+    else
+    {
+        fontName = data_002A41A0;
+        *(int *)(arg0 + 0x164) = 1;
+        int p = *(int *)(gGameCtx262250 + 0x1C);
+        *(int *)(arg0 + 0x168) = p;
+        *(int *)(arg0 + 0x190) = GetPlayerPad155F98__Fi(p);
+    }
+    *(int *)(arg0 + 0x2B0) = 0;
+    for (int i = 0; i < 10; i++)
+    {
+        char *def = (char *)FindPickupDef__FPCc(GetScooterModels1561B8__Fv()[i]);
+        *(char **)(arg0 + 0x1C0 + i * 4) = def;
+        if (*(u32 *)(def + 0x184) >= 2U)
+        {
+            int *r0 = FindResourceOfType3_1262E0__Fi(*(int *)(def + 0x18C));
+            int *r1 = FindResourceOfType3_1262E0__Fi(*(int *)(def + 0x194));
+            *(int **)(arg0 + 0x1E8 + i * 8) = r0;
+            *(int **)(arg0 + 0x1EC + i * 8) = r1;
+            if (r0 && r1)
+            {
+                *r0 |= 0x40;
+                *r1 |= 0x40;
+            }
+        }
+    }
+    for (int i = 0; i < *(int *)(arg0 + 0x164); i++)
+    {
+        int p = *(int *)(arg0 + 0x168 + i * 4);
+        *(int *)(arg0 + 0x260 + i * 4) = GetPlayerScooter155F68__Fi(p);
+        *(int *)(arg0 + 0x288 + i * 4) = 0;
+        *(int *)(arg0 + 0x238 + i * 4) = *(int *)(gGameCtx262250 + 0x2E4 + p * 4);
+    }
+    int *cam = func_00191DD8__Ffff(0.0f, -0.3f, -10.0f);
+    *(int **)(arg0 + 0x1B8) = cam;
+    *cam = 0;
+    ((f32 *)cam)[1] = 0.0f; ((f32 *)cam)[2] = -0.3f; ((f32 *)cam)[3] = 0.0f;
+    ((f32 *)cam)[8] = 5.0f;
+    ((f32 *)cam)[10] = 1.2566372f;
+    func_001918A0__FPvP7Mat4x4fT1(cam);
+    *(int *)(arg0 + 0x2B4) = CreateTextObj198E48__FPvPCcffi(FindFont1264A8__FPCc(fontName), 0, 0.0f, 0.0f, 0.0f);
+    *(f32 *)(arg0 + 0x1BC) = 0.0f;
+    return arg0;
+}
+#endif

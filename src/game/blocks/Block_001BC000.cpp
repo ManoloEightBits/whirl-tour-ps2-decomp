@@ -3237,4 +3237,53 @@ int func_001BEE68(void *arg0, int arg1, int *arg2)
     }
     return res;
 }
+
+extern "C" int func_001BD8E0(char *arg0, int arg1)
+{
+    if (arg1 > 0 && arg1 < 3)
+    {
+        char **head = *(char ***)(arg0 + 0x18);
+        u32 minSz = *(u32 *)(arg0 + 0xC);
+        u32 maxSz = 0;
+        char *cur = *head;
+        for (;;)
+        {
+            u32 sz = *(u32 *)(cur + 4);
+            if (maxSz < sz) maxSz = sz;
+            if (sz < minSz) minSz = sz;
+            if (cur == (char *)head)
+                break;
+            cur = *(char **)cur;
+        }
+        return (arg1 != 2 ? maxSz : minSz) - 8;
+    }
+    return *(u32 *)(arg0 + 0xC) - *(int *)(arg0 + 0x10);
+}
+
+extern "C" void *HeapAllocAligned1BD418(char *arg0, int arg1, int arg2) __asm__("HeapAllocAligned1BD418__FPvii");
+extern "C" void *HeapAllocAligned1BD418(char *arg0, int arg1, int arg2)
+{
+    char **prev = *(char ***)(arg0 + 0x18);
+    char *cur = *prev;
+    for (;;)
+    {
+        u32 sz = *(u32 *)(cur + 4);
+        char *end = cur + sz + 8;
+        char *hdr = (char *)(((u32)end - arg1) & (u32)(-1 << arg2)) - 8;
+        u32 used = (u32)(end - hdr);
+        if (used < sz)
+        {
+            *(u32 *)(cur + 4) = sz - used;
+            *(u32 *)(hdr + 4) = used - 8;
+            *(char **)hdr = arg0;
+            *(char ***)(arg0 + 0x18) = prev;
+            *(int *)(arg0 + 0x10) += used;
+            return hdr + 8;
+        }
+        prev = (char **)cur;
+        if (cur == *(char **)(arg0 + 0x18))
+            return 0;
+        cur = *(char **)cur;
+    }
+}
 #endif

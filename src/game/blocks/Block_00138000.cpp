@@ -1548,3 +1548,207 @@ void DrawGoal1393F8(UnkHud1393F8 *arg0)
         DrawEnd19A6B0();
     }
 }
+
+#ifdef NON_MATCHING
+extern "C" {
+int CreateTextObj198E48__FPvPCcffi(int, const char *, f32, f32, f32);
+int __11SoundEffectiPC5Vec3fifff(void *, int, const void *, int, f32, f32, f32);
+int __8FESliderfffffffffPv(void *, int, f32, f32, f32, f32, f32, f32, f32, f32);
+char *func_00191DD8__Ffff(f32, f32, f32);
+int CreateAnimModel119AF8__Fi(int);
+int CreateBodyText1409F0__FPi(void *);
+int CreateDialog130960__FiiiPvi(int, int, int, void *, int);
+int FindPickupDef__FPCc(const char *);
+int *FindResourceOfType3_1262E0__Fi(int);
+int *GetCharacterNames155F20__Fv();
+int GetField98__12UnkObj12F188(int);
+int GetPlayerPad155F98__Fi(int);
+u16 GetPlayerScooter155F68__Fi(int);
+int *GetScooterModels1561B8__Fv();
+int Method12F1E0__12UnkObj12F1E0i(int, int);
+void SetField18__12UnkObj130AC0i(int, int);
+void SetField1C__12UnkObj130AC0i(int, int);
+void SetField80__9AnimModeli(int, u16);
+void StrCat151D70__FPcPCc(char *, const char *);
+void *__builtin_new(unsigned int);
+int func_00140EC8__FP12UnkObj140EC8i(void *, int);
+int func_00155460__Fv();
+int func_00155508__Fv();
+int func_001559F0__Fv();
+int func_001585F8__FP12UnkObj158860(void *);
+void func_00158790__FPviiii(int, int, int, int, int);
+int func_00187E78__FP12UnkObj187E78iiPvi(void *, int, int, void *, int, int);
+void func_00197F60(void *);
+void *func_00198090__Fi(int);
+void glTexImage2D(int, int, int, int, int, int, int, int, void *);
+void glTexParameteri(int, int, int);
+extern char data_0025E3F0[];
+extern char data_0025E440[];
+extern char data_0025E4A0[];
+extern char data_0025E4D0[];
+extern char data_002886F0[];
+extern char data_00288700[];
+extern char data_00288710[];
+extern char data_00288720[];
+extern char data_00288728[];
+}
+
+extern "C" void *func_0013B518(int arg0, int arg1, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8)
+{
+    char *o = (char *)MemAlloc1BD958(0x1D8);
+    if (!o)
+        return 0;
+    int isMode5 = (*(int *)gGameCtx262250 == 5);
+    int nPlayers = isMode5 ? 1 : *(int *)((char *)gGameCtx262250 + 0x1C);
+    *(int *)(o + 8) = -1;
+    *(int *)(o + 0x1D4) = 0;
+    *(int *)(o + 4) = 0;
+    *(int *)(o + 0x74) = nPlayers;
+    *(int *)(o + 0xC) = GetPlayerPad155F98__Fi(arg0);
+    *(int *)(o + 0x2C) = arg3;
+    *(int *)(o + 0x1D0) = 0;
+    *(int *)(o + 0x24) = 0;
+    *(int *)(o + 0x1A4) = 0;
+    *(int *)(o + 0x50) = 1;
+    *(int *)(o + 0x28) = arg0;
+    int font = (int)FindFont1264A8(data_002886F0);
+    *(int *)(o + 0x1C4) = font;
+    *(int *)(o + 0x1C8) = CreateTextObj198E48__FPvPCcffi(font, 0, 0.0f, 0.0f, 0.0f);
+    *(int *)(o + 0x30) = arg4; *(int *)(o + 0x34) = arg5; *(int *)(o + 0x38) = arg6; *(int *)(o + 0x3C) = arg7;
+    *(int *)(o + 0x1A8) = 0; *(int *)(o + 0x1AC) = 0;
+    switch (arg3)
+    {
+    case 1:
+        *(int *)(o + 0x1A8) = CreateBodyText1409F0__FPi(__builtin_new(4));
+        *(int *)o = 2; *(int *)(o + 4) = 0; *(int *)(o + 0x50) = 0;
+        break;
+    case 2:
+        if (func_001559F0__Fv())
+        {
+            int s = func_001585F8__FP12UnkObj158860(__builtin_new(0x50));
+            *(int *)(o + 0x1D4) = s;
+            func_00158790__FPviiii(s, *(int *)((char *)gGameCtx262250 + 4), 0, 0, 1);
+            *(int *)(o + 4) = 0; *(int *)o = 0xA;
+        }
+        else
+        {
+            *(int *)o = 1; *(int *)(o + 4) = 0;
+        }
+        if (isMode5) *(int *)(o + 0x50) = 0;
+        break;
+    case 3:
+        *(int *)(o + 0x1AC) = func_00140EC8__FP12UnkObj140EC8i(__builtin_new(0x18), arg8);
+        *(int *)o = 0xB; *(int *)(o + 4) = 0; *(int *)(o + 0x50) = 0;
+        break;
+    default:
+        *(int *)o = 0; *(int *)(o + 4) = 0;
+        break;
+    }
+
+    *(int *)(o + 0x54) = 0;
+    int *chars = (int *)(o + 0x58);
+    for (int i = 0; i < 7; i++)
+    {
+        if (*(int *)(gGameCtx262250 + 0x510 + i * 4))
+        {
+            char tmp[0x100];
+            *(u64 *)tmp = *(u64 *)data_00288700;
+            *(u16 *)(tmp + 8) = *(u16 *)(data_00288700 + 8);
+            StrCat151D70__FPcPCc(tmp, (const char *)GetCharacterNames155F20__Fv()[i]);
+            chars[i] = FindPickupDef__FPCc(tmp);
+            *(int *)(o + 0x54) += 1;
+        }
+        else
+            chars[i] = 0;
+    }
+    int *scooters = (int *)(o + 0x134);
+    for (int i = 0; i < 10; i++)
+        scooters[i] = *(int *)(gGameCtx262250 + 0x48C + i * 4) ? FindPickupDef__FPCc((const char *)GetScooterModels1561B8__Fv()[i]) : 0;
+
+    *(int *)(o + 0x20) = arg1;
+    if (*(int *)(o + 0x50))
+    {
+        f32 step = 7.0f / (f32)(nPlayers + 1);
+        f32 x = 3.5f - step;
+        int slot = isMode5 ? arg0 : 0;
+        int out = 0;
+        for (int i = 0; i < GetField98__12UnkObj12F188(arg1); i++)
+        {
+            if (Method12F1E0__12UnkObj12F1E0i(arg1, i))
+                continue;
+            *(int *)(o + 0x78 + out * 4) = slot;
+            *(int *)(o + 0x88 + out * 4) = i;
+            *(int *)(o + 0x98 + out * 4) = 0;
+            u16 c = (u16)*(int *)(gGameCtx262250 + 0x288 + slot * 4);
+            u16 v = (u16)*(int *)(gGameCtx262250 + 0x2B0 + slot * 4);
+            *(u16 *)(o + 0xB8 + out * 2) = c; *(u16 *)(o + 0xA8 + out * 2) = c; *(u16 *)(o + 0xC0 + out * 2) = c;
+            *(u16 *)(o + 0xB0 + out * 2) = v; *(u16 *)(o + 0xC8 + out * 2) = v;
+            *(u16 *)(o + 0xD0 + out * 2) = 0; *(u16 *)(o + 0xD8 + out * 2) = 0;
+            *(int *)(o + 0xE0 + out * 4) = 0;
+            char *cam = func_00191DD8__Ffff(0.0f, 0.0f, 0.0f);
+            *(char **)(o + 0xF0 + out * 4) = cam;
+            *(f32 *)(cam + 0x20) = 5.0f; *(f32 *)(cam + 0x28) = 1.2566371f; *(f32 *)(cam + 0x24) = 0.0f;
+            *(f32 *)(cam + 4) = x; *(f32 *)(cam + 8) = 1.0f; *(f32 *)(cam + 0xC) = 0.0f;
+            x -= step;
+            *(int *)(o + 0x100 + out * 4) = GetPlayerPad155F98__Fi(slot);
+            int mdl = CreateAnimModel119AF8__Fi(chars[c]);
+            *(int *)(o + 0x110 + out * 4) = mdl;
+            SetField80__9AnimModeli(mdl, v);
+            u16 sc = GetPlayerScooter155F68__Fi(slot);
+            *(u16 *)(o + 0x17C + out * 2) = sc; *(u16 *)(o + 0x184 + out * 2) = sc; *(u16 *)(o + 0x18C + out * 2) = sc;
+            s16 d = (s16)*(int *)(gGameCtx262250 + 0x2E4 + slot * 4);
+            *(s16 *)(o + 0x194 + out * 2) = d; *(s16 *)(o + 0x19C + out * 2) = d;
+            for (int k = 0; k < 2; k++)
+            {
+                int *tex = FindResourceOfType3_1262E0__Fi(*(int *)(scooters[sc] + 0x18C + k * 8));
+                *(int **)(o + 0x15C + out * 8 + k * 4) = tex;
+                if (tex) *tex = (*tex | 0x40) & ~0x10;
+            }
+            slot++; out++;
+        }
+    }
+    char *s120 = (char *)func_00198090__Fi(0);
+    *(char **)(o + 0x120) = s120;
+    *(f32 *)(s120 + 0xC0) = 0.5f; *(f32 *)(s120 + 0xC4) = 0.5f; *(f32 *)(s120 + 0xC8) = 0.5f; *(f32 *)(s120 + 0xCC) = 1.0f;
+    func_00197F60(s120);
+    f32 zero[3] = { 0.0f, 0.0f, 0.0f };
+    for (int i = 0; i < nPlayers; i++)
+        *(int *)(o + 0x124 + i * 4) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, zero, 0, 50.0f, 1.0f, 1.0f);
+    for (int i = 0; i < 5; i++)
+    {
+        int *ent = (int *)(data_0025E3F0 + i * 0x10);
+        if (ent[2] == 2) ent[0] = func_00155460__Fv() ? (ent[0] & ~4) : (ent[0] | 4);
+        else if (ent[2] == 11) ent[0] = func_00155508__Fv() ? (ent[0] & ~4) : (ent[0] | 4);
+    }
+    for (int i = 0; i < 6; i++)
+    {
+        int *ent = (int *)(data_0025E440 + i * 0x10);
+        if (ent[2] >= 3 && (ent[2] < 5 || (ent[2] >= 0xF && ent[2] < 0x11)))
+            ent[0] = *(int *)(o + 0x50) ? (ent[0] & ~4) : (ent[0] | 4);
+    }
+    int snd = HashStringCRC32__FPCc(data_00288710);
+    *(int *)(o + 0x10) = CreateDialog130960__FiiiPvi(0x10D, 0, 5, data_0025E3F0, 0);
+    SetField18__12UnkObj130AC0i(*(int *)(o + 0x10), snd); SetField1C__12UnkObj130AC0i(*(int *)(o + 0x10), snd);
+    *(int *)(o + 0x18) = CreateDialog130960__FiiiPvi(0x124, 0, 3, data_0025E4A0, 0);
+    SetField18__12UnkObj130AC0i(*(int *)(o + 0x18), snd); SetField1C__12UnkObj130AC0i(*(int *)(o + 0x18), snd);
+    *(int *)(o + 0x1C) = CreateDialog130960__FiiiPvi(0x12D, 0, 8, data_0025E4D0, 0);
+    SetField18__12UnkObj130AC0i(*(int *)(o + 0x1C), snd); SetField1C__12UnkObj130AC0i(*(int *)(o + 0x1C), snd);
+    *(int *)(o + 0x14) = CreateDialog130960__FiiiPvi(0x116, 0, 6, data_0025E440, 0);
+    SetField18__12UnkObj130AC0i(*(int *)(o + 0x14), snd); SetField1C__12UnkObj130AC0i(*(int *)(o + 0x14), snd);
+    u64 l0 = *(u64 *)data_00288720, l1 = *(u64 *)data_00288728;
+    *(int *)(o + 0x40) = func_00187E78__FP12UnkObj187E78iiPvi(__builtin_new(0x10), *(int *)(gGameCtx262250 + 0x380) == 0, 2, &l0, snd, font);
+    *(int *)(o + 0x44) = func_00187E78__FP12UnkObj187E78iiPvi(__builtin_new(0x10), *(int *)(gGameCtx262250 + 0x364) == 0, 2, &l1, snd, font);
+    *(int *)(o + 0x48) = __8FESliderfffffffffPv(__builtin_new(0x18), snd, *(f32 *)(gGameCtx262250 + 0x37C), 200.0f, 40.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f);
+    *(int *)(o + 0x4C) = __8FESliderfffffffffPv(__builtin_new(0x18), snd, *(f32 *)(gGameCtx262250 + 0x378), 200.0f, 40.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    *(int *)(o + 0x1CC) = 0xBABEBABE;
+    void *texbuf = func_001BD558__Fii(0x400, 4);
+    glBindTexture(0xDE1, *(int *)(o + 0x1CC));
+    glTexImage2D(0xDE1, 0, 3, 0x100, 0x100, 0, 0x1908, 0x1401, texbuf);
+    glTexParameteri(0xDE1, 0x2801, 0x2601);
+    glTexParameteri(0xDE1, 0x2800, 0x2601);
+    glTexParameteri(0xDE1, 0x2802, 0x2900);
+    glTexParameteri(0xDE1, 0x2803, 0x2900);
+    MemFree1BD978__FPv(texbuf);
+    return o;
+}
+#endif

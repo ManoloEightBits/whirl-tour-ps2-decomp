@@ -1843,4 +1843,181 @@ void UpdateSceneNodes14D788(UnkScene14D788 *arg0)
     for (int j = 0; j < GetCount__14UnkArray1BB0D0(arg0->mListA4); j++)
         func_00170B30__Fif(ArrayGetElement1BB098__FPvi__FPvi(arg0->mListA4, j), arg0->mStep10);
 }
+
+extern "C" {
+int FindStreamEntry10_1B0AC0__FPv(void *);
+int FindStreamEntry6_1B0A10__FPv(void *);
+void *RegisterGap1843A8__FiP9UnkObjDefPc(int, int, void *);
+void *__builtin_new(unsigned int);
+void *func_0010FDD8__FPcT0iPf(void *, void *, int, int);
+void *func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(int, void *, void *, int);
+void func_00126620__Fiiii(int, void *, void *, int);
+void *func_001437D0__FiP9UnkObjDefP12UnkObj1437D0(int, int, void *);
+void *func_001439F8__FiP9UnkObjDefP12UnkObj1437D0(int, int, void *);
+void *func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef(void *, int);
+void func_0014FB08__FPvii(void *, int, int);
+void *func_001622F8__FP12UnkObj1621F8P12UnkArg1622F8P14FlockDef161F38(void *, void *, int);
+void *func_00163A50(void *, void *, int);
+void func_0016F8D0__FPv(int, int);
+void *func_0016FCF0__FiiPc(int, int, void *);
+void func_00170CB8__FPci(void *, int);
+int func_00184E28__FiiPi(int, int, int *);
+int func_001B08A0(void *);
+void func_001BB250__FiPv(void *, void **);
+void func_001F3470__FP22IVP_Real_Object_Fields(void *);
+void func_001F48A0__Fi(void *);
+void *memset(void *, int, unsigned int);
+}
+
+static void *MakeEntity14DE38(char *arg1, int arg2, void *physObj)
+{
+    char *ent = (char *)MemAlloc1BD958(0x20);
+    if (!ent)
+        return 0;
+    func_0014FB08__FPvii(ent, arg2, 0);
+    *(int *)ent = *(int *)arg1;
+    *(void **)(ent + 0x18) = physObj;
+    int col = 0;
+    int info[3];
+    memset(info, 0, 0xC);
+    if (func_00184E28__FiiPi(*(int *)arg1, 3, info))
+    {
+        col = func_0016F768(__builtin_new(0x58), (int)physObj, info[0], info[1], info[2]);
+        func_0016F8D0__FPv(col, 0);
+        func_001F48A0__Fi(physObj);
+        func_001F1E40((int)physObj, 0);
+        func_001F3470__FP22IVP_Real_Object_Fields(physObj);
+    }
+    *(int *)(ent + 0x1C) = col;
+    if (col)
+    {
+        func_00126620__Fiiii(*(int *)arg1, ent, CallIfSet14F128__17UnkCallback14F128iii, 0);
+        *(void **)(ent + 0x14) = Method14F5D8__12UnkObj14F5D8;
+    }
+    return ent;
+}
+
+extern "C" void func_0014DE38(char *arg0, char *arg1, int arg2)
+{
+    switch (*(u32 *)(arg1 + 8))
+    {
+    case 0xB66091F2:
+    {
+        int a = Action182F88(*(int *)arg1);
+        void *p = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(arg2, arg1 + 0x18, arg1 + 0x24, func_001B08A0(arg1));
+        if (a && p)
+        {
+            void *o = func_001439F8__FiP9UnkObjDefP12UnkObj1437D0(a, arg2, p);
+            if (o) func_001BB250__FiPv(*(void **)(arg0 + 0xC8), &o);
+            void *e = MakeEntity14DE38(arg1, arg2, p);
+            func_001BB250__FiPv(*(void **)(arg0 + 0xE4), &e);
+        }
+        break;
+    }
+    case 0xE7F92207:
+    {
+        int info[3];
+        memset(info, 0, 0xC);
+        int r = 0;
+        if (func_00184E28__FiiPi(*(int *)arg1, 3, info))
+            r = func_0018BE68(info[0], info[1], info[2]);
+        func_00170CB8__FPci(arg1, r);
+        break;
+    }
+    case 0x8BE4F9DD:
+    {
+        int se = FindStreamEntry10_1B0AC0__FPv(arg1);
+        if (se)
+        {
+            void *o = func_0010FDD8__FPcT0iPf(__builtin_new(0x190), arg1, arg2, se);
+            func_001BB250__FiPv(*(void **)(arg0 + 0xA4), &o);
+        }
+        break;
+    }
+    case 0xFB3314DA:
+    {
+        int se = FindStreamEntry6_1B0A10__FPv(arg1);
+        if (se)
+        {
+            void *o = func_00163A50(__builtin_new(0x130), arg1, se);
+            func_001BB250__FiPv(*(void **)(arg0 + 0xA0), &o);
+        }
+        break;
+    }
+    case 0x9E3A2F6D:
+    {
+        void *p = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(arg2, arg1 + 0x18, arg1 + 0x24, func_001B08A0(arg1));
+        if (p)
+        {
+            void *o = RegisterGap1843A8__FiP9UnkObjDefPc(*(int *)(arg1 + 0x10), arg2, p);
+            if (o) func_001BB250__FiPv(*(void **)(arg0 + 0xA8), &o);
+            void *e = MakeEntity14DE38(arg1, arg2, p);
+            func_001BB250__FiPv(*(void **)(arg0 + 0xE4), &e);
+        }
+        break;
+    }
+    case 0xF00F7BE:
+    {
+        void *p = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(arg2, arg1 + 0x18, arg1 + 0x24, func_001B08A0(arg1));
+        if (p)
+        {
+            void *o = func_0016FCF0__FiiPc(*(int *)(arg1 + 0x10), arg2, p);
+            if (o) func_001BB250__FiPv(*(void **)(arg0 + 0xAC), &o);
+            void *e = MakeEntity14DE38(arg1, arg2, p);
+            func_001BB250__FiPv(*(void **)(arg0 + 0xE4), &e);
+        }
+        break;
+    }
+    case 0x769B31E2:
+    {
+        int a = Action182F88(*(int *)arg1);
+        if (a)
+        {
+            void *o = func_001622F8__FP12UnkObj1621F8P12UnkArg1622F8P14FlockDef161F38(__builtin_new(0xA0), arg1, a);
+            if (o) func_001BB250__FiPv(*(void **)(arg0 + 0xC4), &o);
+        }
+        break;
+    }
+    case 0x7207CC75:
+    {
+        int a = Action182F88(*(int *)arg1);
+        void *p = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(arg2, arg1 + 0x18, arg1 + 0x24, func_001B08A0(arg1));
+        if (a && p)
+        {
+            void *o = func_001437D0__FiP9UnkObjDefP12UnkObj1437D0(a, arg2, p);
+            if (o) func_001BB250__FiPv(*(void **)(arg0 + 0xCC), &o);
+            void *e = MakeEntity14DE38(arg1, arg2, p);
+            func_001BB250__FiPv(*(void **)(arg0 + 0xE4), &e);
+        }
+        break;
+    }
+    case 0xD7A12492:
+    {
+        char *ent = (char *)MemAlloc1BD958(0x24);
+        if (ent)
+        {
+            func_0014FB08__FPvii(ent, arg2, 0);
+            char *o = (char *)func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef(arg1, arg2);
+            *(char **)(ent + 0x18) = o;
+            *(char **)(o + 0xA8) = ent;
+            *(int *)(ent + 0x1C) = func_001B0D08(arg1);
+            *(char **)(ent + 0x20) = arg0;
+            void *ep = ent;
+            func_001BB250__FiPv(*(void **)(arg0 + 0xDC), &ep);
+        }
+        break;
+    }
+    default:
+    {
+        char *p = (char *)func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(arg2, arg1 + 0x18, arg1 + 0x24, func_001B08A0(arg1));
+        if (p)
+        {
+            void *e = MakeEntity14DE38(arg1, arg2, p);
+            func_001BB250__FiPv(*(void **)(arg0 + 0xE4), &e);
+            *(void **)(p + 0xA8) = e;
+        }
+        break;
+    }
+    }
+}
 #endif

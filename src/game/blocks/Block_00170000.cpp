@@ -1132,4 +1132,279 @@ void UpdateGroundEffects172748(void *rider)
         }
     }
 }
+
+extern "C" {
+void CreateNumberText138820__Fiifff(int, int, f32, f32, f32);
+void DrawFillBox137838__FPCcifffffffffffff(const char *, int, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_00137BD8__Fiffff(int, f32, f32, f32, f32);
+void func_00137FF0__Ffffff(f32, f32, f32, f32, f32);
+void func_00138210__Fffffffff(f32, f32, f32, f32, f32, f32, f32, f32);
+void DrawBegin19A640__Fv();
+void DrawEnd19A6B0__Fv();
+void DrawText19B758__FPv(void *);
+f32 GetSickMeterMax1255C8__Fv();
+int fptodp(f32);
+int func_00155970__Fv();
+void func_00186208__FPi(void *);
+int rand();
+int sprintf(char *, const char *, ...);
+extern char data_00262CC0[];
+extern char data_002A4670[];
+extern char data_002A4678[];
+extern char *gGameCtx262250;
+}
+
+extern "C" void func_00172EE8(char *arg0, int arg1)
+{
+    f32 *lay = (*(int *)gGameCtx262250 == 5 || *(int *)(gGameCtx262250 + 0x1C) == 1)
+        ? (f32 *)data_00262CC0
+        : (f32 *)(data_00262CC0 + arg1 * 0x20);
+    DrawBegin19A640__Fv();
+    if (!(*(int *)(arg0 + 0x18) & 8))
+        func_00137FF0__Ffffff(lay[0], 800.0f, lay[1], lay[2], *(f32 *)(arg0 + 0x70) * 0.01f);
+    f32 flick = (f32)(rand() % 10001) * 0.00002f;
+    int hot = (*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68);
+    func_00138210__Fffffffff(lay[3], 350.0f, lay[4], 330.0f, *(f32 *)(arg0 + 0x74) / GetSickMeterMax1255C8__Fv(),
+        hot ? flick + 0.3f : 0.2f, hot ? flick + 0.8f : 0.75f, hot ? 0.0f : 0.2f);
+    if (func_00155970__Fv())
+        CreateNumberText138820__Fiifff(*(int *)&lay[7], *(int *)(arg0 + 0x6C), lay[5], 900.0f, lay[6]);
+    f32 boost = (*(f32 *)(arg0 + 0x630) > *(f32 *)(arg0 + 0x62C)) ? *(f32 *)(arg0 + 0x630) : *(f32 *)(arg0 + 0x62C);
+    if (boost != 0.0f)
+        DrawFillBox137838__FPCcifffffffffffff(data_002A4670, 0, 800.0f, 725.0f, 150.0f, 15.0f, boost, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 30.0f);
+    int mode = **(int **)(arg0 + 0x208);
+    if (mode == 7 && *(int *)(gGameCtx262250 + 0x36C))
+        func_00137BD8__Fiffff(1, 500.0f, 500.0f, 300.0f, *(f32 *)(arg0 + 0x544));
+    if (mode == 0xA && *(int *)(gGameCtx262250 + 0x36C))
+        func_00137BD8__Fiffff(0, 500.0f, 500.0f, 300.0f, *(f32 *)(arg0 + 0x558));
+    if (mode == 0xB && *(int *)(gGameCtx262250 + 0x36C))
+        func_00137BD8__Fiffff(1, 500.0f, 500.0f, 300.0f, *(f32 *)(arg0 + 0x5BC));
+    if (mode == 0xD)
+        DrawFillBox137838__FPCcifffffffffffff(0, 1, 800.0f, 360.0f, 20.0f, 300.0f, *(f32 *)(arg0 + 0x678), 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, -20.0f);
+    glDisable(0xB71);
+    func_00186208__FPi(*(void **)(arg0 + 0x500));
+    if (*(f32 *)(arg0 + 0x524) > 0.0f)
+    {
+        char buf[0x80];
+        char *txt = *(char **)(arg0 + 0x528);
+        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 750.0f; *(f32 *)(txt + 0xC) = 0.0f;
+        *(int *)txt |= 0x22;
+        *(f32 *)(txt + 0x1C) = 1.0f; *(f32 *)(txt + 0x20) = 1.0f; *(f32 *)(txt + 0x24) = 1.0f;
+        *(int *)(txt + 0x28) = 0x80808080;
+        sprintf(buf, data_002A4678, fptodp(*(f32 *)(arg0 + 0x524)));
+        *(char **)(txt + 0x30) = buf;
+        DrawText19B758__FPv(txt);
+    }
+    glEnable(0xB71);
+    DrawEnd19A6B0__Fv();
+}
+
+extern "C" {
+int Action182F88__Fi(int);
+void Action1B8A30__9AnimModelf(int, f32);
+void CopyStruct98_1219C0__FPvT0(void *, void *);
+int CreateAnimModel119AF8__Fi(int);
+int CreateTextObj198E48__FPvPCcffi(int, const char *, f32, f32, f32);
+int FindFont1264A8__FPCc(const char *);
+int FindPickupDef__FPCc(const char *);
+int FindResourceOfType5_1262B0__Fi(int);
+int GetPtr130__7Scooter(void *);
+int GetPtr78__7Scooter(void *);
+int HashStringCRC32__FPCc(const char *);
+void LoadTrickState17F328__FP7ScooterP13UnkTrickState(void *, int);
+void Mat4x4Identity1B38D0__FPv(void *);
+void MatToQuat1B2DF0__FP5Vec4fPv(void *, int);
+void SetField80__9AnimModeli(int, int);
+void SetField84Bounded__9AnimModelUi(int, int);
+void SetSoundId__11SoundEffecti(void *, int);
+void Start1419A0__11SoundEffecti(void *, int);
+int __10IP_RotCtrlP10UnkCtrlObjf(void *, int, f32);
+void *__11SoundEffectiPC5Vec3fifff(void *, int, int, int, f32, f32, f32);
+int __9ScootCtrlP10UnkCtrlObj(void *, int);
+void *__builtin_new(unsigned int);
+int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(int, f32 *, void *, int);
+int func_0012F978__FPcPvUcUcUc(void *, int, int, int, int);
+int func_001515D8__Fv();
+void func_0017EF90__FPc(void *);
+int func_00185650__Fiif(int, int, f32);
+int func_00185828__FP12UnkObj185828(void *);
+int func_0018EB78__FPci(void *, int);
+int func_0018F9A0__Fiii(void *, void *, void *);
+int func_00194DE0__Fi(int);
+int func_001987B0__Fv();
+void *func_001BD558__Fii(int, int);
+void func_001F3620__FP22IVP_Real_Object_Fieldsi(int, void *, void *, void *);
+void func_001F48E0(int, int, f32);
+extern char data_00262FA8[];
+extern char data_002A4518[];
+extern char data_002A4528[];
+extern char data_002A4540[];
+extern char data_002A4558[];
+extern char data_002A4568[];
+extern char data_002A4578[];
+extern char data_002A4588[];
+extern char data_002A45A8[];
+extern char data_002A4860[];
+extern char func_00176768__FPvP7Scooter[];
+}
+
+extern "C" void *func_001713F0(char *arg0, char *arg1, char *arg2, int arg3, int arg4, f32 *arg5, int arg6, int arg7, int arg8, int arg9)
+{
+    char *o = (char *)func_001BD558__Fii(0x690, 4);
+    if (!o)
+        return 0;
+    int def = FindPickupDef__FPCc(data_002A4558);
+    void *c0 = MemAlloc1BD958(0x518);
+    *(void **)(o + 0x1C4) = c0;
+    CopyStruct98_1219C0__FPvT0(c0, arg0);
+    void *c1 = MemAlloc1BD958(0x518);
+    *(void **)(o + 0x1C8) = c1;
+    CopyStruct98_1219C0__FPvT0(c1, arg1);
+    *(void **)(o + 0x1C0) = *(void **)(o + 0x1C4);
+    f32 pos[3] = { arg5[0] + 0.01f, arg5[1], arg5[2] + 0.024f };
+    f32 quat[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    *(int *)(o + 0x1D0) = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, pos, quat, 0);
+    *(int *)(o + 0x1CC) = __9ScootCtrlP10UnkCtrlObj(__builtin_new(0x28), *(int *)(o + 0x1D0));
+    char *ivp = (char *)__builtin_new(0x4C);
+    *(void **)(ivp + 4) = data_002A4860;
+    *(int *)ivp = 7;
+    *(int *)(ivp + 8) = *(int *)(o + 0x1D0);
+    *(int *)(ivp + 0xC) = 0;
+    *(f32 *)(ivp + 0x40) = 0.0f; *(f32 *)(ivp + 0x44) = 1.0f; *(f32 *)(ivp + 0x48) = 0.0f;
+    *(f32 *)(ivp + 0x28) = 0.0f; *(f32 *)(ivp + 0x2C) = 1.0f; *(f32 *)(ivp + 0x30) = 0.0f;
+    *(f32 *)(ivp + 0x1C) = 0.0f; *(f32 *)(ivp + 0x20) = 0.0f; *(f32 *)(ivp + 0x24) = 0.0f;
+    *(f32 *)(ivp + 0x10) = 0.0f; *(f32 *)(ivp + 0x14) = 0.0f; *(f32 *)(ivp + 0x18) = 0.0f;
+    *(void **)(o + 0x1D4) = ivp;
+    func_001F3620__FP22IVP_Real_Object_Fieldsi(*(int *)(o + 0x1D0), ivp, ivp + 0x1C, ivp + 0x10);
+    *(int *)(o + 0x190) = 0;
+    *(int *)(o + 0x68) = arg9;
+    Mat4x4Identity1B38D0__FPv(o + 0x130);
+    char buf[0x100];
+    sprintf(buf, data_002A4518, arg2);
+    int res5 = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(buf));
+    if (!res5)
+        res5 = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(data_002A4528));
+    f32 q2[4];
+    MatToQuat1B2DF0__FP5Vec4fPv(q2, GetPtr130__7Scooter(o));
+    f32 pos2[3] = { pos[0], pos[1] - 0.4f, pos[2] };
+    *(int *)(o + 0x1D8) = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(FindPickupDef__FPCc(data_002A4540), pos2, q2, res5);
+    *(int *)(o + 0x1DC) = __10IP_RotCtrlP10UnkCtrlObjf(__builtin_new(0x30), *(int *)(o + 0x1D0), 0.8f);
+    func_001F48E0(*(int *)(o + 0x1D0), *(int *)(o + 0x1D8), -1.0f);
+    *(int *)(o + 0x1F4) = 0;
+    int m = CreateAnimModel119AF8__Fi((int)arg2);
+    *(int *)(o + 0x1A0) = m;
+    Action1B8A30__9AnimModelf(m, *(f32 *)(arg0 + 0x164));
+    *(int *)(o + 0x1A4) = func_0012F978__FPcPvUcUcUc(__builtin_new(0x30), m, 1, 0x84, 0xA4);
+    *(int *)(o + 0x1E0) = arg4;
+    *(f32 *)(o + 0x70) = 100.0f;
+    *(int *)(o + 0x1E4) = 0;
+    *(int *)(o + 0x1A8) = arg3;
+    *(int *)(o + 0x52C) = 0;
+    *(int *)(o + 0x18) = 0;
+    *(int *)(o + 0x6C) = 0;
+    *(int *)(o + 0x74) = 0;
+    *(f32 *)(o + 0x84) = 0.0f; *(f32 *)(o + 0x88) = 0.0f; *(f32 *)(o + 0x8C) = 0.0f;
+    *(f32 *)(o + 0x90) = 0.0f;
+    *(f32 *)(o + 0x9C) = 0.0f;
+    *(f32 *)(o + 0x98) = arg5[3];
+    *(f32 *)(o + 0x544) = 0.0f; *(f32 *)(o + 0x548) = 0.0f; *(f32 *)(o + 0x54C) = 0.0f;
+    *(f32 *)(o + 0x558) = 0.0f; *(f32 *)(o + 0x55C) = 0.0f; *(f32 *)(o + 0x560) = 0.0f;
+    *(f32 *)(o + 0x5BC) = 0.0f; *(f32 *)(o + 0x5C0) = 0.0f; *(f32 *)(o + 0x5C4) = 0.0f;
+    *(f32 *)(o + 0x5B0) = 0.0f; *(f32 *)(o + 0x5B4) = 0.0f; *(f32 *)(o + 0x5B8) = 0.0f;
+    *(int *)(o + 0x5A8) = 0;
+    *(f32 *)(o + 0xC8) = 1.0f;
+    *(int *)(o + 0x56C) = 0; *(int *)(o + 0x570) = 0; *(int *)(o + 0x5C8) = 0;
+    *(f32 *)(o + 0x624) = 1.0f;
+    *(int *)(o + 0x508) = 0; *(int *)(o + 0x50C) = 0;
+    *(int *)(o + 0x638) = -1;
+    *(int *)(o + 0xA8) = 0; *(int *)(o + 0xAC) = 0; *(int *)(o + 0xB0) = 0; *(int *)(o + 0xB4) = 0;
+    *(int *)(o + 0xB8) = 0; *(int *)(o + 0xBC) = 0; *(int *)(o + 0xC0) = 0; *(int *)(o + 0xC4) = 0;
+    *(int *)(o + 0xA0) = 0;
+    *(int *)(o + 0xCC) = 1;
+    *(f32 *)(o + 0x78) = pos[0]; *(f32 *)(o + 0x7C) = pos[1]; *(f32 *)(o + 0x80) = pos[2];
+    *(f32 *)(o + 0xD0) = 0.8f;
+    *(f32 *)(o + 0x18C) = 0.4f;
+    *(f32 *)(o + 0x120) = 0.0f; *(f32 *)(o + 0x124) = 1.0f; *(f32 *)(o + 0x128) = 0.0f;
+    *(f32 *)(o + 0xD4) = 0.0f; *(f32 *)(o + 0xD8) = 1.0f; *(f32 *)(o + 0xDC) = 0.0f;
+    Mat4x4Identity1B38D0__FPv(o + 0xE0);
+    Mat4x4Identity1B38D0__FPv(o + 0x130);
+    *(f32 *)(o + 0x110) = pos[0]; *(f32 *)(o + 0x114) = pos[1]; *(f32 *)(o + 0x118) = pos[2]; *(f32 *)(o + 0x11C) = 1.0f;
+    *(int *)(o + 0x170) = 0;
+    *(f32 *)(o + 0x51C) = 1.0f;
+    *(int *)(o + 0x5F8) = 1;
+    *(f32 *)(o + 0x174) = 1.0f; *(f32 *)(o + 0x178) = 1.0f; *(f32 *)(o + 0x17C) = 1.0f;
+    *(f32 *)(o + 0x180) = 0.0f;
+    *(f32 *)(o + 0x524) = 0.0f;
+    *(f32 *)(o + 0x63C) = 0.0f; *(f32 *)(o + 0x640) = 0.0f; *(f32 *)(o + 0x644) = 0.0f; *(f32 *)(o + 0x648) = 0.0f;
+    *(f32 *)(o + 0x5F0) = 0.0f; *(f32 *)(o + 0x5F4) = 0.0f;
+    *(f32 *)(o + 0x278) = 0.0f;
+    *(f32 *)(o + 0x194) = 0.0f; *(f32 *)(o + 0x198) = 0.0f; *(f32 *)(o + 0x19C) = 0.0f;
+    *(int *)(o + 0x500) = func_00185828__FP12UnkObj185828(__builtin_new(0x2F0));
+    *(int *)(o + 0x528) = CreateTextObj198E48__FPvPCcffi(FindFont1264A8__FPCc(data_002A4568), 0, 0.0f, 0.0f, 0.0f);
+    *(int *)(o + 0x208) = func_0018F9A0__Fiii(data_00262FA8, func_00176768__FPvP7Scooter, o);
+    int s = func_00185650__Fiif(arg3, 0x64, *(f32 *)(arg0 + 0x168));
+    *(int *)(o + 0x220) = -1;
+    *(f32 *)(o + 0x510) = 0.0f;
+    *(int *)(o + 0x210) = -1; *(int *)(o + 0x218) = -1; *(int *)(o + 0x21C) = -1;
+    *(int *)(o + 0x27C) = 0; *(int *)(o + 0x280) = 0;
+    *(int *)(o + 0x20C) = s;
+    LoadTrickState17F328__FP7ScooterP13UnkTrickState(o, arg8);
+    *(int *)(o + 0x1C) = 0;
+    *(int *)(o + 0x1FC) = 0;
+    *(int *)(o + 0x1F0) = func_0018EB78__FPci(__builtin_new(0x48), 0x64);
+    *(int *)(o + 0x1F8) = FindPickupDef__FPCc(data_002A4578);
+    *(int *)(o + 0x200) = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(data_002A4588));
+    *(int *)(o + 0x204) = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(data_002A45A8));
+    if (*(int *)(arg2 + 0x94))
+        SetField80__9AnimModeli(*(int *)(o + 0x1A0), arg6);
+    if (*(int *)(arg2 + 0xC8))
+        SetField84Bounded__9AnimModelUi(*(int *)(o + 0x1A0), arg7);
+    for (int i = 0; i < 0x18; i++)
+    {
+        int *cnt = (int *)(o + 0x284 + i * 4);
+        *cnt = 0;
+        int n = *(int *)(arg0 + 0x204 + i * 4);
+        for (int j = 0; j < n; j++)
+        {
+            int a = Action182F88__Fi(*(int *)(arg0 + 0x264 + i * 4 + j * 4));
+            if (a)
+            {
+                *(int *)(o + 0x2E4 + (*cnt + i) * 4) = func_00194DE0__Fi(a);
+                (*cnt)++;
+            }
+        }
+    }
+    for (int k = 0; k < 1; k++)
+    {
+        void **p = (void **)(o + 0x344 + k * 4);
+        for (int m2 = 0; m2 < 5; m2++)
+        {
+            void *se = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, GetPtr78__7Scooter(o), 0, 50.0f, 1.0f, 1.0f);
+            p[m2] = se;
+            if (m2 == 4)
+                *(int *)((char *)se + 0x2C) |= 1;
+            *(int *)((char *)se + 0x2C) &= ~4;
+        }
+    }
+    void *se1 = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, GetPtr78__7Scooter(o), 0, 50.0f, 1.0f, 1.0f);
+    *(void **)(o + 0x358) = se1;
+    SetSoundId__11SoundEffecti(se1, (int)0xD0E23267);
+    *(int *)(o + 0x368) = *(int *)(arg2 + 0x51C);
+    void *se2 = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, GetPtr78__7Scooter(o), 0, 50.0f, 1.0f, 1.0f);
+    *(void **)(o + 0x370) = se2;
+    *(int *)((char *)se2 + 0x2C) &= ~4;
+    *(int *)(o + 0x364) = 1;
+    *(int *)(o + 0x36C) = 0;
+    char *cfg = *(char **)(o + 0x1C0);
+    for (int i = 0; i < *(int *)(cfg + 0x50C); i++)
+        SetSoundId__11SoundEffecti(*(void **)(o + 0x354 + i * 4), *(int *)(cfg + 0x510 + i * 4));
+    for (int i = 0; i < *(int *)(cfg + 0x504); i++)
+    {
+        SetSoundId__11SoundEffecti(*(void **)(o + 0x350 + i * 4), *(int *)(cfg + 0x508 + i * 4));
+        Start1419A0__11SoundEffecti(*(void **)(o + 0x350 + i * 4), 0);
+    }
+    *(int *)(o + 0x10) = func_001987B0__Fv();
+    func_0017EF90__FPc(o);
+    *(int *)(o + 0x14) = func_001515D8__Fv();
+    return o;
+}
 #endif

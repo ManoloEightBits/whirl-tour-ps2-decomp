@@ -608,3 +608,213 @@ void DrawMarkerAndNumbers149478(UnkHud149478 *arg0)
     DrawText19B758__FPv(arg0->mText0C);
     DrawEnd19A6B0();
 }
+
+#ifdef NON_MATCHING
+extern "C" {
+void Action1974D8At14C198__Fv(void *);
+char **ArrayGetElement1BB098__FPvi__FPvi(int, int);
+int GetCount__14UnkArray1BB0D0(int);
+int HashStringCRC32__FPCc(const char *);
+void QueueAssetLoad125FA8__FiPCcii(int, const char *, int, int);
+void Release198F38__FPv(int);
+int UpdateDialog130760__FPvP5FEPadi(int, void *, int);
+int func_00115F58__Fv(int);
+int func_00126068__Fv();
+void func_00126198__Fiii(int, void *, void *);
+void func_00136C70__FPvi(void *, int);
+int func_0014C720__FPcT0(int, int);
+int func_0014C900__FPi(int);
+int func_0014C928__Fii(int, int);
+int func_0014CAF8__FPvUi(int, u32);
+extern char data_00289538[];
+extern char data_00289550[];
+extern char data_00289568[];
+extern char data_00289580[];
+extern char data_00289590[];
+extern char data_00289598[];
+extern char data_0025E6F0[];
+extern char *gFEPad2659B0;
+}
+
+static inline void ClearLists149800(char *arg0)
+{
+    while (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)) > 0)
+    {
+        Destroy14CC78(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC0), 0));
+        func_001BB348(*(int *)(arg0 + 0xC0), 0);
+    }
+    while (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)) > 0)
+    {
+        char *item = *ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), 0);
+        char *sub = *(char **)(item + 0x20);
+        if (sub)
+        {
+            char *vt = *(char **)(sub + 4);
+            void (*dtor)(void *, int) = *(void (**)(void *, int))(vt + 0x2C);
+            dtor(sub + *(s16 *)(vt + 0x28), 3);
+        }
+        Release198F38__FPv(*(int *)(item + 0xC));
+        MemFree1BD978(item);
+        func_001BB348(*(int *)(arg0 + 0xBC), 0);
+    }
+    char *s98 = *(char **)(arg0 + 0x98);
+    *(int *)(s98 + 0x18) = func_00115F58__Fv(*(int *)(s98 + 0x18));
+    func_00136C70__FPvi(s98, 0);
+}
+
+static inline void TickLists149800(char *arg0)
+{
+    f32 dt = *(f32 *)(arg0 + 0x10);
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
+        func_0014CD28(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC0), i), dt);
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
+    {
+        char *item = *ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), i);
+        *(int *)(item + 0x18) = func_0014C900__FPi(func_0014C928__Fii(*(int *)(arg0 + 0xD4), 0));
+        func_00149278(item, dt);
+    }
+    if (*(f32 *)(arg0 + 0xB4) == 0.0f)
+        GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC));
+}
+
+extern "C" void func_00149800(char *arg0) __asm__("data_00149800");
+extern "C" void func_00149800(char *arg0)
+{
+    f32 dt = *(f32 *)(arg0 + 0x10);
+    f32 t = *(f32 *)(arg0 + 0xC8) + dt;
+    f32 rem = *(f32 *)(arg0 + 0xB0) - dt;
+    if (rem < 0.0f) rem = 0.0f;
+    *(f32 *)(arg0 + 0xB0) = rem;
+    *(f32 *)(arg0 + 0xC8) = t;
+    *(int *)(arg0 + 0xC4) = (int)(2.0f * t) & 1;
+
+    switch (*(int *)(arg0 + 0x94))
+    {
+    case 0x400:
+        *(f32 *)(arg0 + 0xB4) = 40.0f;
+        *(f32 *)(arg0 + 0xB8) = 40.0f;
+        *(int *)(arg0 + 0xA4) = HashStringCRC32__FPCc(data_00289598);
+        func_00126198__Fiii(0xD, (void *)func_001495D0, arg0);
+        *(int *)(arg0 + 0x94) = 0x900;
+        break;
+    case 0x100:
+        QueueAssetLoad125FA8__FiPCcii(0x1388, data_00289538, 0, 0);
+        QueueAssetLoad125FA8__FiPCcii(0x1388, data_00289550, 0, 0);
+        QueueAssetLoad125FA8__FiPCcii(0x1388, data_00289568, 0, 0);
+        QueueAssetLoad125FA8__FiPCcii(0x1388, data_00289580, 0, 0);
+        *(int *)(arg0 + 0x94) = 0x300;
+        break;
+    case 0x300:
+        if (func_00126068__Fv() == 0)
+            *(int *)(arg0 + 0x94) = 0x500;
+        break;
+    case 0xE000:
+        ClearLists149800(arg0);
+        *(int *)(arg0 + 0x94) = 0x500;
+        break;
+    case 0x500:
+        *(int *)(arg0 + 0xA4) = HashStringCRC32__FPCc(data_00289590);
+        func_00126198__Fiii(0xD, (void *)func_001495D0, arg0);
+        *(int *)(arg0 + 0x94) = 0x600;
+        break;
+    case 0x600:
+        TickLists149800(arg0);
+        *(int *)(arg0 + 0x94) = UpdateDialog130760__FPvP5FEPadi(*(int *)(arg0 + 0xCC), gFEPad2659B0, 0x80000);
+        if (*(int *)(arg0 + 0x94) == -1)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                int *ent = (int *)(data_0025E6F0 + i * 0x10);
+                if (ent[1] == 0)
+                {
+                    int v = ent[3];
+                    if (v <= 0) v = 1;
+                    else if (v >= 3) v = 2;
+                    ent[3] = v;
+                    *(int *)(arg0 + 0xA8) = v;
+                }
+                else if (ent[1] == 1)
+                {
+                    int v = ent[3];
+                    if (v <= 0) v = 1;
+                    else if (v >= 4) v = 3;
+                    ent[3] = v;
+                    *(int *)(arg0 + 0xAC) = v - 1;
+                }
+            }
+            *(int *)(arg0 + 0x94) = 0x600;
+        }
+        if (*(int *)(gFEPad2659B0 + 0x1C) & 0x08000000)
+            *(int *)(arg0 + 0x94) = 0x700;
+        break;
+    case 0x700:
+        ClearLists149800(arg0);
+        *(int *)(arg0 + 0x94) = 0x800;
+        break;
+    case 0x800:
+        *(int *)(arg0 + 0x94) = 0x400;
+        break;
+    case 0xF000:
+        ClearLists149800(arg0);
+        Action1974D8At14C198__Fv(arg0);
+        break;
+    case 0x900:
+        if (*(int *)(gFEPad2659B0 + 0x1C) & 0x08000000)
+            *(int *)(arg0 + 0x94) = 0x200;
+        break;
+    case 0x200:
+    {
+        f32 b4 = *(f32 *)(arg0 + 0xB4) - dt;
+        *(f32 *)(arg0 + 0xB4) = (b4 > 0.0f) ? b4 : 0.0f;
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
+            func_0014CD28(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC0), i), dt);
+        int fin = 0, out = 0;
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
+        {
+            char *item = *ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), i);
+            *(int *)(item + 0x18) = func_0014C900__FPi(func_0014C928__Fii(*(int *)(arg0 + 0xD4), 0));
+            func_00149278(item, dt);
+            if (*(int *)(item + 4) & 0x200) fin++;
+        }
+        if (*(f32 *)(arg0 + 0xB4) == 0.0f)
+            fin = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC));
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
+            if (*(int *)(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), i) + 4) & 0x100) out++;
+        if (fin + out == GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)))
+        {
+            *(int *)(arg0 + 0x94) = 0xB00;
+            *(f32 *)(arg0 + 0xB0) = 3.0f;
+        }
+        break;
+    }
+    case 0xB00:
+        *(int *)(arg0 + 0x94) = 0xB01;
+        *(int *)(arg0 + 0xD0) = 0;
+        break;
+    case 0xB01:
+    {
+        char *item = *ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), *(int *)(arg0 + 0xD0));
+        if (!(*(int *)(item + 4) & 0x200) &&
+            func_0014CAF8__FPvUi(*(int *)(arg0 + 0xD4), (u32)((*(f32 *)(arg0 + 0xB8) - *(f32 *)(item + 0x14)) * 2000.0f + 1000.0f)))
+            *(int *)(arg0 + 0x94) += 1;
+        else
+            *(int *)(arg0 + 0x94) = 0xB09;
+        break;
+    }
+    case 0xB02:
+        if (rem > 0.0f) TickLists149800(arg0);
+        if (func_0014C720__FPcT0(*(int *)(arg0 + 0xD4), *(int *)(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), *(int *)(arg0 + 0xD0)) + 0x10)))
+            *(int *)(arg0 + 0x94) = 0xB09;
+        break;
+    case 0xB09:
+        *(int *)(arg0 + 0xD0) += 1;
+        *(int *)(arg0 + 0x94) = (*(int *)(arg0 + 0xD0) < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC))) ? 0xB01 : 0xA00;
+        break;
+    case 0xA00:
+        if (rem > 0.0f) TickLists149800(arg0);
+        if (*(int *)(gFEPad2659B0 + 0x1C) & 0x08000000)
+            *(int *)(arg0 + 0x94) = 0xE000;
+        break;
+    }
+}
+#endif

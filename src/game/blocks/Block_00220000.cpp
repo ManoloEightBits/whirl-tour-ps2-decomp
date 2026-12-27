@@ -1558,3 +1558,9 @@ void StepCore223670(char **arg0, Step223670 *arg1, Vec223670 *arg2)
             arg2->Add(r);
     }
 }
+
+struct UnkVec16_2223C8 { u64 a, b; } __attribute__((aligned(16)));
+void func_002223C8(char *arg0, UnkVec16_2223C8 *arg1)
+{
+    *(UnkVec16_2223C8 *)(arg0 + 0x40) = *arg1;
+}

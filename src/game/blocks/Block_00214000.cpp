@@ -1263,3 +1263,200 @@ void UpdateDistance217D90(void *self)
     arg0->mEnds00[0].Queue(a, now, left);
     other->Queue(b, now, left);
 }
+
+#ifdef NON_MATCHING
+extern "C" int func_001D08E0(void *, int, int, int, void *);
+extern "C" void CacheRowsMulVec1FDFA0__FPCcPCvPv(const char *, const void *, void *);
+extern "C" f32 EdgeEdgeDistanceSq2139D8__FPUsT0P10Side212C00T2(const char *, const char *, char *, char *);
+extern "C" f32 InvSqrt208100__Ff(f32);
+extern "C" void Vec3Lerp208120__FP5Vec3fPC5Vec3fT1f(void *, const void *, const void *, f32);
+extern "C" int ClosestEdgePair214ED8(char **, char *, char *, char *, char *);
+extern "C" f32 sqrtf(f32);
+extern "C" f32 fabsf(f32);
+
+struct Cand215350
+{
+    const char *mEdge;
+    const char *mVert;
+    const f32 *mPos;
+    char *mSideA;
+    char *mSideB;
+    f32 mNorm[4];
+};
+
+extern "C" int func_00215350(char **arg0p, char *arg1, char *arg2, void *arg3v, f32 *arg4, char *arg5, char *arg6)
+{
+    char *arg0 = (char *)arg0p;
+    char *arg3 = (char *)arg3v;
+    int left = *(int *)(arg0 + 4) - 1;
+    *(int *)(arg0 + 4) = left;
+    if (left < 0 && func_001D08E0(arg0, 1, (int)arg1, 1, arg2) != 0)
+        return 2;
+
+    f32 *p0 = *(f32 **)arg3;
+    f32 *p1 = (f32 *)(arg3 + 0x10);
+    f32 *nrm = (f32 *)(arg3 + 0x60);
+    f32 dx = p0[0] - p1[0];
+    f32 dy = p0[1] - p1[1];
+    f32 dz = p0[2] - p1[2];
+    f32 dot = dx * nrm[0] + dy * nrm[1] + dz * nrm[2];
+    f32 invLen = 1.0f / sqrtf(nrm[0] * nrm[0] + nrm[1] * nrm[1] + nrm[2] * nrm[2]);
+    u32 neg = (*(u32 *)&dot) >> 31;
+
+    f32 tmpA[4], tmpB[4], tmpC[4];
+    tmpA[0] = nrm[0]; tmpA[1] = nrm[1]; tmpA[2] = nrm[2]; tmpA[3] = nrm[3];
+    CacheDotRows1FDFF0__FPCcPCvPv(*(char **)(arg6 + 8), tmpA, tmpB);
+    CacheRowsMulVec1FDFA0__FPCcPCvPv(*(char **)(arg5 + 8), tmpB, tmpC);
+
+    char *pair = *(char **)arg0;
+    *(f32 *)(pair + 0x54) = fabsf(dot * invLen) - *(f32 *)(pair + 0x50);
+    f32 scale = 2.0f * ((f32)neg - 0.5f) * invLen;
+    f32 *pn = (f32 *)(pair + 0x60);
+    pn[0] = tmpB[0] * scale;
+    pn[1] = tmpB[1] * scale;
+    pn[2] = tmpB[2] * scale;
+    f32 *c5 = (f32 *)(*(char **)(arg5 + 8) + 0x60);
+    f32 *c6 = (f32 *)(*(char **)(arg6 + 8) + 0x60);
+    *(f32 *)(pair + 0x58) = (c5[0] - c6[0]) * pn[0] + (c5[1] - c6[1]) * pn[1] + (c5[2] - c6[2]) * pn[2];
+
+    f32 q0[4], q1[4];
+    func_002140B8__FPCvPcT1Pv(*(const void **)arg3, arg6, arg5, q0);
+    func_002140B8__FPCvPcT1Pv(*(const void **)(arg3 + 4), arg6, arg5, q1);
+
+    const char *eA = *(const char **)(arg3 + 0x54);
+    const char *eB = *(const char **)(arg3 + 0x50);
+    Cand215350 cand[4];
+    cand[0].mEdge = arg1 + (((int)*(const int *)arg1 * 2) >> 17) * 4;
+    cand[0].mVert = eA;
+    cand[0].mPos = q0;
+    cand[0].mSideA = arg6;
+    cand[0].mSideB = arg5;
+
+    cand[1].mEdge = arg1;
+    cand[1].mVert = eA + (((int)*(const int *)eA * 2) >> 17) * 4;
+    cand[1].mPos = q1;
+    cand[1].mSideA = arg6;
+    cand[1].mSideB = arg5;
+
+    cand[2].mEdge = arg2 + (((int)*(const int *)arg2 * 2) >> 17) * 4;
+    cand[2].mVert = eB;
+    cand[2].mPos = (const f32 *)(arg3 + 0x10);
+    cand[2].mSideA = arg5;
+    cand[2].mSideB = arg6;
+
+    cand[3].mEdge = arg2;
+    cand[3].mVert = eB + (((int)*(const int *)eB * 2) >> 17) * 4;
+    cand[3].mPos = (const f32 *)(arg3 + 0x20);
+    cand[3].mSideA = arg5;
+    cand[3].mSideB = arg6;
+
+    int flags[4];
+    for (int i = 0; i < 4; i++)
+    {
+        unsigned long ea = (unsigned long)cand[i].mEdge & 0xFFFFFFF0UL;
+        const char *hdr = (const char *)(ea - (*(const int *)ea & 0xFFF) * 0x10 - 0x10);
+        TriangleNormal2141E8__FPCcT0Pv(cand[i].mEdge, hdr, cand[i].mNorm);
+        const f32 *v = cand[i].mPos;
+        f32 d = v[0] * cand[i].mNorm[0] + v[1] * cand[i].mNorm[1] + v[2] * cand[i].mNorm[2];
+        flags[i] = (int)(((*(u32 *)&d) >> 31) ^ (u32)((i >> 1) ^ neg));
+    }
+
+    f32 bestCos = -0.000004f;
+    const char *bestVert = 0;
+    const char *bestEdge = 0;
+    char *bestSideA = 0;
+    char *bestSideB = 0;
+    f32 bestBary[4];
+    for (int i = 0; i < 4; i++)
+    {
+        int idx = i ^ neg;
+        const f32 *vA = cand[idx].mPos;
+        const f32 *vB = cand[idx ^ 1].mPos;
+        const Cand215350 *target = &cand[idx ^ flags[i]];
+        f32 ex = vA[0] - vB[0];
+        f32 ey = vA[1] - vB[1];
+        f32 ez = vA[2] - vB[2];
+        f32 *nn = cand[i].mNorm;
+        f32 num = ex * nn[0] + ey * nn[1] + ez * nn[2];
+        if (num < 0.0f)
+        {
+            f32 invN = InvSqrt208100__Ff(nn[0] * nn[0] + nn[1] * nn[1] + nn[2] * nn[2]);
+            f32 cosv = num * InvSqrt208100__Ff(ex * ex + ey * ey + ez * ez) * invN;
+            if (cosv < bestCos)
+            {
+                f32 bary[4];
+                ProjectOnTriangle212A70(*(int *)(cand[i].mSideB + 4), (int)cand[i].mEdge, (f32 *)target->mPos, (int *)bary);
+                if (bary[0] > 0.0f)
+                {
+                    bestCos = cosv;
+                    bestSideA = target->mSideA;
+                    bestVert = target->mVert;
+                    bestEdge = cand[i].mEdge;
+                    bestSideB = cand[i].mSideB;
+                    for (int k = 0; k < 4; k++)
+                        bestBary[k] = bary[k];
+                }
+            }
+        }
+    }
+
+    if (bestVert == 0)
+    {
+        char *s5 = *(char **)(arg5 + 0x10);
+        char *s6 = *(char **)(arg6 + 0x10);
+        *(s16 *)(s5 + 0x1A) = 1;
+        *(const char **)(s5 + 0x14) = arg1;
+        *(s16 *)(s6 + 0x1A) = 1;
+        *(const char **)(s6 + 0x14) = arg2;
+        if (flags[0] + flags[1] == 2)
+        {
+            *(s16 *)(s5 + 0x1A) = 5;
+            *(const char **)(s5 + 0x14) = arg1;
+            *(s16 *)(s6 + 0x1A) = 2;
+            *(const char **)(s6 + 0x14) = arg2;
+            Vec3Lerp208120__FP5Vec3fPC5Vec3fT1f(arg0 + 0x10, q0, q1, arg4[2] / (arg4[2] + arg4[3]));
+            return 3;
+        }
+        if (flags[2] + flags[3] == 2)
+        {
+            *(s16 *)(s5 + 0x1A) = 2;
+            *(const char **)(s5 + 0x14) = arg1;
+            Vec3Lerp208120__FP5Vec3fPC5Vec3fT1f(arg0 + 0x10, arg3 + 0x10, arg3 + 0x20, arg4[0] / (arg4[0] + arg4[1]));
+            *(s16 *)(s6 + 0x1A) = 5;
+            *(const char **)(s6 + 0x14) = arg2;
+            return 3;
+        }
+        return 1;
+    }
+
+    u64 pflags = *(u64 *)(pair + 0x10);
+    int side = (int)(pflags >> 40) & 3;
+    if (*(char **)(bestSideA + 0x10) != pair + side * 0x1C + 0x18)
+        *(u64 *)(pair + 0x10) = (pflags & ~(3ULL << 40)) | ((u64)(side ^ 1) << 40);
+
+    if ((*(int *)&bestBary[0] | *(int *)&bestBary[1] | *(int *)&bestBary[2]) >= 0)
+    {
+        f32 pt[4];
+        TransformPointToOther213FA8((int)bestVert, (int)bestSideA, (UnkArg217368 *)bestSideB, pt);
+        ClosestPointToTriangle214958((int)arg0, (int)bestVert, pt, (int)bestEdge, (int)bestSideA, (UnkArg217368 *)bestSideB);
+        return 0;
+    }
+
+    int off;
+    if (bestBary[2] >= 0.0f)
+        off = data_0027C0D8[((int)bestEdge & 0xC) >> 2];
+    else if (bestBary[1] >= 0.0f)
+        off = data_0027C0E8[((int)bestEdge & 0xC) >> 2];
+    else
+    {
+        int slot = ((int)bestEdge & 0xC) >> 2;
+        int o1 = data_0027C0D8[slot];
+        int o2 = data_0027C0E8[slot];
+        f32 d1 = EdgeEdgeDistanceSq2139D8__FPUsT0P10Side212C00T2(bestVert, bestEdge + o1, bestSideA, bestSideB);
+        const char *e2 = bestEdge + o2;
+        const char *opp = e2 + (((int)*(const int *)e2 * 2) >> 17) * 4;
+        off = (EdgeEdgeDistanceSq2139D8__FPUsT0P10Side212C00T2(bestVert, opp, bestSideA, bestSideB) < d1) ? o2 : o1;
+    }
+    return ClosestEdgePair214ED8(arg0p, (char *)bestVert, (char *)(bestEdge + off), bestSideA, bestSideB);
+}
+#endif

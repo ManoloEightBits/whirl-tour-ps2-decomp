@@ -269,7 +269,7 @@ void *signal_r(UnkReent *arg0, int arg1, int arg2)
     return old;
 }
 
-int func_00233158(UnkReent *, int, int, int, int);
+unsigned long func_00233158(UnkReent *, int, int, int, int);
 
 int strtol(int arg0, int arg1, int arg2)
 {
@@ -485,3 +485,143 @@ int func_00231468(void *arg0, int arg1, int arg2)
     return func_002359A8(*(int *)((char *)arg0 + 0x54), *(s16 *)((char *)arg0 + 0xE), arg1, arg2);
 }
 #endif
+
+struct UnkFile2370E0;
+void free_r(int, void *); // 0x00237200
+void func_00237BB8(void *); // 0x00237BB8
+int func_0022E828(u8 *, int (*)(void *)); // 0x0022E828
+
+int func_00230CF0(UnkFile2370E0 *fp_obj)
+{
+    char *fp = (char *)fp_obj;
+    do {
+        if (*(char **)(fp + 0x54) == 0)
+            *(char **)(fp + 0x54) = (char *)_impure_ptr;
+        if (*(int *)(*(char **)(fp + 0x54) + 0x38) == 0)
+            InitStdio22E760(*(UnkReent **)(fp + 0x54));
+    } while (0);
+    u16 flags = *(u16 *)(fp + 0xC);
+    *(int *)(fp + 4) = 0;
+    if (flags & 0x20)
+        return -1;
+    if ((flags & 4) == 0)
+    {
+        if ((flags & 0x10) == 0)
+            return -1;
+        if (flags & 8)
+        {
+            if (func_00236FD8(fp) != 0)
+                return -1;
+            *(int *)(fp + 8) = 0;
+            *(int *)(fp + 0x18) = 0;
+            flags = (*(u16 *)(fp + 0xC) &= ~8);
+        }
+        *(u16 *)(fp + 0xC) = flags | 4;
+    }
+    else
+    {
+        char *ub = *(char **)(fp + 0x30);
+        if (ub != 0)
+        {
+            if (ub != fp + 0x40)
+                free_r(*(int *)(fp + 0x54), ub);
+            *(int *)(fp + 0x30) = 0;
+            int ur = *(int *)(fp + 0x3C);
+            *(int *)(fp + 4) = ur;
+            if (ur != 0)
+            {
+                *(int *)fp = *(int *)(fp + 0x38);
+                return 0;
+            }
+        }
+    }
+    if (*(int *)(fp + 0x10) == 0)
+        func_00237BB8(fp);
+    if (*(u16 *)(fp + 0xC) & 3)
+        func_0022E828(*(u8 **)(fp + 0x54), (int (*)(void *))func_00230CD0);
+    int buf = *(int *)(fp + 0x10);
+    *(int *)fp = buf;
+    int (*readfn)(int, int, int) = *(int (**)(int, int, int))(fp + 0x20);
+    int r = readfn(*(int *)(fp + 0x1C), buf, *(int *)(fp + 0x14));
+    *(int *)(fp + 4) = r;
+    u16 f = *(u16 *)(fp + 0xC) & ~0x2000;
+    *(u16 *)(fp + 0xC) = f;
+    if (r <= 0)
+    {
+        if (r == 0)
+            *(u16 *)(fp + 0xC) = f | 0x20;
+        else
+        {
+            *(int *)(fp + 4) = 0;
+            *(u16 *)(fp + 0xC) = f | 0x40;
+        }
+        return -1;
+    }
+    return 0;
+}
+
+unsigned long func_00233158(UnkReent *reent, int s_int, int endptr_int, int base, int)
+{
+    const char *nptr = (const char *)s_int;
+    char **endptr = (char **)endptr_int;
+    const char *s = nptr;
+    unsigned long acc;
+    int c;
+    unsigned long cutoff;
+    int neg = 0, any, cutlim;
+    do
+    {
+        c = *s++;
+    } while (data_002AE741[c] & 8);
+    if (c == '-')
+    {
+        neg = 1;
+        c = *s++;
+    }
+    else if (c == '+')
+    {
+        c = *s++;
+    }
+    if ((base == 0 || base == 16) && c == '0' && (*s == 'x' || *s == 'X'))
+    {
+        c = s[1];
+        s += 2;
+        base = 16;
+    }
+    if (base == 0)
+        base = c == '0' ? 8 : 10;
+    cutoff = neg ? 0x8000000000000000UL : 0x7FFFFFFFFFFFFFFFUL;
+    cutlim = cutoff % (unsigned long)base;
+    cutoff /= (unsigned long)base;
+    for (acc = 0, any = 0;; c = *s++)
+    {
+        if (data_002AE741[c] & 4)
+            c -= '0';
+        else if (data_002AE741[c] & 3)
+            c -= (data_002AE741[c] & 1) ? 'A' - 10 : 'a' - 10;
+        else
+            break;
+        if (c >= base)
+            break;
+        if (any < 0 || acc > cutoff || (acc == cutoff && c > cutlim))
+            any = -1;
+        else
+        {
+            any = 1;
+            acc *= base;
+            acc += c;
+        }
+    }
+    if (any < 0)
+    {
+        acc = neg ? 0x8000000000000000UL : 0x7FFFFFFFFFFFFFFFUL;
+        *(int *)reent = 0x22;
+    }
+    else if (neg)
+    {
+        acc = -acc;
+    }
+    if (endptr != 0)
+        *endptr = (char *)(any ? s - 1 : nptr);
+    return acc;
+}

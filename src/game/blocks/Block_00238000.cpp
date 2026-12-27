@@ -186,7 +186,7 @@ int StubFailEio23A0E0()
     return -1;
 }
 
-int func_00238F48(int, int, int, int, int); // 0x00238F48
+unsigned long func_00238F48(int, int, int, int, int); // 0x00238F48
 int func_00239F00(int, int, int);            // 0x00239F00
 int func_0023A070(int, int);                 // 0x0023A070
 extern int _impure_ptr;
@@ -1741,3 +1741,191 @@ int func_0023A6A8(const char *arg0, int arg1)
     return count;
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x0023B970: 64/81 diffs (slot check delay slot / store order).
+int sceSifBindRpc(void *arg0, int arg1, int arg2)
+{
+    int *p = (int *)arg0;
+    p[4] = 0;
+    p[9] = 0;
+    UnkSlot23B718 *slot = (UnkSlot23B718 *)AllocRpcPacket23B4C8((UnkPool23B4C8 *)&data_002B6940);
+    if (slot != 0)
+    {
+        p[0] = (int)slot;
+        p[1] = slot->mField18;
+        slot->mArg20 = arg1;
+        slot->mSelf14 = slot;
+        slot->mArg1C = arg0;
+        if ((arg2 & 1) == 0)
+        {
+            int sp[8];
+            sp[2] = 0;
+            sp[1] = 1;
+            int sema = CreateSema(sp);
+            p[2] = sema;
+            if (sema < 0)
+            {
+                InvalidateHandle23B570((UnkObj23B570 *)slot);
+                return -3;
+            }
+            if (sceSifSendCmd(0x80000009, slot, 0x40, 0, 0, 0) == 0)
+            {
+                InvalidateHandle23B570((UnkObj23B570 *)slot);
+                DeleteSema(p[2]);
+                return -2;
+            }
+            WaitSema(p[2]);
+            DeleteSema(p[2]);
+            return 0;
+        }
+        p[2] = -1;
+        if (sceSifSendCmd(0x80000009, slot, 0x40, 0, 0, 0) == 0)
+        {
+            InvalidateHandle23B570((UnkObj23B570 *)slot);
+            return -2;
+        }
+        return 0;
+    }
+    return -1;
+}
+#endif
+
+void sceSifWriteBackDCache(void *, int); // 0x00241790
+extern char data_002AE741[];
+
+#ifdef NON_MATCHING
+// 0x0023BB40: 63/123 diffs (branch order of (arg2 & 1) check).
+int sceSifCallRpc(void *arg0, int arg1, int arg2, int arg3, int arg4, void *arg5, int arg6, void (*arg7)(), int arg8)
+{
+    int *p = (int *)arg0;
+    UnkSlot23B718 *slot = (UnkSlot23B718 *)AllocRpcPacket23B4C8((UnkPool23B4C8 *)&data_002B6940);
+    if (slot == 0)
+        return -1;
+    p[8] = arg8;
+    p[0] = (int)slot;
+    p[1] = slot->mField18;
+    p[7] = (int)arg7;
+    slot->mArg20 = arg1;
+    slot->mArg24 = arg4;
+    slot->mArg28 = (int)arg5;
+    *(int *)((char *)slot + 0x2C) = arg6;
+    slot->mSelf14 = slot;
+    slot->mArg1C = arg0;
+    *(int *)((char *)slot + 0x34) = p[9];
+    if ((arg2 & 2) == 0)
+    {
+        if (arg3 == (int)arg5)
+        {
+            sceSifWriteBackDCache((void *)arg3, (arg4 >= arg6) ? arg4 : arg6);
+        }
+        else
+        {
+            if (arg4 > 0)
+                sceSifWriteBackDCache((void *)arg3, arg4);
+            if (arg6 > 0)
+                sceSifWriteBackDCache(arg5, arg6);
+        }
+    }
+    if ((arg2 & 1) == 0)
+    {
+        int sp[8];
+        sp[2] = 0;
+        sp[1] = 1;
+        int sema = CreateSema(sp);
+        p[2] = sema;
+        if (sema < 0)
+        {
+            InvalidateHandle23B570((UnkObj23B570 *)slot);
+            return -3;
+        }
+        *(int *)((char *)slot + 0x30) = 1;
+        if (sceSifSendCmd(0x8000000A, slot, 0x40, arg3, p[5], arg4) == 0)
+        {
+            DeleteSema(p[2]);
+            InvalidateHandle23B570((UnkObj23B570 *)slot);
+            return -2;
+        }
+        WaitSema(p[2]);
+        DeleteSema(p[2]);
+        return 0;
+    }
+    if (arg7 == 0)
+        *(int *)((char *)slot + 0x30) = 0;
+    else
+        *(int *)((char *)slot + 0x30) = 1;
+    p[2] = -1;
+    if (sceSifSendCmd(0x8000000A, slot, 0x40, arg3, p[5], arg4) == 0)
+    {
+        InvalidateHandle23B570((UnkObj23B570 *)slot);
+        return -2;
+    }
+    return 0;
+}
+#endif
+
+unsigned long func_00238F48(int reent_int, int s_int, int endptr_int, int base, int)
+{
+    int *reent = (int *)reent_int;
+    const char *nptr = (const char *)s_int;
+    char **endptr = (char **)endptr_int;
+    const char *s = nptr;
+    unsigned long acc;
+    int c;
+    unsigned long cutoff;
+    int neg = 0, any, cutlim;
+    do
+    {
+        c = *s++;
+    } while (data_002AE741[c] & 8);
+    if (c == '-')
+    {
+        neg = 1;
+        c = *s++;
+    }
+    else if (c == '+')
+    {
+        c = *s++;
+    }
+    if ((base == 0 || base == 16) && c == '0' && (*s == 'x' || *s == 'X'))
+    {
+        c = s[1];
+        s += 2;
+        base = 16;
+    }
+    if (base == 0)
+        base = c == '0' ? 8 : 10;
+    cutoff = (unsigned long)(-(long)1) / (unsigned long)base;
+    cutlim = (unsigned long)(-(long)1) % (unsigned long)base;
+    for (acc = 0, any = 0;; c = *s++)
+    {
+        if (data_002AE741[c] & 4)
+            c -= '0';
+        else if (data_002AE741[c] & 3)
+            c -= (data_002AE741[c] & 1) ? 'A' - 10 : 'a' - 10;
+        else
+            break;
+        if (c >= base)
+            break;
+        if (any < 0 || acc > cutoff || (acc == cutoff && c > cutlim))
+            any = -1;
+        else
+        {
+            any = 1;
+            acc *= base;
+            acc += c;
+        }
+    }
+    if (any < 0)
+    {
+        acc = (unsigned long)(-(long)1);
+        *reent = 0x22;
+    }
+    else if (neg)
+    {
+        acc = -acc;
+    }
+    if (endptr != 0)
+        *endptr = (char *)(any ? s - 1 : nptr);
+    return acc;
+}

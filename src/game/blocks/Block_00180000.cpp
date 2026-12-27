@@ -2357,3 +2357,176 @@ void DrawPairModels180280(UnkPair180280 *arg0, void *first, void *second)
     DrawModel196110__FPv(second);
     glPopMatrix();
 }
+
+#ifdef NON_MATCHING
+extern "C" {
+void *AssetBundleNew1B9380__Fv();
+u32 GetBytesDone0C__15StreamReq1BFAF0(int);
+int GetCount08__16AssetTable1BEAD0(int);
+int IsSpavHeader1B9588__FPCc(void *);
+void ListAddTail1BD240__FiP11LNode1BD260(void *, void *);
+void LoadLevelData12BBB0__Fiii(int, void *, int);
+int RingPop1BDB20__FP15RingQueue1BDB20Pv(int, void *);
+void func_001A7BD0__FiPv(int, void *);
+void func_001B95F0__FPcPv(void *, void *);
+int func_001BF6E8__FPv(const void *);
+int func_001BFAC0__Fi(int);
+int strcmp(const char *, const char *);
+char *strcpy(char *, const char *);
+char *strncpy(char *, const char *, unsigned int);
+char *strstr__FPScT0(char *, const char *);
+extern char data_002A4C80[];
+extern char data_002A4C88[];
+}
+
+extern "C" void func_001824F8__Fv(int, char *arg1)
+{
+    switch (*(u32 *)arg1)
+    {
+    default:
+    {
+        *(int *)(arg1 + 0x14) = 0;
+        *(int *)(arg1 + 0x18) = 0;
+        *(int *)(arg1 + 0x1C) = 0;
+        *(int *)(arg1 + 0x20) = 0;
+        *(int *)(arg1 + 0x24) = 0;
+        *(int *)(arg1 + 0x28) = 0;
+        *(int *)(arg1 + 0x2C) = 0;
+        *(int *)(arg1 + 0x30) = 0;
+        strcpy(arg1 + 0x34, data_002A4C80);
+        strlwr(arg1 + 0x34);
+        int req = func_001BF6E8__FPv(data_002A4C80);
+        if (req)
+        {
+            *(int *)(arg1 + 0x20) = GetSize08__15StreamReq1BFAF0((void *)req);
+            CloseFileRequest1BFB00(req);
+        }
+        *(u32 *)arg1 = 1;
+        break;
+    }
+    case 1:
+    {
+        int tmp[4];
+        func_001A7BD0__FiPv(0, tmp);
+        if (tmp[2] == 0 && RingPop1BDB20__FP15RingQueue1BDB20Pv(*(int *)(arg1 + 0x10), arg1 + 0x14))
+        {
+            if (*(int *)(arg1 + 0x14) & 1)
+            {
+                *(u32 *)arg1 = 4;
+                break;
+            }
+            int found = 0;
+            char *node = *(char **)(arg1 + 0x434);
+            while (*(char **)node)
+            {
+                if (*(int *)(node + 8) == *(int *)(arg1 + 0x18) && !strcmp(node + 0x14, arg1 + 0x34))
+                {
+                    *(u16 *)(node + 0xE) += 1;
+                    found = *(u16 *)(node + 0xE);
+                    break;
+                }
+                node = *(char **)node;
+            }
+            *(u32 *)arg1 = found ? 4 : 2;
+        }
+        break;
+    }
+    case 2:
+    {
+        int req = func_001BF6E8__FPv(arg1 + 0x34);
+        *(int *)(arg1 + 0x1C) = req;
+        *(int *)(arg1 + 0x20) = GetSize08__15StreamReq1BFAF0((void *)req);
+        *(int *)(arg1 + 0x24) = 0;
+        if (!req)
+        {
+            *(u32 *)arg1 = 4;
+        }
+        else if (*(int *)(arg1 + 0x20) == 0)
+        {
+            CloseFileRequest1BFB00(req);
+            *(int *)(arg1 + 0x1C) = 0;
+            *(int *)(arg1 + 0x2C) = 0;
+            *(int *)(arg1 + 0x30) = 0;
+            *(u32 *)arg1 = 4;
+        }
+        else
+        {
+            func_001BF820(req, arg1 + 0x28, arg1 + 0x20);
+            *(u32 *)arg1 = 3;
+        }
+        break;
+    }
+    case 3:
+    {
+        *(u32 *)(arg1 + 0x24) = GetBytesDone0C__15StreamReq1BFAF0(*(int *)(arg1 + 0x1C));
+        if (func_001BFAC0__Fi(*(int *)(arg1 + 0x1C)))
+        {
+            void *buf = *(void **)(arg1 + 0x28);
+            if (buf)
+            {
+                void (*cb)(void *, void *, int, int) = *(void (**)(void *, void *, int, int))(arg1 + 0x2C);
+                if (strstr__FPScT0(arg1 + 0x34, data_002A4C88))
+                {
+                    if (cb) cb(arg1, buf, *(int *)(arg1 + 0x20), *(int *)(arg1 + 0x30));
+                    else LoadLevelData12BBB0__Fiii(*(int *)(arg1 + 0x440), buf, *(int *)(arg1 + 0x20));
+                    MemFree1BD978(buf);
+                }
+                else if (!IsSpavHeader1B9588__FPCc(buf))
+                {
+                    if (cb) cb(arg1, buf, *(int *)(arg1 + 0x20), *(int *)(arg1 + 0x30));
+                }
+                else
+                {
+                    char *bundle = (char *)AssetBundleNew1B9380__Fv();
+                    func_001B95F0__FPcPv(bundle, buf);
+                    void (*post)(void *, int) = *(void (**)(void *, int))(arg1 + 0x448);
+                    if (post) post(bundle, 0);
+                    if (cb) cb(arg1, bundle, *(int *)(arg1 + 0x20), *(int *)(arg1 + 0x30));
+                    int nonempty = 0;
+                    for (int i = 0; i < 0x11; i++)
+                    {
+                        int tbl = *(int *)(bundle + 0xC + i * 4);
+                        if (tbl && GetCount08__16AssetTable1BEAD0(tbl) > 0)
+                            nonempty++;
+                    }
+                    if (nonempty == 1 && *(int *)(bundle + 0x44) != 0)
+                        AssetBundleDestroy1B93D0(bundle);
+                    else
+                    {
+                        char *node = (char *)MemAlloc1BD958(0x98);
+                        if (node)
+                        {
+                            *(int *)(node + 0) = 0;
+                            *(int *)(node + 4) = 0;
+                            *(int *)(node + 8) = *(int *)(arg1 + 0x18);
+                            *(s16 *)(node + 0xC) = 0;
+                            *(s16 *)(node + 0xE) = 1;
+                            *(int *)(node + 0x10) = 0;
+                            strncpy(node + 0x14, arg1 + 0x34, 0x7F);
+                            *(void **)(node + 0x94) = bundle;
+                            ListAddTail1BD240__FiP11LNode1BD260(arg1 + 0x434, node);
+                        }
+                    }
+                }
+            }
+            CloseFileRequest1BFB00(*(int *)(arg1 + 0x1C));
+            *(int *)(arg1 + 0x1C) = 0;
+            *(int *)(arg1 + 0x2C) = 0;
+            *(int *)(arg1 + 0x30) = 0;
+            *(u32 *)arg1 = 4;
+        }
+        break;
+    }
+    case 4:
+    {
+        u32 a = *(u32 *)(arg1 + 0xC);
+        u32 b = *(u32 *)(arg1 + 0x24);
+        *(u32 *)arg1 = 1;
+        *(int *)(arg1 + 8) -= 1;
+        *(u32 *)(arg1 + 0xC) = a - ((a < b) ? a : b);
+        *(u32 *)(arg1 + 0x24) = 0;
+        break;
+    }
+    }
+}
+#endif

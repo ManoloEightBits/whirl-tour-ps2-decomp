@@ -1821,3 +1821,222 @@ extern "C" void IVP_Mindist_Recursive_Slot8_001D0BB0(UnkPair1D0BB0 *arg0)
 plain:
     Slot8__11IVP_Mindist(arg0);
 }
+
+struct Ray1D2218
+{
+    f32 pad00[4];
+    f32 mStart[4];
+    f32 mEnd[4];
+    f32 pad30[4];
+    f32 mDir[4];
+    f32 mLen;
+
+    int CheckLow(f32 *bmin, f32 *bmax, int axis, int c0, int c1)
+    {
+        f32 p0 = mStart[axis];
+        f32 d = mEnd[axis] - p0;
+        f32 face[3];
+        face[0] = bmax[0];
+        face[1] = bmax[1];
+        face[2] = bmax[2];
+        face[axis] = bmin[axis];
+        f32 t = (bmin[axis] - p0) * mLen;
+        s16 axes[2] = { (s16)c0, (s16)c1 };
+        for (int i = 1; i >= 0; i--)
+        {
+            int a = axes[i];
+            f32 orig = mStart[a];
+            f32 val = t * mDir[a];
+            if (val < (bmin[a] - orig) * d)
+                return 0;
+            if ((face[a] - orig) * d < val)
+                return 0;
+        }
+        return 1;
+    }
+
+    int CheckHigh(f32 *bmin, f32 *bmax, int axis, int c0, int c1)
+    {
+        f32 p0 = mStart[axis];
+        f32 f = bmax[axis];
+        f32 d = p0 - mEnd[axis];
+        f32 face[3];
+        face[0] = bmin[0];
+        face[1] = bmin[1];
+        face[2] = bmin[2];
+        face[axis] = f;
+        f32 t = (p0 - f) * mLen;
+        s16 axes[2] = { (s16)c0, (s16)c1 };
+        for (int i = 1; i >= 0; i--)
+        {
+            int a = axes[i];
+            f32 orig = mStart[a];
+            f32 val = t * mDir[a];
+            if (val < (face[a] - orig) * d)
+                return 0;
+            if ((bmax[a] - orig) * d < val)
+                return 0;
+        }
+        return 1;
+    }
+};
+
+#ifdef NON_MATCHING
+// 0x001D2218: 337/414 diffs (exact frame -0x20 and prologue with Ray1D2218 method form; c0/c1 in $t3/$t4 vs $t4/$t5).
+int func_001D2218(f32 *rayp, f32 *bmin, f32 *bmax)
+{
+    Ray1D2218 *self = (Ray1D2218 *)rayp;
+    int c0 = 0;
+    int c1 = 0;
+    if (self->mStart[0] < bmin[0]) c0 = 1;
+    else if (bmax[0] < self->mStart[0]) c0 = 2;
+    if (self->mStart[1] < bmin[1]) c0 |= 4;
+    else if (bmax[1] < self->mStart[1]) c0 |= 8;
+    if (self->mStart[2] < bmin[2]) c0 |= 0x10;
+    else if (bmax[2] < self->mStart[2]) c0 |= 0x20;
+    if (c0 == 0)
+        return 1;
+    if (self->mEnd[0] < bmin[0]) c1 = 1;
+    else if (bmax[0] < self->mEnd[0]) c1 = 2;
+    if (self->mEnd[1] < bmin[1]) c1 |= 4;
+    else if (bmax[1] < self->mEnd[1]) c1 |= 8;
+    if (self->mEnd[2] < bmin[2]) c1 |= 0x10;
+    else if (bmax[2] < self->mEnd[2]) c1 |= 0x20;
+    if (c1 == 0)
+        return 1;
+    if (c0 & c1)
+        return 0;
+    else
+    {
+        if ((c0 & 0x10) && !(c1 & 0x10) && self->CheckLow(bmin, bmax, 2, 0, 1))
+            return 1;
+        if ((c0 & 2) && !(c1 & 2) && self->CheckHigh(bmin, bmax, 0, 1, 2))
+            return 1;
+        if ((c0 & 0x20) && !(c1 & 0x20) && self->CheckHigh(bmin, bmax, 2, 0, 1))
+            return 1;
+        if ((c0 & 1) && !(c1 & 1) && self->CheckLow(bmin, bmax, 0, 1, 2))
+            return 1;
+        if ((c0 & 4) && !(c1 & 4) && self->CheckLow(bmin, bmax, 1, 0, 2))
+            return 1;
+        if ((c0 & 8) && !(c1 & 8) && self->CheckHigh(bmin, bmax, 1, 0, 2))
+            return 1;
+        return 0;
+    }
+}
+
+extern "C" void TriangleNormal2141E8__FPCcT0Pv(const void *, const void *, void *);
+extern "C" int VecNormalize208288__FP5Vec3f(void *);
+extern "C" void Vec3Lerp208120__FP5Vec3fPC5Vec3fT1f(void *, const void *, const void *, f32);
+extern "C" void ProjectOnTriangle212A70(void *, const void *, const void *, f32 *);
+extern "C" int data_0027C0D8[];
+
+extern "C" void func_001D28A0(void *arg0v, void *arg1v)
+{
+    char *arg0 = (char *)arg0v;
+    char *arg1 = (char *)arg1v;
+    int count = *(s16 *)(arg1 + 0xC);
+    f32 *p0 = (f32 *)arg0;
+    f32 *p1 = (f32 *)(arg0 + 0x20);
+    f32 *base = (f32 *)(arg1 + *(int *)arg1);
+    if (count == 2)
+    {
+        u16 *tri = (u16 *)(arg1 + 0x14);
+        f32 norm[4];
+        TriangleNormal2141E8__FPCcT0Pv(tri, arg1, norm);
+        f32 *v0 = (f32 *)((char *)base + tri[0] * 0x10);
+        f32 d = norm[0] * v0[0] + norm[1] * v0[1] + norm[2] * v0[2];
+        f32 d1 = (p1[0] * norm[0] + p1[1] * norm[1] + p1[2] * norm[2]) - d;
+        f32 d0 = (p0[0] * norm[0] + p0[1] * norm[1] + p0[2] * norm[2]) - d;
+        if (d0 * d1 < 0.0f)
+        {
+            f32 t = d0 / (d0 - d1);
+            f32 hit[4];
+            f32 bary[4];
+            Vec3Lerp208120__FP5Vec3fPC5Vec3fT1f(hit, p0, p1, t);
+            ProjectOnTriangle212A70(arg1, tri, hit, bary);
+            if ((*(int *)&bary[0] | *(int *)&bary[1] | *(int *)&bary[2]) >= 0)
+            {
+                if (d0 < 0.0f)
+                {
+                    norm[0] = -norm[0];
+                    norm[1] = -norm[1];
+                    norm[2] = -norm[2];
+                }
+                VecNormalize208288__FP5Vec3f(norm);
+                char *ctx = *(char **)(arg0 + 0x40);
+                char *vt = *(char **)ctx;
+                int off = *(s16 *)(vt + 8);
+                void (*fn)(void *, int, void *, void *, void *, void *, f32) =
+                    *(void (**)(void *, int, void *, void *, void *, void *, f32))(vt + 0xC);
+                fn(ctx + off, *(int *)(arg0 + 0x44), arg1, arg1 + 0x10, norm, ctx, t * *(f32 *)(arg0 + 0x48));
+            }
+        }
+        return;
+    }
+
+    f32 start[4];
+    f32 dir[4];
+    for (int i = 0; i < 4; i++)
+    {
+        start[i] = p0[i];
+        dir[i] = ((f32 *)(arg0 + 0x30))[i];
+    }
+    char *hitTri = 0;
+    char *cur = arg1 + 0x14;
+    for (int i = 0; i < count; i++, cur += 0x10)
+    {
+        f32 norm[4];
+        TriangleNormal2141E8__FPCcT0Pv(cur, arg1, norm);
+        if (norm[0] * dir[0] + norm[1] * dir[1] + norm[2] * dir[2] > -0.000001f)
+            continue;
+        f32 *v0 = (f32 *)((char *)base + *(u16 *)cur * 0x10);
+        f32 d = norm[0] * v0[0] + norm[1] * v0[1] + norm[2] * v0[2];
+        if ((p0[0] * norm[0] + p0[1] * norm[1] + p0[2] * norm[2]) - d <= 0.0f)
+            continue;
+        hitTri = cur;
+        if ((p1[0] * norm[0] + p1[1] * norm[1] + p1[2] * norm[2]) - d <= 0.0f)
+            break;
+    }
+    if (!hitTri)
+        return;
+
+    cur = hitTri;
+    for (int rem = count - 1; rem >= 0; rem--)
+    {
+        f32 norm[4];
+        TriangleNormal2141E8__FPCcT0Pv(cur, arg1, norm);
+        if (norm[0] * dir[0] + norm[1] * dir[1] + norm[2] * dir[2] > -0.000001f)
+            return;
+        f32 *v0 = (f32 *)((char *)base + *(u16 *)cur * 0x10);
+        f32 d = norm[0] * v0[0] + norm[1] * v0[1] + norm[2] * v0[2];
+        f32 d1 = (p1[0] * norm[0] + p1[1] * norm[1] + p1[2] * norm[2]) - d;
+        f32 d0 = (p0[0] * norm[0] + p0[1] * norm[1] + p0[2] * norm[2]) - d;
+        if (d0 * d1 >= 0.0f)
+            return;
+        f32 t = d0 / (d0 - d1);
+        f32 hit[4];
+        f32 bary[4];
+        Vec3Lerp208120__FP5Vec3fPC5Vec3fT1f(hit, p0, p1, t);
+        ProjectOnTriangle212A70(arg1, cur, hit, bary);
+        char *edge = cur;
+        int e = 0;
+        while (e < 3 && bary[e] > 0.0f)
+        {
+            edge += data_0027C0D8[((int)edge & 0xC) >> 2];
+            e++;
+        }
+        if (e == 3)
+        {
+            VecNormalize208288__FP5Vec3f(norm);
+            char *ctx = *(char **)(arg0 + 0x40);
+            char *vt = *(char **)ctx;
+            int off = *(s16 *)(vt + 8);
+            void (*fn)(void *, int, void *, void *, void *, void *, f32) =
+                *(void (**)(void *, int, void *, void *, void *, void *, f32))(vt + 0xC);
+            fn(ctx + off, *(int *)(arg0 + 0x44), arg1, (void *)((unsigned long)cur & 0xFFFFFFF0UL), norm, ctx, t * *(f32 *)(arg0 + 0x48));
+            return;
+        }
+        cur = edge + (((int)*(int *)edge * 2) >> 17) * 4;
+    }
+}
+#endif

@@ -2217,3 +2217,9 @@ extern "C" void *FindOtherGroup1E00A8(void *self)
     }
     return other;
 }
+
+void func_001E3E40()
+{
+    char buf[0x10];
+    (void)buf;
+}

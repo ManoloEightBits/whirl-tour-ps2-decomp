@@ -2786,3 +2786,9 @@ extern "C" void UseSets1DB200()
     UnkMindistSet1DB200 pairs(16);
     new UnkAttacher1DB200(0);
 }
+
+void func_001D8048()
+{
+    char buf[0xC0];
+    (void)buf;
+}

@@ -1793,3 +1793,267 @@ extern "C" void *InitContactSystem1DFA70(void *self, void *from, void *step)
     AlignPtr0C1E9BA8__FPv(arg0);
     return arg0;
 }
+
+void func_001DD9A0()
+{
+    char buf[0x10];
+    (void)buf;
+}
+
+void MatTransposeMulVec209B60(void *, void *, void *); // 0x00209B60
+void func_001D8600(char *, const void *, const f32 *, const f32 *, f32 *); // 0x001D8600
+void func_001D8F58(char *, const void *, f32 *); // 0x001D8F58
+void func_001D9490(char *, const void *, const void *, f32 *, void *, VuVec *); // 0x001D9490
+f32 LimitContactSlide1DDE90(char *, Point1DDE90 *); // 0x001DDE90
+
+#ifdef NON_MATCHING
+// 0x001DEC80: 115/274 diffs (exact frame -0x1D0; pLocal snapped middle loop).
+void func_001DEC80(char *arg0, f32 *arg1)
+{
+    VuVec dir;
+    char *sub = *(char **)(arg0 + 0x40);
+    VuScale(&dir, sub + 0x80, *(f32 *)(arg0 + 0x38));
+    VuAddScaled(&dir, &dir, sub + 0x90, *(f32 *)(arg0 + 0x3C));
+    f32 speed = VecNormalize2081A0__FP5Vec3f(&dir);
+    if (*(u8 *)(arg0 + 0x34) == 1)
+        speed = LimitContactSlide1DDE90(arg0, (Point1DDE90 *)&dir);
+    char *cores[2];
+    cores[0] = *(char **)(*(char **)(arg0 + 0x10) + 0xA0);
+    cores[1] = *(char **)(*(char **)(arg0 + 0x24) + 0xA0);
+    f32 maxImp = *(f32 *)(arg0 + 0x54) * *(f32 *)(arg0 + 0x44) * *arg1;
+    VuVec v[2];
+    int i;
+    for (i = 0; i < 2; i++)
+    {
+        if (!(((int)(*(u64 *)cores[i] >> 2)) & 3))
+            func_001D8F58(cores[i], *(char **)(arg0 + 0x40) + 0xA0 + i * 0x10, (f32 *)&v[i]);
+        else
+            VuSetZero(&v[i]);
+    }
+    VuVec rel;
+    rel.x = v[0].x - v[1].x;
+    rel.y = v[0].y - v[1].y;
+    rel.z = v[0].z - v[1].z;
+    f32 vn = dir.x * rel.x + dir.y * rel.y + dir.z * rel.z;
+    VuVec rotImp[2];
+    VuVec linImp[2];
+    VuVec localDir[2];
+    f32 denom = 0.0f;
+    f32 sign = 1.0f;
+    for (i = 0; i < 2; i++)
+    {
+        char *core = cores[i];
+        VuVec *pLocal = &localDir[i];
+        VuSetZero(&rotImp[i]);
+        VuSetZero(&linImp[i]);
+        if (!(((int)(*(u64 *)core >> 2)) & 3))
+        {
+            VuVec sdir;
+            VuCopy(&sdir, &dir);
+            sdir.x *= sign;
+            sdir.y *= sign;
+            sdir.z *= sign;
+            MatTransposeMulVec209B60(core + 0x100, &sdir, pLocal);
+            VuVec r, l;
+            func_001D9490(core, *(char **)(arg0 + 0x40) + 0xA0 + i * 0x10, pLocal, (f32 *)&sdir, &r, &l);
+            VuCopy(&rotImp[i], &r);
+            VuCopy(&linImp[i], &l);
+            VuVec dv;
+            func_001D8600(core, *(char **)(arg0 + 0x40) + 0xA0 + i * 0x10, (f32 *)&r, (f32 *)&l, (f32 *)&dv);
+            denom += dv.x * sdir.x + dv.y * sdir.y + dv.z * sdir.z;
+        }
+        sign = -sign;
+    }
+    if (denom > 1e-10f)
+    {
+        f32 imp = (speed * *arg1 - vn) / denom;
+        if (maxImp < (imp < 0.0f ? -imp : imp))
+            imp = maxImp;
+        for (i = 0; i < 2; i++)
+        {
+            char *core = cores[i];
+            if (!(((int)(*(u64 *)core >> 2)) & 3))
+            {
+                VuAddScaled(core + 0xB0, core + 0xB0, &rotImp[i], imp);
+                VuAddScaled(core + 0xA0, core + 0xA0, &linImp[i], imp);
+            }
+        }
+    }
+}
+
+extern "C" f32 InvSqrt208100__Ff(f32);
+extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
+extern "C" void VecCross208410(void *, const void *, const void *);
+extern "C" void VecNormalize208288__FP5Vec3f(void *);
+extern "C" void func_001E17E8__Fi(void *);
+extern "C" void func_001FB3E8__FPciiiiii(void *, void *, int, void *, void *, void *, int);
+extern "C" void func_001FB550__FPcN20PCf(void *, void *, int, const f32 *);
+extern "C" f32 data_0027B870;
+extern "C" f32 sqrtf(f32);
+extern "C" f32 fabsf(f32);
+
+struct Solver1DE498
+{
+    char pad00[0xE0];
+    f32 m00; // 0xE0
+    f32 m01; // 0xE4
+    char padE8[0xC];
+    f32 m11; // 0xF4
+    char padF8[0x18];
+    f32 rhs0; // 0x110
+    f32 rhs1; // 0x114
+    char pad118[0x68];
+};
+
+static inline int Inv2x2_1DE498(f32 a, f32 b, f32 c, f32 out[4])
+{
+    f32 det = a * c - b * b;
+    if (det * det < 1.00000005e-20f)
+        return 0;
+    f32 inv = 1.0f / det;
+    out[0] = c * inv;
+    out[1] = -b * inv;
+    out[2] = -b * inv;
+    out[3] = a * inv;
+    return 1;
+}
+
+extern "C" f32 func_001DE498(void *arg0v, void *arg1v)
+{
+    char *arg0 = (char *)arg0v;
+    f32 *arg1 = (f32 *)arg1v;
+    f32 maxImp = *(f32 *)(arg0 + 0x54) * *(f32 *)(arg0 + 0x44) * arg1[0];
+    char *con = *(char **)(arg0 + 0x40);
+    if (maxImp < 0.000001f)
+        return 0.0f;
+
+    Solver1DE498 s;
+    func_001E17E8__Fi(&s);
+    int idx = *(int *)(con + 0x74);
+    char *core = *(char **)(con + 0x70);
+    f32 *axisB = (f32 *)(con + 0x90);
+
+    if (core && *(char **)(core + 0x10) && idx == 0 &&
+        (*(char **)arg0 == 0 || *(f32 *)(*(char **)arg0 + 0x54) == 0.0f))
+    {
+        char *sub = *(char **)(core + 0x10);
+        char *owner = *(char **)(sub + 4);
+        int col = *(int *)(owner + 0x74) * 4;
+        char *mat = sub + 0x10 + col;
+        f32 ax[4] = { *(f32 *)mat, *(f32 *)(mat + 0x10), *(f32 *)(mat + 0x20), 0.0f };
+        char *wcore = *(char **)(**(char ***)(owner + 0x8C) + 0x9C);
+        f32 wax[4], t0[4], t1[4];
+        MatMulVec209B20__FPvN20(wcore + 0x100, ax, wax);
+        VecCross208410(t0, wax, con);
+        if (t0[0] * t0[0] + t0[1] * t0[1] + t0[2] * t0[2] >= 0.001f)
+        {
+            char *pos = con + 0x20;
+            VecNormalize208288__FP5Vec3f(t0);
+            VecCross208410(t1, t0, con);
+            f32 *a0 = (f32 *)(con + 0x80);
+            f32 *a1 = (f32 *)(con + 0x90);
+            f32 v0 = *(f32 *)(arg0 + 0x38);
+            f32 v1 = *(f32 *)(arg0 + 0x3C);
+            f32 c00 = a0[0] * t0[0] + a0[1] * t0[1] + a0[2] * t0[2];
+            f32 c01 = a1[0] * t0[0] + a1[1] * t0[1] + a1[2] * t0[2];
+            f32 c10 = a0[0] * t1[0] + a0[1] * t1[1] + a0[2] * t1[2];
+            f32 c11 = a1[0] * t1[0] + a1[1] * t1[1] + a1[2] * t1[2];
+            f32 vt = v0 * c00 + v1 * c01;
+            f32 vu = v0 * c10 + v1 * c11;
+            func_001FB3E8__FPciiiiii(&s, core, 0, pos, t0, t1, 0);
+            Solver1DE498 s2;
+            func_001E17E8__Fi(&s2);
+            func_001FB3E8__FPciiiiii(&s2, wcore, 0, pos, t1, 0, 0);
+            f32 dt = arg1[1];
+            f32 rhs0 = vt * dt - s.rhs0;
+            f32 rhs1 = vu * dt - s.rhs1;
+            f32 inv[4];
+            if (Inv2x2_1DE498(s.m00, s.m01, s.m11, inv))
+            {
+                f32 imp[2];
+                imp[0] = inv[0] * rhs0 + inv[1] * rhs1;
+                imp[1] = inv[2] * rhs0 + inv[3] * rhs1;
+                f32 f1 = imp[0] * imp[0];
+                f32 f2 = imp[1] * imp[1];
+                f32 w = (fabsf(t1[0] * wax[0] + t1[1] * wax[1] + t1[2] * wax[2]) * s.m11 / (s2.m00 + 1e-10f) + 1.0f) * 0.3f;
+                f32 *spos = (f32 *)(sub + 0x50);
+                spos[0] = *(f32 *)pos; spos[1] = *(f32 *)(pos + 4); spos[2] = *(f32 *)(pos + 8);
+                *(u64 *)(sub + 0x64) = *(u64 *)(*(char **)(arg1 + 2) + 0x104);
+                if (*(int *)(sub + 0x6C) == 0)
+                {
+                    f32 lim2 = maxImp * maxImp;
+                    if (f1 + f2 * w * w > lim2)
+                    {
+                        if (f1 + f2 > lim2)
+                        {
+                            f32 sc = maxImp * InvSqrt208100__Ff(f1 + f2);
+                            imp[0] *= sc; imp[1] *= sc;
+                            *(f32 *)(arg0 + 0x38) *= sc;
+                            *(f32 *)(arg0 + 0x3C) *= sc;
+                            *(f32 *)(sub + 0x60) = (1.0f - sc) * *(f32 *)(arg0 + 0x54) * *(f32 *)(wcore + 0x4C);
+                        }
+                        else
+                        {
+                            f32 orig = imp[1];
+                            f32 nv = sqrtf(lim2 - f1);
+                            imp[1] = (orig > 0.0f) ? nv : -nv;
+                            f32 ratio = (data_0027B870 * imp[1]) / (orig * w);
+                            *(f32 *)(sub + 0x60) = (1.0f - ratio) * (*(f32 *)(arg0 + 0x54) * 0.3f) * *(f32 *)(wcore + 0x4C);
+                            if (ratio < 1.0f)
+                            {
+                                f32 vu2 = vu * ratio;
+                                *(f32 *)(arg0 + 0x3C) = vt * c01 + vu2 * c11;
+                                *(f32 *)(arg0 + 0x38) = vt * c00 + vu2 * c10;
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    if ((f1 + f2) * w * w > maxImp * maxImp)
+                    {
+                        f32 sc = maxImp * InvSqrt208100__Ff(f1 + f2) * w;
+                        f32 rsc = sc / w;
+                        imp[0] *= sc; imp[1] *= sc;
+                        *(f32 *)(arg0 + 0x38) *= rsc;
+                        *(f32 *)(arg0 + 0x3C) *= rsc;
+                        *(f32 *)(sub + 0x60) = (1.0f - rsc) * *(f32 *)(arg0 + 0x54) * *(f32 *)(wcore + 0x4C);
+                    }
+                    else
+                    {
+                        f32 h = w * 0.5f;
+                        imp[0] *= h; imp[1] *= h;
+                        *(f32 *)(sub + 0x60) = 0.0f;
+                    }
+                }
+                func_001FB550__FPcN20PCf(&s, core, 0, imp);
+            }
+            return 0.0f;
+        }
+    }
+
+    func_001FB3E8__FPciiiiii(&s, core, idx, con + 0x20, con + 0x80, axisB, 0);
+    f32 dt = arg1[1];
+    f32 rhs0 = *(f32 *)(arg0 + 0x38) * dt - s.rhs0;
+    f32 rhs1 = *(f32 *)(arg0 + 0x3C) * dt - s.rhs1;
+    f32 inv[4];
+    if (!Inv2x2_1DE498(s.m00, s.m01, s.m11, inv))
+        return 0.0f;
+    f32 imp[2];
+    imp[0] = inv[0] * rhs0 + inv[1] * rhs1;
+    imp[1] = inv[2] * rhs0 + inv[3] * rhs1;
+    f32 mag2 = imp[0] * imp[0] + imp[1] * imp[1];
+    if (mag2 > maxImp * maxImp)
+    {
+        f32 sc = maxImp * InvSqrt208100__Ff(mag2);
+        imp[0] *= sc; imp[1] *= sc;
+    }
+    func_001FB550__FPcN20PCf(&s, core, idx, imp);
+    f32 v0 = *(f32 *)(arg0 + 0x38);
+    f32 v1 = *(f32 *)(arg0 + 0x3C);
+    f32 e = sqrtf(mag2 * arg1[0] * arg1[0] * (v0 * v0 + v1 * v1)) * 0.5f;
+    f32 diff = e - *(f32 *)(arg0 + 0x50);
+    *(f32 *)(arg0 + 0x50) = e;
+    return diff;
+}
+#endif

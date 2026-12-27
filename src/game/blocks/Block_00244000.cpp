@@ -1547,3 +1547,167 @@ void func_00244948()
     func_00244BF8(0, 0, 0, 3, data_002B8ED8);
 }
 #endif
+
+int isnanf(f32);
+int finitef(f32);
+f32 func_00247BD8(f32);
+extern double data_002AFDD0;
+extern double data_002AFDC0;
+
+extern "C" f32 fmodf(f32 x, f32 y)
+{
+    f32 z = FloatRemainder247E90(x, y);
+    int mode = data_002B03A4;
+    if (mode != -1 && !isnanf(y) && !isnanf(x) && y == 0.0f)
+    {
+        struct
+        {
+            int type;
+            char *name;
+            double arg1;
+            double arg2;
+            double retval;
+            int err;
+        } exc;
+        exc.type = 1;
+        exc.name = "fmodf";
+        exc.err = 0;
+        exc.arg1 = (double)x;
+        exc.arg2 = (double)y;
+        if (mode == 0)
+            exc.retval = (double)x;
+        else
+            exc.retval = data_002AFDD0;
+        if (data_002B03A4 == 2 || !func_00249308(&exc))
+            *__errno() = 0x21;
+        if (exc.err != 0)
+            *__errno() = exc.err;
+        return (f32)exc.retval;
+    }
+    return z;
+}
+
+#ifdef NON_MATCHING
+// 0x00247430: 60/91 diffs (exc.arg1/arg2 store order and cross-jump scheduling).
+extern "C" f32 expf__Fv(f32 x)
+{
+    f32 z = func_00247BD8(x);
+    int mode = data_002B03A4;
+    if (mode != -1 && finitef(x))
+    {
+        if (x > 88.72168f)
+        {
+            struct
+            {
+                int type;
+                char *name;
+                double arg1;
+                double arg2;
+                double retval;
+                int err;
+            } exc;
+            exc.type = 3;
+            exc.name = "expf";
+            exc.err = 0;
+            double dx = (double)x;
+            exc.arg1 = dx;
+            exc.arg2 = dx;
+            if (mode == 0)
+                exc.retval = data_002AFDC0;
+            else
+                exc.retval = data_002AF1C8;
+            if (data_002B03A4 == 2 || !func_00249308(&exc))
+                *__errno() = 0x22;
+            if (exc.err != 0)
+                *__errno() = exc.err;
+            return (f32)exc.retval;
+        }
+        if (x < -103.972084f)
+        {
+            struct
+            {
+                int type;
+                char *name;
+                double arg1;
+                double arg2;
+                double retval;
+                int err;
+            } exc;
+            exc.type = 4;
+            exc.name = "expf";
+            exc.err = 0;
+            double dx = (double)x;
+            exc.arg1 = dx;
+            exc.arg2 = dx;
+            exc.retval = 0.0;
+            if (data_002B03A4 == 2 || !func_00249308(&exc))
+                *__errno() = 0x22;
+            if (exc.err != 0)
+                *__errno() = exc.err;
+            return (f32)exc.retval;
+        }
+    }
+    return z;
+}
+#endif
+
+int PollSema(int); // 0x002399B0
+extern int data_0027E310;
+extern int data_0027E32C;
+extern char data_002AF9E0[];
+extern char data_002AF9F0[];
+extern char data_002AFA10[];
+extern int data_002B8E90[];
+extern int data_002B8ED0;
+
+#ifdef NON_MATCHING
+// 0x002442E8: 106/124 diffs (branch order / delay loop placement).
+int func_002442E8(int arg0)
+{
+    if (data_0027E310 > 0)
+        func_0023B2A0(data_002AF9E0);
+    func_00243650();
+    if (data_0027E32C == PollSema(data_0027E32C))
+    {
+        if (func_00243E28(1) == 0)
+        {
+            sceSifInitRpc(0);
+            if (data_0027E344 < 0)
+            {
+                while (1)
+                {
+                    if (sceSifBindRpc(data_002B8E90, 0x8000059A, 0) < 0)
+                    {
+                        if (data_0027E310 > 0)
+                            func_0023B2A0(data_002AF9F0);
+                        int i = 0x100000;
+                        do { i--; } while (i != -1);
+                        continue;
+                    }
+                    if (data_002B8E90[9] == 0)
+                    {
+                        int i = 0x100000;
+                        do { i--; } while (i != -1);
+                        continue;
+                    }
+                    break;
+                }
+                data_0027E344 = 0;
+            }
+            data_002B8ED0 = arg0;
+            sceSifWriteBackDCache(&data_002B8ED0, 4);
+            if (sceSifCallRpc(data_002B8E90, 0, 0, &data_002B8ED0, 4, data_0027F500, 4, 0, 0) >= 0)
+            {
+                if (data_0027E310 > 0)
+                    func_0023B2A0(data_002AFA10);
+                int res = *(int *)((u32)data_0027F500 | 0x20000000);
+                SignalSema(data_0027E32C);
+                return res;
+            }
+        }
+        SignalSema(data_0027E32C);
+        return (arg0 == 8) ? -1 : 6;
+    }
+    return 6;
+}
+#endif
