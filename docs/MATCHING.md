@@ -1864,3 +1864,7 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A loop constant loaded before the test of an empty loop (`-50.0f`), and a parameter plus 10 in a new register:** a local for each, `f32 step = -50.0f; f32 left = x + 10.0f;`
   (`0x0013E420`).
 - **A zero stored with `sw $zero` and read back with `lwc1` for the next call:** store it through `*(int *)&member` and read the member (`0x00197BC8`).
+- **`addiu $s2, $sp, 0x30` for a local that was just stored, with its `x` still in a register:** `do { } while (0);` after the stores and `const Vec4f *p = &local;`, then read
+  through `p` (`0x001B4598`, 94 lines to 18).
+- **`sll $t0, $a1, 1` and then `mult` by 12:** a named local for `skip * 2` and a `Vec3f *` advanced by it; `ptr += skip * 2` folds into one multiplication (`0x00164880`).
+- **A mask built with `lui`/`ori` (`0xFFFFFFFE`) instead of `addiu -2`:** `*(u32 *)&x &= 0xFFFFFFFE` (`0x00164880`).

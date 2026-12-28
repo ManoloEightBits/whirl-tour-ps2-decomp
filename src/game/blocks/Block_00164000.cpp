@@ -1254,3 +1254,84 @@ void FadeEntryBytes167728(void *arg0Void, u8 arg1, f32 fparg0)
             arg0->mBuf14[base + i + 4] = 0;
     }
 }
+
+struct UnkGrid164880
+{
+    char pad00[0x34];
+    f32 mMinAlpha34;
+    char pad38[8];
+    char mMat40[0x9C];
+    int mColumnsDC;
+    int mRowsE0;
+    char padE4[8];
+    Vec3f *mNormalsEC;
+    char padF0[0x14];
+    int mStride104;
+    char pad108[0x14];
+    Vec3f *mVertices11C; // two vectors per vertex, the position first
+    char pad120[4];
+    char *mColors124;
+    char *mUVs128;
+};
+
+extern "C" void Mat4x4TransformPoint1B3928__FPvPfi(void *, Vec3f *, Vec3f *);
+
+// Reflection coordinates and opacity of each vertex of a grid seen from the camera. The lowest bit of each `u` is cleared.
+void func_00164880(void *arg0Void, Vec3f *camera)
+{
+    UnkGrid164880 *arg0 = (UnkGrid164880 *)arg0Void;
+    Vec3f eye;
+    Mat4x4TransformPoint1B3928__FPvPfi(arg0->mMat40, camera, &eye);
+    int stride = arg0->mStride104;
+    int skip = stride - arg0->mColumnsDC;
+    int skipVertex = skip * 2;
+    int skipColor = skip * 8;
+    int upUV = -(stride * 4) + 2;
+    int upColor = -(stride * 8) + 4;
+    char *color = arg0->mColors124 + 3;
+    Vec3f *normal = arg0->mNormalsEC;
+    Vec3f *vertex = arg0->mVertices11C;
+    char *uv = arg0->mUVs128;
+    for (int row = 0; row < arg0->mRowsE0; row++)
+    {
+        for (int i = 0; i < arg0->mColumnsDC; i++)
+        {
+            Vec3f d;
+            d.Set(eye.x - vertex->x, eye.y - vertex->y, eye.z - vertex->z);
+            Vec3Normalize1B50D8(&d);
+            f32 k = 2.0f * (d.x * normal->x + d.y * normal->y + d.z * normal->z);
+            Vec3f r;
+            r.x = normal->x * k;
+            r.y = normal->y * k;
+            r.z = normal->z * k;
+            r.x -= d.x;
+            r.y -= d.y;
+            r.z -= d.z;
+            f32 *a = (f32 *)uv;
+            f32 *b = (f32 *)(upUV * 4 + (int)uv);
+            f32 u = -(r.x * 0.5f + 0.5f);
+            f32 v = -(r.z * 0.5f + 0.5f);
+            a[0] = u;
+            *(u32 *)&a[0] &= 0xFFFFFFFE;
+            b[0] = u;
+            *(u32 *)&b[0] &= 0xFFFFFFFE;
+            a[1] = v;
+            b[1] = v;
+            f32 dot = normal->x * r.x + normal->y * r.y + normal->z * r.z;
+            f32 t = dot * dot - 2.0f * dot + 1.0f;
+            t = t * t;
+            t = t >? arg0->mMinAlpha34;
+            t = t <? 1.0f;
+            u8 alpha = FloatToInt(t * 128.0f);
+            color[0] = alpha;
+            color[upColor] = alpha;
+            normal++;
+            uv += 0x10;
+            color += 8;
+            vertex += 2;
+        }
+        uv += skip * 0x10;
+        color += skipColor;
+        vertex += skipVertex;
+    }
+}

@@ -1845,3 +1845,97 @@ void func_001014C8(void *arg0, Vec3f *pos, Vec3f *direction)
     do { m->mRows00[3].x = p->x; m->mRows00[3].y = p->y; m->mRows00[3].z = p->z; m->mRows00[3].w = 1.0f; } while (0);
 }
 #endif
+
+struct UnkRows101310
+{
+    Vec4f mRows00[4];
+};
+
+static inline void SetCross101310(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->Set(a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x);
+}
+
+static inline void Neg101310(Vec3f *out, const Vec3f *a)
+{
+    f32 x = -a->x;
+    f32 z = -a->z;
+    f32 y = -a->y;
+    out->Set(x, y, z);
+}
+static inline void Abs101310(Vec3f *out, const Vec3f *a)
+{
+    out->Set(__builtin_fabsf(a->x), __builtin_fabsf(a->y), __builtin_fabsf(a->z));
+}
+
+#ifdef NON_MATCHING
+// 0x00101310: as `func_001014C8`, with the third row pointing against `direction`. Same length, 22 lines: the order of the
+// loads of `direction` (x, z, y in the game) and of `pos`, with the registers that follow from it.
+void func_00101310(char *arg0, void *posVoid, void *directionVoid)
+{
+    Vec3f *pos = (Vec3f *)posVoid;
+    Vec3f *direction = (Vec3f *)directionVoid;
+    Vec3f side;
+    Vec3f up;
+    Vec3f dir;
+    Vec3f size;
+    Neg101310(&dir, direction);
+    Abs101310(&size, &dir);
+    if (size.x < size.y && size.x < size.z)
+        up.Set(1.0f, 0.0f, 0.0f);
+    else if (size.y < size.x && size.y < size.z)
+        up.Set(0.0f, 1.0f, 0.0f);
+    else
+        up.Set(0.0f, 0.0f, 1.0f);
+    SetCross101310(&side, &up, &dir);
+    SetCross101310(&up, &dir, &side);
+    UnkRows101310 *m;
+    do
+    {
+        m = (UnkRows101310 *)((char *)arg0 + 0x80);
+    } while (0);
+    f32 one = 1.0f;
+    do
+    {
+        ((f32 *)m)[0] = up.x;
+        ((f32 *)m)[1] = up.y;
+        ((f32 *)m)[2] = up.z;
+        ((f32 *)m)[3] = one;
+    } while (0);
+    do
+    {
+        ((f32 *)m)[4] = side.x;
+        ((f32 *)m)[5] = side.y;
+        ((f32 *)m)[6] = side.z;
+        ((f32 *)m)[7] = 1.0f;
+    } while (0);
+    do
+    {
+        ((f32 *)m)[8] = dir.x;
+        ((f32 *)m)[9] = dir.y;
+        ((f32 *)m)[10] = dir.z;
+        ((f32 *)m)[11] = 1.0f;
+    } while (0);
+    Vec3f place;
+    {
+        f32 z_ = pos->z;
+        f32 y_ = pos->y;
+        f32 x_ = pos->x;
+        do
+        {
+            place.z = z_;
+            place.x = x_;
+            place.y = y_;
+        } while (0);
+    }
+    do { } while (0);
+    const Vec3f *p = &place;
+    do
+    {
+        m->mRows00[3].x = p->x;
+        m->mRows00[3].y = p->y;
+        m->mRows00[3].z = p->z;
+        m->mRows00[3].w = 1.0f;
+    } while (0);
+}
+#endif

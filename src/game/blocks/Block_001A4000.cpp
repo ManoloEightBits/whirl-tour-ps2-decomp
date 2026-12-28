@@ -849,3 +849,30 @@ extern "C" void func_001A5590()
     SwapGsIMR246E68__Fi(func_00246EA8__Fv() & ~0x100);
     SwapGsIMR246E68__Fi(func_00246EA8__Fv() & ~0x800);
 }
+
+extern "C" void Mat4x4Identity1B38D0__FPv(void *);
+extern "C" void Vec3NormalizeScaled1B5158__FP5Vec3fT0f(void *, const void *, f32);
+extern "C" void func_001B3218__FP7Mat4x4fPC7Mat4x4f(void *, const void *);
+
+static inline void Cross1A5088(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->Set(a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x);
+}
+
+// View matrix from a position, a direction and an up vector.
+void BuildViewMatrix1A5088(void *out, Vec3f *pos, Vec3f *direction, Vec3f *up)
+{
+    Mat4x4f m;
+    Vec3f side;
+    Mat4x4Identity1B38D0__FPv(&m);
+    Cross1A5088(&side, up, direction);
+    Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&m.row[0], &side, 1.0f);
+    Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&m.row[2], direction, 1.0f);
+    Cross1A5088((Vec3f *)&m.row[1], (Vec3f *)&m.row[2], (Vec3f *)&m.row[0]);
+    do
+    {
+        ((Vec3f *)&m.row[3])->Set(pos->x, pos->y, pos->z);
+        m.row[3].w = 1.0f;
+    } while (0);
+    func_001B3218__FP7Mat4x4fPC7Mat4x4f(out, &m);
+}

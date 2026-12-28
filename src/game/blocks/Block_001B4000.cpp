@@ -2095,3 +2095,69 @@ extern "C" void func_001B4820(Vec4f *quat, Vec3f *from, Vec3f *to)
     func_001B42D8__FPvP5Vec4fT0(&r, &v, &inverse);
     to->Set(r.x, r.y, r.z);
 }
+
+f32 FastAtan2_1B1048(f32, f32); // 0x001B1048
+
+static inline void QuatExp1B4598(Vec4f *q)
+{
+    f32 len = sqrtf(q->x * q->x + q->y * q->y + q->z * q->z);
+    f32 scale = 1.0f;
+    if (len > 0.0001f)
+        scale = Sin1B1910(len) / len;
+    q->x = scale * q->x;
+    q->y = scale * q->y;
+    q->z = scale * q->z;
+    q->w = Cos1B19E8(len);
+}
+
+static inline void MulConjugate1B4598(Vec4f *out, const Vec4f *a, const Vec4f *b)
+{
+    do
+    {
+        out->x = -a->x * b->x;
+        out->y = -a->y * b->y;
+        out->z = -a->z * b->z;
+        out->w = a->w * b->w;
+    } while (0);
+}
+static inline void QuatLog1B4598(Vec4f *out, const Vec4f *q)
+{
+    f32 len = sqrtf(q->x * q->x + q->y * q->y + q->z * q->z);
+    f32 angle = FastAtan2_1B1048(len, q->w);
+    if (len > 0.0f)
+        len = angle / len;
+    out->x = len * q->x;
+    out->y = len * q->y;
+    out->z = len * q->z;
+    out->w = 0.0f;
+}
+
+#ifdef NON_MATCHING
+// 0x001B4598: same length, 18 lines: only the second product differs, whose `y` comes before `x` in the game.
+// The control quaternion between three keys, for a smooth interpolation: q * exp(-(log(p) + log(n)) / 4). The products with
+// the conjugate of q are done component by component.
+void QuatControlPoint1B4598(void *out, Vec4f *before, Vec4f *q, Vec4f *after)
+{
+    Vec4f a;
+    Vec4f b;
+    Vec4f sum;
+    Vec4f d;
+    MulConjugate1B4598(&d, q, before);
+    do { } while (0);
+    const Vec4f *pd = &d;
+    QuatLog1B4598(&a, pd);
+    MulConjugate1B4598(&d, q, after);
+    do { } while (0);
+    const Vec4f *pe = &d;
+    QuatLog1B4598(&b, pe);
+    do
+    {
+        sum.x = (a.x + b.x) * -0.25f;
+        sum.y = (a.y + b.y) * -0.25f;
+        sum.z = (a.z + b.z) * -0.25f;
+        sum.w = (a.w + b.w) * -0.25f;
+    } while (0);
+    QuatExp1B4598(&sum);
+    func_001B42D8__FPvP5Vec4fT0(out, q, &sum);
+}
+#endif
