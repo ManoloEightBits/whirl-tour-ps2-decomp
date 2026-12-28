@@ -19,9 +19,12 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x0010C278` | 1,528 B | `blocks/Block_0010C000.cpp` | 165 aligned diffs (379/381 insns): structure, loops, branches and tail match; remaining diffs are `$s2`/`$s3`/`$s5`/`$s6`/`$fp` assignment and minor scheduling. |
 | `0x00138D78` | 1,664 B | `blocks/Block_00138000.cpp` | 112 aligned diffs (424/416 insns): +0x000..+0x0AC, switch cases and tail match; remaining diffs are branch/register choices in the `case 0` goal-selection loop. |
 | `0x00163ED0` | 1,688 B | `blocks/Block_00160000.cpp` | 357 aligned diffs (397/422 insns): water/wave grid update; remaining diffs are register allocation, `GetCpuCount()` placement, and grid-loop pointer induction. |
+| `0x00146540` | 1,896 B | `blocks/Block_00144000.cpp` | 281 aligned diffs (457/473 insns): thruster physics, fuel and 3-node matrix updates; remaining diffs are register choice and `SetRow146540(&m0[i])` pointer induction. |
+| `0x00189A08` | 1,920 B | `blocks/Block_00188000.cpp` | 64 aligned diffs (479/479 insns): memory-card state machine (`0x3E8..0x3F1`); remaining diffs are branch-likely vs branch in `CheckCardStatus189A08` and loop pointer registers in `case 0x3EC`. |
+| `0x0011E3F0` | 2,008 B | `blocks/Block_0011C000.cpp` | 512 aligned diffs (482/501 insns): 3-state camera update; remaining diffs are register choice, branch order in `state != 1`, and float scheduling. |
+| `0x001AE2E0` | 2,080 B | `blocks/Block_001AC000.cpp` | 471 aligned diffs (497/519 insns): spline dedup, tangent fixup, arc-length and normal frames. |
 
-Next unwritten non-assembly game functions (over 1,500 B): `0x00146540` (1,896 B),
-`0x00189A08` (1,920), `0x0011E3F0` (2,008), `0x001AE2E0` (2,080) and `0x0011DB90` (2,144). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
+Next unwritten non-assembly game functions (over 1,500 B): `0x0011DB90` (2,144 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
 them, but it also shows functions that are already written and parked (`0x001824F8`, `0x00118730`, `0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
 **search the address in `src/` before you start.**
 

@@ -1190,3 +1190,171 @@ void UpdateOrbitCamera11D888(UnkObj11F408 *arg0Obj, int flags, const Mat4x4f *ma
     } while (0);
     orbit->mYaw24 = (orbit->mYaw24 < 0.0f) ? orbit->mYaw24 + 6.2831855f : (orbit->mYaw24 > 6.2831855f) ? orbit->mYaw24 - 6.2831855f : orbit->mYaw24;
 }
+
+#ifdef NON_MATCHING
+// 0x0011E3F0 (2,008 B): 512 aligned diffs (482/501 insns; 3-state camera update).
+// Remaining diffs are register assignment, branch order in state != 1, and float scheduling.
+extern "C" {
+f32 Vec3NormalizeScaled1B5158__FP5Vec3fT0f(void *, const void *, f32);
+void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(const void *, void *, void *);
+}
+
+void func_0011E3F0(UnkObj11F408 *arg0Obj, int arg1, const Mat4x4f *arg2Ptr, const Vec3f_11F408 *arg3Ptr, int arg4Int, f32 dt)
+{
+    char *arg0 = (char *)arg0Obj;
+    const f32 *arg2 = (const f32 *)arg2Ptr;
+    const f32 *arg4 = (const f32 *)arg4Int;
+    Vec3f norm;
+    Vec3f diff;
+    Vec3f dir;
+    Vec3f tmp;
+
+    f32 speed = Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&norm, arg3Ptr, 1.0f);
+    char *cam = *(char **)(arg0 + 0x58);
+    char *cfg = *(char **)(arg0 + 0x6C);
+    Vec3f *target = (Vec3f *)(arg0 + 0x30);
+
+    f32 yawRate, distRate, pitchRate, zoomRate, lerpRate, fovRate;
+    int state = *(int *)(arg0 + 0x18);
+
+    if (state != 1)
+    {
+        if (state == 2)
+        {
+            Vec3f *goal = (Vec3f *)(cfg + 0x19C);
+            diff.x = goal->x - target->x;
+            diff.y = goal->y - target->y;
+            diff.z = goal->z - target->z;
+            f32 k = *(f32 *)(cfg + 0x1A8) * dt;
+            target->x += k * diff.x;
+            target->z += k * diff.z;
+            target->y += k * diff.y;
+            f32 dyaw = *(f32 *)(arg0 + 0x24) - *(f32 *)(cam + 0x24);
+            distRate = ((*(f32 *)(cfg + 0x1B0) + *(f32 *)(cfg + 0x1B4) * speed) - *(f32 *)(cam + 0x20)) * *(f32 *)(cfg + 0x1B8);
+            if (dyaw > 3.1415927f)
+                dyaw -= 6.2831855f;
+            if (dyaw < -3.1415927f)
+                dyaw += 6.2831855f;
+            zoomRate = (*(f32 *)(cfg + 0x1CC) - *(f32 *)(cam + 0x1C)) * *(f32 *)(cfg + 0x1D0);
+            yawRate = dyaw * *(f32 *)(cfg + 0x1C0);
+            pitchRate = (*(f32 *)(cfg + 0x1C4) - *(f32 *)(cam + 0x28)) * *(f32 *)(cfg + 0x1C8);
+            lerpRate = *(f32 *)(cfg + 0x1AC);
+            fovRate = *(f32 *)(cfg + 0x1E4) * (*(f32 *)(cfg + *(int *)(arg0 + 0x20) * 4 + 0x1D4) - *(f32 *)(cam + 0x34) * *(f32 *)(cam + 0x38));
+            if (!(arg1 & 0x80))
+                *(int *)(arg0 + 0x18) = 0;
+        }
+        else
+        {
+            Vec3f *goal = (Vec3f *)(cfg + 0x15C);
+            diff.x = goal->x - target->x;
+            diff.y = goal->y - target->y;
+            diff.z = goal->z - target->z;
+            f32 k = *(f32 *)(cfg + 0x168) * dt;
+            target->x += k * diff.x;
+            target->z += k * diff.z;
+            target->y += k * diff.y;
+            dir.x = arg4[0] - arg2[12];
+            dir.y = arg4[1] - arg2[13];
+            dir.z = arg4[2] - arg2[14];
+            f32 len = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+            if (len > 0.00001f)
+            {
+                f32 inv = 1.0f / len;
+                dir.z *= inv;
+                dir.x *= inv;
+                dir.y *= inv;
+            }
+            f32 dyaw = (*(f32 *)(cfg + 0x17C) + FastAtan2_1B1048__Fff(dir.x, dir.z)) - *(f32 *)(cam + 0x24);
+            if (dyaw > 3.1415927f)
+                dyaw -= 6.2831855f;
+            if (dyaw < -3.1415927f)
+                dyaw += 6.2831855f;
+            f32 s1 = (speed > 1.0f) ? speed : 1.0f;
+            f32 s2 = *(f32 *)(cfg + 0x184) * s1;
+            f32 s3 = (s2 < *(f32 *)(cfg + 0x188)) ? s2 : *(f32 *)(cfg + 0x188);
+            yawRate = dyaw * (*(f32 *)(cfg + 0x180) * s3);
+            zoomRate = ((-*(f32 *)(cfg + 0x198) * arg2[1]) - *(f32 *)(cam + 0x1C)) * *(f32 *)(cfg + 0x194);
+            fovRate = *(f32 *)(cfg + 0x100) * (*(f32 *)(cfg + *(int *)(arg0 + 0x20) * 4 + 0xF0) - *(f32 *)(cam + 0x34) * *(f32 *)(cam + 0x38));
+            lerpRate = *(f32 *)(cfg + 0x16C);
+            pitchRate = (*(f32 *)(cfg + 0x18C) - *(f32 *)(cam + 0x28)) * *(f32 *)(cfg + 0x190);
+            distRate = ((*(f32 *)(cfg + 0x170) + *(f32 *)(cfg + 0x178) * speed) - *(f32 *)(cam + 0x20)) * *(f32 *)(cfg + 0x174);
+            if (arg1 & 1)
+            {
+                tmp.x = arg2[12] - *(f32 *)(cam + 0x10);
+                tmp.y = arg2[13] - *(f32 *)(cam + 0x14);
+                tmp.z = arg2[14] - *(f32 *)(cam + 0x18);
+                dir.x = tmp.z;
+                dir.y = 0.0f;
+                dir.z = -tmp.x;
+                f32 ang = FastAtan2_1B1048__Fff(tmp.x, tmp.z);
+                f32 off = *(f32 *)(cfg + 0x12C);
+                if (dir.x * norm.x + dir.z * norm.z >= 0.0f)
+                    *(f32 *)(arg0 + 0x24) = ang - off;
+                else
+                    *(f32 *)(arg0 + 0x24) = off + ang;
+                *(int *)(arg0 + 0x18) = 1;
+            }
+            if (arg1 & 0x80)
+            {
+                *(f32 *)(arg0 + 0x24) = 0.0f;
+                *(int *)(arg0 + 0x18) = 2;
+            }
+        }
+    }
+    else
+    {
+        Vec3f *goal = (Vec3f *)(cfg + 0x10C);
+        diff.x = goal->x - target->x;
+        diff.y = goal->y - target->y;
+        diff.z = goal->z - target->z;
+        f32 k = *(f32 *)(cfg + 0x118) * dt;
+        target->x += k * diff.x;
+        target->z += k * diff.z;
+        target->y += k * diff.y;
+        f32 dyaw = *(f32 *)(arg0 + 0x24) - *(f32 *)(cam + 0x24);
+        distRate = ((*(f32 *)(cfg + 0x120) + *(f32 *)(cfg + 0x124) * speed) - *(f32 *)(cam + 0x20)) * *(f32 *)(cfg + 0x128);
+        if (dyaw > 3.1415927f)
+            dyaw -= 6.2831855f;
+        if (dyaw < -3.1415927f)
+            dyaw += 6.2831855f;
+        zoomRate = (*(f32 *)(cfg + 0x13C) - *(f32 *)(cam + 0x1C)) * *(f32 *)(cfg + 0x140);
+        yawRate = dyaw * *(f32 *)(cfg + 0x130);
+        pitchRate = (*(f32 *)(cfg + 0x134) - *(f32 *)(cam + 0x28)) * *(f32 *)(cfg + 0x138);
+        lerpRate = *(f32 *)(cfg + 0x11C);
+        fovRate = *(f32 *)(cfg + 0x154) * (*(f32 *)(cfg + *(int *)(arg0 + 0x20) * 4 + 0x144) - *(f32 *)(cam + 0x34) * *(f32 *)(cam + 0x38));
+        if (!(arg1 & 1))
+            *(int *)(arg0 + 0x18) = 0;
+    }
+
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(arg2, target, &diff);
+    Vec3f *cur = (Vec3f *)(arg0 + 0x3C);
+    f32 lk = lerpRate * dt;
+    cur->x += (diff.x - cur->x) * lk;
+    f32 cy = cur->y + (diff.y - cur->y) * lk;
+    f32 cz = cur->z + (diff.z - cur->z) * lk;
+    cur->y = cy;
+    cur->z = cz;
+
+    dir.x = arg2[12] + cur->x;
+    dir.z = arg2[14] + cz;
+    dir.y = arg2[13] + cy;
+    *(f32 *)(cam + 4) = dir.x;
+    *(f32 *)(cam + 8) = dir.y;
+    *(f32 *)(cam + 12) = dir.z;
+
+    f32 fov = *(f32 *)(cam + 0x38);
+    *(f32 *)(cam + 0x34) = (*(f32 *)(cam + 0x34) * fov + fovRate * dt) / fov;
+    *(f32 *)(cam + 0x1C) += zoomRate * dt;
+    *(f32 *)(cam + 0x20) += distRate * dt;
+    f32 newYaw = *(f32 *)(cam + 0x24) + yawRate * dt;
+    *(f32 *)(cam + 0x24) = newYaw;
+    if (newYaw < 0.0f)
+        newYaw += 6.2831855f;
+    else if (!(newYaw <= 6.2831855f))
+        newYaw -= 6.2831855f;
+    *(f32 *)(cam + 0x24) = newYaw;
+    *(f32 *)(cam + 0x28) += pitchRate * dt;
+    *(int *)cam = 0;
+    PlaceCamera1918A0__FPvP7Mat4x4fT1(cam);
+}
+#endif

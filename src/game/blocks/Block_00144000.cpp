@@ -1496,3 +1496,193 @@ void func_00145020(int arg0Int, f32 x, f32 y)
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x00146540 (1,896 B): 281 aligned diffs (457/473 insns; thruster physics, fuel, and 3-node matrix updates).
+// Remaining diffs are register assignment, pointer induction on SetRow146540(&m0[i]), and minor float scheduling.
+extern "C" {
+char *GetPhysObj14CB80__7ActBody(void *);
+f32 GetSpeed14CB50__7ActBody(void *);
+f32 *GetPtr20__7ActBody(void *);
+void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(void *, void *, void *);
+void AddScaled1D8F00__FPcPCvf(void *, void *, f32);
+void func_001D95E0__FPcPCff(void *, void *, f32);
+void ResetNode194F90__FP7UnkNode(void *);
+void func_00192820__FPvf(void *, f32);
+}
+
+static inline void SetRow146540(f32 *mat, int row, f32 x, f32 y, f32 z, f32 w)
+{
+    mat[row * 4 + 0] = x;
+    mat[row * 4 + 1] = y;
+    mat[row * 4 + 3] = w;
+    mat[row * 4 + 2] = z;
+}
+
+extern "C" void func_00146540(char *arg0, f32 dt)
+{
+    Vec3f thrust;
+    Vec3f rotTorque;
+    Vec3f worldThrust;
+    Vec3f scaledThrust;
+    Vec3f curPos;
+    Vec3f leftVec;
+    Vec3f rightVec;
+
+    char *phys = GetPhysObj14CB80__7ActBody(*(void **)(arg0 + 8));
+    f32 t0 = *(f32 *)(arg0 + 0xC8) - dt;
+    f32 t1 = *(f32 *)(arg0 + 0xCC) - dt;
+    f32 t2 = *(f32 *)(arg0 + 0xD0) - dt;
+    *(f32 *)(arg0 + 0xD0) = (t2 > 0.0f) ? t2 : 0.0f;
+    *(f32 *)(arg0 + 0x14) += dt;
+    *(f32 *)(arg0 + 0xC8) = (t0 > 0.0f) ? t0 : 0.0f;
+    *(f32 *)(arg0 + 0xCC) = (t1 > 0.0f) ? t1 : 0.0f;
+
+    if (*(f32 *)(arg0 + 0x20) >= 1.0f)
+        *(f32 *)(arg0 + 0x24) = 0.0f;
+
+    if (*(int *)(arg0 + 4) & 2)
+        *(int *)(arg0 + 4) &= ~3;
+
+    if ((*(int *)(arg0 + 4) & 1) && GetSpeed14CB50__7ActBody(*(void **)(arg0 + 8)) < 0.1f)
+    {
+        u8 *arr48 = (u8 *)(arg0 + 0x48);
+        *(int *)(arg0 + 4) &= ~1;
+        if (arr48[*(int *)(arg0 + 0x3C)] == 0)
+        {
+            int c = *(int *)(arg0 + 0x40) + 1;
+            *(int *)(arg0 + 0x40) = c;
+            *(int *)(arg0 + 0x1C) += FloatToInt((f32)c * (*(f32 *)(arg0 + 0x24) * 1000.0f) - *(f32 *)(arg0 + 0x20) * 100.0f);
+            *(f32 *)(arg0 + 0xC8) = 2.0f;
+        }
+        arr48[*(int *)(arg0 + 0x3C)] += 1;
+        *(f32 *)(arg0 + 0x24) = 1.0f;
+        *(f32 *)(arg0 + 0xD0) = 2.0f;
+    }
+
+    thrust.x = 0.0f;
+    thrust.y = 0.0f;
+    thrust.z = 0.0f;
+    rotTorque.x = 0.0f;
+    rotTorque.y = 0.0f;
+    rotTorque.z = 0.0f;
+
+    if (0.0f < *(f32 *)(arg0 + 0x24))
+    {
+        leftVec.x = 0.0f;
+        leftVec.y = 0.0f;
+        leftVec.z = 0.095f;
+        rightVec.x = 0.0f;
+        rightVec.y = 0.0f;
+        rightVec.z = -0.095f;
+        Vec3f *p50 = GetPtr50__7ActBody(*(void **)(arg0 + 8));
+        curPos.x = p50->x;
+        curPos.y = p50->y;
+        curPos.z = p50->z;
+
+        int btns = *(int *)(*(char **)(arg0 + 0x10) + 0x18);
+        if (btns & 0x80000)
+            thrust.y += 0.37049997f;
+        btns = *(int *)(*(char **)(arg0 + 0x10) + 0x18);
+        if (btns < 0)
+        {
+            rotTorque.x += leftVec.x;
+            rotTorque.y += leftVec.y;
+            rotTorque.z += leftVec.z;
+            btns = *(int *)(*(char **)(arg0 + 0x10) + 0x18);
+        }
+        if (btns & 0x20000000)
+        {
+            rotTorque.x += rightVec.x;
+            rotTorque.y += rightVec.y;
+            rotTorque.z += rightVec.z;
+        }
+        Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(GetPtr20__7ActBody(*(void **)(arg0 + 8)), &thrust, &worldThrust);
+        scaledThrust.x = worldThrust.x;
+        scaledThrust.y = worldThrust.y;
+        scaledThrust.z = worldThrust.z;
+        f32 scale = dt * 120.0f;
+        AddScaled1D8F00__FPcPCvf(*(void **)(phys + 0x9C), &scaledThrust, scale);
+        func_001D95E0__FPcPCff(*(void **)(phys + 0x9C), &rotTorque, scale);
+    }
+
+    *(f32 *)(*(char **)(phys + 0x9C) + 0xB8) = (*(f32 *)(arg0 + 0xDC) - GetPtr50__7ActBody(*(void **)(arg0 + 8))->z) * (dt * 120.0f);
+    *(int *)(*(char **)(phys + 0x9C) + 0xA0) = 0;
+    *(int *)(*(char **)(phys + 0x9C) + 0xA4) = 0;
+    worldThrust.x = 0.0f;
+    worldThrust.z = 0.0f;
+    worldThrust.y = ((f32)*(int *)(arg0 + 0x38) * 0.5f + 1.0f) * -9.81f;
+    AddScaled1D8F00__FPcPCvf(*(void **)(phys + 0x9C), &worldThrust, dt);
+
+    if (rotTorque.z > 0.0f)
+    {
+        char *n = *(char **)(arg0 + 0x2C);
+        *(f32 *)(n + 0x70) = *(f32 *)(*(char **)(n + 0x10) + 0x4C);
+    }
+    else
+    {
+        ResetNode194F90__FP7UnkNode(*(void **)(arg0 + 0x2C));
+    }
+
+    if (rotTorque.z < 0.0f)
+    {
+        char *n = *(char **)(arg0 + 0x30);
+        *(f32 *)(n + 0x70) = *(f32 *)(*(char **)(n + 0x10) + 0x4C);
+    }
+    else
+    {
+        ResetNode194F90__FP7UnkNode(*(void **)(arg0 + 0x30));
+    }
+
+    if (thrust.y > 0.0f)
+    {
+        char *n = *(char **)(arg0 + 0x28);
+        f32 f = *(f32 *)(arg0 + 0x24) - dt * 0.040000003f;
+        *(f32 *)(arg0 + 0x24) = (f > 0.0f) ? f : 0.0f;
+        *(f32 *)(n + 0x70) = *(f32 *)(*(char **)(n + 0x10) + 0x4C);
+    }
+    else
+    {
+        ResetNode194F90__FP7UnkNode(*(void **)(arg0 + 0x28));
+    }
+
+    if (rotTorque.z != 0.0f)
+    {
+        f32 f = *(f32 *)(arg0 + 0x24) - dt * 0.004f;
+        *(f32 *)(arg0 + 0x24) = (f > 0.0f) ? f : 0.0f;
+    }
+
+    Vec4f *m0 = (Vec4f *)GetPtr20__7ActBody(*(void **)(arg0 + 8));
+    f32 *d0 = (f32 *)(*(char **)(arg0 + 0x28) + 0x30);
+    do { SetRow146540(d0, 1, m0[0].x, m0[0].y, m0[0].z, 0.0f); } while (0);
+    do { SetRow146540(d0, 2, m0[1].x, m0[1].y, m0[1].z, 0.0f); } while (0);
+    do { SetRow146540(d0, 0, m0[2].x, m0[2].y, m0[2].z, 0.0f); } while (0);
+    do { SetRow146540(d0, 3, m0[3].x, m0[3].y, m0[3].z, 1.0f); } while (0);
+
+    Vec4f *m1 = (Vec4f *)GetPtr20__7ActBody(*(void **)(arg0 + 8));
+    f32 *d1 = (f32 *)(*(char **)(arg0 + 0x2C) + 0x30);
+    thrust.x = 3.0f;
+    thrust.y = 4.5f;
+    thrust.z = 0.0f;
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(m1, &thrust, &rotTorque);
+    do { SetRow146540(d1, 0, m1[1].x, m1[1].y, m1[1].z, 0.0f); } while (0);
+    do { SetRow146540(d1, 1, m1[2].x, m1[2].y, m1[2].z, 0.0f); } while (0);
+    do { SetRow146540(d1, 2, -m1[0].x, -m1[0].y, -m1[0].z, 0.0f); } while (0);
+    do { SetRow146540(d1, 3, m1[3].x + rotTorque.x, m1[3].y + rotTorque.y, m1[3].z + rotTorque.z, 1.0f); } while (0);
+
+    Vec4f *m2 = (Vec4f *)GetPtr20__7ActBody(*(void **)(arg0 + 8));
+    f32 *d2 = (f32 *)(*(char **)(arg0 + 0x30) + 0x30);
+    thrust.x = -3.0f;
+    thrust.y = 4.5f;
+    thrust.z = 0.0f;
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(m2, &thrust, &rotTorque);
+    do { SetRow146540(d2, 0, m2[1].x, m2[1].y, m2[1].z, 0.0f); } while (0);
+    do { SetRow146540(d2, 1, m2[2].x, m2[2].y, m2[2].z, 0.0f); } while (0);
+    do { SetRow146540(d2, 2, m2[0].x, m2[0].y, m2[0].z, 0.0f); } while (0);
+    do { SetRow146540(d2, 3, m2[3].x + rotTorque.x, m2[3].y + rotTorque.y, m2[3].z + rotTorque.z, 1.0f); } while (0);
+
+    func_00192820__FPvf(*(void **)(arg0 + 0x28), dt);
+    func_00192820__FPvf(*(void **)(arg0 + 0x2C), dt);
+    func_00192820__FPvf(*(void **)(arg0 + 0x30), dt);
+}
+#endif

@@ -1666,3 +1666,175 @@ FETrickSub164::FETrickSub164(int count, int *players, FEPad **pads, int arg4)
         }
     }
 }
+
+#ifdef NON_MATCHING
+// 0x00189A08 (1,920 B): 64 aligned diffs (479/479 insns; switch/status/loops match).
+// Remaining diffs are branch-likely vs branch in CheckCardStatus189A08 and loop pointer registers in case 0x3EC.
+extern "C" {
+void StartCardRequest2190F30__FP12UnkObj191350i(int, int);
+void StartCardRequest3_191128__FPviPCc(int, int, const char *);
+int func190E80__Fii(int, int);
+int GetField14__12UnkObj190B68(int);
+char *GetElemAddr40_190BA8__Fii(int, int);
+}
+
+extern char data_002A5210[];
+
+static inline void PollCardStatus189A08(char *arg0)
+{
+    int v0 = GetPortField84190EB8__Fii(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+    switch (v0)
+    {
+    case 0:
+        *(int *)(arg0 + 0x560) = 0;
+        break;
+    case 1:
+    case 3:
+        *(int *)(arg0 + 0x560) = 1;
+        break;
+    case 2:
+        if (func_001911C8__Fv(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) == 0)
+        {
+            *(int *)(arg0 + 0x560) = v0;
+            break;
+        }
+        if (func_00190F78(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) != 0)
+        {
+            if (*(int *)(arg0 + 0x55C) == *(int *)(arg0 + 0xA0) + *(int *)(arg0 + 0x144))
+                *(int *)(arg0 + 0x560) = 6;
+            else
+                *(int *)(arg0 + 0x560) = 5;
+        }
+        else
+        {
+            if (GetPortField881911B0(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564)) >= *(u32 *)(arg0 + 0x9C))
+                *(int *)(arg0 + 0x560) = 4;
+            else
+                *(int *)(arg0 + 0x560) = 3;
+        }
+        break;
+    }
+}
+
+static inline int CheckCardStatus189A08(char *arg0)
+{
+    PollCardStatus189A08(arg0);
+    switch (*(int *)(arg0 + 0x560))
+    {
+    case 0: case 1: case 2: return 0;
+    case 3: case 4: case 5: case 6: return 1;
+    default: return 0;
+    }
+}
+
+void func_00189A08(char *arg0)
+{
+    char buf[512];
+
+    if (IsNot190D88_190D90__Fv(*(int *)(arg0 + 0x94)) == 0)
+        return;
+
+    switch (*(int *)(arg0 + 0x56C))
+    {
+    case 0x3E8:
+        StartCardRequest1190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+        *(int *)(arg0 + 0x56C) += 1;
+        break;
+
+    case 0x3E9:
+        if (!CheckCardStatus189A08(arg0))
+        {
+            *(int *)(arg0 + 0x56C) = 0x3F1;
+        }
+        else
+        {
+            StartCardRequest2190F30__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            *(int *)(arg0 + 0x56C) += 1;
+        }
+        break;
+
+    case 0x3EA:
+        PollCardStatus189A08(arg0);
+        if ((u32)(*(int *)(arg0 + 0x560) - 5) < 2U)
+        {
+            ActionSprintf190E18((char *)*(int *)(arg0 + 0x94), buf);
+            StartCardRequest3_191128__FPviPCc(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564), buf);
+            *(int *)(arg0 + 0x56C) += 1;
+        }
+        else
+        {
+            *(int *)(arg0 + 0x56C) = 0x3F1;
+        }
+        break;
+
+    case 0x3EB:
+        if (CheckCardStatus189A08(arg0))
+        {
+            StartCardRequest2190F30__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            *(int *)(arg0 + 0x56C) += 1;
+        }
+        else
+        {
+            *(int *)(arg0 + 0x56C) = 0x3F1;
+        }
+        break;
+
+    case 0x3EC:
+        if (CheckCardStatus189A08(arg0))
+        {
+            *(int *)(arg0 + 0x55C) = 0;
+            int dir = func190E80__Fii(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+            for (int i = 0; i < GetField14__12UnkObj190B68(dir); i++)
+            {
+                int found = 0;
+                char *elem = GetElemAddr40_190BA8__Fii(dir, i);
+                for (u32 j = 0; j < *(u32 *)(arg0 + 0xA0); j++)
+                {
+                    if (strcmp(elem + 0x20, arg0 + j * 0x28 + 0xAC) == 0 &&
+                        *(int *)(elem + 0x10) == *(int *)(arg0 + j * 0x28 + 0xA4))
+                    {
+                        found = 1;
+                        break;
+                    }
+                }
+                if (!found)
+                {
+                    u32 j = 0;
+                    int *pId = (int *)(arg0 + 0x148);
+                    char *pName = arg0 + 0x150;
+                    for (; j < *(u32 *)(arg0 + 0x144); j++, pId += 10, pName += 0x28)
+                    {
+                        if (strcmp(elem + 0x20, pName) == 0 && *(int *)(elem + 0x10) == *pId)
+                        {
+                            found = 1;
+                            break;
+                        }
+                    }
+                }
+                if (found)
+                    *(int *)(arg0 + 0x55C) += 1;
+            }
+            StartCardRequest3_191128__FPviPCc(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564), data_002A5210);
+            *(int *)(arg0 + 0x56C) += 1;
+        }
+        else
+        {
+            *(int *)(arg0 + 0x56C) = 0x3F1;
+        }
+        break;
+
+    case 0x3ED:
+        if (CheckCardStatus189A08(arg0))
+        {
+            StartCardRequest2190F30__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+        }
+        *(int *)(arg0 + 0x56C) = 0x3F1;
+        break;
+
+    case 0x3F1:
+        PollCardStatus189A08(arg0);
+        do { *(void **)(arg0 + 0x18) = (void *)&func_0018B968; } while (0);
+        break;
+    }
+}
+#endif
