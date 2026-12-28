@@ -2161,3 +2161,100 @@ void QuatControlPoint1B4598(void *out, Vec4f *before, Vec4f *q, Vec4f *after)
     func_001B42D8__FPvP5Vec4fT0(out, q, &sum);
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001B51C8 (1,632 B): 75 aligned diffs (407/407 insns; +0x110..end matches 339 insns).
+// Remaining diffs are GCC instruction scheduling and $v0/$v1/$a2 register assignment in +0x004..+0x10C.
+struct FrustumPlane1B51C8
+{
+    Vec3f mNormal00;
+    f32 mDist0C;
+    Vec3f mPoint10;
+};
+
+static inline void Sub1B51C8(Vec3f *o, const Vec3f *a, const Vec3f *b)
+{
+    o->Set(a->x - b->x, a->y - b->y, a->z - b->z);
+}
+
+static inline void CrossZYX1B51C8(Vec3f *o, const Vec3f *a, const Vec3f *b)
+{
+    f32 x = a->y * b->z - a->z * b->y;
+    f32 y = a->z * b->x - a->x * b->z;
+    f32 z = a->x * b->y - a->y * b->x;
+    o->z = z;
+    o->y = y;
+    o->x = x;
+}
+
+static inline void CrossXYZ1B51C8(Vec3f *o, const Vec3f *a, const Vec3f *b)
+{
+    o->Set(a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x);
+}
+
+static inline void CrossXZY1B51C8(Vec3f *o, const Vec3f *a, const Vec3f *b)
+{
+    f32 x = a->y * b->z - a->z * b->y;
+    f32 y = a->z * b->x - a->x * b->z;
+    f32 z = a->x * b->y - a->y * b->x;
+    o->x = x;
+    o->z = z;
+    o->y = y;
+}
+
+static inline f32 Dot1B51C8(const Vec3f *a, const Vec3f *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+extern "C" void func_001B51C8(FrustumPlane1B51C8 *planes, const Vec4f *mat, f32 far, f32 w, f32 h)
+{
+    Vec3f fwd, right, up;
+    Vec3f e1, e2;
+
+    const Vec4f *m2 = &mat[2];
+    const Vec4f *m0 = &mat[0];
+    const Vec4f *m1 = &mat[1];
+    const Vec4f *m3 = &mat[3];
+
+    fwd.Set(m2->x * far, m2->y * far, m2->z * far);
+    right.Set(m0->x * w, m0->y * w, m0->z * w);
+    up.Set(m1->x * h, m1->y * h, m1->z * h);
+
+    planes[0].mPoint10.Set(m3->x, m3->y, m3->z);
+    planes[1].mPoint10.Set(m3->x - fwd.x - right.x - up.x, m3->y - fwd.y - right.y - up.y, m3->z - fwd.z - right.z - up.z);
+    planes[2].mPoint10.Set(m3->x - fwd.x + right.x - up.x, m3->y - fwd.y + right.y - up.y, m3->z - fwd.z + right.z - up.z);
+    planes[3].mPoint10.Set(m3->x - fwd.x + right.x + up.x, m3->y - fwd.y + right.y + up.y, m3->z - fwd.z + right.z + up.z);
+    planes[4].mPoint10.Set(m3->x - fwd.x - right.x + up.x, m3->y - fwd.y - right.y + up.y, m3->z - fwd.z - right.z + up.z);
+
+    Sub1B51C8(&e1, &planes[4].mPoint10, &planes[0].mPoint10);
+    Sub1B51C8(&e2, &planes[1].mPoint10, &planes[0].mPoint10);
+    CrossZYX1B51C8(&planes[0].mNormal00, &e1, &e2);
+    Vec3Normalize1B50D8(&planes[0].mNormal00);
+    planes[0].mDist0C = Dot1B51C8(&planes[0].mNormal00, &planes[0].mPoint10);
+
+    Sub1B51C8(&e1, &planes[2].mPoint10, &planes[0].mPoint10);
+    Sub1B51C8(&e2, &planes[3].mPoint10, &planes[0].mPoint10);
+    CrossXYZ1B51C8(&planes[1].mNormal00, &e1, &e2);
+    Vec3Normalize1B50D8(&planes[1].mNormal00);
+    planes[1].mDist0C = Dot1B51C8(&planes[1].mNormal00, &planes[0].mPoint10);
+
+    Sub1B51C8(&e1, &planes[1].mPoint10, &planes[0].mPoint10);
+    Sub1B51C8(&e2, &planes[2].mPoint10, &planes[0].mPoint10);
+    CrossXYZ1B51C8(&planes[2].mNormal00, &e1, &e2);
+    Vec3Normalize1B50D8(&planes[2].mNormal00);
+    planes[2].mDist0C = Dot1B51C8(&planes[2].mNormal00, &planes[0].mPoint10);
+
+    Sub1B51C8(&e1, &planes[3].mPoint10, &planes[0].mPoint10);
+    Sub1B51C8(&e2, &planes[4].mPoint10, &planes[0].mPoint10);
+    CrossXYZ1B51C8(&planes[3].mNormal00, &e1, &e2);
+    Vec3Normalize1B50D8(&planes[3].mNormal00);
+    planes[3].mDist0C = Dot1B51C8(&planes[3].mNormal00, &planes[0].mPoint10);
+
+    Sub1B51C8(&e1, &planes[2].mPoint10, &planes[3].mPoint10);
+    Sub1B51C8(&e2, &planes[4].mPoint10, &planes[3].mPoint10);
+    CrossXYZ1B51C8(&planes[4].mNormal00, &e1, &e2);
+    Vec3Normalize1B50D8(&planes[4].mNormal00);
+    planes[4].mDist0C = Dot1B51C8(&planes[4].mNormal00, &planes[3].mPoint10);
+}
+#endif

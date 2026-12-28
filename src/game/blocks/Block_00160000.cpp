@@ -1023,6 +1023,9 @@ void PointAhead161978(char *arg0, Vec3f *arg1, f32 arg2)
     arg1->Set(px + d * dir->x, pos->y + d * dir->y, pos->z + d * dir->z);
 }
 
+#include "common/cpu_count.h"
+#include "common/ftoi.h"
+
 extern "C" {
 void glPushMatrix();
 void glPopMatrix();
@@ -1167,6 +1170,9 @@ void ParseBossMovement1613C0(UnkParser *arg0, UnkBossMove1613C0 *arg1, char *nam
 }
 
 #ifdef NON_MATCHING
+#include "common/cpu_count.h"
+#include "common/ftoi.h"
+
 extern "C" {
 void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(u8 *, void *, int);
 void Vec3NormalizeScaled1B5158__FP5Vec3fT0f(void *, const void *, f32);
@@ -1629,6 +1635,149 @@ void func_001630C8(UnkObj1621F8 *flock, int arg1, f32 dt)
         }
 
         AddScaledXYZ1630C8(&((FlockPoint162400 *)flock->mField04)[i].mPos00, &((FlockPoint162400 *)flock->mField04)[i].mVel10, dt);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0x00163ED0 (1,688 B): 357 aligned diffs (397/422 insns; uses GetCpuCount(), FloatToInt(), and ternary min.s/max.s).
+// Remaining diffs are register allocation, GetCpuCount() placement, and grid-loop pointer induction.
+#include "common/cpu_count.h"
+#include "common/ftoi.h"
+
+extern "C" {
+void Update130348__7FESub08f(void *, f32);
+void Mat4x4Copy1B3900__FPvT0(void *, void *);
+void TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(void *, void *);
+void CalcHeightNormals164F90__FP12UnkObj164F90(void *);
+void CalcReflectionCoords164880__FPvP5Vec3f(void *, void *);
+void func_00164568__FPvP5Vec3f(void *, void *);
+int rand(void);
+}
+
+extern Vec3f data_002657F0;
+
+extern "C" void func_00163ED0(char *arg0, f32 dt)
+{
+    Vec3f tmpVec;
+    Vec3f pos;
+    Vec4f rot;
+    Vec3f localPos;
+
+    Update130348__7FESub08f(*(void **)(arg0 + 0xC0), dt);
+    char *sub = *(char **)(arg0 + 0xC0);
+    if (*(int *)sub != 0)
+    {
+        Mat4x4Copy1B3900__FPvT0(arg0 + 0x80, sub + 0x40);
+        TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(arg0 + 0x40, arg0 + 0x80);
+        f32 w = *(f32 *)(arg0 + 0xD0);
+        f32 h = *(f32 *)(arg0 + 0xD4);
+        Vec3f *src = (Vec3f *)(arg0 + 0xB0);
+        tmpVec.x = src->x;
+        tmpVec.y = src->y;
+        tmpVec.z = src->z;
+        f32 rad = sqrtf((w * w + h * h) * 0.25f);
+        Vec3f *dst = (Vec3f *)(arg0 + 4);
+        dst->x = tmpVec.x;
+        dst->z = tmpVec.z;
+        dst->y = tmpVec.y;
+        *(f32 *)(arg0 + 0x10) = rad;
+    }
+
+    if (*(int *)(arg0 + 0x14) != 0)
+    {
+        *(int *)(arg0 + 0x14) = 0;
+        *(f32 *)arg0 += dt;
+        if (*(f32 *)arg0 >= 0.016666668f)
+        {
+            f32 invSqrt2 = 1.0f / sqrtf(2.0f);
+            while (*(f32 *)arg0 >= 0.016666668f)
+            {
+                f32 step = 0.083333336f / *(f32 *)(arg0 + 0xE4);
+                f32 k = step * step;
+                *(f32 *)arg0 -= 0.016666668f;
+                if (invSqrt2 * *(f32 *)(arg0 + 0xE4) * 0.2f >= 0.016666668f)
+                {
+                    char *list = *(char **)(*(char **)(*(char **)(arg0 + 0x100) + 0x1C) + 0x28);
+                    if (list != NULL)
+                    {
+                        for (int i = 0; i < *(int *)list + 1; i++)
+                        {
+                            char *obj = *(char **)(*(int *)(list + 8) + i * 8 + 4);
+                            if (obj != NULL && obj != *(char **)(arg0 + 0x100))
+                            {
+                                GetObjectTransformNow1F3F30__FiPvT1(obj, &rot, &pos);
+                                tmpVec.x = pos.x;
+                                tmpVec.y = pos.y;
+                                tmpVec.z = pos.z;
+                                Mat4x4TransformPoint1B3928__FPvPfi(arg0 + 0x40, &tmpVec, &localPos);
+                                f32 w = *(f32 *)(arg0 + 0xD0);
+                                int gx = (int)((localPos.x + w * 0.5f) / *(f32 *)(arg0 + 0xE4));
+                                f32 h = *(f32 *)(arg0 + 0xD4);
+                                int gz = (int)((localPos.z + h * 0.5f) / *(f32 *)(arg0 + 0xE8));
+                                if (gx > 0 && (f32)gx < w - 1.0f && gz > 0 && (f32)gz < h - 1.0f)
+                                {
+                                    int idx = gz * *(int *)(arg0 + 0xDC) + gx;
+                                    f32 *nextBuf = *(f32 **)(arg0 + 0xF8);
+                                    nextBuf[idx] += ((f32)((rand() % 101) - 0x32) * 0.02f + 1.5f) *
+                                                    (*(f32 *)(*(char **)(obj + 0x9C) + 0x150) * 0.016666668f) * 0.05f;
+                                }
+                            }
+                        }
+                    }
+
+                    u32 nx2 = *(int *)(arg0 + 0xDC) - 2;
+                    u32 nz2 = *(int *)(arg0 + 0xE0) - 2;
+                    int rx = (int)(rand() % nx2) + 1;
+                    int rz = (int)(rand() % nz2) + 1;
+                    f32 *nextBuf = *(f32 **)(arg0 + 0xF8);
+                    nextBuf[rz * *(int *)(arg0 + 0xDC) + rx] +=
+                        ((f32)((rand() % 101) - 0x32) * 0.02f + 1.5f) *
+                        ((f32)(rand() % 10001) * 0.0000012500001f);
+
+                    int stride = *(int *)(arg0 + 0xDC);
+                    int vRow = *(int *)(arg0 + 0x104) * 6;
+                    int gridIdx = stride + 1;
+                    int vIdx = vRow + 7;
+                    for (int z = 1; z < *(int *)(arg0 + 0xE0) - 1; z++)
+                    {
+                        if (stride - 1 > 1)
+                        {
+                            int prevIdx = vIdx - vRow;
+                            for (int x = 1; x < *(int *)(arg0 + 0xDC) - 1; x++)
+                            {
+                                f32 *cur = *(f32 **)(arg0 + 0xF4);
+                                f32 *prev = *(f32 **)(arg0 + 0xF8);
+                                f32 *damp = *(f32 **)(arg0 + 0xF0);
+                                f32 center = (2.0f - k * 4.0f) * cur[gridIdx];
+                                f32 neighbors = cur[gridIdx - stride] + cur[gridIdx + stride] + cur[gridIdx - 1] + cur[gridIdx + 1];
+                                f32 val = ((k * neighbors + center) - prev[gridIdx]) * 0.995f * damp[gridIdx];
+                                if (val > 1.0f)
+                                    val = 1.0f;
+                                if (val < -1.0f)
+                                    val = -1.0f;
+                                f32 *verts = *(f32 **)(arg0 + 0x11C);
+                                verts[vIdx] = val;
+                                verts[prevIdx + 3] = val;
+                                prev[gridIdx] = val;
+                                vIdx += 6;
+                                prevIdx += 6;
+                                gridIdx++;
+                            }
+                        }
+                        vIdx += vRow - (stride - 2) * 6;
+                        gridIdx += 2;
+                    }
+
+                    void *tmp = *(void **)(arg0 + 0xF8);
+                    *(void **)(arg0 + 0xF8) = *(void **)(arg0 + 0xF4);
+                    *(void **)(arg0 + 0xF4) = tmp;
+                }
+            }
+        }
+        CalcHeightNormals164F90__FP12UnkObj164F90(arg0);
+        CalcReflectionCoords164880__FPvP5Vec3f(arg0, &data_002657F0);
+        func_00164568__FPvP5Vec3f(arg0, &data_002657F0);
     }
 }
 #endif

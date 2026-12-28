@@ -1531,21 +1531,44 @@ void func_0020B298(void *, int); // 0x0020B298
 
 struct UnkTime1C93E8 { f32 a, b; };
 
+static inline void PosAtTime1C93E8(VuVec *out, char *c, UnkTime1C93E8 t)
+{
+    VuAddScaled(out, c + 0xC0, c + 0xD0, (t.a - *(f32 *)(c + 0x74)) + t.b - *(f32 *)(c + 0x78));
+}
+
+static inline f32 ShiftAtTime1C93E8(f32 *r, UnkTime1C93E8 t)
+{
+    f32 dt = (t.a - r[0]) + t.b - r[1];
+    return dt * (r[2] - r[3]) + (r[4] - r[5]);
+}
+
+static inline void AdvanceAt1C93E8(char *s, UnkTime1C93E8 t, f32 add)
+{
+    char *p = *(char **)(s + 0x10);
+    f32 *r = (f32 *)(p + 0x44);
+    func_0020B298(p + 0x64, *(int *)s);
+    f32 dt = (t.a - r[0]) + t.b - r[1];
+    *(int *)s = func_0020AD18(p + 0x64, s, r[4] + r[2] * dt + add);
+}
+
 #ifdef NON_MATCHING
-// 0x001C93E8: draft of mindist update / event dispatch (1248 B).
+// 0x001C93E8: 186 aligned diffs (312/311 insns): mindist update / event dispatch (1248 B).
+// Uses PosAtTime1C93E8, ShiftAtTime1C93E8, AdvanceAt1C93E8 with UnkTime1C93E8 by value;
+// remaining diffs: stack layout (-0xE0 vs -0xD0), $f22 for v1, and signed s16 mask at 0x16.
 void func_001C93E8(char *arg0, f32 fparg0, f32 fparg1)
 {
     f32 d = fparg1;
     u64 flags = *(u64 *)(arg0 + 0x10);
-    VuVec tmp;
     if (((flags >> 0x32) & 0xF) == 4)
     {
+        VuVec tmp;
         func_001D13E8(arg0, &tmp);
         return;
     }
-    int idx = (int)((flags >> 0x28) & 3);
-    char *s0 = arg0 + idx * 0x1C + 0x18;
-    char *s1 = arg0 + (idx ^ 1) * 0x1C + 0x18;
+    u32 idx = (u32)(flags >> 0x28) & 3;
+    u32 otherIdx = idx ^ 1;
+    char *s0 = (char *)((idx * 0x1C + 0x18) + (int)arg0);
+    char *s1 = (char *)((otherIdx * 0x1C + 0x18) + (int)arg0);
     char *p0 = *(char **)(s0 + 0x10);
     char *p1 = *(char **)(s1 + 0x10);
     f32 *r0 = (f32 *)(p0 + 0x44);
@@ -1554,21 +1577,19 @@ void func_001C93E8(char *arg0, f32 fparg0, f32 fparg1)
     char *c1 = *(char **)(p1 + 0x9C);
     UnkTime1C93E8 t = *(UnkTime1C93E8 *)(*(char **)(p0 + 0x14) + 0x104);
     VuVec pos0, pos1, diff;
-    VuAddScaled(&pos0, c0 + 0xC0, c0 + 0xD0, (t.a - *(f32 *)(c0 + 0x74)) + t.b - *(f32 *)(c0 + 0x78));
-    VuAddScaled(&pos1, c1 + 0xC0, c1 + 0xD0, (t.a - *(f32 *)(c1 + 0x74)) + t.b - *(f32 *)(c1 + 0x78));
+    PosAtTime1C93E8(&pos0, c0, t);
+    PosAtTime1C93E8(&pos1, c1, t);
     diff.x = pos0.x - pos1.x;
     diff.y = pos0.y - pos1.y;
     diff.z = pos0.z - pos1.z;
     f32 v0 = *(f32 *)(c0 + 0x150) + *(f32 *)(c0 + 0x158) + 1e-10f;
     f32 v1 = *(f32 *)(c1 + 0x150) + *(f32 *)(c1 + 0x158) + 1e-10f;
     f32 vsum = v0 + v1;
-    if ((*(u16 *)(arg0 + 0x16) & 3) == 0)
+    if ((*(s16 *)(arg0 + 0x16) & 3) == 0)
     {
         f32 *n = (f32 *)(arg0 + 0x60);
         d = diff.x * n[0] + diff.y * n[1] + diff.z * n[2];
-        f32 dt0 = (t.a - r0[0]) + t.b - r0[1];
-        f32 dt1 = (t.a - r1[0]) + t.b - r1[1];
-        f32 shift = dt0 * (r0[2] - r0[3]) + (r0[4] - r0[5]) + dt1 * (r1[2] - r1[3]) + (r1[4] - r1[5]);
+        f32 shift = ShiftAtTime1C93E8(r0, t) + ShiftAtTime1C93E8(r1, t);
         f32 gap = (*(f32 *)(arg0 + 0x54) - (shift - *(f32 *)(arg0 + 0x5C))) - (*(f32 *)(arg0 + 0x58) - d) + fparg0;
         if (vsum * *(f32 *)(*(char **)(p0 + 0x14) + 0xAC) * 6.0f < gap)
         {
@@ -1576,10 +1597,8 @@ void func_001C93E8(char *arg0, f32 fparg0, f32 fparg1)
             f32 inv = gap / vsum;
             *(f32 *)(arg0 + 0x5C) = shift;
             *(f32 *)(arg0 + 0x54) = gap - fparg0;
-            func_0020B298(p0 + 0x64, *(int *)s0);
-            *(int *)s0 = func_0020AD18(p0 + 0x64, s0, r0[4] + r0[2] * dt0 + inv * v0);
-            func_0020B298(p1 + 0x64, *(int *)s1);
-            *(int *)s1 = func_0020AD18(p1 + 0x64, s1, r1[4] + r1[2] * dt1 + inv * v1);
+            AdvanceAt1C93E8(s0, t, inv * v0);
+            AdvanceAt1C93E8(s1, t, inv * v1);
             return;
         }
     }
@@ -1593,11 +1612,7 @@ void func_001C93E8(char *arg0, f32 fparg0, f32 fparg1)
     func_001CF4C0(arg0);
     flags = *(u64 *)(arg0 + 0x10);
     f32 nextD;
-    if ((flags >> 0x2E) & 3)
-    {
-        nextD = *(f32 *)(arg0 + 0x50);
-    }
-    else
+    if (!((flags >> 0x2E) & 3))
     {
         f32 dist = *(f32 *)(arg0 + 0x54);
         if (dist > 0.0f)
@@ -1609,6 +1624,10 @@ void func_001C93E8(char *arg0, f32 fparg0, f32 fparg1)
             return;
         }
         nextD = -dist;
+    }
+    else
+    {
+        nextD = *(f32 *)(arg0 + 0x50);
     }
     if (!((*(u64 *)(arg0 + 0x10) >> 0x2A) & 3))
         func_001CB428(arg0);

@@ -1260,3 +1260,176 @@ extern "C" void SetupRectangle10E618(void *quadVoid, void *matrix, int originInt
     quad->mCenterCC.Set(x, p1.y, p1.z);
     quad->mRadiusD8 = radius;
 }
+
+#ifdef NON_MATCHING
+// 0x0010C278 (1,528 B): 165 aligned diffs (379/381 insns; structure, loops, branches and tail match).
+// Remaining diffs are register assignment ($s2/$s3/$s5/$s6/$fp) and minor scheduling around FindPickupDef / Vec3f copies.
+extern "C" {
+void *__builtin_new(unsigned int);
+void __builtin_delete(void *);
+int __11SoundEffectiPC5Vec3fifff(void *, int, const void *, int, f32, f32, f32);
+void Start1419A0__11SoundEffecti(int, int);
+void AIAgentInit158D88__FP12UnkObj158D88iSc(void *, int, int);
+void *FindPickupDef__FPCc(const char *);
+void *InitMotionParams117D30__FP21UnkMotionParams117D30(void *);
+void *InitMotionCtrl117DC0__FPcT0PCc(void *, int, void *);
+void *FindElemByFieldD412E680__FPPvi(int, int);
+int GetCount__14UnkArray1BB0D0(int);
+void **ArrayGetElement1BB098__FPvi(int, int);
+void func_001F48E0(int, int, f32);
+void PhysicsClear1F34B0__FPvi(int, int);
+int func_001515D8__Fv(void);
+void *func_00194DE0__Fi(int);
+void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(void *, void *, void *);
+}
+
+extern char data_00281D78[];
+extern int data_00281F08[];
+
+void *func_0010C278(void *mover, int *arg1, int arg2, u16 arg3, int arg4, int arg5, int arg6)
+{
+    UnkMover10D868 *arg0 = (UnkMover10D868 *)mover;
+    Vec4f pos;
+    Vec4f dir;
+    Vec4f up;
+    Vec3f side;
+
+    AIAgentInit158D88__FP12UnkObj158D88iSc(arg0, arg4, 4);
+    *(int **)((char *)arg0 + 0x9C) = data_00281F08;
+    arg0->mFlags20 = 0x40020;
+    *(int *)((char *)arg0 + 0xFC) = 0;
+    *(int *)((char *)arg0 + 0x100) = 0;
+    arg0->mPadEC = 0;
+    arg0->mShape11C = (UnkShape10D868 *)arg1;
+    arg0->mTrack104 = (UnkTrack10D868 *)arg2;
+    arg0->mKey108 = 0;
+    arg0->mTime10C = 0.0f;
+    arg0->mStart110 = arg3;
+
+    UnkTrack10D868 *track = (UnkTrack10D868 *)arg2;
+    u16 key = arg3 - 1;
+    if (key < track->mCount0C)
+        arg0->mTime10C = *(f32 *)((char *)track + key * track->mStride01 * 4 + 0x10);
+    else
+        arg0->mTime10C = 0.0f;
+
+    EvalCurve1AF368__FPUcPUsii((void *)arg2, &arg0->mKey108, &arg0->mTime10C, &pos);
+    func_001AF3F8__FPUciP5Vec4f((void *)arg2, &arg0->mKey108, &dir, arg0->mTime10C);
+    f32 length = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+    if (length > 0.00001f)
+    {
+        f32 scale = 1.0f / length;
+        dir.x *= scale;
+        dir.y *= scale;
+        dir.z *= scale;
+    }
+    SampleTrackQuat281AF508__FPUciP5Vec4f((void *)arg2, &arg0->mKey108, &up, arg0->mTime10C);
+    side.Set(up.y * dir.z - up.z * dir.y, up.z * dir.x - up.x * dir.z, up.x * dir.y - up.y * dir.x);
+    f32 *mat = arg0->mMatA0;
+    Mat4x4Identity1B38D0(mat);
+    do { mat[8] = dir.x; mat[9] = dir.y; mat[10] = dir.z; mat[11] = 0.0f; } while (0);
+    do { SetRow10D868(mat, 0, side.x, side.y, side.z, 0.0f); } while (0);
+    do { SetRow10D868(mat, 1, up.x, up.y, up.z, 0.0f); } while (0);
+    f32 height = ((UnkShape10D868 *)arg1)->mHeight6C;
+    pos.x += height * up.x;
+    pos.y += height * up.y;
+    pos.z += height * up.z;
+    do
+    {
+        mat[12] = pos.x;
+        mat[13] = pos.y;
+        mat[14] = pos.z;
+        mat[15] = 1.0f;
+    } while (0);
+    Vec3f *to = &arg0->mPosE0;
+    to->x = mat[0];
+    to->y = mat[1];
+    to->z = mat[2];
+
+    void *def = FindPickupDef__FPCc(data_00281D78);
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    pos.w = 1.0f;
+    dir.x = 0.0f;
+    dir.y = 0.0f;
+    dir.z = 0.0f;
+    arg0->mPhysicsF0 = (int)func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi((int)def, (int)&dir, (int)&pos, arg1[0x3C / 4]);
+    void *mp = InitMotionParams117D30__FP21UnkMotionParams117D30(__builtin_new(0x50));
+    arg0->mMotionF4 = InitMotionCtrl117DC0__FPcT0PCc(__builtin_new(0x90), arg0->mPhysicsF0, mp);
+    arg0->mF8 = 0;
+    __builtin_delete(mp);
+
+    MatToQuat1B2DF0__FP5Vec4fPv(&pos, mat);
+    do
+    {
+        dir.x = pos.x;
+        dir.y = pos.y;
+        dir.z = pos.z;
+        dir.w = -pos.w;
+    } while (0);
+    do { up.x = arg0->mMatA0[12]; up.y = arg0->mMatA0[13]; up.z = arg0->mMatA0[14]; } while (0);
+    SetVec20IfChanged117FE8__10MotionCtrlPC5Vec4f(arg0->mMotionF4, &dir);
+    func_00117B30__FPcPCcPCvPCf(arg0->mMotionF4, arg0->mPhysicsF0, &dir, &up);
+
+    if (arg1[0x40 / 4] != 0)
+    {
+        u32 idx = 0;
+        int *src = &arg1[0x40 / 4];
+        void **dst = (void **)((char *)arg0 + 0x114);
+        do
+        {
+            *dst++ = FindElemByFieldD412E680__FPPvi(arg5, *src++);
+            idx++;
+        } while (idx < 2 && *src != 0);
+    }
+
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg6 + 0xA8)); i += 2)
+    {
+        char *elem = (char *)*ArrayGetElement1BB098__FPvi(*(int *)(arg6 + 0xA8), i);
+        if (elem != NULL && *(int *)(elem + 0x18) == arg1[0x48 / 4])
+        {
+            func_001F48E0(arg0->mPhysicsF0, *(int *)(elem + 0x20), 1.0f);
+            char *elem2 = (char *)*ArrayGetElement1BB098__FPvi(*(int *)(arg6 + 0xA8), i + 1);
+            func_001F48E0(arg0->mPhysicsF0, *(int *)(elem2 + 0x20), 1.0f);
+        }
+    }
+
+    pos.x = arg0->mMatA0[12];
+    pos.y = arg0->mMatA0[13];
+    pos.z = arg0->mMatA0[14];
+    MatToQuat1B2DF0__FP5Vec4fPv(&up, mat);
+    do
+    {
+        dir.x = up.x;
+        dir.y = up.y;
+        dir.z = up.z;
+        dir.w = -up.w;
+    } while (0);
+    func_001F45C0__FiP5Vec4fP5Vec3fi(arg0->mPhysicsF0, &dir, &pos, 0);
+    PhysicsClear1F34B0__FPvi(arg0->mPhysicsF0, 1);
+
+    *(f32 *)((char *)arg0 + 0x128) = *(f32 *)((char *)arg0 + 0xD0);
+    *(f32 *)((char *)arg0 + 0x130) = *(f32 *)((char *)arg0 + 0xD8);
+    *(f32 *)((char *)arg0 + 0x12C) = *(f32 *)((char *)arg0 + 0xD4);
+    *(f32 *)((char *)arg0 + 0x134) = 4.0f;
+    *(int *)((char *)arg0 + 0x13C) = func_001515D8__Fv();
+
+    *(int *)((char *)arg0 + 0x124) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, (char *)arg0 + 0xD0, 0, *(f32 *)(arg1 + 4), 1.0f, 1.0f);
+    int snd = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), arg1[0], (char *)arg0 + 0xD0, 0, *(f32 *)(arg1 + 4), 1.0f, 1.0f);
+    *(int *)((char *)arg0 + 0x120) = snd;
+    *(int *)(snd + 0x2C) |= 1;
+    Start1419A0__11SoundEffecti(*(int *)((char *)arg0 + 0x120), 0);
+
+    if (arg1[0x58 / 4] != 0)
+    {
+        *(void **)((char *)arg0 + 0x138) = func_00194DE0__Fi(arg1[0x58 / 4]);
+        Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(mat, (char *)arg1 + 0x4C, &pos);
+        Mat4x4Copy1B3900__FPvT0(*(char **)((char *)arg0 + 0x138) + 0x30, mat);
+        Vec3f *pv = (Vec3f *)(*(char **)((char *)arg0 + 0x138) + 0x60);
+        pv->Set(pv->x + pos.x, pv->y + pos.y, pv->z + pos.z);
+        *(f32 *)(*(char **)((char *)arg0 + 0x138) + 0x70) = *(f32 *)(*(char **)(*(char **)((char *)arg0 + 0x138) + 0x10) + 0x4C);
+    }
+    return arg0;
+}
+#endif

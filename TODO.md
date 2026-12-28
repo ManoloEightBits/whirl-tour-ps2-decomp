@@ -15,8 +15,12 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x00121428` | 1,288 B | `src/game/FEScreens.cpp` | 303 aligned diffs (321/322 insns): GCC keeps `0.0f`/`30.0f`/`100.0f` in saved float regs instead of `x0..x3`/`y1b..y4b`, and does not hoist `&mPos04` (`$s1`) before `mScale1C` (`$s2`). |
 | `0x0014FD78` | 1,280 B | `blocks/Block_0014C000.cpp` | 41 aligned diffs (314/319 insns): `$fp`/`$s7` hoist of `1`/`2` in the first loop, `$s4`/`$s5` swap, epilogue `lq $ra`; 120 tries of `cpp_permute.py --groups --loops`. |
 | `0x001630C8` | 1,488 B | `blocks/Block_00160000.cpp` | 104 aligned diffs (369/371 insns): flock update (`UpdateFlock1630C8`), `RandomSigned` `k * 0.02f` reassociation, `AddScaled` `z`/`x`/`y` order, `BoxPush` `$s4`/`$s5` & branch order, `maxY` clamp `c.le.s`/`bc1fl`. |
+| `0x001B51C8` | 1,632 B | `blocks/Block_001B4000.cpp` | 75 aligned diffs (407/407 insns): +0x110..end matches 339 insns; remaining diffs are GCC scheduling and `$v0`/`$v1`/`$a2` register choice in +0x004..+0x10C. |
+| `0x0010C278` | 1,528 B | `blocks/Block_0010C000.cpp` | 165 aligned diffs (379/381 insns): structure, loops, branches and tail match; remaining diffs are `$s2`/`$s3`/`$s5`/`$s6`/`$fp` assignment and minor scheduling. |
+| `0x00138D78` | 1,664 B | `blocks/Block_00138000.cpp` | 112 aligned diffs (424/416 insns): +0x000..+0x0AC, switch cases and tail match; remaining diffs are branch/register choices in the `case 0` goal-selection loop. |
+| `0x00163ED0` | 1,688 B | `blocks/Block_00160000.cpp` | 357 aligned diffs (397/422 insns): water/wave grid update; remaining diffs are register allocation, `GetCpuCount()` placement, and grid-loop pointer induction. |
 
-Next unwritten non-assembly game functions (over 1,500 B): `0x0010C278` (1,528 B), `0x001B51C8` (1,632), `0x00138D78` (1,664), `0x00163ED0` (1,688), `0x00146540` (1,896),
+Next unwritten non-assembly game functions (over 1,500 B): `0x00146540` (1,896 B),
 `0x00189A08` (1,920), `0x0011E3F0` (2,008), `0x001AE2E0` (2,080) and `0x0011DB90` (2,144). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
 them, but it also shows functions that are already written and parked (`0x001824F8`, `0x00118730`, `0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
 **search the address in `src/` before you start.**
@@ -127,7 +131,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    `0x001D3F30`, `0x001E4770`, `0x00227000` (2), `0x001D32C8` (18, float registers),
    `0x001D2F48` (33), `0x002193B8` (112), `0x001EE408` (8), `0x001D4560` (17), `0x00228588` (41)
    `0x00226970` (111), `0x001F9260` (18 of 295 aligned, two instructions short) and `0x001ED398` (about 200 of 342).
-   Not written: `0x001C93E8` and those over 1,500 B (`0x001EBDA8` and `0x001E3F68` are written and parked under `#ifdef NON_MATCHING`).
+   Not written: those over 1,500 B (`0x001C93E8`, `0x001EBDA8`, and `0x001E3F68` are written and parked under `#ifdef NON_MATCHING`).
    Better bodies of some are in `cpp_permute.py report`; `apply --all` writes them.
 2. **Names for the sound library: applied (2026-12-22).** `sound_cmds.py names` reads the jump table of `AdpcmSetParam` in
    `MULTISTR.IRX` (81 commands) and named 45 command functions as `SOUND_<Name><ADDR>`; the address stays because the IOP name is a

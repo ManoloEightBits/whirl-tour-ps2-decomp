@@ -1752,3 +1752,181 @@ extern "C" void *func_0013B518(int arg0, int arg1, int arg3, int arg4, int arg5,
     return o;
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x00138D78 (1,664 B): 112 aligned diffs (424/416 insns; +0x000..+0x0AC, switch cases and tail match).
+// Remaining diffs are branch/register choices in the case-0 goal-selection loop and &= ~4u / float scheduling.
+extern "C" {
+int IsNormalLevelMode1554B8__Fv(void);
+void func_00126708__FPvi(int, int);
+void *GetSoundEffects142320__Fv(void);
+void PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(int, void *, void *);
+void MoveTrailPoint141FD8__FP14UnkTrail141FD8iP5Vec3fN22ii(void *, int, int, void *, void *, int, int);
+}
+
+extern char *gFEPad2659B4;
+
+extern "C" void func_00138D78(UnkObj139858 *arg0, char *arg1, f32 dt)
+{
+    f32 matA[16];
+    f32 matB[16];
+    UnkObj1397E0B *cur = NULL;
+    int padA = 0;
+    if ((*(int *)(gFEPad2659B0 + 0x1C) & 0x80000) || (*(int *)(gFEPad2659B4 + 0x1C) & 0x80000))
+        padA = 1;
+    int padB = 0;
+    if ((*(int *)(gFEPad2659B0 + 0x1C) & 0x08000000) || (*(int *)(gFEPad2659B4 + 0x1C) & 0x08000000))
+        padB = 1;
+
+    if (arg0->mField01 != -1)
+        cur = (UnkObj1397E0B *)arg0->mArr1C[arg0->mField01].mField04;
+
+    switch (arg0->mField03)
+    {
+    case 0:
+        if (cur != NULL)
+            ActionPhysicsClear119140(cur);
+        arg0->mField01 = -1;
+        {
+            u8 *arr08 = (u8 *)arg0 + 8;
+            int off = 0;
+            for (int i = 0; i < (s32)arg0->mCount02 && arg0->mField01 == -1; i++, off += 8)
+            {
+                cur = *(UnkObj1397E0B **)((char *)arg0->mArr1C + off + 4);
+                if (cur != NULL && !(cur->mField4A & 0x20))
+                {
+                    if ((u32)*(int *)(*(char **)((char *)arg0->mArr1C + off) + 8) < 7 && IsNormalLevelMode1554B8__Fv())
+                    {
+                        if (arg0->mFlags00 & 0x40)
+                        {
+                            if (GetGoalDone155070(*(int *)(*(char **)((char *)arg0->mArr1C + off) + 8), gGameCtx262250->mField14) &&
+                                arr08[*(int *)(*(char **)((char *)arg0->mArr1C + off) + 8)] == 0)
+                                arg0->mField01 = i;
+                        }
+                        else if (GetGoalDone155070(*(int *)(*(char **)((char *)arg0->mArr1C + off) + 8), gGameCtx262250->mField14) == 0)
+                        {
+                            arg0->mField01 = i;
+                        }
+                    }
+                    else if (*(int *)(*(char **)((char *)arg0->mArr1C + off) + 8) == 7 && IsNormalLevelMode1554B8__Fv())
+                    {
+                        if (!(arg0->mFlags00 & 0x40) && arr08[*(int *)(*(char **)((char *)arg0->mArr1C + off) + 8)] == 0)
+                        {
+                            arg0->mField01 = i;
+                            *((s8 *)arg0 + 4) = 1;
+                        }
+                    }
+                    else if (*(int *)(*(char **)((char *)arg0->mArr1C + off) + 8) == 8 && IsNormalLevelMode1554B8__Fv())
+                    {
+                        if (!(arg0->mFlags00 & 0x40) && arr08[*(int *)(*(char **)((char *)arg0->mArr1C + off) + 8)] == 0)
+                        {
+                            arg0->mField01 = i;
+                            *((s8 *)arg0 + 4) = 2;
+                        }
+                    }
+                    else if (*(int *)(*(char **)((char *)arg0->mArr1C + off) + 8) == 9 && IsNormalLevelMode1554B8__Fv())
+                    {
+                        if (arg0->mFlags00 & 0x40)
+                        {
+                            if (GetLevelFlag1553C0() && arr08[*(int *)(*(char **)((char *)arg0->mArr1C + off) + 8)] == 0)
+                                arg0->mField01 = i;
+                        }
+                        else if (GetLevelFlag1553C0() == 0)
+                        {
+                            arg0->mField01 = i;
+                        }
+                    }
+                    else if (*(int *)(*(char **)((char *)arg0->mArr1C + off) + 8) == 10 && IsNormalLevelMode1554B8__Fv())
+                    {
+                        if (arg0->mFlags00 & 0x40)
+                            arg0->mField01 = i;
+                    }
+                }
+            }
+        }
+        *(f32 *)((char *)arg0 + 0x18) = 0.2f;
+        if (arg0->mField01 == -1 || padB != 0)
+        {
+            arg0->mFlags00 |= 0x80;
+            if (data_0025E5DC != NULL)
+                data_0025E5DC->mField20A = 0;
+        }
+        else
+        {
+            if (data_0025E5DC != NULL)
+                data_0025E5DC->mField20A = 1;
+            arg0->mField03++;
+            cur = (UnkObj1397E0B *)arg0->mArr1C[arg0->mField01].mField04;
+            if (cur != NULL)
+                ActionPhysicsClear119120__Fi((int)cur);
+            if (arg0->mFlags00 & 0x40)
+                func_00126708__FPvi(*(int *)arg0->mArr1C[arg0->mField01].mField00, 0);
+        }
+        break;
+
+    case 1:
+        *((s8 *)arg0 + 4) = 0;
+        *(int *)(arg1 + 0x28) |= 4;
+        *(f32 *)(arg1 + 0x308) = 0.0f;
+        *(int *)(arg1 + 0x30C) = 0;
+        *(int *)(arg1 + 0x310) = 0;
+        *(f32 *)(arg1 + 0x314) = *(f32 *)((char *)arg0 + 0x18) * 5.0f;
+        if (*(f32 *)((char *)arg0 + 0x18) <= *(f32 *)(arg1 + 0x308))
+        {
+            *(int *)(arg1 + 0x28) &= ~4;
+            cur->mField4A &= ~1;
+            arg0->mField03++;
+        }
+        else if (padB != 0)
+            FinishAndClearPhysics1397F8((u8 *)arg0, cur);
+        else if (padA != 0)
+            func_001397E0((UnkObj1397E0A *)arg0, cur);
+        break;
+
+    case 2:
+        if (cur != NULL)
+        {
+            char *trk = *(char **)((char *)cur + 0x44);
+            f32 endT = *(f32 *)(((*(u16 *)(trk + 0xC) - 1) * *(u8 *)(trk + 1) * 4) + trk + 0x10);
+            if ((endT - *(f32 *)(trk + 0x10) - *(f32 *)((char *)cur + 0x50)) <= 960.0f || padA != 0)
+            {
+                cur->mField4A |= 0x20;
+                *(f32 *)((char *)arg0 + 0x18) = 0.2f;
+                arg0->mField03++;
+            }
+            else if (padB != 0)
+            {
+                FinishAndClearPhysics1397F8((u8 *)arg0, cur);
+            }
+        }
+        break;
+
+    case 3:
+        *(int *)(arg1 + 0x28) |= 4;
+        *(f32 *)(arg1 + 0x308) = 0.0f;
+        *(int *)(arg1 + 0x30C) = 0;
+        *(int *)(arg1 + 0x310) = 0;
+        *(f32 *)(arg1 + 0x314) = 1.0f - *(f32 *)((char *)arg0 + 0x18) * 5.0f;
+        if (*(f32 *)((char *)arg0 + 0x18) <= *(f32 *)(arg1 + 0x308))
+            arg0->mField03 = 0;
+        else if (padB != 0)
+            FinishAndClearPhysics1397F8((u8 *)arg0, cur);
+        else if (padA != 0)
+            func_001397E0((UnkObj1397E0A *)arg0, cur);
+        break;
+    }
+
+    if (*(f32 *)((char *)arg0 + 0x18) > 0.0f)
+        *(f32 *)((char *)arg0 + 0x18) -= dt;
+
+    if (cur != NULL)
+    {
+        func_00118730__FPv((int)cur, dt);
+        int cam = *(int *)((char *)cur + 0x18);
+        void *se = GetSoundEffects142320__Fv();
+        PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(cam, matA, matB);
+        MoveTrailPoint141FD8__FP14UnkTrail141FD8iP5Vec3fN22ii(se, 0, cam + 4, &matB[8], matB, 0, 1);
+        *(int *)((char *)se + 0x204) = 1;
+    }
+}
+#endif
