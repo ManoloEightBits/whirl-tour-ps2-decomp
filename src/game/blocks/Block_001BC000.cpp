@@ -443,7 +443,7 @@ extern int data_0027B6C0;
 
 // For entries 1..256 of a byte table: bit 0 is copied to bit 1, and bit 2 is set when bit 0 is set and
 // bit 1 was clear.
-void func_001BC4B0(u8 *table)
+void UpdatePressedBits1BC4B0(u8 *table)
 {
     u8 *p = table + 1;
     for (int i = 0; i < 256; i++)

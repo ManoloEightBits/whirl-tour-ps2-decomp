@@ -19,10 +19,10 @@ struct DD_CollisionEntry
     u32 mMask00;                     // 0x00: matched against the collision mask
     DD_CollisionCallback mCallback04; // 0x04: on contact (DD_Collision_Listener, entering a phantom)
     DD_CollisionCallback mCallback08; // 0x08: on leaving a phantom (Global_Phantom_Listener)
-    void *mObj0C;                    // 0x0C: passed to func_00126708(obj, 0)
+    void *mObj0C;                    // 0x0C: passed to StepGlobalSequence126708(obj, 0)
 };
 
-// An effect spawned by func_00116B00 when the actor hits something hard enough (8 bytes).
+// An effect spawned by SpawnHitEffects116B00 when the actor hits something hard enough (8 bytes).
 struct DD_HitEffect
 {
     int mId00;    // 0x00: SoundEffect id
@@ -81,7 +81,7 @@ struct DD_ActorInfo
 struct UnkObjProps
 {
     char field_0x000[0x150];
-    f32 field_0x150; // func_00116B00 adds both objects' values
+    f32 field_0x150; // SpawnHitEffects116B00 adds both objects' values
 };
 
 struct IVP_Real_Object_Stub
@@ -162,7 +162,7 @@ struct IVP_Listener_Collision_Arg4
 
 struct IVP_Listener_Collision_Arg
 {
-    f32 mField00;  // 0x00: func_00116B00 spawns hit effects only above 0.75 (1 without an event)
+    f32 mField00;  // 0x00: SpawnHitEffects116B00 spawns hit effects only above 0.75 (1 without an event)
     int mField04;
     IVP_Listener_Collision_Sub *mSub08; // 0x08
 };
@@ -197,7 +197,7 @@ public:
     virtual void Slot1(IVP_Listener_Collision_Arg *);  // slot 1: 0x00116C80
     virtual void Slot2(IVP_Listener_Collision_Arg *); // slot 2: 0x00117718
 
-    // Run the DD_CollisionEntry reactions of a's actor against b: mCallback04 (and func_00126708) on
+    // Run the DD_CollisionEntry reactions of a's actor against b: mCallback04 (and StepGlobalSequence126708) on
     // contact, mCallback08 on leaving a phantom. Defined inline in DD_Event_Listener.cpp, which inlines
     // them and also emits out-of-line copies (this class's key-function TU); other TUs call the copies
     // (func_00117550 from 0x0018CB38 and 0x0018D4D4).

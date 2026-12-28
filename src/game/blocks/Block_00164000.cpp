@@ -12,7 +12,7 @@ struct UnkObj164CC8;
 void func_00164CC8(UnkObj164CC8 *); // 0x00164CC8
 void func_00165430(); // 0x00165430
 
-int func_00164F88(int arg0)
+int GetPtrB0_164F88(int arg0)
 {
     return arg0 + 0xB0;
 }
@@ -22,17 +22,17 @@ void func_001650C0()
     ((void (*)())func_00164CC8)();
 }
 
-void func_001650E0()
+void Action164B40_1650E0()
 {
     func_00164B40();
 }
 
-void func_00165E58()
+void Action165430_165E58()
 {
     func_00165430();
 }
 
-void func_00167638()
+void Nop167638()
 {
 }
 

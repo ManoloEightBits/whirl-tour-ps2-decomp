@@ -10,7 +10,7 @@
 void Action142428();         // 0x00142400
 int SOUND_SetChannelPitch1A6368();         // 0x001A6368
 int SOUND_SetChannelPitch1A6458();         // 0x001A6458
-int func_001A87E8();          // 0x001A87E8
+int GetSoundTable279270_1A87E8();          // 0x001A87E8
 void SOUND_SetChannelEffectOff1A8950();         // 0x001A8950
 void SOUND_SetChannelEffectOn1A89F0();         // 0x001A89F0
 int func_001A8C10(int, int); // 0x001A8C10
@@ -105,7 +105,7 @@ void Action1A8950()
 
 int Action1A87E8()
 {
-    return func_001A87E8() == 0;
+    return GetSoundTable279270_1A87E8() == 0;
 }
 
 void Action1A6368()
@@ -227,7 +227,7 @@ void Action142568()
     func_00142568(data_0025E5DC);
 }
 
-void func_00143778(s8 *arg0)
+void ClearFirstByte143778(s8 *arg0)
 {
     *arg0 = 0;
 }
@@ -371,14 +371,14 @@ struct UnkObj1437D0
 };
 
 void *MemAlloc1BD958(int);                            // 0x001BD958
-void func_0014FB08(EnvObj *, UnkObjDef *, int);       // 0x0014FB08
+void InitEnvObjWithDef14FB08(EnvObj *, UnkObjDef *, int);       // 0x0014FB08
 
 void *func_001437D0(int arg0, UnkObjDef *arg1, UnkObj1437D0 *arg2)
 {
     UnkSub1437D0 *p = (UnkSub1437D0 *)MemAlloc1BD958(0x1C);
     if (p != 0)
     {
-        func_0014FB08((EnvObj *)p, arg1, 0);
+        InitEnvObjWithDef14FB08((EnvObj *)p, arg1, 0);
         p->mField18 = arg0;
         arg2->mFieldA8 = p;
     }
@@ -390,7 +390,7 @@ void *func_001439F8(int arg0, UnkObjDef *arg1, UnkObj1437D0 *arg2)
     UnkSub1437D0 *p = (UnkSub1437D0 *)MemAlloc1BD958(0x1C);
     if (p != 0)
     {
-        func_0014FB08((EnvObj *)p, arg1, 0);
+        InitEnvObjWithDef14FB08((EnvObj *)p, arg1, 0);
         p->mField18 = arg0;
         arg2->mFieldA8 = p;
     }
@@ -468,14 +468,14 @@ struct UnkObj140028
     void ClearTwoFields140028();
 };
 
-int func_001423A0(void *); // 0x001423A0
+int PlaySoundEffectGlobal1423A0(void *); // 0x001423A0
 extern "C" void __builtin_delete(void *);
 
 void SoundEffect::Start1419A0(int arg1)
 {
     if (arg1 != 0)
         mFlags2C |= 4;
-    if (func_001423A0(this) == 0 && arg1 != 0 && this != 0)
+    if (PlaySoundEffectGlobal1423A0(this) == 0 && arg1 != 0 && this != 0)
     {
         mFlags2C |= 0x10;
         ((void (*)(void *))Action142428)(this);
@@ -625,7 +625,7 @@ void ReleaseBuffer141A50(SoundEffect *arg0)
     }
 }
 
-int func_00126068();             // 0x00126068
+int GetResourceField8_126068();             // 0x00126068
 void SOUND_GetStatus1A8E18(int, int);    // 0x001A8E18
 extern "C" int SOUND_GetStatus1A7018(int); // 0x001A7018
 int func_001A7FB0();            // 0x001A7FB0
@@ -644,7 +644,7 @@ void UpdateSoundTask142B80(int unused, UnkObj142B80 *arg1)
 {
     if (arg1->mField1C != data_002791EC)
     {
-        if (func_00126068() == 0)
+        if (GetResourceField8_126068() == 0)
             SOUND_GetStatus1A8E18(data_002791E4, 0);
         else
             SOUND_GetStatus1A8E18(-1, 0);
@@ -1406,7 +1406,7 @@ int PlayVagStream142EB8(const char *name, int, f32 left, f32 right)
 
 int func_001420E0(UnkObj1420E0 *, SoundEffect *); // 0x001420E0
 
-int func_001423A0(void *arg0)
+int PlaySoundEffectGlobal1423A0(void *arg0)
 {
     if (data_0025E5DC == 0)
         data_0025E5DC = func_00142260(__builtin_new(0x210));

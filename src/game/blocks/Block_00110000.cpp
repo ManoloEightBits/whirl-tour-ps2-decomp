@@ -272,7 +272,7 @@ void Nop112158()
 {
 }
 
-void func_00112160(int arg0, UnkObj112160 *arg1)
+void StartInitFrontEndTask112160(int arg0, UnkObj112160 *arg1)
 {
     UnkLink112160 *p = CreateTask1BC6A8((void (*)())InitFrontEnd111C00, 0xB8);
     arg1->mField70 = p;
@@ -486,7 +486,7 @@ void func_00110040(char *arg0)
     (*(FEScreen **)(arg0 + 0x5C))->ClearCount44();
 }
 
-extern "C" int func_00153050__FPv(void *);
+extern "C" int GetLevelNameCrc153050__FPv(void *);
 
 #ifdef NON_MATCHING
 // 49/50 diffs: gGameCtx262250 scheduling
@@ -499,7 +499,7 @@ void func_00110A90(char **arg0)
     if (*(int *)((char *)gGameCtx262250 + 0) == 5)
         val = HashStringCRC32("monstertrick");
     else
-        val = func_00153050__FPv(obj);
+        val = GetLevelNameCrc153050__FPv(obj);
     *(int *)(*(char **)(*arg0 + 0x6C) + 0x28) = val;
     *(int *)(*arg0 + 4) |= 0x20000000;
     int mode = *(int *)((char *)gGameCtx262250 + 0);

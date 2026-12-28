@@ -968,7 +968,7 @@ struct FloatBox1167D0
 };
 
 // Makes a ball in the physics world, at rest, with the masks it is given.
-void *func_001167D0(void *world, void *material, UnkMasks116560 *masks, f32 radius, f32 mass, f32 inertia, f32 velDamp, f32 rotDamp, f32 x, f32 y, f32 z)
+void *CreateRestingBall1167D0(void *world, void *material, UnkMasks116560 *masks, f32 radius, f32 mass, f32 inertia, f32 velDamp, f32 rotDamp, f32 x, f32 y, f32 z)
 {
     UnkTemplate116560 tpl;
     func_001FEAB8(&tpl);

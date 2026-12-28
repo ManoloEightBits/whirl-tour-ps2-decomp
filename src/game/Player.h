@@ -71,7 +71,7 @@ public:
     int GetFieldD4();                            // 0x001231F0
     int GetField30();                            // 0x001231F8
     int GetField34();                            // 0x00123200
-    int func_00123208();                         // 0x00123208
+    int SelectNodeOfField28_123208();                         // 0x00123208
     void *GetField28();                          // 0x00123230
     void Action17F288(void *a, void *b);         // 0x00123238
     void Destroy123258();                        // 0x00123258

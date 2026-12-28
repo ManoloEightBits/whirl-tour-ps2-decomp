@@ -116,7 +116,7 @@ s8 func_0017F3F0(void *arg0Void, s8 *arg1, int *arg2)
 
 void func_00119350(int, f32 *, f32 *, int);
 void Mat4x4TransformPoint1B3928(void *, f32 *, f32 *);
-void func_001988E0(int, f32 *, f32 *, f32);
+void PlaceShadowCamera1988E0(int, f32 *, f32 *, f32);
 
 void func_0017EF90(char *arg0)
 {
@@ -131,7 +131,7 @@ void func_0017EF90(char *arg0)
     sp0[0] = sp10[0];
     sp0[2] = sp10[2];
     sp0[1] = sp10[1] + 3000.0f;
-    func_001988E0(*(int *)(arg0 + 0x10), sp0, sp10, sp30 + 0.6f);
+    PlaceShadowCamera1988E0(*(int *)(arg0 + 0x10), sp0, sp10, sp30 + 0.6f);
 }
 
 extern "C" void Mat4x4Identity1B38D0__FPv(void *);
@@ -274,7 +274,7 @@ static inline void NegateVec(Vec3f *v)
     v->z = -v->z;
 }
 
-void func_0017F510(char *arg0)
+void CastRayDown17F510(char *arg0)
 {
     Vec3f down;
     CopyVec(&down, (Vec3f *)(arg0 + 0xD4));

@@ -62,7 +62,7 @@ void FrameCapture::CopyFrameToTexture13F6D8()
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-int func_0013F6C0(int *arg0)
+int IsFirstWordZero13F6C0(int *arg0)
 {
     return *arg0 == 0;
 }
@@ -116,7 +116,7 @@ void Action1BB250(int arg0, int arg1)
     ArrayPushBack1BB250(data_0025E5C4, &value);
 }
 
-int func_00155508();         // 0x00155508
+int IsLevelKind0OutsideModes3And4_155508();         // 0x00155508
 void ActionPhysicsClear119120(int);     // 0x00119120
 void MarkFlag388If0155558(int);     // 0x00155558
 
@@ -143,7 +143,7 @@ extern UnkData13FDF0 *data_0025E5DC;
 
 void func_0013FDF0(UnkObj13FDF0 *arg0, int arg1)
 {
-    if (gGameCtx262250->mField364 != 0 && func_00155508() != 0)
+    if (gGameCtx262250->mField364 != 0 && IsLevelKind0OutsideModes3And4_155508() != 0)
     {
         arg0->mField04 = arg1;
         ActionPhysicsClear119120(arg1);
@@ -416,7 +416,7 @@ void func_0013FEB8(UnkObj13FEB8 *arg0, UnkSub13FEB8 *arg1)
     }
     else
     {
-        if (gGameCtx262250->mField364 && func_00155508())
+        if (gGameCtx262250->mField364 && IsLevelKind0OutsideModes3And4_155508())
         {
             arg0->mField04 = arg1;
             ActionPhysicsClear119120((int)arg1);

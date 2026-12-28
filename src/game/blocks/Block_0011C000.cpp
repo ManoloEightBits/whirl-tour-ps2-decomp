@@ -578,7 +578,7 @@ extern "C" {
 void *__builtin_new(unsigned int);
 void *MemAllocAligned1BD558__Fii(int, int);
 char *FindPickupDef__FPCc(const char *);
-void func_0014FB08__FPvii(void *, char *, int);
+void InitEnvObjWithDef14FB08__FPvii(void *, char *, int);
 char *func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(char *, const Vec3f *, const Vec4f *, int);
 void func_00117D30__FP21UnkMotionParams117D30(UnkMotion11F138 *);
 void *InitMotionCtrl117DC0__FPcT0PCc(void *, char *, UnkMotion11F138 *);
@@ -628,7 +628,7 @@ UnkCamera11F138 *CreateObjCamera11F138(UnkCameraCfg11F138 *arg0, f32 x, f32 y, f
         } while (0);
         char *def = FindPickupDef__FPCc("objcamera");
         char *test = FindPickupDef__FPCc("objcameratest");
-        func_0014FB08__FPvii(cam, def, 0);
+        InitEnvObjWithDef14FB08__FPvii(cam, def, 0);
         cam->mPhysics70 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, &at.v, &rot, 0);
         cam->mPhysics74 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(test, &at.v, &rot, 0);
         *(UnkCamera11F138 **)(cam->mPhysics70 + 0xA8) = cam;

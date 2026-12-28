@@ -1144,7 +1144,7 @@ void SolveContact1DE230(char *arg0, const f32 *arg1, f32 arg2, f32 arg3)
 extern "C" void func_00208218(void *);
 
 // Splits the difference between the slides of two contacts along the line between them.
-void func_001DF2D0(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 arg4)
+void SplitContactSlides1DF2D0(char *arg0, char *arg1, f32 *arg2, f32 *arg3, f32 arg4)
 {
     f32 sign = 1.0f;
     if (*(int *)(*(char **)(arg0 + 0x10) + 0x9C) != *(int *)(*(char **)(arg1 + 0x10) + 0x9C))
@@ -1206,7 +1206,7 @@ static inline f32 Dot1DF588(const f32 *a, const f32 *b)
 
 // Contacts of one group whose directions are almost the same share their push: works out the change of each
 // pair first and applies all of them at the end.
-void func_001DF588(char *arg0, char *arg1)
+void SharePushOfContacts1DF588(char *arg0, char *arg1)
 {
     int n = GetField2b__12UnkObj1E1700(arg0);
     char **list = (char **)Alloc1DF588(arg1, n * 4);
@@ -1226,7 +1226,7 @@ void func_001DF588(char *arg0, char *arg1)
             char *b = list[j];
             f32 along = Dot1DF588(*(f32 **)(a + 0x40), *(f32 **)(b + 0x40));
             if (__builtin_fabsf(__builtin_fabsf(along) - 1.0f) < 0.001f)
-                func_001DF2D0(b, a, sum[j], sum[i], share);
+                SplitContactSlides1DF2D0(b, a, sum[j], sum[i], share);
         }
     }
     for (i = 0; i < n; i++)

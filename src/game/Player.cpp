@@ -8,7 +8,7 @@ void UnlockScooterGlobal(int scooterId);  // 0x00153C10
 void SubComponentAction1(Scooter *, Vec3f *pos, f32 amount); // 0x001722B0
 void SubComponentAction2(Scooter *);      // 0x001723F0
 void LoadTrickState17F328(Scooter *) __asm__("LoadTrickState17F328__FP7ScooterP13UnkTrickState"); // 0x0017F328
-void func_0017F500(Scooter *);            // 0x0017F500
+void SetFields280And27C_17F500(Scooter *);            // 0x0017F500
 void AddTrickToCombo174198(Scooter *, void *);    // 0x00174198
 void func_0011F8F8(void *obj, Vec3f *out);           // 0x0011F8F8
 int SelectNode11F650(void *obj);                        // 0x0011F650
@@ -128,13 +128,13 @@ int ObjCamera::GetSelectFlags()
     return mSelectFlags1C;
 }
 
-void func_0011F9F0(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void SetCameraField7C_11F9F0(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     ((ObjCamera *)other->mActorA8)->mField7C = 1;
     Nop1416A0(self->mActorA8);
 }
 
-void func_0011FA18(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
+void ClearCameraField7C_11FA18(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *other, u32, IVP_Listener_Collision_Arg *)
 {
     ((ObjCamera *)other->mActorA8)->mField7C = 0;
 }
@@ -259,12 +259,12 @@ int Player::IsScooterState4()
 
 void Player::Action17E4A0()
 {
-    mScooter->func_0017E4A0();
+    mScooter->ClearFlag18_8_17E4A0();
 }
 
 void Player::Action17E490()
 {
-    mScooter->func_0017E490();
+    mScooter->SetFlag18_8_17E490();
 }
 
 void Player::Action17E2A0(f32 val)
@@ -299,7 +299,7 @@ f32 Player::GetScooterField98()
 
 int Player::Action17E4D0()
 {
-    return mScooter->func_0017E4D0();
+    return mScooter->HasField52C_17E4D0();
 }
 
 void Player::SetScooterManualBalance(f32 val)
@@ -392,7 +392,7 @@ int Player::GetField34()
     return mField34;
 }
 
-int Player::func_00123208()
+int Player::SelectNodeOfField28_123208()
 {
     if (mField28 != 0)
         return SelectNode11F650(mField28);
@@ -428,7 +428,7 @@ void Player::Action17F328()
 
 void Player::Action17F500()
 {
-    func_0017F500(mScooter);
+    SetFields280And27C_17F500(mScooter);
 }
 
 void *Player::GetPtr40()

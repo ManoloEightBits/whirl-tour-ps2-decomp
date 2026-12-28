@@ -621,7 +621,7 @@ struct Obj184640
     float mField0C;
     unsigned char mField10;
 };
-void func_00184640(Obj184640 *arg0)
+void InitDefaults184640(Obj184640 *arg0)
 {
     arg0->mField00 = 0x186A0;
     arg0->mField0C = 0.75f;
@@ -684,10 +684,10 @@ struct EnvObj;
 struct UnkObjDef;
 void *MemAlloc1BD958(int);                         // 0x001BD958
 extern "C" int sprintf(char *, const char *, ...); // 0x00231300
-void func_0014FB08(EnvObj *, UnkObjDef *, int);    // 0x0014FB08
+void InitEnvObjWithDef14FB08(EnvObj *, UnkObjDef *, int);    // 0x0014FB08
 void *FindPickupDef(const char *);                 // 0x00126518
 int HashStringCRC32(const char *);                 // 0x001B1CD0
-void func_001841F8();                              // 0x001841F8
+void ToggleFlag24_2_1841F8();                              // 0x001841F8
 void AddNameTableEntry126620(int, void *, void (*)(), int);  // 0x00126620
 
 void *RegisterGap1843A8(int arg0, UnkObjDef *arg1, char *arg2)
@@ -698,14 +698,14 @@ void *RegisterGap1843A8(int arg0, UnkObjDef *arg1, char *arg2)
     {
         int id = arg0 & ~1;
         sprintf(buf, "gap_%d", id);
-        func_0014FB08((EnvObj *)obj, arg1, 0);
+        InitEnvObjWithDef14FB08((EnvObj *)obj, arg1, 0);
         *(int *)(obj + 0x18) = arg0;
         *(void **)(obj + 0x1C) = FindPickupDef(buf);
         *(int *)(obj + 0x24) = 0;
         *(char **)(obj + 0x20) = arg2;
         *(char **)(arg2 + 0xA8) = obj;
         sprintf(buf, "action_gap_%d", id);
-        AddNameTableEntry126620(HashStringCRC32(buf), obj, func_001841F8, 0);
+        AddNameTableEntry126620(HashStringCRC32(buf), obj, ToggleFlag24_2_1841F8, 0);
     }
     return obj;
 }
@@ -1933,7 +1933,7 @@ struct UnkFlags1841F8
     u32 mFlags24;
 };
 
-void func_001841F8(UnkFlags1841F8 *arg0, int arg1, int arg2)
+void ToggleFlag24_2_1841F8(UnkFlags1841F8 *arg0, int arg1, int arg2)
 {
     switch (arg2)
     {
@@ -2049,3 +2049,94 @@ extern "C" void func_00185A38(TrickCombo *combo, int trick)
     if (func_001259C8__Fi(trick))
         combo->mSick2BC = 1;
 }
+
+#ifdef NON_MATCHING
+// 0x00184BA8: 17 lines and two more instructions: the order of the loads of the first sum and of the ahead vector, and the branches of the angle.
+void Vec3Normalize1B50D8(Vec3f *);
+extern f32 data_002657C0[16];
+
+struct UnkPad184BA8
+{
+    char mPad00[0x18];
+    int mButtons18;
+    char mPad1C[0x48];
+    f32 mStickX64;
+    char mPad68[0x8];
+    f32 mStickY70;
+};
+extern UnkPad184BA8 *data_002659C0;
+
+struct UnkObj184BA8
+{
+    int m00;
+    Vec3f mPos04;
+    char mPad10[0x10];
+    Vec3f mRot20;
+};
+
+static inline void AddScaled184BA8(Vec3f *out, const Vec3f *v, f32 k)
+{
+    f32 x = k * v->x + out->x;
+    f32 y = k * v->y + out->y;
+    f32 z = k * v->z + out->z;
+    out->Set(x, y, z);
+}
+
+static inline f32 WrapAngle184BA8(f32 a)
+{
+    f32 r;
+    if (a < 0.0f)
+        r = a + 6.2831855f;
+    else
+    {
+        r = a;
+        if (r <= 6.2831855f)
+            ;
+        else
+            r -= 6.2831855f;
+    }
+    return r;
+}
+
+static inline void Move184BA8(Vec3f *p, const Vec3f *v, const f32 &k)
+{
+    p->x += v->x * k;
+    p->y += v->y * k;
+    p->z += v->z * k;
+}
+
+// Moves a free camera with the pad, along the ground directions of the view, and turns it.
+void func_00184BA8(UnkObj184BA8 *arg0, f32 dt)
+{
+    f32 rz = 0.0f;
+    f32 ry = 0.0f;
+    f32 rx = 0.0f;
+    if (data_002659C0->mButtons18 & 0x800000)
+    {
+        ry = data_002659C0->mStickX64 * 0.75f;
+        rz = data_002659C0->mStickY70 * 0.75f;
+    }
+    if (data_002659C0->mButtons18 & 0x400000)
+        rx = data_002659C0->mStickY70 * 2.0f * 5.0f;
+    Vec3f move;
+    move.Set(0.0f, 0.0f, 0.0f);
+    if (data_002659C0->mButtons18 & 0x1000000)
+    {
+        Vec3f right;
+        Vec3f ahead;
+        right.Set(data_002657C0[0], 0.0f, data_002657C0[2]);
+        ahead.Set(data_002657C0[8], 0.0f, data_002657C0[10]);
+        Vec3Normalize1B50D8(&right);
+        Vec3Normalize1B50D8(&ahead);
+        f32 speed = arg0->mRot20.x * 0.12f;
+        AddScaled184BA8(&move, &right, data_002659C0->mStickX64 * speed);
+        AddScaled184BA8(&move, &ahead, data_002659C0->mStickY70 * speed);
+    }
+    do { arg0->m00 = 0; } while (0);
+    Move184BA8(&arg0->mPos04, &move, dt * 5.0f);
+    do { arg0->mRot20.y += ry * 2.0f * dt; } while (0);
+    do { arg0->mRot20.x += rx * 2.0f * dt; } while (0);
+    do { arg0->mRot20.z += rz * 2.0f * dt; } while (0);
+    arg0->mRot20.y = WrapAngle184BA8(arg0->mRot20.y);
+}
+#endif

@@ -13,11 +13,11 @@ f32 Return0f_158F70()
     return 0.0f;
 }
 
-void func_00158F80()
+void Nop158F80()
 {
 }
 
-void func_00158F88()
+void Nop158F88()
 {
 }
 
@@ -94,7 +94,7 @@ void CloseDialog158898(UnkObj1588D0 *arg0)
     }
 }
 
-void func_0018BA58();              // 0x0018BA58
+void Action1974D8_18BA58();              // 0x0018BA58
 void Release198F38(void *);        // 0x00198F38
 extern "C" void __builtin_delete(void *);
 
@@ -108,7 +108,7 @@ void func_00158678(void *arg0, int arg1)
 {
     UnkObj158678 *obj = (UnkObj158678 *)arg0;
     CloseDialog158898((UnkObj1588D0 *)obj);
-    ((void (*)(int))func_0018BA58)(obj->mField04);
+    ((void (*)(int))Action1974D8_18BA58)(obj->mField04);
     Release198F38(obj->mField00);
     if (arg1 & 1)
         __builtin_delete(obj);
@@ -1198,7 +1198,7 @@ int StartSlotRequest158710(UnkObj158860 *arg0, UnkSlot158710 *arg1, int arg2)
     return 0;
 }
 
-int func_001586D0(UnkObj158860 *arg0)
+int TrySetState1_1586D0(UnkObj158860 *arg0)
 {
     if (arg0->Method158860())
     {
@@ -1516,7 +1516,7 @@ void *func_0012F978__FPcPvUcUcUc(void *, int, u8, u8, u8);
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 void *FindPickupDef__FPCc(const char *);
-void func_0014FB08__FPvii(void *, void *, int);
+void InitEnvObjWithDef14FB08__FPvii(void *, void *, int);
 void MatToQuat1B2DF0__FP5Vec4fPv(void *, void *);
 void *func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(void *, const void *, const void *, int);
 void *__10IP_RotCtrlP10UnkCtrlObjf(void *, void *, f32);
@@ -1603,7 +1603,7 @@ void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int ar
     sprintf(buf, data_002A32E0, arg3);
     int res = FindResourceOfType5_1262B0__Fi(HashStringCRC32(buf));
     void *def = FindPickupDef__FPCc(data_002A32F0);
-    func_0014FB08__FPvii(arg0, def, 0);
+    InitEnvObjWithDef14FB08__FPvii(arg0, def, 0);
     *(f32 *)(arg0 + 0x10) = *(f32 *)(arg1 + 0x10);
     Vec3f *vE0 = (Vec3f *)(arg0 + 0xE0);
     {

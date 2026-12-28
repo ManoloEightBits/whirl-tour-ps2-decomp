@@ -708,7 +708,7 @@ void PrintVramBlocks1A0778()
 void func_0019F978(int, int);
 void DrawFullScreenColor19FDE0();
 
-void func_001A06A0()
+void ClearBackBuffer1A06A0()
 {
     func_0019F978((int)data_002B2530.mZBuf1048.mBase << 5, data_002B2530.mFrame1038[data_002B2530.mBack10A0 ^ 1].mBase);
     DrawFullScreenColor19FDE0();

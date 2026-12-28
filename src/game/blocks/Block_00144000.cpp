@@ -53,7 +53,7 @@ struct UnkObj146148
 };
 
 void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
-int func_00126068();                            // 0x00126068
+int GetResourceField8_126068();                            // 0x00126068
 int FindPickupDef(const char *);                // 0x00126518
 void *CreateAnimModel119AF8(int);                       // 0x00119AF8
 int UpdateDialog130760(void *, struct FEPad *, int); // 0x00130760
@@ -318,7 +318,7 @@ void QueueAssetsForState145DC8(UnkObj146148 *arg0)
         arg0->mStateD8 = 0x200;
         return;
     case 0x200:
-        if (func_00126068() == 0)
+        if (GetResourceField8_126068() == 0)
             arg0->mStateD8 = 0x300;
         break;
     case 0x300:
@@ -1013,7 +1013,7 @@ struct UnkScene1474A8
     void *mTablesDC[3];
 };
 
-int func_00126068();                       // 0x00126068
+int GetResourceField8_126068();                       // 0x00126068
 int func_00147158(char *);                 // 0x00147158
 extern "C" void func_00126198__Fiii(int, int, int); // 0x00126198
 void Action1974D8At149258();
@@ -1038,7 +1038,7 @@ void UpdateLunarScene1474A8(char *arg0)
         scene->mState94 = 0x300;
         break;
     case 0x300:
-        if (func_00126068() == 0)
+        if (GetResourceField8_126068() == 0)
             scene->mState94 = 0x500;
         break;
     case 0x500:
@@ -1195,10 +1195,10 @@ void DrawListAddActBody14CCF0__FPv(void *);
 int GetField8__7ActBody(int);
 u32 Return10_14C920__Fv(int);
 void func_00147AC8__FPc(void *);
-int func_0014C900__FPi(int);
-int func_0014C908__Fi(int);
+int GetFirstWord14C900__FPi(int);
+int GetPtr4_14C908__Fi(int);
 int func_0014C928__Fii(int, int);
-u8 *func_0014CAE8__Fi(int);
+u8 *GetPtrC_14CAE8__Fi(int);
 void func_001982D0__Fii(int, void *);
 void glColor4f(f32, f32, f32, f32);
 void glEnd();
@@ -1352,11 +1352,11 @@ extern "C" void func_00147BB0(char *arg0)
             int e = func_0014C928__Fii(tbl, i);
             *(int *)(txt + 0x28) = (i == 0) ? 0x80808080 : (0x80000000 | ((int)(0.2f * 128.0f) << 16) | ((int)(g * 128.0f) << 8) | (int)(1.0f * 128.0f));
             *(int *)txt = (*(int *)txt & ~0xFF) | 0x20;
-            sprintf(buf, data_00289388, func_0014C908__Fi(e));
+            sprintf(buf, data_00289388, GetPtr4_14C908__Fi(e));
             *(f32 *)(txt + 4) = 300.0f; *(f32 *)(txt + 8) = y; *(f32 *)(txt + 0xC) = 0.0f;
             DrawText19B758(txt);
             *(int *)txt = (*(int *)txt & ~0xFF) | 0x21;
-            sprintf(buf, data_00289420, func_0014C900__FPi(e));
+            sprintf(buf, data_00289420, GetFirstWord14C900__FPi(e));
             *(f32 *)(txt + 4) = 700.0f; *(f32 *)(txt + 8) = y; *(f32 *)(txt + 0xC) = 0.0f;
             DrawText19B758(txt);
             g -= 0.080000006f;
@@ -1389,7 +1389,7 @@ extern "C" void func_00147BB0(char *arg0)
         }
         *(f32 *)(txt + 0x1C) = 1.3f; *(f32 *)(txt + 0x20) = 1.3f; *(f32 *)(txt + 0x24) = 1.0f;
         int tbl = *(int *)(arg0 + 0xDC + (*(int *)(arg0 + 0xAC) - 1) * 4);
-        u8 *name = func_0014CAE8__Fi(tbl);
+        u8 *name = GetPtrC_14CAE8__Fi(tbl);
         int cur = GetField8__7ActBody(tbl);
         u32 len = strlen((const char *)name);
         for (u32 i = 0; i < len; i++)

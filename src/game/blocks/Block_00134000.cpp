@@ -207,7 +207,7 @@ struct UnkObj1360C0
     int mField64; // 0x64
 };
 
-int func_00153050(void *); // 0x00153050
+int GetLevelNameCrc153050(void *); // 0x00153050
 
 struct UnkSub135F78
 {
@@ -360,7 +360,7 @@ void UnkObj135A50::SetFlagC8()
     mFlagC8 = 1;
 }
 
-void func_00135A70(UnkObj135A70 *arg0, int unused, int arg2)
+void SetSlotByKey135A70(UnkObj135A70 *arg0, int unused, int arg2)
 {
     int idx = 0;
     switch (arg2)
@@ -514,7 +514,7 @@ void func_00135F78(UnkObj135F78 *arg0, int arg1, int arg2)
     gGameCtx262250->mField1DC = 0;
     UnkSub135F78 *s = arg0->mField08->mField6C;
     do { s->mField24 |= 2; } while (0);
-    int r = func_00153050(s);
+    int r = GetLevelNameCrc153050(s);
     do { arg0->mField08->mField6C->mField28 = r; } while (0);
     arg0->mField08->mField04 |= 0x20000000;
 }
@@ -641,7 +641,7 @@ void Action1BCAC0At136FD8(int unused, UnkObj136FD8 *arg1)
         EndTask1BCAC0(p);
 }
 
-void func_00137818(UnkObj137818 *arg0)
+void ClearChildBit28_137818(UnkObj137818 *arg0)
 {
     arg0->mField1C->mField28 &= 0xFFFFFFFE;
 }
@@ -965,8 +965,8 @@ void func_00135C50(UnkObj135C50 *arg0)
     func_00150278(arg0->mObj08->mField34);
 }
 
-int func_00126068();
-int func_001260A0();
+int GetResourceField8_126068();
+int GetResourceRemaining1260A0();
 void func_001360F8(void *);
 void StartLevel136A68(void *);
 extern "C" void *func_001BC9D0__FPvi(int, int);
@@ -1009,15 +1009,15 @@ void func_00136628(char *arg0, char *arg1)
         s3->f8 = 1.5f;
         s3->f14 = 1.5f;
         s3->fC = -1.0f;
-        *(int *)(arg1 + 0x5C) = func_00126068();
-        *(int *)(arg1 + 0x60) = func_001260A0();
+        *(int *)(arg1 + 0x5C) = GetResourceField8_126068();
+        *(int *)(arg1 + 0x60) = GetResourceRemaining1260A0();
         *(u32 *)(arg1 + 8) = 2;
         break;
     }
     case 2:
         func_00136C20((int)arg1, *(f32 *)(arg0 + 0x1C));
         func_001360F8(arg1);
-        if (func_00126068() == 0)
+        if (GetResourceField8_126068() == 0)
         {
             *(u32 *)(arg1 + 8) = 3;
         }
@@ -1551,7 +1551,7 @@ void func_001360F8(void *arg0)
             DrawModel196110(self->mModel68);
             glPopMatrix();
         } while (0);
-        f32 done = Fraction1360F8(func_001260A0(), self->mTotal60);
+        f32 done = Fraction1360F8(GetResourceRemaining1260A0(), self->mTotal60);
         glDisable(0xB71);
         glEnable(0xDE1);
         glEnable(0xBE2);
@@ -1908,11 +1908,11 @@ void func_00102D68__FPvii(void *, void *, int);
 int func_00102DF8__FP12UnkObj102DF8(void *);
 void *func_0010C278__FPvPiisiii(void *, void *, int, u16, int, int, int);
 void func_0011F6A0(int, f32);
-char *func_00123208__6Player(int);
+char *SelectNodeOfField28_123208__6Player(int);
 void func_00126620__Fiiii(int, void *, void *, int);
 int func_0012E0E0__Fiiif(int, int, int, f32);
 void func_0012EAA0__Fv();
-int func_0012F4E0__Fv();
+int CreateSceneNodeF0_12F4E0__Fv();
 void func_00130B70__FPci(void *, int);
 void func_00130D98(void *, int);
 void func_00131018__FPci(void *, int);
@@ -1985,7 +1985,7 @@ extern "C" void func_00134678__Fv(char *arg0, char *arg1)
     func_00126620__Fiiii(HashStringCRC32(data_002881D0), arg1, (void *)func_001359D0, 0);
     func_00126620__Fiiii(HashStringCRC32(data_002881E8), arg1, SetFlagC4__12UnkObj135A50, 0);
     func_00126620__Fiiii(HashStringCRC32(data_002881F8), arg1, SetFlagC8__12UnkObj135A50, 0);
-    func_00126620__Fiiii(HashStringCRC32(data_00288210), arg1, (void *)func_00135A70, 0);
+    func_00126620__Fiiii(HashStringCRC32(data_00288210), arg1, (void *)SetSlotByKey135A70, 0);
     func_00126620__Fiiii(HashStringCRC32(data_00288220), arg1, SetFlagCC__12UnkObj135A50, 0);
     func_00126620__Fiiii(HashStringCRC32(data_00288238), arg1, (void *)func_00135AE8, 0);
     func_00126620__Fiiii(HashStringCRC32(data_00288248), arg1, SetFlag114__12UnkObj135A50, 0);
@@ -2012,7 +2012,7 @@ extern "C" void func_00134678__Fv(char *arg0, char *arg1)
     *(int *)(arg1 + 4) = 0;
     func_0012EAA0__Fv();
     func_00168CD8__Fv();
-    *(int *)(arg1 + 0x14) = func_0012F4E0__Fv();
+    *(int *)(arg1 + 0x14) = CreateSceneNodeF0_12F4E0__Fv();
     f32 scale = pk ? *(f32 *)(pk + 0xC) : 0.75f;
     char *lvl = *(char **)(arg1 + 8);
     *(int *)(arg1 + 0x10) = func_0012E0E0__Fiiif(*(int *)(lvl + 0x34), *(int *)(lvl + 0x38), *(int *)(lvl + 0x1C), scale);
@@ -2047,7 +2047,7 @@ extern "C" void func_00134678__Fv(char *arg0, char *arg1)
         for (int i = 0; i < *(int *)((char *)gGameCtx262250 + 0x1C); i++)
             func_001311B0__FPci(arg1, i);
         int p0 = GetPlayer12F248__12UnkObj12F248i(*(int *)(arg1 + 0x14), 0);
-        f32 fov = *(f32 *)(func_00123208__6Player(p0) + 0x38);
+        f32 fov = *(f32 *)(SelectNodeOfField28_123208__6Player(p0) + 0x38);
         if (*(int *)((char *)gGameCtx262250 + 0x1C) == 2)
             fov *= 0.5f;
         for (int i = 0; i < GetField98__12UnkObj12F188(*(void **)(arg1 + 0x14)); i++)

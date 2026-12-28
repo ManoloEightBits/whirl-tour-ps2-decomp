@@ -53,7 +53,7 @@ extern int data_0025DC60;
 
 int func_00182E98(int, int, int, int, int);
 
-int func_00126068()
+int GetResourceField8_126068()
 {
     int ret = 0;
     if (data_0025DC60 != 0)
@@ -61,7 +61,7 @@ int func_00126068()
     return ret;
 }
 
-int func_001260A0()
+int GetResourceRemaining1260A0()
 {
     int var_v1;
 
@@ -323,7 +323,7 @@ void AddNameTableEntry126620(int arg0, int arg1, int arg2, int arg3)
 
 void RemoveMatchingEntries12D278(int, int);             // 0x0012D278
 
-void func_001266A0(int arg0)
+void RemoveSequenceEntries1266A0(int arg0)
 {
     if (data_0025DC64 != 0)
     {
@@ -339,7 +339,7 @@ void SendScriptEvent(u32 eventCrc, int arg1, void *arg2)
     }
 }
 
-void func_00126708(void *arg0, int arg1)
+void StepGlobalSequence126708(void *arg0, int arg1)
 {
     if (data_0025DC64 != 0)
     {
@@ -554,7 +554,7 @@ void ParseObjDef126760(UnkObjDef *def, char *name, UnkParser *parser)
 }
 
 // The names of the kinds of ground.
-void *func_00127038()
+void *GetGlobal25DC68_127038()
 {
     return data_0025DC68;
 }
@@ -675,18 +675,18 @@ void CopyObjDef1271A8(UnkObjDef *dst, const UnkObjDef *src)
 }
 
 extern int data_0025DC60;
-int func_001835A8(int);
-int func_001835D0(int);
-int func_001260D8()
+int GetSub34IfType2Or3_1835A8(int);
+int GetFirstWord1835D0(int);
+int GetResourceSub34_1260D8()
 {
     if (data_0025DC60 != 0)
-        return func_001835A8(data_0025DC60);
+        return GetSub34IfType2Or3_1835A8(data_0025DC60);
     return 0;
 }
-int func_00126108()
+int GetResourceType126108()
 {
     if (data_0025DC60 != 0)
-        return func_001835D0(data_0025DC60);
+        return GetFirstWord1835D0(data_0025DC60);
     return 0;
 }
 
@@ -825,7 +825,7 @@ struct UnkTask127460
 extern "C" void CreateFonts127460(UnkTask127460 *task, UnkWorldDb127460 *db)
 {
     db->mFrames04++;
-    if (func_00126068() == 0 && db->mFrames04 >= 0x24)
+    if (GetResourceField8_126068() == 0 && db->mFrames04 >= 0x24)
     {
         UnkFontDefs127460 defs = data_002853A0;
         int fonts[3];

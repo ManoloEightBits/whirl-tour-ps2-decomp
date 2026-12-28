@@ -22,7 +22,7 @@ void ResetGameProgress152770(const char *); // 0x00152770
 int func_00150948();            // 0x00150948
 void func_0014C4E8(int);        // 0x0014C4E8
 void AddEntryAndSort14C970(void *, int, void *); // 0x0014C970
-void func_00154E80(int);        // 0x00154E80
+void SetContextField35C_154E80(int);        // 0x00154E80
 int IsLevelAllowedInKind21557C8(u32);         // 0x001557C8
 void ClearLevelRecord154CF8(GameCtxSub5AC *, int); // 0x00154CF8
 int CompareFloatsDescending155B48(f32 *, f32 *); // 0x00155B48
@@ -122,7 +122,7 @@ void ResetGameSetup152610()
     gGameCtx262250->mCharacterCount50C = 0;
     gGameCtx262250->mField0C = 0;
     ResetGameProgress152770("NONAME");
-    func_00154E80(func_00150948());
+    SetContextField35C_154E80(func_00150948());
     for (u32 i = 0; i < 8U; i++)
     {
         ClearLevelRecord154CF8(&gGameCtx262250->mSub5AC[i], IsLevelAllowedInKind21557C8(i));
@@ -191,12 +191,12 @@ void ActionStrlen155A28()
     strlen(GetText151D40(0x82));
 }
 
-int func_00156300()
+int GetSize134C_156300()
 {
     return 0x134C;
 }
 
-int func_00156308()
+int GetSize2490_156308()
 {
     return 0x2490;
 }
@@ -395,7 +395,7 @@ void func_001532C8()
     gGameCtx262250->mArr1C4[5] = 1;
 }
 
-int func_00155508()
+int IsLevelKind0OutsideModes3And4_155508()
 {
     int result = 0;
     if ((u32)(gGameCtx262250->mMode00 - 3) >= 2)
@@ -531,7 +531,7 @@ int GetLevelGoals1550D8(int level)
     return gGameCtx262250->mLevels228[level].mGoals00;
 }
 
-int func_00155EC0()
+int GetContextField1DC155EC0()
 {
     return gGameCtx262250->mField1DC;
 }
@@ -664,17 +664,17 @@ void func_001562E8()
     gGameCtx262250->mField11C = 1;
 }
 
-void func_00151D20(int);          // 0x00151D20
+void SetGlobal261C4C_151D20(int);          // 0x00151D20
 int GetSoundEffects142320();              // 0x00142320
 void SetFxVolume1425E0(int, f32);     // 0x001425E0
 extern int data_0025E5DC;
 extern const int data_002A2DB8[];
 extern const int data_002A2DD8[];
 
-void func_00154E80(int arg0)
+void SetContextField35C_154E80(int arg0)
 {
     gGameCtx262250->mField35C = arg0;
-    func_00151D20(arg0);
+    SetGlobal261C4C_151D20(arg0);
 }
 
 void SetFxVolume154F88(f32 vol)
@@ -782,7 +782,7 @@ int func_001558A8()
 }
 }
 
-int func_00155940()
+int HasTwoOrMorePlayers155940()
 {
 {
     int mode = gGameCtx262250->mMode00;
@@ -1240,7 +1240,7 @@ int LoadGame154400(GameSave *save)
     {
         int value = save->mField10B0;
         gGameCtx262250->mField35C = value;
-        func_00151D20(value);
+        SetGlobal261C4C_151D20(value);
     }
     gGameCtx262250->mField360 = save->mField10B4;
     gGameCtx262250->mField364 = save->mField10B8;

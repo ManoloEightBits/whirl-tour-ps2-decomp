@@ -271,13 +271,13 @@ void func_0010C108(int arg0, const char *arg1, void *arg2Void)
     func_001B5F18(arg0, sp0);
 }
 
-extern "C" void func_0014FB08__FP6EnvObjP9UnkObjDefi(void *, int, int);
+extern "C" void InitEnvObjWithDef14FB08__FP6EnvObjP9UnkObjDefi(void *, int, int);
 extern "C" void func_0010E618(void *, void *, int, int, int, int, f32);
 
 void *func_0010FED0(void *arg0Void, int arg1, int arg2, int arg3)
 {
     char *arg0 = (char *)arg0Void;
-    func_0014FB08__FP6EnvObjP9UnkObjDefi(arg0, 0, 0);
+    InitEnvObjWithDef14FB08__FP6EnvObjP9UnkObjDefi(arg0, 0, 0);
     *(int *)(arg0 + 0xE4) = 0;
     char sp0[0x40];
     Mat4x4Identity1B38D0(sp0);
@@ -333,7 +333,7 @@ void *func_0010FDD8(char *arg0, char *arg1, int arg2, f32 *arg3)
     Vec3f sp50;
     Vec3f sp60;
     int s4 = (int)(arg1 + 0x24);
-    func_0014FB08__FP6EnvObjP9UnkObjDefi(arg0, arg2, 0);
+    InitEnvObjWithDef14FB08__FP6EnvObjP9UnkObjDefi(arg0, arg2, 0);
     int s3 = (int)(arg1 + 0x18);
     Mat4x4FromQuat1B3BE8(&sp0, s4, s3);
     f32 f3 = arg3[3];
@@ -1062,3 +1062,78 @@ extern "C" void func_0010F100(void *arg0_, int arg1, f32 *arg2, f32 *arg3, f32 *
     *(int *)(s + 0x54) = 0;
 }
 #endif
+
+extern "C" {
+void EvalCurve1AF368__FPUcPUsii(void *, void *, void *, void *);
+void SampleTrackFn041AF3F8__FPUciP5Vec4f(void *, void *, void *, f32);
+void SampleTrackQuat281AF508__FPUciP5Vec4f(void *, void *, void *, f32);
+void MatToQuat1B2DF0__FP5Vec4fPv(void *, void *);
+void SetVec20IfChanged117FE8__10MotionCtrlPC5Vec4f(void *, void *);
+f32 sqrtf(f32);
+}
+
+struct UnkParams10CF48
+{
+    char mPad00[0x6C];
+    f32 mWheelRadius6C;
+};
+
+struct UnkVehicle10CF48
+{
+    char mPad00[0x20];
+    int mFlags20;
+    char mPad24[0xCC];
+    int mPhysicsF0;
+    void *mMotionF4;
+    f32 mSpeedF8;
+    char mPadFC[0x8];
+    void *mTrack104;
+    int mKey108;
+    f32 mTime10C;
+    char mPad110[0xC];
+    UnkParams10CF48 *mParams11C;
+};
+
+// Moves a vehicle along its track: the place, the direction and the up of the track at the new time give its matrix.
+void MoveAlongTrack10CF48(void *arg0Void, f32 dt)
+{
+    UnkVehicle10CF48 *arg0 = (UnkVehicle10CF48 *)arg0Void;
+    if (!(arg0->mFlags20 & 0x10000))
+    {
+        Vec4f mat[4];
+        Vec3f pos;
+        Vec3f dir;
+        Vec3f up;
+        Vec3f side;
+        Vec4f quat;
+        Vec4f rot;
+        Vec3f place;
+        arg0->mTime10C += arg0->mSpeedF8 * dt;
+        EvalCurve1AF368__FPUcPUsii(arg0->mTrack104, &arg0->mKey108, &arg0->mTime10C, &pos);
+        SampleTrackFn041AF3F8__FPUciP5Vec4f(arg0->mTrack104, &arg0->mKey108, &dir, arg0->mTime10C);
+        f32 len = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+        if (len > 0.00001f)
+        {
+            f32 inv = 1.0f / len;
+            dir.Set(dir.x * inv, dir.y * inv, dir.z * inv);
+        }
+        SampleTrackQuat281AF508__FPUciP5Vec4f(arg0->mTrack104, &arg0->mKey108, &up, arg0->mTime10C);
+        side.Set(up.y * dir.z - up.z * dir.y, up.z * dir.x - up.x * dir.z, up.x * dir.y - up.y * dir.x);
+        do { mat[2].x = dir.x; mat[2].y = dir.y; mat[2].z = dir.z; *(int *)&mat[2].w = 0; } while (0);
+        do { mat[0].x = side.x; mat[0].y = side.y; mat[0].z = side.z; *(int *)&mat[0].w = 0; } while (0);
+        do { mat[1].x = up.x; mat[1].y = up.y; mat[1].z = up.z; *(int *)&mat[1].w = 0; } while (0);
+        f32 r = arg0->mParams11C->mWheelRadius6C;
+        pos.Set(pos.x + r * up.x, pos.y + r * up.y, pos.z + r * up.z);
+        const Vec3f *p = &pos;
+        do { mat[3].x = p->x; mat[3].y = p->y; mat[3].z = p->z; mat[3].w = 1.0f; } while (0);
+        MatToQuat1B2DF0__FP5Vec4fPv(&quat, mat);
+        do { rot.x = quat.x; rot.y = quat.y; rot.z = quat.z; rot.w = -quat.w; } while (0);
+        do { place.x = pos.x; place.y = pos.y; place.z = pos.z; } while (0);
+        func_00117B30__FPcPCcPCvPCf(arg0->mMotionF4, arg0->mPhysicsF0, &rot, &place);
+        SetVec20IfChanged117FE8__10MotionCtrlPC5Vec4f(arg0->mMotionF4, &rot);
+    }
+    else
+    {
+        arg0->mFlags20 = (arg0->mFlags20 & ~0x20) | 0x10;
+    }
+}

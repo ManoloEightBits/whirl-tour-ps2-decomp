@@ -13,22 +13,22 @@ void func_0018E678();       // 0x0018E678
 void func_0018EFD8();       // 0x0018EFD8
 void MemFree1BD978(void *); // 0x001BD978
 
-void func_0018D1E8()
+void Action18CC70_18D1E8()
 {
     func_0018CC70();
 }
 
-void func_0018D990()
+void Action18D600_18D990()
 {
     func_0018D600();
 }
 
-void func_0018E658()
+void Action18E678_18E658()
 {
     func_0018E678();
 }
 
-void func_0018F980()
+void Action18EFD8_18F980()
 {
     func_0018EFD8();
 }
@@ -287,8 +287,8 @@ void AI_AttackThrow_Slot1_0018E4E0(Obj18E4E0 *arg0)
 extern "C" void AddToDrawList150FD0(int, void *, void *, void *); // 0x00150FD0
 int ClassifySpherePlanes1B5A68(void *, void *);
 extern int data_00265880;
-void func_0018D1E8(); // 0x0018D1E8
-void func_0018D990(); // 0x0018D990
+void Action18CC70_18D1E8(); // 0x0018D1E8
+void Action18D600_18D990(); // 0x0018D990
 struct Obj18D208
 {
     char pad00[0x18];
@@ -305,7 +305,7 @@ void AI_AttackQuake_Slot5_0018D208(Obj18D208 *arg0)
         if (r != 0)
             if (r >= 0)
                 if (r < 3)
-                    AddToDrawList150FD0(1, (void *)func_0018D1E8, arg0, arg0->mField90);
+                    AddToDrawList150FD0(1, (void *)Action18CC70_18D1E8, arg0, arg0->mField90);
     }
 }
 void AI_AttackSpray_Slot5_0018D9B0(Obj18D208 *arg0)
@@ -316,7 +316,7 @@ void AI_AttackSpray_Slot5_0018D9B0(Obj18D208 *arg0)
         if (r != 0)
             if (r >= 0)
                 if (r < 3)
-                    AddToDrawList150FD0(1, (void *)func_0018D990, arg0, arg0->mField90);
+                    AddToDrawList150FD0(1, (void *)Action18D600_18D990, arg0, arg0->mField90);
     }
 }
 
@@ -1075,7 +1075,7 @@ void AI_AttackThrow_Slot5_0018E6E0(void *arg0Void)
                 return;
             if (v0 < 3)
             {
-                AddToDrawList150FD0(8, (void *)func_0018E658, arg0, arg0 + 0xA0);
+                AddToDrawList150FD0(8, (void *)Action18E678_18E658, arg0, arg0 + 0xA0);
             }
         }
     }

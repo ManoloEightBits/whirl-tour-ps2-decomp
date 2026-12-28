@@ -1831,3 +1831,69 @@ extern "C" int func_001C15B0(char *arg0, int *arg1, s8 *arg2, s8 *arg3, s8 *arg4
     return *(int *)(arg0 + 0x124);
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001C25B8: 34 of 170 words, in the first loop: the game loads the character without sign (lbu, sll 24) and shares the constants.
+extern const char data_002A8DA8[3]; // no quote, ', "
+
+struct UnkQuotes1C25B8
+{
+    char m[3];
+};
+
+// Reads the next "name = value" of a text, where the value may be between quotes. Returns where to go on, or 0.
+char *func_001C25B8(char *text, char *name, char *value)
+{
+    char c;
+    char *next = 0;
+    int quote;
+    UnkQuotes1C25B8 quotes;
+    *name = 0;
+    *value = 0;
+    if (*text == 0)
+        goto end;
+    c = *text;
+    if (c == ' ' || c == '\t' || c == '\r' || c == '\n')
+    {
+        do
+        {
+            text++;
+            if (*text == 0)
+                goto end;
+            c = *text;
+        } while (c == ' ' || c == '\t' || c == '\r' || c == '\n');
+    }
+    if (c != 0)
+    {
+        while (*text != 0 && *text != '=' && *text != ' ' && *text != '\t' && *text != '\r' && *text != '\n')
+            *name++ = *text++;
+        *name = 0;
+        if (*text != 0)
+        {
+            quote = 0;
+            quotes = *(const UnkQuotes1C25B8 *)data_002A8DA8;
+            while (*text == '=' || *text == ' ' || *text == '\t' || *text == '\r' || *text == '\n' || ((*text == '\'' || *text == '"') && quote == 0))
+            {
+                if (*text == 0)
+                    goto end;
+                if (*text == '\'')
+                    quote = 1;
+                if (*text == '"')
+                    quote = 2;
+                text++;
+            }
+            if (*text != 0)
+            {
+                while (!((*text == ' ' || *text == '\t' || *text == '\r' || *text == '\n') && quote == 0) && *text != quotes.m[quote] && *text != 0)
+                    *value++ = *text++;
+                *value = 0;
+                if (*text == '\'' || *text == '"')
+                    text++;
+                next = text;
+            }
+        }
+    }
+end:
+    return next;
+}
+#endif

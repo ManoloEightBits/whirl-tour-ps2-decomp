@@ -9,25 +9,25 @@ extern "C" void DrawNodes20815F318__7AI_Boss(AI_Boss *); // 0x0015F318
 void func_0015F3C8(void *); // 0x0015F3C8
 void func_0015F458();       // 0x0015F458
 
-void func_0015E958()
+void Nop15E958()
 {
 }
 
-void func_0015E960()
+void Nop15E960()
 {
 }
 
-void func_0015F2F8(AI_Boss *arg0)
+void ActionDrawNodes15F318_15F2F8(AI_Boss *arg0)
 {
     DrawNodes20815F318__7AI_Boss(arg0);
 }
 
-void func_0015F3A8(void *arg0)
+void Action15F3C8_15F3A8(void *arg0)
 {
     func_0015F3C8(arg0);
 }
 
-void func_0015F438()
+void Action15F458_15F438()
 {
     func_0015F458();
 }
@@ -43,8 +43,8 @@ int Return0_15F578()
 extern "C" void glPushMatrix();               // 0x001A3738
 extern "C" void glPopMatrix();                // 0x001A3808
 extern "C" void glMultMatrixf(const f32 *);   // 0x001A3AB0
-f32 func_00151758(f32 *);                     // 0x00151758
-void func_00151760();                         // 0x00151760
+f32 GetFirstFloat151758(f32 *);                     // 0x00151758
+void Nop151760();                         // 0x00151760
 void SetDiffuseLights151768();                         // 0x00151768
 void SetLightsScaled1517C0(f32);                      // 0x001517C0
 void DrawAnimModel119560(void *, int, int);        // 0x00119560
@@ -68,8 +68,8 @@ void func_0015F3C8(void *arg0)
     glPushMatrix();
     glMultMatrixf(obj->mMatB0);
     glMultMatrixf(obj->mMatF0);
-    func_00151760();
-    SetLightsScaled1517C0(func_00151758(obj->mPtr210));
+    Nop151760();
+    SetLightsScaled1517C0(GetFirstFloat151758(obj->mPtr210));
     DrawAnimModel119560(obj->mField15C, obj->mField18, 1);
     SetDiffuseLights151768();
     glPopMatrix();
@@ -183,7 +183,7 @@ void ResolveArr20015F5F0(AI_Vehicle *arg0, UnkObj15F5F0 *arg1)
 extern "C" {
 void *func_001BD558__Fii(int, int);
 void *FindPickupDef__FPCc(const char *);
-void func_0014FB08__FP6EnvObjP9UnkObjDefi(void *, void *, int);
+void InitEnvObjWithDef14FB08__FP6EnvObjP9UnkObjDefi(void *, void *, int);
 f32 Sin1B1910__Ff(f32);
 f32 Cos1B19E8__Ff(f32);
 int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(void *, int, void *, int);
@@ -202,7 +202,7 @@ char *CreateBossObject15F6F0(int arg0, int *arg1, f32 arg2)
     if (obj != 0)
     {
         void *def = FindPickupDef__FPCc("objboss");
-        func_0014FB08__FP6EnvObjP9UnkObjDefi(obj, def, 0);
+        InitEnvObjWithDef14FB08__FP6EnvObjP9UnkObjDefi(obj, def, 0);
         f32 half = arg2 * 0.5f;
         Vec4f q;
         f32 s = Sin1B1910__Ff(half);
@@ -575,7 +575,7 @@ set_flag:
 
 struct UnkNode;
 void ResetNode194F90(UnkNode *);
-void func_00126708(void *, int);
+void StepGlobalSequence126708(void *, int);
 
 #ifdef NON_MATCHING
 // 61/74 diffs: $s0/$s1/$s2 register allocation swap
@@ -600,7 +600,7 @@ void func_0015D4D8(void *arg0, f32 fparg0)
         s2[10] = 1.0f;
     } while (0);
     *(int *)(p + 0x20) |= 0x20000001;
-    func_00126708((void *)0xCF167BED, 0);
+    StepGlobalSequence126708((void *)0xCF167BED, 0);
 }
 #endif
 
@@ -699,7 +699,7 @@ void func_0015CA30(char *arg0)
 
 void func_00119350(int, f32 *, f32 *, int);
 void Mat4x4TransformPoint1B3928(void *, f32 *, f32 *);
-void func_001988E0(int, f32 *, f32 *, f32);
+void PlaceShadowCamera1988E0(int, f32 *, f32 *, f32);
 
 void func_0015F4D0(char *arg0)
 {
@@ -712,7 +712,7 @@ void func_0015F4D0(char *arg0)
     sp0[0] = sp10[0];
     sp0[2] = sp10[2];
     sp0[1] = sp10[1] + 3000.0f;
-    func_001988E0(*(int *)(arg0 + 0x20C), sp0, sp10, sp30 + 0.8f);
+    PlaceShadowCamera1988E0(*(int *)(arg0 + 0x20C), sp0, sp10, sp30 + 0.8f);
 }
 
 void *GetTargetInfo15EA30(char *arg0)

@@ -435,7 +435,7 @@ int UpdateDialog130760(void *arg0Void, FEPad *arg1Void, int arg2)
 struct UnkObj12F2A8;
 struct Player
 {
-    int func_00123208(); // 0x00123208
+    int SelectNodeOfField28_123208(); // 0x00123208
 };
 
 const char *GetCharacterName155EF0(int); // 0x00155EF0
@@ -480,7 +480,7 @@ void func_001311B0(char *arg0, int arg1)
             {
                 AddPlayer12F2A8(*(UnkObj12F2A8 **)(arg0 + 0x14), (int)pl, 0);
                 func_00122EC8(pl);
-                func_001982D0(*(int *)(p8 + 0x1C), pl->func_00123208());
+                func_001982D0(*(int *)(p8 + 0x1C), pl->SelectNodeOfField28_123208());
             }
         }
     }
@@ -697,7 +697,7 @@ const char *GetText151D40__FUs(int);
 void Method187AA0__12UnkObj1879D0i(void *, int);
 void SetLevelBit1553E0__Fi(int);
 void SetLevelFlag155368__Fv();
-void func_00126708__FPvi(int, int);
+void StepGlobalSequence126708__FPvi(int, int);
 void func_00152C28__Fi(int);
 int func_00152DA8(char *, char *);
 void func_00153810__Fii(int, int);
@@ -977,7 +977,7 @@ void UpdateGameGoals131A30(UnkGame131A30 *arg0, char *arg1)
         if (arg0->mKeysFC >= 2 && GetLevelFlag1553C0__Fv() == 0)
         {
             SetLevelFlag155368__Fv();
-            func_00126708__FPvi(0xC6584991, 0);
+            StepGlobalSequence126708__FPvi(0xC6584991, 0);
         }
         if (arg0->mKeysFC >= 2 && GetGoalDone155070__Fii(4, Ctx131A30()->mLevel14) == 0)
         {
@@ -1218,7 +1218,7 @@ int func_0012F1B8__FPvi(void *, int);
 int GetSubField1813FDD0__FP12UnkObj13FEB8(int);
 void TestSphereAgainstPlanes13FD80__FiPf(int, void *);
 void *GetScooterPtr78__6Player(void *);
-int func_00123208__6Player(void *);
+int SelectNodeOfField28_123208__6Player(void *);
 void func_001982D0__Fii(UnkScene131490 *, int);
 void SetViewport19AE48__Fiiiii(UnkScene131490 *, int, int, int, int);
 void func_0012F120__FP13UnkList12F120(void *);
@@ -1237,7 +1237,7 @@ void Action17E490__6Player(void *);
 void AddFlags12F190__12UnkObj12F188i(void *, int);
 void RemoveFlags12F1A0__12UnkObj12F188i(void *, int);
 UnkElem102D68 *func_00106F28__FP14UnkAgent106F28PfT1PcN33P5Vec3ffiiPi(void *, int *, int, int *, int *, int *, char *, char *, f32, int, void *, char *);
-void func_001B61D8__FP9Obj1B61D8PCcii(void *, const char *, void *, void *);
+void AddNamedPair1B61D8__FP9Obj1B61D8PCcii(void *, const char *, void *, void *);
 void func_0010C108__FiPCcPv();
 }
 
@@ -1292,7 +1292,7 @@ void CreateAIScooterRider130D98(UnkObj131490 *game, int index)
                         {
                             func_00102D68((UnkObj102D68 *)game->mAgents0C, agent, 2);
                             AddPlayer12F2A8((UnkObj12F2A8 *)game->mPlayers14, *(int *)((char *)agent + 0x110), 1);
-                            func_001B61D8__FP9Obj1B61D8PCcii(game->mLevel08->mTasks20, "aiusepath", (void *)func_0010C108__FiPCcPv, agent);
+                            AddNamedPair1B61D8__FP9Obj1B61D8PCcii(game->mLevel08->mTasks20, "aiusepath", (void *)func_0010C108__FiPCcPv, agent);
                         }
                     }
                 }
@@ -1357,7 +1357,7 @@ void func_00131490(UnkObj131490 *game, int width, int height)
             }
             else
             {
-                func_001982D0__Fii(level->mScene1C, func_00123208__6Player(player));
+                func_001982D0__Fii(level->mScene1C, SelectNodeOfField28_123208__6Player(player));
             }
             int row = cell / columns + 1;
             SetViewport19AE48__Fiiiii(level->mScene1C, stepX * (cell % columns), stepY * (rows - row), w, h);
@@ -1422,16 +1422,16 @@ void func_00131778(UnkObj131490 *game)
             Action17E490__6Player(GetPlayer12F248__12UnkObj12F248i(game->mPlayers14, i));
     }
     if (GetLevelFlag1553C0__Fv() != 0)
-        func_00126708__FPvi(0x92BC6117, 0);
+        StepGlobalSequence126708__FPvi(0x92BC6117, 0);
     if (GetGoalDone155070__Fii(5, gGameCtx262250->mLevel14) != 0)
-        func_00126708__FPvi(0xE18F5057, 0);
+        StepGlobalSequence126708__FPvi(0xE18F5057, 0);
     if (GetGoalDone155070__Fii(1, gGameCtx262250->mLevel14) != 0)
-        func_00126708__FPvi(0xEE7B45FF, 0);
+        StepGlobalSequence126708__FPvi(0xEE7B45FF, 0);
     int ids[5] = { 0x0DF0F2AF, 0xB03A9E61, 0x6DAC47E4, 0x10DF41BC, 0xCD499839 };
     for (int i = 0; i < 5; i++)
     {
         if (GetLevelBit155438__Fi(i) != 0)
-            func_00126708__FPvi(ids[i], 0);
+            StepGlobalSequence126708__FPvi(ids[i], 0);
     }
     if (func_00155768__Fv() != 0)
         func_001BDE60__FPvf(game->mClock20, func_00153960());
@@ -1504,7 +1504,7 @@ void FESub08::Method1306B0()
     SetTime1306B0(this, 0, key);
 }
 
-void func_001306E8(FESub08 *arg0)
+void SetTrack5TimeToOne1306E8(FESub08 *arg0)
 {
     TimeKey1306B0 key;
     key.m04 = 0;

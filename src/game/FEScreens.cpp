@@ -29,7 +29,7 @@ void PlaySoundCRC141520(u32 crc);
 void DrawBegin19A640();
 void DrawEnd19A6B0();
 void func_00158330(void *, int);
-int func_001586D0(void *);
+int TrySetState1_1586D0(void *);
 int StartSaveRequest158790(void *, int, int, int, int);
 int IsIdle158860(void *);
 int func_001433F8(void *);
@@ -133,7 +133,7 @@ void FEMcScreen::VirtSlot2(f32 dt)
     switch (mState168)
     {
     case 100:
-        if (func_001586D0(mMc16C))
+        if (TrySetState1_1586D0(mMc16C))
             AdvanceState168();
         break;
     case 200:

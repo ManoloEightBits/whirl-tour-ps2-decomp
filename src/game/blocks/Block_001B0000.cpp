@@ -29,7 +29,7 @@ void ActionMemFree1B0F70(void *arg0)
     MemFree1BD978(arg0);
 }
 
-int func_001B1038(int arg0)
+int GetTableSize8_1B1038(int arg0)
 {
     return (arg0 * 8) + 0x38;
 }
@@ -229,7 +229,7 @@ void SumDurations1B0EB8(UnkObj1B0EB8 *arg0)
     }
 }
 
-int func_001B29A0(int arg0, int arg1)
+int GetElemAddr10_1B29A0(int arg0, int arg1)
 {
     int a = arg1 * 0x10 + 4;
     return arg0 + a;
@@ -1063,7 +1063,7 @@ void MatInverseAffine1B3218(Mat4x4f *dst, const Mat4x4f *src)
     dst->row[3].w = 1.0f;
 }
 
-void func_001B0DC8(char *arg0, char *arg1)
+void SetWordOffset5C_1B0DC8(char *arg0, char *arg1)
 {
     char *p = arg1 - 0x60;
     *(int *)(arg0 + 0x5C) = (int *)p - (int *)arg0;
@@ -1533,7 +1533,7 @@ static inline f32 Dot1B1F18(const Vec3f *a, const Vec3f *b)
 
 // Meant to tell where a ray enters a box with any rotation, or leaves it when it starts inside, and 0 when it misses.
 // The game starts the two limits the wrong way round (1e6 and -1e6), so any side the ray is not parallel to gives 0.
-f32 func_001B1F18(UnkBox1B1F18 *box, UnkRay1B1F18 *ray)
+f32 RayEntersBox1B1F18(UnkBox1B1F18 *box, UnkRay1B1F18 *ray)
 {
     f32 enter = 1000000.0f;
     f32 leave = -1000000.0f;
@@ -1577,7 +1577,7 @@ struct UnkMat1B2C20
 };
 
 // The rotation of a matrix of three by three as a quaternion.
-void func_001B2C20(Vec4f *out, void *matrix)
+void Mat3x3ToQuat1B2C20(Vec4f *out, void *matrix)
 {
     UnkMat1B2C20 *mat = (UnkMat1B2C20 *)matrix;
     f32 *m = (f32 *)matrix;

@@ -11,7 +11,7 @@ void func_00197BC8(int);                               // 0x00197BC8
 void func_001982D0(int, int);                          // 0x001982D0
 void SceneEntryInit198628(int, int, int, int);                // 0x00198628
 void func_00198E08(int, int, int, int, int, int, int); // 0x00198E08
-void func_00199738();                                  // 0x00199738
+void Nop199738();                                  // 0x00199738
 void ListAddTail1BD240(int);                               // 0x001BD240
 void ListRemove1BD360(void *);                            // 0x001BD360
 int MemAlloc1BD958(int);                                // 0x001BD958
@@ -58,39 +58,39 @@ int CreateSceneEntry198578(int arg0, int arg1, int arg2)
 }
 
 void SelectDrawMode1A3410(int); // 0x001A3410
-int func_00198D00(int);  // 0x00198D00
-int func_00198D08(int);  // 0x00198D08
+int GetPtr0_198D00(int);  // 0x00198D00
+int GetPtr40_198D08(int);  // 0x00198D08
 
 void PushViewMatrices198BE8(void *arg0)
 {
     glMatrixMode(GL_PROJECTION);
     glPushMatrix();
-    glLoadMatrixf((const f32 *)func_00198D08((int)arg0));
+    glLoadMatrixf((const f32 *)GetPtr40_198D08((int)arg0));
     glMatrixMode(GL_MODELVIEW);
     glPushMatrix();
-    glLoadMatrixf((const f32 *)func_00198D00((int)arg0));
+    glLoadMatrixf((const f32 *)GetPtr0_198D00((int)arg0));
     glClear(GL_COLOR_BUFFER_BIT);
     SelectDrawMode1A3410(1);
     glEnable(GL_POLYGON_OFFSET_FILL);
     glPolygonOffset(1.0f, 4.0f);
 }
 
-int func_00198D00(int arg0)
+int GetPtr0_198D00(int arg0)
 {
     return arg0;
 }
 
-int func_00198D08(int arg0)
+int GetPtr40_198D08(int arg0)
 {
     return arg0 + 0x40;
 }
 
-int func_00198D10(int arg0)
+int GetPtr80_198D10(int arg0)
 {
     return arg0 + 0x80;
 }
 
-int func_00198D18(int arg0)
+int GetPtrC0_198D18(int arg0)
 {
     return arg0 + 0xC0;
 }
@@ -114,14 +114,14 @@ void ActionMemFree198DE8(void *arg0)
 
 void func_001990C8()
 {
-    func_00199738();
+    Nop199738();
 }
 
-void func_00199738()
+void Nop199738()
 {
 }
 
-void func_0019A610()
+void Nop19A610()
 {
 }
 
@@ -429,7 +429,7 @@ extern f32 data_002659E4;
 extern int data_002659D0;
 extern int data_002B2528;
 
-int func_00198D28()
+int GetGlobal2659D0_198D28()
 {
     return data_002659D0;
 }
@@ -440,22 +440,22 @@ void SetTwoFloats2659E0199458(f32 fparg0, f32 fparg1)
     data_002659E4 = fparg1;
 }
 
-void func_00199490(f32 fparg0)
+void SetGlobal2659E0_199490(f32 fparg0)
 {
     data_002659E0 = fparg0;
 }
 
-void func_001994A0(f32 fparg0)
+void SetGlobal2659E4_1994A0(f32 fparg0)
 {
     data_002659E4 = fparg0;
 }
 
-f32 func_001994B0()
+f32 GetGlobal2659E0_1994B0()
 {
     return data_002659E0;
 }
 
-f32 func_001994C0()
+f32 GetGlobal2659E4_1994C0()
 {
     return data_002659E4;
 }
@@ -826,7 +826,7 @@ struct UnkVec19A2E8
 
 // 0x0019A2E8: out[i] = scale[i] * ((v[i].x + add) * v[i].y + v[i].z), clamped to 0..1. The bc1f at +0x040 skips the
 // mtc1 delay nop because the retail assembler puts it before the label (verify.mtc1_pair_nops).
-void func_0019A2E8(int count, UnkVec19A2E8 *v, f32 *scale, f32 *out, f32 add)
+void EvalClampedQuadratics19A2E8(int count, UnkVec19A2E8 *v, f32 *scale, f32 *out, f32 add)
 {
     while (count-- != 0)
     {
@@ -890,7 +890,7 @@ extern int data_002659D0;
 extern int data_002B2500[];
 extern "C" {
 void *func_001BD558(int, int);
-void func_001988E0(UnkObj1987B0 *, Vec3f *, Vec3f *, f32);
+void PlaceShadowCamera1988E0(UnkObj1987B0 *, Vec3f *, Vec3f *, f32);
 }
 void MemFree1BD978(void *);
 
@@ -912,7 +912,7 @@ UnkObj1987B0 *func_001987B0()
         v2.x = 3000.0f;
         *(int *)&v2.y = 0;
         *(int *)&v2.z = 0;
-        func_001988E0(obj, p1, &v2, 1.0f);
+        PlaceShadowCamera1988E0(obj, p1, &v2, 1.0f);
         obj->mField14C = 0;
         void *buf = func_001BD558(0x10000, 4);
         obj->mField14C = obj;
@@ -2569,7 +2569,7 @@ void InitRingBuffer1996F8(u32 arg0, u32 arg1)
     data_00265CE8.mFieldC = arg0;
     data_00265CE8.mField10 = (void *)ResetCursor199D60__12UnkObj199C88;
     data_00265CE8.mField14 = 0;
-    func_00199738();
+    Nop199738();
 }
 
 void func_00199578(int count, int alignBits, void **outA, void **outB, void **outC, void **outD)
@@ -3157,3 +3157,91 @@ void func_0019A7A8(int arg0)
     glDisable(0xB50);
 }
 #endif
+
+extern "C" {
+void func_00191E60__Fifff(void *, f32, f32, f32);
+void func_00191F80__FPvP7Mat4x4fT1(void *, void *, void *);
+void func_00191FD0__FPvP7Mat4x4f(void *, void *);
+void Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(void *, void *, void *);
+f32 func_00247260__Ff(f32);
+void func_001B51C8(void *, void *, f32, f32, f32);
+}
+f32 Asin1B18B8(f32);
+
+struct UnkCam1988E0
+{
+    int mKind00;
+    Vec3f mPos04;
+    Vec3f mTarget10;
+    f32 m1C;
+    f32 m20;
+    f32 m24;
+    f32 m28;
+    f32 mNear2C;
+    f32 mFar30;
+    f32 mFov34;
+    f32 mAspect38;
+};
+
+struct UnkLight1988E0
+{
+    char mView00[0x40];
+    char mProjection40[0x40];
+    char mTexture80[0x40];
+    char mPlanesC0[0x8C];
+    void *m14C;
+    f32 mRadius150;
+};
+
+static inline void CopyVec1988E0(Vec3f *out, const Vec3f *v)
+{
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+    out->Set(x, y, z);
+}
+
+// Places the camera of a shadow: at `from`, looking at `at`, as wide as a ball of that radius; and works out its matrices.
+void PlaceShadowCamera1988E0(UnkObj1987B0 *arg0Obj, Vec3f *at, Vec3f *from, f32 radius)
+{
+    UnkLight1988E0 *arg0 = (UnkLight1988E0 *)arg0Obj;
+    UnkCam1988E0 cam;
+    char look[0x40];
+    char both[0x40];
+    f32 bias[16];
+    f32 r;
+    f32 dist;
+    f32 depth;
+    f32 angle;
+    f32 near;
+    f32 far;
+    Vec3f d;
+    arg0->mRadius150 = radius;
+    r = radius < 10.0f ? radius : 10.0f;
+    d.Set(from->x - at->x, from->y - at->y, from->z - at->z);
+    dist = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+    angle = 2.0f * Asin1B18B8(r / dist);
+    depth = radius * 10.0f;
+    near = dist - depth;
+    far = dist + depth;
+    func_00191E60__Fifff(&cam, 0.0f, 0.0f, 0.0f);
+    do { cam.mNear2C = near; cam.mFar30 = far; } while (0);
+    do { cam.mKind00 = 2; } while (0);
+    CopyVec1988E0(&cam.mPos04, from);
+    CopyVec1988E0(&cam.mTarget10, at);
+    do { cam.mAspect38 = 1.0f; } while (0);
+    do { cam.mFov34 = angle * 57.295776f; } while (0);
+    func_00191F80__FPvP7Mat4x4fT1(&cam, arg0->mView00, look);
+    func_00191FD0__FPvP7Mat4x4f(&cam, arg0->mProjection40);
+    Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(both, arg0->mView00, arg0->mProjection40);
+    f32 *m = bias;
+    do { m[0] = 0.5f; m[1] = 0.0f; m[2] = 0.0f; m[3] = 0.0f; } while (0);
+    do { m[4] = 0.0f; m[5] = -0.5f; m[6] = 0.0f; m[7] = 0.0f; } while (0);
+    do { m[8] = 0.0f; m[9] = 0.0f; m[10] = 1.0f; m[11] = 0.0f; } while (0);
+    do { m[12] = 0.5f; m[13] = 0.5f; m[14] = 0.0f; m[15] = 1.0f; } while (0);
+    Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(arg0->mTexture80, both, bias);
+    far = near + 300.0f;
+    f32 w = far * func_00247260__Ff(cam.mFov34 * cam.mAspect38 * 0.008726647f);
+    f32 h = far * func_00247260__Ff(cam.mFov34 * 0.008726647f);
+    func_001B51C8(arg0->mPlanesC0, look, far, w, h);
+}

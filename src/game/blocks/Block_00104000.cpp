@@ -212,8 +212,8 @@ struct UnkObj105F18
     f32 *mField19C;        // 0x19C
 };
 
-f32 func_00151758(f32 *);                      // 0x00151758
-void func_00151760();                          // 0x00151760
+f32 GetFirstFloat151758(f32 *);                      // 0x00151758
+void Nop151760();                          // 0x00151760
 void SetDiffuseLights151768();                 // 0x00151768
 void SetLightsScaled1517C0(f32);                       // 0x001517C0
 void DrawAnimModel119560(void *, int, int);    // 0x00119560
@@ -247,8 +247,8 @@ void DrawBlendedSquareAndModel105F18(UnkObj105F18 *arg0)
     glDisable(GL_TEXTURE_2D);
     glDepthMask(1);
     glDisable(GL_BLEND);
-    func_00151760();
-    SetLightsScaled1517C0(func_00151758(arg0->mField19C));
+    Nop151760();
+    SetLightsScaled1517C0(GetFirstFloat151758(arg0->mField19C));
     DrawAnimModel119560(arg0->mModel13C, arg0->mField18, 1);
     SetDiffuseLights151768();
     glPopMatrix();
@@ -427,7 +427,7 @@ void func_00105C90(char *arg0, f32 dt)
     SetPos0C__10IP_PosCtrlPC5Vec3f(*(void **)(arg0 + 0x158), &sp0);
 }
 
-f32 func_00106CC0(void *arg0Void, f32 fparg0)
+f32 SubtractFromField130_106CC0(void *arg0Void, f32 fparg0)
 {
     char *arg0 = (char *)arg0Void;
     f32 f0 = *(f32 *)(arg0 + 0x130) - fparg0;

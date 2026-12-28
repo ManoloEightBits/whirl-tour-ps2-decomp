@@ -9,7 +9,7 @@
 void func_001974D8();       // 0x001974D8
 void MemFree1BD978(void *); // 0x001BD978
 
-void func_001957F0()
+void Action1974D8_1957F0()
 {
     func_001974D8();
 }
@@ -19,19 +19,19 @@ void ActionMemFree195A10(void *arg0)
     MemFree1BD978(arg0);
 }
 
-void func_00196160()
+void Nop196160()
 {
 }
 
-void func_001961B0()
+void Nop1961B0()
 {
 }
 
-void func_001962C8()
+void Nop1962C8()
 {
 }
 
-void func_001962D0()
+void Nop1962D0()
 {
 }
 
@@ -40,7 +40,7 @@ void ActionMemFree196410(void *arg0)
     MemFree1BD978(arg0);
 }
 
-void func_001965B0()
+void Nop1965B0()
 {
 }
 
@@ -1900,7 +1900,7 @@ struct UnkTriangle196850
     u16 mNeighbours06[3];
 };
 
-extern "C" void func_00196660(int); // 0x00196660
+extern "C" void LinkTriangleNeighbours196660(int); // 0x00196660
 
 static inline int IsSamePoint196850(const Vec3f *a, const Vec3f *b)
 {
@@ -1947,7 +1947,7 @@ void *BuildTriangleList196850(UnkObj195C78 *model)
                 triangle->mNeighbours06[1] = triangle->mNeighbours06[0] = triangle->mNeighbours06[2] = 0x7FFF;
             }
         }
-        func_00196660(list);
+        LinkTriangleNeighbours196660(list);
     }
     return (void *)list;
 }
@@ -2125,7 +2125,7 @@ int ReadInt4_1C3120__FPcT0PiN32(void *, const char *, int *, int *, int *, int *
 void ReadString1C2C78__9UnkParserPCcPc(void *, const char *, char *);
 void SkipKeyword1C2C10__9UnkParser(void *);
 void func_00194D20__FP12UnkObj194D20(void *);
-void func_0019A2E8__FiP12UnkVec19A2E8PfT2f(int, f32 *, void *, void *, f32);
+void EvalClampedQuadratics19A2E8__FiP12UnkVec19A2E8PfT2f(int, f32 *, void *, void *, f32);
 void *memset(void *, int, unsigned int);
 int strcmp(const char *, const char *);
 extern char data_00265620[];
@@ -2284,7 +2284,7 @@ extern "C" void ParseAreaFountain1945A8(char *arg0, char *arg1, char *name)
             ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_002A5BA8, &pts[3], &pts[4], &pts[5]);
             ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_002A5BB8, &pts[6], &pts[7], &pts[8]);
             ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_002A5BC8, &pts[9], &pts[10], &pts[11]);
-            func_0019A2E8__FiP12UnkVec19A2E8PfT2f(4, pts, colors, arg1 + colorIdx * 0x14 + 0x54, 1.0f);
+            EvalClampedQuadratics19A2E8__FiP12UnkVec19A2E8PfT2f(4, pts, colors, arg1 + colorIdx * 0x14 + 0x54, 1.0f);
             *(f32 *)(arg1 + colorIdx * 0x14 + 0x64) = 1.0f;
             break;
         }
@@ -2372,4 +2372,58 @@ void InitSceneNodeAt1973A0(void *arg0Void, f32 x, f32 y, f32 z)
     do { arg0->mField0D = 0; } while (0);
     do { arg0->mField0E = 0; } while (0);
     do { arg0->mField0F = 0; } while (0);
+}
+
+struct UnkFaces196660
+{
+    u16 mField00;
+    u16 mCount02;
+};
+
+// The two corners of each side of a triangle.
+extern u16 data_002A5D30[6];
+
+static inline u16 GetEdgeVertex196660(int i)
+{
+    return data_002A5D30[i];
+}
+
+// Finds, for each side of each triangle, the other triangle that shares it.
+extern "C" void LinkTriangleNeighbours196660(int arg0)
+{
+    UnkFaces196660 *faces = (UnkFaces196660 *)arg0;
+    for (u32 i = 0; i < faces->mCount02; i++)
+    {
+        UnkTriangle196850 *face = (UnkTriangle196850 *)GetElemAddr196618((int)faces, i);
+        for (u32 side = 0; side < 3; side++)
+        {
+            if (face->mNeighbours06[side] == 0x7FFF)
+            {
+                u16 a = face->mVertices00[GetEdgeVertex196660(side * 2)];
+                u16 b = face->mVertices00[GetEdgeVertex196660(side * 2 + 1)];
+                for (u32 j = 0; j < faces->mCount02; j++)
+                {
+                    if (j != i)
+                    {
+                        for (u32 k = 0; k < 3; k++)
+                        {
+                            UnkTriangle196850 *other = (UnkTriangle196850 *)GetElemAddr196618((int)faces, j);
+                            if (other->mNeighbours06[k] == 0x7FFF)
+                            {
+                                u16 c = other->mVertices00[GetEdgeVertex196660(k * 2)];
+                                u16 d = other->mVertices00[GetEdgeVertex196660(k * 2 + 1)];
+                                if ((a == c || a == d) && (b == c || b == d))
+                                {
+                                    face->mNeighbours06[side] = j;
+                                    other->mNeighbours06[k] = i;
+                                    j = faces->mCount02;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

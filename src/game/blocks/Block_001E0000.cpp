@@ -476,7 +476,7 @@ void ClearListMarks1E4A68(void *self, UnkList1E4A68 *l)
 
 extern "C" {
 void LimitContacts1DF0C8(void *, void *);
-void func_001DF588(void *, int);
+void SharePushOfContacts1DF588(void *, int);
 }
 
 struct UnkCore1E1B98
@@ -512,7 +512,7 @@ void func_001E1B98(UnkObj1E1B98 *arg0, void *arg1)
         c->mField20--;
         if (c->mField20 == 0)
         {
-            func_001DF588(c, arg0->mField04->mFieldA0);
+            SharePushOfContacts1DF588(c, arg0->mField04->mFieldA0);
             c->mField20 = 5;
         }
     }
@@ -583,7 +583,7 @@ void func_001E19D8(char *arg0)
             *(int *)(s0 + 0x20) = v;
             if (v == 0)
             {
-                func_001DF588(s0, *(int *)(*(char **)(arg0 + 4) + 0xA0));
+                SharePushOfContacts1DF588(s0, *(int *)(*(char **)(arg0 + 4) + 0xA0));
                 *(int *)(s0 + 0x20) = 5;
             }
             i--;

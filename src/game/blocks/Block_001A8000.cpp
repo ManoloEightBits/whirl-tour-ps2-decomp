@@ -17,7 +17,7 @@ int func_001AB370()
     return 0;
 }
 
-void func_001ABD60()
+void Action1A6780_1ABD60()
 {
     func_001A6780();
 }
@@ -182,7 +182,7 @@ extern const char data_002A75E0[];
 
 
 extern int data_002794E0[];
-void func_001AAC90(int arg0, int arg1)
+void SetTable2794E0_1AAC90(int arg0, int arg1)
 {
     data_002794E0[arg0] = arg1;
 }
@@ -198,7 +198,7 @@ struct Obj1AA0A0
     int mField08;
     int mField0C;
 };
-void func_001AA0A0(Obj1AA0A0 *arg0)
+void GetGlobals2791FC_1AA0A0(Obj1AA0A0 *arg0)
 {
     arg0->mField00 = data_002791FC;
     arg0->mField04 = data_00279200;
@@ -206,7 +206,7 @@ void func_001AA0A0(Obj1AA0A0 *arg0)
     arg0->mField0C = data_00279208;
 }
 extern unsigned char data_00279240[];
-int func_001A9738(unsigned arg0)
+int GetSoundTable279240_1A9738(unsigned arg0)
 {
     if (arg0 < 0x30) {
         unsigned t = data_00279240[arg0];
@@ -243,11 +243,11 @@ int IsSifDmaPending1AB928()
 
 extern int data_0027B410;
 extern int data_0027AA40;
-void func_001ABD60(); // 0x001ABD60
+void Action1A6780_1ABD60(); // 0x001ABD60
 int sceSifCallRpc(void *, int, int, int, int, void *, int, void (*)(), int);
 int CallSoundRpc1A8798(int arg0, int arg1, int arg2)
 {
-    sceSifCallRpc(&data_0027B410, arg0, arg2, arg1, 0x800, &data_0027AA40, 0x800, func_001ABD60, 0);
+    sceSifCallRpc(&data_0027B410, arg0, arg2, arg1, 0x800, &data_0027AA40, 0x800, Action1A6780_1ABD60, 0);
     return 0;
 }
 
@@ -408,7 +408,7 @@ extern const char data_002A7990[];
 extern const char data_002A7948[];
 extern const char data_002A7968[];
 
-int func_001A87E8(unsigned int arg0)
+int GetSoundTable279270_1A87E8(unsigned int arg0)
 {
     if (arg0 >= 0x30)
         return -1;
@@ -1194,7 +1194,7 @@ int SOUND_TransferDataToIOP(int arg0, int arg1, int arg2, unsigned int arg3)
     return 0;
 }
 
-int func_001A9738(unsigned int);
+int GetSoundTable279240_1A9738(unsigned int);
 extern unsigned char data_00279240[];
 
 int SOUND_StopStream1A6558(int arg0)
@@ -1204,7 +1204,7 @@ int SOUND_StopStream1A6558(int arg0)
     if (arg0 >= 0x40)
     {
         arg0 -= 0x40;
-        int channel = func_001A9738(arg0);
+        int channel = GetSoundTable279240_1A9738(arg0);
         if (channel > 0)
         {
             data_00279240[arg0] = 0xFF;
@@ -1399,7 +1399,7 @@ int SOUND_GetStatus1A7018(int arg0)
         }
         data_00279218 = 0;
         data_00279A40[0] = data_002795B8;
-        sceSifCallRpc((UnkObj23BD30 *)&data_0027B410, 0, arg0, data_00279A40, 0x800, &data_0027AA40, 0x800, func_001ABD60, 0);
+        sceSifCallRpc((UnkObj23BD30 *)&data_0027B410, 0, arg0, data_00279A40, 0x800, &data_0027AA40, 0x800, Action1A6780_1ABD60, 0);
         data_002795B8 = 0;
         int ret = data_002791C0;
         data_002791C0 = 0;
@@ -1426,7 +1426,7 @@ void func_001AAD38(unsigned int arg0, s16 arg1, s16 arg2)
     data_0027B43C = func_001AAE08(data_002795A8[idx], data_00279480[arg0]);
 }
 
-void func_001AAC90(int, int);
+void SetTable2794E0_1AAC90(int, int);
 
 #ifdef NON_MATCHING
 // 0x001A5D88: 58/114 diffs — arg1 masking and register allocation.
@@ -1437,7 +1437,7 @@ int SOUND_PlaySFX1A5D88(int arg0, unsigned int arg1, int arg2, int arg3, int arg
         return -1;
     int val = arg5 + (arg6 << 8);
     do { data_00279270[idx] = 3; } while (0);
-    func_001AAC90(idx, arg1 & 0xFFFF0000);
+    SetTable2794E0_1AAC90(idx, arg1 & 0xFFFF0000);
     func_001AAD38(idx, arg2, arg3);
     StartCmdInl(0);
     SOUND_PUSH(arg0);
@@ -1462,7 +1462,7 @@ int SOUND_PlaySFX1A5F50(int arg0, unsigned int arg1, int arg2, int arg3, int arg
         return -2;
     int val = arg5 + (arg6 << 8);
     data_00279270[idx] = 3;
-    func_001AAC90(idx, arg1 & 0xFFFF0000);
+    SetTable2794E0_1AAC90(idx, arg1 & 0xFFFF0000);
     func_001AAD38(idx, arg2, arg3);
     StartCmdInl(0x39);
     SOUND_PUSH(arg0);
@@ -1554,7 +1554,7 @@ void SOUND_SetStreamChild_Int(unsigned int arg0, unsigned int arg1, unsigned int
         return;
     }
     data_00279270[idx] = 3;
-    func_001AAC90(idx, hi);
+    SetTable2794E0_1AAC90(idx, hi);
     func_001AAD38(idx, arg4, arg5);
     StartCmdInl(0x2C);
     SOUND_PUSH((arg0 << 8) | arg1);
@@ -1728,7 +1728,7 @@ int SOUND_PlayStream(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
     if ((unsigned int)arg6 < 2U)
     {
         data_00279270[idx] = 3;
-        func_001AAC90(idx, hi);
+        SetTable2794E0_1AAC90(idx, hi);
         func_001AAD38(idx, arg3, arg4);
         arg3 = data_0027B438;
         arg4 = data_0027B43C;

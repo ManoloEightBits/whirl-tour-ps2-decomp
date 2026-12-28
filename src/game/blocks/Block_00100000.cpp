@@ -6,7 +6,7 @@
 // literals, variables are data_<addr> in config/symbols.txt.
 
 void PushInt103068(int, int); // 0x00103068
-void func_00103198(int);      // 0x00103198
+void DamageBosses103198(int);      // 0x00103198
 extern int data_00259540;
 
 struct UnkNode;
@@ -366,11 +366,11 @@ void Action103198()
 {
     if (data_00259540 != 0)
     {
-        func_00103198(data_00259540);
+        DamageBosses103198(data_00259540);
     }
 }
 
-void func_00103198(UnkObj103198 *arg0)
+void DamageBosses103198(UnkObj103198 *arg0)
 {
     int i = 0;
     int n = arg0->mArr04->GetCount();
@@ -721,7 +721,7 @@ void ClearElemsFlag20102F58(UnkObj102EE8 *arg0)
     }
 }
 void PlaceOnTrack10D868(void *);
-void func_00102FC8(UnkObj102EE8 *arg0)
+void PlaceType4OnTracks102FC8(UnkObj102EE8 *arg0)
 {
     for (int i = 0; i < arg0->mArr04->GetCount(); i++)
     {
@@ -829,7 +829,7 @@ extern "C" int GetThreadId();                          // 0x00239850
 extern "C" int ChangeThreadPriority(int, int);         // 0x002397F0
 int func_001C1B50(UnkObj1C1B50 *, int, int, int);      // 0x001C1B50: opens a controller port
 int GetVideoModeField14150A90();                                   // 0x00150A90
-void func_001A4D78(int, int, int);                     // 0x001A4D78
+void InitGraphicsAndGL1A4D78(int, int, int);                     // 0x001A4D78
 void *CreateSoundTask142C78(int, int, int);                    // 0x00142C78
 void func_00129DB0();                                  // 0x00129DB0
 extern int data_00258F2C;                              // 0x00258F2C
@@ -847,7 +847,7 @@ void InitSystem1009B8(int arg0, int arg1, f32 width, f32 height)
     data_00258F30 = 0x11940000;
     for (int i = 0; i < 4; i++)
         func_001C1B50(&data_00258F40[i], i, 0, 0x20);
-    func_001A4D78(GetVideoModeField14150A90(), FloatToInt(width), FloatToInt(height));
+    InitGraphicsAndGL1A4D78(GetVideoModeField14150A90(), FloatToInt(width), FloatToInt(height));
     CreateSoundTask142C78(arg0, arg1, data_00258F2C);
 }
 
@@ -1070,7 +1070,7 @@ int __10IP_RotCtrlP10UnkCtrlObjf(void *, char *, f32);
 void func_001F3620__FP22IVP_Real_Object_Fieldsi(char *, void *);
 int FindResourceOfType5_1262B0__Fi(int);
 int HashStringCRC32__FPCc(const char *);
-void func_0014FB08__FPvii(char *, char *, int);
+void InitEnvObjWithDef14FB08__FPvii(char *, char *, int);
 void func_001F48E0(char *, char *, f32);
 int func_001515D8__Fv();
 void func_00106BB0__FiP12UnkObj106BB0();
@@ -1161,7 +1161,7 @@ void func_00103750(char *arg0, int arg1)
     {
         int shape = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc("ics|convex|pedestrian"));
         char *def = FindPickupDef__FPCc("objpedestriancollision");
-        func_0014FB08__FPvii(arg0, def, 0);
+        InitEnvObjWithDef14FB08__FPvii(arg0, def, 0);
         Vec3f pos;
         Copy103750(&pos, (Vec3f *)(arg0 + 0x100));
         Vec4f rot;
@@ -1341,7 +1341,7 @@ void *InitBossAttackObject101AA0(void *arg0, int parent, int local, int arg3, in
     obj->mField20 = arg4;
     obj->mVt54 = &data_00281500;
     char *objDef = FindPickupDef__FPCc("objbossattack");
-    func_0014FB08__FPvii((char *)obj, objDef, 0);
+    InitEnvObjWithDef14FB08__FPvii((char *)obj, objDef, 0);
     obj->mField10 = *(f32 *)((char *)def + 0x18);
     if (*(int *)((char *)def + 0x38) != 0 && makeBody != 0)
     {
@@ -1457,7 +1457,7 @@ void *InitBossThrownObject100C68(void *arg0, void *matrix, void *params, void *o
     obj->mParams60 = (char *)par;
     obj->mOwner64 = (char *)owner;
     char *def = FindPickupDef__FPCc("objbossattackthrow");
-    func_0014FB08__FPvii((char *)obj, def, 0);
+    InitEnvObjWithDef14FB08__FPvii((char *)obj, def, 0);
     obj->mField10 = par->mField18;
     u8 i;
     do { i = 0; } while (0);
@@ -1497,9 +1497,9 @@ extern int data_002B11E4;
 void func_00228F30();
 void SetHeapSize1BD998(int);
 void func_001508C8(int);
-void func_00150928(int);
+void SetGlobal25E720_150928(int);
 int func_00150948();
-void func_00151D20(int);
+void SetGlobal261C4C_151D20(int);
 u32 ScratchpadRingAlloc1BF530(int);
 void CreateWorldDb1276B8(int, int *);
 void func_00100928();
@@ -1514,7 +1514,7 @@ static inline void StartSystem1006C0(int arg0, int arg1, f32 width, f32 height)
     data_00258F30 = 0x11940000;
     for (int i = 0; i < 4; i++)
         func_001C1B50(&data_00258F40[i], i, 0, 0x20);
-    func_001A4D78(GetVideoModeField14150A90(), FloatToInt(width), FloatToInt(height));
+    InitGraphicsAndGL1A4D78(GetVideoModeField14150A90(), FloatToInt(width), FloatToInt(height));
     CreateSoundTask142C78(arg0, arg1, data_00258F2C);
 }
 
@@ -1537,10 +1537,10 @@ void RunGame1006C0()
     data_002B11E0 = 0;
     data_00258F2C = 1;
     data_002B11E4 = 0;
-    func_00150928(1);
-    func_00151D20(func_00150948());
+    SetGlobal25E720_150928(1);
+    SetGlobal261C4C_151D20(func_00150948());
     StartSystem1006C0(1, 1, data_0025E724, data_0025E728);
-    func_00151D20(func_00150948());
+    SetGlobal261C4C_151D20(func_00150948());
     ScratchpadRingAlloc1BF530(0);
     CreateWorldDb1276B8(1, table.mWords);
     func_00100928();

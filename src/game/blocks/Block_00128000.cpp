@@ -1159,7 +1159,7 @@ extern "C" void ParseAnimCams118F30(UnkParser *, void *, char *);
 extern "C" void ParseObjective138930__FP9UnkParserP12UnkObj139720Pc(UnkParser *, void *, char *);
 extern "C" void ParseAnimCam13FF80__FP9UnkParserPcT1(UnkParser *, void *, char *);
 extern "C" void ParseAftermatch13AF38__FP9UnkParserP12UnkObj13AF38Pc(UnkParser *, void *, char *);
-extern "C" void func_0013B400__FP10AI_VehicleP12UnkObj13B400(void *, void *);
+extern "C" void ResolveNodePointers13B400__FP10AI_VehicleP12UnkObj13B400(void *, void *);
 extern "C" void ParseFlock161F38__FP9UnkParserP14FlockDef161F38Pc(UnkParser *, void *, char *);
 extern "C" void ParseEffects143898(UnkParser *, void *, char *);
 extern "C" void ParseNameFile143780__FP9UnkParserPcT1(UnkParser *, void *, char *);
@@ -1312,7 +1312,7 @@ void ParseLevelFile12B000(UnkTable12B000 *arg0, UnkParser *arg1)
             char name[0x80];
             char data[0x54];
             ParseAftermatch13AF38__FP9UnkParserP12UnkObj13AF38Pc(arg1, data, name);
-            func_0013B400__FP10AI_VehicleP12UnkObj13B400(arg0, data);
+            ResolveNodePointers13B400__FP10AI_VehicleP12UnkObj13B400(arg0, data);
             AddEntry12B000(arg0, 9, HashStringCRC32(name), data, 0x54);
             break;
         }
@@ -1463,7 +1463,7 @@ void SetLevelBit1553E0(int);
 void SetLevelFlag155368();
 void func_00152C28(int);
 void func_00155658();
-void func_00126708(void *, int);
+void StepGlobalSequence126708(void *, int);
 
 struct UnkNames129A58
 {
@@ -1497,12 +1497,12 @@ extern "C" void func_00129A58(u32 code)
         for (int i = 0; i < 5; i++)
         {
             SetLevelBit1553E0(i);
-            func_00126708((void *)HashStringCRC32(names.mNames00[i]), 0);
+            StepGlobalSequence126708((void *)HashStringCRC32(names.mNames00[i]), 0);
         }
         for (int j = 0; j < 7; j++)
             func_00152C28(j);
         SetLevelFlag155368();
-        func_00126708((void *)HashStringCRC32("secret_open"), 0);
+        StepGlobalSequence126708((void *)HashStringCRC32("secret_open"), 0);
         break;
     }
     case 6:
@@ -1628,7 +1628,7 @@ int GetCount__14UnkArray1BB0D0(void *);
 void *ArrayGetElement1BB098__FPvi__FPvi(void *, int);
 void ResetGroupNames16EF60__Fv();
 int CreateGlobeScene136910__Fi(int *);
-int func_00155EC0__Fv();
+int GetContextField1DC155EC0__Fv();
 void CreateUniverseDebugMenu129CF8__Fi(void *);
 int UpdateUniverseDebugMenu129938__FP23UniverseDebugMenu129938(void *);
 void DestroyUniverseDebugMenu129D40__Fv(void *);
@@ -1697,7 +1697,7 @@ extern "C" void UpdateUniverseTask129140(UnkUniverseInput129140 *arg0, UnkUniver
             }
             else
                 arg1->mUniverse04 = FindUniverse129140(arg1, arg1->mWanted0C);
-            if (func_00155EC0__Fv() != 0)
+            if (GetContextField1DC155EC0__Fv() != 0)
                 arg1->mState00 = 3;
             else
                 arg1->mState00 = 2;

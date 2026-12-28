@@ -1836,3 +1836,10 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A matrix to quaternion, or any code with `m[i][j]` and a flat matrix:** read the diagonal and the first branch through a `f32 *` and the indexed part through a struct with
   `f32 m[3][3]`; the order of the operands of each sum decides the registers (`0x001B2C20`; its sibling is `MatToQuat1B2DF0`).
 - **The products of a dot in the other order:** `Dot(a, b)` as an inline that multiplies `b->x * a->x` (`0x001B1F18`).
+- **A table index written `i * 2 + 1` that the game adds before the shift (`addiu 1`, `sll 1`), with one address for the table:** an inline getter,
+  `u16 Get(int i) { return table[i]; }`, called with `i * 2` and `i * 2 + 1`; a direct subscript folds the constant into the address (`0x00196660`, 34 lines to 0).
+- **Only the saved float registers differ, and each value is the right one:** declare the `f32` locals together at the top and assign them later, and reuse a
+  dead one in place of a new local (`far = near + 300.0f;`) (`0x001988E0`, 23 lines to 0).
+- **A loop index kept on the stack and a pointer parameter in a saved register, ours the other way round:** `int i;` declared before the result, and
+  `do { } while (0)` around the last store of a struct (`0x0012D428`, 31 lines to 0).
+- **The rows of a matrix copied from vectors:** one `do { } while (0)` per row with the four stores, in place of an inline `SetRow(&row, &v)` (`0x0010CF48`).

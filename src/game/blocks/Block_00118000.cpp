@@ -435,8 +435,8 @@ struct UnkObj198D20
 {
     int GetField14C(); // 0x00198D20
 };
-int func_00198D10(int); // 0x00198D10
-extern "C" void func_001962C8__Fv(int, int, int, int); // 0x001962C8
+int GetPtr80_198D10(int); // 0x00198D10
+extern "C" void Nop1962C8__Fv(int, int, int, int); // 0x001962C8
 
 void func_0011A6E0(char *arg0, UnkObj198D20 *arg1, int arg2)
 {
@@ -465,7 +465,7 @@ void func_0011A6E0(char *arg0, UnkObj198D20 *arg1, int arg2)
     int a = o->m04;
     int *p = o->m44;
     int off = o->m40 * 4;
-    func_001962C8__Fv(a, *(int *)((char *)p + off), func_00198D10((int)arg1), arg2);
+    Nop1962C8__Fv(a, *(int *)((char *)p + off), GetPtr80_198D10((int)arg1), arg2);
     glDisable(0x8037);
     glDisable(0xDE1);
     glDisable(0xBE2);
@@ -515,7 +515,7 @@ void func_00118E40(void *arg0Void, int arg1)
     }
 }
 
-void func_001191D0(s8 *arg0)
+void ClearPairs1191D0(s8 *arg0)
 {
     struct Sub1191D0 { int a; int b; };
     struct Obj1191D0 { s8 m00; char pad01[3]; Sub1191D0 mArr04[2]; };
@@ -783,8 +783,8 @@ struct UnkObj1198B8
 };
 
 extern "C" {
-void func_00196160__Fv(int);
-void func_001961B0__Fv(void *, int);
+void Nop196160__Fv(int);
+void Nop1961B0__Fv(void *, int);
 int GetField2__12UnkObj1B91D8(int);
 UnkPart1B9260 *func_001B9260__Fii(int, int);
 }
@@ -818,7 +818,7 @@ void DrawAnimatedModelLod1198B8(UnkObj1198B8 *obj, u32 part)
     int bones = GetField44__13AnimPlayer1B8(obj->mPlayer50);
     u32 lod = part < 4 ? part : 3;
     if (obj->mModels04[lod] != 0 && obj->mHas10[lod] != 0)
-        func_001961B0__Fv(obj->mModels04[lod], obj->mTextures44[obj->mTexture40]);
+        Nop1961B0__Fv(obj->mModels04[lod], obj->mTextures44[obj->mTexture40]);
     int parts = obj->mParts28[part];
     if (parts != 0)
     {
@@ -830,7 +830,7 @@ void DrawAnimatedModelLod1198B8(UnkObj1198B8 *obj, u32 part)
                 glPushMatrix();
                 glMultMatrixf((f32 *)(bones + p->mBone44 * 64));
                 glMultMatrixf(p->mMtx00);
-                func_00196160__Fv(p->mModel40);
+                Nop196160__Fv(p->mModel40);
                 glPopMatrix();
             }
         }
@@ -842,7 +842,7 @@ void DrawAnimatedModelLod1198B8(UnkObj1198B8 *obj, u32 part)
             UnkExtra1198B8 *extra = &obj->mDef00->mExtras84[i];
             glPushMatrix();
             glMultMatrixf((f32 *)(bones + extra->mBone * 64));
-            func_00196160__Fv(extra->mModel);
+            Nop196160__Fv(extra->mModel);
             glPopMatrix();
         }
     }
@@ -916,7 +916,7 @@ UnkModel118478 *FindResourceOfType8_1263D0__Fi(int);
 int *CreateObj3C191DD8__Ffff(f32, f32, f32);
 void MoveOnTrack118C78(void *, int);
 UnkObjDef *FindPickupDef__FPCc(const char *);
-void func_0014FB08__FPvii(void *, UnkObjDef *, int);
+void InitEnvObjWithDef14FB08__FPvii(void *, UnkObjDef *, int);
 int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(UnkObjDef *, void *, void *, int);
 void *func_00117D30__FP21UnkMotionParams117D30(void *);
 int InitMotionCtrl117DC0__FPcT0PCc(void *, int, void *);
@@ -964,7 +964,7 @@ UnkObj118478 *InitAnimCamObject118478(UnkObj118478 *obj, UnkDef118478 *def, int 
     MoveOnTrack118C78(obj, 0);
     func_00118E40(obj, 0);
     UnkObjDef *phys = FindPickupDef__FPCc("objanimcam");
-    func_0014FB08__FPvii(obj, phys, 0);
+    InitEnvObjWithDef14FB08__FPvii(obj, phys, 0);
     do
     {
         quat.x = 0.0f;
@@ -1004,7 +1004,7 @@ extern "C" void ParseAnimCams118F30(UnkParser *arg0, UnkAnimCams118F30 *arg1, ch
     char eye[0x80];
     char target[0x80];
     int done = 0;
-    func_001191D0((s8 *)arg1);
+    ClearPairs1191D0((s8 *)arg1);
     arg0->ReadString1C2C78("name", name);
     while (arg0->mEof102C == 0 && done == 0)
     {

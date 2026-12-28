@@ -35,7 +35,7 @@ extern "C" int strncmp(const char *, const char *, int); // 0x00231D50
 void SetDefaultScooterParams11FAA0(void *, u32); // 0x0011FAA0
 void ReadBool1C2860(UnkParser *, const char *, void *); // 0x001C2860
 extern "C" int ReadInt1C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
-extern "C" const char **func_00127038__Fv(); // 0x00127038
+extern "C" const char **GetGlobal25DC68_127038__Fv(); // 0x00127038
 u32 HashStringCRC32(const char *); // 0x001B1CD0
 f32 Cos1B19E8(f32); // 0x001B19E8
 f32 Sin1B1910(f32); // 0x001B1910
@@ -241,7 +241,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
                 arg0->ReadString1C2C78("type", sp0);
                 var_s4 = 1;
                 arg0->ReadString1C2C78("name", sp80);
-                names = func_00127038__Fv();
+                names = GetGlobal25DC68_127038__Fv();
                 var_s3 = arg1 + 0x204;
                 var_s5 = arg1 + 0x264;
                 while (*names != 0)
@@ -258,7 +258,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
                 arg0->ReadString1C2C78("type", sp0);
                 var_s4 = 1;
                 arg0->ReadString1C2C78("name", sp80);
-                names = func_00127038__Fv();
+                names = GetGlobal25DC68_127038__Fv();
                 var_s3 = arg1 + 0x2C4;
                 var_s5 = arg1 + 0x324;
                 while (*names != 0)
@@ -275,7 +275,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
                 arg0->ReadString1C2C78("type", sp0);
                 var_s4 = 1;
                 arg0->ReadString1C2C78("name", sp80);
-                names = func_00127038__Fv();
+                names = GetGlobal25DC68_127038__Fv();
                 var_s3 = arg1 + 0x384;
                 var_s5 = arg1 + 0x3E4;
                 while (*names != 0)
@@ -292,7 +292,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
                 arg0->ReadString1C2C78("type", sp0);
                 var_s4 = 1;
                 arg0->ReadString1C2C78("name", sp80);
-                names = func_00127038__Fv();
+                names = GetGlobal25DC68_127038__Fv();
                 var_s3 = arg1 + 0x444;
                 var_s5 = arg1 + 0x4A4;
                 while (*names != 0)
@@ -355,7 +355,7 @@ extern "C" void glBegin(int);
 extern "C" void glVertex3f(f32, f32, f32);
 extern "C" void glEnd(void);
 
-void func_00121AB8(f32 x, f32 y, f32 w)
+void DrawOrangeBar121AB8(f32 x, f32 y, f32 w)
 {
     f32 w100 = w * 100.0f;
     glColor3f(1.0f, 0.5f, 0.0f);
@@ -420,7 +420,7 @@ struct EnvObj;
 struct UnkCameraCfg11F138;
 extern "C" {
 int FindPickupDef__FPCc(const char *);
-void func_0014FB08__FPvii(void *, int, int);
+void InitEnvObjWithDef14FB08__FPvii(void *, int, int);
 void *MemAlloc1BD958__Fi(int);
 int FindFont1264A8__FPCc(const char *);
 int CreateTextObj198E48__FPvPCcfff(int, const char *, f32, f32, f32);
@@ -520,7 +520,7 @@ void *CreatePlayer122790(int number, char *actor, int arg2, UnkCopy1232C0 *model
     UnkPlayer122790 *player = (UnkPlayer122790 *)MemAlloc1BD958__Fi(0xE4);
     if (player != 0)
     {
-        func_0014FB08__FPvii(player, FindPickupDef__FPCc("objplayercollision"), 0);
+        InitEnvObjWithDef14FB08__FPvii(player, FindPickupDef__FPCc("objplayercollision"), 0);
         player->mModelE0 = CloneModel122790(model, actor);
         player->mNumber34 = number;
         player->mScooter2C = func_001713F0(actor, arg2, player->mModelE0, pad, arg7, pos, arg8, arg9, (int)tricks, arg11);

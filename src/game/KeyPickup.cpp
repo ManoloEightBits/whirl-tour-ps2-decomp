@@ -24,7 +24,7 @@ void func_00192820(UnkNode *node, f32 dt);                         // 0x00192820
 void DrawModel196110(void *model);                       // 0x00196110
 int FindResourceOfType5_1262B0(int id);                               // 0x001262B0
 void *func_00116560(UnkObjDef *, const Vec3f *pos, const Vec4f *rot, int); // 0x00116560: creates the physics object
-void func_0014FB08(EnvObj *, UnkObjDef *, int);          // 0x0014FB08
+void InitEnvObjWithDef14FB08(EnvObj *, UnkObjDef *, int);          // 0x0014FB08
 void *FindResourceOfType3_1262E0(int id);                             // 0x001262E0: model by id
 void AddPickup12EE48(Pickup *);                            // 0x0012EE48
 
@@ -338,7 +338,7 @@ Pickup::Pickup(const Vec3f *pos, UnkObjDef *objDef, PickupDef *def)
         break;
     }
     mPhysicsObj18 = func_00116560(objDef, pos, &rot, FindResourceOfType5_1262B0(def->mIcs58));
-    func_0014FB08(this, objDef, 0);
+    InitEnvObjWithDef14FB08(this, objDef, 0);
     ((IVP_Real_Object_Stub *)mPhysicsObj18)->mActorA8 = (DD_ActorInfo *)this;
     mCount1C = 0;
     for (int i = 0; i < def->mNumMeshes40; i++)

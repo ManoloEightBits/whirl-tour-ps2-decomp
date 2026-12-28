@@ -75,7 +75,7 @@ struct UnkObj192470
 };
 
 int *func_00190E80();    // 0x00190E80
-void func_00191510(int, int); // 0x00191510
+void SetField30ClearCounters191510(int, int); // 0x00191510
 
 struct UnkObj190BC0
 {
@@ -106,8 +106,8 @@ struct UnkElem190EB8
 
 struct UnkSub190C88;
 
-void func_00190DC8(UnkSub190C88 *, const char *, const char *, int); // 0x00190DC8
-void func_00191510(int, int);                                        // 0x00191510
+void SetTwoNames190DC8(UnkSub190C88 *, const char *, const char *, int); // 0x00190DC8
+void SetField30ClearCounters191510(int, int);                                        // 0x00191510
 void *func_001BC9D0(void *, int);                                    // 0x001BC9D0
 extern "C" void func_001914A8();                                     // 0x001914A8
 extern u16 data_002A55B0;
@@ -300,7 +300,7 @@ int UnkObj190B68::Method190B70()
 void func_00191E60(int, f32, f32, f32); // 0x00191E60
 int MemAlloc1BD958(int);                // 0x001BD958
 
-int func_00190B80(int *arg0)
+int GetFirstWord190B80(int *arg0)
 {
     return *arg0;
 }
@@ -315,7 +315,7 @@ int UnkObj190B68::GetField14()
     return mField14;
 }
 
-int func_00190BA8(int arg0, int arg1)
+int GetElemAddr40_190BA8(int arg0, int arg1)
 {
     int a = (arg1 << 6) + 0x40;
     return arg0 + a;
@@ -327,7 +327,7 @@ int func_00190BA8(int arg0, int arg1)
 int func_00190D88();        // 0x00190D88
 void MemFree1BD978(void *); // 0x001BD978
 
-int func_00190BB8(int arg0)
+int GetPtr1900_190BB8(int arg0)
 {
     return arg0 + 0x1900;
 }
@@ -349,8 +349,8 @@ void *CreateCardTask190C88()
         sub->mField3480 = 0;
         sub->mField44 = 0;
         sub->mField40 = 1;
-        func_00191510((int)sub, 0);
-        func_00190DC8(sub, "short", "long", 0);
+        SetField30ClearCounters191510((int)sub, 0);
+        SetTwoNames190DC8(sub, "short", "long", 0);
         u8 *item = sub->mItems80[0];
         int i = 1;
         do
@@ -371,7 +371,7 @@ void *CreateCardTask190C88()
 
 void func_00190D50(int arg0)
 {
-    func_00191510(arg0, 0x1F);
+    SetField30ClearCounters191510(arg0, 0x1F);
 }
 
 int UnkObj190D70::GetField48()
@@ -394,7 +394,7 @@ int UnkObj190D70::GetField30()
     return mField30;
 }
 
-int func_00190D90()
+int IsNot190D88_190D90()
 {
     return func_00190D88() == 0;
 }
@@ -404,12 +404,12 @@ int UnkObj190DB0::GetField2C()
     return mField2C;
 }
 
-int func_00190DB8(int arg0)
+int GetPtrC_190DB8(int arg0)
 {
     return arg0 + 0xC;
 }
 
-int func_00190DC0(int arg0)
+int GetPtr4_190DC0(int arg0)
 {
     return arg0 + 4;
 }
@@ -480,7 +480,7 @@ void UnkObj191050::Request191090(int idx)
     }
 }
 
-int func_001910D0(int arg0, int arg1, int arg2)
+int GetSlotAddr1910D0(int arg0, int arg1, int arg2)
 {
     int a = arg1 * 0x1A00 + 0x80;
     int b = arg0 + a;
@@ -602,7 +602,7 @@ int UnkObj1914A0::GetField3480()
     return mField3480;
 }
 
-void func_00191510(int arg0, int arg1)
+void SetField30ClearCounters191510(int arg0, int arg1)
 {
     *(int *)(arg0 + 0x30) = arg1;
     *(int *)(arg0 + 0x3C) = 0;
@@ -620,7 +620,7 @@ void func_00191520(u8 *arg0)
     *(u16 *)(arg0 + 0x1900) = data_002A55B0;
 }
 
-void func_00191550(int *arg0, int arg1)
+void SetFirstWord191550(int *arg0, int arg1)
 {
     *arg0 = arg1;
 }
@@ -630,7 +630,7 @@ int UnkObj1914A0::GetField4()
     return mField4;
 }
 
-int func_00191560(int *arg0)
+int GetFirstWord191560(int *arg0)
 {
     return *arg0;
 }
@@ -1050,7 +1050,7 @@ int HasNumberedFile190F78(char *arg0, int arg1)
     return 1;
 }
 
-void func_00190DC8(UnkSub190C88 *arg0, const char *arg1, const char *arg2, int arg3)
+void SetTwoNames190DC8(UnkSub190C88 *arg0, const char *arg1, const char *arg2, int arg3)
 {
     strcpy((char *)arg0 + 4, arg1);
     strcpy((char *)arg0 + 0xC, arg2);
@@ -1099,7 +1099,7 @@ int CreateSaveIconHeader191578(UnkSub190C88 *sub, const char *icon1, const char 
     if (save != 0)
     {
         *save = data_002A5660;
-        func_001BAE08((u8 *)func_00190DB8((int)sub), save->mTitleC0);
+        func_001BAE08((u8 *)GetPtrC_190DB8((int)sub), save->mTitleC0);
         save->mField06 = ((UnkObj190DB0 *)sub)->GetField2C();
         do { for (u32 i = 0; i < 0x40; i++)
             save->mIcon104[i] = 0; } while (0);

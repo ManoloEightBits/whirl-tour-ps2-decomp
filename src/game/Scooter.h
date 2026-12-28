@@ -142,11 +142,11 @@ public:
     void SetStateFlag1000017E450();                    // 0x0017E450
     void ClearStateFlag1000017E468();                    // 0x0017E468
     int GetStateFlag1000017E478();                     // 0x0017E478
-    void func_0017E490();                    // 0x0017E490
-    void func_0017E4A0();                    // 0x0017E4A0
+    void SetFlag18_8_17E490();                    // 0x0017E490
+    void ClearFlag18_8_17E4A0();                    // 0x0017E4A0
     int GetScooterState17E4B8();                     // 0x0017E4B8
     void ClearField9C();                     // 0x0017E4C8
-    int func_0017E4D0();                     // 0x0017E4D0
+    int HasField52C_17E4D0();                     // 0x0017E4D0
     void SetManualBalance17E4E0(f32 v);                 // 0x0017E4E0
     void SetGrindBalance17E4E8(f32 v);                 // 0x0017E4E8
     void SetLipBalance17E4F0(f32 v);                 // 0x0017E4F0
@@ -210,8 +210,8 @@ public:
     void ResetAllNodes17EE60();                     // 0x0017EE60
     void PlayRandomSound17EF30();                     // 0x0017EF30
     void Action1850D0(int seq);              // 0x0017F4C8: hands trick sequence seq to mField20C
-    void func_0017F500(int a, int b);        // 0x0017F500
-    void func_0017F568();                    // 0x0017F568
+    void SetFields280And27C_17F500(int a, int b);        // 0x0017F500
+    void ResetField518_17F568();                    // 0x0017F568
     void AddTrickToCombo17F690(int arg);             // 0x0017F690
     int IsComboEmpty17F718();                     // 0x0017F718
     void AddTrickToCombo17F790(UnkScooterArgC *arg); // 0x0017F790

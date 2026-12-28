@@ -63,7 +63,7 @@ struct EnvObj;
 struct UnkObjDef;
 
 void *func_00116560(UnkObjDef *, const Vec3f *, const Vec4f *, int); // 0x00116560
-void func_0014FB08(EnvObj *, UnkObjDef *, int);          // 0x0014FB08
+void InitEnvObjWithDef14FB08(EnvObj *, UnkObjDef *, int);          // 0x0014FB08
 extern "C" int func_001B07C8(void *, int);               // 0x001B07C8
 extern "C" int func_001B08A0(void *);                    // 0x001B08A0
 extern "C" void Mat4x4FromQuat1B3BE8(void *, void *, void *);   // 0x001B3BE8
@@ -203,7 +203,7 @@ struct UnkObj198D20 { int GetField14C(); };
 
 void DrawModelEyeTexCoords1961B8(int, int, int);
 
-int func_00198D10(int);
+int GetPtr80_198D10(int);
 
 void func_00150578(int arg0, int arg1, int arg2)
 {
@@ -216,7 +216,7 @@ void func_00150578(int arg0, int arg1, int arg2)
     glBindTexture(GL_TEXTURE_2D, ((UnkObj198D20 *)arg2)->GetField14C());
     glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
     glBlendFunc(0, 0x301);
-    DrawModelEyeTexCoords1961B8(arg0, func_00198D10(arg2), arg1);
+    DrawModelEyeTexCoords1961B8(arg0, GetPtr80_198D10(arg2), arg1);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDisable(GL_TEXTURE_2D);
     glDisable(GL_BLEND);
@@ -224,12 +224,12 @@ void func_00150578(int arg0, int arg1, int arg2)
         glEnable(GL_FOG);
 }
 
-void func_00150928(int arg0)
+void SetGlobal25E720_150928(int arg0)
 {
     data_0025E720 = arg0;
 }
 
-int func_00150938()
+int GetGlobal25E720_150938()
 {
     return data_0025E720;
 }
@@ -335,12 +335,12 @@ void ActionMemFree151608(void *arg0)
     MemFree1BD978(arg0);
 }
 
-f32 func_00151758(f32 *arg0)
+f32 GetFirstFloat151758(f32 *arg0)
 {
     return *arg0;
 }
 
-void func_00151760()
+void Nop151760()
 {
 }
 
@@ -412,31 +412,31 @@ int func_001519D0()
     return data_0025E73C->mFieldD8;
 }
 
-void func_001519E0()
+void Nop1519E0()
 {
 }
 
-void func_001519E8()
+void Nop1519E8()
 {
 }
 
-void func_001519F0()
+void Nop1519F0()
 {
 }
 
-void func_001519F8()
+void Nop1519F8()
 {
 }
 
-void func_00151A00()
+void Nop151A00()
 {
 }
 
-void func_00151A08()
+void Nop151A08()
 {
 }
 
-void func_00151A10()
+void Nop151A10()
 {
 }
 
@@ -453,7 +453,7 @@ void SetSortEntry151A88(char *arg0, short arg1, short arg2, float f)
     *(float *)(arg0 + 4) = f;
 }
 
-void func_00151C28()
+void Nop151C28()
 {
 }
 
@@ -473,32 +473,32 @@ void DestroyDrawLists151C30(UnkObj151290 *arg0)
     data_0025E73C = 0;
 }
 
-void func_00151CB8()
+void Action1974D8_151CB8()
 {
     func_001974D8();
 }
 
-void func_00151CD8()
+void SetGlobalFlagC8_1_151CD8()
 {
     data_0025E73C->mFieldC8 |= 1;
 }
 
-void func_00151CF0()
+void ClearGlobalFlagC8_1_151CF0()
 {
     data_0025E73C->mFieldC8 &= ~1;
 }
 
-UnkObj25E73C *func_00151D10()
+UnkObj25E73C *GetGlobal25E73C_151D10()
 {
     return data_0025E73C;
 }
 
-void func_00151D20(int arg0)
+void SetGlobal261C4C_151D20(int arg0)
 {
     data_00261C4C = arg0;
 }
 
-int func_00151D30()
+int GetGlobal261C4C_151D30()
 {
     return data_00261C4C;
 }
@@ -510,7 +510,7 @@ const char *GetText151D40(u16 id)
 
 void func_00152010(char *arg0, Vec4f *arg1, Vec3f *arg2, int arg3, int arg4, UnkObjDef *arg5, f32 fparg0)
 {
-    func_0014FB08((EnvObj *)arg0, arg5, 0);
+    InitEnvObjWithDef14FB08((EnvObj *)arg0, arg5, 0);
     Mat4x4FromQuat1B3BE8(arg0 + 0x20, arg1, arg2);
     *(f32 *)(arg0 + 0x64) = fparg0;
     *(int *)(arg0 + 0x70) = arg3;
@@ -533,7 +533,7 @@ void func_001520D8(UnkObj1520D8 *arg0, UnkSrc1520D8 *arg1, UnkObjDef *arg2)
     int s3 = func_001B07C8(arg1, 0);
     int s4 = func_001B08A0(arg1);
     f32 f20 = arg1->mField40;
-    func_0014FB08((EnvObj *)arg0, arg2, 0);
+    InitEnvObjWithDef14FB08((EnvObj *)arg0, arg2, 0);
     Mat4x4FromQuat1B3BE8(arg0->mField20, v24, v18);
     arg0->mField64 = f20;
     arg0->mField70 = s3;
@@ -555,7 +555,7 @@ UnkObj1520D8 *CreateEnvModelNode152330(Vec4f *arg0, Vec3f *arg1, int arg2, int a
     UnkObj1520D8 *obj = (UnkObj1520D8 *)MemAllocAligned1BD558(0x80, 4);
     if (obj != 0)
     {
-        func_0014FB08((EnvObj *)obj, arg4, 0);
+        InitEnvObjWithDef14FB08((EnvObj *)obj, arg4, 0);
         Mat4x4FromQuat1B3BE8(obj->mField20, arg0, arg1);
         obj->mField64 = fparg0;
         obj->mField70 = arg2;
@@ -618,7 +618,7 @@ void func_00150668(char *arg0, int arg1)
     glBindTexture(GL_TEXTURE_2D, ((UnkObj198D20 *)arg1)->GetField14C());
     glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
     glBlendFunc(0, 0x301);
-    DrawModelEyeTexCoords1961B8(a0, func_00198D10(arg1), b);
+    DrawModelEyeTexCoords1961B8(a0, GetPtr80_198D10(arg1), b);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDisable(GL_TEXTURE_2D);
     glDisable(GL_BLEND);
@@ -639,7 +639,7 @@ void func_001507D8(char *arg0, int arg1)
     glBindTexture(GL_TEXTURE_2D, ((UnkObj198D20 *)arg1)->GetField14C());
     glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
     glBlendFunc(0, 0x301);
-    DrawModelEyeTexCoords1961B8(a0, func_00198D10(arg1), b);
+    DrawModelEyeTexCoords1961B8(a0, GetPtr80_198D10(arg1), b);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDisable(GL_TEXTURE_2D);
     glDisable(GL_BLEND);
@@ -740,7 +740,7 @@ void *InitObj25E73C_1513F8()
     if (obj != 0)
     {
         InitSceneNodeAt1973A0(obj, 0.0f, 0.0f, 0.0f);
-        do { *(void (**)(void))(obj + 0x18) = (void (*)(void))func_00151C28; } while (0);
+        do { *(void (**)(void))(obj + 0x18) = (void (*)(void))Nop151C28; } while (0);
         do { *(void (**)(UnkObj151290 *))(obj + 0x20) = func_00151290; } while (0);
         do { *(void (**)(UnkObj151290 *))(obj + 0x1C) = DestroyDrawLists151C30; } while (0);
         do { *(u16 *)(obj + 0x14) |= 0x40; } while (0);
@@ -1208,7 +1208,7 @@ struct UnkModel196000
 struct DrawItem150AE0
 {
     u16 mKind00;  // 0x00: 0 model, 1 and 2 function
-    u16 mFlags02; // 0x02: 4 drawn with func_001A4DD8(0x9001)
+    u16 mFlags02; // 0x02: 4 drawn with SetGlobalFlag265D30_1A4DD8(0x9001)
     int pad04;
     void *mModel08; // 0x08: or the function
     int mArg0C;     // 0x0C
@@ -1219,7 +1219,7 @@ struct DrawItem150AE0
     };
 };
 
-void func_001A4DD8(int);        // 0x001A4DD8
+void SetGlobalFlag265D30_1A4DD8(int);        // 0x001A4DD8
 void DrawModel196110(void *);   // 0x00196110
 
 #ifdef NON_MATCHING
@@ -1236,7 +1236,7 @@ void func_00150AE0(UnkObj151978 *arg0)
     arg0->mField24 = 0;
     if ((arg0->mFlags00 & 4) && (arg0->mCount06 != 0 || (arg0->mFlags00 & 2)))
     {
-        func_001A4DD8(0x9002);
+        SetGlobalFlag265D30_1A4DD8(0x9002);
         if (arg0->mBefore10 != 0)
             arg0->mBefore10(arg0);
         for (int i = 0; i < arg0->mCount06; i++)
@@ -1245,12 +1245,12 @@ void func_00150AE0(UnkObj151978 *arg0)
             arg0->mField20++;
             if (item->mFlags02 & 4)
             {
-                func_001A4DD8(0x9001);
+                SetGlobalFlag265D30_1A4DD8(0x9001);
             }
             else
             {
                 arg0->mField1C++;
-                func_001A4DD8(0x9002);
+                SetGlobalFlag265D30_1A4DD8(0x9002);
             }
             switch (item->mKind00)
             {
@@ -1602,8 +1602,8 @@ void InsertHighScore1534B0(int score, f32 time)
 
 void AddToDrawList150CE0(int, void *, Mat4x4f *); // 0x00150CE0
 int GetTable2B2500198D38(int); // 0x00198D38
-int func_00198D18(int); // 0x00198D18
-int func_00198D28(); // 0x00198D28
+int GetPtrC0_198D18(int); // 0x00198D18
+int GetGlobal2659D0_198D28(); // 0x00198D28
 void DrawParticleNode193100(void *); // 0x00193100
 void func_00170660(void *); // 0x00170660
 extern u8 data_00265880[];
@@ -1665,12 +1665,12 @@ for (int i = 0; i < scene->mCount9C; i++, cur++)
                     if (!(*node->mModel70 & 0x8000) || node->mField68 != 0)
                     {
                         Vec3f *pos = &node->mPos50;
-                        for (int j = 0; j < func_00198D28(); j++)
+                        for (int j = 0; j < GetGlobal2659D0_198D28(); j++)
                         {
                             int entry = GetTable2B2500198D38(j);
                             if (entry != 0)
                             {
-                                void *planes = (void *)func_00198D18(entry);
+                                void *planes = (void *)GetPtrC0_198D18(entry);
                                 f32 sp[4];
                                 sp[0] = pos->x;
                                 sp[1] = pos->y;
@@ -1731,7 +1731,7 @@ struct UnkCtx153050
 };
 
 // The CRC of the name of the current level, from one of three lists.
-int func_00153050(void *)
+int GetLevelNameCrc153050(void *)
 {
     UnkCtx153050 *ctx = (UnkCtx153050 *)gGameCtx262250;
     int result;

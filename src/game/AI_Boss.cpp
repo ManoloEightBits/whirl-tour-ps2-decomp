@@ -489,9 +489,9 @@ extern "C" void AddToDrawList150FD0(int, void *, void *, Vec3f *);
 extern "C" void func_00158970__FPvP5Vec3fT0(void *, Vec3f *, void *);
 extern "C" int ClassifySpherePlanes1B5A68__FPvT0(void *, void *);
 extern "C" void CallAllItems18C900__FPv(void *);
-extern "C" void func_0015F438__Fv();
-extern "C" void func_0015F3A8__FPv();
-extern "C" void func_0015F2F8__FP7AI_Boss();
+extern "C" void Action15F458_15F438__Fv();
+extern "C" void Action15F3C8_15F3A8__FPv();
+extern "C" void ActionDrawNodes15F318_15F2F8__FP7AI_Boss();
 extern char data_00265798[];
 extern char data_00265880[];
 extern int data_002659D4;
@@ -504,7 +504,7 @@ void AI_Boss::VirtSlot4()
         func_00158970__FPvP5Vec3fT0(this, pos, data_00265798);
         if (data_002659D4 == 0)
         {
-            AddToDrawList150FD0(0x100, (void *)func_0015F438__Fv, this, pos);
+            AddToDrawList150FD0(0x100, (void *)Action15F458_15F438__Fv, this, pos);
         }
         int v = ClassifySpherePlanes1B5A68__FPvT0(data_00265880, field_0x1F4 + 4);
         if (v != 0)
@@ -513,8 +513,8 @@ void AI_Boss::VirtSlot4()
             {
                 if (v < 3)
                 {
-                    AddToDrawList150FD0(8, (void *)func_0015F3A8__FPv, this, pos);
-                    AddToDrawList150FD0(1, (void *)func_0015F2F8__FP7AI_Boss, this, pos);
+                    AddToDrawList150FD0(8, (void *)Action15F3C8_15F3A8__FPv, this, pos);
+                    AddToDrawList150FD0(1, (void *)ActionDrawNodes15F318_15F2F8__FP7AI_Boss, this, pos);
                 }
             }
         }

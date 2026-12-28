@@ -187,7 +187,7 @@ extern "C" void func_001F3620__FP22IVP_Real_Object_Fieldsi(int, void *);
 extern "C" int GetCount__14UnkArray1BB0D0(int);
 void *ArrayGetElement1BB098(void *, int);
 void CopyPhysicsTransformToMatrix14CD28(void *, f32);
-extern "C" int func_0014C900__FPi(int);
+extern "C" int GetFirstWord14C900__FPi(int);
 int GetEntryAddr14C928(int, int);
 void func_00149278(void *, f32);
 
@@ -201,7 +201,7 @@ int func_0014BD10(char *arg0)
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
     {
         char *s0 = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xBC), i);
-        *(int *)(s0 + 0x18) = func_0014C900__FPi(GetEntryAddr14C928(*(int *)(arg0 + 0xD4), 0));
+        *(int *)(s0 + 0x18) = GetFirstWord14C900__FPi(GetEntryAddr14C928(*(int *)(arg0 + 0xD4), 0));
         func_00149278(s0, *(f32 *)(arg0 + 0x10));
         if (*(int *)(s0 + 4) & 0x200)
         {
@@ -543,7 +543,7 @@ int func_00147158(char *arg0)
         char *s0 = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC4), i);
         int n = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC8));
         *(int *)(s0 + 0x44) = n ? n : 1;
-        *(int *)(s0 + 0x18) = func_0014C900__FPi(GetEntryAddr14C928(((UnkObj147158 *)arg0)->mArrDC[*(int *)(arg0 + 0xAC) - 1], 0));
+        *(int *)(s0 + 0x18) = GetFirstWord14C900__FPi(GetEntryAddr14C928(((UnkObj147158 *)arg0)->mArrDC[*(int *)(arg0 + 0xAC) - 1], 0));
         func_00146540(s0, *(f32 *)(arg0 + 0x10));
         if (*(f32 *)(s0 + 0x20) >= 1.0f)
             done++;
@@ -619,11 +619,11 @@ void QueueAssetLoad125FA8__FiPCcii(int, const char *, int, int);
 void Release198F38__FPv(int);
 int UpdateDialog130760__FPvP5FEPadi(int, void *, int);
 int func_00115F58__Fv(int);
-int func_00126068__Fv();
+int GetResourceField8_126068__Fv();
 void func_00126198__Fiii(int, void *, void *);
 void func_00136C70__FPvi(void *, int);
 int func_0014C720__FPcT0(int, int);
-int func_0014C900__FPi(int);
+int GetFirstWord14C900__FPi(int);
 int func_0014C928__Fii(int, int);
 int func_0014CAF8__FPvUi(int, u32);
 extern char data_00289538[];
@@ -670,7 +670,7 @@ static inline void TickLists149800(char *arg0)
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
     {
         char *item = *ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), i);
-        *(int *)(item + 0x18) = func_0014C900__FPi(func_0014C928__Fii(*(int *)(arg0 + 0xD4), 0));
+        *(int *)(item + 0x18) = GetFirstWord14C900__FPi(func_0014C928__Fii(*(int *)(arg0 + 0xD4), 0));
         func_00149278(item, dt);
     }
     if (*(f32 *)(arg0 + 0xB4) == 0.0f)
@@ -705,7 +705,7 @@ extern "C" void func_00149800(char *arg0)
         *(int *)(arg0 + 0x94) = 0x300;
         break;
     case 0x300:
-        if (func_00126068__Fv() == 0)
+        if (GetResourceField8_126068__Fv() == 0)
             *(int *)(arg0 + 0x94) = 0x500;
         break;
     case 0xE000:
@@ -772,7 +772,7 @@ extern "C" void func_00149800(char *arg0)
         for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
         {
             char *item = *ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), i);
-            *(int *)(item + 0x18) = func_0014C900__FPi(func_0014C928__Fii(*(int *)(arg0 + 0xD4), 0));
+            *(int *)(item + 0x18) = GetFirstWord14C900__FPi(func_0014C928__Fii(*(int *)(arg0 + 0xD4), 0));
             func_00149278(item, dt);
             if (*(int *)(item + 4) & 0x200) fin++;
         }

@@ -239,7 +239,7 @@ void Mat4x4FromQuat1B3BE8(void *, Vec3f *, Vec3f *);
 
 unsigned int func_001B0D08(UnkArg1622F8 *);
 
-void func_001306E8(FESub08 *);
+void SetTrack5TimeToOne1306E8(FESub08 *);
 
 void func_00163A08();
 
@@ -553,7 +553,7 @@ UnkObj1621F8 *func_001622F8(UnkObj1621F8 *arg0, UnkArg1622F8 *arg1, FlockDef161F
     else
         arg0->mField90 = 0x80000000U;
     arg0->mField78 = new FESub08(arg1->mField00, 0, 0);
-    func_001306E8(arg0->mField78);
+    SetTrack5TimeToOne1306E8(arg0->mField78);
     AddNameTableEntry126620(arg1->mField00, arg0, func_00163A08, 0);
     return arg0;
 }
@@ -922,7 +922,7 @@ UnkGrid163A50 *func_00163A50(UnkGrid163A50 *arg0, UnkArg1622F8 *arg1, UnkDef163A
     to->y = from->y;
     to->z = from->z;
     arg0->mFieldC0 = new FESub08(arg1->mField00, 0, 0);
-    func_001306E8(arg0->mFieldC0);
+    SetTrack5TimeToOne1306E8(arg0->mFieldC0);
     int cols;
     int rows;
     arg0->mSizeXD0 = arg2->mSizeX00;

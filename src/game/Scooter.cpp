@@ -83,7 +83,7 @@ void Scooter::CreatePlayerCollision(int arg1, Vec3f *arg2)
 
 void DrawNodes17F1B0(Scooter *);
 
-extern void func_0018F980();
+extern void Action18EFD8_18F980();
 
 extern int data_002659D4;
 
@@ -192,12 +192,12 @@ int Scooter::GetStateFlag1000017E478()
     return mState208->mFlags04 & 0x10000;
 }
 
-void Scooter::func_0017E490()
+void Scooter::SetFlag18_8_17E490()
 {
     mFlags18 |= 8;
 }
 
-void Scooter::func_0017E4A0()
+void Scooter::ClearFlag18_8_17E4A0()
 {
     *(int *)&mFlags18 &= ~8;
 }
@@ -212,7 +212,7 @@ void Scooter::ClearField9C()
     *(int *)&mField9C = 0;
 }
 
-int Scooter::func_0017E4D0()
+int Scooter::HasField52C_17E4D0()
 {
     return mField52C != 0;
 }
@@ -703,7 +703,7 @@ void DrawListAddScooter17F288(Scooter *arg0, void *arg1, void *arg2)
     {
         AddToDrawList150FD0(0x100, (void *)DrawScooter17F050, arg0, pos);
     }
-    AddToDrawList150FD0(1, (void *)func_0018F980, *(void **)((char *)arg0 + 0x1F0), pos);
+    AddToDrawList150FD0(1, (void *)Action18EFD8_18F980, *(void **)((char *)arg0 + 0x1F0), pos);
     AddToDrawList150FD0(1, (void *)DrawNodes17F1B0, arg0, pos);
 }
 
@@ -712,13 +712,13 @@ void Scooter::Action1850D0(int seq)
     func_001850D0(mField20C, GetTrickSeq1258F8(seq));
 }
 
-void Scooter::func_0017F500(int a, int b)
+void Scooter::SetFields280And27C_17F500(int a, int b)
 {
     mField27C = b;
     mField280 = a;
 }
 
-void Scooter::func_0017F568()
+void Scooter::ResetField518_17F568()
 {
     mField518 = 0;
     mField510 = mField98;
@@ -1200,7 +1200,7 @@ int PlaceScooterAt175970(Scooter *arg0, Vec3f *arg1, f32 fparg0)
     return 1;
 }
 
-void func_00126708(void *, int); // 0x00126708
+void StepGlobalSequence126708(void *, int); // 0x00126708
 
 struct UnkSub174198_1C
 {
@@ -1267,7 +1267,7 @@ void AddTrickToCombo174198(Scooter *arg0, void *arg1Void)
             if (sub->mField0C > 0)
                 AddComboTrick185F50(arg0->mCombo500, (UnkScooterArgC *)sub);
             if (arg1->mSub1C->mObj114 != 0)
-                func_00126708(arg1->mSub1C->mObj114, 0);
+                StepGlobalSequence126708(arg1->mSub1C->mObj114, 0);
             if (arg1->mSub1C->mFlags08 & 2)
                 arg0->mState208->mFlags04 |= 0x40000;
                 return;
@@ -1320,7 +1320,7 @@ void func_00192820(UnkNode *, f32);                    // 0x00192820
 void func_00186178(UnkObj186178 *, f32);               // 0x00186178
 void GetVelocity180520(UnkObj180520 *, Vec3f *);           // 0x00180520
 void func_00119350(int, f32 *, f32 *, int);            // 0x00119350
-void func_001988E0(int, f32 *, f32 *, f32);            // 0x001988E0
+void PlaceShadowCamera1988E0(int, f32 *, f32 *, f32);            // 0x001988E0
 void ApproachShadowMapLight151628(f32 *, const f32 *, f32); // 0x00151628
 
 #ifdef NON_MATCHING
@@ -1509,7 +1509,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
         sp0.x = sp10.x;
         sp0.z = sp10.z;
         sp0.y = sp10.y + 3000.0f;
-        func_001988E0(*(int *)((char *)arg0 + 0x10), &sp0.x, &sp10.x, sp40 + 0.6f);
+        PlaceShadowCamera1988E0(*(int *)((char *)arg0 + 0x10), &sp0.x, &sp10.x, sp40 + 0.6f);
         ApproachShadowMapLight151628((f32 *)((char *)arg0 + 0x14), (const f32 *)var_s7, fparg0);
     }
     if (*(int *)((char *)arg0 + 0x1F4) != 0)
@@ -1976,9 +1976,9 @@ struct UnkPath12D428
     u16 mKind0BC; // 0x0BC
 };
 
-UnkPath12D428 *func_0012D428(void *mgr, Vec3f *pos, int *, f32 *t); // 0x0012D428
-extern "C" void func_0012E280__FP12UnkObj12E280iPUsi(void *, void *, u16 *, Vec3f *);
-extern "C" void func_0012E2D8__FP12UnkObj12E280ii(void *, u16 *, Vec3f *, f32);
+UnkPath12D428 *FindTrackNearPoint12D428(void *mgr, Vec3f *pos, int *, f32 *t); // 0x0012D428
+extern "C" void EvalCurveWorldPos12E280__FP12UnkObj12E280iPUsi(void *, void *, u16 *, Vec3f *);
+extern "C" void SampleTrack04World12E2D8__FP12UnkObj12E280ii(void *, u16 *, Vec3f *, f32);
 
 #ifdef NON_MATCHING
 // 0x00175358: finds the path (rail, lip, wall...) near the scooter and on which side of it and in which direction it moves
@@ -1999,11 +1999,11 @@ void func_00175358(Scooter *arg0)
 
     SetVecFrom(&p, &arg0->mPos78);
     SetVecSubScaled(&p, &p, (Vec3f *)((char *)arg0 + 0xF0), 0.4f);
-    UnkPath12D428 *path = func_0012D428(*(void **)((char *)arg0 + 0x1E0), &p, &unused, &t);
+    UnkPath12D428 *path = FindTrackNearPoint12D428(*(void **)((char *)arg0 + 0x1E0), &p, &unused, &t);
     if (path == 0)
     {
         SetVecScaled(&q, &p, (Vec3f *)((char *)arg0 + 0x100), 0.75f);
-        UnkPath12D428 *ahead = func_0012D428(*(void **)((char *)arg0 + 0x1E0), &q, &unused, &t);
+        UnkPath12D428 *ahead = FindTrackNearPoint12D428(*(void **)((char *)arg0 + 0x1E0), &q, &unused, &t);
         if (ahead != 0 && (ahead->mKind0BC == 6 || ahead->mKind0BC == 4 || ahead->mKind0BC == 5))
             path = ahead;
     }
@@ -2012,9 +2012,9 @@ void func_00175358(Scooter *arg0)
     arg0->mField52C = (int)path;
     *(f32 *)((char *)arg0 + 0x530) = t;
     seg = 0;
-    func_0012E280__FP12UnkObj12E280iPUsi(path, (char *)arg0 + 0x530, &seg, &q);
+    EvalCurveWorldPos12E280__FP12UnkObj12E280iPUsi(path, (char *)arg0 + 0x530, &seg, &q);
     Vec3f *v84 = (Vec3f *)((char *)arg0 + 0x84);
-    func_0012E2D8__FP12UnkObj12E280ii((void *)arg0->mField52C, &seg, &tangent, *(f32 *)((char *)arg0 + 0x530));
+    SampleTrack04World12E2D8__FP12UnkObj12E280ii((void *)arg0->mField52C, &seg, &tangent, *(f32 *)((char *)arg0 + 0x530));
     SetVecSub(&d, &q, &arg0->mPos78);
     SetVecCross(&side, &tangent, (Vec3f *)((char *)arg0 + 0xF0));
     SetVec(&flat, tangent.z, 0.0f, -tangent.x);
@@ -2032,7 +2032,7 @@ void func_00175358(Scooter *arg0)
 #endif
 
 extern "C" void *FindElemOfKind812E578__FPPv(void *);
-extern "C" int func_0012E3B0__FP12UnkObj12E3B0f(void *, f32);
+extern "C" int CompareTimeWithTrack12E3B0__FP12UnkObj12E3B0f(void *, f32);
 
 static inline void SetCoreVelocity(int ctrl, const Vec3f *v)
 {
@@ -2055,8 +2055,8 @@ static inline void AddVecTimes(Vec3f *d, const Vec3f *b, f32 t)
 static inline int AdvanceOnPath(Scooter *s, f32 dt, Vec3f *out)
 {
     *(f32 *)((char *)s + 0x1E8) += *(f32 *)((char *)s + 0x564) * dt;
-    func_0012E280__FP12UnkObj12E280iPUsi(*(void **)((char *)s + 0x1E4), (char *)s + 0x1E8, (u16 *)((char *)s + 0x1EC), out);
-    return func_0012E3B0__FP12UnkObj12E3B0f(*(void **)((char *)s + 0x1E4), *(f32 *)((char *)s + 0x1E8));
+    EvalCurveWorldPos12E280__FP12UnkObj12E280iPUsi(*(void **)((char *)s + 0x1E4), (char *)s + 0x1E8, (u16 *)((char *)s + 0x1EC), out);
+    return CompareTimeWithTrack12E3B0__FP12UnkObj12E3B0f(*(void **)((char *)s + 0x1E4), *(f32 *)((char *)s + 0x1E8));
 }
 
 f32 func_00174448(Scooter *s, Vec3f *dir); // 0x00174448
@@ -2082,7 +2082,7 @@ void ScooterFollowPathState1771D8(void *arg0, Scooter *arg1)
         *(u16 *)((char *)arg1 + 0x1EC) = 0;
         if (path != 0)
         {
-            func_0012E2D8__FP12UnkObj12E280ii(path, (u16 *)((char *)arg1 + 0x1EC), (Vec3f *)&p, *(f32 *)((char *)arg1 + 0x1E8));
+            SampleTrack04World12E2D8__FP12UnkObj12E280ii(path, (u16 *)((char *)arg1 + 0x1EC), (Vec3f *)&p, *(f32 *)((char *)arg1 + 0x1E8));
             *(f32 *)((char *)arg1 + 0xA4) = func_00174448(arg1, (Vec3f *)&p) - arg1->mField98;
             do { *(int *)&arg1->mFlags18 |= 0x100; } while (0);
         }
@@ -2100,7 +2100,7 @@ void ScooterFollowPathState1771D8(void *arg0, Scooter *arg1)
     do {
     if (*(void **)((char *)arg1 + 0x1E4) != 0 && !AdvanceOnPath(arg1, *(f32 *)((char *)arg0 + 8), (Vec3f *)&p))
     {
-        func_0012E2D8__FP12UnkObj12E280ii(*(void **)((char *)arg1 + 0x1E4), (u16 *)((char *)arg1 + 0x1EC), &tangent, *(f32 *)((char *)arg1 + 0x1E8));
+        SampleTrack04World12E2D8__FP12UnkObj12E280ii(*(void **)((char *)arg1 + 0x1E4), (u16 *)((char *)arg1 + 0x1EC), &tangent, *(f32 *)((char *)arg1 + 0x1E8));
         SetVec(&up, 0.0f, 1.0f, 0.0f);
         SetVecSub(&diff, &up, (Vec3f *)((char *)arg1 + 0xD4));
         AddVecTimes((Vec3f *)((char *)arg1 + 0xD4), &diff, *(f32 *)((char *)arg1->mState208 + 8) * 10.0f);
@@ -2498,7 +2498,7 @@ void UpdatePathState176AA8(void *arg0, Scooter *arg1)
         }
         if (*(void **)((char *)arg1 + 0x1E4) != 0)
         {
-            func_0012E2D8__FP12UnkObj12E280ii(*(void **)((char *)arg1 + 0x1E4), (u16 *)((char *)arg1 + 0x1EC), &tangent, *(f32 *)((char *)arg1 + 0x1E8));
+            SampleTrack04World12E2D8__FP12UnkObj12E280ii(*(void **)((char *)arg1 + 0x1E4), (u16 *)((char *)arg1 + 0x1EC), &tangent, *(f32 *)((char *)arg1 + 0x1E8));
             SetVec(&up, -tangent.z, -tangent.y, tangent.x);
             Vec3Normalize1B50D8(&up);
             SetVec(&axis, 0.0f, 1.0f, 0.0f);
@@ -3499,8 +3499,8 @@ void UpdateLip17BC88(void *arg0, Scooter *arg1)
         Vec3f up;
         Vec3f diff;
         Vec3f axis;
-        func_0012E280__FP12UnkObj12E280iPUsi(FIELD(void *, 0x1E4), (char *)arg1 + 0x1E8, (u16 *)((char *)arg1 + 0x1EC), (Vec3f *)&p);
-        func_0012E2D8__FP12UnkObj12E280ii(FIELD(void *, 0x1E4), (u16 *)((char *)arg1 + 0x1EC), &tangent, FIELD(f32, 0x1E8));
+        EvalCurveWorldPos12E280__FP12UnkObj12E280iPUsi(FIELD(void *, 0x1E4), (char *)arg1 + 0x1E8, (u16 *)((char *)arg1 + 0x1EC), (Vec3f *)&p);
+        SampleTrack04World12E2D8__FP12UnkObj12E280ii(FIELD(void *, 0x1E4), (u16 *)((char *)arg1 + 0x1EC), &tangent, FIELD(f32, 0x1E8));
         SetVec(&up, tangent.z, tangent.y, -tangent.x);
         Vec3Normalize1B50D8(&up);
         SetVecNeg(&diff, &up);
@@ -3665,7 +3665,7 @@ void UpdateLip17BC88(void *arg0, Scooter *arg1)
     }
 }
 
-extern "C" void func_0012E368__FP12UnkObj12E280ii(void *, u16 *, Vec3f *, f32);
+extern "C" void SampleTrack28World12E368__FP12UnkObj12E280ii(void *, u16 *, Vec3f *, f32);
 void func_0017FF90(char *, char *); // 0x0017FF90
 
 // The side of the rail the scooter faces (as LipSide, for the paths of kind 0 and 1).
@@ -3881,15 +3881,15 @@ void func_0017A910(void *arg0, Scooter *arg1)
             dir = 1.0f;
         FIELD(f32, 0x564) = dir * (MinSpeed(arg1) > fabsf(FIELD(f32, 0x564)) ? MinSpeed(arg1) : fabsf(FIELD(f32, 0x564)));
         FIELD(f32, 0x1E8) += FIELD(f32, 0x564) * *(f32 *)((char *)arg0 + 8);
-        func_0012E280__FP12UnkObj12E280iPUsi(PATH1E4, (char *)arg1 + 0x1E8, (u16 *)((char *)arg1 + 0x1EC), &onRail);
+        EvalCurveWorldPos12E280__FP12UnkObj12E280iPUsi(PATH1E4, (char *)arg1 + 0x1E8, (u16 *)((char *)arg1 + 0x1EC), &onRail);
         SetVecFrom((Vec3f *)arg1, &onRail);
-        func_0012E2D8__FP12UnkObj12E280ii(PATH1E4, (u16 *)((char *)arg1 + 0x1EC), &tangent, FIELD(f32, 0x1E8));
+        SampleTrack04World12E2D8__FP12UnkObj12E280ii(PATH1E4, (u16 *)((char *)arg1 + 0x1EC), &tangent, FIELD(f32, 0x1E8));
         SetVec(&side, tangent.z, tangent.y, -tangent.x);
         Vec3Normalize1B50D8(&side);
         {
             Vec3f up;
             Vec3f d;
-            func_0012E368__FP12UnkObj12E280ii(PATH1E4, (u16 *)((char *)arg1 + 0x1EC), &up, FIELD(f32, 0x1E8));
+            SampleTrack28World12E368__FP12UnkObj12E280ii(PATH1E4, (u16 *)((char *)arg1 + 0x1EC), &up, FIELD(f32, 0x1E8));
             SetVecSub(&d, &up, (Vec3f *)((char *)arg1 + 0xD4));
             AddVecTimes((Vec3f *)((char *)arg1 + 0xD4), &d, *(f32 *)((char *)arg0 + 8) * 10.0f);
             Vec3Normalize1B50D8((Vec3f *)((char *)arg1 + 0xD4));
@@ -3933,7 +3933,7 @@ void func_0017A910(void *arg0, Scooter *arg1)
         }
         else
         {
-            int end = func_0012E3B0__FP12UnkObj12E3B0f(PATH1E4, FIELD(f32, 0x1E8));
+            int end = CompareTimeWithTrack12E3B0__FP12UnkObj12E3B0f(PATH1E4, FIELD(f32, 0x1E8));
             if (end != 0)
             {
                 UnkPath12E408 *prev = GetFieldD8IfFlag1_12E428__12UnkObj12E408(PATH1E4);

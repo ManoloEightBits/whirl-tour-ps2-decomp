@@ -2,11 +2,11 @@
 #include "game/CollisionListeners.h"
 #include "game/SoundEffect.h"
 
-void func_00126708(void *obj, int);           // 0x00126708
+void StepGlobalSequence126708(void *obj, int);           // 0x00126708
 void GetObjectTransformNow1F3F30(void *obj, void *a, void *b); // 0x001F3F30 (IVP code; fills b with the object's position)
 
 // Spawns a's hit effects that react to b, when the hit is strong enough.
-void func_00116B00(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Listener_Collision_Arg *ev)
+void SpawnHitEffects116B00(IVP_Real_Object_Stub *a, IVP_Real_Object_Stub *b, IVP_Listener_Collision_Arg *ev)
 {
     f32 strength = 1.0f;
     if (ev != 0)
@@ -55,7 +55,7 @@ inline void DD_Collision_Listener::func_001173B8(IVP_Real_Object_Stub *a, IVP_Re
         if (e->mCallback04 && (e->mMask00 & mask))
             e->mCallback04(a, b, e->mMask00, ev);
         if (e->mObj0C && (e->mMask00 & mask))
-            func_00126708(e->mObj0C, 0);
+            StepGlobalSequence126708(e->mObj0C, 0);
     }
 }
 
@@ -100,8 +100,8 @@ void DD_Collision_Listener::Slot1(IVP_Listener_Collision_Arg *ev)
     IVP_Listener_Collision_Sub *c = ev->mSub08;
     func_00117550(c->mObjects30[0], c->mObjects30[1], ev);
     func_00117550(c->mObjects30[1], c->mObjects30[0], ev);
-    func_00116B00(c->mObjects30[0], c->mObjects30[1], ev);
-    func_00116B00(c->mObjects30[1], c->mObjects30[0], ev);
+    SpawnHitEffects116B00(c->mObjects30[0], c->mObjects30[1], ev);
+    SpawnHitEffects116B00(c->mObjects30[1], c->mObjects30[0], ev);
 }
 
 void Global_Phantom_Listener::Slot1(IVP_Listener_Phantom_Arg *ph, IVP_Mindist_Base *md)
@@ -119,12 +119,12 @@ void Global_Phantom_Listener::Slot1(IVP_Listener_Phantom_Arg *ph, IVP_Mindist_Ba
     if (m0)
     {
         DD_Collision_Listener::func_00117550(objs[0], objs[1], 0);
-        func_00116B00(objs[0], objs[1], 0);
+        SpawnHitEffects116B00(objs[0], objs[1], 0);
     }
     if (m1 && objs[1]->field_0x1C == 0)
     {
         DD_Collision_Listener::func_00117550(objs[1], objs[0], 0);
-        func_00116B00(objs[1], objs[0], 0);
+        SpawnHitEffects116B00(objs[1], objs[0], 0);
     }
 }
 

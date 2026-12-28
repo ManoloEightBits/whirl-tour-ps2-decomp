@@ -158,7 +158,7 @@ f32 InvSqrt208100(f32);
 void func_001DE498(UnkPair1E13F8 *, void *);
 void func_001DEC80(UnkPair1E13F8 *, void *);
 void LimitContacts1DF0C8(void *, void *);
-void func_001DF588(UnkCore1E13F8 *, int);
+void SharePushOfContacts1DF588(UnkCore1E13F8 *, int);
 }
 
 void IVP_Friction_System::Slot5(void *arg0, void *arg1)
@@ -195,7 +195,7 @@ void IVP_Friction_System::Slot5(void *arg0, void *arg1)
         c->mField20--;
         if (c->mField20 == 0)
         {
-            func_001DF588(c, sys->mField04->mFieldA0);
+            SharePushOfContacts1DF588(c, sys->mField04->mFieldA0);
             c->mField20 = 5;
         }
     }

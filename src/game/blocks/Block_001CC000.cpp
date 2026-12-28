@@ -460,7 +460,7 @@ extern "C" void MatTransposeMulVec209B60(const void *, const void *, void *);
 extern "C" void VecCross208410(void *, void *, void *);
 
 // Distance between two lines, each one given by a point and a direction in its own matrix.
-f32 func_001CC180(char *arg0, void *arg1, void *arg2)
+f32 DistanceBetweenLines1CC180(char *arg0, void *arg1, void *arg2)
 {
     VuVec d1, d2, p1, p2, n;
     MatMulVec209B20__FPvN20(arg1, arg0 + 0x30, &d1);

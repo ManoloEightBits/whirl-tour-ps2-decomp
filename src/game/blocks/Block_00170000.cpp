@@ -198,7 +198,7 @@ void func_00170A78(UnkObj170A78 *arg0)
     }
 }
 
-void func_00170AE8(UnkObj170AE8 *arg0, f32 x, f32 y, f32 z)
+void SetVec1C_170AE8(UnkObj170AE8 *arg0, f32 x, f32 y, f32 z)
 {
     Vec3f *v = &arg0->mVec1C;
     arg0->mVec1C.x = x;
@@ -286,7 +286,7 @@ struct UnkElem170660
 extern f32 data_00265840[];
 void *ArrayGetElement1BB098(void *, int);
 void Mat4x4TransformPoint1B3928(void *, f32 *, int);
-int func_00155940();
+int HasTwoOrMorePlayers155940();
 extern "C" void func_0016FDE8(char *, int, int, char *, char *);
 
 void func_00170660(DynArray1BB0D0 *arg0)
@@ -333,7 +333,7 @@ void func_00170660(DynArray1BB0D0 *arg0)
                 glPopMatrix();
             }
         }
-        if (func_00155940() == 0)
+        if (HasTwoOrMorePlayers155940() == 0)
         {
             for (i = 0; i < n; i++)
             {
@@ -356,8 +356,8 @@ void func_00170660(DynArray1BB0D0 *arg0)
     }
 }
 
-void func_00151760(); // 0x00151760
-f32 func_00151758(f32 *); // 0x00151758
+void Nop151760(); // 0x00151760
+f32 GetFirstFloat151758(f32 *); // 0x00151758
 void SetLightsScaled1517C0(f32); // 0x001517C0
 struct UnkPair84_172D10 { int mField00; void *mField04; };
 extern "C" UnkPair84_172D10 *GetDefPair84__9AnimModeli(void *, int);
@@ -385,8 +385,8 @@ struct UnkObj172D10
 
 extern "C" void func_00172D10__Fv(UnkObj172D10 *arg0)
 {
-    func_00151760();
-    SetLightsScaled1517C0(func_00151758(arg0->mField14));
+    Nop151760();
+    SetLightsScaled1517C0(GetFirstFloat151758(arg0->mField14));
     if (arg0->mField1FC != 0)
     {
         UnkPair84_172D10 *p0 = GetDefPair84__9AnimModeli(arg0->mModel1A0, 0);
@@ -845,7 +845,7 @@ void func_00170508(void *arg0Void, void *arg1Void, f32 fparg0, f32 fparg1, f32 f
     }
     arg0->mField8C = 0;
     arg0->mField90 = NULL;
-    func_00170AE8((UnkObj170AE8 *)arg0, fparg1, fparg2, fparg3);
+    SetVec1C_170AE8((UnkObj170AE8 *)arg0, fparg1, fparg2, fparg3);
     ((UnkObj170B00 *)arg0)->Method170B00(fparg0);
     switch (arg0->mFlags0C & 1)
     {

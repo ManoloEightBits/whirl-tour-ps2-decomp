@@ -116,7 +116,7 @@ void PrintGroupNames16F088(int arg0, char *arg1)
 }
 
 extern "C" void *MemAlloc1BD958__Fi(int);
-extern "C" void func_0014FB08__FPvii(void *, int, int);
+extern "C" void InitEnvObjWithDef14FB08__FPvii(void *, int, int);
 extern "C" void GetObjectTransformNow1F3F30__FiPvT1(void *, void *, void *);
 
 void *func_0016FCF0(int arg0, int arg1, char *arg2)
@@ -126,7 +126,7 @@ void *func_0016FCF0(int arg0, int arg1, char *arg2)
     char *obj = (char *)MemAlloc1BD958__Fi(0x4C);
     if (obj != 0)
     {
-        func_0014FB08__FPvii(obj, arg1, 0);
+        InitEnvObjWithDef14FB08__FPvii(obj, arg1, 0);
         *(int *)(obj + 0x18) = arg0;
         GetObjectTransformNow1F3F30__FiPvT1(arg2, sp10, sp0);
         *(f32 *)(obj + 0x1C) = sp0[0];
@@ -481,5 +481,79 @@ extern "C" char *func_0016D388(char *arg0, void *arg1)
     *(int *)(arg0 + 0x2B4) = CreateTextObj198E48__FPvPCcffi(FindFont1264A8__FPCc(fontName), 0, 0.0f, 0.0f, 0.0f);
     *(f32 *)(arg0 + 0x1BC) = 0.0f;
     return arg0;
+}
+#endif
+
+#include "game/GL.h"
+
+#ifdef NON_MATCHING
+// 0x0016FDE8: 22 of 162 words, only registers (the three halves of the colour and the masked index).
+static inline Vec3f *GetRingPoint16FDE8(Vec3f *base, u32 i, u32 mask)
+{
+    return &base[i & mask];
+}
+
+// Draws a trail through the last points of a ring as two strips, above and below, that fade to the oldest one.
+extern "C" void func_0016FDE8(char *arg0, int first, int mask, char *colorArg, char *heightArg)
+{
+    Vec3f *points = (Vec3f *)arg0;
+    f32 *color = (f32 *)colorArg;
+    f32 *height = (f32 *)heightArg;
+    u32 last = mask;
+    u32 i;
+    int n = last + 1;
+    do { } while (0);
+    f32 step = 1.0f / (f32)n;
+    f32 hh = *height * 0.5f;
+    f32 hr = color[0] * 0.5f;
+    f32 hg = color[1] * 0.5f;
+    f32 hb = color[2] * 0.5f;
+    f32 db = step * hb;
+    f32 dh = step * hh;
+    f32 dr = step * hr;
+    f32 dg = step * hg;
+    f32 h = dh;
+    f32 r;
+    f32 g;
+    Vec3f *p;
+    glBegin(5);
+    r = dr;
+    g = 0.0f;
+    p = GetRingPoint16FDE8(points, first, last);
+    glColor3f(g, g, g);
+    g = dg;
+    glVertex3f(p->x, p->y, p->z);
+    for (i = 1; i <= last; i++)
+    {
+        p = GetRingPoint16FDE8(points, first + i, last);
+        glColor3f(r, g, db);
+        r += dr;
+        g += dg;
+        glVertex3f(p->x, p->y, p->z);
+        glColor3f(0.0f, 0.0f, 0.0f);
+        glVertex3f(p->x, p->y + h, p->z);
+        h += dh;
+    }
+    glEnd();
+    h = dh;
+    glBegin(5);
+    r = dr;
+    g = 0.0f;
+    p = GetRingPoint16FDE8(points, first, last);
+    glColor3f(g, g, g);
+    g = dg;
+    glVertex3f(p->x, p->y, p->z);
+    for (i = 1; i <= last; i++)
+    {
+        p = GetRingPoint16FDE8(points, first + i, last);
+        glColor3f(0.0f, 0.0f, 0.0f);
+        glVertex3f(p->x, p->y - h, p->z);
+        h += dh;
+        glColor3f(r, g, db);
+        r += dr;
+        g += dg;
+        glVertex3f(p->x, p->y, p->z);
+    }
+    glEnd();
 }
 #endif

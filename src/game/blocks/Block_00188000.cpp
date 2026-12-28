@@ -150,7 +150,7 @@ void SceneNodeUpdate197510();       // 0x00197510
 void SceneNodeDraw19A6F0(void *);       // 0x0019A6F0
 void MemFree1BD978(void *); // 0x001BD978
 
-void func_0018B528()
+void Nop18B528()
 {
 }
 
@@ -260,7 +260,7 @@ int UnkObj18B748::IsState5018B750()
     return mField56C == 0x32;
 }
 
-int func_0018B7B8(int arg0)
+int GetPtr2B0_18B7B8(int arg0)
 {
     return arg0 + 0x2B0;
 }
@@ -291,7 +291,7 @@ void func_0018B988(int arg0, int arg1, int arg2, UnkObj18B988 *arg3)
     arg3->mFieldA0 = arg3->mFieldA0 + 1;
 }
 
-void func_0018BA58()
+void Action1974D8_18BA58()
 {
     func_001974D8();
 }
@@ -345,10 +345,10 @@ void *CreateCardTask190C88(); // 0x00190C88
 const char *GetVideoModeField00150A18(); // 0x00150A18
 const char *GetVideoModeField04150A40(); // 0x00150A40
 int GetVideoModeField08150A68(); // 0x00150A68
-void func_00190DC8(UnkSub190C88 *, const char *, const char *, int); // 0x00190DC8
+void SetTwoNames190DC8(UnkSub190C88 *, const char *, const char *, int); // 0x00190DC8
 int CreateSaveIconHeader191578(UnkSub190C88 *, const char *, const char *, const char *); // 0x00191578
-int func_00156300(); // 0x00156300
-int func_00156308(); // 0x00156308
+int GetSize134C_156300(); // 0x00156300
+int GetSize2490_156308(); // 0x00156308
 struct RecordsSave;
 void SaveRecords156310(RecordsSave *); // 0x00156310
 void ActionSprintf190E18(char *, char *); // 0x00190E18
@@ -405,22 +405,22 @@ UnkObj18B200 *CreateMemCard18B200()
     {
         InitSceneNodeAt1973A0(obj, 0.0f, 0.0f, 0.0f);
         do { obj->mField18 = (void *)data_0018AFF0; } while (0);
-        do { obj->mField20 = func_0018B528; } while (0);
+        do { obj->mField20 = Nop18B528; } while (0);
         do { obj->mField1C = func_0018B9C0; } while (0);
         obj->mField94 = (UnkSub190C88 *)CreateCardTask190C88();
         const char *a = GetVideoModeField00150A18();
         const char *b = GetVideoModeField04150A40();
-        func_00190DC8(obj->mField94, a, b, GetVideoModeField08150A68());
+        SetTwoNames190DC8(obj->mField94, a, b, GetVideoModeField08150A68());
         int v = CreateSaveIconHeader191578(obj->mField94, "list.ico", "list.ico", "list.ico");
         obj->mField564 = 0;
         obj->mField56C = 0;
         obj->mField560 = 0;
         obj->mField568 = 0x32;
         obj->mField98 = v;
-        int s1 = func_00156300();
+        int s1 = GetSize134C_156300();
         obj->mField538 = s1;
         obj->mField53C = func_001BD558(s1, 5);
-        int s2 = func_00156308();
+        int s2 = GetSize2490_156308();
         obj->mField540 = s2;
         void *p2 = func_001BD558(s2, 5);
         obj->mField544 = p2;
@@ -470,7 +470,7 @@ UnkObj18B200 *CreateMemCard18B200()
 }
 
 extern "C" {
-int func_00190D90__Fv(int);
+int IsNot190D88_190D90__Fv(int);
 void StartCardRequest1190EE8__FP12UnkObj191350i(int, int);
 int GetPortField84190EB8__Fii(int, int);
 int func_001911C8__Fv(int, int);
@@ -480,7 +480,7 @@ int func_00190F78(int, int);
 void func_0018AEA8(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
-    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    if (IsNot190D88_190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
     {
         switch (*(int *)(arg0 + 0x56C))
         {
@@ -547,7 +547,7 @@ f32 GetProgress18B760(void *arg0Void)
 int func_001AFD38(void *, f32);
 f32 EvalCurve1AF368(u8 *, u16 *, int, int);
 void CollectTrackFlags1AFA08(int, u16 *, int *, f32, f32);
-void func_00126708(void *, int);
+void StepGlobalSequence126708(void *, int);
 void Mat4x4FromQuat1B3BE8(void *, int, int);
 
 struct UnkObj18BAB8
@@ -636,7 +636,7 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
             {
                 u8 *trk = arg0->mTrackEv4C;
                 u8 *ev = (u8 *)(arg0->mKeyEv42 * trk[1] * 4 + (u32)trk);
-                func_00126708(*(void **)(ev + 0x1C), 0);
+                StepGlobalSequence126708(*(void **)(ev + 0x1C), 0);
             }
         }
         Mat4x4FromQuat1B3BE8(arg1, (int)&arg0->mRot2C, (int)&arg0->mPos20);
@@ -764,7 +764,7 @@ static inline int Check560(char *arg0)
 
 void func_0018A450(char *arg0)
 {
-    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    if (IsNot190D88_190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
     {
         switch (*(int *)(arg0 + 0x56C))
         {
@@ -792,7 +792,7 @@ void func_0018A450(char *arg0)
 
 void func_0018A6E8(char *arg0)
 {
-    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    if (IsNot190D88_190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
     {
         switch (*(int *)(arg0 + 0x56C))
         {
@@ -846,7 +846,7 @@ static inline int Check560_ge2(char *arg0)
 
 void func_00189348(char *arg0)
 {
-    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    if (IsNot190D88_190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
     {
         switch (*(int *)(arg0 + 0x56C))
         {
@@ -899,18 +899,18 @@ void func_00189A08(char *); // 0x00189A08
 void func_0018A188(char *); // 0x0018A188
 void func_0018A980(char *); // 0x0018A980
 void func_0018ABF8(char *); // 0x0018ABF8
-int func_00126068();        // 0x00126068
+int GetResourceField8_126068();        // 0x00126068
 
 #ifdef NON_MATCHING
 // 0x0018AFF0: 111 of 125 words differ (switch pivot 0x1F4 vs 0x190)
 void data_0018AFF0(char *arg0)
 {
-    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) == 0)
+    if (IsNot190D88_190D90__Fv(*(int *)(arg0 + 0x94)) == 0)
         return;
     switch (*(int *)(arg0 + 0x56C))
     {
     case 0:
-        if (func_00126068() == 0)
+        if (GetResourceField8_126068() == 0)
         {
             u32 n0 = *(u32 *)(arg0 + 0xA0);
             u32 n1 = *(u32 *)(arg0 + 0x144);
@@ -1045,7 +1045,7 @@ void *MemAlloc1BD958(int);
 void InitTimeRange1AFB60(char *, f32, f32);
 
 // Makes a node that plays one or two tracks, with the range of times they cover.
-void *func_0018BE68(int track0, int track1, int arg2)
+void *CreateTrackPlayerNode18BE68(int track0, int track1, int arg2)
 {
     AnimNode18BE68 *node = (AnimNode18BE68 *)MemAlloc1BD958(0x50);
     if (node != 0)
@@ -1233,7 +1233,7 @@ int IsKind618B848(UnkState18B558 *arg0)
 
 void func_0018ABF8(char *arg0)
 {
-    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    if (IsNot190D88_190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
     {
         switch (*(int *)(arg0 + 0x56C))
         {
@@ -1266,7 +1266,7 @@ void func_0018ABF8(char *arg0)
 
 void func_0018A188(char *arg0)
 {
-    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    if (IsNot190D88_190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
     {
         switch (*(int *)(arg0 + 0x56C))
         {
@@ -1303,7 +1303,7 @@ void func_0018A188(char *arg0)
 
 void func_0018A980(char *arg0)
 {
-    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    if (IsNot190D88_190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
     {
         switch (*(int *)(arg0 + 0x56C))
         {
@@ -1331,7 +1331,7 @@ void func_0018A980(char *arg0)
 
 void func_001890E0(char *arg0)
 {
-    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    if (IsNot190D88_190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
     {
         switch (*(int *)(arg0 + 0x56C))
         {
@@ -1356,7 +1356,7 @@ void func_001890E0(char *arg0)
 }
 
 
-int func_00156300__Fv(); // 0x00156300
+int GetSize134C_156300__Fv(); // 0x00156300
 extern "C" void func_0018FAF0__FPci(int, int); // 0x0018FAF0
 
 struct UnkFile1895C8
@@ -1376,12 +1376,12 @@ struct UnkFiles1895C8
 void SaveFiles1895C8(char *arg0)
 {
     u32 i;
-    if (func_00190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
+    if (IsNot190D88_190D90__Fv(*(int *)(arg0 + 0x94)) != 0)
     {
         switch (*(int *)(arg0 + 0x56C))
         {
         case 0x384:
-            *(int *)(arg0 + 0x54C) = func_00156300__Fv();
+            *(int *)(arg0 + 0x54C) = GetSize134C_156300__Fv();
             *(void **)(arg0 + 0x550) = MemAlloc1BD958(*(int *)(arg0 + 0x54C));
             memset(*(void **)(arg0 + 0x550), 0, *(int *)(arg0 + 0x54C));
             StartCardRequest1190EE8__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));

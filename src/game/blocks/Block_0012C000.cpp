@@ -8,7 +8,7 @@ void Nop12E5F8()
 {
 }
 
-int func_0012ECB8(int arg0)
+int GetPtr10_12ECB8(int arg0)
 {
     return arg0 + 0x10;
 }
@@ -184,7 +184,7 @@ struct UnkObj12E280
 f32 EvalCurve1AF368(u8 *, u16 *, int, int); // 0x001AF368
 void Mat4x4TransformPoint1B3928(void *, f32 *, int);   // 0x001B3928
 
-void func_0012E280(UnkObj12E280 *arg0, int arg1, u16 *arg2, int arg3)
+void EvalCurveWorldPos12E280(UnkObj12E280 *arg0, int arg1, u16 *arg2, int arg3)
 {
     f32 sp0;
     EvalCurve1AF368(arg0->mFieldC0, arg2, arg1, (int)&sp0);
@@ -295,7 +295,7 @@ struct Player
 };
 
 void func_00122DC8(Player *); // 0x00122DC8
-void func_0012DE00(int, f32); // 0x0012DE00
+void MoveObjectsAlongCurves12DE00(int, f32); // 0x0012DE00
 
 void func_0012F258(UnkObj12F248 *arg0, int arg1)
 {
@@ -315,7 +315,7 @@ struct UnkObj12E7B8
 
 void func_0012E7B8(UnkObj12E7B8 *arg0, int arg1)
 {
-    func_0012DE00(arg1, arg0->mField1C);
+    MoveObjectsAlongCurves12DE00(arg1, arg0->mField1C);
 }
 
 struct DynArray1BB0D0 { void Destroy(); }; // 0x001BB168
@@ -400,7 +400,7 @@ void func_0012EB98()
     func_0012EBF8(GetMgr12EB98());
 }
 
-void func_0012ECD0(f32 arg0)
+void UpdateGlobalSpinningItems12ECD0(f32 arg0)
 {
     func_0012ED40(GetMgr12EB98(), arg0);
 }
@@ -417,21 +417,21 @@ void SampleTrackFn081AF480(u8 *, int, Vec4f *); // 0x001AF480
 f32 SampleTrackQuat281AF508(u8 *, int, Vec4f *); // 0x001AF508
 void Mat4x4RotateVec1B39A8(u8 *, Vec4f *, int); // 0x001B39A8
 
-void func_0012E2D8(UnkObj12E280 *arg0, int arg1, int arg2)
+void SampleTrack04World12E2D8(UnkObj12E280 *arg0, int arg1, int arg2)
 {
     Vec4f sp0;
     SampleTrackFn041AF3F8(arg0->mFieldC0, arg1, &sp0);
     Mat4x4RotateVec1B39A8(arg0->mSub40, &sp0, arg2);
 }
 
-void func_0012E320(UnkObj12E280 *arg0, int arg1, int arg2)
+void SampleTrack08World12E320(UnkObj12E280 *arg0, int arg1, int arg2)
 {
     Vec4f sp0;
     SampleTrackFn081AF480(arg0->mFieldC0, arg1, &sp0);
     Mat4x4RotateVec1B39A8(arg0->mSub40, &sp0, arg2);
 }
 
-void func_0012E368(UnkObj12E280 *arg0, int arg1, int arg2)
+void SampleTrack28World12E368(UnkObj12E280 *arg0, int arg1, int arg2)
 {
     Vec4f sp0;
     SampleTrackQuat281AF508(arg0->mFieldC0, arg1, &sp0);
@@ -775,7 +775,7 @@ void RemovePlayer12F2D8(UnkList12F2D8 *arg0, Player *arg1)
 }
 
 extern int data_0025E168[];
-int func_0012E9A8(int i)
+int GetTable25E168_12E9A8(int i)
 {
     return data_0025E168[i];
 }
@@ -792,7 +792,7 @@ struct UnkObj12F4E0
     int mField98; // 0x98
 };
 
-UnkObj12F4E0 *func_0012F4E0()
+UnkObj12F4E0 *CreateSceneNodeF0_12F4E0()
 {
     UnkObj12F4E0 *obj = (UnkObj12F4E0 *)MemAllocAligned1BD558(0xF0, 4);
     if (obj != 0)
@@ -839,7 +839,7 @@ struct UnkObj12E3B0
     UnkTbl12E3B0 *mFieldC0; // 0xC0
 };
 
-int func_0012E3B0(UnkObj12E3B0 *arg0, f32 t)
+int CompareTimeWithTrack12E3B0(UnkObj12E3B0 *arg0, f32 t)
 {
     UnkTbl12E3B0 *tbl = arg0->mFieldC0;
     int r = 0;
@@ -991,7 +991,7 @@ void *GetSoundEffects142320();
 int func_0012F1B8(void *, int);
 extern "C" {
 void func_00121B88(void *, f32);
-char *func_00123208__6Player(void *);
+char *SelectNodeOfField28_123208__6Player(void *);
 void func_00191F80__FPvP7Mat4x4fT1(void *, void *, void *);
 void *GetField28__6Player(void *);
 int GetField7C__9ObjCamera(void *);
@@ -1019,7 +1019,7 @@ void func_0012EF78(void *arg0Void, f32 fparg0)
         if (func_0012F1B8(arg0, i) != 0)
         {
             fp++;
-            char *p = func_00123208__6Player(arr[i]);
+            char *p = SelectNodeOfField28_123208__6Player(arr[i]);
             do { func_00191F80__FPvP7Mat4x4fT1(p, &sp0, &sp40); } while (0);
             func_00141FD8__FPviiP5Vec3fT3ii(sp80, i, p + 4, &sp60, &sp40, GetField7C__9ObjCamera(GetField28__6Player(arr[i])), 0);
         }
@@ -1530,7 +1530,7 @@ static inline int ParentMoved12DE00(UnkAnim12DE00 *obj)
 }
 
 // Moves every object along its curves and marks and reports the ones that changed.
-void func_0012DE00(int arg0, f32 dt)
+void MoveObjectsAlongCurves12DE00(int arg0, f32 dt)
 {
     if (0.0f != dt)
     {
@@ -1845,4 +1845,88 @@ int KindFromHash12E848(int hash)
     case (int)0xF4DEBB78: return 12;
     default: return 13;
     }
+}
+
+extern "C" {
+int GetCount__14UnkArray1BB0D0(void *);
+void *ArrayGetElement1BB098__FPvi__FPvi(void *, int);
+void TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(void *, void *);
+void Mat4x4TransformPoint1B3928__FPvPfi(void *, void *, void *);
+}
+int func_001B2778(void *, void *);
+
+struct UnkSphere12D428
+{
+    Vec3f mCenter00;
+    f32 mRadius0C;
+};
+
+struct UnkPath12D428
+{
+    char mPad00[0x40];
+    char mMatrix40[0x64];
+    char mBoxA4[0x1C];
+    char *mTrackC0;
+    char mPadC4[0xC];
+    int mFlagsD0;
+};
+
+struct UnkPaths12D428
+{
+    void *mList00;
+    char mPad04[0x18];
+    f32 mRadius1C;
+};
+
+static inline int FindSegment12D428(char *arg0, int arg1, f32 *arg2, f32 *arg3)
+{
+    UnkRay12F8D8 sp0;
+    f32 sp20;
+    u32 i;
+    int hit = 0;
+    for (i = 0; i < (u32)(*(u16 *)(arg0 + 0xC) - 1); i++)
+    {
+        u8 stride = *(u8 *)(arg0 + 1);
+        f32 *p3 = (f32 *)(arg0 + ((i * stride * 4) + 0x10));
+        f32 *p4 = (f32 *)(arg0 + (((i + 1) * stride * 4) + 0x10));
+        Vec3f *v0 = (Vec3f *)(p3 + 1);
+        Vec3f *v1 = (Vec3f *)(p4 + 1);
+        func_0012F8D8(&sp0, v0, v1);
+        if (RayHitsSphere12F718(arg1, &sp0) != 0)
+        {
+            hit = 1;
+            *arg3 = PointToSegmentDistSq184A98(v0, v1, arg1, &sp20);
+            *arg2 = p3[0] + sp20 * (p4[0] - p3[0]);
+            break;
+        }
+    }
+    return hit;
+}
+
+// The first path of the list that passes near a point: how far it is and in which moment of the path.
+UnkPath12D428 *FindTrackNearPoint12D428(void *arg0Void, Vec3f *pos, int *dist, f32 *time)
+{
+    UnkPaths12D428 *arg0 = (UnkPaths12D428 *)arg0Void;
+    int i;
+    UnkPath12D428 *found = 0;
+    for (i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mList00); i++)
+    {
+        UnkPath12D428 *path = (UnkPath12D428 *)ArrayGetElement1BB098__FPvi__FPvi(arg0->mList00, i);
+        if (path->mFlagsD0 & 4)
+        {
+            UnkSphere12D428 sphere;
+            char inverse[0x40];
+            Vec3f local;
+            TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(inverse, path->mMatrix40);
+            Mat4x4TransformPoint1B3928__FPvPfi(inverse, pos, &local);
+            do { sphere.mCenter00.x = local.x; sphere.mCenter00.y = local.y; sphere.mCenter00.z = local.z; } while (0);
+            do { sphere.mRadius0C = arg0->mRadius1C; } while (0);
+            if (func_001B2778(path->mBoxA4, &sphere) && FindSegment12D428(path->mTrackC0, (int)&sphere, time, (f32 *)dist))
+            {
+                found = path;
+                break;
+            }
+        }
+    }
+    return found;
 }

@@ -4,7 +4,7 @@
 #include "common/types.h"
 
 // 0x30-byte object spawned at a position (constructor 0x001418E0). Probably a positional sound:
-// Pickup passes the CRC32 of its "sound" name as the id. Also used by func_00116B00.
+// Pickup passes the CRC32 of its "sound" name as the id. Also used by SpawnHitEffects116B00.
 class SoundEffect
 {
 public:
@@ -17,7 +17,7 @@ public:
     Vec3f mPos00;   // 0x00
     Vec3f mVel0C;   // 0x0C
     f32 mRadiusSq18;// 0x18
-    f32 field_0x1C; // func_00116B00 sets it to min(0.1 * (sum of both objects' field_0x150), 1)
+    f32 field_0x1C; // SpawnHitEffects116B00 sets it to min(0.1 * (sum of both objects' field_0x150), 1)
     f32 mField20;   // 0x20
     int mBuffer24;   // 0x24
     int mSoundId28;   // 0x28

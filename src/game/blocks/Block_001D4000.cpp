@@ -1170,7 +1170,7 @@ extern "C" void func_00206660__FPvN20(const void *, const void *, void *);
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
 
 // Turns a core to the position of another one it hangs from and writes the turn to arg2.
-void func_001D8058(char *arg0, char *arg1, Quat1D7520 *arg2)
+void TurnCoreToParent1D8058(char *arg0, char *arg1, Quat1D7520 *arg2)
 {
     VuMat m;
     if (arg1 == *(char **)(arg0 + 0x168))

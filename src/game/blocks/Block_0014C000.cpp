@@ -45,7 +45,7 @@ void Nop14C4E0()
 {
 }
 
-int func_0014C908(int arg0)
+int GetPtr4_14C908(int arg0)
 {
     return arg0 + 4;
 }
@@ -72,7 +72,7 @@ void FreeMem14CAC8(void *arg0)
     MemFree1BD978(arg0);
 }
 
-int func_0014CAE8(int arg0)
+int GetPtrC_14CAE8(int arg0)
 {
     return arg0 + 0xC;
 }
@@ -207,7 +207,7 @@ void UnkObj14F5D8::Method14F5D8()
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-int func_0014C900(int *arg0)
+int GetFirstWord14C900(int *arg0)
 {
     return *arg0;
 }
@@ -399,7 +399,7 @@ struct UnkObj14FA38
 int CreateShapeGroupFromStream180968(int, int);   // 0x00180968
 void ArrayPushBack1BB250(int, int *); // 0x001BB250
 
-void func_0014FA38(UnkObj14FA38 *arg0, int arg1, int arg2)
+void AddShapeGroupFromStream14FA38(UnkObj14FA38 *arg0, int arg1, int arg2)
 {
     int sp0 = CreateShapeGroupFromStream180968(arg1, arg2);
     if (sp0 != 0)
@@ -629,7 +629,7 @@ struct UnkObj14E708
     int mFieldD4;
 };
 
-int func_0014E708(int arg0, int, int, UnkObj14E708 *arg3)
+int AddStreamFromResource14E708(int arg0, int, int, UnkObj14E708 *arg3)
 {
     int buf[4];
     Init1B0F60((int) buf, arg0);
@@ -745,7 +745,7 @@ struct UnkObj14E760B
     int mFieldD8; // 0xD8
 };
 
-int func_0014E760(UnkObj14E760 *arg0, int, int, UnkObj14E760B *arg3)
+int AddKindBit14E760(UnkObj14E760 *arg0, int, int, UnkObj14E760B *arg3)
 {
     int sp[2];
     int s = arg0->mField08;
@@ -778,7 +778,7 @@ void func_0014EAA8(UnkObj14EAA8 *arg0, UnkBlob14EAA8 *arg1)
 #endif
 
 int FindResourcesByKind184E28(int, int, int *); // 0x00184E28
-int func_0018BE68(int, int, int);   // 0x0018BE68
+int CreateTrackPlayerNode18BE68(int, int, int);   // 0x0018BE68
 
 int func_0014F0C0(int arg0)
 {
@@ -787,7 +787,7 @@ int func_0014F0C0(int arg0)
     memset(sp, 0, 0xC);
     r = 0;
     if (FindResourcesByKind184E28(arg0, 3, sp) != 0)
-        r = func_0018BE68(sp[0], sp[1], sp[2]);
+        r = CreateTrackPlayerNode18BE68(sp[0], sp[1], sp[2]);
     return r;
 }
 
@@ -829,7 +829,7 @@ void func_0014E860(UnkObj14E860 *arg0)
     } while (0);
 }
 
-void func_0014FB08(EnvObj *, UnkObjDef *, int);                                     // 0x0014FB08
+void InitEnvObjWithDef14FB08(EnvObj *, UnkObjDef *, int);                                     // 0x0014FB08
 extern "C" void *func_0014EFB8Ret(UnkObj14EFB8 *, UnkObjDef *) __asm__("func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef");
 int func_001B0D08(void *);                                                          // 0x001B0D08
 
@@ -858,7 +858,7 @@ UnkObj14E798 *func_0014E798(UnkOwner14E798 *arg0, UnkObj14EFB8 *arg1, UnkObjDef 
     UnkObj14E798 *obj = (UnkObj14E798 *)MemAlloc1BD958(0x24);
     if (obj != 0)
     {
-        func_0014FB08((EnvObj *)obj, arg2, 0);
+        InitEnvObjWithDef14FB08((EnvObj *)obj, arg2, 0);
         UnkSub14E798 *t = (UnkSub14E798 *)func_0014EFB8Ret(arg1, arg2);
         obj->mField18 = t;
         t->mFieldA8 = obj;
@@ -993,8 +993,8 @@ void *CreateStaticEnvNode14CDC0(int arg0)
         *(void **)(p + 0xD8) = ArrayCreate1BB0E0(8);
         *(void **)(p + 0xDC) = ArrayCreate1BB0E0(4);
         *(void **)(p + 0xE4) = ArrayCreate1BB0E0(4);
-        func_00126198(9, (int)func_0014E708, (int)p);
-        func_00126198(0xF, (int)func_0014E760, (int)p);
+        func_00126198(9, (int)AddStreamFromResource14E708, (int)p);
+        func_00126198(0xF, (int)AddKindBit14E760, (int)p);
         *(u32 *)(p + 0xE0) = 0xFFFFFFFF;
     }
     return p;
@@ -1089,7 +1089,7 @@ char *func_0014CB88(char *arg0, UnkObjDef *arg1)
     char *obj = (char *)func_001BD558__Fii(0x80, 4);
     if (obj != 0)
     {
-        func_0014FB08((EnvObj *)obj, arg1, 0);
+        InitEnvObjWithDef14FB08((EnvObj *)obj, arg1, 0);
         Mat4x4FromQuat1B3BE8(obj + 0x20, (int)(arg0 + 0x24), (int)(arg0 + 0x18));
         *(f32 *)(obj + 0x60) = *(f32 *)(arg0 + 0x24);
         *(f32 *)(obj + 0x64) = *(f32 *)(arg0 + 0x28);
@@ -1248,7 +1248,7 @@ void *func_0014F618(int *arg0, UnkObjDef *arg1, int arg2)
     char *temp_v0 = (char *)MemAlloc1BD958(0x20);
     if (temp_v0 != 0)
     {
-        func_0014FB08((EnvObj *)temp_v0, arg1, 0);
+        InitEnvObjWithDef14FB08((EnvObj *)temp_v0, arg1, 0);
         do { *(int *)(temp_v0 + 0) = *arg0; } while (0);
         *(int *)(temp_v0 + 0x18) = arg2;
         int var_s2 = 0;
@@ -1538,12 +1538,12 @@ void CopyEntryTable14CA00(void *arg0, void *arg1)
 }
 
 // 4/48 diffs at +0x090..+0x0A0 (lwc1/swc1 scheduling of y/z in second Vec3 copy).
-extern "C" void func_0014FB08__FP6EnvObjP9UnkObjDefi(void *, int, int); // 0x0014FB08
+extern "C" void InitEnvObjWithDef14FB08__FP6EnvObjP9UnkObjDefi(void *, int, int); // 0x0014FB08
 void MakeOrientedBox1B2640(void *, void *);                          // 0x001B2640
 
 void func_0014D950(char *arg0, char *arg1, int arg2)
 {
-    func_0014FB08__FP6EnvObjP9UnkObjDefi(arg0, arg2, 0);
+    InitEnvObjWithDef14FB08__FP6EnvObjP9UnkObjDefi(arg0, arg2, 0);
     do { *(int *)(arg0 + 0) = *(int *)(arg1 + 0); } while (0);
     Mat4x4FromQuat1B3BE8(arg0 + 0x20, (int)(arg1 + 0x24), (int)(arg1 + 0x18));
     *(int *)(arg0 + 0x64) = 0;
@@ -1691,7 +1691,7 @@ void func_0014D2E0(char *arg0)
 }
 #endif
 
-int func_0014FAD0(int arg0)
+int GetObjectFlagsFromDef14FAD0(int arg0)
 {
     unsigned long f = (arg0 & 1) ? 0 : 8;
     f = (int)f;
@@ -1725,7 +1725,7 @@ static inline int FindBody14F4B0(int id)
     int body = 0;
     memset(found, 0, 0xC);
     if (FindResourcesByKind184E28(id, 3, found) != 0)
-        body = func_0018BE68(found[0], found[1], found[2]);
+        body = CreateTrackPlayerNode18BE68(found[0], found[1], found[2]);
     return body;
 }
 
@@ -1858,7 +1858,7 @@ void func_00126620__Fiiii(int, void *, void *, int);
 void *func_001437D0__FiP9UnkObjDefP12UnkObj1437D0(int, int, void *);
 void *func_001439F8__FiP9UnkObjDefP12UnkObj1437D0(int, int, void *);
 void *func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef(void *, int);
-void func_0014FB08__FPvii(void *, int, int);
+void InitEnvObjWithDef14FB08__FPvii(void *, int, int);
 void *func_001622F8__FP12UnkObj1621F8P12UnkArg1622F8P14FlockDef161F38(void *, void *, int);
 void *func_00163A50(void *, void *, int);
 void func_0016F8D0__FPv(int, int);
@@ -1877,7 +1877,7 @@ static void *MakeEntity14DE38(char *arg1, int arg2, void *physObj)
     char *ent = (char *)MemAlloc1BD958(0x20);
     if (!ent)
         return 0;
-    func_0014FB08__FPvii(ent, arg2, 0);
+    InitEnvObjWithDef14FB08__FPvii(ent, arg2, 0);
     *(int *)ent = *(int *)arg1;
     *(void **)(ent + 0x18) = physObj;
     int col = 0;
@@ -1923,7 +1923,7 @@ extern "C" void func_0014DE38(char *arg0, char *arg1, int arg2)
         memset(info, 0, 0xC);
         int r = 0;
         if (func_00184E28__FiiPi(*(int *)arg1, 3, info))
-            r = func_0018BE68(info[0], info[1], info[2]);
+            r = CreateTrackPlayerNode18BE68(info[0], info[1], info[2]);
         func_00170CB8__FPci(arg1, r);
         break;
     }
@@ -1999,7 +1999,7 @@ extern "C" void func_0014DE38(char *arg0, char *arg1, int arg2)
         char *ent = (char *)MemAlloc1BD958(0x24);
         if (ent)
         {
-            func_0014FB08__FPvii(ent, arg2, 0);
+            InitEnvObjWithDef14FB08__FPvii(ent, arg2, 0);
             char *o = (char *)func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef(arg1, arg2);
             *(char **)(ent + 0x18) = o;
             *(char **)(o + 0xA8) = ent;
@@ -2091,7 +2091,7 @@ struct UnkDefFlags14FB08
 };
 
 // Starts an object with its definition, whose flags give the ones of the object.
-void func_0014FB08(void *arg0Void, int arg1, int arg2)
+void InitEnvObjWithDef14FB08(void *arg0Void, int arg1, int arg2)
 {
     UnkRef14FB08 *arg0 = (UnkRef14FB08 *)arg0Void;
     arg0->mField00 = 0;
@@ -2153,7 +2153,7 @@ struct UnkFlags14F820
     u8 mFlags00;
 };
 
-void func_0014F820(UnkFlags14F820 *arg0, int arg1, int arg2)
+void ToggleFlag1_14F820(UnkFlags14F820 *arg0, int arg1, int arg2)
 {
     switch (arg2)
     {

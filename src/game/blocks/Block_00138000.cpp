@@ -397,7 +397,7 @@ void Action13B300(UnkObj13B270 *arg0)
     DrawNodes13B300(arg0);
 }
 
-void func_0013B400(AI_Vehicle *arg0, UnkObj13B400 *arg1)
+void ResolveNodePointers13B400(AI_Vehicle *arg0, UnkObj13B400 *arg1)
 {
     for (int i = 0; i < arg1->mCount3C; i++)
     {
@@ -1573,7 +1573,7 @@ void StrCat151D70__FPcPCc(char *, const char *);
 void *__builtin_new(unsigned int);
 int func_00140EC8__FP12UnkObj140EC8i(void *, int);
 int func_00155460__Fv();
-int func_00155508__Fv();
+int IsLevelKind0OutsideModes3And4_155508__Fv();
 int func_001559F0__Fv();
 int func_001585F8__FP12UnkObj158860(void *);
 void func_00158790__FPviiii(int, int, int, int, int);
@@ -1718,7 +1718,7 @@ extern "C" void *func_0013B518(int arg0, int arg1, int arg3, int arg4, int arg5,
     {
         int *ent = (int *)(data_0025E3F0 + i * 0x10);
         if (ent[2] == 2) ent[0] = func_00155460__Fv() ? (ent[0] & ~4) : (ent[0] | 4);
-        else if (ent[2] == 11) ent[0] = func_00155508__Fv() ? (ent[0] & ~4) : (ent[0] | 4);
+        else if (ent[2] == 11) ent[0] = IsLevelKind0OutsideModes3And4_155508__Fv() ? (ent[0] & ~4) : (ent[0] | 4);
     }
     for (int i = 0; i < 6; i++)
     {

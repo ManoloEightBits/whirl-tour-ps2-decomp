@@ -43,7 +43,7 @@ void func_001A4E78(int arg0)
 void InitGraphics19B798(int, int, int, int); // 0x0019B798
 void GLInitState1A0C10();    // 0x001A0C10
 
-void func_001A4D78(int arg0, int arg1, int arg2)
+void InitGraphicsAndGL1A4D78(int arg0, int arg1, int arg2)
 {
     InitGraphics19B798(arg0, arg1, arg2, 0x420000);
     GLInitState1A0C10();
@@ -467,7 +467,7 @@ void glColor4iDup1A4F60(int arg0, int arg1, int arg2, int arg3)
 }
 
 extern unsigned data_00265D30;
-void func_001A4DD8(int arg0)
+void SetGlobalFlag265D30_1A4DD8(int arg0)
 {
     unsigned *p = &data_00265D30;
     if (arg0 != 0x9001)

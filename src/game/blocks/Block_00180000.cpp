@@ -440,17 +440,17 @@ void UploadTexture19A370();         // 0x0019A370
 f32 Sin1B1910(f32);           // 0x001B1910
 f32 Cos1B19E8(f32);           // 0x001B19E8
 
-int func_00180ED8(int arg0)
+int GetPtr30_180ED8(int arg0)
 {
     return arg0 + 0x30;
 }
 
-int func_00180EE0(int arg0)
+int GetPtr50_180EE0(int arg0)
 {
     return arg0 + 0x50;
 }
 
-void func_00180EE8()
+void Nop180EE8()
 {
 }
 
@@ -666,7 +666,7 @@ void UnkObj1820C0::Init1820C0(const char *name, int v)
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-void func_001821A0(int *arg0, int arg1)
+void SetFirstWord1821A0(int *arg0, int arg1)
 {
     *arg0 = arg1;
 }
@@ -891,7 +891,7 @@ int UnkObj183480::GetField8()
 }
 
 // The sub-object at +0x34 when the type at +0x00 is 2 or 3, else null.
-void *func_001835A8(UnkObj1835A8 *obj)
+void *GetSub34IfType2Or3_1835A8(UnkObj1835A8 *obj)
 {
     if ((u32)(obj->mType00 - 2) < 2U)
     {
@@ -900,7 +900,7 @@ void *func_001835A8(UnkObj1835A8 *obj)
     return 0;
 }
 
-int func_001835D0(int *arg0)
+int GetFirstWord1835D0(int *arg0)
 {
     return *arg0;
 }

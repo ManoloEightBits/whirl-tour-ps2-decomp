@@ -320,7 +320,7 @@ void Vec4Lerp1B4E90(UnkVec1B4E90 *dst, UnkVec1B4E90 *a, UnkVec1B4E90 *b, f32 t)
 void MemFree1BD978(void *); // 0x001BD978
 void srand(int);    // 0x002306F0
 
-void func_001B4F08()
+void Nop1B4F08()
 {
 }
 
@@ -329,7 +329,7 @@ void SeedRandZero1B4F10()
     srand(0);
 }
 
-void func_001B4F30()
+void Nop1B4F30()
 {
 }
 
@@ -380,7 +380,7 @@ int func_001B61C0(void *arg0, int arg1)
 }
 
 void func_001BB250(int, int *); // 0x001BB250
-void func_001B61D8(Obj1B61D8 *arg0, const char *arg1, int arg2, int arg3)
+void AddNamedPair1B61D8(Obj1B61D8 *arg0, const char *arg1, int arg2, int arg3)
 {
     struct { int v[2]; char name[0x78]; } s;
     s.v[0] = arg2;
