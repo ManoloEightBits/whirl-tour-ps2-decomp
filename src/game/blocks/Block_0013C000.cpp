@@ -963,3 +963,83 @@ extern "C" void func_0013E420(void *arg0, int menuInt, void *textVoid, f32 x, f3
     glDepthMask(1);
     DrawEnd19A6B0();
 }
+
+struct UnkObj140B98
+{
+    TextObj *mText00;
+    void *mBody04;
+    int mModel08;
+    int mModel0C;
+    f32 mTime10;
+    int mNumber14;
+};
+
+int AnyFieldSet1C41555C0(); // 0x001555C0
+
+// The two locals make the constants load before the pointer.
+#define SET_SCALE_140B98(text, xy) { f32 z_ = 1.0f; f32 xy_ = (xy); (text)->mScale1C.Set(xy_, xy_, z_); }
+
+// Draws the text of the screen (a number, or how many of the eight flags of the context are set) and its two models.
+extern "C" void func_00140B98(int arg0Int)
+{
+    UnkObj140B98 *arg0 = (UnkObj140B98 *)arg0Int;
+    {
+        char buf[0x40];
+        DrawBegin19A640();
+        int mode = *(int *)gGameCtx262250;
+        if ((mode == 4) ? 1 : (mode == 5))
+        {
+            if (arg0->mNumber14 == 99)
+                strcpy(buf, GetText151D40(0x1DB));
+            else
+                sprintf(buf, GetText151D40(0x1DA), arg0->mNumber14 + 1);
+            TEXT_ADD_ALIGN(arg0->mText00, 2);
+            TEXT_SET_POS(arg0->mText00, 500.0f, 800.0f, 0.0f);
+            SET_SCALE_140B98(arg0->mText00, 1.0f)
+            TEXT_SET_STRING(arg0->mText00, buf);
+            DrawText19B758(arg0->mText00);
+        }
+        else
+        {
+            TEXT_ADD_ALIGN(arg0->mText00, 2);
+            TEXT_SET_POS(arg0->mText00, 500.0f, 800.0f, 0.0f);
+            SET_SCALE_140B98(arg0->mText00, 1.0f)
+            TEXT_SET_STRING(arg0->mText00, GetText151D40(0x1D7));
+            DrawText19B758(arg0->mText00);
+            int set = 0;
+            for (int i = 0; i < 8; i++)
+            {
+                if (((int *)((char *)gGameCtx262250 + 0x4D4))[i] != 0)
+                    set++;
+            }
+            if (set < 8)
+                sprintf(buf, GetText151D40(0x1D8), set);
+            else if (AnyFieldSet1C41555C0() != 0)
+                strcpy(buf, GetText151D40(0x1D9));
+            else
+                buf[0] = 0;
+            arg0->mText00->mPos04.Set(500.0f, 200.0f, 0.0f);
+            SET_SCALE_140B98(arg0->mText00, 0.9f)
+            TEXT_SET_STRING(arg0->mText00, buf);
+            DrawText19B758(arg0->mText00);
+        }
+        DrawEnd19A6B0();
+    }
+    Mat4x4f mat;
+    Mat4x4f inverse;
+    func_00191F80(arg0->mBody04, &mat, &inverse);
+    glPushMatrix();
+    glLoadMatrixf((f32 *)&mat);
+    glRotatef(90.0f, 0.0f, 0.0f, 1.0f);
+    glRotatef(90.0f, 1.0f, 0.0f, 0.0f);
+    if (arg0->mModel08 != 0)
+    {
+        glPushMatrix();
+        glRotatef(arg0->mTime10 * 100.0f, 1.0f, 0.0f, 0.0f);
+        DrawModel196110__FPv(arg0->mModel08);
+        glPopMatrix();
+    }
+    if (arg0->mModel0C != 0)
+        DrawModel196110__FPv(arg0->mModel0C);
+    glPopMatrix();
+}

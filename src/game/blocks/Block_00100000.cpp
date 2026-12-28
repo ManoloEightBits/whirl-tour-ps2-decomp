@@ -1939,3 +1939,122 @@ void func_00101310(char *arg0, void *posVoid, void *directionVoid)
     } while (0);
 }
 #endif
+
+extern "C" void *AIAgentInit158D88__FP12UnkObj158D88iSc(void *, int, s8);
+extern "C" void func_00106A20__FP12UnkObj106A20iiii(void *, void *, int, int, void *);
+extern "C" void AddNameTableEntry126620__Fiiii(int, void *, void *, int);
+extern "C" void EvalCurve1AF368__FPUcPUsii(u8 *, u16 *, f32 *, Vec3f *);
+extern "C" void SampleTrackFn041AF3F8__FPUcPUsif(u8 *, u16 *, Vec3f *, f32);
+extern "C" void SampleTrackQuat281AF508__FPUcPUsif(u8 *, u16 *, Vec3f *, f32);
+extern "C" void ClearFlag400000_106E68__12UnkObj106E68(void *);
+extern "C" void Mat4x4Identity1B38D0__FPv(void *);
+extern "C" f32 sqrtf(f32);
+void func_00103750(char *, int); // 0x00103750
+extern char data_00281740[];
+
+struct UnkAgent1033E0
+{
+    char pad00[0x20];
+    int mFlags20;
+    char pad24[0x78];
+    void *mVtbl9C;
+    char padA0[0x30];
+    Mat4x4f mMatD0;
+    char pad110[0x58];
+    u16 mKey168;
+    char pad16A[2];
+    f32 mTime16C;
+};
+
+static inline void Normalize1033E0(Vec3f *v)
+{
+    f32 length = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    if (length > 0.00001f)
+    {
+        f32 k = 1.0f / length;
+        v->x *= k;
+        v->y *= k;
+        v->z *= k;
+    }
+}
+
+static inline void Cross1033E0(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->Set(a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x);
+}
+
+static inline void SetRowAt1033E0(Mat4x4f *m, int row, const Vec3f *v)
+{
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+    m->row[row].x = x;
+    m->row[row].y = y;
+    m->row[row].z = z;
+    m->row[row].w = 0.0f;
+}
+
+// Builds an agent that follows a curve, at the point of the given key and turned along it.
+void *func_001033E0(void *arg0Void, int *def, int arg2, int *arg3, int arg4, int curveInt, u16 key)
+{
+    UnkAgent1033E0 *arg0 = (UnkAgent1033E0 *)arg0Void;
+    u8 *curve = (u8 *)curveInt;
+    AIAgentInit158D88__FP12UnkObj158D88iSc(arg0, arg4, 3);
+    arg0->mVtbl9C = data_00281740;
+    func_00106A20__FP12UnkObj106A20iiii(arg0, def, arg2, arg4, curve);
+    if (def[13] != 0)
+    {
+        arg0->mFlags20 = 0x400200;
+        AddNameTableEntry126620__Fiiii(def[13], arg0, (void *)ClearFlag400000_106E68__12UnkObj106E68, 0);
+    }
+    else
+    {
+        arg0->mFlags20 = 0x10;
+    }
+    key--;
+    if (key < *(u16 *)(curve + 0xC))
+        arg0->mTime16C = *(f32 *)(curve + key * curve[1] * 4 + 0x10);
+    else
+        arg0->mTime16C = 0.0f;
+    Vec3f pos;
+    Vec3f front;
+    Vec3f up;
+    Vec3f right;
+    EvalCurve1AF368__FPUcPUsii(curve, &arg0->mKey168, &arg0->mTime16C, &pos);
+    SampleTrackFn041AF3F8__FPUcPUsif(curve, &arg0->mKey168, &front, arg0->mTime16C);
+    Normalize1033E0(&front);
+    SampleTrackQuat281AF508__FPUcPUsif(curve, &arg0->mKey168, &up, arg0->mTime16C);
+    Cross1033E0(&right, &up, &front);
+    Normalize1033E0(&right);
+    Cross1033E0(&front, &right, &up);
+    Normalize1033E0(&front);
+    Mat4x4f *mat = &arg0->mMatD0;
+    Mat4x4Identity1B38D0__FPv(mat);
+    do
+    {
+        f32 x = front.x;
+        f32 y = front.y;
+        f32 z = front.z;
+        ((f32 *)mat)[8] = x;
+        ((f32 *)mat)[9] = y;
+        ((f32 *)mat)[10] = z;
+        ((f32 *)mat)[11] = 0.0f;
+    } while (0);
+    do
+    {
+        SetRowAt1033E0(mat, 0, &right);
+    } while (0);
+    do
+    {
+        SetRowAt1033E0(mat, 1, &up);
+    } while (0);
+    do
+    {
+        mat->row[3].x = pos.x;
+        mat->row[3].y = pos.y;
+        mat->row[3].z = pos.z;
+        mat->row[3].w = 1.0f;
+    } while (0);
+    func_00103750((char *)arg0, (int)arg3);
+    return arg0;
+}

@@ -1876,3 +1876,11 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **`$s` registers handed out in another order, with everything else equal:** `do { } while (0)` around a pair of statements raises the weight of the variables
   they use (`0x0014DA10`, 37 words to 12).
 - **`sw $zero` that sinks below the loads that follow it:** put that single store in its own `do { } while (0)` (`0x0011D888`).
+- **`beq 4` and `bnel 5` where `mode == 4 || mode == 5` becomes `addiu -4` / `sltiu 2`:** `(mode == 4) ? 1 : (mode == 5)` (`0x00140B98`).
+- **The constants of a `Set` loaded before the pointer (`lui`/`mtc1`, then `lw $v1, 0($s1)`):** locals for the values before the call, in the order the game loads them
+  from last to first (`0x00140B98`).
+- **A `nop` too many after a join of two branches:** the statement there is not one of the `TEXT_SET_*` macros: their `do { } while (0)` aligns the label (`0x00140B98`).
+- **A matrix row stored after its three loads:** three `f32` locals and then the stores, each row in its own `do { } while (0)`. The row whose address the game takes from
+  the matrix pointer (`0x20($s0)`) and not from the object (`0xF0($s2)`) needs `((f32 *)mat)[8]` (`0x001033E0`).
+- **`addu $a2, $a2, $v0` (base first) for an element of an array inside an object:** an array member of a struct; `base + i * 4 + offset` gives the index first (`0x00188088`).
+- **`(f32)row` taken out of the inner loop, where the game converts it each time:** give the local several assignments, `z = row; z *= step; z += start;` (`0x00164568`).

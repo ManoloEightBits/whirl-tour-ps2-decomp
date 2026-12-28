@@ -1567,3 +1567,102 @@ extern "C" void Draw188930__13FETrickSub164(char *arg0)
     DrawEnd19A6B0();
 }
 #endif
+
+extern "C" {
+int *func_00125BB8__Fi(int);
+int func_00125BD0__Fi(int);
+int *func_00125BE8__Fi(int);
+int func_00125C00__Fi(int);
+extern char *gGameCtx262250;
+int FindFont1264A8__FPCc(const char *);
+void *CreateTextObj198E48__FPvPCcffi(int, const char *, f32, f32, f32);
+s8 *GetPtr00__13UnkTrickState(void *);
+s8 *GetPtr4E__13UnkTrickState(void *);
+s8 *GetPtr9C__13UnkTrickState(void *);
+s8 *GetPtrEA__13UnkTrickState(void *);
+}
+
+struct UnkCtx188088
+{
+    char pad00[0x334];
+    void *mTricks334[4];
+};
+
+struct UnkTrickList188088
+{
+    int mCount00;
+    int *mPlayers04;
+    FEPad **mPads08;
+    int mField0C[10];
+    int mField34[10];
+    int *mTricks5C[10][10];
+    void *mStates1EC[10];
+    int mField214[10];
+    int mField23C;
+    void *mText240;
+    int mField244;
+};
+
+// For each player and each of the ten kinds of trick, looks up the trick that is on each sequence (-1 for none).
+FETrickSub164::FETrickSub164(int count, int *players, FEPad **pads, int arg4)
+{
+    UnkTrickList188088 *self = (UnkTrickList188088 *)this;
+    self->mField23C = 0;
+    self->mCount00 = count;
+    self->mPlayers04 = players;
+    self->mPads08 = pads;
+    self->mField244 = arg4;
+    self->mText240 = CreateTextObj198E48__FPvPCcffi(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
+    for (int i = 0; i < count; i++)
+    {
+        self->mField34[i] = 0;
+        self->mStates1EC[i] = ((UnkCtx188088 *)gGameCtx262250)->mTricks334[players[i]];
+        self->mField0C[i] = 0;
+        self->mField214[i] = 0;
+        for (int j = 0; j < 10; j++)
+        {
+            s8 *assigned;
+            switch (j)
+            {
+            default:
+                assigned = GetPtr4E__13UnkTrickState(self->mStates1EC[i]);
+                break;
+            case 0:
+            case 1:
+            case 5:
+            case 6:
+                assigned = GetPtr4E__13UnkTrickState(self->mStates1EC[i]);
+                break;
+            case 2:
+            case 7:
+                assigned = GetPtr00__13UnkTrickState(self->mStates1EC[i]);
+                break;
+            case 3:
+            case 8:
+                assigned = GetPtr9C__13UnkTrickState(self->mStates1EC[i]);
+                break;
+            case 4:
+            case 9:
+                assigned = GetPtrEA__13UnkTrickState(self->mStates1EC[i]);
+                break;
+            }
+            self->mTricks5C[i][j] = new int[func_00125C00__Fi(j)];
+            for (int k = 0; k < func_00125C00__Fi(j); k++)
+            {
+                int found = 0;
+                int n = 0;
+                while (!found && n < func_00125BD0__Fi(j))
+                {
+                    if (func_00125BB8__Fi(j)[n] == assigned[func_00125BE8__Fi(j)[k]])
+                        found = 1;
+                    else
+                        n++;
+                }
+                if (found)
+                    self->mTricks5C[i][j][k] = n;
+                else
+                    self->mTricks5C[i][j][k] = -1;
+            }
+        }
+    }
+}

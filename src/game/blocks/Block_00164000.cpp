@@ -1335,3 +1335,125 @@ void func_00164880(void *arg0Void, Vec3f *camera)
         vertex += skipVertex;
     }
 }
+
+struct UnkGrid164568
+{
+    char pad00[0x20];
+    f32 mRatio20;
+    char pad24[4];
+    f32 mRatio28;
+    int mField2C;
+    char pad30[0x10];
+    char mMat40[0x90];
+    f32 mSizeXD0;
+    f32 mSizeZD4;
+    f32 mDepthD8;
+    int mColumnsDC;
+    int mRowsE0;
+    f32 mStepXE4;
+    f32 mStepZE8;
+    Vec3f *mNormalsEC;
+    char padF0[4];
+    f32 *mHeightsF4;
+    char padF8[0xC];
+    int mStride104;
+    char pad108[0x24];
+    f32 *mUVs12C;
+};
+
+static inline void Sub164568(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->Set(a->x - b->x, a->y - b->y, a->z - b->z);
+}
+
+static inline f32 Dot164568(const Vec3f *a, const Vec3f *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline void Scale164568(Vec3f *out, const Vec3f *a, f32 k)
+{
+    out->Set(a->x * k, a->y * k, a->z * k);
+}
+
+static inline void AddScaled164568(Vec3f *out, const Vec3f *a, f32 k, const Vec3f *b)
+{
+    out->Set(a->x + k * b->x, a->y + k * b->y, a->z + k * b->z);
+}
+
+#ifdef NON_MATCHING
+// 0x00164568: same length, 40 lines: the game keeps the constants 0.0f and 12 (the size of a normal) out of the loops, and
+// works out the square of mRatio28 earlier.
+// Works out, for each vertex of the grid, where the ray from the camera meets the bottom after bending at the surface, and
+// keeps it as texture coordinates.
+void func_00164568(void *arg0Void, Vec3f *camera)
+{
+    UnkGrid164568 *arg0 = (UnkGrid164568 *)arg0Void;
+    if (arg0->mField2C != 0)
+    {
+        Vec3f eye;
+        Mat4x4TransformPoint1B3928__FPvPfi(arg0->mMat40, camera, &eye);
+        int k = 0;
+        f32 startX = -arg0->mSizeXD0 * 0.5f;
+        f32 startZ = -arg0->mSizeZD4 * 0.5f;
+        int skip = (arg0->mStride104 - arg0->mColumnsDC) * 4;
+        for (int row = 0; row < arg0->mRowsE0; row++)
+        {
+            for (int i = 0; i < arg0->mColumnsDC; i++)
+            {
+                int index;
+                f32 x;
+                f32 z;
+                f32 h;
+                Vec3f *normal;
+                f32 eta;
+                f32 dot;
+                f32 rest;
+                Vec3f point;
+                Vec3f d;
+                Vec3f ray;
+                Vec3f hit;
+                index = row * arg0->mColumnsDC + i;
+                do
+                {
+                    x = startX + (f32)i * arg0->mStepXE4;
+                    h = arg0->mHeightsF4[index];
+                } while (0);
+                z = row;
+                z *= arg0->mStepZE8;
+                z += startZ;
+                point.Set(x, h, z);
+                eta = arg0->mRatio28;
+                normal = &arg0->mNormalsEC[index];
+                Sub164568(&d, &eye, &point);
+                do
+                {
+                    ray.x = d.x;
+                    ray.y = d.y;
+                    ray.z = d.z;
+                } while (0);
+                dot = Dot164568(normal, &d);
+                rest = 1.0f - eta * eta * (1.0f - dot * dot);
+                if (rest > 0.0f)
+                {
+                    f32 root = sqrtf(rest);
+                    Scale164568(&ray, &d, -arg0->mRatio20);
+                    AddScaled164568(&ray, &ray, eta * dot - root, normal);
+                }
+                f32 t = (-arg0->mDepthD8 - point.y) / ray.y;
+                AddScaled164568(&hit, &point, t, &ray);
+                f32 u = (hit.x / arg0->mSizeXD0 + 0.5f) * 0.9375f + 0.03125f;
+                f32 v = (hit.z / arg0->mSizeZD4 + 0.5f) * 0.9375f + 0.03125f;
+                arg0->mUVs12C[k] = v;
+                *(u32 *)&arg0->mUVs12C[k] &= 0xFFFFFFFE;
+                arg0->mUVs12C[k - arg0->mStride104 * 4 + 2] = v;
+                *(u32 *)&arg0->mUVs12C[k - arg0->mStride104 * 4 + 2] &= 0xFFFFFFFE;
+                arg0->mUVs12C[k + 1] = u;
+                arg0->mUVs12C[k - arg0->mStride104 * 4 + 3] = u;
+                k += 4;
+            }
+            k += skip;
+        }
+    }
+}
+#endif
