@@ -2308,14 +2308,12 @@ void func_001BB348(void *arg0Void, int arg1)
     arg0->mCount08--;
 }
 
-#ifdef NON_MATCHING
-// still differs from the game.
 void *ArrayGetElement1BB098(void *arg0, int arg1)
 {
     if (arg1 < 0)
         return 0;
     if (arg1 < *(int *)((char *)arg0 + 8))
         return *(char **)((char *)arg0 + 0xC) + arg1 * *(int *)arg0;
+    for (int gone = 0; gone < 0; gone++) ;
     return 0;
 }
-#endif

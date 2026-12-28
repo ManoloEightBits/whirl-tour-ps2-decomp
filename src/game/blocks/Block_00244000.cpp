@@ -1539,14 +1539,13 @@ int func_002445A8(int arg0, int arg1, int *arg2, void *arg3)
 extern int data_0027FD70;
 extern char data_002B8ED8[];
 
-#ifdef NON_MATCHING
-// 0x00244948: still differs from the game.
 void func_00244948()
 {
-    data_0027FD70 = 0;
-    func_00244BF8(0, 0, 0, 3, data_002B8ED8);
+    do {
+        data_0027FD70 = 0;
+        func_00244BF8(0, 0, 0, 3, data_002B8ED8);
+    } while (0);
 }
-#endif
 
 int isnanf(f32);
 int finitef(f32);

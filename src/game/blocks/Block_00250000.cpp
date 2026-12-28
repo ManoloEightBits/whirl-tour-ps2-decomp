@@ -1760,8 +1760,6 @@ extern int data_0028081C;
 extern int data_00280888[];
 extern int data_0027FFA4;
 
-#ifdef NON_MATCHING
-// 0x002507D0: 21/90 diffs (exact shape; only $s0/$s1 and $s3/$s4 register swaps).
 u32 MpegGetBits2507D0(int arg0)
 {
     int timeout = 0;
@@ -1781,10 +1779,9 @@ u32 MpegGetBits2507D0(int arg0)
     }
     data_0028081C = 0x20;
     u32 cmd = (u32)arg0 | 0x40000000;
-    *(volatile u32 *)0x10002000 = cmd;
     u32 res = (u32)data_00280818 >> (0x20 - arg0);
+    *(volatile u32 *)0x10002000 = cmd;
     data_0027FFA4 = data_00280888[cmd >> 28];
     data_00280818 = (int)func_00250318();
     return res;
 }
-#endif

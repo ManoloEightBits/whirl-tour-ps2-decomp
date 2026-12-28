@@ -1292,8 +1292,6 @@ void func_00228E28()
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x00228E80: 10/44 diffs (exact shape; only $s0/$s1 swap and bnez vs bgtzl).
 void func_00228E80()
 {
     unsigned long n = (unsigned long)(long)data_00258E98[0];
@@ -1302,7 +1300,8 @@ void func_00228E80()
         for (n = 0; data_00258E98[n + 1] != 0; n++)
             ;
     }
-    for (int i = n; i >= 1; i--)
-        data_00258E98[i]();
+    do {
+        for (u32 i = n; i >= 1; i--)
+            data_00258E98[i]();
+    } while (0);
 }
-#endif
