@@ -1894,3 +1894,35 @@ extern "C" void func_00186680__Fi(char *arg0)
     }
 }
 #endif
+
+extern "C" void func_00155C58__Fiiif(int, int, f32, int); // 0x00155C58
+
+struct UnkObj186228
+{
+    u8 mPad00[0x2C0];
+    f32 mVal2C0;
+    s32 mId2C4;
+    s32 mArg2C8;
+    f32 mVal2CC;
+    s32 mId2D0;
+    s32 mArg2D4;
+    f32 mVal2D8;
+    s32 mId2DC;
+    s32 mArg2E0;
+    f32 mVal2E4;
+    s32 mId2E8;
+    s32 mArg2EC;
+};
+
+extern "C" void func_00186228(void *arg0Void)
+{
+    UnkObj186228 *arg0 = (UnkObj186228 *)arg0Void;
+    if (arg0->mId2C4 >= 0)
+        func_00155C58__Fiiif(0, arg0->mId2C4, arg0->mVal2C0, arg0->mArg2C8);
+    if (arg0->mId2DC >= 0)
+        func_00155C58__Fiiif(1, arg0->mId2DC, arg0->mVal2D8, arg0->mArg2E0);
+    if (arg0->mId2D0 >= 0)
+        func_00155C58__Fiiif(2, arg0->mId2D0, arg0->mVal2CC, arg0->mArg2D4);
+    if (arg0->mId2E8 >= 0)
+        func_00155C58__Fiiif(3, arg0->mId2E8, arg0->mVal2E4, arg0->mArg2EC);
+}

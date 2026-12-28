@@ -3,20 +3,20 @@
 What to do next. Current progress lives in `README.md` (`tools/progress.py --write`), per-block
 coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and `git log`.
 
-## Snapshot (2026-12-25)
+## Snapshot (2026-12-28)
 
-- **`.text` matched:** 821,152 / 1,401,448 B (**58.593%**, relink SHA-1 match, 5,659 linked).
-  - Without runtime (`0x100000..0x228F2F`): 745,252 / 1,216,304 B (**61.272%**).
-  - Game (`0x100000..0x1C62CF`): 447,480 / 811,728 B (**55.127%**).
-  - Physics (`0x1C62D0..0x228F2F`): 297,772 / 404,576 B (**73.601%**).
-  - Runtime (`0x228F30..0x256267`): 75,900 / 185,144 B (**40.995%**).
+- **`.text` matched:** 836,396 / 1,401,448 B (**59.681%**, relink SHA-1 match, 5,719 linked).
+  - Without runtime (`0x100000..0x228F2F`): 756,016 / 1,216,304 B (**62.157%**).
+  - Game (`0x100000..0x1C62CF`): 456,212 / 811,728 B (**56.203%**).
+  - Physics (`0x1C62D0..0x228F2F`): 299,804 / 404,576 B (**74.103%**).
+  - Runtime (`0x228F30..0x256267`): 80,380 / 185,144 B (**43.415%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,664 / ~7,125 (79.495%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **421** `#ifdef NON_MATCHING` occurrences.
-  About 1,598 of the 5,664 matched functions still have an address name (`func_`/`Method`).
+- **Functions (`verify.py`):** **5,724 / ~7,125 (80.337%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **500** `#ifdef NON_MATCHING` occurrences.
+  About 1,598 of the 5,724 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 617 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).

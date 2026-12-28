@@ -1599,3 +1599,116 @@ void InsertHighScore1534B0(int score, f32 time)
     u32 count = *(u32 *)base + 1;
     *(u32 *)base = count > 8 ? 8 : count;
 }
+
+void AddToDrawList150CE0(int, void *, Mat4x4f *); // 0x00150CE0
+int GetTable2B2500198D38(int); // 0x00198D38
+int func_00198D18(int); // 0x00198D18
+int func_00198D28(); // 0x00198D28
+void DrawParticleNode193100(void *); // 0x00193100
+void func_00170660(void *); // 0x00170660
+extern u8 data_00265880[];
+
+struct UnkNode150278
+{
+    u8 mPad00[4];
+    u32 mFlags04;
+    u8 mPad08[0x18];
+    u8 mMat20[0x30];
+    Vec3f mPos50;
+    u8 mPad5C[8];
+    f32 mRadius64;
+    s32 mField68;
+    u8 mPad6C[4];
+    u32 *mModel70;
+    UnkNode150278 *mNext74;
+    u8 mPad78[4];
+    f32 *mParticle7C;
+};
+
+struct UnkScene150278
+{
+    u8 mPad00[0x9C];
+    s32 mCount9C;
+    UnkNode150278 *mArrA0;
+    void *mFieldA4;
+};
+
+#ifdef NON_MATCHING
+void func_00150278(int arg0)
+{
+UnkScene150278 *scene = (UnkScene150278 *)arg0;
+UnkNode150278 *cur = scene->mArrA0;
+for (int i = 0; i < scene->mCount9C; i++, cur++)
+{
+    for (UnkNode150278 *node = cur; node != 0; node = node->mNext74)
+    {
+        if (!(node->mFlags04 & 0x40))
+        {
+            int flags = 0;
+            if (node->mModel70 != 0)
+            {
+                f32 sphere[4];
+                sphere[0] = node->mPos50.x;
+                sphere[1] = node->mPos50.y;
+                sphere[2] = node->mPos50.z;
+                sphere[3] = node->mRadius64;
+                switch (ClassifySpherePlanes1B5A68(data_00265880, sphere))
+                {
+                case 0:
+                    node->mFlags04 &= ~1;
+                    break;
+                case 1:
+                    flags = 4;
+                case 2:
+                    node->mFlags04 |= 1;
+                    AddToDrawList150CE0(flags | (((s32)*node->mModel70 >> 15) & 1), node->mModel70, (Mat4x4f *)&node->mMat20);
+                    if (!(*node->mModel70 & 0x8000) || node->mField68 != 0)
+                    {
+                        Vec3f *pos = &node->mPos50;
+                        for (int j = 0; j < func_00198D28(); j++)
+                        {
+                            int entry = GetTable2B2500198D38(j);
+                            if (entry != 0)
+                            {
+                                void *planes = (void *)func_00198D18(entry);
+                                f32 sp[4];
+                                sp[0] = pos->x;
+                                sp[1] = pos->y;
+                                sp[2] = pos->z;
+                                sp[3] = node->mRadius64;
+                                int res;
+                                switch (ClassifySpherePlanes1B5A68(planes, sp))
+                                {
+                                case 1: res = 1; break;
+                                case 2: res = 2; break;
+                                default: res = 0; break;
+                                }
+                                if (res != 0 && res >= 0 && res < 3)
+                                    AddToDrawList2_151130(0x200, (void *)func_001507D8, node, entry, pos);
+                            }
+                        }
+                    }
+                    break;
+                }
+                if (node->mParticle7C != 0)
+                {
+                    f32 sp[4];
+                    sp[0] = node->mParticle7C[0];
+                    sp[1] = node->mParticle7C[1];
+                    sp[2] = node->mParticle7C[2];
+                    sp[3] = node->mParticle7C[3];
+                    int res = ClassifySpherePlanes1B5A68(data_00265880, sp);
+                    if (res != 0 && res >= 0 && res < 3)
+                        AddToDrawList150FD0(1, (void *)DrawParticleNode193100, node->mParticle7C, node->mParticle7C);
+                }
+            }
+        }
+    }
+}
+Vec3f zero;
+zero.x = 0.0f;
+zero.y = 0.0f;
+zero.z = 0.0f;
+AddToDrawList150FD0(2, (void *)func_00170660, scene->mFieldA4, &zero);
+}
+#endif

@@ -1129,3 +1129,145 @@ void MoveOnTrack118C78(void *object, int moving)
         at->z = pos.z;
     }
 }
+
+void func_00191F80(void *, void *, void *); // 0x00191F80
+int rand(); // 0x00230700
+void Mat4x4RotateVec1B39A8(u8 *, Vec4f *, void *); // 0x001B39A8
+void SetFieldsACB01BC438(void *, f32, f32); // 0x001BC438
+void KeepObjectAwake1F48A0(int); // 0x001F48A0
+extern int *gFEPads2659A0[];
+
+struct UnkTrack118730
+{
+    u8 mField00;
+    u8 mStep01;
+    u16 mFlags02;
+    u8 mPad04[8];
+    u16 mCount0C;
+    u16 mPad0E;
+    f32 mTime10;
+};
+
+struct UnkObj118730
+{
+    u8 mPad00[0x18];
+    u8 *mModel18;
+    u8 *mCountPtr1C;
+    u8 mPad20[0x14];
+    UnkTrack118730 *mTracks34[2][2];
+    UnkTrack118730 *mCurTrack44;
+    u8 mIndex48;
+    u8 mLoopCount49;
+    u16 mFlags4A;
+    u16 mField4C;
+    u16 mField4E;
+    f32 mTime50;
+    f32 mSpeed54;
+    s32 mAwakeId58;
+};
+
+#ifdef NON_MATCHING
+extern "C" void func_00118730__FPv(void *arg0Void, f32 fparg0)
+{
+    UnkObj118730 *arg0 = (UnkObj118730 *)arg0Void;
+    if (!(arg0->mFlags4A & 1))
+    {
+        if (!(arg0->mFlags4A & 0x40))
+        {
+            UnkTrack118730 *track = arg0->mCurTrack44;
+            arg0->mTime50 += fparg0 * 4800.0f;
+            UnkTrack118730 *last = (UnkTrack118730 *)((char *)track + (track->mCount0C - 1) * track->mStep01 * 4);
+            if (last->mTime10 <= arg0->mTime50 || (arg0->mFlags4A & 4))
+            {
+                do { arg0->mFlags4A &= ~4; } while (0);
+                if (((u32)(track->mFlags02 & 0xC) >> 2) == 1)
+                {
+                    arg0->mTime50 = track->mTime10;
+                    arg0->mLoopCount49++;
+                    if (arg0->mFlags4A & 8)
+                    {
+                        arg0->mField4C = 0;
+                        arg0->mField4E = 0;
+                        arg0->mIndex48++;
+                        u8 *p = (u8 *)arg0 + 0x34;
+                        UnkTrack118730 *next = *(UnkTrack118730 **)(p + arg0->mIndex48 * 8);
+                        if (next != 0 || (p = (u8 *)arg0 + 0x38, next = *(UnkTrack118730 **)(p + arg0->mIndex48 * 8), next != 0))
+                        {
+                            arg0->mTime50 = next->mTime10;
+                            arg0->mCurTrack44 = *(UnkTrack118730 **)(p + arg0->mIndex48 * 8);
+                        }
+                        arg0->mFlags4A &= ~0x18;
+                    }
+                    else
+                    {
+                        arg0->mFlags4A |= 0x10;
+                    }
+                }
+                else
+                {
+                    arg0->mLoopCount49 = 0;
+                    if ((arg0->mFlags4A & 2) && (arg0->mIndex48 + 1 < *arg0->mCountPtr1C))
+                    {
+                        arg0->mIndex48++;
+                        arg0->mField4C = 0;
+                        arg0->mField4E = 0;
+                        u8 *p = (u8 *)arg0 + 0x34;
+                        UnkTrack118730 *next = *(UnkTrack118730 **)(p + arg0->mIndex48 * 8);
+                        if (next != 0 || (p = (u8 *)arg0 + 0x38, next = *(UnkTrack118730 **)(p + arg0->mIndex48 * 8), next != 0))
+                        {
+                            arg0->mTime50 = next->mTime10;
+                            arg0->mCurTrack44 = *(UnkTrack118730 **)(p + arg0->mIndex48 * 8);
+                        }
+                        arg0->mFlags4A &= ~0x20;
+                    }
+                    else
+                    {
+                        arg0->mFlags4A |= 0x20;
+                    }
+                }
+            }
+            MoveOnTrack118C78(arg0, 1);
+            func_00118E40(arg0, 1);
+            if (arg0->mFlags4A & 0x800)
+            {
+                Vec4f in;
+                Vec4f out;
+                Vec3f tmp;
+                Mat4x4f m1;
+                Mat4x4f m2;
+                func_00191F80(arg0->mModel18, &m1, &m2);
+                f32 rx = (f32)((rand() % 101) - 50) * 0.02f;
+                in.x = rx;
+                in.z = 0.0f;
+                in.y = (f32)((rand() % 101) - 50) * 0.02f;
+                Mat4x4RotateVec1B39A8((u8 *)&m2, &in, &out);
+                f32 dt = arg0->mSpeed54 * fparg0;
+                Vec3f *p1 = (Vec3f *)(arg0->mModel18 + 0x10);
+                tmp.x = p1->x + dt * out.x;
+                tmp.z = p1->z + dt * out.z;
+                tmp.y = p1->y + dt * out.y;
+                p1->x = tmp.x;
+                p1->y = tmp.y;
+                p1->z = tmp.z;
+                f32 dt2 = arg0->mSpeed54 * fparg0;
+                Vec3f *p2 = (Vec3f *)(arg0->mModel18 + 4);
+                tmp.x = p2->x + dt2 * out.x;
+                tmp.z = p2->z + dt2 * out.z;
+                tmp.y = p2->y + dt2 * out.y;
+                p2->x = tmp.x;
+                p2->y = tmp.y;
+                p2->z = tmp.z;
+                for (u8 i = 0; i < 4; i++)
+                {
+                    if (*gFEPads2659A0[i] == 1)
+                    {
+                        f32 intensity = (arg0->mSpeed54 * 10.0f) <? 1.0f;
+                        SetFieldsACB01BC438(gFEPads2659A0[i], 0.1f, intensity);
+                    }
+                }
+            }
+            KeepObjectAwake1F48A0(arg0->mAwakeId58);
+        }
+    }
+}
+#endif

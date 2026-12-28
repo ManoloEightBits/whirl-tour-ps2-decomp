@@ -816,3 +816,52 @@ extern "C" void func_001223A0(char *arg0)
     DrawEnd19A6B0__Fv();
 }
 #endif
+
+extern "C" f32 *GetPtr78__7Scooter(int);
+extern "C" void *GetPtr194__7Scooter(int);
+
+struct Racer122BC0
+{
+    char mPad00[0x2C];
+    void *mScooter2C;
+    char mPad30[0x88];
+    int mCountB8;
+    int mFieldBC;
+    Vec3f mPosC0;
+
+    int GetCount() { return mCountB8 - (mFieldBC == 0); }
+};
+
+static inline void SetSub122BC0(Vec3f *o, const Vec3f *a, const Vec3f *b)
+{
+    o->Set(a->x - b->x, a->y - b->y, a->z - b->z);
+}
+
+// Tells if the first player is ahead of the second: more points passed or, with the same number, further from the last one
+// along the direction of the first.
+int func_00122BC0(void *arg0Void, void *arg1Void)
+{
+    Racer122BC0 *arg0 = (Racer122BC0 *)arg0Void;
+    Racer122BC0 *arg1 = (Racer122BC0 *)arg1Void;
+    int n0 = arg0->GetCount();
+    int n1 = arg1->GetCount();
+    if (n1 < n0)
+        return 1;
+    if (n0 < n1)
+        return 0;
+    Vec3f d0;
+    Vec3f d1;
+    Vec3f dir;
+    SetSub122BC0(&d0, (Vec3f *)GetPtr78__7Scooter((int)arg0->mScooter2C), &arg0->mPosC0);
+    SetSub122BC0(&d1, (Vec3f *)GetPtr78__7Scooter((int)arg1->mScooter2C), &arg1->mPosC0);
+    Vec3f *v = (Vec3f *)GetPtr194__7Scooter((int)arg0->mScooter2C);
+    dir.x = v->x;
+    dir.y = v->y;
+    dir.z = v->z;
+    dir.y = 0.0f;
+    d0.y = 0.0f;
+    d1.y = 0.0f;
+    if (d0.x * dir.x + d0.z * dir.z > d1.x * dir.x + d1.z * dir.z)
+        return 1;
+    return 0;
+}

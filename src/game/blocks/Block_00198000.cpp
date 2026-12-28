@@ -3071,3 +3071,89 @@ void DrawLineText1990E8(const char *text, f32 x, f32 y, f32 z)
     }
     glEnable(0xB44);
 }
+
+void EmptyStub1A4E90(int, int, const f32 *); // 0x001A4E90
+extern Vec4f data_00265660;
+extern Vec4f data_00265670[];
+extern Vec4f data_002656F0[];
+extern Vec4f data_002A7028;
+
+struct UnkLight19A7A8
+{
+    s32 mFlags00;
+    Vec4f mPos04;
+    Vec4f mAmbient14;
+    Vec4f mDiffuse24;
+    Vec4f mSpecular34;
+};
+
+struct UnkSceneLights19A7A8
+{
+    u8 mPad00[0xC0];
+    Vec4f mAmbientC0;
+    UnkLight19A7A8 mLightsD0[8];
+};
+
+#ifdef NON_MATCHING
+void func_0019A7A8(int arg0)
+{
+    UnkSceneLights19A7A8 *scene = (UnkSceneLights19A7A8 *)arg0;
+    for (int i = 0; i < 8; i++)
+    {
+        UnkLight19A7A8 *l = &scene->mLightsD0[i];
+        int light = 0x4000 + i;
+        if (l->mFlags00 & 1)
+        {
+            glEnable(light);
+            glLightfv(light, 0x1203, &l->mPos04.x);
+            data_00265670[i] = l->mPos04;
+
+            Vec4f v;
+            v.x = l->mAmbient14.x * l->mAmbient14.w;
+            v.y = l->mAmbient14.y * l->mAmbient14.w;
+            v.z = l->mAmbient14.z * l->mAmbient14.w;
+            v.w = l->mAmbient14.w;
+            glLightfv(light, 0x1200, &v.x);
+
+            v.x = l->mDiffuse24.x * l->mDiffuse24.w;
+            v.y = l->mDiffuse24.y * l->mDiffuse24.w;
+            v.z = l->mDiffuse24.z * l->mDiffuse24.w;
+            v.w = l->mDiffuse24.w;
+            glLightfv(light, 0x1201, &v.x);
+            data_002656F0[i] = v;
+
+            v.x = l->mSpecular34.x * l->mSpecular34.w;
+            v.y = l->mSpecular34.y * l->mSpecular34.w;
+            v.z = l->mSpecular34.z * l->mSpecular34.w;
+            v.w = l->mSpecular34.w;
+            glLightfv(light, 0x1202, &v.x);
+        }
+        else
+        {
+            glDisable(light);
+        }
+    }
+    Vec4f c0 = data_002A7028;
+    Vec4f c1 = data_002A7028;
+    Vec4f c2 = data_002A7028;
+    Vec4f zero;
+    memset(&zero, 0, sizeof(zero));
+    f32 shininess = 10.0f;
+    EmptyStub1A4E90(0x408, 0x1200, &c0.x);
+    EmptyStub1A4E90(0x408, 0x1201, &c1.x);
+    EmptyStub1A4E90(0x408, 0x1202, &c2.x);
+    EmptyStub1A4E90(0x408, 0x1600, &zero.x);
+    EmptyStub1A4E90(0x408, 0x1601, &shininess);
+
+    Vec4f amb;
+    amb.x = scene->mAmbientC0.x * scene->mAmbientC0.w;
+    amb.y = scene->mAmbientC0.y * scene->mAmbientC0.w;
+    amb.z = scene->mAmbientC0.z * scene->mAmbientC0.w;
+    amb.w = scene->mAmbientC0.w;
+    data_00265660.x = amb.x;
+    data_00265660.y = amb.y;
+    data_00265660.z = amb.z;
+    glLightModelfv(0xB53, &amb.x);
+    glDisable(0xB50);
+}
+#endif

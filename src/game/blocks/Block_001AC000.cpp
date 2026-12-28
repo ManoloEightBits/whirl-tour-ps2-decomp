@@ -711,7 +711,6 @@ void func_00246A50();
 void func_00245E40(int);
 void func_0023F7D8();
 int func_00253D48();
-void func_00253E88(int, int, int);
 void SeedRandZero1B4F10();
 void func_001BF9D0(int);
 
@@ -1847,7 +1846,7 @@ struct UnkMovie1AC198
 
 extern "C" {
 int func_0024BDE0__FP12UnkObj24BDE0ii(void *, int, int);
-void func_001AC8E0(void *, f32);
+int func_001AC8E0(void *, f32);
 }
 
 #define T0_COUNT (*(volatile u32 *)0x10000000)
@@ -1866,10 +1865,10 @@ void func_001AC198(UnkMovie1AC198 *movie, f32 time)
         {
         }
     }
-    if (movie->mField50 == 0)
+    if (!movie->mField50)
         movie->mField44 = (int)((f32)movie->mField48 * (f32)movie->mField4C * 0.000151f);
     func_001AC8E0(movie->mSound90, time);
-    if (movie->mStarted40 == 0 && ((UnkObj1ACD40 *)movie->mSound90)->Method1ACD40() != 0)
+    if (!movie->mStarted40 && ((UnkObj1ACD40 *)movie->mSound90)->Method1ACD40())
     {
         func_001ACD58((int *)movie->mSound90);
         SetStreamVolume1ACF28(movie->mSound90, 0, movie->mVolumeF8);
@@ -1879,11 +1878,13 @@ void func_001AC198(UnkMovie1AC198 *movie, f32 time)
     {
         do
         {
-            func_001AC7F8((UnkObj1AC7F8 *)movie, &movie->mField48, 0);
+            __typeof__(func_001AC7F8((UnkObj1AC7F8 *)movie, &movie->mField48, 0)) tmp1 = func_001AC7F8((UnkObj1AC7F8 *)movie, &movie->mField48, 0);
+            do { } while (0);
+            tmp1;
         } while (T0_COUNT < 300);
     }
-    if (*movie->mFileFC != 0)
-        movie->mFlags00 |= 1;
+    if (*movie->mFileFC)
+        movie->mFlags00 |= (((((1)))));
 }
 #endif
 
@@ -2010,3 +2011,95 @@ void SetMovieVolume1AC3F0(UnkMovie1AC198 *movie, f32 volume)
     movie->mVolumeF8 = volume;
     SetStreamVolume1ACF28(movie->mSound90, 0, volume);
 }
+
+#include "common/ftoi.h"
+void func_001ACFA0(int *, int *, int *, int *, UnkRing1ACFA0 *, int); // 0x001ACFA0
+
+struct UnkStream1AC8E0
+{
+    s32 mState00;
+    u8 mPad04[0x2C];
+    u8 *mBuf30;
+    s32 mWritePos34;
+    s32 mAvail38;
+    s32 mBufSize3C;
+    u8 mPad40[4];
+    s32 mSpuAddr44;
+    s32 mSpuSize48;
+    s32 mSpuReadPos4C;
+    s32 mField50;
+    s32 mSpuSent54;
+    u8 mPad58[8];
+    f32 mTargetVol60;
+    f32 mVol64;
+};
+
+#ifdef NON_MATCHING
+extern "C" int func_001AC8E0(void *arg0Void, f32 fparg0)
+{
+    UnkStream1AC8E0 *arg0 = (UnkStream1AC8E0 *)arg0Void;
+    int sp0, sp4, sp8, spC;
+    int sent = 0;
+    switch (arg0->mState00)
+    {
+    case 1:
+        sp0 = arg0->mSpuAddr44 + (arg0->mSpuSent54 % arg0->mSpuSize48);
+        sp4 = arg0->mSpuSize48 - arg0->mSpuSent54;
+        sp8 = 0;
+        spC = 0;
+        break;
+    case 2:
+    {
+        int pos = (func_00253E88(1, 0x8100, 0) & 0xFFFFFF) - arg0->mSpuAddr44;
+        func_001ACFA0(&sp0, &sp4, &sp8, &spC, (UnkRing1ACFA0 *)arg0, pos);
+        break;
+    }
+    case 0:
+    case 3:
+        break;
+    default:
+        return 0;
+    }
+
+    int avail = arg0->mAvail38;
+    int bufSize = arg0->mBufSize3C;
+    int readOff = ((arg0->mWritePos34 - avail) + bufSize) % bufSize;
+    int aligned = (avail / 0x400) << 10;
+    u8 *buf = arg0->mBuf30;
+    int rem = bufSize - readOff;
+    int len1 = (rem >= aligned) ? aligned : rem;
+    int len2 = aligned - len1;
+    if (sp4 + spC >= 0x400 && len1 + len2 >= 0x400)
+        sent = func_001AD070(sp0, sp4, sp8, spC, buf + readOff, len1, buf, len2);
+
+    int volChanged = 0;
+    arg0->mAvail38 -= sent;
+    arg0->mSpuSent54 += sent;
+    f32 target = arg0->mTargetVol60;
+    f32 vol = arg0->mVol64;
+    arg0->mSpuReadPos4C = (arg0->mSpuReadPos4C + sent) % arg0->mSpuSize48;
+    if (vol < target)
+    {
+        vol += fparg0;
+        arg0->mVol64 = vol;
+        if (vol >= target)
+            arg0->mVol64 = target;
+        volChanged = 1;
+    }
+    else if (target < vol)
+    {
+        vol -= fparg0;
+        arg0->mVol64 = vol;
+        if (vol <= target)
+            arg0->mVol64 = target;
+        volChanged = 1;
+    }
+    if (volChanged != 0)
+    {
+        int ivol = FloatToInt(arg0->mVol64 * 32767.0f) & 0xFFFF;
+        func_00253E88(1, 0x8010, 0xF80, ivol);
+        func_00253E88(1, 0x8010, 0x1080, ivol);
+    }
+    return sent;
+}
+#endif

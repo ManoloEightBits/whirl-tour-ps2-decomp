@@ -2317,3 +2317,111 @@ void *ArrayGetElement1BB098(void *arg0, int arg1)
     for (int gone = 0; gone < 0; gone++) ;
     return 0;
 }
+
+struct UnkHashNode1B9A98
+{
+    UnkHashNode1B9A98 *mNext00;
+    u32 mKey04;
+};
+
+struct UnkHash1B9A98
+{
+    u32 mBuckets00;
+    UnkHashNode1B9A98 **mTable04;
+};
+
+extern "C" void func_001B9A98__Fii(void *arg0Void, u32 arg1)
+{
+    UnkHash1B9A98 *arg0 = (UnkHash1B9A98 *)arg0Void;
+    UnkHashNode1B9A98 *prev = 0;
+    u32 idx = arg1 % arg0->mBuckets00;
+    UnkHashNode1B9A98 *cur = arg0->mTable04[idx];
+    while (cur != 0)
+    {
+        if (cur->mKey04 == arg1)
+        {
+            if (prev != 0)
+                prev->mNext00 = cur->mNext00;
+            else
+                arg0->mTable04[idx] = cur->mNext00;
+            MemFree1BD978(cur);
+            return;
+        }
+        prev = cur;
+        cur = cur->mNext00;
+    }
+}
+
+struct UnkKey1B8140
+{
+    Quat1B90D0 mRot00;
+    Vec3f mPos10;
+    u8 mField1C;
+    u8 mField1D;
+    u16 mField1E;
+};
+
+void func_001B8140(UnkKey1B8140 *arg0, u8 arg1, u8 arg2, Vec3f *arg3, Quat1B90D0 *arg4)
+{
+    arg0->mField1D = arg1;
+    arg0->mField1C = arg2;
+    if (arg3)
+    {
+        Vec3f *p = &arg0->mPos10;
+        p->x = arg3->x;
+        p->y = arg3->y;
+        p->z = arg3->z;
+    }
+    else
+    {
+        arg0->mPos10.Set(0.0f, 0.0f, 0.0f);
+    }
+    if (arg4)
+    {
+        arg0->mRot00.x = arg4->x;
+        arg0->mRot00.y = arg4->y;
+        arg0->mRot00.z = arg4->z;
+        arg0->mRot00.w = arg4->w;
+    }
+    else
+    {
+        arg0->mRot00.x = 0.0f;
+        arg0->mRot00.y = 0.0f;
+        arg0->mRot00.z = 0.0f;
+        arg0->mRot00.w = 1.0f;
+    }
+    arg0->mField1E = 0;
+}
+
+void func_001B90D0(UnkKey1B8140 *arg0, u8 arg1, u8 arg2, Vec3f *arg3, Quat1B90D0 *arg4)
+{
+    arg0->mField1D = arg1;
+    arg0->mField1C = arg2;
+    arg0->mField1E = 0;
+    if (arg3)
+    {
+        Vec3f *p = &arg0->mPos10;
+        p->x = arg3->x;
+        p->y = arg3->y;
+        p->z = arg3->z;
+    }
+    else
+    {
+        arg0->mPos10.Set(0.0f, 0.0f, 0.0f);
+    }
+    if (arg4)
+    {
+        arg0->mRot00.x = arg4->x;
+        arg0->mRot00.y = arg4->y;
+        arg0->mRot00.z = arg4->z;
+        arg0->mRot00.w = arg4->w;
+        do { } while (0);
+    }
+    else
+    {
+        arg0->mRot00.x = 0.0f;
+        arg0->mRot00.y = 0.0f;
+        arg0->mRot00.z = 0.0f;
+        arg0->mRot00.w = 1.0f;
+    }
+}

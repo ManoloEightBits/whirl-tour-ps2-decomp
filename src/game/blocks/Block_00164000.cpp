@@ -636,7 +636,7 @@ extern "C" {
 void WriteTrailPoint166A28(void *, void *, int);
 void func_00166CC8(void *, f32);
 void func_001676B0(void *);
-void func_00167728(void *, int, f32);
+void func_00167728(void *, u8, f32);
 }
 
 struct UnkDef165FC8
@@ -1217,3 +1217,40 @@ extern "C" void func_00165828(char *arg0, f32 fparg0)
     }
 }
 #endif
+
+struct UnkSub167728
+{
+    u8 mPad00[0x30];
+    u16 mRate30;
+};
+
+struct UnkObj167728
+{
+    u8 mPad00[0x14];
+    u8 *mBuf14;
+    u8 mPad18[0x40];
+    UnkSub167728 *mSub58;
+
+    u16 GetRate30() { return mSub58->mRate30; }
+};
+
+/* Lowers the 8 bytes of one entry of the buffer by rate * fparg0 (255 at most), down to 0. */
+void func_00167728(void *arg0Void, u8 arg1, f32 fparg0)
+{
+    UnkObj167728 *arg0 = (UnkObj167728 *)arg0Void;
+    int base = (arg1 + 2) * 8;
+    for (u8 i = 0; i < 4; i++)
+    {
+        int sub = (arg0->GetRate30() * fparg0 < 255.0f) ? (u8)(int)(arg0->GetRate30() * fparg0) : 0xFF;
+        int v = arg0->mBuf14[base + i] - sub;
+        if (v > 0)
+            arg0->mBuf14[base + i] = v;
+        else
+            arg0->mBuf14[base + i] = 0;
+        int v2 = arg0->mBuf14[base + i + 4] - sub;
+        if (v2 > 0)
+            arg0->mBuf14[base + i + 4] = v2;
+        else
+            arg0->mBuf14[base + i + 4] = 0;
+    }
+}

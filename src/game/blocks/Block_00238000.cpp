@@ -632,22 +632,24 @@ void WaitSema(int); // 0x002399A0
 // of the stores.
 int func_0023B718(int *arg0, int arg1, int arg2, int arg3, int arg4)
 {
+    int sema;
     UnkSlot23B718 *slot = (UnkSlot23B718 *)AllocRpcPacket23B4C8((UnkPool23B4C8 *)&data_002B6940);
-    if (slot != 0)
+    if (slot)
     {
-        arg0[0] = (int)slot;
         do { arg0[1] = slot->mField18; } while (0);
+        arg0[0] = (int)slot;
+        { int gone = 0; do { } while (gone); }
         slot->mArg20 = arg1;
         slot->mArg24 = arg2;
         slot->mArg28 = arg3;
         slot->mSelf14 = slot;
         slot->mArg1C = arg0;
-        if ((arg4 & 1) == 0)
+        if (0 == (arg4 & 1))
         {
             int sp[8]; // the semaphore parameters
             sp[2] = 0;
             sp[1] = 1;
-            int sema = CreateSema(sp);
+            sema = CreateSema(sp);
             arg0[2] = sema;
             if (sema < 0)
             {

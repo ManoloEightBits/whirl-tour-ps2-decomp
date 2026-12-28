@@ -3289,3 +3289,57 @@ extern "C" void *HeapAllocAligned1BD418(char *arg0, int arg1, int arg2)
     }
 }
 #endif
+
+struct UnkBlock1BD4A0
+{
+    UnkBlock1BD4A0 *mNext00;
+    s32 mSize04;
+};
+
+struct UnkHeap1BD4A0
+{
+    u8 mPad00[0x10];
+    s32 mFreeBytes10;
+    u8 mPad14[4];
+    UnkBlock1BD4A0 *mCursor18;
+};
+
+#ifdef NON_MATCHING
+extern "C" void MemFreeBlock1BD4A0__Fv(void *arg0Void)
+{
+    UnkBlock1BD4A0 *blk = (UnkBlock1BD4A0 *)arg0Void - 1;
+    UnkHeap1BD4A0 *heap = *(UnkHeap1BD4A0 **)blk;
+    UnkBlock1BD4A0 *cur = heap->mCursor18;
+    s32 blkSize = blk->mSize04;
+    s32 freeBytes = heap->mFreeBytes10;
+    while (!(cur < blk && blk < cur->mNext00))
+    {
+        if (cur >= cur->mNext00 && (cur < blk || blk < cur->mNext00))
+            break;
+        cur = cur->mNext00;
+    }
+    s32 v = freeBytes - 8;
+    heap->mFreeBytes10 = v - blkSize;
+    int sz = blk->mSize04 + 8;
+    if ((UnkBlock1BD4A0 *)((char *)blk + sz) == cur->mNext00)
+    {
+        blk->mSize04 = sz + cur->mNext00->mSize04;
+        blk->mNext00 = cur->mNext00->mNext00;
+    }
+    else
+    {
+        blk->mNext00 = cur->mNext00;
+    }
+    int sz2 = cur->mSize04 + 8;
+    if ((UnkBlock1BD4A0 *)((char *)cur + sz2) == blk)
+    {
+        cur->mSize04 = sz2 + blk->mSize04;
+        cur->mNext00 = blk->mNext00;
+    }
+    else
+    {
+        cur->mNext00 = blk;
+    }
+    heap->mCursor18 = cur;
+}
+#endif

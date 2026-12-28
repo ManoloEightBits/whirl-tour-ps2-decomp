@@ -799,3 +799,53 @@ int SOUND_GetStreamInfo1A7BD0(u32 stream, UnkStreamInfo1A7BD0 *info)
     info->mField2C = data_0027B300[stream];
     return 0;
 }
+
+void GsSetScissor1A4AF0(int x, int y, int w, int h)
+{
+    int y2 = y + h;
+    SendGsReg1A0210__FiUl(0x40,
+        (u64)x |
+        ((u64)(x + w - 1) << 16) |
+        ((u64)(data_00267140.mScreenHeight - y2) << 32) |
+        ((u64)(data_00267140.mScreenHeight - y - 1) << 48));
+}
+
+extern "C" int func_00239640(int, void (*)(), int);
+extern "C" int func_00239670__FiPvi(int, void (*)(), int);
+extern "C" void func_0023A170(int);
+extern "C" void func_0023A240__Fi(int);
+extern "C" int func_00246EA8__Fv();
+extern "C" void SwapGsIMR246E68__Fi(int);
+extern "C" void func_00229EC0__Fi(int) __attribute__((noreturn));
+extern "C" int printf(const char *, ...);
+extern "C" void func_001A5680();
+extern "C" void func_001A56D0();
+extern "C" void func_001A5728();
+extern char data_002A7390[];
+extern char data_002A73C0[];
+extern char data_002A73F0[];
+
+// Installs the interrupt handlers of the graphics (VIF1, vertical blank and GS) and lets the GS raise its FINISH and SIGNAL ones.
+extern "C" void func_001A5590()
+{
+    if (func_00239640(5, func_001A5680, 0) == -1)
+    {
+        printf(data_002A7390);
+        func_00229EC0__Fi(1);
+    }
+    func_0023A170(5);
+    if (func_00239670__FiPvi(2, func_001A56D0, 0) == -1)
+    {
+        printf(data_002A73C0);
+        func_00229EC0__Fi(1);
+    }
+    func_0023A240__Fi(2);
+    if (func_00239640(0, func_001A5728, 0) == -1)
+    {
+        printf(data_002A73F0);
+        func_00229EC0__Fi(1);
+    }
+    *(volatile u64 *)0x12001000 = 0xB;
+    SwapGsIMR246E68__Fi(func_00246EA8__Fv() & ~0x100);
+    SwapGsIMR246E68__Fi(func_00246EA8__Fv() & ~0x800);
+}

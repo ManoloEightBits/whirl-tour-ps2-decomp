@@ -2313,3 +2313,63 @@ extern "C" void ParseAreaFountain1945A8(char *arg0, char *arg1, char *name)
     }
 }
 #endif
+
+struct UnkNode1973A0
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    u8 mField0C;
+    u8 mField0D;
+    u8 mField0E;
+    u8 mField0F;
+    int mField10;
+    u16 mFlags14;
+    u16 mField16;
+    int mField18;
+    int mField1C;
+    int mField20;
+    Vec3f mPos24;
+    f32 mRot30;
+    f32 mRot34;
+    f32 mRot38;
+    f32 mRot3C;
+    char mList40[0x10];
+    char mMat50[0x40];
+    int mField90;
+};
+
+void func_001BD228(void *);
+extern "C" void Mat4x4Identity1B38D0__FPv(void *);
+
+// Sets up a scene node at a position, with no rotation and no children.
+void func_001973A0(void *arg0Void, f32 x, f32 y, f32 z)
+{
+    UnkNode1973A0 *arg0 = (UnkNode1973A0 *)arg0Void;
+    do { arg0->mField04 = 0; } while (0);
+    do { arg0->mField00 = 0; } while (0);
+    func_001BD228(arg0->mList40);
+    do { arg0->mField08 = 0; } while (0);
+    do { arg0->mFlags14 = 9; } while (0);
+    do { arg0->mField20 = 0; } while (0);
+    do { arg0->mField18 = 0; } while (0);
+    do { arg0->mField1C = 0; } while (0);
+    arg0->mPos24.Set(x, y, z);
+    u16 flags = arg0->mFlags14;
+    do
+    {
+        arg0->mRot30 = 0.0f;
+        arg0->mRot34 = 0.0f;
+        arg0->mRot3C = 1.0f;
+        arg0->mRot38 = 0.0f;
+    } while (0);
+    arg0->mFlags14 = flags & 0x3FFF;
+    Mat4x4Identity1B38D0__FPv(arg0->mMat50);
+    do { arg0->mField90 = 0; } while (0);
+    do { arg0->mField10 = 0; } while (0);
+    do { arg0->mField16 = 0; } while (0);
+    do { arg0->mField0C = 0; } while (0);
+    do { arg0->mField0D = 0; } while (0);
+    do { arg0->mField0E = 0; } while (0);
+    do { arg0->mField0F = 0; } while (0);
+}

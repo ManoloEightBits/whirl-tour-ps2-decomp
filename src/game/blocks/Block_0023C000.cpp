@@ -149,29 +149,27 @@ struct UnkNode23E250
 UnkNode23E250 *func_0023C2C0(); // 0x0023C2C0
 extern UnkNode23E250 data_002B7A80[];
 
-#ifdef NON_MATCHING
-// 0x0023E250: 27 of 37 words differ ($s0/$s1/$s2 reg + WaitSema scheduling)
 int func_0023E250(int arg0)
 {
-    UnkNode23E250 *n = func_0023C2C0();
-    if (n == 0)
+    int v;
+    UnkNode23E250 *n;
+    n = func_0023C2C0();
+    if (!n)
         return -0x13;
-    int v = func_0023DB08(arg0, 9);
+    v = func_0023DB08(arg0, 9);
     if (v < 0)
     {
-        do { WaitSema(data_0027E2D8); } while (0);
+        WaitSema(data_0027E2D8);
         n->mField04 = 0;
+        SignalSema(data_0027E2D8);
+        return v;
     }
-    else
-    {
-        do { WaitSema(data_0027E2D8); } while (0);
-        n->mField00 = v;
-        v = n - data_002B7A80;
-    }
+    WaitSema(data_0027E2D8);
+    n->mField00 = v;
+    v = n - data_002B7A80;
     SignalSema(data_0027E2D8);
     return v;
 }
-#endif
 
 int CreateSema(void *);        // 0x00239960
 void DeleteSema(int);          // 0x00239970

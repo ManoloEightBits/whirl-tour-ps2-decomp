@@ -1747,11 +1747,12 @@ void func_002506B8(int arg0)
             cnt = 0;
         }
     }
-    u32 v = arg0 | 0x40000000;
-    *(volatile u32 *)0x10002000 = v;
+    u32 v = 0x40000000 | arg0;
+    *(volatile u32 *)0x10002000 = (0x40000000 | arg0);
     data_0027FFA4 = data_00280888[v >> 0x1C];
-    data_00280818 = func_00250318();
+    __typeof__(func_00250318()) tmp1 = func_00250318();
     data_0028081C = 0x20;
+    data_00280818 = tmp1;
 }
 #endif
 

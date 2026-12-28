@@ -1733,14 +1733,17 @@ static inline int FindBody14F4B0(int id)
 UnkObj14F4B0 *AddPoolObject14F4B0(UnkMgr14F4B0 *arg0, int *def, int arg2)
 {
     UnkEntry14F4B0 fresh;
+    __typeof__(arg0) tmp3 = arg0;
     func_0014D950((char *)&fresh, (char *)def, arg2);
-    UnkEntry14F4B0 *slot = &arg0->mPool9C[arg0->mCount98++];
-    *slot = fresh;
+    UnkEntry14F4B0 *slot = &tmp3->mPool9C[arg0->mCount98++];
     UnkObj14F4B0 *obj = (UnkObj14F4B0 *)slot;
-    obj->mStream70 = func_001B0D08(def) != 0 ? func_001B0D08(def) : 0x80000000;
-    int body = FindBody14F4B0(*def);
-    obj->mBody6C = body;
-    if (body != 0)
+    *slot = fresh;
+    __typeof__(func_001B0D08(def)) tmp1 = func_001B0D08(def);
+    do { } while (0);
+    obj->mStream70 = tmp1 ? func_001B0D08(def) : 0x80000000;
+    __typeof__(FindBody14F4B0(*def)) tmp2 = FindBody14F4B0(*def);
+    obj->mBody6C = (tmp2);
+    if ((tmp2))
     {
         AddNameTableEntry126620__Fiiii(*def, (UnkObj14F298 *)obj, CallIfSet14F128__17UnkCallback14F128iii, 0);
         obj->mMethod14 = Method14F3A8__12UnkObj14F3A8;
@@ -2021,3 +2024,85 @@ extern "C" void func_0014DE38(char *arg0, char *arg1, int arg2)
     }
 }
 #endif
+
+extern "C" f32 func_0014A4D8__FPcPf(void *, f32 *);
+extern "C" f32 func_00247260__Ff(f32);
+
+struct UnkBody14C060
+{
+    int mField00;
+    Vec3f mPos04;
+    f32 mPad10[4];
+    f32 mRadius20;
+    f32 mMin24;
+    f32 mMax28;
+    char mPad2C[8];
+    f32 mFov34;
+    f32 mAspect38;
+};
+
+struct UnkObj14C060
+{
+    char mPad00[0x9C];
+    UnkBody14C060 *mField9C;
+};
+
+void func_0014C060(void *arg0Void)
+{
+    UnkObj14C060 *arg0 = (UnkObj14C060 *)arg0Void;
+    Vec3f pos;
+    f32 size = func_0014A4D8__FPcPf(arg0, &pos.x);
+    do { arg0->mField9C->mField00 = 0; } while (0);
+    f32 x = pos.x;
+    f32 y = pos.y;
+    f32 z = pos.z;
+    arg0->mField9C->mPos04.Set(x, y, z);
+    do { arg0->mField9C->mMin24 = -0.5235988f; } while (0);
+    do { arg0->mField9C->mMax28 = 1.0471976f; } while (0);
+    size /= func_00247260__Ff(arg0->mField9C->mFov34 * arg0->mField9C->mAspect38 * 0.008726647f);
+    do { arg0->mField9C->mRadius20 = size > 25.0f ? size : 25.0f; } while (0);
+}
+
+struct UnkRef14FB08
+{
+    int mField00;
+    int mFlags04;
+    void *mDef08;
+    int mField0C;
+    int mField10;
+    int mField14;
+};
+
+struct UnkDefFlags14FB08
+{
+    char mPad00[0x28];
+    int mFlags28;
+
+    long GetBit8() { return (mFlags28 & 1) ? 0 : 8; }
+
+    int GetKind()
+    {
+        int bit8 = GetBit8();
+        long kind = bit8;
+        if (mFlags28 & 8)
+            kind |= 2;
+        return kind;
+    }
+};
+
+// Starts an object with its definition, whose flags give the ones of the object.
+void func_0014FB08(void *arg0Void, int arg1, int arg2)
+{
+    UnkRef14FB08 *arg0 = (UnkRef14FB08 *)arg0Void;
+    arg0->mField00 = 0;
+    int flags;
+    if (arg1)
+        flags = ((UnkDefFlags14FB08 *)arg1)->GetKind();
+    else
+        flags = 0;
+    arg0->mFlags04 = flags | 1;
+    arg0->mDef08 = (void *)arg1;
+    do { arg0->mField0C = 0; } while (0);
+    do { arg0->mField14 = 0; } while (0);
+    do { arg0->mField10 = 0; } while (0);
+}

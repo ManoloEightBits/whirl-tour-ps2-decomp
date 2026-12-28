@@ -1551,8 +1551,8 @@ void FENameSelectScreen::VirtSlot3()
     {
         for (int i = 0; i < mField174; i++)
         {
-            TEXT_SET_POS(mText164, 255.0f + (i % mField178) * mField394, 590.0f - (i / mField178) * mField398, 0.0f);
             buf[1] = 0;
+            TEXT_SET_POS(mText164, 255.0f + (i % mField178) * mField394, 590.0f - (i / mField178) * mField398, 0.0f);
             buf[0] = mCharset288[i];
             TEXT_SET_STRING(mText164, buf);
             if (i == mField168)
@@ -1568,7 +1568,8 @@ void FENameSelectScreen::VirtSlot3()
             DrawText19B758(mText164);
         }
     } while (0);
-    f32 cx = 255.0f + (mField168 % mField178) * mField394;
+    f32 cx;
+    cx = 255.0f + (mField168 % mField178) * mField394;
     f32 cy = 590.0f - (mField168 / mField178) * mField398;
     glColor4f(0.6f, 0.3f, 0.2f, 1.0f);
     glEnable(GL_TEXTURE_2D);
@@ -1581,7 +1582,7 @@ void FENameSelectScreen::VirtSlot3()
     glTexCoord2f(1.0f, 0.0f);
     glVertex3f(cx + 60.0f, cy - 60.0f, 0.0f);
     glTexCoord2f(0.0f, 1.0f);
-    glVertex3f(cx - 60.0f, cy + 60.0f, 0.0f);
+    glVertex3f(cx - 60.0f, 60.0f + cy, 0.0f);
     glTexCoord2f(1.0f, 1.0f);
     glVertex3f(cx + 60.0f, cy + 60.0f, 0.0f);
     glEnd();

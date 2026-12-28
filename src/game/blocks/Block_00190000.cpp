@@ -1442,3 +1442,43 @@ void PlaceCamera1918A0(void *camera)
     }
 }
 #endif
+
+struct UnkCam191E60
+{
+    s32 mField00;
+    Vec3f mPos04;
+    Vec3f mTarget10;
+    s32 mField1C;
+    f32 mField20;
+    s32 mField24;
+    s32 mField28;
+    f32 mField2C;
+    f32 mField30;
+    f32 mField34;
+    f32 mField38;
+};
+
+#ifdef NON_MATCHING
+extern "C" void func_00191E60__Fifff(void *arg0Void, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    UnkCam191E60 *arg0 = (UnkCam191E60 *)arg0Void;
+    do {
+        arg0->mField00 = 0;
+        arg0->mPos04.x = fparg0;
+        arg0->mPos04.z = fparg2;
+        arg0->mPos04.y = fparg1;
+        arg0->mTarget10.x = 0.0f;
+        arg0->mTarget10.z = 0.0f;
+        arg0->mTarget10.y = 0.0f;
+        arg0->mField1C = 0;
+    } while (0);
+    arg0->mField20 = 1000.0f;
+    arg0->mField24 = 0;
+    arg0->mField28 = 0;
+    arg0->mField2C = 1.0f;
+    arg0->mField30 = 4000.0f;
+    arg0->mField34 = 34.516f;
+    arg0->mField38 = 1.2444444f;
+    PlaceCamera1918A0_1(arg0);
+}
+#endif

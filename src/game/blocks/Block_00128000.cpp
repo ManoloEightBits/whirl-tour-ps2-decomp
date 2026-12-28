@@ -366,11 +366,11 @@ void AddSpawnFlags128F50(int arg0, int arg1, int arg2)
 // 0x00128F70: 6 diffs — arg0/arg1 swapped in $s2/$s1 and 0xDBC folded into swc1 instead of addiu before lq $s2.
 void SetSpawnPos128F70(u8 *arg0, int arg1, f32 x, f32 y, f32 z)
 {
+    f32 dz;
     f32 nx = x + (f32)((rand() % 101) - 50) * 0.004f;
-    f32 dz = (f32)((rand() % 101) - 50) * 0.004f;
-    u8 *p = arg0 + arg1 * 0x58;
-    Vec3f *v = (Vec3f *)(p + 0xDBC);
-    v->x = nx;
+    dz = (f32)((rand() % 101) - 50) * 0.004f;
+    ((Vec3f *)((arg0 + arg1 * 0x58) + 0xDBC))->x = nx;
+    Vec3f *v = (Vec3f *)((arg0 + arg1 * 0x58) + 0xDBC);
     v->y = y;
     v->z = z + dz;
 }

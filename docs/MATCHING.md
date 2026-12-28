@@ -1817,3 +1817,13 @@ From the six-hour search of 2026-12-25 (three physics functions):
   are mixed go in one group; a constant loaded before the group is a local of it, `int on = 1;` (`0x00194FA0`, 98 lines to 0).
 - **Two saved registers swapped and `switch` with one compare more:** switch on `(u32)` of the value, and the stores without `do { } while (0)` (`0x001613C0`, 68 lines to 0).
 - **The counter of a second loop set before the call that precedes it:** declare it before the call, `u8 n = 0xF0; list.Create(); for (; ...)` (`0x0010B1A8`).
+- **The same `lhu` converted to float twice, with no CSE of the conversion, and the loop counter moved up before the first one:** plain casts and an
+  inline getter that returns `u16`, called twice; `IntToFloat()` keeps the two conversions too, but nothing moves over its `volatile` assembly (`0x00167728`, 37 lines to 2).
+- **An index copied right after it is worked out (`daddu $t1, $a2`), each copy used in one half of a loop body:** write the sum out in every access,
+  `buf[base + i]` and `buf[base + i + 4]` with `base` set before the loop; a local for the index gives the copy the other way round (`0x00167728`, 2 lines to 0).
+- **A copy of a member to a register or the stack in the order `x`, `y`, `z`, then stored `x`, `z`, `y`:** three locals in that order and then `Set(x, y, z)`
+  (`0x0014C060`, `0x001625C8`).
+- **`dsll32`/`dsra32` around an `int` of flags, `li 2` and `or` in place of `ori`:** the flags are a `long` when the bit is set, and an inline that returns
+  `int` cuts them again (`0x0014FB08`, 16 lines to 0).
+- **`rand() % n` with the factor loaded before the check for a division by zero:** an inline with `int r = rand();`, then the factor in a local, then `r % n` (`0x00162400`).
+- **The registers after a call are not set again on the way out of an error branch:** the callee does not return, `__attribute__((noreturn))` (`0x001A5590`, `func_00229EC0`).

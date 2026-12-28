@@ -589,13 +589,12 @@ f32 Scooter::AddAdrenaline(f32 amount)
 f32 Scooter::ConsumeAdrenaline(f32 amount)
 {
     f32 cur = mAdrenaline;
-    f32 next = cur - amount;
-    if (next < 0.0f)
+    if (cur - amount < 0.0f)
     {
         mAdrenaline = 0.0f;
         return cur;
     }
-    mAdrenaline = next;
+    mAdrenaline = cur - amount;
     return amount;
 }
 #endif
@@ -4660,4 +4659,79 @@ void KnockBack1724E0(Scooter *s, const Vec3f *from, const Vec3f *dir, f32 speed)
         s->mHealth -= damage * 100.0f;
     SetCoreVelocity(s->mField1CC, &away);
     SetFieldsACB01BC438(s->mField1A8, 0.1f, 1.0f);
+}
+
+void func_00173AB0(void *arg0, Vec3f *arg1, int arg2, int arg3)
+{
+Scooter *s = (Scooter *)arg0;
+Vec3f dir;
+Vec3f side;
+Vec3f out;
+Vec3f vel;
+Vec3f *e0 = (Vec3f *)((char *)s + 0xE0);
+f32 mult;
+f32 y;
+Vec3f *ref;
+if (arg2 != 0)
+{
+    mult = *(f32 *)((char *)s->mParams1C0 + 0xC8);
+    y = *(f32 *)((char *)s->mParams1C0 + 0xCC);
+    ref = (Vec3f *)((char *)e0 + 0x20);
+}
+else
+{
+    if (arg3 != 0)
+    {
+        switch (*(int *)((char *)s + 0x5EC))
+        {
+        case 2:
+        default:
+            mult = *(f32 *)((char *)s->mParams1C0 + 0xB8);
+            break;
+        case 1:
+            AddTrickScore(s, 1);
+            mult = *(f32 *)((char *)s->mParams1C0 + 0xBC);
+            break;
+        case 0:
+            AddTrickScore(s, 0);
+            mult = *(f32 *)((char *)s->mParams1C0 + 0xC0);
+            break;
+        }
+        if (gGameCtx262250->mLevelKind18 == 1)
+            mult = (mult - 1.0f) * *(f32 *)((char *)s->mParams1C0 + 0x15C) + 1.0f;
+    }
+    else
+    {
+        mult = 1.0f;
+    }
+    mult *= JumpBoost(s);
+    y = 0.0f;
+    f32 sign = 1.0f;
+    if (e0->y >= 0.0f)
+        sign = -1.0f;
+    Vec3f *v = (Vec3f *)((char *)e0 + 0x20);
+    f32 c = v->y;
+    ref = v;
+    if (c > 1.0f)
+        c = 1.0f;
+    if (c < -1.0f)
+        c = -1.0f;
+    *(f32 *)((char *)s + 0xA4) = sign * (3.141593f - 2.0f * Acos1B1850__Fv(c));
+    do { s->mFlags18 |= 0x100; } while (0);
+}
+CopyVec(&dir, (Vec3f *)((char *)e0 + 0x10));
+dir.y = y;
+Vec3Normalize1B50D8(&dir);
+SetVecCross(&side, e0, &dir);
+Vec3Normalize1B50D8(&side);
+Vec3NormalizeScaled1B5158(&vel, (Vec3f *)((char *)s + 0x84), 1.0f);
+f32 speed = *(f32 *)((char *)s + 0x90);
+f32 vy = vel.y;
+f32 spd = (DotVec((Vec3f *)((char *)s + 0x84), (Vec3f *)((char *)e0 + 0x20)) < 0.0f) ? (speed * -vy) : (speed * vy);
+f32 finalSpd = (arg3 != 0) ? (spd * mult) : spd;
+out.x = finalSpd * side.x;
+out.y = finalSpd * side.y;
+out.z = finalSpd * side.z;
+SetCoreVelocity(s->mField1CC, &out);
+CopyVec((Vec3f *)((char *)s + 0xD4), &dir);
 }

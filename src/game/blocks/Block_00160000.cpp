@@ -1270,3 +1270,80 @@ void func_00160778(char *arg0)
     func_001F48A0__Fi(*(int *)(arg0 + 0xF8));
 }
 #endif
+
+struct FlockPoint162400
+{
+    Vec3f mPos00;
+    f32 mPad0C;
+    Vec3f mVel10;
+    int mModel1C;
+};
+
+static inline void SetSub162400(Vec3f *o, const Vec3f *a, const Vec3f *b)
+{
+    o->Set(a->x - b->x, a->y - b->y, a->z - b->z);
+}
+
+static inline void SetAdd162400(Vec3f *o, const Vec3f *a, const Vec3f *b)
+{
+    o->Set(a->x + b->x, a->y + b->y, a->z + b->z);
+}
+
+static inline f32 RandomUpTo162400(const f32 &max)
+{
+    int r = rand();
+    f32 scale = max * 0.0001f;
+    return (f32)(r % 10001) * scale;
+}
+
+static inline void SetRandom162400(Vec3f *o, const Vec3f *size)
+{
+    f32 x = RandomUpTo162400(size->x);
+    f32 y = RandomUpTo162400(size->y);
+    f32 z = RandomUpTo162400(size->z);
+    o->Set(x, y, z);
+}
+
+// Puts each member of the flock at a random point of its box, at rest and with a random model.
+void func_00162400(UnkObj163918 *arg0Flock)
+{
+    UnkObj1621F8 *arg0 = (UnkObj1621F8 *)arg0Flock;
+    Vec3f size;
+    Vec3f off;
+    SetSub162400(&size, &arg0->mField14, &arg0->mField08);
+    for (int i = 0; i < arg0->mField00; i++)
+    {
+        SetRandom162400(&off, &size);
+        SetAdd162400(&((FlockPoint162400 *)arg0->mField04)[i].mPos00, &arg0->mField08, &off);
+        ((FlockPoint162400 *)arg0->mField04)[i].mVel10.Set(0.0f, 0.0f, 0.0f);
+        ((FlockPoint162400 *)arg0->mField04)[i].mModel1C = (u32)rand() % (u32)arg0->mField60;
+    }
+}
+
+extern "C" void Mat4x4TransformPoint1B3928__FPvPfi(void *, Vec3f *, Vec3f *);
+
+static inline void SetMiddle1625C8(Vec3f *o, const Vec3f *a, const Vec3f *b)
+{
+    o->Set((a->x + b->x) * 0.5f, (a->y + b->y) * 0.5f, (a->z + b->z) * 0.5f);
+}
+
+// Works out the center (in world space) and the radius of the sphere around the box of the flock.
+void func_001625C8(UnkObj163918 *arg0Flock)
+{
+    UnkObj1621F8 *arg0 = (UnkObj1621F8 *)arg0Flock;
+    Vec3f world;
+    Vec3f mid;
+    Vec3f diag;
+    SetMiddle1625C8(&mid, &arg0->mField08, &arg0->mField14);
+    Mat4x4TransformPoint1B3928__FPvPfi(arg0->mSub20, &mid, &world);
+    SetSub162400(&diag, &arg0->mField08, &arg0->mField14);
+    f32 radius = sqrtf(diag.x * diag.x + diag.y * diag.y + diag.z * diag.z) * 0.5f;
+    do
+    {
+        f32 x = world.x;
+        f32 y = world.y;
+        f32 z = world.z;
+        ((Vec3f *)arg0->pad7C)->Set(x, y, z);
+    } while (0);
+    *(f32 *)(arg0->pad7C + 0xC) = radius;
+}

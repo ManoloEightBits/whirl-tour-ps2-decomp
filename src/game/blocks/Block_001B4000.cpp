@@ -1827,22 +1827,28 @@ void CompleteLine1B5B10(UnkConsole1B5B10 *arg0)
     char match[0x100];
     char line[0x100];
     int same = 0;
-    int found = 0;
     strcpy(line, arg0->mLine10->mChars08);
+    int found = 0;
+    __typeof__(found) tmp1 = found;
     SetText1B5B10(arg0->mLine10, "");
-    for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mCommands14); i++)
+    int i = 0;
+    while (i < GetCount__14UnkArray1BB0D0(arg0->mCommands14))
     {
-        char *name = (char *)ArrayGetElement1BB098__FPvi(arg0->mCommands14, i) + 8;
+        char *name;
+        name = (char *)ArrayGetElement1BB098__FPvi(arg0->mCommands14, i) + 8;
         if (strncmp(line, name, strlen(line)) == 0)
         {
             int next;
             if (found > 0)
             {
-                next = found + 1;
-                for (u32 j = 0; j < strlen(name) && j < same; j++)
+                u32 j = 0;
+                next = tmp1 + 1;
+                { int gone = 0; do { } while (gone); }
+                while (j < strlen(name) && j < same)
                 {
                     if (name[j] != match[j])
                         same = j;
+                    j++;
                 }
                 func_001B5F18((int)arg0, match);
                 func_001B5F18((int)arg0, "\n");
@@ -1850,11 +1856,14 @@ void CompleteLine1B5B10(UnkConsole1B5B10 *arg0)
             else
             {
                 same = strlen(name);
-                next = found + 1;
+                next = 1 + found;
             }
             strcpy(match, name);
-            found = next;
+            do {
+                found = next;
+            } while (0);
         }
+        i++;
     }
     if (found > 1)
     {
@@ -1923,4 +1932,69 @@ int TestBoxInView1B5980(void *planes, void *box)
         plane += 0x1C;
     }
     return flags & 2 ? 2 : 1;
+}
+
+struct TextLine1B5F18
+{
+    int mMax00;
+    int mLen04;
+    char *mText08;
+
+    bool Add(char c)
+    {
+        if (mLen04 < mMax00)
+        {
+            mText08[mLen04++] = c;
+            mText08[mLen04] = 0;
+        }
+        return mLen04 >= mMax00;
+    }
+
+    void Clear()
+    {
+        mLen04 = 0;
+        mText08[0] = 0;
+    }
+};
+
+struct TextLog1B5F18
+{
+    int mField00;
+    int mNumLines04;
+    int mField08;
+    TextLine1B5F18 **mLines0C;
+    TextLine1B5F18 *mCurrent10;
+
+    void NextLine()
+    {
+        TextLine1B5F18 *first = mLines0C[0];
+        int i;
+        for (i = 1; i < mNumLines04; i++)
+            mLines0C[i - 1] = mLines0C[i];
+        mLines0C[i - 1] = first;
+        first->Clear();
+        mCurrent10 = first;
+    }
+};
+
+// Adds a text to the log: a new line, or a full one, moves the lines up and starts again with the oldest one empty.
+extern "C" void func_001B5F18(int arg0Int, const char *arg1)
+{
+    TextLog1B5F18 *arg0 = (TextLog1B5F18 *)arg0Int;
+    while (*arg1 != 0)
+    {
+        char c = *arg1;
+        if (c == '\n' || c == '\r')
+        {
+            arg1++;
+            arg0->NextLine();
+        }
+        else
+        {
+            bool full = arg0->mCurrent10->Add(c);
+            arg1++;
+            if (full)
+                arg0->NextLine();
+        }
+    }
 }

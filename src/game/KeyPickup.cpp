@@ -328,10 +328,15 @@ static inline void CopyVec3(Vec3f *dst, const Vec3f *src)
 Pickup::Pickup(const Vec3f *pos, UnkObjDef *objDef, PickupDef *def)
 {
     Vec4f rot;
+    { int gone = 0; while (gone) gone = 0; }
     rot.x = 0.0f;
-    rot.y = 0.0f;
-    rot.z = 0.0f;
-    rot.w = 1.0f;
+    while (1)
+    {
+        rot.y = 0.0f;
+        rot.z = 0.0f;
+        rot.w = 1.0f;
+        break;
+    }
     mPhysicsObj18 = func_00116560(objDef, pos, &rot, FindResourceOfType5_1262B0(def->mIcs58));
     func_0014FB08(this, objDef, 0);
     ((IVP_Real_Object_Stub *)mPhysicsObj18)->mActorA8 = (DD_ActorInfo *)this;
@@ -339,8 +344,8 @@ Pickup::Pickup(const Vec3f *pos, UnkObjDef *objDef, PickupDef *def)
     for (int i = 0; i < def->mNumMeshes40; i++)
     {
         mArray20[mCount1C] = FindResourceOfType3_1262E0(def->mMeshes44[i]);
-        if (mArray20[mCount1C] != 0)
-            mCount1C++;
+        if (mArray20[mCount1C])
+            mCount1C += 1;
     }
     mField64 = 0;
     mState60 = 1;
@@ -348,8 +353,7 @@ Pickup::Pickup(const Vec3f *pos, UnkObjDef *objDef, PickupDef *def)
     mField78 = def->mRegenerate94;
     mCount34 = def->mNumCreation5C;
     mCount38 = def->mNumDestruction60;
-    mArray3C = 0;
-    mArray40 = 0;
+    mArray40 = mArray3C = 0;
     do
     {
         CopyVec3(&mPos50, pos);

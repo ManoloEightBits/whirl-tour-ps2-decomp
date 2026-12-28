@@ -1408,3 +1408,36 @@ extern "C" void *func_001713F0(char *arg0, char *arg1, char *arg2, int arg3, int
     return o;
 }
 #endif
+
+struct UnkNode170BF8
+{
+    u8 mPad00[0x18];
+    Vec3f mPos18;
+    f32 mField24;
+    f32 mField28;
+    f32 mField2C;
+    f32 mField30;
+};
+
+#ifdef NON_MATCHING
+void func_00170BF8(void *arg0Void)
+{
+    UnkNode170BF8 *arg0 = (UnkNode170BF8 *)arg0Void;
+    if (data_00262CB8 == 0)
+    {
+        void **g = (void **)__builtin_new(8);
+        g[0] = ArrayCreate1BB0E0(0x1C);
+        g[1] = ArrayCreate1BB0E0(0x80);
+        data_00262CB8 = g;
+    }
+    f32 sp[7];
+    sp[0] = arg0->mPos18.x;
+    sp[1] = arg0->mPos18.y;
+    sp[2] = arg0->mPos18.z;
+    sp[3] = arg0->mField24;
+    sp[4] = arg0->mField28;
+    sp[5] = arg0->mField2C;
+    sp[6] = arg0->mField30;
+    func_001BB250__FiPv(((void **)data_00262CB8)[0], sp);
+}
+#endif

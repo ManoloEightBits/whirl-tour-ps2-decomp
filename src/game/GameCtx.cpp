@@ -1483,28 +1483,28 @@ const char *func_00153360()
 // 0x00153408: 8 lines: the first exit of the loop goes to the last return in the game, and a zero is kept in a register.
 const char *func_00153408()
 {
-    if (gGameCtx262250->mNumTracks50 == 0)
+    if (!gGameCtx262250->mNumTracks50)
         return 0;
-    do
-    {
+    do {
     } while (0);
+    int count;
     GameCtx *ctx = gGameCtx262250;
-    int count = ctx->mNumTracks50;
-    BGMInfo *table = ctx->mBGMTable384;
+    count = ctx->mNumTracks50;
+    s32 tries = 0;
     int back = count - 1;
-    int tries = 0;
-    goto next;
+    BGMInfo *table = ctx->mBGMTable384;
     do
     {
         if (tries > count)
             return 0;
     next:
+        tries += 1;
         ctx->mTrack4C = (ctx->mTrack4C + back) % count;
-        tries++;
-    } while (table[ctx->mTrack4C].mFlag04 == 0);
+    } while (!table[ctx->mTrack4C].mFlag04);
     if (tries > gGameCtx262250->mNumTracks50)
         return 0;
     return gGameCtx262250->mBGMTable384[gGameCtx262250->mTrack4C].mName00;
+    goto next;
 }
 #endif
 

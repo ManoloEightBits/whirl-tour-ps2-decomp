@@ -1772,3 +1772,60 @@ extern "C" void func_001C4B50(f32 *arg0, f32 *arg1, f32 *arg2)
     arg2[2] = dz;
     arg2[1] = dy;
 }
+
+struct UnkAttr1C4188
+{
+    s32 mPad00;
+    union
+    {
+        f32 mF04[4];
+        s16 mS04[4];
+    };
+    s32 mPad14;
+    f32 mF18[4];
+};
+
+void func_001C4188(void *arg0Void, u32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+UnkAttr1C4188 *arg0 = (UnkAttr1C4188 *)arg0Void;
+switch (arg1)
+{
+case 2:
+case 3:
+    do {
+        arg0->mF04[0] = fparg0;
+        arg0->mF04[1] = fparg1;
+        arg0->mF04[2] = fparg2;
+        arg0->mF04[3] = fparg3;
+    } while (0);
+    break;
+case 11:
+    do {
+        s16 *s = &arg0->mS04[0];
+        s[0] = (s16)(int)(fparg0 * 32767.0f);
+        s[1] = (s16)(int)(fparg1 * 32767.0f);
+        s[2] = (s16)(int)(fparg2 * 32767.0f);
+        s[3] = (s16)(int)(fparg3 * 32767.0f);
+    } while (0);
+    break;
+case 8:
+    do {
+        arg0->mF18[0] = fparg0;
+        arg0->mF18[1] = fparg1;
+        arg0->mF18[2] = fparg2;
+        arg0->mF18[3] = fparg3;
+    } while (0);
+    break;
+case 0:
+case 1:
+case 4:
+case 5:
+case 6:
+case 7:
+case 9:
+case 10:
+case 12:
+case 13:
+    break;
+}
+}
