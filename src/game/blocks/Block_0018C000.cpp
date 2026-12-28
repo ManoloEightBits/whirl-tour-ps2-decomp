@@ -232,22 +232,6 @@ void DrawFadingParticles18CC70(UnkObj18CC70 *arg0)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x0018D600: 6 diffs — body matches, game has an extra nop before epilogue lq $ra.
-void func_0018D600(UnkObj18CC70 *arg0)
-{
-    u32 i = 0;
-    if (arg0->mSub2C->mCount02 != 0)
-    {
-        do
-        {
-            DrawParticleNode193100(arg0->mNodes58[i]);
-            i = (i + 1) & 0xFF;
-        } while (i < arg0->mSub2C->mCount02);
-    }
-}
-#endif
-
 // Clears the pending state unless bit 0 of the flags is set.
 struct UnkObj18E628
 {

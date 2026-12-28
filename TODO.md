@@ -8,15 +8,15 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 State: everything written so far is committed, `check_all.py` passes and nothing is half done. The current line of work is **writing new game functions**, about
 four per batch: it gives much more than insisting on parked ones (the last three batches, 12 functions, matched whole).
 
-**Next three**, the last unwritten non-assembly game functions of up to 1,500 B. None has code in `src/` yet:
+**Drafted and parked under `#ifdef NON_MATCHING` (2026-12-28):**
 
-| Address | Size | Where it goes | What is known |
+| Address | Size | Where it goes | Status / what is left |
 |---|---|---|---|
-| `0x00121428` | 1,288 B | `src/game/FEScreens.cpp` | Draws the statistics panel of a character: a title, then bars. Prototype at line 77, called at lines 1850 and 2022, which show the values of the twelve float parameters. It reads `stats` at 0x48, 0x5C, 0x7C, 0x84 and 0x114 and scales each one as `(offset + stat) / divisor` (0x5C and 0x114 are subtracted). Text goes through `TEXT_SET_STRING` and `DrawText19B758`; the bars through `glBegin`/`glVertex3f`. |
-| `0x0014FD78` | 1,280 B | `blocks/Block_0014C000.cpp` | Adds the objects of a scene to the draw lists (`AddToDrawList150CE0`, `150FD0`, `151130`) with a draw callback for each kind, after a visibility test (`ClassifySpherePlanes1B5A68`). Declared there at line 1473 as a callback and called from `Block_00130000.cpp:1380` with the level's `mField38`. The scene lists are the ones of `UpdateScene14D440` and `func_0014CF08`: reuse their types. |
-| `0x001630C8` | 1,488 B | `blocks/Block_00160000.cpp` | `(this, int, f32)`, no declaration or symbol yet. Adds up the positions (+0x00) and the vectors at +0x10 of an array of 0x20-byte records (count at 0x00, pointer at 0x04), then uses `rand()`, 1.0f and 0.02f. The purpose is not known. |
+| `0x00121428` | 1,288 B | `src/game/FEScreens.cpp` | 303 aligned diffs (321/322 insns): GCC keeps `0.0f`/`30.0f`/`100.0f` in saved float regs instead of `x0..x3`/`y1b..y4b`, and does not hoist `&mPos04` (`$s1`) before `mScale1C` (`$s2`). |
+| `0x0014FD78` | 1,280 B | `blocks/Block_0014C000.cpp` | 41 aligned diffs (314/319 insns): `$fp`/`$s7` hoist of `1`/`2` in the first loop, `$s4`/`$s5` swap, epilogue `lq $ra`; 120 tries of `cpp_permute.py --groups --loops`. |
+| `0x001630C8` | 1,488 B | `blocks/Block_00160000.cpp` | 104 aligned diffs (369/371 insns): flock update (`UpdateFlock1630C8`), `RandomSigned` `k * 0.02f` reassociation, `AddScaled` `z`/`x`/`y` order, `BoxPush` `$s4`/`$s5` & branch order, `maxY` clamp `c.le.s`/`bc1fl`. |
 
-After those, larger ones that have no code either: `0x0010C278` (1,528 B), `0x001B51C8` (1,632), `0x00138D78` (1,664), `0x00163ED0` (1,688), `0x00146540` (1,896),
+Next unwritten non-assembly game functions (over 1,500 B): `0x0010C278` (1,528 B), `0x001B51C8` (1,632), `0x00138D78` (1,664), `0x00163ED0` (1,688), `0x00146540` (1,896),
 `0x00189A08` (1,920), `0x0011E3F0` (2,008), `0x001AE2E0` (2,080) and `0x0011DB90` (2,144). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
 them, but it also shows functions that are already written and parked (`0x001824F8`, `0x00118730`, `0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
 **search the address in `src/` before you start.**
@@ -83,7 +83,6 @@ Close to matching, if you prefer to finish something: `0x0012DA38` (2 instructio
   one, 262 functions), so this plan starts with the 128 functions that no search has seen with their present body, then `--orders` (399), `--groups --loops` up to 90
   instructions away (470) and long searches of the 171 closest. The stored results of before are in `<work>/cpp_permute-2026-12-28/`.
   - `0x001AC198` matched already and was still parked. Eleven parked functions had no symbol for their present signature, so no tool saw them; now in `config/symbols.txt`.
-  - Old parked copies of functions that match elsewhere, to delete: `func_0018D600` (`Walk18D600`), `func_00203888`, `func_00203B38`, `func_00204748` (`IVP_U_Active.cpp`).
 
 ## Open decisions
 
@@ -128,7 +127,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    `0x001D3F30`, `0x001E4770`, `0x00227000` (2), `0x001D32C8` (18, float registers),
    `0x001D2F48` (33), `0x002193B8` (112), `0x001EE408` (8), `0x001D4560` (17), `0x00228588` (41)
    `0x00226970` (111), `0x001F9260` (18 of 295 aligned, two instructions short) and `0x001ED398` (about 200 of 342).
-   Not written: `0x001C93E8`, `0x001EBDA8`, `0x001E3F68`, and those over 1,500 B.
+   Not written: `0x001C93E8` and those over 1,500 B (`0x001EBDA8` and `0x001E3F68` are written and parked under `#ifdef NON_MATCHING`).
    Better bodies of some are in `cpp_permute.py report`; `apply --all` writes them.
 2. **Names for the sound library: applied (2026-12-22).** `sound_cmds.py names` reads the jump table of `AdpcmSetParam` in
    `MULTISTR.IRX` (81 commands) and named 45 command functions as `SOUND_<Name><ADDR>`; the address stays because the IOP name is a

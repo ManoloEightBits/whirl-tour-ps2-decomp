@@ -2124,3 +2124,121 @@ int FECharacterScreen::VirtSlot8()
 {
     return mField318;
 }
+
+#ifdef NON_MATCHING
+// 303 aligned diffs (321/322 insns): GCC keeps 0.0f/30.0f/100.0f in saved float regs instead of x0..x3/y1b..y4b,
+// and does not hoist &mPos04 ($s1) before mScale1C ($s2).
+void func_00121428(void *stats, TextObj *text, const char *title, f32 x, f32 y,
+                   f32 a0, f32 d0, f32 a1, f32 d1, f32 a2, f32 d2, f32 a3, f32 d3, f32 a4, f32 d4)
+{
+    f32 v0 = (a0 + *(f32 *)((char *)stats + 0x7C)) / d0;
+    f32 v1 = (a1 + *(f32 *)((char *)stats + 0x84)) / d1;
+    f32 v2 = (a2 - *(f32 *)((char *)stats + 0x5C)) / d2;
+    f32 v3 = (a3 + *(f32 *)((char *)stats + 0x48)) / d3;
+    f32 v4 = (a4 - *(f32 *)((char *)stats + 0x114)) / d4;
+    f32 maxW = 0.0f;
+
+    DrawBegin19A640();
+    text->mAlign00 &= ~2;
+    TEXT_SET_SCALE(text, 0.7f, 0.7f, 1.0f);
+    TEXT_SET_POS(text, x, y, 0.0f);
+    TEXT_SET_STRING(text, title);
+    DrawText19B758(text);
+
+    TEXT_SET_SCALE(text, 0.5f, 0.5f, 1.0f);
+
+    f32 y0 = y - 50.0f;
+    TEXT_SET_POS(text, x, y0, 0.0f);
+    TEXT_SET_STRING(text, GetText151D40(0x54));
+    DrawText19B758(text);
+    maxW = (maxW < text->mWidth34) ? text->mWidth34 : maxW;
+
+    f32 y1 = y - 90.0f;
+    TEXT_SET_POS(text, x, y1, 0.0f);
+    TEXT_SET_STRING(text, GetText151D40(0x55));
+    DrawText19B758(text);
+    maxW = (maxW < text->mWidth34) ? text->mWidth34 : maxW;
+
+    f32 y2 = y - 130.0f;
+    TEXT_SET_POS(text, x, y2, 0.0f);
+    TEXT_SET_STRING(text, GetText151D40(0x56));
+    DrawText19B758(text);
+    maxW = (maxW < text->mWidth34) ? text->mWidth34 : maxW;
+
+    f32 y3 = y - 170.0f;
+    TEXT_SET_POS(text, x, y3, 0.0f);
+    TEXT_SET_STRING(text, GetText151D40(0x57));
+    DrawText19B758(text);
+    maxW = (maxW < text->mWidth34) ? text->mWidth34 : maxW;
+
+    f32 y4 = y - 210.0f;
+    TEXT_SET_POS(text, x, y4, 0.0f);
+    TEXT_SET_STRING(text, GetText151D40(0x58));
+    DrawText19B758(text);
+    maxW = (maxW < text->mWidth34) ? text->mWidth34 : maxW;
+
+    f32 bx = x + maxW;
+
+    do {
+        f32 x1 = bx + v0 * 100.0f;
+        f32 yb = y0 - 30.0f;
+        glColor3f(1.0f, 0.5f, 0.0f);
+        glBegin(GL_TRIANGLE_STRIP);
+        glVertex3f(bx, y0, 0.0f);
+        glVertex3f(bx, yb, 0.0f);
+        glVertex3f(x1, y0, 0.0f);
+        glVertex3f(x1, yb, 0.0f);
+        glEnd();
+    } while (0);
+
+    do {
+        f32 x1 = bx + v1 * 100.0f;
+        f32 yb = y1 - 30.0f;
+        glColor3f(1.0f, 0.5f, 0.0f);
+        glBegin(GL_TRIANGLE_STRIP);
+        glVertex3f(bx, y1, 0.0f);
+        glVertex3f(bx, yb, 0.0f);
+        glVertex3f(x1, y1, 0.0f);
+        glVertex3f(x1, yb, 0.0f);
+        glEnd();
+    } while (0);
+
+    do {
+        f32 x1 = bx + v2 * 100.0f;
+        f32 yb = y2 - 30.0f;
+        glColor3f(1.0f, 0.5f, 0.0f);
+        glBegin(GL_TRIANGLE_STRIP);
+        glVertex3f(bx, y2, 0.0f);
+        glVertex3f(bx, yb, 0.0f);
+        glVertex3f(x1, y2, 0.0f);
+        glVertex3f(x1, yb, 0.0f);
+        glEnd();
+    } while (0);
+
+    do {
+        f32 x1 = bx + v3 * 100.0f;
+        f32 yb = y3 - 30.0f;
+        glColor3f(1.0f, 0.5f, 0.0f);
+        glBegin(GL_TRIANGLE_STRIP);
+        glVertex3f(bx, y3, 0.0f);
+        glVertex3f(bx, yb, 0.0f);
+        glVertex3f(x1, y3, 0.0f);
+        glVertex3f(x1, yb, 0.0f);
+        glEnd();
+    } while (0);
+
+    do {
+        f32 x1 = bx + v4 * 100.0f;
+        f32 yb = y4 - 30.0f;
+        glColor3f(1.0f, 0.5f, 0.0f);
+        glBegin(GL_TRIANGLE_STRIP);
+        glVertex3f(bx, y4, 0.0f);
+        glVertex3f(bx, yb, 0.0f);
+        glVertex3f(x1, y4, 0.0f);
+        glVertex3f(x1, yb, 0.0f);
+        glEnd();
+    } while (0);
+
+    DrawEnd19A6B0();
+}
+#endif

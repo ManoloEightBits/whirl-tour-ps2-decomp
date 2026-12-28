@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/vu0.h"
 
 struct UnkObj1E1700
 {
@@ -97,10 +98,10 @@ struct UnkList1E4A68
     char pad00[0x20];
     UnkNode1E4A68 *mHead20;
     char pad24[0x1A];
-    s16 mCount3E;
+    s16 mCount023E;
 };
 
-struct UnkVec { u16 mCap; u16 mCount; int *mData; };
+struct UnkVec { u16 mCap; u16 mCount02; int *mData; };
 
 void GrowPtrVec20D0B0(void *);
 
@@ -309,10 +310,10 @@ f32 UnkObj1E1700::GetField54() { return mField54; }
 
 void PushBack1E1A90(UnkVec *arg0, int arg1)
 {
-    if (arg0->mCount >= arg0->mCap)
+    if (arg0->mCount02 >= arg0->mCap)
         GrowPtrVec20D0B0(arg0);
-    arg0->mData[arg0->mCount] = arg1;
-    arg0->mCount = arg0->mCount + 1;
+    arg0->mData[arg0->mCount02] = arg1;
+    arg0->mCount02 = arg0->mCount02 + 1;
 }
 
 u16 UnkObj1E1700::GetField2() { return mField2; }
@@ -321,19 +322,19 @@ u16 UnkObj1E1700::GetField2b() { return mField2; }
 
 void PushBack1E1C40(UnkVec *arg0, int arg1)
 {
-    if (arg0->mCount >= arg0->mCap)
+    if (arg0->mCount02 >= arg0->mCap)
         GrowPtrVec20D0B0(arg0);
-    arg0->mData[arg0->mCount] = arg1;
-    arg0->mCount = arg0->mCount + 1;
+    arg0->mData[arg0->mCount02] = arg1;
+    arg0->mCount02 = arg0->mCount02 + 1;
 }
 
 void PushBack1E1D40(UnkObjV34 *arg0, int arg1)
 {
     UnkVec *v = &arg0->mVec;
-    if (v->mCount >= v->mCap)
+    if (v->mCount02 >= v->mCap)
         GrowPtrVec20D0B0(v);
-    v->mData[v->mCount] = arg1;
-    v->mCount = v->mCount + 1;
+    v->mData[v->mCount02] = arg1;
+    v->mCount02 = v->mCount02 + 1;
 }
 
 void RemoveElem1E1DA8(Obj1E1DA8 *arg0, int arg1)
@@ -463,14 +464,14 @@ void ClearListMarks1E4A68(void *self, UnkList1E4A68 *l)
 {
     int i = 0;
     UnkNode1E4A68 *p = l->mHead20;
-    if (l->mCount3E > 0)
+    if (l->mCount023E > 0)
     {
         do
         {
             p->mField54 = 0;
             i++;
             p = p->mNext00;
-        } while (i < l->mCount3E);
+        } while (i < l->mCount023E);
     }
 }
 
@@ -756,12 +757,12 @@ void RemoveElem1E1CA8(int *vInt, char *arg1)
 struct UnkObj1E1EA8
 {
     char pad00[0x26];
-    u16 mCount26;
+    u16 mCount0226;
 };
 
 void func_001E1EA8(UnkObj1E1EA8 *arg0)
 {
-    for (int i = arg0->mCount26 - 1; i >= 0; i--)
+    for (int i = arg0->mCount0226 - 1; i >= 0; i--)
     {
     }
 }
@@ -778,7 +779,7 @@ struct UnkSub1E2668
     int mField2C; // 0x2C
     char pad30[0x4];
     char pad34[0x2];
-    s16 mCount36; // 0x36
+    s16 mCount0236; // 0x36
     void **mArr38; // 0x38
     char pad3C[0x2];
     s16 mField3E; // 0x3E
@@ -1338,7 +1339,7 @@ struct UnkVec1E29F0
 struct UnkSystem1E29F0
 {
     int mField00;
-    int mCount04;
+    int mCount0204;
     int mStride08;
     f32 *mMatrix0C;
     char pad10[0x4];
@@ -1352,9 +1353,9 @@ struct UnkSystem1E29F0
 // Takes the values solved for some of the rows; false if one is too small or a row without value is not met.
 int StoreSolution1E29F0(UnkSystem1E29F0 *arg0, const f32 *values, const int *rows, int count, char *arena)
 {
-    int *used = (int *)Alloc1E29F0(arena, arg0->mCount04 * 4);
+    int *used = (int *)Alloc1E29F0(arena, arg0->mCount0204 * 4);
     bool bad = false;
-    memset(used, 0, arg0->mCount04 * 4);
+    memset(used, 0, arg0->mCount0204 * 4);
     for (int i = 0; i < count; i++)
     {
         int row = rows[i];
@@ -1364,7 +1365,7 @@ int StoreSolution1E29F0(UnkSystem1E29F0 *arg0, const f32 *values, const int *row
         used[row] = 1;
         arg0->mResult14[row] = value;
     }
-    for (int i = 0; i < arg0->mCount04; i++)
+    for (int i = 0; i < arg0->mCount0204; i++)
     {
         if (used[i] == 0 && func_001E98D8__FPvi(arg0, i) == 0)
             return 0;
@@ -1480,7 +1481,7 @@ extern "C" void ClearVecs80And90OfAll1E4CB0__Fi(void *);
 struct UnkMatrix1E2D48
 {
     int mField00;
-    int mCount04;
+    int mCount0204;
     u32 mStride08;
     f32 *mData0C;
     f32 *mRight10;
@@ -1534,7 +1535,7 @@ static inline int CountActive1E2D48(char *group)
 void SolveContacts1E2D48(UnkSystem1E29F0 *arg0, char *group, const int *rows, int count, char *arena)
 {
     UnkOwnMatrix1E2D48 m;
-    m.mCount04 = count;
+    m.mCount0204 = count;
     m.mStride08 = (count + 3) & 0xFFFFFFFC;
     func_001E2B88__FP12UnkMat1E2B88(arg0);
     m.mRight10 = (f32 *)Alloc1E29F0(arena, m.mStride08 * 4);
@@ -1546,9 +1547,9 @@ void SolveContacts1E2D48(UnkSystem1E29F0 *arg0, char *group, const int *rows, in
     UnkSolver1E2D48 solver;
     int ok = func_001E9AE0__Fi(&m);
     if ((ok == 1 && StoreSolution1E29F0(arg0, m.mResult14, rows, count, arena) == ok)
-        || func_001E5BE0__FP12UnkObj1E5BE0iPfPiiii(&solver, arg0->mMatrix0C, *(void **)arg0->pad10, arg0->mResult14, arg0->mCount04, CountActive1E2D48(group), arena) == 1)
+        || func_001E5BE0__FP12UnkObj1E5BE0iPfPiiii(&solver, arg0->mMatrix0C, *(void **)arg0->pad10, arg0->mResult14, arg0->mCount0204, CountActive1E2D48(group), arena) == 1)
     {
-        for (int i = arg0->mCount04 - 1; i >= 0; i--)
+        for (int i = arg0->mCount0204 - 1; i >= 0; i--)
             arg0->mResult14[i] *= arg0->mScale18;
         f32 before = func_001E4B70__FPc(group);
         ApplyContactPushes1E3C40__FPcT0(arg0, group);
@@ -1797,7 +1798,7 @@ struct UnkGroup1E0278 : UnkGroupBase1E0278
     UnkVec1E0278 mCores24;
     UnkVec1E0278 mMoving2C;
     UnkVec1E0278 mPairs34;
-    s16 mCount3C;
+    s16 mCount023C;
 
     UnkInfo1E0278 *InfoOf(UnkCore1E0278 *core) { return (UnkInfo1E0278 *)FindInfo1DA0E0__FPvT0(core, this); }
     int Has(void *contact)
@@ -1906,9 +1907,9 @@ extern "C" void SplitGroup1E0278(UnkGroup1E0278 *arg0, UnkCore1E0278 *root)
             }
         }
     }
-    if (made->mCount3C < 2)
+    if (made->mCount023C < 2)
         Drop1E0278(made);
-    else if (arg0->mCount3C < 2)
+    else if (arg0->mCount023C < 2)
     {
         UnkCore1E0278 *core = (UnkCore1E0278 *)cores->At(0);
         UnkInfo1E0278 *info = arg0->InfoOf(core);
@@ -2223,3 +2224,143 @@ void func_001E3E40()
     char buf[0x10];
     (void)buf;
 }
+
+extern char data_0027B728[];
+
+static inline f32 Dot1E3F68(const void *aVoid, const void *bVoid)
+{
+    const f32 *a = (const f32 *)aVoid;
+    const f32 *b = (const f32 *)bVoid;
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+
+static inline void NegVecMul1E3F68(VuVec *o, const void *aVoid, const void *bVoid)
+{
+    const f32 *a = (const f32 *)aVoid;
+    const f32 *b = (const f32 *)bVoid;
+    o->z = -(a[2] * b[2]);
+    o->x = -(a[0] * b[0]);
+    o->y = -(a[1] * b[1]);
+}
+
+static inline void VecMul1E3F68(VuVec *o, const void *aVoid, const void *bVoid)
+{
+    const f32 *a = (const f32 *)aVoid;
+    const f32 *b = (const f32 *)bVoid;
+    o->z = a[2] * b[2];
+    o->x = a[0] * b[0];
+    o->y = a[1] * b[1];
+}
+
+#ifdef NON_MATCHING
+// 289 aligned diffs (320/342 insns): game hoists &sp10 ($s1), vec24 ($s2), data_0027B728 ($s4)
+// and interleaves DotPair products.
+extern "C" int BuildContactRows1E3F68(void *arg0Void, void *arg1Void, int *arg2)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg1 = (char *)arg1Void;
+    for (int k = *(int *)(arg0 + 8) * *(int *)(arg0 + 4) - 1; k >= 0; k--)
+        (*(int **)(arg0 + 0xC))[k] = 0;
+
+    UnkPtrVec *vec24 = (UnkPtrVec *)(arg0 + 0x24);
+    int count = 0;
+    for (int s5 = 0; s5 < vec24->mCount02; s5++)
+    {
+        char *row = (char *)vec24->mData04[s5];
+        f32 sum = 0.0f;
+        char *obj0 = *(char **)(row + 0x70);
+        if (obj0 != 0)
+            sum = Dot1E3F68(obj0 + 0xB0, row) + Dot1E3F68(obj0 + 0xA0, row + 0xC0);
+        char *obj1 = *(char **)(row + 0x74);
+        if (obj1 != 0)
+            sum -= Dot1E3F68(obj1 + 0xB0, row) + Dot1E3F68(obj1 + 0xA0, row + 0xD0);
+
+        f32 diff = *(f32 *)(data_0027B728 + 0x10C) - *(f32 *)(row + 0x64);
+        f32 scale = 1.0f;
+        if (diff < 0.0f)
+            scale = 20.0f;
+        (*(f32 **)(arg0 + 0x10))[s5] = diff * scale + sum;
+
+        if (*(int *)(row + 0x60) != 0)
+        {
+            *arg2++ = s5;
+            count++;
+        }
+
+        VuVec sp0;
+        VuVec sp10;
+        if (obj0 != 0)
+        {
+            NegVecMul1E3F68(&sp0, row + 0xC0, obj0 + 0x40);
+            VuScale(&sp10, row, -*(f32 *)(obj0 + 0x4C));
+            UnkPtrVec *v58 = *(UnkPtrVec **)(row + 0x58);
+            for (int j = 0; j < v58->mCount02; j++)
+            {
+                int idx = *(s16 *)(*(char **)((char *)v58->mData04[j] + 0x40) + 0x50);
+                if (idx >= 0)
+                {
+                    char *other = (char *)vec24->mData04[idx];
+                    int slot = 1;
+                    f32 sign;
+                    if (*(char **)(other + 0x70) == obj0)
+                    {
+                        sign = -1.0f;
+                        slot = 0;
+                    }
+                    else
+                    {
+                        sign = 1.0f;
+                    }
+                    if (*(int *)(other + 0x70 + slot * 4) != 0)
+                    {
+                        char *o = other + slot * 0x10;
+                        (*(f32 **)(arg0 + 0xC))[idx * *(int *)(arg0 + 8) + s5] +=
+                            sign * (Dot1E3F68(&sp10, other) + Dot1E3F68(&sp0, o + 0xC0));
+                    }
+                }
+            }
+        }
+
+        if (obj1 != 0)
+        {
+            VecMul1E3F68(&sp0, row + 0xD0, obj1 + 0x40);
+            VuScale(&sp10, row, *(f32 *)(obj1 + 0x4C));
+            UnkPtrVec *v5C = *(UnkPtrVec **)(row + 0x5C);
+            for (int j = 0; j < v5C->mCount02; j++)
+            {
+                int idx = *(s16 *)(*(char **)((char *)v5C->mData04[j] + 0x40) + 0x50);
+                if (idx >= 0)
+                {
+                    char *other = (char *)vec24->mData04[idx];
+                    int slot = 1;
+                    f32 sign;
+                    if (*(char **)(other + 0x70) == obj1)
+                    {
+                        sign = -1.0f;
+                        slot = 0;
+                    }
+                    else
+                    {
+                        sign = 1.0f;
+                    }
+                    if (*(int *)(other + 0x70 + slot * 4) != 0)
+                    {
+                        char *o = other + slot * 0x10;
+                        (*(f32 **)(arg0 + 0xC))[idx * *(int *)(arg0 + 8) + s5] +=
+                            sign * (Dot1E3F68(&sp10, other) + Dot1E3F68(&sp0, o + 0xC0));
+                    }
+                }
+            }
+        }
+    }
+
+    int v1 = 0;
+    for (char *node = *(char **)(arg1 + 0x20); node != 0; node = *(char **)node, v1++)
+    {
+        int idx = *(s16 *)(*(char **)(node + 0x40) + 0x50);
+        if (idx >= 0 && idx != v1)
+            *(int *)0 = 0;
+    }
+    return count;
+}
+#endif

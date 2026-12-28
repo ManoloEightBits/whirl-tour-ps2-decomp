@@ -1453,3 +1453,182 @@ void DrawDirections161048(void *objVoid)
     LINE_161048(obj->mDirA8, 5.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f)
     glEnd();
 }
+
+static inline void AddScaled1630C8(Vec3f *o, const Vec3f *a, const Vec3f *d, f32 k)
+{
+    f32 z = a->z + k * d->z;
+    f32 x = a->x + k * d->x;
+    f32 y = a->y + k * d->y;
+    o->z = z;
+    o->x = x;
+    o->y = y;
+}
+
+static inline void AddScaledXYZ1630C8(Vec3f *o, const Vec3f *d, f32 k)
+{
+    o->Set(o->x + k * d->x, o->y + k * d->y, o->z + k * d->z);
+}
+
+static inline void AddVec1630C8(Vec3f *o, const Vec3f *d)
+{
+    f32 x = o->x + d->x;
+    f32 y = o->y + d->y;
+    f32 z = o->z + d->z;
+    o->z = z;
+    o->x = x;
+    o->y = y;
+}
+
+static inline f32 Dot1630C8(const Vec3f *a, const Vec3f *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline void AddVec2_1630C8(Vec3f *o, const Vec3f *a, const Vec3f *b)
+{
+    f32 x = a->x + b->x;
+    f32 y = a->y + b->y;
+    f32 z = a->z + b->z;
+    o->z = z;
+    o->x = x;
+    o->y = y;
+}
+
+static inline void ClampAbs1630C8(f32 *v, f32 max)
+{
+    if (fabsf(*v) > max)
+    {
+        if (!(*v >= 0.0f))
+            max = -max;
+        *v = max;
+    }
+}
+
+static inline void ScaleVec1630C8(Vec3f *o, const Vec3f *v, f32 s)
+{
+    o->x = v->x * s;
+    o->y = v->y * s;
+    o->z = v->z * s;
+}
+
+static inline f32 RandomSigned1630C8(f32 k)
+{
+    int r = rand();
+    f32 scale = k * 0.02f;
+    return (f32)((r % 101) - 50) * scale;
+}
+
+static inline void RandomVec1630C8(Vec3f *o, const f32 &k)
+{
+    o->x = RandomSigned1630C8(k);
+    o->y = RandomSigned1630C8(k);
+    o->z = RandomSigned1630C8(k);
+}
+
+static inline void BoxPush1630C8(Vec3f *delta, const Vec3f *pos, const Vec3f *boxMin, const Vec3f *boxMax, f32 push)
+{
+    delta->x = 0.0f;
+    delta->y = 0.0f;
+    delta->z = 0.0f;
+    if (pos->x < boxMin->x)
+        delta->x = push;
+    else if (pos->x > boxMax->x)
+        delta->x = -push;
+    if (pos->y < boxMin->y)
+        delta->y = push;
+    else if (pos->y > boxMax->y)
+        delta->y = -push;
+    if (pos->z < boxMin->z)
+        delta->z = push;
+    else if (pos->z > boxMax->z)
+        delta->z = -push;
+}
+
+#ifdef NON_MATCHING
+// 104 aligned diffs (369/371 insns): RandomSigned k*0.02f reassociation, AddScaled z/x/y order,
+// BoxPush $s4/$s5 & branch order, and maxY clamp c.le.s/bc1fl.
+void func_001630C8(UnkObj1621F8 *flock, int arg1, f32 dt)
+{
+    Vec3f avgPos;
+    Vec3f avgVel;
+    Vec3f delta;
+    Vec3f rnd;
+
+    avgPos.x = 0.0f;
+    avgPos.y = 0.0f;
+    avgPos.z = 0.0f;
+    avgVel.x = 0.0f;
+    avgVel.y = 0.0f;
+    avgVel.z = 0.0f;
+
+    {
+        FlockPoint162400 *pts = (FlockPoint162400 *)flock->mField04;
+        for (int i = 0; i < flock->mField00; i++)
+        {
+            SetAdd162400(&avgPos, &avgPos, &pts[i].mPos00);
+            SetAdd162400(&avgVel, &avgVel, &pts[i].mVel10);
+        }
+    }
+
+    f32 inv = 1.0f / (f32)flock->mField00;
+    avgPos.x *= inv;
+    avgPos.y *= inv;
+    avgPos.z *= inv;
+    avgVel.x *= inv;
+    avgVel.y *= inv;
+    avgVel.z *= inv;
+
+    for (int i = 0; i < flock->mField00; i++)
+    {
+        SetSub162400(&delta, &avgPos, &((FlockPoint162400 *)flock->mField04)[i].mPos00);
+        AddScaled1630C8(&((FlockPoint162400 *)flock->mField04)[i].mVel10, &((FlockPoint162400 *)flock->mField04)[i].mVel10, &delta, flock->mField74->mAttractE4);
+
+        rnd.Set((f32)((rand() % 101) - 50) * (flock->mField74->mRandomFC * 0.02f),
+                (f32)((rand() % 101) - 50) * (flock->mField74->mRandomFC * 0.02f),
+                (f32)((rand() % 101) - 50) * (flock->mField74->mRandomFC * 0.02f));
+        AddScaled1630C8(&((FlockPoint162400 *)flock->mField04)[i].mVel10, &((FlockPoint162400 *)flock->mField04)[i].mVel10, &rnd, flock->mField74->mRandomFC);
+
+        SetSub162400(&delta, &avgVel, &((FlockPoint162400 *)flock->mField04)[i].mVel10);
+        AddScaled1630C8(&((FlockPoint162400 *)flock->mField04)[i].mVel10, &((FlockPoint162400 *)flock->mField04)[i].mVel10, &delta, flock->mField74->mVelAttractE8);
+
+        do {
+            delta.Set(0.0f, 0.0f, 0.0f);
+        } while (0);
+        const Vec3f *boxMin = &flock->mField08;
+        const Vec3f *boxMax = &flock->mField14;
+        f32 push = flock->mField74->mBoxPushE0;
+        if (((FlockPoint162400 *)flock->mField04)[i].mPos00.x < boxMin->x)
+            delta.x = push;
+        else if (((FlockPoint162400 *)flock->mField04)[i].mPos00.x > boxMax->x)
+            delta.x = -push;
+        if (((FlockPoint162400 *)flock->mField04)[i].mPos00.y < boxMin->y)
+            delta.y = push;
+        else if (((FlockPoint162400 *)flock->mField04)[i].mPos00.y > boxMax->y)
+            delta.y = -push;
+        if (((FlockPoint162400 *)flock->mField04)[i].mPos00.z < boxMin->z)
+            delta.z = push;
+        else if (((FlockPoint162400 *)flock->mField04)[i].mPos00.z > boxMax->z)
+            delta.z = -push;
+        AddVec2_1630C8(&((FlockPoint162400 *)flock->mField04)[i].mVel10, &((FlockPoint162400 *)flock->mField04)[i].mVel10, &delta);
+
+        f32 maxVel = flock->mField74->mMaxVelF4;
+        f32 speedSq = Dot1630C8(&((FlockPoint162400 *)flock->mField04)[i].mVel10, &((FlockPoint162400 *)flock->mField04)[i].mVel10);
+        if (speedSq > maxVel * maxVel)
+        {
+            f32 scale = maxVel / sqrtf(speedSq);
+            ScaleVec1630C8(&((FlockPoint162400 *)flock->mField04)[i].mVel10, &((FlockPoint162400 *)flock->mField04)[i].mVel10, scale);
+        }
+
+        f32 maxY = flock->mField74->mMaxYVelF8;
+        if (fabsf(((FlockPoint162400 *)flock->mField04)[i].mVel10.y) > maxY)
+        {
+            if (((FlockPoint162400 *)flock->mField04)[i].mVel10.y >= 0.0f)
+                ((FlockPoint162400 *)flock->mField04)[i].mVel10.y = maxY;
+            else
+                ((FlockPoint162400 *)flock->mField04)[i].mVel10.y = -maxY;
+        }
+
+        AddScaledXYZ1630C8(&((FlockPoint162400 *)flock->mField04)[i].mPos00, &((FlockPoint162400 *)flock->mField04)[i].mVel10, dt);
+    }
+}
+#endif

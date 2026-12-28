@@ -1470,14 +1470,14 @@ void SceneNodeSetName197468(void *, const char *); // 0x00197468
 extern "C" void FreeScene14CF08();                    // 0x0014CF08
 extern "C" void UpdateScene14D440();                    // 0x0014D440
 extern "C" void UpdateSceneNodes14D788__FPc();               // 0x0014D788
-extern "C" void func_0014FD78__Fi();                // 0x0014FD78
+void func_0014FD78(int);                             // 0x0014FD78
 extern "C" void func_00150278__Fi();                // 0x00150278
 
 void InitStaticEnvNode14E9D0(void *arg0, int arg1, int arg2)
 {
     InitSceneNodeAt1973A0__Fifff(arg0, 0.0f, 0.0f, 0.0f);
     SceneNodeSetName197468(arg0, "static env");
-    do { *(void **)((char *)arg0 + 0x20) = (void *)&func_0014FD78__Fi; } while (0);
+    do { *(void **)((char *)arg0 + 0x20) = (void *)&func_0014FD78; } while (0);
     do { *(void **)((char *)arg0 + 0x18) = (void *)&UpdateScene14D440; } while (0);
     do { *(void **)((char *)arg0 + 0x1C) = (void *)&FreeScene14CF08; } while (0);
     do { *(u16 *)((char *)arg0 + 0x14) |= 0x40; } while (0);
@@ -2471,3 +2471,195 @@ extern "C" void UpdateScene14D440(void *envVoid)
             env->mMaskE0 |= mask->mMask00;
     }
 }
+
+extern "C" void AddToDrawList150CE0__FiPvP7Mat4x4f(int, void *, void *);
+extern "C" void AddToDrawList2_151130__FiPvT1iT1(int, void *, void *, int, void *);
+extern "C" int GetGlobal2659D0_198D28__Fv();
+extern "C" int GetTable2B2500198D38__Fi(int);
+extern "C" void *GetPtrC0_198D18__Fi(int);
+extern "C" void DrawReflectedObject68_150668__FPci(char *, int);
+extern "C" void Action10EF48__Fv();
+extern "C" void func_001650C0__Fv();
+extern "C" void Action164B40_1650E0__Fv();
+extern "C" void *GetPtrB0_164F88__Fi(void *);
+extern "C" void DrawParticleNode193100__FPv(void *);
+extern "C" void func_00168318__Fv();
+extern "C" void *GetPtr50_180EE0__Fi(void *);
+extern "C" void *GetPtr30_180ED8__Fi(void *);
+extern "C" void DrawModelAndSprites180B98__FPv(void *);
+extern "C" void func_00163A30__FP12UnkObj163698(void *);
+extern "C" void Action165430_165E58__Fv();
+
+#ifdef NON_MATCHING
+// 41 aligned diffs: $fp/$s7 hoist of 1/2 in first loop, $s4/$s5 swap, epilogue lq $ra
+void func_0014FD78(int envArg)
+{
+    struct Vec3 { f32 x, y, z; };
+    UnkEnv14D440 *env = (UnkEnv14D440 *)envArg;
+    UnkItem14D440 *item = env->mItems9C;
+    for (int i = 0; i < env->mCount98; i++)
+    {
+        if (*(int *)((char *)item + 0x70) & env->mMaskE0)
+        {
+            int flags = 0;
+            switch (func_0014FB78((char *)item))
+            {
+            case 0:
+                break;
+            case 1:
+                flags = 4;
+            case 2:
+                int *model = *(int **)((char *)item + 0x68);
+                AddToDrawList150CE0__FiPvP7Mat4x4f(flags | ((*model >> 0xF) & 1), model, item->mData20);
+                if (!(**(int **)((char *)item + 0x68) & 0x8000) || *(int *)((char *)item + 0x64) != 0)
+                {
+                    for (int j = 0; j < GetGlobal2659D0_198D28__Fv(); j++)
+                    {
+                        int r = GetTable2B2500198D38__Fi(j);
+                        if (r != 0)
+                        {
+                            switch (func_0014FC90((char *)item, GetPtrC0_198D18__Fi(r)))
+                            {
+                            case 0:
+                                break;
+                            case 1:
+                            case 2:
+                                AddToDrawList2_151130__FiPvT1iT1(0x200, (void *)&DrawReflectedObject68_150668__FPci, item, r, (char *)item + 0x50);
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+        }
+        item++;
+    }
+
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(env->mArrayA4); i++)
+    {
+        char **slot = (char **)ArrayGetElement1BB098__FPvi__FPvi(env->mArrayA4, i);
+        switch (ClassifySpherePlanes1B5A68(data_00265880, *slot + 0xCC))
+        {
+        case 0:
+            break;
+        case 1:
+        case 2:
+            AddToDrawList150FD0(1, (void *)&Action10EF48__Fv, *slot, *slot + 0xC0);
+            break;
+        }
+    }
+
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(env->mArrayA0); i++)
+    {
+        char **slot = (char **)ArrayGetElement1BB098__FPvi__FPvi(env->mArrayA0, i);
+        if (*(int *)(*slot + 0x18) & env->mMaskE0)
+        {
+            switch (ClassifySpherePlanes1B5A68(data_00265880, *slot + 4))
+            {
+            case 0:
+                break;
+            case 1:
+            case 2:
+                AddToDrawList150FD0(1, (void *)&func_001650C0__Fv, *slot, GetPtrB0_164F88__Fi(*slot));
+                AddToDrawList150FD0(0x10, (void *)&Action164B40_1650E0__Fv, *slot, GetPtrB0_164F88__Fi(*slot));
+                break;
+            }
+        }
+    }
+
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(env->mArrayB0); i++)
+    {
+        char **slot = (char **)ArrayGetElement1BB098__FPvi__FPvi(env->mArrayB0, i);
+        f32 sp[4];
+        do {
+            Vec3 *v = (Vec3 *)*slot;
+            f32 z = v->z;
+            f32 x = *(f32 *)*slot;
+            f32 y = v->y;
+            sp[0] = x;
+            sp[1] = y;
+            sp[2] = z;
+        } while (0);
+        do {
+            sp[3] = *(f32 *)(*slot + 0xC);
+        } while (0);
+        switch (ClassifySpherePlanes1B5A68(data_00265880, sp))
+        {
+        case 0:
+            break;
+        case 1:
+        case 2:
+            AddToDrawList150FD0(1, (void *)&DrawParticleNode193100__FPv, *slot, *slot + 0x60);
+            break;
+        }
+    }
+
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(env->mArrayB4); i++)
+    {
+        char **slot = (char **)ArrayGetElement1BB098__FPvi__FPvi(env->mArrayB4, i);
+        f32 sp[4];
+        do {
+            Vec3 *v = (Vec3 *)(*slot + 0x40);
+            f32 x = *(f32 *)(*slot + 0x40);
+            f32 z = v->z;
+            f32 y = v->y;
+            sp[0] = x;
+            sp[1] = y;
+            sp[2] = z;
+        } while (0);
+        do {
+            sp[3] = *(f32 *)(*slot + 4);
+        } while (0);
+        switch (ClassifySpherePlanes1B5A68(data_00265880, sp))
+        {
+        case 0:
+            break;
+        case 1:
+        case 2:
+            AddToDrawList150FD0(1, (void *)&func_00168318__Fv, *slot, *slot + 0x40);
+            break;
+        }
+    }
+
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(env->mArrayBC); i++)
+    {
+        void *obj = *(void **)ArrayGetElement1BB098__FPvi__FPvi(env->mArrayBC, i);
+        switch (ClassifySpherePlanes1B5A68(data_00265880, GetPtr50_180EE0__Fi(obj)))
+        {
+        case 0:
+            break;
+        case 1:
+        case 2:
+            AddToDrawList150FD0(1, (void *)&DrawModelAndSprites180B98__FPv, obj, GetPtr30_180ED8__Fi(obj));
+            break;
+        }
+    }
+
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(env->mArrayC4); i++)
+    {
+        char *obj = *(char **)ArrayGetElement1BB098__FPvi__FPvi(env->mArrayC4, i);
+        if (*(int *)(obj + 0x90) & env->mMaskE0)
+        {
+            switch (ClassifySpherePlanes1B5A68(data_00265880, obj + 0x7C))
+            {
+            case 0:
+                break;
+            case 1:
+            case 2:
+                AddToDrawList150FD0(4, (void *)&func_00163A30__FP12UnkObj163698, obj, obj + 0x50);
+                break;
+            }
+        }
+    }
+
+    if (env->mObjC0 != 0)
+    {
+        f32 sp[3];
+        sp[0] = 0.0f;
+        sp[1] = 0.0f;
+        sp[2] = 0.0f;
+        AddToDrawList150FD0(0, (void *)&Action165430_165E58__Fv, env->mObjC0, sp);
+    }
+}
+#endif

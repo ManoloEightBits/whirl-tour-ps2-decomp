@@ -447,35 +447,6 @@ UnkObj203670 *func_00203670(UnkObj203670 *arg0, int arg1, UnkArg203670 *arg2, f3
     return arg0;
 }
 
-struct UnkVirt203888
-{
-    int mField00;
-    int mField04;
-    virtual void Slot1();
-    virtual void Slot2();
-};
-
-struct UnkObj203888
-{
-    char pad00[0x24];
-    UnkVirt203888 *mObj24; // 0x24
-    f32 mField28;          // 0x28
-    f32 mField2C;          // 0x2C
-    f32 mField30;          // 0x30
-    f32 mField34;          // 0x34
-};
-
-#ifdef NON_MATCHING
-// 0x00203888: still differs from the game.
-int func_00203888(UnkObj203888 *arg0)
-{
-    printf("Sine[F %g, A %g, N %g, ts %g](", arg0->mField28, arg0->mField2C, arg0->mField30, arg0->mField34);
-    arg0->mObj24->Slot2();
-    printf(")");
-    return 0;
-}
-#endif
-
 #include "game/PtrVec.h"
 struct UnkObj203228_Base
 {
@@ -513,13 +484,6 @@ struct UnkSub203A60
     virtual void Notify(void *);
 };
 
-struct UnkSub203B38
-{
-    char pad00[0x08];
-    virtual void Dummy0();
-    virtual void Print();
-};
-
 void func_00203A60(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
@@ -538,18 +502,6 @@ void func_00203A60(void *arg0Void)
         }
     }
 }
-
-#ifdef NON_MATCHING
-int func_00203B38(void *arg0Void)
-{
-    char *arg0 = (char *)arg0Void;
-    printf("Square[F %g, L %g, H %g](", (double)*(f32 *)(arg0 + 0x28), (double)*(f32 *)(arg0 + 0x2C), (double)*(f32 *)(arg0 + 0x30));
-    UnkSub203B38 *a1 = *(UnkSub203B38 **)(arg0 + 0x24);
-    a1->Print();
-    printf(")");
-    return 0;
-}
-#endif
 
 extern "C" int func_0020CF80__FPCc(const char *);
 extern "C" int func_0020DB00__Fiii(int, void *, int);
