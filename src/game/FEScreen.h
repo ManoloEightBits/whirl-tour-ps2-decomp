@@ -443,7 +443,8 @@ public:
 
     int mCount164;          // 0x164
     int mArr168[10];        // 0x168..0x18F
-    char pad190[0x44];      // 0x190..0x1D3
+    FEPad *mPads190[10];    // 0x190..0x1B7
+    char *mDefs1B8[7];      // 0x1B8..0x1D3: the definition of each character
     void *mModels1D4[10];   // 0x1D4..0x1FB
     void *mStats1FC[10];    // 0x1FC..0x223: what func_00121428 draws as the stats panel
     char pad224[0x28];      // 0x224..0x24B

@@ -1884,3 +1884,9 @@ From the six-hour search of 2026-12-25 (three physics functions):
   the matrix pointer (`0x20($s0)`) and not from the object (`0xF0($s2)`) needs `((f32 *)mat)[8]` (`0x001033E0`).
 - **`addu $a2, $a2, $v0` (base first) for an element of an array inside an object:** an array member of a struct; `base + i * 4 + offset` gives the index first (`0x00188088`).
 - **`(f32)row` taken out of the inner loop, where the game converts it each time:** give the local several assignments, `z = row; z *= step; z += start;` (`0x00164568`).
+- **The first load after a call goes to `$v1` where ours uses `$v0`:** the callee returns a value that nobody reads. Declare it `int`, not `void` (`0x0012D618`).
+- **All the per-player arrays of an object reached from one register that points into the middle (`-0xA0($s0)`, `0x28($s0)`):** a pointer to the element of
+  that array (`&mArr274[i]`) and the others at an offset from it. Plain `mArr[i]` gives one register per array (`0x00168F98`).
+- **A search loop that computes `base + (i << 7)` before the compare:** `item = &items[i]; if (items[i].id == id) return item;` (`0x0012D618`).
+- **`sp+0x40` and `sp+0x50` addresses kept in `$s` registers:** the locals are written out in the function; in an inline helper each use gets its own `addiu`.
+  Which locals belong to the helper also decides the stack slots (`0x0012DA38`).

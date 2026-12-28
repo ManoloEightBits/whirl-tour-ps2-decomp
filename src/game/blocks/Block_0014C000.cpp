@@ -2260,3 +2260,113 @@ void func_0014DA10(UnkBody14DA10 *arg0, UnkBody14DA10 *arg1)
     }
 }
 #endif
+
+extern "C" {
+void ActionMemFree18BF80__FPv(void *);
+void Destroy165D28__FP12UnkObj165D28i(void *, int);
+void Destroy180EA8__12UnkObj180EA8(void *);
+void Destroy194EC0__14UnkObj147398_M(void *);
+void DestroyEnvObj143840__FP6EnvObj(void *);
+void DestroySoundEffect141950__FPvi(void *, int);
+void Destroy__14UnkArray1BB0D0(void *);
+void EnvObjCleanup14FB70__FP6EnvObj(void *);
+void FreeEnvObj143A68__FP6EnvObj(void *);
+void FreeEnvObj16FDB8__FP6EnvObj(void *);
+void FreeEnvObj184480__FP6EnvObj(void *);
+int GetCount__14UnkArray1BB0D0(void *);
+void func_0010FF58__FP6EnvObji(void *, int);
+void func_001638A8__FP12UnkObj163918i(void *, int);
+void func_00164E68__FP12UnkObj164E68i(void *, int);
+void DestroyItemArray168270__FPci(void *, int);
+}
+
+struct UnkItem14CF08
+{
+    char pad00[0x6C];
+    void *mField6C;
+    char pad70[0x60];
+};
+
+struct UnkBody14CF08
+{
+    char pad00[0x18];
+    void *mPhysics18;
+};
+
+struct UnkEnv14CF08
+{
+    char pad00[0x98];
+    int mCount98;
+    UnkItem14CF08 *mItems9C;
+    void *mArrayA0;
+    void *mArrayA4;
+    void *mArrayA8;
+    void *mArrayAC;
+    void *mArrayB0;
+    void *mArrayB4;
+    void *mArrayB8;
+    void *mArrayBC;
+    void *mObjC0;
+    void *mArrayC4;
+    void *mArrayC8;
+    void *mArrayCC;
+    void *mFieldD0;
+    void *mArrayD4;
+    void *mArrayD8;
+    void *mArrayDC;
+    void *mFieldE0;
+    void *mArrayE4;
+};
+
+// Frees every object of the scene, list by list, and the scene.
+extern "C" void func_0014CF08(void *envVoid)
+{
+    UnkEnv14CF08 *env = (UnkEnv14CF08 *)envVoid;
+    int i;
+    int j;
+    UnkItem14CF08 *item = env->mItems9C;
+    for (j = 0; j < env->mCount98; j++)
+    {
+        if (item->mField6C != 0)
+            ActionMemFree18BF80__FPv(item->mField6C);
+        EnvObjCleanup14FB70__FP6EnvObj(item);
+        item++;
+    }
+#define DELETE_ALL_14CF08(array, destroy) \
+    for (i = 0; i < GetCount__14UnkArray1BB0D0(array); i++) \
+    { \
+        void *obj = *(void **)ArrayGetElement1BB098__FPvi__FPvi(array, i); \
+        if (obj != 0) \
+            destroy(obj, 3); \
+    } \
+    Destroy__14UnkArray1BB0D0(array);
+#define FREE_ALL_14CF08(array, release) \
+    for (i = 0; i < GetCount__14UnkArray1BB0D0(array); i++) \
+        release(*(void **)ArrayGetElement1BB098__FPvi__FPvi(array, i)); \
+    Destroy__14UnkArray1BB0D0(array);
+    DELETE_ALL_14CF08(env->mArrayA0, func_00164E68__FP12UnkObj164E68i)
+    DELETE_ALL_14CF08(env->mArrayA4, func_0010FF58__FP6EnvObji)
+    FREE_ALL_14CF08(env->mArrayA8, FreeEnvObj184480__FP6EnvObj)
+    FREE_ALL_14CF08(env->mArrayAC, FreeEnvObj16FDB8__FP6EnvObj)
+    FREE_ALL_14CF08(env->mArrayB0, Destroy194EC0__14UnkObj147398_M)
+    DELETE_ALL_14CF08(env->mArrayB4, DestroyItemArray168270__FPci)
+    DELETE_ALL_14CF08(env->mArrayB8, DestroySoundEffect141950__FPvi)
+    FREE_ALL_14CF08(env->mArrayBC, Destroy180EA8__12UnkObj180EA8)
+    DELETE_ALL_14CF08(env->mArrayC4, func_001638A8__FP12UnkObj163918i)
+    FREE_ALL_14CF08(env->mArrayC8, FreeEnvObj143A68__FP6EnvObj)
+    FREE_ALL_14CF08(env->mArrayCC, DestroyEnvObj143840__FP6EnvObj)
+    Destroy__14UnkArray1BB0D0(env->mArrayD4);
+    for (j = 0; j < GetCount__14UnkArray1BB0D0(env->mArrayDC); j++)
+    {
+        UnkBody14CF08 *body = (UnkBody14CF08 *)*(void **)ArrayGetElement1BB098__FPvi__FPvi(env->mArrayDC, j);
+        PhysicsRelease1F3A70(body->mPhysics18);
+        MemFree1BD978(body);
+    }
+    Destroy__14UnkArray1BB0D0(env->mArrayDC);
+    Destroy__14UnkArray1BB0D0(env->mArrayD8);
+    if (env->mObjC0 != 0)
+        Destroy165D28__FP12UnkObj165D28i(env->mObjC0, 3);
+    FREE_ALL_14CF08(env->mArrayE4, MemFree1BD978)
+    MemFree1BD978(env->mItems9C);
+    MemFree1BD978(env);
+}

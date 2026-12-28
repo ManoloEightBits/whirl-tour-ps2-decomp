@@ -3,6 +3,7 @@
 #include "game/GL.h"
 #include "game/FEScreen.h"
 #include "game/GameCtx.h"
+#include "game/SoundEffect.h"
 
 // FEPlaylistScreen reads the context through this (a fresh load each time).
 static inline GameCtx *GetGameCtx()
@@ -1884,6 +1885,93 @@ int FEScooterScreen::VirtSlot8()
 }
 
 // 11. FECharacterScreen
+const char *const *GetCharacterNames155F20();
+FEPad *GetPlayerPad155F98(int player);
+void *Action182F88(int);
+extern FEPad *data_002659B8;
+extern FEPad *data_002659BC;
+
+struct UnkIds168F98
+{
+    char pad00[0x50];
+    int mIds50[7];
+};
+
+FECharacterScreen::FECharacterScreen(FEOwner *owner)
+    : FEScreen(0x4D, 2, owner)
+{
+    if (gGameCtx262250->mMode00 == 5)
+    {
+        mCount164 = 1;
+        int player = gGameCtx262250->mCount1C;
+        mArr168[0] = player;
+        mPads190[0] = GetPlayerPad155F98(player);
+    }
+    else
+    {
+        mCount164 = gGameCtx262250->mCount1C;
+        for (int i = 0; i < mCount164; i++)
+        {
+            mArr168[i] = i;
+            if (i == 0)
+                mPads190[0] = gFEPad2659B0;
+            else if (i == 1)
+                mPads190[1] = gFEPad2659B4;
+            else if (i == 2)
+                mPads190[2] = data_002659B8;
+            else if (i == 3)
+                mPads190[3] = data_002659BC;
+        }
+    }
+    mField318 = 0;
+    mField31C = 0;
+    for (int i = 0; i < 7; i++)
+    {
+        char name[256];
+        strcpy(name, "frontend_");
+        StrCat151D70(name, GetCharacterNames155F20()[i]);
+        mDefs1B8[i] = (char *)FindPickupDef(name);
+    }
+    for (int i = 0; i < 7; i++)
+        mStats1FC[i] = Action182F88(((UnkIds168F98 *)mDefs1B8[0])->mIds50[i]);
+    for (int i = 0; i < mCount164; i++)
+    {
+        // Every array of the player is reached from the address of its mArr274.
+        int *row = &mArr274[i];
+#define AT_168F98(type, off) (*(type *)((char *)row + (off - 0x274)))
+        AT_168F98(void *, 0x1D4) = CreateAnimModel119AF8(mDefs1B8[gGameCtx262250->mCharacter288[AT_168F98(int, 0x168)]]);
+        AT_168F98(AnimModel *, 0x1D4)->SetFields38_0_3C_1();
+        {
+            GameCtx *ctx = gGameCtx262250;
+            int player = AT_168F98(int, 0x168);
+            AT_168F98(int, 0x274) = ctx->mArr2B0[player];
+            AT_168F98(int, 0x29C) = ctx->mArr30C[player];
+        }
+        AT_168F98(AnimModel *, 0x1D4)->SetField80(AT_168F98(int, 0x274));
+        UpdateAnimModel119210(AT_168F98(void *, 0x1D4), 0.0f);
+        AT_168F98(int, 0x2C4) = gGameCtx262250->mCharacter288[AT_168F98(int, 0x168)];
+        AT_168F98(int, 0x2EC) = 0;
+        Helper169EF8(i);
+        AT_168F98(int, 0x24C) = 0;
+#undef AT_168F98
+    }
+    mCam314 = CreateObj3C191DD8(0.0f, 0.0f, -10.0f);
+    *(int *)mCam314 = 0;
+    ((Vec3f *)((char *)mCam314 + 4))->Set(0.0f, 0.0f, 0.0f);
+    do { ((UnkFECam *)mCam314)->mField20 = 6.0f; } while (0);
+    do { ((UnkFECam *)mCam314)->mField28 = 1.7278761f; } while (0);
+    PlaceCamera1918A0(mCam314);
+    Vec3f pos;
+    {
+        f32 zero = 0.0f;
+        pos.Set(zero, zero, zero);
+    }
+    for (int i = 0; i < 10; i++)
+        mSounds324[i] = new SoundEffect(0, 50.0f, &pos, 0, 1.0f, 1.0f);
+    mText320 = CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
+    mClosing34C = 0;
+}
+
 // Draws each player's character and name, then the stats panel (func_00121428) of the character the
 // player has chosen, through the screen's camera.
 void FECharacterScreen::VirtSlot3()

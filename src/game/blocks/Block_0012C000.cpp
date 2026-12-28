@@ -1049,7 +1049,7 @@ void AddSceneEntryKey7F_1983F0(int, void *, void *);
 void func_00126198(int, void *, void *);
 void *ArrayGetElement1BB098(void *, int);
 extern "C" int GetCount__14UnkArray1BB0D0(void *);
-extern "C" void func_0012D618();
+extern "C" int func_0012D618(void *, int, int, void *);
 extern "C" void func_0012DA38(void *, void *);
 
 void *func_0012E0E0(int arg0, int arg1, int arg2, f32 fparg0)
@@ -1929,4 +1929,347 @@ UnkPath12D428 *FindTrackNearPoint12D428(void *arg0Void, Vec3f *pos, int *dist, f
         }
     }
     return found;
+}
+
+extern "C" void SampleTrackFn041AF3F8__FPUcPUsif(u8 *, u16 *, Vec4f *, f32);
+extern "C" void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(void *, void *, void *);
+
+struct UnkPath12DA38
+{
+    char mMatrix00[0x40];
+    char mMatrix40[0x64];
+    Vec3f mMinA4;
+    Vec3f mMaxB0;
+    u16 mKindBC;
+    u16 mTypeBE;
+    u8 *mTrackC0;
+    char padC4[0xC];
+    int mFlagsD0; // 1: it has a next path; 2: it has a previous one
+    int mFieldD4;
+    UnkPath12DA38 *mNextD8;
+    UnkPath12DA38 *mPrevDC;
+};
+
+static inline u8 *LastKey12DA38(u8 *track)
+{
+    return track + ((*(u16 *)(track + 0xC) - 1) * track[1] * 4 + 0x10);
+}
+
+static inline f32 Dot12DA38(const Vec3f *a, const Vec3f *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline void DirectionAt12DA38(UnkPath12DA38 *path, u16 *key, Vec3f *out, f32 time)
+{
+    Vec4f v;
+    SampleTrackFn041AF3F8__FPUcPUsif(path->mTrackC0, key, &v, time);
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(path->mMatrix40, &v, out);
+}
+
+static inline void DirectionT12DA38(u8 *track, void *mtx, u16 *key, Vec4f *v, f32 time, Vec3f *out)
+{
+    SampleTrackFn041AF3F8__FPUcPUsif(track, key, v, time);
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(mtx, v, out);
+}
+
+static inline void DirectionU12DA38(u8 *track, void *mtx, u16 *key, f32 time, Vec3f *out)
+{
+    Vec4f v;
+    SampleTrackFn041AF3F8__FPUcPUsif(track, key, &v, time);
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(mtx, &v, out);
+}
+
+#ifdef NON_MATCHING
+// 0x0012DA38: same length (241 instructions), 2 of them in another place: before the second sampling (endDir)
+// the game stores key = 0 and copies the track to $a0 earlier.
+// Joins a path with the ones that start where it ends and end where it starts, if they go the same way.
+extern "C" void func_0012DA38(void *listVoid, void *pathVoid)
+{
+    void **list = (void **)listVoid;
+    UnkPath12DA38 *path = (UnkPath12DA38 *)pathVoid;
+    Vec3f start;
+    Vec3f end;
+    Vec3f startDir;
+    Vec3f endDir;
+    u16 key;
+    u8 *track = path->mTrackC0;
+    u8 *last = LastKey12DA38(track);
+    Mat4x4TransformPoint1B3928__FPvPfi(path->mMatrix40, (Vec3f *)(track + 0x14), &start);
+    Mat4x4TransformPoint1B3928__FPvPfi(path->mMatrix40, (Vec3f *)(last + 4), &end);
+    key = 0;
+    DirectionAt12DA38(path, &key, &startDir, *(f32 *)(path->mTrackC0 + 0x10));
+    {
+        u8 *t = path->mTrackC0;
+        f32 *time = (f32 *)LastKey12DA38(t);
+        key = 0;
+        DirectionU12DA38(t, path->mMatrix40, &key, *time, &endDir);
+    }
+    Vec3Normalize1B50D8(&startDir);
+    Vec3Normalize1B50D8(&endDir);
+    path->mNextD8 = 0;
+    path->mPrevDC = 0;
+    path->mFlagsD0 &= ~3;
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(list[0]); i++)
+    {
+        UnkPath12DA38 *other = (UnkPath12DA38 *)ArrayGetElement1BB098(list[0], i);
+        if (other == path)
+            continue;
+        Vec3f d;
+        Vec3f point;
+        Vec3f dir;
+        Vec4f w;
+        if (path->mNextD8 == 0)
+        {
+            Mat4x4TransformPoint1B3928__FPvPfi(other->mMatrix40, (Vec3f *)(LastKey12DA38(other->mTrackC0) + 4), &point);
+            d.x = start.x - point.x;
+            d.y = start.y - point.y;
+            d.z = start.z - point.z;
+            if (d.x * d.x + d.y * d.y + d.z * d.z < 0.010000001f)
+            {
+                u8 *t = other->mTrackC0;
+                key = 0;
+                DirectionT12DA38(t, other->mMatrix40, &key, &w, *(f32 *)LastKey12DA38(t), &dir);
+                Vec3Normalize1B50D8(&dir);
+                if (Dot12DA38(&startDir, &dir) > 0.1f)
+                {
+                    path->mNextD8 = other;
+                    other->mPrevDC = path;
+                    path->mFlagsD0 |= 1;
+                    other->mFlagsD0 |= 2;
+                }
+            }
+        }
+        if (path->mPrevDC == 0)
+        {
+            Mat4x4TransformPoint1B3928__FPvPfi(other->mMatrix40, (Vec3f *)(other->mTrackC0 + 0x14), &point);
+            d.x = end.x - point.x;
+            d.y = end.y - point.y;
+            d.z = end.z - point.z;
+            if (d.x * d.x + d.y * d.y + d.z * d.z < 0.010000001f)
+            {
+                key = 0;
+                DirectionAt12DA38(other, &key, &dir, *(f32 *)(other->mTrackC0 + 0x10));
+                Vec3Normalize1B50D8(&dir);
+                if (Dot12DA38(&endDir, &dir) > 0.1f)
+                {
+                    path->mPrevDC = other;
+                    other->mNextD8 = path;
+                    path->mFlagsD0 |= 2;
+                    other->mFlagsD0 |= 1;
+                }
+            }
+        }
+        if (path->mNextD8 != 0 && path->mPrevDC != 0)
+            break;
+    }
+}
+#endif
+
+extern "C" int FindStreamEntry9_1B0C48__FPv(void *);
+extern "C" int func_00126430__Fiii(int, int, u8 **);
+extern "C" void GrowBounds1B2720__FP12UnkObj1B2720f(void *, f32);
+extern "C" void SortMinMax1B2368__FP5Vec3fT0(void *, void *);
+extern "C" int func_001BB250__FiPv(void *, void *);
+extern "C" void func_00126620__Fiiii(int, void *, void *, void *);
+extern "C" void Mat4x4Copy1B3900__FPvT0(void *, void *);
+
+struct UnkDef12D618
+{
+    int mName00;
+    int mKind04;
+    int mField08;
+    u32 mType0C;
+    int mField10;
+    int mField14;
+    Vec3f mPos18;
+    Vec4f mRot24;
+};
+
+struct UnkPart12D618
+{
+    int mId00;
+    char pad04[0x7C];
+};
+
+struct UnkObj12D618
+{
+    int mId00;
+    char pad04[0xCC];
+};
+
+struct UnkParts12D618
+{
+    char pad00[0x9C];
+    int mCount9C;
+    UnkPart12D618 *mPartsA0;
+};
+
+struct UnkObjs12D618
+{
+    char pad00[0x98];
+    int mCount98;
+    UnkObj12D618 *mObjs9C;
+};
+
+struct UnkMgr12D618
+{
+    void *mPaths00;
+    int mCount04;
+    int mField08;
+    UnkParts12D618 *mParts0C;
+    UnkObjs12D618 *mObjs10;
+    char pad14[8];
+    f32 mRadius1C;
+};
+
+struct UnkPath12D618
+{
+    char mMatrix00[0x40];
+    char mMatrix40[0x40];
+    void *mParent80;
+    Vec3f mPos84;
+    Vec4f mRot90;
+    int mTimeA0;
+    Vec3f mMinA4;
+    Vec3f mMaxB0;
+    u16 mKindBC;
+    u16 mTypeBE;
+    u8 *mTrackC0;
+    u8 *mTrackC4;
+    u8 *mTrackC8;
+    u16 mKeyCC;
+    u16 mKeyCE;
+    int mFlagsD0;
+    int mNameD4;
+    void *mNextD8;
+    void *mPrevDC;
+};
+
+static inline UnkPart12D618 *FindPart12D618(UnkParts12D618 *parts, int id)
+{
+    if (id != 0)
+    {
+        for (int i = 0; i < parts->mCount9C; i++)
+        {
+            UnkPart12D618 *item = &parts->mPartsA0[i];
+            if (parts->mPartsA0[i].mId00 == id)
+                return item;
+        }
+    }
+    return 0;
+}
+
+static inline UnkObj12D618 *FindObj12D618(UnkObjs12D618 *objs, int id)
+{
+    if (id != 0)
+    {
+        for (int i = 0; i < objs->mCount98; i++)
+        {
+            UnkObj12D618 *item = &objs->mObjs9C[i];
+            if (objs->mObjs9C[i].mId00 == id)
+                return item;
+        }
+    }
+    return 0;
+}
+
+// Makes a path from an entry of the level: its matrix, what it hangs from, its type, its curves and its box.
+extern "C" int func_0012D618(void *defVoid, int, int, void *mgrVoid)
+{
+    UnkDef12D618 *def = (UnkDef12D618 *)defVoid;
+    UnkMgr12D618 *mgr = (UnkMgr12D618 *)mgrVoid;
+    UnkPath12D618 path;
+    u8 *tracks[4];
+    if (def->mKind04 == 3)
+    {
+        int id = FindStreamEntry9_1B0C48__FPv(def);
+        u32 kind = KindFromHash12E848(def->mField08);
+        if (kind < 9)
+        {
+            path.mKindBC = kind;
+            path.mFlagsD0 = 0x14;
+            path.mNameD4 = def->mName00;
+            path.mTimeA0 = 0;
+            Vec3f *pos = &def->mPos18;
+            Mat4x4FromQuat1B3BE8__FPvN20(path.mMatrix00, &def->mRot24, pos);
+            Mat4x4Copy1B3900__FPvT0(path.mMatrix40, path.mMatrix00);
+            path.mParent80 = FindPart12D618(mgr->mParts0C, id);
+            if (path.mParent80 == 0)
+            {
+                path.mParent80 = FindObj12D618(mgr->mObjs10, id);
+                if (path.mParent80 != 0)
+                    path.mFlagsD0 |= 8;
+            }
+            Vec3f *from = &def->mPos18;
+            path.mPos84.x = from->x;
+            path.mPos84.y = from->y;
+            path.mPos84.z = from->z;
+            do { } while (0);
+            do {
+                path.mRot90.x = def->mRot24.x;
+                path.mRot90.y = def->mRot24.y;
+                path.mRot90.z = def->mRot24.z;
+                path.mRot90.w = def->mRot24.w;
+            } while (0);
+            path.mTrackC0 = 0;
+            path.mNextD8 = 0;
+            path.mPrevDC = 0;
+            path.mTrackC4 = 0;
+            path.mTrackC8 = 0;
+            path.mKeyCC = 0;
+            path.mKeyCE = 0;
+            switch (def->mType0C)
+            {
+            case 0x1C630B12:
+                path.mTypeBE = 8;
+                break;
+            case 0x82079EB1:
+                path.mTypeBE = 10;
+                break;
+            case 0x06B9DF6F:
+                path.mTypeBE = 2;
+                break;
+            case 0xEFDA7A5A:
+                path.mTypeBE = 0x17;
+                break;
+            case 0xE101F268:
+            default:
+                path.mTypeBE = 5;
+                break;
+            }
+            int count = func_00126430__Fiii(def->mName00, 3, tracks);
+            for (int i = 0; i < count; i++)
+            {
+                u8 type = *tracks[i];
+                if (type == 1 || type == 5 || type == 7)
+                    path.mTrackC4 = tracks[i];
+                else if (type == 2 || type == 11 || type == 3 || type == 8)
+                    path.mTrackC8 = tracks[i];
+                else if (type == 9)
+                    path.mTrackC0 = tracks[i];
+            }
+            u8 *track = path.mTrackC0;
+            if (track != 0)
+            {
+                do { path.mMinA4.Set(1000000.0f, 1000000.0f, 1000000.0f); } while (0);
+                do { path.mMaxB0.Set(-1000000.0f, -1000000.0f, -1000000.0f); } while (0);
+                for (u32 k = 0; k < *(u16 *)(track + 0xC); k++)
+                {
+                    u8 *key = track + (k * track[1] * 4 + 0x10);
+                    SortMinMax1B2368__FP5Vec3fT0(&path.mMinA4, key + 4);
+                    SortMinMax1B2368__FP5Vec3fT0(&path.mMinA4, key + 0x10);
+                    SortMinMax1B2368__FP5Vec3fT0(&path.mMinA4, key + 0x1C);
+                }
+                GrowBounds1B2720__FP12UnkObj1B2720f(&path.mMinA4, mgr->mRadius1C);
+                int index = GetCount__14UnkArray1BB0D0(mgr->mPaths00);
+                func_001BB250__FiPv(mgr->mPaths00, &path);
+                if (path.mTrackC4 != 0 || path.mTrackC8 != 0 || path.mParent80 != 0)
+                    mgr->mCount04++;
+                func_00126620__Fiiii(def->mName00, ArrayGetElement1BB098(mgr->mPaths00, index),
+                                     (void *)&func_0012E6F8, mgr);
+            }
+        }
+    }
+    return 1;
 }
