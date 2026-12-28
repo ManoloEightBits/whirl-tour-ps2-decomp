@@ -999,7 +999,7 @@ int func_00243D88(int arg0)
 }
 
 extern "C" int func_00239D30(void *, int);
-extern "C" int sceSifSetDma(void *, int);
+int sceSifSetDma(int *, int);
 extern int data_002B8AA0;
 
 struct DmaDesc2414B0
@@ -1046,7 +1046,7 @@ int SendSifCmd2414B0(int arg0, int arg1, void *arg2, int arg3, void *arg4, int a
     tmp2 += 1;
     if (arg1 & 1)
         return func_00239D30(sp, tmp2);
-    return sceSifSetDma(sp, tmp2);
+    return sceSifSetDma((int *)sp, tmp2);
 }
 #endif
 
@@ -1213,4 +1213,84 @@ int func_00243E98(int arg0)
         data_0027E348 = 0;
     }
     return 1;
+}
+
+int func_00240518(int arg0, int arg1, int arg2, int arg3)
+{
+    if (func_0023FAD8() < 0)
+        return (int)0xFFFF0000;
+    if (CompareModuleVersion23FBD8() != 0)
+        return (int)0xFFFEFFFC;
+    char *s = data_002B7EC8;
+    strncpy(s, (const char *)arg0, 0xFC);
+    char *pkt = s - 8;
+    pkt[0x103] = 0;
+    strncpy(s + 0xFC, (const char *)arg1, 0xFC);
+    pkt[0x1FF] = 0;
+    if (sceSifCallRpc(&data_002B80C0, arg3, 0, pkt, 0x200, pkt, 0x10, 0, 0) < 0)
+        return (int)0xFFFEFFFF;
+    int v0 = *(int *)(s - 8);
+    if (v0 == 0)
+        return (int)0xFFFEFFFD;
+    *(int *)arg2 = v0;
+    *(int *)(arg2 + 4) = *(int *)(pkt + 4);
+    return 0;
+}
+
+extern "C" void func_00239C30();
+
+struct UnkPkt240838
+{
+    u8 mSize00;
+    u64 mPad01 : 24;
+    u32 mField04;
+    u32 mCmd08;
+    u32 mField0C;
+    int mLen10;
+    int mArg14;
+    char mStr18[0x50];
+};
+
+extern UnkPkt240838 data_002B8100;
+
+struct UnkDma240838
+{
+    void *mSrc;
+    int mDst;
+    int mSize;
+    int mFlag;
+};
+
+extern "C" int func_00240838(char *arg0, int arg1)
+{
+    func_00239C30();
+    int reg = sceSifGetReg(0x80000000);
+    data_002B8100.mArg14 = arg1;
+    int i = 0;
+    while (arg0[i] != 0)
+    {
+        data_002B8100.mStr18[i] = arg0[i];
+        i++;
+    }
+    data_002B8100.mField04 = 0;
+    data_002B8100.mLen10 = i;
+    data_002B8100.mCmd08 = 0x80000003;
+    data_002B8100.mPad01 = 0;
+    data_002B8100.mSize00 = 0x68;
+    UnkDma240838 dma;
+    dma.mDst = reg;
+    dma.mSize = 0x68;
+    dma.mFlag = 0x44;
+    dma.mSrc = &data_002B8100;
+    sceSifWriteBackDCache(&data_002B8100, 0x68);
+    sceSifSetReg(4, 0x40000);
+    if (sceSifSetDma((int *)&dma, 1) != 0)
+    {
+        sceSifSetReg(4, 0x10000);
+        sceSifSetReg(4, 0x20000);
+        sceSifSetReg(0x80000002, 0);
+        sceSifSetReg(0x80000000, 0);
+        return 1;
+    }
+    return 0;
 }

@@ -1914,10 +1914,7 @@ void func_00192820(void *arg0, f32 dt)
             if (node->mDelay18 <= 0.0f)
             {
                 f32 life = node->mLife70 - node->mDef10->mDrainRate50 * dt;
-                if (life > 0.0f)
-                    node->mLife70 = life;
-                else
-                    node->mLife70 = 0.0f;
+                node->mLife70 = (life > 0.0f) ? life : 0.0f;
                 if (node->mLife70 <= 0.0f)
                     node->mFlags1C |= 4;
             }
@@ -1948,9 +1945,14 @@ void func_00192820(void *arg0, f32 dt)
                         if (node->mSpawnAcc24 > 1.0f && ((node->mFlags1C & 0x20) || node->mCount20 < node->mDef10->mMaxCount04) && !(node->mFlags1C & 4))
                         {
                             Vec4f dir;
-                            dir.x = (f32)((rand() % 101) - 0x32) * (node->mDef10->mDirSpread34.x * 0.02f);
-                            dir.y = (f32)((rand() % 101) - 0x32) * (node->mDef10->mDirSpread34.y * 0.02f);
-                            dir.z = (f32)((rand() % 101) - 0x32) * (node->mDef10->mDirSpread34.z * 0.02f);
+                            Vec4f worldPos;
+                            Vec4f pos;
+                            f32 dx = (f32)((rand() % 101) - 0x32) * 0.02f * node->mDef10->mDirSpread34.x;
+                            f32 dy = (f32)((rand() % 101) - 0x32) * 0.02f * node->mDef10->mDirSpread34.y;
+                            f32 dz = (f32)((rand() % 101) - 0x32) * 0.02f * node->mDef10->mDirSpread34.z;
+                            dir.x = dx;
+                            dir.y = dy;
+                            dir.z = dz;
                             if (dir.x != 0.0f || dir.y != 0.0f || dir.z != 0.0f)
                             {
                                 f32 len = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
@@ -1962,30 +1964,29 @@ void func_00192820(void *arg0, f32 dt)
                                     dir.y *= inv;
                                 }
                             }
-                            Vec4f pos;
-                            pos.x = node->mDef10->mSpread28.x * 0.02f * (f32)((rand() % 101) - 0x32);
-                            pos.y = node->mDef10->mSpread28.y * 0.02f * (f32)((rand() % 101) - 0x32);
-                            pos.z = sp34 + node->mDef10->mSpread28.z * 0.02f * (f32)((rand() % 101) - 0x32);
-                            UnkDef192820 *def3 = node->mDef10;
-                            pos.z += def3->mField18 * dir.z;
-                            pos.x += def3->mField18 * dir.x;
-                            pos.y += def3->mField18 * dir.y;
+                            f32 px = (node->mDef10->mSpread28.x * 0.02f) * (f32)((rand() % 101) - 0x32);
+                            f32 py = (node->mDef10->mSpread28.y * 0.02f) * (f32)((rand() % 101) - 0x32);
+                            f32 pz = sp34 + (node->mDef10->mSpread28.z * 0.02f) * (f32)((rand() % 101) - 0x32);
+                            pos.z = pz;
+                            f32 f18 = node->mDef10->mField18;
+                            pos.z = pz + f18 * dir.z;
+                            pos.x = px + f18 * dir.x;
+                            pos.y = py + f18 * dir.y;
                             if (node->mFlags1C & 0x40)
                             {
-                                f32 spd = def3->mSpeed14;
+                                f32 spd = node->mDef10->mSpeed14;
                                 dir.z *= spd;
                                 dir.x *= spd;
                                 dir.y *= spd;
                             }
                             else
                             {
-                                f32 spd = node->mDef10->mSpeed14 * 0.0001f * (f32)(rand() % 10001);
+                                f32 spd = (node->mDef10->mSpeed14 * 0.0001f) * (f32)(rand() % 10001);
                                 dir.z *= spd;
                                 dir.x *= spd;
                                 dir.y *= spd;
                             }
                             Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(node->mMat30, &pos, velPtr);
-                            Vec4f worldPos;
                             Mat4x4TransformPoint1B3928__FPvPfi(node->mMat30, &dir, &worldPos);
                             posPtr->x = worldPos.x + interp * velPtr->x;
                             posPtr->y = worldPos.y + interp * velPtr->y;
@@ -2011,7 +2012,7 @@ void func_00192820(void *arg0, f32 dt)
                         if (maxY < posPtr->y) maxY = posPtr->y;
                         if (maxZ < posPtr->z) maxZ = posPtr->z;
                         UnkDef192820 *def = node->mDef10;
-                        node->mAges2C[i] += dt / (def->mLifeMin44 + (f32)(rand() % 10001) * (def->mLifeVar48 * 0.0001f));
+                        node->mAges2C[i] += dt / (def->mLifeMin44 + (def->mLifeVar48 * 0.0001f) * (f32)(rand() % 10001));
                         if (node->mFlags1C & 8)
                         {
                             ((f32 *)posPtr)[7] += node->mDef10->mAngAcc0C * dt;
@@ -2026,9 +2027,12 @@ void func_00192820(void *arg0, f32 dt)
                         posPtr->y += dt * velPtr->y;
                         posPtr->z += dt * velPtr->z;
                         Vec3f *g = &node->mDef10->mGravity1C;
-                        velPtr->x += dt * g->x;
-                        velPtr->z += dt * g->z;
-                        velPtr->y += dt * g->y;
+                        f32 gx = dt * g->x;
+                        f32 gz = dt * g->z;
+                        f32 gy = dt * g->y;
+                        velPtr->x += gx;
+                        velPtr->z += gz;
+                        velPtr->y += gy;
                         active++;
                     }
                     i++;

@@ -867,7 +867,7 @@ Bigint238BB8 *func_00238BB8(int ptr, double _d, int *e, int *bits)
     return b;
 }
 
-extern "C" void func_0023A988(int);
+extern "C" int func_0023A988(int);
 
 void PutTtyCharCrLf23AA70(int arg0)
 {
@@ -1967,4 +1967,96 @@ unsigned long func_00238F48(int reent_int, int s_int, int endptr_int, int base, 
     if (endptr != 0)
         *endptr = (char *)(any ? s - 1 : nptr);
     return acc;
+}
+
+struct BigInt2387A8
+{
+    int pad00[4];
+    int mLen10;
+    u32 mDigits14[1];
+};
+
+s32 func_002387A8(void *arg0Void, void *arg1Void)
+{
+    BigInt2387A8 *arg0 = (BigInt2387A8 *)arg0Void;
+    BigInt2387A8 *arg1 = (BigInt2387A8 *)arg1Void;
+    s32 len = arg1->mLen10;
+    s32 diff = arg0->mLen10 - len;
+    if (diff != 0)
+        return diff;
+    u32 *base0 = arg0->mDigits14;
+    u32 *base1 = arg1->mDigits14;
+    u32 *p0 = base0 + len;
+    u32 *p1 = base1 + len;
+    do
+    {
+        p0--;
+        p1--;
+        if (*p0 != *p1)
+            return (*p0 < *p1) ? -1 : 1;
+    } while (p0 > base0);
+    return 0;
+}
+
+extern "C" int func_0023A988(int arg0)
+{
+    while (*(volatile s32 *)0x1000F130 & 0x8000)
+        ;
+    *(volatile s8 *)0x1000F180 = arg0;
+    return arg0;
+}
+
+void iSignalSema(int); // 0x00239990
+
+struct UnkTarget23B600
+{
+    int mHandle00;
+    int pad04;
+    int mSema08;
+    int pad0C;
+    int pad10;
+    int mField14;
+    int mField18;
+    void (*mCb1C)(int);
+    int mCbArg20;
+    int mField24;
+};
+
+struct UnkReq23B600
+{
+    int pad00[7];
+    UnkTarget23B600 *mTarget1C;
+    u32 mCmd20;
+    int mField24;
+    int mField28;
+    int mField2C;
+};
+
+void func_0023B600(UnkReq23B600 *arg0)
+{
+    switch (arg0->mCmd20)
+    {
+    case 0x8000000A:
+    {
+        UnkTarget23B600 *t = arg0->mTarget1C;
+        if (t->mCb1C != 0)
+            t->mCb1C(t->mCbArg20);
+        break;
+    }
+    case 0x80000009:
+    {
+        UnkTarget23B600 *t = arg0->mTarget1C;
+        t->mField24 = arg0->mField24;
+        t->mField14 = arg0->mField28;
+        t->mField18 = arg0->mField2C;
+        break;
+    }
+    case 0x8000000B:
+        break;
+    }
+    UnkTarget23B600 *t = arg0->mTarget1C;
+    if (t->mSema08 >= 0)
+        iSignalSema(t->mSema08);
+    InvalidateHandle23B570((UnkObj23B570 *)t->mHandle00);
+    t->mHandle00 = 0;
 }

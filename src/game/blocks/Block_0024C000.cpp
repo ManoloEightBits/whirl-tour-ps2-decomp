@@ -1480,3 +1480,41 @@ void func_0024C8D8(int arg0, int arg1)
     *(volatile int *)0x1000B400 = 0x105;
 }
 #endif
+
+int func_0024F3A0()
+{
+    int inc = 0;
+    int again;
+    do
+    {
+        u32 code = func_002503C8(0);
+        switch (code)
+        {
+        case 0x22:
+            again = 1;
+            break;
+        case 0x23:
+            again = 1;
+            inc += 0x21;
+            break;
+        case 0:
+        {
+            int bits = func_00250580(0xB);
+            if (data_00280830 != 0 && bits == 0xF)
+            {
+                func_002506B8(0xB);
+                again = 1;
+                break;
+            }
+            MpegErrorFmt24C850("Invalid macroblock_address_increment code(0x%08x)", code);
+            data_00280088 = 1;
+            return 1;
+        }
+        default:
+            inc += code;
+            again = 0;
+            break;
+        }
+    } while (again);
+    return inc;
+}

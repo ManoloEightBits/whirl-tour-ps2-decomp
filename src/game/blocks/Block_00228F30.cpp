@@ -1318,3 +1318,43 @@ void CallInitTable228E80()
             data_00258E98[i]();
     } while (0);
 }
+
+struct UnkDbl22A940
+{
+    int mType00;
+    u32 mSign04;
+    int mExp08;
+    s64 mMant10;
+};
+
+s64 func_0022A940(int arg0)
+{
+    UnkDbl22A940 sp;
+    u32 sign = (u32)arg0 >> 31;
+    sp.mType00 = 3;
+    sp.mSign04 = sign;
+    if (arg0 == 0)
+    {
+        sp.mType00 = 2;
+    }
+    else
+    {
+        sp.mExp08 = 0x3C;
+        if (sign != 0)
+        {
+            if (arg0 == (int)0x80000000)
+                return 0xC1E0000000000000LL;
+            sp.mMant10 = -arg0;
+        }
+        else
+        {
+            sp.mMant10 = arg0;
+        }
+        while ((u64)sp.mMant10 <= ((u64)(-1ULL) >> 4))
+        {
+            sp.mMant10 <<= 1;
+            sp.mExp08--;
+        }
+    }
+    return ((s64 (*)(int *))PackDouble229EF8)((int *)&sp);
+}

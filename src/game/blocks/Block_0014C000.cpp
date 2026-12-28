@@ -2721,8 +2721,7 @@ void func_0014C4E8(int arg0Int)
     arg0->mField00 = 1;
     arg0->mField04 = 0;
     arg0->mField08 = 0;
-    u16 v = data_00289728;
-    arg0->mField0C = v;
+    arg0->mField0C = data_00289728;
     func_0014CAF8(arg0, 0);
     u32 i = 0;
     UnkEntry14C4E8 *e = arg0->mEntries14;

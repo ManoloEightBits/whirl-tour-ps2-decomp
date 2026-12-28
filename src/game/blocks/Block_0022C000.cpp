@@ -627,3 +627,59 @@ int func_0022C328(u8 *arg0)
     return count;
 }
 #endif
+
+struct UnkFile2370E0
+{
+    u8 *mPtr00;
+    u32 mCnt04;
+};
+
+extern "C" void *func_0022F2E8(const void *, int, u32);
+int func_00230CF0(UnkFile2370E0 *); // 0x00230CF0
+extern "C" void *memcpy(void *, const void *, u32);
+
+#ifdef NON_MATCHING
+// 0x0022E470: 24/74 diffs (74/74 insns): slti $a1 vs $s3 at top and memcpy arg schedule.
+extern "C" char *func_0022E470(char *buf, int size, UnkFile2370E0 *fp)
+{
+    if (size < 2)
+        return 0;
+    char *p = buf;
+    u32 n = size - 1;
+    do
+    {
+        u32 cnt = fp->mCnt04;
+        if (cnt == 0)
+        {
+            if (func_00230CF0(fp) != 0)
+            {
+                if (p == buf)
+                    return 0;
+                break;
+            }
+            cnt = fp->mCnt04;
+        }
+        u8 *src = fp->mPtr00;
+        if (n < cnt)
+            cnt = n;
+        u8 *nl = (u8 *)func_0022F2E8(src, 0xA, cnt);
+        if (nl != 0)
+        {
+            nl++;
+            u32 copy = nl - src;
+            fp->mPtr00 = nl;
+            fp->mCnt04 -= copy;
+            memcpy(p, src, copy);
+            p[copy] = 0;
+            return buf;
+        }
+        fp->mCnt04 -= cnt;
+        fp->mPtr00 += cnt;
+        memcpy(p, src, cnt);
+        p += cnt;
+        n -= cnt;
+    } while (n != 0);
+    *p = 0;
+    return buf;
+}
+#endif

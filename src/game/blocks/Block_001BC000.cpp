@@ -3499,9 +3499,11 @@ const char *ListVerify1BD148(List1BD148 *arg0)
         return "List_Verify: List is disconnected from tail.";
     ListNode1BD148 *prev = arg0->mHead00;
     ListNode1BD148 *cur = prev->mNext00;
-    ListNode1BD148 *next;
-    while (cur != 0 && (next = cur->mNext00) != 0)
+    while (cur != 0)
     {
+        ListNode1BD148 *next = cur->mNext00;
+        if (next == 0)
+            break;
         if (cur->mPrev04 == 0)
             return "List_Verify: Node has a NULL pPrev somewhere.";
         if (cur->mPrev04 != prev)
