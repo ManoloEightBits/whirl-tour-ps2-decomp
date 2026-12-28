@@ -214,7 +214,9 @@ void func_001D2058(UnkObj1D2058 *arg0, UnkObj1D2058_A *arg1, UnkObj1D2058_A *arg
     f32 a = c1->mField150 + c1->mField158 + 1e-10f;
     f32 b = c2->mField150 + c2->mField158 + 1e-10f;
     f32 sum = a + b;
-    f32 minF = (c1->mField04 < c2->mField04) ? c1->mField04 : c2->mField04;
+    f32 minF = c2->mField04;
+    if (c1->mField04 < minF)
+        minF = c1->mField04;
     f32 v = sum * arg0->mField08;
     f32 lim = minF * arg0->mField0C;
     if (lim < v)

@@ -1341,3 +1341,53 @@ void QueueAnim1B8840(void *arg0, int anim, int flags, int id, f32 arg4, f32 arg5
     ClearBuffer1B6F00__12UnkObj1B6F00(r.mBuffer00);
     RingPush1BDB20((RingQueue1BDB20 *)player->mSub34, &r);
 }
+
+struct UnkEntry1BEEE0
+{
+    int mKey00;
+    int mPad04;
+    int mOff08;
+};
+
+struct UnkTable1BEEE0
+{
+    int pad00[2];
+    int mCount08;
+    char pad0C[0x10];
+    UnkEntry1BEEE0 *mEntries1C;
+    int mBase20;
+};
+
+int func_001BEEE0(int arg0Int, int arg1, int arg2, int arg3Int)
+{
+    UnkTable1BEEE0 *arg0 = (UnkTable1BEEE0 *)arg0Int;
+    int *arg3 = (int *)arg3Int;
+    int idx = 0;
+    int n = 0;
+    int found;
+    do
+    {
+        found = 0;
+        int *pIdx = &idx;
+        if (*pIdx < arg0->mCount08)
+        {
+            int i = *pIdx;
+            for (; i < arg0->mCount08; i++)
+            {
+                if (arg0->mEntries1C[i].mKey00 == arg1)
+                {
+                    found = arg0->mBase20 + arg0->mEntries1C[i].mOff08;
+                    i++;
+                    break;
+                }
+            }
+            *pIdx = i;
+        }
+        if (found != 0)
+        {
+            *arg3++ = found;
+            n++;
+        }
+    } while (n < arg2 && found != 0);
+    return n;
+}

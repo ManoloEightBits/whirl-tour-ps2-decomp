@@ -2037,3 +2037,35 @@ void func_00192820(void *arg0, f32 dt)
     }
 }
 #endif
+
+void func_00194330(UnkNode193100 *nodeArg, int *count)
+{
+    UnkNode193A58 *node = (UnkNode193A58 *)nodeArg;
+    u32 i = 0;
+    UnkParticle193A58 *particle = node->mParticles28;
+    Vec3f *vert = node->mVerts74;
+    if (node->mCount20 != 0)
+    {
+        f32 one = 1.0f;
+        do
+        {
+            if (node->mAges2C[i] < one)
+            {
+                Vec3f right;
+                Vec3f up;
+                ScaleVec193A58(&right, &data_002657C0[0], particle->mWidth00);
+                ScaleVec193A58(&up, &data_002657C0[1], particle->mHeight04);
+                Vec3f *pos = &particle->mPos08;
+                CORNER_193A58(-, -)
+                CORNER_193A58(+, -)
+                CORNER_193A58(-, +)
+                CORNER_193A58(+, -)
+                CORNER_193A58(+, +)
+                CORNER_193A58(-, +)
+                (*count)++;
+            }
+            i++;
+            particle++;
+        } while (i < node->mCount20);
+    }
+}
