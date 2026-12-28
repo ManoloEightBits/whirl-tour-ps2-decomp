@@ -1467,3 +1467,74 @@ void func_00164568(void *arg0Void, Vec3f *camera)
     }
 }
 #endif
+
+struct UnkVert165430
+{
+    char pad00[0x0C];
+    f32 x;
+    f32 y;
+    f32 z;
+    char pad18[0x18];
+    f32 r;
+    f32 g;
+    f32 b;
+    f32 a;
+};
+
+struct UnkMesh165430
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    char pad0C[4];
+    int mCols10;
+    int mRows14;
+    UnkVert165430 *mVerts18;
+};
+
+#ifdef NON_MATCHING
+// 0x00165430: drafted (166/218 diffs, 194 vs 254 insns): GL triangle mesh renderer; needs exact mVerts18 inline/CSE form.
+static inline UnkVert165430 *Vert165430(UnkMesh165430 *arg0, int i)
+{
+    return &arg0->mVerts18[i];
+}
+
+static inline void EmitVert165430(UnkMesh165430 *arg0, int i)
+{
+    glColor4f(Vert165430(arg0, i)->r, Vert165430(arg0, i)->g, Vert165430(arg0, i)->b, Vert165430(arg0, i)->a);
+    glTexCoord2f(Vert165430(arg0, i)->x * 0.005f, Vert165430(arg0, i)->z * 0.005f);
+    glVertex3f(Vert165430(arg0, i)->x, Vert165430(arg0, i)->y, Vert165430(arg0, i)->z);
+}
+
+void func_00165430(UnkMesh165430 *arg0)
+{
+    int idx = 0;
+    glPushMatrix();
+    glTranslatef(arg0->x, arg0->y, arg0->z);
+    glDepthMask(0);
+    glEnable(0xBE2);
+    glEnable(0xDE1);
+    glBindTexture(0xDE1, 0x6FEE5D46);
+    glBegin(4);
+    for (int row = 0; row < arg0->mRows14 - 1; row++)
+    {
+        for (int col = 0; col < arg0->mCols10; col++)
+        {
+            int nextCol = (col < arg0->mCols10 - 1) ? idx + 1 : idx - arg0->mCols10 + 1;
+            EmitVert165430(arg0, idx);
+            EmitVert165430(arg0, nextCol);
+            EmitVert165430(arg0, idx + arg0->mCols10);
+            EmitVert165430(arg0, nextCol);
+            EmitVert165430(arg0, nextCol + arg0->mCols10);
+            EmitVert165430(arg0, idx + arg0->mCols10);
+            idx++;
+        }
+    }
+    glEnd();
+    glDisable(0xBE2);
+    glDepthMask(1);
+    glDisable(0xDE1);
+    glDisable(0xBE2);
+    glPopMatrix();
+}
+#endif

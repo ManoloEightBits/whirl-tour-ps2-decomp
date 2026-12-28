@@ -1932,3 +1932,33 @@ void func_001C40B8(f32 *arg0, u32 arg1, f32 val)
     }
 }
 #endif
+
+struct UnkQuat16_1C4690
+{
+    char pad00[4];
+    s16 q[4];
+};
+
+#ifdef NON_MATCHING
+// 0x001C4690: drafted (40/62 diffs): unpacks two 16-bit quats and calls QuatSlerp1B4390.
+static inline void UnpackQuat16_1C4690(f32 *dst, const UnkQuat16_1C4690 *src)
+{
+    do
+    {
+        const s16 *q = src->q;
+        dst[0] = (f32)src->q[0] * 0.00003051851f;
+        dst[3] = (f32)q[3] * 0.00003051851f;
+        dst[1] = (f32)q[1] * 0.00003051851f;
+        dst[2] = (f32)q[2] * 0.00003051851f;
+    } while (0);
+}
+
+void func_001C4690(UnkQuat16_1C4690 *arg0, UnkQuat16_1C4690 *arg1, int arg2, f32 t)
+{
+    f32 q0[4];
+    f32 q1[4];
+    UnpackQuat16_1C4690(q0, arg0);
+    UnpackQuat16_1C4690(q1, arg1);
+    QuatSlerp1B4390_t(arg2, (int)q0, (int)q1, t);
+}
+#endif

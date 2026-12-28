@@ -2677,3 +2677,92 @@ extern "C" void data_0014ED98(void *arg0, int arg1, int arg2)
         break;
     }
 }
+
+#ifdef NON_MATCHING
+// 0x0014C4E8: 5 of 141 diffs (prolog register/load order of 1 vs data_00289728 before func_0014CAF8).
+int func_0014CAF8(void *, u32);
+
+struct UnkName14C4E8
+{
+    char s[5];
+};
+
+struct UnkEntry14C4E8
+{
+    int mScore00;
+    UnkName14C4E8 mName04;
+    char mPad09;
+    char pad0A[2];
+};
+
+struct UnkBoard14C4E8
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    u16 mField0C;
+    char pad0E[6];
+    UnkEntry14C4E8 mEntries14[11];
+};
+
+extern u16 data_00289728;
+extern UnkName14C4E8 data_00289730;
+extern UnkName14C4E8 data_00289738;
+extern UnkName14C4E8 data_00289740;
+extern UnkName14C4E8 data_00289748;
+extern UnkName14C4E8 data_00289750;
+extern UnkName14C4E8 data_00289758;
+extern UnkName14C4E8 data_00289760;
+extern UnkName14C4E8 data_00289768;
+
+void func_0014C4E8(int arg0Int)
+{
+    UnkBoard14C4E8 *arg0 = (UnkBoard14C4E8 *)arg0Int;
+    arg0->mField00 = 1;
+    arg0->mField04 = 0;
+    arg0->mField08 = 0;
+    u16 v = data_00289728;
+    arg0->mField0C = v;
+    func_0014CAF8(arg0, 0);
+    u32 i = 0;
+    UnkEntry14C4E8 *e = arg0->mEntries14;
+    do
+    {
+        e->mScore00 = 0;
+        e->mName04 = data_00289730;
+        e->mPad09 = 0;
+        i++;
+        e++;
+    } while (i < 11);
+    arg0->mEntries14[0].mScore00 = 35000;
+    arg0->mEntries14[0].mName04 = data_00289738;
+    arg0->mEntries14[0].mPad09 = 0;
+    arg0->mEntries14[1].mScore00 = 25000;
+    arg0->mEntries14[1].mName04 = data_00289740;
+    arg0->mEntries14[1].mPad09 = 0;
+    arg0->mEntries14[2].mScore00 = 20000;
+    arg0->mEntries14[2].mName04 = data_00289748;
+    arg0->mEntries14[2].mPad09 = 0;
+    arg0->mEntries14[3].mScore00 = 15000;
+    arg0->mEntries14[3].mName04 = data_00289750;
+    arg0->mEntries14[3].mPad09 = 0;
+    arg0->mEntries14[4].mScore00 = 10000;
+    arg0->mEntries14[4].mName04 = data_00289758;
+    arg0->mEntries14[4].mPad09 = 0;
+    arg0->mEntries14[5].mScore00 = 5000;
+    arg0->mEntries14[5].mName04 = data_00289760;
+    arg0->mEntries14[5].mPad09 = 0;
+    arg0->mEntries14[6].mScore00 = 2500;
+    arg0->mEntries14[6].mName04 = data_00289768;
+    arg0->mEntries14[6].mPad09 = 0;
+    arg0->mEntries14[7].mScore00 = 1250;
+    arg0->mEntries14[7].mName04 = data_00289768;
+    arg0->mEntries14[7].mPad09 = 0;
+    arg0->mEntries14[8].mScore00 = 500;
+    arg0->mEntries14[8].mName04 = data_00289768;
+    arg0->mEntries14[8].mPad09 = 0;
+    arg0->mEntries14[9].mScore00 = 250;
+    arg0->mEntries14[9].mName04 = data_00289768;
+    arg0->mEntries14[9].mPad09 = 0;
+}
+#endif
