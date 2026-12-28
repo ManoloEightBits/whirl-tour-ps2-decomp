@@ -342,38 +342,39 @@ struct UnkObj165E78
 // 62/81 diffs at 0x00165E78: $s0/$s1/$s2/$s3 register allocation across func_001BD558 calls
 UnkObj165E78 *func_00165E78(UnkObj165E78 *arg0, UnkSub165E78 *arg1)
 {
+    u32 n;
     arg0->mSub58 = arg1;
-    arg0->mField08 = 0;
-    arg0->mField09 = 0;
-    arg0->mField0A = 0;
-    arg0->mField04 = 0;
-    arg0->mField1C = 0;
-    arg0->mField20 = 0;
-    arg0->mField18 = 0;
+    arg0->mField09 = arg0->mField08 = 0;
+    arg0->mField04 = arg0->mField0A = 0;
+    arg0->mField20 = arg0->mField1C = 0;
     arg0->mField00 = arg1->mField33;
-    arg0->mField02 = arg1->mField32 * 2;
-    int n = (u16)arg0->mField02 + 4;
-    int s3 = n * 0xC;
-    int s2 = n * 8;
-    int s1 = n * 4;
+    arg0->mField18 = 0;
+    arg0->mField02 = 2 * arg1->mField32;
+    n = (u16)arg0->mField02 + 4;
+    u32 s3;
+    s3 = n * 0xC;
     arg0->mArr0C = func_001BD558(s3, 4);
     memset(arg0->mArr0C, 0, s3);
-    arg0->mArr10 = func_001BD558(s2, 4);
-    memset(arg0->mArr10, 0, s2);
-    arg0->mArr14 = func_001BD558(s1, 4);
-    memset(arg0->mArr14, 0, s1);
-    int s3_2 = arg0->mSub58->mField32 * 0x38;
-    arg0->mArr24 = MemAlloc1BD958(s3_2);
-    memset(arg0->mArr24, 0, s3_2);
-    arg0->mVec34.x = 0.0f;
+    arg0->mArr10 = func_001BD558(((n << 3)), 4);
+    memset(arg0->mArr10, 0, (n * 8));
+    __typeof__(func_001BD558((4 * n), 4)) tmp1 = func_001BD558((n * 4), 4);
+    arg0->mArr14 = tmp1;
+    memset(arg0->mArr14, 0, (n * 4));
+    s3 = arg0->mSub58->mField32 * 0x38;
+    __typeof__(s3) tmp2 = s3;
+    arg0->mArr24 = MemAlloc1BD958(s3);
+    memset(arg0->mArr24, 0, tmp2);
     arg0->mVec34.z = 0.0f;
     do { arg0->mVec34.y = 0.0f; } while (0);
     arg0->mVec40.x = 1.0f;
     arg0->mVec40.z = 0.0f;
-    arg0->mVec40.y = 0.0f;
-    arg0->mVec4C.x = 0.0f;
+    do {
+        arg0->mVec40.y = 0.0f;
+    } while (0);
     arg0->mVec4C.y = 1.0f;
     arg0->mVec4C.z = 0.0f;
+    arg0->mVec34.x = 0.0f;
+    arg0->mVec4C.x = 0.0f;
     return arg0;
 }
 #endif
@@ -673,6 +674,7 @@ struct UnkObj165FC8
 #ifdef NON_MATCHING
 void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
 {
+    u8 cnt;
     if (arg0->mFlags00 & 0x80)
     {
         do { arg0->mAccum1C += arg0->mDef58->mRate0C * arg1; } while (0);
@@ -689,15 +691,26 @@ void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
                 }
                 arg0->mCount08++;
             }
-            if (arg0->mCount08 >= arg0->mDef58->mMax32)
+            if (!(!(!(!(arg0->mCount08 < arg0->mDef58->mMax32)))))
             {
-                if (arg0->mFlags00 & 4)
+                func_00166588((char *)arg0, arg0->mCount08);
+                WriteTrailPoint166A28(arg0, arg0->mPos34, arg0->mCount08);
+                ClearEntryColors167640((UnkObj167640 *)arg0, arg0->mCount08);
+                if (arg0->mCount08 >= 2)
                 {
-                    u16 next = (u16)((arg0->mField04 + 2) % arg0->mField02);
+                    CopyColorsToEntry166C18((char *)arg0, arg0->mCount08 - 1);
+                }
+                arg0->mCount08 += 1;
+            }
+            else
+            {
+                if (4 & arg0->mFlags00)
+                {
+                    u16 next = (u16)((2 + arg0->mField04) % arg0->mField02);
                     u8 half = next >> 1;
                     arg0->mField04 = next;
-                    u8 prev;
-                    if (half != 0)
+                    s32 prev;
+                    if (!(0 == half))
                     {
                         prev = half - 1;
                         func_00166588((char *)arg0, prev);
@@ -711,17 +724,17 @@ void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
                     }
                     ClearEntryColors167640((UnkObj167640 *)arg0, half);
                     ClearEntryColors167640((UnkObj167640 *)arg0, prev);
-                    if (half != 0)
-                    {
-                        CopyColorsToEntry166C18((char *)arg0, half - 2);
-                        CopyColorsToEntry166C18((char *)arg0, arg0->mCount08 - 1);
-                    }
-                    else
+                    if (!(half != 0))
                     {
                         CopyColorsToEntry166C18((char *)arg0, -1);
                         CopyColorsToEntry166C18((char *)arg0, arg0->mCount08 - 2);
                     }
-                    if (half == arg0->mCount08 - 1)
+                    else
+                    {
+                        CopyColorsToEntry166C18((char *)arg0, half - 2);
+                        CopyColorsToEntry166C18((char *)arg0, arg0->mCount08 - 1);
+                    }
+                    if (arg0->mCount08 == half - 1)
                     {
                         ClearEntryColors167640((UnkObj167640 *)arg0, -1);
                         ClearEntryColors167640((UnkObj167640 *)arg0, arg0->mCount08 - 1);
@@ -732,40 +745,31 @@ void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
                     }
                 }
             }
-            else
-            {
-                func_00166588((char *)arg0, arg0->mCount08);
-                WriteTrailPoint166A28(arg0, arg0->mPos34, arg0->mCount08);
-                ClearEntryColors167640((UnkObj167640 *)arg0, arg0->mCount08);
-                if (arg0->mCount08 >= 2)
-                {
-                    CopyColorsToEntry166C18((char *)arg0, arg0->mCount08 - 1);
-                }
-                arg0->mCount08++;
-            }
             arg0->mAccum1C -= 1.0f;
         }
-        if (arg0->mField18 > 0.0f)
-        {
-            arg0->mField18 -= arg1;
-        }
-        else
+        if (!(!(arg0->mField18 <= 0.0f)))
         {
             arg0->mAccum20 += arg0->mDef58->mRate18 * arg1;
-            while (arg0->mAccum20 > 1.0f)
+            while (!(arg0->mAccum20 <= 1.0f))
             {
                 if (arg0->mFlags00 & 0x10)
                 {
-                    FadeEntryBytes167728(arg0, arg0->mField0A, arg1);
-                    u8 cnt = arg0->mCount08;
-                    arg0->mField0A = (u8)((arg0->mField0A + 1) % cnt);
-                    if (arg0->mArr14[cnt * 8 - 8] == 0)
+                    do {
+                        cnt = arg0->mCount08;
+                        FadeEntryBytes167728(arg0, arg0->mField0A, arg1);
+                    } while (0);
+                    arg0->mField0A = (u8)((arg0->mField0A + 1) % (arg0->mCount08));
+                    if (arg0->mArr14[(((cnt << 3))) - 8] == 0)
                     {
                         arg0->mFlags00 &= ~0x80;
                     }
                 }
                 arg0->mAccum20 -= 1.0f;
             }
+        }
+        else
+        {
+            arg0->mField18 -= arg1;
         }
         if (arg0->mFlags00 & 1)
         {
@@ -1021,20 +1025,22 @@ extern const UnkKeyword data_00262478[];
 // 0x00167188: 159/275 diffs (switch sltiu vs slti, string hoisting out of loop).
 void ParseLightning167188(UnkParser *arg0, UnkLightning167188 *arg1, char *arg2)
 {
-    char settings[0x80];
-    char tex[0x80];
-    int segMax;
-    f32 growthAdd;
+    u32 done;
+    int v;
     f32 growthSpeed;
-    f32 shrinkSpeed;
+    char settings[0x80];
+    int segMax;
     f32 updnToLfrt;
+    char tex[0x80];
+    f32 jitterUpDn;
+    f32 shrinkSpeed;
+    f32 growthAdd;
+    f32 fadeTime;
     f32 segWidthMax;
     f32 segWidthMin;
-    f32 jitterUpDn;
     f32 jitterLfRt;
     f32 jitterWidth;
     f32 life;
-    f32 fadeTime;
     f32 length;
     int r, g, b, a;
 
@@ -1055,8 +1061,8 @@ void ParseLightning167188(UnkParser *arg0, UnkLightning167188 *arg1, char *arg2)
     }
     if (arg0->ReadString1C2C78("texture", tex) != 0)
         arg1->mTextureCrc00 = HashStringCRC32(tex);
-    int done = 0;
-    while (arg0->mEof102C == 0 && done == 0)
+    done = 0;
+    while (arg0->mEof102C == 0 && 0 == done)
     {
         arg0->NextKeyword1C1D28(data_00262478);
         switch (arg0->mToken14)
@@ -1066,7 +1072,7 @@ void ParseLightning167188(UnkParser *arg0, UnkLightning167188 *arg1, char *arg2)
             break;
         case 2:
             if (arg0->ReadInt1C2D90("segmentmax", (u8 *)&segMax) != 0 && segMax > 0)
-                arg1->mSegMax32 = (u8)(segMax + 1);
+                arg1->mSegMax32 = (u8)(1 + segMax);
             if (arg0->ReadFloat1C3270("growthadd", &growthAdd) != 0)
                 arg1->mGrowthAdd14 = growthAdd;
             if (arg0->ReadFloat1C3270("growthspeed", &growthSpeed) != 0)
@@ -1079,20 +1085,21 @@ void ParseLightning167188(UnkParser *arg0, UnkLightning167188 *arg1, char *arg2)
                 arg1->mSegWidthMax04 = segWidthMax;
             if (arg0->ReadFloat1C3270("segmentwidthmin", &segWidthMin) != 0)
                 arg1->mSegWidthMin08 = segWidthMin;
-            if (arg0->ReadFloat1C3270("jitterupdn", &jitterUpDn) != 0)
+            if (arg0->ReadFloat1C3270("jitterupdn", &jitterUpDn))
                 arg1->mJitterUpDn1C = jitterUpDn;
             if (arg0->ReadFloat1C3270("jitterlfrt", &jitterLfRt) != 0)
                 arg1->mJitterLfRt20 = jitterLfRt;
             if (arg0->ReadFloat1C3270("jitterwidth", &jitterWidth) != 0)
                 arg1->mJitterWidth24 = jitterWidth;
+            for (u32 gone = 0; gone < 1; gone++) ;
             if (arg0->ReadFloat1C3270("life", &life) != 0)
                 arg1->mLife28 = life;
             if (arg0->ReadFloat1C3270("fadetime", &fadeTime) != 0)
             {
-                int v = 0;
-                if (fadeTime > 0.0f)
-                    v = (int)((1.0f / fadeTime) * 255.0f);
                 arg1->mFadeSpeed30 = (s16)v;
+                v = 0;
+                if (fadeTime > 0.0f)
+                    v = (int)(255.0f * (1.0f / fadeTime));
             }
             if (arg0->ReadFloat1C3270("length", &length) != 0)
                 arg1->mLength10 = length / (f32)(arg1->mSegMax32 - 1);
@@ -1101,9 +1108,12 @@ void ParseLightning167188(UnkParser *arg0, UnkLightning167188 *arg1, char *arg2)
             if (ReadInt4_1C3120((char *)arg0, "rgba", &r, &g, &b, &a) != 0)
             {
                 arg1->mR34 = (s8)(r / 2);
+                { int gone = 0; while (gone) gone = 0; }
                 arg1->mG35 = (s8)(g / 2);
-                arg1->mB36 = (s8)(b / 2);
-                arg1->mA37 = (s8)(a / 2);
+                do {
+                    arg1->mB36 = (s8)(b / 2);
+                    arg1->mA37 = (s8)(a / 2);
+                } while (0);
             }
             break;
         default:

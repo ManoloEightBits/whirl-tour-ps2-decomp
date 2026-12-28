@@ -1267,19 +1267,32 @@ void *func_001FD050(UnkObj1FD050B *arg0, int arg1)
 // 28/28 diffs: register allocation & loop form
 void func_001FC7D0(char *arg0, f32 *arg1)
 {
-    char *v1 = *(char **)(arg0 + 8);
-    f32 dt = (arg1[0] - *(f32 *)(arg0 + 0x14)) + (arg1[1] - *(f32 *)(arg0 + 0x18));
-    u16 idx = *(u16 *)(v1 + 0xE);
-    while (idx != 0xFFFF)
+    u8 gone = 0;
+    u16 idx;
+    f32 dt;
+    dt = (arg1[0] - *(f32 *)(arg0 + 0x14)) + (arg1[1] - *(f32 *)(arg0 + 0x18));
+    __typeof__((*(char **)(arg0 + 8))) tmp2 = (*(char **)(arg0 + 8));
+    idx = *(u16 *)(tmp2 + 0xE);
+    if (gone < 1)
     {
-        char *e = *(char **)(v1 + 4) + idx * 0x10;
-        idx = *(u16 *)(e + 4);
-        *(f32 *)(e + 8) -= dt;
+        do {
+            for (u8 tmp1 = 0; gone < 1; gone++) ;
+            while (0xFFFF != idx)
+            {
+                char *e;
+                e = *(char **)((*(char **)(arg0 + 8)) + 4) + idx * 0x10;
+                *(f32 *)(8 + e) -= dt;
+                idx = *(u16 *)(e + 4);
+            }
+            gone += 1;
+            while (1) { break; }
+            *(f32 *)(*(char **)(8 + arg0) + 8) -= dt;
+            __typeof__(gone) tmp1 = gone;
+            *(int *)(arg0 + 0x14) = 0;
+        } while (gone < 1);
     }
-    *(f32 *)(*(char **)(arg0 + 8) + 8) -= dt;
-    *(int *)(arg0 + 0x14) = 0;
-    *(int *)(arg0 + 0x18) = 0;
-    *(int *)(arg0 + 0x10) = 0;
+    for (s8 gone = 0; gone < 1; gone++) ;
+    *(int *)(0x10 + arg0) = *(int *)(arg0 + 0x18) = 0;
 }
 #endif
 

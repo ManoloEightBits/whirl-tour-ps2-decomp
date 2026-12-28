@@ -434,12 +434,15 @@ extern char data_002AE741[];
 char *func_00231B48(char *arg0)
 {
     char *p = arg0;
-    while (*p != 0)
-    {
-        if (data_002AE741[(u8)*p] & 1)
-            *p += 0x20;
-        p++;
-    }
+    __typeof__(p) tmp1 = p;
+    do {
+        while (*tmp1)
+        {
+            if (data_002AE741[(u8)*p] & 1)
+                *p += (0x20);
+            p++;
+        }
+    } while (0);
     return arg0;
 }
 #endif
@@ -448,14 +451,18 @@ char *func_00231B48(char *arg0)
 // 0x002333C8: still differs from the game.
 char *func_002333C8(char *arg0)
 {
-    char *p = arg0;
-    while (*p != 0)
+    char *p;
+    __typeof__(arg0) tmp3 = p = arg0;
+    __typeof__(p) tmp2 = p;
+    while (*tmp2)
     {
-        if (data_002AE741[(u8)*p] & 2)
-            *p -= 0x20;
-        p++;
+        __typeof__(tmp2) tmp1 = tmp2;
+        while (1) { break; }
+        if (2 & data_002AE741[(u8)*tmp1])
+            *tmp1 -= 0x20;
+        tmp1 += ((1));
     }
-    return arg0;
+    return tmp3;
 }
 #endif
 
@@ -466,11 +473,12 @@ extern "C" int func_002359A8(int, s16, int, int);
 // 0x00231400: still differs from the game.
 int func_00231400(void *arg0, int arg1, int arg2)
 {
-    int ret = func_00238E68(*(int *)((char *)arg0 + 0x54), *(s16 *)((char *)arg0 + 0xE), arg1, arg2);
+    s8 ret = func_00238E68(*(int *)((char *)arg0 + 0x54), *(s16 *)((char *)arg0 + 0xE), arg1, arg2);
+    __typeof__(arg0) tmp1 = arg0;
     if (ret >= 0)
-        *(int *)((char *)arg0 + 0x50) += ret;
+        *(int *)((char *)tmp1 + 0x50) += ret;
     else
-        *(u16 *)((char *)arg0 + 0xC) &= ~0x1000;
+        *(u16 *)((char *)tmp1 + 0xC) &= ~0x1000;
     return ret;
 }
 #endif
@@ -479,10 +487,11 @@ int func_00231400(void *arg0, int arg1, int arg2)
 // 0x00231468: still differs from the game.
 int func_00231468(void *arg0, int arg1, int arg2)
 {
-    if (*(u16 *)((char *)arg0 + 0xC) & 0x100)
-        func_00237B58(*(int *)((char *)arg0 + 0x54), *(s16 *)((char *)arg0 + 0xE), 0, 2);
-    *(u16 *)((char *)arg0 + 0xC) &= ~0x1000;
-    return func_002359A8(*(int *)((char *)arg0 + 0x54), *(s16 *)((char *)arg0 + 0xE), arg1, arg2);
+    __typeof__(arg0) tmp1 = arg0;
+    if (*(u16 *)((char *)tmp1 + 0xC) & 0x100)
+        func_00237B58(*(int *)((char *)tmp1 + 0x54), *(s16 *)((char *)tmp1 + 0xE), 0, 2);
+    *(u16 *)((char *)tmp1 + 0xC) &= ~0x1000;
+    return func_002359A8(*(int *)((char *)tmp1 + 0x54), *(s16 *)((char *)tmp1 + 0xE), arg1, arg2);
 }
 #endif
 

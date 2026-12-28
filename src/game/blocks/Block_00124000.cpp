@@ -715,32 +715,36 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
         void *mObj18;
     };
     struct WorldObj {
-        int m00;
-        int m04;
         void *mFn08;
+        s8 m00;
         void *mFn0C;
-        int m10;
+        s16 m04;
+        s32 m10;
         WorldDb *mDb14;
     };
-    if (gWorldDb25DD40 != 0)
+    if (gWorldDb25DD40)
         return;
     WorldObj *obj = (WorldObj *)func_001BC9D0__FPvi((void *)InitWorldDb1285B0__FPcPi, 0x1C);
-    if (obj == 0)
+    if (!obj)
         return;
     WorldDb *db = obj->mDb14;
     gWorldDb25DD40 = db;
-    db->mFlags00 = 0;
-    db->mField04 = 0;
+    db->mField04 = db->mFlags00 = 0;
+    int arr;
     db->mField08 = 0;
-    int arr = ArrayCreate1BB0E0__Fi(0x18E4);
+    arr = ArrayCreate1BB0E0__Fi(0x18E4);
     db->mField10 = arr;
     func_001BB1B0__FPvi(arr, 0x32);
-    int h = CreateAssetTable1BEB60__Fi(3);
-    db->mField14 = h;
-    func_001BECE0(h, 0x28, 0xA0);
-    db->mObj18 = obj;
-    db->mFlags00 |= (arg0 != 0);
-    while (*arg1 != 0)
+    for (s8 gone = 0; gone; gone = 0) ;
+    arr = CreateAssetTable1BEB60__Fi(3);
+    db->mField14 = arr;
+    __typeof__(func_001BECE0(arr, 0x28, 0xA0)) tmp1 = func_001BECE0(arr, 0x28, 0xA0);
+    tmp1;
+    do {
+        db->mObj18 = obj;
+        db->mFlags00 |= ((arg0 != 0));
+    } while (0);
+    while (*arg1)
     {
         RegisterWorld128730__FPCci(arg1[0], arg1[1]);
         arg1 += 2;
@@ -749,21 +753,23 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
     CreateResourceMgr125F38__Fv((void *)ForEachTableEntryA_183A70__FPc, (void *)ForEachTableEntryB_183AF8__FPc);
     SetStr27B538__FPCc("");
     SetStr27B5B8__FPCc("");
-    SetStr27B638__FPCc("");
     const char *script;
-    if (db->mFlags00 & 1)
+    SetStr27B638__FPCc("");
+    if (1 & db->mFlags00)
     {
         SetStr27B538__FPCc("cdrom0:");
         script = "data/scripts/system.ddf";
     }
     else
     {
-        do { SetStr27B538__FPCc("host0:"); } while (0);
         script = "data/scripts/system.ddf";
+        do { SetStr27B538__FPCc("host0:"); } while (0);
     }
     QueueAssetLoad125FA8__FiPCcii(0, script, (int)Action127848__Fiiii, db);
+    do {
+        obj->mFn0C = (void *)CleanupWorldDb128678__FiP12UnkObj128678;
+    } while (0);
     obj->mFn08 = (void *)CreateFonts127460;
-    obj->mFn0C = (void *)CleanupWorldDb128678__FiP12UnkObj128678;
 }
 #endif
 

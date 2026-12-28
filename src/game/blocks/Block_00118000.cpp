@@ -279,60 +279,72 @@ void UpdateAnimModel119210(UnkObj119210 *arg0, f32 dt)
 // 0x00119AF8: 153 of 216 diffs — register shift ($s4-$s7/$fp) and 5 insns in loops/tail.
 AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
 {
-    AnimModel *obj = (AnimModel *)MemAlloc1BD958(0x88);
-    if (obj != 0)
+    AnimModel *obj;
+    obj = (AnimModel *)MemAlloc1BD958(0x88);
+    if (obj)
     {
         obj->mField3C = 0;
         obj->mField38 = 1;
         arg0->ResolveEntries11AC98();
+        u32 i = 0;
         obj->mDef00 = arg0;
         int f34 = FindResourceOfType11_1263A0(arg0->mField44);
         obj->mField34 = f34;
-        obj->mAnim50 = func_001B81F8(f34, obj->mDef00->mSub7C->mField08, arg0->mField78);
+        __typeof__(func_001B81F8(f34, obj->mDef00->mSub7C->mField08, arg0->mField78)) tmp2 = func_001B81F8(f34, obj->mDef00->mSub7C->mField08, arg0->mField78);
+        obj->mAnim50 = tmp2;
 
-        for (u32 i = 0; i < 3; i++)
+        while (i < 3)
         {
             obj->mModels04[i] = FindResourceOfType3_1262E0(arg0->mModelIds20[i]);
             obj->mArr10[i] = FindResourceOfType10_126310(arg0->mArr2C[i]);
             obj->mArr28[i] = FindResourceOfType16_126340(arg0->mArr38[i]);
-            if ((obj->mModels04[i] == 0 || obj->mArr10[i] == 0) && i != 0)
+            if ((obj->mModels04[i] == 0 || obj->mArr10[i] == 0) && 0 != i)
             {
                 obj->mModels04[i] = obj->mModels04[i - 1];
                 obj->mArr10[i] = obj->mArr10[i - 1];
             }
             obj->mArr1C[i] = 0;
-            if (obj->mModels04[i] != 0)
+            if (!(obj->mModels04[i] == 0))
             {
                 if (obj->mArr10[i] != 0)
                     obj->mArr1C[i] = func_001BA658__Fi(obj->mArr10[i], obj->mAnim50);
-                if (obj->mModels04[i] != 0)
+                if (0 != obj->mModels04[i])
                     do { obj->mModels04[i]->mFlags00 |= 0x40; } while (0);
             }
             if (obj->mArr28[i] == 0 && i != 0)
                 obj->mArr28[i] = obj->mArr28[i - 1];
+            i++;
         }
 
         if (arg0->mField94 != 0)
         {
-            for (u32 i = 0; i < 3; i++)
+            i = 0;
+            while (i < 3)
             {
                 if (obj->mModels04[i] != 0)
                 {
                     obj->mModels04[i]->mFlags00 |= 0x40;
                     obj->mModels04[i]->mFlags00 &= ~0x10;
                 }
+                i++;
             }
         }
 
         if (arg0->mFieldC8 != 0)
         {
-            for (u32 i = 0; i < arg0->mCount80; i++)
+            i = 0;
+            if (i < arg0->mCount80)
             {
-                if (arg0->mArr88[i].mPtr04 != 0)
-                {
-                    *obj->mDef00->mArr88[i].mPtr04 |= 0x40;
-                    *obj->mDef00->mArr88[i].mPtr04 &= ~0x10;
-                }
+                __typeof__(i) tmp4 = i;
+                do {
+                    if (0 != arg0->mArr88[tmp4].mPtr04)
+                    {
+                        *obj->mDef00->mArr88[tmp4].mPtr04 |= 0x40;
+                        { int gone = 0; while (gone) gone = 0; }
+                        *obj->mDef00->mArr88[tmp4].mPtr04 &= ~0x10;
+                    }
+                    tmp4++;
+                } while (tmp4 < arg0->mCount80);
             }
         }
 
@@ -341,7 +353,7 @@ AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
         obj->mField48 = 0;
         if (obj->mModels04[0] != 0)
         {
-            int sz = obj->mModels04[0]->GetField4() * 0x10;
+            s32 sz = obj->mModels04[0]->GetField4() * 0x10;
             obj->mField44 = MemAllocAligned1BD558(sz, 4);
             obj->mField48 = MemAllocAligned1BD558(sz, 4);
             memset(obj->mField44, 0, sz);
@@ -349,20 +361,21 @@ AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
         }
 
         obj->mField54 = 1.0f;
-        obj->mField78 = 0.6f;
-        obj->mField6C = 3.0f;
         obj->mField80 = 0;
+        obj->mField6C = 3.0f;
         obj->mField84 = 0;
         obj->mField70 = 0.6f;
+        __typeof__(obj) tmp1 = obj;
         obj->mField74 = 0.6f;
         obj->mField7C = 0;
+        obj->mField78 = 0.6f;
         obj->mField58 = 0;
+        __typeof__(((u8 *)obj + 0x60)) tmp3 = ((u8 *)obj + 0x60);
         obj->mField5C = 0;
-        AnimModel *sub60 = (AnimModel *)((u8 *)obj + 0x60);
-        obj->mField60 = 0;
+        tmp1->mField60 = 0;
         obj->mField4C = 1;
-        *(int *)((u8 *)sub60 + 8) = 0;
-        *(f32 *)((u8 *)sub60 + 4) = -1.0f;
+        *(f32 *)((u8 *)((AnimModel *)tmp3) + 4) = -1.0f;
+        *(int *)((u8 *)((AnimModel *)tmp3) + 8) = 0;
         obj->mAnim50->SetFlag00_20();
     }
     return obj;
@@ -396,7 +409,7 @@ int PickRandomEntry11A940(UnkObj11A940 *arg0, int arg1)
     if (arg0 != 0)
     {
         struct T11A940 { char pad00[0x50]; int m50[10]; int m78[10][5]; };
-        int *p = (int *)((char *)arg0 + 0x50) + arg1;
+        int *p = &((T11A940 *)arg0)->m50[arg1];
         if (*p > 0)
         {
             if ((f32)(rand() % 10001) * 0.0001f <= arg0->mProb00[arg1])
@@ -542,26 +555,27 @@ void func_00118B50(char *arg0)
     Vec3f pos;
     pos.x = pos.y = pos.z = 0.0f;
     *(short *)(arg0 + 0x4C) = 0;
-    *(short *)(arg0 + 0x4E) = 0;
-    *(u16 *)(arg0 + 0x4A) &= 0xFFCF;
-    *(int *)(arg0 + 0x50) = 0;
+    *(int *)(arg0 + 0x50) = *(short *)(0x4E + arg0) = 0;
+    *(u16 *)(0x4A + arg0) &= 0xFFCF;
     Track118B50 *tracks = (Track118B50 *)(arg0 + 0x34);
-    if (tracks[*(u8 *)(arg0 + 0x48)].first != 0)
+    VuVec v;
+    if (tracks[*(u8 *)(arg0 + 0x48)].first)
     {
+        while (1) { break; }
         *(int *)(arg0 + 0x50) = *(int *)(*(char **)(arg0 + 0x44) + 0x10);
         EvalCurve1AF368__FPUcPUsii(tracks[*(u8 *)(arg0 + 0x48)].first, arg0 + 0x4C, arg0 + 0x50, &pos);
     }
-    else if (tracks[*(u8 *)(arg0 + 0x48)].second != 0)
+    else if (((Track118B50 *)(arg0 + 0x34))[*(u8 *)(arg0 + 0x48)].second)
     {
         *(int *)(arg0 + 0x50) = *(int *)(*(char **)(arg0 + 0x44) + 0x10);
-        EvalCurve1AF368__FPUcPUsii(tracks[*(u8 *)(arg0 + 0x48)].second, arg0 + 0x4E, arg0 + 0x50, &pos);
+        EvalCurve1AF368__FPUcPUsii(tracks[*(u8 *)(arg0 + 0x48)].second, arg0 + 0x4E, 0x50 + arg0, &pos);
     }
-    VuVec v;
     VuVec zero;
     VuSetZero(&zero);
     v.x = pos.x;
     v.y = pos.y;
     v.z = pos.z;
+    for (u8 gone = 0; gone; gone = 0) ;
     func_001F45C0__FiP5Vec4fP5Vec3fi(*(int *)(arg0 + 0x58), &zero, &v, 0);
     func_00117B30(*(int *)(arg0 + 0x5C), *(int *)(arg0 + 0x58), &zero, &v);
 }
@@ -606,17 +620,19 @@ void QueueAnim1B8840(void *, int, int, int, f32, f32, f32); // 0x001B8840
 #ifdef NON_MATCHING
 void QueueAnimById11A3E0(void *arg0, int arg1)
 {
-    UnkObj11A3E0 *obj = (UnkObj11A3E0 *)arg0;
-    int id = arg1 & 0xFFF;
-    if (id != 0)
+    u16 id;
+    id = 0xFFF & arg1;
+    if (id)
     {
         f32 limit = 99999.0f;
         if (arg1 & 0x10000)
             limit = 3.0f;
-        f32 kind = (f32)(int)(((u32)arg1 >> 12) & 7);
-        int flag = (arg1 & 0x8000) ? 0x100 : 0;
-        AnimEntry11A3E0 *e = obj->mOwner00->mSet7C->GetEntry(id - 1);
-        QueueAnim1B8840(obj->mPlayer50, e->GetAnim(), flag, id, kind, e->GetSpeed(), limit);
+        f32 kind;
+        do {
+            kind = (f32)(int)(7 & ((u32)arg1 >> 12));
+        } while (0);
+        AnimEntry11A3E0 *e = ((UnkObj11A3E0 *)arg0)->mOwner00->mSet7C->GetEntry(id - 1);
+        QueueAnim1B8840(((UnkObj11A3E0 *)arg0)->mPlayer50, e->GetAnim(), ((0x8000 & arg1) ? 0x100 : 0), id, kind, e->GetSpeed(), limit);
     }
 }
 #endif
@@ -1014,13 +1030,14 @@ extern "C" void ParseAnimCams118F30(UnkParser *arg0, UnkAnimCams118F30 *arg1, ch
         {
         case 3:
             done = 1;
+            for (int gone = 0; gone < 0; gone++) ;
             break;
         case 2:
             if (arg0->ReadString1C2C78("eye", eye) != 0)
                 arg1->mCams04[arg1->mCount00].mEye00 = HashStringCRC32(eye);
-            if (arg0->ReadString1C2C78("target", target) != 0)
+            if (arg0->ReadString1C2C78("target", target))
                 arg1->mCams04[arg1->mCount00].mTarget04 = HashStringCRC32(target);
-            if (arg1->mCams04[arg1->mCount00].mEye00 != 0 || arg1->mCams04[arg1->mCount00].mTarget04 != 0)
+            if (0 != arg1->mCams04[arg1->mCount00].mEye00 || arg1->mCams04[arg1->mCount00].mTarget04 != 0)
                 arg1->mCount00++;
             break;
         default:

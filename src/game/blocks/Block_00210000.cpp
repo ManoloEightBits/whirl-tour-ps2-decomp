@@ -793,30 +793,38 @@ void ByteSwap32_209FD8(int *);
 // 0x00211990: still differs from the game.
 void func_00211990(UnkObj211990 *arg0)
 {
-    UnkBit211990_0 t0 = arg0->w0;
+    UnkBit211990_4 t2;
+    UnkBit211990_0 t0;
+    t0 = arg0->w0;
     ByteSwap32_209FD8((int *)&t0);
     arg0->w0.a = t0.a;
     arg0->w0.b = t0.b;
     arg0->w0.c = t0.c;
-    arg0->w0.d = t0.d;
+    UnkBit211990_4 t1;
+    __typeof__(t0.d) tmp3 = t0.d;
+    arg0->w0.d = tmp3;
 
-    UnkBit211990_4 t1 = arg0->w[0];
+    t1 = arg0->w[0];
+    __typeof__(arg0) tmp4 = arg0;
     ByteSwap32_209FD8((int *)&t1);
     arg0->w[0].x = t1.x;
     arg0->w[0].y = t1.y;
-    arg0->w[0].z = t1.z;
+    __typeof__(t1) tmp1 = t1;
+    t2 = arg0->w[2];
+    tmp4->w[0].z = tmp1.z;
 
-    UnkBit211990_4 t2 = arg0->w[1];
+    t2 = arg0->w[1];
+    { int gone = 0; do { } while (gone); }
     ByteSwap32_209FD8((int *)&t2);
     arg0->w[1].x = t2.x;
     arg0->w[1].y = t2.y;
-    arg0->w[1].z = t2.z;
+    __typeof__(t2.z) tmp2 = t2.z;
+    arg0->w[1].z = tmp2;
 
-    UnkBit211990_4 t3 = arg0->w[2];
-    ByteSwap32_209FD8((int *)&t3);
-    do { arg0->w[2].x = t3.x; } while (0);
-    arg0->w[2].y = t3.y;
-    arg0->w[2].z = t3.z;
+    ByteSwap32_209FD8((int *)&t2);
+    do { arg0->w[2].x = t2.x; } while (0);
+    arg0->w[2].z = t2.z;
+    arg0->w[2].y = t2.y;
 }
 #endif
 
@@ -947,10 +955,10 @@ void func_00211BB0(void *arg0Void, UnkVec211BB0 *arg1)
         u16 *tri = (u16 *)(arg0 + 0x10 + i * 0x10);
         int *v0 = (int *)(base + tri[2] * 0x10);
         int *v1 = (int *)(base + tri[4] * 0x10);
-        int *v2 = (int *)(base + tri[6] * 0x10);
         addVert211BB0(arg1, v0);
-        do { addVert211BB0(arg1, v1); } while (0);
+        int *v2 = (int *)(base + tri[6] * 0x10);
         addVert211BB0(arg1, v2);
+        do { addVert211BB0(arg1, v1); } while (0);
     }
 }
 #endif
@@ -959,10 +967,11 @@ void func_00211BB0(void *arg0Void, UnkVec211BB0 *arg1)
 void func_00211120(f32 *arg0, void *arg1Void, f32 *arg2, f32 *arg3)
 {
     char *arg1 = (char *)arg1Void;
-    int idxC = *(int *)(arg1 + 0xC) + 0x28;
-    arg2[0] = arg0[idxC] * *(f32 *)(arg1 + 0);
-    arg2[1] = arg0[idxC] * *(f32 *)(arg1 + 4);
-    arg2[2] = arg0[idxC] * *(f32 *)(arg1 + 8);
+    arg2[0] = arg0[(*(int *)(((char *)arg1Void) + 0xC) + 0x28)] * *(f32 *)(arg1 + 0);
+    arg2[1] = arg0[(*(int *)(arg1 + 0xC) + 0x28)] * *(f32 *)(arg1 + 4);
+    __typeof__((*(int *)(arg1 + 0xC) + 0x28)) tmp1 = (*(int *)(arg1 + 0xC) + 0x28);
+    __typeof__(arg0[tmp1]) tmp2 = arg0[tmp1];
+    arg2[2] = tmp2 * *(f32 *)(arg1 + 8);
     *arg3 = arg0[*(int *)(arg1 + 0x10) + 0x28];
 }
 #endif

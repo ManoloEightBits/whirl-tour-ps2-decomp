@@ -556,8 +556,10 @@ void SetTrickKindFlags1733A0(void *, int);
 // case, so less of the tails is joined. Tried: inline setters on both classes, do { } while (0), a local pointer.
 void SetTrickKindFlags1733A0(void *arg0, int trick)
 {
-    Scooter1733A0 *s = (Scooter1733A0 *)arg0;
-    if (trick >= 0)
+    Scooter1733A0 *s;
+    s = (Scooter1733A0 *)arg0;
+    __typeof__(arg0) tmp1 = arg0;
+    if (0 <= trick)
     {
         switch (GetTrickField20125968__Fi(trick))
         {
@@ -572,18 +574,20 @@ void SetTrickKindFlags1733A0(void *arg0, int trick)
             break;
         case 3:
         case 4:
-            s->mState208->mFlags04 |= 0x800000;
+            ((Scooter1733A0 *)tmp1)->mState208->mFlags04 |= 0x800000;
+            s->mState208->mFlags04 |= 0x200000;
+            while (1) { break; }
             break;
         case 6:
             s->mState208->mFlags04 |= 0x80000;
             break;
         case 5:
-            s->mState208->mFlags04 |= 0x200000;
             break;
         case 7:
             s->mState208->mFlags04 |= 0x1000000;
             break;
         case 8:
+            for (int gone = 0; gone < 1; gone++) ;
             s->mState208->mFlags04 |= 0x20000;
             break;
         }
@@ -921,23 +925,23 @@ void func_00170CB8(char *arg0, int arg1)
     memset(&sp0, 0, 0x3C);
     f32 *v1 = (f32 *)(arg0 + 0x44);
     f32 *v0 = (f32 *)(arg0 + 0x50);
+    f32 diff2 = v0[2] - v1[2];
     f32 f4 = v1[0];
     f32 f5 = v0[0];
     f32 diff0 = f5 - f4;
-    sp0.f00[1] = (v1[1] + v0[1]) * 0.5f;
+    sp0.f00[14] = diff2 * 0.5f;
     sp0.f00[2] = (v1[2] + v0[2]) * 0.5f;
+    sp0.f00[1] = (v1[1] + v0[1]) * 0.5f;
     sp0.f00[0] = (f4 + f5) * 0.5f;
-    f32 diff2 = v0[2] - v1[2];
-    sp0.f00[6] = diff0 * 0.5f;
-    f32 diff1 = v0[1] - v1[1];
     sp0.f00[13] = 1.0f;
+    f32 diff1 = v0[1] - v1[1];
     sp0.f80.x = diff0;
     sp0.f80.z = diff2;
     sp0.f80.y = diff1;
-    sp0.f00[14] = diff2 * 0.5f;
-    sp0.f00[3] = 1.0f;
     sp0.f00[10] = diff1 * 0.5f;
+    sp0.f00[6] = diff0 * 0.5f;
     sp0.f00[8] = 1.0f;
+    sp0.f00[3] = 1.0f;
     Mat4x4FromQuat1B3BE8__FPvii(&sp90, arg0 + 0x24, arg0 + 0x18);
     Mat4x4Copy1B3900__FPvT0(&sp0.f40, &sp90);
     sp0.f3C = arg1;
@@ -1084,14 +1088,18 @@ struct UnkRider172748
 // NON_MATCHING: 164 of 172 words differ (registers, &mTrailCounts284 spilled to 0x54($sp), and &at at 0x40($sp) taken into $s1).
 void UpdateGroundEffects172748(void *rider)
 {
+    Vec4f *up;
     UnkRider172748 *arg0 = (UnkRider172748 *)rider;
-    f32 level = 1.0f;
     f32 speed = arg0->mSpeed90 / arg0->mParams1C0->mFullSpeed7C;
+    f32 level;
+    level = 1.0f;
+    while (1) { break; }
     if (speed < 1.0f)
         level = speed;
     for (int i = 0; i < 1; i++)
         arg0->mSounds344[i]->mVolume1C = level;
-    int kind = -1;
+    int kind;
+    kind = -1;
     if (arg0->mGround190 != 0)
         kind = arg0->mGround190->mKind6F;
     if (kind != arg0->mKind35C)
@@ -1105,32 +1113,45 @@ void UpdateGroundEffects172748(void *rider)
             Start1419A0__11SoundEffecti(arg0->mSounds344[i], 0);
         }
     }
-    for (int k = 0; k < 24; k++)
-    {
-        if (kind == k)
+    int k;
+    k = 0;
+    do {
+        if (k < 24)
         {
-            for (int i = 0; i < arg0->mTrailCounts284[k]; i++)
-            {
-                Vec4f matrix[4];
-                Vec3f at;
-                Mat4x4Copy1B3900__FPvT0(matrix, arg0->mMatrixE0);
-                Vec4f *up = &arg0->mMatrixE0[1];
-                Vec4f *pos = &arg0->mMatrixE0[3];
-                at.Set(pos->x + up->x * -0.4f, pos->y + up->y * -0.4f, pos->z + up->z * -0.4f);
-                matrix[3].x = at.x;
-                matrix[3].y = at.y;
-                matrix[3].z = at.z;
-                matrix[3].w = 1.0f;
-                Mat4x4Copy1B3900__FPvT0(&arg0->mTrails2E4[k][i]->mMatrix30, matrix);
-                arg0->mTrails2E4[k][i]->mSize70 = arg0->mTrails2E4[k][i]->mParams10->mSize4C * level;
-            }
+            do {
+                if (kind == k)
+                {
+                    do {
+                        for (int i = 0; i < arg0->mTrailCounts284[k]; i++)
+                        {
+                            Vec3f at;
+                            Vec4f *pos = &arg0->mMatrixE0[3];
+                            Vec4f matrix[4];
+                            up = &arg0->mMatrixE0[1];
+                            Mat4x4Copy1B3900__FPvT0(matrix, arg0->mMatrixE0);
+                            at.Set(up->x + pos->x * -0.4f, up->y + pos->y * -0.4f, pos->z + up->z * -0.4f);
+                            matrix[3].x = at.x;
+                            matrix[3].y = at.y;
+                            do {
+                                matrix[3].z = at.z;
+                                matrix[3].w = 1.0f;
+                                do {
+                                    Mat4x4Copy1B3900__FPvT0(&arg0->mTrails2E4[k][i]->mMatrix30, matrix);
+                                    arg0->mTrails2E4[k][i]->mSize70 = arg0->mTrails2E4[k][i]->mParams10->mSize4C * level;
+                                } while (0);
+                            } while (0);
+                        }
+                    } while (0);
+                }
+                else
+                {
+                    for (int i = 0; i < arg0->mTrailCounts284[k]; i++)
+                        ResetNode194F90__FP7UnkNode(arg0->mTrails2E4[k][i]);
+                }
+                k += (1);
+            } while (24 > k);
         }
-        else
-        {
-            for (int i = 0; i < arg0->mTrailCounts284[k]; i++)
-                ResetNode194F90__FP7UnkNode(arg0->mTrails2E4[k][i]);
-        }
-    }
+    } while (0);
 }
 
 extern "C" {

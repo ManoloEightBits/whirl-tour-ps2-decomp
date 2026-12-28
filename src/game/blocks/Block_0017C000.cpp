@@ -193,7 +193,9 @@ void func_0017F7B8(char *arg0)
     struct { Vec3f v; f32 a; } sp;
     Vec3f *v = (Vec3f *)(arg0 + 0xD4);
     sp.v = *v;
-    sp.a = fmodf(*(f32 *)(arg0 + 0x98), 6.2831855f);
+    do {
+        sp.a = fmodf(*(f32 *)(arg0 + 0x98), 6.2831855f);
+    } while (0);
     MatFromUpAndHeading184858(arg0 + 0xE0, &sp, arg0 + 0x78);
 }
 #endif
@@ -203,24 +205,34 @@ void func_0017F7B8(char *arg0)
 void func_0017FF90(char *arg0, char *arg1)
 {
     f32 sp[4];
-    *(int *)(arg1 + 0x9C) = 0;
-    *(int *)(arg1 + 0x5A8) = 0;
-    sp[0] = *(f32 *)(arg1 + 0xD4);
+    *(int *)(arg1 + 0x5A8) = *(int *)(arg1 + 0x9C) = 0;
+    do {
+        sp[0] = *(f32 *)(arg1 + 0xD4);
+    } while (0);
     sp[1] = *(f32 *)(arg1 + 0xD8);
-    sp[2] = *(f32 *)(arg1 + 0xDC);
-    sp[3] = fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f);
+    int *p;
+    do {
+        sp[2] = *(f32 *)(arg1 + 0xDC);
+    } while (0);
+    do {
+        __typeof__(fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f)) tmp2 = fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f);
+        sp[3] = tmp2;
+    } while (0);
     MatFromUpAndHeading184858(arg1 + 0xE0, sp, arg1 + 0x78);
+    __typeof__(arg1) tmp1 = arg1;
     *(int *)(*(char **)(arg1 + 0x1F0) + 0x1C) = 0;
-    *(int *)(*(char **)(arg1 + 0x1CC) + 4) &= ~7;
-    *(int *)(arg0 + 4) &= ~0x200000;
-    func_00185918__FPv(*(void **)(arg1 + 0x500));
+    *(int *)(*(char **)(0x1CC + arg1) + 4) &= ~7;
+    do {
+        *(int *)(arg0 + 4) &= (~0x200000);
+    } while (0);
+    func_00185918__FPv(*(void **)(tmp1 + 0x500));
     int i = 0;
-    int *p = (int *)(arg1 + 0x34C);
+    p = (int *)(0x34C + arg1);
     do
     {
         i--;
         func_00141A18__9UnkEffect(*p++);
-    } while (i >= 0);
+    } while (!(0 > i));
 }
 #endif
 

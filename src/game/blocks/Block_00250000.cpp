@@ -80,26 +80,29 @@ while (MpegGetBits2507D0(1) != 0) { func_002506B8(8); }
 // 0x00250F20: 60 of 63 words differ
 void func_00250F20()
 {
-    int *var_a1;
-    int *var_a6;
+    u8 temp_v0;
     int temp_a1;
-    int temp_v0;
+    int *var_a6;
+    int *var_a1;
 
     if ((data_002800FC != 3) && (data_002800F8 != data_002808F0))
     {
-        if (data_002808EC != 0)
+        if (data_002808EC)
         {
             var_a6 = &data_002808B0;
+            do {
+                var_a6 = (int *)0x280000;
+            } while (0);
             data_002808EC = 0;
-            data_002808B0 += 0x400;
+            do { } while (0);
+            data_002808B0 += ((0x400));
         }
         else
         {
-            var_a6 = (int *)0x280000;
         }
         if (data_002800F8 < data_002808F0)
         {
-            if (data_002808B8 == 0)
+            if (!data_002808B8)
             {
                 do { data_002808EC = 1; } while (0);
             }
@@ -109,20 +112,21 @@ void func_00250F20()
     }
     else
     {
-        var_a6 = &data_002808B0;
+        __typeof__(var_a6) tmp2 = var_a6;
+        tmp2 = &data_002808B0;
     }
     temp_a1 = *var_a6 + data_002800F8;
     data_002801B8 = temp_a1;
-    if (data_002808EC != 0)
+    if (data_002808EC)
     {
         if (data_002808F0 < data_002800F8)
         {
-            var_a1 = &data_00280400;
         }
         else
         {
-            data_002801B8 = temp_a1;
             goto block_16;
+            data_002801B8 = temp_a1;
+            var_a1 = &data_00280400;
         }
     }
     else
@@ -131,7 +135,9 @@ block_16:
         var_a1 = &data_002808B4;
     }
     temp_v0 = *var_a1;
-    *var_a1 = (temp_v0 < data_002801B8) ? data_002801B8 : temp_v0;
+    do { } while (0);
+    __typeof__(temp_v0) tmp1 = temp_v0;
+    *var_a1 = (tmp1 < data_002801B8) ? data_002801B8 : temp_v0;
 }
 #endif
 
@@ -151,7 +157,7 @@ void func_00251288()
 
 #ifdef NON_MATCHING
 // 0x00252740: 3 of 8 words differ: the game returns with dsra32 in the jr delay slot.
-s64 func_00252740(u64 *arg0, int arg1)
+int func_00252740(u64 *arg0, int arg1)
 {
     return (int)(*arg0 >> (0x40 - arg1));
 }
@@ -816,18 +822,19 @@ int func_00253A50(int arg0, int arg1, const UnkPacked253A50 *arg2)
 int func_00252E90(int arg0, int arg1)
 {
     int *p = &data_002BAF90[arg0][arg1].mField10;
-    if (*p != 0)
+    if (*p)
     {
-        data_002BB280[0] = 0xE;
         do { data_002BB280[1] = arg0; } while (0);
+        data_002BB280[0] = 0xE;
         data_002BB280[2] = arg1;
         data_002BB280[4] = 1;
-        if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) >= 0)
+        if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) > -1)
         {
             *p = 0;
             return data_002BB280[3];
         }
     }
+    for (int gone = 0; gone; gone = 0) ;
     return 0;
 }
 #endif
@@ -889,9 +896,6 @@ void func_00252708(UnkBit252760 *arg0, int arg1, int arg2, int arg3)
 
 int func_00252918(int, int, void *); // 0x00252918
 
-// 0x00253648: 8 of 46 words differ
-#ifdef NON_MATCHING
-// 0x00253648: 2 of 46 differ: the constants 1 and 6 of the two stores are loaded in the other order.
 int func_00253648(int arg0, int arg1, char *arg2)
 {
     if (GetLatestPadData252F48(arg0, arg1)->mField72 == 1)
@@ -900,14 +904,14 @@ int func_00253648(int arg0, int arg1, char *arg2)
         u8 *dst = (u8 *)(p + 3);
         for (int i = 0; i < 6; i++)
             dst[i] = arg2[i];
+        int n = 6;
         p[1] = 1;
-        p[2] = 6;
+        p[2] = n;
         func_00252918(arg0, arg1, p);
         return 1;
     }
     return 0;
 }
-#endif
 
 extern "C" s64 func_0022E3A8(s64, s64); // 0x0022E3A8
 
@@ -1297,8 +1301,9 @@ extern int data_002BAF18;
 // 0x00252218: 11 lines of 112 differ, only registers and one store.
 void func_00252218(int arg0, int arg1)
 {
-    data_002BAF18 = arg1 / 1023 + 1;
-    data_002BAF10 = arg1;
+    __typeof__(arg1) tmp1 = arg1;
+    data_002BAF18 = tmp1 / 1023 + 1;
+    data_002BAF10 = tmp1;
     data_002BAF14 = (arg0 + 0xFFC00) & 0xFFFFFFF;
     data_00280938 = data_00280940 = 0;
     while (*(volatile int *)0x10002010 < 0)
@@ -1306,16 +1311,20 @@ void func_00252218(int arg0, int arg1)
     int event[8];
     int handler = func_00239670(3, (void *)func_002520D0, 0);
     *(volatile int *)0x1000E010 = 8;
-    func_0023A240(3);
-    *(volatile int *)0x1000B010 = arg0 & 0xFFFFFFF;
-    *(volatile int *)0x1000B020 = 0xFFC0;
-    *(volatile int *)0x1000B000 = 0x100;
-    *(volatile int *)0x10002000 = 0x700003FF;
+    do {
+        func_0023A240(3);
+        *(volatile int *)0x1000B010 = arg0 & 0xFFFFFFF;
+        *(volatile int *)0x1000B020 = 0xFFC0;
+        *(volatile int *)0x1000B000 = 0x100;
+        *(volatile int *)0x10002000 = 0x700003FF;
+    } while (0);
+    { int gone = 0; do { } while (gone); }
     event[0] = 4;
+    do { } while (0);
     MpegRunCallback24BFE8((int)data_0027FF54, event);
     while (data_00280940 < data_002BAF18)
         ;
-    if (data_00280938 != 0)
+    if (data_00280938)
         MpegError24C880("CSC handler error\n");
     while (*(volatile int *)0x10002010 < 0)
         ;
@@ -1504,28 +1513,39 @@ extern "C" s64 func_0022E3A8(s64, s64);
 // 0x00251B78: still differs from the game.
 void func_00251B78(void *arg0, s64 *arg1, s64 *arg2, s64 *arg3)
 {
-    char *s = *(char **)((char *)data_0027FF54 + 0x40);
-    if (*(int *)(s + 0x70) != 0 && *(s64 *)((char *)arg0 + 0x18) < 0 && *(int *)(s + 0x80) >= 0)
+    __typeof__(*(char **)((char *)data_0027FF54 + 0x40)) tmp5 = *(char **)((char *)data_0027FF54 + 0x40);
+    char *s = tmp5;
+    if (*(int *)(s + 0x70) && *(s64 *)((char *)arg0 + 0x18) < 0 && *(int *)(0x80 + s) >= 0)
     {
-        s64 a = *(int *)(s + 0x88);
-        s64 b = a & 1;
-        int c = *(int *)(s + 0x90);
-        s64 d = (s64)(func_0022E3A8(func_0022E3A8(b, *(s64 *)(s + 0x78) & 1), c & 1) << 0x20) >> 0x20;
-        *arg1 = *(int *)(s + 0x80) + (((s64)(func_0022E3A8(*(s64 *)(s + 0x78), a) << 0x1F) >> 0x20) + d);
-        if (func_0022E3A8(b, *(s64 *)(s + 0x78) & 1) != 0)
-            *(int *)(s + 0x90) = c + 1;
+        __typeof__(*(int *)(s + 0x88)) tmp6 = *(int *)(s + 0x88);
+        s64 a = tmp6;
+        { int gone = 0; do { } while (gone); }
+        __typeof__(*(int *)(0x90 + s)) tmp1 = *(int *)(s + 0x90);
+        __typeof__(*(int *)(s + 0x80)) tmp2 = *(int *)(0x80 + s);
+        __typeof__(a) tmp3 = a;
+        a = 1 & (*(int *)(s + 0x88));
+        u8 c = tmp1;
+        __typeof__(a) tmp7 = a;
+        a = (s64)(func_0022E3A8(func_0022E3A8(tmp3, *(s64 *)(s + 0x78) & 1), c & 1) << 0x20) >> 0x20;
+        *arg1 = tmp2 + (((s64)(func_0022E3A8(*(s64 *)(s + 0x78), tmp7) << 0x1F) >> 0x20) + a);
+        if (func_0022E3A8(tmp3, *(s64 *)(s + 0x78) & 1))
+            *(int *)(0x90 + s) = c + 1;
     }
     else
     {
+        do { } while (0);
         *arg1 = *(s64 *)((char *)arg0 + 0x18);
     }
+    __typeof__(*(s64 *)((char *)arg0 + 0x20)) tmp4 = *(s64 *)((char *)arg0 + 0x20);
     if (*(int *)(s + 0xF8) == 2 && *(s64 *)(s + 0xF0) >= 0)
     {
-        *arg1 = *(s64 *)(s + 0xF0);
         *(int *)(s + 0xF8) = 0;
+        *arg1 = *(s64 *)(0xF0 + s);
         *(s64 *)(s + 0xF0) = -1;
     }
-    *arg2 = *(s64 *)((char *)arg0 + 0x20);
+    do {
+        *arg2 = tmp4;
+    } while (0);
     *arg3 = ((s64)*(int *)((char *)arg0 + 0x34) << 8)
           | *(int *)((char *)arg0 + 0x2C)
           | ((s64)*(int *)((char *)arg0 + 0x40) << 5)
@@ -1548,45 +1568,54 @@ extern "C" int sceSifSetDma(void *, int);
 // 0x00252CA8: still differs from the game.
 int func_00252CA8(int arg0, int arg1, int arg2)
 {
+    char *base;
     if (arg2 & 0x3F)
     {
-        if (data_00280964 != 0)
+        if (data_00280964)
             printf(data_002B0988, arg2);
         return 0;
     }
-    int off = arg1 * 0x1C + arg0 * 0x70;
-    char *base = (char *)data_002BAF90;
-    if (*(int *)(base + off + 0x10) == 1)
+    __typeof__(arg2) tmp1 = arg2;
+    int off;
+    base = (char *)data_002BAF90;
+    off = arg1 * 0x1C + arg0 * 0x70;
+    if (*(int *)(base + 0x10 + off) == 1)
     {
-        if (data_00280964 != 0)
+        if (data_00280964)
             printf(data_002B09B8, arg0, arg1);
         return 0;
     }
-    char *p = (char *)arg2;
+    char *p = (char *)tmp1;
     for (int i = 1; i >= 0; i--)
     {
         *(int *)(p + 0x58) = 0;
         *(s8 *)(p + 0x70) = 5;
         *(s8 *)(p + 0x71) = 2;
-        *(s8 *)(p + 0x67) = 0;
+        *(s8 *)(0x67 + p) = 0;
         memset(p, 0xFF, 0x20);
-        *(int *)(p + 0x60) = 0;
-        p += 0x80;
+        *(int *)(0x60 + p) = 0;
+        p += (0x80);
     }
     data_002BB280[0] = 1;
     data_002BB280[1] = arg0;
     data_002BB280[2] = arg1;
-    data_002BB280[4] = arg2;
+    data_002BB280[4] = tmp1;
     if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
-    char *entry = base + off;
-    int *buf = (int *)((arg0 << 8) + (arg1 << 6) + data_002BB080);
-    *(int *)(entry + 0x10) = 1;
-    *buf = 0;
-    *(int *)(entry + 0xC) = 0;
+    char *entry = (arg1 * 0x1C + arg0 * 0x70) + base;
     *(int *)(entry + 8) = data_002BB280[5];
-    *(int *)entry = arg2;
-    *(int **)(entry + 4) = buf;
+    int *buf = (int *)((arg0 << 8) + data_002BB080 + (arg1 << 6));
+    while (1)
+    {
+        *(int *)(0x10 + entry) = 1;
+        break;
+    }
+    for (int gone = 0; gone < 1; gone++)
+    {
+        *buf = *(int *)(entry + 0xC) = 0;
+        *(int *)entry = tmp1;
+        *(int **)(entry + 4) = buf;
+    }
     return data_002BB280[3];
 }
 #endif
@@ -1595,11 +1624,8 @@ int func_00252CA8(int arg0, int arg1, int arg2)
 // 0x00252918: still differs from the game.
 int func_00252918(int arg0, int arg1, void *arg2)
 {
-    int off = arg1 * 0x1C + arg0 * 0x70;
-    char *base = (char *)data_002BAF90;
-    char *entry = base + off;
-    int *buf = *(int **)(entry + 4);
-    if (sceSifDmaStat(*(int *)(entry + 0xC)) >= 0)
+    int *buf = *(int **)((((char *)data_002BAF90) + (arg1 * 0x1C + arg0 * 0x70)) + 4);
+    if (sceSifDmaStat(*(int *)((((char *)data_002BAF90) + (arg1 * 0x1C + arg0 * 0x70)) + 0xC)) >= 0)
     {
         if (data_00280964 != 0)
             printf(data_002B08F0);
@@ -1607,8 +1633,8 @@ int func_00252918(int arg0, int arg1, void *arg2)
     else
     {
         int idx = *buf + 1;
+        int dst = *(int *)((((char *)data_002BAF90) + (arg1 * 0x1C + arg0 * 0x70)) + 8) + (((((idx & 1) * 32))));
         *buf = idx;
-        int dst = *(int *)(entry + 8) + ((idx & 1) << 5);
         func_00255A80(buf, buf + 0x20);
         int sp[4];
         sp[0] = (int)buf;
@@ -1618,7 +1644,7 @@ int func_00252918(int arg0, int arg1, void *arg2)
         int id = sceSifSetDma(sp, 1);
         if (id == 0 && data_00280964 != 0)
             printf(data_002B08F0);
-        *(int *)(base + off + 0xC) = id;
+        *(int *)(0xC + (((char *)data_002BAF90) + (arg1 * 0x1C + arg0 * 0x70))) = id;
     }
     return 0;
 }
@@ -1634,23 +1660,24 @@ extern int data_002BAF24;
 // 0x002524B0: still differs from the game.
 void func_002524B0(void *arg0)
 {
-    int sp0 = 2;
-    int w = *(int *)((char *)arg0 + 0xC);
     char *s = *(char **)((char *)data_0027FF54 + 0x40);
-    int px = w * *(int *)((char *)arg0 + 0x10);
+    int sp0 = 2;
     MpegRunCallback24BFE8((int)data_0027FF54, &sp0);
+    int w = *(int *)((char *)arg0 + 0xC);
+    while (1) { break; }
+    int px = w * *(int *)((char *)arg0 + 0x10);
     if (*(volatile int *)0x10002010 & 0x4000)
         *(volatile int *)0x10002010 = 0x40000000;
-    int small = px < 0x400;
     while (*(volatile int *)0x10002010 < 0)
         ;
     func_00250240(0);
     while (*(volatile int *)0x10002010 < 0)
         ;
-    u32 bytes = px * 0x18;
     int addr = *(int *)arg0 & 0x0FFFFFFF;
-    data_002BAF24 = addr;
+    u32 bytes = px * 0x18;
     data_002BAF20 = bytes;
+    data_002BAF24 = addr;
+    int small = px < 0x400;
     if (bytes > 0xFFFFU)
     {
         int h = func_00239670(4, (void *)&func_002523D8, 0);

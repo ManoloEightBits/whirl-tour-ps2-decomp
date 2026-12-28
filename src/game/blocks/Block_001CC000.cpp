@@ -519,17 +519,21 @@ extern "C" f32 fabsf(f32);
 // the squared length and the dot product in either order).
 f32 func_001CF038(char *arg0, void *arg1, void *arg2)
 {
+    f32 l;
     VuVec p1, p2, d;
+    __typeof__(arg2) tmp1 = arg2;
     MatTransformPoint209AD8(arg1, arg0 + 0x20, &p1);
-    MatTransformPoint209AD8(arg2, arg0 + 0x30, &p2);
+    MatTransformPoint209AD8(tmp1, arg0 + 0x30, &p2);
     d.x = p2.x - p1.x;
-    d.y = p2.y - p1.y;
+    __typeof__(p1.y) tmp2 = p1.y;
+    d.y = p2.y - tmp2;
+    VuVec *n;
+    n = (VuVec *)(0x40 + arg0);
     d.z = p2.z - p1.z;
-    f32 l = d.x * d.x + d.y * d.y + d.z * d.z;
-    VuVec *n = (VuVec *)(arg0 + 0x40);
-    f32 r = (d.x * n->x + d.y * n->y + d.z * n->z) * 1.2f;
-    if (r * fabsf(r) < l)
-        return r;
+    do { } while (0);
+    l = d.x * d.x + d.y * d.y + d.z * d.z;
+    if ((1.2f * (d.x * n->x + d.y * n->y + d.z * n->z)) * fabsf(((d.x * n->x + d.y * n->y + d.z * n->z) * 1.2f)) < l)
+        return ((d.x * n->x + d.y * n->y + d.z * n->z) * 1.2f);
     return sqrtf(l);
 }
 #endif

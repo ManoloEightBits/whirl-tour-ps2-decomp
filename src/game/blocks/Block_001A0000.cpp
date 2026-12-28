@@ -655,29 +655,35 @@ void ClearVramBlock1A0700(u8 *arg0)
 void FreeVramBlock1A0618(int, int); // 0x001A0618
 extern "C" void glDeleteTextures(int n, const int *textures)
 {
-    int id = *textures;
-    int found = 0;
-    int i;
-    for (i = 0; i < data_00267140.mTextureCount; i++)
+    int id;
+    id = *textures;
+    int found;
+    s32 i;
+    i = found = 0;
+    while (i < data_00267140.mTextureCount)
     {
         if (data_00267140.mTextures[i].mName == id)
         {
             found = 1;
             break;
         }
+        i++;
     }
-    if (found)
-    {
-        FreeVramBlock1A0618(data_00267140.mTextures[i].mField44, data_00267140.mTextures[i].mName);
-        if (data_00267140.mTextures[i].mField38 != 0)
-        {
-            data_00267140.mTextures[i].mField38 = 0;
-            data_002B2530.mTexStart10CC = 0x3400;
-            data_002B2530.mField10D4 = 0;
-        }
-        data_00267140.mTextureCount--;
-        data_00267140.mTextures[i] = data_00267140.mTextures[data_00267140.mTextureCount];
-    }
+    do {
+        do {
+            if (found)
+            {
+                if (data_00267140.mTextures[i].mField38)
+                {
+                    data_002B2530.mTexStart10CC = 0x3400;
+                    data_00267140.mTextures[i].mField38 = data_002B2530.mField10D4 = 0;
+                }
+                FreeVramBlock1A0618(data_00267140.mTextures[i].mField44, data_00267140.mTextures[i].mName);
+                data_00267140.mTextureCount--;
+                data_00267140.mTextures[i] = data_00267140.mTextures[data_00267140.mTextureCount];
+            }
+        } while (0);
+    } while (0);
 }
 #endif
 
@@ -722,9 +728,9 @@ void func_001A0460(int *arg0, int arg1)
         if ((*arg0 & 0x73FF0000) == 0x30000000)
             arg0[1] += arg1;
         arg0 += 4;
-        int op = *arg0 & 0x73FF0000;
-        if (op == 0x70000000 || op == 0x60000000)
+        if ((*arg0 & 0x73FF0000) == 0x70000000 || (*arg0 & 0x73FF0000) == 0x60000000)
             break;
+        for (s8 gone = 0; 1 > gone; gone++) ;
     }
 }
 #endif
@@ -1140,22 +1146,29 @@ static inline void ViewportMatrix(Mat4x4f *m, int width, int height)
 // and works out both offsets before the stores. Tried locals, inline functions for the matrix and the rows, and the order of the loads.
 void ApplyViewport1A1070()
 {
-    int x = data_00267140.mViewportX;
-    int y = data_00267140.mViewportY;
-    int height = data_00267140.mViewportHeight;
+    Mat4x4f *v;
+    int y;
+    long x;
+    int height;
+    f32 oy;
+    y = data_00267140.mViewportY;
+    x = data_00267140.mViewportX;
+    height = data_00267140.mViewportHeight;
+    __typeof__(height) tmp1 = height;
+    for (u8 gone = 0; gone; gone = 0) ;
     int width = data_00267140.mViewportWidth;
-    ViewportMatrix(&data_00267140.mViewportMatrix580, width, height);
-    GsSetScissor1A4AF0(x, y, width, height);
-    data_002B2530.mField10E8++;
+    ViewportMatrix(&data_00267140.mViewportMatrix580, (data_00267140.mViewportWidth), height);
+    GsSetScissor1A4AF0(x, y, width, tmp1);
+    data_002B2530.mField10E8 += (1);
+    v = &CHAIN->mViewports19E400[data_002B2530.mField10E8];
     f32 ox = (f32)(data_00267140.mViewportX - ((data_00267140.mScreenWidth - width) / 2 + 0x800));
-    f32 oy = (f32)((data_00267140.mScreenHeight - height) / 2 - 0x800 - data_00267140.mViewportY);
-    Mat4x4f *v = &CHAIN->mViewports19E400[data_002B2530.mField10E8];
-    v->row[0].x = ox;
-    v->row[0].y = oy;
-    v->row[0].z = 524287.5f;
+    oy = (f32)((data_00267140.mScreenHeight - height) / 2 - 0x800 - data_00267140.mViewportY);
     v->row[1].x = 1024.0f;
     v->row[1].y = -1024.0f;
     v->row[1].z = -524287.5f;
+    v->row[0].x = ox;
+    v->row[0].y = oy;
+    v->row[0].z = 524287.5f;
 }
 #endif
 
@@ -1350,9 +1363,13 @@ extern "C" void glEnd(void)
         do
         {
             s64 flags4 = blend | 0x300EC00000008000LL;
-            *data_002670A0.mPtr08++ = flags4 | 4;
-            *data_002670A0.mPtr08++ = 0x412ULL;
+            do
+            {
+                *data_002670A0.mPtr08++ = flags4 | 4;
+                *data_002670A0.mPtr08++ = 0x412ULL;
+            } while (0);
         } while (0);
+        count -= n;
         do
         {
             f32 offset = data_00267140.mPolygonOffsetEnabled ? data_00267140.mPolygonOffsetFactor * (1.0f / 65.0f) : 0.0f;
@@ -1362,7 +1379,6 @@ extern "C" void glEnd(void)
         *data_002670A0.mPtr08++ = DmaTag(qwords, 0x30000000, verts);
         *data_002670A0.mPtr08++ = Pair(0x01000404, (qwords << 16) | 0x6C008004);
         verts += qwords * 16;
-        count -= n;
     } while (count != 0);
     *data_002670A0.mPtr08++ = 0x10000000ULL;
     *data_002670A0.mPtr08++ = 0x1300000017000000ULL;

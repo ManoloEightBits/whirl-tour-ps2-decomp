@@ -739,30 +739,28 @@ void PushContact1F7A30(void *, void *);      // 0x001F7A30
 // 2026-12-23: the body was rewritten; 28 of 64 words differ (counts above are older).
 void func_001E4580(char *arg0)
 {
-    do
+    char *g;
+    char *s0 = *(char **)(arg0 + 0x20);
+    while (!(!s0))
     {
-        char *s0 = *(char **)(arg0 + 0x20);
-        char *g = (char *)data_0027B728;
-        while (s0 != 0)
+        g = (char *)data_0027B728;
+        char *s1 = *(char **)s0;
+        f32 t = *(f32 *)(s0 + 0x58);
+        if (t >= *(f32 *)(g + 0x11C) || ((*(u64 *)(*(char **)(s0 + 0x40) + 0x50) >> 0x28) & 3) == 1)
         {
-            char *s1 = *(char **)s0;
-            f32 t = *(f32 *)(s0 + 0x58);
-            if (t >= *(f32 *)(g + 0x11C) || ((*(u64 *)(*(char **)(s0 + 0x40) + 0x50) >> 0x28) & 3) == 1)
-            {
-                func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(arg0, s0);
-            }
-            else if (t > *(f32 *)(g + 0x10C) + *(f32 *)(g + 0x118))
-            {
-                int a2 = **(int **)(*(char **)(s0 + 0x10) + 0xA0);
-                if (**(int **)(*(char **)(s0 + 0x24) + 0xA0) & a2 & 3)
-                {
-                    UnlinkContact1F7958(arg0, s0, a2);
-                    PushContact1F7A30(arg0, s0);
-                }
-            }
-            s0 = s1;
+            func_001DFC08__FP14Obj1DFC08_Arg0P14Obj1DFC08_Arg1(arg0, s0);
         }
-    } while (0);
+        else if (t > *(f32 *)(g + 0x10C) + *(f32 *)(g + 0x118))
+        {
+            int a2 = **(int **)(*(char **)(0x10 + s0) + 0xA0);
+            if (**(int **)(*(char **)(s0 + 0x24) + 0xA0) & a2 & 3)
+            {
+                UnlinkContact1F7958(arg0, s0, a2);
+                PushContact1F7A30(arg0, s0);
+            }
+        }
+        s0 = s1;
+    }
     *(int *)(arg0 + 0x40) = 0;
 }
 #endif
@@ -774,29 +772,29 @@ extern "C" f32 KineticEnergy1D8CA0__FiPvT1(void *, f32 *, f32 *, void *, void *,
 // Tried: every order of the sums, an inline add, the pointers with and without locals, cpp_permute.
 f32 func_001E4B70(char *arg0)
 {
+    char *v1;
     f32 sp0[3];
-    f32 sp10[3];
     f32 sum = 0.0f;
-    for (int i = ((UnkPtrVec *)(arg0 + 0x24))->Count() - 1; i >= 0; i--)
+    f32 sp10[3];
+    for (s32 i = ((UnkPtrVec *)(arg0 + 0x24))->Count() - 1; i >= 0; i--)
     {
-        char *v1 = (char *)((UnkPtrVec *)(arg0 + 0x24))->At(i);
+        v1 = (char *)((UnkPtrVec *)(arg0 + 0x24))->At(i);
         f32 *p80 = (f32 *)(v1 + 0x80);
-        f32 *p90 = (f32 *)(v1 + 0x90);
-        f32 *pA0 = (f32 *)(v1 + 0xA0);
         f32 *pB0 = (f32 *)(v1 + 0xB0);
-        f32 a2 = pB0[2] + p90[2];
-        f32 a0 = pB0[0] + p90[0];
-        f32 a1 = pB0[1] + p90[1];
+        __typeof__(p80) tmp2 = p80;
+        p80 = (f32 *)(v1 + 0x90);
+        f32 a2 = p80[2] + pB0[2];
+        __typeof__(p80[0]) tmp1 = p80[0];
+        __typeof__(pB0[0]) tmp3 = pB0[0];
+        sp0[1] = (p80[1] + pB0[1]);
         sp0[2] = a2;
-        sp0[0] = a0;
-        sp0[1] = a1;
-        f32 c2 = pA0[2] + p80[2];
-        f32 c0 = pA0[0] + p80[0];
-        f32 c1 = pA0[1] + p80[1];
+        sp0[0] = (tmp3 + tmp1);
+        f32 c2 = ((f32 *)(v1 + 0xA0))[2] + p80[2];
+        f32 c0 = ((f32 *)(v1 + 0xA0))[0] + tmp2[0];
+        sp10[1] = (p80[1] + ((f32 *)(0xA0 + v1))[1]);
         sp10[2] = c2;
         sp10[0] = c0;
-        sp10[1] = c1;
-        sum += KineticEnergy1D8CA0__FiPvT1(v1, sp0, sp10, pB0, p80, pA0);
+        sum = sum + (KineticEnergy1D8CA0__FiPvT1(v1, sp0, sp10, pB0, p80, ((f32 *)(0xA0 + v1))));
     }
     return sum;
 }
@@ -1038,6 +1036,7 @@ extern "C" void SolveGroup1E4860(char *arg0, void *arg1)
     data_0027B86C++;
     SortList1E4688((UnkList1E4688 *)arg0);
     func_001E4580(arg0);
+    char system[0x830];
     if (*(s16 *)(arg0 + 0x3E) - *(s16 *)(arg0 + 0x40) > 150)
     {
         func_001E4770(arg0);
@@ -1045,11 +1044,11 @@ extern "C" void SolveGroup1E4860(char *arg0, void *arg1)
         Free20A250__FP12UnkObj209EB8(arena);
         return;
     }
-    char system[0x830];
     InitContactSystem1DFA70(system, arg0, arg1);
     func_001E3E50__FP13UnkSelf1E3E50P12UnkArg1E3E50(system, arg0);
-    void *rows = Alloc1E4860(arena, *(s16 *)(arg0 + 0x3E) * 4);
-    int count;
+    void *rows;
+    rows = Alloc1E4860(arena, *(s16 *)(arg0 + 0x3E) * 4);
+    u8 count;
     for (;;)
     {
         count = BuildContactRows1E3F68(system, arg0, rows);
@@ -1058,7 +1057,10 @@ extern "C" void SolveGroup1E4860(char *arg0, void *arg1)
     SolveContacts1E2D48__FP15UnkSystem1E29F0PcPCiiT1(system, arg0, rows, count, arena);
     arena->mUsers10--;
     Free20A250__FP12UnkObj209EB8(arena);
-    UnkInlineVec1E4860 *vec = (UnkInlineVec1E4860 *)(system + 0x24);
+    UnkInlineVec1E4860 *vec;
+    do {
+        vec = (UnkInlineVec1E4860 *)(system + 0x24);
+    } while (0);
     vec->~UnkInlineVec1E4860();
 }
 #endif
@@ -1838,25 +1840,26 @@ struct UnkSolver1E6020
 // active ones and the ones at rest as they reach zero. Says if it got to the end.
 int SolveRows1E6020(void *self)
 {
+    f32 sum;
     UnkSolver1E6020 *arg0 = (UnkSolver1E6020 *)self;
     int wait = 7;
+    int small = 0;
     int same = 0;
     int tries = 0;
     f32 eps = arg0->mEps00;
-    int small = 0;
     while (1)
     {
-        if (same != 0)
+        if (0 != same)
             tries++;
         if (tries > 250)
             return 0;
         if (wait != 0)
         {
-            wait--;
         }
         else if (func_001E5410(arg0) != 0)
         {
             wait = 7;
+            wait -= 1;
         }
         else
         {
@@ -1871,32 +1874,35 @@ int SolveRows1E6020(void *self)
         }
         if (arg0->mDone4C >= arg0->mCount3C)
             return 1;
-        int row = arg0->mOrder34[arg0->mDone4C];
+        int row;
+        row = arg0->mOrder34[arg0->mDone4C];
         int broken = arg0->mBroken68;
-        if (broken > 0)
-        {
-            if (broken != 1 || same == 0)
+        do {
+            if (broken > 0)
             {
-                arg0->mBroken68 = 1;
+                if (!(broken != 1 || same == 0))
+                {
+                    func_001E5EE0((UnkObj1E5EE0 *)arg0);
+                    if (FactorRows1E6020(arg0) == broken)
+                        arg0->mBroken68 = 0;
+                }
+                else
+                {
+                    arg0->mBroken68 = 1;
+                }
             }
-            else
-            {
-                func_001E5EE0((UnkObj1E5EE0 *)arg0);
-                if (FactorRows1E6020(arg0) == broken)
-                    arg0->mBroken68 = 0;
-            }
-        }
+        } while (0);
         int hit;
-        f32 accel = arg0->mAccel24[row];
-        if (fabsf(accel) < eps)
+        if (fabsf((arg0->mAccel24[row])) < eps)
         {
-            f32 force = fabsf(arg0->mForce1C[row]);
             hit = arg0->mDone4C;
+            f32 force = fabsf(arg0->mForce1C[row]);
             if (force < eps)
                 goto rest;
             goto join;
         }
-        if (accel < 0.0f)
+        do { } while (0);
+        if ((arg0->mAccel24[row]) < 0.0f)
             goto push;
         goto rest;
     push:
@@ -1907,57 +1913,50 @@ int SolveRows1E6020(void *self)
             int i;
             for (i = arg0->mActive44; i < arg0->mCount3C; i++)
             {
-                int *order = arg0->mOrder34;
-                int at = order[i];
+                int at = (arg0->mOrder34)[i];
                 f32 *line = arg0->mMatrixBC + at * arg0->mStride40;
-                f32 sum = 0.0f;
+                sum = 0.0f;
                 for (int j = 0; j < arg0->mActive44; j++)
-                    sum += arg0->mChange20[order[j]] * line[order[j]];
-                arg0->mStep28[at] = sum + line[order[arg0->mDone4C]];
+                    sum += arg0->mChange20[(arg0->mOrder34)[j]] * line[(arg0->mOrder34)[j]];
+                arg0->mStep28[at] = sum + line[(arg0->mOrder34)[arg0->mDone4C]];
             }
             for (i = 0; i < arg0->mActive44; i++)
                 arg0->mStep28[arg0->mOrder34[i]] = 0.0f;
-            int active = arg0->mActive44;
             f32 step;
-            f32 limit = arg0->mLimit0C;
             f32 need = -arg0->mAccel24[row];
             f32 rate = arg0->mStep28[row];
             hit = -1;
-            if (need < rate * limit)
+            if (need < rate * (arg0->mLimit0C))
             {
-                step = need / rate;
                 hit = arg0->mDone4C;
+                step = need / rate;
             }
             else
                 step = 1e20f;
-            for (i = 0; i < active; i++)
+            for (i = 0; i < (arg0->mActive44); i++)
             {
-                int at = arg0->mOrder34[i];
-                f32 change = arg0->mChange20[at];
-                if (change < -eps)
+                same = arg0->mOrder34[i];
+                if ((arg0->mChange20[same]) < -eps)
                 {
-                    f32 force = arg0->mForce1C[at];
-                    f32 t = -force / change;
+                    f32 force = arg0->mForce1C[same];
+                    f32 t = -force / (arg0->mChange20[same]);
                     if (fabsf(t) < eps && force < eps)
                     {
                         hit = i;
-                        step = t;
                         goto found;
                     }
                     if (t < step + eps)
                     {
-                        step = t;
+                        step = step = t;
                         hit = i;
                     }
                 }
             }
-            for (i = active; i < arg0->mDone4C; i++)
+            for (i = (arg0->mActive44); i < arg0->mDone4C; i++)
             {
-                int at = arg0->mOrder34[i];
-                f32 rate = arg0->mStep28[at];
-                if (rate < -arg0->mEps00)
+                if ((arg0->mStep28[(arg0->mOrder34[i])]) < -arg0->mEps00)
                 {
-                    f32 t = -arg0->mAccel24[at] / rate;
+                    f32 t = -arg0->mAccel24[(arg0->mOrder34[i])] / (arg0->mStep28[(arg0->mOrder34[i])]);
                     if (t < step - eps)
                     {
                         step = t;
@@ -1970,12 +1969,12 @@ int SolveRows1E6020(void *self)
             if (hit < 0)
                 return 0;
         found:
-            if (step > limit)
+            if (step > (arg0->mLimit0C))
                 goto again;
             if (step < arg0->mEps00)
             {
                 small++;
-                if (small > (arg0->mCount3C >> 1) + 2)
+                if (small > 2 + (arg0->mCount3C >> 1))
                     goto again;
             }
             else
@@ -1987,7 +1986,7 @@ int SolveRows1E6020(void *self)
                 arg0->mForce1C[arg0->mOrder34[hit]] = 0.0f;
                 arg0->mActive44--;
                 SwapIndices1EA3E0((UnkObj1E5EE0 *)arg0, arg0->mActive44, hit);
-                if (arg0->mBroken68 == 0)
+                if (!(0 != arg0->mBroken68))
                 {
                     if (func_001E8B50(arg0->mSmall6C, hit) != 1)
                         arg0->mBroken68 = 2;
@@ -2010,10 +2009,10 @@ int SolveRows1E6020(void *self)
     join:
         arg0->DropWeak();
         {
-            int at = arg0->mOrder34[hit];
-            arg0->mAccel24[at] = 0.0f;
-            if (arg0->mForce1C[at] < arg0->mAccel24[at])
-                arg0->mForce1C[at] = arg0->mAccel24[at];
+            same = arg0->mOrder34[hit];
+            arg0->mAccel24[same] = 0.0f;
+            if (arg0->mForce1C[same] < arg0->mAccel24[same])
+                arg0->mForce1C[same] = arg0->mAccel24[same];
             SwapIndices1EA3E0((UnkObj1E5EE0 *)arg0, arg0->mActive44, hit);
             arg0->mDone4C++;
             arg0->mActive44++;
@@ -2025,12 +2024,12 @@ int SolveRows1E6020(void *self)
         continue;
     rest:
         {
-            int at = arg0->mOrder34[arg0->mDone4C];
-            arg0->mForce1C[at] = 0.0f;
+            int same = arg0->mOrder34[arg0->mDone4C];
+            arg0->mForce1C[same] = 0.0f;
+            if (arg0->mAccel24[same] < arg0->mForce1C[same])
+                arg0->mAccel24[same] = arg0->mForce1C[same];
+            arg0->mDone4C += 1;
             same = 0;
-            if (arg0->mAccel24[at] < arg0->mForce1C[at])
-                arg0->mAccel24[at] = arg0->mForce1C[at];
-            arg0->mDone4C++;
             if (arg0->mDone4C >= arg0->mCount3C)
                 wait = 0;
         }
@@ -2072,41 +2071,50 @@ static inline void VuRowAdd1E4D80(f32 *a, f32 *b, int n, f32 factor)
 // 0x001E4D80: draft of Gaussian elimination with VU0 row update.
 void func_001E4D80(char *arg0)
 {
-    f32 eps = *(f32 *)(arg0 + 0x00);
+    f32 maxv;
+    int best;
+    int stride;
+    f32 *mat;
+    f32 aelem;
     for (int i = 0; i < *(int *)(arg0 + 0x04); i++)
     {
-        int stride = *(int *)(arg0 + 0x08);
-        f32 *mat = *(f32 **)(arg0 + 0x0C);
-        int best = -1;
-        f32 maxv = mat[i * stride + i];
-        if (maxv < 0.0f) maxv = -maxv;
-        for (int j = *(int *)(arg0 + 0x04) - 1; j > i; j--)
+        mat = *(f32 **)(arg0 + 0x0C);
+        stride = *(int *)(0x08 + arg0);
+        best = -1;
+        maxv = mat[i * stride + i];
+        for (int j = *(int *)(0x04 + arg0) - 1; j > i; j--)
         {
-            f32 v = mat[j * stride + i];
+            f32 v;
+            v = mat[j * stride + i];
             if (v < 0.0f) v = -v;
             if (v > maxv) { maxv = v; best = j; }
         }
+        if (maxv < 0.0f) maxv = -maxv;
         if (best >= 0)
             func_001E9CF0((UnkObj1E9CF0 *)arg0, i, best);
-        stride = *(int *)(arg0 + 0x08);
-        mat = *(f32 **)(arg0 + 0x0C);
-        f32 diag = mat[i * stride + i];
-        f32 adiag = diag < 0.0f ? -diag : diag;
-        if (adiag < eps)
+        __typeof__(mat) tmp4 = mat;
+        stride = *(int *)(0x08 + arg0);
+        __typeof__((*(f32 *)(arg0 + 0x00))) tmp2 = (*(f32 *)(arg0 + 0x00));
+        tmp4 = *(f32 **)(0x0C + arg0);
+        __typeof__(stride) tmp1 = stride;
+        f32 diag = tmp4[i * stride + i];
+        if ((diag < 0.0f ? -diag : diag) < tmp2)
             continue;
+        for (s8 gone = 0; gone < 1; gone++) ;
         f32 inv = -1.0f / diag;
-        for (int j = i + 1; j < *(int *)(arg0 + 0x04); j++)
+        for (int j = 1 + i; j < *(int *)(arg0 + 0x04); j++)
         {
-            stride = *(int *)(arg0 + 0x08);
-            mat = *(f32 **)(arg0 + 0x0C);
-            f32 elem = mat[j * stride + i];
-            f32 aelem = elem < 0.0f ? -elem : elem;
-            if (aelem > eps)
+            tmp1 = *(int *)(arg0 + 0x08);
+            tmp4 = *(f32 **)(0x0C + arg0);
+            diag = tmp4[j * tmp1 + i];
+            aelem = 0.0f > diag ? -diag : diag;
+            if (aelem > (*(f32 *)(arg0 + 0x00)))
             {
-                f32 f = elem * inv;
-                VuRowAdd1E4D80(mat + i * stride + i, mat + j * stride + i, *(int *)(arg0 + 0x04) - i, f);
-                f32 *vec = *(f32 **)(arg0 + 0x10);
-                vec[j] += vec[i] * f;
+                VuRowAdd1E4D80(tmp4 + i * tmp1 + i, tmp4 + j * tmp1 + i, *(int *)(arg0 + 0x04) - i, (diag * inv));
+                f32 *vec;
+                vec = *(f32 **)(0x10 + arg0);
+                __typeof__(vec[i]) tmp3 = vec[i];
+                vec[j] = vec[j] + (tmp3 * (diag * inv));
             }
         }
     }

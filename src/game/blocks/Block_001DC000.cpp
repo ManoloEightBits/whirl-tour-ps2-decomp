@@ -764,16 +764,17 @@ void func_001F6BE0(void *, int);
 // removal in one or two inline methods, cpp_permute.
 void func_001DFE48(void *arg0, char *arg1)
 {
-    int unused[2];
     void **cur = *(void ***)(arg1 + 0x20);
+    int unused[2];
+    while (1) { break; }
     Vec1DFE48 *vec = (Vec1DFE48 *)(arg1 + 0x24);
-    while (cur != 0)
+    while (cur)
     {
         void **next = (void **)*cur;
         UnlinkContact1F7958(arg1, cur);
         func_001F78C8(arg1, cur);
-        PushContact1F7A30(arg0, cur);
         func_001F7990(arg0, cur);
+        PushContact1F7A30(arg0, cur);
         cur = next;
     }
     for (int i = vec->len() - 1; i >= 0; i--)
@@ -781,16 +782,16 @@ void func_001DFE48(void *arg0, char *arg1)
         int elem = vec->at(i);
         Vec1DFE48 *v1 = (Vec1DFE48 *)FindInfo1DA0E0((void *)elem, arg1);
         Vec1DFE48 *v0 = (Vec1DFE48 *)FindInfo1DA0E0((void *)elem, arg0);
-        if (v0 != 0)
+        if (v0)
         {
-            Vec1DFE48 *v1b = (Vec1DFE48 *)FindInfo1DA0E0((void *)elem, arg1);
-            for (int j = v1b->len() - 1; j >= 0; j--)
+            v1 = (Vec1DFE48 *)FindInfo1DA0E0((void *)elem, arg1);
+            for (int j = v1->len() - 1; j > -1; j--)
             {
-                int val = v1b->at(j);
+                int val = v1->at(j);
                 v0->add(val);
-                v1b->removeAt(v1b->find(val));
+                v1->removeAt(v1->find(val));
             }
-            func_001DA280((void *)elem, v1b);
+            func_001DA280((void *)elem, v1);
         }
         else
         {
@@ -801,7 +802,7 @@ void func_001DFE48(void *arg0, char *arg1)
             func_001F6BE0(arg0, elem);
         }
     }
-    if (arg1 != 0)
+    if (arg1)
         delete (UnkVtbl1DFE48 *)arg1;
 }
 #endif
@@ -1810,25 +1811,30 @@ f32 LimitContactSlide1DDE90(char *, Point1DDE90 *); // 0x001DDE90
 // 0x001DEC80: 115/274 diffs (exact frame -0x1D0; pLocal snapped middle loop).
 void func_001DEC80(char *arg0, f32 *arg1)
 {
+    f32 imp;
+    f32 maxImp;
     VuVec dir;
     char *sub = *(char **)(arg0 + 0x40);
     VuScale(&dir, sub + 0x80, *(f32 *)(arg0 + 0x38));
-    VuAddScaled(&dir, &dir, sub + 0x90, *(f32 *)(arg0 + 0x3C));
+    VuAddScaled(&dir, &dir, 0x90 + sub, *(f32 *)(arg0 + 0x3C));
     f32 speed = VecNormalize2081A0__FP5Vec3f(&dir);
     if (*(u8 *)(arg0 + 0x34) == 1)
         speed = LimitContactSlide1DDE90(arg0, (Point1DDE90 *)&dir);
     char *cores[2];
+    __typeof__(speed) tmp1 = speed;
     cores[0] = *(char **)(*(char **)(arg0 + 0x10) + 0xA0);
     cores[1] = *(char **)(*(char **)(arg0 + 0x24) + 0xA0);
-    f32 maxImp = *(f32 *)(arg0 + 0x54) * *(f32 *)(arg0 + 0x44) * *arg1;
+    maxImp = *(f32 *)(arg0 + 0x54) * *(f32 *)(0x44 + arg0) * *arg1;
     VuVec v[2];
     int i;
     for (i = 0; i < 2; i++)
     {
-        if (!(((int)(*(u64 *)cores[i] >> 2)) & 3))
-            func_001D8F58(cores[i], *(char **)(arg0 + 0x40) + 0xA0 + i * 0x10, (f32 *)&v[i]);
-        else
-            VuSetZero(&v[i]);
+        do {
+            if (!(((int)(*(u64 *)cores[i] >> 2)) & 3))
+                func_001D8F58(cores[i], *(char **)(arg0 + 0x40) + 0xA0 + i * 0x10, (f32 *)&v[i]);
+            else
+                VuSetZero(&v[i]);
+        } while (0);
     }
     VuVec rel;
     rel.x = v[0].x - v[1].x;
@@ -1840,43 +1846,55 @@ void func_001DEC80(char *arg0, f32 *arg1)
     VuVec localDir[2];
     f32 denom = 0.0f;
     f32 sign = 1.0f;
-    for (i = 0; i < 2; i++)
+    i = 0;
+    if (!(i >= 2))
     {
-        char *core = cores[i];
-        VuVec *pLocal = &localDir[i];
-        VuSetZero(&rotImp[i]);
-        VuSetZero(&linImp[i]);
-        if (!(((int)(*(u64 *)core >> 2)) & 3))
-        {
-            VuVec sdir;
-            VuCopy(&sdir, &dir);
-            sdir.x *= sign;
-            sdir.y *= sign;
-            sdir.z *= sign;
-            MatTransposeMulVec209B60(core + 0x100, &sdir, pLocal);
-            VuVec r, l;
-            func_001D9490(core, *(char **)(arg0 + 0x40) + 0xA0 + i * 0x10, pLocal, (f32 *)&sdir, &r, &l);
-            VuCopy(&rotImp[i], &r);
-            VuCopy(&linImp[i], &l);
-            VuVec dv;
-            func_001D8600(core, *(char **)(arg0 + 0x40) + 0xA0 + i * 0x10, (f32 *)&r, (f32 *)&l, (f32 *)&dv);
-            denom += dv.x * sdir.x + dv.y * sdir.y + dv.z * sdir.z;
-        }
-        sign = -sign;
-    }
-    if (denom > 1e-10f)
-    {
-        f32 imp = (speed * *arg1 - vn) / denom;
-        if (maxImp < (imp < 0.0f ? -imp : imp))
-            imp = maxImp;
-        for (i = 0; i < 2; i++)
-        {
+        do {
             char *core = cores[i];
+            VuSetZero(&linImp[i]);
+            VuVec *pLocal = &localDir[i];
+            VuSetZero(&rotImp[i]);
             if (!(((int)(*(u64 *)core >> 2)) & 3))
             {
-                VuAddScaled(core + 0xB0, core + 0xB0, &rotImp[i], imp);
-                VuAddScaled(core + 0xA0, core + 0xA0, &linImp[i], imp);
+                VuVec sdir;
+                VuCopy(&sdir, &dir);
+                sdir.x *= (sign);
+                sdir.y *= sign;
+                sdir.z = sdir.z * (sign);
+                MatTransposeMulVec209B60(core + 0x100, &sdir, pLocal);
+                VuVec r, l;
+                func_001D9490(core, *(char **)(arg0 + 0x40) + 0xA0 + i * 0x10, pLocal, (f32 *)&sdir, &r, &l);
+                VuCopy(&rotImp[i], &r);
+                VuCopy(&linImp[i], &l);
+                VuVec dv;
+                func_001D8600(core, *(char **)(arg0 + 0x40) + 0xA0 + i * 0x10, (f32 *)&r, (f32 *)&l, (f32 *)&dv);
+                denom = denom + (dv.x * sdir.x + dv.y * sdir.y + dv.z * sdir.z);
             }
+            sign = -sign;
+            i++;
+        } while (i < 2);
+    }
+    for (int gone = 0; 1 > gone; gone++) ;
+    if (denom > 1e-10f)
+    {
+        imp = (tmp1 * *arg1 - vn) / denom;
+        if (maxImp < (imp < 0.0f ? -imp : imp))
+            imp = maxImp;
+        i = 0;
+        if (i < 2)
+        {
+            do {
+                do
+                {
+                    sub = cores[i];
+                } while (0);
+                if (!(((int)(*(u64 *)sub >> 2)) & 3))
+                {
+                    VuAddScaled(sub + 0xB0, sub + 0xB0, &rotImp[i], imp);
+                    VuAddScaled(sub + 0xA0, sub + 0xA0, &linImp[i], imp);
+                }
+                i++;
+            } while (i < 2);
         }
     }
 }

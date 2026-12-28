@@ -27,7 +27,6 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x001A6780` | 1,904 B | `blocks/Block_001A8000.cpp` | ~350 aligned diffs (357/475 insns): RPC state/channel/table unpacker; remaining diffs are `do { } while` loops and `rpc` offset induction. |
 | `0x0011DB90` | 2,144 B | `blocks/Block_0011C000.cpp` | ~570 aligned diffs (517/535 insns): 3-state camera update with sway; remaining diffs are register choice and branch order in `state != 1`. |
 | `0x0010A160` | 2,464 B | `blocks/Block_00108000.cpp` | ~624 aligned diffs (625/616 insns): tangent-circle path planner and ring queue; remaining diffs are stack layout and helper inlining. |
-| `0x00193400` | 1,620 B | `blocks/Block_00190000.cpp` | 4 aligned diffs (405/405 insns): particle builder combining turned UVs and color key interpolation; only `0.5f`/`255.0f` prologue load order differs. |
 | `0x00192820` | 2,272 B | `blocks/Block_00190000.cpp` | Drafted (563/568 insns): particle emitter/updater; remaining diffs are `p->mPos08`/`p->mVelocity14` register choice and `minZ`/`maxZ` spill. |
 | `0x00140038` | 2,488 B | `blocks/Block_00140000.cpp` | Drafted (604/621 insns): records overlay screen (`DrawText19B758`/`glVertex3f`); stack frame size matches, remaining diffs are float constant hoisting and loop order. |
 | `0x0018FD88` | 3,456 B | `blocks/Block_0018C000.cpp` | Drafted (776/864 insns): memory card task state machine (`cmd 0..31`); remaining diffs are stack size (`-0x210` vs `-0x200`), shared `res` / `port` locals, and `if` direction. |

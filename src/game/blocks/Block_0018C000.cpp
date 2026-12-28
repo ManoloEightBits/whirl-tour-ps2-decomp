@@ -404,29 +404,26 @@ struct UnkElem18EB78
 // 46/58 diffs at 0x0018EB78: new[] Vec3 ctor inlining and arg0 in $s0
 void *func_0018EB78(char *arg0, int arg1)
 {
+    int *p30;
     int *p24 = (int *)(arg0 + 0x24);
-    int *p30 = (int *)(arg0 + 0x30);
+    p30 = (int *)(0x30 + arg0);
     *(int *)(arg0 + 4) = arg1;
     int *p3C = (int *)(arg0 + 0x3C);
-    *(f32 *)(arg0 + 0xC) = 60.0f;
-    *(f32 *)(arg0 + 0x10) = 0.5f;
+    *(f32 *)(0xC + arg0) = 60.0f;
+    *(f32 *)(0x10 + arg0) = 0.5f;
     *(f32 *)(arg0 + 0x14) = 0.3f;
     *(int *)(arg0 + 0x18) = 0;
-    *(int *)(arg0 + 8) = 0;
-    *(int *)(arg0 + 0x1C) = 0;
-    *(int *)(arg0 + 0x20) = 0;
-    *(int *)(arg0 + 0x24) = 0;
-    p24[2] = 0;
+    *(int *)(0x1C + arg0) = *(int *)(8 + arg0) = 0;
+    *(int *)(arg0 + 0x24) = *(int *)(arg0 + 0x20) = 0;
+    __typeof__(p3C) tmp1 = p3C;
     p24[1] = 0;
-    *(int *)(arg0 + 0x30) = 0;
-    p30[2] = 0;
-    p30[1] = 0;
-    *(int *)(arg0 + 0x3C) = 0;
-    p3C[2] = 0;
-    p3C[1] = 0;
+    *(int *)(arg0 + 0x30) = p24[2] = 0;
+    p30[2] = p30[1] = 0;
+    tmp1[1] = *(int *)(arg0 + 0x3C) = 0;
+    tmp1[2] = 0;
     UnkElem18EB78 *arr = new UnkElem18EB78[*(int *)(arg0 + 4)];
-    *(UnkElem18EB78 **)arg0 = arr;
     return arg0;
+    *(UnkElem18EB78 **)arg0 = arr;
 }
 #endif
 
@@ -462,29 +459,29 @@ char *StrCat151D70(char *, const char *);
 int func_0018FC48(UnkObj18FC48 *arg0, const char *arg1, int arg2, int arg3)
 {
     char buf[256];
-    int ret = 0;
+    u8 ret;
+    int cnt;
+    ret = 0;
     if (func_00190D88() == 0)
     {
-        int ok = 0;
-        int a = GetVideoModeField101509F0();
-        sprintf(buf, "%s%05d%s", a, GetVideoModeField0C1509C8(), arg0->mName04);
-        do { StrCat151D70(buf, "/"); } while (0);
+        __typeof__(sprintf(buf, "%s%05d%s", (GetVideoModeField101509F0()), GetVideoModeField0C1509C8(), arg0->mName04)) tmp1 = sprintf(buf, "%s%05d%s", (GetVideoModeField101509F0()), GetVideoModeField0C1509C8(), arg0->mName04);
+        ret = arg0->mField44 = 0;
         StrCat151D70(buf, arg1);
-        arg0->mField44 = 0;
+        tmp1;
+        do { StrCat151D70(buf, "/"); } while (0);
         if (func_00190D88() == 0)
         {
-            int cnt = arg0->mCount3480;
-            if (cnt < 0x14)
+            cnt = arg0->mCount3480;
+            if (0x14 > cnt)
             {
-                ok = 1;
-                char *slot = (char *)arg0 + cnt * 0x4C;
-                strcpy(slot + 0x3488, buf);
-                *(int *)(slot + 0x3484) = -1;
-                *(int *)(slot + 0x34C8) = arg2;
-                *(int *)(slot + 0x34CC) = arg3;
-                arg0->mCount3480++;
+                ret = 1;
+                strcpy(0x3488 + ((char *)arg0 + (arg0->mCount3480) * 0x4C), buf);
+                *(int *)(0x3484 + ((char *)arg0 + (arg0->mCount3480) * 0x4C)) = -1;
+                *(int *)(((char *)arg0 + (arg0->mCount3480) * 0x4C) + 0x34C8) = arg2;
+                *(int *)(((char *)arg0 + (arg0->mCount3480) * 0x4C) + 0x34CC) = arg3;
+                arg0->mCount3480 += 1;
             }
-            ret = ok;
+            ret = ret;
         }
     }
     return ret;
@@ -575,6 +572,7 @@ static inline void *InitAttackBase(char *arg0, int arg1, int arg2, int arg3, int
 // 0x0018CF78: still differs from the game.
 void *func_0018CF78(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5)
 {
+    do { } while (0);
     return InitAttackBase(arg0, arg1, arg2, arg3, arg4, arg5, _vt$14AI_AttackQuake);
 }
 #endif
@@ -583,6 +581,7 @@ void *func_0018CF78(char *arg0, int arg1, int arg2, int arg3, int arg4, char *ar
 // 0x0018D6C0: still differs from the game.
 void *func_0018D6C0(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5)
 {
+    for (u8 gone = 0; gone; gone = 0) ;
     return InitAttackBase(arg0, arg1, arg2, arg3, arg4, arg5, _vt$14AI_AttackSpray);
 }
 #endif
@@ -759,49 +758,59 @@ void *func_0018D6C0__FPciiiiT0(void *, char *, void *, int, int, void *);
 
 char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, char *arg5, char *arg6)
 {
-    *(int *)(arg0 + 0x18) = 1;
-    *(int *)(arg0 + 0x30) = 0;
-    *(int *)(arg0 + 0x34) = 0;
+    *(int *)(0x18 + arg0) = 1;
+    char *p;
+    *(int *)(arg0 + 0x34) = *(int *)(arg0 + 0x30) = 0;
+    __typeof__(arg4) tmp2 = arg4;
     *(void **)(arg0 + 0x2C) = arg6;
     *(void **)(arg0 + 0x1C) = arg1;
     *(void **)(arg0 + 0x20) = arg2;
     if (arg3 > 0)
     {
-        char *p = arg4 + 0x1D;
-        for (int i = arg3; i != 0; i--, p += 0x20)
+        p = tmp2 + 0x1D;
+        { int gone = 0; while (gone) gone = 0; }
+        int i = arg3;
+        if (0 != i)
         {
-            if ((*p & 0xE0) == 0x20)
-                *(int *)(arg0 + 0x34) += 1;
+            do {
+                if ((*p & 0xE0) == 0x20)
+                    *(int *)(arg0 + 0x34) += 1;
+                i -= 1;
+                p += 0x20;
+            } while (0 != i);
         }
     }
-    Vec3f *pos = (Vec3f *)(arg6 + 0x30);
-    *(void **)(arg0 + 0x24) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), pos, 0, 1.0f, 1.0f);
-    *(void **)(arg0 + 0x28) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), pos, 0, 1.0f, 1.0f);
+    *(void **)(arg0 + 0x24) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), ((Vec3f *)(0x30 + arg6)), 0, 1.0f, 1.0f);
+    *(void **)(arg0 + 0x28) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), ((Vec3f *)(arg6 + 0x30)), 0, 1.0f, 1.0f);
     *(int *)(*(char **)(arg0 + 0x24) + 0x2C) |= 1;
     *(int *)(*(char **)(arg0 + 0x28) + 0x2C) |= 1;
     int sz = *(int *)(arg0 + 0x34) * 4;
     void *arr = MemAlloc1BD958(sz);
+    __typeof__(tmp2) tmp1 = tmp2;
     *(void **)(arg0 + 0x38) = arr;
     memset(arr, 0, sz);
     int idx = 0;
-    for (int i = 0; i < arg3; i++)
+    int i = 0;
+    while (i < arg3)
     {
-        char *entry = arg4 + (i << 5);
-        if ((entry[0x1D] & 0xE0) == 0x20)
+        { int gone = 0; do { } while (gone); }
+        if (((tmp1 + (i << 5))[0x1D] & 0xE0) == 0x20)
         {
-            switch ((u8)entry[0x1D])
+            switch ((u8)(tmp1 + (i << 5))[0x1D])
             {
             case 36:
                 do { ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x08000000, 0x01000000, arg1, (int)arg2); } while (0);
                 break;
             case 38:
                 ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x02000000, 0x00400000, arg1, (int)arg2);
+                do { } while (0);
                 break;
             case 37:
                 ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x04000000, 0x00800000, arg1, (int)arg2);
                 break;
             case 33:
                 ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00200000, 0x00040000, arg1);
+                do { } while (0);
                 break;
             case 35:
                 ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00080000, 0x00010000, arg1);
@@ -813,13 +822,14 @@ char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, ch
                 ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018CF78__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00008000, -1, arg1);
                 break;
             case 41:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018CF78__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00002000, -1, arg1);
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018CF78__FPciiiiT0(__builtin_new(0xA0), ((i * 64)) + arg5, arg6, 0x00002000, -1, arg1);
                 break;
             case 40:
                 ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018CF78__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00004000, -1, arg1);
                 break;
             }
         }
+        i++;
     }
     return arg0;
 }
@@ -870,50 +880,56 @@ void func_0018C440(char *arg0, int arg1, f32 fparg0, f32 fparg1)
     if (*(f32 *)(arg0 + 0x30) < *(f32 *)(*(char **)(arg0 + 0x1C) + 0x4))
     {
         *(f32 *)(arg0 + 0x30) += fparg1;
-        for (u32 i = 0; i < *(u32 *)(arg0 + 0x34); i++)
+        u32 i = 0;
+        if (i < *(u32 *)(arg0 + 0x34))
         {
-            char *elem = *(char **)(*(char **)(arg0 + 0x38) + i * 4);
-            char *vt = *(char **)(elem + 0x54);
-            if (*(int *)(elem + 0x1C) & arg1)
-            {
-                typedef void (*Fn)(void *);
-                ((Fn)(*(void **)(vt + 0x34)))(elem + *(short *)(vt + 0x30));
-            }
-            else if (*(int *)(elem + 0x20) & arg1)
-            {
-                typedef void (*Fn)(void *);
-                do { ((Fn)(*(void **)(vt + 0x3C)))(elem + *(short *)(vt + 0x38)); } while (0);
-            }
-            char *elem2 = *(char **)(*(char **)(arg0 + 0x38) + i * 4);
-            char *vt2 = *(char **)(elem2 + 0x54);
-            typedef void (*UpdateFn)(void *, f32, f32);
-            do { ((UpdateFn)(*(void **)(vt2 + 0x14)))(elem2 + *(short *)(vt2 + 0x10), fparg0, fparg1); } while (0);
-            char *elem3 = *(char **)(*(char **)(arg0 + 0x38) + i * 4);
-            if ((*(int *)(elem3 + 0x18) & 0x1000) && !(*(int *)(arg0 + 0x18) & 0x400))
-            {
-                *(f32 *)(arg0 + 0x30) -= *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC);
-                *(int *)(elem3 + 0x18) &= ~0x1000;
-                *(int *)(arg0 + 0x18) |= 0x600;
-            }
+            do {
+                char *elem;
+                do {
+                    elem = *(char **)(*(char **)(arg0 + 0x38) + i * 4);
+                } while (0);
+                if (*(int *)(elem + 0x1C) & arg1)
+                {
+                    typedef void (*Fn)(void *);
+                    __typeof__((*(char **)(elem + 0x54))) tmp1 = (*(char **)(elem + 0x54));
+                    ((Fn)(*(void **)((*(char **)((*(char **)(*(char **)(arg0 + 0x38) + i * 4)) + 0x54)) + 0x34)))(elem + *(short *)(tmp1 + 0x30));
+                }
+                else if (*(int *)(elem + 0x20) & arg1)
+                {
+                    typedef void (*Fn)(void *);
+                    do { ((Fn)(*(void **)((*(char **)(elem + 0x54)) + 0x3C)))(elem + *(short *)((*(char **)(elem + 0x54)) + 0x38)); } while (0);
+                }
+                typedef void (*UpdateFn)(void *, f32, f32);
+                do { ((UpdateFn)(*(void **)((*(char **)((*(char **)(*(char **)(arg0 + 0x38) + i * 4)) + 0x54)) + 0x14)))((*(char **)(*(char **)(arg0 + 0x38) + i * 4)) + *(short *)((*(char **)((*(char **)(*(char **)(arg0 + 0x38) + i * 4)) + 0x54)) + 0x10), fparg0, fparg1); } while (0);
+                if ((*(int *)((*(char **)(*(char **)(arg0 + 0x38) + i * 4)) + 0x18) & 0x1000) && !(*(int *)(0x18 + arg0) & 0x400))
+                {
+                    *(f32 *)(arg0 + 0x30) -= *(f32 *)(*(char **)(0x1C + arg0) + 0xC);
+                    *(int *)((*(char **)(*(char **)(arg0 + 0x38) + i * 4)) + 0x18) &= (~0x1000);
+                    *(int *)(arg0 + 0x18) |= 0x600;
+                }
+                i += 1;
+            } while (i < *(u32 *)(arg0 + 0x34));
         }
         if (arg1 & 0x01F8E000)
         {
             char *s = *(char **)(arg0 + 0x20);
-            if (*(u8 *)(s + 0x15) != 0)
+            if (*(u8 *)((*(char **)(arg0 + 0x20)) + 0x15) != 0)
             {
-                SoundEffect *se = *(SoundEffect **)(arg0 + 0x28);
-                se->SetSoundId(*(int *)(s + (rand() % (int)*(u8 *)(s + 0x15)) * 4 + 0x9C));
+                SoundEffect *se;
+                se->SetSoundId(*(int *)((*(char **)(arg0 + 0x20)) + (rand() % (int)*(u8 *)(s + 0x15)) * 4 + 0x9C));
                 se->mField20 = ((f32)((rand() % 101) - 0x32) * 0.02f >= 0.0f) ? 1.25f : 0.75f;
                 se->field_0x1C = 1.0f - (f32)(rand() % 10001) * 0.00002f;
-                se->mPos00 = *(Vec3f *)(*(char **)(arg0 + 0x2C) + 0x30);
                 se->Start1419A0(0);
+                se = *(SoundEffect **)(arg0 + 0x28);
+                se->mPos00 = *(Vec3f *)(*(char **)(arg0 + 0x2C) + 0x30);
             }
         }
     }
     else
     {
-        *(f32 *)(arg0 + 0x30) = 0.0f;
+        for (int gone = 0; gone < 0; gone++) ;
         *(int *)(arg0 + 0x18) = (*(int *)(arg0 + 0x18) & ~0x40) | 1;
+        *(f32 *)(arg0 + 0x30) = 0.0f;
         func_0018C7E8(arg0);
     }
 }
@@ -983,19 +999,19 @@ void func_0018EC88(Emitter18EC88 *arg0, f32 dt)
         {
             arg0->mDone20 = 0;
             p->mVel0C += Vec3f_18EC88(0.0f, -9.8f, 0.0f) * dt;
+            p->mAge1C += dt / p->mLife18;
             p->mPos00 += p->mVel0C * dt;
             p->mPos00 += arg0->mAccel30 * dt;
-            p->mAge1C += dt / p->mLife18;
         }
         else if (arg0->mAccum18 >= 1.0f)
         {
-            arg0->mDone20 = 0;
             arg0->mAccum18 -= 1.0f;
             p->mPos00 = arg0->mPos24;
             p->mVel0C.x = arg0->mVel3C.x * 0.5f + 2.0f * ((f32)((rand() % 101) - 50) * 0.02f);
             p->mVel0C.y = arg0->mVel3C.y * 0.5f + 2.0f * ((f32)((rand() % 101) - 50) * 0.02f);
             p->mVel0C.z = arg0->mVel3C.z * 0.5f + 2.0f * ((f32)((rand() % 101) - 50) * 0.02f);
             p->mAge1C = 0.0f;
+            arg0->mDone20 = 0;
             p->mLife18 = arg0->mLifeMin10 + (f32)(rand() % 10001) * (arg0->mLifeRange14 * 0.0001f);
         }
     }
@@ -1159,30 +1175,39 @@ int func_00190D88(void *);
 void func_0018FAF0(char *arg0, int arg1)
 {
     UnkSub18FAF0 *s2 = &((UnkSub18FAF0 *)(arg0 + 0x80))[arg1];
+    while (1) { break; }
     if (s2->mField04 == 2 && s2->mField0C != 0 && strcmp(s2->mStr1900, "/") == 0 && func_00190D88(arg0) == 0)
     {
         char buf[128];
-        int found = -1;
-        int a = GetVideoModeField101509F0();
-        sprintf(buf, "%s%05d%s", a, GetVideoModeField0C1509C8(), arg0 + 4);
-        if (s2->mField0C != 0 && s2->mField04 == 2)
+        while (1)
         {
-            for (int i = 0; i < s2->mCount14; i++)
+            sprintf(buf, "%s%05d%s", (GetVideoModeField101509F0()), GetVideoModeField0C1509C8(), arg0 + 4);
+            break;
+        }
+        int found = -1;
+        do
+        {
+            if (s2->mField0C != 0 && s2->mField04 == 2)
             {
-                if (strcmp(s2->mNames60[i], buf) == 0)
+                for (int i = 0; i < s2->mCount14; i++)
                 {
-                    found = i;
-                    break;
+                    if (strcmp(s2->mNames60[i], buf) == 0)
+                    {
+                        found = i;
+                        break;
+                    }
                 }
             }
-        }
-        if (found < 0 && s2->mField08 > 2)
-        {
-            do { *(int *)(arg0 + 0x48) = arg1; } while (0);
-            *(int *)(arg0 + 0x30) = 5;
-            *(int *)(arg0 + 0x34) = 0;
-            *(int *)(arg0 + 0x3C) = 0;
-        }
+        } while (0);
+        do {
+            if (found < 0 && s2->mField08 > 2)
+            {
+                do { *(int *)(arg0 + 0x48) = arg1; } while (0);
+                *(int *)(arg0 + 0x30) = 5;
+                *(int *)(arg0 + 0x3C) = 0;
+                *(int *)(arg0 + 0x34) = 0;
+            }
+        } while (0);
     }
 }
 #endif
@@ -1374,55 +1399,60 @@ int PhysicsDestroy1F21A8(void *);
 // direct sums instead of the helpers, nested ifs, the permuter.
 void AI_AttackQuake_Slot2_0018C9E0(char *self, f32, f32 dt)
 {
+    f32 r2;
     UnkAttack18D308 *arg0 = (UnkAttack18D308 *)self;
     if (arg0->mFlags18 & 0x10)
     {
-        arg0->mTime24 += dt;
+        arg0->mTime24 += (dt);
         f32 r = arg0->mTime24 * arg0->mCfg2C->mSpeed10;
-        f32 r2 = r * r;
-        if (!(arg0->mFlags18 & 0x200))
+        r2 = r * r;
+        if (!(0x200 & arg0->mFlags18))
         {
-            UnkHits18D308 *hits = *(UnkHits18D308 **)(*(char **)(arg0->mPhysics30 + 0x1C) + 0x28);
-            if (hits != 0)
+            UnkHits18D308 *hits = *(UnkHits18D308 **)(*(char **)(0x1C + arg0->mPhysics30) + 0x28);
+            if (hits)
             {
-                for (u32 i = 0; i < (u32)(hits->mLast00 + 1); i++)
-                {
-                    char *obj = hits->mHits08[i].mObject04;
-                    if (obj != 0 && obj != arg0->mPhysics30)
+                u32 i = 0;
+                do {
+                    if (i < (u32)(1 + hits->mLast00))
                     {
-                        Vec3f d;
-                        Sub18D308(&d, arg0->mTarget3C, &arg0->mPos90);
-                        f32 inner = *(f32 *)((char *)arg0->mCfg2C + 0x28);
-                        arg0->mFlags18 &= ~0x1000;
-                        f32 d2 = LengthSq18D308(&d);
-                        f32 limit = r2 - inner * inner;
-                        if (d2 <= r2 && (limit >? 0.0f) < d2)
-                        {
-                            do
+                        do {
+                            char *obj = hits->mHits08[i].mObject04;
+                            if (obj && arg0->mPhysics30 != obj)
                             {
-                                if (*(int *)(obj + 0x88) & 0x10)
-                                    arg0->mFlags18 |= 0x1000;
-                            } while (0);
-                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(arg0->mPhysics30, obj, 0);
-                            func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(obj, arg0->mPhysics30, 0);
-                        }
+                                Vec3f d;
+                                Sub18D308(&d, arg0->mTarget3C, &arg0->mPos90);
+                                __typeof__((*(f32 *)((char *)arg0->mCfg2C + 0x28))) tmp1 = (*(f32 *)((char *)arg0->mCfg2C + 0x28));
+                                arg0->mFlags18 &= ~0x1000;
+                                __typeof__(*(f32 *)((char *)arg0->mCfg2C + 0x28)) tmp2 = *(f32 *)((char *)arg0->mCfg2C + 0x28);
+                                f32 limit = r2 - (tmp2) * tmp1;
+                                if ((LengthSq18D308(&d)) <= r2 && (limit >? 0.0f) < (LengthSq18D308(&d)))
+                                {
+                                    if (*(int *)(obj + 0x88) & 0x10)
+                                        arg0->mFlags18 |= 0x1000;
+                                    func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(arg0->mPhysics30, obj, 0);
+                                    func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(obj, arg0->mPhysics30, 0);
+                                }
+                            }
+                            i += 1;
+                        } while (i < (u32)(1 + hits->mLast00));
                     }
-                }
+                } while (0);
             }
         }
-        do
-        {
+        do {
             arg0->mRadius50 = MaxB18D308(arg0->mRadius50, sqrtf(r2));
         } while (0);
-        for (u8 i = 0; i < arg0->mCfg2C->mCount02; i++)
+        u8 i;
+        i = 0;
+        while (i < arg0->mCfg2C->mCount02)
         {
             func_00192820(arg0->mNodes58[i], dt);
-            do { arg0->mRadius50 >?= *(f32 *)(arg0->mNodes58[i] + 0xC); } while (0);
+            do { arg0->mRadius50 >?= *(f32 *)(0xC + arg0->mNodes58[i]); } while (0);
+            i++;
         }
         if (!(arg0->mFlags18 & 0x400))
         {
-            f32 maxr = *(f32 *)((char *)arg0->mCfg2C + 0x24);
-            if (r2 > maxr * maxr)
+            if (r2 > (*(f32 *)((char *)arg0->mCfg2C + 0x24)) * (*(f32 *)((char *)arg0->mCfg2C + 0x24)))
                 arg0->mFlags18 |= 0xE00;
         }
     }

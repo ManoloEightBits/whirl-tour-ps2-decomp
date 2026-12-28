@@ -698,25 +698,26 @@ int BoxNearPoint1D40C0(UnkObj1D40C0 *arg0, Vec3f_1D40C0 *arg1, f32 arg2)
 // 29/60 diffs: float register allocation & Vec3f diff scheduling
 void func_001D7710(char *arg0)
 {
-    Vec3f *v0 = (Vec3f *)(arg0 + 0x20);
-    Vec3f *v1 = (Vec3f *)(arg0 + 0x40);
-    f32 x = 1.0f / v0->x;
-    f32 y = 1.0f / v0->y;
-    f32 z = 1.0f / v0->z;
-    v1->x = x;
-    v1->z = z;
-    v1->y = y;
+    Vec3f *v0;
+    v0 = (Vec3f *)(arg0 + 0x20);
     Vec3f diff;
+    f32 x = 1.0f / v0->x;
+    f32 y;
+    f32 z = 1.0f / v0->z;
+    Vec3f *v1 = (Vec3f *)(arg0 + 0x40);
+    v1->x = x;
+    y = 1.0f / v0->y;
+    v1->y = y;
+    *(f32 *)(0x4C + arg0) = 1.0f / *(f32 *)(arg0 + 0x2C);
     diff.x = y - z;
-    *(f32 *)(arg0 + 0x4C) = 1.0f / *(f32 *)(arg0 + 0x2C);
-    f32 x0 = v1->x;
-    diff.y = z - x0;
-    diff.z = x0 - y;
-    if (diff.x * diff.x + diff.y * diff.y + diff.z * diff.z < (x0 * x0 + y * y + z * z) * 0.010000001f)
+    v1->z = z;
+    diff.y = z - (v1->x);
+    diff.z = (v1->x) - y;
+    if (diff.x * diff.x + diff.y * diff.y + diff.z * diff.z < ((((Vec3f *)(arg0 + 0x40))->x) * (v1->x) + y * z + y * z) * 0.010000001f)
         *(s64 *)arg0 = (*(s64 *)arg0 & ~0xC0LL) | 0x40LL;
     else
         *(s64 *)arg0 &= ~0xC0LL;
-    *(f32 *)(arg0 + 0x54) = 0.5f / *(f32 *)(arg0 + 4);
+    *(f32 *)(0x54 + arg0) = 0.5f / *(f32 *)(arg0 + 4);
 }
 #endif
 
@@ -892,7 +893,9 @@ f32 func_001D6F40(char *arg0, const void *arg1, const void *arg2)
     v.z = v.z * v.z * k[2];
     f32 d = *(f32 *)(arg0 + 0x4C);
     d += Length208178__8PhysVec3(&v);
-    return 1.0f / d;
+    do {
+        return 1.0f / d;
+    } while (0);
 }
 #endif
 
@@ -1214,29 +1217,31 @@ extern "C" void MatMul209708__FPvN20(const void *, const void *, void *);
 void func_001D4560(char *arg0, char *arg1, char *arg2, char *arg3, int arg4, int arg5, char *arg6, char *arg7)
 {
     VuMat from;
-    if (arg1 != 0)
+    if (arg1)
         GetObjectMatrixNow1F3EF8__FPvT0(arg1, &from);
     else
         MatSetIdentity2090B0(&from);
     VuMat to;
-    if (arg6 != 0)
+    { int gone = 0; do { } while (gone); }
+    if (arg6)
         GetObjectMatrixNow1F3EF8__FPvT0(arg6, &to);
     else
         MatSetIdentity2090B0(&to);
+    __typeof__(arg3) tmp1 = arg3;
     VuMat both;
     func_00206660__FPvN20(&to, &from, &both);
-    if (arg3 != 0 || arg2 != 0)
+    if (tmp1 || arg2)
     {
         *(char **)(arg0 + 0x50) = arg0 + 0x10;
-        if (arg3 == 0)
+        if (!tmp1)
             MatSetIdentity2090F0__FP12UnkObj2090F0(*(char **)(arg0 + 0x50));
-        else if (arg5 == 2 || arg4 == 2)
-            MatFromAxisColumns205EB0__FP9Mat206328PC10Quad206328i(*(char **)(arg0 + 0x50), arg3, 2);
+        else if (arg5 == 2 || 2 == arg4)
+            MatFromAxisColumns205EB0__FP9Mat206328PC10Quad206328i(*(char **)(arg0 + 0x50), tmp1, 2);
         else if (arg5 == 1 || arg4 == 1)
-            MatFromAxisColumns205EB0__FP9Mat206328PC10Quad206328i(*(char **)(arg0 + 0x50), arg3, 0);
+            MatFromAxisColumns205EB0__FP9Mat206328PC10Quad206328i(*(char **)(arg0 + 0x50), tmp1, 0);
         else
             MatSetIdentity2090F0__FP12UnkObj2090F0(*(char **)(arg0 + 0x50));
-        if (arg2 != 0)
+        if (arg2)
             VuCopy(arg0 + 0x40, arg2);
         else
             VuSetZero(arg0 + 0x40);
@@ -1244,23 +1249,26 @@ void func_001D4560(char *arg0, char *arg1, char *arg2, char *arg3, int arg4, int
     else
         *(char **)(arg0 + 0x50) = 0;
     *(int *)(arg0 + 0x90) = 0;
-    if (arg7 != 0)
+    __typeof__(arg4) tmp3 = arg4;
+    if (arg7)
     {
-        *(char **)(arg0 + 0xE0) = arg0 + 0xA0;
+        for (s8 gone = 0; gone < 0; gone++) ;
+        *(char **)(arg0 + 0xE0) = 0xA0 + arg0;
         VuMat out;
         MatMul209708__FPvN20(&both, *(char **)(arg0 + 0x50), &out);
         MatMul209708__FPvN20(&out, arg7, *(char **)(arg0 + 0xE0));
     }
     else
         *(char **)(arg0 + 0xE0) = 0;
-    *(char **)(arg0 + 4) = arg1;
+    *(char **)(4 + arg0) = arg1;
     *(char **)(arg0 + 0x94) = arg6;
-    *(int *)(arg0 + 0xF0) = !(arg4 < 1);
-    *(int *)(arg0 + 0xF4) = arg4 - 1 > 0;
-    *(int *)(arg0 + 0xF8) = arg4 - 2 > 0;
-    *(int *)(arg0 + 0xFC) = !(arg5 < 1);
-    *(int *)(arg0 + 0x100) = arg5 - 1 > 0;
-    *(int *)(arg0 + 0x104) = arg5 - 2 > 0;
+    *(int *)(arg0 + 0xF0) = !(tmp3 < 1);
+    *(int *)(arg0 + 0xF4) = tmp3 - 1 > 0;
+    *(int *)(arg0 + 0xF8) = tmp3 - 2 > 0;
+    __typeof__(arg5) tmp2 = arg5;
+    *(int *)(arg0 + 0xFC) = !(tmp2 < 1);
+    *(int *)(arg0 + 0x100) = tmp2 - 1 > 0;
+    *(int *)(arg0 + 0x104) = tmp2 - 2 > 0;
 }
 #endif
 

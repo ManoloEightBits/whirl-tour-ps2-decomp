@@ -1068,14 +1068,19 @@ extern char data_002ACA78[];
 // 0x00209F08: 11 of 25 differ: the game copies arg1 to $a3 first. Same code as 0x00209F70, which matches; tried it inline and with local copies.
 void *func_00209F08(UnkArena209F70B *arg0, int arg1)
 {
+    __typeof__(arg1) tmp2 = arg1;
     u8 *cur = (u8 *)arg0->mCur08;
-    u8 *next = (u8 *)((((u64)(cur + arg1) + 0x1F) & 0xFFFFFFE0ULL));
-    if (next < (u8 *)arg0->mEnd0C)
+    u8 *next = (u8 *)((((u64)(cur + tmp2) + 0x1F) & 0xFFFFFFE0ULL));
+    if (!(next < (u8 *)arg0->mEnd0C))
     {
         arg0->mCur08 = (u32)next;
+        __typeof__(Malloc20A2E8(arg0, tmp2)) tmp1 = Malloc20A2E8(arg0, tmp2);
+        return tmp1;
+    }
+    else
+    {
         return cur;
     }
-    return Malloc20A2E8(arg0, arg1);
 }
 #endif
 
@@ -1193,14 +1198,16 @@ void func_00209BC0(f32 *arg0, const void *arg1)
 {
     VuVec v;
     VuDotRows(arg0, arg1, &v);
-    f32 *pos = arg0 + 12;
+    f32 *pos = 12 + arg0;
     f32 z = pos[2], y = pos[1], x = pos[0];
     x += v.x;
     y += v.y;
     z += v.z;
     pos[0] = x;
     pos[1] = y;
-    pos[2] = z;
+    do {
+        pos[2] = z;
+    } while (0);
 }
 #endif
 
@@ -1880,35 +1887,47 @@ struct UnkHash20A4C8
 // Finds the least node of a slot again and carries it up the tree of winners, as far as `old` was the winner.
 extern "C" void RefreshBest20A4C8(void *hash, void *old, int slot)
 {
+    u32 level;
+    UnkNode20A4C8 *left;
     UnkHash20A4C8 *arg0 = (UnkHash20A4C8 *)hash;
     UnkNode20A4C8 *best = arg0->mFirst0C[slot];
-    if (best != 0)
+    if (best)
     {
-        for (UnkNode20A4C8 *node = best->mNext00; node != 0; node = node->mNext00)
+        for (UnkNode20A4C8 *node = best->mNext00; node; node = node->mNext00)
         {
             if (node->mValue04 < best->mValue04 || (node->mValue04 == best->mValue04 && node->mOrder08 < best->mOrder08))
                 best = node;
         }
     }
-    arg0->mBest08[slot] = best;
-    int i = slot + arg0->mSize00;
-    for (u32 level = arg0->mSize00 >> 1; level != 0; level >>= 1)
+    ((UnkHash20A4C8 *)hash)->mBest08[slot] = best;
+    __typeof__(arg0->mSize00) tmp1 = arg0->mSize00;
+    int i;
+    level = arg0->mSize00 >> 1;
+    for (u8 gone = 0; gone; gone = 0) ;
+    i = slot + tmp1;
+    __typeof__(i) tmp3 = i;
+    while (level)
     {
-        i >>= 1;
-        if (old != arg0->mTree04[i])
+        tmp3 >>= 1;
+        if (old != arg0->mTree04[tmp3])
             break;
         UnkNode20A4C8 **tree = arg0->mTree04;
-        UnkNode20A4C8 *left = tree[i * 2];
-        if (left == 0)
-            tree[i] = tree[i * 2 + 1];
+        __typeof__(tmp3) tmp2 = tmp3;
+        do {
+            left = tree[2 * tmp3];
+        } while (0);
+        if (!left)
+            tree[tmp2] = tree[((tmp2 * 2)) + 1];
         else
         {
-            UnkNode20A4C8 *right = tree[i * 2 + 1];
+            UnkNode20A4C8 *right = tree[tmp2 * 2 + 1];
             if (right == 0 || left->mValue04 < right->mValue04 || (left->mValue04 == right->mValue04 && left->mOrder08 < right->mOrder08))
-                tree[i] = left;
+                tree[tmp2] = left;
             else
-                tree[i] = tree[i * 2 + 1];
+                tree[tmp2] = tree[2 * tmp2 + 1];
         }
+        for (s8 gone = 0; gone < 0; gone++) ;
+        level >>= 1;
     }
 }
 #endif

@@ -388,10 +388,11 @@ void func_0022C3F8(void *arg0Void)
 // 50/56 diffs: find_fde binary search & func_0022C3F8 loop scheduling
 void *func_0022C538(u32 arg0)
 {
+    u32 lo;
     struct Fde22C538
     {
-        int a;
-        int b;
+        u32 a;
+        u8 b;
         u32 start;
         u32 len;
     };
@@ -399,37 +400,49 @@ void *func_0022C538(u32 arg0)
     {
         u32 start;
         u32 end;
-        int pad08;
+        s8 pad08;
         Fde22C538 **fdes;
         u32 count;
         Obj22C538 *next;
     };
-    for (Obj22C538 *s0 = (Obj22C538 *)data_002B4CF8; s0 != 0; s0 = s0->next)
     {
-        if (s0->start == 0)
-            func_0022C3F8(s0);
-        if (arg0 >= s0->start && arg0 < s0->end)
+        Obj22C538 *s0;
+        s0 = (Obj22C538 *)data_002B4CF8;
+again_16:
+        if (s0)
         {
-            u32 lo = 0;
-            u32 hi = s0->count;
-            while (lo < hi)
-            {
-                u32 mid = (lo + hi) >> 1;
-                Fde22C538 *f = s0->fdes[mid];
-                if (arg0 < f->start)
+            if (!s0->start)
+                func_0022C3F8(s0);
+            do {
+                if (arg0 >= s0->start && arg0 < s0->end)
                 {
-                    hi = mid;
+                    lo = 0;
+                    u32 hi = s0->count;
+                    do {
+                        while (hi > lo)
+                        {
+                            Fde22C538 *f;
+                            f = s0->fdes[((lo + hi) >> 1)];
+                            if (!(!(arg0 < f->start)))
+                            {
+                                hi = ((lo + hi) >> 1);
+                            }
+                            else if (arg0 >= f->start + f->len)
+                            {
+                                __typeof__(((hi + lo) >> 1)) tmp1 = ((hi + lo) >> 1);
+                                lo = 1 + tmp1;
+                            }
+                            else
+                            {
+                                return f;
+                            }
+                        }
+                    } while (0);
+                    return 0;
                 }
-                else if (arg0 >= f->start + f->len)
-                {
-                    lo = mid + 1;
-                }
-                else
-                {
-                    return f;
-                }
-            }
-            return 0;
+                s0 = s0->next;
+                goto again_16;
+            } while (0);
         }
     }
     return 0;
@@ -523,16 +536,19 @@ extern "C" void vfprintf(void *, const char *, s64 *);
 void func_0022FC78(const char *arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s64 arg5, s64 arg6, s64 arg7)
 {
     s64 sp[7];
-    sp[0] = arg1;
-    sp[1] = arg2;
+    { int gone = 0; do { } while (gone); }
+    __typeof__(arg5) tmp1 = arg5;
     sp[2] = arg3;
-    sp[3] = arg4;
-    sp[4] = arg5;
+    while (1) { break; }
+    *(void **)((char *)(*(void **)((char *)_impure_ptr + 8)) + 0x54) = _impure_ptr;
+    sp[1] = arg2;
     sp[5] = arg6;
     sp[6] = arg7;
-    void *out = *(void **)((char *)_impure_ptr + 8);
-    *(void **)((char *)out + 0x54) = _impure_ptr;
-    vfprintf(out, arg0, sp);
+    sp[4] = tmp1;
+    sp[3] = arg4;
+    do { } while (0);
+    sp[0] = arg1;
+    vfprintf((*(void **)((char *)_impure_ptr + 8)), arg0, sp);
 }
 #endif
 
@@ -544,40 +560,56 @@ extern "C" char *read_uleb128(void *, int *);
 // 0x0022CC08: still differs from the game.
 void *func_0022CC08(u32 arg0, void *arg1)
 {
+    int *cie;
     s8 *sp0;
-    int sp4;
-    int sp10;
-    u8 sp20[0x2F8];
-    int sp320;
-    u32 sp324;
-    void *fde = func_0022C538(arg0);
+    void *fde;
+    s32 ins;
+    u8 sp10;
+    u8 sp4;
+    char *p;
     u32 aug;
-    if (fde == 0 || (aug = func_0022C620(fde, &sp0)) == 0)
-        return 0;
-    memset(sp20, 0, 0x2F8);
+    u32 sp324;
+    u8 sp20[0x2F8];
+    fde = func_0022C538(arg0);
+    s32 sp320;
+    do {
+        if (!(fde) || !(aug = func_0022C620(fde, &sp0)))
+            return 0;
+    } while (0);
     *(u16 *)(sp20 + 0x29A) = (u16)sp10;
-    int *cie = (int *)((char *)fde - (*(int *)((char *)fde + 4) - 4));
-    char *cie_end = (char *)cie + *cie + 4;
-    *(int *)(sp20 + 4) = sp4;
-    char *p = (char *)fde + 0x10;
-    u32 cur = aug;
+    memset(sp20, 0, 0x2F8);
+    char *cie_end;
+    cie = (int *)((char *)fde - (*(int *)((char *)fde + 4) - 4));
+    cie_end = (char *)cie + *cie + 4;
+    *(int *)(4 + sp20) = sp4;
+    u32 cur;
     while (cur < (u32)cie_end)
         cur = func_0022C728(cur, sp20, &sp0, 0);
+    cur = aug;
+    __typeof__(cur) tmp1 = cur;
+    p = (char *)fde + 0x10;
     if (*sp0 == 'z')
         p = read_uleb128(p, &sp320) + sp320;
-    u32 pc = *(u32 *)((char *)fde + 8);
-    char *fde_end = (char *)fde + *(int *)fde + 4;
-    sp324 = pc;
-    if ((u32)p < (u32)fde_end && arg0 >= pc)
-    {
-        u32 ins = (u32)p;
-        do
-        {
-            ins = func_0022C728(ins, sp20, &sp0, &sp324);
-        } while (ins < (u32)fde_end && arg0 >= sp324);
-    }
-    memcpy(arg1, sp20, 0x2E0);
-    return arg1;
+    cie_end = (char *)fde + *(int *)fde + 4;
+    __typeof__(*(u32 *)((char *)fde + 8)) tmp2 = *(u32 *)((char *)fde + 8);
+    cur = tmp2;
+    do {
+        do {
+            do {
+                sp324 = tmp1;
+            } while (0);
+            if ((u32)p < (u32)cie_end && !(arg0 < cur))
+            {
+                ins = (u32)p;
+                do
+                {
+                    ins = func_0022C728(ins, sp20, &sp0, &sp324);
+                } while (ins < (u32)cie_end && !(sp324 > arg0));
+            }
+        } while (0);
+        memcpy(arg1, sp20, 0x2E0);
+        return arg1;
+    } while (0);
 }
 #endif
 

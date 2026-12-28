@@ -502,11 +502,14 @@ static inline void Recurse1F9700(UnkNode1F9700 *n, UnkSp1F9700 *sp, int arg2)
 // 0x001F9700: still differs from the game.
 void func_001F9700(UnkObj1F9700 *arg0, UnkArg1F9700_1 *arg1, int arg2)
 {
+    __typeof__(arg1) tmp2 = arg1;
     UnkSp1F9700 sp;
-    sp.f4 = arg1->mFieldB0;
-    sp.f0 = arg1->mFieldAC;
-    sp.p8 = arg1;
+    sp.f4 = tmp2->mFieldB0;
+    __typeof__(arg1) tmp1 = arg1;
+    sp.f0 = tmp2->mFieldAC;
     Recurse1F9700(arg0->mHead14, &sp, arg2);
+    for (s8 gone = 0; gone < 1; gone++) ;
+    sp.p8 = tmp1;
 }
 #endif
 
@@ -1172,8 +1175,8 @@ extern "C" void func_001F9260(void *arg0, void *arg1, int arg2)
     int fast = 0;
     for (int i = unit->mCores0C.len() - 1; i > 0; i--)
         fast |= Step1F9260((char *)unit->mCores0C.at(i), &now);
-    fast |= Step1F9260((char *)unit->mCores0C.at(0), &now);
     int due;
+    fast |= Step1F9260((char *)unit->mCores0C.at(0), &now);
     if (fast < 0)
     {
         unit->mFlags00 = (int)(*(int *)&unit->mFlags00 & ~0xC00) | 0x400;
@@ -1193,9 +1196,8 @@ extern "C" void func_001F9260(void *arg0, void *arg1, int arg2)
     for (int i = count - 1; i >= 0; i--)
     {
         char **entry = (char **)unit->mControllers1C.at(i);
-        char *object = *entry;
-        Vt1F9260 *vt = *(Vt1F9260 **)object;
-        vt[5].fn(object + vt[5].delta, event, entry + 1);
+        (*(Vt1F9260 **)(*entry))[5].fn((*entry) + (*(Vt1F9260 **)(*entry))[5].delta, event, entry + 1);
+        { int gone = 0; while (gone) gone = 0; }
     }
     for (int i = unit->mCores0C.len() - 1; i >= 0; i--)
         ((List1F9260 *)arg2)->add(unit->mCores0C.at(i));
@@ -1204,7 +1206,7 @@ extern "C" void func_001F9260(void *arg0, void *arg1, int arg2)
     for (int i = unit->mCores0C.len() - 1; i >= 0; i--)
     {
         Core1F9260 *core = (Core1F9260 *)unit->mCores0C.at(i);
-        for (int j = core->mObjects5C.len() - 1; j >= 0; j--)
+        for (s32 j = core->mObjects5C.len() - 1; j >= 0; j--)
             func_001F3AA8__FPc(core->mObjects5C.at(j));
     }
     if ((unit->mFlags00 >> 8) & 3)

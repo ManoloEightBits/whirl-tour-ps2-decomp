@@ -753,18 +753,20 @@ void UnkObj1BB3E0::SortArray1BB3E0(int arg1)
 // 0x001BB4A0: register/stack ordering on hdr/ver and mCount08*mField00.
 int func_001BB4A0(UnkObj1BB4A0 *arg0, int arg1)
 {
-    if (arg0->mCount08 != 0)
+    if (0 != arg0->mCount08)
     {
         int fd = FileCreate1BFEE0(arg1);
-        if (fd != 0)
+        if (fd)
         {
-            int hdr = 0x64617073;
+            s32 hdr = 0x64617073;
             int ver = 0x10000;
-            ReadFileFlushed1C00F8(fd, &hdr, 4);
-            ReadFileFlushed1C00F8(fd, &ver, 4);
-            ReadFileFlushed1C00F8(fd, &arg0->mCount08, 4);
+            do {
+                ReadFileFlushed1C00F8(fd, &hdr, 4);
+                ReadFileFlushed1C00F8(fd, &ver, 4);
+                ReadFileFlushed1C00F8(fd, &arg0->mCount08, 4);
+            } while (0);
             do { ReadFileFlushed1C00F8(fd, &arg0->mField00, 4); } while (0);
-            ReadFileFlushed1C00F8(fd, arg0->mCount08 > 0 ? arg0->mData0C : 0, arg0->mField00 * arg0->mCount08);
+            ReadFileFlushed1C00F8(fd, !(0 >= arg0->mCount08) ? arg0->mData0C : 0, arg0->mField00 * arg0->mCount08);
             FileClose1BFFA0(fd);
             return 0;
         }
@@ -777,43 +779,45 @@ int func_001BB4A0(UnkObj1BB4A0 *arg0, int arg1)
 // 64/130 diffs (register allocation for extern data_0027B5xx globals)
 int func_001BB570(const char *arg0, const char *arg1)
 {
-    if (data_0027B530 == 0)
+    if (0 == data_0027B530)
     {
         do { data_0027B528 = 0; } while (0);
-        data_0027B530 = MemAlloc1BD958(0x50);
-        if (data_0027B530 != 0)
+        do {
+            data_0027B530 = MemAlloc1BD958(0x50);
+        } while (0);
+        if (data_0027B530)
         {
-            data_0027B52C = 0xA;
             data_0027B538[0] = 0;
-            data_0027B5B8[0] = 0;
+            data_0027B52C = 0xA;
             data_0027B638[0] = 0;
+            data_0027B5B8[0] = 0;
         }
     }
     int ok = 1;
     if (data_0027B528 >= data_0027B52C)
     {
-        int grownOk = 0;
         void *grown = MemAlloc1BD958(data_0027B52C * 0x10);
-        if (grown != 0)
+        int grownOk = 0;
+        if (grown)
         {
             grownOk = 1;
             memcpy(grown, data_0027B530, data_0027B528 * 8);
             MemFree1BD978(data_0027B530);
             data_0027B530 = grown;
-            data_0027B52C *= 2;
+            data_0027B52C *= (2);
         }
         ok = grownOk;
     }
     if (ok != 0)
     {
-        int ret = 0;
+        ok = 0;
         int len0 = strlen(arg0);
         int len1 = strlen(arg1);
-        char *s0 = (char *)MemAlloc1BD958(len0 + 2);
+        char *s0 = (char *)MemAlloc1BD958(2 + len0);
         char *s1 = (char *)MemAlloc1BD958(len1 + 2);
         if (s0 != 0)
         {
-            if (s1 != 0)
+            if (0 != s1)
             {
                 strcpy(s0, arg0);
                 strcpy(s1, arg1);
@@ -821,21 +825,19 @@ int func_001BB570(const char *arg0, const char *arg1)
                 strlwr(s1);
                 if (arg0[len0 - 1] != ':')
                     StrCat151D70(s0, ":");
-                char last = arg1[len1 - 1];
-                if (last != '/' && last != '\\')
+                if ((arg1[len1 - 1]) != '/' && (arg1[len1 - 1]) != '\\')
                     StrCat151D70(s1, "/");
-                ret = 1;
-                Entry27B530 *entries = (Entry27B530 *)data_0027B530;
-                entries[data_0027B528].mVal = s1;
-                entries[data_0027B528].mKey = s0;
+                ok = 1;
+                ((Entry27B530 *)data_0027B530)[data_0027B528].mVal = s1;
+                ((Entry27B530 *)data_0027B530)[data_0027B528].mKey = s0;
                 data_0027B528++;
-                return ret;
+                return ok;
             }
             MemFree1BD978(s0);
         }
         if (s1 != 0)
             MemFree1BD978(s1);
-        ok = ret;
+        ok = ok;
     }
     return ok;
 }
@@ -933,16 +935,15 @@ int func_001BB570(const char *, const char *); // 0x001BB570
 // 0x001BBD10: still differs from the game.
 void func_001BBD10(const char *arg0, const char *arg1)
 {
-    if (data_0027B530 == 0)
+    if (!data_0027B530)
     {
         data_0027B528 = 0;
         data_0027B530 = MemAlloc1BD958(0x50);
         if (data_0027B530 != 0)
         {
             data_0027B538[0] = 0;
+            data_0027B638[0] = data_0027B5B8[0] = 0;
             data_0027B52C = 0xA;
-            data_0027B5B8[0] = 0;
-            data_0027B638[0] = 0;
         }
     }
     do { func_001BB778(arg0); } while (0);
@@ -961,41 +962,52 @@ void MemFree1BD978(void *); // 0x001BD978
 // parameter is passed on to FileOpen1BFF40 (found by callee_sigs.py).
 void *LoadSpadFile1BAF30(const char *path)
 {
-    int sp0;
+    int fd;
     int sp4;
-    int sp8;
+    DynArray1BB0D0 *arr;
+    int sp0;
     int spC;
-    DynArray1BB0D0 *arr = 0;
-    int fd = FileOpen1BFF40(path);
-    if (fd != 0)
+    s32 newCap;
+    arr = 0;
+    fd = FileOpen1BFF40(path);
+    int sp8;
+    if (fd)
     {
-        FileRead1C0088(fd, &sp0, 4);
+        __typeof__(FileRead1C0088(fd, &sp0, 4)) tmp5 = FileRead1C0088(fd, &sp0, 4);
+        tmp5;
         FileRead1C0088(fd, &sp4, 4);
-        if (sp0 == 0x64617073 && sp4 <= 0x10000)
+        if (!(sp0 != 0x64617073) && sp4 <= 0x10000)
         {
             do { FileRead1C0088(fd, &sp8, 4); } while (0);
             FileRead1C0088(fd, &spC, 4);
-            arr = (DynArray1BB0D0 *)MemAlloc1BD958(0x10);
-            if (arr != 0)
+            __typeof__(MemAlloc1BD958(0x10)) tmp1 = MemAlloc1BD958(0x10);
+            if (arr)
             {
-                arr->mStride00 = spC;
-                arr->mCapacity04 = 0;
-                arr->mCount08 = 0;
+                arr->mCapacity04 = arr->mCount08 = 0;
+                for (u8 gone = 0; gone < 1; gone++) ;
                 arr->mData0C = 0;
+                arr->mStride00 = spC;
             }
-            if (arr != 0)
+            arr = (DynArray1BB0D0 *)tmp1;
+            if (arr)
             {
-                int newCap = arr->mCapacity04 + sp8;
-                void *newData = func_001BD558(newCap * arr->mStride00, 4);
-                if (newData != 0)
+                __typeof__(sp8) tmp2 = sp8;
+                newCap = tmp2 + arr->mCapacity04;
+                __typeof__(func_001BD558(newCap * arr->mStride00, 4)) tmp4 = func_001BD558(newCap * arr->mStride00, 4);
+                if ((tmp4))
                 {
-                    if (arr->mData0C != 0)
+                    if (arr->mData0C)
                     {
-                        memcpy(newData, arr->mData0C, arr->mCount08 * arr->mStride00);
+                        memcpy((tmp4), arr->mData0C, arr->mCount08 * arr->mStride00);
                         MemFree1BD978(arr->mData0C);
                     }
-                    arr->mData0C = newData;
-                    do { arr->mCapacity04 = newCap; } while (0);
+                    arr->mData0C = (tmp4);
+                    do {
+                        __typeof__(newCap) tmp3 = newCap;
+                        do {
+                            do { arr->mCapacity04 = tmp3; } while (0);
+                        } while (0);
+                    } while (0);
                 }
                 arr->mCount08 = sp8;
                 FileRead1C0088(fd, arr->mData0C, sp8 * spC);
@@ -1226,37 +1238,46 @@ void func_001BBF28(Pad1BBF28 *arg0, int arg1, f32 *arg2, u8 *arg3, int arg4, f32
 // 38/59 diffs: loop pointer hoisting (mAxes5C base) and float regalloc
 void func_001BC1C0(Pad1BBF28 *arg0)
 {
+    int k;
     arg0->mRepeatDelay0C = 4.0f / 30.0f;
+    u32 i;
+    f32 *p;
+    i = 0;
     do { arg0->mRepeatTimer10 = 8.0f / 30.0f; } while (0);
-    arg0->mFlags04 = 0;
-    arg0->mPrevButtons14 = 0;
-    arg0->mButtons18 = 0;
-    arg0->mPressed1C = 0;
-    arg0->mRepeat20 = 0;
-    arg0->mHistOr24 = 0;
+    arg0->mPrevButtons14 = arg0->mFlags04 = 0;
+    arg0->mPressed1C = arg0->mButtons18 = 0;
+    arg0->mHistOr24 = arg0->mRepeat20 = 0;
     do { *(int *)((char *)arg0 + 0xB4) = 0; } while (0);
-    arg0->mHistIdx90 = 0;
-    for (u32 i = 0; i < 6; i++)
+    if (!(i > 5))
     {
-        arg0->mHist94[i] = 0;
+        do {
+            arg0->mHist94[i] = 0;
+            i += 1;
+        } while (!(i > 5));
     }
-    for (int i = 0xB; i >= 0; i--)
+    arg0->mHistIdx90 = 0;
+    for (s32 i = 0xB; i >= 0; i--)
     {
         arg0->mArr2C[i] = 0.0f;
     }
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; !(i > 1); i++)
     {
         for (int j = 0; j < 2; j++)
         {
-            f32 *p = &arg0->mAxes5C[i][j].prev;
-            for (int k = 2; k >= 0; k--)
+            p = &arg0->mAxes5C[i][j].prev;
+            k = 2;
+            if (0 <= k)
             {
-                p[k] = 0.0f;
+                do { } while (0);
+                do {
+                    p[k] = 0.0f;
+                    k -= (((1)));
+                } while (k >= 0);
             }
         }
     }
-    *(int *)((char *)arg0 + 0xB0) = 0;
     arg0->mTimerAC = 0.0f;
+    *(int *)((char *)arg0 + 0xB0) = 0;
 }
 #endif
 
@@ -1406,9 +1427,8 @@ struct UnkEntry1B9278
 void func_001B9278(void *arg0Void, UnkEntry1B9278 *arg1)
 {
     char *arg0 = (char *)arg0Void;
-    u16 v1 = *(u16 *)(arg0 + 2);
-    *(u16 *)(arg0 + 2) = v1 + 1;
-    UnkEntry1B9278 *v0 = (UnkEntry1B9278 *)(arg0 + v1 * 0x50 + 0x10);
+    *(u16 *)(arg0 + 2) = (*(u16 *)(arg0 + 2)) + 1;
+    UnkEntry1B9278 *v0 = (UnkEntry1B9278 *)(arg0 + (*(u16 *)(arg0 + 2)) * 0x50 + 0x10);
     *v0 = *arg1;
 }
 #endif
@@ -2046,11 +2066,13 @@ void UpdateAnim1B8408(UnkModel1B8408 *arg0, f32 dt, f32 speed)
         play->Start(clip, flags, loops, rate, f14, f18);
         ClearBuffer1B6F00__12UnkObj1B6F00(arg0->mPlay0C.mPose00);
         arg0->mBlend08 = 0.0f;
-        arg0->mFlags00 &= ~0xB;
-        if (flags & 0x100)
-            do { arg0->mFlags00 |= 4; } while (0);
-        else
-            arg0->mFlags00 &= ~4;
+        do {
+            arg0->mFlags00 &= ~0xB;
+            if (flags & 0x100)
+                do { arg0->mFlags00 |= 4; } while (0);
+            else
+                arg0->mFlags00 &= ~4;
+        } while (0);
     }
     arg0->mBlend08 = (arg0->mBlend08 + arg0->mPlay0C.mField14 * dt) <? 1.0f;
     if (arg0->mPlay0C.mLast24 != arg0->mPlay0C.mTime20)
@@ -2201,8 +2223,8 @@ struct UnkStream1B9F60
 void RunThroughScratchpad1B9F60(UnkStream1B9F60 *arg0, int target)
 {
     int chunk = arg0->mChunk50;
-    int inQuads = arg0->mInQuads4C;
-    int outQuads = arg0->mOutQuads54;
+    s32 inQuads = arg0->mInQuads4C;
+    __typeof__(arg0->mOutQuads54) tmp1 = arg0->mOutQuads54;
     int next = 0x2000;
     int spare = 0x1000;
     int current = 0;
@@ -2212,7 +2234,7 @@ void RunThroughScratchpad1B9F60(UnkStream1B9F60 *arg0, int target)
         do
         {
         } while (D8_CHCR_1B9F60 & 0x100);
-    } while (D9_CHCR_1B9F60 & 0x100);
+    } while (0x100 & D9_CHCR_1B9F60);
     D8_MADR_1B9F60 = target;
     D9_MADR_1B9F60 = arg0->mSource68;
     D9_QWC_1B9F60 = inQuads;
@@ -2222,29 +2244,32 @@ void RunThroughScratchpad1B9F60(UnkStream1B9F60 *arg0, int target)
     left -= chunk;
     do
     {
-    } while (D9_CHCR_1B9F60 & 0x100);
+    } while (0x100 & D9_CHCR_1B9F60);
     D9_QWC_1B9F60 = inQuads;
     D9_SADR_1B9F60 = 0x1000;
     D9_CHCR_1B9F60 = 0x100;
     asm("sync");
     arg0->mWork5C(0x70000000, chunk);
     left -= chunk;
-    while (chunk < left)
+    while (!(chunk >= left))
     {
         do
         {
             do
             {
-            } while (D8_CHCR_1B9F60 & 0x100);
+            } while (0x100 & D8_CHCR_1B9F60);
         } while (D9_CHCR_1B9F60 & 0x100);
-        D8_QWC_1B9F60 = outQuads;
+        D8_QWC_1B9F60 = (tmp1);
         D8_SADR_1B9F60 = current;
         D9_SADR_1B9F60 = next;
         D9_QWC_1B9F60 = inQuads;
+        do
+        {
+            D9_CHCR_1B9F60 = 0x100;
+        } while (0);
         D8_CHCR_1B9F60 = 0x100;
-        D9_CHCR_1B9F60 = 0x100;
         asm("sync");
-        left -= chunk;
+        left -= (chunk);
         int done = current;
         current = spare;
         spare = next;
@@ -2256,9 +2281,9 @@ void RunThroughScratchpad1B9F60(UnkStream1B9F60 *arg0, int target)
     {
         do
         {
-        } while (D8_CHCR_1B9F60 & 0x100);
+        } while (0x100 & D8_CHCR_1B9F60);
     } while (D9_CHCR_1B9F60 & 0x100);
-    D8_QWC_1B9F60 = outQuads;
+    D8_QWC_1B9F60 = (tmp1);
     D8_SADR_1B9F60 = current;
     D9_SADR_1B9F60 = next;
     D9_QWC_1B9F60 = inQuads;
@@ -2267,7 +2292,7 @@ void RunThroughScratchpad1B9F60(UnkStream1B9F60 *arg0, int target)
     asm("sync");
     current = spare;
     arg0->mWork5C(current | 0x70000000, chunk);
-    D8_QWC_1B9F60 = outQuads;
+    D8_QWC_1B9F60 = (tmp1);
     D8_SADR_1B9F60 = current;
     D8_CHCR_1B9F60 = 0x100;
     asm("sync");

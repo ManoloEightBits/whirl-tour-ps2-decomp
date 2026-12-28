@@ -831,11 +831,15 @@ int func_00243880(int *file, const char *path)
         if ((data_002B8CC0.mPath24[i] = path[i]) == 0)
             break;
     }
-    if (i == 0x100)
-        data_002B8CC0.mPath24[0xFF] = 0;
-    data_002B8CC0.mSelf124 = &data_002B8CC0;
-    if (data_0027E310 > 0)
-        ((void (*)(const char *, char *))func_0023B2A0)("ee call cmd search %s\n", data_002B8CC0.mPath24);
+    while (1)
+    {
+        if (i == 0x100)
+            data_002B8CC0.mPath24[0xFF] = 0;
+        data_002B8CC0.mSelf124 = &data_002B8CC0;
+        if (data_0027E310 > 0)
+            ((void (*)(const char *, char *))func_0023B2A0)("ee call cmd search %s\n", data_002B8CC0.mPath24);
+        break;
+    }
     sceSifWriteBackDCache(&data_002B8CC0, 0x128);
     if (sceSifCallRpc(data_002B8E40, 0, 0, &data_002B8CC0, 0x128, &data_002B8E00, 4, 0, 0) < 0)
     {
@@ -1013,16 +1017,17 @@ int SendSifCmd2414B0(int arg0, int arg1, void *arg2, int arg3, void *arg4, int a
     DmaDesc2414B0 sp[4];
     if ((u32)(arg3 - 0x10) >= 0x61U)
         return 0;
-    int n = 0;
+    sp[(0)].mSrc00 = arg2;
+    __typeof__((0)) tmp2 = (0);
     if (arg6 > 0)
     {
-        *(int *)((char *)arg2 + 4) = arg5;
-        n = 1;
+        tmp2 = 1;
         sp[0].mSrc00 = arg4;
         *(int *)arg2 |= arg6 << 8;
-        sp[0].mDst04 = arg5;
+        __typeof__(arg5) tmp1 = arg5;
+        sp[0].mDst04 = tmp1;
         sp[0].mSize08 = arg6;
-        sp[0].mAttr0C = 0;
+        *(int *)((char *)arg2 + 4) = arg5;
         if (arg1 & 4)
             sceSifWriteBackDCache(arg4, arg6);
     }
@@ -1030,18 +1035,18 @@ int SendSifCmd2414B0(int arg0, int arg1, void *arg2, int arg3, void *arg4, int a
     {
         *(int *)((char *)arg2 + 4) = 0;
         *(int *)arg2 = *(int *)arg2;
+        sp[0].mAttr0C = 0;
     }
-    sp[n].mSrc00 = arg2;
-    sp[n].mDst04 = data_002B8AA0;
-    sp[n].mSize08 = arg3;
+    sp[tmp2].mDst04 = data_002B8AA0;
     *(int *)((char *)arg2 + 8) = arg0;
+    sp[tmp2].mSize08 = arg3;
     *(u8 *)arg2 = (u8)arg3;
-    sp[n].mAttr0C = 0x44;
-    n++;
+    sp[tmp2].mAttr0C = 0x44;
     sceSifWriteBackDCache(arg2, arg3);
+    tmp2 += 1;
     if (arg1 & 1)
-        return func_00239D30(sp, n);
-    return sceSifSetDma(sp, n);
+        return func_00239D30(sp, tmp2);
+    return sceSifSetDma(sp, tmp2);
 }
 #endif
 

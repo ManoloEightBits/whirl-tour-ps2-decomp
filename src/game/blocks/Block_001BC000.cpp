@@ -1919,22 +1919,22 @@ struct Chunk1BE758
 // passed on to FileOpen1BFF40 (found by callee_sigs.py).
 void *func_001BE758(const char *path)
 {
+    int var_fp;
     char spFF[0x50FF];
     Chunk1BE758 chunks[3];
     void *var_s7 = 0;
     int fd = FileOpen1BFF40(path);
-    if (fd != 0)
+    if (fd)
     {
         char *s4 = (char *)(((u32)spFF + 0xFF) & 0xFFFFFF00);
         int readLen = FileRead1C0088(fd, (int)s4, 0x5000);
         if (readLen >= 0x15)
         {
-            int fp = *(int *)(s4 + 4);
+            int fp = *(int *)(4 + s4);
             char *a1 = s4 + 0x14;
-            int s2 = *(int *)(s4 + 8);
-            int sp5154 = *(int *)(s4 + 0xC);
             int s1 = 0;
-            int s6 = *(int *)(s4 + 0x10);
+            fp = *(int *)(s4 + 8);
+            int s6 = *(int *)(0x10 + s4);
             int sp5158 = 5;
             if (fp > 0x10001)
             {
@@ -1942,110 +1942,114 @@ void *func_001BE758(const char *path)
                 sp5158 = 6;
                 a1 = s4 + 0x18;
             }
-            int s3 = readLen - (a1 - s4);
+            readLen = readLen - (a1 - s4);
             char *s5 = a1;
-            if (*(int *)(s4 + 0) == 0x76617073 && fp <= 0x10002 && s2 != 0 && s6 != 0)
+            if (*(int *)(s4 + 0) == 0x76617073 && fp <= 0x10002 && !(fp == 0) && s6 != 0)
             {
                 char *v0_3 = (char *)MemAlloc1BD958(0x28);
-                var_s7 = v0_3;
-                if (v0_3 != 0)
+                for (int gone = 0; gone < 0; gone++) ;
+                if (!(!v0_3))
                 {
-                    *(int *)(v0_3 + 0x00) = 0;
+                    *(void **)(0x1C + v0_3) = 0;
                     *(int *)(v0_3 + 0x04) = 0;
                     *(int *)(v0_3 + 0x08) = 0;
-                    *(int *)(v0_3 + 0x0C) = 0;
-                    *(int *)(v0_3 + 0x10) = 0;
+                    *(int *)(v0_3 + 0x10) = *(int *)(v0_3 + 0x0C) = 0;
                     *(int *)(v0_3 + 0x14) = 0;
-                    *(void **)(v0_3 + 0x1C) = 0;
-                    *(int *)(v0_3 + 0x18) = sp5154;
+                    *(int *)(v0_3 + 0x18) = (*(int *)(s4 + 0xC));
+                    *(int *)(0x00 + v0_3) = 0;
                     *(void **)(v0_3 + 0x20) = 0;
-                    *(void **)(v0_3 + 0x24) = 0;
+                    *(void **)(0x24 + v0_3) = 0;
                 }
-                if (var_s7 != 0)
-                {
-                    *(int *)(v0_3 + 0x00) = s1;
-                    int s1b = s2 * 0xC;
-                    *(int *)(v0_3 + 0x08) = s2;
-                    *(int *)(v0_3 + 0x0C) = s2;
-                    void *v0_4 = MemAlloc1BD958(s1b);
-                    *(int *)(v0_3 + 0x10) = s6;
-                    *(int *)(v0_3 + 0x14) = s6;
-                    *(void **)(v0_3 + 0x1C) = v0_4;
-                    char *v0_5 = (char *)func_001BD558(s6, sp5154);
-                    *(void **)(v0_3 + 0x20) = v0_5;
-                    *(void **)(v0_3 + 0x24) = v0_5 + s6;
-                    if (*(void **)(v0_3 + 0x1C) != 0 && v0_5 != 0)
+                var_s7 = v0_3;
+                do {
+                    if (var_s7 != 0)
                     {
-                        chunks[0].size = s1b;
-                        int var_fp = 1;
-                        chunks[0].ptr = *(void **)(v0_3 + 0x1C);
-                        if (fp > 0x10000)
+                        *(int *)(v0_3 + 0x00) = s1;
+                        *(int *)(v0_3 + 0x08) = fp;
+                        *(int *)(v0_3 + 0x0C) = fp;
+                        void *v0_4 = MemAlloc1BD958((0xC * fp));
+                        *(int *)(v0_3 + 0x10) = s6;
+                        *(int *)(v0_3 + 0x14) = s6;
+                        __typeof__((*(int *)(s4 + 0xC))) tmp1 = (*(int *)(s4 + 0xC));
+                        *(void **)(v0_3 + 0x1C) = v0_4;
+                        char *v0_5 = (char *)func_001BD558(s6, tmp1);
+                        *(void **)(v0_3 + 0x20) = v0_5;
+                        *(void **)(v0_3 + 0x24) = v0_5 + s6;
+                        if (*(void **)(v0_3 + 0x1C) && 0 != v0_5)
                         {
-                            int ta1 = s1b + sp5158 * 4;
-                            int tv1 = 1 << sp5154;
-                            int tv0_6 = (ta1 - 1 + tv1) & -tv1;
-                            if (ta1 < tv0_6)
+                            var_fp = 1;
+                            chunks[0].size = (0xC * fp);
+                            chunks[0].ptr = *(void **)(v0_3 + 0x1C);
+                            if (fp > 0x10000)
                             {
-                                var_fp = 2;
-                                chunks[1].size = tv0_6 - ta1;
-                                chunks[1].ptr = *(void **)(v0_3 + 0x20);
-                            }
-                        }
-                        chunks[var_fp].size = s6;
-                        chunks[var_fp].ptr = *(void **)(v0_3 + 0x20);
-                        u32 n = var_fp + 1;
-                        for (u32 i = 0; i < n; i++)
-                        {
-                            int cs = chunks[i].size;
-                            char *cp = (char *)chunks[i].ptr;
-                            while (cs != 0)
-                            {
-                                int take = (s3 < cs) ? s3 : cs;
-                                memcpy(cp, s5, take);
-                                cs -= take;
-                                s5 += take;
-                                s3 -= take;
-                                cp += take;
-                                if (s3 == 0 && cs != 0)
+                                int ta1 = (fp * 0xC) + (sp5158 << 2);
+                                int tv0_6 = (ta1 - 1 + (1 << (*(int *)(s4 + 0xC)))) & -(1 << (*(int *)(s4 + 0xC)));
+                                if (!(ta1 >= tv0_6))
                                 {
-                                    s5 = s4;
-                                    s3 = FileRead1C0088(fd, (int)s4, 0x5000);
+                                    var_fp = 2;
+                                    chunks[1].size = tv0_6 - ta1;
+                                    chunks[1].ptr = *(void **)(v0_3 + 0x20);
                                 }
                             }
-                        }
-                    }
-                    else
-                    {
-                        int flags = *(int *)(v0_3 + 0x04);
-                        if (flags & 1)
-                        {
-                            if (flags & 2)
+                            chunks[var_fp].size = s6;
+                            u32 n = var_fp + 1;
+                            chunks[var_fp].ptr = *(void **)(v0_3 + 0x20);
+                            for (u32 i = 0; i < n; i++)
                             {
-                                MemFree1BD978(*(void **)(v0_3 + 0x24));
+                                int cs = chunks[i].size;
+                                char *cp = (char *)chunks[i].ptr;
+                                while (cs != 0)
+                                {
+                                    int take = (readLen < cs) ? readLen : cs;
+                                    memcpy(cp, s5, take);
+                                    cs = cs - (take);
+                                    for (int gone = 0; gone; gone = 0) ;
+                                    do { } while (0);
+                                    s5 += (take);
+                                    readLen -= (take);
+                                    cp += take;
+                                    if (readLen == 0 && cs != 0)
+                                    {
+                                        readLen = FileRead1C0088(fd, (int)s4, 0x5000);
+                                        s5 = s4;
+                                    }
+                                }
                             }
                         }
                         else
                         {
-                            if (*(void **)(v0_3 + 0x20) != 0)
+                            if ((*(int *)(v0_3 + 0x04)) & 1)
                             {
-                                MemFree1BD978(*(void **)(v0_3 + 0x20));
+                                if ((*(int *)(v0_3 + 0x04)) & 2)
+                                {
+                                    MemFree1BD978(*(void **)(v0_3 + 0x24));
+                                }
                             }
-                            if (*(void **)(v0_3 + 0x1C) != 0)
+                            else
                             {
-                                MemFree1BD978(*(void **)(v0_3 + 0x1C));
+                                if (*(void **)(v0_3 + 0x20) != 0)
+                                {
+                                    MemFree1BD978(*(void **)(v0_3 + 0x20));
+                                }
+                                if (*(void **)(v0_3 + 0x1C) != 0)
+                                {
+                                    MemFree1BD978(*(void **)(v0_3 + 0x1C));
+                                }
                             }
+                            *(void **)(v0_3 + 0x20) = 0;
+                            *(void **)(v0_3 + 0x24) = 0;
+                            do {
+                                var_s7 = 0;
+                                do { *(int *)(v0_3 + 0x08) = 0; } while (0);
+                            } while (0);
+                            *(int *)(v0_3 + 0x0C) = 0;
+                            *(int *)(v0_3 + 0x10) = 0;
+                            *(int *)(v0_3 + 0x14) = 0;
+                            *(void **)(v0_3 + 0x1C) = 0;
+                            MemFree1BD978(v0_3);
                         }
-                        *(void **)(v0_3 + 0x20) = 0;
-                        *(void **)(v0_3 + 0x24) = 0;
-                        var_s7 = 0;
-                        do { *(int *)(v0_3 + 0x08) = 0; } while (0);
-                        *(int *)(v0_3 + 0x0C) = 0;
-                        *(int *)(v0_3 + 0x10) = 0;
-                        *(int *)(v0_3 + 0x14) = 0;
-                        *(void **)(v0_3 + 0x1C) = 0;
-                        MemFree1BD978(v0_3);
                     }
-                }
+                } while (0);
             }
         }
         FileClose1BFFA0(fd);
@@ -2193,29 +2197,41 @@ int GrowData1BF448(void *arg0Void, int arg1)
 #ifdef NON_MATCHING
 int func_001BEDF8(void *arg0Void, int *arg1, int arg2, int *arg3)
 {
-    char *arg0 = (char *)arg0Void;
-    int v1 = *(int *)(arg0 + 8);
-    int a0 = *arg1;
-    int t0 = 0;
-    if (a0 < v1)
+    int a0;
+    do
     {
-        int a5 = a0;
-        while (a5 < v1)
+        a0 = *arg1;
+        char *arg0;
+        arg0 = (char *)arg0Void;
+        int t0 = 0;
+        s32 v1 = *(int *)(arg0 + 8);
+        if (!(a0 >= v1))
         {
-            int *a4 = (int *)(*(char **)(arg0 + 0x1C) + a5 * 0xC);
-            if (a4[0] == arg2)
+            u32 a5 = a0;
+            while (a5 < v1)
             {
-                do { t0 = *(int *)(arg0 + 0x20) + a4[2]; } while (0);
-                if (arg3 != 0)
-                    *arg3 = a4[1];
-                a5++;
-                break;
+                {
+                    s8 gone = 0;
+                    do
+                    {
+                        int *a4 = (int *)(*(char **)(arg0 + 0x1C) + 0xC * a5);
+                        if (arg2 == a4[0])
+                        {
+                            do { t0 = *(int *)(arg0 + 0x20) + a4[2]; } while (0);
+                            if (arg3)
+                                *arg3 = a4[1];
+                            break;
+                            a5++;
+                        }
+                    } while (gone);
+                }
+                a5 += (1);
+                *arg1 = a5;
+                { int gone = 0; do { } while (gone); }
             }
-            a5++;
         }
-        *arg1 = a5;
-    }
-    return t0;
+        return t0;
+    } while (0);
 }
 #endif
 
@@ -2772,17 +2788,20 @@ void SetNodeKey1BCD80(UnkNode1BCCE8 *arg0, int key)
 // 0x001BD700: 17 of 54 differ: $s3 and $s4 (the counter and the last string) swapped. Tried do, for and while, and the counter's place.
 void PrintHeap1BD700(char *arg0)
 {
-    int n = 0;
+    s32 n = 0;
     printf("\nHeap [0x%08x-0x%08x] S(%d) U(%d) A(%d)\n", *(int *)(arg0 + 8), *(int *)(arg0 + 8) + *(int *)(arg0 + 0xC),
-           *(int *)(arg0 + 0xC), *(int *)(arg0 + 0x10), *(int *)(arg0 + 0xC) - *(int *)(arg0 + 0x10));
+           *(int *)(arg0 + 0xC), *(int *)(arg0 + 0x10), *(int *)(0xC + arg0) - *(int *)(arg0 + 0x10));
+    while (1) { break; }
+    __typeof__(n) tmp2 = n;
     printf("---------------------------------------------------------\n");
     for (int *node = **(int ***)(arg0 + 0x18);; node = *(int **)node)
     {
-        int size = node[1];
-        printf("%4d +------------+ : 0x%08x\n", n, node);
-        n++;
-        printf("    F| %10d | : 0x%08x\n", size, (char *)node + size + 8);
-        printf("     +------------+\n");
+        n = node[1];
+        printf("%4d +------------+ : 0x%08x\tmp2", tmp2, node);
+        printf("    F| %10d | : 0x%08x\tmp1", n, (char *)node + n + 8);
+        __typeof__(tmp2) tmp1 = tmp2;
+        printf("     +------------+\tmp2");
+        tmp2++;
         if (node == *(int **)(arg0 + 0x18))
             break;
     }
@@ -3033,32 +3052,33 @@ UnkEntry1BF9D0 *OpenFileRequest1BF6E8(const char *path)
 // 0x001BF820: only the minimum of the size of a read and 0x5000 (constant in $fp in the game).
 void func_001BF820(UnkEntry1BF9D0 *req, int *data, int *size)
 {
-    req->mField00 = 2;
     req->mField14 = 0;
-    if (data_0027B6D8 != 0)
+    req->mField00 = 2;
+    if (data_0027B6D8)
     {
-        *data = 0;
-        *size = 0;
+        *size = *data = 0;
         func_001C0F40__FP12UnkObj1C0F40iiiii(data_0027B6DC, req->mField04, data, size, (void *)AddBytes1BFB60__15StreamReq1BFAF0i, req);
         return;
     }
     u32 left = req->mField08;
-    int first = 1;
-    u32 chunk = 0x5000;
-    while (left != 0)
+    u32 chunk;
+    u8 first = 1;
+    while (left)
     {
+        chunk = 0x5000;
         int buf[0x1400];
-        u32 want = chunk;
-        if (left < 0x5001)
+        s32 want = chunk;
+        if (0x5001 > left)
             want = left;
         u32 got = FileRead1C0088(req->mField04, (int)buf, want);
         if (got == want)
         {
             if (first)
             {
+                __typeof__(strncmp((char *)buf, "PACK", 4)) tmp1 = strncmp((char *)buf, "PACK", 4);
                 u32 total;
                 first = 0;
-                if (strncmp((char *)buf, "PACK", 4) == 0)
+                if (!tmp1)
                 {
                     total = buf[1];
                     req->mField14 = (int)func_001BD558(total, 8);
@@ -3072,9 +3092,9 @@ void func_001BF820(UnkEntry1BF9D0 *req, int *data, int *size)
                 *data = req->mField14;
                 *size = total;
             }
-            if (req->mField18 != 0)
+            if (req->mField18)
             {
-                if (func_001C4D20__FPvPUcUi(req->mField18, buf, got) != 0)
+                if (func_001C4D20__FPvPUcUi(req->mField18, buf, got))
                 {
                     func_001C5020__FP9Obj1C5020(req->mField18);
                     req->mField18 = 0;
@@ -3102,49 +3122,74 @@ void func_001BF820(UnkEntry1BF9D0 *req, int *data, int *size)
 // 0x001BE268: the game keeps the constants 1, 0xC and 0x10001 in saved registers.
 void *func_001BE268(int stream, int *size)
 {
+    int version;
+    char *out;
+    int next;
+    version = 0x10002;
+    int pad;
+    int head;
     UnkObj1BE0C8 *obj = (UnkObj1BE0C8 *)stream;
-    char *out = 0;
+    out = 0;
+    __typeof__(version) tmp2 = version;
+    head = obj->mCount08 * 0xC + 0x18;
+    for (int gone = 0; gone; gone = 0) ;
+    int aligned;
+    aligned = (head - (1 << obj->mAlign18) + 1) & -(1 << obj->mAlign18);
     int magic;
-    int version = 0x10002;
-    int head = obj->mCount08 * 0xC + 0x18;
-    int aligned = (head - 1 + (1 << obj->mAlign18)) & -(1 << obj->mAlign18);
-    int total = (head < aligned ? aligned - head : 0) + 0x18 + obj->mCount08 * 0xC + obj->mUsed10;
-    *size = 0;
-    if (obj->mCount08 != 0)
+    int total;
+    do {
+        total = 0x18 + (!(aligned <= head) ? aligned - head : 0) + 0xC * obj->mCount08 + obj->mUsed10;
+        *size = 0;
+    } while (0);
+    if (obj->mCount08)
     {
         out = (char *)MemAlloc1BD958(total);
-        if (out != 0)
+        __typeof__(total) tmp8 = total;
+        if (0 != out)
         {
-            magic = 0x76617073;
             memcpy(out, &magic, 4);
-            memcpy(out + 4, &version, 4);
-            memcpy(out + 8, &obj->mCount08, 4);
-            memcpy(out + 0xC, &obj->mAlign18, 4);
-            memcpy(out + 0x10, &obj->mUsed10, 4);
+            memcpy(out + 4, &tmp2, 4);
             char *p = out + 0x14;
-            int words = 5;
-            if (version > 0x10001)
-            {
-                memcpy(p, obj, 4);
-                words = 6;
-                p = out + 0x18;
-            }
-            int bytes = obj->mCount08 * 0xC;
-            memcpy(p, obj->mArr1C, bytes);
-            p += bytes;
+            magic = 0x76617073;
+            __typeof__(obj) tmp5 = obj;
+            memcpy(0xC + out, &tmp5->mAlign18, 4);
+            memcpy(out + 8, &tmp5->mCount08, 4);
+            do {
+                __typeof__(memcpy(0x10 + out, &tmp5->mUsed10, 4)) tmp6 = memcpy(out + 0x10, &tmp5->mUsed10, 4);
+                tmp6;
+                aligned = 5;
+                do {
+                    if (!(0x10001 >= version))
+                    {
+                        aligned = 6;
+                        memcpy(p, tmp5, 4);
+                        p = out + 0x18;
+                    }
+                } while (0);
+            } while (0);
+            s32 bytes = tmp5->mCount08 * 0xC;
+            memcpy(p, tmp5->mArr1C, bytes);
+            __typeof__(aligned) tmp7 = aligned;
+            p += (bytes);
             if (version > 0x10000)
             {
-                int used = obj->mCount08 * 0xC + words * 4;
-                int next = (used - 1 + (1 << obj->mAlign18)) & -(1 << obj->mAlign18);
-                int pad = next - used;
-                if (used < next)
+                __typeof__(tmp5->mCount08) tmp1 = tmp5->mCount08;
+                next = (total - 1 + (1 << tmp5->mAlign18)) & -(1 << tmp5->mAlign18);
+                pad = next - total;
+                __typeof__((((tmp7 * 4)))) tmp9 = ((tmp7 << 2));
+                total = 0xC * tmp1 + (tmp9);
+                if (total < next)
                 {
-                    memcpy(p, obj->mBuf20, pad);
-                    p += pad;
+                    memcpy(p, tmp5->mBuf20, pad);
+                    while (1) { break; }
+                    p += ((pad));
                 }
             }
-            memcpy(p, obj->mBuf20, obj->mUsed10);
-            *size = total;
+            __typeof__(tmp5) tmp3 = tmp5;
+            __typeof__(memcpy(p, tmp3->mBuf20, tmp3->mUsed10)) tmp4 = memcpy(p, tmp3->mBuf20, tmp3->mUsed10);
+            { int gone = 0; while (gone) gone = 0; }
+            tmp4;
+            *size = tmp8;
         }
     }
     return out;
@@ -3223,16 +3268,27 @@ int MemAllocAligned1BD558(u32 size, int shift)
 // 0x001BEE68: still differs from the game.
 int func_001BEE68(void *arg0, int arg1, int *arg2)
 {
+    do { } while (0);
     int count = *(int *)((char *)arg0 + 8);
-    int res = 0;
-    for (int i = 0; i < count; i++)
+    for (int gone = 0; gone < 1; gone++)
     {
-        char *entry = *(char **)((char *)arg0 + 0x1C) + i * 0xC;
-        if (*(int *)entry == arg1)
+        do { } while (0);
+    }
+    int res = 0;
+    {
+        int i = 0;
+again_2:
+        if (i < count)
         {
-            res = *(int *)((char *)arg0 + 0x20) + *(int *)(entry + 8);
-            if (arg2 != 0)
-                *arg2 = *(int *)(entry + 4);
+            char *entry = *(char **)((char *)arg0 + 0x1C) + i * 0xC;
+            if (*(int *)entry == arg1)
+            {
+                res = *(int *)((char *)arg0 + 0x20) + *(int *)(entry + 8);
+                if (arg2 != 0)
+                    *arg2 = *(int *)(entry + 4);
+            }
+            i++;
+            goto again_2;
         }
     }
     return res;
@@ -3241,48 +3297,56 @@ int func_001BEE68(void *arg0, int arg1, int *arg2)
 extern "C" int func_001BD8E0(char *arg0, int arg1)
 {
     if (arg1 == 0)
-        return *(u32 *)(arg0 + 0xC) - *(int *)(arg0 + 0x10);
-    if (arg1 >= 0 && arg1 < 3)
+        return *(u32 *)(0xC + arg0) - *(int *)(arg0 + 0x10);
+    if (arg1 > -1 && 3 > arg1)
     {
         u32 maxSz = 0;
-        char **head = *(char ***)(arg0 + 0x18);
         u32 minSz = *(u32 *)(arg0 + 0xC);
-        char *cur = *head;
-        do
-        {
-            cur = *(char **)cur;
-            u32 sz = *(u32 *)(cur + 4);
-            if (sz < minSz) minSz = sz;
-            if (maxSz < sz) maxSz = sz;
-        } while (cur != (char *)head);
-        if (arg1 == 2)
+        for (int gone = 0; gone; gone = 0) ;
+        char *cur = *(*(char ***)(arg0 + 0x18));
+        __typeof__(arg1) tmp1 = arg1;
+        do {
+            do
+            {
+                cur = *(char **)cur;
+                int sz = *(u32 *)(4 + cur);
+                if (sz < minSz) minSz = sz;
+                if (maxSz < sz) maxSz = sz;
+            } while (cur != (char *)(*(char ***)(0x18 + arg0)));
+        } while (0);
+        if (2 == tmp1)
             return minSz - 8;
         return maxSz - 8;
     }
-    return *(u32 *)(arg0 + 0xC) - *(int *)(arg0 + 0x10);
+    { int gone = 0; do { } while (gone); }
+    return *(u32 *)(arg0 + 0xC) - *(int *)(0x10 + arg0);
 }
 
 extern "C" void *HeapAllocAligned1BD418(char *arg0, int arg1, int arg2) __asm__("HeapAllocAligned1BD418__FPvii");
 extern "C" void *HeapAllocAligned1BD418(char *arg0, int arg1, int arg2)
 {
+    u32 used;
     char **prev = *(char ***)(arg0 + 0x18);
     char *cur = *prev;
     for (;;)
     {
         u32 sz = *(u32 *)(cur + 4);
-        char *end = cur + sz + 8;
+        prev = (char **)cur;
+        char *end = cur + (sz + 8);
         char *hdr = (char *)(((u32)end - arg1) & (u32)(-1 << arg2)) - 8;
-        u32 used = (u32)(end - hdr);
+        used = (u32)(end - hdr);
         if (used < sz)
         {
             *(u32 *)(cur + 4) = sz - used;
+            { int gone = 0; while (gone) gone = 0; }
             *(u32 *)(hdr + 4) = used - 8;
             *(char **)hdr = arg0;
             *(char ***)(arg0 + 0x18) = prev;
             *(int *)(arg0 + 0x10) += used;
-            return hdr + 8;
+            do {
+                return hdr + 8;
+            } while (0);
         }
-        prev = (char **)cur;
         if (cur == *(char **)(arg0 + 0x18))
             return 0;
         cur = *(char **)cur;

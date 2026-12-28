@@ -121,118 +121,132 @@ void MeasureText19B138(TextObj *text)
 // and vertex-store / glDrawArrays scheduling.
 void DrawTextEx19B2C0(TextObj *text, f32 maxWidth)
 {
+    f32 z;
     const u8 *str = (const u8 *)text->mString30;
     Font1BAB90 *font = (Font1BAB90 *)text->mFont2C;
-    if (str != 0 && font != 0 && strlen((const char *)str) != 0)
+    if (0 != ((const u8 *)text->mString30) && 0 != font && strlen((const char *)str) != 0)
     {
         MeasureText19B138(text);
-        f32 lineH = font->mLineScale04 * (f32)((Font1BAB90 *)text->mFont2C)->mBasePage08->GetCellHeight18() * data_00265D04 * text->mScale1C.y;
-        f32 z = text->mPos04.z - text->mOffset10.z;
+        f32 lineH;
+        lineH = font->mLineScale04 * (f32)((Font1BAB90 *)text->mFont2C)->mBasePage08->GetCellHeight18() * data_00265D04 * text->mScale1C.y;
         f32 startX = text->mPos04.x - text->mOffset10.x;
-        f32 y = text->mPos04.y - text->mOffset10.y;
-        switch (text->mAlign00 & 0xF)
+        do
         {
-        case 0:
-            break;
-        case 1:
-            startX -= text->mWidth34;
-            break;
-        case 2:
-            startX += text->mWidth34 * -0.5f;
-            break;
-        case 3:
-            break;
-        }
-        switch (text->mAlign00 & 0xF0)
-        {
-        case 0:
-            break;
-        case 0x10:
-            y += text->mHeight38;
-            break;
-        case 0x20:
-            y += text->mHeight38 * 0.5f;
-            break;
-        case 0x30:
-            break;
-        }
-        glEnable(0xDE1);
-        f32 x = startX;
-        glDisable(0xB44);
-        glEnable(0xBE2);
-        glBlendFunc(0x302, 0x303);
-        glDepthMask(0);
-        glColor4ubv((const u8 *)&text->mColor28);
-        glEnableClientState(0x8074);
-        glEnableClientState(0x8078);
-        const u8 *p = str;
-        while (*p != 0)
-        {
-            u32 ch = *p++;
-            if (ch == 0x80)
-                ch = (*p++) | 0x8000;
-            if (ch == '\\')
+            z = text->mPos04.z - text->mOffset10.z;
+            __typeof__(text->mPos04.y) tmp1 = text->mPos04.y;
+            f32 y = tmp1 - text->mOffset10.y;
+            switch (0xF & text->mAlign00)
             {
-                ch = *p++;
-                if (ch == 'n')
-                    ch = '\n';
-                if (ch == 'c')
+            case 0:
+                break;
+            case 1:
+                startX -= text->mWidth34;
+                break;
+            case 2:
+                startX += text->mWidth34 * -0.5f;
+                break;
+            case 3:
+                break;
+            }
+            switch (0xF0 & text->mAlign00)
+            {
+            case 0:
+                break;
+            case 0x10:
+                y += text->mHeight38;
+                break;
+            case 0x20:
+                y += 0.5f * text->mHeight38;
+                break;
+            case 0x30:
+                break;
+            }
+            f32 x = startX;
+            do {
+                glEnable(0xDE1);
+                glDisable(0xB44);
+            } while (0);
+            glEnable(0xBE2);
+            glBlendFunc(0x302, 0x303);
+            glDepthMask(0);
+            glColor4ubv((const u8 *)&text->mColor28);
+            glEnableClientState(0x8074);
+            glEnableClientState(0x8078);
+            const u8 *p;
+            p = str;
+            while (*p != 0)
+            {
+                u32 ch = *p++;
+                if (ch == 0x80)
+                    ch = 0x8000 | (*p++);
+                if (ch == '\\')
                 {
-                    p++;
-                    u32 rgba;
-                    if (sscanf((const char *)p, "%x", &rgba) == 1)
+                    ch = *p++;
+                    if (ch == 'n')
+                        ch = '\n';
+                    if (ch == 'c')
                     {
-                        u32 color = ((((rgba >> 24) & 0xFF) + 1) >> 1)
-                                  | (((((rgba >> 16) & 0xFF) + 1) >> 1) << 8)
-                                  | (((((rgba >> 8) & 0xFF) + 1) >> 1) << 16)
-                                  | (((((rgba & 0xFF) + 1) >> 1)) << 24);
-                        glColor4ubv((const u8 *)&color);
-                        while (*p++ != '}')
-                            ;
-                        continue;
+                        u32 rgba;
+                        p++;
+                        if (sscanf((const char *)p, "%x", &rgba) == 1)
+                        {
+                            u32 color = ((1 + ((rgba >> 24) & 0xFF)) >> 1)
+                                      | (((((rgba >> 16) & 0xFF) + 1) >> 1) << 8)
+                                      | (((1 + ((rgba >> 8) & 0xFF)) >> 1) << 16)
+                                      | (((((rgba & 0xFF) + 1) >> 1)) << 24);
+                            do {
+                                glColor4ubv((const u8 *)&color);
+                            } while (0);
+                            { int gone = 0; while (gone) gone = 0; }
+                            while (*p++ != '}')
+                                ;
+                            continue;
+                        }
                     }
                 }
+                if (ch == '\n')
+                {
+                    x = startX;
+                    y -= lineH;
+                }
+                else if (ch == ' ')
+                {
+                    x += FontGetCharWidth1BACA8(text->mFont2C, ' ') * data_00265D00 * text->mScale1C.x;
+                }
+                else
+                {
+                    Glyph1BAD18 glyph;
+                    FontGetGlyph1BAD18(text->mFont2C, ch, &glyph);
+                    f32 gw = glyph.mCellWidth04 * data_00265D00 * text->mScale1C.x;
+                    f32 gh = glyph.mAdvance08 * data_00265D00 * text->mScale1C.x;
+                    glBindTexture(0xDE1, glyph.mTexId00);
+                    Vec3f *verts;
+                    RingAllocVectors199858(6, 6, (void **)&verts);
+                    glVertexPointer(3, 0x1406, 0, verts);
+                    glTexCoordPointer(2, 0x1406, 0, glyph.mUV0C);
+                    f32 y0 = y - lineH;
+                    f32 x1 = x + gw;
+                    verts[0].x = x;
+                    verts[0].z = z;
+                    verts[0].y = y;
+                    do { Vec3f *v = &verts[1]; v->x = x; v->z = z; v->y = y0; } while (0);
+                    do { Vec3f *v = &verts[2]; v->x = (x + gw); v->z = z; v->y = y; } while (0);
+                    do { Vec3f *v = &verts[3]; v->x = x; v->z = z; v->y = y0; } while (0);
+                    do {
+                        do { Vec3f *v = &verts[4]; v->x = (x + gw); v->z = z; v->y = y0; } while (0);
+                        do { Vec3f *v = &verts[5]; v->x = x1; v->z = z; v->y = y; } while (0);
+                    } while (0);
+                    glDrawArrays(4, 0, 6);
+                    x = x + (gh);
+                }
+                if (maxWidth > 0.0f && maxWidth < x - startX)
+                    break;
             }
-            if (ch == '\n')
-            {
-                x = startX;
-                y -= lineH;
-            }
-            else if (ch == ' ')
-            {
-                x += FontGetCharWidth1BACA8(text->mFont2C, ' ') * data_00265D00 * text->mScale1C.x;
-            }
-            else
-            {
-                Glyph1BAD18 glyph;
-                FontGetGlyph1BAD18(text->mFont2C, ch, &glyph);
-                f32 gw = glyph.mCellWidth04 * data_00265D00 * text->mScale1C.x;
-                f32 gh = glyph.mAdvance08 * data_00265D00 * text->mScale1C.x;
-                glBindTexture(0xDE1, glyph.mTexId00);
-                Vec3f *verts;
-                RingAllocVectors199858(6, 6, (void **)&verts);
-                glVertexPointer(3, 0x1406, 0, verts);
-                glTexCoordPointer(2, 0x1406, 0, glyph.mUV0C);
-                f32 y0 = y - lineH;
-                f32 x1 = x + gw;
-                verts[0].x = x;
-                verts[0].z = z;
-                verts[0].y = y;
-                do { Vec3f *v = &verts[1]; v->x = x; v->z = z; v->y = y0; } while (0);
-                do { Vec3f *v = &verts[2]; v->x = x1; v->z = z; v->y = y; } while (0);
-                do { Vec3f *v = &verts[3]; v->x = x; v->z = z; v->y = y0; } while (0);
-                do { Vec3f *v = &verts[4]; v->x = x1; v->z = z; v->y = y0; } while (0);
-                do { Vec3f *v = &verts[5]; v->x = x1; v->z = z; v->y = y; } while (0);
-                x += gh;
-                glDrawArrays(4, 0, 6);
-            }
-            if (maxWidth > 0.0f && maxWidth < x - startX)
-                break;
-        }
-        glDisableClientState(0x8074);
-        glDisableClientState(0x8078);
-        glBlendFunc(0x302, 0x303);
-        glDisable(0xBE2);
+            glDisableClientState(0x8074);
+            glDisableClientState(0x8078);
+            glBlendFunc(0x302, 0x303);
+            glDisable(0xBE2);
+        } while (0);
         glDisable(0xDE1);
         glEnable(0xB44);
         glDepthMask(1);

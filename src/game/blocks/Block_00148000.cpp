@@ -441,33 +441,38 @@ extern char data_00147BB0[];
 void *CreateLunarSceneObj148C68(int arg0)
 {
     char *v0 = (char *)func_001BD558__Fii(0xF0, 4);
-    if (v0 != 0)
+    if (v0)
     {
         InitSceneNodeAt1973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
-        do { *(void **)(v0 + 0x18) = (void *)UpdateLunarScene1474A8; } while (0);
-        do { *(void **)(v0 + 0x20) = data_00147BB0; } while (0);
+        do { *(void **)(0x18 + v0) = (void *)UpdateLunarScene1474A8; } while (0);
+        do { *(void **)(0x20 + v0) = data_00147BB0; } while (0);
         do { *(void **)(v0 + 0x1C) = (void *)DestroyScene1491D8; } while (0);
         *(int *)(v0 + 0x94) = 0x100;
         *(int *)(v0 + 0x98) = arg0;
-        *(int *)(v0 + 0x9C) = CreateObj3C191DD8__Ffff(0.0f, 0.0f, 0.0f);
-        *(f32 *)(v0 + 0xA0) = 150.0f;
+        *(int *)(0x9C + v0) = CreateObj3C191DD8__Ffff(0.0f, 0.0f, 0.0f);
+        *(f32 *)(0xA0 + v0) = 150.0f;
         void *t = CreateTextObj198E48__FPvPCcfff(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
-        *(int *)(v0 + 0xA8) = 0;
-        *(int *)(v0 + 0xB8) = 0;
-        *(int *)(v0 + 0xBC) = 0;
+        *(int *)(0xB8 + v0) = *(int *)(v0 + 0xA8) = 0;
         *(int *)(v0 + 0xAC) = 1;
+        *(int *)(v0 + 0xBC) = 0;
         *(void **)(v0 + 0xA4) = t;
         *(int *)(v0 + 0xCC) = ArrayCreate1BB0E0__Fi(4);
         *(int *)(v0 + 0xC4) = ArrayCreate1BB0E0__Fi(4);
-        *(int *)(v0 + 0xC8) = ArrayCreate1BB0E0__Fi(4);
-        int dialog = CreateDialog130960__FiiiPvi(0, 0, 3, data_0025E6F0, 0);
-        int from = gGameCtx262250 + 0x5B0;
+        __typeof__(ArrayCreate1BB0E0__Fi(4)) tmp1 = ArrayCreate1BB0E0__Fi(4);
+        *(int *)(v0 + 0xC8) = tmp1;
+        s8 dialog = CreateDialog130960__FiiiPvi(0, 0, 3, data_0025E6F0, 0);
+        dialog = 0;
+        s32 from = gGameCtx262250 + 0x5B0;
         *(int *)(v0 + 0xD8) = dialog;
         *(f32 *)(v0 + 0xD4) = 0.0f;
-        *(int *)(v0 + 0xD0) = 0;
-        *(int *)(v0 + 0xB4) = 0;
-        for (int i = 0; i < 2; i++)
-            ((int *)(v0 + 0xDC))[i] = from + i * 0x98;
+        *(int *)(0xB4 + v0) = *(int *)(v0 + 0xD0) = 0;
+        if (dialog < 2)
+        {
+            do {
+                ((int *)(v0 + 0xDC))[dialog] = from + dialog * 0x98;
+                dialog++;
+            } while (2 > dialog);
+        }
         *(int *)(v0 + 0xB0) = **(int **)(v0 + 0xDC);
     }
     return v0;
@@ -1280,29 +1285,29 @@ struct UnkSub149278
 #ifdef NON_MATCHING
 void func_00149278(void *arg0Void, f32 dt)
 {
+    UnkSub149278 *s;
+    char *sub;
     char *arg0 = (char *)arg0Void;
     char *phys = (char *)GetPhysObj14CB80__7ActBody(*(void **)(arg0 + 8));
-    int flags = *(int *)(arg0 + 4);
+    int flags = *(int *)(4 + arg0);
     if (flags & 2)
         *(int *)(arg0 + 4) = flags | 0x200;
     else if (flags & 1)
         *(int *)(arg0 + 4) = flags | 0x100;
-    int f = *(int *)(arg0 + 4);
-    *(int *)(arg0 + 4) = f & ~7;
-    if (f & 0x100)
+    *(int *)(arg0 + 4) = (*(int *)(arg0 + 4)) & ~7;
+    if ((*(int *)(arg0 + 4)) & 0x100)
         goto damp;
-    if (f & 0x200)
+    if ((*(int *)(arg0 + 4)) & 0x200)
     {
     damp:
         for (u32 i = 0; i < 3; i++)
         {
-            UnkSub149278 *s = *(UnkSub149278 **)(phys + 0x9C);
-            if (s->mB0[i] != 0.0f)
+            s = *(UnkSub149278 **)(phys + 0x9C);
+            if (0.0f != s->mB0[i])
             {
-                s->mB0[i] += s->mB0[i] * -5.0f * dt;
+                s->mB0[i] += s->mB0[i] * (-5.0f * dt);
                 do { } while (0);
-                UnkSub149278 *s2 = *(UnkSub149278 **)(phys + 0x9C);
-                s2->mA0[i] += s2->mA0[i] * -5.0f * dt;
+                (*(UnkSub149278 **)(phys + 0x9C))->mA0[i] = (*(UnkSub149278 **)(phys + 0x9C))->mA0[i] + ((*(UnkSub149278 **)(phys + 0x9C))->mA0[i] * (-5.0f * dt));
             }
         }
     }
@@ -1313,9 +1318,10 @@ void func_00149278(void *arg0Void, f32 dt)
         v.y = 0.0f;
         v.z = 0.0f;
         *(f32 *)(arg0 + 0x14) += dt;
-        char *sub = *(char **)(arg0 + 0x10);
+        sub = *(char **)(arg0 + 0x10);
         v.z = -*(f32 *)(sub + 0x60) * 0.095f;
-        v.x = *(f32 *)(sub + 0x6C) * 0.095f;
+        __typeof__(*(f32 *)(sub + 0x6C)) tmp1 = *(f32 *)(sub + 0x6C);
+        v.x = tmp1 * 0.095f;
         func_001D9370__FPcif(*(void **)(phys + 0x9C), (const f32 *)&v, dt * 120.0f);
         for (u32 i = 0; i < 3; i++)
         {

@@ -899,22 +899,25 @@ void func_001DBAE0(int arg0, int arg1)
 {
     if (arg1 == 0xFFFF)
     {
-        if (arg0 != 0)
-        {
-            data_0027B860.mField00 = 0;
-            data_0027B860.mMemsize04 = 0;
-            data_0027B860.mElems08 = 0;
+        do {
+            if (arg0)
+            {
+                data_0027B860.mMemsize04 = data_0027B860.mField00 = 0;
+                data_0027B860.mElems08 = 0;
+                data_0027B860.mN_elems06 = 0;
+                return;
+            }
+            do {
+                if (data_0027B860.mElems08 != (void **)((char *)&data_0027B860 + 0xC))
+                {
+                    if (data_0027B860.mElems08)
+                        ActionFree20A0E8(data_0027B860.mElems08);
+                    data_0027B860.mMemsize04 = 0;
+                    data_0027B860.mElems08 = 0;
+                }
+            } while (0);
             data_0027B860.mN_elems06 = 0;
-            return;
-        }
-        if (data_0027B860.mElems08 != (void **)((char *)&data_0027B860 + 0xC))
-        {
-            if (data_0027B860.mElems08 != 0)
-                ActionFree20A0E8(data_0027B860.mElems08);
-            data_0027B860.mMemsize04 = 0;
-            data_0027B860.mElems08 = 0;
-        }
-        data_0027B860.mN_elems06 = 0;
+        } while (0);
     }
 }
 #endif
@@ -1005,14 +1008,25 @@ int TickTimer1DBBB0(UnkObj1DBBB0 *arg0)
 // 0x001D96A0: 18 of 26 words differ
 void func_001D96A0(char *arg0, f32 *arg1)
 {
+    f32 *v0;
     Vec3f sp0;
-    f32 *v1 = (f32 *)(arg0 + 0x40);
-    f32 *v0 = (f32 *)(arg0 + 0xA0);
-    sp0.x = arg1[0] * v1[0];
-    sp0.y = arg1[1] * v1[1];
-    sp0.z = arg1[2] * v1[2];
-    v0[0] += sp0.x;
-    v0[1] += sp0.y;
+    f32 *v1;
+    __typeof__(v1[2]) tmp1 = v1[2];
+    __typeof__(v1) tmp2 = v1;
+    __typeof__(sp0.x) tmp3 = sp0.x;
+    __typeof__(v1) tmp8 = v1;
+    __typeof__(arg1) tmp7 = arg1;
+    v0 = (f32 *)(arg0 + 0xA0);
+    __typeof__(tmp7) tmp5 = arg1;
+    tmp8 = (f32 *)(arg0 + 0x40);
+    __typeof__(tmp2[0]) tmp4 = tmp2[0];
+    for (s8 gone = 0; gone < 0; gone++) ;
+    __typeof__(tmp5[0]) tmp6 = tmp5[0];
+    sp0.x = tmp4 * tmp6;
+    sp0.y = tmp5[1] * tmp2[1];
+    sp0.z = tmp1 * tmp5[2];
+    v0[0] += tmp3;
+    v0[1] += (sp0.y);
     v0[2] += sp0.z;
 }
 #endif
@@ -1329,32 +1343,49 @@ extern "C" void VecCross208410(void *, const void *, const void *);
 // 0x001D9120: still differs from the game.
 void func_001D9120(char *arg0, const f32 *arg1, const void *arg2)
 {
+    f32 *k;
+    __typeof__(arg1) tmp4 = arg1;
+    __typeof__(arg1) tmp2 = arg1;
     f32 *pos = (f32 *)(arg0 + 0x130);
+    __typeof__(pos[0]) tmp6 = pos[0];
+    f32 z;
+    f32 x = arg1[0] - tmp6;
     VuVec d, c;
-    f32 x = arg1[0] - pos[0];
-    f32 y = arg1[1] - pos[1];
-    f32 z = arg1[2] - pos[2];
     d.x = x;
+    f32 y;
+    z = tmp4[2] - pos[2];
+    y = tmp2[1] - pos[1];
     d.y = y;
     d.z = z;
-    char *rot = arg0 + 0x100;
+    char *rot;
+    rot = arg0 + 0x100;
     VecCross208410(&c, &d, arg2);
+    for (u8 gone = 0; gone < 0; gone++) ;
+    while (1) { break; }
     VuRowsMulVec(rot, &c, &c);
-    f32 *k = (f32 *)(arg0 + 0x40);
+    k = (f32 *)(0x40 + arg0);
+    for (s8 gone = 0; gone < 0; gone++) ;
+    __typeof__(c.y) tmp3 = c.y;
+    __typeof__(k[1]) tmp1 = k[1];
+    y = tmp3 * tmp1;
+    { int gone = 0; do { } while (gone); }
+    z = k[2] * c.z;
     x = c.x * k[0];
-    y = c.y * k[1];
-    z = c.z * k[2];
     c.x = x;
     c.y = y;
+    f32 *w;
+    w = (f32 *)(arg0 + 0xA0);
     c.z = z;
-    f32 *w = (f32 *)(arg0 + 0xA0);
     f32 wx = w[0] + c.x;
-    f32 wy = w[1] + c.y;
+    f32 wy;
+    { int gone = 0; do { } while (gone); }
+    wy = c.y + w[1];
+    __typeof__(wx) tmp5 = wx;
     f32 wz = w[2] + c.z;
-    w[0] = wx;
+    w[0] = tmp5;
     w[1] = wy;
     w[2] = wz;
-    VuAddScaled(arg0 + 0xB0, arg0 + 0xB0, arg2, *(f32 *)(arg0 + 0x4C));
+    VuAddScaled(0xB0 + arg0, arg0 + 0xB0, arg2, *(f32 *)(arg0 + 0x4C));
 }
 #endif
 
@@ -1363,6 +1394,7 @@ void func_001D9120(char *arg0, const f32 *arg1, const void *arg2)
 // 2026-12-23: the body was rewritten; 24 of 73 words differ (counts above are older).
 void func_001D9248(char *arg0, const f32 *arg1, const void *arg2)
 {
+    f32 *k;
     f32 *pos = (f32 *)(arg0 + 0x130);
     VuVec d, c;
     char *rot = arg0 + 0x100;
@@ -1371,20 +1403,22 @@ void func_001D9248(char *arg0, const f32 *arg1, const void *arg2)
     d.z = arg1[2] - pos[2];
     VecCross208410(&c, &d, arg2);
     VuRowsMulVec(rot, &c, &c);
-    f32 *k = (f32 *)(arg0 + 0x40);
-    do
-    {
+    k = (f32 *)(arg0 + 0x40);
+    do {
         do
         {
-            c.x *= k[0];
-            c.y *= k[1];
-            c.z *= k[2];
-            f32 *w = (f32 *)(arg0 + 0x80);
-            w[0] += c.x;
-            w[1] += c.y;
-            w[2] += c.z;
+            do
+            {
+                c.x *= k[0];
+                c.z *= k[2];
+                c.y *= k[1];
+                f32 *w = (f32 *)(arg0 + 0x80);
+                w[0] += c.x;
+                w[1] += c.y;
+                w[2] += c.z;
+            } while (0);
+            VuAddScaled(0x90 + arg0, arg0 + 0x90, arg2, *(f32 *)(0x4C + arg0));
         } while (0);
-        VuAddScaled(arg0 + 0x90, arg0 + 0x90, arg2, *(f32 *)(arg0 + 0x4C));
     } while (0);
 }
 #endif

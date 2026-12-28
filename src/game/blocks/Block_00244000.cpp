@@ -386,72 +386,94 @@ extern char data_002AFBE8[];
 void func_00246240(volatile u32 *arg0, int arg1, int arg2)
 {
     struct Reg246240 {
-        u32 b0 : 1;
         u32 b1 : 1;
-        u32 b2 : 2;
         u32 b4 : 4;
-        u32 b8 : 1;
+        u32 b2 : 2;
         u32 rest : 23;
+        u32 b8 : 1;
+        u32 b0 : 1;
     };
-    volatile Reg246240 *r = (volatile Reg246240 *)arg0;
-    if (arg0[0] & 0x100)
+    { int gone = 0; do { } while (gone); }
+    if (0x100 & arg0[0])
     {
         int t = 0x1000000;
         do
         {
             if (--t < 0)
             {
+                ((volatile Reg246240 *)arg0)->b8 = 0;
                 printf(data_002AFBE8);
-                r->b8 = 0;
             }
         } while (arg0[0] & 0x100);
     }
-    if (arg0[4] != 0xFFFFFFFF)
+    arg0[0] = 0x101 | (arg0[0] & ~0xC);
+    { int gone = 0; do { } while (gone); }
+    if (0xFFFFFFFF != arg0[4])
         arg0[4] = arg1;
     arg0[8] = arg2;
-    arg0[0] = (arg0[0] & ~0xC) | 0x101;
+    for (u8 gone = 0; gone < 1; gone++) ;
 }
 
 void func_00246328(volatile u32 *arg0, int arg1, int arg2)
 {
-    if (arg0[0] & 0x100)
+    s8 t;
     {
-        int t = 0xFFFFFF;
+        u8 gone = 0;
         do
         {
-            if (t < 0)
+            if (arg0[0] & 0x100)
             {
-                printf(data_002AFBE8);
-                arg0[0] &= ~0x100;
+                t = 0xFFFFFF;
+                do
+                {
+                    __typeof__(t) tmp1 = t;
+                    tmp1--;
+                    if (0 > t)
+                    {
+                        printf(data_002AFBE8);
+                        __typeof__(((~0x100))) tmp4 = ((~0x100));
+                        arg0[0] &= tmp4;
+                    }
+                } while (arg0[0] & 0x100);
             }
-            t--;
-        } while (arg0[0] & 0x100);
+            __typeof__(arg1) tmp3 = arg1;
+            if (0xFFFFFFFF != arg0[4])
+                arg0[4] = tmp3;
+            __typeof__(arg2) tmp2 = arg2;
+            arg0[0] = 0x109 | (arg0[0] & ~0xC);
+            arg0[8] = tmp2;
+        } while (gone);
     }
-    if (arg0[4] != 0xFFFFFFFF)
-        arg0[4] = arg1;
-    arg0[8] = arg2;
-    arg0[0] = (arg0[0] & ~0xC) | 0x109;
 }
 
 void func_002464D8(volatile u32 *arg0, int arg1, int arg2)
 {
-    if (arg0[0] & 0x100)
+    int t;
+    if (0x100 & arg0[0])
     {
-        int t = 0xFFFFFF;
+        t = 0xFFFFFF;
+        { int gone = 0; do { } while (gone); }
         do
         {
-            if (t < 0)
+            t -= (1);
+            if (!(t > -1))
             {
-                printf(data_002AFBE8);
-                arg0[0] &= ~0x100;
+                for (u8 gone = 0; !(gone > 0); gone++) ;
+                __typeof__(printf(data_002AFBE8)) tmp1 = printf(data_002AFBE8);
+                arg0[0] &= ((~0x100));
+                tmp1;
             }
-            t--;
-        } while (arg0[0] & 0x100);
+        } while (0x100 & arg0[0]);
     }
-    if (arg0[4] != 0xFFFFFFFF)
-        arg0[4] = arg1;
+    do {
+        if (!(arg0[4] == 0xFFFFFFFF))
+            arg0[4] = arg1;
+    } while (0);
     arg0[8] = arg2;
-    arg0[0] = (arg0[0] & ~0xD) | 0x100;
+    while (1) { break; }
+    do {
+        arg0[0] = 0x100 | (arg0[0] & ~0xD);
+    } while (0);
 }
 #endif
 
@@ -482,27 +504,33 @@ int StopVif1_245A20(int arg0)
 int func_00246780(volatile u32 *arg0, u32 arg1, int arg2, int arg3)
 {
     struct Reg246780 {
-        u32 b0 : 8;
         u32 b8 : 1;
+        u32 b0 : 8;
         u32 rest : 23;
     };
-    volatile Reg246780 *r = (volatile Reg246780 *)arg0;
     if (arg2 == 1)
     {
         return arg0[4] < arg1;
     }
     if (arg0[4] < arg1)
     {
-        int t = (arg3 == 0 ? 0x01000000 : arg3) - 1;
+        s32 t = (!arg3 ? 0x01000000 : arg3) - 1;
         do
         {
             if (t < 0)
             {
                 printf(data_002AFBE8);
-                if (r->b8)
+                { int gone = 0; do { } while (gone); }
+                if (((volatile Reg246780 *)arg0)->b8)
                 {
-                    r->b8 = 0;
+                    while ((0) < 1)
+                    {
+                        ((volatile Reg246780 *)arg0)->b8 = 0;
+                        __typeof__((0)) tmp1 = (0);
+                        tmp1++;
+                    }
                 }
+                do { } while (0);
             }
             t--;
         } while (arg0[4] < arg1);
@@ -540,31 +568,41 @@ int sceCdMmode(int arg0)
 #ifdef NON_MATCHING
 void func_002465C8(volatile u32 *arg0, int arg1, int arg2)
 {
+    s32 t;
     struct Reg246240 {
-        u32 b0 : 1;
-        u32 b1 : 1;
-        u32 b2 : 2;
         u32 b4 : 4;
-        u32 b8 : 1;
         u32 rest : 23;
+        u32 b0 : 1;
+        u32 b2 : 2;
+        u32 b1 : 1;
+        u32 b8 : 1;
     };
-    volatile Reg246240 *r = (volatile Reg246240 *)arg0;
+    volatile Reg246240 *r;
+    r = (volatile Reg246240 *)arg0;
+    __typeof__(r) tmp2 = r;
+    t = 0x1000000;
     if (arg0[0] & 0x100)
     {
-        int t = 0x1000000;
         do
         {
             if (--t < 0)
             {
                 printf(data_002AFBE8);
-                r->b8 = 0;
+                tmp2->b8 = 0;
             }
         } while (arg0[0] & 0x100);
+        for (s8 gone = 0; 1 > gone; gone++) ;
+        while (1) { break; }
     }
-    if (arg0[4] != 0xFFFFFFFF)
-        arg0[4] = arg1;
-    arg0[8] = arg2;
-    r->b2 = 2;
+    __typeof__(arg2) tmp1 = arg2;
+    arg0[8] = tmp1;
+    do {
+        if (!(0xFFFFFFFF == arg0[4]))
+            arg0[4] = arg1;
+    } while (0);
+    do {
+        r->b2 = 2;
+    } while (0);
     r->b0 = 0;
     r->b8 = 1;
 }
@@ -575,6 +613,7 @@ typedef int s128 __attribute__((mode(TI)));
 #ifdef NON_MATCHING
 int func_00246140(int arg0)
 {
+    do { } while (0);
     if (arg0 != -1)
         *(volatile int *)0x1000E060 = arg0;
     return *(volatile int *)0x1000E060;
@@ -916,25 +955,26 @@ extern int data_002B8EC0;
 // 0x00244008: 184 instructions as the game; the group of stores after GetThreadId comes out in another order.
 int func_00244008(int mode)
 {
-    if (func_00243E28(1) != 0)
+    int *argument;
+    int first;
+    int kind;
+    if (func_00243E28(1))
         return 0;
     sceSifInitRpc(0);
-    data_002B8C50 = GetThreadId();
+    __typeof__(GetThreadId()) tmp1 = GetThreadId();
     data_0027E324 = 1;
-    data_0027E350++;
-    data_0027E34C = -1;
+    data_002B8C50 = tmp1;
     data_0027E334 = 0;
-    data_0027E344 = -1;
-    data_0027E348 = -1;
-    data_0027E338 = -1;
-    data_0027E340 = -1;
+    data_0027E350 += 1;
+    data_0027E338 = data_0027E344 = -1;
     data_0027E33C = -1;
-    int *argument = &data_002B8EC0;
-    int *client = data_002B8E68;
+    data_0027E34C = data_0027E348 = -1;
+    data_0027E340 = -1;
+    argument = &data_002B8EC0;
     char *reply;
     while (1)
     {
-        int error = sceSifBindRpc(client, 0x80000592, 0);
+        s32 error = sceSifBindRpc((data_002B8E68), 0x80000592, 0);
         if (error < 0)
         {
             if (data_0027E310 > 0)
@@ -944,13 +984,13 @@ int func_00244008(int mode)
                 ;
             continue;
         }
-        if (client[9] != 0)
+        if (0 != (data_002B8E68)[9])
         {
             data_002B8EC0 = mode;
             data_0027E34C = 0;
             sceSifWriteBackDCache(argument, 4);
             reply = data_0027F500;
-            if (sceSifCallRpc(client, 0, 0, argument, 4, reply, 0x10, 0, 0) < 0)
+            if (sceSifCallRpc((data_002B8E68), 0, 0, argument, 4, reply, 0x10, 0, 0) < 0)
             {
                 data_0027E324 = 0;
                 return 0;
@@ -961,10 +1001,11 @@ int func_00244008(int mode)
         while (wait-- != 0)
             ;
     }
-    int first = *(int *)((u32)(reply + 4) | 0x20000000);
+    first = *(int *)((u32)(4 + reply) | 0x20000000);
     int second = *(int *)((u32)(reply + 8) | 0x20000000);
-    int kind = *(int *)((u32)(reply + 0xC) | 0x20000000);
-    int result = 1;
+    kind = *(int *)((u32)(0xC + reply) | 0x20000000);
+    u8 result;
+    result = 1;
     if (kind != 0xFF)
     {
         if (kind == 0xFE)
@@ -980,8 +1021,8 @@ int func_00244008(int mode)
             func_0023B2A0((void *)"Libcdvd Exit\n");
         func_002436E8();
         data_0027E328 = -1;
-        *(volatile int *)&data_0027E32C = -1;
         data_0027E320 = -1;
+        *(volatile int *)&data_0027E32C = -1;
         break;
     case 0:
     case 1:
@@ -1261,11 +1302,12 @@ extern u8 data_0027FE00[];
 // 0x00245F30: 9 lines of 118 differ, only the registers of two of the registers read at the entry and the place of two loads.
 int func_00245F30(UnkDmaOptions245F30 *in)
 {
+    u32 size;
     u32 control = *(volatile u32 *)0x1000E000;
     u32 priority = *(volatile u32 *)0x1000E020;
     u32 skip = *(volatile u32 *)0x1000E030;
     u32 ring = *(volatile u32 *)0x1000E050;
-    u32 size = *(volatile u32 *)0x1000E040;
+    size = *(volatile u32 *)0x1000E040;
     if (in->mClock00 >= 10)
         return -1;
     if (in->mClock01 >= 10)
@@ -1286,7 +1328,7 @@ int func_00245F30(UnkDmaOptions245F30 *in)
     {
         control &= 0xFFFFFFFD;
     }
-    skip = (in->mField0A << 16) | in->mField08;
+    skip = in->mField08 | (in->mField0A << 16);
     ring = in->mField0C;
     size = in->mField10;
     *(volatile u32 *)0x1000E000 = control;
@@ -1307,21 +1349,30 @@ extern char data_002AFBE8[];
 int func_002466B8(u32 *arg0, int arg1, int arg2)
 {
     if (arg1 == 1)
-        return (*arg0 >> 8) & 1;
-    if (*arg0 & 0x100)
+        return 1 & (*arg0 >> 8);
+    do
     {
-        int wait = ((arg2 == 0) ? 0x1000000 : arg2) - 1;
-        do
+        if (*arg0 & 0x100)
         {
-            if (wait < 0)
+            do
             {
-                printf(data_002AFBE8);
-                if (*arg0 & 0x100)
-                    *arg0 &= ~0x100;
-            }
-            wait--;
-        } while (*arg0 & 0x100);
-    }
+                {
+                    int gone = 0;
+                    do
+                    {
+                        __typeof__((((arg2 == 0) ? 0x1000000 : arg2) - 1)) tmp1 = (((0 == arg2) ? 0x1000000 : arg2) - 1);
+                        tmp1--;
+                        if (tmp1 < 0)
+                        {
+                            printf(data_002AFBE8);
+                            if (*arg0 & 0x100)
+                                *arg0 &= (~0x100);
+                        }
+                    } while (gone);
+                }
+            } while (*arg0 & 0x100);
+        }
+    } while (0);
     return 0;
 }
 #endif
@@ -1332,22 +1383,25 @@ void func_00246168(volatile u32 *arg0, int arg1)
 {
     if (*arg0 & 0x100)
     {
-        int wait = 0xFFFFFF;
+        s16 wait;
+        wait = 0xFFFFFF;
+        __typeof__(wait) tmp2 = wait;
         do
         {
-            if (wait < 0)
+            tmp2 = wait - (1);
+            if (!(!(wait < 0)))
             {
                 printf(data_002AFBE8);
                 if (*arg0 & 0x100)
-                    *arg0 &= ~0x100;
+                    *arg0 = *arg0 & (~0x100);
             }
-            wait--;
         } while (*arg0 & 0x100);
     }
+    __typeof__(arg1) tmp1 = arg1;
     if (arg0[0xC] != (u32)-1)
-        arg0[0xC] = arg1;
-    arg0[8] = 0;
+        arg0[0xC] = tmp1;
     *arg0 = (*arg0 & ~0xC) | 0x105;
+    arg0[8] = 0;
 }
 #endif
 
@@ -1366,26 +1420,27 @@ int func_00244980(int arg0, int arg1, int arg2, u32 *arg3)
 {
     if (data_0027E310 > 0)
         ((void (*)(void *, int))func_0023B2A0)(data_002AFA90, arg0);
-    u32 err = 0;
     if (data_0027FD70 == 0)
         return 0;
+    u8 err = 0;
+    u32 r;
     int done = 0;
     sceSifWriteBackDCache(arg1, arg0 << 0xB);
-    if (arg2 != 0)
+    if (arg2)
     {
         for (;;)
         {
-            u32 r = (u32)func_00244BF8(0, arg0 - done, arg1 + (done << 0xB), 2, data_002B8ED8);
-            int n = r & 0xFFFF;
+            r = (u32)func_00244BF8(0, arg0 - done, arg1 + (done << 0xB), 2, data_002B8ED8);
             u32 e = r >> 0x10;
+            int n = r & 0xFFFF;
             done += n;
             if (e != 0)
             {
                 err = e;
-                if (data_0027E310 > 0)
+                if (!(data_0027E310 <= 0))
                     ((void (*)(void *, int, int, int, u32))func_0023B2A0)(data_002AFAC0, done, n, arg0, e);
             }
-            else if (n == 0)
+            else if ((r & 0xFFFF) == 0)
             {
                 func_002432B8(8);
             }
@@ -1398,7 +1453,8 @@ int func_00244980(int arg0, int arg1, int arg2, u32 *arg3)
     }
     else
     {
-        u32 r = (u32)func_00244BF8(0, arg0, arg1, 2, data_002B8ED8);
+        __typeof__(func_00244BF8(0, arg0, arg1, 2, data_002B8ED8)) tmp1 = func_00244BF8(0, arg0, arg1, 2, data_002B8ED8);
+        u32 r = (u32)tmp1;
         done = r & 0xFFFF;
         *arg3 = r >> 0x10;
     }
@@ -1421,12 +1477,12 @@ int func_00245E40(int arg0)
         if (data_0027FDB8[i] != 0)
         {
             char *p = (char *)data_0027FD78[i];
-            *(int *)(p + 0x80) = 0;
             *(int *)(p + 0) = 0;
             *(int *)(p + 0x30) = 0;
             *(int *)(p + 0x10) = 0;
             *(int *)(p + 0x50) = 0;
             *(int *)(p + 0x40) = 0;
+            *(int *)(p + 0x80) = 0;
         }
     }
     *(volatile int *)0x1000E010 = 0xFF1F;
@@ -1461,34 +1517,47 @@ extern "C" void CopyUncachedEnds2435B0(u32);
 // 0x00244BF8: still differs from the game.
 int func_00244BF8(int arg0, int arg1, int arg2, int arg3, void *arg4)
 {
+    int dbg;
     if (func_00243B80(0xF) == 0)
         return 0;
-    int dbg = data_0027E310;
-    if (dbg > 0)
-        func_0023B2A0(data_002AFB70);
-    *(int *)(data_0027E400 + 0) = arg0;
-    *(int *)(data_0027E400 + 4) = arg1;
-    *(int *)(data_0027E400 + 8) = arg2;
-    *(int *)(data_0027E400 + 0xC) = arg3;
-    if (arg4 != 0)
-    {
-        *(u8 *)(data_0027E400 + 0x10) = ((u8 *)arg4)[0];
-        *(u8 *)(data_0027E400 + 0x11) = ((u8 *)arg4)[1];
-        *(u8 *)(data_0027E400 + 0x12) = ((u8 *)arg4)[2];
-    }
-    if (dbg > 0)
+    __typeof__(arg2) tmp1 = arg2;
+    do {
+        dbg = data_0027E310;
+        if (!((data_0027E310) <= 0))
+            func_0023B2A0(data_002AFB70);
+    } while (0);
+    *(int *)(0 + data_0027E400) = arg0;
+    do {
+        *(int *)(4 + data_0027E400) = arg1;
+        do {
+            *(int *)(8 + data_0027E400) = tmp1;
+            *(int *)(data_0027E400 + 0xC) = arg3;
+            if (arg4)
+            {
+                *(u8 *)(0x10 + data_0027E400) = ((u8 *)arg4)[0];
+                *(u8 *)(0x11 + data_0027E400) = ((u8 *)arg4)[1];
+                *(u8 *)(data_0027E400 + 0x12) = ((u8 *)arg4)[2];
+            }
+        } while (0);
+    } while (0);
+    if (!(dbg < 1))
         func_0023B2A0(data_002AFB88);
     sceSifWriteBackDCache((int)data_0027E400, 0x14);
-    if (sceSifCallRpc(data_0027F4D0, 9, 0, data_0027E400, 0x14, data_0027E380, 4, 0, 0) >= 0)
+    if (!(sceSifCallRpc(data_0027F4D0, 9, 0, data_0027E400, 0x14, data_0027E380, 4, 0, 0) >= 0))
+    {
+        SignalSema(data_0027E328);
+        return 0;
+    }
+    else
     {
         if (data_0027E310 > 0)
             func_0023B2A0(data_002AFBA0);
-        int res = *(int *)((u32)data_0027E380 | 0x20000000);
+        __typeof__(*(int *)((u32)data_0027E380 | 0x20000000)) tmp2 = *(int *)((u32)data_0027E380 | 0x20000000);
+        int res;
+        res = tmp2;
         SignalSema(data_0027E328);
         return res;
     }
-    SignalSema(data_0027E328);
-    return 0;
 }
 #endif
 
@@ -1496,44 +1565,52 @@ int func_00244BF8(int arg0, int arg1, int arg2, int arg3, void *arg4)
 // 0x002445A8: still differs from the game.
 int func_002445A8(int arg0, int arg1, int *arg2, void *arg3)
 {
-    if (!(data_0027E334 & 1) && func_00243CF0() == 6)
+    if (!(1 & data_0027E334) && func_00243CF0() == 6)
         return 0;
+    u8 *mode;
     if (func_00243B80(4) == 0)
         return 0;
-    *(int *)(data_0027E400 + 0) = arg0;
+    *(int *)(0 + data_0027E400) = arg0;
     *(int *)(data_0027E400 + 4) = arg1;
     *(int **)(data_0027E400 + 8) = arg2;
-    u8 *mode = (u8 *)arg3;
+    __typeof__(arg3) tmp1 = arg3;
+    *(char **)(data_0027E400 + 0x10) = data_0027F400;
+    mode = (u8 *)tmp1;
+    u16 sz;
     *(u8 *)(data_0027E400 + 0xC) = mode[0];
     *(u8 *)(data_0027E400 + 0xD) = mode[1];
-    *(char **)(data_0027E400 + 0x10) = data_0027F400;
     *(u8 *)(data_0027E400 + 0xE) = mode[2];
-    *(int **)(data_0027E400 + 0x14) = &data_0027F4C0;
-    int sz;
+    do {
+        *(int **)(data_0027E400 + 0x14) = &data_0027F4C0;
+    } while (0);
     if (mode[2] == 1)
-        sz = arg1 * 0x918;
-    else if (mode[2] == 2)
+        sz = 0x918 * arg1;
+    else if (2 == mode[2])
         sz = arg1 * 0x924;
     else
         sz = arg1 << 0xB;
     data_0027F4C0 = 0;
-    if (!(data_0027E334 & 2))
-        sceSifWriteBackDCache((int)arg2, sz);
+    do {
+        if (!(data_0027E334 & 2))
+            sceSifWriteBackDCache((int)arg2, sz);
+    } while (0);
     sceSifWriteBackDCache((int)data_0027F400, 0x90);
     sceSifWriteBackDCache((int)data_0027E400, 0x18);
     sceSifWriteBackDCache((int)&data_0027F4C0, 4);
     if (data_0027E310 > 0)
         func_0023B2A0(data_002AFA28);
-    data_0027E354 = 1;
+    do {
+        data_0027E354 = 1;
+    } while (0);
     data_0027E330 = 1;
-    if (sceSifCallRpc(data_0027F4D0, 1, 1, data_0027E400, 0x18, 0, 0, (void *)CopyUncachedEnds2435B0, data_0027F400) >= 0)
+    __typeof__(sceSifCallRpc(data_0027F4D0, 1, 1, data_0027E400, 0x18, 0, 0, (void *)CopyUncachedEnds2435B0, data_0027F400)) tmp2 = sceSifCallRpc(data_0027F4D0, 1, 1, data_0027E400, 0x18, 0, 0, (void *)CopyUncachedEnds2435B0, data_0027F400);
+    if (tmp2 >= 0)
     {
-        if (data_0027E310 > 0)
+        if (0 < data_0027E310)
             func_0023B2A0(data_002AFA40);
         return 1;
     }
-    data_0027E354 = 0;
-    data_0027E330 = 0;
+    data_0027E354 = data_0027E330 = 0;
     SignalSema(data_0027E328);
     return 0;
 }
@@ -1667,44 +1744,52 @@ int func_002442E8(int arg0)
     func_00243650();
     if (data_0027E32C == PollSema(data_0027E32C))
     {
-        if (func_00243E28(1) == 0)
+        do
         {
-            sceSifInitRpc(0);
-            if (data_0027E344 < 0)
+            if (func_00243E28(1) == 0)
             {
-                while (1)
+                do
                 {
-                    if (sceSifBindRpc(data_002B8E90, 0x8000059A, 0) < 0)
+                    sceSifInitRpc(0);
+                    if (data_0027E344 < 0)
                     {
-                        if (data_0027E310 > 0)
-                            func_0023B2A0(data_002AF9F0);
-                        int i = 0x100000;
-                        do { i--; } while (i != -1);
-                        continue;
+                        while (1)
+                        {
+                            for (int gone = 0; gone < 1; gone++) ;
+                            if (sceSifBindRpc(data_002B8E90, 0x8000059A, 0) < 0)
+                            {
+                                if (data_0027E310 > 0)
+                                    func_0023B2A0(data_002AF9F0);
+                                s32 i = 0x100000;
+                                do { i--; } while (-1 != i);
+                                continue;
+                            }
+                            if (!data_002B8E90[9])
+                            {
+                                int i = 0x100000;
+                                continue;
+                                do { i--; } while (i != -1);
+                            }
+                            break;
+                        }
+                        data_0027E344 = 0;
                     }
-                    if (data_002B8E90[9] == 0)
-                    {
-                        int i = 0x100000;
-                        do { i--; } while (i != -1);
-                        continue;
-                    }
-                    break;
+                    data_002B8ED0 = arg0;
+                    sceSifWriteBackDCache(&data_002B8ED0, 4);
+                } while (0);
+                if (sceSifCallRpc(data_002B8E90, 0, 0, &data_002B8ED0, 4, data_0027F500, 4, 0, 0) >= 0)
+                {
+                    if (data_0027E310 > 0)
+                        func_0023B2A0(data_002AFA10);
+                    int res = *(int *)((u32)data_0027F500 | 0x20000000);
+                    SignalSema(data_0027E32C);
+                    return res;
                 }
-                data_0027E344 = 0;
+                { int gone = 0; do { } while (gone); }
             }
-            data_002B8ED0 = arg0;
-            sceSifWriteBackDCache(&data_002B8ED0, 4);
-            if (sceSifCallRpc(data_002B8E90, 0, 0, &data_002B8ED0, 4, data_0027F500, 4, 0, 0) >= 0)
-            {
-                if (data_0027E310 > 0)
-                    func_0023B2A0(data_002AFA10);
-                int res = *(int *)((u32)data_0027F500 | 0x20000000);
-                SignalSema(data_0027E32C);
-                return res;
-            }
-        }
+            return (arg0 == 8) ? -1 : 6;
+        } while (0);
         SignalSema(data_0027E32C);
-        return (arg0 == 8) ? -1 : 6;
     }
     return 6;
 }

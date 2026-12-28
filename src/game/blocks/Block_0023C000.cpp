@@ -31,13 +31,16 @@ int GetFileSlot23C348(u32 arg0)
 {
     InitFileSlotSemas23C260();
     WaitSema(data_0027E2D8);
+    __typeof__(arg0) tmp1 = arg0;
     if (arg0 >= 0x20U)
     {
         SignalSema(data_0027E2D8);
         return 0;
     }
     SignalSema(data_0027E2D8);
-    return (arg0 * 0x10) + 0x2B7A80;
+    do {
+        return (tmp1 * 0x10) + 0x2B7A80;
+    } while (0);
 }
 #endif
 
@@ -243,39 +246,43 @@ int func_0023F860(int arg0)
 // 0x0023D930: 73 of 115 words differ
 int func_0023D930(u32 arg0, int arg1, const void *arg2, u32 arg3, int arg4, u32 arg5)
 {
+    s32 res;
+    int semaId;
     SemaParam23E110 sema;
     int retVal;
+    do {
+        ((void (*)(int))WaitFileSema23C7C8)(0x1A);
+    } while (0);
     char *temp_s2 = (char *)GetFileSlot23C348(arg0);
-    ((void (*)(int))WaitFileSema23C7C8)(0x1A);
-    if (data_0027E2D0 == 0)
+    if (!data_0027E2D0)
     {
         InitFileRpc23C808();
     }
-    if (temp_s2 == 0 || *(int *)(temp_s2 + 4) == 0)
+    if (!temp_s2 || *(int *)(temp_s2 + 4) == 0)
     {
         SignalFileSema23C7F8();
         return -9;
     }
-    if (arg3 >= 0x401U || arg5 >= 0x401U)
+    if (0x401U <= arg3 || arg5 >= 0x401U)
     {
         return -0x16;
     }
-    if (arg2 == 0)
+    if (!arg2)
     {
-        *(u32 *)(data_002B69C0 + 0x41C) = 0U;
+        *(u32 *)(0x41C + data_002B69C0) = 0U;
     }
     else
     {
-        memcpy(data_002B69C0 + 0x14, arg2, arg3);
+        memcpy(0x14 + data_002B69C0, arg2, arg3);
     }
     *(int *)(data_002B69C0 + 0x10) = arg1;
     *(int *)(data_002B69C0 + 0xC) = *(int *)temp_s2;
-    *(u32 *)(data_002B69C0 + 0x41C) = arg3;
-    sema.maxCount = 1;
+    *(u32 *)(0x41C + data_002B69C0) = arg3;
     sema.initCount = 0;
+    sema.maxCount = 1;
+    semaId = CreateSema(&sema);
     sema.option = 0;
-    int semaId = CreateSema(&sema);
-    *(u32 *)(data_002B69C0 + 0x418) = arg5;
+    *(u32 *)(0x418 + data_002B69C0) = arg5;
     *(int **)(data_002B69C0 + 4) = &retVal;
     *(int *)(data_002B69C0 + 8) = 4;
     *(int *)(data_002B69C0 + 0x414) = arg4;
@@ -287,16 +294,18 @@ int func_0023D930(u32 arg0, int arg1, const void *arg2, u32 arg3, int arg4, u32 
         SignalFileSema23C7F8();
         return -0xB;
     }
-    int res = *(int *)((u32)&data_002B7600 | 0x20000000);
+    res = *(int *)((u32)&data_002B7600 | 0x20000000);
     SignalFileSema23C7F8();
-    if (res == 0)
+    if (!res)
     {
         DeleteSema(semaId);
         return -0xB;
     }
     WaitSema(semaId);
-    DeleteSema(semaId);
-    return retVal;
+    do {
+        DeleteSema(semaId);
+        return retVal;
+    } while (0);
 }
 #endif
 
@@ -378,29 +387,37 @@ int func_0023F9E8(u8 *arg0, int arg1)
 {
     if (data_0027E2E4 < 0)
         return 0;
-    u8 c = *arg0;
-    data_002B7DC0[4] = c;
-    int i = 0;
-    if (c != 0)
+    data_002B7DC0[4] = (*arg0);
+    u8 i;
+    for (s8 gone = 0; gone; gone = 0) ;
+    i = 0;
+    if ((*arg0))
     {
-        i = 1;
+        do { } while (0);
         while (i < 0xFC)
         {
-            u8 ch = arg0[i];
+            __typeof__(arg0) tmp1 = arg0;
+            i += (1);
+            u8 ch;
+            for (u8 gone = 0; gone < 0; gone++) ;
+            do {
+                ch = tmp1[i];
+            } while (0);
+            { int gone = 0; while (gone) gone = 0; }
             data_002B7DC0[4 + i] = ch;
-            if (ch == 0)
+            if (!(ch))
                 break;
-            i++;
         }
     }
     if (i == 0xFC)
     {
+        i = 1;
         i = 0xFB;
         data_002B7DC0[0xFF] = 0;
     }
-    *(int *)data_002B7DC0 = arg1;
     data_002B7DC0[0xFF] = 0;
-    if (sceSifCallRpc(data_002B7D00, 3, 0, data_002B7DC0, i + 5, &data_002B7D40, 4, 0, 0) < 0)
+    *(int *)data_002B7DC0 = arg1;
+    if (sceSifCallRpc(data_002B7D00, 3, 0, data_002B7DC0, 5 + i, &data_002B7D40, 4, 0, 0) < 0)
         return -1;
     return data_002B7D40;
 }
@@ -411,36 +428,36 @@ int func_0023E458(u32 arg0, int arg1)
 {
     SemaParam23E110 sp10;
     int retVal;
+    *(int **)(data_002B69C0 + 4) = &retVal;
     void *slot = (void *)GetFileSlot23C348(arg0);
     WaitFileSema23C7C8_2(0xB);
-    if (data_0027E2D0 == 0)
+    if (!data_0027E2D0)
     {
         SignalFileSema23C7F8();
         return -1;
     }
-    if (slot == 0 || *(int *)((char *)slot + 4) == 0)
+    if (!slot || *(int *)((char *)slot + 4) == 0)
     {
         SignalFileSema23C7F8();
         return -9;
     }
-    *(int *)(data_002B69C0 + 0x10) = arg1;
-    *(int *)(data_002B69C0 + 0xC) = *(int *)slot;
+    *(int *)(0xC + data_002B69C0) = *(int *)slot;
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
     int semaId = CreateSema(&sp10);
     *(int *)data_002B69C0 = semaId;
-    *(int **)(data_002B69C0 + 4) = &retVal;
-    *(int *)(data_002B69C0 + 8) = 4;
+    *(int *)(8 + data_002B69C0) = 4;
+    *(int *)(0x10 + data_002B69C0) = arg1;
     if (sceSifCallRpc(data_002B7C80, 0xB, 0, data_002B69C0, 0x20, &data_002B7600, 4, 0, 0) < 0)
     {
         WaitSema(semaId);
         SignalFileSema23C7F8();
         return -0xB;
     }
-    int res = *(int *)((u32)&data_002B7600 | 0x20000000);
+    u32 res = *(int *)((u32)&data_002B7600 | 0x20000000);
     SignalFileSema23C7F8();
-    if (res == 0)
+    if (!res)
     {
         DeleteSema(semaId);
         return -0xB;
@@ -543,32 +560,35 @@ s64 func_0023EFC8(int arg0, s64 arg1, int arg2)
 {
     UnkPacket23EFC8 *packet = (UnkPacket23EFC8 *)data_002B69C0;
     SemaParam23E110 sema;
-    s64 result;
     int *file = (int *)GetFileSlot23C348(arg0);
+    s64 result;
     ((void (*)(int))WaitFileSema23C7C8)(0x16);
-    if (data_0027E2D0 == 0)
+    if (!data_0027E2D0)
     {
         SignalFileSema23C7F8();
-        return -1;
+        do {
+            return -1;
+        } while (0);
     }
     int flags;
-    if (file == 0 || (flags = file[1]) == 0)
+    if (!file || !(flags = file[1]))
     {
         SignalFileSema23C7F8();
         return -9;
     }
     packet->mField0C = file[0];
     packet->mField10 = arg1;
+    __typeof__(flags) tmp1 = flags;
     packet->mField18 = arg2;
     packet->mSlot1C = (UnkNode23E250 *)file - data_002B7A80;
-    sema.maxCount = 1;
     sema.initCount = 0;
+    sema.maxCount = 1;
     sema.option = 0;
     int id = CreateSema(&sema);
     packet->mResult04 = &result;
     packet->mResultSize08 = 8;
     packet->mSema00 = id;
-    if (flags & 0x8000)
+    if (0x8000 & flags)
     {
         WaitSema(data_0027E2DC);
         for (int i = 0; i < 0x20; i++)
@@ -588,14 +608,14 @@ s64 func_0023EFC8(int arg0, s64 arg1, int arg2)
         SignalFileSema23C7F8();
         return -0xB;
     }
-    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    u32 accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
     SignalFileSema23C7F8();
-    if (accepted == 0)
+    if (!accepted)
     {
         DeleteSema(id);
         return -0xB;
     }
-    if (flags & 0x8000)
+    if (tmp1 & 0x8000)
     {
         DeleteSema(id);
         return 0;
@@ -1457,17 +1477,23 @@ int func_0023FAD8()
         {
             if (sceSifBindRpc(data_002B80C0, 0x80000006, 0) < 0)
                 return -1;
-            if (*(int *)((char *)data_002B80C0 + 0x24) != 0)
+            __typeof__(*(int *)((char *)data_002B80C0 + 0x24)) tmp1 = *(int *)((char *)data_002B80C0 + 0x24);
+            { int gone = 0; do { } while (gone); }
+            if (0 != tmp1)
                 break;
-            int wait = 0x100000;
+            u8 wait = 0x100000;
             do {
-                wait--;
-            } while (wait != -1);
+                wait -= 1;
+            } while (-1 != wait);
         }
         data_0027E2E8 = 0;
         if (sceSifCallRpc(data_002B80C0, 0xFF, 0, 0, 0, &data_002B7EC0, 4, 0, 0) < 0)
             return -0x10001;
-        data_002B80E8 = *(int *)((char *)&data_002B7EC0);
+        do {
+            for (int gone = 0; gone < 1; gone++) ;
+        } while (0);
+        __typeof__(*(int *)((char *)&data_002B7EC0)) tmp2 = *(int *)((char *)&data_002B7EC0);
+        data_002B80E8 = tmp2;
     }
     return 0;
 }
@@ -1624,11 +1650,11 @@ int sceClose(int arg0)
 // 0x0023CE78: 94/143 diffs (bnez vs bnel on file[1], loop register/delay slot).
 int sceLseek(int arg0, int arg1, int arg2)
 {
-    int *pkt = (int *)data_002B69C0;
     SemaParam23E110 sema;
-    int result;
     int *file = (int *)GetFileSlot23C348(arg0);
     ((int (*)(int))WaitFileSema23C7C8)(4);
+    int *pkt = (int *)data_002B69C0;
+    int result;
     if (data_0027E2D0 == 0)
     {
         SignalFileSema23C7F8();
@@ -1640,17 +1666,17 @@ int sceLseek(int arg0, int arg1, int arg2)
         return -9;
     }
     int flags = file[1];
-    pkt[4] = arg1;
     pkt[3] = file[0];
+    pkt[4] = arg1;
     pkt[5] = arg2;
     pkt[6] = (int)((UnkNode23E250 *)file - data_002B7A80);
     sema.maxCount = 1;
     sema.initCount = 0;
     sema.option = 0;
     int id = CreateSema(&sema);
-    pkt[2] = 4;
     pkt[1] = (int)&result;
     pkt[0] = id;
+    pkt[2] = 4;
     if (flags & 0x8000)
     {
         WaitSema(data_0027E2DC);
@@ -1703,64 +1729,70 @@ int sceRead(int arg0, int arg1, int arg2)
     if (data_0027E2D0 == 0)
     {
         SignalFileSema23C7F8();
-        return -1;
+        do {
+            return -1;
+        } while (0);
     }
     int flags;
-    if (file == 0 || (flags = file[1]) == 0)
+    if (0 == file || 0 == (flags = file[1]))
     {
         SignalFileSema23C7F8();
         return -9;
     }
-    pkt[3] = file[0];
-    pkt[7] = (int)((UnkNode23E250 *)file - data_002B7A80);
-    pkt[4] = arg1;
-    pkt[5] = arg2;
-    sema.maxCount = 1;
-    sema.initCount = 0;
-    sema.option = 0;
-    int id = CreateSema(&sema);
-    pkt[2] = 4;
-    pkt[1] = (int)&result;
-    pkt[0] = id;
-    if (flags & 0x8000)
+    else
     {
-        WaitSema(data_0027E2DC);
-        for (int i = 0; i < 0x20; i++)
+        pkt[3] = file[0];
+        pkt[7] = (int)((UnkNode23E250 *)file - data_002B7A80);
+        pkt[4] = arg1;
+        pkt[5] = arg2;
+        sema.maxCount = 1;
+        sema.initCount = 0;
+        sema.option = 0;
+        int id = CreateSema(&sema);
+        pkt[1] = (int)&result;
+        pkt[2] = 4;
+        pkt[0] = id;
+        if (flags & 0x8000)
         {
-            if (data_0027E250[i] == -1)
+            WaitSema(data_0027E2DC);
+            for (int i = 0; i < 0x20; i++)
             {
-                data_0027E250[i] = pkt[0];
-                pkt[0] = -pkt[0];
-                break;
+                if (data_0027E250[i] == -1)
+                {
+                    data_0027E250[i] = pkt[0];
+                    pkt[0] = -pkt[0];
+                    break;
+                }
             }
+            SignalSema(data_0027E2DC);
         }
-        SignalSema(data_0027E2DC);
-    }
-    if (!(flags & 0x20000000))
-        sceSifWriteBackDCache((void *)arg1, arg2);
-    sceSifWriteBackDCache(data_002B7640, 0xA4);
-    sceSifWriteBackDCache(data_002B69C0, 0x20);
-    if (sceSifCallRpc(data_002B7C80, 2, 0, data_002B69C0, 0x20, &data_002B7600, 4, 0, 0) < 0)
-    {
-        DeleteSema(id);
+        if (!(flags & 0x20000000))
+            sceSifWriteBackDCache((void *)arg1, arg2);
+        sceSifWriteBackDCache(data_002B7640, 0xA4);
+        sceSifWriteBackDCache(data_002B69C0, 0x20);
+        { int gone = 0; do { } while (gone); }
+        if (sceSifCallRpc(data_002B7C80, 2, 0, data_002B69C0, 0x20, &data_002B7600, 4, 0, 0) < 0)
+        {
+            DeleteSema(id);
+            SignalFileSema23C7F8();
+            return -0xB;
+        }
+        int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
         SignalFileSema23C7F8();
-        return -0xB;
-    }
-    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
-    SignalFileSema23C7F8();
-    if (accepted == 0)
-    {
+        if (accepted == 0)
+        {
+            DeleteSema(id);
+            return -0xB;
+        }
+        if (flags & 0x8000)
+        {
+            DeleteSema(id);
+            return 0;
+        }
+        WaitSema(id);
         DeleteSema(id);
-        return -0xB;
+        return result;
     }
-    if (flags & 0x8000)
-    {
-        DeleteSema(id);
-        return 0;
-    }
-    WaitSema(id);
-    DeleteSema(id);
-    return result;
 }
 #endif
 
@@ -1779,7 +1811,7 @@ void func_0023C058(int arg0)
     int n = 0;
     int (*cb)(int, int, int) = (int (*)(int, int, int))p[1];
     int res = cb(p[9], p[2], p[3]);
-    if (res != 0)
+    if (0 != res)
         n = p[11];
     if (p[3] > 0)
         sceSifWriteBackDCache((void *)p[2], p[3]);
@@ -1788,22 +1820,18 @@ void func_0023C058(int arg0)
     DIntr();
     u32 flags = (u32)p[13];
     void *pkt;
-    if (flags & 4)
-        pkt = func_0023B5C0(data_002B6940, flags >> 16);
-    else
-        pkt = NextRingPacket23B590(data_002B6940);
+    pkt = (4 & flags) ? func_0023B5C0(data_002B6940, flags >> 16) : NextRingPacket23B590(data_002B6940);
     EIntr();
     int *qp = (int *)pkt;
-    qp[8] = 0x8000000A;
     qp[7] = p[7];
+    qp[8] = 0x8000000A;
     if (p[12] != 0)
     {
         while (sceSifSendCmd(0x80000008, (int)pkt, 0x40, res, p[10], n) == 0)
             ;
         return;
     }
-    qp[6] = 0;
-    qp[4] = 0;
+    qp[4] = qp[6] = 0;
     int cnt = 0;
     if (n > 0)
     {
@@ -1820,7 +1848,7 @@ void func_0023C058(int arg0)
     cnt++;
     while (sceSifSetDma((int *)sp, cnt) == 0)
     {
-        int i = 0x100000;
+        u32 i = 0x100000;
         do
         {
             i--;

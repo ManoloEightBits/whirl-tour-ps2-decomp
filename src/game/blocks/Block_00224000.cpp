@@ -445,24 +445,25 @@ extern "C" void func_00224EC0(char *, int *, f32 *, f32 *, f32 *, const f32 *, f
 void func_00226970(char *arg0, char *arg1, const f32 *arg2, const f32 *arg3)
 {
     VuVec center, speed, a, b;
-    f32 r;
     int kind;
+    f32 r;
     f32 dist;
     VuSetZero(&center);
     r = *(f32 *)(arg1 + 0x98);
+    __typeof__(arg0) tmp1 = arg0;
+    __typeof__(arg3) tmp2 = arg3;
     if (arg3[0] * arg3[0] + arg3[1] * arg3[1] + arg3[2] * arg3[2] < 1e-10f)
     {
         f32 *v = &speed.x;
         v[0] = 0.0f;
-        v[1] = 1.0f;
+        (&speed.x)[1] = 1.0f;
         v[2] = 0.0f;
     }
     else
         VuCopy(&speed, arg3);
     SetPlaneThroughPoint208EE8__FPfPCf(&speed.x, &center.x);
-    NormalizePlane208F20__FPf(&speed.x);
     kind = -1;
-    dist = arg2[0] * center.x + arg2[1] * center.y + arg2[2] * center.z + arg2[3];
+    dist = center.x * arg2[0] + arg2[1] * center.y + arg2[2] * center.z + arg2[3];
     if (dist <= 0.0f)
     {
         if (r <= __builtin_fabsf(dist))
@@ -473,23 +474,25 @@ void func_00226970(char *arg0, char *arg1, const f32 *arg2, const f32 *arg3)
         kind = 0;
     else
         kind = IntersectPlanesWithSphere226C88((int)arg0, arg2, &speed.x, &center.x, &r, &a.x, &b.x) ? 3 : 4;
-    *(f32 *)(arg0 + 0x90) = 0.0f;
+    *(f32 *)(tmp1 + 0x90) = 0.0f;
+    NormalizePlane208F20__FPf(&speed.x);
     VuSetZero(arg0 + 0xA0);
-    if (kind == 0)
+    if (0 == kind)
     {
-        *(f32 *)(arg0 + 0x90) = r * r * r * 4.1887903f;
-        VuCopy(arg0 + 0xA0, &center);
+        *(f32 *)(0x90 + arg0) = r * r * r * 4.1887903f;
+        do {
+            VuCopy(arg0 + 0xA0, &center);
+        } while (0);
     }
     else if (kind >= 0 && kind < 5)
     {
         f32 h = r + dist;
-        f32 k = r * 3.0f - h;
-        *(f32 *)(arg0 + 0x90) = h * (h * 3.1415927f) * k * 0.33333334f;
-        f32 shift = (r * (r * 4.0f) - r * (h * 4.0f) + h * h) * 0.75f / k;
+        *(f32 *)(0x90 + arg0) = h * (h * 3.1415927f) * (r * 3.0f - h) * 0.33333334f;
+        h = (r * (r * 4.0f) - r * (h * 4.0f) + h * h) * 0.75f / (r * 3.0f - h);
         VuCopy(arg0 + 0xA0, &center);
-        VuAddScaled(arg0 + 0xA0, arg0 + 0xA0, arg2, shift);
+        VuAddScaled(arg0 + 0xA0, arg0 + 0xA0, arg2, h);
     }
-    func_00224EC0(arg0, &kind, &dist, &r, &center.x, arg3, &speed.x, arg2, &a.x, &b.x);
+    func_00224EC0(arg0, &kind, &dist, &r, &center.x, tmp2, &speed.x, arg2, &a.x, &b.x);
 }
 #endif
 
@@ -527,13 +530,12 @@ static inline f32 Side228588(const Point228588 *plane, const f32 *p)
 int func_00228588(char *arg0, char *arg1, char *arg2, f32 *arg3)
 {
     VuVec cross;
-    VuVec d;
     VecCross208410(&cross, arg0, arg1);
+    VuVec d;
     if (cross.x * cross.x + cross.y * cross.y + cross.z * cross.z < 1.00000005e-20f)
     {
+        d.y = d.x = (0.0f);
         f32 none = 0.0f;
-        d.x = none;
-        d.y = none;
         d.z = none;
         VuAddScaled(&d, &d, arg0, -none);
         if (Out228588(&d, arg3) < 1.00000005e-20f)
@@ -551,10 +553,8 @@ int func_00228588(char *arg0, char *arg1, char *arg2, f32 *arg3)
     c.z += cross.z;
     Point228588 plane;
     PlaneFromPoints208C38__FP11Vec4_208C38PC8PhysVec3N21(&plane, &a, &b, &c);
-    f32 *at = (f32 *)(arg0 + 0x10);
-    f32 ay = at[1];
-    f32 az = at[2];
-    f32 from = plane.x * at[0] + plane.y * ay + plane.z * az + plane.w;
+    f32 *at = (f32 *)(0x10 + arg0);
+    f32 from = plane.x * at[0] + plane.y * (at[1]) + plane.z * (at[2]) + plane.w;
     Point228588 end = *(Point228588 *)at;
     end.x += *(f32 *)arg0;
     end.y += *(f32 *)(arg0 + 4);
@@ -572,21 +572,20 @@ int func_00228588(char *arg0, char *arg1, char *arg2, f32 *arg3)
     }
     else
         VuAddScaled(arg2, at, arg0, -(from / span));
-    f32 *o = (f32 *)(arg1 + 0x10);
+    at = (f32 *)(0x10 + arg1);
     f32 *p = (f32 *)arg2;
     f32 *dir = (f32 *)arg1;
-    f32 oy = o[1];
-    f32 oz = o[2];
-    f32 x = p[0] - o[0];
-    f32 y = p[1] - oy;
-    f32 z = p[2] - oz;
+    f32 x = p[0] - at[0];
+    f32 y;
+    y = p[1] - (at[1]);
+    f32 z = p[2] - (at[2]);
     d.x = x;
     d.y = y;
     d.z = z;
     VuAddScaled(&d, &d, arg1, -(dir[0] * x + dir[1] * y + dir[2] * z));
-    int ret = 0;
-    f32 r = Out228588(&d, arg3);
-    if (r < 1.00000005e-20f)
+    s8 ret = 0;
+    x = Out228588(&d, arg3);
+    if (x < 1.00000005e-20f)
         return ret;
     ret = 1;
     return ret;

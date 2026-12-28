@@ -495,14 +495,14 @@ int UnkObj191050::NameEquals1910F0(int idx, const char *name)
 #ifdef NON_MATCHING
 int UnkObj191050::Begin191128(int idx, const char *name)
 {
-    int ret = 0;
+    u8 ret = 0;
     if (func_00190D88() == 0)
     {
         mSlot48 = idx;
         strcpy((char *)this + (idx * 0x1A00 + 0x80) + 0x1900, name);
         mField34 = 0;
-        mAction30 = 3;
         mField3C = 0;
+        mAction30 = 3;
         ret = 1;
     }
     return ret;
@@ -996,22 +996,24 @@ struct UnkObj192130
 // 0x00192130: 22/69 diffs — saved register allocation ($s3..$s5) and loop increment placement.
 void *func_00192130(int arg0, int arg1, void *arg2, void *arg3, f32 fparg0)
 {
-    UnkObj192130 *obj = (UnkObj192130 *)MemAlloc1BD958(0x24);
+    UnkObj192130 *obj;
+    obj = (UnkObj192130 *)MemAlloc1BD958(0x24);
     if (obj != NULL)
     {
         obj->mField04 = fparg0;
-        obj->mField08 = arg1;
         obj->mField0C = arg2;
+        obj->mField08 = arg1;
         obj->mField00 = arg3;
-        obj->mField10 = 0;
-        obj->mField20 = 0;
+        obj->mField20 = obj->mField10 = 0;
         obj->mCount14 = arg0;
         obj->mField1C = -100.0f;
-        obj->mItems18 = (int **)MemAlloc1BD958(arg0 * 4);
+        obj->mItems18 = (int **)MemAlloc1BD958(4 * arg0);
         for (unsigned int i = 0; i < obj->mCount14; i++)
         {
             obj->mItems18[i] = CreateTextObj198E48(arg3, NULL, 0.0f, -100.0f, 0.0f);
-            *obj->mItems18[i] |= 2;
+            do {
+                *obj->mItems18[i] |= 2;
+            } while (0);
         }
     }
     return obj;
@@ -1070,7 +1072,9 @@ void func_001914A8(char *arg0, int *arg1)
     case 0:
         *arg1 = 1;
     case -0x65:
-        *(void (**)())(arg0 + 8) = func_0018FD88;
+        do {
+            *(void (**)())(8 + arg0) = func_0018FD88;
+        } while (0);
         break;
     }
 }
@@ -1402,8 +1406,11 @@ struct UnkCamera1918A0
 // 33 lines: order of the loads of the target and of the copies of the position. Tried: Set or plain stores, pointers to target and position, groups in do/while.
 void PlaceCamera1918A0(void *camera)
 {
+    f32 cosTilt;
+    Vec3f *target;
     UnkCamera1918A0 *arg0 = (UnkCamera1918A0 *)camera;
     Vec3f offset;
+    f32 sinTurn;
     Vec3f pos;
     switch (arg0->mKind00)
     {
@@ -1411,32 +1418,42 @@ void PlaceCamera1918A0(void *camera)
     {
         f32 sinTilt = Sin1B1910__Ff(arg0->mTilt28);
         f32 cosTilt = Cos1B19E8__Ff(arg0->mTilt28);
-        f32 sinTurn = Sin1B1910__Ff(arg0->mTurn24);
-        f32 cosTurn = Cos1B19E8__Ff(arg0->mTurn24);
-        do { offset.Set(arg0->mDistance20 * sinTilt * sinTurn, arg0->mDistance20 * cosTilt, arg0->mDistance20 * sinTilt * cosTurn); } while (0);
-        Vec3f *target = &arg0->mTarget04;
-        Vec3f *to = &arg0->mPos10;
-        pos.Set(offset.x + target->x, offset.y + target->y, offset.z + target->z);
+        sinTurn = Sin1B1910__Ff(arg0->mTurn24);
+        __typeof__(Cos1B19E8__Ff(arg0->mTurn24)) tmp5 = Cos1B19E8__Ff(arg0->mTurn24);
+        __typeof__(Cos1B19E8__Ff(arg0->mTurn24)) tmp3 = tmp5;
+        f32 cosTurn;
+        cosTurn = tmp3;
+        target = &arg0->mTarget04;
+        Vec3f *to;
+        to = &arg0->mPos10;
         to->x = pos.x;
-        to->y = pos.y;
-        to->z = pos.z;
+        do { offset.Set(arg0->mDistance20 * sinTilt * sinTurn, arg0->mDistance20 * cosTilt, arg0->mDistance20 * sinTilt * cosTurn); } while (0);
+        pos.Set(offset.x + target->x, offset.y + target->y, offset.z + target->z);
+        __typeof__(pos.y) tmp4 = pos.y;
+        for (u8 gone = 0; 0 > gone; gone++) ;
+        to->y = tmp4;
         break;
+        to->z = pos.z;
     }
     case 2:
         break;
     case 1:
     {
-        f32 sinTilt = Sin1B1910__Ff(arg0->mTilt28);
-        f32 cosTilt = Cos1B19E8__Ff(arg0->mTilt28);
-        f32 sinTurn = Sin1B1910__Ff(arg0->mTurn24);
-        f32 cosTurn = Cos1B19E8__Ff(arg0->mTurn24);
-        do { offset.Set(sinTilt * (sinTurn * -0.2f), cosTilt * -0.2f, sinTilt * (cosTurn * -0.2f)); } while (0);
-        Vec3f *target = &arg0->mTarget04;
-        Vec3f *to = &arg0->mPos10;
-        pos.Set(offset.x + target->x, offset.y + target->y, offset.z + target->z);
-        to->x = pos.x;
-        to->y = pos.y;
-        to->z = pos.z;
+        f32 sinTilt;
+        sinTilt = Sin1B1910__Ff(arg0->mTilt28);
+        cosTilt = Cos1B19E8__Ff(arg0->mTilt28);
+        f32 sinTurn;
+        sinTurn = Sin1B1910__Ff(arg0->mTurn24);
+        __typeof__(sinTilt) tmp2 = sinTilt;
+        __typeof__(Cos1B19E8__Ff(arg0->mTurn24)) tmp1 = Cos1B19E8__Ff(arg0->mTurn24);
+        do { offset.Set(tmp2 * (sinTurn * -0.2f), cosTilt * -0.2f, tmp2 * ((tmp1) * -0.2f)); } while (0);
+        Vec3f *target;
+        target = &arg0->mTarget04;
+        target = &arg0->mPos10;
+        target->x = pos.x;
+        pos.Set(offset.x + target->x, offset.y + target->y, target->z + offset.z);
+        target->y = pos.y;
+        target->z = pos.z;
         break;
     }
     }
@@ -1752,8 +1769,6 @@ void BuildTurnedParticles193E70(UnkNode193100 *nodeArg, int *count)
     }
 }
 
-// 0x00193400: 4/405 diffs (lui/mtc1 order of 0.5f and 255.0f in prologue).
-#ifdef NON_MATCHING
 void func_00193400(UnkNode193100 *nodeArg, int *count)
 {
     UnkNode193A58 *node = (UnkNode193A58 *)nodeArg;
@@ -1774,7 +1789,8 @@ void func_00193400(UnkNode193100 *nodeArg, int *count)
             f32 angle = turn + 1.5707964f;
             angle += 0.7853982f;
             f32 u = Cos1B19E8__Ff(angle) * 0.707f + 0.5f;
-            f32 v = Sin1B1910__Ff(angle) * 0.707f + 0.5f;
+            __typeof__(Sin1B1910__Ff(angle)) tmp1 = Sin1B1910__Ff(angle);
+            f32 v = tmp1 * 0.707f + 0.5f;
             COORD_193E70(u, v)
             COORD_193E70(v, 1.0f - u)
             COORD_193E70(1.0f - v, u)
@@ -1797,11 +1813,11 @@ void func_00193400(UnkNode193100 *nodeArg, int *count)
                 if (node->mDef10->mKeys54[k].mTime10 <= node->mAges2C[i] && node->mAges2C[i] < node->mDef10->mKeys54[k + 1].mTime10)
                     break;
                 k++;
-            } while (k < 4);
+            } while (4 > k);
             f32 t = (node->mAges2C[i] - def->mKeys54[k].mTime10) / (def->mKeys54[k + 1].mTime10 - def->mKeys54[k].mTime10);
             f32 red = (def->mKeys54[k].mRed00 + t * (def->mKeys54[k + 1].mRed00 - def->mKeys54[k].mRed00)) * 255.0f;
             f32 green = (def->mKeys54[k].mGreen04 + t * (def->mKeys54[k + 1].mGreen04 - def->mKeys54[k].mGreen04)) * 255.0f;
-            f32 blue = (def->mKeys54[k].mBlue08 + t * (def->mKeys54[k + 1].mBlue08 - def->mKeys54[k].mBlue08)) * 255.0f;
+            f32 blue = 255.0f * (def->mKeys54[k].mBlue08 + t * (def->mKeys54[k + 1].mBlue08 - def->mKeys54[k].mBlue08));
             f32 alpha = (def->mKeys54[k].mAlpha0C + t * (def->mKeys54[k + 1].mAlpha0C - def->mKeys54[k].mAlpha0C)) * 255.0f;
             for (int j = 0; j < 6; j++)
             {
@@ -1818,7 +1834,6 @@ void func_00193400(UnkNode193100 *nodeArg, int *count)
         }
     }
 }
-#endif
 
 extern "C" {
 int rand();

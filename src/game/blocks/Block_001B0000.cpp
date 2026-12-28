@@ -361,17 +361,23 @@ static inline f32 Dot1B20C0(const Vec3f &a, const Vec3f &b)
 // 43/65 diffs (float register allocation and scheduling in Box/Plane dot products)
 int func_001B20C0(Box1B20C0 *arg0, Plane1B20C0 *arg1)
 {
+    __typeof__(Dot1B20C0(arg1->mNormal, arg0->mCenter)) tmp1 = Dot1B20C0(arg1->mNormal, arg0->mCenter);
+    f32 d;
     f32 r = __builtin_fabsf(arg0->mExtX * Dot1B20C0(arg1->mNormal, arg0->mAxisX))
           + __builtin_fabsf(arg0->mExtY * Dot1B20C0(arg1->mNormal, arg0->mAxisY))
           + __builtin_fabsf(arg0->mExtZ * Dot1B20C0(arg1->mNormal, arg0->mAxisZ));
-    f32 d = Dot1B20C0(arg1->mNormal, arg0->mCenter) - arg1->mDist;
+    d = tmp1 - arg1->mDist;
     if (r < __builtin_fabsf(d))
     {
         if (d < 0.0f)
             return 1;
+        while (1) { break; }
         return 2;
     }
-    return 0;
+    else
+    {
+        return 0;
+    }
 }
 #endif
 
@@ -395,38 +401,37 @@ static inline f32 fabsf_in(f32 x) { return x < 0.0f ? -x : x; }
 // 2026-12-23: the body was rewritten; 38 of 81 words differ (counts above are older).
 void func_001B2AD8(UnkMat1B2AD8 *arg0, UnkQuat1B2AD8 *arg1)
 {
-    if (fabsf_in(arg1->x) < 1e-5f && fabsf_in(arg1->y) < 1e-5f && fabsf_in(arg1->z) < 1e-5f && fabsf_in(arg1->w) > 0.99999f)
+    f32 w;
+    f32 x2;
+    if (!(!(fabsf_in(arg1->x) < 1e-5f && fabsf_in(arg1->y) < 1e-5f && fabsf_in(arg1->z) < 1e-5f && fabsf_in(arg1->w) > 0.99999f)))
     {
         func_001C5BE0();
         return;
     }
-    f32 x = arg1->x;
-    f32 w = arg1->w;
-    f32 y = arg1->y;
-    f32 z = arg1->z;
-    f32 x2 = 2.0f * x;
-    f32 y2 = 2.0f * y;
-    f32 z2 = 2.0f * z;
-    f32 xx = x * x2;
-    f32 xz = x * z2;
-    f32 yz = y * z2;
-    f32 yy = y * y2;
-    f32 wy = w * y2;
-    f32 xy = x * y2;
-    f32 zz = z * z2;
-    f32 wz = w * z2;
-    f32 wx = w * x2;
-    Vec3f *r1 = &arg0->mRow1;
-    Vec3f *r2 = &arg0->mRow2;
-    r1->x = xy + wz;
-    arg0->mRow0.x = 1.0f - (yy + zz);
-    arg0->mRow0.z = xz + wy;
-    arg0->mRow0.y = xy - wz;
-    r1->y = 1.0f - (xx + zz);
-    r1->z = yz - wx;
-    r2->x = xz - wy;
-    r2->y = yz + wx;
-    r2->z = 1.0f - (xx + yy);
+    else
+    {
+        f32 x = arg1->x;
+        x2 = 2.0f * x;
+        w = arg1->w;
+        f32 z = arg1->z;
+        f32 y = arg1->y;
+        f32 y2 = 2.0f * y;
+        f32 wz = w * (2.0f * z);
+        Vec3f *r1;
+        arg0->mRow0.y = (x * y2) - wz;
+        __typeof__((x * x2)) tmp1 = (x * x2);
+        Vec3f *r2 = &arg0->mRow2;
+        r1 = &arg0->mRow1;
+        r1->x = (x * y2) + wz;
+        arg0->mRow0.x = 1.0f - ((y * y2) + (z * (2.0f * z)));
+        arg0->mRow0.z = (x * (2.0f * z)) + (w * y2);
+        __typeof__((2.0f * z)) tmp2 = (2.0f * z);
+        r1->y = 1.0f - (tmp1 + (z * (2.0f * z)));
+        r1->z = (y * (2.0f * z)) - (w * x2);
+        r2->x = (x * tmp2) - (w * y2);
+        r2->y = ((2.0f * z) * y) + (w * x2);
+        r2->z = 1.0f - ((x2 * x) + (y * y2));
+    }
 }
 #endif
 
@@ -529,33 +534,44 @@ extern "C" int printf(const char *, ...);
 void *func_001B0960(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
-    u32 *s0 = (u32 *)(arg0 + 0x60);
-    u32 *s2 = (u32 *)(arg0 + *(int *)(arg0 + 0x5C) * 4 + 0x60);
+    __typeof__(arg0) tmp2 = arg0;
+    u32 *s0;
+    s0 = (u32 *)(arg0 + 0x60);
+    u32 *s2 = (u32 *)(tmp2 + *(int *)(arg0 + 0x5C) * 4 + 0x60);
+    __typeof__(s0) tmp3 = s0;
     void *s1 = 0;
-    while (s0 < s2 && s1 == 0)
+    while (s0 < s2 && !s1)
     {
-        u32 a1 = s0[0];
-        switch (a1)
         {
-        case 0xD:
-            s1 = s0 + 2;
-            break;
-        case 0:
-        case 1:
-        case 2:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
-        case 11:
-        case 12:
-            break;
-        default:
-            printf("Unknown chunk %d\n", a1);
-            break;
+            do
+            {
+                do
+                {
+                    switch ((tmp3[0]))
+                    {
+                    case 0xD:
+                        break;
+                        s1 = s0 + 2;
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                        break;
+                    default:
+                        __typeof__(printf("Unknown chunk %d\n", (tmp3[0]))) tmp1 = printf("Unknown chunk %d\n", (tmp3[0]));
+                        tmp1;
+                        break;
+                    }
+                } while (0);
+            } while ((0));
         }
         s0 += s0[1];
     }
@@ -1343,7 +1359,8 @@ int SphereTouchesBox1B21D0(Box1B20C0 *box, f32 *sphere)
 // 11 lines, float registers only. Tried: every order of the three locals with three loop forms.
 f32 ArcTangent1B1750(f32 x)
 {
-    f32 square = x * x;
+    f32 square;
+    square = x * x;
     if (square > 1.0f)
     {
         f32 rest = ArcTangent1B1750(1.0f / x);
@@ -1354,15 +1371,17 @@ f32 ArcTangent1B1750(f32 x)
     if (square > 0.17157288f)
         return 2.0f * ArcTangent1B1750((sqrtf(square + 1.0f) - 1.0f) / x);
     f32 divisor = 1.0f;
-    f32 sum = 1.0f;
     f32 power = 1.0f;
     f32 last;
+    f32 sum = 1.0f;
     do
     {
         power *= -square;
-        last = sum;
+        do {
+            last = sum;
+        } while (0);
         divisor += 2.0f;
-        sum = last + power / divisor;
+        sum = power + last / divisor;
     } while (sum != last);
     sum = x * last;
     return sum;
@@ -1442,14 +1461,22 @@ f32 Asin1B18B8(f32 x)
 // 0x001B2810: still differs from the game.
 int func_001B2810(void *arg0, void *arg1)
 {
-    f32 *a = (f32 *)arg0;
-    f32 *b = (f32 *)arg1;
+    f32 *b;
+    f32 *a;
     if (b[3] < a[0] || a[3] < b[0])
         return 0;
-    if (b[4] < a[1] || a[4] < b[1])
+    __typeof__(a) tmp1 = a;
+    { int gone = 0; do { } while (gone); }
+    b = (f32 *)arg1;
+    if (b[4] < tmp1[1] || b[1] > tmp1[4])
         return 0;
-    if (b[5] < a[2] || a[5] < b[2])
-        return 0;
+    { int gone = 0; do { } while (gone); }
+    a = (f32 *)arg0;
+    while (1) { break; }
+    do {
+        if (b[5] < tmp1[2] || b[2] > tmp1[5])
+            return 0;
+    } while (0);
     return 1;
 }
 
@@ -1690,10 +1717,7 @@ int BoxCrossesPlane1B2430(UnkMinMax1B2778 *box, Vec4f *plane)
     }
     else
     {
-        do
-        {
-            hi.y = box->mMin00.y;
-        } while (0);
+        hi.y = box->mMin00.y;
         lo.y = GetMax1B2778(box)->y;
     }
     if (plane->z > 0.0f)

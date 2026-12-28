@@ -654,13 +654,15 @@ char *func_0020CCB8(const char *arg0)
     char *dst = func_0020CD70(arg0);
     char *out = dst;
     char *in = dst;
-    while (*in != 0)
+    while (*in)
     {
-        char c = *in++;
+        for (s8 gone = 0; 0 > gone; gone++) ;
+        u8 c = *in++;
         if (c == '\\')
         {
-            char esc = *in++;
-            if (esc == 0)
+            s8 esc = *in++;
+            *out++ = c;
+            if (!esc)
                 break;
             switch (esc)
             {
@@ -680,7 +682,6 @@ char *func_0020CCB8(const char *arg0)
         }
         else
         {
-            *out++ = c;
         }
     }
     *out = 0;
@@ -1144,50 +1145,60 @@ int StrCmpNull20CFB8(int arg0, int arg1)
 // 0x0020C258: 92/92 diffs — Vec3->Quat float register allocation and zero-chain stores.
 void func_0020C258(Vec4f *out, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
 {
-    f32 dot = x0 * x1 + y1 * y0 + z0 * z1;
-    if (dot > 0.99999f)
-    {
-        out->x = 0.0f;
-        out->w = 1.0f;
-        out->z = 0.0f;
-        out->y = 0.0f;
-        return;
-    }
-    f32 rx, ry, rz;
-    if (dot < -0.99999f)
-    {
-        f32 ax = x0;
-        f32 az = -y0;
-        f32 ay = 0.0f;
-        if (sqrtf(ax * ax + az * az) < 0.000001f)
+    f32 ay;
+    f32 dot;
+    f32 inv;
+    do {
+        dot = x1 * x0 + y1 * y0 + z0 * z1;
+        do { } while (0);
+        if (!(dot <= 0.99999f))
         {
-            ay = -z0;
-            az = x0;
-            ax = 0.0f;
+            out->w = 1.0f;
+            out->y = out->z = 0.0f;
+            out->x = 0.0f;
+            return;
         }
-        out->w = 0.0f;
-        f32 inv = 1.0f / sqrtf(ay * ay + ax * ax + az * az);
-        rz = az * inv;
-        rx = ay * inv;
-        ry = ax * inv;
-    }
-    else
-    {
-        f32 cy = z0 * x1 - x0 * z1;
-        f32 cx = y0 * z1 - z0 * y1;
-        f32 cz = x0 * y1 - y0 * x1;
-        f32 s = sqrtf((1.0f - dot) * 0.5f);
-        f32 inv = 1.0f / sqrtf(cx * cx + cy * cy + cz * cz);
-        f32 nz = cz * inv;
-        f32 nx = cx * inv;
-        out->w = sqrtf((dot + 1.0f) * 0.5f);
-        rz = nz * s;
-        rx = nx * s;
-        ry = cy * inv * s;
-    }
-    out->z = rz;
-    out->x = rx;
-    out->y = ry;
+        else
+        {
+            f32 rx, ry, rz;
+            if (dot < -0.99999f)
+            {
+                ay = 0.0f;
+                for (s8 gone = 0; gone < 0; gone++) ;
+                f32 az = -y0;
+                f32 ax = x0;
+                if (sqrtf(ax * ax + az * az) < 0.000001f)
+                {
+                    ay = -z0;
+                    ax = 0.0f;
+                    az = x0;
+                }
+                { int gone = 0; while (gone) gone = 0; }
+                out->w = 0.0f;
+                f32 inv = 1.0f / sqrtf(ay * ay + ax * ax + az * az);
+                rz = az * inv;
+                rx = ay * inv;
+                ry = ax * inv;
+            }
+            else
+            {
+                f32 nx;
+                f32 cz = x0 * y1 - y0 * x1;
+                inv = 1.0f / sqrtf((y0 * z1 - z0 * y1) * (y0 * z1 - z0 * y1) + (z0 * x1 - x0 * z1) * (z0 * x1 - x0 * z1) + cz * cz);
+                f32 s;
+                s = sqrtf((1.0f - dot) * 0.5f);
+                nx = (y0 * z1 - z0 * y1) * inv;
+                out->w = sqrtf((dot + 1.0f) * 0.5f);
+                ry = (z0 * x1 - x0 * z1) * inv * s;
+                rz = s * (cz * inv);
+                rx = s * nx;
+            }
+            for (s8 gone = 0; gone; gone = 0) ;
+            out->y = ry;
+            out->x = rx;
+            out->z = rz;
+        }
+    } while (0);
 }
 #endif
 
@@ -1195,40 +1206,38 @@ void func_0020C258(Vec4f *out, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
 // 0x0020C708: 103 of 113 words differ
 s8 func_0020C708(const char *arg0, const char *arg1, int arg2)
 {
-    char sp0[252];
+    u8 v0;
+    const char *s0;
     const char *s1 = arg0;
-    if (s1 != 0)
+    char sp0[252];
+    if (s1)
     {
-        const char *s0 = arg1;
+        s0 = arg1;
         while (1)
         {
-            char a4 = *s0;
-            char a5 = *s1;
+            u32 a5 = *s1;
+            u32 a4 = *s0;
             if (a4 == '*')
             {
                 int s2 = 0;
-                if (s0[1] == 0)
+                if (!s0[1])
                 {
                     return 0;
                 }
                 char *a1 = sp0;
                 s0++;
-                while (*s0 != 0 && *s0 != '*' && s2 < 0xFB)
+                { int gone = 0; do { } while (gone); }
                 {
-                    *a1++ = *s0++;
-                    s2++;
-                }
-                if (*s0 == '*')
-                {
-                    *a1 = 0;
-                    int v0 = FindText20C4F8(s1, sp0, arg2 + 2);
-                    if (v0 == 0)
+again_21:
+                    if (*s0 && *s0 != '*' && 0xFB > s2)
                     {
-                        return -1;
+                        *a1++ = *s0++;
+                        s2++;
+                        goto again_21;
                     }
-                    s1 = (const char *)(v0 + s2);
                 }
-                else
+                __typeof__(a1) tmp2 = a1;
+                if (!(*s0 == '*'))
                 {
                     s1 = &s1[strlen(s1) - s2];
                     if ((u32)s1 < (u32)arg0)
@@ -1237,37 +1246,52 @@ s8 func_0020C708(const char *arg0, const char *arg1, int arg2)
                     }
                     s0 -= s2;
                 }
+                else
+                {
+                    *tmp2 = 0;
+                    v0 = FindText20C4F8(s1, sp0, arg2 + 2);
+                    s1 = (const char *)(v0 + s2);
+                    if (!(0 != v0))
+                    {
+                        return -1;
+                    }
+                }
             }
-            else if (a5 == 0)
+            else if (!a5)
             {
                 return a4;
             }
-            else if (a4 == 0)
+            else if (0 == a4)
             {
                 return a5;
             }
             else
             {
-                if (a4 != '?')
+                do
                 {
-                    if (arg2 != 0)
+                    if (a4 != '?')
                     {
-                        s1++;
-                        char c1 = !(data_002AE741[(u8)a5] & 2) ? a5 : a5 - 0x20;
-                        char c2 = !(data_002AE741[(u8)a4] & 2) ? a4 : a4 - 0x20;
-                        if (c1 != c2)
+                        if (0 != arg2)
+                        {
+                            s1 += 1;
+                            a5 = !(data_002AE741[(u8)a5] & 2) ? a5 : a5 - 0x20;
+                            __typeof__((data_002AE741[(u8)a4] & 2)) tmp1 = (data_002AE741[(u8)a4] & 2);
+                            a5 = !tmp1 ? a4 : a4 - 0x20;
+                            s0++;
+                            if (a5 != a5)
+                            {
+                                return 1;
+                            }
+                            for (u8 gone = 0; gone < 1; gone++) ;
+                            continue;
+                        }
+                        if (a4 != a5)
                         {
                             return 1;
                         }
-                        s0++;
-                        continue;
                     }
-                    if (a5 != a4)
-                    {
-                        return 1;
-                    }
-                }
-                s1++;
+                    s1++;
+                } while (0);
                 s0++;
             }
         }
@@ -1321,10 +1345,15 @@ struct UnkObj20E1A0
 void func_0020E1A0(UnkObj20E1A0 *arg0)
 {
     arg0->mArr[arg0->mField04].mField04;
+    while (1) { break; }
     int n = arg0->mField00;
-    for (int i = 0; i < n; i++)
     {
-        arg0->mArr[i].mField04;
+        int i = 0;
+        do
+        {
+            arg0->mArr[i].mField04;
+            i++;
+        } while (i < n);
     }
 }
 #endif
@@ -1345,10 +1374,21 @@ struct UnkObj20DAB8
 #ifdef NON_MATCHING
 void func_0020DAB8(UnkObj20DAB8 *arg0)
 {
-    arg0->mArr[arg0->mField00].mField04;
-    for (int i = 0; i <= arg0->mField00; i++)
+    s32 i;
+    do {
+        do {
+            arg0->mArr[arg0->mField00].mField04;
+            i = 0;
+        } while (0);
+    } while (0);
+    if (arg0->mField00 >= i)
     {
-        arg0->mArr[i].mField04;
+        do {
+            do {
+                arg0->mArr[i].mField04;
+                i += 1;
+            } while (!(i > arg0->mField00));
+        } while (0);
     }
 }
 #endif
@@ -1773,41 +1813,41 @@ extern "C" int SearchTimeBelow20EBB8(UnkMeasure20E500 *measure, Time20E500 *from
                                      f32 *start, Time20E500 *found, f32 target, f32 low)
 {
     f32 value;
-    Mat20E500 *matA = a->First(*from);
     Mat20E500 *matB = b->First(*from);
-    if (start == 0)
-        value = measure->Slot0(matA, matB);
-    else
-        value = *start;
+    Mat20E500 *matA = a->First(*from);
+    value = (start == 0) ? measure->Slot0(matA, matB) : *start;
     if (value > target)
         return Find20EBB8(measure, *from, *until, 0, a, b, &value, found, target);
     f32 reached = value;
     Time20E500 now = *from;
+    do { } while (0);
     int i = 0;
-    f32 inv = 1.0f / *(f32 *)measure;
+    __typeof__(value) tmp1 = value;
     while (now.Since(*until) < 0.0f)
     {
-        f32 way = (reached - low) * inv;
+        f32 way = (reached - low) * (1.0f / *(f32 *)measure);
         if (now.Since(*until) + way > 0.0f)
             way = until->Since(now) + 0.003f;
         else if (way < 0.0f)
             way = 0.0f;
         int n = (int)(way * 200.0f);
-        n = n > 0 ? n : 1;
+        n = !(n <= 0) ? n : 1;
         Time20E500 next;
         next = Later20EBB8(now, n * 0.005f);
         i += n;
         Mat20E500 *matA = a->At(i, next);
-        Mat20E500 *matB = b->At(i, next);
+        matB = b->At(i, next);
         reached = measure->Slot0(matA, matB);
         if (reached > target)
         {
-            if (next.Since(*until) > 0.0f)
-                return 0;
+            do {
+                if (next.Since(*until) > 0.0f)
+                    return 0;
+            } while (0);
             f32 first = reached;
             return Find20EBB8(measure, next, *until, i, a, b, &first, found, target);
         }
-        if (reached <= value)
+        if (reached <= tmp1)
         {
             *found = now;
             return 1;

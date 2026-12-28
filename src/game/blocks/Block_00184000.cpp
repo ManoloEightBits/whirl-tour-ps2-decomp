@@ -841,25 +841,41 @@ const char *GetText151D40(u16); // 0x00151D40
 // 47/50 diffs: GCC strength-reduces i into p pointer (-0x80 vs -0x50 stack)
 void func_001842E0(char *arg0, int arg1, int arg2, int arg3, const char *arg4, int arg5, int arg6)
 {
+    Entry2635E8 *p = data_002635E8;
+    __typeof__(arg3) tmp5 = arg3;
+    __typeof__(arg6) tmp2 = arg6;
     *(int *)(arg0 + 0) = arg1;
     *(int *)(arg0 + 4) = arg2;
-    *(int *)(arg0 + 0xC) = arg3;
+    *(int *)(0xC + arg0) = tmp5;
+    do { *(int *)(arg0 + 0x114) = tmp2; } while (0);
     *(int *)(arg0 + 0x110) = arg5;
-    do { *(int *)(arg0 + 0x114) = arg6; } while (0);
+    __typeof__(arg0) tmp1 = arg0;
     *(int *)(arg0 + 8) = 0;
 
-    Entry2635E8 *p = data_002635E8;
-    for (u32 i = 0; i < 0x75U; i++, p++)
     {
-        if (strcmp(arg4, p->mKey00) == 0)
-        {
-            strncpy(arg0 + 0x10, GetText151D40(data_002635E8[i].mId40), 0x100);
-            goto done;
-        }
+        u32 i = 0;
+        do {
+            __typeof__(p) tmp3 = p;
+            if (i < 0x75U)
+            {
+    again_8:
+                __typeof__(arg0) tmp4 = arg0;
+                i++, tmp3++;
+                if (i < 0x75U)
+                    goto again_8;
+                if (strcmp(arg4, tmp3->mKey00) == 0)
+                {
+                    do {
+                        strncpy(tmp4 + 0x10, GetText151D40(data_002635E8[i].mId40), 0x100);
+                        goto done;
+                    } while (0);
+                }
+            }
+        } while (0);
     }
     strncpy(arg0 + 0x10, arg4, 0x100);
 done:
-    arg0[0x10F] = 0;
+    tmp1[0x10F] = 0;
 }
 #endif
 
@@ -1179,10 +1195,10 @@ void func_0011FE08(char *, char *);             // 0x0011FE08
 // 0x00184F38: 92/101 diffs — sp0 stack size and switch block layout.
 int func_00184F38(char *arg0, char *arg1, int arg2, int arg3)
 {
+    int s5 = Action182F88(((int *)(arg2 + (gGameCtx262250->mArr30C[arg3] << 2)))[0x50 / 4]);
     char sp0[64];
-    int *temp_a2 = (int *)(arg2 + gGameCtx262250->mArr30C[arg3] * 4);
-    int s5 = Action182F88(temp_a2[0x50 / 4]);
-    void *s4 = FindPickupDef(GetScooterModel1561D8(arg3));
+    void *s4;
+    s4 = FindPickupDef(GetScooterModel1561D8(arg3));
     const char *diffName;
     switch (gGameCtx262250->mField360)
     {
@@ -1197,20 +1213,28 @@ int func_00184F38(char *arg0, char *arg1, int arg2, int arg3)
         break;
     }
     void *s0 = FindPickupDef(diffName);
-    sprintf(sp0, "scooter_imp_%d", gGameCtx262250->mArr30C[arg3]);
+    do {
+        sprintf(sp0, "scooter_imp_%d", gGameCtx262250->mArr30C[arg3]);
+    } while (0);
     void *s1 = FindPickupDef(sp0);
+    __typeof__(arg0) tmp1 = arg0;
     void *s3 = FindPickupDef("scooter_sick");
-    if (s5 != 0 && s4 != 0 && s0 != 0 && s1 != 0 && s3 != 0)
+    if (s5 && s4 && s0 && s1 && s3)
     {
-        CopyStruct98_1219C0(arg0, (void *)s5);
-        func_0011FE08(arg0, (char *)s4);
-        func_0011FE08(arg0, (char *)s0);
-        func_0011FE08(arg0, (char *)s1);
-        CopyStruct98_1219C0(arg1, arg0);
+        CopyStruct98_1219C0(tmp1, (void *)s5);
+        func_0011FE08(tmp1, (char *)s4);
+        do {
+            func_0011FE08(tmp1, (char *)s0);
+        } while (0);
+        func_0011FE08(tmp1, (char *)s1);
+        CopyStruct98_1219C0(arg1, tmp1);
         func_0011FE08(arg1, (char *)s3);
         return 1;
     }
-    return 0;
+    else
+    {
+        return 0;
+    }
 }
 #endif
 
@@ -2108,32 +2132,35 @@ static inline void Move184BA8(Vec3f *p, const Vec3f *v, const f32 &k)
 // Moves a free camera with the pad, along the ground directions of the view, and turns it.
 void func_00184BA8(UnkObj184BA8 *arg0, f32 dt)
 {
-    f32 rz = 0.0f;
-    f32 ry = 0.0f;
-    f32 rx = 0.0f;
+    f32 ry;
+    f32 rz;
+    ry = rz = 0.0f;
+    f32 rx;
+    rx = 0.0f;
     if (data_002659C0->mButtons18 & 0x800000)
     {
         ry = data_002659C0->mStickX64 * 0.75f;
         rz = data_002659C0->mStickY70 * 0.75f;
     }
+    Vec3f move;
     if (data_002659C0->mButtons18 & 0x400000)
         rx = data_002659C0->mStickY70 * 2.0f * 5.0f;
-    Vec3f move;
     move.Set(0.0f, 0.0f, 0.0f);
-    if (data_002659C0->mButtons18 & 0x1000000)
+    if (0x1000000 & data_002659C0->mButtons18)
     {
         Vec3f right;
-        Vec3f ahead;
         right.Set(data_002657C0[0], 0.0f, data_002657C0[2]);
+        Vec3f ahead;
         ahead.Set(data_002657C0[8], 0.0f, data_002657C0[10]);
         Vec3Normalize1B50D8(&right);
         Vec3Normalize1B50D8(&ahead);
-        f32 speed = arg0->mRot20.x * 0.12f;
+        f32 speed;
+        speed = arg0->mRot20.x * 0.12f;
         AddScaled184BA8(&move, &right, data_002659C0->mStickX64 * speed);
         AddScaled184BA8(&move, &ahead, data_002659C0->mStickY70 * speed);
     }
-    do { arg0->m00 = 0; } while (0);
     Move184BA8(&arg0->mPos04, &move, dt * 5.0f);
+    do { arg0->m00 = 0; } while (0);
     do { arg0->mRot20.y += ry * 2.0f * dt; } while (0);
     do { arg0->mRot20.x += rx * 2.0f * dt; } while (0);
     do { arg0->mRot20.z += rz * 2.0f * dt; } while (0);

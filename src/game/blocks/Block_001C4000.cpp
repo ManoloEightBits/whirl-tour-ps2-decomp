@@ -604,13 +604,14 @@ struct Vec3f_1C4A78
 // 0x001C4A78: still differs from the game.
 void func_001C4A78(const UnkPts1C4A78 *arg0, const UnkPts1C4A78 *arg1, Vec3f_1C4A78 *arg2, f32 t)
 {
-    f32 c0 = t * -6.0f + 6.0f;
-    f32 t18 = t * 18.0f;
-    f32 c2 = t18 - 12.0f;
-    f32 c1 = 6.0f - t18;
-    arg2->x = c0 * arg0->x0 + c2 * arg0->x2 + c1 * arg1->x1 + t * (arg1->x0 * 6.0f);
-    arg2->y = c0 * arg0->y0 + c2 * arg0->y2 + c1 * arg1->y1 + t * (arg1->y0 * 6.0f);
-    arg2->z = c0 * arg0->z0 + c2 * arg0->z2 + c1 * arg1->z1 + t * (arg1->z0 * 6.0f);
+    f32 t18;
+    f32 c2;
+    t18 = t * 18.0f;
+    c2 = t18 - 12.0f;
+    arg2->x = (t * -6.0f + 6.0f) * arg0->x0 + c2 * arg0->x2 + t18 * arg1->x1 + t * (arg1->x0 * 6.0f);
+    arg2->y = (t * -6.0f + 6.0f) * arg0->y0 + c2 * arg0->y2 + t18 * arg1->y1 + (arg1->y0 * 6.0f) * t;
+    t18 = 6.0f - t18;
+    arg2->z = (t * -6.0f + 6.0f) * arg0->z0 + c2 * arg0->z2 + t18 * arg1->z1 + t * (arg1->z0 * 6.0f);
 }
 #endif
 
@@ -834,14 +835,20 @@ struct UnkKey1C4C58
 // 25/35 diffs: Horner/Bernstein FP scheduling order.
 void func_001C4C58(UnkKey1C4C58 *arg0, UnkKey1C4C58 *arg1, f32 *arg2, f32 t)
 {
-    f32 dt = (arg1->t0 - arg0->t0) * (1.0f / 3.0f);
-    f32 t2 = t * t;
-    f32 u = 1.0f - t;
-    f32 p0 = arg0->v0C;
-    f32 p1 = dt * arg0->outSlope08 + p0;
-    f32 p3 = arg1->v0C;
-    f32 p2 = dt * arg1->inSlope04 + p3;
-    *arg2 = ((u * p0 + (t * 3.0f) * p1) * u + (t2 * 3.0f) * p2) * u + (t2 * t) * p3;
+    f32 p3;
+    f32 dt;
+    p3 = arg1->v0C;
+    __typeof__(p3) tmp4 = p3;
+    p3 = t * t;
+    f32 u;
+    dt = (1.0f / 3.0f) * (arg1->t0 - arg0->t0);
+    __typeof__(arg2) tmp5 = arg2;
+    __typeof__(p3) tmp1 = p3;
+    u = 1.0f - t;
+    __typeof__((u * u + (t * 3.0f) * (dt * arg0->outSlope08 + u))) tmp2 = (u * u + (t * 3.0f) * (dt * arg0->outSlope08 + u));
+    *tmp5 = u * (u * tmp2 + (tmp4 * 3.0f) * (dt * arg1->inSlope04 + tmp1)) + (p3 * t) * tmp1;
+    __typeof__(arg0->v0C) tmp3 = arg0->v0C;
+    u = tmp3;
 }
 #endif
 
@@ -965,16 +972,25 @@ struct Mat3x3f1C5DE8 {
 void func_001C5DE8(Mat3x3f1C5DE8 *arg0, f32 *arg1, f32 *arg2)
 {
     Mat3x3f1C5DE8 sp0;
-    for (int i = 0; i < 3; i++)
+    for (int gone = 0; gone < 1; gone++) ;
+    { int gone = 0; do { } while (gone); }
+    f32 *c1;
+    for (int i = 0; 3 > i; i++)
     {
-        f32 *row = arg1 + i * 3;
-        f32 *c0 = arg2;
-        f32 *c1 = arg2 + 3;
         f32 *c2 = arg2 + 6;
+        __typeof__(c2) tmp4 = c2;
+        c1 = arg2 + 3;
+        f32 *row = arg1 + i * 3;
+        __typeof__(c1) tmp1 = c1;
+        f32 *c0 = arg2;
         f32 *dst = sp0.m + i * 3;
-        for (int j = 0; j < 3; j++)
+        int j = 0;
+        while (3 > j)
         {
-            *dst++ = row[0] * *c0++ + row[1] * *c1++ + row[2] * *c2++;
+            __typeof__(row[1]) tmp3 = row[1];
+            __typeof__(row[2]) tmp2 = row[2];
+            *dst++ = row[0] * *c0++ + tmp3 * *tmp1++ + tmp2 * *tmp4++;
+            j++;
         }
     }
     *arg0 = sp0;
@@ -1093,9 +1109,10 @@ extern "C" void *memcpy(void *, const void *, unsigned int);
 // copy of 3 to 18 bytes, whose address comes from a table of 4096 pointers that is filled in on the way.
 void UnpackBlock1C55E0(void *work, void *srcVoid, int size, void *dstVoid, int *outSize)
 {
+    u8 **slot;
     u8 *src = (u8 *)srcVoid;
     u8 *dst = (u8 *)dstVoid;
-    u8 *in = src + 4;
+    u8 *in = 4 + src;
     u8 *out = dst;
     u8 *end = src + size;
     u8 *safe = end - 32;
@@ -1126,30 +1143,34 @@ void UnpackBlock1C55E0(void *work, void *srcVoid, int size, void *dstVoid, int *
             flags = 0x10000 | *in++;
             flags |= *in++ << 8;
         }
-        left = 16;
+        do {
+            left = 16;
+        } while (0);
         if (in > safe)
             left = 1;
+        { int gone = 0; do { } while (gone); }
         while (left--)
         {
             if (flags & 1)
             {
                 u8 *start = out;
                 u16 count = *in++;
-                u8 **slot = &table[((count & 0xF0) << 4) | *in++];
-                u8 *p = *slot;
-                count &= 0xF;
+                u8 *p;
+                slot = &table[(((count & 0xF0) * 16)) | *in++];
+                p = *slot;
+                count &= (0xF);
                 *out++ = *p++;
                 *out++ = *p++;
                 *out++ = *p++;
                 while (count--)
                     *out++ = *p++;
-                if (literals > 0)
+                if (0 < literals)
                 {
                     u8 *r = start - literals;
                     table[HASH1C55E0(r)] = r;
-                    if (literals == 2)
+                    if (2 == literals)
                     {
-                        r++;
+                        r += (1);
                         table[HASH1C55E0(r)] = r;
                     }
                     literals = 0;
@@ -1161,8 +1182,8 @@ void UnpackBlock1C55E0(void *work, void *srcVoid, int size, void *dstVoid, int *
                 *out++ = *in++;
                 if (++literals == 3)
                 {
-                    u8 *p = out - 3;
-                    table[HASH1C55E0(p)] = p;
+                    __typeof__((out - 3)) tmp1 = (out - 3);
+                    table[HASH1C55E0(tmp1)] = (out - 3);
                     literals = 2;
                 }
             }
@@ -1874,3 +1895,40 @@ void func_001C61C8(void *arg0Void, u32 a, u32 b)
     if (HashHas1C61C8(arg0->mHash04, pair))
         __builtin_delete(HashTake1C61C8(arg0->mHash04, pair));
 }
+
+#ifdef NON_MATCHING
+// 0x001C5BE0: 8 of 14 diffs (store order in 3x3 identity).
+extern "C" void func_001C5BE0(f32 *arg0)
+{
+    f32 o;
+    o = 1.0f;
+    f32 z = 0.0f;
+    do { } while (0);
+    arg0[0] = o; arg0[4] = o; arg0[8] = o;
+    arg0[5] = (0.0f); arg0[6] = z; arg0[7] = z;
+    arg0[1] = z; arg0[2] = z; arg0[3] = z;
+}
+
+// 0x001C40B8: jump table vs range check.
+void func_001C40B8(f32 *arg0, u32 arg1, f32 val)
+{
+    switch (arg1)
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+        for (s8 gone = 0; 1 > gone; gone++) ;
+        *arg0 = val;
+        break;
+    }
+}
+#endif

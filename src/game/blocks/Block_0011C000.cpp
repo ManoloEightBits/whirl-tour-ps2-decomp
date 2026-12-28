@@ -34,26 +34,22 @@ struct ObjCamera
 void func_0011D640(void *arg0)
 {
     char *base = (char *)arg0;
-    f32 *p98 = (f32 *)(base + 0x98);
     *(s8 *)base = 0;
     f32 *p80 = (f32 *)(base + 0x80);
-    *(f32 *)(base + 0x80) = 0.15f;
+    p80[1] = *(f32 *)(0x80 + base) = 0.15f;
     f32 *p8C = (f32 *)(base + 0x8C);
-    p80[1] = 0.15f;
+    f32 *p98 = (f32 *)(base + 0x98);
     p80[2] = 0.15f;
-    s32 *p10C = (s32 *)(base + 0x10C);
-    s32 *p19C = (s32 *)(base + 0x19C);
-    *(f32 *)(base + 0x8C) = 120.0f;
-    p8C[1] = 120.0f;
-    s32 *p15C = (s32 *)(base + 0x15C);
+    p8C[1] = *(f32 *)(base + 0x8C) = 120.0f;
     p8C[2] = 120.0f;
+    p98[1] = *(f32 *)(base + 0x98) = 1.0f;
+    s32 *p10C = (s32 *)(base + 0x10C);
+    s32 *p15C = (s32 *)(base + 0x15C);
     s32 *pB0 = (s32 *)(base + 0xB0);
-    *(f32 *)(base + 0x98) = 1.0f;
-    p98[1] = 1.0f;
     p98[2] = 1.0f;
+    s32 *p19C = (s32 *)(base + 0x19C);
     *(f32 *)(base + 0xA4) = 1.0f;
-    *(f32 *)(base + 0xA8) = 1.0f;
-    *(f32 *)(base + 0xAC) = 1.0f;
+    *(f32 *)(base + 0xAC) = *(f32 *)(base + 0xA8) = 1.0f;
     *(s32 *)(base + 0xB0) = 0;
     ((f32 *)pB0)[1] = 1.5f;
     pB0[2] = 0;
@@ -69,14 +65,12 @@ void func_0011D640(void *arg0)
     *(f32 *)(base + 0xC8) = 1.0f;
     *(f32 *)(base + 0xCC) = 0.12f;
     *(f32 *)(base + 0xEC) = 1.5f;
-    *(f32 *)(base + 0xE8) = 2.5f;
+    *(f32 *)(0xE8 + base) = 2.5f;
     *(f32 *)(base + 0xF0) = 60.0f;
     *(f32 *)(base + 0xF4) = 30.0f;
-    *(f32 *)(base + 0xF8) = 60.0f;
-    *(f32 *)(base + 0xFC) = 60.0f;
+    *(f32 *)(base + 0xFC) = *(f32 *)(base + 0xF8) = 60.0f;
     *(f32 *)(base + 0x100) = 5.0f;
-    *(f32 *)(base + 0x104) = 1.0f;
-    *(f32 *)(base + 0x108) = 1.0f;
+    *(f32 *)(base + 0x108) = *(f32 *)(base + 0x104) = 1.0f;
     *(s32 *)(base + 0x10C) = 0;
     ((f32 *)p10C)[1] = 0.5f;
     p10C[2] = 0;
@@ -91,23 +85,21 @@ void func_0011D640(void *arg0)
     *(f32 *)(base + 0x128) = 1.0f;
     *(f32 *)(base + 0x124) = 0.12f;
     *(s32 *)(base + 0x13C) = 0;
-    *(f32 *)(base + 0x140) = 2.5f;
-    *(f32 *)(base + 0x144) = 60.0f;
+    *(f32 *)(0x140 + base) = 2.5f;
+    *(f32 *)(0x144 + base) = 60.0f;
     *(f32 *)(base + 0x148) = 30.0f;
-    *(f32 *)(base + 0x14C) = 60.0f;
-    *(f32 *)(base + 0x150) = 60.0f;
+    *(f32 *)(base + 0x150) = *(f32 *)(base + 0x14C) = 60.0f;
     *(f32 *)(base + 0x154) = 5.0f;
     *(s32 *)(base + 0x15C) = 0;
     ((f32 *)p15C)[1] = 1.5f;
     p15C[2] = 0;
     *(f32 *)(base + 0x17C) = 3.141593f;
+    *(f32 *)(base + 0x168) = 1.5f;
     *(f32 *)(base + 0x180) = 7.5f;
+    *(f32 *)(base + 0x16C) = 2.5f;
     *(f32 *)(base + 0x184) = 0.1f;
     *(f32 *)(base + 0x18C) = 1.3962636f;
-    *(f32 *)(base + 0x188) = 2.0f;
-    *(f32 *)(base + 0x190) = 2.0f;
-    *(f32 *)(base + 0x16C) = 2.5f;
-    *(f32 *)(base + 0x168) = 1.5f;
+    *(f32 *)(base + 0x190) = *(f32 *)(base + 0x188) = 2.0f;
     *(f32 *)(base + 0x170) = 5.0f;
     *(f32 *)(base + 0x174) = 1.0f;
     *(f32 *)(base + 0x178) = 0.12f;
@@ -118,20 +110,19 @@ void func_0011D640(void *arg0)
     p19C[2] = 0;
     *(f32 *)(base + 0x1E4) = 5.0f;
     *(f32 *)(base + 0x1A8) = 1.5f;
-    *(f32 *)(base + 0x1BC) = 1.5707965f;
-    *(f32 *)(base + 0x1C4) = 0.017453294f;
-    *(f32 *)(base + 0x1B0) = 3.5f;
     *(f32 *)(base + 0x1B8) = 1.0f;
+    *(f32 *)(base + 0x1BC) = 1.5707965f;
+    *(f32 *)(0x1C4 + base) = 0.017453294f;
+    *(f32 *)(base + 0x1B0) = 3.5f;
     *(f32 *)(base + 0x1E0) = 60.0f;
     *(f32 *)(base + 0x1D8) = 30.0f;
     *(f32 *)(base + 0x1AC) = 2.5f;
-    *(f32 *)(base + 0x1C0) = 1.0f;
     *(f32 *)(base + 0x1B4) = 0.12f;
+    *(f32 *)(base + 0x1C0) = 1.0f;
     *(f32 *)(base + 0x1D0) = 2.5f;
     do { *(f32 *)(base + 0x1C8) = 1.0f; } while (0);
     *(s32 *)(base + 0x1CC) = 0;
-    *(f32 *)(base + 0x1DC) = 60.0f;
-    *(f32 *)(base + 0x1D4) = 60.0f;
+    *(f32 *)(base + 0x1D4) = *(f32 *)(base + 0x1DC) = 60.0f;
 }
 #endif
 
@@ -344,45 +335,48 @@ void func_0011FE08(char *arg0, char *arg1)
         memcpy(arg0 + 0x1DC, arg1 + 0x1DC, n * 4);
     }
 
-    for (int i = 0; i < 0x18; i++)
+    do
     {
-        int n0 = *(int *)(arg1 + 0x204 + i * 4);
-        if (n0 != 0 && *(int *)(arg0 + 0x204 + i * 4) == 0)
+        for (int i = 0; i < 0x18; i++)
         {
-            *(int *)(arg0 + 0x204 + i * 4) = n0;
-            for (int j = 0; j < *(int *)(arg1 + 0x204 + i * 4); j++)
+            int n0 = *(int *)(arg1 + 0x204 + i * 4);
+            if (n0 != 0 && *(int *)(arg0 + 0x204 + i * 4) == 0)
             {
-                *(int *)(arg0 + 0x264 + i * 4 + j * 4) = *(int *)(arg1 + 0x264 + i * 4 + j * 4);
+                *(int *)(arg0 + 0x204 + i * 4) = n0;
+                for (int j = 0; j < *(int *)(arg1 + 0x204 + i * 4); j++)
+                {
+                    *(int *)(arg0 + 0x264 + i * 4 + j * 4) = *(int *)(arg1 + 0x264 + i * 4 + j * 4);
+                }
+            }
+            int n1 = *(int *)(arg1 + 0x2C4 + i * 4);
+            if (n1 != 0 && *(int *)(arg0 + 0x2C4 + i * 4) == 0)
+            {
+                *(int *)(arg0 + 0x2C4 + i * 4) = n1;
+                for (int j = 0; j < *(int *)(arg1 + 0x2C4 + i * 4); j++)
+                {
+                    *(int *)(arg0 + 0x324 + i * 4 + j * 4) = *(int *)(arg1 + 0x324 + i * 4 + j * 4);
+                }
+            }
+            int n2 = *(int *)(arg1 + 0x384 + i * 4);
+            if (n2 != 0 && *(int *)(arg0 + 0x384 + i * 4) == 0)
+            {
+                *(int *)(arg0 + 0x384 + i * 4) = n2;
+                for (int j = 0; j < *(int *)(arg1 + 0x384 + i * 4); j++)
+                {
+                    *(int *)(arg0 + 0x3E4 + i * 4 + j * 4) = *(int *)(arg1 + 0x3E4 + i * 4 + j * 4);
+                }
+            }
+            int n3 = *(int *)(arg1 + 0x444 + i * 4);
+            if (n3 != 0 && *(int *)(arg0 + 0x444 + i * 4) == 0)
+            {
+                *(int *)(arg0 + 0x444 + i * 4) = n3;
+                for (int j = 0; j < *(int *)(arg1 + 0x444 + i * 4); j++)
+                {
+                    *(int *)(arg0 + 0x4A4 + i * 4 + j * 4) = *(int *)(arg1 + 0x4A4 + i * 4 + j * 4);
+                }
             }
         }
-        int n1 = *(int *)(arg1 + 0x2C4 + i * 4);
-        if (n1 != 0 && *(int *)(arg0 + 0x2C4 + i * 4) == 0)
-        {
-            *(int *)(arg0 + 0x2C4 + i * 4) = n1;
-            for (int j = 0; j < *(int *)(arg1 + 0x2C4 + i * 4); j++)
-            {
-                *(int *)(arg0 + 0x324 + i * 4 + j * 4) = *(int *)(arg1 + 0x324 + i * 4 + j * 4);
-            }
-        }
-        int n2 = *(int *)(arg1 + 0x384 + i * 4);
-        if (n2 != 0 && *(int *)(arg0 + 0x384 + i * 4) == 0)
-        {
-            *(int *)(arg0 + 0x384 + i * 4) = n2;
-            for (int j = 0; j < *(int *)(arg1 + 0x384 + i * 4); j++)
-            {
-                *(int *)(arg0 + 0x3E4 + i * 4 + j * 4) = *(int *)(arg1 + 0x3E4 + i * 4 + j * 4);
-            }
-        }
-        int n3 = *(int *)(arg1 + 0x444 + i * 4);
-        if (n3 != 0 && *(int *)(arg0 + 0x444 + i * 4) == 0)
-        {
-            *(int *)(arg0 + 0x444 + i * 4) = n3;
-            for (int j = 0; j < *(int *)(arg1 + 0x444 + i * 4); j++)
-            {
-                *(int *)(arg0 + 0x4A4 + i * 4 + j * 4) = *(int *)(arg1 + 0x4A4 + i * 4 + j * 4);
-            }
-        }
-    }
+    } while (0);
 
     if (*(int *)(arg1 + 0x504) != 0 && *(int *)(arg0 + 0x504) == 0)
     {
@@ -411,21 +405,21 @@ void func_0011F7A8(void *arg0Void, f32 fparg0)
     if (f0 <= 0.0f) f0 = 0.0001f;
     *(f32 *)(*(char **)(arg0 + 0x50) + 0x38) = f0;
 
-    f32 f0_2 = fparg0 * *(f32 *)(arg0 + 0x64);
-    if (f0_2 <= 0.0f) f0_2 = 0.0001f;
-    *(f32 *)(*(char **)(arg0 + 0x54) + 0x38) = f0_2;
+    f0 = fparg0 * *(f32 *)(arg0 + 0x64);
+    if (f0 <= 0.0f) f0 = 0.0001f;
+    *(f32 *)(*(char **)(arg0 + 0x54) + 0x38) = f0;
 
-    f32 f0_3 = fparg0 * *(f32 *)(arg0 + 0x68);
-    do { if (f0_3 <= 0.0f) f0_3 = 0.0001f; } while (0);
-    *(f32 *)(*(char **)(arg0 + 0x58) + 0x38) = f0_3;
+    f0 = fparg0 * *(f32 *)(arg0 + 0x68);
+    do { if (f0 <= 0.0f) f0 = 0.0001f; } while (0);
+    *(f32 *)(*(char **)(arg0 + 0x58) + 0x38) = f0;
 
-    f32 f0_4 = fparg0 * *(f32 *)(arg0 + 0x64);
-    if (f0_4 <= 0.0f) f0_4 = 0.0001f;
-    *(f32 *)(*(char **)(arg0 + 0x54) + 0x38) = f0_4;
+    f0 = fparg0 * *(f32 *)(arg0 + 0x64);
+    if (f0 <= 0.0f) f0 = 0.0001f;
+    *(f32 *)(*(char **)(arg0 + 0x54) + 0x38) = f0;
 
-    f32 f12 = fparg0 * *(f32 *)(arg0 + 0x60);
-    if (f12 <= 0.0f) f12 = 0.0001f;
-    *(f32 *)(*(char **)(arg0 + 0x4C) + 0x38) = f12;
+    f0 = fparg0 * *(f32 *)(arg0 + 0x60);
+    if (f0 <= 0.0f) f0 = 0.0001f;
+    *(f32 *)(*(char **)(0x4C + arg0) + 0x38) = f0;
 }
 #endif
 

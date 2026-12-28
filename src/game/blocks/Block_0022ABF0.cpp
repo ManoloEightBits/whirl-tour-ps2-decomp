@@ -292,36 +292,49 @@ struct UnkArr22BFC0 {
 
 void func_0022BFC0(UnkArr22BFC0 *arg0, UnkArr22BFC0 *arg1)
 {
-    int t8 = arg1->count;
-    int t1 = t8;
-    if (t8 != 0)
+    int t1;
+    __typeof__(arg1->count) tmp2 = arg1->count;
+    int t8 = tmp2;
+    t1 = t8;
+    if (t8)
     {
-        int s0 = arg0->count;
+        __typeof__(arg0->count) tmp4 = arg0->count;
         UnkElem22BFC0 **t9 = arg0->data;
         UnkElem22BFC0 **a1 = arg1->data + t8;
-        int a5 = s0;
+        t8 = (arg0->count);
         do
         {
             a1--;
-            UnkElem22BFC0 *t2 = *a1;
+            { int gone = 0; while (gone) gone = 0; }
+            UnkElem22BFC0 *t2;
+            __typeof__(t1) tmp3 = t1;
+            t2 = *a1;
             t1--;
-            if (a5 != 0)
+            if (t8)
             {
-                int a2 = t2->f8;
-                if (t9[a5 - 1]->f8 - a2 > 0)
+                __typeof__(t1) tmp1 = t1;
+                int a2;
+                a2 = t2->f8;
+                if (t9[t8 - 1]->f8 - a2 > 0)
                 {
-                    UnkElem22BFC0 **a4 = &t9[a5 + t1];
-                    UnkElem22BFC0 **a3 = &t9[a5 - 1];
+                    UnkElem22BFC0 **a4 = &t9[t8 + tmp1];
+                    UnkElem22BFC0 **a3;
+                    a3 = &t9[t8 - 1];
                     do
                     {
+                        t8--;
+                        { int gone = 0; while (gone) gone = 0; }
                         *a4-- = *a3--;
-                        a5--;
-                    } while (a5 != 0 && a3[0]->f8 - a2 > 0);
+                    } while (t8 && a3[0]->f8 - a2 > 0);
                 }
             }
-            t9[a5 + t1] = t2;
-        } while (t1 != 0);
-        arg0->count = s0 + t8;
+            do {
+                do {
+                    t9[t8 + tmp3] = t2;
+                } while (0);
+            } while (0);
+        } while (t1);
+        arg0->count = t8 + (tmp4);
     }
 }
 #endif

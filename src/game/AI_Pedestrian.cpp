@@ -340,18 +340,16 @@ void AI_Pedestrian::VirtSlot3()
     Vec3f off;
 
     GetObjectTransformNow1F3F30__FiPvT1(mField154, &rot, &at);
-    do
-    {
-        p.x = at.x;
-        p.y = at.y;
-        p.z = at.z;
-    } while (0);
+    p.x = at.x;
+    p.y = at.y;
+    p.z = at.z;
     do
     {
         off.x = 0.0f;
         off.y = 0.0f;
         off.z = 0.0f;
-        Vec4f *up = &mMatrixD0.row[1];
+        Vec4f *up;
+        up = &mMatrixD0.row[1];
         f32 s = -*(f32 *)(*(char **)((char *)this + 8) + 0x3C);
         off.x = s * up->x;
         off.y = s * up->y;
@@ -361,10 +359,12 @@ void AI_Pedestrian::VirtSlot3()
         p.z += off.z;
     } while (0);
     Mat4x4f *m = &mMatrixD0;
-    m->row[3].x = p.x;
     m->row[3].w = 1.0f;
-    m->row[3].y = p.y;
-    m->row[3].z = p.z;
+    m->row[3].x = p.x;
+    do {
+        m->row[3].y = p.y;
+        m->row[3].z = p.z;
+    } while (0);
 }
 
 #endif

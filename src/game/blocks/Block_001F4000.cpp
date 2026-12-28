@@ -136,6 +136,7 @@ extern "C" void RefreshCore1D6C90(void *);                            // 0x001D6
 
 extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int arg2, int arg4, f32 dt)
 {
+    void *cache;
     void *sp0[4];
     f32 sp10[4];
     UnkIVPPoint16 sp30;
@@ -146,7 +147,7 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
     }
     if ((s8)arg0->mType78 < 8)
     {
-        if ((s8)arg1->mType78 >= 8)
+        if ((s8)arg1->mType78 > 7)
             WakeObjectUnit1F37A0(arg1, arg1, arg2, arg4);
     }
     else if ((s8)arg1->mType78 < 8)
@@ -158,22 +159,24 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
     {
         *(void **)((u8 *)arg1 + 0x40) = GetCacheEntry1FDD40(*(void **)((u8 *)arg1->mEnv14 + 0x94), arg1);
     }
-    void *cache = *(void **)((u8 *)arg1 + 0x40);
+    cache = *(void **)((u8 *)arg1 + 0x40);
     if (arg1->mType78 < 8)
     {
         if (*(f32 *)cache < *(f32 *)((u8 *)arg1->mEnv14 + 0x11C))
             UpdatePositionCache1FD848(cache, cache);
+        for (s8 gone = 0; gone; gone = 0) ;
     }
     void *core0 = arg0->mCore9C;
-    f32 t0 = dt + *(f32 *)((u8 *)core1 + 0x4);
-    if (*(f32 *)((u8 *)core0 + 0x4) < t0)
-        do { *(f32 *)((u8 *)core0 + 0x4) = t0; } while (0);
-    f32 t1 = dt + *(f32 *)((u8 *)core1 + 0x8);
+    f32 t1;
+    do {
+        if (*(f32 *)((u8 *)core0 + 0x4) < (dt + *(f32 *)((u8 *)core1 + 0x4)))
+            do { *(f32 *)((u8 *)core0 + 0x4) = (dt + *(f32 *)((u8 *)core1 + 0x4)); } while (0);
+    } while (0);
+    t1 = dt + *(f32 *)((u8 *)core1 + 0x8);
     if (*(f32 *)((u8 *)core0 + 0x8) < t1)
         *(f32 *)((u8 *)core0 + 0x8) = t1;
     func_001D9968(core1, arg1, t1);
-    arg1->mCore9C = core0;
-    *(void **)((u8 *)arg1 + 0xA0) = core0;
+    *(void **)((u8 *)arg1 + 0xA0) = arg1->mCore9C = core0;
     *(void **)((u8 *)arg1 + 0xA4) = core0;
     func_001D9900(core0, arg1);
     arg1->mFlags78 = arg0->mFlags78;
@@ -2268,16 +2271,16 @@ struct UnkTree1F5D88
 extern "C" void *NextObject1F5D88(void *self, void *node)
 {
     UnkTree1F5D88 *arg0 = (UnkTree1F5D88 *)self;
-    UnkNode1F5D88 *cur = (UnkNode1F5D88 *)node;
     UnkNode1F5D88 *next;
+    UnkNode1F5D88 *cur = (UnkNode1F5D88 *)node;
     if (arg0->mCount14 == 0)
         return 0;
     if (cur != 0)
         next = cur->mNext04;
     else
     {
-        cur = arg0->mRoot00->mFirst1C;
         next = cur;
+        cur = arg0->mRoot00->mFirst1C;
         if (cur == 0)
             return 0;
     }
@@ -2285,13 +2288,13 @@ extern "C" void *NextObject1F5D88(void *self, void *node)
     {
         for (;;)
         {
-            UnkNode1F5D88 *child = cur->mFirst1C;
-            cur = child;
-            if (child == 0)
+            cur = cur->mFirst1C;
+            cur = cur;
+            if (cur == 0)
                 break;
-            if (child->mKind00 == 1)
+            if (1 == cur->mKind00)
                 continue;
-            return child;
+            return cur;
         }
     }
     while (next == 0)
@@ -2304,7 +2307,7 @@ extern "C" void *NextObject1F5D88(void *self, void *node)
             if (cur == before)
                 return 0;
             cur = cur->mFirst1C;
-            if (cur == 0)
+            if (0 == cur)
                 return 0;
         }
         next = cur->mNext04;

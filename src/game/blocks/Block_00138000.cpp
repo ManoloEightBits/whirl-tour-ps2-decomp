@@ -540,27 +540,27 @@ struct Entry138B30
 // 0x00138B30: 94 lines: the game keeps one more saved register, so $s1..$s7 against our $s0..$s6 through the whole function.
 void *func_00138B30(char *arg0, int arg1)
 {
-    arg0[0] = 0;
-    arg0[3] = 0;
-    *(int *)(arg0 + 0x18) = 0;
-    arg0[4] = 0;
-    *(int *)(arg0 + 0x14) = arg1;
+    int sz2;
+    __typeof__(arg1) tmp3 = arg1;
+    arg0[3] = arg0[0] = 0;
+    arg0[4] = *(int *)(arg0 + 0x18) = 0;
     arg0[1] = -1;
-    u8 cnt = Action1830A0(8);
-    *(u8 *)(arg0 + 2) = cnt;
-    int sz1 = cnt * 4;
+    *(int *)(0x14 + arg0) = tmp3;
+    int sz1;
+    __typeof__((Action1830A0(8))) tmp1 = *(u8 *)(arg0 + 2) = (Action1830A0(8));
+    sz1 = tmp1 * 4;
     void **arr = (void **)MemAlloc1BD958(sz1);
     memset(arr, 0, sz1);
-    func_00126540(8, (int)arr, *(u8 *)(arg0 + 2));
-    int sz2 = *(u8 *)(arg0 + 2) * 8;
+    func_00126540(8, (int)arr, *(u8 *)(2 + arg0));
+    sz2 = *(u8 *)(arg0 + 2) * 8;
     Entry138B30 *entries = (Entry138B30 *)MemAlloc1BD958(sz2);
-    *(Entry138B30 **)(arg0 + 0x1C) = entries;
     memset(entries, 0, sz2);
+    *(Entry138B30 **)(0x1C + arg0) = entries;
 
     for (int i = 0; i < *(u8 *)(arg0 + 2); i++)
     {
         int r = Action182F88(*(int *)((char *)arr[i] + 4));
-        if (r != 0)
+        if (r)
         {
             UnkObj1190B8 *obj = InitAnimCamObject118478(__builtin_new(0x60), r, 0, 0);
             (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = obj;
@@ -570,7 +570,7 @@ void *func_00138B30(char *arg0, int arg1)
             }
             else
             {
-                if (obj != 0)
+                if (obj)
                 {
                     Destroy1190B8(obj, 3);
                 }
@@ -580,24 +580,29 @@ void *func_00138B30(char *arg0, int arg1)
         }
         else
         {
-            (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = 0;
+            (*(Entry138B30 **)(0x1C + arg0))[i].mObj04 = 0;
             (*(Entry138B30 **)(arg0 + 0x1C))[i].mPtr00 = 0;
         }
     }
 
-    MemFree1BD978(arr);
-    for (u8 i = 0; i < 7; i++)
+    do {
+        MemFree1BD978(arr);
+    } while (0);
+    for (u8 i = 0; 7 > i; i++)
     {
-        arg0[8 + i] = GetGoalDone155070(i, gGameCtx262250->mField14);
+        arg0[i + 8] = GetGoalDone155070(i, gGameCtx262250->mField14);
     }
     arg0[0xF] = GetGoalDone155070(4, gGameCtx262250->mField14);
-    arg0[0x10] = GetGoalDone155070(4, gGameCtx262250->mField14);
-    arg0[0x11] = GetLevelFlag1553C0();
-    arg0[0x12] = 0;
-    int *txt = CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
-    *(int **)(arg0 + 0x20) = txt;
-    *txt |= 2;
-    return arg0;
+    __typeof__(GetGoalDone155070(4, gGameCtx262250->mField14)) tmp2 = GetGoalDone155070(4, gGameCtx262250->mField14);
+    arg0[0x10] = tmp2;
+    do {
+        arg0[0x11] = GetLevelFlag1553C0();
+        arg0[0x12] = 0;
+        int *txt = CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
+        *(int **)(arg0 + 0x20) = txt;
+        return arg0;
+        *txt |= 2;
+    } while (0);
 }
 #endif
 
@@ -674,9 +679,14 @@ struct UnkSub13B398
 #ifdef NON_MATCHING
 void func_0013B398(void *arg0Void)
 {
-    char *arg0 = (char *)arg0Void;
-    void *res = (*(UnkSub13B398 **)(arg0 + 0x44))->GetPtr();
-    AddToDrawList150FD0__FiPvN21(1, (void *)Action13B300, arg0, res);
+    char *arg0;
+    arg0 = (char *)arg0Void;
+    __typeof__(arg0) tmp2 = arg0;
+    __typeof__((*(UnkSub13B398 **)(tmp2 + 0x44))) tmp1 = (*(UnkSub13B398 **)(0x44 + tmp2));
+    do {
+        { int gone = 0; do { } while (gone); }
+        AddToDrawList150FD0__FiPvN21(1, (void *)Action13B300, tmp2, (tmp1->GetPtr()));
+    } while (0);
 }
 #endif
 
@@ -868,7 +878,8 @@ void func_0013A9E8(char *arg0)
     Mat4x4RotX1B40A0(&sp0, -1.5707964f);
     char *a1 = *(char **)(arg0 + 0x44);
     char *vt = *(char **)(a1 + 0x9C);
-    Vec3f *pos = (*(Vec3f *(**)(void *))(vt + 0x2C))(a1 + *(s16 *)(vt + 0x28));
+    Vec3f *pos = (*(Vec3f *(**)(void *))(0x2C + vt))(a1 + *(s16 *)(vt + 0x28));
+    do { } while (0);
     SetPos13A9E8(&sp0, *pos);
     AddPos13A9E8(&sp0, *(Vec3f *)(*(char **)(arg0 + 0x3C) + 0x24));
     Mat4x4Copy1B3900(*(char **)(arg0 + 0x4C) + 0x10, &sp0);
@@ -884,9 +895,8 @@ void func_0013AAC8(char *arg0, u8 arg1)
     Mat4x4f sp0;
     Mat4x4Identity1B38D0(&sp0);
     Mat4x4RotX1B40A0(&sp0, 1.5707964f);
-    char *temp_a1 = *(char **)(arg0 + 0x44);
-    char *temp_v1 = *(char **)(temp_a1 + 0x9C);
-    f32 *temp_v0 = ((f32 *(*)(char *))*(void **)(temp_v1 + 0x2C))(temp_a1 + *(s16 *)(temp_v1 + 0x28));
+    char *temp_v1 = *(char **)((*(char **)(arg0 + 0x44)) + 0x9C);
+    f32 *temp_v0 = ((f32 *(*)(char *))*(void **)(temp_v1 + 0x2C))((*(char **)(arg0 + 0x44)) + *(s16 *)(0x28 + temp_v1));
     f32 temp_f2 = temp_v0[0];
     sp0.row[3].x = temp_f2;
     f32 temp_f3 = temp_v0[1];
@@ -897,25 +907,24 @@ void func_0013AAC8(char *arg0, u8 arg1)
     {
         sp0.row[3].z = temp_f1;
     } while (0);
-    char *temp_v1_2 = *(char **)(arg0 + 0x3C);
-    f32 *temp_v0_2 = (f32 *)(temp_v1_2 + 0x18);
-    f32 dy = temp_v0_2[1];
-    sp0.row[3].x = temp_f2 + temp_v0_2[0];
-    sp0.row[3].z = temp_f1 + temp_v0_2[2];
-    sp0.row[3].y = temp_f3 + dy;
-    if ((u32)arg1 < *(u8 *)(temp_v1_2 + 0x3C))
+    temp_v0 = (f32 *)((*(char **)(arg0 + 0x3C)) + 0x18);
+    do {
+        sp0.row[3].x = temp_f2 + temp_v0[0];
+        sp0.row[3].z = temp_f1 + temp_v0[2];
+    } while (0);
+    sp0.row[3].y = temp_f3 + (temp_v0[1]);
+    if ((u32)arg1 < *(u8 *)((*(char **)(arg0 + 0x3C)) + 0x3C))
     {
-        char *temp_v0_3 = ((char **)*(int *)(arg0 + 0x48))[arg1];
-        if (temp_v0_3 != 0)
+        if ((((char **)*(int *)(arg0 + 0x48))[arg1]))
         {
-            Mat4x4Copy1B3900(temp_v0_3 + 0x30, &sp0);
-            char *temp_a0 = ((char **)*(int *)(arg0 + 0x48))[arg1];
+            Mat4x4Copy1B3900((((char **)*(int *)(arg0 + 0x48))[arg1]) + 0x30, &sp0);
+            char *temp_a0 = ((char **)*(int *)(0x48 + arg0))[arg1];
             *(f32 *)(temp_a0 + 0x70) = *(f32 *)(*(char **)(temp_a0 + 0x10) + 0x4C);
         }
     }
     do
     {
-        *(f32 *)(arg0 + 0x18) = *(f32 *)(arg0 + 0x18) + 0.2f;
+        *(f32 *)(0x18 + arg0) += 0.2f;
     } while (0);
 }
 #endif
@@ -933,18 +942,24 @@ void func_00138648(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32
     if (txt != 0)
     {
         txt[0] |= 0x22;
-        txt[0x28 / 4] = ((int)(fparg4 * 128.0f) << 16) | ((int)(fparg3 * 128.0f) << 8) | 0x80000000 | (int)(fparg2 * 128.0f);
-        char *s3 = (char *)(txt + 1);
-        f32 *s1 = sp30;
-        for (u32 i = 0; i < 6U; i++)
+        do
         {
-            sp20[0] = sp0[i];
-            *(f32 *)s3 = fparg0 + *s1++;
-            *(f32 *)(s3 + 4) = fparg1;
-            *(int *)(s3 + 8) = 0;
-            DrawText19B758((TextObj *)txt);
-        }
-        Release198F38(txt);
+            txt[0x28 / 4] = ((int)(fparg4 * 128.0f) << 16) | ((int)(fparg3 * 128.0f) << 8) | 0x80000000 | (int)(fparg2 * 128.0f);
+        } while (0);
+        f32 *s1 = sp30;
+        char *s3 = (char *)(txt + 1);
+        do
+        {
+            for (u32 i = 0; i < 6U; i++)
+            {
+                sp20[0] = sp0[i];
+                *(f32 *)s3 = fparg0 + *s1++;
+                *(int *)(s3 + 8) = 0;
+                *(f32 *)(s3 + 4) = fparg1;
+                DrawText19B758((TextObj *)txt);
+            }
+            Release198F38(txt);
+        } while (0);
     }
 }
 #endif
@@ -1415,18 +1430,26 @@ struct UnkScreen13ACC0
 // 0x0013ACC0: 43 lines: order of the prologue saves and registers of the text pointers and of the position constants.
 void func_0013ACC0(void *arg0)
 {
-    UnkScreen13ACC0 *screen = (UnkScreen13ACC0 *)arg0;
+    UnkScreen13ACC0 *screen;
+    screen = (UnkScreen13ACC0 *)arg0;
     char text[0x40];
     DrawBegin19A640();
     f32 x = 55.0f;
-    f32 y = 155.0f;
+    f32 y;
+    __typeof__(screen) tmp7 = screen;
+    __typeof__(x) tmp5 = x;
+    y = 155.0f;
     glDisable(0xB44);
     glEnable(0xBE2);
+    __typeof__(y) tmp8 = y;
+    __typeof__(tmp7) tmp6 = tmp7;
     glEnable(0xDE1);
     glColor4f(0.0f, 0.0f, 1.0f, 0.5f);
     glBindTexture(0xDE1, 0xCB3C4813);
     glBegin(5);
+    __typeof__(tmp6) tmp4 = tmp7;
     glTexCoord2f(0.0f, 0.0f);
+    __typeof__(tmp4) tmp3 = tmp4;
     glVertex3f(25.0f, 25.0f, 0.0f);
     glTexCoord2f(1.0f, 0.0f);
     glVertex3f(825.0f, 25.0f, 0.0f);
@@ -1438,20 +1461,27 @@ void func_0013ACC0(void *arg0)
     glDisable(0xDE1);
     glDisable(0xBE2);
     glEnable(0xB44);
-    GetTrickSequenceText1244D0__FPci(text, func_00125E50__FPScUi(*(int *)((char *)gGameCtx262250 + 0x334), screen->mTrick1C));
-    screen->mText20->mPos04.Set(x, y, 0.0f);
-    screen->mText20->mScale1C.Set(1.5f, 1.5f, 1.5f);
-    screen->mText20->mText30 = text;
-    DrawText19B758__FPv(screen->mText20);
-    f32 x2 = 50.0f;
-    f32 y2 = 248.88885f;
-    const char *format = (const char *)GetText151D40(0x10C);
-    sprintf(text, format, GetTrickName125940__Fi(screen->mTrick1C));
-    screen->mText20->mFlags00 &= ~2;
-    screen->mText20->mPos04.Set(x, y, 0.0f);
-    screen->mText20->mScale1C.Set(0.5f, 0.5f, 0.5f);
-    screen->mText20->mText30 = text;
-    DrawText19B758__FPv(screen->mText20);
+    GetTrickSequenceText1244D0__FPci(text, func_00125E50__FPScUi(*(int *)((char *)gGameCtx262250 + 0x334), tmp3->mTrick1C));
+    tmp4->mText20->mPos04.Set(tmp5, tmp8, 0.0f);
+    tmp4->mText20->mScale1C.Set(1.5f, 1.5f, 1.5f);
+    __typeof__(tmp4) tmp2 = tmp4;
+    do {
+        tmp2->mText20->mText30 = text;
+    } while (0);
+    DrawText19B758__FPv(tmp2->mText20);
+    tmp5 = 50.0f;
+    tmp8 = 248.88885f;
+    sprintf(text, ((const char *)GetText151D40(0x10C)), GetTrickName125940__Fi(tmp2->mTrick1C));
+    __typeof__(tmp2) tmp1 = tmp2;
+    do {
+        tmp2->mText20->mFlags00 &= (~2);
+    } while (0);
+    tmp1->mText20->mPos04.Set(tmp5, tmp8, 0.0f);
+    tmp1->mText20->mScale1C.Set(0.5f, 0.5f, 0.5f);
+    do {
+        tmp1->mText20->mText30 = text;
+    } while (0);
+    DrawText19B758__FPv(tmp1->mText20);
     DrawEnd19A6B0();
 }
 #endif

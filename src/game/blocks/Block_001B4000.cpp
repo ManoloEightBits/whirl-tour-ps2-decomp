@@ -632,7 +632,8 @@ void func_001B73E0(char *arg0)
 {
     *(char **)(arg0 + 0x64) = arg0 + 0x70;
     *(char **)(arg0 + 0x44) = *(char **)(arg0 + 0x64) + (*(u16 *)(arg0 + 0x62) << 5);
-    *(char **)(arg0 + 0x4C) = *(char **)(arg0 + 0x44) + (*(u16 *)(arg0 + 0x40) * 0x10);
+    __typeof__(*(char **)(arg0 + 0x44)) tmp2 = *(char **)(arg0 + 0x44);
+    *(char **)(arg0 + 0x4C) = tmp2 + (*(u16 *)(arg0 + 0x40) * 0x10);
     *(char **)(arg0 + 0x54) = *(char **)(arg0 + 0x4C) + (*(u16 *)(arg0 + 0x48) * 0x14);
     *(char **)(arg0 + 0x5C) = *(char **)(arg0 + 0x54) + (*(u16 *)(arg0 + 0x50) * 4);
 
@@ -646,7 +647,7 @@ void func_001B73E0(char *arg0)
     for (i = 0; i < *(u16 *)(arg0 + 0x4A); i++)
     {
         char *item = *(char **)(arg0 + 0x4C) + i * 0x14;
-        *(u16 *)(item + 0xC) = ByteSwap16_1C13D0(*(u16 *)(item + 0xC));
+        *(u16 *)(item + 0xC) = ByteSwap16_1C13D0(*(u16 *)(0xC + item));
         ByteSwap3Words1C1450((AnimKey1B7C30 *)item);
         *(f32 *)(item + 0x10) = ByteSwapFloat1C13E8(*(f32 *)(item + 0x10));
     }
@@ -658,9 +659,9 @@ void func_001B73E0(char *arg0)
     }
     for (i = 0; i < *(u16 *)(arg0 + 0x5A); i++)
     {
-        char *item = i * 0x10 + *(char **)(arg0 + 0x5C);
-        *(u16 *)(item + 0xC) = ByteSwap16_1C13D0(*(u16 *)(item + 0xC));
-        ByteSwap3Words1C1450((AnimKey1B7C30 *)item);
+        __typeof__(*(char **)(arg0 + 0x5C)) tmp1 = *(char **)(arg0 + 0x5C);
+        *(u16 *)((i * 0x10 + tmp1) + 0xC) = ByteSwap16_1C13D0(*(u16 *)((i * 0x10 + tmp1) + 0xC));
+        ByteSwap3Words1C1450((AnimKey1B7C30 *)(i * 0x10 + tmp1));
     }
     func_001C14F0((int)arg0);
     *(u16 *)(arg0 + 0x42) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x42));
@@ -669,12 +670,12 @@ void func_001B73E0(char *arg0)
     *(u16 *)(arg0 + 0x4A) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x4A));
     *(u16 *)(arg0 + 0x48) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x48));
     *(u32 *)(arg0 + 0x4C) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x4C));
-    *(u16 *)(arg0 + 0x52) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x52));
+    *(u16 *)(0x52 + arg0) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x52));
     *(u16 *)(arg0 + 0x50) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x50));
-    *(u32 *)(arg0 + 0x54) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x54));
+    *(u32 *)(arg0 + 0x54) = ByteSwap32_1C1428(*(u32 *)(0x54 + arg0));
     *(u16 *)(arg0 + 0x5A) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x5A));
     *(u16 *)(arg0 + 0x58) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x58));
-    *(u32 *)(arg0 + 0x5C) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x5C));
+    *(u32 *)(0x5C + arg0) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x5C));
     *(u16 *)(arg0 + 0x62) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x62));
     *(u32 *)(arg0 + 0x64) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x64));
 }
@@ -906,14 +907,23 @@ extern "C" void QuatSlerp1B4390__Fiii(f32 *, f32 *, f32 *, f32);
 // 0x001B6AD8: still differs from the game.
 void func_001B6AD8(UnkArr1B6AD8 *dst, UnkArr1B6AD8 *a, UnkArr1B6AD8 *b, f32 t)
 {
+    u32 i;
+    i = 0;
     do { dst->mField0C = b->mField0C; } while (0);
-    for (int i = 0; i < a->mCount; i++)
     {
-        QuatAlignHemisphere1B4E18(b->mElems[i].q, a->mElems[i].q);
-        QuatSlerp1B4390__Fiii(dst->mElems[i].q, a->mElems[i].q, b->mElems[i].q, t);
-        dst->mElems[i].v.x = a->mElems[i].v.x + t * (b->mElems[i].v.x - a->mElems[i].v.x);
-        dst->mElems[i].v.y = a->mElems[i].v.y + t * (b->mElems[i].v.y - a->mElems[i].v.y);
-        dst->mElems[i].v.z = a->mElems[i].v.z + t * (b->mElems[i].v.z - a->mElems[i].v.z);
+        do
+        {
+            QuatAlignHemisphere1B4E18(b->mElems[i].q, a->mElems[i].q);
+            QuatSlerp1B4390__Fiii(dst->mElems[i].q, a->mElems[i].q, b->mElems[i].q, t);
+            i += (1);
+            __typeof__(a->mElems[i].v.x) tmp1 = a->mElems[i].v.x;
+            __typeof__(a->mElems[i].v.z) tmp2 = a->mElems[i].v.z;
+            dst->mElems[i].v.y = t + a->mElems[i].v.y * (b->mElems[i].v.y - a->mElems[i].v.y);
+            do {
+                dst->mElems[i].v.x = tmp1 + t * (b->mElems[i].v.x - tmp1);
+                dst->mElems[i].v.z = t + tmp2 * (b->mElems[i].v.z - tmp2);
+            } while (0);
+        } while (!(i >= a->mCount));
     }
 }
 #endif
@@ -1054,24 +1064,29 @@ void func_001B7F68(UnkObj1B7E28 *arg0, int arg1, int arg2)
 // 0x001B4A50: same length, two FP registers swapped (29 lines of 59). Products in locals, which matched 0x001B4130, do not help here.
 void func_001B4A50(Vec4f *arg0, f32 arg1, f32 arg2, f32 arg3)
 {
-    f32 hx = arg1 * 0.5f;
     f32 hz = arg3 * 0.5f;
-    f32 hy = arg2 * 0.5f;
-    f32 cx = Cos1B19E8(hx);
-    f32 sx = Sin1B1910(hx);
+    f32 cz_cycx;
+    __typeof__(arg2) tmp1 = arg2;
+    f32 hy = tmp1 * 0.5f;
+    f32 sz;
+    f32 cx = Cos1B19E8((arg1 * 0.5f));
+    f32 sx = Sin1B1910((arg1 * 0.5f));
     f32 cy = Cos1B19E8(hy);
     f32 sy = Sin1B1910(hy);
+    __typeof__(cy) tmp3 = cy;
+    __typeof__(tmp3) tmp2 = cy;
     f32 cz = Cos1B19E8(hz);
-    f32 sz = Sin1B1910(hz);
-    f32 cycx = cy * cx;
+    sz = Sin1B1910(hz);
+    cz_cycx = (tmp2 * cx) * cz;
     f32 sysx = sy * sx;
-    f32 cysx = cy * sx;
-    f32 sz_cycx = sz * cycx;
-    f32 cz_cycx = cz * cycx;
+    f32 cysx = tmp2 * sx;
+    f32 sz_cycx = sz * (tmp2 * cx);
     do { arg0->z = cz * cysx - sz_cycx; } while (0);
-    arg0->w = cz_cycx + sz * sysx;
-    arg0->x = sz_cycx - cz * sysx;
-    arg0->y = cz_cycx + sz * cysx;
+    do {
+        arg0->w = cz_cycx + sz * (sy * sx);
+        arg0->x = sz_cycx - cz * sysx;
+        arg0->y = cz_cycx + sz * cysx;
+    } while (0);
 }
 #endif
 
@@ -1311,13 +1326,29 @@ struct UnkObj1B6BE0
 // 0x001B6BE0: 24/25 diffs — float copy loop scheduling.
 void func_001B6BE0(UnkObj1B6F58 *arg0Ptr, UnkObj1B6F58 *arg1Ptr)
 {
-    UnkObj1B6BE0 *arg0 = (UnkObj1B6BE0 *)arg0Ptr;
-    UnkObj1B6BE0 *arg1 = (UnkObj1B6BE0 *)arg1Ptr;
-    arg0->mField0C = arg1->mField0C;
-    for (int i = 0; i < arg1->mCount02; i++)
+    UnkObj1B6BE0 *arg0;
+    arg0 = (UnkObj1B6BE0 *)arg0Ptr;
+    arg0->mField0C = ((UnkObj1B6BE0 *)arg1Ptr)->mField0C;
+    u32 j;
+    int i;
+    i = 0;
+    if (((UnkObj1B6BE0 *)arg1Ptr)->mCount02 > i)
     {
-        for (int j = 0; j < 8; j++)
-            arg0->mElems10[i].mF[j] = arg1->mElems10[i].mF[j];
+        do {
+            for (s8 gone = 0; 1 > gone; gone++) ;
+            do {
+                j = 0;
+            } while (0);
+            while (!(j > 7))
+            {
+                __typeof__(arg0) tmp1 = arg0;
+                j += (1);
+                __typeof__(((UnkObj1B6BE0 *)arg1Ptr)) tmp2 = ((UnkObj1B6BE0 *)arg1Ptr);
+                for (s8 gone = 0; gone < 0; gone++) ;
+                tmp1->mElems10[i].mF[j] = tmp2->mElems10[i].mF[j];
+                i += 1;
+            }
+        } while (i < ((UnkObj1B6BE0 *)arg1Ptr)->mCount02);
     }
 }
 #endif
@@ -1345,18 +1376,26 @@ f32 Vec3NormalizeScaled1B5158(Vec3f *arg0, const Vec3f *arg1, f32 fparg0)
 // 51/52 diffs: stack-spilled Vec4f before inline log
 void func_001B4C88(f32 *arg0, f32 *arg1, f32 *arg2)
 {
-    f32 x = -arg1[0] * arg2[0];
-    f32 y = -arg1[1] * arg2[1];
-    f32 z = -arg1[2] * arg2[2];
-    f32 w = arg1[3] * arg2[3];
-    f32 len = sqrtf(x * x + y * y + z * z);
-    f32 angle = FastAtan2_1B1048(len, w);
-    if (len > 0.0f)
-        len = angle / len;
+    f32 z;
+    f32 w;
+    f32 x;
+    f32 y;
+    { int gone = 0; do { } while (gone); }
+    for (s8 gone = 0; gone; gone = 0) ;
+    z = -arg1[2] * arg2[2];
+    __typeof__(arg1[3]) tmp1 = arg1[3];
+    y = -arg2[1] * arg1[1];
+    x = -arg2[0] * arg1[0];
+    z = sqrtf(x * x + y * y + z * z);
+    w = tmp1 * arg2[3];
+    x = FastAtan2_1B1048(z, w);
+    if (!(!(!(z <= 0.0f))))
+        z = x / z;
     arg0[3] = 0.0f;
-    arg0[0] = len * x;
-    arg0[1] = len * y;
-    arg0[2] = len * z;
+    do { } while (0);
+    arg0[0] = z * x;
+    arg0[1] = y * z;
+    arg0[2] = z * z;
 }
 #endif
 
@@ -1369,23 +1408,27 @@ void func_001B5CE8(char *arg0, s8 arg1)
     if (arg1 == '\n' || arg1 == '\r')
     {
         char *s3 = *(char **)(arg0 + 0x10);
-        int cap = *(int *)(arg0 + 0x1C);
-        if (*(int *)(arg0 + 0x24) >= cap)
+        __typeof__(*(char **)(s3 + 8)) tmp1 = *(char **)(s3 + 8);
+        if (*(int *)(arg0 + 0x24) >= (*(int *)(arg0 + 0x1C)))
         {
             char *first = *(char **)*(char **)(arg0 + 0x28);
-            for (int i = 0; i < cap - 1; i++)
+            for (s32 i = 0; i < (*(int *)(arg0 + 0x1C)) - 1; i++)
             {
                 ((char **)*(char **)(arg0 + 0x28))[i] = ((char **)*(char **)(arg0 + 0x28))[i + 1];
             }
-            ((char **)*(char **)(arg0 + 0x28))[*(int *)(arg0 + 0x1C) - 1] = first;
-            *first = 0;
-            *(int *)(arg0 + 0x24) = *(int *)(arg0 + 0x1C) - 1;
-            *(int *)(arg0 + 0x20) = *(int *)(arg0 + 0x1C) - 1;
+            ((char **)*(char **)(0x28 + arg0))[*(int *)(arg0 + 0x1C) - 1] = first;
+            do {
+                for (int gone = 0; gone < 1; gone++) ;
+                *first = 0;
+                *(int *)(arg0 + 0x24) = *(int *)(arg0 + 0x1C) - 1;
+            } while (0);
+            *(int *)(0x20 + arg0) = *(int *)(0x1C + arg0) - 1;
         }
-        strncpy(((char **)*(char **)(arg0 + 0x28))[*(int *)(arg0 + 0x24)], *(char **)(s3 + 8), *(int *)(arg0 + 8));
-        *(int *)(arg0 + 0x24) += 1;
-        *(int *)(arg0 + 0x20) = *(int *)(arg0 + 0x24);
-        char *a2 = *(char **)*(char **)(arg0 + 0xC);
+        __typeof__(((char **)*(char **)(arg0 + 0x28))) tmp2 = ((char **)*(char **)(arg0 + 0x28));
+        strncpy(tmp2[*(int *)(arg0 + 0x24)], tmp1, *(int *)(8 + arg0));
+        *(int *)(0x24 + arg0) = *(int *)(arg0 + 0x24) + (1);
+        *(int *)(0x20 + arg0) = *(int *)(arg0 + 0x24);
+        char *a2 = *(char **)*(char **)(0xC + arg0);
         int i;
         for (i = 1; i < *(int *)(arg0 + 4); i++)
         {
@@ -1406,14 +1449,15 @@ void func_001B5CE8(char *arg0, s8 arg1)
         }
         return;
     }
-    char *cur = *(char **)(arg0 + 0x10);
+    char *cur = *(char **)(0x10 + arg0);
     int len = *(int *)(cur + 4);
     if (len < *(int *)cur)
     {
         s8 ch = (data_002AE741[arg1] & 1) ? (arg1 + 0x20) : arg1;
         (*(char **)(cur + 8))[len] = ch;
         *(int *)(cur + 4) = len + 1;
-        (*(char **)(cur + 8))[len + 1] = 0;
+        (*(char **)(8 + cur))[len + 1] = 0;
+        for (int gone = 0; gone; gone = 0) ;
     }
 }
 #endif
@@ -1428,15 +1472,11 @@ void func_001B6128(char *arg0)
     char *sub;
     if (*(int *)(arg0 + 0x20) >= *(int *)(arg0 + 0x24))
     {
-        do
-        {
-            src = &sp0;
-        } while (0);
-        sub = *(char **)(arg0 + 0x10);
+        sub = sub = *(char **)(0x10 + arg0);
+        src = &sp0;
     }
     else if (++(*(int *)(arg0 + 0x20)) >= *(int *)(arg0 + 0x24))
     {
-        sub = *(char **)(arg0 + 0x10);
         src = &sp0;
     }
     else
@@ -1595,13 +1635,16 @@ f32 Vec3Normalize1B50D8(Vec3f *arg0)
 void QuatMul1B42D8(f32 *out, f32 *a, f32 *b)
 {
     Vec3f v;
+    __typeof__(a[3]) tmp1 = a[3];
     v.x = (a[1] * b[2] - a[2] * b[1]) + (a[3] * b[0] + b[3] * a[0]);
-    v.y = (a[2] * b[0] - a[0] * b[2]) + (a[3] * b[1] + b[3] * a[1]);
-    v.z = (a[0] * b[1] - a[1] * b[0]) + (a[3] * b[2] + b[3] * a[2]);
-    out[3] = a[3] * b[3] - (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
-    out[0] = v.x;
-    out[1] = v.y;
+    v.y = (a[3] * b[1] + b[3] * a[1]) + (a[2] * b[0] - a[0] * b[2]);
+    v.z = (a[3] * b[2] + b[3] * a[2]) + (a[0] * b[1] - a[1] * b[0]);
+    out[3] = b[3] * tmp1 - (b[0] * a[0] + b[1] * a[1] + b[2] * a[2]);
     out[2] = v.z;
+    do {
+        out[1] = v.y;
+    } while (0);
+    out[0] = v.x;
 }
 #endif
 
@@ -1832,7 +1875,6 @@ void CompleteLine1B5B10(UnkConsole1B5B10 *arg0)
     int same = 0;
     strcpy(line, arg0->mLine10->mChars08);
     int found = 0;
-    __typeof__(found) tmp1 = found;
     SetText1B5B10(arg0->mLine10, "");
     int i = 0;
     while (i < GetCount__14UnkArray1BB0D0(arg0->mCommands14))
@@ -1845,7 +1887,7 @@ void CompleteLine1B5B10(UnkConsole1B5B10 *arg0)
             if (found > 0)
             {
                 u32 j = 0;
-                next = tmp1 + 1;
+                next = found + 1;
                 { int gone = 0; do { } while (gone); }
                 while (j < strlen(name) && j < same)
                 {
@@ -1859,7 +1901,7 @@ void CompleteLine1B5B10(UnkConsole1B5B10 *arg0)
             else
             {
                 same = strlen(name);
-                next = 1 + found;
+                do { next = 1 + found; } while (0);
             }
             strcpy(match, name);
             do {
@@ -2020,10 +2062,11 @@ struct UnkBox1B5828
 // Where a box is with respect to the planes of the view: 0 outside, 1 inside, 2 across one of the first four.
 int ClassifyBoxAgainstPlanes1B5828(UnkPlane1B5828 *plane, UnkBox1B5828 *box)
 {
+    Vec3f *max;
     Vec3f nearest;
+    max = &box->mMax0C;
     Vec3f farthest;
     int flags = 0;
-    Vec3f *max = &box->mMax0C;
     for (u32 i = 0; i < 5; i++, plane++)
     {
         if (plane->mNormal00.x >= 0.0f)
@@ -2040,14 +2083,16 @@ int ClassifyBoxAgainstPlanes1B5828(UnkPlane1B5828 *plane, UnkBox1B5828 *box)
         if (plane->mNormal00.y >= 0.0f)
         {
             nearest.y = box->mMin00.y;
-            farthest.y = max->y;
+            do {
+                farthest.y = max->y;
+            } while (0);
         }
         else
         {
-            f32 u = max->y;
-            f32 v = box->mMin00.y;
-            nearest.y = u;
-            farthest.y = v;
+            nearest.y = (max->y);
+            do {
+                farthest.y = (box->mMin00.y);
+            } while (0);
         }
         if (plane->mNormal00.z >= 0.0f)
         {
@@ -2056,19 +2101,17 @@ int ClassifyBoxAgainstPlanes1B5828(UnkPlane1B5828 *plane, UnkBox1B5828 *box)
         }
         else
         {
-            f32 u = max2->z;
-            f32 v = box->mMin00.z;
-            nearest.z = u;
-            farthest.z = v;
+            farthest.z = (box->mMin00.z);
+            nearest.z = (max2->z);
         }
         if (nearest.x * plane->mNormal00.x + nearest.y * plane->mNormal00.y + nearest.z * plane->mNormal00.z > plane->mDist0C)
             return 0;
         if (farthest.x * plane->mNormal00.x + farthest.y * plane->mNormal00.y + farthest.z * plane->mNormal00.z < plane->mDist0C)
-            flags |= 1;
-        else if (i <= 3)
+            flags |= ((1));
+        else if (i < 4)
             flags |= 2;
     }
-    return (flags & 2) ? 2 : 1;
+    return (2 & flags) ? 2 : 1;
 }
 #endif
 

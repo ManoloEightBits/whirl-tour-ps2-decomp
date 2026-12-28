@@ -493,21 +493,18 @@ extern "C" int GetLevelNameCrc153050__FPv(void *);
 void func_00110A90(char **arg0)
 {
     *(int *)((char *)gGameCtx262250 + 0x1DC) = 0;
-    char *obj = *(char **)(*arg0 + 0x6C);
-    *(int *)(obj + 0x24) |= 2;
-    int val;
-    if (*(int *)((char *)gGameCtx262250 + 0) == 5)
-        val = HashStringCRC32("monstertrick");
-    else
-        val = GetLevelNameCrc153050__FPv(obj);
-    *(int *)(*(char **)(*arg0 + 0x6C) + 0x28) = val;
+    u8 val;
+    *(int *)(0x24 + (*(char **)(*arg0 + 0x6C))) |= 2;
+    while (1) { break; }
+    val = (*(int *)((char *)gGameCtx262250 + 0) == 5) ? HashStringCRC32("monstertrick") : GetLevelNameCrc153050__FPv((*(char **)(*arg0 + 0x6C)));
     *(int *)(*arg0 + 4) |= 0x20000000;
-    int mode = *(int *)((char *)gGameCtx262250 + 0);
+    *(int *)(*(char **)(*arg0 + 0x6C) + 0x28) = val;
+    s8 mode = *(int *)((char *)gGameCtx262250 + 0);
     if (mode >= 0)
     {
         if (mode < 6)
             *(int *)((char *)gGameCtx262250 + 0xC) = 1;
-        else if (mode == 7)
+        else if (7 == mode)
             *(int *)((char *)gGameCtx262250 + 0xC) = 0;
     }
 }
@@ -518,9 +515,9 @@ void func_00110A90(char **arg0)
 void func_001139D8(char *arg0, UnkParser *arg1)
 {
     char sp0[0x80];
+    s8 done = 0;
     char sp80[0x80];
-    int done = 0;
-    while (*(int *)((char *)arg1 + 0x102C) == 0 && done == 0)
+    while (*(int *)((char *)arg1 + 0x102C) == 0 && !done)
     {
         arg1->NextKeyword1C1D28(data_00259E78);
         switch (*(u32 *)((char *)arg1 + 0x14))
@@ -532,7 +529,7 @@ void func_001139D8(char *arg0, UnkParser *arg1)
             if (*(int *)(arg0 + 8) < 0x46)
             {
                 arg1->ReadString1C2C78("name", sp0);
-                *(int *)(arg0 + 0xC + *(int *)(arg0 + 8) * 4) = HashStringCRC32(sp0);
+                *(int *)(0xC + arg0 + *(int *)(arg0 + 8) * 4) = HashStringCRC32(sp0);
                 *(int *)(arg0 + 8) += 1;
             }
             break;
@@ -541,7 +538,10 @@ void func_001139D8(char *arg0, UnkParser *arg1)
             arg1->ReadString1C2C78("target", sp80);
             *(int *)(arg0 + 0) = HashStringCRC32(sp0);
             *(int *)(arg0 + 4) = HashStringCRC32(sp80);
-            break;
+            do
+            {
+                break;
+            } while (0);
         default:
             arg1->SkipKeyword1C2C10();
             break;
@@ -942,20 +942,19 @@ void ParseFrontEnd1137A0(UnkFrontEnd1137A0 *arg0, UnkParser *arg1)
 {
     char name[0x80];
     UnkString80 target;
-    int done = 0;
     arg0->mCount124 = 0;
-    arg0->mCount08 = 0;
-    arg0->mEye00 = 0;
+    s8 done = 0;
+    arg0->mEye00 = arg0->mCount08 = 0;
     arg0->mTarget04 = 0;
-    while (arg1->mEof102C == 0 && done == 0)
+    while (!arg1->mEof102C && !done)
     {
         arg1->NextKeyword1C1D28(data_00259E78);
         switch ((u32)arg1->mToken14)
         {
         case 1:
         {
-            int end = 0;
-            while (arg1->mEof102C == 0 && end == 0)
+            u8 end = 0;
+            while (!arg1->mEof102C && !end)
             {
                 arg1->NextKeyword1C1D28(data_00259E78);
                 switch ((u32)arg1->mToken14)
@@ -966,12 +965,13 @@ void ParseFrontEnd1137A0(UnkFrontEnd1137A0 *arg0, UnkParser *arg1)
                         arg1->ReadString1C2C78("name", name);
                         u32 *anims = arg0->mAnims0C;
                         anims[arg0->mCount08] = HashStringCRC32(name);
-                        arg0->mCount08++;
+                        arg0->mCount08 += 1;
                     }
                     break;
                 case 2:
                     arg1->ReadString1C2C78("eye", name);
                     arg1->ReadString1C2C78("target", target);
+                    { int gone = 0; do { } while (gone); }
                     arg0->mEye00 = HashStringCRC32(name);
                     arg0->mTarget04 = HashStringCRC32(target);
                     break;
@@ -1060,21 +1060,22 @@ extern char data_002820F8[];
 // Creates the next frontend screen from the queued screen ID and updates menu music/state.
 void CreateScreen1101A8(void *arg0Void, int arg1)
 {
+    u32 n;
     char *arg0 = (char *)arg0Void;
     int screen = *(int *)(arg0 + 0x60);
-    if (screen == 0x16)
+    if (!(screen != 0x16))
     {
-        int n = *(int *)(arg0 + 0x58) - 1;
         if (*(int *)(arg0 + 0x58) <= 0)
             return;
+        n = *(int *)(arg0 + 0x58) - 1;
         *(int *)(arg0 + 0x58) = n;
-        screen = *(int *)(arg0 + n * 4 + 8);
+        screen = *(int *)(arg0 + (n << 2) + 8);
     }
-    *(int *)(arg0 + 4) = screen;
-    if (screen != 0x18)
+    __typeof__(screen) tmp1 = *(int *)(arg0 + 4) = screen;
+    if (tmp1 != 0x18)
     {
         FEScreen *cur = *(FEScreen **)(arg0 + 0x5C);
-        if (cur != 0)
+        if (0 != (*(FEScreen **)(arg0 + 0x5C)))
             delete cur;
     }
     switch (screen)
@@ -1132,17 +1133,17 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
             *(void **)(arg0 + 0x6C) = 0;
         }
         void *mem = __builtin_new(0x19C);
-        void *def = FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282070);
+        __typeof__(FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282070)) tmp2 = FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282070);
+        void *def = tmp2;
         int idx = (*(int *)(arg0 + 0x70))++;
         *(void **)(arg0 + 0x5C) = __11FEMovScreenP7FEOwneriii(mem, def, 1, idx, GetVideoModeField14150A90__Fv());
-        *(int *)(arg0 + 0x88) = -1;
-        *(int *)(arg0 + 0x8C) = -1;
+        *(int *)(arg0 + 0x8C) = *(int *)(arg0 + 0x88) = -1;
         break;
     }
     case 3:
     {
         void *s = *(void **)(arg0 + 0x6C);
-        if (s != 0)
+        if (!(!s))
         {
             StopSoundStream143270(s);
             StopStream143170(*(void **)(arg0 + 0x6C), 4);
@@ -1150,18 +1151,16 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
         }
         void *mem = __builtin_new(0x19C);
         void *def = FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282070);
-        int f = TakeFirstField1C41555F8__Fv();
-        *(void **)(arg0 + 0x5C) = __11FEMovScreenP7FEOwneriii(mem, def, 2, f, GetVideoModeField14150A90__Fv());
-        *(int *)(arg0 + 0x88) = -1;
-        *(int *)(arg0 + 0x8C) = -1;
+        *(void **)(0x5C + arg0) = __11FEMovScreenP7FEOwneriii(mem, def, 2, (TakeFirstField1C41555F8__Fv()), GetVideoModeField14150A90__Fv());
+        *(int *)(arg0 + 0x8C) = *(int *)(arg0 + 0x88) = -1;
         break;
     }
     case 4:
     {
         if (*(int *)(arg0 + 0x68) != 0)
         {
-            void *s = *(void **)(arg0 + 0x6C);
-            if (s != 0)
+            void *s = *(void **)(0x6C + arg0);
+            if (0 != s)
             {
                 if (func_001433F8(s) != 0)
                     PlayStreamAtOptionVolume1431D8(*(void **)(arg0 + 0x6C));
@@ -1170,14 +1169,13 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
             {
                 void *snd = PlayVagStream143100(data_00282030, 4);
                 *(void **)(arg0 + 0x6C) = snd;
-                if (snd != 0)
+                if (0 != snd)
                     SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
             }
         }
         void *mem = __builtin_new(0x170);
         *(void **)(arg0 + 0x5C) = __13FEStartScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282078));
-        *(int *)(arg0 + 0x88) = -1;
-        *(int *)(arg0 + 0x8C) = -1;
+        *(int *)(arg0 + 0x8C) = *(int *)(0x88 + arg0) = -1;
         break;
     }
     case 5:
@@ -1230,7 +1228,7 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
         void *scr = __8FEScreeniiP7FEOwner(mem, 0xA, 2, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282098));
         *(void **)(arg0 + 0x5C) = scr;
         CreateMenuA__8FEScreenPCii(scr, gMainMenuIds259E08, 8);
-        *(int *)(arg0 + 0x8C) = -1;
+        *(int *)(0x8C + arg0) = -1;
         break;
     }
     case 10:
@@ -1282,8 +1280,8 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
     case 19:
     {
         void *mem = __builtin_new(0x178);
-        *(void **)(arg0 + 0x5C) = __13FETrickScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820E0));
-        *(int *)(arg0 + 0x8C) = 0x5B;
+        *(void **)(0x5C + arg0) = __13FETrickScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820E0));
+        *(int *)(0x8C + arg0) = 0x5B;
         break;
     }
     case 13:
@@ -1292,7 +1290,7 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
         *(int *)(arg0 + 0x68) = 1;
         if (s != 0)
         {
-            if (func_001433F8(s) != 0)
+            if (func_001433F8(s))
                 PlayStreamAtOptionVolume1431D8(*(void **)(arg0 + 0x6C));
         }
         else
@@ -1310,24 +1308,21 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
     }
     case 14:
     {
-        void *s = *(void **)(arg0 + 0x6C);
         *(int *)(arg0 + 0x68) = 0;
-        if (s != 0)
+        if ((*(void **)(arg0 + 0x6C)) != 0)
         {
-            StopSoundStream143270(s);
+            StopSoundStream143270((*(void **)(arg0 + 0x6C)));
             StopStream143170(*(void **)(arg0 + 0x6C), 4);
             *(void **)(arg0 + 0x6C) = 0;
         }
-        void *mem = __builtin_new(0x198);
-        *(void **)(arg0 + 0x5C) = __16FEPlaylistScreenP7FEOwneri(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820F8), *(void **)(arg0 + 0x6C));
+        *(void **)(arg0 + 0x5C) = __16FEPlaylistScreenP7FEOwneri((__builtin_new(0x198)), FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820F8), *(void **)(arg0 + 0x6C));
         *(int *)(arg0 + 0x8C) = 0x68;
         break;
     }
     case 15:
     {
         int items[7];
-        void *mem = __builtin_new(0x164);
-        *(void **)(arg0 + 0x5C) = __8FEScreeniiP7FEOwner(mem, 0x10, 2, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820B0));
+        *(void **)(arg0 + 0x5C) = __8FEScreeniiP7FEOwner((__builtin_new(0x164)), 0x10, 2, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820B0));
         int n = 0;
         if (gGameCtx262250->mArr4F4[0] != 0)
         {
@@ -1337,37 +1332,37 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
         }
         if (gGameCtx262250->mArr4F4[4] != 0)
         {
-            *(int *)(arg0 + n * 4 + 0x98) = 1;
+            *(int *)(arg0 + (n << 2) + 0x98) = 1;
             items[n] = data_00259E4C;
-            n++;
+            n += 1;
         }
         if (gGameCtx262250->mArr4F4[1] != 0)
         {
-            *(int *)(arg0 + n * 4 + 0x98) = 2;
+            *(int *)(arg0 + (n << 2) + 0x98) = 2;
             items[n] = data_00259E50;
-            n++;
+            n += 1;
         }
         if (gGameCtx262250->mArr4F4[2] != 0)
         {
-            *(int *)(arg0 + n * 4 + 0x98) = 3;
+            *(int *)(arg0 + (n << 2) + 0x98) = 3;
             items[n] = data_00259E54;
             n++;
         }
         if (gGameCtx262250->mArr4F4[3] != 0)
         {
-            *(int *)(arg0 + n * 4 + 0x98) = 4;
+            *(int *)(arg0 + (n << 2) + 0x98) = 4;
             items[n] = data_00259E58;
-            n++;
+            n += 1;
         }
         if (gGameCtx262250->mArr4F4[5] != 0)
         {
-            *(int *)(arg0 + n * 4 + 0x98) = 5;
+            *(int *)((n << 2) + arg0 + 0x98) = 5;
             items[n] = data_00259E5C;
             n++;
         }
         if (gGameCtx262250->mField5A8 != 0)
         {
-            *(int *)(arg0 + n * 4 + 0x98) = 6;
+            *(int *)(arg0 + (n << 2) + 0x98) = 6;
             items[n] = data_00259E60;
             n++;
         }

@@ -217,17 +217,20 @@ void func_00228908(f32 *arg0, const f32 *arg1, f32 *arg2)
 // 0x00228D18: still differs from the game.
 int func_00228D18(const f32 *arg0, const char *arg1, void *arg2)
 {
-    const f32 *start = (const f32 *)(arg1 + 0x10);
-    const f32 *dir = (const f32 *)arg1;
+    const f32 *start;
+    start = (const f32 *)(arg1 + 0x10);
+    __typeof__(start) tmp1 = start;
+    tmp1 = (const f32 *)arg1;
     VuVec end;
     *(Quad228BC8 *)&end = *(const Quad228BC8 *)start;
-    end.x += dir[0];
-    end.y += dir[1];
-    end.z += dir[2];
-    f32 d0 = arg0[0] * start[0] + arg0[1] * start[1] + arg0[2] * start[2] + arg0[3];
-    f32 d1 = arg0[0] * end.x + arg0[1] * end.y + arg0[2] * end.z + arg0[3];
-    f32 diff = d1 - d0;
-    if (__builtin_fabsf(diff) < 1e-10f)
+    end.x += start[0];
+    end.y += ((const f32 *)(arg1 + 0x10))[1];
+    f32 d0;
+    __typeof__(start[2]) tmp3 = start[2];
+    d0 = arg0[0] * start[0] + arg0[1] * start[1] + arg0[2] * tmp3 + arg0[3];
+    end.z += start[2];
+    __typeof__(arg0) tmp2 = arg0;
+    if (__builtin_fabsf(((tmp2[0] * end.x + arg0[1] * end.y + arg0[2] * end.z + arg0[3]) - d0)) < 1e-10f)
     {
         if (d0 >= 1e-10f)
             return 0;
@@ -235,8 +238,11 @@ int func_00228D18(const f32 *arg0, const char *arg1, void *arg2)
         VuCopy(arg2, start);
         return 1;
     }
-    VuAddScaled(arg2, start, arg1, -(d0 / diff));
-    return 1;
+    else
+    {
+        VuAddScaled(arg2, start, arg1, -(d0 / ((end.x * tmp2[0] + arg0[1] * end.y + arg0[2] * end.z + arg0[3]) - d0)));
+        return 1;
+    }
 }
 #endif
 

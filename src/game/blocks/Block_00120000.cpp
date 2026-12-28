@@ -53,11 +53,15 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
         strncmp(arg2, "scooter_imp_", 0xC) == 0 ||
         strcmp(arg2, "scooter_sick") == 0)
     {
-        u32 crc = HashStringCRC32(arg2);
+        u32 crc;
+        crc = HashStringCRC32(arg2);
         memset(arg1, 0, 0x518);
         *(u32 *)(arg1 + 0x40) = crc;
-        *(f32 *)(arg1 + 0x9C) = Cos1B19E8(0.0f);
-        *(f32 *)(arg1 + 0x98) = Cos1B19E8(0.0f);
+        while (1)
+        {
+            *(f32 *)(arg1 + 0x98) = *(f32 *)(arg1 + 0x9C) = Cos1B19E8(0.0f);
+            break;
+        }
         *(f32 *)(arg1 + 0xA4) = Cos1B19E8(0.0f);
         *(f32 *)(arg1 + 0xA8) = Cos1B19E8(0.0f);
         *(f32 *)(arg1 + 0xC4) = Cos1B19E8(0.0f);
@@ -259,6 +263,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
                 var_s4 = 1;
                 arg0->ReadString1C2C78("name", sp80);
                 names = GetGlobal25DC68_127038__Fv();
+                { int gone = 0; do { } while (gone); }
                 var_s3 = arg1 + 0x2C4;
                 var_s5 = arg1 + 0x324;
                 while (*names != 0)
@@ -335,8 +340,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
             {
                 arg0->ReadString1C2C78("name", sp0);
                 struct UnkScooter30 { char pad00[0x1D8]; u32 mCount1D8; u32 mArr1DC[10]; };
-                UnkScooter30 *s = (UnkScooter30 *)arg1;
-                s->mArr1DC[s->mCount1D8++] = HashStringCRC32(sp0);
+                ((UnkScooter30 *)arg1)->mArr1DC[((UnkScooter30 *)arg1)->mCount1D8++] = HashStringCRC32(sp0);
             }
             break;
         case 31:

@@ -850,8 +850,9 @@ void DrawQuad19B0A8(int idx, unsigned int texture)
     int i = 3;
     glBindTexture(0xDE1, texture);
     glBegin(5);
-    f32 *uv = (f32 *)((char *)data_002A7158 + (idx * 0x30));
-    f32 *xyz = (f32 *)((char *)data_002A7038 + (idx * 0x30));
+    int off = idx * 0x30;
+    f32 *uv = (f32 *)(off + (char *)data_002A7158);
+    f32 *xyz = (f32 *)(off + (char *)data_002A7038);
     f32 *st = uv;
     do
     {
@@ -1281,9 +1282,9 @@ void ClearDepth19EEB8(int fbp)
 // DISPLAY registers; ours uses the masked value twice. Tried chains, inlines, pointers, types and do-while groups; everything after the positions is right.
 void func_0019C0B0(int mode, int width)
 {
-    if (mode == 0)
+    if (!mode)
     {
-        data_002B2530.mDisplay1078[0].mX = data_002B2530.mDisplay1078[1].mX = data_002B2530.mOffsetX111C + 0x288;
+        data_002B2530.mDisplay1078[0].mX = data_002B2530.mDisplay1078[1].mX = 0x288 + data_002B2530.mOffsetX111C;
         data_002B2530.mDisplay1078[0].mY = data_002B2530.mDisplay1078[1].mY = data_002B2530.mOffsetY1120 + 0x34;
     }
     else if (width == 0x200)
@@ -1300,9 +1301,15 @@ void func_0019C0B0(int mode, int width)
         data_002B2530.mDisplay1078[0].mScaleX = data_002B2530.mDisplay1078[1].mScaleX = 4;
     else
         data_002B2530.mDisplay1078[0].mScaleX = data_002B2530.mDisplay1078[1].mScaleX = 3;
-    data_002B2530.mDisplay1078[0].mScaleY = data_002B2530.mDisplay1078[1].mScaleY = 0;
-    data_002B2530.mDisplay1078[0].mWidth = data_002B2530.mDisplay1078[1].mWidth = 0x9FF;
-    if (mode == 0)
+    do {
+        do {
+            do {
+                data_002B2530.mDisplay1078[0].mScaleY = data_002B2530.mDisplay1078[1].mScaleY = 0;
+                data_002B2530.mDisplay1078[0].mWidth = data_002B2530.mDisplay1078[1].mWidth = 0x9FF;
+            } while (0);
+        } while (0);
+    } while (0);
+    if (!mode)
         data_002B2530.mDisplay1078[0].mHeight = data_002B2530.mDisplay1078[1].mHeight = 0x1FF;
     else
         data_002B2530.mDisplay1078[0].mHeight = data_002B2530.mDisplay1078[1].mHeight = 0x1FC;
@@ -1402,32 +1409,38 @@ void func_0019F738(u8 r, u8 g, u8 b, u8 a, int x, int y, int step)
 {
     for (int i = 0; i < 25; i++)
     {
-        for (int j = 0; j < 10; j += 5)
+        int j = 0;
+        if (j < 10)
         {
-            *data_002670A0.mPtr08++ = 0x10000007ULL;
-            *data_002670A0.mPtr08++ = 0x5000000700000000ULL;
-            *data_002670A0.mPtr08++ = 0x1000000000008006ULL;
-            *data_002670A0.mPtr08++ = 0xEULL;
-            *data_002670A0.mPtr08++ = 1ULL;
-            *data_002670A0.mPtr08++ = 0x1AULL;
-            *data_002670A0.mPtr08++ = 0x30000ULL;
-            *data_002670A0.mPtr08++ = 0x47ULL;
-            *data_002670A0.mPtr08++ = 0x106ULL;
-            *data_002670A0.mPtr08++ = 0ULL;
-            if (i & 3)
-            {
-                *data_002670A0.mPtr08++ = (s64)r | ((s64)g << 8) | ((s64)b << 16) | 0x3F80000080000000LL;
+            do {
+                *data_002670A0.mPtr08++ = 0x10000007ULL;
+                *data_002670A0.mPtr08++ = 0x5000000700000000ULL;
+                *data_002670A0.mPtr08++ = 0x1000000000008006ULL;
+                *data_002670A0.mPtr08++ = 0xEULL;
                 *data_002670A0.mPtr08++ = 1ULL;
-            }
-            else
-            {
-                *data_002670A0.mPtr08++ = 0x3F80000080FFFFFFULL;
-                *data_002670A0.mPtr08++ = 1ULL;
-            }
-            *data_002670A0.mPtr08++ = (s64)(x << 4) | ((s64)((y + j) << 4) << 16) | 0xFFFFFFFF00000000LL;
-            *data_002670A0.mPtr08++ = 4ULL;
-            *data_002670A0.mPtr08++ = (s64)((x + 2) << 4) | ((s64)((y + j + 4) << 4) << 16) | 0xFFFFFFFF00000000LL;
-            *data_002670A0.mPtr08++ = 4ULL;
+                *data_002670A0.mPtr08++ = 0x1AULL;
+                *data_002670A0.mPtr08++ = 0x30000ULL;
+                *data_002670A0.mPtr08++ = 0x47ULL;
+                *data_002670A0.mPtr08++ = 0x106ULL;
+                *data_002670A0.mPtr08++ = 0ULL;
+                do {
+                    if (i & 3)
+                    {
+                        *data_002670A0.mPtr08++ = (s64)r | ((s64)g << 8) | ((s64)b << 16) | 0x3F80000080000000LL;
+                        *data_002670A0.mPtr08++ = 1ULL;
+                    }
+                    else
+                    {
+                        *data_002670A0.mPtr08++ = 0x3F80000080FFFFFFULL;
+                        *data_002670A0.mPtr08++ = 1ULL;
+                    }
+                    *data_002670A0.mPtr08++ = (s64)(x << 4) | ((s64)((y + j) << 4) << 16) | 0xFFFFFFFF00000000LL;
+                    *data_002670A0.mPtr08++ = 4ULL;
+                    *data_002670A0.mPtr08++ = (s64)((2 + x) << 4) | ((s64)((y + j + 4) << 4) << 16) | 0xFFFFFFFF00000000LL;
+                    *data_002670A0.mPtr08++ = 4ULL;
+                    j += 5;
+                } while (0);
+            } while (j <= 9);
         }
         x += step;
     }
@@ -1541,13 +1554,14 @@ void SetMeshDrawState19DC20(UnkObj19DC20 *mesh)
 // zero for the check of the division.
 Ent266090 *func_0019DD98(Ent266090 *old, u32 id, u64 value, u32 start, u32 count)
 {
-    if (old != 0 && old->mField08 == id)
+    u32 first;
+    if (0 != old && old->mField08 == id)
         old->mField08 = 0xFFFFFFFF;
     u32 i = data_00266080;
     while (i != data_00266084)
     {
         Ent266090 *e = &data_00266090[i];
-        u32 first = e->mField0C;
+        first = e->mField0C;
         if (e->mField08 == 0xFFFFFFFF)
         {
             if (data_00266080 == i)
@@ -1560,8 +1574,10 @@ Ent266090 *func_0019DD98(Ent266090 *old, u32 id, u64 value, u32 start, u32 count
             if (first < start + count)
             {
                 e->mField08 = 0xFFFFFFFF;
-                if (data_00266080 == i)
-                    data_00266080 = (i + 1) % data_00266088;
+                do {
+                    if (data_00266080 == i)
+                        data_00266080 = (1 + i) % data_00266088;
+                } while (0);
             }
         }
         i = (i + 1) % data_00266088;
@@ -2692,8 +2708,9 @@ static inline void DrawFace19AE90(int idx, unsigned int texture)
     int i = 3;
     glBindTexture(0xDE1, texture);
     glBegin(5);
-    f32 *uv = (f32 *)((char *)data_002A7158 + (idx * 0x30));
-    f32 *xyz = (f32 *)((char *)data_002A7038 + (idx * 0x30));
+    int off = idx * 0x30;
+    f32 *uv = (f32 *)(off + (char *)data_002A7158);
+    f32 *xyz = (f32 *)(off + (char *)data_002A7038);
     f32 *st = uv;
     do
     {

@@ -828,25 +828,26 @@ extern "C" f32 Length208178__8PhysVec3(Vec3f *);
 // 0x001F2338: still differs from the game.
 void func_001F2338(UnkObj1F2338 *arg0, UnkVtbl1F2338_Arg1 *arg1)
 {
+    u8 hadBits;
+    hadBits = arg0->mBits78;
     f32 sp10, sp14;
-    int hadBits = arg0->mBits78;
-    if (hadBits != 0)
+    if (hadBits)
     {
-        if (arg0->mSub94 != 0)
+        if (arg0->mSub94)
             delete arg0->mSub94;
-        do { arg0->mSub94 = 0; } while (0);
+        sp10 = 0.0f;
         arg0->mBits78 = 0;
         func_001F2768(arg0, 1);
+        do { arg0->mSub94 = 0; } while (0);
     }
     arg0->mArg84 = arg1;
     switch (arg0->mType00)
     {
     case 3:
-        sp10 = 0.0f;
-        sp14 = 0.0f;
         break;
     case 2:
         {
+            sp14 = 0.0f;
             Vec3f neg;
             neg.x = -arg0->mPos30.x;
             neg.z = -arg0->mPos30.z;
@@ -858,22 +859,24 @@ void func_001F2338(UnkObj1F2338 *arg0, UnkVtbl1F2338_Arg1 *arg1)
         *(int *)0 = 0;
         break;
     }
-    sp10 += arg0->mOff98;
+    sp10 = sp10 + (arg0->mOff98);
     if (arg0->mSub9C->mMaxA04 < sp10)
         arg0->mSub9C->mMaxA04 = sp10;
+    __typeof__(hadBits) tmp1 = hadBits;
     if (arg0->mSub9C->mMaxB08 < sp14)
         arg0->mSub9C->mMaxB08 = sp14;
-    if (hadBits != 0)
+    if (tmp1)
     {
-        if (arg0->mBits78 == 0)
+        while (1) { break; }
+        if (!arg0->mBits78)
         {
             func_001CB0C8(arg0->mEnv14->mField10, arg0);
             arg0->mBits78 = 1;
         }
     }
-    else if (arg0->mBits78 != 0)
+    else if (arg0->mBits78)
     {
-        if (arg0->mSub94 != 0)
+        if (arg0->mSub94)
             delete arg0->mSub94;
         arg0->mSub94 = 0;
         arg0->mBits78 = 0;

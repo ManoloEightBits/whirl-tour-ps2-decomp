@@ -280,26 +280,31 @@ static inline f32 *Row1E9CF0(UnkObj1E9CF0 *m, int row)
 // 2026-12-23: the body was rewritten; 20 of 46 words differ (counts above are older).
 void func_001E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2)
 {
-    f32 *r2 = Row1E9CF0(arg0, arg2);
-    f32 *r1 = Row1E9CF0(arg0, arg1);
+    __typeof__(Row1E9CF0(arg0, arg2)) tmp3 = Row1E9CF0(arg0, arg2);
+    f32 *r2 = tmp3;
+    f32 t2;
     int n = arg0->mCols04;
-    while (n > 0)
+    f32 *r1 = Row1E9CF0(arg0, arg1);
+    while (!(!(!(n < 1))))
     {
-        n -= 4;
+        n -= (4);
         f32 t0 = r1[0];
-        r1[0] = r2[0];
+        do {
+            r1[0] = r2[0];
+        } while (0);
         r2[0] = t0;
-        f32 t1 = r1[1];
-        r1[1] = r2[1];
-        r2[1] = t1;
-        f32 t2 = r1[2];
-        r1[2] = r2[2];
+        __typeof__(r2[1]) tmp4 = r2[1];
+        r2[1] = (r1[1]);
+        t2 = r1[2];
+        r1[1] = tmp4;
+        __typeof__(r2[2]) tmp1 = r2[2];
         r2[2] = t2;
-        f32 t3 = r1[3];
-        r1[3] = r2[3];
-        r2[3] = t3;
-        r2 += 4;
+        r1[2] = tmp1;
+        __typeof__(r2[3]) tmp2 = r2[3];
+        r2[3] = (r1[3]);
+        r1[3] = tmp2;
         r1 += 4;
+        r2 += 4;
     }
     f32 *v = arg0->mVec10;
     f32 t = v[arg1];
@@ -476,43 +481,71 @@ void MatSwapCols1EAED0(UnkMat1EAED0 *arg0, int arg1, int arg2)
 #ifdef NON_MATCHING
 int func_001E8090(UnkObj1E9E78 *arg0, int *arg1)
 {
+    int j;
+    int ii;
+    f32 sum;
+    while (1) { break; }
     int n = arg0->mField04;
-    int ii = -1;
+    ii = -1;
+    __typeof__(n) tmp1 = n;
     int i;
-    for (i = 0; i < n; i++)
-    {
-        if (fabsf(((f32 *)arg0->mData0C)[i * n + i]) < arg0->mEps00)
+    do {
+        i = 0;
+        while (i < n)
         {
-            return 0;
+            if (fabsf(((f32 *)arg0->mData0C)[i * tmp1 + i]) < arg0->mEps00)
+            {
+                return 0;
+            }
+            i++;
         }
-    }
+    } while (0);
     for (i = 0; i < n; i++)
     {
-        int ip = arg1[i];
-        f32 sum = ((f32 *)arg0->mData10)[ip];
-        ((f32 *)arg0->mData10)[ip] = ((f32 *)arg0->mData10)[i];
+        f32 sum = ((f32 *)arg0->mData10)[(arg1[i])];
+        ((f32 *)arg0->mData10)[(arg1[i])] = ((f32 *)arg0->mData10)[i];
         if (ii >= 0)
         {
-            for (int j = ii - 1; j < i; j++)
+            do {
+                j = ii - 1;
+            } while (0);
+            while (j < i)
             {
                 sum -= ((f32 *)arg0->mData0C)[i * n + j] * ((f32 *)arg0->mData10)[j];
+                j++;
             }
         }
-        else if (sum != 0.0f)
+        else if (0.0f != sum)
         {
             do { ii = i + 1; } while (0);
         }
         ((f32 *)arg0->mData10)[i] = sum;
     }
-    for (i = n - 1; i >= 0; i--)
     {
-        f32 sum = ((f32 *)arg0->mData10)[i];
-        for (int j = i + 1; j < n; j++)
         {
-            sum -= ((f32 *)arg0->mData0C)[i * n + j] * ((f32 *)arg0->mData10)[j];
+            do
+            {
+                do {
+                    do {
+                        i = n - 1;
+                    } while (0);
+                } while (0);
+            } while ((0));
         }
-        do { ((f32 *)arg0->mData10)[i] = sum / ((f32 *)arg0->mData0C)[i * n + i]; } while (0);
-        ((f32 *)arg0->mData14)[i] = ((f32 *)arg0->mData10)[i];
+        if (i >= 0)
+        {
+again_28:
+            sum = ((f32 *)arg0->mData10)[i];
+            for (int j = 1 + i; j < n; j++)
+            {
+                sum = sum - (((f32 *)arg0->mData0C)[i * n + j] * ((f32 *)arg0->mData10)[j]);
+            }
+            do { ((f32 *)arg0->mData10)[i] = sum / ((f32 *)arg0->mData0C)[i * n + i]; } while (0);
+            ((f32 *)arg0->mData14)[i] = ((f32 *)arg0->mData10)[i];
+            i -= 1;
+            if (i >= 0)
+                goto again_28;
+        }
     }
     return 1;
 }
@@ -659,11 +692,17 @@ void func_001EA290(u8 *arg0, int arg1)
 // 15/16 diffs: nested loop scheduling
 void func_001E9968(char *arg0)
 {
-    int n = *(int *)(arg0 + 4);
+    int n = *(int *)(4 + arg0);
     for (int i = 0; i < n; i++)
     {
-        for (int j = n - 1; j > 0; j--)
-            ;
+        if (n > 0)
+        {
+            do {
+                n--;
+                ;
+            } while (0 < n);
+        }
+        n -= 1;
     }
 }
 #endif
@@ -868,12 +907,17 @@ static inline int State1EB550(char *core) { return (int)(*(s64 *)core >> 2) & 3;
 // Makes the contact of a pair, or finds it, and puts it in the friction system of its two cores, joining the two if both had one.
 extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, char *keep, int apply)
 {
+    char *coreA;
+    char *contact;
+    int side;
+    s32 env;
+    side = (int)(*(u64 *)(0x10 + pair) >> 40) & 3;
     int made;
-    int side = (int)(*(u64 *)(pair + 0x10) >> 40) & 3;
-    char *objA = *(char **)(pair + side * 0x1C + 0x28);
+    char *objA;
+    objA = *(char **)(pair + side * 0x1C + 0x28);
+    coreA = *(char **)(objA + 0xA0);
     char *objB = *(char **)(pair + (side ^ 1) * 0x1C + 0x28);
-    char *coreA = *(char **)(objA + 0xA0);
-    char *coreB = *(char **)(objB + 0xA0);
+    char *coreB = *(char **)(0xA0 + objB);
     if (State1EB550(coreA) != 0)
     {
         char *t = coreA;
@@ -881,48 +925,50 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
         coreB = t;
     }
     UnkInfo1EB550 *infoA = (UnkInfo1EB550 *)func_001DA148__FP12UnkObj1DA148(coreA);
-    int env = *(int *)(coreA + 0xC);
-    char *contact = func_001F1DE8__FP12UnkObj1F1B28Pi(pair, &made);
-    int isNew = made;
-    if (isNew != 1)
+    env = *(int *)(coreA + 0xC);
+    contact = func_001F1DE8__FP12UnkObj1F1B28Pi(pair, &made);
+    __typeof__(contact) tmp4 = contact;
+    if ((made) != 1)
     {
         *systemOut = infoA->mSystem08;
         *madeOut = 0;
-        if (apply != 0)
+        if (0 != apply)
         {
-            func_001F1220__FPv(contact);
-            FillContactInfo1ED8F0__FPvT0(contact, *(void **)(contact + 0x40));
+            __typeof__(func_001F1220__FPv(tmp4)) tmp3 = func_001F1220__FPv(tmp4);
+            tmp3;
+            FillContactInfo1ED8F0__FPvT0(tmp4, *(void **)(0x40 + tmp4));
         }
-        return contact;
+        return tmp4;
     }
-    if (apply != 0)
+    if (0 != apply)
     {
-        func_001F1220__FPv(contact);
-        FillContactInfo1ED8F0__FPvT0(contact, *(void **)(contact + 0x40));
+        __typeof__(func_001F1220__FPv(tmp4)) tmp2 = func_001F1220__FPv(tmp4);
+        tmp2;
+        FillContactInfo1ED8F0__FPvT0(tmp4, *(void **)(tmp4 + 0x40));
     }
     char *cluster = *(char **)(objA + 0x14);
     UnkEvent1EB550 event;
     event.mEnv00 = cluster;
-    event.mState04 = *(void **)(contact + 0x40);
-    event.mContact08 = contact;
+    event.mState04 = *(void **)(tmp4 + 0x40);
+    event.mContact08 = tmp4;
     CallItemsFlagged1DCCD0__FP12UnkObj1DCCD0i(cluster, &event);
-    if (*(s64 *)(objA + 0x78) & 0x2000)
+    if (*(s64 *)(0x78 + objA) & 0x2000)
         func_001F5AF8__FPciPv(*(void **)(cluster + 0xC), objA, &event);
     if (*(u64 *)(objB + 0x78) & 0x2000)
         func_001F5AF8__FPciPv(*(void **)(cluster + 0xC), objB, &event);
-    *madeOut = isNew;
+    *madeOut = (made);
     UnkInfo1EB550 *infoB;
-    char *result;
     char *system;
-    if (infoA != 0)
+    char *result;
+    if (0 != infoA)
     {
         system = infoA->mSystem08;
         infoB = (UnkInfo1EB550 *)FindInfo1DA0E0__Fii(coreB, system);
         if (infoB != 0)
         {
-            PushContact1F7A30__FPvT0(system, contact);
+            PushContact1F7A30__FPvT0(system, tmp4);
             result = system;
-            func_001F7990__FiPc(system, contact);
+            func_001F7990__FiPc(system, tmp4);
         }
         else
         {
@@ -937,9 +983,9 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
                 func_001DA150__FiPv(coreB, infoB);
                 func_001F6BE0__FPvi(system, coreB);
             }
-            PushContact1F7A30__FPvT0(system, contact);
+            PushContact1F7A30__FPvT0(system, tmp4);
             result = system;
-            func_001F7990__FiPc(system, contact);
+            func_001F7990__FiPc(system, tmp4);
         }
     }
     else
@@ -950,48 +996,51 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
             system = infoB->mSystem08;
             infoA->mSystem08 = system;
             result = system;
+            result = system;
             func_001DA150__FiPv(coreA, infoA);
             func_001F6BE0__FPvi(system, coreA);
-            PushContact1F7A30__FPvT0(system, contact);
-            func_001F7990__FiPc(system, contact);
+            PushContact1F7A30__FPvT0(system, tmp4);
+            func_001F7990__FiPc(system, tmp4);
         }
         else
         {
             system = func_001F6A68__FP12UnkObj1F6A68i(__builtin_new(0x48), env);
-            result = system;
-            infoA->mSystem08 = system;
             infoB = new UnkInfo1EB550;
-            infoB->mSystem08 = system;
+            infoB->mSystem08 = infoA->mSystem08 = system;
             func_001DA150__FiPv(coreB, infoB);
             func_001DA150__FiPv(coreA, infoA);
-            PushContact1F7A30__FPvT0(system, contact);
-            func_001F7990__FiPc(system, contact);
+            PushContact1F7A30__FPvT0(system, tmp4);
+            func_001F7990__FiPc(system, tmp4);
             func_001F6BE0__FPvi(system, coreA);
             func_001F6BE0__FPvi(system, coreB);
         }
     }
-    PushBack1E1A90__FP6UnkVeci(infoA, contact);
-    PushBack1E1A90__FP6UnkVeci(infoB, contact);
+    PushBack1E1A90__FP6UnkVeci(infoA, tmp4);
+    PushBack1E1A90__FP6UnkVeci(infoB, tmp4);
+    while (1) { break; }
     *systemOut = result;
-    SetContactMass1E0F80(contact, systemOut);
+    while (1) { break; }
+    __typeof__(SetContactMass1E0F80(tmp4, systemOut)) tmp1 = SetContactMass1E0F80(tmp4, systemOut);
+    tmp1;
     char *unitA = *(char **)(coreA + 0x16C);
-    char *unitB = *(char **)(coreB + 0x16C);
-    if ((((int)(*(s64 *)coreA >> 2) | (int)(*(s64 *)coreB >> 2)) & 3) == 0 && unitA != unitB)
+    char *unitB;
+    unitB = *(char **)(coreB + 0x16C);
+    if ((((int)(*(s64 *)coreA >> 2) | (int)(*(s64 *)coreB >> 2)) & 3) == 0 && !(unitA == unitB))
     {
         if (unitB == keep)
         {
             func_001F8138__FPvPc(unitB, unitA);
-            if (unitA != 0)
-                func_001F84D8__FPci(unitA, 3);
+            if (unitA)
+                func_001F84D8__FPci((*(char **)(coreA + 0x16C)), 3);
         }
         else
         {
             func_001F8138__FPvPc(unitA, unitB);
-            if (unitB != 0)
+            if (0 != unitB)
                 func_001F84D8__FPci(unitB, 3);
         }
     }
-    return contact;
+    return tmp4;
 }
 #endif
 
@@ -1538,8 +1587,14 @@ extern "C" void PushToSpeed1EBDA8(UnkPush1EBC88 *arg0, const VuVec *normal, int 
     f32 size = more / gain;
     if (size < 0.0f)
         return;
-    if (!arg0->IsFixed(0))
-        Push1EBDA8(arg0, &dir, -size, 0);
+    {
+        int gone = 0;
+        do
+        {
+            if (!arg0->IsFixed(0))
+                Push1EBDA8(arg0, &dir, -size, 0);
+        } while (gone);
+    }
     if (!arg0->IsFixed(1))
         Push1EBDA8(arg0, &dir, size, 1);
 }
@@ -1665,32 +1720,34 @@ void func_001EAB18(char *arg0, int arg1, int arg2, f32 arg3)
 {
     int stride = *(int *)(arg0 + 0x24);
     f32 *base8 = *(f32 **)(arg0 + 0x08);
-    int n = *(int *)(arg0 + 0x28);
     f32 neg = -arg3;
-    f32 *a8 = (f32 *)(arg1 * 4 + (int)base8 + arg1 * stride * 4) + 1;
+    int n = *(int *)(arg0 + 0x28);
+    f32 *a8 = (f32 *)(4 * arg1 + (int)base8 + arg1 * stride * 4) + 1;
     f32 *b8 = (f32 *)(arg1 * 4 + (int)base8 + arg2 * stride * 4) + 1;
     VuRowAdd1E99B8(a8, b8, n - arg1 - 1, neg);
-    int stride2 = *(int *)(arg0 + 0x24);
+    int stride2 = *(int *)(0x24 + arg0);
     f32 *base4 = *(f32 **)(arg0 + 0x04);
-    f32 *a4 = base4 + arg1 * stride2;
     f32 *b4 = base4 + arg2 * stride2;
+    f32 *a4 = base4 + arg1 * stride2;
     int n2 = *(int *)(arg0 + 0x28);
-    VuRowAddAligned1EAB18(a4, b4, n2, neg);
-    b4[arg1] = 0.0f;
+    do {
+        VuRowAddAligned1EAB18(a4, b4, n2, neg);
+        b4[arg1] = 0.0f;
+    } while (0);
 }
 
 void func_001EAC20(char *arg0, int arg1, int arg2, f32 arg3)
 {
     int stride = *(int *)(arg0 + 0x24);
     f32 *base8 = *(f32 **)(arg0 + 0x08);
-    int n = *(int *)(arg0 + 0x28);
     f32 neg = -arg3;
     int off_a = arg1 * stride;
     f32 *a8 = (f32 *)((off_a + arg1) * 4 + (int)base8) + 1;
     f32 *b8 = (f32 *)((arg2 * stride + arg1) * 4 + (int)base8) + 1;
+    int n = *(int *)(arg0 + 0x28);
     VuRowAdd1E99B8(a8, b8, n - arg1 - 1, neg);
-    f32 *base4 = *(f32 **)(arg0 + 0x04);
     int n2 = *(int *)(arg0 + 0x28);
+    f32 *base4 = *(f32 **)(arg0 + 0x04);
     f32 *a4 = (f32 *)(off_a * 4 + (int)base4);
     f32 *b4 = (f32 *)(arg2 * stride * 4 + (int)base4);
     VuRowAdd1E99B8(a4, b4, n2, neg);

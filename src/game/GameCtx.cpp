@@ -1457,23 +1457,31 @@ extern "C" int func_00152DA8(char *title, char *text)
 // 0x00153360: same shape as 0x00153408; the game keeps a zero in a register for the division test.
 const char *func_00153360()
 {
-    if (gGameCtx262250->mNumTracks50 == 0)
+    if (!gGameCtx262250->mNumTracks50)
         return 0;
-    GameCtx *ctx = gGameCtx262250;
-    int count = ctx->mNumTracks50;
-    BGMInfo *table = ctx->mBGMTable384;
-    int tries = 0;
-    while (tries <= count)
+    GameCtx *ctx;
+    BGMInfo *table;
+    ctx = gGameCtx262250;
+    int count;
+    count = ctx->mNumTracks50;
+    __typeof__(count) tmp3 = count;
+    do { } while (0);
+    __typeof__(count) tmp1 = count;
+    while (count <= count)
     {
-        ctx->mTrack4C = (ctx->mTrack4C + 1) % count;
-        tries++;
-        if (table[ctx->mTrack4C].mFlag04 != 0)
+        table = ctx->mBGMTable384;
+        ctx->mTrack4C = (1 + ctx->mTrack4C) % tmp1;
+        __typeof__(table) tmp2 = table;
+        count++;
+        if (tmp2[ctx->mTrack4C].mFlag04)
         {
-            if (tries <= gGameCtx262250->mNumTracks50)
+            if (!(count > gGameCtx262250->mNumTracks50))
                 return gGameCtx262250->mBGMTable384[gGameCtx262250->mTrack4C].mName00;
             break;
         }
     }
+    for (s8 gone = 0; gone; gone = 0) ;
+    tmp3 = 0;
     return 0;
 }
 #endif

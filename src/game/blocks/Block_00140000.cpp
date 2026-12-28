@@ -1479,70 +1479,74 @@ void DrawNestedCubes144D60(int, f32, f32, f32, f32, f32);
 // 271/340 diffs: float constant hoisting (90.0f vs 2.25f) & $f31 spill
 void func_00143F78(f32 fparg0)
 {
+    f32 t3;
+    f32 a3;
     glPushMatrix();
     glScalef(30.0f, 30.0f, 30.0f);
     DrawShadedCube143B70(1.0f, 1.0f, 1.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    f32 t0 = fparg0 * 0.00125f;
+    f32 t0 = 0.00125f * fparg0;
     f32 a0 = Sin1B1910(t0) * 25.0f;
-    f32 t1 = fparg0 * 0.001f;
-    f32 b0 = Sin1B1910(t1) * 25.0f;
+    f32 t1 = 0.001f * fparg0;
+    t1 = Sin1B1910(t1) * 25.0f;
     glPushMatrix();
     glTranslatef(2.25f, 0.0f, 0.0f);
     glRotatef(a0, 0.0f, 1.0f, 0.0f);
-    glRotatef(b0, 1.0f, 0.0f, 0.0f);
+    glRotatef(t1, 1.0f, 0.0f, 0.0f);
     DrawShadedCube143B70(1.0f, 0.0f, 0.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    DrawNestedCubes144D60(1, a0, b0, 0.9f, 0.0f, 0.0f);
+    DrawNestedCubes144D60(1, a0, t1, 0.9f, 0.0f, 0.0f);
     glPopMatrix();
     f32 t2 = fparg0 * 0.0014285714f;
-    f32 a1 = Cos1B19E8(t2) * 25.0f;
+    t2 = Cos1B19E8(t2) * 25.0f;
     f32 b1 = -(Sin1B1910(t1) * 25.0f);
     glRotatef(90.0f, 0.0f, 1.0f, 0.0f);
     glPushMatrix();
     glTranslatef(2.25f, 0.0f, 0.0f);
-    glRotatef(a1, 0.0f, 1.0f, 0.0f);
+    glRotatef(t2, 0.0f, 1.0f, 0.0f);
     glRotatef(b1, 1.0f, 0.0f, 0.0f);
     DrawShadedCube143B70(0.0f, 1.0f, 0.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    DrawNestedCubes144D60(1, a1, b1, 0.0f, 0.9f, 0.0f);
+    DrawNestedCubes144D60(1, t2, b1, 0.0f, 0.9f, 0.0f);
     glPopMatrix();
-    f32 a2 = Sin1B1910(t2) * 25.0f;
-    f32 b2 = Cos1B19E8(t0) * 25.0f;
+    t1 = Sin1B1910(t2) * 25.0f;
+    a0 = Cos1B19E8((0.00125f * fparg0)) * 25.0f;
     glRotatef(90.0f, 0.0f, 1.0f, 0.0f);
     glPushMatrix();
     glTranslatef(2.25f, 0.0f, 0.0f);
-    glRotatef(a2, 0.0f, 1.0f, 0.0f);
-    glRotatef(b2, 1.0f, 0.0f, 0.0f);
+    glRotatef(t1, 0.0f, 1.0f, 0.0f);
+    glRotatef(a0, 1.0f, 0.0f, 0.0f);
     DrawShadedCube143B70(0.0f, 0.0f, 1.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    DrawNestedCubes144D60(1, a2, b2, 0.0f, 0.0f, 0.9f);
+    DrawNestedCubes144D60(1, t1, a0, 0.0f, 0.0f, 0.9f);
     glPopMatrix();
-    f32 a3 = Sin1B1910(t0) * 25.0f;
-    f32 t3 = fparg0 * 0.0016666667f;
-    f32 b3 = -(Sin1B1910(t3) * 25.0f);
+    a3 = Sin1B1910((fparg0 * 0.00125f)) * 25.0f;
+    t3 = fparg0 * 0.0016666667f;
+    __typeof__((Sin1B1910(t3) * 25.0f)) tmp1 = (Sin1B1910(t3) * 25.0f);
     glRotatef(90.0f, 0.0f, 1.0f, 0.0f);
     glPushMatrix();
     glTranslatef(2.25f, 0.0f, 0.0f);
     glRotatef(a3, 0.0f, 1.0f, 0.0f);
-    glRotatef(b3, 1.0f, 0.0f, 0.0f);
+    glRotatef((-tmp1), 1.0f, 0.0f, 0.0f);
     DrawShadedCube143B70(1.0f, 1.0f, 0.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    DrawNestedCubes144D60(1, a3, b3, 0.9f, 0.9f, 0.0f);
+    DrawNestedCubes144D60(1, a3, (-tmp1), 0.9f, 0.9f, 0.0f);
     glPopMatrix();
-    f32 a4 = Sin1B1910(t0) * 25.0f;
-    f32 b4 = Cos1B19E8(t3) * 25.0f;
+    a3 = Sin1B1910(t0) * 25.0f;
+    a0 = Cos1B19E8(t3) * 25.0f;
+    __typeof__(a3) tmp2 = a3;
     glRotatef(90.0f, 0.0f, 0.0f, 1.0f);
     glPushMatrix();
     glTranslatef(2.25f, 0.0f, 0.0f);
-    glRotatef(a4, 0.0f, 1.0f, 0.0f);
-    glRotatef(b4, 1.0f, 0.0f, 0.0f);
+    __typeof__(t1) tmp3 = t1;
+    glRotatef(tmp2, 0.0f, 1.0f, 0.0f);
+    glRotatef(a0, 1.0f, 0.0f, 0.0f);
     DrawShadedCube143B70(0.0f, 1.0f, 1.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    DrawNestedCubes144D60(1, a4, b4, 0.0f, 0.9f, 0.9f);
+    DrawNestedCubes144D60(1, tmp2, a0, 0.0f, 0.9f, 0.9f);
     glPopMatrix();
     f32 a5 = -(Sin1B1910(t3) * 25.0f);
-    f32 b5 = -(Cos1B19E8(t1) * 25.0f);
+    f32 b5 = -(Cos1B19E8(tmp3) * 25.0f);
     glRotatef(180.0f, 0.0f, 0.0f, 1.0f);
     glPushMatrix();
     glTranslatef(2.25f, 0.0f, 0.0f);
@@ -1824,45 +1828,51 @@ static inline f32 Max141D38(f32 a, f32 b)
 // How loud a sound is for the nearest listener and, with only one listener, how much goes to each side.
 void PlaceSound141D38(void *arg0, void *arg1, int *id, f32 *volume, f32 *left, f32 *right, f32 *)
 {
-    UnkEars141D38 *ears = (UnkEars141D38 *)arg0;
-    UnkSound141D38 *sound = (UnkSound141D38 *)arg1;
-    for (u32 i = 0; i < ears->mCount204; i++)
+    UnkEars141D38 *ears;
+    f32 side;
+    ears = (UnkEars141D38 *)arg0;
+    __typeof__(arg1) tmp1 = arg1;
+    UnkSound141D38 *sound = (UnkSound141D38 *)tmp1;
+    s32 i = 0;
+    if (i < ears->mCount204)
     {
-        UnkEar141D38 *ear = &ears->mEars04[i];
-        Vec3f d;
-        *id = ear->mId3C;
-        SubVec141D38(&d, (Vec3f *)&ear->mPos00, &sound->mPos00);
-        f32 dist = Dot141D38(&d, &d);
-        if (dist <= sound->mRange18)
-        {
-            *volume = *volume >? Fade141D38(dist / sound->mRange18) * sound->mVolume1C * gGameCtx262250->mField378;
-            if (ears->mCount204 == 1)
+        do {
+            UnkEar141D38 *ear = &ears->mEars04[i];
+            Vec3f d;
+            *id = ear->mId3C;
+            SubVec141D38(&d, (Vec3f *)&ear->mPos00, &sound->mPos00);
+            f32 dist = Dot141D38(&d, &d);
+            if (dist <= sound->mRange18)
             {
-                Normalize141D38(&d);
-                f32 side = Dot141D38(&d, &ear->mRight30) * 0.49f;
-                f32 pan = side * (1.0f - *volume * 0.8f);
-                if (pan > 0.05f)
+                __typeof__(Fade141D38(dist / sound->mRange18)) tmp2 = Fade141D38(dist / sound->mRange18);
+                *volume = *volume >? sound->mVolume1C * tmp2 * gGameCtx262250->mField378;
+                if (ears->mCount204 == 1)
                 {
-                    *left = pan + 0.5f;
-                    *right -= *left;
-                }
-                else if (pan < -0.05f)
-                {
-                    *right = 0.5f - pan;
-                    *left -= *right;
+                    Normalize141D38(&d);
+                    side = Dot141D38(&d, &ear->mRight30) * 0.49f;
+                    side = (1.0f - *volume * 0.8f) * side;
+                    if (side > 0.05f)
+                    {
+                        *left = side + 0.5f;
+                        *right -= *left;
+                    }
+                    else if (side < -0.05f)
+                    {
+                        *right = 0.5f - side;
+                        *left -= *right;
+                    }
+                    else
+                    {
+                        *right = *left = 0.5f;
+                    }
                 }
                 else
                 {
-                    *left = 0.5f;
-                    *right = 0.5f;
+                    *right = *left = 0.5f;
                 }
             }
-            else
-            {
-                *left = 0.5f;
-                *right = 0.5f;
-            }
-        }
+            i += 1;
+        } while (i < ears->mCount204);
     }
 }
 #endif

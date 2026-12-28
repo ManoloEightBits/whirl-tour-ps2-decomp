@@ -33,22 +33,22 @@ int func_002359A8(int *arg0, int arg1, int arg2, int arg3)
 // 0x00235B70: 16 of 17 words differ
 int func_00235B70(int arg0, int arg1)
 {
-    int sp0;
-    int sp4;
-    int temp_hi;
-    int var_v0;
+    s32 temp_hi;
     int var_v1;
+    int var_v0;
 
-    temp_hi = arg0 % arg1;
     var_v0 = arg0 / arg1;
-    sp0 = var_v0;
-    sp4 = temp_hi;
-    if (arg0 >= 0)
+    long sp0;
+    u8 sp4;
+    do {
+        temp_hi = arg0 % arg1;
+    } while (0);
+    if (0 <= arg0)
     {
-        if (temp_hi < 0)
+        if (0 > temp_hi)
         {
-            var_v1 = temp_hi - arg1;
             var_v0 += 1;
+            var_v1 = temp_hi - arg1;
             goto block_5;
         }
     }
@@ -57,13 +57,18 @@ int func_00235B70(int arg0, int arg1)
         var_v1 = temp_hi + arg1;
         if (temp_hi > 0)
         {
+            do { } while (0);
             var_v0 -= 1;
 block_5:
             sp0 = var_v0;
             sp4 = var_v1;
         }
     }
-    return (((var_v0 & (-1 << 0x20)) | (u32) sp0) & (0xFFFF0000U >> 0x20)) | ((s64) sp4 << 0x20);
+    __typeof__(((s64) sp4 << 0x20)) tmp1 = ((s64) sp4 << 0x20);
+    __typeof__((var_v0 & (-1 << 0x20))) tmp2 = (var_v0 & (-1 << 0x20));
+    sp0 = var_v0;
+    return ((tmp2 | (u32) sp0) & (0xFFFF0000U >> 0x20)) | tmp1;
+    sp4 = temp_hi;
 }
 #endif
 
@@ -147,22 +152,25 @@ void func_00237BB8(UnkFile235A08 *); // 0x00237BB8
 
 int func_00235A08(UnkFile235A08 *f)
 {
-    UnkReent235A08 *reent = f->mReent54;
-    if (reent == 0)
+    UnkReent235A08 *reent;
+    reent = f->mReent54;
+    { int gone = 0; while (gone) gone = 0; }
+    __typeof__(reent) tmp1 = reent;
+    if (!(reent))
     {
         do { reent = (UnkReent235A08 *)_impure_ptr; } while (0);
         f->mReent54 = reent;
     }
-    if (reent->mField38 == 0)
-        InitStdio22E760(reent);
+    if (!tmp1->mField38)
+        InitStdio22E760(tmp1);
     u16 flags = f->mFlags0C;
-    if (!(flags & 8))
+    if (!(8 & flags))
     {
-        if (!(flags & 0x10))
+        if (!(0x10 & flags))
             return -1;
         if (flags & 4)
         {
-            if (f->mBuf30 != 0)
+            if (f->mBuf30)
             {
                 if (f->mBuf30 != f->mInlineBuf40)
                     do { free_r((int)f->mReent54, f->mBuf30); } while (0);
@@ -175,16 +183,16 @@ int func_00235A08(UnkFile235A08 *f)
         }
         f->mFlags0C = flags | 8;
     }
-    if (f->mField10 == 0)
+    if (!f->mField10)
         func_00237BB8(f);
-    if (f->mFlags0C & 1)
+    if (1 & f->mFlags0C)
     {
-        f->mField08 = 0;
         f->mField18 = -f->mField14;
+        f->mField08 = 0;
     }
     else
     {
-        f->mField08 = (f->mFlags0C & 2) ? 0 : f->mField14;
+        f->mField08 = (2 & f->mFlags0C) ? 0 : f->mField14;
     }
     return 0;
 }
@@ -478,9 +486,10 @@ typedef int s128_237D44 __attribute__((mode(TI)));
 // 0x00237D44: not from the compiler of the runtime. The game's one (2.95.3-107) with -fno-gcse gives the same 65 instructions with its two loop nops; only registers differ (the first argument is copied to $t0 and -1 is copied from $v0).
 void *func_00237D44(void *to, const void *from, int count)
 {
-    u8 *out = (u8 *)to;
+    u8 *out;
+    out = (u8 *)to;
     const u8 *in = (const u8 *)from;
-    if (in < out && out < in + count)
+    if (out > in && out < in + count)
     {
         in += count;
         out += count;
@@ -489,28 +498,40 @@ void *func_00237D44(void *to, const void *from, int count)
     }
     else
     {
-        if ((u32)count >= 32 && (((int)in | (int)out) & 15) == 0)
+        __typeof__(in) tmp1 = in;
+        if ((u32)count > 31 && (((int)tmp1 | (int)out) & 15) == 0)
         {
             s128_237D44 *wideOut = (s128_237D44 *)out;
-            const s128_237D44 *wideIn = (const s128_237D44 *)in;
-            while ((u32)count >= 32)
+            const s128_237D44 *wideIn = (const s128_237D44 *)tmp1;
             {
-                *wideOut++ = *wideIn++;
-                *wideOut++ = *wideIn++;
-                count -= 32;
+                if ((u32)count > 31)
+                {
+again_15:
+                    *wideOut++ = *wideIn++;
+                    *wideOut++ = *wideIn++;
+                    count -= 32;
+                    if ((u32)count > 31)
+                        goto again_15;
+                }
             }
-            while ((u32)count >= 8)
             {
-                *(long *)wideOut = *(const long *)wideIn;
-                wideOut = (s128_237D44 *)((long *)wideOut + 1);
-                wideIn = (const s128_237D44 *)((const long *)wideIn + 1);
-                count -= 8;
+again_26:
+                if ((u32)count > 7)
+                {
+                    for (u8 gone = 0; gone < 0; gone++) ;
+                    *(long *)wideOut = *(const long *)wideIn;
+                    wideOut = (s128_237D44 *)((long *)wideOut + 1);
+                    wideIn = (const s128_237D44 *)((const long *)wideIn + 1);
+                    count -= 8;
+                    { int gone = 0; do { } while (gone); }
+                    goto again_26;
+                }
             }
+            tmp1 = (const u8 *)wideIn;
             out = (u8 *)wideOut;
-            in = (const u8 *)wideIn;
         }
         while (count--)
-            *out++ = *in++;
+            *out++ = *tmp1++;
     }
     return to;
 }
@@ -602,6 +623,7 @@ void func_00237BB8(void *arg0)
     {
         char *buf = (char *)arg0 + 0x43;
         *(int *)((char *)arg0 + 0x14) = 1;
+        do { } while (0);
         *(char **)((char *)arg0 + 0x10) = buf;
         *(char **)((char *)arg0 + 0) = buf;
     }
@@ -613,19 +635,19 @@ void func_00237BB8(void *arg0)
         {
             int mode = sp[1] & 0xF000;
             is_tty = (mode == 0x2000);
-            if (mode == 0x8000 && *(void **)((char *)arg0 + 0x28) == (void *)func_002314E8)
+            if (!(mode == 0x8000 && *(void **)((char *)arg0 + 0x28) == (void *)func_002314E8))
+            {
+                *(u16 *)((char *)arg0 + 0xC) |= 0x800;
+            }
+            else
             {
                 *(int *)((char *)arg0 + 0x4C) = 0x400;
                 *(u16 *)((char *)arg0 + 0xC) |= 0x400;
             }
-            else
-            {
-                *(u16 *)((char *)arg0 + 0xC) |= 0x800;
-            }
         }
         else
         {
-            *(u16 *)((char *)arg0 + 0xC) = flags | 0x800;
+            *(u16 *)((char *)arg0 + 0xC) = (*(u16 *)((char *)arg0 + 0xC)) | 0x800;
         }
         void *buf = malloc_r(*(void **)((char *)arg0 + 0x54), 0x400);
         if (buf == 0)
@@ -634,6 +656,7 @@ void func_00237BB8(void *arg0)
             *(char **)((char *)arg0 + 0x10) = p;
             *(int *)((char *)arg0 + 0x14) = 1;
             *(u16 *)((char *)arg0 + 0xC) |= 2;
+            { int gone = 0; while (gone) gone = 0; }
             *(char **)((char *)arg0 + 0) = p;
         }
         else
@@ -641,7 +664,9 @@ void func_00237BB8(void *arg0)
             *(void **)((char *)arg0 + 0x10) = buf;
             *(void **)(*(char **)((char *)arg0 + 0x54) + 0x3C) = (void *)FlushAllFiles22E740;
             *(u16 *)((char *)arg0 + 0xC) |= 0x80;
-            *(int *)((char *)arg0 + 0x14) = 0x400;
+            do {
+                *(int *)((char *)arg0 + 0x14) = 0x400;
+            } while (0);
             *(void **)((char *)arg0 + 0) = buf;
             if (is_tty != 0 && Return1_23A068(*(s16 *)((char *)arg0 + 0xE), buf) != 0)
                 *(u16 *)((char *)arg0 + 0xC) |= 1;

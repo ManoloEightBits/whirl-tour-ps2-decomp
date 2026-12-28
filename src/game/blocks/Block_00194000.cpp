@@ -1085,47 +1085,50 @@ void func_00195C78(UnkObj195C78 *arg0, char *arg1, const void *arg2, const void 
     if (arg0->mFlags00 & 0x200)
         func_00196648((u32)arg0->mCount18 / 3U);
     u32 i = 0;
-    if (arg0->mCount04 != 0)
+    if (arg0->mCount04)
     {
         char *p = arg1 + 0xC;
         int off = 0;
         do
         {
-            if (arg0->mPtr08 != 0)
+            if (arg0->mPtr08)
             {
                 f32 *dst = (f32 *)(arg0->mPtr08 + off);
                 dst[0] = *(f32 *)(p - 0xC);
                 dst[2] = *(f32 *)(p - 0x4);
                 dst[1] = *(f32 *)(p - 0x8);
             }
-            if (arg0->mPtr0C != 0)
+            if (arg0->mPtr0C)
             {
-                f32 *dst = (f32 *)(arg0->mPtr0C + off);
-                dst[0] = *(f32 *)(p + 0x0);
+                f32 *dst = (f32 *)(off + arg0->mPtr0C);
+                dst[0] = *(f32 *)(0x0 + p);
                 dst[2] = *(f32 *)(p + 0x8);
                 dst[1] = *(f32 *)(p + 0x4);
             }
-            if (arg0->mPtr10 != 0)
+            if (arg0->mPtr10)
             {
-                arg0->mPtr10[i] = *(int *)(p + 0xC);
+                arg0->mPtr10[i] = *(int *)(0xC + p);
             }
-            if (arg0->mPtr14 != 0)
-            {
-                f32 *dst = (f32 *)(arg0->mPtr14 + i * 8);
-                dst[0] = *(f32 *)(p + 0x10);
-                dst[1] = *(f32 *)(p + 0x14);
-            }
-            i++;
+            do {
+                if (arg0->mPtr14)
+                {
+                    f32 *dst = (f32 *)(arg0->mPtr14 + (i << 3));
+                    dst[0] = *(f32 *)(p + 0x10);
+                    dst[1] = *(f32 *)(0x14 + p);
+                }
+            } while (0);
             p += 0x28;
+            i++;
             off += 0xC;
+            { int gone = 0; do { } while (gone); }
         } while (i < arg0->mCount04);
     }
-    memcpy(arg0->mPtr24, arg3, arg0->mCount1C * 0x14);
-    memcpy(arg0->mPtr20, arg2, arg0->mCount18 * 2);
-    if (arg0->mPtr28 != 0)
+    memcpy(arg0->mPtr24, arg3, 0x14 * arg0->mCount1C);
+    memcpy(arg0->mPtr20, arg2, (arg0->mCount18 << 1));
+    if (arg0->mPtr28)
     {
         UnkObj196630 *res = (UnkObj196630 *)BuildTriangleList196850(arg0);
-        if (res != 0)
+        if (res)
         {
             memcpy(arg0->mPtr28, res, res->Method196630());
             func_001965F8(res);
@@ -1353,40 +1356,52 @@ void DeleteMovieTextures197200(UnkObj197200 *arg0)
 // 0x00196BC0: 74 of 111 words differ
 int func_00196BC0(char *arg0, f32 *arg1, f32 fparg0)
 {
-    int var_s1 = 0;
-    u16 *var_a2 = (u16 *)GetElemAddr196618(*(int *)(arg0 + 0x28), 0);
-    u32 temp_lo = (u32)*(int *)(arg0 + 0x18) / 3U;
-    for (u32 var_a5 = 0; var_a5 < temp_lo; var_a5++, var_a2 += 6)
+    u32 var_a5;
+    s32 var_s1;
+    var_s1 = 0;
+    u16 *var_a2;
+    var_a2 = (u16 *)GetElemAddr196618(*(int *)(0x28 + arg0), 0);
+    int temp_lo = (u32)*(int *)(arg0 + 0x18) / 3U;
+    var_a5 = 0;
+    if (var_a5 < temp_lo)
     {
-        Vec3f e1, e2, cross;
-        Vec3f *verts = *(Vec3f **)(arg0 + 8);
-        Vec3f *v0 = &verts[var_a2[0]];
-        Vec3f *v1 = &verts[var_a2[1]];
-        e1.x = v1->x - v0->x;
-        e1.y = v1->y - v0->y;
-        e1.z = v1->z - v0->z;
-        Vec3f *v2 = &verts[var_a2[2]];
-        Vec3f *v0b = &verts[var_a2[0]];
-        e2.x = v2->x - v0b->x;
-        e2.y = v2->y - v0b->y;
-        e2.z = v2->z - v0b->z;
-        f32 var_f4 = fparg0;
-        if (var_a2[1] != var_a2[0] && var_a2[2] != var_a2[0] && var_a2[2] != var_a2[1])
-        {
-            cross.x = e1.y * e2.z - e1.z * e2.y;
-            cross.y = e1.z * e2.x - e1.x * e2.z;
-            cross.z = e1.x * e2.y - e1.y * e2.x;
-            var_f4 = cross.x * arg1[0] + cross.y * arg1[1] + cross.z * arg1[2];
-        }
-        if (var_f4 < fparg0)
-        {
-            var_s1++;
-            var_a2[3] |= 0x8000;
-        }
-        else
-        {
-            var_a2[3] &= 0x7FFF;
-        }
+        do {
+            Vec3f e1, e2, cross;
+            Vec3f *verts;
+            verts = *(Vec3f **)(arg0 + 8);
+            Vec3f *v1 = &verts[var_a2[1]];
+            Vec3f *v0 = &verts[var_a2[0]];
+            __typeof__(v1->y) tmp2 = v1->y;
+            e1.z = v1->z - v0->z;
+            e1.x = v1->x - v0->x;
+            e1.y = tmp2 - v0->y;
+            f32 var_f4 = fparg0;
+            v1 = &verts[var_a2[2]];
+            __typeof__(v1->y) tmp3 = v1->y;
+            v0 = &verts[var_a2[0]];
+            __typeof__(v0->x) tmp1 = v0->x;
+            e2.z = v1->z - v0->z;
+            e2.x = v1->x - tmp1;
+            e2.y = tmp3 - v0->y;
+            if (var_a2[1] != var_a2[0] && var_a2[0] != var_a2[2] && !(var_a2[2] == var_a2[1]))
+            {
+                cross.x = e1.y * e2.z - e1.z * e2.y;
+                cross.y = e1.z * e2.x - e1.x * e2.z;
+                cross.z = e1.x * e2.y - e1.y * e2.x;
+                var_f4 = cross.x * arg1[0] + cross.y * arg1[1] + cross.z * arg1[2];
+            }
+            if (var_f4 < fparg0)
+            {
+                var_s1++;
+                var_a2[3] |= (0x8000);
+            }
+            else
+            {
+                var_a2[3] &= 0x7FFF;
+            }
+            var_a2 += 6;
+            var_a5 += 1;
+        } while (temp_lo > var_a5);
     }
     return var_s1;
 }
@@ -1739,21 +1754,33 @@ struct UnkVecs197F60
 // 0x00197F60: the game walks both arrays with one pointer; ours uses one per component.
 void func_00197F60(UnkScene197F60 *scene)
 {
+    int i;
     Vec3f colours[3] = { { 0.75f, 0.75f, 0.75f }, { 0.75f, 0.75f, 0.75f }, { 0.75f, 0.75f, 0.75f } };
     Vec3f dirs[3] = { { 0.707f, 0.707f, 0.0f }, { -0.707f, 0.707f, 0.0f }, { 0.0f, 1.0f, 0.0f } };
-    for (int i = 0; i < 3; i++)
+    i = 0;
+    for (u8 gone = 0; gone; gone = 0) ;
+    while (3 > i)
     {
-        UnkLight197F60 *light = &scene->mLightsD0[i];
-        light->mVec14.x = 0.0f;
-        light->mVec14.y = 0.0f;
-        light->mVec14.z = 0.0f;
-        light->mVec34.x = 0.0f;
-        light->mVec34.y = 0.0f;
-        light->mVec34.z = 0.0f;
-        light->mColour24.Set(colours[i].x, colours[i].y, colours[i].z);
-        light->mDir04.Set(dirs[i].x, dirs[i].y, dirs[i].z);
-        light->mField10 = 0.0f;
-        light->mFlags00 |= 1;
+        UnkLight197F60 *light;
+        light = &scene->mLightsD0[i];
+        __typeof__(light) tmp1 = light;
+        tmp1->mVec14.x = 0.0f;
+        for (s8 gone = 0; gone; gone = 0) ;
+        tmp1->mVec14.y = 0.0f;
+        tmp1->mVec14.z = 0.0f;
+        tmp1->mVec34.x = 0.0f;
+        do {
+            tmp1->mVec34.y = 0.0f;
+        } while (0);
+        tmp1->mVec34.z = 0.0f;
+        tmp1->mColour24.Set(colours[i].x, colours[i].y, colours[i].z);
+        do {
+            tmp1->mDir04.Set(dirs[i].x, dirs[i].y, dirs[i].z);
+        } while (0);
+        tmp1->mField10 = 0.0f;
+        for (s8 gone = 0; gone; gone = 0) ;
+        tmp1->mFlags00 |= (1);
+        i += ((1));
     }
 }
 #endif
@@ -1787,15 +1814,16 @@ void DrawEnd19A6B0();
 // 0x00196E38: only the constant 0xFACC0000, which the game keeps in $s3 outside the loop.
 void func_00196E38(void *arg0)
 {
-    UnkMovie196E38 *movie = (UnkMovie196E38 *)arg0;
     DrawBegin19A640();
+    UnkMovie196E38 *movie;
+    movie = (UnkMovie196E38 *)arg0;
     glEnable(GL_TEXTURE_2D);
     f32 v = IntToFloat(movie->mHeight04) / IntToFloat(0x200);
     f32 step = movie->mWidth24 / (IntToFloat(movie->mWidth00) * 0.0625f);
     f32 x = movie->mX1C;
-    for (int i = 0; i < movie->mFrame08->mColumns04; i++)
+    s8 i = 0;
+    while (i < movie->mFrame08->mColumns04)
     {
-        f32 next = x + step;
         char *pixels = movie->mFrame08->mPixels24 + i * movie->mFrame08->mWidth08 * 1024;
         glColor3f(1.0f, 1.0f, 1.0f);
         glBindTexture(GL_TEXTURE_2D, (i << 8) | 0xFACC0000);
@@ -1803,14 +1831,15 @@ void func_00196E38(void *arg0)
         glBegin(5);
         glTexCoord2f(0.0f, v);
         glVertex3f(x, movie->mY20, 0.0f);
+        i += (1);
         glTexCoord2f(1.0f, v);
-        glVertex3f(next, movie->mY20, 0.0f);
+        glVertex3f((x + step), movie->mY20, 0.0f);
         glTexCoord2f(0.0f, 0.0f);
         glVertex3f(x, movie->mY20 + movie->mHeight28, 0.0f);
         glTexCoord2f(1.0f, 0.0f);
-        glVertex3f(next, movie->mY20 + movie->mHeight28, 0.0f);
+        glVertex3f((x + step), movie->mY20 + movie->mHeight28, 0.0f);
         glEnd();
-        x = next;
+        x = (x + step);
     }
     glDisable(GL_TEXTURE_2D);
     DrawEnd19A6B0();
@@ -1924,15 +1953,18 @@ static inline u16 FirstSamePoint196850(const UnkObj195C78 *model, u16 index)
 // instruction early in the three searches. Tried about 500 forms of the comparison, the search and the loop.
 void *BuildTriangleList196850(UnkObj195C78 *model)
 {
-    int list = ((int (*)(int))AllocWithCount1965B8)((u32)model->mCount18 / 3U);
-    if (list != 0)
+    int list;
+    list = ((int (*)(int))AllocWithCount1965B8)((u32)model->mCount18 / 3U);
+    if (list)
     {
-        int n = 0;
+        __typeof__((0)) tmp2 = (0);
+        __typeof__(tmp2) tmp1 = tmp2;
         UnkGroup196850 *group = (UnkGroup196850 *)model->mPtr24;
         for (u32 i = 0; i < (u32)model->mCount1C; i++, group++)
         {
-            u16 count = group->mCount12 / 3U;
-            for (int j = 0; j < count; j++)
+            s32 count = group->mCount12 / 3U;
+            int j = 0;
+            while (!(j >= count))
             {
                 u16 a = ((u16 *)model->mPtr20)[group->mFirst10 + j * 3];
                 u16 b = ((u16 *)model->mPtr20)[group->mFirst10 + j * 3 + 1];
@@ -1940,11 +1972,16 @@ void *BuildTriangleList196850(UnkObj195C78 *model)
                 a = FirstSamePoint196850(model, a);
                 b = FirstSamePoint196850(model, b);
                 c = FirstSamePoint196850(model, c);
-                UnkTriangle196850 *triangle = (UnkTriangle196850 *)GetElemAddr196618(list, n++);
-                triangle->mVertices00[0] = a;
+                UnkTriangle196850 *triangle = (UnkTriangle196850 *)GetElemAddr196618(list, tmp1++);
                 triangle->mVertices00[1] = b;
+                __typeof__(triangle) tmp3 = triangle;
+                tmp3->mNeighbours06[1] = triangle->mNeighbours06[0] = triangle->mNeighbours06[2] = 0x7FFF;
+                triangle->mVertices00[0] = a;
+                do {
+                    do { } while (0);
+                    j++;
+                } while (0);
                 triangle->mVertices00[2] = c;
-                triangle->mNeighbours06[1] = triangle->mNeighbours06[0] = triangle->mNeighbours06[2] = 0x7FFF;
             }
         }
         LinkTriangleNeighbours196660(list);
@@ -2094,21 +2131,36 @@ void ResetWeightsToOne194F40(void *arg0)
 // 0x001959B8: still differs from the game.
 void func_001959B8(void *arg0, f32 f0, f32 f1, f32 f2, f32 f3)
 {
-    *(int *)arg0 = 0;
-    *(f32 *)((char *)arg0 + 4) = f1;
-    *(f32 *)((char *)arg0 + 8) = f2;
-    *(f32 *)((char *)arg0 + 0xC) = f3;
-    *(f32 *)((char *)arg0 + 0x10) = f0;
-    *(f32 *)((char *)arg0 + 0x24) = 1.0f;
-    *(f32 *)((char *)arg0 + 0x28) = 1.0f;
-    *(f32 *)((char *)arg0 + 0x2C) = 1.0f;
-    *(f32 *)((char *)arg0 + 0x14) = 1.0f;
-    *(f32 *)((char *)arg0 + 0x18) = 1.0f;
-    *(f32 *)((char *)arg0 + 0x1C) = 1.0f;
-    *(f32 *)((char *)arg0 + 0x34) = 1.0f;
-    *(f32 *)((char *)arg0 + 0x38) = 1.0f;
-    *(f32 *)((char *)arg0 + 0x3C) = 1.0f;
-    *(f32 *)((char *)arg0 + 0x20) = 1.0f;
+    do
+    {
+        *(int *)arg0 = 0;
+        *(f32 *)((char *)arg0 + 4) = f1;
+        *(f32 *)((char *)arg0 + 8) = f2;
+    } while (0);
+    do
+    {
+        *(f32 *)((char *)arg0 + 0xC) = f3;
+        *(f32 *)((char *)arg0 + 0x10) = f0;
+        *(f32 *)((char *)arg0 + 0x24) = 1.0f;
+    } while (0);
+    do
+    {
+        *(f32 *)((char *)arg0 + 0x28) = 1.0f;
+        *(f32 *)((char *)arg0 + 0x2C) = 1.0f;
+        *(f32 *)((char *)arg0 + 0x14) = 1.0f;
+    } while (0);
+    do
+    {
+        *(f32 *)((char *)arg0 + 0x18) = 1.0f;
+        *(f32 *)((char *)arg0 + 0x1C) = 1.0f;
+        *(f32 *)((char *)arg0 + 0x34) = 1.0f;
+    } while (0);
+    do
+    {
+        *(f32 *)((char *)arg0 + 0x38) = 1.0f;
+        *(f32 *)((char *)arg0 + 0x3C) = 1.0f;
+        *(f32 *)((char *)arg0 + 0x20) = 1.0f;
+    } while (0);
     *(f32 *)((char *)arg0 + 0x40) = 1.0f;
     *(f32 *)((char *)arg0 + 0x30) = 1.0f;
 }

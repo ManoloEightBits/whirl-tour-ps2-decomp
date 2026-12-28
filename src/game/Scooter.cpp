@@ -588,14 +588,18 @@ f32 Scooter::AddAdrenaline(f32 amount)
 // the result in a variable).
 f32 Scooter::ConsumeAdrenaline(f32 amount)
 {
-    f32 cur = mAdrenaline;
-    if (cur - amount < 0.0f)
+    __typeof__((mAdrenaline)) tmp2 = (mAdrenaline);
+    if (!(tmp2 - amount < 0.0f))
+    {
+        __typeof__((mAdrenaline)) tmp1 = (mAdrenaline);
+        mAdrenaline = tmp1 - amount;
+        return amount;
+    }
+    else
     {
         mAdrenaline = 0.0f;
-        return cur;
+        return (mAdrenaline);
     }
-    mAdrenaline = cur - amount;
-    return amount;
 }
 #endif
 
@@ -930,39 +934,46 @@ f32 FastAtan2_1B1048(f32, f32);
 // components with both orders of the factors, locals, the inlines SetVecCross and DotVec, do { } while (0), four permuter runs (best 16).
 f32 func_00174448(Scooter *arg0, Vec3f *arg1)
 {
+    f32 c;
+    f32 ang;
     Vec3f sp0;
+    f32 dot;
     Vec3f sp10;
     Vec3f sp20;
     Vec3f sp30;
 
-    Vec3f *d4 = (Vec3f *)((char *)arg0 + 0xD4);
+    __typeof__(((char *)arg0 + 0xD4)) tmp1 = ((char *)arg0 + 0xD4);
     sp10.y = 0.0f;
+    Vec3f *d4 = (Vec3f *)tmp1;
     sp10.z = d4->x;
     sp10.x = -d4->z;
     Vec3Normalize1B50D8(&sp10);
 
-    sp0.z = d4->y * sp10.x - d4->x * sp10.y;
-    sp0.y = d4->x * sp10.z - d4->z * sp10.x;
+    __typeof__(sp10.y) tmp4 = sp10.y;
+    sp0.y = d4->x * sp10.z - sp10.x * d4->z;
+    sp0.z = d4->y * sp10.x - d4->x * tmp4;
     sp0.x = d4->z * sp10.y - d4->y * sp10.z;
     Vec3Normalize1B50D8(&sp0);
 
-    f32 dot = arg1->x * d4->x + arg1->y * d4->y + arg1->z * d4->z;
+    __typeof__(d4->y) tmp2 = d4->y;
+    __typeof__(d4->z) tmp3 = d4->z;
+    dot = arg1->x * d4->x + arg1->y * tmp2 + arg1->z * tmp3;
     sp20.x = arg1->x - dot * d4->x;
     sp20.y = arg1->y - dot * d4->y;
     sp20.z = arg1->z - dot * d4->z;
     Vec3Normalize1B50D8(&sp20);
 
-    f32 c = sp20.x * sp0.x + sp20.y * sp0.y + sp20.z * sp0.z;
-    if (c > 1.0f)
+    c = sp20.x * sp0.x + sp20.y * sp0.y + sp20.z * sp0.z;
+    if (1.0f < c)
         c = 1.0f;
     else if (c < -1.0f)
         c = -1.0f;
-    f32 ang = Acos1B1850__Fv(c);
+    ang = Acos1B1850__Fv(c);
     if (sp20.x * sp10.x + sp20.y * sp10.y + sp20.z * sp10.z < 0.0f)
         ang = -ang;
+    sp30.x = -sp10.z;
     sp30.y = 0.0f;
     sp30.z = sp10.x;
-    sp30.x = -sp10.z;
     Vec3Normalize1B50D8(&sp30);
     return ang + FastAtan2_1B1048(sp30.x, sp30.z);
 }
@@ -1370,8 +1381,8 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
         TransposeMat4x41B3490((Mat4x4f_1B3490 *)&m, (const Mat4x4f_1B3490 *)((char *)arg0 + 0xE0));
         Mat4x4TransformPoint1B3928(&m, (f32 *)((char *)arg0 + 0x44), (int)((char *)arg0 + 0x5C));
         arg0->mFlags18 |= 0x40;
-        *(int *)(*(char **)((char *)arg0 + 0x1D4) + 0xC) &= ~1;
         *(Vec3f *)((char *)arg0 + 0x608) = *(Vec3f *)((char *)arg0 + 0x84);
+        *(int *)(*(char **)((char *)arg0 + 0x1D4) + 0xC) &= ~1;
         var_s7 = &arg0->mPos78;
         var_s1 = (Vec3f *)((char *)arg0 + 0x84);
     }
@@ -2554,74 +2565,89 @@ void func_001775C0(void *arg0, Scooter *arg1)
     Vec3f normal;
     Vec3f p;
     Vec3f side;
-    f32 dist;
 
-    Vec3f *vel = (Vec3f *)((char *)arg1 + 0x84);
+    Vec3f *vel;
+    vel = (Vec3f *)((char *)arg1 + 0x84);
     Vec3Normalize1B50D8((Vec3f *)((char *)arg1 + 0xD4));
     Vec3f *pp = IdP(&p);
     CopyVec(pp, (Vec3f *)((char *)arg1 + 0xD4));
+    f32 dist;
     NegateVec(pp);
-    CastScooterRay1734C0(arg1, &arg1->mPos78, pp, (char *)arg1 + 0xD0, (Vec3f *)((char *)arg1 + 0xD4));
+    __typeof__(((char *)arg1 + 0xD4)) tmp4 = ((char *)arg1 + 0xD4);
+    __typeof__(arg1) tmp3 = arg1;
+    CastScooterRay1734C0(arg1, &arg1->mPos78, pp, (char *)arg1 + 0xD0, (Vec3f *)tmp4);
+    __typeof__(vel) tmp2 = vel;
     SetVec(&down, 0.01f, -1.0f, 0.01f);
     Vec3Normalize1B50D8(&down);
-    CastScooterRay1734C0(arg1, &arg1->mPos78, &down, &dist, &normal);
-    SetVecSubTimesOf(&flat, vel, &normal, DotVec(vel, &normal));
+    CastScooterRay1734C0(tmp3, &tmp3->mPos78, &down, &dist, &normal);
+    SetVecSubTimesOf(&flat, tmp2, &normal, DotVec(tmp2, &normal));
     f32 speed = Vec3Normalize1B50D8(&flat);
-    f32 vy = vel->y;
-    do { if (!(vy >= 0.0f)) vy = -vy; } while (0);
-    SetFieldsACB01BC438(arg1->mField1A8, 0.2f, vy * 0.5f);
-    *(f32 *)((char *)arg1 + 0xA0) = arg1->mField9C * (*(f32 *)((char *)arg1 + 0x90) / (*(f32 *)((char *)arg1 + 0xC8) * SpeedFactor(arg1) * arg1->mParams1C0->mField7C)) * -0.43633235f;
-    if (*(char **)((char *)arg1 + 0x190) != 0)
+    speed = tmp2->y;
+    do { if (!(speed >= 0.0f)) speed = -speed; } while (0);
+    SetFieldsACB01BC438(tmp3->mField1A8, 0.2f, 0.5f * speed);
+    *(f32 *)((char *)tmp3 + 0xA0) = tmp3->mField9C * (*(f32 *)((char *)tmp3 + 0x90) / (*(f32 *)((char *)tmp3 + 0xC8) * SpeedFactor(tmp3) * tmp3->mParams1C0->mField7C)) * -0.43633235f;
+    if (*(char **)((char *)tmp3 + 0x190) != 0)
     {
-        int kind = *(u8 *)(*(char **)((char *)arg1 + 0x190) + 0x6F);
-        for (int i = 0; i < arg1->mParams1C0->mNumLandSounds384[kind]; i++)
+        u8 kind = *(u8 *)(*(char **)((char *)tmp3 + 0x190) + 0x6F);
+        int i = 0;
+        if (i < tmp3->mParams1C0->mNumLandSounds384[kind])
         {
-            arg1->mField348[i]->SetSoundId(arg1->mParams1C0->mLandSounds3E4[kind + i]);
-            CopyVec((Vec3f *)arg1->mField348[i], &arg1->mPos78);
-            arg1->mField348[i]->Start1419A0(0);
+            do {
+                tmp3->mField348[i]->SetSoundId(tmp3->mParams1C0->mLandSounds3E4[i + kind]);
+                CopyVec((Vec3f *)tmp3->mField348[i], &tmp3->mPos78);
+                tmp3->mField348[i]->Start1419A0(0);
+                i++;
+            } while (i < tmp3->mParams1C0->mNumLandSounds384[kind]);
         }
     }
     f32 along;
-    if ((DotVec(IdP(&normal), (Vec3f *)((char *)arg1 + 0xF0)) > arg1->mParams1C0->mAlignA4 || *(f32 *)((char *)arg1 + 0x5F4) < arg1->mParams1C0->mSafeTimeAC)
-        && ((along = DotVec(&flat, (Vec3f *)((char *)arg1 + 0x100))) > arg1->mParams1C0->mFwd98 || along < -arg1->mParams1C0->mBwd9C || speed < arg1->mParams1C0->mMaxSpeedA0))
+    __typeof__(tmp3) tmp1 = tmp3;
+    if ((DotVec(IdP(&normal), (Vec3f *)((char *)tmp1 + 0xF0)) > tmp1->mParams1C0->mAlignA4 || *(f32 *)((char *)tmp1 + 0x5F4) < tmp1->mParams1C0->mSafeTimeAC)
+        && ((along = DotVec(&flat, (Vec3f *)((char *)tmp1 + 0x100))) > tmp1->mParams1C0->mFwd98 || along < -tmp1->mParams1C0->mBwd9C || speed < tmp1->mParams1C0->mMaxSpeedA0))
     {
-        Vec3f *v84 = (Vec3f *)((char *)arg1 + 0x84);
+        Vec3f *v84 = (Vec3f *)((char *)tmp1 + 0x84);
         SetVecSubTimesOf(&p, v84, &normal, DotVec(&normal, v84));
-        SetVecCross(&side, (Vec3f *)((char *)arg1 + 0x100), &normal);
+        SetVecCross(&side, (Vec3f *)((char *)tmp1 + 0x100), &normal);
         SetVecSubTimesOf(&p, &p, &side, DotVec(&side, &p));
-        SetCoreVelocity(arg1->mField1CC, &p);
-        if (along < -arg1->mParams1C0->mBwd9C && speed > 0.5f)
+        SetCoreVelocity(tmp1->mField1CC, &p);
+        if (along < -tmp1->mParams1C0->mBwd9C && speed > 0.5f)
         {
-            if (DotVec(&flat, (Vec3f *)((char *)arg1 + 0xE0)) > 0.0f)
-                QueueAnimById11A3E0(arg1->mField1A0, 0x10D1);
+            if (DotVec(&flat, (Vec3f *)((char *)tmp1 + 0xE0)) > 0.0f)
+                QueueAnimById11A3E0(tmp1->mField1A0, 0x10D1);
             else
-                QueueAnimById11A3E0(arg1->mField1A0, 0x10D2);
-            if (*(f32 *)((char *)arg1 + 0x94) > 1.5f)
-                arg1->mField98 = func_00174448(arg1, pp);
+                QueueAnimById11A3E0(tmp1->mField1A0, 0x10D2);
+            if (*(f32 *)((char *)tmp1 + 0x94) > 1.5f)
+                tmp1->mField98 = func_00174448(tmp1, pp);
         }
-        else if (*(int *)((char *)arg1 + 0x520) == 0x6E)
+        else if (*(int *)((char *)tmp1 + 0x520) == 0x6E)
         {
-            QueueAnimById11A3E0(arg1->mField1A0, 0x110A0);
-            int snd = ((int (*)(void *, int))PickRandomEntry11A940)(arg1->mField368, 6);
-            if (snd != 0)
+            QueueAnimById11A3E0(tmp1->mField1A0, 0x110A0);
+            int snd = ((int (*)(void *, int))PickRandomEntry11A940)(tmp1->mField368, 6);
+            if (0 != snd)
             {
-                arg1->mField370->Release141A18();
-                arg1->mField370->SetSoundId(snd);
-                arg1->mField370->Start1419A0(0);
+                tmp1->mField370->Release141A18();
+                tmp1->mField370->SetSoundId(snd);
+                tmp1->mField370->Start1419A0(0);
             }
         }
         else
-            QueueAnimById11A3E0(arg1->mField1A0, 0x110A1);
-        int trick = *(int *)((char *)arg1 + 0x218);
-        if (trick >= 0 || (trick = *(int *)((char *)arg1 + 0x220)) >= 0)
-            SetTrickKindFlags1733A0(arg1, trick);
+            QueueAnimById11A3E0(tmp1->mField1A0, 0x110A1);
+        __typeof__(*(int *)((char *)tmp1 + 0x218)) tmp5 = *(int *)((char *)tmp1 + 0x218);
+        int trick;
+        trick = tmp5;
+        if (trick >= 0 || (trick = *(int *)((char *)tmp1 + 0x220)) >= 0)
+            SetTrickKindFlags1733A0(tmp1, trick);
     }
     else
     {
         do { *(int *)((char *)arg0 + 4) |= 0x2000000; } while (0);
         *(int *)((char *)arg0 + 0x24) = 0;
     }
-    *(int *)((char *)arg0 + 4) &= ~0x4000000;
+    do {
+        do {
+            *(int *)((char *)arg0 + 4) &= ~0x4000000;
+        } while (0);
+    } while (0);
 }
 #endif
 

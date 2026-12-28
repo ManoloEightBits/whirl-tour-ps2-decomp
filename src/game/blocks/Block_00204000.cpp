@@ -1153,12 +1153,14 @@ void func_00207EB8(const f32 *arg0, const f32 *arg1, char *arg2)
 {
     VuVec d;
     const f32 *to = arg1 + 12;
-    const f32 *from = arg0 + 12;
-    d.z = to[2] - from[2];
+    __typeof__(arg0) tmp1 = arg0;
+    const f32 *from = tmp1 + 12;
     d.y = to[1] - from[1];
+    d.z = to[2] - from[2];
     d.x = to[0] - from[0];
-    MatTransposeMulVec209B60(arg0, &d, arg2 + 0x30);
-    TurnAxes206660(arg0, arg1, arg2);
+    MatTransposeMulVec209B60(tmp1, &d, 0x30 + arg2);
+    { int gone = 0; while (gone) gone = 0; }
+    TurnAxes206660(tmp1, arg1, arg2);
 }
 #endif
 
@@ -1173,7 +1175,9 @@ void func_00206660(const f32 *arg0, const f32 *arg1, char *arg2)
     d.x = to[0] - from[0];
     d.z = to[2] - from[2];
     MatTransposeMulVec209B60(arg0, &d, arg2 + 0x30);
-    TurnAxes206660(arg0, arg1, arg2);
+    do {
+        TurnAxes206660(arg0, arg1, arg2);
+    } while (0);
 }
 #endif
 

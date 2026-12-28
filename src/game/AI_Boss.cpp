@@ -456,21 +456,30 @@ struct UnkBossNode15AD10 { int mField00; Vec3f mPos04; };
 
 void AI_Boss::Method15AD10()
 {
-    u32 idx = mField190;
+    u32 idx;
+    idx = mField190;
     Vec3f *target = &mPos174;
-    mField134 = (mField134 & ~0x80) | 0x40;
-    UnkBossPath *path = *(UnkBossPath **)ArrayGetElement1BB098((void *)mField188, mField18C);
+    UnkBossPath *path;
+    mField134 = 0x40 | (mField134 & ~0x80);
+    path = *(UnkBossPath **)ArrayGetElement1BB098((void *)mField188, mField18C);
     UnkBossNode15AD10 *node = (UnkBossNode15AD10 *)((char *)path + (idx * path->mStride01 * 4 + 0x10));
-    target->x = node->mPos04.x;
+    __typeof__(node->mPos04.x) tmp2 = node->mPos04.x;
+    target->x = tmp2;
     target->y = node->mPos04.y;
-    target->z = node->mPos04.z;
-    Vec3f *pos = GetPosition();
+    __typeof__(node->mPos04.z) tmp4 = node->mPos04.z;
+    target->z = tmp4;
+    __typeof__(GetPosition()) tmp5 = GetPosition();
+    __typeof__(idx) tmp6 = idx;
+    Vec3f *pos;
+    __typeof__(GetPosition()) tmp3 = tmp5;
+    pos = tmp3;
     Vec3f diff;
-    diff.y = target->y - pos->y;
-    diff.x = target->x - pos->x;
+    __typeof__(pos->x) tmp1 = pos->x;
     diff.z = target->z - pos->z;
+    diff.y = target->y - pos->y;
     mField180 = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
-    mField190 = (idx >= (u32)(path->mCount0C - 1)) ? 0 : idx + 1;
+    diff.x = target->x - tmp1;
+    mField190 = (tmp6 >= (u32)(path->mCount0C - 1)) ? 0 : idx + 1;
 }
 #endif
 

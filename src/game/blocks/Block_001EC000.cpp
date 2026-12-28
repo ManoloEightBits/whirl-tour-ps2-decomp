@@ -267,6 +267,7 @@ void func_001EFB70(char *arg0)
         {
             UnkVtbl1EFB70 *s = (UnkVtbl1EFB70 *)((Vec1EFB70 *)(elem + 0x5C))->at(j);
             int k2 = 2;
+            for (int gone = 0; gone < 1; gone++) ;
             do { k2--; } while (k2 != -1);
             GetLocalMatrix1F3E90((int)s, sp40);
             int k3 = 2;
@@ -894,44 +895,42 @@ static inline f32 Cos1EE408(f32 x, f32 one, f32 half, f32 sixth)
 // other's register ($s2 and $s3). Declaring the first one earlier makes GCC compute it before the first loop.
 void func_001EE408(char *arg0, char *arg1)
 {
-    char *mat[2];
     char *sides = arg1 + 8;
+    char *mat[2];
     for (int i = 0; i < 2; i++)
     {
         char *side = sides + i * 0x14;
         int id = func_001E2808__FP12UnkObj1E2808(side);
-        if (id == 0)
+        if (!id)
             mat[i] = *(char **)(*(char **)(side + 8) + 0x90);
         else
         {
             char *finder = *(char **)(*(char **)(*(char **)(sides + 8) + 0x14) + 0x9C);
-            VtFind1EE408 *vt = *(VtFind1EE408 **)(finder + 4);
-            mat[i] = vt[1].fn(finder + vt[1].delta, 0, id);
+            mat[i] = (*(VtFind1EE408 **)(finder + 4))[1].fn(finder + (*(VtFind1EE408 **)(finder + 4))[1].delta, 0, id);
         }
     }
+    char *to = 0xF0 + arg0;
     f32 one = 1.0f;
-    char *to = arg0 + 0xF0;
     f32 eps = 1e-10f;
-    int slides = 0;
+    u8 slides = 0;
+    char **side = (char **)(0x10 + arg1);
     f32 half = 0.5f;
+    { int gone = 0; while (gone) gone = 0; }
     f32 sixth = 0.041666668f;
-    char **side = (char **)(arg1 + 0x10);
     char **m = mat;
-    for (int i = 1; i >= 0; side += 5, i--, m++)
+    for (s32 i = 1; i >= 0; side += 5, i--, m++)
     {
-        if (*(int *)(*m + 4) != 0)
+        if (*(int *)(*m + 4))
         {
             char *t = *(char **)(*side + 0xA0);
             VuVec axis, dir;
             axis.x = *(f32 *)(t + 0x100);
             axis.y = *(f32 *)(t + 0x110);
             axis.z = *(f32 *)(t + 0x120);
-            VecSubProjected2083C0__FPvPCfT1(&dir, &axis.x, *(f32 **)(arg1 + 0x40));
+            VecSubProjected2083C0__FPvPCfT1(&dir, &axis.x, *(f32 **)(0x40 + arg1));
             f32 len = Length208178__8PhysVec3(&dir);
             f32 grip = Call1EE408(*m, 2);
-            f32 both = Call1EE408(mat[i], 1) * grip;
-            f32 all = *(f32 *)(arg1 + 0x44);
-            f32 now = all - (all - both) * len;
+            grip = (*(f32 *)(arg1 + 0x44)) - ((*(f32 *)(arg1 + 0x44)) - (Call1EE408(mat[i], 1) * grip)) * len;
             if (len < eps)
                 ;
             else
@@ -939,12 +938,12 @@ void func_001EE408(char *arg0, char *arg1)
                 slides = 1;
                 VecNormalize208288__FP5Vec3f(&dir);
                 VuCopy(to, &dir);
-                f32 f = now * (sqrtf(*(f32 *)(arg0 + 0x110)) + one);
-                *(f32 *)(arg0 + 0xE4) = Cos1EE408(f, one, half, sixth) * f;
+                f32 f = grip * (sqrtf(*(f32 *)(0x110 + arg0)) + one);
+                *(f32 *)(0xE4 + arg0) = Cos1EE408(f, one, half, sixth) * f;
             }
         }
     }
-    *(int *)(arg0 + 0xE0) = slides;
+    *(int *)(0xE0 + arg0) = slides;
 }
 #endif
 

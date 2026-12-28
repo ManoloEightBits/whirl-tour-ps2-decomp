@@ -97,7 +97,7 @@ __typeof__(((8 * i))) tmp3 = ((i * 8));
 { int gone = 0; do { } while (gone); }
 __typeof__(a->mSub40) tmp1 = tmp2;
 for (u8 gone = 0; gone; gone = 0) ;
-s = (char *)tmp1; int off = tmp3; int *p = (int *)(0xC + off + s); ((int *)(off + s))[4] = d; int old = *p; *p = c; return old;
+s = (char *)tmp1; int off = tmp3; int *p = (int *)((s + 0xC) + off); ((int *)(s + off))[4] = d; int old = *p; *p = c; return old;
 }
 #endif
 
@@ -180,27 +180,30 @@ int func_0024F1F8()
 // 0x0024FEF8: 32 of 33 words differ
 void func_0024FEF8(int *arg0, int arg1, int arg2, int arg3, int arg4)
 {
+    do { } while (0);
     int temp_a0;
-    int temp_a5;
-    int var_a0;
     int var_v0;
+    s32 temp_a5;
+    int var_a0;
 
-    temp_a0 = *arg0;
-    temp_a5 = 0x10 << arg1;
-    var_a0 = (arg4 != 0) ? (temp_a0 >> 1) : temp_a0;
+    do {
+        temp_a5 = 0x10 << arg1;
+        temp_a0 = *arg0;
+    } while (0);
+    var_a0 = (arg4) ? (temp_a0 >> 1) : temp_a0;
     if (arg2 > 0)
     {
         do { var_a0 = var_a0 + 1 + (((arg2 - 1) << arg1) + arg3); } while (0);
-        var_v0 = var_a0 * 2;
-        if (var_a0 >= temp_a5)
+        if (temp_a5 <= var_a0)
         {
             var_a0 -= temp_a5 * 2;
             goto block_6;
         }
+        var_v0 = var_a0 * 2;
     }
     else
     {
-        var_v0 = var_a0 * 2;
+        var_v0 = 2 * var_a0;
         if (arg2 < 0)
         {
             var_a0 = (var_a0 - 1) - ((~arg2 << arg1) + arg3);
@@ -212,7 +215,8 @@ block_6:
             var_v0 = var_a0 * 2;
         }
     }
-    *arg0 = (arg4 == 0) ? var_a0 : var_v0;
+    { int gone = 0; do { } while (gone); }
+    *arg0 = (!arg4) ? var_a0 : var_v0;
 }
 #endif
 
@@ -1250,16 +1254,19 @@ int func_0024BE70(UnkObj24BDE0 *a, int b, int width, int height)
 // still differs from the game.
 int MpegRunCallback24BFE8(UnkObj24BFC0 *arg0, int *arg1)
 {
-    int ret = 0;
-    if (arg0 != 0)
+    int ret;
+    ret = 0;
+    if (arg0)
     {
-        char *s = (char *)arg0->mSub40;
-        if (s != 0)
+        __typeof__(arg0->mSub40) tmp1 = arg0->mSub40;
+        char *s = (char *)tmp1;
+        if (s)
         {
             int off = *arg1 * 8;
-            int (*fn)(UnkObj24BFC0 *, int *, int) = *(int (**)(UnkObj24BFC0 *, int *, int))(s + 0xC + off);
-            if (fn != 0)
-                ret = fn(arg0, arg1, *(int *)(s + 0x10 + off));
+            __typeof__((off + (s + 0xC))) tmp2 = ((off + (s + 0xC)));
+            int (*fn)(UnkObj24BFC0 *, int *, int) = *(int (**)(UnkObj24BFC0 *, int *, int))tmp2;
+            if (fn)
+                ret = fn(arg0, arg1, *(int *)(off + s + 0x10));
         }
     }
     return ret;
@@ -1314,8 +1321,11 @@ extern "C" int func_002514D0(int);
 // 0x0024C348: still differs from the game.
 int func_0024C348(void *arg0, int arg1, int arg2)
 {
-    char *s = *(char **)((char *)arg0 + 0x40);
-    int flag = 0;
+    char *s;
+    s8 flag;
+    int *q;
+    s = *(char **)((char *)arg0 + 0x40);
+    flag = 0;
     int *p;
     int ret;
     if (arg2 == -1 || arg1 < arg2)
@@ -1323,38 +1333,42 @@ int func_0024C348(void *arg0, int arg1, int arg2)
         if (*(int *)(s + 8) == 0)
         {
             *(int *)((char *)arg0 + 8) = 0;
-            *(int *)(s + 8) = 1;
+            *(int *)(8 + s) = 1;
         }
-        ret = 0;
         if (func_002514D0(0) != 0)
         {
-            p = &data_00280084;
             ret = func_00251338(data_00280084, *(int *)(s + 4)) != 0;
         }
         else
         {
+            p = &data_00280084;
             p = (int *)0x280000;
         }
+        do {
+            ret = 0;
+        } while (0);
     }
     else
     {
         flag = 1;
+        __typeof__(func_002514D0(0)) tmp1 = func_002514D0(0);
         p = &data_00280084;
-        ret = func_002514D0(0);
+        ret = tmp1;
         func_0024C038((int)arg0);
     }
     func_00251418(*p, *(int *)(s + 4));
-    int *q = (int *)0x280000;
     if (data_0028012C != 3 && flag == 0)
     {
         q = &data_0028009C;
-        data_0028009C = (data_0028009C == 0);
+        data_0028009C = (!(!(data_0028009C == 0)));
     }
-    *(int *)((char *)arg0 + 8) = *p - *(int *)(s + 0xAC);
+    q = (int *)0x280000;
+    __typeof__(*(char **)((char *)arg0 + 0x40)) tmp2 = *(char **)((char *)arg0 + 0x40);
+    *(int *)((char *)arg0 + 8) = *p - *(int *)((tmp2) + 0xAC);
     if (*q == 0)
     {
-        (*p)++;
         (*(int *)(s + 4))++;
+        (*p)++;
     }
     return ret;
 }
@@ -1364,38 +1378,49 @@ int func_0024C348(void *arg0, int arg1, int arg2)
 // 0x0024C4B0: still differs from the game.
 int func_0024C4B0(void *arg0, int arg1, int arg2)
 {
-    char *s = *(char **)((char *)arg0 + 0x40);
-    int flag = 0;
-    data_0028009C = 0;
-    if (arg2 == -1 || arg1 < arg2)
+    __typeof__(arg2) tmp2 = arg2;
+    char *s;
+    s = *(char **)((char *)arg0 + 0x40);
+    s8 flag;
+    flag = data_0028009C = 0;
+    if (tmp2 == -1 || arg1 < arg2)
         flag = 1;
     if (*(int *)(s + 8) == 0)
     {
         *(int *)((char *)arg0 + 8) = 0;
-        *(int *)(s + 8) = 1;
+        *(int *)(8 + s) = 1;
     }
-    if (func_002514D0(0) != 0 && flag != 0)
+    if (func_002514D0(0) && flag != 0)
         func_00251338(data_00280084, *(int *)(s + 4));
     data_0028009C = 1;
-    if (func_00250A10() != 0)
+    __typeof__((func_00250A10())) tmp1 = (func_00250A10());
+    if (!tmp1)
     {
-        if (data_0028012C != ((*(int *)(s + 0xD4) ^ 1) != 0 ? 1 : 2))
-            return -1;
-        int ret = 0;
-        if (func_002514D0(1) != 0 && flag != 0)
-            ret = func_00251338(data_00280084, *(int *)(s + 4)) != 0;
-        func_00251418(data_00280084, *(int *)(s + 4));
-        data_0028009C = 0;
-        *(int *)((char *)arg0 + 8) = data_00280084 - *(int *)(s + 0xAC);
-        data_00280084++;
-        (*(int *)(s + 4))++;
-        if (flag == 0)
-            func_0024C038((int)arg0);
-        return ret;
+        func_0024C620((UnkObj24C620 *)arg0);
+        *(int *)s = 1;
+        return 0;
     }
-    func_0024C620((UnkObj24C620 *)arg0);
-    *(int *)s = 1;
-    return 0;
+    else
+    {
+        if (data_0028012C != ((*(int *)(s + 0xD4) ^ 1) ? 1 : 2))
+            return -1;
+        long ret = 0;
+        if (func_002514D0(1) && flag)
+            ret = func_00251338(data_00280084, *(int *)(s + 4));
+        func_00251418(data_00280084, *(int *)(s + 4));
+        *(int *)((char *)arg0 + 8) = data_00280084 - *(int *)(s + 0xAC);
+        do { } while (0);
+        for (u16 gone = 0; gone; gone = 0) ;
+        while (1) { break; }
+        data_0028009C = 0;
+        do {
+            (*(int *)(s + 4))++;
+            if (!flag)
+                func_0024C038((int)arg0);
+            return ret;
+        } while (0);
+        data_00280084 += 1;
+    }
 }
 #endif
 
@@ -1438,14 +1463,15 @@ extern char data_002BA700[];
 void func_0024C8D8(int arg0, int arg1)
 {
     char *dst = (char *)(((u32)data_002BA700 & 0x0FFFFFFF) | 0x20000000);
-    int rem = arg1;
+    s32 rem = arg1;
     int src = arg0;
     while (rem > 0)
     {
-        int chunk = (rem <= 0xFFF40) ? rem : 0xFFF40;
-        rem -= chunk;
-        u64 tag = ((u64)(src & 0x0FFFFFFF) << 32) | (((rem != 0) ? 3 : 0) << 28) | ((chunk + 0xF) >> 4);
-        src += chunk;
+        src = (rem <= 0xFFF40) ? rem : 0xFFF40;
+        __typeof__(rem) tmp1 = rem;
+        rem -= src;
+        u64 tag = ((u64)(src & 0x0FFFFFFF) << 32) | (((tmp1 != 0) ? 3 : 0) << 28) | ((src + 0xF) >> 4);
+        src += src;
         *(u64 *)dst = tag;
         dst += 0x10;
     }

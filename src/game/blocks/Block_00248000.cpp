@@ -307,28 +307,30 @@ void SignalSema(int); // 0x00239980
 // 2026-12-23: the body was rewritten; 51 of 51 words differ (counts above are older).
 int func_00249F30(int arg0, int *arg1, int *arg2)
 {
-    if (data_0027FE80 == 0)
+    if (!data_0027FE80)
         return -1;
-    int busy = IsHandleValid23BD30(data_002B8F00);
-    if (arg0 == 0)
+    s32 busy = IsHandleValid23BD30(data_002B8F00);
+    if (!arg0)
     {
-        while (busy != 0)
+        while (busy)
         {
-            SleepUntilAlarm249EE8(0x3C);
             busy = IsHandleValid23BD30(data_002B8F00);
+            do { } while (0);
+            SleepUntilAlarm249EE8(0x3C);
         }
     }
-    int ok = (busy == 0);
-    if (arg1 != 0)
+    busy = (!busy);
+    if (arg1)
         *arg1 = data_0027FE80;
-    if (ok != 0)
+    __typeof__(arg2) tmp1 = arg2;
+    if (busy)
     {
         data_0027FE80 = 0;
-        if (arg2 != 0)
-            *arg2 = data_002BA4C0[0];
+        if (tmp1)
+            *tmp1 = data_002BA4C0[0];
         SignalSema(data_0027FE84);
     }
-    return ok;
+    return busy;
 }
 #endif
 
@@ -497,30 +499,36 @@ struct UnkObj24B280
 // 0x0024B280: 21 of 61 words differ ($a0/$a2/$a3 reg rotation)
 int func_0024B280(UnkObj24B280 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
+    int ret;
     struct S { long a; long b; };
-    int ret = 0;
-    UnkSub24B280 *sub = arg0->mSub40;
-    UnkEntry24B280 *entries = sub->mEntries44;
+    ret = 0;
+    __typeof__(arg0->mSub40) tmp1 = arg0->mSub40;
+    UnkEntry24B280 *entries = (tmp1)->mEntries44;
     long key = func_0024ACE8(arg1, arg2);
-    int count = sub->mCount48;
     int i;
-    for (i = 0; i < count; i++)
+    i = 0;
+    while (i < ((tmp1)->mCount48))
     {
         if (key == entries[i].mKey00)
         {
             ret = entries[i].mField10;
             break;
         }
+        i++;
     }
-    if (i < 0x40)
-    {
-        sub->mCount48 = count + 1;
-        entries[i].mKey00 = key;
-        entries[i].mField14 = arg4;
-        entries[i].mField10 = arg3;
-        entries[i].mVal08 = ((S *)data_0027FE88)[arg1].b;
-    }
-    return ret;
+    do {
+        if (i < 0x40)
+        {
+            do {
+                (tmp1)->mCount48 = ((tmp1)->mCount48) + 1;
+                entries[i].mKey00 = key;
+                entries[i].mField14 = arg4;
+                entries[i].mField10 = arg3;
+                entries[i].mVal08 = ((S *)data_0027FE88)[arg1].b;
+            } while (0);
+        }
+        return ret;
+    } while (0);
 }
 #endif
 
@@ -1189,9 +1197,10 @@ extern f32 data_002B0370[];
 // 0x00249070: 158/165 diffs ($f14/$f15 copy of x, y in prologue).
 f32 func_00249070(int arg0, f32 x, f32 y)
 {
+    int ix;
     UnkFloatBits249330 hx;
     do { hx.f = x; } while (0);
-    int ix = hx.u & 0x7FFFFFFF;
+    ix = hx.u & 0x7FFFFFFF;
     if (ix <= 0x317FFFFF)
     {
         if ((int)x == 0)
@@ -1210,30 +1219,29 @@ f32 func_00249070(int arg0, f32 x, f32 y)
             x = -x;
             y = -y;
         }
-        f32 t = 3.7748947e-8f - y;
+        f32 t;
+        t = 3.7748947e-8f - y;
         y = 0.0f;
-        x = (0.7853981f - x) + t;
+        x = t + (0.7853981f - x);
     }
     f32 z = x * x;
     f32 z2 = z * z;
-    f32 x3 = z * x;
     f32 p = data_002B0370[1] + z2 * (data_002B0370[3] + z2 * (data_002B0370[5] + z2 * (data_002B0370[7] + z2 * (data_002B0370[9] + z2 * data_002B0370[11]))));
-    f32 q = data_002B0370[2] + z2 * (data_002B0370[4] + z2 * (data_002B0370[6] + z2 * (data_002B0370[8] + z2 * (data_002B0370[10] + z2 * data_002B0370[12]))));
-    f32 r = y + z * (x3 * p + z * q + y) + data_002B0370[0] * x3;
-    f32 w = x + r;
+    p = y + z * (z * p + z * (data_002B0370[2] + z2 * (data_002B0370[4] + z2 * (data_002B0370[6] + z2 * (data_002B0370[8] + z2 * (data_002B0370[10] + z2 * data_002B0370[12]))))) + y) + data_002B0370[0] * z;
+    z *= x;
+    z2 = x + p;
     if (ix > 0x3F2CA13F)
     {
-        f32 a = (f32)arg0;
-        return (f32)(1 - (((int)hx.u >> 30) & 2)) * (a - 2.0f * (x - ((w * w) / (w + a) - r)));
+        z = (f32)arg0;
+        return (f32)(1 - (((int)hx.u >> 30) & 2)) * (z - 2.0f * (x - ((z2 * z2) / (z2 + z) - p)));
     }
-    if (arg0 == 1)
-        return w;
+    if (1 == arg0)
+        return z2;
     UnkFloatBits249330 wb, tb;
-    do { wb.f = w; } while (0);
-    wb.u &= 0xFFFFF000;
-    f32 t = -1.0f / w;
-    do { tb.f = t; } while (0);
+    do { wb.f = z2; } while (0);
+    wb.u &= (0xFFFFF000);
+    do { tb.f = (-1.0f / z2); } while (0);
+    return tb.f + (-1.0f / z2) * (tb.f * tb.f + (wb.f + 1.0f) * (p - (wb.f - x)));
     tb.u &= 0xFFFFF000;
-    return tb.f + t * (tb.f * wb.f + 1.0f + tb.f * (r - (wb.f - x)));
 }
 #endif

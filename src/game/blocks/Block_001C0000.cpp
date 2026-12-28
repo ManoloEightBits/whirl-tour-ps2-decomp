@@ -747,56 +747,63 @@ extern char data_002A8C40;
 // 0x001C0A10: still differs from the game.
 UnkObj1C0A10 *func_001C0A10(const char *arg0)
 {
-    UnkObj1C0A10 *obj = (UnkObj1C0A10 *)MemAlloc1BD958(0x74);
-    if (obj != 0)
+    UnkSub1C0A10_2C *s2c;
+    int buf;
+    UnkObj1C0A10 *obj;
+    obj = (UnkObj1C0A10 *)MemAlloc1BD958(0x74);
+    if (obj)
     {
         obj->mField20 = 0;
-        obj->mField2A = 0;
-        obj->mField29 = 1;
-        obj->mField24 = 0x800;
         obj->mField28 = 0xFF;
+        obj->mField29 = 1;
+        obj->mField2A = 0;
+        obj->mField24 = 0x800;
         obj->mArray70 = ArrayCreate1BB0E0(0x3C, 0x800);
-        UnkSub1C0A10_2C *s2c = CreateTask1BC6A8(UpdateDiscRead1C0B88, 0);
+        s2c = CreateTask1BC6A8(UpdateDiscRead1C0B88, 0);
         obj->mField30 = 0;
-        obj->mField34 = 0;
-        obj->mField38 = 0;
-        obj->mField3C = 0;
-        do { obj->mField5C = 0; } while (0);
-        obj->mField58 = 0xA000;
+        obj->mField38 = obj->mField34 = 0;
         obj->mSub2C = s2c;
-        UnkSub1C0A10_60 *s60 = (UnkSub1C0A10_60 *)MemAlloc1BD958(0x10);
-        if (s60 != 0)
+        obj->mField3C = 0;
+        obj->mField58 = 0xA000;
+        UnkSub1C0A10_60 *s60;
+        s60 = (UnkSub1C0A10_60 *)MemAlloc1BD958(0x10);
+        if (s60)
         {
             s60->mField04 = 0xA000;
-            s60->mField00 = 0;
-            s60->mField08 = 0;
-            int buf = func_001BD558(0xA000, 7);
+            s60->mField08 = s60->mField00 = 0;
+            __typeof__(func_001BD558(0xA000, 7)) tmp2 = func_001BD558(0xA000, 7);
+            buf = tmp2;
             s60->mField0C = buf;
-            if (buf == 0)
+            if (!buf)
             {
                 MemFree1BD978(s60);
                 s60 = 0;
             }
         }
         obj->mSub60 = s60;
+        __typeof__(obj) tmp1 = obj;
         obj->mField40 = 0;
         obj->mField64 = 3;
+        u32 dma;
         obj->mField68 = 0x90;
-        int dma = func_0023F860(0x48080);
+        dma = func_0023F860(0x48080);
         obj->mField6C = dma;
-        if (dma != 0)
+        if (!(!(dma)))
         {
-            while (func_00244880(obj->mField68, obj->mField64, (obj->mField6C + 0x7F) & ~0x7F) == 0)
+            while (func_00244880(tmp1->mField68, obj->mField64, (0x7F + obj->mField6C) & ~0x7F) == 0)
             {
             }
         }
-        obj->mSub2C->mOwner14 = obj;
+        do {
+            obj->mSub2C->mOwner14 = obj;
+        } while (0);
         obj->mStr00[0] = data_002A8C40;
-        if (arg0 != 0)
+        if (arg0)
         {
             strcpy(obj->mStr00, arg0);
         }
         ArrayClear1BB128(obj->mArray70);
+        do { obj->mField5C = 0; } while (0);
         obj->mField20 = OpenDisc1C0840(obj);
     }
     return obj;
@@ -1236,10 +1243,20 @@ int MatchesPrefix1C1158(const char *arg0, const char *arg1)
 // 17/20 diffs: movz & loop induction register
 void func_001C3A48(char *arg0)
 {
-    for (char *p = arg0; *p != 0; p++)
+    __typeof__(arg0) tmp3 = arg0;
+    char *p;
+    __typeof__(tmp3) tmp2 = tmp3;
+    p = tmp2;
+    __typeof__(p) tmp1 = p;
+    do { } while (0);
+    __typeof__(p) tmp4 = p;
+    while (*tmp4)
     {
-        if (data_002AE741[(s8)*p] & 1)
-            *p += 0x20;
+        do {
+            if (1 & data_002AE741[(s8)*tmp4])
+                *tmp1 = *tmp4 + (0x20);
+        } while (0);
+        tmp4 += (((1)));
     }
 }
 #endif
@@ -1600,7 +1617,7 @@ static inline int MinInt1C0B88(int a, int b) { return a < b ? a : b; }
 // the buffer pointer first). Tried: a local for the sector size, inline helpers, the counts in both orders, do-while around the buffer
 void UpdateDiscRead1C0B88(char *arg0, UnkRead1C0B88 *arg1)
 {
-    arg1->mTime4C += *(f32 *)(arg0 + 0x1C);
+    arg1->mTime4C = arg1->mTime4C + (*(f32 *)(arg0 + 0x1C));
     switch (arg1->mState30)
     {
     case 0:
@@ -1630,12 +1647,9 @@ void UpdateDiscRead1C0B88(char *arg0, UnkRead1C0B88 *arg1)
         int ready = func_00244BB0__Fv();
         if (ready > 0)
         {
-            UnkBuffer1C0B88 *buf = arg1->mBuffers60[arg1->mBuffer5C];
             u32 count = (arg1->mLeft50 - 1 + arg1->mSector24) / arg1->mSector24;
-            if ((buf->mSize04 - buf->mUsed08) / arg1->mSector24 < count)
-                count = (buf->mSize04 - buf->mUsed08) / arg1->mSector24;
-            else
-                count = (arg1->mLeft50 - 1 + arg1->mSector24) / arg1->mSector24;
+            UnkBuffer1C0B88 *buf = arg1->mBuffers60[arg1->mBuffer5C];
+            count = ((buf->mSize04 - buf->mUsed08) / arg1->mSector24 < count) ? (buf->mSize04 - buf->mUsed08) / arg1->mSector24 : (arg1->mLeft50 - 1 + arg1->mSector24) / arg1->mSector24;
             if (ready < (int)count)
                 count = ready;
             buf->Add(func_00244980(count, buf->Free(), 0, &data_0027B6E4) * arg1->mSector24);
@@ -1844,15 +1858,15 @@ struct UnkQuotes1C25B8
 // Reads the next "name = value" of a text, where the value may be between quotes. Returns where to go on, or 0.
 char *func_001C25B8(char *text, char *name, char *value)
 {
-    char c;
     char *next = 0;
-    int quote;
     UnkQuotes1C25B8 quotes;
-    *name = 0;
-    *value = 0;
+    s8 quote;
+    *value = *name = 0;
+    s8 c;
+    c = *text;
     if (*text == 0)
         goto end;
-    c = *text;
+    for (int gone = 0; gone < 1; gone++) ;
     if (c == ' ' || c == '\t' || c == '\r' || c == '\n')
     {
         do
@@ -1863,16 +1877,16 @@ char *func_001C25B8(char *text, char *name, char *value)
             c = *text;
         } while (c == ' ' || c == '\t' || c == '\r' || c == '\n');
     }
-    if (c != 0)
+    if (c)
     {
-        while (*text != 0 && *text != '=' && *text != ' ' && *text != '\t' && *text != '\r' && *text != '\n')
+        while (*text && *text != '=' && *text != ' ' && *text != '\t' && *text != '\r' && *text != '\n')
             *name++ = *text++;
         *name = 0;
-        if (*text != 0)
+        if (*text)
         {
             quote = 0;
             quotes = *(const UnkQuotes1C25B8 *)data_002A8DA8;
-            while (*text == '=' || *text == ' ' || *text == '\t' || *text == '\r' || *text == '\n' || ((*text == '\'' || *text == '"') && quote == 0))
+            while (*text == '=' || *text == ' ' || *text == '\t' || *text == '\r' || *text == '\n' || ((*text == '\'' || *text == '"') && !quote))
             {
                 if (*text == 0)
                     goto end;
@@ -1882,13 +1896,13 @@ char *func_001C25B8(char *text, char *name, char *value)
                     quote = 2;
                 text++;
             }
-            if (*text != 0)
+            if (*text)
             {
-                while (!((*text == ' ' || *text == '\t' || *text == '\r' || *text == '\n') && quote == 0) && *text != quotes.m[quote] && *text != 0)
+                while (!((*text == ' ' || *text == '\t' || *text == '\r' || *text == '\n') && !quote) && *text != quotes.m[quote] && *text)
                     *value++ = *text++;
                 *value = 0;
                 if (*text == '\'' || *text == '"')
-                    text++;
+                    text += 1;
                 next = text;
             }
         }
@@ -1897,3 +1911,12 @@ end:
     return next;
 }
 #endif
+
+extern "C" f32 ByteSwapFloat1C13E8(f32 x)
+{
+    union { f32 f; u32 u; } v;
+    v.f = x;
+    u32 u = v.u;
+    v.u = (u >> 24) | ((u >> 8) & 0xFF00) | ((u & 0xFF00) << 8) | (u << 24);
+    return v.f;
+}

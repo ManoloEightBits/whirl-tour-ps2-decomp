@@ -283,45 +283,52 @@ extern char data_0013FEB8;
 // 63/101 diffs at 0x0013FA80: saved register allocation ($s0-$s7) and tmp[i] pointer walk
 void *func_0013FA80(char *arg0)
 {
-    int i;
-    arg0[0] = 0;
-    *(int *)(arg0 + 4) = 0;
+    *(int *)(4 + arg0) = arg0[0] = 0;
     int count = Action1830A0(7);
+    int sz1;
+    sz1 = (count & 0xFF) * 4;
     arg0[1] = count;
-    int sz1 = (count & 0xFF) * 4;
     void **tmp = (void **)MemAlloc1BD958(sz1);
+    int i;
     memset(tmp, 0, sz1);
+    int sz2;
     func_00126540(7, (int)tmp, (u8)arg0[1]);
-    int sz2 = (u8)arg0[1] * 4;
+    sz2 = (u8)arg0[1] * 4;
     void **arr = (void **)MemAlloc1BD958(sz2);
-    *(void ***)(arg0 + 8) = arr;
+    *(void ***)(8 + arg0) = arr;
     memset(arr, 0, sz2);
-    for (i = 0; i < (int)(u8)arg0[1]; i++)
+    i = 0;
+    while (i < (int)(u8)arg0[1])
     {
-        void *item = tmp[i];
-        int id = Action182F88(*(int *)((char *)item + 4));
-        if (id != 0)
+        int id = Action182F88(*(int *)((char *)(tmp[i]) + 4));
+        while (1)
         {
-            void *obj = InitAnimCamObject118478(__builtin_new(0x60), id, 0, 0);
-            (*(void ***)(arg0 + 8))[i] = obj;
-            char *cur = (char *)(*(void ***)(arg0 + 8))[i];
-            if (!(*(u16 *)(cur + 0x4A) & 0x40))
+            void *item = tmp[i];
+            if (id)
             {
-                int cb = *(int *)item;
-                if (cb != 0)
-                    do { AddNameTableEntry126620(cb, (int)arg0, (int)&data_0013FEB8, (int)cur); } while (0);
+                (*(void ***)(arg0 + 8))[i] = (InitAnimCamObject118478(__builtin_new(0x60), id, 0, 0));
+                if (!(*(u16 *)(((char *)(*(void ***)(arg0 + 8))[i]) + 0x4A) & 0x40))
+                {
+                    count = *(int *)item;
+                    if (count)
+                        do { AddNameTableEntry126620(count, (int)arg0, (int)&data_0013FEB8, (int)((char *)(*(void ***)(arg0 + 8))[i])); } while (0);
+                }
+                else
+                {
+                    do {
+                        if (0 != ((char *)(*(void ***)(arg0 + 8))[i]))
+                            Destroy1190B8((UnkObj1190B8 *)((char *)(*(void ***)(8 + arg0))[i]), 3);
+                    } while (0);
+                    do { (*(void ***)(arg0 + 8))[i] = 0; } while (0);
+                }
             }
             else
             {
-                if (cur != 0)
-                    Destroy1190B8((UnkObj1190B8 *)cur, 3);
-                do { (*(void ***)(arg0 + 8))[i] = 0; } while (0);
+                (*(void ***)(arg0 + 8))[i] = 0;
             }
+            break;
         }
-        else
-        {
-            (*(void ***)(arg0 + 8))[i] = 0;
-        }
+        i++;
     }
     MemFree1BD978(tmp);
     return arg0;
@@ -609,25 +616,27 @@ extern int data_0025E5D4;
 extern f32 data_0025E5D8;
 int func_0013EED8(void *arg0, f32 fparg0)
 {
-    int ret = 0;
+    char *elem;
+    int step;
+    s16 ret = 0;
     switch (data_0025E5C0)
     {
     case 0:
-        data_0025E5C8 = -1;
-        data_0025E5CC = 0;
-        data_0025E5D0 = 0;
         data_0025E5D4 = 0;
+        data_0025E5CC = data_0025E5D0 = 0;
+        data_0025E5C8 = -1;
         data_0025E5D8 = 0.0f;
         data_0025E5C4 = (int)ArrayCreate1BB0E0(4);
         HashTableForEachGlobal1418B8(Action1BB250);
         SortArray1BB3E0__12UnkObj1BB3E0i((void *)data_0025E5C4, (int)ActionStrcmp13FA30);
-        data_0025E5C0++;
+        data_0025E5C0 += 1;
         return ret;
     case 1:
         {
             char *v0 = *(char **)((char *)arg0 + 0xC);
             int s2 = *(int *)(v0 + 0x20);
             int s3 = *(int *)(v0 + 0x1C);
+            { int gone = 0; do { } while (gone); }
             if (*(int *)(v0 + 0x18) & 0x50000000)
                 data_0025E5D8 += fparg0;
             else
@@ -637,46 +646,47 @@ int func_0013EED8(void *arg0, f32 fparg0)
                 ret = 1;
                 s3 |= 0x200000;
             }
-            if (data_0025E5D0 != 0)
+            if (data_0025E5D0)
             {
                 if (s3 & 0x80000)
                     data_0025E5D0 = 0;
-                if (s3 < 0)
+                if (!(0 <= s3))
                 {
-                    int t = data_0025E5D4 - 1;
-                    data_0025E5D4 = (t <= -1) ? 0 : t;
+                    data_0025E5D4 = ((data_0025E5D4 - 1) < 0) ? 0 : (data_0025E5D4 - 1);
                 }
-                if (s3 & 0x20000000)
+                if (0x20000000 & s3)
                 {
-                    int t = data_0025E5D4 + 1;
-                    data_0025E5D4 = (t < 2) ? t : 1;
+                    data_0025E5D4 = (!((data_0025E5D4 + 1) > 1)) ? (data_0025E5D4 + 1) : 1;
                 }
-                int dir = (s2 & 0x40000000) ? 1 : (!(s2 & 0x10000000) ? 0 : -1);
-                if (dir != 0)
+                __typeof__((!(s2 & 0x10000000) ? 0 : -1)) tmp1 = (!(0x10000000 & s2) ? 0 : -1);
+                if (s2 & 0x40000000)
+                    s2 = 1;
+                else
+                    s2 = tmp1;
+                if (s2)
                 {
-                    char *elem = *(char **)ArrayGetElement1BB098__FPvi((void *)data_0025E5C4, data_0025E5CC);
+                    elem = *(char **)ArrayGetElement1BB098__FPvi((void *)data_0025E5C4, data_0025E5CC);
                     switch (data_0025E5D4)
                     {
                     case 0:
-                        *(u16 *)(elem + 0xC) += FloatToInt(data_0025E5D8 * 40.0f + 0.5f) * dir;
+                        *(u16 *)(elem + 0xC) += FloatToInt(data_0025E5D8 * 40.0f + 0.5f) * s2;
                         break;
                     case 1:
-                        *(u16 *)(elem + 0xE) += FloatToInt(data_0025E5D8 * 10.0f + 1.0f) * dir;
+                        *(u16 *)(0xE + elem) = *(u16 *)(elem + 0xE) + (FloatToInt(10.0f * data_0025E5D8 + 1.0f) * s2);
                         break;
                     }
                 }
             }
             else
             {
-                int step = FloatToInt(data_0025E5D8 * 5.0f + 1.0f);
-                if (s2 & 0x10000000)
+                step = FloatToInt(data_0025E5D8 * 5.0f + 1.0f);
+                if (0x10000000 & s2)
                     data_0025E5CC = (data_0025E5CC + step) % ((DynArray1BB0D0 *)data_0025E5C4)->GetCount();
                 if (s2 & 0x40000000)
                 {
-                    int cnt = ((DynArray1BB0D0 *)data_0025E5C4)->GetCount();
-                    data_0025E5CC = (data_0025E5CC + cnt - step) % ((DynArray1BB0D0 *)data_0025E5C4)->GetCount();
+                    data_0025E5CC = (data_0025E5CC + (((DynArray1BB0D0 *)data_0025E5C4)->GetCount()) - step) % ((DynArray1BB0D0 *)data_0025E5C4)->GetCount();
                 }
-                if (s3 & 0x80000)
+                if (0x80000 & s3)
                     data_0025E5D0 = 1;
             }
             if (s3 & 0x200000)
@@ -687,9 +697,10 @@ int func_0013EED8(void *arg0, f32 fparg0)
                     data_0025E5C8 = -1;
                 }
             }
-            if (s3 & 0x40000)
+            if (0x40000 & s3)
             {
-                void *elem = *(void **)ArrayGetElement1BB098__FPvi((void *)data_0025E5C4, data_0025E5CC);
+                void *elem;
+                elem = *(void **)ArrayGetElement1BB098__FPvi((void *)data_0025E5C4, data_0025E5CC);
                 if (data_0025E5C8 != -1)
                 {
                     func_00143758(data_0025E5C8);

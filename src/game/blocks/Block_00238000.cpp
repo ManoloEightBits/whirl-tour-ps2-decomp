@@ -287,6 +287,7 @@ u32 isnan(s64 arg0)
 {
     int hi = arg0 >> 0x20;
     int lo = (int)arg0;
+    do { } while (0);
     return (u32)(0x7FF00000 - ((hi & 0x7FFFFFFF) | ((u32)(lo | -lo) >> 0x1F))) >> 0x1F;
 }
 #endif
@@ -295,10 +296,15 @@ u32 isnan(s64 arg0)
 // 0x00238EC8: 17 of 18 words differ
 int isinf(s64 arg0)
 {
-    int hi = arg0 >> 0x20;
-    int lo = (int)arg0;
-    int t = 0x7FF00000 - ((hi & 0x7FFFFFFF) | ((u32)(lo | -lo) >> 0x1F));
-    return 1 - ((u32)(t | -t) >> 0x1F);
+    int lo;
+    __typeof__(arg0) tmp1 = arg0;
+    do { } while (0);
+    lo = (int)tmp1;
+    int hi = tmp1 >> 0x20;
+    __typeof__(hi) tmp2 = hi;
+    while (1) { break; }
+    hi = 0x7FF00000 - ((hi & 0x7FFFFFFF) | ((u32)(lo | -lo) >> 0x1F));
+    return 1 - ((u32)(tmp2 | -hi) >> 0x1F);
 }
 #endif
 
@@ -698,25 +704,26 @@ long func_00239E20()
 // 0x0023AAA8: 35 of 35 words differ
 long func_0023AAA8(long arg0)
 {
-    long exp = ((u64)(arg0 * 2) >> 0x35) - 0x433;
-    if (exp < -0x35)
-        return 0;
-    if (exp >= 0xD)
-        return 0x270F;
-    u64 mant = ((u64)(arg0 << 0xC) >> 0xC) | (1ULL << 0x34);
+    long exp;
+    exp = ((u64)(2 * arg0) >> 0x35) - 0x433;
     u64 res;
-    if (exp < 0)
-    {
-        u64 t = mant >> (int)(-exp - 2);
-        if ((t & 3) == 3)
-            res = (t >> 2) + 1;
+    do {
+        if (exp < -0x35)
+            return 0;
+        if (exp >= 0xD)
+            return 0x270F;
+        u64 mant = ((u64)(arg0 << 0xC) >> 0xC) | (1ULL << 0x34);
+        if (exp < 0)
+        {
+            __typeof__(mant) tmp1 = mant;
+            mant = mant >> (int)(-exp - 2);
+            res = ((mant & 3) == 3) ? 1 + (mant >> 2) : tmp1 >> 2;
+        }
         else
-            res = t >> 2;
-    }
-    else
-    {
-        res = mant << (int)exp;
-    }
+        {
+            res = mant << (int)exp;
+        }
+    } while (0);
     return (int)res;
 }
 #endif
@@ -1195,29 +1202,37 @@ UnkBigint238038 *BigMulAddSmall237F20(int reent, UnkBigint238038 *b, int m, int 
 // 77/95 diffs: register allocation ($s7 vs $s6) and shift loop scheduling
 UnkBigint238038 *func_00238630(int reent, UnkBigint238038 *b, int k)
 {
-    int n1 = k >> 5;
-    int n = b->mSign10;
-    int m = n1 + n + 1;
-    int k1 = *(int *)((char *)b + 4);
-    int maxwds = *(int *)((char *)b + 8);
-    if (maxwds < m)
+    u32 *xe;
+    int m = (k >> 5) + (b->mSign10) + 1;
+    __typeof__(*(int *)((char *)b + 4)) tmp1 = *(int *)((char *)b + 4);
+    UnkBigint238038 *b1;
+    __typeof__(*(int *)((char *)b + 8)) tmp2 = *(int *)((char *)b + 8);
+    int k1 = tmp1;
+    if ((tmp2) < m)
     {
         do
         {
-            maxwds <<= 1;
-            k1++;
-        } while (maxwds < m);
+            k1 += (1);
+            (tmp2) <<= 1;
+        } while (!((tmp2) >= m));
     }
-    UnkBigint238038 *b1 = func_00237E48(reent, k1);
+    b1 = func_00237E48(reent, k1);
     u32 *x1 = (u32 *)&b1->mWds14;
-    for (int i = n1; i > 0; i--)
+    do {
+        k1 = (k >> 5);
+    } while (0);
+    while (!(k1 < 1))
     {
         *x1++ = 0;
+        k1--;
     }
-    u32 *x = (u32 *)&b->mWds14;
-    u32 *xe = x + n;
-    int s = k & 0x1F;
-    if (s != 0)
+    u32 *x;
+    x = (u32 *)&b->mWds14;
+    xe = (b->mSign10) + x;
+    s32 s;
+    s = 0x1F & k;
+    __typeof__(m) tmp3 = m;
+    if (s)
     {
         u32 z = 0;
         do
@@ -1226,15 +1241,19 @@ UnkBigint238038 *func_00238630(int reent, UnkBigint238038 *b, int k)
             z = *x++ >> (32 - s);
         } while (x < xe);
         *x1 = z;
-        b1->mSign10 = (z != 0) ? m : m - 1;
+        b1->mSign10 = (z) ? tmp3 : tmp3 - 1;
     }
     else
     {
+        do {
+            do {
+                b1->mSign10 = tmp3 - 1;
+            } while (0);
+        } while (0);
         do
         {
             *x1++ = *x++;
         } while (x < xe);
-        b1->mSign10 = m - 1;
     }
     PushFreeBlock237EF0((UnkPool237EF0 *)reent, (UnkLink237EF0 *)b);
     return b1;
@@ -1251,30 +1270,31 @@ void *func_00239418(int reent, int n, int size)
     void *p = malloc_r__FP8UnkReenti(reent, n * size);
     if (p != 0)
     {
-        u32 sz = (*(u32 *)((char *)p - 4) & ~3U) - 4;
+        u32 sz;
+        sz = (*(u32 *)((char *)p - 4) & ~3U) - 4;
         if (sz <= 0x24)
         {
             u32 *q = (u32 *)p;
-            if (sz >= 0x14)
+            if (0x14 <= sz)
             {
+                __typeof__(q) tmp1 = q;
                 q[0] = 0;
                 q[1] = 0;
                 q += 2;
                 if (sz >= 0x1C)
                 {
-                    q[0] = 0;
-                    q[1] = 0;
-                    q += 2;
+                    tmp1[1] = q[0] = 0;
+                    q = q + (2);
                     if (sz >= 0x24)
                     {
                         q[0] = 0;
-                        q[1] = 0;
                         q += 2;
+                        q[1] = 0;
                     }
                 }
             }
-            q[0] = 0;
             q[1] = 0;
+            q[0] = 0;
             q[2] = 0;
         }
         else
@@ -1292,9 +1312,10 @@ int func_002387A8(void *, void *);
 
 void *func_00238810(int arg0, char *arg1, char *arg2)
 {
-    int s0 = func_002387A8(arg1, arg2);
+    int lo;
     char *a7;
-    if (s0 == 0)
+    int s0 = func_002387A8(arg1, arg2);
+    if (!s0)
     {
         a7 = (char *)func_00237E48(arg0, 0);
         *(int *)(a7 + 0x14) = 0;
@@ -1313,35 +1334,35 @@ void *func_00238810(int arg0, char *arg1, char *arg2)
         s0 = 0;
     }
     a7 = (char *)func_00237E48(arg0, *(int *)(arg1 + 4));
-    u32 *a4 = (u32 *)(arg1 + 0x14);
+    u32 *a4 = (u32 *)(0x14 + arg1);
     *(int *)(a7 + 0xC) = s0;
-    u32 *a5 = (u32 *)(arg2 + 0x14);
     u32 *a3 = (u32 *)(a7 + 0x14);
-    int borrow = 0;
+    u32 *a5 = (u32 *)(arg2 + 0x14);
     int t0 = *(int *)(arg1 + 0x10);
-    u32 *t1 = a4 + t0;
+    int borrow = 0;
+    u32 *t1 = t0 + a4;
     u32 *a2 = a5 + *(int *)(arg2 + 0x10);
     do
     {
-        u32 w1 = *a4++;
+        __typeof__((*a4++)) tmp1 = (*a4++);
         u32 w2 = *a5++;
-        int lo = ((w1 & 0xFFFF) - (w2 & 0xFFFF)) + borrow;
+        int lo = ((tmp1 & 0xFFFF) - (w2 & 0xFFFF)) + borrow;
         ((u16 *)a3)[0] = lo;
         borrow = lo >> 16;
-        int hi = ((w1 >> 16) - (w2 >> 16)) + borrow;
-        ((u16 *)a3)[1] = hi;
-        borrow = hi >> 16;
-        a3++;
+        lo = ((tmp1 >> 16) - (w2 >> 16)) + borrow;
+        ((u16 *)a3)[1] = lo;
+        borrow = lo >> 16;
+        a3 += 1;
     } while (a5 < a2);
     while (a4 < t1)
     {
-        u32 w1 = *a4++;
-        int lo = (w1 & 0xFFFF) + borrow;
+        u32 tmp1 = *a4++;
+        lo = (tmp1 & 0xFFFF) + borrow;
         ((u16 *)a3)[0] = lo;
         borrow = lo >> 16;
-        int hi = (w1 >> 16) + borrow;
-        ((u16 *)a3)[1] = hi;
-        borrow = hi >> 16;
+        lo = borrow + (tmp1 >> 16);
+        ((u16 *)a3)[1] = lo;
+        borrow = lo >> 16;
         a3++;
     }
     while (*--a3 == 0)
@@ -1648,23 +1669,25 @@ extern char data_002B4E40[];
 // 0x0023A8C8: still differs from the game.
 int func_0023A8C8()
 {
+    int *tty;
     FlushCache(0);
-    int *tty = (int *)&data_002B4E10;
-    tty[0] = func_00240F18(0x210, tty, data_0023A510);
-    if (tty[0] < 0)
+    tty = (int *)&data_002B4E10;
+    ((int *)&data_002B4E10)[0] = func_00240F18(0x210, tty, data_0023A510);
+    char *p;
+    tty[1] = tty[3] = 0;
+    if (0 > tty[0])
         return 0;
-    tty[3] = 0;
-    char *p = (char *)((u32)data_002B4E40 | 0x20000000);
-    tty[1] = 0;
     tty[2] = 0;
     tty[5] = (u32)data_002B4F80 | 0x20000000;
-    tty[4] = (int)p;
+    p = (char *)((u32)data_002B4E40 | 0x20000000);
+    __typeof__(tty) tmp2 = tty;
+    tmp2[4] = (int)p;
+    __typeof__(p) tmp1 = p;
     *(s16 *)(p + 4) = 0x210;
-    *(s8 *)(p + 6) = 0x45;
-    *(s8 *)(p + 7) = 0x48;
-    *(int *)(p + 8) = 0;
-    *(s16 *)(p + 2) = 0;
-    tty[6] = func_0023A468(0x100, 0x45, 0x210);
+    *(s8 *)(7 + tmp1) = 0x48;
+    *(s8 *)(6 + p) = 0x45;
+    *(int *)(p + 8) = *(s16 *)(2 + p) = 0;
+    tmp2[6] = func_0023A468(0x100, 0x45, 0x210);
     return 1;
 }
 #endif
@@ -1697,13 +1720,21 @@ extern "C" void func_00240FB8(int);
 // 0x0023A6A8: still differs from the game.
 int func_0023A6A8(const char *arg0, int arg1)
 {
-    int count = 0;
+    const char *src;
+    int count;
+    count = 0;
     int rem = arg1;
-    int len = 0;
-    const char *src = arg0;
+    src = arg0;
     int *tty = (int *)&data_002B4E10;
-    if (tty[3] != 0)
-        return -1;
+    int len = 0;
+    {
+        int gone = 0;
+        do
+        {
+            if (tty[3] != 0)
+                return -1;
+        } while (gone);
+    }
     DIntr();
     char *pkt = (char *)((u32)data_002B4E40 | 0x20000000);
     tty[3] = 1;
@@ -1719,20 +1750,22 @@ int func_0023A6A8(const char *arg0, int arg1)
                 break;
         }
         *dst++ = (u8)*src++;
-        len++;
         count++;
+        len = len + (1);
         if (len >= 0x100)
             break;
     }
-    tty[1] = len + 0xC;
-    *(s16 *)pkt = (s16)tty[1];
-    if (func_00240F88(tty[0], pkt[7], pkt, 0xA, -1) < 0)
+    __typeof__(tty[1]) tmp1 = tty[1];
+    *(s16 *)pkt = (s16)tmp1;
+    do { } while (0);
+    if (func_00240F88(((int *)&data_002B4E10)[0], pkt[7], pkt, 0xA, -1) < 0)
     {
         tty[3] = 0;
         EIntr();
         return -1;
     }
-    while (tty[3] != 0)
+    tty[1] = 0xC + len;
+    while (((int *)&data_002B4E10)[3] != 0)
         func_00240FB8(tty[0]);
     EIntr();
     return count;
@@ -1743,23 +1776,28 @@ int func_0023A6A8(const char *arg0, int arg1)
 // 0x0023B970: 64/81 diffs (slot check delay slot / store order).
 int sceSifBindRpc(void *arg0, int arg1, int arg2)
 {
-    int *p = (int *)arg0;
-    p[4] = 0;
-    p[9] = 0;
+    int *p;
+    int sema;
+    p = (int *)arg0;
+    __typeof__(arg2) tmp3 = arg2;
+    p[9] = p[4] = 0;
     UnkSlot23B718 *slot = (UnkSlot23B718 *)AllocRpcPacket23B4C8((UnkPool23B4C8 *)&data_002B6940);
-    if (slot != 0)
+    if (0 != slot)
     {
+        __typeof__(slot->mField18) tmp1 = slot->mField18;
+        for (int gone = 0; gone; gone = 0) ;
+        p[1] = tmp1;
+        __typeof__(arg1) tmp2 = arg1;
         p[0] = (int)slot;
-        p[1] = slot->mField18;
-        slot->mArg20 = arg1;
+        slot->mArg20 = tmp2;
         slot->mSelf14 = slot;
         slot->mArg1C = arg0;
-        if ((arg2 & 1) == 0)
+        if ((tmp3 & 1) == 0)
         {
             int sp[8];
             sp[2] = 0;
             sp[1] = 1;
-            int sema = CreateSema(sp);
+            sema = CreateSema(sp);
             p[2] = sema;
             if (sema < 0)
             {

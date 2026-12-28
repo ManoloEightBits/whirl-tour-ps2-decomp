@@ -253,17 +253,26 @@ void AI_Vehicle::VirtSlot3()
 
     Vec3f *e0 = &mFieldE0;
     Vec3f *pos = (Vec3f *)GetMatrix();
-    do { mFieldE0.x = pos->x; } while (0);
     e0->y = pos->y;
-    e0->z = pos->z;
-    GetObjectTransformNow1F3F30__FiPvT1(mFieldF0, &sp10, &sp0);
-    sp20.x = sp0.x;
-    sp20.y = sp0.y;
-    sp20.z = sp0.z;
-    sp30.x = sp10.x;
-    sp30.y = sp10.y;
-    sp30.z = sp10.z;
-    sp30.w = -sp10.w;
+    do { mFieldE0.x = pos->x; } while (0);
+    while (1)
+    {
+        while (1)
+        {
+            e0->z = pos->z;
+            GetObjectTransformNow1F3F30__FiPvT1(mFieldF0, &sp10, &sp0);
+            sp20.x = sp0.x;
+            __typeof__(sp0.y) tmp1 = sp0.y;
+            sp20.y = tmp1;
+            sp20.z = sp0.z;
+            break;
+        }
+        sp30.x = sp10.x;
+        sp30.y = sp10.y;
+        sp30.z = sp10.z;
+        sp30.w = -sp10.w;
+        break;
+    }
     do { Mat4x4FromQuat1B3BE8__FPvii(&mMatrixA0, &sp30, &sp20); } while (0);
     if (*(int *)((char *)mParams11C + 0x40) != 0)
     {
@@ -271,12 +280,12 @@ void AI_Vehicle::VirtSlot3()
         do
         {
             Mat4x4f *m = *(Mat4x4f **)((char *)this + 0x114 + i * 4);
-            if (m != 0)
+            if (m)
             {
                 Mat4x4Mul1B3EC8(m + 1, m, &mMatrixA0);
             }
             i++;
-        } while (i < 2 && *(int *)((char *)mParams11C + 0x40 + i * 4) != 0);
+        } while (i < 2 && *(int *)((char *)mParams11C + (i << 2) + 0x40) != 0);
     }
 }
 #endif

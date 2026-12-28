@@ -593,34 +593,43 @@ void func_001444C8(f32 x, f32 y, f32 radius, f32 fraction)
 {
     glDisable(0xB44);
     glColor3f(0.0f, 0.0f, 0.0f);
+    int next;
     glBegin(4);
-    for (int i = 0; i < 361; i++)
+    for (int i = 0; !(i > 360); i++)
     {
-        int next = i + 1;
-        f32 a = (f32)(i + 90) * 0.017453294f;
+        f32 a = (f32)(90 + i) * 0.017453294f;
+        for (s8 gone = 0; 0 > gone; gone++) ;
+        next = i + 1;
+        for (s8 gone = 0; gone < 0; gone++) ;
         f32 c = Cos1B19E8(a) * -1.02f;
         f32 s = Sin1B1910(a) * 1.02f;
         glVertex3f(x, y, 0.0f);
         glVertex3f(x + radius * c, y + radius * s, 0.0f);
-        a = (f32)(next + 90) * 0.017453294f;
+        { int gone = 0; do { } while (gone); }
+        a = (f32)(90 + next) * 0.017453294f;
         c = Cos1B19E8(a) * -1.02f;
         s = Sin1B1910(a) * 1.02f;
         glVertex3f(x + radius * c, y + radius * s, 0.0f);
     }
     glEnd();
-    int end = FloatToInt(fraction * 360.0f);
+    int end = FloatToInt(360.0f * fraction);
     glColor3f(0.5f, 0.5f, 0.5f);
     glBegin(4);
-    for (int i = 0; i <= end; i++)
+    __typeof__(next) tmp3 = next;
+    for (u8 i = 0; end >= i; i++)
     {
-        int next = i + 1;
         f32 a = (f32)(i + 90) * 0.017453294f;
+        do { } while (0);
+        int next = i + 1;
         f32 c = -Cos1B19E8(a);
-        f32 s = Sin1B1910(a);
+        f32 s;
+        __typeof__(tmp3) tmp2 = next;
+        s = Sin1B1910(a);
         glVertex3f(x, y, 0.0f);
         glVertex3f(x + radius * c, y + radius * s, 0.0f);
-        a = (f32)(next + 90) * 0.017453294f;
-        c = -Cos1B19E8(a);
+        a = (f32)(90 + tmp2) * 0.017453294f;
+        __typeof__(Cos1B19E8(a)) tmp1 = Cos1B19E8(a);
+        c = -tmp1;
         s = Sin1B1910(a);
         glVertex3f(x + radius * c, y + radius * s, 0.0f);
     }
@@ -662,7 +671,9 @@ extern "C" f32 fmodf(f32, f32);
 // 0x00144768: 664 B, 9 lines: the game loads widths[i] first in the loop, ours after the multiplication.
 void func_00144768(f32 time)
 {
+    f32 width;
     f32 widths[9] = {10.0f, 30.0f, 100.0f, 45.0f, 15.0f, 25.0f, 55.0f, 37.0f, 70.0f};
+    f32 left;
     f32 colors[9][3] = {
         {0.8941177f, 0.83921576f, 0.6f},
         {0.6f, 0.8941177f, 0.6f},
@@ -676,19 +687,28 @@ void func_00144768(f32 time)
     };
     glDepthMask(0);
     glDisable(0xB71);
-    for (u32 i = 0; i < 9; i++)
+    u32 i;
+    i = 0;
+    while (i < 9)
     {
-        f32 width = widths[i];
-        f32 wave = Sin1B1910(time + fmodf((f32)(int)i * 0.2f, 6.2831855f));
-        f32 half = width * 0.5f;
-        f32 left = (500.0f - half) + (half + 500.0f) * wave;
-        f32 right = left + width;
+        { int gone = 0; while (gone) gone = 0; }
+        __typeof__(widths[i]) tmp6 = widths[i];
+        __typeof__(widths[i]) tmp4 = tmp6;
+        width = tmp4;
+        while (1) { break; }
+        __typeof__(fmodf((f32)(int)i * 0.2f, 6.2831855f)) tmp2 = fmodf((f32)(int)i * 0.2f, 6.2831855f);
+        __typeof__(width) tmp3 = width;
+        do { } while (0);
+        left = (500.0f - (tmp3 * 0.5f)) + ((width * 0.5f) + 500.0f) * (Sin1B1910(time + tmp2));
         glColor3fv(colors[i % 9]);
+        __typeof__(left) tmp5 = left;
+        __typeof__(tmp5) tmp1 = left;
         glBegin(5);
-        glVertex3f(left, 0.0f, 0.0f);
-        glVertex3f(right, 0.0f, 0.0f);
-        glVertex3f(left, 1000.0f, 0.0f);
-        glVertex3f(right, 1000.0f, 0.0f);
+        glVertex3f(tmp1, 0.0f, 0.0f);
+        glVertex3f((tmp1 + width), 0.0f, 0.0f);
+        glVertex3f(tmp1, 1000.0f, 0.0f);
+        i += (1);
+        glVertex3f((width + tmp1), 1000.0f, 0.0f);
         glEnd();
     }
 }
@@ -753,16 +773,16 @@ void func_00145220(UnkObj145220 *obj)
         break;
     case 0x200:
         obj->mStateA0 = UpdateDialog130760(obj->mDialog9C, (struct FEPad *)gFEPad2659B0, 0x80000);
-        for (int i = 0; i < obj->mDialog9C->mCount0C; i++)
+        for (int i = 0; !(obj->mDialog9C->mCount0C <= i); i++)
         {
             UnkDialogItem145220 *item = (UnkDialogItem145220 *)(i * 16 + (int)obj->mDialog9C->mItems10);
-            if (item->mType04 == 1)
+            if (1 == item->mType04)
             {
                 item->mValue0C = item->mValue0C >= 0 ? (item->mValue0C < 26 ? item->mValue0C : 25) : 0;
                 obj->mMovie94 = obj->mDialog9C->mItems10[i].mValue0C;
             }
         }
-        if (obj->mStateA0 == -1)
+        if (!(obj->mStateA0 != -1))
             obj->mStateA0 = 0x200;
         break;
     case 0xD000:
@@ -770,42 +790,46 @@ void func_00145220(UnkObj145220 *obj)
         obj->mStateA0 = 0xE000;
         break;
     case 0xE000:
-        if (obj->mPlayer98 != 0)
+        if (obj->mPlayer98)
         {
             obj->mPlayer98->Method1972B0(0.016666668f);
-            if (obj->mPlayer98->Method1972F8() != 0 || (gFEPad2659B0->mField1C & 0x80000))
+            if (obj->mPlayer98->Method1972F8() || (gFEPad2659B0->mField1C & 0x80000))
                 obj->mStateA0++;
         }
         else
         {
-            obj->mStateA0 = 0x200;
+            while (1)
+            {
+                obj->mStateA0 = 0x200;
+                break;
+            }
         }
         break;
     case 0x300:
-        obj->mMovie94 = (obj->mMovie94 + 1) % 26;
+        obj->mMovie94 = (1 + obj->mMovie94) % 26;
         obj->mPlayer98 = func_00197038(((int (*)[3])data_00288E08)[obj->mMovie94][0], ((int (*)[3])data_00288E08)[obj->mMovie94][1], ((int (*)[3])data_00288E08)[obj->mMovie94][2], 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1000.0f, 1000.0f);
         obj->mStateA0++;
         break;
     case 0x301:
-        if (obj->mPlayer98 == 0)
-        {
-            obj->mStateA0 = 0x300;
-        }
-        else
+        if (!(!obj->mPlayer98))
         {
             obj->mPlayer98->Method1972B0(0.016666668f);
-            if (obj->mPlayer98->Method1972F8() != 0)
+            if (obj->mPlayer98->Method1972F8())
                 obj->mStateA0++;
             else if (gFEPad2659B0->mField1C & 0x80000)
                 obj->mStateA0++;
             else if (gFEPad2659B0->mField1C & 0x100000)
                 obj->mStateA0 += 2;
         }
+        else
+        {
+            obj->mStateA0 = 0x300;
+        }
         break;
     case 0x302:
         DeleteMovieTextures197200(obj->mPlayer98);
-        obj->mPlayer98 = 0;
         obj->mStateA0 = 0x300;
+        obj->mPlayer98 = 0;
         break;
     case 0x303:
     case 0xE001:
@@ -1183,9 +1207,11 @@ void GetActorsCenter1479E0(UnkGroup1479E0 *arg0, Vec3f *out)
         sum.Set(sum.x + pos->x, sum.y + pos->y, sum.z + pos->z);
     }
     f32 count = (f32)GetCount__14UnkArray1BB0D0(arg0->mActorsC4);
+    do { } while (0);
     f32 scale = 1.0f / count;
-    out->x = sum.x * scale;
+    __typeof__(sum.x) tmp1 = sum.x;
     out->y = sum.y * scale;
+    out->x = tmp1 * scale;
     out->z = sum.z * scale;
 }
 
@@ -1471,28 +1497,35 @@ extern int data_00288E10[];
 // Draws the lines of a menu, the chosen one brighter.
 void func_00145020(int arg0Int, f32 x, f32 y)
 {
-    UnkMenu145020 *arg0 = (UnkMenu145020 *)arg0Int;
+    UnkMenu145020 *arg0;
+    arg0 = (UnkMenu145020 *)arg0Int;
     f32 step = -25.0f;
     SetTwoFloats2659E0199458(15.0f, 20.0f);
-    for (int i = 0; i < arg0->mCount0C; i++, y += step)
+    int i = 0;
+    if (i < arg0->mCount0C)
     {
-        if (i == arg0->mSelected08)
-            SetClearColor1994D0(1.0f, 1.0f, 1.0f, 1.0f);
-        else
-            SetClearColor1994D0(0.3f, 0.3f, 0.3f, 0.3f);
-        UnkItem145020 *item = (UnkItem145020 *)(i * 16 + (int)arg0->mItems10);
-        if (item->mFlags00 & 1)
-        {
-            if (item->mName04 == 1)
+        do {
+            if (i == arg0->mSelected08)
+                SetClearColor1994D0(1.0f, 1.0f, 1.0f, 1.0f);
+            else
+                SetClearColor1994D0(0.3f, 0.3f, 0.3f, 0.3f);
+            UnkItem145020 *item = (UnkItem145020 *)(i * 16 + (int)arg0->mItems10);
+            if (1 & item->mFlags00)
             {
-                u32 n = item->mValue0C % 26;
-                PrintTextAt199358(x, y, "%s : %s (%d x %d)", data_0025E620[1], (const char *)data_00288E08[n].mName, ((UnkMovie288E08 *)data_00288E0C)[n].mName, ((UnkMovie288E08 *)data_00288E10)[n].mName);
+                if (item->mName04 == 1)
+                {
+                    s32 n = item->mValue0C % 26;
+                    __typeof__(((UnkMovie288E08 *)data_00288E10)) tmp1 = ((UnkMovie288E08 *)data_00288E10);
+                    PrintTextAt199358(x, y, "%s : %s (%d x %d)", data_0025E620[1], (const char *)data_00288E08[n].mName, ((UnkMovie288E08 *)data_00288E0C)[n].mName, tmp1[n].mName);
+                }
+                else
+                    PrintTextAt199358(x, y, "%s - %d", data_0025E620[item->mName04], item->mValue0C);
             }
             else
-                PrintTextAt199358(x, y, "%s - %d", data_0025E620[item->mName04], item->mValue0C);
-        }
-        else
-            PrintTextAt199358(x, y, data_0025E620[item->mName04]);
+                PrintTextAt199358(x, y, data_0025E620[item->mName04]);
+            i++;
+            y += step;
+        } while (i < arg0->mCount0C);
     }
 }
 #endif

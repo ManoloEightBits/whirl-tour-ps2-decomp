@@ -508,24 +508,32 @@ void InitFlock163918(UnkObj163918 *arg0, FlockDef161F38 *arg1);
 UnkObj1621F8 *func_001621F8(UnkObj1621F8 *arg0, Vec3f *arg1, Vec3f *arg2, FlockDef161F38 *arg3)
 {
     arg0->mField08.x = arg1->x;
+    __typeof__(arg1->z) tmp4 = arg1->z;
+    __typeof__(arg1->z) tmp2 = tmp4;
+    arg0->mField08.z = tmp2;
     arg0->mField08.y = arg1->y;
-    arg0->mField08.z = arg1->z;
     arg0->mField14.x = arg2->x;
     arg0->mField14.y = arg2->y;
-    arg0->mField14.z = arg2->z;
+    __typeof__(arg2) tmp3 = arg2;
     Vec3f center;
-    center.x = (arg0->mField08.x + arg0->mField14.x) * 0.5f;
-    center.y = (arg0->mField08.y + arg0->mField14.y) * 0.5f;
-    center.z = (arg0->mField08.z + arg0->mField14.z) * 0.5f;
-    Mat4x4Identity1B38D0(arg0->mSub20);
     arg0->mField5C = 1.0f;
-    arg0->mPos50.x = center.x;
-    arg0->mPos50.y = center.y;
+    do {
+        center.x = (arg0->mField08.x + arg0->mField14.x) * 0.5f;
+        center.y = 0.5f * (arg0->mField08.y + arg0->mField14.y);
+        center.z = 0.5f * (arg0->mField08.z + arg0->mField14.z);
+        Mat4x4Identity1B38D0(arg0->mSub20);
+        arg0->mPos50.x = center.x;
+    } while (0);
+    arg0->mField14.z = tmp3->z;
     arg0->mPos50.z = center.z;
+    do {
+        arg0->mPos50.y = center.y;
+    } while (0);
     InitFlock163918((UnkObj163918 *)arg0, arg3);
     arg0->mField8C = 1;
+    __typeof__(arg0) tmp1 = arg0;
     arg0->mField90 = 0x80000000U;
-    arg0->mField78 = 0;
+    tmp1->mField78 = 0;
     return arg0;
 }
 #endif
@@ -548,10 +556,7 @@ UnkObj1621F8 *func_001622F8(UnkObj1621F8 *arg0, UnkArg1622F8 *arg1, FlockDef161F
     Mat4x4FromQuat1B3BE8(arg0->mSub20, &arg1->mField24, &arg1->mField18);
     InitFlock163918((UnkObj163918 *)arg0, arg2);
     arg0->mField8C = 1;
-    if (func_001B0D08(arg1) != 0)
-        arg0->mField90 = func_001B0D08(arg1);
-    else
-        arg0->mField90 = 0x80000000U;
+    arg0->mField90 = (func_001B0D08(arg1)) ? func_001B0D08(arg1) : 0x80000000U;
     arg0->mField78 = new FESub08(arg1->mField00, 0, 0);
     SetTrack5TimeToOne1306E8(arg0->mField78);
     AddNameTableEntry126620(arg1->mField00, arg0, func_00163A08, 0);
@@ -738,34 +743,38 @@ extern "C" void func_001617F8(UnkObj1618D0 *arg0, f32 fparg0)
 // 92/94 diffs: register allocation & cross-product scheduling
 void func_00160ED8(int arg0, Vec3f *arg1)
 {
-    Vec3f sp0;
-    Vec3f sp10;
     u8 *s0 = (u8 *)(arg0 + 0x50);
+    Vec3f sp0;
+    Vec3f *v0;
     MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(s0, arg1, &sp0);
+    Vec3f sp10;
     sp0.y = 0.0f;
-    f32 len = sqrtf(sp0.x * sp0.x + sp0.z * sp0.z);
-    if (len > 0.00001f)
+    __typeof__(sp0.y) tmp1 = sp0.y;
+    if (!((sqrtf(sp0.x * sp0.x + sp0.z * sp0.z)) <= 0.00001f))
     {
-        f32 inv = 1.0f / len;
-        sp0.z *= inv;
+        f32 inv = 1.0f / (sqrtf(sp0.x * sp0.x + sp0.z * sp0.z));
         sp0.x *= inv;
+        sp0.z *= ((inv));
     }
-    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(s0, &sp0, arg0 + 0x70);
-    Vec3f *v0 = (Vec3f *)(arg0 + 0x60);
     Vec3f *s1 = (Vec3f *)(arg0 + 0x70);
-    sp10.x = v0->y * s1->z - v0->z * s1->y;
-    sp10.y = v0->z * s1->x - v0->x * s1->z;
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(s0, &sp0, arg0 + 0x70);
+    do {
+        v0 = (Vec3f *)(0x60 + arg0);
+    } while (0);
     sp10.z = v0->x * s1->y - v0->y * s1->x;
+    sp10.y = v0->z * s1->x - v0->x * s1->z;
+    sp10.x = ((Vec3f *)(arg0 + 0x60))->y * s1->z - v0->z * s1->y;
     f32 len2 = sqrtf(sp10.x * sp10.x + sp10.y * sp10.y + sp10.z * sp10.z);
-    if (len2 > 0.00001f)
+    if (0.00001f < len2)
     {
-        f32 inv = 1.0f / len2;
-        sp10.z *= inv;
+        f32 inv;
+        inv = 1.0f / len2;
         sp10.x *= inv;
-        sp10.y *= inv;
+        sp10.y *= (inv);
+        sp10.z *= (inv);
     }
     *(Vec3f *)s0 = sp10;
-    *(f32 *)(s0 + 0xC) = sp0.y;
+    *(f32 *)(s0 + 0xC) = tmp1;
 }
 #endif
 

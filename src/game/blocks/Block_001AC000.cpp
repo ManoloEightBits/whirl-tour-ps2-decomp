@@ -414,12 +414,12 @@ void SortEntries1AF5B0(void *arg0)
 void func_001AF5E0(Obj1AF5E0 *arg0, int arg1)
 {
     unsigned short n = arg0->mField0C - 1;
-    arg0->mField0C = n;
+    arg0->mField0C = (arg0->mField0C - 1);
     int rem = n - arg1;
-    if (rem != 0)
+    if (rem)
     {
         unsigned char s = arg0->mField01;
-        memcpy((char *)arg0 + arg1 * s * 4 + 0x10, (char *)arg0 + (arg1 * s + s) * 4 + 0x10, rem * 4 * s);
+        memcpy((char *)arg0 + arg1 * 4 * s + 0x10, (char *)arg0 + (arg1 * s + s) * 4 + 0x10, (4 * s) * rem);
     }
 }
 #endif
@@ -671,20 +671,18 @@ void func_001ACFA0(int *arg0, int *arg1, int *arg2, int *arg3, UnkRing1ACFA0 *ar
         *arg3 = 0;
         return;
     }
-    int aligned = (avail / 0x400) << 10;
-    int buf = arg4->mBuf44;
-    if (size - readPos >= aligned)
+    avail = (avail / 0x400) << 10;
+    if (size - readPos >= avail)
     {
-        *arg0 = buf + readPos;
-        *arg1 = aligned;
-        *arg2 = 0;
-        *arg3 = 0;
+        *arg0 = (arg4->mBuf44) + readPos;
+        *arg1 = avail;
+        *arg3 = *arg2 = 0;
         return;
     }
-    do { *arg0 = buf + readPos; } while (0);
+    do { *arg0 = (arg4->mBuf44) + readPos; } while (0);
     *arg1 = arg4->mSize48 - arg4->mReadPos4C;
     *arg2 = arg4->mBuf44;
-    *arg3 = aligned - (arg4->mSize48 - arg4->mReadPos4C);
+    *arg3 = avail - (arg4->mSize48 - arg4->mReadPos4C);
 }
 #endif
 
@@ -767,6 +765,7 @@ void LoadIopModules1AD650(int arg0, int arg1, const char *arg2, const char **arg
             s7 = (strstr(sp100, "sdrdrv") != 0) ? 1 : s7;
             s6 = (strstr(sp100, "libsd") != 0) ? 1 : s6;
             func_002333C8(sp186);
+            { int gone = 0; do { } while (gone); }
             arg3++;
             while (func_002404D8(sp180, 0, 0) < 0) {}
         } while (*arg3 != 0);
@@ -1208,30 +1207,41 @@ void SetStreamVolume1ACF28(void *arg0, int arg1, f32 arg2)
 #ifdef NON_MATCHING
 int func_001AFAE0(char *arg0, u16 *arg1, int arg2, f32 *arg3)
 {
-    u16 idx = *arg1;
-    int found = 0;
-    if (idx < *(u16 *)(arg0 + 0xC))
+    u16 idx;
+    idx = *arg1;
+    s8 found = 0;
+    if (idx < *(u16 *)(0xC + arg0))
     {
-        u8 stride = *(u8 *)(arg0 + 1);
+        __typeof__(arg2) tmp2 = arg2;
         do
         {
-            char *p = arg0 + idx * stride * 4 + 0x10;
-            if (*(int *)(p + 4) & arg2)
+            __typeof__(tmp2) tmp1 = tmp2;
+            char *p = arg0 + idx * ((*(u8 *)(arg0 + 1)) << 2) + 0x10;
+            if (*(int *)(p + 4) & tmp1)
             {
-                found = 1;
+                do {
+                    do {
+                        found = 1;
+                    } while (0);
+                } while (0);
                 *arg3 = *(f32 *)p;
                 break;
             }
-            idx++;
+            do {
+                idx += (1);
+            } while (0);
         } while (idx < *(u16 *)(arg0 + 0xC));
     }
-    if (!found)
+    if (!(!found))
+    {
+        *arg1 = idx + 1;
+        return 1;
+    }
+    else
     {
         *arg1 = idx;
         return 0;
     }
-    *arg1 = idx + 1;
-    return 1;
 }
 #endif
 
@@ -1743,42 +1753,52 @@ void RemoveDuplicateTrackKeys1AEC78(char *track, f32 tolerance)
 // 0x001AD4B8: the game keeps the compares of a switch over the error whose cases do nothing (0x10, 0x14, 0x21, 0x30, 0x32 and others between them); ours loses the whole switch with empty cases, with a dead variable and with an inline function.
 int func_001AD4B8(UnkObj1AD4B8 *stream, int buffer, int size)
 {
-    int done = 0;
-    if (stream->mField04 != 0 && stream->mField00 == 0)
+    int done;
+    int ready;
+    done = 0;
+    if (stream->mField04 && !stream->mField00)
     {
-        int ready = func_00244BB0__Fv();
+        ready = func_00244BB0__Fv();
         FlushCache(0);
-        int sectors = size >> 11;
-        if (ready >= sectors)
+        if (!((size >> 11) > ready))
         {
             u32 error;
-            done = func_00244980(sectors, buffer, 0, &error) << 11;
+            done = func_00244980((size >> 11), buffer, 0, &error) << 11;
             stream->mField00 = error;
             switch (error)
             {
             case 0x14:
             case 0x30:
+                { int gone = 0; do { } while (gone); }
                 break;
+                for (u8 gone = 0; gone; gone = 0) ;
             case 0x10:
+                for (u8 gone = 0; !(gone > 0); gone++) ;
                 break;
             case 0x21:
+                while (1) { break; }
                 break;
             }
         }
     }
     else
     {
-        int busy;
-        if (stream->mField18 == 0)
-        {
-            sceRead__Fiii(stream->mField14, buffer, size);
-            stream->mField18 = 1;
-        }
-        func_0023D5E0(stream->mField14, 1, &busy);
+        s32 busy;
+        do {
+            if (!stream->mField18)
+            {
+                sceRead__Fiii(stream->mField14, buffer, size);
+                stream->mField18 = 1;
+            }
+            func_0023D5E0(stream->mField14, 1, &busy);
+        } while (0);
         done = 0;
-        if (busy == 0)
+        if (!busy)
         {
-            done = size;
+            do { } while (0);
+            do {
+                done = size;
+            } while (0);
             stream->mField18 = 0;
         }
     }
@@ -2072,24 +2092,24 @@ extern "C" int func_001AC8E0(void *arg0Void, f32 fparg0)
     int volChanged = 0;
     arg0->mAvail38 -= sent;
     arg0->mSpuSent54 += sent;
+    arg0->mSpuReadPos4C = (arg0->mSpuReadPos4C + sent) % arg0->mSpuSize48;
     f32 target = arg0->mTargetVol60;
     f32 vol = arg0->mVol64;
-    arg0->mSpuReadPos4C = (arg0->mSpuReadPos4C + sent) % arg0->mSpuSize48;
     if (vol < target)
     {
         vol += fparg0;
         arg0->mVol64 = vol;
+        volChanged = 1;
         if (vol >= target)
             arg0->mVol64 = target;
-        volChanged = 1;
     }
     else if (target < vol)
     {
+        volChanged = 1;
         vol -= fparg0;
         arg0->mVol64 = vol;
         if (vol <= target)
             arg0->mVol64 = target;
-        volChanged = 1;
     }
     if (volChanged != 0)
     {

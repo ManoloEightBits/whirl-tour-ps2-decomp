@@ -309,23 +309,24 @@ struct UnkRef218C68
 // 0x00218C68 & 0x00218820: 46/77 diffs — $s-register assignment and one nop after inlining Dtor21A680.
 void IVP_Actuator_Torque::Dtor218C68(int flags)
 {
-    do { VptrAt(this, 0) = data_002AD330; } while (0);
-    UnkRef218C68 *r = *(UnkRef218C68 **)((char *)this + 0xC4);
-    if (r != 0)
-    {
-        if (--r->mRef == 0)
-            delete r;
-    }
     VptrAt(this, 0) = data_002AD540;
+    if ((*(UnkRef218C68 **)((char *)this + 0xC4)) != 0)
+    {
+        do {
+            __typeof__((*(UnkRef218C68 **)((char *)this + 0xC4))) tmp1 = (*(UnkRef218C68 **)((char *)this + 0xC4));
+            if (--tmp1->mRef == 0)
+                delete tmp1;
+        } while (0);
+    }
+    do { VptrAt(this, 0) = data_002AD330; } while (0);
     do { func_001F9FE8(this, 1); } while (0);
     ((AnchorArr2 *)mPad10)->~AnchorArr2();
-    SmallVec *v = &mVec04;
     VptrAt(this, 0) = data_002AD590;
-    void *p = v->mData;
-    if (p != &v->mInline)
+    SmallVec *v = &mVec04;
+    if ((v->mData) != &v->mInline)
     {
-        if (p != 0)
-            ActionFree20A0E8(p);
+        if ((v->mData))
+            ActionFree20A0E8((v->mData));
         v->mData = 0;
         *(short *)((char *)this + 4) = 0;
     }
@@ -337,29 +338,34 @@ void IVP_Actuator_Torque::Dtor218C68(int flags)
 
 void IVP_Actuator_Rot_Mot::Dtor218820(int flags)
 {
-    do { VptrAt(this, 0) = data_002AD3E8; } while (0);
-    UnkRef218C68 *r = *(UnkRef218C68 **)((char *)this + 0xC4);
-    if (r != 0)
-    {
-        if (--r->mRef == 0)
-            delete r;
-    }
+    UnkRef218C68 *r;
+    SmallVec *v;
+    r = *(UnkRef218C68 **)((char *)this + 0xC4);
     VptrAt(this, 0) = data_002AD540;
+    __typeof__(r) tmp2 = r;
+    if (tmp2)
+    {
+        __typeof__(tmp2) tmp1 = tmp2;
+        do {
+            if (--tmp1->mRef == 0)
+                delete tmp2;
+        } while (0);
+    }
+    do { VptrAt(this, 0) = data_002AD3E8; } while (0);
     do { func_001F9FE8(this, 1); } while (0);
     ((AnchorArr2 *)mPad10)->~AnchorArr2();
-    SmallVec *v = &mVec04;
     VptrAt(this, 0) = data_002AD590;
-    void *p = v->mData;
-    if (p != &v->mInline)
+    v = &mVec04;
+    if ((v->mData) != &v->mInline)
     {
-        if (p != 0)
-            ActionFree20A0E8(p);
+        if (!(!(v->mData)))
+            ActionFree20A0E8((v->mData));
         v->mData = 0;
         *(short *)((char *)this + 4) = 0;
     }
     v->mSize = 0;
     VptrAt(this, 0) = data_002AB9D8;
-    if (flags & 1)
+    if (1 & flags)
         __builtin_delete(this);
 }
 
@@ -372,39 +378,45 @@ void IVP_Actuator_Extra_Dtor_00218430(IVP_Actuator_Two_Point *arg0, int arg1)
     VptrAt(arg0, 0) = data_002AD220;
     void *p;
     p = *(void **)((char *)arg0 + 0xC0);
-    if (p != 0)
+    for (u32 gone = 0; gone < 0; gone++) ;
+    if (p)
         RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     p = *(void **)((char *)arg0 + 0xC4);
-    if (p != 0)
+    if (p)
         RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     p = *(void **)((char *)arg0 + 0xC8);
-    if (p != 0)
+    if (0 != p)
         RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     p = *(void **)((char *)arg0 + 0xCC);
-    if (p != 0)
+    if (p)
         RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     p = *(void **)((char *)arg0 + 0xD0);
-    if (p != 0)
+    __typeof__(arg1) tmp3 = arg1;
+    if (p)
         RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
-    p = *(void **)((char *)arg0 + 0xB8);
-    if (p != 0)
+    do {
+        p = *(void **)((char *)arg0 + 0xB8);
+    } while (0);
+    if (!(p == 0))
         RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     VptrAt(arg0, 0) = data_002AD540;
     do { func_001F9FE8(arg0, 1); } while (0);
     ((AnchorArr2 *)arg0->mPad10)->~AnchorArr2();
-    SmallVec *v = &arg0->mVec04;
+    __typeof__(tmp3) tmp2 = tmp3;
     VptrAt(arg0, 0) = data_002AD590;
-    void *d = v->mData;
-    if (d != &v->mInline)
+    SmallVec *v;
+    v = &arg0->mVec04;
+    if ((v->mData) != &v->mInline)
     {
-        if (d != 0)
-            ActionFree20A0E8(d);
+        if ((v->mData) != 0)
+            ActionFree20A0E8((v->mData));
         v->mData = 0;
         *(short *)((char *)arg0 + 4) = 0;
     }
+    __typeof__(arg0) tmp1 = arg0;
     v->mSize = 0;
     VptrAt(arg0, 0) = data_002AB9D8;
-    if (arg1 & 1)
-        __builtin_delete(arg0);
+    if (1 & tmp2)
+        __builtin_delete(tmp1);
 }
 #endif

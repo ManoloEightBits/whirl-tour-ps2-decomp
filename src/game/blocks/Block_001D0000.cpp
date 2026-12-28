@@ -760,8 +760,14 @@ extern "C" void UpdatePositionCache1FD848__FP14UnkCache1FDA70T0(int *, int *);
 // 0x001D2F48: 33 of 145 words: the game stores eq[0] and the difference before it reads the direction.
 void func_001D2F48(char *arg0, char *arg1)
 {
-    if (*(int **)(arg1 + 0x40) == 0)
-        *(int **)(arg1 + 0x40) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(arg1 + 0x14) + 0x94), arg1);
+    f32 dist;
+    f32 t;
+    f32 y;
+    f32 r;
+    do {
+        if (*(int **)(arg1 + 0x40) == 0)
+            *(int **)(0x40 + arg1) = GetCacheEntry1FDD40__FiP12UnkObj1FDA70(*(int *)(*(char **)(0x14 + arg1) + 0x94), arg1);
+    } while (0);
     if (*(u8 *)(arg1 + 0x78) < 8)
     {
         if (*(int *)(*(char **)(arg1 + 0x14) + 0x11C) > **(int **)(arg1 + 0x40))
@@ -771,31 +777,33 @@ void func_001D2F48(char *arg0, char *arg1)
     f32 eq[3];
     VuVec d;
     f32 root[3];
-    VuVec hit, n;
     VuCopy(&c, *(char **)(arg1 + 0x40) + 0x50);
     f32 *from = (f32 *)(arg0 + 0x10);
+    VuVec hit, n;
+    y = from[1] - c.y;
     f32 x = from[0] - c.x;
-    f32 y = from[1] - c.y;
-    f32 z = from[2] - c.z;
-    f32 r = *(f32 *)(arg1 + 0x98);
-    x *= x;
     y *= y;
+    f32 z = from[2] - c.z;
+    x *= (x);
+    r = *(f32 *)(0x98 + arg1);
     z *= z;
-    r *= r;
-    f32 dist = x + y + z;
+    r *= (r);
+    dist = y + x + z;
     if (dist < r)
         return;
-    d.x = from[0] - c.x;
-    d.y = from[1] - c.y;
-    d.z = from[2] - c.z;
-    eq[0] = 1.0f;
-    f32 *dir = (f32 *)(arg0 + 0x40);
+    do {
+        d.x = from[0] - c.x;
+        d.y = from[1] - c.y;
+        d.z = from[2] - c.z;
+        eq[0] = 1.0f;
+    } while (0);
+    f32 *dir = (f32 *)(0x40 + arg0);
     eq[1] = 2.0f * (d.x * dir[0] + d.y * dir[1] + d.z * dir[2]);
     eq[2] = dist - r;
     SolveQuadratic208500(root, eq);
-    if (root[0] < 0.0f)
+    if (0.0f > root[0])
         return;
-    f32 t = root[1];
+    t = root[1];
     if (t < 0.0f)
     {
         t = root[2];
@@ -809,11 +817,9 @@ void func_001D2F48(char *arg0, char *arg1)
     if (VecNormalize208288__FP5Vec3f(&n) != 1)
     {
         n.x = 1.0f;
-        n.y = 0.0f;
-        n.z = 0.0f;
+        n.z = n.y = 0.0f;
     }
-    char *vt = *(char **)arg0;
-    (*(void (**)(char *, char *, int, int, VuVec *, f32))(vt + 0xC))(arg0 + *(s16 *)(vt + 8), arg1, 0, 0, &n, t);
+    (*(void (**)(char *, char *, int, int, VuVec *, f32))((*(char **)arg0) + 0xC))(arg0 + *(s16 *)((*(char **)arg0) + 8), arg1, 0, 0, &n, t);
 }
 #endif
 
@@ -1548,7 +1554,10 @@ static inline f32 Dot1D0408(const f32 *a, const f32 *b)
 // The distance between two balls, the direction between their centres and how fast they come together.
 extern "C" int UpdateTwoBalls1D0408(UnkBallPair1D0408 **arg0)
 {
-    UnkCache1D01E8 *a = HoldCache1D01E8((*arg0)->mObj28);
+    f32 z;
+    UnkCache1D01E8 *a;
+    a = HoldCache1D01E8((*arg0)->mObj28);
+    f32 x;
     UnkCache1D01E8 *b = HoldCache1D01E8((*arg0)->mObj44);
     (*arg0)->mNormal60.Sub((Vec1D2DD8 *)a->mCentre50, b->mCentre50);
     UnkBallPair1D0408 *pair = *arg0;
@@ -1560,12 +1569,12 @@ extern "C" int UpdateTwoBalls1D0408(UnkBallPair1D0408 **arg0)
         inv = 1.0f;
     pair->mDist54 = len2 * inv - pair->mRadii50;
     f32 *n = (f32 *)&(*arg0)->mNormal60;
-    f32 x = n[0] * inv;
-    f32 y = n[1] * inv;
-    f32 z = n[2] * inv;
+    x = n[0] * inv;
+    z = n[2] * inv;
+    __typeof__(n[1]) tmp1 = n[1];
+    ((f32 *)&(*arg0)->mNormal60)[1] = (tmp1 * inv);
+    ((f32 *)&(*arg0)->mNormal60)[2] = z;
     n[0] = x;
-    n[1] = y;
-    n[2] = z;
     Vec1D2DD8 d;
     d.Sub((Vec1D2DD8 *)a->mPlace60, b->mPlace60);
     (*arg0)->mSpeed58 = Dot1D0408((f32 *)&d, (f32 *)&(*arg0)->mNormal60);
@@ -1647,27 +1656,31 @@ extern "C" const char *WalkToFace1D0678(const char *edge, void *point)
 {
     u8 visited[0x2000];
     f32 side[4];
-    u32 *tri = (u32 *)((u32)edge & 0xFFFFFFF0);
-    char *first = (char *)tri - (*tri & 0xFFF) * 0x10;
+    char *first = (char *)((u32 *)((u32)edge & 0xFFFFFFF0)) - (*((u32 *)((u32)edge & 0xFFFFFFF0)) & 0xFFF) * 0x10;
     UnkLedge1D0678 *ledge = (UnkLedge1D0678 *)(first - 0x10);
     memset(visited, 0, (s16)ledge->mCount0C);
-    const char *at = first + ((*tri >> 8) & 0xFFF0) + 4;
-    int moved;
+    __typeof__((0xFFF0 & (*((u32 *)((u32)edge & 0xFFFFFFF0)) >> 8))) tmp1 = ((*((u32 *)((u32)edge & 0xFFFFFFF0)) >> 8) & 0xFFF0);
+    const char *at = 4 + (tmp1 + first);
+    u8 moved;
     do
     {
         visited[FaceOf1D0678(at)] = 1;
         ProjectOnTriangle212A70(ledge, at, point, side);
         moved = 0;
         const char *e = at;
-        for (int i = 0; i < 3; i++)
+        __typeof__(e) tmp2 = e;
+        int i = 0;
+        while (1) { break; }
+        while (i < 3)
         {
-            if (!(side[i] > 0.0f) && visited[FaceOf1D0678(Opposite1D0678(e))] == 0)
+            if (!(side[i] > 0.0f) && !(visited[FaceOf1D0678(Opposite1D0678(e))]))
             {
                 moved = 1;
-                at = Opposite1D0678(e);
+                at = Opposite1D0678(tmp2);
                 break;
             }
-            e += *(int *)(((int)e & 0xC) + (char *)data_0027C0D8);
+            e = e + (*(int *)(((int)e & 0xC) + (char *)data_0027C0D8));
+            i += (1);
         }
     } while (moved);
     return at;
@@ -1688,24 +1701,24 @@ struct UnkCounter1D1160
 // Looks for the pairs between the parts of the side that a pair of ledges has split and the other side, and counts them.
 extern "C" void FindPartPairs1D1160(void *self, f32 dist)
 {
-    char *arg0 = (char *)self;
+    char *found;
     char *partsA[2];
+    char *arg0 = (char *)self;
     char *partsB[2];
-    UnkCounter1D0E70 *counter = (UnkCounter1D0E70 *)(arg0 + 0x80);
-    void *objA = *(void **)(arg0 + 0x28);
+    void *objA = *(void **)(0x28 + arg0);
     void *objB = *(void **)(arg0 + 0x44);
-    if (counter->Slot3() > data_0027B854)
+    if (((UnkCounter1D0E70 *)(arg0 + 0x80))->Slot3() > data_0027B854)
         return;
     memset(partsA, 0, 8);
     memset(partsB, 0, 8);
-    int split = *(int *)(arg0 + 0x90);
-    int other = 1 - split;
-    partsA[other] = LedgeOf1D0E70(*(void **)(arg0 + other * 0x1C + 0x2C));
+    s32 split = *(int *)(arg0 + 0x90);
+    partsA[(1 - split)] = LedgeOf1D0E70(*(void **)(arg0 + (1 - split) * 0x1C + 0x2C));
     partsB[split] = LedgeOf1D0E70(*(void **)(arg0 + split * 0x1C + 0x2C));
-    char *found = arg0 + 0x94;
-    int before = *(u16 *)(found + 2);
-    func_001C76A8(objA, objB, found, (int)partsA[0], (int)partsA[1], (int)partsB[0], (int)partsB[1], counter, dist);
-    ((UnkCounter1D1160 *)counter)->Slot2(*(u16 *)(found + 2) - before);
+    found = arg0 + 0x94;
+    func_001C76A8(objA, objB, found, (int)partsA[0], (int)partsA[1], (int)partsB[0], (int)partsB[1], ((UnkCounter1D0E70 *)(arg0 + 0x80)), dist);
+    __typeof__(*(u16 *)(2 + found)) tmp1 = *(u16 *)(found + 2);
+    s8 before = tmp1;
+    ((UnkCounter1D1160 *)((UnkCounter1D0E70 *)(arg0 + 0x80)))->Slot2(*(u16 *)(found + 2) - before);
 }
 #endif
 
@@ -1920,9 +1933,9 @@ int func_001D2218(f32 *rayp, f32 *bmin, f32 *bmax)
             return 1;
         if ((c0 & 4) && !(c1 & 4) && self->CheckLow(bmin, bmax, 1, 0, 2))
             return 1;
+        return 0;
         if ((c0 & 8) && !(c1 & 8) && self->CheckHigh(bmin, bmax, 1, 0, 2))
             return 1;
-        return 0;
     }
 }
 

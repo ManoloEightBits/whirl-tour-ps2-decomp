@@ -1140,29 +1140,30 @@ struct GameCtx153C10
 void UnlockScooterGlobal(int arg0)
 {
     ((GameCtx153C10 *)gGameCtx262250)->mUnlocked3E8[((GameCtx153C10 *)gGameCtx262250)->mLevel14][arg0] = 1;
-    GameCtx153C10 *ctx = (GameCtx153C10 *)gGameCtx262250;
-    ctx->mTotal488 = 0;
-    s8 *base = (s8 *)ctx->mUnlocked3E8;
+    s8 *base;
+    ((GameCtx153C10 *)gGameCtx262250)->mTotal488 = 0;
     for (int i = 0; i < 8; i++)
     {
-        s8 *p = base + i * 0x14;
         int j = 0x13;
+        base = (s8 *)((GameCtx153C10 *)gGameCtx262250)->mUnlocked3E8;
+        s8 *p = base + i * 0x14;
         do
         {
-            if (*p != 0)
-                ctx->mTotal488++;
+            if (*p)
+                ((GameCtx153C10 *)gGameCtx262250)->mTotal488++;
             p++;
             j--;
         } while (j >= 0);
     }
     int n = ((GameCtx153C10 *)gGameCtx262250)->mTotal488 / 20;
-    for (int k = 0; k <= n; k++)
+    int k = 0;
+    while (k <= n)
     {
         if (((GameCtx153C10 *)gGameCtx262250)->mRewards48C[k] == 0)
         {
-            ((GameCtx153C10 *)gGameCtx262250)->mRewards48C[k] = 1;
-            ((GameCtx153C10 *)gGameCtx262250)->mField118 = 1;
+            ((GameCtx153C10 *)gGameCtx262250)->mField118 = ((GameCtx153C10 *)gGameCtx262250)->mRewards48C[k] = 1;
         }
+        k++;
     }
 }
 #endif
@@ -1231,10 +1232,9 @@ void func_00150AE0(UnkObj151978 *arg0)
     arg0->mCycles18 = GetCpuCount();
     arg0->mField1C = 0;
     arg0->mField20 = 0;
-    arg0->mField28 = 0;
-    arg0->mField2C = 0;
+    arg0->mField2C = arg0->mField28 = 0;
     arg0->mField24 = 0;
-    if ((arg0->mFlags00 & 4) && (arg0->mCount06 != 0 || (arg0->mFlags00 & 2)))
+    if ((arg0->mFlags00 & 4) && (!(arg0->mCount06 == 0) || (arg0->mFlags00 & 2)))
     {
         SetGlobalFlag265D30_1A4DD8(0x9002);
         if (arg0->mBefore10 != 0)
@@ -1264,8 +1264,8 @@ void func_00150AE0(UnkObj151978 *arg0)
                 break;
             case 1:
                 GetCpuCount();
-                ((void (*)(int))item->mModel08)(item->mArg0C);
                 goto counted;
+                ((void (*)(int))item->mModel08)(item->mArg0C);
             case 2:
                 GetCpuCount();
                 ((void (*)(int, int))item->mModel08)(item->mArg0C, item->mArg10);
@@ -1341,8 +1341,8 @@ void func_00153668(int arg0, char *arg1, char *arg2)
 #ifdef NON_MATCHING
 void func_00151A98(int arg0)
 {
-    char *ctx = (char *)data_0025E73C;
     char *p;
+    char *ctx = (char *)data_0025E73C;
     if (arg0 & 0x8000)
         p = *(char **)(ctx + 0xC4);
     else if (arg0 & 0x10)
@@ -1351,25 +1351,25 @@ void func_00151A98(int arg0)
         p = *(char **)(ctx + 0xA8);
     else if (arg0 & 1)
         p = *(char **)(ctx + 0xB0);
-    else if (arg0 & 2)
+    else if (2 & arg0)
         p = *(char **)(ctx + 0xB4);
     else if (arg0 & 0x20)
         p = *(char **)(ctx + 0x94);
-    else if (arg0 & 0x80)
+    else if (0x80 & arg0)
         p = *(char **)(ctx + 0xB8);
     else if (arg0 & 0x100)
         p = *(char **)(ctx + 0x98);
     else if (arg0 & 0x200)
         p = *(char **)(ctx + 0xAC);
     else if (arg0 & 0x400)
-        p = *(char **)(ctx + 0x9C);
+        p = *(char **)(((char *)data_0025E73C) + 0x9C);
     else
         p = *(char **)(ctx + 0xA0);
 
-    u16 idx = *(u16 *)(p + 6);
-    int val = *(int *)(p + 8) + idx * 0x50;
-    ((int *)*(void **)(p + 0xC))[idx] = val;
-    *(u16 *)(p + 6) = *(u16 *)(p + 6) + 1;
+    do {
+        ((int *)*(void **)(p + 0xC))[(*(u16 *)(p + 6))] = (*(int *)(p + 8) + (*(u16 *)(p + 6)) * 0x50);
+    } while (0);
+    *(u16 *)(p + 6) += 1;
 }
 #endif
 
@@ -1636,70 +1636,97 @@ struct UnkScene150278
 #ifdef NON_MATCHING
 void func_00150278(int arg0)
 {
+int entry;
+UnkNode150278 *cur;
 UnkScene150278 *scene = (UnkScene150278 *)arg0;
-UnkNode150278 *cur = scene->mArrA0;
+cur = scene->mArrA0;
 for (int i = 0; i < scene->mCount9C; i++, cur++)
 {
-    for (UnkNode150278 *node = cur; node != 0; node = node->mNext74)
+    for (UnkNode150278 *node = cur; node; node = node->mNext74)
     {
         if (!(node->mFlags04 & 0x40))
         {
             int flags = 0;
-            if (node->mModel70 != 0)
+            if (0 != node->mModel70)
             {
                 f32 sphere[4];
-                sphere[0] = node->mPos50.x;
-                sphere[1] = node->mPos50.y;
-                sphere[2] = node->mPos50.z;
+                {
+                    int gone = 0;
+                    do
+                    {
+                        for (int gone = 0; gone < 1; gone++) ;
+                        sphere[0] = node->mPos50.x;
+                        do {
+                            sphere[1] = node->mPos50.y;
+                        } while (0);
+                    } while (gone);
+                }
                 sphere[3] = node->mRadius64;
+                sphere[2] = node->mPos50.z;
                 switch (ClassifySpherePlanes1B5A68(data_00265880, sphere))
                 {
                 case 0:
-                    node->mFlags04 &= ~1;
+                    do {
+                        node->mFlags04 &= (~1);
+                    } while (0);
                     break;
                 case 1:
                     flags = 4;
                 case 2:
-                    node->mFlags04 |= 1;
-                    AddToDrawList150CE0(flags | (((s32)*node->mModel70 >> 15) & 1), node->mModel70, (Mat4x4f *)&node->mMat20);
-                    if (!(*node->mModel70 & 0x8000) || node->mField68 != 0)
+                    { int gone = 0; do { } while (gone); }
+                    do {
+                        node->mFlags04 |= 1;
+                    } while (0);
+                    __typeof__(((s32)*node->mModel70 >> 15)) tmp2 = ((s32)*node->mModel70 >> 15);
+                    AddToDrawList150CE0(flags | (tmp2 & 1), node->mModel70, (Mat4x4f *)&node->mMat20);
+                    if (!(*node->mModel70 & 0x8000) || 0 != node->mField68)
                     {
                         Vec3f *pos = &node->mPos50;
                         for (int j = 0; j < GetGlobal2659D0_198D28(); j++)
                         {
-                            int entry = GetTable2B2500198D38(j);
-                            if (entry != 0)
+                            entry = GetTable2B2500198D38(j);
+                            if (entry)
                             {
-                                void *planes = (void *)GetPtrC0_198D18(entry);
+                                void *planes;
                                 f32 sp[4];
+                                planes = (void *)GetPtrC0_198D18(entry);
+                                sp[1] = (&node->mPos50)->y;
                                 sp[0] = pos->x;
-                                sp[1] = pos->y;
-                                sp[2] = pos->z;
+                                sp[2] = (&node->mPos50)->z;
                                 sp[3] = node->mRadius64;
-                                int res;
+                                s16 res;
                                 switch (ClassifySpherePlanes1B5A68(planes, sp))
                                 {
                                 case 1: res = 1; break;
                                 case 2: res = 2; break;
                                 default: res = 0; break;
                                 }
-                                if (res != 0 && res >= 0 && res < 3)
+                                if (res != 0 && 0 <= res && res < 3)
                                     AddToDrawList2_151130(0x200, (void *)DrawReflectedObject70_1507D8, node, entry, pos);
+                                do { } while (0);
                             }
                         }
                     }
                     break;
                 }
-                if (node->mParticle7C != 0)
+                __typeof__(flags) tmp3 = flags;
+                if (0 != node->mParticle7C)
                 {
                     f32 sp[4];
                     sp[0] = node->mParticle7C[0];
-                    sp[1] = node->mParticle7C[1];
-                    sp[2] = node->mParticle7C[2];
-                    sp[3] = node->mParticle7C[3];
-                    int res = ClassifySpherePlanes1B5A68(data_00265880, sp);
-                    if (res != 0 && res >= 0 && res < 3)
-                        AddToDrawList150FD0(1, (void *)DrawParticleNode193100, node->mParticle7C, node->mParticle7C);
+                    do {
+                        sp[1] = node->mParticle7C[1];
+                        sp[2] = node->mParticle7C[2];
+                        do {
+                            do {
+                                sp[3] = node->mParticle7C[3];
+                                tmp3 = ClassifySpherePlanes1B5A68(data_00265880, sp);
+                            } while (0);
+                            __typeof__(tmp3) tmp1 = tmp3;
+                            if (!(0 == tmp1) && tmp3 >= 0 && tmp3 < 3)
+                                AddToDrawList150FD0(1, (void *)DrawParticleNode193100, node->mParticle7C, node->mParticle7C);
+                        } while (0);
+                    } while (0);
                 }
             }
         }
@@ -1708,8 +1735,9 @@ for (int i = 0; i < scene->mCount9C; i++, cur++)
 Vec3f zero;
 zero.x = 0.0f;
 zero.y = 0.0f;
+__typeof__(scene) tmp4 = scene;
 zero.z = 0.0f;
-AddToDrawList150FD0(2, (void *)func_00170660, scene->mFieldA4, &zero);
+AddToDrawList150FD0(2, (void *)func_00170660, tmp4->mFieldA4, &zero);
 }
 #endif
 

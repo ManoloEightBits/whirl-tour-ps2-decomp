@@ -636,27 +636,29 @@ extern char data_002B0B90[];
 // still differs from the game.
 void RtcNextDay2547F8(void *arg0)
 {
+    u8 *p;
     const s8 days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
     if (arg0 == 0)
         __assert(data_002B0B68, 0x150, data_002B0B90);
-    u8 *p = (u8 *)arg0;
+    p = (u8 *)arg0;
     p[5]++;
-    int maxd = days[p[6] - 1];
-    if ((p[7] & 3) == 0 && p[6] == 2)
-        maxd = 29;
+    s8 maxd = days[p[6] - 1];
     if (p[5] > maxd)
     {
         p[5] = 1;
-        p[6]++;
-        if (p[6] == 0xD)
+        __typeof__(p) tmp1 = p;
+        tmp1[6]++;
+        if (0xD == tmp1[6])
         {
-            if (p[7] == 0x63)
-                p[7] = 0;
+            if (0x63 == tmp1[7])
+                tmp1[7] = 0;
             else
-                p[7]++;
-            p[6] = 1;
+                tmp1[7]++;
+            tmp1[6] = 1;
         }
     }
+    if ((p[7] & 3) == 0 && p[6] == 2)
+        maxd = 29;
 }
 #endif
 
@@ -664,9 +666,12 @@ void RtcNextDay2547F8(void *arg0)
 // 0x00255F60: 17 of 21 differ.
 u32 func_00255F60(int arg0, int arg1)
 {
-    switch (arg0)
+    __typeof__(arg0) tmp1 = arg0;
+    switch (tmp1)
     {
     case 0:
+        { int gone = 0; while (gone) gone = 0; }
+        for (s8 gone = 0; 0 > gone; gone++) ;
         while (*(volatile int *)0x10002010 < 0)
             ;
         return 0;
@@ -683,25 +688,28 @@ u32 func_00255F60(int arg0, int arg1)
 void RtcPrevDay2548E0(void *arg0)
 {
     const u8 days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
-    if (arg0 == 0)
+    u8 *p;
+    p = (u8 *)arg0;
+    u8 maxd;
+    if (!arg0)
         __assert(data_002B0B68, 0x168, data_002B0B90);
-    u8 *p = (u8 *)arg0;
     p[5]--;
-    if (p[5] == 0)
+    if (!p[5])
     {
-        p[6]--;
-        if (p[6] == 0)
+        p[6] -= 1;
+        if (!p[6])
         {
-            if (p[7] == 0)
+            if (!p[7])
                 p[7] = 0x63;
             else
                 p[7]--;
             p[6] = 0xC;
         }
-        int maxd = days[p[6] - 1];
-        if ((p[7] & 3) == 0 && p[6] == 2)
-            maxd = 29;
+        maxd = days[p[6] - 1];
+        __typeof__(maxd) tmp1 = maxd;
         p[5] = (u8)maxd;
+        if (!(p[7] & 3) && p[6] == 2)
+            tmp1 = 29;
     }
 }
 #endif

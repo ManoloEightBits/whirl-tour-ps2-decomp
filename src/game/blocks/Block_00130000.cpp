@@ -343,35 +343,39 @@ struct UnkObj1325D0
 // 0x001325D0: still differs from the game.
 void func_001325D0(UnkObj1325D0 *arg0)
 {
-    int ok = 0;
+    u8 ok = 0;
     if (gGameCtx262250->mLevelKind18 == 1 &&
-        arg0->mFieldB8 == 0 &&
-        IsMode0Or31560C0() != 0 &&
-        arg0->mFieldBC != 0 &&
-        (gGameCtx262250->mCharacterOpen510[GetKind1LevelTable2A2CB8156088()] == 0 ||
-         (gGameCtx262250->mLevel14 == 6 && gGameCtx262250->mField54C == 0)))
+        !(arg0->mFieldB8) &&
+        IsMode0Or31560C0() &&
+        arg0->mFieldBC &&
+        (!gGameCtx262250->mCharacterOpen510[GetKind1LevelTable2A2CB8156088()] ||
+         (gGameCtx262250->mLevel14 == 6 && !gGameCtx262250->mField54C)))
     {
         ok = 1;
     }
-    if (ok != 0)
+    __typeof__(arg0) tmp1 = arg0;
+    u8 v0 = 0xD;
+    if (ok)
     {
         func_00153170();
+        arg0->mField04 = 0;
+        v0 = 0xC;
         do { arg0->mObj14->RemoveFlags12F1A0(1); } while (0);
         arg0->mField00 = 6;
         arg0->mField04 = 0;
         return;
     }
-    int v0 = 0xD;
-    if (AnyFieldSet1C41555C0() == 0)
+    else
     {
-        v0 = 0xC;
-        if (gGameCtx262250->mMode00 == 5)
+        if (AnyFieldSet1C41555C0() == 0)
         {
-            v0 = 0xD;
+            if (gGameCtx262250->mMode00 == 5)
+            {
+                tmp1->mField00 = v0;
+                v0 = 0xD;
+            }
         }
     }
-    arg0->mField04 = 0;
-    arg0->mField00 = v0;
 }
 #endif
 
@@ -566,9 +570,9 @@ void func_00130B70(char *arg0, int arg1)
     char sp10[0x80];
     char sp90[0x80];
     int off = arg1 * 0x58 + 0xD74;
-    if (strcmp(**(char ***)(arg0 + 8) + off, "") != 0)
+    if (strcmp(**(char ***)(arg0 + 8) + off, ""))
     {
-        strcpy(sp10, **(char ***)(arg0 + 8) + off);
+        strcpy(sp10, **(char ***)(8 + arg0) + off);
         switch (gGameCtx262250->mField360)
         {
         case 0:
@@ -584,18 +588,16 @@ void func_00130B70(char *arg0, int arg1)
         }
         UnkElem102D68 *obj = 0;
         int *def1 = FindPickupDef(sp90);
-        int off2 = arg1 * 0x58;
-        int off3 = off2 + 0xD74;
-        int *def2 = FindPickupDef(**(char ***)(arg0 + 8) + off3);
+        u32 off2 = arg1 * 0x58;
+        int *def2 = FindPickupDef(**(char ***)(arg0 + 8) + (off2 + 0xD74));
         const char *s8 = (const char *)Action182F88(def1[2]);
         const char *s0 = (const char *)Action182F88(def1[0]);
         const char *s4 = (const char *)Action182F88(def1[1]);
-        if (def2 != 0 && s0 != 0 && *s0 != 0 && s8 != 0 && s4 != 0)
+        if (def2 != 0 && !(s0 == 0) && *s0 && s8 && s4 != 0)
         {
-            char *b = **(char ***)(arg0 + 8);
-            obj = func_00159570(__builtin_new(0x220), def1, b + off3 + 0x48, sp10, def2, s8, s0, s4, *(f32 *)(b + off2 + 0xDC8), *(int *)(*(char **)(arg0 + 0xC) + 0x10), *(int *)(arg0 + 0x14));
+            obj = func_00159570(__builtin_new(0x220), def1, (**(char ***)(arg0 + 8)) + (off2 + 0xD74) + 0x48, sp10, def2, s8, s0, s4, *(f32 *)((**(char ***)(arg0 + 8)) + off2 + 0xDC8), *(int *)(*(char **)(arg0 + 0xC) + 0x10), *(int *)(arg0 + 0x14));
         }
-        if (obj != 0)
+        if (obj)
         {
             func_00102D68(*(UnkObj102D68 **)(arg0 + 0xC), obj, 1);
         }
@@ -1081,60 +1083,75 @@ void func_001AFD38(void *, f32); // 0x001AFD38
 // 0x00130138: 528 B, 44 lines: order of the saved registers; one more instruction in the game (+0x190).
 FESub08::FESub08(int id, Vec3f *pos, Vec3f *rot)
 {
-    f32 start = 0.0f;
+    f32 last;
+    int repeats;
+    f32 start;
+    start = 0.0f;
+    int i = 0;
     f32 end = 0.0f;
-    for (int i = 0; i < 3; i++)
+    __typeof__(start) tmp5 = start;
+    while (i < 3)
     {
+        { int gone = 0; while (gone) gone = 0; }
         mTracks08[i] = 0;
         mKeys14[i] = 0;
+        i++;
     }
-    mField04 = func_00126430(id, 3, (int)mTracks08);
-    int repeats = 0;
-    for (int i = 0; i < mField04; i++)
-    {
-        UnkTrack1304E8 *track = (UnkTrack1304E8 *)mTracks08[i];
-        start = start < track->mKeys10[0] ? start : track->mKeys10[0];
-        f32 last = track->LastTime();
-        end = end > last ? end : last;
-        if ((track->mFlags02 & 0xC) >> 2 == 1 || (track->mFlags02 & 3) == 1)
-            repeats = 1;
-    }
-    func_001AFB60((char *)&mField88, start, end);
-    mField88 &= ~1;
-    if (repeats)
-        *(f32 *)((char *)this + 0xA4) = 0.0f;
-    else
-        *(f32 *)((char *)this + 0xA4) = 1.0f;
-    if (pos != 0)
-    {
-        mPos1C.x = pos->x;
-        mPos1C.y = pos->y;
-        mPos1C.z = pos->z;
-    }
-    else
-    {
-        mPos1C.x = 0.0f;
-        mPos1C.y = 0.0f;
-        mPos1C.z = 0.0f;
-    }
-    if (rot != 0)
-    {
-        mRot28[0] = ((f32 *)rot)[0];
-        mRot28[1] = ((f32 *)rot)[1];
-        mRot28[2] = ((f32 *)rot)[2];
-        mRot28[3] = ((f32 *)rot)[3];
-    }
-    else
-    {
-        mRot28[0] = 0.0f;
-        mRot28[1] = 0.0f;
-        mRot28[2] = 0.0f;
-        mRot28[3] = 1.0f;
-    }
-    Mat4x4FromQuat1B3BE8(&mMatrix40, (int)mRot28, (int)&mPos1C);
-    *(int *)field_0x00 = 0;
-    mFlags80 = 0;
-    Update130348(0.0f);
+    __typeof__(func_00126430(id, 3, (int)mTracks08)) tmp1 = func_00126430(id, 3, (int)mTracks08);
+    mField04 = tmp1;
+    i = repeats = 0;
+    do {
+        do {
+            while (i < mField04)
+            {
+                UnkTrack1304E8 *track;
+                track = (UnkTrack1304E8 *)mTracks08[i];
+                last = track->LastTime();
+                tmp5 = tmp5 < track->mKeys10[0] ? tmp5 : track->mKeys10[0];
+                __typeof__(last) tmp4 = last;
+                end = end > tmp4 ? end : tmp4;
+                if ((0xC & track->mFlags02) >> 2 == 1 || 1 == (track->mFlags02 & 3))
+                    repeats = 1;
+                i += 1;
+            }
+            func_001AFB60((char *)&mField88, tmp5, end);
+        } while (0);
+        mField88 = mField88 & ((~1));
+        do {
+            *(f32 *)((char *)this + 0xA4) = (repeats) ? 0.0f : 1.0f;
+            if (!(0 == pos))
+            {
+                mPos1C.x = pos->x;
+                mPos1C.y = pos->y;
+                __typeof__(pos->z) tmp2 = pos->z;
+                mPos1C.z = tmp2;
+            }
+            else
+            {
+                mPos1C.x = 0.0f;
+                mPos1C.y = 0.0f;
+                mPos1C.z = 0.0f;
+            }
+            if (0 != rot)
+            {
+                __typeof__(((f32 *)rot)) tmp3 = ((f32 *)rot);
+                mRot28[0] = tmp3[0];
+                mRot28[1] = ((f32 *)rot)[1];
+                mRot28[2] = ((f32 *)rot)[2];
+                mRot28[3] = ((f32 *)rot)[3];
+            }
+            else
+            {
+                mRot28[0] = 0.0f;
+                mRot28[1] = 0.0f;
+                mRot28[2] = 0.0f;
+                mRot28[3] = 1.0f;
+            }
+        } while (0);
+        Mat4x4FromQuat1B3BE8(&mMatrix40, (int)mRot28, (int)&mPos1C);
+        mFlags80 = *(int *)field_0x00 = 0;
+        Update130348(0.0f);
+    } while (0);
 }
 #endif
 
@@ -1147,14 +1164,14 @@ void FESub08::Update130348(f32 dt)
     *(int *)field_0x00 = 0;
     for (int i = 0; i < mField04; i++)
     {
+        long type = ((UnkTrack1304E8 *)mTracks08[i])->mType00;
         u16 *keys = mKeys14;
-        int type = ((UnkTrack1304E8 *)mTracks08[i])->mType00;
-        if (type == 1 || type == 5 || type == 7)
+        if (1 == (((UnkTrack1304E8 *)mTracks08[i])->mType00) || type == 5 || type == 7)
         {
             EvalCurve1AF368((u8 *)mTracks08[i], &mKeys14[i], (int)&time, (int)&mPos1C);
             *(int *)field_0x00 = 1;
         }
-        else if (type == 2 || type == 0xB || type == 3 || type == 8)
+        else if (type == 2 || 0xB == type || type == 3 || type == 8)
         {
             EvalCurve1AF368((u8 *)mTracks08[i], &mKeys14[i], (int)&time, (int)mRot28);
             *(int *)field_0x00 = 1;
@@ -1162,8 +1179,7 @@ void FESub08::Update130348(f32 dt)
         else if (type == 0xA)
         {
             CollectTrackFlags1AFA08((int)mTracks08[i], &mKeys14[i], (int *)&mFlags80, time, *(f32 *)((char *)this + 0x90));
-            UnkTrack1304E8 *track = (UnkTrack1304E8 *)mTracks08[i];
-            mSound84 = *(int *)((char *)(mKeys14[i] * track->mStride01 * 4 + (int)track) + 0x18);
+            mSound84 = *(int *)((char *)(4 * (mKeys14[i] * ((UnkTrack1304E8 *)mTracks08[i])->mStride01) + (int)((UnkTrack1304E8 *)mTracks08[i])) + 0x18);
         }
     }
     func_001AFD38(&mField88, dt);
@@ -1311,46 +1327,48 @@ static inline void ClearFlags131490(UnkScene131490 *scene, u32 flags)
 // 0x00131490: 744 B, 23 lines: order of the stores of the cell size, and registers of the flags mask.
 void func_00131490(UnkObj131490 *game, int width, int height)
 {
-    UnkLevel131490 *level = game->mLevel08;
+    UnkLevel131490 *level;
+    void *player;
     int columns = 0;
-    int rows;
+    level = game->mLevel08;
+    UnkScene131490 *scene;
+    s8 rows;
     int i;
     for (i = 0; i < GetField98__12UnkObj12F188(game->mPlayers14); i++)
     {
-        if (func_0012F1B8__FPvi(game->mPlayers14, i) != 0)
+        if (func_0012F1B8__FPvi(game->mPlayers14, i))
             columns++;
     }
-    if (columns == 0)
+    if (0 == columns)
         columns = 1;
     if (columns < 3)
     {
         rows = 1;
     }
-    else if (columns < 5)
+    else if (5 > columns)
     {
-        columns = 2;
-        rows = 2;
+        rows = columns = 2;
     }
     else
     {
-        columns = 1;
-        rows = 1;
+        rows = columns = 1;
     }
-    int w = width / columns;
-    int h = height / rows;
-    int stepX = w;
-    int stepY = h;
-    level->mScene1C->mFlags28 |= 0x700;
-    do
-    {
+    int w;
+    w = width / columns;
+    u32 h = height / rows;
+    int stepX;
+    stepX = w;
+    int stepY = (height / rows);
+    do {
+        level->mScene1C->mFlags28 |= 0x700;
     } while (0);
     int cell = 0;
     for (i = 0; i < GetField98__12UnkObj12F188(game->mPlayers14); i++)
     {
-        if (func_0012F1B8__FPvi(game->mPlayers14, i) != 0)
+        if (func_0012F1B8__FPvi(game->mPlayers14, i))
         {
-            void *player = GetPlayer12F248__12UnkObj12F248i(game->mPlayers14, i);
-            if (GetSubField1813FDD0__FP12UnkObj13FEB8(game->mFade120) != 0 && GetField98__12UnkObj12F188(game->mPlayers14) == 1)
+            player = GetPlayer12F248__12UnkObj12F248i(game->mPlayers14, i);
+            if (GetSubField1813FDD0__FP12UnkObj13FEB8(game->mFade120) && GetField98__12UnkObj12F188(game->mPlayers14) == 1)
             {
                 func_001982D0__Fii(level->mScene1C, GetSubField1813FDD0__FP12UnkObj13FEB8(game->mFade120));
                 TestSphereAgainstPlanes13FD80__FiPf(game->mFade120, GetScooterPtr78__6Player(player));
@@ -1360,16 +1378,16 @@ void func_00131490(UnkObj131490 *game, int width, int height)
                 func_001982D0__Fii(level->mScene1C, SelectNodeOfField28_123208__6Player(player));
             }
             int row = cell / columns + 1;
-            SetViewport19AE48__Fiiiii(level->mScene1C, stepX * (cell % columns), stepY * (rows - row), w, h);
             Vec3f pos;
+            SetViewport19AE48__Fiiiii(level->mScene1C, stepX * (cell % columns), stepY * (rows - row), w, h);
             func_0012F120__FP13UnkList12F120(game->mPlayers14);
             func_0012EB98__Fv();
             DrawListAddQuadArray168E20__Fv();
-            UnkScene131490 *scene = game->mLevel08->mScene1C;
-            if (scene != 0 && (scene->mFlags28 & 1))
+            scene = game->mLevel08->mScene1C;
+            if (0 != scene && (scene->mFlags28 & 1))
             {
                 char *sky = (char *)scene + 0x2C;
-                if (*(int *)(sky + 0x28) != 0)
+                if (*(int *)(0x28 + sky))
                 {
                     pos.x = 0.0f;
                     pos.y = 0.0f;
@@ -1381,14 +1399,19 @@ void func_00131490(UnkObj131490 *game, int width, int height)
             func_00150278__Fi(game->mLevel08->mField34);
             DrawScene19AB00(level->mScene1C);
             func_001223A0(player);
-            level->mScene1C->mFlags28 = level->mScene1C->mFlags28 & 0xFFFFF8FF;
+            do
+            {
+                level->mScene1C->mFlags28 &= 0xFFFFF8FF;
+            } while (0);
             data_002659D4 = 1;
         }
         cell++;
     }
     SetViewport19AE48__Fiiiii(game->mScene18, 0, 0, width, height);
-    game->mScene18->mFlags28 = game->mScene18->mFlags28 & 0xFFFFF8FF;
-    DrawScene19AB00(game->mScene18);
+    do {
+        game->mScene18->mFlags28 &= 0xFFFFF8FF;
+        DrawScene19AB00(game->mScene18);
+    } while (0);
 }
 #endif
 
@@ -1408,59 +1431,70 @@ static inline void SetState131778(UnkObj131490 *game, int state)
 // 0x00131778: 696 B, 44 lines: the three branches share only the stores of the state.
 void func_00131778(UnkObj131490 *game)
 {
+    UnkScene131490 *scene;
+    int i;
     UnkLevel131490 *level = game->mLevel08;
     if (gGameCtx262250->mMode00 == 5)
         func_001311B0((char *)game, game->mField80);
-    if (func_001556F8__Fv() != 0)
+    if (!(!(func_001556F8__Fv())))
     {
-        for (int i = 0; i < GetField98__12UnkObj12F188(game->mPlayers14); i++)
+        i = 0;
+        while (i < GetField98__12UnkObj12F188(game->mPlayers14))
+        {
             Action17E4A0__6Player(GetPlayer12F248__12UnkObj12F248i(game->mPlayers14, i));
+            i++;
+        }
     }
     else
     {
         for (int i = 0; i < GetField98__12UnkObj12F188(game->mPlayers14); i++)
             Action17E490__6Player(GetPlayer12F248__12UnkObj12F248i(game->mPlayers14, i));
     }
-    if (GetLevelFlag1553C0__Fv() != 0)
+    if (GetLevelFlag1553C0__Fv())
         StepGlobalSequence126708__FPvi(0x92BC6117, 0);
-    if (GetGoalDone155070__Fii(5, gGameCtx262250->mLevel14) != 0)
+    if (GetGoalDone155070__Fii(5, gGameCtx262250->mLevel14))
         StepGlobalSequence126708__FPvi(0xE18F5057, 0);
-    if (GetGoalDone155070__Fii(1, gGameCtx262250->mLevel14) != 0)
+    if (GetGoalDone155070__Fii(1, gGameCtx262250->mLevel14))
         StepGlobalSequence126708__FPvi(0xEE7B45FF, 0);
     int ids[5] = { 0x0DF0F2AF, 0xB03A9E61, 0x6DAC47E4, 0x10DF41BC, 0xCD499839 };
     for (int i = 0; i < 5; i++)
     {
-        if (GetLevelBit155438__Fi(i) != 0)
+        if (GetLevelBit155438__Fi(i))
             StepGlobalSequence126708__FPvi(ids[i], 0);
     }
-    if (func_00155768__Fv() != 0)
+    if (func_00155768__Fv())
         func_001BDE60__FPvf(game->mClock20, func_00153960());
     else
         func_001BDE60__FPvf(game->mClock20, 0.0f);
-    if (game->mAgents0C != 0)
-        *(u32 *)(game->mAgents0C + 0x24) &= ~1;
-    if (gGameCtx262250->mMode00 == 5)
-    {
-        AddFlags12F190__12UnkObj12F188i(game->mPlayers14, 1);
-        SET_STATE_131A30(game, 3);
-    }
-    else if (level->mFlags04 & 0x10000000)
-    {
-        level->mFlags04 &= ~0x10000000;
-        AddFlags12F190__12UnkObj12F188i(game->mPlayers14, 1);
-        SET_STATE_131A30(game, 3);
-    }
-    else
-    {
-        RemoveFlags12F1A0__12UnkObj12F188i(game->mPlayers14, 1);
-        SET_STATE_131A30(game, 2);
-    }
-    game->mScene18->mFlags28 |= 4;
-    UnkScene131490 *scene = game->mScene18;
-    scene->mField308 = 0;
-    scene->mField30C = 0;
-    scene->mField310 = 0;
-    scene->mField314 = 1.0f;
+    if (!(!game->mAgents0C))
+        *(u32 *)(0x24 + game->mAgents0C) &= ~1;
+    do {
+        if (gGameCtx262250->mMode00 == 5)
+        {
+            AddFlags12F190__12UnkObj12F188i(game->mPlayers14, 1);
+            SET_STATE_131A30(game, 3);
+        }
+        else if (level->mFlags04 & 0x10000000)
+        {
+            do {
+                level->mFlags04 &= (~0x10000000);
+            } while (0);
+            AddFlags12F190__12UnkObj12F188i(game->mPlayers14, 1);
+        }
+        else
+        {
+            RemoveFlags12F1A0__12UnkObj12F188i(game->mPlayers14, 1);
+            SET_STATE_131A30(game, 2);
+            SET_STATE_131A30(game, 3);
+        }
+        game->mScene18->mFlags28 |= (4);
+    } while (0);
+    do {
+        scene = game->mScene18;
+        scene->mField308 = 0;
+        scene->mField310 = scene->mField30C = 0;
+        scene->mField314 = 1.0f;
+    } while (0);
 }
 #endif
 

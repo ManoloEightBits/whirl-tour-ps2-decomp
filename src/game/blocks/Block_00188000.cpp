@@ -905,6 +905,8 @@ int GetResourceField8_126068();        // 0x00126068
 // 0x0018AFF0: 111 of 125 words differ (switch pivot 0x1F4 vs 0x190)
 void data_0018AFF0(char *arg0)
 {
+    int total;
+    u32 cnt;
     if (IsNot190D88_190D90__Fv(*(int *)(arg0 + 0x94)) == 0)
         return;
     switch (*(int *)(arg0 + 0x56C))
@@ -912,45 +914,67 @@ void data_0018AFF0(char *arg0)
     case 0:
         if (GetResourceField8_126068() == 0)
         {
-            u32 n0 = *(u32 *)(arg0 + 0xA0);
-            u32 n1 = *(u32 *)(arg0 + 0x144);
-            int total = 0;
-            int cnt = 0;
-            if (n0 != 0)
+            total = cnt = 0;
+            if ((*(u32 *)(arg0 + 0xA0)))
             {
-                int *p = (int *)(arg0 + 0xA4);
-                for (u32 i = 0; i < n0; i++)
+                int *p;
+                do {
+                    p = (int *)(0xA4 + arg0);
+                    do {
+                        {
+                            u32 i = 0;
+    again_16:
+                            total++;
+                            i++;
+                            __typeof__(((u32)(*p + 0x3FF) >> 0xA)) tmp4 = ((u32)(*p + 0x3FF) >> 0xA);
+                            cnt += tmp4;
+                            p += 10;
+                            if (i < (*(u32 *)(arg0 + 0xA0)))
+                                goto again_16;
+                        }
+                    } while (0);
+                } while (0);
+            }
+            __typeof__(total) tmp2 = total;
+            if ((*(u32 *)(arg0 + 0x144)))
+            {
+                int *p;
+                p = (int *)(arg0 + 0x148);
+                if ((0) < (*(u32 *)(0x144 + arg0)))
                 {
-                    total++;
-                    cnt += (u32)(*p + 0x3FF) >> 0xA;
-                    p += 10;
+                    __typeof__((*(u32 *)(0x144 + arg0))) tmp1 = (*(u32 *)(arg0 + 0x144));
+                    __typeof__((0)) tmp3 = (0);
+                    do {
+                        tmp3++;
+                        cnt += (u32)(*p + 0x3FF) >> 0xA;
+                        tmp2++;
+                        p += 10;
+                    } while (tmp3 < tmp1);
                 }
             }
-            if (n1 != 0)
             {
-                int *p = (int *)(arg0 + 0x148);
-                for (u32 i = 0; i < n1; i++)
+                total = 0;
+                do
                 {
-                    total++;
-                    cnt += (u32)(*p + 0x3FF) >> 0xA;
-                    p += 10;
-                }
+                    *(int *)(0x56C + arg0) = 0x32;
+                    do { *(int *)(arg0 + 0x9C) = 2 + (cnt + ((u32)(tmp2 + 1) >> 1)); } while (0);
+                } while (total);
             }
-            *(int *)(arg0 + 0x56C) = 0x32;
-            do { *(int *)(arg0 + 0x9C) = cnt + ((u32)(total + 1) >> 1) + 2; } while (0);
         }
         break;
     case 0x64:
-        *(void **)(arg0 + 0x18) = (void *)func_0018AEA8;
         break;
+        *(void **)(0x18 + arg0) = (void *)func_0018AEA8;
     case 0xC8:
         *(void **)(arg0 + 0x18) = (void *)func_00189348;
         break;
     case 0x12C:
-        *(void **)(arg0 + 0x18) = (void *)func_001890E0;
+        *(void **)(0x18 + arg0) = (void *)func_001890E0;
         break;
     case 0x190:
-        *(void **)(arg0 + 0x18) = (void *)func_0018A188;
+        do {
+            *(void **)(arg0 + 0x18) = (void *)func_0018A188;
+        } while (0);
         break;
     case 0x1F4:
         *(void **)(arg0 + 0x18) = (void *)func_0018A450;
@@ -960,12 +984,16 @@ void data_0018AFF0(char *arg0)
         break;
     case 0x2BC:
         *(void **)(arg0 + 0x18) = (void *)func_0018A980;
+        for (int gone = 0; gone; gone = 0) ;
         break;
     case 0x320:
-        *(void **)(arg0 + 0x18) = (void *)func_0018ABF8;
-        break;
+        for (u8 gone = 0; gone < 1; gone++)
+        {
+            break;
+        }
     case 0x384:
         *(void **)(arg0 + 0x18) = (void *)func_001895C8;
+        *(void **)(arg0 + 0x18) = (void *)func_0018ABF8;
         break;
     case 0x3E8:
         *(void **)(arg0 + 0x18) = (void *)func_00189A08;

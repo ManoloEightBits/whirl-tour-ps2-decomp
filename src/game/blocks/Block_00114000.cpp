@@ -924,34 +924,44 @@ int rand();
 
 extern "C" void func_00114318(char *arg0, f32 fparg0)
 {
-    f32 t = *(f32 *)(arg0 + 0x58) + fparg0;
+    f32 t;
+    t = *(f32 *)(0x58 + arg0) + fparg0;
     *(f32 *)(arg0 + 0x58) = t;
-    if (t > 0.25f)
+    __typeof__(t) tmp3 = t;
+    if (0.25f < tmp3)
     {
-        int *objs = (int *)(arg0 + 0x64);
-        int idx = *(int *)(arg0 + 0x60);
-        if (objs[idx])
-            PhysicsRelease1F3A70__FPv(objs[idx]);
+        int *objs;
+        objs = (int *)(arg0 + 0x64);
+        if (objs[(*(int *)(0x60 + arg0))])
+            PhysicsRelease1F3A70__FPv(objs[(*(int *)(arg0 + 0x60))]);
+        __typeof__((rand() % 101)) tmp1 = (rand() % 101);
         f32 pos[3];
-        pos[0] = (f32)((rand() % 101) - 0x32) * 0.02f;
-        pos[1] = 0.0f;
+        pos[0] = (f32)(tmp1 - 0x32) * 0.02f;
+        for (s8 gone = 0; gone; gone = 0) ;
         pos[2] = (f32)((rand() % 101) - 0x32) * 0.02f;
         Vec3NormalizeScaled1B5158__FP5Vec3fT0f(pos, pos, 3.0f);
         pos[1] = 1.2f;
         f32 quat[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-        objs[idx] = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(*(int *)arg0, pos, quat, 0);
-        func_001F48A0__Fi(objs[idx]);
+        __typeof__(objs) tmp2 = objs;
+        pos[1] = 0.0f;
+        { int gone = 0; while (gone) gone = 0; }
+        objs[(*(int *)(0x60 + arg0))] = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(*(int *)arg0, pos, quat, 0);
+        func_001F48A0__Fi(tmp2[(*(int *)(arg0 + 0x60))]);
         f32 tgt[3];
         tgt[0] = (f32)((rand() % 101) - 0x32) * 0.004f;
         tgt[1] = (f32)(rand() % 10001) * 0.00005f + 0.5f;
         tgt[2] = (f32)((rand() % 101) - 0x32) * 0.004f;
         f32 dir[3] = { tgt[0] - pos[0], tgt[1] - pos[1], tgt[2] - pos[2] };
+        __typeof__(dir[2]) tmp5 = dir[2];
         Vec3NormalizeScaled1B5158__FP5Vec3fT0f(dir, dir, 4.0f);
-        f32 vel[3] = { dir[0], dir[1], dir[2] };
-        func_001F4700__FP15UnkIVPObj1F48A0P5Vec3f(objs[idx], vel);
-        *(int *)(arg0 + 0x8C + idx * 4) = rand() % 10;
+        { int gone = 0; do { } while (gone); }
+        __typeof__(tmp2[(*(int *)(arg0 + 0x60))]) tmp4 = tmp2[(*(int *)(0x60 + arg0))];
+        __typeof__(dir[1]) tmp6 = dir[1];
+        f32 vel[3] = { dir[0], tmp6, tmp5 };
+        func_001F4700__FP15UnkIVPObj1F48A0P5Vec3f(tmp4, vel);
+        *(int *)(0x8C + arg0 + 4 * (*(int *)(0x60 + arg0))) = rand() % 10;
+        *(int *)(0x60 + arg0) = (1 + (*(int *)(arg0 + 0x60))) % 10;
         *(f32 *)(arg0 + 0x58) = 0.0f;
-        *(int *)(arg0 + 0x60) = (idx + 1) % 10;
     }
 }
 #endif

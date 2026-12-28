@@ -435,12 +435,13 @@ struct Vec3_100E40
 // 74/260 diffs: hoist of i=0 and arg0+0x80 across PhysicsDestroy, & ~2 / & ~4 scheduling
 void func_00100E40(char *arg0, f32 fparg0)
 {
+    f32 t;
     f32 sp0[3];
+    char *sndEntry;
     f32 sp10[3];
     f32 sp20[3];
 
-    char *p68 = *(char **)(arg0 + 0x68);
-    f32 *v = (f32 *)(*(char **)(p68 + 0x9C) + 0xB0);
+    f32 *v = (f32 *)(*(char **)((*(char **)(arg0 + 0x68)) + 0x9C) + 0xB0);
     if (v[0] * v[0] + v[1] * v[1] + v[2] * v[2] < 2.0f)
     {
         *(int *)(arg0 + 0x18) |= 0x200;
@@ -450,28 +451,32 @@ void func_00100E40(char *arg0, f32 fparg0)
     {
         if (*(int *)(arg0 + 0x18) & 0x200)
         {
-            f32 t = *(f32 *)(arg0 + 0x74) - fparg0;
+            t = *(f32 *)(arg0 + 0x74) - fparg0;
             *(f32 *)(arg0 + 0x74) = t;
             if (t <= 0.0f)
             {
                 *(int *)(arg0 + 0x18) = (*(int *)(arg0 + 0x18) | 0x900) & ~1;
-                PhysicsDestroy1F21A8(*(void **)(arg0 + 0x68));
+                PhysicsDestroy1F21A8(*(void **)(0x68 + arg0));
                 PhysicsClear1F34B0(*(void **)(arg0 + 0x68), 0);
                 GetObjectTransformNow1F3F30(*(void **)(arg0 + 0x68), sp10, sp0);
                 sp20[0] = sp0[0];
                 sp20[1] = sp0[1];
                 sp20[2] = sp0[2];
+                for (u8 gone = 0; gone < 0; gone++) ;
                 f32 *m = (f32 *)(arg0 + 0x80);
                 f32 *p = sp20;
                 m[12] = p[0];
-                do { m[13] = p[1]; } while (0);
-                m[14] = p[2];
                 m[15] = 1.0f;
-                for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x60) + 2); i++)
+                m[14] = p[2];
+                do { m[13] = p[1]; } while (0);
+                u8 i = 0;
+                if (i < *(u8 *)(*(char **)(arg0 + 0x60) + 2))
                 {
-                    Mat4x4Copy1B3900((*(char ***)(arg0 + 0x6C))[i] + 0x30, arg0 + 0x80);
-                    char *node = (*(char ***)(arg0 + 0x6C))[i];
-                    *(f32 *)(node + 0x70) = *(f32 *)(*(char **)(node + 0x10) + 0x4C);
+                    do {
+                        Mat4x4Copy1B3900((*(char ***)(arg0 + 0x6C))[i] + 0x30, arg0 + 0x80);
+                        *(f32 *)(((*(char ***)(arg0 + 0x6C))[i]) + 0x70) = *(f32 *)(*(char **)(((*(char ***)(arg0 + 0x6C))[i]) + 0x10) + 0x4C);
+                        i += 1;
+                    } while (i < *(u8 *)(*(char **)(arg0 + 0x60) + 2));
                 }
             }
             goto after_6;
@@ -480,13 +485,16 @@ void func_00100E40(char *arg0, f32 fparg0)
     if (*(int *)(arg0 + 0x18) & 6)
     {
         *(int *)(arg0 + 0x18) = (*(int *)(arg0 + 0x18) | 0x900) & ~2 & ~4;
+        u8 i = 0;
         PhysicsDestroy1F21A8(*(void **)(arg0 + 0x68));
         PhysicsClear1F34B0(*(void **)(arg0 + 0x68), 0);
-        for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x60) + 2); i++)
+        if (i < *(u8 *)(*(char **)(arg0 + 0x60) + 2))
         {
-            Mat4x4Copy1B3900((*(char ***)(arg0 + 0x6C))[i] + 0x30, arg0 + 0x80);
-            char *node = (*(char ***)(arg0 + 0x6C))[i];
-            *(f32 *)(node + 0x70) = *(f32 *)(*(char **)(node + 0x10) + 0x4C);
+            do {
+                Mat4x4Copy1B3900((*(char ***)(arg0 + 0x6C))[i] + 0x30, arg0 + 0x80);
+                *(f32 *)(((*(char ***)(arg0 + 0x6C))[i]) + 0x70) = *(f32 *)(*(char **)(((*(char ***)(arg0 + 0x6C))[i]) + 0x10) + 0x4C);
+                i += 1;
+            } while (i < *(u8 *)(*(char **)(0x60 + arg0) + 2));
         }
     }
 after_6:
@@ -494,28 +502,36 @@ after_6:
     if (*(int *)(arg0 + 0x18) & 0x100)
     {
         char *p64 = *(char **)(arg0 + 0x64);
-        if (*(u8 *)(p64 + 0x16) != 0 && (*(int *)(arg0 + 0x18) & 0x800))
+        if (*(u8 *)(p64 + 0x16) && (*(int *)(arg0 + 0x18) & 0x800))
         {
-            char *sndEntry = p64 + (rand() % (int)*(u8 *)(*(char **)(arg0 + 0x64) + 0x16)) * 4;
+            sndEntry = p64 + (rand() % (int)*(u8 *)(*(char **)(0x64 + arg0) + 0x16)) * 4;
             (*(SoundEffect **)(arg0 + 0x70))->SetSoundId(*(int *)(sndEntry + 0xA4));
             (*(SoundEffect **)(arg0 + 0x70))->mField20 =
                 ((f32)((rand() % 101) - 50) * 0.02f >= 0.0f) ? 1.25f : 0.75f;
-            (*(SoundEffect **)(arg0 + 0x70))->mField1C = 1.0f - (f32)(rand() % 10001) * 0.00002f;
-            SoundEffect *sfx2 = *(SoundEffect **)(arg0 + 0x70);
+            __typeof__((rand() % 10001)) tmp1 = (rand() % 10001);
+            (*(SoundEffect **)(arg0 + 0x70))->mField1C = 1.0f - (f32)tmp1 * 0.00002f;
+            SoundEffect *sfx2;
+            sfx2 = *(SoundEffect **)(arg0 + 0x70);
             f32 *pos = (f32 *)(arg0 + 0xB0);
             sfx2->mPos00[0] = pos[0];
             sfx2->mPos00[1] = pos[1];
             sfx2->mPos00[2] = pos[2];
-            (*(SoundEffect **)(arg0 + 0x70))->Start1419A0(0);
+            (*(SoundEffect **)(0x70 + arg0))->Start1419A0(0);
             *(int *)(arg0 + 0x18) &= ~0x800;
         }
-        for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x60) + 2); i++)
+        u8 i;
+        i = 0;
+        if (i < *(u8 *)(*(char **)(arg0 + 0x60) + 2))
         {
-            func_00192820((*(UnkNode ***)(arg0 + 0x6C))[i], fparg0);
+            do {
+                func_00192820((*(UnkNode ***)(arg0 + 0x6C))[i], fparg0);
+                i++;
+            } while (i < *(u8 *)(*(char **)(arg0 + 0x60) + 2));
         }
-        f32 t = *(f32 *)(arg0 + 0x78) - fparg0;
-        *(f32 *)(arg0 + 0x78) = t;
-        if (t <= 0.0f)
+        f32 t;
+        t = *(f32 *)(arg0 + 0x78) - fparg0;
+        *(f32 *)(arg0 + 0x78) = (*(f32 *)(arg0 + 0x78) - fparg0);
+        if (0.0f >= t)
         {
             *(int *)(arg0 + 0x18) |= 0x80000000;
         }
@@ -538,82 +554,90 @@ struct UnkEntry102048
 // 175/189 diffs: needs Vec3f operator- / LenSq stack layout + register allocation
 void func_00102048(UnkObj102EE8 *arg0, f32 *arg1, UnkEntry102048 *arg2, UnkEntry102048 *arg3, int arg4)
 {
+    int found = 0;
     int count = 0;
     int rem = arg4;
     arg3->mId00 = -1;
     f32 maxDist = 0.0f;
-    int found = 0;
 
     for (int i = 0; i < arg0->mArr04->GetCount(); i++)
     {
         char *elem = *(char **)ArrayGetElement1BB098(arg0->mArr04, i);
-        if (*(u8 *)(elem + 0x1E) == 1 && !(*(int *)(elem + 0x20) & 0x20000000))
+        __typeof__(*(u8 *)(elem + 0x1E)) tmp3 = *(u8 *)(elem + 0x1E);
+        if (tmp3 == 1 && !(*(int *)(elem + 0x20) & 0x20000000))
         {
             char *vt = *(char **)(elem + 0x9C);
             f32 *pos = (*(f32 *(**)(void *))(vt + 0x2C))(elem + *(s16 *)(vt + 0x28));
+            rem = *(s8 *)(0x1D + elem);
             f32 dx = arg1[0] - pos[0];
-            f32 dy = arg1[1] - pos[1];
-            f32 dz = arg1[2] - pos[2];
-            f32 dist = dx * dx + dy * dy + dz * dz;
-            int id = *(s8 *)(elem + 0x1D);
+            __typeof__(pos[1]) tmp5 = pos[1];
+            f32 dy = arg1[1] - tmp5;
+            f32 dist = dx * dx + dy * dy + (arg1[2] - pos[2]) * (arg1[2] - pos[2]);
 
-            if (arg2->mId00 == id)
-            {
-                arg2->mDist10 = dist;
-                found = 1;
-                char *vt2 = *(char **)(elem + 0x9C);
-                arg2->mVal14 = (*(f32 (**)(void *))(vt2 + 0x44))(elem + *(s16 *)(vt2 + 0x40));
-                char *vt3 = *(char **)(elem + 0x9C);
-                f32 *p = (*(f32 *(**)(void *))(vt3 + 0x2C))(elem + *(s16 *)(vt3 + 0x28));
-                arg2->mPos04[0] = p[0];
-                arg2->mPos04[1] = p[1];
-                arg2->mPos04[2] = p[2];
-            }
-            else
-            {
-                UnkEntry102048 *dst = 0;
-                if (rem > 0)
+            do {
+                if (arg2->mId00 == rem)
                 {
-                    if (maxDist < dist)
-                    {
-                        maxDist = dist;
-                    }
-                    rem--;
-                    dst = &arg3[count++];
-                    dst->mId00 = id;
-                }
-                else if (dist < maxDist)
-                {
-                    int worst = 0;
-                    f32 worstDist = arg3[0].mDist10;
-                    for (int j = 1; j < arg4; j++)
-                    {
-                        if (worstDist < arg3[j].mDist10)
-                        {
-                            worstDist = arg3[j].mDist10;
-                            worst = j;
-                        }
-                    }
-                    maxDist = dist;
-                    dst = &arg3[worst];
-                    dst->mId00 = *(s8 *)(elem + 0x1D);
-                }
-                if (dst != 0)
-                {
-                    dst->mDist10 = dist;
-                    char *vt2 = *(char **)(elem + 0x9C);
-                    dst->mVal14 = (*(f32 (**)(void *))(vt2 + 0x44))(elem + *(s16 *)(vt2 + 0x40));
+                    found = 1;
+                    arg2->mDist10 = dist;
+                    arg2->mVal14 = (*(f32 (**)(void *))((*(char **)(elem + 0x9C)) + 0x44))(elem + *(s16 *)(0x40 + (*(char **)(elem + 0x9C))));
                     char *vt3 = *(char **)(elem + 0x9C);
                     f32 *p = (*(f32 *(**)(void *))(vt3 + 0x2C))(elem + *(s16 *)(vt3 + 0x28));
-                    dst->mPos04[0] = p[0];
-                    dst->mPos04[1] = p[1];
-                    dst->mPos04[2] = p[2];
+                    arg2->mPos04[0] = p[0];
+                    arg2->mPos04[2] = p[2];
+                    do {
+                        arg2->mPos04[1] = p[1];
+                    } while (0);
                 }
-            }
+                else
+                {
+                    UnkEntry102048 *dst = 0;
+                    __typeof__(elem) tmp1 = elem;
+                    if (rem > 0)
+                    {
+                        if (maxDist < dist)
+                        {
+                            maxDist = dist;
+                        }
+                        rem -= (1);
+                        dst = &arg3[count++];
+                        dst->mId00 = rem;
+                    }
+                    else if (dist < maxDist)
+                    {
+                        int worst = 0;
+                        __typeof__(maxDist) tmp2 = maxDist;
+                        f32 worstDist = arg3[0].mDist10;
+                        s32 j = 1;
+                        while (j < arg4)
+                        {
+                            if (worstDist < arg3[j].mDist10)
+                            {
+                                worstDist = arg3[j].mDist10;
+                                worst = j;
+                            }
+                            j += 1;
+                        }
+                        dst = &arg3[worst];
+                        tmp2 = dist;
+                        __typeof__(*(s8 *)(tmp1 + 0x1D)) tmp4 = *(s8 *)(tmp1 + 0x1D);
+                        dst->mId00 = tmp4;
+                    }
+                    if (dst != 0)
+                    {
+                        dst->mVal14 = (*(f32 (**)(void *))((*(char **)(tmp1 + 0x9C)) + 0x44))(tmp1 + *(s16 *)((*(char **)(tmp1 + 0x9C)) + 0x40));
+                        char *vt3 = *(char **)(tmp1 + 0x9C);
+                        dst->mDist10 = dist;
+                        f32 *p = (*(f32 *(**)(void *))(vt3 + 0x2C))(tmp1 + *(s16 *)(vt3 + 0x28));
+                        dst->mPos04[0] = p[0];
+                        dst->mPos04[1] = p[1];
+                        dst->mPos04[2] = p[2];
+                    }
+                }
+            } while (0);
         }
     }
 
-    if (found == 0)
+    if (0 == found)
     {
         arg2->mId00 = -1;
     }
@@ -934,81 +958,91 @@ void *func_00101D08(char *arg0, f32 fparg0)
 // 175/210 diffs: register allocation & loop scheduling
 void func_00102858(char *arg0, char *arg1, int arg2)
 {
-    int f5 = 0;
+    f32 *p2;
+    char *vt2;
+    f32 *p1;
+    f32 *p3;
     int f4 = 0;
-    int count = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 8));
-    for (int i = arg2 + 1; i < count; i++)
+    s16 f5 = 0;
+    int count = GetCount__14UnkArray1BB0D0(*(int *)(8 + arg0));
+    int i = arg2 + 1;
+    if (i < count)
     {
-        if (i != arg2)
-        {
-            char *s2 = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 8), i);
-            if (*(u8 *)(s2 + 0x1E) == 3)
+        do {
+            if (i != arg2)
             {
-                char *vt1 = *(char **)(s2 + 0x9C);
-                char *vt2 = *(char **)(arg1 + 0x9C);
-                f32 *p1 = (*(f32 *(**)(void *))(vt1 + 0x2C))(s2 + *(s16 *)(vt1 + 0x28));
-                f32 *p2 = (*(f32 *(**)(void *))(vt2 + 0x2C))(arg1 + *(s16 *)(vt2 + 0x28));
-                Vec3f d;
-                d.x = p1[0] - p2[0];
-                d.y = p1[1] - p2[1];
-                d.z = p1[2] - p2[2];
-                f32 d2 = d.x * d.x + d.y * d.y + d.z * d.z;
-                f32 len = sqrtf(d2);
-                if (len > 0.00001f)
+                char *s2 = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 8), i);
+                if (*(u8 *)(0x1E + s2) == 3)
                 {
-                    f32 inv = 1.0f / len;
-                    d.z *= inv;
-                    d.x *= inv;
-                    d.y *= inv;
-                }
-                if (d2 < 4.0f)
-                {
-                    char *vt3 = *(char **)(arg1 + 0x9C);
-                    f32 *p3 = (*(f32 *(**)(void *))(vt3 + 0x34))(arg1 + *(s16 *)(vt3 + 0x30));
-                    if (p3[0] * d.x + p3[1] * d.y + p3[2] * d.z > 0.9f)
+                    p1 = (*(f32 *(**)(void *))((*(char **)(s2 + 0x9C)) + 0x2C))(s2 + *(s16 *)((*(char **)(s2 + 0x9C)) + 0x28));
+                    p2 = (*(f32 *(**)(void *))(vt2 + 0x2C))(arg1 + *(s16 *)(vt2 + 0x28));
+                    Vec3f d;
+                    d.x = p1[0] - p2[0];
+                    do
                     {
-                        f5 = 1;
-                    }
-                    char *vt4 = *(char **)(s2 + 0x9C);
-                    f32 *p4 = (*(f32 *(**)(void *))(vt4 + 0x34))(s2 + *(s16 *)(vt4 + 0x30));
-                    if (p4[0] * d.x + p4[1] * d.y + p4[2] * d.z < -0.9f)
-                    {
-                        f4 = 1;
-                    }
-                    if (d2 < 1.0f)
-                    {
-                        f5 = 1;
-                        f4 = 1;
-                    }
-                }
-                if (f4 != 0)
-                {
-                    *(int *)(s2 + 0x20) |= 0x800000;
-                }
-                if (f5 != 0 && f4 != 0)
-                {
-                    char *vt5 = *(char **)(arg1 + 0x9C);
-                    *(int *)(arg1 + 0x20) |= 0x84;
-                    f32 *p5 = (*(f32 *(**)(void *))(vt5 + 0x3C))(arg1 + *(s16 *)(vt5 + 0x38));
-                    if (p5[0] * d.x + p5[1] * d.y + p5[2] * d.z < 0.0f)
-                    {
-                        *(int *)(arg1 + 0x20) |= 0x80000;
-                    }
-                    else
-                    {
-                        *(int *)(arg1 + 0x20) &= ~0x80000;
-                    }
+                        vt2 = *(char **)(0x9C + arg1);
+                        d.z = p1[2] - p2[2];
+                        do {
+                            d.y = p1[1] - p2[1];
+                        } while (0);
+                        f32 d2 = d.x * d.x + d.y * d.y + d.z * d.z;
+                        if ((sqrtf(d2)) > 0.00001f)
+                        {
+                            d.x *= (1.0f / (sqrtf(d2)));
+                            d.z *= (1.0f / (sqrtf(d2)));
+                            d.y *= (1.0f / (sqrtf(d2)));
+                        }
+                        if (d2 < 4.0f)
+                        {
+                            char *vt4;
+                            p3 = (*(f32 *(**)(void *))((*(char **)(arg1 + 0x9C)) + 0x34))(arg1 + *(s16 *)((*(char **)(arg1 + 0x9C)) + 0x30));
+                            if (p3[0] * d.x + p3[1] * d.y + p3[2] * d.z > 0.9f)
+                            {
+                                do {
+                                    f5 = 1;
+                                } while (0);
+                            }
+                            vt4 = *(char **)(s2 + 0x9C);
+                            f32 *p4 = (*(f32 *(**)(void *))(vt4 + 0x34))(s2 + *(s16 *)(vt4 + 0x30));
+                            if (p4[0] * d.x + p4[1] * d.y + p4[2] * d.z < -0.9f)
+                            {
+                                f4 = 1;
+                            }
+                            if (d2 < 1.0f)
+                            {
+                                f5 = f4 = 1;
+                            }
+                        }
+                        if (0 != f4)
+                        {
+                            *(int *)(s2 + 0x20) |= (0x800000);
+                        }
+                        if (f5 != 0 && f4)
+                        {
+                            *(int *)(arg1 + 0x20) |= 0x84;
+                            p2 = (*(f32 *(**)(void *))((*(char **)(arg1 + 0x9C)) + 0x3C))(arg1 + *(s16 *)((*(char **)(arg1 + 0x9C)) + 0x38));
+                            if (p2[0] * d.x + p2[1] * d.y + p2[2] * d.z < 0.0f)
+                            {
+                            }
+                            else
+                            {
+                                *(int *)(arg1 + 0x20) |= 0x80000;
+                                *(int *)(arg1 + 0x20) &= ~0x80000;
+                            }
+                        }
+                    } while (0);
                 }
             }
-        }
+            i = i + (1);
+        } while (i < count);
     }
-    if (f5 != 0)
+    if (f5)
     {
         *(int *)(arg1 + 0x20) |= 0x800000;
     }
     else
     {
-        *(int *)(arg1 + 0x20) &= ~0x800000;
+        *(int *)(arg1 + 0x20) &= (~0x800000);
     }
 }
 #endif
@@ -1770,26 +1804,32 @@ static inline f32 WrapAngle102BA0(f32 a)
 // Moves a point towards its target and turns it with the pad.
 void func_00102BA0(UnkObj102BA0 *arg0, Vec3f *target, f32 dt)
 {
-    f32 rz = 0.0f;
-    f32 ry = 0.0f;
-    f32 rx = 0.0f;
+    Vec3f *pos;
+    f32 k;
+    f32 rx;
+    f32 rz;
+    f32 ry;
+    ry = 0.0f;
+    rx = rz = 0.0f;
     if (data_002659C0->mButtons18 & 0x800000)
     {
-        ry = data_002659C0->m64 * 0.75f;
-        rz = data_002659C0->m70 * 0.75f;
+        __typeof__(data_002659C0->m64) tmp1 = data_002659C0->m64;
+        ry = tmp1 * 0.75f;
+        rz = 0.75f * data_002659C0->m70;
     }
     if (data_002659C0->mButtons18 & 0x400000)
-        rx = data_002659C0->m70 * 2.0f * 5.0f;
+        rx = 2.0f * data_002659C0->m70 * 5.0f;
     Vec3f d;
-    Vec3f *pos = &arg0->mPos04;
+    pos = &arg0->mPos04;
+    for (s8 gone = 0; 0 > gone; gone++) ;
     d.Set(target->x - pos->x, target->y - pos->y, target->z - pos->z);
     do { arg0->m00 = 0; } while (0);
-    f32 k = dt * 5.0f;
+    k = dt * 5.0f;
     do { pos->x += d.x * k; } while (0);
     do { pos->y += d.y * k; pos->z += *(volatile f32 *)&d.z * k; } while (0);
-    do { arg0->mRot20.y += ry * 2.0f * dt; } while (0);
-    do { arg0->mRot20.x += rx * 2.0f * dt; } while (0);
-    do { arg0->mRot20.z += rz * 2.0f * dt; } while (0);
+    do { arg0->mRot20.y += 2.0f * ry * dt; } while (0);
+    do { arg0->mRot20.x += 2.0f * rx * dt; } while (0);
+    do { arg0->mRot20.z += 2.0f * rz * dt; } while (0);
     do { arg0->mRot20.y = WrapAngle102BA0(arg0->mRot20.y); } while (0);
 }
 #endif
@@ -1809,6 +1849,7 @@ static inline void SetCross1014C8(Vec3f *out, const Vec3f *a, const Vec3f *b)
 // Makes the matrix of an object from a position and a direction, which is its third axis.
 void func_001014C8(void *arg0, Vec3f *pos, Vec3f *direction)
 {
+    f32 y;
     Vec3f side;
     Vec3f up;
     Vec3f dir;
@@ -1819,6 +1860,7 @@ void func_001014C8(void *arg0, Vec3f *pos, Vec3f *direction)
         f32 z = direction->z;
         dir.Set(x, y, z);
     }
+    __typeof__(arg0) tmp1 = arg0;
     size.Set(__builtin_fabsf(dir.x), __builtin_fabsf(dir.y), __builtin_fabsf(dir.z));
     if (size.x < size.y && size.x < size.z)
         up.Set(1.0f, 0.0f, 0.0f);
@@ -1827,17 +1869,18 @@ void func_001014C8(void *arg0, Vec3f *pos, Vec3f *direction)
     else
         up.Set(0.0f, 0.0f, 1.0f);
     SetCross1014C8(&side, &up, &dir);
+    Vec3f place;
     SetCross1014C8(&up, &dir, &side);
     UnkRows1014C8 *m;
-    do { m = (UnkRows1014C8 *)((char *)arg0 + 0x80); } while (0);
+    do { m = (UnkRows1014C8 *)((char *)tmp1 + 0x80); } while (0);
     do { ((f32 *)m)[0] = up.x; ((f32 *)m)[1] = up.y; ((f32 *)m)[2] = up.z; ((f32 *)m)[3] = 1.0f; } while (0);
     do { ((f32 *)m)[4] = side.x; ((f32 *)m)[5] = side.y; ((f32 *)m)[6] = side.z; ((f32 *)m)[7] = 1.0f; } while (0);
     do { ((f32 *)m)[8] = dir.x; ((f32 *)m)[9] = dir.y; ((f32 *)m)[10] = dir.z; ((f32 *)m)[11] = 1.0f; } while (0);
-    Vec3f place;
     {
         f32 z = pos->z;
-        f32 y = pos->y;
+        { int gone = 0; while (gone) gone = 0; }
         f32 x = pos->x;
+        y = pos->y;
         place.Set(x, y, z);
     }
     do { } while (0);
@@ -1873,6 +1916,7 @@ static inline void Abs101310(Vec3f *out, const Vec3f *a)
 // loads of `direction` (x, z, y in the game) and of `pos`, with the registers that follow from it.
 void func_00101310(char *arg0, void *posVoid, void *directionVoid)
 {
+    f32 one;
     Vec3f *pos = (Vec3f *)posVoid;
     Vec3f *direction = (Vec3f *)directionVoid;
     Vec3f side;
@@ -1881,7 +1925,7 @@ void func_00101310(char *arg0, void *posVoid, void *directionVoid)
     Vec3f size;
     Neg101310(&dir, direction);
     Abs101310(&size, &dir);
-    if (size.x < size.y && size.x < size.z)
+    if (!(size.x >= size.y) && size.x < size.z)
         up.Set(1.0f, 0.0f, 0.0f);
     else if (size.y < size.x && size.y < size.z)
         up.Set(0.0f, 1.0f, 0.0f);
@@ -1894,7 +1938,7 @@ void func_00101310(char *arg0, void *posVoid, void *directionVoid)
     {
         m = (UnkRows101310 *)((char *)arg0 + 0x80);
     } while (0);
-    f32 one = 1.0f;
+    one = 1.0f;
     do
     {
         ((f32 *)m)[0] = up.x;
@@ -1907,7 +1951,9 @@ void func_00101310(char *arg0, void *posVoid, void *directionVoid)
         ((f32 *)m)[4] = side.x;
         ((f32 *)m)[5] = side.y;
         ((f32 *)m)[6] = side.z;
-        ((f32 *)m)[7] = 1.0f;
+        do {
+            ((f32 *)m)[7] = 1.0f;
+        } while (0);
     } while (0);
     do
     {
@@ -1918,13 +1964,11 @@ void func_00101310(char *arg0, void *posVoid, void *directionVoid)
     } while (0);
     Vec3f place;
     {
-        f32 z_ = pos->z;
-        f32 y_ = pos->y;
-        f32 x_ = pos->x;
+        f32 y_ = ((Vec3f *)posVoid)->y;
         do
         {
-            place.z = z_;
-            place.x = x_;
+            place.z = (pos->z);
+            place.x = (pos->x);
             place.y = y_;
         } while (0);
     }
@@ -1932,9 +1976,10 @@ void func_00101310(char *arg0, void *posVoid, void *directionVoid)
     const Vec3f *p = &place;
     do
     {
-        m->mRows00[3].x = p->x;
         m->mRows00[3].y = p->y;
-        m->mRows00[3].z = p->z;
+        m->mRows00[3].x = p->x;
+        __typeof__(p->z) tmp1 = p->z;
+        m->mRows00[3].z = tmp1;
         m->mRows00[3].w = 1.0f;
     } while (0);
 }

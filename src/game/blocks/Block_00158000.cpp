@@ -295,16 +295,21 @@ extern "C" int ReadInt1C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *);
 void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
 {
     char sp0[0x100];
+    int v;
+    int idx;
+    u32 var_s4;
+    int *p38;
     char sp100[0x100];
     f32 sp200, sp204, sp208, sp20C, sp210, sp214, sp218, sp21C, sp220, sp224;
     u8 sp228;
-    int var_s7 = 0;
-    s8 var_s5 = 0;
-    s8 var_s4 = 0;
+    long var_s7;
+    var_s4 = var_s7 = 0;
+    u8 var_s5;
+    var_s5 = 0;
 
     arg0->ReadString1C2C78("name", arg2);
     func_001594C8(arg1);
-    while (arg0->mEof102C == 0 && var_s7 == 0)
+    while (!arg0->mEof102C && !(0 != var_s7))
     {
         arg0->NextKeyword1C1D28(data_00262340);
         switch (arg0->mToken14)
@@ -314,16 +319,16 @@ void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
             break;
         case 0:
             arg0->ReadString1C2C78("type", sp0);
-            arg0->ReadFloat1C3270("speed", &sp200);
             arg0->ReadFloat1C3270("damage", &sp204);
             arg0->ReadFloat1C3270("accuracy", &sp208);
             arg0->ReadFloat1C3270("maxoffset", &sp20C);
             arg0->ReadFloat1C3270("intervaltime", &sp210);
             arg0->ReadFloat1C3270("savetime", &sp214);
-            arg0->ReadFloat1C3270("boomtime", &sp218);
             arg0->ReadFloat1C3270("size", &sp21C);
+            arg0->ReadFloat1C3270("boomtime", &sp218);
             arg0->ReadFloat1C3270("quakewidth", &sp220);
             arg0->ReadFloat1C3270("weight", &sp224);
+            arg0->ReadFloat1C3270("speed", &sp200);
             if (strcmp(sp0, "throw") == 0)
             {
                 arg1[0] = 1;
@@ -340,49 +345,55 @@ void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
             {
                 arg1[0] = 1;
             }
-            *(f32 *)(arg1 + 0x10) = sp200;
+            *(f32 *)(0x10 + arg1) = sp200;
             *(f32 *)(arg1 + 0x18) = sp204;
             *(f32 *)(arg1 + 0x1C) = sp208;
-            *(f32 *)(arg1 + 0x20) = sp20C;
+            *(f32 *)(0x20 + arg1) = sp20C;
             *(f32 *)(arg1 + 4) = sp210;
-            *(f32 *)(arg1 + 0xC) = sp214;
-            *(f32 *)(arg1 + 8) = sp218;
+            *(f32 *)(0xC + arg1) = sp214;
             *(f32 *)(arg1 + 0x24) = sp21C;
+            *(f32 *)(arg1 + 8) = sp218;
             *(f32 *)(arg1 + 0x28) = sp220;
             *(f32 *)(arg1 + 0x14) = sp224;
             break;
         case 2:
             {
-                sp0[0] = 0;
+                sp0[0] = sp100[0] = 0;
                 memset(sp0 + 1, 0, 0xFF);
-                sp100[0] = 0;
                 memset(sp100 + 1, 0, 0xFF);
                 arg0->ReadString1C2C78("name", sp100);
                 do { arg0->ReadString1C2C78("collision", sp0); } while (0);
-                int *p2C = (int *)(arg1 + var_s5 * 4 + 0x2C);
+                int *p2C;
+                p2C = (int *)(arg1 + var_s5 * 4 + 0x2C);
                 *p2C = FindResourceOfType3_1262E0__Fi(HashStringCRC32(sp100));
-                int *p38 = (int *)(arg1 + var_s5 * 4 + 0x38);
+                p38 = (int *)((((var_s5 << 2))) + arg1 + 0x38);
                 *p38 = FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0));
-                if (*p2C == 0)
-                {
-                    arg1[0] = 0;
-                }
-                if (*p38 == 0)
-                {
-                    arg1[0] = 0;
-                }
-                var_s5 = (var_s5 + 1) & 0xFF;
+                do {
+                    if (*p2C == 0)
+                    {
+                        arg1[0] = 0;
+                    }
+                    if (*p38 == 0)
+                    {
+                        arg1[0] = 0;
+                    }
+                    sp0[0] = 0;
+                    var_s5 = 0xFF & (var_s5 + 1);
+                } while (0);
             }
-            break;
+            do
+            {
+                break;
+            } while (0);
         case 3:
             arg1[1] = var_s5;
             break;
         case 4:
             {
-                sp0[0] = 0;
-                memset(sp0 + 1, 0, 0xFF);
+                memset(1 + sp0, 0, 0xFF);
                 arg0->ReadString1C2C78("collision", sp0);
-                int v = FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0));
+                __typeof__(FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0))) tmp3 = FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0));
+                v = tmp3;
                 *(int *)(arg1 + 0x38) = v;
                 if (v == 0)
                 {
@@ -392,12 +403,13 @@ void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
             break;
         case 7:
             {
+                memset(1 + sp0, 0, 0x7F);
                 sp0[0] = 0;
-                memset(sp0 + 1, 0, 0x7F);
+                idx = var_s4;
                 arg0->ReadString1C2C78("name", sp0);
-                int idx = var_s4;
+                __typeof__(HashStringCRC32(sp0)) tmp2 = HashStringCRC32(sp0);
                 var_s4 = (var_s4 + 1) & 0xFF;
-                *(u32 *)(arg1 + idx * 4 + 0x44) = HashStringCRC32(sp0);
+                *(u32 *)(arg1 + (idx << 2) + 0x44) = tmp2;
             }
             break;
         case 8:
@@ -405,15 +417,17 @@ void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
             break;
         case 5:
             {
-                sp0[0] = 0;
                 memset(sp0 + 1, 0, 0xFF);
-                sp100[0] = 0;
-                memset(sp100 + 1, 0, 0xFF);
+                __typeof__(memset(sp100 + 1, 0, 0xFF)) tmp1 = memset(sp100 + 1, 0, 0xFF);
+                sp0[0] = 0;
                 arg0->ReadString1C2C78("collision", sp0);
+                sp100[0] = 0;
                 arg0->ReadString1C2C78("name", sp100);
                 ReadInt1C2D90__9UnkParserPCcPUc(arg0, "numofparticles", &sp228);
-                *(int *)(arg1 + 0x38) = FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0));
-                int v = FindResourceOfType3_1262E0__Fi(HashStringCRC32(sp100));
+                *(int *)(0x38 + arg1) = FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0));
+                tmp1;
+                int v;
+                v = FindResourceOfType3_1262E0__Fi(HashStringCRC32(sp100));
                 *(int *)(arg1 + 0x2C) = v;
                 arg1[1] = 1;
                 if (v == 0)
@@ -486,42 +500,56 @@ void DrawText19B758(TextObj *text);
 // 78/122 diffs: $s3/$s5 register allocation and loop branch scheduling
 void func_00158140(void *arg0, void *arg1, int arg2, int arg3, f32 fparg0, f32 fparg1)
 {
-    char buf[0x200];
-    TextObj *t = (TextObj *)arg1;
-    f32 y = fparg1;
+    f32 y;
+    TextObj *t;
+    t = (TextObj *)arg1;
     TEXT_SET_SCALE(t, 0.52f, 0.7f, 1.0f);
-    if (*(int *)arg0 != 0)
+    y = fparg1;
+    char buf[0x200];
+    if (*(int *)arg0)
     {
-        TEXT_SET_POS(t, fparg0, y, 0.0f);
-        t->mColor28 = 0x80808080;
+        TEXT_SET_POS(((TextObj *)arg1), fparg0, y, 0.0f);
+        do {
+            t->mColor28 = 0x80808080;
+        } while (0);
         t->mString30 = buf;
         sprintf(buf, GetText151D40((u16)*(int *)arg0), arg2);
         DrawText19B758(t);
-        y -= t->mHeight38 + 50.0f;
+        do { } while (0);
+        y -= 50.0f + t->mHeight38;
     }
-    if (*(int *)((char *)arg0 + 4) != 0)
+    if (*(int *)((char *)arg0 + 4))
     {
         TEXT_SET_POS(t, fparg0, y, 0.0f);
-        t->mColor28 = 0x80808080;
+        do {
+            t->mColor28 = 0x80808080;
+        } while (0);
         t->mString30 = buf;
         sprintf(buf, GetText151D40((u16)*(int *)((char *)arg0 + 4)), arg3);
         DrawText19B758(t);
-        y -= t->mHeight38 + 50.0f;
+        y = y - (t->mHeight38 + 50.0f);
     }
-    for (int i = 0; i < *(int *)((char *)arg0 + 0xC); i++)
+    int i;
+    i = 0;
+    while (i < *(int *)((char *)arg0 + 0xC))
     {
-        if (i == *(int *)((char *)arg0 + 8))
-        {
-            do { t->mColor28 = 0x80808080; } while (0);
-        }
-        else
-        {
-            t->mColor28 = 0x40404040;
-        }
+        do {
+            if (i == *(int *)((char *)arg0 + 8))
+            {
+                do { t->mColor28 = 0x80808080; } while (0);
+            }
+            else
+            {
+                t->mColor28 = 0x40404040;
+            }
+        } while (0);
         TEXT_SET_POS(t, fparg0, y, 0.0f);
         t->mString30 = GetText151D40(*(u16 *)(*(char **)((char *)arg0 + 0x10) + i * 0x10 + 4));
-        DrawText19B758(t);
         y -= 50.0f;
+        DrawText19B758(t);
+        do {
+            i += 1;
+        } while (0);
     }
 }
 #endif
@@ -648,11 +676,11 @@ f32 GetProgress18B760(void *);                               // 0x0018B760
 // 0x00158330: 147/174 diffs — $f29 register allocation for right = frac * 200.0f + 105.0f.
 void func_00158330(void *arg0Void, int arg1)
 {
-    char *arg0 = (char *)arg0Void;
     DrawBegin19A640();
+    char *arg0 = (char *)arg0Void;
     glDisable(0xB44);
     glDisable(0xB71);
-    if ((*(int *)(arg0 + 8) != 0 || *(int *)(arg0 + 0xC) != 0) && arg1 != 0)
+    if ((*(int *)(arg0 + 8) || *(int *)(0xC + arg0)) && arg1)
     {
         glColor4f(0.0f, 0.0f, 0.0f, 0.75f);
         glEnable(0xBE2);
@@ -664,31 +692,31 @@ void func_00158330(void *arg0Void, int arg1)
         glEnd();
         glDisable(0xBE2);
     }
-    if (*(int *)(arg0 + 8) != 0)
+    if (*(int *)(arg0 + 8))
     {
         func_00158140(*(void **)(arg0 + 8), *(void **)arg0, 1, (*(UnkObj18B7C0 **)(arg0 + 4))->GetField9C(), 100.0f, 900.0f);
     }
-    if (*(int *)(arg0 + 0xC) != 0)
+    if (*(int *)(arg0 + 0xC))
     {
         f32 top = (*(f32 *)(*(char **)arg0 + 8) - 25.0f) - 25.0f;
-        f32 frac = GetProgress18B760(*(void **)(arg0 + 4));
-        f32 bot = top + 25.0f;
+        f32 frac = GetProgress18B760(*(void **)(((char *)arg0Void) + 4));
         f32 t2 = top - 2.5f;
-        f32 b2 = bot + 2.5f;
-        f32 right = frac * 200.0f + 105.0f;
+        f32 b2;
+        b2 = (top + 25.0f) + 2.5f;
         glColor3f(0.0f, 0.0f, 0.0f);
         glBegin(5);
-        glVertex3f(103.25f, t2, 0.0f);
+        glVertex3f(103.25f, (top - 2.5f), 0.0f);
         glVertex3f(306.75f, t2, 0.0f);
         glVertex3f(103.25f, b2, 0.0f);
         glVertex3f(306.75f, b2, 0.0f);
         glEnd();
+        frac = frac * 200.0f + 105.0f;
         glColor3f(1.0f, 1.0f, 1.0f);
         glBegin(5);
         glVertex3f(105.0f, top, 0.0f);
-        glVertex3f(right, top, 0.0f);
-        glVertex3f(105.0f, bot, 0.0f);
-        glVertex3f(right, bot, 0.0f);
+        glVertex3f(frac, top, 0.0f);
+        glVertex3f((frac * 200.0f + 105.0f), (top + 25.0f), 0.0f);
+        glVertex3f(105.0f, (top + 25.0f), 0.0f);
         glEnd();
     }
     glEnable(0xB71);
@@ -703,31 +731,37 @@ extern "C" void **ArrayGetElement1BB098__FPvi(int, int);
 
 void func_0015B430(void *arg0)
 {
+    u16 count;
     struct Vec3 { f32 x, y, z; };
     struct Node { int id; Vec3 pos; };
+    char *arr = (char *)*ArrayGetElement1BB098__FPvi(*(int *)((char *)arg0 + 0x188), *(int *)((char *)arg0 + 0x18C));
     u32 best = 0xFFFFFFFF;
     u32 i = 0;
-    char *arr = (char *)*ArrayGetElement1BB098__FPvi(*(int *)((char *)arg0 + 0x188), *(int *)((char *)arg0 + 0x18C));
-    u16 count = *(u16 *)(arr + 0xC);
+    count = *(u16 *)(arr + 0xC);
     f32 bestDist = *(f32 *)(*(char **)((char *)arg0 + 0x1D8) + 0x4C);
-    if (best != 0 && count != 0)
+    __typeof__(bestDist) tmp4 = bestDist;
+    if (0 != best && 0 != count)
     {
         do
         {
             char *vt = *(char **)((char *)arg0 + 0x9C);
             typedef Vec3 *(*PosFn)(void *);
-            Node *p = (Node *)(arr + (i * *(u8 *)(arr + 1) * 4) + 0x10);
-            Vec3 *pos = ((PosFn)(*(void **)(vt + 0x2C)))((char *)arg0 + *(s16 *)(vt + 0x28));
-            f32 dx = p->pos.x - pos->x;
-            f32 dy = p->pos.y - pos->y;
+            Node *p = (Node *)(arr + (0x10 + (i * *(u8 *)(arr + 1) * 4)));
+            Vec3 *pos = ((PosFn)(*(void **)(0x2C + vt)))((char *)arg0 + *(s16 *)(vt + 0x28));
             f32 dz = p->pos.z - pos->z;
-            f32 dist = dx * dx + dy * dy + dz * dz;
-            if (dist <= bestDist)
-            {
-                bestDist = dist;
-                best = i % *(u16 *)(arr + 0xC);
-            }
-            i++;
+            f32 dx = p->pos.x - pos->x;
+            __typeof__(p->pos.y) tmp1 = p->pos.y;
+            for (s8 gone = 0; !(gone >= 0); gone++) ;
+            __typeof__(tmp4) tmp3 = bestDist;
+            f32 dy = tmp1 - pos->y;
+            do {
+                i += (1);
+                if ((dx * dx + dy * dy + dz * dz) <= tmp3)
+                {
+                    best = i % *(u16 *)(arr + 0xC);
+                    tmp3 = (dx * dx + dy * dy + dz * dz);
+                }
+            } while (0);
         } while ((i % *(u16 *)(arr + 0xC)) != best && (best != 0xFFFFFFFF || i != *(u16 *)(arr + 0xC)));
     }
     if (best != 0xFFFFFFFF)
@@ -739,8 +773,8 @@ void func_0015B430(void *arg0)
     {
         char *vt = *(char **)((char *)arg0 + 0x9C);
         typedef Vec3 *(*PosFn)(void *);
-        Vec3 *pos = ((PosFn)(*(void **)(vt + 0x2C)))((char *)arg0 + *(s16 *)(vt + 0x28));
-        *(Vec3 *)((char *)arg0 + 0x174) = *pos;
+        __typeof__((*(void **)(0x2C + vt))) tmp2 = (*(void **)(vt + 0x2C));
+        *(Vec3 *)((char *)arg0 + 0x174) = *(((PosFn)tmp2)((char *)arg0 + *(s16 *)(vt + 0x28)));
         *(int *)((char *)arg0 + 0x134) = (*(int *)((char *)arg0 + 0x134) & ~0x60) | 0x10;
     }
 }
@@ -1390,43 +1424,49 @@ struct UnkEnemy15B230
 // 0x0015B230: the game folds the first test of the inner loop and spills the flag.
 void func_0015B230(UnkEnemy15B230 *enemy)
 {
-    int found = 0;
-    f32 best = enemy->mDef1D8->mRange4C;
-    for (int i = 0; i < GetCount__14UnkArray1BB0D0(enemy->mPaths188); i++)
+    u32 j;
+    Vec3f *own;
+    f32 best;
+    u8 found;
+    best = enemy->mDef1D8->mRange4C;
+    found = 0;
+    int i = 0;
+    while (i < GetCount__14UnkArray1BB0D0(enemy->mPaths188))
     {
         if (i != enemy->mPath18C)
         {
+            j = 0;
             UnkPath15B230 *path = *(UnkPath15B230 **)ArrayGetElement1BB098__FPvi__FPvi(enemy->mPaths188, i);
             u32 near = 0xFFFFFFFF;
-            u32 j = 0;
-            while (j % path->mCount0C != near && (near != 0xFFFFFFFF || j != path->mCount0C))
+            while (j % path->mCount0C != near && (near != 0xFFFFFFFF || !(j == path->mCount0C)))
             {
                 UnkPathPoint15B230 *point = (UnkPathPoint15B230 *)&path->mPoints10[j * path->mWords01];
-                Vec3f *own = VIRT_158AC8(enemy, 5);
+                __typeof__(VIRT_158AC8(enemy, 5)) tmp2 = VIRT_158AC8(enemy, 5);
+                while (1) { break; }
+                own = tmp2;
+                __typeof__(point->mPos04.z) tmp3 = point->mPos04.z;
                 Vec3f diff;
+                __typeof__(point->mPos04.y) tmp1 = point->mPos04.y;
                 diff.x = point->mPos04.x - own->x;
-                diff.y = point->mPos04.y - own->y;
-                diff.z = point->mPos04.z - own->z;
-                f32 dist = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
-                if (dist <= best)
+                diff.z = tmp3 - own->z;
+                diff.y = tmp1 - own->y;
+                if ((diff.x * diff.x + diff.y * diff.y + diff.z * diff.z) <= best)
                 {
-                    best = dist;
+                    best = (diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
                     near = j % path->mCount0C;
                 }
-                j++;
+                found = 1;
+                j += 1;
             }
             if (near != 0xFFFFFFFF)
             {
                 enemy->mPoint190 = near;
-                found = 1;
                 enemy->mPath18C = i;
             }
         }
+        i++;
     }
-    if (found)
-        enemy->mState134 = (enemy->mState134 & ~0x10 & ~0x40) | 0x80;
-    else
-        enemy->mState134 = (enemy->mState134 & ~0x10 & ~0x40) | 0x100;
+    enemy->mState134 = (found) ? (enemy->mState134 & ~0x10 & ~0x40) | 0x80 : (enemy->mState134 & ~0x10 & ~0x40) | 0x100;
 }
 #endif
 
@@ -1542,43 +1582,47 @@ extern char data_002A32F0[];
 // (&quat in $fp vs 0x148($sp), shifting buf/v1F8/p194) and minor scheduling around pos.Set and the final node loop differ.
 void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int *arg7, f32 fparg0, int arg8, int arg9)
 {
-    AIAgentInit158D88((UnkObj158D88 *)arg0, arg9, 1);
+    u32 count2;
+    __typeof__(arg9) tmp2 = arg9;
+    AIAgentInit158D88((UnkObj158D88 *)arg0, tmp2, 1);
     *(void **)(arg0 + 0x9C) = &data_002A3620;
-    *(f32 *)(arg0 + 0x180) = 1e7f;
     *(u8 *)(arg0 + 0x13C) = 0xFF;
+    *(f32 *)(arg0 + 0x180) = 1e7f;
     *(int *)(arg0 + 0x20) = 0x40000000;
     *(char **)(arg0 + 0x1D8) = arg1;
     *(int **)(arg0 + 0x1DC) = arg7;
     *(int *)(arg0 + 0x134) = 0;
     *(f32 *)(arg0 + 0x138) = 1.0f;
-    *(int *)(arg0 + 0x168) = 0;
-    *(int *)(arg0 + 0x16C) = 0;
+    *(int *)(arg0 + 0x16C) = *(int *)(arg0 + 0x168) = 0;
     *(int *)(arg0 + 0x170) = 0;
     ((Vec3f *)(arg0 + 0x174))->Set(0.0f, 0.0f, 0.0f);
     arg0[0x13D] = 0x11;
-    *(void **)(arg0 + 0x1E0) = CreateBossObject15F6F0__FiPif(arg2, arg5, fparg0);
+    *(void **)(0x1E0 + arg0) = CreateBossObject15F6F0__FiPif(arg2, arg5, fparg0);
     int anim = CreateAnimModel119AF8__Fi(arg4);
     *(int *)(arg0 + 0x15C) = anim;
     SetField54__9AnimModelf(anim, 1.0f);
     Vec3f *v1F0 = (Vec3f *)(arg1 + 0x1F0);
     SetVec70__9AnimModelfff(*(int *)(arg0 + 0x15C), v1F0->x, v1F0->y, v1F0->z);
     SetField6C__9AnimModelf(*(int *)(arg0 + 0x15C), 5.0f);
-    int skelB = GetFirstSkelEntryB1B87E0__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
-    int field48 = GetField48__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
+    int skelB = GetFirstSkelEntryB1B87E0__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(0x15C + arg0)));
+    int field48 = GetField48__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(0x15C + arg0)));
     u32 count = Action1B6970__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
     {
         Mat4x4f sp0;
         Mat4x4Identity1B38D0__FPv(&sp0);
-        char *bossObj = *(char **)(arg0 + 0x1E0);
         sp0.row[3].x = 0.0f;
-        sp0.row[3].y = -*(f32 *)(*(char **)(bossObj + 0x8) + 0x3C);
+        while (1) { break; }
+        char *bossObj = *(char **)(arg0 + 0x1E0);
         sp0.row[3].z = 0.0f;
-        sp0.row[3].w = 1.0f;
-        Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(arg0 + 0xB0, &sp0, bossObj + 0x50);
+        sp0.row[3].y = -*(f32 *)(*(char **)(bossObj + 0x8) + 0x3C);
+        do {
+            sp0.row[3].w = 1.0f;
+        } while (0);
+        Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(arg0 + 0xB0, &sp0, 0x50 + bossObj);
     }
     Mat4x4Identity1B38D0__FPv(arg0 + 0xF0);
     *(int *)(arg0 + 0x130) = 0;
-    for (u32 i = 0; i < count; i++)
+    for (u32 i = 0; count > i; i++)
     {
         if (*(u8 *)(skelB + i * 0x20 + 0x1D) == 0x81)
             *(int *)(arg0 + 0x130) = field48 + i * 0x40;
@@ -1586,10 +1630,10 @@ void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int ar
     if (*(int *)(arg1 + 0x2C) != 0xE1)
     {
         *(int *)(arg0 + 0x158) = -1;
-        int skel = GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
+        u32 skel = GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
         for (int i = 0; i < Action1B6958__13AnimPlayer1B8i(GetField50__9AnimModel(*(int *)(arg0 + 0x15C))); i++)
         {
-            if (*(u8 *)(SkelGetEntryA1B6960__FPvi(skel, i) + 0x1D) == *(int *)(arg1 + 0x2C))
+            if (*(u8 *)(SkelGetEntryA1B6960__FPvi(skel, i) + 0x1D) == *(int *)(0x2C + arg1))
             {
                 *(int *)(arg0 + 0x158) = i;
                 break;
@@ -1602,9 +1646,12 @@ void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int ar
     char buf[256] = "";
     sprintf(buf, data_002A32E0, arg3);
     int res = FindResourceOfType5_1262B0__Fi(HashStringCRC32(buf));
-    void *def = FindPickupDef__FPCc(data_002A32F0);
-    InitEnvObjWithDef14FB08__FPvii(arg0, def, 0);
-    *(f32 *)(arg0 + 0x10) = *(f32 *)(arg1 + 0x10);
+    void *def;
+    def = FindPickupDef__FPCc(data_002A32F0);
+    do {
+        InitEnvObjWithDef14FB08__FPvii(arg0, def, 0);
+        *(f32 *)(arg0 + 0x10) = *(f32 *)(arg1 + 0x10);
+    } while (0);
     Vec3f *vE0 = (Vec3f *)(arg0 + 0xE0);
     {
         Vec3f pos;
@@ -1613,50 +1660,52 @@ void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int ar
         MatToQuat1B2DF0__FP5Vec4fPv(&quat, arg0 + 0xB0);
         char *actor = (char *)func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, &pos, &quat, res);
         *(char **)(arg0 + 0x1E4) = actor;
-        *(char **)(actor + 0xA8) = arg0;
+        *(char **)(0xA8 + actor) = arg0;
     }
     *(void **)(arg0 + 0x1E8) = __10IP_RotCtrlP10UnkCtrlObjf(__builtin_new(0x30), *(void **)(*(char **)(arg0 + 0x1E0) + 0xF8), 0.8f);
-    func_001F48E0(*(void **)(*(char **)(arg0 + 0x1E0) + 0xF8), *(void **)(arg0 + 0x1E4), 1.0f);
+    func_001F48E0(*(void **)(*(char **)(0x1E0 + arg0) + 0xF8), *(void **)(arg0 + 0x1E4), 1.0f);
     int skelB2 = GetFirstSkelEntryB1B87E0__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
     int field48_2 = GetField48__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
-    u32 count2 = Action1B6970__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
+    count2 = Action1B6970__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
     *(void **)(arg0 + 0xA0) = func_0018C028__FPcPvT0iT0N20(__builtin_new(0x3C), arg6, arg7, count2, skelB2, field48_2, arg0 + 0xB0);
-    *(int *)(arg0 + 0x164) = 0;
-    *(int *)(arg0 + 0x184) = 0;
+    *(int *)(arg0 + 0x184) = *(int *)(arg0 + 0x164) = 0;
     *(int *)(arg0 + 0x1EC) = 0;
-    for (u32 i = 0; i < 0x11U; i++)
-        *(int *)(arg0 + 0x194 + i * 4) = 0;
-    *(int *)(arg0 + 0x18C) = 0;
+    for (u32 i = 0; 0x11U > i; i++)
+        *(int *)(0x194 + ((i << 2) + arg0)) = 0;
     do { *(int *)(arg0 + 0x188) = arg8; } while (0);
+    *(int *)(0x18C + arg0) = 0;
     *(int *)(arg0 + 0x190) = 0;
-    if (arg8 == 0)
-        *(int *)(arg0 + 0x20) |= 0x400;
-    u8 idx = 0;
+    if (!arg8)
+        *(int *)(arg0 + 0x20) = *(int *)(arg0 + 0x20) | (0x400);
     *(void **)(arg0 + 0x1F0) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, ((f32 *)arg7)[0], vE0, 0, 1.0f, 1.0f);
+    u8 idx = 0;
     char *snd = (char *)__11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, ((f32 *)arg7)[1], vE0, 0, 1.0f, 1.0f);
     *(char **)(arg0 + 0x1F4) = snd;
-    *(int *)(snd + 0x2C) |= 1;
+    *(int *)(snd + 0x2C) |= (1);
     int arrSize = *(u8 *)(arg1 + 0x1FC) * 4;
-    int *arr = (int *)MemAlloc1BD958__Fi(arrSize);
+    int *arr;
+    arr = (int *)MemAlloc1BD958__Fi(arrSize);
     *(int **)(arg0 + 0x208) = arr;
     memset(arr, 0, arrSize);
-    if (*(u8 *)(arg1 + 0x1FC) != 0)
+    if (*(u8 *)!((arg1 + 0x1FC) == 0))
     {
-        int *ids = (int *)(arg1 + 0x200);
-        if (ids[0] != 0)
+        if (((int *)(arg1 + 0x200))[0] != 0)
         {
             do
             {
-                (*(int **)(arg0 + 0x208))[idx] = func_00194DE0__Fi(ids[idx]);
+                __typeof__(((int *)(arg1 + 0x200))) tmp1 = ((int *)(0x200 + arg1));
+                (*(int **)(arg0 + 0x208))[idx] = func_00194DE0__Fi(tmp1[idx]);
                 ResetNode194F90__FP7UnkNode((*(int **)(arg0 + 0x208))[idx]);
                 idx++;
-            } while (idx < *(u8 *)(arg1 + 0x1FC) && ids[idx] != 0);
+            } while (idx < *(u8 *)(arg1 + 0x1FC) && ((int *)(arg1 + 0x200))[idx] != 0);
         }
     }
     Vec3f *v1F8 = (Vec3f *)(arg0 + 0x1F8);
-    *(f32 *)(arg0 + 0x1F8) = *(f32 *)(arg0 + 0xE0);
-    v1F8->z = vE0->z;
-    v1F8->y = vE0->y;
+    do {
+        *(f32 *)(arg0 + 0x1F8) = *(f32 *)(arg0 + 0xE0);
+        v1F8->z = vE0->z;
+        v1F8->y = vE0->y;
+    } while (0);
     *(f32 *)(arg0 + 0x204) = 10.0f;
     *(int *)(arg0 + 0x20C) = CreateShadowCamera1987B0__Fv();
     *(int *)(arg0 + 0x210) = func_001515D8__Fv();

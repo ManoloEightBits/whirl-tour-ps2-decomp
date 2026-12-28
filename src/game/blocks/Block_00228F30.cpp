@@ -268,29 +268,42 @@ struct UnkRange229408 {
 
 int func_00229408(u32 arg0, UnkRange229408 *arg1)
 {
-    int best = -1;
-    if (arg1 != 0)
+    int best;
+    best = -1;
+    if (arg1)
     {
-        int i = 0;
-        for (UnkRange229408 *p = arg1; p->start != 0xFFFFFFFFU; p++, i++)
+        int i;
+        i = 0;
         {
-            if (arg0 >= p->start && arg0 < p->end)
+            UnkRange229408 *p;
+            p = arg1;
+            { int gone = 0; do { } while (gone); }
+            __typeof__(i) tmp1 = i;
+            do
             {
-                if (best == -1 || (arg1[best].end >= p->end && p->start >= arg1[best].start))
+                if (arg0 >= p->start && arg0 < p->end)
                 {
-                    best = i;
+                    if (best == -1 || (arg1[best].end >= p->end && arg1[best].start <= p->start))
+                    {
+                        best = tmp1;
+                    }
                 }
-            }
-            else if (best >= 0 && arg0 < p->start)
-            {
-                break;
-            }
+                else if (best >= 0 && arg0 < p->start)
+                {
+                    break;
+                    while (1) { break; }
+                }
+                p++, tmp1++;
+                { int gone = 0; do { } while (gone); }
+            } while (0xFFFFFFFFU != p->start);
         }
         if (best != -1)
         {
+            { int gone = 0; do { } while (gone); }
             return arg1[best].handler;
         }
     }
+    for (u8 gone = 0; gone < 0; gone++) ;
     return 0;
 }
 #endif
@@ -1234,26 +1247,31 @@ int func_002294E0(void *arg0, int arg1, int (**arg2)(void *, int, int), int arg3
         int idx = 0;
         char *base = (char *)arg1 + 8;
         char *pc;
-        if (arg3 != 0)
+        do
         {
-            int off = ((int)arg0 - (int)base) >> 4;
-            pc = *(char **)((char *)arg0 + 4) - 1;
-            idx = (~*(int *)(off * 0x10 + base) != 0) ? (off + 1) : off;
-        }
-        else
-        {
-            pc = (char *)arg0 - 1;
-        }
+            if (arg3 != 0)
+            {
+                idx = ((int)arg0 - (int)base) >> 4;
+                pc = *(char **)((char *)arg0 + 4) - 1;
+                if (~*(int *)(idx * 0x10 + base))
+                    idx = (idx + 1);
+                else
+                    idx = idx;
+            }
+            else
+            {
+                pc = (char *)arg0 - 1;
+            }
+        } while (0);
         u32 *p = (u32 *)(idx * 0x10 + base);
         while (*p != 0xFFFFFFFF)
         {
             if ((u32)pc >= p[0] && (u32)pc < p[1])
             {
-                int fde = (int)p[3];
-                if (fde != 0)
+                if (0 != ((int)p[3]))
                 {
                     int (*fn)(void *, int, int) = *arg2;
-                    if (fn != 0 && fn(arg2, fde, arg1) != 0)
+                    if (fn != 0 && fn(arg2, ((int)p[3]), arg1) != 0)
                     {
                         if (res == 0)
                             res = (int)p[2];
@@ -1266,6 +1284,7 @@ int func_002294E0(void *arg0, int arg1, int (**arg2)(void *, int, int), int arg3
                 }
             }
             p += 4;
+            { int gone = 0; do { } while (gone); }
         }
     }
     return res;

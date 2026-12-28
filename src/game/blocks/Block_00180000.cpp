@@ -1074,24 +1074,22 @@ struct UnkObj182C00
 // 0x00182C00: 34/38 diffs — hoisting return value 1 into $s3.
 int func_00182C00(UnkObj182C00 *arg0, int arg1, const char *arg2, int arg3, int arg4)
 {
-    int ret = 1;
-    do { arg0->mField04 = arg1; } while (0);
-    arg0->mField00 = 0;
-    arg0->mField0C = 0;
-    arg0->mField10 = 0;
-    arg0->mField08 = 0;
-    arg0->mField14 = 0;
+    arg0->mField00 = arg0->mField14 = 0;
     arg0->mField18 = arg3;
+    arg0->mField08 = arg0->mField0C = 0;
     arg0->mField1C = arg4;
     strcpy(arg0->mName20, arg2);
     strlwr(arg0->mName20);
     StreamReq1BFAF0 *req = (StreamReq1BFAF0 *)OpenFileRequest1BF6E8(arg2);
-    if (req != 0)
+    arg0->mField10 = 0;
+    __typeof__(arg1) tmp1 = arg1;
+    if (req)
     {
         arg0->mField0C = req->GetSize08();
         CloseFileRequest1BFB00((int)req);
     }
-    return ret;
+    do { arg0->mField04 = tmp1; } while (0);
+    return (1);
 }
 #endif
 
@@ -1719,27 +1717,41 @@ void func_00181248(char *arg0)
 void func_00180060(int arg0, char *arg1)
 {
     Vec3f sp0;
-    Vec3f sp10;
-    sp0.x = 0.0f;
+    Vec3f *v0;
     sp0.y = -1.0f;
+    sp0.x = 0.0f;
     sp0.z = 0.0f;
-    *(f32 *)(arg1 + 0x98) = func_00174448(arg1, &sp0);
-    QueueAnimById11A3E0(*(void **)(arg1 + 0x1A0), 0x67);
-    *(int *)(arg1 + 0x18) &= ~0x800;
-    char *a0 = *(char **)(arg1 + 0x1CC);
-    *(int *)(a0 + 4) &= ~7;
-    Vec3f *v0 = (Vec3f *)(arg1 + 0xD4);
-    sp10.x = v0->x;
-    sp10.y = v0->y;
-    sp10.z = v0->z;
-    f32 w = fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f);
+    __typeof__(func_00174448(arg1, &sp0)) tmp1 = func_00174448(arg1, &sp0);
+    *(f32 *)(arg1 + 0x98) = tmp1;
+    Vec3f sp10;
+    QueueAnimById11A3E0(*(void **)(0x1A0 + arg1), 0x67);
+    *(int *)(arg1 + 0x18) &= (((~0x800)));
+    do {
+        __typeof__((*(char **)(arg1 + 0x1CC))) tmp4 = (*(char **)(arg1 + 0x1CC));
+        __typeof__((*(char **)(arg1 + 0x1CC))) tmp3 = tmp4;
+        *(int *)(4 + (*(char **)(arg1 + 0x1CC))) = *(int *)(tmp3 + 4) & (~7);
+    } while (0);
     Vec4f sp10_4;
+    v0 = (Vec3f *)(0xD4 + arg1);
+    sp10.x = v0->x;
     sp10_4.x = sp10.x;
-    sp10_4.y = sp10.y;
+    do {
+        for (s8 gone = 0; gone; gone = 0) ;
+        sp10.z = v0->z;
+    } while (0);
+    sp10.y = v0->y;
+    __typeof__(sp10.y) tmp2 = sp10.y;
+    for (u8 gone = 0; !(gone >= 0); gone++) ;
     sp10_4.z = sp10.z;
+    f32 w;
+    w = fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f);
     sp10_4.w = w;
-    MatFromUpAndHeading184858(arg1 + 0xE0, &sp10_4, arg1 + 0x78);
-    func_00185918(*(void **)(arg1 + 0x500));
+    sp10_4.y = tmp2;
+    do {
+        MatFromUpAndHeading184858(arg1 + 0xE0, &sp10_4, 0x78 + arg1);
+        do { } while (0);
+    } while (0);
+    func_00185918(*(void **)(0x500 + arg1));
     *(int *)(arg1 + 0x5DC) = 0;
 }
 #endif
@@ -1748,16 +1760,18 @@ void func_00180060(int arg0, char *arg1)
 // 0x00183E90: 154/218 diffs — regalloc/stack layout of GapDesc_ParseXML.
 int ParseGap183E90(void *arg0, char *arg1, void *arg2)
 {
+    int ok;
     char typeStr[64];
     char nameStr[64];
-    char trickStr[64];
-    char actionStr[64];
     char catapultStr[64];
-    char onceStr[64];
+    char actionStr[64];
     char onewayStr[64];
+    char onceStr[64];
     int id;
+    s16 idx;
     int points;
-    int ok = 0;
+    char trickStr[64];
+    ok = 0;
 
     ReadInt1C2D90__9UnkParserPCcPUc(arg2, "id", &id);
     ReadString1C2C78__9UnkParserPCcPc(arg2, "type", typeStr);
@@ -1769,26 +1783,27 @@ int ParseGap183E90(void *arg0, char *arg1, void *arg2)
     ReadString1C2C78__9UnkParserPCcPc(arg2, "once", onceStr);
     ReadString1C2C78__9UnkParserPCcPc(arg2, "oneway", onewayStr);
 
-    int trickIdx = 0;
-    if (strlen(trickStr) != 0)
+    ok = 0;
+    if (strlen(trickStr))
     {
         int found = 0;
+        __typeof__(found) tmp2 = found;
         do
         {
-            if (strcmp(trickStr, GetTrickName125940__Fi(trickIdx)) != 0)
-                trickIdx++;
+            if (strcmp(trickStr, GetTrickName125940__Fi(ok)) != 0)
+                ok++;
             else
                 found = 1;
-        } while (!found && trickIdx < 0x51);
+        } while (!tmp2 && ok < 0x51);
         if (!found)
         {
-            trickIdx = -1;
+            ok = -1;
             printf("error : GapDesc_ParseXML() : Couldn't find trick '%s' while parsing gap descriptor id %d\n", trickStr, id);
         }
     }
     else
     {
-        trickIdx = -1;
+        ok = -1;
     }
 
     if (id & 1)
@@ -1797,43 +1812,47 @@ int ParseGap183E90(void *arg0, char *arg1, void *arg2)
         return ok;
     }
 
-    ok = 1;
     sprintf(arg1, "gap_%d", id);
 
-    int actionCrc = 0;
-    if (strlen(actionStr) != 0)
+    ok = 0;
+    s32 actionCrc;
+    ok = 1;
+    actionCrc = 0;
+    if (strlen(actionStr))
         actionCrc = HashStringCRC32(actionStr);
 
-    int type = 0;
+    __typeof__(idx) tmp3 = idx;
     if (strcmp(typeStr, "air") == 0)
-        type = 0;
+        ok = 0;
     else if (strcmp(typeStr, "rail") == 0)
-        type = 1;
+        ok = 1;
     else if (strcmp(typeStr, "manual") == 0)
-        type = 2;
+        ok = 2;
     else if (strcmp(typeStr, "wallride") == 0)
-        type = 3;
+        ok = 3;
     else if (strcmp(typeStr, "any") == 0)
-        type = 4;
+        ok = 4;
 
-    *(int *)((char *)arg0 + 0) = id;
-    *(int *)((char *)arg0 + 4) = type;
+    do { } while (0);
+    *(int *)((char *)arg0 + 4) = ok;
     *(int *)((char *)arg0 + 0xC) = points;
-    *(int *)((char *)arg0 + 0x110) = trickIdx;
+    *(int *)((char *)arg0 + 0x110) = ok;
     *(int *)((char *)arg0 + 0x114) = actionCrc;
+    *(int *)((char *)arg0 + 0) = id;
     *(int *)((char *)arg0 + 8) = 0;
 
     const char *srcName;
+    __typeof__(ok) tmp1 = ok;
     u32 i = 0;
     while (1)
     {
         if (i < 0x75U)
         {
-            int idx = i;
-            i++;
-            if (strcmp(nameStr, data_002635E8[idx].name) == 0)
+            tmp3 = i;
+            i += 1;
+            if (strcmp(nameStr, data_002635E8[tmp3].name) == 0)
             {
-                srcName = GetText151D40__FUs(data_002635E8[idx].id);
+                srcName = GetText151D40__FUs(data_002635E8[tmp3].id);
                 break;
             }
         }
@@ -1844,17 +1863,21 @@ int ParseGap183E90(void *arg0, char *arg1, void *arg2)
         }
     }
 
-    strncpy((char *)arg0 + 0x10, srcName, 0x100);
+    __typeof__(strncpy((char *)arg0 + 0x10, srcName, 0x100)) tmp5 = strncpy((char *)arg0 + 0x10, srcName, 0x100);
+    __typeof__(strncpy((char *)arg0 + 0x10, srcName, 0x100)) tmp4 = tmp5;
+    tmp4;
     *((char *)arg0 + 0x10F) = 0;
 
     if (strcmp(catapultStr, "yes") == 0)
-        *(int *)((char *)arg0 + 8) |= 2;
+        *(int *)((char *)arg0 + 8) |= (2);
     if (strcmp(onceStr, "yes") == 0)
         *(int *)((char *)arg0 + 8) |= 1;
-    if (strcmp(onewayStr, "yes") == 0)
-        *(int *)((char *)arg0 + 8) |= 4;
+    do {
+        if (strcmp(onewayStr, "yes") == 0)
+            *(int *)((char *)arg0 + 8) |= (4);
+    } while (0);
 
-    return ok;
+    return tmp1;
 }
 #endif
 
@@ -1941,30 +1964,50 @@ extern UnkColors1814A0 data_002A4918;
 // 0x001814A0: 205 instructions against 215: the game computes the squares again inside the loop and copies the start values.
 void DrawMandelbrot1814A0(f32 dx, f32 dy)
 {
+    f32 x;
+    f32 y;
+    s32 n;
     UnkColors1814A0 colors = data_002A4918;
     data_002635A0 += dx * 5.0f;
-    data_002635A4 -= dy * 5.0f;
-    data_00263598 += dx * 5.0f;
     data_0026359C += dy * 10.0f;
+    data_00263598 += dx * 5.0f;
+    data_002635A4 -= 5.0f * dy;
     glBegin(0);
-    for (f32 y = data_002635A4 + data_002635AC; y < data_002635A4 + data_00263594; y += data_002635AC)
+    y = data_002635A4 + data_002635AC;
+    do { } while (0);
+    if (y < data_00263594 + data_002635A4)
     {
-        for (f32 x = data_002635A0 + data_002635A8; x < data_002635A0 + data_00263590; x += data_002635A8)
-        {
-            f32 cx = x / data_00263598;
-            f32 cy = y / data_0026359C;
-            f32 zx = cx - 2.0f;
-            f32 zy = cy;
-            int n = 0;
-            while (zx * zx + zy * zy < 11.0f && n++ < 111)
+        __typeof__(y) tmp2 = y;
+        do {
+            do {
+                x = data_002635A8 + data_002635A0;
+            } while (0);
+            while (x < data_002635A0 + data_00263590)
             {
-                f32 old = zx;
-                zx = old * old - zy * zy - 2.0f + cx;
-                zy = 2.0f * old * zy + cy;
+                f32 cy;
+                __typeof__(x) tmp1 = x;
+                f32 zy;
+                __typeof__(x) tmp5 = x;
+                x /= data_00263598;
+                zy = (y / data_0026359C);
+                cy = tmp2 / data_0026359C;
+                tmp5 -= 2.0f;
+                n = 0;
+                while (1) { break; }
+                while (x * x + zy * 11.0f > zy && n++ < 111)
+                {
+                    zy = (x * 2.0f) * zy + cy;
+                    __typeof__(zy) tmp3 = zy;
+                    x = tmp1;
+                    x = x * x - tmp3 * tmp3 - x + 2.0f;
+                }
+                __typeof__(x) tmp4 = x;
+                glColor3fv(&colors.mColors[n & 0xF].x);
+                glVertex3f(10.0f * (x - data_002635A0) + 100.0f, (y - data_002635A4) * 20.0f + 100.0f, 0.0f);
+                tmp4 = (data_002635A8) + x;
             }
-            glColor3fv(&colors.mColors[n & 0xF].x);
-            glVertex3f((x - data_002635A0) * 10.0f + 100.0f, (y - data_002635A4) * 20.0f + 100.0f, 0.0f);
-        }
+            y += data_002635AC;
+        } while (y < data_00263594 + data_002635A4);
     }
     glEnd();
 }

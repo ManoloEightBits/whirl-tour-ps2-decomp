@@ -1074,15 +1074,20 @@ extern "C" void func_00197F60(void *);
 
 void func_00137000(void *arg0Void)
 {
+    char *a0;
+    char *v0;
     char *arg0 = (char *)arg0Void;
-    if (*(char **)(arg0 + 0x1C) != 0)
+    if (*(char **)(arg0 + 0x1C))
     {
         func_001515B8(FindResourceOfType15_126400(*(int *)(*(char **)arg0 + 0x188C)),
                       *(f32 *)(*(char **)arg0 + 0x1884),
                       *(f32 *)(*(char **)arg0 + 0x1888));
+        { int gone = 0; while (gone) gone = 0; }
         *(f32 *)(*(char **)(arg0 + 0x1C) + 0xB4) = *(f32 *)(*(char **)arg0 + 0x1890);
-        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xB8) = *(f32 *)(*(char **)arg0 + 0x1894);
+        __typeof__(*(f32 *)(*(char **)arg0 + 0x1894)) tmp1 = *(f32 *)(*(char **)arg0 + 0x1894);
+        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xB8) = tmp1;
         *(f32 *)(*(char **)(arg0 + 0x1C) + 0xBC) = *(f32 *)(*(char **)arg0 + 0x1898);
+        do { } while (0);
         *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC0) = *(f32 *)(*(char **)arg0 + 0x189C);
         *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC4) = *(f32 *)(*(char **)arg0 + 0x18A0);
         *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC8) = *(f32 *)(*(char **)arg0 + 0x18A4);
@@ -1092,52 +1097,60 @@ void func_00137000(void *arg0Void)
             u32 i = 0;
             if (*(u32 *)(arg0 + 0x24) != 0)
             {
-                int *s3 = (int *)(arg0 + 0x28);
+                int *s3 = (int *)(0x28 + arg0);
                 int s4 = 0xD0;
                 do
                 {
                     char *s0 = *(char **)(arg0 + 0x1C) + s4;
                     func_00195A30(s0, *s3);
                     *(f32 *)(s0 + 0x4) = -*(f32 *)(s0 + 0x4);
-                    *(f32 *)(s0 + 0x8) = -*(f32 *)(s0 + 0x8);
-                    *(f32 *)(s0 + 0xC) = -*(f32 *)(s0 + 0xC);
-                    *(int *)(s0 + 0x14) = 0;
-                    *(int *)(s0 + 0x18) = 0;
-                    *(int *)(s0 + 0x1C) = 0;
-                    *(int *)(s0 + 0x34) = 0;
-                    *(int *)(s0 + 0x38) = 0;
-                    *(int *)(s0 + 0x3C) = 0;
-                    i++;
-                    *(int *)(s0 + 0x0) |= 1;
+                    do {
+                        *(f32 *)(s0 + 0x8) = -*(f32 *)(0x8 + s0);
+                        *(f32 *)(0xC + s0) = -*(f32 *)(s0 + 0xC);
+                        for (u8 gone = 0; gone; gone = 0) ;
+                        *(int *)(s0 + 0x18) = *(int *)(s0 + 0x14) = 0;
+                        *(int *)(0x1C + s0) = 0;
+                    } while (0);
+                    *(int *)(0x34 + s0) = 0;
+                    *(int *)((*(char **)(arg0 + 0x1C) + s4) + 0x38) = *(int *)(s0 + 0x3C) = 0;
+                    do {
+                        *(int *)(s0 + 0x0) |= 1;
+                        i += 1;
+                    } while (0);
                     s3++;
-                    s4 += 0x44;
+                    s4 = s4 + (0x44);
                 } while (i < *(u32 *)(arg0 + 0x24));
             }
-            if (i < 8)
+            if (8 > i)
             {
-                int a1 = i * 0x44 + 0xD0;
+                int a1;
+                a1 = i * 0x44 + 0xD0;
                 do
                 {
-                    i++;
+                    i += 1;
                     *(int *)(*(char **)(arg0 + 0x1C) + a1) &= ~1;
-                    a1 += 0x44;
-                } while (i < 8);
+                    a1 = a1 + (0x44);
+                } while (!(i >= 8));
             }
         }
         else
         {
-            func_00197F60(*(char **)(arg0 + 0x1C));
+            func_00197F60(*(char **)(0x1C + arg0));
         }
-        char *a0 = *(char **)arg0;
+        a0 = *(char **)arg0;
         if (*(int *)(a0 + 0x18B4) != 0)
         {
-            *(f32 *)(*(char **)(arg0 + 0x1C) + 0x300) = *(f32 *)(a0 + 0x18B8);
-            *(f32 *)(*(char **)(arg0 + 0x1C) + 0x304) = *(f32 *)(a0 + 0x18BC);
-            char *v0 = *(char **)(arg0 + 0x1C);
-            *(f32 *)(v0 + 0x2F0) = *(f32 *)(a0 + 0x18C0);
+            { int gone = 0; do { } while (gone); }
+            __typeof__(*(f32 *)(a0 + 0x18B8)) tmp2 = *(f32 *)(a0 + 0x18B8);
+            *(f32 *)(*(char **)(0x1C + arg0) + 0x300) = tmp2;
+            *(f32 *)(*(char **)(0x1C + arg0) + 0x304) = *(f32 *)(a0 + 0x18BC);
+            for (int gone = 0; gone; gone = 0) ;
+            v0 = *(char **)(0x1C + arg0);
+            __typeof__(*(f32 *)(a0 + 0x18C0)) tmp3 = *(f32 *)(a0 + 0x18C0);
+            *(f32 *)(v0 + 0x2F0) = tmp3;
             *(f32 *)(v0 + 0x2F4) = *(f32 *)(a0 + 0x18C4);
+            *(f32 *)(v0 + 0x2F8) = *(f32 *)(0x18C8 + a0);
             *(f32 *)(v0 + 0x2FC) = 1.0f;
-            *(f32 *)(v0 + 0x2F8) = *(f32 *)(a0 + 0x18C8);
             *(int *)(*(char **)(arg0 + 0x1C) + 0x28) |= 2;
         }
     }
@@ -1331,10 +1344,11 @@ void StepValueTowardLimit136BD0(f32 *arg0, f32 dt)
 // 199/255 diffs: float constant hoisting & register allocation
 void func_00137BD8(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
 {
+    f32 sy;
     glDisable(0xB71);
     f32 sx = 1.0f;
     glDepthMask(0);
-    f32 sy = 1.0f;
+    sy = 1.0f;
     glPushMatrix();
     glTranslatef(fparg0, fparg1, 0.0f);
     if (arg0 & 1)
@@ -1348,36 +1362,34 @@ void func_00137BD8(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     }
     glEnable(0xDE1);
     glEnable(0xBE2);
-    f32 w = sx * 250.0f;
-    f32 h = sy * 62.5f;
-    f32 y0 = w * 0.625f;
-    f32 hw = sx * 31.25f * 0.5f;
+    f32 w = 250.0f * sx;
+    sx = 62.5f * sy;
+    f32 y0 = 0.625f * w;
+    f32 hw = 31.25f * sx * 0.5f;
     glColor4f(1.0f, 1.0f, 1.0f, 0.8f);
-    f32 half_w = w * 0.5f;
     glBindTexture(0xDE1, 0xAE9A9AA6);
     glBegin(5);
     glTexCoord2f(0.01f, 0.99f);
-    f32 neg_half_w = w * -0.5f;
-    glVertex3f(neg_half_w, 0.0f, 0.0f);
+    glVertex3f((-0.5f * w), 0.0f, 0.0f);
     glTexCoord2f(0.99f, 0.99f);
     glVertex3f(0.0f, 0.0f, 0.0f);
     glTexCoord2f(0.01f, 0.01f);
-    glVertex3f(neg_half_w, h, 0.0f);
+    glVertex3f((-0.5f * w), sx, 0.0f);
     glTexCoord2f(0.99f, 0.01f);
-    glVertex3f(0.0f, h, 0.0f);
+    glVertex3f(0.0f, sx, 0.0f);
     glEnd();
     glBegin(5);
     glTexCoord2f(0.99f, 0.99f);
     glVertex3f(-0.0f, 0.0f, 0.0f);
     glTexCoord2f(0.01f, 0.99f);
-    glVertex3f(half_w, 0.0f, 0.0f);
+    glVertex3f((w * 0.5f), 0.0f, 0.0f);
     glTexCoord2f(0.99f, 0.01f);
-    glVertex3f(-0.0f, h, 0.0f);
+    glVertex3f(-0.0f, sx, 0.0f);
     glTexCoord2f(0.01f, 0.01f);
-    glVertex3f(half_w, h, 0.0f);
+    glVertex3f((w * 0.5f), sx, 0.0f);
     glEnd();
     f32 a = fabsf(fparg3);
-    if (a <= 0.5f)
+    if (0.5f >= a)
     {
         glColor4f(1.0f, 1.0f, 1.0f - 2.0f * a, 0.8f);
     }
@@ -1386,19 +1398,17 @@ void func_00137BD8(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
         glColor4f(1.0f, 1.0f - 2.0f * (a - 0.5f), 0.0f, 0.8f);
     }
     glBindTexture(0xDE1, 0xE8CC775D);
-    f32 neg_hw = -hw;
-    f32 y1 = h + y0;
     glTranslatef(0.0f, -y0, 0.0f);
-    glRotatef(-(0.6108653f * 57.295776f) * fparg3, 0.0f, 0.0f, 1.0f);
+    glRotatef(-fparg3 * (0.6108653f * 57.295776f), 0.0f, 0.0f, 1.0f);
     glBegin(5);
     glTexCoord2f(0.0f, 0.0f);
-    glVertex3f(neg_hw, y0, 0.0f);
+    glVertex3f((-hw), y0, 0.0f);
     glTexCoord2f(1.0f, 0.0f);
     glVertex3f(hw, y0, 0.0f);
     glTexCoord2f(0.0f, 1.0f);
-    glVertex3f(neg_hw, y1, 0.0f);
+    glVertex3f((-hw), (sx + y0), 0.0f);
     glTexCoord2f(1.0f, 1.0f);
-    glVertex3f(hw, y1, 0.0f);
+    glVertex3f(hw, (sx + y0), 0.0f);
     glEnd();
     glDisable(0xDE1);
     glDisable(0xBE2);
@@ -1507,51 +1517,65 @@ static inline f32 Fraction1360F8(int left, int total)
 // Tried: the setup inline, vectors with a setter, do-while(0) around each part, the bars as an inline function.
 void func_001360F8(void *arg0)
 {
-    UnkObj1360F8 *self = (UnkObj1360F8 *)arg0;
+    UnkScene1360F8 *scene;
+    UnkObj1360F8 *self;
+    UnkLight1360F8 *l;
+    UnkCam1360F8 *cam;
+    f32 done;
+    self = (UnkObj1360F8 *)arg0;
     SetViewport19AE48((int)self->mScene1C, 0, 0, FloatToInt(data_0025E724), FloatToInt(data_0025E728));
     DrawScene19AB00(self->mScene1C);
     func_001980E8(self->mScene1C, self->mDelta14);
     if (self->mState08 != 2)
         return;
-    UnkScene1360F8 *scene = self->mScene1C;
-    UnkLight1360F8 *l = &scene->mLightD0;
-    UnkVec1360F8 *pos = &l->mPos04;
-    pos->x = 0.0f;
+    scene = self->mScene1C;
+    l = &scene->mLightD0;
+    UnkVec1360F8 *pos;
+    do {
+        pos = &l->mPos04;
+    } while (0);
     pos->z = 1.0f;
     pos->y = 0.0f;
+    pos->x = 0.0f;
     l->mField10 = 0.0f;
-    l->mVec24.x = 1.0f;
-    l->mVec24.y = 1.0f;
+    l->mVec24.y = l->mVec24.x = 1.0f;
     l->mVec24.z = 1.0f;
     l->mVec14.x = 0.0f;
     l->mVec14.y = 0.0f;
-    l->mVec14.z = 0.0f;
-    l->mVec34.x = 0.0f;
-    l->mVec34.z = 0.0f;
-    l->mVec34.y = 0.0f;
-    l->mFlags00 |= 1;
+    do {
+        l->mVec14.z = 0.0f;
+        do {
+            l->mVec34.x = 0.0f;
+            l->mVec34.z = 0.0f;
+        } while (0);
+        l->mVec34.y = 0.0f;
+    } while (0);
+    l->mFlags00 |= ((1));
     self->mScene1C->mColorC0[0] = 0.0f;
     self->mScene1C->mColorC0[1] = 0.0f;
     self->mScene1C->mColorC0[2] = 0.0f;
     self->mScene1C->mColorC0[3] = 0.0f;
-    UnkCam1360F8 *cam = self->mScene1C->mCam74 == 0 ? &self->mScene1C->mCam78 : self->mScene1C->mCam74;
-    cam->mField24 = 0.0f;
-    cam->mField28 = 1.5707964f;
-    if (self->mModel64 != 0 && self->mModel68 != 0)
+    cam = !(0 != self->mScene1C->mCam74) ? &self->mScene1C->mCam78 : self->mScene1C->mCam74;
+    for (s8 gone = 0; gone < 0; gone++) ;
+    do {
+        cam->mField24 = 0.0f;
+        cam->mField28 = 1.5707964f;
+    } while (0);
+    if (self->mModel64 && self->mModel68)
     {
         do
         {
-            self->mAngle58 = fmodf(self->mAngle58 - self->mDelta14 * 36.0f, 360.0f);
+            self->mAngle58 = fmodf(self->mAngle58 - 36.0f * self->mDelta14, 360.0f);
             glPushMatrix();
             glRotatef(self->mAngle58, 0.0f, 1.0f, 0.0f);
             DrawModel196110(self->mModel64);
-            glPopMatrix();
             glPushMatrix();
+            glPopMatrix();
             glRotatef(90.0f, 1.0f, 0.0f, 0.0f);
             DrawModel196110(self->mModel68);
             glPopMatrix();
         } while (0);
-        f32 done = Fraction1360F8(GetResourceRemaining1260A0(), self->mTotal60);
+        done = Fraction1360F8(GetResourceRemaining1260A0(), self->mTotal60);
         glDisable(0xB71);
         glEnable(0xDE1);
         glEnable(0xBE2);
@@ -1577,7 +1601,7 @@ void func_001360F8(void *arg0)
         glVertex3f(-20.0f, -5.0f, 0.0f);
         glColor4f(1.0f, 1.0f, 1.0f, done);
         glTexCoord2f(done, 1.0f);
-        glVertex3f(done * 40.0f + -20.0f, -5.0f, 0.0f);
+        glVertex3f(40.0f * done + -20.0f, -5.0f, 0.0f);
         glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
         glTexCoord2f(0.0f, 0.0f);
         glVertex3f(-20.0f, 5.0f, 0.0f);
@@ -1590,7 +1614,8 @@ void func_001360F8(void *arg0)
         glEnable(0xB71);
     }
     self->mFade40.Step(self->mDelta14);
-    f32 alpha = self->mFade40.mValue14 > 0.0f ? self->mFade40.mValue14 : 0.0f;
+    f32 alpha;
+    alpha = self->mFade40.mValue14 > 0.0f ? self->mFade40.mValue14 : 0.0f;
     alpha = alpha < 1.0f ? alpha : 1.0f;
     DrawBegin19A640();
     glEnable(0xBE2);
@@ -1789,11 +1814,12 @@ void func_00135000(int arg0, void *arg1)
         if (CTX(0) == 5)
         {
             char line[0x80];
-            char letters[0x40];
             do { HUD_TEXT->mAlign00 &= ~2; } while (0);
+            char letters[0x40];
             HUD_TEXT->mScale1C.Set(0.7f, 0.7f, 1.0f);
             HUD_POS5(50.0f, 930.0f, 0.0f);
             sprintf(line, GetText151D40__FUs(0x81), HUD(int, 0x80) + 1);
+            while (1) { break; }
             HUD_TEXT->mString30 = line;
             DrawText19B758(HUD_TEXT);
             if (HUD(int, 0x84) >= 0)
@@ -1801,7 +1827,9 @@ void func_00135000(int arg0, void *arg1)
                 HUD_POS5(50.0f, 880.0f, 0.0f);
                 HUD_SCALE5(0.6f, 0.7f, 1.0f);
                 sprintf(line, GetText151D40__FUs(0x83), HUD(int, 0x84));
-                HUD_TEXT->mString30 = line;
+                do {
+                    HUD_TEXT->mString30 = line;
+                } while (0);
                 DrawText19B758(HUD_TEXT);
             }
             strcpy(letters, GetText151D40__FUs(0x82));
@@ -1814,7 +1842,7 @@ void func_00135000(int arg0, void *arg1)
             do { HUD_TEXT->mString30 = letters; } while (0);
             DrawText19B758(HUD_TEXT);
         }
-        if (CTX(0x18) == 1 && *(int *)(*HUD(char **, 8) + 0x1880) != 0)
+        if (CTX(0x18) == 1 && *(int *)(*HUD(char **, 8) + 0x1880))
         {
             f32 left;
             f32 bottom;
@@ -1851,7 +1879,7 @@ void func_00135000(int arg0, void *arg1)
                 {
                     glBindTexture(0xDE1, 0xC1BF4F4D);
                 }
-                else if (i == 0)
+                else if (!i)
                 {
                     glBindTexture(0xDE1, 0x5FB01A72);
                 }

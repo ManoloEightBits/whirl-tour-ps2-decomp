@@ -521,39 +521,43 @@ extern "C" int *__tf6EnvObj_00106EE8()
 // 0x00104DF0: 12 lines differ: the clamp of the random number (the game masks with 0xFFF8 and branches, ours shifts and uses movn).
 void func_00104DF0(char *arg0, f32 fparg0)
 {
+    Vec3f *v;
+    s32 r;
+    f32 nx;
     f32 left;
-    if (*(f32 *)(arg0 + 0x128) <= 0.0f)
+    if (*(f32 *)(0x128 + arg0) <= 0.0f)
     {
-        u16 r = rand() % 8;
-        if (r < 2)
-            r = 2;
+        r = rand() % 8;
+        __typeof__(r) tmp1 = r;
+        for (u8 gone = 0; 1 > gone; gone++) ;
         QueueAnimById11A3E0(*(void **)(arg0 + 0x13C), r & 0xFFF);
-        left = *(f32 *)(*(char **)(arg0 + 0x17C) + 0x18);
+        if (r < 2)
+            tmp1 = 2;
+        left = *(f32 *)(*(char **)(0x17C + arg0) + 0x18);
     }
     else
     {
         Vec3f sp0;
+        char *v1;
         f32 bz;
-        do
-        {
-            char *v1 = *(char **)(*(char **)(arg0 + 0x154) + 0x9C);
-            sp0.x = *(f32 *)(v1 + 0xB0);
-            sp0.y = *(f32 *)(v1 + 0xB4);
-            bz = *(f32 *)(v1 + 0xB8);
-        } while (0);
-        Vec3f *v = (Vec3f *)(arg0 + 0x110);
-        f32 nx = v->x;
-        f32 ny = v->y;
-        f32 nz = v->z;
-        f32 g = fparg0 * -9.81f;
-        f32 dot = nx * sp0.x + ny * sp0.y + nz * bz;
+        do { } while (0);
+        v1 = *(char **)(*(char **)(arg0 + 0x154) + 0x9C);
+        f32 dot;
+        sp0.x = *(f32 *)(v1 + 0xB0);
+        sp0.y = *(f32 *)(0xB4 + v1);
+        bz = *(f32 *)(v1 + 0xB8);
+        while (1) { break; }
+        v = (Vec3f *)(arg0 + 0x110);
+        f32 g = -9.81f * fparg0;
+        nx = v->x;
+        dot = nx * sp0.x + (v->y) * sp0.y + (v->z) * bz;
         sp0.x = nx * dot + g * nx;
-        sp0.y = ny * dot + g * ny;
-        sp0.z = nz * dot + g * nz;
-        SetPos0C__10IP_PosCtrlPC5Vec3f(*(void **)(arg0 + 0x158), &sp0);
+        sp0.y = (v->y) * dot + g * (v->y);
+        sp0.z = (v->z) * dot + g * (v->z);
+        SetPos0C__10IP_PosCtrlPC5Vec3f(*(void **)(0x158 + arg0), &sp0);
         left = *(f32 *)(arg0 + 0x128) - fparg0;
     }
-    *(f32 *)(arg0 + 0x128) = left;
+    *(f32 *)(0x128 + arg0) = left;
 }
 #endif
 
@@ -961,59 +965,62 @@ UnkAgent106F28 *func_00106F28(UnkAgent106F28 *arg0, f32 *arg1, f32 *arg2, char *
 // The same choice with the flags of the next entry of the list when the racer has none of its own (flag 0x02000000).
 void func_00107A20(char *arg0)
 {
+    u8 count;
+    *(int *)(arg0 + 0x20) &= ~0x10;
     int sp[32];
     char sp80[64];
-    *(int *)(arg0 + 0x20) &= ~0x10;
     char *entry = (char *)Action10BF08__7AI_Race(arg0);
     arg0[0xC9] = arg0[0xC8];
-    arg0[0xC8] = arg0[0xC8] + 1;
-    void **v0 = Action10BE90__7AI_Race(arg0);
-    if (v0 == NULL)
+    arg0[0xC8] += 1;
+    __typeof__(Action10BE90__7AI_Race(arg0)) tmp1 = Action10BE90__7AI_Race(arg0);
+    if (NULL == (tmp1))
     {
         *(int *)(arg0 + 0x20) |= 0x1000;
         return;
     }
-    u8 i = 0;
-    u8 count = 0;
-    for (; (int)i < GetCount__14UnkArray1BB0D0(*v0); i++)
+    else
     {
-        char *sub = (char *)GetSubEntry10BF08__7AI_Racei(arg0, i);
-        if (*(int *)(arg0 + 0x20) & 0x02000000)
+        count = 0;
+        u8 i = 0;
+        for (; (int)i < GetCount__14UnkArray1BB0D0(*(tmp1)); i++)
         {
-            int f = *(int *)(sub + 0x4C);
-            if (!(f & *(int *)(arg0 + 0xCC)))
-                continue;
-            PrintBits158E30__FiPc(f, sp80);
+            char *sub = (char *)GetSubEntry10BF08__7AI_Racei(arg0, i);
+            if (*(int *)(0x20 + arg0) & 0x02000000)
+            {
+                if (!((*(int *)(sub + 0x4C)) & *(int *)(arg0 + 0xCC)))
+                    continue;
+                PrintBits158E30__FiPc((*(int *)(sub + 0x4C)), sp80);
+            }
+            else
+            {
+                if (!((*(int *)(sub + 0x4C)) & *(int *)(entry + 0x4C)))
+                    continue;
+                PrintBits158E30__FiPc((*(int *)(sub + 0x4C)), sp80);
+                PrintBits158E30__FiPc(*(int *)(0x4C + entry), sp80);
+            }
+            do {
+                sp[count] = i;
+                count++;
+            } while (0);
+        }
+        if (count)
+        {
+            u8 idx = rand() % count;
+            arg0[0xCB] = arg0[0xCA];
+            arg0[0xCA] = (u8)sp[idx];
         }
         else
         {
-            int f = *(int *)(sub + 0x4C);
-            if (!(f & *(int *)(entry + 0x4C)))
-                continue;
-            PrintBits158E30__FiPc(f, sp80);
             PrintBits158E30__FiPc(*(int *)(entry + 0x4C), sp80);
+            int n = GetCount__14UnkArray1BB0D0(*(tmp1));
+            n = rand() % n;
+            arg0[0xCB] = arg0[0xCA];
+            arg0[0xCA] = (u8)n;
         }
-        sp[count] = i;
-        count++;
+        ((void (*)(char *, int))func_0010A160)(arg0, (Action10BF08__7AI_Race(arg0)));
+        if (!(*(int *)(arg0 + 0x20) & 0x200))
+            *(int *)(arg0 + 0x20) |= 0x4000;
     }
-    if (count != 0)
-    {
-        u8 idx = rand() % count;
-        arg0[0xCB] = arg0[0xCA];
-        arg0[0xCA] = (u8)sp[idx];
-    }
-    else
-    {
-        PrintBits158E30__FiPc(*(int *)(entry + 0x4C), sp80);
-        int n = GetCount__14UnkArray1BB0D0(*v0);
-        int r = rand() % n;
-        arg0[0xCB] = arg0[0xCA];
-        arg0[0xCA] = (u8)r;
-    }
-    int a1 = Action10BF08__7AI_Race(arg0);
-    ((void (*)(char *, int))func_0010A160)(arg0, a1);
-    if (!(*(int *)(arg0 + 0x20) & 0x200))
-        *(int *)(arg0 + 0x20) |= 0x4000;
 }
 #endif
 

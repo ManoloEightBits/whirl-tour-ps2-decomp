@@ -491,22 +491,24 @@ extern UnkKeyword data_0025DE30[];
 // 0x0012A3A0: 140/494 diffs — stack alignment around 12-byte Vec3f locals (-0x100 vs -0xF0).
 void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
 {
+    f32 *p;
     f32 v30[3];
     f32 sp5C, sp60, sp64, sp68;
-    f32 sp4C;
     f32 sp44, sp48;
     f32 sp38, sp3C, sp40;
     f32 sp30, sp34;
-    f32 sp20, sp24, sp28, sp2C;
     f32 sp1C;
     f32 v2F[3];
     f32 sp0, sp4, sp8, spC;
+    f32 sp4C;
 
-    int mode = 0;
+    u16 mode = 0;
     int done = 0;
     arg0->ReadString1C2C78("name", arg2);
+    f32 sp20, sp24, sp28, sp2C;
     func_0011D640(arg1);
-    strcpy(arg1, arg2);
+    __typeof__(arg2) tmp1 = arg2;
+    strcpy(arg1, tmp1);
     while (arg0->mEof102C == 0 && done == 0)
     {
         arg0->NextKeyword1C1D28(data_0025DE30);
@@ -524,12 +526,13 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
             }
             if (ReadFloat3_1C34C8(arg0, "max", &v2F[0], &v2F[1], &v2F[2]) != 0)
             {
-                f32 *p = (f32 *)(arg1 + 0x8C);
+                f32 *p;
+                p = (f32 *)(arg1 + 0x8C);
                 p[0] = v2F[0];
                 p[1] = v2F[1];
                 p[2] = v2F[2];
             }
-            if (ReadFloat3_1C34C8(arg0, "damp", &v2F[0], &v2F[1], &v2F[2]) != 0)
+            if (ReadFloat3_1C34C8(arg0, "damp", &v2F[0], &v2F[1], &v2F[2]))
             {
                 f32 *p = (f32 *)(arg1 + 0x98);
                 p[0] = v2F[0];
@@ -552,11 +555,11 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
             mode = 3;
             break;
         case 0x35:
-            arg0->ReadFloat1C3270("pos", &sp20);
             arg0->ReadFloat1C3270("speed", &sp24);
+            arg0->ReadFloat1C3270("pos", &sp20);
             arg0->ReadFloat1C3270("factor", &sp28);
             arg0->ReadFloat1C3270("maxfactor", &sp2C);
-            sp20 *= 0.017453294f;
+            sp20 *= ((0.017453294f));
             switch (mode)
             {
             case 0:
@@ -582,14 +585,14 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
             }
             break;
         case 0x36:
-            arg0->ReadFloat1C3270("pos", &sp30);
             arg0->ReadFloat1C3270("speed", &sp34);
-            sp30 *= 0.017453294f;
+            arg0->ReadFloat1C3270("pos", &sp30);
+            sp30 *= ((0.017453294f));
             switch (mode)
             {
             case 0:
-                *(f32 *)(arg1 + 0xE0) = sp30;
                 *(f32 *)(arg1 + 0xE4) = sp34;
+                *(f32 *)(arg1 + 0xE0) = sp30;
                 break;
             case 1:
                 *(f32 *)(arg1 + 0x134) = sp30;
@@ -606,8 +609,8 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
             }
             break;
         case 0x37:
-            arg0->ReadFloat1C3270("pos", &sp38);
             arg0->ReadFloat1C3270("speed", &sp3C);
+            arg0->ReadFloat1C3270("pos", &sp38);
             arg0->ReadFloat1C3270("factor", &sp40);
             switch (mode)
             {
@@ -629,13 +632,13 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
             case 3:
                 *(f32 *)(arg1 + 0x1B0) = sp38;
                 *(f32 *)(arg1 + 0x1B8) = sp3C;
-                *(f32 *)(arg1 + 0x1B4) = sp40;
+                *(f32 *)(0x1B4 + arg1) = sp40;
                 break;
             }
             break;
         case 0x38:
-            arg0->ReadFloat1C3270("pos", &sp44);
             arg0->ReadFloat1C3270("speed", &sp48);
+            arg0->ReadFloat1C3270("pos", &sp44);
             switch (mode)
             {
             case 0:
@@ -651,7 +654,7 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
                 *(f32 *)(arg1 + 0x198) = sp44;
                 break;
             case 3:
-                *(f32 *)(arg1 + 0x1CC) = sp44;
+                *(f32 *)(0x1CC + arg1) = sp44;
                 *(f32 *)(arg1 + 0x1D0) = sp48;
                 break;
             }
@@ -666,8 +669,8 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
             {
             case 0:
                 *(f32 *)(arg1 + 0x100) = sp4C;
+                *(f32 *)(0xF4 + arg1) = sp4;
                 *(f32 *)(arg1 + 0xF0) = sp0;
-                *(f32 *)(arg1 + 0xF4) = sp4;
                 *(f32 *)(arg1 + 0xF8) = sp8;
                 *(f32 *)(arg1 + 0xFC) = spC;
                 break;
@@ -697,8 +700,10 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
             {
             case 0:
                 {
-                    f32 *p = (f32 *)(arg1 + 0xB0);
-                    p[0] = v30[0];
+                    f32 *p;
+                    p = (f32 *)(arg1 + 0xB0);
+                    __typeof__(v30[0]) tmp3 = v30[0];
+                    p[0] = tmp3;
                     p[1] = v30[1];
                     p[2] = v30[2];
                 }
@@ -709,32 +714,34 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
                 break;
             case 1:
                 {
-                    f32 *p = (f32 *)(arg1 + 0x10C);
+                    p = (f32 *)(arg1 + 0x10C);
                     p[0] = v30[0];
+                    while (1) { break; }
                     p[1] = v30[1];
                     p[2] = v30[2];
                 }
                 *(f32 *)(arg1 + 0x118) = sp5C;
-                *(f32 *)(arg1 + 0x11C) = sp60;
+                *(f32 *)(0x11C + arg1) = sp60;
                 break;
             case 2:
                 {
-                    f32 *p = (f32 *)(arg1 + 0xB0);
+                    p = (f32 *)(arg1 + 0xB0);
                     p[0] = v30[0];
-                    p[1] = v30[1];
+                    __typeof__(v30[1]) tmp2 = v30[1];
                     p[2] = v30[2];
+                    p[1] = tmp2;
                 }
-                *(f32 *)(arg1 + 0x168) = sp5C;
                 *(f32 *)(arg1 + 0x16C) = sp60;
+                *(f32 *)(arg1 + 0x168) = sp5C;
                 break;
             case 3:
                 {
-                    f32 *p = (f32 *)(arg1 + 0x19C);
+                    p = (f32 *)(arg1 + 0x19C);
                     p[0] = v30[0];
                     p[1] = v30[1];
                     p[2] = v30[2];
                 }
-                *(f32 *)(arg1 + 0x1A8) = sp5C;
+                *(f32 *)(0x1A8 + arg1) = sp5C;
                 *(f32 *)(arg1 + 0x1AC) = sp60;
                 break;
             }
@@ -782,12 +789,11 @@ void InitWorldDb1285B0(char *arg0, int *arg1)
 // 2026-12-23: the body was rewritten; 16 of 98 words differ (counts above are older).
 void func_00128AF8(WorldDef *arg0, const char *arg1, const char *arg2, int arg3)
 {
-    f32 c03 = 0.3f;
-    arg0->mAmbient189C[2] = c03;
+    arg0->mAmbient189C[2] = (0.3f);
     arg0->mFogStart18B8 = 20.0f;
     arg0->mFogEnd18BC = 1000.0f;
-    arg0->mField18D8 = arg3;
     arg0->mMapRatio187C = 0.5f;
+    arg0->mField18D8 = arg3;
     arg0->mViewFar18CC = 300.0f;
     arg0->mNameCrc00 = 0;
     arg0->mBgColor1890[0] = 0.0f;
@@ -795,9 +801,9 @@ void func_00128AF8(WorldDef *arg0, const char *arg1, const char *arg2, int arg3)
     do
     {
         arg0->mBgColor1890[2] = 0.0f;
-        arg0->mAmbient189C[0] = c03;
+        arg0->mAmbient189C[0] = (0.3f);
     } while (0);
-    arg0->mAmbient189C[1] = c03;
+    arg0->mAmbient189C[1] = (0.3f);
     arg0->mFogEnabled18B4 = 0;
     arg0->mFogColor18C0[0] = 0.0f;
     arg0->mFogColor18C0[1] = 0.0f;
@@ -1113,14 +1119,16 @@ struct UnkParserMem1287D8 : UnkParser
 // Close (43 lines): the game does not keep the address of path in a register; its sibling ParsePaths1287D8 matches with this form. Tried: two calls, a struct for both texts, labels, nested ifs.
 void ParsePaths128950(const char *text)
 {
-    UnkParserMem1287D8 parser;
-    UnkParserMem1287D8 *p = &parser;
-    char name[0x100];
+    UnkParserMem1287D8 *p;
     char path[0x200];
+    char name[0x100];
+    UnkParserMem1287D8 parser;
+    p = &parser;
     func_001C2B30(p, 1.0f);
-    while (p->mEof102C == 0)
+    while (!p->mEof102C)
     {
         p->NextKeyword1C1D28(data_0025DD48);
+        { int gone = 0; while (gone) gone = 0; }
         switch ((u32)p->mToken14)
         {
         case 1:
@@ -1129,13 +1137,13 @@ void ParsePaths128950(const char *text)
             p->ReadString1C2C78("name", name);
             break;
         case 3:
+            do { } while (0);
             if (p->ReadString1C2C78("path_ps2", path) == 0)
             {
-                do { } while (0);
                 if (p->ReadString1C2C78("path_all", path) == 0)
                     break;
+                do { } while (0);
             }
-            do { } while (0);
             func_001BB570__FPCcT0(name, path);
             break;
         default:
@@ -1535,35 +1543,46 @@ struct UnkMenu129658
 // Draws the list of universes, with a bar behind the chosen one.
 extern "C" void DrawUniverseDebugMenu129658(int, void *arg1)
 {
-    UnkMenu129658 *menu = (UnkMenu129658 *)arg1;
+    f32 high;
+    __typeof__(arg1) tmp1 = arg1;
+    UnkMenu129658 *menu = (UnkMenu129658 *)tmp1;
     DrawBegin19A640__Fv();
+    __typeof__(menu) tmp3 = menu;
     SetTwoFloats2659E0199458__Fff(20.0f, 20.0f);
     SetClearColor1994D0__Fffff(1.0f, 1.0f, 1.0f, 1.0f);
-    PrintTextAt199358__FffPCce(125.0f, 950.0f, "universe debug menu rev.0.5");
-    f32 low = (gUniverseDebugMenuIndex25DE24 + 1) * -30.0f + 850.0f + -5.0f;
-    f32 high = low - -30.0f;
+    PrintTextAt199358__FffPCce(125.0f, 950.0f, "universe debug tmp3 rev.0.5");
+    f32 low = (gUniverseDebugMenuIndex25DE24 + 1) * -30.0f + -5.0f + 850.0f;
+    do {
+        high = low - -30.0f;
+    } while (0);
+    { int gone = 0; while (gone) gone = 0; }
+    __typeof__(low) tmp2 = low;
     glColor4f(0.2f, 0.3f, 0.4f, 0.4f);
     glBegin(4);
-    glVertex3f(85.0f, low, 0.0f);
     glVertex3f(885.0f, low, 0.0f);
+    glVertex3f(85.0f, low, 0.0f);
     glVertex3f(85.0f, high, 0.0f);
     glVertex3f(885.0f, low, 0.0f);
     glVertex3f(885.0f, high, 0.0f);
     glVertex3f(85.0f, high, 0.0f);
     glEnd();
-    f32 y = 850.0f;
     int count = menu->mWorlds10->GetCount();
-    for (int i = 0; i < count; i++)
+    low = 850.0f;
+    int i = 0;
+    if (count > i)
     {
-        char *world = (char *)ArrayGetElement1BB098(menu->mWorlds10, i);
-        if (i == gUniverseDebugMenuIndex25DE24)
-            SetClearColor1994D0__Fffff(1.0f, 1.0f, 1.0f, 1.0f);
-        else
-            SetClearColor1994D0__Fffff(0.5f, 0.5f, 0.5f, 1.0f);
-        if (strstr(world + 4, "------------") != 0)
-            PrintTextAt199358__FffPCce(50.0f, y += -30.0f, "  ------------------------", " ");
-        else
-            PrintTextAt199358__FffPCce(50.0f, y += -30.0f, "  %s - %s", world + 4, world + 0x24);
+        do {
+            char *world = (char *)ArrayGetElement1BB098(menu->mWorlds10, i);
+            if (i == gUniverseDebugMenuIndex25DE24)
+                SetClearColor1994D0__Fffff(1.0f, 1.0f, 1.0f, 1.0f);
+            else
+                SetClearColor1994D0__Fffff(0.5f, 0.5f, 0.5f, 1.0f);
+            if (strstr(world + 4, "------------"))
+                PrintTextAt199358__FffPCce(50.0f, low += -30.0f, "  ------------------------", " ");
+            else
+                PrintTextAt199358__FffPCce(50.0f, tmp2 += -30.0f, "  %s - %s", 4 + world, world + 0x24);
+            i++;
+        } while (!(count <= i));
     }
     DrawEnd19A6B0__Fv();
 }
@@ -1589,12 +1608,11 @@ int ParseAnimTable129E40(UnkParser *arg0, void *table, char *owner)
 {
     char name[0x80];
     f32 speed;
-    int done = 0;
     arg0->ReadString1C2C78("name", owner);
+    s8 done = 0;
     ClearCount00__12UnkTable11A8(table);
-    while (arg0->mEof102C == 0 && done == 0)
+    while (!arg0->mEof102C && !done)
     {
-        arg0->NextKeyword1C1D28(data_0025DE30);
         switch ((u32)arg0->mToken14)
         {
         case 38:
@@ -1603,17 +1621,22 @@ int ParseAnimTable129E40(UnkParser *arg0, void *table, char *owner)
             arg0->ReadString1C2C78("name", name + strlen(name));
             ReadFloatOr129E40(arg0, "speed", &speed, 1.0f);
             int anim = FindResourceOfType12_126370__Fi(HashStringCRC32(name));
-            if (anim != 0)
+            if (anim)
                 AddEntry__12UnkTable11A8if(table, anim, speed);
             else
                 printf("** Could not find skelanim '%s' for character '%s'\n", name, owner);
             break;
         }
+        arg0->NextKeyword1C1D28(data_0025DE30);
         case 37:
             break;
         case 31:
-            done = 1;
-            break;
+            while (1)
+            {
+                done = 1;
+                break;
+                break;
+            }
         default:
             arg0->SkipKeyword1C2C10();
             break;

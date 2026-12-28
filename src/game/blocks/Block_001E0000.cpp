@@ -542,25 +542,22 @@ struct UnkObj1E2208
 // 0x001E2208: still differs from the game.
 void func_001E2208(UnkObj1E2208 *arg0)
 {
+    __typeof__(arg0->mF3C) tmp2 = arg0->mF3C;
     f32 f12 = arg0->mF50;
-    f32 f8 = arg0->mF54;
-    f32 f13 = arg0->mF3C;
-    f32 f9 = arg0->mF40;
+    f32 f8;
+    f32 f13 = tmp2;
+    f8 = arg0->mF54;
     f32 f2 = arg0->mF44;
     f32 f3 = arg0->mF30;
-    f32 f10 = f2 / (f12 + f8);
-    f32 f6 = arg0->mF4C;
-    f32 f7 = arg0->mF38;
-    f32 f11 = f3 / (f13 + f9);
-    f32 f2_2 = f2 - f10 * f8;
-    f32 f3_2 = f3 - f11 * f9;
-    f32 f2_3 = f10 * f12;
-    f32 f3_3 = f11 * f13;
-    f32 e0 = (f6 * f2 * f2 - arg0->mF48 * f2_3 * f2_3 - f6 * f2_2 * f2_2) * 0.5f;
-    f32 e1 = (f7 * f3 * f3 - arg0->mF34 * f3_3 * f3_3 - f7 * f3_2 * f3_2) * 0.5f;
-    arg0->mF58 = e0;
-    arg0->mF5C = e1;
+    f32 f10 = f2 / (f8 + f12);
+    f32 f11 = f3 / ((arg0->mF40) + f13);
+    __typeof__(f13) tmp1 = f13;
+    f13 = f3 - f11 * (arg0->mF40);
+    f32 e0 = (f2 * ((arg0->mF4C) * f2) - (f10 * f12) * ((f10 * f12) * arg0->mF48) - ((f2 - f10 * f8) * (f2 - f10 * f8)) * (arg0->mF4C)) * 0.5f;
+    f32 e1 = 0.5f * ((arg0->mF38) * f3 * f3 - arg0->mF34 * (f11 * tmp1) * (f11 * tmp1) - (arg0->mF38) * f13 * f13);
     arg0->mF68 = e1 + e0;
+    arg0->mF5C = e1;
+    arg0->mF58 = e0;
 }
 #endif
 
@@ -2342,6 +2339,7 @@ extern "C" int BuildContactRows1E3F68(void *arg0Void, void *arg1Void, int *arg2)
                     else
                     {
                         sign = 1.0f;
+                        while (1) { break; }
                     }
                     if (*(int *)(other + 0x70 + slot * 4) != 0)
                     {
