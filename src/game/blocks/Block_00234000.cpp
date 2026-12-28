@@ -518,19 +518,18 @@ void *func_00237D44(void *to, const void *from, int count)
 
 extern "C" void *func_00239418(void *, int, int);
 
-#ifdef NON_MATCHING
-// 0x00237E48: still differs from the game.
 void *func_00237E48(void *arg0, int arg1)
 {
     void **table = *(void ***)((char *)arg0 + 0x4C);
     if (table == 0)
     {
-        table = (void **)func_00239418((void *)4, 0x10, 0);
-        *(void ***)((char *)arg0 + 0x4C) = table;
-        if (table == 0)
+        void **t = (void **)func_00239418(arg0, 4, 0x10);
+        *(void ***)((char *)arg0 + 0x4C) = t;
+        if (t == 0)
             return 0;
+        table = t;
     }
-    void **slot = &table[arg1];
+    void **slot = (void **)((arg1 << 2) + (int)table);
     void *blk = *slot;
     if (blk != 0)
     {
@@ -549,7 +548,6 @@ void *func_00237E48(void *arg0, int arg1)
     *(int *)((char *)blk + 0xC) = 0;
     return blk;
 }
-#endif
 
 extern "C" void InitStdio22E760(void *);
 extern "C" int ForEachOpenFile22E828(void *, void *);

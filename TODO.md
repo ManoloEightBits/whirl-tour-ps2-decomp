@@ -5,18 +5,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-28)
 
-- **`.text` matched:** 846,144 / 1,401,448 B (**60.376%**, relink SHA-1 match, 5,753 linked).
+- **`.text` matched:** 846,312 / 1,401,448 B (**60.388%**, relink SHA-1 match, 5,754 linked).
   - Without runtime (`0x100000..0x228F2F`): 764,272 / 1,216,304 B (**62.836%**).
   - Game (`0x100000..0x1C62CF`): 464,384 / 811,728 B (**57.209%**).
   - Physics (`0x1C62D0..0x228F2F`): 299,888 / 404,576 B (**74.124%**).
-  - Runtime (`0x228F30..0x256267`): 81,872 / 185,144 B (**44.221%**).
+  - Runtime (`0x228F30..0x256267`): 82,040 / 185,144 B (**44.311%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,758 / ~7,125 (80.814%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **497** `#ifdef NON_MATCHING` occurrences.
-  About 1,277 of the 5,758 matched functions still have an address name (`func_`/`Method`).
+- **Functions (`verify.py`):** **5,759 / ~7,125 (80.828%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **499** `#ifdef NON_MATCHING` occurrences.
+  About 1,278 of the 5,759 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 617 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -28,12 +28,15 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 - **Parked on 2026-12-28, second batch:** `0x001014C8` (matrix from a position and a direction, 11 lines), `0x00102BA0` (a point that follows its target, 28) and
   `0x00145020` (lines of the debug menu, 29). One minute of `cpp_permute.py` on each did not match any.
+- **Parked on 2026-12-28, fourth batch:** `0x00151DC8` (chain of objects from a stream: 2 of 145 instructions, the register that reloads `stream`),
+  `0x0011EBC8` (camera that follows a body: 18 of 153 lines) and `0x0014A248` (scores of the marble game: 52 of 164, nearly all registers). A minute of
+  the permuter on each gave nothing; over 1,000 variants by hand for `0x0011EBC8`, about 490 for `0x00151DC8` and 284 for `0x0014A248`.
 - **Parked on 2026-12-28, third batch:** `0x0016FDE8` (trail of two strips, 22 of 162 words, registers), `0x00184BA8` (free camera moved with the pad, 17 lines; same tail
   as `0x00102BA0`) and `0x001C25B8` (parser of `name = value`, 24 callers, 34 of 170 words, all in the first loop). One minute of `cpp_permute.py` on each
   did not match any; it has a body for `0x00184BA8` with 25 of 162 words (72 in `src/`), not applied.
 
 - **Long search of 2026-12-28 (5 hours, 11 passes, 0 matches of its own, 105 bodies closer):** worked by hand from its bodies, `0x0019DF10` (1,608 B) and `0x00170BF8` match, and an old
-  stored result finished `0x0018CC70`. Not applied, closest first: `0x0013AAC8` (5 of 67 words), `0x00237E48` (9 of 44), `0x00144768` (10 of 164),
+  stored result finished `0x0018CC70`. Not applied, closest first: `0x0013AAC8` (5 of 67 words), `0x00144768` (10 of 164),
   `0x0024F4B0` (10 of 72), `0x001B2810` (13 of 39), `0x00243880` (15 of 191), `0x001BB570` (16 of 128). The `ERROR` lines that are not in the list of known ones are
   compilers that ran out of 120 s. A repeat went dry from pass 5 on, so start from these bodies, not from another search. It was prepared like this: `night_permute.py start --plan new --hours 5 -w 8`. The nights of 2026-12-24 to 26 ended dry (0 new matches in the last
   one, 262 functions), so this plan starts with the 128 functions that no search has seen with their present body, then `--orders` (399), `--groups --loops` up to 90

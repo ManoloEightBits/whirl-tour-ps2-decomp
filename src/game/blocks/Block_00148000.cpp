@@ -818,3 +818,115 @@ extern "C" void func_00149800(char *arg0)
     }
 }
 #endif
+
+#include "common/ftoi.h"
+struct UnkText14A248
+{
+    int mAlign00;
+    Vec3f mPos04;
+    Vec3f mOffset10;
+    Vec3f mScale1C;
+    u32 mColor28;
+    void *mFont2C;
+    const char *mString30;
+};
+
+struct UnkHud14A248
+{
+    char pad00[0xA0];
+    UnkText14A248 *mTextA0;
+    char padA4[0x10];
+    f32 mTimeB4;
+    char padB8[4];
+    int mPlayersBC;
+};
+
+struct UnkPlayer14A248
+{
+    char pad00[0x1C];
+    int mScore1C;
+};
+
+// Draws the time left and the score of each player of the marble game.
+#ifdef NON_MATCHING
+// 0x0014A248: same length; nearly all the differences are registers (`arg0`, `i`, `x` and `player` take each other's).
+// `x` walks the three arrays, which are 16 bytes apart on the stack. With indices instead, it is 57 lines away.
+void DrawScores14A248(void *arg0Void)
+{
+    UnkHud14A248 *arg0 = (UnkHud14A248 *)arg0Void;
+    char buf[0x80];
+    DrawBegin19A640();
+    arg0->mTextA0->mString30 = buf;
+    do
+    {
+        arg0->mTextA0->mScale1C.Set(1.65f, 1.65f, 1.0f);
+    } while (0);
+    do
+    {
+        arg0->mTextA0->mColor28 = 0x80808080;
+    } while (0);
+    do
+    {
+        arg0->mTextA0->mAlign00 &= ~0xFF;
+    } while (0);
+    do
+    {
+        arg0->mTextA0->mAlign00 |= 2;
+    } while (0);
+    sprintf(buf, "%02d", FloatToInt(arg0->mTimeB4));
+    do
+    {
+        f32 y = 950.0f;
+        f32 x = 500.0f;
+        arg0->mTextA0->mPos04.Set(x, y, 0.0f);
+    } while (0);
+    DrawText19B758__FPv(arg0->mTextA0);
+    do
+    {
+        arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f);
+    } while (0);
+    do
+    {
+        arg0->mTextA0->mColor28 = 0x80808080;
+    } while (0);
+    f32 xs[2] = {150.0f, 850.0f};
+    int aligns[2] = {2, 2};
+    u32 colors[2] = {0x80801919, 0x80191980};
+    int i = 0;
+    f32 *x = xs;
+    while (i < GetCount__14UnkArray1BB0D0(arg0->mPlayersBC))
+    {
+        UnkPlayer14A248 *player = *(UnkPlayer14A248 **)ArrayGetElement1BB098((void *)arg0->mPlayersBC, i);
+        do
+        {
+            arg0->mTextA0->mAlign00 &= ~0xFF;
+        } while (0);
+        do
+        {
+            arg0->mTextA0->mAlign00 |= ((int *)x)[4];
+        } while (0);
+        i++;
+        sprintf(buf, "player %d", i);
+        do
+        {
+            arg0->mTextA0->mColor28 = ((u32 *)x)[8];
+        } while (0);
+        do
+        {
+            arg0->mTextA0->mPos04.Set(*x, 950.0f, 0.0f);
+        } while (0);
+        DrawText19B758__FPv(arg0->mTextA0);
+        sprintf(buf, "%05d", player->mScore1C);
+        do
+        {
+            arg0->mTextA0->mColor28 = 0x80808080;
+        } while (0);
+        do
+        {
+            arg0->mTextA0->mPos04.Set(*x++, 900.0f, 0.0f);
+        } while (0);
+        DrawText19B758__FPv(arg0->mTextA0);
+    }
+    DrawEnd19A6B0();
+}
+#endif

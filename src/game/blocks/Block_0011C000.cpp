@@ -955,3 +955,134 @@ void SetPartsField38_11F6A0(UnkOwner11F6A0 *arg0, f32 size)
     else
         arg0->mPart4C->mSize38 = 0.0001f;
 }
+
+struct UnkObj191F00;
+extern "C" void CopyObj191F00__FP12UnkObj191F00T0(void *, void *);
+
+struct UnkCam11EBC8
+{
+    int mKind00;
+    char pad04[0xC];
+    Vec3f mPos10;
+};
+
+struct UnkPairs11EBC8
+{
+    int mLast00;
+    int mField04;
+    struct Pair { int mKey00; void *mObj04; } *mPairs08;
+};
+
+struct UnkSim11EBC8
+{
+    char pad00[0x28];
+    UnkPairs11EBC8 *mPairs28;
+};
+
+struct UnkBody11EBC8
+{
+    char pad00[0x1C];
+    UnkSim11EBC8 *mSim1C;
+};
+
+struct UnkFollow11EBC8
+{
+    char pad00[0x50];
+    UnkCam11EBC8 *mCam50;
+    UnkCam11EBC8 *mCam54;
+    UnkCam11EBC8 *mCam58;
+    char pad5C[0x14];
+    int mBody70;
+    UnkBody11EBC8 *mBody74;
+    int mMotion78;
+    char pad7C[8];
+    f32 mDist84;
+    f32 mLost88;
+    char pad8C[0x34];
+    Vec3f mPosC0;
+};
+
+static inline int TouchesOther11EBC8(UnkBody11EBC8 *body)
+{
+    int found = 0;
+    UnkPairs11EBC8 *pairs = body->mSim1C->mPairs28;
+    if (pairs != 0)
+    {
+        for (int i = 0; i < pairs->mLast00 + 1; i++)
+        {
+            void *obj = pairs->mPairs08[i].mObj04;
+            if (obj == 0 || obj == body)
+                continue;
+            found = 1;
+            break;
+        }
+    }
+    return found;
+}
+
+// Moves the body of the camera towards its place, and puts it there when it has been too far for a second.
+#ifdef NON_MATCHING
+// 0x0011EBC8: 18 of 153 instructions lined up. Missing: the address of `cam->mPos10` taken after its loads, `from`
+// used for the first copy, and a second register for the body in the search for pairs.
+void func_0011EBC8(UnkObj11F408 *arg0Obj, int flags, f32 dt)
+{
+    UnkFollow11EBC8 *arg0 = (UnkFollow11EBC8 *)arg0Obj;
+    VuVec now;
+    VuVec place;
+    GetCorePositionNow11F8F8((char *)arg0, (Vec3f *)&now);
+    UnkCam11EBC8 *cam = arg0->mCam54;
+    UnkCam11EBC8 *want = (flags & 0x40) ? arg0->mCam58 : arg0->mCam50;
+    CopyObj191F00__FP12UnkObj191F00T0(cam, want);
+    do
+    {
+        cam->mKind00 = 2;
+    } while (0);
+    cam->mPos10.Set(now.x, now.y, now.z);
+    Vec3f *from = &want->mPos10;
+    place.x = want->mPos10.x;
+    place.y = want->mPos10.y;
+    place.z = want->mPos10.z;
+    func_0011F578((char *)arg0, (Vec3f *)&place);
+    VuVec rot;
+    VuVec goal;
+    VuSetZero(&rot);
+    f32 gx = want->mPos10.x;
+    f32 gy = from->y;
+    f32 gz = from->z;
+    goal.x = gx;
+    goal.y = gy;
+    goal.z = gz;
+    func_00117B30(arg0->mMotion78, arg0->mBody70, &rot, &goal);
+    WakeObjectIfAsleep1F3570__FP12UnkObj1F37A0(arg0->mBody70);
+    VuVec q;
+    VuVec pos;
+    GetObjectTransformNow1F3F30__FiPvT1(arg0->mBody70, &q, &pos);
+    do
+    {
+        ((Vec3f *)&place)->Set(pos.x, pos.y, pos.z);
+    } while (0);
+    Vec3f d;
+    f32 dx = pos.x - want->mPos10.x;
+    f32 dz = pos.z - from->z;
+    d.x = dx;
+    d.y = 0.0f;
+    d.z = dz;
+    arg0->mDist84 = sqrtf(d.x * d.x + d.z * d.z);
+    f32 limit;
+    if (flags & 0x200)
+        limit = 100000.0f;
+    else
+        limit = (flags & 0x40) ? 7.0f : 3.5f;
+    if (arg0->mDist84 > limit)
+    {
+        arg0->mLost88 += dt;
+        if (arg0->mLost88 > 1.0f)
+        {
+            if (!TouchesOther11EBC8(arg0->mBody74) && !IsLineBlocked11EEF8((char *)arg0, &arg0->mPosC0, &want->mPos10))
+                func_0011F5C0((char *)arg0);
+        }
+    }
+    else
+        arg0->mLost88 = 0.0f;
+}
+#endif

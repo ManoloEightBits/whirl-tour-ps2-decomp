@@ -1756,3 +1756,141 @@ int GetLevelNameCrc153050(void *)
     }
     return result;
 }
+
+extern "C" void GetObjectTransformNow1F3F30__FiPvT1(int, void *, void *);
+extern "C" int Action182F88__Fi(int);
+extern "C" void Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
+extern "C" void MatToQuat1B2DF0__FP5Vec4fPv(Vec4f *, void *);
+extern "C" void *FindStreamEntry7_1B0B70__FPvi(void *, int);
+
+struct UnkEntry151DC8
+{
+    int mField00;
+    int mField04;
+    int mField08;
+    Vec3f mPos0C;
+    Vec4f mQuat18;
+};
+
+struct UnkStream151DC8
+{
+    char pad00[0x40];
+    f32 mField40;
+};
+
+struct UnkPlaced151DC8
+{
+    int mField00;
+    int mFlags04;
+    UnkObjDef *mDef08;
+    UnkStream151DC8 *mStream0C;
+    char pad10[0x10];
+    Mat4x4f mMat20;
+    f32 mField60;
+    f32 mField64;
+    void *mBody68;
+    int mField6C;
+    int mField70;
+    UnkPlaced151DC8 *mNext74;
+    UnkPlaced151DC8 *mFirst78;
+    int mField7C;
+};
+
+struct UnkDefRef151DC8
+{
+    char pad00[0x70];
+    int mField70;
+};
+
+static inline UnkPlaced151DC8 *CreatePlaced151DC8(Vec4f *quat, Vec3f *pos, int a, int b, UnkObjDef *def, f32 v)
+{
+    UnkPlaced151DC8 *obj = (UnkPlaced151DC8 *)MemAllocAligned1BD558(0x80, 4);
+    if (obj != 0)
+    {
+        InitEnvObjWithDef14FB08((EnvObj *)obj, def, 0);
+        Mat4x4FromQuat1B3BE8(&obj->mMat20, quat, pos);
+        obj->mField64 = v;
+        obj->mField70 = a;
+        *(int *)&obj->mField60 = 0;
+        obj->mBody68 = 0;
+        obj->mField6C = 0;
+        obj->mNext74 = 0;
+        obj->mFirst78 = 0;
+        obj->mField7C = 0;
+        void *sub = func_00116560(def, pos, quat, b);
+        obj->mBody68 = sub;
+        if (sub != 0)
+            *(void **)((char *)sub + 0xA8) = obj;
+        obj->mFlags04 |= 0x80000000;
+    }
+    return obj;
+}
+
+// Makes the chain of objects that the entries of a stream after `index` place in relation to the first one.
+#ifdef NON_MATCHING
+// 0x00151DC8: 2 of 145 instructions: `stream` is reloaded into `$v1` in the game and `$v0` here.
+void CreateObjectChain151DC8(void *arg0Void, int index)
+{
+    UnkPlaced151DC8 *first = (UnkPlaced151DC8 *)arg0Void;
+    Mat4x4f inverse;
+    Vec4f quat;
+    Vec4f pos;
+    UnkStream151DC8 *stream = first->mStream0C;
+    GetObjectTransformNow1F3F30__FiPvT1((int)first->mBody68, &pos, &quat);
+    Vec4f p;
+    Vec4f q;
+    do
+    {
+        p.x = quat.x;
+        p.y = quat.y;
+        p.z = quat.z;
+    } while (0);
+    do
+    {
+        q.x = pos.x;
+        q.y = pos.y;
+        q.z = pos.z;
+        q.w = -pos.w;
+    } while (0);
+    Mat4x4FromQuat1B3BE8(&inverse, &q, &p);
+    *(u32 *)&first->mFlags04 &= ~0x100;
+    UnkPlaced151DC8 *last;
+    int next;
+    UnkObjDef *def;
+    UnkObjDef *ref;
+    do
+    {
+        last = first;
+        ref = last->mDef08;
+    } while (0);
+    next = index;
+    def = 0;
+    if (ref != 0)
+        def = (UnkObjDef *)Action182F88__Fi(((UnkDefRef151DC8 *)ref)->mField70);
+    if (def == 0)
+        def = last->mDef08;
+    UnkEntry151DC8 *e;
+    f32 five = 5.0f;
+    while ((e = (UnkEntry151DC8 *)FindStreamEntry7_1B0B70__FPvi(stream, next++)) != 0)
+    {
+        Mat4x4f mat;
+        Mat4x4f world;
+        Mat4x4FromQuat1B3BE8(&mat, &e->mQuat18, &e->mPos0C);
+        Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(&world, &mat, &inverse);
+        MatToQuat1B2DF0__FP5Vec4fPv(&quat, &world);
+        pos.x = world.row[3].x;
+        pos.y = world.row[3].y;
+        pos.z = world.row[3].z;
+        UnkPlaced151DC8 *obj = CreatePlaced151DC8(&quat, (Vec3f *)&pos, e->mField04, e->mField08, def, stream->mField40);
+        do
+        {
+            obj->mFlags04 |= 0x200;
+        } while (0);
+        obj->mField60 = five;
+        obj->mFirst78 = first;
+        last->mNext74 = obj;
+        last = obj;
+        CreateRandomNode152420((UnkObj152420 *)last);
+    }
+}
+#endif

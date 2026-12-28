@@ -1853,3 +1853,6 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **The other of two saved registers and the order of a few instructions after a block allocation:** swap the two statements that follow; `tex0 = Tex0Bits(...)` before
   `SendImage(...)` took `0x0019DF10` from 70 words to 2, and the declaration of the data pointer before the ones it does not depend on did the rest. Its twin `0x0019E558` went from 54 to 2.
 - **`addiu $v0, $s1, 0x18` for the second and third fields of a vector copied to a local array:** an inline that takes the array and a `const Vec3f *` (`0x00170BF8`).
+- **`$a0` not set before a call:** the first argument is the parameter still in `$a0`, not a constant; `0x00237E48` called `f(arg0, 4, 0x10)`. The result tested through a
+  second local, `t = f(); m = t; if (t == 0) return 0; table = t;`, and `(void **)((i << 2) + (int)table)` for the slot did the rest.
+- **A load before `i = arg` at the top of a loop:** the assignment before it and the load in one `do { } while (0)` (`0x00151DC8`, 4 lines to 2).
