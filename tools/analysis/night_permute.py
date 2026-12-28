@@ -2,7 +2,7 @@
 """Leave cpp_permute.py running for hours, away from the terminal and from src/.
 
 Usage:
-  night_permute.py start [--hours H] [-w WORKERS] [--per-func S] [--patience S] [--max-diffs N]
+  night_permute.py start [--plan again|new] [--hours H] [-w WORKERS] [--per-func S] [--patience S] [--max-diffs N]
   night_permute.py status
   night_permute.py stop
 
@@ -14,6 +14,14 @@ src/ and from the best one stored, groups and loops from the same two, and rando
 from src/ alone, with another seed each time. Most functions run dry in seconds, so one is left after --patience seconds without
 a better body. Every function is saved when its search
 ends, in <work>/cpp_permute/ as always, and never over a better one, so a power cut loses only the searches under way.
+
+`--plan new` is for when the plain passes have run dry (three nights over the same functions ended with 0 matches). It
+starts with what no search has seen: functions without a stored search of their present body, up to 150 instructions
+away; then the order of the statements alone; groups and loops up to 90 away; and long random searches of the closest
+ones from their best body. Each pass has its own limits, over --per-func, --patience and --max-diffs. If time is left the
+passes start again with another seed.
+
+`start` first runs `cpp_permute.py refresh`, so that renamed functions keep their stored results.
 
 `status` prints the state, the passes and what is new. Afterwards: `cpp_permute.py apply --matches ADDR...`,
 unwrap_nonmatching.py, `cpp_permute.py simplify` and check_all.py. A function whose body in src/ changed meanwhile is skipped by `apply`.
@@ -33,7 +41,13 @@ import whirl_paths as wp
 NIGHT = wp.WORK / 'night'
 LOG, STATE = NIGHT / 'log.txt', NIGHT / 'state.json'
 # Options of each pass, repeated in this order until the time is over.
-PASSES = [['--resume'], ['--groups', '--loops', '--resume'], []]
+PASSES = {
+    'again': [['--resume'], ['--groups', '--loops', '--resume'], []],
+    'new': [['--fresh', '--max-diffs', '150', '--per-func', '240', '--patience', '60'],
+            ['--orders', '--max-diffs', '45', '--per-func', '90', '--patience', '30'],
+            ['--groups', '--loops', '--resume', '--max-diffs', '90', '--per-func', '60'],
+            ['--resume', '--max-diffs', '10', '--per-func', '400', '--patience', '150']],
+}
 GROUP_SECONDS = 60  # per function at most in a pass of groups and loops, which has no --patience
 
 
@@ -84,11 +98,12 @@ def cmd_start(args):
     if not 0 < args.hours <= 48 or args.workers < 1:
         raise SystemExit('--hours must be over 0 and at most 48, --workers 1 or more')
     NIGHT.mkdir(parents=True, exist_ok=True)
+    subprocess.run([sys.executable, str(wp.REPO / 'tools' / 'analysis' / 'cpp_permute.py'), 'refresh'], check=True)
     repo = snapshot()
     if LOG.is_file():
         os.replace(LOG, LOG.with_suffix('.old'))
     command = [sys.executable, str(repo / 'tools' / 'analysis' / 'night_permute.py'), 'loop', '--hours', str(args.hours),
-               '-w', str(args.workers), '--per-func', str(args.per_func), '--patience', str(args.patience), '--max-diffs', str(args.max_diffs)]
+               '--plan', args.plan, '-w', str(args.workers), '--per-func', str(args.per_func), '--patience', str(args.patience), '--max-diffs', str(args.max_diffs)]
     if shutil.which('systemd-inhibit'):
         command = ['systemd-inhibit', '--what=idle:sleep', '--who=night_permute', '--why=search under way', *command]
     with open(LOG, 'w') as log:
@@ -106,9 +121,9 @@ def cmd_loop(args):
     os.sched_setaffinity(0, processors(args.workers))
     os.nice(19)
     end, seed = time.time() + args.hours * 3600, int(time.time())
-    number = 0
+    number = short = 0
     while end - time.time() > args.per_func:
-        extra = PASSES[number % len(PASSES)]
+        extra = PASSES[args.plan][number % len(PASSES[args.plan])]
         number += 1
         began = time.time()
         print('== pass %d %s at %s' % (number, ' '.join(extra) or '(from src/)', time.strftime('%d %b %H:%M')), flush=True)
@@ -116,8 +131,9 @@ def cmd_loop(args):
         subprocess.run([sys.executable, str(wp.REPO / 'tools' / 'analysis' / 'cpp_permute.py'), 'run', '--max-diffs', str(args.max_diffs),
                         '--per-func', str(per_func), '--patience', str(args.patience), '--seconds', str(int(end - time.time())), '-w', str(args.workers),
                         '--seed', str(seed + number), *extra], stdin=subprocess.DEVNULL)
-        if time.time() - began < 60:
-            print('the pass ended too soon; stopping', flush=True)
+        short = short + 1 if time.time() - began < 60 else 0  # nothing left for this pass; the others may have work
+        if short == len(PASSES[args.plan]):
+            print('the passes end too soon; stopping', flush=True)
             break
     print('== finished at %s' % time.strftime('%d %b %H:%M'), flush=True)
 
@@ -137,7 +153,7 @@ def cmd_status(_):
         if m and fresh.get(m.group(2), '')[:5] != 'MATCH':
             fresh[m.group(2)] = line
     for line in lines:
-        if re.match(r'==|\d+ (of|functions)|the pass|Traceback', line):
+        if re.match(r'==|\d+ (of|functions)|the passes|Traceback', line):
             print(line)
     for line in sorted(fresh.values(), key=lambda l: l[:5] != 'MATCH'):
         print(line)
@@ -159,6 +175,7 @@ def main():
     for name in ('start', 'loop'):
         p = sub.add_parser(name)
         p.add_argument('--hours', type=float, default=6)
+        p.add_argument('--plan', choices=list(PASSES), default='again', help='which passes to repeat (default again)')
         p.add_argument('-w', '--workers', type=int, default=4)
         p.add_argument('--per-func', type=int, default=180, help='seconds per function and pass at most (default 180)')
         p.add_argument('--patience', type=int, default=30, help='leave a function after this many seconds without a better body (default 30)')

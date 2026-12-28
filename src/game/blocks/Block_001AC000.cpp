@@ -1853,8 +1853,6 @@ int func_001AC8E0(void *, f32);
 #define T0_MODE (*(volatile u32 *)0x10000010)
 
 // Decodes the next frame of a movie, starts its sound when it is ready, and reads more data until timer 0 counts 300.
-#ifdef NON_MATCHING
-// 0x001AC198: the compare before the last loop is a beql that takes the load after the loop; ours a beqz. mStarted40 is loaded into $v1.
 void func_001AC198(UnkMovie1AC198 *movie, f32 time)
 {
     T0_MODE = 0x83;
@@ -1886,7 +1884,6 @@ void func_001AC198(UnkMovie1AC198 *movie, f32 time)
     if (*movie->mFileFC)
         movie->mFlags00 |= (((((1)))));
 }
-#endif
 
 extern "C" {
 int MpegCreate24BB60__FP13UnkMpeg24BB60UiUi(void *, void *, int);

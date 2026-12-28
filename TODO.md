@@ -5,18 +5,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-28)
 
-- **`.text` matched:** 841,832 / 1,401,448 B (**60.069%**, relink SHA-1 match, 5,741 linked).
-  - Without runtime (`0x100000..0x228F2F`): 761,452 / 1,216,304 B (**62.604%**).
-  - Game (`0x100000..0x1C62CF`): 461,648 / 811,728 B (**56.872%**).
+- **`.text` matched:** 842,184 / 1,401,448 B (**60.094%**, relink SHA-1 match, 5,742 linked).
+  - Without runtime (`0x100000..0x228F2F`): 761,804 / 1,216,304 B (**62.633%**).
+  - Game (`0x100000..0x1C62CF`): 462,000 / 811,728 B (**56.916%**).
   - Physics (`0x1C62D0..0x228F2F`): 299,804 / 404,576 B (**74.103%**).
   - Runtime (`0x228F30..0x256267`): 80,380 / 185,144 B (**43.415%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,746 / ~7,125 (80.646%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **509** `#ifdef NON_MATCHING` occurrences.
-  About 1,445 of the 5,746 matched functions still have an address name (`func_`/`Method`).
+- **Functions (`verify.py`):** **5,747 / ~7,125 (80.660%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **508** `#ifdef NON_MATCHING` occurrences.
+  About 1,445 of the 5,747 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 617 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -31,6 +31,12 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 - **Parked on 2026-12-28, third batch:** `0x0016FDE8` (trail of two strips, 22 of 162 words, registers), `0x00184BA8` (free camera moved with the pad, 17 lines; same tail
   as `0x00102BA0`) and `0x001C25B8` (parser of `name = value`, 24 callers, 34 of 170 words, all in the first loop). One minute of `cpp_permute.py` on each
   did not match any; it has a body for `0x00184BA8` with 25 of 162 words (72 in `src/`), not applied.
+
+- **Next long search (prepared 2026-12-28):** `night_permute.py start --plan new --hours 5 -w 8`. The nights of 2026-12-24 to 26 ended dry (0 new matches in the last
+  one, 262 functions), so this plan starts with the 128 functions that no search has seen with their present body, then `--orders` (399), `--groups --loops` up to 90
+  instructions away (470) and long searches of the 171 closest. The stored results of before are in `<work>/cpp_permute-2026-12-28/`.
+  - `0x001AC198` matched already and was still parked. Eleven parked functions had no symbol for their present signature, so no tool saw them; now in `config/symbols.txt`.
+  - Old parked copies of functions that match elsewhere, to delete: `func_0018D600` (`Walk18D600`), `func_00203888`, `func_00203B38`, `func_00204748` (`IVP_U_Active.cpp`).
 
 ## Open decisions
 

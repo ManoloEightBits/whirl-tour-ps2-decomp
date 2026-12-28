@@ -3,7 +3,8 @@
 
 Usage:
   cpp_permute.py run [--min-diffs N] [--max-diffs N] [--file SUBSTR] [--only NAME|ADDR ...] [--seconds S]
-                     [--per-func S] [--groups] [--loops] [--resume] [--patience S] [-w WORKERS] [--seed N]
+                     [--per-func S] [--groups] [--loops] [--orders] [--resume] [--fresh] [--patience S] [-w WORKERS] [--seed N]
+  cpp_permute.py refresh
   cpp_permute.py report
   cpp_permute.py apply [--matches] NAME|ADDR ... | --all
   cpp_permute.py simplify [-w WORKERS] [NAME|ADDR ...]
@@ -19,6 +20,10 @@ scores worse (missing()), but a rewrite may still change what the code does unti
 so read a body that is only "better" before keeping it. `simplify` cleans the exact matches that were applied: it undoes
 every change that the match does not need (temporaries, do/while(0), reversed operands, moved lines) and writes the
 result into src/. What is left (`tmpN`, `__typeof__`) needs a name and a type by hand.
+
+A stored result counts only while the body in src/ is the one it was searched from. Renaming a function that the body
+calls (rename_syms.py) breaks that, so run `refresh` afterwards: it writes the new names into the stored results.
+`run --fresh` searches only the functions with no stored result for the body they have now.
 """
 import argparse
 import collections
@@ -1021,8 +1026,8 @@ def order_search(row, args, game, base, addresses, work, stop_at):
     size = args.batch if bench.name else 1
     end = min(stop_at, time.time() + args.per_func)
     best, seen, tries, errors = (first[0], first[1], body), {body}, 0, 0
-    here = (first[0], body.split('\n'))
-    while best[0] and time.time() < end:
+    here, last = (first[0], body.split('\n')), time.time()
+    while best[0] and time.time() < min(end, last + args.patience):
         cands = []
         for _ in range(size * 5):
             lines = here[1]
@@ -1044,7 +1049,7 @@ def order_search(row, args, game, base, addresses, work, stop_at):
         if top[0] <= here[0] or rng.random() < 0.06:
             here = (top[0], top[2].split('\n'))
         if top[0] < best[0] and (top[0] or bench.whole(top[2])[0] == 0):
-            best = top
+            best, last = top, time.time()
     return dict(row, first=first[1], best=best[1], score=best[0], first_score=first[0], body=best[2], old=body, tries=tries,
                 errors=errors)
 
@@ -1121,6 +1126,8 @@ def cmd_run(args):
             rows += found
     rows = [r for r in rows if args.min_diffs <= r['distance'] <= args.max_diffs and wanted(r, args.only)
             and not r['sym'].startswith('__tf')]
+    if args.fresh:
+        rows = [r for r in rows if is_fresh(r)]
     rows.sort(key=lambda r: (r['distance'], r['nwords']))
     OUT.mkdir(parents=True, exist_ok=True)
     root, stop_at = verify.BUILD / 'work' / ('perm%d' % os.getpid()), time.time() + args.seconds
@@ -1142,6 +1149,75 @@ def cmd_run(args):
 
 def results():
     return sorted((json.loads(p.read_text()) for p in OUT.glob('*.json')), key=lambda r: (r['score'], r['addr']))
+
+
+TOKEN = re.compile(r'[A-Za-z_]\w*|\d[\w.]*|\s+|.', re.S)
+
+
+def renamed(old, now):
+    """{old name: new name} when `now` is `old` with other identifiers, one for one; None when more than that changed."""
+    before, after = TOKEN.findall(old), TOKEN.findall(now)
+    if len(before) != len(after):
+        return None
+    names = {}
+    for a, b in zip(before, after):
+        both = re.match(IDENT + r'$', a) and re.match(IDENT + r'$', b)
+        if (names.setdefault(a, b) if both else a) != b:
+            return None
+    names = {a: b for a, b in names.items() if a != b}
+    if len(set(names.values())) != len(names) or set(names.values()) & set(before):
+        return None  # two names became one, or a name took the place of another: not a plain renaming
+    return names
+
+
+def with_names(text, names):
+    return ''.join(names.get(tok, tok) for tok in TOKEN.findall(text))
+
+
+def cmd_refresh(_):
+    by_address = collections.defaultdict(list)
+    for sym, address in verify.load_symbols().items():
+        by_address[address].append(sym)
+    count = collections.Counter()
+    for r in results():
+        path = wp.REPO / r['file']
+        text = path.read_text() if path.is_file() else ''
+        now = None
+        for sym in dict.fromkeys([r['sym']] + by_address[r['addr']]):
+            try:
+                _, o, c = diff_func.function_span(text, sym)
+            except verify.VerifyError:
+                continue
+            now = text[o + 1:c].strip('\n')
+            break
+        if now is None:
+            count['without a definition in its file'] += 1
+            continue
+        names = renamed(r['old'], now)
+        if names is None:
+            count['of another body'] += 1
+        elif names or sym != r['sym']:
+            r.update(sym=sym, old=now, body=with_names(r['body'], names))
+            part = OUT / ('%08X.tmp%d' % (r['addr'], os.getpid()))
+            part.write_text(json.dumps(r, indent=1))
+            os.replace(part, OUT / ('%08X.json' % r['addr']))
+            count['updated'] += 1
+        else:
+            count['up to date'] += 1
+    print('stored results: ' + ', '.join('%d %s' % (n, what) for what, n in count.most_common()))
+
+
+def is_fresh(row):
+    """True when no search of the body that the function has now is stored."""
+    saved = stored(row['addr'])
+    if not saved or saved.get('metric') != METRIC:
+        return True
+    text = (wp.REPO / row['file']).read_text()
+    try:
+        _, o, c = diff_func.function_span(text, row['sym'])
+    except verify.VerifyError:
+        return True
+    return text[o + 1:c].strip('\n') != saved['old']
 
 
 def cmd_report(_):
@@ -1320,8 +1396,9 @@ def main():
                    help='the same with loops: ones that never repeat at every place, and each loop in its other forms (with --groups, both)')
     p.add_argument('--resume', action='store_true',
                    help='start from the body in src/ and from the best one stored for it')
+    p.add_argument('--fresh', action='store_true', help='only the functions with no stored search of the body they have now')
     p.add_argument('--patience', type=int, default=10 ** 6, metavar='S',
-                   help='random search: leave a function after S seconds without a better body, so that --per-func can be long')
+                   help='random search and --orders: leave a function after S seconds without a better body, so that --per-func can be long')
     p.add_argument('--per-func', type=int, default=20, help='seconds per function (default 20)')
     p.add_argument('-w', '--workers', type=int, default=max(2, (os.cpu_count() or 4) * 5 // 8))
     p.add_argument('--batch', type=int, default=40, help='candidates per compilation (default 40; methods always go one by one)')
@@ -1329,6 +1406,7 @@ def main():
     p.add_argument('--compilers', default=str(wp.COMPILERS))
     p.add_argument('--slus', default=str(wp.SLUS))
     sub.add_parser('report', help='what the searches improved')
+    sub.add_parser('refresh', help='write the names that src/ has now into the stored results, after a rename')
     p = sub.add_parser('apply', help='write improved bodies into src/')
     p.add_argument('--matches', action='store_true', help='only exact matches')
     p.add_argument('--all', action='store_true', help='every stored result, old searches included (needed when no name is given)')
@@ -1339,7 +1417,7 @@ def main():
     p.add_argument('--compilers', default=str(wp.COMPILERS))
     p.add_argument('--slus', default=str(wp.SLUS))
     args = ap.parse_args()
-    {'run': cmd_run, 'simplify': cmd_simplify, 'report': cmd_report, 'apply': cmd_apply}[args.cmd](args)
+    {'run': cmd_run, 'simplify': cmd_simplify, 'report': cmd_report, 'refresh': cmd_refresh, 'apply': cmd_apply}[args.cmd](args)
 
 
 if __name__ == '__main__':

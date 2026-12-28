@@ -257,5 +257,22 @@ class ToolsUnitTests(unittest.TestCase):
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 
 
+class StoredResults(unittest.TestCase):
+    """cpp_permute.py refresh: a stored search follows the functions renamed in src/, and nothing else."""
+
+    def test_renamed(self):
+        names = cpp_permute.renamed('    func_0010(a, 0x10);\n    func_0010(b, 1);', '    Update10(a, 0x10);\n    Update10(b, 1);')
+        self.assertEqual(names, {'func_0010': 'Update10'})
+        self.assertEqual(cpp_permute.with_names('tmp1 = func_0010x + func_0010(b, 1);', names), 'tmp1 = func_0010x + Update10(b, 1);')
+
+    def test_other_changes(self):
+        self.assertIsNone(cpp_permute.renamed('f(a, 1);', 'f(a, 2);'))
+        self.assertIsNone(cpp_permute.renamed('f(a);', 'f(a); g();'))
+        self.assertIsNone(cpp_permute.renamed('f(a); f(b);', 'g(a); h(b);'))
+        self.assertIsNone(cpp_permute.renamed('x = a + b;', 'x = a + a;'))
+        self.assertIsNone(cpp_permute.renamed('x = a - b;', 'x = b - a;'))
+        self.assertEqual(cpp_permute.renamed('f(a);', 'f(a);'), {})
+
+
 if __name__ == '__main__':
     unittest.main()
