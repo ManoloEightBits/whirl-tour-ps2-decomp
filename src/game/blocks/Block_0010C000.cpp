@@ -272,7 +272,7 @@ void FormatNumberedName10C108(int arg0, const char *arg1, void *arg2Void)
 }
 
 extern "C" void InitEnvObjWithDef14FB08__FP6EnvObjP9UnkObjDefi(void *, int, int);
-extern "C" void func_0010E618(void *, void *, int, int, int, int, f32);
+extern "C" void SetupRectangle10E618(void *, void *, int, int, int, int, f32);
 
 void *func_0010FED0(void *arg0Void, int arg1, int arg2, int arg3)
 {
@@ -281,7 +281,7 @@ void *func_0010FED0(void *arg0Void, int arg1, int arg2, int arg3)
     *(int *)(arg0 + 0xE4) = 0;
     char sp0[0x40];
     Mat4x4Identity1B38D0(sp0);
-    func_0010E618(arg0, sp0, arg1, arg2, arg3, 0x07DEE97C, 0.0f);
+    SetupRectangle10E618(arg0, sp0, arg1, arg2, arg3, 0x07DEE97C, 0.0f);
     return arg0;
 }
 
@@ -346,7 +346,7 @@ void *func_0010FDD8(char *arg0, char *arg1, int arg2, f32 *arg3)
     *(int *)&sp50.z = 0;
     *(int *)&sp60.x = 0;
     sp60.y = f3;
-    func_0010E618(arg0, &sp0, (int)&sp60, (int)&sp40, (int)&sp50, *(int *)(arg3 + 4), -f3);
+    SetupRectangle10E618(arg0, &sp0, (int)&sp60, (int)&sp40, (int)&sp50, *(int *)(arg3 + 4), -f3);
     char *v0 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(arg2, s3, s4, func_001B08A0((int)arg1));
     *(char **)(arg0 + 0xE4) = v0;
     *(char **)(v0 + 0xA8) = arg0;
@@ -812,7 +812,7 @@ extern "C" {
 int __11SoundEffectiPC5Vec3fifff(void *, int, const void *, int, f32, f32, f32);
 void func_0010F100(void *, int, f32 *, f32 *, f32 *);
 void Start1419A0__11SoundEffecti(int, int);
-void Vec3Normalize1B50D8__FP5Vec3f(f32 *);
+f32 Vec3Normalize1B50D8__FP5Vec3f(f32 *);
 void *__builtin_new(unsigned int);
 void *__builtin_vec_new(unsigned int);
 int rand();
@@ -1136,4 +1136,127 @@ void MoveAlongTrack10CF48(void *arg0Void, f32 dt)
     {
         arg0->mFlags20 = (arg0->mFlags20 & ~0x20) | 0x10;
     }
+}
+
+struct UnkCoord10E618
+{
+    f32 mU00;
+    f32 mV04;
+};
+
+struct UnkQuad10E618
+{
+    char pad00[0x18];
+    Vec3f mOrigin18;
+    Vec3f mSideA24;
+    Vec3f mSideB30;
+    char pad3C[0x4];
+    Mat4x4f mMatrix40;
+    Mat4x4f mInverse80;
+    Vec3f mWorldOriginC0;
+    Vec3f mCenterCC;
+    f32 mRadiusD8;
+    f32 mFieldDC;
+    int mFieldE0;
+    int mFieldE4;
+    f32 mFieldE8;
+    f32 mFieldEC;
+    int mFieldF0;
+    int mFieldF4;
+    int mFieldF8;
+    int mFieldFC;
+    Vec3f mVerts100[4];
+    Vec3f mNormals130[4];
+    UnkCoord10E618 mCoords160[4];
+    int mField180;
+    int mField184;
+    int mField188;
+};
+
+extern "C" f32 Vec3Normalize1B50D8__FP5Vec3f(f32 *);
+extern "C" void Mat4x4Copy1B3900__FPvT0(void *, const void *);
+extern "C" void Mat4x4TransformPoint1B3928__FPvPfi(const void *, const void *, void *);
+extern "C" void TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(void *, void *);
+
+static inline void CopyVec10E618(Vec3f *to, Vec3f *from)
+{
+    to->x = from->x;
+    to->y = from->y;
+    to->z = from->z;
+}
+
+static inline void AddVec10E618(Vec3f *out, Vec3f *a, Vec3f *b)
+{
+    out->Set(a->x + b->x, a->y + b->y, a->z + b->z);
+}
+
+static inline void CrossVec10E618(Vec3f *out, Vec3f *a, Vec3f *b)
+{
+    out->Set(a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x);
+}
+
+// Sets a rectangle from a corner and two sides: its matrices, vertices, normals, texture coordinates and the sphere around it.
+extern "C" void SetupRectangle10E618(void *quadVoid, void *matrix, int originInt, int sideAInt, int sideBInt, int arg5, f32 arg6)
+{
+    UnkQuad10E618 *quad = (UnkQuad10E618 *)quadVoid;
+    Vec3f *origin = (Vec3f *)originInt;
+    Vec3f *sideA = (Vec3f *)sideAInt;
+    Vec3f *sideB = (Vec3f *)sideBInt;
+    Vec3f p0;
+    Vec3f p1;
+    Vec3f p2;
+    Vec3f p3;
+    Vec3f normal;
+    CopyVec10E618(&quad->mOrigin18, origin);
+    CopyVec10E618(&quad->mSideA24, sideA);
+    CopyVec10E618(&quad->mSideB30, sideB);
+    Mat4x4Copy1B3900__FPvT0(&quad->mMatrix40, matrix);
+    TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(&quad->mInverse80, &quad->mMatrix40);
+    Mat4x4TransformPoint1B3928__FPvPfi(&quad->mMatrix40, &quad->mOrigin18, &quad->mWorldOriginC0);
+    Vec3f *o = &quad->mOrigin18;
+    Vec3f *a = &quad->mSideA24;
+    Vec3f *b = &quad->mSideB30;
+    quad->mFieldE8 = 5.0f;
+    quad->mFieldEC = 2.0f;
+    quad->mFieldDC = arg6;
+    quad->mFieldE0 = arg5;
+    quad->mFieldF0 = 0;
+    quad->mFieldF8 = 0;
+    quad->mFieldFC = 0;
+    quad->mField180 = 0;
+    quad->mField184 = 0;
+    quad->mField188 = 0;
+    CopyVec10E618(&p0, o);
+    AddVec10E618(&p1, o, a);
+    AddVec10E618(&p2, o, b);
+    AddVec10E618(&p3, &p1, b);
+    CrossVec10E618(&normal, a, b);
+    Vec3Normalize1B50D8__FP5Vec3f(&normal.x);
+    CopyVec10E618(&quad->mVerts100[0], &p0);
+    CopyVec10E618(&quad->mVerts100[1], &p1);
+    CopyVec10E618(&quad->mVerts100[2], &p2);
+    CopyVec10E618(&quad->mVerts100[3], &p3);
+    CopyVec10E618(&quad->mNormals130[0], &normal);
+    CopyVec10E618(&quad->mNormals130[1], &normal);
+    CopyVec10E618(&quad->mNormals130[2], &normal);
+    CopyVec10E618(&quad->mNormals130[3], &normal);
+    quad->mCoords160[0].mU00 = 0.0f;
+    quad->mCoords160[0].mV04 = 1.0f;
+    *(u32 *)&quad->mCoords160[0].mU00 &= 0xFFFFFFFE;
+    quad->mCoords160[1].mU00 = 1.0f;
+    quad->mCoords160[1].mV04 = 1.0f;
+    *(u32 *)&quad->mCoords160[1].mU00 &= 0xFFFFFFFE;
+    quad->mCoords160[2].mU00 = 0.0f;
+    quad->mCoords160[2].mV04 = 0.0f;
+    *(u32 *)&quad->mCoords160[2].mU00 &= 0xFFFFFFFE;
+    quad->mCoords160[3].mU00 = 1.0f;
+    quad->mCoords160[3].mV04 = 0.0f;
+    *(u32 *)&quad->mCoords160[3].mU00 &= 0xFFFFFFFE;
+    p0.Set(origin->x + sideA->x * 0.5f + sideB->x * 0.5f, origin->y + sideA->y * 0.5f + sideB->y * 0.5f, origin->z + sideA->z * 0.5f + sideB->z * 0.5f);
+    Mat4x4TransformPoint1B3928__FPvPfi(&quad->mMatrix40, &p0, &p1);
+    f32 radius = sqrtf(sideA->x * sideA->x + sideA->y * sideA->y + sideA->z * sideA->z + (sideB->x * sideB->x + sideB->y * sideB->y + sideB->z * sideB->z)) * 0.5f;
+    do { } while (0);
+    f32 x = p1.x;
+    quad->mCenterCC.Set(x, p1.y, p1.z);
+    quad->mRadiusD8 = radius;
 }

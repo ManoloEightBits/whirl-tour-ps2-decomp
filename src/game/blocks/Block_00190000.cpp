@@ -745,8 +745,8 @@ extern f32 data_00265840[];
 int AllocFromPool199740(int, int);
 extern "C" {
 void func_00193400(UnkNode193100 *, int *);
-void func_00193E70(UnkNode193100 *, int *);
-void func_00193A58(UnkNode193100 *, int *);
+void BuildTurnedParticles193E70(UnkNode193100 *, int *);
+void BuildColoredParticles193A58(UnkNode193100 *, int *);
 void func_00194330(UnkNode193100 *, int *);
 void EmptyStub1A4E98__Fv(int, u8 *);
 }
@@ -777,12 +777,12 @@ void DrawParticleNode193100(UnkNode193100 *arg0)
             }
             else
             {
-                func_00193E70(arg0, &st.count);
+                BuildTurnedParticles193E70(arg0, &st.count);
             }
         }
         else if ((flags & 0x10) == 0)
         {
-            func_00193A58(arg0, &st.count);
+            BuildColoredParticles193A58(arg0, &st.count);
         }
         else
         {
@@ -1575,4 +1575,179 @@ void BuildCameraMatrices191A10(void *cameraVoid, Mat4x4f *view, Mat4x4f *world)
         do { camera->mTilt28 = FastAtan2_1B1048__Fff((up.x + up.z) * 0.5f, up.y); } while (0);
     }
     *(Mat191A10 *)view = m;
+}
+
+struct UnkParticle193A58
+{
+    f32 mWidth00;
+    f32 mHeight04;
+    Vec3f mPos08;
+    Vec3f mVelocity14;
+    f32 mAngle20;
+    int mField24;
+};
+
+struct UnkColorKey193A58
+{
+    f32 mRed00;
+    f32 mGreen04;
+    f32 mBlue08;
+    f32 mAlpha0C;
+    f32 mTime10;
+};
+
+struct UnkDef193A58
+{
+    char pad00[0x54];
+    UnkColorKey193A58 mKeys54[5];
+};
+
+struct UnkCoord193A58
+{
+    f32 mU00;
+    f32 mV04;
+};
+
+struct UnkNode193A58
+{
+    char pad00[0x10];
+    UnkDef193A58 *mDef10;
+    char pad14[0xA];
+    s16 mBuffer1E;
+    u32 mCount20;
+    int mField24;
+    UnkParticle193A58 *mParticles28;
+    f32 *mAges2C;
+    char pad30[0x44];
+    Vec3f *mVerts74;
+    UnkCoord193A58 *mCoords78[2];
+    u8 *mColors80[2];
+};
+
+extern Vec4f data_002657C0[];
+
+static inline void ScaleVec193A58(Vec3f *out, const Vec4f *v, f32 k)
+{
+    out->Set(v->x * k, v->y * k, v->z * k);
+}
+
+static inline void CopyVec193A58(Vec3f *to, const Vec3f *from)
+{
+    to->x = from->x;
+    to->y = from->y;
+    to->z = from->z;
+}
+
+// The two triangles of each live particle (age below 1), facing the camera, and their color, between two keys of the definition.
+void BuildColoredParticles193A58(UnkNode193100 *nodeArg, int *count)
+{
+    UnkNode193A58 *node = (UnkNode193A58 *)nodeArg;
+    UnkParticle193A58 *particle = node->mParticles28;
+    Vec3f *vert = node->mVerts74;
+    u8 *color = node->mColors80[node->mBuffer1E];
+    for (u32 i = 0; i < node->mCount20; i++, particle++)
+    {
+        if (node->mAges2C[i] < 1.0f)
+        {
+            Vec3f right;
+            Vec3f up;
+            ScaleVec193A58(&right, &data_002657C0[0], particle->mWidth00);
+            ScaleVec193A58(&up, &data_002657C0[1], particle->mHeight04);
+            Vec3f *pos = &particle->mPos08;
+#define CORNER_193A58(a, b) \
+            vert->Set(pos->x a right.x b up.x, pos->y a right.y b up.y, pos->z a right.z b up.z); \
+            vert++;
+            CORNER_193A58(-, -)
+            CORNER_193A58(+, -)
+            CORNER_193A58(-, +)
+            CORNER_193A58(+, -)
+            CORNER_193A58(+, +)
+            CORNER_193A58(-, +)
+            UnkDef193A58 *def = node->mDef10;
+            u32 k = 0;
+            do
+            {
+                if (node->mDef10->mKeys54[k].mTime10 <= node->mAges2C[i] && node->mAges2C[i] < node->mDef10->mKeys54[k + 1].mTime10)
+                    break;
+                k++;
+            } while (k < 4);
+            f32 t = (node->mAges2C[i] - def->mKeys54[k].mTime10) / (def->mKeys54[k + 1].mTime10 - def->mKeys54[k].mTime10);
+            f32 red = (def->mKeys54[k].mRed00 + t * (def->mKeys54[k + 1].mRed00 - def->mKeys54[k].mRed00)) * 255.0f;
+            f32 green = (def->mKeys54[k].mGreen04 + t * (def->mKeys54[k + 1].mGreen04 - def->mKeys54[k].mGreen04)) * 255.0f;
+            f32 blue = (def->mKeys54[k].mBlue08 + t * (def->mKeys54[k + 1].mBlue08 - def->mKeys54[k].mBlue08)) * 255.0f;
+            f32 alpha = (def->mKeys54[k].mAlpha0C + t * (def->mKeys54[k + 1].mAlpha0C - def->mKeys54[k].mAlpha0C)) * 255.0f;
+            for (int j = 0; j < 6; j++)
+            {
+                do
+                {
+                    color[0] = (u8)red;
+                    color[1] = (u8)green;
+                    color[2] = (u8)blue;
+                    color[3] = (u8)alpha;
+                } while (0);
+                color += 4;
+            }
+            (*count)++;
+        }
+    }
+}
+
+static inline void NormalizeSafe193E70(Vec3f *v)
+{
+    f32 length = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    if (length > 0.00001f)
+    {
+        f32 k = 1.0f / length;
+        v->Set(v->x * k, v->y * k, v->z * k);
+    }
+}
+
+static inline f32 Dot193E70(const Vec4f *a, const Vec3f *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+// The same for particles that turn: the texture coordinates of each one are rotated by its angle, which changes sign with the side it moves to.
+void BuildTurnedParticles193E70(UnkNode193100 *nodeArg, int *count)
+{
+    UnkNode193A58 *node = (UnkNode193A58 *)nodeArg;
+    UnkParticle193A58 *particle = node->mParticles28;
+    Vec3f *vert = node->mVerts74;
+    UnkCoord193A58 *coord = node->mCoords78[node->mBuffer1E];
+    for (u32 i = 0; i < node->mCount20; i++, particle++)
+    {
+        if (node->mAges2C[i] < 1.0f)
+        {
+            Vec3f right;
+            Vec3f up;
+            Vec3f dir;
+            CopyVec193A58(&dir, &particle->mVelocity14);
+            NormalizeSafe193E70(&dir);
+            f32 turn = Dot193E70(&data_002657C0[0], &dir) > 0.0f ? particle->mAngle20 : -particle->mAngle20;
+            f32 angle = turn + 1.5707964f;
+            angle += 0.7853982f;
+            f32 u = Cos1B19E8__Ff(angle) * 0.707f + 0.5f;
+            f32 v = Sin1B1910__Ff(angle) * 0.707f + 0.5f;
+#define COORD_193E70(a, b) \
+            do { coord->mU00 = a; coord->mV04 = b; } while (0); \
+            *(u32 *)&coord->mU00 &= 0xFFFFFFFE; \
+            coord++;
+            COORD_193E70(u, v)
+            COORD_193E70(v, 1.0f - u)
+            COORD_193E70(1.0f - v, u)
+            COORD_193E70(v, 1.0f - u)
+            COORD_193E70(1.0f - u, 1.0f - v)
+            COORD_193E70(1.0f - v, u)
+            ScaleVec193A58(&right, &data_002657C0[0], particle->mWidth00);
+            ScaleVec193A58(&up, &data_002657C0[1], particle->mHeight04);
+            Vec3f *pos = &particle->mPos08;
+            CORNER_193A58(-, -)
+            CORNER_193A58(+, -)
+            CORNER_193A58(-, +)
+            CORNER_193A58(+, -)
+            CORNER_193A58(+, +)
+            CORNER_193A58(-, +)
+            (*count)++;
+        }
+    }
 }

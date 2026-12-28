@@ -3,20 +3,51 @@
 What to do next. Current progress lives in `README.md` (`tools/progress.py --write`), per-block
 coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and `git log`.
 
+## Start here (handoff of 2026-12-28)
+
+State: everything written so far is committed, `check_all.py` passes and nothing is half done. The current line of work is **writing new game functions**, about
+four per batch: it gives much more than insisting on parked ones (the last three batches, 12 functions, matched whole).
+
+**Next three**, the last unwritten non-assembly game functions of up to 1,500 B. None has code in `src/` yet:
+
+| Address | Size | Where it goes | What is known |
+|---|---|---|---|
+| `0x00121428` | 1,288 B | `src/game/FEScreens.cpp` | Draws the statistics panel of a character: a title, then bars. Prototype at line 77, called at lines 1850 and 2022, which show the values of the twelve float parameters. It reads `stats` at 0x48, 0x5C, 0x7C, 0x84 and 0x114 and scales each one as `(offset + stat) / divisor` (0x5C and 0x114 are subtracted). Text goes through `TEXT_SET_STRING` and `DrawText19B758`; the bars through `glBegin`/`glVertex3f`. |
+| `0x0014FD78` | 1,280 B | `blocks/Block_0014C000.cpp` | Adds the objects of a scene to the draw lists (`AddToDrawList150CE0`, `150FD0`, `151130`) with a draw callback for each kind, after a visibility test (`ClassifySpherePlanes1B5A68`). Declared there at line 1473 as a callback and called from `Block_00130000.cpp:1380` with the level's `mField38`. The scene lists are the ones of `UpdateScene14D440` and `func_0014CF08`: reuse their types. |
+| `0x001630C8` | 1,488 B | `blocks/Block_00160000.cpp` | `(this, int, f32)`, no declaration or symbol yet. Adds up the positions (+0x00) and the vectors at +0x10 of an array of 0x20-byte records (count at 0x00, pointer at 0x04), then uses `rand()`, 1.0f and 0.02f. The purpose is not known. |
+
+After those, larger ones that have no code either: `0x0010C278` (1,528 B), `0x001B51C8` (1,632), `0x00138D78` (1,664), `0x00163ED0` (1,688), `0x00146540` (1,896),
+`0x00189A08` (1,920), `0x0011E3F0` (2,008), `0x001AE2E0` (2,080) and `0x0011DB90` (2,144). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
+them, but it also shows functions that are already written and parked (`0x001824F8`, `0x00118730`, `0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
+**search the address in `src/` before you start.**
+
+How the last batches were done:
+
+1. Draft with `m2c_sweep.py show 0xADDR`, checked against the disassembly; look for the types in the neighbours of the same block file.
+2. Add the functions with `add_funcs.py`, then `diff_func.py FILE SYMBOL --align`. Get the length right first; registers come last.
+3. `diff_func.py --bodies - --align --apply` with 50 to 150 variants at a time (a few seconds). Combine two or three independent choices per batch. Never run two
+   `--apply` on the same file at once: one overwrites the other.
+4. The newest patterns are at the end of the inline and loop notes of `docs/MATCHING.md`. Those that solved most: vector helpers as `static inline` with pointer arguments, `do { } while (0)`
+   around a group of stores, a search loop written as `do { } while`, and a callee that returns a value nobody reads.
+5. Name the function for what its code does (`rename_by_addr.py`, then `rename_syms.py`), and add any new pattern, the snapshot below and `docs/MAP.md` before the commit.
+
+Close to matching, if you prefer to finish something: `0x0012DA38` (2 instructions of 241 out of place), `0x00151DC8` (one register), `0x0019E558` (2 lines of 427), `0x0013AAC8`
+(5 words of 67). All of them have had hundreds of variants already.
+
 ## Snapshot (2026-12-28)
 
-- **`.text` matched:** 864,536 / 1,401,448 B (**61.689%**, relink SHA-1 match, 5,779 linked).
-  - Without runtime (`0x100000..0x228F2F`): 782,496 / 1,216,304 B (**64.334%**).
-  - Game (`0x100000..0x1C62CF`): 482,608 / 811,728 B (**59.454%**).
+- **`.text` matched:** 869,068 / 1,401,448 B (**62.012%**, relink SHA-1 match, 5,783 linked).
+  - Without runtime (`0x100000..0x228F2F`): 787,028 / 1,216,304 B (**64.707%**).
+  - Game (`0x100000..0x1C62CF`): 487,140 / 811,728 B (**60.013%**).
   - Physics (`0x1C62D0..0x228F2F`): 299,888 / 404,576 B (**74.124%**).
   - Runtime (`0x228F30..0x256267`): 82,040 / 185,144 B (**44.311%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,784 / ~7,125 (81.179%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Functions (`verify.py`):** **5,788 / ~7,125 (81.235%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
 - **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **505** `#ifdef NON_MATCHING` occurrences.
-  About 1,241 of the 5,784 matched functions still have an address name (`func_`/`Method`).
+  About 1,241 of the 5,788 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 617 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).

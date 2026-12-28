@@ -1908,3 +1908,13 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **`this` in `$s0` and the loop index in `$s1`, ours the reverse:** declare the index in each loop (`for (int i ...)`) instead of once for all (`0x0014D440`).
 - **A constant column of a table (`lhu 0x8($v1)` with the table in a saved register), ours with `mtlo`/`madd` of `table + 8`:** an inline getter `Get(row, column)`
   (`0x0013E068`).
+- **An address used in a search loop (`-0x14($v1)`) and computed again after it, ours kept in one register from before the loop:** the loop reads through
+  the owner (`node->mDef10->mKeys54[k]`) and the code after it through a local (`def->mKeys54[k]`) (`0x00193A58`).
+- **A search loop whose first pass is duplicated in ours:** `k = 0; do { if (...) break; k++; } while (k < 4);` instead of `for` (`0x00193A58`).
+- **The counter of an inner loop decremented after the stores, ours among them:** `do { } while (0)` around the stores (`0x00193A58`).
+- **`(a && x) || (!a && y)` where the game tests `a` twice and ours jumps straight to the end:** read the flag in two ways, a local `left = flags & bit` in one
+  half and the expression in the other (`0x001057E0`).
+- **The first float load after a call goes to `$f1` where ours uses `$f0`:** the callee returns a float that nobody reads; declare it `f32`, not `void`
+  (`0x0010E618`, the float case of `0x0012D618`).
+- **`y` and `z` of a member reloaded after stores to local vectors, `x` kept:** take the pointers to the members (`Vec3f *o = &quad->mOrigin18;`) after the
+  calls, not at the top (`0x0010E618`).

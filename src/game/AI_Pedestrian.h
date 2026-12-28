@@ -83,6 +83,7 @@ public:
     void func_00104A70(f32 dt);       // 0x00104A70
     void func_00104BB8(f32 dt);       // 0x00104BB8
     void func_00104CC8(f32 dt);       // 0x00104CC8
+    void Dodge1057E0(f32 dt);         // 0x001057E0
     void func_00105DF0(f32 dt);       // 0x00105DF0
     char field_0xA0[0x30];
     Mat4x4f mMatrixD0;         // 0xD0: the agent's matrix (vtable slots 5-7)

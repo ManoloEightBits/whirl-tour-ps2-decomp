@@ -515,6 +515,95 @@ void AI_Pedestrian::func_00105DF0(f32 dt)
     ((IP_PosCtrl *)mField158)->SetPos0C(&sp0);
 }
 
+extern "C" void *GetField50__9AnimModel(void *);
+extern "C" void *GetField44__13AnimPlayer1B8(void *);
+extern "C" void Vec3NormalizeScaled1B5158__FP5Vec3fT0f(Vec3f *, void *, f32);
+
+// The velocity of the body along the normal of the ground plus gravity, as the functions above do.
+#define KEEP_ON_GROUND_1057E0(store_z) \
+    do { \
+        f32 bz; \
+        do \
+        { \
+            UnkCore *core = ((UnkCtrlObj *)mField154)->mCore9C; \
+            move.x = core->field_0xB0.x; \
+            move.y = core->field_0xB0.y; \
+            bz = core->field_0xB0.z; \
+            store_z; \
+        } while (0); \
+        Vec3f *v = &mField110; \
+        f32 nx = mField110.x; \
+        f32 ny = v->y; \
+        f32 nz = v->z; \
+        f32 g = dt * -9.81f; \
+        f32 dot = nx * move.x + ny * move.y + nz * bz; \
+        move.x = nx * dot + g * nx; \
+        move.y = ny * dot + g * ny; \
+        move.z = nz * dot + g * nz; \
+        ((IP_PosCtrl *)mField158)->SetPos0C(&move); \
+    } while (0)
+
+// Dodges to one side (flag 0x80000 chooses which): starts the animation, moves sideways at the speed of the parameters while
+// the animation says so, and goes back to walking when it ends.
+void AI_Pedestrian::Dodge1057E0(f32 dt)
+{
+    Vec3f move;
+    if (!(*(int *)&mFlags20 & 0x100000))
+    {
+        *(int *)&mFlags20 |= 0x100000;
+        Action1B88F0__9AnimModel((void *)mField13C);
+        Action1B8908__9AnimModel((void *)mField13C);
+        if (*(int *)&mFlags20 & 0x80000)
+            QueueAnimById11A3E0__FPvi((void *)mField13C, 0x9002);
+        else
+            QueueAnimById11A3E0__FPvi((void *)mField13C, 0x9003);
+        *(int *)mField140 &= ~0x18;
+        *(int *)&mFlags20 &= 0xFFF9FFFF;
+        mField130 = mParams17C->mSpeed2C;
+        KEEP_ON_GROUND_1057E0(;);
+        return;
+    }
+    if (Action1B89A0__9AnimModel((void *)mField13C) != mField148)
+        *(int *)mField140 &= ~0x18;
+    int left = *(int *)&mFlags20 & 0x80000;
+    if (((*(int *)&mFlags20 & 0x80000) && (*(int *)mField140 & 8)) || (!left && (*(int *)mField140 & 0x10)))
+    {
+        f32 length = *(f32 *)((char *)GetField44__13AnimPlayer1B8(GetField50__9AnimModel((void *)mField13C)) + 0x34);
+        mField138 = mField134 / length <? 1.0f;
+        if (mField130 == 0.0f)
+            move.Set(0.0f, 0.0f, 0.0f);
+        else if (*(int *)&mFlags20 & 0x80000)
+            Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&move, GetMatrix(), mField130);
+        else
+            Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&move, GetMatrix(), -mField130);
+        Vec3f *v = &mField110;
+        Vec3f *fall = &mField11C;
+        f32 g = dt * -9.81f;
+        f32 dot = -fabsf(mField110.x * mField11C.x + v->y * fall->y + v->z * fall->z);
+        mField11C.x = mField110.x * dot;
+        fall->y = v->y * dot;
+        fall->z = v->z * dot;
+        mField11C.Set(mField11C.x + g * mField110.x, fall->y + g * v->y, fall->z + g * v->z);
+        move.Set(move.x + mField11C.x, move.y + fall->y, move.z + fall->z);
+        ((IP_PosCtrl *)mField158)->SetPos0C(&move);
+    }
+    else
+    {
+        KEEP_ON_GROUND_1057E0(;);
+    }
+    if (Action1B8980__9AnimModel((void *)mField13C) != 0)
+    {
+        Action1B88F0__9AnimModel((void *)mField13C);
+        Action1B8908__9AnimModel((void *)mField13C);
+        mField130 = 0.0f;
+        *(int *)&mFlags20 |= 0x10000;
+        *(int *)&mFlags20 &= 0xFFF9FFFF;
+        *(int *)&mFlags20 &= 0xFFEFFF5F;
+        *(int *)&mFlags20 |= 0x50;
+        KEEP_ON_GROUND_1057E0(move.z = bz);
+    }
+}
+
 // 0x00106568: the default of AI_Agent, next to AI_Pedestrian's code (see AI_Agent.h).
 f32 AI_Agent::VirtSlot8()
 {
