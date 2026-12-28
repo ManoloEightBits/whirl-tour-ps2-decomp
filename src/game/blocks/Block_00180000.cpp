@@ -2619,3 +2619,31 @@ void DrawModelAndSprites180B98(void *arg0Void)
     glDepthMask(1);
     glPopMatrix();
 }
+
+extern "C" void GetObjectTransformNow1F3F30__FiPvT1(int, void *, void *);
+extern "C" void func_001F47D0__FiP5Vec3fT1(int, Vec3f *, Vec3f *);
+
+#ifdef NON_MATCHING
+void func_001801B8(UnkObj1803C8 *arg0, const Vec3f *arg1)
+{
+    f32 sp0[3];
+    f32 sp10[4];
+    f32 sp20[4];
+    f32 sp30[3];
+    GetObjectTransformNow1F3F30__FiPvT1(arg0->mField08, sp20, sp30);
+    sp0[0] = sp30[0];
+    sp0[1] = sp30[1];
+    sp0[2] = sp30[2];
+    sp10[0] = sp20[0];
+    sp10[1] = sp20[1];
+    sp10[2] = sp20[2];
+    sp10[3] = -sp20[3];
+    sp20[0] = sp0[0];
+    sp20[1] = sp0[1];
+    sp20[2] = sp0[2];
+    sp30[0] = arg1->x * 4.0f;
+    sp30[1] = 7.0f;
+    sp30[2] = arg1->z * 4.0f;
+    func_001F47D0__FiP5Vec3fT1(arg0->mField08, (Vec3f *)sp20, (Vec3f *)sp30);
+}
+#endif

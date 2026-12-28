@@ -1664,3 +1664,53 @@ void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int ar
     return arg0;
 }
 #endif
+
+extern f32 data_002622E8[];
+
+#ifdef NON_MATCHING
+void func_00158970(void *arg0Void, Vec3f *arg1, void *arg2Void)
+{
+    char *arg0 = (char *)arg0Void;
+    Vec3f *arg2 = (Vec3f *)arg2Void;
+    f32 dx = arg1->x - arg2->x;
+    f32 dy = arg1->y - arg2->y;
+    f32 dz = arg1->z - arg2->z;
+    f32 distSq = dx * dx + dy * dy + dz * dz;
+    f32 *row = (f32 *)((char *)data_002622E8 + (*(u8 *)(arg0 + 0x1E) - 1) * 0x10);
+    if (distSq < row[0])
+    {
+        *(s8 *)(arg0 + 0x18) = 0;
+        *(u8 *)(arg0 + 0x19) = 0;
+    }
+    else if (distSq < row[2])
+    {
+        u8 prev = *(u8 *)(arg0 + 0x19);
+        *(s8 *)(arg0 + 0x18) = 1;
+        *(u8 *)(arg0 + 0x19) = prev == 0 ? 0 : 1;
+    }
+    else
+    {
+        u8 prev = *(u8 *)(arg0 + 0x19);
+        *(s8 *)(arg0 + 0x18) = 2;
+        *(u8 *)(arg0 + 0x19) = prev < 2 ? prev : 2;
+    }
+    f32 *row2 = (f32 *)((char *)data_002622E8 + (*(u8 *)(arg0 + 0x1E) - 1) * 0x10);
+    if (distSq < row2[1])
+    {
+        *(u8 *)(arg0 + 0x1B) = 0;
+        *(s8 *)(arg0 + 0x1A) = 0;
+    }
+    else if (distSq < row2[3])
+    {
+        u8 prev = *(u8 *)(arg0 + 0x1B);
+        *(s8 *)(arg0 + 0x1A) = 1;
+        *(u8 *)(arg0 + 0x1B) = prev == 0 ? 0 : 1;
+    }
+    else
+    {
+        u8 prev = *(u8 *)(arg0 + 0x1B);
+        *(s8 *)(arg0 + 0x1A) = 2;
+        *(u8 *)(arg0 + 0x1B) = prev < 2 ? prev : 2;
+    }
+}
+#endif

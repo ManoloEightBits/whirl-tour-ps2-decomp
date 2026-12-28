@@ -876,3 +876,36 @@ void BuildViewMatrix1A5088(void *out, Vec3f *pos, Vec3f *direction, Vec3f *up)
     } while (0);
     func_001B3218__FP7Mat4x4fPC7Mat4x4f(out, &m);
 }
+
+extern "C" void Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(void *, void *, void *);
+
+#ifdef NON_MATCHING
+extern "C" void func_001A52D8(void *arg0Void, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 k)
+{
+    f32 m1[16];
+    f32 m2[16];
+    f32 df = g - f;
+    f32 fk = f * k;
+    f32 kh = k - h;
+    m1[0] = a; m1[1] = 0.0f; m1[2] = 0.0f; m1[3] = 0.0f;
+    m1[4] = 0.0f; m1[5] = a; m1[6] = 0.0f; m1[7] = 0.0f;
+    m1[8] = 0.0f; m1[9] = 0.0f; m1[10] = 0.0f; m1[11] = 1.0f;
+    m1[12] = 0.0f; m1[13] = 0.0f; m1[14] = 1.0f; m1[15] = 0.0f;
+    m2[0] = b; m2[1] = 0.0f; m2[2] = 0.0f; m2[3] = 0.0f;
+    m2[4] = 0.0f; m2[5] = c; m2[6] = 0.0f; m2[7] = 0.0f;
+    m2[8] = 0.0f; m2[9] = 0.0f; m2[10] = (k * h * df) / kh; m2[11] = 0.0f;
+    m2[12] = d; m2[13] = e; m2[14] = (-g * h + fk) / kh; m2[15] = 1.0f;
+    Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(m1, m2, m1);
+    if (arg0Void != 0)
+    {
+        f32 kh2 = k - h;
+        Mat4x4Identity1B38D0__FPv(arg0Void);
+        f32 scale = h / ((h * 2047.0f) / a);
+        f32 *out = (f32 *)arg0Void;
+        out[0] = scale; out[1] = 0.0f; out[2] = 0.0f; out[3] = 0.0f;
+        out[4] = 0.0f; out[5] = scale; out[6] = 0.0f; out[7] = 0.0f;
+        out[8] = 0.0f; out[9] = 0.0f; out[10] = (k + h) / kh2; out[11] = 1.0f;
+        out[12] = 0.0f; out[13] = 0.0f; out[14] = (k * (h * -2.0f)) / kh2; out[15] = 0.0f;
+    }
+}
+#endif

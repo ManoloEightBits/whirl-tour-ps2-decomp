@@ -32,6 +32,8 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x00140038` | 2,488 B | `blocks/Block_00140000.cpp` | Drafted (604/621 insns): records overlay screen (`DrawText19B758`/`glVertex3f`); stack frame size matches, remaining diffs are float constant hoisting and loop order. |
 | `0x0018FD88` | 3,456 B | `blocks/Block_0018C000.cpp` | Drafted (776/864 insns): memory card task state machine (`cmd 0..31`); remaining diffs are stack size (`-0x210` vs `-0x200`), shared `res` / `port` locals, and `if` direction. |
 | `0x0014A6A8` | 4,472 B | `blocks/Block_00148000.cpp` | Drafted (1,092/1,117 insns): marble game state/HUD renderer (`case 0x200/0x600/0x900/0xA00/0xB00`); remaining diffs are `rand() % 10001` at entry, `buf[0x80]` stack size, and float reg allocation. |
+| `0x001BCF10` | 192 B | `blocks/Block_001BC000.cpp` | 5 aligned diffs (47/47 insns): task list priority insert; `$a3` vs `$t0` for `next` in first loop. |
+| `0x00149278` | 512 B | `blocks/Block_00148000.cpp` | 20 aligned diffs (125/127 insns): marble physics update; remaining diffs are `-5.0f * dt` CSE in damp loop and `lw`+`mtc1` for `arg0+0x24`. |
 
 Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x0014A6A8` 4,472 B, `0x0018FD88` 3,456 B, `0x00140038` 2,488 B, `0x00192820` 2,272 B, `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
 them, but it also shows functions that are already written and parked (`0x001824F8`, `0x00118730`, `0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):

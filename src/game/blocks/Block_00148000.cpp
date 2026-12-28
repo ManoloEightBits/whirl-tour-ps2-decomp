@@ -1263,3 +1263,70 @@ extern "C" void data_0014A6A8(void *arg0Void)
     }
 }
 #endif
+
+extern "C" {
+void AddScaled1D8F00__FPcPCvf(void *, const f32 *, f32);
+void func_001D9370__FPcif(void *, const f32 *, f32);
+}
+
+struct UnkSub149278
+{
+    char pad00[0xA0];
+    f32 mA0[3];
+    int padAC;
+    f32 mB0[3];
+};
+
+#ifdef NON_MATCHING
+void func_00149278(void *arg0Void, f32 dt)
+{
+    char *arg0 = (char *)arg0Void;
+    char *phys = (char *)GetPhysObj14CB80__7ActBody(*(void **)(arg0 + 8));
+    int flags = *(int *)(arg0 + 4);
+    if (flags & 2)
+        *(int *)(arg0 + 4) = flags | 0x200;
+    else if (flags & 1)
+        *(int *)(arg0 + 4) = flags | 0x100;
+    int f = *(int *)(arg0 + 4);
+    *(int *)(arg0 + 4) = f & ~7;
+    if (f & 0x100)
+        goto damp;
+    if (f & 0x200)
+    {
+    damp:
+        for (u32 i = 0; i < 3; i++)
+        {
+            UnkSub149278 *s = *(UnkSub149278 **)(phys + 0x9C);
+            if (s->mB0[i] != 0.0f)
+            {
+                s->mB0[i] += s->mB0[i] * -5.0f * dt;
+                do { } while (0);
+                UnkSub149278 *s2 = *(UnkSub149278 **)(phys + 0x9C);
+                s2->mA0[i] += s2->mA0[i] * -5.0f * dt;
+            }
+        }
+    }
+    else
+    {
+        Vec3f v;
+        v.x = 0.0f;
+        v.y = 0.0f;
+        v.z = 0.0f;
+        *(f32 *)(arg0 + 0x14) += dt;
+        char *sub = *(char **)(arg0 + 0x10);
+        v.z = -*(f32 *)(sub + 0x60) * 0.095f;
+        v.x = *(f32 *)(sub + 0x6C) * 0.095f;
+        func_001D9370__FPcif(*(void **)(phys + 0x9C), (const f32 *)&v, dt * 120.0f);
+        for (u32 i = 0; i < 3; i++)
+        {
+            if ((*(UnkSub149278 **)(phys + 0x9C))->mA0[i] > 10.0f)
+                (*(UnkSub149278 **)(phys + 0x9C))->mA0[i] = 10.0f;
+            if ((*(UnkSub149278 **)(phys + 0x9C))->mA0[i] < -10.0f)
+                (*(UnkSub149278 **)(phys + 0x9C))->mA0[i] = -10.0f;
+        }
+        int g = *(int *)(arg0 + 0x24);
+        v.Set(0.0f, (f32)g * -9.81f, 0.0f);
+        AddScaled1D8F00__FPcPCvf(*(void **)(phys + 0x9C), (const f32 *)&v, dt);
+    }
+}
+#endif

@@ -1231,6 +1231,11 @@ int HashStringCRC32(const char *);                            // 0x001B1CD0
 FontPage1BA *FontPageCreate1BA7A8(int, int, int, int, int, int, int);  // 0x001BA7A8
 f32 FontPageGetCharWidth1BAA98(FontPage1BA *, int);                          // 0x001BAA98
 
+f32 FontPageGetCharWidth1BAA98(FontPage1BA *arg0, int arg1)
+{
+    return (*(f32 **)((char *)arg0 + 0xC))[arg1 & 0xFF];
+}
+
 void FontDestroy1BAB90(Font1BAB90 *arg0)
 {
     arg0->mBasePage08->Destroy1BAA50();

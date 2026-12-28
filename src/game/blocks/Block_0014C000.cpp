@@ -557,7 +557,7 @@ extern "C" void *__builtin_new(unsigned int);
 int func_00168170(void *, int);                  // 0x00168170
 void Mat4x4FromQuat1B3BE8(void *, int, int);            // 0x001B3BE8
 void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *);// 0x001B3900
-extern int data_0014ED98;
+extern "C" void data_0014ED98(void *, int, int);
 extern int data_0014F820;
 
 struct UnkArg14EDD8
@@ -2664,3 +2664,16 @@ void func_0014FD78(int envArg)
     }
 }
 #endif
+
+extern "C" void data_0014ED98(void *arg0, int arg1, int arg2)
+{
+    switch (arg2)
+    {
+    case 4:
+        *(int *)((char *)arg0 + 0xC) |= 2;
+        break;
+    case 5:
+        *(int *)((char *)arg0 + 0xC) &= ~2;
+        break;
+    }
+}
