@@ -5,18 +5,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-28)
 
-- **`.text` matched:** 849,244 / 1,401,448 B (**60.598%**, relink SHA-1 match, 5,762 linked).
-  - Without runtime (`0x100000..0x228F2F`): 767,204 / 1,216,304 B (**63.077%**).
-  - Game (`0x100000..0x1C62CF`): 467,316 / 811,728 B (**57.571%**).
+- **`.text` matched:** 851,472 / 1,401,448 B (**60.757%**, relink SHA-1 match, 5,765 linked).
+  - Without runtime (`0x100000..0x228F2F`): 769,432 / 1,216,304 B (**63.260%**).
+  - Game (`0x100000..0x1C62CF`): 469,544 / 811,728 B (**57.845%**).
   - Physics (`0x1C62D0..0x228F2F`): 299,888 / 404,576 B (**74.124%**).
   - Runtime (`0x228F30..0x256267`): 82,040 / 185,144 B (**44.311%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,767 / ~7,125 (80.940%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **502** `#ifdef NON_MATCHING` occurrences.
-  About 1,281 of the 5,767 matched functions still have an address name (`func_`/`Method`).
+- **Functions (`verify.py`):** **5,770 / ~7,125 (80.982%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **503** `#ifdef NON_MATCHING` occurrences.
+  About 1,283 of the 5,770 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 617 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -28,6 +28,8 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 - **Parked on 2026-12-28, second batch:** `0x001014C8` (matrix from a position and a direction, 11 lines), `0x00102BA0` (a point that follows its target, 28) and
   `0x00145020` (lines of the debug menu, 29). One minute of `cpp_permute.py` on each did not match any.
+- **Parked on 2026-12-28, seventh batch:** `0x0014DA10` (13 lines of 183: the place where one constant of the loop, `0.0001f * 10.0f`, is loaded). 659 variants
+  by hand and a minute of the permuter; the registers and the length already match.
 - **Parked on 2026-12-28, sixth batch:** `0x00101310` (22 lines; twin of `0x001014C8`, parked at 11: the order of three loads is the open question in both)
   and `0x001B4598` (18 lines, the order of one product). About a minute of the permuter on each and 384 and 294 variants by hand.
 - **Parked on 2026-12-28, fifth batch:** `0x001B2430` (corners of a box against a plane: 16 of 80 lines; 314 variants and a minute of the permuter).

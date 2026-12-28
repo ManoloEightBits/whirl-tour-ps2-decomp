@@ -2165,3 +2165,98 @@ void ToggleFlag1_14F820(UnkFlags14F820 *arg0, int arg1, int arg2)
         break;
     }
 }
+
+#include "common/vu0.h"
+
+struct UnkCore14DA10
+{
+    char pad00[0x2C];
+    f32 mField2C;
+    char pad30[0x80];
+    Vec4f mVelB0;
+    Vec4f mPosC0;
+};
+
+struct UnkChain14DA10;
+
+struct UnkBody14DA10
+{
+    char pad00[0x8C];
+    u32 mFlags8C;
+    char pad90[0xC];
+    UnkCore14DA10 *mCore9C;
+    char padA0[8];
+    UnkChain14DA10 *mOwnerA8;
+};
+
+struct UnkChain14DA10
+{
+    int mField00;
+    int mFlags04;
+    char pad08[0x60];
+    UnkBody14DA10 *mBody68;
+    char pad6C[4];
+    int mField70;
+    UnkChain14DA10 *mNext74;
+};
+
+void CreateObjectChain151DC8(void *, int);      // 0x00151DC8
+extern "C" void AddToCoreVec901F4768__FiPf(void *, void *);
+extern "C" void func_001F47D0__FiP5Vec3fT1(void *, void *, void *);
+extern "C" void PushTo259F48115E48__Fi(void *);
+
+static inline f32 RandomSign14DA10()
+{
+    return (f32)(rand() % 101 - 50) * 0.02f;
+}
+
+#ifdef NON_MATCHING
+// 0x0014DA10: same length, 13 lines: only the constant 0.0001f * 10.0f, which the game loads after the other four of the loop
+// (in $f25) and this version second.
+// Breaks an object into the pieces of its definition and throws them with part of the speed of what hit it.
+void func_0014DA10(UnkBody14DA10 *arg0, UnkBody14DA10 *arg1)
+{
+    UnkChain14DA10 *owner = arg0->mOwnerA8;
+    if (owner->mFlags04 & 0x100)
+    {
+        owner->mField70 = 0;
+        CreateObjectChain151DC8(owner, 0);
+        for (UnkChain14DA10 *piece = owner->mNext74; piece != 0; piece = piece->mNext74)
+        {
+            Vec3f at;
+            VuVec push;
+            Vec3f spin;
+            at.Set(arg0->mCore9C->mPosC0.x, arg0->mCore9C->mPosC0.y, arg0->mCore9C->mPosC0.z);
+            int rx = rand();
+            f32 kx = arg1->mCore9C->mVelB0.x * 0.0001f;
+            f32 x = (f32)(rx % 10001) * kx;
+            int ry = rand();
+            f32 ky = 10.0f * 0.0001f;
+            f32 y = (f32)(ry % 10001) * ky;
+            int rz = rand();
+            f32 kz = arg1->mCore9C->mVelB0.z * 0.0001f;
+            f32 z = (f32)(rz % 10001) * kz;
+            ((Vec3f *)&push)->Set(x, y, z);
+            VuAddScaled(&push, &push, &arg1->mCore9C->mVelB0, 0.4f);
+            f32 mass = piece->mBody68->mCore9C->mField2C;
+            ((Vec3f *)&push)->Set(push.x * mass, push.y * mass, push.z * mass);
+            f32 sx = RandomSign14DA10();
+            f32 sy = RandomSign14DA10();
+            f32 sz = RandomSign14DA10();
+            spin.Set(sx * 10.0f, sy * 10.0f, sz * 10.0f);
+            func_001F47D0__FiP5Vec3fT1(piece->mBody68, &at, &push);
+            AddToCoreVec901F4768__FiPf(piece->mBody68, &spin);
+        }
+        do
+        {
+            arg0->mFlags8C &= 0xFFFFFFEF;
+            arg1->mFlags8C &= 0xFFFFFFEF;
+        } while (0);
+        PushTo259F48115E48__Fi(owner->mBody68);
+        owner->mBody68 = 0;
+        do
+        {
+        } while (0);
+    }
+}
+#endif

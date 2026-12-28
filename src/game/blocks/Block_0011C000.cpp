@@ -1086,3 +1086,107 @@ void func_0011EBC8(UnkObj11F408 *arg0Obj, int flags, f32 dt)
         arg0->mLost88 = 0.0f;
 }
 #endif
+
+struct UnkOrbit11D888
+{
+    int mKind00;
+    Vec3f mTarget04;
+    char pad10[0x10];
+    f32 mDistance20;
+    f32 mYaw24;
+    f32 mPitch28;
+};
+
+struct UnkInput11D888
+{
+    char pad00[0x18];
+    int mFlags18;
+    char pad1C[0x48];
+    f32 mStickX64;
+    char pad68[8];
+    f32 mStickY70;
+};
+
+struct UnkObj11D888
+{
+    char pad00[0x4C];
+    UnkOrbit11D888 *mOrbit4C;
+};
+
+extern UnkInput11D888 *data_002659C0;
+extern Mat4x4f data_002657C0;
+
+static inline void AddScaled11D888(Vec3f *out, const Vec3f *a, f32 k, const Vec3f *b)
+{
+    out->Set(k * b->x + a->x, k * b->y + a->y, k * b->z + a->z);
+}
+
+static inline void Sub11D888(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->Set(a->x - b->x, a->y - b->y, a->z - b->z);
+}
+
+// Moves the camera that turns around a point with the pad, or takes the point from the matrix of the object it follows.
+void func_0011D888(UnkObj11F408 *arg0Obj, int flags, const Mat4x4f *mat, f32 dt)
+{
+    const Vec3f *target = (flags & 0x10) ? 0 : (const Vec3f *)&mat->row[3];
+    dt = dt >? 0.016666668f;
+    UnkOrbit11D888 *orbit = ((UnkObj11D888 *)arg0Obj)->mOrbit4C;
+    f32 pitch = 0.0f;
+    f32 yaw = 0.0f;
+    f32 zoom = 0.0f;
+    if (data_002659C0->mFlags18 & 0x800000)
+    {
+        yaw = data_002659C0->mStickX64 * 0.75f;
+        pitch = data_002659C0->mStickY70 * 0.75f;
+    }
+    if (data_002659C0->mFlags18 & 0x400000)
+        zoom = 2.0f * data_002659C0->mStickY70 * 5.0f;
+    Vec3f move;
+    move.Set(0.0f, 0.0f, 0.0f);
+    if (data_002659C0->mFlags18 & 0x1000000)
+    {
+        Vec3f right;
+        Vec3f front;
+        right.Set(data_002657C0.row[0].x, 0.0f, data_002657C0.row[0].z);
+        front.Set(data_002657C0.row[2].x, 0.0f, data_002657C0.row[2].z);
+        Vec3Normalize1B50D8__FP5Vec3f(&right);
+        Vec3Normalize1B50D8__FP5Vec3f(&front);
+        f32 kx = orbit->mDistance20 * 0.12f;
+        AddScaled11D888(&move, &move, data_002659C0->mStickX64 * kx, &right);
+        f32 ky = orbit->mDistance20 * 0.12f;
+        AddScaled11D888(&move, &move, data_002659C0->mStickY70 * ky, &front);
+    }
+    if (target != 0)
+    {
+        Vec3f at;
+        at.x = target->x;
+        at.y = target->y;
+        at.z = target->z;
+        at.y += 1.0f;
+        Sub11D888(&move, &at, &orbit->mTarget04);
+    }
+    do
+    {
+        orbit->mKind00 = 0;
+    } while (0);
+    Vec3f *t = &orbit->mTarget04;
+    f32 mx = move.x;
+    f32 k = dt * 5.0f;
+    t->x += mx * k;
+    t->y += move.y * k;
+    t->z += move.z * k;
+    do
+    {
+        orbit->mYaw24 += 2.0f * yaw * dt;
+    } while (0);
+    do
+    {
+        orbit->mDistance20 += 2.0f * zoom * dt;
+    } while (0);
+    do
+    {
+        orbit->mPitch28 += 2.0f * pitch * dt;
+    } while (0);
+    orbit->mYaw24 = (orbit->mYaw24 < 0.0f) ? orbit->mYaw24 + 6.2831855f : (orbit->mYaw24 > 6.2831855f) ? orbit->mYaw24 - 6.2831855f : orbit->mYaw24;
+}

@@ -1868,3 +1868,11 @@ From the six-hour search of 2026-12-25 (three physics functions):
   through `p` (`0x001B4598`, 94 lines to 18).
 - **`sll $t0, $a1, 1` and then `mult` by 12:** a named local for `skip * 2` and a `Vec3f *` advanced by it; `ptr += skip * 2` folds into one multiplication (`0x00164880`).
 - **A mask built with `lui`/`ori` (`0xFFFFFFFE`) instead of `addiu -2`:** `*(u32 *)&x &= 0xFFFFFFFE` (`0x00164880`).
+- **`swc1 $f21` with `$f21 = 0` in a loop, where the source with `0.0f` gives `sw $zero`:** a local `f32 zero = 0.0f;` declared inside the loop (`0x00170230`); declared
+  before the loop it moves one load (4 words).
+- **The limit of a loop copied to another register after the first test (`mov.s $f27, $f0`):** write the sum in the condition, `a < start + 6.2831855f`, not in a local.
+- **A `nop` before the label where an `if` ends, not explained by `mtc1`:** an empty `do { } while (0);` as the last statement of the `if`: the label becomes the start of
+  a loop and gets `.p2align 3` (`0x0014DA10`).
+- **`$s` registers handed out in another order, with everything else equal:** `do { } while (0)` around a pair of statements raises the weight of the variables
+  they use (`0x0014DA10`, 37 words to 12).
+- **`sw $zero` that sinks below the loads that follow it:** put that single store in its own `do { } while (0)` (`0x0011D888`).

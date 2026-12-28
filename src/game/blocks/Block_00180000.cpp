@@ -2530,3 +2530,92 @@ extern "C" void func_001824F8__Fv(int, char *arg1)
     }
 }
 #endif
+
+struct UnkSprite180B98
+{
+    Vec3f mPos00;
+    Vec3f mOffset0C;
+    f32 mWidth18;
+    f32 mHeight1C;
+    u8 mColors20[4][4];
+};
+
+struct UnkSorted180B98
+{
+    Vec3f mPos00;
+    int mIndex0C;
+};
+
+struct UnkSprites180B98
+{
+    f32 mMat00[16];
+    int mTexture40;
+    int mModel44;
+    int mCount48;
+    UnkSprite180B98 *mSprites4C;
+};
+
+extern "C" void Mat4x4TransformPoint1B3928__FPvPfi(void *, void *, void *);
+extern "C" void *func_001BF530__Fi(int);
+extern f32 data_00265840[];
+
+static inline void Add180B98(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->Set(a->x + b->x, a->y + b->y, a->z + b->z);
+}
+
+// Draws a model and then its sprites, sorted from far to near.
+void func_00180B98(void *arg0Void)
+{
+    UnkSprites180B98 *arg0 = (UnkSprites180B98 *)arg0Void;
+    int i;
+    glPushMatrix();
+    glMultMatrixf(arg0->mMat00);
+    DrawModel196110__FPv((void *)arg0->mModel44);
+    UnkSprite180B98 *sprite = arg0->mSprites4C;
+    UnkSorted180B98 *sorted = (UnkSorted180B98 *)func_001BF530__Fi(arg0->mCount48 * 16);
+    for (i = 0; i < arg0->mCount48; i++)
+    {
+        sorted[i].mIndex0C = i;
+        Mat4x4TransformPoint1B3928__FPvPfi(data_00265840, sprite, &sorted[i]);
+        sprite++;
+    }
+    qsort(sorted, arg0->mCount48, 16, (int (*)(const void *, const void *))CompareByField08_180E70);
+    glLoadIdentity();
+    glEnable(0xDE1);
+    glEnable(0xBE2);
+    glDepthMask(0);
+    glBindTexture(0xDE1, arg0->mTexture40);
+    glBegin(4);
+    for (i = 0; i < arg0->mCount48; i++)
+    {
+        UnkSprite180B98 *s = &arg0->mSprites4C[sorted[i].mIndex0C];
+        f32 w = s->mWidth18;
+        f32 h = s->mHeight1C;
+        Vec3f p;
+        Add180B98(&p, &sorted[i].mPos00, &s->mOffset0C);
+        glColor4ubv(s->mColors20[0]);
+        glTexCoord2f(0.0f, 0.0f);
+        glVertex3f(p.x - w, p.y - h, p.z);
+        glColor4ubv(s->mColors20[1]);
+        glTexCoord2f(1.0f, 0.0f);
+        glVertex3f(p.x + w, p.y - h, p.z);
+        glColor4ubv(s->mColors20[3]);
+        glTexCoord2f(0.0f, 1.0f);
+        glVertex3f(p.x - w, p.y + h, p.z);
+        glColor4ubv(s->mColors20[1]);
+        glTexCoord2f(1.0f, 0.0f);
+        glVertex3f(p.x + w, p.y - h, p.z);
+        glColor4ubv(s->mColors20[2]);
+        glTexCoord2f(1.0f, 1.0f);
+        glVertex3f(p.x + w, p.y + h, p.z);
+        glColor4ubv(s->mColors20[3]);
+        glTexCoord2f(0.0f, 1.0f);
+        glVertex3f(p.x - w, p.y + h, p.z);
+    }
+    glEnd();
+    glDisable(0xDE1);
+    glDisable(0xBE2);
+    glDepthMask(1);
+    glPopMatrix();
+}

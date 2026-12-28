@@ -1446,3 +1446,44 @@ void AddNodePosition170BF8(void *arg0Void)
     } while (0);
     func_001BB250__FiPv(((void **)data_00262CB8)[0], sp);
 }
+
+// Makes a ring of `sides` pairs of triangles that start at the center: the given color there, black at the other corners.
+extern "C" void *func_00170230(f32 sides, f32 width, f32 radius, f32 r, f32 g, f32 b)
+{
+    UnkFan170070 *fan = NewFan170070(4, FloatToInt(sides) * 6);
+    if (fan != 0)
+    {
+        f32 start = 1.0367256f / sides;
+        int i = 0;
+        for (f32 a = start; a < start + 6.2831855f; a += 6.2831855f / sides)
+        {
+            f32 zero = 0.0f;
+            f32 s = Sin1B1910(a);
+            f32 c = Cos1B19E8(a);
+            int color = (int)(b * 128.0f) << 16 | (int)(g * 128.0f) << 8 | (int)(r * 128.0f);
+            f32 x = radius * s;
+            f32 y = radius * c;
+            f32 dx = width * c;
+            f32 dy = -width * s;
+            fan->mColours10[i] = color;
+            SetPoint170070(&fan->mPoints08[i], zero, zero, zero);
+            i++;
+            fan->mColours10[i] = 0;
+            SetPoint170070(&fan->mPoints08[i], x, y, zero);
+            i++;
+            fan->mColours10[i] = 0;
+            SetPoint170070(&fan->mPoints08[i], -dx, -dy, zero);
+            i++;
+            fan->mColours10[i] = color;
+            SetPoint170070(&fan->mPoints08[i], zero, zero, zero);
+            i++;
+            fan->mColours10[i] = 0;
+            SetPoint170070(&fan->mPoints08[i], x, y, zero);
+            i++;
+            fan->mColours10[i] = 0;
+            SetPoint170070(&fan->mPoints08[i], dx, dy, zero);
+            i++;
+        }
+    }
+    return fan;
+}
