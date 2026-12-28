@@ -2304,3 +2304,45 @@ extern "C" void func_001B51C8(FrustumPlane1B51C8 *planes, const Vec4f *mat, f32 
     planes[4].mDist0C = Dot1B51C8(&planes[4].mNormal00, &planes[3].mPoint10);
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x001B4F38: 22 of 104 diffs (va/wb/out z,x,y scheduling after Sin1B1910).
+void func_001B4F38(int arg0Int, int arg1Int, int arg2Int, f32 t)
+{
+    Vec3f *out = (Vec3f *)arg0Int;
+    const Vec3f *a = (const Vec3f *)arg1Int;
+    const Vec3f *b = (const Vec3f *)arg2Int;
+    f32 dot = a->x * b->x + a->y * b->y + a->z * b->z;
+    if (dot > 1.0f)
+        dot = 1.0f;
+    else if (dot < -1.0f)
+        dot = -1.0f;
+    f32 angle = Acos1B1850(dot);
+    if (angle != 0.0f && angle != 3.1415927f)
+    {
+        f32 inv = 1.0f / Sin1B1910(angle);
+        f32 s0 = Sin1B1910((1.0f - t) * angle);
+        f32 wb = Sin1B1910(t * angle) * inv;
+        f32 wa = s0 * inv;
+        Vec3f va;
+        f32 vz = a->z * wa;
+        f32 bz = wb * b->z;
+        f32 vx = a->x * wa;
+        f32 vy = a->y * wa;
+        f32 bx = wb * b->x;
+        f32 by = wb * b->y;
+        va.z = vz;
+        va.x = vx;
+        va.y = vy;
+        out->z = va.z + bz;
+        out->x = va.x + bx;
+        out->y = va.y + by;
+    }
+    else
+    {
+        out->x = a->x;
+        out->y = a->y;
+        out->z = a->z;
+    }
+}
+#endif

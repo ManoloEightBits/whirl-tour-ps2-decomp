@@ -1922,3 +1922,51 @@ void CreateObjectChain151DC8(void *arg0Void, int index)
     }
 }
 #endif
+
+f32 func_00153960()
+{
+    char *ctx = (char *)gGameCtx262250;
+    int mode = *(int *)ctx;
+    if (mode == 5)
+        return 10.0f;
+    if (mode == 4)
+    {
+        switch (*(int *)(ctx + 0x370))
+        {
+        case 0: return 10.0f;
+        case 1: return 20.0f;
+        case 2: return 30.0f;
+        case 3: return 45.0f;
+        case 4: return 60.0f;
+        case 5: return 90.0f;
+        case 6: return 120.0f;
+        case 7: return 150.0f;
+        case 8: return 180.0f;
+        case 9: return 240.0f;
+        case 10: return 300.0f;
+        default: return 10.0f;
+        }
+    }
+    if (mode == 1)
+        return 1800.0f;
+    if (*(int *)(ctx + 0x18) == 2)
+    {
+        switch (*(int *)(ctx + 0x14))
+        {
+        case 0:
+        case 2:
+            return 15.0f;
+        case 1:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        default:
+            return 0.0f;
+        }
+    }
+    if (*(int *)(ctx + 0x14) == 7)
+        return 60.0f;
+    return *(f32 *)(ctx + 0x10);
+}

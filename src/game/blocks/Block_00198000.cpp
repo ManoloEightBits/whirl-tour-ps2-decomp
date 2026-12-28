@@ -3288,3 +3288,122 @@ extern "C" void func_0019BB30()
     SendGifDma1A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x0019BD28: drafted (229 vs 225 insns, 167/229 diffs): GS display/frame/zbuf setup; tail after func_0019C0B0 matches, needs FB0/FB1 field order to free $s2.
+void SetDepthBuffer1A0340(int);
+
+struct GsZBuf19BD28
+{
+    u64 mBase : 9;
+    u64 mPad9 : 15;
+    u64 mFormat : 4;
+    u64 mPad28 : 4;
+    u64 mMask : 1;
+    u64 mPad33 : 31;
+};
+
+struct GsDispFb19BD28
+{
+    u64 mBase : 9;
+    u64 mWidth : 6;
+    u64 mFormat : 5;
+    u64 mPad20 : 12;
+    u64 mX : 11;
+    u64 mY : 11;
+    u64 mPad54 : 10;
+};
+
+struct GsPMode19BD28
+{
+    u64 mEn1 : 1;
+    u64 mEn2 : 1;
+    u64 mCrtMd : 3;
+    u64 mMMod : 1;
+    u64 mAMod : 1;
+    u64 mSlBg : 1;
+    u64 mAlp : 8;
+    u64 mPad16 : 48;
+};
+
+struct GsSMode2_19BD28
+{
+    u64 mInt : 1;
+    u64 mFfMd : 1;
+    u64 mDpms : 2;
+    u64 mPad4 : 60;
+};
+
+extern "C" void func_0019BD28(int width, int height, int arg2, int arg3, int arg4)
+{
+    data_002B2530.mFrame1038[0].mBase = 0;
+    data_002B2530.mFrame1038[0].mWidth = width / 64;
+    data_002B2530.mFrame1038[0].mFormat = arg2;
+    data_002B2530.mFrame1038[0].mMask = 0;
+    if (data_002B2530.mMode1108 == 0)
+        data_002B2530.mFrame1038[1].mBase = 0x78;
+    else
+        data_002B2530.mFrame1038[1].mBase = 0x80;
+    data_002B2530.mFrame1038[1].mWidth = width / 64;
+    data_002B2530.mFrame1038[1].mFormat = arg2;
+    data_002B2530.mFrame1038[1].mMask = 0;
+    if (data_002B2530.mMode1108 == 0)
+        ((GsZBuf19BD28 *)&data_002B2530.mZBuf1048)->mBase = 0xF0;
+    else
+        ((GsZBuf19BD28 *)&data_002B2530.mZBuf1048)->mBase = 0x100;
+    ((GsZBuf19BD28 *)&data_002B2530.mZBuf1048)->mFormat = arg3;
+    ((GsZBuf19BD28 *)&data_002B2530.mZBuf1048)->mMask = 0;
+
+#define FB0_19BD28(i) (((GsDispFb19BD28 *)data_002B2530.mDispFb1058)[i])
+#define FB1_19BD28(i) (((GsDispFb19BD28 *)data_002B2530.mDispFb1068)[i])
+    if (data_002B2530.mMode1108 == 0)
+    {
+        FB1_19BD28(0).mBase = 0x78;
+        FB0_19BD28(0).mBase = 0x78;
+    }
+    else
+    {
+        FB1_19BD28(0).mBase = 0x80;
+        FB0_19BD28(0).mBase = 0x80;
+    }
+    FB1_19BD28(1).mBase = 0;
+    FB0_19BD28(1).mBase = 0;
+    FB0_19BD28(0).mWidth = width / 64;
+    FB1_19BD28(0).mWidth = width / 64;
+    FB0_19BD28(1).mWidth = width / 64;
+    FB1_19BD28(1).mWidth = width / 64;
+    FB0_19BD28(0).mFormat = arg2;
+    FB1_19BD28(0).mFormat = arg2;
+    FB0_19BD28(1).mFormat = arg2;
+    FB1_19BD28(1).mFormat = arg2;
+    FB0_19BD28(0).mX = 0;
+    FB1_19BD28(0).mX = 0;
+    FB0_19BD28(1).mX = 0;
+    FB1_19BD28(1).mX = 0;
+    FB0_19BD28(0).mY = 1;
+    FB1_19BD28(0).mY = 2;
+    FB0_19BD28(1).mY = 1;
+    FB1_19BD28(1).mY = 2;
+#undef FB0_19BD28
+#undef FB1_19BD28
+
+    func_0019C0B0(data_002B2530.mMode1108, width);
+
+    GsPMode19BD28 *pmode = (GsPMode19BD28 *)(data_002B2530.pad1088);
+    pmode->mEn1 = 1;
+    pmode->mEn2 = 1;
+    pmode->mCrtMd = 1;
+    pmode->mMMod = 1;
+    pmode->mAMod = 1;
+    pmode->mSlBg = 0;
+    pmode->mAlp = 0x80;
+    data_002B2530.mField1098 = arg4;
+    GsSMode2_19BD28 *smode2 = (GsSMode2_19BD28 *)(data_002B2530.pad1088 + 8);
+    smode2->mInt = 1;
+    smode2->mFfMd = 0;
+    smode2->mDpms = 0;
+    *(volatile u64 *)0x12000000 = *(u64 *)pmode;
+    *(volatile u64 *)0x12000020 = *(u64 *)smode2;
+    SetDepthBuffer1A0340(data_002B2530.mZBuf1048.mBase);
+}
+#endif
