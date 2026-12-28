@@ -1102,7 +1102,7 @@ void CallAllItems18C900(void *arg0Void)
 }
 
 struct UnkNode;
-void func_00194F40(UnkNode *); // 0x00194F40
+void ResetWeightsToOne194F40(UnkNode *); // 0x00194F40
 
 struct AI_AttackFlags18
 {
@@ -1123,7 +1123,7 @@ void AI_AttackQuake_Slot2_0018D128(char *arg0)
     f->b12 = 0;
     for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x2C) + 2); i++)
     {
-        func_00194F40((*(UnkNode ***)(arg0 + 0x58))[i]);
+        ResetWeightsToOne194F40((*(UnkNode ***)(arg0 + 0x58))[i]);
     }
     *(int *)(arg0 + 0x24) = 0;
 }
@@ -1139,7 +1139,7 @@ void AI_AttackSpray_Slot2_0018D870(char *arg0)
     f->b12 = 0;
     for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x2C) + 2); i++)
     {
-        func_00194F40((*(UnkNode ***)(arg0 + 0x58))[i]);
+        ResetWeightsToOne194F40((*(UnkNode ***)(arg0 + 0x58))[i]);
     }
     *(int *)(arg0 + 0x24) = 0;
 }

@@ -1429,13 +1429,13 @@ int HashStringCRC32(const char *arg0)
     return ~crc;
 }
 
-f32 func_001B1750(f32);
+f32 ArcTangent1B1750(f32);
 
-f32 func_001B18B8(f32 x)
+f32 Asin1B18B8(f32 x)
 {
     if (x < 0.0f)
-        return -func_001B18B8(-x);
-    return func_001B1750(x / sqrtf(1.0f - x * x));
+        return -Asin1B18B8(-x);
+    return ArcTangent1B1750(x / sqrtf(1.0f - x * x));
 }
 
 #ifdef NON_MATCHING
@@ -1500,5 +1500,5 @@ f32 Acos1B1850(f32 x)
 {
     if (x < 0.0f)
         return 3.1415927f - Acos1B1850(-x);
-    return func_001B1750(sqrtf(1.0f / (x * x) - 1.0f));
+    return ArcTangent1B1750(sqrtf(1.0f / (x * x) - 1.0f));
 }

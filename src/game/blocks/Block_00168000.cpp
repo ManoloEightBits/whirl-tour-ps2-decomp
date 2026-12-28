@@ -486,7 +486,7 @@ void DestroyQuadArrays168C10(int *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-void func_001BB348(int, int);
+void ArrayRemoveAtSwapLast1BB348(int, int);
 
 void UpdateQuadArrays1687C8(f32 dt)
 {
@@ -503,7 +503,7 @@ void UpdateQuadArrays1687C8(f32 dt)
         int expired = (*(f32 *)((char *)e + 4) > *(f32 *)((char *)e + 0));
         if (expired)
         {
-            func_001BB348(*data_002624B0, i);
+            ArrayRemoveAtSwapLast1BB348(*data_002624B0, i);
             if (e != 0)
             {
                 MemFree1BD978(e->mField20);

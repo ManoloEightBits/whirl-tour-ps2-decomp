@@ -9,10 +9,10 @@ void SubComponentAction1(Scooter *, Vec3f *pos, f32 amount); // 0x001722B0
 void SubComponentAction2(Scooter *);      // 0x001723F0
 void LoadTrickState17F328(Scooter *) __asm__("LoadTrickState17F328__FP7ScooterP13UnkTrickState"); // 0x0017F328
 void func_0017F500(Scooter *);            // 0x0017F500
-void func_00174198(Scooter *, void *);    // 0x00174198
+void AddTrickToCombo174198(Scooter *, void *);    // 0x00174198
 void func_0011F8F8(void *obj, Vec3f *out);           // 0x0011F8F8
 int SelectNode11F650(void *obj);                        // 0x0011F650
-int func_00175970(Scooter *s, Vec3f *pos, f32 heading);  // 0x00175970
+int PlaceScooterAt175970(Scooter *s, Vec3f *pos, f32 heading);  // 0x00175970
 void FaceCameraAlongMatrix11EE30(void *obj, void *p);              // 0x0011EE30
 void func_0017E2A0(Scooter *s, f32 val);             // 0x0017E2A0
 void func_00172060(Scooter *s);                      // 0x00172060
@@ -457,7 +457,7 @@ int Player::func_00123488(Vec3f *newPos, f32 heading)
         d.y = dy;
         d.z = dz;
     }
-    if (!func_00175970(mScooter, newPos, heading))
+    if (!PlaceScooterAt175970(mScooter, newPos, heading))
         return 0;
     if (mField28 == NULL)
         return 0;
@@ -583,7 +583,7 @@ f32 Player::AddAdrenaline(f32 amount)
 
 void Player::Action174198(void *arg)
 {
-    func_00174198(mScooter, arg);
+    AddTrickToCombo174198(mScooter, arg);
 }
 
 void Player::func_001237E8(UnkCheckpoint *cp)
@@ -664,7 +664,7 @@ void OnPlayerHitGap123938(IVP_Real_Object_Stub *self, IVP_Real_Object_Stub *othe
     UnkGapActor *gap = (UnkGapActor *)self->mActorA8;
     Player *player = (Player *)other->mActorA8;
     if (gap != NULL && gap->mField1C != 0 && !(gap->mFlags24 & 2))
-        func_00174198(player->mScooter, gap);
+        AddTrickToCombo174198(player->mScooter, gap);
 }
 
 // "player_hit_checkpoint": the body of Player::func_001237E8 again, or EnableFieldD3 for order 99.

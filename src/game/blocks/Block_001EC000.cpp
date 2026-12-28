@@ -63,7 +63,7 @@ struct UnkObj1EF620
     int mField20; // 0x20
 };
 
-void func_001D7520(void *); // 0x001D7520
+void UpdateCoreRotation1D7520(void *); // 0x001D7520
 
 struct UnkObj1EF428
 {
@@ -151,7 +151,7 @@ void func_001EF428(void *arg0, UnkObj1EF428 *arg1)
 {
     if (arg1->mField70 < 8)
     {
-        func_001D7520(arg1);
+        UpdateCoreRotation1D7520(arg1);
     }
 }
 
@@ -1292,7 +1292,7 @@ int SolveWorstContact1EE070(void *self)
         {
             ((UnkVec1EDD00 *)(arg0 + 0x10))->add(core);
             if (*(u8 *)(core + 0x70) < 8)
-                func_001D7520(core);
+                UpdateCoreRotation1D7520(core);
         }
     }
     char *cores[2];
@@ -1605,7 +1605,7 @@ void MergeCores1EFCF0(void *self)
         {
             UnkCore1EFCF0 *core = arg0->mCores1C[i];
             if (core->mLevel70 < 8)
-                func_001D7520(core);
+                UpdateCoreRotation1D7520(core);
         }
     }
     if (arg0->mFixed20 != 0)

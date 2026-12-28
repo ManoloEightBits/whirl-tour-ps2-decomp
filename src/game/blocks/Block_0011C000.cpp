@@ -772,7 +772,7 @@ struct UnkParams11FAA0
 };
 
 // Default handling parameters of a scooter; crc is its name.
-void func_0011FAA0(void *arg0, u32 crc)
+void SetDefaultScooterParams11FAA0(void *arg0, u32 crc)
 {
     UnkParams11FAA0 *par = (UnkParams11FAA0 *)arg0;
     par->mField000 = 0;

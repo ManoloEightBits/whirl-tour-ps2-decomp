@@ -57,7 +57,7 @@ int CreateSceneEntry198578(int arg0, int arg1, int arg2)
     return result;
 }
 
-void func_001A3410(int); // 0x001A3410
+void SelectDrawMode1A3410(int); // 0x001A3410
 int func_00198D00(int);  // 0x00198D00
 int func_00198D08(int);  // 0x00198D08
 
@@ -70,7 +70,7 @@ void PushViewMatrices198BE8(void *arg0)
     glPushMatrix();
     glLoadMatrixf((const f32 *)func_00198D00((int)arg0));
     glClear(GL_COLOR_BUFFER_BIT);
-    func_001A3410(1);
+    SelectDrawMode1A3410(1);
     glEnable(GL_POLYGON_OFFSET_FILL);
     glPolygonOffset(1.0f, 4.0f);
 }
@@ -135,7 +135,7 @@ void DrawEnd19A6B0()
 }
 
 void ApplySceneCamera197D98();                                       // 0x00197D98
-void func_001A3410(int);                                    // 0x001A3410
+void SelectDrawMode1A3410(int);                                    // 0x001A3410
 
 // UnkObj1982D0 (0x001982D0): no RTTI; its layout is the fields these methods use.
 struct UnkObj1982D0
@@ -171,7 +171,7 @@ void UnkObj198C78::Method198C78()
     glBindTexture(GL_TEXTURE_2D, mField14C);
     glCopyTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, 0x80, 0x80);
     glClear(GL_DEPTH_BUFFER_BIT);
-    func_001A3410(0);
+    SelectDrawMode1A3410(0);
 }
 
 // UnkObj198D20 (0x00198D20): no RTTI; its layout is the fields these methods use.
@@ -1131,7 +1131,7 @@ void func_0019C8B8()
 }
 
 // 0x0019ED60: fills a buffer of the size of the screen with zero, with a packet of its own
-void func_0019ED60(int fbp)
+void ClearScreenBuffer19ED60(int fbp)
 {
     do
     {
@@ -1165,7 +1165,7 @@ void func_0019ED60(int fbp)
 }
 
 // 0x0019EC08: fills the 1024 x 1024 area of the first context with a color
-void func_0019EC08(u8 r, u8 g, u8 b, u8 a)
+void FillContextWithColor19EC08(u8 r, u8 g, u8 b, u8 a)
 {
     do
     {
@@ -1207,8 +1207,8 @@ void EndFrame19C678()
     {
         func_0019C7B0(data_002B2530.mFrame1038[data_002B2530.mBack10A0].mBase, data_002B2530.mFrame1038[data_002B2530.mBack10A0].mWidth, data_002B2530.mFrame1038[data_002B2530.mBack10A0].mFormat, data_002B2530.mFrame1038[data_002B2530.mBack10A0].mMask);
         if (data_002B2530.mField1098 != 0)
-            func_0019ED60(data_002B2530.mFrame1038[data_002B2530.mBack10A0].mBase);
-        func_0019ED60(data_002B2530.mZBuf1048.mBase);
+            ClearScreenBuffer19ED60(data_002B2530.mFrame1038[data_002B2530.mBack10A0].mBase);
+        ClearScreenBuffer19ED60(data_002B2530.mZBuf1048.mBase);
         *(volatile u64 *)0x12000070 = data_002B2530.mDispFb1058[data_002B2530.mBack10A0];
         *(volatile u64 *)0x12000090 = data_002B2530.mDispFb1068[data_002B2530.mBack10A0];
         do
@@ -1374,7 +1374,7 @@ void UploadVu1Program19F458(int program)
 }
 
 // 0x0019F5A0: a rectangle of one color, 2 lines high
-void func_0019F5A0(u8 r, u8 g, u8 b, u8 a, int x, int y, int width)
+void DrawTwoLineRect19F5A0(u8 r, u8 g, u8 b, u8 a, int x, int y, int width)
 {
     *data_002670A0.mPtr08++ = 0x10000007ULL;
     *data_002670A0.mPtr08++ = 0x5000000700000000ULL;
@@ -1495,7 +1495,7 @@ struct UnkFlags265D30
 extern UnkFlags265D30 data_00265D30;
 
 // 0x0019DC20: the state of a mesh: an opaque one writes depth and is not tested for alpha unless the mode asks for it
-void func_0019DC20(UnkObj19DC20 *mesh)
+void SetMeshDrawState19DC20(UnkObj19DC20 *mesh)
 {
     UnkFlags265D30 *p = &data_00265D30;
     if (mesh->mField0C != 0)
@@ -1581,7 +1581,7 @@ Ent266090 *func_0019DD98(Ent266090 *old, u32 id, u64 value, u32 start, u32 count
 }
 #endif
 
-void func_0019D588();
+void SendMeshMatrices19D588();
 void func_0019DF10(int);
 void func_0019E558();
 void FlushChain19F370();
@@ -1614,7 +1614,7 @@ void FlushChain19F370()
 }
 
 // 0x0019C2E8: end of the frame: sends the chain and starts the one of the other buffer
-void func_0019C2E8()
+void EndFrameChain19C2E8()
 {
     if (data_00265FB0 == 0)
     {
@@ -1681,10 +1681,10 @@ void func_0019C2E8()
 }
 
 // 0x0019CBC8: draws a mesh; when its data has moved to another place, corrects the addresses in its chains and copies them
-void func_0019CBC8(UnkObj19DC20 *mesh, int base)
+void DrawMeshChain19CBC8(UnkObj19DC20 *mesh, int base)
 {
     int sizes[32];
-    func_0019DC20(mesh);
+    SetMeshDrawState19DC20(mesh);
     if (base != 0)
     {
         int i;
@@ -1722,7 +1722,7 @@ void func_0019CBC8(UnkObj19DC20 *mesh, int base)
             }
         }
         mesh->mBase48 = base;
-        func_0019D588();
+        SendMeshMatrices19D588();
         for (i = 0; i < mesh->mCountCC; i++)
         {
             func_0019DF10(mesh->mTexturesE0[i]);
@@ -1735,7 +1735,7 @@ void func_0019CBC8(UnkObj19DC20 *mesh, int base)
     else
     {
         int j;
-        func_0019D588();
+        SendMeshMatrices19D588();
         if (data_002B2530.mField1024 == 2)
         {
             *data_002670A0.mPtr08++ = 0x10000004ULL;
@@ -1780,7 +1780,7 @@ void func_0019CBC8(UnkObj19DC20 *mesh, int base)
 void func_0019D0A8(UnkObj19DC20 *mesh, int base)
 {
     int sizes[32];
-    func_0019DC20(mesh);
+    SetMeshDrawState19DC20(mesh);
     if (base != 0)
     {
         int i;
@@ -1818,7 +1818,7 @@ void func_0019D0A8(UnkObj19DC20 *mesh, int base)
             }
         }
         mesh->mBase48 = base;
-        func_0019D588();
+        SendMeshMatrices19D588();
         for (i = 0; i < mesh->mCountCC; i++)
         {
             func_0019DF10(mesh->mTexturesE0[i]);
@@ -1831,7 +1831,7 @@ void func_0019D0A8(UnkObj19DC20 *mesh, int base)
     else
     {
         int j;
-        func_0019D588();
+        SendMeshMatrices19D588();
         if (data_002B2530.mField1024 == 2)
         {
             *data_002670A0.mPtr08++ = 0x10000004ULL;
@@ -1872,7 +1872,7 @@ void func_0019D0A8(UnkObj19DC20 *mesh, int base)
         FlushChain19F370();
 }
 
-// The corners of the rectangle that func_001A0098 prepares, in the units of the GS
+// The corners of the rectangle that PrepareTexturedRect1A0098 prepares, in the units of the GS
 struct UnkRect266040
 {
     int mColor00[4];
@@ -1890,7 +1890,7 @@ struct UnkRect266040
     int mTop3C;
 };
 extern UnkRect266040 data_00266040;
-void func_001A0098(s16 u0, s16 v0, s16 u1, s16 v1, int x, int y, int width, int height, s16 half);
+void PrepareTexturedRect1A0098(s16 u0, s16 v0, s16 u1, s16 v1, int x, int y, int width, int height, s16 half);
 
 #ifdef NON_MATCHING
 // 0x0019F978: copies a buffer over another in columns 8 pixels wide
@@ -1927,7 +1927,7 @@ void func_0019F978(int texBase, int fbp)
     int h = 0x380;
     for (int i = 0; i < n; i += 2)
     {
-        func_001A0098(i * w, 0, i * w + 8, h, i * w + w, 0, w, h, 1);
+        PrepareTexturedRect1A0098(i * w, 0, i * w + 8, h, i * w + w, 0, w, h, 1);
         *data_002670A0.mPtr08++ = (s64)data_00266040.mU20 | ((s64)data_00266040.mV24 << 16);
         *data_002670A0.mPtr08++ = 3ULL;
         *data_002670A0.mPtr08++ = (s64)data_00266040.mX10 | ((s64)data_00266040.mY14 << 16);
@@ -1945,7 +1945,7 @@ void func_0019F978(int texBase, int fbp)
 #endif
 
 // 0x0019FDE0: draws a color over the buffer that is shown, in 20 columns 32 pixels wide
-void func_0019FDE0()
+void DrawFullScreenColor19FDE0()
 {
     int w = 32;
     int n = 640 / w;
@@ -1977,7 +1977,7 @@ void func_0019FDE0()
 }
 
 // 0x001A0098: prepares a rectangle: its corners, those of its texture (half a texel further in when `half`) and the color of the fog
-void func_001A0098(s16 u0, s16 v0, s16 u1, s16 v1, int x, int y, int width, int height, s16 half)
+void PrepareTexturedRect1A0098(s16 u0, s16 v0, s16 u1, s16 v1, int x, int y, int width, int height, s16 half)
 {
     data_00266040.mU20 = u0 << 4;
     data_00266040.mV24 = v0 << 4;
@@ -2029,7 +2029,7 @@ void TransposeMat4x4_1B3F40(Mat4x4f *, Mat4x4f *);
 void MatInverseAffine1B3218(Mat4x4f *, const Mat4x4f *);
 
 // 0x0019D588: puts in the chain the matrices of the next mesh
-void func_0019D588()
+void SendMeshMatrices19D588()
 {
     u64 *flags = (u64 *)&data_00265D30;
     Mat4x4f projection;
@@ -2941,7 +2941,7 @@ void InitGraphics19B798(int mode, int width, int height, int heapSize)
     else
         func_002468B0(0, 1, 3, 0);
     func_0019BD28(data_002B2530.mWidth110C, data_002B2530.mHeight1110, 0, 1, 1);
-    func_0019EC08(0, 0, 0, 0);
+    FillContextWithColor19EC08(0, 0, 0, 0);
     *(volatile int *)0x10003010 = 4;
     func_0019C8B8();
     func_0019BB30();

@@ -57,7 +57,7 @@ struct UnkPhysics160308
     UnkCore160308 *mCore24;        // 0x24
 };
 
-// The object at +0x1E0 of AI_Boss, the same one as UnkObj1618D0: it stands on three rays (func_00160308).
+// The object at +0x1E0 of AI_Boss, the same one as UnkObj1618D0: it stands on three rays (TestNextGroundRay160308).
 struct UnkObj161708
 {
     char pad00[8];
@@ -195,9 +195,9 @@ extern "C" void *__builtin_vec_new(unsigned int);
 
 int FindResourceOfType3_1262E0(int);
 
-void func_00162400(UnkObj163918 *);
+void ScatterFlock162400(UnkObj163918 *);
 
-void func_001625C8(UnkObj163918 *);
+void UpdateFlockSphere1625C8(UnkObj163918 *);
 
 int CastCachedRay16F9A0(void *ray, Vec3f *start, Vec3f *dir, f32 length);
 
@@ -311,7 +311,7 @@ extern "C" f32 sqrtf(f32);
 
 // Tests one of the three rays of the object on each call. Its length grows with the speed; the part that is under the ground
 // gives the ratio and, with the side the ground faces, the force of that ray.
-void func_00160308(UnkObj161708 *arg0)
+void TestNextGroundRay160308(UnkObj161708 *arg0)
 {
     Vec3f normal;
     Vec3f start;
@@ -376,7 +376,7 @@ void func_00160308(UnkObj161708 *arg0)
     }
 }
 
-// The ray test of func_00160308 as a function of its own.
+// The ray test of TestNextGroundRay160308 as a function of its own.
 f32 CastRayAlong161758(UnkObj161708 *arg0, Vec3f *normal, Vec3f *dir, const Vec3f *start, f32 dy, f32 length)
 {
     return CastRay(arg0, normal, dir, start, dy, length);
@@ -604,8 +604,8 @@ void InitFlock163918(UnkObj163918 *arg0, FlockDef161F38 *arg1)
     f32 v = (f32)arg1->mAnimDeltaD4;
     arg0->mField74 = arg1;
     arg0->mField70 = v;
-    func_00162400(arg0);
-    func_001625C8(arg0);
+    ScatterFlock162400(arg0);
+    UpdateFlockSphere1625C8(arg0);
 }
 
 void func_00163A08(Obj163A08 *arg0, int arg1, int arg2, UnkArg130638 *arg3)
@@ -1170,7 +1170,7 @@ void ParseBossMovement1613C0(UnkParser *arg0, UnkBossMove1613C0 *arg1, char *nam
 extern "C" {
 void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(u8 *, void *, int);
 void Vec3NormalizeScaled1B5158__FP5Vec3fT0f(void *, const void *, f32);
-void func_00161900(void *, int);
+void SetExclusiveFlag161900(void *, int);
 void func_001F48A0__Fi(int);
 f32 sqrtf(f32);
 }
@@ -1239,9 +1239,9 @@ void func_00160778(char *arg0)
                 if (dot < 0.0f) mul -= *(f32 *)(arg0 + 0xE0);
             }
             f32 val = steer + dot * ((mul > 0.0f) ? mul : 0.0f);
-            if (val > 0.01f && !(flags & 2)) func_00161900(arg0, 0x40);
-            else if (val < -0.01f && !(flags & 4)) func_00161900(arg0, 0x80);
-            else func_00161900(arg0, 0x20);
+            if (val > 0.01f && !(flags & 2)) SetExclusiveFlag161900(arg0, 0x40);
+            else if (val < -0.01f && !(flags & 4)) SetExclusiveFlag161900(arg0, 0x80);
+            else SetExclusiveFlag161900(arg0, 0x20);
             if (val < -1.0f) val = -1.0f;
             else if (val > 1.0f) val = 1.0f;
             *(f32 *)(arg0 + 0x4C) = val;
@@ -1305,7 +1305,7 @@ static inline void SetRandom162400(Vec3f *o, const Vec3f *size)
 }
 
 // Puts each member of the flock at a random point of its box, at rest and with a random model.
-void func_00162400(UnkObj163918 *arg0Flock)
+void ScatterFlock162400(UnkObj163918 *arg0Flock)
 {
     UnkObj1621F8 *arg0 = (UnkObj1621F8 *)arg0Flock;
     Vec3f size;
@@ -1328,7 +1328,7 @@ static inline void SetMiddle1625C8(Vec3f *o, const Vec3f *a, const Vec3f *b)
 }
 
 // Works out the center (in world space) and the radius of the sphere around the box of the flock.
-void func_001625C8(UnkObj163918 *arg0Flock)
+void UpdateFlockSphere1625C8(UnkObj163918 *arg0Flock)
 {
     UnkObj1621F8 *arg0 = (UnkObj1621F8 *)arg0Flock;
     Vec3f world;
@@ -1346,4 +1346,45 @@ void func_001625C8(UnkObj163918 *arg0Flock)
         ((Vec3f *)arg0->pad7C)->Set(x, y, z);
     } while (0);
     *(f32 *)(arg0->pad7C + 0xC) = radius;
+}
+
+struct UnkFlags161900
+{
+    char mPad00[0x1C];
+    u32 mFlags1C;
+};
+
+// Leaves one of the three flags 0x20, 0x40 and 0x80 set.
+void SetExclusiveFlag161900(void *arg0, int flag)
+{
+    switch (flag)
+    {
+        case 0x40:
+        {
+            u32 f = ((UnkFlags161900 *)arg0)->mFlags1C;
+            f |= 0x40;
+            f &= ~0x80;
+            f &= ~0x20;
+            ((UnkFlags161900 *)arg0)->mFlags1C = f;
+            break;
+        }
+        case 0x80:
+        {
+            u32 f = ((UnkFlags161900 *)arg0)->mFlags1C;
+            f |= 0x80;
+            f &= ~0x40;
+            f &= ~0x20;
+            ((UnkFlags161900 *)arg0)->mFlags1C = f;
+            break;
+        }
+        default:
+        {
+            u32 f = ((UnkFlags161900 *)arg0)->mFlags1C;
+            f |= 0x20;
+            f &= ~0x40;
+            f &= ~0x80;
+            ((UnkFlags161900 *)arg0)->mFlags1C = f;
+            break;
+        }
+    }
 }

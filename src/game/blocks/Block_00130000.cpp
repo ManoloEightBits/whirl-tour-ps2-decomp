@@ -1216,7 +1216,7 @@ struct UnkObj131490
 extern "C" {
 int func_0012F1B8__FPvi(void *, int);
 int GetSubField1813FDD0__FP12UnkObj13FEB8(int);
-void func_0013FD80__FiPf(int, void *);
+void TestSphereAgainstPlanes13FD80__FiPf(int, void *);
 void *GetScooterPtr78__6Player(void *);
 int func_00123208__6Player(void *);
 void func_001982D0__Fii(UnkScene131490 *, int);
@@ -1353,7 +1353,7 @@ void func_00131490(UnkObj131490 *game, int width, int height)
             if (GetSubField1813FDD0__FP12UnkObj13FEB8(game->mFade120) != 0 && GetField98__12UnkObj12F188(game->mPlayers14) == 1)
             {
                 func_001982D0__Fii(level->mScene1C, GetSubField1813FDD0__FP12UnkObj13FEB8(game->mFade120));
-                func_0013FD80__FiPf(game->mFade120, GetScooterPtr78__6Player(player));
+                TestSphereAgainstPlanes13FD80__FiPf(game->mFade120, GetScooterPtr78__6Player(player));
             }
             else
             {

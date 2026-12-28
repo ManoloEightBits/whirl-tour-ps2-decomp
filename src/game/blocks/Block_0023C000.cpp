@@ -146,14 +146,14 @@ struct UnkNode23E250
     int pad08[2];
 };
 
-UnkNode23E250 *func_0023C2C0(); // 0x0023C2C0
+UnkNode23E250 *AllocFileSlot23C2C0(); // 0x0023C2C0
 extern UnkNode23E250 data_002B7A80[];
 
 int func_0023E250(int arg0)
 {
     int v;
     UnkNode23E250 *n;
-    n = func_0023C2C0();
+    n = AllocFileSlot23C2C0();
     if (!n)
         return -0x13;
     v = func_0023DB08(arg0, 9);
@@ -1555,7 +1555,7 @@ int func_0023E110(int arg0)
 }
 #endif
 
-UnkNode23E250 *func_0023C2C0()
+UnkNode23E250 *AllocFileSlot23C2C0()
 {
     InitFileSlotSemas23C260();
     WaitSema(data_0027E2D8);

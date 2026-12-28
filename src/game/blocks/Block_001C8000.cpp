@@ -683,7 +683,7 @@ extern "C" void func_001F1220__FPv(void *);
 extern "C" void Free20A250__FP12UnkObj209EB8(void *);
 
 // Starts a second contact at the place of the first one and hands its push over to it.
-void func_001C98C8(int arg0, char *arg1, f32 arg2)
+void AddSecondContact1C98C8(int arg0, char *arg1, f32 arg2)
 {
     char *link = *(char **)(arg1 + 0x28);
     if (link == 0)
@@ -1308,7 +1308,7 @@ extern "C" void RefreshBallFacePairs1C8A20(char *arg0)
             f32 dist = pair->mDist54;
             if (dist < Gap1C8A20(data_0027B728) && (*(int *)(LedgeOf1C8A20(face->mEdge14) + 8) & 3) == 0)
             {
-                func_001C98C8((int)pair, ball->mObj10, dist);
+                AddSecondContact1C98C8((int)pair, ball->mObj10, dist);
                 pair->mFace7C = face->mEdge14;
             }
         }

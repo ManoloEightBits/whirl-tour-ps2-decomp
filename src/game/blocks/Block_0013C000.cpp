@@ -732,7 +732,7 @@ struct UnkSphere13FD80
 };
 
 // Tests a sphere of radius 2.5 against the planes.
-int func_0013FD80(int arg0, f32 *arg1)
+int TestSphereAgainstPlanes13FD80(int arg0, f32 *arg1)
 {
     UnkSphere13FD80 s;
     do

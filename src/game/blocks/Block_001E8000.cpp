@@ -1573,7 +1573,7 @@ static inline void VuRowSub1EB088(f32 *a, f32 *b, int n, f32 factor)
     );
 }
 
-void func_001EB088(char *arg0, int arg1, int arg2, f32 arg3)
+void SubtractScaledRow1EB088(char *arg0, int arg1, int arg2, f32 arg3)
 {
     int stride = *(int *)(arg0 + 0x24);
     f32 *base = *(f32 **)(arg0 + 4);
@@ -1796,13 +1796,13 @@ int func_001E8B50(char *arg0, int arg1)
         f32 v = mat[i * stride + arg1];
         if (v != 0.0f)
         {
-            func_001EB088(arg0, *(int *)(arg0 + 0x28) - 1, i, v);
+            SubtractScaledRow1EB088(arg0, *(int *)(arg0 + 0x28) - 1, i, v);
             mat[i * stride + arg1] = 0.0f;
         }
     }
     if (DivideByPivot1E8278(arg0, arg1) != 1)
     {
-        func_001EB088(arg0, *(int *)(arg0 + 0x28) - 1, arg1, -1.0f);
+        SubtractScaledRow1EB088(arg0, *(int *)(arg0 + 0x28) - 1, arg1, -1.0f);
         mat[arg1 * stride + arg1] = 1.0f;
     }
     f32 *inv = *(f32 **)(arg0 + 0x04);

@@ -32,7 +32,7 @@ void AppendEntry188121A88(UnkObj121A88 *arg0, int arg1, char arg2)
 //  - $s6/$s7 swap ("name" vs sp80), $s3/$s4 swap in cases 23..27, lbu vs lw for sp114 in case 21.
 extern UnkKeyword data_0025A288[];
 extern "C" int strncmp(const char *, const char *, int); // 0x00231D50
-void func_0011FAA0(void *, u32); // 0x0011FAA0
+void SetDefaultScooterParams11FAA0(void *, u32); // 0x0011FAA0
 void ReadBool1C2860(UnkParser *, const char *, void *); // 0x001C2860
 extern "C" int ReadInt1C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
 extern "C" const char **func_00127038__Fv(); // 0x00127038
@@ -65,7 +65,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
     }
     else
     {
-        func_0011FAA0(arg1, HashStringCRC32(arg2));
+        SetDefaultScooterParams11FAA0(arg1, HashStringCRC32(arg2));
     }
     strcpy(arg1, arg2);
     int done = 0;
@@ -839,7 +839,7 @@ static inline void SetSub122BC0(Vec3f *o, const Vec3f *a, const Vec3f *b)
 
 // Tells if the first player is ahead of the second: more points passed or, with the same number, further from the last one
 // along the direction of the first.
-int func_00122BC0(void *arg0Void, void *arg1Void)
+int IsRacerAhead122BC0(void *arg0Void, void *arg1Void)
 {
     Racer122BC0 *arg0 = (Racer122BC0 *)arg0Void;
     Racer122BC0 *arg1 = (Racer122BC0 *)arg1Void;

@@ -201,7 +201,7 @@ struct Obj1524D8
 
 struct UnkObj198D20 { int GetField14C(); };
 
-void func_001961B8(int, int, int);
+void DrawModelEyeTexCoords1961B8(int, int, int);
 
 int func_00198D10(int);
 
@@ -216,7 +216,7 @@ void func_00150578(int arg0, int arg1, int arg2)
     glBindTexture(GL_TEXTURE_2D, ((UnkObj198D20 *)arg2)->GetField14C());
     glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
     glBlendFunc(0, 0x301);
-    func_001961B8(arg0, func_00198D10(arg2), arg1);
+    DrawModelEyeTexCoords1961B8(arg0, func_00198D10(arg2), arg1);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDisable(GL_TEXTURE_2D);
     glDisable(GL_BLEND);
@@ -618,7 +618,7 @@ void func_00150668(char *arg0, int arg1)
     glBindTexture(GL_TEXTURE_2D, ((UnkObj198D20 *)arg1)->GetField14C());
     glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
     glBlendFunc(0, 0x301);
-    func_001961B8(a0, func_00198D10(arg1), b);
+    DrawModelEyeTexCoords1961B8(a0, func_00198D10(arg1), b);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDisable(GL_TEXTURE_2D);
     glDisable(GL_BLEND);
@@ -639,7 +639,7 @@ void func_001507D8(char *arg0, int arg1)
     glBindTexture(GL_TEXTURE_2D, ((UnkObj198D20 *)arg1)->GetField14C());
     glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
     glBlendFunc(0, 0x301);
-    func_001961B8(a0, func_00198D10(arg1), b);
+    DrawModelEyeTexCoords1961B8(a0, func_00198D10(arg1), b);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDisable(GL_TEXTURE_2D);
     glDisable(GL_BLEND);
@@ -732,14 +732,14 @@ struct UnkBucketDesc1513F8
 
 extern UnkBucketDesc1513F8 data_00289868[13];
 void *func_001BD558(int, int);
-void func_001973A0(void *, f32, f32, f32);
+void InitSceneNodeAt1973A0(void *, f32, f32, f32);
 
 void *InitObj25E73C_1513F8()
 {
     char *obj = (char *)func_001BD558(0xE0, 4);
     if (obj != 0)
     {
-        func_001973A0(obj, 0.0f, 0.0f, 0.0f);
+        InitSceneNodeAt1973A0(obj, 0.0f, 0.0f, 0.0f);
         do { *(void (**)(void))(obj + 0x18) = (void (*)(void))func_00151C28; } while (0);
         do { *(void (**)(UnkObj151290 *))(obj + 0x20) = func_00151290; } while (0);
         do { *(void (**)(UnkObj151290 *))(obj + 0x1C) = DestroyDrawLists151C30; } while (0);

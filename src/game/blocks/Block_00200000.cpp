@@ -335,7 +335,7 @@ struct UnkObj203BD8
 
 extern char data_002AC570[];
 extern char data_002AC588[];
-extern "C" void func_00203D28(UnkObj203BD8 *);
+extern "C" void EvalSquareWave203D28(UnkObj203BD8 *);
 
 // 0x00203BD8: 2 of 83 differ: the stores of f0 and f1 are swapped. Tried every order of the five stores and do/while around them.
 #ifdef NON_MATCHING
@@ -371,14 +371,14 @@ UnkObj203BD8 *func_00203BD8(UnkObj203BD8 *arg0, int arg1, UnkArg203940 *arg2, in
     arg0->mField30 = f2;
     arg0->mField34 = arg3;
     arg0->mField38 = arg4;
-    ((void (*)(UnkObj203BD8 *, UnkObj203BD8 *))func_00203D28)(arg0, arg0);
+    ((void (*)(UnkObj203BD8 *, UnkObj203BD8 *))EvalSquareWave203D28)(arg0, arg0);
     return arg0;
 }
 #endif
 
 extern char data_002AC5E0[];
 extern char data_002AC5F8[];
-void func_002037B0(void *); // 0x002037B0
+void EvalSineWave2037B0(void *); // 0x002037B0
 
 struct UnkVec203670
 {
@@ -443,7 +443,7 @@ UnkObj203670 *func_00203670(UnkObj203670 *arg0, int arg1, UnkArg203670 *arg2, f3
     arg0->mField2C = fp1;
     arg0->mField30 = fp2;
     arg0->mField34 = fp3;
-    ((void (*)(void *, void *))func_002037B0)(arg0, arg0);
+    ((void (*)(void *, void *))EvalSineWave2037B0)(arg0, arg0);
     return arg0;
 }
 
@@ -742,7 +742,7 @@ void RemoveListenerAndRelease2030D8(void *arg0Void, void *arg1)
 f32 SinFloat247170(f32); // 0x00247170
 
 // A wave: sine of the time by the frequency plus the phase, by the amplitude, plus the offset.
-void func_002037B0(void *arg0Void)
+void EvalSineWave2037B0(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     if (*(int *)(arg0 + 0x18) != data_0027B888)
@@ -762,7 +762,7 @@ void func_002037B0(void *arg0Void)
 }
 
 // A square wave with a duty cycle: mField34 parts of mField38.
-void func_00203D28(void *arg0Void)
+void EvalSquareWave203D28(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     if (*(int *)(arg0 + 0x18) != data_0027B888)

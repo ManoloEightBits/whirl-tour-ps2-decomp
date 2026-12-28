@@ -1703,7 +1703,7 @@ struct UnkModel1B7938
 };
 
 // Makes an empty mesh with room for the five lists it is given the sizes of, all in one block.
-void *func_001B7938(void *matrix, int count1, int count2, int count3, int count4, int count5)
+void *CreateEmptyMesh1B7938(void *matrix, int count1, int count2, int count3, int count4, int count5)
 {
     int size1 = count1 * 0x10;
     int size2 = count2 * 0x14;
@@ -1998,3 +1998,73 @@ extern "C" void func_001B5F18(int arg0Int, const char *arg1)
         }
     }
 }
+
+struct UnkPlane1B5828
+{
+    Vec3f mNormal00;
+    f32 mDist0C;
+    char mPad10[0xC];
+};
+
+struct UnkBox1B5828
+{
+    Vec3f mMin00;
+    Vec3f mMax0C;
+};
+
+#ifdef NON_MATCHING
+// 0x001B5828: 10 lines: the two stores of nearest.y are joined, the game keeps one in each branch.
+// Where a box is with respect to the planes of the view: 0 outside, 1 inside, 2 across one of the first four.
+int ClassifyBoxAgainstPlanes1B5828(UnkPlane1B5828 *plane, UnkBox1B5828 *box)
+{
+    Vec3f nearest;
+    Vec3f farthest;
+    int flags = 0;
+    Vec3f *max = &box->mMax0C;
+    for (u32 i = 0; i < 5; i++, plane++)
+    {
+        if (plane->mNormal00.x >= 0.0f)
+        {
+            nearest.x = box->mMin00.x;
+            farthest.x = (&box->mMax0C)->x;
+        }
+        else
+        {
+            nearest.x = (&box->mMax0C)->x;
+            farthest.x = box->mMin00.x;
+        }
+        Vec3f *max2 = &box->mMax0C;
+        if (plane->mNormal00.y >= 0.0f)
+        {
+            nearest.y = box->mMin00.y;
+            farthest.y = max->y;
+        }
+        else
+        {
+            f32 u = max->y;
+            f32 v = box->mMin00.y;
+            nearest.y = u;
+            farthest.y = v;
+        }
+        if (plane->mNormal00.z >= 0.0f)
+        {
+            do { nearest.z = box->mMin00.z; } while (0);
+            farthest.z = max2->z;
+        }
+        else
+        {
+            f32 u = max2->z;
+            f32 v = box->mMin00.z;
+            nearest.z = u;
+            farthest.z = v;
+        }
+        if (nearest.x * plane->mNormal00.x + nearest.y * plane->mNormal00.y + nearest.z * plane->mNormal00.z > plane->mDist0C)
+            return 0;
+        if (farthest.x * plane->mNormal00.x + farthest.y * plane->mNormal00.y + farthest.z * plane->mNormal00.z < plane->mDist0C)
+            flags |= 1;
+        else if (i <= 3)
+            flags |= 2;
+    }
+    return (flags & 2) ? 2 : 1;
+}
+#endif

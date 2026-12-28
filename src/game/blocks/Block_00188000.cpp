@@ -340,7 +340,7 @@ void func_0018BFA0(int arg0, int arg1, UnkObj18BFA0 *arg2)
 
 struct UnkSub190C88;
 void *func_001BD558(int, int); // 0x001BD558
-void func_001973A0(void *, f32, f32, f32); // 0x001973A0
+void InitSceneNodeAt1973A0(void *, f32, f32, f32); // 0x001973A0
 void *CreateCardTask190C88(); // 0x00190C88
 const char *GetVideoModeField00150A18(); // 0x00150A18
 const char *GetVideoModeField04150A40(); // 0x00150A40
@@ -403,7 +403,7 @@ UnkObj18B200 *CreateMemCard18B200()
     UnkObj18B200 *obj = (UnkObj18B200 *)func_001BD558(0x570, 4);
     if (obj != 0)
     {
-        func_001973A0(obj, 0.0f, 0.0f, 0.0f);
+        InitSceneNodeAt1973A0(obj, 0.0f, 0.0f, 0.0f);
         do { obj->mField18 = (void *)data_0018AFF0; } while (0);
         do { obj->mField20 = func_0018B528; } while (0);
         do { obj->mField1C = func_0018B9C0; } while (0);

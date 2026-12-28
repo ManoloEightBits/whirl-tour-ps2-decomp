@@ -284,7 +284,7 @@ void func_00101BE0(UnkObj101BE0 *arg0, int arg1)
         __builtin_delete(arg0);
 }
 
-void func_00102338(int, f32);   // 0x00102338
+void UpdateObjectListAndFree102338(int, f32);   // 0x00102338
 void ArrayPushBack1BB250(int, int *); // 0x001BB250
 
 void SetFlag1000_101C60(UnkObj101C60 *arg0)
@@ -388,7 +388,7 @@ void func_00103198(UnkObj103198 *arg0)
 
 void func_001033A0(UnkObj101C60 *arg0)
 {
-    func_00102338(arg0->mField94, arg0->mField10);
+    UpdateObjectListAndFree102338(arg0->mField94, arg0->mField10);
 }
 
 void FreeMem1033C0(void *arg0)
@@ -662,7 +662,7 @@ extern f32 data_0025E728;
 extern "C" int ArrayCreate1BB0E0__Fii(int, int);    // 0x001BB0E0
 
 extern "C" void *func_001BD558__Fii(int, int);
-extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
+extern "C" void InitSceneNodeAt1973A0__Fifff(void *, f32, f32, f32);
 extern "C" void SceneNodeSetName197468__Fii(void *, const char *);
 extern "C" void func_001032C0();
 
@@ -759,7 +759,7 @@ void RunMainLoopTurn100B78(void)
 }
 
 extern "C" void *func_001BD558__Fii(int, int);
-extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
+extern "C" void InitSceneNodeAt1973A0__Fifff(void *, f32, f32, f32);
 extern "C" void SceneNodeSetName197468__Fii(void *, const char *);
 extern "C" void func_001032C0();
 
@@ -779,7 +779,7 @@ void *CreateAimGrSceneObj103220(int arg0)
     {
         do
         {
-            func_001973A0__Fifff(obj, 0.0f, 0.0f, 0.0f);
+            InitSceneNodeAt1973A0__Fifff(obj, 0.0f, 0.0f, 0.0f);
         } while (0);
         SceneNodeSetName197468__Fii(obj, "aimgrsceneobj");
         obj->mFn20 = (void *)func_001032C0;
@@ -1368,13 +1368,13 @@ void *InitBossAttackObject101AA0(void *arg0, int parent, int local, int arg3, in
     return result;
 }
 
-extern "C" void func_001BB348__Fii(int, int);
+extern "C" void ArrayRemoveAtSwapLast1BB348__Fii(int, int);
 void func_00100E40(char *, f32);
 void UpdateAgents102488(char *, int *, f32);
 void UpdateAgentsInTurn102648(char *, int *, f32);
 
 // Advances every object of the list by at most a sixtieth of a second, and frees the ones marked as finished.
-void func_00102338(int list, f32 dt)
+void UpdateObjectListAndFree102338(int list, f32 dt)
 {
     char *arg0 = (char *)list;
     if ((*(int *)(arg0 + 0x24) & 1) == 0 && dt != 0.0f)
@@ -1394,7 +1394,7 @@ void func_00102338(int list, f32 dt)
             {
                 if (elem != 0)
                     FreeObjectPhysicsAndNodes101670(elem, 3);
-                func_001BB348__Fii(*(int *)(arg0 + 0x1C), i);
+                ArrayRemoveAtSwapLast1BB348__Fii(*(int *)(arg0 + 0x1C), i);
                 i = 0;
             }
             else
@@ -1572,7 +1572,7 @@ void UpdateAgents102488(char *arg0, int *cycles, f32 dt)
         UnkAgent102488 *agent = (UnkAgent102488 *)*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 4), i);
         if (agent->mState20 < 0)
         {
-            func_001BB348__Fii(*(int *)(arg0 + 4), i);
+            ArrayRemoveAtSwapLast1BB348__Fii(*(int *)(arg0 + 4), i);
             i = 0;
             count = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 4));
             delete agent;
@@ -1643,7 +1643,7 @@ void UpdateAgentsInTurn102648(char *arg0, int *cycles, f32 dt)
                 func_00102858__FPcT0i(arg0, agent, i);
             if (agent->mState20 < 0)
             {
-                func_001BB348__Fii(*(int *)(arg0 + 8), i);
+                ArrayRemoveAtSwapLast1BB348__Fii(*(int *)(arg0 + 8), i);
                 count = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 8));
                 if (*(u16 *)(arg0 + 2) < count)
                     i = *(u16 *)(arg0 + 2);

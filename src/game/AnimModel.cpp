@@ -37,7 +37,7 @@ struct AnimClip1B7
 
 void MemFree1BD978(void *);       // 0x001BD978
 struct ModelData1B7;
-void *func_001B7938(ModelData1B7 *, int, int, int, int, int); // 0x001B7938
+void *CreateEmptyMesh1B7938(ModelData1B7 *, int, int, int, int, int); // 0x001B7938
 void CopyModelArrays1B72E0(void *, ModelData1B7 *);                  // 0x001B72E0
 int SkelGetPtr0C1B6950(void *);        // 0x001B6950
 int SkelGetCount02_1B6958(void *, int);   // 0x001B6958
@@ -47,7 +47,7 @@ int SkelGetEntryB1B6978(void *, int);   // 0x001B6978
 int GetSkeletonSize1B6998(void *);        // 0x001B6998
 void func_001B88B0(void *);       // 0x001B88B0
 void QueueAnim1B8840(void *, int, int, int, f32, f32, f32); // 0x001B8840
-void func_001B8A38(void *, void *); // 0x001B8A38
+void CopyObjectWithQueue1B8A38(void *, void *); // 0x001B8A38
 void *FindResourceOfType0_126280(int id);      // 0x00126280
 int func_001BEE68(int, int, int); // 0x001BEE68
 int func_001BEEE0(int, int, int, int); // 0x001BEEE0
@@ -658,7 +658,7 @@ void AnimModel::CopyFrom11A5D0(AnimModel *other)
 {
     mField54 = other->mField54;
     mFlags4C = other->mFlags4C;
-    func_001B8A38(mAnim50, other->mAnim50);
+    CopyObjectWithQueue1B8A38(mAnim50, other->mAnim50);
 }
 
 void AnimModel::Nop11A818()
@@ -942,7 +942,7 @@ void *ModelData1B7::Clone1B7A68()
 {
     int a = GetCount42();
     int b = GetCount4A();
-    void *p = func_001B7938(this, a, b, GetCount52(), mCount5A, mCount62);
+    void *p = CreateEmptyMesh1B7938(this, a, b, GetCount52(), mCount5A, mCount62);
     if (p != NULL)
         CopyModelArrays1B72E0(p, this);
     return p;

@@ -121,7 +121,7 @@ struct UnkObj145598
 };
 
 void *MemAllocAligned1BD558(int, int);                            // 0x001BD558
-void func_001973A0(int, f32, f32, f32);                   // 0x001973A0
+void InitSceneNodeAt1973A0(int, f32, f32, f32);                   // 0x001973A0
 void func_00145220();                                     // 0x00145220
 void *CreateDialog130960(int, int, int, void *, int);     // 0x00130960
 extern char data_0025E630[];                              // 0x0025E630
@@ -237,7 +237,7 @@ UnkObj145648 *func_00145648()
     UnkObj145648 *obj = (UnkObj145648 *)MemAllocAligned1BD558(0xB0, 4);
     if (obj != 0)
     {
-        func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);
+        InitSceneNodeAt1973A0((int)obj, 0.0f, 0.0f, 0.0f);
         do { obj->mField18 = (void *)func_00145220; } while (0);
         do { obj->mField20 = (void *)func_00145598; } while (0);
         do { obj->mField1C = (void *)DestroyWithDialog145618; } while (0);
@@ -435,7 +435,7 @@ void *func_00145A30()
     char *obj = (char *)MemAllocAligned1BD558(0xB0, 4);
     if (obj != 0)
     {
-        func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);
+        InitSceneNodeAt1973A0((int)obj, 0.0f, 0.0f, 0.0f);
         do { *(void **)(obj + 0x18) = (void *)UpdateSelectionState145930; } while (0);
         do { *(void **)(obj + 0x20) = (void *)DrawFontTest145708; } while (0);
         do { *(void **)(obj + 0x1C) = (void *)DestroyWithRelease145A00; } while (0);
@@ -459,7 +459,7 @@ void *CreateState146050()
     UnkObj146148 *obj = (UnkObj146148 *)MemAllocAligned1BD558(0xE0, 4);
     if (obj != 0)
     {
-        func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);
+        InitSceneNodeAt1973A0((int)obj, 0.0f, 0.0f, 0.0f);
         do { *(void **)((char *)obj + 0x18) = (void *)QueueAssetsForState145DC8; } while (0);
         do { *(void **)((char *)obj + 0x20) = (void *)func_00145B80; } while (0);
         do { *(void **)((char *)obj + 0x1C) = (void *)DestroyScreen146148; } while (0);
@@ -547,7 +547,7 @@ struct UnkObj147398_M
 
 void *ArrayGetElement1BB098(void *, int); // 0x001BB098
 void Destroy14CC78(void *);               // 0x0014CC78
-void func_001BB348(int, int);             // 0x001BB348
+void ArrayRemoveAtSwapLast1BB348(int, int);             // 0x001BB348
 void ArrayClear1BB128(int);               // 0x001BB128
 void *ResetPhysicsEnv115F58(void *);              // 0x00115F58
 void func_00136C70(void *, f32);          // 0x00136C70
@@ -557,7 +557,7 @@ void DestroyAllActs147398(char *arg0)
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
     {
         Destroy14CC78(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xCC), i));
-        func_001BB348(*(int *)(arg0 + 0xCC), i);
+        ArrayRemoveAtSwapLast1BB348(*(int *)(arg0 + 0xCC), i);
         i--;
     }
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC4)); i++)
@@ -573,7 +573,7 @@ void DestroyAllActs147398(char *arg0)
         (*(UnkObj147398_M **)(elem + 0x2C))->Destroy194EC0();
         (*(UnkObj147398_M **)(elem + 0x30))->Destroy194EC0();
         MemFree1BD978(elem);
-        func_001BB348(*(int *)(arg0 + 0xC4), i);
+        ArrayRemoveAtSwapLast1BB348(*(int *)(arg0 + 0xC4), i);
         i--;
     }
     ArrayClear1BB128(*(int *)(arg0 + 0xC8));

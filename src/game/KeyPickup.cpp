@@ -395,7 +395,7 @@ inline void Pickup::EnableCreationNodes11CC90(int enable)
                 mArray3C[i] = CreateParticleNode194DE0(mDef70->mCreation64[i]);
             if (mArray3C[i] != 0)
             {
-                func_00194F40(mArray3C[i]);
+                ResetWeightsToOne194F40(mArray3C[i]);
                 mArray3C[i]->field_0x70 = mArray3C[i]->field_0x10->field_0x4C;
             }
         }
@@ -416,7 +416,7 @@ inline void Pickup::EnableDestructionNodes11CD80(int enable)
                 mArray40[i] = CreateParticleNode194DE0(mDef70->mDestruction78[i]);
             if (mArray40[i] != 0)
             {
-                func_00194F40(mArray40[i]);
+                ResetWeightsToOne194F40(mArray40[i]);
                 mArray40[i]->field_0x70 = mArray40[i]->field_0x10->field_0x4C;
             }
         }

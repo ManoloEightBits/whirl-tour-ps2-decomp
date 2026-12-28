@@ -301,7 +301,7 @@ void Matrix3TransposeCopy206868(f32 *d, f32 *s)
     }
 }
 
-void func_002073C0(void *, void *); // 0x002073C0
+void CopyVector2073C0(void *, void *); // 0x002073C0
 
 void ByteSwap3Words206E20(int *arg0)
 {
@@ -390,7 +390,7 @@ f32 ActionFastAtan2_207000(f32 y, f32 x)
 
 void func_00207040(f32 *arg0, f32 *arg1)
 {
-    func_002073C0(arg0, arg1);
+    CopyVector2073C0(arg0, arg1);
     arg0[3] = arg1[3];
 }
 
@@ -1567,7 +1567,7 @@ int WriteTransform2069C0(const f32 *arg0, int arg1, const char *arg2)
 }
 
 // The value of one of two inputs, chosen by a third one.
-void func_00204948(char *arg0)
+void SelectInputByThird204948(char *arg0)
 {
     if (*(int *)(arg0 + 0x18) != data_0027B888)
     {
@@ -1893,7 +1893,7 @@ extern "C" const char *ReadMatrix206C88(f32 (*arg0)[4], int file)
     return 0;
 }
 
-void func_002073C0(void *arg0, void *arg1)
+void CopyVector2073C0(void *arg0, void *arg1)
 {
     asm volatile(
         "lqc2 $vf4, 0x0(%1)\n\t"

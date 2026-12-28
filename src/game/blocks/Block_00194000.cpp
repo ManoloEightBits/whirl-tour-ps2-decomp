@@ -276,7 +276,7 @@ void SceneNodeListDraw197A70(void **arg0)
 // literals, variables are data_<addr> in config/symbols.txt.
 
 void func_001959B8(int, f32, f32, f32, f32); // 0x001959B8
-void func_001973A0(int, f32, f32, f32);      // 0x001973A0
+void InitSceneNodeAt1973A0(int, f32, f32, f32);      // 0x001973A0
 void SceneNodeSetName197468(int, int);                // 0x00197468
 int MemAllocAligned1BD558(int, int);                 // 0x001BD558
 int MemAlloc1BD958(int);                     // 0x001BD958
@@ -346,7 +346,7 @@ int CreateSceneNodeNamed197318(int arg0, f32 fparg0, f32 fparg1, f32 fparg2)
     temp_v0 = MemAllocAligned1BD558(0xA0, 4);
     if (temp_v0 != 0)
     {
-        func_001973A0(temp_v0, fparg0, fparg1, fparg2);
+        InitSceneNodeAt1973A0(temp_v0, fparg0, fparg1, fparg2);
         SceneNodeSetName197468(temp_v0, arg0);
     }
     return temp_v0;
@@ -1274,13 +1274,13 @@ u32 FindSameVertex196D88(void *arg0Void, u32 arg1)
 }
 
 #include "game/GL.h"
-extern "C" void func_0019CBC8__Fii(int, int);
+extern "C" void DrawMeshChain19CBC8__Fii(int, int);
 
 void Action19CBC8WithTex2D_196168(int arg0, int arg1)
 {
     int prev = data_00267140.mTexture2DEnabled;
     data_00267140.mTexture2DEnabled = 1;
-    func_0019CBC8__Fii(arg0, arg1);
+    DrawMeshChain19CBC8__Fii(arg0, arg1);
     data_00267140.mTexture2DEnabled = prev;
 }
 
@@ -1400,11 +1400,11 @@ void ResetItemScales195900(char *arg0)
     *(int *)(arg0 + 0x94) = 0;
 }
 
-void func_001A3410(int);
+void SelectDrawMode1A3410(int);
 extern "C" void TransposeMat4x4_1B3F40__FP7Mat4x4fT0(void *, int);
 
 // Draws a model with its texture coordinates generated from the eye position through a matrix.
-void func_001961B8(int model, int texMatrix, int matrix)
+void DrawModelEyeTexCoords1961B8(int model, int texMatrix, int matrix)
 {
     f32 planes[4][4];
     TransposeMat4x4_1B3F40__FP7Mat4x4fT0(planes, texMatrix);
@@ -1420,9 +1420,9 @@ void func_001961B8(int model, int texMatrix, int matrix)
     glMultMatrixf((const f32 *)matrix);
     int prev = data_00267140.mTexture2DEnabled;
     data_00267140.mTexture2DEnabled = 1;
-    func_001A3410(2);
-    func_0019CBC8__Fii(model, 0);
-    func_001A3410(0);
+    SelectDrawMode1A3410(2);
+    DrawMeshChain19CBC8__Fii(model, 0);
+    SelectDrawMode1A3410(0);
     glPopMatrix();
     data_00267140.mTexture2DEnabled = prev;
 }
@@ -1655,7 +1655,7 @@ void DrawModel196110(void *arg0)
 {
     int prev = data_00267140.mTexture2DEnabled;
     data_00267140.mTexture2DEnabled = 1;
-    func_0019CBC8__Fii((int)arg0, 0);
+    DrawMeshChain19CBC8__Fii((int)arg0, 0);
     data_00267140.mTexture2DEnabled = prev;
 }
 
@@ -1953,7 +1953,7 @@ void *BuildTriangleList196850(UnkObj195C78 *model)
 }
 #endif
 
-extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
+extern "C" void InitSceneNodeAt1973A0__Fifff(void *, f32, f32, f32);
 extern "C" void SceneNodeSetName197468__Fii(void *, const char *);
 extern "C" void ResetItemScales195900__FPc(void *);
 extern "C" void DrawParticles199DB8__FP12UnkObj199DB8();
@@ -2010,7 +2010,7 @@ struct UnkFountain194FA0
 void InitFountain194FA0(int node, int kind, int count, int items, f32 x, f32 y, f32 z)
 {
     UnkFountain194FA0 *arg0 = (UnkFountain194FA0 *)node;
-    func_001973A0__Fifff(arg0, x, y, z);
+    InitSceneNodeAt1973A0__Fifff(arg0, x, y, z);
     SceneNodeSetName197468__Fii(arg0, "Fountain");
     do { arg0->mUpdate20 = DrawParticles199DB8__FP12UnkObj199DB8; } while (0);
     do { arg0->mDraw18 = (void (*)())UpdateParticles195170; } while (0);
@@ -2079,7 +2079,7 @@ void func_00197680(SceneNode1974D8 *arg0)
     arg0->mFlags14 |= 0xC000;
 }
 
-void func_00194F40(void *arg0)
+void ResetWeightsToOne194F40(void *arg0)
 {
     for (u32 i = 0; i < *(u32 *)(*(char **)((char *)arg0 + 0x10) + 4); ++i)
     {
@@ -2343,7 +2343,7 @@ void func_001BD228(void *);
 extern "C" void Mat4x4Identity1B38D0__FPv(void *);
 
 // Sets up a scene node at a position, with no rotation and no children.
-void func_001973A0(void *arg0Void, f32 x, f32 y, f32 z)
+void InitSceneNodeAt1973A0(void *arg0Void, f32 x, f32 y, f32 z)
 {
     UnkNode1973A0 *arg0 = (UnkNode1973A0 *)arg0Void;
     do { arg0->mField04 = 0; } while (0);

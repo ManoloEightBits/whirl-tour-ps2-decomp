@@ -1236,7 +1236,7 @@ int MakePerspective191FD0(UnkCamera191FD0 *arg0, f32 (*mat)[4])
 extern "C" {
 void Mat4x4Identity1B38D0__FPv(void *);
 void Mat4x4Copy1B3900__FPvT0(void *, void *);
-void func_00194F40__FP7UnkNode(void *);
+void ResetWeightsToOne194F40__FP7UnkNode(void *);
 void *memset(void *, int, unsigned int);
 }
 
@@ -1380,7 +1380,7 @@ void InitParticleNode192478(UnkNode192478 *arg0, int arg1, int arg2)
     do { arg0->mFlags1C &= 0xFE7F; } while (0);
     arg0->mFlags1C |= arg0->mDef10->mFlags00;
     do { arg0->mField90 = 0; } while (0);
-    func_00194F40__FP7UnkNode(arg0);
+    ResetWeightsToOne194F40__FP7UnkNode(arg0);
 }
 
 extern "C" f32 Sin1B1910__Ff(f32);

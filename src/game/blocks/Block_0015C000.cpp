@@ -191,7 +191,7 @@ void *__builtin_new(unsigned int);
 void func_001F3620__FP22IVP_Real_Object_Fieldsi(int, void *, int);
 void Mat4x4FromQuat1B3BE8__FPvii(void *, void *, int);
 int InitEmpty16FC78__FP12UnkObj16FC78(void *);
-void func_00161900(void *, int);
+void SetExclusiveFlag161900(void *, int);
 void *__6MBCtrlP10UnkCtrlObj(void *, int);
 }
 extern char data_002A3970[];
@@ -227,7 +227,7 @@ char *CreateBossObject15F6F0(int arg0, int *arg1, f32 arg2)
         int s2 = InitEmpty16FC78__FP12UnkObj16FC78(__builtin_new(0x3C));
         *(int *)(obj + 0x1C) = 0;
         *(int *)(obj + 0xF4) = s2;
-        func_00161900(obj, 0x20);
+        SetExclusiveFlag161900(obj, 0x20);
         *(int *)(obj + 0x28) = 0;
         int *list = (int *)(obj + 0x40);
         *(f32 *)(obj + 0x2C) = *(f32 *)&arg1[1];
@@ -1161,7 +1161,7 @@ void func_0015C1C8(char *arg0)
 
 #include "common/cpu_count.h"
 extern "C" void TurnSideDirections160138__FPc(char *);
-extern "C" void func_00160308__FP12UnkObj161708(char *);
+extern "C" void TestNextGroundRay160308__FP12UnkObj161708(char *);
 extern "C" void func_00160778__FPc(char *);
 extern "C" void Vec3Normalize1B50D8__FP5Vec3f(Vec3f *);
 extern "C" void GetObjectTransformNow1F3F30__FiPvT1(int, void *, void *);
@@ -1268,7 +1268,7 @@ int func_0015F8C8(char *arg0, int arg1, int arg2)
                 break;
             case 4:
                 if (*(u8 *)(arg0 + 0x25) & 3)
-                    func_00160308__FP12UnkObj161708(arg0);
+                    TestNextGroundRay160308__FP12UnkObj161708(arg0);
                 (*(u8 *)(arg0 + 0x25))++;
                 *(u8 *)(arg0 + 0x20) = 0;
                 *(int *)(arg0 + 0x1C) |= 0x10000;

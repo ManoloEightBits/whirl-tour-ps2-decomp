@@ -357,7 +357,7 @@ struct UnkBigint238038
 };
 
 UnkBigint238038 *func_00237E48(int, int);                  // 0x00237E48
-UnkBigint238038 *func_00237F20(int, UnkBigint238038 *, int, int); // 0x00237F20
+UnkBigint238038 *BigMulAddSmall237F20(int, UnkBigint238038 *, int, int); // 0x00237F20
 
 UnkBigint238038 *BigintFromDigits238038(int reent, const char *s, int nd0, int nd, int y9)
 {
@@ -382,7 +382,7 @@ UnkBigint238038 *BigintFromDigits238038(int reent, const char *s, int nd0, int n
                 do
                 {
                     i++;
-                    b = func_00237F20(reent, b, 10, *p++ - '0');
+                    b = BigMulAddSmall237F20(reent, b, 10, *p++ - '0');
                 } while (i < nd0);
                 p++;
             }
@@ -394,7 +394,7 @@ UnkBigint238038 *BigintFromDigits238038(int reent, const char *s, int nd0, int n
     } while (0);
     while (i < nd)
     {
-        b = func_00237F20(reent, b, 10, *p++ - '0');
+        b = BigMulAddSmall237F20(reent, b, 10, *p++ - '0');
         i++;
     }
     return b;
@@ -1164,7 +1164,7 @@ int *func_002382C8(int arg0, int arg1)
     return v0;
 }
 
-UnkBigint238038 *func_00237F20(int reent, UnkBigint238038 *b, int m, int a)
+UnkBigint238038 *BigMulAddSmall237F20(int reent, UnkBigint238038 *b, int m, int a)
 {
     u32 carry = (u32)a;
     u32 *x = (u32 *)&b->mWds14;
@@ -1491,11 +1491,11 @@ UnkBig238300 *BigMultiply238300(void *arg0, UnkBig238300 *longer, UnkBig238300 *
 extern int data_002AF0A0[];
 UnkBigint238038 *BigMultiply238300(int, UnkBigint238038 *, UnkBigint238038 *); // 0x00238300
 
-UnkBigint238038 *func_00238530(int reent, UnkBigint238038 *value, int power)
+UnkBigint238038 *BigMulPowerOfFive238530(int reent, UnkBigint238038 *value, int power)
 {
     int low = power & 3;
     if (low != 0)
-        value = func_00237F20(reent, value, data_002AF0A0[low - 1], 0);
+        value = BigMulAddSmall237F20(reent, value, data_002AF0A0[low - 1], 0);
     power >>= 2;
     if (power == 0)
         return value;

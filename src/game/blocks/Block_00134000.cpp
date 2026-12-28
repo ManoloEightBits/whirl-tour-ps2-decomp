@@ -968,7 +968,7 @@ void func_00135C50(UnkObj135C50 *arg0)
 int func_00126068();
 int func_001260A0();
 void func_001360F8(void *);
-void func_00136A68(void *);
+void StartLevel136A68(void *);
 extern "C" void *func_001BC9D0__FPvi(int, int);
 
 void func_00136628(char *arg0, char *arg1)
@@ -1024,7 +1024,7 @@ void func_00136628(char *arg0, char *arg1)
         break;
     case 3:
     {
-        do { func_00136A68(arg1); } while (0);
+        do { StartLevel136A68(arg1); } while (0);
         int a0 = *(int *)(*(char **)arg1 + 0x18D8);
         if (a0 != 0)
         {
@@ -1645,7 +1645,7 @@ void func_00198330(void *, int);
 int CreateTextLog1B6218(int, int, int);
 
 // 0x00136A68: starts the level: its timer, two pools for as many things as options 7 and 13 ask, and the level's own start function.
-void func_00136A68(void *arg0)
+void StartLevel136A68(void *arg0)
 {
     Game136A68 *game = (Game136A68 *)arg0;
     func_001BDE60(game->mTimer0C, 0.0f);

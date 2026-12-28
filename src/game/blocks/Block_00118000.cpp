@@ -790,7 +790,7 @@ UnkPart1B9260 *func_001B9260__Fii(int, int);
 }
 
 // Draws an animated model at a level of detail: its materials, its skin, the parts fixed to bones and the extra models.
-void func_001198B8(UnkObj1198B8 *obj, u32 part)
+void DrawAnimatedModelLod1198B8(UnkObj1198B8 *obj, u32 part)
 {
     if (obj->mDef00->mHas94 != 0)
     {
@@ -1269,5 +1269,103 @@ extern "C" void func_00118730__FPv(void *arg0Void, f32 fparg0)
             KeepObjectAwake1F48A0(arg0->mAwakeId58);
         }
     }
+}
+#endif
+
+struct CharSounds119FB0
+{
+    f32 mProbability00[10];
+    int mMinScore28[10];
+    int mCount50[10];
+    int mSoundCRCs78[10][5];
+};
+
+extern "C" UnkKeyword data_0025A210[];
+
+int ParseCharSoundType119E70(const char *name)
+{
+    int type = -1;
+    if (strcmp(name, "bailhard") == 0)
+        type = 0;
+    else if (strcmp(name, "bailsoft") == 0)
+        type = 1;
+    else if (strcmp(name, "cheer") == 0)
+        type = 2;
+    else if (strcmp(name, "die") == 0)
+        type = 3;
+    else if (strcmp(name, "hit") == 0)
+        type = 4;
+    else if (strcmp(name, "falling") == 0)
+        type = 5;
+    else if (strcmp(name, "land") == 0)
+        type = 6;
+    else if (strcmp(name, "idle") == 0)
+        type = 7;
+    else if (strcmp(name, "highlight") == 0)
+        type = 8;
+    else if (strcmp(name, "selected") == 0)
+        type = 9;
+    return type;
+}
+
+#ifdef NON_MATCHING
+// 0x00119FB0: 19 lines, registers: the token of the switch in $v1 (game $v0) and the address of the new sound.
+// Reads the sounds of a character: for each type of event, up to five sounds, their probability and the least score for them.
+int ParseCharSounds119FB0(void *arg0, void *arg1, char *name)
+{
+    UnkParser *parser = (UnkParser *)arg0;
+    CharSounds119FB0 *out = (CharSounds119FB0 *)arg1;
+    char text[0x80];
+    char type[0x80];
+    f32 value;
+    int minScore;
+    parser->ReadString1C2C78("name", name);
+    for (int i = 0; i < 10; i++)
+    {
+        out->mCount50[i] = 0;
+        out->mProbability00[i] = 1.0f;
+        out->mMinScore28[i] = 0;
+    }
+    int done = 0;
+    while (!parser->mEof102C && !done)
+    {
+        parser->NextKeyword1C1D28(data_0025A210);
+        switch ((u32)parser->mToken14)
+        {
+            case 0:
+            {
+                parser->ReadString1C2C78("name", text);
+                parser->ReadString1C2C78("type", type);
+                int n = ParseCharSoundType119E70(type);
+                if (n >= 0)
+                {
+                    int *crcs = (int *)out->mSoundCRCs78;
+                    *(int *)((char *)crcs + (out->mCount50[n] * 4 + n * 0x14)) = HashStringCRC32(text);
+                    out->mCount50[n]++;
+                }
+                break;
+            }
+            case 1:
+            {
+                parser->ReadString1C2C78("type", text);
+                parser->ReadFloat1C3270("value", &value);
+                parser->ReadInt1C2D90("minscore", (u8 *)&minScore);
+                int n = ParseCharSoundType119E70(text);
+                if (n >= 0)
+                {
+                    out->mProbability00[n] = value;
+                    out->mMinScore28[n] = minScore;
+                }
+                break;
+            }
+            case 2:
+            done = 1;
+            break;
+            default:
+            parser->SkipKeyword1C2C10();
+            break;
+        }
+    }
+    return 1;
 }
 #endif

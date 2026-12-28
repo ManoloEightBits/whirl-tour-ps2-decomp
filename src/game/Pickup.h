@@ -41,7 +41,7 @@ struct UnkNode
 };
 
 UnkNode *CreateParticleNode194DE0(int id);  // 0x00194DE0
-void func_00194F40(UnkNode *);   // 0x00194F40
+void ResetWeightsToOne194F40(UnkNode *);   // 0x00194F40
 void ResetNode194F90(UnkNode *);   // 0x00194F90
 
 // Definition data of a pickup type (name from FindPickupDef, 0x00126518).

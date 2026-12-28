@@ -157,11 +157,11 @@ struct UnkItem112028
 // Functions of 0x00110000..0x00113FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_0010EF48(); // 0x0010EF48
+void DrawFadingMesh10EF48(); // 0x0010EF48
 
 void Action10EF48()
 {
-    func_0010EF48();
+    DrawFadingMesh10EF48();
 }
 
 void UnkObj110020::SpawnGlassSounds110020()

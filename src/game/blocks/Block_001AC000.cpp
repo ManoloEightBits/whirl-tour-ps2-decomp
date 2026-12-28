@@ -1297,7 +1297,7 @@ struct UnkBuf1AC540
 };
 
 // Copies a block into the ring at arg2 + 0x90, in two parts when it wraps; its first 4 bytes are skipped.
-int func_001AC540(int arg0, UnkBuf1AC540 *arg1, char *arg2)
+int CopyToRing1AC540(int arg0, UnkBuf1AC540 *arg1, char *arg2)
 {
     char *p0;
     int n0;
@@ -1976,7 +1976,7 @@ void *func_001ABE90(int file, int width, int height)
             memset(movie->mBuf38, 0, 0x800);
             MpegCreate24BB60__FP13UnkMpeg24BB60UiUi(movie->mMpeg48, movie->mWork10, movie->mWorkSize0C);
             func_0024B280__FP12UnkObj24B280iiii(movie->mMpeg48, 0, 0, (void *)WriteRingBuffer1AC420, movie);
-            func_0024B280__FP12UnkObj24B280iiii(movie->mMpeg48, 2, 0, (void *)func_001AC540, movie);
+            func_0024B280__FP12UnkObj24B280iiii(movie->mMpeg48, 2, 0, (void *)CopyToRing1AC540, movie);
             MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(movie->mMpeg48, 1, (void *)func_001AC610, movie);
             MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(movie->mMpeg48, 4, (void *)func_001AC738, movie);
             MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(movie->mMpeg48, 0, (void *)PushName1AC7C0, movie);

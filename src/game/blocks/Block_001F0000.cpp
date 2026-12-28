@@ -694,7 +694,7 @@ void DestroyObjectContacts1F1D98(Obj1F1D98 *arg0)
     }
 }
 
-int func_001E2828(void *, void *); // 0x001E2828
+int SameEndsEitherOrder1E2828(void *, void *); // 0x001E2828
 
 struct UnkSub1F1B28
 {
@@ -732,7 +732,7 @@ void *func_001F1B28(UnkObj1F1B28 *arg0)
     while (s1 != 0)
     {
         UnkSub1F1B28 *s0 = (UnkSub1F1B28 *)((char *)s1 + s1->mOff0C);
-        if ((s0->mField10 == target || s0->mField24 == target) && func_001E2828(s0, arg0) != 0)
+        if ((s0->mField10 == target || s0->mField24 == target) && SameEndsEitherOrder1E2828(s0, arg0) != 0)
             return s0;
         s1 = s1->mNext00;
     }
@@ -1153,7 +1153,7 @@ void func_001F3C28(UnkObj1F3C28 *arg0)
 }
 
 struct UnkTime1F0650 { f32 a, b; };
-extern "C" void func_001D7520__FPv(void *);
+extern "C" void UpdateCoreRotation1D7520__FPv(void *);
 void func_001F0650(char *arg0)
 {
     char *t = *(char **)(arg0 + 0x28);
@@ -1165,7 +1165,7 @@ void func_001F0650(char *arg0)
         {
             u8 *elem = *(u8 **)(*(char **)(arg0 + 0x1C) + i * 4);
             if (elem[0x70] < 8)
-                func_001D7520__FPv(elem);
+                UpdateCoreRotation1D7520__FPv(elem);
         }
     }
 }
@@ -1802,7 +1802,7 @@ struct UnkBase1F3CB0
 };
 
 // Takes every actuator and every listener off the object.
-void func_001F3CB0(char *arg0)
+void RemoveActuatorsAndListeners1F3CB0(char *arg0)
 {
     void *last = 0;
     void *cur;
@@ -1848,7 +1848,7 @@ void DeleteRealObject1F2610(char *arg0, int arg1)
         DeleteRanges1D5878__Fii(*(int *)(arg0 + 0x1C), 3);
     *(int *)(arg0 + 0x1C) = 0;
     func_001EB340__FPv(arg0 + 0x44);
-    func_001F3CB0(arg0);
+    RemoveActuatorsAndListeners1F3CB0(arg0);
     {
         UnkEvent1F2610 ev;
         ev.mObj04 = arg0;

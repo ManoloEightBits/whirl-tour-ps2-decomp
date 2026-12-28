@@ -787,7 +787,7 @@ void *func_0021B400(void *arg0Void, void *arg1, void *arg2Void)
 }
 
 void func_00219078(void *, f32);
-void func_00219198(void *, f32);
+void MoveCameraAnchorPoints219198(void *, f32);
 
 void IVP_Actuator_Extra_Slot5_0021B2D0(char *arg0, f32 *arg1)
 {
@@ -797,7 +797,7 @@ void IVP_Actuator_Extra_Slot5_0021B2D0(char *arg0, f32 *arg1)
     }
     else if (*(int *)(arg0 + 0xB4) != 0)
     {
-        func_00219198(arg0, *arg1);
+        MoveCameraAnchorPoints219198(arg0, *arg1);
     }
 }
 
@@ -1041,7 +1041,7 @@ extern "C" void VecNormalize208288__FP5Vec3f(void *);
 extern "C" void func_00208120(void *, const void *, const void *, f32);
 
 // Moves the two points that a camera follows: along the line between the anchors, above them.
-void func_00219198(char *arg0, f32 arg1)
+void MoveCameraAnchorPoints219198(char *arg0, f32 arg1)
 {
     VuVec dir, pa, pb, to, look;
     char *vt = *(char **)arg0;

@@ -396,12 +396,12 @@ struct UnkObj14FA38
     int mFieldBC; // 0xBC
 };
 
-int func_00180968(int, int);   // 0x00180968
+int CreateShapeGroupFromStream180968(int, int);   // 0x00180968
 void ArrayPushBack1BB250(int, int *); // 0x001BB250
 
 void func_0014FA38(UnkObj14FA38 *arg0, int arg1, int arg2)
 {
-    int sp0 = func_00180968(arg1, arg2);
+    int sp0 = CreateShapeGroupFromStream180968(arg1, arg2);
     if (sp0 != 0)
         ArrayPushBack1BB250(arg0->mFieldBC, &sp0);
 }
@@ -1380,7 +1380,7 @@ void func_0014F1B0(char *arg0, void *arg1)
 
 void func_001B28B0(void *, void *, void *);
 
-extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
+extern "C" void InitSceneNodeAt1973A0__Fifff(void *, f32, f32, f32);
 extern "C" char Method14C1B8__12UnkObj14C1B8[];
 
 void *CreateScene14C230(int arg0)
@@ -1388,7 +1388,7 @@ void *CreateScene14C230(int arg0)
     char *v0 = (char *)MemAllocAligned1BD558(0xA0, 4);
     if (v0 != 0)
     {
-        func_001973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
+        InitSceneNodeAt1973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
         do { *(void **)(v0 + 0x18) = Method14C1B8__12UnkObj14C1B8; } while (0);
         do { *(void **)(v0 + 0x20) = (void *)&Nop14C200; } while (0);
         do { *(void **)(v0 + 0x1C) = (void *)&func_0014C208; } while (0);
@@ -1475,7 +1475,7 @@ extern "C" void func_00150278__Fi();                // 0x00150278
 
 void InitStaticEnvNode14E9D0(void *arg0, int arg1, int arg2)
 {
-    func_001973A0__Fifff(arg0, 0.0f, 0.0f, 0.0f);
+    InitSceneNodeAt1973A0__Fifff(arg0, 0.0f, 0.0f, 0.0f);
     SceneNodeSetName197468(arg0, "static env");
     do { *(void **)((char *)arg0 + 0x20) = (void *)&func_0014FD78__Fi; } while (0);
     do { *(void **)((char *)arg0 + 0x18) = (void *)&func_0014D440; } while (0);
@@ -1502,7 +1502,7 @@ void InitStaticEnvNode14E9D0(void *arg0, int arg1, int arg2)
 
 void InitDynamicEnvNode14EBE0(UnkObj14EB68 *arg0, int arg1, void *arg2)
 {
-    func_001973A0__Fifff(arg0, 0.0f, 0.0f, 0.0f);
+    InitSceneNodeAt1973A0__Fifff(arg0, 0.0f, 0.0f, 0.0f);
     SceneNodeSetName197468(arg0, "dynamic env");
     do { *(void **)((char *)arg0 + 0x20) = (void *)&func_00150278__Fi; } while (0);
     do { *(void **)((char *)arg0 + 0x18) = (void *)&UpdateSceneNodes14D788__FPc; } while (0);
@@ -2105,4 +2105,63 @@ void func_0014FB08(void *arg0Void, int arg1, int arg2)
     do { arg0->mField0C = 0; } while (0);
     do { arg0->mField14 = 0; } while (0);
     do { arg0->mField10 = 0; } while (0);
+}
+
+extern "C" void GetObjectTransformNow1F3F30__FiPvT1(int, void *, void *);
+extern "C" void Mat4x4FromQuat1B3BE8__FPvii(void *, void *, void *);
+
+struct UnkObj14CD28
+{
+    int mField00;
+    int mFlags04;
+    char mPad08[0x18];
+    char mMatrix20[0x40];
+    Vec4f mRot60;
+    int mPhysics70;
+};
+
+// Copies the position and the rotation of the physics object to the matrix of the object.
+void CopyPhysicsTransformToMatrix14CD28(void *arg0Void, f32 dt)
+{
+    UnkObj14CD28 *arg0 = (UnkObj14CD28 *)arg0Void;
+    if (arg0->mFlags04 & 8)
+    {
+        Vec4f rot;
+        Vec4f pos;
+        Vec3f p;
+        KeepObjectAwake1F48A0(arg0->mPhysics70);
+        GetObjectTransformNow1F3F30__FiPvT1(arg0->mPhysics70, &rot, &pos);
+        do
+        {
+            p.x = pos.x;
+            p.y = pos.y;
+            p.z = pos.z;
+        } while (0);
+        do
+        {
+            arg0->mRot60.x = rot.x;
+            arg0->mRot60.y = rot.y;
+            arg0->mRot60.z = rot.z;
+            arg0->mRot60.w = -rot.w;
+        } while (0);
+        Mat4x4FromQuat1B3BE8__FPvii(arg0->mMatrix20, &arg0->mRot60, &p);
+    }
+}
+
+struct UnkFlags14F820
+{
+    u8 mFlags00;
+};
+
+void func_0014F820(UnkFlags14F820 *arg0, int arg1, int arg2)
+{
+    switch (arg2)
+    {
+        case 4:
+        arg0->mFlags00 |= 1;
+        break;
+        case 5:
+        arg0->mFlags00 &= ~1;
+        break;
+    }
 }

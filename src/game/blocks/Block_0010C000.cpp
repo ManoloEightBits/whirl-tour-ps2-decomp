@@ -433,7 +433,7 @@ struct Banner10EF48
 };
 
 // Draws a textured mesh, or one quad while it is whole; it gets transparent while it fades out.
-void func_0010EF48(void *arg0)
+void DrawFadingMesh10EF48(void *arg0)
 {
     Banner10EF48 *obj = (Banner10EF48 *)arg0;
     if (obj->mStateF0 != 4)

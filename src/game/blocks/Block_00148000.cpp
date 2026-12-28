@@ -186,7 +186,7 @@ extern "C" void func_001F3620__FP22IVP_Real_Object_Fieldsi(int, void *);
 
 extern "C" int GetCount__14UnkArray1BB0D0(int);
 void *ArrayGetElement1BB098(void *, int);
-void func_0014CD28(void *, f32);
+void CopyPhysicsTransformToMatrix14CD28(void *, f32);
 extern "C" int func_0014C900__FPi(int);
 int GetEntryAddr14C928(int, int);
 void func_00149278(void *, f32);
@@ -195,7 +195,7 @@ int func_0014BD10(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
     {
-        func_0014CD28(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC0), i), *(f32 *)(arg0 + 0x10));
+        CopyPhysicsTransformToMatrix14CD28(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC0), i), *(f32 *)(arg0 + 0x10));
     }
     int s3 = 0;
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
@@ -215,7 +215,7 @@ int func_0014BD10(char *arg0)
     return s3;
 }
 
-extern "C" void func_001973A0__Fifff(void *, f32, f32, f32);
+extern "C" void InitSceneNodeAt1973A0__Fifff(void *, f32, f32, f32);
 extern "C" int CreateObj3C191DD8__Ffff(f32, f32, f32);
 extern "C" int ArrayCreate1BB0E0__Fi(int);
 extern "C" int CreateDialog130960__FiiiPvi(int, int, int, void *, int);
@@ -230,7 +230,7 @@ void *CreateMarbleSceneObj14B820(int arg0)
     char *v0 = (char *)func_001BD558__Fii(0xE0, 4);
     if (v0 != 0)
     {
-        func_001973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
+        InitSceneNodeAt1973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
         do { *(void **)(v0 + 0x18) = data_00149800; } while (0);
         do { *(void **)(v0 + 0x20) = data_0014A6A8; } while (0);
         do { *(void **)(v0 + 0x1C) = DestroyScene14C128__FP12UnkObj14C128; } while (0);
@@ -272,7 +272,7 @@ void Release198F38(void *);               // 0x00198F38
 void MemFree1BD978(void *);               // 0x001BD978
 void *ResetPhysicsEnv115F58(void *);              // 0x00115F58
 void func_00136C70(void *, f32);          // 0x00136C70
-void func_001BB348(int, int);             // 0x001BB348
+void ArrayRemoveAtSwapLast1BB348(int, int);             // 0x001BB348
 
 int func_0014BE10(char *arg0)
 {
@@ -293,7 +293,7 @@ void func_0014BE88(char *arg0)
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
     {
         Destroy14CC78(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xC0), i));
-        func_001BB348(*(int *)(arg0 + 0xC0), i);
+        ArrayRemoveAtSwapLast1BB348(*(int *)(arg0 + 0xC0), i);
         i--;
     }
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
@@ -306,7 +306,7 @@ void func_0014BE88(char *arg0)
         }
         Release198F38(*(void **)(elem + 0xC));
         MemFree1BD978(elem);
-        func_001BB348(*(int *)(arg0 + 0xBC), i);
+        ArrayRemoveAtSwapLast1BB348(*(int *)(arg0 + 0xBC), i);
         i--;
     }
     *(void **)(*(char **)(arg0 + 0x98) + 0x18) = ResetPhysicsEnv115F58(*(void **)(*(char **)(arg0 + 0x98) + 0x18));
@@ -439,7 +439,7 @@ void *CreateLunarSceneObj148C68(int arg0)
     char *v0 = (char *)func_001BD558__Fii(0xF0, 4);
     if (v0 != 0)
     {
-        func_001973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
+        InitSceneNodeAt1973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
         do { *(void **)(v0 + 0x18) = (void *)UpdateLunarScene1474A8; } while (0);
         do { *(void **)(v0 + 0x20) = data_00147BB0; } while (0);
         do { *(void **)(v0 + 0x1C) = (void *)DestroyScene1491D8; } while (0);
@@ -535,7 +535,7 @@ int func_00147158(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
     {
-        func_0014CD28(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xCC), i), *(f32 *)(arg0 + 0x10));
+        CopyPhysicsTransformToMatrix14CD28(*(void **)ArrayGetElement1BB098(*(void **)(arg0 + 0xCC), i), *(f32 *)(arg0 + 0x10));
     }
     int done = 0;
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC4)); i++)
@@ -641,7 +641,7 @@ static inline void ClearLists149800(char *arg0)
     while (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)) > 0)
     {
         Destroy14CC78(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC0), 0));
-        func_001BB348(*(int *)(arg0 + 0xC0), 0);
+        ArrayRemoveAtSwapLast1BB348(*(int *)(arg0 + 0xC0), 0);
     }
     while (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)) > 0)
     {
@@ -655,7 +655,7 @@ static inline void ClearLists149800(char *arg0)
         }
         Release198F38__FPv(*(int *)(item + 0xC));
         MemFree1BD978(item);
-        func_001BB348(*(int *)(arg0 + 0xBC), 0);
+        ArrayRemoveAtSwapLast1BB348(*(int *)(arg0 + 0xBC), 0);
     }
     char *s98 = *(char **)(arg0 + 0x98);
     *(int *)(s98 + 0x18) = func_00115F58__Fv(*(int *)(s98 + 0x18));
@@ -666,7 +666,7 @@ static inline void TickLists149800(char *arg0)
 {
     f32 dt = *(f32 *)(arg0 + 0x10);
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
-        func_0014CD28(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC0), i), dt);
+        CopyPhysicsTransformToMatrix14CD28(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC0), i), dt);
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
     {
         char *item = *ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), i);
@@ -767,7 +767,7 @@ extern "C" void func_00149800(char *arg0)
         f32 b4 = *(f32 *)(arg0 + 0xB4) - dt;
         *(f32 *)(arg0 + 0xB4) = (b4 > 0.0f) ? b4 : 0.0f;
         for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
-            func_0014CD28(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC0), i), dt);
+            CopyPhysicsTransformToMatrix14CD28(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC0), i), dt);
         int fin = 0, out = 0;
         for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
         {

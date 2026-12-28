@@ -474,13 +474,13 @@ void gluPerspective(f32 fovy, f32 aspect, f32 zNear, f32 zFar)
 }
 
 extern f32 data_00266000[];
-void func_0019CBC8(int, int); // 0x0019CBC8
+void DrawMeshChain19CBC8(int, int); // 0x0019CBC8
 
 void DrawMeshWithMatrix1A02E8(int arg0, const f32 *arg1, int arg2)
 {
     glLoadMatrixf(data_00266000);
     glMultMatrixf(arg1);
-    func_0019CBC8(arg0, arg2);
+    DrawMeshChain19CBC8(arg0, arg2);
 }
 
 struct Obj1A08C0
@@ -706,12 +706,12 @@ void PrintVramBlocks1A0778()
 }
 
 void func_0019F978(int, int);
-void func_0019FDE0();
+void DrawFullScreenColor19FDE0();
 
 void func_001A06A0()
 {
     func_0019F978((int)data_002B2530.mZBuf1048.mBase << 5, data_002B2530.mFrame1038[data_002B2530.mBack10A0 ^ 1].mBase);
-    func_0019FDE0();
+    DrawFullScreenColor19FDE0();
 }
 
 #ifdef NON_MATCHING
@@ -844,7 +844,7 @@ extern int data_00265D3C;
 extern int data_002B3554;
 
 // 0x001A3410: chooses one of three modes of drawing
-void func_001A3410(int mode)
+void SelectDrawMode1A3410(int mode)
 {
     data_00265D3C = mode;
     data_002B3554 = mode;
@@ -899,7 +899,7 @@ struct UnkImage1A0DD0
 };
 
 // 0x001A0DD0: makes the texture of 64x64 that is used when there is no other
-void func_001A0DD0(u32 format)
+void CreateDefaultTexture1A0DD0(u32 format)
 {
     int size = ((format >> 20) & 0xFF) * (64 * 64 / 8);
     UnkImage1A0DD0 *image = (UnkImage1A0DD0 *)HeapAllocAligned1BD418(data_00267140.mHeap12018, 0x24 + size, 7);
@@ -1184,8 +1184,8 @@ void GLInitState1A0C10()
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
     gluPerspective(45.0f, 8.0f / 7.0f, 1.0f, 16777216.0f);
-    func_001A0DD0(0x30818000);
-    func_001A3410(0);
+    CreateDefaultTexture1A0DD0(0x30818000);
+    SelectDrawMode1A3410(0);
     data_00267140.mInitialized = 1;
     data_00267140.mViewportX = 0;
     data_00267140.mViewportY = 0;
@@ -1230,7 +1230,7 @@ void GLInitState1A0C10()
 }
 
 extern u32 data_00265D30;
-void func_0019D588();
+void SendMeshMatrices19D588();
 void SendBlendAndTestState19DAC0(int);
 void FlushChain19F370();
 void func_0019E558();
@@ -1280,7 +1280,7 @@ extern "C" void glEnd(void)
     data_002B2530.mField1000 = 0;
     SendBlendAndTestState19DAC0(data_00267140.mBlendMode);
     *(u64 *)&data_00265D30 &= 0xFFFFFFFF;
-    func_0019D588();
+    SendMeshMatrices19D588();
     char *verts = (char *)data_00267140.mBeginVerts;
     int count = data_00267140.mVertexCount;
     s64 prim;

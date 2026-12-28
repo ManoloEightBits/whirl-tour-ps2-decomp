@@ -1926,3 +1926,61 @@ extern "C" void func_00186228(void *arg0Void)
     if (arg0->mId2E8 >= 0)
         func_00155C58__Fiiif(3, arg0->mId2E8, arg0->mVal2E4, arg0->mArg2EC);
 }
+
+struct UnkFlags1841F8
+{
+    char mPad00[0x24];
+    u32 mFlags24;
+};
+
+void func_001841F8(UnkFlags1841F8 *arg0, int arg1, int arg2)
+{
+    switch (arg2)
+    {
+        case 4:
+        arg0->mFlags24 &= ~2;
+        break;
+        case 5:
+        arg0->mFlags24 |= 2;
+        break;
+    }
+}
+
+static inline void SetSub184A98(Vec3f *o, const Vec3f *a, const Vec3f *b)
+{
+    o->Set(a->x - b->x, a->y - b->y, a->z - b->z);
+}
+
+#ifdef NON_MATCHING
+// 0x00184A98: 35 lines, all of them registers: ours reads the point before the end of the segment.
+// Square of the distance from a point to a segment; arg3 gets where the nearest point is, from 0 to 1.
+f32 PointToSegmentDistSq184A98(Vec3f *from, Vec3f *to, int pointInt, f32 *arg3)
+{
+    Vec3f *point = (Vec3f *)pointInt;
+    Vec3f seg;
+    Vec3f d;
+    SetSub184A98(&d, point, from);
+    SetSub184A98(&seg, to, from);
+    f32 t = seg.x * d.x + seg.y * d.y + seg.z * d.z;
+    if (t > 0.0f)
+    {
+        f32 len = seg.x * seg.x + seg.y * seg.y + seg.z * seg.z;
+        if (t < len)
+        {
+            t /= len;
+            d.Set(d.x - t * seg.x, d.y - t * seg.y, d.z - t * seg.z);
+        }
+        else
+        {
+            t = 1.0f;
+            d.Set(d.x - seg.x, d.y - seg.y, d.z - seg.z);
+        }
+    }
+    else
+    {
+        t = 0.0f;
+    }
+    *arg3 = t;
+    return d.x * d.x + d.y * d.y + d.z * d.z;
+}
+#endif

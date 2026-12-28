@@ -2122,7 +2122,6 @@ struct UnkSounds141AD8
 extern "C" {
 void **ArrayGetElement1BB098__FPvi__FPvi(int, int);
 int GetCount__14UnkArray1BB0D0(void *);
-void func_001BB348__Fii(int, int);
 int IsSoundBusy1416C0__FP12UnkObj1415B0(int, f32);
 int GetFirstField08141728__FPP12UnkObj141728(int);
 int IsStreamKind141738__FPPi(int);
@@ -2150,7 +2149,7 @@ void UpdatePlacedSounds141AD8(void *unused, UnkSounds141AD8 *arg1)
             {
                 if (IsSoundBusy1416C0__FP12UnkObj1415B0((int)sound->mBuffer24, left) != 0)
                 {
-                    func_001BB348__Fii(list, i);
+                    ArrayRemoveAtSwapLast1BB348(list, i);
                     if (IsStreamKind141738__FPPi((int)sound->mBuffer24) != 0)
                         StopSound141860((int)sound->mBuffer24);
                     ReleaseBuffer141A50(sound);
@@ -2184,7 +2183,7 @@ void UpdatePlacedSounds141AD8(void *unused, UnkSounds141AD8 *arg1)
                 else
                 {
                     if (GetSoundField08ByCRC141750(sound->mSoundId28) == 0)
-                        func_001BB348__Fii(list, i);
+                        ArrayRemoveAtSwapLast1BB348(list, i);
                     ReleaseBuffer141A50(sound);
                 }
             }
@@ -2193,9 +2192,27 @@ void UpdatePlacedSounds141AD8(void *unused, UnkSounds141AD8 *arg1)
         {
             ((void (*)(int))Nop1416B8)((int)sound->mBuffer24);
             if (GetFirstField08141728__FPP12UnkObj141728((int)sound->mBuffer24) == 0)
-                func_001BB348__Fii(list, i);
+                ArrayRemoveAtSwapLast1BB348(list, i);
             StopSound141860((int)sound->mBuffer24);
             ReleaseBuffer141A50(sound);
         }
+    }
+}
+
+UnkObj143170 *func_00142E58(void *arg0Void, void *arg1Void)
+{
+    char *arg0 = (char *)arg0Void;
+    u32 arg1 = (u32)arg1Void;
+    int n = arg1 & 0xFFFF;
+    u32 kind = arg1 >> 16;
+    switch (kind)
+    {
+        case 2:
+        default:
+        return (UnkObj143170 *)(arg0 + (n * 0x14 + 0x30));
+        case 3:
+        return (UnkObj143170 *)(arg0 + (n * 0x14 + 0x6C));
+        case 4:
+        return (UnkObj143170 *)(arg0 + (n * 0x14 + 0x94));
     }
 }

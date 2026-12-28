@@ -1299,7 +1299,7 @@ void *FindPairEntry1E1E40(Obj1E1DA8 *arg0, int arg1, int arg2)
 int SameContactPart1E15A0(void *, void *); // 0x001E15A0
 
 // 1 when the two ends of arg0 agree with the two of arg1, in either order.
-int func_001E2828(char *arg0, char *arg1)
+int SameEndsEitherOrder1E2828(char *arg0, char *arg1)
 {
     char *a0 = arg0 + 8;
     char *a1 = arg0 + 0x1C;

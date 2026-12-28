@@ -1263,7 +1263,7 @@ void func_001BC1C0(Pad1BBF28 *arg0)
 int CreateAssetTable1BEB60(int);
 void *func_001BE268(int, int *);
 void func_001BF288(u32 *);
-void func_001BDEB0(int, int, void *, int);
+void AddKeyedBlock1BDEB0(int, int, void *, int);
 void MemFree1BD978(void *);
 int func_001BE460(int, int);
 int SaveAssetTable1BF0C0(int, int);
@@ -1289,7 +1289,7 @@ void func_001B9468(int arg0, int arg1, const char *arg2, const char *arg3)
                     {
                         func_001BF288((u32 *)v0_3);
                     }
-                    func_001BDEB0(temp_v0, var_s2, v0_3, sp400);
+                    AddKeyedBlock1BDEB0(temp_v0, var_s2, v0_3, sp400);
                     MemFree1BD978(v0_3);
                 }
             }
@@ -1766,7 +1766,7 @@ struct UnkObj1B8A38
 extern "C" void RingPush1BDB20__FP15RingQueue1BDB20Pv(RingQueue1BDB20 *, void *);
 
 // Copies an object over another of the same kind, with what its queue holds.
-void func_001B8A38(void *arg0, void *arg1)
+void CopyObjectWithQueue1B8A38(void *arg0, void *arg1)
 {
     ((UnkObj1B8A38 *)arg0)->mField00 = ((UnkObj1B8A38 *)arg1)->mField00;
     ((UnkObj1B8A38 *)arg0)->mField08 = ((UnkObj1B8A38 *)arg1)->mField08;
@@ -2295,7 +2295,7 @@ static inline void *GetElem1BB348(DynArray1BB0D0 *arr, int idx)
 }
 
 // Removes an element from a dynamic array by swapping the last element into its slot.
-void func_001BB348(void *arg0Void, int arg1)
+void ArrayRemoveAtSwapLast1BB348(void *arg0Void, int arg1)
 {
     DynArray1BB0D0 *arg0 = (DynArray1BB0D0 *)arg0Void;
     if (arg1 != arg0->mCount08 - 1)
@@ -2361,7 +2361,7 @@ struct UnkKey1B8140
     u16 mField1E;
 };
 
-void func_001B8140(UnkKey1B8140 *arg0, u8 arg1, u8 arg2, Vec3f *arg3, Quat1B90D0 *arg4)
+void SetKeyPosRot1B8140(UnkKey1B8140 *arg0, u8 arg1, u8 arg2, Vec3f *arg3, Quat1B90D0 *arg4)
 {
     arg0->mField1D = arg1;
     arg0->mField1C = arg2;

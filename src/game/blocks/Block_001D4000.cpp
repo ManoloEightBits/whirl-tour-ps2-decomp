@@ -1000,7 +1000,7 @@ static inline void *Alloc1D7520(char *arena)
 }
 
 // Keeps the spin and rotation of a core before a step and works out both for its end.
-void func_001D7520(char *arg0)
+void UpdateCoreRotation1D7520(char *arg0)
 {
     char *keep = (char *)Alloc1D7520(*(char **)(*(char **)(arg0 + 0xC) + 0xA4));
     *(char **)(arg0 + 0x1C4) = keep;

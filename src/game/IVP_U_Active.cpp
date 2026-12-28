@@ -513,7 +513,7 @@ extern char data_002AC400[];
 extern char data_002AC420[];
 extern char data_002AC438[];
 void func_002047D0(void *, void *); // 0x002047D0
-void func_00204948(void *, void *); // 0x00204948
+void SelectInputByThird204948(void *, void *); // 0x00204948
 
 IVP_U_Active_Int *InitActiveTestRange200788(
     IVP_U_Active_Int *arg0, const char *name,
@@ -566,7 +566,7 @@ IVP_U_Active_Float *InitActiveSwitch200C40(
     AddListener(arg2, (char *)arg0 + 0x24);
     AddListener(*(IVP_U_Active_Float **)((char *)arg0 + 0x2C), (char *)arg0 + 0x20);
     AddListener(*(IVP_U_Active_Float **)((char *)arg0 + 0x30), (char *)arg0 + 0x20);
-    func_00204948(arg0, arg0);
+    SelectInputByThird204948(arg0, arg0);
     return arg0;
 }
 

@@ -1019,7 +1019,7 @@ void MatFromUpAndHeading184858(void *, void *, void *); // 0x00184858
 
 // 0x00174630: eases the drawn up vector (+0x120) towards the real one (+0xD4), leans it in states 5 and 7, and builds the
 // matrix at +0x130 from it, the heading and the position
-void func_00174630(char *arg0, f32 fparg0)
+void UpdateDrawnUpAndMatrix174630(char *arg0, f32 fparg0)
 {
     Vec4f sp0;
     Vec3f sp10;
@@ -1143,11 +1143,11 @@ int func_001756B8(char *arg0)
 
 extern "C" void func_001F45C0__FiP5Vec4fP5Vec3fi(int, void *, void *, int);
 extern "C" void ResetFourArrays185578__Fi(void *);
-void func_00174630(char *, f32); // 0x00174630
+void UpdateDrawnUpAndMatrix174630(char *, f32); // 0x00174630
 
 // 0x00175970: puts the scooter at a position with a heading: clears its speeds, sets both up vectors to +Y,
 // and restarts its state, queued animations and combo
-int func_00175970(Scooter *arg0, Vec3f *arg1, f32 fparg0)
+int PlaceScooterAt175970(Scooter *arg0, Vec3f *arg1, f32 fparg0)
 {
     Vec3f vel;
     VuVec rot;
@@ -1186,7 +1186,7 @@ int func_00175970(Scooter *arg0, Vec3f *arg1, f32 fparg0)
     up2->y = 1.0f;
     up2->z = 0.0f;
     func_00174348(arg0, 0.0f);
-    func_00174630((char *)arg0, 0.0f);
+    UpdateDrawnUpAndMatrix174630((char *)arg0, 0.0f);
     if (!(arg0->mState208->mFlags04 & 0x10000))
     {
         arg0->mState208->mFlags04 &= 0xFFFF;
@@ -1223,7 +1223,7 @@ struct UnkArg174198
 };
 
 // 0x00174198: adds the trick of arg1 to the combo when its kind fits the scooter state and the order of mField18 is right
-void func_00174198(Scooter *arg0, void *arg1Void)
+void AddTrickToCombo174198(Scooter *arg0, void *arg1Void)
 {
     UnkArg174198 *arg1 = (UnkArg174198 *)arg1Void;
     int match = 0;
@@ -1300,7 +1300,7 @@ struct UnkObj1804E8
     void Destroy();           // 0x001804E8
 };
 
-void func_00174630(char *, f32);                       // 0x00174630
+void UpdateDrawnUpAndMatrix174630(char *, f32);                       // 0x00174630
 void func_001855F0(UnkObj1855F0 *, int, f32);          // 0x001855F0
 void func_00185458(UnkObj185458 *, int, f32);          // 0x00185458
 void TransposeMat4x41B3490(Mat4x4f_1B3490 *, const Mat4x4f_1B3490 *); // 0x001B3490
@@ -1384,7 +1384,7 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
     func_00174348(arg0, fparg0);
     sp44 = (f32 *)arg0->GetPtr130();
     UpdateStateMachine18FA38(arg0->mState208, fparg0);
-    func_00174630((char *)arg0, fparg0);
+    UpdateDrawnUpAndMatrix174630((char *)arg0, fparg0);
     UpdateAnimModel119210(*(UnkObj119210 **)((char *)arg0 + 0x1A0), *(f32 *)((char *)arg0 + 0x51C) * fparg0);
     KeepObjectAwake1F48A0(arg0->mField1D0);
     ((IP_RotCtrl *)arg0->mField1DC)->SetQuatFromMatrix118300(sp44);
@@ -1913,7 +1913,7 @@ void DoJump175AD0(void *arg0, Scooter *arg1)
 }
 
 void func_00175358(Scooter *arg0);             // 0x00175358
-void func_00175DF0(void *arg0, Scooter *arg1); // 0x00175DF0
+void UpdateAirState175DF0(void *arg0, Scooter *arg1); // 0x00175DF0
 void func_0017FA90(void *arg0, Scooter *arg1); // 0x0017FA90
 
 // 0x00176768: the state in the air: starts its animation, casts rays down and along the up vector, straightens the scooter
@@ -1967,7 +1967,7 @@ void UpdateAirState176768(void *arg0, Scooter *arg1)
     } while (0);
     Vec3Normalize1B50D8((Vec3f *)((char *)arg1 + 0xD4));
     func_00175358(arg1);
-    func_00175DF0(arg0, arg1);
+    UpdateAirState175DF0(arg0, arg1);
 }
 
 struct UnkPath12D428
@@ -2114,7 +2114,7 @@ void ScooterFollowPathState1771D8(void *arg0, Scooter *arg1)
     func_00175358(arg1);
     SetVec((Vec3f *)&p, 0.0f, -1.0f, 0.0f);
     CastScooterRay1734C0(arg1, &arg1->mPos78, &p, (char *)arg1 + 0x18C, &tangent);
-    func_00175DF0(arg0, arg1);
+    UpdateAirState175DF0(arg0, arg1);
 }
 
 // Counts the time that a key of the mask is held (func_0017E0F8).
@@ -2150,7 +2150,7 @@ static inline f32 GetSpinFactor(Scooter *s)
 }
 
 // 0x00174888: turns the scooter in the air from the stick (0x1B8) and the pad (0x1AC), and sets the gravity
-void func_00174888(Scooter *arg0)
+void SteerInAir174888(Scooter *arg0)
 {
     f32 stick = *(f32 *)((char *)arg0 + 0x1B8);
     int pad = *(int *)((char *)arg0 + 0x1AC);
@@ -2270,13 +2270,13 @@ static inline int WithinLandTime(Scooter *s, int id) // IsWithinLandTime
     return ret;
 }
 
-// 0x00175DF0: one step in the air: steering (func_00174888), tricks, and what to do at a contact. The limits are the "align", "wall",
+// 0x00175DF0: one step in the air: steering (SteerInAir174888), tricks, and what to do at a contact. The limits are the "align", "wall",
 // "safetime" and "landtime" keys. It answers in arg0: flag 0x4000000, or flag 0x2000000 with 3 or 4 in 0x24.
-void func_00175DF0(void *arg0, Scooter *arg1)
+void UpdateAirState175DF0(void *arg0, Scooter *arg1)
 {
     Vec4f p;
 
-    func_00174888(arg1);
+    SteerInAir174888(arg1);
     do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
     do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
     MatFromUpAndHeading184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
@@ -2436,7 +2436,7 @@ static inline void SetCoreVelocityZ(int ctrl, f32 v)
 void func_0017FBF8(void *arg0, Scooter *arg1); // 0x0017FBF8
 
 // 0x00176AA8: the state that follows a path (0x1E4) and goes on to the next or previous one when it ends (kinds 2 and 7)
-void func_00176AA8(void *arg0, Scooter *arg1)
+void UpdatePathState176AA8(void *arg0, Scooter *arg1)
 {
     Vec3f dir;
     char hit[0x10];
@@ -2523,7 +2523,7 @@ void func_00176AA8(void *arg0, Scooter *arg1)
     dist2 = 100.0f;
     SetVecNeg(&dir, (Vec3f *)((char *)arg1 + 0xD4));
     CastScooterRay1734C0(arg1, &arg1->mPos78, &dir, &dist2, hit2);
-    func_00175DF0(arg0, arg1);
+    UpdateAirState175DF0(arg0, arg1);
 }
 
 // d = a without its part along n
@@ -2843,7 +2843,7 @@ extern "C" void SetAnimTimeFraction11A338__9AnimModelf(void *, f32);
 int GetTrickPrev125A88(int);
 int GetTrickNext125AB8(int);
 void AlignToSlope173710(void *, int, int); // 0x00173710
-void func_00174C88(Scooter *, int, f32, f32); // 0x00174C88
+void UpdateGroundVelocity174C88(Scooter *, int, f32, f32); // 0x00174C88
 extern "C" void func_0017FF40__FP10Obj17FF40AP10Obj17FF40B();
 
 // The balance of the scooter (0x544): 1 or -1 is a fall.
@@ -3049,7 +3049,7 @@ void UpdateManual17A0A0(void *arg0, Scooter *arg1)
     do { CopyVec((Vec3f *)&p, (Vec3f *)((char *)arg1 + 0xD4)); } while (0);
     do { p.w = fmodf(arg1->mField98, 6.2831855f); } while (0);
     MatFromUpAndHeading184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
-    func_00174C88(arg1, 0, dec, top);
+    UpdateGroundVelocity174C88(arg1, 0, dec, top);
 }
 
 void func_0017FE38(char *, char *);   // 0x0017FE38
@@ -3396,7 +3396,7 @@ void UpdateGround179320(void *arg0, Scooter *arg1)
         turn = brake;
         turn ^= 1;
     }
-    func_00174C88(arg1, turn, top, acc);
+    UpdateGroundVelocity174C88(arg1, turn, top, acc);
     if ((arg1->mFlags18 & 0x40) && fabsf(*(f32 *)((char *)arg1 + 0x60)) < 0.1f
         && fabsf(DotVec((Vec3f *)((char *)arg1 + 0x20), (Vec3f *)((char *)arg1 + 0xF0))) < 0.1f)
         AlignToSlope173710(arg1, 1, 0);
@@ -4203,7 +4203,7 @@ static inline f32 TopSpeed(Scooter *s)
 }
 
 // 0x00174C88: the scooter's velocity on the ground: `top` forward reached at `acc`, and the turn by the stick or the two keys
-void func_00174C88(Scooter *arg1, int turning, f32 top, f32 acc)
+void UpdateGroundVelocity174C88(Scooter *arg1, int turning, f32 top, f32 acc)
 {
     Vec4f vel;
     Vec4f local;

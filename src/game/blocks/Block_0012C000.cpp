@@ -781,7 +781,7 @@ int func_0012E9A8(int i)
 }
 
 void *MemAllocAligned1BD558(int, int);              // 0x001BD558
-void func_001973A0(int, f32, f32, f32);  // 0x001973A0
+void InitSceneNodeAt1973A0(int, f32, f32, f32);  // 0x001973A0
 
 struct UnkObj12F4E0
 {
@@ -797,7 +797,7 @@ UnkObj12F4E0 *func_0012F4E0()
     UnkObj12F4E0 *obj = (UnkObj12F4E0 *)MemAllocAligned1BD558(0xF0, 4);
     if (obj != 0)
     {
-        func_001973A0((int)obj, 0.0f, 0.0f, 0.0f);
+        InitSceneNodeAt1973A0((int)obj, 0.0f, 0.0f, 0.0f);
         obj->mField14 |= 0x40;
         do { obj->mField98 = 0; obj->mField94 = 0; } while (0);
     }
@@ -928,7 +928,7 @@ void UpdateKeySequences12FF60(void)
 
 void func_0012F8D8(UnkRay12F8D8 *, Vec3f *, Vec3f *);
 int RayHitsSphere12F718(int, UnkRay12F8D8 *);
-f32 func_00184A98(Vec3f *, Vec3f *, int, f32 *);
+f32 PointToSegmentDistSq184A98(Vec3f *, Vec3f *, int, f32 *);
 
 int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
 {
@@ -948,7 +948,7 @@ int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
         if (RayHitsSphere12F718(arg1, &sp0) != 0)
         {
             hit = 1;
-            *arg3 = func_00184A98(v0, v1, arg1, &sp20);
+            *arg3 = PointToSegmentDistSq184A98(v0, v1, arg1, &sp20);
             *arg2 = p3[0] + sp20 * (p4[0] - p3[0]);
             break;
         }
@@ -959,7 +959,7 @@ int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
 void SelectHeap1BD9A8(int); // 0x001BD9A8
 void *func_001BD558(int, int); // 0x001BD558
 int CreateAssetTable1BEB60(int); // 0x001BEB60
-void func_001BDEB0(int, int, void *, int); // 0x001BDEB0
+void AddKeyedBlock1BDEB0(int, int, void *, int); // 0x001BDEB0
 
 struct UnkObj12CBD8
 {
@@ -981,7 +981,7 @@ void *AddLevelTableEntry12CBD8(UnkObj12CBD8 *arg0, int arg1, int arg2, const voi
         memcpy(sp0, arg3, arg4);
         if (arg0->mArr08[arg1] == 0)
             arg0->mArr08[arg1] = CreateAssetTable1BEB60(3);
-        func_001BDEB0(arg0->mArr08[arg1], arg2, &sp0, 4);
+        AddKeyedBlock1BDEB0(arg0->mArr08[arg1], arg2, &sp0, 4);
     }
     SelectHeap1BD9A8(0);
     return sp0;
@@ -996,7 +996,7 @@ void func_00191F80__FPvP7Mat4x4fT1(void *, void *, void *);
 void *GetField28__6Player(void *);
 int GetField7C__9ObjCamera(void *);
 void func_00141FD8__FPviiP5Vec3fT3ii(void *, int, void *, void *, void *, int, int);
-int func_00122BC0(void *, void *);
+int IsRacerAhead122BC0(void *, void *);
 void SetFieldD4__6Playeri(void *, int);
 }
 
@@ -1028,7 +1028,7 @@ void func_0012EF78(void *arg0Void, f32 fparg0)
         {
             if (j != i)
             {
-                if (func_00122BC0(arr[j], arr[i]) != 0)
+                if (IsRacerAhead122BC0(arr[j], arr[i]) != 0)
                 {
                     s1++;
                 }
@@ -1121,7 +1121,7 @@ void DeleteAllElems12EA00(void **arg0, int arg1)
 }
 
 extern "C" int IsState4__6Pickup(void *);
-void func_001BB348(void *, int);
+void ArrayRemoveAtSwapLast1BB348(void *, int);
 
 void RemoveElemsInState412EEE0(void **arg0)
 {
@@ -1130,7 +1130,7 @@ void RemoveElemsInState412EEE0(void **arg0)
         UnkElem12EA00 *elem = *(UnkElem12EA00 **)ArrayGetElement1BB098(*arg0, i);
         if (IsState4__6Pickup(elem) != 0)
         {
-            func_001BB348(*arg0, i);
+            ArrayRemoveAtSwapLast1BB348(*arg0, i);
             i = -1;
             delete elem;
         }
@@ -1477,7 +1477,7 @@ void RemoveMatchingEntries12D278(char *arg0, int arg1)
     {
         if (*(int *)ArrayGetElement1BB098(*(void **)arg0, i) == arg1)
         {
-            func_001BB348(*(void **)arg0, i);
+            ArrayRemoveAtSwapLast1BB348(*(void **)arg0, i);
             i--;
         }
     }

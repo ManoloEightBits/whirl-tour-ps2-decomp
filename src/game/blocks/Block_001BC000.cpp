@@ -2904,7 +2904,7 @@ struct UnkTable1BDEB0
 
 
 // Adds a block of data with a key to a table; both of its arrays grow when they are full. Returns 0 if there is no memory.
-int func_001BDEB0(int arg0, int key, void *data, int size)
+int AddKeyedBlock1BDEB0(int arg0, int key, void *data, int size)
 {
     UnkTable1BDEB0 *table = (UnkTable1BDEB0 *)arg0;
     int ok = 0;

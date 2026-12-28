@@ -664,7 +664,7 @@ also those that later passes delete, and the notes. So:
   `UnkObjDef`; their separate copies (`0x00127058..0x00127458`) show the exact order of the stores. Solve the copies first.
 - **Float maximum.** `max.s` is `>?` or a ternary; a compare with branches that evaluates the larger side twice is the macro
   `#define MAX(a, b) ((a) > (b) ? (a) : (b))` on expressions. GCC spreads the compare over the branches of an inner ternary
-  only when the expression has no calls nor inline functions (`RAY_LENGTH` in `func_00160308`).
+  only when the expression has no calls nor inline functions (`RAY_LENGTH` in `TestNextGroundRay160308`).
 - **Absolute value.** `c.le.s`, `bc1t`, `mov.s`, `neg.s` is `if (x >= 0.0f) r = x; else r = -x;` with a new variable. The ternary gives `abs.s`.
 - **A vector on the stack written through a register that holds its address:** the pointer came out of an inline function
   (`AddressOf(&v)` in `Block_00160000.cpp`).
@@ -946,7 +946,7 @@ False positives: a register read before it is written inside the callee, such as
 
 ## Patterns from the scooter code (2026-12-22)
 
-- **Read the field again in every use; no local.** `func_00174198` went from 75 differing words to 0 by writing `arg1->mField18` in the shift, the two
+- **Read the field again in every use; no local.** `AddTrickToCombo174198` went from 75 differing words to 0 by writing `arg1->mField18` in the shift, the two
   compares and the store. GCC joins the reads itself and leaves the copy the game has (`lw $v0` / `daddu $a2, $v0`), which a local never gives.
   The same for the state in `func_001756B8`: `mState208->mState00 == 5 || mState208->mState00 == 7 || ...`. Symptom: a `daddu` that copies a value just loaded.
 - **The same store in the delay slot of several `bnel`/`beql` is one store in the source**, at the join: the branches steal it from their target.
@@ -954,7 +954,7 @@ False positives: a register read before it is written inside the callee, such as
 - **No `sll`/`sra` 24 before a call means that the callee takes `int`** (`SetTrickKindFlags1733A0`).
 - **A float register set before a call whose callee ignores it is still a parameter** (`func_00174348(Scooter *, f32)`): the callee matches either way,
   its callers only with it.
-- **A draft can be wrong and not only different.** The parked `func_00174630` leaned the scooter in state 5; the game does it in 7 and 5
+- **A draft can be wrong and not only different.** The parked `UpdateDrawnUpAndMatrix174630` leaned the scooter in state 5; the game does it in 7 and 5
   (`beq` to the start of the branch body). Check where each `beq` lands before trying register variants.
 - **A small function that is also expanded elsewhere is the copy of an inline method.** `0x0017F510` (22 instructions) is the start of `0x00175AD0`; the
   small one is the cheap place to find the source form.
@@ -1827,3 +1827,6 @@ From the six-hour search of 2026-12-25 (three physics functions):
   `int` cuts them again (`0x0014FB08`, 16 lines to 0).
 - **`rand() % n` with the factor loaded before the check for a division by zero:** an inline with `int r = rand();`, then the factor in a local, then `r % n` (`0x00162400`).
 - **The registers after a call are not set again on the way out of an error branch:** the callee does not return, `__attribute__((noreturn))` (`0x001A5590`, `func_00229EC0`).
+- **`switch` with a `sltiu` and a jump to `default` before the last test:** the `default` shares its label with a lower `case` (`case 0:` `default:`), so GCC still
+  splits the range (`0x00142E58`).
+- **`beq 4`, `beql 5` with the body of 4 first:** the `case` labels in ascending order in the source (`0x0014F820`, `0x001841F8`).

@@ -204,7 +204,7 @@ void AddWorld128700(int *arg0)
     }
 }
 
-void func_001BDEB0(int, int, int *, int); // 0x001BDEB0
+void AddKeyedBlock1BDEB0(int, int, int *, int); // 0x001BDEB0
 
 void RegisterWorld128730(const char *arg0, int arg1)
 {
@@ -212,7 +212,7 @@ void RegisterWorld128730(const char *arg0, int arg1)
     if (gWorldDb25DD40 != 0)
     {
         int h = HashStringCRC32(arg0);
-        func_001BDEB0(gWorldDb25DD40->mField14, h, &sp0, 4);
+        AddKeyedBlock1BDEB0(gWorldDb25DD40->mField14, h, &sp0, 4);
     }
 }
 
@@ -965,7 +965,7 @@ struct UnkObjDef;
 void ParseObjDef126760(UnkObjDef *, char *, UnkParser *); // 0x00126760
 void *MemAllocAligned1BD558(int, int);             // 0x001BD558
 void SelectHeap1BD9A8(int);                           // 0x001BD9A8
-void func_001BDEB0(int, int, void *, int);         // 0x001BDEB0
+void AddKeyedBlock1BDEB0(int, int, void *, int);         // 0x001BDEB0
 int CreateAssetTable1BEB60(int);                            // 0x001BEB60
 
 void func_0012B9C8(char *arg0, UnkParser *arg1)
@@ -1003,7 +1003,7 @@ void func_0012B9C8(char *arg0, UnkParser *arg1)
                 {
                     *(int *)(arg0 + 8) = CreateAssetTable1BEB60(3);
                 }
-                func_001BDEB0(*(int *)(arg0 + 8), crc, &sp4C0, 4);
+                AddKeyedBlock1BDEB0(*(int *)(arg0 + 8), crc, &sp4C0, 4);
             }
             SelectHeap1BD9A8(0);
             break;
@@ -1023,7 +1023,7 @@ void func_0012B9C8(char *arg0, UnkParser *arg1)
                     {
                         *(int *)(arg0 + 0x68) = CreateAssetTable1BEB60(3);
                     }
-                    func_001BDEB0(*(int *)(arg0 + 0x68), crc, &sp4C4, 4);
+                    AddKeyedBlock1BDEB0(*(int *)(arg0 + 0x68), crc, &sp4C4, 4);
                 }
                 SelectHeap1BD9A8(0);
             }
@@ -1186,7 +1186,7 @@ static inline void *AddEntry12B000(UnkTable12B000 *table, int kind, int crc, con
         memcpy(copy, data, size);
         if (table->mLists08[kind] == 0)
             table->mLists08[kind] = CreateAssetTable1BEB60(3);
-        func_001BDEB0(table->mLists08[kind], crc, &copy, 4);
+        AddKeyedBlock1BDEB0(table->mLists08[kind], crc, &copy, 4);
     }
     SelectHeap1BD9A8(0);
     return copy;
@@ -1771,7 +1771,7 @@ void func_0010DB48(void *, void *, char *);
 void func_0010E558__10AI_VehicleP8UnkObj58(void *, void *);
 void func_001137A0(void *, void *);
 void func_00118F30(void *, void *, char *);
-int func_00119FB0(void *, void *, char *);
+int ParseCharSounds119FB0(void *, void *, char *);
 int func_00129E40(void *, void *, char *);
 void func_0012A3A0__FP9UnkParserPcT1(void *, void *, char *);
 void func_0012AB58(void *, void *, char *);
@@ -1814,7 +1814,7 @@ static inline void StoreEntry12BBB0(char *db, int tableOff, int hash, void *buf,
             tbl = func_001BEB60__Fi(3);
             *(int *)(db + tableOff) = tbl;
         }
-        func_001BDEB0(tbl, hash, &mem, 4);
+        AddKeyedBlock1BDEB0(tbl, hash, &mem, 4);
     }
     SelectHeap1BD9A8(0);
 }
@@ -1854,7 +1854,7 @@ extern "C" void LoadLevelData12BBB0__Fiii(char *db, int data, int size)
                 StoreEntry12BBB0(db, 0x14, HashStringCRC32(name), buf, GetByteSize11A8D0__12UnkTable11A8(buf));
             break;
         case 0x20:
-            if (func_00119FB0(parser, buf, name))
+            if (ParseCharSounds119FB0(parser, buf, name))
                 StoreEntry12BBB0(db, 0x18, HashStringCRC32(name), buf, 0x140);
             break;
         case 0x22:

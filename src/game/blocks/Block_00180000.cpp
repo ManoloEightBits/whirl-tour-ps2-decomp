@@ -2254,7 +2254,7 @@ static inline f32 Distance180968(Vec3f *diff, const Vec3f *a, const Vec3f *b)
 
 // Makes a group of shapes from its stream: counts the entries of type 8, makes one shape from each and finds the radius of
 // the sphere that holds them all.
-UnkGroup180968 *func_00180968(UnkStream180968 *stream, int arg1)
+UnkGroup180968 *CreateShapeGroupFromStream180968(UnkStream180968 *stream, int arg1)
 {
     int count = 0;
     for (UnkEntry180968 *entry = (UnkEntry180968 *)stream->mEntries60; entry < (UnkEntry180968 *)&stream->mEntries60[stream->mWords5C];
