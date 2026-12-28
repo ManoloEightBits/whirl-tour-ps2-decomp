@@ -1463,3 +1463,61 @@ void func_00131778(UnkObj131490 *game)
     scene->mField314 = 1.0f;
 }
 #endif
+
+void UpdateKeySequences12FF60();
+
+struct UnkTask130030
+{
+    int m00;
+    int m04;
+    void (*mUpdate08)();
+    void (*mEnd0C)();
+};
+
+// Sets the two functions of the task that plays the key sequences.
+extern "C" void func_00130030(void *arg0)
+{
+    do { ((UnkTask130030 *)arg0)->mUpdate08 = UpdateKeySequences12FF60; } while (0);
+    ((UnkTask130030 *)arg0)->mEnd0C = ClearKeySequences130018;
+}
+
+void func_001AFC18(int, int, f32);
+
+struct TimeKey1306B0
+{
+    int m00;
+    int m04;
+    f32 mTime08;
+};
+
+static inline void SetTime1306B0(FESub08 *arg0, int mode, const TimeKey1306B0 &key)
+{
+    func_001AFC18((int)&arg0->mField88, mode, key.mTime08);
+}
+
+void FESub08::Method1306B0()
+{
+    TimeKey1306B0 key;
+    key.m04 = 0;
+    key.mTime08 = 1.0f;
+    key.m00 = 0;
+    SetTime1306B0(this, 0, key);
+}
+
+void func_001306E8(FESub08 *arg0)
+{
+    TimeKey1306B0 key;
+    key.m04 = 0;
+    key.mTime08 = 1.0f;
+    key.m00 = 0;
+    SetTime1306B0(arg0, 5, key);
+}
+
+void FESub08::Method130720(f32 time)
+{
+    TimeKey1306B0 key;
+    key.m04 = 0;
+    key.mTime08 = time;
+    key.m00 = 0;
+    SetTime1306B0(this, 1, key);
+}

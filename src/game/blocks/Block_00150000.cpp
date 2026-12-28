@@ -1712,3 +1712,47 @@ zero.z = 0.0f;
 AddToDrawList150FD0(2, (void *)func_00170660, scene->mFieldA4, &zero);
 }
 #endif
+
+int HashStringCRC32(const char *);
+
+struct UnkNames153050
+{
+    const char *mNames00[8];
+};
+extern const char *const gLevelNames261C70[];
+extern const UnkNames153050 data_002A2900;
+extern const UnkNames153050 data_002A2958;
+
+struct UnkCtx153050
+{
+    char mPad00[0x14];
+    int mLevel14;
+    int mKind18;
+};
+
+// The CRC of the name of the current level, from one of three lists.
+int func_00153050(void *)
+{
+    UnkCtx153050 *ctx = (UnkCtx153050 *)gGameCtx262250;
+    int result;
+    switch (ctx->mKind18)
+    {
+    case 0:
+    default:
+        result = HashStringCRC32(gLevelNames261C70[ctx->mLevel14]);
+        break;
+    case 2:
+        {
+            UnkNames153050 names = data_002A2900;
+            result = HashStringCRC32(names.mNames00[ctx->mLevel14]);
+            break;
+        }
+    case 1:
+        {
+            UnkNames153050 names = data_002A2958;
+            result = HashStringCRC32(names.mNames00[ctx->mLevel14]);
+            break;
+        }
+    }
+    return result;
+}

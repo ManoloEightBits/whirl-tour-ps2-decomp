@@ -1446,3 +1446,53 @@ extern "C" void UpdateLunAct146CA8(char *arg0)
     DrawEnd19A6B0();
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x00145020: 29 lines, which addresses GCC takes out of the loop (the game: the names; ours: the sizes).
+struct UnkItem145020
+{
+    int mFlags00;
+    int mName04;
+    int m08;
+    u32 mValue0C;
+};
+struct UnkMenu145020
+{
+    char mPad00[0x8];
+    int mSelected08;
+    int mCount0C;
+    UnkItem145020 *mItems10;
+};
+extern const char *data_0025E620[];
+
+extern int data_00288E0C[];
+extern int data_00288E10[];
+
+// Draws the lines of a menu, the chosen one brighter.
+void func_00145020(int arg0Int, f32 x, f32 y)
+{
+    UnkMenu145020 *arg0 = (UnkMenu145020 *)arg0Int;
+    f32 step = -25.0f;
+    SetTwoFloats2659E0199458(15.0f, 20.0f);
+    for (int i = 0; i < arg0->mCount0C; i++, y += step)
+    {
+        if (i == arg0->mSelected08)
+            SetClearColor1994D0(1.0f, 1.0f, 1.0f, 1.0f);
+        else
+            SetClearColor1994D0(0.3f, 0.3f, 0.3f, 0.3f);
+        UnkItem145020 *item = (UnkItem145020 *)(i * 16 + (int)arg0->mItems10);
+        if (item->mFlags00 & 1)
+        {
+            if (item->mName04 == 1)
+            {
+                u32 n = item->mValue0C % 26;
+                PrintTextAt199358(x, y, "%s : %s (%d x %d)", data_0025E620[1], (const char *)data_00288E08[n].mName, ((UnkMovie288E08 *)data_00288E0C)[n].mName, ((UnkMovie288E08 *)data_00288E10)[n].mName);
+            }
+            else
+                PrintTextAt199358(x, y, "%s - %d", data_0025E620[item->mName04], item->mValue0C);
+        }
+        else
+            PrintTextAt199358(x, y, data_0025E620[item->mName04]);
+    }
+}
+#endif

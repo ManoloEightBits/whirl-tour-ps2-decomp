@@ -955,3 +955,43 @@ extern "C" void func_00114318(char *arg0, f32 fparg0)
     }
 }
 #endif
+
+void KeepObjectAwake1F48A0(int);
+
+struct Pair1167D0
+{
+    int a[2];
+};
+struct FloatBox1167D0
+{
+    f32 f;
+};
+
+// Makes a ball in the physics world, at rest, with the masks it is given.
+void *func_001167D0(void *world, void *material, UnkMasks116560 *masks, f32 radius, f32 mass, f32 inertia, f32 velDamp, f32 rotDamp, f32 x, f32 y, f32 z)
+{
+    UnkTemplate116560 tpl;
+    func_001FEAB8(&tpl);
+    UnkVec116560 rot;
+    UnkVec116560 place;
+    UnkBall116560 ball;
+    tpl.mMaterial14 = material;
+    tpl.mMass18 = mass;
+    tpl.mInertiaFlag1C = 1;
+    ball.mRadius00 = *(int *)&radius;
+    SetVec3(&tpl.mInertia20, inertia, inertia, inertia);
+    tpl.mVelDamp34 = velDamp;
+    SetVec3(&tpl.mRotDamp40, rotDamp, rotDamp, rotDamp);
+    tpl.mStatic0C = 0;
+    VuSetZero(&rot);
+    place.x = x;
+    place.y = y;
+    place.z = z;
+    UnkPhysObj116560 *obj = (UnkPhysObj116560 *)CreateBall1DC7A0__FP12UnkObj1DC7A0iiii(world, &ball, &tpl, &rot, &place);
+    obj->mA8 = 0;
+    PhysicsClear1F34B0__FPvi(obj, 1);
+    KeepObjectAwake1F48A0((int)obj);
+    *(Pair1167D0 *)&obj->mMasks88 = *(Pair1167D0 *)masks;
+    Destroy1FEB50((void **)&tpl, 2);
+    return obj;
+}

@@ -1829,3 +1829,48 @@ case 13:
     break;
 }
 }
+
+extern "C" int func_0020DB00__Fiii(int, u32 *, u32);
+extern u32 data_0027B890[];
+
+struct UnkObj1C61C8
+{
+    int m00;
+    int mHash04;
+};
+
+// Takes a pair of objects out of the hash table, when it is there, and frees its entry.
+static inline u32 HashKeyV0(void *key)
+{
+    u8 *p = (u8 *)key;
+    u32 crc = 0xFFFFFFFF;
+    for (int i = 3; i >= 0; i--)
+        crc = data_0027B890[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+    return crc;
+}
+static inline int HashHas1C61C8(int table, u32 *key)
+{
+    return func_0020DB00__Fiii(table, key, HashKeyV0(key) | 0x80000000);
+}
+static inline void *HashTake1C61C8(int table, u32 *key)
+{
+    return VHashRemovePtr1C61C8(table, (int)key, HashKeyV0(key) | 0x80000000);
+}
+
+void func_001C61C8(void *arg0Void, u32 a, u32 b)
+{
+    UnkObj1C61C8 *arg0 = (UnkObj1C61C8 *)arg0Void;
+    u32 pair[2];
+    if (a < b)
+    {
+        pair[0] = a;
+        pair[1] = b;
+    }
+    else
+    {
+        pair[0] = b;
+        pair[1] = a;
+    }
+    if (HashHas1C61C8(arg0->mHash04, pair))
+        __builtin_delete(HashTake1C61C8(arg0->mHash04, pair));
+}

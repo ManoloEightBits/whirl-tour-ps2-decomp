@@ -1502,3 +1502,130 @@ f32 Acos1B1850(f32 x)
         return 3.1415927f - Acos1B1850(-x);
     return ArcTangent1B1750(sqrtf(1.0f / (x * x) - 1.0f));
 }
+
+struct UnkPlane1B1F18
+{
+    Vec3f mNormal00;
+    f32 mHalf0C;
+};
+struct UnkBox1B1F18
+{
+    Vec3f mCenter00;
+    UnkPlane1B1F18 mSides0C[3];
+};
+struct UnkRay1B1F18
+{
+    Vec3f mFrom00;
+    Vec3f mDir0C;
+    f32 mLength18;
+};
+
+static inline void Swap1B1F18(f32 &a, f32 &b)
+{
+    f32 t = a;
+    a = b;
+    b = t;
+}
+static inline f32 Dot1B1F18(const Vec3f *a, const Vec3f *b)
+{
+    return b->x * a->x + b->y * a->y + b->z * a->z;
+}
+
+// Meant to tell where a ray enters a box with any rotation, or leaves it when it starts inside, and 0 when it misses.
+// The game starts the two limits the wrong way round (1e6 and -1e6), so any side the ray is not parallel to gives 0.
+f32 func_001B1F18(UnkBox1B1F18 *box, UnkRay1B1F18 *ray)
+{
+    f32 enter = 1000000.0f;
+    f32 leave = -1000000.0f;
+    Vec3f d;
+    d.Set(box->mCenter00.x - ray->mFrom00.x, box->mCenter00.y - ray->mFrom00.y, box->mCenter00.z - ray->mFrom00.z);
+    for (int i = 0; i < 3; i++)
+    {
+        UnkPlane1B1F18 *side = &box->mSides0C[i];
+        f32 half = side->mHalf0C;
+        Vec3f n;
+        n.Set(side->mNormal00.x * half, side->mNormal00.y * half, side->mNormal00.z * half);
+        f32 e = Dot1B1F18(&d, &n);
+        f32 f = Dot1B1F18(&ray->mDir0C, &n);
+        if (__builtin_fabsf(f) > 0.00001f)
+        {
+            f32 inv = 1.0f / f;
+            f32 t0 = (e + half) * inv;
+            f32 t1 = (e - half) * inv;
+            if (t0 > t1)
+                Swap1B1F18(t0, t1);
+            if (t0 > enter)
+                enter = t0;
+            if (t1 < leave)
+                leave = t1;
+            if (enter > leave)
+                return 0.0f;
+            if (leave < 0.0f)
+                return 0.0f;
+            if (enter > ray->mLength18)
+                return 0.0f;
+        }
+    }
+    if (enter > 0.0f)
+        return enter;
+    return leave;
+}
+
+struct UnkMat1B2C20
+{
+    f32 m[3][3];
+};
+
+// The rotation of a matrix of three by three as a quaternion.
+void func_001B2C20(Vec4f *out, void *matrix)
+{
+    UnkMat1B2C20 *mat = (UnkMat1B2C20 *)matrix;
+    f32 *m = (f32 *)matrix;
+    f32 s;
+    f32 trace = m[0] + m[4] + m[8];
+    if (trace > 0.0f)
+    {
+        do { s = sqrtf(trace + 1.0f); } while (0);
+        do { out->w = s * 0.5f; } while (0);
+        s = 0.5f / s;
+        do { out->x = (m[5] - m[7]) * s; } while (0);
+        do { out->y = (m[6] - m[2]) * s; } while (0);
+        do { out->z = (m[1] - m[3]) * s; } while (0);
+    }
+    else
+    {
+        f32 q[3];
+        int i = 0;
+        int j = 1;
+        int k = 2;
+        if (m[8] > m[0])
+        {
+            i = 2;
+            j = 0;
+            k = 1;
+        }
+        s = sqrtf(mat->m[i][i] - (mat->m[j][j] + mat->m[k][k]) + 1.0f);
+        q[i] = s * 0.5f;
+        if (s != 0.0f)
+            s = 0.5f / s;
+        q[j] = (mat->m[i][j] + mat->m[j][i]) * s;
+        q[k] = (mat->m[i][k] + mat->m[k][i]) * s;
+        do { out->x = q[0]; } while (0);
+        do { out->y = q[1]; } while (0);
+        do { out->z = q[2]; } while (0);
+        do { out->w = (mat->m[j][k] - mat->m[k][j]) * s; } while (0);
+    }
+}
+
+typedef int s128_1B3900 __attribute__((mode(TI)));
+
+struct UnkMat1B3900
+{
+    s128_1B3900 mRows00[4];
+};
+
+// Copies a matrix.
+void Mat4x4Copy1B3900(void *to, void *from)
+{
+    __asm__ volatile("lq $7, 0x30(%1)\n\tlq $2, 0x0(%1)\n\tlq $3, 0x10(%1)\n\tlq $6, 0x20(%1)\n\tsq $2, 0x0(%0)\n\tsq $3, 0x10(%0)\n\tsq $6, 0x20(%0)\n\tsq $7, 0x30(%0)" : : "r"(to), "r"(from) : "$2", "$3", "$6", "$7", "memory");
+}

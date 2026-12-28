@@ -5,18 +5,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-28)
 
-- **`.text` matched:** 837,192 / 1,401,448 B (**59.738%**, relink SHA-1 match, 5,725 linked).
-  - Without runtime (`0x100000..0x228F2F`): 756,812 / 1,216,304 B (**62.222%**).
-  - Game (`0x100000..0x1C62CF`): 457,008 / 811,728 B (**56.301%**).
+- **`.text` matched:** 839,652 / 1,401,448 B (**59.913%**, relink SHA-1 match, 5,737 linked).
+  - Without runtime (`0x100000..0x228F2F`): 759,272 / 1,216,304 B (**62.425%**).
+  - Game (`0x100000..0x1C62CF`): 459,468 / 811,728 B (**56.604%**).
   - Physics (`0x1C62D0..0x228F2F`): 299,804 / 404,576 B (**74.103%**).
   - Runtime (`0x228F30..0x256267`): 80,380 / 185,144 B (**43.415%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,730 / ~7,125 (80.421%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **503** `#ifdef NON_MATCHING` occurrences.
-  About 1,591 of the 5,730 matched functions still have an address name (`func_`/`Method`).
+- **Functions (`verify.py`):** **5,742 / ~7,125 (80.589%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **506** `#ifdef NON_MATCHING` occurrences.
+  About 1,599 of the 5,742 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 617 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -25,6 +25,9 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 - **Parked on 2026-12-28, near:** `0x001B5828` (box against the planes of the view, 10 lines), `0x00119FB0` (parser of `/charsounds`, 19, registers) and
   `0x00184A98` (distance from a point to a segment, 35, registers). `cpp_permute.py` found nothing better for the first two in 70 s; it did not try the third.
+
+- **Parked on 2026-12-28, second batch:** `0x001014C8` (matrix from a position and a direction, 11 lines), `0x00102BA0` (a point that follows its target, 28) and
+  `0x00145020` (lines of the debug menu, 29). One minute of `cpp_permute.py` on each did not match any. `func_001C25B8` (parser of `name = value`, 680 B, 24 callers) has no draft in `src/` yet.
 
 ## Open decisions
 
@@ -627,7 +630,7 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
      `ArrayRemoveAtSwapLast1BB348`, `ParseCharSounds119FB0`). Left alone: constructors that only set fields, empty buffers and the file RPC calls.
    - Next: remaining helpers in `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers,
      block `0x00244000`, the 8 address-named functions left among the level-loader parsers (`0x00127848..0x0012BBB0`), the
-     most-called helpers without a name (`name_evidence.py callers`; `KeepObjectAwake1F48A0` has 61), 1,591 matched functions with an address name. `QueueAnimById11A3E0`
+     most-called helpers without a name (`name_evidence.py callers`; `KeepObjectAwake1F48A0` has 61), 1,599 matched functions with an address name. `QueueAnimById11A3E0`
      (123 callers, parked: 19 of 35 instructions differ after some 650 variants) and `AddToDrawList150FD0` (64, matched) have a name now. `name_evidence.py strings` also lists
      pointers into the middle of another string ("catapulted away (d)", "fer (d)"): those are not evidence.
 2. **Keyword parsers (`tools/analysis/keyword_fields.py`):**

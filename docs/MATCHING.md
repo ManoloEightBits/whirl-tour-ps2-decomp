@@ -1830,3 +1830,9 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **`switch` with a `sltiu` and a jump to `default` before the last test:** the `default` shares its label with a lower `case` (`case 0:` `default:`), so GCC still
   splits the range (`0x00142E58`).
 - **`beq 4`, `beql 5` with the body of 4 first:** the `case` labels in ascending order in the source (`0x0014F820`, `0x001841F8`).
+- **A constant struct copied to the stack and then a call in each `case`:** `result = f(...); break;` and one `return result;`. With a `return f(...)` in each case GCC joins the
+  calls into one (`0x00153050`).
+- **`xori 1`, `andi 1` to test bit 0:** `(flags ^ 1) & 1`; `!(flags & 1)` gives only the `andi` (`0x00185A38`).
+- **A matrix to quaternion, or any code with `m[i][j]` and a flat matrix:** read the diagonal and the first branch through a `f32 *` and the indexed part through a struct with
+  `f32 m[3][3]`; the order of the operands of each sum decides the registers (`0x001B2C20`; its sibling is `MatToQuat1B2DF0`).
+- **The products of a dot in the other order:** `Dot(a, b)` as an inline that multiplies `b->x * a->x` (`0x001B1F18`).

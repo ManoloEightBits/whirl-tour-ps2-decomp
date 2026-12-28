@@ -1984,3 +1984,68 @@ f32 PointToSegmentDistSq184A98(Vec3f *from, Vec3f *to, int pointInt, f32 *arg3)
     return d.x * d.x + d.y * d.y + d.z * d.z;
 }
 #endif
+
+FESlider::FESlider(f32 value, f32 width, f32 height, f32 fromR, f32 fromG, f32 fromB, f32 toR, f32 toG, f32 toB, void *owner)
+{
+    UnkSliderBar187AB8 *bar = (UnkSliderBar187AB8 *)this;
+    bar->mValue10 = value;
+    bar->mWidth08 = width;
+    bar->mHeight0C = height;
+    do { bar->mFrom00[0] = (int)(fromR * 128.0f); } while (0);
+    do { bar->mFrom00[1] = (int)(fromG * 128.0f); } while (0);
+    do { bar->mFrom00[2] = (int)(fromB * 128.0f); } while (0);
+    do { bar->mTo04[0] = (int)(toR * 128.0f); } while (0);
+    do { bar->mTo04[1] = (int)(toG * 128.0f); } while (0);
+    do { bar->mTo04[2] = (int)(toB * 128.0f); } while (0);
+    *(void **)((char *)this + 0x14) = owner;
+}
+
+extern "C" int func_001259C8__Fi(int);
+
+static inline void AddVariation185A38(TrickCombo *combo, int bit)
+{
+    if (!(combo->mField2B4 & bit))
+    {
+        combo->mField2B4 |= bit;
+        combo->mVariations2B8++;
+    }
+}
+
+// Counts the kinds of trick in the combo: one bit for each kind.
+extern "C" void func_00185A38(TrickCombo *combo, int trick)
+{
+    switch ((u32)GetTrickField20125968(trick))
+    {
+    case 0:
+    case 1:
+        if ((combo->mField2B4 ^ 1) & 1)
+        {
+            combo->mField2B4 |= 1;
+            combo->mVariations2B8++;
+        }
+        break;
+    case 3:
+        AddVariation185A38(combo, 2);
+        break;
+    case 4:
+        AddVariation185A38(combo, 4);
+        break;
+    case 5:
+        AddVariation185A38(combo, 8);
+        break;
+    case 6:
+        AddVariation185A38(combo, 0x10);
+        break;
+    case 7:
+        AddVariation185A38(combo, 0x20);
+        break;
+    case 2:
+        AddVariation185A38(combo, 0x40);
+        break;
+    case 8:
+        AddVariation185A38(combo, 0x80);
+        break;
+    }
+    if (func_001259C8__Fi(trick))
+        combo->mSick2BC = 1;
+}
